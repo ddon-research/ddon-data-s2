@@ -1216,6 +1216,54 @@ inline cOcdWet::cOcdWet() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cHitInfoAfter.h"
+#include "cpOcdCtrl.h"
+#include "rAttackParam.h"
+#include "uDDOModel.h"
+
+#include <string.h>
+inline u16 cOcdHolyAbsorp::calcHealVal(cHitInfoAfter* pHitInfo) const {
+    const uDDOModel* pDfdModel = pHitInfo->mCommonInfo.mpDfdModel;
+    if (pDfdModel == nullptr || pDfdModel->getOcdCtrlPtr() == nullptr) {
+        return 0;
+    }
+    f32 damage = pHitInfo->mHpDamageInfo.mDamage;
+    f32 adjust = pDfdModel->getOcdCtrlPtr()->getOcdFreeParam(nObjCondition::OCD_BAD_HOLY_ABSORP, 0) * 0.01f;
+    return static_cast<u16>(damage * adjust);
+}
+
+inline bool cOcdHolyAbsorp::createAbsorpReqMsg(nObjCondition::stHolyAbsorpReqMsg& outMsg, cHitInfoAfter* pHitInfo) const {
+    const uDDOModel* pAtkModel = pHitInfo->mCommonInfo.getAttckerPtr();
+    const uDDOModel* pDfdModel = pHitInfo->mCommonInfo.mpDfdModel;
+    u16 healVal = calcHealVal(pHitInfo);
+    outMsg.setAtkUID(pAtkModel->getUnitParam());
+    outMsg.setDfdUID(pDfdModel->getUnitParam());
+    outMsg.setHealVal(healVal);
+    return true;
+}
+
+inline void cOcdSleep::startChangeTimeMode(cHitInfoAfter* pHitInfo) {
+    if (mpOcdCtrl->isOcdActive(nObjCondition::OCD_BAD_SLEEP_CHANCE_TIME)) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    bool isStart = true;
+    if (pHitInfo->mHpDamageInfo.mIsRelustNoDamage) {
+        if (pAttackParam->mAttackID != 8) {
+            isStart = false;
+        }
+    }
+    if (!(mpModel->mObjStatus & nDDOModel::SEQ_OST_FREE04) && !mpModel->isObjStatusOld(nDDOModel::SEQ_OST_FREE04)) {
+        isStart = false;
+    }
+    if (isStart) {
+        mpOcdCtrl->reqOcdApplyForce(nObjCondition::OCD_BAD_SLEEP_CHANCE_TIME, nObjCondition::OCD_REASON_HIT, -1.0f);
+        resetActiveTimer();
+    }
+}
 
 inline void* cOcdBadDarkDef::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cOcdBadDarkDef::DTI)->memAlloc(sz, align, ::cOcdBadDarkDef::DTI.::MtDTI::getID());

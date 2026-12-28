@@ -18,8 +18,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTbl2ChatMacro::getDTI() const {
-    return cTbl2ChatMacro::DTI;
+inline cTbl2ChatMacro::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTbl2ChatMacro::MyDTI cTbl2ChatMacro::DTI("cTbl2ChatMacro", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rTbl2ChatMacro::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTbl2ChatMacro::MyDTI rTbl2ChatMacro::DTI("rTbl2ChatMacro", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cTbl2ChatMacro::MyDTI::newInstance() const {
+    return new (16u) cTbl2ChatMacro;
 }
 
 void* cTbl2ChatMacro::operator new(size_t sz, u32 align) {
@@ -43,18 +51,6 @@ void cTbl2ChatMacro::copy(cTbl2ChatMacro* pSrc) {
     }
 }
 
-inline cTbl2ChatMacro::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTbl2ChatMacro::MyDTI cTbl2ChatMacro::DTI("cTbl2ChatMacro", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cTbl2ChatMacro::MyDTI::newInstance() const {
-    return new (16u) cTbl2ChatMacro;
-}
-
-const MtDTI& rTbl2ChatMacro::getDTI() const {
-    return rTbl2ChatMacro::DTI;
-}
-
 bool rTbl2ChatMacro::loadData(MtDataReader& in, cTbl2ChatMacro* pData) {
     MT_CHAR str[64] = {};
     in.readString(str, 63u);
@@ -64,20 +60,24 @@ bool rTbl2ChatMacro::loadData(MtDataReader& in, cTbl2ChatMacro* pData) {
     return true;
 }
 
+MtObject* rTbl2ChatMacro::MyDTI::newInstance() const {
+    return new (16u) rTbl2ChatMacro;
+}
+
+const MtDTI& cTbl2ChatMacro::getDTI() const {
+    return cTbl2ChatMacro::DTI;
+}
+
+const MtDTI& rTbl2ChatMacro::getDTI() const {
+    return rTbl2ChatMacro::DTI;
+}
+
 MT_CTSTR rTbl2ChatMacro::getExt() const {
     return "tcm";
 }
 
 u32 rTbl2ChatMacro::getDataVersion() const {
     return 256;
-}
-
-inline rTbl2ChatMacro::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTbl2ChatMacro::MyDTI rTbl2ChatMacro::DTI("rTbl2ChatMacro", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rTbl2ChatMacro::MyDTI::newInstance() const {
-    return new (16u) rTbl2ChatMacro;
 }
 
 template cTbl2ChatMacro* rTbl2<cTbl2ChatMacro>::getData(unsigned int);

@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::ContentListGetReqCtx::getDTI() const {
-    return nCaplink::ContentListGetReqCtx::DTI;
+inline nCaplink::ContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::ContentListGetReqCtx::MyDTI nCaplink::ContentListGetReqCtx::DTI("ContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
+
+MtObject* nCaplink::ContentListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ContentListGetReqCtx;
 }
 
 void* nCaplink::ContentListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -113,14 +117,6 @@ void nCaplink::ContentListGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::ContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ContentListGetReqCtx::MyDTI nCaplink::ContentListGetReqCtx::DTI("ContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
-
-MtObject* nCaplink::ContentListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ContentListGetReqCtx;
 }
 
 void nCaplink::ContentListGetReqCtx::JsonParser::beginArray() {
@@ -316,5 +312,9 @@ void nCaplink::ContentListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ContentListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ContentListGetReqCtx::getDTI() const {
+    return nCaplink::ContentListGetReqCtx::DTI;
 }
 

@@ -157,9 +157,130 @@ inline void* cTalkStateJobMaster::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "rArchiveListArray.h"
+#include "rJobMasterCtrl.h"
+#include "sArchiveManager.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sTalkManager.h"
+
+inline void cTalkStateJobMaster::requestLoadArchive(MT_CTSTR arc_name) {
+    if (mTicket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(mTicket);
+        mTicket = sArchiveManager::INVALID_TICKET;
+    }
+    mTicket = sArchiveManager::getInstance()->IssueTicket();
+    if (mTicket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->addTagEx(mTicket, rArchiveListArray::convTagId(arc_name));
+        sArchiveManager::getInstance()->attestationTicket(mTicket);
+    }
+}
+
+inline void cTalkStateJobMaster::requestSEJob(u32 se_id) {
+    const ARC_TAGID arc_tag = rArchiveListArray::convTagId("se_id_job");
+    const ARC_SEARCHID search_id = rArchiveListArray::convSearchId("RES_ID_ID_JOB_SRQR");
+    rSoundRequest* pSeRes = static_cast<rSoundRequest*>(sArchiveManager::getInstance()->createRes(arc_tag, search_id, 128, false));
+    if (pSeRes != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pSeRes, se_id, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+        pSeRes->release();
+    }
+}
+
+inline void cTalkStateJobMaster::routineCheckJobReleaseInit() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getReportJobOrderProgress(static_cast<u8>(mJobId))) {
+        setRno0(3, 0);
+    } else {
+        setRno0(4, 0);
+    }
+}
+
+inline void cTalkStateJobMaster::routineCheckJobReleaseWait() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_REPORT_JOB_ORDER_PROGRESS) != sNetworkExt::NET_STAT_REQ) {
+        setRno0(4, 0);
+    }
+}
+
+inline void cTalkStateJobMaster::routineFirstTalkDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) { setRno0(10, 0); }
+}
+
+inline void cTalkStateJobMaster::routineInit() {
+    cJobMasterCtrl* pData = sQuestManagerExt::getInstance()->getJobMasterCtrlData(mJobId);
+    if (pData == nullptr) {
+        talkEnd();
+        return;
+    }
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaMasterInfo(pData->mAreaId);
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestGetJobChangeList(true);
+    setRno0(1, 0);
+}
+
+inline void cTalkStateJobMaster::routineJobLevelOverDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) { setRno0(19, 0); }
+}
+
+inline void cTalkStateJobMaster::routineJobOrderDisp() {
+    if (sTalkManager::getInstance()->isEndGUISingleton()) { setRno0(13, 0); }
+}
+
+inline void cTalkStateJobMaster::routineJobReleaseTalkDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        jobReleaseAnnounce(mJobId);
+        setRno0(7, 0);
+    }
+}
+
+inline void cTalkStateJobMaster::routineJobReleaseTalkEnd() {
+    if (mTicket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(mTicket);
+        mTicket = sArchiveManager::INVALID_TICKET;
+    }
+    talkEnd();
+}
+
+inline void cTalkStateJobMaster::routineMainDisp() {
+    if (sTalkManager::getInstance()->isEndGUISingleton()) { setRno0(34, 0); }
+}
+
+inline void cTalkStateJobMaster::routineMainStartDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) { setRno0(22, 0); }
+}
+
+inline void cTalkStateJobMaster::routineMainStartEnd() {
+    sGame::getInstance()->getJobMasterInfo()->onJobMasterSkillTalked(mJobId);
+    setRno0(32, 0);
+}
+
+inline void cTalkStateJobMaster::routineReleaseEnd() {
+    if (mTicket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(mTicket);
+        mTicket = sArchiveManager::INVALID_TICKET;
+    }
+    setRno0(32, 0);
+}
+
+inline void cTalkStateJobMaster::routineReleaseInit() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillData(mJobId) != nullptr) {
+        if (sArchiveManager::getInstance()->isTicketLoadFinish(mTicket)) { setRno0(30, 0); }
+    }
+}
+
+inline void cTalkStateJobMaster::routineReleaseTalkDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) { setRno0(28, 0); }
+}
+
+inline void cTalkStateJobMaster::routineReportInit() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getReportJobOrderProgress(static_cast<u8>(mJobId))) { setRno0(24, 0); } else { setRno0(25, 0); }
+}
+
+inline void cTalkStateJobMaster::routineReportWait() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_REPORT_JOB_ORDER_PROGRESS) != sNetworkExt::NET_STAT_REQ) { setRno0(25, 0); }
+}
+
+inline void cTalkStateJobMaster::routineTraningDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) { setRno0(16, 0); }
+}
 
 inline MtAllocator* cTalkStateJobMaster::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStateJobMaster::DTI);

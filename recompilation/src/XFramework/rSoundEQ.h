@@ -224,6 +224,14 @@ inline u32 rSoundEQ::cEQData::getEQId() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline u32 rSoundEQ::cEQData::getEQCategory() {
+    return mCategory;
+}
+
+inline sSound::EQParameter* rSoundEQ::cEQData::getEQData() {
+    return &mEQData;
+}
+
 inline void rSoundEQ::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundEQ::DTI)->memFree(p_addr);
 }

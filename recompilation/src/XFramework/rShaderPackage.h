@@ -159,6 +159,24 @@ inline rShaderPackage::rShaderPackage() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline bool rShaderPackage::isExist(u32 id) const {
+    // unproven
+    if (id == 0) {
+        return false;
+    }
+    const SHADER_TABLE* ptbl = mpCore->ptable[id & (TABLE_SIZE - 1)];
+    while (ptbl != nullptr) {
+        if (static_cast<u32>(ptbl->id) == id) {
+            return true;
+        }
+        if (ptbl->next == 0) {
+            break;
+        }
+        ptbl = &mpCore->tables[ptbl->next];
+    }
+    return false;
+}
+
 inline void* rShaderPackage::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rShaderPackage::DTI)->memAlloc(sz, align, ::rShaderPackage::DTI.::MtDTI::mID);
 }

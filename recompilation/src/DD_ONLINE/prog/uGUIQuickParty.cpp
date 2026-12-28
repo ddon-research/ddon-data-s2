@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIQuickParty::getDTI() const {
-    return uGUIQuickParty::DTI;
+inline uGUIQuickParty::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuickParty::MyDTI uGUIQuickParty::DTI("uGUIQuickParty", &::uGUIBase::DTI, 2256ul, 0u, 0u);
+
+MtObject* uGUIQuickParty::MyDTI::newInstance() const {
+    return new (16u) uGUIQuickParty;
 }
 
 void* uGUIQuickParty::operator new(size_t sz, u32 align) {
@@ -59,6 +63,9 @@ void uGUIQuickParty::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQuickParty::updateWait);
 }
 
+void uGUIQuickParty::updateWait() {
+}
+
 void uGUIQuickParty::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -72,14 +79,7 @@ void uGUIQuickParty::move() {
     this->uGUIBase::move();
 }
 
-void uGUIQuickParty::updateWait() {
-}
-
-inline uGUIQuickParty::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQuickParty::MyDTI uGUIQuickParty::DTI("uGUIQuickParty", &::uGUIBase::DTI, 2256ul, 0u, 0u);
-
-MtObject* uGUIQuickParty::MyDTI::newInstance() const {
-    return new (16u) uGUIQuickParty;
+const MtDTI& uGUIQuickParty::getDTI() const {
+    return uGUIQuickParty::DTI;
 }
 

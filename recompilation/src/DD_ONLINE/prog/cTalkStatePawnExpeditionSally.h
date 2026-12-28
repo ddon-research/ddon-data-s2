@@ -124,6 +124,11 @@ inline void* cTalkStatePawnExpeditionSally::operator new(size_t sz, void* p_addr
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+
+inline void cTalkStatePawnExpeditionSally::reqPawnParty() {
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionGetSallyInfo();
+}
 
 inline MtAllocator* cTalkStatePawnExpeditionSally::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStatePawnExpeditionSally::DTI);

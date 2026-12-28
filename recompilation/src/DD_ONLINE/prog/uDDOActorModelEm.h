@@ -103,6 +103,32 @@ inline rDDOModelMontageEm* uDDOActorModelEm::getDDOMontage() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpSoftBody.h"
+
+inline MtAllocator* uDDOActorModelEm::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uDDOActorModelEm::DTI);
+}
+
+inline void* uDDOActorModelEm::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uDDOActorModelEm::DTI.::MtDTI::getID());
+}
+
+inline void uDDOActorModelEm::pauseEquipSoftBody(bool isPause) {
+    if (mpSoftBody != nullptr) {
+        mpSoftBody->setPause(isPause);
+    }
+}
+
+inline uDDOActorModelEm::uDDOActorModelEm() : mpSoftBody(nullptr), mprDeformWeightMap(nullptr) {
+    mEnemyId = 0;
+    mMontageId = -1;
+    mpDDOMontage = nullptr;
+    mSoftBodyPause = false;
+    mSoftBodyPauseOld = false;
+    mChainActive = false;
+    mChainActiveOld = false;
+    createComponent();
+}
 
 inline void uDDOActorModelEm::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uDDOActorModelEm::DTI)->memFree(p_addr);

@@ -33,8 +33,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpErosionEnemySmall::getDTI() const {
-    return cpErosionEnemySmall::DTI;
+inline cpErosionEnemySmall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpErosionEnemySmall::MyDTI cpErosionEnemySmall::DTI("cpErosionEnemySmall", &::cpErosionEnemyBase::DTI, 232ul, 0u, 0u);
+
+inline cpErosionSuperEnemySmall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpErosionSuperEnemySmall::MyDTI cpErosionSuperEnemySmall::DTI("cpErosionSuperEnemySmall", &::cpErosionEnemySmall::DTI, 232ul, 0u, 0u);
+
+MtObject* cpErosionEnemySmall::MyDTI::newInstance() const {
+    return new (16u) cpErosionEnemySmall;
 }
 
 void* cpErosionEnemySmall::operator new(size_t sz, u32 align) {
@@ -66,6 +74,47 @@ void cpErosionEnemySmall::setup() {
     mErosionActiveTimerMax = sEnemyManager::getInstance()->getEmAdjustParam(nEnemy::EM_ADJUST_EROSION_FRAME);
 }
 
+void cpErosionEnemySmall::setupBeforeContext(bool initSet) {
+    cpErosionEnemyBase::setupBeforeContext(initSet);
+    u32 initErosionLevel = 0;
+    if (mpEnemy->getCtrl() != nullptr && mpEnemy->getCtrl()->mCtrlType == 32) {
+        uControlEnemy* pEmCtrl = static_cast<uControlEnemy*>(mpEnemy->getCtrl());
+        initErosionLevel = pEmCtrl->getErosionMode();
+        if (initErosionLevel > 1) {
+            initErosionLevel = 1;
+        }
+    }
+    setErosionSmallMode(static_cast<nErosionEnemySmall::EROSION_SMALL_MODE>(initErosionLevel));
+    if (mpErosionSmallInfoRes != nullptr && mpErosionSmallInfoRes->getDataNum() != 0) {
+        const cErosionSmallInfoRes* pData = mpErosionSmallInfoRes->getData(0);
+        if (pData != nullptr) {
+            if (mErosionSmallMode == nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE) {
+                mErosionScaleRate = pData->getScaleActiveRate();
+            } else {
+                cEmRandomCtrl randomCtrl;
+                mErosionScaleRate = randomCtrl.makeRandomErosionScale(pData->getScaleInActiveMax(), pData->getScaleInActiveMin(), mpEnemy);
+            }
+        }
+    }
+}
+
+void cpErosionEnemySmall::setupContextErosion(bool recvFlag, bool initSet) {
+    if (recvFlag) {
+        return;
+    }
+    switch (getErosionSmallMode()) {
+    case nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE:
+        reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_1, nErosionEnemyBase::EROSION_LEVEL_NONE, true, false);
+        break;
+    case nErosionEnemySmall::EROSION_SMALL_MODE_NORMAL:
+        reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_NONE, nErosionEnemyBase::EROSION_LEVEL_NONE, true, false);
+        break;
+    default:
+        return;
+    }
+    mpErosionCheckedNode = mpEnemy->getObjCollisionPtr()->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(mpEnemy), 2, false, cHitNode::INVALID_OWNER_ID);
+}
+
 void cpErosionEnemySmall::kill() {
     static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 505u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
     this->cpErosionEnemyBase::kill();
@@ -82,6 +131,10 @@ void cpErosionEnemySmall::kill() {
     }
     mpErosionSmallInfoRes->release();
     mpErosionSmallInfoRes = nullptr;
+}
+
+void cpErosionEnemySmall::updatePtr() {
+    this->cpErosionEnemyBase::updatePtr();
 }
 
 void cpErosionEnemySmall::update() {
@@ -133,53 +186,183 @@ void cpErosionEnemySmall::update() {
     }
 }
 
-void cpErosionEnemySmall::updatePtr() {
-    this->cpErosionEnemyBase::updatePtr();
+void cpErosionEnemySmall::checkReciveMsg() {
+    if (mpEnemy->isMaster()) {
+        return;
+    }
+    nErosionEnemyBase::EROSION_LEVEL level = getErosionCurrentLevel();
+    bool t0 = cContextInterface::isCustomWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter, static_cast<u16>(2048));
+    if (level != nErosionEnemyBase::EROSION_LEVEL_NONE) {
+        if (!t0) {
+            reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_NONE, getErosionCurrentLevel(), false, true);
+        }
+    } else {
+        if (t0) {
+            reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_1, getErosionCurrentLevel(), false, true);
+        }
+    }
+}
+
+void cpErosionEnemySmall::updateErosionMode() {
+    if (getErosionSmallMode() == nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE) {
+        if (getErosionCurrentLevel() == nErosionEnemyBase::EROSION_LEVEL_NONE) {
+            if (mpEnemy->isMaster()) {
+                if (!isErosionCancelStatus(true)) {
+                    reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_1, getErosionCurrentLevel(), false, false);
+                }
+            }
+        }
+    } else {
+        if (getErosionSmallMode() == nErosionEnemySmall::EROSION_SMALL_MODE_NORMAL) {
+            if (mpEnemy->getThinkMode() == 1) {
+                if (!mpEnemy->isReturnTerritoryFlag()) {
+                    if (getErosionCurrentLevel() != nErosionEnemyBase::EROSION_LEVEL_NONE) {
+                        if (0.0f >= mErosionActiveTimer) {
+                            if (mpEnemy->isMaster()) {
+                                reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_NONE, getErosionCurrentLevel(), false, false);
+                            } else {
+                                mErosionActiveTimer = 0.1f;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 void cpErosionEnemySmall::updateEfcHandle() {
     this->cpErosionEnemyBase::updateEfcHandle();
 }
 
-void cpErosionEnemySmall::setupBeforeContext(bool initSet) {
-    cpErosionEnemyBase::setupBeforeContext(initSet);
-    u32 initErosionLevel = 0;
-    if (mpEnemy->getCtrl() != nullptr && mpEnemy->getCtrl()->mCtrlType == 32) {
-        uControlEnemy* pEmCtrl = static_cast<uControlEnemy*>(mpEnemy->getCtrl());
-        initErosionLevel = pEmCtrl->getErosionMode();
-        if (initErosionLevel > 1) {
-            initErosionLevel = 1;
+void cpErosionEnemySmall::setErosionSmallInfoRes(rErosionSmallInfoRes* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionSmallInfoRes != nullptr) {
+        mpErosionSmallInfoRes->release();
+        mpErosionSmallInfoRes = nullptr;
+    }
+    mpErosionSmallInfoRes = pRes;
+    pRes->addRef();
+    if (mpErosionSmallInfoRes->getDataNum() == 0) {
+        return;
+    }
+    const cErosionSmallInfoRes* pData = pRes->getData(0u);
+    if (pData == nullptr) {
+        return;
+    }
+    f32 t0 = pData->getCancelWaitTimer();
+    mErosionCancelWaitTimerMax = t0;
+    mErosionCancelWaitTimer = mErosionCancelWaitTimerMax;
+    mErosionCancelTimerMax = pData->getCancelTimer() - t0;
+    if (1.1920929e-7f >= mErosionCancelTimerMax) {
+        mErosionCancelTimerMax = 300.0f;
+    }
+}
+
+f32 cpErosionEnemySmall::getEnemyErosionScaleRate() const {
+    return mErosionScaleRate;
+}
+
+bool cpErosionEnemySmall::callbackErosionCancel(cHitInfoAfter* pHitInfo) {
+    if (this->cpErosionEnemyBase::callbackErosionCancel(pHitInfo)) {
+        if (mErosionCancelStatus == nErosionEnemySmall::EROSION_SMALL_STATUS_NORMAL) {
+            mErosionCancelStatus = nErosionEnemySmall::EROSION_SMALL_STATUS_CANCEL_WAIT;
+            mErosionCancelTimer = mErosionCancelTimerMax;
+            mErosionCancelWaitTimer = mErosionCancelWaitTimerMax;
+        }
+        return true;
+    } else {
+        return false;
+    }
+}
+
+bool cpErosionEnemySmall::isErosionCancelStatus(bool isCheckOcdCnacel) const {
+    if (!this->cpErosionEnemyBase::isErosionCancelStatus(isCheckOcdCnacel)) {
+        return mErosionCancelStatus != nErosionEnemySmall::EROSION_SMALL_STATUS_NORMAL;
+    } else {
+        return true;
+    }
+}
+
+void cpErosionEnemySmall::callbackChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    cpErosionEnemyBase::callbackChangeErosionCurrentLevel(level, oldLevel, initSet);
+    changeErosionLevelEffect(level, oldLevel, initSet);
+    changeErosionLevelCollision(level, oldLevel, false);
+    changeErosionLevelSound(level, oldLevel, initSet);
+    reqChangeErosionRealLevel(level, oldLevel, initSet, false);
+    if (mpEnemy->isMaster()) {
+        if (level == nErosionEnemyBase::EROSION_LEVEL_NONE) {
+            mpEnemy->mContextInterface.subCustomWork(0x800);
+        } else {
+            mpEnemy->mContextInterface.addCustomWork(0x800);
         }
     }
-    setErosionSmallMode(static_cast<nErosionEnemySmall::EROSION_SMALL_MODE>(initErosionLevel));
-    if (mpErosionSmallInfoRes != nullptr && mpErosionSmallInfoRes->getDataNum() != 0) {
-        const cErosionSmallInfoRes* pData = mpErosionSmallInfoRes->getData(0);
-        if (pData != nullptr) {
-            if (mErosionSmallMode == nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE) {
-                mErosionScaleRate = pData->getScaleActiveRate();
+    if (level != nErosionEnemyBase::EROSION_LEVEL_NONE) {
+        if (getErosionCancelStatus() != nErosionEnemySmall::EROSION_SMALL_STATUS_NORMAL) {
+            setErosionCancelStatus(nErosionEnemySmall::EROSION_SMALL_STATUS_NORMAL);
+            mErosionCancelTimer = mErosionCancelTimerMax;
+            mErosionCancelWaitTimer = mErosionCancelWaitTimerMax;
+        }
+        cpShakeCtrl* pCpShakeCtrl = mpEnemy->mpShakeCtrl;
+        if (pCpShakeCtrl != nullptr) {
+            pCpShakeCtrl->shake(1, mpEnemy->getWorldMatrix(-1).m[2], 0);
+        }
+    }
+    mpEnemy->callbackChangeErosionCurrentLevel(level, oldLevel);
+    mErosionActiveTimer = mErosionActiveTimerMax;
+}
+
+void cpErosionEnemySmall::changeErosionLevelCollision(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    killErosionLinpunNode();
+    if (mpErosionCheckNode != nullptr) {
+        mpEnemy->getObjCollisionPtr()->killNode(mpErosionCheckNode);
+    }
+    mpErosionCheckNode = nullptr;
+    if (level == nErosionEnemyBase::EROSION_LEVEL_1) {
+        cpObjCollisionBase* t0 = mpEnemy->getObjCollisionPtr();
+        mpErosionLinpunNode = t0->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), 1, false, 0xFFFFFFFFu);
+        cpObjCollisionBase* t1 = mpEnemy->getObjCollisionPtr();
+        mpErosionCheckNode = t1->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), 3, false, 0xFFFFFFFFu);
+        if (!mpEnemy->uDDOModel::mIsHumanEnemy) {
+            mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
+        }
+    } else {
+        if (!mpEnemy->uDDOModel::mIsHumanEnemy) {
+            mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
+        }
+    }
+}
+
+void cpErosionEnemySmall::changeErosionLevelSound(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    if (oldLevel == nErosionEnemyBase::EROSION_LEVEL_NONE) {
+        if (level != nErosionEnemyBase::EROSION_LEVEL_NONE) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 360u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
+            if (!initSet) {
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 361u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
+            }
+        }
+    } else {
+        if (level == nErosionEnemyBase::EROSION_LEVEL_NONE) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 505u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
+            if (mpEnemy->isDead()) {
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 508u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
             } else {
-                cEmRandomCtrl randomCtrl;
-                mErosionScaleRate = randomCtrl.makeRandomErosionScale(pData->getScaleInActiveMax(), pData->getScaleInActiveMin(), mpEnemy);
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 507u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
+            }
+            if (!initSet) {
+                if (!mpEnemy->isDead()) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 506u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
+                }
             }
         }
     }
 }
 
-void cpErosionEnemySmall::setupContextErosion(bool recvFlag, bool initSet) {
-    if (recvFlag) {
-        return;
-    }
-    switch (getErosionSmallMode()) {
-    case nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE:
-        reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_1, nErosionEnemyBase::EROSION_LEVEL_NONE, true, false);
-        break;
-    case nErosionEnemySmall::EROSION_SMALL_MODE_NORMAL:
-        reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_NONE, nErosionEnemyBase::EROSION_LEVEL_NONE, true, false);
-        break;
-    default:
-        return;
-    }
-    mpErosionCheckedNode = mpEnemy->getObjCollisionPtr()->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(mpEnemy), 2, false, cHitNode::INVALID_OWNER_ID);
+void cpErosionEnemySmall::callbackChangeErosionRealLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    this->cpErosionEnemyBase::callbackChangeErosionRealLevel(level, oldLevel, initSet);
+    mpEnemy->callbackChangeErosionRealLevel(level, oldLevel);
 }
 
 bool cpErosionEnemySmall::isErosionRegionActiveAll() const {
@@ -260,74 +443,6 @@ void cpErosionEnemySmall::callbackChecked(cHitInfo* pHitInfo) {
     }
 }
 
-bool cpErosionEnemySmall::callbackErosionCancel(cHitInfoAfter* pHitInfo) {
-    if (this->cpErosionEnemyBase::callbackErosionCancel(pHitInfo)) {
-        if (mErosionCancelStatus == nErosionEnemySmall::EROSION_SMALL_STATUS_NORMAL) {
-            mErosionCancelStatus = nErosionEnemySmall::EROSION_SMALL_STATUS_CANCEL_WAIT;
-            mErosionCancelTimer = mErosionCancelTimerMax;
-            mErosionCancelWaitTimer = mErosionCancelWaitTimerMax;
-        }
-        return true;
-    } else {
-        return false;
-    }
-}
-
-void cpErosionEnemySmall::setErosionSmallInfoRes(rErosionSmallInfoRes* pRes) {
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpErosionSmallInfoRes != nullptr) {
-        mpErosionSmallInfoRes->release();
-        mpErosionSmallInfoRes = nullptr;
-    }
-    mpErosionSmallInfoRes = pRes;
-    pRes->addRef();
-    if (mpErosionSmallInfoRes->getDataNum() == 0) {
-        return;
-    }
-    const cErosionSmallInfoRes* pData = pRes->getData(0u);
-    if (pData == nullptr) {
-        return;
-    }
-    f32 t0 = pData->getCancelWaitTimer();
-    mErosionCancelWaitTimerMax = t0;
-    mErosionCancelWaitTimer = mErosionCancelWaitTimerMax;
-    mErosionCancelTimerMax = pData->getCancelTimer() - t0;
-    if (1.1920929e-7f >= mErosionCancelTimerMax) {
-        mErosionCancelTimerMax = 300.0f;
-    }
-}
-
-f32 cpErosionEnemySmall::getEnemyErosionScaleRate() const {
-    return mErosionScaleRate;
-}
-
-bool cpErosionEnemySmall::isErosionCancelStatus(bool isCheckOcdCnacel) const {
-    if (!this->cpErosionEnemyBase::isErosionCancelStatus(isCheckOcdCnacel)) {
-        return mErosionCancelStatus != nErosionEnemySmall::EROSION_SMALL_STATUS_NORMAL;
-    } else {
-        return true;
-    }
-}
-
-void cpErosionEnemySmall::checkReciveMsg() {
-    if (mpEnemy->isMaster()) {
-        return;
-    }
-    nErosionEnemyBase::EROSION_LEVEL level = getErosionCurrentLevel();
-    bool t0 = cContextInterface::isCustomWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter, static_cast<u16>(2048));
-    if (level != nErosionEnemyBase::EROSION_LEVEL_NONE) {
-        if (!t0) {
-            reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_NONE, getErosionCurrentLevel(), false, true);
-        }
-    } else {
-        if (t0) {
-            reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_1, getErosionCurrentLevel(), false, true);
-        }
-    }
-}
-
 void cpErosionEnemySmall::activeteErosion() {
     nErosionEnemySmall::EROSION_SMALL_MODE t0 = mErosionSmallMode;
     nErosionEnemyBase::EROSION_LEVEL t1 = getErosionCurrentLevel();
@@ -360,100 +475,8 @@ void cpErosionEnemySmall::activeteErosion() {
     }
 }
 
-void cpErosionEnemySmall::updateErosionMode() {
-    if (getErosionSmallMode() == nErosionEnemySmall::EROSION_SMALL_MODE_SOURCE) {
-        if (getErosionCurrentLevel() == nErosionEnemyBase::EROSION_LEVEL_NONE) {
-            if (mpEnemy->isMaster()) {
-                if (!isErosionCancelStatus(true)) {
-                    reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_1, getErosionCurrentLevel(), false, false);
-                }
-            }
-        }
-    } else {
-        if (getErosionSmallMode() == nErosionEnemySmall::EROSION_SMALL_MODE_NORMAL) {
-            if (mpEnemy->getThinkMode() == 1) {
-                if (!mpEnemy->isReturnTerritoryFlag()) {
-                    if (getErosionCurrentLevel() != nErosionEnemyBase::EROSION_LEVEL_NONE) {
-                        if (0.0f >= mErosionActiveTimer) {
-                            if (mpEnemy->isMaster()) {
-                                reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL_NONE, getErosionCurrentLevel(), false, false);
-                            } else {
-                                mErosionActiveTimer = 0.1f;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void cpErosionEnemySmall::callbackChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
-    DDON_STUB("cpErosionEnemySmall::callbackChangeErosionCurrentLevel")
-    /* stub */
-}
-
-void cpErosionEnemySmall::callbackChangeErosionRealLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
-    this->cpErosionEnemyBase::callbackChangeErosionRealLevel(level, oldLevel, initSet);
-    mpEnemy->callbackChangeErosionRealLevel(level, oldLevel);
-}
-
-void cpErosionEnemySmall::changeErosionLevelCollision(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
-    killErosionLinpunNode();
-    if (mpErosionCheckNode != nullptr) {
-        mpEnemy->getObjCollisionPtr()->killNode(mpErosionCheckNode);
-    }
-    mpErosionCheckNode = nullptr;
-    if (level == nErosionEnemyBase::EROSION_LEVEL_1) {
-        cpObjCollisionBase* t0 = mpEnemy->getObjCollisionPtr();
-        mpErosionLinpunNode = t0->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), 1, false, 0xFFFFFFFFu);
-        cpObjCollisionBase* t1 = mpEnemy->getObjCollisionPtr();
-        mpErosionCheckNode = t1->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), 3, false, 0xFFFFFFFFu);
-        if (!mpEnemy->uDDOModel::mIsHumanEnemy) {
-            mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
-        }
-    } else {
-        if (!mpEnemy->uDDOModel::mIsHumanEnemy) {
-            mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
-        }
-    }
-}
-
-void cpErosionEnemySmall::changeErosionLevelSound(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
-    if (oldLevel == nErosionEnemyBase::EROSION_LEVEL_NONE) {
-        if (level != nErosionEnemyBase::EROSION_LEVEL_NONE) {
-            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 360u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
-            if (!initSet) {
-                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 361u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
-            }
-        }
-    } else {
-        if (level == nErosionEnemyBase::EROSION_LEVEL_NONE) {
-            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 505u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
-            if (mpEnemy->isDead()) {
-                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 508u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
-            } else {
-                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 507u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
-            }
-            if (!initSet) {
-                if (!mpEnemy->isDead()) {
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 506u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
-                }
-            }
-        }
-    }
-}
-
-inline cpErosionEnemySmall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpErosionEnemySmall::MyDTI cpErosionEnemySmall::DTI("cpErosionEnemySmall", &::cpErosionEnemyBase::DTI, 232ul, 0u, 0u);
-
-MtObject* cpErosionEnemySmall::MyDTI::newInstance() const {
-    return new (16u) cpErosionEnemySmall;
-}
-
-const MtDTI& cpErosionSuperEnemySmall::getDTI() const {
-    return cpErosionSuperEnemySmall::DTI;
+MtObject* cpErosionSuperEnemySmall::MyDTI::newInstance() const {
+    return new (16u) cpErosionSuperEnemySmall;
 }
 
 void* cpErosionSuperEnemySmall::operator new(size_t sz, u32 align) {
@@ -464,11 +487,11 @@ cpErosionSuperEnemySmall::cpErosionSuperEnemySmall() {
     mErosionSmallType = nErosionEnemySmall::EROSION_TYPE_SMALL_SUPER;
 }
 
-inline cpErosionSuperEnemySmall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cpErosionEnemySmall::getDTI() const {
+    return cpErosionEnemySmall::DTI;
+}
 
-cpErosionSuperEnemySmall::MyDTI cpErosionSuperEnemySmall::DTI("cpErosionSuperEnemySmall", &::cpErosionEnemySmall::DTI, 232ul, 0u, 0u);
-
-MtObject* cpErosionSuperEnemySmall::MyDTI::newInstance() const {
-    return new (16u) cpErosionSuperEnemySmall;
+const MtDTI& cpErosionSuperEnemySmall::getDTI() const {
+    return cpErosionSuperEnemySmall::DTI;
 }
 

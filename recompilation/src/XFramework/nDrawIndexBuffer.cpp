@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::IndexBuffer::getDTI() const {
-    return nDraw::IndexBuffer::DTI;
+inline nDraw::IndexBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::IndexBuffer::MyDTI nDraw::IndexBuffer::DTI("nDraw::IndexBuffer", &::nDraw::Buffer::DTI, 56ul, 0u, 0u);
+
+MtObject* nDraw::IndexBuffer::MyDTI::newInstance() const {
+    return new (16u) nDraw::IndexBuffer(0u, nDraw::USAGE_DEFAULT, nullptr);
 }
 
 void* nDraw::IndexBuffer::operator new(size_t sz, u32 align) {
@@ -31,12 +35,6 @@ nDraw::IndexBuffer::IndexBuffer(u32 size, nDraw::USAGE_TYPE usage, const void* p
     ::memcpy(t0, pinitvalues, size);
 }
 
-void nDraw::IndexBuffer::suspend() {
-}
-
-void nDraw::IndexBuffer::resume() {
-}
-
 void* nDraw::IndexBuffer::map(nDraw::MAP_TYPE type) {
     return mpBuffer;
 }
@@ -52,11 +50,13 @@ nDraw::IndexBuffer::~IndexBuffer() {
     mpIndexBuffer = nullptr;
 }
 
-inline nDraw::IndexBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void nDraw::IndexBuffer::suspend() {
+}
 
-nDraw::IndexBuffer::MyDTI nDraw::IndexBuffer::DTI("nDraw::IndexBuffer", &::nDraw::Buffer::DTI, 56ul, 0u, 0u);
+void nDraw::IndexBuffer::resume() {
+}
 
-MtObject* nDraw::IndexBuffer::MyDTI::newInstance() const {
-    return new (16u) nDraw::IndexBuffer(0u, nDraw::USAGE_DEFAULT, nullptr);
+const MtDTI& nDraw::IndexBuffer::getDTI() const {
+    return nDraw::IndexBuffer::DTI;
 }
 

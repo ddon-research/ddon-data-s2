@@ -65,7 +65,16 @@ endif()
 ddon_list_failed_units(failed-units ALL OPTIONS ${ddon_list_options})
 ddon_name_failed_units(ddon_units IN failed-units)
 
-add_library(ddon_reconstruction STATIC $<TARGET_OBJECTS:ddon_units>)
+# The game replaces the C++ library's `operator new` and `delete` (MtMemory.cpp)
+# with ones that ask its own allocators. A program that runs here keeps the
+# host's, which its library calls before those allocators stand: the unit is
+# compiled with the others, and its object stays out of the library.
+set(ddon_library_objects "$<TARGET_OBJECTS:ddon_units>")
+if(DDON_RUNS_HERE)
+  set(ddon_library_objects
+    "$<FILTER:$<TARGET_OBJECTS:ddon_units>,EXCLUDE,/src/MT/MtMemory[.]cpp[.]>")
+endif()
+add_library(ddon_reconstruction STATIC ${ddon_library_objects})
 set_target_properties(ddon_reconstruction PROPERTIES LINKER_LANGUAGE CXX)
 target_link_libraries(ddon_reconstruction PUBLIC ddon_platform)
 add_dependencies(ddon_reconstruction failed-units)

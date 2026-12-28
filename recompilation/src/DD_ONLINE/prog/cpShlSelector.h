@@ -185,6 +185,11 @@ inline void* cpShlSelector::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline cShlParamCompSelector::~cShlParamCompSelector() {
+    // unproven
+    mShlComponent.deleteAll(true);
+}
+
 inline void* cShlParamCompList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamCompList::DTI)->memAlloc(sz, align, ::cShlParamCompList::DTI.::MtDTI::getID());
 }

@@ -75,6 +75,10 @@ public:
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 cSetInfoEnemy::getSubGroupNo() const {
+    return this->mSubGroupNo;
+}
+
 inline void* cSetInfoEnemy::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSetInfoEnemy::DTI)->memAlloc(sz, align, ::cSetInfoEnemy::DTI.::MtDTI::getID());
 }

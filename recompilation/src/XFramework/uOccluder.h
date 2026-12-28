@@ -110,6 +110,11 @@ inline void* uOccluderMover::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uOccluder::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uOccluder::DTI);
+}
+
 inline void uOccluder::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uOccluder::DTI)->memFree(p_addr);
 }

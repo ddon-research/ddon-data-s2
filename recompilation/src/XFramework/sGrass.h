@@ -280,8 +280,44 @@ inline sGrass* sGrass::getInstance() {
 #include "../MT/MtMemoryAllocator.h"
 #include "cDraw.h"
 
+inline f32 sGrass::getBias() const {
+    return mPointMapBias;
+}
+
+inline nDraw::Texture* sGrass::getDepthMap() const {
+    return mpDepth;
+}
+
+inline MtArray* sGrass::getGrass() {
+    return &mGrass;
+}
+
+inline MtVector4 sGrass::getHalfPixel() const {
+    return mPointMapHalfPixel;
+}
+
+inline MtVector4 sGrass::getHalfSize() const {
+    return mPointMapHalfSize;
+}
+
+inline nDraw::Texture* sGrass::getLightMaskMap() const {
+    return mpTarget;
+}
+
+inline const MtMatrix& sGrass::getPoinViewProj(u32 vno) const {
+    return mPointViewProj[vno];
+}
+
+inline bool sGrass::isFlushed() const {
+    return mFlush;
+}
+
 inline void sGrass::set4VertexBuffer(cDraw* pdraw) const {
     pdraw->setVertexBuffer(0, mp4VertexBuffer, 4, 0);
+}
+
+inline void sGrass::set6PointIndexBuffer(cDraw* pdraw) const {
+    pdraw->setIndexBuffer(mp6PointIndexBuffer, 0);
 }
 
 inline void sGrass::setIndexBuffer(cDraw* pdraw) const {

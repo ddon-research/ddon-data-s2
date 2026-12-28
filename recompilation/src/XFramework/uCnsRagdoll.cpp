@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCnsRagdoll::getDTI() const {
-    return uCnsRagdoll::DTI;
+inline uCnsRagdoll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsRagdoll::MyDTI uCnsRagdoll::DTI("uCnsRagdoll", &::uConstraint::DTI, 288ul, 0u, 2u);
+
+MtObject* uCnsRagdoll::MyDTI::newInstance() const {
+    return new (16u) uCnsRagdoll;
 }
 
 uCnsRagdoll::uCnsRagdoll() {
@@ -38,20 +42,22 @@ uCnsRagdoll::~uCnsRagdoll() {
     mpCnsRagdollRes = nullptr;
 }
 
-void uCnsRagdoll::draw(cDraw* pDraw) {
-}
-
-void uCnsRagdoll::setResource(cResource* pRes) {
-}
-
-cResource* uCnsRagdoll::getResource() {
-    return mpCnsRagdollRes;
-}
-
 void uCnsRagdoll::createProperty(MtPropertyList& s) {
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "Joint", reinterpret_cast<MT_MFUNC>(&::uCnsRagdoll::getJoint), reinterpret_cast<MT_MFUNC>(&::uCnsRagdoll::setJointForProperty), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mMat", &mMat, 0u, 0u);
+}
+
+static auto ddon_emit_0x01b67a20 __attribute__((used)) = &uCnsRagdoll::getJoint;
+
+void uCnsRagdoll::setJointForProperty(u32 JntNo) {
+    uModel* t0 = getModel();
+    if (!uConstraint::checkJointNo(t0, static_cast<s32>(JntNo))) {
+        return;
+    }
+    removeConstraint(t0, mJoint);
+    setConstraint(t0, static_cast<s32>(JntNo));
+    mJoint = static_cast<s32>(JntNo);
 }
 
 MtUI* uCnsRagdoll::createUI(MtProperty& prop) {
@@ -70,7 +76,21 @@ bool uCnsRagdoll::setJoint(u32 JntNo) {
     }
 }
 
-static auto ddon_emit_0x01b67a20 __attribute__((used)) = &uCnsRagdoll::getJoint;
+void uCnsRagdoll::remove() {
+    removeConstraint(getModel(), mJoint);
+}
+
+void uCnsRagdoll::update() {
+    remove();
+    s32 t0 = mJoint;
+    uModel* t1 = getModel();
+    if (!uConstraint::checkJointNo(t1, t0)) {
+        return;
+    }
+    removeConstraint(t1, mJoint);
+    setConstraint(t1, t0);
+    mJoint = t0;
+}
 
 void uCnsRagdoll::move() {
     this->uConstraint::move();
@@ -119,38 +139,18 @@ void uCnsRagdoll::adjust(uModel::Joint* joint, uModel* model) {
     joint->mWmat.m[2] *= Scale.z;
 }
 
-void uCnsRagdoll::remove() {
-    removeConstraint(getModel(), mJoint);
+void uCnsRagdoll::draw(cDraw* pDraw) {
 }
 
-void uCnsRagdoll::update() {
-    remove();
-    s32 t0 = mJoint;
-    uModel* t1 = getModel();
-    if (!uConstraint::checkJointNo(t1, t0)) {
-        return;
-    }
-    removeConstraint(t1, mJoint);
-    setConstraint(t1, t0);
-    mJoint = t0;
+void uCnsRagdoll::setResource(cResource* pRes) {
 }
 
-void uCnsRagdoll::setJointForProperty(u32 JntNo) {
-    uModel* t0 = getModel();
-    if (!uConstraint::checkJointNo(t0, static_cast<s32>(JntNo))) {
-        return;
-    }
-    removeConstraint(t0, mJoint);
-    setConstraint(t0, static_cast<s32>(JntNo));
-    mJoint = static_cast<s32>(JntNo);
+const MtDTI& uCnsRagdoll::getDTI() const {
+    return uCnsRagdoll::DTI;
 }
 
-inline uCnsRagdoll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsRagdoll::MyDTI uCnsRagdoll::DTI("uCnsRagdoll", &::uConstraint::DTI, 288ul, 0u, 2u);
-
-MtObject* uCnsRagdoll::MyDTI::newInstance() const {
-    return new (16u) uCnsRagdoll;
+cResource* uCnsRagdoll::getResource() {
+    return mpCnsRagdollRes;
 }
 
 inline void* uCnsRagdoll::operator new(size_t sz, u32 align) {

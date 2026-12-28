@@ -166,14 +166,74 @@ f32 MtCollision::sqrDistance(const MtRay& ray0, const MtRay& ray1, f32* pRay0_t,
     return distSq;
 }
 
-__attribute__((weak)) f32 MtCollision::sqrDistance(const MtRay& ray, const MtLineSegment& ls, f32* pRay_t, f32* pLS_t, f32 FlatCheckEpsilon) {
-    DDON_STUB("MtCollision::sqrDistance")
-    return {};
+f32 MtCollision::sqrDistance(const MtRay& ray, const MtLineSegment& ls, f32* pRay_t, f32* pLS_t, f32 FlatCheckEpsilon) {
+    MtVector3 dir = ls.p1 - ls.p0;
+    dir = dir.normalizeFast();
+    const f32 ls_len = (ls.p1 - ls.p0).innerProduct(dir);
+    const MtVector3 pq = ray.from - ls.p0;
+    const MtVector3 qp = ls.p0 - ray.from;
+    const f32 ip = dir.innerProduct(ray.dir);
+    const f32 pqVq = pq.innerProduct(dir);
+    const f32 qpVp = qp.innerProduct(ray.dir);
+    const f32 ip2 = 1.0f - ip * ip;
+    f32 s = 0.0f;
+    f32 t = 0.0f;
+    f32 distSq = -1.0f;
+    if (ip2 <= FlatCheckEpsilon) {
+        if (ls.p0.innerProduct(ray.dir) > ls.p1.innerProduct(ray.dir)) {
+            distSq = sqrDistance(ray, ls.p0, &s);
+            t = 0.0f;
+        } else {
+            distSq = sqrDistance(ray, ls.p1, &s);
+            t = ls_len;
+        }
+    } else {
+        const f32 d = 1.0f / ip2;
+        s = (qpVp + pqVq * ip) * d;
+        t = (pqVq + qpVp * ip) * d;
+        if (t > ls_len) {
+            if ((ls.p1 - ray.from).innerProduct(ray.dir) < 0.0f) {
+                distSq = sqrDistance(ls, ray.from, t);
+                s = 0.0f;
+            } else {
+                distSq = sqrDistance(ray, ls.p1, &s);
+                t = ls_len;
+            }
+        } else if (t < 0.0f) {
+            if (qpVp < 0.0f) {
+                distSq = sqrDistance(ls, ray.from, t);
+                s = 0.0f;
+            } else {
+                distSq = sqrDistance(ray, ls.p0, &s);
+                t = 0.0f;
+            }
+        }
+        if (s < 0.0f) {
+            distSq = sqrDistance(ls, ray.from, t);
+            s = 0.0f;
+        }
+    }
+    if (distSq < 0.0f) {
+        const MtVector3 Ps = ray.from + ray.dir * s;
+        const MtVector3 Qt = ls.p0 + dir * t;
+        distSq = (Ps - Qt).lengthSq();
+    }
+    if (pRay_t != nullptr) {
+        *pRay_t = s;
+    }
+    if (pLS_t != nullptr) {
+        *pLS_t = t;
+    }
+    return distSq;
 }
 
-__attribute__((weak)) f32 MtCollision::sqrDistance(const MtLineSegment& ls, const MtVector3& pos, f32* pLS_t) {
-    DDON_STUB("MtCollision::sqrDistance")
-    return {};
+f32 MtCollision::sqrDistance(const MtLineSegment& ls, const MtVector3& pos, f32* pLS_t) {
+    f32 t;
+    const f32 distSq = sqrDistance(ls, pos, t);
+    if (pLS_t != nullptr) {
+        *pLS_t = t;
+    }
+    return distSq;
 }
 
 __attribute__((weak)) f32 MtCollision::sqrDistance(const MtLineSegment& ls, const MtLine& line, f32* pLS_t, f32* pLine_t, f32 FlatCheckEpsilon) {
@@ -295,9 +355,17 @@ f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtVector3& pos) {
     return (pos - npos).lengthSq();
 }
 
-f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtLineSegment& ls) {
-    f32 line_t;
-    return MtCollision::sqrDistance(aabb, ls, &line_t);
+f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtVector3& pos, MtVector3& NearPos) {
+    MtVector3 npos = pos;
+    if (pos.x < aabb.minpos.x) npos.x = aabb.minpos.x;
+    if (pos.x > aabb.maxpos.x) npos.x = aabb.maxpos.x;
+    if (pos.y < aabb.minpos.y) npos.y = aabb.minpos.y;
+    if (pos.y > aabb.maxpos.y) npos.y = aabb.maxpos.y;
+    if (pos.z < aabb.minpos.z) npos.z = aabb.minpos.z;
+    if (pos.z > aabb.maxpos.z) npos.z = aabb.maxpos.z;
+    const MtVector3 diff = pos - npos;
+    NearPos = npos;
+    return diff.lengthSq();
 }
 
 f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtLine& line, f32* pLine_t) {
@@ -347,36 +415,91 @@ f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtRay& ray, f32* pRay_t) 
     return dist_min;
 }
 
+f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtLineSegment& ls) {
+    f32 line_t;
+    return MtCollision::sqrDistance(aabb, ls, &line_t);
+}
+
 __attribute__((weak)) f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtLineSegment& ls, f32* pLS_t) {
     DDON_STUB("MtCollision::sqrDistance")
     return {};
 }
 
-f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtVector3& pos, MtVector3& NearPos) {
-    MtVector3 npos = pos;
-    if (pos.x < aabb.minpos.x) npos.x = aabb.minpos.x;
-    if (pos.x > aabb.maxpos.x) npos.x = aabb.maxpos.x;
-    if (pos.y < aabb.minpos.y) npos.y = aabb.minpos.y;
-    if (pos.y > aabb.maxpos.y) npos.y = aabb.maxpos.y;
-    if (pos.z < aabb.minpos.z) npos.z = aabb.minpos.z;
-    if (pos.z > aabb.maxpos.z) npos.z = aabb.maxpos.z;
-    const MtVector3 diff = pos - npos;
-    NearPos = npos;
-    return diff.lengthSq();
+f32 MtCollision::sqrDistance(const MtOBB& obb, const MtVector3& pos, MtVector3& NearPos) {
+    const MtAABB lOBB(-obb.extent, obb.extent);
+    const MtMatrix matInv = obb.coord.inverse();
+    const MtVector3 lPos = pos.transform(matInv);
+    MtVector3 lNearPos;
+    const f32 distSq = sqrDistance(lOBB, lPos, lNearPos);
+    NearPos = lNearPos.transform(obb.coord);
+    return distSq;
 }
 
-__attribute__((weak)) f32 MtCollision::sqrDistance(const MtOBB& obb, const MtVector3& pos, MtVector3& NearPos) {
-    DDON_STUB("MtCollision::sqrDistance")
-    return {};
-}
-
-__attribute__((weak)) f32 MtCollision::sqrDistance(const MtTriangle& tri, const MtVector3& pos) {
-    DDON_STUB("MtCollision::sqrDistance")
-    return {};
+f32 MtCollision::sqrDistance(const MtTriangle& tri, const MtVector3& pos) {
+    u32 vid = getCoGId(tri, pos, nullptr, nullptr, nullptr);
+    f32 distSq = 0.0f;
+    switch (vid) {
+    case 1: {
+        MtLineSegment ls(tri.p0, tri.p1);
+        f32 t;
+        distSq = sqrDistance(ls, pos, t);
+        break;
+    }
+    case 4: {
+        MtLineSegment ls(tri.p1, tri.p2);
+        f32 t;
+        distSq = sqrDistance(ls, pos, t);
+        break;
+    }
+    case 2: {
+        MtLineSegment ls(tri.p2, tri.p0);
+        f32 t;
+        distSq = sqrDistance(ls, pos, t);
+        break;
+    }
+    case 3: {
+        MtVector3 vec = pos - tri.p0;
+        distSq = vec.lengthSq();
+        break;
+    }
+    case 5: {
+        MtVector3 vec = pos - tri.p1;
+        distSq = vec.lengthSq();
+        break;
+    }
+    case 6: {
+        MtVector3 vec = pos - tri.p2;
+        distSq = vec.lengthSq();
+        break;
+    }
+    case 0: {
+        MtVector3 v01 = tri.p1 - tri.p0;
+        MtVector3 v02 = tri.p2 - tri.p0;
+        MtVector3 normal = v02.outerProduct(v01);
+        normal = normal.normalizeFast();
+        MtPlane plane(normal, tri.p0);
+        distSq = plane.getNormalFast().innerProduct(pos) + plane.dist;
+        distSq = distSq * distSq;
+        break;
+    }
+    }
+    return distSq;
 }
 
 __attribute__((weak)) f32 MtCollision::sqrDistance(const MtTriangle& tri, const MtLineSegment& ls, f32* pLS_t) {
     DDON_STUB("MtCollision::sqrDistance")
     return {};
+}
+
+inline f32 MtCollision::sqrDistance(const MtLineSegment& ls, const MtVector3& pos, f32& LS_t) {
+    // unproven
+    const MtVector3 t1 = ls.p1 - ls.p0;
+    const MtVector3 t2 = pos - ls.p0;
+    const MtVector3 t3 = t1.normalizeFast();
+    const f32 t4 = t1.innerProduct(t3);
+    const f32 t5 = t2.innerProduct(t3);
+    LS_t = t4 < t5 ? t4 : t5;
+    LS_t = LS_t > 0.0f ? LS_t : 0.0f;
+    return (t2 - t3 * LS_t).lengthSq();
 }
 

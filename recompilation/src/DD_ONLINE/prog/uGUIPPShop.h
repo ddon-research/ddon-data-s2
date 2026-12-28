@@ -625,6 +625,9 @@ inline uGUIPPShop::cScrollJobInfoList::cScrollJobInfoList() : uGUIBase::cScrollL
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "cPlayPointInfo.h"
+#include "uGUIPopDetail01.h"
 
 inline uGUIPPShop::cItemInfo* uGUIPPShop::getCurrentItemInfo() {
     if (mpItemControl != nullptr) {
@@ -636,10 +639,267 @@ inline uGUIPPShop::cItemInfo* uGUIPPShop::getCurrentItemInfo() {
     return nullptr;
 }
 
+inline uGUIPPShop::cJobInfo* uGUIPPShop::getCurrentJobInfo() {
+    if (mpJobControl != nullptr) {
+        cScrollJobInfoList* pInfo = static_cast<cScrollJobInfoList*>(mJobScrollbar.getInfo(mpJobControl->getCurrentPos()));
+        if (pInfo != nullptr) {
+            return pInfo->mpJobInfo;
+        }
+    }
+    return nullptr;
+}
+
+inline s32 uGUIPPShop::getItemListInstNo() {
+    s32 pos = mpItemControl != nullptr ? mpItemControl->getCurrentPos() : 0;
+    for (u32 i = 0; i < ITEM_LIST_INST_MAX; i++) {
+        if (mItemInst[i].mIndex == pos) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+inline u32 uGUIPPShop::getItemListSyncNum(u8 idx) {
+    for (u32 i = 0; i < mItemSyncList.length(); i++) {
+        if (mItemSyncList[i]->mIdx == idx) {
+            return mItemSyncList[i]->mpList->length();
+        }
+    }
+    return 0;
+}
+
+inline uGUIPPShop::cJobInfo* uGUIPPShop::getJobInfo(u8 jobId) {
+    for (u8 i = 0; i < mJobInfo.length(); i++) {
+        cJobInfo* pInfo = mJobInfo[i];
+        if (pInfo != nullptr && pInfo->mId == jobId) {
+            return pInfo;
+        }
+    }
+    return nullptr;
+}
+
+inline s32 uGUIPPShop::getJobListInstNo() {
+    s32 pos = mpJobControl != nullptr ? mpJobControl->getCurrentPos() : 0;
+    for (u32 i = 0; i < JOB_LIST_INST_MAX; i++) {
+        if (mJobInst[i].mIndex == pos) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+inline bool uGUIPPShop::isBuyCheck() {
+    cItemInfo* pItem = getCurrentItemInfo();
+    if (pItem == nullptr) {
+        return false;
+    }
+    cJobInfo* pJob = getCurrentJobInfo();
+    if (pJob == nullptr) {
+        return false;
+    }
+    if (pJob->mLevel < mJobLevelCap) {
+        return false;
+    }
+    if (pItem->mUnableReason != 0) {
+        return false;
+    }
+    if (pJob->mPp < pItem->mPrice) {
+        return false;
+    }
+    return true;
+}
+
+inline bool uGUIPPShop::isItemListSync(u8 idx) {
+    for (u32 i = 0; i < mItemSyncList.length(); i++) {
+        if (mItemSyncList[i]->mIdx == idx) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void uGUIPPShop::reloadJobPlayPoint() {
+    cPlayPointInfo* pPP = sGame::getInstance()->getPlayPointInfo();
+    if (pPP == nullptr) {
+        return;
+    }
+    MtTypedArray<cPlayPointInfo::cPlayPoint>& list = pPP->getPlayPointList();
+    for (u32 i = 0; i < list.length(); i++) {
+        cJobInfo* pInfo = getJobInfo(list[i]->mJobId);
+        if (pInfo != nullptr) {
+            pInfo->mPp = list[i]->mPlayPoint;
+        }
+    }
+}
+
+inline void uGUIPPShop::reloadShopLineup() {
+    for (u32 i = 0; i < 14; i++) {
+        if (mItemInst[i].mIndex >= 0 && mItemInst[i].mIndex < mItemScrollbar.length()) {
+            cScrollItemInfoList* pInfo = static_cast<cScrollItemInfoList*>(mItemScrollbar.getInfo(mItemInst[i].mIndex));
+            setupScrollItemDisp(&mItemInst[i], pInfo);
+        }
+    }
+}
+
+inline void uGUIPPShop::setupFocus(s32 focus) {
+    mFocus = focus;
+    switch (focus) {
+    case UI_FOCUS_JOB:
+        if (mpJobControl != nullptr) { mpJobControl->clrCtrlF(cControl::CTRLF_DISABLEKEY); }
+        if (mpItemControl != nullptr) { mpItemControl->orCtrlF(cControl::CTRLF_DISABLEKEY); }
+        if (mpJobControl != nullptr) { mpJobControl->setFocus(true); }
+        if (mpItemControl != nullptr) { mpItemControl->setFocus(true); }
+        break;
+    case UI_FOCUS_ITEM:
+        if (mpJobControl != nullptr) { mpJobControl->orCtrlF(cControl::CTRLF_DISABLEKEY); }
+        if (mpItemControl != nullptr) { mpItemControl->clrCtrlF(cControl::CTRLF_DISABLEKEY); }
+        if (mpJobControl != nullptr) { mpJobControl->setFocus(true); }
+        if (mpItemControl != nullptr) { mpItemControl->setFocus(true); }
+        break;
+    case UI_FOCUS_DIALOG:
+        if (mpJobControl != nullptr) { mpJobControl->orCtrlF(cControl::CTRLF_DISABLEKEY); }
+        if (mpItemControl != nullptr) { mpItemControl->orCtrlF(cControl::CTRLF_DISABLEKEY); }
+        if (mpJobControl != nullptr) { mpJobControl->setFocus(false); }
+        if (mpItemControl != nullptr) { mpItemControl->setFocus(false); }
+        break;
+    }
+}
+
+inline void uGUIPPShop::setupItemDetail(u32 ItemId) {
+    if (mpPopDetail == nullptr) {
+        return;
+    }
+    mpPopDetail->setDraw(false);
+    rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(ItemId);
+    if (pParam != nullptr) {
+        mpPopDetail->setItemParam(nullptr, pParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+        mpPopDetail->setDraw(true);
+    }
+}
+
+inline void uGUIPPShop::startBuyRequest() {
+    if (mBuyList.length() != 0) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIPPShop::requestShopBuy);
+            mServerCommandStatusRsv = cNetGameServer::COM_PLAY_POINT_SHOP_BUY;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIPPShop::callbackShopBuy);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIPPShop::requestShopBuy);
+            mServerCommandStatus = cNetGameServer::COM_PLAY_POINT_SHOP_BUY;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIPPShop::callbackShopBuy);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    }
+}
+
+inline void uGUIPPShop::updateIndicator() {
+    if (isRequestServerMove()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqDispCommIndicator();
+    }
+}
+
+inline void uGUIPPShop::updateItemList() {
+    uGUIBase::cReferenceUIVlCursor* pCur = mJobScrollbar.getCursor();
+    if (pCur->getPosition() != pCur->getPosTarget()) {
+        pCur->update();
+    }
+}
+
+inline void uGUIPPShop::updateItemListCursor(b8 isOperate) {
+    uGUIBase::cReferenceUIVlCursor* pCur = mItemScrollbar.getCursor();
+    if (isOperate) {
+        s32 idx = getItemListInstNo();
+        if (idx >= 0) {
+            pCur->setCtrlPos(mpItemControl != nullptr ? mpItemControl->getCurrentPos() : 0, false);
+            if (mItemInst[idx].mInst.pInst != nullptr) {
+                mItemScrollbar.setFocusCursor(true);
+            }
+        }
+    } else {
+        mItemScrollbar.setFocusCursor(false);
+    }
+}
+
+inline void uGUIPPShop::updateJobList() {
+    uGUIBase::cReferenceUIVlCursor* pCur = mItemScrollbar.getCursor();
+    if (pCur->getPosition() != pCur->getPosTarget()) {
+        pCur->update();
+    }
+}
+
+inline void uGUIPPShop::updateJobListCursor(b8 isOperate) {
+    uGUIBase::cReferenceUIVlCursor* pCur = mJobScrollbar.getCursor();
+    if (isOperate) {
+        s32 idx = getJobListInstNo();
+        if (idx >= 0) {
+            pCur->setCtrlPos(mpJobControl != nullptr ? mpJobControl->getCurrentPos() : 0, false);
+            if (mJobInst[idx].mInst.pInst != nullptr) {
+                mJobScrollbar.setFocusCursor(true);
+            }
+        }
+    } else {
+        mJobScrollbar.setFocusCursor(false);
+        s32 idx = getJobListInstNo();
+        if (idx >= 0) {
+            pCur->setCtrlPos(mpJobControl != nullptr ? mpJobControl->getCurrentPos() : 0, false);
+            pCur->setVisible(true);
+        }
+    }
+}
+
 inline uGUIPPShop::ItemInst::ItemInst() : pNull(nullptr), pInst(nullptr), pName(nullptr), pPrice(nullptr), pStock(nullptr) {
 }
 
 inline uGUIPPShop::JobInst::JobInst() : pNull(nullptr), pInst(nullptr), pLevelNum(nullptr), pPPNum(nullptr), pPP(nullptr) {
+}
+
+inline uGUIPPShop::cBuyInfo::cBuyInfo(u8 jobId, u32 lineupId, u8 num, u8 storageType, u32 price) : mJobId(jobId), mLineupId(lineupId), mNum(num), mStorageType(storageType), mPrice(price) {
+}
+
+inline MtAllocator* uGUIPPShop::cBuyInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uGUIPPShop::cItemInfo::cItemInfo(u32 lineupId, u32 itemId, u32 price, b8 isLimit, b8 isSelect, u32 reason) : mLineupId(lineupId), mItemId(itemId), mPrice(price), mIsCountLimit(isLimit), mIsSelectStorage(isSelect), mUnableReason(reason) {
+}
+
+inline MtAllocator* uGUIPPShop::cItemInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uGUIPPShop::cItemListSync::cItemListSync(u8 idx, MtTypedArray<uGUIPPShop::cItemInfo>* plist) : mIdx(idx), mpList(plist) {
+}
+
+inline uGUIPPShop::cJobInfo::cJobInfo(u8 id, u8 idx, u32 pp, u32 level) : mId(id), mIdx(idx), mPp(pp), mLevel(level) {
+}
+
+inline MtAllocator* uGUIPPShop::cJobInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uGUIPPShop::cScrollItemInfoList::cScrollItemInfoList(f32 Top, f32 Bottom) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+    mpItemInfo = nullptr;
+}
+
+inline MtAllocator* uGUIPPShop::cScrollItemInfoList::getAllocator() {
+    
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uGUIPPShop::cScrollJobInfoList::cScrollJobInfoList(f32 Top, f32 Bottom) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+    mpJobInfo = nullptr;
+}
+
+inline MtAllocator* uGUIPPShop::cScrollJobInfoList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline void* uGUIPPShop::operator new(size_t sz, u32 align) {

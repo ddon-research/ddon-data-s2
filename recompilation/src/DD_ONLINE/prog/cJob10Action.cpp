@@ -14,6 +14,7 @@
 #include "cAction.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
+#include "cGeneralPoint.h"
 #include "cHumanActId.h"
 #include "cHumanAction.h"
 #include "cHumanActionClimb.h"
@@ -59,92 +60,729 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cJob010Custom01AirStrike::getDTI() const {
-    return cJob010Custom01AirStrike::DTI;
+MtObject* cJob10NormalAttackBase::MyDTI::newInstance() const {
+    return new (16u) cJob10NormalAttackBase;
 }
 
-void cJob010Custom01AirStrike::init() {
-    this->cHumanCustomBase::init();
-    getCustomSkillIDAndLevelFromActNo(4096u);
-    setCstmResource(mCustomSkillID);
-    mpHuman->setCstmMotionListJobBank2(mCustomSkillID);
-    if (mpHuman->getActionRequestPtr() != nullptr) {
-        mpModel->getActionRequestPtr()->mEndAction = 25;
-        mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
-    }
-    mIsDispShl = false;
-    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-    mpHuman->mpJob10->setJob10Motion(1129u, true, 0u, -1.0f, 0.0f, 1.0f);
-    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-    mIsOnJumpParam = false;
+void cJob10NormalAttackBase::init() {
+    this->cHumanActBase::init();
 }
 
-__attribute__((weak)) void cJob010Custom01AirStrike::move() {
-    DDON_STUB("cJob010Custom01AirStrike::move")
-    /* stub */
+void cJob10NormalAttackBase::move() {
+    this->cHumanActBase::move();
 }
 
-void cJob010Custom01AirStrike::final() {
+void cJob10NormalAttackBase::final() {
     this->cHumanActBase::final();
-    resetCstmResource();
-    mpHuman->resetCstmMotionListJobBank2();
-}
-
-MtObject* cJob010Custom01AirStrike::MyDTI::newInstance() const {
-    return new (16u) cJob010Custom01AirStrike;
-}
-
-const MtDTI& cJob010Custom01MoreJump::getDTI() const {
-    return cJob010Custom01MoreJump::DTI;
-}
-
-void cJob010Custom01MoreJump::init() {
-    this->cHumanCustomBase::init();
-    getCustomSkillIDAndLevelFromActNo(4096u);
-    setCstmResource(mCustomSkillID);
-    mpHuman->setCstmMotionListJobBank2(mCustomSkillID);
-    if (mpHuman->getActionRequestPtr() != nullptr) {
-        mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
-        mpModel->getActionRequestPtr()->mEndAction = 25;
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
     }
-    mpHuman->mpJob10->setJob10Motion(1130u, false, 1u, -1.0f, 0.0f, 1.0f);
-    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-    mIsOnJumpParam = false;
-    mJumpParamCtrl.addInitialize(mpHuman, 1u, 11u, true);
+    mpHuman->mpJob10->isJob10ActionEnd = true;
 }
 
-void cJob010Custom01MoreJump::move() {
-    this->cHumanCustomBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 2ul;
+MtObject* cJob10AttackS::MyDTI::newInstance() const {
+    return new (16u) cJob10AttackS;
+}
+
+void cJob10AttackS::init() {
+    cJob10NormalAttackBase::init();
+    u32 mot_no = 0;
+    if (mpHuman->getActMgrPtr() != nullptr) {
+        const cActParam* pActParam = mpHuman->getActMgrPtr()->getActParam();
+        if (pActParam != nullptr) {
+            mot_no = pActParam->getParam0();
+        }
+    }
+    if (mpHuman->mpJob10 != nullptr) {
+        mpHuman->mpJob10->setJob10Motion(mot_no, true, 0, -1.0f, 0.0f, 1.0f);
+    }
+}
+
+void cJob10AttackS::move() {
+    this->cHumanActBase::move();
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
     mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
-    if (!mIsOnJumpParam) {
-        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-            if (mpHuman->getActionRequestPtr() != nullptr) {
-                mpHuman->getActionRequestPtr()->mLandAction = 4098;
+    u32 nowAct = mpActMgr->getActionNo();
+    if (mpHuman->isMaster()) {
+        if (nowAct == 8192) {
+            if (nHumanActUtility::cheakSequence(*mpHuman, 10u, 1u, MOT_BASE)) {
+                f32 t0 = mpHuman->getJobAdjustParam(61u);
+                f32 angle = nHumanActUtility::getAttackAngleY4(*mpHuman, 0.7853982f);
+                mpHuman->mpRotateCtrl->setFinalAngleY(angle, 0.017453294f * t0);
+                if (isActionMotionEnd(MOT_BASE)) {
+                    endActionNoSend();
+                }
+            } else {
+                if (isActionMotionEnd(MOT_BASE)) {
+                    endActionNoSend();
+                }
             }
+        } else {
+            if (isActionMotionEnd(MOT_BASE)) {
+                endActionNoSend();
+            }
+        }
+    } else {
+        if (isActionMotionEnd(MOT_BASE)) {
+            endActionNoSend();
+        }
+    }
+}
+
+void cJob10AttackS::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10AttackSFinish::MyDTI::newInstance() const {
+    return new (16u) cJob10AttackSFinish;
+}
+
+void cJob10AttackSFinish::init() {
+    cJob10NormalAttackBase::init();
+    u32 mot_no = 0;
+    if (mpHuman->getActMgrPtr() != nullptr) {
+        const cActParam* pActParam = mpHuman->getActMgrPtr()->getActParam();
+        if (pActParam != nullptr) {
+            mot_no = pActParam->getParam0();
+        }
+    }
+    if (mpHuman->mpJob10 != nullptr) {
+        mpHuman->mpJob10->setJob10Motion(mot_no, true, 0, -1.0f, 0.0f, 1.0f);
+    }
+}
+
+void cJob10AttackSFinish::move() {
+    this->cHumanActBase::move();
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
+    mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endActionNoSend();
+}
+
+void cJob10AttackSFinish::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10Dodge::MyDTI::newInstance() const {
+    return new (16u) cJob10Dodge;
+}
+
+void cJob10Dodge::init() {
+    cJob10NormalAttackBase::init();
+    u32 motNo = nHuman::MOT_JOB10_DODGE;
+    mIsBoost = false;
+    if (mpHuman->mpJob10 != nullptr && mpHuman->mpJob10->isBoosting()) {
+        mIsBoost = true;
+        motNo = nHuman::MOT_JOB10_BOOST_DODGE;
+    }
+    mIsRotManual = false;
+    mSpeed = 30.0f;
+    mSpeed = mpHuman->getJobAdjustParam(1);
+    if (mIsBoost) {
+        mSpeed = mpHuman->getJobAdjustParam(2);
+    }
+    mAbilityRate = 1.0f;
+    f32 job10Rate = 1.0f;
+    s32 level;
+    s32 param;
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0113, level, param, 0)) {
+        job10Rate = mpHuman->getJobAdjustParam(71);
+        if (mIsBoost) {
+            job10Rate = mpHuman->getJobAdjustParam(72);
+        }
+        mAbilityRate = 1.0f + job10Rate * (static_cast<f32>(param) / 100.0f - 1.0f);
+    }
+    mSpeed *= mAbilityRate;
+    mpHuman->mVelocity = mpHuman->getFinalQuat().getDirection() * mSpeed;
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1, nHuman::SEQ_SEQ_CNT0);
+    mpModel->setDDOMotion(motNo, true, 1, -1.0f, 0.0f, 1.0f);
+    mpHuman->setPawnEscapeInvincible();
+}
+
+void cJob10Dodge::move() {
+    cJob10NormalAttackBase::move();
+    mpHuman->mObjStatus |= 0x40000001ul;
+    s32 ab_lv;
+    s32 ab_param;
+    if (mpHuman->getContextPlayerInfo() != nullptr) {
+        if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0355, ab_lv, ab_param, 0u)) {
+            f32 ab_value = static_cast<f32>(ab_param) / 100.0f;
+            mpHuman->getStaminaCtrl().setExtDecreaseRate(ab_value * mpHuman->getStaminaCtrl().getExtDecreaseRate());
+        }
+    }
+    if (mpHuman->isMaster()) {
+        if (!mIsRotManual) {
+            if (!mpHuman->mpRotateCtrl->isBusy()) {
+                mIsRotManual = true;
+            }
+        } else {
+            f32 rotSpeed = getRotSpeed();
+            f32 angle;
+            if (mpHuman->getInputPtr()->mMoveInfo.type != 0) {
+                angle = mpHuman->getInputPtr()->mMoveInfo.angle;
+            } else {
+                angle = mpHuman->mpRotateCtrl->getFinalAngleY();
+            }
+            mpHuman->mpRotateCtrl->setFinalAngleY(angle, rotSpeed * 0.0174532942f);
+        }
+    }
+    f32 accel;
+    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+        accel = mpHuman->getJobAdjustParam(7u);
+        if (mIsBoost) {
+            accel = mpHuman->getJobAdjustParam(8u);
+        }
+    } else {
+        accel = mpHuman->getJobAdjustParam(5u);
+        if (mIsBoost) {
+            accel = mpHuman->getJobAdjustParam(6u);
+        }
+    }
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+    accel *= mAbilityRate;
+    mSpeed = nDDOMath::accelerate(mSpeed, -(accel * mpHuman->getDeltaTime()));
+    f32 tmpY = mpHuman->mVelocity.y;
+    if (mSpeed > 0.0f) {
+        mpHuman->mVelocity = mpHuman->mQuat.getDirection() * mSpeed;
+        mpHuman->mVelocity.y = tmpY;
+    } else {
+        mpHuman->mVelocity = MtVector3::Zero;
+        mpHuman->mVelocity.y = tmpY;
+    }
+}
+
+void cJob10Dodge::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10AirAttackS::MyDTI::newInstance() const {
+    return new (16u) cJob10AirAttackS;
+}
+
+void cJob10AirAttackS::init() {
+    this->cHumanActBase::init();
+    mIsOnJumpParam = false;
+    mpHuman->mpJob10->setJob10Motion(1049u, true, 0u, 5.0f, 0.0f, 1.0f);
+    mIsCanLand = false;
+    mpHuman->getActionRequestPtr()->mEndAction = 25;
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 10u);
+}
+
+void cJob10AirAttackS::move() {
+    this->cHumanActBase::move();
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 2ul;
+    if (mIsOnJumpParam) {
+        mJumpParamCtrl.updateParam(mpHuman);
+    } else {
+        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+            mJumpParamCtrl.initializeY(mpHuman, 1u, 0u);
             mIsOnJumpParam = true;
         }
     }
-    mJumpParamCtrl.updateParam(mpHuman);
     mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+    if (!mIsCanLand) {
+        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+            mIsCanLand = true;
+        }
+    }
+    mpHuman->mIsLandActJudge = true;
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
     }
     endAction();
 }
 
-void cJob010Custom01MoreJump::final() {
+void cJob10AirAttackS::final() {
     this->cHumanActBase::final();
-    resetCstmResource();
-    mpHuman->resetCstmMotionListJobBank2();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
 }
 
-MtObject* cJob010Custom01MoreJump::MyDTI::newInstance() const {
-    return new (16u) cJob010Custom01MoreJump;
+MtObject* cJob10AirAttackL::MyDTI::newInstance() const {
+    return new (16u) cJob10AirAttackL;
 }
 
-const MtDTI& cJob10ActCustom01::getDTI() const {
-    return cJob10ActCustom01::DTI;
+void cJob10AirAttackL::init() {
+    this->cHumanActBase::init();
+    mIsFall = false;
+    mIsOnJumpParam = false;
+    mpHuman->mpJob10->setJob10Motion(1050u, true, 0u, 5.0f, 0.0f, 1.0f);
+    if (mpHuman->getActionRequestPtr() != nullptr) {
+        mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
+    }
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+}
+
+void cJob10AirAttackL::move() {
+    this->cHumanActBase::move();
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 2ul;
+    mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
+    mpHuman->mIsFallSpeedLimitEnable = false;
+    bool t0 = mIsOnJumpParam;
+    s32 t1 = mpHuman->getSequenceCtrlPtr()->getSequenceCount(0);
+    if (t0) {
+        if (t1 > 1) {
+            if (!mIsFall) {
+                mJumpParamCtrl.initializeG(mpHuman, 1u, 2u);
+                mpHuman->getActionRequestPtr()->mLandAction = 8201;
+                mIsFall = true;
+            }
+        }
+        mJumpParamCtrl.updateParam(mpHuman);
+        mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+    } else {
+        if (t1 > 0) {
+            mJumpParamCtrl.initializeY(mpHuman, 1u, 1u);
+            mIsOnJumpParam = true;
+        }
+    }
+}
+
+void cJob10AirAttackL::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10AirAttackLLand::MyDTI::newInstance() const {
+    return new (16u) cJob10AirAttackLLand;
+}
+
+void cJob10AirAttackLLand::init() {
+    cJob10NormalAttackBase::init();
+    mNowHeightPower = mpHuman->mpAltitudeFallCtrl->getLastHeigthLevel(-mpHuman->getJobAdjustParam(33), -mpHuman->getJobAdjustParam(34));
+    u32 motNo = nHuman::MOT_JOB10_AIR_ATTACK_3;
+    if (mNowHeightPower == cpAltitudeFallCtrl::HEIGHT_LEVEL_2) {
+        motNo = nHuman::MOT_JOB10_AIR_ATTACK_4;
+    } else if (mNowHeightPower == cpAltitudeFallCtrl::HEIGHT_LEVEL_3) {
+        motNo = nHuman::MOT_JOB10_AIR_ATTACK_5;
+    }
+    mpHuman->mpJob10->setJob10Motion(motNo, true, 0, 5.0f, 0.0f, 1.0f);
+    mNowHeightPower = 0;
+    mpModel->mVelocity = MtVector3::Zero;
+    mpModel->mAcceleration = MtVector3::AxisY * -2.0f;
+}
+
+void cJob10AirAttackLLand::move() {
+    this->cHumanActBase::move();
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
+    mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cJob10AirAttackLLand::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10ClimbAttack::MyDTI::newInstance() const {
+    return new (16u) cJob10ClimbAttack;
+}
+
+void cJob10ClimbAttack::preInit() {
+    this->cAction::preInit();
+}
+
+void cJob10ClimbAttack::init() {
+    this->cHumanActEnemyClimbBase::init();
+    mpHuman->mpJob10->setJob10Motion(1064u, true, 0u, 5.0f, 0.0f, 1.0f);
+    setInterpolatePos4AtkAct(*mpHuman, 20.0f);
+    mpHuman->getActionRequestPtr()->mEndAction = 8207;
+    mIsReserve = false;
+    mMotionSpeed = 1.0f;
+}
+
+void cJob10ClimbAttack::move() {
+    cHumanActBase::move();
+    mpHuman->mObjStatus |= 0x2020ul;
+    if (checkEscape()) {
+        return;
+    }
+    debugDispTargetPos(*mpHuman);
+    updateClimbInterpolatePos(*mpHuman);
+    uHuman::cEnemyClimbInfo* climbInfo = mpHuman->getEnemyClimbInfo();
+    followCapsule(climbInfo, mpHuman);
+    if (!findClimbCapsuleError()) {
+        if (mpHuman->getActionRequestPtr() != nullptr) {
+            mpHuman->getActionRequestPtr()->requestAction(25);
+        }
+        return;
+    }
+    switch (mRno0) {
+    case 0:
+        mRno0++;
+        break;
+    case 1:
+        if (mpHuman->isMaster()) {
+            bool isCancel = false;
+            if (mpHuman->checkEnableMenuUIAct()) {
+                if (mpHuman->getInputPtr()->mBtnInfo.trg.attack1) {
+                    if (mpHuman->getSequenceCtrlPtr()->checkSequence(2u, 1u, MOT_BASE)) {
+                        mIsReserve = true;
+                    }
+                    if (mpHuman->getSequenceCtrlPtr()->checkSequence(1u, 1u, MOT_BASE)) {
+                        isCancel = true;
+                    }
+                }
+            }
+            if ((mIsReserve && mpHuman->getSequenceCtrlPtr()->checkSequence(1u, 1u, MOT_BASE)) || isCancel) {
+                mIsReserve = false;
+                mpHuman->mpJob10->setJob10Motion(1065u + (MtRandom::getInstance().randomU32() & 1u), true, 0u, -1.0f, 0.0f, mMotionSpeed);
+            }
+            if (isActionMotionEnd(MOT_BASE)) {
+                endAction();
+            }
+        } else {
+            if (isActionMotionEnd(MOT_BASE)) {
+                mpHuman->mpJob10->setJob10Motion(1065u + (MtRandom::getInstance().randomU32() & 1u), true, 0u, -1.0f, 0.0f, 1.0f);
+            }
+        }
+        break;
+    }
+}
+
+void cJob10ClimbAttack::final() {
+    this->cHumanActEnemyClimbBase::final();
+    mpHuman->setPivotActive(false);
+}
+
+MtObject* cJob10ClimbAttackEnd::MyDTI::newInstance() const {
+    return new (16u) cJob10ClimbAttackEnd;
+}
+
+void cJob10ClimbAttackEnd::init() {
+    this->cHumanActEnemyClimbBase::init();
+    mpHuman->mpJob10->setJob10Motion(1067u, true, 0u, 5.0f, 0.0f, 1.0f);
+    setInterpolatePos4AtkAct(*mpHuman, 20.0f);
+}
+
+void cJob10ClimbAttackEnd::move() {
+    this->cHumanActBase::move();
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 8224ul;
+    if (checkEscape()) {
+        return;
+    }
+    updateClimbInterpolatePos(*mpHuman);
+    followCapsule(&mpHuman->mEnemyClimbInfo, mpHuman);
+    if (findClimbCapsuleError()) {
+        if (isActionMotionEnd(MOT_BASE)) {
+            endAction();
+        }
+    } else {
+        if (mpHuman->getActionRequestPtr() != nullptr) {
+            mpHuman->getActionRequestPtr()->mRequestActionReq = 25;
+        }
+    }
+}
+
+void cJob10ClimbAttackEnd::final() {
+    this->cHumanActEnemyClimbBase::final();
+    mpHuman->setPivotActive(false);
+}
+
+MtObject* cJob10SupportActPre::MyDTI::newInstance() const {
+    return new (16u) cJob10SupportActPre;
+}
+
+void cJob10SupportActPre::init() {
+    this->cHumanActBase::init();
+    if (mpHuman->mpJob10 != nullptr) {
+        u32 motNo = mpHuman->mpJob10->convertBoostMotNo(1039u);
+        mpHuman->setDDOMotion(MOT_BASE, motNo, true, 0u, 5.0f, 0.0f, 1.0f);
+        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+    } else {
+        mpHuman->setDDOMotion(MOT_BASE, 1039u, true, 0u, 5.0f, 0.0f, 1.0f);
+        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+    }
+}
+
+void cJob10SupportActPre::move() {
+    this->cHumanActBase::move();
+    mpModel->mObjStatus = mpModel->mObjStatus | 1ul;
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
+    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+        mpHuman->getActionRequestPtr()->mEndAction = 8203;
+        endAction();
+    }
+}
+
+void cJob10SupportActPre::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10SupportAct::MyDTI::newInstance() const {
+    return new (16u) cJob10SupportAct;
+}
+
+void cJob10SupportAct::init() {
+    this->cJob10NormalAttackBase::init();
+    u32 motNo = nHuman::MOT_JOB10_SUPPORT;
+    if (mpHuman->mpJob10 != nullptr) {
+        motNo = mpHuman->mpJob10->convertBoostMotNo(motNo);
+        mpHuman->mpJob10->SetNSTimer();
+    }
+    mpHuman->setDDOMotion(motNo, false, 0, 5.0f, 0.0f, 1.0f);
+    mpHuman->addShlDeleteBit(2);
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.mPos = mpModel->getWorldPos() + nDDOMath::alignVectorXZ(MtVector3(30.0f, 110.0f, 100.0f), mpHuman->mQuat.getDirection());
+    info.mDirection = mpModel->mQuat.getDirection();
+    info.mShotGroup = 0;
+    info.mShotIndex = 0;
+    info.mLockOnIndex = 1;
+    if (mpHuman->getJob() == nHuman::JOB_ID_10) {
+        if (mpHuman->mpJob10->getBoostMode() == cpJob10::BOOST_MODE_SUPPORT) {
+            info.mShotIndex = 11;
+        }
+    }
+    info.addShotSts(static_cast<cpShlShotCtrl::SHL_NET_STS>(cpShlShotCtrl::SHL_NET_STS_POS | cpShlShotCtrl::SHL_NET_STS_DIR));
+    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+    if (mpHuman->isMyPlayer()) {
+        nDDOUtility::requestOnTutorialFlg(100);
+    }
+}
+
+void cJob10SupportAct::move() {
+    this->cHumanActBase::move();
+    mpModel->mObjStatus = mpModel->mObjStatus | 1ul;
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cJob10SupportAct::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10AirSupportActPre::MyDTI::newInstance() const {
+    return new (16u) cJob10AirSupportActPre;
+}
+
+void cJob10AirSupportActPre::init() {
+    this->cHumanActBase::init();
+    if (mpHuman->mpJob10 != nullptr) {
+        u32 t0 = mpHuman->mpJob10->convertBoostMotNo(1040u);
+        mpModel->setDDOMotion(MOT_BASE, t0, true, 0u, -1.0f, 0.0f, 1.0f);
+        if (mpHuman->getActionRequestPtr() != nullptr) {
+            mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
+        }
+        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+        mJumpParamCtrl.initializeY(mpHuman, 1u, 3u);
+    } else {
+        mpModel->setDDOMotion(MOT_BASE, 1040u, true, 0u, -1.0f, 0.0f, 1.0f);
+        if (mpHuman->getActionRequestPtr() != nullptr) {
+            mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
+        }
+        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+        mJumpParamCtrl.initializeY(mpHuman, 1u, 3u);
+    }
+}
+
+void cJob10AirSupportActPre::move() {
+    this->cHumanActBase::move();
+    mpModel->mObjStatus = mpModel->mObjStatus | 2ul;
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
+    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+        mpHuman->getActionRequestPtr()->mEndAction = 8205;
+        mJumpParamCtrl.initializeY(mpHuman, 1u, 4u);
+        endAction();
+    }
+    mJumpParamCtrl.updateParam(mpHuman);
+    mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+}
+
+void cJob10AirSupportActPre::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10AirSupportAct::MyDTI::newInstance() const {
+    return new (16u) cJob10AirSupportAct;
+}
+
+void cJob10AirSupportAct::init() {
+    this->cJob10NormalAttackBase::init();
+    u32 motNo = nHuman::MOT_JOB10_AIR_SUPPORT;
+    if (mpHuman->mpJob10 != nullptr) {
+        motNo = mpHuman->mpJob10->convertBoostMotNo(motNo);
+        mpHuman->mpJob10->SetNSTimer();
+    }
+    mpModel->setDDOMotion(motNo, false, 0, -1.0f, 0.0f, 1.0f);
+    mpHuman->addShlDeleteBit(2);
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.mPos = mpModel->getWorldPos() + nDDOMath::alignVectorXZ(MtVector3(30.0f, 150.0f, 100.0f), mpHuman->mQuat.getDirection());
+    info.mDirection = mpModel->mQuat.getDirection();
+    info.mShotGroup = 0;
+    info.mShotIndex = 0;
+    info.mLockOnIndex = 1;
+    if (mpHuman->getJob() == nHuman::JOB_ID_10) {
+        if (mpHuman->mpJob10->getBoostMode() == cpJob10::BOOST_MODE_SUPPORT) {
+            info.mShotIndex = 11;
+        }
+    }
+    info.addShotSts(static_cast<cpShlShotCtrl::SHL_NET_STS>(cpShlShotCtrl::SHL_NET_STS_POS | cpShlShotCtrl::SHL_NET_STS_DIR));
+    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+    if (mpHuman->isMyPlayer()) {
+        nDDOUtility::requestOnTutorialFlg(100);
+    }
+}
+
+void cJob10AirSupportAct::move() {
+    this->cHumanActBase::move();
+    mpModel->mObjStatus = mpModel->mObjStatus | 2ul;
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
+    mpHuman->mIsLandActJudge = true;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cJob10AirSupportAct::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10ExecuteBoost::MyDTI::newInstance() const {
+    return new (16u) cJob10ExecuteBoost;
+}
+
+void cJob10ExecuteBoost::init() {
+    this->cHumanActBase::init();
+    mIsStartDecSpirit = false;
+    if (mpActMgr != nullptr) {
+        if (mpHuman->mpContextPlayerInfo != nullptr) {
+            if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 10) {
+                u32 nowAct = mpActMgr->getActionNo();
+                if (nowAct == 8208) {
+                    mpHuman->mpJob10->reqBoostMode(cpJob10::BOOST_MODE_NUKE);
+                    uHuman* t0 = mpHuman;
+                    if (t0->isMaster()) {
+                        if (t0->uDDOModel::mIsPlayer) {
+                            nDDOUtility::requestOnTutorialFlg(102);
+                        }
+                    }
+                    mpModel->setDDOMotion(MOT_BASE, 1055u, true, 0u, -1.0f, 0.0f, 1.0f);
+                    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+                } else {
+                    mpHuman->mpJob10->reqBoostMode(cpJob10::BOOST_MODE_SUPPORT);
+                    uHuman* t0 = mpHuman;
+                    if (t0->isMaster()) {
+                        if (t0->uDDOModel::mIsPlayer) {
+                            nDDOUtility::requestOnTutorialFlg(102);
+                        }
+                    }
+                    mpModel->setDDOMotion(MOT_BASE, 1056u, true, 0u, -1.0f, 0.0f, 1.0f);
+                    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+                }
+            } else {
+                mpModel->setDDOMotion(MOT_BASE, 1055u, true, 0u, -1.0f, 0.0f, 1.0f);
+                mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+            }
+        } else {
+            mpModel->setDDOMotion(MOT_BASE, 1055u, true, 0u, -1.0f, 0.0f, 1.0f);
+            mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+        }
+    } else {
+        mpModel->setDDOMotion(MOT_BASE, 1055u, true, 0u, -1.0f, 0.0f, 1.0f);
+        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+    }
+}
+
+void cJob10ExecuteBoost::move() {
+    this->cHumanActBase::move();
+    mpModel->mObjStatus = mpModel->mObjStatus | 1ul;
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
+    if (!mIsStartDecSpirit) {
+        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+            mpHuman->mpJob10->callbackFantasticBoost();
+            mIsStartDecSpirit = true;
+        }
+    }
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cJob10ExecuteBoost::final() {
+    if (!mIsStartDecSpirit) {
+        if (mpHuman->mpContextPlayerInfo != nullptr) {
+            if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 10) {
+                mpHuman->mpJob10->callbackFantasticBoost();
+            }
+        }
+    }
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10CustomAttackBase::MyDTI::newInstance() const {
+    return new (16u) cJob10CustomAttackBase;
+}
+
+void cJob10CustomAttackBase::init() {
+    this->cHumanCustomBase::init();
+}
+
+void cJob10CustomAttackBase::move() {
+    this->cHumanCustomBase::move();
+}
+
+void cJob10CustomAttackBase::final() {
+    this->cHumanActBase::final();
+    if (mpHuman->mpJob10 == nullptr) {
+        return;
+    }
+    mpHuman->mpJob10->isJob10ActionEnd = true;
+}
+
+MtObject* cJob10ActCustom01::MyDTI::newInstance() const {
+    return new (16u) cJob10ActCustom01;
 }
 
 void cJob10ActCustom01::init() {
@@ -198,12 +836,8 @@ void cJob10ActCustom01::final() {
     mpHuman->resetCstmMotionListJobBank2();
 }
 
-MtObject* cJob10ActCustom01::MyDTI::newInstance() const {
-    return new (16u) cJob10ActCustom01;
-}
-
-const MtDTI& cJob10ActCustom01Jump::getDTI() const {
-    return cJob10ActCustom01Jump::DTI;
+MtObject* cJob10ActCustom01Jump::MyDTI::newInstance() const {
+    return new (16u) cJob10ActCustom01Jump;
 }
 
 void cJob10ActCustom01Jump::init() {
@@ -252,12 +886,8 @@ void cJob10ActCustom01Jump::final() {
     mpHuman->resetCstmMotionListJobBank2();
 }
 
-MtObject* cJob10ActCustom01Jump::MyDTI::newInstance() const {
-    return new (16u) cJob10ActCustom01Jump;
-}
-
-const MtDTI& cJob10ActCustom01Land::getDTI() const {
-    return cJob10ActCustom01Land::DTI;
+MtObject* cJob10ActCustom01Land::MyDTI::newInstance() const {
+    return new (16u) cJob10ActCustom01Land;
 }
 
 void cJob10ActCustom01Land::init() {
@@ -285,461 +915,127 @@ void cJob10ActCustom01Land::final() {
     mpHuman->resetCstmMotionListJobBank2();
 }
 
-MtObject* cJob10ActCustom01Land::MyDTI::newInstance() const {
-    return new (16u) cJob10ActCustom01Land;
+MtObject* cJob010Custom01AirStrike::MyDTI::newInstance() const {
+    return new (16u) cJob010Custom01AirStrike;
 }
 
-const MtDTI& cJob10AirAttackL::getDTI() const {
-    return cJob10AirAttackL::DTI;
-}
-
-void cJob10AirAttackL::init() {
-    this->cHumanActBase::init();
-    mIsFall = false;
-    mIsOnJumpParam = false;
-    mpHuman->mpJob10->setJob10Motion(1050u, true, 0u, 5.0f, 0.0f, 1.0f);
+void cJob010Custom01AirStrike::init() {
+    this->cHumanCustomBase::init();
+    getCustomSkillIDAndLevelFromActNo(4096u);
+    setCstmResource(mCustomSkillID);
+    mpHuman->setCstmMotionListJobBank2(mCustomSkillID);
     if (mpHuman->getActionRequestPtr() != nullptr) {
+        mpModel->getActionRequestPtr()->mEndAction = 25;
         mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
     }
+    mIsDispShl = false;
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
+    mpHuman->mpJob10->setJob10Motion(1129u, true, 0u, -1.0f, 0.0f, 1.0f);
     mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+    mIsOnJumpParam = false;
 }
 
-void cJob10AirAttackL::move() {
-    this->cHumanActBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 2ul;
-    mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
-    mpHuman->mIsFallSpeedLimitEnable = false;
-    bool t0 = mIsOnJumpParam;
-    s32 t1 = mpHuman->getSequenceCtrlPtr()->getSequenceCount(0);
-    if (t0) {
-        if (t1 > 1) {
-            if (!mIsFall) {
-                mJumpParamCtrl.initializeG(mpHuman, 1u, 2u);
-                mpHuman->getActionRequestPtr()->mLandAction = 8201;
-                mIsFall = true;
-            }
+void cJob010Custom01AirStrike::move() {
+    cHumanCustomBase::move();
+    
+    mpHuman->mObjStatus |= 0x2;
+    mpModel->mObjStatus |= 0x2000;
+    
+    if (!mIsDispShl && mpHuman->getSequenceCtrlPtr()->getSequenceCount(1) > 0) {
+        mIsDispShl = true;
+        if (mpHuman->mpJob10->getBoostMode() == 1) {
+            cpShlShotCtrl::cShlShotReqInfo info;
+            info.mPos = mpModel->getWorldPos();
+            info.mDirection = mpModel->mQuat.getDirection();
+            info.mShotGroup = 2;
+            info.mShotIndex = 0;
+            info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+            mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
         }
+    }
+    
+    if (!mIsOnJumpParam) {
+        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+            if (mpHuman->getActionRequestPtr() != nullptr) {
+                mpHuman->getActionRequestPtr()->setLandAction(14);
+            }
+            if (mSkillLv >= nHuman::HM_SKILL_LV_06) {
+                mJumpParamCtrl.initialize(mpHuman, 1, 9, true);
+            } else {
+                mJumpParamCtrl.initialize(mpHuman, 1, 6, true);
+            }
+            mIsOnJumpParam = true;
+        }
+    } else {
         mJumpParamCtrl.updateParam(mpHuman);
         mJumpParamCtrl.updatePadAdjustPos(mpHuman);
-    } else {
-        if (t1 > 0) {
-            mJumpParamCtrl.initializeY(mpHuman, 1u, 1u);
-            mIsOnJumpParam = true;
-        }
     }
-}
-
-void cJob10AirAttackL::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
-}
-
-MtObject* cJob10AirAttackL::MyDTI::newInstance() const {
-    return new (16u) cJob10AirAttackL;
-}
-
-const MtDTI& cJob10AirAttackLLand::getDTI() const {
-    return cJob10AirAttackLLand::DTI;
-}
-
-__attribute__((weak)) void cJob10AirAttackLLand::init() {
-    DDON_STUB("cJob10AirAttackLLand::init")
-    /* stub */
-}
-
-void cJob10AirAttackLLand::move() {
-    this->cHumanActBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
-    mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cJob10AirAttackLLand::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
-}
-
-MtObject* cJob10AirAttackLLand::MyDTI::newInstance() const {
-    return new (16u) cJob10AirAttackLLand;
-}
-
-const MtDTI& cJob10AirAttackS::getDTI() const {
-    return cJob10AirAttackS::DTI;
-}
-
-void cJob10AirAttackS::init() {
-    this->cHumanActBase::init();
-    mIsOnJumpParam = false;
-    mpHuman->mpJob10->setJob10Motion(1049u, true, 0u, 5.0f, 0.0f, 1.0f);
-    mIsCanLand = false;
-    mpHuman->getActionRequestPtr()->mEndAction = 25;
-    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 10u);
-}
-
-void cJob10AirAttackS::move() {
-    this->cHumanActBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 2ul;
-    if (mIsOnJumpParam) {
-        mJumpParamCtrl.updateParam(mpHuman);
-    } else {
-        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-            mJumpParamCtrl.initializeY(mpHuman, 1u, 0u);
-            mIsOnJumpParam = true;
-        }
-    }
-    mJumpParamCtrl.updatePadAdjustPos(mpHuman);
-    if (!mIsCanLand) {
-        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-            mIsCanLand = true;
-        }
-    }
-    mpHuman->mIsLandActJudge = true;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cJob10AirAttackS::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
-}
-
-MtObject* cJob10AirAttackS::MyDTI::newInstance() const {
-    return new (16u) cJob10AirAttackS;
-}
-
-const MtDTI& cJob10AirSupportAct::getDTI() const {
-    return cJob10AirSupportAct::DTI;
-}
-
-void cJob10AirSupportAct::init() {
-    this->cJob10NormalAttackBase::init();
-    u32 motNo = nHuman::MOT_JOB10_AIR_SUPPORT;
-    if (mpHuman->mpJob10 != nullptr) {
-        motNo = mpHuman->mpJob10->convertBoostMotNo(motNo);
-        mpHuman->mpJob10->SetNSTimer();
-    }
-    mpModel->setDDOMotion(motNo, false, 0, -1.0f, 0.0f, 1.0f);
-    mpHuman->addShlDeleteBit(2);
-    cpShlShotCtrl::cShlShotReqInfo info;
-    info.mPos = mpModel->getWorldPos() + nDDOMath::alignVectorXZ(MtVector3(30.0f, 150.0f, 100.0f), mpHuman->mQuat.getDirection());
-    info.mDirection = mpModel->mQuat.getDirection();
-    info.mShotGroup = 0;
-    info.mShotIndex = 0;
-    info.mLockOnIndex = 1;
-    if (mpHuman->getJob() == nHuman::JOB_ID_10) {
-        if (mpHuman->mpJob10->getBoostMode() == cpJob10::BOOST_MODE_SUPPORT) {
-            info.mShotIndex = 11;
-        }
-    }
-    info.addShotSts(static_cast<cpShlShotCtrl::SHL_NET_STS>(cpShlShotCtrl::SHL_NET_STS_POS | cpShlShotCtrl::SHL_NET_STS_DIR));
-    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
-    if (mpHuman->isMyPlayer()) {
-        nDDOUtility::requestOnTutorialFlg(100);
-    }
-}
-
-void cJob10AirSupportAct::move() {
-    this->cHumanActBase::move();
-    mpModel->mObjStatus = mpModel->mObjStatus | 2ul;
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
-    mpHuman->mIsLandActJudge = true;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cJob10AirSupportAct::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
-}
-
-MtObject* cJob10AirSupportAct::MyDTI::newInstance() const {
-    return new (16u) cJob10AirSupportAct;
-}
-
-const MtDTI& cJob10AirSupportActPre::getDTI() const {
-    return cJob10AirSupportActPre::DTI;
-}
-
-void cJob10AirSupportActPre::init() {
-    this->cHumanActBase::init();
-    if (mpHuman->mpJob10 != nullptr) {
-        u32 t0 = mpHuman->mpJob10->convertBoostMotNo(1040u);
-        mpModel->setDDOMotion(MOT_BASE, t0, true, 0u, -1.0f, 0.0f, 1.0f);
+    
+    if (mpHuman->isBeforeAttackHit()) {
         if (mpHuman->getActionRequestPtr() != nullptr) {
-            mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
+            mpModel->getActionRequestPtr()->setEndAction(0x1004);
         }
-        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-        mJumpParamCtrl.initializeY(mpHuman, 1u, 3u);
-    } else {
-        mpModel->setDDOMotion(MOT_BASE, 1040u, true, 0u, -1.0f, 0.0f, 1.0f);
-        if (mpHuman->getActionRequestPtr() != nullptr) {
-            mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
-        }
-        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-        mJumpParamCtrl.initializeY(mpHuman, 1u, 3u);
-    }
-}
-
-void cJob10AirSupportActPre::move() {
-    this->cHumanActBase::move();
-    mpModel->mObjStatus = mpModel->mObjStatus | 2ul;
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
-    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-        mpHuman->getActionRequestPtr()->mEndAction = 8205;
-        mJumpParamCtrl.initializeY(mpHuman, 1u, 4u);
         endAction();
+    }
+    
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+}
+
+void cJob010Custom01AirStrike::final() {
+    this->cHumanActBase::final();
+    resetCstmResource();
+    mpHuman->resetCstmMotionListJobBank2();
+}
+
+MtObject* cJob010Custom01MoreJump::MyDTI::newInstance() const {
+    return new (16u) cJob010Custom01MoreJump;
+}
+
+void cJob010Custom01MoreJump::init() {
+    this->cHumanCustomBase::init();
+    getCustomSkillIDAndLevelFromActNo(4096u);
+    setCstmResource(mCustomSkillID);
+    mpHuman->setCstmMotionListJobBank2(mCustomSkillID);
+    if (mpHuman->getActionRequestPtr() != nullptr) {
+        mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
+        mpModel->getActionRequestPtr()->mEndAction = 25;
+    }
+    mpHuman->mpJob10->setJob10Motion(1130u, false, 1u, -1.0f, 0.0f, 1.0f);
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+    mIsOnJumpParam = false;
+    mJumpParamCtrl.addInitialize(mpHuman, 1u, 11u, true);
+}
+
+void cJob010Custom01MoreJump::move() {
+    this->cHumanCustomBase::move();
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 2ul;
+    mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
+    if (!mIsOnJumpParam) {
+        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+            if (mpHuman->getActionRequestPtr() != nullptr) {
+                mpHuman->getActionRequestPtr()->mLandAction = 4098;
+            }
+            mIsOnJumpParam = true;
+        }
     }
     mJumpParamCtrl.updateParam(mpHuman);
     mJumpParamCtrl.updatePadAdjustPos(mpHuman);
-}
-
-void cJob10AirSupportActPre::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
-}
-
-MtObject* cJob10AirSupportActPre::MyDTI::newInstance() const {
-    return new (16u) cJob10AirSupportActPre;
-}
-
-const MtDTI& cJob10AttackS::getDTI() const {
-    return cJob10AttackS::DTI;
-}
-
-void cJob10AttackS::init() {
-    // Approximate from the ELF
-    this->cHumanActBase::init();
-    uHuman* t1 = mpHuman;
-    cpActionManager* t2 = t1->getActMgrPtr();
-    if (t2 != nullptr) {
-        const cActParam* pActParam = t2->getActParam();
-        if (pActParam != nullptr) {
-            u32 t4 = pActParam->getParam0();
-            uHuman* t5 = mpHuman;
-            cpJob10* t6 = t5->mpJob10;
-            if (t6 != nullptr) {
-                float t7 = -1.0f;
-                float t8 = 1.0f;
-                t6->setJob10Motion(t4, true, 0u, t7, 0.0f, t8);
-            }
-        } else {
-            uHuman* t5 = mpHuman;
-            cpJob10* t6 = t5->mpJob10;
-            if (t6 != nullptr) {
-                float t7 = -1.0f;
-                float t8 = 1.0f;
-                t6->setJob10Motion(0u, true, 0u, t7, 0.0f, t8);
-            }
-        }
-    } else {
-        uHuman* t5 = mpHuman;
-        cpJob10* t6 = t5->mpJob10;
-        if (t6 != nullptr) {
-            float t7 = -1.0f;
-            float t8 = 1.0f;
-            t6->setJob10Motion(0u, true, 0u, t7, 0.0f, t8);
-        }
-    }
-}
-
-void cJob10AttackS::move() {
-    this->cHumanActBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
-    mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
-    u32 nowAct = mpActMgr->getActionNo();
-    if (mpHuman->isMaster()) {
-        if (nowAct == 8192) {
-            if (nHumanActUtility::cheakSequence(*mpHuman, 10u, 1u, MOT_BASE)) {
-                f32 t0 = mpHuman->getJobAdjustParam(61u);
-                f32 angle = nHumanActUtility::getAttackAngleY4(*mpHuman, 0.7853982f);
-                mpHuman->mpRotateCtrl->setFinalAngleY(angle, 0.017453294f * t0);
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endActionNoSend();
-                }
-            } else {
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endActionNoSend();
-                }
-            }
-        } else {
-            if (isActionMotionEnd(MOT_BASE)) {
-                endActionNoSend();
-            }
-        }
-    } else {
-        if (isActionMotionEnd(MOT_BASE)) {
-            endActionNoSend();
-        }
-    }
-}
-
-void cJob10AttackS::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
-}
-
-MtObject* cJob10AttackS::MyDTI::newInstance() const {
-    return new (16u) cJob10AttackS;
-}
-
-const MtDTI& cJob10AttackSFinish::getDTI() const {
-    return cJob10AttackSFinish::DTI;
-}
-
-void cJob10AttackSFinish::init() {
-    // Approximate from the ELF
-    this->cHumanActBase::init();
-    uHuman* t1 = mpHuman;
-    cpActionManager* t2 = t1->getActMgrPtr();
-    if (t2 != nullptr) {
-        const cActParam* pActParam = t2->getActParam();
-        if (pActParam != nullptr) {
-            u32 t4 = pActParam->getParam0();
-            uHuman* t5 = mpHuman;
-            cpJob10* t6 = t5->mpJob10;
-            if (t6 != nullptr) {
-                float t7 = -1.0f;
-                float t8 = 1.0f;
-                t6->setJob10Motion(t4, true, 0u, t7, 0.0f, t8);
-            }
-        } else {
-            uHuman* t5 = mpHuman;
-            cpJob10* t6 = t5->mpJob10;
-            if (t6 != nullptr) {
-                float t7 = -1.0f;
-                float t8 = 1.0f;
-                t6->setJob10Motion(0u, true, 0u, t7, 0.0f, t8);
-            }
-        }
-    } else {
-        uHuman* t5 = mpHuman;
-        cpJob10* t6 = t5->mpJob10;
-        if (t6 != nullptr) {
-            float t7 = -1.0f;
-            float t8 = 1.0f;
-            t6->setJob10Motion(0u, true, 0u, t7, 0.0f, t8);
-        }
-    }
-}
-
-void cJob10AttackSFinish::move() {
-    this->cHumanActBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
-    mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
     }
-    endActionNoSend();
+    endAction();
 }
 
-void cJob10AttackSFinish::final() {
+void cJob010Custom01MoreJump::final() {
     this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
+    resetCstmResource();
+    mpHuman->resetCstmMotionListJobBank2();
 }
 
-MtObject* cJob10AttackSFinish::MyDTI::newInstance() const {
-    return new (16u) cJob10AttackSFinish;
-}
-
-const MtDTI& cJob10ClimbAttack::getDTI() const {
-    return cJob10ClimbAttack::DTI;
-}
-
-void cJob10ClimbAttack::preInit() {
-    this->cAction::preInit();
-}
-
-void cJob10ClimbAttack::init() {
-    this->cHumanActEnemyClimbBase::init();
-    mpHuman->mpJob10->setJob10Motion(1064u, true, 0u, 5.0f, 0.0f, 1.0f);
-    setInterpolatePos4AtkAct(*mpHuman, 20.0f);
-    mpHuman->getActionRequestPtr()->mEndAction = 8207;
-    mIsReserve = false;
-    mMotionSpeed = 1.0f;
-}
-
-__attribute__((weak)) void cJob10ClimbAttack::move() {
-    DDON_STUB("cJob10ClimbAttack::move")
-    /* stub */
-}
-
-void cJob10ClimbAttack::final() {
-    this->cHumanActEnemyClimbBase::final();
-    mpHuman->setPivotActive(false);
-}
-
-MtObject* cJob10ClimbAttack::MyDTI::newInstance() const {
-    return new (16u) cJob10ClimbAttack;
-}
-
-const MtDTI& cJob10ClimbAttackEnd::getDTI() const {
-    return cJob10ClimbAttackEnd::DTI;
-}
-
-void cJob10ClimbAttackEnd::init() {
-    this->cHumanActEnemyClimbBase::init();
-    mpHuman->mpJob10->setJob10Motion(1067u, true, 0u, 5.0f, 0.0f, 1.0f);
-    setInterpolatePos4AtkAct(*mpHuman, 20.0f);
-}
-
-void cJob10ClimbAttackEnd::move() {
-    this->cHumanActBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 8224ul;
-    if (checkEscape()) {
-        return;
-    }
-    updateClimbInterpolatePos(*mpHuman);
-    followCapsule(&mpHuman->mEnemyClimbInfo, mpHuman);
-    if (findClimbCapsuleError()) {
-        if (isActionMotionEnd(MOT_BASE)) {
-            endAction();
-        }
-    } else {
-        if (mpHuman->getActionRequestPtr() != nullptr) {
-            mpHuman->getActionRequestPtr()->mRequestActionReq = 25;
-        }
-    }
-}
-
-void cJob10ClimbAttackEnd::final() {
-    this->cHumanActEnemyClimbBase::final();
-    mpHuman->setPivotActive(false);
-}
-
-MtObject* cJob10ClimbAttackEnd::MyDTI::newInstance() const {
-    return new (16u) cJob10ClimbAttackEnd;
-}
-
-const MtDTI& cJob10Custom02::getDTI() const {
-    return cJob10Custom02::DTI;
+MtObject* cJob10Custom02::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom02;
 }
 
 void cJob10Custom02::init() {
@@ -812,88 +1108,63 @@ void cJob10Custom02::final() {
     mpHuman->resetCstmMotionListJobBank2();
 }
 
-__attribute__((weak)) MtObject* cJob10Custom02::MyDTI::newInstance() const {
-    DDON_STUB("cJob10Custom02::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cJob10Custom02Air::getDTI() const {
-    return cJob10Custom02Air::DTI;
+MtObject* cJob10Custom02Air::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom02Air;
 }
 
 void cJob10Custom02Air::init() {
-    // Approximate from the ELF
-    this->cHumanCustomBase::init();
-    getCustomSkillIDAndLevelFromActNo(4101u);
+    cHumanCustomBase::init();
+    getCustomSkillIDAndLevelFromActNo(nHuman::ACT_JOB10_CUSTOM02);
     setCstmResource(mCustomSkillID);
     mpHuman->setCstmMotionListJobBank2(mCustomSkillID);
     if (isCustomSKillBuildUp()) {
-        mpHuman->mpJob10->setJob10Motion(1137u, true, 1u, -1.0f, 0.0f, 1.0f);
+        mpHuman->mpJob10->setJob10Motion(nHuman::MOT_JOB10_CS02_AIR_LV2, true, 1, -1.0f, 0.0f, 1.0f);
     } else {
-        mpHuman->mpJob10->setJob10Motion(1136u, true, 1u, -1.0f, 0.0f, 1.0f);
+        mpHuman->mpJob10->setJob10Motion(nHuman::MOT_JOB10_CS02_AIR, true, 1, -1.0f, 0.0f, 1.0f);
     }
-    if (mpModel->getActMgrPtr()->getActionNo() == 4104) {
-        if (isCustomSKillBuildUp()) {
-            uHuman* t0 = mpHuman;
-            if (t0->isMaster()) {
-                if (t0->uDDOModel::mIsPlayer) {
-                    mpHuman->requestOutline(12u);
-                    f32 invincibleTime = mpHuman->getJobAdjustParam(46u);
-                    nHumanActUtility::setInvincibleTime(*mpHuman, invincibleTime, true);
-                    f32 stamina_rate = mpHuman->getJobAdjustParam(47u);
-                    mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate + stamina_rate;
-                    uHuman* t1 = mpHuman;
-                    if (t1->getActionRequestPtr() != nullptr) {
-                        t1->getActionRequestPtr()->mEndAction = 25;
-                        t1->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
-                    }
-                    t1->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 17u);
-                    mpHuman->mpJob10->useCs02Air();
-                } else {
-                    f32 stamina_rate = mpHuman->getJobAdjustParam(47u);
-                    mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate + stamina_rate;
-                    uHuman* t1 = mpHuman;
-                    if (t1->getActionRequestPtr() != nullptr) {
-                        t1->getActionRequestPtr()->mEndAction = 25;
-                        t1->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
-                    }
-                    t1->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 17u);
-                    mpHuman->mpJob10->useCs02Air();
-                }
-            } else {
-                f32 stamina_rate = mpHuman->getJobAdjustParam(47u);
-                mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate + stamina_rate;
-                uHuman* t1 = mpHuman;
-                if (t1->getActionRequestPtr() != nullptr) {
-                    t1->getActionRequestPtr()->mEndAction = 25;
-                    t1->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
-                }
-                t1->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 17u);
-                mpHuman->mpJob10->useCs02Air();
-            }
-        } else {
-            uHuman* t1 = mpHuman;
-            if (t1->getActionRequestPtr() != nullptr) {
-                t1->getActionRequestPtr()->mEndAction = 25;
-                t1->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
-            }
-            t1->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 17u);
-            mpHuman->mpJob10->useCs02Air();
+    const bool isShrink = mpModel->getActMgrPtr()->getActionNo() == nHuman::ACT_JOB10_CUSTOM02_AIR_BLOW;
+    if (isShrink && isCustomSKillBuildUp()) {
+        if (mpHuman->isMyPlayer()) {
+            mpHuman->requestOutline(sEffectExt::OUTLINE_CHARGE_CMP);
+            f32 invincibleTime = mpHuman->getJobAdjustParam(46);
+            nHumanActUtility::setInvincibleTime(*mpHuman, invincibleTime, true);
         }
-    } else {
-        uHuman* t1 = mpHuman;
-        if (t1->getActionRequestPtr() != nullptr) {
-            t1->getActionRequestPtr()->mEndAction = 25;
-            t1->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
-        }
-        t1->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 17u);
-        mpHuman->mpJob10->useCs02Air();
+        f32 stamina_rate = mpHuman->getJobAdjustParam(47);
+        mpHuman->mStaminaCtrl.addExtDecreaseRate(stamina_rate);
     }
+    if (mpHuman->getActionRequestPtr() != nullptr) {
+        mpHuman->getActionRequestPtr()->setEndAction(nHuman::ACT_FALL);
+        mpHuman->getActionRequestPtr()->setLandAction(-1);
+    }
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, nHuman::SEQ_PAGE_SEQ_CNT, nHuman::SEQ_SEQ_CNT1);
+    mpHuman->mpJob10->useCs02Air();
 }
 
-__attribute__((weak)) void cJob10Custom02Air::move() {
-    DDON_STUB("cJob10Custom02Air::move")
-    /* stub */
+void cJob10Custom02Air::move() {
+    cHumanCustomBase::move();
+    mpHuman->mObjStatus |= 2;
+    mpHuman->mObjStatus |= 0x2000;
+    const u32 seqCnt = mpHuman->getSequenceCtrlPtr()->getSequenceCount(0);
+    const u32 seqTrg = mpHuman->getSequenceCtrlPtr()->getSequenceTrg(nHuman::SEQ_PAGE_SEQ_CNT, MOT_BASE) & (1 << nHuman::SEQ_SEQ_CNT1);
+    if (seqCnt == 1 && seqTrg != 0) {
+        mJumpParamCtrl.initializeY(mpHuman, nHuman::JPTB_BANK_JOB, 12);
+    }
+    if (seqCnt == 2 && seqTrg != 0) {
+        mJumpParamCtrl.initializeY(mpHuman, nHuman::JPTB_BANK_JOB, 13);
+    }
+    if (seqCnt == 3 && seqTrg != 0) {
+                if (mpHuman->getActionRequestPtr() != nullptr) {
+            mpHuman->getActionRequestPtr()->setLandAction(nHuman::ACT_LAND);
+        }
+    }
+    if (mpHuman->getActionRequestPtr()->mLandAction != -1) {
+        mpHuman->onLandActJudge();
+    }
+    mJumpParamCtrl.updateParam(mpHuman);
+    mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
 }
 
 void cJob10Custom02Air::final() {
@@ -902,12 +1173,8 @@ void cJob10Custom02Air::final() {
     mpHuman->resetCstmMotionListJobBank2();
 }
 
-MtObject* cJob10Custom02Air::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom02Air;
-}
-
-const MtDTI& cJob10Custom03::getDTI() const {
-    return cJob10Custom03::DTI;
+MtObject* cJob10Custom03::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom03;
 }
 
 void cJob10Custom03::init() {
@@ -944,13 +1211,8 @@ void cJob10Custom03::final() {
     mpHuman->getInputPtr()->endRendaCheck();
 }
 
-__attribute__((weak)) MtObject* cJob10Custom03::MyDTI::newInstance() const {
-    DDON_STUB("cJob10Custom03::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cJob10Custom03End::getDTI() const {
-    return cJob10Custom03End::DTI;
+MtObject* cJob10Custom03End::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom03End;
 }
 
 void cJob10Custom03End::init() {
@@ -976,12 +1238,8 @@ void cJob10Custom03End::final() {
     mpHuman->resetCstmMotionListJobBank2();
 }
 
-MtObject* cJob10Custom03End::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom03End;
-}
-
-const MtDTI& cJob10Custom03Finish::getDTI() const {
-    return cJob10Custom03Finish::DTI;
+MtObject* cJob10Custom03Finish::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom03Finish;
 }
 
 void cJob10Custom03Finish::init() {
@@ -1016,9 +1274,42 @@ void cJob10Custom03Finish::init() {
     this->cAction::mRno1 = 0;
 }
 
-__attribute__((weak)) void cJob10Custom03Finish::move() {
-    DDON_STUB("cJob10Custom03Finish::move")
-    /* stub */
+void cJob10Custom03Finish::move() {
+    cHumanCustomBase::move();
+    this->mpHuman->mObjStatus |= 0x2001;
+    bool isBoost = (this->mpHuman->mpJob10->getBoostMode() == cpJob10::BOOST_MODE_NUKE);
+    if (isBoost && this->mRno0 == 0) {
+        if (this->mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) != 0) {
+            cpShlShotCtrl::cShlShotReqInfo info;
+            info.mShotGroup = 4;
+            u32 nowActNo = this->mpModel->getActMgrPtr()->getActionNo();
+            switch (nowActNo) {
+            default:
+                info.mShotIndex = 0;
+                break;
+            case 0x100c:
+                info.mShotIndex = 1;
+                break;
+            case 0x100d:
+                info.mShotIndex = 2;
+                break;
+            }
+            info.mPos = this->mpHuman->getWorldPos();
+            info.mDirection = this->mpHuman->mQuat.getDirection();
+            info.addShotSts(static_cast<cpShlShotCtrl::SHL_NET_STS>(cpShlShotCtrl::SHL_NET_STS_POS | cpShlShotCtrl::SHL_NET_STS_DIR));
+            this->mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+            this->mRno0++;
+        }
+    }
+    if (this->mRno1 == 0) {
+        if (this->mpHuman->getSequenceCtrlPtr()->getSequenceCount(1) != 0) {
+            this->mpModel->setMotionSpeed(MOT_BASE, 1.0f);
+            this->mRno1++;
+        }
+    }
+    if (this->isActionMotionEnd(MOT_BASE)) {
+        this->endAction();
+    }
 }
 
 void cJob10Custom03Finish::final() {
@@ -1027,41 +1318,115 @@ void cJob10Custom03Finish::final() {
     mpHuman->resetCstmMotionListJobBank2();
 }
 
-MtObject* cJob10Custom03Finish::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom03Finish;
+MtObject* cJob10Custom04::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom04;
 }
 
-const MtDTI& cJob10Custom04::getDTI() const {
-    return cJob10Custom04::DTI;
-}
-
-__attribute__((weak)) void cJob10Custom04::init() {
-    DDON_STUB("cJob10Custom04::init")
-    /* stub */
-}
-
-__attribute__((weak)) void cJob10Custom04::move() {
-    DDON_STUB("cJob10Custom04::move")
-    /* stub */
-}
-
-void cJob10Custom04::final() {
-    this->cHumanActBase::final();
-    resetCstmResource();
-    if (mpModel->getChargeCtrlPtr() != nullptr) {
-        mpModel->getChargeCtrlPtr()->endCharge();
+void cJob10Custom04::init() {
+    cHumanCustomBase::init();
+    u32 ActNo = nHuman::ACT_JOB10_CUSTOM04;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(mCustomSkillID);
+    mIsMove = false;
+    mFlgTurnMove = false;
+    mTurnTarget = mpHuman->getWorldMatrix(-1).m[2].normalizeFast();
+    mTurnNow = 0.0f;
+    mMoveType = SMT_WAIT;
+    mMoveTypeOld = SMT_WAIT;
+    mTurnType = TURN_TYPE_NONE;
+    mNowChageLevel = 0;
+    mFlgTurnUp = false;
+    mpHuman->setDDOMotion(MOT_BASE, nHuman::MOT_JOb10_CS04_START_DOWN, true, 0, -1.0f, 0.0f, 1.0f);
+    mpHuman->setDDOMotion(MOT_BLEND1, nHuman::MOT_JOb10_CS04_START_UP, true, 0, -1.0f, 0.0f, 1.0f);
+    mpHuman->setMotionBlendRate(MOT_BLEND1, 1.0f);
+    if (mpHuman->isMaster()) {
+        cpChargeCtrl* pChargeCtrl = mpHuman->getChargeCtrlPtr();
+        if (pChargeCtrl != nullptr) {
+            f32 chargeTime1 = mpHuman->getJobAdjustParam(16);
+            f32 chargeTime2 = mpHuman->getJobAdjustParam(17);
+            if (mSkillLv >= nHuman::HM_SKILL_LV_06) {
+                pChargeCtrl->setupChargeStart(2, true, cpChargeCtrl::CHGTYPE_NONE);
+                pChargeCtrl->setChargeParm(0, chargeTime1, 1.0f, 7.0f);
+                pChargeCtrl->setChargeParm(1, chargeTime2, 1.0f, 7.0f);
+            } else {
+                pChargeCtrl->setupChargeStart(1, true, cpChargeCtrl::CHGTYPE_NONE);
+                pChargeCtrl->setChargeParm(0, chargeTime1, 1.0f, 7.0f);
+            }
+            mNowChageLevel = pChargeCtrl->mNowChargeLevel;
+        }
     }
-    mpHuman->mCnsTurnUpper.mEnable = false;
-    mpHuman->mCnsTurnUpper.mRot.x = MtVector3::Zero.x;
-    mpHuman->mCnsTurnUpper.mRot.y = MtVector3::Zero.y;
-    mpHuman->mCnsTurnUpper.mRot.z = MtVector3::Zero.z;
-    mpHuman->mCnsTurnUpper.mRot.pad_ = 0.0f;
-    mpHuman->mCnsTurnUpper.mTurnSpeed = -1.0f;
-    mpHuman->setDDOMotion(MOT_BLEND1, 0xFFFFu, true, 0u, -1.0f, 0.0f, 1.0f);
-    mpHuman->setDDOMotion(MOT_BLEND2, 0xFFFFu, true, 0u, -1.0f, 0.0f, 1.0f);
-    mpHuman->setMotionBlendRate(1u, 0.0f);
-    mpHuman->setMotionBlendRate(2u, 0.0f);
-    mpHuman->mIsDispAimSight = false;
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1, nHuman::SEQ_C_SPECIAL_1);
+    mDispMarker = false;
+    mpHuman->mpJob10->resetCs04RotX();
+    if (mpHuman->isMyPlayer()) {
+        uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+        if (pCamera != nullptr) {
+            MtVector3 dir = nDDOMath::normalizeOwnerXZ(pCamera->getTargetPos() - pCamera->getCameraPos(), *mpModel);
+            mpModel->mpRotateCtrl->setFinalDir(dir, 1.0f);
+        }
+    }
+}
+
+void cJob10Custom04::move() {
+    cHumanCustomBase::move();
+    mpHuman->mObjStatus |= 0x2001;
+    moveSubCharge();
+    if (mRno0 == 0) {
+        if (mpHuman->isMotionNextEnd(MOT_BASE)) {
+            mFlgTurnMove = true;
+            mFlgTurnUp = true;
+            setMotionOrg(SMT_WAIT);
+            mRno0++;
+        }
+    }
+    if (!mDispMarker) {
+        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+            mDispMarker = true;
+        }
+    }
+    if (!mFlgTurnUp) {
+        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+            mFlgTurnUp = true;
+        }
+    }
+    if (mDispMarker) {
+        mpHuman->setIsDispAimSight(true);
+    }
+    if (mFlgTurnUp) {
+        mpHuman->setTurnUpperEnable(true);
+        mpHuman->setTurnUpperSpeed(mpHuman->getJobAdjustParam(18) * 0.0174532942f);
+        moveSubTurnUp();
+        moveSubTurnDown();
+    } else {
+        mTurnTarget = mpHuman->getWorldMatrix(-1).m[2].normalizeFast();
+    }
+    if (mFlgTurnMove) {
+        moveSubPos();
+    }
+}
+
+void cJob10Custom04::moveSubCharge() {
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    cpChargeCtrl* pChargeCtrl = mpHuman->getChargeCtrlPtr();
+    if (pChargeCtrl == nullptr) {
+        return;
+    }
+    switch (mRno1) {
+        case 0:
+            pChargeCtrl->requestChargeStart();
+            mRno1++;
+        case 1: {
+            u32 nowChargeLevel = pChargeCtrl->getNowChargeLevel();
+            if (nowChargeLevel > mNowChageLevel) {
+                u32 lv = nowChargeLevel == 1 ? 105 : 106;
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), lv, mpHuman, mpHuman, -1);
+                mNowChageLevel = nowChargeLevel;
+            }
+            break;
+        }
+    }
 }
 
 void cJob10Custom04::setMotionOrg(cJob10Custom04::SET_MOTION_TYPE type) {
@@ -1102,55 +1467,177 @@ __attribute__((weak)) void cJob10Custom04::moveSubTurnUp() {
     /* stub */
 }
 
-__attribute__((weak)) void cJob10Custom04::moveSubPos() {
-    DDON_STUB("cJob10Custom04::moveSubPos")
-    /* stub */
-}
-
-void cJob10Custom04::moveSubCharge() {
-    // Approximate from the ELF
-    if (!mpHuman->isMaster()) {
+void cJob10Custom04::moveSubTurnDown() {
+    if (mMoveType != SMT_WAIT) {
+        mRno2 = 0;
         return;
     }
-    cpChargeCtrl* pChargeCtrl = mpHuman->getChargeCtrlPtr();
-    if (pChargeCtrl == nullptr) {
-        return;
+    MtVector3 ang_up = mTurnTarget;
+    ang_up.y = 0.0f;
+    if (ang_up.lengthSq() <= 1.1920929e-07f) {
+        ang_up = mpHuman->getWorldMatrix(-1).m[2].normalizeFast();
     }
-    if (this->cAction::mRno1 != 1) {
-        if (this->cAction::mRno1 == 0) {
-            pChargeCtrl->requestChargeStart();
-            this->cAction::mRno1 = static_cast<unsigned char>(this->cAction::mRno1 + 1);
-            u8 t0 = pChargeCtrl->mNowChargeLevel;
-            if (mNowChageLevel < t0) {
-                sSound* t1 = sSound::getInstance();
-                rSoundRequest* t2 = mpHuman->mpMotionSe->getRequest(3u);
-                static_cast<sSoundExt*>(t1)->requestSeEx(t2, static_cast<u32>((t0 == 1) ? 105 : 106), static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
-                mNowChageLevel = t0;
+    MtVector3 ang_down = mpHuman->getWorldMatrix(-1).m[2].normalizeFast();
+    switch (mRno2) {
+    case 0: {
+        mTurnType = TURN_TYPE_NONE;
+        f32 delta = nDDOMath::calcAngleSign(ang_down, ang_up, MtVector3::AxisY);
+        f32 blend_left_rate = 0.0f;
+        f32 blend_right_rate = 0.0f;
+        if (delta > 0.0f) {
+            f32 limit_left = mpHuman->getJobAdjustParam(21) * 0.0174532942f;
+            if (fabsf(delta) > limit_left) {
+                mTurnType = TURN_TYPE_LEFT;
+            }
+            blend_left_rate = delta / limit_left;
+            if (blend_left_rate > 1.0f) {
+                blend_left_rate = 1.0f;
+            }
+        } else {
+            f32 limit_right = mpHuman->getJobAdjustParam(22) * 0.0174532942f;
+            if (fabsf(delta) > limit_right) {
+                mTurnType = TURN_TYPE_RIGHT;
+            }
+            blend_right_rate = fabsf(delta) / limit_right;
+            if (blend_right_rate > 1.0f) {
+                blend_right_rate = 1.0f;
             }
         }
-    } else {
-        u8 t0 = pChargeCtrl->mNowChargeLevel;
-        if (mNowChageLevel < t0) {
-            sSound* t1 = sSound::getInstance();
-            rSoundRequest* t2 = mpHuman->mpMotionSe->getRequest(3u);
-            static_cast<sSoundExt*>(t1)->requestSeEx(t2, static_cast<u32>((t0 == 1) ? 105 : 106), static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
-            mNowChageLevel = t0;
+        if (delta == 0.0f) {
+            mpHuman->setMotionBlendRate(MOT_BLEND2, 0.0f);
+        } else if (delta > 0.0f) {
+            if (mpHuman->getMotionNo(MOT_BLEND2) != 1164) {
+                mpHuman->setDDOMotion(MOT_BLEND2, 1164, false, 1, -1.0f, 0.0f, 1.0f);
+            }
+            mpHuman->setMotionBlendRate(MOT_BLEND2, blend_left_rate);
+        } else {
+            if (mpHuman->getMotionNo(MOT_BLEND2) != 1165) {
+                mpHuman->setDDOMotion(MOT_BLEND2, 1165, false, 1, -1.0f, 0.0f, 1.0f);
+            }
+            mpHuman->setMotionBlendRate(MOT_BLEND2, blend_right_rate);
         }
+        if (mFlgTurnMove && mTurnType != TURN_TYPE_NONE) {
+            mTurnNow = mpHuman->getAngle().y;
+            mRno2 = 1;
+        }
+        break;
+    }
+    case 1:
+        if (mTurnType == TURN_TYPE_LEFT) {
+            mpHuman->setDDOMotion(MOT_BASE, 1162, true, 1, -1.0f, 0.0f, 1.0f);
+        } else {
+            mpHuman->setDDOMotion(MOT_BASE, 1163, true, 1, -1.0f, 0.0f, 1.0f);
+        }
+        mpHuman->setDDOMotion(MOT_BLEND2, 0xffff, true, 0, -1.0f, 0.0f, 1.0f);
+        mpHuman->setMotionBlendRate(MOT_BLEND2, 0.0f);
+        mRno2 = 2;
+    case 2: {
+        uModel::Motion* pMotion = mpHuman->getMotion(MOT_BASE);
+        f32 delta = nDDOMath::getRadianDifference(nDDOMath::clampRadian(atan2f(ang_up.x, ang_up.z)), mTurnNow);
+        f32 timer = 20.0f - pMotion->getFrame();
+        if (timer > 0.0f) {
+            delta /= timer;
+        }
+        f32 angle = nDDOMath::clampRadian(mpHuman->getAngle().y + delta);
+        mpHuman->setFinalAngleY(angle, 3.14159274f);
+        mTurnNow = angle;
+        if (timer <= 0.0f) {
+            mRno2 = 3;
+        }
+    }
+    case 3:
+        if (isActionMotionEnd(MOT_BASE)) {
+            setMotionOrg(SMT_WAIT);
+            mRno2 = 0;
+        }
+        break;
     }
 }
 
-__attribute__((weak)) void cJob10Custom04::moveSubTurnDown() {
-    DDON_STUB("cJob10Custom04::moveSubTurnDown")
-    /* stub */
+void cJob10Custom04::moveSubPos() {
+    mMoveTypeOld = mMoveType;
+    mMoveType = SMT_WAIT;
+    
+    cpInput::stMoveInfo& moveInfo = mpHuman->getInputPtr()->mMoveInfo;
+    if (mpHuman->isMaster()) {
+        if (moveInfo.type != 0) {
+            mIsMove = true;
+        } else {
+            mIsMove = false;
+        }
+    } else {
+        MtVector3 targetPos = mpHuman->getContextInterface().getNetPos();
+        f32 lengthSq = (targetPos - mpModel->mPos).lengthSq();
+        if (mIsMove) {
+            if (lengthSq < 400.0f) {
+                mIsMove = false;
+            }
+        } else {
+            if (lengthSq >= 10000.0f) {
+                mIsMove = true;
+            }
+        }
+    }
+    
+    if (mIsMove) {
+        f32 targetAngle;
+        if (mpHuman->isMaster()) {
+            targetAngle = moveInfo.angle;
+        } else {
+            MtVector3 targetPos = mpHuman->getContextInterface().getNetPos();
+            targetAngle = nDDOMath::getTargetRadianY(targetPos, mpModel->getWorldPos());
+        }
+    
+        f32 base_ang = mpModel->getAngle().y;
+        f32 diffAngle = nDDOMath::getRadianDifference(base_ang, targetAngle);
+    
+        f32 front = 0.785398245f;
+        f32 back = 2.35619473f;
+    
+        if (fabs(diffAngle) <= front) {
+            mMoveType = SMT_FRONT;
+        } else if (fabs(diffAngle) >= back) {
+            mMoveType = SMT_BACK;
+        } else if (diffAngle > 0.0f) {
+            mMoveType = SMT_RIGHT;
+        } else {
+            mMoveType = SMT_LEFT;
+        }
+    
+        f32 speed = mpHuman->getJobAdjustParam(0x13);
+        mpModel->mVelocity = nDDOMath::calcVelocityXZ(speed, targetAngle);
+    
+        mpHuman->mpRotateCtrl->setFinalDir(mTurnTarget, mpHuman->getJobAdjustParam(0x14) * 0.0174532942f);
+    } else {
+        mpModel->mVelocity = MtVector3::Zero;
+    }
+    
+    if (mMoveType != SMT_WAIT || mMoveTypeOld != SMT_WAIT) {
+        setMotionOrg(mMoveType);
+    }
 }
 
-__attribute__((weak)) MtObject* cJob10Custom04::MyDTI::newInstance() const {
-    DDON_STUB("cJob10Custom04::MyDTI::newInstance")
-    return nullptr;
+void cJob10Custom04::final() {
+    this->cHumanActBase::final();
+    resetCstmResource();
+    if (mpModel->getChargeCtrlPtr() != nullptr) {
+        mpModel->getChargeCtrlPtr()->endCharge();
+    }
+    mpHuman->mCnsTurnUpper.mEnable = false;
+    mpHuman->mCnsTurnUpper.mRot.x = MtVector3::Zero.x;
+    mpHuman->mCnsTurnUpper.mRot.y = MtVector3::Zero.y;
+    mpHuman->mCnsTurnUpper.mRot.z = MtVector3::Zero.z;
+    mpHuman->mCnsTurnUpper.mRot.pad_ = 0.0f;
+    mpHuman->mCnsTurnUpper.mTurnSpeed = -1.0f;
+    mpHuman->setDDOMotion(MOT_BLEND1, 0xFFFFu, true, 0u, -1.0f, 0.0f, 1.0f);
+    mpHuman->setDDOMotion(MOT_BLEND2, 0xFFFFu, true, 0u, -1.0f, 0.0f, 1.0f);
+    mpHuman->setMotionBlendRate(1u, 0.0f);
+    mpHuman->setMotionBlendRate(2u, 0.0f);
+    mpHuman->mIsDispAimSight = false;
 }
 
-const MtDTI& cJob10Custom04Atk::getDTI() const {
-    return cJob10Custom04Atk::DTI;
+MtObject* cJob10Custom04Atk::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom04Atk;
 }
 
 void cJob10Custom04Atk::preInit() {
@@ -1172,14 +1659,134 @@ void cJob10Custom04Atk::preInit() {
     }
 }
 
-__attribute__((weak)) void cJob10Custom04Atk::init() {
-    DDON_STUB("cJob10Custom04Atk::init")
-    /* stub */
+void cJob10Custom04Atk::init() {
+    cHumanCustomBase::init();
+    u32 ActNo = nHuman::ACT_JOB10_CUSTOM04;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(mCustomSkillID);
+    u32 mot_no = nHuman::MOT_JOb10_CS04_ATTACK_FRONT;
+    calcTargetPos();
+    MtVector3 dir = (mTargetPos - mpHuman->getWorldPos()).normalizeFast();
+    mpHuman->mpRotateCtrl->setFinalDir(dir, 0.3490659f);
+    f32 f = dir.y / dir.length();
+    f32 rot_x = nDDOMath::clampRadian(acos(f) - 1.57079637f);
+    if (mpHuman->getActMgrPtr()) {
+        u32 act_no = mpHuman->getActMgrPtr()->getActionNo();
+        if (act_no == nHuman::ACT_JOB10_CUSTOM04_ATK_CHARG_0) {
+            if (rot_x < -0.261799425f) {
+                mot_no = nHuman::MOT_JOb10_CS04_ATTACK_UP_NO_CHARGE;
+            } else if (rot_x < 0.261799425f) {
+                mot_no = nHuman::MOT_JOb10_CS04_ATTACK_FRONT_NO_CHARGE;
+            } else {
+                mot_no = nHuman::MOT_JOb10_CS04_ATTACK_DOWN_NO_CHARGE;
+            }
+        } else {
+            if (rot_x < -0.261799425f) {
+                mot_no = nHuman::MOT_JOb10_CS04_ATTACK_UP;
+            } else if (rot_x < 0.261799425f) {
+                mot_no = nHuman::MOT_JOb10_CS04_ATTACK_FRONT;
+            } else {
+                mot_no = nHuman::MOT_JOb10_CS04_ATTACK_DOWN;
+            }
+        }
+    }
+    mpHuman->setDDOMotion(mot_no, true, 0, -1.0f, 0.0f, 1.0f);
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1, nHuman::SEQ_SEQ_CNT0);
+    mIsShlShot = false;
+    mRno0 = 0;
 }
 
-__attribute__((weak)) void cJob10Custom04Atk::move() {
-    DDON_STUB("cJob10Custom04Atk::move")
-    /* stub */
+void cJob10Custom04Atk::calcTargetPos() {
+    cContextInterface& pInterface = mpHuman->getContextInterface();
+    if (mpHuman->isMyPlayer()) {
+        MtVector3 lockPos;
+        uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+        MtVector3 cameraVec = (pCamera->getTargetPos() - pCamera->getCameraPos()).normalizeFast();
+        f32 range = mpHuman->mpJob10->getCs04LockOnRange();
+        f32 angle = mpHuman->getJobAdjustParam(76);
+        const cpLockOn::cLockOnTarget* plock = sLockOnManager::getInstance()->getShootTarget(mpHuman, cameraVec, pCamera->getCameraPos(), range, cosf(angle * 0.0174532942f), nullptr, nullptr, 0);
+        if (plock) {
+            lockPos = plock->mPos;
+            if ((plock->mPos - mpHuman->getWorldPos()).lengthSq() < 250000.0f) {
+                lockPos = mpHuman->mpJob10->getCs04AimPos();
+            }
+        } else {
+            lockPos = mpHuman->mpJob10->getCs04AimPos();
+        }
+        pInterface.setTargetPos(lockPos);
+        mpHuman->setCameraExPos(lockPos);
+    } else if (mpHuman->isMaster()) {
+        MtVector3 target_pos = pInterface.getTargetPos();
+        MtVector3 to_target = target_pos - MtVector3(mpHuman->getWorldMatrix(2).m[3]);
+        MtVector3 to_targetXZ(to_target.x, 0.0f, to_target.z);
+        if (to_targetXZ.lengthSq() > 1.1920929e-07f && to_target.lengthSq() > 1.1920929e-07f) {
+            MtVector3 nor_to_target = to_target.normalize();
+            MtVector3 nor_to_targetXZ = to_targetXZ.normalize();
+            f32 inner = acosf(nor_to_target.innerProduct(nor_to_targetXZ));
+            if (to_target.y > 0.0f) {
+                f32 limit_up = mpHuman->getJobAdjustParam(23) * 0.0174532942f;
+                if (inner > limit_up) {
+                    MtVector3 new_to_target = to_targetXZ;
+                    f32 xz = to_targetXZ.length();
+                    new_to_target.y = xz * tanf(limit_up);
+                    pInterface.setTargetPos(new_to_target + MtVector3(mpHuman->getWorldMatrix(2).m[3]));
+                    to_target = pInterface.getTargetPos() - MtVector3(mpHuman->getWorldMatrix(2).m[3]);
+                }
+            } else {
+                f32 limit_down = mpHuman->getJobAdjustParam(24) * 0.0174532942f;
+                if (inner > limit_down) {
+                    MtVector3 new_to_target = to_targetXZ;
+                    f32 xz = to_targetXZ.length();
+                    new_to_target.y = -xz * tanf(limit_down);
+                    pInterface.setTargetPos(new_to_target + MtVector3(mpHuman->getWorldMatrix(2).m[3]));
+                    to_target = pInterface.getTargetPos() - MtVector3(mpHuman->getWorldMatrix(2).m[3]);
+                }
+            }
+        }
+        if (to_target.lengthSq() < 250000.0f) {
+            to_target.setLength(mpHuman->getJobAdjustParam(35));
+            pInterface.setTargetPos(to_target + MtVector3(mpHuman->getWorldMatrix(2).m[3]));
+        }
+    }
+    mTargetPos = pInterface.getTargetPos();
+}
+
+void cJob10Custom04Atk::move() {
+    cHumanCustomBase::move();
+    mpModel->mObjStatus |= 0x1;
+    mpHuman->mObjStatus |= 0x2000;
+    u32 count = mpHuman->getSequenceCtrlPtr()->getSequenceCount(0);
+    if (count == 1) {
+        if (mRno0 != 1) {
+            if (mpHuman->getActMgrPtr() != nullptr) {
+                cpShlShotCtrl::cShlShotReqInfo info;
+                info.mShotGroup = 5;
+                u32 nowActNo = mpModel->getActMgrPtr()->getActionNo();
+                bool isBoost = (mpHuman->mpJob10->getBoostMode() == cpJob10::BOOST_MODE_NUKE);
+                switch (nowActNo) {
+                    case nHuman::ACT_JOB10_CUSTOM04_ATK_CHARG_0:
+                        info.mShotIndex = isBoost ? 1 : 0;
+                        break;
+                    case nHuman::ACT_JOB10_CUSTOM04_ATK_CHARG_1:
+                        info.mShotIndex = isBoost ? 3 : 2;
+                        break;
+                    case nHuman::ACT_JOB10_CUSTOM04_ATK_CHARG_2:
+                        info.mShotIndex = isBoost ? 5 : 4;
+                        break;
+                }
+                info.mPos = mpHuman->getWorldMatrix(8).m[3];
+                MtVector3 rot;
+                MtVector3 dir = (mTargetPos - info.mPos).normalizeFast();
+                info.mDirection = dir;
+                info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+                mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+            }
+            mRno0++;
+        }
+    }
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
 }
 
 void cJob10Custom04Atk::final() {
@@ -1193,18 +1800,37 @@ void cJob10Custom04Atk::applyWorldOffset(const MtVector3& offset, const MtVector
     mTargetPos.z = offset.z + mTargetPos.z;
 }
 
-__attribute__((weak)) void cJob10Custom04Atk::calcTargetPos() {
-    DDON_STUB("cJob10Custom04Atk::calcTargetPos")
-    /* stub */
+MtObject* cJob10Custom05Pre::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom05Pre;
 }
 
-__attribute__((weak)) MtObject* cJob10Custom04Atk::MyDTI::newInstance() const {
-    DDON_STUB("cJob10Custom04Atk::MyDTI::newInstance")
-    return nullptr;
+void cJob10Custom05Pre::init() {
+    this->cHumanCustomBase::init();
+    getCustomSkillIDAndLevelFromActNo(4115u);
+    setCstmResource(mCustomSkillID);
+    mpHuman->setDDOMotion(MOT_BASE, 1169u, true, 0u, -1.0f, 0.0f, 1.0f);
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
 }
 
-const MtDTI& cJob10Custom05::getDTI() const {
-    return cJob10Custom05::DTI;
+void cJob10Custom05Pre::move() {
+    this->cHumanCustomBase::move();
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+        setEndAction(4115u);
+        endAction();
+    }
+}
+
+void cJob10Custom05Pre::final() {
+    this->cHumanActBase::final();
+    resetCstmResource();
+}
+
+MtObject* cJob10Custom05::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom05;
 }
 
 void cJob10Custom05::init() {
@@ -1242,12 +1868,153 @@ void cJob10Custom05::final() {
     resetCstmResource();
 }
 
-MtObject* cJob10Custom05::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom05;
+MtObject* cJob10Custom05FirePre::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom05FirePre;
 }
 
-const MtDTI& cJob10Custom05Fire::getDTI() const {
-    return cJob10Custom05Fire::DTI;
+void cJob10Custom05FirePre::init() {
+    this->cHumanCustomBase::init();
+    u32 ActNo = nHuman::ACT_JOB10_CUSTOM05;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(mCustomSkillID);
+    mpHuman->setDDOMotion(nHuman::MOT_JOB10_CS05_FIRE, false, 0, -1.0f, 0.0f, 1.0f);
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1, 16);
+    mIsHitMax = false;
+    mCallingCam = true;
+    if (mpHuman->getJob() == nHuman::JOB_ID_10) {
+        if (mpHuman->mpJob10->isExistImpactForce()) {
+            MtVector3 pos = mpHuman->mpJob10->getImpactForcePos(false);
+            MtVector3 mypos = mpHuman->mPos;
+            if (pos == MtVector3::Zero) {
+                pos = mpHuman->mpJob10->getImpactForcePos(true);
+            }
+            MtVector3 dir = nDDOMath::normalizeOwnerXZ(pos - mpModel->getWorldPos(), *mpModel);
+            mpHuman->mpRotateCtrl->setFinalDir(dir, 0.6981318f);
+            MtVector3 mydir = mpModel->mQuat.getDirection();
+            uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+            if (pCam != nullptr) {
+                mydir = nDDOMath::normalizeOwnerXZ(pCam->getTargetPos() - pCam->getCameraPos(), *mpModel);
+            }
+            if (mpHuman->isMyPlayer() && MtMath::absf(nDDOMath::calcAngleSign(dir, mydir, MtVector3::AxisY)) > mpHuman->getJobAdjustParam(75) * 0.0174532942f) {
+                mCallingCam = false;
+            }
+            if (pos != MtVector3::Zero && mpHuman->isMyPlayer()) {
+                if (nDDOMath::getLengthXZ(pos, mypos) > mpHuman->getJobAdjustParam(74)) {
+                    mCallingCam = false;
+                }
+            }
+        }
+        if (mpHuman->mpJob10->isExistImpactForce()) {
+            MtVector3 pos;
+            mIsHitMax = true;
+            pos = mpHuman->mpJob10->getImpactForcePos(true);
+            if (pos == MtVector3::Zero) {
+                mIsHitMax = false;
+            }
+        }
+    }
+}
+
+void cJob10Custom05FirePre::move() {
+    this->cHumanCustomBase::move();
+    uHuman* t0 = mpHuman;
+    t0->mObjStatus = t0->mObjStatus | 8193ul;
+    if (t0->isMaster()) {
+        if (t0->uDDOModel::mIsPlayer) {
+            if (nHumanActUtility::cheakSequence(*mpHuman, 17u, 1u, MOT_BASE)) {
+                if (mCallingCam) {
+                    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+                    if (pCam != nullptr) {
+                        if (pCam->mPresetNo == 3) {
+                            static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(50u, mpModel, false);
+                        } else {
+                            static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(48u, mpModel, false);
+                        }
+                    } else {
+                        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(48u, mpModel, false);
+                    }
+                    if (mpHuman->isMaster()) {
+                        if (!mIsHitMax) {
+                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                                setEndAction(4117u);
+                                endAction();
+                            }
+                        } else {
+                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                                setEndAction(4117u);
+                                endAction();
+                            }
+                        }
+                    }
+                } else {
+                    if (mpHuman->isMaster()) {
+                        if (!mIsHitMax) {
+                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                                setEndAction(4117u);
+                                endAction();
+                            }
+                        } else {
+                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                                setEndAction(4117u);
+                                endAction();
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mpHuman->isMaster()) {
+                    if (!mIsHitMax) {
+                        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                            setEndAction(4117u);
+                            endAction();
+                        }
+                    } else {
+                        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                            setEndAction(4117u);
+                            endAction();
+                        }
+                    }
+                }
+            }
+        } else {
+            if (mpHuman->isMaster()) {
+                if (!mIsHitMax) {
+                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                        setEndAction(4117u);
+                        endAction();
+                    }
+                } else {
+                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                        setEndAction(4117u);
+                        endAction();
+                    }
+                }
+            }
+        }
+    } else {
+        if (mpHuman->isMaster()) {
+            if (!mIsHitMax) {
+                if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                    setEndAction(4117u);
+                    endAction();
+                }
+            } else {
+                if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                    setEndAction(4117u);
+                    endAction();
+                }
+            }
+        }
+    }
+}
+
+void cJob10Custom05FirePre::final() {
+    this->cHumanActBase::final();
+    resetCstmResource();
+}
+
+MtObject* cJob10Custom05Fire::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom05Fire;
 }
 
 void cJob10Custom05Fire::init() {
@@ -1345,12 +2112,169 @@ void cJob10Custom05Fire::final() {
     resetCstmResource();
 }
 
-MtObject* cJob10Custom05Fire::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom05Fire;
+MtObject* cJob10Custom05FireAirPre::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom05FireAirPre;
 }
 
-const MtDTI& cJob10Custom05FireAir::getDTI() const {
-    return cJob10Custom05FireAir::DTI;
+void cJob10Custom05FireAirPre::init() {
+    this->cHumanCustomBase::init();
+    u32 ActNo = nHuman::ACT_JOB10_CUSTOM05;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(mCustomSkillID);
+    mpHuman->setDDOMotion(nHuman::MOT_JOB10_CS05_FIRE_AIR, false, 0, -1.0f, 0.0f, 1.0f);
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1, 16);
+    mIsHitMax = false;
+    mCallingCam = true;
+    if (mpHuman->getJob() == nHuman::JOB_ID_10) {
+        if (mpHuman->mpJob10->isExistImpactForce()) {
+            MtVector3 pos = mpHuman->mpJob10->getImpactForcePos(false);
+            MtVector3 mypos = mpHuman->mPos;
+            if (pos == MtVector3::Zero) {
+                pos = mpHuman->mpJob10->getImpactForcePos(true);
+            }
+            MtVector3 dir = nDDOMath::normalizeOwnerXZ(pos - mpModel->getWorldPos(), *mpModel);
+            mpHuman->mpRotateCtrl->setFinalDir(dir, 0.6981318f);
+            MtVector3 mydir = mpModel->mQuat.getDirection();
+            uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+            if (pCam != nullptr) {
+                mydir = nDDOMath::normalizeOwnerXZ(pCam->getTargetPos() - pCam->getCameraPos(), *mpModel);
+            }
+            if (mpHuman->isMyPlayer() && MtMath::absf(nDDOMath::calcAngleSign(dir, mydir, MtVector3::AxisY)) > mpHuman->getJobAdjustParam(75) * 0.0174532942f) {
+                mCallingCam = false;
+            }
+            if (pos != MtVector3::Zero && mpHuman->isMyPlayer()) {
+                if (nDDOMath::getLengthXZ(pos, mypos) > mpHuman->getJobAdjustParam(74)) {
+                    mCallingCam = false;
+                }
+            }
+        }
+        if (mpHuman->mpJob10->isExistImpactForce()) {
+            MtVector3 pos;
+            mIsHitMax = true;
+            pos = mpHuman->mpJob10->getImpactForcePos(true);
+            if (pos == MtVector3::Zero) {
+                mIsHitMax = false;
+            }
+        }
+    }
+    mJumpParamCtrl.initializeY(mpHuman, nHuman::JPTB_BANK_JOB, 17);
+}
+
+void cJob10Custom05FireAirPre::move() {
+    this->cHumanCustomBase::move();
+    uHuman* t0 = mpHuman;
+    t0->mObjStatus = t0->mObjStatus | 8194ul;
+    if (t0->isMaster()) {
+        if (t0->uDDOModel::mIsPlayer) {
+            if (nHumanActUtility::cheakSequence(*mpHuman, 17u, 1u, MOT_BASE)) {
+                if (mCallingCam) {
+                    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+                    if (pCam != nullptr) {
+                        if (pCam->mPresetNo == 3) {
+                            static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(51u, mpModel, false);
+                        } else {
+                            static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(49u, mpModel, false);
+                        }
+                    } else {
+                        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(49u, mpModel, false);
+                    }
+                    if (mpHuman->isMaster()) {
+                        if (!mIsHitMax) {
+                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                                setEndAction(4119u);
+                                endAction();
+                            }
+                        } else {
+                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                                setEndAction(4119u);
+                                endAction();
+                            }
+                        }
+                    }
+                    mpHuman->mIsLandActJudge = true;
+                    mJumpParamCtrl.updateParam(mpHuman);
+                    mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+                } else {
+                    if (mpHuman->isMaster()) {
+                        if (!mIsHitMax) {
+                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                                setEndAction(4119u);
+                                endAction();
+                            }
+                        } else {
+                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                                setEndAction(4119u);
+                                endAction();
+                            }
+                        }
+                    }
+                    mpHuman->mIsLandActJudge = true;
+                    mJumpParamCtrl.updateParam(mpHuman);
+                    mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+                }
+            } else {
+                if (mpHuman->isMaster()) {
+                    if (!mIsHitMax) {
+                        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                            setEndAction(4119u);
+                            endAction();
+                        }
+                    } else {
+                        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                            setEndAction(4119u);
+                            endAction();
+                        }
+                    }
+                }
+                mpHuman->mIsLandActJudge = true;
+                mJumpParamCtrl.updateParam(mpHuman);
+                mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+            }
+        } else {
+            if (mpHuman->isMaster()) {
+                if (!mIsHitMax) {
+                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                        setEndAction(4119u);
+                        endAction();
+                    }
+                } else {
+                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                        setEndAction(4119u);
+                        endAction();
+                    }
+                }
+            }
+            mpHuman->mIsLandActJudge = true;
+            mJumpParamCtrl.updateParam(mpHuman);
+            mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+        }
+    } else {
+        if (mpHuman->isMaster()) {
+            if (!mIsHitMax) {
+                if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
+                    setEndAction(4119u);
+                    endAction();
+                }
+            } else {
+                if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
+                    setEndAction(4119u);
+                    endAction();
+                }
+            }
+        }
+        mpHuman->mIsLandActJudge = true;
+        mJumpParamCtrl.updateParam(mpHuman);
+        mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+    }
+}
+
+void cJob10Custom05FireAirPre::final() {
+    this->cHumanActBase::final();
+    resetCstmResource();
+}
+
+MtObject* cJob10Custom05FireAir::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom05FireAir;
 }
 
 void cJob10Custom05FireAir::init() {
@@ -1530,359 +2454,37 @@ void cJob10Custom05FireAir::final() {
     resetCstmResource();
 }
 
-MtObject* cJob10Custom05FireAir::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom05FireAir;
+MtObject* cJob10Custom06Pre::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom06Pre;
 }
 
-const MtDTI& cJob10Custom05FireAirPre::getDTI() const {
-    return cJob10Custom05FireAirPre::DTI;
-}
-
-void cJob10Custom05FireAirPre::init() {
+void cJob10Custom06Pre::init() {
     this->cHumanCustomBase::init();
-    u32 ActNo = nHuman::ACT_JOB10_CUSTOM05;
-    getCustomSkillIDAndLevelFromActNo(ActNo);
+    getCustomSkillIDAndLevelFromActNo(4121u);
     setCstmResource(mCustomSkillID);
-    mpHuman->setDDOMotion(nHuman::MOT_JOB10_CS05_FIRE_AIR, false, 0, -1.0f, 0.0f, 1.0f);
-    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1, 16);
-    mIsHitMax = false;
-    mCallingCam = true;
-    if (mpHuman->getJob() == nHuman::JOB_ID_10) {
-        if (mpHuman->mpJob10->isExistImpactForce()) {
-            MtVector3 pos = mpHuman->mpJob10->getImpactForcePos(false);
-            MtVector3 mypos = mpHuman->mPos;
-            if (pos == MtVector3::Zero) {
-                pos = mpHuman->mpJob10->getImpactForcePos(true);
-            }
-            MtVector3 dir = nDDOMath::normalizeOwnerXZ(pos - mpModel->getWorldPos(), *mpModel);
-            mpHuman->mpRotateCtrl->setFinalDir(dir, 0.6981318f);
-            MtVector3 mydir = mpModel->mQuat.getDirection();
-            uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
-            if (pCam != nullptr) {
-                mydir = nDDOMath::normalizeOwnerXZ(pCam->getTargetPos() - pCam->getCameraPos(), *mpModel);
-            }
-            if (mpHuman->isMyPlayer() && MtMath::absf(nDDOMath::calcAngleSign(dir, mydir, MtVector3::AxisY)) > mpHuman->getJobAdjustParam(75) * 0.0174532942f) {
-                mCallingCam = false;
-            }
-            if (pos != MtVector3::Zero && mpHuman->isMyPlayer()) {
-                if (nDDOMath::getLengthXZ(pos, mypos) > mpHuman->getJobAdjustParam(74)) {
-                    mCallingCam = false;
-                }
-            }
-        }
-        if (mpHuman->mpJob10->isExistImpactForce()) {
-            MtVector3 pos;
-            mIsHitMax = true;
-            pos = mpHuman->mpJob10->getImpactForcePos(true);
-            if (pos == MtVector3::Zero) {
-                mIsHitMax = false;
-            }
-        }
-    }
-    mJumpParamCtrl.initializeY(mpHuman, nHuman::JPTB_BANK_JOB, 17);
-}
-
-void cJob10Custom05FireAirPre::move() {
-    this->cHumanCustomBase::move();
-    uHuman* t0 = mpHuman;
-    t0->mObjStatus = t0->mObjStatus | 8194ul;
-    if (t0->isMaster()) {
-        if (t0->uDDOModel::mIsPlayer) {
-            if (nHumanActUtility::cheakSequence(*mpHuman, 17u, 1u, MOT_BASE)) {
-                if (mCallingCam) {
-                    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
-                    if (pCam != nullptr) {
-                        if (pCam->mPresetNo == 3) {
-                            static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(51u, mpModel, false);
-                        } else {
-                            static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(49u, mpModel, false);
-                        }
-                    } else {
-                        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(49u, mpModel, false);
-                    }
-                    if (mpHuman->isMaster()) {
-                        if (!mIsHitMax) {
-                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                                setEndAction(4119u);
-                                endAction();
-                            }
-                        } else {
-                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                                setEndAction(4119u);
-                                endAction();
-                            }
-                        }
-                    }
-                    mpHuman->mIsLandActJudge = true;
-                    mJumpParamCtrl.updateParam(mpHuman);
-                    mJumpParamCtrl.updatePadAdjustPos(mpHuman);
-                } else {
-                    if (mpHuman->isMaster()) {
-                        if (!mIsHitMax) {
-                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                                setEndAction(4119u);
-                                endAction();
-                            }
-                        } else {
-                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                                setEndAction(4119u);
-                                endAction();
-                            }
-                        }
-                    }
-                    mpHuman->mIsLandActJudge = true;
-                    mJumpParamCtrl.updateParam(mpHuman);
-                    mJumpParamCtrl.updatePadAdjustPos(mpHuman);
-                }
-            } else {
-                if (mpHuman->isMaster()) {
-                    if (!mIsHitMax) {
-                        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                            setEndAction(4119u);
-                            endAction();
-                        }
-                    } else {
-                        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                            setEndAction(4119u);
-                            endAction();
-                        }
-                    }
-                }
-                mpHuman->mIsLandActJudge = true;
-                mJumpParamCtrl.updateParam(mpHuman);
-                mJumpParamCtrl.updatePadAdjustPos(mpHuman);
-            }
-        } else {
-            if (mpHuman->isMaster()) {
-                if (!mIsHitMax) {
-                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                        setEndAction(4119u);
-                        endAction();
-                    }
-                } else {
-                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                        setEndAction(4119u);
-                        endAction();
-                    }
-                }
-            }
-            mpHuman->mIsLandActJudge = true;
-            mJumpParamCtrl.updateParam(mpHuman);
-            mJumpParamCtrl.updatePadAdjustPos(mpHuman);
-        }
-    } else {
-        if (mpHuman->isMaster()) {
-            if (!mIsHitMax) {
-                if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                    setEndAction(4119u);
-                    endAction();
-                }
-            } else {
-                if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                    setEndAction(4119u);
-                    endAction();
-                }
-            }
-        }
-        mpHuman->mIsLandActJudge = true;
-        mJumpParamCtrl.updateParam(mpHuman);
-        mJumpParamCtrl.updatePadAdjustPos(mpHuman);
-    }
-}
-
-void cJob10Custom05FireAirPre::final() {
-    this->cHumanActBase::final();
-    resetCstmResource();
-}
-
-MtObject* cJob10Custom05FireAirPre::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom05FireAirPre;
-}
-
-const MtDTI& cJob10Custom05FirePre::getDTI() const {
-    return cJob10Custom05FirePre::DTI;
-}
-
-void cJob10Custom05FirePre::init() {
-    this->cHumanCustomBase::init();
-    u32 ActNo = nHuman::ACT_JOB10_CUSTOM05;
-    getCustomSkillIDAndLevelFromActNo(ActNo);
-    setCstmResource(mCustomSkillID);
-    mpHuman->setDDOMotion(nHuman::MOT_JOB10_CS05_FIRE, false, 0, -1.0f, 0.0f, 1.0f);
-    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1, 16);
-    mIsHitMax = false;
-    mCallingCam = true;
-    if (mpHuman->getJob() == nHuman::JOB_ID_10) {
-        if (mpHuman->mpJob10->isExistImpactForce()) {
-            MtVector3 pos = mpHuman->mpJob10->getImpactForcePos(false);
-            MtVector3 mypos = mpHuman->mPos;
-            if (pos == MtVector3::Zero) {
-                pos = mpHuman->mpJob10->getImpactForcePos(true);
-            }
-            MtVector3 dir = nDDOMath::normalizeOwnerXZ(pos - mpModel->getWorldPos(), *mpModel);
-            mpHuman->mpRotateCtrl->setFinalDir(dir, 0.6981318f);
-            MtVector3 mydir = mpModel->mQuat.getDirection();
-            uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
-            if (pCam != nullptr) {
-                mydir = nDDOMath::normalizeOwnerXZ(pCam->getTargetPos() - pCam->getCameraPos(), *mpModel);
-            }
-            if (mpHuman->isMyPlayer() && MtMath::absf(nDDOMath::calcAngleSign(dir, mydir, MtVector3::AxisY)) > mpHuman->getJobAdjustParam(75) * 0.0174532942f) {
-                mCallingCam = false;
-            }
-            if (pos != MtVector3::Zero && mpHuman->isMyPlayer()) {
-                if (nDDOMath::getLengthXZ(pos, mypos) > mpHuman->getJobAdjustParam(74)) {
-                    mCallingCam = false;
-                }
-            }
-        }
-        if (mpHuman->mpJob10->isExistImpactForce()) {
-            MtVector3 pos;
-            mIsHitMax = true;
-            pos = mpHuman->mpJob10->getImpactForcePos(true);
-            if (pos == MtVector3::Zero) {
-                mIsHitMax = false;
-            }
-        }
-    }
-}
-
-void cJob10Custom05FirePre::move() {
-    this->cHumanCustomBase::move();
-    uHuman* t0 = mpHuman;
-    t0->mObjStatus = t0->mObjStatus | 8193ul;
-    if (t0->isMaster()) {
-        if (t0->uDDOModel::mIsPlayer) {
-            if (nHumanActUtility::cheakSequence(*mpHuman, 17u, 1u, MOT_BASE)) {
-                if (mCallingCam) {
-                    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
-                    if (pCam != nullptr) {
-                        if (pCam->mPresetNo == 3) {
-                            static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(50u, mpModel, false);
-                        } else {
-                            static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(48u, mpModel, false);
-                        }
-                    } else {
-                        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(48u, mpModel, false);
-                    }
-                    if (mpHuman->isMaster()) {
-                        if (!mIsHitMax) {
-                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                                setEndAction(4117u);
-                                endAction();
-                            }
-                        } else {
-                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                                setEndAction(4117u);
-                                endAction();
-                            }
-                        }
-                    }
-                } else {
-                    if (mpHuman->isMaster()) {
-                        if (!mIsHitMax) {
-                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                                setEndAction(4117u);
-                                endAction();
-                            }
-                        } else {
-                            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                                setEndAction(4117u);
-                                endAction();
-                            }
-                        }
-                    }
-                }
-            } else {
-                if (mpHuman->isMaster()) {
-                    if (!mIsHitMax) {
-                        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                            setEndAction(4117u);
-                            endAction();
-                        }
-                    } else {
-                        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                            setEndAction(4117u);
-                            endAction();
-                        }
-                    }
-                }
-            }
-        } else {
-            if (mpHuman->isMaster()) {
-                if (!mIsHitMax) {
-                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                        setEndAction(4117u);
-                        endAction();
-                    }
-                } else {
-                    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                        setEndAction(4117u);
-                        endAction();
-                    }
-                }
-            }
-        }
-    } else {
-        if (mpHuman->isMaster()) {
-            if (!mIsHitMax) {
-                if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 1) {
-                    setEndAction(4117u);
-                    endAction();
-                }
-            } else {
-                if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-                    setEndAction(4117u);
-                    endAction();
-                }
-            }
-        }
-    }
-}
-
-void cJob10Custom05FirePre::final() {
-    this->cHumanActBase::final();
-    resetCstmResource();
-}
-
-MtObject* cJob10Custom05FirePre::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom05FirePre;
-}
-
-const MtDTI& cJob10Custom05Pre::getDTI() const {
-    return cJob10Custom05Pre::DTI;
-}
-
-void cJob10Custom05Pre::init() {
-    this->cHumanCustomBase::init();
-    getCustomSkillIDAndLevelFromActNo(4115u);
-    setCstmResource(mCustomSkillID);
-    mpHuman->setDDOMotion(MOT_BASE, 1169u, true, 0u, -1.0f, 0.0f, 1.0f);
+    mpHuman->setDDOMotion(MOT_BASE, 1174u, true, 0u, -1.0f, 0.0f, 1.0f);
     mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
 }
 
-void cJob10Custom05Pre::move() {
+void cJob10Custom06Pre::move() {
     this->cHumanCustomBase::move();
     mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
     if (!mpHuman->isMaster()) {
         return;
     }
     if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-        setEndAction(4115u);
+        setEndAction(4121u);
         endAction();
     }
 }
 
-void cJob10Custom05Pre::final() {
+void cJob10Custom06Pre::final() {
     this->cHumanActBase::final();
     resetCstmResource();
 }
 
-MtObject* cJob10Custom05Pre::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom05Pre;
-}
-
-const MtDTI& cJob10Custom06::getDTI() const {
-    return cJob10Custom06::DTI;
+MtObject* cJob10Custom06::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom06;
 }
 
 void cJob10Custom06::init() {
@@ -1922,12 +2524,8 @@ void cJob10Custom06::final() {
     resetCstmResource();
 }
 
-MtObject* cJob10Custom06::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom06;
-}
-
-const MtDTI& cJob10Custom06Fire::getDTI() const {
-    return cJob10Custom06Fire::DTI;
+MtObject* cJob10Custom06Fire::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom06Fire;
 }
 
 void cJob10Custom06Fire::init() {
@@ -2101,12 +2699,8 @@ void cJob10Custom06Fire::final() {
     mpHuman->resetCstmMotionListJobBank2();
 }
 
-MtObject* cJob10Custom06Fire::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom06Fire;
-}
-
-const MtDTI& cJob10Custom06FireClimb::getDTI() const {
-    return cJob10Custom06FireClimb::DTI;
+MtObject* cJob10Custom06FireClimb::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom06FireClimb;
 }
 
 void cJob10Custom06FireClimb::init() {
@@ -2209,45 +2803,8 @@ void cJob10Custom06FireClimb::final() {
     mpHuman->resetCstmMotionListJobBank2();
 }
 
-MtObject* cJob10Custom06FireClimb::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom06FireClimb;
-}
-
-const MtDTI& cJob10Custom06Pre::getDTI() const {
-    return cJob10Custom06Pre::DTI;
-}
-
-void cJob10Custom06Pre::init() {
-    this->cHumanCustomBase::init();
-    getCustomSkillIDAndLevelFromActNo(4121u);
-    setCstmResource(mCustomSkillID);
-    mpHuman->setDDOMotion(MOT_BASE, 1174u, true, 0u, -1.0f, 0.0f, 1.0f);
-    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-}
-
-void cJob10Custom06Pre::move() {
-    this->cHumanCustomBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
-    if (!mpHuman->isMaster()) {
-        return;
-    }
-    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-        setEndAction(4121u);
-        endAction();
-    }
-}
-
-void cJob10Custom06Pre::final() {
-    this->cHumanActBase::final();
-    resetCstmResource();
-}
-
-MtObject* cJob10Custom06Pre::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom06Pre;
-}
-
-const MtDTI& cJob10Custom07::getDTI() const {
-    return cJob10Custom07::DTI;
+MtObject* cJob10Custom07::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom07;
 }
 
 void cJob10Custom07::init() {
@@ -2275,17 +2832,28 @@ void cJob10Custom07::final() {
     resetCstmResource();
 }
 
-MtObject* cJob10Custom07::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom07;
+MtObject* cJob10Custom07Shl::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom07Shl;
 }
 
-const MtDTI& cJob10Custom07Shl::getDTI() const {
-    return cJob10Custom07Shl::DTI;
-}
-
-__attribute__((weak)) void cJob10Custom07Shl::init() {
-    DDON_STUB("cJob10Custom07Shl::init")
-    /* stub */
+void cJob10Custom07Shl::init() {
+    cHumanCustomBase::init();
+    u32 ActNo = nHuman::ACT_JOB10_CUSTOM07;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(mCustomSkillID);
+    mpHuman->setDDOMotion(nHuman::MOT_JOB10_CS07, false, 0, -1.0f, 0.0f, 1.0f);
+    bool isBoost = (mpHuman->mpJob10->getBoostMode() == cpJob10::BOOST_MODE_SUPPORT);
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.mShotGroup = 8;
+    if (mSkillLv >= nHuman::HM_SKILL_LV_06) {
+        info.mShotIndex = isBoost ? 3 : 2;
+    } else {
+        info.mShotIndex = isBoost ? 1 : 0;
+    }
+    info.mPos = mpHuman->getWorldPos();
+    info.mDirection = mpHuman->mQuat.getDirection();
+    info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
 }
 
 void cJob10Custom07Shl::move() {
@@ -2302,12 +2870,8 @@ void cJob10Custom07Shl::final() {
     resetCstmResource();
 }
 
-MtObject* cJob10Custom07Shl::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom07Shl;
-}
-
-const MtDTI& cJob10Custom08::getDTI() const {
-    return cJob10Custom08::DTI;
+MtObject* cJob10Custom08::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom08;
 }
 
 void cJob10Custom08::init() {
@@ -2349,99 +2913,8 @@ void cJob10Custom08::final() {
     mpHuman->getChargeCtrlPtr()->endCharge();
 }
 
-MtObject* cJob10Custom08::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom08;
-}
-
-const MtDTI& cJob10Custom08End::getDTI() const {
-    return cJob10Custom08End::DTI;
-}
-
-void cJob10Custom08End::init() {
-    this->cHumanCustomBase::init();
-    getCustomSkillIDAndLevelFromActNo(4126u);
-    setCstmResource(mCustomSkillID);
-    mpHuman->setDDOMotion(MOT_BASE, 1191u, true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cJob10Custom08End::move() {
-    this->cHumanCustomBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 8193ul;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cJob10Custom08End::final() {
-    this->cHumanActBase::final();
-    resetCstmResource();
-}
-
-MtObject* cJob10Custom08End::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom08End;
-}
-
-const MtDTI& cJob10Custom08Shot::getDTI() const {
-    return cJob10Custom08Shot::DTI;
-}
-
-__attribute__((weak)) void cJob10Custom08Shot::preInit() {
-    DDON_STUB("cJob10Custom08Shot::preInit")
-    /* stub */
-}
-
-__attribute__((weak)) void cJob10Custom08Shot::init() {
-    DDON_STUB("cJob10Custom08Shot::init")
-    /* stub */
-}
-
-void cJob10Custom08Shot::move() {
-    static const u32 levelMultiply[11] = {
-        0,
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        10,
-    };
-    // Approximate from the ELF
-    this->cHumanCustomBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 8193ul;
-    const f32 min = mpHuman->getJobAdjustParam(37u);
-    const f32 max = mpHuman->getJobAdjustParam(38u);
-    const unsigned int t0 = levelMultiply[mSkillLv];
-    mLoopTime = mpHuman->getDeltaTime() + mLoopTime;
-    mpHuman->mpJob10->generateShlCs08(static_cast<u32>(mSkillLv));
-    if (mLoopTime > (min + (((max - min) * static_cast<float>(t0)) / 10.0f))) {
-        mpModel->getActionRequestPtr()->mEndAction = 4129;
-        endAction();
-    }
-}
-
-void cJob10Custom08Shot::final() {
-    uHuman* t0 = mpHuman;
-    if (t0->isMaster()) {
-        if (t0->uDDOModel::mIsPlayer) {
-            static_cast<sGUIExt*>(sGUI::getInstance())->endTextHud();
-        }
-    }
-    this->cHumanActBase::final();
-    resetCstmResource();
-}
-
-__attribute__((weak)) MtObject* cJob10Custom08Shot::MyDTI::newInstance() const {
-    DDON_STUB("cJob10Custom08Shot::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cJob10Custom08ShotPre::getDTI() const {
-    return cJob10Custom08ShotPre::DTI;
+MtObject* cJob10Custom08ShotPre::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom08ShotPre;
 }
 
 void cJob10Custom08ShotPre::init() {
@@ -2470,254 +2943,272 @@ void cJob10Custom08ShotPre::final() {
     resetCstmResource();
 }
 
-MtObject* cJob10Custom08ShotPre::MyDTI::newInstance() const {
-    return new (16u) cJob10Custom08ShotPre;
+MtObject* cJob10Custom08Shot::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom08Shot;
 }
 
-const MtDTI& cJob10CustomAttackBase::getDTI() const {
-    return cJob10CustomAttackBase::DTI;
+void cJob10Custom08Shot::preInit() {
+    cAction::preInit();
+    if (!mpModel->isHuman()) {
+        return;
+    }
+    uHuman* pHu = static_cast<uHuman*>(mpModel);
+    if (pHu->getJob() != nHuman::JOB_ID_10) {
+        return;
+    }
+    if (pHu->isMaster()) {
+        pHu->mpJob10->setActFreeWork(pHu->mpJob10->getCs08ShlSize());
+    }
+    pHu->mpJob10->setCs08ShlSizeCache(static_cast<cpJob10::CS08_SHL_SIZE>(pHu->mpJob10->getActFreeWork()));
 }
 
-void cJob10CustomAttackBase::init() {
+void cJob10Custom08Shot::init() {
+    cHumanCustomBase::init();
+    getCustomSkillIDAndLevelFromActNo(nHuman::ACT_JOB10_CUSTOM08);
+    setCstmResource(mCustomSkillID);
+    nHuman::HM_SKILL_LV maxLv = cHumanActId::getCustomSkillLvMax(mCustomSkillID, mpHuman->getJob());
+    if (mSkillLv > maxLv) {
+        mSkillLv = maxLv;
+    }
+    mpHuman->setDDOMotion(nHuman::MOT_JOB10_CS08_SHOT, false, 0, -1.0f, 0.0f, 1.0f);
+    mpHuman->addShlDeleteBit(4);
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.mPos = mpHuman->mpJob10->getCs08Pos();
+    info.mDirection = mpModel->mQuat.getDirection();
+    info.mShotGroup = 9;
+    info.mShotIndex = 0;
+    if (mpHuman->mpJob10->getBoostMode() == cpJob10::BOOST_MODE_SUPPORT) {
+        info.mShotIndex = 2;
+    }
+    info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+    if (mpHuman->isMyPlayer()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->startTextHud(0x46, 0xffffffff);
+    }
+    mpHuman->addHealHate(mpHuman->getJobAdjustParam(0x40));
+}
+
+void cJob10Custom08Shot::move() {
+    cHumanCustomBase::move();
+    mpHuman->mObjStatus |= 0x2001;
+    static const u32 levelMultiply[11] = {0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 10};
+    const f32 min = mpHuman->getJobAdjustParam(37);
+    const f32 max = mpHuman->getJobAdjustParam(38);
+    const f32 loopTime = min + (max - min) * levelMultiply[mSkillLv] / 10.0f;
+    mLoopTime += mpHuman->getDeltaTime();
+    mpHuman->mpJob10->generateShlCs08(mSkillLv);
+    if (mLoopTime > loopTime) {
+        mpModel->getActionRequestPtr()->setEndAction(nHuman::ACT_JOB10_CUSTOM08_END);
+        endAction();
+    }
+}
+
+void cJob10Custom08Shot::final() {
+    uHuman* t0 = mpHuman;
+    if (t0->isMaster()) {
+        if (t0->uDDOModel::mIsPlayer) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->endTextHud();
+        }
+    }
+    this->cHumanActBase::final();
+    resetCstmResource();
+}
+
+MtObject* cJob10Custom08End::MyDTI::newInstance() const {
+    return new (16u) cJob10Custom08End;
+}
+
+void cJob10Custom08End::init() {
     this->cHumanCustomBase::init();
+    getCustomSkillIDAndLevelFromActNo(4126u);
+    setCstmResource(mCustomSkillID);
+    mpHuman->setDDOMotion(MOT_BASE, 1191u, true, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cJob10CustomAttackBase::move() {
+void cJob10Custom08End::move() {
     this->cHumanCustomBase::move();
-}
-
-void cJob10CustomAttackBase::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
-}
-
-MtObject* cJob10CustomAttackBase::MyDTI::newInstance() const {
-    return new (16u) cJob10CustomAttackBase;
-}
-
-const MtDTI& cJob10Dodge::getDTI() const {
-    return cJob10Dodge::DTI;
-}
-
-__attribute__((weak)) void cJob10Dodge::init() {
-    DDON_STUB("cJob10Dodge::init")
-    /* stub */
-}
-
-__attribute__((weak)) void cJob10Dodge::move() {
-    DDON_STUB("cJob10Dodge::move")
-    /* stub */
-}
-
-void cJob10Dodge::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
-}
-
-MtObject* cJob10Dodge::MyDTI::newInstance() const {
-    return new (16u) cJob10Dodge;
-}
-
-const MtDTI& cJob10ExecuteBoost::getDTI() const {
-    return cJob10ExecuteBoost::DTI;
-}
-
-void cJob10ExecuteBoost::init() {
-    this->cHumanActBase::init();
-    mIsStartDecSpirit = false;
-    if (mpActMgr != nullptr) {
-        if (mpHuman->mpContextPlayerInfo != nullptr) {
-            if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 10) {
-                u32 nowAct = mpActMgr->getActionNo();
-                if (nowAct == 8208) {
-                    mpHuman->mpJob10->reqBoostMode(cpJob10::BOOST_MODE_NUKE);
-                    uHuman* t0 = mpHuman;
-                    if (t0->isMaster()) {
-                        if (t0->uDDOModel::mIsPlayer) {
-                            nDDOUtility::requestOnTutorialFlg(102);
-                        }
-                    }
-                    mpModel->setDDOMotion(MOT_BASE, 1055u, true, 0u, -1.0f, 0.0f, 1.0f);
-                    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                } else {
-                    mpHuman->mpJob10->reqBoostMode(cpJob10::BOOST_MODE_SUPPORT);
-                    uHuman* t0 = mpHuman;
-                    if (t0->isMaster()) {
-                        if (t0->uDDOModel::mIsPlayer) {
-                            nDDOUtility::requestOnTutorialFlg(102);
-                        }
-                    }
-                    mpModel->setDDOMotion(MOT_BASE, 1056u, true, 0u, -1.0f, 0.0f, 1.0f);
-                    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                }
-            } else {
-                mpModel->setDDOMotion(MOT_BASE, 1055u, true, 0u, -1.0f, 0.0f, 1.0f);
-                mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-            }
-        } else {
-            mpModel->setDDOMotion(MOT_BASE, 1055u, true, 0u, -1.0f, 0.0f, 1.0f);
-            mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-        }
-    } else {
-        mpModel->setDDOMotion(MOT_BASE, 1055u, true, 0u, -1.0f, 0.0f, 1.0f);
-        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-    }
-}
-
-void cJob10ExecuteBoost::move() {
-    this->cHumanActBase::move();
-    mpModel->mObjStatus = mpModel->mObjStatus | 1ul;
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
-    if (!mIsStartDecSpirit) {
-        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-            mpHuman->mpJob10->callbackFantasticBoost();
-            mIsStartDecSpirit = true;
-        }
-    }
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 8193ul;
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
     }
     endAction();
 }
 
-void cJob10ExecuteBoost::final() {
-    if (!mIsStartDecSpirit) {
-        if (mpHuman->mpContextPlayerInfo != nullptr) {
-            if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 10) {
-                mpHuman->mpJob10->callbackFantasticBoost();
-            }
-        }
-    }
+void cJob10Custom08End::final() {
     this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
-}
-
-MtObject* cJob10ExecuteBoost::MyDTI::newInstance() const {
-    return new (16u) cJob10ExecuteBoost;
+    resetCstmResource();
 }
 
 const MtDTI& cJob10NormalAttackBase::getDTI() const {
     return cJob10NormalAttackBase::DTI;
 }
 
-void cJob10NormalAttackBase::init() {
-    this->cHumanActBase::init();
+const MtDTI& cJob10AttackS::getDTI() const {
+    return cJob10AttackS::DTI;
 }
 
-void cJob10NormalAttackBase::move() {
-    this->cHumanActBase::move();
+const MtDTI& cJob10CustomAttackBase::getDTI() const {
+    return cJob10CustomAttackBase::DTI;
 }
 
-void cJob10NormalAttackBase::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
+const MtDTI& cJob10Custom03::getDTI() const {
+    return cJob10Custom03::DTI;
 }
 
-MtObject* cJob10NormalAttackBase::MyDTI::newInstance() const {
-    return new (16u) cJob10NormalAttackBase;
+const MtDTI& cJob10Custom04::getDTI() const {
+    return cJob10Custom04::DTI;
 }
 
-const MtDTI& cJob10SupportAct::getDTI() const {
-    return cJob10SupportAct::DTI;
+const MtDTI& cJob10Custom04Atk::getDTI() const {
+    return cJob10Custom04Atk::DTI;
 }
 
-void cJob10SupportAct::init() {
-    this->cJob10NormalAttackBase::init();
-    u32 motNo = nHuman::MOT_JOB10_SUPPORT;
-    if (mpHuman->mpJob10 != nullptr) {
-        motNo = mpHuman->mpJob10->convertBoostMotNo(motNo);
-        mpHuman->mpJob10->SetNSTimer();
-    }
-    mpHuman->setDDOMotion(motNo, false, 0, 5.0f, 0.0f, 1.0f);
-    mpHuman->addShlDeleteBit(2);
-    cpShlShotCtrl::cShlShotReqInfo info;
-    info.mPos = mpModel->getWorldPos() + nDDOMath::alignVectorXZ(MtVector3(30.0f, 110.0f, 100.0f), mpHuman->mQuat.getDirection());
-    info.mDirection = mpModel->mQuat.getDirection();
-    info.mShotGroup = 0;
-    info.mShotIndex = 0;
-    info.mLockOnIndex = 1;
-    if (mpHuman->getJob() == nHuman::JOB_ID_10) {
-        if (mpHuman->mpJob10->getBoostMode() == cpJob10::BOOST_MODE_SUPPORT) {
-            info.mShotIndex = 11;
-        }
-    }
-    info.addShotSts(static_cast<cpShlShotCtrl::SHL_NET_STS>(cpShlShotCtrl::SHL_NET_STS_POS | cpShlShotCtrl::SHL_NET_STS_DIR));
-    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
-    if (mpHuman->isMyPlayer()) {
-        nDDOUtility::requestOnTutorialFlg(100);
-    }
+const MtDTI& cJob10Custom06FireClimb::getDTI() const {
+    return cJob10Custom06FireClimb::DTI;
 }
 
-void cJob10SupportAct::move() {
-    this->cHumanActBase::move();
-    mpModel->mObjStatus = mpModel->mObjStatus | 1ul;
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
+const MtDTI& cJob10AttackSFinish::getDTI() const {
+    return cJob10AttackSFinish::DTI;
 }
 
-void cJob10SupportAct::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
+const MtDTI& cJob10Dodge::getDTI() const {
+    return cJob10Dodge::DTI;
 }
 
-MtObject* cJob10SupportAct::MyDTI::newInstance() const {
-    return new (16u) cJob10SupportAct;
+const MtDTI& cJob10AirAttackS::getDTI() const {
+    return cJob10AirAttackS::DTI;
+}
+
+const MtDTI& cJob10AirAttackL::getDTI() const {
+    return cJob10AirAttackL::DTI;
+}
+
+const MtDTI& cJob10AirAttackLLand::getDTI() const {
+    return cJob10AirAttackLLand::DTI;
+}
+
+const MtDTI& cJob10ClimbAttack::getDTI() const {
+    return cJob10ClimbAttack::DTI;
+}
+
+const MtDTI& cJob10ClimbAttackEnd::getDTI() const {
+    return cJob10ClimbAttackEnd::DTI;
 }
 
 const MtDTI& cJob10SupportActPre::getDTI() const {
     return cJob10SupportActPre::DTI;
 }
 
-void cJob10SupportActPre::init() {
-    this->cHumanActBase::init();
-    if (mpHuman->mpJob10 != nullptr) {
-        u32 motNo = mpHuman->mpJob10->convertBoostMotNo(1039u);
-        mpHuman->setDDOMotion(MOT_BASE, motNo, true, 0u, 5.0f, 0.0f, 1.0f);
-        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-    } else {
-        mpHuman->setDDOMotion(MOT_BASE, 1039u, true, 0u, 5.0f, 0.0f, 1.0f);
-        mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-    }
+const MtDTI& cJob10SupportAct::getDTI() const {
+    return cJob10SupportAct::DTI;
 }
 
-void cJob10SupportActPre::move() {
-    this->cHumanActBase::move();
-    mpModel->mObjStatus = mpModel->mObjStatus | 1ul;
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 8192ul;
-    if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
-        mpHuman->getActionRequestPtr()->mEndAction = 8203;
-        endAction();
-    }
+const MtDTI& cJob10AirSupportActPre::getDTI() const {
+    return cJob10AirSupportActPre::DTI;
 }
 
-void cJob10SupportActPre::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpJob10 == nullptr) {
-        return;
-    }
-    mpHuman->mpJob10->isJob10ActionEnd = true;
+const MtDTI& cJob10AirSupportAct::getDTI() const {
+    return cJob10AirSupportAct::DTI;
 }
 
-MtObject* cJob10SupportActPre::MyDTI::newInstance() const {
-    return new (16u) cJob10SupportActPre;
+const MtDTI& cJob10ExecuteBoost::getDTI() const {
+    return cJob10ExecuteBoost::DTI;
+}
+
+const MtDTI& cJob10ActCustom01::getDTI() const {
+    return cJob10ActCustom01::DTI;
+}
+
+const MtDTI& cJob10ActCustom01Jump::getDTI() const {
+    return cJob10ActCustom01Jump::DTI;
+}
+
+const MtDTI& cJob10ActCustom01Land::getDTI() const {
+    return cJob10ActCustom01Land::DTI;
+}
+
+const MtDTI& cJob010Custom01AirStrike::getDTI() const {
+    return cJob010Custom01AirStrike::DTI;
+}
+
+const MtDTI& cJob010Custom01MoreJump::getDTI() const {
+    return cJob010Custom01MoreJump::DTI;
+}
+
+const MtDTI& cJob10Custom02::getDTI() const {
+    return cJob10Custom02::DTI;
+}
+
+const MtDTI& cJob10Custom02Air::getDTI() const {
+    return cJob10Custom02Air::DTI;
+}
+
+const MtDTI& cJob10Custom03End::getDTI() const {
+    return cJob10Custom03End::DTI;
+}
+
+const MtDTI& cJob10Custom03Finish::getDTI() const {
+    return cJob10Custom03Finish::DTI;
+}
+
+const MtDTI& cJob10Custom05Pre::getDTI() const {
+    return cJob10Custom05Pre::DTI;
+}
+
+const MtDTI& cJob10Custom05::getDTI() const {
+    return cJob10Custom05::DTI;
+}
+
+const MtDTI& cJob10Custom05FirePre::getDTI() const {
+    return cJob10Custom05FirePre::DTI;
+}
+
+const MtDTI& cJob10Custom05Fire::getDTI() const {
+    return cJob10Custom05Fire::DTI;
+}
+
+const MtDTI& cJob10Custom05FireAirPre::getDTI() const {
+    return cJob10Custom05FireAirPre::DTI;
+}
+
+const MtDTI& cJob10Custom05FireAir::getDTI() const {
+    return cJob10Custom05FireAir::DTI;
+}
+
+const MtDTI& cJob10Custom06Pre::getDTI() const {
+    return cJob10Custom06Pre::DTI;
+}
+
+const MtDTI& cJob10Custom06::getDTI() const {
+    return cJob10Custom06::DTI;
+}
+
+const MtDTI& cJob10Custom06Fire::getDTI() const {
+    return cJob10Custom06Fire::DTI;
+}
+
+const MtDTI& cJob10Custom07::getDTI() const {
+    return cJob10Custom07::DTI;
+}
+
+const MtDTI& cJob10Custom07Shl::getDTI() const {
+    return cJob10Custom07Shl::DTI;
+}
+
+const MtDTI& cJob10Custom08::getDTI() const {
+    return cJob10Custom08::DTI;
+}
+
+const MtDTI& cJob10Custom08ShotPre::getDTI() const {
+    return cJob10Custom08ShotPre::DTI;
+}
+
+const MtDTI& cJob10Custom08Shot::getDTI() const {
+    return cJob10Custom08Shot::DTI;
+}
+
+const MtDTI& cJob10Custom08End::getDTI() const {
+    return cJob10Custom08End::DTI;
 }
 
 inline cJob10NormalAttackBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

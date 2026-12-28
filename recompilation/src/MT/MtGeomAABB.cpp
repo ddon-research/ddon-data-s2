@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomAABB::getDTI() const {
-    return MtGeomAABB::DTI;
+inline MtGeomAABB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomAABB::MyDTI MtGeomAABB::DTI("MtGeomAABB", &::MtGeomConvex::DTI, 48ul, 0u, 0u);
+
+MtObject* MtGeomAABB::MyDTI::newInstance() const {
+    return new (16) MtGeomAABB;
 }
 
 void* MtGeomAABB::operator new(size_t sz, u32 align) {
@@ -54,6 +58,10 @@ void MtGeomAABB::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAABB", &mAABB, 0u, 0u);
 }
 
+const MtDTI& MtGeomAABB::getDTI() const {
+    return MtGeomAABB::DTI;
+}
+
 void MtGeomAABB::getBoundingAABB(MtAABB& aabb) const {
     aabb.minpos.x = mAABB.minpos.x;
     aabb.minpos.y = mAABB.minpos.y;
@@ -76,6 +84,10 @@ void MtGeomAABB::getBoundingSphere(MtSphere& sphere) const {
     sphere.pos.y = 0.5f * (t1 + t3);
     sphere.pos.z = 0.5f * (t4 + t5);
     sphere.r = __builtin_sqrtf((((t0 - (0.5f * (t0 + t2))) * (t0 - (0.5f * (t0 + t2)))) + ((t1 - (0.5f * (t1 + t3))) * (t1 - (0.5f * (t1 + t3))))) + ((t4 - (0.5f * (t4 + t5))) * (t4 - (0.5f * (t4 + t5)))));
+}
+
+void MtGeomAABB::copy(const MtGeometry& input) {
+    mAABB = static_cast<const MtGeomAABB&>(input).mAABB;
 }
 
 bool MtGeomAABB::isIntersect(const MtVector3& pos) const {
@@ -283,17 +295,5 @@ void MtGeomAABB::addPos(const MtVector3& pos) {
     mAABB.maxpos.x = pos.x + mAABB.maxpos.x;
     mAABB.maxpos.y = pos.y + mAABB.maxpos.y;
     mAABB.maxpos.z = pos.z + mAABB.maxpos.z;
-}
-
-void MtGeomAABB::copy(const MtGeometry& input) {
-    mAABB = static_cast<const MtGeomAABB&>(input).mAABB;
-}
-
-inline MtGeomAABB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomAABB::MyDTI MtGeomAABB::DTI("MtGeomAABB", &::MtGeomConvex::DTI, 48ul, 0u, 0u);
-
-MtObject* MtGeomAABB::MyDTI::newInstance() const {
-    return new (16) MtGeomAABB;
 }
 

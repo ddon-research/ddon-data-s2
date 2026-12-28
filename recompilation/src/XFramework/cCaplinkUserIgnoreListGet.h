@@ -17,6 +17,7 @@ class MtDTI;
 class MtObject;
 class MtString;
 namespace nCaplink { class cIgnoreUserInfo; }
+class uGUICaplinkFriendList;
 
 // Declarations
 namespace nCaplink { class UserIgnoreListGetAns; }
@@ -38,6 +39,7 @@ using u64 = __uint64_t;
 namespace nCaplink {
     class UserIgnoreListGetAns : public nCaplink::ContextListener
     {
+        friend class ::uGUICaplinkFriendList;
     public:
         UserIgnoreListGetAns();
         virtual void init();  // vtable slot 6

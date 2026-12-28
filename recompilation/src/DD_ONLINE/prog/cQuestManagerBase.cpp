@@ -31,8 +31,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestManagerBase::getDTI() const {
-    return cQuestManagerBase::DTI;
+inline cQuestManagerBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestManagerBase::MyDTI cQuestManagerBase::DTI("cQuestManagerBase", &::MtObject::DTI, 48ul, 0u, 1u);
+
+MtObject* cQuestManagerBase::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 u32 cQuestManagerBase::getQuestNum() const {
@@ -145,56 +149,9 @@ void cQuestManagerBase::cancelQuestNotOrderEndDistribution() {
 }
 
 void cQuestManagerBase::deleteQuestTask(cQuestTask* pTask) {
-    // Approximate from the ELF
-    cQuestSvRequestManager* t0 = sQuestManagerExt::getInstance()->getQuestSvRequestMgr();
-    t0->deleteRequestQueue(pTask->getScheduleId());
-    cQuestMarkerManager* t1 = sQuestManagerExt::getInstance()->getQuestMarkerMgr();
-    t1->removeMarker(pTask->getScheduleId(), -1);
-    u32 v0_0 = mQuestTask.mLength;
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = mQuestTask.mpArray;
-        unsigned int i0_3 = 0;
-        u32 v3_0;
-        unsigned int v4_1;
-        u32 v4_2;
-        unsigned int v4_3;
-        for (;;) {
-            if (pTask == v0_1[i0_3]) {
-                if (!mQuestTask.mAutoDelete) {
-                    v3_0 = v0_0;
-                } else {
-                    if (pTask == nullptr) {
-                        v3_0 = v0_0;
-                    } else {
-                        delete pTask;
-                        v3_0 = mQuestTask.mLength;
-                    }
-                }
-                if ((i0_3 + 1u) < v3_0) {
-                    v4_1 = i0_3 + 1u;
-                    v4_2 = v3_0;
-                    v4_3 = i0_3;
-                    for (;;) {
-                        mQuestTask.mpArray[v4_3] = mQuestTask.mpArray[v4_1];
-                        if (v4_2 != (v4_1 + 1u)) {
-                            v4_3 = v4_1;
-                            v4_1 = v4_1 + 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-                mQuestTask.mLength = v3_0 - 1u;
-                break;
-            } else {
-                if ((i0_3 + 1u) < v0_0) {
-                    i0_3 = i0_3 + 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
+    sQuestManagerExt::getInstance()->getQuestSvRequestMgr()->deleteRequestQueue(pTask->getScheduleId());
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->removeMarker(pTask->getScheduleId(), -1);
+    mQuestTask.erase(pTask);
 }
 
 void cQuestManagerBase::initStage() {
@@ -312,9 +269,28 @@ bool cQuestManagerBase::registTask(const CQuestList& param, const MtTypedArray<C
     return true;
 }
 
-__attribute__((weak)) bool cQuestManagerBase::registTask(const CQuestOrderList& param, cQuestTask* * ppTask) {
-    DDON_STUB("cQuestManagerBase::registTask")
-    return {};
+bool cQuestManagerBase::registTask(const CQuestOrderList& param, cQuestTask* * ppTask) {
+    if (param.m_QuestProcessStateList.length() == 0) {
+        return false;
+    }
+    cQuestTask* pTask = getQuestTask(nQuest::SCHEDULE_ID(param.m_unQuestScheduleId));
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = getQuestTask(nQuest::QUEST_ID(param.m_unQuestId));
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = newInstanceTask(nQuest::QUEST_ID(param.m_unQuestId), nQuest::SCHEDULE_ID(param.m_unQuestScheduleId), param.m_unKeyId);
+    if (pTask == nullptr) {
+        return false;
+    }
+    addTask(pTask);
+    if (ppTask != nullptr) {
+        *ppTask = pTask;
+    }
+    pTask->setTaskParam(param);
+    return true;
 }
 
 bool cQuestManagerBase::registTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 baseLevel, const MtTypedArray<CDataQuestProcessState>& processList, const MtTypedArray<CDataQuestEnemyInfo>& enemyInfoList, const MtTypedArray<CDataQuestLayoutFlagSetInfo>& layoutFlagSetInfoList, cQuestTask* * ppTask) {
@@ -367,9 +343,29 @@ bool cQuestManagerBase::registTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID
     return true;
 }
 
-__attribute__((weak)) bool cQuestManagerBase::registHelperTask(const CQuestOrderList& param, cQuestTask* * ppTask) {
-    DDON_STUB("cQuestManagerBase::registHelperTask")
-    return {};
+bool cQuestManagerBase::registHelperTask(const CQuestOrderList& param, cQuestTask* * ppTask) {
+    if (param.m_QuestProcessStateList.length() == 0) {
+        return false;
+    }
+    cQuestTask* pTask = getQuestTask(nQuest::SCHEDULE_ID(param.m_unQuestScheduleId));
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = getQuestTask(nQuest::QUEST_ID(param.m_unQuestId));
+    if (pTask != nullptr && !pTask->isDelete() && !pTask->isReqCancel()) {
+        return false;
+    }
+    pTask = newInstanceTask(nQuest::QUEST_ID(param.m_unQuestId), nQuest::SCHEDULE_ID(param.m_unQuestScheduleId), param.m_unKeyId);
+    if (pTask == nullptr) {
+        return false;
+    }
+    pTask->setHelper(true);
+    addTask(pTask);
+    if (ppTask != nullptr) {
+        *ppTask = pTask;
+    }
+    pTask->setTaskParamForParty(param);
+    return true;
 }
 
 void cQuestManagerBase::noticeDecideDeliverItem(nQuest::SCHEDULE_ID scheduleId) {
@@ -443,12 +439,8 @@ cQuestManagerBase::~cQuestManagerBase() {
     }
 }
 
-inline cQuestManagerBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestManagerBase::MyDTI cQuestManagerBase::DTI("cQuestManagerBase", &::MtObject::DTI, 48ul, 0u, 1u);
-
-MtObject* cQuestManagerBase::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& cQuestManagerBase::getDTI() const {
+    return cQuestManagerBase::DTI;
 }
 
 template MtTypedArray<cQuestTask>::~MtTypedArray();

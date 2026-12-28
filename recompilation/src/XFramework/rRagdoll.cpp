@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rRagdoll::getDTI() const {
-    return rRagdoll::DTI;
+inline rRagdoll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rRagdoll::MyDTI rRagdoll::DTI("rRagdoll", &::rRigidBody::DTI, 256ul, 0u, 0u);
+
+MtObject* rRagdoll::MyDTI::newInstance() const {
+    return new (16u) rRagdoll;
 }
 
 rRagdoll::~rRagdoll() {
@@ -30,23 +34,9 @@ rRagdoll::~rRagdoll() {
     this->rRigidBody::clear();
 }
 
-MT_CTSTR rRagdoll::getExt() const {
-    return "rdd";
-}
-
 bool rRagdoll::save(MtStream& output) {
     MtDataWriter writer(output, 4096u, 4096u);
     return saveCore(writer);
-}
-
-bool rRagdoll::load(MtStream& input) {
-    clear();
-    if (input.getLength() != 0) {
-        MtDataReader reader(input, 4096u);
-        return loadCore(reader);
-    } else {
-        return false;
-    }
 }
 
 bool rRagdoll::saveCore(MtDataWriter& writer) {
@@ -66,6 +56,16 @@ bool rRagdoll::saveCore(MtDataWriter& writer) {
         writer.writeFormat(&mHeader.SupportPolygon.Vertex[i], "ddd,d", 1);
     }
     return rRigidBody::saveCore(writer);
+}
+
+bool rRagdoll::load(MtStream& input) {
+    clear();
+    if (input.getLength() != 0) {
+        MtDataReader reader(input, 4096u);
+        return loadCore(reader);
+    } else {
+        return false;
+    }
 }
 
 bool rRagdoll::loadCore(MtDataReader& reader) {
@@ -97,12 +97,12 @@ void rRagdoll::clear() {
     this->rRigidBody::clear();
 }
 
-inline rRagdoll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rRagdoll::getDTI() const {
+    return rRagdoll::DTI;
+}
 
-rRagdoll::MyDTI rRagdoll::DTI("rRagdoll", &::rRigidBody::DTI, 256ul, 0u, 0u);
-
-MtObject* rRagdoll::MyDTI::newInstance() const {
-    return new (16u) rRagdoll;
+MT_CTSTR rRagdoll::getExt() const {
+    return "rdd";
 }
 
 inline void* rRagdoll::operator new(size_t sz, u32 align) {

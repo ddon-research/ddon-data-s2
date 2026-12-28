@@ -22,16 +22,21 @@
 #include "rRenderTargetTexture.h"
 #include "sShader2.h"
 #include "sUnit.h"
+#include "uCoord.h"
 #include "uFilter.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-void uMirror::usage() {
+inline uMirror::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uMirror::MyDTI uMirror::DTI("uMirror", &::cUnit::DTI, 400ul, 0u, 0u);
+
+MtObject* uMirror::MyDTI::newInstance() const {
+    return new (16u) uMirror;
 }
 
-const MtDTI& uMirror::getDTI() const {
-    return uMirror::DTI;
+void uMirror::usage() {
 }
 
 uMirror::uMirror() {
@@ -80,6 +85,10 @@ uMirror::uMirror() {
     mIE = ie_normal;
 }
 
+void uMirror::setClearColor(const MtColor& c) {
+    mClearColor.rgba = c.rgba;
+}
+
 uMirror::~uMirror() {
     if (mpRTTex != nullptr) {
         mpRTTex->release();
@@ -119,43 +128,24 @@ void uMirror::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMSAA", &mMSAA, 0u, 0u);
 }
 
-MtUI* uMirror::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-__attribute__((weak)) void uMirror::move() {
-    DDON_STUB("uMirror::move")
-    /* stub */
-}
-
-void uMirror::sync() {
-    if (!mUpdate) {
-        return;
-    }
-    if (mpRTTex != nullptr) {
-        createTempTex();
-    }
-    mUpdate = false;
-}
-
-__attribute__((weak)) void uMirror::draw(cDraw* pdraw) {
-    DDON_STUB("uMirror::draw")
-    /* stub */
-}
-
-void uMirror::setAngle(const MtVector3& agl) {
+MtVector3 uMirror::getAngle() const {
     MtMatrix mat;
-    mat.setRotateZXY(agl);
-    mQuat.setRotationMatrix(mat);
+    mat.setRotateQuaternion(mQuat);
+    return mat.eulerAngleZXY();
 }
 
 void uMirror::setAngleZXY(const MtVector3& agl) {
     setAngle(agl);
 }
 
-__attribute__((weak)) MtVector3 uMirror::getAngle() const {
-    DDON_STUB("uMirror::getAngle")
-    __builtin_unreachable();
+static auto ddon_emit_0x01b63290 __attribute__((used)) = &uMirror::getDrawDist;
+
+static auto ddon_emit_0x01b632a0 __attribute__((used)) = &uMirror::setDrawDist;
+
+MtColor uMirror::getClearColor() {
+    MtColor result;
+    result.rgba = mClearColor.rgba;
+    return result;
 }
 
 MtFloat2 uMirror::getRectSize() {
@@ -172,16 +162,6 @@ f32 uMirror::getFar() {
 
 void uMirror::setFar(f32 f) {
     mFar = !(1.0f > f) ? f : 1.0f;
-}
-
-MtColor uMirror::getClearColor() {
-    MtColor result;
-    result.rgba = mClearColor.rgba;
-    return result;
-}
-
-void uMirror::setClearColor(const MtColor& c) {
-    mClearColor.rgba = c.rgba;
 }
 
 rRenderTargetTexture* uMirror::getRenderTargetTexture() {
@@ -214,18 +194,82 @@ void uMirror::setRenderTargetTexture(rRenderTargetTexture* pRTTex) {
     }
 }
 
-static auto ddon_emit_0x01b63290 __attribute__((used)) = &uMirror::getDrawDist;
-
-static auto ddon_emit_0x01b632a0 __attribute__((used)) = &uMirror::setDrawDist;
-
-__attribute__((weak)) void uMirror::createTempTex() {
-    DDON_STUB("uMirror::createTempTex")
-    /* stub */
+MtUI* uMirror::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
 }
 
-__attribute__((weak)) void uMirror::drawMirrorSetup(cDraw* pdraw) {
-    DDON_STUB("uMirror::drawMirrorSetup")
-    /* stub */
+void uMirror::setAngle(const MtVector3& agl) {
+    MtMatrix mat;
+    mat.setRotateZXY(agl);
+    mQuat.setRotationMatrix(mat);
+}
+
+void uMirror::move() {
+    MtMatrix mat;
+    mWmat = MtMatrix::Identity;
+    mat.setRotateQuaternion(mQuat);
+    mWmat *= mat;
+    mat.setTranslate(mPos);
+    MtMatrix lmat = mWmat * mat;
+    if (mpParent && !mpParent->isEnable()) {
+        mpParent = nullptr;
+    }
+    if (mpParent) {
+        mWmat = lmat * mpParent->getWorldMatrix(mParentNo);
+        mWPos = MtVector3::Zero.transformCoord(mWmat);
+    } else {
+        mWmat = lmat;
+        mWPos = mPos;
+    }
+    MtVector3 vPlaneNor = MtVector3::AxisZ.transformNormal(mWmat);
+    mPlane = MtPlane(vPlaneNor, mWPos);
+    mReflection.setReflection(MtVector4(vPlaneNor, mPlane.dist));
+}
+
+void uMirror::sync() {
+    if (!mUpdate) {
+        return;
+    }
+    if (mpRTTex != nullptr) {
+        createTempTex();
+    }
+    mUpdate = false;
+}
+
+void uMirror::createTempTex() {
+    if (mpRTarget != nullptr) {
+        mpRTarget->release();
+        mpRTarget = nullptr;
+    }
+    mpRTarget = new (16u) nDraw::Texture(getDTI().getName(), "RTMirror", mpRTTex->getHandle()->getWidth(), mpRTTex->getHandle()->getHeight(), 1, 1, nDraw::FORMAT_R16G16B16A16_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nDraw::TEXMEMORY_VRAM);
+    if (mpTempTex != nullptr) {
+        mpTempTex->release();
+        mpTempTex = nullptr;
+    }
+    mpTempTex = new (16u) nDraw::Texture(mpRTTex->getHandle()->getWidth(), mpRTTex->getHandle()->getHeight(), 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+    if (mpDepthStencil != nullptr) {
+        mpDepthStencil->release();
+        mpDepthStencil = nullptr;
+    }
+    if (mpRTTex != nullptr) {
+        mpDepthStencil = new (16u) nDraw::Texture(getDTI().getName(), "Depth Stencil", mpRTTex->getHandle()->getWidth(), mpRTTex->getHandle()->getHeight(), 1, 1, nDraw::FORMAT_D24_UNORM_S8_UINT, nDraw::USAGE_DEPTHSTENCIL, 0, nDraw::TEXMEMORY_VRAM);
+    }
+}
+
+void uMirror::draw(cDraw* pdraw) {
+    if ((pdraw->getDrawMode() & nDraw::MODE_DEFAULT) == 0 || mpRTTex == nullptr || mpDepthStencil == nullptr) {
+        return;
+    }
+    MtSphere s(mWPos, sqrtf(mRectSize.x * mRectSize.x + mRectSize.y * mRectSize.y));
+    if (pdraw->intersectSphere(s) < 0) {
+        return;
+    }
+        MtOBB obb;
+    obb.initialize(MtVector3(mRectSize.x * 0.5f, mRectSize.y * 0.5f, 0.0f), mWmat);
+    if (pdraw->intersectOBB(obb) < 0) {
+        return;
+    }
+    drawMirror(pdraw);
 }
 
 __attribute__((weak)) void uMirror::drawMirror(cDraw* pdraw) {
@@ -233,21 +277,62 @@ __attribute__((weak)) void uMirror::drawMirror(cDraw* pdraw) {
     /* stub */
 }
 
-__attribute__((weak)) void uMirror::drawBlur(cDraw* pdraw) {
-    DDON_STUB("uMirror::drawBlur")
-    /* stub */
+void uMirror::drawMirrorSetup(cDraw* pdraw) {
+    pdraw->setFunction(0xA83u, 0xA83u);
+    pdraw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
 }
 
-__attribute__((weak)) void uMirror::setupBlurParam(cDraw* pdraw, const f32* weights, u32 w) {
-    DDON_STUB("uMirror::setupBlurParam")
-    /* stub */
+void uMirror::drawBlur(cDraw* pdraw) {
+    pdraw->setTechnique(0x316adb18u, 0, 0);
+    pdraw->setFunction(0x4d3u, 0x4d3u);
+    uFilter::setSampleCount(pdraw, 9);
+    f32 weights[9];
+    f32 d = mBlur;
+    f32 n = 0.0f;
+    for (s32 x = -4; x <= 4; x++) {
+        f32 w = expf(-(x * x) / d);
+        weights[x + 4] = w;
+        n += w;
+    }
+    for (u32 i = 0; i < 9; i++) {
+        weights[i] *= 1.0f / n;
+    }
+    pdraw->setBlendState(389u, MtColor::White);
+    pdraw->setRasterizerState(449u);
+    pdraw->setDepthStencilState(440u, 0);
+    MtRect vp = pdraw->getViewport();
+    MtSize sz = vp.size();
+    pdraw->setupScene(MtMatrix::Identity, MtMatrix::Identity, vp, 100.0f);
+    pdraw->setRenderTarget(mpTempTex->getRenderTargetView(0), nullptr, 0, 0);
+    pdraw->setTexture(0x0af34338u, mpRTTex->getHandle());
+    setupBlurParam(pdraw, weights, mpRTTex->getHandle()->getWidth());
+    pdraw->mContext.states[529] = pdraw->mDefaultStates[378];
+    pdraw->setFunction(0x4d5u, 0xf83ff794u);
+    uFilter::copyRegion(pdraw, vp, vp, sz);
+    pdraw->setRenderTarget(mpRTTex->getHandle()->getRenderTargetView(0), nullptr, 0, 0);
+    pdraw->setTexture(0x0af34338u, mpTempTex);
+    setupBlurParam(pdraw, weights, mpRTTex->getHandle()->getHeight());
+    pdraw->setFunction(0x4d5u, 0x0be9c795u);
+    uFilter::copyRegion(pdraw, vp, vp, sz);
 }
 
-inline uMirror::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uMirror::setupBlurParam(cDraw* pdraw, const f32* weights, u32 w) {
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x210, false);
+    if (pct) {
+        f32 offsets[9];
+        f32 iw = 1.0f / w;
+        for (s32 i = -4; i <= 4; i++) {
+            offsets[i + 4] = i * iw;
+        }
+        pct->setVectorF(0x400, MtVector4::Zero);
+        pct->setVectorF(0x2400, MtVector4::One);
+        pct->setScalarArrayF(0x4000, offsets, 9);
+        pct->setScalarArrayF(0x30000, weights, 9);
+        pdraw->endConstantBuffer(0x210);
+    }
+}
 
-uMirror::MyDTI uMirror::DTI("uMirror", &::cUnit::DTI, 400ul, 0u, 0u);
-
-MtObject* uMirror::MyDTI::newInstance() const {
-    return new (16u) uMirror;
+const MtDTI& uMirror::getDTI() const {
+    return uMirror::DTI;
 }
 

@@ -16,13 +16,19 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rFacialAnimation::getDTI() const {
-    return rFacialAnimation::DTI;
+inline rFacialAnimation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFacialAnimation::MyDTI rFacialAnimation::DTI("rFacialAnimation", &::cResource::DTI, 184ul, 0u, 0u);
+
+MtObject* rFacialAnimation::MyDTI::newInstance() const {
+    return new (16u) rFacialAnimation;
 }
 
 rFacialAnimation::~rFacialAnimation() {
-    DDON_STUB("rFacialAnimation::~rFacialAnimation")
-    /* stub */
+    if (mpTrackParam != nullptr) {
+        delete[] mpTrackParam;
+        mpTrackParam = nullptr;
+    }
 }
 
 MtUI* rFacialAnimation::createUI(MtProperty& prop) {
@@ -39,78 +45,42 @@ void rFacialAnimation::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "目関節番号(左)", &mHeader.EyeJointNoLeft, 1u, 0u);
 }
 
-__attribute__((weak)) bool rFacialAnimation::load(MtStream& in) {
-    DDON_STUB("rFacialAnimation::load")
-    return {};
-}
-
-bool rFacialAnimation::save(MtStream& out) {
-    // Approximate from the ELF
-    MtDataWriter w(out, 4096u, 4096u);
-    w.MtDataWriter::write(static_cast<const void*>(&mHeader), 60u);
-    u32 t4 = mHeader.TrackNum;
-    if (t4 != 0) {
-        u32 v0_0 = t4;
-        rFacialAnimation* v0_10 = this;
-        unsigned int i0_12 = 0;
-        u32 v1_0;
-        rFacialAnimation* v1_9;
-        for (;;) {
-            TrackParam* t5 = v0_10->mpTrackParam;
-            u32 t6 = t5[i0_12].FCurveDescKeyNum;
-            MtFCurve::DescKey* t7 = t5[i0_12].pFCurveDescKey;
-            if (t7 == nullptr) {
-                if (t6 != 0) {
-                    v1_0 = v0_0;
-                    v1_9 = v0_10;
-                } else {
-                    MtFCurve::DescKey* * spill904 = &t5[i0_12].pFCurveDescKey;
-                    (&w)->writeU32(0u);
-                    f32 t9 = t5[i0_12].FCurveDefaultValue;
-                    (&w)->writeF32(t9);
-                    MtFCurve::DescKey* t12 = *spill904;
-                    u32 t13 = t5[i0_12].FCurveDescKeyNum;
-                    rFacialAnimation* t14 = this;
-                    (&w)->write(static_cast<const void*>(t12), t13 * 36u);
-                    u32 t16 = t14->mHeader.TrackNum;
-                    v1_0 = t16;
-                    v1_9 = t14;
-                }
-            } else {
-                MtFCurve::DescKey* * spill904 = &t5[i0_12].pFCurveDescKey;
-                (&w)->writeU32(t6);
-                f32 t9 = t5[i0_12].FCurveDefaultValue;
-                (&w)->writeF32(t9);
-                MtFCurve::DescKey* t12 = *spill904;
-                u32 t13 = t5[i0_12].FCurveDescKeyNum;
-                rFacialAnimation* t14 = this;
-                (&w)->write(static_cast<const void*>(t12), t13 * 36u);
-                u32 t16 = t14->mHeader.TrackNum;
-                v1_0 = t16;
-                v1_9 = t14;
+bool rFacialAnimation::load(MtStream& in) {
+    MtDataReader r(in, 4096);
+    r.read(&mHeader, sizeof(mHeader));
+    if (mHeader.Magic != 0x414346 || mHeader.Version != 0x77cef6cc) {
+        memset(&mHeader, 0, sizeof(mHeader));
+        return false;
+    }
+    if (mpTrackParam != nullptr) {
+        delete[] mpTrackParam;
+        mpTrackParam = nullptr;
+    }
+    mpTrackParam = new TrackParam[mHeader.TrackNum];
+    for (u32 i = 0; i < mHeader.TrackNum; i++) {
+        if (!mpTrackParam[i].load(r)) {
+            memset(&mHeader, 0, sizeof(mHeader));
+            if (mpTrackParam != nullptr) {
+                delete[] mpTrackParam;
+                mpTrackParam = nullptr;
             }
-            if ((i0_12 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                v0_10 = v1_9;
-                i0_12 += 1u;
-            } else {
-                break;
-            }
+            return false;
         }
     }
     return true;
 }
 
-MT_CTSTR rFacialAnimation::getExt() const {
-    return "fca";
+bool rFacialAnimation::save(MtStream& out) {
+    MtDataWriter w(out, 4096, 4096);
+    w.write(&mHeader, sizeof(Header));
+    for (u32 i = 0; i < mHeader.TrackNum; i++) {
+        mpTrackParam[i].save(w);
+    }
+    return true;
 }
 
-f32 rFacialAnimation::getValue(u32 TrackNo, f32 frame, s32 iKey) {
-    if ((iKey + 1) < static_cast<int>(mpTrackParam[TrackNo].FCurveDescKeyNum)) {
-        return MtFCurve::getValue(frame, &mpTrackParam[TrackNo].pFCurveDescKey[iKey], &mpTrackParam[TrackNo].pFCurveDescKey[iKey + 1], mpTrackParam[TrackNo].FCurveDefaultValue);
-    } else {
-        return mpTrackParam[TrackNo].pFCurveDescKey[mpTrackParam[TrackNo].FCurveDescKeyNum - 1u].value;
-    }
+u32 rFacialAnimation::getFrameNum() {
+    return mHeader.FrameNum;
 }
 
 s32 rFacialAnimation::getEyeJointNoRight() {
@@ -121,12 +91,16 @@ s32 rFacialAnimation::getEyeJointNoLeft() {
     return mHeader.EyeJointNoLeft;
 }
 
-bool rFacialAnimation::isEnableExtendEye() {
-    return mHeader.FlgEnableExtendEye;
+f32 rFacialAnimation::getValue(u32 TrackNo, f32 frame, s32 iKey) {
+    if ((iKey + 1) < static_cast<int>(mpTrackParam[TrackNo].FCurveDescKeyNum)) {
+        return MtFCurve::getValue(frame, &mpTrackParam[TrackNo].pFCurveDescKey[iKey], &mpTrackParam[TrackNo].pFCurveDescKey[iKey + 1], mpTrackParam[TrackNo].FCurveDefaultValue);
+    } else {
+        return mpTrackParam[TrackNo].pFCurveDescKey[mpTrackParam[TrackNo].FCurveDescKeyNum - 1u].value;
+    }
 }
 
-u32 rFacialAnimation::getFrameNum() {
-    return mHeader.FrameNum;
+bool rFacialAnimation::isEnableExtendEye() {
+    return mHeader.FlgEnableExtendEye;
 }
 
 const MtFCurve::DescKey* rFacialAnimation::getKey(u32 TrackNo, s32 TargetTrackKeyIndex) {
@@ -138,36 +112,61 @@ const MtFCurve::DescKey* rFacialAnimation::getKey(u32 TrackNo, s32 TargetTrackKe
 }
 
 s32 rFacialAnimation::getKeyIndex(u32 TrackNo, f32 frame, s32 StartKeyIndex) {
-    // Approximate from the ELF
-    u32 v0_0 = mpTrackParam[TrackNo].FCurveDescKeyNum;
-    s32 v1_2;
-    if (StartKeyIndex >= static_cast<int>(v0_0)) {
-        v1_2 = StartKeyIndex;
-    } else {
-        MtFCurve::DescKey* p0_1 = &mpTrackParam[TrackNo].pFCurveDescKey[StartKeyIndex];
-        for (s32 v0_2 = StartKeyIndex;;) {
-            if (static_cast<float>(p0_1->frame) > frame) {
-                v1_2 = v0_2;
-                break;
-            } else {
-                if ((v0_2 + 1) < static_cast<int>(v0_0)) {
-                    p0_1 += 1;
-                    v0_2 = v0_2 + 1;
-                } else {
-                    v1_2 = v0_2 + 1;
-                    break;
-                }
-            }
+    TrackParam* pParam = &mpTrackParam[TrackNo];
+    s32 iKey = StartKeyIndex;
+    for (s32 i = StartKeyIndex; i < static_cast<s32>(pParam->FCurveDescKeyNum); i++) {
+        const MtFCurve::DescKey* pKey = &pParam->pFCurveDescKey[i];
+        if (pKey->frame > frame) {
+            break;
         }
+        iKey = i + 1;
     }
-    return static_cast<s32>((v1_2 <= 0) ? 0u : static_cast<unsigned int>(v1_2 - 1));
+    return (iKey > 0) ? (iKey - 1) : 0;
 }
 
-inline rFacialAnimation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rFacialAnimation::getDTI() const {
+    return rFacialAnimation::DTI;
+}
 
-rFacialAnimation::MyDTI rFacialAnimation::DTI("rFacialAnimation", &::cResource::DTI, 184ul, 0u, 0u);
+MT_CTSTR rFacialAnimation::getExt() const {
+    return "fca";
+}
 
-MtObject* rFacialAnimation::MyDTI::newInstance() const {
-    return new (16u) rFacialAnimation;
+inline rFacialAnimation::TrackParam::TrackParam() : FCurveDescKeyNum(0), FCurveDefaultValue(0), pFCurveDescKey(nullptr) {
+    // unproven
+}
+
+inline bool rFacialAnimation::TrackParam::load(MtDataReader& r) {
+    u32 count = r.readU32();
+    if (pFCurveDescKey != nullptr) {
+        memFree(pFCurveDescKey);
+        pFCurveDescKey = nullptr;
+    }
+    FCurveDescKeyNum = count;
+    pFCurveDescKey = static_cast<MtFCurve::DescKey*>(memAlloc(sizeof(MtFCurve::DescKey) * count));
+    FCurveDefaultValue = r.readF32();
+    if (pFCurveDescKey == nullptr) {
+        return false;
+    }
+    r.read(pFCurveDescKey, sizeof(MtFCurve::DescKey) * FCurveDescKeyNum);
+    return true;
+}
+
+inline bool rFacialAnimation::TrackParam::save(MtDataWriter& w) {
+    if (pFCurveDescKey == nullptr && FCurveDescKeyNum != 0) {
+        return false;
+    }
+    w.writeU32(FCurveDescKeyNum);
+    w.writeF32(FCurveDefaultValue);
+    w.write(pFCurveDescKey, sizeof(MtFCurve::DescKey) * FCurveDescKeyNum);
+    return true;
+}
+
+inline rFacialAnimation::TrackParam::~TrackParam() {
+    // unproven
+    if (pFCurveDescKey != nullptr) {
+        memFree(pFCurveDescKey);
+        pFCurveDescKey = nullptr;
+    }
 }
 

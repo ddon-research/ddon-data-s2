@@ -35,8 +35,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpLegCtrl::getDTI() const {
-    return cpLegCtrl::DTI;
+inline cpLegCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpLegCtrl::MyDTI cpLegCtrl::DTI("cpLegCtrl", &::cpComponent::DTI, 912ul, 0u, 0u);
+
+MtObject* cpLegCtrl::MyDTI::newInstance() const {
+    return new (16u) cpLegCtrl;
 }
 
 void* cpLegCtrl::operator new(size_t sz, u32 align) {
@@ -107,10 +111,6 @@ void cpLegCtrl::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uCharacter*>(pOwner);
 }
 
-void cpLegCtrl::setActive(bool active) {
-    mActive = active;
-}
-
 void cpLegCtrl::setResource(rLegCtrl* pRes) {
     if (mpResource != nullptr) {
         mpResource->release();
@@ -132,9 +132,8 @@ void cpLegCtrl::setResource(rLegCtrl* pRes) {
     mpCnsLegCtrlCenter = nullptr;
 }
 
-__attribute__((weak)) bool cpLegCtrl::updateLegCtrl() {
-    DDON_STUB("cpLegCtrl::updateLegCtrl")
-    return {};
+void cpLegCtrl::setActive(bool active) {
+    mActive = active;
 }
 
 void cpLegCtrl::enableConstraint(bool enable) {
@@ -155,6 +154,46 @@ void cpLegCtrl::enableConstraint(bool enable) {
             mpCnsLegCtrlCenter->mEnable = false;
         }
     }
+}
+
+__attribute__((weak)) bool cpLegCtrl::updateLegCtrl() {
+    DDON_STUB("cpLegCtrl::updateLegCtrl")
+    return {};
+}
+
+cpLegCtrl::LEG_IK_QUALITY cpLegCtrl::calcLegIkQuality() const {
+    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+    LEG_IK_QUALITY quality = QUALITY_LOW;
+    MtSphere sp = mpModel->getBoundingSphere();
+    f32 NearLimit = 3000.0f;
+    f32 FarLimit = 7000.0f;
+    if (!(sp.r > 500.0f)) {
+        NearLimit = 1000.0f;
+        FarLimit = 3000.0f;
+    }
+    if (pCam != nullptr) {
+        MtVector3 dir = pCam->getCameraPos() - mpModel->getWorldPos();
+        f32 dist = dir.length();
+        if (dist < NearLimit) {
+            quality = QUALITY_HIGH;
+        } else if (dist < FarLimit) {
+            quality = QUALITY_MIDDLE;
+        } else {
+            quality = QUALITY_LOW;
+        }
+        if (sp.r < 500.0f) {
+            MtVector3 pos = mpModel->getWorldPos().transformCoord(pCam->getViewMat());
+            if (pos.z > 100.0f) {
+                quality = QUALITY_LOW;
+            }
+        }
+    }
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isFsmEvent()) {
+        if (quality != QUALITY_HIGH) {
+            quality = QUALITY_HIGH;
+        }
+    }
+    return quality;
 }
 
 __attribute__((weak)) void cpLegCtrl::adjustFoot(MtMatrix& wmat, f32& current_diff, f32& ground_rate, bool IsHand) {
@@ -197,16 +236,7 @@ f32 cpLegCtrl::adjustPitchLight() {
     return pitch;
 }
 
-__attribute__((weak)) cpLegCtrl::LEG_IK_QUALITY cpLegCtrl::calcLegIkQuality() const {
-    DDON_STUB("cpLegCtrl::calcLegIkQuality")
-    return {};
-}
-
-inline cpLegCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpLegCtrl::MyDTI cpLegCtrl::DTI("cpLegCtrl", &::cpComponent::DTI, 912ul, 0u, 0u);
-
-MtObject* cpLegCtrl::MyDTI::newInstance() const {
-    return new (16u) cpLegCtrl;
+const MtDTI& cpLegCtrl::getDTI() const {
+    return cpLegCtrl::DTI;
 }
 

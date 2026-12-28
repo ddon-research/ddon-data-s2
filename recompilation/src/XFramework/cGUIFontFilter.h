@@ -445,6 +445,11 @@ inline nGUI::VERTEX* cGUIFontFilter::writeCharVertices(nGUI::VERTEX* pVertex, f3
     return pVertex + 4;
 }
 
+inline MtAllocator* cGUIFontFilterShading::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cGUIFontFilterShading::DTI);
+}
+
 inline void cGUIFontFilterShadow::calcPosition() {
     mPosition.x = static_cast<f32>(mDistance) * MtMath::cosI(static_cast<s32>(static_cast<f32>(mRotation) * (4096.0f / 360.0f)));
     mPosition.y = static_cast<f32>(mDistance) * MtMath::sinI(static_cast<s32>(static_cast<f32>(mRotation) * (4096.0f / 360.0f)));

@@ -26,8 +26,25 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpLayout::getDTI() const {
-    return cpLayout::DTI;
+inline void cpLayout::setFadeOut() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->mpCtrl == nullptr) {
+        return;
+    }
+    if (mpModel->mpCtrl->mIsFadeOut) {
+        return;
+    }
+    mpModel->mpCtrl->setFadeOut();
+}
+
+inline cpLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpLayout::MyDTI cpLayout::DTI("cpLayout", &::cpComponent::DTI, 112ul, 0u, 0u);
+
+MtObject* cpLayout::MyDTI::newInstance() const {
+    return new (16u) cpLayout;
 }
 
 void* cpLayout::operator new(size_t sz, u32 align) {
@@ -110,19 +127,6 @@ bool cpLayout::invalidGroupKill() {
     }
 }
 
-inline void cpLayout::setFadeOut() {
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->mpCtrl == nullptr) {
-        return;
-    }
-    if (mpModel->mpCtrl->mIsFadeOut) {
-        return;
-    }
-    mpModel->mpCtrl->setFadeOut();
-}
-
 void cpLayout::callbackDie() {
     if (mpModel == nullptr) {
         return;
@@ -136,9 +140,12 @@ void cpLayout::callbackDie() {
     }
 }
 
-__attribute__((weak)) bool cpLayout::isInsideLifeArea() {
-    DDON_STUB("cpLayout::isInsideLifeArea")
-    return {};
+bool cpLayout::isInsideLifeArea() {
+    if (mpModel != nullptr && mpGroupParam != nullptr) {
+        MtVector3 pos = sWorldOffset::getInstance()->getRealPos(mpModel->getWorldPos());
+        return mpGroupParam->isLifeAreaInside(pos);
+    }
+    return true;
 }
 
 bool cpLayout::isInsideLifeArea(const MtVector3& pos) {
@@ -157,11 +164,7 @@ f32 cpLayout::distNearLifeAreaCenter(const MtVector3& pos) {
     return mpGroupParam->distNearLifeAreaCenter(real_pos);
 }
 
-inline cpLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpLayout::MyDTI cpLayout::DTI("cpLayout", &::cpComponent::DTI, 112ul, 0u, 0u);
-
-MtObject* cpLayout::MyDTI::newInstance() const {
-    return new (16u) cpLayout;
+const MtDTI& cpLayout::getDTI() const {
+    return cpLayout::DTI;
 }
 

@@ -9,12 +9,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sKeyboardExt::getDTI() const {
-    return sKeyboardExt::DTI;
+inline sKeyboardExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sKeyboardExt::MyDTI sKeyboardExt::DTI("sKeyboardExt", &::sKeyboard::DTI, 2696ul, 0u, 0u);
+
+MtObject* sKeyboardExt::MyDTI::newInstance() const {
+    return new (16u) sKeyboardExt;
 }
 
 void* sKeyboardExt::operator new(size_t sz, u32 align) {
     return sKeyboardExt::getAllocator()->memAlloc(sz, align, sKeyboardExt::DTI.getID());
+}
+
+MtObject* sKeyboardExt::cKeyArray::MyDTI::newInstance() const {
+    return new (16u) sKeyboardExt::cKeyArray;
 }
 
 sKeyboardExt::sKeyboardExt() {
@@ -22,6 +30,14 @@ sKeyboardExt::sKeyboardExt() {
 }
 
 sKeyboardExt::~sKeyboardExt() {
+}
+
+void sKeyboardExt::createProperty(MtPropertyList& s) {
+    this->sKeyboard::createProperty(s);
+}
+
+MtUI* sKeyboardExt::createUI(MtProperty& prop) {
+    return this->sKeyboard::createUI(prop);
 }
 
 void sKeyboardExt::move() {
@@ -39,14 +55,6 @@ void sKeyboardExt::move() {
         mKeyStateClearNum = mKeyStateClearNum - 1u;
     }
     getCurrentType();
-}
-
-void sKeyboardExt::createProperty(MtPropertyList& s) {
-    this->sKeyboard::createProperty(s);
-}
-
-MtUI* sKeyboardExt::createUI(MtProperty& prop) {
-    return this->sKeyboard::createUI(prop);
 }
 
 bool sKeyboardExt::isKbGetOn() {
@@ -76,19 +84,11 @@ void sKeyboardExt::setKeyStateClearNum(u32 keyStateClearNum) {
     }
 }
 
-inline sKeyboardExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sKeyboardExt::MyDTI sKeyboardExt::DTI("sKeyboardExt", &::sKeyboard::DTI, 2696ul, 0u, 0u);
-
-MtObject* sKeyboardExt::MyDTI::newInstance() const {
-    return new (16u) sKeyboardExt;
+const MtDTI& sKeyboardExt::getDTI() const {
+    return sKeyboardExt::DTI;
 }
 
 const MtDTI& sKeyboardExt::cKeyArray::getDTI() const {
     return sKeyboardExt::cKeyArray::DTI;
-}
-
-MtObject* sKeyboardExt::cKeyArray::MyDTI::newInstance() const {
-    return new (16u) sKeyboardExt::cKeyArray;
 }
 

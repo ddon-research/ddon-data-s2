@@ -207,6 +207,88 @@ __attribute__((weak)) u32 sCollision::enumContactPolygonCached(MtGeometry* pTrav
     return {};
 }
 
+u32 sCollision::callbackHeightFieldContactCore(u32 x, u32 z, u32 LeafID, uintptr UserParam, uintptr SystemParam, bool FlgEnableRefCountCheck) {
+    TraverseInfo& MyTraverseInfo = *reinterpret_cast<TraverseInfo*>(UserParam);
+    const Param& param = MyTraverseInfo.getCollisionParam();
+    SbcInfo& info = MyTraverseInfo.getSbcInfo();
+    rCollisionHeightField* pRSbcHF = getInstance()->getSbcHeightFieldByHandle(info.HitHeightFieldHandle)->getHeightFieldResource();
+    cSbcHeightField::cHeightField* pSbcHF = getSbcHeightFieldByHandle(info.HitHeightFieldHandle);
+    const cSbcHeightField::cHeightField* pHitSkipHF = static_cast<cSbcHeightField::cHeightField*>(param.getHitSkipObject0(Param::SKIP_TARGET_HEIGHT_FIELD));
+    if (pSbcHF == pHitSkipHF) {
+        return 0;
+    }
+    if (FlgEnableRefCountCheck && pRSbcHF->isEqualRefCountTargetGrid(x, z, SystemParam)) {
+        return 0;
+    }
+    info.setHitScrInfoHeightField(info.HitHeightFieldHandle, 0xffffffff, x, z);
+    if (MyTraverseInfo.isUseCallbackReset()) {
+        MyTraverseInfo.runCallbackFuncReset(nullptr, info);
+    }
+    const u32 NowCellGroupIndex = pRSbcHF->getGridInCellGroupIndex(info.HitHeightFieldU, info.HitHeightFieldV);
+    const rCollisionHeightField::cCellGroup& NowCellGroup = pRSbcHF->getCellGroup(NowCellGroupIndex);
+    u32 HitCheckParam = 0;
+    const u32 filter = MyTraverseInfo.getCollisionHitTarget();
+    u32 ret = 0;
+    if (NowCellGroup.mFlgFlat) {
+        const nCollision::ScrMaterialInfo& Material = pRSbcHF->mpMaterialArray[NowCellGroup.mMaterialIndex[0]];
+        if (isTargetPolygon(filter, static_cast<const rCollision::MaterialInfo&>(Material), getInstance()->getSbc(info.SbcNo)->mScrFilter.mScrType)
+            && (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info))) {
+            if (MyTraverseInfo.isUseCallbackHeightField()) {
+                if (param.isRegistTargetScrByScrCollisionFilteringCallback()) {
+                    info.HitHeightFieldTriID = 0;
+                    HitCheckParam = (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) ? 1 : 0;
+                    info.HitHeightFieldTriID = 1;
+                    const bool t0 = !param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info);
+                    if (t0) {
+                        HitCheckParam |= 2;
+                    }
+                    if (HitCheckParam == 3) {
+                        if (MyTraverseInfo.isUseCallbackHeightField()) {
+                            ret = MyTraverseInfo.runCallbackFunc_HeightField();
+                        }
+                    } else {
+                        if (HitCheckParam & 1) {
+                            info.HitHeightFieldTriID = 0;
+                            ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
+                        }
+                        if (HitCheckParam & 2) {
+                            info.HitHeightFieldTriID = 1;
+                            ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
+                        }
+                    }
+                } else if (MyTraverseInfo.isUseCallbackHeightField()) {
+                    ret = MyTraverseInfo.runCallbackFunc_HeightField();
+                }
+            } else {
+                info.HitHeightFieldTriID = 0;
+                if (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) {
+                    ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
+                }
+                info.HitHeightFieldTriID = 1;
+                if (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) {
+                    ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
+                }
+            }
+        }
+    } else {
+        const nCollision::ScrMaterialInfo& Material0 = pRSbcHF->mpMaterialArray[NowCellGroup.mMaterialIndex[0]];
+        const nCollision::ScrMaterialInfo& Material1 = pRSbcHF->mpMaterialArray[NowCellGroup.mMaterialIndex[1]];
+        if (NowCellGroup.mFlgActive[0] && isTargetPolygon(filter, static_cast<const rCollision::MaterialInfo&>(Material0), getInstance()->getSbc(info.SbcNo)->mScrFilter.mScrType)) {
+            info.HitHeightFieldTriID = 0;
+            if (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) {
+                ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
+            }
+        }
+        if (NowCellGroup.mFlgActive[1] && isTargetPolygon(filter, static_cast<const rCollision::MaterialInfo&>(Material1), getInstance()->getSbc(info.SbcNo)->mScrFilter.mScrType)) {
+            info.HitHeightFieldTriID = 1;
+            if (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) {
+                ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
+            }
+        }
+    }
+    return ret;
+}
+
 __attribute__((weak)) u32 sCollision::enumContactPolygonOneCached(MtGeometry* pTraverseGeometry, sCollision::TraverseInfo& MyTraverseInfo) {
     DDON_STUB("sCollision::enumContactPolygonOneCached")
     return {};
@@ -301,95 +383,39 @@ u32 sCollision::callbackSbcObject(const MtGeometry& TraverseConvex, MtObject* pL
     return MyTraverseInfo.runCallbackFuncBasicScr(&TraverseConvex, *pScrGeometry);
 }
 
-__attribute__((weak)) u32 sCollision::enumHeightFieldContact(MtGeometry* pTraverseGeometry, sCollision::TraverseInfo& MyTraverseInfo, u32 ThreadIndex) {
-    DDON_STUB("sCollision::enumHeightFieldContact")
-    return {};
+u32 sCollision::enumHeightFieldContact(MtGeometry* pTraverseGeometry, sCollision::TraverseInfo& MyTraverseInfo, u32 ThreadIndex) {
+    const u32 HeightFieldNum = getSbcHeightFieldNum();
+    if (HeightFieldNum == 0) {
+        return 0;
+    }
+    Param param(*MyTraverseInfo.mpCollisionParam);
+    u32 ret = 0;
+    SbcInfo info;
+    MyTraverseInfo.mpSbcInfo = &info;
+    for (u32 i = 0; i < HeightFieldNum; i++) {
+        cSbcHeightField::cHeightField* pNowHeightField = getSbcHeightFieldByIndex(i);
+        if (pNowHeightField == nullptr) {
+            continue;
+        }
+        rCollisionHeightField* pRSbcHF = pNowHeightField->getHeightFieldResource();
+        if (!pNowHeightField->mFlgActive || pRSbcHF == nullptr) {
+            continue;
+        }
+        info.HitHeightFieldHandle = i;
+        if (MyTraverseInfo.mFlgExtendTraverseGeometry) {
+            MtGeometry* pTraverseGeometryExtend = MyTraverseInfo.mpExtendTraverseGeometryLocalSearch;
+            if (pTraverseGeometryExtend != nullptr) {
+                ret |= pRSbcHF->traverse(*pTraverseGeometryExtend, this, static_cast<cGridCollision::TRAVERSE_CALLBACK>(&sCollision::callbackHeightFieldContact), reinterpret_cast<uintptr>(&MyTraverseInfo), ThreadIndex);
+            }
+        } else if (pTraverseGeometry != nullptr) {
+            ret |= pRSbcHF->traverse(*pTraverseGeometry, this, static_cast<cGridCollision::TRAVERSE_CALLBACK>(&sCollision::callbackHeightFieldContact), reinterpret_cast<uintptr>(&MyTraverseInfo), ThreadIndex);
+        }
+    }
+    return ret;
 }
 
 u32 sCollision::callbackHeightFieldContact(u32 x, u32 z, u32 LeafID, uintptr UserParam, uintptr SystemParam) {
     return callbackHeightFieldContactCore(x, z, LeafID, UserParam, SystemParam, true);
-}
-
-u32 sCollision::callbackHeightFieldContactCore(u32 x, u32 z, u32 LeafID, uintptr UserParam, uintptr SystemParam, bool FlgEnableRefCountCheck) {
-    TraverseInfo& MyTraverseInfo = *reinterpret_cast<TraverseInfo*>(UserParam);
-    const Param& param = MyTraverseInfo.getCollisionParam();
-    SbcInfo& info = MyTraverseInfo.getSbcInfo();
-    rCollisionHeightField* pRSbcHF = getInstance()->getSbcHeightFieldByHandle(info.HitHeightFieldHandle)->getHeightFieldResource();
-    cSbcHeightField::cHeightField* pSbcHF = getSbcHeightFieldByHandle(info.HitHeightFieldHandle);
-    const cSbcHeightField::cHeightField* pHitSkipHF = static_cast<cSbcHeightField::cHeightField*>(param.getHitSkipObject0(Param::SKIP_TARGET_HEIGHT_FIELD));
-    if (pSbcHF == pHitSkipHF) {
-        return 0;
-    }
-    if (FlgEnableRefCountCheck && pRSbcHF->isEqualRefCountTargetGrid(x, z, SystemParam)) {
-        return 0;
-    }
-    info.setHitScrInfoHeightField(info.HitHeightFieldHandle, 0xffffffff, x, z);
-    if (MyTraverseInfo.isUseCallbackReset()) {
-        MyTraverseInfo.runCallbackFuncReset(nullptr, info);
-    }
-    const u32 NowCellGroupIndex = pRSbcHF->getGridInCellGroupIndex(info.HitHeightFieldU, info.HitHeightFieldV);
-    const rCollisionHeightField::cCellGroup& NowCellGroup = pRSbcHF->getCellGroup(NowCellGroupIndex);
-    u32 HitCheckParam = 0;
-    const u32 filter = MyTraverseInfo.getCollisionHitTarget();
-    u32 ret = 0;
-    if (NowCellGroup.mFlgFlat) {
-        const nCollision::ScrMaterialInfo& Material = pRSbcHF->mpMaterialArray[NowCellGroup.mMaterialIndex[0]];
-        if (isTargetPolygon(filter, static_cast<const rCollision::MaterialInfo&>(Material), getInstance()->getSbc(info.SbcNo)->mScrFilter.mScrType)
-            && (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info))) {
-            if (MyTraverseInfo.isUseCallbackHeightField()) {
-                if (param.isRegistTargetScrByScrCollisionFilteringCallback()) {
-                    info.HitHeightFieldTriID = 0;
-                    HitCheckParam = (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) ? 1 : 0;
-                    info.HitHeightFieldTriID = 1;
-                    const bool t0 = !param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info);
-                    if (t0) {
-                        HitCheckParam |= 2;
-                    }
-                    if (HitCheckParam == 3) {
-                        if (MyTraverseInfo.isUseCallbackHeightField()) {
-                            ret = MyTraverseInfo.runCallbackFunc_HeightField();
-                        }
-                    } else {
-                        if (HitCheckParam & 1) {
-                            info.HitHeightFieldTriID = 0;
-                            ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
-                        }
-                        if (HitCheckParam & 2) {
-                            info.HitHeightFieldTriID = 1;
-                            ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
-                        }
-                    }
-                } else if (MyTraverseInfo.isUseCallbackHeightField()) {
-                    ret = MyTraverseInfo.runCallbackFunc_HeightField();
-                }
-            } else {
-                info.HitHeightFieldTriID = 0;
-                if (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) {
-                    ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
-                }
-                info.HitHeightFieldTriID = 1;
-                if (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) {
-                    ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
-                }
-            }
-        }
-    } else {
-        const nCollision::ScrMaterialInfo& Material0 = pRSbcHF->mpMaterialArray[NowCellGroup.mMaterialIndex[0]];
-        const nCollision::ScrMaterialInfo& Material1 = pRSbcHF->mpMaterialArray[NowCellGroup.mMaterialIndex[1]];
-        if (NowCellGroup.mFlgActive[0] && isTargetPolygon(filter, static_cast<const rCollision::MaterialInfo&>(Material0), getInstance()->getSbc(info.SbcNo)->mScrFilter.mScrType)) {
-            info.HitHeightFieldTriID = 0;
-            if (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) {
-                ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
-            }
-        }
-        if (NowCellGroup.mFlgActive[1] && isTargetPolygon(filter, static_cast<const rCollision::MaterialInfo&>(Material1), getInstance()->getSbc(info.SbcNo)->mScrFilter.mScrType)) {
-            info.HitHeightFieldTriID = 1;
-            if (!param.isRegistTargetScrByScrCollisionFilteringCallback() || param.isTargetScrByScrCollisionFilteringCallback(info)) {
-                ret |= MyTraverseInfo.isUseCallback() ? MyTraverseInfo.runCallbackFunc(info) : 0;
-            }
-        }
-    }
-    return ret;
 }
 
 u32 sCollision::enumDynamicSbcContactCallback(MtGeometry& TraverseConvex, MtObject* pLeaf, void* pUserPtr) {
@@ -428,12 +454,33 @@ u32 sCollision::enumDynamicSbcContactCallback(MtGeometry& TraverseConvex, MtObje
     return ret;
 }
 
-u32 sCollision::callbackBvhParts(uintptr SendDataPtr, u32 PartsIndex, uintptr SystemParam) {
-    return callbackBvhPartsCore(SendDataPtr, PartsIndex, SystemParam, false);
+u32 sCollision::callbackBvhDynamicSbc(uintptr SendDataPtr, u32 TriNo, uintptr SystemParam) {
+    TraverseInfo& MyTraverseInfo = *reinterpret_cast<TraverseInfo*>(SendDataPtr);
+    const Param& param = *MyTraverseInfo.mpCollisionParam;
+    MtGeometry& TraverseConvex = *MyTraverseInfo.mpTraverseConvex;
+    uDynamicSbc& TargetDSbc = *MyTraverseInfo.mpDSbc;
+    SbcInfo info;
+    const u32 TargetPartsIndex = MyTraverseInfo.mDSbcPartsIndex;
+    const u32 TargetBvhIndex = MyTraverseInfo.mDSbcBvhID;
+    info.setHitScrInfoDyamicSbc(TargetDSbc, TargetPartsIndex, TargetBvhIndex, TriNo);
+    if (MyTraverseInfo.isUseCallbackReset()) {
+        MyTraverseInfo.runCallbackFuncReset(&TraverseConvex, info);
+    }
+    const nCollision::ScrMaterialInfo& Material = TargetDSbc.getMaterialInfoConst(TargetPartsIndex, TargetBvhIndex, TriNo);
+    bool FlgTargetPolygon = isTargetPolygon(param.filter, static_cast<const rCollision::MaterialInfo&>(Material), sCollision::getInstance()->getSbc(info.SbcNo)->getType());
+    if (FlgTargetPolygon) {
+        if (param.mpScrFilteringCallbackOwnerObject != nullptr && !(param.mpScrFilteringCallbackOwnerObject->*param.mpScrFilteringCallbackFunction)(info, param.mpScrFilteringCallbackFunctionParam)) {
+            return 0;
+        }
+        if (MyTraverseInfo.isUseCallback()) {
+            return MyTraverseInfo.runCallbackFunc(info);
+        }
+    }
+    return 0;
 }
 
-u32 sCollision::callbackBvhPartsOnce(uintptr SendDataPtr, u32 PartsIndex, uintptr SystemParam) {
-    return callbackBvhPartsCore(SendDataPtr, PartsIndex, SystemParam, true);
+u32 sCollision::callbackBvhParts(uintptr SendDataPtr, u32 PartsIndex, uintptr SystemParam) {
+    return callbackBvhPartsCore(SendDataPtr, PartsIndex, SystemParam, false);
 }
 
 u32 sCollision::callbackBvhPartsCore(uintptr SendDataPtr, u32 PartsIndex, uintptr SystemParam, bool FlgOneHitEnd) {
@@ -495,6 +542,10 @@ u32 sCollision::callbackBvhPartsCore(uintptr SendDataPtr, u32 PartsIndex, uintpt
     return ret;
 }
 
+u32 sCollision::callbackBvhPartsOnce(uintptr SendDataPtr, u32 PartsIndex, uintptr SystemParam) {
+    return callbackBvhPartsCore(SendDataPtr, PartsIndex, SystemParam, true);
+}
+
 u32 sCollision::callbackSbcBvhTriangle(uintptr SendUPTR, u32 HitLeafIndex, uintptr SystemParam) {
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(SendUPTR) + 400);
     unsigned short t1 = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(((static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16)) * 96) + (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mSbcArray.mpArray[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 12)]) + 136)) + 216))) + 56)) * 10) + (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mSbcArray.mpArray[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 12)]) + 136)) + 232))) + (static_cast<unsigned long>(HitLeafIndex) * 10)) + 8);
@@ -509,9 +560,59 @@ u32 sCollision::callbackSbcBvhTriangle(uintptr SendUPTR, u32 HitLeafIndex, uintp
     }
 }
 
-__attribute__((weak)) bool sCollision::callbackSbcBvhTriangleCore_CommonAttributeCheck(uintptr SendUPTR, u32 HitLeafIndex, uintptr SystemParam, bool FlgEnableSystemCheck) {
-    DDON_STUB("sCollision::callbackSbcBvhTriangleCore_CommonAttributeCheck")
-    return {};
+bool sCollision::callbackSbcBvhTriangleCore_CommonAttributeCheck(uintptr SendUPTR, u32 HitLeafIndex, uintptr SystemParam, bool FlgEnableSystemCheck) {
+    TraverseInfo& MyTraverseInfo = *reinterpret_cast<TraverseInfo*>(SendUPTR);
+    SbcInfo& info = MyTraverseInfo.getSbcInfo();
+    Sbc* pSbc = static_cast<Sbc*>(mSbcArray[info.SbcNo]);
+    rCollision* pRSbc = pSbc->mpRSbc;
+    rCollision::PartsInfo* pRPartsInfo = &pRSbc->mpPartsInfo[info.PartsNo];
+    rCollision::MaterialInfo* pRootMaterial = pRSbc->mpMaterialInfo;
+    rCollision::Vertex* pRootVertex = &pRSbc->mpVertex[info.pPartsInfo->VertexIndex];
+    const rCollision::Leaf& HitLeaf = *pRSbc->getLeafPtrConst(info.PartsNo, HitLeafIndex);
+    rCollision::MaterialInfo& HitMaterial = pRootMaterial[HitLeaf.MaterialIndex];
+    const u32 filter = MyTraverseInfo.getCollisionHitTarget();
+    info.pVertex = pRootVertex;
+    info.HitLeafIndex = HitLeafIndex;
+    info.pMaterialInfo = &HitMaterial;
+    switch (pRSbc->mHeader.SpaceDivisionTypeTriangle) {
+    case 0:
+    case 1: {
+        const bool FlgTargetPolygon = isTargetPolygon(filter, HitMaterial, getInstance()->getSbc(info.SbcNo)->mScrFilter.mScrType);
+        if (!FlgTargetPolygon) {
+            return false;
+        }
+        break;
+    }
+    case 2: {
+        cGridCollision::TraverseSystemParam& GridSystemParam = *reinterpret_cast<cGridCollision::TraverseSystemParam*>(SystemParam);
+        if (FlgEnableSystemCheck && pRPartsInfo->pGridRegistInfo[HitLeafIndex].isEqualRefCount(GridSystemParam)) {
+            return false;
+        }
+        const bool FlgTargetPolygon = isTargetPolygon(filter, HitMaterial, getInstance()->getSbc(info.SbcNo)->mScrFilter.mScrType);
+        if (!FlgTargetPolygon) {
+            return false;
+        }
+        if (FlgEnableSystemCheck) {
+            const MtAABB& GridAABB = pRPartsInfo->pGridRegistInfo[HitLeafIndex].getRegistAABB();
+            pRPartsInfo->pGridRegistInfo[HitLeafIndex].updateRefCount(GridSystemParam);
+            Sbc* pMoveSbc = getInstance()->getSbc(info.SbcNo);
+            if (pMoveSbc == nullptr || (!pMoveSbc->isSbcMove() && !pMoveSbc->getParts(info.PartsNo)->isMove())) {
+              if (!MyTraverseInfo.mFlgExtendTraverseGeometry) {
+                if (!MtCollision::intersectFast(MyTraverseInfo.mTraverseConvexAABB.mAABB, GridAABB)) {
+                    return false;
+                }
+            } else {
+                MtGeometry* pTraverseConvexEx = MyTraverseInfo.mpExtendTraverseGeometryLocalSearch;
+                if (!pTraverseConvexEx->isIntersect(GridAABB)) {
+                    return false;
+                }
+              }
+            }
+        }
+        break;
+    }
+    }
+    return true;
 }
 
 u32 sCollision::callbackSbcBvhTriangleCore_HitCheck(uintptr SendUPTR, u32 HitLeafIndex, uintptr SystemParam, bool FlgEnableSystemCheck) {
@@ -584,11 +685,6 @@ u32 sCollision::callbackSbcBvhTriangleCore_HitCheck(uintptr SendUPTR, u32 HitLea
         }
     }
     return ret;
-}
-
-__attribute__((weak)) u32 sCollision::callbackBvhDynamicSbc(uintptr SendDataPtr, u32 TriNo, uintptr SystemParam) {
-    DDON_STUB("sCollision::callbackBvhDynamicSbc")
-    return {};
 }
 
 u32 sCollision::callbackDBVTMvScrAll(const MtGeometry& TraverseGeometry, sCollision::Sbc* pTargetSbc, sCollision::TraverseInfo* pMyTraverseInfo) {
@@ -667,9 +763,31 @@ u32 sCollision::callbackDBVTMvScrParts(const MtGeometry& TraverseGeometry, sColl
     return enumPartsContact2MovingCoreNormal(*pTraverseGeometry, *pOwnerSbc, PartsIndex, MyTraverseInfo, ThreadIndex);
 }
 
-__attribute__((weak)) bool sCollision::castSphere(const MtSphere& s, const MtVector3& speed, const MtTriangle& tri, const MtVector3& triNormal, bool& EdgeHit, MtContact* pContact, const bool FlgEnableEdge0, const bool FlgEnableEdge1, const bool FlgEnableEdge2) {
-    DDON_STUB("sCollision::castSphere")
-    return {};
+bool sCollision::castSphere(const MtSphere& s, const MtVector3& speed, const MtTriangle& tri, const MtVector3& triNormal, bool& EdgeHit, MtContact* pContact, const bool FlgEnableEdge0, const bool FlgEnableEdge1, const bool FlgEnableEdge2) {
+    MtContact contact;
+    const MtVector3& pos = s.getPosFast();
+    const f32 r = s.r;
+    const MtPlane triPlane(triNormal, tri.p0);
+    const f32 dist = MtCollision::distance(triPlane, pos);
+    if (dist < -r) {
+        return false;
+    }
+    if (speed.lengthSq() < 0.001f) {
+        if (!MtCollision::closest(tri, s, nullptr, &contact)) {
+            return false;
+        }
+        *pContact = contact;
+    } else {
+        if (triNormal.innerProduct(speed) > 0.0f) {
+            return false;
+        }
+        if (!MtCollision::find(s, tri, triNormal, speed, *pContact, FlgEnableEdge0, FlgEnableEdge1, FlgEnableEdge2)) {
+            return false;
+        }
+    }
+    const MtVector3 diff = pContact->normal + triNormal;
+    EdgeHit = !(diff.lengthSq() < 1.1920929e-07f);
+    return true;
 }
 
 bool sCollision::castSphereForPairPolygon(sCollision::SbcInfo& info, const MtVector3& cpos, const MtVector3& cspeed, const MtSphere& sphere_local, const sCollision::Param& param, MtContact& contact, bool& FlgEdgeHit, MtTriangle& HitTriangle_out, f32& distOut_SphereCenter_to_Plane) {
@@ -886,6 +1004,20 @@ inline bool sCollision::NodeList::isActive() {
     return mFlgActive;
 }
 
+inline sCollision::Sbc::Parts::Parts(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    initialize(pSbc, PartsIndex);
+}
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
+}
+
 inline sCollision::ScrCollisionInfo::ScrCollisionInfo() {
     // unproven
 }
@@ -904,4 +1036,60 @@ inline sCollision::ScrCollisionInfoBase::ScrCollisionInfoBase(const MtVector3& _
 inline sCollision::ScrCollisionInfoFind::ScrCollisionInfoFind() {
     // unproven
 }
+
+template <bool FLG_ONE_HIT_END, unsigned int GEOM_TYPE_ID>
+u32 sCollision::enumPartsContact2MovingCore(MtGeomConvex& geom, sCollision::Sbc& TargetSbc, u32 PartsID, sCollision::TraverseInfo& MyTraverseInfo, u32 ThreadIndex) {
+    rCollision* pRSbc = TargetSbc.getResourceSbc();
+    const Param& param = MyTraverseInfo.getCollisionParam();
+    Sbc::Parts& PartsInfo = *TargetSbc.getParts(PartsID);
+    const Sbc* pHitSkipSbc = static_cast<const Sbc*>(param.getHitSkipObject0(Param::SKIP_TARGET_SBC));
+    if (!PartsInfo.mFlgActive || pHitSkipSbc == &TargetSbc) {
+        return 0;
+    }
+    u32 SbcIndex = TargetSbc.getSbcArrayIndex();
+    SbcInfo sbcinfo;
+    MyTraverseInfo.initializeTraverseData(&geom, &TargetSbc, &sbcinfo, ThreadIndex);
+    sbcinfo.setHitScrInfoSbc(SbcIndex, PartsID, mMatMoveMulEndID[ThreadIndex], mMatMoveMulStartID[ThreadIndex]);
+    MtGeomAABB TraverseAABB_Local;
+    MtGeomLineSegment TraverseLS_Local;
+    MtGeomSphere TraverseSphere_Local;
+    MtGeometry* pTraverseGeometry = nullptr;
+    if (!MyTraverseInfo.isEnableExtendTraverseGeometry()) {
+        if (geom.getType() == MtGeometry::TYPE_LINE_SEGMENT) {
+            pTraverseGeometry = &TraverseLS_Local;
+        } else {
+            pTraverseGeometry = &TraverseAABB_Local;
+        }
+        if (MyTraverseInfo.isUseCallbackMv()) {
+            MyTraverseInfo.runCallbackFuncMv(pTraverseGeometry, sbcinfo);
+        }
+    } else {
+        if (MyTraverseInfo.isUseCallbackMv()) {
+            MyTraverseInfo.runCallbackFuncMv(nullptr, sbcinfo);
+        }
+        pTraverseGeometry = MyTraverseInfo.getExtendTraverseGeometryLocalSearch();
+    }
+    u32 ret;
+    const bool FlgOneHitEnd = FLG_ONE_HIT_END;
+    if (FlgOneHitEnd) {
+        ret = pRSbc->traverseTriangleSpaceDivisionOnce(PartsID, *pTraverseGeometry, this, static_cast<nCollision::TRAVERSE_CALLBACK>(&sCollision::callbackSbcBvhTriangle), reinterpret_cast<uintptr>(&MyTraverseInfo), ThreadIndex);
+    } else {
+        ret = pRSbc->traverseTriangleSpaceDivision(PartsID, *pTraverseGeometry, this, static_cast<nCollision::TRAVERSE_CALLBACK>(&sCollision::callbackSbcBvhTriangle), reinterpret_cast<uintptr>(&MyTraverseInfo), ThreadIndex);
+    }
+    return ret;
+}
+
+template unsigned int sCollision::enumPartsContact2MovingCore<false, 3>(MtGeomConvex&, sCollision::Sbc&, unsigned int, sCollision::TraverseInfo&, unsigned int);
+
+template unsigned int sCollision::enumPartsContact2MovingCore<false, 21>(MtGeomConvex&, sCollision::Sbc&, unsigned int, sCollision::TraverseInfo&, unsigned int);
+
+template unsigned int sCollision::enumPartsContact2MovingCore<false, 2>(MtGeomConvex&, sCollision::Sbc&, unsigned int, sCollision::TraverseInfo&, unsigned int);
+
+template unsigned int sCollision::enumPartsContact2MovingCore<false, 7>(MtGeomConvex&, sCollision::Sbc&, unsigned int, sCollision::TraverseInfo&, unsigned int);
+
+template unsigned int sCollision::enumPartsContact2MovingCore<false, 6>(MtGeomConvex&, sCollision::Sbc&, unsigned int, sCollision::TraverseInfo&, unsigned int);
+
+template unsigned int sCollision::enumPartsContact2MovingCore<false, 5>(MtGeomConvex&, sCollision::Sbc&, unsigned int, sCollision::TraverseInfo&, unsigned int);
+
+template unsigned int sCollision::enumPartsContact2MovingCore<false, 8>(MtGeomConvex&, sCollision::Sbc&, unsigned int, sCollision::TraverseInfo&, unsigned int);
 

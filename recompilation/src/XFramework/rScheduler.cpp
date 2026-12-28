@@ -12,13 +12,6 @@
 #define DDON_STUB(name)
 #endif
 
-void rScheduler::usage() {
-}
-
-const MtDTI& rScheduler::getDTI() const {
-    return rScheduler::DTI;
-}
-
 inline MtAllocator* rScheduler::getAllocator() {
     return MtMemoryAllocator::getAllocator(rScheduler::DTI);
 }
@@ -31,23 +24,36 @@ inline void rScheduler::memFree(void* p_addr) {
     getAllocator()->memFree(p_addr);
 }
 
-MT_CTSTR rScheduler::getExt() const {
-    return "sdl";
+inline rScheduler::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rScheduler::MyDTI rScheduler::DTI("rScheduler", &::cResource::DTI, 120ul, 0u, 0u);
+
+MtObject* rScheduler::MyDTI::newInstance() const {
+    return new (16u) rScheduler;
 }
 
-u32 rScheduler::getTrackNum() const {
-    if (mpHeader != nullptr) {
-        return mpHeader->track_num;
-    } else {
-        return 0;
-    }
+void rScheduler::usage() {
 }
 
-u32 rScheduler::getFrameMax() const {
-    if (mpHeader != nullptr) {
-        return mpHeader->frame_max;
-    } else {
-        return 0;
+rScheduler::~rScheduler() {
+    HEADER* pHeader = mpHeader;
+    if (pHeader != nullptr) {
+        u32 track_num = pHeader->track_num;
+        for (u32 i = 0; i < track_num; i++) {
+            TRACK* ptrack = &pHeader->track[i];
+            if (ptrack->track_type == 13) {
+                cResource** pv = reinterpret_cast<cResource**>(ptrack->key_value);
+                for (u32 j = 0; j < ptrack->key_num; j++) {
+                    if (pv[j] != nullptr) {
+                        pv[j]->cResource::release();
+                        pv[j] = nullptr;
+                    }
+                }
+            }
+            pHeader = mpHeader;
+        }
+        MtMemoryAllocator::getAllocator(rScheduler::DTI)->memFree(pHeader);
+        mpHeader = nullptr;
     }
 }
 
@@ -58,14 +64,6 @@ rScheduler::TRACK* rScheduler::getBaseTrack() const {
         }
     }
     return nullptr;
-}
-
-bool rScheduler::isFloorFrame() const {
-    if (mpHeader != nullptr) {
-        return static_cast<bool>(mpHeader->floor_frame);
-    } else {
-        return false;
-    }
 }
 
 bool rScheduler::load(MtStream& in) {
@@ -144,33 +142,35 @@ bool rScheduler::load(MtStream& in) {
     return true;
 }
 
-rScheduler::~rScheduler() {
-    HEADER* pHeader = mpHeader;
-    if (pHeader != nullptr) {
-        u32 track_num = pHeader->track_num;
-        for (u32 i = 0; i < track_num; i++) {
-            TRACK* ptrack = &pHeader->track[i];
-            if (ptrack->track_type == 13) {
-                cResource** pv = reinterpret_cast<cResource**>(ptrack->key_value);
-                for (u32 j = 0; j < ptrack->key_num; j++) {
-                    if (pv[j] != nullptr) {
-                        pv[j]->cResource::release();
-                        pv[j] = nullptr;
-                    }
-                }
-            }
-            pHeader = mpHeader;
-        }
-        MtMemoryAllocator::getAllocator(rScheduler::DTI)->memFree(pHeader);
-        mpHeader = nullptr;
+const MtDTI& rScheduler::getDTI() const {
+    return rScheduler::DTI;
+}
+
+MT_CTSTR rScheduler::getExt() const {
+    return "sdl";
+}
+
+u32 rScheduler::getTrackNum() const {
+    if (mpHeader != nullptr) {
+        return mpHeader->track_num;
+    } else {
+        return 0;
     }
 }
 
-inline rScheduler::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+u32 rScheduler::getFrameMax() const {
+    if (mpHeader != nullptr) {
+        return mpHeader->frame_max;
+    } else {
+        return 0;
+    }
+}
 
-rScheduler::MyDTI rScheduler::DTI("rScheduler", &::cResource::DTI, 120ul, 0u, 0u);
-
-MtObject* rScheduler::MyDTI::newInstance() const {
-    return new (16u) rScheduler;
+bool rScheduler::isFloorFrame() const {
+    if (mpHeader != nullptr) {
+        return static_cast<bool>(mpHeader->floor_frame);
+    } else {
+        return false;
+    }
 }
 

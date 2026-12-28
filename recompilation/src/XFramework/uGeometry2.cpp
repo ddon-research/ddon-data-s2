@@ -21,15 +21,19 @@
 #define DDON_STUB(name)
 #endif
 
-void uGeometry2::usage() {
-}
+inline uGeometry2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& uGeometry2::getDTI() const {
-    return uGeometry2::DTI;
+uGeometry2::MyDTI uGeometry2::DTI("uGeometry2", &::uGeometry2Base::DTI, 272ul, 0u, 0u);
+
+MtObject* uGeometry2::MyDTI::newInstance() const {
+    return new (16u) uGeometry2;
 }
 
 void* uGeometry2::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uGeometry2::DTI)->memAlloc(sz, align, uGeometry2::DTI.mID);
+}
+
+void uGeometry2::usage() {
 }
 
 uGeometry2::uGeometry2() : mGeometryArray(&rGeometry2::cGeometry::DTI) {
@@ -64,6 +68,52 @@ void uGeometry2::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "Active", reinterpret_cast<MT_MFUNC>(&::uGeometry2::isGeometryActive), reinterpret_cast<MT_MFUNC>(&::uGeometry2::setGeometryActive), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "Disp", reinterpret_cast<MT_MFUNC>(&::uGeometry2::isGeometryDraw), reinterpret_cast<MT_MFUNC>(&::uGeometry2::setGeometryDraw), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Num", reinterpret_cast<MT_MFUNC>(&::uGeometry2::getGeometryNum), reinterpret_cast<MT_MFUNC>(&::uGeometry2::setDummyU32), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+cResource* uGeometry2::getResourceForUI() {
+    return mpRGeometry2;
+}
+
+void uGeometry2::setResourceForUI(cResource* pRGeometry2) {
+    if (mpRGeometry2 != nullptr) {
+        if (!mpRGeometry2->isIncludeResource()) {
+            if (mpRGeometry2 != nullptr) {
+                mpRGeometry2->release();
+                mpRGeometry2 = nullptr;
+            }
+        }
+    }
+    mpRGeometry2 = static_cast<rGeometry2*>(pRGeometry2);
+    evLoadResource();
+    if (mpRGeometry2 == nullptr) {
+        return;
+    }
+    if (!mpRGeometry2->isIncludeResource()) {
+        mpRGeometry2->addRef();
+    }
+}
+
+bool uGeometry2::isGeometryActive() const {
+    return static_cast<const rGeometry2::cGeometryArray&>(mGeometryArray).rGeometry2::cGeometryArray::isActive();
+}
+
+void uGeometry2::setGeometryActive(bool FlgActive) {
+    mGeometryArray.rGeometry2::cGeometryArray::setActive(FlgActive);
+}
+
+bool uGeometry2::isGeometryDraw() const {
+    return mGeometryArray.isDisp();
+}
+
+void uGeometry2::setGeometryDraw(bool FlgDraw) {
+    mGeometryArray.setDisp(FlgDraw);
+}
+
+u32 uGeometry2::getGeometryNum() const {
+    return mGeometryArray.mGeometryArray.mLength;
+}
+
+void uGeometry2::setDummyU32(u32) {
 }
 
 void uGeometry2::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -132,22 +182,6 @@ void uGeometry2::moveAfter() {
 void uGeometry2::draw(cDraw* pdraw) {
 }
 
-bool uGeometry2::isGeometryDraw() const {
-    return mGeometryArray.isDisp();
-}
-
-void uGeometry2::setGeometryDraw(bool FlgDraw) {
-    mGeometryArray.setDisp(FlgDraw);
-}
-
-bool uGeometry2::isGeometryActive() const {
-    return static_cast<const rGeometry2::cGeometryArray&>(mGeometryArray).rGeometry2::cGeometryArray::isActive();
-}
-
-void uGeometry2::setGeometryActive(bool FlgActive) {
-    mGeometryArray.rGeometry2::cGeometryArray::setActive(FlgActive);
-}
-
 void uGeometry2::registOwner(uModel* pOwner) {
     mOwnerSystem.registOwner(static_cast<MtObject*>(pOwner));
     mGeometryArray.setAttachModel(pOwner);
@@ -193,8 +227,8 @@ void uGeometry2::restoreGeometryFromResource() {
     mGeometryArray.rGeometry2::cGeometryArray::move();
 }
 
-u32 uGeometry2::getGeometryNum() const {
-    return mGeometryArray.mGeometryArray.mLength;
+void uGeometry2::evLoadResource() {
+    restoreGeometryFromResource();
 }
 
 MtObject* uGeometry2::getAddonObject() {
@@ -217,41 +251,7 @@ MtObject* uGeometry2::getGeometryAddonObject(u32 TargetGeometryIndex) const {
     }
 }
 
-void uGeometry2::evLoadResource() {
-    restoreGeometryFromResource();
-}
-
-void uGeometry2::setResourceForUI(cResource* pRGeometry2) {
-    if (mpRGeometry2 != nullptr) {
-        if (!mpRGeometry2->isIncludeResource()) {
-            if (mpRGeometry2 != nullptr) {
-                mpRGeometry2->release();
-                mpRGeometry2 = nullptr;
-            }
-        }
-    }
-    mpRGeometry2 = static_cast<rGeometry2*>(pRGeometry2);
-    evLoadResource();
-    if (mpRGeometry2 == nullptr) {
-        return;
-    }
-    if (!mpRGeometry2->isIncludeResource()) {
-        mpRGeometry2->addRef();
-    }
-}
-
-cResource* uGeometry2::getResourceForUI() {
-    return mpRGeometry2;
-}
-
-void uGeometry2::setDummyU32(u32) {
-}
-
-inline uGeometry2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGeometry2::MyDTI uGeometry2::DTI("uGeometry2", &::uGeometry2Base::DTI, 272ul, 0u, 0u);
-
-MtObject* uGeometry2::MyDTI::newInstance() const {
-    return new (16u) uGeometry2;
+const MtDTI& uGeometry2::getDTI() const {
+    return uGeometry2::DTI;
 }
 

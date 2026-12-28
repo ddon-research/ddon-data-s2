@@ -15,22 +15,33 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamShortCharge::getDTI() const {
-    return cShlParamShortCharge::DTI;
-}
-
 inline void cShlParamShortCharge::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamShortCharge::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamShortCharge::getShlDTI() const {
-    return uShlShortCharge::DTI;
+MtObject* uShlShortCharge::MyDTI::newInstance() const {
+    return new (16u) uShlShortCharge;
+}
+
+MtObject* cShlParamShortCharge::MyDTI::newInstance() const {
+    return new (16u) cShlParamShortCharge;
+}
+
+uShlShortCharge::~uShlShortCharge() {
 }
 
 void cShlParamShortCharge::createProperty(MtPropertyList& s) {
     this->cShlParamFollowMove::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "MgcChargeRate", &MgcChargeRate, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "PysChargeRate", &PysChargeRate, 0u, 0u);
+}
+
+const MtDTI& cShlParamShortCharge::getDTI() const {
+    return cShlParamShortCharge::DTI;
+}
+
+MtDTI& cShlParamShortCharge::getShlDTI() const {
+    return uShlShortCharge::DTI;
 }
 
 void cShlParamShortCharge::copy(const cShlParamBase* pParamBase) {
@@ -48,19 +59,8 @@ void cShlParamShortCharge::copy(const cShlParamBase* pParamBase) {
     PysChargeRate = pParam->PysChargeRate;
 }
 
-MtObject* cShlParamShortCharge::MyDTI::newInstance() const {
-    return new (16u) cShlParamShortCharge;
-}
-
 const MtDTI& uShlShortCharge::getDTI() const {
     return uShlShortCharge::DTI;
-}
-
-uShlShortCharge::~uShlShortCharge() {
-}
-
-MtObject* uShlShortCharge::MyDTI::newInstance() const {
-    return new (16u) uShlShortCharge;
 }
 
 inline uShlShortCharge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

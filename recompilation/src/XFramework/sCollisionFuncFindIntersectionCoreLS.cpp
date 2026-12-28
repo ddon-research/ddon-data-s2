@@ -36,6 +36,10 @@ __attribute__((weak)) u32 sCollision::findIntersectionCore(const MtLineSegment& 
     return {};
 }
 
+u32 sCollision::enumLineFuncForPairPolygonBackCheck(sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
+    return this->sCollision::enumLineFuncForPairPolygon<true>(info, CollisionInfo);
+}
+
 void sCollision::findIntersection_BeforeFunc(sCollision::TraverseInfo& MyTraverseInfo, const sCollision::Param& param, bool FlgBothSide) {
     MyTraverseInfo.mpOwnerObj = this;
     MyTraverseInfo.mpCollisionParam = &param;
@@ -61,33 +65,63 @@ void sCollision::findIntersection_BeforeFunc(sCollision::TraverseInfo& MyTravers
     MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpHeightFieldFunc = static_cast<CONTACT_CALLBACK_HEIGHTFIELD_SCR>(&sCollision::enumLineFuncHeightField);
 }
 
-u32 sCollision::enumLineFuncForPairPolygonBackCheck(sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
-    return this->sCollision::enumLineFuncForPairPolygon<true>(info, CollisionInfo);
-}
-
 u32 sCollision::enumLineFuncForPairPolygonAllHit(sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
     return this->sCollision::enumLineFuncForPairPolygon<false>(info, CollisionInfo);
-}
-
-u32 sCollision::enumLineFuncBackCheck(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
-    return this->sCollision::enumLineFunc<true, false>(info, CollisionInfo);
-}
-
-u32 sCollision::enumLineFuncAllHit(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
-    return this->sCollision::enumLineFunc<false, false>(info, CollisionInfo);
-}
-
-u32 sCollision::enumLineFuncBackCheckWithEdge(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
-    return this->sCollision::enumLineFunc<true, true>(info, CollisionInfo);
 }
 
 u32 sCollision::enumLineFuncAllHitWithEdge(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
     return this->sCollision::enumLineFunc<false, true>(info, CollisionInfo);
 }
 
-__attribute__((weak)) u32 sCollision::enumLineMoveFunc(MtGeometry* pTraverseGeometry, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
-    DDON_STUB("sCollision::enumLineMoveFunc")
-    return {};
+u32 sCollision::enumLineFuncAllHit(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
+    return this->sCollision::enumLineFunc<false, false>(info, CollisionInfo);
+}
+
+u32 sCollision::enumLineMoveFunc(MtGeometry* pTraverseGeometry, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
+    if (!info.FlgMove) {
+        enumLineResetFunc(pTraverseGeometry, info, CollisionInfo);
+        return 0;
+    }
+    
+    ScrCollisionInfoFind& MyCollisionInfo = static_cast<ScrCollisionInfoFind&>(CollisionInfo);
+    const MtLineSegment& ls_org = static_cast<MtGeomLineSegment*>(MyCollisionInfo.pGeomOrg)->mLineSegment;
+    MtLineSegment& ls_trans = static_cast<MtGeomLineSegment*>(MyCollisionInfo.pGeomTrans)->mLineSegment;
+    const MtMatrix& matI = *info.pMoveMatrixInverse;
+    
+    ls_trans.p0 = reinterpret_cast<const MtVector4&>(ls_org.p0).transformPos(matI);
+    ls_trans.p1 = reinterpret_cast<const MtVector4&>(ls_org.p1).transformPos(matI);
+    
+    if (pTraverseGeometry != nullptr) {
+        if (pTraverseGeometry->getType() == MtGeometry::TYPE_LINE_SEGMENT) {
+            MtLineSegment& ls = static_cast<MtGeomLineSegment*>(pTraverseGeometry)->mLineSegment;
+            ls = ls_trans;
+        } else {
+            MtAABB& aabb = static_cast<MtGeomAABB*>(pTraverseGeometry)->mAABB;
+            ls_trans.getBoundingAABB(aabb);
+            aabb.minpos -= MtVector3::One;
+            aabb.maxpos += MtVector3::One;
+        }
+    }
+    
+    MyCollisionInfo.pcposUse = &MyCollisionInfo.cposTrans;
+    MyCollisionInfo.pcspeedUse = &MyCollisionInfo.cposTrans;
+    MyCollisionInfo.pGeomUse = MyCollisionInfo.pGeomTrans;
+    
+    const MtVector3 dir = ls_trans.p1 - ls_trans.p0;
+    const f32 dirLenSq = dir.lengthSq();
+    const f32 dirLen = sqrtf(dirLenSq);
+    const f32 dirLenR = 1.0f / dirLen;
+    const MtVector3 dirN = dir * dirLenR;
+    
+    MyCollisionInfo.workVec[1] = dir;
+    MyCollisionInfo.workVec[5] = dirLen;
+    MyCollisionInfo.workVec[3] = dirN;
+    
+    MyCollisionInfo.pworkVecUse[0] = &MyCollisionInfo.workVec[1];
+    MyCollisionInfo.pworkVecUse[2] = &MyCollisionInfo.workVec[5];
+    MyCollisionInfo.pworkVecUse[1] = &MyCollisionInfo.workVec[3];
+    
+    return 0;
 }
 
 u32 sCollision::enumLineResetFunc(MtGeometry* pTraverseGeometry, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
@@ -123,11 +157,6 @@ u32 sCollision::enumLineResetFunc(MtGeometry* pTraverseGeometry, const sCollisio
 
 bool sCollision::enumNodeContactFind(const MtGeometry* pTraverseGeometry, sCollision::TraverseInfo& MyTraverseInfo, uScrollCollisionGeometry& ScrGeometry, sCollision::ScrCollisionInfoBase& CollisionInfo) {
     return enumNodeContactCommon(pTraverseGeometry, MyTraverseInfo, ScrGeometry, CollisionInfo, static_cast<MtObject*>(this), static_cast<ENUMNODECONTACTCOMMON_CALLBACK>(&::sCollision::enumNodeContactFindCore));
-}
-
-__attribute__((weak)) bool sCollision::enumNodeContactFindCore(sCollision::TraverseInfo& MyTraverseInfo, sCollision::SbcInfo& info, const MtGeomConvex& TargetConvex, sCollision::ScrCollisionInfoBase& CollisionInfo, uScrollCollisionGeometry& ScrGeometry, u32 GeometryIndex) {
-    DDON_STUB("sCollision::enumNodeContactFindCore")
-    return {};
 }
 
 u32 sCollision::enumLineFuncHeightField(sCollision::TraverseInfo* pCallback, sCollision::ScrCollisionInfoBase& CollisionInfo) {
@@ -184,6 +213,64 @@ u32 sCollision::enumLineFuncHeightField(sCollision::TraverseInfo* pCallback, sCo
     MyCollisionInfo.info = info;
     MyCollisionInfo.NearestToi = t;
     return 1;
+}
+
+u32 sCollision::enumLineFuncBackCheckWithEdge(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
+    return this->sCollision::enumLineFunc<true, true>(info, CollisionInfo);
+}
+
+u32 sCollision::enumLineFuncBackCheck(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
+    return this->sCollision::enumLineFunc<true, false>(info, CollisionInfo);
+}
+
+bool sCollision::enumNodeContactFindCore(sCollision::TraverseInfo& MyTraverseInfo, sCollision::SbcInfo& info, const MtGeomConvex& TargetConvex, sCollision::ScrCollisionInfoBase& CollisionInfo, uScrollCollisionGeometry& ScrGeometry, u32 GeometryIndex) {
+    ScrCollisionInfoFind& ColInfoF = static_cast<ScrCollisionInfoFind&>(*MyTraverseInfo.mpCollisionInfo);
+    MtGeomConvex& convex0 = static_cast<MtGeomConvex&>(*ColInfoF.pGeomUse);
+    MtVector3& cspeed = *ColInfoF.pcspeedUse;
+    const f32 cspeedLen = cspeed.length();
+    MtContact contactTmp;
+    if (!convex0.isFind(TargetConvex, cspeed, &contactTmp)) {
+        return false;
+    }
+    contactTmp.normal = -contactTmp.normal;
+    f32 NearestToiTmp;
+    if (convex0.mType == MtGeometry::TYPE_LINESEGMENT) {
+        const MtGeomLineSegment& convex0LS = static_cast<const MtGeomLineSegment&>(convex0);
+        const MtVector3 convex0LSDir = convex0LS.mLineSegment.p1 - convex0LS.mLineSegment.p0;
+        const f32 lsLen = convex0LSDir.length();
+        NearestToiTmp = lsLen > 0.0f ? contactTmp.toi / lsLen : 0.0f;
+        if (!isSetHitNodeResult(ColInfoF.deepestDistance, ColInfoF.NearestToi, contactTmp.distance, NearestToiTmp)) {
+            return false;
+        }
+    } else {
+        NearestToiTmp = cspeedLen > 0.0f ? 1.0f / cspeedLen * contactTmp.toi : 0.0f;
+        if (!isSetHitNodeResult(ColInfoF.deepestDistance, ColInfoF.NearestToi, contactTmp.distance, NearestToiTmp)) {
+            return false;
+        }
+    }
+    ColInfoF.NearestToi = NearestToiTmp;
+    contactTmp.bFind = true;
+    ColInfoF.cposHited = ColInfoF.cposTrans;
+    ColInfoF.cspeedHited = ColInfoF.cspeedTrans;
+    ColInfoF.FlgObjHited = true;
+    ColInfoF.info.copy(info);
+    const MtPlane SetPlane(contactTmp.normal, contactTmp.pos);
+    ColInfoF.hitPos = contactTmp.pos;
+    ColInfoF.hitNormal = contactTmp.normal;
+    ColInfoF.hitPlane = SetPlane;
+    ColInfoF.deepestDistance = contactTmp.distance;
+    ColInfoF.work = contactTmp.toi;
+    ColInfoF.FlgFind = contactTmp.bFind;
+    return true;
+}
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
 }
 
 inline sCollision::ScrCollisionInfo::ScrCollisionInfo() {

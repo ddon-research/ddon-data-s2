@@ -363,6 +363,10 @@ inline void* MtFile::FileInfo::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline MT_CTSTR MtFile::getPath() {
+    return mPath;
+}
+
 inline MT_CTSTR MtFile::FileInfo::getName() const {
     return mName;
 }

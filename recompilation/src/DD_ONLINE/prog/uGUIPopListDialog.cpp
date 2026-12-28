@@ -32,12 +32,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopListDialog::getDTI() const {
-    return uGUIPopListDialog::DTI;
+MtObject* uGUIPopListDialog::MyDTI::newInstance() const {
+    return new (16u) uGUIPopListDialog;
 }
 
 void* uGUIPopListDialog::operator new(size_t sz, u32 align) {
     return uGUIPopListDialog::getAllocator()->memAlloc(sz, align, uGUIPopListDialog::DTI.getID());
+}
+
+MtObject* uGUIPopListDialog::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPopListDialog::cListInfo;
+}
+
+MtObject* uGUIPopListDialog::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUIPopListDialog::cListItem;
 }
 
 uGUIPopListDialog::uGUIPopListDialog() : uGUIBase(1u, false), mpGUIRes(nullptr), mFlowId(FLOW_NONE), mIsDecide(false), mDefaultPos(0u), mMode(MODE_DECIDE_CANCEL), mVal0(0), mVal1(1), mMain(), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpButtonCtrl(nullptr), mpFunc(nullptr), mpFuncUnit(nullptr), mpFuncParam(nullptr), mSelect(SELECT_ID_NONE) {
@@ -63,11 +71,6 @@ bool uGUIPopListDialog::loadResource() {
         return false;
     }
     return true;
-}
-
-__attribute__((weak)) void uGUIPopListDialog::setup() {
-    DDON_STUB("uGUIPopListDialog::setup")
-    /* stub */
 }
 
 void uGUIPopListDialog::kill() {
@@ -99,52 +102,105 @@ void uGUIPopListDialog::kill() {
     this->uGUIBase::kill();
 }
 
-void uGUIPopListDialog::setText(MT_CTSTR pText, MT_CTSTR pAnalyze0, s32 val0, MT_CTSTR pAnalyze1, s32 val1) {
-    mText = pText;
-    mAnalyze0 = pAnalyze0;
-    mAnalyze1 = pAnalyze1;
-    mVal0 = val0;
-    mVal1 = val1;
+__attribute__((weak)) void uGUIPopListDialog::setup() {
+    DDON_STUB("uGUIPopListDialog::setup")
+    /* stub */
 }
 
-void uGUIPopListDialog::setItemList(const MtTypedArray<cItemParam>& item_list) {
-    for (u32 i = 0; i < item_list.length(); i++) {
-        const cItemParam* pParam = item_list[i];
-        if (pParam != nullptr) {
-            cListInfo* pInfo = new (16u) cListInfo;
-            pInfo->mId = pParam->getItemNo();
-            pInfo->mQuality = pParam->getCraftPlusParam();
-            pInfo->mNum = pParam->getItemNum();
-            mTempInfo.add(pInfo);
+void uGUIPopListDialog::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pItemBase == nullptr || pInfoBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
+    cGUIUtility::setPosY(pItem->mpInstBase, pInfo->mTopPos);
+    MtString str;
+    const u32 item_id = pInfo->mId;
+    const u32 num = pInfo->mNum;
+    nCharacter::E_WALLET_POINT_TYPE type = sItemManager::getInstance()->isCurrency(item_id);
+    if (type == nCharacter::WALLET_POINT_TYPE_GOLD || type == nCharacter::WALLET_POINT_TYPE_RIM || type == nCharacter::WALLET_POINT_TYPE_ORB || type == nCharacter::WALLET_POINT_TYPE_GP) {
+        const u32 point = sItemManager::getInstance()->getWalletItemToPoint(item_id, num, type);
+        cGUIUtility::makePointString(point, type, str, false);
+        setObjectMessage(pItem->mpObjMsg, str.ptr(), 0, false);
+        setObjectMessage(pItem->mpObjMsgSub, "", 0, false);
+    } else {
+        cGUIUtility::makeItemName(str, item_id, pInfo->mQuality);
+        setObjectMessage(pItem->mpObjMsg, str.ptr(), 0, false);
+        str.format("%lu", num);
+        setObjectMessage(pItem->mpObjMsgSub, str.ptr(), 0, false);
+    }
+}
+
+void uGUIPopListDialog::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsg), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgSub), "", 0u, false);
+}
+
+u32 uGUIPopListDialog::evCtrlDecide(cControl::Message* msg) {
+    mIsDecide = mpButtonCtrl == nullptr || mpButtonCtrl->mCurrentPos == 0;
+    const u32 se_id = mIsDecide ? 4 : 5;
+    if (msg != nullptr) {
+        msg->changeSE = se_id;
+    }
+    if (mIsDecide) {
+        setInputEvent(INPUTEVENT_DECIDE);
+    } else {
+        setInputEvent(INPUTEVENT_CANCEL);
+    }
+    return 0;
+}
+
+u32 uGUIPopListDialog::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIPopListDialog::evCtrlAdjustButtonCursor(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+u32 uGUIPopListDialog::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->pSender == mpButtonCtrl) {
+            adjustButtonCursor();
+            evCtrlDecide(msg);
         }
     }
+    return 0;
 }
 
-__attribute__((weak)) void uGUIPopListDialog::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUIPopListDialog::setFlowId")
-    /* stub */
-}
-
-void uGUIPopListDialog::moveInput() {
-    if (mFlowId != 1) {
-        return;
+void uGUIPopListDialog::setFlowId(u32 flow_id) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) { mpDecideCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY); }
+    if (mpCancelCtrl != nullptr) { mpCancelCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY); }
+    if (mpButtonCtrl != nullptr) { mpButtonCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY); }
+    mList.mListCtrl.setEnableKey(false);
+    switch (mFlowId) {
+    case FLOW_LIST:
+        if (mpDecideCtrl != nullptr) { mpDecideCtrl->setFocus(true); }
+        if (mpCancelCtrl != nullptr) { mpCancelCtrl->setFocus(true); }
+        if (mpButtonCtrl != nullptr) { mpButtonCtrl->setFocus(true); }
+        if (mpDecideCtrl != nullptr) { mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY); }
+        if (mpCancelCtrl != nullptr) { mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY); }
+        if (mpButtonCtrl != nullptr) { mpButtonCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY); }
+        mList.mListCtrl.setEnableKey(true);
+        setupText();
+        setupList();
+        adjustListCursor();
+        adjustButtonCursor();
+        break;
+    case FLOW_DECIDE:
+        setNextFunc(&uGUIPopListDialog::updateDecide);
+        break;
+    case FLOW_END:
+        setNextFunc(&uGUIPopListDialog::updateExit);
+        break;
     }
-    if (mpCancelCtrl != nullptr) {
-        mpCancelCtrl->execute();
-    }
-    if (mpButtonCtrl != nullptr) {
-        mpButtonCtrl->execute();
-    }
-    mList.mListCtrl.executeCtrl();
-    if (mpDecideCtrl == nullptr) {
-        return;
-    }
-    mpDecideCtrl->execute();
-}
-
-__attribute__((weak)) void uGUIPopListDialog::moveEvent() {
-    DDON_STUB("uGUIPopListDialog::moveEvent")
-    /* stub */
 }
 
 void uGUIPopListDialog::updateMove() {
@@ -205,52 +261,91 @@ void uGUIPopListDialog::setupText() {
     }
 }
 
-__attribute__((weak)) void uGUIPopListDialog::setupList() {
-    DDON_STUB("uGUIPopListDialog::setupList")
-    /* stub */
+void uGUIPopListDialog::setupList() {
+    mList.mListCtrl.clearInfo();
+    const u32 num = static_cast<u32>(cGUIUtility::getSize(mList.mpObjPolyMask).y / mVar.mParam_list_y);
+    const s32 range = num * mVar.mParam_list_y;
+    const u32 info_num = mTempInfo.length();
+    
+    s32 pos = 0;
+    if (info_num > num) {
+        for (u32 i = 0; i != info_num - num + 1; i++) {
+            uGUIBase::cScrollListInfoBase* pInfo = new (16u) uGUIBase::cScrollListInfoBase(0.0f, 0.0f);
+            pInfo->mTopPos = static_cast<f32>(pos);
+            pInfo->mBottomPos = static_cast<f32>(pos + range);
+            pos += mVar.mParam_list_y;
+    
+            mList.mListCtrl.addInfo(pInfo);
+        }
+    }
+    pos = 0;
+    for (u32 i = 0; i < mTempInfo.length(); i++) {
+        cListInfo* pInfo = mTempInfo[i];
+        if (pInfo != nullptr) {
+            pInfo->mTopPos = static_cast<f32>(pos);
+            pInfo->mBottomPos = static_cast<f32>(pos + mVar.mParam_list_y);
+            pos += mVar.mParam_list_y;
+    
+            mList.mListCtrl.addVisualInfo(pInfo);
+        }
+    }
+    mTempInfo.clear(true);
+    
+    mList.mListCtrl.setupList(static_cast<f32>(range), static_cast<f32>(range), 0.0f, static_cast<f32>(range), 0, 0.0f, true);
+    
+    uGUIBase::cVerticalList* pCtrl = mList.mListCtrl.getCtrl();
+    if (pCtrl != nullptr) {
+        pCtrl->setScrollList(false);
+    }
 }
 
-__attribute__((weak)) void uGUIPopListDialog::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    DDON_STUB("uGUIPopListDialog::setupListItem")
-    /* stub */
-}
-
-void uGUIPopListDialog::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    if (pItemBase == nullptr) {
+void uGUIPopListDialog::moveInput() {
+    if (mFlowId != 1) {
         return;
     }
-    cListItem* pItem = static_cast<cListItem*>(pItemBase);
-    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsg), "", 0u, false);
-    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgSub), "", 0u, false);
-}
-
-u32 uGUIPopListDialog::evCtrlDecide(cControl::Message* msg) {
-    mIsDecide = mpButtonCtrl == nullptr || mpButtonCtrl->mCurrentPos == 0;
-    const u32 se_id = mIsDecide ? 4 : 5;
-    if (msg != nullptr) {
-        msg->changeSE = se_id;
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->execute();
     }
-    if (mIsDecide) {
-        setInputEvent(INPUTEVENT_DECIDE);
-    } else {
-        setInputEvent(INPUTEVENT_CANCEL);
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->execute();
     }
-    return 0;
+    mList.mListCtrl.executeCtrl();
+    if (mpDecideCtrl == nullptr) {
+        return;
+    }
+    mpDecideCtrl->execute();
 }
 
-u32 uGUIPopListDialog::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
+void uGUIPopListDialog::moveEvent() {
+    switch (getInputEvent()) {
+    case INPUTEVENT_DECIDE:
+        eventDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        eventCancel();
+        setFlowId(FLOW_DECIDE);
+        break;
+    case INPUTEVENT_ADJUST_BUTTON_CURSOR:
+        eventAdjustButtonCursor();
+        break;
+    case INPUTEVENT_SCROLLLIST_UP:
+    case INPUTEVENT_SCROLLLIST_DOWN:
+        eventAdjustListCursor();
+        break;
+    }
 }
 
-u32 uGUIPopListDialog::evCtrlAdjustButtonCursor(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-__attribute__((weak)) u32 uGUIPopListDialog::evCtrlMouseClick(cControl::Message* msg) {
-    DDON_STUB("uGUIPopListDialog::evCtrlMouseClick")
-    return {};
+void uGUIPopListDialog::setItemList(const MtTypedArray<cItemParam>& item_list) {
+    for (u32 i = 0; i < item_list.length(); i++) {
+        const cItemParam* pParam = item_list[i];
+        if (pParam != nullptr) {
+            cListInfo* pInfo = new (16u) cListInfo;
+            pInfo->mId = pParam->getItemNo();
+            pInfo->mQuality = pParam->getCraftPlusParam();
+            pInfo->mNum = pParam->getItemNum();
+            mTempInfo.add(pInfo);
+        }
+    }
 }
 
 void uGUIPopListDialog::_setFunc(uGUIBase* pUnit, uGUIPopListDialog::DATA_FUNC pFunc, MtObject* pParam) {
@@ -259,27 +354,24 @@ void uGUIPopListDialog::_setFunc(uGUIBase* pUnit, uGUIPopListDialog::DATA_FUNC p
     mpFuncParam = pParam;
 }
 
-MtObject* uGUIPopListDialog::MyDTI::newInstance() const {
-    return new (16u) uGUIPopListDialog;
-}
-
-uGUIPopListDialog::stList::stList() : mpObjPolyMask(static_cast<cGUIObjPolygon*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
+const MtDTI& uGUIPopListDialog::getDTI() const {
+    return uGUIPopListDialog::DTI;
 }
 
 const MtDTI& uGUIPopListDialog::cListItem::getDTI() const {
     return uGUIPopListDialog::cListItem::DTI;
 }
 
-MtObject* uGUIPopListDialog::cListItem::MyDTI::newInstance() const {
-    return new (16u) uGUIPopListDialog::cListItem;
-}
-
 const MtDTI& uGUIPopListDialog::cListInfo::getDTI() const {
     return uGUIPopListDialog::cListInfo::DTI;
 }
 
-MtObject* uGUIPopListDialog::cListInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIPopListDialog::cListInfo;
+void uGUIPopListDialog::setText(MT_CTSTR pText, MT_CTSTR pAnalyze0, s32 val0, MT_CTSTR pAnalyze1, s32 val1) {
+    mText = pText;
+    mAnalyze0 = pAnalyze0;
+    mAnalyze1 = pAnalyze1;
+    mVal0 = val0;
+    mVal1 = val1;
 }
 
 inline uGUIPopListDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

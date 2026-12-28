@@ -25,8 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uSoundSequenceSe::getDTI() const {
-    return uSoundSequenceSe::DTI;
+inline uSoundSequenceSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundSequenceSe::MyDTI uSoundSequenceSe::DTI("uSoundSequenceSe", &::cUnit::DTI, 128ul, 0u, 0u);
+
+MtObject* uSoundSequenceSe::MyDTI::newInstance() const {
+    return new (16u) uSoundSequenceSe;
 }
 
 void* uSoundSequenceSe::operator new(size_t sz, u32 align) {
@@ -58,84 +62,53 @@ uSoundSequenceSe::~uSoundSequenceSe() {
     ::operator delete[](static_cast<void*>(mpSeqSeWork));
 }
 
-__attribute__((weak)) void uSoundSequenceSe::move() {
-    DDON_STUB("uSoundSequenceSe::move")
-    /* stub */
-}
-
-void uSoundSequenceSe::createProperty(MtPropertyList& s) {
-    this->cUnit::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mSeqState", &mSeqState, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRequestMode", &mRequestMode, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVolume", &mVolume, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mJointNo", &mJointNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCallPos", &mCallPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpTgtModel", reinterpret_cast<MtObject* *>(&mpTgtModel), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "SequenceSe", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundSequenceSe::getSequenceSe), reinterpret_cast<MT_MFUNC>(&::uSoundSequenceSe::setSequenceSe), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* uSoundSequenceSe::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-__attribute__((weak)) void uSoundSequenceSe::setSequenceSe(rSoundSequenceSe* pRes) {
-    DDON_STUB("uSoundSequenceSe::setSequenceSe")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b257e0 __attribute__((used)) = &uSoundSequenceSe::getSequenceSe;
-
-MOVE_LINE uSoundSequenceSe::getSeqSeUnitMoveLine() {
-    return LINE_0;
-}
-
-void uSoundSequenceSe::requestSe(rSoundRequest* pSrq, u32 reqNo, u32 thisId) {
-    if (sSound::getInstance() == nullptr) {
+void uSoundSequenceSe::move() {
+    UpdatePtr(&mpTgtModel);
+    if (mpSequenceSe == nullptr) {
         return;
     }
-    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pSrq, reqNo, thisId, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-}
-
-void uSoundSequenceSe::requestSe(rSoundRequest* pSrq, u32 reqNo, u32 thisId, const MtVector3& pos) {
-    if (sSound::getInstance() == nullptr) {
-        return;
-    }
-    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pSrq, reqNo, thisId, pos, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-}
-
-void uSoundSequenceSe::requestSe(rSoundRequest* pSrq, u32 reqNo, u32 thisId, uCoord* pCoord, s32 jntNo) {
-    if (sSound::getInstance() == nullptr) {
-        return;
-    }
-    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pSrq, reqNo, thisId, pCoord, jntNo, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-}
-
-void uSoundSequenceSe::keyOffSe(rSoundRequest* pSrq, u32 reqNo, u32 thisId) {
-    if (sSound::getInstance() == nullptr) {
-        return;
-    }
-    static_cast<sSoundExt*>(sSound::getInstance())->keyOffSe(pSrq, reqNo, thisId, sSoundExt::SE_SEARCH_KEY_ALL);
-}
-
-void uSoundSequenceSe::setSeVolumeRatio(rSoundRequest* pSrq, u32 reqNo, u32 thisId, f32 volume) {
-    if (sSound::getInstance() != nullptr) {
-        f32 rate = 0.0f;
-        if (static_cast<sSoundExt*>(sSound::getInstance())->calcOptionVolumeRate(pSrq, reqNo, &rate)) {
-            volume *= rate;
+    if (isPause()) {
+        if (mSeqState != STATE_PAUSE) {
+            mSeqStateOld = mSeqState;
+            if (mpSequenceSe != nullptr && mSeqState == STATE_PLAY) {
+                switch (mpSequenceSe->getPauseStatus()) {
+                case 1:
+                    mSeqState = STATE_STOP;
+                    break;
+                case 2:
+                    mSeqState = STATE_PAUSE;
+                    break;
+                default:
+                    break;
+                }
+            }
         }
-        static_cast<sSoundExt*>(sSound::getInstance())->setSeVolumeOfAllRatio(pSrq, reqNo, thisId, volume, false);
+    } else {
+        if (mSeqState == STATE_PAUSE) {
+            mSeqState = mSeqStateOld;
+        }
     }
-}
-
-void uSoundSequenceSe::setSePosition(rSoundRequest* pSrq, u32 reqNo, u32 thisId, const MtVector3& pos) {
-    if (sSound::getInstance() == nullptr) {
-        return;
+    switch (mSeqState) {
+    case STATE_NONE:
+        break;
+    case STATE_PLAY:
+        playSequenceSe(mpSequenceSe);
+        break;
+    case STATE_STOP:
+        resetSequenceSeWork();
+        keyOffSe(mpSequenceSe->getSoundRequest(), 0xffffffffu, static_cast<u32>(reinterpret_cast<size_t>(this)));
+        mSeqState = STATE_NONE;
+        break;
+    case STATE_PAUSE:
+        break;
+    case STATE_RESET:
+        resetSequenceSeWork();
+        mSeqState = STATE_NONE;
+        break;
+    default:
+        break;
     }
-    sSound::getInstance()->setSePosition(pSrq, reqNo, thisId, pos, false);
-}
-
-bool uSoundSequenceSe::isPause() {
-    return false;
+    controlSePos();
 }
 
 void uSoundSequenceSe::playSequenceSe(rSoundSequenceSe* pRes) {
@@ -275,16 +248,135 @@ void uSoundSequenceSe::playSequenceSe(rSoundSequenceSe* pRes) {
     }
 }
 
-__attribute__((weak)) void uSoundSequenceSe::requestSe(rSoundRequest* pSrq, rSoundSequenceSe::SequenceSe* pSeqSe) {
-    DDON_STUB("uSoundSequenceSe::requestSe")
-    /* stub */
+void uSoundSequenceSe::createProperty(MtPropertyList& s) {
+    this->cUnit::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mSeqState", &mSeqState, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRequestMode", &mRequestMode, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVolume", &mVolume, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mJointNo", &mJointNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCallPos", &mCallPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTgtModel", reinterpret_cast<MtObject* *>(&mpTgtModel), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "SequenceSe", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundSequenceSe::getSequenceSe), reinterpret_cast<MT_MFUNC>(&::uSoundSequenceSe::setSequenceSe), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-inline uSoundSequenceSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+static auto ddon_emit_0x01b257e0 __attribute__((used)) = &uSoundSequenceSe::getSequenceSe;
 
-uSoundSequenceSe::MyDTI uSoundSequenceSe::DTI("uSoundSequenceSe", &::cUnit::DTI, 128ul, 0u, 0u);
+void uSoundSequenceSe::setSequenceSe(rSoundSequenceSe* pRes) {
+    if (pRes && mpSequenceSe != pRes) {
+        if (mpSequenceSe) {
+            mpSequenceSe->release();
+            mpSequenceSe = nullptr;
+        }
+        mpSequenceSe = pRes;
+        pRes->addRef();
+        createSequenceSeWork(pRes);
+    }
+}
 
-MtObject* uSoundSequenceSe::MyDTI::newInstance() const {
-    return new (16u) uSoundSequenceSe;
+MtUI* uSoundSequenceSe::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uSoundSequenceSe::requestSe(rSoundRequest* pSrq, rSoundSequenceSe::SequenceSe* pSeqSe) {
+    if (pSeqSe == nullptr) {
+        return;
+    }
+    s32 ambType = sSound::getInstance()->getSeFreeArea(pSrq, pSeqSe->getRequestNo(), 9u);
+    u32 hour = sGame::getInstance()->getGameHour();
+    switch (ambType) {
+    case 2:
+        if (hour < 5 || hour > 17) {
+            return;
+        }
+        break;
+    case 3:
+        if (hour >= 6 && hour < 17) {
+            return;
+        }
+        break;
+    default:
+        break;
+    }
+    switch (mRequestMode) {
+    case MODE_NORMAL:
+        requestSe(pSrq, pSeqSe->getRequestNo(), static_cast<u32>(reinterpret_cast<uintptr_t>(this)));
+        break;
+    case MODE_JOINT:
+        if (mpTgtModel != nullptr) {
+            uModel::Joint* pJoint = mpTgtModel->getJointFromNo(mJointNo);
+            if (pJoint != nullptr) {
+                MtVector3 pos = pJoint->getWorldPos();
+                requestSe(pSrq, pSeqSe->getRequestNo(), static_cast<u32>(reinterpret_cast<uintptr_t>(this)), pos);
+            }
+        }
+        break;
+    case MODE_JOINT_ATTACH:
+        if (mpTgtModel != nullptr) {
+            requestSe(pSrq, pSeqSe->getRequestNo(), static_cast<u32>(reinterpret_cast<uintptr_t>(this)), mpTgtModel, mJointNo);
+        }
+        break;
+    case MODE_WORLD_POS:
+        requestSe(pSrq, pSeqSe->getRequestNo(), static_cast<u32>(reinterpret_cast<uintptr_t>(this)), mCallPos);
+        break;
+    default:
+        break;
+    }
+}
+
+void uSoundSequenceSe::requestSe(rSoundRequest* pSrq, u32 reqNo, u32 thisId) {
+    if (sSound::getInstance() == nullptr) {
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pSrq, reqNo, thisId, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+}
+
+void uSoundSequenceSe::requestSe(rSoundRequest* pSrq, u32 reqNo, u32 thisId, const MtVector3& pos) {
+    if (sSound::getInstance() == nullptr) {
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pSrq, reqNo, thisId, pos, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+}
+
+void uSoundSequenceSe::requestSe(rSoundRequest* pSrq, u32 reqNo, u32 thisId, uCoord* pCoord, s32 jntNo) {
+    if (sSound::getInstance() == nullptr) {
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pSrq, reqNo, thisId, pCoord, jntNo, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+}
+
+void uSoundSequenceSe::keyOffSe(rSoundRequest* pSrq, u32 reqNo, u32 thisId) {
+    if (sSound::getInstance() == nullptr) {
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->keyOffSe(pSrq, reqNo, thisId, sSoundExt::SE_SEARCH_KEY_ALL);
+}
+
+void uSoundSequenceSe::setSeVolumeRatio(rSoundRequest* pSrq, u32 reqNo, u32 thisId, f32 volume) {
+    if (sSound::getInstance() != nullptr) {
+        f32 rate = 0.0f;
+        if (static_cast<sSoundExt*>(sSound::getInstance())->calcOptionVolumeRate(pSrq, reqNo, &rate)) {
+            volume *= rate;
+        }
+        static_cast<sSoundExt*>(sSound::getInstance())->setSeVolumeOfAllRatio(pSrq, reqNo, thisId, volume, false);
+    }
+}
+
+void uSoundSequenceSe::setSePosition(rSoundRequest* pSrq, u32 reqNo, u32 thisId, const MtVector3& pos) {
+    if (sSound::getInstance() == nullptr) {
+        return;
+    }
+    sSound::getInstance()->setSePosition(pSrq, reqNo, thisId, pos, false);
+}
+
+bool uSoundSequenceSe::isPause() {
+    return false;
+}
+
+const MtDTI& uSoundSequenceSe::getDTI() const {
+    return uSoundSequenceSe::DTI;
+}
+
+MOVE_LINE uSoundSequenceSe::getSeqSeUnitMoveLine() {
+    return LINE_0;
 }
 

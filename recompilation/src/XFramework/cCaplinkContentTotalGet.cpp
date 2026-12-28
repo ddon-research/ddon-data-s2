@@ -15,13 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ContentTotalGetAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mTotal = 0;
-}
+inline nCaplink::ContentTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ContentTotalGetReqCtx::getDTI() const {
-    return nCaplink::ContentTotalGetReqCtx::DTI;
+nCaplink::ContentTotalGetReqCtx::MyDTI nCaplink::ContentTotalGetReqCtx::DTI("ContentTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::ContentTotalGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ContentTotalGetReqCtx;
 }
 
 void nCaplink::ContentTotalGetReqCtx::update() {
@@ -93,14 +92,6 @@ void nCaplink::ContentTotalGetReqCtx::request() {
     }
 }
 
-inline nCaplink::ContentTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ContentTotalGetReqCtx::MyDTI nCaplink::ContentTotalGetReqCtx::DTI("ContentTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::ContentTotalGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ContentTotalGetReqCtx;
-}
-
 void nCaplink::ContentTotalGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "total") != 0) {
         if (::strcmp(chars, "code") != 0) {
@@ -144,5 +135,14 @@ void nCaplink::ContentTotalGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ContentTotalGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ContentTotalGetReqCtx::getDTI() const {
+    return nCaplink::ContentTotalGetReqCtx::DTI;
+}
+
+void nCaplink::ContentTotalGetAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mTotal = 0;
 }
 

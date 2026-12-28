@@ -133,9 +133,22 @@ inline uShlJob04CS14::uShlJob04CS14() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sEffectExt.h"
 
 inline const cShlParamJob04CS14* uShlJob04CS14::getShlParam() const {
     return static_cast<const cShlParamJob04CS14*>(getShlParamBase());
+}
+
+inline void uShlJob04CS14::reqBlastOptionEfType(uShlJob04CS14::BLAST_OPTION_TYPE type) {
+    if (type == BLAST_OPTION_SHOT_AFTER) {
+        if (mShotAfterEfcHnd == nullptr) {
+            mShotAfterEfcHnd = reqBlastOptionEffect(mPos, type);
+        }
+        if (mFirstEfcHnd != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, sEffectExt::EFC_END_TYPE_FINISH);
+            mFirstEfcHnd = nullptr;
+        }
+    }
 }
 
 inline void* cShlParamJob04CS14::operator new(size_t sz, u32 align) {

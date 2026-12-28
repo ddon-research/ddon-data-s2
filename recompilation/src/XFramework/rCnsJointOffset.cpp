@@ -14,15 +14,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsJointOffset::getDTI() const {
-    return rCnsJointOffset::DTI;
+inline rCnsJointOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsJointOffset::MyDTI rCnsJointOffset::DTI("rCnsJointOffset", &::rConstraint::DTI, 192ul, 0u, 0u);
+
+MtObject* rCnsJointOffset::MyDTI::newInstance() const {
+    return new (16u) rCnsJointOffset;
 }
 
 rCnsJointOffset::~rCnsJointOffset() {
-}
-
-MT_CTSTR rCnsJointOffset::getExt() const {
-    return "jof";
 }
 
 MtUI* rCnsJointOffset::createUI(MtProperty& prop) {
@@ -38,6 +38,9 @@ void rCnsJointOffset::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mJoint", &mJoint, 0u, 0u);
 }
 
+void rCnsJointOffset::copyUnitProperty(uConstraint* pSrcUnit) {
+}
+
 bool rCnsJointOffset::load(MtStream& in) {
     MtSerializer sz(65536);
     return sz.deserializeBinary(in, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
@@ -48,14 +51,11 @@ bool rCnsJointOffset::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rCnsJointOffset::DTI));
 }
 
-void rCnsJointOffset::copyUnitProperty(uConstraint* pSrcUnit) {
+const MtDTI& rCnsJointOffset::getDTI() const {
+    return rCnsJointOffset::DTI;
 }
 
-inline rCnsJointOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCnsJointOffset::MyDTI rCnsJointOffset::DTI("rCnsJointOffset", &::rConstraint::DTI, 192ul, 0u, 0u);
-
-MtObject* rCnsJointOffset::MyDTI::newInstance() const {
-    return new (16u) rCnsJointOffset;
+MT_CTSTR rCnsJointOffset::getExt() const {
+    return "jof";
 }
 

@@ -163,6 +163,17 @@ inline cPawnQuestManager::cPawnQuestInfo::cPawnQuestInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cPawnQuestManager::cPawnQuestInfo::cPawnQuestInfo(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId) : mQuestId(questId), mScheduleId(scheduleId), mParam01(0), mParam02(0), mParam03(0), mType(3) {
+}
+
+inline cPawnQuestManager::cPawnQuestInfo::cPawnQuestInfo(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u8 type, u32 param01, u32 param02, u32 param03, u32 param04) : mQuestId(questId), mScheduleId(scheduleId), mParam01(param01), mParam02(param02), mParam03(param03), mType(type) {
+}
+
+inline MtAllocator* cPawnQuestManager::cPawnQuestInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cPawnQuestManager::cPawnQuestInfo::DTI);
+}
+
 inline nQuest::SCHEDULE_ID cPawnQuestManager::cPawnQuestInfo::getScheduleId() const {
     return mScheduleId;
 }

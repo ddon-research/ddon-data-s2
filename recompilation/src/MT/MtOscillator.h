@@ -77,6 +77,37 @@ private:
     UpdateFunc mpUpdateFunc;  // offset: 0x30
 };
 
+inline void MtOscillator::envUpdate(f32 dt) {
+    // unproven
+    mCurrentEnvTime += dt;
+    f32 t = mCurrentEnvTime / mFrameTime / mEnvelopeTime;
+    if (t >= 1.0f) {
+        t -= 1.0f;
+    }
+    mCurrentEnvTime = mEnvelopeTime * (mFrameTime * t);
+    mCurrentAmp = t * mCurrentAmp;
+    mCurrentValue = mCurrentAmp + mDefaultValue;
+}
+
+inline f32 MtOscillator::getValue() const {
+    return mEnable ? mCurrentValue : mDefaultValue;
+}
+
+inline bool MtOscillator::isEnable() const {
+    // unproven
+    return mEnable;
+}
+
+inline void MtOscillator::update(f32 delta_time) {
+    if (!mEnable || (mTriggerMode && mTriggerEnd)) {
+        return;
+    }
+    (this->*mpUpdateFunc)(delta_time);
+    if (mEnvMode) {
+        envUpdate(delta_time);
+    }
+}
+
 inline MtOscillator::~MtOscillator() {
     // unproven
 }

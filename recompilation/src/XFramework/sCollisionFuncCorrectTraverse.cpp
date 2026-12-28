@@ -30,9 +30,65 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) u32 sCollision::correctTraverse(MtGeometry& PreTraverseConvex, sCollision::PreTraverseInfo& PreTraverseInfoOut, const sCollision::Param& param) {
-    DDON_STUB("sCollision::correctTraverse")
-    return {};
+u32 sCollision::correctTraverse(MtGeometry& PreTraverseConvex, sCollision::PreTraverseInfo& PreTraverseInfoOut, const sCollision::Param& param) {
+    ScrCollisionInfoPreTraverse traverseInfo;
+    MtGeomAABB GeomAABB[2];
+    MtGeomOBB GeomOBB[2];
+    MtGeomLineSegment GeomLineSegment[2];
+    MtGeomSphere GeomSphere[2];
+    MtGeomCapsule GeomCapsule[2];
+    switch (PreTraverseConvex.mType) {
+    case MtGeometry::TYPE_LINE_SEGMENT:
+        GeomLineSegment[0].mLineSegment = static_cast<MtGeomLineSegment&>(PreTraverseConvex).mLineSegment;
+        GeomLineSegment[1].mLineSegment = static_cast<MtGeomLineSegment&>(PreTraverseConvex).mLineSegment;
+        traverseInfo.pGeomOrg = &GeomLineSegment[0];
+        traverseInfo.pGeomTrans = &GeomLineSegment[1];
+        break;
+    case MtGeometry::TYPE_SPHERE:
+        GeomSphere[0].mSphere = static_cast<MtGeomSphere&>(PreTraverseConvex).mSphere;
+        GeomSphere[1].mSphere = static_cast<MtGeomSphere&>(PreTraverseConvex).mSphere;
+        traverseInfo.pGeomOrg = &GeomSphere[0];
+        traverseInfo.pGeomTrans = &GeomSphere[1];
+        break;
+    case MtGeometry::TYPE_CAPSULE:
+        GeomCapsule[0].mCapsule = static_cast<MtGeomCapsule&>(PreTraverseConvex).mCapsule;
+        GeomCapsule[1].mCapsule = static_cast<MtGeomCapsule&>(PreTraverseConvex).mCapsule;
+        traverseInfo.pGeomOrg = &GeomCapsule[0];
+        traverseInfo.pGeomTrans = &GeomCapsule[1];
+        break;
+    case MtGeometry::TYPE_AABB:
+        GeomAABB[0].mAABB = static_cast<MtGeomAABB&>(PreTraverseConvex).mAABB;
+        GeomAABB[1].mAABB = static_cast<MtGeomAABB&>(PreTraverseConvex).mAABB;
+        traverseInfo.pGeomOrg = &GeomAABB[0];
+        traverseInfo.pGeomTrans = &GeomAABB[1];
+        break;
+    case MtGeometry::TYPE_OBB:
+        GeomOBB[0].mOBB = static_cast<MtGeomOBB&>(PreTraverseConvex).mOBB;
+        GeomOBB[1].mOBB = static_cast<MtGeomOBB&>(PreTraverseConvex).mOBB;
+        traverseInfo.pGeomOrg = &GeomOBB[0];
+        traverseInfo.pGeomTrans = &GeomOBB[1];
+        break;
+    default:
+        break;
+    }
+    traverseInfo.pTraverseInfo = &PreTraverseInfoOut;
+    if (traverseInfo.pTraverseInfo->pData != nullptr) {
+        mPreTraverseAllocator.memFree(traverseInfo.pTraverseInfo->pData);
+    }
+    traverseInfo.pTraverseInfo->pData = nullptr;
+    traverseInfo.pTraverseInfo->DataNum = 0;
+    traverseInfo.pTraverseInfo->FlgFailed = false;
+    TraverseInfo MyTraverseInfo;
+    MyTraverseInfo.initialize(this, param, false);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpFuncN = static_cast<CONTACT_CALLBACK_HIT>(&sCollision::correctTraverseFunc);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpMoveFuncN = reinterpret_cast<CONTACT_CALLBACK_MV>(&sCollision::correctTraverseMoveFunc);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpResetFuncN = reinterpret_cast<CONTACT_CALLBACK_RESET>(&sCollision::correctTraverseResetFunc);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpNodeFunc = reinterpret_cast<CONTACT_CALLBACK_BASIC_SCR>(&sCollision::correctTraverseNodeFunc);
+    MyTraverseInfo.registCollisionInfo(traverseInfo);
+    MtAABB aabbBase;
+    PreTraverseConvex.getBoundingAABB(aabbBase);
+    enumContactPolygon(aabbBase, MyTraverseInfo);
+    return PreTraverseInfoOut.DataNum;
 }
 
 __attribute__((weak)) u32 sCollision::correctTraverseFunc(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
@@ -85,5 +141,14 @@ bool sCollision::correctTraverseNodeFuncCore(sCollision::TraverseInfo& MyTravers
     tinfo.pData[tinfo.DataNum].info = info;
     tinfo.DataNum++;
     return true;
+}
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
 }
 

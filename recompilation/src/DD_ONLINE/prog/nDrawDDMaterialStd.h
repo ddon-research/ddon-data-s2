@@ -273,8 +273,24 @@ inline MtAllocator* nDraw::DDMrlStdEstObj::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nDraw::DDMrlStdEstObj::DTI);
 }
 
+inline f32 nDraw::DDMrlStdEstObj::getAlphaClipThreshold() {
+    return mAlphaClipThreshold;
+}
+
+inline f32 nDraw::DDMrlStdEstObj::getBlendAlphaBand() {
+    return mBlendAlphaBand;
+}
+
+inline f32 nDraw::DDMrlStdEstObj::getBlendAlphaThreshold() {
+    return mBlendAlphaThreshold;
+}
+
 inline void* nDraw::DDMrlStdEstObj::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::nDraw::DDMrlStdEstObj::DTI.getID());
+}
+
+inline void nDraw::DDMrlStdEstObj::setIsNoFreeze(bool set) {
+    mIsNoFreeze = set;
 }
 
 inline void nDraw::DDMrlStdEstObj::operator delete(void* p_addr) {

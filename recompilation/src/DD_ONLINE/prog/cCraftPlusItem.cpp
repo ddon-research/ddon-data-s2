@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCraftPlusItem::getDTI() const {
-    return cCraftPlusItem::DTI;
+inline cCraftPlusItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCraftPlusItem::MyDTI cCraftPlusItem::DTI("cCraftPlusItem", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* cCraftPlusItem::MyDTI::newInstance() const {
+    return new (16u) cCraftPlusItem;
 }
 
 cCraftPlusItem::cCraftPlusItem() {
@@ -30,6 +34,14 @@ void cCraftPlusItem::setQualityResource(rCraftQuality* pResource) {
         mpQualityResource = nullptr;
     }
     mpQualityResource = pResource;
+}
+
+void cCraftPlusItem::releaseQualityResource() {
+    if (mpQualityResource == nullptr) {
+        return;
+    }
+    mpQualityResource->release();
+    mpQualityResource = nullptr;
 }
 
 cCraftQualityData* cCraftPlusItem::getQualityResource(u32 itemID) {
@@ -61,19 +73,7 @@ cCraftQualityData* cCraftPlusItem::getQualityResource(u32 itemID) {
     return v2_0;
 }
 
-void cCraftPlusItem::releaseQualityResource() {
-    if (mpQualityResource == nullptr) {
-        return;
-    }
-    mpQualityResource->release();
-    mpQualityResource = nullptr;
-}
-
-inline cCraftPlusItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCraftPlusItem::MyDTI cCraftPlusItem::DTI("cCraftPlusItem", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cCraftPlusItem::MyDTI::newInstance() const {
-    return new (16u) cCraftPlusItem;
+const MtDTI& cCraftPlusItem::getDTI() const {
+    return cCraftPlusItem::DTI;
 }
 

@@ -37,9 +37,17 @@ void nPhysics::System::applyWorldOffset(const MtVector3& offset, const MtVector3
     send_command(&command, sizeof(command));
 }
 
-__attribute__((weak)) void nPhysics::System::send_command(const void* command, const u32 size) {
-    DDON_STUB("nPhysics::System::send_command")
-    /* stub */
+void nPhysics::System::send_command(const void* command, const u32 size) {
+    const u32 thread_id = sMain::getInstance()->getJobThreadIndex();
+    if (thread_id == 0xFFFFFFFF) {
+        return;
+    }
+    if (!mCommand[thread_id].write(command, size)) {
+        lock();
+        receive_command(thread_id);
+        mCommand[thread_id].write(command, size);
+        unlock();
+    }
 }
 
 __attribute__((weak)) void nPhysics::System::receive_command(const u32 thread_id) {

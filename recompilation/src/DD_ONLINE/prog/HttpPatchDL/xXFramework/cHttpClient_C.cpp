@@ -34,6 +34,17 @@ static int g_createInstance_sema_name_counter;
 
 u32 httpPatchDL_CurrentIPAddress;
 
+bool HttpClient::setupTaskThread(MtObject* object, HttpClient::RequestCallback callback, MT_CTSTR thread_name, void* argument_ptr) {
+    MtAutoCriticalSection am(&mCS);
+    mObject = object;
+    mCallback = callback;
+    if (mObject == nullptr || mCallback == nullptr) {
+        return false;
+    }
+    mExit = false;
+    return setupThread(thread_name, argument_ptr);
+}
+
 HttpClient* HttpClient::createInstance() {
     MtString sema_name;
     sema_name.format("HttpClient%d", g_createInstance_sema_name_counter++);
@@ -51,6 +62,11 @@ HttpClient::HttpClient(u32 semaphore_init_count, u32 semaphore_max_count, MT_CTS
     nativeConstructor();
 }
 
+__attribute__((weak)) void HttpClient::nativeConstructor() {
+    DDON_STUB("HttpClient::nativeConstructor")
+    /* stub */
+}
+
 HttpClient::~HttpClient() {
     if (mThread != nullptr) {
         mIsProcess = false;
@@ -62,6 +78,36 @@ HttpClient::~HttpClient() {
         }
     }
     nativeDestructor();
+}
+
+__attribute__((weak)) void HttpClient::nativeDestructor() {
+    DDON_STUB("HttpClient::nativeDestructor")
+    /* stub */
+}
+
+bool HttpClient::nativeInitialize(const HttpClient::RequestArg& arg) {
+    s32 ret;
+    if (mRecvBuf != nullptr) {
+        cHttpClient::getAllocator()->memFree(mRecvBuf);
+        mRecvBuf = nullptr;
+    }
+    mRecvBuf = static_cast<char*>(cHttpClient::getAllocator()->memAlloc(mReceiveDataMaxSize, 16u));
+    mRecvBufSize = mReceiveDataMaxSize;
+    clearWork();
+    ret = ::sceHttpCreateTemplate(MtNetMediator::getInstance()->getLibhttpContextId(), mpUserAgentString, 2, 1);
+    if (ret < 0) {
+        cbFail(HPDE_Http, ret);
+        return false;
+    }
+    mTemplateId = ret;
+    mUrlStr = arg.uriAuthStrPtr;
+    mUrlStr += arg.uriPathStrPtr;
+    return true;
+}
+
+__attribute__((weak)) void HttpClient::nativeRequest(const HttpClient::RequestArg& arg) {
+    DDON_STUB("HttpClient::nativeRequest")
+    /* stub */
 }
 
 HttpClient::Error HttpClient::request(HttpClient::Listener& listener, bool is_keepalive, MT_CTSTR uri_authority_str_ptr, MT_CTSTR uri_path_str_ptr, HttpClient::Method method, MT_CTSTR header_str_ptr, const void* data_ptr, s32 data_size) {
@@ -184,641 +230,9 @@ __attribute__((weak)) void HttpClient::process(void* param_ptr) {
     /* stub */
 }
 
-bool HttpClient::setupTaskThread(MtObject* object, HttpClient::RequestCallback callback, MT_CTSTR thread_name, void* argument_ptr) {
-    MtAutoCriticalSection am(&mCS);
-    mObject = object;
-    mCallback = callback;
-    if (mObject == nullptr || mCallback == nullptr) {
-        return false;
-    }
-    mExit = false;
-    return setupThread(thread_name, argument_ptr);
-}
-
-__attribute__((weak)) void HttpClient::nativeConstructor() {
-    DDON_STUB("HttpClient::nativeConstructor")
-    /* stub */
-}
-
-__attribute__((weak)) void HttpClient::nativeDestructor() {
-    DDON_STUB("HttpClient::nativeDestructor")
-    /* stub */
-}
-
-bool HttpClient::nativeInitialize(const HttpClient::RequestArg& arg) {
-    // Approximate from the ELF
-    if (mRecvBuf == nullptr) {
-        void* t0 = MtMemoryAllocator::getAllocator(cHttpClient::DTI)->memAlloc(mReceiveDataMaxSize, 16u);
-        mRecvBuf = static_cast<char*>(t0);
-        mRecvBufSize = mReceiveDataMaxSize;
-        if (mUrlStr.value == nullptr) {
-            mTemplateId = 0;
-            mConnectionId = 0;
-            mRequestId = 0;
-            memset(t0, 0, mReceiveDataMaxSize);
-            s32 ret = sceHttpCreateTemplate(MtNetMediator::getInstance()->getLibhttpContextId(), mpUserAgentString, 2, 1);
-            if (ret > -1) {
-                mTemplateId = ret;
-                const MT_CTSTR t1 = arg.uriAuthStrPtr;
-                if (t1 == mUrlStr.ptr()) {
-                    mUrlStr.concat(arg.uriPathStrPtr);
-                    return true;
-                } else {
-                    if (mUrlStr.value == nullptr) {
-                        if (t1 == nullptr) {
-                            mUrlStr.value = nullptr;
-                            mUrlStr.concat(arg.uriPathStrPtr);
-                            return true;
-                        } else {
-                            size_t t2 = strlen(t1);
-                            if (static_cast<unsigned int>(t2) != 0) {
-                                void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                mUrlStr.value->ref = 1;
-                                mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            } else {
-                                mUrlStr.value = nullptr;
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            }
-                        }
-                    } else {
-                        if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) == 1) {
-                            (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                        }
-                        mUrlStr.value = nullptr;
-                        if (t1 != nullptr) {
-                            size_t t2 = strlen(t1);
-                            if (static_cast<unsigned int>(t2) != 0) {
-                                void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                mUrlStr.value->ref = 1;
-                                mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            } else {
-                                mUrlStr.value = nullptr;
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            }
-                        } else {
-                            mUrlStr.value = nullptr;
-                            mUrlStr.concat(arg.uriPathStrPtr);
-                            return true;
-                        }
-                    }
-                }
-            } else {
-                if (mListenerPtr != nullptr) {
-                    mListenerPtr->onFail(HPDE_Http, ret);
-                }
-                return false;
-            }
-        } else {
-            if (static_cast<const void*>("") == static_cast<const void*>(mUrlStr.value->str)) {
-                mTemplateId = 0;
-                mConnectionId = 0;
-                mRequestId = 0;
-                memset(t0, 0, mReceiveDataMaxSize);
-                s32 ret = sceHttpCreateTemplate(MtNetMediator::getInstance()->getLibhttpContextId(), mpUserAgentString, 2, 1);
-                if (ret > -1) {
-                    mTemplateId = ret;
-                    const MT_CTSTR t1 = arg.uriAuthStrPtr;
-                    if (t1 == mUrlStr.ptr()) {
-                        mUrlStr.concat(arg.uriPathStrPtr);
-                        return true;
-                    } else {
-                        if (mUrlStr.value == nullptr) {
-                            if (t1 == nullptr) {
-                                mUrlStr.value = nullptr;
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            } else {
-                                size_t t2 = strlen(t1);
-                                if (static_cast<unsigned int>(t2) != 0) {
-                                    void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                    mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                    mUrlStr.value->ref = 1;
-                                    mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                    strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                } else {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                }
-                            }
-                        } else {
-                            if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) == 1) {
-                                (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                            }
-                            mUrlStr.value = nullptr;
-                            if (t1 != nullptr) {
-                                size_t t2 = strlen(t1);
-                                if (static_cast<unsigned int>(t2) != 0) {
-                                    void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                    mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                    mUrlStr.value->ref = 1;
-                                    mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                    strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                } else {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                }
-                            } else {
-                                mUrlStr.value = nullptr;
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            }
-                        }
-                    }
-                } else {
-                    if (mListenerPtr != nullptr) {
-                        mListenerPtr->onFail(HPDE_Http, ret);
-                    }
-                    return false;
-                }
-            } else {
-                if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) != 1) {
-                    mUrlStr.value = nullptr;
-                    mTemplateId = 0;
-                    mConnectionId = 0;
-                    mRequestId = 0;
-                    memset(static_cast<void*>(mRecvBuf), 0, mRecvBufSize);
-                    s32 ret = sceHttpCreateTemplate(MtNetMediator::getInstance()->getLibhttpContextId(), mpUserAgentString, 2, 1);
-                    if (ret > -1) {
-                        mTemplateId = ret;
-                        const MT_CTSTR t1 = arg.uriAuthStrPtr;
-                        if (t1 == mUrlStr.ptr()) {
-                            mUrlStr.concat(arg.uriPathStrPtr);
-                            return true;
-                        } else {
-                            if (mUrlStr.value == nullptr) {
-                                if (t1 == nullptr) {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                } else {
-                                    size_t t2 = strlen(t1);
-                                    if (static_cast<unsigned int>(t2) != 0) {
-                                        void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                        mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                        mUrlStr.value->ref = 1;
-                                        mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                        strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                }
-                            } else {
-                                if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) == 1) {
-                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                                }
-                                mUrlStr.value = nullptr;
-                                if (t1 != nullptr) {
-                                    size_t t2 = strlen(t1);
-                                    if (static_cast<unsigned int>(t2) != 0) {
-                                        void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                        mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                        mUrlStr.value->ref = 1;
-                                        mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                        strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                } else {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                }
-                            }
-                        }
-                    } else {
-                        if (mListenerPtr != nullptr) {
-                            mListenerPtr->onFail(HPDE_Http, ret);
-                        }
-                        return false;
-                    }
-                } else {
-                    (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                    mUrlStr.value = nullptr;
-                    mTemplateId = 0;
-                    mConnectionId = 0;
-                    mRequestId = 0;
-                    memset(static_cast<void*>(mRecvBuf), 0, mRecvBufSize);
-                    s32 ret = sceHttpCreateTemplate(MtNetMediator::getInstance()->getLibhttpContextId(), mpUserAgentString, 2, 1);
-                    if (ret > -1) {
-                        mTemplateId = ret;
-                        const MT_CTSTR t1 = arg.uriAuthStrPtr;
-                        if (t1 == mUrlStr.ptr()) {
-                            mUrlStr.concat(arg.uriPathStrPtr);
-                            return true;
-                        } else {
-                            if (mUrlStr.value == nullptr) {
-                                if (t1 == nullptr) {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                } else {
-                                    size_t t2 = strlen(t1);
-                                    if (static_cast<unsigned int>(t2) != 0) {
-                                        void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                        mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                        mUrlStr.value->ref = 1;
-                                        mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                        strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                }
-                            } else {
-                                if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) == 1) {
-                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                                    mUrlStr.value = nullptr;
-                                    if (t1 != nullptr) {
-                                        size_t t2 = strlen(t1);
-                                        if (static_cast<unsigned int>(t2) == 0) {
-                                            mUrlStr.value = nullptr;
-                                            mUrlStr.concat(arg.uriPathStrPtr);
-                                            return true;
-                                        } else {
-                                            void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                            mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                            mUrlStr.value->ref = 1;
-                                            mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                            strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                            mUrlStr.concat(arg.uriPathStrPtr);
-                                            return true;
-                                        }
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                } else {
-                                    mUrlStr.value = nullptr;
-                                    if (t1 != nullptr) {
-                                        size_t t2 = strlen(t1);
-                                        if (static_cast<unsigned int>(t2) != 0) {
-                                            void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                            mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                            mUrlStr.value->ref = 1;
-                                            mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                            strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                            mUrlStr.concat(arg.uriPathStrPtr);
-                                            return true;
-                                        } else {
-                                            mUrlStr.value = nullptr;
-                                            mUrlStr.concat(arg.uriPathStrPtr);
-                                            return true;
-                                        }
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        if (mListenerPtr != nullptr) {
-                            mListenerPtr->onFail(HPDE_Http, ret);
-                        }
-                        return false;
-                    }
-                }
-            }
-        }
-    } else {
-        MtMemoryAllocator::getAllocator(cHttpClient::DTI)->memFree(static_cast<void*>(mRecvBuf));
-        mRecvBuf = nullptr;
-        void* t0 = MtMemoryAllocator::getAllocator(cHttpClient::DTI)->memAlloc(mReceiveDataMaxSize, 16u);
-        mRecvBuf = static_cast<char*>(t0);
-        mRecvBufSize = mReceiveDataMaxSize;
-        if (mUrlStr.value == nullptr) {
-            mTemplateId = 0;
-            mConnectionId = 0;
-            mRequestId = 0;
-            memset(t0, 0, mReceiveDataMaxSize);
-            s32 ret = sceHttpCreateTemplate(MtNetMediator::getInstance()->getLibhttpContextId(), mpUserAgentString, 2, 1);
-            if (ret > -1) {
-                mTemplateId = ret;
-                const MT_CTSTR t1 = arg.uriAuthStrPtr;
-                if (t1 == mUrlStr.ptr()) {
-                    mUrlStr.concat(arg.uriPathStrPtr);
-                    return true;
-                } else {
-                    if (mUrlStr.value == nullptr) {
-                        if (t1 == nullptr) {
-                            mUrlStr.value = nullptr;
-                            mUrlStr.concat(arg.uriPathStrPtr);
-                            return true;
-                        } else {
-                            size_t t2 = strlen(t1);
-                            if (static_cast<unsigned int>(t2) == 0) {
-                                mUrlStr.value = nullptr;
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            } else {
-                                void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                mUrlStr.value->ref = 1;
-                                mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            }
-                        }
-                    } else {
-                        if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) == 1) {
-                            (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                        }
-                        mUrlStr.value = nullptr;
-                        if (t1 != nullptr) {
-                            size_t t2 = strlen(t1);
-                            if (static_cast<unsigned int>(t2) != 0) {
-                                void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                mUrlStr.value->ref = 1;
-                                mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            } else {
-                                mUrlStr.value = nullptr;
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            }
-                        } else {
-                            mUrlStr.value = nullptr;
-                            mUrlStr.concat(arg.uriPathStrPtr);
-                            return true;
-                        }
-                    }
-                }
-            } else {
-                if (mListenerPtr != nullptr) {
-                    mListenerPtr->onFail(HPDE_Http, ret);
-                }
-                return false;
-            }
-        } else {
-            if (static_cast<const void*>("") == static_cast<const void*>(mUrlStr.value->str)) {
-                mTemplateId = 0;
-                mConnectionId = 0;
-                mRequestId = 0;
-                memset(t0, 0, mReceiveDataMaxSize);
-                s32 ret = sceHttpCreateTemplate(MtNetMediator::getInstance()->getLibhttpContextId(), mpUserAgentString, 2, 1);
-                if (ret > -1) {
-                    mTemplateId = ret;
-                    const MT_CTSTR t1 = arg.uriAuthStrPtr;
-                    if (t1 == mUrlStr.ptr()) {
-                        mUrlStr.concat(arg.uriPathStrPtr);
-                        return true;
-                    } else {
-                        if (mUrlStr.value == nullptr) {
-                            if (t1 == nullptr) {
-                                mUrlStr.value = nullptr;
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            } else {
-                                size_t t2 = strlen(t1);
-                                if (static_cast<unsigned int>(t2) == 0) {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                } else {
-                                    void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                    mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                    mUrlStr.value->ref = 1;
-                                    mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                    strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                }
-                            }
-                        } else {
-                            if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) == 1) {
-                                (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                            }
-                            mUrlStr.value = nullptr;
-                            if (t1 != nullptr) {
-                                size_t t2 = strlen(t1);
-                                if (static_cast<unsigned int>(t2) != 0) {
-                                    void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                    mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                    mUrlStr.value->ref = 1;
-                                    mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                    strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                } else {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                }
-                            } else {
-                                mUrlStr.value = nullptr;
-                                mUrlStr.concat(arg.uriPathStrPtr);
-                                return true;
-                            }
-                        }
-                    }
-                } else {
-                    if (mListenerPtr != nullptr) {
-                        mListenerPtr->onFail(HPDE_Http, ret);
-                    }
-                    return false;
-                }
-            } else {
-                if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) != 1) {
-                    mUrlStr.value = nullptr;
-                    mTemplateId = 0;
-                    mConnectionId = 0;
-                    mRequestId = 0;
-                    memset(static_cast<void*>(mRecvBuf), 0, mRecvBufSize);
-                    s32 ret = sceHttpCreateTemplate(MtNetMediator::getInstance()->getLibhttpContextId(), mpUserAgentString, 2, 1);
-                    if (ret > -1) {
-                        mTemplateId = ret;
-                        const MT_CTSTR t1 = arg.uriAuthStrPtr;
-                        if (t1 == mUrlStr.ptr()) {
-                            mUrlStr.concat(arg.uriPathStrPtr);
-                            return true;
-                        } else {
-                            if (mUrlStr.value == nullptr) {
-                                if (t1 == nullptr) {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                } else {
-                                    size_t t2 = strlen(t1);
-                                    if (static_cast<unsigned int>(t2) != 0) {
-                                        void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                        mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                        mUrlStr.value->ref = 1;
-                                        mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                        strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                }
-                            } else {
-                                if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) == 1) {
-                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                                }
-                                mUrlStr.value = nullptr;
-                                if (t1 != nullptr) {
-                                    size_t t2 = strlen(t1);
-                                    if (static_cast<unsigned int>(t2) != 0) {
-                                        void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                        mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                        mUrlStr.value->ref = 1;
-                                        mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                        strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                } else {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                }
-                            }
-                        }
-                    } else {
-                        if (mListenerPtr != nullptr) {
-                            mListenerPtr->onFail(HPDE_Http, ret);
-                        }
-                        return false;
-                    }
-                } else {
-                    (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                    mUrlStr.value = nullptr;
-                    mTemplateId = 0;
-                    mConnectionId = 0;
-                    mRequestId = 0;
-                    memset(static_cast<void*>(mRecvBuf), 0, mRecvBufSize);
-                    s32 ret = sceHttpCreateTemplate(MtNetMediator::getInstance()->getLibhttpContextId(), mpUserAgentString, 2, 1);
-                    if (ret > -1) {
-                        mTemplateId = ret;
-                        const MT_CTSTR t1 = arg.uriAuthStrPtr;
-                        if (t1 == mUrlStr.ptr()) {
-                            mUrlStr.concat(arg.uriPathStrPtr);
-                            return true;
-                        } else {
-                            if (mUrlStr.value == nullptr) {
-                                if (t1 == nullptr) {
-                                    mUrlStr.value = nullptr;
-                                    mUrlStr.concat(arg.uriPathStrPtr);
-                                    return true;
-                                } else {
-                                    size_t t2 = strlen(t1);
-                                    if (static_cast<unsigned int>(t2) != 0) {
-                                        void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                        mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                        mUrlStr.value->ref = 1;
-                                        mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                        strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                }
-                            } else {
-                                if (sceAtomicAdd32Relaxed(&mUrlStr.value->ref, -1) == 1) {
-                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mUrlStr.value));
-                                    mUrlStr.value = nullptr;
-                                    if (t1 != nullptr) {
-                                        size_t t2 = strlen(t1);
-                                        if (static_cast<unsigned int>(t2) == 0) {
-                                            mUrlStr.value = nullptr;
-                                            mUrlStr.concat(arg.uriPathStrPtr);
-                                            return true;
-                                        } else {
-                                            void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                            mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                            mUrlStr.value->ref = 1;
-                                            mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                            strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                            mUrlStr.concat(arg.uriPathStrPtr);
-                                            return true;
-                                        }
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                } else {
-                                    mUrlStr.value = nullptr;
-                                    if (t1 != nullptr) {
-                                        size_t t2 = strlen(t1);
-                                        if (static_cast<unsigned int>(t2) != 0) {
-                                            void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
-                                            mUrlStr.value = static_cast<MtString::STRING*>(t3);
-                                            mUrlStr.value->ref = 1;
-                                            mUrlStr.value->length = static_cast<unsigned int>(t2);
-                                            strcpy(reinterpret_cast<char*>(mUrlStr.value->str), t1);
-                                            mUrlStr.concat(arg.uriPathStrPtr);
-                                            return true;
-                                        } else {
-                                            mUrlStr.value = nullptr;
-                                            mUrlStr.concat(arg.uriPathStrPtr);
-                                            return true;
-                                        }
-                                    } else {
-                                        mUrlStr.value = nullptr;
-                                        mUrlStr.concat(arg.uriPathStrPtr);
-                                        return true;
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        if (mListenerPtr != nullptr) {
-                            mListenerPtr->onFail(HPDE_Http, ret);
-                        }
-                        return false;
-                    }
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void HttpClient::nativeRequest(const HttpClient::RequestArg& arg) {
-    DDON_STUB("HttpClient::nativeRequest")
-    /* stub */
+__attribute__((weak)) bool HttpClient::addUserHeaderParam(char* strHeader) {
+    DDON_STUB("HttpClient::addUserHeaderParam")
+    return {};
 }
 
 __attribute__((weak)) void HttpClient::nativeRequestSleeping(HTTPDL_RETRY_STATUS* state, u32 wait) {
@@ -826,20 +240,31 @@ __attribute__((weak)) void HttpClient::nativeRequestSleeping(HTTPDL_RETRY_STATUS
     /* stub */
 }
 
-__attribute__((weak)) MT_CTSTR HttpClient::parseHeader(MtString& field_str, MtString& data_str, MT_CTSTR str_ptr) {
-    DDON_STUB("HttpClient::parseHeader")
-    return {};
-}
-
-__attribute__((weak)) bool HttpClient::addUserHeaderParam(char* strHeader) {
-    DDON_STUB("HttpClient::addUserHeaderParam")
-    return {};
-}
-
-void HttpClient::Listener::onErrorEncounterd(s32 error) {
+MT_CTSTR HttpClient::parseHeader(MtString& field_str, MtString& data_str, MT_CTSTR str_ptr) {
+    if (str_ptr == nullptr) {
+        return nullptr;
+    }
+    field_str = "";
+    data_str = "";
+    while (*str_ptr == ' ' || *str_ptr == '\n' || *str_ptr == '\r') {
+        ++str_ptr;
+    }
+    while (*str_ptr != '\0' && *str_ptr != '\n' && *str_ptr != '\r' && *str_ptr != ':') {
+        field_str += *str_ptr++;
+    }
+    while (*str_ptr == ':') {
+        ++str_ptr;
+    }
+    while (*str_ptr != '\0' && *str_ptr != '\n' && *str_ptr != '\r') {
+        data_str += *str_ptr++;
+    }
+    return str_ptr;
 }
 
 void HttpClient::MtThread_HttpReqTaskProcessThread::execute(void* pcontext) {
     mpHttpClient->process(pcontext);
+}
+
+void HttpClient::Listener::onErrorEncounterd(s32 error) {
 }
 

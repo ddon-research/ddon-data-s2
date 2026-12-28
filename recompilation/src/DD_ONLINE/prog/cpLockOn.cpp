@@ -24,8 +24,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpLockOn::getDTI() const {
-    return cpLockOn::DTI;
+MtObject* cpLockOn::cLockOnTarget::MyDTI::newInstance() const {
+    return new (16u) cpLockOn::cLockOnTarget;
+}
+
+cpLockOn::cLockOnTarget::cLockOnTarget() {
+    mBaseRadius = 0.0f;
+    mBaseDir = MtVector3::AxisZ;
+    mOfsPos = MtVector3::Zero;
+    mCalcOfsPos = false;
+    mAttr = 0;
+    mJointInfoID = 0;
+    mLockOnState = nLockOnTarget::STATE_NORMAL;
+}
+
+MtObject* cpLockOn::MyDTI::newInstance() const {
+    return new (16u) cpLockOn;
 }
 
 void* cpLockOn::operator new(size_t sz, u32 align) {
@@ -52,35 +66,24 @@ cpLockOn::~cpLockOn() {
     mpResource = nullptr;
 }
 
-void cpLockOn::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
-}
-
-__attribute__((weak)) void cpLockOn::setup() {
-    DDON_STUB("cpLockOn::setup")
-    /* stub */
-}
-
-void cpLockOn::move() {
-}
-
-void cpLockOn::sync() {
-}
-
-void cpLockOn::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        return;
-    }
-    mpModel = nullptr;
-}
-
-void cpLockOn::kill() {
+void cpLockOn::unregister() {
     releaseLockOnTarget();
+    if (sLockOnManager::getInstance() == nullptr) {
+        return;
+    }
+    sLockOnManager::getInstance()->unregisterLockOn(this);
+}
+
+void cpLockOn::setup() {
+    cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpModel != nullptr && mpModel->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(getOwner());
+        if (pModel != nullptr) {
+            pModel->after.add(this, &cpLockOn::update, "");
+            pModel->after.add(this, &cpLockOn::after, "");
+        }
+    }
 }
 
 void cpLockOn::update() {
@@ -187,6 +190,24 @@ void cpLockOn::after() {
     } while (i < mArray.mLength);
 }
 
+void cpLockOn::kill() {
+    releaseLockOnTarget();
+}
+
+void cpLockOn::releaseLockOnTarget() {
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+    if (sGeneralPoint::getInstance() != nullptr) {
+        u32 num = mArray.length();
+        for (u32 i = 0; i < num; i++) {
+            sGeneralPoint::getInstance()->releasePoint(mArray[i]);
+        }
+    }
+    mArray.erase();
+}
+
 void cpLockOn::setResource(rJointInfo* pRes) {
     releaseLockOnTarget();
     mpResource = pRes;
@@ -196,61 +217,9 @@ void cpLockOn::setResource(rJointInfo* pRes) {
     loadLockOnTarget();
 }
 
-static auto ddon_emit_0x01a5c100 __attribute__((used)) = &cpLockOn::getResource;
-
 __attribute__((weak)) void cpLockOn::loadLockOnTarget() {
     DDON_STUB("cpLockOn::loadLockOnTarget")
     /* stub */
-}
-
-void cpLockOn::releaseLockOnTarget() {
-    // Approximate from the ELF
-    if (mpResource != nullptr) {
-        mpResource->release();
-        mpResource = nullptr;
-    }
-    if (sGeneralPoint::getInstance() != nullptr) {
-        if (mArray.mLength != 0) {
-            unsigned int i0_3 = 0;
-            sGeneralPoint* v0_5 = sGeneralPoint::getInstance();
-            for (u32 v0_8 = mArray.mLength - 1u;;) {
-                v0_5->releasePoint(static_cast<cGeneralPoint*>(mArray.getBuffer()[static_cast<int>(i0_3)]));
-                if (i0_3 == v0_8) {
-                    break;
-                } else {
-                    i0_3 += 1u;
-                    v0_5 = sGeneralPoint::getInstance();
-                }
-            }
-        }
-    }
-    if (mArray.mAutoDelete) {
-        u32 v5_0;
-        if (mArray.mLength != 0) {
-            u32 v2_0 = mArray.mLength;
-            unsigned int i2_3 = 0;
-            u32 v3_0;
-            for (;;) {
-                if (mArray.mpArray[i2_3] == nullptr) {
-                    v3_0 = v2_0;
-                } else {
-                    delete mArray.mpArray[i2_3];
-                    v3_0 = mArray.mLength;
-                }
-                if ((i2_3 + 1u) < v3_0) {
-                    v2_0 = v3_0;
-                    i2_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            v5_0 = v3_0;
-        } else {
-            v5_0 = 0;
-        }
-        memset(static_cast<void*>(mArray.mpArray), 0, static_cast<size_t>(v5_0) * 8);
-    }
-    mArray.mLength = 0;
 }
 
 cpLockOn::cLockOnTarget* cpLockOn::getLockOnTarget(u32 index) {
@@ -268,20 +237,6 @@ void cpLockOn::setGpCategory(s32 category) {
             p_lockon->setReqCategory(category);
         }
     }
-}
-
-void cpLockOn::unregister() {
-    releaseLockOnTarget();
-    if (sLockOnManager::getInstance() == nullptr) {
-        return;
-    }
-    sLockOnManager::getInstance()->unregisterLockOn(this);
-}
-
-void cpLockOn::createProperty(MtPropertyList& s) {
-    this->cpComponent::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpResource", "resource", reinterpret_cast<MT_MFUNC>(&::cpLockOn::getResource), reinterpret_cast<MT_MFUNC>(&::cpLockOn::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mArray", static_cast<MtObject*>(&mArray), 0u, 0u);
 }
 
 void cpLockOn::callbackRegisterLockOnTarget() {
@@ -311,13 +266,69 @@ void cpLockOn::callbackRegisterLockOnTarget() {
     } while (i < mArray.mLength);
 }
 
-void cpLockOn::requestLockOnTargetAllOff() {
-    mRequestLockOffAll = nLockOnTarget::STATE_ALL_OFF;
+void cpLockOn::move() {
 }
 
+void cpLockOn::sync() {
+}
+
+void cpLockOn::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
+}
+
+void cpLockOn::updateLockOnTarget(cpLockOn::cLockOnTarget* pLockOnTarget) {
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (pLockOnTarget == nullptr) {
+        return;
+    }
+    uModel::Joint* pJnt = nullptr;
+    if (pLockOnTarget->mJntNo != 0xff) {
+        pJnt = mpModel->getJointFromNo(pLockOnTarget->mJntNo);
+    }
+    const MtMatrix* p_mtx;
+    if (pJnt != nullptr) {
+        p_mtx = &pJnt->mWmat;
+    } else {
+        p_mtx = &mpModel->getWorldMatrix(-1);
+    }
+    f32 scale = 1.0f;
+    if (p_owner != nullptr) {
+        scale = p_mtx->m[0].length();
+    }
+    pLockOnTarget->mRadius = pLockOnTarget->mBaseRadius * scale;
+    pLockOnTarget->mAngle = pLockOnTarget->mBaseDir.transformNormal(*p_mtx);
+    if (pLockOnTarget->mCalcOfsPos) {
+        pLockOnTarget->mPos = pLockOnTarget->mOfsPos.transform(*p_mtx);
+    } else {
+        pLockOnTarget->mPos = p_mtx->pos();
+    }
+}
+
+void cpLockOn::createProperty(MtPropertyList& s) {
+    this->cpComponent::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpResource", "resource", reinterpret_cast<MT_MFUNC>(&::cpLockOn::getResource), reinterpret_cast<MT_MFUNC>(&::cpLockOn::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mArray", static_cast<MtObject*>(&mArray), 0u, 0u);
+}
+
+static auto ddon_emit_0x01a5c100 __attribute__((used)) = &cpLockOn::getResource;
+
 void cpLockOn::requestLockOnTargetRefAll(bool flag) {
-    // Approximate from the ELF
-    mRequestLockOffAll = static_cast<nLockOnTarget::LOCKON_ALL_CTRL>(static_cast<unsigned long>(!flag) | 2);
+    if (flag) {
+        mRequestLockOffAll = nLockOnTarget::STATE_ALL_REF_ON;
+    } else {
+        mRequestLockOffAll = nLockOnTarget::STATE_ALL_REF_OFF;
+    }
+}
+
+void cpLockOn::requestLockOnTargetAllOff() {
+    mRequestLockOffAll = nLockOnTarget::STATE_ALL_OFF;
 }
 
 void cpLockOn::setLockOnTargetState(u32 jointInfoID, nLockOnTarget::LOCKON_TARGET_STATE state) {
@@ -341,31 +352,17 @@ void cpLockOn::setLockOnTargetState(u32 jointInfoID, nLockOnTarget::LOCKON_TARGE
     }
 }
 
-__attribute__((weak)) void cpLockOn::updateLockOnTarget(cpLockOn::cLockOnTarget* pLockOnTarget) {
-    DDON_STUB("cpLockOn::updateLockOnTarget")
-    /* stub */
+const MtDTI& cpLockOn::getDTI() const {
+    return cpLockOn::DTI;
 }
 
-MtObject* cpLockOn::MyDTI::newInstance() const {
-    return new (16u) cpLockOn;
+void cpLockOn::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
 const MtDTI& cpLockOn::cLockOnTarget::getDTI() const {
     return cpLockOn::cLockOnTarget::DTI;
-}
-
-cpLockOn::cLockOnTarget::cLockOnTarget() {
-    mBaseRadius = 0.0f;
-    mBaseDir = MtVector3::AxisZ;
-    mOfsPos = MtVector3::Zero;
-    mCalcOfsPos = false;
-    mAttr = 0;
-    mJointInfoID = 0;
-    mLockOnState = nLockOnTarget::STATE_NORMAL;
-}
-
-MtObject* cpLockOn::cLockOnTarget::MyDTI::newInstance() const {
-    return new (16u) cpLockOn::cLockOnTarget;
 }
 
 inline cpLockOn::cLockOnTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

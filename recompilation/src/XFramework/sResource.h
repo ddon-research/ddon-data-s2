@@ -644,6 +644,16 @@ inline u32 sResource::getRTextureDataReaderBufferSizeByte() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline sResource::Iterator sResource::getIterator() {
+    // unproven
+    for (u32 i = 0; i < TABLE_SIZE; i++) {
+        if (mpTable[i] != nullptr) {
+            return Iterator(i);
+        }
+    }
+    return Iterator(-1);
+}
+
 inline MT_CTSTR sResource::getNativePath() const {
     // unproven
     return mNativePath;
@@ -654,9 +664,42 @@ inline MT_CTSTR sResource::getResourcePath() const {
     return mResourcePath;
 }
 
+inline void sResource::setForceBackGround(const bool b) {
+    mForceBackGround = b;
+}
+
 inline MtAllocator* sResource::DecompressStream::getAllocator() {
     // unproven
     return ::MtMemoryAllocator::getAllocator(::sResource::DecompressStream::DTI);
+}
+
+inline sResource::Iterator::Iterator(s32 start) {
+    mIndex = start;
+}
+
+inline bool sResource::Iterator::hasNext() {
+    return mIndex >= 0;
+}
+
+inline cResource* sResource::Iterator::next() {
+    cResource** ptbl = sResource::getInstance()->mpTable;
+    cResource* pr = ptbl[mIndex];
+    for (s32 i = mIndex + 1; i < TABLE_SIZE; i++) {
+        if (ptbl[i] != nullptr) {
+            mIndex = i;
+            return pr;
+        }
+    }
+    mIndex = -1;
+    return pr;
+}
+
+inline bool sResource::TypeInfo::isNative() const {
+    return (mAttr & cResource::ATTR_NATIVE) != 0;
+}
+
+inline bool sResource::TypeInfo::isTemp() const {
+    return (mAttr & cResource::ATTR_TEMP) != 0;
 }
 
 inline void rIniLocal::operator delete(void* p_addr) {

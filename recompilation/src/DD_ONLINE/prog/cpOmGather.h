@@ -590,6 +590,18 @@ inline void ItemGetInfo::setNum(u32 NewValue) {
     mNum = NewValue;
 }
 
+inline bool cGatherItemList::addItemGetInfo(u32 id, u32 itemId, u32 num) {
+    for (u32 i = 0; i < ITEM_GET_INFO_NUM; i++) {
+        if (mItemGetInfo[i].getItemID() == 0) {
+            mItemGetInfo[i].setID(id);
+            mItemGetInfo[i].setItemID(itemId);
+            mItemGetInfo[i].setNum(num);
+            return true;
+        }
+    }
+    return false;
+}
+
 inline void cGatherItemList::clearItemGetInfo() {
     for (u32 i = 0; i < 10; i++) {
         mItemGetInfo[i].setID(0);
@@ -611,8 +623,20 @@ inline sNetworkExt::NET_STAT cGatherItemList::getStatus() {
     }
 }
 
+inline void cGatherItemList::setItemUID(MtString uid) {
+    mItemUID = uid;
+}
+
+inline cGatherItemList* cpOmGather::getGatherItemList() {
+    return &mGatherItem;
+}
+
 inline u32 cpOmPawnDrop::getDropStatus() {
     return mpModel->mOmComp.mpOmControl->mLot.mListStat;
+}
+
+inline cGatherItemList* cpOmPawnDrop::getGatherItemList() {
+    return &mGatherItem;
 }
 
 inline void* ItemGetInfo::operator new(size_t sz, u32 align) {

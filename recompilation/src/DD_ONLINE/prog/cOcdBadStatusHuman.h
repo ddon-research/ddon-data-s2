@@ -1336,17 +1336,6 @@ inline void* cOcdFreezeHuman::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cOcdFreezeHuman::cOcdFreezeHuman() {
-    this->mRno = 0;
-    this->mReleaseEffectInterval = 0.0f;
-    this->mEffectTimer = 0.0f;
-    this->mBeforeUpMot = 0;
-    this->mBeforeUpMotFrame = 0.0f;
-    this->mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(0);
-    this->mLeverGachaChecker.mpCallbackOwner = nullptr;
-    this->mBeforeActCustomId = static_cast<nHuman::CUSTOM_SKILL_ENUM>(255);
-}
-
 inline void* cOcdGoldHuman::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1407,11 +1396,6 @@ inline void* cOcdStunHuman::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cOcdStunHuman::cOcdStunHuman() {
-    this->mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(0);
-    this->mLeverGachaChecker.mpCallbackOwner = nullptr;
-}
-
 inline void* cOcdWetHuman::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1425,6 +1409,103 @@ inline nOcdHumanUtil::cLeverGachaChecker::~cLeverGachaChecker() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpWorkRate.h"
+#include "uDDOModel.h"
+#include "uHuman.h"
+
+template <typename T>
+void nOcdHumanUtil::cLeverGachaChecker::setLeverGachaNoticeCallback(MtObject* pCallbackOwner, T callback) {
+    mpCallbackOwner = pCallbackOwner;
+    mpCallback = static_cast<LEVER_GACHA_NOTICE>(callback);
+}
+
+inline cOcdBadErosionLv1::cOcdBadErosionLv1() {
+    addOcdBadNonDamageList(nObjCondition::OCD_BAD_EROSION_LV2);
+    addOcdBadNonDamageList(nObjCondition::OCD_BAD_EROSION_LV3);
+    addOcdBadNonDamageList(nObjCondition::OCD_BAD_EROSION_LVMAX);
+}
+
+inline MtAllocator* cOcdBadErosionLv1::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cOcdBadErosionLv1::DTI);
+}
+
+inline void* cOcdBadErosionLv1::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cOcdBadErosionLv1::DTI.::MtDTI::getID());
+}
+
+inline f32 cOcdBadErosionLvMAX::getInitSlowRate() {
+    f32 rate = 0.3f;
+    if (mpModel && mpModel->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(mpModel);
+        rate = pHuman->getComAdjustParam(148);
+    }
+    return rate;
+}
+
+inline cOcdFreezeHuman::cOcdFreezeHuman() {
+    mRno = 0;
+    mBeforeUpMot = 0;
+    mBeforeUpMotFrame = 0.0f;
+    mReleaseEffectInterval = 0.0f;
+    mEffectTimer = 0.0f;
+    mBeforeActCustomId = nHuman::CUSTOM_SKILL_ID_NONE;
+}
+
+inline MtAllocator* cOcdFreezeHuman::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cOcdFreezeHuman::DTI);
+}
+
+inline cOcdSpreadHuman::cOcdSpreadHuman() {
+    // unproven
+}
+
+inline MtAllocator* cOcdSpreadHuman::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cOcdSpreadHuman::DTI);
+}
+
+inline void* cOcdSpreadHuman::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cOcdSpreadHuman::DTI.::MtDTI::getID());
+}
+
+inline cOcdStunHuman::cOcdStunHuman() {
+    // unproven
+}
+
+inline MtAllocator* cOcdStunHuman::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cOcdStunHuman::DTI);
+}
+
+inline nOcdHumanUtil::cLeverGachaChecker::cLeverGachaChecker() : mpCallbackOwner(nullptr), mpCallback(nullptr) {
+}
+
+inline nOcdHumanUtil::cMotSpeedCtrl::cMotSpeedCtrl() : mIsSpeedUp(false), mGachaCount(0), mSpeedUpTimer(0.0f), mMotSpeed(1.0f) {
+}
+
+inline void nOcdHumanUtil::cMotSpeedCtrl::reset(uDDOModel& Owner) {
+    mIsSpeedUp = false;
+    mGachaCount = 0;
+    mSpeedUpTimer = 0.0f;
+    mMotSpeed = 1.0f;
+    Owner.getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
+    Owner.getWorkRatePtr()->reUpdateRate();
+}
+
+inline void nOcdHumanUtil::cMotSpeedCtrl::update(uDDOModel& Owner) {
+    if (mIsSpeedUp) {
+        Owner.getWorkRatePtr()->setSpeed(mMotSpeed, cpWorkRate::RATE_OCD_SLOW);
+        if (mSpeedUpTimer < 0.0f) {
+            mIsSpeedUp = false;
+            mGachaCount = 0;
+            mMotSpeed = 1.0f;
+        }
+        mSpeedUpTimer -= Owner.getDeltaTime();
+    } else {
+        Owner.getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
+    }
+    Owner.getWorkRatePtr()->reUpdateRate();
+}
 
 inline void* cOcdBadDarkDefHuman::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cOcdBadDarkDefHuman::DTI)->memAlloc(sz, align, ::cOcdBadDarkDefHuman::DTI.::MtDTI::getID());

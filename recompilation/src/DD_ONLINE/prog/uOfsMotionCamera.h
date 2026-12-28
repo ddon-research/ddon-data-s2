@@ -58,6 +58,7 @@ public:
 public:
     class cAdjustParam : public MtObject
     {
+        friend class uOfsMotionCamera;
     public:
         enum ADJUST_TARGET_BIT
         {
@@ -212,6 +213,21 @@ inline s32 uOfsMotionCamera::cAdjustParam::getAdjustJointNo() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline bool uOfsMotionCamera::canGetAdjustParam(s32 index, u32 flag) {
+    return (mAdjustParamList[index].getAdjustTargetFlag() & flag) &&
+        mAdjustParamList[index].getTargetMdl() != nullptr &&
+        mAdjustParamList[index].getAdjustJointNo() >= 0 &&
+        mAdjustParamList[index].getAdjustWeight() > 0.0f;
+}
+
+inline u32 uOfsMotionCamera::cAdjustParam::getAdjustTargetFlag() const {
+    return mAdjustTarget;
+}
+
+inline f32 uOfsMotionCamera::cAdjustParam::getAdjustWeight() const {
+    return mAdjWeight;
+}
 
 inline void* uOfsMotionCamera::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uOfsMotionCamera::DTI)->memAlloc(sz, align, ::uOfsMotionCamera::DTI.::MtDTI::getID());

@@ -29,3 +29,27 @@ namespace nPhysics {
         static const u32 BUFFER_SIZE_MASK = 4095;
     };
 }  // namespace nPhysics
+
+#include <string.h>
+
+template <unsigned int buffer_size_log2>
+inline bool nPhysics::LockFreePipe<buffer_size_log2>::write(const void* input, const u32 size) {
+    const u32 read_offset = mReadOffset;
+    const u32 write_offset = mWriteOffset;
+    if (read_offset + BUFFER_SIZE - write_offset < size) {
+        return false;
+    }
+    const u32 offset = write_offset & BUFFER_SIZE_MASK;
+    const u32 copy_size = BUFFER_SIZE - offset < size ? BUFFER_SIZE - offset : size;
+    memcpy(&mBuffer[offset], input, copy_size);
+    const u32 remain_size = size - copy_size;
+    if (remain_size != 0) {
+        memcpy(mBuffer, static_cast<const u8*>(input) + copy_size, remain_size);
+    }
+    mWriteOffset = write_offset + size;
+    return true;
+}
+
+template <unsigned int buffer_size_log2>
+inline nPhysics::LockFreePipe<buffer_size_log2>::~LockFreePipe() {
+}

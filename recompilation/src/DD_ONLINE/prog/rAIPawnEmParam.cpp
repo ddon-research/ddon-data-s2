@@ -18,23 +18,23 @@
 extern template __attribute__((noinline)) void rTbl2<cAIPawnEmNode>::allocData(unsigned int);
 #endif
 
-const MtDTI& cAIPawnEmNode::getDTI() const {
-    return cAIPawnEmNode::DTI;
-}
-
-cAIPawnEmNode::~cAIPawnEmNode() {
-}
-
 inline cAIPawnEmNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cAIPawnEmNode::MyDTI cAIPawnEmNode::DTI("cAIPawnEmNode", &::cAIResource::DTI, 80ul, 0u, 0u);
+
+inline rAIPawnEmParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIPawnEmParam::MyDTI rAIPawnEmParam::DTI("rAIPawnEmParam", &::rTbl2Base::DTI, 136ul, 0u, 0u);
 
 MtObject* cAIPawnEmNode::MyDTI::newInstance() const {
     return new (16u) cAIPawnEmNode;
 }
 
-const MtDTI& rAIPawnEmParam::getDTI() const {
-    return rAIPawnEmParam::DTI;
+MtObject* rAIPawnEmParam::MyDTI::newInstance() const {
+    return new (16u) rAIPawnEmParam;
+}
+
+cAIPawnEmNode::~cAIPawnEmNode() {
 }
 
 rAIPawnEmParam::~rAIPawnEmParam() {
@@ -64,6 +64,21 @@ bool rAIPawnEmParam::loadData(MtDataReader& r, cAIPawnEmNode* pData) {
     return true;
 }
 
+bool rAIPawnEmParam::loadCore(MtDataReader& r) {
+    this->mDistance = r.readF32();
+    this->mRangeSize = r.readF32();
+    this->mRootPoint = r.readU32();
+    return this->rTbl2<cAIPawnEmNode>::loadCore(r);
+}
+
+const MtDTI& cAIPawnEmNode::getDTI() const {
+    return cAIPawnEmNode::DTI;
+}
+
+const MtDTI& rAIPawnEmParam::getDTI() const {
+    return rAIPawnEmParam::DTI;
+}
+
 MT_CTSTR rAIPawnEmParam::getExt() const {
     return "pep";
 }
@@ -72,23 +87,8 @@ u32 rAIPawnEmParam::getDataVersion() const {
     return 15;
 }
 
-bool rAIPawnEmParam::loadCore(MtDataReader& r) {
-    this->mDistance = r.readF32();
-    this->mRangeSize = r.readF32();
-    this->mRootPoint = r.readU32();
-    return this->rTbl2<cAIPawnEmNode>::loadCore(r);
-}
-
 f32 rAIPawnEmParam::getDistance() const {
     return mDistance;
-}
-
-inline rAIPawnEmParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIPawnEmParam::MyDTI rAIPawnEmParam::DTI("rAIPawnEmParam", &::rTbl2Base::DTI, 136ul, 0u, 0u);
-
-MtObject* rAIPawnEmParam::MyDTI::newInstance() const {
-    return new (16u) rAIPawnEmParam;
 }
 
 template cAIPawnEmNode* rTbl2<cAIPawnEmNode>::getData(unsigned int);

@@ -709,6 +709,10 @@ inline void MtNet::Utility::PS4::BlockList::clear() {
     memset(mNpId, 0, sizeof(mNpId));
 }
 
+inline MtNet::Utility::PS4::Json* MtNet::Utility::PS4::Json::instancePtr() {
+    return mInstancePtr;
+}
+
 inline s32 MtNet::Utility::PS4::Match::getContextError() const {
     return mContextError;
 }
@@ -723,6 +727,10 @@ inline MtNet::Utility::PS4::MtNetString::MtNetString(size_t size) {
 
 inline MT_STR MtNet::Utility::PS4::MtNetString::buf() {
     // unproven
+    return mBufPtr;
+}
+
+inline MT_CTSTR MtNet::Utility::PS4::MtNetString::cstr() {
     return mBufPtr;
 }
 
@@ -747,11 +755,24 @@ inline MtNet::Utility::PS4::MtNetThread::ScopedLock::~ScopedLock() {
     mObjPtr->unlock();
 }
 
+inline MtNet::Utility::PS4::PsPlus::PsPlus() : MtNet::Utility::PS4::MtNetThread(0x1000u, nullptr, nullptr) {
+    // unproven
+}
+
+inline MtAllocator* MtNet::Utility::PS4::PsPlus::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtNet::Utility::PS4::PsPlus::DTI);
+}
+
 inline MtNet::Utility::PS4::ReqCtx::ReqCtx() : mSendStr(0), mRecvStr(0) {
 }
 
 inline void* MtNet::Utility::PS4::ReqCtx::getArg(s32 index) {
     return mArgPtrTbl[index];
+}
+
+inline s32 MtNet::Utility::PS4::ReqCtx::getError() const {
+    return mErrorNo;
 }
 
 inline size_t& MtNet::Utility::PS4::ReqCtx::getRecvSize() {
@@ -775,6 +796,10 @@ inline MtNet::Utility::PS4::MtNetString& MtNet::Utility::PS4::ReqCtx::getSendStr
 
 inline bool MtNet::Utility::PS4::ReqCtx::isComplete() const {
     return mIsComplete;
+}
+
+inline bool MtNet::Utility::PS4::ReqCtx::isError() const {
+    return mErrorNo != 0;
 }
 
 inline bool MtNet::Utility::PS4::ReqCtx::isReady() const {

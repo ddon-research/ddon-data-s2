@@ -43,8 +43,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIQuestBoard::getDTI() const {
-    return uGUIQuestBoard::DTI;
+inline uGUIQuestBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuestBoard::MyDTI uGUIQuestBoard::DTI("uGUIQuestBoard", &::uGUIQuestBoardBase::DTI, 8368ul, 0u, 0u);
+
+inline uGUIQuestBoard::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuestBoard::cListInfo::MyDTI uGUIQuestBoard::cListInfo::DTI("uGUIQuestBoard::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
+
+MtObject* uGUIQuestBoard::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestBoard;
+}
+
+MtObject* uGUIQuestBoard::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestBoard::cListInfo;
 }
 
 uGUIQuestBoard::uGUIQuestBoard() : uGUIQuestBoardBase(0u), mFlowId(FLOW_NONE), mIsOrderQuest(false), mItemCursorOffset(0.0f), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpTabCtrl(nullptr), mpGpCompleteCtrl(nullptr), mpGUIQuestInfo(nullptr), mpConfirmDialog(nullptr), mpGpDialog(nullptr), mIsTutorialQuestClear(true), mIsGpComplete(false), mCompleteGp(0u), mIsFocusGpComplete(false), mIsListEmpty(false), mMode(0u) {
@@ -71,11 +83,6 @@ void uGUIQuestBoard::createProperty(MtPropertyList& s) {
 
 bool uGUIQuestBoard::loadResource() {
     return this->uGUIQuestBoardBase::loadResource();
-}
-
-__attribute__((weak)) void uGUIQuestBoard::setup() {
-    DDON_STUB("uGUIQuestBoard::setup")
-    /* stub */
 }
 
 void uGUIQuestBoard::kill() {
@@ -107,71 +114,225 @@ void uGUIQuestBoard::updatePtr() {
     mpGpDialog = nullptr;
 }
 
-void uGUIQuestBoard::setInfoFlow() {
-    setFlowId(5u);
-}
-
-__attribute__((weak)) void uGUIQuestBoard::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUIQuestBoard::setFlowId")
+__attribute__((weak)) void uGUIQuestBoard::setup() {
+    DDON_STUB("uGUIQuestBoard::setup")
     /* stub */
 }
 
-void uGUIQuestBoard::moveInput() {
-    if (mFlowId == 5) {
-        mMain.mClose.execute();
-        mList.mListCtrl.executeCtrl();
-        if (mpTabCtrl != nullptr) {
-            mpTabCtrl->execute();
-        }
-        if (mpGpCompleteCtrl != nullptr) {
-            mpGpCompleteCtrl->execute();
-        }
-        if (mpGUIQuestInfo != nullptr) {
-            if ((mpGUIQuestInfo->getQuestInfoResult() - 1u) <= 1u) {
-                switch (mpGUIQuestInfo->getQuestInfoResult()) {
-                    case 1:
-                    {
-                        setFlowId(3u);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimWindowFrame), true);
-                        break;
-                    }
-                    case 2:
-                    {
-                        setFlowId(2u);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimWindowFrame), true);
-                        break;
-                    }
-                    default:
-                    {
-                        setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimWindowFrame), true);
-                        break;
-                    }
-                }
-            }
-        }
-    } else {
-        if (mFlowId == 2) {
-            mMain.mClose.execute();
-            mList.mListCtrl.executeCtrl();
-            if (mpTabCtrl != nullptr) {
-                mpTabCtrl->execute();
-            }
-            if (mpDecideCtrl != nullptr) {
-                mpDecideCtrl->execute();
-            }
-            if (mpCancelCtrl != nullptr) {
-                mpCancelCtrl->execute();
-            }
-            if (mpGpCompleteCtrl != nullptr) {
-                mpGpCompleteCtrl->execute();
-            }
+void uGUIQuestBoard::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pItemBase != nullptr && pInfoBase != nullptr) {
+        uGUIQuestBoardBase::cListItem* pItem = static_cast<uGUIQuestBoardBase::cListItem*>(pItemBase);
+        cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
+    
+        setInstanceVisible(pItem->mpInstNull, true);
+        cGUIUtility::setPosY(pItem->mpInstNull, mList.mItemBasePos + pInfo->mTopPos);
+    
+        setListSequence(pItem, pInfo->mpData, index);
+        setObjectMessage(pItem->mpObjMsgTitle, pInfo->mpData->getQuestName(), 0u, false);
+    
+        setObjectMessage(pItem->mpObjMsgLv, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 21u), 0u, false);
+        mTempStr.format("%d", pInfo->mpData->getBaseLevel());
+        setObjectMessage(pItem->mpObjMsgLvVal, mTempStr, 0u, false);
+    
+        if (mMode == nGUIExt::MODE_CLAN_MISSION && pInfo->mpData->isClanClear()) {
+            cGUIUtility::setVisible(pItem->mpInstAnimIconClear, true);
+        } else {
+            cGUIUtility::setVisible(pItem->mpInstAnimIconClear, false);
         }
     }
 }
 
-__attribute__((weak)) void uGUIQuestBoard::moveEvent() {
-    DDON_STUB("uGUIQuestBoard::moveEvent")
-    /* stub */
+void uGUIQuestBoard::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    this->uGUIQuestBoardBase::hideListItem(pItemBase);
+}
+
+u32 uGUIQuestBoard::evCtrlDecide(cControl::Message* msg) {
+    if (mFlowId == 2) {
+        if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+            cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+            if (pInfo != nullptr) {
+                if (pInfo->mpData != nullptr) {
+                    if (msg != nullptr) {
+                        msg->changeSE = 4;
+                    }
+                    setInputEvent(66u);
+                    return 1;
+                }
+            }
+            if (msg != nullptr) {
+                msg->changeSE = 20;
+            }
+            setInputEvent(2u);
+            return 0;
+        }
+    }
+    if (msg != nullptr) {
+        msg->changeSE = 20;
+    }
+    setInputEvent(2u);
+    return 0;
+}
+
+u32 uGUIQuestBoard::evCtrlShortCut(cControl::Message* msg) {
+    if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+        if (pInfo != nullptr) {
+            if (pInfo->mpData != nullptr) {
+                if (pInfo->mpData->isEnableOrder()) {
+                    if (msg != nullptr) {
+                        msg->changeSE = 4;
+                    }
+                    setInputEvent(68u);
+                    return 1;
+                }
+            }
+        }
+        if (msg != nullptr) {
+            msg->changeSE = 20;
+        }
+        setInputEvent(2u);
+        return 0;
+    } else {
+        if (msg != nullptr) {
+            msg->changeSE = 20;
+        }
+        setInputEvent(2u);
+        return 0;
+    }
+}
+
+u32 uGUIQuestBoard::evCtrlCancel(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 5;
+    }
+    setInputEvent(67u);
+    return 1;
+}
+
+u32 uGUIQuestBoard::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (mFlowId != 2) {
+            if (mFlowId == 5) {
+                if (mpGUIQuestInfo != nullptr) {
+                    mpGUIQuestInfo->cancelInfo();
+                }
+                setFlowId(2u);
+                msg->changeSE = 5;
+                setInputEvent(70u);
+                return 1;
+            } else {
+                return 0;
+            }
+        } else {
+            setInputEvent(70u);
+            return 1;
+        }
+    } else {
+        return 0;
+    }
+}
+
+u32 uGUIQuestBoard::evCtrlAdjustTab(cControl::Message* msg) {
+    setInputEvent(70u);
+    return 1;
+}
+
+u32 uGUIQuestBoard::evCtrlGpCompleteDecide(cControl::Message* msg) {
+    if (mIsListEmpty) {
+        setInputEvent(72u);
+        if (msg != nullptr) {
+            msg->changeSE = 20;
+        }
+    } else {
+        setInputEvent(71u);
+    }
+    return 0;
+}
+
+u32 uGUIQuestBoard::evCtrlGpCompleteUp(cControl::Message* msg) {
+    if (mList.mListCtrl.mInfoArray.mLength != 0) {
+        setInputEvent(73u);
+    }
+    return 0;
+}
+
+u32 uGUIQuestBoard::evCtrlGpCompleteDown(cControl::Message* msg) {
+    if (mList.mListCtrl.mInfoArray.mLength != 0) {
+        setInputEvent(74u);
+    }
+    return 0;
+}
+
+void uGUIQuestBoard::initGpComplete() {
+    mIsFocusGpComplete = false;
+    
+    mMain.mButton.setVisible(false);
+    
+    f32 size = static_cast<f32>(mMain.mButton.getWidth());
+    mMain.mButton.setMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 112u));
+    
+    size = (static_cast<f32>(mMain.mButton.getWidth()) - size) * 0.5f;
+    mMain.mButton.setPositionX(mMain.mButton.getPositionX() + size);
+    
+    mIsTutorialQuestClear = sQuestManagerExt::getInstance()->isClearedTutorialQuest(nQuest::QUEST_ID(60000012u));
+}
+
+void uGUIQuestBoard::setFlowId(u32 flow_id) {
+    mFlowId = flow_id;
+    
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    mList.mListCtrl.setEnableKey(false);
+    
+    mList.mListCtrl.setAutoDispPointer(false);
+    
+    mGuide.setVisible(false);
+    
+    switch (mFlowId) {
+    case FLOW_LIST:
+        if (mList.mListCtrl.mInfoArray.mLength == 0) {
+            enableGpComplete();
+        }
+    
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        mGuide.setVisible(true);
+    
+        if (!mIsFocusGpComplete) {
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            mList.mListCtrl.setEnableKey(true);
+            adjustListCursor();
+            adjustTab();
+            setupList();
+        }
+        break;
+    case FLOW_INFO:
+        setupInfo();
+        break;
+    case FLOW_END:
+        setDraw(false);
+        if (mpGUIQuestInfo != nullptr) {
+            mpGUIQuestInfo->kill();
+            mpGUIQuestInfo = nullptr;
+        }
+        setNextFunc(&uGUIQuestBoard::updateExit);
+        break;
+    }
+    
+    setupWindowActive();
 }
 
 void uGUIQuestBoard::updateMove() {
@@ -211,172 +372,43 @@ void uGUIQuestBoard::updateExit() {
     end();
 }
 
-void uGUIQuestBoard::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    if (pItemBase != nullptr && pInfoBase != nullptr) {
-        uGUIQuestBoardBase::cListItem* pItem = static_cast<uGUIQuestBoardBase::cListItem*>(pItemBase);
-        cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
-    
-        setInstanceVisible(pItem->mpInstNull, true);
-        cGUIUtility::setPosY(pItem->mpInstNull, mList.mItemBasePos + pInfo->mTopPos);
-    
-        setListSequence(pItem, pInfo->mpData, index);
-        setObjectMessage(pItem->mpObjMsgTitle, pInfo->mpData->getQuestName(), 0u, false);
-    
-        setObjectMessage(pItem->mpObjMsgLv, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 21u), 0u, false);
-        mTempStr.format("%d", pInfo->mpData->getBaseLevel());
-        setObjectMessage(pItem->mpObjMsgLvVal, mTempStr, 0u, false);
-    
-        if (mMode == nGUIExt::MODE_CLAN_MISSION && pInfo->mpData->isClanClear()) {
-            cGUIUtility::setVisible(pItem->mpInstAnimIconClear, true);
-        } else {
-            cGUIUtility::setVisible(pItem->mpInstAnimIconClear, false);
-        }
-    }
-}
-
-void uGUIQuestBoard::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    this->uGUIQuestBoardBase::hideListItem(pItemBase);
-}
-
-__attribute__((weak)) void uGUIQuestBoard::updateInit() {
-    DDON_STUB("uGUIQuestBoard::updateInit")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIQuestBoard::createList() {
-    DDON_STUB("uGUIQuestBoard::createList")
-    /* stub */
-}
-
-void uGUIQuestBoard::setupDetail() {
-    nQuest::cGUIBoardData* pData = getIndexData();
-    if (pData != nullptr) {
-        mpGUIQuestInfo->setIndexData(pData->getScheduleId());
-        mpGUIQuestInfo->setDraw(true);
-    
-        if (mMode == nGUIExt::MODE_CLAN_MISSION) {
-            mpGUIQuestInfo->setMode(nGUIExt::MODE_CLAN_MISSION);
-        } else {
-            mpGUIQuestInfo->setMode(nGUIExt::MODE_BOARD_QUEST);
-        }
-    }
-}
-
-__attribute__((weak)) void uGUIQuestBoard::adjustListCursor() {
-    DDON_STUB("uGUIQuestBoard::adjustListCursor")
-    /* stub */
-}
-
-void uGUIQuestBoard::setupInfo() {
-    if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-        if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
-            cListItem* pItem = reinterpret_cast<cListItem*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 8));
-            if (pItem != nullptr) {
-                setSequenceId(pItem->mpInstAnimLv, 5u, true);
-                setSequenceId(pItem->mpInstAnimTitle, 5u, true);
-            }
-            setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimWindowFrame), false);
-        }
-    }
-    if (mpGUIQuestInfo == nullptr) {
+void uGUIQuestBoard::updateInit() {
+    if (mpGUIQuestInfo != nullptr && !mpGUIQuestInfo->isAttachedResource()) {
         return;
     }
-    if (mpGUIQuestInfo->isCleared()) {
-        setupDetail();
-    }
-    mpGUIQuestInfo->setFocus(true);
-}
-
-void uGUIQuestBoard::initGpComplete() {
-    mIsFocusGpComplete = false;
-    
-    mMain.mButton.setVisible(false);
-    
-    f32 size = static_cast<f32>(mMain.mButton.getWidth());
-    mMain.mButton.setMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 112u));
-    
-    size = (static_cast<f32>(mMain.mButton.getWidth()) - size) * 0.5f;
-    mMain.mButton.setPositionX(mMain.mButton.getPositionX() + size);
-    
-    mIsTutorialQuestClear = sQuestManagerExt::getInstance()->isClearedTutorialQuest(nQuest::QUEST_ID(60000012u));
-}
-
-void uGUIQuestBoard::setupGpComplete() {
-    mIsGpComplete = sQuestManagerExt::getInstance()->isGpCompleteLightQuest();
-    mCompleteGp = sQuestManagerExt::getInstance()->getGpCompleteLightQuestGp();
-    
-    if (!mIsTutorialQuestClear) {
-        mIsGpComplete = false;
-    }
-    if (mMode != nGUIExt::MODE_BOARD_QUEST) {
-        mIsGpComplete = false;
-    }
-    
-    if (!mIsGpComplete) {
-        mMain.mButton.setVisible(false);
+    if (!isQuestListUpdate()) {
         return;
     }
-    
-    mMain.mButton.setVisible(true);
-    if (mIsListEmpty) {
-        mMain.mButton.setEnable(false);
-    } else {
-        mMain.mButton.setEnable(true);
+    mIsListEmpty = true;
+    if (sQuestManagerExt::getInstance()->getNotCompleteLightQuestNum() != 0) {
+        mIsListEmpty = false;
     }
-}
-
-__attribute__((weak)) void uGUIQuestBoard::checkDisableFocusGpComplate(u32 inputevent) {
-    DDON_STUB("uGUIQuestBoard::checkDisableFocusGpComplate")
-    /* stub */
-}
-
-void uGUIQuestBoard::enableGpComplete() {
-    if (mIsGpComplete) {
-        if (mList.mCursor.mpInstance != nullptr) {
-            mList.mCursor.mpInstance->setVisible(false);
-        }
-        if (mList.mListCtrl.length() != 0) {
-            u32 v0_0 = mList.mListCtrl.length();
-            unsigned int i0_3 = 0;
-            u32 v1_0;
-            for (;;) {
-                if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(i0_3)] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    cListItem* pItem = reinterpret_cast<cListItem*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(i0_3)]) + 8));
-                    if (pItem == nullptr) {
-                        v1_0 = v0_0;
-                    } else {
-                        setSequenceId(pItem->mpInstAnimLv, 1u, true);
-                        setSequenceId(pItem->mpInstAnimTitle, 1u, true);
-                        v1_0 = mList.mListCtrl.length();
-                    }
-                }
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                } else {
+    if (mIsOrderQuest) {
+        bool isAny = false;
+        {
+            nQuest::GUIBoardDataArray list;
+            list.setAutoDelete(true);
+            sQuestManagerExt::getInstance()->getBoardDataList(list);
+            for (u32 i = 0; i < list.length(); i++) {
+                nQuest::cGUIBoardData* pList = list[i];
+                if (pList != nullptr && !pList->isOrder()) {
+                    isAny = true;
                     break;
                 }
             }
         }
-        if (mpGUIQuestInfo != nullptr) {
-            mpGUIQuestInfo->cancelInfo();
-            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIQuestInfo) + 16);
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIQuestInfo) + 16) = t0 & 0xFFFFF7FFu;
-            if ((t0 & 18439u) == 18434) {
-                mpGUIQuestInfo->callbackChangeVisibleTrueToFalse();
-            }
+        setupGpComplete();
+        if (isAny) {
+            createList();
+            setFlowId(FLOW_LIST);
+        } else {
+            setFlowId(FLOW_END);
         }
-        mMain.mButton.uGUIBase::cReferenceUIButton::setFocus(true);
-        mIsFocusGpComplete = true;
-        mList.mListCtrl.setEnableKey(false);
-        if (mpDecideCtrl != nullptr) {
-            mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
-        }
-        if (mpGpCompleteCtrl != nullptr) {
-            mpGpCompleteCtrl->mCtrlF = mpGpCompleteCtrl->mCtrlF & 0xFFFFFFF7u;
-        }
+        mIsOrderQuest = false;
+    } else {
+        createList();
+        setupGpComplete();
+        setFlowId(FLOW_LIST);
     }
 }
 
@@ -452,6 +484,201 @@ void uGUIQuestBoard::updateGpCompleteWait() {
             setFlowId(1u);
             sChat* t0 = sChat::getInstance();
             t0->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 117u), 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+        }
+    }
+}
+
+void uGUIQuestBoard::enableGpComplete() {
+    if (mIsGpComplete) {
+        if (mList.mCursor.mpInstance != nullptr) {
+            mList.mCursor.mpInstance->setVisible(false);
+        }
+        if (mList.mListCtrl.length() != 0) {
+            u32 v0_0 = mList.mListCtrl.length();
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(i0_3)] == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    cListItem* pItem = reinterpret_cast<cListItem*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(i0_3)]) + 8));
+                    if (pItem == nullptr) {
+                        v1_0 = v0_0;
+                    } else {
+                        setSequenceId(pItem->mpInstAnimLv, 1u, true);
+                        setSequenceId(pItem->mpInstAnimTitle, 1u, true);
+                        v1_0 = mList.mListCtrl.length();
+                    }
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (mpGUIQuestInfo != nullptr) {
+            mpGUIQuestInfo->cancelInfo();
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIQuestInfo) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIQuestInfo) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                mpGUIQuestInfo->callbackChangeVisibleTrueToFalse();
+            }
+        }
+        mMain.mButton.uGUIBase::cReferenceUIButton::setFocus(true);
+        mIsFocusGpComplete = true;
+        mList.mListCtrl.setEnableKey(false);
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
+        }
+        if (mpGpCompleteCtrl != nullptr) {
+            mpGpCompleteCtrl->mCtrlF = mpGpCompleteCtrl->mCtrlF & 0xFFFFFFF7u;
+        }
+    }
+}
+
+void uGUIQuestBoard::adjustListCursor() {
+    mList.mCursor.setVisible(false);
+    for (u32 i = 0; i < mList.mListCtrl.length(); i++) {
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(i));
+        if (pInfo != nullptr) {
+            uGUIQuestBoardBase::cListItem* pItem = static_cast<uGUIQuestBoardBase::cListItem*>(pInfo->mpItem);
+            setListSequence(pItem, pInfo->mpData, i);
+        }
+    }
+    const u32 select = (mList.mListCtrl.getCtrl() != nullptr) ? static_cast<u32>(mList.mListCtrl.getCtrl()->getCurrentPos()) : 0u;
+    mList.mListCtrl.setListPos(select, false);
+    cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(select));
+    if (pInfo != nullptr) {
+        mList.mCursor.setPosTargetY(pInfo->mTopPos + mItemCursorOffset, false);
+        if (mpGUIQuestInfo != nullptr) {
+            nQuest::cGUIBoardData* pIndexData = getIndexData();
+            const u32 schedule_id = (pIndexData != nullptr) ? pIndexData->getScheduleId() : nQuest::INVALID_SCHEDULE_ID;
+            if (mpGUIQuestInfo->getIndexData().getScheduleId() != nQuest::SCHEDULE_ID(schedule_id)) {
+                mpGUIQuestInfo->clearDetail();
+            }
+            setupDetail();
+        }
+        mList.mCursor.setVisible(true);
+    }
+}
+
+void uGUIQuestBoard::setupInfo() {
+    if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+        if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
+            cListItem* pItem = reinterpret_cast<cListItem*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 8));
+            if (pItem != nullptr) {
+                setSequenceId(pItem->mpInstAnimLv, 5u, true);
+                setSequenceId(pItem->mpInstAnimTitle, 5u, true);
+            }
+            setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimWindowFrame), false);
+        }
+    }
+    if (mpGUIQuestInfo == nullptr) {
+        return;
+    }
+    if (mpGUIQuestInfo->isCleared()) {
+        setupDetail();
+    }
+    mpGUIQuestInfo->setFocus(true);
+}
+
+void uGUIQuestBoard::moveInput() {
+    if (mFlowId == 5) {
+        mMain.mClose.execute();
+        mList.mListCtrl.executeCtrl();
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->execute();
+        }
+        if (mpGpCompleteCtrl != nullptr) {
+            mpGpCompleteCtrl->execute();
+        }
+        if (mpGUIQuestInfo != nullptr) {
+            if ((mpGUIQuestInfo->getQuestInfoResult() - 1u) <= 1u) {
+                switch (mpGUIQuestInfo->getQuestInfoResult()) {
+                    case 1:
+                    {
+                        setFlowId(3u);
+                        setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimWindowFrame), true);
+                        break;
+                    }
+                    case 2:
+                    {
+                        setFlowId(2u);
+                        setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimWindowFrame), true);
+                        break;
+                    }
+                    default:
+                    {
+                        setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimWindowFrame), true);
+                        break;
+                    }
+                }
+            }
+        }
+    } else {
+        if (mFlowId == 2) {
+            mMain.mClose.execute();
+            mList.mListCtrl.executeCtrl();
+            if (mpTabCtrl != nullptr) {
+                mpTabCtrl->execute();
+            }
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->execute();
+            }
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->execute();
+            }
+            if (mpGpCompleteCtrl != nullptr) {
+                mpGpCompleteCtrl->execute();
+            }
+        }
+    }
+}
+
+void uGUIQuestBoard::moveEvent() {
+    if (mList.mListCtrl.moveEvent()) {
+        u32 inputevent = mList.mListCtrl.getInputEvent();
+        if (inputevent == INPUTEVENT_SCROLLLIST_UP || inputevent == INPUTEVENT_SCROLLLIST_DOWN) {
+            checkEnableFocusGpComplate(inputevent);
+        }
+        if (!mIsFocusGpComplete) {
+            adjustListCursor();
+        }
+    } else {
+        u32 inputevent = getInputEvent();
+        switch (inputevent) {
+        case INPUTEVENT_DECIDE:
+            eventDecide();
+            break;
+        case INPUTEVENT_SHORTCUT:
+            eventShortCut();
+            break;
+        case INPUTEVENT_CANCEL:
+            eventCancel();
+            break;
+        case INPUTEVENT_CLOSE:
+            eventClose();
+            break;
+        case INPUTEVENT_ADJUST_CURSOR:
+            eventAdjustCursor();
+            break;
+        case INPUTEVENT_ADJUST_TAB:
+            eventAdjustTab();
+            break;
+        case INPUTEVENT_GP_DECIDE:
+            eventGpCompleteDecide();
+            break;
+        case INPUTEVENT_GP_NOT_SELECT:
+            eventGpCompleteNotSelect();
+            break;
+        case INPUTEVENT_GP_UP:
+        case INPUTEVENT_GP_DOWN:
+            checkDisableFocusGpComplate(inputevent);
+            break;
+        default:
+            break;
         }
     }
 }
@@ -668,95 +895,32 @@ void uGUIQuestBoard::eventGpCompleteNotSelect() {
     }
 }
 
-u32 uGUIQuestBoard::evCtrlDecide(cControl::Message* msg) {
-    if (mFlowId == 2) {
-        if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-            cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
-            if (pInfo != nullptr) {
-                if (pInfo->mpData != nullptr) {
-                    if (msg != nullptr) {
-                        msg->changeSE = 4;
-                    }
-                    setInputEvent(66u);
-                    return 1;
-                }
-            }
-            if (msg != nullptr) {
-                msg->changeSE = 20;
-            }
-            setInputEvent(2u);
-            return 0;
+void uGUIQuestBoard::checkDisableFocusGpComplate(u32 inputevent) {
+    if (!mIsGpComplete) {
+        return;
+    }
+    if (!mIsFocusGpComplete) {
+        return;
+    }
+    if (inputevent == INPUTEVENT_GP_DOWN) {
+        if (mList.mListCtrl.getCtrl() != nullptr) {
+            mList.mListCtrl.getCtrl()->setCurrentPos(0, false);
         }
-    }
-    if (msg != nullptr) {
-        msg->changeSE = 20;
-    }
-    setInputEvent(2u);
-    return 0;
-}
-
-u32 uGUIQuestBoard::evCtrlCancel(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 5;
-    }
-    setInputEvent(67u);
-    return 1;
-}
-
-u32 uGUIQuestBoard::evCtrlShortCut(cControl::Message* msg) {
-    if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(0));
         if (pInfo != nullptr) {
-            if (pInfo->mpData != nullptr) {
-                if (pInfo->mpData->isEnableOrder()) {
-                    if (msg != nullptr) {
-                        msg->changeSE = 4;
-                    }
-                    setInputEvent(68u);
-                    return 1;
-                }
-            }
-        }
-        if (msg != nullptr) {
-            msg->changeSE = 20;
-        }
-        setInputEvent(2u);
-        return 0;
-    } else {
-        if (msg != nullptr) {
-            msg->changeSE = 20;
-        }
-        setInputEvent(2u);
-        return 0;
-    }
-}
-
-u32 uGUIQuestBoard::evCtrlAdjustTab(cControl::Message* msg) {
-    setInputEvent(70u);
-    return 1;
-}
-
-u32 uGUIQuestBoard::evCtrlMouseClick(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (mFlowId != 2) {
-            if (mFlowId == 5) {
-                if (mpGUIQuestInfo != nullptr) {
-                    mpGUIQuestInfo->cancelInfo();
-                }
-                setFlowId(2u);
-                msg->changeSE = 5;
-                setInputEvent(70u);
-                return 1;
-            } else {
-                return 0;
-            }
-        } else {
-            setInputEvent(70u);
-            return 1;
+            mList.mCursor.setPosTargetY(pInfo->mTopPos + mItemCursorOffset, true);
         }
     } else {
-        return 0;
+        if (mList.mListCtrl.getCtrl() != nullptr) {
+            mList.mListCtrl.getCtrl()->setCurrentPos(static_cast<s32>(mList.mListCtrl.getInfoNum()) - 1, false);
+        }
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(mList.mListCtrl.getInfoNum() - 1));
+        if (pInfo != nullptr) {
+            mList.mCursor.setPosTargetY(pInfo->mTopPos + mItemCursorOffset, true);
+        }
     }
+    disableGpComplete();
+    adjustListCursor();
 }
 
 bool uGUIQuestBoard::evCtrlScrl(cControl::Message* msg) {
@@ -890,42 +1054,118 @@ bool uGUIQuestBoard::evCtrlScrl(cControl::Message* msg) {
     }
 }
 
-u32 uGUIQuestBoard::evCtrlGpCompleteDecide(cControl::Message* msg) {
+void uGUIQuestBoard::setupGpComplete() {
+    mIsGpComplete = sQuestManagerExt::getInstance()->isGpCompleteLightQuest();
+    mCompleteGp = sQuestManagerExt::getInstance()->getGpCompleteLightQuestGp();
+    
+    if (!mIsTutorialQuestClear) {
+        mIsGpComplete = false;
+    }
+    if (mMode != nGUIExt::MODE_BOARD_QUEST) {
+        mIsGpComplete = false;
+    }
+    
+    if (!mIsGpComplete) {
+        mMain.mButton.setVisible(false);
+        return;
+    }
+    
+    mMain.mButton.setVisible(true);
     if (mIsListEmpty) {
-        setInputEvent(72u);
-        if (msg != nullptr) {
-            msg->changeSE = 20;
-        }
+        mMain.mButton.setEnable(false);
     } else {
-        setInputEvent(71u);
+        mMain.mButton.setEnable(true);
     }
-    return 0;
 }
 
-u32 uGUIQuestBoard::evCtrlGpCompleteUp(cControl::Message* msg) {
-    if (mList.mListCtrl.mInfoArray.mLength != 0) {
-        setInputEvent(73u);
+void uGUIQuestBoard::createList() {
+    cListInfo* pItemInfo;
+    mList.mListCtrl.clearInfo();
+    clearItem();
+    nQuest::GUIBoardDataArray index_list;
+    index_list.setAutoDelete(false);
+    const u32 tab = mpTabCtrl != nullptr ? mpTabCtrl->getCurrentPos() : 0;
+    {
+        nQuest::cGUIBoardData* pData;
+        nQuest::GUIBoardDataArray temp_list;
+        temp_list.setAutoDelete(false);
+        sQuestManagerExt::getInstance()->getBoardDataList(temp_list);
+        for (u32 i = 0; i < temp_list.length(); i++) {
+            pData = temp_list[i];
+            if (pData != nullptr) {
+                const bool isOrder = pData->isOrder();
+                const bool isAll = tab == 0;
+                const bool isEnableType = isAll || checkQuestType(pData->getScheduleId(), tab);
+                if (isEnableType && !isOrder) {
+                    index_list.add(pData);
+                } else {
+                    delete pData;
+                }
+            }
+        }
     }
-    return 0;
-}
-
-u32 uGUIQuestBoard::evCtrlGpCompleteDown(cControl::Message* msg) {
-    if (mList.mListCtrl.mInfoArray.mLength != 0) {
-        setInputEvent(74u);
+    struct stSort {
+        static bool sort(const nQuest::cGUIBoardData* pA, const nQuest::cGUIBoardData* pB, u32 param) {
+            if (pA->getBaseLevel() == pB->getBaseLevel()) {
+                if (pA->isClanQuest() && pB->isClanQuest()) {
+                    if (pA->getClanPoint() == pB->getClanPoint()) {
+                        return pA->getScheduleId().toU32() > pB->getScheduleId().toU32();
+                    } else {
+                        return pA->getClanPointOrigin() > pB->getClanPointOrigin();
+                    }
+                } else {
+                    return pA->getScheduleId().toU32() > pB->getScheduleId().toU32();
+                }
+            }
+            return pA->getBaseLevel() > pB->getBaseLevel();
+        }
+    };
+    index_list.sort(stSort::sort, 0);
+    s32 top_pos = 0;
+    for (u32 i = 0; i < index_list.length(); i++) {
+        pItemInfo = new (16u) cListInfo;
+        pItemInfo->mTopPos = static_cast<f32>(top_pos);
+        top_pos += mVar.param_spacing;
+        pItemInfo->mBottomPos = static_cast<f32>(top_pos);
+        pItemInfo->mpData = index_list[i];
+        pItemInfo->mItemType = 1;
+        mList.mListCtrl.addInfo(pItemInfo);
     }
-    return 0;
+    const f32 disp_range = cGUIUtility::getSize(mList.mpObjPolyMaskCenter).y;
+    const f32 visible_top = -cGUIUtility::getSize(mList.mpObjPolyMaskTop).y;
+    const f32 visible_bottom = disp_range + cGUIUtility::getSize(mList.mpObjPolyMaskBottom).y;
+    const s32 list_pos = mList.mListCtrl.getListPos();
+    mList.mListCtrl.setupList(disp_range, disp_range, visible_top, visible_bottom, list_pos, 0.0f, true);
+    mList.mListCtrl.setMsgEventFunc(&uGUIQuestBoard::evCtrlScrl);
+    if (mList.mListCtrl.getInfoNum() != 0) {
+        setObjectMessage(mMain.mpObjMsgNothing, "", 0, false);
+    } else {
+        setObjectMessage(mMain.mpObjMsgNothing, getQuestMsg(51), 0, false);
+    }
+    setObjectMessage(mMain.mpObjMsgOrder, getQuestMsg(14), 0, false);
+    setupQuestOrderNum();
 }
 
-inline uGUIQuestBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQuestBoard::MyDTI uGUIQuestBoard::DTI("uGUIQuestBoard", &::uGUIQuestBoardBase::DTI, 8368ul, 0u, 0u);
-
-MtObject* uGUIQuestBoard::MyDTI::newInstance() const {
-    return new (16u) uGUIQuestBoard;
+void uGUIQuestBoard::setupDetail() {
+    nQuest::cGUIBoardData* pData = getIndexData();
+    if (pData != nullptr) {
+        mpGUIQuestInfo->setIndexData(pData->getScheduleId());
+        mpGUIQuestInfo->setDraw(true);
+    
+        if (mMode == nGUIExt::MODE_CLAN_MISSION) {
+            mpGUIQuestInfo->setMode(nGUIExt::MODE_CLAN_MISSION);
+        } else {
+            mpGUIQuestInfo->setMode(nGUIExt::MODE_BOARD_QUEST);
+        }
+    }
 }
 
-const MtDTI& uGUIQuestBoard::cListInfo::getDTI() const {
-    return uGUIQuestBoard::cListInfo::DTI;
+const MtDTI& uGUIQuestBoard::getDTI() const {
+    return uGUIQuestBoard::DTI;
+}
+
+void uGUIQuestBoard::setInfoFlow() {
+    setFlowId(5u);
 }
 
 uGUIQuestBoard::cListInfo::~cListInfo() {
@@ -936,12 +1176,8 @@ uGUIQuestBoard::cListInfo::~cListInfo() {
     mpData = nullptr;
 }
 
-inline uGUIQuestBoard::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQuestBoard::cListInfo::MyDTI uGUIQuestBoard::cListInfo::DTI("uGUIQuestBoard::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
-
-MtObject* uGUIQuestBoard::cListInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIQuestBoard::cListInfo;
+const MtDTI& uGUIQuestBoard::cListInfo::getDTI() const {
+    return uGUIQuestBoard::cListInfo::DTI;
 }
 
 template MtTypedArray<nQuest::cGUIBoardData>::~MtTypedArray();

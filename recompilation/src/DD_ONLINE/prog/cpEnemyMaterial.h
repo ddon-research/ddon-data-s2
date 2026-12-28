@@ -69,6 +69,30 @@ inline void* cpEnemyMaterial::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpDDMrlMgr.h"
+#include "rEnemyMaterialTable.h"
+
+inline bool cpEnemyMaterial::play(const cEnemyMaterialTable* pEmEffectTable) {
+    uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner());
+    if (!pOwner) {
+        return false;
+    }
+    if (pOwner->isDead() && pEmEffectTable->mDieIsNoCall) {
+        return false;
+    }
+    if (pEmEffectTable->mMaterialType == cEnemyMaterialTable::EM_MAT_TYPE_ANIMATION) {
+        cpDDMrlMgr* mrlmgr = pOwner->mpDDMrlMgr;
+        if (mrlmgr) {
+            mrlmgr->requestMaterialAnimation(pEmEffectTable->mMaterialAnimationType, 0);
+        }
+    } else if (pEmEffectTable->mMaterialType == cEnemyMaterialTable::EM_MAT_TYPE_WEAKPOINT) {
+        cpDDMrlMgr* mrlmgr = pOwner->mpDDMrlMgr;
+        if (mrlmgr) {
+            mrlmgr->requestMaterialAnimationWeakPoint(pEmEffectTable->mMaterialWeakPointNo);
+        }
+    }
+    return true;
+}
 
 inline MtAllocator* cpEnemyMaterial::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpEnemyMaterial::DTI);

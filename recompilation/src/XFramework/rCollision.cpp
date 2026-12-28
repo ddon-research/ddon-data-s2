@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCollision::getDTI() const {
-    return rCollision::DTI;
+inline rCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCollision::MyDTI rCollision::DTI("rCollision", &::cResource::DTI, 272ul, 0u, 0u);
+
+MtObject* rCollision::MyDTI::newInstance() const {
+    return new(16u) rCollision();
 }
 
 rCollision::~rCollision() {
@@ -36,146 +40,6 @@ bool rCollision::load(MtStream& in) {
     MtDataReader r(in, (t1 < (t0 * 1024u)) ? t1 : (t0 * 1024u));
     bool t2 = loadCore(r, false);
     return t2;
-}
-
-void rCollision::clear() {
-    if (mpTriangle != nullptr && reinterpret_cast<Vertex*>(mpTriangle + mHeader.TotalTriangleNum) == mpVertex) {
-        releasePartsBroadPhaseData();
-        if (mpBvh != nullptr) {
-            mpBvh->~cBVHCollision();
-            mpBvh = nullptr;
-        }
-        if (mpGrid != nullptr) {
-            mpGrid->~cGridCollision();
-            mpGrid = nullptr;
-        }
-        if (mpPartsInfo != nullptr) {
-            void* t1 = mpPartsInfo;
-            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t1);
-            mpPartsInfo = nullptr;
-        }
-        if (mpGridRegistInfo != nullptr) {
-            const u32 PartsNum = mHeader.PartsInfoNum;
-            for (u32 i = 0; i < PartsNum; i++) {
-                mpGridRegistInfo[i].~cGridCollisionRegistInfo();
-            }
-            mpGridRegistInfo = nullptr;
-        }
-    } else {
-        releasePartsBroadPhaseData();
-        if (mpPartsInfo != nullptr) {
-            void* t2 = mpPartsInfo;
-            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t2);
-            mpPartsInfo = nullptr;
-        }
-        mHeader.PartsInfoNum = 0;
-        if (mpLeaf != nullptr) {
-            void* t3 = mpLeaf;
-            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t3);
-            mpLeaf = nullptr;
-        }
-        mHeader.TotalLeafNum = 0;
-        if (mpTriangle != nullptr) {
-            void* t4 = mpTriangle;
-            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t4);
-            mpTriangle = nullptr;
-        }
-        mHeader.TotalTriangleNum = 0;
-        if (mpVertex != nullptr) {
-            void* t5 = mpVertex;
-            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t5);
-            mpVertex = nullptr;
-        }
-        mHeader.TotalVertexNum = 0;
-        if (mpMaterialInfo != nullptr) {
-            void* t6 = mpMaterialInfo;
-            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t6);
-            mpMaterialInfo = nullptr;
-        }
-        mpMaterialInfo = nullptr;
-        mHeader.MaterialInfoNum = 0;
-        if (mpBvh != nullptr) {
-            delete mpBvh;
-            mpBvh = nullptr;
-        }
-        if (mpGrid != nullptr) {
-            delete mpGrid;
-            mpGrid = nullptr;
-        }
-        if (mpGridRegistInfo != nullptr) {
-            cGridCollisionRegistInfo* t7 = mpGridRegistInfo;
-            size_t t8 = *(reinterpret_cast<size_t*>(t7) - 1);
-            for (cGridCollisionRegistInfo* t9 = t7 + t8; t9 != t7;) {
-                (--t9)->~cGridCollisionRegistInfo();
-            }
-            void* t10 = reinterpret_cast<char*>(t7) - 16;
-            MtMemoryAllocator::getAllocator(cGridCollision::DTI)->memFree(t10);
-            mpGridRegistInfo = nullptr;
-        }
-    }
-    if (mpSbcModifyClassIDArray != nullptr) {
-        void* t11 = mpSbcModifyClassIDArray;
-        MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t11);
-        mpSbcModifyClassIDArray = nullptr;
-    }
-}
-
-MT_CTSTR rCollision::getExt() const {
-    return "sbc";
-}
-
-u32 rCollision::traversePartsSpaceDivision(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
-    if (mHeader.PartsInfoNum == 1) {
-        if (TraverseConvex.isIntersect(mpPartsInfo[0].bv)) {
-            return (pOwner->*pCallback)(CallbackParam, 0, 0);
-        }
-    } else if (mpBvh != nullptr) {
-        return mpBvh->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
-    } else if (mpGrid != nullptr) {
-        return mpGrid->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
-    }
-    return 0;
-}
-
-u32 rCollision::traversePartsSpaceDivisionOnce(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
-    if (mHeader.PartsInfoNum == 1) {
-        if (TraverseConvex.isIntersect(mpPartsInfo[0].bv)) {
-            return (pOwner->*pCallback)(CallbackParam, 0, 0);
-        }
-    } else if (mpBvh != nullptr) {
-        return mpBvh->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
-    } else if (mpGrid != nullptr) {
-        return mpGrid->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
-    }
-    return 0;
-}
-
-u32 rCollision::traverseTriangleSpaceDivision(u32 PartsIndex, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
-    if (mHeader.PartsInfoNum < PartsIndex) {
-        return 0;
-    }
-    PartsInfo& NowParts = mpPartsInfo[PartsIndex];
-    if (NowParts.pBvh != nullptr) {
-        return NowParts.pBvh->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
-    }
-    if (NowParts.pGrid != nullptr) {
-        return NowParts.pGrid->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
-    }
-    return 0;
-}
-
-u32 rCollision::traverseTriangleSpaceDivisionOnce(u32 PartsIndex, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
-    if (mHeader.PartsInfoNum < PartsIndex) {
-        return 0;
-    }
-    PartsInfo& NowParts = mpPartsInfo[PartsIndex];
-    if (NowParts.pBvh != nullptr) {
-        return NowParts.pBvh->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
-    }
-    if (NowParts.pGrid != nullptr) {
-        return NowParts.pGrid->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
-    }
-    return 0;
 }
 
 bool rCollision::loadCore(MtDataReader& r, bool FlgEndianChange) {
@@ -308,6 +172,88 @@ bool rCollision::loadCore(MtDataReader& r, bool FlgEndianChange) {
     return true;
 }
 
+void rCollision::clear() {
+    if (mpTriangle != nullptr && reinterpret_cast<Vertex*>(mpTriangle + mHeader.TotalTriangleNum) == mpVertex) {
+        releasePartsBroadPhaseData();
+        if (mpBvh != nullptr) {
+            mpBvh->~cBVHCollision();
+            mpBvh = nullptr;
+        }
+        if (mpGrid != nullptr) {
+            mpGrid->~cGridCollision();
+            mpGrid = nullptr;
+        }
+        if (mpPartsInfo != nullptr) {
+            void* t1 = mpPartsInfo;
+            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t1);
+            mpPartsInfo = nullptr;
+        }
+        if (mpGridRegistInfo != nullptr) {
+            const u32 PartsNum = mHeader.PartsInfoNum;
+            for (u32 i = 0; i < PartsNum; i++) {
+                mpGridRegistInfo[i].~cGridCollisionRegistInfo();
+            }
+            mpGridRegistInfo = nullptr;
+        }
+    } else {
+        releasePartsBroadPhaseData();
+        if (mpPartsInfo != nullptr) {
+            void* t2 = mpPartsInfo;
+            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t2);
+            mpPartsInfo = nullptr;
+        }
+        mHeader.PartsInfoNum = 0;
+        if (mpLeaf != nullptr) {
+            void* t3 = mpLeaf;
+            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t3);
+            mpLeaf = nullptr;
+        }
+        mHeader.TotalLeafNum = 0;
+        if (mpTriangle != nullptr) {
+            void* t4 = mpTriangle;
+            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t4);
+            mpTriangle = nullptr;
+        }
+        mHeader.TotalTriangleNum = 0;
+        if (mpVertex != nullptr) {
+            void* t5 = mpVertex;
+            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t5);
+            mpVertex = nullptr;
+        }
+        mHeader.TotalVertexNum = 0;
+        if (mpMaterialInfo != nullptr) {
+            void* t6 = mpMaterialInfo;
+            MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t6);
+            mpMaterialInfo = nullptr;
+        }
+        mpMaterialInfo = nullptr;
+        mHeader.MaterialInfoNum = 0;
+        if (mpBvh != nullptr) {
+            delete mpBvh;
+            mpBvh = nullptr;
+        }
+        if (mpGrid != nullptr) {
+            delete mpGrid;
+            mpGrid = nullptr;
+        }
+        if (mpGridRegistInfo != nullptr) {
+            cGridCollisionRegistInfo* t7 = mpGridRegistInfo;
+            size_t t8 = *(reinterpret_cast<size_t*>(t7) - 1);
+            for (cGridCollisionRegistInfo* t9 = t7 + t8; t9 != t7;) {
+                (--t9)->~cGridCollisionRegistInfo();
+            }
+            void* t10 = reinterpret_cast<char*>(t7) - 16;
+            MtMemoryAllocator::getAllocator(cGridCollision::DTI)->memFree(t10);
+            mpGridRegistInfo = nullptr;
+        }
+    }
+    if (mpSbcModifyClassIDArray != nullptr) {
+        void* t11 = mpSbcModifyClassIDArray;
+        MtMemoryAllocator::getAllocator(rCollision::DTI)->memFree(t11);
+        mpSbcModifyClassIDArray = nullptr;
+    }
+}
+
 void rCollision::releasePartsBroadPhaseData() {
     if (mpPartsInfo != nullptr) {
         if (mpTriangle != nullptr && reinterpret_cast<Vertex*>(mpTriangle + mHeader.TotalTriangleNum) == mpVertex) {
@@ -351,6 +297,60 @@ void rCollision::releasePartsBroadPhaseData() {
             }
         }
     }
+}
+
+u32 rCollision::traversePartsSpaceDivision(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
+    if (mHeader.PartsInfoNum == 1) {
+        if (TraverseConvex.isIntersect(mpPartsInfo[0].bv)) {
+            return (pOwner->*pCallback)(CallbackParam, 0, 0);
+        }
+    } else if (mpBvh != nullptr) {
+        return mpBvh->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    } else if (mpGrid != nullptr) {
+        return mpGrid->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    return 0;
+}
+
+u32 rCollision::traversePartsSpaceDivisionOnce(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
+    if (mHeader.PartsInfoNum == 1) {
+        if (TraverseConvex.isIntersect(mpPartsInfo[0].bv)) {
+            return (pOwner->*pCallback)(CallbackParam, 0, 0);
+        }
+    } else if (mpBvh != nullptr) {
+        return mpBvh->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    } else if (mpGrid != nullptr) {
+        return mpGrid->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    return 0;
+}
+
+u32 rCollision::traverseTriangleSpaceDivision(u32 PartsIndex, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
+    if (mHeader.PartsInfoNum < PartsIndex) {
+        return 0;
+    }
+    PartsInfo& NowParts = mpPartsInfo[PartsIndex];
+    if (NowParts.pBvh != nullptr) {
+        return NowParts.pBvh->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    if (NowParts.pGrid != nullptr) {
+        return NowParts.pGrid->traverse(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    return 0;
+}
+
+u32 rCollision::traverseTriangleSpaceDivisionOnce(u32 PartsIndex, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, u32 ThreadIndex) {
+    if (mHeader.PartsInfoNum < PartsIndex) {
+        return 0;
+    }
+    PartsInfo& NowParts = mpPartsInfo[PartsIndex];
+    if (NowParts.pBvh != nullptr) {
+        return NowParts.pBvh->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    if (NowParts.pGrid != nullptr) {
+        return NowParts.pGrid->traverseOnce(TraverseConvex, pOwner, pCallback, CallbackParam, ThreadIndex);
+    }
+    return 0;
 }
 
 bool rCollision::bulkAllocateMemoryAll(const rCollision::Header& LoadHeaderInfo, u32 BroadPhaseInsideWorkSize, nCollisionUtil::LoadBuffer& AllocateResult) {
@@ -413,11 +413,57 @@ bool rCollision::bulkAllocateMemoryAll(const rCollision::Header& LoadHeaderInfo,
     return true;
 }
 
-inline rCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCollision::MyDTI rCollision::DTI("rCollision", &::cResource::DTI, 272ul, 0u, 0u);
-
-MtObject* rCollision::MyDTI::newInstance() const {
-    return new(16u) rCollision();
+const MtDTI& rCollision::getDTI() const {
+    return rCollision::DTI;
 }
+
+MT_CTSTR rCollision::getExt() const {
+    return "sbc";
+}
+
+template unsigned int cBVHCollision::traverseQuadCore<7, true>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore<2, true>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore<21, true>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore<3, true>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore<7, false>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore<2, false>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore<21, false>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore<3, false>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore_Recurcive<3, true>(cBVHCollision::NodeQuad*, const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore_Recurcive<21, true>(cBVHCollision::NodeQuad*, const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore_Recurcive<2, true>(cBVHCollision::NodeQuad*, const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore_Recurcive<7, true>(cBVHCollision::NodeQuad*, const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore_Recurcive<3, false>(cBVHCollision::NodeQuad*, const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore_Recurcive<21, false>(cBVHCollision::NodeQuad*, const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore_Recurcive<2, false>(cBVHCollision::NodeQuad*, const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int);
+
+template unsigned int cBVHCollision::traverseQuadCore_Recurcive<7, false>(cBVHCollision::NodeQuad*, const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int);
+
+template unsigned int cBVHCollision::traverseBinaryCore<7, true>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseBinaryCore<2, true>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseBinaryCore<21, true>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseBinaryCore<7, false>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseBinaryCore<2, false>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template unsigned int cBVHCollision::traverseBinaryCore<21, false>(const MtGeometry&, MtObject*, unsigned int(MtObject::*)(uintptr, u32, uintptr), long unsigned int, const unsigned int);
+
+template void cBVHCollision::TraverseStack::initializeBinary<7>(cBVHCollision::NodeBinaryBasic*, const MtGeometry&);
 

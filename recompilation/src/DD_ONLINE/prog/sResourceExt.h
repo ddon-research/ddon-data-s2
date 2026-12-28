@@ -95,6 +95,38 @@ inline void* sResourceExt::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtThread.h"
+
+inline void sResourceExt::blockOnUnsafeRequest(cResource* rsrc, u32 mode) {
+    if (rsrc != nullptr && (mode & MODE_BLOCKING)) {
+        if (isLoaderThread() || isDecoderThread()) {
+            bool isEnqueued = false;
+            for (u32 i = 0; i < mLoadNum; i++) {
+                cResource* pr = mpLoadList[i];
+                if (pr == rsrc) {
+                    isEnqueued = true;
+                    break;
+                }
+            }
+        }
+    }
+}
+
+inline bool sResourceExt::isDecoderThread() const {
+    const uintptr thId = MtThread::getCurrentId();
+    bool isMatch = false;
+    for (u32 i = 0; i < 4; i++) {
+        if (reinterpret_cast<uintptr>(mDecodeThreadID[i]) == thId) {
+            isMatch = true;
+            break;
+        }
+    }
+    return isMatch;
+}
+
+inline bool sResourceExt::isLoaderThread() const {
+    return reinterpret_cast<uintptr>(mLoaderThreadHandle) == MtThread::getCurrentId();
+}
 
 inline MtAllocator* sResourceExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sResourceExt::DTI);

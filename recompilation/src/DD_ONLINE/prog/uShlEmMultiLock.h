@@ -367,8 +367,34 @@ inline u32 cShlParamMultiLock::cRangePointTbl::getPoint(f32 range) const {
     return 0;
 }
 
+inline MtAllocator* cShlParamMultiLock::cShootCtrlParamMultiLock::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cShlParamMultiLock::cShootCtrlParamMultiLock::DTI);
+}
+
 inline void* cShlParamMultiLock::cShootCtrlParamMultiLock::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamMultiLock::cShootCtrlParamMultiLock::DTI)->memAlloc(sz, align, ::cShlParamMultiLock::cShootCtrlParamMultiLock::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* uShlEmMultiLock::cTargetList::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uShlEmMultiLock::cTargetList::DTI);
+}
+
+inline uDDOModel* uShlEmMultiLock::cTargetList::getTarget() const {
+    return mpTarget;
+}
+
+inline void uShlEmMultiLock::cTargetList::setPrio(u32 prio) {
+    mPrio = prio;
+}
+
+inline void uShlEmMultiLock::cTargetList::setTarget(uDDOModel* tgt) {
+    mpTarget = tgt;
+}
+
+inline void uShlEmMultiLock::cTargetList::updatePtr() {
+    nDDOUtility::updateUnitPtr(&mpTarget);
 }
 
 inline void* cShlParamMultiLock::operator new(size_t sz, u32 align) {

@@ -372,16 +372,74 @@ inline nGUIItem::cItem::cItem() {
     init();
 }
 
+inline MtAllocator* nGUIItem::cItem::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(nGUIItem::cItem::DTI);
+}
+
 inline u32 nGUIItem::cItem::getItemNo() const {
     return mpParam != nullptr ? mpParam->getItemNo() : mItemNo;
+}
+
+inline u32 nGUIItem::cItem::getOmId() {
+    return mOmId;
+}
+
+inline s32 nGUIItem::cItem::getSlotNo() {
+    return mSlotNo;
+}
+
+inline nItem::E_STORAGE_TYPE nGUIItem::cItem::getToBagType() const {
+    return mToBagType;
+}
+
+inline s32 nGUIItem::cItem::getToSlotNo() {
+    return mToSlotNo;
 }
 
 inline MT_CTSTR nGUIItem::cItem::getUID() const {
     return mpParam != nullptr ? mpParam->getUID() : nullptr;
 }
 
+inline rItemList::USE_CATEGORY nGUIItem::cItem::getUseType() {
+    if (mprItemParam != nullptr) {
+        return mprItemParam->getUseType();
+    }
+    return rItemList::USE_CATEGORY_DUMMY;
+}
+
+inline bool nGUIItem::cItem::isSamePtr(const nGUIItem::cItem& item) {
+    return mpParam == item.mpParam && mprItemParam == item.mprItemParam;
+}
+
+inline bool nGUIItem::cItem::isSelect() {
+    // unproven
+    return mSelect;
+}
+
+inline void nGUIItem::cItem::setBagType(nItem::E_STORAGE_TYPE type) {
+    mBagType = type;
+}
+
 inline void nGUIItem::cItem::setCheckMode(bool isCheckMode) {
     mCheckMode = isCheckMode;
+}
+
+inline void nGUIItem::cItem::setLimitNumToBag(u32 num) {
+    mLimitNum3 = num;
+}
+
+inline void nGUIItem::cItem::setLimitNumToStorage(u32 num) {
+    mLimitNum = num;
+    mLimitNum2 = num;
+}
+
+inline void nGUIItem::cItem::setPut(bool isPut) {
+    mIsPut = isPut;
+}
+
+inline void nGUIItem::cItem::setToBagType(nItem::E_STORAGE_TYPE type) {
+    mToBagType = type;
 }
 
 inline void nGUIItem::cItem::setToSlotNo(s32 ToSlotNo) {
@@ -402,6 +460,10 @@ inline nGUIItem::cItemList::cItemList() {
     mChangeStorage = nItem::STORAGE_TYPE_INVALID;
 }
 
+inline nGUIItem::cItemList::cItemArray& nGUIItem::cItemList::get(sItemManager::cItemBag::ITEM_CATEGORY cat) {
+    return mItemArrays[convertIdx(cat)];
+}
+
 inline MtAllocator* nGUIItem::cItemList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nGUIItem::cItemList::DTI);
 }
@@ -414,12 +476,24 @@ inline MtTypedArray<nGUIItem::cItem>& nGUIItem::cItemList::getCheckItemList() {
     return mCheckList;
 }
 
+inline StorageItemUIDListVec& nGUIItem::cItemList::getDeleteItemList() {
+    return mDeleteItemList;
+}
+
 inline void* nGUIItem::cItemList::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::nGUIItem::cItemList::DTI.getID());
 }
 
+inline void nGUIItem::cItemList::setBagType(nItem::E_STORAGE_TYPE type) {
+    mBagType = type;
+}
+
 inline void nGUIItem::cItemList::setWaitFlag(u32 n) {
     mWaitFlag = n;
+}
+
+inline u32 nGUIItem::cItemList::size(sItemManager::cItemBag::ITEM_CATEGORY cat) {
+    return mItemArrays[convertIdx(cat)].size();
 }
 
 inline nGUIItem::cLoadCategory::cLoadCategory() {

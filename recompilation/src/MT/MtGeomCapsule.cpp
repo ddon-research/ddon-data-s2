@@ -17,8 +17,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomCapsule::getDTI() const {
-    return MtGeomCapsule::DTI;
+inline MtGeomCapsule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomCapsule::MyDTI MtGeomCapsule::DTI("MtGeomCapsule", &::MtGeomConvex::DTI, 64ul, 0u, 0u);
+
+MtObject* MtGeomCapsule::MyDTI::newInstance() const {
+    MtGeomCapsule* t1 = static_cast<MtGeomCapsule*>(MtGeomCapsule::operator new(sizeof(MtGeomCapsule), 16));
+    t1->mType = MtGeometry::TYPE_CAPSULE;
+    t1->mMargin = MtGeomConvex::DISTANCE_DEFAULT_MARGIN;
+    // workaround
+    return new (t1) MtGeomCapsule(*t1);
 }
 
 void* MtGeomCapsule::operator new(size_t sz, u32 align) {
@@ -55,6 +63,10 @@ void MtGeomCapsule::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCapsule.p1", &mCapsule.p1, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mCapsule.r", &mCapsule.r, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mCapsule", &mCapsule, 0u, 0u);
+}
+
+const MtDTI& MtGeomCapsule::getDTI() const {
+    return MtGeomCapsule::DTI;
 }
 
 void MtGeomCapsule::getBoundingAABB(MtAABB& aabb) const {
@@ -252,17 +264,5 @@ void MtGeomCapsule::addPos(const MtVector3& pos) {
     mCapsule.p1.x = pos.x + mCapsule.p1.x;
     mCapsule.p1.y = pos.y + mCapsule.p1.y;
     mCapsule.p1.z = pos.z + mCapsule.p1.z;
-}
-
-inline MtGeomCapsule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomCapsule::MyDTI MtGeomCapsule::DTI("MtGeomCapsule", &::MtGeomConvex::DTI, 64ul, 0u, 0u);
-
-MtObject* MtGeomCapsule::MyDTI::newInstance() const {
-    MtGeomCapsule* t1 = static_cast<MtGeomCapsule*>(MtGeomCapsule::operator new(sizeof(MtGeomCapsule), 16));
-    t1->mType = MtGeometry::TYPE_CAPSULE;
-    t1->mMargin = MtGeomConvex::DISTANCE_DEFAULT_MARGIN;
-    // workaround
-    return new (t1) MtGeomCapsule(*t1);
 }
 

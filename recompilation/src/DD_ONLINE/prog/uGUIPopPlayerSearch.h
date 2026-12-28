@@ -129,6 +129,37 @@ inline void* uGUIPopPlayerSearch::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rArchiveListArray.h"
+#include "sMenu.h"
+
+inline void uGUIPopPlayerSearch::evDecide() {
+    const ROW_ID row_id = static_cast<ROW_ID>(mControlMgr.getCurrentPos(CONTROL_ID_ROW));
+    if (row_id == ROW_ID_TEXTBOX) {
+        const TEXTBOX_ID textbox_id = static_cast<TEXTBOX_ID>(mControlMgr.getCurrentPos(CONTROL_ID_TEXTBOX));
+        uGUIBase::cReferenceUITextBox &textbox = mTextBoxs[textbox_id];
+        textbox.wakeupKeyboard(1, textbox.getMessage());
+    }
+}
+
+inline MtAllocator* uGUIPopPlayerSearch::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopPlayerSearch::DTI);
+}
+
+inline void* uGUIPopPlayerSearch::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIPopPlayerSearch::DTI.::MtDTI::getID());
+}
+
+inline cCharacterData::stSearchFilterSetting& uGUIPopPlayerSearch::refSetting() {
+    cCharacterData::stSearchFilterSetting* const setting = sMenu::getInstance()->mSearchFilter.getSetting();
+    return setting ? *setting : mSettingDummy;
+}
+
+inline uGUIPopPlayerSearch::uGUIPopPlayerSearch() : uGUIBase(1, false), mpGUIRes(nullptr) {
+    mSettingDummy.setDefaultData();
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_KILL);
+    setArcTag(rArchiveListArray::convTagId("uGUIPopPlayerSearch"), 0, false);
+}
 
 inline void uGUIPopPlayerSearch::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopPlayerSearch::DTI)->memFree(p_addr);

@@ -41,12 +41,25 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUICaplinkTrophyReceive::getDTI() const {
-    return uGUICaplinkTrophyReceive::DTI;
+MtObject* uGUICaplinkTrophyReceive::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkTrophyReceive;
 }
 
 void* uGUICaplinkTrophyReceive::operator new(size_t sz, u32 align) {
     return uGUICaplinkTrophyReceive::getAllocator()->memAlloc(sz, align, uGUICaplinkTrophyReceive::DTI.getID());
+}
+
+MtObject* uGUICaplinkTrophyReceive::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkTrophyReceive::cListInfo;
+}
+
+MtObject* uGUICaplinkTrophyReceive::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkTrophyReceive::cListItem;
+}
+
+uGUICaplinkTrophyReceive::uGUICaplinkTrophyReceive() : uGUIBase(0u, false), mpGUIRes(nullptr), mFlowId(FLOW_NONE), mFlowIdNext(FLOW_NONE), mRequestFlag(0u), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpButtonCtrl(nullptr), mpOwner(nullptr), mpSystemMsg(nullptr) {
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUICaplinkTrophyReceive"), 0, false);
 }
 
 uGUICaplinkTrophyReceive::~uGUICaplinkTrophyReceive() {
@@ -66,11 +79,6 @@ bool uGUICaplinkTrophyReceive::loadResource() {
         return false;
     }
     return loadGMDarc(getArcTag(0u), "RES_ID_CAPLINK_RES_GMD", 0u);
-}
-
-__attribute__((weak)) void uGUICaplinkTrophyReceive::setup() {
-    DDON_STUB("uGUICaplinkTrophyReceive::setup")
-    /* stub */
 }
 
 void uGUICaplinkTrophyReceive::kill() {
@@ -95,6 +103,189 @@ void uGUICaplinkTrophyReceive::updatePtr() {
         return;
     }
     mpSystemMsg = nullptr;
+}
+
+__attribute__((weak)) void uGUICaplinkTrophyReceive::setup() {
+    DDON_STUB("uGUICaplinkTrophyReceive::setup")
+    /* stub */
+}
+
+u32 uGUICaplinkTrophyReceive::evCtrlClose(cControl::Message* msg) {
+    if ((mFlowId & 0xFFFFFFFEu) == 2) {
+        setInputEvent(68u);
+    }
+    return 0;
+}
+
+void uGUICaplinkTrophyReceive::setupListItem(uGUIBase::cScrollListItemBase* pListItem, uGUIBase::cScrollListInfoBase* pListInfo, u32 index) {
+    if (pListItem == nullptr || pListInfo == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pListItem);
+    cListInfo* pInfo = static_cast<cListInfo*>(pListInfo);
+    cGUIUtility::setExecuteTree(pItem->mpInstBase, true);
+    cGUIUtility::setPosY(pItem->mpInstBase, pInfo->mTopPos);
+    const cCaptrophyRelationData* pData = mpOwner->getCaptrophyRelationData(mContentId.ptr(), pInfo->mId);
+    if (pData == nullptr) {
+        return;
+    }
+    const cCaptrophyData& trophy = pData->mTrophy;
+    setObjectMessage(pItem->mpObjMsgTrophyName, trophy.mName.ptr(), 0, false);
+    const u32 msg_index = trophy.mComplete ? (trophy.mReceive ? 224 : 223) : 222;
+    const MtColor color = trophy.mComplete ? (trophy.mReceive ? MtColor(141, 166, 91) : MtColor(163, 154, 114)) : MtColor(100, 100, 100);
+    setObjectMessageColor(pItem->mpObjMsgStatus, getGMDMsg(msg_index, 0), color, 0, false);
+    const bool isVisibleIcon = trophy.mComplete == true && !trophy.mReceive;
+    cGUIUtility::setVisible(pItem->mpInstAnimStatusIcon, isVisibleIcon);
+    const MtTypedArray<cCaptrophyRewardData>& reward_list = pData->mReward;
+    for (u32 i = 0; i < 3; i++) {
+        uGUIBase::cReferenceUIIconItem& icon = pItem->mItemIcon[i];
+        const bool isDisp = i < reward_list.length();
+        icon.setVisible(isDisp);
+        if (isDisp) {
+            const cCaptrophyRewardData* pReward = reward_list[i];
+            if (pReward != nullptr) {
+                icon.setIconFromId(getItemId(pReward->mRewardType, pReward->mRewardId));
+                switch (pReward->mRewardType) {
+                    case 1:
+                    case 2:
+                        icon.setNum(pReward->mRewardNum);
+                        break;
+                    case 3:
+                        icon.clearNum();
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+}
+
+void uGUICaplinkTrophyReceive::hideListItem(uGUIBase::cScrollListItemBase* pListItem) {
+    if (pListItem == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pListItem);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgTrophyName), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgStatus), "", 0u, false);
+    if (pItem->mpInstAnimStatusIcon != nullptr) {
+        pItem->mpInstAnimStatusIcon->setVisible(false);
+    }
+    (&pItem->mItemIcon[0])->setVisible(false);
+    (&pItem->mItemIcon[1])->setVisible(false);
+    (&pItem->mItemIcon[2])->setVisible(false);
+    cGUIUtility::setExecuteTree(static_cast<cGUIInstance*>(pListItem->mpInstBase), false);
+}
+
+u32 uGUICaplinkTrophyReceive::evCtrlDecide(cControl::Message* msg) {
+    if (mpOwner != nullptr) {
+        if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+            cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
+            if (pInfo != nullptr) {
+                const cCaptrophyRelationData* pData = mpOwner->getCaptrophyRelationData(&mContentId.mStr[0], pInfo->mId);
+                if (pData != nullptr) {
+                    if (mFlowId == 3) {
+                        if (pData->mTrophy.mComplete == 1) {
+                            setInputEvent(66u);
+                            return 1;
+                        }
+                    } else {
+                        if (mFlowId == 2) {
+                            if (pData->mTrophy.mReceive == 0) {
+                                setInputEvent(66u);
+                                return 1;
+                            }
+                        }
+                    }
+                }
+                return 0;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+u32 uGUICaplinkTrophyReceive::evCtrlCancel(cControl::Message* msg) {
+    if ((mFlowId & 0xFFFFFFFEu) == 2) {
+        setInputEvent(67u);
+    }
+    return 0;
+}
+
+u32 uGUICaplinkTrophyReceive::evCtrlButton(cControl::Message* msg) {
+    if (mFlowId != 3) {
+        if (mFlowId == 2) {
+            setFlowId(3u, false);
+            if (mpOwner != nullptr) {
+                if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+                    if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
+                        cCaptrophyRelationData* t0 = mpOwner->getCaptrophyRelationData(&mContentId.mStr[0], static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 40)));
+                        if (t0 != nullptr) {
+                            if (mFlowId == 3) {
+                                if (t0->mTrophy.mComplete == 1) {
+                                    setInputEvent(66u);
+                                    return 1;
+                                }
+                            } else {
+                                if (mFlowId == 2) {
+                                    if (t0->mTrophy.mReceive == 0) {
+                                        setInputEvent(66u);
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                        return 0;
+                    }
+                }
+            }
+        }
+    } else {
+        if (mpOwner != nullptr) {
+            if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+                if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
+                    cCaptrophyRelationData* t0 = mpOwner->getCaptrophyRelationData(&mContentId.mStr[0], static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 40)));
+                    if (t0 != nullptr) {
+                        if (mFlowId == 3) {
+                            if (t0->mTrophy.mComplete == 1) {
+                                setInputEvent(66u);
+                                return 1;
+                            }
+                        } else {
+                            if (mFlowId == 2) {
+                                if (t0->mTrophy.mReceive == 0) {
+                                    setInputEvent(66u);
+                                    return 1;
+                                }
+                            }
+                        }
+                    }
+                    return 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+void uGUICaplinkTrophyReceive::setupCompleteNum() {
+    if (mpOwner != nullptr) {
+        const cCaptrophyContentData* pData = mpOwner->getCaptrophyContentData(mContentId.mStr);
+        u32 total = 0;
+        u32 num = 0;
+        u32 receive = 0;
+        mpOwner->getCaptrophyCompleteNum(pData, num, total, receive);
+        mTempStr.format("%d/%d", num, total);
+        setObjectMessage(mMain.mpObjMsgCompleteNum, mTempStr.mStr, 0, false);
+        f32 frame = receive < num ? 1.0f : num < total ? 0.0f : 2.0f;
+        cGUIUtility::setCurrentFrame(mMain.mpInstAnimStatusIcon, frame, true);
+        cGUIUtility::setVisible(mMain.mpInstAnimStatusIcon, true);
+    }
 }
 
 void uGUICaplinkTrophyReceive::setFlowId(u32 flow_id, bool is_init) {
@@ -220,6 +411,213 @@ void uGUICaplinkTrophyReceive::setFlowId(u32 flow_id, bool is_init) {
     }
 }
 
+void uGUICaplinkTrophyReceive::updateMove() {
+    if (mFlowId == FLOW_CONFIRM) {
+        updateConfirm();
+    } else if (mFlowId == FLOW_NOTICE) {
+        updateNotice();
+    }
+    mMain.mIcon.update();
+    mMain.mClose.update();
+    mList.mListCtrl.update(getDeltaTime());
+    for (u32 i = 0; i < stList::item_num; ++i) {
+        for (u32 j = 0; j < cListItem::reward_num; ++j) {
+            mList.mList[i].mItemIcon[j].update();
+        }
+    }
+    mDetail.mButton.update();
+    for (u32 i = 0; i < stDetail::reward_num; ++i) {
+        mDetail.mReward[i].mIcon.update();
+    }
+}
+
+void uGUICaplinkTrophyReceive::updateExit() {
+    end();
+}
+
+__attribute__((weak)) void uGUICaplinkTrophyReceive::updateConfirm() {
+    DDON_STUB("uGUICaplinkTrophyReceive::updateConfirm")
+    /* stub */
+}
+
+void uGUICaplinkTrophyReceive::setupList() {
+    mList.mListCtrl.clearInfo();
+    s32 list_pos = 0;
+    if (mpOwner != nullptr) {
+        const cCaptrophyContentData* pData = mpOwner->getCaptrophyContentData(mContentId.ptr());
+        if (pData != nullptr) {
+            const MtTypedArray<cCaptrophyRelationData>& list = pData->mTrophy;
+            for (u32 i = 0; i < list.length(); i++) {
+                const cCaptrophyRelationData* pList = list[i];
+                if (pList != nullptr) {
+                    cListInfo* pInfo = new (16u) cListInfo;
+                    pInfo->mTopPos = static_cast<f32>(list_pos);
+                    pInfo->mBottomPos = static_cast<f32>(list_pos + mVar.mParam_ofst_list_y);
+                    pInfo->mId = pList->mTrophy.mId;
+                    mList.mListCtrl.addInfo(pInfo);
+                    list_pos += mVar.mParam_ofst_list_y;
+                }
+            }
+        }
+    }
+    const u32 select_pos = mList.mListCtrl.getListPos();
+    const f32 scroll_pos = mList.mListCtrl.getSliderPos();
+    mList.mListCtrl.setupList(mList.mpInstAnimMask, 4, 2, 3, select_pos, scroll_pos, true);
+    mList.mListCtrl.setMsgEventFunc(&uGUICaplinkTrophyReceive::evCtrlScrl);
+}
+
+void uGUICaplinkTrophyReceive::setupDetail() {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    cListInfo* pInfo = getListInfo();
+    if (pInfo == nullptr) {
+        return;
+    }
+    const cCaptrophyRelationData* pData = mpOwner->getCaptrophyRelationData(mContentId.ptr(), pInfo->mId);
+    if (pData == nullptr) {
+        return;
+    }
+    const cCaptrophyData& trophy = pData->mTrophy;
+    setObjectMessage(mDetail.mpObjMsgTrophyName, trophy.mName.ptr(), 0, false);
+    cGUIUtility::setVisible(mDetail.mpInstAnimStamp, trophy.mComplete == 1 && trophy.mReceive == 1);
+    setObjectMessage(mDetail.mpObjMsgDifficulty, getGMDMsg(226, 0), 0, false);
+    for (s32 i = 0; i < 10; i++) {
+        const bool isDisp = i < trophy.mDifficulty;
+        cGUIInstAnimation* pInstAnim = mDetail.mpInstAnimStar[i];
+        cGUIUtility::setExecuteTree(pInstAnim, isDisp);
+        cGUIUtility::setVisible(pInstAnim, isDisp);
+    }
+    setObjectMessage(mDetail.mpObjMsgCaptionTitle, getGMDMsg(227, 0), 0, false);
+    setObjectMessage(mDetail.mpObjMsgCaption, trophy.mText.ptr(), 0, false);
+    const s32 line_num = cGUIUtility::getMsgLineNum(mDetail.mpObjMsgCaption);
+    const f32 dist = static_cast<f32>((line_num - 1) * mVar.mParam_ofst_caption_y);
+    cGUIUtility::setSizeY(mDetail.mpObjTexCaptionBG, mDetail.mCaptionBGDefaultSize + dist);
+    cGUIUtility::setPosY(mDetail.mpObjTexCaptionBottom, mDetail.mCaptionBottomDefaultPos + dist);
+    setObjectMessage(mDetail.mpObjMsgReward, getGMDMsg(228, 0), 0, false);
+    const f32 pos = mDetail.mTopOffset + mVar.mParam_size_difficulty_y + mVar.mParam_size_caption_y + line_num * mVar.mParam_ofst_caption_y;
+    cGUIUtility::setPosY(mDetail.mpInstNullReward, pos);
+    const MtTypedArray<cCaptrophyRewardData>& reward_list = pData->mReward;
+    for (u32 i = 0; i < 3; i++) {
+        stReward& reward = mDetail.mReward[i];
+        const bool isDisp = i < reward_list.length();
+        cGUIUtility::setExecuteTree(reward.mpInstNull, isDisp);
+        cGUIUtility::setVisible(reward.mpInstNull, isDisp);
+        if (!isDisp) {
+            continue;
+        }
+        const cCaptrophyRewardData* pReward = reward_list[i];
+        if (pReward == nullptr) {
+            continue;
+        }
+        const u32 item_id = getItemId(pReward->mRewardType, pReward->mRewardId);
+        reward.mIcon.setIconFromId(item_id);
+        switch (pReward->mRewardType) {
+        case 1:
+            if (pReward->mRewardId == 1 || pReward->mRewardId == 2 || pReward->mRewardId == 3 || pReward->mRewardId == 5) {
+                MtString str;
+                cGUIUtility::makePointString(pReward->mRewardNum, pReward->mRewardId, str, false);
+                setObjectMessage(reward.mpObjMsg, str.ptr(), 0, false);
+                break;
+            }
+        case 2: {
+            rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(item_id);
+            if (pParam != nullptr) {
+                mTempStr.format("%s %s %d", pParam->getItemName(), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 109), pReward->mRewardNum);
+                setObjectMessage(reward.mpObjMsg, mTempStr.ptr(), 0, false);
+            }
+            break;
+        }
+        case 3: {
+            MT_CTSTR name = cGUIUtility::GetChargeCourseName(pReward->mRewardId);
+            if (pReward->mRewardNum == 0) {
+                mTempStr = name;
+            } else {
+                const s32 days = pReward->mRewardNum / 24;
+                if (pReward->mRewardNum < 24 && pReward->mRewardNum > -24) {
+                    mTempStr.format("%s %s%d%s%s", name, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 34), pReward->mRewardNum, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 60), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 35));
+                } else {
+                    mTempStr.format("%s %s%d%s%s", name, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 34), days, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 61), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 35));
+                }
+            }
+            setObjectMessage(reward.mpObjMsg, mTempStr.ptr(), 0, false);
+            break;
+        }
+        }
+    }
+    if (trophy.mReceive == 0) {
+        mDetail.mButton.setMessage(getGMDMsg(225, 0));
+        mDetail.mButton.setEnable(trophy.mComplete == 1);
+        mDetail.mButton.setVisible(true);
+        if (mpButtonCtrl != nullptr) {
+            mpButtonCtrl->setFocus(true);
+        }
+    } else {
+        setObjectMessage(mDetail.mpObjMsgPeriod, "", 0, false);
+        mDetail.mButton.setVisible(false);
+        if (mpButtonCtrl != nullptr) {
+            mpButtonCtrl->setFocus(false);
+        }
+    }
+}
+
+void uGUICaplinkTrophyReceive::setupConfirm() {
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 2;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 230u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setDefaultChoicePos(0, -1);
+        mpSystemMsg->setCancelChoicePos(1, -1);
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    } else {
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 2;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 230u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setDefaultChoicePos(0, -1);
+        mpSystemMsg->setCancelChoicePos(1, -1);
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    }
+    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+}
+
+void uGUICaplinkTrophyReceive::setupNotice() {
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+    }
+    mpSystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    
+    mpSystemMsg = new (16u) uGUISystemMsg(0u, 0u, false);
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(mpSystemMsg) + 0x1d64) = 0;
+    mpSystemMsg->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 220u), -1);
+    
+    sUnit* t1 = sUnit::getInstance();
+    MOVE_LINE t2 = static_cast<MOVE_LINE>(t1->getNextMoveLineId(getMoveLine()));
+    t1->addBottom(t2, mpSystemMsg, getUnitGroup());
+    uGUISystemMsg* t3 = mpSystemMsg;
+    t3->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+    setupCompleteNum();
+}
+
 void uGUICaplinkTrophyReceive::moveInput() {
     if ((mFlowId & 0xFFFFFFFEu) != 2) {
         return;
@@ -267,286 +665,6 @@ void uGUICaplinkTrophyReceive::moveEvent() {
             setFlowId(6u, false);
         }
     }
-}
-
-__attribute__((weak)) void uGUICaplinkTrophyReceive::updateMove() {
-    DDON_STUB("uGUICaplinkTrophyReceive::updateMove")
-    /* stub */
-}
-
-void uGUICaplinkTrophyReceive::updateExit() {
-    end();
-}
-
-void uGUICaplinkTrophyReceive::setupCompleteNum() {
-    if (mpOwner != nullptr) {
-        const cCaptrophyContentData* pData = mpOwner->getCaptrophyContentData(mContentId.mStr);
-        u32 total = 0;
-        u32 num = 0;
-        u32 receive = 0;
-        mpOwner->getCaptrophyCompleteNum(pData, num, total, receive);
-        mTempStr.format("%d/%d", num, total);
-        setObjectMessage(mMain.mpObjMsgCompleteNum, mTempStr.mStr, 0, false);
-        f32 frame = receive < num ? 1.0f : num < total ? 0.0f : 2.0f;
-        cGUIUtility::setCurrentFrame(mMain.mpInstAnimStatusIcon, frame, true);
-        cGUIUtility::setVisible(mMain.mpInstAnimStatusIcon, true);
-    }
-}
-
-void uGUICaplinkTrophyReceive::setupList() {
-    mList.mListCtrl.clearInfo();
-    s32 list_pos = 0;
-    if (mpOwner != nullptr) {
-        const cCaptrophyContentData* pData = mpOwner->getCaptrophyContentData(mContentId.ptr());
-        if (pData != nullptr) {
-            const MtTypedArray<cCaptrophyRelationData>& list = pData->mTrophy;
-            for (u32 i = 0; i < list.length(); i++) {
-                const cCaptrophyRelationData* pList = list[i];
-                if (pList != nullptr) {
-                    cListInfo* pInfo = new (16u) cListInfo;
-                    pInfo->mTopPos = static_cast<f32>(list_pos);
-                    pInfo->mBottomPos = static_cast<f32>(list_pos + mVar.mParam_ofst_list_y);
-                    pInfo->mId = pList->mTrophy.mId;
-                    mList.mListCtrl.addInfo(pInfo);
-                    list_pos += mVar.mParam_ofst_list_y;
-                }
-            }
-        }
-    }
-    const u32 select_pos = mList.mListCtrl.getListPos();
-    const f32 scroll_pos = mList.mListCtrl.getSliderPos();
-    mList.mListCtrl.setupList(mList.mpInstAnimMask, 4, 2, 3, select_pos, scroll_pos, true);
-    mList.mListCtrl.setMsgEventFunc(&uGUICaplinkTrophyReceive::evCtrlScrl);
-}
-
-__attribute__((weak)) void uGUICaplinkTrophyReceive::setupDetail() {
-    DDON_STUB("uGUICaplinkTrophyReceive::setupDetail")
-    /* stub */
-}
-
-void uGUICaplinkTrophyReceive::setupListItem(uGUIBase::cScrollListItemBase* pListItem, uGUIBase::cScrollListInfoBase* pListInfo, u32 index) {
-    if (pListItem == nullptr || pListInfo == nullptr) {
-        return;
-    }
-    cListItem* pItem = static_cast<cListItem*>(pListItem);
-    cListInfo* pInfo = static_cast<cListInfo*>(pListInfo);
-    cGUIUtility::setExecuteTree(pItem->mpInstBase, true);
-    cGUIUtility::setPosY(pItem->mpInstBase, pInfo->mTopPos);
-    const cCaptrophyRelationData* pData = mpOwner->getCaptrophyRelationData(mContentId.ptr(), pInfo->mId);
-    if (pData == nullptr) {
-        return;
-    }
-    const cCaptrophyData& trophy = pData->mTrophy;
-    setObjectMessage(pItem->mpObjMsgTrophyName, trophy.mName.ptr(), 0, false);
-    const u32 msg_index = trophy.mComplete ? (trophy.mReceive ? 224 : 223) : 222;
-    const MtColor color = trophy.mComplete ? (trophy.mReceive ? MtColor(141, 166, 91) : MtColor(163, 154, 114)) : MtColor(100, 100, 100);
-    setObjectMessageColor(pItem->mpObjMsgStatus, getGMDMsg(msg_index, 0), color, 0, false);
-    const bool isVisibleIcon = trophy.mComplete == true && !trophy.mReceive;
-    cGUIUtility::setVisible(pItem->mpInstAnimStatusIcon, isVisibleIcon);
-    const MtTypedArray<cCaptrophyRewardData>& reward_list = pData->mReward;
-    for (u32 i = 0; i < 3; i++) {
-        uGUIBase::cReferenceUIIconItem& icon = pItem->mItemIcon[i];
-        const bool isDisp = i < reward_list.length();
-        icon.setVisible(isDisp);
-        if (isDisp) {
-            const cCaptrophyRewardData* pReward = reward_list[i];
-            if (pReward != nullptr) {
-                icon.setIconFromId(getItemId(pReward->mRewardType, pReward->mRewardId));
-                switch (pReward->mRewardType) {
-                    case 1:
-                    case 2:
-                        icon.setNum(pReward->mRewardNum);
-                        break;
-                    case 3:
-                        icon.clearNum();
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-    }
-}
-
-void uGUICaplinkTrophyReceive::hideListItem(uGUIBase::cScrollListItemBase* pListItem) {
-    if (pListItem == nullptr) {
-        return;
-    }
-    cListItem* pItem = static_cast<cListItem*>(pListItem);
-    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgTrophyName), "", 0u, false);
-    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgStatus), "", 0u, false);
-    if (pItem->mpInstAnimStatusIcon != nullptr) {
-        pItem->mpInstAnimStatusIcon->setVisible(false);
-    }
-    (&pItem->mItemIcon[0])->setVisible(false);
-    (&pItem->mItemIcon[1])->setVisible(false);
-    (&pItem->mItemIcon[2])->setVisible(false);
-    cGUIUtility::setExecuteTree(static_cast<cGUIInstance*>(pListItem->mpInstBase), false);
-}
-
-void uGUICaplinkTrophyReceive::setupConfirm() {
-    if (mpSystemMsg != nullptr) {
-        mpSystemMsg->mEndType = 0;
-        mpSystemMsg->end();
-        mpSystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
-        mpSystemMsg = t0;
-        t0->mMode = 2;
-        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 230u), -1);
-        uGUISystemMsg* t1 = mpSystemMsg;
-        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        uGUISystemMsg* t2 = mpSystemMsg;
-        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        mpSystemMsg->setDefaultChoicePos(0, -1);
-        mpSystemMsg->setCancelChoicePos(1, -1);
-        sUnit* t3 = sUnit::getInstance();
-        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
-    } else {
-        mpSystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
-        mpSystemMsg = t0;
-        t0->mMode = 2;
-        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 230u), -1);
-        uGUISystemMsg* t1 = mpSystemMsg;
-        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        uGUISystemMsg* t2 = mpSystemMsg;
-        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        mpSystemMsg->setDefaultChoicePos(0, -1);
-        mpSystemMsg->setCancelChoicePos(1, -1);
-        sUnit* t3 = sUnit::getInstance();
-        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
-    }
-    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-}
-
-__attribute__((weak)) void uGUICaplinkTrophyReceive::updateConfirm() {
-    DDON_STUB("uGUICaplinkTrophyReceive::updateConfirm")
-    /* stub */
-}
-
-void uGUICaplinkTrophyReceive::setupNotice() {
-    if (mpSystemMsg != nullptr) {
-        mpSystemMsg->mEndType = 0;
-        mpSystemMsg->end();
-    }
-    mpSystemMsg = nullptr;
-    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
-    
-    mpSystemMsg = new (16u) uGUISystemMsg(0u, 0u, false);
-    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(mpSystemMsg) + 0x1d64) = 0;
-    mpSystemMsg->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 220u), -1);
-    
-    sUnit* t1 = sUnit::getInstance();
-    MOVE_LINE t2 = static_cast<MOVE_LINE>(t1->getNextMoveLineId(getMoveLine()));
-    t1->addBottom(t2, mpSystemMsg, getUnitGroup());
-    uGUISystemMsg* t3 = mpSystemMsg;
-    t3->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-    setupCompleteNum();
-}
-
-u32 uGUICaplinkTrophyReceive::evCtrlDecide(cControl::Message* msg) {
-    if (mpOwner != nullptr) {
-        if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-            cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.mInfoArray.getBuffer()[static_cast<int>(mList.mListCtrl.mListPos)]);
-            if (pInfo != nullptr) {
-                const cCaptrophyRelationData* pData = mpOwner->getCaptrophyRelationData(&mContentId.mStr[0], pInfo->mId);
-                if (pData != nullptr) {
-                    if (mFlowId == 3) {
-                        if (pData->mTrophy.mComplete == 1) {
-                            setInputEvent(66u);
-                            return 1;
-                        }
-                    } else {
-                        if (mFlowId == 2) {
-                            if (pData->mTrophy.mReceive == 0) {
-                                setInputEvent(66u);
-                                return 1;
-                            }
-                        }
-                    }
-                }
-                return 0;
-            } else {
-                return 0;
-            }
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-u32 uGUICaplinkTrophyReceive::evCtrlCancel(cControl::Message* msg) {
-    if ((mFlowId & 0xFFFFFFFEu) == 2) {
-        setInputEvent(67u);
-    }
-    return 0;
-}
-
-u32 uGUICaplinkTrophyReceive::evCtrlClose(cControl::Message* msg) {
-    if ((mFlowId & 0xFFFFFFFEu) == 2) {
-        setInputEvent(68u);
-    }
-    return 0;
-}
-
-u32 uGUICaplinkTrophyReceive::evCtrlButton(cControl::Message* msg) {
-    if (mFlowId != 3) {
-        if (mFlowId == 2) {
-            setFlowId(3u, false);
-            if (mpOwner != nullptr) {
-                if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-                    if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
-                        cCaptrophyRelationData* t0 = mpOwner->getCaptrophyRelationData(&mContentId.mStr[0], static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 40)));
-                        if (t0 != nullptr) {
-                            if (mFlowId == 3) {
-                                if (t0->mTrophy.mComplete == 1) {
-                                    setInputEvent(66u);
-                                    return 1;
-                                }
-                            } else {
-                                if (mFlowId == 2) {
-                                    if (t0->mTrophy.mReceive == 0) {
-                                        setInputEvent(66u);
-                                        return 1;
-                                    }
-                                }
-                            }
-                        }
-                        return 0;
-                    }
-                }
-            }
-        }
-    } else {
-        if (mpOwner != nullptr) {
-            if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
-                if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
-                    cCaptrophyRelationData* t0 = mpOwner->getCaptrophyRelationData(&mContentId.mStr[0], static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 40)));
-                    if (t0 != nullptr) {
-                        if (mFlowId == 3) {
-                            if (t0->mTrophy.mComplete == 1) {
-                                setInputEvent(66u);
-                                return 1;
-                            }
-                        } else {
-                            if (mFlowId == 2) {
-                                if (t0->mTrophy.mReceive == 0) {
-                                    setInputEvent(66u);
-                                    return 1;
-                                }
-                            }
-                        }
-                    }
-                    return 0;
-                }
-            }
-        }
-    }
-    return 0;
 }
 
 bool uGUICaplinkTrophyReceive::evCtrlScrl(cControl::Message* msg) {
@@ -627,9 +745,18 @@ bool uGUICaplinkTrophyReceive::evCtrlScrl(cControl::Message* msg) {
     }
 }
 
-__attribute__((weak)) bool uGUICaplinkTrophyReceive::requestReceiveReward() {
-    DDON_STUB("uGUICaplinkTrophyReceive::requestReceiveReward")
-    return {};
+bool uGUICaplinkTrophyReceive::requestReceiveReward() {
+    bool ret = false;
+    if (mpOwner) {
+        cListInfo* pInfo = getListInfo();
+        if (pInfo) {
+            MtTypedArray<CDataCommonU32> req_list;
+            req_list.add(new (16u) CDataCommonU32(pInfo->mId));
+            ret = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqGetCaplinkAchieveReward(mContentId.ptr(), req_list);
+            req_list.deleteAll(true);
+        }
+    }
+    return ret;
 }
 
 void uGUICaplinkTrophyReceive::callbackReceiveReward() {
@@ -657,24 +784,16 @@ void uGUICaplinkTrophyReceive::callbackReceiveReward() {
     }
 }
 
-MtObject* uGUICaplinkTrophyReceive::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkTrophyReceive;
+const MtDTI& uGUICaplinkTrophyReceive::getDTI() const {
+    return uGUICaplinkTrophyReceive::DTI;
 }
 
 const MtDTI& uGUICaplinkTrophyReceive::cListItem::getDTI() const {
     return uGUICaplinkTrophyReceive::cListItem::DTI;
 }
 
-MtObject* uGUICaplinkTrophyReceive::cListItem::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkTrophyReceive::cListItem;
-}
-
 const MtDTI& uGUICaplinkTrophyReceive::cListInfo::getDTI() const {
     return uGUICaplinkTrophyReceive::cListInfo::DTI;
-}
-
-MtObject* uGUICaplinkTrophyReceive::cListInfo::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkTrophyReceive::cListInfo;
 }
 
 inline uGUICaplinkTrophyReceive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

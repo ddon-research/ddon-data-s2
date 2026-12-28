@@ -123,6 +123,11 @@ inline void* nPhysics::Constraint::Muscle::operator new(size_t sz, void* p_addr)
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* nPhysics::Constraint::Muscle::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nPhysics::Constraint::Muscle::DTI);
+}
+
 inline void nPhysics::Constraint::Muscle::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::Constraint::Muscle::DTI)->memFree(p_addr);
 }

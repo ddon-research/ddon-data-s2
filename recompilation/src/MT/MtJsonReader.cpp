@@ -9,17 +9,6 @@
 #define DDON_STUB(name)
 #endif
 
-MtJsonReader::MtJsonReader(MtStream& in) : mStream(in) {
-}
-
-MtJsonReader::~MtJsonReader() {
-}
-
-__attribute__((weak)) bool MtJsonReader::parse(MtJsonReader::Handler& handler) {
-    DDON_STUB("MtJsonReader::parse")
-    return {};
-}
-
 MtJsonReader::Handler::Handler() {
     mError = false;
 }
@@ -37,6 +26,10 @@ void MtJsonReader::Handler::beginObject() {
 }
 
 void MtJsonReader::Handler::endObject() {
+}
+
+void MtJsonReader::Handler::error(MT_CTSTR error) {
+    mError = true;
 }
 
 void MtJsonReader::Handler::fieldName(MT_CTSTR chars, const u32) {
@@ -63,7 +56,14 @@ void MtJsonReader::Handler::booleanFalse() {
 void MtJsonReader::Handler::nullValue() {
 }
 
-void MtJsonReader::Handler::error(MT_CTSTR error) {
-    mError = true;
+MtJsonReader::MtJsonReader(MtStream& in) : mStream(in) {
+}
+
+MtJsonReader::~MtJsonReader() {
+}
+
+__attribute__((weak)) bool MtJsonReader::parse(MtJsonReader::Handler& handler) {
+    DDON_STUB("MtJsonReader::parse")
+    return {};
 }
 

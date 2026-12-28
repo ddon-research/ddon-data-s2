@@ -25,8 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPartsGroupList::getDTI() const {
-    return cPartsGroupList::DTI;
+inline cPartsGroupList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPartsGroupList::MyDTI cPartsGroupList::DTI("cPartsGroupList", &::MtObject::DTI, 96ul, 0u, 0u);
+
+MtObject* cPartsGroupList::MyDTI::newInstance() const {
+    return new (16u) cPartsGroupList;
 }
 
 void* cPartsGroupList::operator new(size_t sz, u32 align) {
@@ -68,20 +72,61 @@ cPartsGroupList::~cPartsGroupList() {
     mGroupList.mLength = 0;
 }
 
-__attribute__((weak)) void cPartsGroupList::init(u32 partsGroup, u32 layerNo, u32 areaNo, rLayout::TYPE lotType) {
-    DDON_STUB("cPartsGroupList::init")
-    /* stub */
+void cPartsGroupList::init(u32 partsGroup, u32 layerNo, u32 areaNo, rLayout::TYPE lotType) {
+    u32 mode = 129;
+    
+    if (mpGroupParamList != nullptr) {
+        mpGroupParamList->release();
+        mpGroupParamList = nullptr;
+    }
+    mGroupList.deleteAll(true);
+    
+    mPartsGroup = partsGroup;
+    mAreaNo = areaNo;
+    mLotType = lotType;
+    
+    MT_CHAR path[64];
+    snprintf(path, sizeof(path), "scr\\pd\\pd%03d\\etc\\pd%03d_%02d%s", partsGroup, partsGroup, areaNo, rLayout::typeKeyWord[lotType]);
+    mpGroupParamList = static_cast<rLayoutGroupParamList*>(sArchiveManager::getInstance()->createRes(rLayoutGroupParamList::DTI, path, mode, false));
+    
+    if (mpGroupParamList != nullptr) {
+        mGroupList.reserve(mpGroupParamList->getGroupParamNum());
+    
+        for (u32 i = 0; i < mpGroupParamList->getGroupParamNum(); i++) {
+            cGroupParam* pParam = mpGroupParamList->getGroupParam(i);
+            if (pParam == nullptr) {
+                continue;
+            }
+    
+            if (pParam->isLoadRandomOnly()) {
+                if (!static_cast<sAreaExt*>(sArea::getInstance())->isRandomStage()) {
+                    continue;
+                }
+            }
+    
+            cGroupParam* pNewParam = new (16u) cGroupParam();
+            if (pNewParam == nullptr) {
+                continue;
+            }
+            pNewParam->copy(*pParam);
+    
+            pNewParam->setGroup(pParam->getGroup() + mGroupTop);
+            pNewParam->setPartsOffset(mOffset);
+            pNewParam->setIsDisableSplit(false);
+            pNewParam->mIsParts = 1;
+            pNewParam->setAreaOffset(mOffset);
+    
+            sSetManager::getInstance()->addPartsGroup(pNewParam, lotType);
+            mGroupList.add(pNewParam);
+        }
+    }
 }
 
-inline cPartsGroupList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPartsGroupList::MyDTI cPartsGroupList::DTI("cPartsGroupList", &::MtObject::DTI, 96ul, 0u, 0u);
-
-MtObject* cPartsGroupList::MyDTI::newInstance() const {
-    return new (16u) cPartsGroupList;
+const MtDTI& cPartsGroupList::getDTI() const {
+    return cPartsGroupList::DTI;
 }
-
-template MtTypedArray<AreaHitShape>::~MtTypedArray();
 
 template MtTypedArray<cGroupParam>::~MtTypedArray();
+
+template MtTypedArray<AreaHitShape>::~MtTypedArray();
 

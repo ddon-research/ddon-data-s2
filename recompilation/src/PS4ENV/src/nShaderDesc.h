@@ -83,6 +83,3 @@ namespace nPS4 {
         u32 mInputAttributesNum;  // offset: 0x40
     };
 }  // namespace nPS4
-
-inline nPS4::ShaderDesc::ShaderDesc() {
-}

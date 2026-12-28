@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCnsHeadCtrl::getDTI() const {
-    return uCnsHeadCtrl::DTI;
+inline uCnsHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsHeadCtrl::MyDTI uCnsHeadCtrl::DTI("uCnsHeadCtrl", &::uConstraint::DTI, 192ul, 0u, 0u);
+
+MtObject* uCnsHeadCtrl::MyDTI::newInstance() const {
+    return new (16u) uCnsHeadCtrl;
 }
 
 void* uCnsHeadCtrl::operator new(size_t sz, u32 align) {
@@ -41,11 +45,47 @@ uCnsHeadCtrl::uCnsHeadCtrl() {
 uCnsHeadCtrl::~uCnsHeadCtrl() {
 }
 
-void uCnsHeadCtrl::setResource(cResource* pRes) {
+void uCnsHeadCtrl::createProperty(MtPropertyList& s) {
+    this->uConstraint::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mJoint", &mJoint, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLocalAxis", &mLocalAxis, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRightLimit", &mRightLimit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLeftLimit", &mLeftLimit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUpperLimit", &mUpperLimit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLowerLimit", &mLowerLimit, 0u, 0u);
 }
 
-cResource* uCnsHeadCtrl::getResource() {
-    return nullptr;
+MtUI* uCnsHeadCtrl::createUI(MtProperty& prop) {
+    return this->uConstraint::createUI(prop);
+}
+
+void uCnsHeadCtrl::set(uModel* pModel, u32 JntNo, u32 Pri) {
+    setModel(pModel);
+    setPri(Pri);
+    mJoint = JntNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+void uCnsHeadCtrl::update() {
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+void uCnsHeadCtrl::remove() {
+    removeConstraint();
+}
+
+void uCnsHeadCtrl::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    if (Num == 0) {
+        return;
+    }
+    mJoint = (*pJnts)->mNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
 void uCnsHeadCtrl::adjust(uModel::Joint* pJnt, uModel* pModel) {
@@ -110,57 +150,17 @@ void uCnsHeadCtrl::adjust(uModel::Joint* pJnt, uModel* pModel) {
         pJnt->mWmat = WMat;
 }
 
-void uCnsHeadCtrl::remove() {
-    removeConstraint();
-}
-
-void uCnsHeadCtrl::update() {
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-void uCnsHeadCtrl::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    if (Num == 0) {
-        return;
-    }
-    mJoint = (*pJnts)->mNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-void uCnsHeadCtrl::createProperty(MtPropertyList& s) {
-    this->uConstraint::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mJoint", &mJoint, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLocalAxis", &mLocalAxis, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRightLimit", &mRightLimit, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLeftLimit", &mLeftLimit, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUpperLimit", &mUpperLimit, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLowerLimit", &mLowerLimit, 0u, 0u);
-}
-
-MtUI* uCnsHeadCtrl::createUI(MtProperty& prop) {
-    return this->uConstraint::createUI(prop);
-}
-
 void uCnsHeadCtrl::draw(cDraw* pDraw) {
 }
 
-void uCnsHeadCtrl::set(uModel* pModel, u32 JntNo, u32 Pri) {
-    setModel(pModel);
-    setPri(Pri);
-    mJoint = JntNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
+void uCnsHeadCtrl::setResource(cResource* pRes) {
 }
 
-inline uCnsHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+cResource* uCnsHeadCtrl::getResource() {
+    return nullptr;
+}
 
-uCnsHeadCtrl::MyDTI uCnsHeadCtrl::DTI("uCnsHeadCtrl", &::uConstraint::DTI, 192ul, 0u, 0u);
-
-MtObject* uCnsHeadCtrl::MyDTI::newInstance() const {
-    return new (16u) uCnsHeadCtrl;
+const MtDTI& uCnsHeadCtrl::getDTI() const {
+    return uCnsHeadCtrl::DTI;
 }
 

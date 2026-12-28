@@ -209,6 +209,14 @@ inline MT_CTSTR uGUIBazaarPopBuy::getMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
 }
 
+inline bool uGUIBazaarPopBuy::isCancel() const {
+    return mIsCancel;
+}
+
+inline bool uGUIBazaarPopBuy::isDecide() const {
+    return mIsDecide;
+}
+
 inline MtAllocator* uGUIBazaarPopBuy::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarPopBuy::DTI);
 }

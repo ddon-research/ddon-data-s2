@@ -404,6 +404,14 @@ inline void* uLightScatteringFog::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void uColorFog::setColor(const MtVector3& c) {
+    mColor = c;
+}
+
+inline void uFog::setHeightColor(const MtVector3& v) {
+    mHeightColor = v;
+}
+
 inline void* uColorFog::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uColorFog::DTI)->memAlloc(sz, align, ::uColorFog::DTI.::MtDTI::mID);
 }

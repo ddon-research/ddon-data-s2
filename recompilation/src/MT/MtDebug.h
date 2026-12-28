@@ -52,3 +52,7 @@ private:
 
 inline MtDebug::MtDebug() {
 }
+
+inline MtDebug& MtDebug::getInstance() {
+    return mInstance;
+}

@@ -32,8 +32,12 @@ namespace nEffect { s32 calcCullingRate(const rEffectList::EFL_PARAM_CULLING& Cu
 using u32 = unsigned int;
 namespace nEffect { MtVector3 calcKeyframeVector3(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, const MtFloat3& Rate, u32* pStatus); }
 
-const MtDTI& cParticleGeneratorLensFlare::getDTI() const {
-    return cParticleGeneratorLensFlare::DTI;
+inline cParticleGeneratorLensFlare::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorLensFlare::MyDTI cParticleGeneratorLensFlare::DTI("cParticleGeneratorLensFlare", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorLensFlare::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorLensFlare;
 }
 
 void* cParticleGeneratorLensFlare::operator new(size_t sz, u32 align) {
@@ -219,14 +223,80 @@ void cParticleGeneratorLensFlare::draw(cDraw* pDraw, s32 Transparency, u8*) {
     }
 }
 
-__attribute__((weak)) bool cParticleGeneratorLensFlare::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
-    DDON_STUB("cParticleGeneratorLensFlare::initParticle")
-    return {};
+bool cParticleGeneratorLensFlare::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
+    if (!cParticleGenerator::initParticle(pParticle, Param)) {
+        return false;
+    }
+    rEffectList::EFL_PARTICLE_LENS_FLARE* pLensFlareParam = static_cast<rEffectList::EFL_PARTICLE_LENS_FLARE*>(mpParticleParam);
+    cLensFlare* pLensFlare = static_cast<cLensFlare*>(pParticle);
+    pParticle->initMaterial(pLensFlareParam->BlendState, 0, mPrimAttribute);
+    initParticleIntensity(pParticle);
+    pLensFlare->mLifeRate[0] = pLensFlare->mLifeRate[1] = Param.mLifeRate;
+    nEffect::KEYFRAME_INDEX* pIndex = pLensFlareParam->getKeyframeRotParam();
+    MtVector3 rot;
+    if (pIndex != nullptr) {
+        MtFloat3 keyframeRate(getParticleRandF(), getParticleRandF(), getParticleRandF());
+        rot = ::nEffect::calcKeyframeVector3(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate, nullptr);
+        if (!pIndex->InitOnlyFlag) {
+            pParticle->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_ROT);
+        }
+        pLensFlare->initRotKeyframeRate(keyframeRate);
+    } else {
+        rot.x = pLensFlareParam->Rot[0].calcRange(getParticleRandF());
+        rot.y = pLensFlareParam->Rot[1].calcRange(getParticleRandF());
+        rot.z = pLensFlareParam->Rot[2].calcRange(getParticleRandF());
+    }
+    pLensFlare->initDir(uEffect::calcDir(rot, mParticleRotOrder, mParticleRotAxisType), getWorldMatrix());
+    initParticleScale(pParticle, 0.0f);
+    rEffectList::EFL_PARAM_LENS_FLARE* pLensFlareIndex = pLensFlareParam->getLensFlareIndex();
+    MtColor* pColor = reinterpret_cast<MtColor*>(reinterpret_cast<u8*>(pParticle) + mParticleSize);
+    u32 lensFlareNum = pLensFlareParam->LensFlareNum;
+    for (u32 ctr = 0; ctr < lensFlareNum; ctr++) {
+        pColor[ctr] = pLensFlareIndex[ctr].Color;
+    }
+    if (mColorCorrectType != 0) {
+        u32 intensity = pParticle->getCurIntIntensity();
+        mpOwner->correctColorIntensity(this, pColor, lensFlareNum, &intensity);
+        pParticle->initIntIntensity(intensity);
+    }
+    for (u32 ctr = 0; ctr < lensFlareNum; ctr++) {
+        pColor[lensFlareNum + ctr] = pColor[ctr];
+    }
+    return pParticle->isEnable();
 }
 
-__attribute__((weak)) bool cParticleGeneratorLensFlare::moveParticleLoop() {
-    DDON_STUB("cParticleGeneratorLensFlare::moveParticleLoop")
-    return {};
+bool cParticleGeneratorLensFlare::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle) {
+        pParticle->prefetch2();
+        if (moveParticleLensFlare(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        ++mParticleMoveNum;
+    }
+    if (mColorCorrectType != 0) {
+        rEffectList::EFL_PARTICLE_LENS_FLARE* pLensFlareParam = static_cast<rEffectList::EFL_PARTICLE_LENS_FLARE*>(mpParticleParam);
+        rEffectList::EFL_PARAM_LENS_FLARE* pLensFlareIndex = pLensFlareParam->getLensFlareIndex();
+        u32 lensFlareNum = pLensFlareParam->LensFlareNum;
+        cLensFlare* pLensFlare = static_cast<cLensFlare*>(mpMoveTopParticle);
+        while (pLensFlare) {
+            MtColor* pColor = reinterpret_cast<MtColor*>(reinterpret_cast<u8*>(pLensFlare) + mParticleSize);
+            if (pLensFlare->getCurDataIndex() != 0) {
+                pColor += lensFlareNum;
+            }
+            for (u32 ctr = 0; ctr < lensFlareNum; ++ctr) {
+                pColor[ctr] = pLensFlareIndex[ctr].Color;
+            }
+            mpOwner->correctColorIntensity(this, pColor, lensFlareNum, pLensFlare->getCurIntIntensityPtr());
+            pLensFlare = static_cast<cLensFlare*>(pLensFlare->getNext());
+        }
+    }
+    return true;
 }
 
 bool cParticleGeneratorLensFlare::moveParticleLensFlare(cParticle* pParticle) {
@@ -247,11 +317,7 @@ bool cParticleGeneratorLensFlare::moveParticleLensFlare(cParticle* pParticle) {
     return true;
 }
 
-inline cParticleGeneratorLensFlare::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorLensFlare::MyDTI cParticleGeneratorLensFlare::DTI("cParticleGeneratorLensFlare", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorLensFlare::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorLensFlare;
+const MtDTI& cParticleGeneratorLensFlare::getDTI() const {
+    return cParticleGeneratorLensFlare::DTI;
 }
 

@@ -538,6 +538,7 @@ public:
 
 class cAnimParticle2D : public cParticle2D
 {
+    friend class cParticle2DGenerator;
 public:
     void initPatNoRate(f32 PatNoRate);
     void initPatNoKeyframeRate(f32 PatNoKeyframeRate);
@@ -814,6 +815,32 @@ protected:
 
 inline u32 cParticle2DGenerator::getGeneratorNo() const {
     return this->mGeneratorNo;
+}
+
+inline cEffectAnim* cAnimParticle2D::getAnim() {
+    return &mAnim;
+}
+
+inline f32 cAnimParticle2D::getPatNoKeyframeRate() {
+    return mPatNoKeyframeRate;
+}
+
+inline rEffectAnim::SEQ_PAT* cAnimParticle2D::getSeqPat(rEffectAnim* pAnim, f32 InpRate) const {
+    return mAnim.getSeqPat(pAnim, mPatNoRate[mOldDataIndex], mPatNoRate[mCurDataIndex], InpRate);
+}
+
+inline void cAnimParticle2D::initPatNoKeyframeRate(f32 PatNoKeyframeRate) {
+    // unproven
+    mPatNoKeyframeRate = PatNoKeyframeRate;
+}
+
+inline void cAnimParticle2D::initPatNoRate(f32 PatNoRate) {
+    // unproven
+    mPatNoRate[0] = mPatNoRate[1] = PatNoRate;
+}
+
+inline void cAnimParticle2D::setCurPatNoRate(f32 PatNoRate) {
+    mPatNoRate[mCurDataIndex] = PatNoRate;
 }
 
 inline const MtColor& cLine2D::getBaseHeadColor() const {
@@ -1126,6 +1153,10 @@ inline MtColor cParticle2DGenerator::calcLifeColor(MtColor Color, f32 LifeRate) 
     return Color;
 }
 
+inline u32 cParticle2DGenerator::getColorCorrectType() const {
+    return mColorCorrectType;
+}
+
 inline u32 cParticle2DGenerator::getLifeType() const {
     return mLifeType;
 }
@@ -1175,6 +1206,10 @@ inline void cParticle2DGenerator::updateDataIndex() {
 
 inline cParticle2DGenerator::ParticleParam::ParticleParam() {
     mOfs = mDir = MtFloat2::Zero;
+}
+
+inline const MtFloat2& cParticle2DMoveCommon::getDir() const {
+    return mDir;
 }
 
 inline void cParticle2DMoveCommon::setDir(const MtFloat2& Dir) {

@@ -204,6 +204,22 @@ inline void nDDOIO::writeMtArray<rFieldAreaList::cFieldAreaInfo::cStageNo>(MtDat
 #include "../../MT/MtDataReader.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void rFieldAreaList::destruct() {
+    if (mpArray != nullptr) {
+        for (u32 i = 0; i < mArrayNum; i++) {
+            mpArray[i].~cFieldAreaInfo();
+        }
+        getAllocator()->memFree(mpArray);
+        mpArray = nullptr;
+        mArrayNum = 0;
+    }
+}
+
+inline MtAllocator* rFieldAreaList::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rFieldAreaList::DTI);
+}
+
 inline void* rFieldAreaList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rFieldAreaList::DTI)->memAlloc(sz, align, ::rFieldAreaList::DTI.::MtDTI::getID());
 }

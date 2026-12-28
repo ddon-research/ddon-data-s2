@@ -446,6 +446,12 @@ inline cGameHttpClient::cGameHttpClient() : mStream(4096u, MtMemoryStream::MODE_
     init();
 }
 
+inline cGameHttpClient::cGameHttpClient(u32 handle) : mStream(4096u, MtMemoryStream::MODE_WRITE | MtMemoryStream::MODE_EXPAND, nullptr) {
+    // unproven
+    mHandle = handle;
+    init();
+}
+
 inline MtAllocator* cGameHttpClient::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGameHttpClient::DTI);
 }
@@ -460,7 +466,21 @@ inline void* cGameHttpClient::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::cGameHttpClient::DTI.getID());
 }
 
+inline bool cGameHttpClient::reqDownloadPic(MT_CTSTR addr, void* * ptr, u32* size) {
+    setDownloadPic(addr, ptr, size);
+    mRno = 0;
+    return true;
+}
+
+inline void cGameHttpClient::setErrorCode(s32 error) {
+    sHttpClient::getInstance()->setErrorCode(mHandle, error);
+}
+
 inline cGameHttpClient::MyListener::MyListener() : mpOwner(nullptr) {
+}
+
+inline void cGameHttpClient::MyListener::setOwner(cGameHttpClient* pOwner) {
+    mpOwner = pOwner;
 }
 
 inline cGameHttpClient::cLoginBackDoorInfo::cLoginBackDoorInfo() : mState(0u), mMode(0u) {
@@ -477,11 +497,39 @@ inline void* cGameHttpClient::cLoginBackDoorInfo::operator new(size_t sz, u32 al
 inline cGameHttpClient::cLoginBackDoorInfo::stLoginServer::stLoginServer() : mPort(0u) {
 }
 
+inline void sHttpClient::abort(u32 handle) {
+    cGameHttpClient* pClient = getClient(handle);
+    if (pClient != nullptr) {
+        pClient->abort();
+    }
+}
+
 inline cGameHttpClient* sHttpClient::getClient(u32 handle) {
     return mClientList[handle].getClient();
 }
 
+inline sHttpClient::cGameHttpClientInfo* sHttpClient::getClientInfo(u32 handle) {
+    return &mClientList[handle];
+}
+
+inline bool sHttpClient::isExecOpeningServerFlow(u32 handle) {
+    // unproven
+    cGameHttpClient* pClient = getClient(handle);
+    return pClient != nullptr ? !pClient->isExecOpeningServerFlow() : false;
+}
+
+inline void sHttpClient::setErrorCode(u32 handle, s32 error) {
+    if (handle < HTTP_CLIENT_MAX_NUM) {
+        getClientInfo(handle)->setErrorCode(error);
+    }
+}
+
 inline sHttpClient::cGameHttpClientInfo::cGameHttpClientInfo() : mpHttp(nullptr), mErrorCode(0) {
+}
+
+inline bool sHttpClient::cGameHttpClientInfo::createClient(u32 handle) {
+    mpHttp = new (16u) cGameHttpClient(handle);
+    return mpHttp != nullptr;
 }
 
 inline void sHttpClient::cGameHttpClientInfo::release() {
@@ -489,6 +537,10 @@ inline void sHttpClient::cGameHttpClientInfo::release() {
         delete mpHttp;
         mpHttp = nullptr;
     }
+}
+
+inline void sHttpClient::cGameHttpClientInfo::setErrorCode(s32 error) {
+    mErrorCode = error;
 }
 
 inline sHttpClient::cGameHttpClientInfo::~cGameHttpClientInfo() {

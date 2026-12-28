@@ -21,8 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpStatusCheck::getDTI() const {
-    return cpStatusCheck::DTI;
+inline cpStatusCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpStatusCheck::MyDTI cpStatusCheck::DTI("cpStatusCheck", &::cpComponent::DTI, 128ul, 0u, 0u);
+
+MtObject* cpStatusCheck::MyDTI::newInstance() const {
+    return new (16u) cpStatusCheck;
 }
 
 void* cpStatusCheck::operator new(size_t sz, u32 align) {
@@ -70,9 +74,46 @@ void cpStatusCheck::setResource(rStatusCheck* pRes) {
     pRes->addRef();
 }
 
-__attribute__((weak)) u32 cpStatusCheck::checkSelectGroupType(s32 groupNo) {
-    DDON_STUB("cpStatusCheck::checkSelectGroupType")
-    return {};
+u32 cpStatusCheck::checkSelectGroupType(s32 groupNo) {
+    if (mpStatusCheckRes == nullptr) {
+        return 0;
+    }
+    result_init();
+    cResult_info info;
+    info.mOver = false;
+    for (u32 i = 0; i < mpStatusCheckRes->getDataNum(); i++) {
+        cStatusCheck* pResData = mpStatusCheckRes->getData(i);
+        if (pResData == nullptr) {
+            continue;
+        }
+        if (pResData->mGroup != groupNo || !checkType(pResData)) {
+            continue;
+        }
+        if (mResultCount >= RESULT_NUM) {
+            continue;
+        }
+        if (pResData->mResultOver) {
+            if (pResData->mResultAdd && info.mOver) {
+                mResult[mResultCount] = pResData->mResult;
+                mResultCount++;
+            } else {
+                result_init();
+                mResult[0] = pResData->mResult;
+                mResultCount = 1;
+            }
+        } else if (!info.mOver) {
+            if (pResData->mResultAdd) {
+                mResult[mResultCount] = pResData->mResult;
+                mResultCount++;
+            } else {
+                result_init();
+                mResult[0] = pResData->mResult;
+                mResultCount = 1;
+            }
+        }
+        info.mOver = pResData->mResultOver;
+    }
+    return mResultCount;
 }
 
 __attribute__((weak)) bool cpStatusCheck::checkType(cStatusCheck* pResData) {
@@ -80,11 +121,7 @@ __attribute__((weak)) bool cpStatusCheck::checkType(cStatusCheck* pResData) {
     return {};
 }
 
-inline cpStatusCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpStatusCheck::MyDTI cpStatusCheck::DTI("cpStatusCheck", &::cpComponent::DTI, 128ul, 0u, 0u);
-
-MtObject* cpStatusCheck::MyDTI::newInstance() const {
-    return new (16u) cpStatusCheck;
+const MtDTI& cpStatusCheck::getDTI() const {
+    return cpStatusCheck::DTI;
 }
 

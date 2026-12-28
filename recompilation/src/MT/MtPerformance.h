@@ -11,6 +11,8 @@
 class MtAllocator;
 class MtDTI;
 class sMain;
+class sRender;
+class sSound;
 namespace via { namespace module { namespace http_patch { class ResultBase; } } }
 
 // Declarations
@@ -34,6 +36,7 @@ class MtPerformanceCounter : public MtObject
 {
     friend class MtPerformance;
     friend class sMain;
+    friend class sRender;
 public:
     class MyDTI;
     struct PerfTime;
@@ -95,6 +98,7 @@ private:
 
 class MtPerformanceTimer : public MtObject
 {
+    friend class sSound;
     friend class via::module::http_patch::ResultBase;
 public:
     class MyDTI;
@@ -154,6 +158,7 @@ public:
 class MtPerformance : public MtObject
 {
     friend class sMain;
+    friend class sRender;
 public:
     class MyDTI;
     struct PerfTime;

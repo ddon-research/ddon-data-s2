@@ -247,6 +247,18 @@ inline bool cStaminaDecList::exportBinary(MtDataWriter& writer) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cStaminaDecList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cStaminaDecList::DTI);
+}
+
+inline cStaminaDecParam* cStaminaDecList::getParam(u32 index) const {
+    if (index < mStaminaDecList.length()) {
+        return mStaminaDecList[index];
+    }
+    return nullptr;
+}
+
 inline void* cStaminaDecList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cStaminaDecList::DTI)->memAlloc(sz, align, ::cStaminaDecList::DTI.::MtDTI::getID());
 }

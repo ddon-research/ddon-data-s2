@@ -43,12 +43,28 @@
 
 extern const nItem::E_STORAGE_TYPE elf_guide_window_change_1f447c0[4] __asm__("_ZZN17uGUIItemBaggageEx18setGuideWindowSizeEvE19guide_window_change") __attribute__((visibility("hidden")));
 
-const MtDTI& uGUIItemBaggageEx::getDTI() const {
-    return uGUIItemBaggageEx::DTI;
+inline uGUIItemBaggageEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIItemBaggageEx::MyDTI uGUIItemBaggageEx::DTI("uGUIItemBaggageEx", &::uGUIStorage::DTI, 6720ul, 0u, 0u);
+
+inline uGUIItemBaggageEx::cStorageData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIItemBaggageEx::cStorageData::MyDTI uGUIItemBaggageEx::cStorageData::DTI("uGUIItemBaggageEx::cStorageData", &::cUIObject::DTI, 24ul, 0u, 0u);
+
+MtObject* uGUIItemBaggageEx::MyDTI::newInstance() const {
+    return new (16u) uGUIItemBaggageEx;
 }
 
 void* uGUIItemBaggageEx::operator new(size_t sz, u32 align) {
     return uGUIItemBaggageEx::getAllocator()->memAlloc(sz, align, uGUIItemBaggageEx::DTI.getID());
+}
+
+MtObject* uGUIItemBaggageEx::cStorageData::MyDTI::newInstance() const {
+    return new (16u) uGUIItemBaggageEx::cStorageData;
+}
+
+void* uGUIItemBaggageEx::cStorageData::operator new(size_t sz, u32 align) {
+    return uGUIItemBaggageEx::cStorageData::getAllocator()->memAlloc(sz, align, uGUIItemBaggageEx::cStorageData::DTI.getID());
 }
 
 uGUIItemBaggageEx::uGUIItemBaggageEx() {
@@ -151,9 +167,67 @@ uGUIItemBaggageEx::uGUIItemBaggageEx(nItem::E_STORAGE_TYPE type) {
 uGUIItemBaggageEx::~uGUIItemBaggageEx() {
 }
 
-__attribute__((weak)) void uGUIItemBaggageEx::setup() {
-    DDON_STUB("uGUIItemBaggageEx::setup")
-    /* stub */
+void uGUIItemBaggageEx::setup() {
+    uGUIStorage::setup();
+    if (mIsEndLoadResource) {
+        mpCtrlStorage = createControl<uGUIBase::cHorizontalList>(1, nullptr, 1);
+        if (mpCtrlStorage != nullptr) {
+            mpCtrlStorage->setTabType(true);
+            mpCtrlStorage->setTrgLoop(true);
+            mpCtrlStorage->setMessageEvent(&uGUIItemBaggageEx::evCtrlStorage, nGUIExt::TRG_LB, nullptr);
+            mpCtrlStorage->setMessageEvent(&uGUIItemBaggageEx::evCtrlStorage, nGUIExt::TRG_RB, nullptr);
+            mpCtrlStorage->setFocus(false);
+        }
+        nItem::E_STORAGE_TYPE serverStorageType;
+        if (mIsShareSameUnit) {
+            uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
+            serverStorageType = nItem::STORAGE_TYPE_INVALID;
+            if (pUnit != nullptr) {
+                serverStorageType = pUnit->getServerStorageType();
+            }
+        } else {
+            serverStorageType = mShareUnitStartStorage;
+        }
+        createStorageList(serverStorageType);
+        bool isWindowDefault = true;
+        for (u32 i = 0; i < 4; i++) {
+            if (mServerStorageType == ::elf_guide_window_change_1f447c0[i]) {
+                isWindowDefault = false;
+                break;
+            }
+        }
+        if (isWindowDefault || getRowEx() >= 8) {
+            mButtonGuide.setWidth(0.0f);
+        } else {
+            mButtonGuide.setWidth(mGuideWindowSize);
+        }
+        setupPullDown();
+    }
+}
+
+u32 uGUIItemBaggageEx::evCtrlStorage(cControl::Message* msg) {
+    if (mInputEventId != 0) {
+        mpCtrlStorage->setCurrentPos(mpCtrlStorage->getOldPos(), false);
+    } else {
+        setInputEvent(79u);
+    }
+    return 0;
+}
+
+void uGUIItemBaggageEx::setupPullDown() {
+    cGUIInstance* pPulldown = getInstance(68, false);
+    cGUIInstance* pMaskPulldown = getInstance(72, false);
+    cGUIInstance* pWindow = getInstance(70, false);
+    cGUIInstance* pCursor = getInstance(76, false);
+    cGUIInstance* pMaskPulldownList = getInstance(71, false);
+    cGUIInstance* pMsgList = getInstance(69, false);
+    cGUIInstance* pNullPullScrollId = getInstance(73, false);
+    cGUIInstance* pNullScroll01Id = getInstance(74, false);
+    cGUIInstance* pScrbar = getInstance(77, false);
+    f32 uiWidth = getVariableInitParamS32FromId(16);
+    s32 visibleSize = mStorageList.length();
+    mStoragePullDown.setup(this, pPulldown, pMaskPulldown, pWindow, pCursor, pMaskPulldownList, pMsgList, pNullPullScrollId, pNullScroll01Id, pScrbar, uiWidth, visibleSize);
+    mpCtrlV->addMouseTouchList(mStoragePullDown.getInstance(), mStoragePullDown.getMouseOverObject(), 0, nullptr, 1, 1, -1);
 }
 
 void uGUIItemBaggageEx::kill() {
@@ -181,587 +255,82 @@ void uGUIItemBaggageEx::moveInput() {
 }
 
 void uGUIItemBaggageEx::moveEvent() {
-    // Approximate from the ELF
-    this->uGUIItemBase01::moveEvent();
+    uGUIItemBase01::moveEvent();
     mStoragePullDown.moveEvent();
     switch (getInputEvent() - 75u) {
-        case 0:
-        {
-            nItem::E_STORAGE_TYPE t1 = mServerStorageType;
-            mCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
-            mStorageType = sItemManager::getInstance()->getItemBagTypeToServer(t1);
-            sItemManager::cItemBag* t2 = sItemManager::getInstance()->setLinkItem(t1);
-            if (t2 == nullptr) {
-                mServerStorageTypeOld = mServerStorageType;
-                uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                if (pUnit == nullptr) {
-                    createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                    if (mpCtrlStorage == nullptr) {
-                        mIsResetTab = true;
-                        mIsForceUpdate = true;
-                        changePullDown();
-                    } else {
-                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                        mIsResetTab = true;
-                        mIsForceUpdate = true;
-                        changePullDown();
-                    }
-                } else {
-                    nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                    createStorageListCore(t5);
-                    if (mpCtrlStorage == nullptr) {
-                        mIsResetTab = true;
-                        mIsForceUpdate = true;
-                        changePullDown();
-                    } else {
-                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                        mIsResetTab = true;
-                        mIsForceUpdate = true;
-                        changePullDown();
-                    }
-                }
-            } else {
-                mCategory = t2->convServerSlotType(t1);
-                mServerStorageTypeOld = mServerStorageType;
-                uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                if (pUnit == nullptr) {
-                    createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                    if (mpCtrlStorage == nullptr) {
-                        mIsResetTab = true;
-                        mIsForceUpdate = true;
-                        changePullDown();
-                    } else {
-                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                        mIsResetTab = true;
-                        mIsForceUpdate = true;
-                        changePullDown();
-                    }
-                } else {
-                    nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                    createStorageListCore(t5);
-                    if (mpCtrlStorage == nullptr) {
-                        mIsResetTab = true;
-                        mIsForceUpdate = true;
-                        changePullDown();
-                    } else {
-                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                        mIsResetTab = true;
-                        mIsForceUpdate = true;
-                        changePullDown();
-                    }
-                }
-            }
+    case 2:
+        mpCtrlV->setCurrentPos(0, false);
+        setCtrlFocus(1);
+    case 1:
+        mStoragePullDown.setFocus(true);
+        mStoragePullDown.wakeup();
+        setFlowId(13);
+        evCheckModeClear(nullptr);
+        catchCancel(false);
+        setExchangeCtrl(false);
+        mpShareUnit->setExchangeCtrl(false);
+        mpShareUnit->setFlowId(14);
+        break;
+    case 4:
+    {
+        s32 index = mpCtrlStorage->getCurrentPos();
+        if (index < 0 || mStorageList.length() <= index) {
             break;
         }
-        case 1:
-        {
-            mStoragePullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-            if (mStoragePullDown.mIsForbid) {
-                setFlowId(13u);
-                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                catchCancel(false);
-                setExchangeCtrl(false);
-                mpShareUnit->setExchangeCtrl(false);
-                mpShareUnit->setFlowId(14u);
-            } else {
-                if (mStoragePullDown.mState != uGUIBase::cReferenceUIPullDown::STATE_NONE) {
-                    setFlowId(13u);
-                    evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                    catchCancel(false);
-                    setExchangeCtrl(false);
-                    mpShareUnit->setExchangeCtrl(false);
-                    mpShareUnit->setFlowId(14u);
-                } else {
-                    mStoragePullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                    setFlowId(13u);
-                    evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                    catchCancel(false);
-                    setExchangeCtrl(false);
-                    mpShareUnit->setExchangeCtrl(false);
-                    mpShareUnit->setFlowId(14u);
-                }
-            }
-            break;
+        cStorageData* pData = mStorageList.at(index);
+        if (pData != nullptr) {
+            mServerStorageType = pData->mData.mStorageType;
+            mStoragePullDown.setIdx(index);
         }
-        case 2:
-        {
-            mpCtrlV->setCurrentPos(0, false);
-            mCtrlFocus = 1;
-            mStoragePullDown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-            if (mStoragePullDown.mIsForbid) {
-                setFlowId(13u);
-                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                catchCancel(false);
-                setExchangeCtrl(false);
-                mpShareUnit->setExchangeCtrl(false);
-                mpShareUnit->setFlowId(14u);
-            } else {
-                if (mStoragePullDown.mState != uGUIBase::cReferenceUIPullDown::STATE_NONE) {
-                    setFlowId(13u);
-                    evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                    catchCancel(false);
-                    setExchangeCtrl(false);
-                    mpShareUnit->setExchangeCtrl(false);
-                    mpShareUnit->setFlowId(14u);
-                } else {
-                    mStoragePullDown.mState = uGUIBase::cReferenceUIPullDown::STATE_OPEN_INIT;
-                    setFlowId(13u);
-                    evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                    catchCancel(false);
-                    setExchangeCtrl(false);
-                    mpShareUnit->setExchangeCtrl(false);
-                    mpShareUnit->setFlowId(14u);
-                }
-            }
-            break;
+        if (!mIsShareSameUnit) {
+            setFlowId(4);
+        } else {
+            setFlowId(2);
         }
-        case 4:
-        {
-            s32 t0 = mpCtrlStorage->mCurrentPos;
-            if (t0 > -1) {
-                if (static_cast<unsigned int>(t0) < mStorageList.mLength) {
-                    if (mStorageList.mpArray[static_cast<unsigned int>(t0)] == nullptr) {
-                        if (mIsShareSameUnit) {
-                            setFlowId(2u);
-                            mpShareUnit->setFlowId(15u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
-                            evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                            catchCancel(false);
-                            nItem::E_STORAGE_TYPE t1 = mServerStorageType;
-                            mCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
-                            mStorageType = sItemManager::getInstance()->getItemBagTypeToServer(t1);
-                            sItemManager::cItemBag* t2 = sItemManager::getInstance()->setLinkItem(t1);
-                            if (t2 == nullptr) {
-                                mServerStorageTypeOld = mServerStorageType;
-                                uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                if (pUnit == nullptr) {
-                                    createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                    if (mpCtrlStorage == nullptr) {
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    } else {
-                                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    }
-                                } else {
-                                    nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                    createStorageListCore(t5);
-                                    if (mpCtrlStorage == nullptr) {
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    } else {
-                                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    }
-                                }
-                            } else {
-                                mCategory = t2->convServerSlotType(t1);
-                                mServerStorageTypeOld = mServerStorageType;
-                                uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                if (pUnit == nullptr) {
-                                    createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                    if (mpCtrlStorage == nullptr) {
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    } else {
-                                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    }
-                                } else {
-                                    nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                    createStorageListCore(t5);
-                                    if (mpCtrlStorage == nullptr) {
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    } else {
-                                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    }
-                                }
-                            }
-                        } else {
-                            setFlowId(4u);
-                            mpShareUnit->setFlowId(15u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
-                            evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                            catchCancel(false);
-                            nItem::E_STORAGE_TYPE t1 = mServerStorageType;
-                            mCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
-                            mStorageType = sItemManager::getInstance()->getItemBagTypeToServer(t1);
-                            sItemManager::cItemBag* t2 = sItemManager::getInstance()->setLinkItem(t1);
-                            if (t2 == nullptr) {
-                                mServerStorageTypeOld = mServerStorageType;
-                                uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                if (pUnit == nullptr) {
-                                    createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                    if (mpCtrlStorage == nullptr) {
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    } else {
-                                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    }
-                                } else {
-                                    nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                    createStorageListCore(t5);
-                                    if (mpCtrlStorage == nullptr) {
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    } else {
-                                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    }
-                                }
-                            } else {
-                                mCategory = t2->convServerSlotType(t1);
-                                mServerStorageTypeOld = mServerStorageType;
-                                uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                if (pUnit == nullptr) {
-                                    createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                    if (mpCtrlStorage == nullptr) {
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    } else {
-                                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    }
-                                } else {
-                                    nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                    createStorageListCore(t5);
-                                    if (mpCtrlStorage == nullptr) {
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    } else {
-                                        mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                        mIsResetTab = true;
-                                        mIsForceUpdate = true;
-                                        changePullDown();
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        mServerStorageType = static_cast<cStorageData*>(mStorageList.mpArray[static_cast<unsigned int>(t0)])->mData.mStorageType;
-                        if (mStoragePullDown.mScrList.mpVCtrl == nullptr) {
-                            (&mStoragePullDown)->changeTitleText(static_cast<u32>(t0));
-                            if (mIsShareSameUnit) {
-                                setFlowId(2u);
-                                mpShareUnit->setFlowId(15u);
-                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
-                                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                                catchCancel(false);
-                                nItem::E_STORAGE_TYPE t1 = mServerStorageType;
-                                mCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
-                                mStorageType = sItemManager::getInstance()->getItemBagTypeToServer(t1);
-                                sItemManager::cItemBag* t2 = sItemManager::getInstance()->setLinkItem(t1);
-                                if (t2 == nullptr) {
-                                    mServerStorageTypeOld = mServerStorageType;
-                                    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                    if (pUnit == nullptr) {
-                                        createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    } else {
-                                        nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                        createStorageListCore(t5);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    }
-                                } else {
-                                    mCategory = t2->convServerSlotType(t1);
-                                    mServerStorageTypeOld = mServerStorageType;
-                                    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                    if (pUnit == nullptr) {
-                                        createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    } else {
-                                        nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                        createStorageListCore(t5);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    }
-                                }
-                            } else {
-                                setFlowId(4u);
-                                mpShareUnit->setFlowId(15u);
-                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
-                                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                                catchCancel(false);
-                                nItem::E_STORAGE_TYPE t1 = mServerStorageType;
-                                mCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
-                                mStorageType = sItemManager::getInstance()->getItemBagTypeToServer(t1);
-                                sItemManager::cItemBag* t2 = sItemManager::getInstance()->setLinkItem(t1);
-                                if (t2 == nullptr) {
-                                    mServerStorageTypeOld = mServerStorageType;
-                                    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                    if (pUnit == nullptr) {
-                                        createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    } else {
-                                        nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                        createStorageListCore(t5);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    }
-                                } else {
-                                    mCategory = t2->convServerSlotType(t1);
-                                    mServerStorageTypeOld = mServerStorageType;
-                                    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                    if (pUnit == nullptr) {
-                                        createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    } else {
-                                        nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                        createStorageListCore(t5);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    }
-                                }
-                            }
-                        } else {
-                            mStoragePullDown.mScrList.mpVCtrl->setCurrentPos(t0, false);
-                            (&mStoragePullDown)->changeTitleText(static_cast<u32>(t0));
-                            if (mIsShareSameUnit) {
-                                setFlowId(2u);
-                                mpShareUnit->setFlowId(15u);
-                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
-                                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                                catchCancel(false);
-                                nItem::E_STORAGE_TYPE t1 = mServerStorageType;
-                                mCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
-                                mStorageType = sItemManager::getInstance()->getItemBagTypeToServer(t1);
-                                sItemManager::cItemBag* t2 = sItemManager::getInstance()->setLinkItem(t1);
-                                if (t2 == nullptr) {
-                                    mServerStorageTypeOld = mServerStorageType;
-                                    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                    if (pUnit == nullptr) {
-                                        createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    } else {
-                                        nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                        createStorageListCore(t5);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    }
-                                } else {
-                                    mCategory = t2->convServerSlotType(t1);
-                                    mServerStorageTypeOld = mServerStorageType;
-                                    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                    if (pUnit == nullptr) {
-                                        createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    } else {
-                                        nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                        createStorageListCore(t5);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    }
-                                }
-                            } else {
-                                setFlowId(4u);
-                                mpShareUnit->setFlowId(15u);
-                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
-                                evCheckModeClear(static_cast<cControl::Message*>(nullptr));
-                                catchCancel(false);
-                                nItem::E_STORAGE_TYPE t1 = mServerStorageType;
-                                mCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
-                                mStorageType = sItemManager::getInstance()->getItemBagTypeToServer(t1);
-                                sItemManager::cItemBag* t2 = sItemManager::getInstance()->setLinkItem(t1);
-                                if (t2 == nullptr) {
-                                    mServerStorageTypeOld = mServerStorageType;
-                                    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                    if (pUnit == nullptr) {
-                                        createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    } else {
-                                        nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                        createStorageListCore(t5);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    }
-                                } else {
-                                    mCategory = t2->convServerSlotType(t1);
-                                    mServerStorageTypeOld = mServerStorageType;
-                                    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-                                    if (pUnit == nullptr) {
-                                        createStorageListCore(nItem::STORAGE_TYPE_INVALID);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    } else {
-                                        nItem::E_STORAGE_TYPE t5 = pUnit->getServerStorageType();
-                                        createStorageListCore(t5);
-                                        if (mpCtrlStorage == nullptr) {
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        } else {
-                                            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-                                            mIsResetTab = true;
-                                            mIsForceUpdate = true;
-                                            changePullDown();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            break;
+        mpShareUnit->setFlowId(15);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
+        evCheckModeClear(nullptr);
+        catchCancel(false);
+    }
+    case 0:
+    {
+        setStorageType(mServerStorageType);
+        mServerStorageTypeOld = mServerStorageType;
+        nItem::E_STORAGE_TYPE exclusionStorage = nItem::STORAGE_TYPE_INVALID;
+        uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
+        if (pUnit != nullptr) {
+            exclusionStorage = pUnit->getServerStorageType();
         }
-        default:
-        {
-            break;
+        createStorageList(exclusionStorage);
+        mIsResetTab = true;
+        mIsForceUpdate = true;
+        changePullDown();
+        break;
+    }
+    default:
+        break;
+    }
+}
+
+void uGUIItemBaggageEx::changePullDown() {
+    mStoragePullDown.deleteMsgList();
+    s32 index = 0;
+    for (u32 i = 0; i < mStorageList.length(); i++) {
+        cStorageData* pData = mStorageList.at(i);
+        if (pData != nullptr) {
+            mStoragePullDown.addMessage(getGMDMsg(pData->mData.mMsgIndex, 0), true);
+            if (mServerStorageType == pData->mData.mStorageType) {
+                index = i;
+            }
         }
     }
+    mStoragePullDown.setIdx(index);
+    mStoragePullDown.setVisibleSize(mStorageList.length());
+    cStorageData* pStorageData = getStorageData();
+    if (pStorageData != nullptr) {
+        mServerStorageType = pStorageData->mData.mStorageType;
+    }
+    mpCtrlStorage->setCurrentPos(index, false);
 }
 
 void uGUIItemBaggageEx::setFlowId(u32 flowId) {
@@ -782,11 +351,50 @@ void uGUIItemBaggageEx::setFlowId(u32 flowId) {
     }
 }
 
-sItemManager::cItemBag::ITEM_CATEGORY uGUIItemBaggageEx::getTab2Category() {
-    if (mStorageType == nCharacterData::ITEM_BAG_TYPE_PL) {
-        return mCategory;
+void uGUIItemBaggageEx::updatePullDown() {
+    if (mStoragePullDown.mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
+        if (mStoragePullDown.mCursorIdx > -1) {
+            if (static_cast<unsigned int>(mStoragePullDown.mCursorIdx) < mStorageList.mLength) {
+                if (mStorageList.mpArray[static_cast<unsigned int>(mStoragePullDown.mCursorIdx)] != nullptr) {
+                    mServerStorageType = static_cast<cStorageData*>(mStorageList.mpArray[static_cast<unsigned int>(mStoragePullDown.mCursorIdx)])->mData.mStorageType;
+                    mpCtrlStorage->setCurrentPos(mStoragePullDown.mCursorIdx, false);
+                }
+            }
+        }
+        setExchangeCtrl(true);
+        if (mIsShareSameUnit) {
+            setFlowId(2u);
+        } else {
+            setFlowId(4u);
+        }
+        mpShareUnit->setFlowId(15u);
+    }
+    mStoragePullDown.uGUIBase::cReferenceUIPullDown::update();
+    settingItem(false, true);
+}
+
+void uGUIItemBaggageEx::updateShareWaitPullDown() {
+    mStoragePullDown.uGUIBase::cReferenceUIPullDown::update();
+    settingItem(false, true);
+}
+
+void uGUIItemBaggageEx::updateSharePullDownChange() {
+    setExchangeCtrl(true);
+    setFlowId(2u);
+    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
+    if (pUnit != nullptr) {
+        nItem::E_STORAGE_TYPE t1 = pUnit->getServerStorageType();
+        createStorageListCore(t1);
+        if (mpCtrlStorage != nullptr) {
+            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
+        }
+        changePullDown();
+        mStoragePullDown.uGUIBase::cReferenceUIPullDown::update();
+        settingItem(false, true);
     } else {
-        return sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
+        changePullDown();
+        mStoragePullDown.uGUIBase::cReferenceUIPullDown::update();
+        settingItem(false, true);
     }
 }
 
@@ -820,20 +428,18 @@ nItem::E_STORAGE_TYPE uGUIItemBaggageEx::getShareUnitServerStorageType() {
 }
 
 bool uGUIItemBaggageEx::isStorageErrAnounce(uGUIItemBaggageEx::ACCESS_TYPE accessType) {
-    // Approximate from the ELF
-    if (static_cast<int>(accessType) <= 4) {
+    bool isResult = true;
+    if (accessType < ACCESS_TYPE_NUM) {
         if (mIsShareSameUnit) {
-            if (mpShareUnit != nullptr) {
-                return static_cast<uGUIItemBaggageEx*>(mpShareUnit)->isStorageErrAnounce(accessType);
-            } else {
-                return true;
+            uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
+            if (pUnit != nullptr) {
+                isResult = pUnit->isStorageErrAnounce(accessType);
             }
         } else {
-            return mIsStorageErrAnaunce[accessType];
+            isResult = mIsStorageErrAnaunce[accessType];
         }
-    } else {
-        return true;
     }
+    return isResult;
 }
 
 void uGUIItemBaggageEx::evCancelFunc(cControl::Message* msg) {
@@ -1499,21 +1105,6 @@ u32 uGUIItemBaggageEx::evSendsExMenu5(MtObject* pCaller, MtObject* pData) {
     return b2_7;
 }
 
-__attribute__((weak)) u32 uGUIItemBaggageEx::evStorageDesignationCore(MtObject* pCaller, MtObject* pData, bool isNum) {
-    DDON_STUB("uGUIItemBaggageEx::evStorageDesignationCore")
-    return {};
-}
-
-u32 uGUIItemBaggageEx::evStorageDesignation(MtObject* pCaller, MtObject* pData) {
-    evStorageDesignationCore(pCaller, pData, false);
-    return 0;
-}
-
-u32 uGUIItemBaggageEx::evStorageDesignationNum(MtObject* pCaller, MtObject* pData) {
-    evStorageDesignationCore(pCaller, pData, true);
-    return 0;
-}
-
 u32 uGUIItemBaggageEx::evSellsEx(MtObject* pCaller, MtObject* pData) {
     u32 b2_7;
     if (pData == nullptr) {
@@ -1541,6 +1132,40 @@ u32 uGUIItemBaggageEx::evSellsEx(MtObject* pCaller, MtObject* pData) {
     return b2_7;
 }
 
+__attribute__((weak)) u32 uGUIItemBaggageEx::evStorageDesignationCore(MtObject* pCaller, MtObject* pData, bool isNum) {
+    DDON_STUB("uGUIItemBaggageEx::evStorageDesignationCore")
+    return {};
+}
+
+u32 uGUIItemBaggageEx::evStorageDesignation(MtObject* pCaller, MtObject* pData) {
+    evStorageDesignationCore(pCaller, pData, false);
+    return 0;
+}
+
+u32 uGUIItemBaggageEx::evStorageDesignationNum(MtObject* pCaller, MtObject* pData) {
+    evStorageDesignationCore(pCaller, pData, true);
+    return 0;
+}
+
+void uGUIItemBaggageEx::loadItemEx() {
+    nGUIItem::cLoadCategory loadCategory;
+    loadCategory.fill(false);
+    loadCategory.setEnableCategory(mCategory, true);
+    mItemList.loadList(mStorageType, loadCategory, nGUIItem::cLoadOption(true, true, false, false), nGUIItem::cSwitchStorage(nItem::STORAGE_TYPE_INVALID, nItem::STORAGE_TYPE_INVALID));
+    if (isCatchMode()) {
+        nGUIItem::cItem pItem = static_cast<sGUIExt*>(sGUI::getInstance())->getSendItemData().mItem;
+        setPutItem(&pItem, false);
+    }
+}
+
+void uGUIItemBaggageEx::createVlistCtrl() {
+    mpCtrlV = createControl<uGUIBase::cVerticalList>(2, nullptr, 1);
+    mpCtrlV->setMessageEvent(&uGUIItemBaggageEx::evCtrlPullDownDecide, nGUIExt::TRG_DECIDE, nullptr);
+    mpCtrlV->setMessageEvent(&uGUIItemBaggageEx::evCtrlPullDownDecide, nGUIExt::MOUSE_LCLICK, nullptr);
+    mpCtrlV->setMessageEvent(&uGUIItemBaggageEx::evCtrlChangeBox, nGUIExt::TRG_START, nullptr);
+    mpCtrlV->setFocus(true);
+}
+
 u32 uGUIItemBaggageEx::evCtrlPullDownDecide(cControl::Message* msg) {
     if (msg->reason == nGUIExt::MOUSE_LCLICK) {
         setInputEvent(77u);
@@ -1550,25 +1175,13 @@ u32 uGUIItemBaggageEx::evCtrlPullDownDecide(cControl::Message* msg) {
     return 0;
 }
 
-u32 uGUIItemBaggageEx::evCtrlStorage(cControl::Message* msg) {
-    if (mInputEventId != 0) {
-        mpCtrlStorage->setCurrentPos(mpCtrlStorage->getOldPos(), false);
-    } else {
-        setInputEvent(79u);
-    }
-    return 0;
-}
-
 u32 uGUIItemBaggageEx::evCtrlChangeBox(cControl::Message* msg) {
     return this->uGUIItemBase01::evCtrlChangeBox(msg);
 }
 
-void uGUIItemBaggageEx::createVlistCtrl() {
-    mpCtrlV = createControl<uGUIBase::cVerticalList>(2, nullptr, 1);
-    mpCtrlV->setMessageEvent(&uGUIItemBaggageEx::evCtrlPullDownDecide, nGUIExt::TRG_DECIDE, nullptr);
-    mpCtrlV->setMessageEvent(&uGUIItemBaggageEx::evCtrlPullDownDecide, nGUIExt::MOUSE_LCLICK, nullptr);
-    mpCtrlV->setMessageEvent(&uGUIItemBaggageEx::evCtrlChangeBox, nGUIExt::TRG_START, nullptr);
-    mpCtrlV->setFocus(true);
+void uGUIItemBaggageEx::setWindowMouseOver() {
+    cControl* t0 = mpCtrlButton;
+    t0->addMouseTouchList(getInstance(4u, false), 0, 0u, 1u);
 }
 
 bool uGUIItemBaggageEx::exchangeStorageCatchItem() {
@@ -1583,14 +1196,53 @@ bool uGUIItemBaggageEx::exchangeCatchItem(nItem::E_STORAGE_TYPE* pTargetType, nI
     return true;
 }
 
-__attribute__((weak)) void uGUIItemBaggageEx::updateInit() {
-    DDON_STUB("uGUIItemBaggageEx::updateInit")
-    /* stub */
+void uGUIItemBaggageEx::updateInit() {
+        uGUIStorage::updateInit();
+    mStoragePullDown.deleteMsgList();
+        s32 index = 0;
+        for (u32 i = 0; i < mStorageList.length(); i++) {
+            cStorageData* pData = mStorageList.at(i);
+            if (pData != nullptr) {
+                mStoragePullDown.addMessage(getGMDMsg(pData->mData.mMsgIndex, 0), true);
+                if (mServerStorageType == pData->mData.mStorageType) {
+                    index = i;
+                }
+            }
+        }
+        mStoragePullDown.setIdx(index);
+        if (mpCtrlStorage != nullptr) {
+            mpCtrlStorage->setCurrentPos(index, false);
+        }
 }
 
-__attribute__((weak)) void uGUIItemBaggageEx::updateWait() {
-    DDON_STUB("uGUIItemBaggageEx::updateWait")
-    /* stub */
+void uGUIItemBaggageEx::updateWait() {
+    uGUIItemBase01::updateWait();
+    mStoragePullDown.update();
+    bool isAccess = true;
+    nGpCourse::E_GP_COURSE_EFFECT courseEffect = nGpCourse::GP_COURSE_EFFECT_STRAGE_EXTEND;
+    u32 msgIdx = 306;
+    cStorageData* pStorageData = getStorageData();
+    ACCESS_TYPE accessType = ACCESS_TYPE_UNKNOWN;
+    if (pStorageData != nullptr) {
+        accessType = pStorageData->mData.mType;
+    }
+    switch (accessType) {
+    case ACCESS_TYPE_EX_ACCOUNTING:
+        isAccess = false;
+        courseEffect = nGpCourse::GP_COURSE_EFFECT_STRAGE_EXTEND;
+        break;
+    case ACCESS_TYPE_BAGGAGE_ACCOUNTIONG:
+        isAccess = false;
+        courseEffect = nGpCourse::GP_COURSE_EFFECT_BAGGAGE_RENTAL01;
+        break;
+    }
+    if (!isAccess) {
+        if (!sGame::getInstance()->isChargeEffect(courseEffect) && !isStorageErrAnounce(accessType)) {
+            sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+            pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(pGUI->getMsgCommonDialog(), msgIdx), 1, nullptr, nullptr, 0, 0, true);
+            setStorageErrAnounce(accessType, true);
+        }
+    }
 }
 
 void uGUIItemBaggageEx::updateMoveItem() {
@@ -1605,53 +1257,6 @@ void uGUIItemBaggageEx::updateExit() {
     sItemManager::getInstance()->sendSortData(true);
 }
 
-void uGUIItemBaggageEx::updatePullDown() {
-    if (mStoragePullDown.mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
-        if (mStoragePullDown.mCursorIdx > -1) {
-            if (static_cast<unsigned int>(mStoragePullDown.mCursorIdx) < mStorageList.mLength) {
-                if (mStorageList.mpArray[static_cast<unsigned int>(mStoragePullDown.mCursorIdx)] != nullptr) {
-                    mServerStorageType = static_cast<cStorageData*>(mStorageList.mpArray[static_cast<unsigned int>(mStoragePullDown.mCursorIdx)])->mData.mStorageType;
-                    mpCtrlStorage->setCurrentPos(mStoragePullDown.mCursorIdx, false);
-                }
-            }
-        }
-        setExchangeCtrl(true);
-        if (mIsShareSameUnit) {
-            setFlowId(2u);
-        } else {
-            setFlowId(4u);
-        }
-        mpShareUnit->setFlowId(15u);
-    }
-    mStoragePullDown.uGUIBase::cReferenceUIPullDown::update();
-    settingItem(false, true);
-}
-
-void uGUIItemBaggageEx::updateShareWaitPullDown() {
-    mStoragePullDown.uGUIBase::cReferenceUIPullDown::update();
-    settingItem(false, true);
-}
-
-void uGUIItemBaggageEx::updateSharePullDownChange() {
-    setExchangeCtrl(true);
-    setFlowId(2u);
-    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
-    if (pUnit != nullptr) {
-        nItem::E_STORAGE_TYPE t1 = pUnit->getServerStorageType();
-        createStorageListCore(t1);
-        if (mpCtrlStorage != nullptr) {
-            mpCtrlStorage->resetItemNum(static_cast<s32>(mStorageList.mLength), static_cast<const u32*>(nullptr), 0);
-        }
-        changePullDown();
-        mStoragePullDown.uGUIBase::cReferenceUIPullDown::update();
-        settingItem(false, true);
-    } else {
-        changePullDown();
-        mStoragePullDown.uGUIBase::cReferenceUIPullDown::update();
-        settingItem(false, true);
-    }
-}
-
 void uGUIItemBaggageEx::setTitle() {
     if (mIsShareSameUnit) {
         MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 52u);
@@ -1662,40 +1267,85 @@ void uGUIItemBaggageEx::setTitle() {
     }
 }
 
-__attribute__((weak)) void uGUIItemBaggageEx::setupGuideBtn() {
-    DDON_STUB("uGUIItemBaggageEx::setupGuideBtn")
-    /* stub */
+void uGUIItemBaggageEx::setupGuideBtn() {
+    uGUIBase::cReferenceUIBtnGuide::stGuideBtnData tblItemBaggageGuide[8] = {
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_X, false, getGMDMsg(39, 0), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_START, false, getGMDMsg(56, 0), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_START, false, getGMDMsg(57, 0), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_START, false, getGMDMsg(46, 0), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_START, false, getGMDMsg(47, 0), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_GRAB_ITEM, false, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 71), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 103), nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_CHANGE_INFO_RU),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_SCM_R2)
+    };
+    uGUIBase::cReferenceUIBtnGuide::stGuideBtnData* pGuideTbl = tblItemBaggageGuide;
+    for (u32 i = 0; i < 8; ++i) {
+        mTblGuide[i].copy(pGuideTbl[i]);
+    }
+    mButtonGuide.setGuideTable(mTblGuide);
+    cGUIInstance* pInst = getInstance(4, false);
+    if (pInst) {
+        cGUIObjPolygon* pObjL = static_cast<cGUIObjPolygon*>(getObjectFromId(pInst, 3));
+        cGUIObjPolygon* pObjC = static_cast<cGUIObjPolygon*>(getObjectFromId(pInst, 4));
+        cGUIObjPolygon* pObjR = static_cast<cGUIObjPolygon*>(getObjectFromId(pInst, 5));
+        if (pObjL && pObjC && pObjR) {
+            mGuideWindowSize = pObjL->getSize().x + pObjC->getSize().x + pObjR->getSize().x;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIItemBaggageEx::setGuideBtn() {
-    DDON_STUB("uGUIItemBaggageEx::setGuideBtn")
-    /* stub */
+void uGUIItemBaggageEx::setGuideBtn() {
+    u32 bit = 0;
+    if (isWindowActive()) {
+        nGUIItem::cItem* pItem = getSelectItem();
+        if (pItem != nullptr && pItem->getItemNo() != 0) {
+            bit |= ITM_CHECK;
+        }
+        if (!isCatchMode()) {
+            nGUIItem::cItem* pItem = getSelectItem();
+            if (pItem != nullptr && pItem->getItemNo() != 0) {
+                bit |= ITM_CATCH;
+            }
+        } else {
+            bit = 0;
+        }
+        if (mStoragePullDown.mFocus) {
+            bit = 0;
+        } else if (mpShareUnit != nullptr) {
+            if (isCheckMode()) {
+                CHECK_MODE_STATE state = isCheckModeAll();
+                if (state == CHECK_MODE_STATE_ALL_CLEAR) {
+                    bit |= ITM_CHECK_ALL_CLEAR;
+                } else if (state == CHECK_MODE_STATE_ALL) {
+                    bit |= ITM_CHECK_ALL;
+                }
+            } else if (mIsShareSameUnit) {
+                bit |= ITM_TRANS_LEFT;
+            } else {
+                bit |= ITM_TRANS_RIGHT;
+            }
+            uGUIPopDetail01* pDetail = nullptr;
+            if (mIsShareSameUnit) {
+                pDetail = mpShareUnit->getPopDetail();
+            } else {
+                pDetail = mpDetail;
+            }
+            if (pDetail != nullptr && pDetail->isVisible()) {
+                if (pDetail->getMaxPageNum() > 1) {
+                    bit |= ITM_CHG_INF;
+                }
+            }
+        }
+    }
+    mButtonGuide.setDispBit(bit);
 }
 
-bool uGUIItemBaggageEx::getVListChange() {
-    return true;
-}
-
-void uGUIItemBaggageEx::setWindowMouseOver() {
-    cControl* t0 = mpCtrlButton;
-    t0->addMouseTouchList(getInstance(4u, false), 0, 0u, 1u);
-}
-
-bool uGUIItemBaggageEx::isMatrixHeightLimitOver() {
-    return true;
-}
-
-bool uGUIItemBaggageEx::isChangeRow() {
-    return true;
-}
-
-bool uGUIItemBaggageEx::isUseBaggage() {
-    return true;
-}
-
-__attribute__((weak)) void uGUIItemBaggageEx::loadItemEx() {
-    DDON_STUB("uGUIItemBaggageEx::loadItemEx")
-    /* stub */
+sItemManager::cItemBag::ITEM_CATEGORY uGUIItemBaggageEx::getTab2Category() {
+    if (mStorageType == nCharacterData::ITEM_BAG_TYPE_PL) {
+        return mCategory;
+    } else {
+        return sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
+    }
 }
 
 bool uGUIItemBaggageEx::subMenuItemSpaceSetting(MtObject* p) {
@@ -1716,9 +1366,63 @@ __attribute__((weak)) bool uGUIItemBaggageEx::subMenuItemSetting(MtObject* p) {
     return {};
 }
 
-__attribute__((weak)) bool uGUIItemBaggageEx::subMenuItemsSetting(MtObject* p) {
-    DDON_STUB("uGUIItemBaggageEx::subMenuItemsSetting")
-    return {};
+bool uGUIItemBaggageEx::subMenuItemsSetting(MtObject* p) {
+    uGUIPopCmd01* pSubMenu;
+    kindCast(pSubMenu, p);
+    if (pSubMenu == nullptr) {
+        return false;
+    }
+    uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
+    uGUIPopBase::MODE mode = uGUIPopBase::MODE_DISABLE;
+    uGUIPopBase::MODE onlineShopMenuMode = uGUIPopBase::MODE_DISABLE;
+    s32 errMsg = -1;
+    nGUIItem::cItem* pItem = getSelectItem();
+    nGUIItem::cItem& tmpItem = static_cast<sGUIExt*>(sGUI::getInstance())->getTmpItem();
+    nGUIItem::cItemList& tmpItemList = static_cast<sGUIExt*>(sGUI::getInstance())->getTmpItemList();
+    if (mpShareUnit != nullptr && pUnit != nullptr) {
+    bool isAccess = false;
+    bool isSellOther = true;
+    bool isSell = true;
+    cStorageData* pStorageData = getStorageData();
+    ACCESS_TYPE accessType = ACCESS_TYPE_UNKNOWN;
+    if (pStorageData != nullptr) {
+        accessType = pStorageData->mData.mType;
+        getStorageAccessStatus(accessType, mode, onlineShopMenuMode, errMsg, isAccess, isSellOther);
+    }
+    pStorageData = pUnit->getStorageData();
+    accessType = ACCESS_TYPE_UNKNOWN;
+    if (pStorageData != nullptr) {
+        accessType = pStorageData->mData.mType;
+    }
+    getStorageAccessStatus(accessType, mode, onlineShopMenuMode, errMsg, isAccess, isSell);
+    tmpItem.copy(*pItem);
+    tmpItem.setToSlotNo(-1);
+    tmpItem.setLimitNumToStorage(0);
+    tmpItem.setLimitNumToBag(0);
+    setExchangeCtrl(false);
+    mpShareUnit->setExchangeCtrl(false);
+    mpShareUnit->setFlowId(6);
+    if (!isAccess) {
+        mode = uGUIPopBase::MODE_DISABLE;
+    } else {
+        MtTypedArray<nGUIItem::cItem> checkList(mItemList.getCheckItemList());
+        checkAddListMaxNum(pUnit->getServerStorageType(), &checkList, &errMsg);
+        mode = errMsg != -1 ? uGUIPopBase::MODE_DISABLE : uGUIPopBase::MODE_DEFAULT;
+    }
+    mFromBag = mServerStorageType;
+    mToBag = pUnit->getServerStorageType();
+    if (mIsShareSameUnit) {
+        pSubMenu->addItem(this, getGMDMsg(54, 0), &uGUIItemBaggageEx::evSendsEx, &mItemList, mode, errMsg);
+    } else {
+        pSubMenu->addItem(this, getGMDMsg(55, 0), &uGUIItemBaggageEx::evSendsEx, &mItemList, mode, errMsg);
+    }
+    pSubMenu->addItem(this, getGMDMsg(67, 0), &uGUIItemBaggageEx::evStorageDesignation, &mItemList, uGUIPopBase::MODE_DEFAULT, -1);
+    pSubMenu->addItem(this, getGMDMsg(48, 0), &uGUIItemBase01::evOnlineShop, nullptr, onlineShopMenuMode, -1);
+    if (isSellOther) {
+        pSubMenu->addItem(this, getGMDMsg(16, 0), &uGUIItemBaggageEx::evSellsEx, &mItemList, uGUIPopBase::MODE_DEFAULT, -1);
+    }
+    }
+    return true;
 }
 
 u32 uGUIItemBaggageEx::getToggleType() {
@@ -1729,9 +1433,16 @@ u32 uGUIItemBaggageEx::getToggleSwitchMsg() {
     return 108;
 }
 
-__attribute__((weak)) uGUIItemBase01* uGUIItemBaggageEx::createShareUnit() {
-    DDON_STUB("uGUIItemBaggageEx::createShareUnit")
-    return nullptr;
+uGUIItemBase01* uGUIItemBaggageEx::createShareUnit() {
+    uGUIItemBaggageEx* pUnit = nullptr;
+    if (mpShareUnit == nullptr) {
+        pUnit = new (16u) uGUIItemBaggageEx(mShareUnitStartStorage);
+        mpShareUnit = pUnit;
+        if (pUnit != nullptr) {
+            pUnit->mIsShareSameUnit = true;
+        }
+    }
+    return pUnit;
 }
 
 u8 uGUIItemBaggageEx::getRowEx() {
@@ -1770,39 +1481,28 @@ __attribute__((weak)) void uGUIItemBaggageEx::createStorageListCore(nItem::E_STO
     /* stub */
 }
 
-__attribute__((weak)) void uGUIItemBaggageEx::setupPullDown() {
-    DDON_STUB("uGUIItemBaggageEx::setupPullDown")
-    /* stub */
+const MtDTI& uGUIItemBaggageEx::getDTI() const {
+    return uGUIItemBaggageEx::DTI;
 }
 
-__attribute__((weak)) void uGUIItemBaggageEx::changePullDown() {
-    DDON_STUB("uGUIItemBaggageEx::changePullDown")
-    /* stub */
+bool uGUIItemBaggageEx::isMatrixHeightLimitOver() {
+    return true;
 }
 
-inline uGUIItemBaggageEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool uGUIItemBaggageEx::getVListChange() {
+    return true;
+}
 
-uGUIItemBaggageEx::MyDTI uGUIItemBaggageEx::DTI("uGUIItemBaggageEx", &::uGUIStorage::DTI, 6720ul, 0u, 0u);
+bool uGUIItemBaggageEx::isChangeRow() {
+    return true;
+}
 
-MtObject* uGUIItemBaggageEx::MyDTI::newInstance() const {
-    return new (16u) uGUIItemBaggageEx;
+bool uGUIItemBaggageEx::isUseBaggage() {
+    return true;
 }
 
 const MtDTI& uGUIItemBaggageEx::cStorageData::getDTI() const {
     return uGUIItemBaggageEx::cStorageData::DTI;
-}
-
-void* uGUIItemBaggageEx::cStorageData::operator new(size_t sz, u32 align) {
-    return uGUIItemBaggageEx::cStorageData::getAllocator()->memAlloc(sz, align, uGUIItemBaggageEx::cStorageData::DTI.getID());
-}
-
-inline uGUIItemBaggageEx::cStorageData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIItemBaggageEx::cStorageData::MyDTI uGUIItemBaggageEx::cStorageData::DTI("uGUIItemBaggageEx::cStorageData", &::cUIObject::DTI, 24ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIItemBaggageEx::cStorageData::MyDTI::newInstance() const {
-    DDON_STUB("uGUIItemBaggageEx::cStorageData::MyDTI::newInstance")
-    return nullptr;
 }
 
 template MtTypedArray<uGUIItemBaggageEx::cStorageData>::~MtTypedArray();

@@ -158,6 +158,15 @@ inline void nCaplink::LoginReqCtx::setUniqueId(MT_CTSTR unique_id) {
     mUniqueId = unique_id;
 }
 
+inline nCaplink::LoginReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::LoginReqCtx::JsonParser::setParent(nCaplink::LoginReqCtx* parent) {
+    // unproven
+    mpParent = parent;
+}
+
 inline void* nCaplink::LoginReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::LoginReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::LoginReqCtx::DTI.::MtDTI::mID);
 }

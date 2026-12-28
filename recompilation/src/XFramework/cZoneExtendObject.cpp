@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cZoneExtendObject::getDTI() const {
-    return cZoneExtendObject::DTI;
+inline cZoneExtendObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneExtendObject::MyDTI cZoneExtendObject::DTI("cZoneExtendObject", &::nZone::cAllocaterIntermediate::DTI, 16ul, 0u, 0u);
+
+MtObject* cZoneExtendObject::MyDTI::newInstance() const {
+    return new (16u) cZoneExtendObject;
 }
 
 cZoneExtendObject::cZoneExtendObject() {
@@ -25,11 +29,7 @@ void cZoneExtendObject::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpOwner", reinterpret_cast<MtObject* *>(&mpOwner), 19u, 0u);
 }
 
-inline cZoneExtendObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneExtendObject::MyDTI cZoneExtendObject::DTI("cZoneExtendObject", &::nZone::cAllocaterIntermediate::DTI, 16ul, 0u, 0u);
-
-MtObject* cZoneExtendObject::MyDTI::newInstance() const {
-    return new (16u) cZoneExtendObject;
+const MtDTI& cZoneExtendObject::getDTI() const {
+    return cZoneExtendObject::DTI;
 }
 

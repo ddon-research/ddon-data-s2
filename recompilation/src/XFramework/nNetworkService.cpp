@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetwork::Context::getDTI() const {
-    return nNetwork::Context::DTI;
+inline nNetwork::Context::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::Context::MyDTI nNetwork::Context::DTI("nNetwork::Context", &::MtObject::DTI, 632ul, 0u, 0u);
+
+MtObject* nNetwork::Context::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::Context;
 }
 
 nNetwork::Context::Context() {
@@ -44,12 +48,32 @@ nNetwork::Context::Context() {
     mReqFinal = 0;
 }
 
+void nNetwork::Context::reset() {
+    if (mpContext != nullptr) {
+        delete mpContext;
+        mpContext = nullptr;
+    }
+    mpFriendList = nullptr;
+    memset(&mServiceError, 0, sizeof(mServiceError));
+    mReqStart = 0;
+    mReqFinal = 0;
+    mStart = false;
+    mFinal = false;
+    mIsFriendListChange = false;
+    mIsSignInChange = false;
+    mInviteState = INVITE_NOT_ACCEPT;
+    memset(&mInviteSessionInfo, 0, sizeof(mInviteSessionInfo) + sizeof(mInviteError));
+    if (mState != STATE_NULL) {
+        sNetwork::getInstance()->notifyServiceStateChange(mUserIndex, mState = STATE_NULL, nullptr);
+    }
+}
+
 nNetwork::Context::~Context() {
 }
 
 void nNetwork::Context::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "Bootup", static_cast<MT_MFUNC>(&::nNetwork::Context::bootup), 10u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Shutdown", static_cast<MT_MFUNC>(&::nNetwork::Context::shutdown), 10u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Bootup", static_cast<MT_MFUNC>(&::nNetwork::Context::bootup), 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Shutdown", static_cast<MT_MFUNC>(&::nNetwork::Context::shutdown), 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mState", &mState, 3u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mService", &mService, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mOption", &mOption, 0u, 0u);
@@ -63,40 +87,6 @@ void nNetwork::Context::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mInviteState", &mInviteState, 3u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mpContext", reinterpret_cast<MtObject* *>(&mpContext), 3u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mpFriendList", reinterpret_cast<MtObject* *>(&mpFriendList), 3u, 0u);
-}
-
-MtUI* nNetwork::Context::createUI(MtProperty& prop) {
-    return this->::MtObject::createUI(prop);
-}
-
-__attribute__((weak)) void nNetwork::Context::move() {
-    DDON_STUB("nNetwork::Context::move")
-    /* stub */
-}
-
-void nNetwork::Context::reset() {
-    // Approximate from the ELF
-    if (mpContext != nullptr) {
-        delete mpContext;
-        mpContext = nullptr;
-    }
-    ::memset(static_cast<void*>(&mInviteSessionInfo), 0, 532ul);
-    mServiceError.mNative = 0;
-    mServiceError.mNo = 0;
-    mServiceError.mCause = 0;
-    mpFriendList = nullptr;
-    mStart = false;
-    mFinal = false;
-    mIsFriendListChange = false;
-    mIsSignInChange = false;
-    mInviteState = 0;
-    mReqStart = 0;
-    mReqFinal = 0;
-    if (mState == 0) {
-        return;
-    }
-    mState = 0;
-    (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 0, static_cast<const MtNetError*>(nullptr));
 }
 
 void nNetwork::Context::bootup() {
@@ -143,6 +133,86 @@ void nNetwork::Context::shutdown() {
         }
         mState = 5;
         (::sNetwork::mpInstance)->::sNetwork::notifyServiceStateChange(mUserIndex, 5, static_cast<const MtNetError*>(nullptr));
+    }
+}
+
+MtUI* nNetwork::Context::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
+}
+
+void nNetwork::Context::move() {
+    mIsFriendListChange = false;
+    mIsSignInChange = false;
+    if (mpContext != nullptr) {
+        mpContext->move();
+        if (mpContext->isFatal()) {
+            mStart = false;
+            if (mState != STATE_ERROR) {
+                MtNetError err;
+                mpContext->getFatal(&err);
+                if (static_cast<u32>(mState - STATE_SHUTDOWN) >= 2) {
+                    if (mpContext != nullptr) {
+                        mpContext->isFatal();
+                    }
+                    mServiceError = err;
+                    mState = STATE_ERROR;
+                    sNetwork::getInstance()->notifyServiceStateChange(mUserIndex, STATE_ERROR, &err);
+                }
+            }
+            if (static_cast<u32>(mInviteState - INVITE_IN_PROGRESS) <= 1) {
+                MtNetError err;
+                mpContext->getFatal(&err);
+                mInviteState = INVITE_FAILURE;
+                mInviteError = err;
+            }
+        }
+        if (mIsSignInChange) {
+            if (static_cast<u32>(mInviteState - INVITE_IN_PROGRESS) <= 1) {
+                if (mpContext->getSignInLevel() == 1) {
+                    mInviteState = INVITE_FAILURE;
+                    mInviteError = mSignInError;
+                }
+                if (mpContext->getSignInLevel() == 0) {
+                    mInviteState = INVITE_NOT_ACCEPT;
+                    memset(&mInviteSessionInfo, 0, sizeof(mInviteSessionInfo) + sizeof(mInviteError));
+                }
+            }
+        }
+    }
+    switch (mState) {
+    case STATE_BOOTUP:
+        if (mReqStart == 0) {
+            mpContext->reqStart(&mReqStart, mReqLevel);
+            mFinal = true;
+        }
+        break;
+    case STATE_ERROR:
+        tryFinal();
+        break;
+    case STATE_SHUTDOWN:
+        tryFinal();
+        if (!mFinal) {
+            if (mpContext != nullptr) {
+                delete mpContext;
+                mpContext = nullptr;
+            }
+            memset(&mInviteSessionInfo, 0, sizeof(mInviteSessionInfo) + sizeof(mInviteError));
+            mServiceError.mNative = 0;
+            mServiceError.mNo = 0;
+            mServiceError.mCause = 0;
+            mpFriendList = nullptr;
+            mStart = false;
+            mFinal = false;
+            mIsFriendListChange = false;
+            mIsSignInChange = false;
+            mInviteState = INVITE_NOT_ACCEPT;
+            mReqStart = 0;
+            mReqFinal = 0;
+            if (mState != STATE_NULL) {
+                sNetwork::getInstance()->notifyServiceStateChange(mUserIndex, mState = STATE_NULL, nullptr);
+            }
+        }
+        break;
     }
 }
 
@@ -519,6 +589,25 @@ void nNetwork::Context::updateServiceState(s32 level, MtNetError* net_err) {
 void nNetwork::Context::onNtcDestruct() {
 }
 
+void nNetwork::Context::onNtcFriendListChange(MtNetFriendList* friend_list) {
+    mIsFriendListChange = true;
+    mpFriendList = friend_list;
+}
+
+void nNetwork::Context::onNtcInviteAccept() {
+    mInviteState = 1;
+}
+
+void nNetwork::Context::onNtcInviteAcceptSucceed(MtNetSessionInfo* info) {
+    mInviteState = 2;
+    ::memcpy(static_cast<void*>(&mInviteSessionInfo), static_cast<const void*>(info), 520ul);
+}
+
+void nNetwork::Context::onNtcInviteAcceptFail(MtNetError* net_err) {
+    mInviteState = 3;
+    mInviteError = *net_err;
+}
+
 void nNetwork::Context::onNtcSignInChange(s32 sign_in_level, MtNetError* net_err) {
     mIsSignInChange = true;
     (::sNetwork::mpInstance)->::sNetwork::procError(net_err);
@@ -556,25 +645,6 @@ void nNetwork::Context::onNtcSignInChange(s32 sign_in_level, MtNetError* net_err
     }
 }
 
-void nNetwork::Context::onNtcFriendListChange(MtNetFriendList* friend_list) {
-    mIsFriendListChange = true;
-    mpFriendList = friend_list;
-}
-
-void nNetwork::Context::onNtcInviteAccept() {
-    mInviteState = 1;
-}
-
-void nNetwork::Context::onNtcInviteAcceptSucceed(MtNetSessionInfo* info) {
-    mInviteState = 2;
-    ::memcpy(static_cast<void*>(&mInviteSessionInfo), static_cast<const void*>(info), 520ul);
-}
-
-void nNetwork::Context::onNtcInviteAcceptFail(MtNetError* net_err) {
-    mInviteState = 3;
-    mInviteError = *net_err;
-}
-
 void nNetwork::Context::onAnsStartSucceed(u32 req_seq, s32 sign_in_level) {
     mReqStart = 0;
     mStart = true;
@@ -600,12 +670,8 @@ void nNetwork::Context::onAnsFinalize(u32 req_seq) {
     mFinal = false;
 }
 
-inline nNetwork::Context::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::Context::MyDTI nNetwork::Context::DTI("nNetwork::Context", &::MtObject::DTI, 632ul, 0u, 0u);
-
-MtObject* nNetwork::Context::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::Context;
+const MtDTI& nNetwork::Context::getDTI() const {
+    return nNetwork::Context::DTI;
 }
 
 inline void nNetwork::Context::init() {

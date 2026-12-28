@@ -29,6 +29,7 @@
 #include "nKeyCommand.h"
 #include "../../generated/shared/nSound.constants.h"
 #include "rAttackParam.h"
+#include "rCollGeom.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "sArchiveManager.h"
@@ -65,8 +66,12 @@ nKeyCommand::stKeyCommandForFunction Job08FuncCommandTbl[1] = {
     {-1, 0, 0, static_cast<nKeyCommand::KEY_CMD_FUNC_SP>(4294967295), 255},
 };
 
-const MtDTI& cpJob08::getDTI() const {
-    return cpJob08::DTI;
+inline cpJob08::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJob08::MyDTI cpJob08::DTI("cpJob08", &::cpJobBase::DTI, 184ul, 0u, 0u);
+
+MtObject* cpJob08::MyDTI::newInstance() const {
+    return new (16u) cpJob08;
 }
 
 void* cpJob08::operator new(size_t sz, u32 align) {
@@ -113,6 +118,17 @@ cpJob08::~cpJob08() {
     mpShlCommonSe = nullptr;
 }
 
+void cpJob08::updateEfcHandle() {
+    if (mpEfcElement == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcElement)) {
+        return;
+    }
+    mpEfcElement->mpOwner = nullptr;
+    mpEfcElement = nullptr;
+}
+
 void cpJob08::setup() {
     this->cpJobBase::setup();
 }
@@ -146,20 +162,36 @@ void cpJob08::reset() {
     mpEfcElement = nullptr;
 }
 
-__attribute__((weak)) void cpJob08::update() {
-    DDON_STUB("cpJob08::update")
-    /* stub */
-}
-
-void cpJob08::updateEfcHandle() {
-    if (mpEfcElement == nullptr) {
-        return;
+void cpJob08::update() {
+    cpJobBase::update();
+    bool isDrawElement = false;
+    u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+    if (mpHuman->getContextInterface().isCustomWork(1)) {
+        if (actNo == 3 || actNo == 4 || actNo == 11 || actNo == 12 || actNo == 14 || actNo == 15) {
+            isDrawElement = true;
+        } else {
+            isDrawElement = mpHuman->isFootWork();
+        }
     }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcElement)) {
-        return;
+    if (mpEfcElement == nullptr && isDrawElement) {
+        rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+        sEffectExt::EfcParam param;
+        param.setParent(mpHuman, -1);
+        param.setMaterialFlag(static_cast<sEffectExt*>(sEffect::getInstance())->getEnchantAttributeBit(mpHuman));
+        mpEfcElement = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 4, 11, param, mpHuman);
+    } else if (mpEfcElement != nullptr && !isDrawElement) {
+        if (mpEfcElement != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcElement, 4u);
+            mpEfcElement = nullptr;
+        }
+        rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+        sEffectExt::EfcParam param;
+        param.setParent(mpHuman, -1);
+        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 4, 12, param, mpHuman);
     }
-    mpEfcElement->mpOwner = nullptr;
-    mpEfcElement = nullptr;
+    if (mpHuman->isObjStatusOld(1)) {
+        mAirHealCnt = 0;
+    }
 }
 
 void cpJob08::setupJobData() {
@@ -223,14 +255,98 @@ void cpJob08::setupCustomData(u32 csId, u32 index) {
     }
 }
 
-__attribute__((weak)) void cpJob08::lockOnDamageAdjust(u8 bowNetBit) {
-    DDON_STUB("cpJob08::lockOnDamageAdjust")
-    /* stub */
+void cpJob08::lockOnDamageAdjust(u8 bowNetBit) {
+    f32 atkrate = 0.0f;
+    f32 healrate = 0.0f;
+    f32 ocdrate = 0.0f;
+    
+    if ((bowNetBit & 0x1) != 0) {
+        this->mSlaveLockOnStep = nHumanBow::MGC_BOW_CHARGE_0;
+        atkrate = this->mpHuman->getJobAdjustParam(5);
+        healrate = this->mpHuman->getJobAdjustParam(9);
+    } else if ((bowNetBit & 0x2) != 0) {
+        this->mSlaveLockOnStep = nHumanBow::MGC_BOW_CHARGE_1;
+        atkrate = this->mpHuman->getJobAdjustParam(6);
+        healrate = this->mpHuman->getJobAdjustParam(10);
+    } else if ((bowNetBit & 0x4) != 0) {
+        this->mSlaveLockOnStep = nHumanBow::MGC_BOW_CHARGE_2;
+        atkrate = this->mpHuman->getJobAdjustParam(7);
+        healrate = this->mpHuman->getJobAdjustParam(11);
+    }
+    
+    if ((bowNetBit & 0x8) != 0) {
+        this->mSlaveLockOnStep = nHumanBow::MGC_BOW_CHARGE_JUST;
+        atkrate = this->mpHuman->getJobAdjustParam(8);
+        healrate = this->mpHuman->getJobAdjustParam(12);
+    }
+    
+    if ((bowNetBit & 0x10) != 0) {
+        ocdrate = atkrate;
+    }
+    
+    if (this->mpHuman->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_01) > nHuman::HM_SKILL_LV_NONE) {
+        atkrate += this->mpHuman->getJobAdjustParam(13);
+    }
+    
+    if (this->mpHuman->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_02) > nHuman::HM_SKILL_LV_NONE) {
+        healrate += this->mpHuman->getJobAdjustParam(14);
+    }
+    
+    if ((bowNetBit & 0x40) != 0 && (bowNetBit & 0x8) != 0) {
+        s32 ab_lv;
+        s32 ab_param;
+        if (this->mpHuman->getContextPlayerInfo() != nullptr &&
+            this->mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0374, ab_lv, ab_param, 0)) {
+            atkrate += (static_cast<f32>(ab_param) / 100.0f) - 1.0f;
+        }
+    }
+    
+    if ((bowNetBit & 0x80) != 0 && (bowNetBit & 0x8) != 0) {
+        s32 ab_lv;
+        s32 ab_param;
+        if (this->mpHuman->getContextPlayerInfo() != nullptr &&
+            this->mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0375, ab_lv, ab_param, 0)) {
+            healrate += (static_cast<f32>(ab_param) / 100.0f) - 1.0f;
+        }
+    }
+    
+    this->mpHuman->getKeepAtkAdjustPtr()->setMgcBowAdjust(atkrate, healrate, ocdrate);
 }
 
-__attribute__((weak)) void cpJob08::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpJob08::makeShlDamageAttackInfo")
-    /* stub */
+void cpJob08::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
+    u32 adjUid = pHitInfo->mCommonInfo.mAtkAdjustUniqueId;
+    pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_ABILITY, mpHuman->getKeepAtkAdjustPtr()->getMgcBowAdjust(adjUid, 0));
+    pHitInfo->mBlowShrinkDmInfo.addShrinkAttackAdj(nObjCollision::SHRINK_ATTACK_ADJ_ABILITY, mpHuman->getKeepAtkAdjustPtr()->getMgcBowAdjust(adjUid, 0));
+    pHitInfo->mBlowShrinkDmInfo.addBlowAttackAdj(nObjCollision::BLOW_ATTACK_ADJ_ABILITY, mpHuman->getKeepAtkAdjustPtr()->getMgcBowAdjust(adjUid, 0));
+    pHitInfo->mBlowShrinkDmInfo.addDownAttackAdj(nObjCollision::DOWN_ATTACK_ADJ_ABILITY, mpHuman->getKeepAtkAdjustPtr()->getMgcBowAdjust(adjUid, 0));
+    pHitInfo->mBlowShrinkDmInfo.addShakeAttackAdj(nObjCollision::SHAKE_ATTACK_ADJ_ABILITY, mpHuman->getKeepAtkAdjustPtr()->getMgcBowAdjust(adjUid, 0));
+    for (u32 i = 0; i < 31; i++) {
+        cOcdDamageInfo::stDamageData* pOcd = pHitInfo->mOcdDamageInfo.getOcdDataFromIndex(i);
+        if (pOcd) {
+            pOcd->addOcdAttackAdj(nObjCollision::OCD_ATTACK_ADJ_ABILITY, mpHuman->getKeepAtkAdjustPtr()->getMgcBowAdjust(adjUid, 2));
+        }
+    }
+    if (pHitInfo->mCommonInfo.mpAttackParam && pHitInfo->mCommonInfo.mpAttackParam->mAttackID == 16) {
+        f32 baseStamina = mpHuman->getJobAdjustParam(35);
+        f32 adj = (mCs12Stamina / baseStamina - 1.0f) * 0.5f + 1.0f;
+        if (adj > mpHuman->getJobAdjustParam(36)) {
+            adj = mpHuman->getJobAdjustParam(36);
+        }
+        if (adj > 0.0f) {
+            pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_ABILITY, adj);
+        }
+    }
+    if (pHitInfo->mCommonInfo.mpAttackParam && pHitInfo->mCommonInfo.mpAttackParam->mAttackID == 69) {
+        uDDOModel* pAttackTarget = pHitInfo->mCommonInfo.mpDfdModel;
+        if (pAttackTarget && (pAttackTarget->isEnemy() || pAttackTarget->isHumanEnemy())) {
+            if (pHitInfo->mCommonInfo.mpDfdCollGeom->mLayer == 33 || pHitInfo->mCommonInfo.mpDfdCollGeom->mLayer == 35 || pHitInfo->mCommonInfo.mpDfdCollGeom->mLayer == 37 || pHitInfo->mCommonInfo.mpDfdCollGeom->mLayer == 39) {
+                f32 adj_hp = mpHuman->getJobAdjustParam(39) - 1.0f;
+                f32 adj_shrink = mpHuman->getJobAdjustParam(40) - 1.0f;
+                pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_ABILITY, adj_hp);
+                pHitInfo->mBlowShrinkDmInfo.addShrinkAttackAdj(nObjCollision::SHRINK_ATTACK_ADJ_ABILITY, adj_shrink);
+            }
+        }
+    }
 }
 
 void cpJob08::makeHealedAttackInfo(cHitInfoAfter* pHitInfo) {
@@ -264,11 +380,7 @@ void cpJob08::callbackAttack(cHitInfo* pHitInfo) {
     nDDOUtility::requestOnTutorialFlg(38);
 }
 
-inline cpJob08::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpJob08::MyDTI cpJob08::DTI("cpJob08", &::cpJobBase::DTI, 184ul, 0u, 0u);
-
-MtObject* cpJob08::MyDTI::newInstance() const {
-    return new (16u) cpJob08;
+const MtDTI& cpJob08::getDTI() const {
+    return cpJob08::DTI;
 }
 

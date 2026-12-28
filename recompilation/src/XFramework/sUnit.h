@@ -536,6 +536,10 @@ inline cUnit* sUnit::getTopUnit(MOVE_LINE n) {
     return mMoveLine[n].mpTop;
 }
 
+inline bool sUnit::isPause(MOVE_LINE n) {
+    return mMoveLine[n].isPause();
+}
+
 inline void* sUnit::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sUnit::DTI)->memAlloc(sz, align, ::sUnit::DTI.::MtDTI::mID);
 }

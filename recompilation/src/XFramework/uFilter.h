@@ -2190,6 +2190,11 @@ inline void* uVolumeNoiseFilter::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uBloomFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uBloomFilter::DTI);
+}
+
 inline uColorCorrectFilter::Params* uColorCorrectFilter::ColorCorrectParam::getCorrectorParams(u32 index) {
     return &mParams[index];
 }
@@ -2210,6 +2215,37 @@ inline void uColorCorrectFilter::Params::setType(u32 type) {
     mType = type;
 }
 
+inline MtAllocator* uColorFogFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uColorFogFilter::DTI);
+}
+
+inline MtAllocator* uCrossFadeFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCrossFadeFilter::DTI);
+}
+
+inline f32 uDOFFilter::getFarBlurLimit() {
+    return mFarBlurLimit;
+}
+
+inline f32 uDOFFilter::getNearBlurLimit() {
+    return mNearBlurLimit;
+}
+
+inline void uDOFFilter::setFarBlurLimit(f32 f) {
+    mFarBlurLimit = f;
+}
+
+inline void uDOFFilter::setNearBlurLimit(f32 f) {
+    mNearBlurLimit = f;
+}
+
+inline MtAllocator* uEdgeAntiAliasingFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uEdgeAntiAliasingFilter::DTI);
+}
+
 inline void uFilter::setPass(uFilter::PASS pass) {
     // unproven
     mPass = pass;
@@ -2220,11 +2256,69 @@ inline void uFilter::setPriority(u32 pri) {
     mPriority = pri;
 }
 
+inline void uFilter::setScreenLayer(u32 layer) {
+    mScreenLayer = layer;
+}
+
+inline MtAllocator* uFishEyeFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uFishEyeFilter::DTI);
+}
+
 inline bool uGodRaysFilter::isOcclusionFactorEnable() {
     if (mParam.mOcclusionAlphaEnable || mParam.mOcclusionBlurWidthEnable) {
         return true;
     }
     return false;
+}
+
+inline void uGodRaysFilter::setColor(const MtVector4& value) {
+    mParam.mColor = value;
+}
+
+inline void uGodRaysFilter::setDirection(const MtVector3& direction) {
+    mParam.mDirection = direction;
+}
+
+inline void uGodRaysFilter::setGamma(const f32& value) {
+    mParam.mGamma = value;
+}
+
+inline void uGodRaysFilter::setScale(const f32& value) {
+    mParam.mScale = value;
+}
+
+inline MtAllocator* uImagePlaneFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uImagePlaneFilter::DTI);
+}
+
+inline void uImagePlaneFilter::setBlendType(uImagePlaneFilter::BLEND_TYPE type) {
+    mBlendType = type;
+}
+
+inline void uImagePlaneFilter::setColor(const MtVector4& c) {
+    mColor = c;
+}
+
+inline MtAllocator* uLightScatteringFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uLightScatteringFilter::DTI);
+}
+
+inline MtAllocator* uMotionBlurFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uMotionBlurFilter::DTI);
+}
+
+inline MtAllocator* uTVNoiseFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uTVNoiseFilter::DTI);
+}
+
+inline MtAllocator* uTangentBlurFilter::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uTangentBlurFilter::DTI);
 }
 
 inline void uBloomFilter::operator delete(void* p_addr) {

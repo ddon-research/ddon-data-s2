@@ -74,6 +74,15 @@ inline void* cParabolicMoveCtrl::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cParabolicMoveCtrl::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cParabolicMoveCtrl::DTI);
+}
+
+inline bool cParabolicMoveCtrl::isEnd() const {
+    return mIsEnd;
+}
+
 inline void* cParabolicMoveCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cParabolicMoveCtrl::DTI)->memAlloc(sz, align, ::cParabolicMoveCtrl::DTI.::MtDTI::getID());
 }

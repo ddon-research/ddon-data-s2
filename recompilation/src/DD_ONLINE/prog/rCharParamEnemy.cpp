@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCharParamEnemy::getDTI() const {
-    return rCharParamEnemy::DTI;
+inline rCharParamEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCharParamEnemy::MyDTI rCharParamEnemy::DTI("rCharParamEnemy", &::cResource::DTI, 128ul, 0u, 0u);
+
+MtObject* rCharParamEnemy::MyDTI::newInstance() const {
+    return new (16u) rCharParamEnemy;
 }
 
 rCharParamEnemy::~rCharParamEnemy() {
@@ -30,10 +34,6 @@ rCharParamEnemy::~rCharParamEnemy() {
     }
     delete mpCharParamEnemy;
     mpCharParamEnemy = nullptr;
-}
-
-MT_CTSTR rCharParamEnemy::getExt() const {
-    return "cpe";
 }
 
 void rCharParamEnemy::createProperty(MtPropertyList& s) {
@@ -203,11 +203,11 @@ bool rCharParamEnemy::save(MtStream& out) {
     return true;
 }
 
-inline rCharParamEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCharParamEnemy::getDTI() const {
+    return rCharParamEnemy::DTI;
+}
 
-rCharParamEnemy::MyDTI rCharParamEnemy::DTI("rCharParamEnemy", &::cResource::DTI, 128ul, 0u, 0u);
-
-MtObject* rCharParamEnemy::MyDTI::newInstance() const {
-    return new (16u) rCharParamEnemy;
+MT_CTSTR rCharParamEnemy::getExt() const {
+    return "cpe";
 }
 

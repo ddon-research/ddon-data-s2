@@ -196,6 +196,14 @@ inline void* rOutlineParamList::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cOutlineParam::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cOutlineParam::DTI);
+}
+
+inline void* cOutlineParam::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cOutlineParam::DTI.::MtDTI::getID());
+}
+
 inline void cOutlineCtrl::request(const cOutlineParam* pNew) {
     if (this->mpRequestParam != nullptr) {
         if (pNew->mPriority >= this->mpRequestParam->mPriority) {

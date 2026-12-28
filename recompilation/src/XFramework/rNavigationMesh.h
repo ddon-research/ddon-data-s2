@@ -335,6 +335,22 @@ inline MtAllocator* rNavigationMesh::nodeData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::rNavigationMesh::nodeData::DTI);
 }
 
+inline s32 rNavigationMesh::nodeData::getIndex() {
+    return mIndex;
+}
+
+inline u32 rNavigationMesh::nodeData::getNodeOfPolygon() {
+    return mPolygonArea.mNumberOfIndex;
+}
+
+inline u32 rNavigationMesh::nodeData::getNumberOfLink() {
+    return mNumberOfLink;
+}
+
+inline u32 rNavigationMesh::nodeData::getPortal(u32 index) {
+    return mpLinkInformation[index].mPortalNumber;
+}
+
 inline void* rNavigationMesh::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rNavigationMesh::DTI)->memAlloc(sz, align, ::rNavigationMesh::DTI.::MtDTI::mID);
 }

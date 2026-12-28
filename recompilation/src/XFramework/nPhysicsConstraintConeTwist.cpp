@@ -19,13 +19,13 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nPhysics::Constraint::ConeTwist::CalculateAxisAndError(nPhysics::CONSTRAINT& constraint, const nPhysics::RIGID_BODY_DATA& rigid_body1, const nPhysics::RIGID_BODY_DATA& rigid_body2, MtFloat4A& output_angle_error, MtFloat4A& output_velocity_error) {
-    DDON_STUB("nPhysics::Constraint::ConeTwist::CalculateAxisAndError")
-    /* stub */
-}
+inline nPhysics::Constraint::ConeTwist::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nPhysics::Constraint::ConeTwist::getDTI() const {
-    return nPhysics::Constraint::ConeTwist::DTI;
+nPhysics::Constraint::ConeTwist::MyDTI nPhysics::Constraint::ConeTwist::DTI("nPhysics::Constraint::ConeTwist", &::nPhysics::Constraint::BallJoint::DTI, 120ul, 0u, 0u);
+
+MtObject* nPhysics::Constraint::ConeTwist::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(ConeTwist::DTI)->memAlloc(sizeof(ConeTwist), 16u, ConeTwist::DTI.getID())) ConeTwist;
 }
 
 nPhysics::Constraint::ConeTwist::~ConeTwist() {
@@ -58,13 +58,13 @@ void nPhysics::Constraint::ConeTwist::setAdditionalRelativeVelocity(const MtVect
     mConeTwistInstance->setAdditionalRelativeVelocity(angular_velocity);
 }
 
-inline nPhysics::Constraint::ConeTwist::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) void nPhysics::Constraint::ConeTwist::CalculateAxisAndError(nPhysics::CONSTRAINT& constraint, const nPhysics::RIGID_BODY_DATA& rigid_body1, const nPhysics::RIGID_BODY_DATA& rigid_body2, MtFloat4A& output_angle_error, MtFloat4A& output_velocity_error) {
+    DDON_STUB("nPhysics::Constraint::ConeTwist::CalculateAxisAndError")
+    /* stub */
+}
 
-nPhysics::Constraint::ConeTwist::MyDTI nPhysics::Constraint::ConeTwist::DTI("nPhysics::Constraint::ConeTwist", &::nPhysics::Constraint::BallJoint::DTI, 120ul, 0u, 0u);
-
-MtObject* nPhysics::Constraint::ConeTwist::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(ConeTwist::DTI)->memAlloc(sizeof(ConeTwist), 16u, ConeTwist::DTI.getID())) ConeTwist;
+const MtDTI& nPhysics::Constraint::ConeTwist::getDTI() const {
+    return nPhysics::Constraint::ConeTwist::DTI;
 }
 
 inline nPhysics::Constraint::ConeTwist::ConeTwist() : nPhysics::Constraint::BallJoint(nPhysics::CONSTRAINT::TYPE_CONE_TWIST) {

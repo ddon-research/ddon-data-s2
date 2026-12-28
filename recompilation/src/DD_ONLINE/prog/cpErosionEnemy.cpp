@@ -52,93 +52,652 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTentacleInfo::getDTI() const {
-    return cTentacleInfo::DTI;
+MtObject* cpErosionEnemy::MyDTI::newInstance() const {
+    return new (16u) cpErosionEnemy;
+}
+
+void* cpErosionEnemy::operator new(size_t sz, u32 align) {
+    return cpErosionEnemy::getAllocator()->memAlloc(sz, align, cpErosionEnemy::DTI.getID());
+}
+
+cpErosionEnemy::cpErosionEnemy() : mErosionRegionNum(0), mpErosionInfoRes(nullptr), mpErosionRegionRes(nullptr), mpErosionScaleChangeRes(nullptr), mpErosionCheckNode(nullptr), mErosionProgression(static_cast<nErosionEnemy::EROSION_PROGRESSION>(0)), mErosionTimerState(static_cast<nErosionEnemy::EROSION_TIMER_STATE>(0)), mErosionRealLevelMax(static_cast<nErosionEnemyBase::EROSION_LEVEL>(0)), mErosionRegenerateTimer(1e+03f), mErosionRegenerateTimerRate(1.0f), mErosionCancelTime(1.5e+02f) {
+    mIsErosionEnemy = true;
+    mErosionType = static_cast<nErosionEnemy::EROSION_TYPE>(0);
+    mErosionInitType = static_cast<nErosionEnemy::EROSION_INIT_TYPE>(0);
+}
+
+cpErosionEnemy::~cpErosionEnemy() {
+}
+
+void cpErosionEnemy::setup() {
+    this->cpErosionEnemyBase::setup();
+    mErosionRegionArray.elems[0].setErosionOwner(mpEnemy, this);
+    mErosionRegionArray.elems[1].setErosionOwner(mpEnemy, this);
+    mErosionRegionArray.elems[2].setErosionOwner(mpEnemy, this);
+    mErosionRegionArray.elems[3].setErosionOwner(mpEnemy, this);
+    if (mpEnemy == nullptr) {
+        return;
+    }
+    cpStatusChange* pStatusChange = mpEnemy->getStatusChangePtr();
+    if (pStatusChange == nullptr) {
+        return;
+    }
+    pStatusChange->setCollisionBitProgMask(0xFFFFFFFF00000000ul);
+    pStatusChange->setMontageBitProgMask(0xF0000000000ul);
+}
+
+void cpErosionEnemy::setupBeforeContext(bool initSet) {
+    cpErosionEnemyBase::setupBeforeContext(initSet);
+    
+    if (mpEnemy->isEnemy()) {
+        uEnemy* pEnmey = static_cast<uEnemy*>(mpEnemy);
+        if (pEnmey->isErosionInitZero()) {
+            mErosionInitType = nErosionEnemy::EROSION_INIT_ZERO;
+        } else {
+            mErosionInitType = nErosionEnemy::EROSION_INIT_FROM_STAGE;
+        }
+    }
+    
+    u32 initErosionLevel = 0;
+    if (mpEnemy->getCtrl() != nullptr && mpEnemy->getCtrl()->getCtrlType() == 0x20) {
+        uControlEnemy* pEmCtrl = static_cast<uControlEnemy*>(mpEnemy->getCtrl());
+        initErosionLevel = pEmCtrl->getErosionMode();
+    }
+    
+    u32 erosionMaxLv = nErosionEnemy::EROSION_PROGRESSION_MAX;
+    if (mErosionType == nErosionEnemy::EROSION_TYPE_SUPER) {
+        erosionMaxLv = nErosionEnemy::EROSION_SUPER_PROGRESSION_MAX;
+    }
+    if (initErosionLevel > erosionMaxLv) {
+        initErosionLevel = erosionMaxLv;
+    }
+    
+    mErosionProgression = static_cast<nErosionEnemy::EROSION_PROGRESSION>(initErosionLevel);
+    
+    makeRegenerateOrder();
+    
+    u32 enableRegionNum = 0;
+    for (u32 i = 0; i < 4; i++) {
+        const cpErosionEnemy::stRegenerateOrder& info = mRegenerateOrder[i];
+        if (!info.isSeted()) {
+            continue;
+        }
+        s32 index = info.getIndex();
+        cErosionRegion& region = mErosionRegionArray[index];
+        if (enableRegionNum < initErosionLevel) {
+            region.setInitState(nErosionEnemy::EROSION_REGION_INIT_STATE_ACTIVE);
+            enableRegionNum++;
+            if (mErosionInitType == nErosionEnemy::EROSION_INIT_ZERO && initSet) {
+                mpEnemy->getHpDamageCtrlPtr()->setupRegionDie(region.getRegionCategory());
+            }
+        } else {
+            region.setInitState(nErosionEnemy::EROSION_REGION_INIT_STATE_INACTIVE);
+            if (initSet) {
+                mpEnemy->getHpDamageCtrlPtr()->setupRegionDie(region.getRegionCategory());
+            }
+        }
+    }
+}
+
+void cpErosionEnemy::makeRegenerateOrder() {
+    cpHpDamageCtrl* pCpHpDamageCtrl = mpEnemy->getHpDamageCtrlPtr();
+    if (pCpHpDamageCtrl == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        cErosionRegion& region = mErosionRegionArray[i];
+        if (region.isInvalid()) {
+            continue;
+        }
+        nRegionStatus::REGION_REGENERATE_PRIORITY priority = pCpHpDamageCtrl->getRegenerateProprity(region.getRegionNo());
+        for (u32 j = 0; j < 4; j++) {
+            stRegenerateOrder& info = mRegenerateOrder[j];
+            if (!info.isSeted()) {
+                info.setInfo(i, priority);
+                break;
+            }
+            if (info.getPriority() < priority) {
+                for (u32 k = 3; k > j; k--) {
+                    stRegenerateOrder& repInfo = mRegenerateOrder[k - 1];
+                    if (repInfo.isSeted()) {
+                        mRegenerateOrder[k].setInfo(repInfo);
+                    }
+                }
+                info.setInfo(i, priority);
+                break;
+            }
+        }
+    }
+}
+
+void cpErosionEnemy::setupContextErosion(bool recvFlag, bool initSet) {
+    if (recvFlag) {
+        return;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        cErosionRegion& region = mErosionRegionArray[i];
+        if (region.isInvalid()) {
+            continue;
+        }
+        region.setupContextErosion(recvFlag, initSet);
+    }
+    u32 activeNum = 0;
+    for (u32 i = 0; i < 4; i++) {
+        cErosionRegion& region = mErosionRegionArray[i];
+        if (region.isInvalid()) {
+            continue;
+        }
+        if (region.isActiveErosion()) {
+            activeNum++;
+        }
+    }
+    if (initSet && mpEnemy->isMaster()) {
+        mpEnemy->getCtrl()->setForcePeriodic(nNetMsgData::nCtrl::NET_MSG_ID_PERIODIC_CONDITION);
+    }
+    reqChangeErosionRealLevel(static_cast<nErosionEnemyBase::EROSION_LEVEL>(activeNum), static_cast<nErosionEnemyBase::EROSION_LEVEL>(0), true, false);
+    reqChangeErosionCurrentLevel(getErosionRealLevel(), static_cast<nErosionEnemyBase::EROSION_LEVEL>(0), true, false);
+    setupRandomErosionTimer();
+}
+
+void cpErosionEnemy::kill() {
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 505u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
+    this->cpErosionEnemyBase::kill();
+    if (mpErosionRegionRes != nullptr) {
+        mpErosionRegionRes->release();
+        mpErosionRegionRes = nullptr;
+    }
+    if (mpErosionScaleChangeRes != nullptr) {
+        mpErosionScaleChangeRes->release();
+        mpErosionScaleChangeRes = nullptr;
+    }
+    if (mpErosionInfoRes != nullptr) {
+        mpErosionInfoRes->release();
+        mpErosionInfoRes = nullptr;
+    }
+    if (mpErosionCheckNode != nullptr) {
+        mpEnemy->getObjCollisionPtr()->killNode(mpErosionCheckNode);
+    }
+    mpErosionCheckNode = nullptr;
+}
+
+void cpErosionEnemy::updatePtr() {
+    this->cpErosionEnemyBase::updatePtr();
+    mErosionRegionArray.elems[0].updatePtr();
+    mErosionRegionArray.elems[1].updatePtr();
+    mErosionRegionArray.elems[2].updatePtr();
+    mErosionRegionArray.elems[3].updatePtr();
+}
+
+void cpErosionEnemy::before() {
+    if (!mErosionRegionArray.elems[0].isInvalid()) {
+        mErosionRegionArray.elems[0].beforeErosionRegion();
+    }
+    if (!mErosionRegionArray.elems[1].isInvalid()) {
+        mErosionRegionArray.elems[1].beforeErosionRegion();
+    }
+    if (!mErosionRegionArray.elems[2].isInvalid()) {
+        mErosionRegionArray.elems[2].beforeErosionRegion();
+    }
+    if (!mErosionRegionArray.elems[3].isInvalid()) {
+        mErosionRegionArray.elems[3].beforeErosionRegion();
+    }
+}
+
+void cpErosionEnemy::update() {
+    this->cpErosionEnemyBase::update();
+    if (!mErosionRegionArray.elems[0].isInvalid()) {
+        mErosionRegionArray.elems[0].updateErosionRegion();
+    }
+    if (!mErosionRegionArray.elems[1].isInvalid()) {
+        mErosionRegionArray.elems[1].updateErosionRegion();
+    }
+    if (!mErosionRegionArray.elems[2].isInvalid()) {
+        mErosionRegionArray.elems[2].updateErosionRegion();
+    }
+    if (!mErosionRegionArray.elems[3].isInvalid()) {
+        mErosionRegionArray.elems[3].updateErosionRegion();
+    }
+    switch (static_cast<unsigned int>(getErosionCurrentLevel() - 1)) {
+        case 0:
+        {
+            reqOnSyncFlag(0x200000ul);
+            updateErosionRegenerateTimer();
+            break;
+        }
+        case 1:
+        {
+            reqOnSyncFlag(0x400000ul);
+            updateErosionRegenerateTimer();
+            break;
+        }
+        case 2:
+        {
+            reqOnSyncFlag(0x800000ul);
+            updateErosionRegenerateTimer();
+            break;
+        }
+        case 3:
+        {
+            reqOnSyncFlag(0x1000000ul);
+            updateErosionRegenerateTimer();
+            break;
+        }
+        default:
+        {
+            updateErosionRegenerateTimer();
+            break;
+        }
+    }
+}
+
+void cpErosionEnemy::updateErosionRegenerateTimer() {
+    if (mpEnemy->getThinkMode() != 1) {
+        return;
+    }
+    if (mpEnemy->isReturnTerritoryFlag()) {
+        return;
+    }
+    if (isErosionCancelStatus(false)) {
+        return;
+    }
+    if (mErosionTimerState != nErosionEnemy::EROSION_TIMER_STATE_WAIT) {
+        return;
+    }
+    if ((mpEnemy->mObjStatus & 0x80000000ul) != 0) {
+        return;
+    }
+    mErosionRegenerateTimerRate = calcErosionTimerRate();
+    f32 t0 = sWorkRate::getInstance()->calc(3u);
+    mErosionRegenerateTimer = mErosionRegenerateTimer - (mErosionRegenerateTimerRate * t0);
+    if (0.0f >= mErosionRegenerateTimer) {
+        mErosionRegenerateTimer = 0.0f;
+        mErosionTimerState = nErosionEnemy::EROSION_TIMER_STATE_ACTIVE;
+    }
+}
+
+void cpErosionEnemy::updateEfcHandle() {
+    this->cpErosionEnemyBase::updateEfcHandle();
+}
+
+void cpErosionEnemy::setErosionInfoRes(rErosionInfoRes* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionInfoRes != nullptr) {
+        mpErosionInfoRes->release();
+        mpErosionInfoRes = nullptr;
+    }
+    mpErosionInfoRes = pRes;
+    pRes->addRef();
+}
+
+void cpErosionEnemy::setErosionRegionRes(rErosionRegion* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionRegionRes != nullptr) {
+        mpErosionRegionRes->release();
+        mpErosionRegionRes = nullptr;
+    }
+    mpErosionRegionRes = pRes;
+    pRes->addRef();
+    u32 dataNum = mpErosionRegionRes->getDataNum();
+    for (u32 i = 0; i < dataNum; i++) {
+        const cErosionRegionRes* pErosionData = mpErosionRegionRes->getData(i);
+        if (pErosionData != nullptr) {
+            registErosionRegion(*pErosionData, i);
+        }
+    }
+    mErosionRealLevelMax = static_cast<nErosionEnemyBase::EROSION_LEVEL>(mErosionRegionNum);
+}
+
+void cpErosionEnemy::setErosionScaleChangeRes(rErosionRegionScaleChange* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionScaleChangeRes != nullptr) {
+        mpErosionScaleChangeRes->release();
+        mpErosionScaleChangeRes = nullptr;
+    }
+    mpErosionScaleChangeRes = pRes;
+    pRes->addRef();
+}
+
+void cpErosionEnemy::callbackRegenerateErosionRegion(nRegionStatus::P_REGION_CATEGORY category) {
+    nErosionEnemyBase::EROSION_LEVEL oldLevel = getErosionRealLevel();
+    for (u32 i = 0; i < 4; i++) {
+        cErosionRegion& region = mErosionRegionArray.elems[i];
+        if (!region.isInvalid() && region.getRegionCategory() == category) {
+            if (region.isRegenerate()) {
+                region.regenerateErosion();
+                s32 level = getErosionRealLevel() + 1;
+                reqChangeErosionRealLevel(static_cast<nErosionEnemyBase::EROSION_LEVEL>(level), oldLevel, false, false);
+            }
+            break;
+        }
+    }
+    reqChangeErosionCurrentLevel(getErosionRealLevel(), oldLevel, false, false);
+}
+
+void cpErosionEnemy::callbackBreakErosionRegion(nRegionStatus::P_REGION_CATEGORY category) {
+    nErosionEnemyBase::EROSION_LEVEL oldLevel = getErosionRealLevel();
+    for (u32 i = 0; i < 4; i++) {
+        cErosionRegion& region = mErosionRegionArray.elems[i];
+        if (!region.isInvalid() && region.getRegionCategory() == category) {
+            if (region.isEnableBreak()) {
+                region.breakErosion();
+                s32 level = getErosionRealLevel() - 1;
+                reqChangeErosionRealLevel(static_cast<nErosionEnemyBase::EROSION_LEVEL>(level), oldLevel, false, false);
+            }
+            break;
+        }
+    }
+    reqChangeErosionCurrentLevel(getErosionRealLevel(), oldLevel, false, false);
+}
+
+bool cpErosionEnemy::callbackErosionCancel(cHitInfoAfter* pHitInfo) {
+    if (this->cpErosionEnemyBase::callbackErosionCancel(pHitInfo)) {
+        if (mpEnemy->getOcdCtrlPtr() != nullptr) {
+            mpEnemy->getOcdCtrlPtr()->reqOcdApply(16386u, nObjCondition::OCD_REASON_NONE, -1.0f, 0u, nObjCollision::INV_THROUGH_TYPE_NONE);
+        }
+        return true;
+    } else {
+        return false;
+    }
+}
+
+void cpErosionEnemy::callbackDamageAfter_apply(cHitInfoAfter* pHitInfo) {
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    uDDOModel* pDfdEnemy = pHitInfo->mCommonInfo.mpDfdModel;
+    if (pDfdEnemy == nullptr) {
+        return;
+    }
+    const cChildRegionStatus* pRegion = pHitInfo->mCommonInfo.mpChildRegion;
+    if (pRegion == nullptr) {
+        return;
+    }
+    if (pAttacker == nullptr) {
+        return;
+    }
+    if (!pDfdEnemy->isMaster()) {
+        return;
+    }
+    if (!sObjCollision::getInstance()->isDamageApply(pAttacker, pDfdEnemy, pHitInfo)) {
+        return;
+    }
+    if (!pDfdEnemy->mIsEnemy) {
+        return;
+    }
+    uEnemy* pEnemy = static_cast<uEnemy*>(pDfdEnemy);
+    cpCorePointCtrl* pCorePointCtrl = pEnemy->mpCorePointCtrl;
+    if (pCorePointCtrl == nullptr) {
+        return;
+    }
+    if (!pCorePointCtrl->isCorePointActive(pRegion->mNo, nRegionStatus::CORE_POINT_TYPE_EROSION_ALL)) {
+        return;
+    }
+    f32 shakesRate = pAttackParam->mShakesRate;
+    if (1.1920929e-7f > shakesRate) {
+    } else {
+        f32 t0 = sObjCollision::getInstance()->findErosionCoreAddTime(shakesRate);
+        pCorePointCtrl->requestCorePointAddTime(pRegion->mNo, t0);
+    }
+}
+
+__attribute__((weak)) f32 cpErosionEnemy::calcErosionTimerRate() const {
+    DDON_STUB("cpErosionEnemy::calcErosionTimerRate")
+    return {};
+}
+
+void cpErosionEnemy::callbackChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    cpErosionEnemyBase::callbackChangeErosionCurrentLevel(level, oldLevel, initSet);
+    changeErosionLevelEffect(level, oldLevel, initSet);
+    changeErosionLevelCollision(level, oldLevel, false);
+    changeErosionLevelSound(level, oldLevel, initSet);
+    mpEnemy->callbackChangeErosionCurrentLevel(level, oldLevel);
+}
+
+void cpErosionEnemy::changeErosionLevelCollision(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    killErosionLinpunNode();
+    if (mpErosionCheckNode != nullptr) {
+        mpEnemy->getObjCollisionPtr()->killNode(mpErosionCheckNode);
+    }
+    mpErosionCheckNode = nullptr;
+    if (static_cast<unsigned int>(level - 1) <= 3) {
+        unsigned int t0 = [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 9; case 1u: return 10; case 2u: return 11; case 3u: return 15; default: return 9; } }(static_cast<unsigned int>(level - 1));
+        cpObjCollisionBase* t1 = mpEnemy->getObjCollisionPtr();
+        mpErosionLinpunNode = t1->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), static_cast<s32>(level), false, 0xFFFFFFFFu);
+        cpObjCollisionBase* t2 = mpEnemy->getObjCollisionPtr();
+        mpErosionCheckNode = t2->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), static_cast<s32>(t0), false, 0xFFFFFFFFu);
+        mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
+    } else {
+        mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
+    }
+}
+
+void cpErosionEnemy::callbackChangeErosionRealLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    cpErosionEnemyBase::callbackChangeErosionRealLevel(level, oldLevel, initSet);
+    changeErosionLevelTimer(level, oldLevel, initSet);
+    mpEnemy->callbackChangeErosionRealLevel(level, oldLevel);
+}
+
+bool cpErosionEnemy::isEnableErosionRegenerate() const {
+    if (mpEnemy->getThinkMode() == 1) {
+        if (!mpEnemy->isReturnTerritoryFlag()) {
+            if (!isErosionCancelStatus(false)) {
+                return mErosionTimerState == nErosionEnemy::EROSION_TIMER_STATE_ACTIVE;
+            }
+        }
+    }
+    return false;
+}
+
+bool cpErosionEnemy::isErosionRegionActive(nRegionStatus::P_REGION_CATEGORY category) const {
+    if (!nErosionEnemy::isErosionRegion(category)) {
+        return false;
+    }
+    for (u32 i = 0; i < 4; ++i) {
+        const cErosionRegion& region = mErosionRegionArray[i];
+        if (region.isInvalid()) {
+            continue;
+        }
+        if (region.getRegionCategory() != category) {
+            continue;
+        }
+        return region.isActiveErosion();
+    }
+    return false;
+}
+
+nRegionStatus::P_REGION_TYPE cpErosionEnemy::getInactiveRegionNo_PriorityHigh() const {
+    for (u32 i = 0; i <= 3u; i += 1u) {
+        if (mRegenerateOrder[i].isSeted()) {
+            const s32 t0 = mRegenerateOrder[i].mRegionIndex;
+            if (!mErosionRegionArray.elems[static_cast<unsigned int>((static_cast<unsigned int>(t0) <= 3) ? t0 : 0)].isActiveErosion()) {
+                return mErosionRegionArray.elems[static_cast<unsigned int>((static_cast<unsigned int>(t0) <= 3) ? t0 : 0)].getRegionNo();
+            }
+        }
+    }
+    return nRegionStatus::P_REGION_INVALID;
+}
+
+f32 cpErosionEnemy::getErosionCancelTime() const {
+    return mErosionCancelTime;
+}
+
+bool cpErosionEnemy::isErosionRegionActiveInit(nRegionStatus::P_REGION_CATEGORY category) const {
+    if (!nErosionEnemy::isErosionRegion(category)) {
+        return false;
+    }
+    for (u32 i = 0; i < 4; ++i) {
+        const cErosionRegion& region = mErosionRegionArray[i];
+        if (region.isInvalid()) {
+            continue;
+        }
+        if (region.getRegionCategory() != category) {
+            continue;
+        }
+        if (region.mInitState == nErosionEnemy::EROSION_REGION_INIT_STATE_ACTIVE) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cpErosionEnemy::isErosionRegionActiveAll() const {
+    for (u32 i = 0; i < 4; i++) {
+        const cErosionRegion& region = mErosionRegionArray.elems[i];
+        if (!region.isInvalid() && !region.isActiveErosion()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool cpErosionEnemy::isErosionRegionActiveNone() const {
+    return getErosionRealLevel() == nErosionEnemyBase::EROSION_LEVEL_NONE;
+}
+
+MtObject* cTentacleInfo::MyDTI::newInstance() const {
+    return new (16u) cTentacleInfo;
 }
 
 void cTentacleInfo::update() {
-    // Approximate from the ELF
     mTentacleStateOld = mTentacleState;
     cpCorePointCtrl* pCorePointCtrl = mpEnemy->mpCorePointCtrl;
     if (pCorePointCtrl == nullptr) {
         return;
-    } else {
-        u32 v0_0;
-        if (!mRequestTentacleStop) {
-            v0_0 = mTentacleState;
-        } else {
-            mTentacleState = 4;
-            v0_0 = 4;
+    }
+    if (mRequestTentacleStop) {
+        mTentacleState = SUB_TENTACLE_STATE_STOP;
+    }
+    if (mRequestTentacle) {
+        mTentacleState = SUB_TENTACLE_STATE_MOVE;
+    }
+    if (mRequestTentacleGetUp) {
+        if (mTentacleState != SUB_TENTACLE_STATE_MOVE) {
+            mTentacleState = SUB_TENTACLE_STATE_GET_UP;
+            mTimeCountGetUp = mErosionSuperInfo.getApearTime();
         }
-        u32 v1_0;
-        if (!mRequestTentacle) {
-            v1_0 = v0_0;
-        } else {
-            mTentacleState = 3;
-            v1_0 = 3;
+    }
+    mRequestTentacle = false;
+    mRequestTentacleStop = false;
+    mRequestTentacleGetUp = false;
+    switch (mTentacleState) {
+    case SUB_TENTACLE_STATE_GET_UP:
+        mTimeCountGetUp -= sMain::getInstance()->mDeltaTime;
+        if (mTimeCountGetUp <= 0.0f) {
+            mTentacleState = SUB_TENTACLE_STATE_MOVE;
+            mTimeCountNoCheckCorePoint = sEnemyManager::getInstance()->getEmAdjustParam(nEnemy::EM_ADJUST_SUPER_EROSION_TENTACLE_MIN_TIME);
         }
-        if (mRequestTentacleGetUp) {
-            if (v1_0 == 3) {
-                mRequestTentacle = false;
-                mRequestTentacleStop = false;
-                mRequestTentacleGetUp = false;
-                goto region_1854e2;
-            } else {
-                mTentacleState = 2;
-                mTimeCountGetUp = mErosionSuperInfo.getApearTime();
-                mRequestTentacle = false;
-                mRequestTentacleStop = false;
-                mRequestTentacleGetUp = false;
+        break;
+    case SUB_TENTACLE_STATE_PAUSE:
+    case SUB_TENTACLE_STATE_MOVE:
+        if (mTimeCountNoCheckCorePoint > 0.0f) {
+            mTimeCountNoCheckCorePoint -= sMain::getInstance()->mDeltaTime;
+            if (mTimeCountNoCheckCorePoint < 0.0f) {
+                mTimeCountNoCheckCorePoint = 0.0f;
             }
+        }
+        bool active = pCorePointCtrl->isCorePointActive(static_cast<nRegionStatus::CORE_POINT_TYPE>(getCorePointType()));
+        if (active && mTimeCountNoCheckCorePoint <= 0.0f) {
+            mTentacleState = SUB_TENTACLE_STATE_PAUSE;
         } else {
-            mRequestTentacle = false;
-            mRequestTentacleStop = false;
-            mRequestTentacleGetUp = false;
-            if (v1_0 == 1) {
-                goto region_1854e2;
-            } else {
-                if (v1_0 == 3) {
-                    goto region_1854e2;
-                } else {
-                    if (v1_0 != 2) {
-                        goto region_1855a0;
+            mTentacleState = SUB_TENTACLE_STATE_MOVE;
+        }
+        break;
+    }
+    if (mTentacleStateOld == SUB_TENTACLE_STATE_MOVE) {
+        if (mTentacleState == SUB_TENTACLE_STATE_STOP) {
+            callbackStop();
+        }
+        if (mTentacleState == SUB_TENTACLE_STATE_PAUSE) {
+            callbackPause();
+        }
+    }
+}
+
+void cTentacleInfo::callbackStop() {
+    s32 epvIndex = -1;
+    s32 epvElement = -1;
+    rEffectProvider* pEffectProvider = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
+    if (pEffectProvider != nullptr) {
+        const s32 category = mErosionSuperInfo.mRegionCategory;
+        if (category >= nRegionStatus::P_REGION_CATEGORY_EROSION_1 && category <= nRegionStatus::P_REGION_CATEGORY_EROSION_4) {
+            const u32 effectType = category + 105u;
+            bool isFound = false;
+            for (u32 i = 0u; i < pEffectProvider->getEffectInfo()->getEffectIndexNum() && !isFound; ++i) {
+                rEffectProvider::EffectIndex* pIndex = pEffectProvider->getEffectInfo()->getEffectIndex(i);
+                if (pIndex != nullptr) {
+                    for (u32 j = 0u; j < pIndex->getEffectElementNum(); ++j) {
+                        if (pIndex->getEffectElement(j)->getEffectType() == effectType) {
+                            epvIndex = i;
+                            epvElement = j;
+                            isFound = true;
+                            break;
+                        }
                     }
                 }
             }
         }
-        mTimeCountGetUp = mTimeCountGetUp - sMain::getInstance()->mDeltaTime;
-        if (0.0f >= mTimeCountGetUp) {
-            mTentacleState = 3;
-            mTimeCountNoCheckCorePoint = sEnemyManager::getInstance()->getEmAdjustParam(nEnemy::EM_ADJUST_SUPER_EROSION_TENTACLE_MIN_TIME);
-        }
-        goto region_1855a0;
-        region_1854e2:;
-        if (mTimeCountNoCheckCorePoint > 0.0f) {
-            mTimeCountNoCheckCorePoint = mTimeCountNoCheckCorePoint - sMain::getInstance()->mDeltaTime;
-            if (0.0f > mTimeCountNoCheckCorePoint) {
-                mTimeCountNoCheckCorePoint = 0.0f;
+    }
+    sEffectExt::EfcParam param;
+    param.setParent(mpEnemy, -1);
+    rEffectProvider* pResource = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
+    if (pResource != nullptr && mpEnemy->mpEffectStatusManager != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pResource, epvIndex, epvElement, param, mpEnemy);
+    }
+}
+
+void cTentacleInfo::callbackPause() {
+    s32 epvIndex = -1;
+    s32 epvElement = -1;
+    rEffectProvider* pEffectProvider = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
+    if (pEffectProvider != nullptr) {
+        const s32 category = mErosionSuperInfo.mRegionCategory;
+        if (category >= nRegionStatus::P_REGION_CATEGORY_EROSION_1 && category <= nRegionStatus::P_REGION_CATEGORY_EROSION_4) {
+            const u32 effectType = category + 101u;
+            bool isFound = false;
+            for (u32 i = 0u; i < pEffectProvider->getEffectInfo()->getEffectIndexNum() && !isFound; ++i) {
+                rEffectProvider::EffectIndex* pIndex = pEffectProvider->getEffectInfo()->getEffectIndex(i);
+                if (pIndex != nullptr) {
+                    for (u32 j = 0u; j < pIndex->getEffectElementNum(); ++j) {
+                        if (pIndex->getEffectElement(j)->getEffectType() == effectType) {
+                            epvIndex = i;
+                            epvElement = j;
+                            isFound = true;
+                            break;
+                        }
+                    }
+                }
             }
         }
-        if (pCorePointCtrl->isCorePointActive(static_cast<nRegionStatus::CORE_POINT_TYPE>(mErosionSuperInfo.getCorePointType()))) {
-            if (0.0f >= mTimeCountNoCheckCorePoint) {
-                mTentacleState = 1;
-                goto region_1855a0;
+    }
+    sEffectExt::EfcParam param;
+    param.setParent(mpEnemy, -1);
+    rEffectProvider* pResource = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
+    if (pResource != nullptr && mpEnemy->mpEffectStatusManager != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pResource, epvIndex, epvElement, param, mpEnemy);
+    }
+    s32 joint = -1;
+    rEffectProvider* pJointResource = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
+    if (pJointResource != nullptr) {
+        rEffectProvider::EffectIndex* pIndex = pJointResource->getEffectInfo()->getEffectIndex(epvIndex);
+        if (pIndex != nullptr) {
+            rEffectProvider::EffectElement* pElement = pIndex->getEffectElement(epvElement);
+            if (pElement != nullptr) {
+                joint = pElement->getEffectParam()->getJointNo();
             }
         }
-        mTentacleState = 3;
-        region_1855a0:;
-        if (mTentacleStateOld != 3) {
-            return;
-        } else {
-            if (mTentacleState == 4) {
-                callbackStop();
-            }
-            u32 v7_0 = mTentacleState;
-            if (v7_0 == 1) {
-                callbackPause();
-            }
-            return;
-        }
+    }
+    cpErosionSuperEnemy* pErosionEnemy = mpEnemy->getErosionEnemySuper();
+    if (pErosionEnemy != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pErosionEnemy->getErosionSuperSoundRes(), 100u, mpEnemy, mpEnemy, joint);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pErosionEnemy->getErosionSuperSoundRes(), 200u, mpEnemy, mpEnemy, joint);
     }
 }
 
@@ -250,513 +809,8 @@ void cTentacleInfo::updateTentacleStop() {
     }
 }
 
-void cTentacleInfo::callbackStop() {
-    s32 epvIndex = -1;
-    s32 epvElement = -1;
-    rEffectProvider* pEffectProvider = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
-    if (pEffectProvider != nullptr) {
-        const s32 category = mErosionSuperInfo.mRegionCategory;
-        if (category >= nRegionStatus::P_REGION_CATEGORY_EROSION_1 && category <= nRegionStatus::P_REGION_CATEGORY_EROSION_4) {
-            const u32 effectType = category + 105u;
-            bool isFound = false;
-            for (u32 i = 0u; i < pEffectProvider->getEffectInfo()->getEffectIndexNum() && !isFound; ++i) {
-                rEffectProvider::EffectIndex* pIndex = pEffectProvider->getEffectInfo()->getEffectIndex(i);
-                if (pIndex != nullptr) {
-                    for (u32 j = 0u; j < pIndex->getEffectElementNum(); ++j) {
-                        if (pIndex->getEffectElement(j)->getEffectType() == effectType) {
-                            epvIndex = i;
-                            epvElement = j;
-                            isFound = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    sEffectExt::EfcParam param;
-    param.setParent(mpEnemy, -1);
-    rEffectProvider* pResource = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
-    if (pResource != nullptr && mpEnemy->mpEffectStatusManager != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pResource, epvIndex, epvElement, param, mpEnemy);
-    }
-}
-
-void cTentacleInfo::callbackPause() {
-    s32 epvIndex = -1;
-    s32 epvElement = -1;
-    rEffectProvider* pEffectProvider = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
-    if (pEffectProvider != nullptr) {
-        const s32 category = mErosionSuperInfo.mRegionCategory;
-        if (category >= nRegionStatus::P_REGION_CATEGORY_EROSION_1 && category <= nRegionStatus::P_REGION_CATEGORY_EROSION_4) {
-            const u32 effectType = category + 101u;
-            bool isFound = false;
-            for (u32 i = 0u; i < pEffectProvider->getEffectInfo()->getEffectIndexNum() && !isFound; ++i) {
-                rEffectProvider::EffectIndex* pIndex = pEffectProvider->getEffectInfo()->getEffectIndex(i);
-                if (pIndex != nullptr) {
-                    for (u32 j = 0u; j < pIndex->getEffectElementNum(); ++j) {
-                        if (pIndex->getEffectElement(j)->getEffectType() == effectType) {
-                            epvIndex = i;
-                            epvElement = j;
-                            isFound = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    sEffectExt::EfcParam param;
-    param.setParent(mpEnemy, -1);
-    rEffectProvider* pResource = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
-    if (pResource != nullptr && mpEnemy->mpEffectStatusManager != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pResource, epvIndex, epvElement, param, mpEnemy);
-    }
-    s32 joint = -1;
-    rEffectProvider* pJointResource = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
-    if (pJointResource != nullptr) {
-        rEffectProvider::EffectIndex* pIndex = pJointResource->getEffectInfo()->getEffectIndex(epvIndex);
-        if (pIndex != nullptr) {
-            rEffectProvider::EffectElement* pElement = pIndex->getEffectElement(epvElement);
-            if (pElement != nullptr) {
-                joint = pElement->getEffectParam()->getJointNo();
-            }
-        }
-    }
-    cpErosionSuperEnemy* pErosionEnemy = mpEnemy->getErosionEnemySuper();
-    if (pErosionEnemy != nullptr) {
-        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pErosionEnemy->getErosionSuperSoundRes(), 100u, mpEnemy, mpEnemy, joint);
-        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pErosionEnemy->getErosionSuperSoundRes(), 200u, mpEnemy, mpEnemy, joint);
-    }
-}
-
-MtObject* cTentacleInfo::MyDTI::newInstance() const {
-    return new (16u) cTentacleInfo;
-}
-
-const MtDTI& cpErosionEnemy::getDTI() const {
-    return cpErosionEnemy::DTI;
-}
-
-void* cpErosionEnemy::operator new(size_t sz, u32 align) {
-    return cpErosionEnemy::getAllocator()->memAlloc(sz, align, cpErosionEnemy::DTI.getID());
-}
-
-cpErosionEnemy::cpErosionEnemy() : mErosionRegionNum(0), mpErosionInfoRes(nullptr), mpErosionRegionRes(nullptr), mpErosionScaleChangeRes(nullptr), mpErosionCheckNode(nullptr), mErosionProgression(static_cast<nErosionEnemy::EROSION_PROGRESSION>(0)), mErosionTimerState(static_cast<nErosionEnemy::EROSION_TIMER_STATE>(0)), mErosionRealLevelMax(static_cast<nErosionEnemyBase::EROSION_LEVEL>(0)), mErosionRegenerateTimer(1e+03f), mErosionRegenerateTimerRate(1.0f), mErosionCancelTime(1.5e+02f) {
-    mIsErosionEnemy = true;
-    mErosionType = static_cast<nErosionEnemy::EROSION_TYPE>(0);
-    mErosionInitType = static_cast<nErosionEnemy::EROSION_INIT_TYPE>(0);
-}
-
-cpErosionEnemy::~cpErosionEnemy() {
-}
-
-void cpErosionEnemy::setup() {
-    this->cpErosionEnemyBase::setup();
-    mErosionRegionArray.elems[0].setErosionOwner(mpEnemy, this);
-    mErosionRegionArray.elems[1].setErosionOwner(mpEnemy, this);
-    mErosionRegionArray.elems[2].setErosionOwner(mpEnemy, this);
-    mErosionRegionArray.elems[3].setErosionOwner(mpEnemy, this);
-    if (mpEnemy == nullptr) {
-        return;
-    }
-    cpStatusChange* pStatusChange = mpEnemy->getStatusChangePtr();
-    if (pStatusChange == nullptr) {
-        return;
-    }
-    pStatusChange->setCollisionBitProgMask(0xFFFFFFFF00000000ul);
-    pStatusChange->setMontageBitProgMask(0xF0000000000ul);
-}
-
-void cpErosionEnemy::kill() {
-    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 505u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), 1);
-    this->cpErosionEnemyBase::kill();
-    if (mpErosionRegionRes != nullptr) {
-        mpErosionRegionRes->release();
-        mpErosionRegionRes = nullptr;
-    }
-    if (mpErosionScaleChangeRes != nullptr) {
-        mpErosionScaleChangeRes->release();
-        mpErosionScaleChangeRes = nullptr;
-    }
-    if (mpErosionInfoRes != nullptr) {
-        mpErosionInfoRes->release();
-        mpErosionInfoRes = nullptr;
-    }
-    if (mpErosionCheckNode != nullptr) {
-        mpEnemy->getObjCollisionPtr()->killNode(mpErosionCheckNode);
-    }
-    mpErosionCheckNode = nullptr;
-}
-
-void cpErosionEnemy::before() {
-    if (!mErosionRegionArray.elems[0].isInvalid()) {
-        mErosionRegionArray.elems[0].beforeErosionRegion();
-    }
-    if (!mErosionRegionArray.elems[1].isInvalid()) {
-        mErosionRegionArray.elems[1].beforeErosionRegion();
-    }
-    if (!mErosionRegionArray.elems[2].isInvalid()) {
-        mErosionRegionArray.elems[2].beforeErosionRegion();
-    }
-    if (!mErosionRegionArray.elems[3].isInvalid()) {
-        mErosionRegionArray.elems[3].beforeErosionRegion();
-    }
-}
-
-void cpErosionEnemy::update() {
-    this->cpErosionEnemyBase::update();
-    if (!mErosionRegionArray.elems[0].isInvalid()) {
-        mErosionRegionArray.elems[0].updateErosionRegion();
-    }
-    if (!mErosionRegionArray.elems[1].isInvalid()) {
-        mErosionRegionArray.elems[1].updateErosionRegion();
-    }
-    if (!mErosionRegionArray.elems[2].isInvalid()) {
-        mErosionRegionArray.elems[2].updateErosionRegion();
-    }
-    if (!mErosionRegionArray.elems[3].isInvalid()) {
-        mErosionRegionArray.elems[3].updateErosionRegion();
-    }
-    switch (static_cast<unsigned int>(getErosionCurrentLevel() - 1)) {
-        case 0:
-        {
-            reqOnSyncFlag(0x200000ul);
-            updateErosionRegenerateTimer();
-            break;
-        }
-        case 1:
-        {
-            reqOnSyncFlag(0x400000ul);
-            updateErosionRegenerateTimer();
-            break;
-        }
-        case 2:
-        {
-            reqOnSyncFlag(0x800000ul);
-            updateErosionRegenerateTimer();
-            break;
-        }
-        case 3:
-        {
-            reqOnSyncFlag(0x1000000ul);
-            updateErosionRegenerateTimer();
-            break;
-        }
-        default:
-        {
-            updateErosionRegenerateTimer();
-            break;
-        }
-    }
-}
-
-void cpErosionEnemy::updatePtr() {
-    this->cpErosionEnemyBase::updatePtr();
-    mErosionRegionArray.elems[0].updatePtr();
-    mErosionRegionArray.elems[1].updatePtr();
-    mErosionRegionArray.elems[2].updatePtr();
-    mErosionRegionArray.elems[3].updatePtr();
-}
-
-void cpErosionEnemy::updateEfcHandle() {
-    this->cpErosionEnemyBase::updateEfcHandle();
-}
-
-__attribute__((weak)) void cpErosionEnemy::setupBeforeContext(bool initSet) {
-    DDON_STUB("cpErosionEnemy::setupBeforeContext")
-    /* stub */
-}
-
-void cpErosionEnemy::setupContextErosion(bool recvFlag, bool initSet) {
-    if (recvFlag) {
-        return;
-    }
-    for (u32 i = 0; i < 4; i++) {
-        cErosionRegion& region = mErosionRegionArray[i];
-        if (region.isInvalid()) {
-            continue;
-        }
-        region.setupContextErosion(recvFlag, initSet);
-    }
-    u32 activeNum = 0;
-    for (u32 i = 0; i < 4; i++) {
-        cErosionRegion& region = mErosionRegionArray[i];
-        if (region.isInvalid()) {
-            continue;
-        }
-        if (region.isActiveErosion()) {
-            activeNum++;
-        }
-    }
-    if (initSet && mpEnemy->isMaster()) {
-        mpEnemy->getCtrl()->setForcePeriodic(nNetMsgData::nCtrl::NET_MSG_ID_PERIODIC_CONDITION);
-    }
-    reqChangeErosionRealLevel(static_cast<nErosionEnemyBase::EROSION_LEVEL>(activeNum), static_cast<nErosionEnemyBase::EROSION_LEVEL>(0), true, false);
-    reqChangeErosionCurrentLevel(getErosionRealLevel(), static_cast<nErosionEnemyBase::EROSION_LEVEL>(0), true, false);
-    setupRandomErosionTimer();
-}
-
-void cpErosionEnemy::callbackRegenerateErosionRegion(nRegionStatus::P_REGION_CATEGORY category) {
-    nErosionEnemyBase::EROSION_LEVEL oldLevel = getErosionRealLevel();
-    for (u32 i = 0; i < 4; i++) {
-        cErosionRegion& region = mErosionRegionArray.elems[i];
-        if (!region.isInvalid() && region.getRegionCategory() == category) {
-            if (region.isRegenerate()) {
-                region.regenerateErosion();
-                s32 level = getErosionRealLevel() + 1;
-                reqChangeErosionRealLevel(static_cast<nErosionEnemyBase::EROSION_LEVEL>(level), oldLevel, false, false);
-            }
-            break;
-        }
-    }
-    reqChangeErosionCurrentLevel(getErosionRealLevel(), oldLevel, false, false);
-}
-
-void cpErosionEnemy::callbackBreakErosionRegion(nRegionStatus::P_REGION_CATEGORY category) {
-    nErosionEnemyBase::EROSION_LEVEL oldLevel = getErosionRealLevel();
-    for (u32 i = 0; i < 4; i++) {
-        cErosionRegion& region = mErosionRegionArray.elems[i];
-        if (!region.isInvalid() && region.getRegionCategory() == category) {
-            if (region.isEnableBreak()) {
-                region.breakErosion();
-                s32 level = getErosionRealLevel() - 1;
-                reqChangeErosionRealLevel(static_cast<nErosionEnemyBase::EROSION_LEVEL>(level), oldLevel, false, false);
-            }
-            break;
-        }
-    }
-    reqChangeErosionCurrentLevel(getErosionRealLevel(), oldLevel, false, false);
-}
-
-bool cpErosionEnemy::callbackErosionCancel(cHitInfoAfter* pHitInfo) {
-    if (this->cpErosionEnemyBase::callbackErosionCancel(pHitInfo)) {
-        if (mpEnemy->getOcdCtrlPtr() != nullptr) {
-            mpEnemy->getOcdCtrlPtr()->reqOcdApply(16386u, nObjCondition::OCD_REASON_NONE, -1.0f, 0u, nObjCollision::INV_THROUGH_TYPE_NONE);
-        }
-        return true;
-    } else {
-        return false;
-    }
-}
-
-void cpErosionEnemy::callbackDamageAfter_apply(cHitInfoAfter* pHitInfo) {
-    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
-    uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
-    if (pAttackParam == nullptr) {
-        return;
-    }
-    uDDOModel* pDfdEnemy = pHitInfo->mCommonInfo.mpDfdModel;
-    if (pDfdEnemy == nullptr) {
-        return;
-    }
-    const cChildRegionStatus* pRegion = pHitInfo->mCommonInfo.mpChildRegion;
-    if (pRegion == nullptr) {
-        return;
-    }
-    if (pAttacker == nullptr) {
-        return;
-    }
-    if (!pDfdEnemy->isMaster()) {
-        return;
-    }
-    if (!sObjCollision::getInstance()->isDamageApply(pAttacker, pDfdEnemy, pHitInfo)) {
-        return;
-    }
-    if (!pDfdEnemy->mIsEnemy) {
-        return;
-    }
-    uEnemy* pEnemy = static_cast<uEnemy*>(pDfdEnemy);
-    cpCorePointCtrl* pCorePointCtrl = pEnemy->mpCorePointCtrl;
-    if (pCorePointCtrl == nullptr) {
-        return;
-    }
-    if (!pCorePointCtrl->isCorePointActive(pRegion->mNo, nRegionStatus::CORE_POINT_TYPE_EROSION_ALL)) {
-        return;
-    }
-    f32 shakesRate = pAttackParam->mShakesRate;
-    if (1.1920929e-7f > shakesRate) {
-    } else {
-        f32 t0 = sObjCollision::getInstance()->findErosionCoreAddTime(shakesRate);
-        pCorePointCtrl->requestCorePointAddTime(pRegion->mNo, t0);
-    }
-}
-
-bool cpErosionEnemy::isEnableErosionRegenerate() const {
-    if (mpEnemy->getThinkMode() == 1) {
-        if (!mpEnemy->isReturnTerritoryFlag()) {
-            if (!isErosionCancelStatus(false)) {
-                return mErosionTimerState == nErosionEnemy::EROSION_TIMER_STATE_ACTIVE;
-            }
-        }
-    }
-    return false;
-}
-
-bool cpErosionEnemy::isErosionRegionActive(nRegionStatus::P_REGION_CATEGORY category) const {
-    if (!nErosionEnemy::isErosionRegion(category)) {
-        return false;
-    }
-    for (u32 i = 0; i < 4; ++i) {
-        const cErosionRegion& region = mErosionRegionArray[i];
-        if (region.isInvalid()) {
-            continue;
-        }
-        if (region.getRegionCategory() != category) {
-            continue;
-        }
-        return region.isActiveErosion();
-    }
-    return false;
-}
-
-bool cpErosionEnemy::isErosionRegionActiveInit(nRegionStatus::P_REGION_CATEGORY category) const {
-    if (!nErosionEnemy::isErosionRegion(category)) {
-        return false;
-    }
-    for (u32 i = 0; i < 4; ++i) {
-        const cErosionRegion& region = mErosionRegionArray[i];
-        if (region.isInvalid()) {
-            continue;
-        }
-        if (region.getRegionCategory() != category) {
-            continue;
-        }
-        if (region.mInitState == nErosionEnemy::EROSION_REGION_INIT_STATE_ACTIVE) {
-            return true;
-        }
-    }
-    return false;
-}
-
-bool cpErosionEnemy::isErosionRegionActiveAll() const {
-    for (u32 i = 0; i < 4; i++) {
-        const cErosionRegion& region = mErosionRegionArray.elems[i];
-        if (!region.isInvalid() && !region.isActiveErosion()) {
-            return false;
-        }
-    }
-    return true;
-}
-
-bool cpErosionEnemy::isErosionRegionActiveNone() const {
-    return getErosionRealLevel() == nErosionEnemyBase::EROSION_LEVEL_NONE;
-}
-
-void cpErosionEnemy::setErosionInfoRes(rErosionInfoRes* pRes) {
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpErosionInfoRes != nullptr) {
-        mpErosionInfoRes->release();
-        mpErosionInfoRes = nullptr;
-    }
-    mpErosionInfoRes = pRes;
-    pRes->addRef();
-}
-
-__attribute__((weak)) void cpErosionEnemy::setErosionRegionRes(rErosionRegion* pRes) {
-    DDON_STUB("cpErosionEnemy::setErosionRegionRes")
-    /* stub */
-}
-
-void cpErosionEnemy::setErosionScaleChangeRes(rErosionRegionScaleChange* pRes) {
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpErosionScaleChangeRes != nullptr) {
-        mpErosionScaleChangeRes->release();
-        mpErosionScaleChangeRes = nullptr;
-    }
-    mpErosionScaleChangeRes = pRes;
-    pRes->addRef();
-}
-
-nRegionStatus::P_REGION_TYPE cpErosionEnemy::getInactiveRegionNo_PriorityHigh() const {
-    for (u32 i = 0; i <= 3u; i += 1u) {
-        if (mRegenerateOrder[i].isSeted()) {
-            const s32 t0 = mRegenerateOrder[i].mRegionIndex;
-            if (!mErosionRegionArray.elems[static_cast<unsigned int>((static_cast<unsigned int>(t0) <= 3) ? t0 : 0)].isActiveErosion()) {
-                return mErosionRegionArray.elems[static_cast<unsigned int>((static_cast<unsigned int>(t0) <= 3) ? t0 : 0)].getRegionNo();
-            }
-        }
-    }
-    return nRegionStatus::P_REGION_INVALID;
-}
-
-f32 cpErosionEnemy::getErosionCancelTime() const {
-    return mErosionCancelTime;
-}
-
-void cpErosionEnemy::updateErosionRegenerateTimer() {
-    if (mpEnemy->getThinkMode() != 1) {
-        return;
-    }
-    if (mpEnemy->isReturnTerritoryFlag()) {
-        return;
-    }
-    if (isErosionCancelStatus(false)) {
-        return;
-    }
-    if (mErosionTimerState != nErosionEnemy::EROSION_TIMER_STATE_WAIT) {
-        return;
-    }
-    if ((mpEnemy->mObjStatus & 0x80000000ul) != 0) {
-        return;
-    }
-    mErosionRegenerateTimerRate = calcErosionTimerRate();
-    f32 t0 = sWorkRate::getInstance()->calc(3u);
-    mErosionRegenerateTimer = mErosionRegenerateTimer - (mErosionRegenerateTimerRate * t0);
-    if (0.0f >= mErosionRegenerateTimer) {
-        mErosionRegenerateTimer = 0.0f;
-        mErosionTimerState = nErosionEnemy::EROSION_TIMER_STATE_ACTIVE;
-    }
-}
-
-__attribute__((weak)) void cpErosionEnemy::callbackChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
-    DDON_STUB("cpErosionEnemy::callbackChangeErosionCurrentLevel")
-    /* stub */
-}
-
-__attribute__((weak)) void cpErosionEnemy::callbackChangeErosionRealLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
-    DDON_STUB("cpErosionEnemy::callbackChangeErosionRealLevel")
-    /* stub */
-}
-
-void cpErosionEnemy::changeErosionLevelCollision(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
-    killErosionLinpunNode();
-    if (mpErosionCheckNode != nullptr) {
-        mpEnemy->getObjCollisionPtr()->killNode(mpErosionCheckNode);
-    }
-    mpErosionCheckNode = nullptr;
-    if (static_cast<unsigned int>(level - 1) <= 3) {
-        unsigned int t0 = [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 9; case 1u: return 10; case 2u: return 11; case 3u: return 15; default: return 9; } }(static_cast<unsigned int>(level - 1));
-        cpObjCollisionBase* t1 = mpEnemy->getObjCollisionPtr();
-        mpErosionLinpunNode = t1->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), static_cast<s32>(level), false, 0xFFFFFFFFu);
-        cpObjCollisionBase* t2 = mpEnemy->getObjCollisionPtr();
-        mpErosionCheckNode = t2->createNodeFromIndex(nErosionEnemyBase::getErosionColBank(static_cast<uDDOModel*>(mpEnemy)), static_cast<s32>(t0), false, 0xFFFFFFFFu);
-        mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
-    } else {
-        mpEnemy->getObjCollisionPtr()->setAttackParam(mpErosionAttackParamRes[level], 1u);
-    }
-}
-
-__attribute__((weak)) f32 cpErosionEnemy::calcErosionTimerRate() const {
-    DDON_STUB("cpErosionEnemy::calcErosionTimerRate")
-    return {};
-}
-
-__attribute__((weak)) void cpErosionEnemy::makeRegenerateOrder() {
-    DDON_STUB("cpErosionEnemy::makeRegenerateOrder")
-    /* stub */
-}
-
-MtObject* cpErosionEnemy::MyDTI::newInstance() const {
-    return new (16u) cpErosionEnemy;
-}
-
-const MtDTI& cpErosionSuperEnemy::getDTI() const {
-    return cpErosionSuperEnemy::DTI;
+MtObject* cpErosionSuperEnemy::MyDTI::newInstance() const {
+    return new (16u) cpErosionSuperEnemy;
 }
 
 void* cpErosionSuperEnemy::operator new(size_t sz, u32 align) {
@@ -916,92 +970,6 @@ void cpErosionSuperEnemy::update() {
     mTentacleInfoArray.elems[3].mSetEffectErosion = false;
     region_18699f:;
     updateCameraEffect();
-}
-
-void cpErosionSuperEnemy::kill() {
-    this->cpErosionEnemy::kill();
-    if (mprErosionSuperInfoRes != nullptr) {
-        mprErosionSuperInfoRes->release();
-        mprErosionSuperInfoRes = nullptr;
-    }
-    if (mpEnemy->uDDOModel::mIsEnemy) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->relOnceRequestEffectTypeSuperErosionCamData(&mEfcCameraHandleArray, static_cast<uEnemy*>(mpEnemy));
-    }
-    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcCameraHandleArray, 1u);
-    if (mpErosionSuperSoundRes == nullptr) {
-        return;
-    }
-    mpErosionSuperSoundRes->release();
-    mpErosionSuperSoundRes = nullptr;
-}
-
-__attribute__((weak)) void cpErosionSuperEnemy::setErosionSuperInfoRes(rErosionSuperInfoRes* pRes) {
-    DDON_STUB("cpErosionSuperEnemy::setErosionSuperInfoRes")
-    /* stub */
-}
-
-bool cpErosionSuperEnemy::isTentacleActive(s32 coretype) {
-    bool result = false;
-    for (u32 i = 0; i < 4; ++i) {
-        if (mTentacleInfoArray[i].getCorePointType() == coretype) {
-            result |= mTentacleInfoArray[i].isTentacleActive();
-        }
-    }
-    return result;
-}
-
-void cpErosionSuperEnemy::makeDamageDefenceInfo(cHitInfoAfter& info) {
-    if (mTentacleInfoArray.elems[0].mTentacleState == 1) {
-        info.mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, mTentacleInfoArray.elems[0].mErosionSuperInfo.getAdjustDamageRate());
-    }
-    if (mTentacleInfoArray.elems[1].mTentacleState == 1) {
-        info.mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, mTentacleInfoArray.elems[1].mErosionSuperInfo.getAdjustDamageRate());
-    }
-    if (mTentacleInfoArray.elems[2].mTentacleState == 1) {
-        info.mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, mTentacleInfoArray.elems[2].mErosionSuperInfo.getAdjustDamageRate());
-    }
-    if (mTentacleInfoArray.elems[3].mTentacleState != 1) {
-        return;
-    }
-    info.mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, mTentacleInfoArray.elems[3].mErosionSuperInfo.getAdjustDamageRate());
-}
-
-void cpErosionSuperEnemy::callbackGetUpFromChanceDown() {
-    mFlgGetUpFromChanceDown = true;
-}
-
-void cpErosionSuperEnemy::setErosionSuperSoundRes(rSoundRequest* pRes) {
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpErosionSuperSoundRes != nullptr) {
-        mpErosionSuperSoundRes->release();
-        mpErosionSuperSoundRes = nullptr;
-    }
-    mpErosionSuperSoundRes = pRes;
-    pRes->addRef();
-}
-
-void cpErosionSuperEnemy::requestTentacleNoticeSe(s32 joint) {
-    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSuperSoundRes(), 110u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), joint);
-}
-
-bool cpErosionSuperEnemy::isAllTentacleOff() {
-    unsigned int i0_1 = 0;
-    bool b1_0;
-    for (;;) {
-        if (mTentacleInfoArray.elems[i0_1].mTentacleState == 3) {
-            return false;
-        } else {
-            if ((i0_1 + 1u) <= 3u) {
-                i0_1 += 1u;
-            } else {
-                b1_0 = true;
-                break;
-            }
-        }
-    }
-    return b1_0;
 }
 
 void cpErosionSuperEnemy::updateTentacle() {
@@ -1214,21 +1182,6 @@ void cpErosionSuperEnemy::updateTentacle() {
     }
 }
 
-void cpErosionSuperEnemy::setupCameraEffect() {
-    if (mpEnemy != nullptr) {
-        rEffectProvider* pEffectProvider = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
-        if (pEffectProvider != nullptr) {
-            s32 epvIndex = static_cast<sEffectExt*>(sEffect::getInstance())->getErosionSuperCameraEpvIndex(pEffectProvider);
-            sEffectExt::EfcParam param;
-            param.setParent(mpEnemy, -1);
-            param.setDispCtrlFlag(12u);
-            static_cast<sEffectExt*>(sEffect::getInstance())->setTypeEffect(pEffectProvider, epvIndex, 93u, param, mpEnemy, &mEfcCameraHandleArray);
-            mEfcCameraAdded = false;
-            mEfcCameraSeted = true;
-        }
-    }
-}
-
 void cpErosionSuperEnemy::updateCameraEffect() {
     if (static_cast<int>(getErosionCurrentLevel()) > 3) {
         if (!mEfcCameraSeted) {
@@ -1254,8 +1207,117 @@ void cpErosionSuperEnemy::updateCameraEffect() {
     }
 }
 
-MtObject* cpErosionSuperEnemy::MyDTI::newInstance() const {
-    return new (16u) cpErosionSuperEnemy;
+void cpErosionSuperEnemy::kill() {
+    this->cpErosionEnemy::kill();
+    if (mprErosionSuperInfoRes != nullptr) {
+        mprErosionSuperInfoRes->release();
+        mprErosionSuperInfoRes = nullptr;
+    }
+    if (mpEnemy->uDDOModel::mIsEnemy) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->relOnceRequestEffectTypeSuperErosionCamData(&mEfcCameraHandleArray, static_cast<uEnemy*>(mpEnemy));
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcCameraHandleArray, 1u);
+    if (mpErosionSuperSoundRes == nullptr) {
+        return;
+    }
+    mpErosionSuperSoundRes->release();
+    mpErosionSuperSoundRes = nullptr;
+}
+
+__attribute__((weak)) void cpErosionSuperEnemy::setErosionSuperInfoRes(rErosionSuperInfoRes* pRes) {
+    DDON_STUB("cpErosionSuperEnemy::setErosionSuperInfoRes")
+    /* stub */
+}
+
+bool cpErosionSuperEnemy::isTentacleActive(s32 coretype) {
+    bool result = false;
+    for (u32 i = 0; i < 4; ++i) {
+        if (mTentacleInfoArray[i].getCorePointType() == coretype) {
+            result |= mTentacleInfoArray[i].isTentacleActive();
+        }
+    }
+    return result;
+}
+
+void cpErosionSuperEnemy::makeDamageDefenceInfo(cHitInfoAfter& info) {
+    if (mTentacleInfoArray.elems[0].mTentacleState == 1) {
+        info.mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, mTentacleInfoArray.elems[0].mErosionSuperInfo.getAdjustDamageRate());
+    }
+    if (mTentacleInfoArray.elems[1].mTentacleState == 1) {
+        info.mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, mTentacleInfoArray.elems[1].mErosionSuperInfo.getAdjustDamageRate());
+    }
+    if (mTentacleInfoArray.elems[2].mTentacleState == 1) {
+        info.mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, mTentacleInfoArray.elems[2].mErosionSuperInfo.getAdjustDamageRate());
+    }
+    if (mTentacleInfoArray.elems[3].mTentacleState != 1) {
+        return;
+    }
+    info.mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, mTentacleInfoArray.elems[3].mErosionSuperInfo.getAdjustDamageRate());
+}
+
+void cpErosionSuperEnemy::callbackGetUpFromChanceDown() {
+    mFlgGetUpFromChanceDown = true;
+}
+
+void cpErosionSuperEnemy::setErosionSuperSoundRes(rSoundRequest* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionSuperSoundRes != nullptr) {
+        mpErosionSuperSoundRes->release();
+        mpErosionSuperSoundRes = nullptr;
+    }
+    mpErosionSuperSoundRes = pRes;
+    pRes->addRef();
+}
+
+void cpErosionSuperEnemy::requestTentacleNoticeSe(s32 joint) {
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSuperSoundRes(), 110u, static_cast<MtObject*>(mpEnemy), static_cast<const uCoord*>(mpEnemy), joint);
+}
+
+bool cpErosionSuperEnemy::isAllTentacleOff() {
+    unsigned int i0_1 = 0;
+    bool b1_0;
+    for (;;) {
+        if (mTentacleInfoArray.elems[i0_1].mTentacleState == 3) {
+            return false;
+        } else {
+            if ((i0_1 + 1u) <= 3u) {
+                i0_1 += 1u;
+            } else {
+                b1_0 = true;
+                break;
+            }
+        }
+    }
+    return b1_0;
+}
+
+void cpErosionSuperEnemy::setupCameraEffect() {
+    if (mpEnemy != nullptr) {
+        rEffectProvider* pEffectProvider = mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL);
+        if (pEffectProvider != nullptr) {
+            s32 epvIndex = static_cast<sEffectExt*>(sEffect::getInstance())->getErosionSuperCameraEpvIndex(pEffectProvider);
+            sEffectExt::EfcParam param;
+            param.setParent(mpEnemy, -1);
+            param.setDispCtrlFlag(12u);
+            static_cast<sEffectExt*>(sEffect::getInstance())->setTypeEffect(pEffectProvider, epvIndex, 93u, param, mpEnemy, &mEfcCameraHandleArray);
+            mEfcCameraAdded = false;
+            mEfcCameraSeted = true;
+        }
+    }
+}
+
+const MtDTI& cpErosionEnemy::getDTI() const {
+    return cpErosionEnemy::DTI;
+}
+
+const MtDTI& cpErosionSuperEnemy::getDTI() const {
+    return cpErosionSuperEnemy::DTI;
+}
+
+const MtDTI& cTentacleInfo::getDTI() const {
+    return cTentacleInfo::DTI;
 }
 
 inline cpErosionEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

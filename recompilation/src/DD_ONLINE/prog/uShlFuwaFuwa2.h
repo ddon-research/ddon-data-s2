@@ -32,6 +32,7 @@ using u32 = unsigned int;
 
 class cShlParamFuwaFuwa2 : public cShlParamSpeed
 {
+    friend class uShlFuwaFuwa2;
 public:
     class MyDTI;
 public:

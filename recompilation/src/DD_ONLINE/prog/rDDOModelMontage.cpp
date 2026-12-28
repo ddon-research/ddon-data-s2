@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rDDOModelMontage::getDTI() const {
-    return rDDOModelMontage::DTI;
+inline rDDOModelMontage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDDOModelMontage::MyDTI rDDOModelMontage::DTI("rDDOModelMontage", &::cResource::DTI, 120ul, 0u, 0u);
+
+MtObject* rDDOModelMontage::MyDTI::newInstance() const {
+    return new (16u) rDDOModelMontage;
 }
 
 rDDOModelMontage::~rDDOModelMontage() {
@@ -40,52 +44,6 @@ rDDOModelMontage::~rDDOModelMontage() {
 void rDDOModelMontage::clear() {
     rDDOModelMontage::getAllocator()->memFree(static_cast<void*>(mpHeader));
     mpHeader = nullptr;
-}
-
-bool rDDOModelMontage::load(MtStream& in) {
-    u32 size = in.getLength();
-    mpHeader = static_cast<HEADER*>(getAllocator()->memAlloc(size, 16u));
-    in.read(mpHeader, size);
-    if (mpHeader->magic != 0x00544d44u) {
-        return false;
-    }
-    if (mpHeader->version != DATA_VERSION) {
-        return false;
-    }
-    mpHeader->parts = reinterpret_cast<PARTS*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->parts));
-    mpHeader->mindex = reinterpret_cast<MONTAGE**>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->mindex));
-    mpHeader->montage = reinterpret_cast<MONTAGE*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->montage));
-    mpHeader->color = reinterpret_cast<COLOR_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->color));
-    mpHeader->hide = reinterpret_cast<HIDE_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->hide));
-    mpHeader->se = reinterpret_cast<SE_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->se));
-    mpHeader->body = reinterpret_cast<BODY_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->body));
-    mpHeader->expression = reinterpret_cast<EXPRESSION_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->expression));
-    for (u32 i = 0; i < mpHeader->montage_max; i++) {
-        if (mpHeader->mindex[i] != nullptr) {
-            mpHeader->mindex[i] = reinterpret_cast<MONTAGE*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->mindex[i]));
-        }
-    }
-    return true;
-}
-
-MT_CTSTR rDDOModelMontage::getExt() const {
-    return "dmt";
-}
-
-u32 rDDOModelMontage::applyMontage(uModel* pmod, u32 no) {
-    s8 t0 = mpHeader->montage[no].modelColor;
-    if (t0 > -1) {
-        u32 t1 = mpHeader->material_num;
-        COLOR_INFO* t2 = mpHeader->color;
-        applyCoreParts(pmod, &mpHeader->montage[no]);
-        if ((&t2[t1 * t0]) != nullptr) {
-            applyCoreColor(pmod, &t2[t1 * t0]);
-        }
-        return no;
-    } else {
-        applyCoreParts(pmod, &mpHeader->montage[no]);
-        return no;
-    }
 }
 
 bool rDDOModelMontage::isModelTypeNP(u32 no) {
@@ -140,6 +98,52 @@ u32 rDDOModelMontage::applyParts(uModel* pmod, u32 no) {
     return v2_1;
 }
 
+void rDDOModelMontage::applyCoreParts(uModel* pmod, rDDOModelMontage::MONTAGE* pmtg) {
+    bool partsArray[512] = {};
+    u32 n = mpHeader->parts_num;
+    cpEquip* pEquip = nullptr;
+    if (pmod->isKindOf(uArmor::DTI)) {
+        uArmor* pArmor = static_cast<uArmor*>(pmod);
+        if (pArmor != nullptr) {
+            if (pArmor->getOwner()->isKindOf(uDDOModel::DTI)) {
+                uDDOModel* pDDOModel = static_cast<uDDOModel*>(pArmor->getOwner());
+                if (pDDOModel != nullptr) {
+                    pEquip = pDDOModel->mpEquip;
+                }
+            } else if (pArmor->getOwner()->isKindOf(uDDOActorModel::DTI)) {
+                uDDOActorModel* pActorModel = static_cast<uDDOActorModel*>(pArmor->getOwner());
+                if (pActorModel != nullptr) {
+                    pEquip = static_cast<cpEquip*>(pActorModel->mComponentMgr.find(cpEquip::DTI, true));
+                }
+            }
+        }
+    }
+    for (u32 i = 0; i < n; i++) {
+        PARTS* pp = &mpHeader->parts[i];
+        if (partsArray[pp->no]) {
+            continue;
+        }
+        u32 type = pp->type;
+        if (type == 0) {
+            continue;
+        }
+                u32 kind = (pmtg->kind[type / sizeof(u32)] >> ((type & 3) * 8)) & 0xff;
+        if (kind == 0xff) {
+            pmod->setPartsDisp(false, pp->no);
+            partsArray[pp->no] = true;
+            if (pEquip != nullptr) {
+                pEquip->setEquipPartsDisp(false, pp->no);
+            }
+        } else {
+            bool flg = (pp->group & (1u << kind)) != 0;
+            pmod->setPartsDisp(flg, pp->no);
+            if (pEquip != nullptr) {
+                pEquip->setEquipPartsDisp(flg, pp->no);
+            }
+        }
+    }
+}
+
 u32 rDDOModelMontage::applyPartsBJ(uModel* pmod, u32 no) {
     u32 v1_1;
     if (mpHeader != nullptr) {
@@ -161,6 +165,36 @@ u32 rDDOModelMontage::applyPartsBJ(uModel* pmod, u32 no) {
                     }
                 } else {
                     v1_1 = no;
+                }
+            } else {
+                v1_1 = no;
+            }
+        } else {
+            v1_1 = no;
+        }
+    } else {
+        v1_1 = no;
+    }
+    return v1_1;
+}
+
+u32 rDDOModelMontage::applyColorBJ_NPC(cBakeModel* pBakeModel, u32 no) {
+    u32 v1_1;
+    if (mpHeader != nullptr) {
+        if (pBakeModel != nullptr) {
+            if (mpHeader->montage_num != 0) {
+                MONTAGE* * v0_0 = mpHeader->mindex;
+                u32 v0_2;
+                if (v0_0[no % mpHeader->montage_max] == nullptr) {
+                    v0_2 = 0;
+                } else {
+                    v0_2 = no % mpHeader->montage_max;
+                }
+                if (v0_0[v0_2] == nullptr) {
+                    v1_1 = 0;
+                } else {
+                    applyColorBJ(pBakeModel, v0_0[v0_2]->modelColor, true);
+                    v1_1 = v0_2;
                 }
             } else {
                 v1_1 = no;
@@ -199,6 +233,33 @@ u32 rDDOModelMontage::applyColor(uModel* pmod, u32 no, bool compel) {
     }
 }
 
+void rDDOModelMontage::applyCoreColor(uModel* pmod, rDDOModelMontage::COLOR_INFO* pInfo) {
+    u32 materialNum = pmod->getMaterialNum();
+    for (u32 k = 0; k < mpHeader->material_num; k++, pInfo++) {
+        if (pInfo->index < materialNum) {
+            nDraw::Material* pMat = pmod->getMaterial(pInfo->index)->duplicate();
+            if (pMat != nullptr) {
+                nDraw::ConstantTable* pctl = pMat->getConstantBuffer(0x7b2c216eu);
+                nDraw::ConstantTable* pctm = pMat->getConstantBuffer(0x6c80120eu);
+                nDraw::ConstantTable* pctc = pMat->getConstantBuffer(0x6f016331u);
+                if (pctl != nullptr) {
+                    pctl->setVectorF(0x5b828801u, &pInfo->specular.x);
+                }
+                if (pctm != nullptr) {
+                    pctm->setVectorF(0x83804801u, &pInfo->reflective.x);
+                }
+                if (pctc != nullptr) {
+                    pctc->setVectorF(0xcc408c01u, &pInfo->colormask1.x);
+                    pctc->setVectorF(0xcc40cc01u, &pInfo->colormask2.x);
+                    pctc->setVectorF(0xcc410c01u, &pInfo->colormask3.x);
+                }
+                pmod->setMaterial(pMat, pInfo->index);
+                pMat->release();
+            }
+        }
+    }
+}
+
 u32 rDDOModelMontage::applyColorBJ(cBakeModel* pBakeModel, u32 no, bool compel) {
     if (mpHeader != nullptr) {
         if (pBakeModel != nullptr) {
@@ -220,43 +281,47 @@ u32 rDDOModelMontage::applyColorBJ(cBakeModel* pBakeModel, u32 no, bool compel) 
     }
 }
 
-u32 rDDOModelMontage::applyColorBJ_NPC(cBakeModel* pBakeModel, u32 no) {
-    u32 v1_1;
-    if (mpHeader != nullptr) {
-        if (pBakeModel != nullptr) {
-            if (mpHeader->montage_num != 0) {
-                MONTAGE* * v0_0 = mpHeader->mindex;
-                u32 v0_2;
-                if (v0_0[no % mpHeader->montage_max] == nullptr) {
-                    v0_2 = 0;
-                } else {
-                    v0_2 = no % mpHeader->montage_max;
+void rDDOModelMontage::applyCoreColorBJ(cBakeModel* pBakeModel, rDDOModelMontage::COLOR_INFO* pInfo) {
+    u32 materialNum = pBakeModel->getMaterialNum();
+    for (u32 k = 0; k < mpHeader->material_num; k++, pInfo++) {
+        if (pInfo->index < materialNum) {
+            nDraw::Material* pMat = pBakeModel->getMaterial(pInfo->index)->duplicate();
+            if (pMat != nullptr) {
+                nDraw::ConstantTable* pctl = pMat->getConstantBuffer(0x7b2c216eu);
+                nDraw::ConstantTable* pctm = pMat->getConstantBuffer(0x6c80120eu);
+                nDraw::ConstantTable* pctc = pMat->getConstantBuffer(0x6f016331u);
+                if (pctl != nullptr) {
+                    pctl->setVectorF(0x5b828801u, &pInfo->specular.x);
                 }
-                if (v0_0[v0_2] == nullptr) {
-                    v1_1 = 0;
-                } else {
-                    applyColorBJ(pBakeModel, v0_0[v0_2]->modelColor, true);
-                    v1_1 = v0_2;
+                if (pctm != nullptr) {
+                    pctm->setVectorF(0x83804801u, &pInfo->reflective.x);
                 }
-            } else {
-                v1_1 = no;
+                if (pctc != nullptr) {
+                    pctc->setVectorF(0xcc408c01u, &pInfo->colormask1.x);
+                    pctc->setVectorF(0xcc40cc01u, &pInfo->colormask2.x);
+                    pctc->setVectorF(0xcc410c01u, &pInfo->colormask3.x);
+                }
+                pBakeModel->setMaterial(pMat, pInfo->index);
+                pMat->release();
             }
-        } else {
-            v1_1 = no;
         }
-    } else {
-        v1_1 = no;
     }
-    return v1_1;
 }
 
-bool rDDOModelMontage::isBodyShakeBust(u32 no) {
-    if (getModelType() <= 9u) {
-        if (((658u >> (getModelType() & 31u)) & 1u) != 0) {
-            return static_cast<bool>(mpHeader->body[no].shakeBust);
+u32 rDDOModelMontage::applyMontage(uModel* pmod, u32 no) {
+    s8 t0 = mpHeader->montage[no].modelColor;
+    if (t0 > -1) {
+        u32 t1 = mpHeader->material_num;
+        COLOR_INFO* t2 = mpHeader->color;
+        applyCoreParts(pmod, &mpHeader->montage[no]);
+        if ((&t2[t1 * t0]) != nullptr) {
+            applyCoreColor(pmod, &t2[t1 * t0]);
         }
+        return no;
+    } else {
+        applyCoreParts(pmod, &mpHeader->montage[no]);
+        return no;
     }
-    return true;
 }
 
 u32 rDDOModelMontage::getHideInfo(u32 no) {
@@ -329,6 +394,19 @@ u32 rDDOModelMontage::getHideInfo(u32 no) {
     return hideInfo;
 }
 
+u8 rDDOModelMontage::getSeType(u32 no) {
+    return mpHeader->se[no].soundType;
+}
+
+bool rDDOModelMontage::isBodyShakeBust(u32 no) {
+    if (getModelType() <= 9u) {
+        if (((658u >> (getModelType() & 31u)) & 1u) != 0) {
+            return static_cast<bool>(mpHeader->body[no].shakeBust);
+        }
+    }
+    return true;
+}
+
 bool rDDOModelMontage::isPlayExpression(u32 no) {
     if (getModelType() <= 9u) {
         if (((641u >> (getModelType() & 31u)) & 1u) != 0) {
@@ -338,115 +416,37 @@ bool rDDOModelMontage::isPlayExpression(u32 no) {
     return true;
 }
 
-u8 rDDOModelMontage::getSeType(u32 no) {
-    return mpHeader->se[no].soundType;
-}
-
-void rDDOModelMontage::applyCoreParts(uModel* pmod, rDDOModelMontage::MONTAGE* pmtg) {
-    bool partsArray[512] = {};
-    u32 n = mpHeader->parts_num;
-    cpEquip* pEquip = nullptr;
-    if (pmod->isKindOf(uArmor::DTI)) {
-        uArmor* pArmor = static_cast<uArmor*>(pmod);
-        if (pArmor != nullptr) {
-            if (pArmor->getOwner()->isKindOf(uDDOModel::DTI)) {
-                uDDOModel* pDDOModel = static_cast<uDDOModel*>(pArmor->getOwner());
-                if (pDDOModel != nullptr) {
-                    pEquip = pDDOModel->mpEquip;
-                }
-            } else if (pArmor->getOwner()->isKindOf(uDDOActorModel::DTI)) {
-                uDDOActorModel* pActorModel = static_cast<uDDOActorModel*>(pArmor->getOwner());
-                if (pActorModel != nullptr) {
-                    pEquip = static_cast<cpEquip*>(pActorModel->mComponentMgr.find(cpEquip::DTI, true));
-                }
-            }
+bool rDDOModelMontage::load(MtStream& in) {
+    u32 size = in.getLength();
+    mpHeader = static_cast<HEADER*>(getAllocator()->memAlloc(size, 16u));
+    in.read(mpHeader, size);
+    if (mpHeader->magic != 0x00544d44u) {
+        return false;
+    }
+    if (mpHeader->version != DATA_VERSION) {
+        return false;
+    }
+    mpHeader->parts = reinterpret_cast<PARTS*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->parts));
+    mpHeader->mindex = reinterpret_cast<MONTAGE**>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->mindex));
+    mpHeader->montage = reinterpret_cast<MONTAGE*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->montage));
+    mpHeader->color = reinterpret_cast<COLOR_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->color));
+    mpHeader->hide = reinterpret_cast<HIDE_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->hide));
+    mpHeader->se = reinterpret_cast<SE_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->se));
+    mpHeader->body = reinterpret_cast<BODY_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->body));
+    mpHeader->expression = reinterpret_cast<EXPRESSION_INFO*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->expression));
+    for (u32 i = 0; i < mpHeader->montage_max; i++) {
+        if (mpHeader->mindex[i] != nullptr) {
+            mpHeader->mindex[i] = reinterpret_cast<MONTAGE*>(reinterpret_cast<uintptr>(mpHeader) + reinterpret_cast<uintptr>(mpHeader->mindex[i]));
         }
     }
-    for (u32 i = 0; i < n; i++) {
-        PARTS* pp = &mpHeader->parts[i];
-        if (partsArray[pp->no]) {
-            continue;
-        }
-        u32 type = pp->type;
-        if (type == 0) {
-            continue;
-        }
-                u32 kind = (pmtg->kind[type / sizeof(u32)] >> ((type & 3) * 8)) & 0xff;
-        if (kind == 0xff) {
-            pmod->setPartsDisp(false, pp->no);
-            partsArray[pp->no] = true;
-            if (pEquip != nullptr) {
-                pEquip->setEquipPartsDisp(false, pp->no);
-            }
-        } else {
-            bool flg = (pp->group & (1u << kind)) != 0;
-            pmod->setPartsDisp(flg, pp->no);
-            if (pEquip != nullptr) {
-                pEquip->setEquipPartsDisp(flg, pp->no);
-            }
-        }
-    }
+    return true;
 }
 
-void rDDOModelMontage::applyCoreColor(uModel* pmod, rDDOModelMontage::COLOR_INFO* pInfo) {
-    u32 materialNum = pmod->getMaterialNum();
-    for (u32 k = 0; k < mpHeader->material_num; k++, pInfo++) {
-        if (pInfo->index < materialNum) {
-            nDraw::Material* pMat = pmod->getMaterial(pInfo->index)->duplicate();
-            if (pMat != nullptr) {
-                nDraw::ConstantTable* pctl = pMat->getConstantBuffer(0x7b2c216eu);
-                nDraw::ConstantTable* pctm = pMat->getConstantBuffer(0x6c80120eu);
-                nDraw::ConstantTable* pctc = pMat->getConstantBuffer(0x6f016331u);
-                if (pctl != nullptr) {
-                    pctl->setVectorF(0x5b828801u, &pInfo->specular.x);
-                }
-                if (pctm != nullptr) {
-                    pctm->setVectorF(0x83804801u, &pInfo->reflective.x);
-                }
-                if (pctc != nullptr) {
-                    pctc->setVectorF(0xcc408c01u, &pInfo->colormask1.x);
-                    pctc->setVectorF(0xcc40cc01u, &pInfo->colormask2.x);
-                    pctc->setVectorF(0xcc410c01u, &pInfo->colormask3.x);
-                }
-                pmod->setMaterial(pMat, pInfo->index);
-                pMat->release();
-            }
-        }
-    }
+const MtDTI& rDDOModelMontage::getDTI() const {
+    return rDDOModelMontage::DTI;
 }
 
-void rDDOModelMontage::applyCoreColorBJ(cBakeModel* pBakeModel, rDDOModelMontage::COLOR_INFO* pInfo) {
-    u32 materialNum = pBakeModel->getMaterialNum();
-    for (u32 k = 0; k < mpHeader->material_num; k++, pInfo++) {
-        if (pInfo->index < materialNum) {
-            nDraw::Material* pMat = pBakeModel->getMaterial(pInfo->index)->duplicate();
-            if (pMat != nullptr) {
-                nDraw::ConstantTable* pctl = pMat->getConstantBuffer(0x7b2c216eu);
-                nDraw::ConstantTable* pctm = pMat->getConstantBuffer(0x6c80120eu);
-                nDraw::ConstantTable* pctc = pMat->getConstantBuffer(0x6f016331u);
-                if (pctl != nullptr) {
-                    pctl->setVectorF(0x5b828801u, &pInfo->specular.x);
-                }
-                if (pctm != nullptr) {
-                    pctm->setVectorF(0x83804801u, &pInfo->reflective.x);
-                }
-                if (pctc != nullptr) {
-                    pctc->setVectorF(0xcc408c01u, &pInfo->colormask1.x);
-                    pctc->setVectorF(0xcc40cc01u, &pInfo->colormask2.x);
-                    pctc->setVectorF(0xcc410c01u, &pInfo->colormask3.x);
-                }
-                pBakeModel->setMaterial(pMat, pInfo->index);
-                pMat->release();
-            }
-        }
-    }
-}
-
-inline rDDOModelMontage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDDOModelMontage::MyDTI rDDOModelMontage::DTI("rDDOModelMontage", &::cResource::DTI, 120ul, 0u, 0u);
-
-MtObject* rDDOModelMontage::MyDTI::newInstance() const {
-    return new (16u) rDDOModelMontage;
+MT_CTSTR rDDOModelMontage::getExt() const {
+    return "dmt";
 }
 

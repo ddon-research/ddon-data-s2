@@ -14,8 +14,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rArchiveImport::getDTI() const {
-    return rArchiveImport::DTI;
+MtObject* rArchiveImport::cArchiveImport::MyDTI::newInstance() const {
+    return new (16u) rArchiveImport::cArchiveImport;
+}
+
+rArchiveImport::cArchiveImport::~cArchiveImport() {
+}
+
+void rArchiveImport::cArchiveImport::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mALTFileName", &mALTFileName, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mbFilter", &mbFilter, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mALTVersion", &mALTVersion, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "m02_00", &m02_00, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "m02_01", &m02_01, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "m02_02", &m02_02, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "m02_03", &m02_03, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mALA", &mALA, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mALA02_00", &mALA02_00, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mALA02_01", &mALA02_01, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mALA02_02", &mALA02_02, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mALA02_03", &mALA02_03, 0u, 0u);
+}
+
+MtObject* rArchiveImport::MyDTI::newInstance() const {
+    return new (16u) rArchiveImport;
 }
 
 rArchiveImport::~rArchiveImport() {
@@ -57,10 +79,6 @@ MtUI* rArchiveImport::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-MT_CTSTR rArchiveImport::getExt() const {
-    return "aimp";
-}
-
 bool rArchiveImport::load(MtStream& in) {
     MtSerializer sz(65536);
     if (sz.deserializeBinary(in, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr) {
@@ -76,34 +94,16 @@ bool rArchiveImport::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(nullptr));
 }
 
-MtObject* rArchiveImport::MyDTI::newInstance() const {
-    return new (16u) rArchiveImport;
-}
-
 const MtDTI& rArchiveImport::cArchiveImport::getDTI() const {
     return rArchiveImport::cArchiveImport::DTI;
 }
 
-rArchiveImport::cArchiveImport::~cArchiveImport() {
+const MtDTI& rArchiveImport::getDTI() const {
+    return rArchiveImport::DTI;
 }
 
-void rArchiveImport::cArchiveImport::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mALTFileName", &mALTFileName, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mbFilter", &mbFilter, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mALTVersion", &mALTVersion, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "m02_00", &m02_00, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "m02_01", &m02_01, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "m02_02", &m02_02, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "m02_03", &m02_03, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mALA", &mALA, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mALA02_00", &mALA02_00, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mALA02_01", &mALA02_01, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mALA02_02", &mALA02_02, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mALA02_03", &mALA02_03, 0u, 0u);
-}
-
-MtObject* rArchiveImport::cArchiveImport::MyDTI::newInstance() const {
-    return new (16u) rArchiveImport::cArchiveImport;
+MT_CTSTR rArchiveImport::getExt() const {
+    return "aimp";
 }
 
 inline rArchiveImport::cArchiveImport::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

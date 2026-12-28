@@ -27,11 +27,6 @@ using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool EnterURLDialog_WBP(TWnd in_wnd, TEvent* in_event) __asm__("EnterURLDialog_WBP");
-static __attribute__((used)) slim_bool EnterURLDialog_WBP(TWnd in_wnd, TEvent* in_event) {
-    DDON_STUB("EnterURLDialog_WBP")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
@@ -39,13 +34,13 @@ using slim_bool = unsigned int;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static slim_bool EnterURLDialog_HandleAction(TWnd in_wnd, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) __asm__("EnterURLDialog_HandleAction");
-static __attribute__((used)) slim_bool EnterURLDialog_HandleAction(TWnd in_wnd, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) {
-    DDON_STUB("EnterURLDialog_HandleAction")
+__attribute__((weak)) TEnterURLDialog EnterURLDialog_New(TStandardBrowser in_browser) {
+    DDON_STUB("EnterURLDialog_New")
     return {};
 }
 
-__attribute__((weak)) TEnterURLDialog EnterURLDialog_New(TStandardBrowser in_browser) {
-    DDON_STUB("EnterURLDialog_New")
+static __attribute__((used)) slim_bool EnterURLDialog_WBP(TWnd in_wnd, TEvent* in_event) {
+    DDON_STUB("EnterURLDialog_WBP")
     return {};
 }
 
@@ -56,6 +51,11 @@ __attribute__((weak)) void TEnterURLDialog_Delete(TEnterURLDialog self) {
 
 __attribute__((weak)) slim_int TEnterURLDialog_DoModal(TEnterURLDialog self) {
     DDON_STUB("TEnterURLDialog_DoModal")
+    return {};
+}
+
+static __attribute__((used)) slim_bool EnterURLDialog_HandleAction(TWnd in_wnd, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) {
+    DDON_STUB("EnterURLDialog_HandleAction")
     return {};
 }
 

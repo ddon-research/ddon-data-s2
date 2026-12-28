@@ -433,6 +433,7 @@ public:
 public:
     class Voice
     {
+        friend class sSound;
     public:
         enum VOICE_TYPE
         {
@@ -738,6 +739,7 @@ public:
 public:
     class StreamVoice : public sSound::Voice
     {
+        friend class sSound;
     public:
         enum FADE_STATUS
         {
@@ -1766,6 +1768,7 @@ public:
 public:
     class SeEntry : public sSound::Entry
     {
+        friend class sSound;
     public:
         SeEntry();
         ~SeEntry();
@@ -2950,6 +2953,10 @@ inline const sSound::StreamVoice* sSound::getStreamVoice(u32 index) {
     return index < STREAM_VOICE_MAX ? &mStreamVoice[index] : nullptr;
 }
 
+inline u32 sSound::getSystemChannelNum() const {
+    return mpNativeSystem != nullptr ? mpNativeSystem->getSystemChannelNum() : 0;
+}
+
 inline f32 sSound::getSystemMasterVolume(u32 volMode) {
     return volMode == VOLUME_MODE_DECIBEL ? calcFloat2Decibel(mSystemMasterVolume) : mSystemMasterVolume;
 }
@@ -2963,10 +2970,26 @@ inline bool sSound::isPause() const {
     return mIsAllPause || mIsSystemPause;
 }
 
+inline sSound::SeEntry::~SeEntry() {
+    // unproven
+}
+
+inline sSound::SeEntryControlParam::~SeEntryControlParam() {
+    // unproven
+}
+
 inline sSound::SeVoiceAccessor::SeVoiceAccessor(sSound::Voice* pVoice) : sSound::VoiceAccessor(pVoice) {
 }
 
 inline sSound::SeVoiceAccessor::~SeVoiceAccessor() {
+    // unproven
+}
+
+inline sSound::StreamEntry::~StreamEntry() {
+    // unproven
+}
+
+inline sSound::StreamEntryControlParam::~StreamEntryControlParam() {
     // unproven
 }
 
@@ -2975,6 +2998,14 @@ inline sSound::StreamVoiceAccessor::StreamVoiceAccessor(sSound::Voice* pVoice) :
 
 inline sSound::StreamVoiceAccessor::~StreamVoiceAccessor() {
     // unproven
+}
+
+inline const rSoundSource* sSound::Voice::getSource() const {
+    return mpSource;
+}
+
+inline u32 sSound::Voice::getStatus() const {
+    return mStatus;
 }
 
 inline bool sSound::Voice::isRequestKeyMatching(uintptr requestID, u32 reqNo, uintptr thisID) {

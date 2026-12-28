@@ -849,7 +849,27 @@ inline nNetMsgData::SetNormal::stMasterChangeInfo::stMasterChangeInfo() {
 inline nNetMsgData::SetNormal::stMasterInfo::stMasterInfo() {
 }
 
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtMemory.h"
+#include "cNetMsgBase.h"
+
 template <typename T>
 void nNetMsgData::pop(T& val, nNetMsg::cDecoder& dec) {
     dec >> val;
+}
+
+inline void* nNetMsgData::memAlloc(u32 size, u32 align) {
+    return MtMemory::getAllocator(7)->memAlloc(size, align);
+}
+
+inline void nNetMsgData::memFree(void* pMem) {
+    MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(pMem);
+}
+
+inline void nNetMsgData::pop(void* buff, u32 size, nNetMsg::cDecoder& dec) {
+    dec.read(buff, size);
+}
+
+inline nNetMsgData::CtrlAction::stShlShot::stShlShot() : mIndex(0), mShlGroup(0), mShlIndex(0), mShlLockOnId(0), mShlStatus(0), mUid(0), mId(0) {
+    mPos.x = 0; mPos.y = 0; mPos.z = 0; mTargetPos.x = 0; mTargetPos.y = 0; mTargetPos.z = 0; mDir.x = 0; mDir.y = 0; mDir.z = 0;
 }

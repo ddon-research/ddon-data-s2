@@ -10,23 +10,25 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CPacketDataBase::getDTI() const {
-    return CPacketDataBase::DTI;
-}
-
 inline CPacketDataBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CPacketDataBase::MyDTI CPacketDataBase::DTI("CPacketDataBase", &::MtObject::DTI, 8ul, 0u, 0u);
-
-MtObject* CPacketDataBase::MyDTI::newInstance() const {
-    return new (16u) CPacketDataBase;
-}
 
 int nPacket::Read(CPacket& packet, u8& v) {
     if (packet.m_pWriter >= (&packet.m_pReader[1])) {
         v = *packet.m_pReader;
         packet.m_pReader = &packet.m_pReader[1];
         return 1;
+    } else {
+        return 0;
+    }
+}
+
+int nPacket::Read(CPacket& packet, u16& v) {
+    if (packet.m_pWriter >= (&packet.m_pReader[2])) {
+        v = __builtin_bswap16(static_cast<unsigned short>([](const void* p) -> unsigned short { typedef const unsigned short t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader))));
+        packet.m_pReader = &packet.m_pReader[2];
+        return 2;
     } else {
         return 0;
     }
@@ -116,16 +118,6 @@ int nPacket::Read(CPacket& packet, f64& v) {
     }
 }
 
-int nPacket::Read(CPacket& packet, u16& v) {
-    if (packet.m_pWriter >= (&packet.m_pReader[2])) {
-        v = __builtin_bswap16(static_cast<unsigned short>([](const void* p) -> unsigned short { typedef const unsigned short t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader))));
-        packet.m_pReader = &packet.m_pReader[2];
-        return 2;
-    } else {
-        return 0;
-    }
-}
-
 int nPacket::Read(CPacket& packet, MtString& str) {
     if (&packet.m_pReader[2] > packet.m_pWriter) {
         return 0;
@@ -170,6 +162,16 @@ int nPacket::Write(CPacket& packet, u8 v) {
         *packet.m_pWriter = v;
         packet.m_pWriter = &packet.m_pWriter[1];
         return 1;
+    } else {
+        return 0;
+    }
+}
+
+int nPacket::Write(CPacket& packet, u16 v) {
+    if (packet.Capacity() > 1ul) {
+        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(v)), &(*packet.m_pWriter));
+        packet.m_pWriter = &packet.m_pWriter[2];
+        return 2;
     } else {
         return 0;
     }
@@ -236,16 +238,6 @@ int nPacket::Write(CPacket& packet, bool v) {
     }
 }
 
-int nPacket::Write(CPacket& packet, const unsigned char* pBuf, int size) {
-    if (static_cast<unsigned long>(packet.Capacity()) >= static_cast<unsigned long>(size)) {
-        memcpy(static_cast<void*>(packet.m_pWriter), static_cast<const void*>(pBuf), size);
-        packet.m_pWriter = &packet.m_pWriter[size];
-        return size;
-    } else {
-        return 0;
-    }
-}
-
 int nPacket::Write(CPacket& packet, f32 v) {
     if (packet.Capacity() < 4) {
         return 0;
@@ -255,6 +247,16 @@ int nPacket::Write(CPacket& packet, f32 v) {
     memcpy(packet.m_pWriter, &t1, sizeof(t1));
     packet.m_pWriter += 4;
     return 4;
+}
+
+int nPacket::Write(CPacket& packet, const unsigned char* pBuf, int size) {
+    if (static_cast<unsigned long>(packet.Capacity()) >= static_cast<unsigned long>(size)) {
+        memcpy(static_cast<void*>(packet.m_pWriter), static_cast<const void*>(pBuf), size);
+        packet.m_pWriter = &packet.m_pWriter[size];
+        return size;
+    } else {
+        return 0;
+    }
 }
 
 int nPacket::Write(CPacket& packet, f64 v) {
@@ -267,16 +269,6 @@ int nPacket::Write(CPacket& packet, f64 v) {
     memcpy(packet.m_pWriter, &t1, sizeof(t1));
     packet.m_pWriter += 8;
     return 8;
-}
-
-int nPacket::Write(CPacket& packet, u16 v) {
-    if (packet.Capacity() > 1ul) {
-        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(v)), &(*packet.m_pWriter));
-        packet.m_pWriter = &packet.m_pWriter[2];
-        return 2;
-    } else {
-        return 0;
-    }
 }
 
 int nPacket::Write(CPacket& packet, MT_CTSTR t) {
@@ -305,5 +297,13 @@ int nPacket::Write(CPacket& packet, const MtString& str) {
         return 1;
     }
     return nPacket::Write(packet, reinterpret_cast<const unsigned char*>(str.ptr()), len);
+}
+
+MtObject* CPacketDataBase::MyDTI::newInstance() const {
+    return new (16u) CPacketDataBase;
+}
+
+const MtDTI& CPacketDataBase::getDTI() const {
+    return CPacketDataBase::DTI;
 }
 

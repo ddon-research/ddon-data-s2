@@ -83,6 +83,25 @@ inline cPrimBufferManager::cPrimBufferManager() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void cPrimBufferManager::clear() {
+    mpCurrentPtr = mpBuffer;
+    mCurrentSize = 0;
+}
+
+inline u32 cPrimBufferManager::reserveBuffer(void* * ptr, u32 size) {
+    *ptr = nullptr;
+    if (mpBuffer == nullptr) {
+        return 0;
+    }
+    if (mCurrentSize + size > mTotalSize) {
+        size = mTotalSize - mCurrentSize;
+    }
+    *ptr = mpCurrentPtr;
+    mpCurrentPtr = static_cast<u8*>(mpCurrentPtr) + size;
+    mCurrentSize += size;
+    return size;
+}
+
 inline void cPrimBufferManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPrimBufferManager::DTI)->memFree(p_addr);
 }

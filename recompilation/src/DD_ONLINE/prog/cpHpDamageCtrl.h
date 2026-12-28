@@ -578,6 +578,7 @@ inline cpHpDamageCtrl::stShrinkDamageBounusInfo::stShrinkDamageBounusInfo() {
 #include "cCharParamEnemy.h"
 #include "cpOcdCtrl.h"
 #include "rSoundHitInfo.h"
+#include "sQuestManagerExt.h"
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
 #include "uDDOModel.h"
@@ -609,6 +610,129 @@ inline cDamageSeInfo::ATTACKER_TYPE cDamageSeInfo::getUnitType(uDDOModel* pModel
     return TYPE_UNKOWN;
 }
 
+inline void cpHpDamageCtrl::applyShrinkBlowDamage_Blow(cHitInfoAfter* pHitInfo, cParentRegionStatus* pRegionP, uDDOModel* pDefender, bool isCalc) {
+    bool isForceBlow = false;
+    nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType = nObjCollision::INV_THROUGH_TYPE_NONE;
+    if (pHitInfo->checkAttackParamGuard(nObjCollision::GUARD_ANGLE_NO_GUARD)) {
+        invThroughType = nObjCollision::INV_THROUGH_TYPE_NO_GUARD;
+    }
+    switch (pHitInfo->mBlowShrinkDmInfo.getForceBlowType()) {
+    case nObjCollision::FORCE_REACTION_ATTACK_PARAM:
+        isForceBlow = true;
+        break;
+    case nObjCollision::FORCE_REACTION_COMPONENT:
+        isForceBlow = true;
+        invThroughType = nObjCollision::INV_THROUGH_TYPE_REACT_COMP;
+        break;
+    default:
+        break;
+    }
+    if (isForceBlow) {
+        pRegionP->mBlowInfo.updateEnduranceForceActive();
+    } else if (isCalc) {
+        pRegionP->mBlowInfo.updateEndurance(pHitInfo->mBlowShrinkDmInfo.mBlowValue);
+        if (pHitInfo->mBlowShrinkDmInfo.mBlowCutRate <= FLT_EPSILON) {
+            pRegionP->mBlowInfo.holdOneEndurance();
+        }
+    } else {
+        pHitInfo->mBlowShrinkDmInfo.mBlowValue = 0.0f;
+    }
+    if (pDefender->isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_BLOW_REACT, invThroughType)) {
+        pRegionP->mBlowInfo.holdOneEndurance();
+    }
+}
+
+inline void cpHpDamageCtrl::applyShrinkBlowDamage_RageShrink(cHitInfoAfter* pHitInfo, cParentRegionStatus* pRegionP, uDDOModel* pDefender, bool isCalc) {
+    nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType = nObjCollision::INV_THROUGH_TYPE_NONE;
+    if (pHitInfo->checkAttackParamGuard(nObjCollision::GUARD_ANGLE_NO_GUARD)) {
+        invThroughType = nObjCollision::INV_THROUGH_TYPE_NO_GUARD;
+    }
+    if (isCalc) {
+        mRageShrinkInfo.updateEndurance(pHitInfo->mBlowShrinkDmInfo.mRageShrinkValue);
+        if (pHitInfo->mBlowShrinkDmInfo.mRageShrinkRate <= FLT_EPSILON) {
+            mRageShrinkInfo.holdOneEndurance();
+        }
+    }
+    nObjCollision::DAMAGE_ATTR_ENUM invType = nObjCollision::DAMAGE_NO_BLOW_REACT;
+    if (pDefender->isDamageAttrActive_Through(invType, invThroughType)) {
+        mRageShrinkInfo.holdOneEndurance();
+    }
+}
+
+inline void cpHpDamageCtrl::applyShrinkBlowDamage_Shrink(cHitInfoAfter* pHitInfo, cParentRegionStatus* pRegionP, uDDOModel* pDefender, bool isCalc) {
+    bool isForceShrink = false;
+    nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType = nObjCollision::INV_THROUGH_TYPE_NONE;
+    if (pHitInfo->checkAttackParamGuard(nObjCollision::GUARD_ANGLE_NO_GUARD)) {
+        invThroughType = nObjCollision::INV_THROUGH_TYPE_NO_GUARD;
+    }
+    switch (pHitInfo->mBlowShrinkDmInfo.getForceShrinkType()) {
+    case nObjCollision::FORCE_REACTION_ATTACK_PARAM:
+        isForceShrink = true;
+        break;
+    case nObjCollision::FORCE_REACTION_COMPONENT:
+        isForceShrink = true;
+        invThroughType = nObjCollision::INV_THROUGH_TYPE_REACT_COMP;
+        break;
+    default:
+        break;
+    }
+    if (isForceShrink) {
+        pRegionP->mShrinkInfo.updateEnduranceForceActive();
+    } else if (isCalc) {
+        pRegionP->mShrinkInfo.updateEndurance(pHitInfo->mBlowShrinkDmInfo.mShrinkValue);
+        if (pHitInfo->mBlowShrinkDmInfo.mShrinkCutRate <= FLT_EPSILON) {
+            pRegionP->mShrinkInfo.holdOneEndurance();
+        }
+    } else {
+        pHitInfo->mBlowShrinkDmInfo.mShrinkValue = 0.0f;
+    }
+    if (pDefender->isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_SHRINK_REACT, invThroughType)) {
+        pRegionP->mShrinkInfo.holdOneEndurance();
+    }
+}
+
+inline f32 cpHpDamageCtrl::calcDamageBottom(cHitInfoAfter* pHitInfo) {
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return 0.0f;
+    }
+    return static_cast<f32>(pAttackParam->mDamageMin2);
+}
+
+inline f32 cpHpDamageCtrl::calcHpDamageAttackAdj(cHitInfoAfter* pHitInfo) {
+    return pHitInfo->mHpDamageInfo.calcAttackAdjWithType();
+}
+
+inline f32 cpHpDamageCtrl::calcHpDamageDefenceAdj(cHitInfoAfter* pHitInfo) {
+    return pHitInfo->mHpDamageInfo.calcDefenceAdjWithType();
+}
+
+inline f32 cpHpDamageCtrl::calcHpDamageFinalAdj(cHitInfoAfter* pHitInfo) const {
+    f32 adjRate = 1.0f;
+    if (!sQuestManagerExt::getInstance()->isEndContentsPlayNow() &&
+        !sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
+        if (this->mpModel->isHuman()) {
+            uHuman* pHuman = static_cast<uHuman*>(this->mpModel);
+            cContextPlayerInfo* pInfo = pHuman->getContextPlayerInfo();
+            if (pInfo != nullptr) {
+                if (pInfo->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_INCOMING_DAMAGE_CUT_OFF)) {
+                    f32 rate = static_cast<f32>(pInfo->getChargeEffectParam0(nGpCourse::GP_COURSE_EFFECT_INCOMING_DAMAGE_CUT_OFF)) / 100.0f;
+                    adjRate = rate;
+                }
+            }
+        }
+    }
+    return adjRate;
+}
+
+inline void cpHpDamageCtrl::calcPrepareCommon(cHitInfoAfter* pHitInfo) {
+    uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
+    if (pAttacker != nullptr && pAttacker->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(pAttacker);
+        pHitInfo->mCommonInfo.mpAtkDmJobAdjParam = sObjCollision::getInstance()->getDmJobAdjParam(pHuman->getJob());
+    }
+}
+
 inline f32 cpHpDamageCtrl::calcShakeChanceRate(uEnemy* pEnemy) const {
     f32 shakeAdj = 1.0f;
     if (pEnemy->isActiveShakeChanceTime(nObjCollision::SHAKE_CHANCE_TYPE_SEQUENCE)) {
@@ -626,6 +750,38 @@ inline f32 cpHpDamageCtrl::calcShakeChanceRate(uEnemy* pEnemy) const {
     return shakeAdj;
 }
 
+inline f32 cpHpDamageCtrl::calcShrinkBounusDamage(cHitInfoAfter* pHitInfo, bool isSwitchEndurance) const {
+    if (pHitInfo == nullptr) {
+        return 0.0f;
+    }
+    uDDOModel* pModel = pHitInfo->mCommonInfo.mpDfdModel;
+    if (pModel == nullptr) {
+        return 0.0f;
+    }
+    if (!pModel->isEnemy()) {
+        return 0.0f;
+    }
+    uEnemy* pEnemy = static_cast<uEnemy*>(mpModel);
+    const cCharParamEnemy* pParam = pEnemy->getCharaParamEnemyObj();
+    if (pParam == nullptr) {
+        return 0.0f;
+    }
+    if (!pEnemy->isActiveRageShrink()) {
+        return 0.0f;
+    }
+    cpHpDamageCtrl* pHpDamageCtrl = pEnemy->getHpDamageCtrlPtr();
+    if (pHpDamageCtrl == nullptr) {
+        return 0.0f;
+    }
+    f32 bounusRate = pParam->mShrinkBounisShakeRate;
+    f32 maxEndurance = pHpDamageCtrl->getShakeInfo()->mEnduranceMax;
+    if (isSwitchEndurance) {
+        maxEndurance = pHpDamageCtrl->getDownInfo()->mEnduranceMax;
+    }
+    f32 shakeDamage = bounusRate * maxEndurance;
+    return shakeDamage;
+}
+
 inline void cpHpDamageCtrl::callDamageAtkSe(const cDamageSeInfo* pSeInfo) const {
     rSoundRequest* pRes;
     rSoundHitInfo::cSoundHitInfo* pData = static_cast<sSoundExt*>(sSound::getInstance())->getHitSeTableResource(pSeInfo->mWeaponType, pSeInfo->mAttackType, pSeInfo->mAttackLevel, pSeInfo->mAttackReactionType, pSeInfo->mEnemyWeaponType, pSeInfo->mIsThrust);
@@ -639,8 +795,58 @@ inline void cpHpDamageCtrl::callDamageAtkSe(const cDamageSeInfo* pSeInfo) const 
     }
 }
 
+inline void cpHpDamageCtrl::callbackAbilityEffect(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo != nullptr) {
+        uDDOModel* pAtr = pHitInfo->mCommonInfo.getAttckerPtr();
+        if (pAtr != nullptr) {
+            if (pAtr->isCharacter() && mpModel->isCharacter()) {
+                uCharacter* pCha = static_cast<uCharacter*>(pAtr);
+                pCha->callbackWinTarget(pHitInfo);
+            }
+        }
+    }
+}
+
+inline void cpHpDamageCtrl::cheatCheckCallbackDie() {
+    cheatCheckHpDeadFlag();
+}
+
+inline void cpHpDamageCtrl::executeBounusDamage() {
+    const cDamageMsg* pDamageMsg = mShrinkBounusInfo.getDamageMsg();
+    if (pDamageMsg != nullptr) {
+        cHitInfoAfter hitInfo;
+        hitInfo.makeInfoFromDmMsg(pDamageMsg, mpModel);
+        hitInfo.setHitInfoType(nObjCollision::HIT_INFO_TYPE_SHRINK_BOUNUS);
+        executeCalcDamageCore(hitInfo);
+    }
+}
+
+inline u32 cpHpDamageCtrl::getChildRegionNum() const {
+    return mChildRegionStatusArray.length();
+}
+
+inline HP_DATATYPE cpHpDamageCtrl::getHpCheatCheck(u32 i) const {
+    if (mpModel == nullptr) {
+        return 0;
+    }
+    cContextInterface& pContext = mpModel->getContextInterface();
+    return pContext.getHpCheatCheck(i);
+}
+
+inline HP_DATATYPE cpHpDamageCtrl::getHpMaxCheatCheck(u32 i) const {
+    if (mpModel == nullptr) {
+        return 0;
+    }
+    cContextInterface& pContext = mpModel->getContextInterface();
+    return pContext.getHpMaxCheatCheck(i);
+}
+
 inline cBlowShrinkInfo* cpHpDamageCtrl::getRageShrinkInfo() {
     return &mRageShrinkInfo;
+}
+
+inline cBlowShrinkInfo* cpHpDamageCtrl::getShakeInfo() {
+    return &mShakeInfo;
 }
 
 inline bool cpHpDamageCtrl::isDead() const {
@@ -649,6 +855,14 @@ inline bool cpHpDamageCtrl::isDead() const {
         return pRegion->isDead();
     }
     return true;
+}
+
+inline bool cpHpDamageCtrl::isDeadCheatCheck(u32 i) const {
+    if (mpModel == nullptr) {
+        return false;
+    }
+    cContextInterface& pContext = mpModel->getContextInterface();
+    return pContext.getIsDeadCheatCheck(i);
 }
 
 inline bool cpHpDamageCtrl::isDying() const {
@@ -663,11 +877,15 @@ inline bool cpHpDamageCtrl::isDying() const {
 }
 
 inline bool cpHpDamageCtrl::isSwitchShakeToDown(uDDOModel* pModel) const {
-    if (pModel->isEnemy()) {
+    if (pModel != nullptr && pModel->isEnemy()) {
         uEnemy* pEnemy = static_cast<uEnemy*>(pModel);
         return pEnemy->isSwitchShakeToDown();
     }
     return false;
+}
+
+inline void cpHpDamageCtrl::resetDownInfo() {
+    mDownInfo.reset();
 }
 
 inline void cpHpDamageCtrl::resetEndurance_ActBlow() {
@@ -693,6 +911,23 @@ inline void cpHpDamageCtrl::resetEndurance_ActDown() {
     }
 }
 
+inline cpHpDamageCtrl::ATDF_CALC_TYPE cpHpDamageCtrl::selectAtdmCalcType(uDDOModel* pAttcker, uDDOModel* pDefender, u32 LvAt, u32 LvDf) const {
+    if (pAttcker->isOmModel() || pDefender->isOmModel()) {
+        return ATDM_CALC_NORMAL;
+    }
+    if (pAttcker->isPlayer() || pAttcker->isPawn() || pAttcker->isNpc()) {
+        if (LvAt > LvDf) {
+            return ATDM_CALC_PL_SP_AT;
+        }
+    }
+    if (pDefender->isPlayer() || pDefender->isPawn() || pDefender->isNpc()) {
+        if (LvDf > LvAt) {
+            return ATDM_CALC_PL_SP_DF;
+        }
+    }
+    return ATDM_CALC_NORMAL;
+}
+
 inline void cpHpDamageCtrl::setDamageCheatCheckSum(HP_DATATYPE NewValue) {
     // unproven
     mDamageCheatCheckSum = NewValue;
@@ -704,6 +939,24 @@ inline void cpHpDamageCtrl::setRequestDie(bool flag) {
 
 inline void cpHpDamageCtrl::setResultBounusPriority(nObjCollision::RESULT_BONOUS_PRIORITY propriry) {
     mResultBounusPriority = propriry;
+}
+
+inline void cpHpDamageCtrl::updateUseRegionBit() {
+    if (!mpModel) {
+        return;
+    }
+    u16 useRegionBit = 0;
+    u32 length = mParentRegionStatusArray.length();
+    for (u32 i = 0; i < length; i++) {
+        if (mParentRegionStatusArray[i]) {
+            u32 regionNo = mParentRegionStatusArray[i]->getNo();
+            if (regionNo <= 15) {
+                useRegionBit |= 1 << regionNo;
+            }
+        }
+    }
+    cContextInterface& context = mpModel->getContextInterface();
+    context.setUseRegionBit(useRegionBit);
 }
 
 inline void cpHpDamageCtrl::stReactionRestraint::clear() {
@@ -720,6 +973,15 @@ inline void cpHpDamageCtrl::stShrinkDamageBounusInfo::clear() {
     // unproven
     mIsSeted = false;
     mpDamageMsg = nullptr;
+}
+
+inline const cDamageMsg* cpHpDamageCtrl::stShrinkDamageBounusInfo::getDamageMsg() const {
+    return mpDamageMsg;
+}
+
+inline void cpHpDamageCtrl::stShrinkDamageBounusInfo::setInfo(const cDamageMsg* pMsg) {
+    mIsSeted = true;
+    mpDamageMsg = pMsg;
 }
 
 inline void* cDamageEffInfo::operator new(size_t sz, u32 align) {

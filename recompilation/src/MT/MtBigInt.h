@@ -123,3 +123,11 @@ inline bool MtBigInt::operator==(const MtBigInt& num) const {
     }
     return true;
 }
+
+inline bool MtBigInt::operator>(const MtBigInt& num) const {
+    // unproven
+    if (*this == num) {
+        return false;
+    }
+    return !(*this < num);
+}

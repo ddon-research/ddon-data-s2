@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomLine::getDTI() const {
-    return MtGeomLine::DTI;
+inline MtGeomLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomLine::MyDTI MtGeomLine::DTI("MtGeomLine", &::MtGeometry::DTI, 48ul, 0u, 0u);
+
+MtObject* MtGeomLine::MyDTI::newInstance() const {
+    return new (16) MtGeomLine;
 }
 
 void* MtGeomLine::operator new(size_t sz, u32 align) {
@@ -47,11 +51,23 @@ void MtGeomLine::save(MtDataWriter& fout) {
     fout.writeF32(mLine.dir.pad_);
 }
 
+bool MtGeomLine::isIntersect(const MtPlane& plane) const {
+    return MtCollision::intersect(mLine, plane);
+}
+
+bool MtGeomLine::isIntersect(const MtTriangle& tri) const {
+    return MtCollision::intersect(tri, mLine);
+}
+
 void MtGeomLine::createProperty(MtPropertyList& s) {
     this->MtGeometry::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mLine.from", &mLine.from, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mLine.dir", &mLine.dir, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mLine", &mLine, 0u, 0u);
+}
+
+const MtDTI& MtGeomLine::getDTI() const {
+    return MtGeomLine::DTI;
 }
 
 void MtGeomLine::copy(const MtGeometry& input) {
@@ -90,16 +106,8 @@ bool MtGeomLine::isIntersect(const MtOBB& obb) const {
     return MtCollision::intersect(obb, mLine);
 }
 
-bool MtGeomLine::isIntersect(const MtPlane& plane) const {
-    return MtCollision::intersect(mLine, plane);
-}
-
 bool MtGeomLine::isIntersect(const MtPlaneXZ& planeXZ) const {
     return false;
-}
-
-bool MtGeomLine::isIntersect(const MtTriangle& tri) const {
-    return MtCollision::intersect(tri, mLine);
 }
 
 bool MtGeomLine::isIntersect(const MtCylinder& cylinder) const {
@@ -377,13 +385,5 @@ bool MtGeomLine::isFind(const MtPlaneXZ& planeXZ, const MtVector3& v, MtContact*
 
 bool MtGeomLine::isFind(const MtTriangle& tri, const MtVector3& v, MtContact* pContact) const {
     return MtCollision::find(mLine, tri, static_cast<f32*>(nullptr), pContact, static_cast<MtContact*>(nullptr));
-}
-
-inline MtGeomLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomLine::MyDTI MtGeomLine::DTI("MtGeomLine", &::MtGeometry::DTI, 48ul, 0u, 0u);
-
-MtObject* MtGeomLine::MyDTI::newInstance() const {
-    return new (16) MtGeomLine;
 }
 

@@ -13,8 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCraftQualityData::getDTI() const {
-    return cCraftQualityData::DTI;
+inline cCraftQualityData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCraftQualityData::MyDTI cCraftQualityData::DTI("cCraftQualityData", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rCraftQuality::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCraftQuality::MyDTI rCraftQuality::DTI("rCraftQuality", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCraftQualityData::MyDTI::newInstance() const {
+    return new (16u) cCraftQualityData;
 }
 
 void cCraftQualityData::createProperty(MtPropertyList& s) {
@@ -24,16 +32,8 @@ void cCraftQualityData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "レベル", &mLv, 0u, 0u);
 }
 
-inline cCraftQualityData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCraftQualityData::MyDTI cCraftQualityData::DTI("cCraftQualityData", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cCraftQualityData::MyDTI::newInstance() const {
-    return new (16u) cCraftQualityData;
-}
-
-const MtDTI& rCraftQuality::getDTI() const {
-    return rCraftQuality::DTI;
+MtObject* rCraftQuality::MyDTI::newInstance() const {
+    return new (16u) rCraftQuality;
 }
 
 bool rCraftQuality::loadData(MtDataReader& in, cCraftQualityData* pData) {
@@ -44,20 +44,20 @@ bool rCraftQuality::loadData(MtDataReader& in, cCraftQualityData* pData) {
     return true;
 }
 
+const MtDTI& cCraftQualityData::getDTI() const {
+    return cCraftQualityData::DTI;
+}
+
+const MtDTI& rCraftQuality::getDTI() const {
+    return rCraftQuality::DTI;
+}
+
 MT_CTSTR rCraftQuality::getExt() const {
     return "cqr";
 }
 
 u32 rCraftQuality::getDataVersion() const {
     return 1;
-}
-
-inline rCraftQuality::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCraftQuality::MyDTI rCraftQuality::DTI("rCraftQuality", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCraftQuality::MyDTI::newInstance() const {
-    return new (16u) rCraftQuality;
 }
 
 template cCraftQualityData* rTbl2<cCraftQualityData>::getData(unsigned int);

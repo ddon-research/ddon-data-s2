@@ -37,9 +37,20 @@ void nPhysics::SHAPES::add(const MtOBB& obb, const s32 material) {
     Shape[t0].MaterialNo = material;
 }
 
-__attribute__((weak)) nPhysics::SHAPES nPhysics::SHAPES::transform(const nPhysics::Math::Matrix& transform_matrix) const {
-    DDON_STUB("nPhysics::SHAPES::transform")
-    __builtin_unreachable();
+nPhysics::SHAPES nPhysics::SHAPES::transform(const nPhysics::Math::Matrix& transform_matrix) const {
+    nPhysics::SHAPES result;
+    result.NumShape = NumShape;
+    result.Status = Status;
+    result.ScrollType = ScrollType;
+    result.ScrollFilter = ScrollFilter;
+    result.Shape[0] = Shape[0].transform(result.CircumscribedAABB, transform_matrix);
+    for (u32 i = 1; i < NumShape; i++) {
+        nPhysics::AABB work_aabb;
+        result.Shape[i] = Shape[i].transform(work_aabb, transform_matrix);
+        result.CircumscribedAABB.Maximum = result.CircumscribedAABB.Maximum.maximize(work_aabb.Maximum);
+        result.CircumscribedAABB.Minimum = result.CircumscribedAABB.Minimum.minimize(work_aabb.Minimum);
+    }
+    return result;
 }
 
 void nPhysics::SHAPES::operator=(const nPhysics::SHAPES& source) {

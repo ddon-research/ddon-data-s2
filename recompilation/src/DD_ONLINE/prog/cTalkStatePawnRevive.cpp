@@ -31,8 +31,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStatePawnRevive::getDTI() const {
-    return cTalkStatePawnRevive::DTI;
+inline cTalkStatePawnRevive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStatePawnRevive::MyDTI cTalkStatePawnRevive::DTI("cTalkStatePawnRevive", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStatePawnRevive::MyDTI::newInstance() const {
+    return new (16u) cTalkStatePawnRevive;
 }
 
 void* cTalkStatePawnRevive::operator new(size_t sz, u32 align) {
@@ -173,11 +177,7 @@ cTalkStatePawnRevive::~cTalkStatePawnRevive() {
 void cTalkStatePawnRevive::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStatePawnRevive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStatePawnRevive::MyDTI cTalkStatePawnRevive::DTI("cTalkStatePawnRevive", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStatePawnRevive::MyDTI::newInstance() const {
-    return new (16u) cTalkStatePawnRevive;
+const MtDTI& cTalkStatePawnRevive::getDTI() const {
+    return cTalkStatePawnRevive::DTI;
 }
 

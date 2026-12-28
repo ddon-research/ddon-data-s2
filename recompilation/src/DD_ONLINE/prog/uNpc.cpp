@@ -184,8 +184,19 @@ extern const nNpc::voiceLoadTbl voiceLoadData[99] = {
 };
 }
 
-const MtDTI& uNpc::getDTI() const {
-    return uNpc::DTI;
+inline uNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uNpc::MyDTI uNpc::DTI("uNpc", &::uHuman::DTI, 14256ul, 0u, 0u);
+
+MtObject* uNpc::MyDTI::newInstance() const {
+    return new (16u) uNpc;
+}
+
+void uNpc::setNpcName(MT_CTSTR name) {
+    mNpcName = name;
+    if (mpGUIGaugeNpc != nullptr) {
+        mpGUIGaugeNpc->setObjectName(getNpcName());
+    }
 }
 
 u32 uNpc::getNpcId() const {
@@ -201,138 +212,6 @@ void uNpc::setNpcId(u32 id) {
         return;
     }
     mpNpc->mNpcId = id;
-}
-
-void uNpc::setNpcName(MT_CTSTR name) {
-    mNpcName = name;
-    if (mpGUIGaugeNpc != nullptr) {
-        mpGUIGaugeNpc->setObjectName(getNpcName());
-    }
-}
-
-__attribute__((weak)) void uNpc::initCharacterEdit() {
-    DDON_STUB("uNpc::initCharacterEdit")
-    /* stub */
-}
-
-void uNpc::setDefNPCMotAct(u32 noHokan) {
-    // Approximate from the ELF
-    uControl* t0 = getCtrl();
-    if (t0 != nullptr) {
-        const MtDTI& t0_ = t0->getDTI();
-        MT_CTSTR v0_1 = uControlNpc::DTI.mName;
-        const MtDTI* v0_0 = &t0_;
-        const MtDTI* v2_0;
-        unsigned int v2_10;
-        unsigned int v3_3;
-        unsigned int v3_10;
-        for (;;) {
-            const MT_CTSTR t1 = v0_0->mName;
-            if (v0_1 != t1) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return;
-                }
-            } else {
-                s8 t2 = static_cast<uControlNpc*>(t0)->mDefNPCMotCategory;
-                if (t2 <= 0) {
-                    return;
-                } else {
-                    uControl* t3 = getCtrl();
-                    if (t3 != nullptr) {
-                        const MtDTI& t1_ = t3->getDTI();
-                        MT_CTSTR v2_1 = uControlNpc::DTI.mName;
-                        v2_0 = &t1_;
-                        v2_10 = t2;
-                        for (;;) {
-                            if (v2_1 != v2_0->mName) {
-                                if (v2_0->mpParent != nullptr) {
-                                    v2_0 = v2_0->mpParent;
-                                } else {
-                                    v3_3 = 0;
-                                    v3_10 = v2_10;
-                                    goto loop_ca70b8_end;
-                                }
-                            } else {
-                                if (static_cast<uControlNpc*>(t3)->mDefNPCMotNo > -1) {
-                                    v3_3 = static_cast<uControlNpc*>(t3)->mDefNPCMotNo;
-                                    v3_10 = v2_10;
-                                    goto loop_ca70b8_end;
-                                } else {
-                                    return;
-                                }
-                            }
-                        }
-                    } else {
-                        v3_3 = 0;
-                        v3_10 = t2;
-                    }
-                    break;
-                }
-            }
-        }
-        loop_ca70b8_end:;
-        cpComponent* pRootCp = mComponentMgr.getRootComponent();
-        if (pRootCp != nullptr) {
-            cpActionRequest* pActReqCp = static_cast<cpActionRequest*>(pRootCp->find(cpActionRequest::DTI, true, true));
-            if (pActReqCp != nullptr) {
-                pActReqCp->mRequestActionReq = 376;
-                pActReqCp->mIsArgument = true;
-                pActReqCp->mUparam0 = v3_10;
-                pActReqCp->mUparam1 = v3_3;
-                pActReqCp->mUparam2 = noHokan;
-                pActReqCp->mUparam3 = 0;
-                pActReqCp->mFparam0 = 0.0f;
-                pActReqCp->mFparam1 = 0.0f;
-                pActReqCp->mFparam2 = 0.0f;
-                pActReqCp->mFparam3 = 0.0f;
-            }
-        }
-    }
-}
-
-void uNpc::setTalkMotAct(s16 talkMotNo) {
-    uControl* pCtrl = getCtrl();
-    if (pCtrl == nullptr) {
-        return;
-    }
-    if (pCtrl->mCtrlType != 16) {
-        return;
-    }
-    cpComponent* pRootCp = mComponentMgr.getRootComponent();
-    if (pRootCp == nullptr) {
-        return;
-    }
-    cpActionRequest* pActReqCp = static_cast<cpActionRequest*>(pRootCp->find(cpActionRequest::DTI, true, true));
-    if (pActReqCp == nullptr) {
-        return;
-    }
-    pActReqCp->mRequestActionReq = 376;
-    pActReqCp->mIsArgument = true;
-    pActReqCp->mUparam0 = 6;
-    pActReqCp->mUparam1 = talkMotNo;
-    pActReqCp->mUparam2 = 0;
-    pActReqCp->mUparam3 = 0;
-    pActReqCp->mFparam0 = 0.0f;
-    pActReqCp->mFparam1 = 0.0f;
-    pActReqCp->mFparam2 = 0.0f;
-    pActReqCp->mFparam3 = 0.0f;
-}
-
-void uNpc::setDispGauge(bool disp) {
-    if (mpGUIGaugeNpc == nullptr) {
-        return;
-    }
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIGaugeNpc) + 16);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIGaugeNpc) + 16) = !disp ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u);
-    if ((t0 & 18439u) != 18434) {
-        return;
-    }
-    if (((!disp ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u)) & 18439u) == 18434) {
-        return;
-    }
-    mpGUIGaugeNpc->callbackChangeVisibleTrueToFalse();
 }
 
 void uNpc::setHeadCtrlSpeedRate(f32 speedRate) {
@@ -355,9 +234,53 @@ void uNpc::setHeadCtrlEnable(bool isEnable, bool isDisableSeq) {
     }
 }
 
-__attribute__((weak)) void uNpc::setHeadCtrlParam(bool isDisableSeq, u32 type, const MtVector3& pos, u32 group, u32 setId, s32 jointId) {
-    DDON_STUB("uNpc::setHeadCtrlParam")
-    /* stub */
+void uNpc::setHeadCtrlParam(bool isDisableSeq, u32 type, const MtVector3& pos, u32 group, u32 setId, s32 jointId) {
+    if (mpHeadCtrl == nullptr) {
+        return;
+    }
+    setHeadCtrlEnable(true, isDisableSeq);
+    MtVector3 targetPos(MtVector3::Zero);
+    switch (type) {
+    case cFSMUnit::cParamSetNeck::TARGET_POSITION:
+        targetPos = pos;
+        break;
+    case cFSMUnit::cParamSetNeck::TARGET_PLAYER:
+    case cFSMUnit::cParamSetNeck::TARGET_NPC:
+    case cFSMUnit::cParamSetNeck::TARGET_ENEMY: {
+        uDDOModel* pModel;
+        switch (type) {
+        case cFSMUnit::cParamSetNeck::TARGET_PLAYER:
+            pModel = sControlManager::getInstance()->getUnitFSMDemo(sControlManager::UNIT_TYPE_PLAYER, 0, 0);
+            break;
+        case cFSMUnit::cParamSetNeck::TARGET_NPC:
+            pModel = sControlManager::getInstance()->getUnitFSMDemo(sControlManager::UNIT_TYPE_NPC, group, setId);
+            break;
+        default:
+            pModel = sControlManager::getInstance()->getUnitFSMDemo(sControlManager::UNIT_TYPE_ENEMY, group, setId);
+            break;
+        }
+        if (pModel == nullptr) {
+            return;
+        }
+        if (jointId == -1) {
+            targetPos = pModel->mWmat.m[3];
+        } else {
+            uModel::Joint* pJoint = pModel->getJointFromNo(jointId);
+            if (pJoint == nullptr) {
+                return;
+            }
+            MtVector3 jointPos(pJoint->mWmat.m[3]);
+            if (jointPos == MtVector3(pModel->mWmat.m[3])) {
+                return;
+            }
+            targetPos = jointPos;
+        }
+        break;
+    }
+    default:
+        return;
+    }
+    mpHeadCtrl->setTargetPos(targetPos);
 }
 
 void uNpc::setHeadCtrlParam(bool isDisableSeq, const MtVector3& pos) {
@@ -374,9 +297,24 @@ void uNpc::setHeadCtrlParam(bool isDisableSeq, const MtVector3& pos) {
     mpHeadCtrl->setTargetPos(pos);
 }
 
-__attribute__((weak)) void uNpc::initHeadCtrl() {
-    DDON_STUB("uNpc::initHeadCtrl")
-    /* stub */
+void uNpc::initHeadCtrl() {
+    if (mpFsmCtrl != nullptr) {
+        return;
+    }
+    s16 headCtrl = 0;
+    s8 category = getDefNPCMotCategory() - 1;
+    if (category >= 0) {
+        s8 no = getDefNPCMotNo();
+        if (no >= 0) {
+            headCtrl = sNpcManager::getInstance()->getHeadCtrl(category, no);
+            if (getCtrlNpc() != nullptr) {
+                if (getCtrlNpc()->getUnitType() == 2) {
+                    headCtrl = 3;
+                }
+            }
+        }
+    }
+    setHeadCtrl(headCtrl);
 }
 
 void uNpc::setHeadCtrl(s16 headCtrl) {
@@ -500,6 +438,19 @@ void uNpc::loadFSM(MT_CTSTR filePath) {
     mpFsmCtrl = pFsmCtrl;
 }
 
+void uNpc::createProperty(MtPropertyList& s) {
+    this->uDDOModel::createProperty(s);
+}
+
+MtUI* uNpc::createUI(MtProperty& prop) {
+    return this->uModel::createUI(prop);
+}
+
+__attribute__((weak)) void uNpc::setup() {
+    DDON_STUB("uNpc::setup")
+    /* stub */
+}
+
 bool uNpc::isAttend() {
     if (getCtrl() != nullptr) {
         if (getCtrl()->mCtrlType == 16) {
@@ -509,52 +460,116 @@ bool uNpc::isAttend() {
     return false;
 }
 
-bool uNpc::isDispMiniMap() {
-    uControlNpc* pCtrl = getCtrlNpc();
-    if (pCtrl != nullptr) {
-        if (!pCtrl->mIsAttend) {
-            if (!pCtrl->mIsDispMiniMap) {
-                return false;
+void uNpc::setCheckedCollisionBtl() {
+    if (getObjCollisionPtr() == nullptr) {
+        return;
+    }
+    getObjCollisionPtr()->killNode(15u, 1u);
+    getObjCollisionPtr()->killNode(15u, 10u);
+    getObjCollisionPtr()->createNodeFromIndex(15u, 1, false, 0xFFFFFFFFu);
+}
+
+void uNpc::setDefNPCMotAct(u32 noHokan) {
+    s8 category = getDefNPCMotCategory();
+    if (category > 0) {
+        s8 no = getDefNPCMotNo();
+        if (no >= 0) {
+            cpComponent* pRootCp = getRootComponent();
+            if (pRootCp != nullptr) {
+                cpActionRequest* pActReqCp = static_cast<cpActionRequest*>(pRootCp->find(cpActionRequest::DTI, true, true));
+                if (pActReqCp != nullptr) {
+                    pActReqCp->requestArgAction(nHuman::ACT_SET_NPC_MOTION, category, no, noHokan, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+                }
             }
         }
-        return true;
-    } else {
-        return false;
     }
 }
 
-bool uNpc::isDisableTalkMotCancel() {
-    if (getActMgrPtr()->getActionNo() == 376) {
-        cAction* t0 = getActMgrPtr()->getAction();
-        if (t0 != nullptr) {
-            u32 category = static_cast<cHumanActSetNpcMotion*>(t0)->getCategory();
-            u32 motion = static_cast<cHumanActSetNpcMotion*>(t0)->getMotionNo();
-            cHumanActSetNpcMotion* pAct = static_cast<cHumanActSetNpcMotion*>(t0);
-            s32 motIndex = pAct->getMotIndex();
-            return sNpcManager::getInstance()->isDisableCancel(static_cast<unsigned char>(category), static_cast<unsigned char>(motion), motIndex);
-        }
-    }
-    return false;
-}
-
-bool uNpc::isMotionCancelMyRoom() {
-    if (getActMgrPtr()->getActionNo() == 386) {
-        cAction* t0 = getActMgrPtr()->getAction();
-        if (t0 != nullptr) {
-            cHumanActSetNpcMotMyRoom* pAct = static_cast<cHumanActSetNpcMotMyRoom*>(t0);
-            unsigned char t1 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 84);
-            s32 motIndex = pAct->getMotIndex();
-            if (pAct->getEmotion() != 0) {
-                return sNpcManager::getInstance()->isMotionCancelEmoMyRoom(t1, motIndex);
-            } else {
-                return sNpcManager::getInstance()->isMotionCancelMyRoom(t1, motIndex);
-            }
+void uNpc::changeThinkToPlayer() {
+    cpComponent* v0_10 = mComponentMgr.getRootComponent()->find(cpPawnThink::DTI, true, true);
+    rkThinkData* p_think;
+    unsigned short v1_10;
+    if (v0_10 != nullptr) {
+        cpComponent* t0 = mComponentMgr.getRootComponent()->find(cpAISensor::DTI, true, true);
+        if (t0 == nullptr) {
+            return;
         } else {
-            return false;
+            v0_10->setActive(true);
+            t0->setActive(true);
+            if (mpContextPlayerInfo != nullptr) {
+                p_think = sNpcManager::getInstance()->getThinkData(mpContextPlayerInfo->mCurrentJob_pri);
+            } else {
+                p_think = sNpcManager::getInstance()->getThinkData(255u);
+            }
+            uControl* v0_3 = getCtrl();
+            if (v0_3 == nullptr) {
+                v1_10 = 0;
+            } else {
+                const MtDTI& t1 = v0_3->getDTI();
+                MT_CTSTR v0_1 = uControlNpc::DTI.mName;
+                for (const MtDTI* v0_0 = &t1;;) {
+                    if (v0_1 != v0_0->mName) {
+                        if (v0_0->mpParent != nullptr) {
+                            v0_0 = v0_0->mpParent;
+                        } else {
+                            v1_10 = 0;
+                            break;
+                        }
+                    } else {
+                        v1_10 = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(v0_3) + 686);
+                        break;
+                    }
+                }
+            }
         }
     } else {
-        return false;
+        return;
     }
+    static_cast<cpPawnThink*>(v0_10)->setModePartyNpc(p_think, static_cast<u32>(v1_10));
+    cpComponent* t2 = mComponentMgr.getRootComponent()->find(cpWaypoint::DTI, true, true);
+    if (t2 != nullptr) {
+        static_cast<cpWaypoint*>(t2)->setGoalPointNo(-1, -1, -1);
+        t2->setActive(false);
+    }
+    if (getScrCollisionPtr() != nullptr) {
+        getScrCollisionPtr()->mFilter = 0x20070404;
+    }
+    cpObjCollisionBase* t3 = getObjCollisionPtr();
+    if (t3 != nullptr) {
+        t3->mHitGroup = 0;
+        t3->mPushGroup = 4;
+        t3->killNode(15u, 1u);
+        getObjCollisionPtr()->killNode(15u, 10u);
+        getObjCollisionPtr()->createNodeFromIndex(15u, 1, false, 0xFFFFFFFFu);
+    }
+    setGpCategory(1);
+}
+
+void uNpc::update() {
+    if (getCtrl() != nullptr) {
+        if (static_cast<uControlNpc*>(getCtrl())->isInvincible()) {
+            cpComponent* v0_3 = mComponentMgr.getRootComponent()->find(cpInvincibleCtrl::DTI, true, true);
+            const MtDTI& t0 = v0_3->getDTI();
+            MT_CTSTR v0_1 = cpInvincibleCtrl::DTI.mName;
+            for (const MtDTI* v0_0 = &t0;;) {
+                if (v0_1 == v0_0->mName) {
+                    static_cast<cpInvincibleCtrl*>(v0_3)->setInvType(nObjCollision::INV_TYPE_NO_DAMAGE_NPC);
+                    return;
+                } else {
+                    if (v0_0->mpParent != nullptr) {
+                        v0_0 = v0_0->mpParent;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void uNpc::move() {
+    DDON_STUB("uNpc::move")
+    /* stub */
 }
 
 void uNpc::controlLantern(const uControlNpc* pCtrl) {
@@ -589,75 +604,6 @@ void uNpc::controlLantern(const uControlNpc* pCtrl) {
             catchAbnormalCondition(12291u, nObjCondition::OCD_REASON_NONE, -1.0f, false);
         }
     }
-}
-
-u32 uNpc::trace(MtVector3& TargetPos, MtVector3& DestPos, f32& DestDir) {
-    cpPathFinding* pPathFinding = static_cast<cpPathFinding*>(mComponentMgr.getRootComponent()->find(cpPathFinding::DTI, true, true));
-    if (pPathFinding != nullptr) {
-        return pPathFinding->trace(TargetPos, DestPos, DestDir);
-    } else {
-        return 0;
-    }
-}
-
-void uNpc::setInvincible(bool IsInvincible) {
-    static_cast<uControlNpc*>(getCtrl())->setInvincible(IsInvincible);
-}
-
-void uNpc::setGripFinger() {
-    if (sArea::getInstance() != nullptr) {
-        if (static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
-            if (mpContextPlayerInfo != nullptr) {
-                setMotionEx(3u, static_cast<u32>((mpContextPlayerInfo->mCurrentJob_pri + 20) | 3072), -1.0f, 0.0f, 1.0f, 0u);
-            } else {
-                setMotionEx(3u, 3347u, -1.0f, 0.0f, 1.0f, 0u);
-            }
-        } else {
-            setMotionEx(3u, 3302u, -1.0f, 0.0f, 1.0f, 0u);
-        }
-    } else {
-        setMotionEx(3u, 3302u, -1.0f, 0.0f, 1.0f, 0u);
-    }
-}
-
-void uNpc::createProperty(MtPropertyList& s) {
-    this->uDDOModel::createProperty(s);
-}
-
-MtUI* uNpc::createUI(MtProperty& prop) {
-    return this->uModel::createUI(prop);
-}
-
-__attribute__((weak)) void uNpc::setup() {
-    DDON_STUB("uNpc::setup")
-    /* stub */
-}
-
-void uNpc::update() {
-    if (getCtrl() != nullptr) {
-        if (static_cast<uControlNpc*>(getCtrl())->isInvincible()) {
-            cpComponent* v0_3 = mComponentMgr.getRootComponent()->find(cpInvincibleCtrl::DTI, true, true);
-            const MtDTI& t0 = v0_3->getDTI();
-            MT_CTSTR v0_1 = cpInvincibleCtrl::DTI.mName;
-            for (const MtDTI* v0_0 = &t0;;) {
-                if (v0_1 == v0_0->mName) {
-                    static_cast<cpInvincibleCtrl*>(v0_3)->setInvType(nObjCollision::INV_TYPE_NO_DAMAGE_NPC);
-                    return;
-                } else {
-                    if (v0_0->mpParent != nullptr) {
-                        v0_0 = v0_0->mpParent;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void uNpc::move() {
-    DDON_STUB("uNpc::move")
-    /* stub */
 }
 
 void uNpc::createComponent() {
@@ -757,64 +703,13 @@ void uNpc::changeThinkToDefault() {
     setGpCategory(1);
 }
 
-void uNpc::changeThinkToPlayer() {
-    cpComponent* v0_10 = mComponentMgr.getRootComponent()->find(cpPawnThink::DTI, true, true);
-    rkThinkData* p_think;
-    unsigned short v1_10;
-    if (v0_10 != nullptr) {
-        cpComponent* t0 = mComponentMgr.getRootComponent()->find(cpAISensor::DTI, true, true);
-        if (t0 == nullptr) {
-            return;
-        } else {
-            v0_10->setActive(true);
-            t0->setActive(true);
-            if (mpContextPlayerInfo != nullptr) {
-                p_think = sNpcManager::getInstance()->getThinkData(mpContextPlayerInfo->mCurrentJob_pri);
-            } else {
-                p_think = sNpcManager::getInstance()->getThinkData(255u);
-            }
-            uControl* v0_3 = getCtrl();
-            if (v0_3 == nullptr) {
-                v1_10 = 0;
-            } else {
-                const MtDTI& t1 = v0_3->getDTI();
-                MT_CTSTR v0_1 = uControlNpc::DTI.mName;
-                for (const MtDTI* v0_0 = &t1;;) {
-                    if (v0_1 != v0_0->mName) {
-                        if (v0_0->mpParent != nullptr) {
-                            v0_0 = v0_0->mpParent;
-                        } else {
-                            v1_10 = 0;
-                            break;
-                        }
-                    } else {
-                        v1_10 = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(v0_3) + 686);
-                        break;
-                    }
-                }
-            }
-        }
-    } else {
+void uNpc::setCheckedCollisionNml() {
+    if (getObjCollisionPtr() == nullptr) {
         return;
     }
-    static_cast<cpPawnThink*>(v0_10)->setModePartyNpc(p_think, static_cast<u32>(v1_10));
-    cpComponent* t2 = mComponentMgr.getRootComponent()->find(cpWaypoint::DTI, true, true);
-    if (t2 != nullptr) {
-        static_cast<cpWaypoint*>(t2)->setGoalPointNo(-1, -1, -1);
-        t2->setActive(false);
-    }
-    if (getScrCollisionPtr() != nullptr) {
-        getScrCollisionPtr()->mFilter = 0x20070404;
-    }
-    cpObjCollisionBase* t3 = getObjCollisionPtr();
-    if (t3 != nullptr) {
-        t3->mHitGroup = 0;
-        t3->mPushGroup = 4;
-        t3->killNode(15u, 1u);
-        getObjCollisionPtr()->killNode(15u, 10u);
-        getObjCollisionPtr()->createNodeFromIndex(15u, 1, false, 0xFFFFFFFFu);
-    }
-    setGpCategory(1);
+    getObjCollisionPtr()->killNode(15u, 1u);
+    getObjCollisionPtr()->killNode(15u, 10u);
+    getObjCollisionPtr()->createNodeFromIndex(15u, 10, false, 0xFFFFFFFFu);
 }
 
 void uNpc::changeThinkToEnemy() {
@@ -860,29 +755,174 @@ void uNpc::changeThinkToEnemy() {
     }
 }
 
-void uNpc::setCheckedCollisionBtl() {
-    if (getObjCollisionPtr() == nullptr) {
-        return;
+void uNpc::initCharacterEdit() {
+    MtString filePath;
+    rCharacterEdit* pEditRes = nullptr;
+    bool isLoadRes = true;
+    uControl* pCtrl = getCtrl();
+    if (pCtrl != nullptr) {
+        uControlNpc* pCtrlNpc = static_cast<uControlNpc*>(pCtrl->cast(uControlNpc::DTI));
+        if (pCtrlNpc != nullptr && pCtrlNpc->isEditData()) {
+            cContextInstHm* pConHm = static_cast<cContextInstHm*>(getContextInst());
+            pEditRes = cContextInterface::getCharacterEdit(pConHm);
+            if (pEditRes != nullptr) {
+                isLoadRes = false;
+            }
+        }
     }
-    getObjCollisionPtr()->killNode(15u, 1u);
-    getObjCollisionPtr()->killNode(15u, 10u);
-    getObjCollisionPtr()->createNodeFromIndex(15u, 1, false, 0xFFFFFFFFu);
+    if (isLoadRes) {
+        if (getNpcId() - 7000u > 999u && pCtrl != nullptr) {
+            uControlNpc* pCtrlNpc = static_cast<uControlNpc*>(pCtrl->cast(uControlNpc::DTI));
+            if (pCtrlNpc != nullptr) {
+                filePath.format("obj\\np\\np400000\\edit\\n%04d_%02d", getNpcId(), 0);
+                pEditRes = static_cast<rCharacterEdit*>(sArchiveManager::getInstance()->createRes(rCharacterEdit::DTI, filePath, 128, false));
+                if (getClothType() != 0) {
+                    filePath.format("obj\\np\\np400000\\edit\\n%04d_%02d", getNpcId(), getClothType());
+                    rCharacterEdit* pAnotherEditRes = static_cast<rCharacterEdit*>(sArchiveManager::getInstance()->createRes(rCharacterEdit::DTI, filePath, 128, false));
+                    if (pAnotherEditRes != nullptr) {
+                        if (pEditRes != nullptr) {
+                            pEditRes->release();
+                        }
+                        pAnotherEditRes->addRef();
+                        pAnotherEditRes->release();
+                        pEditRes = pAnotherEditRes;
+                    }
+                }
+            }
+        }
+        if (pEditRes == nullptr) {
+            pEditRes = cpCharacterEdit::createBodyPresetResource(getSex());
+        }
+        initCharacterEditCommon(pEditRes);
+        if (pEditRes != nullptr) {
+            pEditRes->release();
+        }
+    } else {
+        initCharacterEditCommon(pEditRes);
+    }
 }
 
-void uNpc::setCheckedCollisionNml() {
-    if (getObjCollisionPtr() == nullptr) {
+void uNpc::setTalkMotAct(s16 talkMotNo) {
+    uControl* pCtrl = getCtrl();
+    if (pCtrl == nullptr) {
         return;
     }
-    getObjCollisionPtr()->killNode(15u, 1u);
-    getObjCollisionPtr()->killNode(15u, 10u);
-    getObjCollisionPtr()->createNodeFromIndex(15u, 10, false, 0xFFFFFFFFu);
+    if (pCtrl->mCtrlType != 16) {
+        return;
+    }
+    cpComponent* pRootCp = mComponentMgr.getRootComponent();
+    if (pRootCp == nullptr) {
+        return;
+    }
+    cpActionRequest* pActReqCp = static_cast<cpActionRequest*>(pRootCp->find(cpActionRequest::DTI, true, true));
+    if (pActReqCp == nullptr) {
+        return;
+    }
+    pActReqCp->mRequestActionReq = 376;
+    pActReqCp->mIsArgument = true;
+    pActReqCp->mUparam0 = 6;
+    pActReqCp->mUparam1 = talkMotNo;
+    pActReqCp->mUparam2 = 0;
+    pActReqCp->mUparam3 = 0;
+    pActReqCp->mFparam0 = 0.0f;
+    pActReqCp->mFparam1 = 0.0f;
+    pActReqCp->mFparam2 = 0.0f;
+    pActReqCp->mFparam3 = 0.0f;
 }
 
-inline uNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uNpc::setDispGauge(bool disp) {
+    if (mpGUIGaugeNpc == nullptr) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIGaugeNpc) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIGaugeNpc) + 16) = !disp ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u);
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    if (((!disp ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u)) & 18439u) == 18434) {
+        return;
+    }
+    mpGUIGaugeNpc->callbackChangeVisibleTrueToFalse();
+}
 
-uNpc::MyDTI uNpc::DTI("uNpc", &::uHuman::DTI, 14256ul, 0u, 0u);
+bool uNpc::isDispMiniMap() {
+    uControlNpc* pCtrl = getCtrlNpc();
+    if (pCtrl != nullptr) {
+        if (!pCtrl->mIsAttend) {
+            if (!pCtrl->mIsDispMiniMap) {
+                return false;
+            }
+        }
+        return true;
+    } else {
+        return false;
+    }
+}
 
-MtObject* uNpc::MyDTI::newInstance() const {
-    return new (16u) uNpc;
+bool uNpc::isDisableTalkMotCancel() {
+    if (getActMgrPtr()->getActionNo() == 376) {
+        cAction* t0 = getActMgrPtr()->getAction();
+        if (t0 != nullptr) {
+            u32 category = static_cast<cHumanActSetNpcMotion*>(t0)->getCategory();
+            u32 motion = static_cast<cHumanActSetNpcMotion*>(t0)->getMotionNo();
+            cHumanActSetNpcMotion* pAct = static_cast<cHumanActSetNpcMotion*>(t0);
+            s32 motIndex = pAct->getMotIndex();
+            return sNpcManager::getInstance()->isDisableCancel(static_cast<unsigned char>(category), static_cast<unsigned char>(motion), motIndex);
+        }
+    }
+    return false;
+}
+
+bool uNpc::isMotionCancelMyRoom() {
+    if (getActMgrPtr()->getActionNo() == 386) {
+        cAction* t0 = getActMgrPtr()->getAction();
+        if (t0 != nullptr) {
+            cHumanActSetNpcMotMyRoom* pAct = static_cast<cHumanActSetNpcMotMyRoom*>(t0);
+            unsigned char t1 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 84);
+            s32 motIndex = pAct->getMotIndex();
+            if (pAct->getEmotion() != 0) {
+                return sNpcManager::getInstance()->isMotionCancelEmoMyRoom(t1, motIndex);
+            } else {
+                return sNpcManager::getInstance()->isMotionCancelMyRoom(t1, motIndex);
+            }
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+u32 uNpc::trace(MtVector3& TargetPos, MtVector3& DestPos, f32& DestDir) {
+    cpPathFinding* pPathFinding = static_cast<cpPathFinding*>(mComponentMgr.getRootComponent()->find(cpPathFinding::DTI, true, true));
+    if (pPathFinding != nullptr) {
+        return pPathFinding->trace(TargetPos, DestPos, DestDir);
+    } else {
+        return 0;
+    }
+}
+
+void uNpc::setInvincible(bool IsInvincible) {
+    static_cast<uControlNpc*>(getCtrl())->setInvincible(IsInvincible);
+}
+
+void uNpc::setGripFinger() {
+    if (sArea::getInstance() != nullptr) {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+            if (mpContextPlayerInfo != nullptr) {
+                setMotionEx(3u, static_cast<u32>((mpContextPlayerInfo->mCurrentJob_pri + 20) | 3072), -1.0f, 0.0f, 1.0f, 0u);
+            } else {
+                setMotionEx(3u, 3347u, -1.0f, 0.0f, 1.0f, 0u);
+            }
+        } else {
+            setMotionEx(3u, 3302u, -1.0f, 0.0f, 1.0f, 0u);
+        }
+    } else {
+        setMotionEx(3u, 3302u, -1.0f, 0.0f, 1.0f, 0u);
+    }
+}
+
+const MtDTI& uNpc::getDTI() const {
+    return uNpc::DTI;
 }
 

@@ -248,6 +248,122 @@ inline void* uGUIEntryBoardSearch::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sMenu.h"
+
+inline cGUIInstAnimation* uGUIEntryBoardSearch::getJobInst(s32 idx) {
+    switch (idx) {
+    case 0: return mDataInst.fix_job00;
+    case 1: return mDataInst.fix_job01;
+    case 2: return mDataInst.fix_job02;
+    case 3: return mDataInst.fix_job03;
+    case 4: return mDataInst.fix_job04;
+    case 5: return mDataInst.fix_job05;
+    case 6: return mDataInst.fix_job06;
+    case 7: return mDataInst.fix_job07;
+    case 8: return mDataInst.fix_job08;
+    case 9: return mDataInst.fix_job09;
+    default: return nullptr;
+    }
+}
+
+inline bool uGUIEntryBoardSearch::isExistEditNumBox() {
+    for (u32 i = 0; i < 2; i++) {
+        if (mRefNumBoxs[i].mMode == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
+            return true;
+        }
+    }
+    for (u32 i = 0; i < 2; i++) {
+        if (mRefNumBoxs2[i].mMode == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool uGUIEntryBoardSearch::isExistEditTextBox() {
+    for (u32 i = 0; i < 2; i++) {
+        uGUIBase::cReferenceUITextBox& textBox = mRefTextBoxs[i];
+        if (textBox.isWakeupKeyboard()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void uGUIEntryBoardSearch::onChangeIrMax() {
+    cCharacterData::stSearchFilterSetting &info = *sMenu::getInstance()->mSearchFilter.getSetting();
+    const s32 ir_max = mRefNumBoxs2[1].getNum();
+    info.mItemRankMax = ir_max;
+    uGUIBase::cReferenceUINumBox &numbox_min = mRefNumBoxs2[0];
+    const s32 ir_min = numbox_min.getNum();
+    if (ir_min > ir_max) {
+        numbox_min.setNum(ir_max);
+        info.mItemRankMin = ir_max;
+    }
+}
+
+inline void uGUIEntryBoardSearch::onChangeIrMin() {
+    cCharacterData::stSearchFilterSetting &info = *sMenu::getInstance()->mSearchFilter.getSetting();
+    const s32 ir_min = mRefNumBoxs2[0].getNum();
+    info.mItemRankMin = ir_min;
+    uGUIBase::cReferenceUINumBox &numbox_max = mRefNumBoxs2[1];
+    const s32 ir_max = numbox_max.getNum();
+    if (ir_max < ir_min) {
+        numbox_max.setNum(ir_min);
+        info.mItemRankMax = ir_min;
+    }
+}
+
+inline void uGUIEntryBoardSearch::onChangeLevelMax() {
+    cCharacterData::stSearchFilterSetting &info = *sMenu::getInstance()->mSearchFilter.getSetting();
+    const s32 level_max = mRefNumBoxs[1].getNum();
+    info.mRankMax = level_max;
+    uGUIBase::cReferenceUINumBox &numbox_min = mRefNumBoxs[0];
+    const s32 level_min = numbox_min.getNum();
+    if (level_min > level_max) {
+        numbox_min.setNum(level_max);
+        info.mRankMin = level_max;
+    }
+}
+
+inline void uGUIEntryBoardSearch::onChangeLevelMin() {
+    cCharacterData::stSearchFilterSetting &info = *sMenu::getInstance()->mSearchFilter.getSetting();
+    const s32 level_min = mRefNumBoxs[0].getNum();
+    info.mRankMin = level_min;
+    uGUIBase::cReferenceUINumBox &numbox_max = mRefNumBoxs[1];
+    const s32 level_max = numbox_max.getNum();
+    if (level_max < level_min) {
+        numbox_max.setNum(level_min);
+        info.mRankMax = level_min;
+    }
+}
+
+inline void uGUIEntryBoardSearch::onCloseTextBox(u32 textboxId) {
+    cCharacterData::stSearchFilterSetting* const setting = sMenu::getInstance()->mSearchFilter.getSetting();
+    if (setting == nullptr) {
+        return;
+    }
+    uGUIBase::cReferenceUITextBox& textbox = mRefTextBoxs[textboxId];
+    switch (textboxId) {
+        case TEXTBOX_NAME_FIRST:
+            setting->mCharacterName.setFirstName(textbox.getMessage());
+            break;
+        case TEXTBOX_NAME_LAST:
+            setting->mCharacterName.setLastName(textbox.getMessage());
+            break;
+        default:
+            break;
+    }
+}
+
+inline bool uGUIEntryBoardSearch::setProc(uGUIEntryBoardSearch::PR proc, bool force) {
+    bool same = mProc == proc;
+    setNextFunc(&uGUIEntryBoardSearch::updateInit);
+    if (same) {
+        reserveFlow(0, true);
+    }
+    return true;
+}
 
 inline void* uGUIEntryBoardSearch::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIEntryBoardSearch::DTI)->memAlloc(sz, align, ::uGUIEntryBoardSearch::DTI.::MtDTI::getID());

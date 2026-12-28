@@ -17,12 +17,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rWaypoint2::getDTI() const {
-    return rWaypoint2::DTI;
-}
+inline rWaypoint2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rWaypoint2::getExt() const {
-    return "wp2";
+rWaypoint2::MyDTI rWaypoint2::DTI("rWaypoint2", &::rWaypoint::DTI, 208ul, 0u, 0u);
+
+inline rWaypoint2::cRoute2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWaypoint2::cRoute2::MyDTI rWaypoint2::cRoute2::DTI("rWaypoint2::cRoute2", &::MtObject::DTI, 72ul, 0u, 0u);
+
+MtObject* rWaypoint2::MyDTI::newInstance() const {
+    return new (16u) rWaypoint2;
 }
 
 rWaypoint2::~rWaypoint2() {
@@ -92,16 +96,8 @@ bool rWaypoint2::save(MtStream& out) {
     return true;
 }
 
-inline rWaypoint2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWaypoint2::MyDTI rWaypoint2::DTI("rWaypoint2", &::rWaypoint::DTI, 208ul, 0u, 0u);
-
-MtObject* rWaypoint2::MyDTI::newInstance() const {
-    return new (16u) rWaypoint2;
-}
-
-const MtDTI& rWaypoint2::cRoute2::getDTI() const {
-    return rWaypoint2::cRoute2::DTI;
+MtObject* rWaypoint2::cRoute2::MyDTI::newInstance() const {
+    return new (16u) rWaypoint2::cRoute2;
 }
 
 rWaypoint2::cRoute2::~cRoute2() {
@@ -116,12 +112,16 @@ MtUI* rWaypoint2::cRoute2::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline rWaypoint2::cRoute2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rWaypoint2::getDTI() const {
+    return rWaypoint2::DTI;
+}
 
-rWaypoint2::cRoute2::MyDTI rWaypoint2::cRoute2::DTI("rWaypoint2::cRoute2", &::MtObject::DTI, 72ul, 0u, 0u);
+MT_CTSTR rWaypoint2::getExt() const {
+    return "wp2";
+}
 
-MtObject* rWaypoint2::cRoute2::MyDTI::newInstance() const {
-    return new (16u) rWaypoint2::cRoute2;
+const MtDTI& rWaypoint2::cRoute2::getDTI() const {
+    return rWaypoint2::cRoute2::DTI;
 }
 
 template MtTypedArray<rWaypoint2::cRoute2>::~MtTypedArray();

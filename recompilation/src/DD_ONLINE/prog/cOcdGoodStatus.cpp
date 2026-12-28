@@ -12,136 +12,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdGoodDarkDef::getDTI() const {
-    return cOcdGoodDarkDef::DTI;
-}
-
-MtObject* cOcdGoodDarkDef::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodDarkDef;
-}
-
-const MtDTI& cOcdGoodElectricDef::getDTI() const {
-    return cOcdGoodElectricDef::DTI;
-}
-
-MtObject* cOcdGoodElectricDef::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodElectricDef;
-}
-
-const MtDTI& cOcdGoodEndurance::getDTI() const {
-    return cOcdGoodEndurance::DTI;
-}
-
-MtObject* cOcdGoodEndurance::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodEndurance;
-}
-
-const MtDTI& cOcdGoodExpLuck::getDTI() const {
-    return cOcdGoodExpLuck::DTI;
-}
-
-MtObject* cOcdGoodExpLuck::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodExpLuck;
-}
-
-const MtDTI& cOcdGoodFireDef::getDTI() const {
-    return cOcdGoodFireDef::DTI;
-}
-
-MtObject* cOcdGoodFireDef::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodFireDef;
-}
-
-const MtDTI& cOcdGoodGuts::getDTI() const {
-    return cOcdGoodGuts::DTI;
-}
-
-MtObject* cOcdGoodGuts::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodGuts;
-}
-
-const MtDTI& cOcdGoodHitPoint::getDTI() const {
-    return cOcdGoodHitPoint::DTI;
-}
-
-MtObject* cOcdGoodHitPoint::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodHitPoint;
-}
-
-const MtDTI& cOcdGoodHolyDef::getDTI() const {
-    return cOcdGoodHolyDef::DTI;
-}
-
-MtObject* cOcdGoodHolyDef::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodHolyDef;
-}
-
-const MtDTI& cOcdGoodIceDef::getDTI() const {
-    return cOcdGoodIceDef::DTI;
-}
-
-MtObject* cOcdGoodIceDef::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodIceDef;
-}
-
-const MtDTI& cOcdGoodMgcAtk::getDTI() const {
-    return cOcdGoodMgcAtk::DTI;
-}
-
-MtObject* cOcdGoodMgcAtk::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodMgcAtk;
-}
-
-const MtDTI& cOcdGoodMgcDef::getDTI() const {
-    return cOcdGoodMgcDef::DTI;
-}
-
-MtObject* cOcdGoodMgcDef::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodMgcDef;
-}
-
-const MtDTI& cOcdGoodMoneyLuck::getDTI() const {
-    return cOcdGoodMoneyLuck::DTI;
-}
-
-MtObject* cOcdGoodMoneyLuck::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodMoneyLuck;
-}
-
-const MtDTI& cOcdGoodPhysAtk::getDTI() const {
-    return cOcdGoodPhysAtk::DTI;
-}
-
-MtObject* cOcdGoodPhysAtk::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodPhysAtk;
-}
-
-const MtDTI& cOcdGoodPhysDef::getDTI() const {
-    return cOcdGoodPhysDef::DTI;
-}
-
-MtObject* cOcdGoodPhysDef::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodPhysDef;
-}
-
-const MtDTI& cOcdGoodPower::getDTI() const {
-    return cOcdGoodPower::DTI;
-}
-
-MtObject* cOcdGoodPower::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodPower;
-}
-
-const MtDTI& cOcdGoodStamina::getDTI() const {
-    return cOcdGoodStamina::DTI;
-}
-
-MtObject* cOcdGoodStamina::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodStamina;
-}
-
-const MtDTI& cOcdGoodStatusBase::getDTI() const {
-    return cOcdGoodStatusBase::DTI;
+MtObject* cOcdGoodStatusBase::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodStatusBase;
 }
 
 void cOcdGoodStatusBase::init(bool initFlag) {
@@ -152,8 +24,136 @@ void cOcdGoodStatusBase::final() {
     this->cOcdBase::final();
 }
 
-MtObject* cOcdGoodStatusBase::MyDTI::newInstance() const {
-    return new (16u) cOcdGoodStatusBase;
+MtObject* cOcdGoodPhysAtk::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodPhysAtk;
+}
+
+MtObject* cOcdGoodPhysDef::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodPhysDef;
+}
+
+MtObject* cOcdGoodMgcAtk::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodMgcAtk;
+}
+
+MtObject* cOcdGoodMgcDef::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodMgcDef;
+}
+
+MtObject* cOcdGoodPower::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodPower;
+}
+
+MtObject* cOcdGoodEndurance::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodEndurance;
+}
+
+MtObject* cOcdGoodGuts::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodGuts;
+}
+
+MtObject* cOcdGoodFireDef::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodFireDef;
+}
+
+MtObject* cOcdGoodIceDef::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodIceDef;
+}
+
+MtObject* cOcdGoodElectricDef::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodElectricDef;
+}
+
+MtObject* cOcdGoodHolyDef::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodHolyDef;
+}
+
+MtObject* cOcdGoodDarkDef::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodDarkDef;
+}
+
+MtObject* cOcdGoodHitPoint::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodHitPoint;
+}
+
+MtObject* cOcdGoodStamina::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodStamina;
+}
+
+MtObject* cOcdGoodExpLuck::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodExpLuck;
+}
+
+MtObject* cOcdGoodMoneyLuck::MyDTI::newInstance() const {
+    return new (16u) cOcdGoodMoneyLuck;
+}
+
+const MtDTI& cOcdGoodStatusBase::getDTI() const {
+    return cOcdGoodStatusBase::DTI;
+}
+
+const MtDTI& cOcdGoodMoneyLuck::getDTI() const {
+    return cOcdGoodMoneyLuck::DTI;
+}
+
+const MtDTI& cOcdGoodExpLuck::getDTI() const {
+    return cOcdGoodExpLuck::DTI;
+}
+
+const MtDTI& cOcdGoodStamina::getDTI() const {
+    return cOcdGoodStamina::DTI;
+}
+
+const MtDTI& cOcdGoodHitPoint::getDTI() const {
+    return cOcdGoodHitPoint::DTI;
+}
+
+const MtDTI& cOcdGoodDarkDef::getDTI() const {
+    return cOcdGoodDarkDef::DTI;
+}
+
+const MtDTI& cOcdGoodHolyDef::getDTI() const {
+    return cOcdGoodHolyDef::DTI;
+}
+
+const MtDTI& cOcdGoodElectricDef::getDTI() const {
+    return cOcdGoodElectricDef::DTI;
+}
+
+const MtDTI& cOcdGoodIceDef::getDTI() const {
+    return cOcdGoodIceDef::DTI;
+}
+
+const MtDTI& cOcdGoodFireDef::getDTI() const {
+    return cOcdGoodFireDef::DTI;
+}
+
+const MtDTI& cOcdGoodGuts::getDTI() const {
+    return cOcdGoodGuts::DTI;
+}
+
+const MtDTI& cOcdGoodEndurance::getDTI() const {
+    return cOcdGoodEndurance::DTI;
+}
+
+const MtDTI& cOcdGoodPower::getDTI() const {
+    return cOcdGoodPower::DTI;
+}
+
+const MtDTI& cOcdGoodMgcDef::getDTI() const {
+    return cOcdGoodMgcDef::DTI;
+}
+
+const MtDTI& cOcdGoodMgcAtk::getDTI() const {
+    return cOcdGoodMgcAtk::DTI;
+}
+
+const MtDTI& cOcdGoodPhysDef::getDTI() const {
+    return cOcdGoodPhysDef::DTI;
+}
+
+const MtDTI& cOcdGoodPhysAtk::getDTI() const {
+    return cOcdGoodPhysAtk::DTI;
 }
 
 inline cOcdGoodStatusBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

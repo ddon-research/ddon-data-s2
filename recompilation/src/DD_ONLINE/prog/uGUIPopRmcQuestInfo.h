@@ -169,6 +169,24 @@ inline MT_CTSTR uGUIPopRmcQuestInfo::getMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
 }
 
+inline bool uGUIPopRmcQuestInfo::setupDaily(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
+    setObjectMessage(bonus.mpObjMsgBonus, getMsg(102), 0, false);
+    setObjectMessage(bonus.mpObjMsgExp, getMsg(101), 0, false);
+    return setupBonusPos(bonus);
+}
+
+inline bool uGUIPopRmcQuestInfo::setupProgressBonus(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
+    setObjectMessage(bonus.mpObjMsgBonus, getMsg(105), 0, false);
+    setObjectMessage(bonus.mpObjMsgExp, getMsg(106), 0, false);
+    return setupBonusPos(bonus);
+}
+
+inline bool uGUIPopRmcQuestInfo::setupRepeat(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
+    setObjectMessage(bonus.mpObjMsgBonus, getMsg(53), 0, false);
+    setObjectMessage(bonus.mpObjMsgExp, mData.getRepeatBonusMsg(mpGMDRes), 0, false);
+    return setupBonusPos(bonus);
+}
+
 inline uGUIPopRmcQuestInfo::stBonusItem::stBonusItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgBonus(nullptr), mpObjMsgExp(nullptr), mpObjPolyLine(nullptr) {
 }
 

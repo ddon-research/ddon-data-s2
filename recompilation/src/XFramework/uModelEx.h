@@ -292,6 +292,11 @@ inline uModelSymmetry::uModelSymmetry() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uModelPlaneClip::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uModelPlaneClip::DTI);
+}
+
 inline void uActorModel::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uActorModel::DTI)->memFree(p_addr);
 }

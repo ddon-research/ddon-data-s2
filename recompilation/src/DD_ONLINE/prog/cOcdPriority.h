@@ -11,6 +11,7 @@
 class MtAllocator;
 class MtDTI;
 class MtPropertyList;
+class cpOcdCtrl;
 class rOcdPriorityParam;
 class sObjCondition;
 
@@ -26,6 +27,7 @@ using u32 = unsigned int;
 
 class cOcdPriorityParam : public MtObject
 {
+    friend class cpOcdCtrl;
     friend class rOcdPriorityParam;
     friend class sObjCondition;
 
@@ -97,6 +99,14 @@ inline u32 cOcdPriorityParam::getMultiApplyNum() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 cOcdPriorityParam::getClass() const {
+    return mOcdClass;
+}
+
+inline u32 cOcdPriorityParam::getLank() const {
+    return mOcdLank;
+}
 
 inline MtAllocator* cOcdPriorityParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cOcdPriorityParam::DTI);

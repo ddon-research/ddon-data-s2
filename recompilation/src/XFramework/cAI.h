@@ -47,11 +47,13 @@ class MtTriangle;
 class MtUI;
 class MtVector3;
 class MtVector4;
-class cAINavMultiPathTrace;
 class cAISvNavPathFinding;
 class cAISvOpenField;
+class cAISvPathManager;
+class cAISvWayPathFinding;
 class cAISvWayPointGraph;
 class cAITaskJobPrimList;
+class rAIWayPointGraph;
 
 // Declarations
 class cAIAStar;
@@ -83,8 +85,9 @@ using u8 = unsigned char;
 
 class cAIGraph : public cAITask
 {
-    friend class cAINavMultiPathTrace;
+    friend class cAIAStar;
     friend class cAISvOpenField;
+    friend class cAISvPathManager;
     friend class cAISvWayPointGraph;
 public:
     class MyDTI;
@@ -467,6 +470,9 @@ public:
 
 class cAITreeBase : public cAITask
 {
+    friend class cAISvNavPathFinding;
+    friend class cAISvWayPathFinding;
+    friend class rAIWayPointGraph;
 public:
     class MyDTI;
     class Node;
@@ -481,6 +487,8 @@ public:
     class Node : public MtObject
     {
         friend class cAISvNavPathFinding;
+        friend class cAISvWayPathFinding;
+        friend class rAIWayPointGraph;
     public:
         class MyDTI;
         class ObjectList;
@@ -633,6 +641,7 @@ public:
 public:
     class OpenList : public MtObject
     {
+        friend class cAIAStar;
     public:
         OpenList();
         virtual ~OpenList();
@@ -880,11 +889,67 @@ inline void cAIAStar::setSizeFunc(cAIAStar::SIZE_FUNC func, MtObject* owner) {
     mpLSOwner = owner;
 }
 
+inline cAIAStar::AStarResult::AStarResult() : mLinkIndex(0), mpData(nullptr), mpNode(nullptr) {
+}
+
 inline cAIAStar::OpenList::OpenList() : mpArray(nullptr), mBufsiz(0), mLength(0) {
 }
 
 inline void cAIAStar::OpenList::add(cAIAStar::AStarNode* pobj) {
     mpArray[mLength++] = pobj;
+}
+
+inline void cAIAStar::OpenList::addSort(cAIAStar::AStarNode* pobj) {
+    if (!mLength) {
+        add(pobj);
+        return;
+    }
+    s32 high = static_cast<s32>(mLength);
+    s32 low = 0;
+    do {
+        s32 mid = (high + low) / 2;
+        if (mpArray[mid]->mUTotal > pobj->mUTotal) {
+            low = mid;
+        } else {
+            high = mid;
+        }
+    } while (high - low > 1);
+    if (pobj->mUTotal < mpArray[low]->mUTotal) {
+        ++low;
+    }
+    for (s32 i = static_cast<s32>(mLength); i > low; --i) {
+        mpArray[i] = mpArray[i - 1];
+    }
+    ++mLength;
+    mpArray[low] = pobj;
+}
+
+inline cAIAStar::AStarNode* cAIAStar::OpenList::at(u32 index) {
+    return mpArray[index];
+}
+
+inline void cAIAStar::OpenList::clear() {
+    if (mpArray) {
+        MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memFree(mpArray);
+    }
+    mBufsiz = 0;
+    mLength = 0;
+    mpArray = nullptr;
+}
+
+inline void cAIAStar::OpenList::erase(u32 index) {
+    for (u32 i = index; i + 1 < mLength; ++i) {
+        mpArray[i] = mpArray[i + 1];
+    }
+    --mLength;
+}
+
+inline u32 cAIAStar::OpenList::length() {
+    return mLength;
+}
+
+inline u32 cAIGraph::getAddID() {
+    return mAddID;
 }
 
 inline cAIGraph::Area* cAIGraph::getArea(u32 index) {
@@ -893,6 +958,10 @@ inline cAIGraph::Area* cAIGraph::getArea(u32 index) {
         return &mpArea[index];
     }
     return nullptr;
+}
+
+inline u32 cAIGraph::getData() {
+    return mData;
 }
 
 inline cAIGraph::Node* cAIGraph::getNode(u32 index) {
@@ -932,6 +1001,11 @@ inline void cAIGraph::Link::operator delete[](void* padr) {
     MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memFree(padr);
 }
 
+inline void* cAIGraph::Link::operator new(size_t s) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memAlloc(s, 16u);
+}
+
 inline void* cAIGraph::Link::operator new[](size_t s) {
     // unproven
     return MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memAlloc(s, 16u);
@@ -946,12 +1020,34 @@ inline u8 cAITreeBase::getNest() {
     return mNest;
 }
 
+inline u32 cAITreeBase::getNumberOfNode() {
+    // unproven
+    return mNumberOfNode;
+}
+
 inline u32 cAITreeBase::Node::getNumberOfObject() {
     return mNumberOfObject;
 }
 
 inline MtObject* cAITreeBase::Node::getObject(u32 index) {
     return mpObjectList[index].mpObj;
+}
+
+inline MtObject* cAITreeBase::Node::getObject(u32 index, u32& param) {
+    // unproven
+    param = mpObjectList[index].mParam;
+    return mpObjectList[index].mpObj;
+}
+
+inline cAITreeBase::Node::ObjectList::ObjectList() {
+    // unproven
+    mParam = 0;
+    mpObj = nullptr;
+}
+
+inline void* cAITreeBase::Node::ObjectList::operator new[](size_t s) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cAITreeBase::DTI)->memAlloc(s, 16u);
 }
 
 inline void* cAIAStar::operator new(size_t sz, u32 align) {

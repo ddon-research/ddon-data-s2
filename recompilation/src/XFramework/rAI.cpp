@@ -15,58 +15,31 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rAI::getDTI() const {
-    return rAI::DTI;
+inline rAI::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAI::MyDTI rAI::DTI("rAI", &::cResource::DTI, 136ul, 0u, 0u);
+
+inline rAI::TaskPerformanceInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAI::TaskPerformanceInfo::MyDTI rAI::TaskPerformanceInfo::DTI("rAI::TaskPerformanceInfo", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rAI::TaskPerformanceInfo::LOD::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAI::TaskPerformanceInfo::LOD::MyDTI rAI::TaskPerformanceInfo::LOD::DTI("rAI::TaskPerformanceInfo::LOD", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* rAI::MyDTI::newInstance() const {
+    return new (16u) rAI;
 }
 
 rAI::~rAI() {
-    // Approximate from the ELF
-    TaskPerformanceInfo* * v3_5;
-    if (mpTaskPerformanceInfoList == nullptr) {
-        mTaskPerformanceInfoNum = 0;
-        mpTaskPerformanceInfoList = nullptr;
-        return;
-    } else {
-        if (mTaskPerformanceInfoNum == 0) {
-            v3_5 = mpTaskPerformanceInfoList;
-        } else {
-            u32 v0_0 = mTaskPerformanceInfoNum;
-            unsigned int i0_3 = 0;
-            TaskPerformanceInfo* * v0_5 = mpTaskPerformanceInfoList;
-            u32 v1_0;
-            TaskPerformanceInfo* * v2_5;
-            for (;;) {
-                if (v0_5[i0_3] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    delete v0_5[i0_3];
-                    v1_0 = mTaskPerformanceInfoNum;
-                }
-                v2_5 = mpTaskPerformanceInfoList;
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                    v0_5 = v2_5;
-                } else {
-                    break;
-                }
-            }
-            if (v2_5 == nullptr) {
-                mTaskPerformanceInfoNum = 0;
-                mpTaskPerformanceInfoList = nullptr;
-                return;
-            } else {
-                v3_5 = v2_5;
-            }
+    if (mpTaskPerformanceInfoList != nullptr) {
+        for (u32 i = 0; i < mTaskPerformanceInfoNum; i++) {
+            delete mpTaskPerformanceInfoList[i];
         }
+        delete[] mpTaskPerformanceInfoList;
     }
-    ::operator delete[](static_cast<void*>(v3_5));
     mTaskPerformanceInfoNum = 0;
     mpTaskPerformanceInfoList = nullptr;
-}
-
-MT_CTSTR rAI::getExt() const {
-    return "ais";
 }
 
 bool rAI::load(MtStream& in) {
@@ -135,8 +108,6 @@ rAI::TaskPerformanceInfo* rAI::getTaskPerformanceInfo(u32 index) {
     return nullptr;
 }
 
-static auto ddon_emit_0x01bd8f40 __attribute__((used)) = &rAI::getTaskPerformanceInfoNum;
-
 void rAI::setTaskPerformanceInfo(rAI::TaskPerformanceInfo* pInfo, u32 index) {
     if (mpTaskPerformanceInfoList == nullptr) {
         return;
@@ -145,6 +116,8 @@ void rAI::setTaskPerformanceInfo(rAI::TaskPerformanceInfo* pInfo, u32 index) {
         mpTaskPerformanceInfoList[index] = pInfo;
     }
 }
+
+static auto ddon_emit_0x01bd8f40 __attribute__((used)) = &rAI::getTaskPerformanceInfoNum;
 
 void rAI::setTaskPerformanceInfoNum(u32 num) {
     TaskPerformanceInfo* * v3_5;
@@ -195,21 +168,8 @@ void rAI::setTaskPerformanceInfoNum(u32 num) {
     }
 }
 
-inline rAI::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAI::MyDTI rAI::DTI("rAI", &::cResource::DTI, 136ul, 0u, 0u);
-
-MtObject* rAI::MyDTI::newInstance() const {
-    return new (16u) rAI;
-}
-
-const MtDTI& rAI::TaskPerformanceInfo::getDTI() const {
-    return rAI::TaskPerformanceInfo::DTI;
-}
-
-__attribute__((noinline)) rAI::TaskPerformanceInfo::~TaskPerformanceInfo() {
-    DDON_STUB("rAI::TaskPerformanceInfo::~TaskPerformanceInfo")
-    /* stub */
+MtObject* rAI::TaskPerformanceInfo::MyDTI::newInstance() const {
+    return new (16u) rAI::TaskPerformanceInfo;
 }
 
 void rAI::TaskPerformanceInfo::createProperty(MtPropertyList& s) {
@@ -289,16 +249,8 @@ void rAI::TaskPerformanceInfo::setLODNum(u32 num) {
     }
 }
 
-inline rAI::TaskPerformanceInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAI::TaskPerformanceInfo::MyDTI rAI::TaskPerformanceInfo::DTI("rAI::TaskPerformanceInfo", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* rAI::TaskPerformanceInfo::MyDTI::newInstance() const {
-    return new (16u) rAI::TaskPerformanceInfo;
-}
-
-const MtDTI& rAI::TaskPerformanceInfo::LOD::getDTI() const {
-    return rAI::TaskPerformanceInfo::LOD::DTI;
+MtObject* rAI::TaskPerformanceInfo::LOD::MyDTI::newInstance() const {
+    return new (16u) LOD(true, 1.0f, 0u);
 }
 
 void rAI::TaskPerformanceInfo::LOD::createProperty(MtPropertyList& s) {
@@ -307,12 +259,34 @@ void rAI::TaskPerformanceInfo::LOD::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOverloadManageType", &mOverloadManageType, 0u, 0u);
 }
 
-inline rAI::TaskPerformanceInfo::LOD::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rAI::TaskPerformanceInfo::LOD::getDTI() const {
+    return rAI::TaskPerformanceInfo::LOD::DTI;
+}
 
-rAI::TaskPerformanceInfo::LOD::MyDTI rAI::TaskPerformanceInfo::LOD::DTI("rAI::TaskPerformanceInfo::LOD", &::MtObject::DTI, 24ul, 0u, 0u);
+__attribute__((noinline)) rAI::TaskPerformanceInfo::~TaskPerformanceInfo() {
+    DDON_STUB("rAI::TaskPerformanceInfo::~TaskPerformanceInfo")
+    /* stub */
+}
 
-__attribute__((weak)) MtObject* rAI::TaskPerformanceInfo::LOD::MyDTI::newInstance() const {
-    DDON_STUB("rAI::TaskPerformanceInfo::LOD::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& rAI::TaskPerformanceInfo::getDTI() const {
+    return rAI::TaskPerformanceInfo::DTI;
+}
+
+const MtDTI& rAI::getDTI() const {
+    return rAI::DTI;
+}
+
+MT_CTSTR rAI::getExt() const {
+    return "ais";
+}
+
+inline void rAI::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
+}
+
+inline void* rAI::TaskPerformanceInfo::LOD::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::rAI::TaskPerformanceInfo::LOD::DTI.::MtDTI::getID());
 }
 

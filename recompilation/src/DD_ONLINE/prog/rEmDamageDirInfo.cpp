@@ -16,8 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmDamageDirInfo::getDTI() const {
-    return cEmDamageDirInfo::DTI;
+inline cEmDamageDirInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmDamageDirInfo::MyDTI cEmDamageDirInfo::DTI("cEmDamageDirInfo", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rEmDamageDirInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmDamageDirInfo::MyDTI rEmDamageDirInfo::DTI("rEmDamageDirInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEmDamageDirInfo::MyDTI::newInstance() const {
+    return new (16u) cEmDamageDirInfo;
 }
 
 void cEmDamageDirInfo::createProperty(MtPropertyList& s) {
@@ -31,16 +39,8 @@ void cEmDamageDirInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "重量補正(Y軸方向減速)", &mIsWeightAccY, 0u, 0u);
 }
 
-inline cEmDamageDirInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEmDamageDirInfo::MyDTI cEmDamageDirInfo::DTI("cEmDamageDirInfo", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cEmDamageDirInfo::MyDTI::newInstance() const {
-    return new (16u) cEmDamageDirInfo;
-}
-
-const MtDTI& rEmDamageDirInfo::getDTI() const {
-    return rEmDamageDirInfo::DTI;
+MtObject* rEmDamageDirInfo::MyDTI::newInstance() const {
+    return new (16u) rEmDamageDirInfo;
 }
 
 bool rEmDamageDirInfo::loadData(MtDataReader& in, cEmDamageDirInfo* pData) {
@@ -55,20 +55,20 @@ bool rEmDamageDirInfo::loadData(MtDataReader& in, cEmDamageDirInfo* pData) {
     return true;
 }
 
+const MtDTI& cEmDamageDirInfo::getDTI() const {
+    return cEmDamageDirInfo::DTI;
+}
+
+const MtDTI& rEmDamageDirInfo::getDTI() const {
+    return rEmDamageDirInfo::DTI;
+}
+
 MT_CTSTR rEmDamageDirInfo::getExt() const {
     return "edv";
 }
 
 u32 rEmDamageDirInfo::getDataVersion() const {
     return 2;
-}
-
-inline rEmDamageDirInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmDamageDirInfo::MyDTI rEmDamageDirInfo::DTI("rEmDamageDirInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmDamageDirInfo::MyDTI::newInstance() const {
-    return new (16u) rEmDamageDirInfo;
 }
 
 template cEmDamageDirInfo* rTbl2<cEmDamageDirInfo>::getData(unsigned int);

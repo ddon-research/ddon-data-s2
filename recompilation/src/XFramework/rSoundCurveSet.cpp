@@ -14,8 +14,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundCurveSet::getDTI() const {
-    return rSoundCurveSet::DTI;
+inline rSoundCurveSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundCurveSet::MyDTI rSoundCurveSet::DTI("rSoundCurveSet", &::cResource::DTI, 160ul, 0u, 0u);
+
+MtObject* rSoundCurveSet::MyDTI::newInstance() const {
+    return new (16u) rSoundCurveSet;
 }
 
 rSoundCurveSet::~rSoundCurveSet() {
@@ -78,10 +82,6 @@ bool rSoundCurveSet::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rSoundCurveSet::getExt() const {
-    return "scsr";
-}
-
 f32 rSoundCurveSet::getVolume(u32 index, f32 dist) const {
     if (mpRawData != nullptr && index < mListNum) {
         List* pList = mpLists + index;
@@ -115,12 +115,12 @@ f32 rSoundCurveSet::getLFE(u32 index, f32 dist) const {
     return 1.0f;
 }
 
-inline rSoundCurveSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSoundCurveSet::getDTI() const {
+    return rSoundCurveSet::DTI;
+}
 
-rSoundCurveSet::MyDTI rSoundCurveSet::DTI("rSoundCurveSet", &::cResource::DTI, 160ul, 0u, 0u);
-
-MtObject* rSoundCurveSet::MyDTI::newInstance() const {
-    return new (16u) rSoundCurveSet;
+MT_CTSTR rSoundCurveSet::getExt() const {
+    return "scsr";
 }
 
 inline f32 rSoundCurveSet::getIntensity(const rSoundCurveSet::Curve* pCurve, f32 dist) const {

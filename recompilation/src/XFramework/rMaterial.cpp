@@ -24,16 +24,90 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rMaterial::getDTI() const {
-    return rMaterial::DTI;
+inline rMaterial::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMaterial::MyDTI rMaterial::DTI("rMaterial", &::cResource::DTI, 128ul, 0u, 0u);
+
+MtObject* rMaterial::MyDTI::newInstance() const {
+    return new (16u) rMaterial;
 }
 
 rMaterial::~rMaterial() {
     this->rMaterial::clear();
 }
 
-MT_CTSTR rMaterial::getExt() const {
-    return "mrl";
+void rMaterial::createLUT(void* pdst, const rMaterial::LUT_INFO& info) {
+    if (info.format == 14) {
+        s32 w = static_cast<s32>(info.width) / 2;
+        f32 dt = 1.0f / w;
+        f32 t = 0.0f;
+        f32* vv = static_cast<f32*>(pdst);
+        switch (info.type) {
+        case 0:
+            for (s32 i = -1; i < w; i++) {
+                vv[i + 1] = info.param1;
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        case 1:
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = t;
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        case 5: {
+            MtHermiteCurve v;
+            for (u32 i = 0; i < 8; i++) {
+                if (info.hermite_x[i] == 0xffff) {
+                    v.x[i] = 1.0f;
+                } else {
+                    v.x[i] = static_cast<f32>(info.hermite_x[i]) / 0xffff;
+                }
+                if (info.hermite_y[i] == 0xffff) {
+                    v.y[i] = 1.0f;
+                } else {
+                    v.y[i] = static_cast<f32>(info.hermite_y[i]) / 0xffff;
+                }
+            }
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = v.getValue(t);
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        }
+        case 3:
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = powf(t, info.param1);
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        case 2:
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = powf(t, info.param1);
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        case 4:
+            for (s32 i = -1; i < w; i++, t += dt) {
+                vv[i + 1] = static_cast<f32>(info.param1 + (1.0f - info.param1) * pow(1.0f - t, 5.0));
+                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
+                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
+                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
+            }
+            break;
+        }
+        for (s32 i = w; i > 0; i--) {
+            *(vv + w + i - 1) = vv[i] - vv[i - 1];
+        }
+    }
 }
 
 void rMaterial::clear() {
@@ -296,6 +370,28 @@ nDraw::Material* rMaterial::getMaterial(MT_CTSTR name) {
     return sShader2::mpInstance->mpNullMaterial;
 }
 
+u32 rMaterial::getMaterialIndexFromName(MT_CTSTR name) {
+    if (mpHeader == nullptr) {
+        return INVALID_INDEX;
+    }
+    u32 crc = MtCRC::getCRC(name, 0xFFFFFFFF);
+    u32 n = getMaterialNum();
+    for (u32 i = 0; i < n; i++) {
+        if (mpHeader->materials[i].name == crc) {
+            return i;
+        }
+    }
+    return INVALID_INDEX;
+}
+
+const MtDTI& rMaterial::getDTI() const {
+    return rMaterial::DTI;
+}
+
+MT_CTSTR rMaterial::getExt() const {
+    return "mrl";
+}
+
 nDraw::Material* rMaterial::getMaterial(u32 index) {
     return mpMaterials[index];
 }
@@ -306,118 +402,5 @@ u32 rMaterial::getMaterialNum() {
 
 u32 rMaterial::getTextureNum() {
     return mpHeader->texture_num;
-}
-
-u32 rMaterial::getMaterialIndexFromName(MT_CTSTR name) {
-    // Approximate from the ELF
-    unsigned int v2_8;
-    if (mpHeader == nullptr) {
-        v2_8 = 0x7FFFFFFF;
-    } else {
-        u32 crc = MtCRC::getCRC(name, 0xFFFFFFFFu);
-        u32 n = getMaterialNum();
-        if (n == 0) {
-            v2_8 = 0x7FFFFFFF;
-        } else {
-            MATERIAL_INFO* p0_1 = mpHeader->materials;
-            for (unsigned int i0_2 = 0;;) {
-                if (p0_1->name != crc) {
-                    if ((i0_2 + 1u) < n) {
-                        p0_1 += 1;
-                        i0_2 += 1u;
-                    } else {
-                        break;
-                    }
-                } else {
-                    v2_8 = i0_2;
-                    return v2_8;
-                }
-            }
-            v2_8 = 0x7FFFFFFF;
-        }
-    }
-    return v2_8;
-}
-
-void rMaterial::createLUT(void* pdst, const rMaterial::LUT_INFO& info) {
-    if (info.format == 14) {
-        s32 w = static_cast<s32>(info.width) / 2;
-        f32 dt = 1.0f / w;
-        f32 t = 0.0f;
-        f32* vv = static_cast<f32*>(pdst);
-        switch (info.type) {
-        case 0:
-            for (s32 i = -1; i < w; i++) {
-                vv[i + 1] = info.param1;
-                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
-                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
-                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
-            }
-            break;
-        case 1:
-            for (s32 i = -1; i < w; i++, t += dt) {
-                vv[i + 1] = t;
-                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
-                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
-                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
-            }
-            break;
-        case 5: {
-            MtHermiteCurve v;
-            for (u32 i = 0; i < 8; i++) {
-                if (info.hermite_x[i] == 0xffff) {
-                    v.x[i] = 1.0f;
-                } else {
-                    v.x[i] = static_cast<f32>(info.hermite_x[i]) / 0xffff;
-                }
-                if (info.hermite_y[i] == 0xffff) {
-                    v.y[i] = 1.0f;
-                } else {
-                    v.y[i] = static_cast<f32>(info.hermite_y[i]) / 0xffff;
-                }
-            }
-            for (s32 i = -1; i < w; i++, t += dt) {
-                vv[i + 1] = v.getValue(t);
-                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
-            }
-            break;
-        }
-        case 3:
-            for (s32 i = -1; i < w; i++, t += dt) {
-                vv[i + 1] = powf(t, info.param1);
-                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
-                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
-                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
-            }
-            break;
-        case 2:
-            for (s32 i = -1; i < w; i++, t += dt) {
-                vv[i + 1] = powf(t, info.param1);
-                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
-                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
-                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
-            }
-            break;
-        case 4:
-            for (s32 i = -1; i < w; i++, t += dt) {
-                vv[i + 1] = static_cast<f32>(info.param1 + (1.0f - info.param1) * pow(1.0f - t, 5.0));
-                vv[i + 1] = vv[i + 1] > 1.0f ? 1.0f : vv[i + 1];
-                vv[i + 1] = vv[i + 1] < 0.0f ? 0.0f : vv[i + 1];
-                vv[i + 1] = info.min_value + (info.max_value - info.min_value) * vv[i + 1];
-            }
-            break;
-        }
-        for (s32 i = w; i > 0; i--) {
-            *(vv + w + i - 1) = vv[i] - vv[i - 1];
-        }
-    }
-}
-
-inline rMaterial::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMaterial::MyDTI rMaterial::DTI("rMaterial", &::cResource::DTI, 128ul, 0u, 0u);
-
-MtObject* rMaterial::MyDTI::newInstance() const {
-    return new (16u) rMaterial;
 }
 

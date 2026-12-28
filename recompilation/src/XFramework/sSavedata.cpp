@@ -31,8 +31,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sSavedata::getDTI() const {
-    return sSavedata::DTI;
+inline sSavedata::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSavedata::MyDTI sSavedata::DTI("sSavedata", &::cSystem::DTI, 5312ul, 0u, 0u);
+
+sSavedata* sSavedata::mpInstance;
+
+MtObject* sSavedata::MyDTI::newInstance() const {
+    return new (16u) sSavedata;
 }
 
 sSavedata::sSavedata() {
@@ -53,9 +59,39 @@ sSavedata::sSavedata() {
     init();
 }
 
-__attribute__((noinline)) sSavedata::~sSavedata() {
-    DDON_STUB("sSavedata::~sSavedata")
-    /* stub */
+void sSavedata::init() {
+    extern s32 saveDataInitialize(const void*) __asm__("sceSaveDataInitialize");
+    saveDataInitialize(nullptr);
+    sceSysmoduleLoadModule(SCE_SYSMODULE_SAVE_DATA_DIALOG);
+    sceCommonDialogInitialize();
+    mIconPath = "\\icon\\PS4\\save_data\\icon.png";
+    mNewItemIconPath = "\\icon\\PS4\\save_data\\new_icon.png";
+    mUserId = 0;
+    mTitleId = nullptr;
+    mFingerprint = nullptr;
+    mSaveDataDirName = "SAVEDATA";
+    mSaveDataFileName = "SYSTEM.DAT";
+    mParamTitle = "save data title";
+    mParamSubTitle = "save data subtitle";
+    mParamDetail = "save data detail";
+    mNewItemTitle = "new save data title";
+    mIcon.buf = nullptr;
+    mIcon.bufSize = 0;
+    mIcon.dataSize = 0;
+    mNewItemIcon.buf = nullptr;
+    mNewItemIcon.bufSize = 0;
+    mNewItemIcon.dataSize = 0;
+    mStorageThread.resume();
+    mListSaveCanCreateNum = 1023u;
+}
+
+sSavedata::~sSavedata() {
+    while (mState != STATE_IDLE) {
+        sceKernelUsleep(1000);
+    }
+    mStorageThread.setTask(cStorageThread::T_TERMINATE);
+    final();
+    mpInstance = nullptr;
 }
 
 void sSavedata::move() {
@@ -75,6 +111,62 @@ sSavedata::RESULT sSavedata::beginSave() {
     } else {
         return beginSaveMain(sSavedata::cStorageThread::T_SAVE);
     }
+}
+
+sSavedata::RESULT sSavedata::beginSaveMain(sSavedata::cStorageThread::PROCESS_TASK task) {
+    RESULT b5_7;
+    if (mThroughRunning) {
+        mResult = 0;
+        b5_7 = 0;
+    } else {
+        mState = 1;
+        mResult = 0;
+        mHdr.labelSize = static_cast<u32>(mKeyTableNum * 8);
+        unsigned int v2_0;
+        if (mKeyTableNum == 0) {
+            v2_0 = (mKeyTableNum * 8) + 16;
+        } else {
+            unsigned int v0_0 = (mKeyTableNum * 8) + 16;
+            s32 v0_1 = mKeyTableNum;
+            KEYTABLE* p0_2 = &mKeyTable[0];
+            unsigned int v1_0;
+            for (;;) {
+                if (p0_2->type != 12) {
+                    v1_0 = v0_0 + 16u;
+                } else {
+                    v1_0 = (v0_0 + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p0_2) + 8))) + 16u;
+                }
+                if ((v0_1 - 1) != 0) {
+                    v0_0 = v1_0;
+                    v0_1 += -1;
+                    p0_2 += 1;
+                } else {
+                    v2_0 = v1_0;
+                    break;
+                }
+            }
+        }
+        mDataSize = v2_0;
+        void* t0 = MtMemory::mpAllocatorType[7]->memAlloc((sSavedata::mpInstance)->mDataSize, 16u);
+        if ((mpData = t0) != nullptr) {
+            memset(t0, 0, mDataSize);
+            for (;;) {
+                if (mStorageThread.mTask == 0) {
+                    break;
+                } else {
+                    sceKernelUsleep(1000u);
+                }
+            }
+            mStorageThread.mTask = static_cast<u32>(task);
+            sceKernelSignalSema(mStorageThread.mEvent, 1);
+            mOpMode = 2;
+            b5_7 = 0;
+        } else {
+            mDataSize = 0;
+            b5_7 = 8;
+        }
+    }
+    return b5_7;
 }
 
 sSavedata::RESULT sSavedata::beginLoad() {
@@ -126,32 +218,6 @@ void sSavedata::clearData() {
 void sSavedata::setCipherKey(MT_CTSTR key) {
 }
 
-void sSavedata::init() {
-    extern s32 saveDataInitialize(const void*) __asm__("sceSaveDataInitialize");
-    saveDataInitialize(nullptr);
-    sceSysmoduleLoadModule(SCE_SYSMODULE_SAVE_DATA_DIALOG);
-    sceCommonDialogInitialize();
-    mIconPath = "\\icon\\PS4\\save_data\\icon.png";
-    mNewItemIconPath = "\\icon\\PS4\\save_data\\new_icon.png";
-    mUserId = 0;
-    mTitleId = nullptr;
-    mFingerprint = nullptr;
-    mSaveDataDirName = "SAVEDATA";
-    mSaveDataFileName = "SYSTEM.DAT";
-    mParamTitle = "save data title";
-    mParamSubTitle = "save data subtitle";
-    mParamDetail = "save data detail";
-    mNewItemTitle = "new save data title";
-    mIcon.buf = nullptr;
-    mIcon.bufSize = 0;
-    mIcon.dataSize = 0;
-    mNewItemIcon.buf = nullptr;
-    mNewItemIcon.bufSize = 0;
-    mNewItemIcon.dataSize = 0;
-    mStorageThread.resume();
-    mListSaveCanCreateNum = 1023u;
-}
-
 s32 sSavedata::loadIcon(const MT_CTSTR iconPath, const MT_CTSTR newItemIconPath) {
     unloadIcon();
     mIconPath = iconPath;
@@ -176,14 +242,6 @@ s32 sSavedata::loadIcon(const MT_CTSTR iconPath, const MT_CTSTR newItemIconPath)
     }
     return 0;
 }
-
-void sSavedata::setSaveDataSearchCond(const MT_CTSTR searchName, SceSaveDataSortKey sortKey, SceSaveDataSortOrder sortOrder) {
-    mSaveDataDirSearchCond = searchName;
-    mSortKey = sortKey;
-    mSortOrder = sortOrder;
-}
-
-static auto ddon_emit_0x00e4bcf0 __attribute__((used)) = &sSavedata::resetFingerprint;
 
 sSavedata::RESULT sSavedata::beginListLoad() {
     RESULT b3_0;
@@ -302,90 +360,37 @@ sSavedata::RESULT sSavedata::beginExistCheck() {
 }
 
 void sSavedata::initUserId() {
-    // Approximate from the ELF
-    if (mUserId != 0) {
-        if ((sUserManager::mpInstance)->mUserNum != 0) {
-            if ((sUserManager::mpInstance)->mUserNum == 1) {
-                mUserId = (sUserManager::mpInstance)->sUserManager::getInitialUserId();
-                return;
-            } else {
-                unsigned int i0_3 = 0;
-                sUserManager* v0_5 = sUserManager::mpInstance;
-                for (SceUserServiceUserId v0_8 = mUserId;;) {
-                    if (v0_8 == v0_5->getUserId(static_cast<s32>(i0_3))) {
-                        return;
-                    } else {
-                        if ((i0_3 + 1u) >= static_cast<unsigned int>((sUserManager::mpInstance)->mUserNum)) {
-                            break;
-                        } else {
-                            i0_3 += 1u;
-                            v0_5 = sUserManager::mpInstance;
-                            v0_8 = mUserId;
-                        }
-                    }
-                }
-            }
-        }
-    } else {
-        mUserId = (sUserManager::mpInstance)->sUserManager::getInitialUserId();
+    if (mUserId == 0 || sUserManager::getInstance()->getUserNum() == 1) {
+        mUserId = sUserManager::getInstance()->getInitialUserId();
         return;
     }
-    mUserId = 0;
+    bool isLogin = false;
+    for (u32 loginUser = 0; loginUser < sUserManager::getInstance()->getUserNum(); loginUser++) {
+        if (mUserId == sUserManager::getInstance()->getUserId(loginUser)) {
+            isLogin = true;
+            break;
+        }
+    }
+    if (!isLogin) {
+        mUserId = 0;
+    }
 }
 
-__attribute__((weak)) void sSavedata::processLoad() {
-    DDON_STUB("sSavedata::processLoad")
-    /* stub */
+void sSavedata::setSaveDataSearchCond(const MT_CTSTR searchName, SceSaveDataSortKey sortKey, SceSaveDataSortOrder sortOrder) {
+    mSaveDataDirSearchCond = searchName;
+    mSortKey = sortKey;
+    mSortOrder = sortOrder;
 }
 
-__attribute__((weak)) void sSavedata::processSave() {
-    DDON_STUB("sSavedata::processSave")
-    /* stub */
-}
+static auto ddon_emit_0x00e4bcf0 __attribute__((used)) = &sSavedata::resetFingerprint;
 
-__attribute__((weak)) void sSavedata::processDelete() {
-    DDON_STUB("sSavedata::processDelete")
-    /* stub */
-}
-
-__attribute__((weak)) void sSavedata::processListLoad() {
-    DDON_STUB("sSavedata::processListLoad")
-    /* stub */
-}
-
-__attribute__((weak)) void sSavedata::processListSave() {
-    DDON_STUB("sSavedata::processListSave")
-    /* stub */
-}
-
-__attribute__((weak)) void sSavedata::processListDelete() {
-    DDON_STUB("sSavedata::processListDelete")
-    /* stub */
-}
-
-__attribute__((weak)) void sSavedata::processExistCheck() {
-    DDON_STUB("sSavedata::processExistCheck")
-    /* stub */
-}
-
-__attribute__((weak)) bool sSavedata::isExistDir(MT_CTSTR name) const {
-    DDON_STUB("sSavedata::isExistDir")
-    return {};
-}
-
-__attribute__((weak)) void sSavedata::getNewDirName(SceSaveDataDirName* pOutDirName, const SceSaveDataDirName* pDirNames, u32 dirNamesNum) {
-    DDON_STUB("sSavedata::getNewDirName")
-    /* stub */
-}
-
-__attribute__((weak)) void sSavedata::saveCore(const SceSaveDataDirName* pDirName, bool isExist, bool isUpdateProgress) {
-    DDON_STUB("sSavedata::saveCore")
-    /* stub */
-}
-
-__attribute__((weak)) void sSavedata::writeData(MtMemoryStream& out) {
-    DDON_STUB("sSavedata::writeData")
-    /* stub */
+void sSavedata::processLoad() {
+    initUserId();
+    SceSaveDataDirName dirName;
+    snprintf(dirName.data, sizeof(dirName.data), "%s%04d", mSaveDataDirName.ptr(), 0);
+    loadCore(&dirName, false);
+    mOpMode = OPMODE_NONE;
+    mState = STATE_IDLE;
 }
 
 void sSavedata::loadCore(const SceSaveDataDirName* pDirName, bool isUpdateProgress) {
@@ -477,6 +482,118 @@ void sSavedata::loadCore(const SceSaveDataDirName* pDirName, bool isUpdateProgre
     }
 }
 
+__attribute__((weak)) void sSavedata::processSave() {
+    DDON_STUB("sSavedata::processSave")
+    /* stub */
+}
+
+bool sSavedata::isExistDir(MT_CTSTR name) const {
+    bool ret = false;
+    SceSaveDataDirName dirName;
+    snprintf(dirName.data, sizeof(dirName.data), name);
+    SceSaveDataDirNameSearchCond cond;
+    memset(&cond, 0, sizeof(cond));
+    cond.userId = sSavedata::getInstance()->getUserId();
+    cond.titleId = sSavedata::getInstance()->getTitleId();
+    cond.dirName = &dirName;
+    cond.key = 0;
+    cond.order = 0;
+    SceSaveDataDirNameSearchResult result;
+    memset(&result, 0, sizeof(result));
+    result.dirNames = static_cast<SceSaveDataDirName*>(MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memAlloc(sizeof(SceSaveDataDirName) * 1024, 16));
+    result.dirNamesNum = 1024;
+    extern s32 saveDataDirNameSearch(const SceSaveDataDirNameSearchCond*, SceSaveDataDirNameSearchResult*) __asm__("sceSaveDataDirNameSearch");
+    s32 res = saveDataDirNameSearch(&cond, &result);
+    if (res >= SCE_OK) {
+        for (u32 i = 0; i < result.hitNum; i++) {
+            if (strcmp(name, result.dirNames[i].data) == 0) {
+                ret = true;
+                break;
+            }
+        }
+    }
+    MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(result.dirNames);
+    return ret;
+}
+
+__attribute__((weak)) void sSavedata::saveCore(const SceSaveDataDirName* pDirName, bool isExist, bool isUpdateProgress) {
+    DDON_STUB("sSavedata::saveCore")
+    /* stub */
+}
+
+void sSavedata::processDelete() {
+    initUserId();
+    SceSaveDataDirName dirName;
+    snprintf(dirName.data, sizeof(dirName.data), "%s%04d", mSaveDataDirName.ptr(), 0);
+    deleteCore(&dirName, false);
+    mOpMode = OPMODE_NONE;
+    mState = STATE_IDLE;
+}
+
+__attribute__((weak)) void sSavedata::processListLoad() {
+    DDON_STUB("sSavedata::processListLoad")
+    /* stub */
+}
+
+__attribute__((weak)) s32 sSavedata::openDialogProgress(SceSaveDataDialogType type, const SceSaveDataDirName* pDirName, bool showNewItem) {
+    DDON_STUB("sSavedata::openDialogProgress")
+    return {};
+}
+
+__attribute__((weak)) void sSavedata::processListSave() {
+    DDON_STUB("sSavedata::processListSave")
+    /* stub */
+}
+
+void sSavedata::getNewDirName(SceSaveDataDirName* pOutDirName, const SceSaveDataDirName* pDirNames, u32 dirNamesNum) {
+    const u32 flagNum = 32;
+    u32 bitFlag[flagNum];
+    memset(bitFlag, 0, sizeof(bitFlag));
+    for (u32 i = 0; i < dirNamesNum; i++) {
+        u32 len = strlen(pDirNames[i].data);
+        MT_CTSTR str = pDirNames[i].data + (len - 4);
+        s32 no = strtoul(str, nullptr, 10);
+        if (no > 0x3ff) {
+            continue;
+        }
+        u32 idx = no / 32;
+        u32 shift = no % 32;
+        bitFlag[idx] |= 1 << shift;
+    }
+    s32 findNo = -1;
+    for (u32 i = 0; i < flagNum; i++) {
+        if (bitFlag[i] != 0xffffffff) {
+            for (u32 j = 0; j < 32; j++) {
+                if ((bitFlag[i] & (1 << j)) == 0) {
+                    findNo = i * 32 + j;
+                    break;
+                }
+            }
+            break;
+        }
+    }
+    if (findNo >= 0) {
+        snprintf(pOutDirName->data, sizeof(pOutDirName->data), "%s%04d", mSaveDataDirName.ptr(), findNo);
+    } else {
+        pOutDirName->data[0] = '\0';
+    }
+}
+
+__attribute__((weak)) void sSavedata::processListDelete() {
+    DDON_STUB("sSavedata::processListDelete")
+    /* stub */
+}
+
+__attribute__((weak)) void sSavedata::processExistCheck() {
+    DDON_STUB("sSavedata::processExistCheck")
+    /* stub */
+}
+
+__attribute__((weak)) void sSavedata::writeData(MtMemoryStream& out) {
+    DDON_STUB("sSavedata::writeData")
+    /* stub */
+}
+
 sSavedata::RESULT sSavedata::readData(MtMemoryStream& in) {
     MtDataReader r(in, 4096);
     HEADER h;
@@ -527,77 +644,6 @@ sSavedata::RESULT sSavedata::readData(MtMemoryStream& in) {
         }
     }
     return 0;
-}
-
-__attribute__((weak)) s32 sSavedata::openDialogProgress(SceSaveDataDialogType type, const SceSaveDataDirName* pDirName, bool showNewItem) {
-    DDON_STUB("sSavedata::openDialogProgress")
-    return {};
-}
-
-sSavedata::RESULT sSavedata::beginSaveMain(sSavedata::cStorageThread::PROCESS_TASK task) {
-    RESULT b5_7;
-    if (mThroughRunning) {
-        mResult = 0;
-        b5_7 = 0;
-    } else {
-        mState = 1;
-        mResult = 0;
-        mHdr.labelSize = static_cast<u32>(mKeyTableNum * 8);
-        unsigned int v2_0;
-        if (mKeyTableNum == 0) {
-            v2_0 = (mKeyTableNum * 8) + 16;
-        } else {
-            unsigned int v0_0 = (mKeyTableNum * 8) + 16;
-            s32 v0_1 = mKeyTableNum;
-            KEYTABLE* p0_2 = &mKeyTable[0];
-            unsigned int v1_0;
-            for (;;) {
-                if (p0_2->type != 12) {
-                    v1_0 = v0_0 + 16u;
-                } else {
-                    v1_0 = (v0_0 + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p0_2) + 8))) + 16u;
-                }
-                if ((v0_1 - 1) != 0) {
-                    v0_0 = v1_0;
-                    v0_1 += -1;
-                    p0_2 += 1;
-                } else {
-                    v2_0 = v1_0;
-                    break;
-                }
-            }
-        }
-        mDataSize = v2_0;
-        void* t0 = MtMemory::mpAllocatorType[7]->memAlloc((sSavedata::mpInstance)->mDataSize, 16u);
-        if ((mpData = t0) != nullptr) {
-            memset(t0, 0, mDataSize);
-            for (;;) {
-                if (mStorageThread.mTask == 0) {
-                    break;
-                } else {
-                    sceKernelUsleep(1000u);
-                }
-            }
-            mStorageThread.mTask = static_cast<u32>(task);
-            sceKernelSignalSema(mStorageThread.mEvent, 1);
-            mOpMode = 2;
-            b5_7 = 0;
-        } else {
-            mDataSize = 0;
-            b5_7 = 8;
-        }
-    }
-    return b5_7;
-}
-
-inline sSavedata::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSavedata::MyDTI sSavedata::DTI("sSavedata", &::cSystem::DTI, 5312ul, 0u, 0u);
-
-sSavedata* sSavedata::mpInstance;
-
-MtObject* sSavedata::MyDTI::newInstance() const {
-    return new (16u) sSavedata;
 }
 
 sSavedata::cStorageThread::~cStorageThread() {
@@ -664,6 +710,10 @@ void sSavedata::cStorageThread::execute(void* pcontext) {
     loop_e4fbe7_end:;
 }
 
+const MtDTI& sSavedata::getDTI() const {
+    return sSavedata::DTI;
+}
+
 inline u32 sSavedata::calcDataSize() {
     u32 dataSize = 16u + mKeyTableNum * 8u;
     for (u32 i = 0; i < static_cast<u32>(mKeyTableNum); i++) {
@@ -673,6 +723,32 @@ inline u32 sSavedata::calcDataSize() {
         }
     }
     return dataSize;
+}
+
+inline void sSavedata::deleteCore(const SceSaveDataDirName* pDirName, bool isUpdateProgress) {
+    // unproven
+    extern s32 saveDataDelete(const SceSaveDataDelete*) __asm__("sceSaveDataDelete");
+    SceSaveDataDelete del;
+    memset(&del, 0, sizeof(del));
+    del.userId = sSavedata::getInstance()->getUserId();
+    del.titleId = sSavedata::getInstance()->getTitleId();
+    del.dirName = pDirName;
+    s32 ret = saveDataDelete(&del);
+    mResult = ret < 0 ? RESULT_ERR : RESULT_OK;
+}
+
+inline void sSavedata::final() {
+    if (mIcon.buf != nullptr) {
+        getAllocator()->memFree(mIcon.buf);
+        mIcon.buf = nullptr;
+    }
+    if (mNewItemIcon.buf != nullptr) {
+        getAllocator()->memFree(mNewItemIcon.buf);
+        mNewItemIcon.buf = nullptr;
+    }
+    sceSysmoduleUnloadModule(SCE_SYSMODULE_SAVE_DATA_DIALOG);
+    extern s32 saveDataTerminate() __asm__("sceSaveDataTerminate");
+    saveDataTerminate();
 }
 
 inline sSavedata::KEYTABLE* sSavedata::findKeyTable(u32 hash, bool IsFindFailedToNULL) {
@@ -756,5 +832,13 @@ inline sSavedata::cStorageThread::cStorageThread() : MtThread(0x100000, nullptr,
     // unproven
     setPriority(0x28A);
     sceKernelCreateSema(&mEvent, "Storage access event", 0, 0, 1, nullptr);
+}
+
+inline void sSavedata::cStorageThread::setTask(sSavedata::cStorageThread::PROCESS_TASK task) {
+    while (mTask != T_WAIT) {
+        sceKernelUsleep(1000);
+    }
+    mTask = task;
+    sceKernelSignalSema(mEvent, 1);
 }
 

@@ -95,6 +95,74 @@ inline void* cTalkStateAcceptReward::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "Protocol/UserSession/S2C.h"
+#include "cNetGameServer.h"
+#include "sGUIExt.h"
+#include "sNetworkExt.h"
+#include "sTalkManager.h"
+#include "uGUISystemMsg.h"
+
+inline bool cTalkStateAcceptReward::isAcceptAbility() {
+    nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES* pPacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCycleContentsRewardPacket();
+    if (pPacket != nullptr) {
+        s32 rewardNum = pPacket->CycleContentsRewardList().length();
+        for (s32 i = 0; i < rewardNum; i++) {
+            if (pPacket->CycleContentsRewardList().at(i)->m_RewardAbilityList.length() > 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+inline void cTalkStateAcceptReward::routineCheck() {
+    setRno0(R0_EXIT, 0);
+}
+
+inline void cTalkStateAcceptReward::routineError() {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+        setRno0(R0_EXIT, 0);
+    }
+}
+
+inline void cTalkStateAcceptReward::routineExit() {
+    talkEnd();
+}
+
+inline void cTalkStateAcceptReward::routineGetResult() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        if (createMessage()) {
+            setRno0(R0_WAIT_RESULT, 0);
+        } else {
+            setRno0(R0_EXIT, 0);
+        }
+    }
+}
+
+inline void cTalkStateAcceptReward::routineMessage() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        setRno0(R0_EXIT, 0);
+    }
+}
+
+inline void cTalkStateAcceptReward::routineMessageSuccess() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        if (isAcceptAbility()) {
+            sTalkManager::getInstance()->requestMessageFromGroupType(48);
+        }
+        setRno0(R0_GET_RESULT, 0);
+    }
+}
+
+inline void cTalkStateAcceptReward::routineWaitResult() {
+    if (mpGUISystemMsg->getResult() == uGUIBase::RESULT_EXIT) {
+        if (mpGUISystemMsg != nullptr) {
+            mpGUISystemMsg->kill();
+            mpGUISystemMsg = nullptr;
+        }
+        setRno0(R0_EXIT, 0);
+    }
+}
 
 inline MtAllocator* cTalkStateAcceptReward::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStateAcceptReward::DTI);

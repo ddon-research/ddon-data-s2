@@ -121,6 +121,11 @@ inline nPhysics::Constraint::Axis::INITIALIZER::INITIALIZER() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* nPhysics::Constraint::Axis::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nPhysics::Constraint::Axis::DTI);
+}
+
 inline void nPhysics::Constraint::Axis::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::Constraint::Axis::DTI)->memFree(p_addr);
 }

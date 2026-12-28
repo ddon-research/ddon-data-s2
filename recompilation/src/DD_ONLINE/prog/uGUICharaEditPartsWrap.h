@@ -1157,6 +1157,19 @@ inline void* uGUICharaEditPartsWrap::operator new(size_t sz, u32 align) {
 inline uGUICharaEditPartsWrap::uGUICharaEditPartsWrap() : uGUIBase(1u, false) {
 }
 
+inline void uGUICharaEditPartsWrap::cPartsBase::callChildEventParts(u32 childNo, bool isOpenPartsCheck, u32 inputEvent) {
+    if (mpGuiCharacterEdit == nullptr) {
+        return;
+    }
+    if (childNo >= mChildArray.length()) {
+        return;
+    }
+    cPartsBase* pChild = getChildParts(childNo);
+    if (pChild != nullptr) {
+        pChild->moveEventParts(inputEvent);
+    }
+}
+
 inline void uGUICharaEditPartsWrap::cPartsBase::callChildInputParts(u32 childNo, bool isOpenPartsCheck) {
     cPartsBase* pParts = mChildArray[childNo];
     if (pParts) {
@@ -1166,6 +1179,28 @@ inline void uGUICharaEditPartsWrap::cPartsBase::callChildInputParts(u32 childNo,
 
 inline cGUIInstNull* uGUICharaEditPartsWrap::cPartsBase::getOrgInst() {
     return mpOrgNull;
+}
+
+inline void uGUICharaEditPartsWrap::cPartsBase::setAddRetIdx(f32 f) {
+    mAddRetIdx = f;
+}
+
+inline void uGUICharaEditPartsWrap::cPartsBase::setClose(bool b) {
+    mIsClose = b;
+    evClose(b);
+}
+
+inline f32 uGUICharaEditPartsWrap::cPartsColor::getSelectCore() {
+    s32 select = mSelect;
+    if (select < static_cast<s32>(mArray.size()) && !mArray[select]->isEnableUID()) {
+        return static_cast<f32>(mArray[select]->mUID);
+    }
+    return static_cast<f32>(select);
+}
+
+inline void uGUICharaEditPartsWrap::cPartsColor::cObject::setImage(s32 idx) {
+    // unproven
+    cGUIUtility::setCurrentFrame(mpInstImage, static_cast<f32>(idx), true);
 }
 
 inline MtAllocator* uGUICharaEditPartsWrap::cPartsDupliBase::getAllocator() {

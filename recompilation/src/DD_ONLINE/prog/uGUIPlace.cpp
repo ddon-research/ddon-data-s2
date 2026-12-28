@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPlace::getDTI() const {
-    return uGUIPlace::DTI;
+inline uGUIPlace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPlace::MyDTI uGUIPlace::DTI("uGUIPlace", &::uGUIBase::DTI, 2432ul, 0u, 0u);
+
+MtObject* uGUIPlace::MyDTI::newInstance() const {
+    return new (16u) uGUIPlace;
 }
 
 void* uGUIPlace::operator new(size_t sz, u32 align) {
@@ -81,6 +85,10 @@ void uGUIPlace::setup() {
         mpINST_msg_place->setVisible(false);
     }
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPlace::updateInit);
+}
+
+void uGUIPlace::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPlace::updateWait);
 }
 
 void uGUIPlace::kill() {
@@ -140,10 +148,6 @@ bool uGUIPlace::isDisp() const {
 
 void uGUIPlace::startDisp() {
     mIsOn = true;
-}
-
-void uGUIPlace::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPlace::updateWait);
 }
 
 void uGUIPlace::updateWait() {
@@ -281,11 +285,7 @@ bool uGUIPlace::updateStepDelay() {
     }
 }
 
-inline uGUIPlace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPlace::MyDTI uGUIPlace::DTI("uGUIPlace", &::uGUIBase::DTI, 2432ul, 0u, 0u);
-
-MtObject* uGUIPlace::MyDTI::newInstance() const {
-    return new (16u) uGUIPlace;
+const MtDTI& uGUIPlace::getDTI() const {
+    return uGUIPlace::DTI;
 }
 

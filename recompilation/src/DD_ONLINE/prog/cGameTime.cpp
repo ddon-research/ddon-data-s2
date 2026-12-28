@@ -5,29 +5,6 @@
 #define DDON_STUB(name)
 #endif
 
-cGameMoonAge::cGameMoonAge() {
-    mGameMoonAge = 1;
-    mReqMoonAge = 0;
-    mReqOn = false;
-}
-
-void cGameMoonAge::updateGameMoonAge() {
-    if (mReqOn) {
-        mGameMoonAge = mReqMoonAge;
-        mReqOn = false;
-    }
-    mGameMoonAge = mGameMoonAge % 30;
-}
-
-void cGameMoonAge::reqMoonAge(s32 age) {
-    mReqMoonAge = age;
-    mReqOn = true;
-}
-
-s32 cGameMoonAge::getMoonAge() const {
-    return mGameMoonAge;
-}
-
 cGameTime::cGameTime() {
     mMSec = 0x112A880;
     mReqMSec = 0;
@@ -77,5 +54,28 @@ void cGameWeather::reqWeatherID(u32 id) {
 
 u32 cGameWeather::getWeatherID() const {
     return mWeatherID;
+}
+
+cGameMoonAge::cGameMoonAge() {
+    mGameMoonAge = 1;
+    mReqMoonAge = 0;
+    mReqOn = false;
+}
+
+void cGameMoonAge::updateGameMoonAge() {
+    if (mReqOn) {
+        mGameMoonAge = mReqMoonAge;
+        mReqOn = false;
+    }
+    mGameMoonAge = mGameMoonAge % 30;
+}
+
+void cGameMoonAge::reqMoonAge(s32 age) {
+    mReqMoonAge = age;
+    mReqOn = true;
+}
+
+s32 cGameMoonAge::getMoonAge() const {
+    return mGameMoonAge;
 }
 

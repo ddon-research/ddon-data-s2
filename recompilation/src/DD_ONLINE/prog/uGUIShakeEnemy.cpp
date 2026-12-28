@@ -27,8 +27,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIShakeEnemy::getDTI() const {
-    return uGUIShakeEnemy::DTI;
+inline uGUIShakeEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIShakeEnemy::MyDTI uGUIShakeEnemy::DTI("uGUIShakeEnemy", &::uGUIBase::DTI, 2304ul, 0u, 0u);
+
+MtObject* uGUIShakeEnemy::MyDTI::newInstance() const {
+    return new (16u) uGUIShakeEnemy;
 }
 
 void* uGUIShakeEnemy::operator new(size_t sz, u32 align) {
@@ -95,6 +99,10 @@ void uGUIShakeEnemy::setup() {
     }
 }
 
+void uGUIShakeEnemy::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeEnemy::updateWait);
+}
+
 void uGUIShakeEnemy::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -102,10 +110,6 @@ void uGUIShakeEnemy::kill() {
     }
     mpGUIRes->release();
     mpGUIRes = nullptr;
-}
-
-void uGUIShakeEnemy::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeEnemy::updateWait);
 }
 
 void uGUIShakeEnemy::updateWait() {
@@ -153,11 +157,7 @@ void uGUIShakeEnemy::updateDisp() {
     }
 }
 
-inline uGUIShakeEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIShakeEnemy::MyDTI uGUIShakeEnemy::DTI("uGUIShakeEnemy", &::uGUIBase::DTI, 2304ul, 0u, 0u);
-
-MtObject* uGUIShakeEnemy::MyDTI::newInstance() const {
-    return new (16u) uGUIShakeEnemy;
+const MtDTI& uGUIShakeEnemy::getDTI() const {
+    return uGUIShakeEnemy::DTI;
 }
 

@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetBase::cNetTool::getDTI() const {
-    return nNetBase::cNetTool::DTI;
+inline nNetBase::cNetTool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetBase::cNetTool::MyDTI nNetBase::cNetTool::DTI("cNetTool", &::nNetBase::cNetBase::DTI, 128ul, 0x3F000000u, 0u);
+
+MtObject* nNetBase::cNetTool::MyDTI::newInstance() const {
+    return new (16u) ::nNetBase::cNetTool;
 }
 
 nNetBase::cNetTool::~cNetTool() {
@@ -58,9 +62,16 @@ void nNetBase::cNetTool::sendNetMessage(u32 netMsgId) {
     }
 }
 
-__attribute__((weak)) void nNetBase::cNetTool::receiveNetMessage(nNetMsg::cNetMsgBase& call, s32 characterId) {
-    DDON_STUB("nNetBase::cNetTool::receiveNetMessage")
-    /* stub */
+void nNetBase::cNetTool::receiveNetMessage(nNetMsg::cNetMsgBase& call, s32 characterId) {
+    sToolExt* pTool = static_cast<sToolExt*>(sToolExt::getInstance());
+    if (pTool != nullptr) {
+        nNetMsg::cNetMsgToolBase* pMsg = static_cast<nNetMsg::cNetMsgToolBase*>(&call);
+        if (pMsg != nullptr) {
+            if (pMsg->setCharacterId(characterId)) {
+                pMsg->receiveMessage(*pTool);
+            }
+        }
+    }
 }
 
 void nNetBase::cNetTool::sendNetTool(nNetMsgData::nTool::NET_MSG_ID_TOOL msgId, nNetMsg::MSG_PRIO prio, nNetMsg::MSG_ADR adr, u32 characterId) {
@@ -73,22 +84,19 @@ void nNetBase::cNetTool::sendNetTool(nNetMsgData::nTool::NET_MSG_ID_TOOL msgId, 
 }
 
 void nNetBase::cNetTool::sendNetToolEasy(nNetMsgData::nTool::NET_MSG_ID_TOOL_EASY kind, u32 characterId) {
-    // Approximate from the ELF
-    mGroup = 79;
-    mId = 1;
-    mType = 0;
-    mKind = static_cast<u8>(kind);
-    mPrio = ::nNetMsg::MSG_PRIO_MAX;
-    mAdr = static_cast<nNetMsg::MSG_ADR>(static_cast<unsigned long>(characterId != 0) | 2);
-    mCharacterId = characterId;
-    sendNetMessage(static_cast<u32>(static_cast<unsigned char>(kind) + 1325465600));
+    u32 netMsgId = (79u << 24) + (1u << 16) + static_cast<u8>(kind);
+    setGITK(netMsgId);
+    setPrio(nNetMsg::MSG_PRIO_MAX);
+    if (characterId != 0) {
+        setAdr(nNetMsg::MSG_ADR_PEER);
+    } else {
+        setAdr(nNetMsg::MSG_ADR_OTHER);
+    }
+    setCharacterId(characterId);
+    sendNetMessage(netMsgId);
 }
 
-inline nNetBase::cNetTool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetBase::cNetTool::MyDTI nNetBase::cNetTool::DTI("cNetTool", &::nNetBase::cNetBase::DTI, 128ul, 0x3F000000u, 0u);
-
-MtObject* nNetBase::cNetTool::MyDTI::newInstance() const {
-    return new (16u) ::nNetBase::cNetTool;
+const MtDTI& nNetBase::cNetTool::getDTI() const {
+    return nNetBase::cNetTool::DTI;
 }
 

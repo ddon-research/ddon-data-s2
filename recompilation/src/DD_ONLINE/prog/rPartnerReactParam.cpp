@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPartnerReactParam::getDTI() const {
-    return cPartnerReactParam::DTI;
+inline cPartnerReactParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPartnerReactParam::MyDTI cPartnerReactParam::DTI("cPartnerReactParam", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rPartnerReactParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPartnerReactParam::MyDTI rPartnerReactParam::DTI("rPartnerReactParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cPartnerReactParam::MyDTI::newInstance() const {
+    return new (16u) cPartnerReactParam;
 }
 
 cPartnerReactParam::~cPartnerReactParam() {
@@ -35,16 +43,8 @@ u32 cPartnerReactParam::getActNo() {
     }
 }
 
-inline cPartnerReactParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPartnerReactParam::MyDTI cPartnerReactParam::DTI("cPartnerReactParam", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cPartnerReactParam::MyDTI::newInstance() const {
-    return new (16u) cPartnerReactParam;
-}
-
-const MtDTI& rPartnerReactParam::getDTI() const {
-    return rPartnerReactParam::DTI;
+MtObject* rPartnerReactParam::MyDTI::newInstance() const {
+    return new (16u) rPartnerReactParam;
 }
 
 bool rPartnerReactParam::loadData(MtDataReader& in, cPartnerReactParam* pData) {
@@ -57,20 +57,20 @@ bool rPartnerReactParam::loadData(MtDataReader& in, cPartnerReactParam* pData) {
     return true;
 }
 
+const MtDTI& cPartnerReactParam::getDTI() const {
+    return cPartnerReactParam::DTI;
+}
+
+const MtDTI& rPartnerReactParam::getDTI() const {
+    return rPartnerReactParam::DTI;
+}
+
 MT_CTSTR rPartnerReactParam::getExt() const {
     return "ppr";
 }
 
 u32 rPartnerReactParam::getDataVersion() const {
     return 4;
-}
-
-inline rPartnerReactParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPartnerReactParam::MyDTI rPartnerReactParam::DTI("rPartnerReactParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rPartnerReactParam::MyDTI::newInstance() const {
-    return new (16u) rPartnerReactParam;
 }
 
 template cPartnerReactParam* rTbl2<cPartnerReactParam>::getData(unsigned int);

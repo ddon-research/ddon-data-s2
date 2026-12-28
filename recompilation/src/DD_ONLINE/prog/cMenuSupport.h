@@ -13,6 +13,7 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class cMenuApplyClan;
+class cMenuApplyFriend;
 class cMenuApproveClan;
 class cMenuApproveFriend;
 class cMenuApproveInvitedClan;
@@ -31,8 +32,10 @@ class cMenuClanSetMemberRank;
 class cMenuEditClanEmblem;
 class cMenuEditFavoritePawn;
 class cMenuFavoriteFriend;
+class cMenuInvite;
 class cMenuInviteClan;
 class cMenuJoinEntryBoardItem;
+class cMenuLeaveEntryBoardItem;
 class cMenuLostPawnList;
 class cMenuLostPawnRevive;
 class cMenuMyPawnList;
@@ -40,13 +43,16 @@ class cMenuPawnDelete;
 class cMenuPawnPoint;
 class cMenuPawnRental;
 class cMenuPawnReqMenu;
+class cMenuPawnReturn;
 class cMenuPawnSetPartner;
 class cMenuQuickMatchCancel;
 class cMenuQuickMatchRetry;
 class cMenuQuitClan;
 class cMenuRecreateEntryBoardItem;
 class cMenuReleasePassEntryBoardItem;
+class cMenuRemoveFriend;
 class cMenuRentalPawnList;
+class cMenuResetCraftPoint;
 class cMenuStartEntryBoardItem;
 class cMenuUILargeSetting;
 class cNetGameServer;
@@ -176,6 +182,7 @@ public:
 class cMenuDialogFlow : public cMenuSupport
 {
     friend class cMenuApplyClan;
+    friend class cMenuApplyFriend;
     friend class cMenuApproveClan;
     friend class cMenuApproveFriend;
     friend class cMenuApproveInvitedClan;
@@ -191,16 +198,21 @@ class cMenuDialogFlow : public cMenuSupport
     friend class cMenuEditClanEmblem;
     friend class cMenuEditFavoritePawn;
     friend class cMenuFavoriteFriend;
+    friend class cMenuInvite;
     friend class cMenuInviteClan;
     friend class cMenuJoinEntryBoardItem;
+    friend class cMenuLeaveEntryBoardItem;
     friend class cMenuLostPawnRevive;
     friend class cMenuPawnDelete;
     friend class cMenuPawnPoint;
     friend class cMenuPawnRental;
+    friend class cMenuPawnReturn;
     friend class cMenuPawnSetPartner;
     friend class cMenuQuitClan;
     friend class cMenuRecreateEntryBoardItem;
     friend class cMenuReleasePassEntryBoardItem;
+    friend class cMenuRemoveFriend;
+    friend class cMenuResetCraftPoint;
     friend class cMenuStartEntryBoardItem;
     friend class cMenuUILargeSetting;
 public:
@@ -458,11 +470,45 @@ inline void cMenuSupportMenu::setAutoUpdate(bool isUpdate) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cMenuDialogFlow::setCloseCallback(cMenuDialogFlow::CloseCallBack pFunc) {
+    mpCloseCallBack = pFunc;
+}
+
+inline void cMenuSupportList::addMenu(cMenuSupportList::ADD_TYPE addType, s32 menuId) {
+    stAddMenu* pAddMenu = getEmptyAddMenu();
+    if (pAddMenu != nullptr) {
+        pAddMenu->mMenuId = menuId;
+        pAddMenu->mAddType = addType;
+    }
+}
+
 inline void cMenuSupportList::clearAddMenu() {
     if (mpAddMenu != nullptr) {
         for (u32 i = 0; i < mAddMenuNum; i++) {
             mpAddMenu[i].mMenuId = 0;
             mpAddMenu[i].mAddType = ADD_TYPE_NONE;
+        }
+    }
+}
+
+inline cMenuSupportList::stAddMenu* cMenuSupportList::getEmptyAddMenu() {
+    if (mpAddMenu != nullptr) {
+        for (u32 i = 0; i < mAddMenuNum; i++) {
+            if (mpAddMenu[i].mAddType == ADD_TYPE_NONE) {
+                return &mpAddMenu[i];
+            }
+        }
+    }
+    return nullptr;
+}
+
+inline void cMenuSupportList::setAddMenu(cMenuSupportList::ADD_TYPE addType) {
+    if (mpAddMenu == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < mAddMenuNum; i++) {
+        if (mpAddMenu[i].mAddType == addType) {
+            addMenuList(mpAddMenu[i].mMenuId);
         }
     }
 }

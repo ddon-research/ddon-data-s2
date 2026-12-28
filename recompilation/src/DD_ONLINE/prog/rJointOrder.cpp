@@ -16,28 +16,20 @@
 extern template __attribute__((noinline)) void rTbl2<cJointOrder>::allocData(unsigned int);
 #endif
 
-const MtDTI& cJointOrder::getDTI() const {
-    return cJointOrder::DTI;
-}
-
-cJointOrder::~cJointOrder() {
-    if (mpJointTable == nullptr) {
-        return;
-    }
-    MtMemoryAllocator::getAllocator(cJointOrder::DTI)->memFree(static_cast<void*>(mpJointTable));
-    mpJointTable = nullptr;
-}
-
 inline cJointOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cJointOrder::MyDTI cJointOrder::DTI("cJointOrder", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rJointOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rJointOrder::MyDTI rJointOrder::DTI("rJointOrder", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cJointOrder::MyDTI::newInstance() const {
     return new (16u) cJointOrder;
 }
 
-const MtDTI& rJointOrder::getDTI() const {
-    return rJointOrder::DTI;
+MtObject* rJointOrder::MyDTI::newInstance() const {
+    return new (16u) rJointOrder;
 }
 
 bool rJointOrder::loadData(MtDataReader& r, cJointOrder* pData) {
@@ -110,14 +102,6 @@ bool rJointOrder::loadData(MtDataReader& r, cJointOrder* pData) {
     return true;
 }
 
-MT_CTSTR rJointOrder::getExt() const {
-    return "jnt_order";
-}
-
-u32 rJointOrder::getDataVersion() const {
-    return 3;
-}
-
 bool rJointOrder::loadCore(MtDataReader& r) {
     u32 dat_num;
     this->::rTbl2Base::readDataValue(r, dat_num);
@@ -161,12 +145,28 @@ bool rJointOrder::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rJointOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rJointOrder::getDTI() const {
+    return rJointOrder::DTI;
+}
 
-rJointOrder::MyDTI rJointOrder::DTI("rJointOrder", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+MT_CTSTR rJointOrder::getExt() const {
+    return "jnt_order";
+}
 
-MtObject* rJointOrder::MyDTI::newInstance() const {
-    return new (16u) rJointOrder;
+u32 rJointOrder::getDataVersion() const {
+    return 3;
+}
+
+cJointOrder::~cJointOrder() {
+    if (mpJointTable == nullptr) {
+        return;
+    }
+    MtMemoryAllocator::getAllocator(cJointOrder::DTI)->memFree(static_cast<void*>(mpJointTable));
+    mpJointTable = nullptr;
+}
+
+const MtDTI& cJointOrder::getDTI() const {
+    return cJointOrder::DTI;
 }
 
 template cJointOrder* rTbl2<cJointOrder>::getData(unsigned int);

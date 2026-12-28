@@ -23,9 +23,18 @@ using __int32_t = int;
 using int32_t = __int32_t;
 extern "C" int sceMouseClose(int32_t);
 extern "C" int sceMouseInit();
+using __int32_t = int;
+using int32_t = __int32_t;
+extern "C" int sceMouseRead(int32_t, SceMouseData*, int32_t);
 
-const MtDTI& sMouse::getDTI() const {
-    return sMouse::DTI;
+inline sMouse::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sMouse::MyDTI sMouse::DTI("sMouse", &::cSystem::DTI, 2728ul, 0u, 0u);
+
+sMouse* sMouse::mpInstance;
+
+MtObject* sMouse::MyDTI::newInstance() const {
+    return new (16u) sMouse;
 }
 
 sMouse::sMouse() {
@@ -63,6 +72,51 @@ sMouse::~sMouse() {
     sceMouseClose(mMouseHandle);
     sceSysmoduleUnloadModule(static_cast<uint16_t>(169));
     sMouse::mpInstance = nullptr;
+}
+
+void sMouse::setPosition(const MtPoint& pos, sMouse::TYPE type) {
+    mState[type].pos.x = pos.x;
+    mState[type].pos.y = pos.y;
+}
+
+void sMouse::updateState(sMouse::STATE* pstate) {
+    u8 button = 0;
+    memset(m_mouseData, 0, sizeof(m_mouseData));
+    s32 ret = ::sceMouseRead(mMouseHandle, m_mouseData, MOUSE_MAX_CACHE);
+    if (ret < 0) {
+        return;
+    }
+    mIsSystemIntercepted = false;
+    if (ret == 1 && !m_mouseData[0].connected) {
+        for (s32 i = 0; i < MOUSE_MAX_NUM; i++) {
+            mIsConnected[i] = false;
+        }
+        return;
+    }
+    if (ret == 0) {
+        if (!mIsConnected[0]) {
+            mIsConnected[0] = true;
+        }
+    }
+    for (s32 i = 0; i < MOUSE_MAX_CACHE; i++) {
+        if (!m_mouseData[i].connected) {
+            break;
+        }
+        if (m_mouseData[i].buttons & 0x80000000u) {
+            mIsSystemIntercepted = true;
+            return;
+        }
+        button = m_mouseData[i].buttons;
+        pstate->ax += m_mouseData[i].xAxis;
+        pstate->ay += m_mouseData[i].yAxis;
+        pstate->az += m_mouseData[i].wheel;
+    }
+    if (ret == 0) {
+        button |= pstate->old;
+    }
+    pstate->on |= button;
+    pstate->pos.x += pstate->ax;
+    pstate->pos.y += pstate->ay;
 }
 
 void sMouse::move() {
@@ -119,11 +173,6 @@ MtUI* sMouse::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-void sMouse::setPosition(const MtPoint& pos, sMouse::TYPE type) {
-    mState[type].pos.x = pos.x;
-    mState[type].pos.y = pos.y;
-}
-
 sMouse::TYPE sMouse::getCurrentType() {
     return TYPE_DEFAULT;
 }
@@ -136,18 +185,7 @@ bool sMouse::isMouseConnected(s32 no) {
     }
 }
 
-__attribute__((weak)) void sMouse::updateState(sMouse::STATE* pstate) {
-    DDON_STUB("sMouse::updateState")
-    /* stub */
-}
-
-inline sMouse::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sMouse::MyDTI sMouse::DTI("sMouse", &::cSystem::DTI, 2728ul, 0u, 0u);
-
-sMouse* sMouse::mpInstance;
-
-MtObject* sMouse::MyDTI::newInstance() const {
-    return new (16u) sMouse;
+const MtDTI& sMouse::getDTI() const {
+    return sMouse::DTI;
 }
 

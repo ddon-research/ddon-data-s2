@@ -31,8 +31,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uEfCam::getDTI() const {
-    return uEfCam::DTI;
+inline uEfCam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEfCam::MyDTI uEfCam::DTI("uEfCam", &::uEffectExt::DTI, 912ul, 0u, 0u);
+
+inline uEfCamNoPause::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEfCamNoPause::MyDTI uEfCamNoPause::DTI("uEfCamNoPause", &::uEfCam::DTI, 912ul, 0u, 0u);
+
+MtObject* uEfCam::MyDTI::newInstance() const {
+    return new (16u) uEfCam;
 }
 
 void* uEfCam::operator new(size_t sz, u32 align) {
@@ -63,6 +71,43 @@ void uEfCam::move() {
     }
     if ((mStatus & 0x80000u) == 0) {
         repeatParticlePos();
+    }
+}
+
+void uEfCam::repeatParticlePos() {
+    cParticleManager* pManager = mpManager;
+    while (pManager != nullptr) {
+        if (pManager->isKindOf(cParticleGenerator::DTI)) {
+            cParticleGenerator* pGenerator = static_cast<cParticleGenerator*>(pManager);
+            if (pGenerator->getStatus() & 1) {
+                MtMatrix wmat = pGenerator->calcScaleMatrix();
+                MtMatrix invWmat = wmat.inverse();
+                rEffectList::EFL_GENERATOR* pGeneratorParam = pGenerator->getGeneratorParam();
+                MtVector3 range(pGeneratorParam->Range[0].s, pGeneratorParam->Range[1].s, pGeneratorParam->Range[2].s);
+                MtVector3 dist = range * 2.0f;
+                cParticle* pParticle = pGenerator->getMoveTopParticle();
+                while (pParticle != nullptr) {
+                    MtVector3 pos = pParticle->getCurPos().transform(invWmat);
+                    MtVector3 vec = MtVector3::Zero;
+                    bool correctFlag = false;
+                    if (pos.x < -range.x) { vec.x += dist.x; correctFlag = true; }
+                    if (pos.x > range.x) { vec.x -= dist.x; correctFlag = true; }
+                    if (pos.y < -range.y) { vec.y += dist.y; correctFlag = true; }
+                    if (pos.y > range.y) { vec.y -= dist.y; correctFlag = true; }
+                    if (pos.z < -range.z) { vec.z += dist.z; correctFlag = true; }
+                    if (pos.z > range.z) { vec.z -= dist.z; correctFlag = true; }
+                    if (correctFlag) {
+                        pos += vec;
+                        pParticle->setCurPos(pos.transform(wmat));
+                        pos = pParticle->getOldPos().transform(invWmat);
+                        pos += vec;
+                        pParticle->setOldPos(pos.transform(wmat));
+                    }
+                    pParticle = pParticle->getNext();
+                }
+            }
+        }
+        pManager = pManager->getNext();
     }
 }
 
@@ -129,25 +174,8 @@ void uEfCam::updateWorldMatrix() {
     mWmat.m[3] = mWmatBase.m[3];
 }
 
-uEffect* uEfCam::openEffect() {
-    return new (16u) uEfCam;
-}
-
-__attribute__((weak)) void uEfCam::repeatParticlePos() {
-    DDON_STUB("uEfCam::repeatParticlePos")
-    /* stub */
-}
-
-inline uEfCam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uEfCam::MyDTI uEfCam::DTI("uEfCam", &::uEffectExt::DTI, 912ul, 0u, 0u);
-
-MtObject* uEfCam::MyDTI::newInstance() const {
-    return new (16u) uEfCam;
-}
-
-const MtDTI& uEfCamNoPause::getDTI() const {
-    return uEfCamNoPause::DTI;
+MtObject* uEfCamNoPause::MyDTI::newInstance() const {
+    return new (16u) uEfCamNoPause;
 }
 
 uEfCamNoPause::~uEfCamNoPause() {
@@ -177,11 +205,15 @@ void uEfCamNoPause::setup() {
     }
 }
 
-inline uEfCamNoPause::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uEfCam::getDTI() const {
+    return uEfCam::DTI;
+}
 
-uEfCamNoPause::MyDTI uEfCamNoPause::DTI("uEfCamNoPause", &::uEfCam::DTI, 912ul, 0u, 0u);
+uEffect* uEfCam::openEffect() {
+    return new (16u) uEfCam;
+}
 
-MtObject* uEfCamNoPause::MyDTI::newInstance() const {
-    return new (16u) uEfCamNoPause;
+const MtDTI& uEfCamNoPause::getDTI() const {
+    return uEfCamNoPause::DTI;
 }
 

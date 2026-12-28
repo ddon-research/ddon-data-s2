@@ -5,6 +5,7 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
+#include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "../../XFramework/cResource.h"
 #include "cpComponent.h"
@@ -19,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEmMontageCtrl::getDTI() const {
-    return cpEmMontageCtrl::DTI;
+inline cpEmMontageCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEmMontageCtrl::MyDTI cpEmMontageCtrl::DTI("cpEmMontageCtrl", &::cpComponent::DTI, 96ul, 0u, 0u);
+
+MtObject* cpEmMontageCtrl::MyDTI::newInstance() const {
+    return new (16u) cpEmMontageCtrl;
 }
 
 void* cpEmMontageCtrl::operator new(size_t sz, u32 align) {
@@ -48,9 +53,24 @@ void cpEmMontageCtrl::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpEmMontageCtrl::seqPartsOff() {
-    DDON_STUB("cpEmMontageCtrl::seqPartsOff")
-    /* stub */
+void cpEmMontageCtrl::seqPartsOff() {
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->mbFsmEventPlay) {
+        return;
+    }
+    uDDOModel* pModel = static_cast<uDDOModel*>(getOwner());
+    if (pModel == nullptr) {
+        return;
+    }
+    if (mpEmMontage == nullptr) {
+        return;
+    }
+    for (u32 seq = 11; seq < 13; ++seq) {
+        uModel::Motion* pMot = pModel->getMotion(MOT_BASE);
+        u32 montage = pMot->getSequenceWork(1, seq);
+        if (pMot->getSequence(1) & (1 << seq)) {
+            mpEmMontage->applyMontage(pModel, montage, rDDOModelMontageEm::PARTS_OFF, false);
+        }
+    }
 }
 
 void cpEmMontageCtrl::setEmMontage(rDDOModelMontageEm* pRes) {
@@ -68,11 +88,7 @@ void cpEmMontageCtrl::setEmMontage(rDDOModelMontageEm* pRes) {
     pRes->addRef();
 }
 
-inline cpEmMontageCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEmMontageCtrl::MyDTI cpEmMontageCtrl::DTI("cpEmMontageCtrl", &::cpComponent::DTI, 96ul, 0u, 0u);
-
-MtObject* cpEmMontageCtrl::MyDTI::newInstance() const {
-    return new (16u) cpEmMontageCtrl;
+const MtDTI& cpEmMontageCtrl::getDTI() const {
+    return cpEmMontageCtrl::DTI;
 }
 

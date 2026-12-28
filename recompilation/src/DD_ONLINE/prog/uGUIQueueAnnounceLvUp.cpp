@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIQueueAnnounceLvUp::getDTI() const {
-    return uGUIQueueAnnounceLvUp::DTI;
+inline uGUIQueueAnnounceLvUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQueueAnnounceLvUp::MyDTI uGUIQueueAnnounceLvUp::DTI("uGUIQueueAnnounceLvUp", &::uGUIBase::DTI, 2896ul, 0u, 0u);
+
+MtObject* uGUIQueueAnnounceLvUp::MyDTI::newInstance() const {
+    return new (16u) uGUIQueueAnnounceLvUp;
 }
 
 void* uGUIQueueAnnounceLvUp::operator new(size_t sz, u32 align) {
@@ -103,15 +107,6 @@ void uGUIQueueAnnounceLvUp::setup() {
     }
 }
 
-void uGUIQueueAnnounceLvUp::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
 void uGUIQueueAnnounceLvUp::updateInit() {
     if (mpINST_msg_joblv != nullptr) {
         setSequenceId(mpINST_msg_joblv, 2u, true);
@@ -133,6 +128,15 @@ void uGUIQueueAnnounceLvUp::updateInit() {
         }
         mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQueueAnnounceLvUp::updateIn);
     }
+}
+
+void uGUIQueueAnnounceLvUp::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
 }
 
 void uGUIQueueAnnounceLvUp::updateIn() {
@@ -201,11 +205,7 @@ void uGUIQueueAnnounceLvUp::updateExit() {
     end();
 }
 
-inline uGUIQueueAnnounceLvUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQueueAnnounceLvUp::MyDTI uGUIQueueAnnounceLvUp::DTI("uGUIQueueAnnounceLvUp", &::uGUIBase::DTI, 2896ul, 0u, 0u);
-
-MtObject* uGUIQueueAnnounceLvUp::MyDTI::newInstance() const {
-    return new (16u) uGUIQueueAnnounceLvUp;
+const MtDTI& uGUIQueueAnnounceLvUp::getDTI() const {
+    return uGUIQueueAnnounceLvUp::DTI;
 }
 

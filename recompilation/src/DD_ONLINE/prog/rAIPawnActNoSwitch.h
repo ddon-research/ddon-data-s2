@@ -120,6 +120,11 @@ inline rAIPawnActNoSwitch::rAIPawnActNoSwitch() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cAIPawnActNoSwitch::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline void cAIPawnActNoSwitch::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIPawnActNoSwitch::DTI)->memFree(p_addr);
 }

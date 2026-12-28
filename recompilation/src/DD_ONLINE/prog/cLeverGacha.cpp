@@ -27,8 +27,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cLeverGacha::getDTI() const {
-    return cLeverGacha::DTI;
+inline cLeverGacha::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cLeverGacha::MyDTI cLeverGacha::DTI("cLeverGacha", &::MtObject::DTI, 48ul, 0u, 0u);
+
+MtObject* cLeverGacha::MyDTI::newInstance() const {
+    return new (16u) cLeverGacha;
 }
 
 cLeverGacha::cLeverGacha() {
@@ -65,11 +69,7 @@ __attribute__((weak)) bool cLeverGacha::checkLeverGacha(const cpInput& Input, co
     return {};
 }
 
-inline cLeverGacha::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cLeverGacha::MyDTI cLeverGacha::DTI("cLeverGacha", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cLeverGacha::MyDTI::newInstance() const {
-    return new (16u) cLeverGacha;
+const MtDTI& cLeverGacha::getDTI() const {
+    return cLeverGacha::DTI;
 }
 

@@ -35,8 +35,19 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCollision::SbcObject::getDTI() const {
-    return sCollision::SbcObject::DTI;
+MtObject* sCollision::SbcObject::cRegisterInfo::MyDTI::newInstance() const {
+    return new (16u) sCollision::SbcObject::cRegisterInfo;
+}
+
+sCollision::SbcObject::cRegisterInfo::~cRegisterInfo() {
+}
+
+bool sCollision::SbcObject::cRegisterInfo::isEnable() const {
+    return mFlgEnable;
+}
+
+MtObject* sCollision::SbcObject::MyDTI::newInstance() const {
+    return new (16u) sCollision::SbcObject;
 }
 
 sCollision::SbcObject::SbcObject() {
@@ -57,6 +68,36 @@ void sCollision::SbcObject::setup() {
     unregisterNodeAll();
 }
 
+void sCollision::SbcObject::unregisterNodeAll() {
+    if (mReserveUnregisterNum <= 0) {
+        return;
+    }
+    mReserveUnregisterNum = 0;
+    for (u32 i = 0; i < 19; i++) {
+        const u32 NowThreadReserveNum = mReserveUnregisterArray[i].size();
+        if (NowThreadReserveNum == 0) {
+            continue;
+        }
+        for (u32 j = 0; j < NowThreadReserveNum; j++) {
+            cRegisterInfo& NowRegisterInfo = *mReserveUnregisterArray[i].at(j);
+            const u32 GroupIndex = NowRegisterInfo.getUnregisterGroupIndex();
+            if (NowRegisterInfo.getDBVTType() == DBVT_TYPE_STOP) {
+                getBroadPhaseDBVTForStop(GroupIndex).removeLeaf(NowRegisterInfo.getDBVTNode());
+                if (mFlgAutoRemoveDBVTNoUseBuffer) {
+                    getBroadPhaseDBVTForStop(GroupIndex).removeWorkBuffer();
+                }
+            } else if (NowRegisterInfo.getDBVTType() == DBVT_TYPE_MOVE) {
+                getBroadPhaseDBVTForMove(GroupIndex).removeLeaf(NowRegisterInfo.getDBVTNode());
+                if (mFlgAutoRemoveDBVTNoUseBuffer) {
+                    getBroadPhaseDBVTForMove(GroupIndex).removeWorkBuffer();
+                }
+            }
+            mRegisterArray.erase(&NowRegisterInfo);
+        }
+        mReserveUnregisterArray[i].clear(false);
+    }
+}
+
 void sCollision::SbcObject::move() {
     registerNodeAll();
     unregisterNodeAll();
@@ -73,6 +114,36 @@ void sCollision::SbcObject::move() {
         }
     }
     mFlgAutoRemoveDBVTNoUseBuffer = false;
+}
+
+void sCollision::SbcObject::registerNodeAll() {
+    if (mReserveRegisterNum > 0) {
+        mReserveRegisterNum = 0;
+        for (u32 i = 0; i < 19; i++) {
+            const u32 NowThreadReserveNum = mReserveRegisterArray[i].length();
+            if (NowThreadReserveNum > 0) {
+                for (u32 j = 0; j < NowThreadReserveNum; j++) {
+                    cRegisterInfo& NowRegisterInfo = *static_cast<cRegisterInfo*>(mReserveRegisterArray[i].at(j));
+                    uScrollCollisionGeometry& ScrGeometry = *NowRegisterInfo.mpRegistGeometry;
+                    NowRegisterInfo.mFlgEnable = true;
+                    ScrGeometry.updateBoundingAABB();
+                    mRegisterArray.add(&NowRegisterInfo);
+                    const bool FlgMove = ScrGeometry.isMoveByScrMatrix();
+                    const bool FlgReset = ScrGeometry.isResetSetByScrMatrix();
+                    const u32 GroupIndex = ScrGeometry.getScrGroupIndex();
+                    if (!FlgReset && FlgMove) {
+                        NowRegisterInfo.mpDBVTNode = mDBVTMoveBasicSCR[GroupIndex].insertLeaf(ScrGeometry.getBoundingAABB(), &ScrGeometry);
+                        NowRegisterInfo.mDBVTType = DBVT_TYPE_MOVE;
+                    } else {
+                        NowRegisterInfo.mpDBVTNode = mDBVTStopBasicSCR[GroupIndex].insertLeaf(ScrGeometry.getBoundingAABB(), &ScrGeometry);
+                        NowRegisterInfo.mDBVTType = DBVT_TYPE_STOP;
+                    }
+                }
+                mReserveRegisterArray[i].clear(false);
+            }
+        }
+        mFlgAutoRemoveDBVTNoUseBuffer = false;
+    }
 }
 
 void sCollision::SbcObject::runReserveunregisterPG() {
@@ -150,99 +221,6 @@ void sCollision::SbcObject::reserveUnregisterNode(sCollision::SbcObject::cRegist
     sceAtomicIncrement32(&mReserveUnregisterNum);
 }
 
-void sCollision::SbcObject::registerNodeAll() {
-    // Approximate from the ELF
-    if (mReserveRegisterNum > 0) {
-        mReserveRegisterNum = 0;
-        u32 i = 0;
-        u32 j;
-        for (;;) {
-            if (mReserveRegisterArray[i].mLength != 0) {
-                j = 0;
-                for (;;) {
-                    cRegisterInfo& NowRegisterInfo = static_cast<cRegisterInfo&>(*mReserveRegisterArray[i].mpArray[j]);
-                    uScrollCollisionGeometry* t0 = NowRegisterInfo.mpRegistGeometry;
-                    NowRegisterInfo.mFlgEnable = true;
-                    t0->updateBoundingAABB();
-                    u32 t1 = mRegisterArray.mLength;
-                    u32 t2 = mRegisterArray.mBufsiz;
-                    if (t1 < t2) {
-                        mRegisterArray.mLength = t1 + 1u;
-                        mRegisterArray.mpArray[t1] = static_cast<MtObject*>(&NowRegisterInfo);
-                    } else {
-                        void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
-                        memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
-                        memcpy(t3, static_cast<const void*>(mRegisterArray.mpArray), static_cast<size_t>(mRegisterArray.mLength) * 8);
-                        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mRegisterArray.mpArray));
-                        mRegisterArray.mpArray = static_cast<MtObject* *>(t3);
-                        mRegisterArray.mBufsiz = t2 + 32u;
-                        u32 t4 = mRegisterArray.mLength;
-                        mRegisterArray.mLength = t4 + 1u;
-                        mRegisterArray.mpArray[t4] = static_cast<MtObject*>(&NowRegisterInfo);
-                    }
-                    bool t5 = t0->isMoveByScrMatrix();
-                    bool t6 = t0->isResetSetByScrMatrix();
-                    u8 t7 = t0->getScrGroupIndex();
-                    if (!t6) {
-                        if (!!t5) {
-                            NowRegisterInfo.mpDBVTNode = mDBVTMoveBasicSCR[t7].insertLeaf(t0->getBoundingAABB(), static_cast<MtObject*>(t0));
-                            NowRegisterInfo.mDBVTType = DBVT_TYPE_MOVE;
-                        } else {
-                            NowRegisterInfo.mpDBVTNode = mDBVTStopBasicSCR[t7].insertLeaf(t0->getBoundingAABB(), static_cast<MtObject*>(t0));
-                            NowRegisterInfo.mDBVTType = DBVT_TYPE_STOP;
-                        }
-                    } else {
-                        NowRegisterInfo.mpDBVTNode = mDBVTStopBasicSCR[t7].insertLeaf(t0->getBoundingAABB(), static_cast<MtObject*>(t0));
-                        NowRegisterInfo.mDBVTType = DBVT_TYPE_STOP;
-                    }
-                    if (mReserveRegisterArray[i].mLength != (j + 1u)) {
-                        j = j + 1u;
-                    } else {
-                        break;
-                    }
-                }
-                mReserveRegisterArray[i].mLength = 0;
-            }
-            if ((i + 1u) != 19) {
-                i = i + 1u;
-            } else {
-                break;
-            }
-        }
-        mFlgAutoRemoveDBVTNoUseBuffer = false;
-    }
-}
-
-void sCollision::SbcObject::unregisterNodeAll() {
-    if (mReserveUnregisterNum <= 0) {
-        return;
-    }
-    mReserveUnregisterNum = 0;
-    for (u32 i = 0; i < 19; i++) {
-        const u32 NowThreadReserveNum = mReserveUnregisterArray[i].size();
-        if (NowThreadReserveNum == 0) {
-            continue;
-        }
-        for (u32 j = 0; j < NowThreadReserveNum; j++) {
-            cRegisterInfo& NowRegisterInfo = *mReserveUnregisterArray[i].at(j);
-            const u32 GroupIndex = NowRegisterInfo.getUnregisterGroupIndex();
-            if (NowRegisterInfo.getDBVTType() == DBVT_TYPE_STOP) {
-                getBroadPhaseDBVTForStop(GroupIndex).removeLeaf(NowRegisterInfo.getDBVTNode());
-                if (mFlgAutoRemoveDBVTNoUseBuffer) {
-                    getBroadPhaseDBVTForStop(GroupIndex).removeWorkBuffer();
-                }
-            } else if (NowRegisterInfo.getDBVTType() == DBVT_TYPE_MOVE) {
-                getBroadPhaseDBVTForMove(GroupIndex).removeLeaf(NowRegisterInfo.getDBVTNode());
-                if (mFlgAutoRemoveDBVTNoUseBuffer) {
-                    getBroadPhaseDBVTForMove(GroupIndex).removeWorkBuffer();
-                }
-            }
-            mRegisterArray.erase(&NowRegisterInfo);
-        }
-        mReserveUnregisterArray[i].clear(false);
-    }
-}
-
 void sCollision::SbcObject::updateScrCollisionGeometry(sCollision::SbcObject::cRegisterInfo& RegisterInfo, u32 MoveCode) {
     uScrollCollisionGeometry& ScrGeometry = *RegisterInfo.getRegisterGeometryUnit();
     const bool FlgMove = ScrGeometry.isMoveByScrMatrix();
@@ -273,23 +251,12 @@ void sCollision::SbcObject::updateScrCollisionGeometry(sCollision::SbcObject::cR
     }
 }
 
-MtObject* sCollision::SbcObject::MyDTI::newInstance() const {
-    return new (16u) sCollision::SbcObject;
-}
-
 const MtDTI& sCollision::SbcObject::cRegisterInfo::getDTI() const {
     return sCollision::SbcObject::cRegisterInfo::DTI;
 }
 
-sCollision::SbcObject::cRegisterInfo::~cRegisterInfo() {
-}
-
-bool sCollision::SbcObject::cRegisterInfo::isEnable() const {
-    return mFlgEnable;
-}
-
-MtObject* sCollision::SbcObject::cRegisterInfo::MyDTI::newInstance() const {
-    return new (16u) sCollision::SbcObject::cRegisterInfo;
+const MtDTI& sCollision::SbcObject::getDTI() const {
+    return sCollision::SbcObject::DTI;
 }
 
 inline sCollision::SbcObject::cRegisterInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -336,6 +303,10 @@ inline void sCollision::SbcObject::cRegisterInfo::setEnable(bool FlgEnable) {
 
 inline void sCollision::SbcObject::cRegisterInfo::setRegisterGeometryUnit(uScrollCollisionGeometry* pUnit) {
     mpRegistGeometry = pUnit;
+}
+
+inline cDynamicBVHCollision::Node* sCollision::cSbcSkinMesh::cRegisterInfo::getDBVTNode() {
+    return mpDBVTNode;
 }
 
 inline void sCollision::cSbcSkinMesh::cRegisterInfo::setEnable(bool FlgEnable) {

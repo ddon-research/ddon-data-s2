@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cServerUIClientControl::getDTI() const {
-    return cServerUIClientControl::DTI;
+inline cServerUIClientControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cServerUIClientControl::MyDTI cServerUIClientControl::DTI("cServerUIClientControl", &::MtObject::DTI, 64ul, 0u, 0u);
+
+MtObject* cServerUIClientControl::MyDTI::newInstance() const {
+    return new (16u) cServerUIClientControl;
 }
 
 void* cServerUIClientControl::operator new(size_t sz, u32 align) {
@@ -50,9 +54,71 @@ cServerUIClientControl::~cServerUIClientControl() {
     mServerUIList.clear(true);
 }
 
-__attribute__((weak)) void cServerUIClientControl::move() {
-    DDON_STUB("cServerUIClientControl::move")
-    /* stub */
+void cServerUIClientControl::move() {
+    switch (mState) {
+    case STATE_REQUEST:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_SERVER_UI_COMMAND) != sNetworkExt::NET_STAT_REQ) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqServerUICommand(mRequestId, 0, 0, 0);
+            mState = STATE_WAIT;
+        }
+        break;
+    case STATE_WAIT:
+        switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_SERVER_UI_COMMAND)) {
+        case sNetworkExt::NET_STAT_REQ:
+            break;
+        case sNetworkExt::NET_STAT_SUCCESS:
+            mState = STATE_NONE;
+            break;
+        default:
+            closeServerUIAll();
+            mState = STATE_NONE;
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    
+    for (u8 i = 0; i < mServerUIList.length(); i++) {
+        if (!mServerUIList[i]->isEnable()) {
+            if (mpCurrentUI == mServerUIList[i]) {
+                mpCurrentUI = nullptr;
+            }
+            if (mpParentUI == mServerUIList[i]) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+                mpParentUI = nullptr;
+            }
+            mServerUIList.erase(i);
+            i--;
+        } else if (mServerUIList[i]->mResult != uGUIBase::RESULT_NONE) {
+            if (mpCurrentUI == mServerUIList[i]) {
+                mpCurrentUI = nullptr;
+            }
+            if (mpParentUI == mServerUIList[i]) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+                mpParentUI = nullptr;
+            } else {
+                mServerUIList[i]->kill();
+            }
+            mServerUIList.erase(i);
+            i--;
+        }
+    }
+    
+    if (mpCurrentUI == nullptr && mServerUIList.length() != 0) {
+        mpCurrentUI = mServerUIList[mServerUIList.length() - 1];
+        mpCurrentUI->enableControl();
+    }
+    if (mpParentUI == nullptr && static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu == nullptr && mServerUIList.length() != 0) {
+        mpParentUI = mServerUIList[0];
+        static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(mpParentUI);
+    }
+}
+
+void cServerUIClientControl::closeServerUIAll() {
+    for (u8 i = 0; i < mServerUIList.length(); i++) {
+        mServerUIList[i]->end();
+    }
 }
 
 void cServerUIClientControl::openServerUI(u32 UIId) {
@@ -429,24 +495,14 @@ void cServerUIClientControl::closeServerUI(uGUIServerUIBase* pUI) {
     pUI->end();
 }
 
-void cServerUIClientControl::closeServerUIAll() {
-    for (u8 i = 0; i < mServerUIList.length(); i++) {
-        mServerUIList[i]->end();
-    }
-}
-
 void cServerUIClientControl::closeServerUIChild() {
     for (u8 i = 1; i < mServerUIList.length(); i++) {
         mServerUIList[i]->end();
     }
 }
 
-inline cServerUIClientControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cServerUIClientControl::MyDTI cServerUIClientControl::DTI("cServerUIClientControl", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* cServerUIClientControl::MyDTI::newInstance() const {
-    return new (16u) cServerUIClientControl;
+const MtDTI& cServerUIClientControl::getDTI() const {
+    return cServerUIClientControl::DTI;
 }
 
 template MtTypedArray<uGUIServerUIBase>::~MtTypedArray();

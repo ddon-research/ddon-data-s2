@@ -35,8 +35,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpHmHeadCtrl::getDTI() const {
-    return cpHmHeadCtrl::DTI;
+MtObject* cpHmHeadCtrl::cActParam::MyDTI::newInstance() const {
+    return new (16u) cpHmHeadCtrl::cActParam;
+}
+
+MtObject* cpHmHeadCtrl::MyDTI::newInstance() const {
+    return new (16u) cpHmHeadCtrl;
 }
 
 void* cpHmHeadCtrl::operator new(size_t sz, u32 align) {
@@ -74,41 +78,14 @@ void cpHmHeadCtrl::setOwner(MtObject* pOwner) {
 }
 
 void cpHmHeadCtrl::setup() {
-    // Approximate from the ELF
-    this->cpComponent::setup();
-    if (mpHuman != nullptr) {
-        if (mpHuman->mpHeadCtrl != nullptr) {
-            mpHuman->mpHeadCtrl->setActive(false);
-            cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
-            if (pRootComponent != nullptr) {
-                pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHmHeadCtrl::compMoveAfter, "");
-            }
-        } else {
-            cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
-            if (pRootComponent != nullptr) {
-                pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHmHeadCtrl::compMoveAfter, "");
-            }
-        }
-    } else {
-        cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
-        if (pRootComponent != nullptr) {
-            pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHmHeadCtrl::compMoveAfter, "");
-        }
+    cpComponent::setup();
+    if (mpHuman != nullptr && mpHuman->mpHeadCtrl != nullptr) {
+        mpHuman->mpHeadCtrl->setActive(false);
     }
-}
-
-void cpHmHeadCtrl::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpHuman == nullptr) {
-        return;
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent != nullptr) {
+        pRootComponent->compMoveAfter.add(this, &cpHmHeadCtrl::compMoveAfter, "");
     }
-    if (mpHuman->isEnable()) {
-        return;
-    }
-    mpHuman = nullptr;
-}
-
-void cpHmHeadCtrl::move() {
 }
 
 void cpHmHeadCtrl::compMoveAfter() {
@@ -206,6 +183,109 @@ void cpHmHeadCtrl::compMoveAfter() {
     }
 }
 
+void cpHmHeadCtrl::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpHuman == nullptr) {
+        return;
+    }
+    if (mpHuman->isEnable()) {
+        return;
+    }
+    mpHuman = nullptr;
+}
+
+void cpHmHeadCtrl::move() {
+}
+
+__attribute__((weak)) void cpHmHeadCtrl::updateNormalMode() {
+    DDON_STUB("cpHmHeadCtrl::updateNormalMode")
+    /* stub */
+}
+
+void cpHmHeadCtrl::updateBattleMode() {
+    if (!mpHuman->mIsHumanEnemy) {
+        MtVector3 target;
+        bool isFind = false;
+        cpLockOn::cLockOnTarget* pLock = sLockOnManager::getInstance()->searchLockOnTarget(mpHuman, cpLockOn::MODE_NEAREST, 500.0f, -1.0f, 0, 300.0f, nullptr);
+        if (pLock != nullptr) {
+            target = pLock->mPos;
+            isFind = true;
+        }
+        if (isFind) {
+            mpHuman->mpHeadCtrl->setActive(true);
+            mpHuman->mpHeadCtrl->setTargetPos(target);
+        } else {
+            mpHuman->mpHeadCtrl->setActive(false);
+        }
+    } else {
+        uHumanEnemy* pEm = static_cast<uHumanEnemy*>(mpHuman);
+        if (pEm->getContextInterface().getTargetUid() != 0) {
+            uBaseModel* pMod = sSetManager::getInstance()->getLayoutUnit(pEm->getContextInterface().getTargetUid());
+            if (pMod != nullptr) {
+                uDDOModel* pTag = static_cast<uDDOModel*>(pMod->cast(uDDOModel::DTI));
+                if (pTag != nullptr) {
+                    MtVector3 tagetPos;
+                    uModel::Joint* pJnt4 = pTag->getJointFromNo(4);
+                    if (pJnt4 != nullptr) {
+                        tagetPos = pJnt4->getWorldPos();
+                        mpHuman->mpHeadCtrl->setActive(true);
+                        mpHuman->mpHeadCtrl->setTargetPos(tagetPos);
+                        return;
+                    }
+                }
+                mpHuman->mpHeadCtrl->setActive(false);
+            }
+        } else {
+            mpHuman->mpHeadCtrl->setActive(false);
+        }
+    }
+}
+
+void cpHmHeadCtrl::updateLookAtTouchTargetMode() {
+    if (!mpHuman->isMaster()) {
+        reset();
+        return;
+    }
+    if (!sTalkManager::getInstance()->isTalkNow()) {
+        reset();
+        return;
+    }
+    u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+    switch (actNo) {
+        case nHuman::ACT_WALK:
+        case nHuman::ACT_RUN:
+            break;
+        default:
+            if (!mpHuman->isFootWork()) {
+                reset();
+                return;
+            }
+            break;
+    }
+    uDDOModel* pTouchTarget = mpHuman->getTouchSelectTarget();
+    bool isValid = false;
+    if (pTouchTarget != nullptr && pTouchTarget->isCharacter()) {
+        f32 lengthSq = (mpHuman->mPos - pTouchTarget->mPos).lengthSq();
+        if (lengthSq > 900.0f) {
+            isValid = true;
+        }
+    }
+    if (isValid) {
+        MtVector3 pos = pTouchTarget->getWorldMatrix(4).pos();
+        clearHeadCtrl();
+        mpHuman->mpHeadCtrl->onFlag(cpHeadCtrl::FLAG_DISABLE_SEQUENCE);
+        mpHuman->mpHeadCtrl->setActive(true);
+        mpHuman->mpHeadCtrl->setTargetPos(pos);
+    } else {
+        mpHuman->mpHeadCtrl->offFlag(cpHeadCtrl::FLAG_DISABLE_SEQUENCE);
+        mpHuman->mpHeadCtrl->setActive(false);
+    }
+}
+
+const MtDTI& cpHmHeadCtrl::getDTI() const {
+    return cpHmHeadCtrl::DTI;
+}
+
 void cpHmHeadCtrl::setActive(bool active) {
     mActive = active;
     if (!active) {
@@ -223,31 +303,8 @@ void cpHmHeadCtrl::setActive(bool active) {
     }
 }
 
-__attribute__((weak)) void cpHmHeadCtrl::updateNormalMode() {
-    DDON_STUB("cpHmHeadCtrl::updateNormalMode")
-    /* stub */
-}
-
-__attribute__((weak)) void cpHmHeadCtrl::updateBattleMode() {
-    DDON_STUB("cpHmHeadCtrl::updateBattleMode")
-    /* stub */
-}
-
-__attribute__((weak)) void cpHmHeadCtrl::updateLookAtTouchTargetMode() {
-    DDON_STUB("cpHmHeadCtrl::updateLookAtTouchTargetMode")
-    /* stub */
-}
-
-MtObject* cpHmHeadCtrl::MyDTI::newInstance() const {
-    return new (16u) cpHmHeadCtrl;
-}
-
 const MtDTI& cpHmHeadCtrl::cActParam::getDTI() const {
     return cpHmHeadCtrl::cActParam::DTI;
-}
-
-MtObject* cpHmHeadCtrl::cActParam::MyDTI::newInstance() const {
-    return new (16u) cpHmHeadCtrl::cActParam;
 }
 
 inline cpHmHeadCtrl::cActParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

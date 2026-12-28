@@ -15,8 +15,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uLightSpaceShadowExt::getDTI() const {
-    return uLightSpaceShadowExt::DTI;
+MtObject* uLightSpaceShadowExt::MyDTI::newInstance() const {
+    return new (16u) uLightSpaceShadowExt;
 }
 
 uLightSpaceShadowExt::~uLightSpaceShadowExt() {
@@ -43,12 +43,64 @@ void uLightSpaceShadowExt::draw(cDraw* pDraw) {
     this->uShadow::draw(pDraw);
 }
 
-MtObject* uLightSpaceShadowExt::MyDTI::newInstance() const {
-    return new (16u) uLightSpaceShadowExt;
+MtObject* uStableShadowExt::MyDTI::newInstance() const {
+    return new (16u) uStableShadowExt;
 }
 
-const MtDTI& uPointShadowExt::getDTI() const {
-    return uPointShadowExt::DTI;
+uStableShadowExt::~uStableShadowExt() {
+}
+
+void uStableShadowExt::setup() {
+    this->uShadow::setup();
+}
+
+void uStableShadowExt::move() {
+}
+
+void uStableShadowExt::moveAfter() {
+    this->uStableShadow::moveAfter();
+}
+
+void uStableShadowExt::sync() {
+}
+
+void uStableShadowExt::draw(cDraw* pDraw) {
+    if (!isPossibleDrawFromDrawBuffer()) {
+        return;
+    }
+    this->uShadow::draw(pDraw);
+}
+
+MtObject* uSpotShadowExt::MyDTI::newInstance() const {
+    return new (16u) uSpotShadowExt;
+}
+
+uSpotShadowExt::~uSpotShadowExt() {
+}
+
+void uSpotShadowExt::setup() {
+    this->uShadow::setup();
+}
+
+void uSpotShadowExt::move() {
+}
+
+void uSpotShadowExt::moveAfter() {
+    this->uSpotShadow::moveAfter();
+}
+
+void uSpotShadowExt::sync() {
+}
+
+void uSpotShadowExt::draw(cDraw* pDraw) {
+    if (!isPossibleDrawFromDrawBuffer()) {
+        return;
+    }
+    this->uShadow::draw(pDraw);
+}
+
+MtObject* uPointShadowExt::MyDTI::newInstance() const {
+    return new (16u) uPointShadowExt;
 }
 
 void* uPointShadowExt::operator new(size_t sz, u32 align) {
@@ -61,6 +113,12 @@ uPointShadowExt::uPointShadowExt() {
 }
 
 uPointShadowExt::~uPointShadowExt() {
+}
+
+void uPointShadowExt::createProperty(MtPropertyList& s) {
+    this->uPointShadow::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mDisableZone", &mDisableZone, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightOffset", &mLightOffset, 0u, 0u);
 }
 
 void uPointShadowExt::move() {
@@ -122,12 +180,6 @@ void uPointShadowExt::draw(cDraw* pDraw) {
     this->uShadow::draw(pDraw);
 }
 
-void uPointShadowExt::createProperty(MtPropertyList& s) {
-    this->uPointShadow::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mDisableZone", &mDisableZone, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLightOffset", &mLightOffset, 0u, 0u);
-}
-
 MtVector3 uPointShadowExt::getLightPos(uPointLight* pLight) {
     MtVector3 lightPos = pLight->mWPos + mLightOffset;
     uLanternLight* pLL = static_cast<uLanternLight*>(pLight->cast(uLanternLight::DTI));
@@ -141,72 +193,20 @@ MtVector3 uPointShadowExt::getLightPos(uPointLight* pLight) {
     return lightPos;
 }
 
-MtObject* uPointShadowExt::MyDTI::newInstance() const {
-    return new (16u) uPointShadowExt;
-}
-
-const MtDTI& uSpotShadowExt::getDTI() const {
-    return uSpotShadowExt::DTI;
-}
-
-uSpotShadowExt::~uSpotShadowExt() {
-}
-
-void uSpotShadowExt::setup() {
-    this->uShadow::setup();
-}
-
-void uSpotShadowExt::move() {
-}
-
-void uSpotShadowExt::moveAfter() {
-    this->uSpotShadow::moveAfter();
-}
-
-void uSpotShadowExt::sync() {
-}
-
-void uSpotShadowExt::draw(cDraw* pDraw) {
-    if (!isPossibleDrawFromDrawBuffer()) {
-        return;
-    }
-    this->uShadow::draw(pDraw);
-}
-
-MtObject* uSpotShadowExt::MyDTI::newInstance() const {
-    return new (16u) uSpotShadowExt;
+const MtDTI& uLightSpaceShadowExt::getDTI() const {
+    return uLightSpaceShadowExt::DTI;
 }
 
 const MtDTI& uStableShadowExt::getDTI() const {
     return uStableShadowExt::DTI;
 }
 
-uStableShadowExt::~uStableShadowExt() {
+const MtDTI& uSpotShadowExt::getDTI() const {
+    return uSpotShadowExt::DTI;
 }
 
-void uStableShadowExt::setup() {
-    this->uShadow::setup();
-}
-
-void uStableShadowExt::move() {
-}
-
-void uStableShadowExt::moveAfter() {
-    this->uStableShadow::moveAfter();
-}
-
-void uStableShadowExt::sync() {
-}
-
-void uStableShadowExt::draw(cDraw* pDraw) {
-    if (!isPossibleDrawFromDrawBuffer()) {
-        return;
-    }
-    this->uShadow::draw(pDraw);
-}
-
-MtObject* uStableShadowExt::MyDTI::newInstance() const {
-    return new (16u) uStableShadowExt;
+const MtDTI& uPointShadowExt::getDTI() const {
+    return uPointShadowExt::DTI;
 }
 
 inline uLightSpaceShadowExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

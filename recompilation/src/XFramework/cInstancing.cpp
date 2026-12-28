@@ -38,21 +38,12 @@
 #define DDON_STUB(name)
 #endif
 
-void cInstancing::setup() {
-}
+s32 cInstancingCulling::mListCount;
 
-void cInstancing::move() {
-}
+MtAllocator* cInstancingCulling::mpAllocator;
 
-cInstancingDynamic::~cInstancingDynamic() {
-    if (mpClusterRoot != nullptr) {
-        delete mpClusterRoot;
-        mpClusterRoot = nullptr;
-    }
-}
-
-const MtDTI& cInstancingCulling::getDTI() const {
-    return cInstancingCulling::DTI;
+MtObject* cInstancingCulling::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cInstancingCulling::~cInstancingCulling() {
@@ -83,16 +74,6 @@ void cInstancingCulling::updateLODParam(rModel::MODEL_INFO* pmi) {
     mLODDistance[3] = mLodBillboardDistance + static_cast<float>(pmi->lowdist);
 }
 
-__attribute__((weak)) bool cInstancingCulling::begin(cDraw* pdraw, uBaseModel::LOD_TYPE lod, bool use_record) {
-    DDON_STUB("cInstancingCulling::begin")
-    return {};
-}
-
-__attribute__((weak)) void cInstancingCulling::end(cDraw* pdraw) {
-    DDON_STUB("cInstancingCulling::end")
-    /* stub */
-}
-
 void cInstancingCulling::beginRecord(cDraw* pdraw) {
     mRecord[pdraw->mJobThreadIndex].vb_buf = nullptr;
 }
@@ -102,6 +83,29 @@ void cInstancingCulling::endRecord(cDraw* pdraw) {
         // workaround
         VisibleList* p_list = &mList[pdraw->getConstantBuffer(577)->getScalarI(0)];
         __builtin_memcpy(&mRecord[pdraw->getJobThreadIndex()], p_list, sizeof(VisibleList));
+    }
+}
+
+__attribute__((weak)) bool cInstancingCulling::begin(cDraw* pdraw, uBaseModel::LOD_TYPE lod, bool use_record) {
+    DDON_STUB("cInstancingCulling::begin")
+    return {};
+}
+
+__attribute__((weak)) bool cInstancingCulling::culling(cDraw* pdraw, cInstancingCulling::VisibleList* p_list, uBaseModel::LOD_TYPE lod) {
+    DDON_STUB("cInstancingCulling::culling")
+    return {};
+}
+
+__attribute__((weak)) void cInstancingCulling::end(cDraw* pdraw) {
+    DDON_STUB("cInstancingCulling::end")
+    /* stub */
+}
+
+s32 cInstancingCulling::compare(const void* p_src1, const void* p_src2) {
+    if ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(p_src2) + 0)) >= (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(p_src1) + 0))) {
+        return -1;
+    } else {
+        return 1;
     }
 }
 
@@ -212,37 +216,19 @@ void cInstancingCulling::drawBillboard(cDraw* pdraw) {
     pdraw->setFunction(0x997u, 0x997u);
 }
 
-const MtMatrix& cInstancingCulling::getWorldMatrix() const {
-    return mReferenceWorldMatrix;
-}
-
-s32 cInstancingCulling::compare(const void* p_src1, const void* p_src2) {
-    if ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(p_src2) + 0)) >= (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(p_src1) + 0))) {
-        return -1;
-    } else {
-        return 1;
-    }
-}
-
-__attribute__((weak)) bool cInstancingCulling::culling(cDraw* pdraw, cInstancingCulling::VisibleList* p_list, uBaseModel::LOD_TYPE lod) {
-    DDON_STUB("cInstancingCulling::culling")
-    return {};
-}
-
-s32 cInstancingCulling::mListCount;
-
-MtAllocator* cInstancingCulling::mpAllocator;
-
-MtObject* cInstancingCulling::MyDTI::newInstance() const {
-    return nullptr;
-}
-
 MtObject* cInstancingDirect::MyDTI::newInstance() const {
     return nullptr;
 }
 
-const MtDTI& cInstancingDynamic::getDTI() const {
-    return cInstancingDynamic::DTI;
+MtObject* cInstancingDynamic::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+cInstancingDynamic::~cInstancingDynamic() {
+    if (mpClusterRoot != nullptr) {
+        delete mpClusterRoot;
+        mpClusterRoot = nullptr;
+    }
 }
 
 void cInstancingDynamic::release() {
@@ -277,9 +263,38 @@ bool cInstancingDynamic::setupInstancing(const MtOBB& obb, const MtMatrix& world
     return true;
 }
 
-__attribute__((weak)) void cInstancingDynamic::updateAABB() {
-    DDON_STUB("cInstancingDynamic::updateAABB")
-    /* stub */
+void cInstancingDynamic::updateAABB() {
+    const MtMatrix& world_matrix = mReferenceWorldMatrix;
+    const MtOBB& obb = mReferenceOBB;
+    Cluster* p_cluster = mpClusterRoot;
+    while (p_cluster != nullptr) {
+        MtAABB cluster_aabb = MtAABB::Empty;
+        for (u32 i = 0; i < p_cluster->mInstanceNum; i++) {
+            MtAABB aabb;
+            MtMatrix mat = getInstanceMatrix(p_cluster->mpInstances[i].index);
+            MtMatrix world_mat = mat * world_matrix;
+            obb.transform(world_mat).getBoundingAABB(aabb);
+            p_cluster->mpInstances[i].aabb = aabb;
+            cluster_aabb.inflate(aabb);
+        }
+        p_cluster->mAABB = cluster_aabb;
+        p_cluster = p_cluster->mpNext;
+    }
+}
+
+void cInstancingDynamic::setVisible(u32 index, bool enable) {
+    Cluster* p_cluster = mpClusterRoot;
+    while (p_cluster != nullptr) {
+        Cluster* p_next = p_cluster->mpNext;
+        __builtin_prefetch(p_next, 0, 3);
+        for (u32 t0 = 0; t0 < p_cluster->mInstanceNum; t0++) {
+            if (p_cluster->mpInstances[t0].index == index) {
+                p_cluster->mpInstances[t0].visiblity = enable;
+                return;
+            }
+        }
+        p_cluster = p_next;
+    }
 }
 
 void cInstancingDynamic::entryInstance(u32 index, bool fadein) {
@@ -304,6 +319,21 @@ void cInstancingDynamic::entryInstance(u32 index, bool fadein) {
     tmp->add(index, aabb, fadein);
     tmp->setNext(mpClusterRoot);
     mpClusterRoot = tmp;
+}
+
+void cInstancingDynamic::Cluster::add(u32 index, const MtAABB& aabb, bool fadein) {
+    if (mInstanceNum >= mInstanceReserve) {
+        mInstanceReserve = mInstanceReserve * 2 + 1;
+        resize(mInstanceReserve);
+    }
+    Instance* p_instance = &mpInstances[mInstanceNum];
+    p_instance->aabb = aabb;
+    p_instance->index = index;
+    p_instance->visiblity = 1u;
+    p_instance->initialized = 0u;
+    p_instance->fade_limit = fadein ? 0u : cInstancingCulling::FADE_LEVEL;
+    mAABB.inflate(aabb);
+    mInstanceNum++;
 }
 
 void cInstancingDynamic::exitInstance(u32 index) {
@@ -333,6 +363,19 @@ void cInstancingDynamic::exitInstance(u32 index) {
     mCRC = 0;
 }
 
+bool cInstancingDynamic::Cluster::del(u32 index) {
+    for (u32 i = 0; i < mInstanceNum; ++i) {
+        if (mpInstances[i].index == index) {
+            --mInstanceNum;
+            for (; i < mInstanceNum; ++i) {
+                mpInstances[i] = mpInstances[i + 1];
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
 void cInstancingDynamic::exitInstaceFilter(u32 filter, u32 mask) {
     Cluster* p_cluster = mpClusterRoot;
     Cluster* p_prev = p_cluster;
@@ -352,68 +395,6 @@ void cInstancingDynamic::exitInstaceFilter(u32 filter, u32 mask) {
         }
         p_cluster = p_next;
     }
-}
-
-void cInstancingDynamic::setVisible(u32 index, bool enable) {
-    Cluster* p_cluster = mpClusterRoot;
-    while (p_cluster != nullptr) {
-        Cluster* p_next = p_cluster->mpNext;
-        __builtin_prefetch(p_next, 0, 3);
-        for (u32 t0 = 0; t0 < p_cluster->mInstanceNum; t0++) {
-            if (p_cluster->mpInstances[t0].index == index) {
-                p_cluster->mpInstances[t0].visiblity = enable;
-                return;
-            }
-        }
-        p_cluster = p_next;
-    }
-}
-
-__attribute__((weak)) void cInstancingDynamic::culling(cDraw* pdraw, u32& list_num, cInstancingCulling::VisibleList* p_list, uBaseModel::LOD_TYPE lod, cInstancingCulling::InstanceInfo* p_instance) {
-    DDON_STUB("cInstancingDynamic::culling")
-    /* stub */
-}
-
-u32 cInstancingDynamic::getInstancingSize(cDraw* pdraw) {
-    const bool fade_enable = mUseLodFade && ((reinterpret_cast<const cDraw::CONTEXT*>(reinterpret_cast<const char*>(pdraw) + 0x108)->drawmode & 1u) != 0);
-    return getInstanceNum() * (fade_enable ? 12u : 4u);
-}
-
-MtVector4 cInstancingDynamic::getInstanceColor(u32 index, f32 fade) {
-    return MtVector4(0.0f, 0.0f, 0.0f, fade);
-}
-
-MtObject* cInstancingDynamic::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-cInstancingDynamic::Cluster::~Cluster() {
-    if (mpInstances != nullptr) {
-        delete[] mpInstances;
-        mpInstances = nullptr;
-    }
-    if (mpNext != nullptr) {
-        delete mpNext;
-        mpNext = nullptr;
-    }
-}
-
-__attribute__((weak)) void cInstancingDynamic::Cluster::add(u32 index, const MtAABB& aabb, bool fadein) {
-    DDON_STUB("cInstancingDynamic::Cluster::add")
-    /* stub */
-}
-
-bool cInstancingDynamic::Cluster::del(u32 index) {
-    for (u32 i = 0; i < mInstanceNum; ++i) {
-        if (mpInstances[i].index == index) {
-            --mInstanceNum;
-            for (; i < mInstanceNum; ++i) {
-                mpInstances[i] = mpInstances[i + 1];
-            }
-            return true;
-        }
-    }
-    return false;
 }
 
 bool cInstancingDynamic::Cluster::delFilter(u32 filter, u32 mask) {
@@ -444,8 +425,121 @@ bool cInstancingDynamic::Cluster::delFilter(u32 filter, u32 mask) {
     return temp != mInstanceNum;
 }
 
-const MtDTI& cInstancingFromMatrices::getDTI() const {
-    return cInstancingFromMatrices::DTI;
+__attribute__((weak)) void cInstancingDynamic::culling(cDraw* pdraw, u32& list_num, cInstancingCulling::VisibleList* p_list, uBaseModel::LOD_TYPE lod, cInstancingCulling::InstanceInfo* p_instance) {
+    DDON_STUB("cInstancingDynamic::culling")
+    /* stub */
+}
+
+u32 cInstancingDynamic::getInstancingSize(cDraw* pdraw) {
+    const bool fade_enable = mUseLodFade && ((reinterpret_cast<const cDraw::CONTEXT*>(reinterpret_cast<const char*>(pdraw) + 0x108)->drawmode & 1u) != 0);
+    return getInstanceNum() * (fade_enable ? 12u : 4u);
+}
+
+MtVector4 cInstancingDynamic::getInstanceColor(u32 index, f32 fade) {
+    return MtVector4(0.0f, 0.0f, 0.0f, fade);
+}
+
+cInstancingDynamic::Cluster::~Cluster() {
+    if (mpInstances != nullptr) {
+        delete[] mpInstances;
+        mpInstances = nullptr;
+    }
+    if (mpNext != nullptr) {
+        delete mpNext;
+        mpNext = nullptr;
+    }
+}
+
+MtObject* cInstancingFromNulls::MyDTI::newInstance() const {
+    return new (16u) cInstancingFromNulls;
+}
+
+void cInstancingFromNulls::release() {
+    if (mpNulls != nullptr) {
+        mpNulls->release();
+        mpNulls = nullptr;
+    }
+    if (mpInstanceMatrices3x4 != nullptr) {
+        delete mpInstanceMatrices3x4;
+        mpInstanceMatrices3x4 = nullptr;
+    }
+    if (mpClusterRoot != nullptr) {
+        delete mpClusterRoot;
+        mpClusterRoot = nullptr;
+    }
+}
+
+void cInstancingFromNulls::createProperty(MtPropertyList& s) {
+    this->cInstancingDynamic::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpNulls", "resource", reinterpret_cast<MT_MFUNC>(&::cInstancingFromNulls::getNulls), reinterpret_cast<MT_MFUNC>(&::cInstancingFromNulls::setNulls), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+rNulls* cInstancingFromNulls::getNulls() {
+    return mpNulls;
+}
+
+void cInstancingFromNulls::setNulls(rNulls* p_nulls) {
+    if (mpNulls == p_nulls) {
+        return;
+    }
+    if (p_nulls != nullptr) {
+        p_nulls->addRef();
+    }
+    if (mpNulls != nullptr) {
+        mpNulls->release();
+        mpNulls = nullptr;
+    }
+    mpNulls = p_nulls;
+    if (mpNulls != nullptr) {
+        exitInstaceFilter(0, 0);
+        if (mpInstanceMatrices3x4 != nullptr) {
+            delete[] mpInstanceMatrices3x4;
+            mpInstanceMatrices3x4 = nullptr;
+        }
+        mInstanceNum = mpNulls->getNullCount();
+        mpInstanceMatrices3x4 = new MtFloat3x4[mInstanceNum];
+        for (u32 index = 0; index < mInstanceNum; index++) {
+            mpInstanceMatrices3x4[index] = MtFloat3x4(mpNulls->getMatrix(index));
+            entryInstance(index, false);
+        }
+    }
+}
+
+MtUI* cInstancingFromNulls::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+u32 cInstancingFromNulls::getInstanceNum() {
+    return mInstanceNum;
+}
+
+MtMatrix cInstancingFromNulls::getInstanceMatrix(u32 index) {
+    MtMatrix mat;
+    mat.m[0].x = mpInstanceMatrices3x4[index].m[0][0];
+    mat.m[0].y = mpInstanceMatrices3x4[index].m[1][0];
+    mat.m[0].z = mpInstanceMatrices3x4[index].m[2][0];
+    mat.m[0].w = 0.0f;
+    mat.m[1].x = mpInstanceMatrices3x4[index].m[0][1];
+    mat.m[1].y = mpInstanceMatrices3x4[index].m[1][1];
+    mat.m[1].z = mpInstanceMatrices3x4[index].m[2][1];
+    mat.m[1].w = 0.0f;
+    mat.m[2].x = mpInstanceMatrices3x4[index].m[0][2];
+    mat.m[2].y = mpInstanceMatrices3x4[index].m[1][2];
+    mat.m[2].z = mpInstanceMatrices3x4[index].m[2][2];
+    mat.m[2].w = 0.0f;
+    mat.m[3].x = mpInstanceMatrices3x4[index].m[0][3];
+    mat.m[3].y = mpInstanceMatrices3x4[index].m[1][3];
+    mat.m[3].z = mpInstanceMatrices3x4[index].m[2][3];
+    mat.m[3].w = 1.0f;
+    return mat;
+}
+
+MtFloat3x4& cInstancingFromNulls::getInstanceMatrix3x4(u32 index) {
+    return mpInstanceMatrices3x4[index];
+}
+
+MtObject* cInstancingFromMatrices::MyDTI::newInstance() const {
+    return new (16u) cInstancingFromMatrices;
 }
 
 cInstancingFromMatrices::cInstancingFromMatrices() {
@@ -455,99 +549,31 @@ cInstancingFromMatrices::cInstancingFromMatrices() {
     mInstanceNum = 0;
 }
 
-void cInstancingFromMatrices::release() {
-    if (mpClusterRoot != nullptr) {
-        delete mpClusterRoot;
-        mpClusterRoot = nullptr;
-    }
-}
-
-__attribute__((weak)) void cInstancingFromMatrices::move() {
-    DDON_STUB("cInstancingFromMatrices::move")
-    /* stub */
-}
-
-s32 cInstancingFromMatrices::getId() {
-    s32 i = 0;
-    Area* p2 = &mArea[0];
-    do {
-        if ((p2->mEmpty & 1u) != 0) {
-            return i;
-        }
-        i += 1;
-        p2 += static_cast<int>(1);
-    } while ((i + 0) <= 255);
-    return -1;
-}
-
-void cInstancingFromMatrices::addInstance(u32 user_id, const MtMatrix* instance_matrices, const u32& instance_num, bool fadein) {
-    Area& t0 = mArea[user_id];
-    t0.create(instance_matrices, instance_num, mInstanceNum);
-    mAreaHolder[mAreaCount] = user_id;
-    mAreaCount++;
-    entry(user_id);
-    if (fadein && mFadeInFrame != 0.0f) {
-        t0.setFadeParam(0.0f);
-        t0.beginFadeIn();
-    }
-}
-
-void cInstancingFromMatrices::delInstance(u32 user_id) {
-    if (mFadeOutFrame == 0.0f) {
-        delInstanceProcess(user_id);
-        return;
-    } else {
-        if (mAreaCount != 0) {
-            unsigned int i0_0 = 0;
-            u32 v0_1 = mAreaCount;
-            u32 v1_0;
-            for (;;) {
-                unsigned char t0 = mAreaHolder[i0_0];
-                if (t0 != user_id) {
-                    v1_0 = v0_1;
-                } else {
-                    mArea[t0].mFadeOut = 1;
-                    mArea[t0].mFade = 1.0f;
-                    v1_0 = mAreaCount;
-                }
-                if ((i0_0 + 1u) < v1_0) {
-                    i0_0 += 1u;
-                    v0_1 = v1_0;
-                } else {
-                    break;
-                }
+void cInstancingFromMatrices::move() {
+    for (s32 i = static_cast<s32>(mAreaCount) - 1; i >= 0; --i) {
+        const u32 id = mAreaHolder[i];
+        Area& area = mArea[id];
+        if (area.mFadeOut != 0 && mFadeOutFrame != 0.0f) {
+            f32 fade = area.mFade;
+            fade -= sMain::getInstance()->getDeltaTime() / mFadeOutFrame;
+            if (fade <= 0.0f) {
+                area.mFadeOut = 0;
+                delInstanceProcess(id);
+                continue;
             }
+            area.setFadeParam(fade);
+            fadeInstaceFilter(id << 8, 0xFF00u, static_cast<u8>(fade * static_cast<f32>(FADE_LEVEL)));
+        } else if (area.mFadeIn != 0 && mFadeInFrame != 0.0f) {
+            f32 fade = area.mFade;
+            fade += sMain::getInstance()->getDeltaTime() / mFadeInFrame;
+            fade = fade > 1.0f ? 1.0f : fade;
+            if (fade == 1.0f) {
+                area.mFadeIn = 0;
+            }
+            area.setFadeParam(fade);
+            fadeInstaceFilter(id << 8, 0xFF00u, static_cast<u8>(fade * static_cast<f32>(FADE_LEVEL)));
         }
     }
-}
-
-u32 cInstancingFromMatrices::getInstanceNum() {
-    return mInstanceNum;
-}
-
-MtMatrix cInstancingFromMatrices::getInstanceMatrix(u32 index) {
-    MtMatrix mat;
-    mat.m[0].x = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[0][0];
-    mat.m[0].y = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[1][0];
-    mat.m[0].z = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[2][0];
-    mat.m[0].w = 0.0f;
-    mat.m[1].x = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[0][1];
-    mat.m[1].y = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[1][1];
-    mat.m[1].z = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[2][1];
-    mat.m[1].w = 0.0f;
-    mat.m[2].x = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[0][2];
-    mat.m[2].y = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[1][2];
-    mat.m[2].z = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[2][2];
-    mat.m[2].w = 0.0f;
-    mat.m[3].x = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[0][3];
-    mat.m[3].y = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[1][3];
-    mat.m[3].z = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[2][3];
-    mat.m[3].w = 1.0f;
-    return mat;
-}
-
-MtFloat3x4& cInstancingFromMatrices::getInstanceMatrix3x4(u32 index) {
-    return mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)];
 }
 
 void cInstancingFromMatrices::delInstanceProcess(u32 user_id) {
@@ -601,8 +627,65 @@ void cInstancingFromMatrices::delInstanceProcess(u32 user_id) {
     }
 }
 
-MtObject* cInstancingFromMatrices::MyDTI::newInstance() const {
-    return new (16u) cInstancingFromMatrices;
+void cInstancingFromMatrices::release() {
+    if (mpClusterRoot != nullptr) {
+        delete mpClusterRoot;
+        mpClusterRoot = nullptr;
+    }
+}
+
+u32 cInstancingFromMatrices::getInstanceNum() {
+    return mInstanceNum;
+}
+
+MtMatrix cInstancingFromMatrices::getInstanceMatrix(u32 index) {
+    MtMatrix mat;
+    mat.m[0].x = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[0][0];
+    mat.m[0].y = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[1][0];
+    mat.m[0].z = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[2][0];
+    mat.m[0].w = 0.0f;
+    mat.m[1].x = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[0][1];
+    mat.m[1].y = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[1][1];
+    mat.m[1].z = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[2][1];
+    mat.m[1].w = 0.0f;
+    mat.m[2].x = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[0][2];
+    mat.m[2].y = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[1][2];
+    mat.m[2].z = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[2][2];
+    mat.m[2].w = 0.0f;
+    mat.m[3].x = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[0][3];
+    mat.m[3].y = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[1][3];
+    mat.m[3].z = mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)].m[2][3];
+    mat.m[3].w = 1.0f;
+    return mat;
+}
+
+MtFloat3x4& cInstancingFromMatrices::getInstanceMatrix3x4(u32 index) {
+    return mArea[(index >> 8) & 255u].mpInstanceMatrices[static_cast<unsigned char>(index)];
+}
+
+s32 cInstancingFromMatrices::getId() {
+    s32 i = 0;
+    Area* p2 = &mArea[0];
+    do {
+        if ((p2->mEmpty & 1u) != 0) {
+            return i;
+        }
+        i += 1;
+        p2 += static_cast<int>(1);
+    } while ((i + 0) <= 255);
+    return -1;
+}
+
+void cInstancingFromMatrices::addInstance(u32 user_id, const MtMatrix* instance_matrices, const u32& instance_num, bool fadein) {
+    Area& t0 = mArea[user_id];
+    t0.create(instance_matrices, instance_num, mInstanceNum);
+    mAreaHolder[mAreaCount] = user_id;
+    mAreaCount++;
+    entry(user_id);
+    if (fadein && mFadeInFrame != 0.0f) {
+        t0.setFadeParam(0.0f);
+        t0.beginFadeIn();
+    }
 }
 
 void cInstancingFromMatrices::Area::create(const MtMatrix* instance_matrices, const u32& instance_num, u32& current_instance_num) {
@@ -616,96 +699,59 @@ void cInstancingFromMatrices::Area::create(const MtMatrix* instance_matrices, co
     current_instance_num += instance_num;
 }
 
+void cInstancingFromMatrices::delInstance(u32 user_id) {
+    if (mFadeOutFrame == 0.0f) {
+        delInstanceProcess(user_id);
+        return;
+    } else {
+        if (mAreaCount != 0) {
+            unsigned int i0_0 = 0;
+            u32 v0_1 = mAreaCount;
+            u32 v1_0;
+            for (;;) {
+                unsigned char t0 = mAreaHolder[i0_0];
+                if (t0 != user_id) {
+                    v1_0 = v0_1;
+                } else {
+                    mArea[t0].mFadeOut = 1;
+                    mArea[t0].mFade = 1.0f;
+                    v1_0 = mAreaCount;
+                }
+                if ((i0_0 + 1u) < v1_0) {
+                    i0_0 += 1u;
+                    v0_1 = v1_0;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+const MtDTI& cInstancingCulling::getDTI() const {
+    return cInstancingCulling::DTI;
+}
+
+void cInstancing::setup() {
+}
+
+void cInstancing::move() {
+}
+
+const MtMatrix& cInstancingCulling::getWorldMatrix() const {
+    return mReferenceWorldMatrix;
+}
+
+const MtDTI& cInstancingDynamic::getDTI() const {
+    return cInstancingDynamic::DTI;
+}
+
 const MtDTI& cInstancingFromNulls::getDTI() const {
     return cInstancingFromNulls::DTI;
 }
 
-void cInstancingFromNulls::release() {
-    if (mpNulls != nullptr) {
-        mpNulls->release();
-        mpNulls = nullptr;
-    }
-    if (mpInstanceMatrices3x4 != nullptr) {
-        delete mpInstanceMatrices3x4;
-        mpInstanceMatrices3x4 = nullptr;
-    }
-    if (mpClusterRoot != nullptr) {
-        delete mpClusterRoot;
-        mpClusterRoot = nullptr;
-    }
-}
-
-void cInstancingFromNulls::createProperty(MtPropertyList& s) {
-    this->cInstancingDynamic::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpNulls", "resource", reinterpret_cast<MT_MFUNC>(&::cInstancingFromNulls::getNulls), reinterpret_cast<MT_MFUNC>(&::cInstancingFromNulls::setNulls), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* cInstancingFromNulls::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void cInstancingFromNulls::setNulls(rNulls* p_nulls) {
-    if (mpNulls == p_nulls) {
-        return;
-    }
-    if (p_nulls != nullptr) {
-        p_nulls->addRef();
-    }
-    if (mpNulls != nullptr) {
-        mpNulls->release();
-        mpNulls = nullptr;
-    }
-    mpNulls = p_nulls;
-    if (mpNulls != nullptr) {
-        exitInstaceFilter(0, 0);
-        if (mpInstanceMatrices3x4 != nullptr) {
-            delete[] mpInstanceMatrices3x4;
-            mpInstanceMatrices3x4 = nullptr;
-        }
-        mInstanceNum = mpNulls->getNullCount();
-        mpInstanceMatrices3x4 = new MtFloat3x4[mInstanceNum];
-        for (u32 index = 0; index < mInstanceNum; index++) {
-            mpInstanceMatrices3x4[index] = MtFloat3x4(mpNulls->getMatrix(index));
-            entryInstance(index, false);
-        }
-    }
-}
-
-rNulls* cInstancingFromNulls::getNulls() {
-    return mpNulls;
-}
-
-u32 cInstancingFromNulls::getInstanceNum() {
-    return mInstanceNum;
-}
-
-MtMatrix cInstancingFromNulls::getInstanceMatrix(u32 index) {
-    MtMatrix mat;
-    mat.m[0].x = mpInstanceMatrices3x4[index].m[0][0];
-    mat.m[0].y = mpInstanceMatrices3x4[index].m[1][0];
-    mat.m[0].z = mpInstanceMatrices3x4[index].m[2][0];
-    mat.m[0].w = 0.0f;
-    mat.m[1].x = mpInstanceMatrices3x4[index].m[0][1];
-    mat.m[1].y = mpInstanceMatrices3x4[index].m[1][1];
-    mat.m[1].z = mpInstanceMatrices3x4[index].m[2][1];
-    mat.m[1].w = 0.0f;
-    mat.m[2].x = mpInstanceMatrices3x4[index].m[0][2];
-    mat.m[2].y = mpInstanceMatrices3x4[index].m[1][2];
-    mat.m[2].z = mpInstanceMatrices3x4[index].m[2][2];
-    mat.m[2].w = 0.0f;
-    mat.m[3].x = mpInstanceMatrices3x4[index].m[0][3];
-    mat.m[3].y = mpInstanceMatrices3x4[index].m[1][3];
-    mat.m[3].z = mpInstanceMatrices3x4[index].m[2][3];
-    mat.m[3].w = 1.0f;
-    return mat;
-}
-
-MtFloat3x4& cInstancingFromNulls::getInstanceMatrix3x4(u32 index) {
-    return mpInstanceMatrices3x4[index];
-}
-
-MtObject* cInstancingFromNulls::MyDTI::newInstance() const {
-    return new (16u) cInstancingFromNulls;
+const MtDTI& cInstancingFromMatrices::getDTI() const {
+    return cInstancingFromMatrices::DTI;
 }
 
 inline cInstancingCulling::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -741,6 +787,13 @@ inline cInstancingCulling::cInstancingCulling() {
     mpAllocator = MtMemory::getAllocator(22);
 }
 
+inline void cInstancingCulling::VisibleList::init() {
+    // unproven
+    vb_buf = nullptr;
+    vb_offset = 0;
+    memset(lod, 0, sizeof(lod));
+}
+
 inline cInstancingDynamic::cInstancingDynamic() {
     // unproven
     mCRC = 0;
@@ -754,9 +807,28 @@ inline cInstancingDynamic::cInstancingDynamic() {
     mReferenceOBB = MtOBB(MtVector3::Zero, MtMatrix::Identity);
 }
 
+inline void cInstancingDynamic::fadeInstaceFilter(u32 filter, u32 mask, u8 fade_limit) {
+    Cluster* p_cluster = mpClusterRoot;
+    while (p_cluster != nullptr) {
+        Cluster* p_next = p_cluster->getNext();
+        __builtin_prefetch(p_next, 0, 3);
+        p_cluster->fadeFilter(filter, mask, fade_limit);
+        p_cluster = p_next;
+    }
+}
+
 inline cInstancingDynamic::Cluster::Cluster() : mInstanceNum(0), mInstanceReserve(0), mpInstances(nullptr), mpNext(nullptr) {
     mAABB = MtAABB::Empty;
     mpInstances = nullptr;
+}
+
+inline void cInstancingDynamic::Cluster::fadeFilter(u32 filter, u32 mask, u8 fade_limit) {
+    // unproven
+    for (u32 i = 0; i < mInstanceNum; ++i) {
+        if (((mpInstances[i].index ^ filter) & mask) == 0) {
+            mpInstances[i].fade_limit = fade_limit;
+        }
+    }
 }
 
 inline bool cInstancingDynamic::Cluster::intersect(const MtVector3& pos) {
@@ -768,6 +840,19 @@ inline bool cInstancingDynamic::Cluster::intersect(const MtVector3& pos) {
         return false;
     }
     return true;
+}
+
+inline void cInstancingDynamic::Cluster::resize(u32 request_size) {
+    Instance* p_new = new Instance[request_size];
+    if (mInstanceNum < request_size) {
+        memcpy(p_new, mpInstances, sizeof(Instance) * mInstanceNum);
+        if (mpInstances != nullptr) {
+            delete[] mpInstances;
+            mpInstances = nullptr;
+        }
+        mpInstances = p_new;
+    }
+    mInstanceReserve = request_size;
 }
 
 inline void cInstancingDynamic::Cluster::setArea(const MtVector3& pos, f32 cluster) {

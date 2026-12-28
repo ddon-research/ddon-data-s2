@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <float.h>
 #include <math.h>
 #include <system_error>
 #include <ymath.h>
@@ -311,17 +312,22 @@ using f32 = float;
 bool calcMoveActionGotoRangeRndPosAwayFromNowPos(MtVector3* pDstPos, uDDOModel& owner, const MtVector3& centerPos, f32 centerAngle, const cPawnEnableArea& area, const MtVector3& nowPos, const f32 away_range, const MtVector3* pRayPos);
 using f32 = float;
 bool calcMoveActionGotoRangeRndPosAwayFromNowPos(MtVector3* pDstPos, f32 up, f32 dn, const MtVector3& centerPos, f32 centerAngle, f32 radius, f32 range, const MtVector3& nowPos, const f32 away_range, const MtVector3* pRayPos);
+namespace nPawn { extern const MtVector3 EYE_OFS; }
 
-const MtDTI& cPawnEnableArea::getDTI() const {
-    return cPawnEnableArea::DTI;
+namespace nPawn {
+extern const MtVector3 EYE_OFS(0.0f, 150.0f, 0.0f);
+}
+
+inline cPawnEnableArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPawnEnableArea::MyDTI cPawnEnableArea::DTI("cPawnEnableArea", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cPawnEnableArea::MyDTI::newInstance() const {
+    return new (16u) cPawnEnableArea;
 }
 
 void cPawnEnableArea::operator delete(void* p_addr) {
     cPawnEnableArea::getAllocator()->memFree(p_addr);
-}
-
-bool cPawnEnableArea::isEnableArea(uCoord& owner, const MtVector3& targetOfsPos, f32 angle) const {
-    return isEnableArea(owner.getWorldPos(), targetOfsPos, angle);
 }
 
 bool cPawnEnableArea::isEnableArea(const MtVector3& ownerPos, const MtVector3& targetOfsPos, f32 angle) const {
@@ -350,6 +356,10 @@ bool cPawnEnableArea::isEnableArea(const MtVector3& ownerPos, const MtVector3& t
     return true;
 }
 
+bool cPawnEnableArea::isEnableArea(uCoord& owner, const MtVector3& targetOfsPos, f32 angle) const {
+    return isEnableArea(owner.getWorldPos(), targetOfsPos, angle);
+}
+
 bool cPawnEnableArea::isEnableAreaY(const MtVector3& ownerPos, const f32 targetY) const {
     if ((mMaxY - mMinY) > 1.1920929e-7f) {
         if (mMinY > (ownerPos.y - targetY)) {
@@ -366,14 +376,6 @@ bool cPawnEnableArea::isEnableAreaY(const MtVector3& ownerPos, const f32 targetY
     }
 }
 
-void cPawnEnableArea::load(MtDataReader& r) {
-    nDDOIO::readData(r, mMinXZ);
-    nDDOIO::readData(r, mMaxXZ);
-    nDDOIO::readData(r, mMinY);
-    nDDOIO::readData(r, mMaxY);
-    nDDOIO::readData(r, mRadius);
-}
-
 void cPawnEnableArea::copy(const cPawnEnableArea& src) {
     mMinXZ = src.mMinXZ;
     mMaxXZ = src.mMaxXZ;
@@ -382,31 +384,100 @@ void cPawnEnableArea::copy(const cPawnEnableArea& src) {
     mRadius = src.mRadius;
 }
 
-inline cPawnEnableArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPawnEnableArea::MyDTI cPawnEnableArea::DTI("cPawnEnableArea", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cPawnEnableArea::MyDTI::newInstance() const {
-    return new (16u) cPawnEnableArea;
+void cPawnEnableArea::load(MtDataReader& r) {
+    nDDOIO::readData(r, mMinXZ);
+    nDDOIO::readData(r, mMaxXZ);
+    nDDOIO::readData(r, mMinY);
+    nDDOIO::readData(r, mMaxY);
+    nDDOIO::readData(r, mRadius);
 }
 
-__attribute__((weak)) bool calcMoveActionGotoRangeRndPos(MtVector3* pDstPos, f32 up, f32 dn, const MtVector3& centerPos, f32 centerAngle, f32 radius, f32 range, const MtVector3* pRayPos) {
-    DDON_STUB("calcMoveActionGotoRangeRndPos")
-    return {};
+bool calcMoveActionGotoRangeRndPos(MtVector3* pDstPos, f32 up, f32 dn, const MtVector3& centerPos, f32 centerAngle, f32 radius, f32 range, const MtVector3* pRayPos) {
+    enum { TRY_NUM = 4 };
+    f32 angle_tmp;
+    f32 angle_min;
+    f32 angle_max;
+    f32 angle_add;
+    if (radius <= 0.0f || radius >= 6.2831855f) {
+        angle_min = 0.0f;
+        angle_max = 6.2831855f;
+        angle_add = 6.2831855f / TRY_NUM;
+        angle_tmp = MtRandom::getInstance().randomF32() * 6.2831855f;
+    } else {
+        f32 tmp_radius;
+        f32 tmp_angle;
+        if (radius >= 0.0f) {
+            tmp_radius = radius;
+            tmp_angle = centerAngle;
+        } else {
+            tmp_radius = -radius;
+            tmp_angle = -centerAngle;
+        }
+        angle_min = tmp_angle - tmp_radius * 0.5f;
+        angle_max = tmp_radius + angle_min;
+        angle_add = tmp_radius * 0.25f;
+        angle_tmp = angle_min + MtRandom::getInstance().randomF32() * tmp_radius;
+    }
+    MtVector3 tmp_pos;
+    bool ret = false;
+    for (u32 i = 0; i < TRY_NUM; i++) {
+        tmp_pos = calcFrontPos(angle_tmp, centerPos, range);
+        MtVector3 aim_pos;
+        if (calcTargetPosAimScr(&aim_pos, tmp_pos, up, dn)) {
+            bool enable_ray = true;
+            MtLineSegment line;
+            if (pRayPos != nullptr) {
+                sCollision::TriangleInfo info;
+                sCollision::Param param(0x7fffffffu, 0x3fffffffu, nullptr, 0, 10, nullptr, true, 1, 0, true);
+                line.p0 = *pRayPos + ::nPawn::EYE_OFS;
+                line.p1 = tmp_pos + ::nPawn::EYE_OFS;
+                param.setCollisionTarget(sCollisionExt::COLLISION_TYPE_SCR, sCollisionExt::SCR_TARGET_FILTER_PAWN, 1, true);
+                u32 intercect = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(line, false, &info, param);
+                if ((intercect & (sCollision::HIT_GROUND | sCollision::HIT_SLOPE | sCollision::HIT_WALL)) != 0) {
+                    enable_ray = false;
+                }
+            }
+            if (enable_ray) {
+                *pDstPos = aim_pos;
+                ret = true;
+                break;
+            }
+        }
+        angle_tmp += angle_add;
+        if (angle_tmp > angle_max) {
+            angle_tmp = angle_min + (angle_tmp - angle_max);
+        }
+    }
+    return ret;
 }
 
 MtVector3 calcFrontPos(f32 angleY, const MtVector3& basePos, f32 len) {
-    f32 t0 = nDDOMath::calcAngLimit(angleY);
-    float t1 = _FSin(t0, 0u, 0);
-    float t2 = _FSin(t0, 1u, 0);
-    const f32 t3 = basePos.y;
-    const f32 t4 = basePos.z;
-    return MtVector3(basePos.x + (len * t1), 0.0f + t3, t4 + (len * t2));
+    MtVector3 ofs_pos = calcAngleOfsPos(angleY, len);
+    return ofs_pos + basePos;
 }
 
-__attribute__((weak)) bool calcTargetPosAimScr(MtVector3* pDstPos, const MtVector3& basePos, f32 upLen, f32 dnLen) {
-    DDON_STUB("calcTargetPosAimScr")
-    return {};
+bool calcTargetPosAimScr(MtVector3* pDstPos, const MtVector3& basePos, f32 upLen, f32 dnLen) {
+    bool ret = false;
+    MtVector3 tmp;
+    if (pDstPos == nullptr) {
+        pDstPos = &tmp;
+    }
+    f32 up = upLen > 0.001f ? upLen : 200.0f;
+    f32 down = dnLen > 0.001f ? -dnLen : -100.0f;
+    MtLineSegment sg;
+    sCollision::TriangleInfo tri;
+    sCollision::Param param(0x7fffffffu, 0x3fffffffu, nullptr, 0, 10, nullptr, true, 1, 0, true);
+    sg.p0 = basePos;
+    sg.p1 = basePos;
+    sg.p0.y += up;
+    sg.p1.y += down;
+    param.setCollisionTarget(sCollisionExt::COLLISION_TYPE_SCR, sCollisionExt::SCR_TARGET_FILTER_PAWN, 1, true);
+    u32 hit = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, false, &tri, param);
+    if ((hit & sCollision::HIT_GROUND) != 0) {
+        *pDstPos = tri.hit_pos;
+        ret = true;
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool calcMoveActionGotoRangeRndPosAwayFromNowPos(MtVector3* pDstPos, f32 up, f32 dn, const MtVector3& centerPos, f32 centerAngle, f32 radius, f32 range, const MtVector3& nowPos, const f32 away_range, const MtVector3* pRayPos) {
@@ -414,18 +485,38 @@ __attribute__((weak)) bool calcMoveActionGotoRangeRndPosAwayFromNowPos(MtVector3
     return {};
 }
 
-__attribute__((weak)) bool calcMoveActionGotoRangeRndPosAwayFromNowPos(MtVector3* pDstPos, uDDOModel& owner, const MtVector3& centerPos, f32 centerAngle, const cPawnEnableArea& area, const MtVector3& nowPos, const f32 away_range, const MtVector3* pRayPos) {
-    DDON_STUB("calcMoveActionGotoRangeRndPosAwayFromNowPos")
-    return {};
+bool calcMoveActionGotoRangeRndPosAwayFromNowPos(MtVector3* pDstPos, uDDOModel& owner, const MtVector3& centerPos, f32 centerAngle, const cPawnEnableArea& area, const MtVector3& nowPos, const f32 away_range, const MtVector3* pRayPos) {
+    f32 r_max = area.mMaxXZ;
+    f32 r_min = area.mMinXZ;
+    f32 range = r_min + MtRandom::getInstance().randomF32() * (r_max - r_min);
+    f32 radius = area.mRadius;
+    f32 angle = centerAngle;
+    if (radius < 0.0f) {
+        radius = -radius;
+        angle = nDDOMath::clampRadian(angle + 3.14159274f);
+    }
+    f32 up = 250.0f;
+    f32 dn = 250.0f;
+    bool ret = calcMoveActionGotoRangeRndPosAwayFromNowPos(pDstPos, up, dn, centerPos, angle, radius, range, nowPos, away_range, pRayPos);
+    return ret;
 }
 
 bool calcMoveActionGotoRangeRndPos(MtVector3* pDstPos, uDDOModel& owner, const MtVector3& centerPos, f32 centerAngle, f32 radius, f32 range, const MtVector3* pRayPos) {
     return ::calcMoveActionGotoRangeRndPos(pDstPos, 250.0f, 250.0f, centerPos, centerAngle, radius, range, pRayPos);
 }
 
-__attribute__((weak)) bool calcMoveActionGotoRangeRndPos(MtVector3* pDstPos, uDDOModel& owner, const MtVector3& centerPos, f32 centerAngle, const cPawnEnableArea& area, const MtVector3* pRayPos) {
-    DDON_STUB("calcMoveActionGotoRangeRndPos")
-    return {};
+bool calcMoveActionGotoRangeRndPos(MtVector3* pDstPos, uDDOModel& owner, const MtVector3& centerPos, f32 centerAngle, const cPawnEnableArea& area, const MtVector3* pRayPos) {
+    f32 r_max = area.mMaxXZ;
+    f32 r_min = area.mMinXZ;
+    f32 range = MtRandom::getInstance().randomF32() * (r_max - r_min) + r_min;
+    f32 radius = area.mRadius;
+    f32 angle = centerAngle;
+    if (radius < 0.0f) {
+        radius = -radius;
+        angle = nDDOMath::clampRadian(angle + 3.14159274f);
+    }
+    bool ret = calcMoveActionGotoRangeRndPos(pDstPos, owner, centerPos, angle, radius, range, pRayPos);
+    return ret;
 }
 
 bool calcTargetPosAimScr(MtVector3* pDstPos, const MtVector3& basePos, uDDOModel& owner, u32 type) {
@@ -440,9 +531,13 @@ bool calcTargetPosAimScr(MtVector3* pDstPos, const MtVector3& basePos, uDDOModel
     }
 }
 
-__attribute__((weak)) MtVector3 calcAngleOfsPos(f32 angleY, f32 len) {
-    DDON_STUB("calcAngleOfsPos")
-    __builtin_unreachable();
+MtVector3 calcAngleOfsPos(f32 angleY, f32 len) {
+    MtVector3 ret;
+    f32 a_y = nDDOMath::calcAngLimit(angleY);
+    ret.x = sinf(a_y) * len;
+    ret.y = 0.0f;
+    ret.z = cosf(a_y) * len;
+    return ret;
 }
 
 u32 getAIOwnerActionNo(uDDOModel& owner) {
@@ -453,24 +548,114 @@ u32 getAIOwnerActionNo(uDDOModel& owner) {
     }
 }
 
-__attribute__((weak)) f32 getTargetEvaPoint(uDDOModel* pOwner, uCharacter* pTarget, u32 category) {
-    DDON_STUB("getTargetEvaPoint")
-    return {};
+f32 getTargetEvaPoint(uDDOModel* pOwner, uCharacter* pTarget, u32 category) {
+    cEvaluationName::cEvaluation* p_eva = pTarget->getEvaluation();
+    if (p_eva == nullptr) {
+        return 0.0f;
+    }
+    f32 total = 0.0f;
+    for (u32 i = 0; i < 16; i++) {
+        cEvaluationName::cEvaluationData& eva_data = p_eva->mEvaList[i];
+        if (eva_data.mpObject == nullptr) {
+            continue;
+        }
+        if (eva_data.mpObject != pOwner) {
+            continue;
+        }
+        for (u32 j = 0; j < 32; j++) {
+            cEvaluationName::cEvaluationPoint& eva_pt = eva_data.mEvaPointList[j];
+            if (eva_pt.mCategory == category) {
+                total += eva_pt.mAddValue;
+            }
+        }
+    }
+    return total;
 }
 
-__attribute__((weak)) uDDOModel* getTargetEvaUnit(uCharacter* pTarget) {
-    DDON_STUB("getTargetEvaUnit")
-    return nullptr;
+uDDOModel* getTargetEvaUnit(uCharacter* pTarget) {
+    cEvaluationName::cEvaluation* p_eva = pTarget->getEvaluation();
+    if (p_eva == nullptr) {
+        return nullptr;
+    }
+    uDDOModel* p_em_target = p_eva->getEvaHighUnit();
+    return p_em_target;
 }
 
-__attribute__((weak)) void updatePawnAIActComCheckFlag(cPawnAIActComCheckFlag& dst, uDDOModel* pTarget) {
-    DDON_STUB("updatePawnAIActComCheckFlag")
-    /* stub */
+void updatePawnAIActComCheckFlag(cPawnAIActComCheckFlag& dst, uDDOModel* pTarget) {
+    dst.clear();
+    for (u32 i = 0; i < 10; i++) {
+        if (isPawnAIActComCheckFlag(pTarget, i)) {
+            dst.set(i);
+        }
+    }
 }
 
-__attribute__((weak)) bool isPawnAIActComCheckFlag(uDDOModel* pTarget, u32 chkFlag) {
-    DDON_STUB("isPawnAIActComCheckFlag")
-    return {};
+bool isPawnAIActComCheckFlag(uDDOModel* pTarget, u32 chkFlag) {
+    struct Local {
+        static inline bool isAIPawnHaveArrow(uCharacter& owner) {
+            if (!owner.isHuman()) {
+                return false;
+            }
+            cContextInterface& context = owner.getContextInterface();
+            if (context.getJob() != nHuman::JOB_ID_03) {
+                return false;
+            }
+            uHuman* p_hm = static_cast<uHuman*>(&owner);
+            cpJob03* p_job03 = p_hm->mpJob03;
+            if (p_job03 != nullptr) {
+                if (p_job03->getArrowNum() != 0) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    };
+    if (pTarget == nullptr) {
+        return false;
+    }
+    switch (chkFlag) {
+    case 0:
+        return pTarget->isObjStatus(1);
+    case 1:
+        return pTarget->isObjStatus(2);
+    case 2:
+        if (pTarget->isCharacter()) {
+            return isAIPawnOnActiveCircleHealing(*static_cast<uCharacter*>(pTarget));
+        }
+        break;
+    case 7:
+        if (pTarget->isCharacter()) {
+            return isAIPawnOnActiveCircleSaint(*static_cast<uCharacter*>(pTarget));
+        }
+        break;
+    case 4:
+        return static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea();
+    case 5:
+        return pTarget->isNpc() || pTarget->isHumanEnemy();
+    case 3:
+        if (pTarget->isCharacter()) {
+            return isAIPawnOnActiveBakuensen(*static_cast<uCharacter*>(pTarget));
+        }
+        break;
+    case 6:
+        if (pTarget->isCharacter()) {
+            return isAIPawnOnActiveFieldIron(*static_cast<uCharacter*>(pTarget));
+        }
+        break;
+    case 8:
+        if (pTarget->isCharacter()) {
+            return isAIPawnOnActiveKaengoromo(*static_cast<uCharacter*>(pTarget));
+        }
+        break;
+    case 9:
+        if (pTarget->isCharacter()) {
+            return Local::isAIPawnHaveArrow(*static_cast<uCharacter*>(pTarget));
+        }
+        break;
+    default:
+        break;
+    }
+    return false;
 }
 
 bool isAIPawnOnActiveCircleHealing(uCharacter& target) {
@@ -551,14 +736,51 @@ bool isAIPawnOnActiveFieldIron(uCharacter& target) {
     }
 }
 
-__attribute__((weak)) bool isAIPawnOnActiveKaengoromo(uCharacter& target) {
-    DDON_STUB("isAIPawnOnActiveKaengoromo")
-    return {};
+bool isAIPawnOnActiveKaengoromo(uCharacter& target) {
+    bool ret = false;
+    if (target.isHuman()) {
+        uHuman* p_hm = static_cast<uHuman*>(&target);
+        cpJob02* p_job02 = p_hm->mpJob02;
+        if (p_job02 != nullptr) {
+            if (p_job02->isActive()) {
+                ret = p_job02->isKaenKoromoEnable();
+            }
+        }
+    }
+    return ret;
 }
 
-__attribute__((weak)) u32 getCustomSkillPalletPos(const uCharacter& owner, u32 actNo) {
-    DDON_STUB("getCustomSkillPalletPos")
-    return {};
+u32 getCustomSkillPalletPos(const uCharacter& owner, u32 actNo) {
+    if (owner.getOcdCtrlPtr() != nullptr) {
+        if (owner.getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_SEAL)) {
+            return 0;
+        }
+    }
+    if (!owner.isHuman()) {
+        return 0;
+    }
+    uHuman* p_hm = static_cast<uHuman*>(const_cast<uCharacter*>(&owner));
+    nHuman::CUSTOM_SKILL_ENUM tmp_skill_enm;
+    u32 tmp_act_no;
+    cContextInterface& context = p_hm->getContextInterface();
+    nHuman::JOB_ENUM owner_job = static_cast<nHuman::JOB_ENUM>(context.getJob());
+    for (u32 i = 0; i < 2; i++) {
+        tmp_skill_enm = p_hm->getCustomSkillPalletR(static_cast<nHuman::CUSTOM_SKILL_PALLET>(i), nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+        if (nHuman::isEnableCustomSkillId(tmp_skill_enm)) {
+            tmp_act_no = cHumanActId::getCustomSkillActNo(tmp_skill_enm, owner_job);
+            if (tmp_act_no == actNo) {
+                return i == 0 ? 1 : 2;
+            }
+        }
+        tmp_skill_enm = p_hm->getCustomSkillPalletL(static_cast<nHuman::CUSTOM_SKILL_PALLET>(i), nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+        if (nHuman::isEnableCustomSkillId(tmp_skill_enm)) {
+            tmp_act_no = cHumanActId::getCustomSkillActNo(tmp_skill_enm, owner_job);
+            if (tmp_act_no == actNo) {
+                return i == 0 ? 3 : 4;
+            }
+        }
+    }
+    return 0;
 }
 
 cAIPawnSkillParamNode* getAIPawnSkillParamNode(uCharacter& owner, u32 actNo) {
@@ -597,9 +819,28 @@ bool isAIPawnStateCheckElmCover(uCharacter& target) {
     }
 }
 
-__attribute__((weak)) bool isAIPawnStateCheckHuruwaseArrow(uCharacter& target) {
-    DDON_STUB("isAIPawnStateCheckHuruwaseArrow")
-    return {};
+bool isAIPawnStateCheckHuruwaseArrow(uCharacter& target) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB08_CS09, &shl_array, nullptr);
+    if (shl_array.length() == 0) {
+        return false;
+    }
+    u32 num = shl_array.length();
+    for (u32 i = 0; i < num; i++) {
+        uShlBase* p_shl = shl_array[i];
+        if (p_shl == nullptr) {
+            continue;
+        }
+        uShlFollowMove* p_shl_follow = static_cast<uShlFollowMove*>(p_shl->cast(uShlFollowMove::DTI));
+        if (p_shl_follow == nullptr) {
+            continue;
+        }
+        const uDDOModel* p_hit_target = p_shl_follow->getConstOwner();
+        if (&target == p_hit_target) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool isAIPawnStateCheckOcdOr(uCharacter& target, const cAIPawnOcdArray& ocdArray) {
@@ -679,27 +920,26 @@ bool isAIPawnActionCatchLoop(uCharacter& owner) {
 }
 
 bool isAIPawnActionCatch(uCharacter& owner, s32 actNo) {
-    // Approximate from the ELF
-    if (static_cast<unsigned int>(actNo - 71) <= 7) {
-        return static_cast<bool>((231u >> (static_cast<unsigned char>(actNo + 185) & 31)) & 1u);
-    } else {
-        return false;
+    switch (actNo) {
+    case nHuman::ACT_CATCH_START_LAND:
+    case nHuman::ACT_CATCH_START_AIR:
+    case nHuman::ACT_CATCH_START_AIR_NEAR_GROUND:
+    case nHuman::ACT_CATCH_WAIT_BEAR_DOWN:
+    case nHuman::ACT_CATCH_SUCCESS_BEAR_DOWN:
+    case nHuman::ACT_CATCH_LOOP_BEAR_DOWN:
+        return true;
+    default:
+        break;
     }
+    return false;
 }
 
 bool isAIPawnActionCatch(uCharacter& owner) {
-    // Approximate from the ELF
     cpActionManager* p_act_mgr = owner.getActMgrPtr();
-    if (p_act_mgr != nullptr) {
-        u32 t0 = p_act_mgr->getActionNo();
-        if ((t0 - 71u) <= 7u) {
-            return static_cast<bool>((231u >> (static_cast<unsigned char>(t0 + 185u) & 31)) & 1u);
-        } else {
-            return false;
-        }
-    } else {
+    if (p_act_mgr == nullptr) {
         return false;
     }
+    return isAIPawnActionCatch(owner, p_act_mgr->getActionNo());
 }
 
 bool isAIPawnActionHang(uCharacter& owner) {
@@ -724,9 +964,13 @@ bool isAIPawnActionHang(uCharacter& owner) {
     return false;
 }
 
-__attribute__((weak)) bool isAIPawnOrder(const cAIPawnOrderGroupArray& orderArray, const cAIPawnOrderFlag& orderFlag) {
-    DDON_STUB("isAIPawnOrder")
-    return {};
+bool isAIPawnOrder(const cAIPawnOrderGroupArray& orderArray, const cAIPawnOrderFlag& orderFlag) {
+    for (u32 i = 0; i < 3; i++) {
+        if (orderFlag.check(orderArray[i])) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool isAIPawnCatchEnableStatusEmStatus(uDDOModel& owner, uDDOModel& target, const cAIGrid* pDisableArea) {
@@ -761,53 +1005,215 @@ bool isAIPawnCatchEnableStatusEmStatus(uDDOModel& owner, uDDOModel& target, cons
     }
 }
 
-__attribute__((weak)) bool isAIPawnCatchEnableStatusParty(uDDOModel& owner, uDDOModel& target, cAITargetInfoArray& partyList) {
-    DDON_STUB("isAIPawnCatchEnableStatusParty")
-    return {};
+bool isAIPawnCatchEnableStatusParty(uDDOModel& owner, uDDOModel& target, cAITargetInfoArray& partyList) {
+    cContextInterface& context = owner.getContextInterface();
+    cContextPlayerInfo* p_pl_info = context.getContextPlayerInfo();
+    if (p_pl_info == nullptr) {
+        return false;
+    }
+    bool party_ok = false;
+    u32 num = partyList.length();
+    for (u32 i = 0; i < num; i++) {
+        uCharacter* p_chara = partyList.getHitUnit<uCharacter>(i);
+        if (p_chara == nullptr) {
+            continue;
+        }
+        if (!p_chara->isPlayer()) {
+            continue;
+        }
+        if (nDDOMath::isInSide(target.getWorldPos(), p_chara->getWorldPos(), 600.0f, -1.0f)) {
+            party_ok = true;
+            break;
+        }
+    }
+    return party_ok;
 }
 
 bool isAIPawnDamageAction(uDDOModel& owner) {
     return (owner.mObjStatus & 0x1000004ul) != 0;
 }
 
-__attribute__((weak)) bool isAIPawnJumpEnablePos(const MtVector3& ownerOfsPos, f32 angleY, f32 upLen, f32 dnLen, bool isdash) {
-    DDON_STUB("isAIPawnJumpEnablePos")
-    return {};
+bool isAIPawnJumpEnablePos(const MtVector3& ownerOfsPos, f32 angleY, f32 upLen, f32 dnLen, bool isdash) {
+    f32 up = upLen > 0.001f ? upLen : 200.0f;
+    f32 dn = dnLen > 0.001f ? -dnLen : -100.0f;
+    MtLineSegment sg;
+    MtLineSegment sg2;
+    sCollision::TriangleInfo info;
+    sCollision::Param param(0x7fffffffu, 0x3fffffffu, nullptr, 0, 10, nullptr, true, 1, 0, true);
+    u32 intercect;
+    param.setCollisionTarget(sCollisionExt::COLLISION_TYPE_SCR, sCollisionExt::SCR_TARGET_FILTER_PAWN, 1, true);
+    f32 mid_length = 250.0f;
+    f32 length = 500.0f;
+    if (!isdash) {
+        mid_length = 175.0f;
+        length = 350.0f;
+    }
+    MtVector3 chk_pos_center = calcFrontPos(angleY, ownerOfsPos, mid_length);
+    sg.p0 = chk_pos_center;
+    sg.p1 = chk_pos_center;
+    sg.p0.y += up;
+    sg.p1.y += dn;
+    intercect = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, false, &info, param);
+    if ((intercect & sCollision::HIT_GROUND) == 0) {
+        return false;
+    }
+    MtVector3 chk_pos_max = calcFrontPos(angleY, ownerOfsPos, length);
+    sg2.p0 = chk_pos_max;
+    sg2.p1 = chk_pos_max;
+    sg2.p0.y += up;
+    sg2.p1.y += dn;
+    intercect = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg2, false, &info, param);
+    if ((intercect & sCollision::HIT_GROUND) == 0) {
+        return false;
+    }
+    param.setCollisionTarget(sCollisionExt::COLLISION_TYPE_SCR, sCollisionExt::SCR_TARGET_FILTER_WATER_DEPTH_CHECK, 1, true);
+    intercect = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg2, false, &info, param);
+    if (intercect != 0) {
+        if ((info.getUserAttribute(0) & (sCollisionExt::SCR_ATTR_0_INSTANTDEATH | sCollisionExt::SCR_ATTR_0_FALLINSTANTDEATH)) != 0) {
+            return false;
+        }
+        if ((info.getAttribute() & (sCollisionExt::SCR_FILTER_HUGEBLUE | sCollisionExt::SCR_FILTER_FORCE_HUGEBLUE)) != 0) {
+            return false;
+        }
+    }
+    intercect = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg2, false, &info, param);
+    if (intercect != 0) {
+        if ((info.getUserAttribute(0) & (sCollisionExt::SCR_ATTR_0_INSTANTDEATH | sCollisionExt::SCR_ATTR_0_FALLINSTANTDEATH)) != 0) {
+            return false;
+        }
+        if ((info.getAttribute() & (sCollisionExt::SCR_FILTER_HUGEBLUE | sCollisionExt::SCR_FILTER_FORCE_HUGEBLUE)) != 0) {
+            return false;
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool searchAIPawnPartyShl(MtTypedArray<uShlBase>& dst, u32 shlId, cAITargetInfoArray* pPartyArray) {
-    DDON_STUB("searchAIPawnPartyShl")
-    return {};
+bool searchAIPawnPartyShl(MtTypedArray<uShlBase>& dst, u32 shlId, cAITargetInfoArray* pPartyArray) {
+    struct Local {
+        static inline bool isAIPawnPartyShl(uShlBase* pShl, cAITargetInfoArray* pPartyArray) {
+            u32 num = pPartyArray->length();
+            for (u32 i = 0; i < num; i++) {
+                uCharacter* p_chr = pPartyArray->getHitUnit<uCharacter>(i);
+                if (p_chr == pShl->getOwner()) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    };
+    if (pPartyArray == nullptr) {
+        return false;
+    }
+    sShlManager::getInstance()->searchShlFromShlId(static_cast<nShlBase::SHL_ID>(shlId), &dst, nullptr);
+    s32 start_idx = dst.length();
+    for (s32 i = start_idx; i > 0; i--) {
+        uShlBase* p_shl = dst[i - 1];
+        if (p_shl != nullptr) {
+            if (Local::isAIPawnPartyShl(p_shl, pPartyArray)) {
+                continue;
+            }
+        }
+        dst.erase(i - 1);
+    }
+    return dst.length() != 0;
 }
 
-__attribute__((weak)) bool searchAIPawnTargetShl(MtTypedArray<uShlBase>& dst, u32 shlId, u32 unitParm) {
-    DDON_STUB("searchAIPawnTargetShl")
-    return {};
+bool searchAIPawnTargetShl(MtTypedArray<uShlBase>& dst, u32 shlId, u32 unitParm) {
+    sShlManager::getInstance()->searchShlFromShlId(static_cast<nShlBase::SHL_ID>(shlId), &dst, nullptr);
+    s32 start_idx = dst.length();
+    for (s32 i = start_idx; i > 0; i--) {
+        uShlBase* p_shl = dst[i - 1];
+        if (p_shl != nullptr && p_shl->getOwner() != nullptr) {
+            if (p_shl->getOwner()->getUnitParam() == unitParm) {
+                continue;
+            }
+        }
+        dst.erase(i - 1);
+    }
+    return dst.length() != 0;
 }
 
-__attribute__((weak)) uShlBase* searchAIPawnShlNear(MtTypedArray<uShlBase>& src, const MtVector3& ownPos, f32 maxLen, const cPawnEnableArea* pArea, const MtVector3& areaPos, f32 angle) {
-    DDON_STUB("searchAIPawnShlNear")
-    return nullptr;
+uShlBase* searchAIPawnShlNear(MtTypedArray<uShlBase>& src, const MtVector3& ownPos, f32 maxLen, const cPawnEnableArea* pArea, const MtVector3& areaPos, f32 angle) {
+    u32 num = src.length();
+    f32 near_len = maxLen > 100.0f ? maxLen : 100.0f;
+    uShlBase* p_near_shl = nullptr;
+    for (u32 i = 0; i < num; i++) {
+        uShlBase* p_shl = src[i];
+        if (p_shl != nullptr) {
+            f32 len = nDDOMath::getLength(ownPos, p_shl->getWorldPos());
+            if (!(len >= near_len)) {
+                if (pArea == nullptr || pArea->isEnableArea(areaPos, p_shl->getWorldPos(), angle)) {
+                    near_len = len;
+                    p_near_shl = p_shl;
+                }
+            }
+        }
+    }
+    return p_near_shl;
 }
 
-__attribute__((weak)) f32 getAIPawnHpRate(uCharacter& target) {
-    DDON_STUB("getAIPawnHpRate")
-    return {};
+f32 getAIPawnHpRate(uCharacter& target) {
+    cContextInterface& context = target.getContextInterface();
+    f32 hp = context.getHp(0);
+    f32 hp_max = context.getHpMax(0);
+    f32 hp_rate = 1.0f;
+    if (hp_max > FLT_EPSILON) {
+        hp_rate = hp / hp_max;
+    }
+    hp_rate = 0.0f > hp_rate ? 0.0f : hp_rate;
+    hp_rate = 1.0f < hp_rate ? 1.0f : hp_rate;
+    return hp_rate;
 }
 
-__attribute__((weak)) f32 getAIPawnWhiteHpRate(uCharacter& target) {
-    DDON_STUB("getAIPawnWhiteHpRate")
-    return {};
+f32 getAIPawnWhiteHpRate(uCharacter& target) {
+    cContextInterface& context = target.getContextInterface();
+    f32 hp = context.getHpWhite() - context.getHp(0);
+    f32 hp_max = context.getHpMax(0);
+    f32 hp_rate = 1.0f;
+    if (hp_max > FLT_EPSILON) {
+        hp_rate = hp / hp_max;
+    }
+    hp_rate = 0.0f > hp_rate ? 0.0f : hp_rate;
+    hp_rate = 1.0f < hp_rate ? 1.0f : hp_rate;
+    return hp_rate;
 }
 
-__attribute__((weak)) f32 getAIPawnStaminaRate(uCharacter& target) {
-    DDON_STUB("getAIPawnStaminaRate")
-    return {};
+f32 getAIPawnStaminaRate(uCharacter& target) {
+    f32 stamina_rate = 1.0f;
+    cContextInterface& context = target.getContextInterface();
+    cContextPlayerInfo* p_pl_info = context.getContextPlayerInfo();
+    if (p_pl_info != nullptr) {
+        f32 stamina = p_pl_info->getStamina();
+        f32 stamina_max = p_pl_info->getFinalMaxStamina();
+        if (stamina_max > FLT_EPSILON) {
+            stamina_rate = stamina / stamina_max;
+        }
+    }
+    stamina_rate = 0.0f > stamina_rate ? 0.0f : stamina_rate;
+    stamina_rate = 1.0f < stamina_rate ? 1.0f : stamina_rate;
+    return stamina_rate;
 }
 
-__attribute__((weak)) f32 getAIPawnForcegageRate(uCharacter& target) {
-    DDON_STUB("getAIPawnForcegageRate")
-    return {};
+f32 getAIPawnForcegageRate(uCharacter& target) {
+    if (target.isHuman()) {
+        cContextInterface& context = target.getContextInterface();
+        if (context.getJob() == nHuman::JOB_ID_05) {
+            uHuman* p_hm = static_cast<uHuman*>(&target);
+            cpJob05* p_job05 = p_hm->mpJob05;
+            if (p_job05 != nullptr) {
+                f32 gage_now = p_job05->getGuardCharge();
+                f32 gage_max = p_job05->getGuardChargeMax();
+                f32 gage_rate = 1.0f;
+                if (gage_max > FLT_EPSILON) {
+                    gage_rate = gage_now / gage_max;
+                }
+                gage_rate = 0.0f > gage_rate ? 0.0f : gage_rate;
+                gage_rate = 1.0f < gage_rate ? 1.0f : gage_rate;
+                return gage_rate;
+            }
+        }
+    }
+    return 0.0f;
 }
 
 u32 getAIPawnActGroupFromUseArrow(uCharacter& owner) {
@@ -877,24 +1283,69 @@ u32 getAIPawnActGroupFromEquipArrow(uCharacter& owner, u32 equip) {
     }
 }
 
-__attribute__((weak)) bool checkAIPawnHpRate(uCharacter& target, f32 minVal, f32 maxVal) {
-    DDON_STUB("checkAIPawnHpRate")
-    return {};
+bool checkAIPawnHpRate(uCharacter& target, f32 minVal, f32 maxVal) {
+    f32 hp_rate = getAIPawnHpRate(target);
+    if (hp_rate < minVal) {
+        return false;
+    }
+    if (hp_rate > maxVal) {
+        return false;
+    }
+    return true;
 }
 
-__attribute__((weak)) bool checkAIPawnWhiteHpRate(uCharacter& target, f32 minVal, f32 maxVal) {
-    DDON_STUB("checkAIPawnWhiteHpRate")
-    return {};
+bool checkAIPawnWhiteHpRate(uCharacter& target, f32 minVal, f32 maxVal) {
+    f32 hp_rate = getAIPawnWhiteHpRate(target);
+    if (hp_rate < minVal) {
+        return false;
+    }
+    if (hp_rate > maxVal) {
+        return false;
+    }
+    return true;
 }
 
-__attribute__((weak)) bool checkAIPawnStaminaRate(uCharacter& target, f32 minVal, f32 maxVal) {
-    DDON_STUB("checkAIPawnStaminaRate")
-    return {};
+bool checkAIPawnStaminaRate(uCharacter& target, f32 minVal, f32 maxVal) {
+    f32 stamina_rate = getAIPawnStaminaRate(target);
+    if (stamina_rate < minVal) {
+        return false;
+    }
+    if (stamina_rate > maxVal) {
+        return false;
+    }
+    return true;
 }
 
-__attribute__((weak)) bool isAIPawnTalkSituationFindPartyCharTarget(uCharacter& owner, uCharacter& target) {
-    DDON_STUB("isAIPawnTalkSituationFindPartyCharTarget")
-    return {};
+bool isAIPawnTalkSituationFindPartyCharTarget(uCharacter& owner, uCharacter& target) {
+    if (&owner == &target) {
+        return false;
+    }
+    if (!target.isPlayer()) {
+        return false;
+    }
+    cContextInterface& char_context = target.getContextInterface();
+    u32 char_id = char_context.getPlCharacterId();
+    if (char_id == 0) {
+        return false;
+    }
+    cContextInterface& own_context = owner.getContextInterface();
+    if (own_context.getPawnType() == cContextInstHm::PAWN_TYPE_MAIN) {
+        if (sGame::getInstance()->isMySelfCharacterId(char_id)) {
+            return false;
+        }
+    }
+    for (u32 i = 0; i < 8; i++) {
+        u32 fined_char_id = own_context.getPawnTalkCharId(i);
+        if (fined_char_id == char_id) {
+            return false;
+        }
+    }
+    f32 find_range = sAIPawnSys::getInstance()->getPawnPrmF32("TALK_PL_FIND_LEN", 500.0f);
+    f32 len = nDDOMath::getLength(owner.getWorldPos(), target.getWorldPos());
+    if (len > find_range) {
+        return false;
+    }
+    return true;
 }
 
 void onAIPawnTalkSituationFindPartyChar(uCharacter& owner, uCharacter& target) {
@@ -926,19 +1377,50 @@ u32 getAIPawnCustomSkillLv(uDDOModel& owner, u32 skillId) {
     }
 }
 
-__attribute__((weak)) u32 getAIPawnJob05GuardChargeStack(uDDOModel& owner) {
-    DDON_STUB("getAIPawnJob05GuardChargeStack")
-    return {};
+u32 getAIPawnJob05GuardChargeStack(uDDOModel& owner) {
+    if (owner.isHuman()) {
+        uHuman* p_hm = static_cast<uHuman*>(&owner);
+        cpJob05* p_job05 = p_hm->mpJob05;
+        if (p_job05 != nullptr) {
+            u32 num = p_job05->getGuardChargeStock();
+            return num;
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) f32 getAIPawnJob05GuardCharge(uDDOModel& owner) {
-    DDON_STUB("getAIPawnJob05GuardCharge")
-    return {};
+f32 getAIPawnJob05GuardCharge(uDDOModel& owner) {
+    if (owner.isHuman()) {
+        uHuman* p_hm = static_cast<uHuman*>(&owner);
+        cpJob05* p_job05 = p_hm->mpJob05;
+        if (p_job05 != nullptr) {
+            f32 val = p_job05->getGuardCharge();
+            return val;
+        }
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) bool isAIPawnTouchRecoverTarget(uDDOModel& owner) {
-    DDON_STUB("isAIPawnTouchRecoverTarget")
-    return {};
+bool isAIPawnTouchRecoverTarget(uDDOModel& owner) {
+    if (!owner.isCharacter()) {
+        return false;
+    }
+    uCharacter* p_ch = static_cast<uCharacter*>(&owner);
+    bool ret = false;
+    cpOcdCtrl* p_ocd_ctrl = p_ch->getOcdCtrlPtr();
+    if (p_ocd_ctrl != nullptr) {
+        ret = p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_SPREAD)
+            || p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_SLEEP)
+            || p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_FAINT)
+            || p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_FREEZE)
+            || p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV1)
+            || p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV2)
+            || p_ocd_ctrl->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV3);
+    }
+    u32 act_no = getAIOwnerActionNo(*p_ch);
+    ret |= act_no == nHuman::ACT_STAMINA_REFRESH_FROM_FOOTWORK;
+    ret |= act_no == nHuman::ACT_STAMINA_REFRESH_FROM_DASH;
+    return ret;
 }
 
 bool isAIPawnTouchCatapult(uDDOModel& owner) {
@@ -973,55 +1455,102 @@ bool isAIPawnTouchOM(uDDOModel& owner) {
 }
 
 bool isAIPawnAnimal(uDDOModel& target) {
-    // Approximate from the ELF
-    if (target.mIsEnemy) {
-        uEnemy* p_em = static_cast<uEnemy*>(&target);
-        u32 em_cl_type = nEnemy::emBaseInfoTbl[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&target) + 10008)].classType;
-        bool t0 = nEnemy::isEnemyGroup(nEnemy::EM_GRP_SLIME, static_cast<nEnemy::ENEMY_ID>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&target) + 10008)));
-        return ((em_cl_type == 12) || ((static_cast<unsigned int>(nEnemy::emBaseInfoTbl[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&target) + 10008)].classType) & 0xFFFFFFFEu) == 8)) && !t0;
-    } else {
+    if (!target.isEnemy()) {
         return false;
     }
+    uEnemy* p_em = static_cast<uEnemy*>(&target);
+    nEnemy::ENEMY_ID em_res_id = p_em->getEnemyEnumID();
+    u32 em_cl_type = nEnemy::emBaseInfoTbl[static_cast<u32>(em_res_id)].classType;
+    bool ret = false;
+    ret |= em_cl_type == nEnemy::EM_CLASS_PEACE || em_cl_type == nEnemy::EM_CLASS_WEAK;
+    ret |= em_cl_type == nEnemy::EM_CLASS_WEAK_AGGRESSIVE;
+    if (nEnemy::isEnemyGroup(nEnemy::EM_GRP_SLIME, em_res_id)) {
+        ret = false;
+    }
+    return ret;
 }
 
 bool isAIPawnAnimalEnemy(uDDOModel& target, uDDOModel& master, uDDOModel& owner) {
-    // Approximate from the ELF
-    if (target.mIsEnemy) {
-        const nEnemy::EM_CLASS_TYPE t0 = nEnemy::emBaseInfoTbl[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&target) + 10008)].classType;
-        bool t1 = nEnemy::isEnemyGroup(nEnemy::EM_GRP_SLIME, static_cast<nEnemy::ENEMY_ID>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&target) + 10008)));
-        if ((t0 == nEnemy::EM_CLASS_WEAK_AGGRESSIVE) || ((static_cast<unsigned int>(nEnemy::emBaseInfoTbl[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&target) + 10008)].classType) & 0xFFFFFFFEu) == 8)) {
-            if (!t1) {
-                u32 em_cl_type = nEnemy::emBaseInfoTbl[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&target) + 10008)].classType;
-                if (em_cl_type == 8) {
-                    return false;
-                } else {
-                    if (em_cl_type == 12) {
-                        f32 target_range = sAIPawnSys::getInstance()->getPawnPrmF32("ANIMAL_PROT_R", 500.0f);
-                        if (!nDDOMath::isInSide(master.getWorldPos(), target.getWorldPos(), target_range, -1.0f)) {
-                            return nDDOMath::isInSide(owner.getWorldPos(), target.getWorldPos(), target_range, -1.0f);
-                        } else {
-                            return true;
-                        }
-                    } else {
-                        uEnemy* p_em = static_cast<uEnemy*>(&target);
-                        u32 t3 = p_em->getThinkMode();
-                        return t3 == 1;
-                    }
-                }
-            } else {
-                return false;
-            }
-        } else {
-            return false;
-        }
-    } else {
+    if (!isAIPawnAnimal(target)) {
         return false;
     }
+    uEnemy* p_em = static_cast<uEnemy*>(&target);
+    u32 em_res_id = p_em->getEnemyEnumID();
+    u32 em_cl_type = nEnemy::emBaseInfoTbl[em_res_id].classType;
+    if (em_cl_type == nEnemy::EM_CLASS_PEACE) {
+        return false;
+    }
+    if (em_cl_type == nEnemy::EM_CLASS_WEAK_AGGRESSIVE) {
+        f32 target_range = sAIPawnSys::getInstance()->getPawnPrmF32("ANIMAL_PROT_R", 500.0f);
+        if (nDDOMath::isInSide(master.getWorldPos(), target.getWorldPos(), target_range, -1.0f)) {
+            return true;
+        }
+        if (nDDOMath::isInSide(owner.getWorldPos(), target.getWorldPos(), target_range, -1.0f)) {
+            return true;
+        }
+        return false;
+    }
+    bool ret = p_em->getThinkMode() == nEnemy::EM_THINK_MODE_BATTLE;
+    return ret;
 }
 
-__attribute__((weak)) bool isAIPawnOnCircleFromActNo(uCharacter& target, s32 actNo) {
-    DDON_STUB("isAIPawnOnCircleFromActNo")
-    return {};
+bool isAIPawnOnCircleFromActNo(uCharacter& target, s32 actNo) {
+    struct Local {
+        static inline bool isAIPawnOnActiveGuardBit(uCharacter& target) {
+            bool ret = false;
+            if (target.isHuman()) {
+                uHuman* p_hm = static_cast<uHuman*>(&target);
+                cpJob04* p_job04 = p_hm->mpJob04;
+                if (p_job04 != nullptr) {
+                    if (p_job04->isActive()) {
+                        ret = p_job04->isGuardBits();
+                    }
+                }
+            }
+            return ret;
+        }
+    };
+    bool ret = false;
+    switch (actNo) {
+    case nHuman::ACT_JOB_04_BASE_L_ARIA:
+    case nHuman::ACT_JOB_04_BASE_PRE_L:
+    case nHuman::ACT_JOB_04_BASE_L:
+        ret = isAIPawnOnActiveCircleHealing(target);
+        break;
+    case nHuman::ACT_JOB_04_SAINT_CIRCLE:
+    case nHuman::ACT_JOB_04_SAINT_CIRCLE_SHOT_PRE:
+    case nHuman::ACT_JOB_04_SAINT_CIRCLE_SHOT:
+        ret = isAIPawnOnActiveCircleSaint(target);
+        break;
+    case nHuman::ACT_JOB04_CUSTOM01:
+        ret = isAIPawnOnActiveFieldAttack(target);
+        break;
+    case nHuman::ACT_JOB04_CUSTOM02:
+        ret = isAIPawnOnActiveFieldDefence(target);
+        break;
+    case nHuman::ACT_JOB04_CUSTOM07:
+        ret = Local::isAIPawnOnActiveGuardBit(target);
+        break;
+    case nHuman::ACT_JOB04_CUSTOM08:
+        ret = isAIPawnOnActiveSoul(target);
+        break;
+    case nHuman::ACT_JOB04_CUSTOM09:
+    case nHuman::ACT_JOB04_CUSTOM09_SHOT_PRE:
+    case nHuman::ACT_JOB04_CUSTOM09_SHOT:
+        ret = isAIPawnOnActiveFieldIron(target);
+        break;
+    case nHuman::ACT_JOB04_CUSTOM13:
+    case nHuman::ACT_JOB04_CUSTOM13_SHOT_PRE:
+    case nHuman::ACT_JOB04_CUSTOM13_SHOT:
+        ret = isAIPawnOnActiveFieldSorace(target);
+        break;
+    case nHuman::ACT_JOB04_CUSTOM14:
+        ret = isAIPawnOnActiveBlastOption(target);
+        break;
+    default:
+        break;
+    }
+    return ret;
 }
 
 bool isAIPawnOnActiveFieldAttack(uCharacter& target) {
@@ -1114,31 +1643,58 @@ bool isAIPawnOnActiveBlastOption(uCharacter& target) {
     return false;
 }
 
-__attribute__((weak)) bool isAIPawnOnActiveCircle(uCharacter& target) {
-    DDON_STUB("isAIPawnOnActiveCircle")
-    return {};
+bool isAIPawnOnActiveCircle(uCharacter& target) {
+    bool ret = false;
+    ret = isAIPawnOnActiveCircleHealing(target)
+        || isAIPawnOnActiveCircleSaint(target);
+    return ret;
 }
 
 bool isAIPawnOnActiveCircleShift(uCharacter& target) {
-    // Approximate from the ELF
-    if (target.getActMgrPtr() != nullptr) {
-        u32 t0 = target.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&target) + 8104)));
-        return (t1 == 4) && ((t0 - 8213u) <= 1u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&target) + 8104)));
-        return false;
+    cContextInterface& context = target.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(target);
+    if (context.getJob() == nHuman::JOB_ID_04) {
+        switch (act_no) {
+        case nHuman::ACT_JOB_04_CIRCLE_SHIFT_BEGIN:
+        case nHuman::ACT_JOB_04_CIRCLE_SHIFT:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnOnActiveField(uCharacter& target) {
-    DDON_STUB("isAIPawnOnActiveField")
-    return {};
+bool isAIPawnOnActiveField(uCharacter& target) {
+    bool ret = false;
+    ret = isAIPawnOnActiveFieldAttack(target)
+        || isAIPawnOnActiveFieldDefence(target)
+        || isAIPawnOnActiveFieldIron(target)
+        || isAIPawnOnActiveFieldSorace(target);
+    return ret;
 }
 
-__attribute__((weak)) bool isAIPawnOnActiveSpot(uCharacter& target) {
-    DDON_STUB("isAIPawnOnActiveSpot")
-    return {};
+bool isAIPawnOnActiveSpot(uCharacter& target) {
+    struct Local {
+        static inline bool isAIPawnOnActiveSpotCure(uCharacter& target) {
+            bool ret = false;
+            if (target.isHuman()) {
+                uHuman* p_hm = static_cast<uHuman*>(&target);
+                cpJob04* p_job04 = p_hm->mpJob04;
+                if (p_job04 != nullptr) {
+                    if (p_job04->isActive()) {
+                        ret = p_job04->getIsCureSpot();
+                    }
+                }
+            }
+            return ret;
+        }
+    };
+    bool ret = false;
+    ret = isAIPawnOnActiveSpotHeal(target)
+        || Local::isAIPawnOnActiveSpotCure(target)
+        || isAIPawnOnActiveSpotEnergy(target);
+    return ret;
 }
 
 bool isAIPawnOnActiveSpotHeal(uCharacter& target) {
@@ -1165,19 +1721,92 @@ bool isAIPawnOnActiveSpotEnergy(uCharacter& target) {
     return false;
 }
 
-__attribute__((weak)) bool isAIPawnOnActiveLight(uCharacter& target) {
-    DDON_STUB("isAIPawnOnActiveLight")
-    return {};
+bool isAIPawnOnActiveLight(uCharacter& target) {
+    cContextInterface& context = target.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(target);
+    if (context.getJob() == nHuman::JOB_ID_05) {
+        switch (act_no) {
+        case nHuman::ACT_JOB05_CUSTOM03:
+        case nHuman::ACT_JOB05_CUSTOM03_LOOP:
+        case nHuman::ACT_JOB05_CUSTOM03_LOOP_FORCE:
+        case nHuman::ACT_JOB05_CUSTOM04:
+        case nHuman::ACT_JOB05_CUSTOM04_LOOP:
+        case nHuman::ACT_JOB05_CUSTOM04_LOOP_FORCE:
+        case nHuman::ACT_JOB05_CUSTOM14:
+        case nHuman::ACT_JOB05_CUSTOM14_LOOP:
+        case nHuman::ACT_JOB05_CUSTOM14_LOOP_FORCE:
+            return true;
+        default:
+            break;
+        }
+        if (isAIPawnOnActiveLightElement(target, act_no)) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnOnActiveLightElement(uCharacter& target, s32 actNo) {
-    DDON_STUB("isAIPawnOnActiveLightElement")
-    return {};
+bool isAIPawnOnActiveLightElement(uCharacter& target, s32 actNo) {
+    cContextInterface& context = target.getContextInterface();
+    if (context.getJob() == nHuman::JOB_ID_05) {
+        switch (actNo) {
+        case nHuman::ACT_JOB05_CUSTOM09:
+        case nHuman::ACT_JOB05_CUSTOM09_LOOP:
+        case nHuman::ACT_JOB05_CUSTOM09_LOOP_FORCE:
+            return true;
+        default:
+            break;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnOnActiveAnchor(uCharacter& target) {
-    DDON_STUB("isAIPawnOnActiveAnchor")
-    return {};
+bool isAIPawnOnActiveAnchor(uCharacter& target) {
+    struct Local {
+        static inline bool isAIPawnOnActiveBindAnchor(uCharacter& target) {
+            cContextInterface& context = target.getContextInterface();
+            u32 act_no = getAIOwnerActionNo(target);
+            if (context.getJob() == nHuman::JOB_ID_05) {
+                switch (act_no) {
+                case nHuman::ACT_JOB05_CUSTOM08:
+                case nHuman::ACT_JOB05_CUSTOM08_PRE:
+                case nHuman::ACT_JOB05_CUSTOM08_SHOT:
+                case nHuman::ACT_JOB05_CUSTOM08_CATCH_WAIT:
+                case nHuman::ACT_JOB05_CUSTOM08_CATCH_SUCCESS:
+                case nHuman::ACT_JOB05_CUSTOM08_CATCH_LOOP:
+                    return true;
+                default:
+                    break;
+                }
+            }
+            return false;
+        }
+        static inline bool isAIPawnOnActiveEnergyAnchor(uCharacter& target) {
+            cContextInterface& context = target.getContextInterface();
+            u32 act_no = getAIOwnerActionNo(target);
+            if (context.getJob() == nHuman::JOB_ID_05) {
+                switch (act_no) {
+                case nHuman::ACT_JOB05_CUSTOM12:
+                case nHuman::ACT_JOB05_CUSTOM12_PRE:
+                case nHuman::ACT_JOB05_CUSTOM12_SHOT:
+                case nHuman::ACT_JOB05_CUSTOM12_FAILED:
+                case nHuman::ACT_JOB05_CUSTOM12_SUCCESS:
+                case nHuman::ACT_JOB05_CUSTOM12_LOOOOOP:
+                    return true;
+                default:
+                    break;
+                }
+            }
+            return false;
+        }
+    };
+    if (Local::isAIPawnOnActiveBindAnchor(target)) {
+        return true;
+    }
+    if (Local::isAIPawnOnActiveEnergyAnchor(target)) {
+        return true;
+    }
+    return false;
 }
 
 nDDOGame::ELEMENT_TYPE getAIPawnJob05Element(uCharacter& owner) {
@@ -1256,49 +1885,133 @@ bool isAIPawnActionCatapult(uCharacter& owner) {
 }
 
 bool isAIPawnActionFieldAttack(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return (t1 == 4) && ((t0 - 4096u) <= 2u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return false;
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_04) {
+        switch (act_no) {
+        case nHuman::ACT_JOB04_CUSTOM01:
+        case nHuman::ACT_JOB04_CUSTOM01_SHOT_PRE:
+        case nHuman::ACT_JOB04_CUSTOM01_SHOT:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
 bool isAIPawnActionFieldDefence(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return (t1 == 4) && ((t0 - 4101u) <= 2u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return false;
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_04) {
+        switch (act_no) {
+        case nHuman::ACT_JOB04_CUSTOM02:
+        case nHuman::ACT_JOB04_CUSTOM02_SHOT_PRE:
+        case nHuman::ACT_JOB04_CUSTOM02_SHOT:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
 bool isAIPawnActionFieldSorace(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return (t1 == 4) && ((t0 - 4143u) <= 2u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return false;
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_04) {
+        switch (act_no) {
+        case nHuman::ACT_JOB04_CUSTOM13:
+        case nHuman::ACT_JOB04_CUSTOM13_SHOT_PRE:
+        case nHuman::ACT_JOB04_CUSTOM13_SHOT:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnActionGuard(uCharacter& owner) {
-    DDON_STUB("isAIPawnActionGuard")
-    return {};
+bool isAIPawnActionGuard(uCharacter& owner) {
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    switch (context.getJob()) {
+    case nHuman::JOB_ID_01:
+        switch (act_no) {
+        case nHuman::ACT_JOB_01_GUARD_START:
+        case nHuman::ACT_JOB_01_GUARD_END:
+        case nHuman::ACT_JOB_01_GUARD_JUMP:
+        case nHuman::ACT_JOB_01_GUARD_LAND:
+        case nHuman::ACT_JOB_01_GUARD:
+        case nHuman::ACT_JOB_01_GUARD_AIR_START:
+        case nHuman::ACT_JOB_01_GUARD_AIR_END:
+        case nHuman::ACT_JOB_01_GUARD_REACTION:
+        case nHuman::ACT_JOB_01_GUARD_AIR_REACTION:
+        case nHuman::ACT_JOB_01_GUARD_COUNTER:
+        case nHuman::ACT_JOB_01_GUARD_COUNTER_AIR:
+            return true;
+        default:
+            break;
+        }
+        break;
+    case nHuman::JOB_ID_05:
+        switch (act_no) {
+        case nHuman::ACT_JOB_05_GUARD_START:
+        case nHuman::ACT_JOB_05_GUARD_END:
+        case nHuman::ACT_JOB_05_GUARD_JUMP:
+        case nHuman::ACT_JOB_05_GUARD_LAND:
+        case nHuman::ACT_JOB_05_GUARD:
+        case nHuman::ACT_JOB_05_GUARD_AIR_START:
+        case nHuman::ACT_JOB_05_GUARD_AIR_END:
+        case nHuman::ACT_JOB_05_GUARD_AIR_REACTION:
+        case nHuman::ACT_JOB_05_GUARD_AUTO_REACTION:
+        case nHuman::ACT_JOB_05_GUARD_AUTO_AIR_REACTION:
+        case nHuman::ACT_JOB_05_GUARD_AIR:
+        case nHuman::ACT_JOB_05_GUARD_JUST_AIR_REACTION:
+            return true;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnActionGuardReaction(uCharacter& owner) {
-    DDON_STUB("isAIPawnActionGuardReaction")
-    return {};
+bool isAIPawnActionGuardReaction(uCharacter& owner) {
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    switch (context.getJob()) {
+    case nHuman::JOB_ID_01:
+        switch (act_no) {
+        case nHuman::ACT_JOB_01_GUARD_REACTION:
+        case nHuman::ACT_JOB_01_GUARD_AIR_REACTION:
+        case nHuman::ACT_JOB_01_GUARD_COUNTER:
+        case nHuman::ACT_JOB_01_GUARD_COUNTER_AIR:
+            return true;
+        default:
+            break;
+        }
+        break;
+    case nHuman::JOB_ID_05:
+        switch (act_no) {
+        case nHuman::ACT_JOB_05_GUARD_AIR_REACTION:
+        case nHuman::ACT_JOB_05_GUARD_AUTO_REACTION:
+        case nHuman::ACT_JOB_05_GUARD_AUTO_AIR_REACTION:
+        case nHuman::ACT_JOB_05_GUARD_JUST_AIR_REACTION:
+            return true;
+        default:
+            break;
+        }
+        if (isAIPawnActionGuardCancelTime(owner)) {
+            return true;
+        }
+        break;
+    default:
+        break;
+    }
+    return false;
 }
 
 bool isAIPawnActionGuardCancelTime(uCharacter& owner) {
@@ -1319,58 +2032,103 @@ bool isAIPawnActionGuardCancelTime(uCharacter& owner) {
 }
 
 bool isAIPawnActionWire(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return (t1 == 2) && ((t0 - 8207u) <= 12u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return false;
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_02) {
+        switch (act_no) {
+        case nHuman::ACT_JOB_02_WIRE_READY:
+        case nHuman::ACT_JOB_02_WIRE_READY_AIR:
+        case nHuman::ACT_JOB_02_WIRE_WAIT:
+        case nHuman::ACT_JOB_02_WIRE_WAIT_AIT:
+        case nHuman::ACT_JOB_02_WIRE_THROW:
+        case nHuman::ACT_JOB_02_WIRE_THROW_AIR:
+        case nHuman::ACT_JOB_02_WIRE_JUMP:
+        case nHuman::ACT_JOB_02_WIRE_JUMP_AIR:
+        case nHuman::ACT_JOB_02_WIRE_READY_END:
+        case nHuman::ACT_JOB_02_WIRE_LAND:
+        case nHuman::ACT_JOB_02_WIRE_JUMPHIT_KICK:
+        case nHuman::ACT_JOB_02_WIRE_JUMPHIT_LAND:
+        case nHuman::ACT_JOB_02_WIRE_JUMPNO_HIT_LAND:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
 bool isAIPawnActionHikiyose(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return ((t0 & 0xFFFFFFFEu) == 4104) && (t1 == 2);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return false;
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_02) {
+        switch (act_no) {
+        case nHuman::ACT_JOB02_CUSTOM04:
+        case nHuman::ACT_JOB02_CUSTOM04_PULL_UP:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
 bool isAIPawnActionJob01ChargeAttack(uCharacter& target) {
-    // Approximate from the ELF
-    if (target.getActMgrPtr() != nullptr) {
-        u32 t0 = target.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&target) + 8104)));
-        return (t1 == 1) && ((t0 - 8197u) <= 1u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&target) + 8104)));
-        return false;
+    cContextInterface& context = target.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(target);
+    if (context.getJob() == nHuman::JOB_ID_01) {
+        switch (act_no) {
+        case nHuman::ACT_JOB_01_BASE_L_CHARGE_BEGIN:
+        case nHuman::ACT_JOB_01_BASE_L_CHARGE_LOOP:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
-__attribute__((weak)) u32 convAIPawnElementGroupFlagToEnum(const cAIPawnActionGroupFlag& flag) {
-    DDON_STUB("convAIPawnElementGroupFlagToEnum")
-    return {};
+u32 convAIPawnElementGroupFlagToEnum(const cAIPawnActionGroupFlag& flag) {
+    static const u32 tbl[5] = {6, 7, 8, 9, 10};
+    for (u32 i = 0; i < 5; i++) {
+        u32 tmp = tbl[i];
+        if (flag.check(tmp)) {
+            return tmp;
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 convAIPawnElementTypeToActGroup(nDDOGame::ELEMENT_TYPE type) {
-    DDON_STUB("convAIPawnElementTypeToActGroup")
-    return {};
+u32 convAIPawnElementTypeToActGroup(nDDOGame::ELEMENT_TYPE type) {
+    struct stLocal {
+        nDDOGame::ELEMENT_TYPE from;
+        u32 to;
+    };
+    static const stLocal tbl[5] = {
+        {nDDOGame::ELEMENT_TYPE_FIRE, 6},
+        {nDDOGame::ELEMENT_TYPE_ICE, 7},
+        {nDDOGame::ELEMENT_TYPE_THUNDER, 8},
+        {nDDOGame::ELEMENT_TYPE_HOLY, 9},
+        {nDDOGame::ELEMENT_TYPE_DARK, 10},
+    };
+    for (u32 i = 0; i < 5; i++) {
+        const stLocal& tmp = tbl[i];
+        if (tmp.from == type) {
+            return tmp.to;
+        }
+    }
+    return 0;
 }
 
 bool isAIPawnSituationMasterDead(uCharacter& master) {
     return cContextInterface::isInjured(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&master) + 8104)), reinterpret_cast<const cContextCharacter*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&master) + 8112)));
 }
 
-__attribute__((weak)) bool isAIDeadCharacter(uDDOModel& target) {
-    DDON_STUB("isAIDeadCharacter")
-    return {};
+bool isAIDeadCharacter(uDDOModel& target) {
+    if (target.isDead()) {
+        return true;
+    }
+    f32 hp = static_cast<f32>(target.getHpRoot());
+    return hp <= 0.0f;
 }
 
 __attribute__((weak)) bool isAIPawnNoFollowOcd(uDDOModel& target) {
@@ -1378,9 +2136,37 @@ __attribute__((weak)) bool isAIPawnNoFollowOcd(uDDOModel& target) {
     return {};
 }
 
-__attribute__((weak)) bool isAIPawnTargetNearActiveCorePoint(cGeneralPoint* pTarget) {
-    DDON_STUB("isAIPawnTargetNearActiveCorePoint")
-    return {};
+bool isAIPawnTargetNearActiveCorePoint(cGeneralPoint* pTarget) {
+    if (pTarget == nullptr) {
+        return false;
+    }
+    MtObject* p_owner = pTarget->mpOwner;
+    if (p_owner == nullptr) {
+        return false;
+    }
+    uEnemy* p_em = static_cast<uEnemy*>(p_owner->cast(uEnemy::DTI));
+    if (p_em == nullptr) {
+        return false;
+    }
+    cpCorePointCtrl* p_cp_ctrl = p_em->mpCorePointCtrl;
+    if (p_cp_ctrl == nullptr) {
+        return false;
+    }
+    bool ret = false;
+    u32 num = p_cp_ctrl->getActiveCorePointArrayNum();
+    MtVector3 gp_pos = pTarget->mPos;
+    for (u32 i = 0; i < num; i++) {
+        const cCorePointInfo* p_info = p_cp_ctrl->getActiveCorePointFromIndex(i);
+        if (p_info == nullptr) {
+            continue;
+        }
+        MtVector3 core_pos = p_cp_ctrl->getActiveCorePointPos(p_info);
+        if (nDDOMath::isInSide(gp_pos, core_pos, 100.0f, -1.0f)) {
+            ret = true;
+            break;
+        }
+    }
+    return ret;
 }
 
 void recoverAIPawnNoFollowOcd(uDDOModel& target) {
@@ -1408,9 +2194,39 @@ __attribute__((weak)) void recoverAIPawnNoFollowOcd(const cContextInstance& cont
     /* stub */
 }
 
-__attribute__((weak)) bool isAICircleSaintShiftUse(cAITargetInfoArray* pParty, cAITargetInfoArray* pEnemy) {
-    DDON_STUB("isAICircleSaintShiftUse")
-    return {};
+bool isAICircleSaintShiftUse(cAITargetInfoArray* pParty, cAITargetInfoArray* pEnemy) {
+    if (pParty == nullptr || pEnemy == nullptr) {
+        return false;
+    }
+    if (pEnemy->length() == 0) {
+        return false;
+    }
+    u32 num = pParty->length();
+    for (u32 i = 0; i < num; i++) {
+        uCharacter* p_chara = pParty->getHitUnit<uCharacter>(i);
+        if (p_chara == nullptr) {
+            continue;
+        }
+        bool use = false;
+        cContextInterface& context = p_chara->getContextInterface();
+        switch (context.getJob()) {
+        case nHuman::JOB_ID_01:
+        case nHuman::JOB_ID_02:
+        case nHuman::JOB_ID_05:
+        case nHuman::JOB_ID_07:
+        case nHuman::JOB_ID_09:
+            return true;
+        default:
+            break;
+        }
+        if (isAIPawnActionHang(*p_chara)) {
+            use = true;
+        }
+        if (use) {
+            return true;
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) bool isAIPawnDoCustomCancelAct(uCharacter& owner) {
@@ -1418,14 +2234,80 @@ __attribute__((weak)) bool isAIPawnDoCustomCancelAct(uCharacter& owner) {
     return {};
 }
 
-__attribute__((weak)) bool setTargetEnemyWeakGroupFlg(cAITargetInfoArray& target_array, cAIPawnActionGroupFlag& flg) {
-    DDON_STUB("setTargetEnemyWeakGroupFlg")
-    return {};
+bool setTargetEnemyWeakGroupFlg(cAITargetInfoArray& target_array, cAIPawnActionGroupFlag& flg) {
+    flg.clear();
+    u32 num = target_array.length();
+    uCharacter* p_ret = nullptr;
+    for (u32 i = 0; i < num; i++) {
+        uCharacter* p_chara = target_array.getHitUnit<uCharacter>(i);
+        if (p_chara != nullptr) {
+            p_ret = p_chara;
+            break;
+        }
+    }
+    if (p_ret == nullptr) {
+        return false;
+    }
+    cpAIPawnEmChecker* pEmChecker = p_ret->mpAIPawnEmChecker;
+    if (pEmChecker == nullptr) {
+        return false;
+    }
+    MtTypedArray<cAIPawnEmNode> arr_em_node;
+    pEmChecker->getActiveAIPawnEmPrmNode(arr_em_node);
+    for (u32 i = 0; i < arr_em_node.length(); i++) {
+        cAIPawnEmNode* pTmp_node = arr_em_node.at(i);
+        if (pTmp_node == nullptr) {
+            continue;
+        }
+        if (pTmp_node->mAddPrio < 0) {
+            continue;
+        }
+        if (pTmp_node->mFlgDefaultAttr) {
+            continue;
+        }
+        flg.set(pTmp_node->mWeakAttrFlag);
+    }
+    return true;
 }
 
-__attribute__((weak)) bool isAttackChanceToTargetEnemy(const cPrioThkIO& io) {
-    DDON_STUB("isAttackChanceToTargetEnemy")
-    return {};
+bool isAttackChanceToTargetEnemy(const cPrioThkIO& io) {
+    cAITargetInfoArray* p_array = io.mpEnemyInfoArray;
+    if (p_array == nullptr) {
+        return false;
+    }
+    u32 num = p_array->length();
+    uCharacter* p_ret = nullptr;
+    for (u32 i = 0; i < num; i++) {
+        uCharacter* p_chara = p_array->getHitUnit<uCharacter>(i);
+        if (p_chara != nullptr) {
+            p_ret = p_chara;
+            break;
+        }
+    }
+    if (p_ret == nullptr) {
+        return false;
+    }
+    if (isTargetEnemyAttackChance(*p_ret)) {
+        return true;
+    }
+    cpAIPawnEmChecker* pEmChecker = p_ret->mpAIPawnEmChecker;
+    if (pEmChecker != nullptr) {
+        MtTypedArray<cAIPawnEmNode> arr_em_node;
+        pEmChecker->getActiveAIPawnEmPrmNode(arr_em_node);
+        for (u32 i = 0; i < arr_em_node.length(); i++) {
+            cAIPawnEmNode* pTmp_node = arr_em_node.at(i);
+            if (pTmp_node == nullptr) {
+                continue;
+            }
+            if (pTmp_node->mAddPrio < 0) {
+                continue;
+            }
+            if (pTmp_node->mAttackNoInterval) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 bool isTargetEnemyAttackChance(const uDDOModel& target) {
@@ -1463,36 +2345,104 @@ bool isCurrentStageLobby() {
     }
 }
 
-__attribute__((weak)) bool isHaveClimbAttackAction(uDDOModel& owner) {
-    DDON_STUB("isHaveClimbAttackAction")
-    return {};
+bool isHaveClimbAttackAction(uDDOModel& owner) {
+    if (!owner.isHuman()) {
+        return false;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(&owner);
+    u8 job = pHuman->getContextInterface().getJob();
+    if (job != nHuman::JOB_ID_04 && job != nHuman::JOB_ID_05 && job != nHuman::JOB_ID_06 && job != nHuman::JOB_ID_08) {
+        if (job != nHuman::JOB_ID_03) {
+            return true;
+        }
+        u32 no = getCustomSkillPalletPos(*pHuman, nHuman::ACT_JOB03_CUSTOM14);
+        if (no != 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnStateCheckHealArrow(uCharacter& target) {
-    DDON_STUB("isAIPawnStateCheckHealArrow")
-    return {};
+bool isAIPawnStateCheckHealArrow(uCharacter& target) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB08_CS01, &shl_array, nullptr);
+    if (shl_array.length() == 0) {
+        return false;
+    }
+    u32 num = shl_array.length();
+    for (u32 i = 0; i < num; i++) {
+        uShlBase* p_shl = shl_array[i];
+        if (p_shl == nullptr) {
+            continue;
+        }
+        uShlFollowMove* p_shl_follow = static_cast<uShlFollowMove*>(p_shl->cast(uShlFollowMove::DTI));
+        if (p_shl_follow == nullptr) {
+            continue;
+        }
+        const uDDOModel* p_hit_target = p_shl_follow->getConstOwner();
+        if (&target == p_hit_target) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnStateCheckCureArrow(uCharacter& target) {
-    DDON_STUB("isAIPawnStateCheckCureArrow")
-    return {};
+bool isAIPawnStateCheckCureArrow(uCharacter& target) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB08_CS02, &shl_array, nullptr);
+    if (shl_array.length() == 0) {
+        return false;
+    }
+    u32 num = shl_array.length();
+    for (u32 i = 0; i < num; i++) {
+        uShlBase* p_shl = shl_array[i];
+        if (p_shl == nullptr) {
+            continue;
+        }
+        uShlFollowMove* p_shl_follow = static_cast<uShlFollowMove*>(p_shl->cast(uShlFollowMove::DTI));
+        if (p_shl_follow == nullptr) {
+            continue;
+        }
+        const uDDOModel* p_hit_target = p_shl_follow->getConstOwner();
+        if (&target == p_hit_target) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnStateCheckCureArrowMe(uCharacter& target) {
-    DDON_STUB("isAIPawnStateCheckCureArrowMe")
-    return {};
+bool isAIPawnStateCheckCureArrowMe(uCharacter& target) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB08_CS02, &shl_array, &target);
+    u32 num = shl_array.length();
+    for (u32 i = 0; i < num; i++) {
+        uShlBase* p_shl = shl_array[i];
+        if (p_shl != nullptr) {
+            const cGeneralPoint* p_gp = p_shl->getLockOnTarget();
+            if (p_gp == nullptr) {
+                if (nDDOMath::isInSide(target.getWorldPos(), p_shl->getWorldPos(), 100.0f, -1.0f)) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 
 bool isAIPawnActionIronField(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return (t1 == 4) && ((t0 - 4128u) <= 2u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return false;
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_04) {
+        switch (act_no) {
+        case nHuman::ACT_JOB04_CUSTOM09:
+        case nHuman::ACT_JOB04_CUSTOM09_SHOT_PRE:
+        case nHuman::ACT_JOB04_CUSTOM09_SHOT:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
 u32 getAIPawnJob05ElementLightOcdBad(uCharacter& owner) {
@@ -1540,53 +2490,133 @@ u32 getAIPawnJob05ElementLightOcdBad(uCharacter& owner) {
     }
 }
 
-__attribute__((weak)) bool isAIPawnStateCheckNearJob08CSShlConst(const cGeneralPoint* pGp) {
-    DDON_STUB("isAIPawnStateCheckNearJob08CSShlConst")
-    return {};
+bool isAIPawnStateCheckNearJob08CSShlConst(const cGeneralPoint* pGp) {
+    if (pGp == nullptr) {
+        return false;
+    }
+    MtTypedArray<uShlBase> shl_list;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB08_CS11_CONST, &shl_list, nullptr);
+    const uDDOModel* p_gp_em = pGp->getDDOModelOwner();
+    MtVector3 gp_pos = pGp->mPos;
+    u32 num = shl_list.length();
+    for (u32 shl_idx = 0; shl_idx < num; shl_idx++) {
+        uShlBase* p_shl = shl_list[shl_idx];
+        if (p_shl == nullptr) {
+            continue;
+        }
+        const nShlStick::cStickObjectCtrl& stick_obj_ctrl = p_shl->getStickObjCtrl();
+        const uDDOModel* p_stick_obj = stick_obj_ctrl.getStickModel();
+        if (p_stick_obj == nullptr || p_gp_em != p_stick_obj) {
+            continue;
+        }
+        if (nDDOMath::isInSide(p_shl->getWorldPos(), gp_pos, 100.0f, -1.0f)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool isAIPawnActionHandOfGod(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return (t1 == 5) && ((t0 - 4137u) <= 2u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return false;
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_05) {
+        switch (act_no) {
+        case nHuman::ACT_JOB05_CUSTOM11:
+        case nHuman::ACT_JOB05_CUSTOM11_PRE:
+        case nHuman::ACT_JOB05_CUSTOM11_SHOT:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
 bool isAIPawnActionQuickCharge(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return (t1 == 4) && ((t0 - 4139u) <= 2u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_04) {
+        switch (act_no) {
+        case nHuman::ACT_JOB04_CUSTOM12:
+        case nHuman::ACT_JOB04_CUSTOM12_SHOT_PRE:
+        case nHuman::ACT_JOB04_CUSTOM12_SHOT:
+            return true;
+        default:
+            break;
+        }
+    }
+    return false;
+}
+
+bool isAIPawnTargetOnActiveAlchemyPile(uCharacter& target, uCharacter& owner) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB09_CS03, &shl_array, &owner);
+    if (shl_array.length() == 0) {
         return false;
     }
+    u32 num = shl_array.length();
+    for (u32 i = 0; i < num; i++) {
+        uShlBase* p_shl = shl_array[i];
+        if (p_shl == nullptr) {
+            continue;
+        }
+        if (!p_shl->isKindOf(uShlAlchemyCS03::DTI)) {
+            continue;
+        }
+        uShlAlchemyCS03* p_shl_stick = static_cast<uShlAlchemyCS03*>(p_shl->cast(uShlAlchemyCS03::DTI));
+        if (p_shl_stick == nullptr) {
+            continue;
+        }
+        const uDDOModel* p_hit_target = p_shl_stick->getStickObjCtrl().getStickModel();
+        if (p_hit_target != &target) {
+            continue;
+        }
+        if (p_shl_stick->canDamageAlchemy()) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnTargetOnActiveAlchemyPile(uCharacter& target, uCharacter& owner) {
-    DDON_STUB("isAIPawnTargetOnActiveAlchemyPile")
-    return {};
+bool isAIPawnTargetShlNearly(uCharacter& target, const u32 shl_id, const f32 distance_sq) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(static_cast<nShlBase::SHL_ID>(shl_id), &shl_array, nullptr);
+    if (shl_array.length() == 0) {
+        return false;
+    }
+    for (u32 i = 0; i < shl_array.length(); i++) {
+        uShlBase* pShl = shl_array.at(i);
+        if (pShl == nullptr) {
+            continue;
+        }
+        MtVector3 shl_pos = pShl->getWorldPos();
+        f32 dis_sq = (shl_pos - target.getWorldPos()).lengthSq();
+        if (dis_sq > distance_sq) {
+            continue;
+        }
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnTargetShlNearly(uCharacter& target, const u32 shl_id, const f32 distance_sq) {
-    DDON_STUB("isAIPawnTargetShlNearly")
-    return {};
+bool isAIPawnHaveShlCreateBySelf(uCharacter& owner, const u32 shl_id) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(static_cast<nShlBase::SHL_ID>(shl_id), &shl_array, &owner);
+    if (shl_array.length() != 0) {
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnHaveShlCreateBySelf(uCharacter& owner, const u32 shl_id) {
-    DDON_STUB("isAIPawnHaveShlCreateBySelf")
-    return {};
-}
-
-__attribute__((weak)) bool isAIPawnOrderAttrGroupFlg(const cPrioThkIO& io, const cAIPawnActionGroupFlag& flg) {
-    DDON_STUB("isAIPawnOrderAttrGroupFlg")
-    return {};
+bool isAIPawnOrderAttrGroupFlg(const cPrioThkIO& io, const cAIPawnActionGroupFlag& flg) {
+    u32 active_id = io.mActiveOrderId;
+    cAIPawnOrderParam* pOrder = sAIPawnSys::getInstance()->getPawnOrderFormId(active_id);
+    if (pOrder != nullptr) {
+        if (pOrder->mOrderAttrActGroup.checkAnd(flg)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 u32 getAIPawnActGroupFromUseMedal(uCharacter& owner) {
@@ -1760,98 +2790,139 @@ bool isClimbEnemyYoroke(cPrioThkIO& io, uCharacter& owner) {
 }
 
 bool isAIPawnActionLightingAnchorChain(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return ((t0 & 0xFFFFFFFEu) == 4162) && (t1 == 6);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return false;
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_06) {
+        switch (act_no) {
+        case nHuman::ACT_JOB06_CUSTOM14_START_CHAIN:
+        case nHuman::ACT_JOB06_CUSTOM14_CHAIN_LOOP:
+            return true;
+        default:
+            break;
+        }
     }
+    return false;
 }
 
-__attribute__((weak)) bool searchAIPawnLightingAnchor(MtTypedArray<uShlBase>& dst, uCharacter& owner) {
-    DDON_STUB("searchAIPawnLightingAnchor")
-    return {};
+bool searchAIPawnLightingAnchor(MtTypedArray<uShlBase>& dst, uCharacter& owner) {
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB06_CS14, &dst, nullptr);
+    s32 start_idx = dst.length();
+    for (s32 i = start_idx; i > 0; i--) {
+        uShlBase* p_shl = dst[i - 1];
+        if (p_shl != nullptr) {
+            if (p_shl->getOwner() == &owner) {
+                continue;
+            }
+        }
+        dst.erase(i - 1);
+    }
+    return dst.length() != 0;
 }
 
 bool isAIPawnTargetLightingAnchorRange(const MtVector3& shl_pos, const MtVector3& target_pos, const f32 target_radius, const MtVector3& owner_pos, const bool is_adv) {
-    // Approximate from the ELF
-    if (!is_adv) {
-        if (!nDDOMath::isInSide(target_pos, shl_pos, 120.0f + target_radius, -1.0f)) {
-            const f32 t0 = target_pos.x;
-            const f32 t1 = target_pos.y;
-            const f32 t2 = owner_pos.x;
-            const f32 t3 = owner_pos.y;
-            const f32 t4 = target_pos.z;
-            const f32 t5 = owner_pos.z;
-            f32 angle = acosf(((((t0 - t2) * (1.0f / __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) * ((shl_pos.x - t2) * (1.0f / __builtin_sqrtf((((shl_pos.x - t2) * (shl_pos.x - t2)) + ((shl_pos.y - t3) * (shl_pos.y - t3))) + ((shl_pos.z - t5) * (shl_pos.z - t5)))))) + (((t1 - t3) * (1.0f / __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) * ((shl_pos.y - t3) * (1.0f / __builtin_sqrtf((((shl_pos.x - t2) * (shl_pos.x - t2)) + ((shl_pos.y - t3) * (shl_pos.y - t3))) + ((shl_pos.z - t5) * (shl_pos.z - t5))))))) + (((t4 - t5) * (1.0f / __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) * ((shl_pos.z - t5) * (1.0f / __builtin_sqrtf((((shl_pos.x - t2) * (shl_pos.x - t2)) + ((shl_pos.y - t3) * (shl_pos.y - t3))) + ((shl_pos.z - t5) * (shl_pos.z - t5)))))));
-            if (angle >= 1.308997f) {
-                return false;
-            } else {
-                float t6 = _FSin(angle, 0u, 0);
-                if ((t6 * __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5)))) > (80.0f + target_radius)) {
-                    return false;
-                } else {
-                    float t8 = _FSin(angle, 1u, 0);
-                    return !(0.0f > (t8 * __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) && !(((t8 * __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5)))) * (t8 * __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) > ((((shl_pos.x - owner_pos.x) * (shl_pos.x - owner_pos.x)) + ((shl_pos.y - owner_pos.y) * (shl_pos.y - owner_pos.y))) + ((shl_pos.z - owner_pos.z) * (shl_pos.z - owner_pos.z))));
-                }
-            }
-        } else {
+        f32 check_dist_sphere = is_adv ? 240.0f : 120.0f;
+        f32 check_dist_capsule = 80.0f;
+        if (nDDOMath::isInSide(target_pos, shl_pos, check_dist_sphere + target_radius, -1.0f)) {
             return true;
         }
-    } else {
-        if (!nDDOMath::isInSide(target_pos, shl_pos, 240.0f + target_radius, -1.0f)) {
-            const f32 t0 = target_pos.x;
-            const f32 t1 = target_pos.y;
-            const f32 t2 = owner_pos.x;
-            const f32 t3 = owner_pos.y;
-            const f32 t4 = target_pos.z;
-            const f32 t5 = owner_pos.z;
-            f32 angle = acosf(((((t0 - t2) * (1.0f / __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) * ((shl_pos.x - t2) * (1.0f / __builtin_sqrtf((((shl_pos.x - t2) * (shl_pos.x - t2)) + ((shl_pos.y - t3) * (shl_pos.y - t3))) + ((shl_pos.z - t5) * (shl_pos.z - t5)))))) + (((t1 - t3) * (1.0f / __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) * ((shl_pos.y - t3) * (1.0f / __builtin_sqrtf((((shl_pos.x - t2) * (shl_pos.x - t2)) + ((shl_pos.y - t3) * (shl_pos.y - t3))) + ((shl_pos.z - t5) * (shl_pos.z - t5))))))) + (((t4 - t5) * (1.0f / __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) * ((shl_pos.z - t5) * (1.0f / __builtin_sqrtf((((shl_pos.x - t2) * (shl_pos.x - t2)) + ((shl_pos.y - t3) * (shl_pos.y - t3))) + ((shl_pos.z - t5) * (shl_pos.z - t5)))))));
-            if (angle >= 1.308997f) {
-                return false;
-            } else {
-                float t6 = _FSin(angle, 0u, 0);
-                if ((t6 * __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5)))) > (80.0f + target_radius)) {
-                    return false;
-                } else {
-                    float t8 = _FSin(angle, 1u, 0);
-                    return !(0.0f > (t8 * __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) && !(((t8 * __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5)))) * (t8 * __builtin_sqrtf((((t0 - t2) * (t0 - t2)) + ((t1 - t3) * (t1 - t3))) + ((t4 - t5) * (t4 - t5))))) > ((((shl_pos.x - owner_pos.x) * (shl_pos.x - owner_pos.x)) + ((shl_pos.y - owner_pos.y) * (shl_pos.y - owner_pos.y))) + ((shl_pos.z - owner_pos.z) * (shl_pos.z - owner_pos.z))));
-                }
-            }
-        } else {
-            return true;
+        MtVector3 vec_to_target = target_pos - owner_pos;
+        MtVector3 vec_to_shl = shl_pos - owner_pos;
+        f32 inner = vec_to_target.normalizeFast().innerProduct(vec_to_shl.normalizeFast());
+        f32 angle = acosf(inner);
+        if (angle >= 1.308997f) {
+            return false;
         }
+        f32 length_to_target = vec_to_target.length();
+        f32 dis = length_to_target * sinf(angle);
+        if (dis > target_radius + check_dist_capsule) {
+            return false;
+        }
+        f32 cos_value = length_to_target * cosf(angle);
+    if (nDDOMath::Sq(cos_value) > (shl_pos - owner_pos).lengthSq() || cos_value < 0.0f) {
+        return false;
     }
+    return true;
 }
 
 bool isAIPawnActionIceSpear(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return ((t0 & 0xFFFFFFFEu) == 4150) && (t1 == 6);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_06) {
+        switch (act_no) {
+        case nHuman::ACT_JOB06_CUSTOM13_SHOT:
+        case nHuman::ACT_JOB06_CUSTOM13_SPEAR_POSE:
+            return true;
+        default:
+            break;
+        }
+    }
+    return false;
+}
+
+bool searchAIPawnIceSpear(MtTypedArray<uShlBase>& dst, uCharacter& owner) {
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB06_CS13, &dst, nullptr);
+    s32 start_idx = dst.length();
+    for (s32 i = start_idx; i > 0; i--) {
+        uShlBase* p_shl = dst[i - 1];
+        if (p_shl != nullptr) {
+            if (p_shl->getOwner() == &owner) {
+                continue;
+            }
+        }
+        dst.erase(i - 1);
+    }
+    return dst.length() != 0;
+}
+
+bool getTargetGoldBurstPos(MtVector3& tar_pos, cPawnActInterIO& param, uCharacter& owner) {
+    if (owner.getContextInterface().getJob() != nHuman::JOB_ID_09) {
         return false;
     }
+    if (!owner.isHuman()) {
+        return false;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(&owner);
+    if (pHuman->mpJob09 == nullptr) {
+        return false;
+    }
+    uShlAlchemy* pShl = nullptr;
+    if (param.mInParam.mTargetType == 2) {
+        u32 uid = param.mInParam.mTargetUID[0];
+        if (uid == 0) {
+            return false;
+        }
+        uBaseModel* pModel = nullptr;
+        if (sSetManager::getInstance() != nullptr) {
+            pModel = sSetManager::getInstance()->getLayoutUnit(uid);
+        }
+        if (pModel == nullptr) {
+            return false;
+        }
+        pShl = pHuman->mpJob09->getPawnTargetBurstShl(pModel);
+    } else if (param.mInParam.mTargetType == 3) {
+        cGeneralPoint* p_gp = param.mInParam.mTargetGeneralPoint[0];
+        if (p_gp == nullptr) {
+            return false;
+        }
+        pShl = pHuman->mpJob09->getPawnTargetBurstShl(p_gp);
+    } else {
+        return false;
+    }
+    if (pShl == nullptr) {
+        return false;
+    }
+    tar_pos = pShl->getWorldPos();
+    return true;
 }
 
-__attribute__((weak)) bool searchAIPawnIceSpear(MtTypedArray<uShlBase>& dst, uCharacter& owner) {
-    DDON_STUB("searchAIPawnIceSpear")
-    return {};
-}
-
-__attribute__((weak)) bool getTargetGoldBurstPos(MtVector3& tar_pos, cPawnActInterIO& param, uCharacter& owner) {
-    DDON_STUB("getTargetGoldBurstPos")
-    return {};
-}
-
-__attribute__((weak)) bool isAIPawnTargetCanYusaburi(uEnemy& enemy) {
-    DDON_STUB("isAIPawnTargetCanYusaburi")
-    return {};
+bool isAIPawnTargetCanYusaburi(uEnemy& enemy) {
+    cpAIPawnEmChecker* pEmChecker = enemy.mpAIPawnEmChecker;
+    if (pEmChecker == nullptr) {
+        return false;
+    }
+    MtTypedArray<cAIPawnEmNode> arr_em_node;
+    pEmChecker->getActiveAIPawnEmPrmNode(arr_em_node);
+    return pEmChecker->isWeakAttr(47);
 }
 
 bool isAIPawnTargetCanErosionRescue(uCharacter& owner) {
@@ -1900,14 +2971,106 @@ bool isArrowSetCustomSkill(cPawnActInterIO& param, uCharacter& owner) {
     return b2_0;
 }
 
-__attribute__((weak)) bool isDoActReceiveErosionRescue(cAITargetInfoArray* pParty, uDDOModel& owner, u32 level) {
-    DDON_STUB("isDoActReceiveErosionRescue")
-    return {};
+bool isDoActReceiveErosionRescue(cAITargetInfoArray* pParty, uDDOModel& owner, u32 level) {
+    if (pParty == nullptr) {
+        return false;
+    }
+    if (!owner.getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV1)
+        && !owner.getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV2)
+        && !owner.getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV3)) {
+        return false;
+    }
+    bool distanceCheck = false;
+    bool erosionPrioCheck = true;
+    u32 num = pParty->length();
+    for (u32 i = 0; i < num; i++) {
+        uCharacter* p_chara = pParty->getHitUnit<uCharacter>(i);
+        if (p_chara == nullptr) {
+            continue;
+        }
+        if (p_chara->getUnitParam() == owner.getUnitParam()) {
+            continue;
+        }
+        if (p_chara->getOcdCtrlPtr() == nullptr || owner.getOcdCtrlPtr() == nullptr) {
+            continue;
+        }
+        f32 targetDistance = 5000.0f;
+        if (level == 2) {
+            targetDistance = 1500.0f;
+        } else if (level != 3) {
+            targetDistance = 300.0f;
+        }
+        if ((p_chara->getWorldPos() - owner.getWorldPos()).length() < targetDistance) {
+            distanceCheck = true;
+        }
+        if (owner.getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV1)) {
+            if (p_chara->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV2)
+                || p_chara->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV3)) {
+                erosionPrioCheck = false;
+            }
+            if (p_chara->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV1)) {
+                if (p_chara->isPawn()) {
+                    if (!isReceiveErosionHighPrio(pParty, owner, level)) {
+                        erosionPrioCheck = false;
+                    }
+                } else {
+                    erosionPrioCheck = false;
+                }
+            }
+        } else if (owner.getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV2)) {
+            if (p_chara->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV3)) {
+                erosionPrioCheck = false;
+            }
+            if (p_chara->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV2)) {
+                if (p_chara->isPawn()) {
+                    if (!isReceiveErosionHighPrio(pParty, owner, level)) {
+                        erosionPrioCheck = false;
+                    }
+                } else {
+                    erosionPrioCheck = false;
+                }
+            }
+        } else if (owner.getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV3)) {
+            if (p_chara->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LV3)) {
+                if (p_chara->isPawn()) {
+                    if (!isReceiveErosionHighPrio(pParty, owner, level)) {
+                        erosionPrioCheck = false;
+                    }
+                } else {
+                    erosionPrioCheck = false;
+                }
+            }
+        }
+    }
+    if (distanceCheck && erosionPrioCheck) {
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isReceiveErosionHighPrio(cAITargetInfoArray* pParty, uDDOModel& owner, u32 level) {
-    DDON_STUB("isReceiveErosionHighPrio")
-    return {};
+bool isReceiveErosionHighPrio(cAITargetInfoArray* pParty, uDDOModel& owner, u32 level) {
+    u32 num = pParty->length();
+    bool ret = true;
+    for (u32 j = 0; j < num; j++) {
+        uCharacter* p_chara = pParty->getHitUnit<uCharacter>(j);
+        if (p_chara == nullptr) {
+            continue;
+        }
+        if (p_chara->getUnitParam() == owner.getUnitParam()) {
+            continue;
+        }
+        if (p_chara->getOcdCtrlPtr() == nullptr || owner.getOcdCtrlPtr() == nullptr) {
+            continue;
+        }
+        if (isSameBadStatus(owner, *p_chara, nObjCondition::OCD_BAD_EROSION_LV1)
+            || isSameBadStatus(owner, *p_chara, nObjCondition::OCD_BAD_EROSION_LV2)
+            || isSameBadStatus(owner, *p_chara, nObjCondition::OCD_BAD_EROSION_LV3)) {
+            if (owner.getUnitParam() < p_chara->getUnitParam()) {
+                ret = false;
+            }
+        }
+    }
+    return ret;
 }
 
 bool isSameBadStatus(uDDOModel& mod1, uDDOModel& mod2, nObjCondition::OCD_BAD_TYPE type) {
@@ -1917,9 +3080,18 @@ bool isSameBadStatus(uDDOModel& mod1, uDDOModel& mod2, nObjCondition::OCD_BAD_TY
     return false;
 }
 
-__attribute__((weak)) bool isAIPawnEnableReqBoost(uDDOModel& target) {
-    DDON_STUB("isAIPawnEnableReqBoost")
-    return {};
+bool isAIPawnEnableReqBoost(uDDOModel& target) {
+    if (target.isHuman()) {
+        uHuman* p_hu = static_cast<uHuman*>(&target);
+        if (p_hu->getJob() == nHuman::JOB_ID_10 && !p_hu->mpJob10->isBoosting()) {
+            if (p_hu->mpJob10->canReqBoost()
+                && p_hu->isObjStatus(1)
+                && nHumanActUtility::cheakSequence(*p_hu, nHuman::SEQ_C_MOVE, nHuman::SEQ_PAGE_CANCEL_SEQ, MOT_BASE)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 bool isAIPawnSupBoosting(uDDOModel& target) {
@@ -1946,14 +3118,22 @@ bool isAIPawnAtBoosting(uDDOModel& target) {
     return false;
 }
 
-__attribute__((weak)) bool isAIPawnOnActiveNormalSupport(uCharacter& target) {
-    DDON_STUB("isAIPawnOnActiveNormalSupport")
-    return {};
+bool isAIPawnOnActiveNormalSupport(uCharacter& target) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_NORMAL_SUPPORT, &shl_array, &target);
+    if (shl_array.length() != 0) {
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnOnActiveNormalSupportBoost(uCharacter& target) {
-    DDON_STUB("isAIPawnOnActiveNormalSupportBoost")
-    return {};
+bool isAIPawnOnActiveNormalSupportBoost(uCharacter& target) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_NORMAL_SUPPORT_BOOST, &shl_array, &target);
+    if (shl_array.length() != 0) {
+        return true;
+    }
+    return false;
 }
 
 bool isAIPawnSpiritBarrierCharged(uCharacter& target) {
@@ -1996,40 +3176,100 @@ bool isAIPawnEnablImpactForce(uCharacter& target) {
     return false;
 }
 
-__attribute__((weak)) bool isAIPawnNearEnemy(uCharacter& target, cPawnActInterIO& param, f32 range) {
-    DDON_STUB("isAIPawnNearEnemy")
-    return {};
+bool isAIPawnNearEnemy(uCharacter& target, cPawnActInterIO& param, f32 range) {
+    cAITargetInfo* p_near = param.getNearEnemyTargetInfo(target.getWorldPos(), range);
+    if (p_near != nullptr) {
+        return nDDOMath::getLengthXZ(target.getWorldPos(), p_near->getTargetUnit<uDDOModel>()->getWorldPos()) == 0.0f;
+    }
+    return true;
 }
 
 bool isAIPawnActionAreaSupport(uCharacter& owner) {
-    // Approximate from the ELF
-    if (owner.getActMgrPtr() != nullptr) {
-        u32 t0 = owner.getActMgrPtr()->getActionNo();
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
-        return (t1 == 10) && ((t0 - 4126u) <= 2u);
-    } else {
-        u8 t1 = cContextInterface::getJob(reinterpret_cast<const cContextInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&owner) + 8104)));
+    cContextInterface& context = owner.getContextInterface();
+    u32 act_no = getAIOwnerActionNo(owner);
+    if (context.getJob() == nHuman::JOB_ID_10) {
+        switch (act_no) {
+        case nHuman::ACT_JOB10_CUSTOM08:
+        case nHuman::ACT_JOB10_CUSTOM08_SHOT_PRE:
+        case nHuman::ACT_JOB10_CUSTOM08_SHOT:
+            return true;
+        default:
+            break;
+        }
+    }
+    return false;
+}
+
+bool isAIPawnStateCheckJob10CS07(uCharacter& target) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_CS07_CONST_BOOST, &shl_array, nullptr);
+    if (shl_array.length() == 0) {
         return false;
     }
+    u32 num = shl_array.length();
+    for (u32 i = 0; i < num; i++) {
+        uShlBase* p_shl = shl_array[i];
+        if (p_shl == nullptr) {
+            continue;
+        }
+        uShlFollowMove* p_shl_follow = static_cast<uShlFollowMove*>(p_shl->cast(uShlFollowMove::DTI));
+        if (p_shl_follow == nullptr) {
+            continue;
+        }
+        const uDDOModel* p_hit_target = p_shl_follow->getConstOwner();
+        if (&target == p_hit_target) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool isAIPawnStateCheckJob10CS07(uCharacter& target) {
-    DDON_STUB("isAIPawnStateCheckJob10CS07")
-    return {};
-}
-
-__attribute__((weak)) bool isAIPawnTargetFollowMoveShlConst(uCharacter& target, const u32 shl_id) {
-    DDON_STUB("isAIPawnTargetFollowMoveShlConst")
-    return {};
+bool isAIPawnTargetFollowMoveShlConst(uCharacter& target, const u32 shl_id) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(static_cast<nShlBase::SHL_ID>(shl_id), &shl_array, nullptr);
+    if (shl_array.length() == 0) {
+        return false;
+    }
+    for (u32 i = 0; i < shl_array.length(); i++) {
+        uShlBase* pShl = shl_array.at(i);
+        if (pShl == nullptr) {
+            continue;
+        }
+        uShlFollowMove* p_shl_follow = static_cast<uShlFollowMove*>(pShl->cast(uShlFollowMove::DTI));
+        if (p_shl_follow == nullptr) {
+            continue;
+        }
+        const uDDOModel* p_hit_target = p_shl_follow->getConstOwner();
+        if (&target == p_hit_target) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool isAIPawnInBadStatusZone(uHuman& target) {
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(&target) + 13736)) & 2) >> 1);
 }
 
-__attribute__((weak)) bool isAIPawnIsInTarasukuSBCArea(uDDOModel& owner, f32 distance) {
-    DDON_STUB("isAIPawnIsInTarasukuSBCArea")
-    return {};
+bool isAIPawnIsInTarasukuSBCArea(uDDOModel& owner, f32 distance) {
+    MtVector3 pos = owner.getWorldPos();
+    for (u32 i = 0; i < sEnemyManager::getInstance()->getUnitNum(); i++) {
+        uDDOModel* pEm = sEnemyManager::getInstance()->getUnit<uDDOModel>(i);
+        if (pEm == nullptr) {
+            continue;
+        }
+        if (isAIPawnTargetTarasukuSBCOn(*pEm)) {
+            if (distance < 0.0f) {
+                return true;
+            }
+            MtVector3 tmp = pEm->getWorldPos() - pos;
+            tmp.y = 0.0f;
+            if (tmp.lengthSq() < nDDOMath::Sq(distance)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 bool isAIPawnTargetTarasukuSBCOn(uDDOModel& target) {
@@ -2040,24 +3280,177 @@ bool isAIPawnTargetTarasukuSBCOn(uDDOModel& target) {
     }
 }
 
-__attribute__((weak)) bool convertAIPawnActGroupToOcd(const cAIPawnActionGroupFlag& actGroup, cAIPawnOcdArray& ocdArray) {
-    DDON_STUB("convertAIPawnActGroupToOcd")
-    return {};
+bool convertAIPawnActGroupToOcd(const cAIPawnActionGroupFlag& actGroup, cAIPawnOcdArray& ocdArray) {
+    ocdArray.fill(0);
+    u32 ocd_index = 0;
+    if (actGroup.checkOr(6, 19)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SPREAD;
+    }
+    if (actGroup.checkOr(7, 20)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_FREEZE;
+    }
+    if (actGroup.checkOr(8, 21)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_ELECTRIC;
+    }
+    if (actGroup.checkOr(9, 22)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_HOLY_ABSORP;
+    }
+    if (actGroup.checkOr(10, 23)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_BLIND;
+    }
+    if (actGroup.check(11)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_POISON;
+    }
+    if (actGroup.check(12)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SLOW;
+    }
+    if (actGroup.check(13)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SLEEP;
+    }
+    if (actGroup.check(14)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_FAINT;
+    }
+    if (actGroup.check(15)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SEAL;
+    }
+    if (actGroup.check(16)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SOFT_BODY;
+    }
+    if (actGroup.check(17)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_STONE;
+    }
+    if (actGroup.check(18)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_GOLD;
+    }
+    return ocd_index != 0;
 }
 
-__attribute__((weak)) bool convertAIPawnActGroupOCDToOcd(const cAIPawnActionGroupFlag& actGroup, cAIPawnOcdArray& ocdArray) {
-    DDON_STUB("convertAIPawnActGroupOCDToOcd")
-    return {};
+bool convertAIPawnActGroupOCDToOcd(const cAIPawnActionGroupFlag& actGroup, cAIPawnOcdArray& ocdArray) {
+    ocdArray.fill(0);
+    u32 ocd_index = 0;
+    if (actGroup.check(19)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SPREAD;
+    }
+    if (actGroup.check(20)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_FREEZE;
+    }
+    if (actGroup.check(21)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_ELECTRIC;
+    }
+    if (actGroup.check(22)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_HOLY_ABSORP;
+    }
+    if (actGroup.check(23)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_BLIND;
+    }
+    if (actGroup.check(11)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_POISON;
+    }
+    if (actGroup.check(12)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SLOW;
+    }
+    if (actGroup.check(13)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SLEEP;
+    }
+    if (actGroup.check(14)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_FAINT;
+    }
+    if (actGroup.check(15)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SEAL;
+    }
+    if (actGroup.check(16)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_SOFT_BODY;
+    }
+    if (actGroup.check(17)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_STONE;
+    }
+    if (actGroup.check(18)) {
+        ocdArray[ocd_index++] = nObjCondition::OCD_BAD_GOLD;
+    }
+    return ocd_index != 0;
 }
 
-__attribute__((weak)) s32 calcOcdPriority(uCharacter& target, const cAIPawnOcdArray& ocdArray) {
-    DDON_STUB("calcOcdPriority")
-    return {};
+s32 calcOcdPriority(uCharacter& target, const cAIPawnOcdArray& ocdArray) {
+    s32 result_prio = -99;
+    for (u32 i = 0; i < 16; i++) {
+        u32 ocd_uid = ocdArray[i];
+        if (ocd_uid == 0) {
+            continue;
+        }
+        s32 ocd_prio = 0;
+        cpOcdCtrl* p_ocd_ctrl = target.getOcdCtrlPtr();
+        if (p_ocd_ctrl->isOcdActive(ocd_uid)) {
+            continue;
+        }
+        cOcdImmuneParam* pImmuneParam = p_ocd_ctrl->getImmuneParam(ocd_uid);
+        if (pImmuneParam == nullptr) {
+            continue;
+        }
+        switch (pImmuneParam->getImmuneLv()) {
+        case 0:
+            ocd_prio = 3;
+            break;
+        case 1:
+            ocd_prio = -2;
+            break;
+        case 2:
+            ocd_prio = -4;
+            break;
+        default:
+            ocd_prio = -6;
+            break;
+        }
+        u32 per = 0;
+        f32 cur = p_ocd_ctrl->getOcdEndurance(ocd_uid);
+        f32 max = p_ocd_ctrl->getOcdEnduranceMax(ocd_uid);
+        if (max > 0.0f) {
+            per = static_cast<u32>((1.0f - cur / max) * 100.0f);
+            per /= 25;
+        }
+        switch (per) {
+        case 0:
+            break;
+        case 1:
+            ocd_prio += 1;
+            break;
+        case 2:
+            ocd_prio += 3;
+            break;
+        default:
+            ocd_prio += 5;
+            break;
+        }
+        if (result_prio < ocd_prio) {
+            result_prio = ocd_prio;
+        }
+    }
+    return result_prio;
 }
 
-__attribute__((weak)) bool isEndPawnTalkWithPl(uDDOModel& pawn, uDDOModel& player) {
-    DDON_STUB("isEndPawnTalkWithPl")
-    return {};
+bool isEndPawnTalkWithPl(uDDOModel& pawn, uDDOModel& player) {
+    if (sSoundManager::getInstance()->getBattleState() == sBattleState::SYS_STATE_BATTLE) {
+        return true;
+    }
+    if (!nDDOMath::isInSide(pawn.getWorldPos(), player.getWorldPos(), sAIPawnSys::getInstance()->getPawnPrmF32("PAWN_TALK_MAX_DISTANCE", 600.0f), -1.0f)) {
+        return true;
+    }
+    if (isAIDeadCharacter(pawn)) {
+        return true;
+    }
+    if (isAIDeadCharacter(player)) {
+        return true;
+    }
+    if (isAIPawnDamageAction(pawn)) {
+        return true;
+    }
+    u32 act_no = getAIOwnerActionNo(pawn);
+    if (act_no == nHuman::ACT_HUGEBLE || act_no == nHuman::ACT_HUGEBLE_DOWN) {
+        return true;
+    }
+    if (pawn.isObjStatus(0x200)) {
+        return true;
+    }
+    return false;
 }
 
 void requestPawnTalkWithPl(uDDOModel& pawn, uDDOModel& player) {
@@ -2130,5 +3523,9 @@ void endPawnTalkWithPl(uDDOModel& pawn, uDDOModel& player) {
         return;
     }
     pawn.getActMgrPtr()->endActionNoSend();
+}
+
+const MtDTI& cPawnEnableArea::getDTI() const {
+    return cPawnEnableArea::DTI;
 }
 

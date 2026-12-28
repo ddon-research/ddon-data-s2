@@ -95,6 +95,19 @@ inline void* uGUIShakeStick::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sSavedataExt.h"
+
+inline void uGUIShakeStick::setActPltType(u8 actPltType) {
+    mActPltType = actPltType;
+    const u32 seq_id = mActPltType == 0 ? 1 : 1000002;
+    if (seq_id != cGUIUtility::getSequenceId(mpInstAnim_lever)) {
+        setSequenceId(mpInstAnim_lever, seq_id, true);
+    }
+}
+
+inline void uGUIShakeStick::updateActPltType() {
+    setActPltType(static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType);
+}
 
 inline MtAllocator* uGUIShakeStick::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIShakeStick::DTI);

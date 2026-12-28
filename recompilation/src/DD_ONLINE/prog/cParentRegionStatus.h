@@ -149,6 +149,25 @@ inline nRegionStatus::REGION_REGENERATE_PRIORITY cParentRegionStatus::getRegener
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rRegionBreakInfo.h"
+
+inline cBlowShrinkInfo* cParentRegionStatus::getShrinkInfo() {
+    return &mShrinkInfo;
+}
+
+inline void cParentRegionStatus::setRegionBreakInfo(rRegionBreakInfo* pRes) {
+    if (mpRegionBreakInfo == pRes) {
+        return;
+    }
+    if (mpRegionBreakInfo != nullptr) {
+        mpRegionBreakInfo->release();
+        mpRegionBreakInfo = nullptr;
+    }
+    mpRegionBreakInfo = pRes;
+    if (mpRegionBreakInfo != nullptr) {
+        mpRegionBreakInfo->addRef();
+    }
+}
 
 inline MtAllocator* cParentRegionStatus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cParentRegionStatus::DTI);

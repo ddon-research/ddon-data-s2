@@ -169,8 +169,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rTbl2Base::getDTI() const {
-    return rTbl2Base::DTI;
+inline rTbl2Base::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTbl2Base::MyDTI rTbl2Base::DTI("rTbl2Base", &::cResource::DTI, 112ul, 0u, 0u);
+
+MtObject* rTbl2Base::MyDTI::newInstance() const {
+    return new (16u) rTbl2Base;
 }
 
 void rTbl2Base::operator delete(void* p_addr) {
@@ -184,12 +188,8 @@ void rTbl2Base::readDataValue(MtDataReader& r, u32& data) {
     nDDOIO::readData(r, data);
 }
 
-inline rTbl2Base::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTbl2Base::MyDTI rTbl2Base::DTI("rTbl2Base", &::cResource::DTI, 112ul, 0u, 0u);
-
-MtObject* rTbl2Base::MyDTI::newInstance() const {
-    return new (16u) rTbl2Base;
+const MtDTI& rTbl2Base::getDTI() const {
+    return rTbl2Base::DTI;
 }
 
 template nJobParam::cJobInfo* rTbl2<nJobParam::cJobInfo>::getData(unsigned int);

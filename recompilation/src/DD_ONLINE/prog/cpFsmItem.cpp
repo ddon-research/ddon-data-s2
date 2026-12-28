@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpFsmItem::getDTI() const {
-    return cpFsmItem::DTI;
+inline cpFsmItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpFsmItem::MyDTI cpFsmItem::DTI("cpFsmItem", &::cpComponent::DTI, 104ul, 0u, 0u);
+
+MtObject* cpFsmItem::MyDTI::newInstance() const {
+    return new (16u) cpFsmItem;
 }
 
 void* cpFsmItem::operator new(size_t sz, u32 align) {
@@ -42,17 +46,33 @@ cpFsmItem::~cpFsmItem() {
     mpItem = nullptr;
 }
 
-void cpFsmItem::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
-}
-
 void cpFsmItem::setup() {
     this->cpComponent::setup();
     if (mpModel == nullptr) {
         return;
     }
     mpModel->after.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpFsmItem::after, "");
+}
+
+void cpFsmItem::after() {
+    if (mpItem != nullptr) {
+        const MtDTI& t0 = mpItem->getDTI();
+        MT_CTSTR v0_1 = uWeapon::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                if (mpItem != nullptr) {
+                    static_cast<uWeapon*>(mpItem)->callbackUpdateMatrix();
+                }
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 void cpFsmItem::move() {
@@ -82,32 +102,6 @@ void cpFsmItem::updatePtr() {
     mpItem = nullptr;
 }
 
-void cpFsmItem::after() {
-    if (mpItem != nullptr) {
-        const MtDTI& t0 = mpItem->getDTI();
-        MT_CTSTR v0_1 = uWeapon::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                if (mpItem != nullptr) {
-                    static_cast<uWeapon*>(mpItem)->callbackUpdateMatrix();
-                }
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void cpFsmItem::createProperty(MtPropertyList& s) {
-    this->cpComponent::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpItem", reinterpret_cast<MtObject* *>(&mpItem), 0u, 0u);
-}
-
 uWeapon* cpFsmItem::getFsmItem() {
     uDDOModel* v2_0;
     if (mpItem == nullptr) {
@@ -132,6 +126,11 @@ uWeapon* cpFsmItem::getFsmItem() {
         v2_0 = mpItem;
     }
     return static_cast<uWeapon*>(v2_0);
+}
+
+void cpFsmItem::createProperty(MtPropertyList& s) {
+    this->cpComponent::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpItem", reinterpret_cast<MtObject* *>(&mpItem), 0u, 0u);
 }
 
 void cpFsmItem::setFsmItem(u16 item) {
@@ -161,9 +160,29 @@ void cpFsmItem::setFsmItem(u16 item) {
     }
 }
 
-__attribute__((weak)) void cpFsmItem::setItemMyRoom(u16 item) {
-    DDON_STUB("cpFsmItem::setItemMyRoom")
-    /* stub */
+void cpFsmItem::setItemMyRoom(u16 item) {
+    if (mHaveItem == item) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    killFsmItem();
+    if (item != 0) {
+        uWeapon* pItem = uWeapon::createWeaponModel(static_cast<nWeapon::NPC_ITEM_INDEX>(item), mpModel);
+        if (pItem != nullptr) {
+            pItem->setDDOModelFlag(2);
+            MtString search;
+            search.format("RES_ID_OM%s_LMT", pItem->getName() + 2);
+            rMotionList* pMotion = static_cast<rMotionList*>(sArchiveManager::getInstance()->createRes("MyRoom", search, 1, false));
+            if (pMotion != nullptr) {
+                pItem->setMotionList(pMotion, 0);
+                pMotion->release();
+            }
+        }
+        setFsmItem(pItem);
+    }
+    mHaveItem = item;
 }
 
 void cpFsmItem::setItemMotion(u16 motion) {
@@ -188,11 +207,12 @@ void cpFsmItem::setDispItem(bool disp) {
     mpItem->callbackChangeVisibleTrueToFalse();
 }
 
-inline cpFsmItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cpFsmItem::getDTI() const {
+    return cpFsmItem::DTI;
+}
 
-cpFsmItem::MyDTI cpFsmItem::DTI("cpFsmItem", &::cpComponent::DTI, 104ul, 0u, 0u);
-
-MtObject* cpFsmItem::MyDTI::newInstance() const {
-    return new (16u) cpFsmItem;
+void cpFsmItem::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

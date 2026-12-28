@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sResourceExt::getDTI() const {
-    return sResourceExt::DTI;
+inline sResourceExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sResourceExt::MyDTI sResourceExt::DTI("sResourceExt", &::sResource::DTI, 0x4A1D0ul, 0u, 0u);
+
+MtObject* sResourceExt::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(sResourceExt::DTI)->memAlloc(sizeof(sResourceExt), 16u, sResourceExt::DTI.getID())) sResourceExt(0x1000000u);
 }
 
 void* sResourceExt::operator new(size_t sz, u32 align) {
@@ -31,14 +35,16 @@ sResourceExt::sResourceExt(u32 ringbufsize) : sResource(ringbufsize) {
 sResourceExt::~sResourceExt() {
 }
 
-__attribute__((weak)) cResource* sResourceExt::create(MT_CTSTR path, const MtDTI* pbase, u32 mode) {
-    DDON_STUB("sResourceExt::create")
-    return nullptr;
+cResource* sResourceExt::create(const MtDTI& dti, MT_CTSTR path, u32 mode) {
+    cResource* rsrc = sResource::create(dti, path, mode);
+    blockOnUnsafeRequest(rsrc, mode);
+    return rsrc;
 }
 
-__attribute__((weak)) cResource* sResourceExt::create(const MtDTI& dti, MT_CTSTR path, u32 mode) {
-    DDON_STUB("sResourceExt::create")
-    return nullptr;
+cResource* sResourceExt::create(MT_CTSTR path, const MtDTI* pbase, u32 mode) {
+    cResource* rsrc = sResource::create(path, pbase, mode);
+    blockOnUnsafeRequest(rsrc, mode);
+    return rsrc;
 }
 
 cResource* sResourceExt::create(MtStream& in, const MtDTI& dti, MT_CTSTR path, cResource::QUALITY quality) {
@@ -92,11 +98,7 @@ MtUI* sResourceExt::createUI(MtProperty& prop) {
 void sResourceExt::onLoadListAppend() {
 }
 
-inline sResourceExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sResourceExt::MyDTI sResourceExt::DTI("sResourceExt", &::sResource::DTI, 0x4A1D0ul, 0u, 0u);
-
-MtObject* sResourceExt::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(sResourceExt::DTI)->memAlloc(sizeof(sResourceExt), 16u, sResourceExt::DTI.getID())) sResourceExt(0x1000000u);
+const MtDTI& sResourceExt::getDTI() const {
+    return sResourceExt::DTI;
 }
 

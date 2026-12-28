@@ -138,6 +138,12 @@ T* cGeneralPointIterator::getGpCast() {
     return static_cast<T*>(p_ptr->cast(T::DTI));
 }
 
+template <typename T>
+T* sGeneralPoint::createPoint() {
+    return static_cast<T*>(createPoint(T::DTI));
+}
+
+#include <stdlib.h>
 inline cGeneralPointIterator::cGeneralPointIterator() : mCurIdx(0), mpOwner(nullptr), mpOwnerDTI(nullptr), mObjectID(0) {
 }
 
@@ -147,6 +153,44 @@ inline cGpCategoryFlag& cGeneralPointIterator::categoryFlag() {
 
 inline void cGeneralPointIterator::setObjectID(s32 id) {
     mObjectID = id;
+}
+
+inline void cGeneralPointIterator::setOwner(const MtObject* pOwner) {
+    // unproven
+    mpOwner = pOwner;
+}
+
+inline void cGeneralPointIterator::setOwnerDTI(const MtDTI* pDti) {
+    // unproven
+    mpOwnerDTI = pDti;
+}
+
+inline s32 sGeneralPoint::findEnableGeneralPoint(s32 beginIdx, bool enable) {
+    s32 ref_num = mPointRefNum;
+    for (s32 i = beginIdx; i < ref_num; i++) {
+        cGeneralPoint* p_gp = mPointRefArray[i];
+        if (enable) {
+            if (p_gp != nullptr && !p_gp->mKillReq) {
+                return i;
+            }
+        } else {
+            if (p_gp == nullptr || p_gp->mKillReq) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+inline s32 sGeneralPoint::findEnableGeneralPointPtr(s32 beginIdx, bool enable) {
+    s32 ref_num = mPointPtrNum;
+    for (s32 i = beginIdx; i < ref_num; i++) {
+        cGeneralPointPtr* p_gp_ptr = mPointPtrArray[i];
+        if ((p_gp_ptr != nullptr) == enable) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 inline s32 sGeneralPoint::getCategoryEndIdx(s32 category) const {
@@ -165,7 +209,35 @@ inline cGeneralPoint* sGeneralPoint::getGeneralPoint(s32 idx) {
 }
 
 inline s32 sGeneralPoint::getGeneralPointNum() const {
+    // unproven
     return mPointRefNum;
+}
+
+inline void sGeneralPoint::updateGeneralPointDelete() {
+    s32 del_idx = findEnableGeneralPoint(0, false);
+    while (del_idx >= 0) {
+        if (mPointRefArray[del_idx] != nullptr) {
+            delete mPointRefArray[del_idx];
+            mPointRefArray[del_idx] = nullptr;
+        }
+        del_idx = findEnableGeneralPoint(del_idx + 1, false);
+    }
+}
+
+inline void sGeneralPoint::updateGeneralPointSort() {
+    qsort(mPointRefArray.elems, mPointRefNum, sizeof(cGeneralPoint*), sortDataFunc);
+    for (u32 i = 0; i < 32; i++) {
+        mPointRefEnd[i] = -1;
+    }
+    s32 ref_num = mPointRefNum;
+    for (s32 i = 0; i < ref_num; i++) {
+        cGeneralPoint* p_gp = mPointRefArray[i];
+        if (p_gp != nullptr) {
+            if (p_gp->mCategory < 32) {
+                mPointRefEnd[p_gp->mCategory] = i;
+            }
+        }
+    }
 }
 
 inline MtAllocator* sGeneralPoint::getAllocator() {

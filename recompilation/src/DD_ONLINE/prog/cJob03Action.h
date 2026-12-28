@@ -787,14 +787,129 @@ inline void* cJob03Custom13Atk::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline MtAllocator* cJob03Custom14AttackBase<cHumanCustomBase>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob03Custom14AttackBase<cHumanCustomBase>::DTI);
+}
+
+inline void* cJob03Custom14AttackBase<cHumanCustomBase>::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob03Custom14AttackBase<cHumanCustomBase>::DTI.::MtDTI::getID());
+}
+
+inline cJob03Custom14AttackBase<cHumanCustomBase>::cJob03Custom14AttackBase() {
+    mFlgClimb = false;
+    mChargeLv = 0;
+}
+
 inline cJob03Custom14AttackBase<cJob03ClimbBase>::cJob03Custom14AttackBase() {
     this->mFlgClimb = false;
     this->mChargeLv = 0;
 }
 
+inline MtAllocator* cJob03Custom14LoopBase<cHumanCustomBase>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob03Custom14LoopBase<cHumanCustomBase>::DTI);
+}
+
+inline void* cJob03Custom14LoopBase<cHumanCustomBase>::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob03Custom14LoopBase<cHumanCustomBase>::DTI.::MtDTI::getID());
+}
+
+inline cJob03Custom14LoopBase<cHumanCustomBase>::cJob03Custom14LoopBase() {
+    mTurnStart = false;
+    mFlgClimb = false;
+    mRendaStart = false;
+    mMaxLevel = 0;
+    mNeedCount = 0;
+    mWazaTimeMax = 0.0f;
+    mWazaTime = 0.0f;
+    mTurnResult = MtVector3::Zero;
+    mCatchAction = false;
+    mSyncTimer = 0.0f;
+    mRestartRenda = -1;
+}
+
+inline void cJob03Custom14LoopBase<cHumanCustomBase>::setLoopMotion(const u32 level) {
+    static const u32 motion_no[4][2][2] = {
+        {
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV1_BEGIN_UP, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV1_BEGIN_UP },
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV1_BEGIN_DN, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV1_BEGIN_DN },
+        },
+        {
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV2_UP, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV2_UP },
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV2_DN, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV2_DN },
+        },
+        {
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV3_UP, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV3_UP },
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV3_DN, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV3_DN },
+        },
+        {
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV3_UP, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV3_UP },
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV3_DN, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV3_DN },
+        },
+    };
+    if (level < 4) {
+        u32 index = mFlgClimb ? 1 : 0;
+        if (mpHuman->getMotionNo(MOT_BASE) != motion_no[level][1][index]) {
+            mpHuman->setDDOMotion(MOT_BASE, motion_no[level][1][index], true, 0, -1.0f, 0.0f, 1.0f);
+            mpHuman->setDDOMotion(MOT_BLEND1, motion_no[level][0][index], true, 0, -1.0f, 0.0f, 1.0f);
+        }
+    }
+}
+
+inline void cJob03Custom14LoopBase<cJob03ClimbBase>::setLoopMotion(const u32 level) {
+    static const u32 motion_no[4][2][2] = {
+        {
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV1_BEGIN_UP, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV1_BEGIN_UP },
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV1_BEGIN_DN, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV1_BEGIN_DN },
+        },
+        {
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV2_UP, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV2_UP },
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV2_DN, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV2_DN },
+        },
+        {
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV3_UP, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV3_UP },
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV3_DN, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV3_DN },
+        },
+        {
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV3_UP, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV3_UP },
+            { nHuman::MOT_JOB03_CUSTOM14_LAND_LV3_DN, nHuman::MOT_JOB03_CUSTOM14_CLIMB_LV3_DN },
+        },
+    };
+    if (level < 4) {
+        u32 index = mFlgClimb ? 1 : 0;
+        if (mpHuman->getMotionNo(MOT_BASE) != motion_no[level][1][index]) {
+            mpHuman->setDDOMotion(MOT_BASE, motion_no[level][1][index], true, 0, -1.0f, 0.0f, 1.0f);
+            mpHuman->setDDOMotion(MOT_BLEND1, motion_no[level][0][index], true, 0, -1.0f, 0.0f, 1.0f);
+        }
+    }
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline cJob03Custom13::cJob03Custom13() {
+    mIsBtnOn = false;
+}
+
+inline MtAllocator* cJob03Custom13::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob03Custom13::DTI);
+}
+
+inline void* cJob03Custom13::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob03Custom13::DTI.::MtDTI::getID());
+}
+
+inline cJob03Custom13Atk::cJob03Custom13Atk() {
+    mIsBtnOn = false;
+}
+
+inline MtAllocator* cJob03Custom13Atk::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob03Custom13Atk::DTI);
+}
+
+inline void* cJob03Custom13Atk::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob03Custom13Atk::DTI.::MtDTI::getID());
+}
 
 inline void* cBowAttackKick::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cBowAttackKick::DTI)->memAlloc(sz, align, ::cBowAttackKick::DTI.::MtDTI::getID());

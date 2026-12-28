@@ -537,6 +537,19 @@ inline void* cPrim::getMetaData(const nPrim::Material& mat) {
     return nullptr;
 }
 
+inline s32 cPrim::setFresnel(f32 factor, f32 bias, f32 refl_coef) {
+    // unproven
+    nPrim::MetaDataFresnel* pdata = static_cast<nPrim::MetaDataFresnel*>(getCDraw()->allocBuf(sizeof(nPrim::MetaDataFresnel)));
+    if (pdata != nullptr) {
+        pdata->factor = factor;
+        pdata->bias = bias;
+        pdata->refl_coef = refl_coef;
+        mMetaData.p_data[nPrim::METADATA_FRESNEL] = pdata;
+        mMetaDataChanged = true;
+    }
+    return 0;
+}
+
 inline s32 cPrim::setLensFlare(const MtVector3& wpos, f32 radius, f32 scl_limit, f32 radial_dist, f32 min_int, f32 max_int) {
     nPrim::MetaDataLensFlare* pdata = static_cast<nPrim::MetaDataLensFlare*>(getCDraw()->allocBuf(sizeof(nPrim::MetaDataLensFlare)));
     if (pdata != nullptr) {
@@ -580,6 +593,20 @@ inline s32 cPrim::setLvCorrection(f32 lv_min, f32 lv_max, s32 atten, MtFloat3 co
 
 inline void cPrim::setTagMemory(u32 n_tags, cPrimTagList::PrimTag* p_tag, cPrimTagList::IndexTag* p_itag) {
     mpPrimTagList->assignTags(n_tags, p_tag, p_itag);
+}
+
+inline u32 cPrim::setTexture(rTexture* p_bm, rTexture* p_nm, rTexture* p_mm, rTexture* p_am) {
+    // unproven
+    mTexture.flags = nPrim::Texture::RESOURCE_TEXBASE;
+    if (p_nm != nullptr) { mTexture.flags |= nPrim::Texture::RESOURCE_NORMAL; }
+    if (p_mm != nullptr) { mTexture.flags |= nPrim::Texture::RESOURCE_MASK; }
+    if (p_am != nullptr) { mTexture.flags |= nPrim::Texture::RESOURCE_ALPHA; }
+    mTexture.p_base = p_bm;
+    mTexture.p_normal = p_nm;
+    mTexture.p_mask = p_mm;
+    mTexture.p_alpha = p_am;
+    mCurrentTexHandle = mTexHandle.registerTexHandle(mTexture);
+    return mCurrentTexHandle;
 }
 
 inline u32 cPrim::setTexture(nDraw::Texture* p_tb, rTexture* p_nm, rTexture* p_mm, rTexture* p_am) {

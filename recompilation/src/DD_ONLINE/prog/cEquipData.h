@@ -475,6 +475,15 @@ inline nEquipDataJewelry::cJewelryData::cJewelryData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cEquipData::checkEquipCategory(nCharacterData::EQUIP_SLOT_TYPE category) {
+    for (u32 index = 0; index < 15; index++) {
+        if (mEquipTbl[index] == category) {
+            return true;
+        }
+    }
+    return false;
+}
+
 inline u32 cEquipData::getArrowEquip(nCharacterData::ARROW_EQUIP index) const {
     return mArrowEquip[index - 1];
 }
@@ -483,16 +492,306 @@ inline u8 cEquipData::getArrowNum() const {
     return static_cast<u8>(mKindParamU8[3]);
 }
 
+inline u32 cEquipData::getAttack() const {
+    return mStAttack;
+}
+
+inline u8 cEquipData::getAwakeParam() const {
+    return mAwakeParam;
+}
+
+inline s16 cEquipData::getBlindDef() const {
+    // unproven
+    return mKindParamS8[3];
+}
+
+inline u32 cEquipData::getBlindSav() const {
+    return mKindParamU16[3];
+}
+
+inline u32 cEquipData::getChanceNum() const {
+    // unproven
+    return mStChanceNum;
+}
+
+inline s16 cEquipData::getCrossDef() const {
+    // unproven
+    return mKindParamS8[13];
+}
+
+inline u32 cEquipData::getCrossSav() const {
+    // unproven
+    return mKindParamU16[13];
+}
+
+inline s16 cEquipData::getCurseDef() const {
+    // unproven
+    return mKindParamS8[15];
+}
+
+inline u32 cEquipData::getDefense() const {
+    // unproven
+    return mStDefense;
+}
+
 inline bool cEquipData::getEquipCondition(u8 category) {
     return mIsEquipCondition[convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))];
+}
+
+inline s16 cEquipData::getErosionDef() const {
+    // unproven
+    return mKindParamS8[25];
+}
+
+inline u32 cEquipData::getFallAttackSav() const {
+    // unproven
+    return mKindParamU16[19];
+}
+
+inline s16 cEquipData::getFallBlindDef() const {
+    // unproven
+    return mKindParamS8[20];
+}
+
+inline u32 cEquipData::getFallBlindSav() const {
+    // unproven
+    return mKindParamU16[18];
+}
+
+inline u32 cEquipData::getFallDefSav() const {
+    return mKindParamU16[20];
+}
+
+inline s16 cEquipData::getFallDefenceDef() const {
+    // unproven
+    return mKindParamS8[22];
+}
+
+inline s16 cEquipData::getFallFireDef() const {
+    // unproven
+    return mKindParamS8[16];
+}
+
+inline u32 cEquipData::getFallFireSav() const {
+    return mKindParamU16[14];
+}
+
+inline s16 cEquipData::getFallIceDef() const {
+    // unproven
+    return mKindParamS8[17];
+}
+
+inline u32 cEquipData::getFallIceSav() const {
+    return mKindParamU16[15];
+}
+
+inline s16 cEquipData::getFallMagicAttackDef() const {
+    // unproven
+    return mKindParamS8[23];
+}
+
+inline u32 cEquipData::getFallMagicDefSav() const {
+    return mKindParamU16[22];
+}
+
+inline s16 cEquipData::getFallMagicDefenceDef() const {
+    return mKindParamS8[24];
+}
+
+inline u32 cEquipData::getFallMagicSav() const {
+    return mKindParamU16[21];
+}
+
+inline s16 cEquipData::getFallSaintDef() const {
+    // unproven
+    return mKindParamS8[19];
+}
+
+inline u32 cEquipData::getFallSaintSav() const {
+    // unproven
+    return mKindParamU16[17];
+}
+
+inline s16 cEquipData::getFallThunderDef() const {
+    // unproven
+    return mKindParamS8[18];
+}
+
+inline u32 cEquipData::getFallThunderSav() const {
+    return mKindParamU16[16];
+}
+
+inline s16 cEquipData::getFreezeDef() const {
+    // unproven
+    return mKindParamS8[11];
+}
+
+inline u32 cEquipData::getFreezeSav() const {
+    // unproven
+    return mKindParamU16[11];
+}
+
+inline s16 cEquipData::getGoldDef() const {
+    // unproven
+    return mKindParamS8[9];
+}
+
+inline u32 cEquipData::getGoldSav() const {
+    // unproven
+    return mKindParamU16[9];
+}
+
+inline s16 cEquipData::getItemSealDef() const {
+    // unproven
+    return mKindParamS8[26];
+}
+
+inline u8 cEquipData::getJewelrySlotNum() const {
+    return mJewelrySlotNum;
+}
+
+inline u32 cEquipData::getMagicAttack() const {
+    return mStMagicAttack;
+}
+
+inline u32 cEquipData::getMagicDefense() const {
+    // unproven
+    return mStMagicDefense;
 }
 
 inline u32 cEquipData::getMainWepElement() const {
     return mMainWepElement;
 }
 
+inline u32 cEquipData::getMainWepPhysical() const {
+    return mMainWepPhysical;
+}
+
+inline s16 cEquipData::getOilDef() const {
+    // unproven
+    return mKindParamS8[2];
+}
+
+inline u32 cEquipData::getOilSav() const {
+    return mKindParamU16[2];
+}
+
+inline s16 cEquipData::getPoisonDef() const {
+    // unproven
+    return mKindParamS8[0];
+}
+
+inline u32 cEquipData::getPoisonSav() const {
+    return mKindParamU16[0];
+}
+
+inline u32 cEquipData::getPowerRev() const {
+    // unproven
+    return mStPowerRev;
+}
+
+inline u8 cEquipData::getPresetMax() const {
+    return mPresetMax;
+}
+
+inline u8 cEquipData::getPresetNum() const {
+    return mPresetNum;
+}
+
+inline s16 cEquipData::getSealDef() const {
+    // unproven
+    return mKindParamS8[6];
+}
+
+inline u32 cEquipData::getSealSav() const {
+    return mKindParamU16[6];
+}
+
+inline s16 cEquipData::getShockDef() const {
+    // unproven
+    return mKindParamS8[12];
+}
+
+inline u32 cEquipData::getShockSav() const {
+    // unproven
+    return mKindParamU16[12];
+}
+
+inline s16 cEquipData::getSleepDef() const {
+    // unproven
+    return mKindParamS8[4];
+}
+
+inline u32 cEquipData::getSleepSav() const {
+    return mKindParamU16[4];
+}
+
+inline s16 cEquipData::getSlowDef() const {
+    // unproven
+    return mKindParamS8[1];
+}
+
+inline u32 cEquipData::getSlowSav() const {
+    return mKindParamU16[1];
+}
+
+inline s16 cEquipData::getSoftBodyDef() const {
+    // unproven
+    return mKindParamS8[7];
+}
+
+inline u32 cEquipData::getSoftBodySav() const {
+    // unproven
+    return mKindParamU16[7];
+}
+
+inline s16 cEquipData::getSpredDef() const {
+    // unproven
+    return mKindParamS8[10];
+}
+
+inline u32 cEquipData::getSpredSav() const {
+    return mKindParamU16[10];
+}
+
+inline s16 cEquipData::getStanDef() const {
+    // unproven
+    return mKindParamS8[14];
+}
+
+inline s16 cEquipData::getStoneDef() const {
+    // unproven
+    return mKindParamS8[8];
+}
+
+inline u32 cEquipData::getStoneSav() const {
+    // unproven
+    return mKindParamU16[8];
+}
+
 inline u32 cEquipData::getSubWepElement() const {
     return mSubWepElement;
+}
+
+inline u32 cEquipData::getSubWepPhysical() const {
+    return mSubWepPhysical;
+}
+
+inline u32 cEquipData::getTShieldStorageForUI() const {
+    return mKindParamU8[2];
+}
+
+inline s16 cEquipData::getWaterDef() const {
+    // unproven
+    return mKindParamS8[5];
+}
+
+inline u32 cEquipData::getWaterSav() const {
+    return mKindParamU16[5];
+}
+
+inline u16 cEquipData::getWeight() const {
+    return mStWeight;
 }
 
 inline bool cEquipData::isCostume(nCharacterData::EQUIP_TYPE type) const {
@@ -525,6 +824,10 @@ inline bool cEquipData::isEquipVisualExceptArmor() const {
     return false;
 }
 
+inline void cEquipData::setAbilityUse(bool isUse) {
+    mIsAbilityUse = isUse;
+}
+
 inline void cEquipData::setEquipCondition(u8 category, bool condition) {
     mIsEquipCondition[convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))] = condition;
 }
@@ -537,9 +840,31 @@ inline s32 nEquipAbilityInfo::cEquipAbilityData::getLv() const {
     return mLv;
 }
 
+inline void nEquipAbilityInfo::cEquipAbilityData::setID(u32 Id) {
+    mId = Id;
+}
+
+inline void nEquipAbilityInfo::cEquipAbilityData::setLv(s32 Lv) {
+    mLv = Lv;
+}
+
 inline nEquipDataJewelry::cJewelryData::cJewelryData(u32 Num, rItemList::rItemParam::EQUIP_SUB_CATEGORY kind) {
     mNum = Num;
     mKind = kind;
+}
+
+inline MtAllocator* nEquipDataJewelry::cJewelryData::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline rItemList::rItemParam::EQUIP_SUB_CATEGORY nEquipDataJewelry::cJewelryData::getKind() const {
+    // unproven
+    return mKind;
+}
+
+inline u32 nEquipDataJewelry::cJewelryData::getNum() const {
+    return mNum;
 }
 
 inline MtAllocator* cEquipData::getAllocator() {

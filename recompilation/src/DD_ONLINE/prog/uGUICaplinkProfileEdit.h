@@ -500,6 +500,83 @@ inline uGUICaplinkProfileEdit::cListInfo::cListInfo() : uGUIBase::cScrollListInf
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 uGUICaplinkProfileEdit::convOpenIndex(s32 index) {
+    static const s32 table[4] = {3, 1, 2, 0};
+    if (static_cast<u32>(index) < 4) {
+        return table[index];
+    }
+    return 0;
+}
+
+inline uGUICaplinkProfileEdit::cListInfo* uGUICaplinkProfileEdit::getListInfo(u32 idx) {
+    return static_cast<cListInfo*>(mDetail.mScrollList.getInfo(idx));
+}
+
+inline uGUICaplinkProfileEdit::cListInfo* uGUICaplinkProfileEdit::getListInfo() {
+    return getListInfo(mDetail.mScrollList.getListPos());
+}
+
+inline s32 uGUICaplinkProfileEdit::invIndex(s32 index) {
+    return !index;
+}
+
+inline bool uGUICaplinkProfileEdit::isModifyContent() {
+    const sCaplinkManager::cProfile& prof = sCaplinkManager::getInstance()->mMyProfile;
+    return mModifyProf.mOnlinePrivacy != prof.mOnlinePrivacy || mModifyProf.mContentVisible != prof.mContentVisible;
+}
+
+inline bool uGUICaplinkProfileEdit::isModifyDeviceSetting() {
+    const sCaplinkManager::cProfile& prof = sCaplinkManager::getInstance()->mMyProfile;
+    return mModifyProf.mNotifyAll != prof.mNotifyAll || mModifyProf.mNotifyProfile != prof.mNotifyProfile || mModifyProf.mNotifyFriend != prof.mNotifyFriend || mModifyProf.mNotifyTimeline != prof.mNotifyTimeline || mModifyProf.mNotifyChat != prof.mNotifyChat || mModifyProf.mNotifyInvite != prof.mNotifyInvite;
+}
+
+inline bool uGUICaplinkProfileEdit::isModifyNotifyTime() {
+    const sCaplinkManager::cProfile& prof = sCaplinkManager::getInstance()->mMyProfile;
+    return mModifyProf.mNotifyMorning != prof.mNotifyMorning || mModifyProf.mNotifyAfternoon != prof.mNotifyAfternoon || mModifyProf.mNotifyEvening != prof.mNotifyEvening || mModifyProf.mNotifyMidnight != prof.mNotifyMidnight;
+}
+
+inline bool uGUICaplinkProfileEdit::isModifyProf() {
+    const sCaplinkManager::cProfile& prof = sCaplinkManager::getInstance()->mMyProfile;
+    return mModifyProf.mNickname.compare(prof.mNickname.ptr()) != 0 || mModifyProf.mComment.compare(prof.mComment.ptr()) != 0 || mModifyProf.mIconIndex != prof.mIconIndex || mModifyProf.mProfilePrivacy != prof.mProfilePrivacy || mModifyProf.mCaptalkPrivacy != prof.mCaptalkPrivacy || mModifyProf.mFindSearch != prof.mFindSearch;
+}
+
+inline void uGUICaplinkProfileEdit::reqSaveContent() {
+    sCaplinkManager::getInstance()->userProfileContentModify("DDO", "", "", mModifyProf.mOnlinePrivacy, mModifyProf.mContentVisible);
+}
+
+inline void uGUICaplinkProfileEdit::reqSaveDeviceSetting() {
+    sCaplinkManager::getInstance()->notifyDeviceSettingModify(mModifyProf.mNotifyAll, mModifyProf.mNotifyProfile, mModifyProf.mNotifyFriend, mModifyProf.mNotifyTimeline, mModifyProf.mNotifyChat, mModifyProf.mNotifyInvite);
+}
+
+inline void uGUICaplinkProfileEdit::reqSaveNotifyTime() {
+    sCaplinkManager::getInstance()->notifyTimeModify(mModifyProf.mNotifyMorning, mModifyProf.mNotifyAfternoon, mModifyProf.mNotifyEvening, mModifyProf.mNotifyMidnight);
+}
+
+inline void uGUICaplinkProfileEdit::reqSaveProfile() {
+    const sCaplinkManager::cIconUrl* pUrl = sCaplinkManager::getInstance()->getIconUrlFromIndex(mModifyProf.mIconIndex);
+    sCaplinkManager::getInstance()->userProfileModify(mModifyProf.mNickname.ptr(), pUrl ? pUrl->mId : -1, mModifyProf.mComment.ptr(), -1, -1, -1, mModifyProf.mProfilePrivacy, mModifyProf.mCaptalkPrivacy, mModifyProf.mFindSearch);
+}
+
+inline void uGUICaplinkProfileEdit::reqUpdateProfile() {
+    sCaplinkManager::getInstance()->userProfileGet(sCaplinkManager::getInstance()->getMyUniqueId());
+}
+
+inline uGUICaplinkProfileEdit::stDetail::stDetail() : mpObjPolyMaskTop(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr), mpInstAnmMask(nullptr), mVarHeadMargin(-1), mVarList(-1), mIdxExePulldown(-1), mListTop(0.0f) {
+}
+
+inline void uGUICaplinkProfileEdit::stIcon::setFocus(bool focus) {
+    if (mpInstAnimFocus) { mpInstAnimFocus->setVisible(focus); }
+}
+
+inline uGUICaplinkProfileEdit::stIcon::stIcon() : mpInstNull(nullptr), mpInstAnimFocus(nullptr), mpInstAnimIcon(nullptr), mpObjNullPointer(nullptr), mpObjPolyMouseCollision(nullptr) {
+}
+
+inline uGUICaplinkProfileEdit::stProfile::stProfile() : mpSection(nullptr), mpObjSecMsg(nullptr), mpImg(nullptr), mpObjImgMsg(nullptr), mpCapname(nullptr), mpObjCapnameMsg(nullptr), mpComment(nullptr), mpObjCommentMsg(nullptr), mOldPos(-1) {
+}
+
+inline uGUICaplinkProfileEdit::stTop::stTop() : mpNull(nullptr), mpTitle(nullptr), mpObjTitleENG(nullptr), mpObjTitleJP(nullptr) {
+}
+
 inline MtAllocator* uGUICaplinkProfileEdit::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkProfileEdit::DTI);
 }

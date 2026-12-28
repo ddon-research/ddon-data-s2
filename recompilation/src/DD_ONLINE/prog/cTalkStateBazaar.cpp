@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateBazaar::getDTI() const {
-    return cTalkStateBazaar::DTI;
+inline cTalkStateBazaar::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateBazaar::MyDTI cTalkStateBazaar::DTI("cTalkStateBazaar", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateBazaar::MyDTI::newInstance() const {
+    return new (16u) cTalkStateBazaar;
 }
 
 void* cTalkStateBazaar::operator new(size_t sz, u32 align) {
@@ -69,11 +73,7 @@ cTalkStateBazaar::~cTalkStateBazaar() {
 void cTalkStateBazaar::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateBazaar::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateBazaar::MyDTI cTalkStateBazaar::DTI("cTalkStateBazaar", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateBazaar::MyDTI::newInstance() const {
-    return new (16u) cTalkStateBazaar;
+const MtDTI& cTalkStateBazaar::getDTI() const {
+    return cTalkStateBazaar::DTI;
 }
 

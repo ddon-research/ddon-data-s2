@@ -14,8 +14,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtExHeapAllocator::getDTI() const {
-    return MtExHeapAllocator::DTI;
+inline MtExHeapAllocator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtExHeapAllocator::MyDTI MtExHeapAllocator::DTI("MtExHeapAllocator", &::MtAllocator::DTI, 208ul, 0u, 0u);
+
+MtObject* MtExHeapAllocator::MyDTI::newInstance() const {
+    return new (16) MtExHeapAllocator;
 }
 
 void* MtExHeapAllocator::operator new(size_t sz, u32 align) {
@@ -70,12 +74,21 @@ MtExHeapAllocator::~MtExHeapAllocator() {
     MtMemory::memFree(static_cast<TYPE>(mType), mpBuffer, static_cast<void*>(nullptr));
 }
 
-void* MtExHeapAllocator::memAlloc(size_t size, u32 align) {
-    return memAlloc(size, align, 0u, 0u);
-}
-
-void* MtExHeapAllocator::memAlloc(size_t size, u32 align, u32 user_tag) {
-    return memAlloc(size, align, user_tag, 0u);
+bool MtExHeapAllocator::releaseHeapAll() {
+    if ((mAttr & 2) != 0 || (mJobSafe && (mAttr & 4) != 0)) {
+        mCS.lock();
+    }
+    bool result = true;
+    for (u32 i = 0; i < mHeapNum; i++) {
+        if (!releaseHeap(i)) {
+            result = false;
+            break;
+        }
+    }
+    if ((mAttr & 2) != 0 || (mJobSafe && (mAttr & 4) != 0)) {
+        mCS.unlock();
+    }
+    return result;
 }
 
 void* MtExHeapAllocator::memAlloc(size_t size, u32 align, u32 user_tag, u32 user_data) {
@@ -196,14 +209,6 @@ void* MtExHeapAllocator::memAlloc(size_t size, u32 align, u32 user_tag, u32 user
         mCS.unlock();
     }
     return padr;
-}
-
-void* MtExHeapAllocator::memAllocTail(size_t size, u32 align) {
-    return memAllocTail(size, align, 0u, 0u);
-}
-
-void* MtExHeapAllocator::memAllocTail(size_t size, u32 align, u32 user_tag) {
-    return memAllocTail(size, align, user_tag, 0u);
 }
 
 __attribute__((weak)) void* MtExHeapAllocator::memAllocTail(size_t size, u32 align, u32 user_tag, u32 user_data) {
@@ -422,23 +427,6 @@ bool MtExHeapAllocator::releaseHeap(u32 heap_index) {
     return result;
 }
 
-bool MtExHeapAllocator::releaseHeapAll() {
-    if ((mAttr & 2) != 0 || (mJobSafe && (mAttr & 4) != 0)) {
-        mCS.lock();
-    }
-    bool result = true;
-    for (u32 i = 0; i < mHeapNum; i++) {
-        if (!releaseHeap(i)) {
-            result = false;
-            break;
-        }
-    }
-    if ((mAttr & 2) != 0 || (mJobSafe && (mAttr & 4) != 0)) {
-        mCS.unlock();
-    }
-    return result;
-}
-
 bool MtExHeapAllocator::isEmptyFromHeap(u32 heap_index) {
     if (heap_index >= mHeapNum) {
         return false;
@@ -465,12 +453,24 @@ bool MtExHeapAllocator::isEmptyFromHeap(u32 heap_index) {
     return v;
 }
 
-inline MtExHeapAllocator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& MtExHeapAllocator::getDTI() const {
+    return MtExHeapAllocator::DTI;
+}
 
-MtExHeapAllocator::MyDTI MtExHeapAllocator::DTI("MtExHeapAllocator", &::MtAllocator::DTI, 208ul, 0u, 0u);
+void* MtExHeapAllocator::memAlloc(size_t size, u32 align) {
+    return memAlloc(size, align, 0u, 0u);
+}
 
-MtObject* MtExHeapAllocator::MyDTI::newInstance() const {
-    return new (16) MtExHeapAllocator;
+void* MtExHeapAllocator::memAlloc(size_t size, u32 align, u32 user_tag) {
+    return memAlloc(size, align, user_tag, 0u);
+}
+
+void* MtExHeapAllocator::memAllocTail(size_t size, u32 align) {
+    return memAllocTail(size, align, 0u, 0u);
+}
+
+void* MtExHeapAllocator::memAllocTail(size_t size, u32 align, u32 user_tag) {
+    return memAllocTail(size, align, user_tag, 0u);
 }
 
 inline MtExHeapAllocator::MtExHeapAllocator() {

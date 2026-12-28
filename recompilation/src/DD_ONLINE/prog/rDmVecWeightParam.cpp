@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cDmVecWeightParam::getDTI() const {
-    return cDmVecWeightParam::DTI;
+inline cDmVecWeightParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cDmVecWeightParam::MyDTI cDmVecWeightParam::DTI("cDmVecWeightParam", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rDmVecWeightParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDmVecWeightParam::MyDTI rDmVecWeightParam::DTI("rDmVecWeightParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cDmVecWeightParam::MyDTI::newInstance() const {
+    return new (16u) cDmVecWeightParam;
 }
 
 void cDmVecWeightParam::createProperty(MtPropertyList& s) {
@@ -23,16 +31,8 @@ void cDmVecWeightParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "Y加速度補正", &mWeightAdjAccY, 0u, 0u);
 }
 
-inline cDmVecWeightParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cDmVecWeightParam::MyDTI cDmVecWeightParam::DTI("cDmVecWeightParam", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cDmVecWeightParam::MyDTI::newInstance() const {
-    return new (16u) cDmVecWeightParam;
-}
-
-const MtDTI& rDmVecWeightParam::getDTI() const {
-    return rDmVecWeightParam::DTI;
+MtObject* rDmVecWeightParam::MyDTI::newInstance() const {
+    return new (16u) rDmVecWeightParam;
 }
 
 bool rDmVecWeightParam::loadData(MtDataReader& in, cDmVecWeightParam* pData) {
@@ -44,20 +44,20 @@ bool rDmVecWeightParam::loadData(MtDataReader& in, cDmVecWeightParam* pData) {
     return true;
 }
 
+const MtDTI& cDmVecWeightParam::getDTI() const {
+    return cDmVecWeightParam::DTI;
+}
+
+const MtDTI& rDmVecWeightParam::getDTI() const {
+    return rDmVecWeightParam::DTI;
+}
+
 MT_CTSTR rDmVecWeightParam::getExt() const {
     return "dvw";
 }
 
 u32 rDmVecWeightParam::getDataVersion() const {
     return 1;
-}
-
-inline rDmVecWeightParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDmVecWeightParam::MyDTI rDmVecWeightParam::DTI("rDmVecWeightParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rDmVecWeightParam::MyDTI::newInstance() const {
-    return new (16u) rDmVecWeightParam;
 }
 
 template cDmVecWeightParam* rTbl2<cDmVecWeightParam>::getData(unsigned int);

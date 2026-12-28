@@ -121,8 +121,24 @@ inline nCaplink::ResourceUserUploadReqCtx::ResourceUserUploadReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::ResourceUserUploadAns::setResourceId(s32 resource_id) {
+    mResourceId = resource_id;
+}
+
+inline void nCaplink::ResourceUserUploadAns::setResourceUrl(MT_CTSTR resource_url) {
+    mResourceUrl = resource_url;
+}
+
 inline void nCaplink::ResourceUserUploadReqCtx::setResourceUrl(MT_CTSTR resource_url) {
     mResourceUrl = resource_url;
+}
+
+inline nCaplink::ResourceUserUploadReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ResourceUserUploadReqCtx::JsonParser::setParent(nCaplink::ResourceUserUploadReqCtx* parent) {
+    mpParent = parent;
 }
 
 inline void* nCaplink::ResourceUserUploadReqCtx::operator new(size_t sz, u32 align) {

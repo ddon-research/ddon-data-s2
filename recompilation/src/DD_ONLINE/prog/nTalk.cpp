@@ -60,23 +60,16 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) cTalkState* nTalk::getNextState(cTalkState* pCurrentState) {
-    DDON_STUB("nTalk::getNextState")
-    return nullptr;
-}
+inline nTalk::cSelectData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-__attribute__((weak)) nTalk::TALK_STATE nTalk::funcId2TalkState(u32 funcId) {
-    DDON_STUB("nTalk::funcId2TalkState")
-    return {};
-}
+nTalk::cSelectData::MyDTI nTalk::cSelectData::DTI("nTalk::cSelectData", &::MtObject::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) u32 nTalk::talkState2FuncId(nTalk::TALK_STATE talkState) {
-    DDON_STUB("nTalk::talkState2FuncId")
-    return {};
-}
+inline nTalk::cSelectMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nTalk::cSelectData::getDTI() const {
-    return nTalk::cSelectData::DTI;
+nTalk::cSelectMember::MyDTI nTalk::cSelectMember::DTI("nTalk::cSelectMember", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* nTalk::cSelectData::MyDTI::newInstance() const {
+    return new (16u) ::nTalk::cSelectData;
 }
 
 void* nTalk::cSelectData::operator new(size_t sz, u32 align) {
@@ -100,16 +93,8 @@ nTalk::cSelectData::cSelectData(nTalk::cSelectData::SELECT_TYPE type, u32 param0
 void nTalk::cSelectData::createProperty(MtPropertyList& s) {
 }
 
-inline nTalk::cSelectData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nTalk::cSelectData::MyDTI nTalk::cSelectData::DTI("nTalk::cSelectData", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* nTalk::cSelectData::MyDTI::newInstance() const {
-    return new (16u) ::nTalk::cSelectData;
-}
-
-const MtDTI& nTalk::cSelectMember::getDTI() const {
-    return nTalk::cSelectMember::DTI;
+MtObject* nTalk::cSelectMember::MyDTI::newInstance() const {
+    return new (16u) ::nTalk::cSelectMember;
 }
 
 void* nTalk::cSelectMember::operator new(size_t sz, u32 align) {
@@ -134,11 +119,26 @@ nTalk::cSelectMember::cSelectMember(u32 slot, u32 pawnId, CHAR_NAME name) : mSlo
 void nTalk::cSelectMember::createProperty(MtPropertyList& s) {
 }
 
-inline nTalk::cSelectMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) cTalkState* nTalk::getNextState(cTalkState* pCurrentState) {
+    DDON_STUB("nTalk::getNextState")
+    return nullptr;
+}
 
-nTalk::cSelectMember::MyDTI nTalk::cSelectMember::DTI("nTalk::cSelectMember", &::MtObject::DTI, 40ul, 0u, 0u);
+__attribute__((weak)) nTalk::TALK_STATE nTalk::funcId2TalkState(u32 funcId) {
+    DDON_STUB("nTalk::funcId2TalkState")
+    return {};
+}
 
-MtObject* nTalk::cSelectMember::MyDTI::newInstance() const {
-    return new (16u) ::nTalk::cSelectMember;
+__attribute__((weak)) u32 nTalk::talkState2FuncId(nTalk::TALK_STATE talkState) {
+    DDON_STUB("nTalk::talkState2FuncId")
+    return {};
+}
+
+const MtDTI& nTalk::cSelectData::getDTI() const {
+    return nTalk::cSelectData::DTI;
+}
+
+const MtDTI& nTalk::cSelectMember::getDTI() const {
+    return nTalk::cSelectMember::DTI;
 }
 

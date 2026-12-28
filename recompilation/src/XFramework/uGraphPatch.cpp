@@ -18,11 +18,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uGraphPatch::usage() {
+inline uGraphPatch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGraphPatch::MyDTI uGraphPatch::DTI("uGraphPatch", &::cUnit::DTI, 88ul, 0u, 0u);
+
+MtObject* uGraphPatch::MyDTI::newInstance() const {
+    return new (16u) uGraphPatch;
 }
 
-const MtDTI& uGraphPatch::getDTI() const {
-    return uGraphPatch::DTI;
+void uGraphPatch::usage() {
 }
 
 uGraphPatch::~uGraphPatch() {
@@ -46,9 +50,19 @@ void uGraphPatch::move() {
     mpResource->mComponentList.mpOutput->move(((sMain::mpInstance)->mDeltaTime * 60.0f) / (sMain::mpInstance)->mFps);
 }
 
-__attribute__((weak)) void uGraphPatch::draw(cDraw* p_draw) {
-    DDON_STUB("uGraphPatch::draw")
-    /* stub */
+void uGraphPatch::draw(cDraw* p_draw) {
+    if (mpResource == nullptr) {
+        return;
+    }
+    nGraphComponent::Base* pc = mpResource->getComponentList().getOutput();
+    if (pc == nullptr) {
+        return;
+    }
+    p_draw->setDrawPass(getPass(), false);
+    p_draw->setDrawPriority(mPriority);
+    if (pc->isEnable()) {
+        pc->draw(p_draw);
+    }
 }
 
 MtUI* uGraphPatch::createUI(MtProperty& prop) {
@@ -61,12 +75,8 @@ void uGraphPatch::createProperty(MtPropertyList& prop_list) {
     prop_list << MtProperty(static_cast<MtObject*>(this), "mPriority", &mPriority, 0u, 0u);
 }
 
-inline uGraphPatch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGraphPatch::MyDTI uGraphPatch::DTI("uGraphPatch", &::cUnit::DTI, 88ul, 0u, 0u);
-
-MtObject* uGraphPatch::MyDTI::newInstance() const {
-    return new (16u) uGraphPatch;
+const MtDTI& uGraphPatch::getDTI() const {
+    return uGraphPatch::DTI;
 }
 
 inline void* uGraphPatch::operator new(size_t sz, u32 align) {

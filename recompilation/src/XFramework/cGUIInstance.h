@@ -44,6 +44,7 @@ class uGUIArisenCard;
 class uGUIBase;
 class uGUIBazaar;
 class uGUIBazaarHistory;
+class uGUIBazaarItemSearch;
 class uGUIBoxGachaInfo;
 class uGUIChargesHUD;
 class uGUIClanList;
@@ -56,9 +57,11 @@ class uGUIDogmaOrb;
 class uGUIFKeyPalette;
 class uGUIGauge;
 class uGUIGaugeNpc;
+class uGUIGiveAndTake;
 class uGUIHudCustomSkillPallet;
 class uGUIMail;
 class uGUIMapMini;
+class uGUIMissionResult;
 class uGUINewspaper;
 class uGUINpcWindow;
 class uGUIOption;
@@ -108,7 +111,9 @@ class cGUIInstance : public MtObject
     friend class uGUIClanList;
     friend class uGUICommunityList;
     friend class uGUIDamage;
+    friend class uGUIGiveAndTake;
     friend class uGUIHudCustomSkillPallet;
+    friend class uGUIMissionResult;
     friend class uGUINewspaper;
     friend class uGUINpcWindow;
     friend class uGUIOption;
@@ -278,6 +283,7 @@ class cGUIInstNull : public cGUIInstance
     friend class uGUIBase;
     friend class uGUIBazaar;
     friend class uGUIBazaarHistory;
+    friend class uGUIBazaarItemSearch;
     friend class uGUIClanSearch;
     friend class uGUIClock;
     friend class uGUICommunityList;
@@ -906,6 +912,22 @@ inline cGUIObject* cGUIInstAnimation::getObjectFromId(u32 id) const {
     return this->mpObjRoot != nullptr ? this->mpObjRoot->getObjectFromId(id) : nullptr;
 }
 
+inline bool cGUIInstAnimation::isDeleteGUIObject() const {
+    return mDeleteGUIObject;
+}
+
+inline bool cGUIInstAnimation::isDeleteObjectBuffer() const {
+    return mDelete_pObjectBuffer;
+}
+
+inline void cGUIInstAnimation::setDeleteGUIObject(bool IsDelete) {
+    mDeleteGUIObject = IsDelete;
+}
+
+inline void cGUIInstAnimation::setDeleteObjectBuffer(bool IsDelete) {
+    mDelete_pObjectBuffer = IsDelete;
+}
+
 inline u32 cGUIInstNull::getParentResolutionAdjust() const {
     return mParentResolutionAdjust;
 }
@@ -959,6 +981,10 @@ inline bool cGUIInstance::isUpdateMatrix() const {
 
 __attribute__((used)) inline bool cGUIInstance::isVisible() const {
     return (mAttr & ATTR_VISIBLE) != 0;
+}
+
+inline void* cGUIInstance::memAlloc(u32 size) {
+    return getAllocator()->memAlloc(size, 16);
 }
 
 inline void cGUIInstance::memFree(void* p_addr) {

@@ -286,8 +286,14 @@ inline void cpCorePointCtrl::corePpointActiveReqOff() {
 #include "cChildRegionStatus.h"
 #include "cContextInterface.h"
 #include "cCorePointMsg.h"
+#include "cParentRegionStatus.h"
+#include "cpErosionEnemy.h"
+#include "cpHpDamageCtrl.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
+#include "../../XFramework/sMain.h"
+#include "../../XFramework/sNetwork.h"
+#include "sNetworkExt.h"
 #include "uEnemy.h"
 
 inline void cCorePointInfo::executeErase() {
@@ -316,12 +322,118 @@ inline s32 cCorePointInfo::findMyIndexFromContext() {
     return -1;
 }
 
+inline void cCorePointInfo::requestErase() {
+    mEraseFlag = true;
+}
+
+inline void cCorePointInfo::updatePtr() {
+    nDDOUtility::updateUnitPtr<uEnemy>(&mpEnemy);
+}
+
 inline void cCorePointReqestInfo::clear() {
+    // unproven
     mRegionNo = -1;
     mActiveTime = 0.0f;
     mCorePointID = -1;
     mIsReceive = false;
     mCreatedTime = 0;
+}
+
+inline void cCorePointReqestInfo::copy(const cCorePointReqestInfo& info) {
+    mRegionNo = info.mRegionNo;
+    mActiveTime = info.mActiveTime;
+    mCorePointID = info.mCorePointID;
+    mIsReceive = info.mIsReceive;
+    mCreatedTime = info.mCreatedTime;
+}
+
+inline void cpCorePointCtrl::addCorePointMsgToCotext(const cCorePointInfo* pInfo) {
+    if (mpEnemy == nullptr) {
+        return;
+    }
+    const s32 maxRegionNo = 256;
+    const s32 maxCorePointID = 256;
+    if (pInfo->mRegionNo < 0 || pInfo->mCorePointID < 0 || pInfo->mRegionNo > maxRegionNo || pInfo->mCorePointID > maxCorePointID) {
+        return;
+    }
+    cCorePointMsg msg;
+    composeCorePointInfo(pInfo, &msg);
+    mpEnemy->getContextInterface().addCorePointMsg(&msg);
+}
+
+inline f32 cpCorePointCtrl::calcActiveTime(const cCorePointMsg* pMsg) const {
+    t64 reveiveTime = pMsg->getCreatedTime();
+    t64 currentTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getLocalSystemTime();
+    t64 TimeLag = currentTime - reveiveTime;
+    f32 fps = sMain::getInstance()->getFps();
+    f32 activeTimeLag = static_cast<f32>(TimeLag) * fps / -1000.0f;
+    f32 activeTime = static_cast<f32>(pMsg->getActiveTimer()) * fps + activeTimeLag;
+    return activeTime;
+}
+
+inline void cpCorePointCtrl::callUpdate() {
+    for (s32 i = 0; i < static_cast<s32>(mActiveCorePointArray.length()); i++) {
+        if (mActiveCorePointArray[i] == nullptr) {
+            continue;
+        }
+        mActiveCorePointArray[i]->move();
+    }
+}
+
+inline void cpCorePointCtrl::checkCorePointID() {
+    for (s32 i = 0; i < static_cast<s32>(mActiveCorePointArray.length()); i++) {
+        if (mActiveCorePointArray[i] == nullptr) {
+            continue;
+        }
+        if (mActiveCorePointArray[i]->mEraseFlag) {
+            continue;
+        }
+        bool isErase = false;
+        s32 regionNo = mActiveCorePointArray[i]->mRegionNo;
+        const cChildRegionStatus* pRegion = findChildRegion(regionNo);
+        if (pRegion == nullptr) {
+            isErase = true;
+        }
+        if (pRegion != nullptr && pRegion->mCorePointID != mActiveCorePointArray[i]->mCorePointID) {
+            isErase = true;
+        }
+        if (isErase) {
+            mActiveCorePointArray[i]->requestErase();
+        }
+    }
+}
+
+inline void cpCorePointCtrl::checkErase() {
+    for (s32 i = 0; i < static_cast<s32>(mActiveCorePointArray.length()); i++) {
+        if (mActiveCorePointArray[i] == nullptr) {
+            continue;
+        }
+        if (mActiveCorePointArray[i]->mEraseFlag) {
+            eraseActiveCorePointFromIndex(i);
+            i--;
+        }
+    }
+}
+
+inline void cpCorePointCtrl::checkReceiveMsg() {
+    for (u32 i = 0; i < 8; i++) {
+        if (mReceiveCashArray[i].mIsReceive) {
+            checkRequestCore(mReceiveCashArray[i], false);
+            mReceiveCashArray[i].clear();
+        }
+    }
+}
+
+inline void cpCorePointCtrl::checkRequest() {
+    u32 reqNum = mCorePointReqestNum;
+    if (mpEnemy == nullptr) {
+        return;
+    }
+    if (mpEnemy->isMaster()) {
+        for (u32 i = 0; i < reqNum; i++) {
+            checkRequestCore(mReqCashArray[i], true);
+        }
+    }
 }
 
 inline void cpCorePointCtrl::clearReqestInfo() {
@@ -330,6 +442,66 @@ inline void cpCorePointCtrl::clearReqestInfo() {
     for (u32 i = 0; i < num; i++) {
         mReqCashArray.elems[i].clear();
     }
+}
+
+inline void cpCorePointCtrl::composeCorePointInfo(const cCorePointInfo* pInfo, cCorePointMsg* pMsg) {
+    u16 coreID = (pInfo->mRegionNo << 8) | pInfo->mCorePointID;
+    pMsg->setRegionCorePointID(coreID);
+    pMsg->setActiveTimer(pInfo->mActiveTimer / sMain::getInstance()->getFps());
+    pMsg->setCreatedTime(pInfo->mCreatedTime);
+}
+
+inline void cpCorePointCtrl::composeToSlaveMsg(const cCorePointReqestInfo& info, nRegionStatus::stCorePointSlaveMsg* pMsg) {
+    const cChildRegionStatus* pRegin = findChildRegion(info.mRegionNo);
+    if (pRegin == nullptr) {
+        return;
+    }
+    s32 corePointID = pRegin->mCorePointID;
+    u16 coreID = info.mRegionNo << 8;
+    coreID |= corePointID;
+    pMsg->mRegionCorePointID = coreID;
+    pMsg->mActiveTimer = static_cast<u16>(info.mActiveTime / sMain::getInstance()->getFps());
+}
+
+inline void cpCorePointCtrl::decomposeCorePointInfo(const cCorePointMsg* pMsg, cCorePointReqestInfo& info) {
+    u16 mask = pMsg->getRegionCorePointID();
+    info.mRegionNo = static_cast<u32>(mask) >> 8;
+    info.mCorePointID = mask & 0xff;
+}
+
+inline cCorePointInfo* cpCorePointCtrl::findActiveCorePoint(u32 regionNo) {
+    s32 index = findActiveCorePointIndex(regionNo);
+    return findActiveCorePointFromIndex(index);
+}
+
+inline cCorePointInfo* cpCorePointCtrl::findActiveCorePointFromIndex(s32 index) {
+    if (index < 0) {
+        return nullptr;
+    }
+    return mActiveCorePointArray[index];
+}
+
+inline s32 cpCorePointCtrl::findActiveCorePointIndex(s32 regionNo) {
+    u32 num = mActiveCorePointArray.length();
+    for (u32 i = 0; i < num; i++) {
+        cCorePointInfo* pInfo = mActiveCorePointArray[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        if (pInfo->mRegionNo == regionNo) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+inline cChildRegionStatus* cpCorePointCtrl::findChildRegion(u32 regionNo) const {
+    cpHpDamageCtrl* pHpDamageCtrl = findHpDamageCtrl();
+    if (pHpDamageCtrl == nullptr) {
+        return nullptr;
+    }
+    cChildRegionStatus* pRegion = pHpDamageCtrl->findChildRegionFromNo(regionNo);
+    return pRegion;
 }
 
 inline cpHpDamageCtrl* cpCorePointCtrl::findHpDamageCtrl() const {
@@ -361,6 +533,63 @@ inline bool cpCorePointCtrl::isCorePoint(const cChildRegionStatus* pRegion, nReg
         break;
     }
     return pRegion->mCorePointType == coreType;
+}
+
+inline bool cpCorePointCtrl::isEnableCorePointActive(nRegionStatus::CORE_POINT_TYPE coreType) const {
+    bool ret = true;
+    cpHpDamageCtrl* pHpDamageCtrl = findHpDamageCtrl();
+    if (pHpDamageCtrl == nullptr) {
+        return false;
+    }
+    if (nRegionStatus::isCorePointErosion(coreType)) {
+        nRegionStatus::P_REGION_CATEGORY category = nRegionStatus::P_REGION_CATEGORY_NORMAL;
+        switch (coreType) {
+        case nRegionStatus::CORE_POINT_TYPE_EROSION_MASK_1:
+            category = nRegionStatus::P_REGION_CATEGORY_EROSION_1;
+            break;
+        case nRegionStatus::CORE_POINT_TYPE_EROSION_MASK_2:
+            category = nRegionStatus::P_REGION_CATEGORY_EROSION_2;
+            break;
+        case nRegionStatus::CORE_POINT_TYPE_EROSION_MASK_3:
+            category = nRegionStatus::P_REGION_CATEGORY_EROSION_3;
+            break;
+        case nRegionStatus::CORE_POINT_TYPE_EROSION_MASK_4:
+            category = nRegionStatus::P_REGION_CATEGORY_EROSION_4;
+            break;
+        default:
+            return ret;
+        }
+        const cParentRegionStatus* pRegion = pHpDamageCtrl->findRegionFromCategory(category);
+        if (pRegion != nullptr) {
+            ret = pRegion->isDead();
+        }
+    }
+    return ret;
+}
+
+inline void cpCorePointCtrl::receiveCorePointMsgSub(cCorePointMsg* pMsg) {
+    pMsg->notifySended();
+    f32 activeTime = calcActiveTime(pMsg);
+    if (activeTime < 0.0f) {
+        pMsg->requestErace();
+        return;
+    }
+    bool isSuccess = false;
+    for (u32 i = 0; i < 8; i++) {
+        if (!mReceiveCashArray.elems[i].mIsReceive) {
+            cCorePointReqestInfo info;
+            info.mActiveTime = activeTime;
+            decomposeCorePointInfo(pMsg, info);
+            info.mCreatedTime = pMsg->getCreatedTime();
+            info.mIsReceive = true;
+            mReceiveCashArray.elems[i].copy(info);
+            isSuccess = true;
+            break;
+        }
+    }
+    if (isSuccess) {
+        mIsReceiveMsg = true;
+    }
 }
 
 inline void* cCorePointInfo::operator new(size_t sz, u32 align) {

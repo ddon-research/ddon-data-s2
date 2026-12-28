@@ -168,6 +168,73 @@ inline bool BitWriter::isEliasDelta() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtStream.h"
 
+template <typename T>
+T BitReader::readNumber(u32 nBits) {
+    T val = 0;
+    if (mBitPos + nBits >= BUFFER * 8) {
+        T mask = 1;
+        u32 bits = 0;
+        for (; mBitPos < BUFFER * 8; bits++, mBitPos++, mask <<= 1) {
+            if (mBits[mBitPos / 8] & (1 << (mBitPos % 8))) {
+                val |= mask;
+            }
+        }
+        fillBuffer();
+        for (; bits < nBits && mBitPos < BUFFER * 8; bits++, mBitPos++, mask <<= 1) {
+            if (mBits[mBitPos / 8] & (1 << (mBitPos % 8))) {
+                val |= mask;
+            }
+        }
+    } else {
+        T mask = 1;
+        for (u32 bits = 0; bits < nBits && mBitPos < BUFFER * 8; bits++, mBitPos++, mask <<= 1) {
+            if (mBits[mBitPos / 8] & (1 << (mBitPos % 8))) {
+                val |= mask;
+            }
+        }
+    }
+    return val;
+}
+
+template <typename T>
+u32 BitWriter::bitcount(T v) {
+    return bsr(v) + 1;
+}
+
+template <typename T>
+void BitWriter::writeNumber(T val, u32 nBits) {
+    if (mBitPos + nBits >= BUFFER * 8) {
+        T mask = 1;
+        u32 bits = 0;
+        for (; mBitPos < BUFFER * 8; mBitPos++, mask <<= 1, bits++) {
+            if (val & mask) {
+                mBits[mBitPos / 8] |= 1 << (mBitPos % 8);
+            }
+        }
+        flushBits();
+        for (; bits < nBits; mBitPos++, mask <<= 1, bits++) {
+            if (val & mask) {
+                mBits[mBitPos / 8] |= 1 << (mBitPos % 8);
+            }
+        }
+    } else {
+        T mask = 1;
+        for (u32 bits = 0; bits < nBits; mBitPos++, mask <<= 1, bits++) {
+            if (val & mask) {
+                mBits[mBitPos / 8] |= 1 << (mBitPos % 8);
+            }
+        }
+    }
+}
+
+template <typename T>
+void BitWriter::deltaEncode(T v) {
+    v++;
+    u32 length = bitcount(v);
+    gammaEncode(length);
+    writeNumber(v, length - 1);
+}
+
 inline BitReader::BitReader(MtStream& in) : mStream(in), mBitPos(64), mIsEliasDelta(false) {
     fillBuffer();
 }
@@ -226,6 +293,48 @@ inline u8 BitReader::readEliasU8() {
 
 inline BitReader::~BitReader() {
     mStream.seek(static_cast<s32>((mBitPos + 7) / 8 - mBytesInBuffer), MtStream::ORG_CURRENT);
+}
+
+inline BitWriter::BitWriter(MtStream& out) : mStream(out), mBitPos(0), mBits(), mIsEliasDelta(false) {
+}
+
+inline void BitWriter::alphaEncode(u32 v) {
+    while (v > 0) {
+        writeBit(0);
+        v--;
+    }
+    writeBit(1);
+}
+
+inline u32 BitWriter::bitcount(u64 v) {
+    return bsr64(v) + 1;
+}
+
+inline u32 BitWriter::bsr(u32 v) {
+    return __builtin_clz(v) ^ 31;
+}
+
+inline u32 BitWriter::bsr64(u64 v) {
+    return __builtin_clzl(v) ^ 63;
+}
+
+inline void BitWriter::gammaEncode(u32 v) {
+    u32 length = bitcount(v);
+    alphaEncode(length - 1);
+    writeNumber(v, length - 1);
+}
+
+inline void BitWriter::writeBit(u32 val) {
+    writeU32(val, 1);
+}
+
+inline void BitWriter::writeBool(bool val) {
+    writeBit(val);
+}
+
+inline void BitWriter::writeEliasS32(s32 val) {
+    writeBool(val < 0);
+    deltaEncode<u64>(abs(val));
 }
 
 inline void BitWriter::writeEliasU16(u16 val) {

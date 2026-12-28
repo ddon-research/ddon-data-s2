@@ -3233,7 +3233,99 @@ inline void* cJob5ElementAttackPre::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cJob05Custom08_Shot::cJob05Custom08_Shot() {
+    mStaminaStep = 0;
+}
+
+inline MtAllocator* cJob05Custom08_Shot::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob05Custom08_Shot::DTI);
+}
+
+inline void* cJob05Custom08_Shot::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob05Custom08_Shot::DTI.::MtDTI::getID());
+}
+
+inline cJob05Custom11Shot::cJob05Custom11Shot() : mTimer(0.0f), mStaminaRate(0.0f) {
+}
+
+inline MtAllocator* cJob05Custom11Shot::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob05Custom11Shot::DTI);
+}
+
+inline void* cJob05Custom11Shot::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob05Custom11Shot::DTI.::MtDTI::getID());
+}
+
+inline cJob05Custom12Shot::cJob05Custom12Shot() : mStaminaStep(0) {
+}
+
+inline MtAllocator* cJob05Custom12Shot::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob05Custom12Shot::DTI);
+}
+
+inline void* cJob05Custom12Shot::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob05Custom12Shot::DTI.::MtDTI::getID());
+}
+
+inline void cJob05Custom13Attack::calcAngleLimit(MtVector3& vec, const MtVector3& base_vec, const f32 limit_angle) {
+    if (limit_angle < 1.1920929e-07f) {
+        return;
+    }
+    f32 delta = nDDOMath::calcAngleSign(base_vec, vec, MtVector3::AxisY);
+    if (limit_angle > fabsf(delta)) {
+        return;
+    }
+    MtMatrix mat;
+    mat.setRotateY(delta > 0.0f ? limit_angle : -limit_angle);
+    vec = base_vec.transformNormal(mat);
+}
+
 inline cJob05CustomAnchorLoopBase::cJob05CustomAnchorLoopBase() : mWaitMotNo(0xFFFFFFFFu), mWalkSpeed(0.0f), mEffectiveRange(0.0f), mStaminaID(-1), mMotNoF(nHuman::MOT_JOB05_BIND_ANCHOR_WALK_F), mMotNoB(nHuman::MOT_JOB05_BIND_ANCHOR_WALK_B), mMotNoL(nHuman::MOT_JOB05_BIND_ANCHOR_WALK_L), mMotNoR(nHuman::MOT_JOB05_BIND_ANCHOR_WALK_R) {
+}
+
+inline bool cJob05CustomAnchorLoopBase::isMove() const {
+    bool isMove = false;
+    cpInput::stMoveInfo& moveInfo = mpHuman->getInputPtr()->mMoveInfo;
+    if (mpHuman->isMaster()) {
+        if (moveInfo.type != cpInput::MV_NONE) {
+            isMove = true;
+        }
+    } else {
+        f32 checkDisSq = mWalkSpeed * mWalkSpeed * 1.5f;
+        MtVector3 targetPos = mpHuman->getContextInterface().getNetPos();
+        f32 lengthSq = (targetPos - mpModel->getPos()).lengthSq();
+        if (lengthSq >= checkDisSq) {
+            isMove = true;
+        }
+    }
+    return isMove;
+}
+
+inline u32 cJob05CustomAnchorLoopBase::selectMoveMot(f32 angle) const {
+    u32 motNo = mMotNoF;
+    if (angle > -0.785398185f && angle < 0.785398185f) {
+        motNo = mMotNoF;
+    } else if (angle < -2.3561945f || angle > 2.3561945f) {
+        motNo = mMotNoB;
+    } else if (angle > 0.785398185f && angle < 2.3561945f) {
+        motNo = mMotNoL;
+    } else {
+        motNo = mMotNoR;
+    }
+    return motNo;
+}
+
+inline cJob05GCBackStep::cJob05GCBackStep() {
+    mAbilityRate = 1.0f;
+    mPrevTransOld = MtVector3::Zero;
+}
+
+inline MtAllocator* cJob05GCBackStep::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob05GCBackStep::DTI);
+}
+
+inline void* cJob05GCBackStep::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob05GCBackStep::DTI.::MtDTI::getID());
 }
 
 inline void* cJob05AttackAirS::operator new(size_t sz, u32 align) {

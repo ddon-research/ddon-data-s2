@@ -149,6 +149,25 @@ inline void* uCnsBoneScale::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uCnsBoneScale::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uCnsBoneScale::DTI);
+}
+
+inline void uCnsBoneScale::set(uModel* pModel, u32 JntNo, u32 Pri) {
+    setModel(pModel);
+    setPri(Pri);
+    setJoint(JntNo);
+}
+
+inline bool uCnsBoneScale::setJoint(u32 JntNo) {
+    mJoint = JntNo;
+    if (getModel() != nullptr) {
+        setConstraint(getModel(), static_cast<s32>(mJoint));
+    }
+    return true;
+}
+
 inline void* cCnsBoneScaleCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCnsBoneScaleCtrl::DTI)->memAlloc(sz, align, ::cCnsBoneScaleCtrl::DTI.::MtDTI::getID());
 }

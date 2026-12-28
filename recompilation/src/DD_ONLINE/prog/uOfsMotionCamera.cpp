@@ -26,8 +26,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uOfsMotionCamera::getDTI() const {
-    return uOfsMotionCamera::DTI;
+inline uOfsMotionCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOfsMotionCamera::MyDTI uOfsMotionCamera::DTI("uOfsMotionCamera", &::uMotionCamera::DTI, 1648ul, 0u, 0u);
+
+inline uOfsMotionCamera::cAdjustParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOfsMotionCamera::cAdjustParam::MyDTI uOfsMotionCamera::cAdjustParam::DTI("uOfsMotionCamera::cAdjustParam", &::MtObject::DTI, 160ul, 0u, 0u);
+
+MtObject* uOfsMotionCamera::MyDTI::newInstance() const {
+    return new (16u) uOfsMotionCamera;
 }
 
 uOfsMotionCamera::uOfsMotionCamera() {
@@ -74,6 +82,26 @@ void uOfsMotionCamera::setup() {
     calcAdjustVector(mCameraOffset, 2u);
 }
 
+void uOfsMotionCamera::calcAdjustVector(MtVector3& out, u32 flag) {
+    out = MtVector3::Zero;
+    f32 weight = 0.0f;
+    for (s32 i = 0; i < 4; ++i) {
+        if (canGetAdjustParam(i, flag)) {
+            weight += mAdjustParamList[i].getAdjustWeight();
+        }
+    }
+    if (weight > 0.0f) {
+        for (s32 i = 0; i < 4; ++i) {
+            cAdjustParam* param = &mAdjustParamList[i];
+            if (canGetAdjustParam(i, flag)) {
+                f32 l_weight = param->getAdjustWeight() / weight;
+                param->calcAdjustVector();
+                out += param->mJointSubVec * l_weight;
+            }
+        }
+    }
+}
+
 void uOfsMotionCamera::createProperty(MtPropertyList& s) {
     this->uMotionCamera::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mAdjustParamList", static_cast<MtObject*>(&mAdjustParamList[0]), 32u, 4u);
@@ -92,14 +120,69 @@ MtUI* uOfsMotionCamera::createUI(MtProperty& prop) {
     return this->uMotionCamera::createUI(prop);
 }
 
-__attribute__((weak)) void uOfsMotionCamera::move() {
-    DDON_STUB("uOfsMotionCamera::move")
-    /* stub */
+void uOfsMotionCamera::move() {
+    uMotionCamera::move();
+    if (mCutOld != mCut) {
+        sCamera::getInstance()->move();
+    }
+    mCutOld = mCut;
+    mCameraPos += sWorldOffset::getInstance()->getWorldAbsoluteOffset();
+    mTargetPos += sWorldOffset::getInstance()->getWorldAbsoluteOffset();
+    if (!mChInter.IsEnd()) {
+        if (sPlayerManager::getInstance() != nullptr && sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
+            mChInter.setInterFrame(mStartInterFrame);
+            mChInter.interporateAllXX(mCameraPos, mTargetPos, mCameraUp, mFov, mFrameSpeed);
+            mCameraPos = mChInter.getEyePos();
+            mTargetPos = mChInter.getLookPos();
+            mCameraUp = mChInter.getUpVec();
+            mFov = mChInter.getFov();
+        } else {
+            mChInter.interporateAllXR(mCameraPos, mTargetPos, mCameraPos, mCameraUp, mFov, mFrameSpeed);
+        }
+    }
 }
 
-__attribute__((weak)) void uOfsMotionCamera::moveAfter() {
-    DDON_STUB("uOfsMotionCamera::moveAfter")
-    /* stub */
+void uOfsMotionCamera::moveAfter() {
+    MtVector3 adjVecTar;
+    MtVector3 adjVecCam;
+    calcAdjustVector(adjVecTar, 1);
+    calcAdjustVector(adjVecCam, 2);
+    mFrameSpeed = mFrame - mOldFrame;
+    if (mOption & 1) {
+        mInterCam.setSpring(mInterPower);
+        mInterTar.setSpring(mInterPower);
+        mCameraOffset = mInterCam.interporate(mCameraOffset, adjVecCam, mFrameSpeed);
+        mTargetOffset = mInterTar.interporate(mTargetOffset, adjVecTar, mFrameSpeed);
+    } else {
+        mTargetOffset = adjVecTar;
+        mCameraOffset = adjVecCam;
+    }
+    mOldFrame = mFrame;
+    mTargetPos += mTargetOffset;
+    mCameraPos += mCameraOffset;
+    if (mIsTargetReplace && mpNewEyeTarget && mpNewLookTarget && mpEyeTarget && mpLookTarget) {
+        MtVector3 lCam;
+        MtVector3 lTar;
+        MtVector3 lUp;
+        {
+            MtVector3 vec = mpLookTarget->getWorldPos() - mpEyeTarget->getWorldPos();
+            MtMatrix mat;
+            nDDOMath::calcRotateVectorZYPos(mat, vec, MtVector3::AxisY, mpEyeTarget->getWorldPos());
+            MtMatrix lMat = mat.inverse();
+            lCam = mCameraPos.transform(lMat);
+            lTar = mTargetPos.transform(lMat);
+            lUp = mCameraUp.transformNormal(lMat);
+        }
+        {
+            MtVector3 vec = mpNewLookTarget->getWorldPos() - mpNewEyeTarget->getWorldPos();
+            MtMatrix mat;
+            nDDOMath::calcRotateVectorZYPos(mat, vec, MtVector3::AxisY, mpNewEyeTarget->getWorldPos());
+            mCameraPos = lCam.transform(mat);
+            mTargetPos = lTar.transform(mat);
+            mCameraUp = lUp.transformNormal(mat);
+        }
+    }
+    uCamera::moveAfter();
 }
 
 void uOfsMotionCamera::kill() {
@@ -112,21 +195,17 @@ void uOfsMotionCamera::kill() {
     }
 }
 
-__attribute__((weak)) void uOfsMotionCamera::calcAdjustVector(MtVector3& out, u32 flag) {
-    DDON_STUB("uOfsMotionCamera::calcAdjustVector")
+__attribute__((weak)) void uOfsMotionCamera::cAdjustParam::calcAdjustVector() {
+    DDON_STUB("uOfsMotionCamera::cAdjustParam::calcAdjustVector")
     /* stub */
 }
 
-inline uOfsMotionCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+static auto ddon_emit_0x01b09810 __attribute__((used)) = &uOfsMotionCamera::cAdjustParam::getTargetMdl;
 
-uOfsMotionCamera::MyDTI uOfsMotionCamera::DTI("uOfsMotionCamera", &::uMotionCamera::DTI, 1648ul, 0u, 0u);
+static auto ddon_emit_0x01b09820 __attribute__((used)) = &uOfsMotionCamera::cAdjustParam::getAdjustJointNo;
 
-MtObject* uOfsMotionCamera::MyDTI::newInstance() const {
-    return new (16u) uOfsMotionCamera;
-}
-
-const MtDTI& uOfsMotionCamera::cAdjustParam::getDTI() const {
-    return uOfsMotionCamera::cAdjustParam::DTI;
+MtObject* uOfsMotionCamera::cAdjustParam::MyDTI::newInstance() const {
+    return new (16u) uOfsMotionCamera::cAdjustParam;
 }
 
 uOfsMotionCamera::cAdjustParam::~cAdjustParam() {
@@ -143,22 +222,9 @@ void uOfsMotionCamera::cAdjustParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mJointSubVec", &mJointSubVec, 1u, 0u);
 }
 
-MtUI* uOfsMotionCamera::cAdjustParam::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-__attribute__((weak)) void uOfsMotionCamera::cAdjustParam::calcAdjustVector() {
-    DDON_STUB("uOfsMotionCamera::cAdjustParam::calcAdjustVector")
-    /* stub */
-}
-
 static auto ddon_emit_0x01b09840 __attribute__((used)) = &uOfsMotionCamera::cAdjustParam::setTargetMdl;
 
-static auto ddon_emit_0x01b09810 __attribute__((used)) = &uOfsMotionCamera::cAdjustParam::getTargetMdl;
-
 static auto ddon_emit_0x01b09850 __attribute__((used)) = &uOfsMotionCamera::cAdjustParam::setAdjustJointNo;
-
-static auto ddon_emit_0x01b09820 __attribute__((used)) = &uOfsMotionCamera::cAdjustParam::getAdjustJointNo;
 
 s32 uOfsMotionCamera::cAdjustParam::getJointNoList(s32 no) {
     return mJointNoList[no];
@@ -174,11 +240,15 @@ s32 uOfsMotionCamera::cAdjustParam::getJointNoListCount() {
 void uOfsMotionCamera::cAdjustParam::setJointNoListCount(s32 no) {
 }
 
-inline uOfsMotionCamera::cAdjustParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtUI* uOfsMotionCamera::cAdjustParam::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
 
-uOfsMotionCamera::cAdjustParam::MyDTI uOfsMotionCamera::cAdjustParam::DTI("uOfsMotionCamera::cAdjustParam", &::MtObject::DTI, 160ul, 0u, 0u);
+const MtDTI& uOfsMotionCamera::cAdjustParam::getDTI() const {
+    return uOfsMotionCamera::cAdjustParam::DTI;
+}
 
-MtObject* uOfsMotionCamera::cAdjustParam::MyDTI::newInstance() const {
-    return new (16u) uOfsMotionCamera::cAdjustParam;
+const MtDTI& uOfsMotionCamera::getDTI() const {
+    return uOfsMotionCamera::DTI;
 }
 

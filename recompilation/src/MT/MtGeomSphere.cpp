@@ -11,13 +11,18 @@
 #include "MtMemoryAllocator.h"
 #include "MtObject.h"
 #include "MtPrimitive3D.h"
+#include "MtProperty.h"
 #include "MtPropertyList.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomSphere::getDTI() const {
-    return MtGeomSphere::DTI;
+inline MtGeomSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomSphere::MyDTI MtGeomSphere::DTI("MtGeomSphere", &::MtGeomConvex::DTI, 32ul, 0u, 0u);
+
+MtObject* MtGeomSphere::MyDTI::newInstance() const {
+    return new (16) MtGeomSphere;
 }
 
 void* MtGeomSphere::operator new(size_t sz, u32 align) {
@@ -38,26 +43,24 @@ void MtGeomSphere::save(MtDataWriter& fout) {
     fout.writeF32(mSphere.r);
 }
 
-__attribute__((weak)) void MtGeomSphere::createProperty(MtPropertyList& s) {
-    DDON_STUB("MtGeomSphere::createProperty")
+void MtGeomSphere::createProperty(MtPropertyList& s) {
+    this->MtGeomConvex::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mSphere.pos", &mSphere.pos, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSphere.r", &mSphere.r, 8192u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSphere", &mSphere, 0u, 0u);
+}
+
+__attribute__((weak)) void MtGeomSphere::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
+    DDON_STUB("MtGeomSphere::transform")
     /* stub */
 }
 
+const MtDTI& MtGeomSphere::getDTI() const {
+    return MtGeomSphere::DTI;
+}
+
 void MtGeomSphere::getBoundingAABB(MtAABB& aabb) const {
-    // Approximate from the ELF
-    const f32 t0 = mSphere.r;
-    const f32 t1 = mSphere.pos.y;
-    const f32 t2 = mSphere.pos.z;
-    aabb.minpos.x = mSphere.pos.x - t0;
-    aabb.minpos.y = t1 - t0;
-    aabb.minpos.z = t2 - t0;
-    aabb.minpos.pad_ = 0.0f;
-    const f32 t3 = mSphere.pos.y;
-    const f32 t4 = mSphere.pos.z;
-    aabb.maxpos.x = t0 + mSphere.pos.x;
-    aabb.maxpos.y = t0 + t3;
-    aabb.maxpos.z = t0 + t4;
-    aabb.maxpos.pad_ = 0.0f;
+    mSphere.getBoundingAABB(aabb);
 }
 
 void MtGeomSphere::getBoundingSphere(MtSphere& sphere) const {
@@ -69,11 +72,6 @@ void MtGeomSphere::getBoundingSphere(MtSphere& sphere) const {
 
 bool MtGeomSphere::isDegeneracy() const {
     return 1.1920929e-7f > mSphere.r;
-}
-
-__attribute__((weak)) void MtGeomSphere::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
-    DDON_STUB("MtGeomSphere::transform")
-    /* stub */
 }
 
 void MtGeomSphere::copy(const MtGeometry& input) {
@@ -250,13 +248,5 @@ void MtGeomSphere::addPos(const MtVector3& pos) {
     mSphere.pos.x = mSphere.pos.x + pos.x;
     mSphere.pos.y = mSphere.pos.y + t0;
     mSphere.pos.z = mSphere.pos.z + t1;
-}
-
-inline MtGeomSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomSphere::MyDTI MtGeomSphere::DTI("MtGeomSphere", &::MtGeomConvex::DTI, 32ul, 0u, 0u);
-
-MtObject* MtGeomSphere::MyDTI::newInstance() const {
-    return new (16) MtGeomSphere;
 }
 

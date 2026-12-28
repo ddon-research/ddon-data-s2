@@ -25,6 +25,7 @@ class cGUIObjTexture;
 class rGUI;
 class rScheduler;
 class uCharacter;
+class uGUIGaugeEnemy;
 class uScheduler;
 
 // Declarations
@@ -42,6 +43,7 @@ using u32 = unsigned int;
 
 class uGUIGaugeEnemyBoss : public uGUIBase
 {
+    friend class uGUIGaugeEnemy;
 public:
     class MyDTI;
     struct DATA;

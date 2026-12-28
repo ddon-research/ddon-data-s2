@@ -164,6 +164,11 @@ inline bool uEnvMap::getSceneEnable() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uEnvMap::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uEnvMap::DTI);
+}
+
 inline void uEnvMap::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uEnvMap::DTI)->memFree(p_addr);
 }

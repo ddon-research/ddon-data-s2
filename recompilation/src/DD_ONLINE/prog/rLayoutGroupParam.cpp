@@ -62,12 +62,42 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGroupParam::getDTI() const {
-    return cGroupParam::DTI;
+inline rLayoutGroupParamList::rLayoutGroupParamList() {
+    setAttribute(16u);
+    memset(static_cast<void*>(&mGroupList[0]), 0, 2052ul);
+    memset(static_cast<void*>(&mpGroupParamBuff), 0, 152ul);
+}
+
+MtObject* cGroupParam::MyDTI::newInstance() const {
+    return new (16u) cGroupParam;
 }
 
 void* cGroupParam::operator new(size_t sz, u32 align) {
     return cGroupParam::getAllocator()->memAlloc(sz, align, cGroupParam::DTI.getID());
+}
+
+MtObject* cGroupParam::cID::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cGroupParam::cID::DTI)->memAlloc(sizeof(cGroupParam::cID), 16u, cGroupParam::cID::DTI.getID())) cGroupParam::cID;
+}
+
+void* cGroupParam::cID::operator new(size_t sz, u32 align) {
+    return cGroupParam::cID::getAllocator()->memAlloc(sz, align, cGroupParam::cID::DTI.getID());
+}
+
+MtObject* cGroupParam::cUnitData::MyDTI::newInstance() const {
+    return new (16u) cGroupParam::cUnitData;
+}
+
+MtObject* cGroupParam::EmSetInfo::MyDTI::newInstance() const {
+    return new (16u) cGroupParam::EmSetInfo;
+}
+
+MtObject* cGroupParam::OmSetInfo::MyDTI::newInstance() const {
+    return new (16u) cGroupParam::OmSetInfo;
+}
+
+MtObject* cGroupParam::DropItemInfo::MyDTI::newInstance() const {
+    return new (16u) cGroupParam::DropItemInfo;
 }
 
 cGroupParam::cGroupParam() : mGroup(0), mPriority(0), mIsDisableSplit(0), mIsParts(0), mHasMarkerPos(0), mDataLotFlag(mDataLotFlag & 0xffff0000u), mLoadStageNo(0), mLoadVersionNo(0), mMarkerPos(MtVector3::Zero), mPartsOffset(MtVector3::Zero), mLayer(0), mIsKillAreaInside(false), mKillAreaType(KILL_AREA_ALL), mInvalidFlag(INVALID_KILL_AREA), mAlivePriority(0), mAlivePriorityCnt(0), mAreaHitUseCount(0), mIsDieStageBoss(false), mRandomSeed(0), mIsRequestList(false), mIsSetupList(false), mIsResetList(false), mDriftType(0), mSubGroupRequestBit(0), mSubGroupSetupBit(0), mIsRequestDrop(false), mIsSetupDrop(false) {
@@ -96,6 +126,137 @@ cGroupParam::~cGroupParam() {
     final();
 }
 
+void cGroupParam::final() {
+    mLayoutDataList.MtArray::erase();
+    mAreaHitShapeList.MtArray::erase();
+    for (u32 i = 0; i < mAreaHitList.mLength; i++) {
+        cAreaHit* pAreaHit = static_cast<cAreaHit*>(mAreaHitList.mpArray[static_cast<s32>(i)]);
+        pAreaHit->final();
+    }
+    mAreaHitList.clear(true);
+    mLifeAreaArray.MtArray::erase();
+    mKillAreaList.MtArray::erase();
+    for (u32 t1 = 0; t1 < mSetInfoList.mLength; t1++) {
+        if (mSetInfoList.mpArray[t1] != nullptr) {
+            delete mSetInfoList.mpArray[t1];
+        }
+    }
+    mSetInfoList.clear(true);
+    clearDropItem();
+    mResetContextList.clear(true);
+}
+
+void cGroupParam::clearDropItem() {
+    for (u32 i = 0; i < mDropItemList.length(); i++) {
+        DropItemInfo* info = static_cast<DropItemInfo*>(mDropItemList[i]);
+        if (info != nullptr) {
+            cOmControl* pCtrl = info->mpOmControl;
+            if (pCtrl != nullptr) {
+                sOmManager::getInstance()->releaseOmCtrl(pCtrl);
+                info->mpOmControl = nullptr;
+            }
+        }
+    }
+    mDropItemList.deleteAll(true);
+}
+
+void cGroupParam::clearWork() {
+    if (mAreaHitList.mLength != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            static_cast<cAreaHit*>(mAreaHitList.getBuffer()[static_cast<int>(i0_3)])->final();
+            if ((i0_3 + 1u) < mAreaHitList.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mAreaHitList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAreaHitList.mpArray));
+    }
+    mAreaHitList.mpArray = nullptr;
+    mAreaHitList.mBufsiz = 0;
+    mAreaHitList.mLength = 0;
+    this->mDataPriority = (this->mDataPriority & 0xFF000000u) | 2u;
+    mAlivePriorityCnt = 0;
+    mAreaHitUseCount = 0;
+    mIsDieStageBoss = false;
+    if (mSetInfoList.mLength != 0) {
+        u32 v2_0 = mSetInfoList.mLength;
+        unsigned int i2_3 = 0;
+        u32 v3_0;
+        for (;;) {
+            if (mSetInfoList.mpArray[i2_3] == nullptr) {
+                v3_0 = v2_0;
+            } else {
+                delete mSetInfoList.mpArray[i2_3];
+                v3_0 = mSetInfoList.mLength;
+            }
+            if ((i2_3 + 1u) < v3_0) {
+                v2_0 = v3_0;
+                i2_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mSetInfoList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSetInfoList.mpArray));
+    }
+    mSetInfoList.mpArray = nullptr;
+    mSetInfoList.mBufsiz = 0;
+    mSetInfoList.mLength = 0;
+    clearDropItem();
+    if (mResetContextList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mResetContextList.mpArray));
+    }
+    mResetContextList.mpArray = nullptr;
+    mResetContextList.mBufsiz = 0;
+    mResetContextList.mLength = 0;
+    mIsLoadLotRes = false;
+    mIsKillAreaInside = false;
+    mIsRequestList = false;
+    mIsSetupList = false;
+    mIsResetList = false;
+    mDriftType = 0;
+    mSubGroupRequestBit = 0;
+    mSubGroupSetupBit = 0;
+    mIsRequestDrop = false;
+    mIsSetupDrop = false;
+    mIsDestroy = false;
+    mResetTimer = 0.0f;
+}
+
+void cGroupParam::setAreaOffset(MtVector3& ofs) {
+    MtVector3 center;
+    for (u32 i = 0; i < mAreaHitShapeList.length(); i++) {
+        AreaHitShape* pShape = mAreaHitShapeList[i];
+        if (pShape) {
+            center = pShape->getCenter() + ofs;
+            pShape->setCenter(center);
+        }
+    }
+    for (u32 i = 0; i < mLifeAreaArray.length(); i++) {
+        cLifeArea* pLife = mLifeAreaArray[i];
+        if (pLife) {
+            for (u32 j = 0; j < pLife->getNodeNum(); j++) {
+                AreaHitShape* pShape = pLife->getShape(j);
+                if (pShape) {
+                    center = pShape->getCenter() + ofs;
+                    pShape->setCenter(center);
+                }
+            }
+        }
+    }
+    for (u32 i = 0; i < mKillAreaList.length(); i++) {
+        AreaHitShape* pShape = mKillAreaList[i];
+        if (pShape) {
+            center = pShape->getCenter() + ofs;
+            pShape->setCenter(center);
+        }
+    }
+}
+
 void cGroupParam::createProperty(MtPropertyList& s) {
     createPropertyCmn(s);
     createPropertySet(s);
@@ -112,6 +273,39 @@ void cGroupParam::createPropertyCmn(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "マーカー座標", reinterpret_cast<MT_MFUNC>(&::cGroupParam::getMarkerPos), reinterpret_cast<MT_MFUNC>(&::cGroupParam::setMarkerPos), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mLayoutIDArray", static_cast<MtObject*>(&mLayoutIDArray), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mLayoutDataList", static_cast<MtObject*>(&mLayoutDataList), 2u, 0u);
+}
+
+static auto ddon_emit_0x01a99b20 __attribute__((used)) = &cGroupParam::getGroup;
+
+static auto ddon_emit_0x01a99b30 __attribute__((used)) = &cGroupParam::setGroup;
+
+static auto ddon_emit_0x01a99b50 __attribute__((used)) = &cGroupParam::getPriority;
+
+void cGroupParam::setPriority(u32 prio) {
+    this->mDataCommon = (this->mDataCommon & 0xF80001FFu) | ((prio * 512u) & 0x7FFFE00u);
+}
+
+bool cGroupParam::isDisableSplit() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 47)) & 8) >> 3);
+}
+
+static auto ddon_emit_0x01a99b90 __attribute__((used)) = &cGroupParam::setIsDisableSplit;
+
+static auto ddon_emit_0x01a99bb0 __attribute__((used)) = &cGroupParam::getDataNum;
+
+void cGroupParam::setDummy(u32 d) {
+}
+
+bool cGroupParam::hasMarkerPos() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 47)) & 32) >> 5);
+}
+
+static auto ddon_emit_0x01a99be0 __attribute__((used)) = &cGroupParam::setHasMarkerPos;
+
+static auto ddon_emit_0x01a99c00 __attribute__((used)) = &cGroupParam::getMarkerPos;
+
+void cGroupParam::setMarkerPos(MtVector3& pos) {
+    mMarkerPos = pos;
 }
 
 void cGroupParam::createPropertySet(MtPropertyList& s) {
@@ -134,6 +328,108 @@ void cGroupParam::createPropertySet(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "レイアウトフラグが消えた", reinterpret_cast<MT_MFUNC>(&::cGroupParam::isDeleteLayoutFlag), reinterpret_cast<MT_MFUNC>(&::cGroupParam::setDeleteLayoutFlag), 2176u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
+bool cGroupParam::isLoadLotFlag() const {
+    return static_cast<bool>(mLoadCondition.mLoadCondition & 1u);
+}
+
+void cGroupParam::setLoadLotFlag(bool b) {
+    mLoadCondition.mLoadCondition = static_cast<u32>(static_cast<unsigned long>(mLoadCondition.mLoadCondition & 0xFFFFFFFEu) | static_cast<unsigned long>(b));
+}
+
+static auto ddon_emit_0x01a99c80 __attribute__((used)) = &cGroupParam::getLotFlagNo;
+
+void cGroupParam::setLotFlagNo(u32 no) {
+    this->mLotFlagNo = no;
+}
+
+bool cGroupParam::isLoadLayoutFlag() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 2) >> 1);
+}
+
+void cGroupParam::setLoadLayoutFlag(bool b) {
+    mLoadCondition.mLoadCondition = (b * 2) | (mLoadCondition.mLoadCondition & 0xFFFFFFFDu);
+}
+
+static auto ddon_emit_0x01a99cd0 __attribute__((used)) = &cGroupParam::getQuestNo;
+
+void cGroupParam::setQuestNo(u32 no) {
+    mGuardData.mQuestNo = no;
+}
+
+static auto ddon_emit_0x01a99cf0 __attribute__((used)) = &cGroupParam::getLayoutFlagNo;
+
+void cGroupParam::setLayoutFlagNo(u32 no) {
+    mGuardData.mLayoutFlagNo = no;
+}
+
+bool cGroupParam::isLoadStage() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 8) >> 3);
+}
+
+void cGroupParam::setLoadStage(bool b) {
+    mLoadCondition.mLoadCondition = (b * 8) | (mLoadCondition.mLoadCondition & 0xFFFFFFF7u);
+}
+
+static auto ddon_emit_0x01a99d40 __attribute__((used)) = &cGroupParam::getLoadStageNo;
+
+void cGroupParam::setLoadStageNo(u32 no) {
+    mLoadStageNo = no;
+}
+
+bool cGroupParam::isLoadVersion() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 16) >> 4);
+}
+
+void cGroupParam::setLoadVersion(bool b) {
+    mLoadCondition.mLoadCondition = (b * 16) | (mLoadCondition.mLoadCondition & 0xFFFFFFEFu);
+}
+
+static auto ddon_emit_0x01a99d90 __attribute__((used)) = &cGroupParam::getLoadVersionNo;
+
+void cGroupParam::setLoadVersionNo(u32 no) {
+    mLoadVersionNo = no;
+}
+
+bool cGroupParam::isLoadOmit() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 32) >> 5);
+}
+
+void cGroupParam::setLoadOmit(bool b) {
+    mLoadCondition.mLoadCondition = (b * 32) | (mLoadCondition.mLoadCondition & 0xFFFFFFDFu);
+}
+
+void cGroupParam::setSetSimpleEv(bool b) {
+    mSetCondition.mSetCondition = (b * 2) | (mSetCondition.mSetCondition & 0xFFFFFFFDu);
+}
+
+void cGroupParam::setLoadRandomOnly(bool b) {
+    mLoadCondition.mLoadCondition = (b * 4) | (mLoadCondition.mLoadCondition & 0xFFFFFFFBu);
+}
+
+static auto ddon_emit_0x01a99e40 __attribute__((used)) = &cGroupParam::getSetMax;
+
+static auto ddon_emit_0x01a99e50 __attribute__((used)) = &cGroupParam::setSetMax;
+
+void cGroupParam::setSetAreaHit(bool b) {
+    mSetCondition.mSetCondition = static_cast<u32>(static_cast<unsigned long>(mSetCondition.mSetCondition & 0xFFFFFFFEu) | static_cast<unsigned long>(b));
+}
+
+bool cGroupParam::isDeleteLotFlag() const {
+    return static_cast<bool>(mDeleteCondition.mDeleteCondition & 1u);
+}
+
+void cGroupParam::setDeleteLotFlag(bool b) {
+    mDeleteCondition.mDeleteCondition = static_cast<u32>(static_cast<unsigned long>(mDeleteCondition.mDeleteCondition & 0xFFFFFFFEu) | static_cast<unsigned long>(b));
+}
+
+bool cGroupParam::isDeleteLayoutFlag() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 180)) & 2) >> 1);
+}
+
+void cGroupParam::setDeleteLayoutFlag(bool b) {
+    mDeleteCondition.mDeleteCondition = (b * 2) | (mDeleteCondition.mDeleteCondition & 0xFFFFFFFDu);
+}
+
 void cGroupParam::createPropertyLife(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mLifeAreaArray", static_cast<MtObject*>(&mLifeAreaArray), 0u, 0u);
 }
@@ -141,26 +437,6 @@ void cGroupParam::createPropertyLife(MtPropertyList& s) {
 void cGroupParam::createPropertyKill(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "KILLエリアタイプ", reinterpret_cast<s32*>(&mKillAreaType), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mKillAreaList", static_cast<MtObject*>(&mKillAreaList), 0u, 0u);
-}
-
-void cGroupParam::final() {
-    mLayoutDataList.MtArray::erase();
-    mAreaHitShapeList.MtArray::erase();
-    for (u32 i = 0; i < mAreaHitList.mLength; i++) {
-        cAreaHit* pAreaHit = static_cast<cAreaHit*>(mAreaHitList.mpArray[static_cast<s32>(i)]);
-        pAreaHit->final();
-    }
-    mAreaHitList.clear(true);
-    mLifeAreaArray.MtArray::erase();
-    mKillAreaList.MtArray::erase();
-    for (u32 t1 = 0; t1 < mSetInfoList.mLength; t1++) {
-        if (mSetInfoList.mpArray[t1] != nullptr) {
-            delete mSetInfoList.mpArray[t1];
-        }
-    }
-    mSetInfoList.clear(true);
-    clearDropItem();
-    mResetContextList.clear(true);
 }
 
 bool cGroupParam::load(MtDataReader& r, nLayoutGroupParam::NativeAllocInfo& buffer) {
@@ -243,183 +519,13 @@ bool cGroupParam::load(MtDataReader& r, nLayoutGroupParam::NativeAllocInfo& buff
     return true;
 }
 
-void cGroupParam::clearWork() {
-    if (mAreaHitList.mLength != 0) {
-        for (unsigned int i0_3 = 0;;) {
-            static_cast<cAreaHit*>(mAreaHitList.getBuffer()[static_cast<int>(i0_3)])->final();
-            if ((i0_3 + 1u) < mAreaHitList.mLength) {
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mAreaHitList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAreaHitList.mpArray));
-    }
-    mAreaHitList.mpArray = nullptr;
-    mAreaHitList.mBufsiz = 0;
-    mAreaHitList.mLength = 0;
-    this->mDataPriority = (this->mDataPriority & 0xFF000000u) | 2u;
-    mAlivePriorityCnt = 0;
-    mAreaHitUseCount = 0;
-    mIsDieStageBoss = false;
-    if (mSetInfoList.mLength != 0) {
-        u32 v2_0 = mSetInfoList.mLength;
-        unsigned int i2_3 = 0;
-        u32 v3_0;
-        for (;;) {
-            if (mSetInfoList.mpArray[i2_3] == nullptr) {
-                v3_0 = v2_0;
-            } else {
-                delete mSetInfoList.mpArray[i2_3];
-                v3_0 = mSetInfoList.mLength;
-            }
-            if ((i2_3 + 1u) < v3_0) {
-                v2_0 = v3_0;
-                i2_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mSetInfoList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSetInfoList.mpArray));
-    }
-    mSetInfoList.mpArray = nullptr;
-    mSetInfoList.mBufsiz = 0;
-    mSetInfoList.mLength = 0;
-    clearDropItem();
-    if (mResetContextList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mResetContextList.mpArray));
-    }
-    mResetContextList.mpArray = nullptr;
-    mResetContextList.mBufsiz = 0;
-    mResetContextList.mLength = 0;
-    mIsLoadLotRes = false;
-    mIsKillAreaInside = false;
-    mIsRequestList = false;
-    mIsSetupList = false;
-    mIsResetList = false;
-    mDriftType = 0;
-    mSubGroupRequestBit = 0;
-    mSubGroupSetupBit = 0;
-    mIsRequestDrop = false;
-    mIsSetupDrop = false;
-    mIsDestroy = false;
-    mResetTimer = 0.0f;
+__attribute__((weak)) u32 cGroupParam::update(bool isCheckKillArea) {
+    DDON_STUB("cGroupParam::update")
+    return {};
 }
 
-__attribute__((weak)) void cGroupParam::setAreaOffset(MtVector3& ofs) {
-    DDON_STUB("cGroupParam::setAreaOffset")
-    /* stub */
-}
-
-__attribute__((weak)) void cGroupParam::copy(const cGroupParam& r) {
-    DDON_STUB("cGroupParam::copy")
-    /* stub */
-}
-
-static auto ddon_emit_0x01a99b20 __attribute__((used)) = &cGroupParam::getGroup;
-
-static auto ddon_emit_0x01a99b50 __attribute__((used)) = &cGroupParam::getPriority;
-
-bool cGroupParam::isDisableSplit() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 47)) & 8) >> 3);
-}
-
-bool cGroupParam::hasMarkerPos() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 47)) & 32) >> 5);
-}
-
-bool cGroupParam::isLoadLotFlag() const {
-    return static_cast<bool>(mLoadCondition.mLoadCondition & 1u);
-}
-
-bool cGroupParam::isLoadLayoutFlag() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 2) >> 1);
-}
-
-bool cGroupParam::isLoadRandomOnly() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 4) >> 2);
-}
-
-static auto ddon_emit_0x01a99c80 __attribute__((used)) = &cGroupParam::getLotFlagNo;
-
-static auto ddon_emit_0x01a99cd0 __attribute__((used)) = &cGroupParam::getQuestNo;
-
-static auto ddon_emit_0x01a99cf0 __attribute__((used)) = &cGroupParam::getLayoutFlagNo;
-
-bool cGroupParam::isLoadStage() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 8) >> 3);
-}
-
-static auto ddon_emit_0x01a99d40 __attribute__((used)) = &cGroupParam::getLoadStageNo;
-
-bool cGroupParam::isLoadVersion() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 16) >> 4);
-}
-
-static auto ddon_emit_0x01a99d90 __attribute__((used)) = &cGroupParam::getLoadVersionNo;
-
-bool cGroupParam::isLoadOmit() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 32) >> 5);
-}
-
-bool cGroupParam::isSetAreaHit() const {
-    return static_cast<bool>(mSetCondition.mSetCondition & 1u);
-}
-
-bool cGroupParam::isSetSimpleEv() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 72)) & 2) >> 1);
-}
-
-static auto ddon_emit_0x01a99e40 __attribute__((used)) = &cGroupParam::getSetMax;
-
-bool cGroupParam::isDeleteLotFlag() const {
-    return static_cast<bool>(mDeleteCondition.mDeleteCondition & 1u);
-}
-
-bool cGroupParam::isDeleteLayoutFlag() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 180)) & 2) >> 1);
-}
-
-static auto ddon_emit_0x01a99bb0 __attribute__((used)) = &cGroupParam::getDataNum;
-
-static auto ddon_emit_0x01a99b30 __attribute__((used)) = &cGroupParam::setGroup;
-
-void cGroupParam::setDummy(u32 d) {
-}
-
-static auto ddon_emit_0x01a99b90 __attribute__((used)) = &cGroupParam::setIsDisableSplit;
-
-static auto ddon_emit_0x01a99e50 __attribute__((used)) = &cGroupParam::setSetMax;
-
-static auto ddon_emit_0x01a99be0 __attribute__((used)) = &cGroupParam::setHasMarkerPos;
-
-__attribute__((weak)) void cGroupParam::initAreaHit() {
-    DDON_STUB("cGroupParam::initAreaHit")
-    /* stub */
-}
-
-u32 cGroupParam::getDetectedAreaHit() {
-    u32 ret = 0;
-    for (u32 i = 0; i < mAreaHitList.length(); i++) {
-        cAreaHit* pAreaHit = mAreaHitList[i];
-        if (!pAreaHit) {
-            return 0;
-        }
-        if (pAreaHit->isDetected(1)) {
-            ret |= 1u << i;
-        }
-    }
-    return ret;
-}
-
-static auto ddon_emit_0x01a99c00 __attribute__((used)) = &cGroupParam::getMarkerPos;
-
-void cGroupParam::setMarkerPos(MtVector3& pos) {
-    mMarkerPos = pos;
+bool cGroupParam::isQuestLayoutFlag() const {
+    return sQuestManagerExt::getInstance()->isQuestLayoutFlag(mGuardData.mLayoutFlagNo, nQuest::QUEST_ID(getQuestNoPrivate()));
 }
 
 bool cGroupParam::isKillAreaInside(const MtVector3& pos) const {
@@ -437,55 +543,6 @@ bool cGroupParam::isKillAreaInside(const MtVector3& pos) const {
         i += 1u;
     } while (i < mKillAreaList.mLength);
     return false;
-}
-
-bool cGroupParam::isLifeAreaInside(const MtVector3& pos) const {
-    if (mLifeAreaArray.length() == 0) {
-        return true;
-    }
-    for (u32 i = 0; i < mLifeAreaArray.length(); ++i) {
-        cLifeArea* p = mLifeAreaArray[i];
-        if (p) {
-            for (u32 j = 0; j < p->mShapeList.length(); ++j) {
-                const AreaHitShape* pAHS = p->getNode(j);
-                if (pAHS->hitCheck(pos)) {
-                    return true;
-                }
-            }
-        }
-    }
-    return false;
-}
-
-__attribute__((weak)) f32 cGroupParam::distNearLifeAreaCenter(const MtVector3& pos) const {
-    DDON_STUB("cGroupParam::distNearLifeAreaCenter")
-    return {};
-}
-
-__attribute__((weak)) bool cGroupParam::isLoadAreaInside(const MtVector3& pos) {
-    DDON_STUB("cGroupParam::isLoadAreaInside")
-    return {};
-}
-
-const nLayout::stLayoutID* cGroupParam::searchLayoutID(u32 splitX, u32 splitZ) const {
-    if (mLayoutIDArray.mLength != 0) {
-        u32 i = 0;
-        do {
-            cID* pID = static_cast<cID*>(mLayoutIDArray.mpArray[i]);
-            if (static_cast<unsigned short>(pID->mSplitID.mSplitID) == splitX) {
-                if ((pID->mSplitID.mSplitID >> 16) == splitZ) {
-                    return &pID->mLayoutID;
-                }
-            }
-            i += 1u;
-        } while (i < mLayoutIDArray.mLength);
-    }
-    return nullptr;
-}
-
-__attribute__((weak)) u32 cGroupParam::update(bool isCheckKillArea) {
-    DDON_STUB("cGroupParam::update")
-    return {};
 }
 
 bool cGroupParam::isValidGroup() const {
@@ -523,72 +580,229 @@ bool cGroupParam::isWaitRepop(u32 posId) const {
     return false;
 }
 
-bool cGroupParam::isQuestLayoutFlag() const {
-    return sQuestManagerExt::getInstance()->isQuestLayoutFlag(mGuardData.mLayoutFlagNo, nQuest::QUEST_ID(getQuestNoPrivate()));
+const nLayout::stLayoutID* cGroupParam::searchLayoutID(u32 splitX, u32 splitZ) const {
+    if (mLayoutIDArray.mLength != 0) {
+        u32 i = 0;
+        do {
+            cID* pID = static_cast<cID*>(mLayoutIDArray.mpArray[i]);
+            if (static_cast<unsigned short>(pID->mSplitID.mSplitID) == splitX) {
+                if ((pID->mSplitID.mSplitID >> 16) == splitZ) {
+                    return &pID->mLayoutID;
+                }
+            }
+            i += 1u;
+        } while (i < mLayoutIDArray.mLength);
+    }
+    return nullptr;
 }
 
-void cGroupParam::setLoadLotFlag(bool b) {
-    mLoadCondition.mLoadCondition = static_cast<u32>(static_cast<unsigned long>(mLoadCondition.mLoadCondition & 0xFFFFFFFEu) | static_cast<unsigned long>(b));
+static auto ddon_emit_0x01a99ef0 __attribute__((used)) = &cGroupParam::cID::getSplitX;
+
+static auto ddon_emit_0x01a99f00 __attribute__((used)) = &cGroupParam::cID::getSplitZ;
+
+void cGroupParam::initAreaHit() {
+    if (mAreaHitUseCount == 0) {
+        mAreaHitList.reserve(mAreaHitShapeList.capacity());
+        for (u32 i = 0; i < mAreaHitShapeList.length(); i++) {
+            cAreaHit* pAreaHit = sAreaHit::getInstance()->create(this);
+            if (pAreaHit) {
+                AreaHitShape* pShape = mAreaHitShapeList[i];
+                pAreaHit->copyShape(pShape);
+                pAreaHit->mAttr = 0;
+                pAreaHit->setAttribute(1);
+                if (sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
+                    pAreaHit->applyWorldOffset(sWorldOffset::getInstance()->getWorldAbsoluteOffset(), MtVector3::Zero);
+                }
+            }
+            mAreaHitList.add(pAreaHit);
+        }
+    }
+    mAreaHitUseCount++;
 }
 
-void cGroupParam::setLoadLayoutFlag(bool b) {
-    mLoadCondition.mLoadCondition = (b * 2) | (mLoadCondition.mLoadCondition & 0xFFFFFFFDu);
+u32 cGroupParam::getDetectedAreaHit() {
+    u32 ret = 0;
+    for (u32 i = 0; i < mAreaHitList.length(); i++) {
+        cAreaHit* pAreaHit = mAreaHitList[i];
+        if (!pAreaHit) {
+            return 0;
+        }
+        if (pAreaHit->isDetected(1)) {
+            ret |= 1u << i;
+        }
+    }
+    return ret;
 }
 
-void cGroupParam::setLoadRandomOnly(bool b) {
-    mLoadCondition.mLoadCondition = (b * 4) | (mLoadCondition.mLoadCondition & 0xFFFFFFFBu);
+bool cGroupParam::isLifeAreaInside(const MtVector3& pos) const {
+    if (mLifeAreaArray.length() == 0) {
+        return true;
+    }
+    for (u32 i = 0; i < mLifeAreaArray.length(); ++i) {
+        cLifeArea* p = mLifeAreaArray[i];
+        if (p) {
+            for (u32 j = 0; j < p->mShapeList.length(); ++j) {
+                const AreaHitShape* pAHS = p->getNode(j);
+                if (pAHS->hitCheck(pos)) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 
-void cGroupParam::setLoadStage(bool b) {
-    mLoadCondition.mLoadCondition = (b * 8) | (mLoadCondition.mLoadCondition & 0xFFFFFFF7u);
+f32 cGroupParam::distNearLifeAreaCenter(const MtVector3& pos) const {
+    if (mLifeAreaArray.length() == 0) {
+        return 0.0f;
+    }
+    f32 nearDist = FLT_MAX;
+    for (u32 i = 0; i < mLifeAreaArray.length(); i++) {
+        cLifeArea* p = mLifeAreaArray[i];
+        if (p == nullptr) {
+            continue;
+        }
+        for (u32 j = 0; j < p->mShapeList.length(); j++) {
+            const AreaHitShape* pAHS = p->getNode(j);
+            if (pAHS != nullptr && pAHS->hitCheck(pos)) {
+                MtVector3 center = pAHS->getCenter();
+                center -= pos;
+                center.y = 0.0f;
+                f32 dist = center.lengthSq();
+                if (dist < nearDist) {
+                    nearDist = dist;
+                }
+            }
+        }
+    }
+    return nearDist;
 }
 
-void cGroupParam::setLoadVersion(bool b) {
-    mLoadCondition.mLoadCondition = (b * 16) | (mLoadCondition.mLoadCondition & 0xFFFFFFEFu);
+bool cGroupParam::isLoadAreaInside(const MtVector3& pos) {
+    if (mKillAreaType == KILL_AREA_ALL) {
+        return true;
+    }
+    if (mLoadArea.r <= 0.0f) {
+        MtVector3 center = getKillAreaCenter();
+        mLoadArea.pos = center;
+        mLoadArea.r = 0.0f;
+        u32 num = mKillAreaList.length();
+        for (u32 i = 0; i < num; i++) {
+            const AreaHitShape* pAHS = mKillAreaList[i];
+            ZShape* pShape = pAHS->getZone();
+            if (pShape && pShape->isGetBoundingSphere()) {
+                MtSphere sphere = pShape->getBoundingSphere();
+                f32 len = sphere.r * sphere.r + (center - MtVector3(sphere.pos)).lengthSq();
+                if (len > mLoadArea.r) {
+                    mLoadArea.r = len;
+                }
+            }
+        }
+    }
+    if (mLoadArea.r > 0.0f) {
+        f32 lenSq = (pos - MtVector3(mLoadArea.pos)).lengthSq();
+        if (lenSq < mLoadArea.r) {
+            return true;
+        }
+    }
+    return false;
 }
 
-void cGroupParam::setLoadOmit(bool b) {
-    mLoadCondition.mLoadCondition = (b * 32) | (mLoadCondition.mLoadCondition & 0xFFFFFFDFu);
+MtObject* cGroupParam::cLifeArea::MyDTI::newInstance() const {
+    return new (16u) cGroupParam::cLifeArea;
 }
 
-void cGroupParam::setLotFlagNo(u32 no) {
-    this->mLotFlagNo = no;
+void* cGroupParam::cLifeArea::operator new(size_t sz, u32 align) {
+    return cGroupParam::cLifeArea::getAllocator()->memAlloc(sz, align, cGroupParam::cLifeArea::DTI.getID());
 }
 
-void cGroupParam::setQuestNo(u32 no) {
-    mGuardData.mQuestNo = no;
+void cGroupParam::cLifeArea::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mShapeList", static_cast<MtObject*>(&mShapeList), 0u, 0u);
 }
 
-void cGroupParam::setLayoutFlagNo(u32 no) {
-    mGuardData.mLayoutFlagNo = no;
+bool cGroupParam::cLifeArea::load(MtDataReader& r, nLayoutGroupParam::NativeAllocInfo& buffer) {
+    mShapeList.MtArray::erase();
+    u32 ShapeNum = r.readU32();
+    if (ShapeNum == 0) {
+        return true;
+    }
+    if (buffer.AreaHitShapeUseNum + ShapeNum > buffer.AreaHitShapeMaxNum) {
+        return false;
+    }
+    mShapeList.reserve(ShapeNum);
+    AreaHitShape* pShapeTable = &buffer.pAreaHitShapeArray[buffer.AreaHitShapeUseNum];
+    for (u32 i = 0; i < ShapeNum; i++) {
+        pShapeTable[i].load(r, &buffer.ShapeAllocInfo);
+        mShapeList.MtArray::add(&pShapeTable[i]);
+    }
+    buffer.AreaHitShapeUseNum += ShapeNum;
+    mShapeList.setAutoDelete(false);
+    return true;
 }
 
-void cGroupParam::setLoadStageNo(u32 no) {
-    mLoadStageNo = no;
+bool cGroupParam::cLifeArea::save(MtDataWriter& w) {
+    w.writeU32(mShapeList.mLength);
+    unsigned int i3 = 0;
+    if (mShapeList.mLength != 0) {
+        do {
+            static_cast<AreaHitShape*>(mShapeList.getBuffer()[static_cast<int>(i3)])->save(w);
+            i3 += 1u;
+        } while (i3 < mShapeList.mLength);
+    }
+    return true;
 }
 
-void cGroupParam::setLoadVersionNo(u32 no) {
-    mLoadVersionNo = no;
+bool cGroupParam::cUnitData::load(MtDataReader& r) {
+    nDDOIO::readData(r, name);
+    nDDOIO::readData(r, isBelong);
+    return true;
 }
 
-void cGroupParam::setPriority(u32 prio) {
-    this->mDataCommon = (this->mDataCommon & 0xF80001FFu) | ((prio * 512u) & 0x7FFFE00u);
+bool cGroupParam::cUnitData::save(MtDataWriter& w) {
+    w.writeString(name.ptr());
+    bool t0 = isBelong;
+    if (w.mSeekPt >= w.mBufsiz) {
+        w.flush();
+    }
+    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
+    w.mSeekPt = w.mSeekPt + 1u;
+    return true;
 }
 
-void cGroupParam::setSetAreaHit(bool b) {
-    mSetCondition.mSetCondition = static_cast<u32>(static_cast<unsigned long>(mSetCondition.mSetCondition & 0xFFFFFFFEu) | static_cast<unsigned long>(b));
+bool cGroupParam::cID::load(MtDataReader& r) {
+    mLayoutID.mArea = r.readU32();
+    mLayoutID.mGroup = r.readU32();
+    mSplitID.mSplitX = r.readU32();
+    mSplitID.mSplitZ = r.readU32();
+    return true;
 }
 
-void cGroupParam::setSetSimpleEv(bool b) {
-    mSetCondition.mSetCondition = (b * 2) | (mSetCondition.mSetCondition & 0xFFFFFFFDu);
+void cGroupParam::cID::setArea(u32 area) {
+    mLayoutID.mLayoutID = (area & 1023u) | (mLayoutID.mLayoutID & 0xFFFFFC00u);
 }
 
-void cGroupParam::setDeleteLotFlag(bool b) {
-    mDeleteCondition.mDeleteCondition = static_cast<u32>(static_cast<unsigned long>(mDeleteCondition.mDeleteCondition & 0xFFFFFFFEu) | static_cast<unsigned long>(b));
+void cGroupParam::cID::setGroup(u32 group) {
+    mLayoutID.mLayoutID = (group * 1024u) | (mLayoutID.mLayoutID & 1023u);
 }
 
-void cGroupParam::setDeleteLayoutFlag(bool b) {
-    mDeleteCondition.mDeleteCondition = (b * 2) | (mDeleteCondition.mDeleteCondition & 0xFFFFFFFDu);
+static auto ddon_emit_0x01a99f60 __attribute__((used)) = &cGroupParam::cID::setSplitX;
+
+static auto ddon_emit_0x01a99f70 __attribute__((used)) = &cGroupParam::cID::setSplitZ;
+
+bool cGroupParam::cID::save(MtDataWriter& w) {
+    w.writeU32(mLayoutID.mLayoutID & 1023u);
+    w.writeU32(mLayoutID.mLayoutID >> 10);
+    w.writeS32(static_cast<s32>(mSplitID.mSplitX));
+    w.writeS32(static_cast<s32>(mSplitID.mSplitZ));
+    return true;
+}
+
+u32 cGroupParam::cID::getArea() const {
+    return mLayoutID.mLayoutID & 1023u;
+}
+
+u32 cGroupParam::cID::getGroup() const {
+    return mLayoutID.mLayoutID >> 10;
 }
 
 cGroupParam::EmSetInfo* cGroupParam::getEmSetInfo(u32 posId) {
@@ -616,14 +830,53 @@ cGroupParam::EmSetInfo* cGroupParam::getEmSetInfo(u32 posId) {
     return static_cast<EmSetInfo*>(v3_0);
 }
 
-__attribute__((weak)) cGroupParam::EmSetInfo* cGroupParam::addEmSetInfo(u32 posID, CDataStageLayoutEnemyPresetEnemyInfoClient data) {
-    DDON_STUB("cGroupParam::addEmSetInfo")
-    return nullptr;
+cGroupParam::EmSetInfo* cGroupParam::addEmSetInfo(u32 posID, CDataStageLayoutEnemyPresetEnemyInfoClient data) {
+    u32 unitID = data.m_unEnemyID;
+    for (u32 i = 0; i < mSetInfoList.length(); i++) {
+        EmSetInfo* info = static_cast<EmSetInfo*>(mSetInfoList[i]);
+        if (info && info->mID == posID && info->mPresetInfo.m_ucRepopCount == data.m_ucRepopCount) {
+            return info;
+        }
+    }
+    deleteEmSetInfo(posID);
+    EmSetInfo* info = new (16u) EmSetInfo;
+    if (!info) {
+        return nullptr;
+    }
+    info->mID = posID;
+    info->mPresetInfo = data;
+    info->mTblIndex = cLayoutSetEnemy::getEnemySetTblIndex(unitID);
+    if (data.m_ucSetType == 2) {
+        info->mIsWaitGather = true;
+    }
+    mSetInfoList.add(info);
+    return info;
 }
 
-__attribute__((weak)) void cGroupParam::setEnemySetList(const u32 subGroupId, const u32 layerNo, u32 seed, u32 questId, const LayoutEnemyDataVec& list) {
-    DDON_STUB("cGroupParam::setEnemySetList")
-    /* stub */
+void cGroupParam::setEnemySetList(const u32 subGroupId, const u32 layerNo, u32 seed, u32 questId, const LayoutEnemyDataVec& list) {
+    if (!mIsSetupList) {
+        clearSetInfo();
+    }
+    mRandomSeed = seed;
+    MtRandom random(seed);
+    u32 mon_rand = random.randomU32();
+    u32 hm_seed = random.randomU32();
+    mGroupQuestId = questId;
+    for (u32 i = 0; i < list.length(); i++) {
+        EmSetInfo* pinfo = addEmSetInfo(list[i]->m_ucPositionIndex, list[i]->m_EnemyInfo);
+        if (!pinfo) {
+            return;
+        }
+        random.init(hm_seed + list[i]->m_ucPositionIndex * 1000 + (list[i]->m_EnemyInfo.m_ucRepopCount & 0x1f));
+        pinfo->mHmRandom = random.randomU32();
+        pinfo->mMontageRandom = mon_rand;
+        pinfo->mSubGroupId = subGroupId;
+        pinfo->mLayerNo = layerNo;
+    }
+    mIsSetupList = true;
+    if (subGroupId - 1 < 31) {
+        setSetupSubList(subGroupId, true);
+    }
 }
 
 void cGroupParam::repopEnemySet(const CLayoutEnemyData data, u32 wait_sec) {
@@ -644,6 +897,51 @@ void cGroupParam::repopEnemySet(const CLayoutEnemyData data, u32 wait_sec) {
         }
     }
     mIsSetupList = true;
+}
+
+void cGroupParam::resetEnemySetList(f32 frame) {
+    if (mIsResetList) {
+        return;
+    } else {
+        if (mIsSetupList) {
+            mResetTimer = frame;
+        }
+        mIsResetList = true;
+        if (mSetInfoList.mLength != 0) {
+            u32 v0_0 = mSetInfoList.mLength;
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (mSetInfoList.mpArray[i0_3] == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    delete mSetInfoList.mpArray[i0_3];
+                    v1_0 = mSetInfoList.mLength;
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    if (mSetInfoList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSetInfoList.mpArray));
+    }
+    mSetInfoList.mpArray = nullptr;
+    mSetInfoList.mBufsiz = 0;
+    mSetInfoList.mLength = 0;
+    mIsRequestList = false;
+    mIsSetupList = false;
+    mIsDestroy = false;
+    sContextManager::getInstance()->getContextEnemytList(static_cast<u32>(sGame::getInstance()->getStageNo()), this->mDataCommon & 511u, mResetContextList);
+    clearDropItem();
+}
+
+void cGroupParam::destroyEnemySetList() {
+    mIsDestroy = true;
 }
 
 void cGroupParam::setGatherEnemyList(const u32 posId, CDataStageLayoutID GatheringLayoutId, const u32 GatheringPosId) {
@@ -829,277 +1127,12 @@ void cGroupParam::setDropItemSetList(const DropItemSetInfoVec& list) {
     mIsSetupDrop = true;
 }
 
-void cGroupParam::clearDropItem() {
-    for (u32 i = 0; i < mDropItemList.length(); i++) {
-        DropItemInfo* info = static_cast<DropItemInfo*>(mDropItemList[i]);
-        if (info != nullptr) {
-            cOmControl* pCtrl = info->mpOmControl;
-            if (pCtrl != nullptr) {
-                sOmManager::getInstance()->releaseOmCtrl(pCtrl);
-                info->mpOmControl = nullptr;
-            }
-        }
-    }
-    mDropItemList.deleteAll(true);
-}
-
-void cGroupParam::resetEnemySetList(f32 frame) {
-    if (mIsResetList) {
-        return;
-    } else {
-        if (mIsSetupList) {
-            mResetTimer = frame;
-        }
-        mIsResetList = true;
-        if (mSetInfoList.mLength != 0) {
-            u32 v0_0 = mSetInfoList.mLength;
-            unsigned int i0_3 = 0;
-            u32 v1_0;
-            for (;;) {
-                if (mSetInfoList.mpArray[i0_3] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    delete mSetInfoList.mpArray[i0_3];
-                    v1_0 = mSetInfoList.mLength;
-                }
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (mSetInfoList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSetInfoList.mpArray));
-    }
-    mSetInfoList.mpArray = nullptr;
-    mSetInfoList.mBufsiz = 0;
-    mSetInfoList.mLength = 0;
-    mIsRequestList = false;
-    mIsSetupList = false;
-    mIsDestroy = false;
-    sContextManager::getInstance()->getContextEnemytList(static_cast<u32>(sGame::getInstance()->getStageNo()), this->mDataCommon & 511u, mResetContextList);
-    clearDropItem();
-}
-
-void cGroupParam::destroyEnemySetList() {
-    mIsDestroy = true;
-}
-
-MtObject* cGroupParam::MyDTI::newInstance() const {
-    return new (16u) cGroupParam;
-}
-
-const MtDTI& cGroupParam::cLifeArea::getDTI() const {
-    return cGroupParam::cLifeArea::DTI;
-}
-
-void* cGroupParam::cLifeArea::operator new(size_t sz, u32 align) {
-    return cGroupParam::cLifeArea::getAllocator()->memAlloc(sz, align, cGroupParam::cLifeArea::DTI.getID());
-}
-
-void cGroupParam::cLifeArea::copy(const cGroupParam::cLifeArea* pParam) {
-    mShapeList.erase();
-    for (u32 i = 0; i < pParam->mShapeList.length(); i++) {
-        AreaHitShape* pShape = pParam->mShapeList[i];
-        AreaHitShape* pNew = new (16u) AreaHitShape;
-        *pNew = *pShape;
-        mShapeList.add(pNew);
-    }
-    mShapeList.setAutoDelete(true);
-}
-
-cGroupParam::cLifeArea::~cLifeArea() {
-    if (mShapeList.mAutoDelete) {
-        u32 v3_0;
-        if (mShapeList.mLength != 0) {
-            u32 v0_0 = mShapeList.mLength;
-            unsigned int i0_3 = 0;
-            u32 v1_0;
-            for (;;) {
-                if (mShapeList.mpArray[i0_3] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    delete mShapeList.mpArray[i0_3];
-                    v1_0 = mShapeList.mLength;
-                }
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            v3_0 = v1_0;
-        } else {
-            v3_0 = 0;
-        }
-        memset(static_cast<void*>(mShapeList.mpArray), 0, static_cast<size_t>(v3_0) * 8);
-    }
-    mShapeList.mLength = 0;
-}
-
-void cGroupParam::cLifeArea::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mShapeList", static_cast<MtObject*>(&mShapeList), 0u, 0u);
-}
-
-bool cGroupParam::cLifeArea::load(MtDataReader& r, nLayoutGroupParam::NativeAllocInfo& buffer) {
-    mShapeList.MtArray::erase();
-    u32 ShapeNum = r.readU32();
-    if (ShapeNum == 0) {
-        return true;
-    }
-    if (buffer.AreaHitShapeUseNum + ShapeNum > buffer.AreaHitShapeMaxNum) {
-        return false;
-    }
-    mShapeList.reserve(ShapeNum);
-    AreaHitShape* pShapeTable = &buffer.pAreaHitShapeArray[buffer.AreaHitShapeUseNum];
-    for (u32 i = 0; i < ShapeNum; i++) {
-        pShapeTable[i].load(r, &buffer.ShapeAllocInfo);
-        mShapeList.MtArray::add(&pShapeTable[i]);
-    }
-    buffer.AreaHitShapeUseNum += ShapeNum;
-    mShapeList.setAutoDelete(false);
-    return true;
-}
-
-bool cGroupParam::cLifeArea::save(MtDataWriter& w) {
-    w.writeU32(mShapeList.mLength);
-    unsigned int i3 = 0;
-    if (mShapeList.mLength != 0) {
-        do {
-            static_cast<AreaHitShape*>(mShapeList.getBuffer()[static_cast<int>(i3)])->save(w);
-            i3 += 1u;
-        } while (i3 < mShapeList.mLength);
-    }
-    return true;
-}
-
-MtObject* cGroupParam::cLifeArea::MyDTI::newInstance() const {
-    return new (16u) cGroupParam::cLifeArea;
-}
-
-const MtDTI& cGroupParam::cID::getDTI() const {
-    return cGroupParam::cID::DTI;
-}
-
-void* cGroupParam::cID::operator new(size_t sz, u32 align) {
-    return cGroupParam::cID::getAllocator()->memAlloc(sz, align, cGroupParam::cID::DTI.getID());
-}
-
-void cGroupParam::cID::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Area", reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::getArea), reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::setArea), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Group", reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::getGroup), reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::setGroup), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "SplitX", reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::getSplitX), reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::setSplitX), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "SplitZ", reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::getSplitZ), reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::setSplitZ), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-bool cGroupParam::cID::load(MtDataReader& r) {
-    mLayoutID.mArea = r.readU32();
-    mLayoutID.mGroup = r.readU32();
-    mSplitID.mSplitX = r.readU32();
-    mSplitID.mSplitZ = r.readU32();
-    return true;
-}
-
-bool cGroupParam::cID::save(MtDataWriter& w) {
-    w.writeU32(mLayoutID.mLayoutID & 1023u);
-    w.writeU32(mLayoutID.mLayoutID >> 10);
-    w.writeS32(static_cast<s32>(mSplitID.mSplitX));
-    w.writeS32(static_cast<s32>(mSplitID.mSplitZ));
-    return true;
-}
-
-u32 cGroupParam::cID::getArea() const {
-    return mLayoutID.mLayoutID & 1023u;
-}
-
-u32 cGroupParam::cID::getGroup() const {
-    return mLayoutID.mLayoutID >> 10;
-}
-
-void cGroupParam::cID::setArea(u32 area) {
-    mLayoutID.mLayoutID = (area & 1023u) | (mLayoutID.mLayoutID & 0xFFFFFC00u);
-}
-
-void cGroupParam::cID::setGroup(u32 group) {
-    mLayoutID.mLayoutID = (group * 1024u) | (mLayoutID.mLayoutID & 1023u);
-}
-
-static auto ddon_emit_0x01a99ef0 __attribute__((used)) = &cGroupParam::cID::getSplitX;
-
-static auto ddon_emit_0x01a99f00 __attribute__((used)) = &cGroupParam::cID::getSplitZ;
-
-static auto ddon_emit_0x01a99f60 __attribute__((used)) = &cGroupParam::cID::setSplitX;
-
-static auto ddon_emit_0x01a99f70 __attribute__((used)) = &cGroupParam::cID::setSplitZ;
-
-MtObject* cGroupParam::cID::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cGroupParam::cID::DTI)->memAlloc(sizeof(cGroupParam::cID), 16u, cGroupParam::cID::DTI.getID())) cGroupParam::cID;
-}
-
-const MtDTI& cGroupParam::EmSetInfo::getDTI() const {
-    return cGroupParam::EmSetInfo::DTI;
-}
-
-MtObject* cGroupParam::EmSetInfo::MyDTI::newInstance() const {
-    return new (16u) cGroupParam::EmSetInfo;
-}
-
-const MtDTI& cGroupParam::OmSetInfo::getDTI() const {
-    return cGroupParam::OmSetInfo::DTI;
-}
-
-MtObject* cGroupParam::OmSetInfo::MyDTI::newInstance() const {
-    return new (16u) cGroupParam::OmSetInfo;
-}
-
-const MtDTI& cGroupParam::DropItemInfo::getDTI() const {
-    return cGroupParam::DropItemInfo::DTI;
-}
-
 cGroupParam::DropItemInfo::~DropItemInfo() {
     sOmManager::getInstance()->releaseOmCtrl(mpOmControl);
 }
 
-MtObject* cGroupParam::DropItemInfo::MyDTI::newInstance() const {
-    return new (16u) cGroupParam::DropItemInfo;
-}
-
-const MtDTI& cGroupParam::cUnitData::getDTI() const {
-    return cGroupParam::cUnitData::DTI;
-}
-
-void cGroupParam::cUnitData::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "name", &name, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "isBelong", &isBelong, 1u, 0u);
-}
-
-bool cGroupParam::cUnitData::load(MtDataReader& r) {
-    nDDOIO::readData(r, name);
-    nDDOIO::readData(r, isBelong);
-    return true;
-}
-
-bool cGroupParam::cUnitData::save(MtDataWriter& w) {
-    w.writeString(name.ptr());
-    bool t0 = isBelong;
-    if (w.mSeekPt >= w.mBufsiz) {
-        w.flush();
-    }
-    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
-    w.mSeekPt = w.mSeekPt + 1u;
-    return true;
-}
-
-MtObject* cGroupParam::cUnitData::MyDTI::newInstance() const {
-    return new (16u) cGroupParam::cUnitData;
-}
-
-const MtDTI& rLayoutGroupParam::getDTI() const {
-    return rLayoutGroupParam::DTI;
+MtObject* rLayoutGroupParam::MyDTI::newInstance() const {
+    return new (16u) rLayoutGroupParam;
 }
 
 rLayoutGroupParam::~rLayoutGroupParam() {
@@ -1151,32 +1184,12 @@ bool rLayoutGroupParam::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(64), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rLayoutGroupParam::DTI));
 }
 
-MT_CTSTR rLayoutGroupParam::getExt() const {
-    return "lgp";
-}
-
-__attribute__((weak)) MtObject* rLayoutGroupParam::MyDTI::newInstance() const {
-    DDON_STUB("rLayoutGroupParam::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& rLayoutGroupParamList::getDTI() const {
-    return rLayoutGroupParamList::DTI;
-}
-
-inline rLayoutGroupParamList::rLayoutGroupParamList() {
-    setAttribute(16u);
-    memset(static_cast<void*>(&mGroupList[0]), 0, 2052ul);
-    memset(static_cast<void*>(&mpGroupParamBuff), 0, 152ul);
+MtObject* rLayoutGroupParamList::MyDTI::newInstance() const {
+    return new (16u) rLayoutGroupParamList;
 }
 
 rLayoutGroupParamList::~rLayoutGroupParamList() {
     destruct();
-}
-
-void rLayoutGroupParamList::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroupList", &mGroupList[0], 32u, 512u);
 }
 
 void rLayoutGroupParamList::destruct() {
@@ -1300,6 +1313,11 @@ void rLayoutGroupParamList::destruct() {
 void rLayoutGroupParamList::clear() {
     mGroupNum = 0;
     memset(static_cast<void*>(&mpGroupParamBuff), 0, 152ul);
+}
+
+void rLayoutGroupParamList::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroupList", &mGroupList[0], 32u, 512u);
 }
 
 bool rLayoutGroupParamList::load(MtStream& in) {
@@ -1474,12 +1492,106 @@ bool rLayoutGroupParamList::save(MtStream& out) {
     return false;
 }
 
+cGroupParam::cLifeArea::~cLifeArea() {
+    if (mShapeList.mAutoDelete) {
+        u32 v3_0;
+        if (mShapeList.mLength != 0) {
+            u32 v0_0 = mShapeList.mLength;
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (mShapeList.mpArray[i0_3] == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    delete mShapeList.mpArray[i0_3];
+                    v1_0 = mShapeList.mLength;
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_0 = v1_0;
+        } else {
+            v3_0 = 0;
+        }
+        memset(static_cast<void*>(mShapeList.mpArray), 0, static_cast<size_t>(v3_0) * 8);
+    }
+    mShapeList.mLength = 0;
+}
+
+const MtDTI& cGroupParam::cLifeArea::getDTI() const {
+    return cGroupParam::cLifeArea::DTI;
+}
+
+void cGroupParam::cUnitData::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "name", &name, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "isBelong", &isBelong, 1u, 0u);
+}
+
+const MtDTI& cGroupParam::cUnitData::getDTI() const {
+    return cGroupParam::cUnitData::DTI;
+}
+
+void cGroupParam::cID::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Area", reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::getArea), reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::setArea), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Group", reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::getGroup), reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::setGroup), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "SplitX", reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::getSplitX), reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::setSplitX), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "SplitZ", reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::getSplitZ), reinterpret_cast<MT_MFUNC>(&::cGroupParam::cID::setSplitZ), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+const MtDTI& cGroupParam::cID::getDTI() const {
+    return cGroupParam::cID::DTI;
+}
+
+const MtDTI& cGroupParam::DropItemInfo::getDTI() const {
+    return cGroupParam::DropItemInfo::DTI;
+}
+
+const MtDTI& cGroupParam::getDTI() const {
+    return cGroupParam::DTI;
+}
+
+const MtDTI& rLayoutGroupParam::getDTI() const {
+    return rLayoutGroupParam::DTI;
+}
+
+MT_CTSTR rLayoutGroupParam::getExt() const {
+    return "lgp";
+}
+
+const MtDTI& rLayoutGroupParamList::getDTI() const {
+    return rLayoutGroupParamList::DTI;
+}
+
 MT_CTSTR rLayoutGroupParamList::getExt() const {
     return "gpl";
 }
 
-MtObject* rLayoutGroupParamList::MyDTI::newInstance() const {
-    return new (16u) rLayoutGroupParamList;
+const MtDTI& cGroupParam::OmSetInfo::getDTI() const {
+    return cGroupParam::OmSetInfo::DTI;
+}
+
+const MtDTI& cGroupParam::EmSetInfo::getDTI() const {
+    return cGroupParam::EmSetInfo::DTI;
+}
+
+__attribute__((weak)) void cGroupParam::copy(const cGroupParam& r) {
+    DDON_STUB("cGroupParam::copy")
+    /* stub */
+}
+
+void cGroupParam::cLifeArea::copy(const cGroupParam::cLifeArea* pParam) {
+    mShapeList.erase();
+    for (u32 i = 0; i < pParam->mShapeList.length(); i++) {
+        AreaHitShape* pShape = pParam->mShapeList[i];
+        AreaHitShape* pNew = new (16u) AreaHitShape;
+        *pNew = *pShape;
+        mShapeList.add(pNew);
+    }
+    mShapeList.setAutoDelete(true);
 }
 
 inline cGroupParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1518,9 +1630,9 @@ inline rLayoutGroupParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 rLayoutGroupParamList::MyDTI rLayoutGroupParamList::DTI("rLayoutGroupParamList", &::cResource::DTI, 2320ul, 0u, 0u);
 
-template MtTypedArray<cAreaHit>::~MtTypedArray();
-
 template MtTypedArray<cGroupParam::cID>::~MtTypedArray();
+
+template MtTypedArray<cAreaHit>::~MtTypedArray();
 
 template MtTypedArray<cGroupParam::cLifeArea>::~MtTypedArray();
 

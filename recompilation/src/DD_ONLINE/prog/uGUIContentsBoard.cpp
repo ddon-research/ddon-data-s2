@@ -39,17 +39,33 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIContentsBoard::getDTI() const {
-    return uGUIContentsBoard::DTI;
+inline uGUIContentsBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIContentsBoard::MyDTI uGUIContentsBoard::DTI("uGUIContentsBoard", &::uGUIQuestBoardBase::DTI, 8352ul, 0u, 0u);
+
+inline uGUIContentsBoard::cListItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIContentsBoard::cListItemInfo::MyDTI uGUIContentsBoard::cListItemInfo::DTI("uGUIContentsBoard::cListItemInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
+
+MtObject* uGUIContentsBoard::MyDTI::newInstance() const {
+    return new (16u) uGUIContentsBoard;
 }
 
 void* uGUIContentsBoard::operator new(size_t sz, u32 align) {
     return uGUIContentsBoard::getAllocator()->memAlloc(sz, align, uGUIContentsBoard::DTI.getID());
 }
 
+MtObject* uGUIContentsBoard::cListItemInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIContentsBoard::cListItemInfo;
+}
+
 uGUIContentsBoard::uGUIContentsBoard() : uGUIQuestBoardBase(1u), mpGMDRes(nullptr), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpChkoutCtrl(nullptr), mMissionInfoPos(MtVector3::Zero), mFlowId(FLOW_NONE), mFlowIdNext(FLOW_NONE), mbCallNews(false), mIsDecide(false), mIsDecideMouse(false), mIsCancel(false), mIsExecuteCtrl(true), mIsSetupMissionInfo(false), mIsFromNewspPaper(false) {
     memset(&mTblGuide[0], 0, sizeof(mTblGuide));
     setCheckExitGUIFunc(&uGUIContentsBoard::isExitContentBoard);
+}
+
+bool uGUIContentsBoard::isExitContentBoard() {
+    return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isExecuteMenuJump();
 }
 
 uGUIContentsBoard::~uGUIContentsBoard() {
@@ -71,15 +87,6 @@ bool uGUIContentsBoard::loadResource() {
     return this->uGUIQuestBoardBase::loadResource();
 }
 
-__attribute__((weak)) void uGUIContentsBoard::setup() {
-    DDON_STUB("uGUIContentsBoard::setup")
-    /* stub */
-}
-
-void uGUIContentsBoard::move() {
-    this->uGUIBase::move();
-}
-
 void uGUIContentsBoard::kill() {
     this->uGUIQuestBoardBase::kill();
 }
@@ -87,13 +94,154 @@ void uGUIContentsBoard::kill() {
 void uGUIContentsBoard::updatePtr() {
 }
 
-void uGUIContentsBoard::cancelMissionInfo() {
-    mFlowIdNext = 2;
+void uGUIContentsBoard::move() {
+    this->uGUIBase::move();
 }
 
-void uGUIContentsBoard::outsideDecide() {
-    mList.mListCtrl.mIsDecide = true;
-    mList.mListCtrl.setListFocus(false);
+void uGUIContentsBoard::setup() {
+    uGUIQuestBoardBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPlayingFlow(getFlow(5), true);
+    play(0.0f);
+    mList.mItemBasePos = cGUIUtility::getPosY(mList.mList[0].mpInstNull);
+    mMain.mClose.setup(this, getInstance(64, false), static_cast<uGUIBase::cReferenceUICloseBtn::CloseFunc>(&uGUIContentsBoard::evCtrlCancel));
+    mList.mListCtrl.setup(this, getInstance(50, false), getInstance(17, false), mList.mpObjPolyMaskCenter, &uGUIContentsBoard::setupListItem, &uGUIContentsBoard::hideListItem);
+    mList.mListCtrl.setAutoDispPointer(true);
+    const MtFloat2 size(static_cast<f32>(mVar.param_cr_list_x), static_cast<f32>(mVar.param_cr_list_y));
+    mList.mListCtrl.setupCursor(getInstance(67, false), size, 0.0f);
+    mpDecideCtrl = createControl<cControl>(1, nullptr, 1);
+    if (mpDecideCtrl) {
+        mpDecideCtrl->setUsePresetSE(true);
+        mpDecideCtrl->setMessageEvent(&uGUIContentsBoard::evCtrlDecide, static_cast<nGUIExt::MSG_REASON>(4), nullptr);
+        mpDecideCtrl->setMessageEvent(&uGUIContentsBoard::evCtrlMouse, static_cast<nGUIExt::MSG_REASON>(36), nullptr);
+        mpDecideCtrl->setFocus(false);
+    }
+    mpCancelCtrl = createControl<cControl>(1, nullptr, 1);
+    if (mpCancelCtrl) {
+        mpCancelCtrl->setUsePresetSE(true);
+        mpCancelCtrl->setMessageEvent(&uGUIContentsBoard::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        mpCancelCtrl->setFocus(false);
+    }
+    mpChkoutCtrl = createControl<cControl>(1, nullptr, 1);
+    if (mpChkoutCtrl) {
+        mpChkoutCtrl->setUsePresetSE(true);
+        mpChkoutCtrl->setMessageEvent(&uGUIContentsBoard::evCtrlChkout, static_cast<nGUIExt::MSG_REASON>(6), nullptr);
+        mpChkoutCtrl->setFocus(false);
+    }
+    setObjectMessage(mMain.mpObjMsgTitle, getGMDMsg(53), 0, false);
+    setObjectMessage(mMain.mpObjMsgTitleSub, getGMDMsg(54), 0, false);
+    setMessageHorizontalInterval(mMain.mpObjMsgTitle, mMain.mpObjMsgTitleSub, 8.0f, true);
+    cGUIInstNull* pQuestInfo_null = static_cast<cGUIInstNull*>(getInstance(35, false));
+    cGUIInstNull* pAll_null = static_cast<cGUIInstNull*>(getInstance(43, false));
+    mMissionInfoPos = getInstancePositionRoot(pQuestInfo_null, nullptr);
+    cGUIInstance* pInst = getInstance(66, false);
+    pInst->setVisible(false);
+    mBtnGuide.setup(this, getInstance(8, false), 0.0f);
+    const uGUIBase::cReferenceUIBtnGuide::stGuideBtnData tblCBGuide[2] = {
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_DECIDE),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_X, false, getGMDMsg(55), "", nGUIExt::ICONTAGKB_2WAY)
+    };
+    for (u32 i = 0; i < 2; ++i) {
+        mTblGuide[i].copy(tblCBGuide[i]);
+    }
+    mBtnGuide.setGuideTable(mTblGuide);
+    if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == static_cast<nNetSv::E_CONTENT_TYPE>(3)) {
+        mList.mItemBasePos += static_cast<f32>(mVar.param_header_base_y);
+    }
+    setFlowId(1);
+    setNextFunc(&uGUIContentsBoard::updateInit);
+}
+
+u32 uGUIContentsBoard::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    mIsCancel = true;
+    return 0;
+}
+
+void uGUIContentsBoard::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (!pItemBase || !pInfoBase) {
+        return;
+    }
+    uGUIQuestBoardBase::cListItem* pItem = static_cast<uGUIQuestBoardBase::cListItem*>(pItemBase);
+    cListItemInfo* pInfo = static_cast<cListItemInfo*>(pInfoBase);
+    pItem->mpInstNull->setVisible(true);
+    pItem->mpInstNull->setExecute(true);
+    pItem->mpInstNull->setPositionY(mList.mItemBasePos + pInfo->mTopPos);
+    if (sQuestManagerExt::getInstance()->mNowCallEntryBoardContentsType == nNetSv::CONTENT_TYPE_END) {
+        setObjectMessage(pItem->mpObjMsgTitle, sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(pInfo->mQuestId)), 0, false);
+        setObjectMessage(pItem->mpObjMsgLv, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 21), 0, false);
+        setMsgAnalyzerWork(0, pInfo->mLv);
+        setObjectMessage(pItem->mpObjMsgLvVal, getGMDMsg(58), 0, false);
+    } else {
+        const nQuest::cCycleContentsSituationInfo* pQuestInfo = sQuestManagerExt::getInstance()->getCycleContentsSituationData(nQuest::SCHEDULE_ID(pInfo->mScheduleId));
+        if (pQuestInfo) {
+            setObjectMessage(pItem->mpObjMsgTitle, pQuestInfo->getContentsName(), 0, false);
+            setObjectMessage(pItem->mpObjMsgLv, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 21), 0, false);
+            setMsgAnalyzerWork(0, pQuestInfo->getBaseLevel());
+            setObjectMessage(pItem->mpObjMsgLvVal, getGMDMsg(58), 0, false);
+        }
+    }
+}
+
+void uGUIContentsBoard::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    if (pItemBase->mItemType != 1) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    pItem->mpInstNull->setVisible(false);
+    pItem->mpInstNull->setExecute(false);
+}
+
+u32 uGUIContentsBoard::evCtrlDecide(cControl::Message* msg) {
+    if (mFlowId == FLOW_LIST) {
+        u32 list_num = 0;
+        if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == nNetSv::CONTENT_TYPE_END) {
+            const CEndContentsGroup& group = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket()->EndContentsGroup();
+            list_num = group.m_TimeGainQuestList.size();
+        } else {
+            QuestContentsSituationInfoVec& contents = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestCOntentsSituationInfoRef();
+            list_num = contents.length();
+        }
+        if (list_num > 0) {
+            setInputEvent(INPUTEVENT_DECIDE);
+        }
+    }
+    return 0;
+}
+
+u32 uGUIContentsBoard::evCtrlMouse(cControl::Message* msg) {
+    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+        setWindowActive(true);
+    }
+    return 1;
+}
+
+u32 uGUIContentsBoard::evCtrlChkout(cControl::Message* msg) {
+    if (mFlowId == 2) {
+        if (sQuestManagerExt::getInstance()->mNowCallEntryBoardContentsType == nNetSv::CONTENT_TYPE_CYCLE) {
+            if (mIsFromNewspPaper) {
+                if (msg != nullptr) {
+                    msg->changeSE = 0;
+                }
+            } else {
+                setInputEvent(68u);
+            }
+        } else {
+            if (msg != nullptr) {
+                msg->changeSE = 0;
+            }
+        }
+    } else {
+        if (msg != nullptr) {
+            msg->changeSE = 0;
+        }
+    }
+    return 0;
 }
 
 void uGUIContentsBoard::setFlowId(u32 flow_id) {
@@ -155,6 +303,131 @@ void uGUIContentsBoard::setFlowId(u32 flow_id) {
     }
 }
 
+void uGUIContentsBoard::updateInit() {
+    if (sQuestManagerExt::getInstance()->isUpdateIndexList(nQuest::QUEST_TYPE_TIME_LIMITED)) {
+        return;
+    }
+    createList();
+    setFlowId(2u);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIContentsBoard::updateMove);
+}
+
+void uGUIContentsBoard::updateExit() {
+    end();
+}
+
+void uGUIContentsBoard::createList() {
+    mList.mListCtrl.clearInfo();
+    clearItem();
+    u32 scheduleId = 0;
+    u32 list_num;
+    if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == nNetSv::CONTENT_TYPE_END) {
+        const CEndContentsGroup& group = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket()->EndContentsGroup();
+        list_num = group.m_TimeGainQuestList.size();
+        for (u32 i = 0; i < list_num; i++) {
+            cListItemInfo* pItemInfo = new (16u) cListItemInfo();
+            pItemInfo->mTopPos = i * mVar.param_spacing;
+            pItemInfo->mBottomPos = pItemInfo->mTopPos + mVar.param_spacing;
+            pItemInfo->mScheduleId = group.m_TimeGainQuestList[i]->m_Param.m_unQuestScheduleId;
+            pItemInfo->mQuestId = group.m_TimeGainQuestList[i]->m_Param.m_unQuestId;
+            pItemInfo->mLv = group.m_TimeGainQuestList[i]->m_Param.m_unBaseLevel;
+            pItemInfo->mItemType = 1;
+            mList.mListCtrl.addInfo(pItemInfo);
+        }
+    } else {
+        QuestContentsSituationInfoVec& contents = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestCOntentsSituationInfoRef();
+        list_num = contents.length();
+        for (u32 i = 0; i < list_num; i++) {
+            cListItemInfo* pItemInfo = new (16u) cListItemInfo();
+            pItemInfo->mTopPos = i * mVar.param_spacing;
+            pItemInfo->mBottomPos = pItemInfo->mTopPos + mVar.param_spacing;
+            pItemInfo->mLv = i;
+            pItemInfo->mScheduleId = contents[i]->m_unQuestScheduleId;
+            pItemInfo->mQuestId = contents[i]->m_unQuestId;
+            pItemInfo->mItemType = 1;
+            mList.mListCtrl.addInfo(pItemInfo);
+            if (scheduleId == 0) {
+                scheduleId = pItemInfo->mScheduleId;
+            }
+        }
+    }
+    const f32 disp_range = cGUIUtility::getSize(mList.mpObjPolyMaskCenter).y;
+    const f32 visible_top = -cGUIUtility::getSize(mList.mpObjPolyMaskTop).y;
+    const f32 visible_bottom = disp_range + cGUIUtility::getSize(mList.mpObjPolyMaskBottom).y;
+    mList.mListCtrl.setupList(disp_range, disp_range, visible_top, visible_bottom, 0, 0.0f, true);
+    if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == nNetSv::CONTENT_TYPE_CYCLE) {
+        cListHeader& header = mList.mHeader[0];
+        setInstanceVisible(header.mpInstNull, true);
+        setInstanceVisible(header.mpInstNullBase, true);
+        const nQuest::SCHEDULE_ID scId(scheduleId);
+        const nQuest::SCHEDULE_ID cotScId = sQuestManagerExt::getInstance()->getCycleContentsScheduleIdFromSituation(scId);
+        const u32 index = sQuestManagerExt::getInstance()->getHoldingCycleContentsListIndex(cotScId);
+        if (index < sQuestManagerExt::getInstance()->getHoldingCycleContentsNum()) {
+            const nQuest::cCycleContentsInfo* pinfo = sQuestManagerExt::getInstance()->getHoldingCycleContentsInfo(index);
+            if (pinfo == nullptr) {
+                setObjectMessage(header.mpObjMsgTitle, "", 0, false);
+            } else {
+                setObjectMessage(header.mpObjMsgTitle, pinfo->getContentsName(), 0, false);
+            }
+        } else {
+            setObjectMessage(header.mpObjMsgTitle, "", 0, false);
+        }
+        uGUIBase::cReferenceUIVlCursor* cursor = mList.mListCtrl.getCursor();
+        MtVector4 pos = cGUIUtility::getPos(cursor->getInstance());
+        pos.y += mVar.param_header_base_y;
+        cursor->setPosInit(pos);
+        cGUIUtility::setCurrentFrame(header.mpObjTexQuestIcon, 0.0f, true);
+    }
+}
+
+void uGUIContentsBoard::updateMove() {
+    if (mIsExecuteCtrl) {
+        if (mFlowIdNext != 0) {
+            setFlowId(mFlowIdNext);
+            mFlowIdNext = 0;
+        }
+        mMain.mClose.uGUIBase::cReferenceUICloseBtn::update();
+        if (isWindowActive()) {
+            if (!mIsFromNewspPaper) {
+                if (sQuestManagerExt::getInstance()->mNowCallEntryBoardContentsType != nNetSv::CONTENT_TYPE_END) {
+                    mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                    mBtnGuide.setDispBit(3u);
+                } else {
+                    mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                    mBtnGuide.setDispBit(1u);
+                }
+            } else {
+                mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+                mBtnGuide.setDispBit(1u);
+            }
+        } else {
+            mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+            mBtnGuide.setDispBit(0u);
+        }
+    } else {
+        mBtnGuide.setDispBit(0u);
+    }
+    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
+}
+
+void uGUIContentsBoard::adjustListCursor() {
+    const u32 select = mList.mListCtrl.getCurrentPos();
+    
+    u32 id = getScheduleID();
+    sQuestManagerExt::getInstance()->setNowCallEntryBoardScheduleID(id);
+    sQuestManagerExt::getInstance()->setNowCallEntryBoardQuestID(getQuestID());
+    
+    if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == nNetSv::CONTENT_TYPE_END) {
+        sQuestManagerExt::getInstance()->setNowCallCycleContentsScheduleId(0u);
+        static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setEndContentsListIndex(select);
+        static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setQuestId(getQuestID());
+        static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setScheduleId(getScheduleID());
+    } else {
+        u32 csid = sQuestManagerExt::getInstance()->getCycleContentsScheduleIdFromQuestScheduleId(nQuest::SCHEDULE_ID(id));
+        sQuestManagerExt::getInstance()->setNowCallCycleContentsScheduleId(csid);
+    }
+}
+
 void uGUIContentsBoard::moveInput() {
     mIsDecide = false;
     mIsDecideMouse = false;
@@ -205,220 +478,48 @@ void uGUIContentsBoard::moveInput() {
 }
 
 void uGUIContentsBoard::moveEvent() {
-    // Approximate from the ELF
     if (mList.mListCtrl.moveEvent()) {
-        if (mFlowId == 2) {
-            adjustListCursor();
-        }
-        mList.mListCtrl.mIsDecide = false;
-        mList.mListCtrl.setListFocus(false);
+        eventAdjustCursor();
+        mList.mListCtrl.setDecide(false);
         setWindowActive(true);
         if (mFlowId != 2) {
-            setFlowId(2u);
+            setFlowId(2);
         }
         if (mList.mListCtrl.getInputEvent() == 14) {
-            if (!mList.mListCtrl.mIsDecide) {
-                mList.mListCtrl.mIsDecide = true;
-                mList.mListCtrl.setListFocus(false);
-                mIsDecideMouse = true;
-                setWindowActive(true);
-            }
+            eventDecide(true);
         }
     } else {
-        if (static_cast<int>(getInputEvent()) <= 85) {
-            if (getInputEvent() != 66) {
-                if (getInputEvent() == 67) {
-                    if (mFlowId == 2) {
-                        setFlowId(4u);
-                    }
-                } else {
-                    if (getInputEvent() == 68) {
-                        if (mFlowId == 2) {
-                            if (sQuestManagerExt::getInstance()->mNowCallEntryBoardContentsType == nNetSv::CONTENT_TYPE_CYCLE) {
-                                mbCallNews = true;
-                            }
-                        }
-                    }
-                }
-            } else {
-                if (mList.mListCtrl.mpVCtrl != nullptr) {
-                    if (static_cast<unsigned int>(mList.mListCtrl.mpVCtrl->getCurrentPos()) < mList.mListCtrl.mInfoArray.mLength) {
-                        setFlowId(3u);
-                    }
-                } else {
-                    if (mList.mListCtrl.mInfoArray.mLength > 0u) {
-                        setFlowId(3u);
-                    }
-                }
-                mIsDecide = true;
-            }
-        } else {
-            if (getInputEvent() == 86) {
-                if ((mFlowId & 0xFFFFFFFEu) == 2) {
-                    setFlowId(4u);
-                }
-            }
+        switch (static_cast<s32>(getInputEvent())) {
+        case 66:
+            eventDecide(false);
+            break;
+        case 67:
+            eventCancel();
+            break;
+        case 86:
+            eventClose();
+            break;
+        case 68:
+            eventChkout();
+            break;
         }
     }
 }
 
-void uGUIContentsBoard::updateInit() {
-    if (sQuestManagerExt::getInstance()->isUpdateIndexList(nQuest::QUEST_TYPE_TIME_LIMITED)) {
-        return;
-    }
-    createList();
-    setFlowId(2u);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIContentsBoard::updateMove);
+void uGUIContentsBoard::outsideDecide() {
+    mList.mListCtrl.mIsDecide = true;
+    mList.mListCtrl.setListFocus(false);
 }
 
-void uGUIContentsBoard::updateMove() {
-    if (mIsExecuteCtrl) {
-        if (mFlowIdNext != 0) {
-            setFlowId(mFlowIdNext);
-            mFlowIdNext = 0;
-        }
-        mMain.mClose.uGUIBase::cReferenceUICloseBtn::update();
-        if (isWindowActive()) {
-            if (!mIsFromNewspPaper) {
-                if (sQuestManagerExt::getInstance()->mNowCallEntryBoardContentsType != nNetSv::CONTENT_TYPE_END) {
-                    mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                    mBtnGuide.setDispBit(3u);
-                } else {
-                    mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                    mBtnGuide.setDispBit(1u);
-                }
-            } else {
-                mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                mBtnGuide.setDispBit(1u);
-            }
-        } else {
-            mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-            mBtnGuide.setDispBit(0u);
-        }
-    } else {
-        mBtnGuide.setDispBit(0u);
-    }
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
+void uGUIContentsBoard::cancelMissionInfo() {
+    mFlowIdNext = 2;
 }
 
-void uGUIContentsBoard::updateExit() {
-    end();
-}
-
-__attribute__((weak)) void uGUIContentsBoard::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    DDON_STUB("uGUIContentsBoard::setupListItem")
-    /* stub */
-}
-
-void uGUIContentsBoard::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    if (pItemBase == nullptr) {
-        return;
-    }
-    if (pItemBase->mItemType != 1) {
-        return;
-    }
-    cListItem* pItem = static_cast<cListItem*>(pItemBase);
-    pItem->mpInstNull->setVisible(false);
-    pItem->mpInstNull->setExecute(false);
-}
-
-__attribute__((weak)) void uGUIContentsBoard::createList() {
-    DDON_STUB("uGUIContentsBoard::createList")
-    /* stub */
-}
-
-void uGUIContentsBoard::adjustListCursor() {
-    const u32 select = mList.mListCtrl.getCurrentPos();
-    
-    u32 id = getScheduleID();
-    sQuestManagerExt::getInstance()->setNowCallEntryBoardScheduleID(id);
-    sQuestManagerExt::getInstance()->setNowCallEntryBoardQuestID(getQuestID());
-    
-    if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == nNetSv::CONTENT_TYPE_END) {
-        sQuestManagerExt::getInstance()->setNowCallCycleContentsScheduleId(0u);
-        static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setEndContentsListIndex(select);
-        static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setQuestId(getQuestID());
-        static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setScheduleId(getScheduleID());
-    } else {
-        u32 csid = sQuestManagerExt::getInstance()->getCycleContentsScheduleIdFromQuestScheduleId(nQuest::SCHEDULE_ID(id));
-        sQuestManagerExt::getInstance()->setNowCallCycleContentsScheduleId(csid);
-    }
-}
-
-bool uGUIContentsBoard::isExitContentBoard() {
-    return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isExecuteMenuJump();
-}
-
-u32 uGUIContentsBoard::evCtrlDecide(cControl::Message* msg) {
-    if (mFlowId == FLOW_LIST) {
-        u32 list_num = 0;
-        if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == nNetSv::CONTENT_TYPE_END) {
-            const CEndContentsGroup& group = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket()->EndContentsGroup();
-            list_num = group.m_TimeGainQuestList.size();
-        } else {
-            QuestContentsSituationInfoVec& contents = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestCOntentsSituationInfoRef();
-            list_num = contents.length();
-        }
-        if (list_num > 0) {
-            setInputEvent(INPUTEVENT_DECIDE);
-        }
-    }
-    return 0;
-}
-
-u32 uGUIContentsBoard::evCtrlMouse(cControl::Message* msg) {
-    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-        setWindowActive(true);
-    }
-    return 1;
-}
-
-u32 uGUIContentsBoard::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    mIsCancel = true;
-    return 0;
-}
-
-u32 uGUIContentsBoard::evCtrlChkout(cControl::Message* msg) {
-    if (mFlowId == 2) {
-        if (sQuestManagerExt::getInstance()->mNowCallEntryBoardContentsType == nNetSv::CONTENT_TYPE_CYCLE) {
-            if (mIsFromNewspPaper) {
-                if (msg != nullptr) {
-                    msg->changeSE = 0;
-                }
-            } else {
-                setInputEvent(68u);
-            }
-        } else {
-            if (msg != nullptr) {
-                msg->changeSE = 0;
-            }
-        }
-    } else {
-        if (msg != nullptr) {
-            msg->changeSE = 0;
-        }
-    }
-    return 0;
-}
-
-inline uGUIContentsBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIContentsBoard::MyDTI uGUIContentsBoard::DTI("uGUIContentsBoard", &::uGUIQuestBoardBase::DTI, 8352ul, 0u, 0u);
-
-MtObject* uGUIContentsBoard::MyDTI::newInstance() const {
-    return new (16u) uGUIContentsBoard;
+const MtDTI& uGUIContentsBoard::getDTI() const {
+    return uGUIContentsBoard::DTI;
 }
 
 const MtDTI& uGUIContentsBoard::cListItemInfo::getDTI() const {
     return uGUIContentsBoard::cListItemInfo::DTI;
-}
-
-inline uGUIContentsBoard::cListItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIContentsBoard::cListItemInfo::MyDTI uGUIContentsBoard::cListItemInfo::DTI("uGUIContentsBoard::cListItemInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
-
-MtObject* uGUIContentsBoard::cListItemInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIContentsBoard::cListItemInfo;
 }
 

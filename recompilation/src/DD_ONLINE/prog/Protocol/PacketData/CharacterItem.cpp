@@ -9,8 +9,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataSwitchStorage::getDTI() const {
-    return CDataSwitchStorage::DTI;
+inline CDataSwitchStorage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataSwitchStorage::MyDTI CDataSwitchStorage::DTI("CDataSwitchStorage", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+MtObject* CDataSwitchStorage::MyDTI::newInstance() const {
+    return new (16u) CDataSwitchStorage;
 }
 
 void* CDataSwitchStorage::operator new(size_t sz, u32 align) {
@@ -21,11 +25,7 @@ void CDataSwitchStorage::operator delete(void* p_addr) {
     CDataSwitchStorage::getAllocator()->memFree(p_addr);
 }
 
-inline CDataSwitchStorage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataSwitchStorage::MyDTI CDataSwitchStorage::DTI("CDataSwitchStorage", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
-
-MtObject* CDataSwitchStorage::MyDTI::newInstance() const {
-    return new (16u) CDataSwitchStorage;
+const MtDTI& CDataSwitchStorage::getDTI() const {
+    return CDataSwitchStorage::DTI;
 }
 

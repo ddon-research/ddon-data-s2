@@ -164,6 +164,32 @@ inline void* cpErosionSuperEnemySmall::operator new(size_t sz, void* p_addr) {
 #include "cpObjCollision.h"
 #include "uCharacter.h"
 
+inline void cpErosionEnemySmall::changeErosionLevelEffect(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    if (mpEnemy->mpEffectStatusManager == nullptr) {
+        return;
+    }
+    s32 epvIndex = getLinpunEvpIndex();
+    if (epvIndex == -1) {
+        return;
+    }
+    bool isEffect = true;
+    u64 syncBit = 0x200000;
+    sEffectExt::EFC_END_TYPE endType = sEffectExt::EFC_END_TYPE_FINISH;
+    u32 epvElement = 0;
+    s32 jointNo = 1;
+    MtVector3 offset = MtVector3::Zero;
+    if (level == nErosionEnemyBase::EROSION_LEVEL_1) {
+        reqSetSynchronizeEffect(syncBit, endType, epvIndex, epvElement, jointNo, offset);
+        reqOnSyncFlag(syncBit);
+    } else {
+        reqEndSynchronizeEffect(epvIndex, epvElement);
+    }
+}
+
+inline void cpErosionEnemySmall::setErosionCancelStatus(nErosionEnemySmall::EROSION_SMALL_STATUS status) {
+    this->mErosionCancelStatus = status;
+}
+
 inline MtAllocator* cpErosionEnemySmall::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpErosionEnemySmall::DTI);
 }

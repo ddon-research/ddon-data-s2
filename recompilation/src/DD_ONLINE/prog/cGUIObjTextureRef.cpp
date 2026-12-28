@@ -17,8 +17,13 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGUIObjTextureRef::getDTI() const {
-    return cGUIObjTextureRef::DTI;
+inline cGUIObjTextureRef::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjTextureRef::MyDTI cGUIObjTextureRef::DTI("cGUIObjTextureRef", &::cGUIObjTexture::DTI, 400ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cGUIObjTextureRef::MyDTI::newInstance() const {
+    DDON_STUB("cGUIObjTextureRef::MyDTI::newInstance")
+    return nullptr;
 }
 
 cGUIObjTextureRef::~cGUIObjTextureRef() {
@@ -86,12 +91,7 @@ void cGUIObjTextureRef::draw(nGUI::Draw& drawObj) {
     this->cGUIObjTexture::draw(drawObj);
 }
 
-inline cGUIObjTextureRef::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjTextureRef::MyDTI cGUIObjTextureRef::DTI("cGUIObjTextureRef", &::cGUIObjTexture::DTI, 400ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIObjTextureRef::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjTextureRef::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cGUIObjTextureRef::getDTI() const {
+    return cGUIObjTextureRef::DTI;
 }
 

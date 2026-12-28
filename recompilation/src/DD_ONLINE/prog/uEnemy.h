@@ -33,6 +33,7 @@ class cCharParamEnemy;
 class cCnsBoneScaleCtrl;
 class cCollNode;
 class cDamageSeInfo;
+class cEmActDamageBase;
 class cEmStatusAdj;
 namespace cEnemyThinkName { class cEnemyThink; }
 namespace cEvaluationName { class cEvaluation; }
@@ -41,7 +42,12 @@ class cHitInfoAfter;
 class cHitNode;
 class cOcdInfo;
 class cPawnActInterBase;
+class cPawnActInterEnemyClimb;
+class cPawnActInterEnemyClimbAttack;
+class cPawnActInterEnemyClimbMove;
+class cPrioThkCmd;
 class cResource;
+class cStateActEnemyClimb;
 class cUnitDieInfo;
 class cUseCompEnemy;
 class cpCorePointCtrl;
@@ -73,6 +79,7 @@ namespace nRegionStatus { struct stCorePointSlaveMsg; }
 class rCharParamEnemy;
 class rEmStatusAdj;
 class uDDOModel;
+class uHuman;
 
 // Declarations
 class uEnemy;
@@ -89,12 +96,20 @@ using u32 = unsigned int;
 
 class uEnemy : public uCharacter
 {
+    friend class cEmActDamageBase;
     friend class cEnemyThinkName::cEnemyThink;
     friend class cPawnActInterBase;
+    friend class cPawnActInterEnemyClimb;
+    friend class cPawnActInterEnemyClimbAttack;
+    friend class cPawnActInterEnemyClimbMove;
+    friend class cPrioThkCmd;
+    friend class cStateActEnemyClimb;
     friend class cUseCompEnemy;
+    friend class cpErosionEnemy;
     friend class cpPawnThink;
     friend class cpReaction;
     friend class uCharacter;
+    friend class uHuman;
 public:
     enum
     {
@@ -539,10 +554,12 @@ inline void uEnemy::resetShakeChanceTime() {
 #include "cCharParamEnemy.h"
 #include "cpDDMrlMgr.h"
 #include "cpErosionEnemyBase.h"
+#include "cpErosionEnemySmall.h"
 #include "cpReaction.h"
 #include "cpShakeCtrl.h"
 #include "cpStatusChange.h"
 #include "rCharParamEnemy.h"
+#include "rEmStatusAdj.h"
 
 inline u32 uEnemy::actSelectBlowActNo(cHitInfoAfter* pHitInfo) {
     const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
@@ -591,6 +608,20 @@ inline u32 uEnemy::actSelectExceptiveAirShrinkActNo(cHitInfoAfter* pHitInfo) {
     return decideDamageReaction(pHitInfo, ActNo, ActNo, ActNo, ActNo, nObjCollision::REACTION_SHRINK, shrinkType);
 }
 
+inline u32 uEnemy::actSelectShrinkActNo(cHitInfoAfter* pHitInfo) {
+    u32 ActNo;
+    if (mpReaction != nullptr) {
+        ActNo = mpReaction->callbackShrink(pHitInfo);
+        if (ActNo != 0xffffffff) {
+            if (mpReaction->isChoiceOptionFlgOr(1)) {
+                decideDamageReactionOnlyFront(pHitInfo, ActNo, true);
+            }
+            return ActNo;
+        }
+    }
+    return subActSelectShrinkActNo(pHitInfo);
+}
+
 inline void uEnemy::checkErosionCancel(cHitInfoAfter* pHitInfo, u32 ActNo, nObjCollision::REACTION_TYPE reactionType) {
     if (ActNo == 0xffffffff) {
         return;
@@ -616,6 +647,22 @@ inline bool uEnemy::getEnemyWaitting() {
     return mIsWaitting;
 }
 
+inline cpErosionEnemySmall* uEnemy::getErosionEnemySmall() const {
+    cpErosionEnemyBase* pErosionBase = getErosionEnemyBase();
+    if(pErosionBase && pErosionBase->isErosionEnemySmall()) {
+        return static_cast<cpErosionEnemySmall*>(pErosionBase);
+    }
+    return nullptr;
+}
+
+inline u32 uEnemy::getShakeChanceIndex() const {
+    return mShakeChanceIndex;
+}
+
+inline u32 uEnemy::getStartThinkTbl() const {
+    return mThinkTbl_Select;
+}
+
 inline cpWallMaria* uEnemy::getWallMaria() const {
     return mpWallMaria;
 }
@@ -628,8 +675,26 @@ inline bool uEnemy::isActiveDamageBounusFlag(nObjCollision::DAMAGE_BONOUS_TYPE_F
     return (pParam->mDamageBounisFlag & flag) != 0;
 }
 
+inline bool uEnemy::isShakeChance() const {
+    return mIsShakeChance;
+}
+
 inline void uEnemy::setEmReactNo(u32 no) {
     mEmReactNo = no;
+}
+
+inline void uEnemy::setEmStatusAdjRes(rEmStatusAdj* pRes) {
+    if(mpEmStatusAdjRes == pRes) {
+        return;
+    }
+    if(mpEmStatusAdjRes) {
+        mpEmStatusAdjRes->release();
+        mpEmStatusAdjRes = nullptr;
+    }
+    if(pRes) {
+        mpEmStatusAdjRes = pRes;
+        mpEmStatusAdjRes->addRef();
+    }
 }
 
 inline void uEnemy::setEnemyWaitting(bool enable, bool oversync) {
@@ -675,6 +740,11 @@ inline void uEnemy::setStartWait(bool enable, bool oversync) {
         }
     }
     mIsStartWait = enable;
+}
+
+inline void uEnemy::setTraceEnd(bool enable) {
+    mTraceEnd = enable;
+    mTraceExist = false;
 }
 
 inline void uEnemy::updateShakeCtrl() {

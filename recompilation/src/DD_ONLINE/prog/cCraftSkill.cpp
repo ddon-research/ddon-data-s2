@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCraftSkill::getDTI() const {
-    return cCraftSkill::DTI;
+inline cCraftSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCraftSkill::MyDTI cCraftSkill::DTI("cCraftSkill", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cCraftSkill::MyDTI::newInstance() const {
+    return new (16u) cCraftSkill;
 }
 
 cCraftSkill::cCraftSkill() {
@@ -37,8 +41,8 @@ void cCraftSkill::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpCostResource", "resource", reinterpret_cast<MT_MFUNC>(&::cCraftSkill::getCostResource), reinterpret_cast<MT_MFUNC>(&::cCraftSkill::setCostResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-MtUI* cCraftSkill::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+rCraftSkillSpd* cCraftSkill::getSpdResource() {
+    return mpSpdResource;
 }
 
 void cCraftSkill::setSpdResource(rCraftSkillSpd* pResource) {
@@ -53,16 +57,8 @@ void cCraftSkill::setSpdResource(rCraftSkillSpd* pResource) {
     pResource->addRef();
 }
 
-rCraftSkillSpd* cCraftSkill::getSpdResource() {
-    return mpSpdResource;
-}
-
-void cCraftSkill::releaseSpdResource() {
-    if (mpSpdResource == nullptr) {
-        return;
-    }
-    mpSpdResource->release();
-    mpSpdResource = nullptr;
+rCraftSkillCost* cCraftSkill::getCostResource() {
+    return mpCostResource;
 }
 
 void cCraftSkill::setCostResource(rCraftSkillCost* pResource) {
@@ -77,8 +73,16 @@ void cCraftSkill::setCostResource(rCraftSkillCost* pResource) {
     pResource->addRef();
 }
 
-rCraftSkillCost* cCraftSkill::getCostResource() {
-    return mpCostResource;
+MtUI* cCraftSkill::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void cCraftSkill::releaseSpdResource() {
+    if (mpSpdResource == nullptr) {
+        return;
+    }
+    mpSpdResource->release();
+    mpSpdResource = nullptr;
 }
 
 void cCraftSkill::releaseCostResource() {
@@ -129,11 +133,7 @@ f32 cCraftSkill::getCostRate(u32 Total, u32 Num) {
     return 0.0f;
 }
 
-inline cCraftSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCraftSkill::MyDTI cCraftSkill::DTI("cCraftSkill", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cCraftSkill::MyDTI::newInstance() const {
-    return new (16u) cCraftSkill;
+const MtDTI& cCraftSkill::getDTI() const {
+    return cCraftSkill::DTI;
 }
 

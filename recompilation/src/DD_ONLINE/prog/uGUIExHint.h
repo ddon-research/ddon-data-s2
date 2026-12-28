@@ -109,6 +109,15 @@ inline uGUIExHint::uGUIExHint() : uGUIBase(0, false), mpGUIRes(nullptr), mpINST_
     setArcTag(rArchiveListArray::convTagId("uGUIExHint"), 0, false);
 }
 
+inline void uGUIExHint::updateMessage() {
+    if (mInputGuideMonitor.checkUpdate() || mRequestMsgId != mMsgId) {
+        if (mRequestMsgId <= 3) {
+            cGUIUtility::setMessage(mpOBJ_msg_hint_m_hint, getGMDMsg(mRequestMsgId, 0));
+        }
+        mMsgId = mRequestMsgId;
+    }
+}
+
 inline void uGUIExHint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIExHint::DTI)->memFree(p_addr);
 }

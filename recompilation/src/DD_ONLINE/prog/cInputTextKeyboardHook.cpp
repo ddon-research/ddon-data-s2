@@ -7,6 +7,15 @@
 #define DDON_STUB(name)
 #endif
 
+void nInputTextKeyboardHook::Keycode::init() {
+    keyType = 0;
+    modifierFlags = 0;
+}
+
+bool nInputTextKeyboardHook::Keycode::isValid() const {
+    return keyType != 0;
+}
+
 cInputTextKeyboardHook::cInputTextKeyboardHook() {
 }
 
@@ -25,14 +34,5 @@ bool cInputTextKeyboardHook::OnKeyEvent(cInputTextKeyboardHook* keyboardHook, co
         is_stop = true;
     }
     return is_stop;
-}
-
-void nInputTextKeyboardHook::Keycode::init() {
-    keyType = 0;
-    modifierFlags = 0;
-}
-
-bool nInputTextKeyboardHook::Keycode::isValid() const {
-    return keyType != 0;
 }
 

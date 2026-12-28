@@ -156,42 +156,170 @@ inline void* cEfcMotSync::SyncManageFactor::operator new(size_t sz, void* p_addr
     return p_addr;
 }
 
-inline cEfcMotSync::SyncManageFactor::SyncManageFactor() {
-    this->mMotionNo = 0xFFFF;
-    this->mBlendIndex = 255;
-    this->mStartFrame = 0.0f;
-    this->mEndFrame = 0.0f;
-    this->mInterval = 0.0f;
-    this->mEfcIndexNo = 0xFFFF;
-    this->mEfcElementNo = 0xFFFF;
-    this->mprEPV = nullptr;
-    this->mOldFrame[0] = -1.0f;
-    this->mOldFrame[1] = -1.0f;
-    this->mOldFrame[2] = -1.0f;
-    this->mSetFlag[0] = 0;
-    this->mSetFlag[1] = 0;
-    this->mSetFlag[2] = 0;
-    this->mSetFlag[3] = 0;
-    this->mOldFrame[3] = -1.0f;
-    this->mOldFrame[4] = -1.0f;
-    this->mOldFrame[5] = -1.0f;
-    this->mOldFrame[6] = -1.0f;
-    this->mSetFlag[4] = 0;
-    this->mSetFlag[5] = 0;
-    this->mSetFlag[6] = 0;
-    this->mSetFlag[7] = 0;
-    this->mOldFrame[7] = -1.0f;
-    this->mStartFrameEx = 0.0f;
-    this->mSetOnceFlag = false;
-    this->mLeaveFlag = false;
-    this->mFreeSpeedFlag = false;
-    this->mFreeScaleFlag = false;
-    this->mFreeOffsetFlag = false;
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cEfcMotSync::clear() {
+    // unproven
+    if (mpSyncManageList != nullptr) {
+        delete[] mpSyncManageList;
+        mpSyncManageList = nullptr;
+    }
+    mSyncManageNum = 0;
+}
+
+inline cEfcMotSync::SyncManageFactor::SyncManageFactor() : mMotionNo(0xffff), mBlendIndex(255), mStartFrame(0.0f), mEndFrame(0.0f), mInterval(0.0f), mEfcIndexNo(0xffff), mEfcElementNo(0xffff), mprEPV(nullptr) {
+    for (u32 i = 0; i < 8; i++) {
+        mSetFlag[i] = 0;
+        mOldFrame[i] = -1.0f;
+    }
+    mStartFrameEx = 0.0f;
+    mSetOnceFlag = false;
+    mLeaveFlag = false;
+    mFreeSpeedFlag = false;
+    mFreeScaleFlag = false;
+    mFreeOffsetFlag = false;
+}
+
+inline MtAllocator* cEfcMotSync::SyncManageFactor::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cEfcMotSync::SyncManageFactor::DTI);
+}
+
+inline u32 cEfcMotSync::SyncManageFactor::getBlendIndex() const {
+    return mBlendIndex;
+}
+
+inline s32 cEfcMotSync::SyncManageFactor::getEfcElementNo() const {
+    return mEfcElementNo;
+}
+
+inline s32 cEfcMotSync::SyncManageFactor::getEfcIndexNo() const {
+    return mEfcIndexNo;
+}
+
+inline f32 cEfcMotSync::SyncManageFactor::getEndFrame() const {
+    return mEndFrame;
+}
+
+inline bool cEfcMotSync::SyncManageFactor::getFreeOffsetFlag() const {
+    return mFreeOffsetFlag;
+}
+
+inline bool cEfcMotSync::SyncManageFactor::getFreeScaleFlag() const {
+    return mFreeScaleFlag;
+}
+
+inline bool cEfcMotSync::SyncManageFactor::getFreeSpeedFlag() const {
+    return mFreeSpeedFlag;
+}
+
+inline f32 cEfcMotSync::SyncManageFactor::getInterval() const {
+    return mInterval;
+}
+
+inline bool cEfcMotSync::SyncManageFactor::getLeaveFlag() const {
+    return mLeaveFlag;
+}
+
+inline u32 cEfcMotSync::SyncManageFactor::getMotionNo() const {
+    return mMotionNo;
+}
+
+inline f32 cEfcMotSync::SyncManageFactor::getOldFrame(u32 blend) const {
+    return mOldFrame[blend];
+}
+
+inline rEffectProvider* cEfcMotSync::SyncManageFactor::getResource() const {
+    return mprEPV;
+}
+
+inline u32 cEfcMotSync::SyncManageFactor::getSetFlag(u32 blend) const {
+    return mSetFlag[blend];
+}
+
+inline bool cEfcMotSync::SyncManageFactor::getSetOnceFlag() const {
+    return mSetOnceFlag;
+}
+
+inline f32 cEfcMotSync::SyncManageFactor::getStartFrame() const {
+    return mStartFrame;
+}
+
+inline f32 cEfcMotSync::SyncManageFactor::getStartFrameEx() const {
+    return mStartFrameEx;
+}
+
+inline void* cEfcMotSync::SyncManageFactor::operator new[](size_t sz, u32 align) {
+    return cEfcMotSync::SyncManageFactor::getAllocator()->memAlloc(sz, align, cEfcMotSync::SyncManageFactor::DTI.getID());
+}
+
+inline void cEfcMotSync::SyncManageFactor::resetStartFrameEx() {
+    mStartFrameEx = mStartFrame + mInterval;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setBlendIndex(u32 index) {
+    mBlendIndex = index;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setEfcElementNo(s32 no) {
+    mEfcElementNo = no;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setEfcIndexNo(s32 no) {
+    mEfcIndexNo = no;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setEndFrame(f32 frame) {
+    mEndFrame = frame;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setFreeOffsetFlag(bool flag) {
+    mFreeOffsetFlag = flag;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setFreeScaleFlag(bool flag) {
+    mFreeScaleFlag = flag;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setFreeSpeedFlag(bool flag) {
+    mFreeSpeedFlag = flag;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setLeaveFlag(bool flag) {
+    mLeaveFlag = flag;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setMotionNo(u32 no) {
+    mMotionNo = no;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setOldFrame(f32 frame, u32 blend) {
+    mOldFrame[blend] = frame;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setResource(rEffectProvider* pResource) {
+    mprEPV = pResource;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setSetFlag(u32 flag, u32 blend) {
+    mSetFlag[blend] = flag;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setSetOnceFlag(bool flag) {
+    mSetOnceFlag = flag;
+}
+
+inline void cEfcMotSync::SyncManageFactor::setStartFrame(f32 frame, f32 interval) {
+    mStartFrame = frame;
+    mInterval = interval;
+    mStartFrameEx = frame + interval;
+}
+
+inline void cEfcMotSync::SyncManageFactor::updateStartFrameEx() {
+    mStartFrameEx += mInterval;
+}
 
 inline MtAllocator* cEfcMotSync::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cEfcMotSync::DTI);

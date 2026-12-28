@@ -26,8 +26,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpVibration::getDTI() const {
-    return cpVibration::DTI;
+inline cpVibration::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpVibration::MyDTI cpVibration::DTI("cpVibration", &::cpComponent::DTI, 152ul, 0u, 0u);
+
+MtObject* cpVibration::MyDTI::newInstance() const {
+    return new (16u) cpVibration;
 }
 
 void* cpVibration::operator new(size_t sz, u32 align) {
@@ -205,16 +209,44 @@ void cpVibration::reqVibrationPos(u32 ResType, u32 ListNo, const MtVector3& pos,
         ListNo, Priority, pos, mpOwnerModel, -1, *::new (t2) sVibration::VibFlag(sVibrationExt::getGamePadVibFlag()), mprVibration[ResType]);
 }
 
-__attribute__((weak)) void cpVibration::updateSequence() {
-    DDON_STUB("cpVibration::updateSequence")
-    /* stub */
+void cpVibration::updateSequence() {
+    if (!mActive) {
+        return;
+    }
+    if (!mIsSeqCtrl) {
+        return;
+    }
+    if (mpSeqCtrlModel == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < mpSeqCtrlModel->getBlendNum(); i++) {
+        uModel::Motion* pMotion = mpSeqCtrlModel->getMotion(static_cast<MOT_TYPE>(i));
+        u32 now = pMotion->getSequence(mSeqPage);
+        u32 old = pMotion->getPrevSequence(mSeqPage);
+        u32 seqFlag = now & ~old;
+        u32 seqNo = 0;
+        u32 flag = mSeqNoFlag;
+        while (flag != 0) {
+            if ((flag & seqFlag & 1) != 0) {
+                u16 work = pMotion->getSequenceWork(mSeqPage, seqNo);
+                u32 resType = work / 1000;
+                u32 listNo = work % 1000;
+                if (getVibration(resType) != nullptr) {
+                    if (mSeqVibReqType == 1) {
+                        reqVibrationDistance(resType, listNo, mPriority);
+                    } else {
+                        reqVibration(resType, listNo, mPriority);
+                    }
+                }
+            }
+            flag >>= 1;
+            seqFlag >>= 1;
+            seqNo++;
+        }
+    }
 }
 
-inline cpVibration::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpVibration::MyDTI cpVibration::DTI("cpVibration", &::cpComponent::DTI, 152ul, 0u, 0u);
-
-MtObject* cpVibration::MyDTI::newInstance() const {
-    return new (16u) cpVibration;
+const MtDTI& cpVibration::getDTI() const {
+    return cpVibration::DTI;
 }
 

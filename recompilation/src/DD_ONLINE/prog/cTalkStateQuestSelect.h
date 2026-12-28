@@ -92,6 +92,14 @@ inline void* cTalkStateQuestSelect::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sQuestManagerExt.h"
+
+inline void cTalkStateQuestSelect::addQuestTalk(nQuest::QUEST_TYPE questType, u32 npcId, nQuest::QUEST_ID questId) {
+    if (questType == nQuest::QUEST_TYPE_SET && !sQuestManagerExt::getInstance()->isEnableSetQuest()) {
+        return;
+    }
+    sQuestManagerExt::getInstance()->addQuestTalk(questType, npcId, questId, this, static_cast<void(MtObject::*)(const cQuestTask*, const nQuest::cTalkData*)>(&cTalkStateQuestSelect::callbackAddQuestTalk));
+}
 
 inline MtAllocator* cTalkStateQuestSelect::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStateQuestSelect::DTI);

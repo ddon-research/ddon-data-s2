@@ -204,6 +204,23 @@ inline bool sIME::isActive() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline nIME::INPUT_EVENT_ID nIME::InputEvent::getId() const {
+    return mId;
+}
+
+inline bool nIME::InputEvent::isMoveCaret() const {
+    return (mFlags & 0x40) != 0;
+}
+
+inline void nIME::InputEvent::setId(nIME::INPUT_EVENT_ID id) {
+    // unproven
+    mId = id;
+}
+
+inline const nIME::InputEvent& sIME::getInputEvent() const {
+    return mInputEvent;
+}
+
 inline void sIME::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sIME::DTI)->memFree(p_addr);
 }

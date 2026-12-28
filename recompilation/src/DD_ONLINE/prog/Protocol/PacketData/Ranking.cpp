@@ -10,8 +10,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataRankingBoard::getDTI() const {
-    return CDataRankingBoard::DTI;
+inline CDataRankingBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataRankingBoard::MyDTI CDataRankingBoard::DTI("CDataRankingBoard", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
+
+inline CDataRankingData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataRankingData::MyDTI CDataRankingData::DTI("CDataRankingData", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
+
+MtObject* CDataRankingBoard::MyDTI::newInstance() const {
+    return new (16u) CDataRankingBoard;
 }
 
 void* CDataRankingBoard::operator new(size_t sz, u32 align) {
@@ -22,16 +30,8 @@ void CDataRankingBoard::operator delete(void* p_addr) {
     CDataRankingBoard::getAllocator()->memFree(p_addr);
 }
 
-inline CDataRankingBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataRankingBoard::MyDTI CDataRankingBoard::DTI("CDataRankingBoard", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
-
-MtObject* CDataRankingBoard::MyDTI::newInstance() const {
-    return new (16u) CDataRankingBoard;
-}
-
-const MtDTI& CDataRankingData::getDTI() const {
-    return CDataRankingData::DTI;
+MtObject* CDataRankingData::MyDTI::newInstance() const {
+    return new (16u) CDataRankingData;
 }
 
 void* CDataRankingData::operator new(size_t sz, u32 align) {
@@ -42,11 +42,11 @@ void CDataRankingData::operator delete(void* p_addr) {
     CDataRankingData::getAllocator()->memFree(p_addr);
 }
 
-inline CDataRankingData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& CDataRankingData::getDTI() const {
+    return CDataRankingData::DTI;
+}
 
-CDataRankingData::MyDTI CDataRankingData::DTI("CDataRankingData", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
-
-MtObject* CDataRankingData::MyDTI::newInstance() const {
-    return new (16u) CDataRankingData;
+const MtDTI& CDataRankingBoard::getDTI() const {
+    return CDataRankingBoard::DTI;
 }
 

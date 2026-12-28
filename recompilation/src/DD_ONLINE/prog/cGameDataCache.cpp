@@ -14,12 +14,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nLayout::cGameDataCache::getDTI() const {
-    return nLayout::cGameDataCache::DTI;
-}
-
 nLayout::cGameDataCache::cGameDataCache() {
     ::memset(static_cast<void*>(&mBuff), 0, 260ul);
+}
+
+inline nLayout::cGameDataCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nLayout::cGameDataCache::MyDTI nLayout::cGameDataCache::DTI("cGameDataCache", &::MtObject::DTI, 272ul, 0u, 0u);
+
+MtObject* nLayout::cGameDataCache::MyDTI::newInstance() const {
+    return new (16u) ::nLayout::cGameDataCache;
 }
 
 void nLayout::cGameDataCache::setGameData(u32 data, bool isSend) {
@@ -33,11 +37,7 @@ void nLayout::cGameDataCache::setGameData(u32 data, bool isSend) {
     }
 }
 
-inline nLayout::cGameDataCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nLayout::cGameDataCache::MyDTI nLayout::cGameDataCache::DTI("cGameDataCache", &::MtObject::DTI, 272ul, 0u, 0u);
-
-MtObject* nLayout::cGameDataCache::MyDTI::newInstance() const {
-    return new (16u) ::nLayout::cGameDataCache;
+const MtDTI& nLayout::cGameDataCache::getDTI() const {
+    return nLayout::cGameDataCache::DTI;
 }
 

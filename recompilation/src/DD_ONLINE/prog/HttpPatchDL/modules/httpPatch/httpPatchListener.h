@@ -279,3 +279,28 @@ inline void via::module::http_patch::FileListener::setPhase(via::module::http_pa
 inline void via::module::http_patch::FileListener::setSaveType(via::module::http_patch::PacketSaveType type) {
     mSaveType = type;
 }
+
+inline void via::module::http_patch::ParallelsListenerManager::deleteListener(const size_t task_index) {
+    if (!AuthorizationOutside) {
+        if (mListenerPtr[task_index] != nullptr) {
+            delete mListenerPtr[task_index];
+            mListenerPtr[task_index] = nullptr;
+        }
+    }
+    mListenerPtr[task_index] = nullptr;
+}
+
+inline s32 via::module::http_patch::ParallelsListenerManager::getFailedCount() const {
+    // unproven
+    return mFailedCount;
+}
+
+inline via::module::http_patch::FileListener::Phase via::module::http_patch::ParallelsListenerManager::getPhase() const {
+    // unproven
+    return mPhase;
+}
+
+inline const via::module::http_patch::versioninfo_array_t& via::module::http_patch::VersionListListener::getVersionList() {
+    // unproven
+    return mVersions;
+}

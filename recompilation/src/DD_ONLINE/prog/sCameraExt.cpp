@@ -27,6 +27,7 @@
 #include "sArchiveManager.h"
 #include "../../XFramework/sCamera.h"
 #include "../../XFramework/sCollision.h"
+#include "sCollisionExt.h"
 #include "sGame.h"
 #include "sPlayerManager.h"
 #include "../../XFramework/sUnit.h"
@@ -41,8 +42,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCameraExt::getDTI() const {
-    return sCameraExt::DTI;
+inline sCameraExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCameraExt::MyDTI sCameraExt::DTI("sCameraExt", &::sCamera::DTI, 3632ul, 0u, 0u);
+
+MtObject* sCameraExt::MyDTI::newInstance() const {
+    return new (16u) sCameraExt;
 }
 
 void* sCameraExt::operator new(size_t sz, u32 align) {
@@ -84,21 +89,51 @@ sCameraExt::~sCameraExt() {
     mprParamListCmnEvt = nullptr;
 }
 
-MtUI* sCameraExt::createUI(MtProperty& prop) {
-    return this->sCamera::createUI(prop);
-}
-
 void sCameraExt::createProperty(MtPropertyList& s) {
     this->sCamera::createProperty(s);
 }
 
-__attribute__((weak)) void sCameraExt::move() {
-    DDON_STUB("sCameraExt::move")
-    /* stub */
+MtUI* sCameraExt::createUI(MtProperty& prop) {
+    return this->sCamera::createUI(prop);
 }
 
 void sCameraExt::reset() {
     this->sCamera::reset();
+}
+
+void sCameraExt::move() {
+    sCamera::move();
+    nDDOUtility::updateUnitPtr(&mpGameCamera);
+    if (mRequestStop != 0) {
+        mRequestStop--;
+    }
+    mPushDist = 0.0f;
+    mRecoilFrameX = 0.0f;
+    mRecoilScaleX = 0.0f;
+    mRecoilFrameY = 0.0f;
+    mRecoilScaleY = 0.0f;
+    mIsCtrlLStick = false;
+    setRegion(VIEWPORT_0, getGameScreenRect());
+    if (mpPlayerCamera != nullptr && mpGameCamera != nullptr) {
+        if (mpGameCamera->getCamImp() != nullptr) {
+            if (mpGameCamera->getCameraReqOwner() != nullptr) {
+                if (mpGameCamera->getCameraReqOwner()->isMyPlayer()) {
+                    if (mpGameCamera->getCamType() == nCameraGame::TYPE_NML || mpGameCamera->getCamType() == nCameraGame::TYPE_TPS) {
+                        mpPlayerCamera->copy(mpGameCamera);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void sCameraExt::init() {
+    u8 camPosType = sGame::getInstance()->mCharData.mCharData.mOption.mCamPosType;
+    u8 preset = camPosType + 2;
+    if (camPosType != 0 && preset != 3) {
+        preset = 2;
+    }
+    setDefaultPreset(preset);
 }
 
 void sCameraExt::clear() {
@@ -145,23 +180,6 @@ void sCameraExt::clear() {
     mPhotoModeException = false;
     mRateFix = false;
     mGcf.clear();
-}
-
-void sCameraExt::init() {
-    // Approximate from the ELF
-    if (!((sGame::getInstance()->mCharData.mCharData.mOption.mCamPosType == 0) || (static_cast<unsigned char>(sGame::getInstance()->mCharData.mCharData.mOption.mCamPosType + 2) == 3))) {
-        mDefaultPreset = 2;
-    } else {
-        mDefaultPreset = static_cast<unsigned char>(sGame::getInstance()->mCharData.mCharData.mOption.mCamPosType + 2);
-    }
-}
-
-void sCameraExt::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    this->sCamera::move();
-    if (mpPlayerCamera == nullptr) {
-        return;
-    }
-    mpPlayerCamera->applyWorldOffset(offset, absolute_offset);
 }
 
 void sCameraExt::setGameCamera(u32 id) {
@@ -240,34 +258,6 @@ uCameraGame* sCameraExt::getPlayerCamera() {
 
 uCamera* sCameraExt::getMainCamera() {
     return mViewport[0].mpCamera;
-}
-
-bool sCameraExt::isPlayerTargetCamera() {
-    if (mpGameCamera != nullptr) {
-        if (mpGameCamera != mViewport[0].mpCamera) {
-            return false;
-        } else {
-            if (mpGameCamera->getCamType() == nCameraGame::TYPE_SDR) {
-                const cCamImpSdr* pImpSdr = static_cast<const cCamImpSdr*>(mpGameCamera->getCamImp());
-                if (pImpSdr != nullptr) {
-                    if (pImpSdr->getCamImp() != nullptr) {
-                        if ((pImpSdr->getCamImp()->getParam() != nullptr) && (pImpSdr->getCamImp()->getParam()->mCameraTarget == nCameraGame::TARGET_TYPE_PLAYER)) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            } else {
-                if (mpGameCamera->getCamType() == nCameraGame::TYPE_TEMPLATE) {
-                    return false;
-                } else {
-                    return mpGameCamera->getCameraTargetType() == nCameraGame::TARGET_TYPE_PLAYER;
-                }
-            }
-        }
-    } else {
-        return false;
-    }
 }
 
 void sCameraExt::createParamList() {
@@ -684,206 +674,87 @@ bool sCameraExt::requestExGameCameraCmnEvtResource(u32 no, const uDDOModel* pReq
 }
 
 bool sCameraExt::requestExGameCameraJobResource(u32 no, const uDDOModel* pReqOwner, bool isForceSet) {
-    // Approximate from the ELF
-    if (sPlayerManager::getInstance()->mpMyPlayer != nullptr) {
-        if (mprParamListJob != nullptr) {
-            if (mRequestStop != 0) {
-                return false;
-            } else {
-                uCameraGame* t0 = mpGameCamera;
-                if (t0 != nullptr) {
-                    if (!isForceSet) {
-                        if (no < mprParamListJob->mParamList.mLength) {
-                            if (t0->canChangeExCamera(mprParamListJob->getParam(no), pReqOwner)) {
-                                if (mThreadSafe || (cSystem::mJobSafe)) {
-                                    if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                                        abort();
-                                    }
-                                    uCameraGame* t1 = mpGameCamera;
-                                    if (no < mprParamListJob->mParamList.mLength) {
-                                        const cCamExParam* t2 = mprParamListJob->getParam(no);
-                                        bool t3 = t1->requestExCamera(t2, static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                                            int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                            if (t4 != 0) {
-                                                abort();
-                                            }
-                                            return t3;
-                                        } else {
-                                            return t3;
-                                        }
-                                    } else {
-                                        bool t3 = t1->requestExCamera(static_cast<const cCamExParam*>(nullptr), static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                                            int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                            if (t4 != 0) {
-                                                abort();
-                                            }
-                                            return t3;
-                                        } else {
-                                            return t3;
-                                        }
-                                    }
-                                } else {
-                                    uCameraGame* t1 = mpGameCamera;
-                                    if (no < mprParamListJob->mParamList.mLength) {
-                                        const cCamExParam* t2 = mprParamListJob->getParam(no);
-                                        bool t3 = t1->requestExCamera(t2, static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                                            int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                            if (t4 != 0) {
-                                                abort();
-                                            }
-                                            return t3;
-                                        } else {
-                                            return t3;
-                                        }
-                                    } else {
-                                        bool t3 = t1->requestExCamera(static_cast<const cCamExParam*>(nullptr), static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                                            int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                            if (t4 != 0) {
-                                                abort();
-                                            }
-                                            return t3;
-                                        } else {
-                                            return t3;
-                                        }
-                                    }
-                                }
-                            } else {
-                                return false;
-                            }
-                        } else {
-                            if (t0->canChangeExCamera(static_cast<const cCamExParam*>(nullptr), pReqOwner)) {
-                                if (mThreadSafe || (cSystem::mJobSafe)) {
-                                    if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                                        abort();
-                                    }
-                                    uCameraGame* t1 = mpGameCamera;
-                                    if (no < mprParamListJob->mParamList.mLength) {
-                                        const cCamExParam* t2 = mprParamListJob->getParam(no);
-                                        bool t3 = t1->requestExCamera(t2, static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                                            int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                            if (t4 != 0) {
-                                                abort();
-                                            }
-                                            return t3;
-                                        } else {
-                                            return t3;
-                                        }
-                                    } else {
-                                        bool t3 = t1->requestExCamera(static_cast<const cCamExParam*>(nullptr), static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                                            int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                            if (t4 != 0) {
-                                                abort();
-                                            }
-                                            return t3;
-                                        } else {
-                                            return t3;
-                                        }
-                                    }
-                                } else {
-                                    uCameraGame* t1 = mpGameCamera;
-                                    if (no < mprParamListJob->mParamList.mLength) {
-                                        const cCamExParam* t2 = mprParamListJob->getParam(no);
-                                        bool t3 = t1->requestExCamera(t2, static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                                            int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                            if (t4 != 0) {
-                                                abort();
-                                            }
-                                            return t3;
-                                        } else {
-                                            return t3;
-                                        }
-                                    } else {
-                                        bool t3 = t1->requestExCamera(static_cast<const cCamExParam*>(nullptr), static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                                            int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                            if (t4 != 0) {
-                                                abort();
-                                            }
-                                            return t3;
-                                        } else {
-                                            return t3;
-                                        }
-                                    }
-                                }
-                            } else {
-                                return false;
-                            }
-                        }
-                    } else {
-                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                                abort();
-                            }
-                            uCameraGame* t1 = mpGameCamera;
-                            if (no < mprParamListJob->mParamList.mLength) {
-                                const cCamExParam* t2 = mprParamListJob->getParam(no);
-                                bool t3 = t1->requestExCamera(t2, static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                if (mThreadSafe || (cSystem::mJobSafe)) {
-                                    int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                    if (t4 != 0) {
-                                        abort();
-                                    }
-                                    return t3;
-                                } else {
-                                    return t3;
-                                }
-                            } else {
-                                bool t3 = t1->requestExCamera(static_cast<const cCamExParam*>(nullptr), static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                if (mThreadSafe || (cSystem::mJobSafe)) {
-                                    int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                    if (t4 != 0) {
-                                        abort();
-                                    }
-                                    return t3;
-                                } else {
-                                    return t3;
-                                }
-                            }
-                        } else {
-                            uCameraGame* t1 = mpGameCamera;
-                            if (no < mprParamListJob->mParamList.mLength) {
-                                const cCamExParam* t2 = mprParamListJob->getParam(no);
-                                bool t3 = t1->requestExCamera(t2, static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                if (mThreadSafe || (cSystem::mJobSafe)) {
-                                    int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                    if (t4 != 0) {
-                                        abort();
-                                    }
-                                    return t3;
-                                } else {
-                                    return t3;
-                                }
-                            } else {
-                                bool t3 = t1->requestExCamera(static_cast<const cCamExParam*>(nullptr), static_cast<const uDDOModel*>(sPlayerManager::getInstance()->getMyPlayer()), pReqOwner, true);
-                                if (mThreadSafe || (cSystem::mJobSafe)) {
-                                    int t4 = scePthreadMutexUnlock(&mCS.mCSection);
-                                    if (t4 != 0) {
-                                        abort();
-                                    }
-                                    return t3;
-                                } else {
-                                    return t3;
-                                }
-                            }
+    bool ret = false;
+    if (sPlayerManager::getInstance()->getMyPlayer() == nullptr) {
+        return false;
+    }
+    if (mprParamListJob == nullptr) {
+        return false;
+    }
+    if (mRequestStop != 0) {
+        return false;
+    }
+    if (mpGameCamera != nullptr) {
+        if (isForceSet || mpGameCamera->canChangeExCamera(getCameraParamJob(no), pReqOwner)) {
+            lock();
+            ret = mpGameCamera->requestExCamera(getCameraParamJob(no), sPlayerManager::getInstance()->getMyPlayer(), pReqOwner, true);
+            unlock();
+        }
+    }
+    return ret;
+}
+
+bool sCameraExt::isPlayerTargetCamera() {
+    if (mpGameCamera != nullptr) {
+        if (mpGameCamera != mViewport[0].mpCamera) {
+            return false;
+        } else {
+            if (mpGameCamera->getCamType() == nCameraGame::TYPE_SDR) {
+                const cCamImpSdr* pImpSdr = static_cast<const cCamImpSdr*>(mpGameCamera->getCamImp());
+                if (pImpSdr != nullptr) {
+                    if (pImpSdr->getCamImp() != nullptr) {
+                        if ((pImpSdr->getCamImp()->getParam() != nullptr) && (pImpSdr->getCamImp()->getParam()->mCameraTarget == nCameraGame::TARGET_TYPE_PLAYER)) {
+                            return true;
                         }
                     }
-                } else {
+                }
+                return false;
+            } else {
+                if (mpGameCamera->getCamType() == nCameraGame::TYPE_TEMPLATE) {
                     return false;
+                } else {
+                    return mpGameCamera->getCameraTargetType() == nCameraGame::TARGET_TYPE_PLAYER;
                 }
             }
-        } else {
-            return false;
         }
     } else {
         return false;
     }
+}
+
+bool sCameraExt::isCtrlCameraPhotoMode() {
+    if (mPhotoMode) {
+        if (mpGameCamera != nullptr) {
+            if (!mpGameCamera->mIsCtrlX) {
+                if (!mpGameCamera->mIsCtrlY) {
+                    if (!mpGameCamera->mIsMoveCam) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
+bool sCameraExt::isUseblePhotoMode() {
+    if (mIsWallAdjust) {
+        return false;
+    }
+    if (mpGameCamera != nullptr && getMainCamera() == mpGameCamera) {
+        if (mpGameCamera->getCamType() == nCameraGame::TYPE_LOCK) {
+            if (mpGameCamera->getCameraTargetType() != nCameraGame::TARGET_TYPE_PLAYER) {
+                return false;
+            }
+        }
+    }
+    sCollision::Param param(0x7fffffffu, 0x3fffffffu, nullptr, 0u, 10u, nullptr, true, 1u, 0u, true);
+    param.setCollisionTarget(1u, sCollisionExt::SCR_TARGET_FILTER_CAMERA, 1u, true);
+    MtSphere sph(MtVector3::Zero, 41.0f);
+    sCollision::TriangleInfo CollisionResult;
+    MtVector3 pos(getMainCamera()->getCameraPos());
+    return sCollision::getInstance()->castConvex(pos, pos, sph, &CollisionResult, param) == 0;
 }
 
 void sCameraExt::requestRecoil(f32 scaleX, f32 frameX, f32 scaleY, f32 frameY) {
@@ -902,6 +773,14 @@ void sCameraExt::requestRecoil(f32 scaleX, f32 frameX, f32 scaleY, f32 frameY) {
     if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
         abort();
     }
+}
+
+void sCameraExt::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    this->sCamera::move();
+    if (mpPlayerCamera == nullptr) {
+        return;
+    }
+    mpPlayerCamera->applyWorldOffset(offset, absolute_offset);
 }
 
 void sCameraExt::clearExtendAnimationTimeForSS() {
@@ -1001,27 +880,6 @@ void sCameraExt::resetFallinstantdeath() {
     }
 }
 
-bool sCameraExt::isCtrlCameraPhotoMode() {
-    if (mPhotoMode) {
-        if (mpGameCamera != nullptr) {
-            if (!mpGameCamera->mIsCtrlX) {
-                if (!mpGameCamera->mIsCtrlY) {
-                    if (!mpGameCamera->mIsMoveCam) {
-                        return false;
-                    }
-                }
-            }
-            return true;
-        }
-    }
-    return false;
-}
-
-__attribute__((weak)) bool sCameraExt::isUseblePhotoMode() {
-    DDON_STUB("sCameraExt::isUseblePhotoMode")
-    return {};
-}
-
 bool sCameraExt::isDispPoint4AndLength(f32 length, MtVector3* pCkPos) {
     if (mpGameCamera == nullptr) {
         return false;
@@ -1044,11 +902,7 @@ bool sCameraExt::isDispPoint4AndLength(f32 length, MtVector3* pCkPos) {
     return true;
 }
 
-inline sCameraExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCameraExt::MyDTI sCameraExt::DTI("sCameraExt", &::sCamera::DTI, 3632ul, 0u, 0u);
-
-MtObject* sCameraExt::MyDTI::newInstance() const {
-    return new (16u) sCameraExt;
+const MtDTI& sCameraExt::getDTI() const {
+    return sCameraExt::DTI;
 }
 

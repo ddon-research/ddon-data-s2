@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cJobMasterCtrl::getDTI() const {
-    return cJobMasterCtrl::DTI;
+MtObject* rJobMasterCtrl::MyDTI::newInstance() const {
+    return new (16u) rJobMasterCtrl;
+}
+
+MtObject* cJobMasterCtrl::MyDTI::newInstance() const {
+    return new (16u) cJobMasterCtrl;
 }
 
 void cJobMasterCtrl::createProperty(MtPropertyList& s) {
@@ -25,14 +29,6 @@ void cJobMasterCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mJobMasterTutorialQuestId", &mJobMasterTutorialQuestId, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mAreaId", &mAreaId, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mAreaRank", &mAreaRank, 0u, 0u);
-}
-
-MtObject* cJobMasterCtrl::MyDTI::newInstance() const {
-    return new (16u) cJobMasterCtrl;
-}
-
-const MtDTI& rJobMasterCtrl::getDTI() const {
-    return rJobMasterCtrl::DTI;
 }
 
 rJobMasterCtrl::~rJobMasterCtrl() {
@@ -64,16 +60,20 @@ bool rJobMasterCtrl::saveData(MtDataWriter& w, cJobMasterCtrl* pData) {
     return true;
 }
 
+const MtDTI& cJobMasterCtrl::getDTI() const {
+    return cJobMasterCtrl::DTI;
+}
+
+const MtDTI& rJobMasterCtrl::getDTI() const {
+    return rJobMasterCtrl::DTI;
+}
+
 MT_CTSTR rJobMasterCtrl::getExt() const {
     return "jmc";
 }
 
 u32 rJobMasterCtrl::getDataVersion() const {
     return 256;
-}
-
-MtObject* rJobMasterCtrl::MyDTI::newInstance() const {
-    return new (16u) rJobMasterCtrl;
 }
 
 inline rJobMasterCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -317,8 +317,29 @@ inline void sInputManager::setChangeHoldBowKey(u32 key) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "sGUIExt.h"
+#include "sMouseExt.h"
 
 #include <string.h>
+inline void sInputManager::changeMouseWheelSeesawSwitchIndex() {
+    s32 wheelForwardIndex = -1;
+    s32 wheelBackwardIndex = -1;
+    for (s32 i = 0; i < nKeyCustom::KEY_CUSTOM_MAX; i++) {
+        nKeyCustom::KB_CUSTOM kb = static_cast<nKeyCustom::KB_CUSTOM>(i);
+        nKeyCustom::MODE_TYPE mode = nKeyCustom::MODE_CUSTOM;
+        if (isToggleSetting(kb, mode) && mCommonKeyCustomManager[mCategoryNo].mCustomArray.at(kb)->mSt.mValidBtn) {
+            u32 btn = mCommonKeyCustomManager[mCategoryNo].mCustomArray.at(kb)->mSt.mBtn;
+            if (btn == 0x1000) {
+                wheelForwardIndex = i;
+            }
+            if (btn == 0x2000) {
+                wheelBackwardIndex = i;
+            }
+        }
+    }
+    mMouseWheelSeesawSwitchIndex[0] = wheelForwardIndex;
+    mMouseWheelSeesawSwitchIndex[1] = wheelBackwardIndex;
+}
+
 inline bool sInputManager::checkDisableInputGame(nKeyCustom::KB_CUSTOM kb) {
     if (mDisableInputGame) {
         return true;
@@ -338,6 +359,14 @@ inline void sInputManager::clearCustomKeyToggle() {
 
 inline void sInputManager::clearMouseWheelSeesawSwitchIndex() {
     memset(mMouseWheelSeesawSwitchIndex, -1, sizeof(mMouseWheelSeesawSwitchIndex));
+}
+
+inline sMouse::BUTTON sInputManager::getCustomBtn(nKeyCustom::KB_CUSTOM kb) {
+    return mCommonKeyCustomManager[mCategoryNo].getBtn(kb);
+}
+
+inline sKeyboard::KB_TYPE sInputManager::getCustomKey(nKeyCustom::KB_CUSTOM kb) {
+    return mCommonKeyCustomManager[mCategoryNo].getKey(kb);
 }
 
 inline u32 sInputManager::getCustomKeyOn(nKeyCustom::KB_CUSTOM kb, u32 padId) {
@@ -360,12 +389,21 @@ inline nKeyCustom::OVERLAP_GROUP sInputManager::getOverlapGroup(nKeyCustom::KB_C
     return mCommonKeyDefaultManager.getOverlapGroup(kb);
 }
 
+inline u32 sInputManager::getSystemKeyRepeat(nKeyCustom::KB_CUSTOM kb, u32 padId) {
+    return getKeyCommon(kb, nKeyCustom::GET_REP, nKeyCustom::MODE_SYSTEM, padId);
+}
+
 inline u32 sInputManager::getSystemKeyTrigger(nKeyCustom::KB_CUSTOM kb, u32 padId) {
     return getKeyCommon(kb, nKeyCustom::GET_TRG, nKeyCustom::MODE_SYSTEM, padId);
 }
 
 inline s32 sInputManager::getToggleSeesawKeyIndex(u32 no) {
     return mMouseWheelSeesawSwitchIndex[no];
+}
+
+inline bool sInputManager::isAlt(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
+    if (mode != nKeyCustom::MODE_CUSTOM) { return mCommonKeyDefaultManager.isAlt(kb); }
+    return mCommonKeyCustomManager[mCategoryNo].isAlt(kb);
 }
 
 inline u32 sInputManager::isAltKeyOn(nKeyCustom::KB_CUSTOM kb) {
@@ -379,6 +417,28 @@ inline bool sInputManager::isChatMode() {
     return static_cast<sGUIExt*>(sGUI::getInstance())->isChatInput();
 }
 
+inline bool sInputManager::isConnectKeyboard() {
+    return static_cast<sKeyboardExt*>(sKeyboard::getInstance())->isConnect() || sKeyboard::getInstance()->isSystemIntercepted();
+}
+
+inline bool sInputManager::isConnectMouse() {
+    return static_cast<sMouseExt*>(sMouse::getInstance())->isConnect() || sMouse::getInstance()->isSystemIntercepted();
+}
+
+inline bool sInputManager::isConnectPad() {
+    for (s32 i = 0; i < 4; i++) {
+        if (sPad::getInstance()->isPhysical(i) && sPad::getInstance()->mPad[i].Info.Kind) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool sInputManager::isCtrl(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
+    if (mode != nKeyCustom::MODE_CUSTOM) { return mCommonKeyDefaultManager.isCtrl(kb); }
+    return mCommonKeyCustomManager[mCategoryNo].isCtrl(kb);
+}
+
 inline u32 sInputManager::isCtrlKeyOn(nKeyCustom::KB_CUSTOM kb) {
     if (checkDisableInputGame(kb)) {
         return 0;
@@ -388,6 +448,23 @@ inline u32 sInputManager::isCtrlKeyOn(nKeyCustom::KB_CUSTOM kb) {
 
 inline bool sInputManager::isCustomKeyToggleSetting(nKeyCustom::KB_CUSTOM kb) {
     return isToggleSetting(kb, nKeyCustom::MODE_CUSTOM);
+}
+
+inline bool sInputManager::isKbmBothMode(nKeyCustom::KB_CUSTOM kb) {
+    return mCommonKeyDefaultManager.isKbmBothMode(kb);
+}
+
+inline bool sInputManager::isKbmNoChange(nKeyCustom::KB_CUSTOM kb) {
+    return mCommonKeyDefaultManager.isKbmNoChange(kb);
+}
+
+inline bool sInputManager::isKeySettingEmpty(nKeyCustom::KB_CUSTOM kb) {
+    return !isValidKey(kb, nKeyCustom::MODE_CUSTOM) && !isValidBtn(kb, nKeyCustom::MODE_CUSTOM);
+}
+
+inline bool sInputManager::isShift(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
+    if (mode != nKeyCustom::MODE_CUSTOM) { return mCommonKeyDefaultManager.isShift(kb); }
+    return mCommonKeyCustomManager[mCategoryNo].isShift(kb);
 }
 
 inline u32 sInputManager::isShiftKeyOn(nKeyCustom::KB_CUSTOM kb) {
@@ -402,6 +479,33 @@ inline bool sInputManager::isToggleSetting(nKeyCustom::KB_CUSTOM kb, nKeyCustom:
         return mCommonKeyDefaultManager.isToggleSetting(kb);
     }
     return mCommonKeyCustomManager[mCategoryNo].isToggleSetting(kb);
+}
+
+inline bool sInputManager::isValidBtn(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
+    if (mode != nKeyCustom::MODE_CUSTOM) {
+        return mCommonKeyDefaultManager.isValidBtn(kb);
+    }
+    return mCommonKeyCustomManager[mCategoryNo].isValidBtn(kb);
+}
+
+inline bool sInputManager::isValidKey(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
+    if (mode != nKeyCustom::MODE_CUSTOM) {
+        return mCommonKeyDefaultManager.isValidKey(kb);
+    }
+    return mCommonKeyCustomManager[mCategoryNo].isValidKey(kb);
+}
+
+inline bool sInputManager::isValidKeyboard() {
+    return getInputMode() == 1 || getInputMode() == 2;
+}
+
+inline void sInputManager::main() {
+    checkDetectInputDevice();
+    MtPoint pos = sMouse::getInstance()->getPosition(mMouseCurrentType);
+    MtVector3 mousePos(static_cast<f32>(pos.x), static_cast<f32>(pos.y), 0.0f);
+    mMouseMove = MtVector2(static_cast<f32>(sMouse::getInstance()->mState[mMouseCurrentType].ax), static_cast<f32>(sMouse::getInstance()->mState[mMouseCurrentType].ay));
+    mMousePos = mousePos;
+    mInputModeOld = mInputMode;
 }
 
 inline void sInputManager::setSoloExcludeModifierKey(cKeyCustomManager& tmp) {

@@ -39,90 +39,10 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cActorLight::getDTI() const {
-    return cActorLight::DTI;
-}
+sLightExt* sLightExt::mpInstance;
 
-s32 cActorLight::getStageNo() {
-    return mStageNo;
-}
-
-void cActorLight::setStageNo(s32 no) {
-    mStageNo = no;
-}
-
-void cActorLight::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mStageNo", reinterpret_cast<MT_MFUNC>(&::cActorLight::getStageNo), reinterpret_cast<MT_MFUNC>(&::cActorLight::setStageNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBalance", &mBalance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
-}
-
-MtUI* cActorLight::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* cActorLight::MyDTI::newInstance() const {
-    return new (16u) cActorLight;
-}
-
-const MtDTI& rActorLight::getDTI() const {
-    return rActorLight::DTI;
-}
-
-const MtDTI& rActorLight::getDataDTI() {
-    return cActorLight::DTI;
-}
-
-MT_CTSTR rActorLight::getExt() const {
-    return "ali";
-}
-
-u16 rActorLight::getDataVersion() {
-    return 1;
-}
-
-bool rActorLight::load(MtStream& in) {
-    MtDataReader r(in, 4096u);
-    return loadData(r);
-}
-
-bool rActorLight::loadData(MtDataReader& in) {
-    bool ret = false;
-    u32 magic = in.readU32();
-    u32 version = in.readU16();
-    if (magic == rTable::mMagic && version == cActorLight::DATA_VERSION) {
-        u32 dmy = in.readU16();
-        u32 Num = in.readU32();
-        for (u32 i = 0; i < Num; i++) {
-            cActorLight* pObj = new (16u) cActorLight;
-            if (pObj != nullptr) {
-                if (loadData(in, pObj)) {
-                    mArray.add(pObj);
-                }
-            }
-        }
-        ret = true;
-    }
-    return ret;
-}
-
-bool rActorLight::save(MtStream& out) {
-    MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
-    return saveData(w);
-}
-
-MtObject* rActorLight::MyDTI::newInstance() const {
-    return new (16u) rActorLight;
-}
-
-const MtDTI& sLightExt::getDTI() const {
-    return sLightExt::DTI;
+MtObject* sLightExt::MyDTI::newInstance() const {
+    return new (16u) sLightExt;
 }
 
 void* sLightExt::operator new(size_t sz, u32 align) {
@@ -161,9 +81,29 @@ void sLightExt::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpuTargetModel", reinterpret_cast<MtObject* *>(&mpuTargetModel), 16u, 0u);
 }
 
-__attribute__((weak)) void sLightExt::stageInit(s32 bind_type) {
-    DDON_STUB("sLightExt::stageInit")
-    /* stub */
+void sLightExt::stageInit(s32 bind_type) {
+    mpuActorLight = new (16u) uPointLightExt;
+    if (mpuActorLight != nullptr) {
+        mprActorLight = static_cast<rActorLight*>(sResource::getInstance()->create(rActorLight::DTI, "param\\actorlight", 1u));
+        u64 u_group = (u64(1) << 55) | (u64(1) << 59);
+        sUnit::getInstance()->addTop(LINE_23, mpuActorLight, u_group);
+        mpuActorLight->mBind.mBindType = bind_type;
+        mpuActorLight->mBind.mJointNo = 4;
+        mpuActorLight->setGroup(16);
+        mpuActorLight->setDisableZone(true);
+        MtVector3 mColor(3.184f, 4.0f, 3.908f);
+        f32 mBalance = -0.5f;
+        MtFloat2 mShadowAtten(0.8f, 0.0f);
+        MtVector3 mPos(20.0f, -40.0f, 50.0f);
+        f32 mStart = 50.0f;
+        f32 mEnd = 150.0f;
+        mpuActorLight->setBaseLightColor(mColor);
+        mpuActorLight->setMode(uLight::MODE_BALANCE);
+        mpuActorLight->setBalance(mBalance);
+        mpuActorLight->setShadowAtten(mShadowAtten);
+        mpuActorLight->setPos(mPos);
+        mpuActorLight->setAttenuation(mStart, mEnd);
+    }
 }
 
 void sLightExt::stageFinal() {
@@ -207,65 +147,9 @@ void sLightExt::forceStateTransEndSpritDragon() {
 }
 
 void sLightExt::addStateTransSpritDragon(cStateTransitionFromGameInfo* pAdd) {
-    // Approximate from the ELF
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-        }
-        u32 t0 = mStateTransSpritDragonArray.mLength;
-        u32 t1 = mStateTransSpritDragonArray.mBufsiz;
-        if (t0 < t1) {
-            mStateTransSpritDragonArray.mLength = t0 + 1u;
-            mStateTransSpritDragonArray.mpArray[t0] = static_cast<MtObject*>(pAdd);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        } else {
-            void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-            memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
-            memcpy(t2, static_cast<const void*>(mStateTransSpritDragonArray.mpArray), static_cast<size_t>(mStateTransSpritDragonArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mStateTransSpritDragonArray.mpArray));
-            mStateTransSpritDragonArray.mpArray = static_cast<MtObject* *>(t2);
-            mStateTransSpritDragonArray.mBufsiz = t1 + 32u;
-            u32 t3 = mStateTransSpritDragonArray.mLength;
-            mStateTransSpritDragonArray.mLength = t3 + 1u;
-            mStateTransSpritDragonArray.mpArray[t3] = static_cast<MtObject*>(pAdd);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        }
-    } else {
-        u32 t0 = mStateTransSpritDragonArray.mLength;
-        u32 t1 = mStateTransSpritDragonArray.mBufsiz;
-        if (t0 < t1) {
-            mStateTransSpritDragonArray.mLength = t0 + 1u;
-            mStateTransSpritDragonArray.mpArray[t0] = static_cast<MtObject*>(pAdd);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        } else {
-            void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-            memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
-            memcpy(t2, static_cast<const void*>(mStateTransSpritDragonArray.mpArray), static_cast<size_t>(mStateTransSpritDragonArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mStateTransSpritDragonArray.mpArray));
-            mStateTransSpritDragonArray.mpArray = static_cast<MtObject* *>(t2);
-            mStateTransSpritDragonArray.mBufsiz = t1 + 32u;
-            u32 t3 = mStateTransSpritDragonArray.mLength;
-            mStateTransSpritDragonArray.mLength = t3 + 1u;
-            mStateTransSpritDragonArray.mpArray[t3] = static_cast<MtObject*>(pAdd);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        }
-    }
+    lock();
+    mStateTransSpritDragonArray.add(pAdd);
+    unlock();
 }
 
 void sLightExt::relStateTransSpritDragon(cStateTransitionFromGameInfo* pRel) {
@@ -279,10 +163,90 @@ void sLightExt::relStateTransSpritDragon(cStateTransitionFromGameInfo* pRel) {
     unlock();
 }
 
-sLightExt* sLightExt::mpInstance;
+MtObject* cActorLight::MyDTI::newInstance() const {
+    return new (16u) cActorLight;
+}
 
-MtObject* sLightExt::MyDTI::newInstance() const {
-    return new (16u) sLightExt;
+s32 cActorLight::getStageNo() {
+    return mStageNo;
+}
+
+void cActorLight::setStageNo(s32 no) {
+    mStageNo = no;
+}
+
+void cActorLight::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mStageNo", reinterpret_cast<MT_MFUNC>(&::cActorLight::getStageNo), reinterpret_cast<MT_MFUNC>(&::cActorLight::setStageNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBalance", &mBalance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
+}
+
+MtUI* cActorLight::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* rActorLight::MyDTI::newInstance() const {
+    return new (16u) rActorLight;
+}
+
+const MtDTI& cActorLight::getDTI() const {
+    return cActorLight::DTI;
+}
+
+const MtDTI& sLightExt::getDTI() const {
+    return sLightExt::DTI;
+}
+
+const MtDTI& rActorLight::getDTI() const {
+    return rActorLight::DTI;
+}
+
+MT_CTSTR rActorLight::getExt() const {
+    return "ali";
+}
+
+bool rActorLight::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    return loadData(r);
+}
+
+bool rActorLight::save(MtStream& out) {
+    MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
+    return saveData(w);
+}
+
+const MtDTI& rActorLight::getDataDTI() {
+    return cActorLight::DTI;
+}
+
+u16 rActorLight::getDataVersion() {
+    return 1;
+}
+
+bool rActorLight::loadData(MtDataReader& in) {
+    bool ret = false;
+    u32 magic = in.readU32();
+    u32 version = in.readU16();
+    if (magic == rTable::mMagic && version == cActorLight::DATA_VERSION) {
+        u32 dmy = in.readU16();
+        u32 Num = in.readU32();
+        for (u32 i = 0; i < Num; i++) {
+            cActorLight* pObj = new (16u) cActorLight;
+            if (pObj != nullptr) {
+                if (loadData(in, pObj)) {
+                    mArray.add(pObj);
+                }
+            }
+        }
+        ret = true;
+    }
+    return ret;
 }
 
 inline sLightExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

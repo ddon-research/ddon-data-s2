@@ -43,8 +43,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIEntryBoard::getDTI() const {
-    return uGUIEntryBoard::DTI;
+inline uGUIEntryBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIEntryBoard::MyDTI uGUIEntryBoard::DTI("uGUIEntryBoard", &::uGUIsMenuBase::DTI, 4160ul, 0u, 0u);
+
+inline uGUIEntryBoard::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIEntryBoard::cData::MyDTI uGUIEntryBoard::cData::DTI("uGUIEntryBoard::cData", &::MtObject::DTI, 192ul, 0u, 0u);
+
+MtObject* uGUIEntryBoard::MyDTI::newInstance() const {
+    return new (16u) uGUIEntryBoard;
+}
+
+MtObject* uGUIEntryBoard::cData::MyDTI::newInstance() const {
+    return new (16u) uGUIEntryBoard::cData;
 }
 
 uGUIEntryBoard::uGUIEntryBoard() : uGUIsMenuBase(0u, false) {
@@ -93,84 +105,13 @@ __attribute__((weak)) void uGUIEntryBoard::setup() {
     /* stub */
 }
 
-void uGUIEntryBoard::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
-bool uGUIEntryBoard::isItemEnable(u32 index) {
-    if (index < mDataArray.mLength) {
-        return static_cast<cData*>(mDataArray.getBuffer()[static_cast<int>(index)])->mIsEnable;
-    } else {
-        return false;
-    }
-}
-
-void uGUIEntryBoard::updateInit() {
-    updateWait();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEntryBoard::updateWait);
-}
-
-__attribute__((weak)) void uGUIEntryBoard::updateWait() {
-    DDON_STUB("uGUIEntryBoard::updateWait")
-    /* stub */
-}
-
-s32 uGUIEntryBoard::getSMenuCursorX() {
-    return mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() : DISABLE_IDX;
-}
-
-s32 uGUIEntryBoard::getSMenuCursorY() {
-    if (mpVCtrl != nullptr) {
-        if (mpHCtrl != nullptr) {
-            if (mpVCtrl->getCurrentPos() == (mpVCtrl->getItemNum() - 1)) {
-                if (mpHCtrl->mCurrentPos != 0) {
-                    return (sMenu::mpInstance)->mMenuEntryBoardItemList.cMenuBase::getConvertCursorIdx(8);
-                } else {
-                    return (sMenu::mpInstance)->mMenuEntryBoardItemList.cMenuBase::getConvertCursorIdx(7);
-                }
-            } else {
-                return (sMenu::mpInstance)->mMenuEntryBoardItemList.cMenuBase::getConvertCursorIdx(mpVCtrl->getCurrentPos());
-            }
-        } else {
-            return uGUIBase::DISABLE_IDX;
-        }
-    } else {
-        return uGUIBase::DISABLE_IDX;
-    }
-}
-
-__attribute__((weak)) void uGUIEntryBoard::moveInput() {
-    DDON_STUB("uGUIEntryBoard::moveInput")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIEntryBoard::moveEvent() {
-    DDON_STUB("uGUIEntryBoard::moveEvent")
-    /* stub */
-}
-
-__attribute__((weak)) bool uGUIEntryBoard::isValidIRItem(const CEntryItem& item) {
-    DDON_STUB("uGUIEntryBoard::isValidIRItem")
-    return {};
-}
-
-u32 uGUIEntryBoard::evCtrlDecide(cControl::Message* msg) {
-    setInputEvent(4u);
-    return 0;
-}
-
 u32 uGUIEntryBoard::evCtrlCancel(cControl::Message* msg) {
     setInputEvent(5u);
     return 0;
 }
 
-u32 uGUIEntryBoard::evCtrlCursor(cControl::Message* msg) {
-    setInputEvent(66u);
+u32 uGUIEntryBoard::evCtrlDecide(cControl::Message* msg) {
+    setInputEvent(4u);
     return 0;
 }
 
@@ -180,28 +121,8 @@ u32 uGUIEntryBoard::evCtrlTopBtn(cControl::Message* msg) {
     return 0;
 }
 
-u32 uGUIEntryBoard::evCtrlClick(cControl::Message* msg) {
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) == 0) {
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) != 0) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) != 2) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) == 1) {
-                    setInputEvent(69u);
-                } else {
-                    setInputEvent(4u);
-                }
-            }
-        } else {
-            setInputEvent(4u);
-        }
-    } else {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) + 2776)) != 2) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) + 2776)) == 1) {
-                setInputEvent(69u);
-            } else {
-                setInputEvent(4u);
-            }
-        }
-    }
+u32 uGUIEntryBoard::evCtrlCursor(cControl::Message* msg) {
+    setInputEvent(66u);
     return 0;
 }
 
@@ -224,6 +145,31 @@ u32 uGUIEntryBoard::evCtrlClickSelect(cControl::Message* msg) {
                 setInputEvent(69u);
             } else {
                 setInputEvent(70u);
+            }
+        }
+    }
+    return 0;
+}
+
+u32 uGUIEntryBoard::evCtrlClick(cControl::Message* msg) {
+    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) == 0) {
+        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) != 0) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) != 2) {
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) == 1) {
+                    setInputEvent(69u);
+                } else {
+                    setInputEvent(4u);
+                }
+            }
+        } else {
+            setInputEvent(4u);
+        }
+    } else {
+        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) + 2776)) != 2) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) + 2776)) == 1) {
+                setInputEvent(69u);
+            } else {
+                setInputEvent(4u);
             }
         }
     }
@@ -281,24 +227,188 @@ u32 uGUIEntryBoard::evCtrlWindowClick(cControl::Message* msg) {
     return 0;
 }
 
-inline uGUIEntryBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIEntryBoard::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
+}
 
-uGUIEntryBoard::MyDTI uGUIEntryBoard::DTI("uGUIEntryBoard", &::uGUIsMenuBase::DTI, 4160ul, 0u, 0u);
+void uGUIEntryBoard::updateInit() {
+    updateWait();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEntryBoard::updateWait);
+}
 
-MtObject* uGUIEntryBoard::MyDTI::newInstance() const {
-    return new (16u) uGUIEntryBoard;
+__attribute__((weak)) void uGUIEntryBoard::updateWait() {
+    DDON_STUB("uGUIEntryBoard::updateWait")
+    /* stub */
+}
+
+bool uGUIEntryBoard::isValidIRItem(const CEntryItem& item) {
+    cContextInstHm* pInstHm = sContextManager::getInstance()->getContextMyPlayer();
+    u8 job = cContextInterface::getJob(pInstHm);
+    u32 role = 1;
+    switch (job) {
+    case 5:
+    case 9:
+        role = 0;
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 6:
+    case 7:
+        role = 1;
+        break;
+    case 4:
+    case 8:
+    case 10:
+        role = 2;
+        break;
+    }
+    u32 ir_role = 0;
+    switch (role) {
+    case 0:
+        ir_role = 2;
+        break;
+    case 1:
+        ir_role = 4;
+        break;
+    case 2:
+        ir_role = 8;
+        break;
+    }
+    if (!(item.m_Param.m_unItemRankCheckRoleType & ir_role)) {
+        return true;
+    }
+    if (item.m_Param.m_ucItemRankType == 1) {
+        if (cContextInterface::getContextEquipConst(pInstHm).getItemRankAverage() < item.m_Param.m_usRequiredItemRank) {
+            return false;
+        }
+    } else {
+        if (cContextInterface::getContextEquipConst(pInstHm).getMainWeaponItemRank() < item.m_Param.m_usRequiredItemRank) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void uGUIEntryBoard::moveInput() {
+    mIsTopBtn = false;
+    if (mpButtonCtrl == nullptr || mpButtonOtherCtrl == nullptr || mpVCtrl == nullptr || mpWindowCtrl == nullptr) {
+        return;
+    }
+    mCloseBtn.execute();
+    mpButtonCtrl->execute();
+    if (mIsFirst || sMenu::getInstance()->mMenuEntryBoardItemList.isRemakeList()) {
+        const u32 count = sMenu::getInstance()->mMenuEntryBoardItemList.getMenuNum();
+        s32 posY = -1;
+        s32 posX = -1;
+        switch (sMenu::getInstance()->mMenuEntryBoardItemList.getMenuId(-1)) {
+        default:
+            posY = sMenu::getInstance()->mMenuEntryBoardItemList.getListCursor();
+            break;
+        case cMenuEntryBoardItemList::ENTRY_BOARD_ITEM_CREATE:
+        case cMenuEntryBoardItemList::ENTRY_BOARD_ITEM_SEARCH_SETTING:
+            posY = count - 2;
+            break;
+        }
+        if (mpVCtrl != nullptr) {
+            const s32 num = static_cast<s32>(count - 1);
+            mpVCtrl->resetItemNum(num > 0 ? num : 1, nullptr, posY == -1 ? mpVCtrl->getCurrentPos() : posY);
+        }
+        resetItemNum(mpPageCtrl, sMenu::getInstance()->mMenuEntryBoardItemList.getPageNum(), posX);
+        mRefNumPager.setOwnerCtrl(mpPageCtrl);
+        mIsFirst = false;
+    }
+    if (!sMenu::getInstance()->mMenuEntryBoardItemList.isUpdateCursor()) {
+        return;
+    }
+    mpVCtrl->execute();
+    const s32 idxV = mpVCtrl->getCurrentPos();
+    if (idxV == (mpVCtrl->getItemNum() - 1)) {
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpPageCtrl != nullptr) {
+            mpPageCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    } else {
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpPageCtrl != nullptr) {
+            mpPageCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        mpButtonOtherCtrl->execute();
+    }
+    mRefNumPager.execute();
+    if (mpHCtrl != nullptr) {
+        mpHCtrl->execute();
+    }
+    if (mpPageCtrl != nullptr) {
+        mpPageCtrl->execute();
+    }
+    if (mpWindowCtrl != nullptr) {
+        mpWindowCtrl->execute();
+    }
+}
+
+void uGUIEntryBoard::moveEvent() {
+    switch (getInputEvent()) {
+    case INPUTEVENT_PAGE_MOVE:
+    case INPUTEVENT_NUMPAGER_CLICK_L:
+    case INPUTEVENT_NUMPAGER_CLICK_R:
+        evPageMove();
+        break;
+    case INPUTEVENT_CHANGE_WINDOW:
+        evChangeWindow();
+        break;
+    default:
+        break;
+    }
+}
+
+s32 uGUIEntryBoard::getSMenuCursorX() {
+    return mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() : DISABLE_IDX;
+}
+
+s32 uGUIEntryBoard::getSMenuCursorY() {
+    if (mpVCtrl != nullptr) {
+        if (mpHCtrl != nullptr) {
+            if (mpVCtrl->getCurrentPos() == (mpVCtrl->getItemNum() - 1)) {
+                if (mpHCtrl->mCurrentPos != 0) {
+                    return (sMenu::mpInstance)->mMenuEntryBoardItemList.cMenuBase::getConvertCursorIdx(8);
+                } else {
+                    return (sMenu::mpInstance)->mMenuEntryBoardItemList.cMenuBase::getConvertCursorIdx(7);
+                }
+            } else {
+                return (sMenu::mpInstance)->mMenuEntryBoardItemList.cMenuBase::getConvertCursorIdx(mpVCtrl->getCurrentPos());
+            }
+        } else {
+            return uGUIBase::DISABLE_IDX;
+        }
+    } else {
+        return uGUIBase::DISABLE_IDX;
+    }
+}
+
+bool uGUIEntryBoard::isItemEnable(u32 index) {
+    if (index < mDataArray.mLength) {
+        return static_cast<cData*>(mDataArray.getBuffer()[static_cast<int>(index)])->mIsEnable;
+    } else {
+        return false;
+    }
+}
+
+const MtDTI& uGUIEntryBoard::getDTI() const {
+    return uGUIEntryBoard::DTI;
 }
 
 const MtDTI& uGUIEntryBoard::cData::getDTI() const {
     return uGUIEntryBoard::cData::DTI;
-}
-
-inline uGUIEntryBoard::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIEntryBoard::cData::MyDTI uGUIEntryBoard::cData::DTI("uGUIEntryBoard::cData", &::MtObject::DTI, 192ul, 0u, 0u);
-
-MtObject* uGUIEntryBoard::cData::MyDTI::newInstance() const {
-    return new (16u) uGUIEntryBoard::cData;
 }
 
 template MtTypedArray<uGUIEntryBoard::cData>::~MtTypedArray();

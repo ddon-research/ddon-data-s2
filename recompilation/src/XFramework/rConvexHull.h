@@ -167,6 +167,11 @@ inline void* rConvexHull::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rConvexHull::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rConvexHull::DTI);
+}
+
 inline void cGeomConvexHull::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGeomConvexHull::DTI)->memFree(p_addr);
 }

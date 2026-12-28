@@ -124,6 +124,10 @@ inline void* rCraftQuality::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u16 cCraftQualityData::getRankLimit() {
+    return this->mRankLimit;
+}
+
 inline void cCraftQualityData::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCraftQualityData::DTI)->memFree(p_addr);
 }

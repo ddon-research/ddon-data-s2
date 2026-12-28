@@ -17,8 +17,36 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStateEnemyActAir::getDTI() const {
-    return cStateEnemyActAir::DTI;
+MtObject* cStateEnemyBase::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyBase;
+}
+
+MtObject* cStateEnemyActGround::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyActGround;
+}
+
+MtObject* cStateEnemyActAir::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyActAir;
+}
+
+MtObject* cStateEnemyActDead::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyActDead;
+}
+
+MtObject* cStateEnemyActHover::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyActHover;
+}
+
+MtObject* cStateEnemyActFlight::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyActFlight;
+}
+
+cStateEnemyActGround::cStateEnemyActGround() {
+    mDefaultEndAction = 17;
+    mDefaultBlowAction = 0xFFFFFFFF;
+    mDefaultShrinkAction = 0xFFFFFFFF;
+    mDefaultLandAction = 0xFFFFFFFF;
+    mDefaultFallAction = 0xFFFFFFFF;
 }
 
 cStateEnemyActAir::cStateEnemyActAir() {
@@ -27,14 +55,6 @@ cStateEnemyActAir::cStateEnemyActAir() {
     mDefaultBlowAction = 0xFFFFFFFF;
     mDefaultEndAction = 0xFFFFFFFF;
     mDefaultLandAction = 0xFFFFFFFF;
-}
-
-MtObject* cStateEnemyActAir::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyActAir;
-}
-
-const MtDTI& cStateEnemyActDead::getDTI() const {
-    return cStateEnemyActDead::DTI;
 }
 
 cStateEnemyActDead::cStateEnemyActDead() {
@@ -90,48 +110,28 @@ void cStateEnemyActDead::final() {
     this->cState::final();
 }
 
-MtObject* cStateEnemyActDead::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyActDead;
-}
-
-const MtDTI& cStateEnemyActFlight::getDTI() const {
-    return cStateEnemyActFlight::DTI;
-}
-
-MtObject* cStateEnemyActFlight::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyActFlight;
-}
-
-const MtDTI& cStateEnemyActGround::getDTI() const {
-    return cStateEnemyActGround::DTI;
-}
-
-cStateEnemyActGround::cStateEnemyActGround() {
-    mDefaultEndAction = 17;
-    mDefaultBlowAction = 0xFFFFFFFF;
-    mDefaultShrinkAction = 0xFFFFFFFF;
-    mDefaultLandAction = 0xFFFFFFFF;
-    mDefaultFallAction = 0xFFFFFFFF;
-}
-
-MtObject* cStateEnemyActGround::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyActGround;
-}
-
-const MtDTI& cStateEnemyActHover::getDTI() const {
-    return cStateEnemyActHover::DTI;
-}
-
-MtObject* cStateEnemyActHover::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyActHover;
+const MtDTI& cStateEnemyActDead::getDTI() const {
+    return cStateEnemyActDead::DTI;
 }
 
 const MtDTI& cStateEnemyBase::getDTI() const {
     return cStateEnemyBase::DTI;
 }
 
-MtObject* cStateEnemyBase::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyBase;
+const MtDTI& cStateEnemyActGround::getDTI() const {
+    return cStateEnemyActGround::DTI;
+}
+
+const MtDTI& cStateEnemyActAir::getDTI() const {
+    return cStateEnemyActAir::DTI;
+}
+
+const MtDTI& cStateEnemyActHover::getDTI() const {
+    return cStateEnemyActHover::DTI;
+}
+
+const MtDTI& cStateEnemyActFlight::getDTI() const {
+    return cStateEnemyActFlight::DTI;
 }
 
 inline cStateEnemyBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

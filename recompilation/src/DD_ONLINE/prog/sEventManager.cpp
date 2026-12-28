@@ -82,12 +82,34 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sEventManager::getDTI() const {
-    return sEventManager::DTI;
+sEventManager* sEventManager::mpInstance;
+
+inline sEventManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sEventManager::MyDTI sEventManager::DTI("sEventManager", &::cSystem::DTI, 1456ul, 0u, 0u);
+
+inline sEventManager::cNpcId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sEventManager::cNpcId::MyDTI sEventManager::cNpcId::DTI("sEventManager::cNpcId", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* sEventManager::MyDTI::newInstance() const {
+    return new (16u) sEventManager;
 }
 
 void* sEventManager::operator new(size_t sz, u32 align) {
     return sEventManager::getAllocator()->memAlloc(sz, align, sEventManager::DTI.getID());
+}
+
+MtObject* sEventManager::cNpcId::MyDTI::newInstance() const {
+    return new (16u) sEventManager::cNpcId;
+}
+
+void* sEventManager::cNpcId::operator new(size_t sz, u32 align) {
+    return sEventManager::cNpcId::getAllocator()->memAlloc(sz, align, sEventManager::cNpcId::DTI.getID());
+}
+
+void sEventManager::cNpcId::operator delete(void* p_addr) {
+    sEventManager::cNpcId::getAllocator()->memFree(p_addr);
 }
 
 sEventManager::sEventManager() {
@@ -138,9 +160,67 @@ sEventManager::sEventManager() {
     mReserveEventParam.mEventId = -1;
 }
 
-__attribute__((noinline)) sEventManager::~sEventManager() {
-    DDON_STUB("sEventManager::~sEventManager")
-    /* stub */
+void sEventManager::resetEfcHandle(s32 index) {
+    if (static_cast<unsigned int>(index) <= 31) {
+        mEvtEPV[index].mEfcId = 0;
+        mEvtEPV[index].mpEfcParent = nullptr;
+        mEvtEPV[index].mpEfcHandle = nullptr;
+    }
+}
+
+sEventManager::~sEventManager() {
+    mpInstance = nullptr;
+    if (mprEventParam != nullptr) {
+        mprEventParam->release();
+        mprEventParam = nullptr;
+    }
+    if (mprSndReq != nullptr) {
+        mprSndReq->release();
+        mprSndReq = nullptr;
+    }
+    if (mprVib != nullptr) {
+        mprVib->release();
+        mprVib = nullptr;
+    }
+    releaseEventEpvEx();
+    releaseEventCamera();
+    if (mpGUIEventSkip != nullptr) {
+        mpGUIEventSkip->kill();
+        mpGUIEventSkip = nullptr;
+    }
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+    }
+    mFsmNpcList.deleteAll(true);
+    mFsmNpcList.clear(true);
+}
+
+void sEventManager::releaseEventEpvEx() {
+    if (mprEfcPvdEx[0] != nullptr) {
+        mprEfcPvdEx[0]->cResource::release();
+        mprEfcPvdEx[0] = nullptr;
+    }
+    if (mprEfcPvdEx[1] == nullptr) {
+        return;
+    }
+    mprEfcPvdEx[1]->cResource::release();
+    mprEfcPvdEx[1] = nullptr;
+}
+
+void sEventManager::releaseEventCamera() {
+    if (mprCamPrm == nullptr) {
+        return;
+    }
+    mprCamPrm->release();
+    mprCamPrm = nullptr;
+}
+
+void sEventManager::createProperty(MtPropertyList& s) {
+}
+
+MtUI* sEventManager::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
 }
 
 void sEventManager::move() {
@@ -338,552 +418,6 @@ void sEventManager::move() {
             }
         }
         return;
-    }
-}
-
-void sEventManager::reset() {
-    clear();
-    mLastPlayEventNo = -1;
-    mIsSendBit = false;
-    mFinishBit = 0;
-    mReadyBit = 0;
-    mCancelBit = 0;
-}
-
-void sEventManager::clear() {
-    mpuMovie = nullptr;
-    if (mpScheduler != nullptr) {
-        mpScheduler->kill();
-        mpScheduler = nullptr;
-    }
-    if (mpSchdlLight != nullptr) {
-        mpSchdlLight->kill();
-        mpSchdlLight = nullptr;
-    }
-    if (mpSchdlFSM != nullptr) {
-        mpSchdlFSM->kill();
-        mpSchdlFSM = nullptr;
-    }
-    for (s32 i = 0; i < 3; i++) {
-        if (mpSchdlFSMSub[i] != nullptr) {
-            mpSchdlFSMSub[i]->kill();
-            mpSchdlFSMSub[i] = nullptr;
-        }
-    }
-    if (mpFsmBgmStqr != nullptr) {
-        mpFsmBgmStqr->release();
-        mpFsmBgmStqr = nullptr;
-    }
-    if (mprEventParam != nullptr) {
-        cEventParam* param = mprEventParam->getData(mLastPlayEventNo);
-        if (param != nullptr && !param->isMovie() && mReqEventParam.mStartStage == -1) {
-            mLastPlayEventNo = -1;
-        }
-    }
-    if (mpGUIEventSkip != nullptr) {
-        mpGUIEventSkip->kill();
-        mpGUIEventSkip = nullptr;
-    }
-    if (mpGUIDialog != nullptr) {
-        mpGUIDialog->kill();
-        mpGUIDialog = nullptr;
-    }
-    for (s32 i = 0; i < 32; i++) {
-        if (mEvtEPV[i].mpEfcHandle != nullptr) {
-            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mEvtEPV[i].mpEfcHandle, 2);
-            mEvtEPV[i].mpEfcHandle = nullptr;
-        }
-        resetEfcHandle(i);
-    }
-    for (s32 i = 0; i < 16; i++) {
-        if (mEvtEPVOM[i].mprEfcPvd != nullptr) {
-            mEvtEPVOM[i].mprEfcPvd->release();
-            mEvtEPVOM[i].mprEfcPvd = nullptr;
-        }
-    }
-    resetEfcOm();
-    releaseEventSoundRequest();
-    releaseEventEpvEx();
-    mpParam = mpOldParam = nullptr;
-    if (mReqEventNo >= 0) {
-        if (sGame::getInstance()->mGuardData.mReqStageNo == 150) {
-            return;
-        }
-        if (mRno0 == 9) {
-            return;
-        }
-    }
-    setEventPlay(false);
-    mReqEventNo = -1;
-    memset(&mReqEventParam, 0, sizeof(mReqEventParam));
-    if (isReserveEvent()) {
-        return;
-    }
-    mReadyBit = 0;
-    mCancelBit = 0;
-    mIsContentsInterrupt = false;
-    mRno = 0;
-}
-
-void sEventManager::createProperty(MtPropertyList& s) {
-}
-
-MtUI* sEventManager::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
-}
-
-void sEventManager::loadCmnResource() {
-    if (mprEventParam != nullptr) {
-        mprEventParam->release();
-        mprEventParam = nullptr;
-    }
-    mprEventParam = static_cast<rEventParam*>(sArchiveManager::getInstance()->createRes(rEventParam::DTI, "event\\event_list", 1u, false));
-    if (mprVib != nullptr) {
-        mprVib->release();
-        mprVib = nullptr;
-        rVibration* pVib = static_cast<rVibration*>(sArchiveManager::getInstance()->createRes("game_common", "RES_ID_EVENT_VIB", 1u, false));
-        if (pVib != nullptr) {
-            mprVib = pVib;
-        }
-    } else {
-        rVibration* pVib = static_cast<rVibration*>(sArchiveManager::getInstance()->createRes("game_common", "RES_ID_EVENT_VIB", 1u, false));
-        if (pVib != nullptr) {
-            mprVib = pVib;
-        }
-    }
-}
-
-void sEventManager::releaseCmnResource() {
-    if (mprEventParam != nullptr) {
-        mprEventParam->release();
-        mprEventParam = nullptr;
-    }
-    if (mprVib == nullptr) {
-        return;
-    }
-    mprVib->release();
-    mprVib = nullptr;
-}
-
-s32 sEventManager::getEventID(s32 stage, s32 no) {
-    unsigned int v3_10;
-    if (mprEventParam == nullptr) {
-        v3_10 = 0xFFFFFFFF;
-    } else {
-        if (mprEventParam->getDataNum() == 0) {
-            v3_10 = 0xFFFFFFFF;
-        } else {
-            for (unsigned int i0_3 = 0;;) {
-                cEventParam* t0 = mprEventParam->getData(i0_3);
-                if (t0 != nullptr) {
-                    if (t0->mStage == static_cast<unsigned short>(stage)) {
-                        if (t0->mEvNo == static_cast<unsigned short>(no)) {
-                            v3_10 = i0_3;
-                            return static_cast<s32>(v3_10);
-                        }
-                    }
-                }
-                if ((i0_3 + 1u) < mprEventParam->getDataNum()) {
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            v3_10 = 0xFFFFFFFF;
-        }
-    }
-    return static_cast<s32>(v3_10);
-}
-
-void sEventManager::reqPlay(s32 no) {
-    // Approximate from the ELF
-    if (no > -1) {
-        if (mprEventParam != nullptr) {
-            cEventParam* param = mprEventParam->getData(static_cast<u32>(no));
-            if (param != nullptr) {
-                u16 t0 = param->mType;
-                if (t0 == 1) {
-                    this->mRno = (this->mRno & 0xFFFFFF00u) | 1u;
-                    mReqEventNo = -1;
-                    mEventNo = no;
-                    mpParam = param;
-                    this->mRno = 1;
-                } else {
-                    if (static_cast<unsigned char>(this->mRno) == 0) {
-                        this->mRno = ((t0 == 2) ? 6 : 1) | (this->mRno & 0xFFFFFF00u);
-                        mReqEventNo = -1;
-                        mEventNo = no;
-                        mpParam = param;
-                        this->mRno = static_cast<unsigned char>((t0 == 2) ? 6 : 1);
-                    } else {
-                        this->mRno = static_cast<unsigned char>(this->mRno);
-                    }
-                }
-            }
-        }
-    }
-}
-
-void sEventManager::getEventStage(s32 eventID, s32& stage, s32& no) {
-    if (mprEventParam == nullptr) {
-        return;
-    }
-    if (eventID > -1) {
-        if (eventID < static_cast<int>(mprEventParam->getDataNum())) {
-            cEventParam* param = mprEventParam->getData(static_cast<u32>(eventID));
-            if (param != nullptr) {
-                stage = param->mStage;
-                no = param->mEvNo;
-            }
-        }
-    }
-}
-
-__attribute__((weak)) bool sEventManager::loadResource() {
-    DDON_STUB("sEventManager::loadResource")
-    return {};
-}
-
-__attribute__((weak)) bool sEventManager::loadResourceFSM() {
-    DDON_STUB("sEventManager::loadResourceFSM")
-    return {};
-}
-
-__attribute__((weak)) bool sEventManager::reserveEvent(s32 stageNo, s32 evNo, s32 startStage, s32 startPosNo) {
-    DDON_STUB("sEventManager::reserveEvent")
-    return {};
-}
-
-void sEventManager::reserveEventExec() {
-    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
-        return;
-    }
-    
-    aStage* t1 = static_cast<aStage*>(sArea::getInstance()->getArea(2));
-    if (!t1->isInit() || t1->isRequestJump()) {
-        return;
-    }
-    
-    if (mprEventParam == nullptr) {
-        return;
-    }
-    s32 eventId = mReserveEventParam.mEventId;
-    if (eventId < 0) {
-        return;
-    }
-    
-    s32 evNo = -1;
-    s32 stageNo = -1;
-    if (static_cast<s32>(mprEventParam->getDataNum()) > eventId) {
-        cEventParam* t2 = mprEventParam->getData(static_cast<u32>(eventId));
-        if (t2 != nullptr) {
-            stageNo = t2->mStage;
-            evNo = t2->mEvNo;
-        }
-    }
-    
-    if (mRno0 != 0) {
-        if (mprEventParam == nullptr) {
-            return;
-        }
-        s32 t3 = mEventNo;
-        if (t3 >= 0 && static_cast<s32>(mprEventParam->getDataNum()) > t3) {
-            mprEventParam->getData(static_cast<u32>(t3));
-        }
-        return;
-    }
-    
-    if (mReqEventNo >= 0) {
-        if (mprEventParam != nullptr && static_cast<s32>(mprEventParam->getDataNum()) > eventId) {
-            mprEventParam->getData(static_cast<u32>(eventId));
-        }
-    } else if (sGame::getInstance()->getStageNo() == stageNo) {
-        bool ret = requestEvent(stageNo, evNo, mReserveEventParam.mStartStage, mReserveEventParam.mStartPosNo);
-        if (!ret) {
-            return;
-        }
-    }
-    mReserveEventParam.mEventId = -1;
-}
-
-bool sEventManager::requestEvent(s32 stageNo, s32 evNo, s32 startStage, s32 startPosNo) {
-    unsigned int i0_9;
-    if (mprEventParam != nullptr) {
-        if (this->mRno0 != 0) {
-            s32 t0 = mEventNo;
-            if (t0 > -1) {
-                if (t0 < static_cast<int>(mprEventParam->getDataNum())) {
-                    mprEventParam->getData(static_cast<u32>(t0));
-                }
-            }
-            return false;
-        } else {
-            s32 t1 = mReqEventNo;
-            if (t1 > -1) {
-                if (t1 < static_cast<int>(mprEventParam->getDataNum())) {
-                    mprEventParam->getData(static_cast<u32>(t1));
-                }
-                return false;
-            } else {
-                if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
-                    if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isRequestJump()) {
-                        reserveEvent(stageNo, evNo, startStage, startPosNo);
-                        return true;
-                    }
-                }
-                if (mprEventParam != nullptr) {
-                    if (mprEventParam->getDataNum() == 0) {
-                        mReqEventNo = -1;
-                        return false;
-                    } else {
-                        i0_9 = 0;
-                    }
-                } else {
-                    mReqEventNo = -1;
-                    return false;
-                }
-            }
-        }
-    } else {
-        return false;
-    }
-    for (;;) {
-        cEventParam* t2 = mprEventParam->getData(i0_9);
-        if (t2 != nullptr) {
-            if (t2->mStage == static_cast<unsigned short>(stageNo)) {
-                if (t2->mEvNo == static_cast<unsigned short>(evNo)) {
-                    break;
-                }
-            }
-        }
-        if ((i0_9 + 1u) >= mprEventParam->getDataNum()) {
-            mReqEventNo = -1;
-            return false;
-        } else {
-            i0_9 += 1u;
-        }
-    }
-    mReqEventNo = static_cast<s32>(i0_9);
-    if (static_cast<int>(i0_9) > -1) {
-        mLastPlayEventNo = mReqEventNo;
-        mEventPlay = true;
-        cEventParam* t3 = mprEventParam->getData(i0_9);
-        mReqEventParam.mEventId = static_cast<s16>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 272));
-        u16 t4 = t3->mType;
-        mReqEventParam.mType = t4;
-        mReqEventParam.mStartStage = static_cast<s16>(static_cast<unsigned short>(startStage));
-        mReqEventParam.mStartPosNo = static_cast<s16>(static_cast<unsigned short>(startPosNo));
-        mReqEventParam.mStartFadeType = t3->mStartFadeType;
-        mReqEventParam.mEndFadeType = t3->mEndFadeType;
-        if (t4 == 1) {
-            if (startStage <= -1) {
-                mReqEventParam.mStartStage = static_cast<s16>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(sGame::getInstance()) + 28));
-            }
-            if (startPosNo <= -1) {
-                mReqEventParam.mStartPosNo = 0;
-            }
-            if (sGame::getInstance()->mStageNo == 150) {
-                static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestEventPlay(&mReqEventParam);
-            } else {
-                this->mRno0 = 8;
-                this->mRno1 = 0;
-            }
-        } else {
-            if (sGame::getInstance()->mStageNo == startStage) {
-                mReqEventParam.mStartStage = -1;
-            }
-            static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestEventPlay(&mReqEventParam);
-            sTalkManager::getInstance()->forceInterrupt();
-        }
-        return true;
-    } else {
-        return false;
-    }
-}
-
-__attribute__((weak)) bool sEventManager::requestEventJumpStage(s32 stageNo, s32 evNo, s32 jumpStartPosNo) {
-    DDON_STUB("sEventManager::requestEventJumpStage")
-    return {};
-}
-
-bool sEventManager::finishEvent() {
-    if (isPlaying()) {
-        mRno = 5;
-        return true;
-    }
-    return false;
-}
-
-cEventParam* sEventManager::getEventParam(s32 event_id) {
-    if (event_id > -1) {
-        if (mprEventParam != nullptr) {
-            if (static_cast<unsigned int>(event_id) < mprEventParam->getDataNum()) {
-                return mprEventParam->getData(static_cast<u32>(event_id));
-            }
-        }
-    }
-    return nullptr;
-}
-
-__attribute__((weak)) bool sEventManager::isSyncEventAll(sEventManager::SYNC_FLAG type) {
-    DDON_STUB("sEventManager::isSyncEventAll")
-    return {};
-}
-
-void sEventManager::setSyncReadyEvent() {
-    s32 t0 = sGame::getInstance()->getSelfMemberIndex();
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
-        static_cast<sNetworkExt*>(sNetwork::getInstance())->clrNotifySync(mFinishBit, t0);
-        if (t0 == sGame::getInstance()->getSelfMemberIndex()) {
-            mIsSendBit = true;
-            s32 t1 = sGame::getInstance()->getSelfMemberIndex();
-            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
-                static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, t1);
-                if (mpParam != nullptr) {
-                    if ((mpParam->mFlag & 8) == 0) {
-                        if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
-                            mIsSendBit = true;
-                        }
-                    }
-                } else {
-                    if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
-                        mIsSendBit = true;
-                    }
-                }
-            }
-        } else {
-            s32 t1 = sGame::getInstance()->getSelfMemberIndex();
-            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
-                static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, t1);
-                if (mpParam != nullptr) {
-                    if ((mpParam->mFlag & 8) == 0) {
-                        if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
-                            mIsSendBit = true;
-                        }
-                    }
-                } else {
-                    if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
-                        mIsSendBit = true;
-                    }
-                }
-            }
-        }
-    } else {
-        s32 t1 = sGame::getInstance()->getSelfMemberIndex();
-        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, t1);
-            if (mpParam != nullptr) {
-                if ((mpParam->mFlag & 8) == 0) {
-                    if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
-                        mIsSendBit = true;
-                    }
-                }
-            } else {
-                if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
-                    mIsSendBit = true;
-                }
-            }
-        }
-    }
-}
-
-bool sEventManager::isSyncReadyEventAll() {
-    return isSyncEventAll(SYNC_FLAG_READY);
-}
-
-bool sEventManager::isSyncFinishEventAll() {
-    if (this->mRno0 != 0) {
-        return false;
-    } else {
-        return isSyncEventAll(SYNC_FLAG_FINISH);
-    }
-}
-
-void sEventManager::clearSyncFinishEvent() {
-    mFinishBit = 0;
-}
-
-__attribute__((weak)) void sEventManager::setTagIdHaveOM(uControl* pCtrl, const u32 npcId) {
-    DDON_STUB("sEventManager::setTagIdHaveOM")
-    /* stub */
-}
-
-__attribute__((weak)) void sEventManager::addFsmNpcId(u32 npcId) {
-    DDON_STUB("sEventManager::addFsmNpcId")
-    /* stub */
-}
-
-void sEventManager::updateCasting() {
-    u32 i;
-    mCastNum = 0;
-    memset(mCastTbl, 0, sizeof(mCastTbl));
-    if (mpScheduler == nullptr) {
-        return;
-    }
-    static u32 mask[32];
-    memset(mask, 0, sizeof(mask));
-    u32 unum = mpScheduler->getUnitNum();
-    for (u32 ucnt = 0; ucnt < unum; ucnt++) {
-        cUnit* pu = mpScheduler->getUnit(ucnt);
-        if (pu != nullptr) {
-            if (pu->isKindOf(uDDOActorModelPl::DTI)) {
-                uDDOActorModelPl* pua = static_cast<uDDOActorModelPl*>(pu);
-                u32 type = pua->getUnitType();
-                u32 no = pua->getUnitNo();
-                if (type == 0 && no < 8) {
-                    mask[no] = 1;
-                }
-                if (type == 2 && no < 2) {
-                    mask[no + 8] = 1;
-                }
-            }
-        }
-    }
-    memset(mpContext, 0, sizeof(mpContext));
-    u32 ctxNum = 0;
-    u32 maskInedx = 1;
-    for (i = 0; i < 8; i++) {
-        const cContextInstHm* pCtx = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
-        if (pCtx != nullptr && pCtx->isSync(true)) {
-            bool isMySelf = sGame::getInstance()->isMySelfCharacterId(cContextInterface::getPlCharacterId(pCtx));
-            if (isMySelf) {
-                if (mask[0] == 0) {
-                    mpContext[ctxNum] = pCtx;
-                    ctxNum++;
-                }
-                break;
-            }
-        }
-    }
-    for (i = 0; i < 8; i++) {
-        const cContextInstHm* pCtx = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
-        if (pCtx != nullptr && pCtx->isSync(true)) {
-            bool isMySelf = sGame::getInstance()->isMySelfCharacterId(cContextInterface::getPlCharacterId(pCtx));
-            if (!isMySelf) {
-                if (cContextInterface::getHumanType(pCtx) == cContextInstHm::HM_TYPE_PLAYER) {
-                    if (ctxNum < 8) {
-                        if (mask[maskInedx] == 0) {
-                            mpContext[ctxNum] = pCtx;
-                            ctxNum++;
-                        }
-                    }
-                    maskInedx++;
-                }
-            }
-        }
-    }
-    maskInedx = 8;
-    for (i = 0; i < 8; i++) {
-        const cContextInstHm* pCtx = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
-        if (pCtx != nullptr && pCtx->isSync(true)) {
-            if (cContextInterface::getHumanType(pCtx) == cContextInstHm::HM_TYPE_PAWN && ctxNum < 8) {
-                if (mask[maskInedx] == 0) {
-                    mpContext[ctxNum] = pCtx;
-                    ctxNum++;
-                }
-                maskInedx++;
-            }
-        }
     }
 }
 
@@ -1207,6 +741,357 @@ void sEventManager::move_r0_jump() {
             this->mRno = (this->mRno & 0xFFFF00FFu) | ((this->mRno + 256u) & 0xFF00u);
         }
     }
+}
+
+void sEventManager::reset() {
+    clear();
+    mLastPlayEventNo = -1;
+    mIsSendBit = false;
+    mFinishBit = 0;
+    mReadyBit = 0;
+    mCancelBit = 0;
+}
+
+void sEventManager::clear() {
+    mpuMovie = nullptr;
+    if (mpScheduler != nullptr) {
+        mpScheduler->kill();
+        mpScheduler = nullptr;
+    }
+    if (mpSchdlLight != nullptr) {
+        mpSchdlLight->kill();
+        mpSchdlLight = nullptr;
+    }
+    if (mpSchdlFSM != nullptr) {
+        mpSchdlFSM->kill();
+        mpSchdlFSM = nullptr;
+    }
+    for (s32 i = 0; i < 3; i++) {
+        if (mpSchdlFSMSub[i] != nullptr) {
+            mpSchdlFSMSub[i]->kill();
+            mpSchdlFSMSub[i] = nullptr;
+        }
+    }
+    if (mpFsmBgmStqr != nullptr) {
+        mpFsmBgmStqr->release();
+        mpFsmBgmStqr = nullptr;
+    }
+    if (mprEventParam != nullptr) {
+        cEventParam* param = mprEventParam->getData(mLastPlayEventNo);
+        if (param != nullptr && !param->isMovie() && mReqEventParam.mStartStage == -1) {
+            mLastPlayEventNo = -1;
+        }
+    }
+    if (mpGUIEventSkip != nullptr) {
+        mpGUIEventSkip->kill();
+        mpGUIEventSkip = nullptr;
+    }
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+    }
+    for (s32 i = 0; i < 32; i++) {
+        if (mEvtEPV[i].mpEfcHandle != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mEvtEPV[i].mpEfcHandle, 2);
+            mEvtEPV[i].mpEfcHandle = nullptr;
+        }
+        resetEfcHandle(i);
+    }
+    for (s32 i = 0; i < 16; i++) {
+        if (mEvtEPVOM[i].mprEfcPvd != nullptr) {
+            mEvtEPVOM[i].mprEfcPvd->release();
+            mEvtEPVOM[i].mprEfcPvd = nullptr;
+        }
+    }
+    resetEfcOm();
+    releaseEventSoundRequest();
+    releaseEventEpvEx();
+    mpParam = mpOldParam = nullptr;
+    if (mReqEventNo >= 0) {
+        if (sGame::getInstance()->mGuardData.mReqStageNo == 150) {
+            return;
+        }
+        if (mRno0 == 9) {
+            return;
+        }
+    }
+    setEventPlay(false);
+    mReqEventNo = -1;
+    memset(&mReqEventParam, 0, sizeof(mReqEventParam));
+    if (isReserveEvent()) {
+        return;
+    }
+    mReadyBit = 0;
+    mCancelBit = 0;
+    mIsContentsInterrupt = false;
+    mRno = 0;
+}
+
+void sEventManager::releaseEventSoundRequest() {
+    if (mprSndReq == nullptr) {
+        return;
+    }
+    mprSndReq->release();
+    mprSndReq = nullptr;
+}
+
+void sEventManager::loadCmnResource() {
+    if (mprEventParam != nullptr) {
+        mprEventParam->release();
+        mprEventParam = nullptr;
+    }
+    mprEventParam = static_cast<rEventParam*>(sArchiveManager::getInstance()->createRes(rEventParam::DTI, "event\\event_list", 1u, false));
+    if (mprVib != nullptr) {
+        mprVib->release();
+        mprVib = nullptr;
+        rVibration* pVib = static_cast<rVibration*>(sArchiveManager::getInstance()->createRes("game_common", "RES_ID_EVENT_VIB", 1u, false));
+        if (pVib != nullptr) {
+            mprVib = pVib;
+        }
+    } else {
+        rVibration* pVib = static_cast<rVibration*>(sArchiveManager::getInstance()->createRes("game_common", "RES_ID_EVENT_VIB", 1u, false));
+        if (pVib != nullptr) {
+            mprVib = pVib;
+        }
+    }
+}
+
+void sEventManager::releaseCmnResource() {
+    if (mprEventParam != nullptr) {
+        mprEventParam->release();
+        mprEventParam = nullptr;
+    }
+    if (mprVib == nullptr) {
+        return;
+    }
+    mprVib->release();
+    mprVib = nullptr;
+}
+
+void sEventManager::getEventStage(s32 eventID, s32& stage, s32& no) {
+    if (mprEventParam == nullptr) {
+        return;
+    }
+    if (eventID > -1) {
+        if (eventID < static_cast<int>(mprEventParam->getDataNum())) {
+            cEventParam* param = mprEventParam->getData(static_cast<u32>(eventID));
+            if (param != nullptr) {
+                stage = param->mStage;
+                no = param->mEvNo;
+            }
+        }
+    }
+}
+
+s32 sEventManager::getEventID(s32 stage, s32 no) {
+    unsigned int v3_10;
+    if (mprEventParam == nullptr) {
+        v3_10 = 0xFFFFFFFF;
+    } else {
+        if (mprEventParam->getDataNum() == 0) {
+            v3_10 = 0xFFFFFFFF;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                cEventParam* t0 = mprEventParam->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mStage == static_cast<unsigned short>(stage)) {
+                        if (t0->mEvNo == static_cast<unsigned short>(no)) {
+                            v3_10 = i0_3;
+                            return static_cast<s32>(v3_10);
+                        }
+                    }
+                }
+                if ((i0_3 + 1u) < mprEventParam->getDataNum()) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_10 = 0xFFFFFFFF;
+        }
+    }
+    return static_cast<s32>(v3_10);
+}
+
+void sEventManager::reserveEventExec() {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return;
+    }
+    
+    aStage* t1 = static_cast<aStage*>(sArea::getInstance()->getArea(2));
+    if (!t1->isInit() || t1->isRequestJump()) {
+        return;
+    }
+    
+    if (mprEventParam == nullptr) {
+        return;
+    }
+    s32 eventId = mReserveEventParam.mEventId;
+    if (eventId < 0) {
+        return;
+    }
+    
+    s32 evNo = -1;
+    s32 stageNo = -1;
+    if (static_cast<s32>(mprEventParam->getDataNum()) > eventId) {
+        cEventParam* t2 = mprEventParam->getData(static_cast<u32>(eventId));
+        if (t2 != nullptr) {
+            stageNo = t2->mStage;
+            evNo = t2->mEvNo;
+        }
+    }
+    
+    if (mRno0 != 0) {
+        if (mprEventParam == nullptr) {
+            return;
+        }
+        s32 t3 = mEventNo;
+        if (t3 >= 0 && static_cast<s32>(mprEventParam->getDataNum()) > t3) {
+            mprEventParam->getData(static_cast<u32>(t3));
+        }
+        return;
+    }
+    
+    if (mReqEventNo >= 0) {
+        if (mprEventParam != nullptr && static_cast<s32>(mprEventParam->getDataNum()) > eventId) {
+            mprEventParam->getData(static_cast<u32>(eventId));
+        }
+    } else if (sGame::getInstance()->getStageNo() == stageNo) {
+        bool ret = requestEvent(stageNo, evNo, mReserveEventParam.mStartStage, mReserveEventParam.mStartPosNo);
+        if (!ret) {
+            return;
+        }
+    }
+    mReserveEventParam.mEventId = -1;
+}
+
+bool sEventManager::loadResource() {
+    if (mpParam == nullptr) {
+        return false;
+    }
+    MT_CHAR filepath[1024];
+    snprintf(filepath, sizeof(filepath), "%s", mpParam->getFileName());
+    rScheduler* pScheduler = static_cast<rScheduler*>(sArchiveManager::getInstance()->createRes(rScheduler::DTI, filepath, 1, false));
+    if (pScheduler == nullptr) {
+        return false;
+    }
+    if (!pScheduler->isUsage() || pScheduler->isFailed()) {
+        pScheduler->release();
+        return false;
+    }
+    mpScheduler = new (16u) uScheduler;
+    if (mpScheduler == nullptr) {
+        return false;
+    }
+    mpScheduler->setData(pScheduler);
+    mpScheduler->setLoop(false);
+    mpScheduler->setPause(true);
+    mEndFrame = mpScheduler->getFrameMax() - 1;
+    mOldFrame = 0;
+    mpScheduler->setFrame(0);
+    pScheduler->release();
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_SCHEDULER), mpScheduler, sUnitExt::GPT_SCHEDULER);
+    mpScheduler->move();
+    mpScheduler->setFrame(0);
+    if (mpParam->isMovie()) {
+        return true;
+    }
+    updateCasting();
+    u32 light_no = 1;
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        if (!mpParam->isFlag(cEventParam::FLAG_LIGHT1)) {
+            u32 hour = sWeatherManager::getInstance()->getWeatherTimeHour();
+            if (hour >= 4 && hour <= 6) {
+                light_no = 1;
+            } else if (hour >= 7 && hour <= 16) {
+                light_no = 2;
+            } else if (hour >= 17 && hour <= 19) {
+                light_no = 3;
+            } else {
+                light_no = 4;
+            }
+        }
+    }
+    u32 mode = 129;
+    snprintf(filepath, sizeof(filepath), "%s_light%d", mpParam->getFileName(), light_no);
+    pScheduler = static_cast<rScheduler*>(sArchiveManager::getInstance()->createRes(rScheduler::DTI, filepath, mode, false));
+    if (pScheduler != nullptr && pScheduler->isUsage()) {
+        mpSchdlLight = new (16u) uScheduler;
+        if (mpSchdlLight != nullptr) {
+            mpSchdlLight->setData(pScheduler);
+            mpSchdlLight->setLoop(false);
+            mpSchdlLight->setPause(true);
+            mpSchdlLight->setFrame(0);
+            sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_SCHEDULER), mpSchdlLight, sUnitExt::GPT_SCHEDULER);
+        }
+        pScheduler->release();
+    }
+    return true;
+}
+
+void sEventManager::setSyncReadyEvent() {
+    s32 t0 = sGame::getInstance()->getSelfMemberIndex();
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->clrNotifySync(mFinishBit, t0);
+        if (t0 == sGame::getInstance()->getSelfMemberIndex()) {
+            mIsSendBit = true;
+            s32 t1 = sGame::getInstance()->getSelfMemberIndex();
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, t1);
+                if (mpParam != nullptr) {
+                    if ((mpParam->mFlag & 8) == 0) {
+                        if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
+                            mIsSendBit = true;
+                        }
+                    }
+                } else {
+                    if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
+                        mIsSendBit = true;
+                    }
+                }
+            }
+        } else {
+            s32 t1 = sGame::getInstance()->getSelfMemberIndex();
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, t1);
+                if (mpParam != nullptr) {
+                    if ((mpParam->mFlag & 8) == 0) {
+                        if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
+                            mIsSendBit = true;
+                        }
+                    }
+                } else {
+                    if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
+                        mIsSendBit = true;
+                    }
+                }
+            }
+        }
+    } else {
+        s32 t1 = sGame::getInstance()->getSelfMemberIndex();
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, t1);
+            if (mpParam != nullptr) {
+                if ((mpParam->mFlag & 8) == 0) {
+                    if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
+                        mIsSendBit = true;
+                    }
+                }
+            } else {
+                if (t1 == sGame::getInstance()->getSelfMemberIndex()) {
+                    mIsSendBit = true;
+                }
+            }
+        }
+    }
+}
+
+bool sEventManager::isSyncReadyEventAll() {
+    return isSyncEventAll(SYNC_FLAG_READY);
+}
+
+void sEventManager::clearSyncFinishEvent() {
+    mFinishBit = 0;
 }
 
 bool sEventManager::checkCancelButton() {
@@ -1683,78 +1568,374 @@ bool sEventManager::checkCancelButton() {
     }
 }
 
-void sEventManager::setEfcHandle(u32 id, cEfcHandle* pHandle, uDDOModel* pModel) {
-    EvtEPV* p0 = &mEvtEPV[0];
-    int i1 = 0;
-    if (id != 0) {
-        do {
-            if (p0->mEfcId == 0) {
-                if (i1 > -1) {
-                    mEvtEPV[i1].mEfcId = id;
-                    mEvtEPV[i1].mpEfcHandle = pHandle;
-                    mEvtEPV[i1].mpEfcParent = pModel;
-                }
-                return;
-            }
-            p0 += static_cast<int>(1);
-            i1 += 1;
-        } while (i1 <= 31);
+bool sEventManager::loadResourceFSM() {
+    if (mpParam == nullptr) {
+        return false;
     }
-}
-
-s32 sEventManager::getEfcHandleIndex(u32 id) {
-    s32 i = 0;
-    EvtEPV* p2 = &mEvtEPV[0];
-    do {
-        if (p2->mEfcId == id) {
-            return i;
-        }
-        i += 1;
-        p2 += static_cast<int>(1);
-    } while ((i + 0) <= 31);
-    return -1;
-}
-
-void sEventManager::resetEfcHandle(s32 index) {
-    if (static_cast<unsigned int>(index) <= 31) {
-        mEvtEPV[index].mEfcId = 0;
-        mEvtEPV[index].mpEfcParent = nullptr;
-        mEvtEPV[index].mpEfcHandle = nullptr;
+    MT_CHAR filepath[1024];
+    snprintf(filepath, sizeof(filepath), "%s", mpParam->getFileName());
+    bool ret = static_cast<aStage*>(sArea::getInstance()->getArea(2))->addFSMEventFromName(filepath);
+    if (mpParam->isFlag(cEventParam::FLAG_NO_FSM_SDL)) {
+        return ret;
     }
-}
-
-cEfcHandle* sEventManager::getEfcHandle(s32 index) {
-    if (static_cast<unsigned int>(index) <= 31) {
-        return mEvtEPV[index].mpEfcHandle;
+    if (sWeatherManager::getInstance()->getWeatherPhase() == sWeatherManager::WEATHER_PHASE_DAY) {
+        snprintf(filepath, sizeof(filepath), "event\\st%04d\\ev%03d\\sdl\\st%04dev%03d_day", mpParam->mStage, mpParam->mEvNo, mpParam->mStage, mpParam->mEvNo);
     } else {
-        return nullptr;
+        snprintf(filepath, sizeof(filepath), "event\\st%04d\\ev%03d\\sdl\\st%04dev%03d_night", mpParam->mStage, mpParam->mEvNo, mpParam->mStage, mpParam->mEvNo);
+    }
+    rScheduler* pScheduler = static_cast<rScheduler*>(sArchiveManager::getInstance()->createRes(rScheduler::DTI, filepath, 1, false));
+    if (pScheduler != nullptr) {
+        mpSchdlFSM = new (16) uScheduler();
+        if (mpSchdlFSM != nullptr) {
+            mpSchdlFSM->setData(pScheduler);
+            mpSchdlFSM->setLoop(false);
+            mpSchdlFSM->setPause(false);
+            mEndFrame = mpSchdlFSM->getFrameMax() - 1;
+            mOldFrame = 0;
+            mpSchdlFSM->setFrame(0);
+            sUnit::getInstance()->addBottom(LINE_1, mpSchdlFSM, sUnitExt::GPT_SCHEDULER);
+            mpSchdlFSM->move();
+            mpSchdlFSM->setFrame(0);
+        }
+        pScheduler->release();
+    }
+    for (s32 i = 0; i < SDL_FSM_SUB_NUM; i++) {
+        snprintf(filepath, sizeof(filepath), "event\\st%04d\\ev%03d\\sdl\\st%04dev%03d_fsm%02d", mpParam->mStage, mpParam->mEvNo, mpParam->mStage, mpParam->mEvNo, i);
+        rScheduler* pScheduler = static_cast<rScheduler*>(sArchiveManager::getInstance()->createRes(rScheduler::DTI, filepath, 0x80, false));
+        if (pScheduler != nullptr) {
+            mpSchdlFSMSub[i] = new (16) uScheduler();
+            if (mpSchdlFSMSub[i] != nullptr) {
+                mpSchdlFSMSub[i]->setData(pScheduler);
+                mpSchdlFSMSub[i]->setLoop(false);
+                mpSchdlFSMSub[i]->setPause(true);
+                mpSchdlFSMSub[i]->setFrame(0);
+                sUnit::getInstance()->addBottom(LINE_1, mpSchdlFSMSub[i], sUnitExt::GPT_SCHEDULER);
+            }
+            pScheduler->release();
+        }
+    }
+    snprintf(filepath, sizeof(filepath), "sound\\stream\\bgm\\bgm_ingamedemo\\bgm_st%04d_ev%03d", mpParam->mStage, mpParam->mEvNo);
+    rSoundStreamRequest* pStqr = static_cast<rSoundStreamRequest*>(sArchiveManager::getInstance()->createRes(rSoundStreamRequest::DTI, filepath, 0x80, false));
+    mpFsmBgmStqr = pStqr;
+    return ret;
+}
+
+void sEventManager::reqPlay(s32 no) {
+    if (no >= 0) {
+        if (mprEventParam != nullptr) {
+            cEventParam* param = mprEventParam->getData(static_cast<u32>(no));
+            if (param != nullptr) {
+                if (param->mType == cEventParam::TYPE_MOVIE) {
+                    mRno0 = R0_INIT;
+                    mReqEventNo = -1;
+                    mEventNo = no;
+                    mpParam = param;
+                } else if (mRno0 == R0_IDLE) {
+                    mRno0 = param->isFsm() ? R0_INIT_FSM : R0_INIT;
+                    mReqEventNo = -1;
+                    mEventNo = no;
+                    mpParam = param;
+                }
+                mRno = mRno0;
+            }
+        }
     }
 }
 
-rEffectProvider* sEventManager::getEfcOm(u32 id) {
-    if (id == 0) {
-        return nullptr;
+void sEventManager::updateCasting() {
+    u32 i;
+    mCastNum = 0;
+    memset(mCastTbl, 0, sizeof(mCastTbl));
+    if (mpScheduler == nullptr) {
+        return;
     }
-    for (s32 i = 0; i < 16; i++) {
-        if (mEvtEPVOM[i].mOmId == id) {
-            return mEvtEPVOM[i].mprEfcPvd;
+    static u32 mask[32];
+    memset(mask, 0, sizeof(mask));
+    u32 unum = mpScheduler->getUnitNum();
+    for (u32 ucnt = 0; ucnt < unum; ucnt++) {
+        cUnit* pu = mpScheduler->getUnit(ucnt);
+        if (pu != nullptr) {
+            if (pu->isKindOf(uDDOActorModelPl::DTI)) {
+                uDDOActorModelPl* pua = static_cast<uDDOActorModelPl*>(pu);
+                u32 type = pua->getUnitType();
+                u32 no = pua->getUnitNo();
+                if (type == 0 && no < 8) {
+                    mask[no] = 1;
+                }
+                if (type == 2 && no < 2) {
+                    mask[no + 8] = 1;
+                }
+            }
         }
     }
-    for (s32 i = 0; i < 16; i++) {
-        if (mEvtEPVOM[i].mOmId == 0) {
-            MT_CHAR path[1024];
-            snprintf(path, sizeof(path), "effect\\epv\\om\\p_om%06d", id);
-            rEffectProvider* pRes = static_cast<rEffectProvider*>(sResource::getInstance()->create(rEffectProvider::DTI, path, 1));
-            if (pRes != nullptr) {
-                mEvtEPVOM[i].mOmId = id;
-                mEvtEPVOM[i].mprEfcPvd = pRes;
-                pRes->addRef();
-                pRes->release();
-                return mEvtEPVOM[i].mprEfcPvd;
+    memset(mpContext, 0, sizeof(mpContext));
+    u32 ctxNum = 0;
+    u32 maskInedx = 1;
+    for (i = 0; i < 8; i++) {
+        const cContextInstHm* pCtx = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pCtx != nullptr && pCtx->isSync(true)) {
+            bool isMySelf = sGame::getInstance()->isMySelfCharacterId(cContextInterface::getPlCharacterId(pCtx));
+            if (isMySelf) {
+                if (mask[0] == 0) {
+                    mpContext[ctxNum] = pCtx;
+                    ctxNum++;
+                }
+                break;
+            }
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        const cContextInstHm* pCtx = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pCtx != nullptr && pCtx->isSync(true)) {
+            bool isMySelf = sGame::getInstance()->isMySelfCharacterId(cContextInterface::getPlCharacterId(pCtx));
+            if (!isMySelf) {
+                if (cContextInterface::getHumanType(pCtx) == cContextInstHm::HM_TYPE_PLAYER) {
+                    if (ctxNum < 8) {
+                        if (mask[maskInedx] == 0) {
+                            mpContext[ctxNum] = pCtx;
+                            ctxNum++;
+                        }
+                    }
+                    maskInedx++;
+                }
+            }
+        }
+    }
+    maskInedx = 8;
+    for (i = 0; i < 8; i++) {
+        const cContextInstHm* pCtx = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pCtx != nullptr && pCtx->isSync(true)) {
+            if (cContextInterface::getHumanType(pCtx) == cContextInstHm::HM_TYPE_PAWN && ctxNum < 8) {
+                if (mask[maskInedx] == 0) {
+                    mpContext[ctxNum] = pCtx;
+                    ctxNum++;
+                }
+                maskInedx++;
+            }
+        }
+    }
+}
+
+bool sEventManager::isSyncEventAll(sEventManager::SYNC_FLAG type) {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+        return true;
+    }
+    if (!sGame::getInstance()->isParty()) {
+        return true;
+    }
+    if (mIsContentsInterrupt) {
+        return true;
+    }
+    cEventParam* param = mpParam;
+    if ((mRno0 == 0) & (type == SYNC_FLAG_FINISH)) {
+        param = mpOldParam;
+    }
+    if (param != nullptr && (param->mFlag & cEventParam::FLAG_NO_PARTY) != 0) {
+        return true;
+    }
+    bool ret = false;
+    s32 ready = 0;
+    for (u32 i = 0; i < 8; i++) {
+        if (sGame::getInstance()->isParty(i) && !sGame::getInstance()->isPawn(i)) {
+            ready += isSyncEvent(type, i);
+        }
+        if (ready == sGame::getInstance()->getPlayerMemberNum(true)) {
+            ret = true;
+            break;
+        }
+    }
+    return ret;
+}
+
+bool sEventManager::reserveEvent(s32 stageNo, s32 evNo, s32 startStage, s32 startPosNo) {
+    if (isReserveEvent()) {
+        return false;
+    }
+    if (mRno0 != 0) {
+        s32 reqStgNo = -1;
+        s32 reqEvNo = -1;
+        getEventStage(mEventNo, reqStgNo, reqEvNo);
+        return false;
+    }
+    if (isRequestEvent()) {
+        s32 reqStgNo = -1;
+        s32 reqEvNo = -1;
+        getEventStage(mReqEventNo, reqStgNo, reqEvNo);
+        return false;
+    }
+    s32 eventNo = getEventID(stageNo, evNo);
+    if (eventNo < 0) {
+        return false;
+    }
+    cEventParam* param = mprEventParam->getData(eventNo);
+    if (param == nullptr) {
+        return false;
+    }
+    mReserveEventParam.mEventId = eventNo;
+    mReserveEventParam.mType = param->mType;
+    mReserveEventParam.mStartStage = startStage;
+    mReserveEventParam.mStartPosNo = startPosNo;
+    mReserveEventParam.mStartFadeType = param->mStartFadeType;
+    mReserveEventParam.mEndFadeType = param->mEndFadeType;
+    return true;
+}
+
+bool sEventManager::requestEvent(s32 stageNo, s32 evNo, s32 startStage, s32 startPosNo) {
+    unsigned int i0_9;
+    if (mprEventParam != nullptr) {
+        if (this->mRno0 != 0) {
+            s32 t0 = mEventNo;
+            if (t0 > -1) {
+                if (t0 < static_cast<int>(mprEventParam->getDataNum())) {
+                    mprEventParam->getData(static_cast<u32>(t0));
+                }
+            }
+            return false;
+        } else {
+            s32 t1 = mReqEventNo;
+            if (t1 > -1) {
+                if (t1 < static_cast<int>(mprEventParam->getDataNum())) {
+                    mprEventParam->getData(static_cast<u32>(t1));
+                }
+                return false;
+            } else {
+                if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+                    if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isRequestJump()) {
+                        reserveEvent(stageNo, evNo, startStage, startPosNo);
+                        return true;
+                    }
+                }
+                if (mprEventParam != nullptr) {
+                    if (mprEventParam->getDataNum() == 0) {
+                        mReqEventNo = -1;
+                        return false;
+                    } else {
+                        i0_9 = 0;
+                    }
+                } else {
+                    mReqEventNo = -1;
+                    return false;
+                }
+            }
+        }
+    } else {
+        return false;
+    }
+    for (;;) {
+        cEventParam* t2 = mprEventParam->getData(i0_9);
+        if (t2 != nullptr) {
+            if (t2->mStage == static_cast<unsigned short>(stageNo)) {
+                if (t2->mEvNo == static_cast<unsigned short>(evNo)) {
+                    break;
+                }
+            }
+        }
+        if ((i0_9 + 1u) >= mprEventParam->getDataNum()) {
+            mReqEventNo = -1;
+            return false;
+        } else {
+            i0_9 += 1u;
+        }
+    }
+    mReqEventNo = static_cast<s32>(i0_9);
+    if (static_cast<int>(i0_9) > -1) {
+        mLastPlayEventNo = mReqEventNo;
+        mEventPlay = true;
+        cEventParam* t3 = mprEventParam->getData(i0_9);
+        mReqEventParam.mEventId = static_cast<s16>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 272));
+        u16 t4 = t3->mType;
+        mReqEventParam.mType = t4;
+        mReqEventParam.mStartStage = static_cast<s16>(static_cast<unsigned short>(startStage));
+        mReqEventParam.mStartPosNo = static_cast<s16>(static_cast<unsigned short>(startPosNo));
+        mReqEventParam.mStartFadeType = t3->mStartFadeType;
+        mReqEventParam.mEndFadeType = t3->mEndFadeType;
+        if (t4 == 1) {
+            if (startStage <= -1) {
+                mReqEventParam.mStartStage = static_cast<s16>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(sGame::getInstance()) + 28));
+            }
+            if (startPosNo <= -1) {
+                mReqEventParam.mStartPosNo = 0;
+            }
+            if (sGame::getInstance()->mStageNo == 150) {
+                static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestEventPlay(&mReqEventParam);
+            } else {
+                this->mRno0 = 8;
+                this->mRno1 = 0;
+            }
+        } else {
+            if (sGame::getInstance()->mStageNo == startStage) {
+                mReqEventParam.mStartStage = -1;
+            }
+            static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestEventPlay(&mReqEventParam);
+            sTalkManager::getInstance()->forceInterrupt();
+        }
+        return true;
+    } else {
+        return false;
+    }
+}
+
+bool sEventManager::requestEventJumpStage(s32 stageNo, s32 evNo, s32 jumpStartPosNo) {
+    if (mprEventParam == nullptr) {
+        return false;
+    }
+    if (mRno0 != 0) {
+        s32 reqStgNo = -1;
+        s32 reqEvNo = -1;
+        getEventStage(mEventNo, reqStgNo, reqEvNo);
+        return false;
+    }
+    if (isRequestEvent()) {
+        s32 reqStgNo = -1;
+        s32 reqEvNo = -1;
+        getEventStage(mReqEventNo, reqStgNo, reqEvNo);
+        return false;
+    }
+    mReqEventNo = getEventID(stageNo, evNo);
+    if (mReqEventNo < 0) {
+        return false;
+    }
+    mLastPlayEventNo = mReqEventNo;
+    mEventPlay = true;
+    cEventParam* param = mprEventParam->getData(mReqEventNo);
+    mReqEventParam.mEventId = mReqEventNo;
+    mReqEventParam.mType = param->mType;
+    mReqEventParam.mStartStage = -1;
+    mReqEventParam.mStartPosNo = -1;
+    mReqEventParam.mStartFadeType = param->mStartFadeType;
+    mReqEventParam.mEndFadeType = param->mEndFadeType;
+    sTalkManager::getInstance()->forceInterrupt();
+    mRno0 = 9;
+    mRno1 = 0;
+    static_cast<aStage*>(sArea::getInstance()->getArea(2))->requestStageJump(stageNo, jumpStartPosNo, 0, false);
+    return true;
+}
+
+bool sEventManager::finishEvent() {
+    if (isPlaying()) {
+        mRno = 5;
+        return true;
+    }
+    return false;
+}
+
+cEventParam* sEventManager::getEventParam(s32 event_id) {
+    if (event_id > -1) {
+        if (mprEventParam != nullptr) {
+            if (static_cast<unsigned int>(event_id) < mprEventParam->getDataNum()) {
+                return mprEventParam->getData(static_cast<u32>(event_id));
             }
         }
     }
     return nullptr;
+}
+
+bool sEventManager::isSyncFinishEventAll() {
+    if (this->mRno0 != 0) {
+        return false;
+    } else {
+        return isSyncEventAll(SYNC_FLAG_FINISH);
+    }
 }
 
 void sEventManager::setEventSoundRequest(u32 eventId) {
@@ -1779,14 +1960,6 @@ void sEventManager::setEventSoundRequest(u32 eventId) {
     }
 }
 
-void sEventManager::releaseEventSoundRequest() {
-    if (mprSndReq == nullptr) {
-        return;
-    }
-    mprSndReq->release();
-    mprSndReq = nullptr;
-}
-
 void sEventManager::callEventSe(u32 se, uCoord* pModel, s32 jointNo) {
     if (mprSndReq == nullptr) {
         return;
@@ -1806,6 +1979,50 @@ void sEventManager::reqEventVib(u32 vib) {
         return;
     }
     static_cast<sVibrationExt*>(sVibration::getInstance())->reqVibration(vib, 255u, mprVib);
+}
+
+void sEventManager::setTagIdHaveOM(uControl* pCtrl, const u32 npcId) {
+    if (pCtrl == nullptr) {
+        return;
+    }
+    if (mpParam == nullptr) {
+        return;
+    }
+    MT_CHAR path[64];
+    snprintf(path, sizeof(path), "event\\st%04d\\ev%03d\\fsm\\n%04d", mpParam->mStage, mpParam->mEvNo, npcId);
+    rAIFSM* pFsm = static_cast<rAIFSM*>(sResource::getInstance()->create(rAIFSM::DTI, path, 0x80));
+    if (pFsm == nullptr) {
+        return;
+    }
+    cAIFSMCluster* pClus = pFsm->getRootCluster();
+    if (pClus != nullptr) {
+        for (u32 node = 0; node < pClus->getNodeNum(); node++) {
+            cAIFSMNode* pNode = pClus->getNode(node);
+            if (pNode == nullptr) {
+                continue;
+            }
+            for (u32 proc = 0; proc < pNode->getProcessNum(); proc++) {
+                cAIFSMNodeProcess* pNodeProc = pNode->getProcess(proc);
+                if (pNodeProc == nullptr) {
+                    continue;
+                }
+                cAICopiableParameter* pParam = pNodeProc->getParameter();
+                if (pParam->isKindOf(cFSMUnit::cParamSetHaveThing::DTI)) {
+                    cFSMUnit::cParamSetHaveThing* pItemParam = static_cast<cFSMUnit::cParamSetHaveThing*>(pParam);
+                    if (pItemParam != nullptr) {
+                        cNpcConstItem* pConstItem = sNpcManager::getInstance()->getNpcConstItem(pItemParam->mHaveThing);
+                        if (pConstItem != nullptr) {
+                            cWeaponResTable* pWepResData = sGame::getInstance()->getWepResData(pConstItem->getMTag(), 0);
+                            if (pWepResData != nullptr) {
+                                pCtrl->addArcTag(rArchiveListArray::convTagId(pWepResData->getArcTag()));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    pFsm->release();
 }
 
 void sEventManager::callStartSubSdl(u32 sdl, bool isLoop) {
@@ -1863,18 +2080,6 @@ void sEventManager::setEventEpvEx() {
     }
 }
 
-void sEventManager::releaseEventEpvEx() {
-    if (mprEfcPvdEx[0] != nullptr) {
-        mprEfcPvdEx[0]->cResource::release();
-        mprEfcPvdEx[0] = nullptr;
-    }
-    if (mprEfcPvdEx[1] == nullptr) {
-        return;
-    }
-    mprEfcPvdEx[1]->cResource::release();
-    mprEfcPvdEx[1] = nullptr;
-}
-
 void sEventManager::setEventCamera(u32 eventId) {
     s32 stage = -1;
     s32 no = -1;
@@ -1896,14 +2101,6 @@ void sEventManager::setEventCamera(u32 eventId) {
     pCamPrm->release();
 }
 
-void sEventManager::releaseEventCamera() {
-    if (mprCamPrm == nullptr) {
-        return;
-    }
-    mprCamPrm->release();
-    mprCamPrm = nullptr;
-}
-
 void sEventManager::requestEventCamera(u32 no, const uDDOModel* pObj) {
     if (mprCamPrm == nullptr) {
         return;
@@ -1921,42 +2118,91 @@ const cCamExParam* sEventManager::getEventCameraParam(u32 no) const {
     }
 }
 
-sEventManager* sEventManager::mpInstance;
-
-inline sEventManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sEventManager::MyDTI sEventManager::DTI("sEventManager", &::cSystem::DTI, 1456ul, 0u, 0u);
-
-MtObject* sEventManager::MyDTI::newInstance() const {
-    return new (16u) sEventManager;
+void sEventManager::setEfcHandle(u32 id, cEfcHandle* pHandle, uDDOModel* pModel) {
+    EvtEPV* p0 = &mEvtEPV[0];
+    int i1 = 0;
+    if (id != 0) {
+        do {
+            if (p0->mEfcId == 0) {
+                if (i1 > -1) {
+                    mEvtEPV[i1].mEfcId = id;
+                    mEvtEPV[i1].mpEfcHandle = pHandle;
+                    mEvtEPV[i1].mpEfcParent = pModel;
+                }
+                return;
+            }
+            p0 += static_cast<int>(1);
+            i1 += 1;
+        } while (i1 <= 31);
+    }
 }
 
-const MtDTI& sEventManager::cNpcId::getDTI() const {
-    return sEventManager::cNpcId::DTI;
+s32 sEventManager::getEfcHandleIndex(u32 id) {
+    s32 i = 0;
+    EvtEPV* p2 = &mEvtEPV[0];
+    do {
+        if (p2->mEfcId == id) {
+            return i;
+        }
+        i += 1;
+        p2 += static_cast<int>(1);
+    } while ((i + 0) <= 31);
+    return -1;
 }
 
-void* sEventManager::cNpcId::operator new(size_t sz, u32 align) {
-    return sEventManager::cNpcId::getAllocator()->memAlloc(sz, align, sEventManager::cNpcId::DTI.getID());
+cEfcHandle* sEventManager::getEfcHandle(s32 index) {
+    if (static_cast<unsigned int>(index) <= 31) {
+        return mEvtEPV[index].mpEfcHandle;
+    } else {
+        return nullptr;
+    }
 }
 
-void sEventManager::cNpcId::operator delete(void* p_addr) {
-    sEventManager::cNpcId::getAllocator()->memFree(p_addr);
+rEffectProvider* sEventManager::getEfcOm(u32 id) {
+    if (id == 0) {
+        return nullptr;
+    }
+    for (s32 i = 0; i < 16; i++) {
+        if (mEvtEPVOM[i].mOmId == id) {
+            return mEvtEPVOM[i].mprEfcPvd;
+        }
+    }
+    for (s32 i = 0; i < 16; i++) {
+        if (mEvtEPVOM[i].mOmId == 0) {
+            MT_CHAR path[1024];
+            snprintf(path, sizeof(path), "effect\\epv\\om\\p_om%06d", id);
+            rEffectProvider* pRes = static_cast<rEffectProvider*>(sResource::getInstance()->create(rEffectProvider::DTI, path, 1));
+            if (pRes != nullptr) {
+                mEvtEPVOM[i].mOmId = id;
+                mEvtEPVOM[i].mprEfcPvd = pRes;
+                pRes->addRef();
+                pRes->release();
+                return mEvtEPVOM[i].mprEfcPvd;
+            }
+        }
+    }
+    return nullptr;
 }
 
-void sEventManager::cNpcId::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mNpcId", &mNpcId, 0u, 0u);
+const MtDTI& sEventManager::getDTI() const {
+    return sEventManager::DTI;
 }
 
 MtUI* sEventManager::cNpcId::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline sEventManager::cNpcId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void sEventManager::cNpcId::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mNpcId", &mNpcId, 0u, 0u);
+}
 
-sEventManager::cNpcId::MyDTI sEventManager::cNpcId::DTI("sEventManager::cNpcId", &::MtObject::DTI, 16ul, 0u, 0u);
+const MtDTI& sEventManager::cNpcId::getDTI() const {
+    return sEventManager::cNpcId::DTI;
+}
 
-MtObject* sEventManager::cNpcId::MyDTI::newInstance() const {
-    return new (16u) sEventManager::cNpcId;
+__attribute__((weak)) void sEventManager::addFsmNpcId(u32 npcId) {
+    DDON_STUB("sEventManager::addFsmNpcId")
+    /* stub */
 }
 
 template MtTypedArray<sEventManager::cNpcId>::~MtTypedArray();

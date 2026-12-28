@@ -17,8 +17,82 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCnsBoneScaleCtrl::getDTI() const {
-    return cCnsBoneScaleCtrl::DTI;
+MtObject* uCnsBoneScale::MyDTI::newInstance() const {
+    return new (16u) uCnsBoneScale;
+}
+
+uCnsBoneScale::~uCnsBoneScale() {
+}
+
+void uCnsBoneScale::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mJoint", &mJoint, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScl", &mScl, 0u, 0u);
+}
+
+MtUI* uCnsBoneScale::createUI(MtProperty& prop) {
+    return this->uConstraint::createUI(prop);
+}
+
+void uCnsBoneScale::update() {
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+void uCnsBoneScale::remove() {
+    removeConstraint();
+}
+
+void uCnsBoneScale::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    if (Num == 0) {
+        return;
+    }
+    mJoint = (*pJnts)->mNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+void uCnsBoneScale::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    if (!mEnable) {
+        return;
+    }
+    u32 ParentIndex = pJnt->mParentIndex;
+    MtMatrix PMat;
+    PMat.identity();
+    if (ParentIndex != 0xff) {
+        uModel::Joint* pParentJnt = pModel->getJointFromIndex(ParentIndex);
+        if (pParentJnt) {
+            PMat = pParentJnt->mWmat;
+        }
+    } else {
+        PMat = pModel->getWorldMatrix(-1);
+    }
+    MtVector3 pos;
+    pos.x = pJnt->mTrans.x;
+    pos.y = pJnt->mTrans.y;
+    pos.z = pJnt->mTrans.z;
+    pos = pos.transformCoord(PMat);
+    MtMatrix RMat;
+    RMat.identity();
+    RMat.m[0].setLength(mScl.x);
+    RMat.m[1].setLength(mScl.y);
+    RMat.m[2].setLength(mScl.z);
+    pJnt->mWmat = RMat * pJnt->mWmat;
+    pJnt->mWmat.m[3] = MtVector4(pos, 1.0f);
+}
+
+void uCnsBoneScale::draw(cDraw* pDraw) {
+}
+
+void uCnsBoneScale::setResource(cResource* pRes) {
+}
+
+cResource* uCnsBoneScale::getResource() {
+    return nullptr;
+}
+
+MtObject* cCnsBoneScaleCtrl::MyDTI::newInstance() const {
+    return new (16u) cCnsBoneScaleCtrl;
 }
 
 cCnsBoneScaleCtrl::cCnsBoneScaleCtrl() {
@@ -52,16 +126,6 @@ void cCnsBoneScaleCtrl::updatePtr() {
     mpCnsBoneScale = nullptr;
 }
 
-__attribute__((weak)) bool cCnsBoneScaleCtrl::setScaleCtrl(u32 no, uModel* pModel, u32 JntNo, f32 scaleX, f32 scaleY, f32 scaleZ, f32 frame, u32 pri) {
-    DDON_STUB("cCnsBoneScaleCtrl::setScaleCtrl")
-    return {};
-}
-
-__attribute__((weak)) bool cCnsBoneScaleCtrl::setScaleCtrl(u32 no, uModel* pModel, u32 JntNo, const MtVector3& initScale, const MtVector3& endScale, f32 frame, u32 pri) {
-    DDON_STUB("cCnsBoneScaleCtrl::setScaleCtrl")
-    return {};
-}
-
 void cCnsBoneScaleCtrl::update(f32 deltatime) {
     if (!mbEnable) {
         return;
@@ -80,62 +144,88 @@ void cCnsBoneScaleCtrl::update(f32 deltatime) {
     mpCnsBoneScale->mScl = MtVector3::lerp(mStartScale, mScale, per);
 }
 
-MtObject* cCnsBoneScaleCtrl::MyDTI::newInstance() const {
-    return new (16u) cCnsBoneScaleCtrl;
+bool cCnsBoneScaleCtrl::setScaleCtrl(u32 no, uModel* pModel, u32 JntNo, f32 scaleX, f32 scaleY, f32 scaleZ, f32 frame, u32 pri) {
+    if (pModel == nullptr) {
+        return false;
+    }
+    bool overWrite = mbEnable;
+    if (overWrite && mJointNo != JntNo) {
+        return false;
+    }
+    if (mpCnsBoneScale == nullptr) {
+        mpCnsBoneScale = new (16u) uCnsBoneScale();
+        if (mpCnsBoneScale == nullptr) {
+            return false;
+        }
+    }
+    if (!uConstraint::checkJointNo(pModel, static_cast<s32>(JntNo))) {
+        return false;
+    }
+    u32 Idx = pModel->getJointIndexFromNo(JntNo);
+    uModel::Joint* pJnt = pModel->getJointFromIndex(Idx);
+    if (pJnt == nullptr) {
+        return false;
+    }
+    if (overWrite) {
+        if (mFrameMax >= 1.0f) {
+            mStartScale = MtVector3::lerp(mStartScale, mScale, mFrame / mFrameMax);
+        } else {
+            mStartScale = pJnt->mScale;
+        }
+    } else {
+        mStartScale = pJnt->mScale;
+    }
+    mScale.x = scaleX;
+    mScale.y = scaleY;
+    mScale.z = scaleZ;
+    mFrameMax = frame;
+    mFrame = 0.0f;
+    mJointNo = JntNo;
+    mbEnable = true;
+    mNo = no;
+    mpCnsBoneScale->set(pModel, JntNo, pri);
+    return true;
+}
+
+bool cCnsBoneScaleCtrl::setScaleCtrl(u32 no, uModel* pModel, u32 JntNo, const MtVector3& initScale, const MtVector3& endScale, f32 frame, u32 pri) {
+    if (pModel == nullptr) {
+        return false;
+    }
+    if (mbEnable && mJointNo != JntNo) {
+        return false;
+    }
+    if (mpCnsBoneScale == nullptr) {
+        mpCnsBoneScale = new (16u) uCnsBoneScale();
+        if (mpCnsBoneScale == nullptr) {
+            return false;
+        }
+    }
+    if (!uConstraint::checkJointNo(pModel, static_cast<s32>(JntNo))) {
+        return false;
+    }
+    u32 Idx = pModel->getJointIndexFromNo(JntNo);
+    uModel::Joint* pJnt = pModel->getJointFromIndex(Idx);
+    if (pJnt == nullptr) {
+        return false;
+    }
+    mStartScale = initScale;
+    mScale = endScale;
+    mpCnsBoneScale->mScl = mStartScale;
+    mFrameMax = frame;
+    mFrame = 0.0f;
+    mJointNo = JntNo;
+    mbEnable = true;
+    mNo = no;
+    mpCnsBoneScale->set(pModel, JntNo, pri);
+    return true;
 }
 
 const MtDTI& uCnsBoneScale::getDTI() const {
     return uCnsBoneScale::DTI;
 }
 
-uCnsBoneScale::~uCnsBoneScale() {
-}
-
-void uCnsBoneScale::setResource(cResource* pRes) {
-}
-
-cResource* uCnsBoneScale::getResource() {
-    return nullptr;
-}
-
-__attribute__((weak)) void uCnsBoneScale::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsBoneScale::adjust")
-    /* stub */
-}
-
-void uCnsBoneScale::remove() {
-    removeConstraint();
-}
-
-void uCnsBoneScale::update() {
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-void uCnsBoneScale::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    if (Num == 0) {
-        return;
-    }
-    mJoint = (*pJnts)->mNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-void uCnsBoneScale::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mJoint", &mJoint, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mScl", &mScl, 0u, 0u);
-}
-
-MtUI* uCnsBoneScale::createUI(MtProperty& prop) {
-    return this->uConstraint::createUI(prop);
-}
-
-void uCnsBoneScale::draw(cDraw* pDraw) {
-}
-
-MtObject* uCnsBoneScale::MyDTI::newInstance() const {
-    return new (16u) uCnsBoneScale;
+const MtDTI& cCnsBoneScaleCtrl::getDTI() const {
+    return cCnsBoneScaleCtrl::DTI;
 }
 
 inline uCnsBoneScale::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -37,16 +37,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rStageInfo::getDTI() const {
-    return rStageInfo::DTI;
+inline rStageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageInfo::MyDTI rStageInfo::DTI("rStageInfo", &::cResource::DTI, 528ul, 0u, 0u);
+
+MtObject* rStageInfo::MyDTI::newInstance() const {
+    return new(16u) rStageInfo();
 }
 
 rStageInfo::~rStageInfo() {
     clear();
-}
-
-MT_CTSTR rStageInfo::getExt() const {
-    return "sti";
 }
 
 void rStageInfo::createProperty(MtPropertyList& s) {
@@ -104,6 +104,273 @@ void rStageInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsCraftStage", &mIsCraftStage, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mAnotherMapName", reinterpret_cast<MT_MFUNC>(&::rStageInfo::getAnotherMapName), reinterpret_cast<MT_MFUNC>(&::rStageInfo::setAnotherMapName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "SystemFlag", &mFlag, 2u, 0u);
+}
+
+static auto ddon_emit_0x01ab38c0 __attribute__((used)) = &rStageInfo::getScrScheduler;
+
+void rStageInfo::setScrScheduler(rScheduler* pRes) {
+    if (mprModel != nullptr) {
+        mprModel->release();
+        mprModel = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        mprModel = static_cast<rScheduler*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
+    } else {
+        mprModel = pRes;
+        pRes->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab38d0 __attribute__((used)) = &rStageInfo::getFltScheduler;
+
+void rStageInfo::setFltScheduler(rScheduler* pRes) {
+    if (mprFilter != nullptr) {
+        mprFilter->release();
+        mprFilter = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        mprFilter = static_cast<rScheduler*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
+    } else {
+        mprFilter = pRes;
+        pRes->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab38e0 __attribute__((used)) = &rStageInfo::getScrSbc;
+
+void rStageInfo::setScrSbc(rCollision* pRes, u32 idx) {
+    if (mprScrSbc[idx] != nullptr) {
+        mprScrSbc[idx]->cResource::release();
+        mprScrSbc[idx] = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        mprScrSbc[idx] = static_cast<rCollision*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
+    } else {
+        mprScrSbc[idx] = pRes;
+        pRes->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab38f0 __attribute__((used)) = &rStageInfo::getScrSbcNum;
+
+void rStageInfo::setScrSbcNum(u32) {
+}
+
+static auto ddon_emit_0x01ab3910 __attribute__((used)) = &rStageInfo::getEffSbc;
+
+void rStageInfo::setEffSbc(rCollision* pRes, u32 idx) {
+    if (mprEffSbc[idx] != nullptr) {
+        mprEffSbc[idx]->cResource::release();
+        mprEffSbc[idx] = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        mprEffSbc[idx] = static_cast<rCollision*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
+    } else {
+        mprEffSbc[idx] = pRes;
+        pRes->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab3920 __attribute__((used)) = &rStageInfo::getEffSbcNum;
+
+void rStageInfo::setEffSbcNum(u32) {
+}
+
+static auto ddon_emit_0x01ab3940 __attribute__((used)) = &rStageInfo::getNaviMesh;
+
+void rStageInfo::setNaviMesh(rNavigationMesh* pRes) {
+    if (mprNaviMesh != nullptr) {
+        mprNaviMesh->release();
+        mprNaviMesh = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        mprNaviMesh = static_cast<rNavigationMesh*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
+    } else {
+        mprNaviMesh = pRes;
+        pRes->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab3950 __attribute__((used)) = &rStageInfo::getWayPoint;
+
+void rStageInfo::setWayPoint(rAIPathConsecutive* pRes) {
+    if (mprWayPoint != nullptr) {
+        mprWayPoint->release();
+        mprWayPoint = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        mprWayPoint = static_cast<rAIPathConsecutive*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
+    } else {
+        mprWayPoint = pRes;
+        pRes->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab3960 __attribute__((used)) = &rStageInfo::getOCC;
+
+void rStageInfo::setOCC(rOccluderEx* pRes) {
+    if (mprOCC != nullptr) {
+        mprOCC->release();
+        mprOCC = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        mprOCC = static_cast<rOccluderEx*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
+    } else {
+        mprOCC = pRes;
+        pRes->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab3970 __attribute__((used)) = &rStageInfo::getStartPos;
+
+void rStageInfo::setStartPos(rStartPos* pRes) {
+    if (mprStartPos != nullptr) {
+        mprStartPos->release();
+        mprStartPos = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        mprStartPos = static_cast<rStartPos*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
+    } else {
+        mprStartPos = pRes;
+        pRes->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab3980 __attribute__((used)) = &rStageInfo::getCmrPrmLstFld;
+
+void rStageInfo::setCmrPrmLstFld(rCameraParamList* pRes) {
+    if (mprCmrPrmLstFld != nullptr) {
+        mprCmrPrmLstFld->release();
+        mprCmrPrmLstFld = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        if ((mprCmrPrmLstFld = static_cast<rCameraParamList*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u))) != nullptr) {
+            mprCmrPrmLstFld->addPriority(1000u);
+        }
+    } else {
+        mprCmrPrmLstFld = pRes;
+        pRes->addRef();
+        if (mprCmrPrmLstFld != nullptr) {
+            mprCmrPrmLstFld->addPriority(1000u);
+        }
+    }
+}
+
+static auto ddon_emit_0x01ab3990 __attribute__((used)) = &rStageInfo::getCmrPrmLstEvt;
+
+void rStageInfo::setCmrPrmLstEvt(rCameraParamList* pRes) {
+    if (mprCmrPrmLstEvt != nullptr) {
+        mprCmrPrmLstEvt->release();
+        mprCmrPrmLstEvt = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isIntermediate()) {
+        if ((mprCmrPrmLstEvt = static_cast<rCameraParamList*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u))) != nullptr) {
+            mprCmrPrmLstEvt->addPriority(1000u);
+        }
+    } else {
+        mprCmrPrmLstEvt = pRes;
+        pRes->addRef();
+        if (mprCmrPrmLstEvt != nullptr) {
+            mprCmrPrmLstEvt->addPriority(1000u);
+        }
+    }
+}
+
+void rStageInfo::setZoneIndoorScr(rZone* p) {
+    mpZoneIndoorScr.setPtr(p);
+}
+
+static auto ddon_emit_0x01ab39d0 __attribute__((used)) = &rStageInfo::getSndZoneOcclusion;
+
+void rStageInfo::setSndZoneOcclusion(rZone* p) {
+    if (mprSoundZone[0] != nullptr) {
+        mprSoundZone[0]->cResource::release();
+        mprSoundZone[0] = nullptr;
+    }
+    if (p == nullptr) {
+        return;
+    }
+    if (p->isIntermediate()) {
+        mprSoundZone[0] = static_cast<rZone*>(sResource::getInstance()->createNative(static_cast<cResource*>(p), 1u));
+    } else {
+        mprSoundZone[0] = p;
+        p->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab3a50 __attribute__((used)) = &rStageInfo::getSndZoneGenerator;
+
+void rStageInfo::setSndZoneGenerator(rZone* p) {
+    if (mprSoundZone[1] != nullptr) {
+        mprSoundZone[1]->cResource::release();
+        mprSoundZone[1] = nullptr;
+    }
+    if (p == nullptr) {
+        return;
+    }
+    if (p->isIntermediate()) {
+        mprSoundZone[1] = static_cast<rZone*>(sResource::getInstance()->createNative(static_cast<cResource*>(p), 1u));
+    } else {
+        mprSoundZone[1] = p;
+        p->addRef();
+    }
+}
+
+static auto ddon_emit_0x01ab3ad0 __attribute__((used)) = &rStageInfo::getSndZoneTrigger;
+
+void rStageInfo::setSndZoneTrigger(rZone* p) {
+    if (mprSoundZone[2] != nullptr) {
+        mprSoundZone[2]->cResource::release();
+        mprSoundZone[2] = nullptr;
+    }
+    if (p == nullptr) {
+        return;
+    }
+    if (p->isIntermediate()) {
+        mprSoundZone[2] = static_cast<rZone*>(sResource::getInstance()->createNative(static_cast<cResource*>(p), 1u));
+    } else {
+        mprSoundZone[2] = p;
+        p->addRef();
+    }
+}
+
+MT_CTSTR rStageInfo::getAnotherMapName() const {
+    return &mAnotherMapName[0];
+}
+
+void rStageInfo::setAnotherMapName(const MtString& inputName) {
+    strncpy(&mAnotherMapName[0], inputName.ptr(), 16ul);
+    mAnotherMapName[15] = '\0';
 }
 
 MtUI* rStageInfo::createUI(MtProperty& prop) {
@@ -343,283 +610,12 @@ void rStageInfo::clear() {
     memset(mAnotherMapName, 0, sizeof(mAnotherMapName));
 }
 
-static auto ddon_emit_0x01ab38c0 __attribute__((used)) = &rStageInfo::getScrScheduler;
-
-void rStageInfo::setScrScheduler(rScheduler* pRes) {
-    if (mprModel != nullptr) {
-        mprModel->release();
-        mprModel = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        mprModel = static_cast<rScheduler*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
-    } else {
-        mprModel = pRes;
-        pRes->addRef();
-    }
-}
-
-static auto ddon_emit_0x01ab38d0 __attribute__((used)) = &rStageInfo::getFltScheduler;
-
-void rStageInfo::setFltScheduler(rScheduler* pRes) {
-    if (mprFilter != nullptr) {
-        mprFilter->release();
-        mprFilter = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        mprFilter = static_cast<rScheduler*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
-    } else {
-        mprFilter = pRes;
-        pRes->addRef();
-    }
-}
-
-static auto ddon_emit_0x01ab38e0 __attribute__((used)) = &rStageInfo::getScrSbc;
-
-void rStageInfo::setScrSbc(rCollision* pRes, u32 idx) {
-    if (mprScrSbc[idx] != nullptr) {
-        mprScrSbc[idx]->cResource::release();
-        mprScrSbc[idx] = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        mprScrSbc[idx] = static_cast<rCollision*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
-    } else {
-        mprScrSbc[idx] = pRes;
-        pRes->addRef();
-    }
-}
-
-void rStageInfo::setScrSbcNum(u32) {
-}
-
-static auto ddon_emit_0x01ab38f0 __attribute__((used)) = &rStageInfo::getScrSbcNum;
-
-static auto ddon_emit_0x01ab3910 __attribute__((used)) = &rStageInfo::getEffSbc;
-
-void rStageInfo::setEffSbc(rCollision* pRes, u32 idx) {
-    if (mprEffSbc[idx] != nullptr) {
-        mprEffSbc[idx]->cResource::release();
-        mprEffSbc[idx] = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        mprEffSbc[idx] = static_cast<rCollision*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
-    } else {
-        mprEffSbc[idx] = pRes;
-        pRes->addRef();
-    }
-}
-
-void rStageInfo::setEffSbcNum(u32) {
-}
-
-static auto ddon_emit_0x01ab3920 __attribute__((used)) = &rStageInfo::getEffSbcNum;
-
-static auto ddon_emit_0x01ab3940 __attribute__((used)) = &rStageInfo::getNaviMesh;
-
-void rStageInfo::setNaviMesh(rNavigationMesh* pRes) {
-    if (mprNaviMesh != nullptr) {
-        mprNaviMesh->release();
-        mprNaviMesh = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        mprNaviMesh = static_cast<rNavigationMesh*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
-    } else {
-        mprNaviMesh = pRes;
-        pRes->addRef();
-    }
-}
-
-static auto ddon_emit_0x01ab3950 __attribute__((used)) = &rStageInfo::getWayPoint;
-
-void rStageInfo::setWayPoint(rAIPathConsecutive* pRes) {
-    if (mprWayPoint != nullptr) {
-        mprWayPoint->release();
-        mprWayPoint = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        mprWayPoint = static_cast<rAIPathConsecutive*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
-    } else {
-        mprWayPoint = pRes;
-        pRes->addRef();
-    }
-}
-
-static auto ddon_emit_0x01ab3960 __attribute__((used)) = &rStageInfo::getOCC;
-
-void rStageInfo::setOCC(rOccluderEx* pRes) {
-    if (mprOCC != nullptr) {
-        mprOCC->release();
-        mprOCC = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        mprOCC = static_cast<rOccluderEx*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
-    } else {
-        mprOCC = pRes;
-        pRes->addRef();
-    }
-}
-
-static auto ddon_emit_0x01ab3970 __attribute__((used)) = &rStageInfo::getStartPos;
-
-void rStageInfo::setStartPos(rStartPos* pRes) {
-    if (mprStartPos != nullptr) {
-        mprStartPos->release();
-        mprStartPos = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        mprStartPos = static_cast<rStartPos*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u));
-    } else {
-        mprStartPos = pRes;
-        pRes->addRef();
-    }
-}
-
-static auto ddon_emit_0x01ab3980 __attribute__((used)) = &rStageInfo::getCmrPrmLstFld;
-
-void rStageInfo::setCmrPrmLstFld(rCameraParamList* pRes) {
-    if (mprCmrPrmLstFld != nullptr) {
-        mprCmrPrmLstFld->release();
-        mprCmrPrmLstFld = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        if ((mprCmrPrmLstFld = static_cast<rCameraParamList*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u))) != nullptr) {
-            mprCmrPrmLstFld->addPriority(1000u);
-        }
-    } else {
-        mprCmrPrmLstFld = pRes;
-        pRes->addRef();
-        if (mprCmrPrmLstFld != nullptr) {
-            mprCmrPrmLstFld->addPriority(1000u);
-        }
-    }
-}
-
-static auto ddon_emit_0x01ab3990 __attribute__((used)) = &rStageInfo::getCmrPrmLstEvt;
-
-void rStageInfo::setCmrPrmLstEvt(rCameraParamList* pRes) {
-    if (mprCmrPrmLstEvt != nullptr) {
-        mprCmrPrmLstEvt->release();
-        mprCmrPrmLstEvt = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isIntermediate()) {
-        if ((mprCmrPrmLstEvt = static_cast<rCameraParamList*>(sResource::getInstance()->createNative(static_cast<cResource*>(pRes), 1u))) != nullptr) {
-            mprCmrPrmLstEvt->addPriority(1000u);
-        }
-    } else {
-        mprCmrPrmLstEvt = pRes;
-        pRes->addRef();
-        if (mprCmrPrmLstEvt != nullptr) {
-            mprCmrPrmLstEvt->addPriority(1000u);
-        }
-    }
-}
-
-void rStageInfo::setSndZoneOcclusion(rZone* p) {
-    if (mprSoundZone[0] != nullptr) {
-        mprSoundZone[0]->cResource::release();
-        mprSoundZone[0] = nullptr;
-    }
-    if (p == nullptr) {
-        return;
-    }
-    if (p->isIntermediate()) {
-        mprSoundZone[0] = static_cast<rZone*>(sResource::getInstance()->createNative(static_cast<cResource*>(p), 1u));
-    } else {
-        mprSoundZone[0] = p;
-        p->addRef();
-    }
-}
-
-void rStageInfo::setSndZoneGenerator(rZone* p) {
-    if (mprSoundZone[1] != nullptr) {
-        mprSoundZone[1]->cResource::release();
-        mprSoundZone[1] = nullptr;
-    }
-    if (p == nullptr) {
-        return;
-    }
-    if (p->isIntermediate()) {
-        mprSoundZone[1] = static_cast<rZone*>(sResource::getInstance()->createNative(static_cast<cResource*>(p), 1u));
-    } else {
-        mprSoundZone[1] = p;
-        p->addRef();
-    }
-}
-
-void rStageInfo::setSndZoneTrigger(rZone* p) {
-    if (mprSoundZone[2] != nullptr) {
-        mprSoundZone[2]->cResource::release();
-        mprSoundZone[2] = nullptr;
-    }
-    if (p == nullptr) {
-        return;
-    }
-    if (p->isIntermediate()) {
-        mprSoundZone[2] = static_cast<rZone*>(sResource::getInstance()->createNative(static_cast<cResource*>(p), 1u));
-    } else {
-        mprSoundZone[2] = p;
-        p->addRef();
-    }
-}
-
-static auto ddon_emit_0x01ab39d0 __attribute__((used)) = &rStageInfo::getSndZoneOcclusion;
-
-static auto ddon_emit_0x01ab3a50 __attribute__((used)) = &rStageInfo::getSndZoneGenerator;
-
-static auto ddon_emit_0x01ab3ad0 __attribute__((used)) = &rStageInfo::getSndZoneTrigger;
-
-void rStageInfo::setZoneIndoorScr(rZone* p) {
-    mpZoneIndoorScr.setPtr(p);
-}
-
-void rStageInfo::setAnotherMapName(const MtString& inputName) {
-    strncpy(&mAnotherMapName[0], inputName.ptr(), 16ul);
-    mAnotherMapName[15] = '\0';
-}
-
-MT_CTSTR rStageInfo::getAnotherMapName() const {
-    return &mAnotherMapName[0];
-}
-
 rZone* rStageInfo::getZone(nStage::STG_ZONE type) {
     if (type <= 3) {
         return mpZoneList[type].mpPtr;
     } else {
         return nullptr;
     }
-}
-
-rZone* rStageInfo::getZoneIndoorScr() {
-    return mpZoneIndoorScr.mpPtr;
 }
 
 rZone* rStageInfo::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) {
@@ -630,11 +626,11 @@ rZone* rStageInfo::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) {
     }
 }
 
-inline rStageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rStageInfo::getDTI() const {
+    return rStageInfo::DTI;
+}
 
-rStageInfo::MyDTI rStageInfo::DTI("rStageInfo", &::cResource::DTI, 528ul, 0u, 0u);
-
-MtObject* rStageInfo::MyDTI::newInstance() const {
-    return new(16u) rStageInfo();
+MT_CTSTR rStageInfo::getExt() const {
+    return "sti";
 }
 

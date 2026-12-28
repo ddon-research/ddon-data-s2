@@ -25,8 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpAltitudeFallCtrl::getDTI() const {
-    return cpAltitudeFallCtrl::DTI;
+inline cpAltitudeFallCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpAltitudeFallCtrl::MyDTI cpAltitudeFallCtrl::DTI("cpAltitudeFallCtrl", &::cpComponent::DTI, 168ul, 0u, 0u);
+
+MtObject* cpAltitudeFallCtrl::MyDTI::newInstance() const {
+    return new (16u) cpAltitudeFallCtrl;
 }
 
 void* cpAltitudeFallCtrl::operator new(size_t sz, u32 align) {
@@ -62,13 +66,40 @@ void cpAltitudeFallCtrl::setup() {
     mDamageHeight = height;
 }
 
-void cpAltitudeFallCtrl::updatePtr() {
-    this->cpComponent::updatePtr();
-}
-
-__attribute__((weak)) void cpAltitudeFallCtrl::after() {
-    DDON_STUB("cpAltitudeFallCtrl::after")
-    /* stub */
+void cpAltitudeFallCtrl::after() {
+    if (mIsSearching) {
+        return;
+    }
+    if (!mIsAir) {
+        if (mpModel->isObjStatus(2)) {
+            mIsAir = true;
+            mHighestPointY = getPos().y;
+        }
+        return;
+    }
+    if (!mIsFallPath) {
+        if (!mpModel->isObjStatus(2) || mRequestInitFlg) {
+            init();
+            return;
+        }
+    } else {
+        mIsFallPath = false;
+    }
+    if (mHighestPointY < getPos().y) {
+        mHighestPointY = getPos().y;
+    }
+    if (mpModel->isObjStatus(0x1800)) {
+        mHighestPointY = mpModel->getPos().y;
+    }
+    mFallDistance = getPos().y - mHighestPointY;
+    if (!mIsAltitudeFall) {
+        f32 damageHeight = getDamageHeightWithAbility();
+        bool isActiveAltitudeFall = true;
+        if (isActiveAltitudeFall && damageHeight >= mFallDistance) {
+            mIsAltitudeFall = true;
+            callbackAltitudeFall();
+        }
+    }
 }
 
 void cpAltitudeFallCtrl::setCharParamEnemy(cCharParamEnemy* pParam) {
@@ -79,32 +110,53 @@ void cpAltitudeFallCtrl::setCharParamEnemy(cCharParamEnemy* pParam) {
     }
 }
 
-__attribute__((weak)) void cpAltitudeFallCtrl::callbackHitLand() {
-    DDON_STUB("cpAltitudeFallCtrl::callbackHitLand")
-    /* stub */
+void cpAltitudeFallCtrl::updatePtr() {
+    this->cpComponent::updatePtr();
+}
+
+void cpAltitudeFallCtrl::callbackHitLand() {
+    bool invalid_land_action = false;
+    if (mpModel->getActionRequestPtr() != nullptr) {
+        invalid_land_action = (mpModel->getActionRequestPtr()->getLandAction() == static_cast<u32>(-1));
+    }
+    
+    if (mpModel->isObjStatus(2) && mpModel->isObjStatusOld(2)) {
+        sCollision::Param Param(0x7fffffff, 0x3fffffff, nullptr, 0, 10, nullptr, true, 1, 0, true);
+        Param.setCollisionTarget(1, 0x20070101, 1, true);
+        sCollision::TriangleInfo HitInfo;
+        MtLineSegment sg;
+        if (mpModel->getScrCollisionPtr() != nullptr) {
+            sg.p1 = mpModel->getScrCollisionPtr()->getAdustPos();
+        } else {
+            sg.p1 = getPos();
+        }
+        sg.p0 = sg.p1;
+        sg.p1.y += -500.0f;
+        if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, false, &HitInfo, Param)) {
+            mFallDistance = HitInfo.hit_pos.y - mHighestPointY;
+            if (mFallDistance <= getDamageHeightWithAbility() && !invalid_land_action) {
+                mIsAltitudeFall = true;
+            }
+        }
+    }
+    
+    if (mIsAltitudeFall) {
+        callbackAltitudeFallLand();
+    }
+    
+    if (!invalid_land_action) {
+        mRequestInitFlg = true;
+    }
+    mLastFallDistance = mFallDistance;
 }
 
 void cpAltitudeFallCtrl::callbackFall() {
-    // Approximate from the ELF
     mIsFallPath = true;
     mIsAir = true;
-    uDDOModel* t0 = mpModel;
-    uCoord* t1 = t0->mpParent;
-    if (t1 != nullptr) {
-        mHighestPointY = t0->getWorldPos().y;
-    } else {
-        f32 t3 = t0->mPos.x;
-        f32 t4 = t0->mPos.y;
-        f32 t5 = t0->mPos.z;
-        mHighestPointY = t4;
-    }
+    mHighestPointY = getPos().y;
 }
 
-inline cpAltitudeFallCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpAltitudeFallCtrl::MyDTI cpAltitudeFallCtrl::DTI("cpAltitudeFallCtrl", &::cpComponent::DTI, 168ul, 0u, 0u);
-
-MtObject* cpAltitudeFallCtrl::MyDTI::newInstance() const {
-    return new (16u) cpAltitudeFallCtrl;
+const MtDTI& cpAltitudeFallCtrl::getDTI() const {
+    return cpAltitudeFallCtrl::DTI;
 }
 

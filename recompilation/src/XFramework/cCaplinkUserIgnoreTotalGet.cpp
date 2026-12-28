@@ -15,13 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::UserIgnoreTotalGetAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mTotal = 0;
-}
+inline nCaplink::UserIgnoreTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::UserIgnoreTotalGetReqCtx::getDTI() const {
-    return nCaplink::UserIgnoreTotalGetReqCtx::DTI;
+nCaplink::UserIgnoreTotalGetReqCtx::MyDTI nCaplink::UserIgnoreTotalGetReqCtx::DTI("UserIgnoreTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::UserIgnoreTotalGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserIgnoreTotalGetReqCtx;
 }
 
 void nCaplink::UserIgnoreTotalGetReqCtx::update() {
@@ -93,14 +92,6 @@ void nCaplink::UserIgnoreTotalGetReqCtx::request() {
     }
 }
 
-inline nCaplink::UserIgnoreTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::UserIgnoreTotalGetReqCtx::MyDTI nCaplink::UserIgnoreTotalGetReqCtx::DTI("UserIgnoreTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::UserIgnoreTotalGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::UserIgnoreTotalGetReqCtx;
-}
-
 void nCaplink::UserIgnoreTotalGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "total") != 0) {
         if (::strcmp(chars, "code") != 0) {
@@ -144,5 +135,14 @@ void nCaplink::UserIgnoreTotalGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::UserIgnoreTotalGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::UserIgnoreTotalGetReqCtx::getDTI() const {
+    return nCaplink::UserIgnoreTotalGetReqCtx::DTI;
+}
+
+void nCaplink::UserIgnoreTotalGetAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mTotal = 0;
 }
 

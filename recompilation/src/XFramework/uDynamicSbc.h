@@ -226,12 +226,22 @@ inline void uDynamicSbc::setSbcGroup(u8 GroupIndex) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uDynamicSbc::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uDynamicSbc::DTI);
+}
+
 inline cBVHCollision& uDynamicSbc::getBvh(u32 PartsIndex, u32 BVHIndex) {
     return *mpPartsInfo[PartsIndex].getBvhInfo(BVHIndex).getBvhPtr();
 }
 
 inline u32 uDynamicSbc::getBvhNum(u32 PartsIndex) const {
     return mpPartsInfo[PartsIndex].getBvhInfoNum();
+}
+
+inline const nCollision::ScrMaterialInfo& uDynamicSbc::getMaterialInfoConst(u32 PartsIndex, u32 BvhIndex, u32 TriIndex) const {
+    const u32 triNo = getPartsInfoConst(PartsIndex).getBvhInfoConst(BvhIndex).mRootTriangleIndex + TriIndex;
+    return mpStaticData->getMaterialInfoConst(triNo);
 }
 
 inline const uDynamicSbc::cPartsInfo& uDynamicSbc::getPartsInfoConst(u32 PartsIndex) const {
@@ -251,6 +261,11 @@ inline bool uDynamicSbc::isPartsActiveByIndex(u32 PartsIndex) const {
 inline cBVHCollision* uDynamicSbc::cBvhJobInfo::getBvhPtr() {
     // unproven
     return mpBvh;
+}
+
+inline void* uDynamicSbc::cBvhJobInfo::memAlloc(size_t s) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uDynamicSbc::DTI)->memAlloc(s, 16);
 }
 
 inline void uDynamicSbc::cBvhJobInfo::memFree(void* padr) {

@@ -17,8 +17,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rJobTutorialQuestList::getDTI() const {
-    return rJobTutorialQuestList::DTI;
+inline rJobTutorialQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rJobTutorialQuestList::MyDTI rJobTutorialQuestList::DTI("rJobTutorialQuestList", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rJobTutorialQuestList::cQuestId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rJobTutorialQuestList::cQuestId::MyDTI rJobTutorialQuestList::cQuestId::DTI("rJobTutorialQuestList::cQuestId", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* rJobTutorialQuestList::MyDTI::newInstance() const {
+    return new (16u) rJobTutorialQuestList;
 }
 
 u32 rJobTutorialQuestList::getJobTutorialQuestNum() const {
@@ -31,10 +39,6 @@ nQuest::QUEST_ID rJobTutorialQuestList::getJobTutorialQuestId(u32 idx) const {
     } else {
         return nQuest::INVALID_QUEST_ID;
     }
-}
-
-MT_CTSTR rJobTutorialQuestList::getExt() const {
-    return "jtq";
 }
 
 rJobTutorialQuestList::~rJobTutorialQuestList() {
@@ -96,16 +100,8 @@ bool rJobTutorialQuestList::load(MtStream& in) {
     return false;
 }
 
-inline rJobTutorialQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rJobTutorialQuestList::MyDTI rJobTutorialQuestList::DTI("rJobTutorialQuestList", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rJobTutorialQuestList::MyDTI::newInstance() const {
-    return new (16u) rJobTutorialQuestList;
-}
-
-const MtDTI& rJobTutorialQuestList::cQuestId::getDTI() const {
-    return rJobTutorialQuestList::cQuestId::DTI;
+MtObject* rJobTutorialQuestList::cQuestId::MyDTI::newInstance() const {
+    return new (16u) rJobTutorialQuestList::cQuestId;
 }
 
 rJobTutorialQuestList::cQuestId::~cQuestId() {
@@ -115,12 +111,16 @@ void rJobTutorialQuestList::cQuestId::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
 }
 
-inline rJobTutorialQuestList::cQuestId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rJobTutorialQuestList::getDTI() const {
+    return rJobTutorialQuestList::DTI;
+}
 
-rJobTutorialQuestList::cQuestId::MyDTI rJobTutorialQuestList::cQuestId::DTI("rJobTutorialQuestList::cQuestId", &::MtObject::DTI, 16ul, 0u, 0u);
+MT_CTSTR rJobTutorialQuestList::getExt() const {
+    return "jtq";
+}
 
-MtObject* rJobTutorialQuestList::cQuestId::MyDTI::newInstance() const {
-    return new (16u) rJobTutorialQuestList::cQuestId;
+const MtDTI& rJobTutorialQuestList::cQuestId::getDTI() const {
+    return rJobTutorialQuestList::cQuestId::DTI;
 }
 
 template MtTypedArray<rJobTutorialQuestList::cQuestId>::~MtTypedArray();

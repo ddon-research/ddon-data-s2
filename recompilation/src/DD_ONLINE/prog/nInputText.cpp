@@ -10,6 +10,147 @@
 #define DDON_STUB(name)
 #endif
 
+nInputText::cUnicodeString::cUnicodeString() {
+    mIndex = 0;
+    mSelectIndex = 0xFFFFFFFF;
+    mBuffer[0] = static_cast<wchar_t>(0);
+    mBufferUtf8[0] = 0;
+}
+
+nInputText::cUnicodeString::~cUnicodeString() {
+}
+
+void nInputText::cUnicodeString::clear() {
+    mIndex = 0;
+    mSelectIndex = 0xFFFFFFFF;
+    mBuffer[0] = static_cast<wchar_t>(0);
+    mBufferUtf8[0] = 0;
+}
+
+bool nInputText::cUnicodeString::getSelectRange(u32* pTop, u32* pLen, u32* pEnd) const {
+    if (!isSelecting()) {
+        return false;
+    }
+    u32 SelectTop;
+    u32 SelectEnd;
+    if (mIndex > mSelectIndex) {
+        SelectTop = mSelectIndex;
+        SelectEnd = mIndex;
+    } else {
+        SelectTop = mIndex;
+        SelectEnd = mSelectIndex;
+    }
+    if (pTop != nullptr) {
+        *pTop = SelectTop;
+    }
+    if (pLen != nullptr) {
+        *pLen = SelectEnd - SelectTop;
+    }
+    if (pEnd != nullptr) {
+        *pEnd = SelectEnd;
+    }
+    return true;
+}
+
+bool nInputText::cUnicodeString::forward() {
+    const u32 forward_index = ::nUnicode::GetForward(&mBuffer[0], mIndex);
+    if (forward_index != 0xFFFFFFFFu) {
+        mIndex = forward_index;
+        return true;
+    } else {
+        return false;
+    }
+}
+
+u32 nInputText::cUnicodeString::insert(MT_CWSTR src) {
+    const u32 insert_num = ::nUnicode::Insert(&mBuffer[0], src, mIndex, 1023u);
+    if (insert_num != 0) {
+        mIndex = mIndex + insert_num;
+    }
+    return insert_num;
+}
+
+u32 nInputText::cUnicodeString::copy(MT_CWSTR src) {
+    mIndex = ::nUnicode::Copy(&mBuffer[0], src, 1023u);
+    return mIndex;
+}
+
+void nInputText::cUnicodeString::copy(const nInputText::cUnicodeString& other) {
+    ::memcpy(static_cast<void*>(&mBuffer[0]), static_cast<const void*>(&other.mBuffer[0]), 4096ul);
+    mIndex = other.getIndex();
+    mSelectIndex = other.getSelectIndex();
+}
+
+void nInputText::cUnicodeString::cut(u32 maxCharacterCount) {
+    const u32 index = ::nUnicode::GetIndexFromCount(&mBuffer[0], maxCharacterCount);
+    mBuffer[index] = static_cast<wchar_t>(0);
+    if (index < mIndex) {
+        mIndex = index;
+        if (mSelectIndex != 0xFFFFFFFFu) {
+            if (mIndex < mSelectIndex) {
+                mSelectIndex = mIndex;
+            }
+        }
+    } else {
+        if (mSelectIndex != 0xFFFFFFFFu) {
+            if (index < mSelectIndex) {
+                mSelectIndex = index;
+            }
+        }
+    }
+}
+
+u32 nInputText::cUnicodeString::getCharacterIndex() const {
+    return ::nUnicode::GetCharacterCount(&mBuffer[0], mIndex);
+}
+
+u32 nInputText::cUnicodeString::getCharacterCount() const {
+    return ::nUnicode::GetCharacterCount(&mBuffer[0], 0xFFFFFFFFu);
+}
+
+MT_CTSTR nInputText::cUnicodeString::getUtf8() {
+    ::nUnicode::ConvertUcs16toUtf8(&mBufferUtf8[0], &mBuffer[0], 1023u);
+    return &mBufferUtf8[0];
+}
+
+nInputText::ConvertInfo::ConvertInfo() {
+    mString.mIndex = 0;
+    mString.mSelectIndex = 0xFFFFFFFF;
+    mString.mBuffer[0] = static_cast<wchar_t>(0);
+    mString.mBufferUtf8[0] = 0;
+    mInputInfo.::nIMEPS4::InputInfo::clear();
+}
+
+void nInputText::ConvertInfo::copy(const nInputText::ConvertInfo& other) {
+    mString.copy(other.mString);
+    mInputInfo = other.mInputInfo;
+}
+
+u32 nInputText::ConvertInfo::getCaretPos() const {
+    return static_cast<const ::nIMEPS4::InputInfo&>(mInputInfo).::nIMEPS4::InputInfo::getCaretIndex();
+}
+
+nInputText::CHARACTER_ATTRIBUTE nInputText::ConvertInfo::getCharacterAttribute(u32 charcterIndex) const {
+    switch (static_cast<unsigned int>(mInputInfo.::nIMEPS4::InputInfo::getCharacterAttribute(charcterIndex) - 1)) {
+        case 0:
+        {
+            return ::nInputText::CHARACTER_ATTRIBUTE_SELECTED;
+        }
+        case 1:
+        {
+            return ::nInputText::CHARACTER_ATTRIBUTE_BEFORE_CONVERT;
+        }
+        case 2:
+        {
+            return ::nInputText::CHARACTER_ATTRIBUTE_CONVERTING;
+        }
+        default:
+        {
+            return ::nInputText::CHARACTER_ATTRIBUTE_CONFIRMED;
+        }
+    }
+}
+
 nInputText::CandidateList::CandidateList() {
 }
 
@@ -95,145 +236,5 @@ void nInputText::Context::clearComp() {
     mConvertInfo.mString.mBuffer[0] = static_cast<wchar_t>(0);
     mConvertInfo.mString.mBufferUtf8[0] = 0;
     mConvertInfo.mInputInfo.::nIMEPS4::InputInfo::clear();
-}
-
-nInputText::ConvertInfo::ConvertInfo() {
-    mString.mIndex = 0;
-    mString.mSelectIndex = 0xFFFFFFFF;
-    mString.mBuffer[0] = static_cast<wchar_t>(0);
-    mString.mBufferUtf8[0] = 0;
-    mInputInfo.::nIMEPS4::InputInfo::clear();
-}
-
-void nInputText::ConvertInfo::copy(const nInputText::ConvertInfo& other) {
-    mString.copy(other.mString);
-    mInputInfo = other.mInputInfo;
-}
-
-u32 nInputText::ConvertInfo::getCaretPos() const {
-    return static_cast<const ::nIMEPS4::InputInfo&>(mInputInfo).::nIMEPS4::InputInfo::getCaretIndex();
-}
-
-nInputText::CHARACTER_ATTRIBUTE nInputText::ConvertInfo::getCharacterAttribute(u32 charcterIndex) const {
-    switch (static_cast<unsigned int>(mInputInfo.::nIMEPS4::InputInfo::getCharacterAttribute(charcterIndex) - 1)) {
-        case 0:
-        {
-            return ::nInputText::CHARACTER_ATTRIBUTE_SELECTED;
-        }
-        case 1:
-        {
-            return ::nInputText::CHARACTER_ATTRIBUTE_BEFORE_CONVERT;
-        }
-        case 2:
-        {
-            return ::nInputText::CHARACTER_ATTRIBUTE_CONVERTING;
-        }
-        default:
-        {
-            return ::nInputText::CHARACTER_ATTRIBUTE_CONFIRMED;
-        }
-    }
-}
-
-nInputText::cUnicodeString::cUnicodeString() {
-    mIndex = 0;
-    mSelectIndex = 0xFFFFFFFF;
-    mBuffer[0] = static_cast<wchar_t>(0);
-    mBufferUtf8[0] = 0;
-}
-
-nInputText::cUnicodeString::~cUnicodeString() {
-}
-
-void nInputText::cUnicodeString::clear() {
-    mIndex = 0;
-    mSelectIndex = 0xFFFFFFFF;
-    mBuffer[0] = static_cast<wchar_t>(0);
-    mBufferUtf8[0] = 0;
-}
-
-bool nInputText::cUnicodeString::getSelectRange(u32* pTop, u32* pLen, u32* pEnd) const {
-    // Approximate from the ELF
-    const u32 t0 = mSelectIndex;
-    if (t0 != 0xFFFFFFFFu) {
-        const u32 t1 = mIndex;
-        if (t0 == t1) {
-            return false;
-        } else {
-            if (pTop != nullptr) {
-                *pTop = (t0 < t1) ? t0 : t1;
-            }
-            if (pLen != nullptr) {
-                *pLen = ((t0 < t1) ? t1 : t0) - ((t0 < t1) ? t0 : t1);
-            }
-            if (pEnd != nullptr) {
-                *pEnd = (t0 < t1) ? t1 : t0;
-            }
-            return true;
-        }
-    } else {
-        return false;
-    }
-}
-
-bool nInputText::cUnicodeString::forward() {
-    const u32 forward_index = ::nUnicode::GetForward(&mBuffer[0], mIndex);
-    if (forward_index != 0xFFFFFFFFu) {
-        mIndex = forward_index;
-        return true;
-    } else {
-        return false;
-    }
-}
-
-u32 nInputText::cUnicodeString::insert(MT_CWSTR src) {
-    const u32 insert_num = ::nUnicode::Insert(&mBuffer[0], src, mIndex, 1023u);
-    if (insert_num != 0) {
-        mIndex = mIndex + insert_num;
-    }
-    return insert_num;
-}
-
-u32 nInputText::cUnicodeString::copy(MT_CWSTR src) {
-    mIndex = ::nUnicode::Copy(&mBuffer[0], src, 1023u);
-    return mIndex;
-}
-
-void nInputText::cUnicodeString::copy(const nInputText::cUnicodeString& other) {
-    ::memcpy(static_cast<void*>(&mBuffer[0]), static_cast<const void*>(&other.mBuffer[0]), 4096ul);
-    mIndex = other.getIndex();
-    mSelectIndex = other.getSelectIndex();
-}
-
-void nInputText::cUnicodeString::cut(u32 maxCharacterCount) {
-    const u32 index = ::nUnicode::GetIndexFromCount(&mBuffer[0], maxCharacterCount);
-    mBuffer[index] = static_cast<wchar_t>(0);
-    if (index < mIndex) {
-        mIndex = index;
-        if (mSelectIndex != 0xFFFFFFFFu) {
-            if (mIndex < mSelectIndex) {
-                mSelectIndex = mIndex;
-            }
-        }
-    } else {
-        if (mSelectIndex != 0xFFFFFFFFu) {
-            if (index < mSelectIndex) {
-                mSelectIndex = index;
-            }
-        }
-    }
-}
-
-u32 nInputText::cUnicodeString::getCharacterIndex() const {
-    return ::nUnicode::GetCharacterCount(&mBuffer[0], mIndex);
-}
-
-u32 nInputText::cUnicodeString::getCharacterCount() const {
-    return ::nUnicode::GetCharacterCount(&mBuffer[0], 0xFFFFFFFFu);
-}
-
-MT_CTSTR nInputText::cUnicodeString::getUtf8() {
-    ::nUnicode::ConvertUcs16toUtf8(&mBufferUtf8[0], &mBuffer[0], 1023u);
-    return &mBufferUtf8[0];
 }
 

@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUITelop::getDTI() const {
-    return uGUITelop::DTI;
+inline uGUITelop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUITelop::MyDTI uGUITelop::DTI("uGUITelop", &::uGUIBase::DTI, 4384ul, 0u, 0u);
+
+MtObject* uGUITelop::MyDTI::newInstance() const {
+    return new (16u) uGUITelop;
 }
 
 void* uGUITelop::operator new(size_t sz, u32 align) {
@@ -68,32 +72,6 @@ void uGUITelop::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCntSkip", &mCntSkip, 0u, 0u);
 }
 
-bool uGUITelop::loadResource() {
-    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_TELOP_GUI"), 129u, 1401260344l))) == nullptr)) {
-        return false;
-    }
-    return true;
-}
-
-__attribute__((weak)) void uGUITelop::setup() {
-    DDON_STUB("uGUITelop::setup")
-    /* stub */
-}
-
-void uGUITelop::move() {
-    if (mReserve) {
-        if (mIsEndLoadResource) {
-            if (mpMessageResource != nullptr) {
-                if (mpMessageResource->isUsage()) {
-                    mReserve = false;
-                    setMessage(mpMessageResource->getMessage(mMessageIndex), 0u);
-                }
-            }
-        }
-    }
-    this->uGUIBase::move();
-}
-
 static auto ddon_emit_0x01b07ce0 __attribute__((used)) = &uGUITelop::getMessageResource;
 
 void uGUITelop::setMessageResource(rGUIMessage* pRes) {
@@ -107,23 +85,6 @@ void uGUITelop::setMessageResource(rGUIMessage* pRes) {
         return;
     }
     pRes->addRef();
-}
-
-__attribute__((weak)) void uGUITelop::setNameNpc(MT_CTSTR msg, u32 uPage) {
-    DDON_STUB("uGUITelop::setNameNpc")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUITelop::setMessage(MT_CTSTR msg, u32 uPage) {
-    DDON_STUB("uGUITelop::setMessage")
-    /* stub */
-}
-
-void uGUITelop::setCntSkipChk(f32 fCnt, u32 uPage) {
-    if (uPage <= 63u) {
-        mPage[uPage].mEnable = true;
-        mPage[uPage].mCntSkipChk = fCnt;
-    }
 }
 
 static auto ddon_emit_0x01b07cf0 __attribute__((used)) = &uGUITelop::getMessageIndex;
@@ -143,30 +104,79 @@ u32 uGUITelop::getPageNum() {
     return 64;
 }
 
-u32 uGUITelop::getFinalPageIdx() {
-    unsigned int i0_1 = 0;
-    for (bool* v0_2 = &mPage[0].mEnable; i0_1 <= 63u; i0_1 += 1u, v0_2 += 32) {
-        if (!(*v0_2)) {
-            return i0_1;
-        }
+bool uGUITelop::loadResource() {
+    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_TELOP_GUI"), 129u, 1401260344l))) == nullptr)) {
+        return false;
     }
-    return 0;
+    return true;
 }
 
-void uGUITelop::ejectPage() {
-    mCntSkip = 0.0f;
-    mCurrentPage++;
-    if (mCurrentPage >= PAGE_MAX || !mPage[mCurrentPage].mEnable) {
-        setNextFunc(&uGUITelop::updateExit);
-        return;
+void uGUITelop::setup() {
+    uGUIBase::setup();
+    if (mIsEndLoadResource) {
+        setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11), true);
+        setPlay(true);
+        setInstNull(static_cast<cGUIInstNull*>(getInstance(3, false)), true);
+        mData.mpInstNullD = static_cast<cGUIInstNull*>(getInstance(4, false));
+        mData.mpInstName = static_cast<cGUIInstAnimation*>(getInstance(6, false));
+        getCastObjectMessage<cGUIObjMessage*>(mData.mpObjMsgName, mData.mpInstName, 2, mPage[mCurrentPage].mNameNpc.operator const char*());
+        mData.mpInstMsg = static_cast<cGUIInstAnimation*>(getInstance(2, false));
+        getCastObjectMessage<cGUIObjMessage*>(mData.mpObjMsgMsg, mData.mpInstMsg, mType == TYPE_FSM ? 3 : 2, mPage[mCurrentPage].mMessage.operator const char*());
+        adjustPositionName();
+        setNextFunc<uGUITelop>(&uGUITelop::updateInit);
     }
-    setObjectMessage(mData.mpObjMsgName, mPage[mCurrentPage].mNameNpc, 0, false);
-    setObjectMessage(mData.mpObjMsgMsg, mPage[mCurrentPage].mMessage, 0, false);
-    adjustPositionName();
 }
 
 void uGUITelop::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITelop::updateWait);
+}
+
+void uGUITelop::move() {
+    if (mReserve) {
+        if (mIsEndLoadResource) {
+            if (mpMessageResource != nullptr) {
+                if (mpMessageResource->isUsage()) {
+                    mReserve = false;
+                    setMessage(mpMessageResource->getMessage(mMessageIndex), 0u);
+                }
+            }
+        }
+    }
+    this->uGUIBase::move();
+}
+
+void uGUITelop::setMessage(MT_CTSTR msg, u32 uPage) {
+    if (uPage < PAGE_MAX) {
+        mPage[uPage].mEnable = true;
+        mPage[uPage].mMessage = msg;
+        if (mIsEndLoadResource && mCurrentPage == uPage) {
+            setObjectMessage(mData.mpObjMsgMsg, msg, 0, false);
+            adjustPositionName();
+        }
+    }
+}
+
+void uGUITelop::setNameNpc(MT_CTSTR msg, u32 uPage) {
+    if (uPage >= PAGE_MAX) {
+        return;
+    }
+    mPage[uPage].mEnable = true;
+    if (*msg != '\0') {
+        mPage[uPage].mNameNpc.format("%s :", msg);
+    } else {
+        mPage[uPage].mNameNpc = msg;
+    }
+    if (mIsEndLoadResource && uPage == mCurrentPage) {
+        setObjectMessage(mData.mpObjMsgName, mPage[uPage].mNameNpc, 0, false);
+        adjustPositionName();
+    }
+}
+
+void uGUITelop::setCntSkipChk(f32 fCnt, u32 uPage) {
+    if (uPage <= 63u) {
+        mPage[uPage].mEnable = true;
+        mPage[uPage].mCntSkipChk = fCnt;
+    }
 }
 
 void uGUITelop::updateWait() {
@@ -194,11 +204,29 @@ void uGUITelop::updateExit() {
     end();
 }
 
-inline uGUITelop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUITelop::ejectPage() {
+    mCntSkip = 0.0f;
+    mCurrentPage++;
+    if (mCurrentPage >= PAGE_MAX || !mPage[mCurrentPage].mEnable) {
+        setNextFunc(&uGUITelop::updateExit);
+        return;
+    }
+    setObjectMessage(mData.mpObjMsgName, mPage[mCurrentPage].mNameNpc, 0, false);
+    setObjectMessage(mData.mpObjMsgMsg, mPage[mCurrentPage].mMessage, 0, false);
+    adjustPositionName();
+}
 
-uGUITelop::MyDTI uGUITelop::DTI("uGUITelop", &::uGUIBase::DTI, 4384ul, 0u, 0u);
+u32 uGUITelop::getFinalPageIdx() {
+    unsigned int i0_1 = 0;
+    for (bool* v0_2 = &mPage[0].mEnable; i0_1 <= 63u; i0_1 += 1u, v0_2 += 32) {
+        if (!(*v0_2)) {
+            return i0_1;
+        }
+    }
+    return 0;
+}
 
-MtObject* uGUITelop::MyDTI::newInstance() const {
-    return new (16u) uGUITelop;
+const MtDTI& uGUITelop::getDTI() const {
+    return uGUITelop::DTI;
 }
 

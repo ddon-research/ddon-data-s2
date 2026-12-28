@@ -3,7 +3,9 @@
 #include <algorithm>
 #include "MtCollision.h"
 #include "MtCollisionDefine.h"
+#include "MtCollisionEpa.h"
 #include "MtCollisionMath.h"
+#include "MtCollisionMinkowskiDiff.h"
 #include "MtCollisionPrimitive3D.h"
 #include "MtMath.h"
 #include "MtPrimitive3D.h"
@@ -330,47 +332,24 @@ bool MtCollision::closestCore(const MtLineSegment& ls, const MtCollisionUtil::Mt
 }
 
 bool MtCollision::closest(const MtSphere& s, const MtVector3& pos, MtContact* pSphereContact) {
-    f32 j0;
-    f32 j1;
-    f32 j2;
-    f32 j3;
-    const f32 t0 = s.pos.x;
-    const f32 t1 = s.pos.y;
-    const f32 t2 = pos.x;
-    const f32 t3 = pos.y;
-    const f32 t4 = pos.z;
-    const f32 t5 = s.pos.z;
-    const f32 extent = s.r;
-    if (0.001f > ((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5)))) {
-        const f32 t6 = MtVector3::AxisX.x;
-        const f32 t7 = MtVector3::AxisX.y;
-        const f32 t8 = MtVector3::AxisX.z;
-        j0 = t8;
-        j1 = 0.0f;
-        j2 = t6;
-        j3 = t7;
+    const MtVector3& spos = s.getPosFast();
+    const MtVector3 dist_vec = pos - spos;
+    const f32 lengthSq = dist_vec.lengthSq();
+    const bool hit = lengthSq <= s.r * s.r;
+    f32 length;
+    MtVector3 dist_vecN;
+    if (lengthSq < 0.001f) {
+        length = 0.0f;
+        dist_vecN = MtVector3::AxisX;
     } else {
-        j0 = (t4 - t5) * (1.0f / __builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5))));
-        j1 = __builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5)));
-        j2 = (t2 - t0) * (1.0f / __builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5))));
-        j3 = (t3 - t1) * (1.0f / __builtin_sqrtf((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5))));
+        length = sqrtf(lengthSq);
+        dist_vecN = dist_vec * (1.0f / length);
     }
     if (pSphereContact != nullptr) {
-        pSphereContact->pos.x = t0 + (extent * j2);
-        pSphereContact->pos.y = t1 + (extent * j3);
-        pSphereContact->pos.z = t5 + (extent * j0);
-        pSphereContact->pos.pad_ = 0.0f;
-        pSphereContact->normal.x = j2;
-        pSphereContact->normal.y = j3;
-        pSphereContact->normal.z = j0;
-        pSphereContact->normal.pad_ = 0.0f;
-        pSphereContact->distance = j1 - extent;
-        pSphereContact->toi = 0.0f;
-        pSphereContact->bFind = (extent * extent) >= ((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5)));
-        return pSphereContact->bFind;
-    } else {
-        return (extent * extent) >= ((((t2 - t0) * (t2 - t0)) + ((t3 - t1) * (t3 - t1))) + ((t4 - t5) * (t4 - t5)));
+        const f32 depth = length - s.r;
+        pSphereContact->initialize(spos + dist_vecN * s.r, dist_vecN, depth, 0.0f, hit);
     }
+    return hit;
 }
 
 bool MtCollision::closest(const MtSphere& s, const MtLine& line, MtContact* pSphereContact, f32* pLine_t) {
@@ -474,6 +453,11 @@ bool MtCollision::closest(const MtSphere& sphere, const MtAABB& aabb, MtContact*
     return FlgHit;
 }
 
+__attribute__((weak)) bool MtCollision::closest(const MtAABB& aabb, const MtVector3& pos, MtContact* pAABBContact) {
+    DDON_STUB("MtCollision::closest")
+    return {};
+}
+
 bool MtCollision::closest(const MtSphere& sphere, const MtPlane& plane, MtContact* pSphereContact, MtContact* pPlaneContact) {
     const MtVector3& spos = sphere.getPosFast();
     const MtVector3& planeNormal = plane.getNormalFast();
@@ -533,14 +517,93 @@ bool MtCollision::closest(const MtSphere& sphere, const MtPlaneXZ& planeXZ, MtCo
     return hit;
 }
 
-__attribute__((weak)) bool MtCollision::closestCore(const MtSphere& sphere, const MtCollisionUtil::MtRect3DC& rect3D, MtContact& contact, u32& vid) {
-    DDON_STUB("MtCollision::closestCore")
-    return {};
+bool MtCollision::closestCore(const MtSphere& sphere, const MtCollisionUtil::MtRect3DC& rect3D, MtContact& contact, u32& vid) {
+    const MtVector3& rect3DNormal = rect3D.getNormal();
+    const MtPlane rect3DPlane(rect3DNormal, rect3D.getVertexLT());
+    if (!closest(sphere, rect3DPlane, &contact, nullptr)) {
+        return false;
+    }
+    vid = getRect3DVoronoiID(rect3D, contact.pos);
+    bool FlgTypeEdge;
+    MtCapsule edgeCapsule;
+    MtSphere vertexSphere;
+    switch (vid) {
+    case 0:
+        return true;
+    case 1:
+        edgeCapsule.initialize(rect3D.getVertexLT(), rect3D.getVertexLB(), sphere.r);
+        FlgTypeEdge = true;
+        break;
+    case 2:
+        edgeCapsule.initialize(rect3D.getVertexRT(), rect3D.getVertexRB(), sphere.r);
+        FlgTypeEdge = true;
+        break;
+    case 4:
+        edgeCapsule.initialize(rect3D.getVertexLT(), rect3D.getVertexRT(), sphere.r);
+        FlgTypeEdge = true;
+        break;
+    case 8:
+        edgeCapsule.initialize(rect3D.getVertexLB(), rect3D.getVertexRB(), sphere.r);
+        FlgTypeEdge = true;
+        break;
+    case 5:
+        vertexSphere.initialize(rect3D.getVertexLT(), sphere.r);
+        FlgTypeEdge = false;
+        break;
+    case 9:
+        vertexSphere.initialize(rect3D.getVertexLB(), sphere.r);
+        FlgTypeEdge = false;
+        break;
+    case 6:
+        vertexSphere.initialize(rect3D.getVertexRT(), sphere.r);
+        FlgTypeEdge = false;
+        break;
+    case 10:
+        vertexSphere.initialize(rect3D.getVertexRB(), sphere.r);
+        FlgTypeEdge = false;
+        break;
+    default:
+        return false;
+    }
+    const MtVector3& spos = sphere.getPosFast();
+    if (FlgTypeEdge) {
+        return closest(edgeCapsule, spos, &contact);
+    }
+    return closest(vertexSphere, spos, &contact);
 }
 
-__attribute__((weak)) bool MtCollision::closest(const MtCapsule& cap, const MtVector3& pos, MtContact* pCapsuleContact) {
-    DDON_STUB("MtCollision::closest")
-    return {};
+bool MtCollision::closest(const MtCapsule& cap, const MtVector3& pos, MtContact* pCapsuleContact) {
+    const MtVector3 v = cap.p1 - cap.p0;
+    if (v.lengthSq() < 1.1920929e-07f) {
+        const MtSphere s0(cap.p0, cap.r);
+        return closest(s0, pos, pCapsuleContact);
+    }
+    const MtLineSegment& ls = cap.getAxisFast();
+    f32 t = 0.0f;
+    const f32 distSq = sqrDistance(ls, pos, &t);
+    f32 dist = sqrtf(distSq);
+    const f32 extent = cap.r;
+    const MtVector3 cross_pos = ls.getPos(t);
+    MtVector3 normal = pos - cross_pos;
+    if (distSq < 0.001f) {
+        const MtVector3 ls_vec = v.normalizeFast();
+        if (fabsf(MtVector3::AxisX.innerProduct(ls_vec)) > 0.999f) {
+            normal = MtVector3::AxisY;
+        } else {
+            normal = MtVector3::AxisX;
+        }
+        normal = ls_vec.outerProduct(normal);
+        normal = normal.outerProduct(ls_vec);
+        normal = normal.normalizeFast();
+    } else {
+        normal = normal * (1.0f / dist);
+    }
+    dist -= extent;
+    const bool FlgHit = dist <= 0.0f;
+    if (pCapsuleContact != nullptr) {
+        pCapsuleContact->initialize(cross_pos + normal * cap.r, normal, dist, 0.0f, FlgHit);
+    }
+    return FlgHit;
 }
 
 bool MtCollision::closest(const MtCapsule& cap, const MtLine& line, MtContact* pCapsuleContact, f32* pLine_t) {
@@ -704,14 +767,62 @@ __attribute__((weak)) bool MtCollision::closest(const MtCapsule& c0, const MtCap
     return {};
 }
 
-__attribute__((weak)) bool MtCollision::closest(const MtCapsule& capsule, const MtPlane& plane, MtContact* pCapsuleContact, MtContact* pPlaneContact) {
-    DDON_STUB("MtCollision::closest")
-    return {};
+bool MtCollision::closest(const MtCapsule& capsule, const MtPlane& plane, MtContact* pCapsuleContact, MtContact* pPlaneContact) {
+    const MtLineSegment& _c0Axis = capsule.getAxisFast();
+    if ((_c0Axis.p1 - _c0Axis.p0).lengthSq() < 1.1920929e-07f) {
+        const MtSphere _s0 = capsule.getSpherePoint0();
+        return closest(_s0, plane, pCapsuleContact, pPlaneContact);
+    }
+    const MtLineSegment& CapsuleAxis = capsule.getAxisFast();
+    f32 nposT = 0.0f;
+    MtContact contact;
+    const bool FlgAxisHit = closest(CapsuleAxis, plane, &nposT, &contact, false);
+    bool ret = FlgAxisHit || (contact.distance < capsule.r);
+    const f32 distance = contact.distance - capsule.r;
+    if (pCapsuleContact != nullptr) {
+        const MtVector3 nposLS = CapsuleAxis.getPos(nposT);
+        const MtVector3 r4 = capsule.getRadiusByVector3();
+        const MtVector3 normalM = contact.normal * MtVector3::NegativeOne;
+        const MtVector3 npos = MtVector4(nposLS, 0.0f) + MtVector4(r4, 0.0f) * MtVector4(normalM, 0.0f);
+        pCapsuleContact->initialize(npos, normalM, distance, 0.0f, ret);
+    }
+    if (pPlaneContact != nullptr) {
+        pPlaneContact->initialize(contact.pos, contact.normal, distance, 0.0f, ret);
+    }
+    return ret;
 }
 
-__attribute__((weak)) bool MtCollision::closest(const MtAABB& aabb, const MtVector3& pos, MtContact* pAABBContact) {
-    DDON_STUB("MtCollision::closest")
-    return {};
+bool MtCollision::closestCommon(const MtAABB& aabb, const MtVector3& pos, MtContact* pAABBContact) {
+    MtVector3 npos;
+    const f32 distSq = MtCollision::sqrDistance(aabb, pos, npos);
+    float t1 = 1.1920929e-7f;
+    if (t1 > distSq) {
+        return true;
+    } else {
+        if (pAABBContact != nullptr) {
+            float t2 = 1.0f;
+            const f32 t3 = pos.x;
+            const f32 t4 = pos.y;
+            f32 t5 = npos.x;
+            f32 t6 = npos.y;
+            const f32 t7 = pos.z;
+            f32 t8 = npos.z;
+            pAABBContact->pos.x = t5;
+            pAABBContact->pos.y = t6;
+            pAABBContact->pos.z = t8;
+            pAABBContact->pos.pad_ = 0.0f;
+            pAABBContact->normal.x = (t3 - t5) * (t2 / __builtin_sqrtf(distSq));
+            pAABBContact->normal.y = (t4 - t6) * (t2 / __builtin_sqrtf(distSq));
+            pAABBContact->normal.z = (t7 - t8) * (t2 / __builtin_sqrtf(distSq));
+            pAABBContact->normal.pad_ = 0.0f;
+            pAABBContact->distance = __builtin_sqrtf(distSq);
+            pAABBContact->toi = 0.0f;
+            pAABBContact->bFind = false;
+            return false;
+        } else {
+            return false;
+        }
+    }
 }
 
 bool MtCollision::closest(const MtAABB& aabb, const MtLine& line, MtContact* pAABBContact, f32* pLine_t) {
@@ -865,25 +976,6 @@ bool MtCollision::closest(const MtAABB& aabb, const MtLineSegment& ls, MtContact
         pAABBContact->initialize(contactPushedAABB.pos, -SeparateAxis, depthMax, 0.0f, true);
     }
     return true;
-}
-
-bool MtCollision::closest(const MtAABB& aabb, const MtCapsule& cap, MtContact* pAABBContact, MtContact* pCapsuleContact) {
-    if ((cap.p1 - cap.p0).lengthSq() < 0.001f) {
-        const MtSphere s = cap.getSpherePoint0();
-        return closest(s, aabb, pCapsuleContact, pAABBContact);
-    }
-    MtContact contactAABB, contactCapsule;
-    const MtLineSegment& CapsuleAxis = cap.getAxisFast();
-    closest(aabb, CapsuleAxis, &contactAABB, static_cast<f32*>(nullptr));
-    const bool FlgHit = contactAABB.distance < cap.r;
-    const f32 UseDistance = contactAABB.distance - cap.r;
-    if (pAABBContact != nullptr) {
-        pAABBContact->initialize(contactAABB.pos, contactAABB.normal, UseDistance, 0.0f, FlgHit);
-    }
-    if (pCapsuleContact != nullptr) {
-        pCapsuleContact->initialize(contactAABB.pos + contactAABB.normal * UseDistance, -contactAABB.normal, UseDistance, 0.0f, FlgHit);
-    }
-    return FlgHit;
 }
 
 bool MtCollision::closest(const MtAABB& aabb0, const MtAABB& aabb1, MtContact* pAABBContact0, MtContact* pAABBContact1, bool FlgOutputHitPos, bool FlgCheckNoHitResult) {
@@ -1300,9 +1392,56 @@ bool MtCollision::closest(const MtAABB& aabb0, const MtAABB& aabb1, MtContact* p
     return false;
 }
 
-__attribute__((weak)) bool MtCollision::closest(const MtAABB& aabb, const MtOBB& obb, MtContact* pAABBContact, MtContact* pObbContact) {
-    DDON_STUB("MtCollision::closest")
-    return {};
+bool MtCollision::closest(const MtAABB& aabb, const MtCapsule& cap, MtContact* pAABBContact, MtContact* pCapsuleContact) {
+    if ((cap.p1 - cap.p0).lengthSq() < 0.001f) {
+        const MtSphere s = cap.getSpherePoint0();
+        return closest(s, aabb, pCapsuleContact, pAABBContact);
+    }
+    MtContact contactAABB, contactCapsule;
+    const MtLineSegment& CapsuleAxis = cap.getAxisFast();
+    closest(aabb, CapsuleAxis, &contactAABB, static_cast<f32*>(nullptr));
+    const bool FlgHit = contactAABB.distance < cap.r;
+    const f32 UseDistance = contactAABB.distance - cap.r;
+    if (pAABBContact != nullptr) {
+        pAABBContact->initialize(contactAABB.pos, contactAABB.normal, UseDistance, 0.0f, FlgHit);
+    }
+    if (pCapsuleContact != nullptr) {
+        pCapsuleContact->initialize(contactAABB.pos + contactAABB.normal * UseDistance, -contactAABB.normal, UseDistance, 0.0f, FlgHit);
+    }
+    return FlgHit;
+}
+
+bool MtCollision::closest(const MtAABB& aabb, const MtOBB& obb, MtContact* pAABBContact, MtContact* pObbContact) {
+    MtOBB aabbOBB;
+    aabb.convertOBB(aabbOBB);
+    return closest(aabbOBB, obb, pAABBContact, pObbContact);
+}
+
+bool MtCollision::closest(const MtOBB& obb1, const MtOBB& obb2, MtContact* obb1_closest, MtContact* obb2_closest) {
+    alignas(MtContact) unsigned char t1[sizeof(MtContact)];
+    MtContact& contact1 = *reinterpret_cast<MtContact*>(t1);
+    new (&contact1.pos) MtVector3();
+    new (&contact1.normal) MtVector3();
+    contact1.distance = 3.40282347e+38f;
+    contact1.toi = 0.0f;
+    contact1.bFind = false;
+    
+    alignas(MtContact) unsigned char t2[sizeof(MtContact)];
+    MtContact& contact2 = *reinterpret_cast<MtContact*>(t2);
+    new (&contact2.pos) MtVector3();
+    new (&contact2.normal) MtVector3();
+    contact2.distance = 3.40282347e+38f;
+    contact2.toi = 0.0f;
+    contact2.bFind = false;
+    
+    const bool FlgHit = MtCollision::closestCore(obb1, obb2, contact1, contact2, false, true);
+    if (obb1_closest) {
+        *obb1_closest = contact1;
+    }
+    if (obb2_closest) {
+        *obb2_closest = contact2;
+    }
+    return FlgHit;
 }
 
 bool MtCollision::closest(const MtAABB& aabb, const MtPlane& plane, MtContact* pAABBContact, MtContact* pPlaneContact, bool FlgForceNoHit) {
@@ -1520,39 +1659,6 @@ bool MtCollision::closest(const MtAABB& aabb, const MtPlaneXZ& planeXZ, MtContac
     return b4_0;
 }
 
-bool MtCollision::closestCommon(const MtAABB& aabb, const MtVector3& pos, MtContact* pAABBContact) {
-    MtVector3 npos;
-    const f32 distSq = MtCollision::sqrDistance(aabb, pos, npos);
-    float t1 = 1.1920929e-7f;
-    if (t1 > distSq) {
-        return true;
-    } else {
-        if (pAABBContact != nullptr) {
-            float t2 = 1.0f;
-            const f32 t3 = pos.x;
-            const f32 t4 = pos.y;
-            f32 t5 = npos.x;
-            f32 t6 = npos.y;
-            const f32 t7 = pos.z;
-            f32 t8 = npos.z;
-            pAABBContact->pos.x = t5;
-            pAABBContact->pos.y = t6;
-            pAABBContact->pos.z = t8;
-            pAABBContact->pos.pad_ = 0.0f;
-            pAABBContact->normal.x = (t3 - t5) * (t2 / __builtin_sqrtf(distSq));
-            pAABBContact->normal.y = (t4 - t6) * (t2 / __builtin_sqrtf(distSq));
-            pAABBContact->normal.z = (t7 - t8) * (t2 / __builtin_sqrtf(distSq));
-            pAABBContact->normal.pad_ = 0.0f;
-            pAABBContact->distance = __builtin_sqrtf(distSq);
-            pAABBContact->toi = 0.0f;
-            pAABBContact->bFind = false;
-            return false;
-        } else {
-            return false;
-        }
-    }
-}
-
 bool MtCollision::closest(const MtOBB& obb, const MtVector3& pos, MtContact* pOBBContact) {
     const MtVector3& extent = obb.extent;
     const MtAABB lobb(-extent, extent);
@@ -1664,31 +1770,9 @@ bool MtCollision::closest(const MtOBB& obb, const MtCapsule& cap, MtContact* pOB
     return hit;
 }
 
-bool MtCollision::closest(const MtOBB& obb1, const MtOBB& obb2, MtContact* obb1_closest, MtContact* obb2_closest) {
-    alignas(MtContact) unsigned char t1[sizeof(MtContact)];
-    MtContact& contact1 = *reinterpret_cast<MtContact*>(t1);
-    new (&contact1.pos) MtVector3();
-    new (&contact1.normal) MtVector3();
-    contact1.distance = 3.40282347e+38f;
-    contact1.toi = 0.0f;
-    contact1.bFind = false;
-    
-    alignas(MtContact) unsigned char t2[sizeof(MtContact)];
-    MtContact& contact2 = *reinterpret_cast<MtContact*>(t2);
-    new (&contact2.pos) MtVector3();
-    new (&contact2.normal) MtVector3();
-    contact2.distance = 3.40282347e+38f;
-    contact2.toi = 0.0f;
-    contact2.bFind = false;
-    
-    const bool FlgHit = MtCollision::closestCore(obb1, obb2, contact1, contact2, false, true);
-    if (obb1_closest) {
-        *obb1_closest = contact1;
-    }
-    if (obb2_closest) {
-        *obb2_closest = contact2;
-    }
-    return FlgHit;
+__attribute__((weak)) bool MtCollision::closestCore(const MtOBB& obb1, const MtOBB& obb2, MtContact& contact1, MtContact& contact2, bool FlgNoHitEnd, bool FlgEnableOutput) {
+    DDON_STUB("MtCollision::closestCore")
+    return {};
 }
 
 bool MtCollision::closest(const MtOBB& obb, const MtPlane& plane, MtContact* pOBBContact, MtContact* pPlaneContact) {
@@ -1805,11 +1889,6 @@ bool MtCollision::closest(const MtOBB& obb, const MtPlaneXZ& planeXZ, MtContact*
     return false;
 }
 
-__attribute__((weak)) bool MtCollision::closestCore(const MtOBB& obb1, const MtOBB& obb2, MtContact& contact1, MtContact& contact2, bool FlgNoHitEnd, bool FlgEnableOutput) {
-    DDON_STUB("MtCollision::closestCore")
-    return {};
-}
-
 bool MtCollision::closest(const MtPlane& plane, const MtVector3& pos, MtContact* pPlaneContact) {
     const MtVector3& planeNormal = plane.getNormalFast();
     const f32 distance = pos.innerProduct(planeNormal) + plane.dist;
@@ -1825,9 +1904,91 @@ bool MtCollision::closest(const MtPlane& plane, const MtVector3& pos, MtContact*
     return hit;
 }
 
-__attribute__((weak)) bool MtCollision::closestExpansion(const MtPlane& plane, const MtLineSegment& ls, f32& dist0, f32& dist1, MtContact* pPlaneContact, f32* pLine_t, bool FlgLegacyMode) {
-    DDON_STUB("MtCollision::closestExpansion")
-    return {};
+bool MtCollision::closestExpansion(const MtPlane& plane, const MtLineSegment& ls, f32& dist0, f32& dist1, MtContact* pPlaneContact, f32* pLine_t, bool FlgLegacyMode) {
+    const MtVector3& PlaneNormal = plane.getNormalFast();
+    const MtVector3 dir = ls.p1 - ls.p0;
+    const f32 dirLen = dir.length();
+    const MtVector3 dirN = dir * (1.0f / dirLen);
+    bool hit = false;
+    MtContact contact;
+    f32 t = 0.0f;
+    const f32 dot = PlaneNormal.innerProduct(dirN);
+    const f32 ls_len = dir.innerProduct(dirN);
+    const f32 dotA = __builtin_fabsf(dot);
+    const f32 dot2 = dir.innerProduct(PlaneNormal);
+    dist0 = ls.p0.innerProduct(PlaneNormal) + plane.dist;
+    dist1 = ls.p1.innerProduct(PlaneNormal) + plane.dist;
+    if (dotA < 0.001f) {
+        const f32 dist0A = __builtin_fabsf(dist0);
+        if (dist0A < 0.001f) {
+            if (pLine_t != nullptr) {
+                *pLine_t = 0.0f;
+            }
+            if (pPlaneContact != nullptr) {
+                pPlaneContact->initialize(ls.p0, PlaneNormal, 0.0f, 0.0f, true);
+            }
+            return true;
+        }
+        const MtVector3 nposPlane = ls.p0 - PlaneNormal * dist0;
+        const bool cmpDist0 = dist0 >= 0.0f;
+        const MtVector3 n = cmpDist0 ? PlaneNormal : -PlaneNormal;
+        const f32 distA = __builtin_fabsf(dist0);
+        contact.initialize(nposPlane, n, distA, 0.0f, false);
+    } else if (!FlgLegacyMode && dist0 < 0.0f && dist1 > 0.0f) {
+        const f32 dist0A = -dist0;
+        if (dist0A > dist1) {
+            closest(plane, ls.p1, &contact);
+            t = ls_len;
+        } else {
+            closest(plane, ls.p0, &contact);
+            t = 0.0f;
+        }
+        contact.normal = -contact.normal;
+        contact.distance = -contact.distance;
+        hit = true;
+    } else if (!FlgLegacyMode && dist0 > 0.0f && dist1 < 0.0f) {
+        const f32 dist1A = -dist1;
+        if (dist1A > dist0) {
+            closest(plane, ls.p0, &contact);
+            t = 0.0f;
+        } else {
+            closest(plane, ls.p1, &contact);
+            t = ls_len;
+        }
+        contact.normal = -contact.normal;
+        contact.distance = -contact.distance;
+        hit = true;
+    } else {
+        t = -(dist0 / dot2);
+        if (t < 0.0f) {
+            const MtVector3 nposPlane = ls.p0 - PlaneNormal * dist0;
+            const bool cmpDist0 = dist0 >= 0.0f;
+            const MtVector3 n = cmpDist0 ? PlaneNormal : -PlaneNormal;
+            const f32 distA = __builtin_fabsf(dist0);
+            contact.initialize(nposPlane, n, distA, 0.0f, false);
+            t = 0.0f;
+        } else if (t > 1.0f) {
+            const MtVector3 nposPlane = ls.p1 - PlaneNormal * dist1;
+            const bool cmpDist1 = dist1 >= 0.0f;
+            const MtVector3 n = cmpDist1 ? PlaneNormal : -PlaneNormal;
+            const f32 distA = __builtin_fabsf(dist1);
+            contact.initialize(nposPlane, n, distA, 0.0f, false);
+            t = ls_len;
+        } else {
+            const MtVector3 nposPlane = ls.p0 + dir * t;
+            const f32 distMin = std::min(dist0, dist1);
+            contact.initialize(nposPlane, PlaneNormal, distMin, 0.0f, true);
+            hit = true;
+            t *= dirLen;
+        }
+    }
+    if (pLine_t != nullptr) {
+        *pLine_t = t;
+    }
+    if (pPlaneContact != nullptr) {
+        pPlaneContact->initialize(contact.pos, contact.normal, contact.distance, 0.0f, hit);
+    }
+    return hit;
 }
 
 bool MtCollision::closest(const MtTriangle& tri, const MtVector3& pos, MtContact* pTriangleContact) {
@@ -2107,6 +2268,30 @@ bool MtCollision::closest(const MtTriangle& tri, const MtLineSegment& ls, MtCont
     return closestExpansion(tri, ls, triNormal, dist0, dist1, pTriangleContact, pLine_t, false);
 }
 
+bool MtCollision::closestExpansion(const MtTriangle& tri, const MtLineSegment& ls, MtVector3& triNormalOut, f32& dist0, f32& dist1, MtContact* pTriangleContact, f32* pLine_t, bool FlgAntiZeroNormalEnable) {
+    const MtVector3 ls_dir = ls.p1 - ls.p0;
+    const MtVector3 ls_dirN = ls_dir.normalizeFast();
+    const MtPlane triPlane(tri.p0, tri.p1, tri.p2);
+    const MtVector3& triNormal = triPlane.getNormalFast();
+    MtContact contactTriPlaneLS;
+    triNormalOut = triNormal;
+    dist0 = triNormal.innerProduct(ls.p0) + triPlane.dist;
+    dist1 = triNormal.innerProduct(ls.p1) + triPlane.dist;
+    const f32 dot = ls_dirN.innerProduct(triNormal);
+    const f32 dist0A = fabsf(dist0);
+    const f32 dist1A = fabsf(dist1);
+    const f32 dotA = fabsf(dot);
+    const f32 distAMin = dist1A < dist0A ? dist1A : dist0A;
+    if (dotA < 0.001f && distAMin < 0.001f) {
+        return closestExpansionCoreTriVsLS_CaseFlat(tri, ls, triNormal, dist0, dist1, pTriangleContact, pLine_t, FlgAntiZeroNormalEnable);
+    }
+    if (intersect(tri, ls)) {
+        return closestExpansionCoreTriVsLS_CaseHit(tri, ls, triNormal, dist0, dist1, pTriangleContact, pLine_t, FlgAntiZeroNormalEnable);
+    }
+    closestExpansionCoreTriVsLS_CaseDefault(tri, ls, triNormal, dist0, dist1, pTriangleContact, pLine_t, FlgAntiZeroNormalEnable);
+    return false;
+}
+
 bool MtCollision::closest(const MtTriangle& tri, const MtSphere& s, MtContact* pTriangleContact, MtContact* pSphereContact) {
     MtContact contact0;
     MtContact contact1;
@@ -2126,9 +2311,42 @@ bool MtCollision::closest(const MtTriangle& tri, const MtSphere& s, MtContact* p
     return contact1.bFind;
 }
 
-__attribute__((weak)) bool MtCollision::closest(const MtTriangle& tri, const MtCapsule& capsule, MtContact* pTriangleContact, MtContact* pCapsuleContact) {
-    DDON_STUB("MtCollision::closest")
-    return {};
+bool MtCollision::closest(const MtTriangle& tri, const MtCapsule& capsule, MtContact* pTriangleContact, MtContact* pCapsuleContact) {
+    MtContact TriangleContactL;
+    MtContact CapsuleContactL;
+    const MtLineSegment CapsuleAxis(capsule.p0, capsule.p1);
+    const MtVector3 CapsuleAxisDir = CapsuleAxis.p1 - CapsuleAxis.p0;
+    MtVector3 CapsuleAxisDirLen4;
+    MtVector3 CapsuleAxisLenDirR4;
+    MtVector3 CapsuleAxisDirLenSq4;
+    MtVector3 CapsuleAxisDirN;
+    CapsuleAxisDirLenSq4.x = CapsuleAxisDirLenSq4.y = CapsuleAxisDirLenSq4.z = CapsuleAxisDir.x * CapsuleAxisDir.x + CapsuleAxisDir.y * CapsuleAxisDir.y + CapsuleAxisDir.z * CapsuleAxisDir.z;
+    CapsuleAxisDirLen4.x = CapsuleAxisDirLen4.y = CapsuleAxisDirLen4.z = CapsuleAxisDir.length();
+    CapsuleAxisLenDirR4.x = CapsuleAxisLenDirR4.y = CapsuleAxisLenDirR4.z = 1.0f / CapsuleAxisDirLen4.x;
+    CapsuleAxisDirN = CapsuleAxisDir * CapsuleAxisLenDirR4;
+    const MtVector3 epsilon4(1.1920929e-07f);
+    const MtVector3 CapsuleR4(capsule.r);
+    f32 t;
+    f32 dist0;
+    f32 dist1;
+    MtVector3 triNormal;
+    closestExpansion(tri, CapsuleAxis, triNormal, dist0, dist1, &TriangleContactL, &t, true);
+    const MtVector3 t4(t);
+    const bool FlgHit = TriangleContactL.distance < capsule.r;
+    TriangleContactL.distance -= capsule.r;
+    TriangleContactL.bFind = FlgHit;
+    const MtVector3 nposCapsuleAxis = CapsuleAxisDirN * t4 + capsule.p0;
+    CapsuleContactL.pos = nposCapsuleAxis - TriangleContactL.normal * CapsuleR4;
+    CapsuleContactL.normal = -TriangleContactL.normal;
+    CapsuleContactL.distance = TriangleContactL.distance;
+    CapsuleContactL.bFind = FlgHit;
+    if (pTriangleContact != nullptr) {
+        *pTriangleContact = TriangleContactL;
+    }
+    if (pCapsuleContact != nullptr) {
+        *pCapsuleContact = CapsuleContactL;
+    }
+    return FlgHit;
 }
 
 bool MtCollision::closest(const MtTriangle& triangle, const MtAABB& aabb, MtContact* pTriangleContact, MtContact* pAABBContact) {
@@ -2256,35 +2474,6 @@ bool MtCollision::closest(const MtTriangle& triangle, const MtAABB& aabb, MtCont
     return true;
 }
 
-__attribute__((weak)) bool MtCollision::closest(const MtTriangle& triangle, const MtOBB& obb, MtContact* pTriangleContact, MtContact* pOBBContact) {
-    DDON_STUB("MtCollision::closest")
-    return {};
-}
-
-bool MtCollision::closestExpansion(const MtTriangle& tri, const MtLineSegment& ls, MtVector3& triNormalOut, f32& dist0, f32& dist1, MtContact* pTriangleContact, f32* pLine_t, bool FlgAntiZeroNormalEnable) {
-    const MtVector3 ls_dir = ls.p1 - ls.p0;
-    const MtVector3 ls_dirN = ls_dir.normalizeFast();
-    const MtPlane triPlane(tri.p0, tri.p1, tri.p2);
-    const MtVector3& triNormal = triPlane.getNormalFast();
-    MtContact contactTriPlaneLS;
-    triNormalOut = triNormal;
-    dist0 = triNormal.innerProduct(ls.p0) + triPlane.dist;
-    dist1 = triNormal.innerProduct(ls.p1) + triPlane.dist;
-    const f32 dot = ls_dirN.innerProduct(triNormal);
-    const f32 dist0A = fabsf(dist0);
-    const f32 dist1A = fabsf(dist1);
-    const f32 dotA = fabsf(dot);
-    const f32 distAMin = dist1A < dist0A ? dist1A : dist0A;
-    if (dotA < 0.001f && distAMin < 0.001f) {
-        return closestExpansionCoreTriVsLS_CaseFlat(tri, ls, triNormal, dist0, dist1, pTriangleContact, pLine_t, FlgAntiZeroNormalEnable);
-    }
-    if (intersect(tri, ls)) {
-        return closestExpansionCoreTriVsLS_CaseHit(tri, ls, triNormal, dist0, dist1, pTriangleContact, pLine_t, FlgAntiZeroNormalEnable);
-    }
-    closestExpansionCoreTriVsLS_CaseDefault(tri, ls, triNormal, dist0, dist1, pTriangleContact, pLine_t, FlgAntiZeroNormalEnable);
-    return false;
-}
-
 bool MtCollision::closestCoreTriVsAABBForOutside(const MtTriangle& tri, const MtAABB& aabb, MtContact* pTriangleContact, MtContact* pAABBContact) {
     const MtPlane triPlane(tri.p0, tri.p1, tri.p2);
     MtContact contactTriagnle, contactPlane, contactAABB;
@@ -2322,6 +2511,26 @@ bool MtCollision::closestCoreTriVsAABBForOutside(const MtTriangle& tri, const Mt
         pAABBContact->initialize(contactAABB.pos, contactAABB.normal, contactAABB.distance, contactAABB.toi, FlgHit);
     }
     return FlgHit;
+}
+
+bool MtCollision::closest(const MtTriangle& triangle, const MtOBB& obb, MtContact* pTriangleContact, MtContact* pOBBContact) {
+    const MtMatrix& ObbMatrix = obb.getMatrix();
+    const MtMatrix ObbMatrixI = ObbMatrix.inverse();
+    const MtTriangle triangleL(
+        triangle.p0.transform(ObbMatrixI),
+        triangle.p1.transform(ObbMatrixI),
+        triangle.p2.transform(ObbMatrixI));
+    const MtAABB obbL(-obb.getExtent(), obb.getExtent());
+    const bool ret = MtCollision::closest(triangleL, obbL, pTriangleContact, pOBBContact);
+    if (pTriangleContact != nullptr) {
+        pTriangleContact->pos = pTriangleContact->pos.transform(ObbMatrix);
+        pTriangleContact->normal = pTriangleContact->normal.transformNormal(ObbMatrix);
+    }
+    if (pOBBContact != nullptr) {
+        pOBBContact->pos = pOBBContact->pos.transform(ObbMatrix);
+        pOBBContact->normal = pOBBContact->normal.transformNormal(ObbMatrix);
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool MtCollision::closestExpansionCoreTriVsLS_CaseFlat(const MtTriangle& tri, const MtLineSegment& ls, const MtVector3& triNormal, f32& dist0, f32& dist1, MtContact* pTriangleContact, f32* pLine_t, bool FlgAntiZeroNormalEnable) {
@@ -2674,9 +2883,42 @@ bool MtCollision::closest(const MtCylinder& cylinder, const MtVector3& pos, MtCo
     return true;
 }
 
-__attribute__((weak)) bool MtCollision::closest(const MtCylinder& cylinder, const MtLine& line, MtContact* pCylinderContact, f32* pLine_t) {
-    DDON_STUB("MtCollision::closest")
-    return {};
+bool MtCollision::closest(const MtCylinder& cylinder, const MtLine& line, MtContact* pCylinderContact, f32* pLine_t) {
+    const MtVector3 CylinderAxisVec = cylinder.p1 - cylinder.p0;
+    const MtVector3 CylinderAxisVecN = CylinderAxisVec.normalizeFast();
+    const MtLineSegment& CylinderAxisLS = cylinder.getAxisFast();
+    f32 CylinderAxisLSToi;
+    f32 LineToi;
+    sqrDistance(CylinderAxisLS, line, &CylinderAxisLSToi, &LineToi, 0.001f);
+    f32 t = 0.0f;
+    MtVector3 hitPos;
+    const MtVector3 nposCylinder = CylinderAxisLS.getPos(CylinderAxisLSToi);
+    const MtPlane nposPlaneCylinder(CylinderAxisVecN, nposCylinder);
+    bool FlgHit = find(line, nposPlaneCylinder, nposCylinder, cylinder.r, t, hitPos);
+    if (!FlgHit) {
+        if (pLine_t != nullptr) {
+            *pLine_t = LineToi;
+        }
+        return closest(cylinder, line.getPos(LineToi), pCylinderContact);
+    }
+    const MtVector3 nposC_to_hitPos = hitPos - nposCylinder;
+    const f32 nposC_to_hitPosLenSq = nposC_to_hitPos.lengthSq();
+    bool FlgRetHit = nposC_to_hitPosLenSq <= cylinder.r * cylinder.r;
+    if (pLine_t != nullptr) {
+        *pLine_t = t;
+    }
+    if (pCylinderContact != nullptr) {
+        const f32 nposC_to_hitPosLen = __builtin_sqrtf(nposC_to_hitPosLenSq);
+        const MtVector3 nposC_to_hitPosN = nposC_to_hitPos.normalize();
+        const MtVector3 nposC_to_hitPosR = nposC_to_hitPosN * cylinder.r;
+        const MtVector3 nposCSurface = nposCylinder + nposC_to_hitPosR;
+        if (FlgRetHit) {
+            pCylinderContact->initialize(nposCSurface, nposC_to_hitPosN, -(cylinder.r - nposC_to_hitPosLen), 0.0f, true);
+        } else {
+            pCylinderContact->initialize(nposCSurface, nposC_to_hitPosN, nposC_to_hitPosLen - cylinder.r, 0.0f, false);
+        }
+    }
+    return FlgRetHit;
 }
 
 __attribute__((weak)) bool MtCollision::closest(const MtCylinder& cylinder, const MtRay& ray, MtContact* pCylinderContact, f32* pRay_t) {
@@ -3037,4 +3279,28 @@ inline bool MtCollision::closest(const MtPlaneXZ& planeXZ, const MtVector3& pos,
     }
     return hit;
 }
+
+inline f32 MtCollision::sqrDistance(const MtLineSegment& ls, const MtVector3& pos, f32& LS_t) {
+    // unproven
+    const MtVector3 t1 = ls.p1 - ls.p0;
+    const MtVector3 t2 = pos - ls.p0;
+    const MtVector3 t3 = t1.normalizeFast();
+    const f32 t4 = t1.innerProduct(t3);
+    const f32 t5 = t2.innerProduct(t3);
+    LS_t = t4 < t5 ? t4 : t5;
+    LS_t = LS_t > 0.0f ? LS_t : 0.0f;
+    return (t2 - t3 * LS_t).lengthSq();
+}
+
+template MtCollisionUtil::EpaFace* MtCollisionEpa<MtCylinder, MtCylinder>::addFace(unsigned short, unsigned short, unsigned short);
+
+template bool MtCollisionEpa<MtCylinder, MtCylinder>::getPenetrateDepth(MtCollisionUtil::MtMinkowskiDiffBase<MtCylinder, MtCylinder>&, MtCollisionUtil::MtSimplexSolver&, MtContact&, MtContact&);
+
+template bool MtCollisionEpa<MtCylinder, MtCylinder>::isInsideOriginInTetrahedron(const MtVector3&, const MtVector3&, const MtVector3&, const MtVector3&);
+
+template bool MtCollisionEpa<MtCylinder, MtCylinder>::makeFirstConvex(MtCollisionUtil::MtMinkowskiDiffBase<MtCylinder, MtCylinder>&, MtCollisionUtil::MtSimplexSolver&);
+
+template void MtCollisionEpa<MtCylinder, MtCylinder>::searchExpandEdge(MtCollisionUtil::EpaFace&, unsigned int, const MtVector3&, unsigned int);
+
+template MtVector3 MtCollisionUtil::MtMinkowskiDiffBase<MtCylinder, MtCylinder>::getSupportMargin(const MtVector3&);
 

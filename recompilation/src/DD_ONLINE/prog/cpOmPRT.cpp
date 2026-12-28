@@ -47,8 +47,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpOmPRT::getDTI() const {
-    return cpOmPRT::DTI;
+inline cpOmPRT::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmPRT::MyDTI cpOmPRT::DTI("cpOmPRT", &::cpOmBase::DTI, 272ul, 0u, 0u);
+
+MtObject* cpOmPRT::MyDTI::newInstance() const {
+    return new (16u) cpOmPRT;
 }
 
 void* cpOmPRT::operator new(size_t sz, u32 align) {
@@ -89,17 +93,6 @@ __attribute__((weak)) void cpOmPRT::move() {
     /* stub */
 }
 
-void cpOmPRT::updateEfcHandle() {
-    if (mpEfcHandle == nullptr) {
-        return;
-    }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcHandle)) {
-        return;
-    }
-    mpEfcHandle->mpOwner = nullptr;
-    mpEfcHandle = nullptr;
-}
-
 void cpOmPRT::reqMessage(u32 text) {
     reqText(0u, text, 0u);
     if (getMsgData(0u, text, 0u)->getDispGrpType() == 0) {
@@ -122,6 +115,17 @@ void cpOmPRT::reqMessage(u32 text) {
         }
         mMesTimer = sMain::getInstance()->getFps() * 3.0f;
     }
+}
+
+void cpOmPRT::updateEfcHandle() {
+    if (mpEfcHandle == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcHandle)) {
+        return;
+    }
+    mpEfcHandle->mpOwner = nullptr;
+    mpEfcHandle = nullptr;
 }
 
 void cpOmPRT::reqSelectDialog(u32 text, u32 defPos) {
@@ -204,11 +208,7 @@ void cpOmPRT::cancelTouch() {
     mpTouchUnit = nullptr;
 }
 
-inline cpOmPRT::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpOmPRT::MyDTI cpOmPRT::DTI("cpOmPRT", &::cpOmBase::DTI, 272ul, 0u, 0u);
-
-MtObject* cpOmPRT::MyDTI::newInstance() const {
-    return new (16u) cpOmPRT;
+const MtDTI& cpOmPRT::getDTI() const {
+    return cpOmPRT::DTI;
 }
 

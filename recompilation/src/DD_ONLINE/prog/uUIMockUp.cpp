@@ -6,6 +6,7 @@
 #include <system_error>
 #include "uUIMockUp.h"
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtCollection.h"
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -56,22 +57,51 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uUIMockUp::getDTI() const {
-    return uUIMockUp::DTI;
+inline uUIMockUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uUIMockUp::MyDTI uUIMockUp::DTI("uUIMockUp", &::uScreenSpace::DTI, 7344ul, 0u, 0u);
+
+uInfiniteLightExt* uUIMockUp::mpLight;
+
+uMockUpModel* uUIMockUp::mpModel;
+
+u32 uUIMockUp::mRefCount;
+
+uUIMockUp* uUIMockUp::mMockUpList[5];
+
+MtObject* uUIMockUp::MyDTI::newInstance() const {
+    return new (16u) uUIMockUp;
 }
 
 void* uUIMockUp::operator new(size_t sz, u32 align) {
     return uUIMockUp::getAllocator()->memAlloc(sz, align, uUIMockUp::DTI.getID());
 }
 
-__attribute__((noinline)) uUIMockUp::~uUIMockUp() {
-    // Approximate from the ELF
+uUIMockUp::~uUIMockUp() {
     delList();
-    if (mpEdit == nullptr) {
-        return;
+    if (mpEdit != nullptr) {
+        mpEdit->release();
+        mpEdit = nullptr;
     }
-    mpEdit->release();
-    mpEdit = nullptr;
+}
+
+void uUIMockUp::delList() {
+    cAutoCriticalSection cs;
+    for (u32 i = 0; i < 5; i++) {
+        if (mMockUpList[i] == this) {
+            mMockUpList[i] = nullptr;
+            for (u32 j = i + 1; j < 5; j++) {
+                mMockUpList[j - 1] = mMockUpList[j];
+            }
+            break;
+        }
+    }
+    for (s32 i = 4; i >= 0; i--) {
+        if (mMockUpList[i] != nullptr) {
+            mMockUpList[i]->setActive(true);
+            break;
+        }
+    }
 }
 
 void uUIMockUp::createProperty(MtPropertyList& s) {
@@ -100,6 +130,24 @@ void uUIMockUp::move() {
         }
     }
     updateVertices();
+}
+
+void uUIMockUp::updateVertices() {
+    if (mIsActive) {
+        mVtx[0] = nPrim::Vertex(MtFloat3(mPosDisp.x, mPosDisp.y, 0.0f), mColor);
+        mVtx[1] = nPrim::Vertex(MtFloat3(mPosDisp.x, mPosDisp.y + mWHDisp.y, 0.0f), mColor);
+        mVtx[2] = nPrim::Vertex(MtFloat3(mPosDisp.x + mWHDisp.x, mPosDisp.y, 0.0f), mColor);
+        mVtx[3] = nPrim::Vertex(MtFloat3(mPosDisp.x + mWHDisp.x, mPosDisp.y + mWHDisp.y, 0.0f), mColor);
+        mVtx[0].tex_u = 0.0f, mVtx[0].tex_v = 0.0f;
+        mVtx[1].tex_u = 0.0f, mVtx[1].tex_v = 1.0f;
+        mVtx[2].tex_u = 1.0f, mVtx[2].tex_v = 0.0f;
+        mVtx[3].tex_u = 1.0f, mVtx[3].tex_v = 1.0f;
+        setVertices(0, mVtx[0]);
+        setVertices(1, mVtx[1]);
+        setVertices(2, mVtx[2]);
+        setVertices(3, mVtx[3]);
+        updateCameraPos();
+    }
 }
 
 void uUIMockUp::kill() {
@@ -139,6 +187,25 @@ void uUIMockUp::setup() {
     setupActive();
 }
 
+void uUIMockUp::setupActive() {
+    cAutoCriticalSection cs;
+    if (!mIsActive) {
+        delList();
+        for (u32 i = 0; i < 5; i++) {
+            if (mMockUpList[i] != nullptr) {
+                mMockUpList[i]->setActive(false);
+            } else {
+                mMockUpList[i] = this;
+                break;
+            }
+        }
+        mIsActive = true;
+        setMove(true);
+        setDraw(true);
+        resetModel();
+    }
+}
+
 void uUIMockUp::setupMyPlayerModel() {
     mCS.lock();
     mLocalInfo.mMode = MODE_PLAYER;
@@ -163,6 +230,40 @@ void uUIMockUp::setupMyPlayerModel() {
     }
     updateVertices();
     mCS.unlock();
+}
+
+__attribute__((weak)) void uUIMockUp::createModel(bool isForceCreate) {
+    DDON_STUB("uUIMockUp::createModel")
+    /* stub */
+}
+
+void uUIMockUp::resetEquip() {
+    cAutoCriticalSection cs;
+    if (mpModel == nullptr) {
+        return;
+    }
+    mLocalInfo.resetItem();
+    switch (mLocalInfo.mMode) {
+    case MODE_PLAYER:
+        setupEquipFromContext(sContextManager::getInstance()->getContextMyPlayer(), mLocalInfo.mItemData);
+        break;
+    case MODE_PAWN:
+        if (mpContext != nullptr) {
+            setupEquipFromContext(mpContext, mLocalInfo.mItemData);
+        } else {
+            setupEquipFromEquipStruct(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRecvPawnDataRef().mEquipData, mLocalInfo.mItemData);
+        }
+        break;
+    case MODE_HUMAN:
+        setupEquipFromContext(mpContext, mLocalInfo.mItemData);
+        break;
+    case MODE_SAVEDATA:
+        if (mpCharacterData != nullptr) {
+            setupEquipFromEquipStruct(mpCharacterData->getEquip(), mLocalInfo.mItemData);
+        }
+        break;
+    }
+    resetEquipSub(mLocalInfo.mItemData);
 }
 
 void uUIMockUp::setupPawnModel() {
@@ -228,8 +329,57 @@ void uUIMockUp::setupPawnModelContext(const cContextInstHm* pPawnContext) {
     setupModelContext(pPawnContext, 1u);
 }
 
+void uUIMockUp::setupModelContext(const cContextInstHm* pContextHm, u32 Mode) {
+    if (pContextHm == nullptr) {
+        return;
+    }
+    
+    // workaround
+    mCS.lock();
+    mLocalInfo.mMode = Mode;
+    mLocalInfo.mpData = const_cast<cContextInstHm*>(pContextHm);
+    mpContext = pContextHm;
+    createModel(false);
+    
+    if (mpModel != nullptr) {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer != nullptr) {
+            rCharacterEdit* pRes = cContextInterface::getCharacterEdit(pContextHm);
+            mpModel->setupEdit(pRes);
+            constexpr size_t t1 = 0x1e58;
+            // workaround
+            mpModel->setMotionList(*reinterpret_cast<rMotionList* const*>(
+                reinterpret_cast<const u8*>(static_cast<const uModel*>(pPlayer)) + t1), 0u);
+            mpModel->setMotion(0u, 0.0f, 0.0f, 1.0f, 0u);
+            mpModel->setAngle(0.0f);
+            if (pRes != nullptr && pRes->mpEditParam != nullptr) {
+                setupCameraDist(pRes->mpEditParam->mHeight.getValue());
+            }
+            resetEquip();
+        }
+    }
+    
+    updateVertices();
+    mCS.unlock();
+}
+
 void uUIMockUp::setupPlayerModelContext(const cContextInstHm* pContextHm) {
     setupModelContext(pContextHm, 2u);
+}
+
+void uUIMockUp::setDisp(bool isDisp) {
+    // workaround
+        mCS.lock();
+        if (mpModel) {
+            if (mIsActive && isDisp != mModelInfo.mIsDisp) {
+                mpModel->setDisp(isDisp);
+                mModelInfo.mIsDisp = isDisp;
+            }
+        } else {
+            mIsInitDisp = isDisp;
+        }
+        mLocalInfo.mIsDisp = isDisp;
+        mCS.unlock();
 }
 
 void uUIMockUp::setRenderTargetTexture(rRenderTargetTexture* pRTT) {
@@ -282,222 +432,102 @@ void uUIMockUp::changeEquip(u32 itemId, s32 color, const cItemParam* pItemParam)
     mCS.unlock();
 }
 
-__attribute__((weak)) void uUIMockUp::resetEquip() {
-    DDON_STUB("uUIMockUp::resetEquip")
-    /* stub */
-}
-
-__attribute__((weak)) void uUIMockUp::resetEquip(const cEquipData& equip_data, bool isSetBaseEquip) {
-    DDON_STUB("uUIMockUp::resetEquip")
-    /* stub */
-}
-
-__attribute__((weak)) void uUIMockUp::resetEquipSub(uMockUpModel::stItemData(&item_id_table)[15]) {
-    DDON_STUB("uUIMockUp::resetEquipSub")
-    /* stub */
-}
-
-__attribute__((weak)) void uUIMockUp::setupEquipFromEquipData(const cEquipData& equipData, uMockUpModel::stItemData(&item_id_table)[15]) {
-    DDON_STUB("uUIMockUp::setupEquipFromEquipData")
-    /* stub */
-}
-
-__attribute__((weak)) void uUIMockUp::setupEquipFromEquipStruct(const nCharacterData::stEquipData& stEquip, uMockUpModel::stItemData(&item_id_table)[15]) {
-    DDON_STUB("uUIMockUp::setupEquipFromEquipStruct")
-    /* stub */
-}
-
-__attribute__((weak)) void uUIMockUp::removeEquip(u8 category) {
-    DDON_STUB("uUIMockUp::removeEquip")
-    /* stub */
-}
-
-bool uUIMockUp::isComplete() {
-    // workaround
-    mCS.lock();
-    bool ret = false;
-    if (mIsActive) {
-        ret = true;
-        if (mpModel != nullptr) {
-            ret = mpModel->isComplete();
-        }
-    }
-    mCS.unlock();
-    return ret;
-}
-
-void uUIMockUp::setDisp(bool isDisp) {
-    // workaround
-        mCS.lock();
-        if (mpModel) {
-            if (mIsActive && isDisp != mModelInfo.mIsDisp) {
-                mpModel->setDisp(isDisp);
-                mModelInfo.mIsDisp = isDisp;
-            }
-        } else {
-            mIsInitDisp = isDisp;
-        }
-        mLocalInfo.mIsDisp = isDisp;
-        mCS.unlock();
-}
-
-void uUIMockUp::setMannequinEquip(u32 itemId, s32 color, cItemParam* pParam) {
-    // workaround
-    mCS.lock();
-    setupActive();
-    if (mpModel && mIsActive) {
-        mpModel->setMannequinEquip(itemId, color, pParam);
-        mModelInfo.setMannequineItem(itemId, color, pParam);
-    }
-    mLocalInfo.setMannequineItem(itemId, color, pParam);
-    mCS.unlock();
-}
-
-void uUIMockUp::setMannequinEquip(const cContextInstHm* pContext, u32 itemId, s32 color, cItemParam* pParam) {
-    if (pContext == nullptr) {
-        u32 t0 = cContextInterface::getSex(sContextManager::getInstance()->getContextMyPlayer());
-        const rItemList::rItemParam* pParamRes = sItemManager::getInstance()->getItemParam(itemId);
-        if (pParamRes != nullptr) {
-            if (pParamRes->getSex() != 1) {
-                setupMannequineModel(pParamRes->getSex() == 2);
-            } else {
-                setupMannequineModel(t0 == 0);
-            }
-        } else {
-            setupMannequineModel(t0 == 0);
-        }
-        setMannequinEquip(itemId, color, pParam);
-    } else {
-        u32 t0 = cContextInterface::getSex(pContext);
-        const rItemList::rItemParam* pParamRes = sItemManager::getInstance()->getItemParam(itemId);
-        if (pParamRes != nullptr) {
-            if (pParamRes->getSex() != 1) {
-                setupMannequineModel(pParamRes->getSex() == 2);
-            } else {
-                setupMannequineModel(t0 == 0);
-            }
-        } else {
-            setupMannequineModel(t0 == 0);
-        }
-        setMannequinEquip(itemId, color, pParam);
-    }
-}
-
-__attribute__((weak)) void uUIMockUp::setupMannequineModel(bool isMale) {
-    DDON_STUB("uUIMockUp::setupMannequineModel")
-    /* stub */
-}
-
-__attribute__((weak)) void uUIMockUp::endMannequinMode() {
-    DDON_STUB("uUIMockUp::endMannequinMode")
-    /* stub */
-}
-
-bool uUIMockUp::isEquipEnable(const cContextInstHm* pContext, u32 itemId) {
-    if (pContext == nullptr) {
-        cContextInstHm* t0 = sContextManager::getInstance()->getContextMyPlayer();
-        const rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
-        if (pParam != nullptr) {
-            if (pParam->getUseJob(cContextInterface::getJob(t0))) {
-                if (pParam->getSex() != 1) {
-                    u8 t1 = pParam->getSex();
-                    if ((static_cast<unsigned long>(t1 == 2) ^ static_cast<unsigned long>(cContextInterface::getSex(t0) == 0)) != 0) {
-                        return false;
-                    } else {
-                        return true;
-                    }
-                } else {
-                    return true;
-                }
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
-    } else {
-        const rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
-        if (pParam != nullptr) {
-            if (pParam->getUseJob(cContextInterface::getJob(pContext))) {
-                if (pParam->getSex() != 1) {
-                    u8 t1 = pParam->getSex();
-                    if ((static_cast<unsigned long>(t1 == 2) ^ static_cast<unsigned long>(cContextInterface::getSex(pContext) == 0)) != 0) {
-                        return false;
-                    } else {
-                        return true;
-                    }
-                } else {
-                    return true;
-                }
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
-    }
-}
-
-__attribute__((weak)) void uUIMockUp::resetModel() {
-    DDON_STUB("uUIMockUp::resetModel")
-    /* stub */
-}
-
-void uUIMockUp::setMotion(u32 MotNo, f32 Frame, f32 hokan) {
-    if ((uUIMockUp::mpModel) == nullptr) {
+void uUIMockUp::DispInfo::setItem(u32 item_id, s32 color, const cItemParam* pItemParam) {
+    sItemManager* t0 = sItemManager::getInstance();
+    rItemList::rItemParam* pParam = t0->getItemParam(item_id);
+    if (pParam == nullptr) {
         return;
     }
-    if (!mIsActive) {
+    u8 t2 = pParam->mCategory;
+    if (t2 != 3) {
         return;
     }
-    (uUIMockUp::mpModel)->uMockUpModel::setStopPauseAction(MotNo, Frame, hokan);
-}
-
-f32 uUIMockUp::getMotionMaxFrame(u32 MotNo) {
-    if ((uUIMockUp::mpModel) != nullptr) {
-        return (uUIMockUp::mpModel)->uMockUpModel::getMotionMaxFrame(MotNo);
-    } else {
-        return 1.0f;
-    }
-}
-
-__attribute__((weak)) void uUIMockUp::createModel(bool isForceCreate) {
-    DDON_STUB("uUIMockUp::createModel")
-    /* stub */
-}
-
-void uUIMockUp::setupModelContext(const cContextInstHm* pContextHm, u32 Mode) {
-    if (pContextHm == nullptr) {
+    const nCharacterData::EQUIP_CATEGORY cate = static_cast<const nCharacterData::EQUIP_CATEGORY>(pParam->getEquipCategory());
+    const nCharacterData::EQUIP_SLOT_TYPE slot = cEquipData::convEquipCateToSlotType(cate);
+    const u32 index = cEquipData::convEquipCateToIndex(slot);
+    mItemData[index].mCraftElementItemNo[2] = 0;
+    mItemData[index].mCraftElementItemNo[3] = 0;
+    mItemData[index].mCraftElementItemNo[0] = 0;
+    mItemData[index].mCraftElementItemNo[1] = 0;
+    mItemData[index].mUID[56] = '\0';
+    mItemData[index].mUID[57] = '\0';
+    mItemData[index].mUID[58] = '\0';
+    mItemData[index].mUID[59] = '\0';
+    mItemData[index].mUID[60] = '\0';
+    mItemData[index].mUID[61] = '\0';
+    mItemData[index].mUID[62] = '\0';
+    mItemData[index].mUID[63] = '\0';
+    mItemData[index].mUID[48] = '\0';
+    mItemData[index].mUID[49] = '\0';
+    mItemData[index].mUID[50] = '\0';
+    mItemData[index].mUID[51] = '\0';
+    mItemData[index].mUID[52] = '\0';
+    mItemData[index].mUID[53] = '\0';
+    mItemData[index].mUID[54] = '\0';
+    mItemData[index].mUID[55] = '\0';
+    mItemData[index].mUID[40] = '\0';
+    mItemData[index].mUID[41] = '\0';
+    mItemData[index].mUID[42] = '\0';
+    mItemData[index].mUID[43] = '\0';
+    mItemData[index].mUID[44] = '\0';
+    mItemData[index].mUID[45] = '\0';
+    mItemData[index].mUID[46] = '\0';
+    mItemData[index].mUID[47] = '\0';
+    mItemData[index].mUID[32] = '\0';
+    mItemData[index].mUID[33] = '\0';
+    mItemData[index].mUID[34] = '\0';
+    mItemData[index].mUID[35] = '\0';
+    mItemData[index].mUID[36] = '\0';
+    mItemData[index].mUID[37] = '\0';
+    mItemData[index].mUID[38] = '\0';
+    mItemData[index].mUID[39] = '\0';
+    mItemData[index].mUID[24] = '\0';
+    mItemData[index].mUID[25] = '\0';
+    mItemData[index].mUID[26] = '\0';
+    mItemData[index].mUID[27] = '\0';
+    mItemData[index].mUID[28] = '\0';
+    mItemData[index].mUID[29] = '\0';
+    mItemData[index].mUID[30] = '\0';
+    mItemData[index].mUID[31] = '\0';
+    mItemData[index].mUID[16] = '\0';
+    mItemData[index].mUID[17] = '\0';
+    mItemData[index].mUID[18] = '\0';
+    mItemData[index].mUID[19] = '\0';
+    mItemData[index].mUID[20] = '\0';
+    mItemData[index].mUID[21] = '\0';
+    mItemData[index].mUID[22] = '\0';
+    mItemData[index].mUID[23] = '\0';
+    mItemData[index].mUID[8] = '\0';
+    mItemData[index].mUID[9] = '\0';
+    mItemData[index].mUID[10] = '\0';
+    mItemData[index].mUID[11] = '\0';
+    mItemData[index].mUID[12] = '\0';
+    mItemData[index].mUID[13] = '\0';
+    mItemData[index].mUID[14] = '\0';
+    mItemData[index].mUID[15] = '\0';
+    mItemData[index].mUID[0] = '\0';
+    mItemData[index].mUID[1] = '\0';
+    mItemData[index].mUID[2] = '\0';
+    mItemData[index].mUID[3] = '\0';
+    mItemData[index].mUID[4] = '\0';
+    mItemData[index].mUID[5] = '\0';
+    mItemData[index].mUID[6] = '\0';
+    mItemData[index].mUID[7] = '\0';
+    mItemData[index].mSex = 0xFF;
+    mItemData[index].mId = item_id;
+    mItemData[index].mColor = color;
+    if (pItemParam == nullptr) {
         return;
     }
-    
-    // workaround
-    mCS.lock();
-    mLocalInfo.mMode = Mode;
-    mLocalInfo.mpData = const_cast<cContextInstHm*>(pContextHm);
-    mpContext = pContextHm;
-    createModel(false);
-    
-    if (mpModel != nullptr) {
-        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
-        if (pPlayer != nullptr) {
-            rCharacterEdit* pRes = cContextInterface::getCharacterEdit(pContextHm);
-            mpModel->setupEdit(pRes);
-            constexpr size_t t1 = 0x1e58;
-            // workaround
-            mpModel->setMotionList(*reinterpret_cast<rMotionList* const*>(
-                reinterpret_cast<const u8*>(static_cast<const uModel*>(pPlayer)) + t1), 0u);
-            mpModel->setMotion(0u, 0.0f, 0.0f, 1.0f, 0u);
-            mpModel->setAngle(0.0f);
-            if (pRes != nullptr && pRes->mpEditParam != nullptr) {
-                setupCameraDist(pRes->mpEditParam->mHeight.getValue());
-            }
-            resetEquip();
-        }
-    }
-    
-    updateVertices();
-    mCS.unlock();
+    snprintf(&mItemData[index].mUID[0], 64ul, "%s", pItemParam->mWstrUID.ptr());
+    u32 t8 = pItemParam->mCraftParam.getElementItemNo(0u);
+    mItemData[index].mCraftElementItemNo[0] = t8;
+    u32 t10 = pItemParam->mCraftParam.getElementItemNo(1u);
+    mItemData[index].mCraftElementItemNo[1] = t10;
+    u32 t12 = pItemParam->mCraftParam.getElementItemNo(2u);
+    mItemData[index].mCraftElementItemNo[2] = t12;
+    u32 t14 = pItemParam->mCraftParam.getElementItemNo(3u);
+    mItemData[index].mCraftElementItemNo[3] = t14;
 }
 
 void uUIMockUp::setupCostume(u32 item_id) {
@@ -538,100 +568,140 @@ void uUIMockUp::setupCostume(u32 item_id) {
     }
 }
 
-void uUIMockUp::updateVertices() {
-    if (mIsActive) {
-        mVtx[0] = nPrim::Vertex(MtFloat3(mPosDisp.x, mPosDisp.y, 0.0f), mColor);
-        mVtx[1] = nPrim::Vertex(MtFloat3(mPosDisp.x, mPosDisp.y + mWHDisp.y, 0.0f), mColor);
-        mVtx[2] = nPrim::Vertex(MtFloat3(mPosDisp.x + mWHDisp.x, mPosDisp.y, 0.0f), mColor);
-        mVtx[3] = nPrim::Vertex(MtFloat3(mPosDisp.x + mWHDisp.x, mPosDisp.y + mWHDisp.y, 0.0f), mColor);
-        mVtx[0].tex_u = 0.0f, mVtx[0].tex_v = 0.0f;
-        mVtx[1].tex_u = 0.0f, mVtx[1].tex_v = 1.0f;
-        mVtx[2].tex_u = 1.0f, mVtx[2].tex_v = 0.0f;
-        mVtx[3].tex_u = 1.0f, mVtx[3].tex_v = 1.0f;
-        setVertices(0, mVtx[0]);
-        setVertices(1, mVtx[1]);
-        setVertices(2, mVtx[2]);
-        setVertices(3, mVtx[3]);
-        updateCameraPos();
+void uUIMockUp::removeEquip(u8 category) {
+    switch (category) {
+    case nCharacterData::EQUIP_SLOT_JOB_ITEM_A:
+    case nCharacterData::EQUIP_SLOT_JOB_ITEM_B:
+        return;
+    }
+    cAutoCriticalSection cs;
+    if (mpModel != nullptr && mIsActive) {
+        mpModel->removeEquip(category);
+        mModelInfo.removeItem(category);
+    }
+    mLocalInfo.removeItem(category);
+}
+
+void uUIMockUp::setupEquipFromEquipStruct(const nCharacterData::stEquipData& stEquip, uMockUpModel::stItemData(&item_id_table)[15]) {
+    mEquipData.init();
+    mEquipData.setEquipVisual(true);
+    for (u32 type = 0; type < nCharacterData::EQUIP_TYPE_NUM; type++) {
+        for (u32 i = 0; i < 15; i++) {
+            cItemParam item;
+            const u8 category = cEquipData::convIndexToEquipCate(i);
+            u32 itemNo = stEquip.mEquip[type][i];
+            if (mIsHideEnable) {
+                if ((category == nCharacterData::EQUIP_SLOT_ARMOR_HELM && !stEquip.checkHelmVisual()) ||
+                    (category == nCharacterData::EQUIP_SLOT_LANTERN && !stEquip.checkLanternVisual())) {
+                    itemNo = 0;
+                }
+            }
+            item.setItemNo(itemNo);
+            item.setItemNum(1);
+            item.setItemLocalNum(1);
+            item.setColorNo(stEquip.mColorNo[type][i]);
+            cCraftParam& craft_param = *item.getCraftParam();
+            const u32* element_list = stEquip.mElementParam[type][i];
+            for (u32 j = 0; j < 4; j++) {
+                craft_param.setElementItemNo(j, element_list[j]);
+            }
+            mEquipData.setEquip(category, static_cast<u8>(type), &item);
+        }
+    }
+    setupEquipFromEquipData(mEquipData, item_id_table);
+}
+
+void uUIMockUp::resetEquipSub(uMockUpModel::stItemData(&item_id_table)[15]) {
+    if (!mIsActive) {
+        return;
+    }
+    if (mResetType == RESET_TYPE_VISUAL) {
+        mpModel->initEquipData();
+    } else {
+        mpModel->setEquipData(mEquipData);
+    }
+    for (u32 i = 0; i < 15; i++) {
+        const uMockUpModel::stItemData& itemData = item_id_table[i];
+        if (itemData.mId != 0) {
+            mpModel->requestLoadEquip(itemData);
+        } else {
+            const u8 category = cEquipData::convIndexToEquipCate(i);
+            mpModel->removeEquip(category);
+        }
+        mModelInfo.mItemData[i].copy(itemData);
     }
 }
 
-void uUIMockUp::setActive(bool isActive) {
+void uUIMockUp::resetEquip(const cEquipData& equip_data, bool isSetBaseEquip) {
+    cAutoCriticalSection cs;
+    if (isSetBaseEquip) {
+        mEquipData = equip_data;
+    }
+    mLocalInfo.resetItem();
+    setupEquipFromEquipData(equip_data, mLocalInfo.mItemData);
+    resetEquipSub(mLocalInfo.mItemData);
+}
+
+void uUIMockUp::setupEquipFromEquipData(const cEquipData& equipData, uMockUpModel::stItemData(&item_id_table)[15]) {
+    for (u32 i = 0; i < 15; i++) {
+        const u8 category = cEquipData::convIndexToEquipCate(i);
+        const cItemParam* pParam = nullptr;
+        switch (mResetType) {
+        case RESET_TYPE_MARGE:
+            pParam = equipData.getEquipParam(category, nCharacterData::EQUIP_TYPE_VISUAL, true);
+            break;
+        case RESET_TYPE_PERFORMANCE:
+            pParam = equipData.getEquipParam(category, nCharacterData::EQUIP_TYPE_PERFORMANCE, false);
+            break;
+        case RESET_TYPE_VISUAL:
+            pParam = equipData.getEquipParam(category, nCharacterData::EQUIP_TYPE_VISUAL, false);
+            break;
+        }
+        if (pParam != nullptr) {
+            u32 itemNo = pParam->getItemNo();
+            if (mIsHideEnable) {
+                switch (category) {
+                case nCharacterData::EQUIP_SLOT_ARMOR_HELM:
+                    if (equipData.checkHelmVisualOff()) {
+                        itemNo = 0;
+                    }
+                    break;
+                case nCharacterData::EQUIP_SLOT_LANTERN:
+                    if (equipData.checkLanternVisualOff()) {
+                        itemNo = 0;
+                    }
+                    break;
+                }
+            }
+            item_id_table[i].setData(itemNo, pParam->getColorNo(), pParam);
+        }
+    }
+}
+
+bool uUIMockUp::isComplete() {
     // workaround
     mCS.lock();
-    if (mIsActive != isActive) {
-        mIsActive = isActive;
-    
-        u32& t1 = reinterpret_cast<u32*>(this)[0x10 / sizeof(u32)];
-        const u32 t2 = !isActive ? t1 & ~(UATTR_MOVE << 10) : t1 | (UATTR_MOVE << 10);
-        const u32 t3 = !isActive ? t2 & ~(UATTR_DRAW << 10) : t2 | (UATTR_DRAW << 10);
-        const u32 t4 = ((UATTR_DRAW | UATTR_VISIBLE) << 10) | 7u;
-        const u32 t5 = ((UATTR_DRAW | UATTR_VISIBLE) << 10) | BEFLAG_MOVE;
-        const u32 t6 = t2 & t4;
-        t1 = t3;
-    
-        if (t6 == t5 && (t3 & t4) != t5) {
-            callbackChangeVisibleTrueToFalse();
-        }
-        if (mIsActive) {
-            resetModel();
+    bool ret = false;
+    if (mIsActive) {
+        ret = true;
+        if (mpModel != nullptr) {
+            ret = mpModel->isComplete();
         }
     }
     mCS.unlock();
+    return ret;
 }
 
-void uUIMockUp::setupActive() {
-    cAutoCriticalSection cs;
-    if (!mIsActive) {
-        delList();
-        for (u32 i = 0; i < 5; i++) {
-            if (mMockUpList[i] != nullptr) {
-                mMockUpList[i]->setActive(false);
-            } else {
-                mMockUpList[i] = this;
-                break;
-            }
-        }
-        mIsActive = true;
-        setMove(true);
-        setDraw(true);
-        resetModel();
+void uUIMockUp::setMannequinEquip(u32 itemId, s32 color, cItemParam* pParam) {
+    // workaround
+    mCS.lock();
+    setupActive();
+    if (mpModel && mIsActive) {
+        mpModel->setMannequinEquip(itemId, color, pParam);
+        mModelInfo.setMannequineItem(itemId, color, pParam);
     }
-}
-
-void uUIMockUp::delList() {
-    cAutoCriticalSection cs;
-    for (u32 i = 0; i < 5; i++) {
-        if (mMockUpList[i] == this) {
-            mMockUpList[i] = nullptr;
-            for (u32 j = i + 1; j < 5; j++) {
-                mMockUpList[j - 1] = mMockUpList[j];
-            }
-            break;
-        }
-    }
-    for (s32 i = 4; i >= 0; i--) {
-        if (mMockUpList[i] != nullptr) {
-            mMockUpList[i]->setActive(true);
-            break;
-        }
-    }
-}
-
-inline uUIMockUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uUIMockUp::MyDTI uUIMockUp::DTI("uUIMockUp", &::uScreenSpace::DTI, 7344ul, 0u, 0u);
-
-uInfiniteLightExt* uUIMockUp::mpLight;
-
-uMockUpModel* uUIMockUp::mpModel;
-
-u32 uUIMockUp::mRefCount;
-
-uUIMockUp* uUIMockUp::mMockUpList[5];
-
-MtObject* uUIMockUp::MyDTI::newInstance() const {
-    return new (16u) uUIMockUp;
+    mLocalInfo.setMannequineItem(itemId, color, pParam);
+    mCS.unlock();
 }
 
 void uUIMockUp::DispInfo::setMannequineItem(u32 item_id, s32 color, const cItemParam* pItemParam) {
@@ -1781,101 +1851,182 @@ void uUIMockUp::DispInfo::setMannequineItem(u32 item_id, s32 color, const cItemP
     mIsMannequine = true;
 }
 
-void uUIMockUp::DispInfo::setItem(u32 item_id, s32 color, const cItemParam* pItemParam) {
-    sItemManager* t0 = sItemManager::getInstance();
-    rItemList::rItemParam* pParam = t0->getItemParam(item_id);
-    if (pParam == nullptr) {
+void uUIMockUp::setMannequinEquip(const cContextInstHm* pContext, u32 itemId, s32 color, cItemParam* pParam) {
+    if (pContext == nullptr) {
+        u32 t0 = cContextInterface::getSex(sContextManager::getInstance()->getContextMyPlayer());
+        const rItemList::rItemParam* pParamRes = sItemManager::getInstance()->getItemParam(itemId);
+        if (pParamRes != nullptr) {
+            if (pParamRes->getSex() != 1) {
+                setupMannequineModel(pParamRes->getSex() == 2);
+            } else {
+                setupMannequineModel(t0 == 0);
+            }
+        } else {
+            setupMannequineModel(t0 == 0);
+        }
+        setMannequinEquip(itemId, color, pParam);
+    } else {
+        u32 t0 = cContextInterface::getSex(pContext);
+        const rItemList::rItemParam* pParamRes = sItemManager::getInstance()->getItemParam(itemId);
+        if (pParamRes != nullptr) {
+            if (pParamRes->getSex() != 1) {
+                setupMannequineModel(pParamRes->getSex() == 2);
+            } else {
+                setupMannequineModel(t0 == 0);
+            }
+        } else {
+            setupMannequineModel(t0 == 0);
+        }
+        setMannequinEquip(itemId, color, pParam);
+    }
+}
+
+void uUIMockUp::setupMannequineModel(bool isMale) {
+    cAutoCriticalSection cs;
+    mLocalInfo.mMode = isMale ? MODE_MANNEQUINE_MALE : MODE_MANNEQUINE_FEMALE;
+    createModel(false);
+    if (mpModel != nullptr) {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer != nullptr) {
+            if (mpEdit != nullptr) {
+                const u8 body_type = !isMale;
+                rCharacterEdit* pDefaultRes = cpCharacterEdit::createBodyPresetResource(body_type);
+                mpEdit->mpEditParam->copy(pDefaultRes->mpEditParam, false);
+                mpEdit->mpEditParam->mHair = -1;
+                mpEdit->mpEditParam->mBeard = -1;
+                mpEdit->mpEditParam->mMakeup = -1;
+                mpEdit->mpEditParam->mScar = -1;
+                mpEdit->mpEditParam->mVoice = -1;
+                mpEdit->mpEditParam->mVoicePitch = -1;
+                mpEdit->mpEditParam->mRace = -1;
+                mpEdit->mpEditParam->mPersonality = -1;
+                mpEdit->mpEditParam->mSpeechFreq = -1;
+                mpEdit->mpEditParam->mBodyType = body_type;
+                if (pDefaultRes != nullptr) {
+                    pDefaultRes->release();
+                }
+                mpModel->setupEdit(mpEdit);
+                if (mpEdit->mpEditParam != nullptr) {
+                    setupCameraDist(mpEdit->mpEditParam->mHeight.getValue());
+                }
+            }
+            mpModel->setMotionList(pPlayer->getMotionList(0), 0);
+            mpModel->setMotion(0, 0.0f, 0.0f, 1.0f, 0);
+            mpModel->setAngle(0.0f);
+            resetEquip();
+        }
+        mLocalInfo.mpData = nullptr;
+    }
+    updateVertices();
+}
+
+void uUIMockUp::endMannequinMode() {
+    if (!mLocalInfo.mIsMannequine && !mModelInfo.mIsMannequine) {
         return;
     }
-    u8 t2 = pParam->mCategory;
-    if (t2 != 3) {
+    cAutoCriticalSection cs;
+    if (mModelInfo.mIsMannequine && mpModel != nullptr) {
+        if (mIsActive) {
+            createModel(true);
+            mModelInfo.endMannequine();
+        }
+    }
+    mLocalInfo.endMannequine();
+}
+
+bool uUIMockUp::isEquipEnable(const cContextInstHm* pContext, u32 itemId) {
+    if (pContext == nullptr) {
+        cContextInstHm* t0 = sContextManager::getInstance()->getContextMyPlayer();
+        const rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
+        if (pParam != nullptr) {
+            if (pParam->getUseJob(cContextInterface::getJob(t0))) {
+                if (pParam->getSex() != 1) {
+                    u8 t1 = pParam->getSex();
+                    if ((static_cast<unsigned long>(t1 == 2) ^ static_cast<unsigned long>(cContextInterface::getSex(t0) == 0)) != 0) {
+                        return false;
+                    } else {
+                        return true;
+                    }
+                } else {
+                    return true;
+                }
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    } else {
+        const rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
+        if (pParam != nullptr) {
+            if (pParam->getUseJob(cContextInterface::getJob(pContext))) {
+                if (pParam->getSex() != 1) {
+                    u8 t1 = pParam->getSex();
+                    if ((static_cast<unsigned long>(t1 == 2) ^ static_cast<unsigned long>(cContextInterface::getSex(pContext) == 0)) != 0) {
+                        return false;
+                    } else {
+                        return true;
+                    }
+                } else {
+                    return true;
+                }
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+}
+
+__attribute__((weak)) void uUIMockUp::resetModel() {
+    DDON_STUB("uUIMockUp::resetModel")
+    /* stub */
+}
+
+void uUIMockUp::setActive(bool isActive) {
+    // workaround
+    mCS.lock();
+    if (mIsActive != isActive) {
+        mIsActive = isActive;
+    
+        u32& t1 = reinterpret_cast<u32*>(this)[0x10 / sizeof(u32)];
+        const u32 t2 = !isActive ? t1 & ~(UATTR_MOVE << 10) : t1 | (UATTR_MOVE << 10);
+        const u32 t3 = !isActive ? t2 & ~(UATTR_DRAW << 10) : t2 | (UATTR_DRAW << 10);
+        const u32 t4 = ((UATTR_DRAW | UATTR_VISIBLE) << 10) | 7u;
+        const u32 t5 = ((UATTR_DRAW | UATTR_VISIBLE) << 10) | BEFLAG_MOVE;
+        const u32 t6 = t2 & t4;
+        t1 = t3;
+    
+        if (t6 == t5 && (t3 & t4) != t5) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        if (mIsActive) {
+            resetModel();
+        }
+    }
+    mCS.unlock();
+}
+
+void uUIMockUp::setMotion(u32 MotNo, f32 Frame, f32 hokan) {
+    if ((uUIMockUp::mpModel) == nullptr) {
         return;
     }
-    const nCharacterData::EQUIP_CATEGORY cate = static_cast<const nCharacterData::EQUIP_CATEGORY>(pParam->getEquipCategory());
-    const nCharacterData::EQUIP_SLOT_TYPE slot = cEquipData::convEquipCateToSlotType(cate);
-    const u32 index = cEquipData::convEquipCateToIndex(slot);
-    mItemData[index].mCraftElementItemNo[2] = 0;
-    mItemData[index].mCraftElementItemNo[3] = 0;
-    mItemData[index].mCraftElementItemNo[0] = 0;
-    mItemData[index].mCraftElementItemNo[1] = 0;
-    mItemData[index].mUID[56] = '\0';
-    mItemData[index].mUID[57] = '\0';
-    mItemData[index].mUID[58] = '\0';
-    mItemData[index].mUID[59] = '\0';
-    mItemData[index].mUID[60] = '\0';
-    mItemData[index].mUID[61] = '\0';
-    mItemData[index].mUID[62] = '\0';
-    mItemData[index].mUID[63] = '\0';
-    mItemData[index].mUID[48] = '\0';
-    mItemData[index].mUID[49] = '\0';
-    mItemData[index].mUID[50] = '\0';
-    mItemData[index].mUID[51] = '\0';
-    mItemData[index].mUID[52] = '\0';
-    mItemData[index].mUID[53] = '\0';
-    mItemData[index].mUID[54] = '\0';
-    mItemData[index].mUID[55] = '\0';
-    mItemData[index].mUID[40] = '\0';
-    mItemData[index].mUID[41] = '\0';
-    mItemData[index].mUID[42] = '\0';
-    mItemData[index].mUID[43] = '\0';
-    mItemData[index].mUID[44] = '\0';
-    mItemData[index].mUID[45] = '\0';
-    mItemData[index].mUID[46] = '\0';
-    mItemData[index].mUID[47] = '\0';
-    mItemData[index].mUID[32] = '\0';
-    mItemData[index].mUID[33] = '\0';
-    mItemData[index].mUID[34] = '\0';
-    mItemData[index].mUID[35] = '\0';
-    mItemData[index].mUID[36] = '\0';
-    mItemData[index].mUID[37] = '\0';
-    mItemData[index].mUID[38] = '\0';
-    mItemData[index].mUID[39] = '\0';
-    mItemData[index].mUID[24] = '\0';
-    mItemData[index].mUID[25] = '\0';
-    mItemData[index].mUID[26] = '\0';
-    mItemData[index].mUID[27] = '\0';
-    mItemData[index].mUID[28] = '\0';
-    mItemData[index].mUID[29] = '\0';
-    mItemData[index].mUID[30] = '\0';
-    mItemData[index].mUID[31] = '\0';
-    mItemData[index].mUID[16] = '\0';
-    mItemData[index].mUID[17] = '\0';
-    mItemData[index].mUID[18] = '\0';
-    mItemData[index].mUID[19] = '\0';
-    mItemData[index].mUID[20] = '\0';
-    mItemData[index].mUID[21] = '\0';
-    mItemData[index].mUID[22] = '\0';
-    mItemData[index].mUID[23] = '\0';
-    mItemData[index].mUID[8] = '\0';
-    mItemData[index].mUID[9] = '\0';
-    mItemData[index].mUID[10] = '\0';
-    mItemData[index].mUID[11] = '\0';
-    mItemData[index].mUID[12] = '\0';
-    mItemData[index].mUID[13] = '\0';
-    mItemData[index].mUID[14] = '\0';
-    mItemData[index].mUID[15] = '\0';
-    mItemData[index].mUID[0] = '\0';
-    mItemData[index].mUID[1] = '\0';
-    mItemData[index].mUID[2] = '\0';
-    mItemData[index].mUID[3] = '\0';
-    mItemData[index].mUID[4] = '\0';
-    mItemData[index].mUID[5] = '\0';
-    mItemData[index].mUID[6] = '\0';
-    mItemData[index].mUID[7] = '\0';
-    mItemData[index].mSex = 0xFF;
-    mItemData[index].mId = item_id;
-    mItemData[index].mColor = color;
-    if (pItemParam == nullptr) {
+    if (!mIsActive) {
         return;
     }
-    snprintf(&mItemData[index].mUID[0], 64ul, "%s", pItemParam->mWstrUID.ptr());
-    u32 t8 = pItemParam->mCraftParam.getElementItemNo(0u);
-    mItemData[index].mCraftElementItemNo[0] = t8;
-    u32 t10 = pItemParam->mCraftParam.getElementItemNo(1u);
-    mItemData[index].mCraftElementItemNo[1] = t10;
-    u32 t12 = pItemParam->mCraftParam.getElementItemNo(2u);
-    mItemData[index].mCraftElementItemNo[2] = t12;
-    u32 t14 = pItemParam->mCraftParam.getElementItemNo(3u);
-    mItemData[index].mCraftElementItemNo[3] = t14;
+    (uUIMockUp::mpModel)->uMockUpModel::setStopPauseAction(MotNo, Frame, hokan);
+}
+
+f32 uUIMockUp::getMotionMaxFrame(u32 MotNo) {
+    if ((uUIMockUp::mpModel) != nullptr) {
+        return (uUIMockUp::mpModel)->uMockUpModel::getMotionMaxFrame(MotNo);
+    } else {
+        return 1.0f;
+    }
+}
+
+const MtDTI& uUIMockUp::getDTI() const {
+    return uUIMockUp::DTI;
 }
 

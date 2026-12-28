@@ -23,8 +23,9 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAIFSM::getDTI() const {
-    return cAIFSM::DTI;
+MtObject* cAIFSM::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cAIFSM::DTI)->memAlloc(sizeof(cAIFSM), 16u, cAIFSM::DTI.getID())) cAIFSM;
 }
 
 cAIFSM::cAIFSM() {
@@ -61,6 +62,11 @@ cAIFSM::cAIFSM() {
     pSvFSM->entryFSM(this);
 }
 
+__attribute__((weak)) bool cAIFSM::createCore(u32 num) {
+    DDON_STUB("cAIFSM::createCore")
+    return {};
+}
+
 cAIFSM::~cAIFSM() {
     destroyCore();
     if (sAI::getInstance() != nullptr) {
@@ -83,41 +89,6 @@ void cAIFSM::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFFree", &mFFree[0], 32u, 8u);
 }
 
-__attribute__((weak)) bool cAIFSM::createCore(u32 num) {
-    DDON_STUB("cAIFSM::createCore")
-    return {};
-}
-
-bool cAIFSM::setResource(rAIFSM* pRes, u32 index) {
-    Core* t0 = mCoreList;
-    if (t0 != nullptr) {
-        if (index < mCoreNum) {
-            if (t0[index].mpResource != nullptr) {
-                t0[index].mpResource->release();
-                t0[index].mpResource = nullptr;
-            }
-            if (pRes != nullptr) {
-                pRes->addRef();
-            }
-            t0[index].mpResource = pRes;
-            t0[index].createInfoFromResource(pRes);
-            return true;
-        }
-    }
-    return false;
-}
-
-rAIFSM* cAIFSM::getResource(u32 index) {
-    if (mCoreList != nullptr) {
-        if (index < mCoreNum) {
-            return mCoreList[index].mpResource;
-        }
-    }
-    return nullptr;
-}
-
-static auto ddon_emit_0x01b6a720 __attribute__((used)) = &cAIFSM::getCoreNum;
-
 cAIFSM::Core* cAIFSM::getCore(u32 index) {
     if (mCoreList != nullptr) {
         if (index < mCoreNum) {
@@ -127,9 +98,12 @@ cAIFSM::Core* cAIFSM::getCore(u32 index) {
     return nullptr;
 }
 
-__attribute__((weak)) void cAIFSM::setDefaultUpdateFunc(cAIUserProcessCallback::CALLBACK_FUNC func, u32 index) {
-    DDON_STUB("cAIFSM::setDefaultUpdateFunc")
-    /* stub */
+void cAIFSM::setCore(cAIFSM::Core* pc, u32 index) {
+}
+
+static auto ddon_emit_0x01b6a720 __attribute__((used)) = &cAIFSM::getCoreNum;
+
+void cAIFSM::setCoreNum(u32 num) {
 }
 
 void cAIFSM::reset() {
@@ -183,61 +157,44 @@ void cAIFSM::move() {
     }
 }
 
-void cAIFSM::setCoreNum(u32 num) {
-}
-
-void cAIFSM::setCore(cAIFSM::Core* pc, u32 index) {
-}
-
-MtObject* cAIFSM::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cAIFSM::DTI)->memAlloc(sizeof(cAIFSM), 16u, cAIFSM::DTI.getID())) cAIFSM;
-}
-
-const MtDTI& cAIFSM::Core::getDTI() const {
-    return cAIFSM::Core::DTI;
-}
-
-cAIFSM::Core::~Core() {
-    destroyClusterWorkList();
-    destroyClusterStack();
-    if (mpResource != nullptr) {
-        mpResource->release();
-        mpResource = nullptr;
-    }
-}
-
-void cAIFSM::Core::createProperty(MtPropertyList& s) {
-    createCoreProperty(s, false);
-}
-
-void cAIFSM::Core::createCoreProperty(MtPropertyList& s, bool withViewer) {
-    s << MtProperty(static_cast<MtObject*>(this), "mpResource", "resource", static_cast<void*>(&mpResource), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mStatus", reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::getStatus), reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::setStatus), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mAttribute", &mAttribute, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIFree", &mIFree[0], 32u, 8u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFFree", &mFFree[0], 32u, 8u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mClusterWorkList", reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::getClusterWork), reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::setClusterWork), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::getClusterWorkNum), reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::setClusterWorkNum));
-}
-
-MtUI* cAIFSM::Core::createUI(MtProperty& prop) {
-    return nullptr;
-}
-
 __attribute__((weak)) void cAIFSM::Core::move() {
     DDON_STUB("cAIFSM::Core::move")
     /* stub */
 }
 
-bool cAIFSM::Core::createClusterStack(u32 size) {
-    destroyClusterStack();
-    mClusterStack = new (16u) ClusterDriveInfo[size];
-    mClusterStackSize = size;
-    mClusterStackBottom = 0;
-    for (u32 i = 0; i < size; i++) {
-        mClusterStack[i].mDepth = i;
+bool cAIFSM::setResource(rAIFSM* pRes, u32 index) {
+    Core* t0 = mCoreList;
+    if (t0 != nullptr) {
+        if (index < mCoreNum) {
+            if (t0[index].mpResource != nullptr) {
+                t0[index].mpResource->release();
+                t0[index].mpResource = nullptr;
+            }
+            if (pRes != nullptr) {
+                pRes->addRef();
+            }
+            t0[index].mpResource = pRes;
+            t0[index].createInfoFromResource(pRes);
+            return true;
+        }
     }
-    return true;
+    return false;
+}
+
+rAIFSM* cAIFSM::getResource(u32 index) {
+    if (mCoreList != nullptr) {
+        if (index < mCoreNum) {
+            return mCoreList[index].mpResource;
+        }
+    }
+    return nullptr;
+}
+
+void cAIFSM::setDefaultUpdateFunc(cAIUserProcessCallback::CALLBACK_FUNC func, u32 index) {
+    if (mCoreList == nullptr || index >= mCoreNum) {
+        return;
+    }
+    mCoreList[index].setDefaultUpdateFunc(func);
 }
 
 void cAIFSM::Core::setStatus(u32 st) {
@@ -285,19 +242,90 @@ void cAIFSM::Core::setStatus(u32 st) {
 
 static auto ddon_emit_0x01b6a810 __attribute__((used)) = &cAIFSM::Core::getStatus;
 
-bool cAIFSM::Core::createClusterWorkList(u32 num) {
-    destroyClusterWorkList();
-    if (num == 0) {
-        return false;
+void cAIFSMData::setCore(cAIFSMData::Core* pCore, u32 index) {
+    if (mpCore == nullptr) {
+        return;
     }
-    mClusterWorkList = new (16u) ClusterWork[num];
-    mClusterWorkNum = num;
-    return true;
+    if (index < mCoreNum) {
+        mpCore[index] = pCore;
+    }
 }
 
-__attribute__((weak)) void cAIFSM::Core::createInfoFromResource(rAIFSM* pRes) {
-    DDON_STUB("cAIFSM::Core::createInfoFromResource")
-    /* stub */
+static auto ddon_emit_0x01b6a820 __attribute__((used)) = &cAIFSMData::getCoreNum;
+
+cAIFSMData::Core* cAIFSMData::getCore(u32 index) const {
+    if (mpCore != nullptr) {
+        if (index < mCoreNum) {
+            return mpCore[index];
+        }
+    }
+    return nullptr;
+}
+
+void* cAIFSMProcessContainer::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(cAIFSMProcessContainer::DTI)->memAlloc(sz, align, cAIFSMProcessContainer::DTI.mID);
+}
+
+MtObject* cAIFSM::Core::MyDTI::newInstance() const {
+    return new (16u) Core(nullptr);
+}
+
+cAIFSM::Core::~Core() {
+    destroyClusterWorkList();
+    destroyClusterStack();
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+}
+
+void cAIFSM::Core::createProperty(MtPropertyList& s) {
+    createCoreProperty(s, false);
+}
+
+void cAIFSM::Core::createCoreProperty(MtPropertyList& s, bool withViewer) {
+    s << MtProperty(static_cast<MtObject*>(this), "mpResource", "resource", static_cast<void*>(&mpResource), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mStatus", reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::getStatus), reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::setStatus), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mAttribute", &mAttribute, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIFree", &mIFree[0], 32u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFFree", &mFFree[0], 32u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mClusterWorkList", reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::getClusterWork), reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::setClusterWork), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::getClusterWorkNum), reinterpret_cast<MT_MFUNC>(&::cAIFSM::Core::setClusterWorkNum));
+}
+
+cAIFSM::Core::ClusterWork* cAIFSM::Core::getClusterWork(u32 index) {
+    return &mClusterWorkList[index];
+}
+
+void cAIFSM::Core::setClusterWork(cAIFSM::Core::ClusterWork*, u32) {
+}
+
+u32 cAIFSM::Core::getClusterWorkNum() {
+    return mClusterWorkNum;
+}
+
+void cAIFSM::Core::setClusterWorkNum(u32) {
+}
+
+MtUI* cAIFSM::Core::createUI(MtProperty& prop) {
+    return nullptr;
+}
+
+bool cAIFSM::Core::pushCluster(cAIFSMCluster* pCluster) {
+    if (mClusterStack == nullptr || mClusterStackBottom >= mClusterStackSize || pCluster == nullptr) {
+        return false;
+    }
+    ClusterDriveInfo* pInfo = &mClusterStack[mClusterStackBottom];
+    pInfo->clear();
+    pInfo->mpCluster = pCluster;
+    pInfo->mpClusterWork = searchClusterWork(pCluster->getOwnerNodeUniqueId());
+    pInfo->mOccurTransition = false;
+    pInfo->mIsTransitionFromAll = false;
+    pInfo->mRequestUpdateProcess = true;
+    pInfo->mIsUpdated = false;
+    if (!updateNodeInClusterStack(pCluster->searchNode(pCluster->getInitialStateId()), mClusterStackBottom, false)) {
+        mClusterStackBottom++;
+    }
+    return true;
 }
 
 bool cAIFSM::Core::checkTransition(cAIFSM::Core::ClusterDriveInfo* pInfo) {
@@ -344,71 +372,50 @@ bool cAIFSM::Core::checkTransition(cAIFSM::Core::ClusterDriveInfo* pInfo) {
     return pInfo->mOccurTransition;
 }
 
-bool cAIFSM::Core::pushCluster(cAIFSMCluster* pCluster) {
-    if (mClusterStack == nullptr || mClusterStackBottom >= mClusterStackSize || pCluster == nullptr) {
-        return false;
+void cAIFSM::Core::createInfoFromResource(rAIFSM* pRes) {
+    if (pRes != nullptr) {
+        MtArray clusterList;
+        u32 depth = pRes->getHierarchyDepth(&clusterList);
+        if (mClusterStackSize != depth) {
+            createClusterStack(depth);
+        }
+        mClusterStackBottom = 0;
+        mConditionOperator.setResource(pRes->getConditionTree());
+        if (pRes->getFSMAttribute() & rAIFSM::FSM_ATTR_UID_CLUSTER) {
+            if (createClusterWorkList(clusterList.length())) {
+                for (u32 i = 0; i < clusterList.length(); i++) {
+                    ClusterWork* pClusterWork = &mClusterWorkList[i];
+                    pClusterWork->setCluster(static_cast<cAIFSMCluster*>(clusterList[i]));
+                }
+            }
+        } else {
+            destroyClusterWorkList();
+        }
     }
-    ClusterDriveInfo* pInfo = &mClusterStack[mClusterStackBottom];
-    pInfo->clear();
-    pInfo->mpCluster = pCluster;
-    pInfo->mpClusterWork = searchClusterWork(pCluster->getOwnerNodeUniqueId());
-    pInfo->mOccurTransition = false;
-    pInfo->mIsTransitionFromAll = false;
-    pInfo->mRequestUpdateProcess = true;
-    pInfo->mIsUpdated = false;
-    if (!updateNodeInClusterStack(pCluster->searchNode(pCluster->getInitialStateId()), mClusterStackBottom, false)) {
-        mClusterStackBottom++;
+    if (mpOwner != nullptr) {
+        mConditionOperator.setReferenceObject(mpOwner->getOwner());
+    }
+}
+
+bool cAIFSM::Core::createClusterStack(u32 size) {
+    destroyClusterStack();
+    mClusterStack = new (16u) ClusterDriveInfo[size];
+    mClusterStackSize = size;
+    mClusterStackBottom = 0;
+    for (u32 i = 0; i < size; i++) {
+        mClusterStack[i].mDepth = i;
     }
     return true;
 }
 
-u32 cAIFSM::Core::getClusterWorkNum() {
-    return mClusterWorkNum;
-}
-
-void cAIFSM::Core::setClusterWorkNum(u32) {
-}
-
-cAIFSM::Core::ClusterWork* cAIFSM::Core::getClusterWork(u32 index) {
-    return &mClusterWorkList[index];
-}
-
-void cAIFSM::Core::setClusterWork(cAIFSM::Core::ClusterWork*, u32) {
-}
-
-MtObject* cAIFSM::Core::MyDTI::newInstance() const {
-    return new (16u) Core(nullptr);
-}
-
-const MtDTI& cAIFSM::Core::ClusterDriveInfo::getDTI() const {
-    return cAIFSM::Core::ClusterDriveInfo::DTI;
-}
-
-MtObject* cAIFSM::Core::ClusterDriveInfo::MyDTI::newInstance() const {
-    return new (16u) cAIFSM::Core::ClusterDriveInfo;
-}
-
-const MtDTI& cAIFSM::Core::ClusterWork::getDTI() const {
-    return cAIFSM::Core::ClusterWork::DTI;
-}
-
-cAIFSM::Core::ClusterWork::~ClusterWork() {
-    if (mTransitionOnceStateList != nullptr) {
-        MtMemoryAllocator::getAllocator(cAIFSM::Core::ClusterWork::DTI)->memFree(static_cast<void*>(mTransitionOnceStateList));
+bool cAIFSM::Core::createClusterWorkList(u32 num) {
+    destroyClusterWorkList();
+    if (num == 0) {
+        return false;
     }
-    mTransitionOnceStateList = nullptr;
-    mTransitionOnceStateListLength = 0;
-    mTransitionOnceStateNum = 0;
-}
-
-void cAIFSM::Core::ClusterWork::createProperty(MtPropertyList& s) {
-    this->cAIObject::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mTransitionOnceStateList", mTransitionOnceStateList, 33u, mTransitionOnceStateListLength);
-    s << MtProperty(static_cast<MtObject*>(this), "mTransitionOnceStateNum", &mTransitionOnceStateNum, 1u, 0u);
-}
-
-MtUI* cAIFSM::Core::ClusterWork::createUI(MtProperty& prop) {
-    return nullptr;
+    mClusterWorkList = new (16u) ClusterWork[num];
+    mClusterWorkNum = num;
+    return true;
 }
 
 bool cAIFSM::Core::ClusterWork::setCluster(cAIFSMCluster* pCluster) {
@@ -495,27 +502,87 @@ bool cAIFSM::Core::ClusterWork::setCluster(cAIFSMCluster* pCluster) {
     }
 }
 
-MtObject* cAIFSM::Core::ClusterWork::MyDTI::newInstance() const {
-    return new (16u) cAIFSM::Core::ClusterWork;
+void cAIFSMData::Core::setCluster(cAIFSMData::Cluster* pCluster, u32 index) {
+    if (mpCluster == nullptr) {
+        return;
+    }
+    if (index < mClusterNum) {
+        mpCluster[index] = pCluster;
+    }
 }
 
-const MtDTI& cAIFSM::Core::ClearTransitionFromAllOnceParam::getDTI() const {
-    return cAIFSM::Core::ClearTransitionFromAllOnceParam::DTI;
+bool cAIFSMData::Core::createClusterLogList(u32 num) {
+    destroyClusterLogList();
+    if (num == 0) {
+        return true;
+    }
+    mpClusterLog = static_cast<cAIFSMData::ClusterLog**>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(num * sizeof(cAIFSMData::ClusterLog*), 16));
+    if (mpClusterLog == nullptr) {
+        return false;
+    }
+    mClusterLogNum = num;
+    memset(mpClusterLog, 0, num * sizeof(cAIFSMData::ClusterLog*));
+    return true;
 }
 
-void cAIFSM::Core::ClearTransitionFromAllOnceParam::copy(cAICopiableParameter* pParam) {
-    mType = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 8);
-    mStateID = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 12);
+void cAIFSMData::Core::setClusterLog(cAIFSMData::ClusterLog* pCluster, u32 index) {
+    if (mpClusterLog == nullptr) {
+        return;
+    }
+    if (index < mClusterLogNum) {
+        mpClusterLog[index] = pCluster;
+    }
 }
 
-MtUI* cAIFSM::Core::ClearTransitionFromAllOnceParam::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
+void cAIFSMData::ClusterLog::setTransitionOnceState(u32 id, u32 index) {
+    if (mTransitionOnceStateList == nullptr) {
+        return;
+    }
+    if (index < mTransitionOnceStateNum) {
+        mTransitionOnceStateList[index] = id;
+    }
 }
 
-void cAIFSM::Core::ClearTransitionFromAllOnceParam::createProperty(MtPropertyList& s) {
-    this->cAIResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStateID", &mStateID, 1u, 0u);
+static auto ddon_emit_0x01b6a880 __attribute__((used)) = &cAIFSMData::Core::getClusterNum;
+
+cAIFSMData::Cluster* cAIFSMData::Core::getCluster(u32 index) const {
+    if (mpCluster != nullptr) {
+        if (index < mClusterNum) {
+            return mpCluster[index];
+        }
+    }
+    return nullptr;
+}
+
+static auto ddon_emit_0x01b6a890 __attribute__((used)) = &cAIFSMData::Core::getClusterLogNum;
+
+cAIFSMData::ClusterLog* cAIFSMData::Core::getClusterLog(u32 index) const {
+    if (mpClusterLog != nullptr) {
+        if (index < mClusterLogNum) {
+            return mpClusterLog[index];
+        }
+    }
+    return nullptr;
+}
+
+static auto ddon_emit_0x01b6a8a0 __attribute__((used)) = &cAIFSMData::ClusterLog::getTransitionOnceStateNum;
+
+u32 cAIFSMData::ClusterLog::getTransitionOnceState(u32 index) {
+    if (mTransitionOnceStateList != nullptr) {
+        if (index < mTransitionOnceStateNum) {
+            return mTransitionOnceStateList[index];
+        }
+    }
+    return 0;
+}
+
+cAIFSM::Core::ClusterWork::~ClusterWork() {
+    if (mTransitionOnceStateList != nullptr) {
+        MtMemoryAllocator::getAllocator(cAIFSM::Core::ClusterWork::DTI)->memFree(static_cast<void*>(mTransitionOnceStateList));
+    }
+    mTransitionOnceStateList = nullptr;
+    mTransitionOnceStateListLength = 0;
+    mTransitionOnceStateNum = 0;
 }
 
 MtObject* cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance() const {
@@ -528,392 +595,26 @@ MtObject* cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance() co
     return t2;
 }
 
-const MtDTI& cAIFSMData::getDTI() const {
-    return cAIFSMData::DTI;
+MtObject* cAIFSM::Core::ClusterDriveInfo::MyDTI::newInstance() const {
+    return new (16u) cAIFSM::Core::ClusterDriveInfo;
 }
 
-cAIFSMData::~cAIFSMData() {
-    // Approximate from the ELF
-    if (mpCore != nullptr) {
-        if (mCoreNum != 0) {
-            u32 v0_0 = mCoreNum;
-            Core* * v0_1 = mpCore;
-            for (unsigned int i0_3 = 0;;) {
-                if (v0_1[i0_3] != nullptr) {
-                    delete v0_1[i0_3];
-                    if ((i0_3 + 1u) >= mCoreNum) {
-                        break;
-                    }
-                    v0_0 = mCoreNum;
-                } else {
-                    if ((i0_3 + 1u) >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpCore;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMData::DTI)->memFree(static_cast<void*>(mpCore));
-    }
-    mCoreNum = 0;
-    mpCore = nullptr;
-    if (mStreamData != nullptr) {
-        MtMemoryAllocator::getAllocator(cAIFSMData::DTI)->memFree(static_cast<void*>(mStreamData));
-    }
-    mStreamDataSize = 0;
-    mStreamData = nullptr;
+MtObject* cAIFSM::Core::ClusterWork::MyDTI::newInstance() const {
+    return new (16u) cAIFSM::Core::ClusterWork;
 }
 
-void cAIFSMData::createProperty(MtPropertyList& s) {
+void cAIFSM::Core::ClusterWork::createProperty(MtPropertyList& s) {
     this->cAIObject::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mIFree", &mIFree[0], 32u, 8u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFFree", &mFFree[0], 32u, 8u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpCore", reinterpret_cast<MT_MFUNC>(&::cAIFSMData::getCore), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::setCore), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMData::getCoreNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::setCoreNum));
+    s << MtProperty(static_cast<MtObject*>(this), "mTransitionOnceStateList", mTransitionOnceStateList, 33u, mTransitionOnceStateListLength);
+    s << MtProperty(static_cast<MtObject*>(this), "mTransitionOnceStateNum", &mTransitionOnceStateNum, 1u, 0u);
 }
 
-cAIFSMData::Core* cAIFSMData::getCore(u32 index) const {
-    if (mpCore != nullptr) {
-        if (index < mCoreNum) {
-            return mpCore[index];
-        }
-    }
+MtUI* cAIFSM::Core::ClusterWork::createUI(MtProperty& prop) {
     return nullptr;
 }
 
-static auto ddon_emit_0x01b6a820 __attribute__((used)) = &cAIFSMData::getCoreNum;
-
-void cAIFSMData::setCoreNum(u32 num) {
-    // Approximate from the ELF
-    if (mpCore != nullptr) {
-        if (mCoreNum != 0) {
-            u32 v0_0 = mCoreNum;
-            Core* * v0_1 = mpCore;
-            for (unsigned int i0_3 = 0;;) {
-                if (v0_1[i0_3] != nullptr) {
-                    delete v0_1[i0_3];
-                    if ((i0_3 + 1u) >= mCoreNum) {
-                        break;
-                    }
-                    v0_0 = mCoreNum;
-                } else {
-                    if ((i0_3 + 1u) >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpCore;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMData::DTI)->memFree(static_cast<void*>(mpCore));
-    }
-    mCoreNum = 0;
-    mpCore = nullptr;
-    void* t0 = MtMemoryAllocator::getAllocator(cAIFSMData::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
-    if ((mpCore = static_cast<Core* *>(t0)) != nullptr) {
-        mCoreNum = num;
-        memset(t0, 0, static_cast<size_t>(num) * 8);
-    }
-}
-
-void cAIFSMData::setCore(cAIFSMData::Core* pCore, u32 index) {
-    if (mpCore == nullptr) {
-        return;
-    }
-    if (index < mCoreNum) {
-        mpCore[index] = pCore;
-    }
-}
-
-MtObject* cAIFSMData::MyDTI::newInstance() const {
-    return new (16u) cAIFSMData;
-}
-
-const MtDTI& cAIFSMData::Core::getDTI() const {
-    return cAIFSMData::Core::DTI;
-}
-
-cAIFSMData::Core::~Core() {
-    // Approximate from the ELF
-    if (mpCluster != nullptr) {
-        if (mClusterNum != 0) {
-            u32 v0_0 = mClusterNum;
-            Cluster* * v0_1 = mpCluster;
-            for (unsigned int i0_3 = 0;;) {
-                if (v0_1[i0_3] != nullptr) {
-                    delete v0_1[i0_3];
-                    if ((i0_3 + 1u) >= mClusterNum) {
-                        break;
-                    }
-                    v0_0 = mClusterNum;
-                } else {
-                    if ((i0_3 + 1u) >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpCluster;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMData::Core::DTI)->memFree(static_cast<void*>(mpCluster));
-    }
-    mClusterNum = 0;
-    mpCluster = nullptr;
-    if (mpClusterLog != nullptr) {
-        if (mClusterLogNum != 0) {
-            u32 v3_0 = mClusterLogNum;
-            ClusterLog* * v3_1 = mpClusterLog;
-            for (unsigned int i3_3 = 0;;) {
-                if (v3_1[i3_3] != nullptr) {
-                    delete v3_1[i3_3];
-                    if ((i3_3 + 1u) >= mClusterLogNum) {
-                        break;
-                    }
-                    v3_0 = mClusterLogNum;
-                } else {
-                    if ((i3_3 + 1u) >= v3_0) {
-                        break;
-                    }
-                }
-                v3_1 = mpClusterLog;
-                i3_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMData::Core::DTI)->memFree(static_cast<void*>(mpClusterLog));
-    }
-    mClusterLogNum = 0;
-    mpClusterLog = nullptr;
-}
-
-void cAIFSMData::Core::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mResourceId", &mResourceId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIFree", &mIFree[0], 32u, 8u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFFree", &mFFree[0], 32u, 8u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpCluster", reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::getCluster), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::setCluster), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::getClusterNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::setClusterNum));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpClusterLog", reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::getClusterLog), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::setClusterLog), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::getClusterLogNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::setClusterLogNum));
-}
-
-static auto ddon_emit_0x01b6a880 __attribute__((used)) = &cAIFSMData::Core::getClusterNum;
-
-void cAIFSMData::Core::setClusterNum(u32 num) {
-    // Approximate from the ELF
-    if (mpCluster != nullptr) {
-        if (mClusterNum != 0) {
-            u32 v0_0 = mClusterNum;
-            Cluster* * v0_1 = mpCluster;
-            for (unsigned int i0_3 = 0;;) {
-                if (v0_1[i0_3] != nullptr) {
-                    delete v0_1[i0_3];
-                    if ((i0_3 + 1u) >= mClusterNum) {
-                        break;
-                    }
-                    v0_0 = mClusterNum;
-                } else {
-                    if ((i0_3 + 1u) >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpCluster;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMData::Core::DTI)->memFree(static_cast<void*>(mpCluster));
-    }
-    mClusterNum = 0;
-    mpCluster = nullptr;
-    void* t0 = MtMemoryAllocator::getAllocator(cAIFSMData::Core::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
-    if ((mpCluster = static_cast<Cluster* *>(t0)) != nullptr) {
-        mClusterNum = num;
-        memset(t0, 0, static_cast<size_t>(num) * 8);
-    }
-}
-
-cAIFSMData::Cluster* cAIFSMData::Core::getCluster(u32 index) const {
-    if (mpCluster != nullptr) {
-        if (index < mClusterNum) {
-            return mpCluster[index];
-        }
-    }
-    return nullptr;
-}
-
-void cAIFSMData::Core::setCluster(cAIFSMData::Cluster* pCluster, u32 index) {
-    if (mpCluster == nullptr) {
-        return;
-    }
-    if (index < mClusterNum) {
-        mpCluster[index] = pCluster;
-    }
-}
-
-bool cAIFSMData::Core::createClusterLogList(u32 num) {
-    // Approximate from the ELF
-    if (mpClusterLog != nullptr) {
-        if (mClusterLogNum != 0) {
-            u32 v0_0 = mClusterLogNum;
-            ClusterLog* * v0_1 = mpClusterLog;
-            for (unsigned int i0_3 = 0;;) {
-                if (v0_1[i0_3] != nullptr) {
-                    delete v0_1[i0_3];
-                    if ((i0_3 + 1u) >= mClusterLogNum) {
-                        break;
-                    }
-                    v0_0 = mClusterLogNum;
-                } else {
-                    if ((i0_3 + 1u) >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpClusterLog;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMData::Core::DTI)->memFree(static_cast<void*>(mpClusterLog));
-    }
-    mClusterLogNum = 0;
-    mpClusterLog = nullptr;
-    if (num != 0) {
-        void* t0 = MtMemoryAllocator::getAllocator(cAIFSMData::Core::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
-        if ((mpClusterLog = static_cast<ClusterLog* *>(t0)) != nullptr) {
-            mClusterLogNum = num;
-            memset(t0, 0, static_cast<size_t>(num) * 8);
-            return true;
-        } else {
-            return false;
-        }
-    } else {
-        return true;
-    }
-}
-
-static auto ddon_emit_0x01b6a890 __attribute__((used)) = &cAIFSMData::Core::getClusterLogNum;
-
-static auto ddon_emit_0x01b6abc0 __attribute__((used)) = &cAIFSMData::Core::setClusterLogNum;
-
-cAIFSMData::ClusterLog* cAIFSMData::Core::getClusterLog(u32 index) const {
-    if (mpClusterLog != nullptr) {
-        if (index < mClusterLogNum) {
-            return mpClusterLog[index];
-        }
-    }
-    return nullptr;
-}
-
-void cAIFSMData::Core::setClusterLog(cAIFSMData::ClusterLog* pCluster, u32 index) {
-    if (mpClusterLog == nullptr) {
-        return;
-    }
-    if (index < mClusterLogNum) {
-        mpClusterLog[index] = pCluster;
-    }
-}
-
-MtObject* cAIFSMData::Core::MyDTI::newInstance() const {
-    return new (16u) cAIFSMData::Core;
-}
-
-const MtDTI& cAIFSMData::Cluster::getDTI() const {
-    return cAIFSMData::Cluster::DTI;
-}
-
-void cAIFSMData::Cluster::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNextId", &mNextId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStatus", &mStatus, 0u, 0u);
-}
-
-MtUI* cAIFSMData::Cluster::createUI(MtProperty& prop) {
-    return nullptr;
-}
-
-MtObject* cAIFSMData::Cluster::MyDTI::newInstance() const {
-    return new (16u) cAIFSMData::Cluster;
-}
-
-const MtDTI& cAIFSMData::ClusterLog::getDTI() const {
-    return cAIFSMData::ClusterLog::DTI;
-}
-
-cAIFSMData::ClusterLog::~ClusterLog() {
-    if (mTransitionOnceStateList != nullptr) {
-        MtMemoryAllocator::getAllocator(cAIFSMData::ClusterLog::DTI)->memFree(static_cast<void*>(mTransitionOnceStateList));
-    }
-    mTransitionOnceStateNum = 0;
-    mTransitionOnceStateList = nullptr;
-}
-
-void cAIFSMData::ClusterLog::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mClusterId", &mClusterId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mTransitionOnceStateList", reinterpret_cast<MT_MFUNC>(&::cAIFSMData::ClusterLog::getTransitionOnceState), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::ClusterLog::setTransitionOnceState), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMData::ClusterLog::getTransitionOnceStateNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::ClusterLog::setTransitionOnceStateNum));
-}
-
-u32 cAIFSMData::ClusterLog::getTransitionOnceState(u32 index) {
-    if (mTransitionOnceStateList != nullptr) {
-        if (index < mTransitionOnceStateNum) {
-            return mTransitionOnceStateList[index];
-        }
-    }
-    return 0;
-}
-
-void cAIFSMData::ClusterLog::setTransitionOnceState(u32 id, u32 index) {
-    if (mTransitionOnceStateList == nullptr) {
-        return;
-    }
-    if (index < mTransitionOnceStateNum) {
-        mTransitionOnceStateList[index] = id;
-    }
-}
-
-static auto ddon_emit_0x01b6a8a0 __attribute__((used)) = &cAIFSMData::ClusterLog::getTransitionOnceStateNum;
-
-void cAIFSMData::ClusterLog::setTransitionOnceStateNum(u32 num) {
-    if (mTransitionOnceStateList != nullptr) {
-        MtMemoryAllocator::getAllocator(cAIFSMData::ClusterLog::DTI)->memFree(static_cast<void*>(mTransitionOnceStateList));
-    }
-    mTransitionOnceStateNum = 0;
-    mTransitionOnceStateList = nullptr;
-    if (num == 0) {
-        return;
-    }
-    void* t0 = MtMemoryAllocator::getAllocator(cAIFSMData::ClusterLog::DTI)->memAlloc(static_cast<size_t>(num) * 4, 16u);
-    if ((mTransitionOnceStateList = static_cast<u32*>(t0)) == nullptr) {
-        return;
-    }
-    mTransitionOnceStateNum = num;
-    memset(t0, 0, static_cast<size_t>(num) * 4);
-}
-
-MtObject* cAIFSMData::ClusterLog::MyDTI::newInstance() const {
-    return new (16u) cAIFSMData::ClusterLog;
-}
-
-const MtDTI& cAIFSMProcessContainer::getDTI() const {
-    return cAIFSMProcessContainer::DTI;
-}
-
-void* cAIFSMProcessContainer::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(cAIFSMProcessContainer::DTI)->memAlloc(sz, align, cAIFSMProcessContainer::DTI.mID);
-}
-
-cAIFSMProcessContainer::cAIFSMProcessContainer(MT_CTSTR n, MT_CTSTR toolname, const MtDTI* pFuncDTI, MT_CTSTR funcOwnerName, const MtDTI* pParamDTI, cAIUserProcessCallback::CALLBACK_FUNC pUpdateFunc, cAIUserProcessCallback::CALLBACK_FUNC pStateFunc, cAIUserProcessCallback::CALLBACK_FUNC pExitFunc, cAIUserProcessCallback::CALLBACK_FUNC pChangeFunc, cAIUserProcessCallback::CALLBACK_FUNC pExportFunc, cAIUserProcessCallback::CALLBACK_FUNC pImportFunc) : cAIUserProcessContainer("") {
-    setName(n);
-    setProcessFunc(pFuncDTI, funcOwnerName, pParamDTI, pUpdateFunc, pStateFunc, pExitFunc, pChangeFunc, pExportFunc, pImportFunc);
-}
-
-cAIFSMProcessContainer::cAIFSMProcessContainer(MT_CTSTR n, const MtDTI* pFuncDTI, cAIUserProcessCallback::CALLBACK_FUNC pUpdateFunc, cAIUserProcessCallback::CALLBACK_FUNC pStateFunc, const MtDTI* pParamDTI, MT_CTSTR funcOwnerName) : cAIUserProcessContainer("") {
-    setName(n);
-    setProcessFunc(pFuncDTI, funcOwnerName, pParamDTI, pUpdateFunc, pStateFunc, nullptr, nullptr, nullptr, nullptr);
-}
-
-cAIFSMProcessContainer::cAIFSMProcessContainer(MT_CTSTR n, const MtDTI* pFuncDTI, cAIUserProcessCallback::CALLBACK_FUNC pUpdateFunc, cAIUserProcessCallback::CALLBACK_FUNC pStateFunc, cAIUserProcessCallback::CALLBACK_FUNC pExitFunc, const MtDTI* pParamDTI, MT_CTSTR funcOwnerName) : cAIUserProcessContainer("") {
-    setName(n);
-    setProcessFunc(pFuncDTI, funcOwnerName, pParamDTI, pUpdateFunc, pStateFunc, pExitFunc, nullptr, nullptr, nullptr);
-}
-
-cAIFSMProcessContainer::~cAIFSMProcessContainer() {
-    DDON_STUB("cAIFSMProcessContainer::~cAIFSMProcessContainer")
-    /* stub */
+MtObject* cAIFSMProcessContainer::MyDTI::newInstance() const {
+    return new (16u) cAIFSMProcessContainer;
 }
 
 void cAIFSMProcessContainer::setProcessFunc(const MtDTI* pFuncDTI, MT_CTSTR funcOwnerName, const MtDTI* pParamDTI, cAIUserProcessCallback::CALLBACK_FUNC pUpdateFunc, cAIUserProcessCallback::CALLBACK_FUNC pStateFunc, cAIUserProcessCallback::CALLBACK_FUNC pExitFunc, cAIUserProcessCallback::CALLBACK_FUNC pChangeFunc, cAIUserProcessCallback::CALLBACK_FUNC pExportFunc, cAIUserProcessCallback::CALLBACK_FUNC pImportFunc) {
@@ -943,8 +644,170 @@ void cAIFSMProcessContainer::setProcessFunc(const MtDTI* pFuncDTI, MT_CTSTR func
     }
 }
 
-MtObject* cAIFSMProcessContainer::MyDTI::newInstance() const {
-    return new (16u) cAIFSMProcessContainer;
+cAIFSMProcessContainer::cAIFSMProcessContainer(MT_CTSTR n, MT_CTSTR toolname, const MtDTI* pFuncDTI, MT_CTSTR funcOwnerName, const MtDTI* pParamDTI, cAIUserProcessCallback::CALLBACK_FUNC pUpdateFunc, cAIUserProcessCallback::CALLBACK_FUNC pStateFunc, cAIUserProcessCallback::CALLBACK_FUNC pExitFunc, cAIUserProcessCallback::CALLBACK_FUNC pChangeFunc, cAIUserProcessCallback::CALLBACK_FUNC pExportFunc, cAIUserProcessCallback::CALLBACK_FUNC pImportFunc) : cAIUserProcessContainer("") {
+    setName(n);
+    setProcessFunc(pFuncDTI, funcOwnerName, pParamDTI, pUpdateFunc, pStateFunc, pExitFunc, pChangeFunc, pExportFunc, pImportFunc);
+}
+
+cAIFSMProcessContainer::cAIFSMProcessContainer(MT_CTSTR n, const MtDTI* pFuncDTI, cAIUserProcessCallback::CALLBACK_FUNC pUpdateFunc, cAIUserProcessCallback::CALLBACK_FUNC pStateFunc, const MtDTI* pParamDTI, MT_CTSTR funcOwnerName) : cAIUserProcessContainer("") {
+    setName(n);
+    setProcessFunc(pFuncDTI, funcOwnerName, pParamDTI, pUpdateFunc, pStateFunc, nullptr, nullptr, nullptr, nullptr);
+}
+
+cAIFSMProcessContainer::cAIFSMProcessContainer(MT_CTSTR n, const MtDTI* pFuncDTI, cAIUserProcessCallback::CALLBACK_FUNC pUpdateFunc, cAIUserProcessCallback::CALLBACK_FUNC pStateFunc, cAIUserProcessCallback::CALLBACK_FUNC pExitFunc, const MtDTI* pParamDTI, MT_CTSTR funcOwnerName) : cAIUserProcessContainer("") {
+    setName(n);
+    setProcessFunc(pFuncDTI, funcOwnerName, pParamDTI, pUpdateFunc, pStateFunc, pExitFunc, nullptr, nullptr, nullptr);
+}
+
+MtObject* cAIFSMData::MyDTI::newInstance() const {
+    return new (16u) cAIFSMData;
+}
+
+cAIFSMData::~cAIFSMData() {
+    destroyCoreList();
+    destroyStreamData();
+}
+
+void cAIFSMData::createProperty(MtPropertyList& s) {
+    this->cAIObject::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mIFree", &mIFree[0], 32u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFFree", &mFFree[0], 32u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpCore", reinterpret_cast<MT_MFUNC>(&::cAIFSMData::getCore), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::setCore), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMData::getCoreNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::setCoreNum));
+}
+
+void cAIFSMData::setCoreNum(u32 num) {
+    createCoreList(num);
+}
+
+MtObject* cAIFSMData::Cluster::MyDTI::newInstance() const {
+    return new (16u) cAIFSMData::Cluster;
+}
+
+void cAIFSMData::Cluster::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNextId", &mNextId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStatus", &mStatus, 0u, 0u);
+}
+
+MtUI* cAIFSMData::Cluster::createUI(MtProperty& prop) {
+    return nullptr;
+}
+
+MtObject* cAIFSMData::ClusterLog::MyDTI::newInstance() const {
+    return new (16u) cAIFSMData::ClusterLog;
+}
+
+void cAIFSMData::ClusterLog::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mClusterId", &mClusterId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mTransitionOnceStateList", reinterpret_cast<MT_MFUNC>(&::cAIFSMData::ClusterLog::getTransitionOnceState), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::ClusterLog::setTransitionOnceState), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMData::ClusterLog::getTransitionOnceStateNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::ClusterLog::setTransitionOnceStateNum));
+}
+
+void cAIFSMData::ClusterLog::setTransitionOnceStateNum(u32 num) {
+    if (mTransitionOnceStateList != nullptr) {
+        MtMemoryAllocator::getAllocator(cAIFSMData::ClusterLog::DTI)->memFree(static_cast<void*>(mTransitionOnceStateList));
+    }
+    mTransitionOnceStateNum = 0;
+    mTransitionOnceStateList = nullptr;
+    if (num == 0) {
+        return;
+    }
+    void* t0 = MtMemoryAllocator::getAllocator(cAIFSMData::ClusterLog::DTI)->memAlloc(static_cast<size_t>(num) * 4, 16u);
+    if ((mTransitionOnceStateList = static_cast<u32*>(t0)) == nullptr) {
+        return;
+    }
+    mTransitionOnceStateNum = num;
+    memset(t0, 0, static_cast<size_t>(num) * 4);
+}
+
+MtObject* cAIFSMData::Core::MyDTI::newInstance() const {
+    return new (16u) cAIFSMData::Core;
+}
+
+cAIFSMData::Core::~Core() {
+    destroyClusterList();
+    destroyClusterLogList();
+}
+
+void cAIFSMData::Core::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mResourceId", &mResourceId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIFree", &mIFree[0], 32u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFFree", &mFFree[0], 32u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpCluster", reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::getCluster), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::setCluster), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::getClusterNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::setClusterNum));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpClusterLog", reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::getClusterLog), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::setClusterLog), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::getClusterLogNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMData::Core::setClusterLogNum));
+}
+
+void cAIFSMData::Core::setClusterNum(u32 num) {
+    createClusterList(num);
+}
+
+static auto ddon_emit_0x01b6abc0 __attribute__((used)) = &cAIFSMData::Core::setClusterLogNum;
+
+const MtDTI& cAIFSMData::Cluster::getDTI() const {
+    return cAIFSMData::Cluster::DTI;
+}
+
+cAIFSMData::ClusterLog::~ClusterLog() {
+    if (mTransitionOnceStateList != nullptr) {
+        MtMemoryAllocator::getAllocator(cAIFSMData::ClusterLog::DTI)->memFree(static_cast<void*>(mTransitionOnceStateList));
+    }
+    mTransitionOnceStateNum = 0;
+    mTransitionOnceStateList = nullptr;
+}
+
+const MtDTI& cAIFSMData::ClusterLog::getDTI() const {
+    return cAIFSMData::ClusterLog::DTI;
+}
+
+const MtDTI& cAIFSM::Core::ClusterWork::getDTI() const {
+    return cAIFSM::Core::ClusterWork::DTI;
+}
+
+const MtDTI& cAIFSM::getDTI() const {
+    return cAIFSM::DTI;
+}
+
+const MtDTI& cAIFSM::Core::getDTI() const {
+    return cAIFSM::Core::DTI;
+}
+
+const MtDTI& cAIFSMData::getDTI() const {
+    return cAIFSMData::DTI;
+}
+
+const MtDTI& cAIFSMData::Core::getDTI() const {
+    return cAIFSMData::Core::DTI;
+}
+
+cAIFSMProcessContainer::~cAIFSMProcessContainer() {
+    DDON_STUB("cAIFSMProcessContainer::~cAIFSMProcessContainer")
+    /* stub */
+}
+
+const MtDTI& cAIFSMProcessContainer::getDTI() const {
+    return cAIFSMProcessContainer::DTI;
+}
+
+MtUI* cAIFSM::Core::ClearTransitionFromAllOnceParam::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+void cAIFSM::Core::ClearTransitionFromAllOnceParam::createProperty(MtPropertyList& s) {
+    this->cAIResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStateID", &mStateID, 1u, 0u);
+}
+
+const MtDTI& cAIFSM::Core::ClearTransitionFromAllOnceParam::getDTI() const {
+    return cAIFSM::Core::ClearTransitionFromAllOnceParam::DTI;
+}
+
+void cAIFSM::Core::ClearTransitionFromAllOnceParam::copy(cAICopiableParameter* pParam) {
+    mType = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 8);
+    mStateID = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 12);
+}
+
+const MtDTI& cAIFSM::Core::ClusterDriveInfo::getDTI() const {
+    return cAIFSM::Core::ClusterDriveInfo::DTI;
 }
 
 inline cAIFSM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1106,6 +969,69 @@ inline void cAIFSM::Core::ClusterWork::operator delete[](void* p_addr) {
 inline void* cAIFSM::Core::ClusterWork::operator new[](size_t sz, u32 align) {
     // unproven
     return ::MtMemoryAllocator::getAllocator(::cAIFSM::Core::ClusterWork::DTI)->memAlloc(sz, align, ::cAIFSM::Core::ClusterWork::DTI.getID());
+}
+
+inline bool cAIFSMData::createCoreList(u32 num) {
+    destroyCoreList();
+    mpCore = static_cast<cAIFSMData::Core**>(getAllocator()->memAlloc(sizeof(cAIFSMData::Core*) * num, 16u));
+    if (mpCore == nullptr) {
+        return false;
+    }
+    mCoreNum = num;
+    memset(mpCore, 0, sizeof(cAIFSMData::Core*) * num);
+    return true;
+}
+
+inline void cAIFSMData::destroyCoreList() {
+    if (mpCore != nullptr) {
+        for (u32 i = 0; i < mCoreNum; i++) {
+            delete mpCore[i];
+        }
+        getAllocator()->memFree(mpCore);
+    }
+    mCoreNum = 0;
+    mpCore = nullptr;
+}
+
+inline void cAIFSMData::destroyStreamData() {
+    if (mStreamData != nullptr) {
+        getAllocator()->memFree(mStreamData);
+    }
+    mStreamDataSize = 0;
+    mStreamData = nullptr;
+}
+
+inline bool cAIFSMData::Core::createClusterList(u32 num) {
+    destroyClusterList();
+    mpCluster = static_cast<cAIFSMData::Cluster**>(getAllocator()->memAlloc(sizeof(cAIFSMData::Cluster*) * num, 16u));
+    if (mpCluster == nullptr) {
+        return false;
+    }
+    mClusterNum = num;
+    memset(mpCluster, 0, sizeof(cAIFSMData::Cluster*) * num);
+    return true;
+}
+
+inline void cAIFSMData::Core::destroyClusterList() {
+    if (mpCluster != nullptr) {
+        for (u32 i = 0; i < mClusterNum; i++) {
+            delete mpCluster[i];
+        }
+        getAllocator()->memFree(mpCluster);
+    }
+    mClusterNum = 0;
+    mpCluster = nullptr;
+}
+
+inline void cAIFSMData::Core::destroyClusterLogList() {
+    if (mpClusterLog != nullptr) {
+        for (u32 i = 0; i < mClusterLogNum; i++) {
+            delete mpClusterLog[i];
+        }
+        getAllocator()->memFree(mpClusterLog);
+    }
+    mClusterLogNum = 0;
+    mpClusterLog = nullptr;
 }
 
 inline cAIFSMProcessContainer::cAIFSMProcessContainer() : cAIUserProcessContainer("") {

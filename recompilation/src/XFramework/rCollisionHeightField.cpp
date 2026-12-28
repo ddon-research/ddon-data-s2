@@ -21,8 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCollisionHeightField::getDTI() const {
-    return rCollisionHeightField::DTI;
+inline rCollisionHeightField::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCollisionHeightField::MyDTI rCollisionHeightField::DTI("rCollisionHeightField", &::cResource::DTI, 184ul, 0u, 0u);
+
+MtObject* rCollisionHeightField::MyDTI::newInstance() const {
+    return new (16u) rCollisionHeightField;
 }
 
 rCollisionHeightField::~rCollisionHeightField() {
@@ -62,9 +66,32 @@ bool rCollisionHeightField::load(MtStream& r) {
     return true;
 }
 
-__attribute__((weak)) bool rCollisionHeightField::save(MtStream& w) {
-    DDON_STUB("rCollisionHeightField::save")
-    return {};
+void rCollisionHeightField::allocateNativeMemoryCell(u32 CelllNum) {
+    if (mpCellGroupArray != nullptr) {
+        delete[] mpCellGroupArray;
+        mpCellGroupArray = nullptr;
+    }
+    mpCellGroupArray = new cCellGroup[CelllNum];
+    mCellGroupNum = CelllNum;
+}
+
+bool rCollisionHeightField::save(MtStream& w) {
+    if (!mpGridCollision || !mpCellGroupArray || !mpMaterialArray || !mpVertexHeightArray) {
+        return false;
+    }
+    MtDataWriter fout(w, 0x1000, 0x1000);
+    fout.write(&mMagic, sizeof(mMagic));
+    fout.write(&mVersion, sizeof(mVersion));
+    fout.write(&mCellGroupNum, sizeof(mCellGroupNum));
+    fout.write(&mMaterialNum, sizeof(mMaterialNum));
+    fout.write(&mVertexNum, sizeof(mVertexNum));
+    mpGridCollision->save(fout);
+    for (u32 i = 0; i < mCellGroupNum; i++) {
+        mpCellGroupArray[i].save(fout);
+    }
+    fout.write(mpMaterialArray, sizeof(*mpMaterialArray) * mMaterialNum);
+    fout.write(mpVertexHeightArray, sizeof(*mpVertexHeightArray) * mVertexNum);
+    return true;
 }
 
 void rCollisionHeightField::clear() {
@@ -116,6 +143,18 @@ u32 rCollisionHeightField::traverse(const MtGeometry& TraverseGeometry, MtObject
     return mpGridCollision->traverseAdvance(TraverseGeometry, this, reinterpret_cast<cGridCollision::TRAVERSE_CALLBACK>(&rCollisionHeightField::callbackGridForTraverseScrCollision), reinterpret_cast<uintptr>(&info), ThreadIndex);
 }
 
+u32 rCollisionHeightField::callbackGridForTraverseScrCollision(u32 x, u32 z, u32 LeafID, u32 UserParam, u32 SystemParam) {
+    const TraverseInfoForScr& info = *reinterpret_cast<const TraverseInfoForScr*>(static_cast<uintptr>(UserParam));
+    const cGridCollision::TraverseSystemParam& GridSystemParam = *reinterpret_cast<const cGridCollision::TraverseSystemParam*>(static_cast<uintptr>(SystemParam));
+    const u32 NowCellGroupIndex = LeafID;
+    cCellGroup& NowCellGroup = mpCellGroupArray[NowCellGroupIndex];
+    if (NowCellGroup.mGridRegistInfo.isEqualRefCount(GridSystemParam)) {
+        return 0;
+    }
+    NowCellGroup.mGridRegistInfo.updateRefCount(GridSystemParam);
+    return (info.pCallbackOwner->*info.pCallbackFunction)(x, z, LeafID, info.UserParam, SystemParam);
+}
+
 bool rCollisionHeightField::isEqualRefCountTargetGrid(u32 GridIndexX, u32 GridIndexZ, uintptr TraverseCallback_SytemParam) {
     cCellGroup& TargetCellGroup = getCellGroupForInside(GridIndexX, GridIndexZ);
     cGridCollision::TraverseSystemParam& GridSystemParam = *reinterpret_cast<cGridCollision::TraverseSystemParam*>(TraverseCallback_SytemParam);
@@ -126,6 +165,11 @@ bool rCollisionHeightField::isEqualRefCountTargetGrid(u32 GridIndexX, u32 GridIn
     return true;
 }
 
+u32 rCollisionHeightField::getGridInCellGroupIndex(u32 GridIndexX, u32 GridIndexZ) const {
+    const cGridCollision::StaticGridInfo* pCellStaticGridInfo = mpGridCollision->getGridStaticInfoConst(GridIndexX, GridIndexZ);
+    return mpGridCollision->getGridStaticInfoLeafIndex(*pCellStaticGridInfo, 0);
+}
+
 const MtVector3& rCollisionHeightField::getGridTriangleNormal(u32 GridIndexX, u32 GridIndexZ, u32 TriangleIndex) {
     const u32 CellGroupIndex = getGridInCellGroupIndex(GridIndexX, GridIndexZ);
     return getCellGroupTriangleNormal(CellGroupIndex, TriangleIndex);
@@ -134,11 +178,6 @@ const MtVector3& rCollisionHeightField::getGridTriangleNormal(u32 GridIndexX, u3
 nCollision::ScrMaterialInfo& rCollisionHeightField::getGridMaterial(u32 GridIndexX, u32 GridIndexZ, u32 TriangleIndex) {
     const u32 CellGroupIndex = getGridInCellGroupIndex(GridIndexX, GridIndexZ);
     return getCellGroupMaterial(CellGroupIndex, TriangleIndex);
-}
-
-u32 rCollisionHeightField::getGridInCellGroupIndex(u32 GridIndexX, u32 GridIndexZ) const {
-    const cGridCollision::StaticGridInfo* pCellStaticGridInfo = mpGridCollision->getGridStaticInfoConst(GridIndexX, GridIndexZ);
-    return mpGridCollision->getGridStaticInfoLeafIndex(*pCellStaticGridInfo, 0);
 }
 
 MtTriangle rCollisionHeightField::getCellGroupTriangle(u32 CellGroupIndex, u32 TriangleIndex) {
@@ -177,33 +216,8 @@ const rCollisionHeightField::cCellGroup& rCollisionHeightField::getCellGroup(u32
     return mpCellGroupArray[CellGroupIndex];
 }
 
-u32 rCollisionHeightField::callbackGridForTraverseScrCollision(u32 x, u32 z, u32 LeafID, u32 UserParam, u32 SystemParam) {
-    const TraverseInfoForScr& info = *reinterpret_cast<const TraverseInfoForScr*>(static_cast<uintptr>(UserParam));
-    const cGridCollision::TraverseSystemParam& GridSystemParam = *reinterpret_cast<const cGridCollision::TraverseSystemParam*>(static_cast<uintptr>(SystemParam));
-    const u32 NowCellGroupIndex = LeafID;
-    cCellGroup& NowCellGroup = mpCellGroupArray[NowCellGroupIndex];
-    if (NowCellGroup.mGridRegistInfo.isEqualRefCount(GridSystemParam)) {
-        return 0;
-    }
-    NowCellGroup.mGridRegistInfo.updateRefCount(GridSystemParam);
-    return (info.pCallbackOwner->*info.pCallbackFunction)(x, z, LeafID, info.UserParam, SystemParam);
-}
-
-void rCollisionHeightField::allocateNativeMemoryCell(u32 CelllNum) {
-    if (mpCellGroupArray != nullptr) {
-        delete[] mpCellGroupArray;
-        mpCellGroupArray = nullptr;
-    }
-    mpCellGroupArray = new cCellGroup[CelllNum];
-    mCellGroupNum = CelllNum;
-}
-
-inline rCollisionHeightField::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCollisionHeightField::MyDTI rCollisionHeightField::DTI("rCollisionHeightField", &::cResource::DTI, 184ul, 0u, 0u);
-
-MtObject* rCollisionHeightField::MyDTI::newInstance() const {
-    return new (16u) rCollisionHeightField;
+const MtDTI& rCollisionHeightField::getDTI() const {
+    return rCollisionHeightField::DTI;
 }
 
 inline void rCollisionHeightField::allocateNativeMemoryMaterial(u32 MaterialNum) {
@@ -270,6 +284,19 @@ inline bool rCollisionHeightField::cCellGroup::load(MtDataReader& fin) {
     mGridRegistInfo.load(fin);
     fin.read(mVertexIndex, sizeof(mVertexIndex));
     fin.read(&mFlgSplitDefault, sizeof(mFlgSplitDefault));
+    return true;
+}
+
+inline bool rCollisionHeightField::cCellGroup::save(MtDataWriter& fout) {
+    fout.write(&mPolygonNormal0, sizeof(mPolygonNormal0));
+    fout.write(mMaterialIndex, sizeof(mMaterialIndex));
+    fout.write(&mPolygonNormal1, sizeof(mPolygonNormal1));
+    fout.write(mFlgActive, sizeof(mFlgActive));
+    fout.write(&mFlgFlat, sizeof(mFlgFlat));
+    fout.write(&mFlgFlatAndPlaneXZ, sizeof(mFlgFlatAndPlaneXZ));
+    mGridRegistInfo.save(fout);
+    fout.write(mVertexIndex, sizeof(mVertexIndex));
+    fout.write(&mFlgSplitDefault, sizeof(mFlgSplitDefault));
     return true;
 }
 

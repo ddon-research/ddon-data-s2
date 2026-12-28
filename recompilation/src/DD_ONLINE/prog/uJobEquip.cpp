@@ -9,8 +9,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uJobEquip::getDTI() const {
-    return uJobEquip::DTI;
+inline uJobEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uJobEquip::MyDTI uJobEquip::DTI("uJobEquip", &::uDDOModel::DTI, 9328ul, 0u, 0u);
+
+MtObject* uJobEquip::MyDTI::newInstance() const {
+    return new (16u) uJobEquip;
 }
 
 void uJobEquip::updateMatrix() {
@@ -22,11 +26,7 @@ void uJobEquip::updateBoundaryOnry() {
     updateBoundary();
 }
 
-inline uJobEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uJobEquip::MyDTI uJobEquip::DTI("uJobEquip", &::uDDOModel::DTI, 9328ul, 0u, 0u);
-
-MtObject* uJobEquip::MyDTI::newInstance() const {
-    return new (16u) uJobEquip;
+const MtDTI& uJobEquip::getDTI() const {
+    return uJobEquip::DTI;
 }
 

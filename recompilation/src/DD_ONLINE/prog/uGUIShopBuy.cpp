@@ -40,8 +40,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIShopBuy::getDTI() const {
-    return uGUIShopBuy::DTI;
+inline uGUIShopBuy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIShopBuy::MyDTI uGUIShopBuy::DTI("uGUIShopBuy", &::uGUIBase::DTI, 0xFF0ul, 0u, 0u);
+
+MtObject* uGUIShopBuy::MyDTI::newInstance() const {
+    return new (16u) uGUIShopBuy;
 }
 
 void* uGUIShopBuy::operator new(size_t sz, u32 align) {
@@ -106,528 +110,46 @@ void uGUIShopBuy::updatePtr() {
     mpCallUnit = nullptr;
 }
 
-__attribute__((weak)) void uGUIShopBuy::setup() {
-    DDON_STUB("uGUIShopBuy::setup")
-    /* stub */
-}
-
-void uGUIShopBuy::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes != nullptr) {
-        mpGUIRes->release();
-        mpGUIRes = nullptr;
-    }
-    if (mpGMDRes != nullptr) {
-        mpGMDRes->release();
-        mpGMDRes = nullptr;
-    }
-    if (mpDialog == nullptr) {
+void uGUIShopBuy::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
         return;
     }
-    mpDialog->kill();
-    mpDialog = nullptr;
-}
-
-void uGUIShopBuy::setupBuy(sItemManager::cShop::ShopType Type) {
-    mType = Type;
-    mVerticalNum = 3;
-    mMode = 1;
-}
-
-void uGUIShopBuy::setupSell() {
-    mVerticalNum = 2;
-    mMode = 2;
-}
-
-__attribute__((weak)) void uGUIShopBuy::setInfoBuy(u32 GoodsIdx, const rItemList::rItemParam* pItem, u64 Price) {
-    DDON_STUB("uGUIShopBuy::setInfoBuy")
-    /* stub */
-}
-
-void uGUIShopBuy::setInfoSell(const nGUIItem::cItem* pItemInfo) {
-    if (pItemInfo == nullptr) {
-        return;
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(sGUIExt::PRIOGRP_HIGH), true);
+    initCommon();
+    if (mMode == MODE_BUY) {
+        initBuy();
+    } else if (mMode == MODE_SELL) {
+        initSell();
     }
-    mpSellItemInfo = pItemInfo;
-    mSellHaveMax = pItemInfo->getNum();
-    setGUIMove(true);
-    initParams();
-    mNumBox0.resetInputRange(1, static_cast<s32>(getSellNumMax()));
-    updateMoney();
-    if (mMode == 2) {
-        if (mNumBox0.mCurrentNum == 0) {
-            mButton0.setEnable(false);
-        } else {
-            mButton0.setEnable(true);
-        }
-    } else {
-        if (mMode == 1) {
-            if (mNumBox0.mCurrentNum == 0) {
-                if (mNumBox1.mCurrentNum != 0) {
-                    mButton0.setEnable(true);
-                } else {
-                    mButton0.setEnable(false);
-                }
-            } else {
-                mButton0.setEnable(true);
-            }
-        } else {
-            mButton0.setEnable(false);
-        }
-    }
-    mButton0.setBtnSize(mButtonSizeX, true);
-}
-
-bool uGUIShopBuy::isActive() {
-    if ((mBaseF & 128u) != 0) {
-        if (isNoRegistSystemCallBack()) {
-            return false;
-        }
-    }
-    return true;
-}
-
-void uGUIShopBuy::moveInput() {
-    if (isMoveDialog()) {
-        return;
-    }
-    const cReferenceUINumBox::MODE numbox0_mode = mNumBox0.getMode();
-    const cReferenceUINumBox::MODE numbox1_mode = mNumBox1.getMode();
-    mNumBox0.moveInput();
-    mNumBox1.moveInput();
-    if (numbox0_mode == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
-        return;
-    }
-    if (numbox1_mode == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
-        return;
-    }
-    if (mpCtrl == nullptr) {
-        return;
-    }
-    mpCtrl->execute();
-}
-
-void uGUIShopBuy::moveEvent() {
-    if (static_cast<int>(getInputEvent()) <= 65) {
-        if (getInputEvent() != 0) {
-            mNumBox0.moveEvent();
-            mNumBox1.moveEvent();
-            updateMoney();
-            if (mMode == 2) {
-                if (mNumBox0.mCurrentNum == 0) {
-                    mButton0.setEnable(false);
-                } else {
-                    mButton0.setEnable(true);
-                }
-            } else {
-                if (mMode == 1) {
-                    if (mNumBox0.mCurrentNum == 0) {
-                        if (mNumBox1.mCurrentNum != 0) {
-                            mButton0.setEnable(true);
-                        } else {
-                            mButton0.setEnable(false);
-                        }
-                    } else {
-                        mButton0.setEnable(true);
-                    }
-                } else {
-                    mButton0.setEnable(false);
-                }
-            }
-            mButton0.setBtnSize(mButtonSizeX, true);
-        }
-    } else {
-        switch (getInputEvent() - 66u) {
-            case 0:
-            {
-                updateCursor();
-                setGUIMove(false);
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
-                break;
-            }
-            case 1:
-            {
-                updateCursor();
-                mNumBox0.pushLArrow(-1);
-                updateMoney();
-                if (mMode == 2) {
-                    if (mNumBox0.mCurrentNum == 0) {
-                        mButton0.setEnable(false);
-                    } else {
-                        mButton0.setEnable(true);
-                    }
-                } else {
-                    if (mMode == 1) {
-                        if (mNumBox0.mCurrentNum == 0) {
-                            if (mNumBox1.mCurrentNum != 0) {
-                                mButton0.setEnable(true);
-                            } else {
-                                mButton0.setEnable(false);
-                            }
-                        } else {
-                            mButton0.setEnable(true);
-                        }
-                    } else {
-                        mButton0.setEnable(false);
-                    }
-                }
-                mButton0.setBtnSize(mButtonSizeX, true);
-                break;
-            }
-            case 2:
-            {
-                updateCursor();
-                mNumBox0.pushRArrow(1);
-                updateMoney();
-                if (mMode == 2) {
-                    if (mNumBox0.mCurrentNum == 0) {
-                        mButton0.setEnable(false);
-                    } else {
-                        mButton0.setEnable(true);
-                    }
-                } else {
-                    if (mMode == 1) {
-                        if (mNumBox0.mCurrentNum == 0) {
-                            if (mNumBox1.mCurrentNum != 0) {
-                                mButton0.setEnable(true);
-                            } else {
-                                mButton0.setEnable(false);
-                            }
-                        } else {
-                            mButton0.setEnable(true);
-                        }
-                    } else {
-                        mButton0.setEnable(false);
-                    }
-                }
-                mButton0.setBtnSize(mButtonSizeX, true);
-                break;
-            }
-            case 3:
-            {
-                updateCursor();
-                mNumBox1.pushLArrow(-1);
-                updateMoney();
-                if (mMode == 2) {
-                    if (mNumBox0.mCurrentNum == 0) {
-                        mButton0.setEnable(false);
-                    } else {
-                        mButton0.setEnable(true);
-                    }
-                } else {
-                    if (mMode == 1) {
-                        if (mNumBox0.mCurrentNum == 0) {
-                            if (mNumBox1.mCurrentNum != 0) {
-                                mButton0.setEnable(true);
-                            } else {
-                                mButton0.setEnable(false);
-                            }
-                        } else {
-                            mButton0.setEnable(true);
-                        }
-                    } else {
-                        mButton0.setEnable(false);
-                    }
-                }
-                mButton0.setBtnSize(mButtonSizeX, true);
-                break;
-            }
-            case 4:
-            {
-                updateCursor();
-                mNumBox1.pushRArrow(1);
-                updateMoney();
-                if (mMode == 2) {
-                    if (mNumBox0.mCurrentNum == 0) {
-                        mButton0.setEnable(false);
-                    } else {
-                        mButton0.setEnable(true);
-                    }
-                } else {
-                    if (mMode == 1) {
-                        if (mNumBox0.mCurrentNum == 0) {
-                            if (mNumBox1.mCurrentNum != 0) {
-                                mButton0.setEnable(true);
-                            } else {
-                                mButton0.setEnable(false);
-                            }
-                        } else {
-                            mButton0.setEnable(true);
-                        }
-                    } else {
-                        mButton0.setEnable(false);
-                    }
-                }
-                mButton0.setBtnSize(mButtonSizeX, true);
-                break;
-            }
-            case 5:
-            {
-                updateCursor();
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-                break;
-            }
-            case 6:
-            {
-                updateCursor();
-                setDecide();
-                break;
-            }
-            case 7:
-            {
-                setBuy();
-                break;
-            }
-            case 8:
-            {
-                setSell();
-                break;
-            }
-            case 9:
-            {
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
-                break;
-            }
-            case 10:
-            {
-                updateMoney();
-                if (mMode == 2) {
-                    if (mNumBox0.mCurrentNum == 0) {
-                        mButton0.setEnable(false);
-                    } else {
-                        mButton0.setEnable(true);
-                    }
-                } else {
-                    if (mMode == 1) {
-                        if (mNumBox0.mCurrentNum == 0) {
-                            if (mNumBox1.mCurrentNum != 0) {
-                                mButton0.setEnable(true);
-                            } else {
-                                mButton0.setEnable(false);
-                            }
-                        } else {
-                            mButton0.setEnable(true);
-                        }
-                    } else {
-                        mButton0.setEnable(false);
-                    }
-                }
-                mButton0.setBtnSize(mButtonSizeX, true);
-                break;
-            }
-            case 11:
-            {
-                updateCursor();
-                if (mpCtrl->mCurrentPos != 0) {
-                    mNumBox1.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
-                } else {
-                    mNumBox0.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
-                }
-                break;
-            }
-            default:
-            {
-                mNumBox0.moveEvent();
-                mNumBox1.moveEvent();
-                updateMoney();
-                if (mMode == 2) {
-                    if (mNumBox0.mCurrentNum == 0) {
-                        mButton0.setEnable(false);
-                    } else {
-                        mButton0.setEnable(true);
-                    }
-                } else {
-                    if (mMode == 1) {
-                        if (mNumBox0.mCurrentNum == 0) {
-                            if (mNumBox1.mCurrentNum != 0) {
-                                mButton0.setEnable(true);
-                            } else {
-                                mButton0.setEnable(false);
-                            }
-                        } else {
-                            mButton0.setEnable(true);
-                        }
-                    } else {
-                        mButton0.setEnable(false);
-                    }
-                }
-                mButton0.setBtnSize(mButtonSizeX, true);
-                break;
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void uGUIShopBuy::updateWait() {
-    DDON_STUB("uGUIShopBuy::updateWait")
-    /* stub */
-}
-
-u32 uGUIShopBuy::evCtrlCancel(cControl::Message* pMsg) {
-    setInputEvent(66u);
-    return 1;
-}
-
-u32 uGUIShopBuy::evCtrlDecide(cControl::Message* pMsg) {
+    setPlay(true);
+    setGUIMove(false);
+    deleteControl(mpCtrl);
+    mpCtrl = createControl<cVerticalList>(mVerticalNum, nullptr, 1);
     if (mpCtrl != nullptr) {
-        if (uGUIShopBuy::mCTButtonIdTable[mMode] == mpCtrl->mCurrentPos) {
-            if (mButtonCursorPos != 0) {
-                setInputEvent(66u);
-            } else {
-                if (mMode == 2) {
-                    if (mNumBox0.mCurrentNum == 0) {
-                        setInputEvent(75u);
-                    } else {
-                        setInputEvent(72u);
-                    }
-                } else {
-                    if (mMode == 1) {
-                        if (mNumBox0.mCurrentNum == 0) {
-                            if (mNumBox1.mCurrentNum != 0) {
-                                setInputEvent(72u);
-                            } else {
-                                setInputEvent(75u);
-                            }
-                        } else {
-                            setInputEvent(72u);
-                        }
-                    } else {
-                        setInputEvent(75u);
-                    }
-                }
-            }
-        } else {
-            mpCtrl->setCurrentPos(uGUIShopBuy::mCTButtonIdTable[mMode], false);
-            mButtonCursorPos = 0;
-            setInputEvent(71u);
-        }
-        return 1;
-    } else {
-        return 0;
-    }
-}
-
-u32 uGUIShopBuy::evCtrlStartNumEdit(cControl::Message* pMsg) {
-    if (mpCtrl != nullptr) {
-        if (mpCtrl->getCurrentPos() != uGUIShopBuy::mCTButtonIdTable[mMode]) {
-            setInputEvent(77u);
-            return 1;
+        mpCtrl->setMessageEvent(&uGUIShopBuy::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShopBuy::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShopBuy::evCtrlCursorUD, nGUIExt::TRG_UP, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShopBuy::evCtrlCursorUD, nGUIExt::TRG_DOWN, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShopBuy::evCtrlCursorLR, nGUIExt::TRG_LEFT, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShopBuy::evCtrlCursorLR, nGUIExt::TRG_RIGHT, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShopBuy::evCtrlStartNumEdit, nGUIExt::NUMBOX_START_DIRECT_BTN, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShopBuy::evCtrlMouseClick, nGUIExt::MOUSE_LCLICK, nullptr);
+        mpCtrl->setTrgLoop(true);
+        mpCtrl->setCurrentPos(0, false);
+        mpCtrl->setFocus(true);
+        if (mMode == MODE_BUY) {
+            mButton0.addMouseTouchList(mpCtrl, 2, 0, true);
+            mButton1.addMouseTouchList(mpCtrl, 2, 1, true);
+            mNumBox0.addMouseTouchList(mpCtrl, 0);
+            mNumBox1.addMouseTouchList(mpCtrl, 1);
+        } else if (mMode == MODE_SELL) {
+            mButton0.addMouseTouchList(mpCtrl, 1, 0, true);
+            mButton1.addMouseTouchList(mpCtrl, 1, 1, true);
+            mNumBox0.addMouseTouchList(mpCtrl, 0);
         }
     }
-    return 0;
-}
-
-u32 uGUIShopBuy::evCtrlMouseClick(cControl::Message* pMsg) {
-    if (mpCtrl != nullptr) {
-        if (pMsg != nullptr) {
-            if (mpCtrl->getCurrentPos() == uGUIShopBuy::mCTButtonIdTable[mMode]) {
-                if (pMsg->click_vol != 0) {
-                    setInputEvent(66u);
-                } else {
-                    if (mMode == 2) {
-                        if (mNumBox0.mCurrentNum == 0) {
-                            setInputEvent(75u);
-                        } else {
-                            setInputEvent(72u);
-                        }
-                    } else {
-                        if (mMode == 1) {
-                            if (mNumBox0.mCurrentNum == 0) {
-                                if (mNumBox1.mCurrentNum != 0) {
-                                    setInputEvent(72u);
-                                } else {
-                                    setInputEvent(75u);
-                                }
-                            } else {
-                                setInputEvent(72u);
-                            }
-                        } else {
-                            setInputEvent(75u);
-                        }
-                    }
-                }
-            } else {
-                if (pMsg->click_vol != 2) {
-                    if (pMsg->click_vol == 1) {
-                        if (mpCtrl->getCurrentPos() != 0) {
-                            setInputEvent(70u);
-                        } else {
-                            setInputEvent(68u);
-                        }
-                    } else {
-                        if (pMsg->click_vol == 0) {
-                            if (mpCtrl->getCurrentPos() != 0) {
-                                setInputEvent(69u);
-                            } else {
-                                setInputEvent(67u);
-                            }
-                        }
-                    }
-                } else {
-                    setInputEvent(77u);
-                }
-            }
-            return 1;
-        }
-    }
-    return 0;
-}
-
-u32 uGUIShopBuy::evCtrlCursorUD(cControl::Message* pMsg) {
-    setInputEvent(71u);
-    return 1;
-}
-
-u32 uGUIShopBuy::evCtrlCursorLR(cControl::Message* pMsg) {
-    if (mMode == 2) {
-        if (mpCtrl->getCurrentPos() == 1) {
-            mButtonCursorPos = static_cast<u32>(mButtonCursorPos == 0);
-            setInputEvent(71u);
-        } else {
-            if (mpCtrl->getCurrentPos() == 0) {
-                if (pMsg->reason == nGUIExt::TRG_RIGHT) {
-                    setInputEvent(68u);
-                } else {
-                    if (pMsg->reason == nGUIExt::TRG_LEFT) {
-                        setInputEvent(67u);
-                    }
-                }
-            }
-        }
-    } else {
-        if (mMode == 1) {
-            evCtrlCursorLRBuy(pMsg);
-        }
-    }
-    return 1;
-}
-
-u32 uGUIShopBuy::evCtrlCursorLRBuy(cControl::Message* pMsg) {
-    if (mpCtrl->getCurrentPos() != 2) {
-        if (mpCtrl->getCurrentPos() == 1) {
-            if (pMsg->reason == nGUIExt::TRG_RIGHT) {
-                setInputEvent(70u);
-            } else {
-                if (pMsg->reason == nGUIExt::TRG_LEFT) {
-                    setInputEvent(69u);
-                }
-            }
-        } else {
-            if (mpCtrl->getCurrentPos() == 0) {
-                if (pMsg->reason == nGUIExt::TRG_RIGHT) {
-                    setInputEvent(68u);
-                } else {
-                    if (pMsg->reason == nGUIExt::TRG_LEFT) {
-                        setInputEvent(67u);
-                    }
-                }
-            }
-        }
-    } else {
-        mButtonCursorPos = static_cast<u32>(mButtonCursorPos == 0);
-        setInputEvent(71u);
-    }
-    return 1;
+    setNextFunc(&uGUIShopBuy::updateWait);
 }
 
 void uGUIShopBuy::initCommon() {
@@ -1124,6 +646,483 @@ void uGUIShopBuy::initSell() {
     }
 }
 
+u32 uGUIShopBuy::evCtrlCancel(cControl::Message* pMsg) {
+    setInputEvent(66u);
+    return 1;
+}
+
+u32 uGUIShopBuy::evCtrlDecide(cControl::Message* pMsg) {
+    if (mpCtrl != nullptr) {
+        if (uGUIShopBuy::mCTButtonIdTable[mMode] == mpCtrl->mCurrentPos) {
+            if (mButtonCursorPos != 0) {
+                setInputEvent(66u);
+            } else {
+                if (mMode == 2) {
+                    if (mNumBox0.mCurrentNum == 0) {
+                        setInputEvent(75u);
+                    } else {
+                        setInputEvent(72u);
+                    }
+                } else {
+                    if (mMode == 1) {
+                        if (mNumBox0.mCurrentNum == 0) {
+                            if (mNumBox1.mCurrentNum != 0) {
+                                setInputEvent(72u);
+                            } else {
+                                setInputEvent(75u);
+                            }
+                        } else {
+                            setInputEvent(72u);
+                        }
+                    } else {
+                        setInputEvent(75u);
+                    }
+                }
+            }
+        } else {
+            mpCtrl->setCurrentPos(uGUIShopBuy::mCTButtonIdTable[mMode], false);
+            mButtonCursorPos = 0;
+            setInputEvent(71u);
+        }
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+u32 uGUIShopBuy::evCtrlCursorUD(cControl::Message* pMsg) {
+    setInputEvent(71u);
+    return 1;
+}
+
+u32 uGUIShopBuy::evCtrlCursorLR(cControl::Message* pMsg) {
+    if (mMode == 2) {
+        if (mpCtrl->getCurrentPos() == 1) {
+            mButtonCursorPos = static_cast<u32>(mButtonCursorPos == 0);
+            setInputEvent(71u);
+        } else {
+            if (mpCtrl->getCurrentPos() == 0) {
+                if (pMsg->reason == nGUIExt::TRG_RIGHT) {
+                    setInputEvent(68u);
+                } else {
+                    if (pMsg->reason == nGUIExt::TRG_LEFT) {
+                        setInputEvent(67u);
+                    }
+                }
+            }
+        }
+    } else {
+        if (mMode == 1) {
+            evCtrlCursorLRBuy(pMsg);
+        }
+    }
+    return 1;
+}
+
+u32 uGUIShopBuy::evCtrlStartNumEdit(cControl::Message* pMsg) {
+    if (mpCtrl != nullptr) {
+        if (mpCtrl->getCurrentPos() != uGUIShopBuy::mCTButtonIdTable[mMode]) {
+            setInputEvent(77u);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+u32 uGUIShopBuy::evCtrlMouseClick(cControl::Message* pMsg) {
+    if (mpCtrl != nullptr) {
+        if (pMsg != nullptr) {
+            if (mpCtrl->getCurrentPos() == uGUIShopBuy::mCTButtonIdTable[mMode]) {
+                if (pMsg->click_vol != 0) {
+                    setInputEvent(66u);
+                } else {
+                    if (mMode == 2) {
+                        if (mNumBox0.mCurrentNum == 0) {
+                            setInputEvent(75u);
+                        } else {
+                            setInputEvent(72u);
+                        }
+                    } else {
+                        if (mMode == 1) {
+                            if (mNumBox0.mCurrentNum == 0) {
+                                if (mNumBox1.mCurrentNum != 0) {
+                                    setInputEvent(72u);
+                                } else {
+                                    setInputEvent(75u);
+                                }
+                            } else {
+                                setInputEvent(72u);
+                            }
+                        } else {
+                            setInputEvent(75u);
+                        }
+                    }
+                }
+            } else {
+                if (pMsg->click_vol != 2) {
+                    if (pMsg->click_vol == 1) {
+                        if (mpCtrl->getCurrentPos() != 0) {
+                            setInputEvent(70u);
+                        } else {
+                            setInputEvent(68u);
+                        }
+                    } else {
+                        if (pMsg->click_vol == 0) {
+                            if (mpCtrl->getCurrentPos() != 0) {
+                                setInputEvent(69u);
+                            } else {
+                                setInputEvent(67u);
+                            }
+                        }
+                    }
+                } else {
+                    setInputEvent(77u);
+                }
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void uGUIShopBuy::updateWait() {
+    if (mMode == MODE_BUY) {
+        mNumBox0.resetInputRange(0, getBuyNumMax(nCharacterData::ITEM_BAG_TYPE_PL));
+        mNumBox1.resetInputRange(0, getBuyNumMax(nCharacterData::ITEM_BAG_TYPE_STORAGE));
+    } else {
+        mNumBox0.resetInputRange(1, getSellNumMax());
+    }
+    mNumBox0.update();
+    mNumBox1.update();
+    mButton0.update();
+    mButton1.update();
+}
+
+void uGUIShopBuy::setupBuy(sItemManager::cShop::ShopType Type) {
+    mType = Type;
+    mVerticalNum = 3;
+    mMode = 1;
+}
+
+void uGUIShopBuy::setupSell() {
+    mVerticalNum = 2;
+    mMode = 2;
+}
+
+void uGUIShopBuy::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+    if (mpDialog == nullptr) {
+        return;
+    }
+    mpDialog->kill();
+    mpDialog = nullptr;
+}
+
+void uGUIShopBuy::moveInput() {
+    if (isMoveDialog()) {
+        return;
+    }
+    const cReferenceUINumBox::MODE numbox0_mode = mNumBox0.getMode();
+    const cReferenceUINumBox::MODE numbox1_mode = mNumBox1.getMode();
+    mNumBox0.moveInput();
+    mNumBox1.moveInput();
+    if (numbox0_mode == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
+        return;
+    }
+    if (numbox1_mode == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
+        return;
+    }
+    if (mpCtrl == nullptr) {
+        return;
+    }
+    mpCtrl->execute();
+}
+
+bool uGUIShopBuy::isMoveDialog() {
+    if (mpDialog != nullptr) {
+        if (mpDialog->mResult == RESULT_EXIT) {
+            if (mpDialog->getChoicePos(-1) == 0) {
+                if (mMode == 2) {
+                    setInputEvent(74u);
+                } else {
+                    if (mMode == 1) {
+                        setInputEvent(73u);
+                    }
+                }
+            }
+            if (mpDialog != nullptr) {
+                mpDialog->mEndType = 0;
+                mpDialog->end();
+            }
+            mpDialog = nullptr;
+            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+            setWindowActive(true);
+        }
+        return true;
+    } else {
+        return false;
+    }
+}
+
+void uGUIShopBuy::moveEvent() {
+    if (static_cast<int>(getInputEvent()) <= 65) {
+        if (getInputEvent() != 0) {
+            mNumBox0.moveEvent();
+            mNumBox1.moveEvent();
+            updateMoney();
+            if (mMode == 2) {
+                if (mNumBox0.mCurrentNum == 0) {
+                    mButton0.setEnable(false);
+                } else {
+                    mButton0.setEnable(true);
+                }
+            } else {
+                if (mMode == 1) {
+                    if (mNumBox0.mCurrentNum == 0) {
+                        if (mNumBox1.mCurrentNum != 0) {
+                            mButton0.setEnable(true);
+                        } else {
+                            mButton0.setEnable(false);
+                        }
+                    } else {
+                        mButton0.setEnable(true);
+                    }
+                } else {
+                    mButton0.setEnable(false);
+                }
+            }
+            mButton0.setBtnSize(mButtonSizeX, true);
+        }
+    } else {
+        switch (getInputEvent() - 66u) {
+            case 0:
+            {
+                updateCursor();
+                setGUIMove(false);
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                break;
+            }
+            case 1:
+            {
+                updateCursor();
+                mNumBox0.pushLArrow(-1);
+                updateMoney();
+                if (mMode == 2) {
+                    if (mNumBox0.mCurrentNum == 0) {
+                        mButton0.setEnable(false);
+                    } else {
+                        mButton0.setEnable(true);
+                    }
+                } else {
+                    if (mMode == 1) {
+                        if (mNumBox0.mCurrentNum == 0) {
+                            if (mNumBox1.mCurrentNum != 0) {
+                                mButton0.setEnable(true);
+                            } else {
+                                mButton0.setEnable(false);
+                            }
+                        } else {
+                            mButton0.setEnable(true);
+                        }
+                    } else {
+                        mButton0.setEnable(false);
+                    }
+                }
+                mButton0.setBtnSize(mButtonSizeX, true);
+                break;
+            }
+            case 2:
+            {
+                updateCursor();
+                mNumBox0.pushRArrow(1);
+                updateMoney();
+                if (mMode == 2) {
+                    if (mNumBox0.mCurrentNum == 0) {
+                        mButton0.setEnable(false);
+                    } else {
+                        mButton0.setEnable(true);
+                    }
+                } else {
+                    if (mMode == 1) {
+                        if (mNumBox0.mCurrentNum == 0) {
+                            if (mNumBox1.mCurrentNum != 0) {
+                                mButton0.setEnable(true);
+                            } else {
+                                mButton0.setEnable(false);
+                            }
+                        } else {
+                            mButton0.setEnable(true);
+                        }
+                    } else {
+                        mButton0.setEnable(false);
+                    }
+                }
+                mButton0.setBtnSize(mButtonSizeX, true);
+                break;
+            }
+            case 3:
+            {
+                updateCursor();
+                mNumBox1.pushLArrow(-1);
+                updateMoney();
+                if (mMode == 2) {
+                    if (mNumBox0.mCurrentNum == 0) {
+                        mButton0.setEnable(false);
+                    } else {
+                        mButton0.setEnable(true);
+                    }
+                } else {
+                    if (mMode == 1) {
+                        if (mNumBox0.mCurrentNum == 0) {
+                            if (mNumBox1.mCurrentNum != 0) {
+                                mButton0.setEnable(true);
+                            } else {
+                                mButton0.setEnable(false);
+                            }
+                        } else {
+                            mButton0.setEnable(true);
+                        }
+                    } else {
+                        mButton0.setEnable(false);
+                    }
+                }
+                mButton0.setBtnSize(mButtonSizeX, true);
+                break;
+            }
+            case 4:
+            {
+                updateCursor();
+                mNumBox1.pushRArrow(1);
+                updateMoney();
+                if (mMode == 2) {
+                    if (mNumBox0.mCurrentNum == 0) {
+                        mButton0.setEnable(false);
+                    } else {
+                        mButton0.setEnable(true);
+                    }
+                } else {
+                    if (mMode == 1) {
+                        if (mNumBox0.mCurrentNum == 0) {
+                            if (mNumBox1.mCurrentNum != 0) {
+                                mButton0.setEnable(true);
+                            } else {
+                                mButton0.setEnable(false);
+                            }
+                        } else {
+                            mButton0.setEnable(true);
+                        }
+                    } else {
+                        mButton0.setEnable(false);
+                    }
+                }
+                mButton0.setBtnSize(mButtonSizeX, true);
+                break;
+            }
+            case 5:
+            {
+                updateCursor();
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+                break;
+            }
+            case 6:
+            {
+                updateCursor();
+                setDecide();
+                break;
+            }
+            case 7:
+            {
+                setBuy();
+                break;
+            }
+            case 8:
+            {
+                setSell();
+                break;
+            }
+            case 9:
+            {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
+                break;
+            }
+            case 10:
+            {
+                updateMoney();
+                if (mMode == 2) {
+                    if (mNumBox0.mCurrentNum == 0) {
+                        mButton0.setEnable(false);
+                    } else {
+                        mButton0.setEnable(true);
+                    }
+                } else {
+                    if (mMode == 1) {
+                        if (mNumBox0.mCurrentNum == 0) {
+                            if (mNumBox1.mCurrentNum != 0) {
+                                mButton0.setEnable(true);
+                            } else {
+                                mButton0.setEnable(false);
+                            }
+                        } else {
+                            mButton0.setEnable(true);
+                        }
+                    } else {
+                        mButton0.setEnable(false);
+                    }
+                }
+                mButton0.setBtnSize(mButtonSizeX, true);
+                break;
+            }
+            case 11:
+            {
+                updateCursor();
+                if (mpCtrl->mCurrentPos != 0) {
+                    mNumBox1.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
+                } else {
+                    mNumBox0.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
+                }
+                break;
+            }
+            default:
+            {
+                mNumBox0.moveEvent();
+                mNumBox1.moveEvent();
+                updateMoney();
+                if (mMode == 2) {
+                    if (mNumBox0.mCurrentNum == 0) {
+                        mButton0.setEnable(false);
+                    } else {
+                        mButton0.setEnable(true);
+                    }
+                } else {
+                    if (mMode == 1) {
+                        if (mNumBox0.mCurrentNum == 0) {
+                            if (mNumBox1.mCurrentNum != 0) {
+                                mButton0.setEnable(true);
+                            } else {
+                                mButton0.setEnable(false);
+                            }
+                        } else {
+                            mButton0.setEnable(true);
+                        }
+                    } else {
+                        mButton0.setEnable(false);
+                    }
+                }
+                mButton0.setBtnSize(mButtonSizeX, true);
+                break;
+            }
+        }
+    }
+}
+
 void uGUIShopBuy::updateMoney() {
     switch (mMode) {
     case MODE_BUY:
@@ -1280,9 +1279,57 @@ void uGUIShopBuy::updateCursor() {
     }
 }
 
-__attribute__((weak)) void uGUIShopBuy::setDecide() {
-    DDON_STUB("uGUIShopBuy::setDecide")
-    /* stub */
+void uGUIShopBuy::setDecide() {
+    if (mpDialog != nullptr) {
+        mpDialog->exitGUI();
+    }
+    mpDialog = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    
+    mpDialog = new (16u) uGUISystemMsg(0, 0, false);
+    if (mpDialog == nullptr) {
+        return;
+    }
+    
+    switch (mMode) {
+    case MODE_BUY:
+        mpDialog->setMsgAnalyzeWorkText(0, mpBuyItemInfo->getItemId(), -1);
+        mpDialog->setMsgAnalyzeWorkText(1, mNumBox0.getNum() + mNumBox1.getNum(), -1);
+        mpDialog->setMsgAnalyzeWorkText(2, static_cast<s32>(mNowMoney), -1);
+        if (mIsGoldType) {
+            if (checkEnableUse()) {
+                mpDialog->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 11), -1);
+            } else {
+                mpDialog->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 14), -1);
+            }
+        } else {
+            mpDialog->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 35), -1);
+        }
+        mpDialog->setSE(nGUIExt::TRG_DECIDE, 0xb6, nullptr);
+        mpDialog->setSE(nGUIExt::TRG_CANCEL, 5, nullptr);
+        break;
+    case MODE_SELL:
+        mpDialog->setMsgAnalyzeWorkText(0, mpSellItemInfo->getItemNo(), -1);
+        mpDialog->setMsgAnalyzeWorkText(1, mNumBox0.getNum(), -1);
+        mpDialog->setMsgAnalyzeWorkText(2, static_cast<s32>(mNowMoney), -1);
+        mpDialog->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 12), -1);
+        mpDialog->setSE(nGUIExt::TRG_DECIDE, 0xb7, nullptr);
+        mpDialog->setSE(nGUIExt::TRG_CANCEL, 5, nullptr);
+        break;
+    default:
+        mpDialog->kill();
+        mpDialog = nullptr;
+        return;
+    }
+    
+    mpDialog->setMode(uGUISystemMsg::MODE_YON);
+    mpDialog->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 3), 0, nHuman::JOB_ID_NONE, -1, true);
+    mpDialog->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 4), 0, nHuman::JOB_ID_NONE, -1, true);
+    mpDialog->setDefaultChoicePos(uGUISystemMsg::INSTYON_YES, -1);
+    mpDialog->setCancelChoicePos(uGUISystemMsg::INSTYON_NO, -1);
+    mpDialog->setBasePointerPriority(getNextBasePointerPriority(), 0);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpDialog, getUnitGroup());
+    setWindowActive(false);
 }
 
 void uGUIShopBuy::setBuy() {
@@ -1305,130 +1352,49 @@ void uGUIShopBuy::setBuy() {
     setGUIMove(false);
 }
 
-__attribute__((weak)) void uGUIShopBuy::setSell() {
-    DDON_STUB("uGUIShopBuy::setSell")
-    /* stub */
-}
-
-void uGUIShopBuy::announceCallBack(void* pParam) {
-    if (pParam == nullptr) {
+void uGUIShopBuy::setSell() {
+    sItemManager::cShop* pshop = sItemManager::getInstance()->getActiveShop();
+    if (pshop == nullptr) {
         return;
     }
-    if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 136)) > -1) {
-        sGUI* t0 = sGUI::getInstance();
-        static_cast<sGUIExt*>(t0)->mItemCBF = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8792)) & 0xFFFFDFFFu;
-        if (mpBuyItemInfo != nullptr) {
-            MT_CTSTR t1 = static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGMDRes, 5u);
-            static_cast<sGUIExt*>(t0)->requestAnnounce(t1, 0u, mpBuyItemInfo->getItemName(), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+    mItemList.deleteAll(true);
+    if (mpSellItemInfo != nullptr) {
+        CDataStorageItemUIDList* pNew = new (16u) CDataStorageItemUIDList(mpSellItemInfo->getUID(), mNowSelectNum, mpSellItemInfo->getBagType(), 0);
+        if (pNew != nullptr) {
+            mItemList.add(pNew);
+            setUseIItemMangerNetFunc(pshop->sellItemReq(mItemList, &uGUIShopBuy::sellCallBack, this));
+            static_cast<sGUIExt*>(sGUI::getInstance())->orItemCBF(sGUIExt::ITEMCBF_SELL);
         }
     }
+    setGUIMove(false);
 }
 
-void uGUIShopBuy::announceCallBack1(void* pParam) {
-    if (pParam == nullptr) {
-        return;
-    }
-    if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 136)) > -1) {
-        sGUI* t0 = sGUI::getInstance();
-        static_cast<sGUIExt*>(t0)->mItemCBF = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8792)) & 0xFFFFDFFFu;
-        if (mpBuyItemInfo != nullptr) {
-            MT_CTSTR t1 = static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGMDRes, 5u);
-            static_cast<sGUIExt*>(t0)->requestAnnounce(t1, 0u, mpBuyItemInfo->getItemName(), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
-        }
-    }
-}
-
-void uGUIShopBuy::dummyCallBack(void*) {
-    static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF = static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & 0xFFFFDFFFu;
-}
-
-void uGUIShopBuy::sellCallBack(void*) {
-    static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF = static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & 0xFFFFEFFFu;
-    if (mItemList.mLength != 0) {
-        u32 v0_0 = mItemList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mItemList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
+u32 uGUIShopBuy::evCtrlCursorLRBuy(cControl::Message* pMsg) {
+    if (mpCtrl->getCurrentPos() != 2) {
+        if (mpCtrl->getCurrentPos() == 1) {
+            if (pMsg->reason == nGUIExt::TRG_RIGHT) {
+                setInputEvent(70u);
             } else {
-                delete mItemList.mpArray[i0_3];
-                v1_0 = mItemList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mItemList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mItemList.mpArray));
-    }
-    mItemList.mpArray = nullptr;
-    mItemList.mBufsiz = 0;
-    mItemList.mLength = 0;
-}
-
-void uGUIShopBuy::initParams() {
-    mNowSelectNum = 0;
-    mNowMoney = 0;
-    mNumBox0.setNum(0);
-    mNumBox1.setNum(0);
-    if (mpCtrl != nullptr) {
-        mpCtrl->setCurrentPos(0, false);
-    }
-    if (mMode == 2) {
-        if (mNumBox0.mCurrentNum == 0) {
-            mButton0.setEnable(false);
-        } else {
-            mButton0.setEnable(true);
-        }
-    } else {
-        if (mMode == 1) {
-            if (mNumBox0.mCurrentNum == 0) {
-                if (mNumBox1.mCurrentNum != 0) {
-                    mButton0.setEnable(true);
-                } else {
-                    mButton0.setEnable(false);
+                if (pMsg->reason == nGUIExt::TRG_LEFT) {
+                    setInputEvent(69u);
                 }
-            } else {
-                mButton0.setEnable(true);
             }
         } else {
-            mButton0.setEnable(false);
-        }
-    }
-    mButton0.setBtnSize(mButtonSizeX, true);
-    updateMoney();
-    updateCursor();
-}
-
-bool uGUIShopBuy::isMoveDialog() {
-    if (mpDialog != nullptr) {
-        if (mpDialog->mResult == RESULT_EXIT) {
-            if (mpDialog->getChoicePos(-1) == 0) {
-                if (mMode == 2) {
-                    setInputEvent(74u);
+            if (mpCtrl->getCurrentPos() == 0) {
+                if (pMsg->reason == nGUIExt::TRG_RIGHT) {
+                    setInputEvent(68u);
                 } else {
-                    if (mMode == 1) {
-                        setInputEvent(73u);
+                    if (pMsg->reason == nGUIExt::TRG_LEFT) {
+                        setInputEvent(67u);
                     }
                 }
             }
-            if (mpDialog != nullptr) {
-                mpDialog->mEndType = 0;
-                mpDialog->end();
-            }
-            mpDialog = nullptr;
-            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-            setWindowActive(true);
         }
-        return true;
     } else {
-        return false;
+        mButtonCursorPos = static_cast<u32>(mButtonCursorPos == 0);
+        setInputEvent(71u);
     }
+    return 1;
 }
 
 bool uGUIShopBuy::checkEnableUse() {
@@ -1521,6 +1487,186 @@ bool uGUIShopBuy::checkEnableUse() {
     }
 }
 
+void uGUIShopBuy::announceCallBack(void* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 136)) > -1) {
+        sGUI* t0 = sGUI::getInstance();
+        static_cast<sGUIExt*>(t0)->mItemCBF = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8792)) & 0xFFFFDFFFu;
+        if (mpBuyItemInfo != nullptr) {
+            MT_CTSTR t1 = static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGMDRes, 5u);
+            static_cast<sGUIExt*>(t0)->requestAnnounce(t1, 0u, mpBuyItemInfo->getItemName(), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+        }
+    }
+}
+
+void uGUIShopBuy::dummyCallBack(void*) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF = static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & 0xFFFFDFFFu;
+}
+
+void uGUIShopBuy::announceCallBack1(void* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 136)) > -1) {
+        sGUI* t0 = sGUI::getInstance();
+        static_cast<sGUIExt*>(t0)->mItemCBF = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8792)) & 0xFFFFDFFFu;
+        if (mpBuyItemInfo != nullptr) {
+            MT_CTSTR t1 = static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGMDRes, 5u);
+            static_cast<sGUIExt*>(t0)->requestAnnounce(t1, 0u, mpBuyItemInfo->getItemName(), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+        }
+    }
+}
+
+void uGUIShopBuy::sellCallBack(void*) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF = static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & 0xFFFFEFFFu;
+    if (mItemList.mLength != 0) {
+        u32 v0_0 = mItemList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mItemList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mItemList.mpArray[i0_3];
+                v1_0 = mItemList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mItemList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mItemList.mpArray));
+    }
+    mItemList.mpArray = nullptr;
+    mItemList.mBufsiz = 0;
+    mItemList.mLength = 0;
+}
+
+void uGUIShopBuy::setInfoBuy(u32 GoodsIdx, const rItemList::rItemParam* pItem, u64 Price) {
+    if (!mIsEndLoadResource) {
+        setGUIMove(false);
+        return;
+    }
+    
+    if (pItem == nullptr) {
+        return;
+    }
+    
+    mpBuyItemInfo = pItem;
+    mPrice = Price;
+    mBuyGoodsIdx = GoodsIdx;
+    mIsGoldType = true;
+    setGUIMove(true);
+    
+    for (u32 i = 0; i < nCharacterData::ITEM_BAG_TYPE_MAX; ++i) {
+        mBuyHaveMax[i] = 0;
+    }
+    
+    CommonU32Vec storageList;
+    storageList.setAutoDelete(true);
+    sItemManager::getInstance()->getFillterStorageList(sItemManager::STORAGE_FILLTER_TYPE_SHOP, storageList);
+    for (u32 idx = 0; idx < storageList.length(); ++idx) {
+        nCharacterData::ITEM_BAG_TYPE storageType = static_cast<nCharacterData::ITEM_BAG_TYPE>(storageList.at(idx)->m_unvalue);
+        if (!sItemManager::getInstance()->isInGameLimitBagType(storageType, sItemManager::LIMIT_TYPE_IN)) {
+            mBuyHaveMax[storageType] = 0;
+        } else {
+            sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(storageType);
+            if (pBag != nullptr) {
+                if (storageType == nCharacterData::ITEM_BAG_TYPE_EX_STORAGE) {
+                    mBuyHaveMax[nCharacterData::ITEM_BAG_TYPE_STORAGE] += pBag->getItemAddMaxNum(mpBuyItemInfo->getItemId());
+                } else {
+                    mBuyHaveMax[storageType] += pBag->getItemAddMaxNum(mpBuyItemInfo->getItemId());
+                }
+            }
+        }
+    }
+    
+    initParams();
+}
+
+void uGUIShopBuy::initParams() {
+    mNowSelectNum = 0;
+    mNowMoney = 0;
+    mNumBox0.setNum(0);
+    mNumBox1.setNum(0);
+    if (mpCtrl != nullptr) {
+        mpCtrl->setCurrentPos(0, false);
+    }
+    if (mMode == 2) {
+        if (mNumBox0.mCurrentNum == 0) {
+            mButton0.setEnable(false);
+        } else {
+            mButton0.setEnable(true);
+        }
+    } else {
+        if (mMode == 1) {
+            if (mNumBox0.mCurrentNum == 0) {
+                if (mNumBox1.mCurrentNum != 0) {
+                    mButton0.setEnable(true);
+                } else {
+                    mButton0.setEnable(false);
+                }
+            } else {
+                mButton0.setEnable(true);
+            }
+        } else {
+            mButton0.setEnable(false);
+        }
+    }
+    mButton0.setBtnSize(mButtonSizeX, true);
+    updateMoney();
+    updateCursor();
+}
+
+void uGUIShopBuy::setInfoSell(const nGUIItem::cItem* pItemInfo) {
+    if (pItemInfo == nullptr) {
+        return;
+    }
+    mpSellItemInfo = pItemInfo;
+    mSellHaveMax = pItemInfo->getNum();
+    setGUIMove(true);
+    initParams();
+    mNumBox0.resetInputRange(1, static_cast<s32>(getSellNumMax()));
+    updateMoney();
+    if (mMode == 2) {
+        if (mNumBox0.mCurrentNum == 0) {
+            mButton0.setEnable(false);
+        } else {
+            mButton0.setEnable(true);
+        }
+    } else {
+        if (mMode == 1) {
+            if (mNumBox0.mCurrentNum == 0) {
+                if (mNumBox1.mCurrentNum != 0) {
+                    mButton0.setEnable(true);
+                } else {
+                    mButton0.setEnable(false);
+                }
+            } else {
+                mButton0.setEnable(true);
+            }
+        } else {
+            mButton0.setEnable(false);
+        }
+    }
+    mButton0.setBtnSize(mButtonSizeX, true);
+}
+
+bool uGUIShopBuy::isActive() {
+    if ((mBaseF & 128u) != 0) {
+        if (isNoRegistSystemCallBack()) {
+            return false;
+        }
+    }
+    return true;
+}
+
 void uGUIShopBuy::initIcon() {
     if (mpMoneyMark == nullptr) {
         return;
@@ -1532,11 +1678,11 @@ void uGUIShopBuy::initIcon() {
     }
 }
 
-inline uGUIShopBuy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIShopBuy::MyDTI uGUIShopBuy::DTI("uGUIShopBuy", &::uGUIBase::DTI, 0xFF0ul, 0u, 0u);
-
-MtObject* uGUIShopBuy::MyDTI::newInstance() const {
-    return new (16u) uGUIShopBuy;
+const MtDTI& uGUIShopBuy::getDTI() const {
+    return uGUIShopBuy::DTI;
 }
+
+template sItemManager::stRequest* sItemManager::cShop::sellItemReq<uGUIShopBuy>(MtTypedArray<CDataStorageItemUIDList>&, void(uGUIShopBuy::*)(void*), void*);
+
+template sItemManager::stRequest* sItemManager::cShop::buyGoodsReq<uGUIShopBuy>(unsigned int, unsigned int, unsigned int, void(uGUIShopBuy::*)(void*), void*);
 

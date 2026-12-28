@@ -47,12 +47,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUICaplinkFriendList::getDTI() const {
-    return uGUICaplinkFriendList::DTI;
+inline uGUICaplinkFriendList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkFriendList::MyDTI uGUICaplinkFriendList::DTI("uGUICaplinkFriendList", &::uGUICaplinkMenuBase::DTI, 6832ul, 0u, 0u);
+
+inline uGUICaplinkFriendList::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkFriendList::cIndex::MyDTI uGUICaplinkFriendList::cIndex::DTI("uGUICaplinkFriendList::cIndex", &::cUIObject::DTI, 64ul, 0u, 0u);
+
+MtObject* uGUICaplinkFriendList::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkFriendList;
 }
 
 void* uGUICaplinkFriendList::operator new(size_t sz, u32 align) {
     return uGUICaplinkFriendList::getAllocator()->memAlloc(sz, align, uGUICaplinkFriendList::DTI.getID());
+}
+
+MtObject* uGUICaplinkFriendList::cIndex::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkFriendList::cIndex(0);
 }
 
 uGUICaplinkFriendList::uGUICaplinkFriendList() : uGUICaplinkMenuBase(0u), mpGUIRes(nullptr), mMode(0), mFlowId(0), mRequestFlowId(2), mSortNo(3), mSearchMode(0), mButtonNum(0), mIsSelectButton(false), mIdType(0) {
@@ -85,11 +97,6 @@ bool uGUICaplinkFriendList::loadResource() {
         return false;
     }
     return loadGMDarc(getArcTag(0u), "RES_ID_CAPLINK_RES_GMD", 0u);
-}
-
-__attribute__((weak)) void uGUICaplinkFriendList::setup() {
-    DDON_STUB("uGUICaplinkFriendList::setup")
-    /* stub */
 }
 
 void uGUICaplinkFriendList::kill() {
@@ -211,96 +218,236 @@ void uGUICaplinkFriendList::beginAddTalkSearch(MT_CTSTR unique_id, s32 id_type) 
     mIdType = id_type;
 }
 
+void uGUICaplinkFriendList::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11), true);
+    setPlay(true);
+    
+    mVar.mParam_cr_txt_x = getVariableInitParamS32FromId(7);
+    mVar.mParam_cr_txt_y = getVariableInitParamS32FromId(8);
+    mVar.mParam_txt00_y = getVariableInitParamS32FromId(12);
+    mVar.mParam_txt00_x = getVariableInitParamS32FromId(13);
+    
+    cGUIInstance* pInst = getInstance(0x6, false);
+    applyCast<cGUIObjMessage*>(mMain.mpObjMsgTitle, getObjectFromId(pInst, 0x9));
+    applyCast<cGUIObjMessage*>(mMain.mpObjMsgTitleSub, getObjectFromId(pInst, 0xa));
+    applyCast<cGUIObjMessage*>(mMain.mpObjMsgNotice, getObjectFromId(0x127, 0x2));
+    
+    pInst = getInstance(0x160, false);
+    applyCast<cGUIObjMessage*>(mMain.mpObjMsgSort, getObjectFromId(pInst, 0x3));
+    applyCast<cGUIObjMessage*>(mMain.mpObjMsgNum, getObjectFromId(pInst, 0x2));
+    
+    const u32 obj_id[] = { 0xb, 0xc, 0xd, 0xe, 0x13 };
+    const u32 title_num = 5;
+    cGUIObjMessage** obj_ptr[title_num] = {
+        &mMain.mpObjMsgName,
+        &mMain.mpObjMsgPass,
+        &mMain.mpObjMsgStatus,
+        &mMain.mpObjMsgDate,
+        &mMain.mpObjMsgContent,
+    };
+    pInst = getInstance(0xc9, false);
+    for (u32 i = 0; i < title_num; i++) {
+        cGUIObjChildAnimationRoot* pObjAnimRoot = static_cast<cGUIObjChildAnimationRoot*>(getObjectFromId(pInst, obj_id[i]));
+        if (pObjAnimRoot != nullptr) {
+            applyCast<cGUIObjMessage*>(*obj_ptr[i], pObjAnimRoot->getChildAnimationObjectFromId(3));
+        }
+    }
+    
+    setObjectMessage(mMain.mpObjMsgName, getGMDMsg(0x40, 0), 0, false);
+    setObjectMessage(mMain.mpObjMsgPass, getGMDMsg(0x3f, 0), 0, false);
+    setObjectMessage(mMain.mpObjMsgStatus, getGMDMsg(0x44, 0), 0, false);
+    setObjectMessage(mMain.mpObjMsgContent, getGMDMsg(0xd5, 0), 0, false);
+    
+    const MtFloat2 size(static_cast<f32>(mVar.mParam_cr_txt_x), static_cast<f32>(mVar.mParam_cr_txt_y));
+    mMain.mCursor.setup(this, getInstance(0xe2, false), size, size.y);
+    mMain.mCursor.setVisible(false);
+    mMain.mCursor.setIsPosPointerReqAuto(false);
+    
+    const f32 width = getTabWidth(0x2, 0x3);
+    mMain.mTab.setup(this, getInstance(0xdd, false), TAB_NUM, width, uGUIBase::cReferenceUITab::ALIGN_CENTER);
+    mMain.mTab.setTabMessage(TAB_FRIEND, getGMDMsg(0x1, 0));
+    mMain.mTab.setTabMessage(TAB_REQUEST, getGMDMsg(0x41, 0));
+    mMain.mTab.setTabMessage(TAB_RECEIVE, getGMDMsg(0x42, 0));
+    mMain.mTab.setTabMessage(TAB_IGNORE, getGMDMsg(0x43, 0));
+    mMain.mTab.setTabMessage(TAB_INVITED, getGMDMsg(0xd7, 0));
+    mMain.mTab.setTabMessage(TAB_SEARCH, getGMDMsg(0x1a, 0));
+    
+    mMain.mPage.setup(this, getInstance(0x163, false), 0, 1, 0);
+    mMain.mPage.addMouseWheelTouchListInstScissorMask(0x16f);
+    mMain.mGuide.setup(this, getInstance(0xe0, false), 0.0f);
+    mMain.mClose.setup(this, getInstance(0xdf, false), static_cast<uGUIBase::cReferenceUICloseBtn::CloseFunc>(&uGUICaplinkFriendList::evCtrlClose));
+    mMain.mButton[BUTTON_LEFT].setup(this, getInstance(0x15f, false), "", -1.0f);
+    mMain.mButton[BUTTON_RIGHT].setup(this, getInstance(0x16e, false), "", -1.0f);
+    
+    for (u32 i = 0; i < stMain::list_num; i++) {
+        stListItem& list = mMain.mList[i];
+        if (i == 0) {
+            applyCast<cGUIInstNull*>(list.mpInstNull, getInstance(0xd5, false));
+            applyCast<cGUIInstNull*>(list.mpInstNullPointer, getInstance(0x16c, false));
+            applyCast<cGUIInstAnimation*>(list.mpInstAnim, getInstance(0xb, false));
+            applyCast<cGUIInstAnimation*>(list.mpInstAnimNew, getInstance(0x167, false));
+            list.mCheckBox.setup(this, static_cast<cGUIInstAnimation*>(getInstance(0x166, false)));
+            list.mFriendIcon.setup(this, getInstance(0x164, false));
+        } else {
+            stListItem& origin = mMain.mList[0];
+            applyCast<cGUIInstNull*>(list.mpInstNull, ManageDuplicateAuto(origin.mpInstNull));
+            if (list.mpInstNull != nullptr) {
+                setInstanceExecuteTree(list.mpInstNull, true);
+                const f32 pos = cGUIUtility::getPosY(origin.mpInstNull) + static_cast<f32>(mVar.mParam_cr_txt_y * i);
+                cGUIUtility::setPosY(list.mpInstNull, pos);
+                applyCast<cGUIInstNull*>(list.mpInstNullPointer, list.mpInstNull->getDuplicateInstanceFromId(0x16c));
+                applyCast<cGUIInstAnimation*>(list.mpInstAnim, list.mpInstNull->getDuplicateInstanceFromId(0xb));
+                applyCast<cGUIInstAnimation*>(list.mpInstAnimNew, list.mpInstNull->getDuplicateInstanceFromId(0x167));
+                list.mCheckBox.setup(this, static_cast<cGUIInstAnimation*>(list.mpInstNull->getDuplicateInstanceFromId(0x166)));
+                list.mFriendIcon.setup(this, list.mpInstNull->getDuplicateInstanceFromId(0x164));
+            }
+        }
+        applyCast<cGUIObjMessage*>(list.mpObjMsgName, getObjectFromId(list.mpInstAnim, 0x2));
+        applyCast<cGUIObjMessage*>(list.mpObjMsgPass, getObjectFromId(list.mpInstAnim, 0x1a));
+        applyCast<cGUIObjMessage*>(list.mpObjMsgContentName, getObjectFromId(list.mpInstAnim, 0x2e));
+        applyCast<cGUIObjMessage*>(list.mpObjMsgDate, getObjectFromId(list.mpInstAnim, 0x28));
+        applyCast<cGUIObjPolygon*>(list.mpObjPolyMouseCollision, getObjectFromId(list.mpInstAnim, 0x29));
+        cGUIUtility::setAnalyzeTag(list.mpObjMsgName, false);
+        list.mProfIcon.setup(getObjectFromId(list.mpInstAnim, 0x3));
+        list.mProfIcon.setVisible(false);
+        cGUIUtility::setVisible(list.mpInstNull, false);
+        cGUIUtility::setVisible(list.mpInstAnimNew, false);
+        list.mCheckBox.setVisible(false);
+        list.mFriendIcon.setVisible(false);
+    }
+    
+    mpDecideCtrl = createControl<cControl>(1, nullptr, 1);
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        mpDecideCtrl->setFocus(false);
+        mpDecideCtrl->setUsePresetSE(true);
+    }
+    mpCancelCtrl = createControl<cControl>(1, nullptr, 1);
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        mpCancelCtrl->setFocus(false);
+        mpCancelCtrl->setUsePresetSE(true);
+    }
+    mpListCtrl = createControl<uGUIBase::cVerticalList>(1, nullptr, 1);
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlAdjustCursor, nGUIExt::TRG_UP, nullptr);
+        mpListCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlAdjustCursor, nGUIExt::TRG_DOWN, nullptr);
+        mpListCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlMouseClick, static_cast<nGUIExt::MSG_REASON>(37), nullptr);
+        mpListCtrl->setTrgLoop(true);
+        mpListCtrl->setFocus(false);
+        mpListCtrl->setUsePresetSE(true);
+    }
+    mpButtonCtrl = createControl<uGUIBase::cHorizontalList>(BUTTON_NUM, nullptr, 1);
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlAdjustCursor, nGUIExt::TRG_LEFT, nullptr);
+        mpButtonCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlAdjustCursor, nGUIExt::TRG_RIGHT, nullptr);
+        mpButtonCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlMouseClick, static_cast<nGUIExt::MSG_REASON>(37), nullptr);
+        mpButtonCtrl->setTrgLoop(true);
+        mpButtonCtrl->setFocus(false);
+        mpButtonCtrl->setUsePresetSE(true);
+    }
+    mpPageCtrl = createControl<uGUIBase::cHorizontalList>(1, nullptr, 1);
+    if (mpPageCtrl != nullptr) {
+        mpPageCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlAdjustPage, nGUIExt::TRG_LEFT, nullptr);
+        mpPageCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlAdjustPage, nGUIExt::TRG_RIGHT, nullptr);
+        mpPageCtrl->setTrgLoop(true);
+        mpPageCtrl->setFocus(false);
+        mpPageCtrl->setUsePresetSE(true);
+        mMain.mPage.setOwnerCtrl(mpPageCtrl);
+    }
+    if (mMode == MODE_NORMAL) {
+        mpTabCtrl = createControl<uGUIBase::cHorizontalList>(TAB_NUM, nullptr, TAB_NUM);
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlAdjustTab, static_cast<nGUIExt::MSG_REASON>(37), nullptr);
+            mpTabCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlAdjustTab, nGUIExt::TRG_LB, nullptr);
+            mpTabCtrl->setMessageEvent(&uGUICaplinkFriendList::evCtrlAdjustTab, nGUIExt::TRG_RB, nullptr);
+            mpTabCtrl->setTabType(true);
+            mpTabCtrl->setTrgLoop(true);
+            mpTabCtrl->setFocus(false);
+            mpTabCtrl->setUsePresetSE(true);
+            mMain.mTab.setupMouseTouchList(mpTabCtrl, -1);
+        }
+    }
+    
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->setFocus(true);
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->setFocus(true);
+    }
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->setFocus(true);
+    }
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->setFocus(true);
+    }
+    
+    sCaplinkManager::getInstance()->clearChatMember();
+    
+    setObjectMessage(mMain.mpObjMsgTitle, getGMDMsg(0x7, 0), 0, false);
+    setObjectMessage(mMain.mpObjMsgTitleSub, getGMDMsg(0x1, 0), 0, false);
+    setMessageHorizontalInterval(mMain.mpObjMsgTitle, mMain.mpObjMsgTitleSub, 8.0f, true);
+    
+    setFlowId(FLOW_INIT, true);
+    setNextFunc(&uGUICaplinkFriendList::updateMove);
+}
+
+u32 uGUICaplinkFriendList::evCtrlClose(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 1;
+}
+
+__attribute__((weak)) u32 uGUICaplinkFriendList::evCtrlDecide(cControl::Message* msg) {
+    DDON_STUB("uGUICaplinkFriendList::evCtrlDecide")
+    return {};
+}
+
+u32 uGUICaplinkFriendList::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 1;
+}
+
+u32 uGUICaplinkFriendList::evCtrlAdjustCursor(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+u32 uGUICaplinkFriendList::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->pSender != nullptr) {
+            if (msg->pSender != mpListCtrl) {
+                if (msg->pSender != mpButtonCtrl) {
+                    return 0;
+                }
+                if (mpListCtrl != nullptr) {
+                    mpListCtrl->setCurrentPos(mpListCtrl->getItemNum() - 1, false);
+                }
+            }
+            adjustListCursor();
+            return evCtrlDecide(msg);
+        }
+    }
+    return 0;
+}
+
+u32 uGUICaplinkFriendList::evCtrlAdjustPage(cControl::Message* msg) {
+    setInputEvent(69u);
+    return 1;
+}
+
+u32 uGUICaplinkFriendList::evCtrlAdjustTab(cControl::Message* msg) {
+    setInputEvent(70u);
+    return 1;
+}
+
 __attribute__((weak)) void uGUICaplinkFriendList::setFlowId(u32 flow_id, bool isInit) {
     DDON_STUB("uGUICaplinkFriendList::setFlowId")
     /* stub */
-}
-
-void uGUICaplinkFriendList::setFlowProcess(u32 flow_id) {
-    setPlayingFlow(getFlow(flow_id), true);
-    play(0.0f);
-    const u32 seq_id = cGUIUtility::getSequenceId(mMain.mList[0].mpInstAnim);
-    const f32 pos_new = cGUIUtility::getPosX(mMain.mList[0].mpInstAnimNew);
-    const f32 pos_icon = cGUIUtility::getPosX(mMain.mList[0].mFriendIcon.getInstance());
-    for (u32 i = 1; i < 8; i++) {
-        setSequenceId(mMain.mList[i].mpInstAnim, seq_id, false);
-        cGUIUtility::setPosX(mMain.mList[i].mpInstAnimNew, pos_new);
-        cGUIUtility::setPosX(mMain.mList[i].mFriendIcon.getInstance(), pos_icon);
-    }
-    mMain.mButton[BUTTON_LEFT].setEnable(true);
-    mMain.mButton[BUTTON_RIGHT].setEnable(true);
-}
-
-void uGUICaplinkFriendList::moveInput() {
-    if (mFlowId <= 43u) {
-        if (((0x81020204004ul >> (mFlowId & 63u)) & 1ul) != 0) {
-            mMain.mClose.execute();
-            if (mpCancelCtrl != nullptr) {
-                mpCancelCtrl->execute();
-            }
-            if (mpDecideCtrl != nullptr) {
-                mpDecideCtrl->execute();
-            }
-            if (mpTabCtrl != nullptr) {
-                mpTabCtrl->execute();
-            }
-            if (mpPageCtrl != nullptr) {
-                mpPageCtrl->execute();
-            }
-            if (mpButtonCtrl != nullptr) {
-                mpButtonCtrl->execute();
-            }
-            if (mpListCtrl != nullptr) {
-                mpListCtrl->execute();
-            }
-            mMain.mPage.execute();
-        }
-    }
-}
-
-void uGUICaplinkFriendList::moveEvent() {
-    // Approximate from the ELF
-    if (static_cast<int>(getInputEvent()) <= 65) {
-        if ((getInputEvent() - 52u) <= 1u) {
-            eventAdjustPage();
-        }
-    } else {
-        switch (getInputEvent() - 66u) {
-            case 0:
-            {
-                eventDecide();
-                break;
-            }
-            case 1:
-            {
-                if (mFlowId <= 43u) {
-                    if (((0x81020204004ul >> (mFlowId & 63u)) & 1ul) != 0) {
-                        setFlowId(53u, true);
-                    }
-                }
-                break;
-            }
-            case 2:
-            {
-                adjustListCursor();
-                break;
-            }
-            case 3:
-            {
-                eventAdjustPage();
-                break;
-            }
-            case 4:
-            {
-                eventAdjustTab();
-                break;
-            }
-            default:
-            {
-                break;
-            }
-        }
-    }
 }
 
 __attribute__((weak)) void uGUICaplinkFriendList::updateMove() {
@@ -310,6 +457,435 @@ __attribute__((weak)) void uGUICaplinkFriendList::updateMove() {
 
 void uGUICaplinkFriendList::updateExit() {
     end();
+}
+
+void uGUICaplinkFriendList::updateSearchInput() {
+    u32 next_flow = 43;
+    if (mpGUITextBox != nullptr) {
+        if (mpGUITextBox->mResult != RESULT_EXIT) {
+            return;
+        }
+        if (!mpGUITextBox->mIsCancel) {
+            MT_CHAR buf[81];
+            cGUIUtility::convSJIStoUTF8(mpGUITextBox->getMsg(), buf, 81);
+            if (sCaplinkManager::getInstance()->isEnableMessage(buf)) {
+                if (mSearchMode != 0) {
+                    sCaplinkManager::getInstance()->userSearch(0, buf, 0, 100);
+                } else {
+                    sCaplinkManager::getInstance()->userSearch(1, buf, 0, 100);
+                }
+                next_flow = 46;
+            } else {
+                if (mSearchMode != 0) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(203, 0), 1, nullptr, nullptr, 0, 0, true);
+                } else {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(202, 0), 1, nullptr, nullptr, 0, 0, true);
+                }
+                next_flow = 45;
+            }
+        }
+        if (mpGUITextBox != nullptr) {
+            mpGUITextBox->exitGUI();
+        }
+        mpGUITextBox = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    }
+    setFlowId(next_flow, true);
+}
+
+void uGUICaplinkFriendList::updateSearchWait() {
+    switch (sCaplinkManager::getInstance()->getUserSearchAns().getStatus()) {
+    case nCaplink::ContextListener::STATUS_FINISH:
+        mTempStr.format("%s %s", getGMDMsg(23, 0), getGMDMsg(21, 0));
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(mTempStr.ptr(), 0, nullptr, nullptr, sCaplinkManager::getInstance()->getUserSearchAns().getUserCount(), 0, true);
+        setFlowId(FLOW_SEARCH, true);
+        break;
+    case nCaplink::ContextListener::STATUS_NONE:
+    case nCaplink::ContextListener::STATUS_ERROR:
+        setFlowId(FLOW_SEARCH, false);
+        break;
+    }
+}
+
+void uGUICaplinkFriendList::updateRequestCancel() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_NOTICE = 4,
+        RNO_NOTICE_WAIT = 5,
+        RNO_END = 6
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqDialog(getGMDMsg(93, 0), mName.ptr(), nullptr, 0);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT: {
+            s32 result = updateDialog();
+            if (result == 0) {
+                mRnoSubMenu = RNO_REQ;
+            } else if (result == 1) {
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        }
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->friendEntryCancel(mUniqueId.ptr());
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mFriendEntryCancelAns.getStatus()) {
+                case 2:
+                    mRnoSubMenu = RNO_NOTICE;
+                    break;
+                case 0:
+                case 3:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(94, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
+}
+
+void uGUICaplinkFriendList::updateReceiveConsent() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_UPDATE_REQ = 4,
+        RNO_UPDATE_REQ_WAIT = 5,
+        RNO_NOTICE = 6,
+        RNO_NOTICE_WAIT = 7,
+        RNO_END = 8,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqMessageDialog(getGMDMsg(181, 0), mMessage.ptr(), getGMDMsg(182, 0), mName.ptr(),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), false);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT:
+            switch (updateMessageDialog()) {
+                case 0:
+                    mRnoSubMenu = RNO_REQ;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->friendEntryReply(mUniqueId.ptr(), 1);
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mFriendEntryReplyAns.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    sCaplinkManager::getInstance()->deleteFriendRecvData(mUniqueId.ptr());
+                    mRnoSubMenu = RNO_UPDATE_REQ;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_UPDATE_REQ:
+            sCaplinkManager::getInstance()->reqFriendListUpdate(true);
+            mRnoSubMenu = RNO_UPDATE_REQ_WAIT;
+            break;
+        case RNO_UPDATE_REQ_WAIT:
+            if (sCaplinkManager::getInstance()->isCompleteRequest()) {
+                mRnoSubMenu = RNO_NOTICE;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(201, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
+}
+
+void uGUICaplinkFriendList::updateReceiveDelete() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_NOTICE = 4,
+        RNO_NOTICE_WAIT = 5,
+        RNO_END = 6
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqDialog(getGMDMsg(97, 0), mName.ptr(), nullptr, 0);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT: {
+            s32 result = updateDialog();
+            if (result == 0) {
+                mRnoSubMenu = RNO_REQ;
+            } else if (result == 1) {
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        }
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->friendEntryReply(mUniqueId.ptr(), 2);
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mFriendEntryReplyAns.getStatus()) {
+                case 2:
+                    sCaplinkManager::getInstance()->deleteFriendRecvData(mUniqueId.ptr());
+                    mRnoSubMenu = RNO_NOTICE;
+                    break;
+                case 0:
+                case 3:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(98, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
+}
+
+void uGUICaplinkFriendList::updateReceiveInvisible() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_NOTICE = 4,
+        RNO_NOTICE_WAIT = 5,
+        RNO_END = 6,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqDialog(getGMDMsg(99, 0), mName.ptr(), nullptr, 0);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT:
+            switch (updateDialog()) {
+                case 0:
+                    mRnoSubMenu = RNO_REQ;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->friendEntryReply(mUniqueId.ptr(), 3);
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mFriendEntryReplyAns.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    sCaplinkManager::getInstance()->deleteFriendRecvData(mUniqueId.ptr());
+                    mRnoSubMenu = RNO_NOTICE;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(100, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
+}
+
+void uGUICaplinkFriendList::updateIgnoreCancel() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_UPDATE = 4,
+        RNO_UPDATE_WAIT = 5,
+        RNO_NOTICE = 6,
+        RNO_NOTICE_WAIT = 7,
+        RNO_END = 8,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqDialog(getGMDMsg(101, 0), mName.ptr(), nullptr, 0);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT:
+            switch (updateDialog()) {
+                case 0:
+                    mRnoSubMenu = RNO_REQ;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->userIgnoreRemove(mUniqueId.ptr());
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mUserIgnoreRemoveAns.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    mRnoSubMenu = RNO_UPDATE;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_UPDATE:
+            sCaplinkManager::getInstance()->reqFriendRecvUpdate(true);
+            mRnoSubMenu = RNO_UPDATE_WAIT;
+            break;
+        case RNO_UPDATE_WAIT:
+            if (sCaplinkManager::getInstance()->isCompleteRequest()) {
+                mRnoSubMenu = RNO_NOTICE;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(102, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
+}
+
+void uGUICaplinkFriendList::updateInvitedDelete() {
+    enum {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_NOTICE = 4,
+        RNO_NOTICE_WAIT = 5,
+        RNO_END = 6,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_DIALOG:
+            reqMessageDialog(getGMDMsg(181, 0), mMessage.ptr(), getGMDMsg(217, 0), mName.ptr(),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), false);
+            mRnoSubMenu = RNO_DIALOG_WAIT;
+            break;
+        case RNO_DIALOG_WAIT:
+            switch (updateMessageDialog()) {
+                case 0:
+                    mRnoSubMenu = RNO_REQ;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ:
+            sCaplinkManager::getInstance()->contentInviteRemove(mUniqueId.ptr(), mContentId.ptr());
+            mRnoSubMenu = RNO_REQ_WAIT;
+            break;
+        case RNO_REQ_WAIT:
+            switch (sCaplinkManager::getInstance()->mContentInviteRemoveAns.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    mRnoSubMenu = RNO_NOTICE;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(218, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default: {
+            clearString();
+            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
+            setTopFlow(isInit);
+            break;
+        }
+    }
 }
 
 void uGUICaplinkFriendList::setupInit() {
@@ -342,29 +918,213 @@ void uGUICaplinkFriendList::setupInit() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::adjustListCursor() {
-    DDON_STUB("uGUICaplinkFriendList::adjustListCursor")
-    /* stub */
+void uGUICaplinkFriendList::initFriend() {
+    if (mMode != MODE_NORMAL) {
+        setFlowProcess(19);
+    } else {
+        setFlowProcess(3);
+    }
+    mIndexList.deleteAll(true);
+    MtTypedArray<cIndex> list;
+    list.setAutoDelete(false);
+    const u32 tag_bit = sCaplinkManager::getInstance()->getFreeTagDisp();
+    for (u32 i = 0; i < sCaplinkManager::getInstance()->getFriendNum(); i++) {
+        const sCaplinkManager::cFriendData* pData = sCaplinkManager::getInstance()->getFriendData(i);
+        if (pData == nullptr) {
+            continue;
+        }
+        if (mMode == MODE_NORMAL) {
+            if (!sCaplinkManager::getInstance()->isFriendAttrDisp(pData->mAttribute)) {
+                continue;
+            }
+            if (!(pData->mFreeTag == 0 && sCaplinkManager::getInstance()->mIsDispNoneTag) && (tag_bit & pData->mFreeTag) == 0) {
+                continue;
+            }
+            if (!(pData->mContent.checkNone() && sCaplinkManager::getInstance()->mIsDispNoneContent) && !sCaplinkManager::getInstance()->isContentDisp(pData->mContent)) {
+                continue;
+            }
+        }
+        cIndex* pIndex = new (16u) cIndex(i);
+        pIndex->mSortDate = pData->mAccordAt.getSortVal();
+        cGUIUtility::convUTF8toSJIS(pData->mName, pIndex->mName, sizeof(pIndex->mName));
+        switch (pData->mAttribute) {
+        case 0:
+            pIndex->mSortAttr = 3;
+            break;
+        case 1:
+            pIndex->mSortAttr = 1;
+            break;
+        case 2:
+            pIndex->mSortAttr = 0;
+            break;
+        case 3:
+            pIndex->mSortAttr = 2;
+            break;
+        }
+        for (u32 j = 0; j < 10; j++) {
+            if (pData->mFreeTag & (1 << j)) {
+                pIndex->mSortTag++;
+            }
+        }
+        list.add(pIndex);
+    }
+    sortFriendList(list);
+    for (u32 i = 0; i < list.length(); i++) {
+        mIndexList.add(list[i]);
+    }
+    initPage(8, true);
+    setObjectMessage(mMain.mpObjMsgDate, getGMDMsg(142, 0), 0, false);
+    if (mMode == MODE_NORMAL) {
+        mMain.mButton[BUTTON_LEFT].setMessage(getGMDMsg(75, 0));
+        mMain.mButton[BUTTON_RIGHT].setMessage(getGMDMsg(74, 0));
+    } else {
+        mMain.mButton[BUTTON_LEFT].setMessage(getGMDMsg(114, 0));
+    }
+    setTab(uGUICaplinkFriendList::TAB_FRIEND);
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::clearList() {
-    DDON_STUB("uGUICaplinkFriendList::clearList")
-    /* stub */
+void uGUICaplinkFriendList::setupList() {
+    const u32 page = mMain.mPage.getNum();
+    const u32 disp_num = cGUIUtility::CalcDispNum(mIndexList.length(), stMain::list_num, page);
+    const u32 offset = page * stMain::list_num;
+    clearList();
+    for (u32 i = 0; i < stMain::list_num; i++) {
+        stListItem& list = mMain.mList[i];
+        const bool isDisp = i < disp_num && offset + i < mIndexList.length();
+        cGUIUtility::setVisible(list.mpInstNull, isDisp);
+        cGUIUtility::setSequenceId(list.mpInstAnim, cGUIUtility::getSequenceId(mMain.mList[0].mpInstAnim), false);
+        if (isDisp) {
+            const u32 index = mIndexList[offset + i]->mIndex;
+            switch (mFlowId) {
+            case FLOW_FRIEND:
+                setupFriendListItem(list, index);
+                break;
+            case FLOW_REQUEST:
+                setupRequestListItem(list, index);
+                break;
+            case FLOW_RECEIVE:
+                setupReceiveListItem(list, index);
+                break;
+            case FLOW_IGNORE:
+                setupIgnoreListItem(list, index);
+                break;
+            case FLOW_INVITED:
+                setupInvitedListItem(list, index);
+                break;
+            case FLOW_SEARCH:
+                setupSearchListItem(list, index);
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    const bool isButtonLeft = cGUIUtility::isExecute(mMain.mButton[BUTTON_LEFT].getInstance());
+    const bool isButtonRight = cGUIUtility::isExecute(mMain.mButton[BUTTON_RIGHT].getInstance());
+    mButtonNum = 0;
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->clearMouseTouchList();
+    }
+    if (isButtonLeft) {
+        mButtonNum++;
+    }
+    if (isButtonRight) {
+        mButtonNum++;
+    }
+    if (mpListCtrl != nullptr) {
+        const bool isButton = mButtonNum != 0;
+        const bool isMoveList = disp_num != 0 || isButton;
+        mpListCtrl->setFocus(isMoveList);
+        if (mpListCtrl != nullptr) {
+            if (isMoveList) {
+                mpListCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            } else {
+                mpListCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+        }
+        mpListCtrl->clearMouseTouchList();
+        if (isMoveList) {
+            const u32 old_pos = mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+            const u32 list_num = disp_num + (isButton ? 1 : 0);
+            const u32 new_pos = old_pos < list_num - 1 ? old_pos : list_num - 1;
+            mpListCtrl->resetItemNum(list_num, nullptr, new_pos);
+            if (isButton && mIsSelectButton) {
+                mpListCtrl->setCurrentPos(disp_num, false);
+            }
+            for (u32 i = 0; i < disp_num && i < stMain::list_num; i++) {
+                stListItem& list = mMain.mList[i];
+                mpListCtrl->addMouseTouchListLight(list.mpInstAnim, list.mpObjPolyMouseCollision, i, 0);
+                if (mMode != MODE_NORMAL) {
+                    list.mCheckBox.addMouseTouchListDefault(mpListCtrl, i, 1);
+                }
+            }
+            if (isButton) {
+                if (mpButtonCtrl != nullptr) {
+                    mpButtonCtrl->resetItemNum(mButtonNum, nullptr, mpButtonCtrl->getCurrentPos());
+                }
+                if (isButtonLeft) {
+                    mMain.mButton[BUTTON_LEFT].addMouseTouchList(mpButtonCtrl, 0, -1, true);
+                }
+                if (isButtonRight) {
+                    mMain.mButton[BUTTON_RIGHT].addMouseTouchList(mpButtonCtrl, 1, -1, true);
+                }
+            }
+        }
+    }
+    if (disp_num == 0) {
+        setObjectMessage(mMain.mpObjMsgNotice, getGMDMsg(145, 0), 0, false);
+    } else {
+        setObjectMessage(mMain.mpObjMsgNotice, "", 0, false);
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::setupList() {
-    DDON_STUB("uGUICaplinkFriendList::setupList")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUICaplinkFriendList::initFriend() {
-    DDON_STUB("uGUICaplinkFriendList::initFriend")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUICaplinkFriendList::setupFriendListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
-    DDON_STUB("uGUICaplinkFriendList::setupFriendListItem")
-    /* stub */
+void uGUICaplinkFriendList::adjustListCursor() {
+    const bool isSelectButtonOld = mButtonNum != 0 && mIsSelectButton;
+    mMain.mpInstNullPointer = nullptr;
+    mMain.mCursor.setVisible(false);
+    mMain.mButton[0].setFocus(false);
+    mMain.mButton[1].setFocus(false);
+    mIsSelectButton = false;
+    for (u32 i = 0; i < 8; ++i) {
+        mMain.mList[i].mCheckBox.setFocus(false);
+    }
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->orCtrlF(8);
+    }
+    if (mpPageCtrl != nullptr) {
+        mpPageCtrl->orCtrlF(8);
+    }
+    if (isSelectButton()) {
+        if (mButtonNum <= 1) {
+            if (mpPageCtrl != nullptr) {
+                mpPageCtrl->clrCtrlF(8);
+            }
+        } else {
+            if (mpButtonCtrl != nullptr) {
+                mpButtonCtrl->clrCtrlF(8);
+            }
+        }
+        const u32 pos = mpButtonCtrl != nullptr ? mpButtonCtrl->getCurrentPos() : 0;
+        if (pos < 2) {
+            mMain.mButton[pos].setFocus(true);
+        }
+        mIsSelectButton = true;
+    } else if (mIndexList.length() != 0) {
+        if (mpPageCtrl != nullptr) {
+            mpPageCtrl->clrCtrlF(8);
+        }
+        const u32 select = mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+        if (select < 8) {
+            mMain.mCursor.setCtrlPos(select, isSelectButtonOld);
+            mMain.mCursor.setVisible(true);
+            stListItem& list = mMain.mList[select];
+            if (list.mCheckBox.isVisible()) {
+                list.mCheckBox.setFocus(true);
+            } else {
+                mMain.mpInstNullPointer = list.mpInstNullPointer;
+            }
+        }
+    }
 }
 
 void uGUICaplinkFriendList::initFriendSort() {
@@ -472,19 +1232,33 @@ void uGUICaplinkFriendList::initFriendSubMenu() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initRequest() {
-    DDON_STUB("uGUICaplinkFriendList::initRequest")
-    /* stub */
+void uGUICaplinkFriendList::clearList() {
+    for (u32 i = 0; i < stMain::list_num; i++) {
+        stListItem& list = mMain.mList[i];
+        cGUIUtility::setVisible(list.mpInstNull, false);
+        cGUIUtility::setVisible(list.mpInstAnimNew, false);
+        setObjectMessage(list.mpObjMsgName, "", 0, false);
+        setObjectMessage(list.mpObjMsgPass, "", 0, false);
+        setObjectMessage(list.mpObjMsgContentName, "", 0, false);
+        setObjectMessage(list.mpObjMsgDate, "", 0, false);
+        list.mProfIcon.clear();
+        list.mFriendIcon.setVisible(false);
+        list.mCheckBox.setVisible(false);
+        list.mCheckBox.setCheck(false);
+        list.mCheckBox.setForbid(false, false);
+    }
 }
 
-void uGUICaplinkFriendList::setupRequestListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
-    const nCaplink::cFriendEntryInfo* pInfo = getRequestListInfo(index);
-    if (pInfo != nullptr) {
-        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
-        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
-        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->getRequestAt()), 0, false);
-        list.mProfIcon.request(pInfo->getIcon());
+void uGUICaplinkFriendList::initRequest() {
+    setFlowProcess(9);
+    mIndexList.deleteAll(true);
+    const nCaplink::FriendEntrySendListGetAns& listener = sCaplinkManager::getInstance()->mFriendEntrySendListGetAns;
+    for (s32 i = 0; i < listener.mTotal; i++) {
+        mIndexList.add(new (16u) cIndex(i));
     }
+    initPage(8, false);
+    setObjectMessage(mMain.mpObjMsgDate, getGMDMsg(141, 0), 0, false);
+    setTab(TAB_REQUEST);
 }
 
 void uGUICaplinkFriendList::initRequestSubMenu() {
@@ -499,19 +1273,15 @@ void uGUICaplinkFriendList::initRequestSubMenu() {
     addSubMenu(t3, true, 20u);
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initReceive() {
-    DDON_STUB("uGUICaplinkFriendList::initReceive")
-    /* stub */
-}
-
-void uGUICaplinkFriendList::setupReceiveListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
-    const sCaplinkManager::cFriendRecvData* pInfo = getReceiveListInfo(index);
-    if (pInfo != nullptr) {
-        setObjectMessageFit(list.mpObjMsgName, pInfo->mNickname);
-        setObjectMessageFit(list.mpObjMsgPass, pInfo->mUniqueId);
-        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->mRequestAt), 0, false);
-        list.mProfIcon.request(pInfo->mIconIndex);
+void uGUICaplinkFriendList::initReceive() {
+    setFlowProcess(21);
+    mIndexList.deleteAll(true);
+    for (u32 i = 0; i < sCaplinkManager::getInstance()->getFriendRecvNum(); i++) {
+        mIndexList.add(new (16u) cIndex(i));
     }
+    initPage(8, true);
+    setObjectMessage(mMain.mpObjMsgDate, getGMDMsg(141, 0), 0, false);
+    setTab(TAB_RECEIVE);
 }
 
 void uGUICaplinkFriendList::initReceiveSubMenu() {
@@ -530,19 +1300,16 @@ void uGUICaplinkFriendList::initReceiveSubMenu() {
     addSubMenu(t5, true, 28u);
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initIgnore() {
-    DDON_STUB("uGUICaplinkFriendList::initIgnore")
-    /* stub */
-}
-
-void uGUICaplinkFriendList::setupIgnoreListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
-    const nCaplink::cIgnoreUserInfo* pInfo = getIgnoreListInfo(index);
-    if (pInfo != nullptr) {
-        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
-        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
-        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->getIgnoreAt()), 0, false);
-        list.mProfIcon.request(pInfo->getIconNormalUrl());
+void uGUICaplinkFriendList::initIgnore() {
+    setFlowProcess(FLOW_RECEIVE);
+    mIndexList.deleteAll(true);
+    const nCaplink::UserIgnoreListGetAns& listener = sCaplinkManager::getInstance()->mUserIgnoreListGetAns;
+    for (s32 i = 0; i < listener.mTotal; i++) {
+        mIndexList.add(new (16u) cIndex(i));
     }
+    initPage(8, false);
+    setObjectMessage(mMain.mpObjMsgDate, getGMDMsg(212, 0), 0, false);
+    setTab(3);
 }
 
 void uGUICaplinkFriendList::initIgnoreSubMenu() {
@@ -557,23 +1324,18 @@ void uGUICaplinkFriendList::initIgnoreSubMenu() {
     addSubMenu(t3, true, 35u);
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initInvited() {
-    DDON_STUB("uGUICaplinkFriendList::initInvited")
-    /* stub */
-}
-
-void uGUICaplinkFriendList::setupInvitedListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
-    const nCaplink::cContentInviteUserInfo* pInfo = getInvitedListInfo(index);
-    if (pInfo != nullptr) {
-        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
-        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
-        const sCaplinkManager::cContentData* pData = sCaplinkManager::getInstance()->getContentData(pInfo->getContentId());
-        if (pData != nullptr) {
-            setObjectMessageFit(list.mpObjMsgContentName, pData->mContentName);
-        }
-        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->getCreateAt()), 0, false);
-        list.mProfIcon.request(pInfo->getIcon());
+void uGUICaplinkFriendList::initInvited() {
+    setFlowProcess(25);
+    setInstanceExecute(mMain.mButton[BUTTON_LEFT].getInstance(), false);
+    setInstanceExecute(mMain.mButton[BUTTON_RIGHT].getInstance(), false);
+    mIndexList.deleteAll(true);
+    const nCaplink::ContentInviteListGetAns& listener = sCaplinkManager::getInstance()->mContentInviteListGetAns;
+    for (u32 i = 0; i < listener.mTotal; i++) {
+        mIndexList.add(new (16u) cIndex(i));
     }
+    initPage(8, false);
+    setObjectMessage(mMain.mpObjMsgDate, getGMDMsg(214, 0), 0, false);
+    setTab(TAB_INVITED);
 }
 
 void uGUICaplinkFriendList::initInvitedSubMenu() {
@@ -586,72 +1348,6 @@ void uGUICaplinkFriendList::initInvitedSubMenu() {
     addSubMenu(t1, true, 40u);
     addSubMenu(t2, true, 41u);
     addSubMenu(t3, true, 42u);
-}
-
-__attribute__((weak)) void uGUICaplinkFriendList::initInvitedDelete() {
-    DDON_STUB("uGUICaplinkFriendList::initInvitedDelete")
-    /* stub */
-}
-
-void uGUICaplinkFriendList::updateInvitedDelete() {
-    enum {
-        RNO_DIALOG = 0,
-        RNO_DIALOG_WAIT = 1,
-        RNO_REQ = 2,
-        RNO_REQ_WAIT = 3,
-        RNO_NOTICE = 4,
-        RNO_NOTICE_WAIT = 5,
-        RNO_END = 6,
-    };
-    switch (mRnoSubMenu) {
-        case RNO_DIALOG:
-            reqMessageDialog(getGMDMsg(181, 0), mMessage.ptr(), getGMDMsg(217, 0), mName.ptr(),
-                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
-                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), false);
-            mRnoSubMenu = RNO_DIALOG_WAIT;
-            break;
-        case RNO_DIALOG_WAIT:
-            switch (updateMessageDialog()) {
-                case 0:
-                    mRnoSubMenu = RNO_REQ;
-                    break;
-                case 1:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        case RNO_REQ:
-            sCaplinkManager::getInstance()->contentInviteRemove(mUniqueId.ptr(), mContentId.ptr());
-            mRnoSubMenu = RNO_REQ_WAIT;
-            break;
-        case RNO_REQ_WAIT:
-            switch (sCaplinkManager::getInstance()->mContentInviteRemoveAns.getStatus()) {
-                case nCaplink::ContextListener::STATUS_FINISH:
-                    mRnoSubMenu = RNO_NOTICE;
-                    break;
-                case nCaplink::ContextListener::STATUS_NONE:
-                case nCaplink::ContextListener::STATUS_ERROR:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        case RNO_NOTICE:
-            reqNotice(getGMDMsg(218, 0), mName.ptr(), nullptr);
-            mRnoSubMenu = RNO_NOTICE_WAIT;
-            break;
-        case RNO_NOTICE_WAIT:
-            if (isEndNotice()) {
-                mSubResult = SUB_RESULT_SUCCESS;
-                mRnoSubMenu = RNO_END;
-            }
-            break;
-        default: {
-            clearString();
-            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
-            setTopFlow(isInit);
-            break;
-        }
-    }
 }
 
 void uGUICaplinkFriendList::initSearch() {
@@ -729,225 +1425,25 @@ void uGUICaplinkFriendList::initSearchSelect() {
 }
 
 void uGUICaplinkFriendList::initSearchInput() {
-    // Approximate from the ELF
     if (mpGUITextBox != nullptr) {
-        mpGUITextBox->mEndType = 0;
-        mpGUITextBox->end();
-        mpGUITextBox = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        uGUIDialogTextBox* t0 = new (16u) uGUIDialogTextBox;
-        if ((mpGUITextBox = t0) != nullptr) {
-            if (mSearchMode != 0) {
-                MT_CTSTR t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 22u);
-                if (t1 != nullptr) {
-                    if (t1 != (&t0->mTitle.mStr[0])) {
-                        size_t t2 = strlen(t1);
-                        t0->mTitle.mLength = (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u;
-                        if (((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u) != 0) {
-                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t1), (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u);
-                            t0->mTitle.mStr[(static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u] = 0;
-                            mpGUITextBox->mMsgMax = 32;
-                            mpGUITextBox->mKIType = 1;
-                            sUnit* t5 = sUnit::getInstance();
-                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                        } else {
-                            t0->mTitle.mStr[0] = 0;
-                            mpGUITextBox->mMsgMax = 32;
-                            mpGUITextBox->mKIType = 1;
-                            sUnit* t5 = sUnit::getInstance();
-                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                        }
-                    } else {
-                        mpGUITextBox->mMsgMax = 32;
-                        mpGUITextBox->mKIType = 1;
-                        sUnit* t5 = sUnit::getInstance();
-                        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                    }
-                } else {
-                    t0->mTitle.mStr[0] = 0;
-                    t0->mTitle.mLength = 0;
-                    mpGUITextBox->mMsgMax = 32;
-                    mpGUITextBox->mKIType = 1;
-                    sUnit* t5 = sUnit::getInstance();
-                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                }
-            } else {
-                MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 24u);
-                if (t3 != nullptr) {
-                    if (t3 != (&t0->mTitle.mStr[0])) {
-                        size_t t4 = strlen(t3);
-                        t0->mTitle.mLength = (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u;
-                        if (((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u) != 0) {
-                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t3), (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u);
-                            t0->mTitle.mStr[(static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u] = 0;
-                            mpGUITextBox->mMsgMax = 10;
-                            mpGUITextBox->mKIType = 2;
-                            sUnit* t5 = sUnit::getInstance();
-                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                        } else {
-                            t0->mTitle.mStr[0] = 0;
-                            mpGUITextBox->mMsgMax = 10;
-                            mpGUITextBox->mKIType = 2;
-                            sUnit* t5 = sUnit::getInstance();
-                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                        }
-                    } else {
-                        mpGUITextBox->mMsgMax = 10;
-                        mpGUITextBox->mKIType = 2;
-                        sUnit* t5 = sUnit::getInstance();
-                        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                    }
-                } else {
-                    t0->mTitle.mStr[0] = 0;
-                    t0->mTitle.mLength = 0;
-                    mpGUITextBox->mMsgMax = 10;
-                    mpGUITextBox->mKIType = 2;
-                    sUnit* t5 = sUnit::getInstance();
-                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                }
-            }
-            mpGUITextBox->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-        }
-    } else {
-        mpGUITextBox = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        uGUIDialogTextBox* t0 = new (16u) uGUIDialogTextBox;
-        if ((mpGUITextBox = t0) != nullptr) {
-            if (mSearchMode != 0) {
-                MT_CTSTR t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 22u);
-                if (t1 != nullptr) {
-                    if (t1 != (&t0->mTitle.mStr[0])) {
-                        size_t t2 = strlen(t1);
-                        t0->mTitle.mLength = (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u;
-                        if (((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u) != 0) {
-                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t1), (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u);
-                            t0->mTitle.mStr[(static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u] = 0;
-                            mpGUITextBox->mMsgMax = 32;
-                            mpGUITextBox->mKIType = 1;
-                            sUnit* t5 = sUnit::getInstance();
-                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                        } else {
-                            t0->mTitle.mStr[0] = 0;
-                            mpGUITextBox->mMsgMax = 32;
-                            mpGUITextBox->mKIType = 1;
-                            sUnit* t5 = sUnit::getInstance();
-                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                        }
-                    } else {
-                        mpGUITextBox->mMsgMax = 32;
-                        mpGUITextBox->mKIType = 1;
-                        sUnit* t5 = sUnit::getInstance();
-                        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                    }
-                } else {
-                    t0->mTitle.mStr[0] = 0;
-                    t0->mTitle.mLength = 0;
-                    mpGUITextBox->mMsgMax = 32;
-                    mpGUITextBox->mKIType = 1;
-                    sUnit* t5 = sUnit::getInstance();
-                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                }
-            } else {
-                MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 24u);
-                if (t3 != nullptr) {
-                    if (t3 != (&t0->mTitle.mStr[0])) {
-                        size_t t4 = strlen(t3);
-                        t0->mTitle.mLength = (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u;
-                        if (((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u) != 0) {
-                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t3), (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u);
-                            t0->mTitle.mStr[(static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u] = 0;
-                            mpGUITextBox->mMsgMax = 10;
-                            mpGUITextBox->mKIType = 2;
-                            sUnit* t5 = sUnit::getInstance();
-                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                        } else {
-                            t0->mTitle.mStr[0] = 0;
-                            mpGUITextBox->mMsgMax = 10;
-                            mpGUITextBox->mKIType = 2;
-                            sUnit* t5 = sUnit::getInstance();
-                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                        }
-                    } else {
-                        mpGUITextBox->mMsgMax = 10;
-                        mpGUITextBox->mKIType = 2;
-                        sUnit* t5 = sUnit::getInstance();
-                        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                    }
-                } else {
-                    t0->mTitle.mStr[0] = 0;
-                    t0->mTitle.mLength = 0;
-                    mpGUITextBox->mMsgMax = 10;
-                    mpGUITextBox->mKIType = 2;
-                    sUnit* t5 = sUnit::getInstance();
-                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
-                }
-            }
-            mpGUITextBox->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-        }
+        mpGUITextBox->exitGUI();
     }
-}
-
-void uGUICaplinkFriendList::updateSearchInput() {
-    // Approximate from the ELF
+    mpGUITextBox = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    mpGUITextBox = new (16u) uGUIDialogTextBox;
     if (mpGUITextBox != nullptr) {
-        if (mpGUITextBox->mResult == RESULT_EXIT) {
-            if (!mpGUITextBox->mIsCancel) {
-                MT_CHAR buf[81];
-                cGUIUtility::convSJIStoUTF8(mpGUITextBox->mMsg.ptr(), buf, 81u);
-                if (sCaplinkManager::getInstance()->isEnableMessage(buf)) {
-                    if (mSearchMode != 0) {
-                        sCaplinkManager::getInstance()->userSearch(0, buf, 0, 100);
-                    } else {
-                        sCaplinkManager::getInstance()->userSearch(1, buf, 0, 100);
-                    }
-                    if (mpGUITextBox != nullptr) {
-                        mpGUITextBox->mEndType = 0;
-                        mpGUITextBox->end();
-                    }
-                    mpGUITextBox = nullptr;
-                    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-                    setFlowId(46u, true);
-                } else {
-                    sGUI* t0 = sGUI::getInstance();
-                    if (mSearchMode != 0) {
-                        static_cast<sGUIExt*>(t0)->requestAnnounce(static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 203u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
-                    } else {
-                        static_cast<sGUIExt*>(t0)->requestAnnounce(static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 202u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
-                    }
-                    if (mpGUITextBox != nullptr) {
-                        mpGUITextBox->mEndType = 0;
-                        mpGUITextBox->end();
-                    }
-                    mpGUITextBox = nullptr;
-                    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-                    setFlowId(45u, true);
-                }
-            } else {
-                if (mpGUITextBox != nullptr) {
-                    mpGUITextBox->mEndType = 0;
-                    mpGUITextBox->end();
-                }
-                mpGUITextBox = nullptr;
-                static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-                setFlowId(43u, true);
-            }
+        if (mSearchMode == 0) {
+            mpGUITextBox->setTitle(getGMDMsg(24, 0));
+            mpGUITextBox->setMsgMax(10);
+            mpGUITextBox->setKIType(2);
+        } else {
+            mpGUITextBox->setTitle(getGMDMsg(22, 0));
+            mpGUITextBox->setMsgMax(32);
+            mpGUITextBox->setKIType(1);
         }
-    } else {
-        setFlowId(43u, true);
-    }
-}
-
-void uGUICaplinkFriendList::updateSearchWait() {
-    switch (sCaplinkManager::getInstance()->getUserSearchAns().getStatus()) {
-    case nCaplink::ContextListener::STATUS_FINISH:
-        mTempStr.format("%s %s", getGMDMsg(23, 0), getGMDMsg(21, 0));
-        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(mTempStr.ptr(), 0, nullptr, nullptr, sCaplinkManager::getInstance()->getUserSearchAns().getUserCount(), 0, true);
-        setFlowId(FLOW_SEARCH, true);
-        break;
-    case nCaplink::ContextListener::STATUS_NONE:
-    case nCaplink::ContextListener::STATUS_ERROR:
-        setFlowId(FLOW_SEARCH, false);
-        break;
+        sUnit* unit = sUnit::getInstance();
+        unit->addBottom(static_cast<MOVE_LINE>(unit->getNextMoveLineId(getMoveLine())), mpGUITextBox, getUnitGroup());
+        mpGUITextBox->setBasePointerPriority(getNextBasePointerPriority(), 0);
     }
 }
 
@@ -956,14 +1452,76 @@ __attribute__((weak)) void uGUICaplinkFriendList::initSearchSubMenu() {
     /* stub */
 }
 
-__attribute__((weak)) MT_CTSTR uGUICaplinkFriendList::getUniqueId() {
-    DDON_STUB("uGUICaplinkFriendList::getUniqueId")
-    return {};
+MT_CTSTR uGUICaplinkFriendList::getUniqueId() {
+    switch (getTopFlow()) {
+    case FLOW_FRIEND: {
+        const sCaplinkManager::cFriendData* pInfo = getFriendListInfo();
+        if (pInfo) { return pInfo->mUniqueId; }
+        break;
+    }
+    case FLOW_REQUEST: {
+        const nCaplink::cFriendEntryInfo* pInfo = getRequestListInfo();
+        if (pInfo) { return pInfo->getUniqueId(); }
+        break;
+    }
+    case FLOW_RECEIVE: {
+        const sCaplinkManager::cFriendRecvData* pInfo = getReceiveListInfo();
+        if (pInfo) { return pInfo->mUniqueId; }
+        break;
+    }
+    case FLOW_IGNORE: {
+        const nCaplink::cIgnoreUserInfo* pInfo = getIgnoreListInfo();
+        if (pInfo) { return pInfo->getUniqueId(); }
+        break;
+    }
+    case FLOW_INVITED: {
+        const nCaplink::cContentInviteUserInfo* pInfo = getInvitedListInfo();
+        if (pInfo) { return pInfo->getUniqueId(); }
+        break;
+    }
+    case FLOW_SEARCH: {
+        const nCaplink::cUserBaseInfo* pInfo = getSearchListInfo();
+        if (pInfo) { return pInfo->getUniqueId(); }
+        break;
+    }
+    }
+    return nullptr;
 }
 
-__attribute__((weak)) MT_CTSTR uGUICaplinkFriendList::getNickName() {
-    DDON_STUB("uGUICaplinkFriendList::getNickName")
-    return {};
+MT_CTSTR uGUICaplinkFriendList::getNickName() {
+    switch (getTopFlow()) {
+    case FLOW_FRIEND: {
+        const sCaplinkManager::cFriendData* pInfo = getFriendListInfo();
+        if (pInfo) { return pInfo->mName; }
+        break;
+    }
+    case FLOW_REQUEST: {
+        const nCaplink::cFriendEntryInfo* pInfo = getRequestListInfo();
+        if (pInfo) { return pInfo->getNickname(); }
+        break;
+    }
+    case FLOW_RECEIVE: {
+        const sCaplinkManager::cFriendRecvData* pInfo = getReceiveListInfo();
+        if (pInfo) { return pInfo->mNickname; }
+        break;
+    }
+    case FLOW_IGNORE: {
+        const nCaplink::cIgnoreUserInfo* pInfo = getIgnoreListInfo();
+        if (pInfo) { return pInfo->getNickname(); }
+        break;
+    }
+    case FLOW_INVITED: {
+        const nCaplink::cContentInviteUserInfo* pInfo = getInvitedListInfo();
+        if (pInfo) { return pInfo->getNickname(); }
+        break;
+    }
+    case FLOW_SEARCH: {
+        const nCaplink::cUserBaseInfo* pInfo = getSearchListInfo();
+        if (pInfo) { return pInfo->getNickname(); }
+        break;
+    }
+    }
+    return nullptr;
 }
 
 void uGUICaplinkFriendList::initRequestCancel() {
@@ -1304,140 +1862,14 @@ void uGUICaplinkFriendList::initRequestCancel() {
     }
 }
 
-void uGUICaplinkFriendList::updateRequestCancel() {
-    enum {
-        RNO_DIALOG = 0,
-        RNO_DIALOG_WAIT = 1,
-        RNO_REQ = 2,
-        RNO_REQ_WAIT = 3,
-        RNO_NOTICE = 4,
-        RNO_NOTICE_WAIT = 5,
-        RNO_END = 6
-    };
-    switch (mRnoSubMenu) {
-        case RNO_DIALOG:
-            reqDialog(getGMDMsg(93, 0), mName.ptr(), nullptr, 0);
-            mRnoSubMenu = RNO_DIALOG_WAIT;
-            break;
-        case RNO_DIALOG_WAIT: {
-            s32 result = updateDialog();
-            if (result == 0) {
-                mRnoSubMenu = RNO_REQ;
-            } else if (result == 1) {
-                mRnoSubMenu = RNO_END;
-            }
-            break;
-        }
-        case RNO_REQ:
-            sCaplinkManager::getInstance()->friendEntryCancel(mUniqueId.ptr());
-            mRnoSubMenu = RNO_REQ_WAIT;
-            break;
-        case RNO_REQ_WAIT:
-            switch (sCaplinkManager::getInstance()->mFriendEntryCancelAns.getStatus()) {
-                case 2:
-                    mRnoSubMenu = RNO_NOTICE;
-                    break;
-                case 0:
-                case 3:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        case RNO_NOTICE:
-            reqNotice(getGMDMsg(94, 0), mName.ptr(), nullptr);
-            mRnoSubMenu = RNO_NOTICE_WAIT;
-            break;
-        case RNO_NOTICE_WAIT:
-            if (isEndNotice()) {
-                mSubResult = SUB_RESULT_SUCCESS;
-                mRnoSubMenu = RNO_END;
-            }
-            break;
-        default: {
-            clearString();
-            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
-            setTopFlow(isInit);
-            break;
-        }
+void uGUICaplinkFriendList::initReceiveConsent() {
+    const sCaplinkManager::cFriendRecvData* pInfo = getReceiveListInfo();
+    if (pInfo != nullptr) {
+        mUniqueId = pInfo->mUniqueId;
+        mName = pInfo->mNickname;
+        mMessage = pInfo->mMessage;
     }
-}
-
-__attribute__((weak)) void uGUICaplinkFriendList::initReceiveConsent() {
-    DDON_STUB("uGUICaplinkFriendList::initReceiveConsent")
-    /* stub */
-}
-
-void uGUICaplinkFriendList::updateReceiveConsent() {
-    enum {
-        RNO_DIALOG = 0,
-        RNO_DIALOG_WAIT = 1,
-        RNO_REQ = 2,
-        RNO_REQ_WAIT = 3,
-        RNO_UPDATE_REQ = 4,
-        RNO_UPDATE_REQ_WAIT = 5,
-        RNO_NOTICE = 6,
-        RNO_NOTICE_WAIT = 7,
-        RNO_END = 8,
-    };
-    switch (mRnoSubMenu) {
-        case RNO_DIALOG:
-            reqMessageDialog(getGMDMsg(181, 0), mMessage.ptr(), getGMDMsg(182, 0), mName.ptr(),
-                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1),
-                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), false);
-            mRnoSubMenu = RNO_DIALOG_WAIT;
-            break;
-        case RNO_DIALOG_WAIT:
-            switch (updateMessageDialog()) {
-                case 0:
-                    mRnoSubMenu = RNO_REQ;
-                    break;
-                case 1:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        case RNO_REQ:
-            sCaplinkManager::getInstance()->friendEntryReply(mUniqueId.ptr(), 1);
-            mRnoSubMenu = RNO_REQ_WAIT;
-            break;
-        case RNO_REQ_WAIT:
-            switch (sCaplinkManager::getInstance()->mFriendEntryReplyAns.getStatus()) {
-                case nCaplink::ContextListener::STATUS_FINISH:
-                    sCaplinkManager::getInstance()->deleteFriendRecvData(mUniqueId.ptr());
-                    mRnoSubMenu = RNO_UPDATE_REQ;
-                    break;
-                case nCaplink::ContextListener::STATUS_NONE:
-                case nCaplink::ContextListener::STATUS_ERROR:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        case RNO_UPDATE_REQ:
-            sCaplinkManager::getInstance()->reqFriendListUpdate(true);
-            mRnoSubMenu = RNO_UPDATE_REQ_WAIT;
-            break;
-        case RNO_UPDATE_REQ_WAIT:
-            if (sCaplinkManager::getInstance()->isCompleteRequest()) {
-                mRnoSubMenu = RNO_NOTICE;
-            }
-            break;
-        case RNO_NOTICE:
-            reqNotice(getGMDMsg(201, 0), mName.ptr(), nullptr);
-            mRnoSubMenu = RNO_NOTICE_WAIT;
-            break;
-        case RNO_NOTICE_WAIT:
-            if (isEndNotice()) {
-                mSubResult = SUB_RESULT_SUCCESS;
-                mRnoSubMenu = RNO_END;
-            }
-            break;
-        default: {
-            clearString();
-            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
-            setTopFlow(isInit);
-            break;
-        }
-    }
+    mRnoSubMenu = 0;
 }
 
 void uGUICaplinkFriendList::initReceiveDelete() {
@@ -1774,65 +2206,6 @@ void uGUICaplinkFriendList::initReceiveDelete() {
                     }
                 }
             }
-        }
-    }
-}
-
-void uGUICaplinkFriendList::updateReceiveDelete() {
-    enum {
-        RNO_DIALOG = 0,
-        RNO_DIALOG_WAIT = 1,
-        RNO_REQ = 2,
-        RNO_REQ_WAIT = 3,
-        RNO_NOTICE = 4,
-        RNO_NOTICE_WAIT = 5,
-        RNO_END = 6
-    };
-    switch (mRnoSubMenu) {
-        case RNO_DIALOG:
-            reqDialog(getGMDMsg(97, 0), mName.ptr(), nullptr, 0);
-            mRnoSubMenu = RNO_DIALOG_WAIT;
-            break;
-        case RNO_DIALOG_WAIT: {
-            s32 result = updateDialog();
-            if (result == 0) {
-                mRnoSubMenu = RNO_REQ;
-            } else if (result == 1) {
-                mRnoSubMenu = RNO_END;
-            }
-            break;
-        }
-        case RNO_REQ:
-            sCaplinkManager::getInstance()->friendEntryReply(mUniqueId.ptr(), 2);
-            mRnoSubMenu = RNO_REQ_WAIT;
-            break;
-        case RNO_REQ_WAIT:
-            switch (sCaplinkManager::getInstance()->mFriendEntryReplyAns.getStatus()) {
-                case 2:
-                    sCaplinkManager::getInstance()->deleteFriendRecvData(mUniqueId.ptr());
-                    mRnoSubMenu = RNO_NOTICE;
-                    break;
-                case 0:
-                case 3:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        case RNO_NOTICE:
-            reqNotice(getGMDMsg(98, 0), mName.ptr(), nullptr);
-            mRnoSubMenu = RNO_NOTICE_WAIT;
-            break;
-        case RNO_NOTICE_WAIT:
-            if (isEndNotice()) {
-                mSubResult = SUB_RESULT_SUCCESS;
-                mRnoSubMenu = RNO_END;
-            }
-            break;
-        default: {
-            clearString();
-            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
-            setTopFlow(isInit);
-            break;
         }
     }
 }
@@ -2175,66 +2548,6 @@ void uGUICaplinkFriendList::initReceiveInvisible() {
     }
 }
 
-void uGUICaplinkFriendList::updateReceiveInvisible() {
-    enum {
-        RNO_DIALOG = 0,
-        RNO_DIALOG_WAIT = 1,
-        RNO_REQ = 2,
-        RNO_REQ_WAIT = 3,
-        RNO_NOTICE = 4,
-        RNO_NOTICE_WAIT = 5,
-        RNO_END = 6,
-    };
-    switch (mRnoSubMenu) {
-        case RNO_DIALOG:
-            reqDialog(getGMDMsg(99, 0), mName.ptr(), nullptr, 0);
-            mRnoSubMenu = RNO_DIALOG_WAIT;
-            break;
-        case RNO_DIALOG_WAIT:
-            switch (updateDialog()) {
-                case 0:
-                    mRnoSubMenu = RNO_REQ;
-                    break;
-                case 1:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        case RNO_REQ:
-            sCaplinkManager::getInstance()->friendEntryReply(mUniqueId.ptr(), 3);
-            mRnoSubMenu = RNO_REQ_WAIT;
-            break;
-        case RNO_REQ_WAIT:
-            switch (sCaplinkManager::getInstance()->mFriendEntryReplyAns.getStatus()) {
-                case nCaplink::ContextListener::STATUS_FINISH:
-                    sCaplinkManager::getInstance()->deleteFriendRecvData(mUniqueId.ptr());
-                    mRnoSubMenu = RNO_NOTICE;
-                    break;
-                case nCaplink::ContextListener::STATUS_NONE:
-                case nCaplink::ContextListener::STATUS_ERROR:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        case RNO_NOTICE:
-            reqNotice(getGMDMsg(100, 0), mName.ptr(), nullptr);
-            mRnoSubMenu = RNO_NOTICE_WAIT;
-            break;
-        case RNO_NOTICE_WAIT:
-            if (isEndNotice()) {
-                mSubResult = SUB_RESULT_SUCCESS;
-                mRnoSubMenu = RNO_END;
-            }
-            break;
-        default: {
-            clearString();
-            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
-            setTopFlow(isInit);
-            break;
-        }
-    }
-}
-
 void uGUICaplinkFriendList::initIgnoreCancel() {
     MT_CTSTR t0 = getUniqueId();
     if (t0 == mUniqueId.ptr()) {
@@ -2573,87 +2886,152 @@ void uGUICaplinkFriendList::initIgnoreCancel() {
     }
 }
 
-void uGUICaplinkFriendList::updateIgnoreCancel() {
-    enum {
-        RNO_DIALOG = 0,
-        RNO_DIALOG_WAIT = 1,
-        RNO_REQ = 2,
-        RNO_REQ_WAIT = 3,
-        RNO_UPDATE = 4,
-        RNO_UPDATE_WAIT = 5,
-        RNO_NOTICE = 6,
-        RNO_NOTICE_WAIT = 7,
-        RNO_END = 8,
-    };
-    switch (mRnoSubMenu) {
-        case RNO_DIALOG:
-            reqDialog(getGMDMsg(101, 0), mName.ptr(), nullptr, 0);
-            mRnoSubMenu = RNO_DIALOG_WAIT;
-            break;
-        case RNO_DIALOG_WAIT:
-            switch (updateDialog()) {
-                case 0:
-                    mRnoSubMenu = RNO_REQ;
-                    break;
-                case 1:
-                    mRnoSubMenu = RNO_END;
-                    break;
+void uGUICaplinkFriendList::initInvitedDelete() {
+    const nCaplink::cContentInviteUserInfo* pInfo = getInvitedListInfo();
+    if (pInfo != nullptr) {
+        mUniqueId = pInfo->getUniqueId();
+        mName = pInfo->getNickname();
+        mMessage = pInfo->getMessage();
+        mContentId = pInfo->getContentId();
+        const sCaplinkManager::cContentData* pData = sCaplinkManager::getInstance()->getContentData(mContentId);
+        if (pData != nullptr) {
+            mContentName = pData->mContentName;
+        }
+    }
+    mRnoSubMenu = 0;
+}
+
+void uGUICaplinkFriendList::setFlowProcess(u32 flow_id) {
+    setPlayingFlow(getFlow(flow_id), true);
+    play(0.0f);
+    const u32 seq_id = cGUIUtility::getSequenceId(mMain.mList[0].mpInstAnim);
+    const f32 pos_new = cGUIUtility::getPosX(mMain.mList[0].mpInstAnimNew);
+    const f32 pos_icon = cGUIUtility::getPosX(mMain.mList[0].mFriendIcon.getInstance());
+    for (u32 i = 1; i < 8; i++) {
+        setSequenceId(mMain.mList[i].mpInstAnim, seq_id, false);
+        cGUIUtility::setPosX(mMain.mList[i].mpInstAnimNew, pos_new);
+        cGUIUtility::setPosX(mMain.mList[i].mFriendIcon.getInstance(), pos_icon);
+    }
+    mMain.mButton[BUTTON_LEFT].setEnable(true);
+    mMain.mButton[BUTTON_RIGHT].setEnable(true);
+}
+
+void uGUICaplinkFriendList::moveInput() {
+    if (mFlowId <= 43u) {
+        if (((0x81020204004ul >> (mFlowId & 63u)) & 1ul) != 0) {
+            mMain.mClose.execute();
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->execute();
             }
-            break;
-        case RNO_REQ:
-            sCaplinkManager::getInstance()->userIgnoreRemove(mUniqueId.ptr());
-            mRnoSubMenu = RNO_REQ_WAIT;
-            break;
-        case RNO_REQ_WAIT:
-            switch (sCaplinkManager::getInstance()->mUserIgnoreRemoveAns.getStatus()) {
-                case nCaplink::ContextListener::STATUS_FINISH:
-                    mRnoSubMenu = RNO_UPDATE;
-                    break;
-                case nCaplink::ContextListener::STATUS_NONE:
-                case nCaplink::ContextListener::STATUS_ERROR:
-                    mRnoSubMenu = RNO_END;
-                    break;
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->execute();
             }
-            break;
-        case RNO_UPDATE:
-            sCaplinkManager::getInstance()->reqFriendRecvUpdate(true);
-            mRnoSubMenu = RNO_UPDATE_WAIT;
-            break;
-        case RNO_UPDATE_WAIT:
-            if (sCaplinkManager::getInstance()->isCompleteRequest()) {
-                mRnoSubMenu = RNO_NOTICE;
+            if (mpTabCtrl != nullptr) {
+                mpTabCtrl->execute();
             }
-            break;
-        case RNO_NOTICE:
-            reqNotice(getGMDMsg(102, 0), mName.ptr(), nullptr);
-            mRnoSubMenu = RNO_NOTICE_WAIT;
-            break;
-        case RNO_NOTICE_WAIT:
-            if (isEndNotice()) {
-                mSubResult = SUB_RESULT_SUCCESS;
-                mRnoSubMenu = RNO_END;
+            if (mpPageCtrl != nullptr) {
+                mpPageCtrl->execute();
             }
-            break;
-        default: {
-            clearString();
-            const bool isInit = mSubResult == SUB_RESULT_SUCCESS;
-            setTopFlow(isInit);
-            break;
+            if (mpButtonCtrl != nullptr) {
+                mpButtonCtrl->execute();
+            }
+            if (mpListCtrl != nullptr) {
+                mpListCtrl->execute();
+            }
+            mMain.mPage.execute();
         }
     }
 }
 
-void uGUICaplinkFriendList::returnFlow() {
-    setTopFlow(false);
+void uGUICaplinkFriendList::moveEvent() {
+    switch (getInputEvent()) {
+    case INPUTEVENT_DECIDE:
+        eventDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        eventCancel();
+        break;
+    case INPUTEVENT_ADJUST_CURSOR:
+        adjustListCursor();
+        break;
+    case INPUTEVENT_NUMPAGER_CLICK_L:
+    case INPUTEVENT_NUMPAGER_CLICK_R:
+    case INPUTEVENT_ADJUST_PAGE:
+        eventAdjustPage();
+        break;
+    case INPUTEVENT_ADJUST_TAB:
+        eventAdjustTab();
+        break;
+    default:
+        break;
+    }
 }
 
-void uGUICaplinkFriendList::returnEnd() {
-    setFlowId(53u, true);
-}
-
-__attribute__((weak)) void uGUICaplinkFriendList::eventDecide() {
-    DDON_STUB("uGUICaplinkFriendList::eventDecide")
-    /* stub */
+void uGUICaplinkFriendList::eventDecide() {
+    switch (mFlowId) {
+    case FLOW_FRIEND:
+        if (isSelectButton()) {
+            switch (mMode) {
+            case MODE_NORMAL:
+                if (mpButtonCtrl && mpButtonCtrl->getCurrentPos() != 0) {
+                    setFlowId(FLOW_FRIEND_FILTER, true);
+                } else {
+                    setFlowId(FLOW_FRIEND_SORT, true);
+                }
+                break;
+            case MODE_NEW_TALK:
+                setFlowId(FLOW_FRIEND_TALK, true);
+                break;
+            case MODE_ADD_TALK:
+                setFlowId(FLOW_FRIEND_ADD_TALK, true);
+                break;
+            }
+        } else if (mMode == MODE_NORMAL) {
+            setFlowId(FLOW_FRIEND_SUB_MENU, true);
+        } else {
+            MT_CTSTR unique_id = getUniqueId();
+            if (sCaplinkManager::getInstance()->isChatMember(unique_id)) {
+                sCaplinkManager::getInstance()->deleteChatMember(unique_id);
+            } else {
+                sCaplinkManager::getInstance()->addChatMember(unique_id, getNickName(), "");
+            }
+            const u32 select = mpListCtrl ? mpListCtrl->getCurrentPos() : 0;
+            if (select < 8) {
+                setupFriendListItem(mMain.mList[select], getListIndex());
+            }
+            bool isEnable = true;
+            if (mMode == MODE_NEW_TALK) {
+                isEnable = sCaplinkManager::getInstance()->getChatMemberNum() + 1 < 17;
+            } else {
+                const sCaplinkManager::cGroupChatData* pData = sCaplinkManager::getInstance()->getGroupChatData(mIdType, mGroupId.ptr());
+                if (pData) {
+                    const u32 member_num = sCaplinkManager::getInstance()->getChatMemberNum() + pData->mMemberTotal;
+                    isEnable = member_num < 17;
+                }
+            }
+            mMain.mButton[0].setEnable(isEnable);
+        }
+        break;
+    case FLOW_REQUEST:
+        setFlowId(FLOW_REQUEST_SUB_MENU, true);
+        break;
+    case FLOW_RECEIVE:
+        setFlowId(FLOW_RECEIVE_SUB_MENU, true);
+        break;
+    case FLOW_IGNORE:
+        setFlowId(FLOW_IGNORE_SUB_MENU, true);
+        break;
+    case FLOW_INVITED:
+        setFlowId(FLOW_INVITED_SUB_MENU, true);
+        break;
+    case FLOW_SEARCH:
+        if (isSelectButton()) {
+            setFlowId(FLOW_SEARCH_SELECT, false);
+        } else {
+            setFlowId(FLOW_SEARCH_SUB_MENU, true);
+        }
+        break;
+    }
 }
 
 void uGUICaplinkFriendList::eventAdjustPage() {
@@ -2748,60 +3126,87 @@ void uGUICaplinkFriendList::eventAdjustTab() {
     }
 }
 
-__attribute__((weak)) u32 uGUICaplinkFriendList::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUICaplinkFriendList::evCtrlDecide")
-    return {};
-}
-
-u32 uGUICaplinkFriendList::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 1;
-}
-
-u32 uGUICaplinkFriendList::evCtrlClose(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 1;
-}
-
-u32 uGUICaplinkFriendList::evCtrlAdjustCursor(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-u32 uGUICaplinkFriendList::evCtrlAdjustPage(cControl::Message* msg) {
-    setInputEvent(69u);
-    return 1;
-}
-
-u32 uGUICaplinkFriendList::evCtrlAdjustTab(cControl::Message* msg) {
-    setInputEvent(70u);
-    return 1;
-}
-
-u32 uGUICaplinkFriendList::evCtrlMouseClick(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (msg->pSender != nullptr) {
-            if (msg->pSender != mpListCtrl) {
-                if (msg->pSender != mpButtonCtrl) {
-                    return 0;
-                }
-                if (mpListCtrl != nullptr) {
-                    mpListCtrl->setCurrentPos(mpListCtrl->getItemNum() - 1, false);
-                }
-            }
-            adjustListCursor();
-            return evCtrlDecide(msg);
+void uGUICaplinkFriendList::setupFriendListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const sCaplinkManager::cFriendData* pInfo = getFriendListInfo(index);
+    if (pInfo == nullptr) {
+        return;
+    }
+    setObjectMessageFit(list.mpObjMsgName, pInfo->mName);
+    setObjectMessageFit(list.mpObjMsgPass, pInfo->mUniqueId);
+    setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->mAccordAt), 0, false);
+    list.mProfIcon.request(pInfo->mIconIndex);
+    if (mMode == MODE_NEW_TALK) {
+        list.mCheckBox.setVisible(true);
+        list.mCheckBox.setCheck(sCaplinkManager::getInstance()->isChatMember(pInfo->mUniqueId));
+    } else if (mMode == MODE_ADD_TALK) {
+        list.mCheckBox.setVisible(true);
+        if (isAlreadyTalking(pInfo->mUniqueId)) {
+            list.mCheckBox.setForbid(true, false);
+        } else {
+            list.mCheckBox.setCheck(sCaplinkManager::getInstance()->isChatMember(pInfo->mUniqueId));
         }
     }
-    return 0;
+    static const u32 status[4] = { 0, 3, 1, 2 };
+    if (pInfo->mAttribute >= 0 && pInfo->mAttribute < 4) {
+        list.mFriendIcon.setStatus(status[pInfo->mAttribute]);
+        list.mFriendIcon.setVisible(true);
+    }
 }
 
-inline uGUICaplinkFriendList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUICaplinkFriendList::setupRequestListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const nCaplink::cFriendEntryInfo* pInfo = getRequestListInfo(index);
+    if (pInfo != nullptr) {
+        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
+        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
+        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->getRequestAt()), 0, false);
+        list.mProfIcon.request(pInfo->getIcon());
+    }
+}
 
-uGUICaplinkFriendList::MyDTI uGUICaplinkFriendList::DTI("uGUICaplinkFriendList", &::uGUICaplinkMenuBase::DTI, 6832ul, 0u, 0u);
+void uGUICaplinkFriendList::setupReceiveListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const sCaplinkManager::cFriendRecvData* pInfo = getReceiveListInfo(index);
+    if (pInfo != nullptr) {
+        setObjectMessageFit(list.mpObjMsgName, pInfo->mNickname);
+        setObjectMessageFit(list.mpObjMsgPass, pInfo->mUniqueId);
+        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->mRequestAt), 0, false);
+        list.mProfIcon.request(pInfo->mIconIndex);
+    }
+}
 
-MtObject* uGUICaplinkFriendList::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkFriendList;
+void uGUICaplinkFriendList::setupIgnoreListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const nCaplink::cIgnoreUserInfo* pInfo = getIgnoreListInfo(index);
+    if (pInfo != nullptr) {
+        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
+        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
+        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->getIgnoreAt()), 0, false);
+        list.mProfIcon.request(pInfo->getIconNormalUrl());
+    }
+}
+
+void uGUICaplinkFriendList::setupInvitedListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const nCaplink::cContentInviteUserInfo* pInfo = getInvitedListInfo(index);
+    if (pInfo != nullptr) {
+        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
+        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
+        const sCaplinkManager::cContentData* pData = sCaplinkManager::getInstance()->getContentData(pInfo->getContentId());
+        if (pData != nullptr) {
+            setObjectMessageFit(list.mpObjMsgContentName, pData->mContentName);
+        }
+        setObjectMessage(list.mpObjMsgDate, getDateStr(pInfo->getCreateAt()), 0, false);
+        list.mProfIcon.request(pInfo->getIcon());
+    }
+}
+
+const MtDTI& uGUICaplinkFriendList::getDTI() const {
+    return uGUICaplinkFriendList::DTI;
+}
+
+void uGUICaplinkFriendList::returnFlow() {
+    setTopFlow(false);
+}
+
+void uGUICaplinkFriendList::returnEnd() {
+    setFlowId(53u, true);
 }
 
 uGUICaplinkFriendList::stMain::stMain() : mpInstNullPointer(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgName(nullptr), mpObjMsgPass(nullptr), mpObjMsgStatus(nullptr), mpObjMsgDate(nullptr), mpObjMsgContent(nullptr), mpObjMsgNotice(nullptr), mpObjMsgNum(nullptr), mpObjMsgSort(nullptr) {
@@ -2809,14 +3214,6 @@ uGUICaplinkFriendList::stMain::stMain() : mpInstNullPointer(nullptr), mpObjMsgTi
 
 const MtDTI& uGUICaplinkFriendList::cIndex::getDTI() const {
     return uGUICaplinkFriendList::cIndex::DTI;
-}
-
-inline uGUICaplinkFriendList::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkFriendList::cIndex::MyDTI uGUICaplinkFriendList::cIndex::DTI("uGUICaplinkFriendList::cIndex", &::cUIObject::DTI, 64ul, 0u, 0u);
-
-MtObject* uGUICaplinkFriendList::cIndex::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkFriendList::cIndex(0);
 }
 
 template MtTypedArray<uGUICaplinkFriendList::cIndex>::~MtTypedArray();

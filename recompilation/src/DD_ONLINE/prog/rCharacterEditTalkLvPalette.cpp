@@ -17,26 +17,48 @@
 extern template __attribute__((noinline)) void rTbl2<cCharacterEditTalkLvPalette>::allocData(unsigned int);
 #endif
 
-const MtDTI& cCharacterEditTalkLvPalette::getDTI() const {
-    return cCharacterEditTalkLvPalette::DTI;
-}
-
 inline cCharacterEditTalkLvPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCharacterEditTalkLvPalette::MyDTI cCharacterEditTalkLvPalette::DTI("cCharacterEditTalkLvPalette", &::cCharacterEditPaletteBase::DTI, 24ul, 0u, 0u);
+
+inline rCharacterEditTalkLvPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCharacterEditTalkLvPalette::MyDTI rCharacterEditTalkLvPalette::DTI("rCharacterEditTalkLvPalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cCharacterEditTalkLvPalette::MyDTI::newInstance() const {
     return new (16u) cCharacterEditTalkLvPalette;
 }
 
-const MtDTI& rCharacterEditTalkLvPalette::getDTI() const {
-    return rCharacterEditTalkLvPalette::DTI;
+MtObject* rCharacterEditTalkLvPalette::MyDTI::newInstance() const {
+    return new (16u) rCharacterEditTalkLvPalette;
 }
 
 bool rCharacterEditTalkLvPalette::loadData(MtDataReader& r, cCharacterEditTalkLvPalette* pData) {
     pData->loadData(r);
     nDDOIO::readData(r, pData->mUID);
     return true;
+}
+
+bool rCharacterEditTalkLvPalette::loadCore(MtDataReader& r) {
+    u32 dat_num;
+    readDataValue(r, dat_num);
+    u32 num = dat_num;
+    deleteData();
+    if (num != 0) {
+        mpData = new (16u) cCharacterEditTalkLvPalette[num];
+        mDataNum = num;
+    }
+    cCharacterEditTalkLvPalette* p_dat = mpData;
+    for (u32 i = 0; i < dat_num; i++) {
+        if (!loadData(r, &p_dat[i])) {
+            return false;
+        }
+    }
+    return true;
+}
+
+const MtDTI& rCharacterEditTalkLvPalette::getDTI() const {
+    return rCharacterEditTalkLvPalette::DTI;
 }
 
 MT_CTSTR rCharacterEditTalkLvPalette::getExt() const {
@@ -47,17 +69,8 @@ u32 rCharacterEditTalkLvPalette::getDataVersion() const {
     return 34;
 }
 
-__attribute__((weak)) bool rCharacterEditTalkLvPalette::loadCore(MtDataReader& r) {
-    DDON_STUB("rCharacterEditTalkLvPalette::loadCore")
-    return {};
-}
-
-inline rCharacterEditTalkLvPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCharacterEditTalkLvPalette::MyDTI rCharacterEditTalkLvPalette::DTI("rCharacterEditTalkLvPalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCharacterEditTalkLvPalette::MyDTI::newInstance() const {
-    return new (16u) rCharacterEditTalkLvPalette;
+const MtDTI& cCharacterEditTalkLvPalette::getDTI() const {
+    return cCharacterEditTalkLvPalette::DTI;
 }
 
 template cCharacterEditTalkLvPalette* rTbl2<cCharacterEditTalkLvPalette>::getData(unsigned int);

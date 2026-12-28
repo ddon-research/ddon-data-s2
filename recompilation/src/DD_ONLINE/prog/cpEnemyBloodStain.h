@@ -86,6 +86,42 @@ inline void* cpEnemyBloodStain::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpHpDamageCtrl.h"
+#include "uEnemy.h"
+
+inline void cpEnemyBloodStain::updateNone() {
+    cpDDMrlMgr* pMrlMgr = mpEnemy->mpDDMrlMgr;
+    if (pMrlMgr != nullptr) {
+        pMrlMgr->requestBloodStainPhase(0);
+    }
+}
+
+inline void cpEnemyBloodStain::updateRegionNo() {
+    cpDDMrlMgr* pMrlMgr = mpEnemy->mpDDMrlMgr;
+    if (pMrlMgr != nullptr) {
+        cpHpDamageCtrl* pHpDamgeCtrl = mpEnemy->getHpDamageCtrlPtr();
+        switch (mCurrentLevel) {
+        case nEnemy::ENEMY_BLOOD_STAIN_LV_0:
+            if (pHpDamgeCtrl->isDead(mRegionNoLv1)) {
+                mCurrentLevel = nEnemy::ENEMY_BLOOD_STAIN_LV_1;
+            }
+            break;
+        case nEnemy::ENEMY_BLOOD_STAIN_LV_1:
+            if (pHpDamgeCtrl->isDead(mRegionNoLv2)) {
+                mCurrentLevel = nEnemy::ENEMY_BLOOD_STAIN_LV_2;
+            }
+            break;
+        case nEnemy::ENEMY_BLOOD_STAIN_LV_2:
+            if (pHpDamgeCtrl->isDead(mRegionNoLv3)) {
+                mCurrentLevel = nEnemy::ENEMY_BLOOD_STAIN_LV_3;
+            }
+            break;
+        default:
+            break;
+        }
+        pMrlMgr->requestBloodStainPhase(mCurrentLevel);
+    }
+}
 
 inline MtAllocator* cpEnemyBloodStain::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpEnemyBloodStain::DTI);

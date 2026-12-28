@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ChatGroupMemberRejectAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::ChatGroupMemberRejectReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ChatGroupMemberRejectReqCtx::getDTI() const {
-    return nCaplink::ChatGroupMemberRejectReqCtx::DTI;
+nCaplink::ChatGroupMemberRejectReqCtx::MyDTI nCaplink::ChatGroupMemberRejectReqCtx::DTI("ChatGroupMemberRejectReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
+
+MtObject* nCaplink::ChatGroupMemberRejectReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatGroupMemberRejectReqCtx;
 }
 
 void* nCaplink::ChatGroupMemberRejectReqCtx::operator new(size_t sz, u32 align) {
@@ -103,14 +103,6 @@ void nCaplink::ChatGroupMemberRejectReqCtx::request() {
     }
 }
 
-inline nCaplink::ChatGroupMemberRejectReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ChatGroupMemberRejectReqCtx::MyDTI nCaplink::ChatGroupMemberRejectReqCtx::DTI("ChatGroupMemberRejectReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
-
-MtObject* nCaplink::ChatGroupMemberRejectReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ChatGroupMemberRejectReqCtx;
-}
-
 void nCaplink::ChatGroupMemberRejectReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -146,5 +138,13 @@ void nCaplink::ChatGroupMemberRejectReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ChatGroupMemberRejectReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ChatGroupMemberRejectReqCtx::getDTI() const {
+    return nCaplink::ChatGroupMemberRejectReqCtx::DTI;
+}
+
+void nCaplink::ChatGroupMemberRejectAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

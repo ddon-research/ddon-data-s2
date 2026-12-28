@@ -113,6 +113,10 @@ inline f32 cpHugeble::getWaterDepth() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline const MtVector3 cpHugeble::getHugebleOldPos() const {
+    return mHugebleOldPos;
+}
+
 inline bool cpHugeble::isWaterCheck() const {
     return mWaterCheck;
 }

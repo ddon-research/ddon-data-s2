@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nPhysics::InertiaTensor::getDTI() const {
-    return nPhysics::InertiaTensor::DTI;
+inline nPhysics::InertiaTensor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nPhysics::InertiaTensor::MyDTI nPhysics::InertiaTensor::DTI("nPhysics::InertiaTensor", &::MtObject::DTI, 272ul, 0u, 0u);
+
+MtObject* nPhysics::InertiaTensor::MyDTI::newInstance() const {
+    return new (16u) ::nPhysics::InertiaTensor;
 }
 
 nPhysics::InertiaTensor::InertiaTensor() {
@@ -19,13 +23,6 @@ nPhysics::InertiaTensor::InertiaTensor() {
     mCurrentInverse = MtMatrix::Zero;
     mCurrent = MtMatrix::Zero;
     mCurrentInverse = MtMatrix::Zero;
-}
-
-void nPhysics::InertiaTensor::setInertiaTensor(const MtMatrix& inertia_tensor) {
-    mBasic = inertia_tensor;
-    mBasic.m[3] = MtVector4::AxisW;
-    mBasicInverse = mBasic.inverse();
-    update(MtQuaternion::Identity);
 }
 
 void nPhysics::InertiaTensor::update(const MtQuaternion& rotation) {
@@ -37,6 +34,13 @@ void nPhysics::InertiaTensor::update(const MtQuaternion& rotation) {
     Rotation(mCurrentInverse, posture);
 }
 
+void nPhysics::InertiaTensor::setInertiaTensor(const MtMatrix& inertia_tensor) {
+    mBasic = inertia_tensor;
+    mBasic.m[3] = MtVector4::AxisW;
+    mBasicInverse = mBasic.inverse();
+    update(MtQuaternion::Identity);
+}
+
 void nPhysics::InertiaTensor::add(const MtMatrix& inertia_tensor) {
     mBasic.m[0] += inertia_tensor.m[0] * nPhysics::System::mInstance->mInertiaTensorScale;
     mBasic.m[1] += inertia_tensor.m[1] * nPhysics::System::mInstance->mInertiaTensorScale;
@@ -46,9 +50,22 @@ void nPhysics::InertiaTensor::add(const MtMatrix& inertia_tensor) {
     update(MtQuaternion::Identity);
 }
 
-__attribute__((weak)) MtMatrix nPhysics::InertiaTensor::calculate(const MtOBB& obb, const f32 mass) {
-    DDON_STUB("nPhysics::InertiaTensor::calculate")
-    __builtin_unreachable();
+MtMatrix nPhysics::InertiaTensor::calculate(const MtOBB& obb, const f32 mass) {
+    MtVector3 side_length = obb.extent * 2.0f;
+    MtVector3 offset = obb.coord.m[3];
+    MtVector3 length = side_length * side_length;
+    MtMatrix result;
+    f32 mass_x_scale = mass;
+    f32 work = mass_x_scale * (1.0f / 12.0f);
+    MtMatrix posture = obb.coord;
+    result = MtMatrix::Identity;
+    result.m[0].x = (length.y + length.z) * work;
+    result.m[1].y = (length.x + length.z) * work;
+    result.m[2].z = (length.x + length.y) * work;
+    Rotation(result, posture);
+    Translation(result, mass_x_scale, offset);
+    result.m[3] = MtVector4::AxisW;
+    return result;
 }
 
 MtMatrix nPhysics::InertiaTensor::calculate(const MtSphere& sphere, const f32 mass) {
@@ -119,12 +136,8 @@ MtMatrix nPhysics::InertiaTensor::calculate(const MtCylinder& cylinder, const f3
     return result;
 }
 
-inline nPhysics::InertiaTensor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nPhysics::InertiaTensor::MyDTI nPhysics::InertiaTensor::DTI("nPhysics::InertiaTensor", &::MtObject::DTI, 272ul, 0u, 0u);
-
-MtObject* nPhysics::InertiaTensor::MyDTI::newInstance() const {
-    return new (16u) ::nPhysics::InertiaTensor;
+const MtDTI& nPhysics::InertiaTensor::getDTI() const {
+    return nPhysics::InertiaTensor::DTI;
 }
 
 inline void nPhysics::InertiaTensor::Rotation(MtMatrix& base, const MtMatrix& matrix) {

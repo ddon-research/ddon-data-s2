@@ -177,6 +177,10 @@ inline cStageMap::cParam* cStageMap::getParam(u32 index) const {
     return static_cast<cStageMap::cParam*>(mParamList[index]->cast(cStageMap::cParam::DTI));
 }
 
+inline u32 cStageMap::getParamNum() const {
+    return mParamList.length();
+}
+
 inline void cStageMap::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStageMap::DTI)->memFree(p_addr);
 }

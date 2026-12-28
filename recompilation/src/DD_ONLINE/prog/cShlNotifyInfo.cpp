@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlNotifyInfo::getDTI() const {
-    return cShlNotifyInfo::DTI;
+inline cShlNotifyInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShlNotifyInfo::MyDTI cShlNotifyInfo::DTI("cShlNotifyInfo", &::MtObject::DTI, 64ul, 0u, 0u);
+
+MtObject* cShlNotifyInfo::MyDTI::newInstance() const {
+    return new (16u) cShlNotifyInfo;
 }
 
 cShlNotifyInfo::cShlNotifyInfo() {
@@ -45,11 +49,7 @@ void cShlNotifyInfo::createParam(cHitInfo* pHitInfo) {
     this->mHitPos = pHitInfo->mHitPos;
 }
 
-inline cShlNotifyInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShlNotifyInfo::MyDTI cShlNotifyInfo::DTI("cShlNotifyInfo", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* cShlNotifyInfo::MyDTI::newInstance() const {
-    return new (16u) cShlNotifyInfo;
+const MtDTI& cShlNotifyInfo::getDTI() const {
+    return cShlNotifyInfo::DTI;
 }
 

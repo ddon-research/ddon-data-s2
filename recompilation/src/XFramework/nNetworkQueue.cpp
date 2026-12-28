@@ -17,52 +17,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetwork::BlockBuffer::getDTI() const {
-    return nNetwork::BlockBuffer::DTI;
-}
-
-nNetwork::BlockBuffer::~BlockBuffer() {
-    mHead = mTail;
-    adjust(0u);
-}
-
-void nNetwork::BlockBuffer::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "mBlockMax", &mBlockMax, 1u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Length", reinterpret_cast<MT_MFUNC>(&::nNetwork::BlockBuffer::length), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-void nNetwork::BlockBuffer::init(nNetwork::BlockPool* pool, u32 block_max, void* * block_list) {
-    mpPool = pool;
-    mBlockMax = block_max;
-    mBlockList = block_list;
-    if (mBlockList == nullptr) {
-        mBlockList = static_cast<void**>(mpPool->allocate());
-        mBlockMax = BlockPool::BLOCK_SIZE / sizeof(void*);
-    }
-    for (u32 i = 0; i < mBlockMax; i++) {
-        mBlockList[i] = nullptr;
-    }
-}
-
-u32 nNetwork::BlockBuffer::length() const {
-    return (((mBlockMax * 1024u) + mTail) - mHead) % (mBlockMax * 1024u);
-}
-
-bool nNetwork::BlockBuffer::empty() const {
-    return mHead == mTail;
-}
-
-__attribute__((weak)) bool nNetwork::BlockBuffer::adjust(u32 data_size) {
-    DDON_STUB("nNetwork::BlockBuffer::adjust")
-    return {};
-}
-
-MtObject* nNetwork::BlockBuffer::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::BlockBuffer;
-}
-
-const MtDTI& nNetwork::BlockPool::getDTI() const {
-    return nNetwork::BlockPool::DTI;
+MtObject* nNetwork::BlockPool::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::BlockPool;
 }
 
 nNetwork::BlockPool::BlockPool() {
@@ -82,6 +38,20 @@ nNetwork::BlockPool::~BlockPool() {
     }
 }
 
+void nNetwork::BlockPool::final() {
+    if (mAutoFree) {
+        mpPoolAllocator->memFree(mpPool);
+    }
+    mpPool = nullptr;
+    mAutoFree = false;
+    mHead = 0;
+    mTail = 0;
+    mPoolSize = 0;
+    mPoolCount = 0;
+    mpBlock = nullptr;
+    mpPoolAllocator = nullptr;
+}
+
 void nNetwork::BlockPool::createProperty(MtPropertyList& s) {
 }
 
@@ -95,20 +65,6 @@ void nNetwork::BlockPool::init(MtAllocator* alloc, u32 pool_size) {
         mpPoolAllocator = alloc;
         mAutoFree = true;
     }
-}
-
-void nNetwork::BlockPool::final() {
-    if (mAutoFree) {
-        mpPoolAllocator->memFree(mpPool);
-    }
-    mpPool = nullptr;
-    mAutoFree = false;
-    mHead = 0;
-    mTail = 0;
-    mPoolSize = 0;
-    mPoolCount = 0;
-    mpBlock = nullptr;
-    mpPoolAllocator = nullptr;
 }
 
 void* nNetwork::BlockPool::allocate() {
@@ -130,12 +86,91 @@ void nNetwork::BlockPool::free(void* pblock) {
     mTail = (mTail + 1) % mPoolCount;
 }
 
-MtObject* nNetwork::BlockPool::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::BlockPool;
+MtObject* nNetwork::BlockBuffer::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::BlockBuffer;
 }
 
-const MtDTI& nNetwork::BlockQueue::getDTI() const {
-    return nNetwork::BlockQueue::DTI;
+nNetwork::BlockBuffer::~BlockBuffer() {
+    mHead = mTail;
+    adjust(0u);
+}
+
+void nNetwork::BlockBuffer::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mBlockMax", &mBlockMax, 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Length", reinterpret_cast<MT_MFUNC>(&::nNetwork::BlockBuffer::length), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+u32 nNetwork::BlockBuffer::length() const {
+    return (((mBlockMax * 1024u) + mTail) - mHead) % (mBlockMax * 1024u);
+}
+
+void nNetwork::BlockBuffer::init(nNetwork::BlockPool* pool, u32 block_max, void* * block_list) {
+    mpPool = pool;
+    mBlockMax = block_max;
+    mBlockList = block_list;
+    if (mBlockList == nullptr) {
+        mBlockList = static_cast<void**>(mpPool->allocate());
+        mBlockMax = BlockPool::BLOCK_SIZE / sizeof(void*);
+    }
+    for (u32 i = 0; i < mBlockMax; i++) {
+        mBlockList[i] = nullptr;
+    }
+}
+
+bool nNetwork::BlockBuffer::adjust(u32 data_size) {
+    if (mBlockMax == 0) {
+        return false;
+    }
+    u32 newhead = (mHead / BlockPool::BLOCK_SIZE) % mBlockMax;
+    u32 newtail = mBlockTail;
+    if (data_size != 0) {
+        u32 blocknum = (length() + data_size) / BlockPool::BLOCK_SIZE + 2;
+        if (mBlockMax <= blocknum) {
+            return false;
+        }
+        if (mBlockList[((mTail + data_size) / BlockPool::BLOCK_SIZE) % mBlockMax] == nullptr) {
+            newtail = ((mTail + data_size) / BlockPool::BLOCK_SIZE + 1) % mBlockMax;
+        }
+    }
+    for (; newtail != mBlockTail; mBlockTail = (mBlockTail + 1) % mBlockMax) {
+            if (mBlockHead == newhead) {
+                void* block = mpPool->allocate();
+                if (block == nullptr) {
+                    return false;
+                }
+                mBlockList[mBlockTail] = block;
+            } else {
+                void* temp = mBlockList[mBlockHead];
+                mBlockList[mBlockHead] = nullptr;
+                mBlockList[mBlockTail] = temp;
+                mBlockHead = (mBlockHead + 1) % mBlockMax;
+            }
+    }
+    while (mBlockHead != newhead) {
+        mpPool->free(mBlockList[mBlockHead]);
+        mBlockList[mBlockHead] = nullptr;
+        mBlockHead = (mBlockHead + 1) % mBlockMax;
+    }
+    if (data_size == 0 && mHead == mTail) {
+        while (mBlockList[mBlockHead] != nullptr) {
+            mpPool->free(mBlockList[mBlockHead]);
+            mBlockList[mBlockHead] = nullptr;
+            mBlockHead = (mBlockHead + 1) % mBlockMax;
+        }
+        mBlockHead = 0;
+        mBlockTail = 0;
+        mHead = 0;
+        mTail = 0;
+    }
+    return true;
+}
+
+bool nNetwork::BlockBuffer::empty() const {
+    return mHead == mTail;
+}
+
+MtObject* nNetwork::BlockQueue::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::BlockQueue;
 }
 
 void nNetwork::BlockQueue::operator delete(void* p_addr) {
@@ -171,6 +206,10 @@ bool nNetwork::BlockQueue::push(const void* data_ptr, u32 data_size) {
     return true;
 }
 
+bool nNetwork::BlockQueue::adjust(u32 total, u32 num) {
+    return this->::nNetwork::BlockBuffer::adjust(total + (num * 4u));
+}
+
 bool nNetwork::BlockQueue::shift(void* data_ptr, u32& data_size) {
     if (mCount == 0) {
         return false;
@@ -190,11 +229,6 @@ bool nNetwork::BlockQueue::shift(void* data_ptr, u32& data_size) {
     sceAtomicDecrement32(&mCount);
     mIndex = -1;
     return true;
-}
-
-__attribute__((weak)) bool nNetwork::BlockQueue::shift() {
-    DDON_STUB("nNetwork::BlockQueue::shift")
-    return {};
 }
 
 s32 nNetwork::BlockQueue::seek(u32 index) {
@@ -231,6 +265,19 @@ bool nNetwork::BlockQueue::peek(void* data_ptr, u32& data_size) const {
     return true;
 }
 
+bool nNetwork::BlockQueue::shift() {
+    u32 data_size;
+    if (mCount == 0) {
+        return false;
+    }
+    seek(0);
+    BlockBuffer::shift(&data_size, sizeof(data_size));
+    BlockBuffer::shift(nullptr, data_size);
+    sceAtomicDecrement32(&mCount);
+    mIndex = -1;
+    return true;
+}
+
 bool nNetwork::BlockQueue::peek(MtStream& stream) const {
     if (mIndex < 0) {
         return false;
@@ -252,10 +299,6 @@ bool nNetwork::BlockQueue::overwrite(const void* data_ptr, u32& data_size) {
     return true;
 }
 
-bool nNetwork::BlockQueue::adjust(u32 total, u32 num) {
-    return this->::nNetwork::BlockBuffer::adjust(total + (num * 4u));
-}
-
 void nNetwork::BlockQueue::clear() {
     mCount = 0;
     mIndex = -1;
@@ -264,8 +307,16 @@ void nNetwork::BlockQueue::clear() {
     this->::nNetwork::BlockBuffer::adjust(0u);
 }
 
-MtObject* nNetwork::BlockQueue::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::BlockQueue;
+const MtDTI& nNetwork::BlockBuffer::getDTI() const {
+    return nNetwork::BlockBuffer::DTI;
+}
+
+const MtDTI& nNetwork::BlockPool::getDTI() const {
+    return nNetwork::BlockPool::DTI;
+}
+
+const MtDTI& nNetwork::BlockQueue::getDTI() const {
+    return nNetwork::BlockQueue::DTI;
 }
 
 inline nNetwork::BlockPool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -304,8 +355,8 @@ inline void nNetwork::BlockBuffer::read(void* data_ptr, u32 data_size, u32 seek)
         }
         memcpy(data_ptr, src + offset, size);
         data_ptr = static_cast<unsigned char*>(data_ptr) + size;
-        seek += size;
         data_size -= size;
+        seek += size;
     }
 }
 
@@ -326,7 +377,8 @@ inline void nNetwork::BlockBuffer::read(MtStream& stream, u32 data_size, u32 see
 
 inline bool nNetwork::BlockBuffer::shift(void* data_ptr, u32 data_size) {
     // unproven
-    if (length() < data_size) {
+    u32 max_length = mBlockMax * 1024;
+    if ((mTail + max_length - mHead) % max_length < data_size) {
         return false;
     }
     if (data_ptr != nullptr) {

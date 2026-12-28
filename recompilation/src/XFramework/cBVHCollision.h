@@ -25,6 +25,7 @@ class MtMatrix;
 class MtRay;
 class MtRayY;
 namespace nCollisionUtil { struct LoadBuffer; }
+class uDynamicSbc;
 
 // Declarations
 class cBVHCollision;
@@ -47,6 +48,7 @@ using u8 = unsigned char;
 
 class cBVHCollision : public MtObject
 {
+    friend class uDynamicSbc;
 public:
     enum
     {
@@ -458,10 +460,254 @@ inline void cBVHCollision::NodeBinaryBasic::operator delete[](void* padr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtCollision.h"
+#include "../MT/MtGeomAABB.h"
+#include "../MT/MtGeomLineSegment.h"
+#include "../MT/MtGeomRay.h"
+#include "../MT/MtGeometry3D.h"
 #include "../MT/MtMemoryAllocator.h"
+
+template <unsigned int GEOM_TYPE, bool FLG_HITEND>
+u32 cBVHCollision::traverseQuadCore(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, const u32 ThreadIndex) {
+    if (ThreadIndex >= 19) {
+        return traverseQuadCore_Recurcive<GEOM_TYPE, FLG_HITEND>(mpRootNodeQuad, TraverseConvex, pOwner, pCallback, CallbackParam);
+    }
+    __builtin_prefetch(mpRootNodeQuad);
+    TraverseStack* pRootStack = mpTraverseStack[mTraverseStackNest[ThreadIndex]++][ThreadIndex];
+    u32 StackNum = 0;
+    u32 ret = 0;
+    const bool FlgHitEnd = FLG_HITEND;
+    TraverseStack NowStack;
+    pRootStack[StackNum++].initializeQuad<GEOM_TYPE>(mpRootNodeQuad, TraverseConvex);
+    do {
+        NowStack.copy(pRootStack[--StackNum]);
+        const NodeQuad& NowNode = *NowStack.getRegistNode<NodeQuad>(TraverseStack::eNODE_ID_COMMON);
+        if (NowStack.aFlgHitAll.getElem(CHILD_ID_OPT_LEFT_L) != 0) {
+            const u32 ChildIndex = NowNode.getChildIndex(CHILD_ID_OPT_LEFT_L);
+            const u8 FlgNodeEnable = NowStack.aFlgNode[CHILD_ID_OPT_LEFT_L];
+            const u8 FlgLeafEnable = NowStack.aFlgLeaf[CHILD_ID_OPT_LEFT_L];
+            if (FlgNodeEnable) {
+                __builtin_prefetch(&mpRootNodeQuad[ChildIndex]);
+                TraverseStack& StackNew = pRootStack[StackNum++];
+                StackNew.initializeQuad<GEOM_TYPE>(&mpRootNodeQuad[ChildIndex], TraverseConvex);
+            } else if (FlgLeafEnable) {
+                ret |= (pOwner->*pCallback)(CallbackParam, ChildIndex, 0);
+                if (FlgHitEnd && ret != 0) {
+                    mTraverseStackNest[ThreadIndex]--;
+                    return ret;
+                }
+            }
+        }
+        if (NowStack.aFlgHitAll.getElem(CHILD_ID_OPT_LEFT_R) != 0) {
+            const u32 ChildIndex = NowNode.getChildIndex(CHILD_ID_OPT_LEFT_R);
+            const u8 FlgNodeEnable = NowStack.aFlgNode[CHILD_ID_OPT_LEFT_R];
+            const u8 FlgLeafEnable = NowStack.aFlgLeaf[CHILD_ID_OPT_LEFT_R];
+            if (FlgNodeEnable) {
+                __builtin_prefetch(&mpRootNodeQuad[ChildIndex]);
+                TraverseStack& StackNew = pRootStack[StackNum++];
+                StackNew.initializeQuad<GEOM_TYPE>(&mpRootNodeQuad[ChildIndex], TraverseConvex);
+            } else if (FlgLeafEnable) {
+                ret |= (pOwner->*pCallback)(CallbackParam, ChildIndex, 0);
+                if (FlgHitEnd && ret != 0) {
+                    mTraverseStackNest[ThreadIndex]--;
+                    return ret;
+                }
+            }
+        }
+        if (NowStack.aFlgHitAll.getElem(CHILD_ID_OPT_RIGHT_L) != 0) {
+            const u32 ChildIndex = NowNode.getChildIndex(CHILD_ID_OPT_RIGHT_L);
+            const u8 FlgNodeEnable = NowStack.aFlgNode[CHILD_ID_OPT_RIGHT_L];
+            const u8 FlgLeafEnable = NowStack.aFlgLeaf[CHILD_ID_OPT_RIGHT_L];
+            if (FlgNodeEnable) {
+                __builtin_prefetch(&mpRootNodeQuad[ChildIndex]);
+                TraverseStack& StackNew = pRootStack[StackNum++];
+                StackNew.initializeQuad<GEOM_TYPE>(&mpRootNodeQuad[ChildIndex], TraverseConvex);
+            } else if (FlgLeafEnable) {
+                ret |= (pOwner->*pCallback)(CallbackParam, ChildIndex, 0);
+                if (FlgHitEnd && ret != 0) {
+                    mTraverseStackNest[ThreadIndex]--;
+                    return ret;
+                }
+            }
+        }
+        if (NowStack.aFlgHitAll.getElem(CHILD_ID_OPT_RIGHT_R) != 0) {
+            const u32 ChildIndex = NowNode.getChildIndex(CHILD_ID_OPT_RIGHT_R);
+            const u8 FlgNodeEnable = NowStack.aFlgNode[CHILD_ID_OPT_RIGHT_R];
+            const u8 FlgLeafEnable = NowStack.aFlgLeaf[CHILD_ID_OPT_RIGHT_R];
+            if (FlgNodeEnable) {
+                __builtin_prefetch(&mpRootNodeQuad[ChildIndex]);
+                TraverseStack& StackNew = pRootStack[StackNum++];
+                StackNew.initializeQuad<GEOM_TYPE>(&mpRootNodeQuad[ChildIndex], TraverseConvex);
+            } else if (FlgLeafEnable) {
+                ret |= (pOwner->*pCallback)(CallbackParam, ChildIndex, 0);
+                if (FlgHitEnd && ret != 0) {
+                    mTraverseStackNest[ThreadIndex]--;
+                    return ret;
+                }
+            }
+        }
+    } while (StackNum != 0);
+    mTraverseStackNest[ThreadIndex]--;
+    return ret;
+}
+
+template <unsigned int GEOM_TYPE, bool FLG_HITEND>
+u32 cBVHCollision::traverseQuadCore_Recurcive(cBVHCollision::NodeQuad* pNowNode, const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam) {
+    u32 ret = 0;
+    const bool FlgHitEnd = FLG_HITEND;
+    TraverseStack NowStack;
+    NowStack.initializeQuad<GEOM_TYPE>(pNowNode, TraverseConvex);
+    for (u32 i = 0; i < CHILD_ID_OPT_NUM; i++) {
+        if (NowStack.aFlgHitAll.getElem(i) != 0) {
+            const u32 ChildIndex = NowStack.getRegistNode<NodeQuad>(TraverseStack::eNODE_ID_COMMON)->getChildIndex(i);
+            const u8 FlgLeafEnable = NowStack.aFlgLeaf[i];
+            const u8 FlgNodeEnable = NowStack.aFlgNode[i];
+            if (FlgNodeEnable) {
+                ret |= traverseQuadCore_Recurcive<GEOM_TYPE, FLG_HITEND>(&mpRootNodeQuad[ChildIndex], TraverseConvex, pOwner, pCallback, CallbackParam);
+                if (FlgHitEnd && ret != 0) {
+                    return ret;
+                }
+            } else if (FlgLeafEnable) {
+                ret |= (pOwner->*pCallback)(CallbackParam, ChildIndex, 0);
+                if (FlgHitEnd && ret != 0) {
+                    return ret;
+                }
+            }
+        }
+    }
+    return ret;
+}
+
+template <unsigned int GEOM_TYPE, bool FLG_HITEND>
+u32 cBVHCollision::traverseBinaryCore(const MtGeometry& TraverseConvex, MtObject* pOwner, nCollision::TRAVERSE_CALLBACK pCallback, uintptr CallbackParam, const u32 ThreadIndex) {
+    const u32 GeometryType = GEOM_TYPE;
+    if (GeometryType == MtGeometry::TYPE_AABB) {
+        if (!MtCollision::intersect(getRootAABB(), static_cast<const MtGeomAABB&>(TraverseConvex).mAABB)) {
+            return 0;
+        }
+    } else if (GeometryType == MtGeometry::TYPE_LINESEGMENT) {
+        if (!MtCollision::intersect(getRootAABB(), static_cast<const MtGeomLineSegment&>(TraverseConvex).mLineSegment)) {
+            return 0;
+        }
+    } else {
+        if (!TraverseConvex.isIntersect(getRootAABB())) {
+            return 0;
+        }
+    }
+    if (mpBuildOnlineWork == nullptr) {
+        return 0;
+    }
+    TraverseStack* pRootStack = mpTraverseStack[mTraverseStackNest[ThreadIndex]++][ThreadIndex];
+    u32 StackNum = 0;
+    u32 ret = 0;
+    u32 c = 0;
+    const bool FlgHitEnd = FLG_HITEND;
+    const bool FlgEnableLeafAABB = mpBuildOnlineWork->mpLocalAABB != nullptr;
+    pRootStack[StackNum++].initializeBinary<GEOM_TYPE>(mpRootNodeBinary, TraverseConvex);
+    do {
+        TraverseStack NowStack = pRootStack[--StackNum];
+        const NodeBinaryBasic& NowNode = *NowStack.getRegistNode<NodeBinaryBasic>(TraverseStack::eNODE_ID_COMMON);
+        for (c = 0; c < CHILD_ID_NUM; c++) {
+            if (NowStack.aFlgHit[c]) {
+                if (NowStack.aFlgNode[c]) {
+                    TraverseStack& StackNew = pRootStack[StackNum++];
+                    StackNew.initializeBinary<GEOM_TYPE>(NowNode.getNodePtr(c), TraverseConvex);
+                } else if (NowStack.aFlgLeaf[c]) {
+                    const u32 ChildIndex = NowNode.getChildIndex(c);
+                    if (FlgEnableLeafAABB) {
+                        if (!TraverseConvex.isIntersect(mpBuildOnlineWork->mpLocalAABB[ChildIndex])) {
+                            continue;
+                        }
+                    }
+                    const u32 NowRet = (pOwner->*pCallback)(CallbackParam, ChildIndex, 0);
+                    ret |= NowRet;
+                    if (FlgHitEnd && ret != 0) {
+                        return ret;
+                    }
+                }
+            }
+        }
+    } while (StackNum != 0);
+    mTraverseStackNest[ThreadIndex]--;
+    return ret;
+}
+
+template <typename CAST_TYPE>
+CAST_TYPE* cBVHCollision::TraverseStack::getRegistNode(cBVHCollision::TraverseStack::EREGIST_NODE_ID NodeID) {
+    return static_cast<CAST_TYPE*>(pRegistNodePtr[NodeID]);
+}
+
+template <unsigned int GEOM_TYPE>
+void cBVHCollision::TraverseStack::initializeQuad(cBVHCollision::NodeQuad* _pNodeOpt, const MtGeometry& TraverseConvex) {
+    if (GEOM_TYPE == MtGeometry::TYPE_RAY_Y) {
+        aFlgHitAll = _pNodeOpt->isIntersectRayYAll(static_cast<const MtGeomRayY&>(TraverseConvex).mRayY);
+    } else if (GEOM_TYPE == MtGeometry::TYPE_RAY) {
+        aFlgHitAll = _pNodeOpt->isIntersectRayAll(static_cast<const MtGeomRay&>(TraverseConvex).mRay);
+    } else if (GEOM_TYPE == MtGeometry::TYPE_LINESEGMENT) {
+        aFlgHitAll = _pNodeOpt->isIntersectLSAll(static_cast<const MtGeomLineSegment&>(TraverseConvex).mLineSegment);
+    } else {
+        aFlgHitAll = _pNodeOpt->isIntersectAABBAll(static_cast<const MtGeomAABB&>(TraverseConvex).mAABB);
+    }
+    pRegistNodePtr[eNODE_ID_COMMON] = _pNodeOpt;
+    aFlgLeafAll = _pNodeOpt->isRegistLeafAll();
+    aFlgNodeAll = _pNodeOpt->isRegistNodeAll();
+}
+
+template <unsigned int GEOM_TYPE>
+void cBVHCollision::TraverseStack::initializeBinary(cBVHCollision::NodeBinaryBasic* _pNode, const MtGeometry& TraverseConvex) {
+    pRegistNodePtr[eNODE_ID_COMMON] = _pNode;
+    aFlgLeaf[CHILD_ID_LEFT] = _pNode->isRegistedLeaf(CHILD_ID_LEFT);
+    aFlgLeaf[CHILD_ID_RIGHT] = _pNode->isRegistedLeaf(CHILD_ID_RIGHT);
+    aFlgNode[CHILD_ID_LEFT] = _pNode->isRegistedNode(CHILD_ID_LEFT);
+    aFlgNode[CHILD_ID_RIGHT] = _pNode->isRegistedNode(CHILD_ID_RIGHT);
+    bool hitLeft = true;
+    if (_pNode->isRegistedNode(CHILD_ID_LEFT)) {
+        const cBVHCollision::NodeBinaryBasic* child = _pNode->pChild[CHILD_ID_LEFT];
+        if (GEOM_TYPE == MtGeometry::TYPE_AABB) {
+            hitLeft = MtCollision::intersect(child->getAABB(), static_cast<const MtGeomAABB&>(TraverseConvex).mAABB);
+        } else if (GEOM_TYPE == MtGeometry::TYPE_LINESEGMENT) {
+            hitLeft = MtCollision::intersect(child->getAABB(), static_cast<const MtGeomLineSegment&>(TraverseConvex).mLineSegment);
+        } else {
+            hitLeft = TraverseConvex.isIntersect(child->getAABB());
+        }
+    }
+    aFlgHit[CHILD_ID_LEFT] = hitLeft;
+    bool hitRight = true;
+    if (_pNode->isRegistedNode(CHILD_ID_RIGHT)) {
+        const cBVHCollision::NodeBinaryBasic* child = _pNode->pChild[CHILD_ID_RIGHT];
+        if (GEOM_TYPE == MtGeometry::TYPE_AABB) {
+            hitRight = MtCollision::intersect(child->getAABB(), static_cast<const MtGeomAABB&>(TraverseConvex).mAABB);
+        } else if (GEOM_TYPE == MtGeometry::TYPE_LINESEGMENT) {
+            hitRight = MtCollision::intersect(child->getAABB(), static_cast<const MtGeomLineSegment&>(TraverseConvex).mLineSegment);
+        } else {
+            hitRight = TraverseConvex.isIntersect(child->getAABB());
+        }
+    }
+    aFlgHit[CHILD_ID_RIGHT] = hitRight;
+}
+
+inline MtAllocator* cBVHCollision::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline const MtAABB& cBVHCollision::getRootAABB() const {
+    // unproven
+    return mHeader.getBoundingAABB();
+}
+
+inline void* cBVHCollision::memAlloc(u32 size) {
+    // unproven
+    return getAllocator()->memAlloc(size, 16);
+}
 
 inline void cBVHCollision::memFree(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cBVHCollision::DTI)->memFree(p_addr);
+}
+
+inline const MtAABB& cBVHCollision::Header::getBoundingAABB() const {
+    // unproven
+    return aabb;
 }
 
 inline cBVHCollision::NodeBinaryBasic::NodeBinaryBasic() {
@@ -472,9 +718,47 @@ inline cBVHCollision::NodeBinaryBasic::NodeBinaryBasic() {
     pChild[1] = nullptr;
 }
 
+inline const MtAABB& cBVHCollision::NodeBinaryBasic::getAABB() const {
+    // unproven
+    return ThisAABB;
+}
+
+inline u16 cBVHCollision::NodeBinaryBasic::getChildIndex(u32 cid) const {
+    // unproven
+    return NodeCommon.getChildIndex(cid);
+}
+
+inline cBVHCollision::NodeBinaryBasic* cBVHCollision::NodeBinaryBasic::getNodePtr(u32 cid) const {
+    // unproven
+    return pChild[cid];
+}
+
+inline u8 cBVHCollision::NodeBinaryBasic::isRegistedLeaf(u32 cid) const {
+    // unproven
+    return NodeCommon.isRegistedLeaf(cid);
+}
+
+inline u8 cBVHCollision::NodeBinaryBasic::isRegistedNode(u32 cid) const {
+    // unproven
+    return NodeCommon.isRegistedNode(cid);
+}
+
 inline void* cBVHCollision::NodeBinaryBasic::operator new[](size_t sz) {
     // unproven
     return MtMemory::getAllocator(12)->memAlloc(sz, 16);
+}
+
+inline void cBVHCollision::NodeBinaryBasic::registLeaf(u16 LeafIndex, u32 cid) {
+    NodeCommon.registLeaf(LeafIndex, cid);
+}
+
+inline void cBVHCollision::NodeBinaryBasic::registNode(cBVHCollision::NodeBinaryBasic* pSet, u32 cid) {
+    pChild[cid] = pSet;
+    NodeCommon.registNode(0, cid);
+}
+
+inline void cBVHCollision::NodeBinaryBasic::setAABB(const MtAABB& aabb) {
+    ThisAABB = aabb;
 }
 
 inline cBVHCollision::NodeBinaryCommon::NodeBinaryCommon() {
@@ -484,13 +768,67 @@ inline cBVHCollision::NodeBinaryCommon::NodeBinaryCommon() {
     Status = 0;
 }
 
+inline u16 cBVHCollision::NodeBinaryCommon::getChildIndex(u32 cid) const {
+    // unproven
+    return ChildIndex[cid];
+}
+
+inline u8 cBVHCollision::NodeBinaryCommon::isRegistedLeaf(u32 cid) const {
+    // unproven
+    return Status & (4 << cid);
+}
+
+inline u8 cBVHCollision::NodeBinaryCommon::isRegistedNode(u32 cid) const {
+    // unproven
+    return Status & (1 << cid);
+}
+
+inline void cBVHCollision::NodeBinaryCommon::registLeaf(u16 LeafIndex, u32 cid) {
+    Status |= (4u << cid);
+    ChildIndex[cid] = LeafIndex;
+}
+
+inline void cBVHCollision::NodeBinaryCommon::registNode(u16 NodeIndex, u32 cid) {
+    Status |= (1u << cid);
+    ChildIndex[cid] = NodeIndex;
+}
+
+inline MtAABB cBVHCollision::NodeQuad::getChildAABB(u32 ChildIdx) const {
+    return NodeAABB.getAABB(ChildIdx);
+}
+
+inline u16 cBVHCollision::NodeQuadBase::getChildIndex(u32 cid) const {
+    // unproven
+    return ChildIndex[cid];
+}
+
 inline u8 cBVHCollision::NodeQuadBase::isRegistAny(u32 cid) const {
     return Status & (0x11 << cid);
+}
+
+inline u32 cBVHCollision::NodeQuadBase::isRegistLeafAll() const {
+    // unproven
+    return StatusU32 & 0x80402010;
+}
+
+inline u32 cBVHCollision::NodeQuadBase::isRegistNodeAll() const {
+    // unproven
+    return StatusU32 & 0x08040201;
+}
+
+inline cBVHCollision::TraverseStack& cBVHCollision::TraverseStack::copy(cBVHCollision::TraverseStack& src) {
+    // unproven
+    __builtin_memcpy(this, &src, sizeof(*this));
+    return *this;
 }
 
 inline void* cBVHCollision::TraverseStack::operator new[](size_t sz) {
     // unproven
     return MtMemory::getAllocator(13)->memAlloc(sz, 16);
+}
+
+inline void cBVHCollision::cWorkBuildOnlineFast::memFree(void* padr) {
+    ::MtMemoryAllocator::getAllocator(::cBVHCollision::cWorkBuildOnlineFast::DTI)->memFree(padr);
 }
 
 inline void cBVHCollision::operator delete(void* p_addr) {

@@ -294,6 +294,27 @@ inline void cpInput::cRendaInfo::init() {
     mDecisionType = DEC_NONE;
 }
 
+inline void cpInput::cRendaInfo::restartup(f32 TimeLimit, u32 now_count, u32 MaxCount, cpInput::unBtnInfo btnInfo, f32 TimerSpeed) {
+    init();
+    mIsActive = true;
+    mTimeLimit = TimeLimit;
+    mCountMax = MaxCount;
+    mCount = now_count;
+    mBtnInfo = btnInfo;
+    mTimerSpeed = TimerSpeed;
+    mTimer = mTimeLimit;
+}
+
+inline void cpInput::cRendaInfo::startup(f32 TimeLimit, u32 MaxCount, cpInput::unBtnInfo btnInfo, f32 TimerSpeed) {
+    init();
+    mIsActive = true;
+    mTimeLimit = TimeLimit;
+    mCountMax = MaxCount;
+    mBtnInfo = btnInfo;
+    mTimerSpeed = TimerSpeed;
+    mTimer = mTimeLimit;
+}
+
 inline MtAllocator* cpInput::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpInput::DTI);
 }

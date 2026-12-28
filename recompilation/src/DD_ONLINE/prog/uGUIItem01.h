@@ -707,6 +707,29 @@ inline void* uGUIShopItem::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sPlayerManager.h"
+
+inline bool uGUIBazaarItem::isCancel() const {
+    return mIsCancel;
+}
+
+inline bool uGUIBazaarItem::isDecide() const {
+    return mIsDecide;
+}
+
+inline u32 uGUIItemBase01::evExChange(MtObject* pCaller, MtObject* pData) {
+    callbackExchangeItem(this, pData);
+    setFlowId(8);
+    return 0;
+}
+
+inline u32 uGUIItemBase01::evSend(MtObject* pCaller, MtObject* pData) {
+    return _evSend(pCaller, pData, false, true);
+}
+
+inline MT_CTSTR uGUIItemBase01::getGMDParam(u32 id) {
+    return getGMDMsg(id, 1);
+}
 
 inline u32 uGUIItemBase01::getStartIndex() {
     u32 ret = 0;
@@ -716,12 +739,93 @@ inline u32 uGUIItemBase01::getStartIndex() {
     return ret;
 }
 
+inline uGUIItemBase01::STORAGE_COURSE_STATE uGUIItemBase01::getStorageCourse(nItem::E_STORAGE_TYPE groupType) {
+    STORAGE_COURSE_STATE state = STORAGE_COURSE_STATE_NONE;
+    switch (groupType) {
+    case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
+        if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_STRAGE_EXTEND)) {
+            state = STORAGE_COURSE_STATE_USE;
+        } else {
+            state = STORAGE_COURSE_STATE_UNUSE;
+        }
+        break;
+    case nItem::STORAGE_TYPE_BAGGAGE_RENTAL01:
+    case nItem::STORAGE_TYPE_BAGGAGE_RENTAL02:
+        if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_BAGGAGE_RENTAL01)) {
+            state = STORAGE_COURSE_STATE_USE;
+        } else {
+            state = STORAGE_COURSE_STATE_UNUSE;
+        }
+        break;
+    default:
+        break;
+    }
+    return state;
+}
+
+inline nCharacterData::ITEM_BAG_TYPE uGUIItemBase01::getStorageType() {
+    // unproven
+    return mStorageType;
+}
+
 inline s32 uGUIItemBase01::getTabIdx() {
     return mpCtrlTab != nullptr ? mpCtrlTab->getCurrentPos() : 0;
 }
 
+inline bool uGUIItemBase01::isDisablePlStatusCore(nGUIItem::cItem* pItem) {
+    rItemList::rItemParam* prItemParam = pItem->getItemParam()->getItemParam();
+    if (cGUIUtility::IsItemEnableSeal(prItemParam) && sPlayerManager::getInstance()->isItemSealMyPlayer()) {
+        return true;
+    }
+    return false;
+}
+
+inline bool uGUIItemBase01::isMouseMode() {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isMouseMode() && mIsMouseOver;
+}
+
+inline void uGUIItemBase01::resetPutItem() {
+    sItemManager::cItemBag::ITEM_CATEGORY cat = getTab2Category();
+    for (u32 i = 0; i < mItemList.size(cat); i++) {
+        nGUIItem::cItem* pItem = mItemList.getItem(cat, i);
+        if (pItem != nullptr) {
+            pItem->setPut(true);
+        }
+    }
+}
+
 inline void uGUIItemBase01::setCheckMode(bool checkMode) {
     mCheckMode = checkMode;
+}
+
+inline void uGUIItemBase01::setCtrlFocus(u32 focusType) {
+    mCtrlFocus = focusType;
+}
+
+inline void uGUIItemBase01::setIsDetailCreate(bool b) {
+    mIsDetailCreate = b;
+}
+
+inline void uGUIItemBase01::setStorageType(nCharacterData::ITEM_BAG_TYPE bagType) {
+    mStorageType = bagType;
+}
+
+inline MtAllocator* uGUIItemKeyItem01::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIItemKeyItem01::DTI);
+}
+
+inline void* uGUIItemKeyItem01::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIItemKeyItem01::DTI.::MtDTI::getID());
+}
+
+inline uGUIItemKeyItem01::uGUIItemKeyItem01() : uGUIItemBase01(0) {
+    orBaseF(BASEF_USE_ITEM_INFO | BASEF_WINDOW | BASEF_AAM);
+    mSwitch = SW_KEY_ITEM;
+    setOpenSE(33);
+}
+
+inline bool uGUIShopItem::isSellWindowWakeup() {
+    return mIsSellWindowWakeup;
 }
 
 inline MtAllocator* uGUIBazaarItem::getAllocator() {

@@ -31,11 +31,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uMirage::usage() {
+inline uMirage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uMirage::MyDTI uMirage::DTI("uMirage", &::cUnit::DTI, 320ul, 0u, 0u);
+
+MtObject* uMirage::MyDTI::newInstance() const {
+    return new (16u) uMirage;
 }
 
-const MtDTI& uMirage::getDTI() const {
-    return uMirage::DTI;
+void uMirage::usage() {
 }
 
 uMirage::uMirage() : mNear(5000.0f), mFar(100000.0f), mMinAltitude(-50.0f), mMinThresholdAltitude(50.0f), mMaxThresholdAltitude(450.0f), mMaxAltitude(500.0f), mNoise(true), mpNoiseTexture(nullptr), mNoiseOffset(MtVector3::Zero), mNoiseDir(-MtVector4::AxisY), mCurrentOffset(MtVector3::Zero), mNoiseSpeed(0.005f), mNoiseScale(1.0f), mBias(0.02f), mBlurDispersion(5.0f), mRefraction(false), mRefractConst(-0.05f), mpRefractionMap(nullptr), mpRefractionDepthMap(nullptr), mpSectioningDepthMap(nullptr), mpBlurTemp(nullptr), mQuality(HI_QUALITY), mType(NONE), mDepthBlend(false), mDepth(200.0f), mpHeatDepth(nullptr), mpHeatModel(nullptr), mHeatHeight(100.0f), mHeatModelScl(1.0f, 1.0f, 1.0f), mHeatModelRot(0.0f, 0.0f, 0.0f), mHeatModelPos(0.0f, 0.0f, 0.0f), mDebug(false) {
@@ -75,14 +79,93 @@ uMirage::~uMirage() {
     }
 }
 
-__attribute__((weak)) void uMirage::move() {
-    DDON_STUB("uMirage::move")
-    /* stub */
+void uMirage::move() {
+    if (mNoise && mpNoiseTexture != nullptr) {
+        if (fabsf(mNoiseSpeed) > 0.0f) {
+                        MtVector3 dir = MtVector3(mNoiseDir.x, mNoiseDir.y, mNoiseDir.z) * mNoiseSpeed * getDeltaTime();
+                        mCurrentOffset = mCurrentOffset + dir;
+        } else {
+            mCurrentOffset = mNoiseOffset;
+        }
+        if (mCurrentOffset.x > 1.0f) {
+            mCurrentOffset.x = -1.0f;
+        } else if (mCurrentOffset.x < -1.0f) {
+            mCurrentOffset.x = 1.0f;
+        }
+        if (mCurrentOffset.y > 1.0f) {
+            mCurrentOffset.y = -1.0f;
+        } else if (mCurrentOffset.y < -1.0f) {
+            mCurrentOffset.y = 1.0f;
+        }
+        if (mCurrentOffset.z > 1.0f) {
+            mCurrentOffset.z = -1.0f;
+        } else if (mCurrentOffset.z < -1.0f) {
+            mCurrentOffset.z = 1.0f;
+        }
+    }
 }
 
 __attribute__((weak)) void uMirage::draw(cDraw* p_draw) {
     DDON_STUB("uMirage::draw")
     /* stub */
+}
+
+__attribute__((weak)) void uMirage::drawHeat(cDraw* p_draw, nDraw::PASS_TYPE type, u32 priority) {
+    DDON_STUB("uMirage::drawHeat")
+    /* stub */
+}
+
+void uMirage::drawSectioning(cDraw* p_draw, nDraw::PASS_TYPE type, u32 priority) {
+    if (mpRefractionMap == nullptr || mpRefractionDepthMap == nullptr || mpSectioningDepthMap == nullptr) {
+        return;
+    }
+    MtRect vp = p_draw->getViewport();
+    MtSize sz = p_draw->getRenderTargetSize();
+    vp.l = static_cast<s32>(static_cast<f32>(vp.l * mpRefractionMap->getWidth()) / sz.w);
+    vp.t = static_cast<s32>(static_cast<f32>(vp.t * mpRefractionMap->getHeight()) / sz.h);
+    vp.r = static_cast<s32>(static_cast<f32>(vp.r * mpRefractionMap->getWidth()) / sz.w);
+    vp.b = static_cast<s32>(static_cast<f32>(vp.b * mpRefractionMap->getHeight()) / sz.h);
+    p_draw->setDrawPass(type, false);
+    p_draw->setDrawPriority(priority);
+    p_draw->beginBranch(nDraw::MODE_REFRACTION, "Mirage Section");
+    p_draw->setDrawPass(nDraw::PASS_BEGIN, false);
+    p_draw->setDrawPriority(1);
+    sScene::getInstance()->setFogState(p_draw, 1);
+    p_draw->setRenderTarget(mpSectioningDepthMap->getRenderTargetView(0), mpRefractionDepthMap->mpDSView[0], 0, 0);
+    p_draw->clear(63, MtColorF(1.0f, 0.0f, 0.0f, 1.0f), 1.0f, 0);
+    p_draw->setViewport(vp);
+    p_draw->setAlphaTest(false, nDraw::CMP_ALWAYS, 0, true);
+    p_draw->setBlendState(389, MtColor::White);
+    p_draw->setRasterizerState(449);
+    p_draw->setDepthStencilState(444, 0);
+    p_draw->setInputLayout(0x02aa4063, 0);
+    p_draw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
+    p_draw->setTechnique(0xa401cb45, 1, 0);
+    p_draw->beginDraw();
+    MirageVertex* vertices = static_cast<MirageVertex*>(p_draw->drawUP(4, sizeof(MirageVertex)));
+    if (vertices != nullptr) {
+        vertices[0].position = MtFloat3(-1.0f, 1.0f, mNear);
+        vertices[0].texcoord0 = MtFloat2::Zero;
+        vertices[1].position = MtFloat3(-1.0f, -1.0f, mNear);
+        vertices[1].texcoord0 = MtFloat2::Zero;
+        vertices[2].position = MtFloat3(1.0f, 1.0f, mNear);
+        vertices[2].texcoord0 = MtFloat2::Zero;
+        vertices[3].position = MtFloat3(1.0f, -1.0f, mNear);
+        vertices[3].texcoord0 = MtFloat2::Zero;
+    }
+    p_draw->endDraw();
+    p_draw->setRenderTarget(mpRefractionMap->getRenderTargetView(0), mpRefractionDepthMap->mpDSView[0], 0, 0);
+    p_draw->clear(63, MtColorF::One, 1.0f, 0);
+    p_draw->setViewport(vp);
+    p_draw->setFunction(0xce45a5e2, 0x9df);
+    p_draw->setTexture(0x797843ce, mpSectioningDepthMap);
+    sUnit::getInstance()->draw(p_draw);
+    p_draw->setDrawPass(nDraw::PASS_FILTER, false);
+    p_draw->setDrawPriority(1);
+    if (mType == BLURRED) {
+        drawBlur(p_draw, mpRefractionMap);
+    }
+    p_draw->endBranch();
 }
 
 MtUI* uMirage::createUI(MtProperty& prop) {
@@ -176,26 +259,12 @@ void uMirage::setHeatModel(rModel* p_model) {
     p_model->addRef();
 }
 
-__attribute__((weak)) void uMirage::drawSectioning(cDraw* p_draw, nDraw::PASS_TYPE type, u32 priority) {
-    DDON_STUB("uMirage::drawSectioning")
-    /* stub */
-}
-
 __attribute__((weak)) void uMirage::drawBlur(cDraw* p_draw, nDraw::Texture* p_tex) {
     DDON_STUB("uMirage::drawBlur")
     /* stub */
 }
 
-__attribute__((weak)) void uMirage::drawHeat(cDraw* p_draw, nDraw::PASS_TYPE type, u32 priority) {
-    DDON_STUB("uMirage::drawHeat")
-    /* stub */
-}
-
-inline uMirage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uMirage::MyDTI uMirage::DTI("uMirage", &::cUnit::DTI, 320ul, 0u, 0u);
-
-MtObject* uMirage::MyDTI::newInstance() const {
-    return new (16u) uMirage;
+const MtDTI& uMirage::getDTI() const {
+    return uMirage::DTI;
 }
 

@@ -34,8 +34,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rGUI::getDTI() const {
-    return rGUI::DTI;
+inline rGUI::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGUI::MyDTI rGUI::DTI("rGUI", &::cResource::DTI, 248ul, 0u, 0u);
+
+MtObject* rGUI::MyDTI::newInstance() const {
+    return new (16u) rGUI;
 }
 
 rGUI::~rGUI() {
@@ -293,6 +297,30 @@ bool rGUI::loadEnd() {
         return true;
 }
 
+nGUI::ANIMATION* rGUI::getAnimation(u32 id) const {
+    nGUI::ANIMATION* prAnimation = getAnimationAdrs();
+    for (u32 i = 0; i < getAnimationNum(); i++, prAnimation++) {
+        if (prAnimation->id == id) {
+            return prAnimation;
+        }
+    }
+    return nullptr;
+}
+
+nGUI::GUIRESOURCE* rGUI::getGUIResourceFromId(u32 id) const {
+    nGUI::GUIRESOURCE* pGUIResource = mpHeader->pGUIResource;
+    if (pGUIResource == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < mpHeader->guiResourceNum; i++) {
+        if (pGUIResource->id == id) {
+            return pGUIResource;
+        }
+        pGUIResource++;
+    }
+    return nullptr;
+}
+
 bool rGUI::save(MtStream& out) {
     return false;
 }
@@ -329,8 +357,36 @@ void rGUI::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mObjRootNeedSetObjectBufferSize", &mObjRootNeedSetObjectBufferSize, 3u, 0u);
 }
 
-MT_CTSTR rGUI::getExt() const {
-    return "gui";
+bool rGUI::isUseAlphaMask() const {
+    return static_cast<bool>(mAttr & 1u);
+}
+
+void rGUI::setUseAlphaMask(bool e) {
+    mAttr = !e ? (mAttr & 0xFFFFFFFEu) : (mAttr | 1u);
+}
+
+static auto ddon_emit_0x01b9dd40 __attribute__((used)) = &rGUI::getBaseZ;
+
+void rGUI::setBaseZ(u32 type) {
+    mBaseZ = type;
+}
+
+static auto ddon_emit_0x01b9dd70 __attribute__((used)) = &rGUI::getFramerateMode;
+
+static auto ddon_emit_0x01b9dd80 __attribute__((used)) = &rGUI::setFramerateMode;
+
+static auto ddon_emit_0x01b9dda0 __attribute__((used)) = &rGUI::getLanguageSettingNo;
+
+void rGUI::setLanguageSettingNo(u32 v) {
+    mLanguageSettingNo = v;
+}
+
+bool rGUI::is3D() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 120)) & 2) >> 1);
+}
+
+void rGUI::set3D(bool e) {
+    mAttr = !e ? (mAttr & 0xFFFFFFFDu) : (mAttr | 2u);
 }
 
 void rGUI::clear() {
@@ -829,255 +885,6 @@ bool rGUI::setData() {
     return true;
 }
 
-static auto ddon_emit_0x01b9dd40 __attribute__((used)) = &rGUI::getBaseZ;
-
-static auto ddon_emit_0x01b9dda0 __attribute__((used)) = &rGUI::getLanguageSettingNo;
-
-t64 rGUI::getUpdateTime2() const {
-    return mpHeader->updateTime;
-}
-
-nGUI::ANIMATION* rGUI::getAnimation(u32 id) const {
-    // Approximate from the ELF
-    u32 v0_0 = mpHeader->animationNum;
-    if (v0_0 != 0) {
-        unsigned int i0_1 = 0;
-        for (nGUI::ANIMATION* p0_2 = mpHeader->pAnimation;;) {
-            if (p0_2->id == id) {
-                return p0_2;
-            } else {
-                if ((i0_1 + 1u) < v0_0) {
-                    i0_1 += 1u;
-                    p0_2 += 1;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    return nullptr;
-}
-
-nGUI::TEXTURE* rGUI::getTextureFromId(u32 id) const {
-    nGUI::TEXTURE* pTexture = mpHeader->pTexture;
-    if (pTexture == nullptr) {
-        return nullptr;
-    }
-    for (u32 i = 0; i < mpHeader->textureNum; i++) {
-        if (pTexture->id == id) {
-            return pTexture;
-        }
-        pTexture++;
-    }
-    return nullptr;
-}
-
-rTexture* rGUI::replaceTexture(u32 id, rTexture* pTexture) {
-    rTexture* pOldTexture = nullptr;
-    nGUI::TEXTURE* pTEXTURE = getTextureFromId(id);
-    if (pTEXTURE != nullptr) {
-        pOldTexture = pTEXTURE->pTexture;
-        pTEXTURE->pTexture = pTexture;
-        if (pTexture != nullptr) {
-            if (pOldTexture->mOrgWidth != pTexture->mOrgWidth || pOldTexture->mOrgHeight != pTexture->mOrgHeight) {
-                pTEXTURE->resize = 1;
-            }
-            pTEXTURE->invSize[0] = pTexture->mOrgInvWidth;
-            pTEXTURE->invSize[1] = pTexture->mOrgInvHeight;
-            pTEXTURE->clamp[0] = pTEXTURE->l * pTEXTURE->invSize[0];
-            pTEXTURE->clamp[1] = pTEXTURE->t * pTEXTURE->invSize[1];
-            pTEXTURE->clamp[2] = pTEXTURE->r * pTEXTURE->invSize[0];
-            pTEXTURE->clamp[3] = pTEXTURE->b * pTEXTURE->invSize[1];
-        }
-    }
-    return pOldTexture;
-}
-
-nGUI::FONT* rGUI::getFontFromId(u32 id) const {
-    // Approximate from the ELF
-    if (mpHeader->pFont != nullptr) {
-        u32 v0_2 = mpHeader->fontNum;
-        if (v0_2 != 0) {
-            nGUI::FONT* pFont = mpHeader->pFont;
-            for (unsigned int i0_1 = 0;;) {
-                if (pFont->id == id) {
-                    return pFont;
-                } else {
-                    if ((i0_1 + 1u) < v0_2) {
-                        pFont += 1;
-                        i0_1 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    }
-    return nullptr;
-}
-
-u32 rGUI::getFontFilterNum() const {
-    return mpHeader->fontFilterNum;
-}
-
-cGUIFontFilter* rGUI::getFontFilterFromId(u32 id) const {
-    cGUIFontFilter* v2_0;
-    if (mpFontFilter == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        if (getFontFilterNum() == 0) {
-            v2_0 = nullptr;
-        } else {
-            for (unsigned int i0_2 = 0;;) {
-                if (mpFontFilter[i0_2] != nullptr) {
-                    if (mpFontFilter[i0_2]->mId == id) {
-                        v2_0 = mpFontFilter[i0_2];
-                        break;
-                    }
-                }
-                if ((i0_2 + 1u) < getFontFilterNum()) {
-                    i0_2 += 1u;
-                } else {
-                    v2_0 = nullptr;
-                    break;
-                }
-            }
-        }
-    }
-    return v2_0;
-}
-
-nGUI::MESSAGE* rGUI::getMessageFromId(u32 id) const {
-    // Approximate from the ELF
-    if (mpHeader->pMessage != nullptr) {
-        u32 v0_2 = mpHeader->messageNum;
-        if (v0_2 != 0) {
-            nGUI::MESSAGE* pMessage = mpHeader->pMessage;
-            for (unsigned int i0_1 = 0;;) {
-                if (pMessage->id == id) {
-                    return pMessage;
-                } else {
-                    if ((i0_1 + 1u) < v0_2) {
-                        pMessage += 1;
-                        i0_1 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    }
-    return nullptr;
-}
-
-nGUI::GUIRESOURCE* rGUI::getGUIResourceFromId(u32 id) const {
-    // Approximate from the ELF
-    if (mpHeader->pGUIResource != nullptr) {
-        u32 v0_2 = mpHeader->guiResourceNum;
-        if (v0_2 != 0) {
-            nGUI::GUIRESOURCE* pGUIResource = mpHeader->pGUIResource;
-            for (unsigned int i0_1 = 0;;) {
-                if (pGUIResource->id == id) {
-                    return pGUIResource;
-                } else {
-                    if ((i0_1 + 1u) < v0_2) {
-                        pGUIResource += 1;
-                        i0_1 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    }
-    return nullptr;
-}
-
-nGUI::GENERALRESOURCE* rGUI::getGeneralResourceFromId(u32 id) const {
-    // Approximate from the ELF
-    if (mpHeader->pGeneralResource != nullptr) {
-        u32 v0_2 = mpHeader->generalResourceNum;
-        if (v0_2 != 0) {
-            nGUI::GENERALRESOURCE* pGeneralResource = mpHeader->pGeneralResource;
-            for (unsigned int i0_1 = 0;;) {
-                if (pGeneralResource->id == id) {
-                    return pGeneralResource;
-                } else {
-                    if ((i0_1 + 1u) < v0_2) {
-                        pGeneralResource += 1;
-                        i0_1 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    }
-    return nullptr;
-}
-
-bool rGUI::isUseAlphaMask() const {
-    return static_cast<bool>(mAttr & 1u);
-}
-
-bool rGUI::is3D() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 120)) & 2) >> 1);
-}
-
-static auto ddon_emit_0x01b9dd70 __attribute__((used)) = &rGUI::getFramerateMode;
-
-static auto ddon_emit_0x01b9dd80 __attribute__((used)) = &rGUI::setFramerateMode;
-
-const rGUI::InstanceNeedObjectInfo* rGUI::getInstanceNeedObjectInfoPtr(u32 InstanceID) const {
-    // Approximate from the ELF
-    u32 v0_2 = mpHeader->instanceNum;
-    InstanceNeedObjectInfo* v2_0;
-    if (v0_2 == 0) {
-        v2_0 = nullptr;
-    } else {
-        u32 i = 0;
-        for (nGUI::INSTANCE* p0_1 = mpHeader->pInstance;;) {
-            if (p0_1->id != InstanceID) {
-                if ((i + 1u) < v0_2) {
-                    i = i + 1u;
-                    p0_1 += 1;
-                } else {
-                    break;
-                }
-            } else {
-                v2_0 = &mpInstanceNeedObjectInfo[i];
-                return v2_0;
-            }
-        }
-        v2_0 = nullptr;
-    }
-    return v2_0;
-}
-
-void rGUI::setBaseZ(u32 type) {
-    mBaseZ = type;
-}
-
-void rGUI::setLanguageSettingNo(u32 v) {
-    mLanguageSettingNo = v;
-}
-
-void rGUI::setUseAlphaMask(bool e) {
-    mAttr = !e ? (mAttr & 0xFFFFFFFEu) : (mAttr | 1u);
-}
-
-void rGUI::set3D(bool e) {
-    mAttr = !e ? (mAttr & 0xFFFFFFFDu) : (mAttr | 2u);
-}
-
-void* rGUI::memAlloc(u32 size) {
-    return MtMemoryAllocator::getAllocator(rGUI::DTI)->memAlloc(size, 16u);
-}
-
-void rGUI::memFree(void* p_addr) {
-    MtMemoryAllocator::getAllocator(rGUI::DTI)->memFree(p_addr);
-}
-
 void rGUI::createFontFilter() {
     if (mpHeader != nullptr && mpHeader->fontFilterNum != 0) {
         mpFontFilter = static_cast<cGUIFontFilter**>(memAlloc(sizeof(cGUIFontFilter*) * mpHeader->fontFilterNum));
@@ -1142,11 +949,141 @@ void rGUI::createFontFilter() {
     }
 }
 
-inline rGUI::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+nGUI::TEXTURE* rGUI::getTextureFromId(u32 id) const {
+    nGUI::TEXTURE* pTexture = mpHeader->pTexture;
+    if (pTexture == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < mpHeader->textureNum; i++) {
+        if (pTexture->id == id) {
+            return pTexture;
+        }
+        pTexture++;
+    }
+    return nullptr;
+}
 
-rGUI::MyDTI rGUI::DTI("rGUI", &::cResource::DTI, 248ul, 0u, 0u);
+rTexture* rGUI::replaceTexture(u32 id, rTexture* pTexture) {
+    rTexture* pOldTexture = nullptr;
+    nGUI::TEXTURE* pTEXTURE = getTextureFromId(id);
+    if (pTEXTURE != nullptr) {
+        pOldTexture = pTEXTURE->pTexture;
+        pTEXTURE->pTexture = pTexture;
+        if (pTexture != nullptr) {
+            if (pOldTexture->mOrgWidth != pTexture->mOrgWidth || pOldTexture->mOrgHeight != pTexture->mOrgHeight) {
+                pTEXTURE->resize = 1;
+            }
+            pTEXTURE->invSize[0] = pTexture->mOrgInvWidth;
+            pTEXTURE->invSize[1] = pTexture->mOrgInvHeight;
+            pTEXTURE->clamp[0] = pTEXTURE->l * pTEXTURE->invSize[0];
+            pTEXTURE->clamp[1] = pTEXTURE->t * pTEXTURE->invSize[1];
+            pTEXTURE->clamp[2] = pTEXTURE->r * pTEXTURE->invSize[0];
+            pTEXTURE->clamp[3] = pTEXTURE->b * pTEXTURE->invSize[1];
+        }
+    }
+    return pOldTexture;
+}
 
-MtObject* rGUI::MyDTI::newInstance() const {
-    return new (16u) rGUI;
+nGUI::FONT* rGUI::getFontFromId(u32 id) const {
+    nGUI::FONT* pFont = mpHeader->pFont;
+    if (pFont == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < mpHeader->fontNum; i++) {
+        if (pFont->id == id) {
+            return pFont;
+        }
+        pFont++;
+    }
+    return nullptr;
+}
+
+cGUIFontFilter* rGUI::getFontFilterFromId(u32 id) const {
+    cGUIFontFilter* v2_0;
+    if (mpFontFilter == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        if (getFontFilterNum() == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                if (mpFontFilter[i0_2] != nullptr) {
+                    if (mpFontFilter[i0_2]->mId == id) {
+                        v2_0 = mpFontFilter[i0_2];
+                        break;
+                    }
+                }
+                if ((i0_2 + 1u) < getFontFilterNum()) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
+}
+
+nGUI::MESSAGE* rGUI::getMessageFromId(u32 id) const {
+    nGUI::MESSAGE* pMessage = mpHeader->pMessage;
+    if (pMessage == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < mpHeader->messageNum; i++) {
+        if (pMessage->id == id) {
+            return pMessage;
+        }
+        pMessage++;
+    }
+    return nullptr;
+}
+
+nGUI::GENERALRESOURCE* rGUI::getGeneralResourceFromId(u32 id) const {
+    nGUI::GENERALRESOURCE* pGeneralResource = mpHeader->pGeneralResource;
+    if (pGeneralResource == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < mpHeader->generalResourceNum; i++) {
+        if (pGeneralResource->id == id) {
+            return pGeneralResource;
+        }
+        pGeneralResource++;
+    }
+    return nullptr;
+}
+
+const rGUI::InstanceNeedObjectInfo* rGUI::getInstanceNeedObjectInfoPtr(u32 InstanceID) const {
+    nGUI::INSTANCE* pInstance = getInstanceAdrs();
+    for (u32 i = 0; i < getInstanceNum(); i++) {
+        if (pInstance[i].id == InstanceID) {
+            return &mpInstanceNeedObjectInfo[i];
+        }
+    }
+    return nullptr;
+}
+
+const MtDTI& rGUI::getDTI() const {
+    return rGUI::DTI;
+}
+
+MT_CTSTR rGUI::getExt() const {
+    return "gui";
+}
+
+t64 rGUI::getUpdateTime2() const {
+    return mpHeader->updateTime;
+}
+
+u32 rGUI::getFontFilterNum() const {
+    return mpHeader->fontFilterNum;
+}
+
+void* rGUI::memAlloc(u32 size) {
+    return MtMemoryAllocator::getAllocator(rGUI::DTI)->memAlloc(size, 16u);
+}
+
+void rGUI::memFree(void* p_addr) {
+    MtMemoryAllocator::getAllocator(rGUI::DTI)->memFree(p_addr);
 }
 

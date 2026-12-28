@@ -880,6 +880,11 @@ inline void cContextCharacter::setBowNetUpdateFlag(u32 flag) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cContext* cContext::getNext() {
+    // unproven
+    return mpNext;
+}
+
 inline void cContext::setId(u8 id) {
     mId = id;
 }
@@ -890,6 +895,10 @@ inline void cContextCharacter::clrIsReqAction(u32 idx) {
 
 inline MtAllocator* cContextCharacter::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cContextCharacter::DTI);
+}
+
+inline const cContextCharacter::stActSendDataBuff& cContextCharacter::getSendDataBuff() const {
+    return mSendDataBuff;
 }
 
 inline void* cContextCharacter::operator new(size_t sz, u32 align) {

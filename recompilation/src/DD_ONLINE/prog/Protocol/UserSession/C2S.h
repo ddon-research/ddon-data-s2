@@ -15719,6 +15719,24 @@ inline s32 nUserSession::CPacket_C2S_EXCHANGE_OM_INSTANT_KEY_VALUE_REQ::WritePac
     return 0;
 }
 
+inline nUserSession::CPacket_C2S_FURNITURE_LAYOUT_REQ::CPacket_C2S_FURNITURE_LAYOUT_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_FURNITURE_LAYOUT_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataFurnitureLayoutData>& in_LayoutList) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(522)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_LayoutList) != 0) {
+                    pPacket->Update();
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 inline s32 nUserSession::CPacket_C2S_FURNITURE_LIST_GET_REQ::WritePacket(CPacket* pPacket) {
     if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
         if (::nPacket::Write(*pPacket, static_cast<u16>(521)) != 0) {

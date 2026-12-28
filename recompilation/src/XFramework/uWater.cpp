@@ -40,11 +40,32 @@
 #define DDON_STUB(name)
 #endif
 
-void uWater::usage() {
+inline uWater::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uWater::MyDTI uWater::DTI("uWater", &::cUnit::DTI, 1088ul, 0u, 0u);
+
+void uWater::Animation::move(f32 delta_time) {
+    if (mpAnimation != nullptr) {
+        mAnim.setPatSpeedEx(delta_time * mPatternSpeed);
+        if (!mAnim.move()) {
+            mpAnimation->release();
+            mpAnimation = nullptr;
+            return;
+        }
+        mPos.x += mVelocity.x * delta_time;
+        mPos.y += mVelocity.y * delta_time;
+        mSize.x += mScaling.x * delta_time;
+        mSize.y += mScaling.y * delta_time;
+        mSize.z += mScaling.z * delta_time;
+        mSize = MtVector3::Zero.maximize(mSize);
+    }
 }
 
-const MtDTI& uWater::getDTI() const {
-    return uWater::DTI;
+MtObject* uWater::MyDTI::newInstance() const {
+    return new (16u) uWater;
+}
+
+void uWater::usage() {
 }
 
 uWater::uWater() {
@@ -188,9 +209,145 @@ uWater::uWater() {
     memset(mpWaveSurface, 0, sizeof(mpWaveSurface));
 }
 
-__attribute__((noinline)) uWater::~uWater() {
-    DDON_STUB("uWater::~uWater")
-    /* stub */
+void uWater::setBubbleOffset(const MtVector2& value) {
+    mBubbleOffset.x = value.x;
+    mBubbleOffset.y = value.y;
+}
+
+void uWater::setBubbleOffsetSpeed(const MtVector2& value) {
+    mBubbleOffsetSpeed.x = value.x;
+    mBubbleOffsetSpeed.y = value.y;
+}
+
+void uWater::setMaskingBubbleOffset(const MtVector2& value) {
+    mBubbleOffset.z = value.x;
+    mBubbleOffset.w = value.y;
+}
+
+void uWater::setMaskingBubbleOffsetSpeed(const MtVector2& value) {
+    mBubbleOffsetSpeed.z = value.x;
+    mBubbleOffsetSpeed.w = value.y;
+}
+
+void uWater::setBubbleMaskThreshold(f32 value) {
+    mBubbleMaskThreshold = value;
+    if (value >= 0.9999f) {
+        mBubbleMaskThresholdParam.x = 0.0f;
+        mBubbleMaskThresholdParam.y = 1.0f;
+    } else {
+        mBubbleMaskThresholdParam.x = (-value) / (1.0f - value);
+        mBubbleMaskThresholdParam.y = 1.0f / (1.0f - value);
+    }
+}
+
+uWater::~uWater() {
+    if (mpModel != nullptr) {
+        mpModel->release();
+        mpModel = nullptr;
+    }
+    if (mpDetailMap != nullptr) {
+        mpDetailMap->release();
+        mpDetailMap = nullptr;
+    }
+    if (mpDetailMap2 != nullptr) {
+        mpDetailMap2->release();
+        mpDetailMap2 = nullptr;
+    }
+    if (mpEnvMap != nullptr) {
+        mpEnvMap->release();
+        mpEnvMap = nullptr;
+    }
+    if (mpCausticsTexture != nullptr) {
+        mpCausticsTexture->release();
+        mpCausticsTexture = nullptr;
+    }
+    if (mpRippleAnimationTexture != nullptr) {
+        mpRippleAnimationTexture->release();
+        mpRippleAnimationTexture = nullptr;
+    }
+    if (mpBubbleTexture != nullptr) {
+        mpBubbleTexture->release();
+        mpBubbleTexture = nullptr;
+    }
+    if (mpBubbleTexture2 != nullptr) {
+        mpBubbleTexture2->release();
+        mpBubbleTexture2 = nullptr;
+    }
+    if (mpBubbleMaskTexture != nullptr) {
+        mpBubbleMaskTexture->release();
+        mpBubbleMaskTexture = nullptr;
+    }
+    if (mpReflectionMap != nullptr) {
+        mpReflectionMap->release();
+        mpReflectionMap = nullptr;
+    }
+    if (mpRippleMap != nullptr) {
+        mpRippleMap->release();
+        mpRippleMap = nullptr;
+    }
+    if (mpRippleHeightMap != nullptr) {
+        mpRippleHeightMap->release();
+        mpRippleHeightMap = nullptr;
+    }
+    if (mpRefractionMap != nullptr) {
+        mpRefractionMap->release();
+        mpRefractionMap = nullptr;
+    }
+    if (mpShadowMap != nullptr) {
+        mpShadowMap->release();
+        mpShadowMap = nullptr;
+    }
+    if (mpShadowDepthMap != nullptr) {
+        mpShadowDepthMap->release();
+        mpShadowDepthMap = nullptr;
+    }
+    if (mpTempShadowMap != nullptr) {
+        mpTempShadowMap->release();
+        mpTempShadowMap = nullptr;
+    }
+    if (mpTempCascadeShadowMap != nullptr) {
+        mpTempCascadeShadowMap->release();
+        mpTempCascadeShadowMap = nullptr;
+    }
+    if (mpTempShadowCopyMap != nullptr) {
+        mpTempShadowCopyMap->release();
+        mpTempShadowCopyMap = nullptr;
+    }
+    if (mpDepthStencil != nullptr) {
+        mpDepthStencil->release();
+        mpDepthStencil = nullptr;
+    }
+    if (mpWaterDepth != nullptr) {
+        mpWaterDepth->release();
+        mpWaterDepth = nullptr;
+    }
+    if (mpFilterTempMap != nullptr) {
+        mpFilterTempMap->release();
+        mpFilterTempMap = nullptr;
+    }
+    delete[] mpRippleList;
+    ::MtMemoryAllocator::getAllocator(::uWater::DTI)->memFree(mpRippleVertexBuffer);
+    ::MtMemoryAllocator::getAllocator(::uWater::DTI)->memFree(mpRippleIndexBuffer);
+    if (mpMeshVertex != nullptr) {
+        mpMeshVertex->release();
+        mpMeshVertex = nullptr;
+    }
+    if (mpMeshIndex != nullptr) {
+        mpMeshIndex->release();
+        mpMeshIndex = nullptr;
+    }
+    if (mpTestAnimation != nullptr) {
+        mpTestAnimation->release();
+        mpTestAnimation = nullptr;
+    }
+    if (mpWaveSurface[0] != nullptr) {
+        mpWaveSurface[0]->release();
+        mpWaveSurface[0] = nullptr;
+    }
+    if (mpWaveSurface[1] != nullptr) {
+        mpWaveSurface[1]->release();
+        mpWaveSurface[1] = nullptr;
+    }
 }
 
 void uWater::setup() {
@@ -202,19 +359,51 @@ void uWater::setup() {
     }
 }
 
-__attribute__((weak)) void uWater::move() {
-    DDON_STUB("uWater::move")
-    /* stub */
+void uWater::createMesh() {
+    if (mpMeshVertex) {
+        mpMeshVertex->release();
+        mpMeshVertex = nullptr;
+    }
+    if (mpMeshIndex) {
+        mpMeshIndex->release();
+        mpMeshIndex = nullptr;
+    }
+    struct vertex_data {
+        MtFloat3 pos;
+        s16 u;
+        s16 v;
+    };
+    mpMeshVertex = new (16u) nDraw::VertexBuffer(sizeof(vertex_data) * (mMeshDivX + 2) * (mMeshDivZ + 2), nDraw::USAGE_DEFAULT, nullptr);
+    vertex_data* pv = static_cast<vertex_data*>(mpMeshVertex->map(nDraw::MAP_WRITE));
+    for (u32 z = 0; z < mMeshDivZ + 2; z++) {
+        for (u32 x = 0; x < mMeshDivX + 2; x++) {
+            pv->pos.x = x * 1000.0f / (mMeshDivX + 1) - 500.0f;
+            pv->pos.y = 0.0f;
+            pv->pos.z = z * 1000.0f / (mMeshDivZ + 1) - 500.0f;
+            pv->u = static_cast<s16>(x * 0x7fff / (mMeshDivX + 1));
+            pv->v = static_cast<s16>(z * 0x7fff / (mMeshDivZ + 1));
+            pv++;
+        }
+    }
+    mpMeshVertex->unmap();
+    mpMeshIndex = new (16u) nDraw::IndexBuffer(sizeof(u16) * ((mMeshDivX + 2) * 2 + 2) * (mMeshDivZ + 1), nDraw::USAGE_DEFAULT, nullptr);
+    u16* pi = static_cast<u16*>(mpMeshIndex->map(nDraw::MAP_WRITE));
+    for (u32 z = 0; z < mMeshDivZ + 1; z++) {
+        u32 index0 = (mMeshDivX + 2) * z;
+        u32 index1 = (mMeshDivX + 2) * (z + 1);
+        u32 x = 0;
+        for (; x < mMeshDivX + 2; x++, index0++, index1++) {
+            *pi++ = index0;
+            *pi++ = index1;
+        }
+        *pi++ = index1 - 1;
+        *pi++ = (mMeshDivX + 2) * (z + 1);
+    }
+    mpMeshIndex->unmap();
 }
 
-__attribute__((weak)) void uWater::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uWater::applyWorldOffset")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::draw(cDraw* pdraw) {
-    DDON_STUB("uWater::draw")
-    /* stub */
+MtUI* uWater::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
 }
 
 void uWater::createProperty(MtPropertyList& s) {
@@ -338,14 +527,6 @@ void uWater::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpTempShadowMap", reinterpret_cast<MtObject* *>(&mpTempShadowMap), 3u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpTempCascadeShadowMap", reinterpret_cast<MtObject* *>(&mpTempCascadeShadowMap), 3u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpTestAnimation", "resource", static_cast<void*>(&mpTestAnimation), 0u, 0u);
-}
-
-MtUI* uWater::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-rModel* uWater::getModel() {
-    return mpModel;
 }
 
 bool uWater::getReflectionEnable() const {
@@ -490,9 +671,50 @@ bool uWater::getShadowReceiveEnable() const {
     return mShadowReceiveEnable;
 }
 
-__attribute__((weak)) void uWater::setShadowReceiveEnable(bool v) {
-    DDON_STUB("uWater::setShadowReceiveEnable")
-    /* stub */
+void uWater::setShadowReceiveEnable(bool v) {
+    if (mShadowReceiveEnable != v) {
+        mShadowReceiveEnable = v;
+        if (v) {
+            u32 w = sRender::getInstance()->getScreenSize().w;
+            u32 h = sRender::getInstance()->getScreenSize().h;
+            if (mpShadowMap == nullptr) {
+                mpShadowMap = new (16u) nDraw::Texture(w / 2, h / 2, 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+            }
+            if (mpShadowDepthMap == nullptr) {
+                mpShadowDepthMap = new (16u) nDraw::Texture(getDTI().getName(), "ShadowDepth", w / 2, h / 2, 1, 1, nDraw::FORMAT_D24_UNORM_S8_UINT, nDraw::USAGE_DEPTHSTENCIL, 2, nDraw::TEXMEMORY_VRAM);
+            }
+            if (mpTempShadowMap == nullptr) {
+                mpTempShadowMap = new (16u) nDraw::Texture(getDTI().getName(), "TempDepthMap", 256, 256, 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+            }
+            if (mpTempCascadeShadowMap == nullptr) {
+                mpTempCascadeShadowMap = new (16u) nDraw::Texture(getDTI().getName(), "TempCascadeDepthMap", 256, 768, 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+            }
+            if (mpTempShadowCopyMap == nullptr) {
+                mpTempShadowCopyMap = new (16u) nDraw::Texture(getDTI().getName(), "TempShadowCopy", 256, 256, 1, 1, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 2, nDraw::TEXMEMORY_VRAM);
+            }
+        } else {
+            if (mpShadowMap != nullptr) {
+                mpShadowMap->release();
+                mpShadowMap = nullptr;
+            }
+            if (mpShadowDepthMap != nullptr) {
+                mpShadowDepthMap->release();
+                mpShadowDepthMap = nullptr;
+            }
+            if (mpTempShadowMap != nullptr) {
+                mpTempShadowMap->release();
+                mpTempShadowMap = nullptr;
+            }
+            if (mpTempCascadeShadowMap != nullptr) {
+                mpTempCascadeShadowMap->release();
+                mpTempCascadeShadowMap = nullptr;
+            }
+            if (mpTempShadowCopyMap != nullptr) {
+                mpTempShadowCopyMap->release();
+                mpTempShadowCopyMap = nullptr;
+            }
+        }
+    }
 }
 
 u32 uWater::getResolution() const {
@@ -571,161 +793,8 @@ void uWater::setRippleMapSize(u32 size) {
     }
 }
 
-u32 uWater::getRippleProjectionMode() const {
-    return mRippleProjectionMode;
-}
-
-void uWater::setRippleProjectionMode(u32 rp) {
-    if (mRippleProjectionMode == rp) {
-        return;
-    }
-    mRippleProjectionMode = rp;
-    if (mRippleEnable) {
-        if (mpRippleMap != nullptr) {
-            mpRippleMap->release();
-            mpRippleMap = nullptr;
-        }
-        if (mpRippleHeightMap != nullptr) {
-            mpRippleHeightMap->release();
-            mpRippleHeightMap = nullptr;
-        }
-        createRippleMap();
-    }
-}
-
-u32 uWater::getRippleNum() const {
-    return mRippleNum;
-}
-
-__attribute__((weak)) void uWater::setRippleNum(u32 num) {
-    DDON_STUB("uWater::setRippleNum")
-    /* stub */
-}
-
-f32 uWater::getBubbleMaskThreshold() const {
-    return mBubbleMaskThreshold;
-}
-
-void uWater::setBubbleMaskThreshold(f32 value) {
-    mBubbleMaskThreshold = value;
-    if (value >= 0.9999f) {
-        mBubbleMaskThresholdParam.x = 0.0f;
-        mBubbleMaskThresholdParam.y = 1.0f;
-    } else {
-        mBubbleMaskThresholdParam.x = (-value) / (1.0f - value);
-        mBubbleMaskThresholdParam.y = 1.0f / (1.0f - value);
-    }
-}
-
-MtVector2 uWater::getBubbleOffset() const {
-    MtVector2 result;
-    const f32 t0 = mBubbleOffset.y;
-    result.x = mBubbleOffset.x;
-    result.y = t0;
-    return result;
-}
-
-void uWater::setBubbleOffset(const MtVector2& value) {
-    mBubbleOffset.x = value.x;
-    mBubbleOffset.y = value.y;
-}
-
-MtVector2 uWater::getBubbleOffsetSpeed() const {
-    MtVector2 result;
-    const f32 t0 = mBubbleOffsetSpeed.y;
-    result.x = mBubbleOffsetSpeed.x;
-    result.y = t0;
-    return result;
-}
-
-void uWater::setBubbleOffsetSpeed(const MtVector2& value) {
-    mBubbleOffsetSpeed.x = value.x;
-    mBubbleOffsetSpeed.y = value.y;
-}
-
-__attribute__((weak)) MtVector2 uWater::getMaskingBubbleOffset() const {
-    DDON_STUB("uWater::getMaskingBubbleOffset")
-    __builtin_unreachable();
-}
-
-void uWater::setMaskingBubbleOffset(const MtVector2& value) {
-    mBubbleOffset.z = value.x;
-    mBubbleOffset.w = value.y;
-}
-
-__attribute__((weak)) MtVector2 uWater::getMaskingBubbleOffsetSpeed() const {
-    DDON_STUB("uWater::getMaskingBubbleOffsetSpeed")
-    __builtin_unreachable();
-}
-
-void uWater::setMaskingBubbleOffsetSpeed(const MtVector2& value) {
-    mBubbleOffsetSpeed.z = value.x;
-    mBubbleOffsetSpeed.w = value.y;
-}
-
-__attribute__((weak)) void uWater::setupWave(cDraw* pdraw) {
-    DDON_STUB("uWater::setupWave")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::drawReflection(cDraw* pdraw) {
-    DDON_STUB("uWater::drawReflection")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::drawRefraction(cDraw* pdraw) {
-    DDON_STUB("uWater::drawRefraction")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::drawRipple(cDraw* pdraw) {
-    DDON_STUB("uWater::drawRipple")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::drawWaterDepth(cDraw* pdraw, nDraw::Texture* pdepth, const MtMatrix& vm, const MtMatrix& pm, const MtRect& vp) {
-    DDON_STUB("uWater::drawWaterDepth")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::drawCaustics(cDraw* pdraw) {
-    DDON_STUB("uWater::drawCaustics")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::drawModel(cDraw* pdraw) {
-    DDON_STUB("uWater::drawModel")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::drawMesh(cDraw* pdraw) {
-    DDON_STUB("uWater::drawMesh")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::drawBlur(cDraw* pdraw, nDraw::Texture* ptex) {
-    DDON_STUB("uWater::drawBlur")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::drawShadowRecv(cDraw* pdraw) {
-    DDON_STUB("uWater::drawShadowRecv")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::setCausticsParam(cDraw* pdraw, u32 place) {
-    DDON_STUB("uWater::setCausticsParam")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::setFogParam(cDraw* pdraw, u32 place) {
-    DDON_STUB("uWater::setFogParam")
-    /* stub */
-}
-
-__attribute__((weak)) void uWater::setSceneRefraction(cDraw* pdraw) {
-    DDON_STUB("uWater::setSceneRefraction")
-    /* stub */
+rModel* uWater::getModel() {
+    return mpModel;
 }
 
 void uWater::setModel(rModel* pmodel) {
@@ -771,22 +840,361 @@ void uWater::setMeshDivY(u32 v) {
     }
 }
 
-__attribute__((weak)) void uWater::createMesh() {
-    DDON_STUB("uWater::createMesh")
+u32 uWater::getRippleProjectionMode() const {
+    return mRippleProjectionMode;
+}
+
+void uWater::setRippleProjectionMode(u32 rp) {
+    if (mRippleProjectionMode == rp) {
+        return;
+    }
+    mRippleProjectionMode = rp;
+    if (mRippleEnable) {
+        if (mpRippleMap != nullptr) {
+            mpRippleMap->release();
+            mpRippleMap = nullptr;
+        }
+        if (mpRippleHeightMap != nullptr) {
+            mpRippleHeightMap->release();
+            mpRippleHeightMap = nullptr;
+        }
+        createRippleMap();
+    }
+}
+
+u32 uWater::getRippleNum() const {
+    return mRippleNum;
+}
+
+void uWater::setRippleNum(u32 num) {
+    if (mRippleNum != num) {
+        delete[] mpRippleList;
+        getAllocator()->memFree(mpRippleVertexBuffer);
+        getAllocator()->memFree(mpRippleIndexBuffer);
+        mpRippleList = new Animation[num];
+        mpRippleVertexBuffer = getAllocator()->memAlloc(static_cast<size_t>(num) * 96, 16);
+        mpRippleIndexBuffer = static_cast<u16*>(getAllocator()->memAlloc(static_cast<size_t>(num) * 6 * sizeof(u16), 16));
+        mRippleNum = num;
+        for (u32 i = 0; i < num; i++) {
+            mpRippleIndexBuffer[i * 6 + 0] = i * 4 + 0;
+            mpRippleIndexBuffer[i * 6 + 1] = i * 4 + 1;
+            mpRippleIndexBuffer[i * 6 + 2] = i * 4 + 2;
+            mpRippleIndexBuffer[i * 6 + 3] = i * 4 + 1;
+            mpRippleIndexBuffer[i * 6 + 4] = i * 4 + 2;
+            mpRippleIndexBuffer[i * 6 + 5] = i * 4 + 3;
+        }
+    }
+}
+
+MtVector2 uWater::getBubbleOffset() const {
+    MtVector2 result;
+    const f32 t0 = mBubbleOffset.y;
+    result.x = mBubbleOffset.x;
+    result.y = t0;
+    return result;
+}
+
+MtVector2 uWater::getBubbleOffsetSpeed() const {
+    MtVector2 result;
+    const f32 t0 = mBubbleOffsetSpeed.y;
+    result.x = mBubbleOffsetSpeed.x;
+    result.y = t0;
+    return result;
+}
+
+MtVector2 uWater::getMaskingBubbleOffset() const {
+    return MtVector2(mBubbleOffset.z, mBubbleOffset.w);
+}
+
+MtVector2 uWater::getMaskingBubbleOffsetSpeed() const {
+    return MtVector2(mBubbleOffsetSpeed.z, mBubbleOffsetSpeed.w);
+}
+
+f32 uWater::getBubbleMaskThreshold() const {
+    return mBubbleMaskThreshold;
+}
+
+__attribute__((weak)) void uWater::move() {
+    DDON_STUB("uWater::move")
     /* stub */
 }
 
-inline uWater::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uWater::MyDTI uWater::DTI("uWater", &::cUnit::DTI, 1088ul, 0u, 0u);
-
-MtObject* uWater::MyDTI::newInstance() const {
-    return new (16u) uWater;
+__attribute__((weak)) void uWater::draw(cDraw* pdraw) {
+    DDON_STUB("uWater::draw")
+    /* stub */
 }
 
-__attribute__((weak)) void uWater::Animation::move(f32 delta_time) {
-    DDON_STUB("uWater::Animation::move")
+void uWater::setupWave(cDraw* pdraw) {
+    MtVector4 w_dir[4];
+    for (u32 i = 0; i < 4; i++) {
+        f32 dir_x = mWaveDir[i] * (3.14159265f * (1.0f / 180.0f));
+        f32 dir_z = dir_x + 1.57079625f;
+        w_dir[i] = MtVector4(cosf(dir_x), sinf(dir_x), cosf(dir_z), sinf(dir_z));
+    }
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x2c7u, false);
+    if (pct != nullptr) {
+        pct->setVectorF(0xc00u, MtVector4(w_dir[0].x, w_dir[1].x, w_dir[2].x, w_dir[3].x));
+        pct->setVectorF(0x4c00u, MtVector4(w_dir[0].y, w_dir[1].y, w_dir[2].y, w_dir[3].y));
+        pct->setVectorF(0x8c00u, MtVector4(w_dir[0].z, w_dir[1].z, w_dir[2].z, w_dir[3].z));
+        pct->setVectorF(0xcc00u, MtVector4(w_dir[0].w, w_dir[1].w, w_dir[2].w, w_dir[3].w));
+        pct->setVectorF(0x10c00u, mWaveHeight);
+        pct->setVectorF(0x14c00u, mWavePhase);
+        pct->setVectorF(0x18c00u, MtVector4(1.0f / mWaveScale.x, 1.0f / mWaveScale.y, 1.0f / mWaveScale.z, 1.0f / mWaveScale.w) * 2.0f * 3.14159265f);
+        if (mpModel != nullptr) {
+            pct->setVectorF(0x1c400u, MtVector4(100.0f, 100.0f, 0.0f, 0.0f));
+        } else {
+            pct->setVectorF(0x1c400u, MtVector4(1000.0f * mScale.x / (mMeshDivX + 1), 1000.0f * mScale.z / (mMeshDivZ + 1), 0.0f, 0.0f));
+        }
+        pct->setScalarF(0x1e000u, mOceanWaveFactor);
+        pdraw->endConstantBuffer(0x2c7u);
+    }
+}
+
+void uWater::drawModel(cDraw* pdraw) {
+    if (mpModel == nullptr) {
+        drawMesh(pdraw);
+        return;
+    }
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x173u, false);
+    if (pct != nullptr) {
+        pct->setMatrixF(0xe00u, mWmat.transpose());
+    }
+    pdraw->endConstantBuffer(0x173u);
+    pdraw->setFunction(0xd3d3750au, 0x50bu);
+    const rModel::PRIMITIVE_INFO* pprim = mpModel->getPrimitives();
+    u32 prim_num = mpModel->getPrimitiveNum();
+    nDraw::VertexBuffer* pvbuf = mpModel->getVertexBuffer();
+    pdraw->setIndexBuffer(mpModel->getIndexBuffer(), 0u);
+    u32 i = 0;
+    while (i < prim_num) {
+        const rModel::PRIMITIVE_INFO* pbase = &pprim[i];
+        if (pbase->bridge) {
+            i++;
+            continue;
+        }
+        pdraw->setInputLayout(pbase->inputlayout, 0u);
+        pdraw->setVertexBuffer(0u, pvbuf, pbase->vertex_stride, pbase->vertex_base);
+        pdraw->setPrimitiveTopology(static_cast<nDraw::PRIMITIVE_TOPOLOGY>(pbase->topology));
+        pdraw->beginDraw();
+        while (i < prim_num) {
+            const rModel::PRIMITIVE_INFO* pp = &pprim[i];
+            if (pp->material_no != pbase->material_no) {
+                break;
+            }
+            pdraw->drawIndexed(pp->index_num, pp->index_ofs, pp->index_base);
+            i++;
+        }
+        pdraw->endDraw();
+    }
+}
+
+__attribute__((weak)) void uWater::drawShadowRecv(cDraw* pdraw) {
+    DDON_STUB("uWater::drawShadowRecv")
     /* stub */
+}
+
+__attribute__((weak)) void uWater::drawReflection(cDraw* pdraw) {
+    DDON_STUB("uWater::drawReflection")
+    /* stub */
+}
+
+void uWater::drawRefraction(cDraw* pdraw) {
+    pdraw->setDrawPass(nDraw::PASS_SOLID, false);
+    MtRect vp = pdraw->getViewport();
+    MtSize sz = pdraw->getRenderTargetSize();
+    vp.l = static_cast<s32>(static_cast<f32>(vp.l) * mpRefractionMap->getWidth() / sz.w);
+    vp.t = static_cast<s32>(static_cast<f32>(vp.t) * mpRefractionMap->getHeight() / sz.h);
+    vp.r = static_cast<s32>(static_cast<f32>(vp.r) * mpRefractionMap->getWidth() / sz.w);
+    vp.b = static_cast<s32>(static_cast<f32>(vp.b) * mpRefractionMap->getHeight() / sz.h);
+    pdraw->setDrawPass(nDraw::PASS_SUBSCENE, false);
+    pdraw->setDrawPriority(1);
+    MtMatrix view_offset = MtMatrix::Identity;
+    view_offset.m[3].y = mRefractionClipOffset;
+    drawWaterDepth(pdraw, mpWaterDepth, view_offset * pdraw->getViewMat(), pdraw->getProjMat(), vp);
+    pdraw->beginBranch(nDraw::MODE_REFRACTION, "WaterRefraction");
+    pdraw->setDrawPass(nDraw::PASS_BEGIN, false);
+    pdraw->setDrawPriority(1);
+    pdraw->setRenderTarget(mpRefractionMap->getRenderTargetView(0), mpDepthStencil->mpDSView[0], 0, 0);
+    pdraw->setViewport(vp);
+    sScene::getInstance()->setFogState(pdraw, 0);
+    MtColor clear_col;
+    if (mPlace == ABOVE) {
+        setFogParam(pdraw, BELOW);
+        clear_col = mWaterFogColor;
+        setCausticsParam(pdraw, BELOW);
+    } else {
+        setFogParam(pdraw, ABOVE);
+        clear_col = mAirFogColor;
+        setCausticsParam(pdraw, ABOVE);
+    }
+    MtColorF colf(static_cast<u32>(clear_col.r) * (1.0f / 255.0f), static_cast<u32>(clear_col.g) * (1.0f / 255.0f), static_cast<u32>(clear_col.b) * (1.0f / 255.0f), 0.0f);
+    pdraw->clear(0x3f, colf, 1.0f, 0);
+    pdraw->setFunction(0xdac705e2u, 0x791au);
+    pdraw->setTexture(0x3a0003beu, mpWaterDepth);
+    pdraw->setTexture(0x0f58a3b8u, mpCausticsTexture ? mpCausticsTexture->getHandle() : nullptr);
+    const uintptr id = pdraw->getCacheId();
+    pdraw->setCacheId(reinterpret_cast<uintptr>(this));
+    sUnit::getInstance()->draw(pdraw);
+    pdraw->setCacheId(id);
+    pdraw->setDrawPass(nDraw::PASS_FILTER, false);
+    pdraw->setDrawPriority(1);
+    if (mBlurEnable) {
+        drawBlur(pdraw, mpRefractionMap);
+    }
+    pdraw->endBranch();
+}
+
+__attribute__((weak)) void uWater::drawRipple(cDraw* pdraw) {
+    DDON_STUB("uWater::drawRipple")
+    /* stub */
+}
+
+void uWater::drawCaustics(cDraw* pdraw) {
+    if (mPlace == ABOVE && !mAboveCausticsEnable) {
+        return;
+    }
+    if (mPlace == BELOW && !mBelowCausticsEnable) {
+        return;
+    }
+    if (mpCausticsTexture == nullptr) {
+        return;
+    }
+    setCausticsParam(pdraw, mPlace);
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(528, false);
+    if (pct != nullptr) {
+        pct->setVectorF(0x400, &MtVector4::Zero.x);
+        pct->setVectorF(0x2400, &MtVector4::One.x);
+        pdraw->endConstantBuffer(528);
+    }
+    pdraw->setTechnique(0x316adb18, 0, 0);
+    pdraw->setSamplerState(1237, 0xf44688fe);
+    pdraw->setSamplerState(1235, 1235);
+    pdraw->setTexture(0x3a0003be, pdraw->getScene()->getDepthTexture());
+    pdraw->setTexture(0x0f58a3b8, mpCausticsTexture ? mpCausticsTexture->getHandle() : nullptr);
+    pdraw->setBlendState(398, MtColor::White);
+    pdraw->setDepthStencilState(440, 0);
+    pdraw->setRasterizerState(449);
+    uFilter::copyRegion(pdraw, pdraw->getViewport(), pdraw->getViewport(), pdraw->getRenderTargetSize());
+}
+
+void uWater::setSceneRefraction(cDraw* pdraw) {
+    if (mPlace == ABOVE) {
+        setCausticsParam(pdraw, BELOW);
+    } else {
+        setCausticsParam(pdraw, ABOVE);
+    }
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x2cau, false);
+    if (pct != nullptr) {
+        MtColor fog_color;
+        f32 fog_start = 0.0f;
+        f32 fog_inv_range = 0.0f;
+        if (mPlace == BELOW) {
+            if (mAirFogStart < mAirFogEnd) {
+                fog_start = mAirFogStart;
+                fog_inv_range = 1.0f / (mAirFogEnd - mAirFogStart);
+            }
+            fog_color = mAirFogColor;
+        } else {
+            if (mWaterFogStart < mWaterFogEnd) {
+                fog_start = mWaterFogStart;
+                fog_inv_range = 1.0f / (mWaterFogEnd - mWaterFogStart);
+            }
+            fog_color = mWaterFogColor;
+        }
+        MtColorF c(static_cast<u32>(fog_color.r) * (1.0f / 255.0f), static_cast<u32>(fog_color.g) * (1.0f / 255.0f), static_cast<u32>(fog_color.b) * (1.0f / 255.0f), static_cast<u32>(fog_color.a) * (1.0f / 255.0f));
+        pct->setVectorF(0x800u, &c.r);
+        pct->setScalarF(0x3000u, c.a);
+        pct->setScalarF(0x4000u, fog_start);
+        pct->setScalarF(0x5000u, fog_inv_range);
+        pdraw->endConstantBuffer(0x2cau);
+    }
+}
+
+__attribute__((weak)) void uWater::drawWaterDepth(cDraw* pdraw, nDraw::Texture* pdepth, const MtMatrix& vm, const MtMatrix& pm, const MtRect& vp) {
+    DDON_STUB("uWater::drawWaterDepth")
+    /* stub */
+}
+
+__attribute__((weak)) void uWater::setCausticsParam(cDraw* pdraw, u32 place) {
+    DDON_STUB("uWater::setCausticsParam")
+    /* stub */
+}
+
+void uWater::setFogParam(cDraw* pdraw, u32 place) {
+    MtVector4 fog_color;
+    f32 fog_start = 0.0f;
+    f32 fog_inv_range = 0.0f;
+    f32 h = (mBoundingBox.minpos.y + mBoundingBox.maxpos.y) * 0.5f;
+    if (place == 0) {
+        if (mAirFogEnd > mAirFogStart) {
+            fog_inv_range = 1.0f / (mAirFogEnd - mAirFogStart);
+            fog_start = mAirFogStart;
+        }
+        fog_color.x = static_cast<f32>(static_cast<s32>(mAirFogColor.r)) / 255.0f;
+        fog_color.y = static_cast<f32>(static_cast<s32>(mAirFogColor.g)) / 255.0f;
+        fog_color.z = static_cast<f32>(static_cast<s32>(mAirFogColor.b)) / 255.0f;
+        fog_color.w = static_cast<f32>(static_cast<s32>(mAirFogColor.a)) / 255.0f;
+        if (mAirFogColor.a == 0) {
+            sScene::getInstance()->setFogState(pdraw, 0);
+        }
+    } else {
+        if (mWaterFogEnd > mWaterFogStart) {
+            fog_inv_range = 1.0f / (mWaterFogEnd - mWaterFogStart);
+            fog_start = mWaterFogStart;
+        }
+        fog_color.x = static_cast<f32>(static_cast<s32>(mWaterFogColor.r)) / 255.0f;
+        fog_color.y = static_cast<f32>(static_cast<s32>(mWaterFogColor.g)) / 255.0f;
+        fog_color.z = static_cast<f32>(static_cast<s32>(mWaterFogColor.b)) / 255.0f;
+        fog_color.w = static_cast<f32>(static_cast<s32>(mWaterFogColor.a)) / 255.0f;
+        if (mWaterFogColor.a == 0) {
+            sScene::getInstance()->setFogState(pdraw, 0);
+        }
+    }
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x213u, false);
+    if (pct != nullptr) {
+        pct->setVectorF(0x800u, &fog_color.x);
+        pct->setScalarF(0x3000u, fog_color.w);
+        pct->setScalarF(0x6000u, fog_start);
+        pct->setScalarF(0x7000u, fog_inv_range);
+        pct->setScalarF(0x4000u, h);
+        pdraw->endConstantBuffer(0x213u);
+    }
+}
+
+__attribute__((weak)) void uWater::drawBlur(cDraw* pdraw, nDraw::Texture* ptex) {
+    DDON_STUB("uWater::drawBlur")
+    /* stub */
+}
+
+void uWater::drawMesh(cDraw* pdraw) {
+    pdraw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
+    pdraw->setInputLayout(0x40521053, 0);
+    pdraw->setVertexBuffer(0, mpMeshVertex, 16, 0);
+    pdraw->setIndexBuffer(mpMeshIndex, 0);
+    pdraw->beginDraw();
+    pdraw->drawIndexed((mMeshDivX * 2 + 6) * (mMeshDivZ + 1), 0, 0);
+    pdraw->endDraw();
+}
+
+void uWater::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mPos += offset;
+    for (u32 i = 0; i < mRippleNum; i++) {
+        if (mpRippleList[i].isActive()) {
+            mpRippleList[i].translate(offset);
+        }
+    }
+    MtVector4 wl = mWaveScale * (1.0f / (2.0f * 3.14159265f));
+    for (u32 i = 0; i < 4; i++) {
+        f32 dir_x = mWaveDir[i] * (3.14159265f * (1.0f / 180.0f));
+        f32 i_x = cosf(dir_x);
+        f32 i_z = sinf(dir_x);
+        f32 d = offset.x * i_x + offset.z * i_z;
+        mWavePhase[i] += d / wl[i];
+    }
+}
+
+const MtDTI& uWater::getDTI() const {
+    return uWater::DTI;
 }
 
 inline void uWater::createRippleMap() {
@@ -796,6 +1204,10 @@ inline void uWater::createRippleMap() {
     mpRippleHeightMap = new (16u) nDraw::Texture(getDTI().getName(), "HeightMap", mRippleMapSize, mRippleMapSize, 1u, 1u, nDraw::FORMAT_B8G8R8A8_UNORM, nDraw::USAGE_RENDERTARGET, 0u, nDraw::TEXMEMORY_VRAM);
 }
 
+inline uWater::Animation::Animation() : mpAnimation(nullptr) {
+    // unproven
+}
+
 inline void uWater::Animation::deactive() {
     // unproven
     if (mpAnimation != nullptr) {
@@ -803,5 +1215,32 @@ inline void uWater::Animation::deactive() {
         mpAnimation = nullptr;
     }
     mpAnimation = nullptr;
+}
+
+inline bool uWater::Animation::isActive() const {
+    return mpAnimation != nullptr;
+}
+
+inline void uWater::Animation::operator delete[](void* ptr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::uWater::DTI)->memFree(ptr);
+}
+
+inline void* uWater::Animation::operator new[](size_t size) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uWater::DTI)->memAlloc(size, 16);
+}
+
+inline void uWater::Animation::translate(const MtVector3& offset) {
+    mPos.x += offset.x;
+    mPos.y += offset.z;
+}
+
+inline uWater::Animation::~Animation() {
+    // unproven
+    if (mpAnimation != nullptr) {
+        mpAnimation->release();
+        mpAnimation = nullptr;
+    }
 }
 

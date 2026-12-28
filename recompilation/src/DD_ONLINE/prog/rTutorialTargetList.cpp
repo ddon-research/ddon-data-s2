@@ -21,8 +21,12 @@
 extern template __attribute__((noinline)) void rTbl2<cTutorialTarget>::deleteData();
 #endif
 
-const MtDTI& cTutorialTarget::getDTI() const {
-    return cTutorialTarget::DTI;
+MtObject* rTutorialTargetList::MyDTI::newInstance() const {
+    return new (16u) rTutorialTargetList;
+}
+
+MtObject* cTutorialTarget::MyDTI::newInstance() const {
+    return new (16u) cTutorialTarget;
 }
 
 void cTutorialTarget::createProperty(MtPropertyList& s) {
@@ -30,21 +34,13 @@ void cTutorialTarget::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
 }
 
-__attribute__((weak)) MtObject* cTutorialTarget::MyDTI::newInstance() const {
-    DDON_STUB("cTutorialTarget::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& rTutorialTargetList::getDTI() const {
-    return rTutorialTargetList::DTI;
-}
-
 rTutorialTargetList::~rTutorialTargetList() {
 }
 
-__attribute__((weak)) bool rTutorialTargetList::loadData(MtDataReader& r, cTutorialTarget* pData) {
-    DDON_STUB("rTutorialTargetList::loadData")
-    return {};
+bool rTutorialTargetList::loadData(MtDataReader& r, cTutorialTarget* pData) {
+    nDDOIO::readData(r, pData->mDefine);
+    nDDOIO::readData(r, pData->mComment);
+    return true;
 }
 
 bool rTutorialTargetList::saveData(MtDataWriter& w, cTutorialTarget* pData) {
@@ -53,16 +49,20 @@ bool rTutorialTargetList::saveData(MtDataWriter& w, cTutorialTarget* pData) {
     return true;
 }
 
+const MtDTI& cTutorialTarget::getDTI() const {
+    return cTutorialTarget::DTI;
+}
+
+const MtDTI& rTutorialTargetList::getDTI() const {
+    return rTutorialTargetList::DTI;
+}
+
 MT_CTSTR rTutorialTargetList::getExt() const {
     return "ttl";
 }
 
 u32 rTutorialTargetList::getDataVersion() const {
     return 256;
-}
-
-MtObject* rTutorialTargetList::MyDTI::newInstance() const {
-    return new (16u) rTutorialTargetList;
 }
 
 inline rTutorialTargetList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

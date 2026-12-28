@@ -36,16 +36,28 @@
 using u32 = unsigned int;
 bool sortClearTimeBonus(const cCycle04QuestManager::cClearTimeBonus* pObjA, const cCycle04QuestManager::cClearTimeBonus* pObjB, u32 param);
 
-const MtDTI& cCycle04QuestManager::getDTI() const {
-    return cCycle04QuestManager::DTI;
+inline cCycle04QuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCycle04QuestManager::MyDTI cCycle04QuestManager::DTI("cCycle04QuestManager", &::cCycleQuestManagerBase::DTI, 312ul, 0u, 0u);
+
+inline cCycle04QuestManager::cClearTimeBonus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCycle04QuestManager::cClearTimeBonus::MyDTI cCycle04QuestManager::cClearTimeBonus::DTI("cCycle04QuestManager::cClearTimeBonus", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline cCycle04QuestManager::cRegionBreakReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCycle04QuestManager::cRegionBreakReward::MyDTI cCycle04QuestManager::cRegionBreakReward::DTI("cCycle04QuestManager::cRegionBreakReward", &::MtObject::DTI, 16ul, 0u, 0u);
+
+bool sortClearTimeBonus(const cCycle04QuestManager::cClearTimeBonus* pObjA, const cCycle04QuestManager::cClearTimeBonus* pObjB, u32 param) {
+    return (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pObjB) + 8)) >= pObjA->getSeconds();
+}
+
+MtObject* cCycle04QuestManager::MyDTI::newInstance() const {
+    return new (16u) cCycle04QuestManager;
 }
 
 void* cCycle04QuestManager::operator new(size_t sz, u32 align) {
     return cCycle04QuestManager::getAllocator()->memAlloc(sz, align, cCycle04QuestManager::DTI.getID());
-}
-
-u32 cCycle04QuestManager::getQuestManagerType() const {
-    return 7;
 }
 
 u32 cCycle04QuestManager::getMainStageNo(nQuest::SCHEDULE_ID cycleContentsScheduleId) const {
@@ -87,9 +99,44 @@ nQuest::CYCLE_CONTENTS_CATEGORY cCycle04QuestManager::getCycleContentsCategory()
     return nQuest::CYCLE_CONTENTS_CATEGORY_RAID_BOSS;
 }
 
-__attribute__((weak)) void cCycle04QuestManager::callbackPhase(void* pPacket) {
-    DDON_STUB("cCycle04QuestManager::callbackPhase")
-    /* stub */
+void cCycle04QuestManager::callbackPhase(void* pPacket) {
+    nUserSession::CPacket_S2C_RAID_BOSS_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_RAID_BOSS_NOTICE*>(pPacket);
+    nQuest::CYCLE_CONTENTS_PERIOD oldPeriod = nQuest::CYCLE_CONTENTS_PERIOD_NONE;
+    nQuest::SCHEDULE_ID cycleContentsScheduleId = nQuest::INVALID_SCHEDULE_ID;
+    if (pNoticePacket->RaidBossNoticeDataList().length() != 0) {
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory = static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(pNoticePacket->RaidBossNoticeDataList()[0]->m_Common.m_unCategoryType);
+        cycleContentsScheduleId = nQuest::SCHEDULE_ID(pNoticePacket->RaidBossNoticeDataList()[0]->m_Common.m_unCycleContentsScheduleId);
+        oldPeriod = getCycleContentsPeriodFromSubCategory(subCategory);
+        setCycleContentsPeriod(subCategory, nQuest::CYCLE_CONTENTS_PERIOD_NONE);
+        cCycleQuestSubCategoryManager* pSubCategory = getSubCategoryMgr(subCategory);
+        if (pSubCategory == nullptr) {
+            pSubCategory = new (16u) cCycleQuestSubCategoryManager();
+            if (pSubCategory != nullptr) {
+                pSubCategory->setParent(this);
+                pSubCategory->setSubCategoryType(subCategory);
+                pSubCategory->setCycleContentsScheduleId(cycleContentsScheduleId);
+                mSubCategory.add(pSubCategory);
+            }
+        }
+        if (pSubCategory != nullptr) {
+            pSubCategory->registTask(pNoticePacket->RaidBossNoticeDataList());
+        }
+    }
+    setRewardNothing(false);
+    const u32 listNum = pNoticePacket->RaidBossNoticeDataList().length();
+    for (u32 i = 0; i < listNum; i++) {
+        CDataRaidBossNoticeData* pRaidBoss = pNoticePacket->RaidBossNoticeDataList()[i];
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory = static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(pRaidBoss->m_Common.m_unCategoryType);
+        setCycleContentsScheduleId(subCategory, nQuest::SCHEDULE_ID(pRaidBoss->m_Common.m_unCycleContentsScheduleId));
+        if (pRaidBoss->m_Common.m_ucNoticeType <= nQuest::CYCLE_CONTENTS_PERIOD_RECEIVING) {
+            if (oldPeriod != nQuest::CYCLE_CONTENTS_PERIOD_NONE && oldPeriod != pRaidBoss->m_Common.m_ucNoticeType) {
+                sQuestManagerExt::getInstance()->releaseEntryBoardChangePhase(nQuest::SCHEDULE_ID(pRaidBoss->m_Common.m_unCycleContentsScheduleId));
+            }
+            setCycleContentsPeriod(subCategory, static_cast<nQuest::CYCLE_CONTENTS_PERIOD>(pRaidBoss->m_Common.m_ucNoticeType));
+            setAcceptReward(pRaidBoss->m_Common.m_bIsGetReward);
+        }
+    }
+    registSituationInfo(cycleContentsScheduleId, pNoticePacket->QuestContentsSituationInfoDetailList());
 }
 
 void cCycle04QuestManager::setClearTimeBonus(const ClearTimePointBonusVec& clearTimePointBonus) {
@@ -320,16 +367,8 @@ cCycle04QuestManager::~cCycle04QuestManager() {
     }
 }
 
-inline cCycle04QuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCycle04QuestManager::MyDTI cCycle04QuestManager::DTI("cCycle04QuestManager", &::cCycleQuestManagerBase::DTI, 312ul, 0u, 0u);
-
-MtObject* cCycle04QuestManager::MyDTI::newInstance() const {
-    return new (16u) cCycle04QuestManager;
-}
-
-const MtDTI& cCycle04QuestManager::cClearTimeBonus::getDTI() const {
-    return cCycle04QuestManager::cClearTimeBonus::DTI;
+MtObject* cCycle04QuestManager::cClearTimeBonus::MyDTI::newInstance() const {
+    return new (16u) cCycle04QuestManager::cClearTimeBonus;
 }
 
 cCycle04QuestManager::cClearTimeBonus::~cClearTimeBonus() {
@@ -338,31 +377,27 @@ cCycle04QuestManager::cClearTimeBonus::~cClearTimeBonus() {
 void cCycle04QuestManager::cClearTimeBonus::createProerty(MtPropertyList& s) {
 }
 
-inline cCycle04QuestManager::cClearTimeBonus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtObject* cCycle04QuestManager::cRegionBreakReward::MyDTI::newInstance() const {
+    return new (16u) cCycle04QuestManager::cRegionBreakReward;
+}
 
-cCycle04QuestManager::cClearTimeBonus::MyDTI cCycle04QuestManager::cClearTimeBonus::DTI("cCycle04QuestManager::cClearTimeBonus", &::MtObject::DTI, 16ul, 0u, 0u);
+const MtDTI& cCycle04QuestManager::getDTI() const {
+    return cCycle04QuestManager::DTI;
+}
 
-MtObject* cCycle04QuestManager::cClearTimeBonus::MyDTI::newInstance() const {
-    return new (16u) cCycle04QuestManager::cClearTimeBonus;
+u32 cCycle04QuestManager::getQuestManagerType() const {
+    return 7;
+}
+
+const MtDTI& cCycle04QuestManager::cClearTimeBonus::getDTI() const {
+    return cCycle04QuestManager::cClearTimeBonus::DTI;
 }
 
 const MtDTI& cCycle04QuestManager::cRegionBreakReward::getDTI() const {
     return cCycle04QuestManager::cRegionBreakReward::DTI;
 }
 
-inline cCycle04QuestManager::cRegionBreakReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCycle04QuestManager::cRegionBreakReward::MyDTI cCycle04QuestManager::cRegionBreakReward::DTI("cCycle04QuestManager::cRegionBreakReward", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cCycle04QuestManager::cRegionBreakReward::MyDTI::newInstance() const {
-    return new (16u) cCycle04QuestManager::cRegionBreakReward;
-}
-
-bool sortClearTimeBonus(const cCycle04QuestManager::cClearTimeBonus* pObjA, const cCycle04QuestManager::cClearTimeBonus* pObjB, u32 param) {
-    return (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pObjB) + 8)) >= pObjA->getSeconds();
-}
+template MtTypedArray<cCycle04QuestManager::cRegionBreakReward>::~MtTypedArray();
 
 template MtTypedArray<cCycle04QuestManager::cClearTimeBonus>::~MtTypedArray();
-
-template MtTypedArray<cCycle04QuestManager::cRegionBreakReward>::~MtTypedArray();
 

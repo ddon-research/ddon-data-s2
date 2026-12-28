@@ -436,6 +436,7 @@ inline bool sPadExt::cPadInfo::isVibration() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sMain.h"
 
 inline sPadExt::cPadInfo* sPadExt::getGamePad(s32 id) {
     return &this->mPadInfo[id];
@@ -443,6 +444,118 @@ inline sPadExt::cPadInfo* sPadExt::getGamePad(s32 id) {
 
 inline bool sPadExt::isAutoRunButtonHold() const {
     return mIsAutoRunButtonHold;
+}
+
+inline bool sPadExt::isIgnore() {
+    // unproven
+    return mIsIgnore;
+}
+
+inline void sPadExt::updateDeltaTime() {
+    u64 timer = sMain::getInstance()->getTimer();
+    if (mPrevTimer == 0) {
+        mPrevTimer = timer;
+    }
+    mDeltaTime = timer - mPrevTimer;
+    mPrevTimer = timer;
+}
+
+inline void sPadExt::updateIgnore() {
+    if (mIgnoreTimer > 0) {
+        mIgnoreTimer -= mDeltaTime;
+        if (mIgnoreTimer < 0) {
+            mIgnoreTimer = 0;
+        }
+    }
+}
+
+inline bool sPadExt::cPadInfo::checkPadSys(sPadExt::PAD_BTN_TYPE button, sPadExt::PAD_TIMING check) {
+    u32 chk_button = getPadSetting(button);
+    switch (check) {
+        case PAD_TRG:
+            return (mBtn.trg & chk_button) != 0;
+        case PAD_ON:
+            return (mBtn.on & chk_button) != 0;
+        case PAD_REP:
+            return (mBtn.rep & chk_button) != 0;
+        case PAD_ACL:
+            return (mBtn.acl & chk_button) != 0;
+        case PAD_REL:
+            return (mBtn.rel & chk_button) != 0;
+    }
+    return false;
+}
+
+inline bool sPadExt::cPadInfo::checkPadUDRLSys(sPadExt::PAD_BTN_TYPE button, sPadExt::PAD_TIMING check) {
+    u32 btn = 0;
+    switch (button) {
+        case UI_UP:
+            btn = 0x10;
+            break;
+        case UI_DOWN:
+            btn = 0x40;
+            break;
+        case UI_LEFT:
+            btn = 0x80;
+            break;
+        case UI_RIGHT:
+            btn = 0x20;
+            break;
+        default:
+            break;
+    }
+    switch (check) {
+        case PAD_TRG:
+            return (mBtnUDRL.trg & btn) != 0;
+        case PAD_ON:
+            return (mBtnUDRL.on & btn) != 0;
+        case PAD_REP:
+            return (mBtnUDRL.rep & btn) != 0;
+        case PAD_ACL:
+            return (mBtnUDRL.acl & btn) != 0;
+        case PAD_REL:
+            return (mBtnUDRL.rel & btn) != 0;
+    }
+    return false;
+}
+
+inline void sPadExt::cPadInfo::initVibration() {
+    stVibInfo* vp = mVibInfo;
+    do {
+        initVibration(vp);
+    } while (++vp < &mVibInfo[VIB_INFO_NUM]);
+}
+
+inline void sPadExt::cPadInfo::initVibration(sPadExt::cPadInfo::stVibInfo* vp) {
+    vp->mIsMove = false;
+    vp->mIsPause = false;
+    vp->mType = -1;
+    vp->mTimeLeft = vp->mVib = vp->mEndVib = vp->mAdd = 0;
+}
+
+inline void sPadExt::cPadInfo::setEnable(bool flag) {
+    mIsEnable = flag;
+}
+
+inline void sPadExt::cPadInfo::setVibrationEnable(bool flag) {
+    mIsVibEnable = flag;
+    if (!flag) {
+        stopVibration();
+    }
+}
+
+inline void sPadExt::cPadInfo::updateVibration(u32 deltaTime) {
+    stVibInfo* vp = mVibInfo;
+    do {
+        if (vp->mIsMove && !vp->mIsPause) {
+            vp->mTimeLeft -= deltaTime;
+            if (vp->mTimeLeft <= 0) {
+                initVibration(vp);
+            } else {
+                vp->mVib += vp->mAdd * deltaTime;
+            }
+        }
+    } while (++vp < &mVibInfo[VIB_INFO_NUM]);
 }
 
 inline MtAllocator* sPadExt::getAllocator() {

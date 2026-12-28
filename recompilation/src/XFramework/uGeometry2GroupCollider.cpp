@@ -21,11 +21,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uGeometry2GroupCollider::usage() {
+inline uGeometry2GroupCollider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGeometry2GroupCollider::MyDTI uGeometry2GroupCollider::DTI("uGeometry2GroupCollider", &::uGeometry2Base::DTI, 336ul, 0u, 0u);
+
+MtObject* uGeometry2GroupCollider::MyDTI::newInstance() const {
+    return new (16u) uGeometry2GroupCollider;
 }
 
-const MtDTI& uGeometry2GroupCollider::getDTI() const {
-    return uGeometry2GroupCollider::DTI;
+void uGeometry2GroupCollider::usage() {
 }
 
 uGeometry2GroupCollider::uGeometry2GroupCollider() {
@@ -50,6 +54,31 @@ void uGeometry2GroupCollider::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpGeometryGroupUnit", reinterpret_cast<MT_MFUNC>(&::uGeometry2GroupCollider::getRegistGeometryGroupUnit), reinterpret_cast<MT_MFUNC>(&::uGeometry2GroupCollider::registGeometryGroupUnit), 144u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mFlgRegistCollider", &mFlgRegistCollider, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mNodeArray", static_cast<MtObject*>(&mNodeArray), 2u, 0u);
+}
+
+uGeometry2Group* uGeometry2GroupCollider::getRegistGeometryGroupUnit() const {
+    return mpGeometryGroupUnit;
+}
+
+void uGeometry2GroupCollider::registGeometryGroupUnit(uGeometry2Group* pGeometryGroup) {
+    if (pGeometryGroup != mpGeometryGroupUnit) {
+        mpGeometryGroupUnit = pGeometryGroup;
+        restoreNodeFromGeometry();
+        MtObject* v0_11 = mOwnerSystem.getRegistOwner();
+        u32 v0_10 = mNodeArray.mLength;
+        if (v0_10 != 0) {
+            for (unsigned int i0_3 = 0;;) {
+                if (mNodeArray.mpArray[i0_3] != nullptr) {
+                    static_cast<uGeometry2Collider*>(mNodeArray.mpArray[i0_3])->registOwner(static_cast<uModel*>(v0_11));
+                }
+                if (v0_10 != (i0_3 + 1u)) {
+                    i0_3 = i0_3 + 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 MT_CTSTR uGeometry2GroupCollider::getName() {
@@ -127,31 +156,6 @@ void uGeometry2GroupCollider::draw(cDraw* pdraw) {
     }
 }
 
-void uGeometry2GroupCollider::registGeometryGroupUnit(uGeometry2Group* pGeometryGroup) {
-    if (pGeometryGroup != mpGeometryGroupUnit) {
-        mpGeometryGroupUnit = pGeometryGroup;
-        restoreNodeFromGeometry();
-        MtObject* v0_11 = mOwnerSystem.getRegistOwner();
-        u32 v0_10 = mNodeArray.mLength;
-        if (v0_10 != 0) {
-            for (unsigned int i0_3 = 0;;) {
-                if (mNodeArray.mpArray[i0_3] != nullptr) {
-                    static_cast<uGeometry2Collider*>(mNodeArray.mpArray[i0_3])->registOwner(static_cast<uModel*>(v0_11));
-                }
-                if (v0_10 != (i0_3 + 1u)) {
-                    i0_3 = i0_3 + 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-uGeometry2Group* uGeometry2GroupCollider::getRegistGeometryGroupUnit() const {
-    return mpGeometryGroupUnit;
-}
-
 void uGeometry2GroupCollider::restoreNodeFromGeometry() {
     if (mpGeometryGroupUnit != nullptr) {
         u32 t0 = mpGeometryGroupUnit->getGeometryGroupNum();
@@ -204,11 +208,7 @@ void uGeometry2GroupCollider::restoreNodeFromGeometry() {
     }
 }
 
-inline uGeometry2GroupCollider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGeometry2GroupCollider::MyDTI uGeometry2GroupCollider::DTI("uGeometry2GroupCollider", &::uGeometry2Base::DTI, 336ul, 0u, 0u);
-
-MtObject* uGeometry2GroupCollider::MyDTI::newInstance() const {
-    return new (16u) uGeometry2GroupCollider;
+const MtDTI& uGeometry2GroupCollider::getDTI() const {
+    return uGeometry2GroupCollider::DTI;
 }
 

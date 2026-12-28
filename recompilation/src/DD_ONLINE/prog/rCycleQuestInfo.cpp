@@ -16,12 +16,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCycleQuestInfo::getDTI() const {
-    return rCycleQuestInfo::DTI;
-}
+inline rCycleQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rCycleQuestInfo::getExt() const {
-    return "cqi";
+rCycleQuestInfo::MyDTI rCycleQuestInfo::DTI("rCycleQuestInfo", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rCycleQuestInfo::cCycleQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCycleQuestInfo::cCycleQuestInfo::MyDTI rCycleQuestInfo::cCycleQuestInfo::DTI("rCycleQuestInfo::cCycleQuestInfo", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI rCycleQuestInfo::cCycleQuestSituationInfo::DTI("rCycleQuestInfo::cCycleQuestSituationInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* rCycleQuestInfo::MyDTI::newInstance() const {
+    return new (16u) rCycleQuestInfo;
 }
 
 rCycleQuestInfo::~rCycleQuestInfo() {
@@ -83,16 +91,8 @@ bool rCycleQuestInfo::load(MtStream& in) {
     return false;
 }
 
-inline rCycleQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCycleQuestInfo::MyDTI rCycleQuestInfo::DTI("rCycleQuestInfo", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rCycleQuestInfo::MyDTI::newInstance() const {
-    return new (16u) rCycleQuestInfo;
-}
-
-const MtDTI& rCycleQuestInfo::cCycleQuestInfo::getDTI() const {
-    return rCycleQuestInfo::cCycleQuestInfo::DTI;
+MtObject* rCycleQuestInfo::cCycleQuestInfo::MyDTI::newInstance() const {
+    return new (16u) rCycleQuestInfo::cCycleQuestInfo;
 }
 
 rCycleQuestInfo::cCycleQuestInfo::~cCycleQuestInfo() {
@@ -162,16 +162,8 @@ bool rCycleQuestInfo::cCycleQuestInfo::save(MtDataWriter& w) {
     return true;
 }
 
-inline rCycleQuestInfo::cCycleQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCycleQuestInfo::cCycleQuestInfo::MyDTI rCycleQuestInfo::cCycleQuestInfo::DTI("rCycleQuestInfo::cCycleQuestInfo", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* rCycleQuestInfo::cCycleQuestInfo::MyDTI::newInstance() const {
-    return new (16u) rCycleQuestInfo::cCycleQuestInfo;
-}
-
-const MtDTI& rCycleQuestInfo::cCycleQuestSituationInfo::getDTI() const {
-    return rCycleQuestInfo::cCycleQuestSituationInfo::DTI;
+MtObject* rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI::newInstance() const {
+    return new (16u) rCycleQuestInfo::cCycleQuestSituationInfo;
 }
 
 rCycleQuestInfo::cCycleQuestSituationInfo::~cCycleQuestSituationInfo() {
@@ -184,12 +176,20 @@ void rCycleQuestInfo::cCycleQuestSituationInfo::createProperty(MtPropertyList& s
     s << MtProperty(static_cast<MtObject*>(this), "mSituationDetailIdx", &mSituationDetailIdx, 0u, 0u);
 }
 
-inline rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCycleQuestInfo::getDTI() const {
+    return rCycleQuestInfo::DTI;
+}
 
-rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI rCycleQuestInfo::cCycleQuestSituationInfo::DTI("rCycleQuestInfo::cCycleQuestSituationInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+MT_CTSTR rCycleQuestInfo::getExt() const {
+    return "cqi";
+}
 
-MtObject* rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI::newInstance() const {
-    return new (16u) rCycleQuestInfo::cCycleQuestSituationInfo;
+const MtDTI& rCycleQuestInfo::cCycleQuestInfo::getDTI() const {
+    return rCycleQuestInfo::cCycleQuestInfo::DTI;
+}
+
+const MtDTI& rCycleQuestInfo::cCycleQuestSituationInfo::getDTI() const {
+    return rCycleQuestInfo::cCycleQuestSituationInfo::DTI;
 }
 
 template MtTypedArray<rCycleQuestInfo::cCycleQuestInfo>::~MtTypedArray();

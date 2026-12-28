@@ -60,6 +60,10 @@ private:
 inline MtVariable::MtVariable() {
 }
 
+inline MtVariable::MtVariable(u32 ui) : mType(UINT) {
+    mUint = ui;
+}
+
 inline MtVariable::MtVariable(f32 ff) : mType(FLOAT) {
     // unproven
     mFloat = ff;
@@ -69,6 +73,19 @@ inline MtVariable::MtVariable(MtVariable::Type type) {
     // unproven
     mType = type;
     mUint = 0;
+}
+
+inline u32 MtVariable::getUint() const {
+    if (mType == UINT) {
+        return mUint;
+    }
+    if (mType == INT) {
+        return mInt;
+    }
+    if (mType == FLOAT) {
+        return mFloat;
+    }
+    return mUint;
 }
 
 inline MtVariable::operator float() const {

@@ -97,6 +97,19 @@ inline void* uGUICapLogo::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUICapLogo::skipFadeOut() {
+    if (mSkip) {
+        mAlpha += -0.2f;
+        if (mAlpha < 0.0f) {
+            ++mNextFlow;
+            mAlpha = 0.0f;
+        }
+        if (getInstNull()) {
+            getInstNull()->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
+        }
+    }
+}
+
 inline MtAllocator* uGUICapLogo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICapLogo::DTI);
 }

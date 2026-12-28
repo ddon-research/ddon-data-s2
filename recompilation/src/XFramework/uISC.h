@@ -245,6 +245,11 @@ inline uISC::ISC::ISC() : IscID(0), joint(0), enableBack(false), cam(MtVector3(1
     memset(mClusterDisp, 0xFF, sizeof(mClusterDisp));
 }
 
+inline MtAllocator* uISC::ISC::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uISC::ISC::DTI);
+}
+
 inline void uISC::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uISC::DTI)->memFree(p_addr);
 }

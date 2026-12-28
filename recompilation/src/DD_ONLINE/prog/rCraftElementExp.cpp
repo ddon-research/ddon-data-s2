@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCraftElementExpData::getDTI() const {
-    return cCraftElementExpData::DTI;
+inline cCraftElementExpData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCraftElementExpData::MyDTI cCraftElementExpData::DTI("cCraftElementExpData", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rCraftElementExp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCraftElementExp::MyDTI rCraftElementExp::DTI("rCraftElementExp", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCraftElementExpData::MyDTI::newInstance() const {
+    return new (16u) cCraftElementExpData;
 }
 
 void cCraftElementExpData::createProperty(MtPropertyList& s) {
@@ -20,16 +28,8 @@ void cCraftElementExpData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPrice", &mPrice, 0u, 0u);
 }
 
-inline cCraftElementExpData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCraftElementExpData::MyDTI cCraftElementExpData::DTI("cCraftElementExpData", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cCraftElementExpData::MyDTI::newInstance() const {
-    return new (16u) cCraftElementExpData;
-}
-
-const MtDTI& rCraftElementExp::getDTI() const {
-    return rCraftElementExp::DTI;
+MtObject* rCraftElementExp::MyDTI::newInstance() const {
+    return new (16u) rCraftElementExp;
 }
 
 bool rCraftElementExp::loadData(MtDataReader& in, cCraftElementExpData* pData) {
@@ -38,20 +38,20 @@ bool rCraftElementExp::loadData(MtDataReader& in, cCraftElementExpData* pData) {
     return true;
 }
 
+const MtDTI& cCraftElementExpData::getDTI() const {
+    return cCraftElementExpData::DTI;
+}
+
+const MtDTI& rCraftElementExp::getDTI() const {
+    return rCraftElementExp::DTI;
+}
+
 MT_CTSTR rCraftElementExp::getExt() const {
     return "cee";
 }
 
 u32 rCraftElementExp::getDataVersion() const {
     return 1;
-}
-
-inline rCraftElementExp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCraftElementExp::MyDTI rCraftElementExp::DTI("rCraftElementExp", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCraftElementExp::MyDTI::newInstance() const {
-    return new (16u) rCraftElementExp;
 }
 
 template cCraftElementExpData* rTbl2<cCraftElementExpData>::getData(unsigned int);

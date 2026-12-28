@@ -181,6 +181,27 @@ inline cStartPos::cStartPos() {
     }
 }
 
+inline void cStartPos::copy(rStartPos::Info* pinfo) {
+    setPos(pinfo->mPos);
+    setAng(pinfo->mAng);
+    for (u32 i = 0; i < 7; i++) {
+        setOfsPos(i, pinfo->mOfsPos[i]);
+        setOfsAng(i, pinfo->mOfsAng[i]);
+    }
+}
+
+inline void cStartPos::setOfsAng(u32 index, f32 ag) {
+    ofsang[index] = MtVector3(0.0f, ag, 0.0f);
+}
+
+inline void cStartPos::setOfsPos(u32 index, MtVector3& ps) {
+    ofspos[index] = ps;
+}
+
+inline void cStartPos::setPos(MtVector3& ps) {
+    pos = ps;
+}
+
 inline u32 rStartPos::getInfoNum() {
     return mInfoList.mLength;
 }

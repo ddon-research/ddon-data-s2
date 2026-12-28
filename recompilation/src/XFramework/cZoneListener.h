@@ -208,10 +208,10 @@ inline bool cZoneListener::isCallbackOnceContentsGroup() const {
     return mFlgCallbackSingleCallContentsGroup;
 }
 
-inline void cZoneListener::operator delete(void* p_addr) {
-    ::MtMemoryAllocator::getAllocator(::cZoneListener::DTI)->memFree(p_addr);
+inline MtAllocator* cZoneListenerEx::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cZoneListenerEx::DTI);
 }
 
-inline void cZoneListenerEx::operator delete(void* p_addr) {
-    ::MtMemoryAllocator::getAllocator(::cZoneListenerEx::DTI)->memFree(p_addr);
+inline void cZoneListener::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cZoneListener::DTI)->memFree(p_addr);
 }

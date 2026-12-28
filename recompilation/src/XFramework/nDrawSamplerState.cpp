@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::SamplerState::getDTI() const {
-    return nDraw::SamplerState::DTI;
+inline nDraw::SamplerState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::SamplerState::MyDTI nDraw::SamplerState::DTI("nDraw::SamplerState", &::nDraw::Resource::DTI, 96ul, 0u, 0u);
+
+MtObject* nDraw::SamplerState::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::SamplerState(static_cast<const nDraw::SAMPLER_DESC*>(nullptr));
 }
 
 void* nDraw::SamplerState::operator new(size_t sz, u32 align) {
@@ -242,20 +246,16 @@ nDraw::SamplerState::SamplerState(const nDraw::SAMPLER_DESC* pdesc) : mDesc(*pde
     calcCRC(&mDesc, sizeof(mDesc));
 }
 
+nDraw::SamplerState::~SamplerState() {
+}
+
+const MtDTI& nDraw::SamplerState::getDTI() const {
+    return nDraw::SamplerState::DTI;
+}
+
 nDraw::HSamplerState nDraw::SamplerState::getHandle() const {
     return const_cast<nDraw::HSamplerState>(&mSamplerState);
 }
 
 static auto ddon_emit_0x01bbc7d0 __attribute__((used)) = &nDraw::SamplerState::getDesc;
-
-nDraw::SamplerState::~SamplerState() {
-}
-
-inline nDraw::SamplerState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nDraw::SamplerState::MyDTI nDraw::SamplerState::DTI("nDraw::SamplerState", &::nDraw::Resource::DTI, 96ul, 0u, 0u);
-
-MtObject* nDraw::SamplerState::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::SamplerState(static_cast<const nDraw::SAMPLER_DESC*>(nullptr));
-}
 

@@ -14,8 +14,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cUnit::getDTI() const {
-    return cUnit::DTI;
+inline cUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cUnit::MyDTI cUnit::DTI("cUnit", &::MtObject::DTI, 72ul, 0u, 1u);
+
+inline cUnit::cHardwareDispCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cUnit::cHardwareDispCtrl::MyDTI cUnit::cHardwareDispCtrl::DTI("cUnit::cHardwareDispCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cUnit::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cUnit::cUnit() {
@@ -33,6 +41,14 @@ cUnit::cUnit() {
     mpHardwareDispCtrl = nullptr;
 }
 
+void cUnit::setup() {
+    mpHardwareDispCtrl = createHardwareDispCtrl();
+}
+
+MtUI* cUnit::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
 cUnit::~cUnit() {
     if (mpHardwareDispCtrl == nullptr) {
         return;
@@ -41,34 +57,12 @@ cUnit::~cUnit() {
     mpHardwareDispCtrl = nullptr;
 }
 
-void cUnit::setup() {
-    mpHardwareDispCtrl = createHardwareDispCtrl();
+MT_CTSTR cUnit::getName() {
+    return getDTI().mName;
 }
-
-static auto ddon_emit_0x01b5bc80 __attribute__((used)) = &cUnit::getMoveLine;
 
 bool cUnit::checkUnitGroup(u32 group) const {
     return ((mUnitGroup >> (group & 63u)) & 1ul) != 0;
-}
-
-u64 cUnit::getDefaultUnitGroup() const {
-    return 0;
-}
-
-u64 cUnit::getSystemUnitGroup() const {
-    return 0;
-}
-
-bool cUnit::getBoundary(MtSphere* pdst) {
-    return false;
-}
-
-MtUI* cUnit::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MT_CTSTR cUnit::getName() {
-    return getDTI().mName;
 }
 
 void cUnit::createProperty(MtPropertyList& s) {
@@ -90,20 +84,6 @@ void cUnit::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASS, "mpHardwareDispCtrl", reinterpret_cast<MT_MFUNC>(&::cUnit::getHardwareDispCtrl), reinterpret_cast<MT_MFUNC>(&::cUnit::setHardwareDispCtrl), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-static auto ddon_emit_0x01b5bc00 __attribute__((used)) = &cUnit::setFix;
-
-static auto ddon_emit_0x01b5bb80 __attribute__((used)) = &cUnit::setMove;
-
-static auto ddon_emit_0x01b5bc30 __attribute__((used)) = &cUnit::setDrawMode;
-
-static auto ddon_emit_0x01b5bc20 __attribute__((used)) = &cUnit::getDrawMode;
-
-static auto ddon_emit_0x01b5bc50 __attribute__((used)) = &cUnit::setDrawView;
-
-static auto ddon_emit_0x01b5bc40 __attribute__((used)) = &cUnit::getDrawView;
-
-static auto ddon_emit_0x01b5bcb0 __attribute__((used)) = &cUnit::getBeFlag;
-
 bool cUnit::isMove() const {
     if (mBeFlag == BEFLAG_MOVE && (mUnitAttr & UATTR_MOVE)) {
         return true;
@@ -111,45 +91,35 @@ bool cUnit::isMove() const {
     return false;
 }
 
-void cUnit::getDrawUnitState(u32& type, u32& priority) const {
-    type = 9;
-    priority = 0;
-}
-
-u32 cUnit::getUseCommandCacheNum() {
-    return 0;
-}
-
-u32 cUnit::getUseMaxCommandCacheNum() {
-    return 0;
-}
-
-bool cUnit::isPossibleDrawFromDrawBuffer() {
-    return (sRender::mpInstance)->isPossibleDrawFromDrawBuffer();
-}
-
-bool cUnit::isEnableInstance() const {
-    return (mBeFlag - 1u) <= 1u;
-}
-
-void cUnit::setBeFlag(u32 bf) {
-    mBeFlag = bf;
-}
+static auto ddon_emit_0x01b5bb80 __attribute__((used)) = &cUnit::setMove;
 
 bool cUnit::getTrans() const {
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 17)) & 8) >> 3);
 }
 
-void cUnit::setMoveLine(u32 line) {
-    mMoveLine = line;
-}
+static auto ddon_emit_0x01b5bc00 __attribute__((used)) = &cUnit::setFix;
+
+static auto ddon_emit_0x01b5bc20 __attribute__((used)) = &cUnit::getDrawMode;
+
+static auto ddon_emit_0x01b5bc30 __attribute__((used)) = &cUnit::setDrawMode;
+
+static auto ddon_emit_0x01b5bc40 __attribute__((used)) = &cUnit::getDrawView;
+
+static auto ddon_emit_0x01b5bc50 __attribute__((used)) = &cUnit::setDrawView;
 
 void cUnit::setName(MT_CTSTR) {
 }
 
-__attribute__((weak)) cUnit::cHardwareDispCtrl* cUnit::createHardwareDispCtrl() {
-    DDON_STUB("cUnit::createHardwareDispCtrl")
-    return nullptr;
+static auto ddon_emit_0x01b5bc80 __attribute__((used)) = &cUnit::getMoveLine;
+
+void cUnit::setMoveLine(u32 line) {
+    mMoveLine = line;
+}
+
+static auto ddon_emit_0x01b5bcb0 __attribute__((used)) = &cUnit::getBeFlag;
+
+void cUnit::setBeFlag(u32 bf) {
+    mBeFlag = bf;
 }
 
 static auto ddon_emit_0x01b5bcd0 __attribute__((used)) = &cUnit::getHardwareDispCtrl;
@@ -157,31 +127,21 @@ static auto ddon_emit_0x01b5bcd0 __attribute__((used)) = &cUnit::getHardwareDisp
 void cUnit::setHardwareDispCtrl(cUnit::cHardwareDispCtrl* set) {
 }
 
-inline cUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cUnit::MyDTI cUnit::DTI("cUnit", &::MtObject::DTI, 72ul, 0u, 1u);
-
-MtObject* cUnit::MyDTI::newInstance() const {
-    return nullptr;
+void cUnit::getDrawUnitState(u32& type, u32& priority) const {
+    type = 9;
+    priority = 0;
 }
 
-const MtDTI& cUnit::cHardwareDispCtrl::getDTI() const {
-    return cUnit::cHardwareDispCtrl::DTI;
+bool cUnit::isPossibleDrawFromDrawBuffer() {
+    return (sRender::mpInstance)->isPossibleDrawFromDrawBuffer();
+}
+
+MtObject* cUnit::cHardwareDispCtrl::MyDTI::newInstance() const {
+    return new (16u) cUnit::cHardwareDispCtrl;
 }
 
 void* cUnit::cHardwareDispCtrl::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(cUnit::cHardwareDispCtrl::DTI)->memAlloc(sz, align, cUnit::cHardwareDispCtrl::DTI.mID);
-}
-
-void cUnit::cHardwareDispCtrl::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mFlag", &mFlag, 0u, 0u);
-}
-
-void cUnit::cHardwareDispCtrl::init() {
-    mHard = 1;
-    mFlag = 0;
-    mOldFlag = 0;
-    mpOwner = nullptr;
 }
 
 void cUnit::cHardwareDispCtrl::update() {
@@ -195,19 +155,59 @@ void cUnit::cHardwareDispCtrl::update() {
     mOldFlag = mFlag;
 }
 
+void cUnit::cHardwareDispCtrl::init() {
+    mHard = 1;
+    mFlag = 0;
+    mOldFlag = 0;
+    mpOwner = nullptr;
+}
+
+void cUnit::cHardwareDispCtrl::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mFlag", &mFlag, 0u, 0u);
+}
+
+bool cUnit::isEnableInstance() const {
+    return (mBeFlag - 1u) <= 1u;
+}
+
+const MtDTI& cUnit::getDTI() const {
+    return cUnit::DTI;
+}
+
+u64 cUnit::getDefaultUnitGroup() const {
+    return 0;
+}
+
+u64 cUnit::getSystemUnitGroup() const {
+    return 0;
+}
+
+bool cUnit::getBoundary(MtSphere* pdst) {
+    return false;
+}
+
+u32 cUnit::getUseCommandCacheNum() {
+    return 0;
+}
+
+u32 cUnit::getUseMaxCommandCacheNum() {
+    return 0;
+}
+
+__attribute__((weak)) cUnit::cHardwareDispCtrl* cUnit::createHardwareDispCtrl() {
+    DDON_STUB("cUnit::createHardwareDispCtrl")
+    return nullptr;
+}
+
+const MtDTI& cUnit::cHardwareDispCtrl::getDTI() const {
+    return cUnit::cHardwareDispCtrl::DTI;
+}
+
 bool cUnit::cHardwareDispCtrl::isDispOperateHard() {
     return ((mFlag >> (mHard & 31u)) & 1u) == 0;
 }
 
 bool cUnit::cHardwareDispCtrl::isDispOperateHardOld() {
     return ((mOldFlag >> (mHard & 31u)) & 1u) == 0;
-}
-
-inline cUnit::cHardwareDispCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cUnit::cHardwareDispCtrl::MyDTI cUnit::cHardwareDispCtrl::DTI("cUnit::cHardwareDispCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cUnit::cHardwareDispCtrl::MyDTI::newInstance() const {
-    return new (16u) cUnit::cHardwareDispCtrl;
 }
 

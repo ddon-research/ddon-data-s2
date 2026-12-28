@@ -24,8 +24,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAISvDynamicPathFinding::getDTI() const {
-    return cAISvDynamicPathFinding::DTI;
+MtObject* cAISvDynamicPathFinding::MyDTI::newInstance() const {
+    return new (16u) cAISvDynamicPathFinding;
 }
 
 void* cAISvDynamicPathFinding::operator new(size_t sz, u32 align) {
@@ -91,17 +91,28 @@ cAISvDynamicPathFinding::GroupManagement::Group* cAISvDynamicPathFinding::getGro
     }
 }
 
-MtObject* cAISvDynamicPathFinding::MyDTI::newInstance() const {
-    return new (16u) cAISvDynamicPathFinding;
+MtObject* cAISvDynamicPathFinding::GroupManagement::Group::MyDTI::newInstance() const {
+    return new (16) cAISvDynamicPathFinding::GroupManagement::Group;
 }
 
-const MtDTI& cAISvDynamicPathFinding::GroupManagement::getDTI() const {
-    return cAISvDynamicPathFinding::GroupManagement::DTI;
+MtObject* cAISvDynamicPathFinding::GroupManagement::MyDTI::newInstance() const {
+    return new (16) cAISvDynamicPathFinding::GroupManagement;
 }
 
-__attribute__((noinline)) cAISvDynamicPathFinding::GroupManagement::~GroupManagement() {
-    DDON_STUB("cAISvDynamicPathFinding::GroupManagement::~GroupManagement")
-    /* stub */
+cAISvDynamicPathFinding::GroupManagement::~GroupManagement() {
+    if (mpGroup != nullptr) {
+        delete[] mpGroup;
+    }
+}
+
+cAISvDynamicPathFinding::GroupManagement::Group::~Group() {
+    if (mpVertex != nullptr) {
+        MtMemoryAllocator::getAllocator(cAISvDynamicPathFinding::DTI)->memFree(static_cast<void*>(mpVertex));
+    }
+    if (mpUnitIndex == nullptr) {
+        return;
+    }
+    MtMemoryAllocator::getAllocator(cAISvDynamicPathFinding::DTI)->memFree(static_cast<void*>(mpUnitIndex));
 }
 
 void cAISvDynamicPathFinding::GroupManagement::createProperty(MtPropertyList& s) {
@@ -109,9 +120,14 @@ void cAISvDynamicPathFinding::GroupManagement::createProperty(MtPropertyList& s)
     s << MtProperty(static_cast<MtObject*>(this), "mDeltaTime", &mDeltaTime, 0u, 0u);
 }
 
+static auto ddon_emit_0x01b6b760 __attribute__((used)) = &cAISvDynamicPathFinding::GroupManagement::getRange;
+
 static auto ddon_emit_0x01b6b770 __attribute__((used)) = &cAISvDynamicPathFinding::GroupManagement::setRange;
 
-static auto ddon_emit_0x01b6b760 __attribute__((used)) = &cAISvDynamicPathFinding::GroupManagement::getRange;
+__attribute__((weak)) bool cAISvDynamicPathFinding::GroupManagement::GroupScanning() {
+    DDON_STUB("cAISvDynamicPathFinding::GroupManagement::GroupScanning")
+    return {};
+}
 
 bool cAISvDynamicPathFinding::GroupManagement::MergeToPos() {
     u32 v0_1 = mUnit.mNumberOfUnit;
@@ -156,90 +172,121 @@ bool cAISvDynamicPathFinding::GroupManagement::MergeToPos() {
     return false;
 }
 
-__attribute__((weak)) bool cAISvDynamicPathFinding::GroupManagement::GroupScanning() {
-    DDON_STUB("cAISvDynamicPathFinding::GroupManagement::GroupScanning")
-    return {};
-}
-
 __attribute__((weak)) void cAISvDynamicPathFinding::GroupManagement::GrahamScanning(cAISvDynamicPathFinding::GroupManagement::Group* pGroup, u32 axis, MtVector3* vertex, u32 num) {
     DDON_STUB("cAISvDynamicPathFinding::GroupManagement::GrahamScanning")
     /* stub */
-}
-
-MtObject* cAISvDynamicPathFinding::GroupManagement::MyDTI::newInstance() const {
-    return new (16) cAISvDynamicPathFinding::GroupManagement;
-}
-
-const MtDTI& cAISvDynamicPathFinding::GroupManagement::Group::getDTI() const {
-    return cAISvDynamicPathFinding::GroupManagement::Group::DTI;
-}
-
-cAISvDynamicPathFinding::GroupManagement::Group::~Group() {
-    if (mpVertex != nullptr) {
-        MtMemoryAllocator::getAllocator(cAISvDynamicPathFinding::DTI)->memFree(static_cast<void*>(mpVertex));
-    }
-    if (mpUnitIndex == nullptr) {
-        return;
-    }
-    MtMemoryAllocator::getAllocator(cAISvDynamicPathFinding::DTI)->memFree(static_cast<void*>(mpUnitIndex));
-}
-
-MtObject* cAISvDynamicPathFinding::GroupManagement::Group::MyDTI::newInstance() const {
-    return new (16) cAISvDynamicPathFinding::GroupManagement::Group;
-}
-
-const MtDTI& cAISvDynamicPathFinding::UnitManagement::getDTI() const {
-    return cAISvDynamicPathFinding::UnitManagement::DTI;
-}
-
-cAISvDynamicPathFinding::UnitManagement::~UnitManagement() {
-    Unit* t1 = mpUnits;
-    if (t1 != nullptr) {
-        void* t2 = reinterpret_cast<char*>(t1) - 16;
-        MtMemoryAllocator::getAllocator(cAISvDynamicPathFinding::UnitManagement::Unit::DTI)->memFree(t2);
-    }
-}
-
-MtObject* cAISvDynamicPathFinding::UnitManagement::MyDTI::newInstance() const {
-    return new (16u) cAISvDynamicPathFinding::UnitManagement;
-}
-
-const MtDTI& cAISvDynamicPathFinding::UnitManagement::Unit::getDTI() const {
-    return cAISvDynamicPathFinding::UnitManagement::Unit::DTI;
 }
 
 MtObject* cAISvDynamicPathFinding::UnitManagement::Unit::MyDTI::newInstance() const {
     return new (16u) cAISvDynamicPathFinding::UnitManagement::Unit;
 }
 
-const MtDTI& cAISvDynamicPathFinding::TraceManagement::getDTI() const {
-    return cAISvDynamicPathFinding::TraceManagement::DTI;
+MtObject* cAISvDynamicPathFinding::UnitManagement::MyDTI::newInstance() const {
+    return new (16u) cAISvDynamicPathFinding::UnitManagement;
 }
 
-cAISvDynamicPathFinding::TraceManagement::~TraceManagement() {
-    delete[] mpTrace;
+cAISvDynamicPathFinding::UnitManagement::~UnitManagement() {
+    delete[] mpUnits;
 }
 
-__attribute__((weak)) void cAISvDynamicPathFinding::TraceManagement::addTrace(cAIPathTrace* pTrace) {
-    DDON_STUB("cAISvDynamicPathFinding::TraceManagement::addTrace")
-    /* stub */
-}
-
-__attribute__((weak)) void cAISvDynamicPathFinding::TraceManagement::removeTrace(cAIPathTrace* pTrace) {
-    DDON_STUB("cAISvDynamicPathFinding::TraceManagement::removeTrace")
-    /* stub */
+MtObject* cAISvDynamicPathFinding::TraceManagement::Trace::MyDTI::newInstance() const {
+    return new (16u) cAISvDynamicPathFinding::TraceManagement::Trace;
 }
 
 MtObject* cAISvDynamicPathFinding::TraceManagement::MyDTI::newInstance() const {
     return new (16u) cAISvDynamicPathFinding::TraceManagement;
 }
 
+cAISvDynamicPathFinding::TraceManagement::~TraceManagement() {
+    delete[] mpTrace;
+}
+
+void cAISvDynamicPathFinding::TraceManagement::addTrace(cAIPathTrace* pTrace) {
+    for (u32 i = 0; i < mNumberOfTrace; i++) {
+        if (mpTrace[i].mpAddr == pTrace) {
+            return;
+        }
+    }
+    
+    u32 num = mNumberOfTrace + 1;
+    Trace* pTraces = new (16u) Trace[num];
+    
+    for (u32 i = 0; i < mNumberOfTrace; i++) {
+        pTraces[i].mpAddr = mpTrace[i].mpAddr;
+    }
+    
+    pTraces[mNumberOfTrace].mpAddr = pTrace;
+    mNumberOfTrace++;
+    
+    if (mpTrace != nullptr) {
+        delete[] mpTrace;
+    }
+    
+    mpTrace = pTraces;
+}
+
+void cAISvDynamicPathFinding::TraceManagement::removeTrace(cAIPathTrace* pTrace) {
+    u32 index;
+    for (index = 0; index < mNumberOfTrace; ++index) {
+        if (mpTrace[index].mpAddr == pTrace) {
+            break;
+        }
+    }
+    if (index >= mNumberOfTrace) {
+        return;
+    }
+    
+    u32 num = mNumberOfTrace - 1;
+    if (num == 0) {
+        mNumberOfTrace = 0;
+        if (mpTrace != nullptr) {
+            delete[] mpTrace;
+            mpTrace = nullptr;
+        }
+        return;
+    }
+    
+    Trace* pTraces = new (16u) Trace[num];
+    index = 0;
+    for (u32 i = 0; i < mNumberOfTrace; ++i) {
+        if (mpTrace[i].mpAddr != pTrace) {
+            pTraces[index++].mpAddr = mpTrace[i].mpAddr;
+        }
+    }
+    mNumberOfTrace--;
+    
+    if (mpTrace != nullptr) {
+        delete[] mpTrace;
+    }
+    mpTrace = pTraces;
+}
+
+const MtDTI& cAISvDynamicPathFinding::GroupManagement::getDTI() const {
+    return cAISvDynamicPathFinding::GroupManagement::DTI;
+}
+
+const MtDTI& cAISvDynamicPathFinding::getDTI() const {
+    return cAISvDynamicPathFinding::DTI;
+}
+
+const MtDTI& cAISvDynamicPathFinding::UnitManagement::getDTI() const {
+    return cAISvDynamicPathFinding::UnitManagement::DTI;
+}
+
+const MtDTI& cAISvDynamicPathFinding::TraceManagement::getDTI() const {
+    return cAISvDynamicPathFinding::TraceManagement::DTI;
+}
+
 const MtDTI& cAISvDynamicPathFinding::TraceManagement::Trace::getDTI() const {
     return cAISvDynamicPathFinding::TraceManagement::Trace::DTI;
 }
 
-MtObject* cAISvDynamicPathFinding::TraceManagement::Trace::MyDTI::newInstance() const {
-    return new (16u) cAISvDynamicPathFinding::TraceManagement::Trace;
+const MtDTI& cAISvDynamicPathFinding::UnitManagement::Unit::getDTI() const {
+    return cAISvDynamicPathFinding::UnitManagement::Unit::DTI;
+}
+
+const MtDTI& cAISvDynamicPathFinding::GroupManagement::Group::getDTI() const {
+    return cAISvDynamicPathFinding::GroupManagement::Group::DTI;
 }
 
 inline cAISvDynamicPathFinding::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -294,13 +341,33 @@ inline void* cAISvDynamicPathFinding::GroupManagement::operator new(size_t sz, u
     return ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::GroupManagement::DTI)->memAlloc(sz, align, ::cAISvDynamicPathFinding::GroupManagement::DTI.::MtDTI::getID());
 }
 
+inline void cAISvDynamicPathFinding::GroupManagement::Group::operator delete[](void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::GroupManagement::Group::DTI)->memFree(p_addr);
+}
+
 inline void* cAISvDynamicPathFinding::GroupManagement::Group::operator new(size_t sz, u32 align) {
     // unproven
     return ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::GroupManagement::Group::DTI)->memAlloc(sz, align, ::cAISvDynamicPathFinding::GroupManagement::Group::DTI.::MtDTI::getID());
 }
 
+inline void cAISvDynamicPathFinding::TraceManagement::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::TraceManagement::DTI)->memFree(p_addr);
+}
+
 inline void cAISvDynamicPathFinding::TraceManagement::Trace::operator delete[](void* p_addr) {
     // unproven
     ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::TraceManagement::Trace::DTI)->memFree(p_addr);
+}
+
+inline void* cAISvDynamicPathFinding::TraceManagement::Trace::operator new[](size_t sz, u32 align) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cAISvDynamicPathFinding::TraceManagement::Trace::DTI)->memAlloc(sz, align, cAISvDynamicPathFinding::TraceManagement::Trace::DTI.getID());
+}
+
+inline void cAISvDynamicPathFinding::UnitManagement::Unit::operator delete[](void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::UnitManagement::Unit::DTI)->memFree(p_addr);
 }
 

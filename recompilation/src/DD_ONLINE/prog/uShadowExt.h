@@ -210,6 +210,10 @@ inline uStableShadowExt::uStableShadowExt() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uPointShadowExt::setLightPosOffset(const MtVector3& offset) {
+    mLightOffset = offset;
+}
+
 inline void* uLightSpaceShadowExt::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uLightSpaceShadowExt::DTI)->memAlloc(sz, align, ::uLightSpaceShadowExt::DTI.::MtDTI::getID());
 }

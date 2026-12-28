@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCamera::getDTI() const {
-    return uCamera::DTI;
+inline uCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCamera::MyDTI uCamera::DTI("uCamera", &::cUnit::DTI, 176ul, 0u, 1u);
+
+MtObject* uCamera::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 uCamera::uCamera() {
@@ -43,15 +47,6 @@ uCamera::uCamera() {
     mWorldTargetPos.pad_ = 0.0f;
 }
 
-void uCamera::move() {
-}
-
-void uCamera::moveAfter() {
-    sCamera::getInstance()->updateViewportFrustum(this);
-    mWorldCameraPos = getWorldPos();
-    mWorldTargetPos = getWorldTargetPos();
-}
-
 void uCamera::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
     mCameraPos.x = offset.x + mCameraPos.x;
     mCameraPos.y = offset.y + mCameraPos.y;
@@ -76,17 +71,22 @@ MtUI* uCamera::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
+void uCamera::move() {
+}
+
+void uCamera::moveAfter() {
+    sCamera::getInstance()->updateViewportFrustum(this);
+    mWorldCameraPos = getWorldPos();
+    mWorldTargetPos = getWorldTargetPos();
+}
+
 MtVector3 uCamera::getWorldTargetPos() {
     MtMatrix mv = getViewMat().inverseFast();
     f32 len = (mTargetPos - mCameraPos).length();
     return MtVector3(mv.m[3]) - MtVector3(mv.m[2]) * len;
 }
 
-inline uCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCamera::MyDTI uCamera::DTI("uCamera", &::cUnit::DTI, 176ul, 0u, 1u);
-
-MtObject* uCamera::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& uCamera::getDTI() const {
+    return uCamera::DTI;
 }
 

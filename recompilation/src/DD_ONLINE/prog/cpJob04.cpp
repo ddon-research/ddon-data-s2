@@ -196,8 +196,12 @@ static const cpJob04::CIRCLE_PARAM circleParamTbl[6] = {
     {13, 64, 4194304, 4143, 4145, 4146, 4147, 4294967295, 18, 16, 0, 1, 8388608, 2},
 };
 
-const MtDTI& cpJob04::getDTI() const {
-    return cpJob04::DTI;
+inline cpJob04::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJob04::MyDTI cpJob04::DTI("cpJob04", &::cpJobBase::DTI, 176ul, 0u, 0u);
+
+MtObject* cpJob04::MyDTI::newInstance() const {
+    return new (16u) cpJob04;
 }
 
 void* cpJob04::operator new(size_t sz, u32 align) {
@@ -237,6 +241,227 @@ void cpJob04::setup() {
     this->cpJobBase::setup();
 }
 
+void cpJob04::before() {
+    this->cpJobBase::before();
+    if (!mClearFloating) {
+        return;
+    }
+    mCanFloating = true;
+    mAirChantCount = 0;
+    mClearFloating = false;
+}
+
+void cpJob04::update() {
+    cpJobBase::update();
+    u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
+    if (nowAct == 0x2016) {
+        if (mpHuman->isMaster()) {
+            cContextInterface& pCon = mpHuman->mContextInterface;
+            u16 work = pCon.getCustomWork();
+            u16 bitForNormal = 0;
+            if (isShiftHealingCircle()) {
+                bitForNormal = CUSTOM_WORK_NORMAL_HEAL << 8;
+            } else if (checkShiftBitFlg(FIELD_TYPE_SAINT)) {
+                bitForNormal = CUSTOM_WORK_NORMAL_SAINT << 8;
+            }
+            u16 bitForCustom = 0;
+            if (checkShiftBitFlg(FIELD_TYPE_ATTACK)) {
+                bitForCustom = CUSTOM_WORK_CUSTOM_ATTACK << 11;
+            } else if (checkShiftBitFlg(FIELD_TYPE_DEFENCE)) {
+                bitForCustom = CUSTOM_WORK_CUSTOM_DEFENCE << 11;
+            } else if (checkShiftBitFlg(FIELD_TYPE_IRON)) {
+                bitForCustom = CUSTOM_WORK_CUSTOM_IRON << 11;
+            } else if (checkShiftBitFlg(FIELD_TYPE_SOLACE)) {
+                bitForCustom = CUSTOM_WORK_CUSTOM_SOLACE << 11;
+            }
+            work = (work & 0xff) | bitForNormal | bitForCustom;
+            pCon.setCustomWork(work);
+        } else {
+            cContextInterface& pCon = mpHuman->mContextInterface;
+            u16 work = pCon.getCustomWork();
+            if (work & (CUSTOM_WORK_NORMAL_HEAL << 8)) {
+                seBothBitFlg(FIELD_TYPE_HEAL, true);
+                seBothBitFlg(FIELD_TYPE_SAINT, false);
+            } else if (work & (CUSTOM_WORK_NORMAL_SAINT << 8)) {
+                seBothBitFlg(FIELD_TYPE_HEAL, false);
+                seBothBitFlg(FIELD_TYPE_SAINT, true);
+            } else {
+                seBothBitFlg(FIELD_TYPE_HEAL, false);
+                seBothBitFlg(FIELD_TYPE_SAINT, false);
+            }
+            if (work & (CUSTOM_WORK_CUSTOM_ATTACK << 11)) {
+                seBothBitFlg(FIELD_TYPE_ATTACK, true);
+                seBothBitFlg(FIELD_TYPE_DEFENCE, false);
+                seBothBitFlg(FIELD_TYPE_IRON, false);
+                seBothBitFlg(FIELD_TYPE_SOLACE, false);
+            } else if (work & (CUSTOM_WORK_CUSTOM_DEFENCE << 11)) {
+                seBothBitFlg(FIELD_TYPE_ATTACK, false);
+                seBothBitFlg(FIELD_TYPE_DEFENCE, true);
+                seBothBitFlg(FIELD_TYPE_IRON, false);
+                seBothBitFlg(FIELD_TYPE_SOLACE, false);
+            } else if (work & (CUSTOM_WORK_CUSTOM_IRON << 11)) {
+                seBothBitFlg(FIELD_TYPE_ATTACK, false);
+                seBothBitFlg(FIELD_TYPE_DEFENCE, false);
+                seBothBitFlg(FIELD_TYPE_IRON, true);
+                seBothBitFlg(FIELD_TYPE_SOLACE, false);
+            } else if (work & (CUSTOM_WORK_CUSTOM_SOLACE << 11)) {
+                seBothBitFlg(FIELD_TYPE_ATTACK, false);
+                seBothBitFlg(FIELD_TYPE_DEFENCE, false);
+                seBothBitFlg(FIELD_TYPE_IRON, false);
+                seBothBitFlg(FIELD_TYPE_SOLACE, true);
+            } else {
+                seBothBitFlg(FIELD_TYPE_ATTACK, false);
+                seBothBitFlg(FIELD_TYPE_DEFENCE, false);
+                seBothBitFlg(FIELD_TYPE_IRON, false);
+                seBothBitFlg(FIELD_TYPE_SOLACE, false);
+            }
+        }
+    }
+    if (mReservationEffectKillFlg > 0) {
+        for (int i = 0; i < mReservationEffectKillFlg; i++) {
+            mpHuman->addShlDeleteBit(1 << mReservationNum[i]);
+        }
+        mReservationEffectKillFlg = 0;
+    }
+    if (!mpHuman->isObjStatus(2)) {
+        mCanFloating = true;
+        mAirChantCount = 0;
+    }
+    if (nowAct == 0x200d) {
+        mAirChantCount = 0;
+    }
+    circleProc();
+    if (mIsHealSpot) {
+        mHealSpotTimer -= sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+        if (mHealSpotTimer < 0.0f) {
+            mpHuman->addShlDeleteBit(2);
+            mIsHealSpot = false;
+        }
+    }
+    if (mIsCureSpot) {
+        mCureSpotTimer -= sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+        if (mCureSpotTimer < 0.0f) {
+            mpHuman->addShlDeleteBit(4);
+            mIsCureSpot = false;
+        }
+    }
+    if (mIsEnergySpot) {
+        mEnergySpotTimer -= sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+        if (mEnergySpotTimer < 0.0f) {
+            mpHuman->addShlDeleteBit(16384);
+            mIsEnergySpot = false;
+        }
+    }
+    if (mIsShortCharge) {
+        u32 act = mpHuman->getActMgrPtr()->getActionNo();
+        if (act != 0x102d && act != 0x102e) {
+            setIsShortChargeFlg(false);
+            mpHuman->addShlDeleteBit(2097152);
+        }
+    }
+}
+
+void cpJob04::circleProc() {
+    bool fieldActive = false;
+    bool nearCameraflg = false;
+    bool farCameraflg = false;
+    if (mpHuman->isMaster()) {
+        for (u32 i = NORMAL_CIRCLE_INDEX; i < NORMAL_CIRCLE_NUM; i++) {
+            if (checkFeildBitFlg(circleParamTbl[i].FieldBit)) {
+                if (mpHuman->getNormalSkillLv(static_cast<nHuman::GROW_NORMAL_SKILL_ENUM>(circleParamTbl[i].SkillID)) != nHuman::HM_SKILL_LV_NONE) {
+                    ReduceStamina(circleParamTbl[i].StaminaNo, 2);
+                    farCameraflg = true;
+                } else {
+                    ReduceStamina(circleParamTbl[i].StaminaNo, 1);
+                }
+                fieldActive = true;
+                nearCameraflg = true;
+            }
+        }
+        for (u32 i = CUSTOM_CIRCLE_INDEX; i < CUSTOM_CIRCLE_NUM; i++) {
+            if (checkFeildBitFlg(circleParamTbl[i].FieldBit)) {
+                ReduceStamina(circleParamTbl[i].StaminaNo, mpHuman->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(circleParamTbl[i].SkillID)));
+                fieldActive = true;
+                nearCameraflg = true;
+            }
+        }
+        if (isSoulFull()) {
+            ReduceStamina(7, mpHuman->getCustomSkillLv(nHuman::CUSTOM_SKILL_ID_08));
+            fieldActive = true;
+            nearCameraflg = true;
+        }
+        if (isGuardBits()) {
+            mNowGuardTimes = cheackGuardBit();
+            if (isCheckGuard) {
+                u32 noAct = mpHuman->getActMgrPtr()->getActionNo();
+                if (noAct != 4120) {
+                    isCheckGuard = false;
+                    mIsReadyKillBit = true;
+                }
+            }
+            if (mNowGuardTimes <= 0 && mIsReadyKillBit) {
+                mpHuman->offUsingDamageProtect();
+                mGuardBitFlgs = 0;
+                isCheckGuard = false;
+                mIsReadyKillBit = false;
+                mpHuman->addShlDeleteBit(7936);
+                mpHuman->setLimitedActInfo(4118, false);
+            } else {
+                mpHuman->addInvType(nObjCollision::INV_TYPE_NO_REACTION);
+                mpHuman->setDamageProtectPercent(100.0f);
+                mpHuman->onUsingDamageProtect();
+            }
+            fieldActive = true;
+        } else {
+            mpHuman->offUsingDamageProtect();
+            isCheckGuard = false;
+            mIsReadyKillBit = false;
+        }
+        if (isBlastOption()) {
+            fieldActive = true;
+        }
+        if (fieldActive) {
+            if (mpHuman->isMaster()) {
+                if (mpHuman->isPlayer() && nearCameraflg) {
+                    if (farCameraflg) {
+                        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(104, mpHuman, false);
+                    } else {
+                        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(103, mpHuman, false);
+                    }
+                }
+                cContextPlayerInfo* pInfo = mpHuman->getContextPlayerInfo();
+                if (pInfo != nullptr) {
+                    if (pInfo->isStaminaEmpty()) {
+                        clearAllCircle();
+                    }
+                    mpHuman->getStaminaCtrl().requestStopRecover();
+                }
+            }
+        }
+    }
+    circleHateProc();
+    if (mpHuman->isMaster()) {
+        u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
+        if (nowAct == 8214) {
+            mpHuman->getStaminaCtrl().requestStopRecover();
+            if (!isGuardBits()) {
+                ReduceStamina(14, 1);
+            }
+            if (mpHuman->isMyPlayer()) {
+                static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraJobResource(102, mpHuman, false);
+            }
+        }
+    }
+    u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
+    if (nowAct == 8214) {
+        checkRangeCircleShiftAll();
+    }
+}
+
+void cpJob04::after() {
+    this->cpJobBase::after();
+}
+
 void cpJob04::setupJobData() {
     this->cpJobBase::setupJobData();
     if (mpHuman == nullptr) {
@@ -266,28 +491,145 @@ void cpJob04::setupJobData() {
     setMagicChantParam("job04", "RES_ID_JOB04_CHANT");
 }
 
-void cpJob04::before() {
-    this->cpJobBase::before();
-    if (!mClearFloating) {
-        return;
+bool cpJob04::checkFeildBitFlg(u32 bit) {
+    return (bit & mCircleFlgs) != 0;
+}
+
+bool cpJob04::isGuardBits() {
+    return mGuardBitFlgs != 0;
+}
+
+void cpJob04::clearAllCircle() {
+    mCircleFlgs = 0;
+    mShiftFlgs = 0;
+    for (u32 i = NORMAL_CIRCLE_INDEX; i < NORMAL_CIRCLE_NUM; ++i) {
+        deleteNormalCircle(circleParamTbl[i]);
+        deleteNormalShiftCircle(circleParamTbl[i]);
     }
-    mCanFloating = true;
-    mAirChantCount = 0;
-    mClearFloating = false;
+    for (u32 i = CUSTOM_CIRCLE_INDEX; i < CUSTOM_CIRCLE_NUM; ++i) {
+        deleteCustomCircle(circleParamTbl[i]);
+        deleteCustomShiftCircle(circleParamTbl[i]);
+    }
+    mpHuman->addShlDeleteBit(128);
+    if (isSoulFull()) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mPos = MtVector3::Zero;
+        info.mShotGroup = 7;
+        info.mShotIndex = 8;
+        info.mIsConst = true;
+        info.mConstUId = mpHuman->getUnitParam();
+        info.mConstJoint = 2;
+        info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+        mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+    }
+    mpHuman->setLimitedActInfo(nHuman::ACT_JOB04_CUSTOM08, false);
+    mpHuman->addShlDeleteBit(7936);
+    mpHuman->setLimitedActInfo(4118, false);
+    mpHuman->setLimitedActInfo(4148, false);
+    mpHuman->addShlDeleteBit(16777216);
+    isCheckGuard = false;
+    mIsReadyKillBit = true;
+    mGuardBitFlgs = 0;
 }
 
-__attribute__((weak)) void cpJob04::update() {
-    DDON_STUB("cpJob04::update")
+void cpJob04::circleHateProc() {
+    u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
+    if ((*static_cast<const u8*>(static_cast<const void*>(&mCircleFlgs)) & FIELD_TYPE_HEAL) == 0) {
+        if (nowAct != nHuman::ACT_JOB_04_CIRCLE_SHIFT) {
+            return;
+        }
+    }
+    f32 interval = mpHuman->getJobAdjustParam(4);
+    f32 haterange = mpHuman->getJobAdjustParam(3);
+    f32 hatesub = mpHuman->getJobAdjustParam(6);
+    f32 hateadd;
+    f32 hateHeightRange;
+    if (isHealingCircle()) {
+        hateadd = mpHuman->getJobAdjustParam(5);
+        hateHeightRange = mpHuman->getJobAdjustParam(0x2e);
+    } else {
+        hateadd = mpHuman->getJobAdjustParam(7);
+        hateHeightRange = mpHuman->getJobAdjustParam(0x2f);
+    }
+    if (sArea::getInstance() != nullptr) {
+        if (isHealingCircle()) {
+            s32 level;
+            s32 param;
+            if (mpHuman->getContextPlayerInfo() != nullptr &&
+                mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0053, level, param, 0) &&
+                static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+                f32 dis = hateadd - hatesub;
+                hateadd -= dis;
+                hateadd += dis * (static_cast<f32>(param) / 100.0f);
+            }
+        }
+        if (nowAct == nHuman::ACT_JOB_04_CIRCLE_SHIFT) {
+            s32 level;
+            s32 param;
+            if (mpHuman->getContextPlayerInfo() != nullptr &&
+                mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0052, level, param, 0) &&
+                static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+                f32 dis = hateadd - hatesub;
+                hateadd -= dis;
+                hateadd += dis * (static_cast<f32>(param) / 100.0f);
+            }
+        }
+    }
+    if (sArea::getInstance() != nullptr && isHealingCircle()) {
+        s32 level;
+        s32 param;
+        if (mpHuman->getContextPlayerInfo() != nullptr &&
+            mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0207, level, param, 0) &&
+            static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+            f32 dis = hateadd - hatesub;
+            hateadd -= dis;
+            hateadd += dis * (static_cast<f32>(param) / 100.0f);
+        }
+        level = 0;
+        param = 0;
+        if (mpHuman->getContextPlayerInfo() != nullptr &&
+            mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0209, level, param, 0) &&
+            static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+            f32 dis = hateadd - hatesub;
+            hateadd -= dis;
+            hateadd += dis * (static_cast<f32>(param) / 100.0f);
+        }
+    }
+    if (!mpHuman->isHumanEnemy()) {
+        if (mHealHateInterval <= 0.0f) {
+            mHealHateInterval = interval;
+            if (sEnemyManager::getInstance()->getUnitNum() != 0) {
+                MtTypedArray<uCharacter> ar;
+                for (u32 i = 0; i < sEnemyManager::getInstance()->getUnitNum(); i++) {
+                    uCharacter* pEm = sEnemyManager::getInstance()->getUnit<uCharacter>(i);
+                    if (pEm != nullptr) {
+                        f32 lengthSq = (pEm->getWorldPos() - mpHuman->getWorldPos()).lengthSq();
+                        f32 range = haterange;
+                        if (lengthSq < nDDOMath::Sq(range)) {
+                            ar.add(pEm);
+                        }
+                    }
+                }
+                for (u32 i = 0; i < ar.length(); i++) {
+                    uCharacter* p_target = ar.at(i);
+                    if (p_target != nullptr && p_target->getThinkMode() == nEnemy::EM_THINK_MODE_BATTLE) {
+                        cEvaluationName::cEvaluation* p_eva = p_target->getEvaluation();
+                        if (p_eva != nullptr) {
+                            f32 add = hateadd;
+                            f32 sub = hatesub;
+                            p_eva->addEvaluationLimitHeight(mpHuman, cEvaluationName::cEvaluationPoint::CAT_MAGIC_HEAL, add, sub, false, true, 0.0f, false, hateHeightRange);
+                        }
+                    }
+                }
+            }
+        }
+        mHealHateInterval -= mpHuman->getDeltaTime();
+    }
+}
+
+__attribute__((weak)) void cpJob04::checkRangeCircleShiftAll() {
+    DDON_STUB("cpJob04::checkRangeCircleShiftAll")
     /* stub */
-}
-
-__attribute__((weak)) void cpJob04::circleProc() {
-    DDON_STUB("cpJob04::circleProc")
-    /* stub */
-}
-
-void cpJob04::after() {
-    this->cpJobBase::after();
 }
 
 void cpJob04::notifyDeleteShell(s32 work) {
@@ -420,8 +762,130 @@ void cpJob04::notifyDeleteShell(s32 work) {
     }
 }
 
+void cpJob04::killAllCircle() {
+    if (!mpHuman->checkEnableMenuUIAct()) {
+        return;
+    }
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8203, false);
+    mCircleFlgs = mCircleFlgs & 0xFFFFFFFBu;
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x10001u;
+    mShiftFlgs = mShiftFlgs & 0xFFFFFFFBu;
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8204, false);
+    mCircleFlgs = mCircleFlgs & 0xFFFFFFDFu;
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x108000u;
+    mShiftFlgs = mShiftFlgs & 0xFFFFFFDFu;
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4096, false);
+    mCircleFlgs = mCircleFlgs & 0xFFFFFFFEu;
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x20010u;
+    mShiftFlgs = mShiftFlgs & 0xFFFFFFFEu;
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4101, false);
+    mCircleFlgs = mCircleFlgs & 0xFFFFFFFDu;
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x40020u;
+    mShiftFlgs = mShiftFlgs & 0xFFFFFFFDu;
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4128, false);
+    mCircleFlgs = mCircleFlgs & 0xFFFFFFEFu;
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x82000u;
+    mShiftFlgs = mShiftFlgs & 0xFFFFFFEFu;
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
+    mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0xC00000u;
+    mShiftFlgs = mShiftFlgs & 0xFFFFFFBFu;
+    deleteSoulFull();
+    if (mpHuman->checkEnableMenuUIAct()) {
+        mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 7936u;
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4118, false);
+        isCheckGuard = false;
+        mIsReadyKillBit = true;
+        mGuardBitFlgs = 0;
+    }
+    if (mpHuman->checkEnableMenuUIAct()) {
+        mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x1000000u;
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4148, false);
+        mCircleFlgs = mCircleFlgs & 0xFFFFFF7Fu;
+    }
+    mCircleFlgs = 0;
+    mShiftFlgs = 0;
+}
+
+void cpJob04::deleteSoulFull() {
+    if (!mpHuman->checkEnableMenuUIAct()) {
+        return;
+    }
+    mpHuman->addShlDeleteBit(128);
+    if (isSoulFull()) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mPos = MtVector3::Zero;
+        info.mShotGroup = 7;
+        info.mShotIndex = 8;
+        info.mIsConst = true;
+        info.mConstUId = mpHuman->getUnitParam();
+        info.mConstJoint = 2;
+        info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+        mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+    }
+    mpHuman->setLimitedActInfo(nHuman::ACT_JOB04_CUSTOM08, false);
+    setSoulFullFlg(false);
+}
+
+void cpJob04::deleteGuardBit() {
+    if (!mpHuman->checkEnableMenuUIAct()) {
+        return;
+    }
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 7936u;
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4118, false);
+    isCheckGuard = false;
+    mIsReadyKillBit = true;
+    mGuardBitFlgs = 0;
+}
+
+void cpJob04::deleteBlastOption() {
+    if (!mpHuman->checkEnableMenuUIAct()) {
+        return;
+    }
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x1000000u;
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4148, false);
+    mCircleFlgs = mCircleFlgs & 0xFFFFFF7Fu;
+}
+
+void cpJob04::clearCustomCircle() {
+    for (u32 i = CUSTOM_CIRCLE_INDEX; i < CUSTOM_CIRCLE_NUM; i++) {
+        deleteCustomCircle(circleParamTbl[i]);
+        deleteCustomShiftCircle(circleParamTbl[i]);
+    }
+    mpHuman->addShlDeleteBit(128);
+    if (isSoulFull()) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mPos = MtVector3::Zero;
+        info.mShotGroup = 7;
+        info.mShotIndex = 8;
+        info.mIsConst = true;
+        info.mConstUId = mpHuman->getUnitParam();
+        info.mConstJoint = 2;
+        info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+        mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+    }
+    mpHuman->setLimitedActInfo(nHuman::ACT_JOB04_CUSTOM08, false);
+    mpHuman->addShlDeleteBit(0x100);
+    mpHuman->addShlDeleteBit(0x200);
+    mpHuman->addShlDeleteBit(0x400);
+    mpHuman->addShlDeleteBit(0x800);
+    mpHuman->addShlDeleteBit(0x1000);
+    mpHuman->setLimitedActInfo(nHuman::ACT_JOB04_CUSTOM07, false);
+    mpHuman->setLimitedActInfo(4148, false);
+    mpHuman->addShlDeleteBit(0x1000000);
+    isCheckGuard = false;
+    mIsReadyKillBit = true;
+    mGuardBitFlgs = 0;
+}
+
 void cpJob04::callbackHitLand() {
     mClearFloating = true;
+}
+
+void cpJob04::callbackDie() {
+    clearAllCircle();
 }
 
 void cpJob04::callbackDamage(cHitInfo* pHitLocalInfo) {
@@ -443,186 +907,57 @@ void cpJob04::callbackDamage(cHitInfo* pHitLocalInfo) {
     hitNoticeGuardBit();
 }
 
-__attribute__((weak)) void cpJob04::callbackReqOcdAction(cOcdInfo& OcdInfo, bool initFlag) {
-    DDON_STUB("cpJob04::callbackReqOcdAction")
-    /* stub */
-}
-
-void cpJob04::callbackDie() {
-    clearAllCircle();
+void cpJob04::hitNoticeGuardBit() {
+    if (mGuardBitFlgs != 0) {
+        for (s16 i = 0; i < mGuardBitProtectTimes; i++) {
+            if (mGuardBitFlgs & (1 << i)) {
+                u32 num = cheackGuardBit();
+                if (num != 0) {
+                    mGuardBitFlgs &= ~(1 << i);
+                    if (mReservationEffectKillFlg <= mGuardBitProtectTimes && num >= mReservationEffectKillFlg) {
+                        mReservationNum[mReservationEffectKillFlg] = i + 8;
+                    }
+                    mReservationEffectKillFlg++;
+                }
+                if (mGuardBitFlgs == 0) {
+                    mpHuman->addShlDeleteBit(0x100);
+                    mpHuman->addShlDeleteBit(0x200);
+                    mpHuman->addShlDeleteBit(0x400);
+                    mpHuman->addShlDeleteBit(0x800);
+                    mpHuman->addShlDeleteBit(0x1000);
+                    mpHuman->setLimitedActInfo(nHuman::ACT_JOB04_CUSTOM07, false);
+                }
+                break;
+            }
+        }
+    }
 }
 
 void cpJob04::callbackOcdSeal() {
     clearCustomCircle();
 }
 
-__attribute__((weak)) void cpJob04::excuteSoulBomb() {
-    DDON_STUB("cpJob04::excuteSoulBomb")
-    /* stub */
+void cpJob04::excuteSoulBomb() {
+    cpShlShotCtrl::cShlShotReqInfo info;
+    if (mpHuman->getJointFromNo(2) != nullptr) {
+        info.mPos = mpHuman->getJointFromNo(2)->getWorldPos();
+    } else {
+        info.mPos = mpHuman->getWorldPos();
+    }
+    info.mDirection = mpHuman->getQuat().getDirection().normalizeFast();
+    info.mShotGroup = 7;
+    if (mpHuman->getCustomSkillLv(nHuman::CUSTOM_SKILL_ID_08) > nHuman::HM_SKILL_LV_05) {
+        info.mShotIndex = 3;
+    } else {
+        info.mShotIndex = 2;
+    }
+    info.addShotSts(static_cast<cpShlShotCtrl::SHL_NET_STS>(cpShlShotCtrl::SHL_NET_STS_POS | cpShlShotCtrl::SHL_NET_STS_DIR));
+    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+    deleteSoulFull();
 }
 
-__attribute__((weak)) void cpJob04::circleHateProc() {
-    DDON_STUB("cpJob04::circleHateProc")
-    /* stub */
-}
-
-bool cpJob04::checkFeildBitFlg(u32 bit) {
-    return (bit & mCircleFlgs) != 0;
-}
-
-void cpJob04::setFeildBitFlg(u32 bit, bool flg) {
-    mCircleFlgs = (bit | mCircleFlgs) ^ (!flg ? bit : 0u);
-}
-
-bool cpJob04::checkShiftBitFlg(u32 bit) {
-    return (bit & mShiftFlgs) != 0;
-}
-
-__attribute__((weak)) void cpJob04::BeginCircleShift() {
-    DDON_STUB("cpJob04::BeginCircleShift")
-    /* stub */
-}
-
-void cpJob04::FinishCircleShift() {
-    for (u32 i = NORMAL_CIRCLE_INDEX; i < NORMAL_CIRCLE_NUM; ++i) {
-        if (checkShiftBitFlg(circleParamTbl[i].FieldBit)) {
-            deleteNormalShiftCircle(circleParamTbl[i]);
-            createNormalCircle(circleParamTbl[i]);
-            deleteAtherNormalCircle(circleParamTbl[i]);
-        }
-    }
-    for (u32 i = CUSTOM_CIRCLE_INDEX; i < CUSTOM_CIRCLE_NUM; ++i) {
-        if (checkShiftBitFlg(circleParamTbl[i].FieldBit)) {
-            deleteCustomShiftCircle(circleParamTbl[i]);
-            createCustomCircle(circleParamTbl[i]);
-            deleteAtherCustomCircle(circleParamTbl[i]);
-        }
-    }
-}
-
-__attribute__((weak)) void cpJob04::checkRangeCircleShiftAll() {
-    DDON_STUB("cpJob04::checkRangeCircleShiftAll")
-    /* stub */
-}
-
-__attribute__((weak)) s32 cpJob04::checkShortRangeProc(MtTypedArray<uShlBase> shl_array) {
-    DDON_STUB("cpJob04::checkShortRangeProc")
-    return {};
-}
-
-__attribute__((weak)) void cpJob04::setCirclePartyAll(u32 group, u32 index, u32 type) {
-    DDON_STUB("cpJob04::setCirclePartyAll")
-    /* stub */
-}
-
-__attribute__((weak)) void cpJob04::reqCircleBitShl(u32 group, u32 index, u32 id) {
-    DDON_STUB("cpJob04::reqCircleBitShl")
-    /* stub */
-}
-
-__attribute__((weak)) bool cpJob04::checkShiftConditions(uBaseModel* pUit, u32 shlId) {
-    DDON_STUB("cpJob04::checkShiftConditions")
-    return {};
-}
-
-void cpJob04::limitCircleAllAct(u32 act) {
-    if (act == 8201) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
-    }
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8201, true);
-    if (act == 8211) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
-    }
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8211, true);
-    if (act == 4099) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4096, false);
-    }
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4099, true);
-    if (act == 4104) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4101, false);
-    }
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4104, true);
-    if (act == 4131) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4128, false);
-    }
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4131, true);
-    if (act == 4146) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
-    }
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4146, true);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4121, true);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4126, true);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4151, true);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8216, true);
-}
-
-void cpJob04::unLimitCircleAllAct() {
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8201, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8211, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4099, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4104, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4131, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4146, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4121, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4126, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4151, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8216, false);
-}
-
-void cpJob04::limitCircleAllActAir(u32 act) {
-    if ((mCircleFlgs & 4u) != 0) {
-        if (act == 8202) {
-            mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
-        }
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8202, true);
-    }
-    if ((mCircleFlgs & 32u) != 0) {
-        if (act == 8212) {
-            mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
-        }
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8212, true);
-    }
-    if ((mCircleFlgs & 1u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4100, true);
-    }
-    if ((mCircleFlgs & 2u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4105, true);
-    }
-    if ((mCircleFlgs & 16u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4132, true);
-    }
-    if ((mCircleFlgs & 64u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4147, true);
-    }
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4122, true);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4127, true);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4152, true);
-}
-
-void cpJob04::unLimitCircleAllActAir() {
-    if ((mCircleFlgs & 4u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8202, false);
-    }
-    if ((mCircleFlgs & 32u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8212, false);
-    }
-    if ((mCircleFlgs & 1u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4100, false);
-    }
-    if ((mCircleFlgs & 2u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4105, false);
-    }
-    if ((mCircleFlgs & 16u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4132, false);
-    }
-    if ((mCircleFlgs & 64u) != 0) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4147, false);
-    }
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4122, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4127, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4152, false);
+void cpJob04::callbackReqOcdAction(cOcdInfo& OcdInfo, bool initFlag) {
+    mpHuman->getActMgrPtr()->endAction();
 }
 
 void cpJob04::setHealSpotTimer(u32 skillLev) {
@@ -910,90 +1245,151 @@ void cpJob04::KillEnergySpot() {
     mIsEnergySpot = false;
 }
 
-__attribute__((weak)) void cpJob04::createNormalCircle(const cpJob04::CIRCLE_PARAM& data) {
-    DDON_STUB("cpJob04::createNormalCircle")
-    /* stub */
+void cpJob04::setGuardBits(u32 isLv2) {
+    if (isLv2 != 0) {
+        mGuardBitFlgs = mGuardBitFlgs | 31;
+    } else {
+        mGuardBitFlgs = mGuardBitFlgs | 7;
+    }
+    mGuardBitProtectTimes = (isLv2 == 0) ? 3 : 5;
+    mNowGuardTimes = mGuardBitProtectTimes;
 }
 
-__attribute__((weak)) void cpJob04::createCustomCircle(const cpJob04::CIRCLE_PARAM& data) {
-    DDON_STUB("cpJob04::createCustomCircle")
-    /* stub */
+u32 cpJob04::getGuardBitNum() const {
+    s32 num = mGuardBitProtectTimes;
+    u32 flag = mGuardBitFlgs;
+    u32 ret = 0;
+    for (s32 i = 0; i < num; i++) {
+        if (flag & (1 << i)) {
+            ret++;
+        }
+    }
+    return ret;
 }
 
-void cpJob04::deleteAtherNormalCircle(const cpJob04::CIRCLE_PARAM& data) {
-    // Approximate from the ELF
-    if (data.SkillID != 1) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8203, false);
-        mCircleFlgs = mCircleFlgs & 0xFFFFFFFBu;
-        mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 1u;
-        if (data.SkillID != 2) {
-            mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
-            mpHuman->mLimitActCtrl.setLimitedActInfo(8204, false);
-            mCircleFlgs = mCircleFlgs & 0xFFFFFFDFu;
-            mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 32768u;
+bool cpJob04::isCanFloating() {
+    uHuman* t0 = mpHuman;
+    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) != 0) {
+        nHuman::GROW_NORMAL_SKILL_ENUM t1 = cHumanActId::getNormalSkillId(8205u, static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) + 40)));
+        unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376);
+        if (t2 != 0) {
+            if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)) + 255) > 9) {
+                return false;
+            } else {
+                u32 t3 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)));
+                u32 t4 = nHuman::getNormalSkillIdArrayIndex(t1);
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t2 + (static_cast<unsigned long>(t3) * 40)) + (static_cast<unsigned long>(t4) * 4)) + 3176)) != 0) {
+                    return mCanFloating;
+                } else {
+                    return false;
+                }
+            }
+        } else {
+            return false;
         }
     } else {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
-        mpHuman->mLimitActCtrl.setLimitedActInfo(8204, false);
-        mCircleFlgs = mCircleFlgs & 0xFFFFFFDFu;
-        mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 32768u;
+        nHuman::GROW_NORMAL_SKILL_ENUM t1 = cHumanActId::getNormalSkillId(8205u, nHuman::JOB_ID_NONE);
+        unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376);
+        if (t2 != 0) {
+            if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)) + 255) > 9) {
+                return false;
+            } else {
+                u32 t3 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)));
+                u32 t4 = nHuman::getNormalSkillIdArrayIndex(t1);
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t2 + (static_cast<unsigned long>(t3) * 40)) + (static_cast<unsigned long>(t4) * 4)) + 3176)) != 0) {
+                    return mCanFloating;
+                } else {
+                    return false;
+                }
+            }
+        } else {
+            return false;
+        }
     }
 }
 
-void cpJob04::deleteAtherCustomCircle(const cpJob04::CIRCLE_PARAM& data) {
-    // Approximate from the ELF
-    if (data.SkillID != 1) {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4096, false);
-        mCircleFlgs = mCircleFlgs & 0xFFFFFFFEu;
-        mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 16u;
-        if (data.SkillID != 2) {
-            mpHuman->mLimitActCtrl.setLimitedActInfo(4101, false);
-            mCircleFlgs = mCircleFlgs & 0xFFFFFFFDu;
-            mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 32u;
-            if (data.SkillID != 9) {
-                mpHuman->mLimitActCtrl.setLimitedActInfo(4128, false);
-                mCircleFlgs = mCircleFlgs & 0xFFFFFFEFu;
-                mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 8192u;
-                if (data.SkillID != 13) {
-                    mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
-                    mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
-                    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x400000u;
+void cpJob04::setFeildBitFlg(u32 bit, bool flg) {
+    mCircleFlgs = (bit | mCircleFlgs) ^ (!flg ? bit : 0u);
+}
+
+bool cpJob04::checkShiftBitFlg(u32 bit) {
+    return (bit & mShiftFlgs) != 0;
+}
+
+void cpJob04::shlHitCountTutorialFlg(s32 id) {
+    uHuman* t0 = mpHuman;
+    if (!t0->isMaster()) {
+        return;
+    }
+    if (t0->uDDOModel::mIsPlayer) {
+        if (id != 36) {
+            if (id == 17) {
+                if ((mpHuman->mObjStatus & 32ul) == 0) {
+                    nDDOUtility::requestOnTutorialFlg(18);
                 }
             } else {
-                mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
-                mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
-                mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x400000u;
+                if (id == 14) {
+                    s32 t1 = tutorialSkillCount01;
+                    tutorialSkillCount01 = t1 + 1;
+                    if (t1 > 1) {
+                        nDDOUtility::requestOnTutorialFlg(16);
+                    }
+                }
             }
         } else {
-            mpHuman->mLimitActCtrl.setLimitedActInfo(4128, false);
-            mCircleFlgs = mCircleFlgs & 0xFFFFFFEFu;
-            mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 8192u;
-            if (data.SkillID != 13) {
-                mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
-                mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
-                mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x400000u;
-            }
-        }
-    } else {
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4101, false);
-        mCircleFlgs = mCircleFlgs & 0xFFFFFFFDu;
-        mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 32u;
-        if (data.SkillID != 9) {
-            mpHuman->mLimitActCtrl.setLimitedActInfo(4128, false);
-            mCircleFlgs = mCircleFlgs & 0xFFFFFFEFu;
-            mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 8192u;
-            if (data.SkillID != 13) {
-                mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
-                mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
-                mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x400000u;
-            }
-        } else {
-            mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
-            mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
-            mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x400000u;
+            nDDOUtility::requestOnTutorialFlg(70);
         }
     }
+}
+
+bool cpJob04::cheackIsLiveGuardBit(u32 id) {
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(static_cast<nShlBase::SHL_ID>(id), &shl_array, mpHuman);
+    return shl_array.length() != 0u;
+}
+
+void cpJob04::limitCircleAllAct(u32 act) {
+    if (act == 8201) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
+    }
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8201, true);
+    if (act == 8211) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
+    }
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8211, true);
+    if (act == 4099) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4096, false);
+    }
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4099, true);
+    if (act == 4104) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4101, false);
+    }
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4104, true);
+    if (act == 4131) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4128, false);
+    }
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4131, true);
+    if (act == 4146) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
+    }
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4146, true);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4121, true);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4126, true);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4151, true);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8216, true);
+}
+
+void cpJob04::unLimitCircleAllAct() {
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8201, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8211, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4099, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4104, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4131, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4146, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4121, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4126, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4151, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8216, false);
 }
 
 void cpJob04::circleEnd(u32 act) {
@@ -1032,6 +1428,62 @@ void cpJob04::circleEnd(u32 act) {
             mCircleFlgs = mCircleFlgs & 0xFFFFFFDFu;
         }
     }
+}
+
+void cpJob04::limitCircleAllActAir(u32 act) {
+    if ((mCircleFlgs & 4u) != 0) {
+        if (act == 8202) {
+            mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
+        }
+        mpHuman->mLimitActCtrl.setLimitedActInfo(8202, true);
+    }
+    if ((mCircleFlgs & 32u) != 0) {
+        if (act == 8212) {
+            mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
+        }
+        mpHuman->mLimitActCtrl.setLimitedActInfo(8212, true);
+    }
+    if ((mCircleFlgs & 1u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4100, true);
+    }
+    if ((mCircleFlgs & 2u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4105, true);
+    }
+    if ((mCircleFlgs & 16u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4132, true);
+    }
+    if ((mCircleFlgs & 64u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4147, true);
+    }
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4122, true);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4127, true);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4152, true);
+}
+
+void cpJob04::unLimitCircleAllActAir() {
+    if ((mCircleFlgs & 4u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
+        mpHuman->mLimitActCtrl.setLimitedActInfo(8202, false);
+    }
+    if ((mCircleFlgs & 32u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
+        mpHuman->mLimitActCtrl.setLimitedActInfo(8212, false);
+    }
+    if ((mCircleFlgs & 1u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4100, false);
+    }
+    if ((mCircleFlgs & 2u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4105, false);
+    }
+    if ((mCircleFlgs & 16u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4132, false);
+    }
+    if ((mCircleFlgs & 64u) != 0) {
+        mpHuman->mLimitActCtrl.setLimitedActInfo(4147, false);
+    }
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4122, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4127, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4152, false);
 }
 
 void cpJob04::circleEndAir(u32 act) {
@@ -1180,6 +1632,211 @@ void cpJob04::climbCircleActionProc(u32 act) {
     }
 }
 
+void cpJob04::createNormalCircle(const cpJob04::CIRCLE_PARAM& data) {
+    mpHuman->setLimitedActInfo(data.BeginAct, true);
+    mpHuman->setLimitedActInfo(data.ClimbAct, true);
+    setFeildBitFlg(data.FieldBit, true);
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.mPos = MtVector3::Zero;
+    info.mDirection = MtVector3::AxisZ;
+    info.mShotGroup = data.ShlGroup;
+    if (mpHuman->getNormalSkillLv(static_cast<nHuman::GROW_NORMAL_SKILL_ENUM>(data.SkillID)) == nHuman::HM_SKILL_LV_NONE) {
+        info.mShotIndex = data.ShlIndex;
+    } else {
+        info.mShotIndex = data.ShlIndexLv2;
+    }
+    info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+    info.setNotifyDelete(true, data.ShotAct);
+    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+}
+
+void cpJob04::setCirclePartyAll(u32 group, u32 index, u32 type) {
+    u32 partyNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyMemberInfoListRef().size();
+    bool isCanShift;
+    bool isAll = false;
+    for (u32 i = 0; i < partyNum; i++) {
+        const cContextInstHm* pCtxtHuman = nullptr;
+        isCanShift = false;
+        const cPartyMemberInfo* pMemInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyMemberInfoListRef()[i];
+        pCtxtHuman = sContextManager::getInstance()->getContextPartyPlayerFromMemberIndex(pMemInfo->m_nMemberIndex);
+        if (pCtxtHuman != nullptr) {
+            MtVector3 oneHumanPos = cContextInterface::getNetPos(pCtxtHuman, nullptr);
+            MtVector3 myPos = mpHuman->getWorldPos();
+            if (!mpHuman->isMaster()) {
+                cContextInterface& pCon = mpHuman->getContextInterface();
+                myPos = pCon.getNetPos();
+            }
+            f32 range = mpHuman->getJobAdjustParam(13);
+            f32 heightrange = mpHuman->getJobAdjustParam(14);
+            if ((oneHumanPos - myPos).length() < range && MtMath::absf(oneHumanPos.y - myPos.y) < heightrange) {
+                u32 uId = cContextInterface::getUniqueId(pCtxtHuman, nullptr);
+                uBaseModel* pUnit = sSetManager::getInstance()->getLayoutUnit(uId);
+                if (pUnit != nullptr && pUnit->isEnable()) {
+                    uDDOModel* pMel = static_cast<uDDOModel*>(pUnit);
+                    if (pMel->isHuman()) {
+                        uHuman* pHu = static_cast<uHuman*>(pMel);
+                        if (pHu->isCanShlConst() && !pHu->isDead()) {
+                            isCanShift = true;
+                        }
+                    }
+                }
+            }
+            if (isCanShift) {
+                u32 uId = cContextInterface::getUniqueId(pCtxtHuman, nullptr);
+                reqCircleBitShl(group, index, uId);
+            }
+        }
+    }
+}
+
+void cpJob04::createCustomCircle(const cpJob04::CIRCLE_PARAM& data) {
+    setFeildBitFlg(data.FieldBit, true);
+    mpHuman->setLimitedActInfo(data.BeginAct, true);
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.mPos = MtVector3::Zero;
+    info.mDirection = MtVector3::AxisZ;
+    info.mShotGroup = data.ShlGroup;
+    if (mpHuman->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(data.SkillID)) > nHuman::HM_SKILL_LV_05) {
+        info.mShotIndex = data.ShlIndexLv2;
+    } else {
+        info.mShotIndex = data.ShlIndex;
+    }
+    info.addShotSts(static_cast<cpShlShotCtrl::SHL_NET_STS>(cpShlShotCtrl::SHL_NET_STS_POS | cpShlShotCtrl::SHL_NET_STS_DIR));
+    info.setNotifyDelete(true, data.ShotAct);
+    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+}
+
+void cpJob04::deleteAtherNormalCircle(const cpJob04::CIRCLE_PARAM& data) {
+    for (u32 i = 0; i < 2; i++) {
+        if (data.SkillID != circleParamTbl[i].SkillID) {
+            deleteNormalCircle(circleParamTbl[i]);
+        }
+    }
+}
+
+void cpJob04::deleteAtherCustomCircle(const cpJob04::CIRCLE_PARAM& data) {
+    for (u32 i = 2; i < 6; i++) {
+        if (data.SkillID != circleParamTbl[i].SkillID) {
+            deleteCustomCircle(circleParamTbl[i]);
+        }
+    }
+}
+
+void cpJob04::BeginCircleShift() {
+    for (u32 i = 0; i < 2; i++) {
+        if (checkFeildBitFlg(circleParamTbl[i].FieldBit)) {
+            deleteNormalCircle(circleParamTbl[i]);
+            createNormalShiftCircle(circleParamTbl[i]);
+        }
+    }
+    for (u32 i = 2; i < 6; i++) {
+        if (checkFeildBitFlg(circleParamTbl[i].FieldBit)) {
+            deleteCustomCircle(circleParamTbl[i]);
+            createCustomShiftCircle(circleParamTbl[i]);
+            deleteAtherNormalCircle(circleParamTbl[i]);
+        }
+    }
+}
+
+void cpJob04::FinishCircleShift() {
+    for (u32 i = NORMAL_CIRCLE_INDEX; i < NORMAL_CIRCLE_NUM; ++i) {
+        if (checkShiftBitFlg(circleParamTbl[i].FieldBit)) {
+            deleteNormalShiftCircle(circleParamTbl[i]);
+            createNormalCircle(circleParamTbl[i]);
+            deleteAtherNormalCircle(circleParamTbl[i]);
+        }
+    }
+    for (u32 i = CUSTOM_CIRCLE_INDEX; i < CUSTOM_CIRCLE_NUM; ++i) {
+        if (checkShiftBitFlg(circleParamTbl[i].FieldBit)) {
+            deleteCustomShiftCircle(circleParamTbl[i]);
+            createCustomCircle(circleParamTbl[i]);
+            deleteAtherCustomCircle(circleParamTbl[i]);
+        }
+    }
+}
+
+void cpJob04::reqCircleBitShl(u32 group, u32 index, u32 id) {
+    if (mpHuman->getUnitParam() != id) {
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mConstUId = id;
+        info.mConstJoint = 2;
+        info.mIsConst = true;
+        info.mPos = MtVector3::Zero;
+        info.mShotGroup = group;
+        info.mShotIndex = index;
+        info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+        mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+        if (group == 1) {
+            cpShlShotCtrl::cShlShotReqInfo info;
+            info.mConstUId = id;
+            info.mConstJoint = 2;
+            info.mIsConst = true;
+            info.mPos = MtVector3::Zero;
+            info.mShotGroup = 1;
+            info.mShotIndex = index + 1;
+            info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+            mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+        }
+    }
+}
+
+bool cpJob04::checkShiftConditions(uBaseModel* pUit, u32 shlId) {
+    if (!pUit) {
+        return false;
+    }
+    if (!pUit->isEnable()) {
+        return false;
+    }
+    uDDOModel* pMel = static_cast<uDDOModel*>(pUit);
+    if (!pMel->mIsHuman) {
+        return false;
+    }
+    uHuman* pHu = static_cast<uHuman*>(pMel);
+    if (!pHu->isCanShlConst() || pHu->isDead()) {
+        return false;
+    }
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(static_cast<nShlBase::SHL_ID>(shlId), &shl_array, mpHuman);
+    if (shl_array.length() > 0) {
+        bool isSet = true;
+        for (u32 i = 0; i < shl_array.length(); i++) {
+            if (shl_array.at(i)->getOwner() && shl_array.at(i)->getOwner()->getUnitParam() == mpHuman->getUnitParam() && shl_array.at(i)->getTarget()) {
+                if (shl_array.at(i)->getTarget()->getUnitParam() == pUit->getUnitParam()) {
+                    isSet = false;
+                }
+            }
+        }
+        return isSet;
+    }
+    return true;
+}
+
+s32 cpJob04::checkShortRangeProc(MtTypedArray<uShlBase> shl_array) {
+    f32 range = mpHuman->getJobAdjustParam(13) + 30.0f;
+    f32 heightrange = mpHuman->getJobAdjustParam(14) + 30.0f;
+    for (u32 i = 0; i < shl_array.size(); ++i) {
+        if (shl_array.at(i)->getOwner() != nullptr && mpHuman->getUnitParam() == shl_array.at(i)->getOwner()->getUnitParam() && shl_array.at(i)->getTarget() != nullptr) {
+            uDDOModel* pMod = shl_array.at(i)->getTarget();
+            if (pMod != nullptr) {
+                uHuman* pHu = static_cast<uHuman*>(pMod);
+                MtVector3 job04pos;
+                if (mpHuman->isMaster()) {
+                    job04pos = mpHuman->getWorldPos();
+                } else {
+                    cContextInterface& pCon = mpHuman->getContextInterface();
+                    job04pos = pCon.getNetPos();
+                }
+                f32 distance = (pHu->getWorldPos() - job04pos).length();
+                f32 heightDif = MtMath::absf(pHu->getWorldPos().y - job04pos.y);
+                if (distance > range || heightDif > heightrange || !pHu->isCanShlConst()) {
+                    return i;
+                }
+            }
+        }
+    }
+    return -1;
+}
+
 void cpJob04::deleteHealingCircle() {
     if (!mpHuman->checkEnableMenuUIAct()) {
         return;
@@ -1206,111 +1863,6 @@ void cpJob04::deleteDefenceCircle() {
     mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 32u;
     mpHuman->mLimitActCtrl.setLimitedActInfo(4101, false);
     mCircleFlgs = mCircleFlgs & 0xFFFFFFFDu;
-}
-
-void cpJob04::deleteIronField() {
-    if (!mpHuman->checkEnableMenuUIAct()) {
-        return;
-    }
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 8192u;
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4128, false);
-    mCircleFlgs = mCircleFlgs & 0xFFFFFFEFu;
-}
-
-void cpJob04::deleteSaintCircle() {
-    if (!mpHuman->checkEnableMenuUIAct()) {
-        return;
-    }
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 32768u;
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8204, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
-    mCircleFlgs = mCircleFlgs & 0xFFFFFFDFu;
-}
-
-void cpJob04::deleteSolaceCircle() {
-    if (!mpHuman->checkEnableMenuUIAct()) {
-        return;
-    }
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x400000u;
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
-    mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
-}
-
-void cpJob04::deleteSoulFull() {
-    if (!mpHuman->checkEnableMenuUIAct()) {
-        return;
-    }
-    mpHuman->addShlDeleteBit(128);
-    if (isSoulFull()) {
-        cpShlShotCtrl::cShlShotReqInfo info;
-        info.mPos = MtVector3::Zero;
-        info.mShotGroup = 7;
-        info.mShotIndex = 8;
-        info.mIsConst = true;
-        info.mConstUId = mpHuman->getUnitParam();
-        info.mConstJoint = 2;
-        info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
-        mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
-    }
-    mpHuman->setLimitedActInfo(nHuman::ACT_JOB04_CUSTOM08, false);
-    setSoulFullFlg(false);
-}
-
-bool cpJob04::isGuardBits() {
-    return mGuardBitFlgs != 0;
-}
-
-void cpJob04::setGuardBits(u32 isLv2) {
-    if (isLv2 != 0) {
-        mGuardBitFlgs = mGuardBitFlgs | 31;
-    } else {
-        mGuardBitFlgs = mGuardBitFlgs | 7;
-    }
-    mGuardBitProtectTimes = (isLv2 == 0) ? 3 : 5;
-    mNowGuardTimes = mGuardBitProtectTimes;
-}
-
-__attribute__((weak)) void cpJob04::hitNoticeGuardBit() {
-    DDON_STUB("cpJob04::hitNoticeGuardBit")
-    /* stub */
-}
-
-u32 cpJob04::getGuardBitNum() const {
-    s32 num = mGuardBitProtectTimes;
-    u32 flag = mGuardBitFlgs;
-    u32 ret = 0;
-    for (s32 i = 0; i < num; i++) {
-        if (flag & (1 << i)) {
-            ret++;
-        }
-    }
-    return ret;
-}
-
-bool cpJob04::cheackIsLiveGuardBit(u32 id) {
-    MtTypedArray<uShlBase> shl_array;
-    sShlManager::getInstance()->searchShlFromShlId(static_cast<nShlBase::SHL_ID>(id), &shl_array, mpHuman);
-    return shl_array.length() != 0u;
-}
-
-void cpJob04::deleteGuardBit() {
-    if (!mpHuman->checkEnableMenuUIAct()) {
-        return;
-    }
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 7936u;
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4118, false);
-    isCheckGuard = false;
-    mIsReadyKillBit = true;
-    mGuardBitFlgs = 0;
-}
-
-void cpJob04::deleteBlastOption() {
-    if (!mpHuman->checkEnableMenuUIAct()) {
-        return;
-    }
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x1000000u;
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4148, false);
-    mCircleFlgs = mCircleFlgs & 0xFFFFFF7Fu;
 }
 
 const uDDOModel* cpJob04::getOptionShl() {
@@ -1352,128 +1904,32 @@ const uDDOModel* cpJob04::getOptionBigShlSecond() {
     return nullptr;
 }
 
-bool cpJob04::isCanFloating() {
-    uHuman* t0 = mpHuman;
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) != 0) {
-        nHuman::GROW_NORMAL_SKILL_ENUM t1 = cHumanActId::getNormalSkillId(8205u, static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) + 40)));
-        unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376);
-        if (t2 != 0) {
-            if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)) + 255) > 9) {
-                return false;
-            } else {
-                u32 t3 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)));
-                u32 t4 = nHuman::getNormalSkillIdArrayIndex(t1);
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t2 + (static_cast<unsigned long>(t3) * 40)) + (static_cast<unsigned long>(t4) * 4)) + 3176)) != 0) {
-                    return mCanFloating;
-                } else {
-                    return false;
-                }
-            }
-        } else {
-            return false;
-        }
-    } else {
-        nHuman::GROW_NORMAL_SKILL_ENUM t1 = cHumanActId::getNormalSkillId(8205u, nHuman::JOB_ID_NONE);
-        unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376);
-        if (t2 != 0) {
-            if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)) + 255) > 9) {
-                return false;
-            } else {
-                u32 t3 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)));
-                u32 t4 = nHuman::getNormalSkillIdArrayIndex(t1);
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t2 + (static_cast<unsigned long>(t3) * 40)) + (static_cast<unsigned long>(t4) * 4)) + 3176)) != 0) {
-                    return mCanFloating;
-                } else {
-                    return false;
-                }
-            }
-        } else {
-            return false;
-        }
-    }
-}
-
-void cpJob04::killAllCircle() {
+void cpJob04::deleteIronField() {
     if (!mpHuman->checkEnableMenuUIAct()) {
         return;
     }
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8203, false);
-    mCircleFlgs = mCircleFlgs & 0xFFFFFFFBu;
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x10001u;
-    mShiftFlgs = mShiftFlgs & 0xFFFFFFFBu;
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
-    mpHuman->mLimitActCtrl.setLimitedActInfo(8204, false);
-    mCircleFlgs = mCircleFlgs & 0xFFFFFFDFu;
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x108000u;
-    mShiftFlgs = mShiftFlgs & 0xFFFFFFDFu;
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4096, false);
-    mCircleFlgs = mCircleFlgs & 0xFFFFFFFEu;
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x20010u;
-    mShiftFlgs = mShiftFlgs & 0xFFFFFFFEu;
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4101, false);
-    mCircleFlgs = mCircleFlgs & 0xFFFFFFFDu;
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x40020u;
-    mShiftFlgs = mShiftFlgs & 0xFFFFFFFDu;
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 8192u;
     mpHuman->mLimitActCtrl.setLimitedActInfo(4128, false);
     mCircleFlgs = mCircleFlgs & 0xFFFFFFEFu;
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x82000u;
-    mShiftFlgs = mShiftFlgs & 0xFFFFFFEFu;
-    mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
-    mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
-    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0xC00000u;
-    mShiftFlgs = mShiftFlgs & 0xFFFFFFBFu;
-    deleteSoulFull();
-    if (mpHuman->checkEnableMenuUIAct()) {
-        mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 7936u;
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4118, false);
-        isCheckGuard = false;
-        mIsReadyKillBit = true;
-        mGuardBitFlgs = 0;
-    }
-    if (mpHuman->checkEnableMenuUIAct()) {
-        mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x1000000u;
-        mpHuman->mLimitActCtrl.setLimitedActInfo(4148, false);
-        mCircleFlgs = mCircleFlgs & 0xFFFFFF7Fu;
-    }
-    mCircleFlgs = 0;
-    mShiftFlgs = 0;
 }
 
-__attribute__((weak)) void cpJob04::clearAllCircle() {
-    DDON_STUB("cpJob04::clearAllCircle")
-    /* stub */
-}
-
-__attribute__((weak)) void cpJob04::clearCustomCircle() {
-    DDON_STUB("cpJob04::clearCustomCircle")
-    /* stub */
-}
-
-void cpJob04::shlHitCountTutorialFlg(s32 id) {
-    uHuman* t0 = mpHuman;
-    if (!t0->isMaster()) {
+void cpJob04::deleteSaintCircle() {
+    if (!mpHuman->checkEnableMenuUIAct()) {
         return;
     }
-    if (t0->uDDOModel::mIsPlayer) {
-        if (id != 36) {
-            if (id == 17) {
-                if ((mpHuman->mObjStatus & 32ul) == 0) {
-                    nDDOUtility::requestOnTutorialFlg(18);
-                }
-            } else {
-                if (id == 14) {
-                    s32 t1 = tutorialSkillCount01;
-                    tutorialSkillCount01 = t1 + 1;
-                    if (t1 > 1) {
-                        nDDOUtility::requestOnTutorialFlg(16);
-                    }
-                }
-            }
-        } else {
-            nDDOUtility::requestOnTutorialFlg(70);
-        }
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 32768u;
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8204, false);
+    mpHuman->mLimitActCtrl.setLimitedActInfo(8208, false);
+    mCircleFlgs = mCircleFlgs & 0xFFFFFFDFu;
+}
+
+void cpJob04::deleteSolaceCircle() {
+    if (!mpHuman->checkEnableMenuUIAct()) {
+        return;
     }
+    mpHuman->mShlDeleteBit = mpHuman->mShlDeleteBit | 0x400000u;
+    mpHuman->mLimitActCtrl.setLimitedActInfo(4143, false);
+    mCircleFlgs = mCircleFlgs & 0xFFFFFFBFu;
 }
 
 bool cpJob04::canEndureInClimb() {
@@ -1498,11 +1954,7 @@ bool cpJob04::isActiveShiftCustomCircle() {
     }
 }
 
-inline cpJob04::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpJob04::MyDTI cpJob04::DTI("cpJob04", &::cpJobBase::DTI, 176ul, 0u, 0u);
-
-MtObject* cpJob04::MyDTI::newInstance() const {
-    return new (16u) cpJob04;
+const MtDTI& cpJob04::getDTI() const {
+    return cpJob04::DTI;
 }
 

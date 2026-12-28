@@ -27,8 +27,12 @@
 using u32 = unsigned int;
 namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
 
-const MtDTI& cParticleGeneratorFilter::getDTI() const {
-    return cParticleGeneratorFilter::DTI;
+inline cParticleGeneratorFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorFilter::MyDTI cParticleGeneratorFilter::DTI("cParticleGeneratorFilter", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorFilter::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorFilter;
 }
 
 void* cParticleGeneratorFilter::operator new(size_t sz, u32 align) {
@@ -92,97 +96,6 @@ void cParticleGeneratorFilter::update() {
             }
         }
     }
-}
-
-void cParticleGeneratorFilter::draw(cDraw* pDraw, s32, u8*) {
-}
-
-bool cParticleGeneratorFilter::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
-    if (!cParticleGenerator::initParticle(pParticle, Param)) {
-        return false;
-    }
-    rEffectList::EFL_PARTICLE_FILTER* pFilterParam = static_cast<rEffectList::EFL_PARTICLE_FILTER*>(mpParticleParam);
-    cFilterParticle* pFilter = static_cast<cFilterParticle*>(pParticle);
-    nEffect::KEYFRAME_INDEX* pIndex;
-    initParticleIntensity(pParticle);
-    pIndex = pFilterParam->getKeyframeColorParam();
-    if (pIndex != nullptr) {
-        u32 keyframeRate = getParticleRandFix8();
-        pFilter->initSrcColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate));
-        if (pIndex->InitOnlyFlag == 0) {
-            pParticle->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_COLOR);
-        }
-        pFilter->initSrcColorKeyframeRate(keyframeRate);
-    }
-    initParticleScale(pParticle, 0.01f);
-    switch (pFilterParam->FilterType) {
-    case 0:
-        pFilter->initRadialBlurFilter(static_cast<rEffectList::EFL_PARTICLE_RADIAL_BLUR_FILTER*>(pFilterParam), Param.mLifeRate);
-        break;
-    case 1:
-        pFilter->initColorCorrectFilter(static_cast<rEffectList::EFL_PARTICLE_COLOR_CORRECT_FILTER*>(pFilterParam), Param.mLifeRate);
-        break;
-    case 2:
-        pFilter->initGodRaysFilter(static_cast<rEffectList::EFL_PARTICLE_GOD_RAYS_FILTER*>(pFilterParam), Param.mLifeRate);
-        break;
-    case 3:
-        pFilter->initBloomFilter(static_cast<rEffectList::EFL_PARTICLE_BLOOM_FILTER*>(pFilterParam), Param.mLifeRate);
-        break;
-    }
-    if (mParticleCullingOffset != 0) {
-        getParticleCulling(pParticle)->init(pFilterParam->getCullingParam(), getWorldMatrix());
-    }
-    return pParticle->isEnable();
-}
-
-bool cParticleGeneratorFilter::moveParticleLoop() {
-    if (!cParticleGenerator::moveParticleLoop()) {
-        return false;
-    }
-    cParticle* pParticle = mpMoveTopParticle;
-    while (pParticle != nullptr) {
-        pParticle->prefetch1();
-        if (moveParticleFilter(pParticle)) {
-            pParticle = pParticle->getNext();
-        } else {
-            pParticle = closeParticle(pParticle);
-        }
-        mParticleMoveNum++;
-    }
-    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
-        moveParticleCullingLoop();
-    }
-    return true;
-}
-
-bool cParticleGeneratorFilter::moveParticleFilter(cParticle* pParticle) {
-    cFilterParticle* pFilter = static_cast<cFilterParticle*>(pParticle);
-    moveParticleIntensity(pParticle);
-    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_COLOR) != 0) {
-        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_FILTER*>(mpParticleParam)->getKeyframeColorParam();
-        pFilter->setSrcColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pFilter->getSrcColorKeyframeRate()));
-    }
-    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
-        if (!moveParticleScale(pParticle, 0.01f)) {
-            return false;
-        }
-    }
-    rEffectList::EFL_PARTICLE_FILTER* pFilterParam = static_cast<rEffectList::EFL_PARTICLE_FILTER*>(mpParticleParam);
-    switch (pFilterParam->FilterType) {
-    case 0:
-        pFilter->moveRadialBlurFilter(static_cast<rEffectList::EFL_PARTICLE_RADIAL_BLUR_FILTER*>(pFilterParam), getParticleLifeCommon(pParticle)->mLifeRate);
-        break;
-    case 1:
-        pFilter->moveColorCorrectFilter(static_cast<rEffectList::EFL_PARTICLE_COLOR_CORRECT_FILTER*>(pFilterParam), getParticleLifeCommon(pParticle)->mLifeRate);
-        break;
-    case 2:
-        pFilter->moveGodRaysFilter(static_cast<rEffectList::EFL_PARTICLE_GOD_RAYS_FILTER*>(pFilterParam), getParticleLifeCommon(pParticle)->mLifeRate);
-        break;
-    case 3:
-        pFilter->moveBloomFilter(static_cast<rEffectList::EFL_PARTICLE_BLOOM_FILTER*>(pFilterParam), getParticleLifeCommon(pParticle)->mLifeRate);
-        break;
-    }
-    return true;
 }
 
 void cParticleGeneratorFilter::updateParticleRadialBlurFilterLoop() {
@@ -506,11 +419,98 @@ void cParticleGeneratorFilter::updateParticleBloomFilterLoop() {
     }
 }
 
-inline cParticleGeneratorFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cParticleGeneratorFilter::draw(cDraw* pDraw, s32, u8*) {
+}
 
-cParticleGeneratorFilter::MyDTI cParticleGeneratorFilter::DTI("cParticleGeneratorFilter", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+bool cParticleGeneratorFilter::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
+    if (!cParticleGenerator::initParticle(pParticle, Param)) {
+        return false;
+    }
+    rEffectList::EFL_PARTICLE_FILTER* pFilterParam = static_cast<rEffectList::EFL_PARTICLE_FILTER*>(mpParticleParam);
+    cFilterParticle* pFilter = static_cast<cFilterParticle*>(pParticle);
+    nEffect::KEYFRAME_INDEX* pIndex;
+    initParticleIntensity(pParticle);
+    pIndex = pFilterParam->getKeyframeColorParam();
+    if (pIndex != nullptr) {
+        u32 keyframeRate = getParticleRandFix8();
+        pFilter->initSrcColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate));
+        if (pIndex->InitOnlyFlag == 0) {
+            pParticle->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_COLOR);
+        }
+        pFilter->initSrcColorKeyframeRate(keyframeRate);
+    }
+    initParticleScale(pParticle, 0.01f);
+    switch (pFilterParam->FilterType) {
+    case 0:
+        pFilter->initRadialBlurFilter(static_cast<rEffectList::EFL_PARTICLE_RADIAL_BLUR_FILTER*>(pFilterParam), Param.mLifeRate);
+        break;
+    case 1:
+        pFilter->initColorCorrectFilter(static_cast<rEffectList::EFL_PARTICLE_COLOR_CORRECT_FILTER*>(pFilterParam), Param.mLifeRate);
+        break;
+    case 2:
+        pFilter->initGodRaysFilter(static_cast<rEffectList::EFL_PARTICLE_GOD_RAYS_FILTER*>(pFilterParam), Param.mLifeRate);
+        break;
+    case 3:
+        pFilter->initBloomFilter(static_cast<rEffectList::EFL_PARTICLE_BLOOM_FILTER*>(pFilterParam), Param.mLifeRate);
+        break;
+    }
+    if (mParticleCullingOffset != 0) {
+        getParticleCulling(pParticle)->init(pFilterParam->getCullingParam(), getWorldMatrix());
+    }
+    return pParticle->isEnable();
+}
 
-MtObject* cParticleGeneratorFilter::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorFilter;
+bool cParticleGeneratorFilter::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch1();
+        if (moveParticleFilter(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
+        moveParticleCullingLoop();
+    }
+    return true;
+}
+
+bool cParticleGeneratorFilter::moveParticleFilter(cParticle* pParticle) {
+    cFilterParticle* pFilter = static_cast<cFilterParticle*>(pParticle);
+    moveParticleIntensity(pParticle);
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_FILTER*>(mpParticleParam)->getKeyframeColorParam();
+        pFilter->setSrcColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pFilter->getSrcColorKeyframeRate()));
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
+        if (!moveParticleScale(pParticle, 0.01f)) {
+            return false;
+        }
+    }
+    rEffectList::EFL_PARTICLE_FILTER* pFilterParam = static_cast<rEffectList::EFL_PARTICLE_FILTER*>(mpParticleParam);
+    switch (pFilterParam->FilterType) {
+    case 0:
+        pFilter->moveRadialBlurFilter(static_cast<rEffectList::EFL_PARTICLE_RADIAL_BLUR_FILTER*>(pFilterParam), getParticleLifeCommon(pParticle)->mLifeRate);
+        break;
+    case 1:
+        pFilter->moveColorCorrectFilter(static_cast<rEffectList::EFL_PARTICLE_COLOR_CORRECT_FILTER*>(pFilterParam), getParticleLifeCommon(pParticle)->mLifeRate);
+        break;
+    case 2:
+        pFilter->moveGodRaysFilter(static_cast<rEffectList::EFL_PARTICLE_GOD_RAYS_FILTER*>(pFilterParam), getParticleLifeCommon(pParticle)->mLifeRate);
+        break;
+    case 3:
+        pFilter->moveBloomFilter(static_cast<rEffectList::EFL_PARTICLE_BLOOM_FILTER*>(pFilterParam), getParticleLifeCommon(pParticle)->mLifeRate);
+        break;
+    }
+    return true;
+}
+
+const MtDTI& cParticleGeneratorFilter::getDTI() const {
+    return cParticleGeneratorFilter::DTI;
 }
 

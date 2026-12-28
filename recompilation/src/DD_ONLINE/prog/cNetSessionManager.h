@@ -431,21 +431,136 @@ inline u32 nSessionManager::cNetSessionManager::getSessionChannel() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "../../XFramework/nNetworkSession.h"
+#include "../../XFramework/sNetwork.h"
+#include "sNetworkExt.h"
+
+inline nSessionManager::cLobbyDataMessage::LOBBY_MSG_TYPE nSessionManager::cLobbyDataMessage::getMsgType() {
+    return mMsgType;
+}
+
+inline void nSessionManager::cLobbyDataMessage::setMsgType(nSessionManager::cLobbyDataMessage::LOBBY_MSG_TYPE type) {
+    mMsgType = type;
+}
+
+inline void nSessionManager::cNetSessionManager::abortRequest() {
+    if (!mNetworkAbortReq) {
+        nNetwork::Session* pSession = sNetwork::getInstance()->getSession();
+        if (pSession != nullptr) {
+            pSession->abortRequest();
+        }
+    }
+    mNetworkAbortReq = true;
+}
+
+inline void nSessionManager::cNetSessionManager::clearPartyReqInfoAll() {
+    for (s32 i = 0; i < 8; ++i) {
+        clearPartyReqInfo(i);
+    }
+}
+
+inline CDataClientPartyListInfo& nSessionManager::cNetSessionManager::getInvitedPartyInfo() {
+    // unproven
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mInvitePartyListInfo;
+}
 
 inline nSessionManager::MyListener* nSessionManager::cNetSessionManager::getListener(s32 session_id) {
     return &mListener[session_id];
+}
+
+inline nSessionManager::cLobbyDataMessage& nSessionManager::cNetSessionManager::getLobbyDataMessageRef() {
+    return mLobbyDataMessage;
 }
 
 inline u32 nSessionManager::cNetSessionManager::getPartyReqCharId(s32 index) {
     return this->mPartyReqInfo[index].m_LeaderBaseInfo.m_unCharacterID;
 }
 
+inline CPartyMember* nSessionManager::cNetSessionManager::getPartyReqLeaderInfo(s32 index) {
+    const CDataClientPartyListInfo& info = mPartyReqInfo[index];
+    for (u32 i = 0; i < info.m_MemberList.size(); i++) {
+        if (!info.m_MemberList[i]->m_bIsPawn) {
+            if (info.m_MemberList[i]->m_CharacterListElement.m_BaseInfo.m_unCharacterID == info.m_LeaderBaseInfo.m_unCharacterID) {
+                return info.m_MemberList[i];
+            }
+        }
+    }
+    return nullptr;
+}
+
 inline s32 nSessionManager::cNetSessionManager::getSessionIdFromCommand(nNet::cProgress::CMD cmd) {
     return cmd & nNet::cProgress::CMD_VALUE_MASK;
 }
 
+inline nNet::cProgress* nSessionManager::cNetSessionManager::getSessionManager_ProgConnect(nNet::cProgress* pNext) {
+    for (u32 i = 0; i < 8; i++) {
+        nNet::cProgress* pProg = &mSesMngProgress[i];
+        if (pProg->mpNext == pNext) {
+            return pProg;
+        }
+    }
+    return nullptr;
+}
+
+inline nNet::cProgress* nSessionManager::cNetSessionManager::getSessionManager_ProgCtrlIdx(const nNet::cProgress::CTRL_IDX ctrlIdx) {
+    for (u32 i = 0; i < 8; i++) {
+        nNet::cProgress* pProg = &mSesMngProgress[i];
+        if (pProg->mCtrlIdx == ctrlIdx) {
+            return pProg;
+        }
+    }
+    return nullptr;
+}
+
+inline nNet::cProgress* nSessionManager::cNetSessionManager::getSessionManager_ProgEmpty() {
+    nNet::cProgress* pExeProg = getSessionManager_ProgExe();
+    for (u32 i = 0; i < 8; i++) {
+        nNet::cProgress* pProg = &mSesMngProgress[i];
+        if (pProg != pExeProg && pProg->getState() == nNet::STATE_DEAD) {
+            return pProg;
+        }
+    }
+    return nullptr;
+}
+
+inline nNet::cProgress* nSessionManager::cNetSessionManager::getSessionManager_ProgLast() {
+    
+    nNet::cProgress* pExeProg = getSessionManager_ProgExe();
+    while (pExeProg->mpNext != nullptr) {
+        pExeProg = pExeProg->mpNext;
+    }
+    return pExeProg;
+}
+
 inline bool nSessionManager::cNetSessionManager::isGameSessionOnline() {
     return isSessionOnline(0);
+}
+
+inline bool nSessionManager::cNetSessionManager::isPartyInvitedAnnounce() {
+    return isPartyInvited() && mIsPartyInvitedAnnounce;
+}
+
+inline bool nSessionManager::cNetSessionManager::isQuickMatchReadyWait() {
+    return mQuickMatchRno == QUICK_MATCH_RNO_READY_WAIT;
+}
+
+inline bool nSessionManager::cNetSessionManager::isQuickMatchReadyWaitAnnounce() {
+    return mQuickMatchRno == 2 && mIsQuickMatchReadyWaitAnnounce;
+}
+
+inline bool nSessionManager::cNetSessionManager::isSameCommandContinue(nNet::cProgress::CMD cmd) {
+    
+    nNet::cProgress* pExeProg = getSessionManager_ProgExe();
+    s32 session_id = cmd & nNet::cProgress::CMD_VALUE_MASK;
+    bool ret_flag = false;
+    while (pExeProg != nullptr) {
+        if ((pExeProg->getCommand() & nNet::cProgress::CMD_VALUE_MASK) == session_id) {
+            ret_flag = pExeProg->getCommand() == cmd;
+        }
+        pExeProg = pExeProg->mpNext;
+    }
+    return ret_flag;
 }
 
 inline void nSessionManager::cNetSessionManager::setIsPartyInvited(bool flag) {

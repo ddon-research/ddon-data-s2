@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::ContentAchievementRelationGetReqCtx::getDTI() const {
-    return nCaplink::ContentAchievementRelationGetReqCtx::DTI;
+inline nCaplink::ContentAchievementRelationGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::ContentAchievementRelationGetReqCtx::MyDTI nCaplink::ContentAchievementRelationGetReqCtx::DTI("ContentAchievementRelationGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
+
+MtObject* nCaplink::ContentAchievementRelationGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ContentAchievementRelationGetReqCtx;
 }
 
 void* nCaplink::ContentAchievementRelationGetReqCtx::operator new(size_t sz, u32 align) {
@@ -146,14 +150,6 @@ void nCaplink::ContentAchievementRelationGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::ContentAchievementRelationGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ContentAchievementRelationGetReqCtx::MyDTI nCaplink::ContentAchievementRelationGetReqCtx::DTI("ContentAchievementRelationGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
-
-MtObject* nCaplink::ContentAchievementRelationGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ContentAchievementRelationGetReqCtx;
 }
 
 nCaplink::ContentAchievementRelationGetReqCtx::JsonParser::~JsonParser() {
@@ -468,6 +464,10 @@ void nCaplink::ContentAchievementRelationGetReqCtx::JsonParser::number(s64 value
 }
 
 void nCaplink::ContentAchievementRelationGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ContentAchievementRelationGetReqCtx::getDTI() const {
+    return nCaplink::ContentAchievementRelationGetReqCtx::DTI;
 }
 
 inline void nCaplink::ContentAchievementRelationGetReqCtx::JsonParser::setParent(nCaplink::ContentAchievementRelationGetReqCtx* parent) {

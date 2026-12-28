@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAITargetInfo::getDTI() const {
-    return cAITargetInfo::DTI;
+inline cAITargetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAITargetInfo::MyDTI cAITargetInfo::DTI("cAITargetInfo", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* cAITargetInfo::MyDTI::newInstance() const {
+    return new (16u) cAITargetInfo;
 }
 
 const MtVector3& cAITargetInfo::getAITargetInfoOfsPos() const {
@@ -34,53 +38,36 @@ const MtVector3& cAITargetInfo::getAITargetInfoOfsPos() const {
     }
 }
 
-inline cAITargetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAITargetInfo::MyDTI cAITargetInfo::DTI("cAITargetInfo", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* cAITargetInfo::MyDTI::newInstance() const {
-    return new (16u) cAITargetInfo;
-}
-
-__attribute__((weak)) void cAITargetInfoArray::moveAITargetInfoArray(f32 deltatime) {
-    DDON_STUB("cAITargetInfoArray::moveAITargetInfoArray")
-    /* stub */
-}
-
-__attribute__((weak)) void cAITargetInfoArray::updatePtr() {
-    DDON_STUB("cAITargetInfoArray::updatePtr")
-    /* stub */
-}
-
-cAITargetInfo* cAITargetInfoArray::findNear(const MtVector3& pos, f32 maxLen) {
-    return findNearFunc(pos, static_cast<cAITargetInfoArray::CheckFuncStatic>(nullptr), static_cast<void*>(nullptr), maxLen);
-}
-
-__attribute__((weak)) cAITargetInfo* cAITargetInfoArray::findNearFunc(const MtVector3& pos, cAITargetInfoArray::CheckFuncStatic func, void* pParam, f32 maxLen) {
-    DDON_STUB("cAITargetInfoArray::findNearFunc")
-    return nullptr;
-}
-
-__attribute__((weak)) void cAITargetInfoArray::addInfoUnit(uDDOModel* pUnit, f32 frame, f32 eva, bool isAddEva) {
-    DDON_STUB("cAITargetInfoArray::addInfoUnit")
-    /* stub */
-}
-
-__attribute__((weak)) void cAITargetInfoArray::addInfoPoint(cGeneralPoint* pGp, f32 frame, f32 eva, bool isAddEva) {
-    DDON_STUB("cAITargetInfoArray::addInfoPoint")
-    /* stub */
-}
-
-cGeneralPoint* cAITargetInfoArray::getHitPoint(u32 idx) {
-    if (idx < mLength) {
-        cAITargetInfo* p_info = static_cast<cAITargetInfo*>(mpArray[idx]);
+void cAITargetInfoArray::moveAITargetInfoArray(f32 deltatime) {
+    MtObject* chk_own = mpChkFuncOwner;
+    CheckFunc chk_func = mCheckFunc;
+    void* p_chk_param = mpCheckEvaParam;
+    MtObject* eva_own = mpEvaFuncOwner;
+    EvaFunc eva_func = mEvaFunc;
+    void* p_eva_param = mpEvaEvaParam;
+    for (s32 i = static_cast<s32>(length()) - 1; i >= 0; i--) {
+        cAITargetInfo* p_info = at(i);
         if (p_info != nullptr) {
-            return p_info->mpTargetPoint.cGeneralPointPtr::operator cGeneralPoint *();
-        } else {
-            return nullptr;
+            if (!(chk_own->*chk_func)(p_info, p_chk_param)) {
+                p_info->mEnableFrame = 0.0f;
+            }
+            p_info->mEnableFrame -= deltatime;
+            p_info->mEvaluation = calcEnvMinMax((eva_own->*eva_func)(p_info, this, deltatime, p_eva_param));
         }
-    } else {
-        return nullptr;
+    }
+    sort(sortFunc, 0);
+}
+
+bool cAITargetInfoArray::sortFunc(const cAITargetInfo* pA, const cAITargetInfo* pB, u32) {
+    return pB->mEvaluation > pA->mEvaluation;
+}
+
+void cAITargetInfoArray::updatePtr() {
+    for (s32 i = static_cast<s32>(length()) - 1; i >= 0; i--) {
+        cAITargetInfo* p_info = at(i);
+        if (p_info == nullptr || !p_info->isEnableHitInfo()) {
+            erase(i);
+        }
     }
 }
 
@@ -90,6 +77,82 @@ bool cAITargetInfoArray::checkFuncDef(cAITargetInfo* pTarget, void* pParam) {
 
 f32 cAITargetInfoArray::evaFuncDef(cAITargetInfo* pTarget, cAITargetInfoArray* pArray, f32 deltaTime, void* pParam) {
     return pTarget->mEvaluation - (pArray->mSubEvaluation * deltaTime);
+}
+
+cAITargetInfo* cAITargetInfoArray::findNear(const MtVector3& pos, f32 maxLen) {
+    return findNearFunc(pos, static_cast<cAITargetInfoArray::CheckFuncStatic>(nullptr), static_cast<void*>(nullptr), maxLen);
+}
+
+cAITargetInfo* cAITargetInfoArray::findNearFunc(const MtVector3& pos, cAITargetInfoArray::CheckFuncStatic func, void* pParam, f32 maxLen) {
+    cAITargetInfo* p_ret = nullptr;
+    f32 ret_len = maxLen;
+    for (s32 i = static_cast<s32>(length()) - 1; i >= 0; i--) {
+        cAITargetInfo* p_info = at(i);
+        if (!p_info->isEnableHitInfo()) {
+            continue;
+        }
+        const MtVector3& target_pos = p_info->getAITargetInfoOfsPos();
+        MtVector3 sub_pos = target_pos - pos;
+        f32 len = sub_pos.length() - p_info->getAITargetInfRadius();
+        if (len > ret_len) {
+            continue;
+        }
+        if (func != nullptr && !func(p_info, pParam)) {
+            continue;
+        }
+        ret_len = len;
+        p_ret = p_info;
+    }
+    return p_ret;
+}
+
+void cAITargetInfoArray::addInfoUnit(uDDOModel* pUnit, f32 frame, f32 eva, bool isAddEva) {
+    if (pUnit == nullptr) {
+        return;
+    }
+    MtObject* chk_own = mpChkFuncOwner;
+    CheckFunc chk_func = mCheckFunc;
+    void* p_chk_param = mpCheckEvaParam;
+    cAITargetInfo* p_info = findUnit(pUnit);
+    if (p_info == nullptr) {
+        p_info = new (16u) cAITargetInfo;
+        if (p_info == nullptr) {
+            return;
+        }
+        p_info->mpTargetUnit = pUnit;
+        if (!(chk_own->*chk_func)(p_info, p_chk_param)) {
+            delete p_info;
+            return;
+        }
+        add(p_info);
+    }
+    p_info->mEnableFrame = frame;
+    if (!isAddEva) {
+        p_info->mEvaluation = calcEnvMinMax(eva);
+    } else {
+        p_info->mEvaluation = calcEnvMinMax(eva + p_info->mEvaluation);
+    }
+}
+
+void cAITargetInfoArray::addInfoPoint(cGeneralPoint* pGp, f32 frame, f32 eva, bool isAddEva) {
+    if (pGp == nullptr) {
+        return;
+    }
+    cAITargetInfo* p_info = findPoint(pGp);
+    if (p_info == nullptr) {
+        p_info = new (16u) cAITargetInfo;
+        if (p_info == nullptr) {
+            return;
+        }
+        add(p_info);
+        p_info->mpTargetPoint = pGp;
+    }
+    p_info->mEnableFrame = frame;
+    if (!isAddEva) {
+        p_info->mEvaluation = calcEnvMinMax(eva);
+    } else {
+        p_info->mEvaluation = calcEnvMinMax(eva + p_info->mEvaluation);
+    }
 }
 
 uDDOModel* cAITargetInfoArray::getHitUnitCore(u32 idx) {
@@ -105,7 +168,20 @@ uDDOModel* cAITargetInfoArray::getHitUnitCore(u32 idx) {
     }
 }
 
-bool cAITargetInfoArray::sortFunc(const cAITargetInfo* pA, const cAITargetInfo* pB, u32) {
-    return pB->mEvaluation > pA->mEvaluation;
+cGeneralPoint* cAITargetInfoArray::getHitPoint(u32 idx) {
+    if (idx < mLength) {
+        cAITargetInfo* p_info = static_cast<cAITargetInfo*>(mpArray[idx]);
+        if (p_info != nullptr) {
+            return p_info->mpTargetPoint.cGeneralPointPtr::operator cGeneralPoint *();
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
+}
+
+const MtDTI& cAITargetInfo::getDTI() const {
+    return cAITargetInfo::DTI;
 }
 

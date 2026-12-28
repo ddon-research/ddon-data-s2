@@ -29,71 +29,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpBakeJoint::getDTI() const {
-    return cpBakeJoint::DTI;
-}
+inline cpBakeJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-u32 cpBakeJoint::getSkinJointNum() const {
-    u32 Num = mSkinJointNum;
-    if (!mIsBaked) {
-        if (mpModel != nullptr) {
-            Num = mpModel->mJointNum;
-        }
-    }
-    return Num;
-}
+cpBakeJoint::MyDTI cpBakeJoint::DTI("cpBakeJoint", &::cpComponent::DTI, 17616ul, 0u, 1u);
 
-bool cpBakeJoint::setRenewalEnvelope() {
-    if (mpModel != nullptr) {
-        sScene::getInstance()->releaseEnvelope(mpModel->getEnvelopeHandle());
-        uModel* t0 = mpModel;
-        t0->mEnvelopeHandle = 0xFFFFFFFF;
-        t0->mEnvelopeHandle = sScene::getInstance()->createEnvelope(mSkinJointNum);
-        if (mpModel->mEnvelopeHandle != 0xFFFFFFFFu) {
-            mIsBaked = true;
-            return true;
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
-}
-
-bool cpBakeJoint::setOriginalEnvelope() {
-    sScene::getInstance()->releaseEnvelope(mpModel->getEnvelopeHandle());
-    uModel* t0 = mpModel;
-    t0->mEnvelopeHandle = 0xFFFFFFFF;
-    t0->mEnvelopeHandle = sScene::getInstance()->createEnvelope(t0->mpModel->getJointNum());
-    sBakingJointOrder::getInstance()->returnBakeQueue(mHandle);
-    mHandle = 0xFFFFFFFF;
-    sBakingJointOrder::getInstance()->removeProtectUnits(static_cast<cUnit*>(mpModel));
-    return mpModel->mEnvelopeHandle != 0xFFFFFFFFu;
-}
-
-cUnit* cpBakeJoint::getOwnerUnit() {
-    return mpModel;
-}
-
-void cpBakeJoint::setResource(rBakeJoint* pRes) {
-    if (mpResource != nullptr) {
-        mpResource->release();
-        mpResource = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-    mpResource = pRes;
-}
-
-rBakeJoint* cpBakeJoint::getResource() {
-    return mpResource;
-}
-
-__attribute__((weak)) bool cpBakeJoint::buildJointIndexTable() {
-    DDON_STUB("cpBakeJoint::buildJointIndexTable")
-    return {};
+MtObject* cpBakeJoint::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cpBakeJoint::cpBakeJoint() {
@@ -1136,8 +1077,31 @@ cpBakeJoint::cpBakeJoint() {
 cpBakeJoint::~cpBakeJoint() {
 }
 
+void cpBakeJoint::setupComponentPtr() {
+}
+
 void cpBakeJoint::setup() {
     this->cpComponent::setup();
+}
+
+void cpBakeJoint::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uModel*>(pOwner);
+    const MtDTI& t0 = pOwner->getDTI();
+    MT_CTSTR v0_1 = uDDOModel::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            mIsDDOModel = true;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+    mIsDDOModel = false;
 }
 
 void cpBakeJoint::move() {
@@ -1176,6 +1140,10 @@ void cpBakeJoint::move() {
     }
 }
 
+bool cpBakeJoint::isBaked() {
+    return sBakingJointOrder::getInstance()->isBaked(mHandle);
+}
+
 void cpBakeJoint::kill() {
     mHandle = 0xFFFFFFFF;
 }
@@ -1191,37 +1159,119 @@ void cpBakeJoint::upadatePtr() {
     mpModel = nullptr;
 }
 
-void cpBakeJoint::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uModel*>(pOwner);
-    const MtDTI& t0 = pOwner->getDTI();
-    MT_CTSTR v0_1 = uDDOModel::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            mIsDDOModel = true;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
+bool cpBakeJoint::initBake() {
+    mIsBaked = false;
+    return true;
+}
+
+u32 cpBakeJoint::getSkinJointNum() const {
+    u32 Num = mSkinJointNum;
+    if (!mIsBaked) {
+        if (mpModel != nullptr) {
+            Num = mpModel->mJointNum;
+        }
+    }
+    return Num;
+}
+
+bool cpBakeJoint::buildJointIndexTable() {
+    u32 nJoint = mpModel->getJointNum();
+    for (u8 i = 0; i < nJoint; i++) {
+        mToParent[i] = i;
+    }
+    
+    for (u32 i = 0; i < nJoint; i++) {
+        uModel::Joint* pjnt = mpModel->getJointFromIndex(i);
+        if (pjnt != nullptr) {
+            if (pjnt->getParentIndex() != 255 && chkJointForEditDelete(pjnt->getNo())) {
+                u32 RefJntIndex = mpModel->getJointIndexFromNo(getCERefJntNo(pjnt->getNo()));
+                mToParent[i] = RefJntIndex;
             }
         }
     }
-    mIsDDOModel = false;
+    
+    u32 notskinjnt_num = 0;
+    for (u32 i = 0; i < mpResource->getDataNum(); i++) {
+        if (mpResource->getData(i)->mBake) {
+            notskinjnt_num++;
+        }
+    }
+    
+    mSkinJointNum = mpModel->getJointNum() - notskinjnt_num;
+    
+    memcpy(mOldSkinToOrg, mSkinToOrg, mSkinJointNum);
+    memset(mSkinToOrg, 0, mSkinJointNum);
+    memset(mOrgToSkin, 0, mpModel->getJointNum());
+    
+    u32 iSkin = 0;
+    for (u32 i = 0; i < mpModel->getJointNum(); i++) {
+        uModel::Joint* pjnt = mpModel->getJointFromIndex(i);
+        if (chkJointForEditDelete(pjnt->getNo())) {
+            mOrgToSkin[i] = 0;
+        } else {
+            mSkinToOrg[iSkin] = mToParent[i];
+            mOrgToSkin[i] = iSkin;
+            iSkin++;
+        }
+    }
+    
+    const MtMatrix* pimat = mpModel->getModel()->getJointInverseMatrix();
+    memcpy(mImat, pimat, sizeof(MtMatrix) * nJoint);
+    return true;
 }
 
-void cpBakeJoint::setupComponentPtr() {
+bool cpBakeJoint::setRenewalEnvelope() {
+    if (mpModel != nullptr) {
+        sScene::getInstance()->releaseEnvelope(mpModel->getEnvelopeHandle());
+        uModel* t0 = mpModel;
+        t0->mEnvelopeHandle = 0xFFFFFFFF;
+        t0->mEnvelopeHandle = sScene::getInstance()->createEnvelope(mSkinJointNum);
+        if (mpModel->mEnvelopeHandle != 0xFFFFFFFFu) {
+            mIsBaked = true;
+            return true;
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+bool cpBakeJoint::setOriginalEnvelope() {
+    sScene::getInstance()->releaseEnvelope(mpModel->getEnvelopeHandle());
+    uModel* t0 = mpModel;
+    t0->mEnvelopeHandle = 0xFFFFFFFF;
+    t0->mEnvelopeHandle = sScene::getInstance()->createEnvelope(t0->mpModel->getJointNum());
+    sBakingJointOrder::getInstance()->returnBakeQueue(mHandle);
+    mHandle = 0xFFFFFFFF;
+    sBakingJointOrder::getInstance()->removeProtectUnits(static_cast<cUnit*>(mpModel));
+    return mpModel->mEnvelopeHandle != 0xFFFFFFFFu;
+}
+
+cUnit* cpBakeJoint::getOwnerUnit() {
+    return mpModel;
+}
+
+void cpBakeJoint::setResource(rBakeJoint* pRes) {
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+    mpResource = pRes;
+}
+
+rBakeJoint* cpBakeJoint::getResource() {
+    return mpResource;
 }
 
 void cpBakeJoint::drawBake(cDraw* pdraw) {
     pdraw->pushContext(false);
     sBakingJointOrder::getInstance()->drawBakingModelOrder(pdraw, mpModel, mHandle);
     pdraw->popContext(false);
-}
-
-bool cpBakeJoint::isBaked() {
-    return sBakingJointOrder::getInstance()->isBaked(mHandle);
 }
 
 void cpBakeJoint::requestBake() {
@@ -1239,16 +1289,7 @@ void cpBakeJoint::releaseBake() {
     mBakeReleaseReq = true;
 }
 
-bool cpBakeJoint::initBake() {
-    mIsBaked = false;
-    return true;
-}
-
-inline cpBakeJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpBakeJoint::MyDTI cpBakeJoint::DTI("cpBakeJoint", &::cpComponent::DTI, 17616ul, 0u, 1u);
-
-MtObject* cpBakeJoint::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& cpBakeJoint::getDTI() const {
+    return cpBakeJoint::DTI;
 }
 

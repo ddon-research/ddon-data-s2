@@ -28,56 +28,52 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamCompSelectorJob10Cs08::getDTI() const {
-    return cShlParamCompSelectorJob10Cs08::DTI;
+MtObject* cpShlSelectorJob10Cs08::MyDTI::newInstance() const {
+    return new (16u) cpShlSelectorJob10Cs08;
 }
 
-const MtDTI& cShlParamCompSelectorJob10Cs08::getComponentDTI() const {
-    return cpShlSelectorJob10Cs08::DTI;
-}
-
-__attribute__((noinline)) cShlParamCompSelectorJob10Cs08::~cShlParamCompSelectorJob10Cs08() {
-    for (u32 i = 0; i < mShlList.mLength; i++) {
-        delete mShlList.mpArray[i];
-    }
-    if (mShlList.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mShlList.mpArray));
-    }
-    mShlList.mpArray = nullptr;
-    mShlList.mBufsiz = 0;
-    mShlList.mLength = 0;
-}
-
-void cShlParamCompSelectorJob10Cs08::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mShlComponent", static_cast<MtObject*>(&mShlComponent), 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "mShlList", static_cast<MtObject*>(&mShlList), 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsReqSe", &mIsReqSe, 0, 0);
-}
-
-void cShlParamCompSelectorJob10Cs08::copy(const cShlParamComponent* pParamBase) {
-    cShlParamCompSelector::copy(pParamBase);
-    const cShlParamCompSelectorJob10Cs08* pParam = static_cast<const cShlParamCompSelectorJob10Cs08*>(pParamBase);
-    mShlList.deleteAll(true);
+void cpShlSelectorJob10Cs08::initSub() {
+    cpShlSelector::initSub();
+    
+    cShlParamCompSelectorJob10Cs08* pParam = static_cast<cShlParamCompSelectorJob10Cs08*>(mpParam);
     for (u32 i = 0; i < pParam->mShlList.length(); i++) {
-        cShlParamComponent* pComp = pParam->mShlList[i];
-        cShlParamComponent* pDest = static_cast<cShlParamComponent*>(pComp->getDTI().newInstance());
-        pDest->copy(pComp);
-        mShlList.add(pDest);
+        cShlParamComponent* pCompParam = pParam->mShlList[i];
+        cpShlBase* pComp = static_cast<cpShlBase*>(pCompParam->getComponentDTI().newInstance());
+        pComp->setOwner(getOwner());
+        pComp->setParam(pCompParam);
+        pComp->initSub();
+        static_cast<uShlComponentCtrl*>(getOwner())->mShlComponent.add(pComp);
     }
-    mIsReqSe = pParam->mIsReqSe;
-}
-
-MtObject* cShlParamCompSelectorJob10Cs08::MyDTI::newInstance() const {
-    return new (16u) cShlParamCompSelectorJob10Cs08;
-}
-
-const MtDTI& cpShlSelectorJob10Cs08::getDTI() const {
-    return cpShlSelectorJob10Cs08::DTI;
-}
-
-__attribute__((weak)) void cpShlSelectorJob10Cs08::initSub() {
-    DDON_STUB("cpShlSelectorJob10Cs08::initSub")
-    /* stub */
+    
+    uShlComponentCtrl* pShl = static_cast<uShlComponentCtrl*>(mpOwner->cast(uShlComponentCtrl::DTI));
+    if (pShl != nullptr) {
+        uDDOModel* pModel = pShl->getOwner();
+        if (pModel != nullptr) {
+            uHuman* pHuman = static_cast<uHuman*>(pModel->cast(uHuman::DTI));
+            if (pHuman != nullptr) {
+                if (pParam->mIsReqSe) {
+                    switch (pHuman->mpJob10->getCs08ShlSizeCache()) {
+                    case cpJob10::CS08_SHL_SIZE_1:
+                    case cpJob10::CS08_SHL_SIZE_2:
+                        pShl->requestSe(0x70, pHuman, pShl->getWorldPos());
+                        break;
+                    case cpJob10::CS08_SHL_SIZE_3:
+                    case cpJob10::CS08_SHL_SIZE_4:
+                        pShl->requestSe(0x71, pHuman, pShl->getWorldPos());
+                        break;
+                    case cpJob10::CS08_SHL_SIZE_5:
+                    case cpJob10::CS08_SHL_SIZE_6:
+                        pShl->requestSe(0x73, pHuman, pShl->getWorldPos());
+                        break;
+                    default:
+                        break;
+                    }
+                }
+    
+                mIsChargeMax = pHuman->mpJob10->getCs08ChargeRateCache() == 1.0f;
+            }
+        }
+    }
 }
 
 void cpShlSelectorJob10Cs08::kill() {
@@ -179,8 +175,39 @@ u32 cpShlSelectorJob10Cs08::getSelectedIndex() const {
     return 0;
 }
 
-MtObject* cpShlSelectorJob10Cs08::MyDTI::newInstance() const {
-    return new (16u) cpShlSelectorJob10Cs08;
+MtObject* cShlParamCompSelectorJob10Cs08::MyDTI::newInstance() const {
+    return new (16u) cShlParamCompSelectorJob10Cs08;
+}
+
+const MtDTI& cpShlSelectorJob10Cs08::getDTI() const {
+    return cpShlSelectorJob10Cs08::DTI;
+}
+
+void cShlParamCompSelectorJob10Cs08::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mShlComponent", static_cast<MtObject*>(&mShlComponent), 0, 0);
+    s << MtProperty(static_cast<MtObject*>(this), "mShlList", static_cast<MtObject*>(&mShlList), 0, 0);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsReqSe", &mIsReqSe, 0, 0);
+}
+
+const MtDTI& cShlParamCompSelectorJob10Cs08::getDTI() const {
+    return cShlParamCompSelectorJob10Cs08::DTI;
+}
+
+const MtDTI& cShlParamCompSelectorJob10Cs08::getComponentDTI() const {
+    return cpShlSelectorJob10Cs08::DTI;
+}
+
+void cShlParamCompSelectorJob10Cs08::copy(const cShlParamComponent* pParamBase) {
+    cShlParamCompSelector::copy(pParamBase);
+    const cShlParamCompSelectorJob10Cs08* pParam = static_cast<const cShlParamCompSelectorJob10Cs08*>(pParamBase);
+    mShlList.deleteAll(true);
+    for (u32 i = 0; i < pParam->mShlList.length(); i++) {
+        cShlParamComponent* pComp = pParam->mShlList[i];
+        cShlParamComponent* pDest = static_cast<cShlParamComponent*>(pComp->getDTI().newInstance());
+        pDest->copy(pComp);
+        mShlList.add(pDest);
+    }
+    mIsReqSe = pParam->mIsReqSe;
 }
 
 inline cpShlSelectorJob10Cs08::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

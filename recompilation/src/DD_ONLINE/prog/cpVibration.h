@@ -127,6 +127,25 @@ inline void cpVibration::setSeqVibReqType(u8 Type) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline rVibration* cpVibration::getVibration(u32 Type) {
+    if (Type >= RESOURCE_TYPE_NUM) {
+        return nullptr;
+    }
+    return mprVibration[Type];
+}
+
+inline void cpVibration::setSeqCtrl(bool isSet) {
+    mIsSeqCtrl = isSet;
+}
+
+inline void cpVibration::setSeqCtrlModel(uModel* pModel) {
+    mpSeqCtrlModel = pModel;
+}
+
+inline void cpVibration::setViewModel(uCoord* pViewModel) {
+    mpViewModel = pViewModel;
+}
+
 inline MtAllocator* cpVibration::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpVibration::DTI);
 }

@@ -139,6 +139,13 @@ inline void* sIMEPS4::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void nIMEPS4::InputInfo::setParam(u32 editCaretIndex, u32 editAreaNum, const SceImeTextAreaProperty(&editAreaPropertys)[4]) {
+    // unproven
+    mEditCaretIndex = editCaretIndex;
+    mEditAreaNum = editAreaNum;
+    for (u32 i = 0; i < 4; ++i) { mEditAreaPropertys[i] = editAreaPropertys[i]; }
+}
+
 inline MtAllocator* sIMEPS4::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sIMEPS4::DTI);
 }

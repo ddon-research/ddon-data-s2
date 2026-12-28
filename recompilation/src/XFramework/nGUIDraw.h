@@ -20,6 +20,7 @@ class MtRect;
 class MtVector2;
 class MtVector4;
 class cDraw;
+class cGUIInstAnimation;
 class cGUIObjPolygon;
 namespace nDraw { class DepthStencilView; }
 namespace nDraw { class IndexBuffer; }
@@ -44,6 +45,7 @@ using u8 = unsigned char;
 namespace nGUI {
     class Draw : public ::MtObject
     {
+        friend class ::cGUIInstAnimation;
         friend class ::cGUIObjPolygon;
     public:
         enum TECHNIQUE_PASS
@@ -239,6 +241,23 @@ inline void nGUI::Draw::applyMask(u32 type) {
     }
 }
 
+inline void nGUI::Draw::endMask(u32 type) {
+    switch (type) {
+        case nGUI::MASK_TYPE_ON:
+        case nGUI::MASK_TYPE_REVERSE:
+        case nGUI::MASK_TYPE_ON_ADD:
+        case nGUI::MASK_TYPE_REVERSE_ADD:
+            if (!isDrawStencil()) {
+                endStencilMask();
+            }
+            break;
+        case nGUI::MASK_TYPE_ALPHA:
+        case nGUI::MASK_TYPE_ALPHA_ADD:
+            endAlphaMask();
+            break;
+    }
+}
+
 inline cDraw* nGUI::Draw::getDraw() const {
     // unproven
     return mpDraw;
@@ -263,6 +282,11 @@ inline bool nGUI::Draw::isDrawStencil() const {
 
 inline bool nGUI::Draw::isEnableScissor() const {
     return (mAttr & ATTR_ENALBE_SCISSOR) != 0;
+}
+
+inline void nGUI::Draw::setBaseZ(f32 baseZ) {
+    // unproven
+    mBaseZ = baseZ;
 }
 
 inline void nGUI::Draw::setDepthState(u32 state) {
@@ -314,6 +338,16 @@ inline void nGUI::Draw::setEnableScissor(bool v) {
 
 inline void nGUI::Draw::setIndexBuffer(nDraw::IndexBuffer* pIndexBuffer, u32 byteOffset) {
     mpDraw->setIndexBuffer(pIndexBuffer, byteOffset);
+}
+
+inline void nGUI::Draw::setOffset(const MtVector2& offset) {
+    // unproven
+    mOffset = offset;
+}
+
+inline void nGUI::Draw::setScale(const MtVector2& scale) {
+    // unproven
+    mScale = scale;
 }
 
 inline void nGUI::Draw::setScissorRect(const MtRect& rect) {

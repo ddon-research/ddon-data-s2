@@ -80,6 +80,7 @@
 #include "../../XFramework/rScheduler.h"
 #include "rSoundAreaInfo.h"
 #include "rSoundAttributeSe.h"
+#include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/rSoundStreamRequest.h"
 #include "rStageConnect.h"
 #include "rStageCustomPartsEx.h"
@@ -88,6 +89,8 @@
 #include "rStartPos.h"
 #include "rWaypoint.h"
 #include "rWaypoint2.h"
+#include "rWeatherEffectParam.h"
+#include "rWeatherInfo.h"
 #include "../../XFramework/rZone.h"
 #include "res_ptr.h"
 #include "../../XFramework/sAI.h"
@@ -186,11 +189,17 @@
 #define DDON_STUB(name)
 #endif
 
+using f32 = float;
+bool calcTargetPosAimScr(MtVector3* pDstPos, const MtVector3& basePos, f32 upLen, f32 dnLen);
 using s32 = int;
 extern s32 elf_keep_stage_list_1bea7a0[48] __asm__("_ZZN6aStage7isHouseEiE15keep_stage_list") __attribute__((visibility("hidden")));
 
-const MtDTI& aStage::getDTI() const {
-    return aStage::DTI;
+inline aStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+aStage::MyDTI aStage::DTI("aStage", &::cArea::DTI, 976ul, 0u, 0u);
+
+MtObject* aStage::MyDTI::newInstance() const {
+    return new (16u) aStage;
 }
 
 aStage::aStage() : mStageType(0u), mPawnJoinTimer(0.0f), mTrueStageNo(-1), mpStageInfo(nullptr), mpScrSchdl(nullptr), mpFltrSchdl(nullptr), mprOCC(nullptr), mprStartPos(nullptr), mpStageConnect(nullptr), mJointAreaNoPl(-1), mStageMsgId(0u), mpStageMsgData(nullptr), mOldLoadPos(MtVector3::Zero), mIsEntryBoardJoin(false), mIsExecuteMenuJump(false), mEfcEpvZoneGene(cZoneLayout::INVALID_HANDLE), mpEffSchdl(nullptr), mpLanternSchdl(nullptr), mpSoundTrigger(nullptr), mpSoundGenerator(nullptr), mpSoundOcclusion(nullptr), mpFSMTaskCtrl(nullptr), mpWaypoint(nullptr), mpEventStream(nullptr), mpFSMEventMsgData(nullptr), mpLargeCamera(nullptr), mpStageJointCtrl(nullptr), mpStageFieldCtrl(nullptr), mpStagePartsCtrl(nullptr), mpStageRevivalPawn(nullptr), mpStageCraftPawnCtrl(nullptr), mpStageMyRoom(nullptr), mLocationTop(0u), mLoadingTimer(0.0f) {
@@ -275,19 +284,8 @@ aStage::~aStage() {
     }
 }
 
-__attribute__((weak)) bool aStage::load() {
-    DDON_STUB("aStage::load")
-    return {};
-}
-
-__attribute__((weak)) void aStage::init() {
-    DDON_STUB("aStage::init")
-    /* stub */
-}
-
-__attribute__((weak)) void aStage::move() {
-    DDON_STUB("aStage::move")
-    /* stub */
+const MtDTI& aStage::getParentType() {
+    return aGame::DTI;
 }
 
 MT_CTSTR aStage::getShaderSegment() {
@@ -298,21 +296,692 @@ MT_CTSTR aStage::getShaderSegment() {
     }
 }
 
-bool aStage::isRnoMain() {
-    return this->cArea::mRno0 == 1;
+__attribute__((weak)) bool aStage::load() {
+    DDON_STUB("aStage::load")
+    return {};
 }
 
-bool aStage::isRno0MainRno1Main() {
-    if (static_cast<unsigned char>(this->cArea::mRno) == 1) {
-        return (this->cArea::mRno & 0xFF00u) == 256;
+void aStage::setRno(u8 r0, u8 r1) {
+    this->cArea::mRno = static_cast<u32>(r0 | (r1 * 256));
+}
+
+void aStage::setTutorialEquip() {
+    resetTutorialEquip();
+    if (sGame::getInstance()->getReqStageNo() == 101) {
+        cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+        if (pContext != nullptr) {
+            u8 job = cContextInterface::getJob(pContext);
+            if (job > 10) {
+                job = 0;
+            }
+            u32 JobIndex = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job));
+            const u32* pTutoEquip = mTutorialEquip[JobIndex];
+            u32 max = cEquipData::getEquipCategoryNum();
+            for (u32 i = 0; i < max; i++) {
+                rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(pTutoEquip[i]);
+                if (pParam != nullptr) {
+                    cItemParam itemParam;
+                    itemParam.setItemNo(pParam->getItemId());
+                    cContextInterface::getContextEquip(pContext).setEquip(pParam->getEquipCategory(), 0, &itemParam);
+                }
+            }
+        }
+    }
+}
+
+void aStage::dummyCallBack(void* param) {
+}
+
+bool aStage::requestStageJump(s32 stageNo, u32 posNo, u32 fadeType, bool isSync) {
+    if (mGuardData.mJmpStatus == 0) {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->convertStageIndex(stageNo) > -1) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin() && (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->convertStageNoToId(static_cast<u32>(stageNo)) == 0)) {
+                return false;
+            }
+            mGuardData.mJmpStatus = 1;
+            mGuardData.mJmpStageNo = stageNo;
+            mGuardData.mJmpPosNo = posNo;
+            mJmpFadeType = fadeType;
+            static_cast<sAreaExt*>(sArea::getInstance())->mIsAreaJumpSync = isSync;
+            mpJmpDTI = static_cast<const MtDTI*>(&aStage::DTI);
+            if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList() != nullptr) {
+                if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList()->isLobby(stageNo)) {
+                    mpJmpDTI = static_cast<const MtDTI*>(&aLobby::DTI);
+                }
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
+void aStage::initStageArchive(s32 stgNo) {
+    MT_CHAR path[64];
+    snprintf(path, 64, "scr\\st%04d\\etc\\st%04d", stgNo, stgNo);
+    mpStageInfo = static_cast<rStageInfo*>(sArchiveManager::getInstance()->createRes(rStageInfo::DTI, path, 1, false));
+    if (mpStageInfo == nullptr) {
+        move_to_title();
+        return;
+    }
+    MT_CHAR fname[32];
+    mLotArcTicket = sArchiveManager::getInstance()->IssueTicket();
+    snprintf(fname, 32, "st%04d_00m00n", stgNo);
+    sArchiveManager::getInstance()->addTagEx(mLotArcTicket, rArchiveListArray::convTagId(fname));
+    if (mpStageInfo->isCraftStage()) {
+        sArchiveManager::getInstance()->addTagEx(mLotArcTicket, rArchiveListArray::convTagId("craft_common"));
+    }
+    sArchiveManager::getInstance()->attestationTicket(mLotArcTicket);
+    if (mpStageInfo->isJoint()) {
+        mpStageJointCtrl = new (16u) uStageJointCtrl();
+        if (mpStageJointCtrl != nullptr) {
+            mpStageJointCtrl->setResource(stgNo);
+        }
+    } else if (mpStageInfo->isCustom()) {
+        mpStagePartsCtrl = new (16u) uStagePartsCtrl();
+        if (mpStagePartsCtrl != nullptr) {
+            mpStagePartsCtrl->setResource(stgNo);
+        }
+        u32 mode = 129;
+        mpStageConnect = static_cast<rStageConnect*>(sArchiveManager::getInstance()->createRes(rStageConnect::DTI, path, mode, false));
+    } else if (mpStageInfo->isWrdOfs()) {
+        mpStageFieldCtrl = new (16u) uStageFieldCtrl();
+        if (mpStageFieldCtrl != nullptr) {
+            mpStageFieldCtrl->initSplitData(stgNo);
+        }
+    }
+    sNpcManager::getInstance()->loadCoMotionArc();
+}
+
+bool aStage::isLoadStageArchive() {
+    if (mpStageInfo != nullptr) {
+        if ((mLotArcTicket != (sArchiveManager::INVALID_TICKET)) && !sArchiveManager::getInstance()->isTicketLoadFinish(mLotArcTicket)) {
+            return false;
+        }
+        if ((mpStageJointCtrl != nullptr) && !mpStageJointCtrl->isBlockArcLoadOk()) {
+            return false;
+        }
+        if (mpStageFieldCtrl != nullptr) {
+            if (!mpStageFieldCtrl->isBlockArcLoadOk()) {
+                return false;
+            }
+        } else {
+            if ((mpStagePartsCtrl != nullptr) && !mpStagePartsCtrl->isBlockArcLoadOk()) {
+                return false;
+            }
+        }
+        sNpcManager::getInstance()->isFinishLoadCoMotionArc();
+    }
+    return true;
+}
+
+void aStage::setBlockArcLoad(s32 stgNo) {
+    bool isSet = false;
+    MtVector3 plPos(MtVector3::Zero);
+    if (mpStageInfo != nullptr) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isReturnPrepare()) {
+            cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+            if (pContext != nullptr) {
+                plPos = cContextInterface::getNetPos(pContext, nullptr);
+                isSet = true;
+            }
+        }
+        if (!isSet) {
+            rStartPos* sp = mpStageInfo->getStartPos();
+            if (sp != nullptr) {
+                cStartPos start;
+                sp->getData(start, sGame::getInstance()->getStartPosNo());
+                plPos = start.getPos(0);
+            } else {
+                plPos = mpStageInfo->getPos();
+            }
+        }
+    }
+    if (mpStageJointCtrl != nullptr) {
+        mpStageJointCtrl->setBlockArcLoad(stgNo, plPos);
+    }
+    if (mpStageFieldCtrl != nullptr) {
+        mpStageFieldCtrl->setBlockArcLoad(stgNo, plPos);
+    } else if (mpStagePartsCtrl != nullptr) {
+        mpStagePartsCtrl->setBlockArcLoad(stgNo, plPos);
+    }
+}
+
+bool aStage::isSoloStage() {
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag)) >> 7);
     } else {
         return false;
     }
 }
 
-__attribute__((weak)) void aStage::move_init() {
-    DDON_STUB("aStage::move_init")
+bool aStage::isDisableCreateCharacter() const {
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag >> 24) & 16) >> 4);
+    } else {
+        return false;
+    }
+}
+
+void aStage::init() {
+    sFlag::getInstance()->setFlagOn_Status(8);
+    sFlag::getInstance()->setFlagOn_Status(9);
+    sGame::getInstance()->fadeOut(0.0f, sGame::getInstance()->getFadeType());
+    setRno(0, 0);
+    if (mTrueStageNo == 160) {
+        sLightExt::getInstance()->stageInit(9);
+    } else {
+        sLightExt::getInstance()->stageInit(8);
+    }
+    static_cast<sAIExt*>(sAI::getInstance())->createSvNav();
+    sScenario::getInstance()->init();
+    sWorldOffset::getInstance()->clear();
+    sMain::getInstance()->applyWorldOffset(MtVector3::Zero, MtVector3::Zero);
+    static_cast<sCameraExt*>(sCamera::getInstance())->setGameCamera(0);
+    static_cast<sCameraExt*>(sCamera::getInstance())->createParamList();
+    static_cast<sCameraExt*>(sCamera::getInstance())->createQuakeList();
+    sCamera::getInstance()->setBGColor(MtColor::Black);
+    static_cast<sSoundExt*>(sSound::getInstance())->initMasterVolumeParam();
+    sSoundManager::getInstance()->initStage();
+    sGame::getInstance()->setGameTimePause(false);
+    if (isCraftStage()) {
+        sCraftManager::getInstance()->init();
+        sCraftManager::getInstance()->initCraftRecipeAll();
+        sCraftManager::getInstance()->loadCraftResource();
+        sCraftManager::getInstance()->reqCraftColorRegulateItemList();
+    }
+    createGUIUnit();
+    mpFSMTaskCtrl = new (16u) cFSMTaskCtrl;
+    mpFSMTaskCtrl->setStage(this);
+    loadStageFixFsm();
+    if (mTrueStageNo >= 0) {
+        loadStageResource(mTrueStageNo);
+        mStageMsgId = static_cast<sAreaExt*>(sArea::getInstance())->getStageMsgId(mTrueStageNo);
+        cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+        if (mpStageInfo != nullptr) {
+            MtVector3 pos;
+            MtVector3 ang;
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isReturnPrepare()) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setIsReturnPrepare(false);
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqEndReturnPrepare();
+                sContextManager::getInstance()->setReturnPrepareStatus(pContext);
+                u32 cur = 0;
+                cContextInstHm* p_pw_context = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 0);
+                while (p_pw_context != nullptr) {
+                    if (p_pw_context->isSync(true)) {
+                        sContextManager::getInstance()->setReturnPrepareStatus(p_pw_context);
+                    } else {
+                        cContextInterface::setIsReturnPrepare(p_pw_context, true);
+                    }
+                    p_pw_context = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 0);
+                }
+            } else {
+                u32 index = 0;
+                if (mIsEntryBoardJoin || (isPartyLargeStage() && static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true))) {
+                    index = cContextInterface::getMemberIndex(pContext);
+                }
+                getStartPosAng(sGame::getInstance()->getStartPosNo(), pos, ang, index);
+                cContextInterface::setNetPos(pContext, nullptr, pos);
+                cContextInterface::setNetDir(pContext, nullptr, ang.y);
+                u32 idx = 1;
+                u32 cur = 0;
+                cContextInstHm* p_pw_context = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 0);
+                while (p_pw_context != nullptr) {
+                    if (!p_pw_context->isSync(true)) {
+                        cContextInterface::setIsAreaChangePrepare(p_pw_context, true);
+                    }
+                    getStartPosAng(sGame::getInstance()->getStartPosNo(), pos, ang, idx);
+                    ::calcTargetPosAimScr(&pos, pos, 200.0f, 100.0f);
+                    cContextInterface::setNetPos(p_pw_context, nullptr, pos);
+                    cContextInterface::setNetDir(p_pw_context, nullptr, ang.y);
+                    p_pw_context = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 0);
+                    idx++;
+                }
+            }
+            if (mpStageInfo->isWrdOfs()) {
+                sWorldOffset::getInstance()->Init(pos);
+            }
+        }
+        if (!isDisableCreateCharacter() && (mpStageInfo == nullptr || !mpStageInfo->isJoint())) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->dispStageName(mTrueStageNo);
+        }
+    }
+    sSetManager::getInstance()->setSetPersistentEvenIfNoSbc(false);
+    if (isFindamStage()) {
+        sSetManager::getInstance()->setSetPersistentEvenIfNoSbc(true);
+    }
+    sSetManager::getInstance()->createSet(mTrueStageNo);
+    if (mpFSMEventMsgData != nullptr) {
+        delete mpFSMEventMsgData;
+        mpFSMEventMsgData = nullptr;
+    }
+    loadWaypoint();
+    sNpcManager::getInstance()->initStage();
+    sQuestManagerExt::getInstance()->initStage();
+    sSetManager::getInstance()->initQuestList();
+    sAIPawnTalkMgr::getInstance()->initStage();
+    sAIPawnNotice::getInstance()->initGame();
+    static_cast<sAreaExt*>(sArea::getInstance())->clearReadyBit();
+    sMarker::getInstance()->initStage();
+    mpLargeCamera = new (16u) uLargeEnemyCamera;
+    if (mpLargeCamera != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_POSTPROCESS), mpLargeCamera, sUnitExt::GPT_POSTPROCESS);
+    }
+    sUnit::getInstance()->setUnitGroupMove(sUnitExt::UG_PAUSE, false);
+    if (mLoadNgFlag) {
+        move_to_title();
+    }
+    if (getStageNo() == 160 || getStageNo() == 201) {
+        sRender::getInstance()->setRenderDetailControl(false);
+    }
+    sGame::getInstance()->onEnteredLand(0);
+}
+
+bool aStage::isCraftStage() {
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned char>(mpStageInfo->mFlag >> 8) & 1);
+    } else {
+        return false;
+    }
+}
+
+void aStage::createGUIUnit() {
+    if (getDTI() == aCharacterEditGame::DTI) {
+        return;
+    }
+    if (mTrueStageNo == 151) {
+        if (mpGUICredit) {
+            mpGUICredit->kill();
+            mpGUICredit = nullptr;
+        }
+        mpGUICredit = new (16u) uGUICredit;
+        if (mpGUICredit) {
+            mpGUICredit->setCreditType(1);
+            sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUICredit, sUnitExt::GPT_UI_SUB);
+        }
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.setSCMEditDataDefault();
+    static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.setSCCEditDataDefault();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createQuestActive();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createGauge();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createGaugeExp();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createActionPalette();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createFKeyPalette();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createDamage();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createGainInfo();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createChargesHUD();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setActionPaletteVisible(true);
+    static_cast<sGUIExt*>(sGUI::getInstance())->createTouchTargetSelector();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createShakeStick();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createTextHud();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createHudCustomSkillPallet();
+    if (sArea::getInstance() && static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->createEngageInfo();
+        static_cast<sGUIExt*>(sGUI::getInstance())->createGaugeSkill();
+        static_cast<sGUIExt*>(sGUI::getInstance())->createShakeEnemy();
+        static_cast<sGUIExt*>(sGUI::getInstance())->createAimUnit();
+        u32 job_id = 255;
+        cContextInstHm* const context_my_player = sContextManager::getInstance()->getContextMyPlayer();
+        if (context_my_player && context_my_player->isSync(false)) {
+            job_id = cContextInterface::getJob(context_my_player);
+        }
+        static_cast<sGUIExt*>(sGUI::getInstance())->createJobHud(job_id);
+    }
+    if (mpGUIMapMini) {
+        mpGUIMapMini->kill();
+        mpGUIMapMini = nullptr;
+    }
+    mpGUIMapMini = new (16u) uGUIMapMini;
+    if (mpGUIMapMini) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIMapMini, sUnitExt::GPT_UI_SUB);
+        static_cast<sGUIExt*>(sGUI::getInstance())->setFocusMap(mpGUIMapMini);
+    }
+    if (mpGUIClock) {
+        mpGUIClock->kill();
+        mpGUIClock = nullptr;
+    }
+    mpGUIClock = new (16u) uGUIClock;
+    if (mpGUIClock) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIClock, sUnitExt::GPT_UI_SUB);
+    }
+    if (mpGUIQuickParty) {
+        mpGUIQuickParty->kill();
+        mpGUIQuickParty = nullptr;
+    }
+    mpGUIQuickParty = new (16u) uGUIQuickParty;
+    if (mpGUIQuickParty) {
+        mpGUIQuickParty->setVisible(false);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIQuickParty, sUnitExt::GPT_UI_SUB);
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->createPlaceName();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createNpcWindow();
+    static_cast<sGUIExt*>(sGUI::getInstance())->createMapGrid(0);
+}
+
+void aStage::loadStageFixFsm() {
+    MtString path;
+    u32 idx = 1;
+    bool isSucceeded = false;
+    do {
+        path.format("scr\\st%04d\\fsm\\fix_%04d", getStageNo(), idx);
+        isSucceeded = addFSMOrderFromName(path, 1000);
+        idx++;
+    } while (isSucceeded);
+}
+
+void aStage::loadStageResource(s32 stgNo) {
+    if (mpStageInfo == nullptr) {
+        return;
+    }
+    if (mpStageInfo->getScrScheduler()) {
+        mpScrSchdl = new (16u) uScheduler;
+        if (mpScrSchdl) {
+            mpScrSchdl->setData(mpStageInfo->getScrScheduler());
+            sUnit::getInstance()->addBottom(LINE_1, mpScrSchdl, sUnitExt::GPT_SCHEDULER);
+            mpScrSchdl->setPause(true);
+            mpScrSchdl->setPauseToFullStop(true);
+        }
+    }
+    if (mpStageInfo->getFltScheduler()) {
+        mpFltrSchdl = new (16u) uScheduler;
+        if (mpFltrSchdl) {
+            mpFltrSchdl->setData(mpStageInfo->getFltScheduler());
+            sUnit::getInstance()->addBottom(LINE_1, mpFltrSchdl, sUnitExt::GPT_SCHEDULER);
+            mpFltrSchdl->setPause(true);
+            mpFltrSchdl->setPauseToFullStop(true);
+        }
+    }
+    sCollision::getInstance()->lockSystem();
+    for (u32 i = 0; i < 3; ++i) {
+        if (mpStageInfo->getScrSbc(i)) {
+            mScrSbcHandle[i] = sCollision::getInstance()->registResource(mpStageInfo->getScrSbc(i), 1, 0, true, false);
+        }
+        if (mpStageInfo->getEffSbc(i)) {
+            mEffSbcHandle[i] = sCollision::getInstance()->registResource(mpStageInfo->getEffSbc(i), 2, 0, true, false);
+        }
+    }
+    sCollision::getInstance()->unlockSystem();
+    static_cast<sAIExt*>(sAI::getInstance())->offNaviMeshMatrix();
+    if (mpStageInfo->getNaviMesh()) {
+        static_cast<sAIExt*>(sAI::getInstance())->setNavigationMesh(this, mpStageInfo->getNaviMesh(), MtVector3::Zero);
+    }
+    if (mpStageJointCtrl) {
+        sUnit::getInstance()->addBottom(LINE_2, mpStageJointCtrl, sUnitExt::GPT_SCHEDULER);
+        mStageType = 2;
+    }
+    if (mpStageFieldCtrl) {
+        sUnit::getInstance()->addBottom(LINE_2, mpStageFieldCtrl, sUnitExt::GPT_SCHEDULER);
+        mStageType = 2;
+    } else if (mpStagePartsCtrl) {
+        sUnit::getInstance()->addBottom(LINE_2, mpStagePartsCtrl, sUnitExt::GPT_SCHEDULER);
+    }
+    if (mpStageInfo->getOCC()) {
+        mprOCC = mpStageInfo->getOCC();
+        mprOCC->addRef();
+        static_cast<sOccluderEx*>(sOccluder::getInstance())->stageInit();
+    }
+    if (mpStageInfo->getStartPos()) {
+        mprStartPos = mpStageInfo->getStartPos();
+        mprStartPos->addRef();
+    }
+    if (mpStageInfo->getSceLoadFlag()) {
+        if (!isJointStage()) {
+            loadScenarioResource(stgNo, mpStageInfo->getSceLoadFlag());
+        }
+        if (mpStageInfo->getSceLoadFlag() & 4) {
+            loadTreeResource(stgNo);
+        }
+    }
+    loadResStageEffect();
+    loadResStageWeather();
+    loadResUnitCtrl();
+    releaseResZoneStatus();
+    rStageInfo* p_st_info = mpStageInfo;
+    if (p_st_info && sZoneStatus::getInstance()) {
+        sZoneStatus::getInstance()->addZoneStatus(p_st_info->getZoneStatus(), MtVector3::Zero);
+    }
+    loadResStageSound(stgNo);
+    mpStageMsgData = new (16u) cTalkMsgData;
+    if (mpStageMsgData) {
+        MT_CHAR path[64];
+        snprintf(path, 64, "ui\\00_message\\examine_message\\stage\\stage_examine_st%04d", getStageNo());
+        rGUIMessage* pMsgData = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rGUIMessage::DTI, path, 1, false));
+        mpStageMsgData->setMsgData(pMsgData);
+        rMsgSet* pMsgSetData = static_cast<rMsgSet*>(sArchiveManager::getInstance()->createRes(rMsgSet::DTI, path, 1, false));
+        mpStageMsgData->setMsgSetData(pMsgSetData);
+        if (pMsgData) {
+            pMsgData->release();
+        }
+        if (pMsgSetData) {
+            pMsgSetData->release();
+        }
+    }
+}
+
+bool aStage::isPartyLargeStage() {
+    if (mpStageInfo != nullptr) {
+        return mpStageInfo->isLargeParty();
+    }
+    return false;
+}
+
+bool aStage::getStartPosAng(s32 posNo, MtVector3& pos, MtVector3& ang, u32 idx) {
+    if (idx > 7) {
+        idx &= 7;
+    }
+    if (mprStartPos == nullptr || posNo < 0) {
+        if (mpStageInfo != nullptr) {
+            pos = mpStageInfo->getPos();
+            ang = mpStageInfo->getAng();
+        } else {
+            pos = MtVector3::Zero;
+            ang = MtVector3::Zero;
+        }
+        return false;
+    }
+    if (static_cast<s32>(mprStartPos->getInfoNum()) <= posNo) {
+        return false;
+    }
+    cStartPos start;
+    mprStartPos->getData(start, posNo);
+    pos = start.getPos(idx);
+    ang = start.getAng(idx);
+    return true;
+}
+
+bool aStage::isJointStage() {
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag) & 2) >> 1);
+    } else {
+        return false;
+    }
+}
+
+bool aStage::loadWaypoint() {
+    MtString filePath;
+    filePath.format("scr\\st%04d\\etc\\st%04d_waypoint2", getStageNo(), getStageNo());
+    mpWaypoint = static_cast<rWaypoint*>(sArchiveManager::getInstance()->createRes(rWaypoint2::DTI, filePath, 128, false));
+    if (mpWaypoint == nullptr) {
+        filePath.format("scr\\st%04d\\etc\\st%04d_waypoint", getStageNo(), getStageNo());
+        mpWaypoint = static_cast<rWaypoint*>(sArchiveManager::getInstance()->createRes(rWaypoint::DTI, filePath, 128, false));
+    }
+    return mpWaypoint != nullptr;
+}
+
+__attribute__((weak)) void aStage::move() {
+    DDON_STUB("aStage::move")
     /* stub */
+}
+
+void aStage::updatePtr() {
+    mStageEpvCtrl.updatePtr();
+    uScheduler* v0_0;
+    if (mpLightSchdl == nullptr) {
+        v0_0 = nullptr;
+    } else {
+        if (mpLightSchdl->isEnable()) {
+            v0_0 = mpLightSchdl;
+        } else {
+            mpLightSchdl = nullptr;
+            v0_0 = nullptr;
+        }
+    }
+    if (mpGUIQuickParty != nullptr) {
+        if (!mpGUIQuickParty->isEnable()) {
+            mpGUIQuickParty = nullptr;
+        }
+    }
+    if (mpScrSchdl != nullptr) {
+        if (!mpScrSchdl->isEnable()) {
+            mpScrSchdl = nullptr;
+        }
+    }
+    if (mpFltrSchdl != nullptr) {
+        if (!mpFltrSchdl->isEnable()) {
+            mpFltrSchdl = nullptr;
+        }
+    }
+    if (mpEffSchdl != nullptr) {
+        if (!mpEffSchdl->isEnable()) {
+            mpEffSchdl = nullptr;
+        }
+    }
+    if (mpLanternSchdl != nullptr) {
+        if (!mpLanternSchdl->isEnable()) {
+            mpLanternSchdl = nullptr;
+        }
+    }
+    if (v0_0 != nullptr) {
+        if (!v0_0->isEnable()) {
+            mpLightSchdl = nullptr;
+        }
+    }
+    if (mpStageJointCtrl != nullptr) {
+        if (!mpStageJointCtrl->isEnable()) {
+            mpStageJointCtrl = nullptr;
+        }
+    }
+    if (mpStageFieldCtrl != nullptr) {
+        if (!mpStageFieldCtrl->isEnable()) {
+            mpStageFieldCtrl = nullptr;
+        }
+    }
+    if (mpStagePartsCtrl != nullptr) {
+        if (!mpStagePartsCtrl->isEnable()) {
+            mpStagePartsCtrl = nullptr;
+        }
+    }
+    if (mpStageRevivalPawn != nullptr) {
+        if (!mpStageRevivalPawn->isEnable()) {
+            mpStageRevivalPawn = nullptr;
+        }
+    }
+    if (mpStageCraftPawnCtrl != nullptr) {
+        if (!mpStageCraftPawnCtrl->isEnable()) {
+            mpStageCraftPawnCtrl = nullptr;
+        }
+    }
+    if (mpStageMyRoom != nullptr) {
+        if (!mpStageMyRoom->isEnable()) {
+            mpStageMyRoom = nullptr;
+        }
+    }
+    if (mpSoundTrigger != nullptr) {
+        if (!mpSoundTrigger->isEnable()) {
+            mpSoundTrigger = nullptr;
+        }
+    }
+    if (mpSoundOcclusion != nullptr) {
+        if (!mpSoundOcclusion->isEnable()) {
+            mpSoundOcclusion = nullptr;
+        }
+    }
+    if (mpSoundGenerator != nullptr) {
+        if (!mpSoundGenerator->isEnable()) {
+            mpSoundGenerator = nullptr;
+        }
+    }
+    if (mpColorCorrectFilter != nullptr) {
+        if (!mpColorCorrectFilter->isEnable()) {
+            mpColorCorrectFilter = nullptr;
+        }
+    }
+    if (mpLargeCamera != nullptr) {
+        if (!mpLargeCamera->isEnable()) {
+            mpLargeCamera = nullptr;
+        }
+    }
+}
+
+void aStage::move_init() {
+    sFlag::getInstance()->setFlagOn_Status(0);
+    sFlag::getInstance()->setFlagOn_Status(8);
+    sFlag::getInstance()->setFlagOn_Status(9);
+    enum { R1_SCR_SETUP_WAIT, R1_PAWN_JOIN_WAIT, R1_END };
+    enum { R2_PAWN_PT_JOIN_INIT, R2_PAWN_PT_JOIN_WAIT_0, R2_PAWN_PT_JOIN_WAIT_1 };
+    switch (mRno1) {
+    case R1_SCR_SETUP_WAIT:
+        if (isStageSetup()) {
+            if (sQuestManagerExt::getInstance()->isJoinPartyPawn_Create()) {
+                setRno1(R1_PAWN_JOIN_WAIT, 0);
+            } else {
+                setRno1(R1_END, 0);
+            }
+        }
+        break;
+    case R1_PAWN_JOIN_WAIT:
+        if (!sQuestManagerExt::getInstance()->isJoinPartyPawn_Create()) {
+            setRno1(R1_END, 0);
+            break;
+        }
+        {
+            bool isEndPawnJoin = false;
+            switch (mRno2) {
+            case R2_PAWN_PT_JOIN_INIT:
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->joinPartyMyPawn(1);
+                mPawnJoinTimer = 0.0f;
+                setRno23(R2_PAWN_PT_JOIN_WAIT_0, 0);
+                break;
+            case R2_PAWN_PT_JOIN_WAIT_0:
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(73) == sNetworkExt::NET_STAT_REQ) {
+                    break;
+                }
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(73) == sNetworkExt::NET_STAT_ERROR) {
+                    mRno2 = 0;
+                } else {
+                    setRno23(R2_PAWN_PT_JOIN_WAIT_1, 0);
+                    isEndPawnJoin = true;
+                }
+                break;
+            case R2_PAWN_PT_JOIN_WAIT_1:
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyOnPawnMemberNum() != 0) {
+                    mRno2++;
+                    isEndPawnJoin = true;
+                }
+                break;
+            }
+            mPawnJoinTimer += sMain::getInstance()->getDeltaTime();
+            if (mPawnJoinTimer > sMain::getInstance()->getFps() * 30.0f) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqSpecialError(nError::ERROR_CODE_CLIENT_REQ_TIMEOUT, 13, true, false, false);
+            } else if (isEndPawnJoin) {
+                setRno1(R1_END, 0);
+            }
+        }
+        break;
+    case R1_END:
+        if (isDisableFadeIn()) {
+            mbInitFade = true;
+        }
+        if (mTrueStageNo == 150 && sGame::getInstance()->isNewGame()) {
+            sEventManager::getInstance()->requestEvent(101, 0, 101, 0);
+            sGame::getInstance()->setIsNewGame(false);
+        }
+        if (!isDisableCreateCharacter()) {
+            sOmManager::getInstance()->startStageInit();
+        }
+        setRno(1, 0);
+        break;
+    }
 }
 
 __attribute__((weak)) void aStage::move_main() {
@@ -435,6 +1104,65 @@ void aStage::move_to_stage() {
     }
 }
 
+void aStage::move_fade() {
+    switch (mRno1) {
+    case 0:
+        if (mGuardData.mJmpStatus == 1) {
+            if (!sGame::getInstance()->isFadeOut()) {
+                sGame::getInstance()->fadeOut(15.0f, sGame::getInstance()->getFadeType());
+            }
+            if (isJointStage()) {
+                sResource::getInstance()->setForceBackGround(false);
+            }
+            setJmpStatus(2);
+            sUnit::getInstance()->setUnitGroupMove(57, false);
+            static_cast<sSoundExt*>(sSound::getInstance())->stopAllStreamToFade();
+            static_cast<sSoundExt*>(sSound::getInstance())->setMasterVolumeParam(2, 15.0f, 0.0f);
+            initEventLoading();
+            if (mpJmpDTI != nullptr && getJmpStageNo() < 0) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->reqSaveCharInfo(sGame::getInstance()->getCharData(), true);
+                static_cast<sGUIExt*>(sGUI::getInstance())->reqSaveShortcut();
+                static_cast<sGUIExt*>(sGUI::getInstance())->finishGameUI();
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->finalAllSessionRequest();
+                mRno1 = 1;
+            } else {
+                mRno1 = 2;
+            }
+        }
+        break;
+    case 1:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getNetStorageCharInfo()->isSaveComplete()) {
+            sNetworkExt::NET_STAT state = static_cast<sNetworkExt*>(sNetwork::getInstance())->getNetStorageCharInfo()->getStatus(0);
+            if (state != sNetworkExt::NET_STAT_REQ) {
+                mRno1 = 2;
+            }
+        }
+        break;
+    case 2:
+        if (sGame::getInstance()->isFadeEnd()) {
+            sFlag::getInstance()->setFlagOn_Status(0);
+            if (!sResource::getInstance()->isLoading()) {
+                sPlayerManager::getInstance()->callbackPawnChangeArea(static_cast<sAreaExt*>(sArea::getInstance())->isLobby(getJmpStageNo()));
+                if (mpJmpDTI != nullptr) {
+                    if (getJmpStageNo() >= 0) {
+                        static_cast<sAreaExt*>(sArea::getInstance())->jumpStage(*mpJmpDTI, getJmpStageNo(), getJmpPosNo());
+                    } else {
+                        sArea::getInstance()->jump(*mpJmpDTI);
+                    }
+                    ++mRno1;
+                }
+                sFlag::getInstance()->setFlagOn_Status(8);
+                keepArcStage();
+            }
+        }
+        break;
+    default:
+        sFlag::getInstance()->setFlagOn_Status(0);
+        break;
+    }
+    reqEventLoading(sMain::getInstance()->getFps());
+}
+
 __attribute__((weak)) void aStage::move_event() {
     DDON_STUB("aStage::move_event")
     /* stub */
@@ -445,228 +1173,548 @@ __attribute__((weak)) void aStage::move_event_fsm() {
     /* stub */
 }
 
-__attribute__((weak)) void aStage::move_fade() {
-    DDON_STUB("aStage::move_fade")
-    /* stub */
+void aStage::move_warp() {
+    switch (mRno1) {
+    case 0:
+        if (mWarpStartPosNo < 0) {
+            setRno(1, 0);
+            break;
+        }
+        sGame::getInstance()->onDisableActionPlayer();
+        mWarpWaitTimer = 0.0f;
+        if (!sGame::getInstance()->isFadeOut()) {
+            sGame::getInstance()->fadeOut(15.0f, 0);
+            if (mWarpType == 2 || mWarpType == 3) {
+                mWarpWaitTimer = sMain::getInstance()->getFps();
+            }
+        }
+        sFlag::getInstance()->setFlagOn_SystemFix(9);
+        setRno1(1, 0);
+        break;
+    case 1:
+        if (sGame::getInstance()->isFadeEnd()) {
+            warpPlPos(mWarpStartPosNo);
+            setRno1(2, 0);
+        }
+        break;
+    case 2:
+        if (isStageSetup()) {
+            if (mWarpType != 2) {
+                sOmManager::getInstance()->startStageInit();
+            }
+            setRno1(3, 0);
+        }
+        break;
+    case 3: {
+        sFlag::getInstance()->setFlagOn_Status(9);
+        mWarpWaitTimer -= sMain::getInstance()->mDeltaTime;
+        bool wait_om = false;
+        if (mWarpType != 2) {
+            wait_om = !sOmManager::getInstance()->isStageInitOK();
+        }
+        uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPl != nullptr && pPl->isEnable() && mWarpType == 3) {
+            MtVector3 pl_pos = sWorldOffset::getInstance()->getOffsetPos(mWarpStartPos);
+            pPl->resetPos(pl_pos);
+            if (!isSplitSbc(pl_pos)) {
+                break;
+            }
+        }
+        if (!(wait_om | (mWarpWaitTimer > 0.0f))) {
+            setRno1(4, 0);
+        }
+        break;
+    }
+    case 4:
+        sGame::getInstance()->fadeIn(15.0f, 0);
+        mIsExecuteMenuJump = false;
+        if (!static_cast<sCameraExt*>(sCamera::getInstance())->isPhotoMode()) {
+            sGame::getInstance()->offDisableActionPlayer();
+        }
+        mWarpStartPosNo = -1;
+        mWarpType = 0;
+        mWarpWaitTimer = 0.0f;
+        sFlag::getInstance()->setFlagOff_SystemFix(9);
+        mbOmFadeInFlagEnd = false;
+        setRno(1, 0);
+        break;
+    }
 }
 
-void aStage::move_warp() {
-    // Approximate from the ELF
-    switch ((this->cArea::mRno >> 8) & 255u) {
-        case 0:
-        {
-            if (mWarpStartPosNo > -1) {
-                sGame::getInstance()->mDisableActionPlayer = true;
-                mWarpWaitTimer = 0.0f;
-                if (sGame::getInstance()->isFadeOut()) {
-                    sFlag::getInstance()->setFlag(4u, 9u, true, true, false);
-                } else {
-                    sGame::getInstance()->fadeOut(15.0f, 0u);
-                    if ((mWarpType & -2) != 2) {
-                        sFlag::getInstance()->setFlag(4u, 9u, true, true, false);
-                    } else {
-                        mWarpWaitTimer = sMain::getInstance()->getFps();
-                        sFlag::getInstance()->setFlag(4u, 9u, true, true, false);
-                    }
-                }
-                this->cArea::mRno = this->cArea::mRno0 | 256u;
-            } else {
-                this->cArea::mRno = 1;
+void aStage::move_menu_warp() {
+    switch (mRno1) {
+    case 0: {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->isLobbyWarpRequest()) {
+            setRno1(100, 0);
+        } else {
+            uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+            if (pPlayer != nullptr) {
+                pPlayer->getActionRequestPtr()->requestAction(nHuman::ACT_PLAYER_WARP);
             }
-            break;
+            setRno1(1, 0);
         }
-        case 1:
-        {
-            if (sGame::getInstance()->isFadeEnd()) {
-                warpPlPos(static_cast<u32>(mWarpStartPosNo));
-                this->cArea::mRno = this->cArea::mRno0 | 512u;
+    } break;
+    case 1: {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer == nullptr || pPlayer->getActMgrPtr() == nullptr) {
+            setRno1(100, 0);
+        } else {
+            const bool isOmTiming = pPlayer->getIsOmTiming();
+            const bool isEndAction = pPlayer->getActMgrPtr()->isEndAction() || pPlayer->getActMgrPtr()->getActionNo() != nHuman::ACT_PLAYER_WARP;
+            if (isOmTiming || isEndAction) {
+                setRno1(100, 0);
             }
-            break;
         }
-        case 2:
-        {
-            if (getStageJointCtrl() == nullptr) {
-                if (getStageFieldCtrl() != nullptr) {
-                    if (getStageFieldCtrl()->isSetup()) {
-                        if (getStagePartsCtrl() != nullptr) {
-                            if (getStagePartsCtrl()->isSetup()) {
-                                if (mWarpType == 2) {
-                                    this->cArea::mRno = this->cArea::mRno0 | 768u;
-                                } else {
-                                    sOmManager::getInstance()->startStageInit();
-                                    this->cArea::mRno = this->cArea::mRno0 | 768u;
-                                }
-                            }
-                        } else {
-                            if (mWarpType == 2) {
-                                this->cArea::mRno = this->cArea::mRno0 | 768u;
-                            } else {
-                                sOmManager::getInstance()->startStageInit();
-                                this->cArea::mRno = this->cArea::mRno0 | 768u;
-                            }
-                        }
-                    }
-                } else {
-                    if (getStagePartsCtrl() != nullptr) {
-                        if (getStagePartsCtrl()->isSetup()) {
-                            if (mWarpType == 2) {
-                                this->cArea::mRno = this->cArea::mRno0 | 768u;
-                            } else {
-                                sOmManager::getInstance()->startStageInit();
-                                this->cArea::mRno = this->cArea::mRno0 | 768u;
-                            }
-                        }
-                    } else {
-                        if (mWarpType == 2) {
-                            this->cArea::mRno = this->cArea::mRno0 | 768u;
-                        } else {
-                            sOmManager::getInstance()->startStageInit();
-                            this->cArea::mRno = this->cArea::mRno0 | 768u;
-                        }
-                    }
-                }
-            } else {
-                if (getStageJointCtrl()->isSetup()) {
-                    if (getStageFieldCtrl() != nullptr) {
-                        if (getStageFieldCtrl()->isSetup()) {
-                            if (getStagePartsCtrl() != nullptr) {
-                                if (getStagePartsCtrl()->isSetup()) {
-                                    if (mWarpType == 2) {
-                                        this->cArea::mRno = this->cArea::mRno0 | 768u;
-                                    } else {
-                                        sOmManager::getInstance()->startStageInit();
-                                        this->cArea::mRno = this->cArea::mRno0 | 768u;
-                                    }
-                                }
-                            } else {
-                                if (mWarpType == 2) {
-                                    this->cArea::mRno = this->cArea::mRno0 | 768u;
-                                } else {
-                                    sOmManager::getInstance()->startStageInit();
-                                    this->cArea::mRno = this->cArea::mRno0 | 768u;
-                                }
-                            }
-                        }
-                    } else {
-                        if (getStagePartsCtrl() != nullptr) {
-                            if (getStagePartsCtrl()->isSetup()) {
-                                if (mWarpType == 2) {
-                                    this->cArea::mRno = this->cArea::mRno0 | 768u;
-                                } else {
-                                    sOmManager::getInstance()->startStageInit();
-                                    this->cArea::mRno = this->cArea::mRno0 | 768u;
-                                }
-                            }
-                        } else {
-                            if (mWarpType == 2) {
-                                this->cArea::mRno = this->cArea::mRno0 | 768u;
-                            } else {
-                                sOmManager::getInstance()->startStageInit();
-                                this->cArea::mRno = this->cArea::mRno0 | 768u;
-                            }
-                        }
-                    }
-                }
-            }
-            break;
+    } break;
+    case 100: {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer != nullptr) {
+            MtString plname;
+            plname.format("%s %s", pPlayer->getContextInterface().getFirstName(), pPlayer->getContextInterface().getLastName());
+            sChat::getInstance()->addMessage(
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 112),
+                sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM,
+                nullptr,
+                true,
+                plname.ptr(),
+                nullptr,
+                0,
+                0,
+                0,
+                0,
+                nullptr,
+                nullptr,
+                nullptr,
+                0);
         }
-        case 3:
-        {
-            sFlag::getInstance()->setFlag(6u, 9u, true, true, false);
-            f32 t0 = mWarpWaitTimer;
-            f32 t1 = sMain::getInstance()->mDeltaTime;
-            mWarpWaitTimer = t0 - t1;
-            if (mWarpType == 2) {
-                uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
-                if (pPl != nullptr) {
-                    if (pPl->isEnable()) {
-                        if (mWarpType == 3) {
-                            MtVector3 frame72(sWorldOffset::getInstance()->getOffsetPos(mWarpStartPos));
-                            pPl->resetPos(frame72);
-                            if (isSplitSbc(frame72)) {
-                                if (mWarpWaitTimer > 0.0f) {
-                                } else {
-                                    this->cArea::mRno = this->cArea::mRno0 | 1024u;
-                                }
-                            }
-                        } else {
-                            if (mWarpWaitTimer > 0.0f) {
-                            } else {
-                                this->cArea::mRno = this->cArea::mRno0 | 1024u;
-                            }
-                        }
-                    } else {
-                        if (mWarpWaitTimer > 0.0f) {
-                        } else {
-                            this->cArea::mRno = this->cArea::mRno0 | 1024u;
-                        }
-                    }
-                } else {
-                    if (mWarpWaitTimer > 0.0f) {
-                    } else {
-                        this->cArea::mRno = this->cArea::mRno0 | 1024u;
-                    }
-                }
-            } else {
-                bool t2 = sOmManager::getInstance()->isStageInitOK();
-                uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
-                if (pPl != nullptr) {
-                    if (pPl->isEnable()) {
-                        if (mWarpType == 3) {
-                            MtVector3 frame72(sWorldOffset::getInstance()->getOffsetPos(mWarpStartPos));
-                            pPl->resetPos(frame72);
-                            if (isSplitSbc(frame72)) {
-                                if (!(!t2 || (mWarpWaitTimer > 0.0f))) {
-                                    this->cArea::mRno = this->cArea::mRno0 | 1024u;
-                                }
-                            }
-                        } else {
-                            if (!(!t2 || (mWarpWaitTimer > 0.0f))) {
-                                this->cArea::mRno = this->cArea::mRno0 | 1024u;
-                            }
-                        }
-                    } else {
-                        if (!(!t2 || (mWarpWaitTimer > 0.0f))) {
-                            this->cArea::mRno = this->cArea::mRno0 | 1024u;
-                        }
-                    }
-                } else {
-                    if (!(!t2 || (mWarpWaitTimer > 0.0f))) {
-                        this->cArea::mRno = this->cArea::mRno0 | 1024u;
-                    }
-                }
-            }
-            break;
+        setJmpStatus(0);
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->isLobbyWarpRequest()) {
+            requestWarp(static_cast<sGUIExt*>(sGUI::getInstance())->getMenuJumpPosNo(), 0);
+        } else {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setLoadingAreaNo(
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMenuJumpStageNo(),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMenuJumpPosNo(),
+                false);
+            requestStageJump(
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMenuJumpStageNo(),
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMenuJumpPosNo(),
+                0,
+                false);
+            sFlag::getInstance()->setFlagOn_SystemFix(1);
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setAreaChangeJumpType(1);
         }
-        case 4:
-        {
-            sGame::getInstance()->fadeIn(15.0f, 0u);
-            mIsExecuteMenuJump = false;
-            if (static_cast<sCameraExt*>(sCamera::getInstance())->mPhotoMode) {
-                mWarpStartPosNo = -1;
-                mWarpType = 0;
-                mWarpWaitTimer = 0.0f;
-            } else {
-                sGame::getInstance()->mDisableActionPlayer = false;
-                mWarpStartPosNo = -1;
-                mWarpType = 0;
-                mWarpWaitTimer = 0.0f;
-            }
-            sFlag::getInstance()->setFlag(4u, 9u, false, true, false);
-            mbOmFadeInFlagEnd = false;
-            this->cArea::mRno = 1;
-            break;
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->warpEndNotice();
+        setRno(1, 0);
+    } break;
+    }
+}
+
+void aStage::updateMoveUnit() {
+    cUnit* pUnit;
+    for (u32 i = 0; i < mMoveOff.length(); i++) {
+        pUnit = static_cast<cUnit*>(mMoveOff[i]->cast(cUnit::DTI));
+        if (pUnit != nullptr && !pUnit->isEnable()) {
+            mMoveOff.erase(pUnit);
+            i--;
         }
-        default:
-        {
-            break;
+    }
+    for (u32 i = 0; i < mDrawOff.length(); i++) {
+        pUnit = static_cast<cUnit*>(mDrawOff[i]->cast(cUnit::DTI));
+        if (pUnit != nullptr && !pUnit->isEnable()) {
+            mDrawOff.erase(pUnit);
+            i--;
         }
     }
 }
 
-__attribute__((weak)) void aStage::move_menu_warp() {
-    DDON_STUB("aStage::move_menu_warp")
+void aStage::setRno1(u8 r1, u8 r2) {
+    this->cArea::mRno = (this->cArea::mRno0 | (r1 * 256)) | (r2 * 65536);
+}
+
+bool aStage::isSplitSbc(const MtVector3& pos) {
+    if (!isInit()) {
+        return false;
+    }
+    if (sPlayerManager::getInstance()->mpMyPlayer == nullptr) {
+        return false;
+    }
+    if (!mbOmInitFlag) {
+        return false;
+    }
+    s32 outX = -1;
+    s32 outZ = -1;
+    if (mpStageJointCtrl != nullptr) {
+        MtVector3 realPos = sWorldOffset::getInstance()->getRealPos(pos);
+        if (mpStageJointCtrl->calcJointArea(realPos, outX, outZ)) {
+            return mpStageJointCtrl->isSbc(outX, outZ);
+        }
+    } else if (mpStageFieldCtrl != nullptr) {
+        return true;
+    } else if (mpStagePartsCtrl != nullptr) {
+        if (mpStagePartsCtrl->calcPartsArea(pos, outX, outZ)) {
+            return mpStagePartsCtrl->isSbc(outX, outZ);
+        }
+    }
+    return true;
+}
+
+void aStage::releaseKeepStage() {
+    if (!isReleaseArchive()) {
+        return;
+    }
+    if (mArcTicket != sArchiveManager::INVALID_TICKET) {
+        for (u32 i = 0; i < mArcTicket->mNum; i++) {
+            if (mArcTicket->getArcTag(i) == rArchiveListArray::convTagId("st0100")) {
+                sGame::getInstance()->releaseKeepArc(mArcTicket->getArcPtr(i));
+                break;
+            }
+        }
+    }
+    sGame::getInstance()->releaseKeepGUI();
+    sGame::getInstance()->releaseKeepTex();
+    sGame::getInstance()->releaseKeepOm();
+}
+
+void aStage::callNormalStageBGM() {
+    mbInitSound = true;
+}
+
+void aStage::moveLocation() {
+    if (!mpStageInfo) {
+        return;
+    }
+    if (!mbInitFade) {
+        return;
+    }
+    rLocationData* pLcd = mpStageInfo->getLocation();
+    if (!pLcd) {
+        return;
+    }
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (!pPl) {
+        return;
+    }
+    MtVector3 plPos = pPl->getWorldPos();
+    f32 plAngY = pPl->getAngle().y;
+    u32 max = pLcd->getDataNum();
+    u32 top = mLocationTop;
+    u32 num = (max + 1) / 2;
+    u32 no = top;
+    for (u32 i = 0; i < num; i++) {
+        no = top + i;
+        if (no >= max) {
+            no -= max;
+        }
+        rLocationData::Data* data = pLcd->getData(no);
+        if (data) {
+            if (mLocationFlag.check(no)) {
+                if (data->mType == rLocationData::TYPE_TRIGGER) {
+                    if (!data->hitcheck(plPos)) {
+                        mLocationFlag.off(no);
+                    }
+                }
+            } else if (data->hitcheck(plPos, plAngY)) {
+                mLocationFlag.set(no);
+                if (data->mMessageNo) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->dispSpotName(data->mMessageNo);
+                }
+                if (data->mWarpPointId) {
+                    sGame::getInstance()->updateLastBase(data->mWarpPointId);
+                }
+                break;
+            }
+        }
+    }
+    mLocationTop = no + 1;
+    if (mLocationTop >= max) {
+        mLocationTop = 0;
+    }
+    u32 warp_no = 0;
+    for (u32 i = 0; i < max; i++) {
+        rLocationData::Data* data = pLcd->getData(i);
+        if (data && data->mWarpPointId && data->hitcheck(plPos)) {
+            warp_no = data->mWarpPointId;
+            break;
+        }
+    }
+    if (mNowBaseId != warp_no) {
+        mLastBaseId = mNowBaseId;
+        mNowBaseId = warp_no;
+    }
+}
+
+void aStage::keepArcStage() {
+    if (mpStageInfo == nullptr || (mpStageInfo->mFlag & 2) == 0 || !isHouse(mGuardData.mJmpStageNo)) {
+        return;
+    }
+    if (mArcTicket != sArchiveManager::INVALID_TICKET) {
+        for (u32 i = 0; i < mArcTicket->mNum; i++) {
+            if (mArcTicket->getArcTag(i) == rArchiveListArray::convTagId("st0100")) {
+                sGame::getInstance()->keepArc(mArcTicket->getArcPtr(i));
+                break;
+            }
+        }
+    }
+    sGame::getInstance()->keepArcGUI();
+    sGame::getInstance()->keepArcTex();
+    sGame::getInstance()->keepArcOm();
+}
+
+void aStage::reqLoadEvArc(u8 fsm) {
+    mEvArcTicket = sArchiveManager::INVALID_TICKET;
+    mTelopArcTicket = sArchiveManager::INVALID_TICKET;
+    MT_CHAR path[64];
+    if (fsm) {
+        mEvArcTicket = sArchiveManager::getInstance()->IssueTicket();
+        sArchiveManager::getInstance()->addTagEx(mEvArcTicket, rArchiveListArray::convTagId("effect_event"));
+        for (u32 i = 0; i < sEventManager::getInstance()->mFsmNpcList.length(); i++) {
+            snprintf(path, 64, "n%04d", sEventManager::getInstance()->mFsmNpcList.at(i)->mNpcId);
+            if (sArchiveManager::getInstance()->isEnableArcTag(rArchiveListArray::convTagId(path))) {
+                if (mEvArcTicket == sArchiveManager::INVALID_TICKET) {
+                    mEvArcTicket = sArchiveManager::getInstance()->IssueTicket();
+                }
+                sArchiveManager::getInstance()->addTagEx(mEvArcTicket, rArchiveListArray::convTagId(path));
+            }
+        }
+    }
+    s32 stage;
+    s32 no;
+    sEventManager::getInstance()->getEventStage(getExecEventId(), stage, no);
+    if (stage == 900 && no <= 79) {
+        snprintf(path, 64, "st%04dev%02d", stage, no);
+    } else {
+        snprintf(path, 64, "st%04dev%03d", stage, no);
+    }
+    if (sArchiveManager::getInstance()->isEnableArcTag(rArchiveListArray::convTagId(path))) {
+        if (mEvArcTicket == sArchiveManager::INVALID_TICKET) {
+            mEvArcTicket = sArchiveManager::getInstance()->IssueTicket();
+        }
+        sArchiveManager::getInstance()->addTagEx(mEvArcTicket, rArchiveListArray::convTagId(path));
+    }
+    if (mEvArcTicket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->attestationTicket(mEvArcTicket);
+    }
+    mTelopArcTicket = sArchiveManager::getInstance()->IssueTicket();
+    if (mTelopArcTicket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->addTagEx(mTelopArcTicket, rArchiveListArray::convTagId("uGUITelop"));
+        sArchiveManager::getInstance()->attestationTicket(mTelopArcTicket);
+    }
+    if (fsm) {
+        sNpcManager::getInstance()->loadFsmMotionArc();
+        sNpcManager::getInstance()->startExMotArcLoad();
+    }
+}
+
+__attribute__((weak)) void aStage::stopMoveUnit(bool sleep) {
+    DDON_STUB("aStage::stopMoveUnit")
     /* stub */
+}
+
+void aStage::stopMoveUnitOm(bool sleep, s32 event_no) {
+    cEventParam* param = sEventManager::getInstance()->getEventParam(event_no);
+    if (param == nullptr) {
+        return;
+    } else {
+        if (param->mOmList.mLength != 0) {
+            unsigned int i0_10 = 0;
+            const MtDTI* v1_0;
+            for (;;) {
+                MtObject* v1_3 = param->mOmList.mpArray[i0_10];
+                const MtDTI& t0 = v1_3->getDTI();
+                MT_CTSTR v1_1 = cEventParam::cOmList::DTI.mName;
+                v1_0 = &t0;
+                for (;;) {
+                    if (v1_1 != v1_0->mName) {
+                        if (v1_0->mpParent != nullptr) {
+                            v1_0 = v1_0->mpParent;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        if (v1_3 != nullptr) {
+                            cEventParam::cOmList* p = static_cast<cEventParam::cOmList*>(v1_3);
+                            if (p->mCtrlType == 1) {
+                                if (p->mLotType != 0) {
+                                    if (p->mGroupNo > -1) {
+                                        if (p->mSetId > -1) {
+                                            u32 t2 = nLayout::createUniqueID(static_cast<nLayout::U_KIND>(p->mLotType), p->mGroupNo, p->mSetId, sGame::getInstance()->getStageNo());
+                                            uBaseModel* t3 = sOmManager::getInstance()->getLayoutUnit(t2);
+                                            if (t3 != nullptr) {
+                                                sOmManager::getInstance()->setUnitGroup(sleep, t3, 55u);
+                                            }
+                                        } else {
+                                            sOmManager::getInstance()->setUnitGroup(sleep, static_cast<s32>(p->mOmId), 55u);
+                                        }
+                                    } else {
+                                        sOmManager::getInstance()->setUnitGroup(sleep, static_cast<s32>(p->mOmId), 55u);
+                                    }
+                                } else {
+                                    sOmManager::getInstance()->setUnitGroup(sleep, static_cast<s32>(p->mOmId), 55u);
+                                }
+                            }
+                        }
+                        break;
+                    }
+                }
+                if ((i0_10 + 1u) < param->mOmList.mLength) {
+                    i0_10 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    sOmManager::getInstance()->setUnitGroup(sleep, 520170, 55u);
+    sOmManager::getInstance()->setUnitGroup(sleep, 522450, 55u);
+    sOmManager::getInstance()->setUnitGroup(sleep, 522452, 55u);
+}
+
+bool aStage::isPartyLoadFinish(s32 event_no) {
+    if (isDisableCreateCharacter()) {
+        return true;
+    }
+    const cEventParam* pParam = sEventManager::getInstance()->getEventParam(event_no);
+    if (pParam == nullptr) {
+        return false;
+    }
+    if ((pParam->mFlag & 8) == 0) {
+        for (u32 i = 0; i < 8; i++) {
+            cContextInstHm* p_inst = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+            if (p_inst != nullptr) {
+                if (cContextInterface::getStageNo(p_inst, nullptr) != static_cast<aStage*>(sArea::getInstance()->getArea(2))->mTrueStageNo) {
+                    return false;
+                }
+                sPlayerManager::playerSyncLoadCoreSub(p_inst);
+                if (!cContextInterface::getPlayerLoadMgr(p_inst).isLoadFinish()) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+
+void aStage::stopMoveUnitLight(bool sleep, s32 event_no) {
+    cEventParam* t0 = sEventManager::getInstance()->getEventParam(event_no);
+    if (t0 == nullptr) {
+        return;
+    } else {
+        u32 t1 = sWeatherManager::getInstance()->getWeatherTimeHour();
+        if (t0->getLightCtrl() == 0) {
+            return;
+        } else {
+            if (t0->getLightCtrl() == 3) {
+                if ((t1 - 4u) <= 15u) {
+                    return;
+                }
+            } else {
+                if (t0->getLightCtrl() == 2) {
+                    if ((t1 - 4u) > 15u) {
+                        return;
+                    }
+                }
+            }
+            uScheduler* pSchdl = mpLightSchdl;
+            if (pSchdl != nullptr) {
+                if (pSchdl->getUnitNum() != 0) {
+                    for (unsigned int i0_3 = 0;;) {
+                        cUnit* t2 = pSchdl->getUnit(i0_3);
+                        if (t2 != nullptr) {
+                            if (t2->isEnable()) {
+                                if (sleep) {
+                                    sUnit::getInstance()->setUnitGroup(t2, 55u);
+                                } else {
+                                    sUnit::getInstance()->removeUnitGroup(t2, 55u);
+                                }
+                            }
+                        }
+                        if ((i0_3 + 1u) < pSchdl->getUnitNum()) {
+                            i0_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (mpStageJointCtrl != nullptr) {
+        mpStageJointCtrl->stopMoveUnitLight(sleep);
+    } else {
+        if (mpStagePartsCtrl != nullptr) {
+            mpStagePartsCtrl->stopMoveUnitLight(sleep);
+        }
+    }
+    return;
+}
+
+__attribute__((weak)) void aStage::stopMoveUnitFsm(bool sleep) {
+    DDON_STUB("aStage::stopMoveUnitFsm")
+    /* stub */
+}
+
+void aStage::setFsmEvent(bool sleep) {
+    if (mbFsmEvent == sleep) {
+        return;
+    }
+    if (scePthreadMutexLock(&mCs.mCSection) != 0) {
+        abort();
+    }
+    if (sleep) {
+        sScenario::getInstance()->evEventStart();
+    } else {
+        sScenario::getInstance()->evEventFinish();
+    }
+    mbFsmEvent = sleep;
+    if (scePthreadMutexUnlock(&mCs.mCSection) != 0) {
+        abort();
+    }
+}
+
+void aStage::warpPlPos(u32 startPosNo) {
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return;
+    }
+    MtVector3 pos = MtVector3::Zero;
+    MtVector3 ang = MtVector3::Zero;
+    if (!getStartPosAng(startPosNo, pos, ang, 0)) {
+        return;
+    }
+    pPl->resetPos(sWorldOffset::getInstance()->getOffsetPos(pos));
+    pPl->setAngle(ang);
+    mWarpStartPos = pos;
+    pPl->getActionRequestPtr()->requestAction(1);
+    for (u32 i = 0; i < 8; i++) {
+        cContextInstHm* p_inst = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (p_inst == nullptr) {
+            continue;
+        }
+        if (!p_inst->isValid()) {
+            continue;
+        }
+        if (!cContextInterface::isPawnOwner(p_inst)) {
+            continue;
+        }
+        uHuman* p_hm = sPlayerManager::getInstance()->getPlayerParty(cContextInterface::getMemberIndex(p_inst));
+        if (p_hm == nullptr) {
+            continue;
+        }
+        MtVector3 pwn_pos;
+        MtVector3 pwn_ang;
+        getStartPosAng(startPosNo, pwn_pos, pwn_ang, i);
+        p_hm->resetPos(sWorldOffset::getInstance()->getOffsetPos(pwn_pos));
+        p_hm->setAngle(pwn_ang);
+        p_hm->getActionRequestPtr()->requestAction(1);
+    }
+    warpCommon();
+}
+
+void aStage::requestWarp(s32 startPosNo, u32 type) {
+    mWarpStartPosNo = startPosNo;
+    mWarpType = static_cast<s32>(type);
+    sFlag::getInstance()->setFlag(4u, 9u, true, true, false);
 }
 
 void aStage::moveMain() {
@@ -702,6 +1750,78 @@ void aStage::moveMain() {
     case 4:
         moveGameover();
         break;
+    }
+}
+
+s32 aStage::getJointAreaNo(MtVector3& pos) {
+    if (mpStageInfo != nullptr) {
+        if ((mpStageInfo->mFlag & 2u) != 0) {
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl() != nullptr) {
+                return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl()->getInsideAreaNo(pos);
+            }
+        }
+    }
+    return -1;
+}
+
+void aStage::moveGameover() {
+    if (((this->cArea::mRno >> 16) & 255u) != 2) {
+        if (((this->cArea::mRno >> 16) & 255u) == 1) {
+            this->cArea::mRno = static_cast<u32>(static_cast<unsigned short>(this->cArea::mRno) | 131072);
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getReturnLocation();
+        } else {
+            if (((this->cArea::mRno >> 16) & 255u) == 0) {
+                this->cArea::mRno = static_cast<u32>(static_cast<unsigned short>(this->cArea::mRno) | 65536);
+            }
+        }
+    } else {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[449] != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[449] == sNetworkExt::NET_STAT_ERROR) {
+                this->cArea::mRno = 3;
+                sGame::getInstance()->mIsGameOverLobby = true;
+            } else {
+                if (mGuardData.mJmpStatus == 0) {
+                    s32 t0 = sGame::getInstance()->getReturnStageNo();
+                    s32 t1 = sGame::getInstance()->getReturnStartPosNo();
+                    if (static_cast<sAreaExt*>(sArea::getInstance())->convertStageIndex(t0) > -1) {
+                        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+                            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->convertStageNoToId(static_cast<u32>(t0)) != 0) {
+                                mGuardData.mJmpStatus = 1;
+                                mGuardData.mJmpStageNo = t0;
+                                mGuardData.mJmpPosNo = static_cast<u32>(t1);
+                                mJmpFadeType = 0;
+                                static_cast<sAreaExt*>(sArea::getInstance())->mIsAreaJumpSync = false;
+                                mpJmpDTI = static_cast<const MtDTI*>(&aStage::DTI);
+                                if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList() != nullptr) {
+                                    if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList()->isLobby(t0)) {
+                                        mpJmpDTI = static_cast<const MtDTI*>(&aLobby::DTI);
+                                    }
+                                }
+                            }
+                        } else {
+                            mGuardData.mJmpStatus = 1;
+                            mGuardData.mJmpStageNo = t0;
+                            mGuardData.mJmpPosNo = static_cast<u32>(t1);
+                            mJmpFadeType = 0;
+                            static_cast<sAreaExt*>(sArea::getInstance())->mIsAreaJumpSync = false;
+                            mpJmpDTI = static_cast<const MtDTI*>(&aStage::DTI);
+                            if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList() != nullptr) {
+                                if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList()->isLobby(t0)) {
+                                    mpJmpDTI = static_cast<const MtDTI*>(&aLobby::DTI);
+                                }
+                            }
+                        }
+                    }
+                    sGame::getInstance()->mIsGameOverLobby = true;
+                    this->cArea::mRno2 = 3;
+                    this->cArea::mRno3 = 0;
+                } else {
+                    sGame::getInstance()->mIsGameOverLobby = true;
+                    this->cArea::mRno2 = 3;
+                    this->cArea::mRno3 = 0;
+                }
+            }
+        }
     }
 }
 
@@ -854,296 +1974,195 @@ bool aStage::execGameMenuMsg() {
     }
 }
 
+bool aStage::requestMenuJump() {
+    if (mGuardData.mJmpStatus != 0) {
+        return false;
+    } else {
+        mIsExecuteMenuJump = true;
+        mGuardData.mJmpStatus = 3;
+        return true;
+    }
+}
+
 void aStage::execDbgGameMenu() {
 }
 
-void aStage::moveGameover() {
-    if (((this->cArea::mRno >> 16) & 255u) != 2) {
-        if (((this->cArea::mRno >> 16) & 255u) == 1) {
-            this->cArea::mRno = static_cast<u32>(static_cast<unsigned short>(this->cArea::mRno) | 131072);
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getReturnLocation();
-        } else {
-            if (((this->cArea::mRno >> 16) & 255u) == 0) {
-                this->cArea::mRno = static_cast<u32>(static_cast<unsigned short>(this->cArea::mRno) | 65536);
-            }
+bool aStage::addFSMOrderFromName(MT_CTSTR filePath, u32 starter) {
+    if (mpFSMTaskCtrl != nullptr) {
+        lock();
+        bool isSuccess = mpFSMTaskCtrl->addFSMTaskOrderFromName(filePath, starter);
+        unlock();
+        return isSuccess;
+    }
+    return false;
+}
+
+bool aStage::addFSMEventFromName(MT_CTSTR filePath) {
+    if (mpFSMTaskCtrl != nullptr) {
+        if (scePthreadMutexLock(&mCs.mCSection) != 0) {
+            abort();
         }
+        bool t0 = mpFSMTaskCtrl->addFSMTaskEventFromName(filePath);
+        int t1 = scePthreadMutexUnlock(&mCs.mCSection);
+        if (t1 != 0) {
+            abort();
+        }
+        return t0;
     } else {
-        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[449] != sNetworkExt::NET_STAT_REQ) {
-            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[449] == sNetworkExt::NET_STAT_ERROR) {
-                this->cArea::mRno = 3;
-                sGame::getInstance()->mIsGameOverLobby = true;
-            } else {
-                if (mGuardData.mJmpStatus == 0) {
-                    s32 t0 = sGame::getInstance()->getReturnStageNo();
-                    s32 t1 = sGame::getInstance()->getReturnStartPosNo();
-                    if (static_cast<sAreaExt*>(sArea::getInstance())->convertStageIndex(t0) > -1) {
-                        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
-                            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->convertStageNoToId(static_cast<u32>(t0)) != 0) {
-                                mGuardData.mJmpStatus = 1;
-                                mGuardData.mJmpStageNo = t0;
-                                mGuardData.mJmpPosNo = static_cast<u32>(t1);
-                                mJmpFadeType = 0;
-                                static_cast<sAreaExt*>(sArea::getInstance())->mIsAreaJumpSync = false;
-                                mpJmpDTI = static_cast<const MtDTI*>(&aStage::DTI);
-                                if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList() != nullptr) {
-                                    if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList()->isLobby(t0)) {
-                                        mpJmpDTI = static_cast<const MtDTI*>(&aLobby::DTI);
-                                    }
-                                }
+        return false;
+    }
+}
+
+bool aStage::addFSMCamEvFromName(u32 stageNo, s32 eventNo) {
+    if (eventNo < 0) {
+        return false;
+    }
+    MtString filePath;
+    filePath.format("scr\\st%04d\\fsm\\st%04dev%03d", stageNo, stageNo, eventNo);
+    return addFSMCamEvFromName(filePath.ptr());
+}
+
+bool aStage::addFSMCamEvFromName(MT_CTSTR filePath) {
+    if (mpFSMTaskCtrl != nullptr) {
+        if ((sSoundManager::getInstance()->getBattleState() != sBattleState::SYS_STATE_BATTLE) && !sGame::getInstance()->mIsGameOverLobby) {
+            uPlayer* t0 = sPlayerManager::getInstance()->getMyPlayer();
+            if ((t0 != nullptr) && t0->isEnable()) {
+                if (t0->getActMgrPtr() != nullptr) {
+                    if (t0->getActMgrPtr()->getActionNo() != 224) {
+                        if (cContextInterface::getActNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, 0u) != 224) {
+                            if (scePthreadMutexLock(&mCs.mCSection) != 0) {
+                                abort();
                             }
-                        } else {
-                            mGuardData.mJmpStatus = 1;
-                            mGuardData.mJmpStageNo = t0;
-                            mGuardData.mJmpPosNo = static_cast<u32>(t1);
-                            mJmpFadeType = 0;
-                            static_cast<sAreaExt*>(sArea::getInstance())->mIsAreaJumpSync = false;
-                            mpJmpDTI = static_cast<const MtDTI*>(&aStage::DTI);
-                            if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList() != nullptr) {
-                                if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList()->isLobby(t0)) {
-                                    mpJmpDTI = static_cast<const MtDTI*>(&aLobby::DTI);
-                                }
+                            bool t1 = mpFSMTaskCtrl->addFSMTaskCamEvFromName(filePath);
+                            int t2 = scePthreadMutexUnlock(&mCs.mCSection);
+                            if (t2 != 0) {
+                                abort();
                             }
+                            return t1;
                         }
                     }
-                    sGame::getInstance()->mIsGameOverLobby = true;
-                    this->cArea::mRno2 = 3;
-                    this->cArea::mRno3 = 0;
                 } else {
-                    sGame::getInstance()->mIsGameOverLobby = true;
-                    this->cArea::mRno2 = 3;
-                    this->cArea::mRno3 = 0;
+                    if (cContextInterface::getActNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, 0u) != 224) {
+                        if (scePthreadMutexLock(&mCs.mCSection) != 0) {
+                            abort();
+                        }
+                        bool t1 = mpFSMTaskCtrl->addFSMTaskCamEvFromName(filePath);
+                        int t2 = scePthreadMutexUnlock(&mCs.mCSection);
+                        if (t2 != 0) {
+                            abort();
+                        }
+                        return t1;
+                    }
                 }
+                return false;
             }
+            if (scePthreadMutexLock(&mCs.mCSection) != 0) {
+                abort();
+            }
+            bool t1 = mpFSMTaskCtrl->addFSMTaskCamEvFromName(filePath);
+            int t2 = scePthreadMutexUnlock(&mCs.mCSection);
+            if (t2 != 0) {
+                abort();
+            }
+            return t1;
         }
     }
+    return false;
+}
+
+bool aStage::isPlayEvent() {
+    return true;
+}
+
+void aStage::requestEventPlay(nStage::stEventParam* param) {
+    if (mEventBusy) {
+        return;
+    }
+    mEventBusy = true;
+    sFlag::getInstance()->setFlag(4u, 4u, false, true, false);
+    mReqEventId = param->mEventId;
+}
+
+bool aStage::isEventMove() {
+    if (static_cast<unsigned char>(this->cArea::mRno) == 10) {
+        if ((((this->cArea::mRno >> 8) & 255u) - 2u) > 6u) {
+            return false;
+        } else {
+            return true;
+        }
+    } else {
+        return false;
+    }
+}
+
+bool aStage::isFsmEventMove() {
+    if (static_cast<unsigned char>(this->cArea::mRno) == 11) {
+        if ((((this->cArea::mRno >> 8) & 255u) - 2u) > 13u) {
+            return false;
+        } else {
+            return true;
+        }
+    } else {
+        return false;
+    }
+}
+
+void aStage::finishEvent() {
+    if (this->cArea::mRno0 == 10) {
+        stopMoveUnit(false);
+        if (mExecEventId > -1) {
+            stopMoveUnitOm(false, mExecEventId);
+            stopMoveUnitLight(false, mExecEventId);
+        } else {
+            if (mOldEventId > -1) {
+                stopMoveUnitOm(false, mOldEventId);
+                stopMoveUnitLight(false, mOldEventId);
+            }
+        }
+        mReqEventId = -1;
+        mExecEventId = -1;
+        mOldEventId = -1;
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->eventEndNotice();
+    } else {
+        if (this->cArea::mRno0 == 11) {
+            if (mbFsmEvent) {
+                if (scePthreadMutexLock(&mCs.mCSection) != 0) {
+                    abort();
+                }
+                sScenario::getInstance()->evEventFinish();
+                mbFsmEvent = false;
+                if (scePthreadMutexUnlock(&mCs.mCSection) != 0) {
+                    abort();
+                }
+            }
+            stopMoveUnitFsm(false);
+            static_cast<sCameraExt*>(sCamera::getInstance())->cancelQuakeAll();
+            mbFsmEvent = false;
+            mbFsmEventPlay = false;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->eventEndNotice();
+        }
+    }
+    mEventBusy = false;
+    sFlag::getInstance()->setFlag(4u, 7u, false, true, false);
+    sFlag::getInstance()->setFlag(4u, 8u, false, true, false);
+    sFlag::getInstance()->setFlag(4u, 5u, false, true, false);
+    sFlag::getInstance()->setFlag(4u, 6u, false, true, false);
+    sScenario::getInstance()->evEventFinish();
+    sGame::getInstance()->mDisableActionPlayer = false;
+    sUnit::getInstance()->setUnitGroupMove(57u, true);
+    static_cast<sCameraExt*>(sCamera::getInstance())->mRateFix = false;
+    if (mpStageInfo == nullptr) {
+        return;
+    }
+    if ((mpStageInfo->mFlag & 2u) == 0) {
+        return;
+    }
+    sResource::getInstance()->mForceBackGround = false;
 }
 
 __attribute__((weak)) void aStage::final() {
     DDON_STUB("aStage::final")
     /* stub */
-}
-
-const MtDTI& aStage::getParentType() {
-    return aGame::DTI;
-}
-
-void aStage::createProperty(MtPropertyList& s) {
-    this->cArea::createProperty(s);
-}
-
-__attribute__((weak)) void aStage::createGUIUnit() {
-    DDON_STUB("aStage::createGUIUnit")
-    /* stub */
-}
-
-s32 aStage::getNextStage() {
-    if (static_cast<unsigned int>(getJmpStatus() - 1) <= 1) {
-        return getJmpStageNo();
-    } else {
-        if (getJmpStatus() == 0) {
-            if (isInit()) {
-                return mTrueStageNo;
-            } else {
-                return sGame::getInstance()->getReqStageNo();
-            }
-        } else {
-            return -1;
-        }
-    }
-}
-
-void aStage::setRno(u8 r0, u8 r1) {
-    this->cArea::mRno = static_cast<u32>(r0 | (r1 * 256));
-}
-
-void aStage::setRno1(u8 r1, u8 r2) {
-    this->cArea::mRno = (this->cArea::mRno0 | (r1 * 256)) | (r2 * 65536);
-}
-
-void aStage::updatePtr() {
-    mStageEpvCtrl.updatePtr();
-    uScheduler* v0_0;
-    if (mpLightSchdl == nullptr) {
-        v0_0 = nullptr;
-    } else {
-        if (mpLightSchdl->isEnable()) {
-            v0_0 = mpLightSchdl;
-        } else {
-            mpLightSchdl = nullptr;
-            v0_0 = nullptr;
-        }
-    }
-    if (mpGUIQuickParty != nullptr) {
-        if (!mpGUIQuickParty->isEnable()) {
-            mpGUIQuickParty = nullptr;
-        }
-    }
-    if (mpScrSchdl != nullptr) {
-        if (!mpScrSchdl->isEnable()) {
-            mpScrSchdl = nullptr;
-        }
-    }
-    if (mpFltrSchdl != nullptr) {
-        if (!mpFltrSchdl->isEnable()) {
-            mpFltrSchdl = nullptr;
-        }
-    }
-    if (mpEffSchdl != nullptr) {
-        if (!mpEffSchdl->isEnable()) {
-            mpEffSchdl = nullptr;
-        }
-    }
-    if (mpLanternSchdl != nullptr) {
-        if (!mpLanternSchdl->isEnable()) {
-            mpLanternSchdl = nullptr;
-        }
-    }
-    if (v0_0 != nullptr) {
-        if (!v0_0->isEnable()) {
-            mpLightSchdl = nullptr;
-        }
-    }
-    if (mpStageJointCtrl != nullptr) {
-        if (!mpStageJointCtrl->isEnable()) {
-            mpStageJointCtrl = nullptr;
-        }
-    }
-    if (mpStageFieldCtrl != nullptr) {
-        if (!mpStageFieldCtrl->isEnable()) {
-            mpStageFieldCtrl = nullptr;
-        }
-    }
-    if (mpStagePartsCtrl != nullptr) {
-        if (!mpStagePartsCtrl->isEnable()) {
-            mpStagePartsCtrl = nullptr;
-        }
-    }
-    if (mpStageRevivalPawn != nullptr) {
-        if (!mpStageRevivalPawn->isEnable()) {
-            mpStageRevivalPawn = nullptr;
-        }
-    }
-    if (mpStageCraftPawnCtrl != nullptr) {
-        if (!mpStageCraftPawnCtrl->isEnable()) {
-            mpStageCraftPawnCtrl = nullptr;
-        }
-    }
-    if (mpStageMyRoom != nullptr) {
-        if (!mpStageMyRoom->isEnable()) {
-            mpStageMyRoom = nullptr;
-        }
-    }
-    if (mpSoundTrigger != nullptr) {
-        if (!mpSoundTrigger->isEnable()) {
-            mpSoundTrigger = nullptr;
-        }
-    }
-    if (mpSoundOcclusion != nullptr) {
-        if (!mpSoundOcclusion->isEnable()) {
-            mpSoundOcclusion = nullptr;
-        }
-    }
-    if (mpSoundGenerator != nullptr) {
-        if (!mpSoundGenerator->isEnable()) {
-            mpSoundGenerator = nullptr;
-        }
-    }
-    if (mpColorCorrectFilter != nullptr) {
-        if (!mpColorCorrectFilter->isEnable()) {
-            mpColorCorrectFilter = nullptr;
-        }
-    }
-    if (mpLargeCamera != nullptr) {
-        if (!mpLargeCamera->isEnable()) {
-            mpLargeCamera = nullptr;
-        }
-    }
-}
-
-__attribute__((weak)) void aStage::initStageArchive(s32 stgNo) {
-    DDON_STUB("aStage::initStageArchive")
-    /* stub */
-}
-
-bool aStage::isLoadStageArchive() {
-    if (mpStageInfo != nullptr) {
-        if ((mLotArcTicket != (sArchiveManager::INVALID_TICKET)) && !sArchiveManager::getInstance()->isTicketLoadFinish(mLotArcTicket)) {
-            return false;
-        }
-        if ((mpStageJointCtrl != nullptr) && !mpStageJointCtrl->isBlockArcLoadOk()) {
-            return false;
-        }
-        if (mpStageFieldCtrl != nullptr) {
-            if (!mpStageFieldCtrl->isBlockArcLoadOk()) {
-                return false;
-            }
-        } else {
-            if ((mpStagePartsCtrl != nullptr) && !mpStagePartsCtrl->isBlockArcLoadOk()) {
-                return false;
-            }
-        }
-        sNpcManager::getInstance()->isFinishLoadCoMotionArc();
-    }
-    return true;
-}
-
-void aStage::setBlockArcLoad(s32 stgNo) {
-    bool isSet = false;
-    MtVector3 plPos(MtVector3::Zero);
-    if (mpStageInfo != nullptr) {
-        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isReturnPrepare()) {
-            cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
-            if (pContext != nullptr) {
-                plPos = cContextInterface::getNetPos(pContext, nullptr);
-                isSet = true;
-            }
-        }
-        if (!isSet) {
-            rStartPos* sp = mpStageInfo->getStartPos();
-            if (sp != nullptr) {
-                cStartPos start;
-                sp->getData(start, sGame::getInstance()->getStartPosNo());
-                plPos = start.getPos(0);
-            } else {
-                plPos = mpStageInfo->getPos();
-            }
-        }
-    }
-    if (mpStageJointCtrl != nullptr) {
-        mpStageJointCtrl->setBlockArcLoad(stgNo, plPos);
-    }
-    if (mpStageFieldCtrl != nullptr) {
-        mpStageFieldCtrl->setBlockArcLoad(stgNo, plPos);
-    } else if (mpStagePartsCtrl != nullptr) {
-        mpStagePartsCtrl->setBlockArcLoad(stgNo, plPos);
-    }
-}
-
-__attribute__((weak)) void aStage::loadStageResource(s32 stgNo) {
-    DDON_STUB("aStage::loadStageResource")
-    /* stub */
-}
-
-void aStage::loadScenarioResource(s32 stgNo, u32 load_flag) {
-    MT_CHAR path[64];
-    if ((load_flag & 1u) != 0) {
-        snprintf(path, 64ul, "scr\\st%04d\\etc\\st%04d_door", stgNo, stgNo);
-        cResource* t0 = sArchiveManager::getInstance()->createRes(rScenario::DTI, path, 129u, false);
-        if (t0 != nullptr) {
-            sScenario::getInstance()->addResource(static_cast<rScenario*>(t0));
-            t0->release();
-        }
-    }
-    if ((load_flag & 2u) == 0) {
-        return;
-    }
-    snprintf(path, 64ul, "scr\\st%04d\\etc\\st%04d_fsm", stgNo, stgNo);
-    cResource* t3 = sArchiveManager::getInstance()->createRes(rScenario::DTI, path, 129u, false);
-    if (t3 == nullptr) {
-        return;
-    }
-    sScenario::getInstance()->addResource(static_cast<rScenario*>(t3));
-    t3->release();
 }
 
 void aStage::releaseStageResource() {
@@ -1243,75 +2262,306 @@ void aStage::releaseStageResource() {
     }
 }
 
-bool aStage::requestStageJump(s32 stageNo, u32 posNo, u32 fadeType, bool isSync) {
-    if (mGuardData.mJmpStatus == 0) {
-        if (static_cast<sAreaExt*>(sArea::getInstance())->convertStageIndex(stageNo) > -1) {
-            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin() && (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->convertStageNoToId(static_cast<u32>(stageNo)) == 0)) {
-                return false;
-            }
-            mGuardData.mJmpStatus = 1;
-            mGuardData.mJmpStageNo = stageNo;
-            mGuardData.mJmpPosNo = posNo;
-            mJmpFadeType = fadeType;
-            static_cast<sAreaExt*>(sArea::getInstance())->mIsAreaJumpSync = isSync;
-            mpJmpDTI = static_cast<const MtDTI*>(&aStage::DTI);
-            if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList() != nullptr) {
-                if (static_cast<sAreaExt*>(sArea::getInstance())->getStageList()->isLobby(stageNo)) {
-                    mpJmpDTI = static_cast<const MtDTI*>(&aLobby::DTI);
-                }
-            }
-            return true;
-        }
+void aStage::releaseStageWeather() {
+    if (sWeatherManager::getInstance() == nullptr) {
+        return;
     }
-    return false;
+    sWeatherManager::getInstance()->clearWeatherStageUnit();
+    sWeatherManager::getInstance()->setEnvMapSkyForce(false);
+    sWeatherManager::getInstance()->releaseLightZoneRes();
+    sWeatherManager::getInstance()->releaseSoundAmbientRes();
+    sWeatherManager::getInstance()->releaseZoneIndoorRes();
+    sWeatherManager::getInstance()->releaseWeatherEffectParam();
+    sWeatherManager::getInstance()->releaseWeatherParamEfcInfo();
+    sWeatherManager::getInstance()->releaseWeatherStageInfo();
+    sWeatherManager::getInstance()->releaseWeatherParamInfoTbl();
+    sWeatherManager::getInstance()->setGrassWindOff(false);
+    sWeatherManager::getInstance()->resetGrassFadeDistanceStage();
+    if (mpLightSchdl == nullptr) {
+        return;
+    }
+    mpLightSchdl->kill();
+    mpLightSchdl = nullptr;
 }
 
-bool aStage::requestMenuJump() {
-    if (mGuardData.mJmpStatus != 0) {
-        return false;
-    } else {
-        mIsExecuteMenuJump = true;
-        mGuardData.mJmpStatus = 3;
-        return true;
-    }
+void aStage::createProperty(MtPropertyList& s) {
+    this->cArea::createProperty(s);
 }
 
 bool aStage::isRequestJump() {
     return mGuardData.mJmpStatus != 0;
 }
 
-__attribute__((weak)) bool aStage::isEnableStageJump(bool isPermitLargeParty) const {
-    DDON_STUB("aStage::isEnableStageJump")
-    return {};
+bool aStage::isEnableJointArea(s32 areaNo) {
+    return mJointAreaNoPl == areaNo;
 }
 
-__attribute__((weak)) bool aStage::isEnableStageJumpSce(s32 stageNo) const {
-    DDON_STUB("aStage::isEnableStageJumpSce")
-    return {};
-}
-
-bool aStage::getStartPosAng(s32 posNo, MtVector3& pos, MtVector3& ang, u32 idx) {
-    if (idx > 7) {
-        idx &= 7;
-    }
-    if (mprStartPos == nullptr || posNo < 0) {
-        if (mpStageInfo != nullptr) {
-            pos = mpStageInfo->getPos();
-            ang = mpStageInfo->getAng();
+s32 aStage::getNextStage() {
+    if (static_cast<unsigned int>(getJmpStatus() - 1) <= 1) {
+        return getJmpStageNo();
+    } else {
+        if (getJmpStatus() == 0) {
+            if (isInit()) {
+                return mTrueStageNo;
+            } else {
+                return sGame::getInstance()->getReqStageNo();
+            }
         } else {
-            pos = MtVector3::Zero;
-            ang = MtVector3::Zero;
+            return -1;
         }
+    }
+}
+
+void aStage::loadResStageEffect() {
+    mStageEpvCtrl.releaseEpvCtrl();
+    static_cast<sEffectExt*>(sEffect::getInstance())->releaseEfcZoneAll();
+    const u32 t0 = cZoneLayout::INVALID_HANDLE;
+    if (t0 != mEfcEpvZoneGene) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->eraseZoneEffectProvider(mEfcEpvZoneGene);
+        mEfcEpvZoneGene = t0;
+    }
+    if (mpEffSchdl != nullptr) {
+        mpEffSchdl->kill();
+        mpEffSchdl = nullptr;
+    }
+    if (mpLanternSchdl != nullptr) {
+        mpLanternSchdl->kill();
+        mpLanternSchdl = nullptr;
+    }
+    rStageInfo* p_st_info = mpStageInfo;
+    if (p_st_info != nullptr) {
+        rEffectProvider* p_epv = p_st_info->mprEpv.mpPtr;
+        mStageEpvCtrl.setEffectProvider(p_epv);
+        mStageEpvCtrl.setEffectProviderIndex(p_st_info->getEpvIndexAlways(), p_st_info->getEpvIndexDay(), p_st_info->getEpvIndexNight());
+        mStageEpvCtrl.setOfsPos(MtVector3::Zero);
+        rZone* t1 = p_st_info->getZone(nStage::STG_ZONE_COLOR);
+        if (t1 != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->addEfcZone(t1, 0u, MtVector3::Zero);
+        }
+        rZone* t2 = p_st_info->getZone(nStage::STG_ZONE_WIND);
+        if (t2 != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->addEfcZone(t2, 1u, MtVector3::Zero);
+        }
+        rZone* t3 = p_st_info->getZone(nStage::STG_ZONE_GENE);
+        if (t3 != nullptr) {
+            s32 t4 = static_cast<sEffectExt*>(sEffect::getInstance())->addEfcZone(t3, 2u, MtVector3::Zero);
+            mEfcEpvZoneGene = static_cast<u32>(t4);
+            static_cast<sEffectExt*>(sEffect::getInstance())->addZoneEffectProvider(p_epv, static_cast<u32>(t4));
+        }
+        if (mpStageInfo->mprEffectSchdl.mpPtr != nullptr) {
+            uScheduler* t5 = new (16u) uScheduler;
+            if ((mpEffSchdl = t5) != nullptr) {
+                t5->setData(mpStageInfo->mprEffectSchdl.mpPtr);
+                sUnit::getInstance()->addBottom(LINE_1, static_cast<cUnit*>(mpEffSchdl), sUnitExt::GPT_SCHEDULER);
+                mpEffSchdl->setPause(true);
+                mpEffSchdl->setPauseToFullStop(true);
+            }
+        }
+        if (mpStageInfo->mprLanternSchdl.mpPtr != nullptr) {
+            uScheduler* t6 = new (16u) uScheduler;
+            if ((mpLanternSchdl = t6) != nullptr) {
+                t6->setData(mpStageInfo->mprLanternSchdl.mpPtr);
+                sUnit::getInstance()->addBottom(LINE_1, static_cast<cUnit*>(mpLanternSchdl), sUnitExt::GPT_SCHEDULER);
+                mpLanternSchdl->setPause(true);
+                mpLanternSchdl->setPauseToFullStop(true);
+                return;
+            }
+        }
+    }
+}
+
+void aStage::loadResStageWeather() {
+    releaseStageWeather();
+    rStageInfo* p_st_info = mpStageInfo;
+    if (p_st_info == nullptr) {
+        return;
+    }
+    rSoundAreaInfo* p_snd_info = p_st_info->getSoundAreaInfo();
+    if (sWeatherManager::getInstance() == nullptr) {
+        return;
+    }
+    sWeatherManager::getInstance()->setWeatherParamInfoTbl(p_st_info->getWeatherParamInfoTbl());
+    sWeatherManager::getInstance()->setWeatherStageInfo(p_st_info->getWeatherStageInfo());
+    sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_st_info->getWeatherParamEfcInfo());
+    sWeatherManager::getInstance()->setWeatherEffectParam(p_st_info->getWep());
+    sWeatherManager::getInstance()->setGrassWindOff(p_st_info->isWindOff());
+    rSoundAreaInfo* p_sai = p_st_info->getSoundAreaInfo();
+    if (p_sai != nullptr) {
+        sWeatherManager::getInstance()->setSoundAmbientRes(p_sai->getSndAmbientRes());
+    }
+    sWeatherManager::getInstance()->setLightZoneRes(p_st_info->getZone(nStage::STG_ZONE_LIGHT));
+    sWeatherManager::getInstance()->setDayNightLightChgFrame(p_st_info->getDayNightLightChgFrame());
+    sWeatherManager::getInstance()->setDayNightFogChgFrame(p_st_info->getDayNightFogChgFrame());
+    sWeatherManager::getInstance()->setSkyInfiniteLightGroupType(p_st_info->getSkyInfiniteLightGroupType());
+    sWeatherManager::getInstance()->setEnvMapSkyForce(p_st_info->isEnvMapSky());
+    sWeatherManager::getInstance()->setupWeatherStageUnit();
+    sWeatherManager::getInstance()->setGrassFadeDistanceStage(p_st_info->getGrassFadeBeginDistance(), p_st_info->getGrassFadeEndDistance());
+    rZone* p_zone_com = nullptr;
+    rZone* p_zone_scr = p_st_info->getZoneIndoorScr();
+    rZone* p_zone_efc = p_st_info->getZoneIndoorEfc();
+    if (p_snd_info != nullptr) {
+        p_zone_com = p_snd_info->getSndZoneTrigger();
+    }
+    sWeatherManager::getInstance()->addZoneIndoorRes(p_zone_com, p_zone_scr, p_zone_efc, MtVector3::Zero);
+    mpLightSchdl = createStageWeatherScheduler(p_st_info->getStageLightSchdl());
+}
+
+void aStage::loadScenarioResource(s32 stgNo, u32 load_flag) {
+    MT_CHAR path[64];
+    if ((load_flag & 1u) != 0) {
+        snprintf(path, 64ul, "scr\\st%04d\\etc\\st%04d_door", stgNo, stgNo);
+        cResource* t0 = sArchiveManager::getInstance()->createRes(rScenario::DTI, path, 129u, false);
+        if (t0 != nullptr) {
+            sScenario::getInstance()->addResource(static_cast<rScenario*>(t0));
+            t0->release();
+        }
+    }
+    if ((load_flag & 2u) == 0) {
+        return;
+    }
+    snprintf(path, 64ul, "scr\\st%04d\\etc\\st%04d_fsm", stgNo, stgNo);
+    cResource* t3 = sArchiveManager::getInstance()->createRes(rScenario::DTI, path, 129u, false);
+    if (t3 == nullptr) {
+        return;
+    }
+    sScenario::getInstance()->addResource(static_cast<rScenario*>(t3));
+    t3->release();
+}
+
+void aStage::loadResUnitCtrl() {
+    if ((sZoneUnitCtrl::mpInstance) == nullptr) {
+        return;
+    }
+    (sZoneUnitCtrl::mpInstance)->sZoneUnitCtrl::releaseZoneUnitCtrlAll();
+    rStageInfo* p_st_info = mpStageInfo;
+    if (p_st_info == nullptr) {
+        return;
+    }
+    sZoneUnitCtrl* t0 = sZoneUnitCtrl::mpInstance;
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_OM, p_st_info->getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_OM), MtVector3::Zero);
+    sZoneUnitCtrl* t1 = sZoneUnitCtrl::getInstance();
+    t1->addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_LIGHT, p_st_info->getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_LIGHT), MtVector3::Zero);
+    sZoneUnitCtrl* t2 = sZoneUnitCtrl::getInstance();
+    t2->addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_SCRL, p_st_info->getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_SCRL), MtVector3::Zero);
+}
+
+void aStage::loadResStageSound(s32 stgNo) {
+    bool isSplit = false;
+    rSoundAreaInfo* pSndInfo = nullptr;
+    if (mpStageInfo) {
+        pSndInfo = mpStageInfo->getSoundAreaInfo();
+    }
+    if (pSndInfo) {
+        MtVector3 pos(MtVector3::Zero);
+        rZone* pZone = pSndInfo->getSndZoneTrigger();
+        if (pZone) {
+            mpSoundTrigger = new (16u) uSoundTrigger;
+            if (mpSoundTrigger) {
+                mpSoundTrigger->setupFromResource(pZone, pos);
+                sUnit::getInstance()->addBottom(LINE_15, mpSoundTrigger, sUnitExt::GPT_SOUND);
+            }
+        }
+        pZone = pSndInfo->getSndZoneOcclusion();
+        if (pZone) {
+            mpSoundOcclusion = new (16u) uSoundOcclusion;
+            if (mpSoundOcclusion) {
+                mpSoundOcclusion->setupFromResource(pZone, pos);
+                sUnit::getInstance()->addBottom(LINE_15, mpSoundOcclusion, sUnitExt::GPT_SOUND);
+            }
+        }
+        pZone = pSndInfo->getSndZoneGenerator();
+        if (pZone) {
+            mpSoundGenerator = new (16u) uSoundGenerator;
+            if (mpSoundGenerator) {
+                mpSoundGenerator->setupFromResource(pZone, pos);
+                sUnit::getInstance()->addBottom(LINE_15, mpSoundGenerator, sUnitExt::GPT_SOUND);
+            }
+        }
+        for (u32 i = 0; i < 4; ++i) {
+            static_cast<sSoundExt*>(sSound::getInstance())->setEQDistToArea(i, pSndInfo->getSoundEqLengthNo(i));
+        }
+        isSplit = static_cast<sAreaExt*>(sArea::getInstance())->isLestaniaStage();
+        static_cast<sSoundExt*>(sSound::getInstance())->loadBgmResource(isLobby(), isSplit, pSndInfo);
+    }
+    rSoundAttributeSe* pSoundAttribute = static_cast<sSoundExt*>(sSound::getInstance())->loadAttributeSeResource();
+    if (pSoundAttribute) {
+        mprSoundAttribute = pSoundAttribute;
+        pSoundAttribute->addRef();
+        pSoundAttribute->release();
+    }
+    if (!isLobby()) {
+        static_cast<sSoundExt*>(sSound::getInstance())->loadBattleCommon();
+    }
+}
+
+void aStage::initPlantTree(rPlantTree* pRes) {
+    releasePlantTree();
+    if (pRes == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < pRes->getTreeNum(); i++) {
+        rPlantTree::Tree* pTree = pRes->getTree(i);
+        if (pTree == nullptr || pTree->mOmId == 0 || pTree->getPointListNum() == 0) {
+            continue;
+        }
+        s32 omNumber = pTree->getOmId();
+        u32 num = pTree->getPointListNum();
+        for (u32 j = 0; j < num; j++) {
+            rPlantTree::Tree::Point* pPnt = pTree->getPointList(j);
+            if (pPnt == nullptr) {
+                continue;
+            }
+            cOmTreeControl* pctrl = sOmManager::getInstance()->createTreeInsCtrl(omNumber);
+            if (pctrl == nullptr) {
+                continue;
+            }
+            MtQuaternion quat;
+            MtMatrix mat;
+            mat.setRotateZXY(pPnt->mAngle);
+            quat.setRotationMatrix(mat);
+            if (quat.w < 0.0f) {
+                quat *= -1.0f;
+            }
+            pctrl->mOmID = omNumber;
+            pctrl->mPos = pPnt->mPosition;
+            pctrl->mQuat = quat;
+            mOmTreeCtrl.add(pctrl);
+        }
+    }
+}
+
+bool aStage::isEnableStageJump(bool isPermitLargeParty) const {
+    if (mGuardData.mJmpStatus != 0) {
         return false;
     }
-    if (static_cast<s32>(mprStartPos->getInfoNum()) <= posNo) {
+    if (!static_cast<aStage*>(sArea::getInstance()->getArea(2))->isPartyLargeStage() && !isPermitLargeParty && static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
         return false;
     }
-    cStartPos start;
-    mprStartPos->getData(start, posNo);
-    pos = start.getPos(idx);
-    ang = start.getAng(idx);
-    return true;
+    return sQuestManagerExt::getInstance()->isEnableStageJump();
+}
+
+bool aStage::isEnableStageJumpSce(s32 stageNo) const {
+    if (mGuardData.mJmpStatus != 0) {
+        return false;
+    }
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby() && sGame::getInstance()->getStageNo() == stageNo) {
+        return true;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby() && static_cast<sAreaExt*>(sArea::getInstance())->isLobby(stageNo)) {
+            return true;
+        }
+        if (!static_cast<aStage*>(sArea::getInstance()->getArea(2))->isPartyLargeStage()) {
+            return false;
+        }
+        if (sGame::getInstance()->getStageNo() == stageNo) {
+            return true;
+        }
+    }
+    return sQuestManagerExt::getInstance()->isEnableStageJump();
 }
 
 bool aStage::getLoadPos(MtVector3& pos) {
@@ -1395,40 +2645,6 @@ bool aStage::getLoadPos(MtVector3& pos) {
     }
 }
 
-bool aStage::isSplitSbc(const MtVector3& pos) {
-    if (!isInit()) {
-        return false;
-    }
-    if (sPlayerManager::getInstance()->mpMyPlayer == nullptr) {
-        return false;
-    }
-    if (!mbOmInitFlag) {
-        return false;
-    }
-    s32 outX = -1;
-    s32 outZ = -1;
-    if (mpStageJointCtrl != nullptr) {
-        MtVector3 realPos = sWorldOffset::getInstance()->getRealPos(pos);
-        if (mpStageJointCtrl->calcJointArea(realPos, outX, outZ)) {
-            return mpStageJointCtrl->isSbc(outX, outZ);
-        }
-    } else if (mpStageFieldCtrl != nullptr) {
-        return true;
-    } else if (mpStagePartsCtrl != nullptr) {
-        if (mpStagePartsCtrl->calcPartsArea(pos, outX, outZ)) {
-            return mpStagePartsCtrl->isSbc(outX, outZ);
-        }
-    }
-    return true;
-}
-
-void aStage::updateCraftPawn() {
-    if (getCraftPawnCtrl() == nullptr) {
-        return;
-    }
-    getCraftPawnCtrl()->requestUpdatePawn();
-}
-
 void aStage::requestCameraEvt(u32 no, const uDDOModel* pObj) {
     if (mpStageInfo == nullptr) {
         return;
@@ -1458,268 +2674,6 @@ const cCamExParam* aStage::getCameraParamEvt(u32 no) const {
     }
 }
 
-bool aStage::isEnableJointArea(s32 areaNo) {
-    return mJointAreaNoPl == areaNo;
-}
-
-s32 aStage::getJointAreaNo(MtVector3& pos) {
-    if (mpStageInfo != nullptr) {
-        if ((mpStageInfo->mFlag & 2u) != 0) {
-            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl() != nullptr) {
-                return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl()->getInsideAreaNo(pos);
-            }
-        }
-    }
-    return -1;
-}
-
-void aStage::callNormalStageBGM() {
-    mbInitSound = true;
-}
-
-cDayNightColorFogParam aStage::getColorFogPD() {
-    cDayNightColorFogParam Ret;
-    Ret.mSupplementFrame = sWeatherManager::getInstance()->getLightFogZoneChgFrame();
-    Ret.mKind = 3;
-    uStagePartsCtrl* pPtsCtrl = getStagePartsCtrl();
-    if (pPtsCtrl != nullptr && pPtsCtrl->isLightFogZone()) {
-        rStageCustomPartsEx::ColorFog* pResFogData = pPtsCtrl->getColorFog();
-        if (pResFogData != nullptr) {
-            Ret.lerp(pResFogData->mBase, pResFogData->mNight, sWeatherManager::getInstance()->getDayNightBlendRate());
-            Ret.mIsEnable = true;
-            Ret.mId = static_cast<s32>(reinterpret_cast<uintptr>(pResFogData));
-        }
-    }
-    return Ret;
-}
-
-rStageCustomPartsEx::HemiSphLight* aStage::getHemiSphLightPD() {
-    if (getStagePartsCtrl() != nullptr) {
-        if (getStagePartsCtrl()->isLightFogZone()) {
-            return getStagePartsCtrl()->getHemiSphLight();
-        }
-    }
-    return nullptr;
-}
-
-rStageCustomPartsEx::InfiLight* aStage::getInfiLightPD() {
-    if (getStagePartsCtrl() != nullptr) {
-        if (getStagePartsCtrl()->isLightFogZone()) {
-            return getStagePartsCtrl()->getInfiLight();
-        }
-    }
-    return nullptr;
-}
-
-void aStage::dummyCallBack(void* param) {
-}
-
-void aStage::loadResStageEffect() {
-    mStageEpvCtrl.releaseEpvCtrl();
-    static_cast<sEffectExt*>(sEffect::getInstance())->releaseEfcZoneAll();
-    const u32 t0 = cZoneLayout::INVALID_HANDLE;
-    if (t0 != mEfcEpvZoneGene) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->eraseZoneEffectProvider(mEfcEpvZoneGene);
-        mEfcEpvZoneGene = t0;
-    }
-    if (mpEffSchdl != nullptr) {
-        mpEffSchdl->kill();
-        mpEffSchdl = nullptr;
-    }
-    if (mpLanternSchdl != nullptr) {
-        mpLanternSchdl->kill();
-        mpLanternSchdl = nullptr;
-    }
-    rStageInfo* p_st_info = mpStageInfo;
-    if (p_st_info != nullptr) {
-        rEffectProvider* p_epv = p_st_info->mprEpv.mpPtr;
-        mStageEpvCtrl.setEffectProvider(p_epv);
-        mStageEpvCtrl.setEffectProviderIndex(p_st_info->getEpvIndexAlways(), p_st_info->getEpvIndexDay(), p_st_info->getEpvIndexNight());
-        mStageEpvCtrl.setOfsPos(MtVector3::Zero);
-        rZone* t1 = p_st_info->getZone(nStage::STG_ZONE_COLOR);
-        if (t1 != nullptr) {
-            static_cast<sEffectExt*>(sEffect::getInstance())->addEfcZone(t1, 0u, MtVector3::Zero);
-        }
-        rZone* t2 = p_st_info->getZone(nStage::STG_ZONE_WIND);
-        if (t2 != nullptr) {
-            static_cast<sEffectExt*>(sEffect::getInstance())->addEfcZone(t2, 1u, MtVector3::Zero);
-        }
-        rZone* t3 = p_st_info->getZone(nStage::STG_ZONE_GENE);
-        if (t3 != nullptr) {
-            s32 t4 = static_cast<sEffectExt*>(sEffect::getInstance())->addEfcZone(t3, 2u, MtVector3::Zero);
-            mEfcEpvZoneGene = static_cast<u32>(t4);
-            static_cast<sEffectExt*>(sEffect::getInstance())->addZoneEffectProvider(p_epv, static_cast<u32>(t4));
-        }
-        if (mpStageInfo->mprEffectSchdl.mpPtr != nullptr) {
-            uScheduler* t5 = new (16u) uScheduler;
-            if ((mpEffSchdl = t5) != nullptr) {
-                t5->setData(mpStageInfo->mprEffectSchdl.mpPtr);
-                sUnit::getInstance()->addBottom(LINE_1, static_cast<cUnit*>(mpEffSchdl), sUnitExt::GPT_SCHEDULER);
-                mpEffSchdl->setPause(true);
-                mpEffSchdl->setPauseToFullStop(true);
-            }
-        }
-        if (mpStageInfo->mprLanternSchdl.mpPtr != nullptr) {
-            uScheduler* t6 = new (16u) uScheduler;
-            if ((mpLanternSchdl = t6) != nullptr) {
-                t6->setData(mpStageInfo->mprLanternSchdl.mpPtr);
-                sUnit::getInstance()->addBottom(LINE_1, static_cast<cUnit*>(mpLanternSchdl), sUnitExt::GPT_SCHEDULER);
-                mpLanternSchdl->setPause(true);
-                mpLanternSchdl->setPauseToFullStop(true);
-                return;
-            }
-        }
-    }
-}
-
-void aStage::loadResStageWeather() {
-    // Approximate from the ELF
-    releaseStageWeather();
-    rStageInfo* p_st_info = mpStageInfo;
-    if (p_st_info == nullptr) {
-        return;
-    }
-    if (sWeatherManager::getInstance() == nullptr) {
-        return;
-    }
-    rSoundAreaInfo* p_snd_info = p_st_info->mprSoundInfo.mpPtr;
-    sWeatherManager::getInstance()->setWeatherParamInfoTbl(p_st_info->mpWeatherParamInfoTbl.mpPtr);
-    sWeatherManager::getInstance()->setWeatherStageInfo(p_st_info->mpWeatherStageInfo.mpPtr);
-    sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_st_info->mpWeatherParamEfcInfo.mpPtr);
-    sWeatherManager::getInstance()->setWeatherEffectParam(p_st_info->mpWep.mpPtr);
-    sWeatherManager::getInstance()->setGrassWindOff(static_cast<bool>((p_st_info->mFlag & 1024u) >> 10));
-    rSoundAreaInfo* p_sai = p_st_info->mprSoundInfo.mpPtr;
-    if (p_sai != nullptr) {
-        sWeatherManager::getInstance()->setSoundAmbientRes(p_sai->mpAmbientRes.mpPtr);
-        sWeatherManager* t0 = sWeatherManager::getInstance();
-        t0->setLightZoneRes(p_st_info->getZone(nStage::STG_ZONE_LIGHT));
-        sWeatherManager::getInstance()->mDayNightLightChgFrame = p_st_info->getDayNightLightChgFrame();
-        sWeatherManager::getInstance()->mDayNightFogChgFrame = p_st_info->getDayNightFogChgFrame();
-        sWeatherManager::getInstance()->mSkyInfiniteLightGroupType = p_st_info->getSkyInfiniteLightGroupType();
-        sWeatherManager::getInstance()->setEnvMapSkyForce(static_cast<bool>((p_st_info->mFlag & 4096u) >> 12));
-        sWeatherManager::getInstance()->setupWeatherStageUnit();
-        sWeatherManager::getInstance()->setGrassFadeDistanceStage(p_st_info->getGrassFadeBeginDistance(), p_st_info->getGrassFadeEndDistance());
-        rZone* p_zone_scr = p_st_info->mpZoneIndoorScr.mpPtr;
-        rZone* p_zone_efc = p_st_info->mpZoneIndoorEfc.mpPtr;
-        if (p_snd_info != nullptr) {
-            cZoneIndoorHandle frame80(sWeatherManager::getInstance()->addZoneIndoorRes(p_snd_info->mpSndZoneRes[2].mpPtr, p_zone_scr, p_zone_efc, MtVector3::Zero));
-            rScheduler* t2 = p_st_info->mpStageLightSchdl.mpPtr;
-            if (t2 != nullptr) {
-                uScheduler* t3 = new (16u) uScheduler;
-                if (t3 != nullptr) {
-                    t3->setData(t2);
-                    t3->setPause(true);
-                    sUnit::getInstance()->addBottom(LINE_1, static_cast<cUnit*>(t3), sUnitExt::GPT_SCHEDULER);
-                    t3->setPauseToFullStop(true);
-                    mpLightSchdl = t3;
-                } else {
-                    mpLightSchdl = nullptr;
-                }
-            } else {
-                mpLightSchdl = nullptr;
-            }
-        } else {
-            cZoneIndoorHandle frame80(sWeatherManager::getInstance()->addZoneIndoorRes(static_cast<rZone*>(nullptr), p_zone_scr, p_zone_efc, MtVector3::Zero));
-            rScheduler* t2 = p_st_info->mpStageLightSchdl.mpPtr;
-            if (t2 != nullptr) {
-                uScheduler* t3 = new (16u) uScheduler;
-                if (t3 != nullptr) {
-                    t3->setData(t2);
-                    t3->setPause(true);
-                    sUnit::getInstance()->addBottom(LINE_1, static_cast<cUnit*>(t3), sUnitExt::GPT_SCHEDULER);
-                    t3->setPauseToFullStop(true);
-                    mpLightSchdl = t3;
-                } else {
-                    mpLightSchdl = nullptr;
-                }
-            } else {
-                mpLightSchdl = nullptr;
-            }
-        }
-    } else {
-        sWeatherManager* t0 = sWeatherManager::getInstance();
-        t0->setLightZoneRes(p_st_info->getZone(nStage::STG_ZONE_LIGHT));
-        sWeatherManager::getInstance()->mDayNightLightChgFrame = p_st_info->getDayNightLightChgFrame();
-        sWeatherManager::getInstance()->mDayNightFogChgFrame = p_st_info->getDayNightFogChgFrame();
-        sWeatherManager::getInstance()->mSkyInfiniteLightGroupType = p_st_info->getSkyInfiniteLightGroupType();
-        sWeatherManager::getInstance()->setEnvMapSkyForce(static_cast<bool>((p_st_info->mFlag & 4096u) >> 12));
-        sWeatherManager::getInstance()->setupWeatherStageUnit();
-        sWeatherManager::getInstance()->setGrassFadeDistanceStage(p_st_info->getGrassFadeBeginDistance(), p_st_info->getGrassFadeEndDistance());
-        rZone* p_zone_scr = p_st_info->mpZoneIndoorScr.mpPtr;
-        rZone* p_zone_efc = p_st_info->mpZoneIndoorEfc.mpPtr;
-        if (p_snd_info != nullptr) {
-            cZoneIndoorHandle frame80(sWeatherManager::getInstance()->addZoneIndoorRes(p_snd_info->mpSndZoneRes[2].mpPtr, p_zone_scr, p_zone_efc, MtVector3::Zero));
-            rScheduler* t2 = p_st_info->mpStageLightSchdl.mpPtr;
-            if (t2 != nullptr) {
-                uScheduler* t3 = new (16u) uScheduler;
-                if (t3 != nullptr) {
-                    t3->setData(t2);
-                    t3->setPause(true);
-                    sUnit::getInstance()->addBottom(LINE_1, static_cast<cUnit*>(t3), sUnitExt::GPT_SCHEDULER);
-                    t3->setPauseToFullStop(true);
-                    mpLightSchdl = t3;
-                } else {
-                    mpLightSchdl = nullptr;
-                }
-            } else {
-                mpLightSchdl = nullptr;
-            }
-        } else {
-            cZoneIndoorHandle frame80(sWeatherManager::getInstance()->addZoneIndoorRes(static_cast<rZone*>(nullptr), p_zone_scr, p_zone_efc, MtVector3::Zero));
-            rScheduler* t2 = p_st_info->mpStageLightSchdl.mpPtr;
-            if (t2 != nullptr) {
-                uScheduler* t3 = new (16u) uScheduler;
-                if (t3 != nullptr) {
-                    t3->setData(t2);
-                    t3->setPause(true);
-                    sUnit::getInstance()->addBottom(LINE_1, static_cast<cUnit*>(t3), sUnitExt::GPT_SCHEDULER);
-                    t3->setPauseToFullStop(true);
-                    mpLightSchdl = t3;
-                } else {
-                    mpLightSchdl = nullptr;
-                }
-            } else {
-                mpLightSchdl = nullptr;
-            }
-        }
-    }
-}
-
-void aStage::releaseStageWeather() {
-    if (sWeatherManager::getInstance() == nullptr) {
-        return;
-    }
-    sWeatherManager::getInstance()->clearWeatherStageUnit();
-    sWeatherManager::getInstance()->setEnvMapSkyForce(false);
-    sWeatherManager::getInstance()->releaseLightZoneRes();
-    sWeatherManager::getInstance()->releaseSoundAmbientRes();
-    sWeatherManager::getInstance()->releaseZoneIndoorRes();
-    sWeatherManager::getInstance()->releaseWeatherEffectParam();
-    sWeatherManager::getInstance()->releaseWeatherParamEfcInfo();
-    sWeatherManager::getInstance()->releaseWeatherStageInfo();
-    sWeatherManager::getInstance()->releaseWeatherParamInfoTbl();
-    sWeatherManager::getInstance()->setGrassWindOff(false);
-    sWeatherManager::getInstance()->resetGrassFadeDistanceStage();
-    if (mpLightSchdl == nullptr) {
-        return;
-    }
-    mpLightSchdl->kill();
-    mpLightSchdl = nullptr;
-}
-
-__attribute__((weak)) void aStage::loadResStageSound(s32 stgNo) {
-    DDON_STUB("aStage::loadResStageSound")
-    /* stub */
-}
-
-bool aStage::isJointStage() {
-    if (mpStageInfo != nullptr) {
-        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag) & 2) >> 1);
-    } else {
-        return false;
-    }
-}
-
 bool aStage::isLestaniaStage() const {
     return static_cast<sAreaExt*>(sArea::getInstance())->isLestaniaStage();
 }
@@ -1734,30 +2688,6 @@ bool aStage::isCustomStage() {
 
 bool aStage::isRandStage() {
     return false;
-}
-
-bool aStage::isSoloStage() {
-    if (mpStageInfo != nullptr) {
-        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag)) >> 7);
-    } else {
-        return false;
-    }
-}
-
-bool aStage::isCraftStage() {
-    if (mpStageInfo != nullptr) {
-        return static_cast<bool>(static_cast<unsigned char>(mpStageInfo->mFlag >> 8) & 1);
-    } else {
-        return false;
-    }
-}
-
-bool aStage::isPartyLargeStage() {
-    if (mpStageInfo != nullptr) {
-        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag) & 16) >> 4);
-    } else {
-        return false;
-    }
 }
 
 bool aStage::isRevivalPawnStage() {
@@ -1849,398 +2779,6 @@ rSoundAreaInfo* aStage::getStageAreaInfo() {
     }
 }
 
-__attribute__((weak)) void aStage::loadStageFixFsm() {
-    DDON_STUB("aStage::loadStageFixFsm")
-    /* stub */
-}
-
-bool aStage::addFSMOrderFromName(MT_CTSTR filePath, u32 starter) {
-    if (mpFSMTaskCtrl != nullptr) {
-        if (scePthreadMutexLock(&mCs.mCSection) != 0) {
-            abort();
-        }
-        bool t0 = mpFSMTaskCtrl->addFSMTaskOrderFromName(filePath, starter);
-        int t1 = scePthreadMutexUnlock(&mCs.mCSection);
-        if (t1 != 0) {
-            abort();
-        }
-        return t0;
-    } else {
-        return false;
-    }
-}
-
-bool aStage::addFSMEventFromName(MT_CTSTR filePath) {
-    if (mpFSMTaskCtrl != nullptr) {
-        if (scePthreadMutexLock(&mCs.mCSection) != 0) {
-            abort();
-        }
-        bool t0 = mpFSMTaskCtrl->addFSMTaskEventFromName(filePath);
-        int t1 = scePthreadMutexUnlock(&mCs.mCSection);
-        if (t1 != 0) {
-            abort();
-        }
-        return t0;
-    } else {
-        return false;
-    }
-}
-
-bool aStage::addFSMCamEvFromName(u32 stageNo, s32 eventNo) {
-    if (eventNo < 0) {
-        return false;
-    }
-    MtString filePath;
-    filePath.format("scr\\st%04d\\fsm\\st%04dev%03d", stageNo, stageNo, eventNo);
-    return addFSMCamEvFromName(filePath.ptr());
-}
-
-bool aStage::addFSMCamEvFromName(MT_CTSTR filePath) {
-    if (mpFSMTaskCtrl != nullptr) {
-        if ((sSoundManager::getInstance()->getBattleState() != sBattleState::SYS_STATE_BATTLE) && !sGame::getInstance()->mIsGameOverLobby) {
-            uPlayer* t0 = sPlayerManager::getInstance()->getMyPlayer();
-            if ((t0 != nullptr) && t0->isEnable()) {
-                if (t0->getActMgrPtr() != nullptr) {
-                    if (t0->getActMgrPtr()->getActionNo() != 224) {
-                        if (cContextInterface::getActNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, 0u) != 224) {
-                            if (scePthreadMutexLock(&mCs.mCSection) != 0) {
-                                abort();
-                            }
-                            bool t1 = mpFSMTaskCtrl->addFSMTaskCamEvFromName(filePath);
-                            int t2 = scePthreadMutexUnlock(&mCs.mCSection);
-                            if (t2 != 0) {
-                                abort();
-                            }
-                            return t1;
-                        }
-                    }
-                } else {
-                    if (cContextInterface::getActNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, 0u) != 224) {
-                        if (scePthreadMutexLock(&mCs.mCSection) != 0) {
-                            abort();
-                        }
-                        bool t1 = mpFSMTaskCtrl->addFSMTaskCamEvFromName(filePath);
-                        int t2 = scePthreadMutexUnlock(&mCs.mCSection);
-                        if (t2 != 0) {
-                            abort();
-                        }
-                        return t1;
-                    }
-                }
-                return false;
-            }
-            if (scePthreadMutexLock(&mCs.mCSection) != 0) {
-                abort();
-            }
-            bool t1 = mpFSMTaskCtrl->addFSMTaskCamEvFromName(filePath);
-            int t2 = scePthreadMutexUnlock(&mCs.mCSection);
-            if (t2 != 0) {
-                abort();
-            }
-            return t1;
-        }
-    }
-    return false;
-}
-
-bool aStage::loadWaypoint() {
-    MtString filePath;
-    filePath.format("scr\\st%04d\\etc\\st%04d_waypoint2", getStageNo(), getStageNo());
-    mpWaypoint = static_cast<rWaypoint*>(sArchiveManager::getInstance()->createRes(rWaypoint2::DTI, filePath, 128, false));
-    if (mpWaypoint == nullptr) {
-        filePath.format("scr\\st%04d\\etc\\st%04d_waypoint", getStageNo(), getStageNo());
-        mpWaypoint = static_cast<rWaypoint*>(sArchiveManager::getInstance()->createRes(rWaypoint::DTI, filePath, 128, false));
-    }
-    return mpWaypoint != nullptr;
-}
-
-bool aStage::isPlayEvent() {
-    return true;
-}
-
-void aStage::requestEventPlay(nStage::stEventParam* param) {
-    if (mEventBusy) {
-        return;
-    }
-    mEventBusy = true;
-    sFlag::getInstance()->setFlag(4u, 4u, false, true, false);
-    mReqEventId = param->mEventId;
-}
-
-bool aStage::isEventMove() {
-    if (static_cast<unsigned char>(this->cArea::mRno) == 10) {
-        if ((((this->cArea::mRno >> 8) & 255u) - 2u) > 6u) {
-            return false;
-        } else {
-            return true;
-        }
-    } else {
-        return false;
-    }
-}
-
-bool aStage::isFsmEventMove() {
-    if (static_cast<unsigned char>(this->cArea::mRno) == 11) {
-        if ((((this->cArea::mRno >> 8) & 255u) - 2u) > 13u) {
-            return false;
-        } else {
-            return true;
-        }
-    } else {
-        return false;
-    }
-}
-
-void aStage::setFsmEvent(bool sleep) {
-    if (mbFsmEvent == sleep) {
-        return;
-    }
-    if (scePthreadMutexLock(&mCs.mCSection) != 0) {
-        abort();
-    }
-    if (sleep) {
-        sScenario::getInstance()->evEventStart();
-    } else {
-        sScenario::getInstance()->evEventFinish();
-    }
-    mbFsmEvent = sleep;
-    if (scePthreadMutexUnlock(&mCs.mCSection) != 0) {
-        abort();
-    }
-}
-
-__attribute__((weak)) void aStage::stopMoveUnit(bool sleep) {
-    DDON_STUB("aStage::stopMoveUnit")
-    /* stub */
-}
-
-void aStage::stopMoveUnitLight(bool sleep, s32 event_no) {
-    cEventParam* t0 = sEventManager::getInstance()->getEventParam(event_no);
-    if (t0 == nullptr) {
-        return;
-    } else {
-        u32 t1 = sWeatherManager::getInstance()->getWeatherTimeHour();
-        if (t0->getLightCtrl() == 0) {
-            return;
-        } else {
-            if (t0->getLightCtrl() == 3) {
-                if ((t1 - 4u) <= 15u) {
-                    return;
-                }
-            } else {
-                if (t0->getLightCtrl() == 2) {
-                    if ((t1 - 4u) > 15u) {
-                        return;
-                    }
-                }
-            }
-            uScheduler* pSchdl = mpLightSchdl;
-            if (pSchdl != nullptr) {
-                if (pSchdl->getUnitNum() != 0) {
-                    for (unsigned int i0_3 = 0;;) {
-                        cUnit* t2 = pSchdl->getUnit(i0_3);
-                        if (t2 != nullptr) {
-                            if (t2->isEnable()) {
-                                if (sleep) {
-                                    sUnit::getInstance()->setUnitGroup(t2, 55u);
-                                } else {
-                                    sUnit::getInstance()->removeUnitGroup(t2, 55u);
-                                }
-                            }
-                        }
-                        if ((i0_3 + 1u) < pSchdl->getUnitNum()) {
-                            i0_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    if (mpStageJointCtrl != nullptr) {
-        mpStageJointCtrl->stopMoveUnitLight(sleep);
-    } else {
-        if (mpStagePartsCtrl != nullptr) {
-            mpStagePartsCtrl->stopMoveUnitLight(sleep);
-        }
-    }
-    return;
-}
-
-void aStage::stopMoveUnitOm(bool sleep, s32 event_no) {
-    cEventParam* param = sEventManager::getInstance()->getEventParam(event_no);
-    if (param == nullptr) {
-        return;
-    } else {
-        if (param->mOmList.mLength != 0) {
-            unsigned int i0_10 = 0;
-            const MtDTI* v1_0;
-            for (;;) {
-                MtObject* v1_3 = param->mOmList.mpArray[i0_10];
-                const MtDTI& t0 = v1_3->getDTI();
-                MT_CTSTR v1_1 = cEventParam::cOmList::DTI.mName;
-                v1_0 = &t0;
-                for (;;) {
-                    if (v1_1 != v1_0->mName) {
-                        if (v1_0->mpParent != nullptr) {
-                            v1_0 = v1_0->mpParent;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        if (v1_3 != nullptr) {
-                            cEventParam::cOmList* p = static_cast<cEventParam::cOmList*>(v1_3);
-                            if (p->mCtrlType == 1) {
-                                if (p->mLotType != 0) {
-                                    if (p->mGroupNo > -1) {
-                                        if (p->mSetId > -1) {
-                                            u32 t2 = nLayout::createUniqueID(static_cast<nLayout::U_KIND>(p->mLotType), p->mGroupNo, p->mSetId, sGame::getInstance()->getStageNo());
-                                            uBaseModel* t3 = sOmManager::getInstance()->getLayoutUnit(t2);
-                                            if (t3 != nullptr) {
-                                                sOmManager::getInstance()->setUnitGroup(sleep, t3, 55u);
-                                            }
-                                        } else {
-                                            sOmManager::getInstance()->setUnitGroup(sleep, static_cast<s32>(p->mOmId), 55u);
-                                        }
-                                    } else {
-                                        sOmManager::getInstance()->setUnitGroup(sleep, static_cast<s32>(p->mOmId), 55u);
-                                    }
-                                } else {
-                                    sOmManager::getInstance()->setUnitGroup(sleep, static_cast<s32>(p->mOmId), 55u);
-                                }
-                            }
-                        }
-                        break;
-                    }
-                }
-                if ((i0_10 + 1u) < param->mOmList.mLength) {
-                    i0_10 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    sOmManager::getInstance()->setUnitGroup(sleep, 520170, 55u);
-    sOmManager::getInstance()->setUnitGroup(sleep, 522450, 55u);
-    sOmManager::getInstance()->setUnitGroup(sleep, 522452, 55u);
-}
-
-__attribute__((weak)) void aStage::stopMoveUnitFsm(bool sleep) {
-    DDON_STUB("aStage::stopMoveUnitFsm")
-    /* stub */
-}
-
-bool aStage::isPartyLoadFinish(s32 event_no) {
-    if (isDisableCreateCharacter()) {
-        return true;
-    }
-    const cEventParam* pParam = sEventManager::getInstance()->getEventParam(event_no);
-    if (pParam == nullptr) {
-        return false;
-    }
-    if ((pParam->mFlag & 8) == 0) {
-        for (u32 i = 0; i < 8; i++) {
-            cContextInstHm* p_inst = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
-            if (p_inst != nullptr) {
-                if (cContextInterface::getStageNo(p_inst, nullptr) != static_cast<aStage*>(sArea::getInstance()->getArea(2))->mTrueStageNo) {
-                    return false;
-                }
-                sPlayerManager::playerSyncLoadCoreSub(p_inst);
-                if (!cContextInterface::getPlayerLoadMgr(p_inst).isLoadFinish()) {
-                    return false;
-                }
-            }
-        }
-    }
-    return true;
-}
-
-__attribute__((weak)) void aStage::updateMoveUnit() {
-    DDON_STUB("aStage::updateMoveUnit")
-    /* stub */
-}
-
-void aStage::finishEvent() {
-    if (this->cArea::mRno0 == 10) {
-        stopMoveUnit(false);
-        if (mExecEventId > -1) {
-            stopMoveUnitOm(false, mExecEventId);
-            stopMoveUnitLight(false, mExecEventId);
-        } else {
-            if (mOldEventId > -1) {
-                stopMoveUnitOm(false, mOldEventId);
-                stopMoveUnitLight(false, mOldEventId);
-            }
-        }
-        mReqEventId = -1;
-        mExecEventId = -1;
-        mOldEventId = -1;
-        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->eventEndNotice();
-    } else {
-        if (this->cArea::mRno0 == 11) {
-            if (mbFsmEvent) {
-                if (scePthreadMutexLock(&mCs.mCSection) != 0) {
-                    abort();
-                }
-                sScenario::getInstance()->evEventFinish();
-                mbFsmEvent = false;
-                if (scePthreadMutexUnlock(&mCs.mCSection) != 0) {
-                    abort();
-                }
-            }
-            stopMoveUnitFsm(false);
-            static_cast<sCameraExt*>(sCamera::getInstance())->cancelQuakeAll();
-            mbFsmEvent = false;
-            mbFsmEventPlay = false;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->eventEndNotice();
-        }
-    }
-    mEventBusy = false;
-    sFlag::getInstance()->setFlag(4u, 7u, false, true, false);
-    sFlag::getInstance()->setFlag(4u, 8u, false, true, false);
-    sFlag::getInstance()->setFlag(4u, 5u, false, true, false);
-    sFlag::getInstance()->setFlag(4u, 6u, false, true, false);
-    sScenario::getInstance()->evEventFinish();
-    sGame::getInstance()->mDisableActionPlayer = false;
-    sUnit::getInstance()->setUnitGroupMove(57u, true);
-    static_cast<sCameraExt*>(sCamera::getInstance())->mRateFix = false;
-    if (mpStageInfo == nullptr) {
-        return;
-    }
-    if ((mpStageInfo->mFlag & 2u) == 0) {
-        return;
-    }
-    sResource::getInstance()->mForceBackGround = false;
-}
-
-__attribute__((weak)) void aStage::reqLoadEvArc(u8 fsm) {
-    DDON_STUB("aStage::reqLoadEvArc")
-    /* stub */
-}
-
-bool aStage::isLargeCamera() {
-    if (mpLargeCamera != nullptr) {
-        return mpLargeCamera->isLargeCamera();
-    } else {
-        return false;
-    }
-}
-
-bool aStage::isDisableCreateCharacter() const {
-    if (mpStageInfo != nullptr) {
-        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag >> 24) & 16) >> 4);
-    } else {
-        return false;
-    }
-}
-
-__attribute__((weak)) void aStage::setTutorialEquip() {
-    DDON_STUB("aStage::setTutorialEquip")
-    /* stub */
-}
-
 void aStage::resetTutorialEquip() {
     if (!static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
         return;
@@ -2272,78 +2810,57 @@ void aStage::resetTutorialEquip() {
     }
 }
 
-void aStage::requestWarp(s32 startPosNo, u32 type) {
-    mWarpStartPosNo = startPosNo;
-    mWarpType = static_cast<s32>(type);
-    sFlag::getInstance()->setFlag(4u, 9u, true, true, false);
-}
-
-__attribute__((weak)) void aStage::warpPlPos(u32 startPosNo) {
-    DDON_STUB("aStage::warpPlPos")
-    /* stub */
-}
-
-void aStage::loadResUnitCtrl() {
-    if ((sZoneUnitCtrl::mpInstance) == nullptr) {
+void aStage::updateCraftPawn() {
+    if (getCraftPawnCtrl() == nullptr) {
         return;
     }
-    (sZoneUnitCtrl::mpInstance)->sZoneUnitCtrl::releaseZoneUnitCtrlAll();
-    rStageInfo* p_st_info = mpStageInfo;
-    if (p_st_info == nullptr) {
-        return;
-    }
-    sZoneUnitCtrl* t0 = sZoneUnitCtrl::mpInstance;
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_OM, p_st_info->getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_OM), MtVector3::Zero);
-    sZoneUnitCtrl* t1 = sZoneUnitCtrl::getInstance();
-    t1->addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_LIGHT, p_st_info->getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_LIGHT), MtVector3::Zero);
-    sZoneUnitCtrl* t2 = sZoneUnitCtrl::getInstance();
-    t2->addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_SCRL, p_st_info->getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE_SCRL), MtVector3::Zero);
-}
-
-__attribute__((weak)) void aStage::moveLocation() {
-    DDON_STUB("aStage::moveLocation")
-    /* stub */
+    getCraftPawnCtrl()->requestUpdatePawn();
 }
 
 bool aStage::isEndCreditGUI() {
     return (mpGUICredit != nullptr) && (mpGUICredit->mResult == uGUIBase::RESULT_EXIT);
 }
 
-void aStage::setStageFeature(const CommonU32Vec& featureVec) {
-    mStageFeature[4] = 0;
-    mStageFeature[2] = 0;
-    mStageFeature[3] = 0;
-    mStageFeature[0] = 0;
-    mStageFeature[1] = 0;
-    if (featureVec.mLength != 0) {
-        u32 i = 0;
-        do {
-            if (i <= 4u) {
-                mStageFeature[i] = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(featureVec.mpArray[i]) + 8);
-            }
-            i += 1u;
-        } while (i < featureVec.mLength);
-    }
-}
-
-u32 aStage::getStageFeature(u32 idx) {
-    if (idx <= 4u) {
-        return mStageFeature[idx];
+bool aStage::isLargeCamera() {
+    if (mpLargeCamera != nullptr) {
+        return mpLargeCamera->isLargeCamera();
     } else {
-        return 0;
+        return false;
     }
 }
 
-u32 aStage::getStageFeatureNum() {
-    return static_cast<unsigned char>(((((mStageFeature[0] != 0) + (mStageFeature[1] != 0)) + (mStageFeature[2] != 0)) + (mStageFeature[3] != 0)) + (mStageFeature[4] != 0));
+cDayNightColorFogParam aStage::getColorFogPD() {
+    cDayNightColorFogParam Ret;
+    Ret.mSupplementFrame = sWeatherManager::getInstance()->getLightFogZoneChgFrame();
+    Ret.mKind = 3;
+    uStagePartsCtrl* pPtsCtrl = getStagePartsCtrl();
+    if (pPtsCtrl != nullptr && pPtsCtrl->isLightFogZone()) {
+        rStageCustomPartsEx::ColorFog* pResFogData = pPtsCtrl->getColorFog();
+        if (pResFogData != nullptr) {
+            Ret.lerp(pResFogData->mBase, pResFogData->mNight, sWeatherManager::getInstance()->getDayNightBlendRate());
+            Ret.mIsEnable = true;
+            Ret.mId = static_cast<s32>(reinterpret_cast<uintptr>(pResFogData));
+        }
+    }
+    return Ret;
 }
 
-__attribute__((weak)) void aStage::initPlantTree(rPlantTree* pRes) {
-    DDON_STUB("aStage::initPlantTree")
-    /* stub */
+rStageCustomPartsEx::HemiSphLight* aStage::getHemiSphLightPD() {
+    if (getStagePartsCtrl() != nullptr) {
+        if (getStagePartsCtrl()->isLightFogZone()) {
+            return getStagePartsCtrl()->getHemiSphLight();
+        }
+    }
+    return nullptr;
+}
+
+rStageCustomPartsEx::InfiLight* aStage::getInfiLightPD() {
+    if (getStagePartsCtrl() != nullptr) {
+        if (getStagePartsCtrl()->isLightFogZone()) {
+            return getStagePartsCtrl()->getInfiLight();
+        }
+    }
+    return nullptr;
 }
 
 bool aStage::isHouse(s32 stgNo) {
@@ -2428,49 +2945,54 @@ bool aStage::isKeepArchive() {
     return false;
 }
 
-void aStage::keepArcStage() {
-    if (mpStageInfo == nullptr || (mpStageInfo->mFlag & 2) == 0 || !isHouse(mGuardData.mJmpStageNo)) {
-        return;
-    }
-    if (mArcTicket != sArchiveManager::INVALID_TICKET) {
-        for (u32 i = 0; i < mArcTicket->mNum; i++) {
-            if (mArcTicket->getArcTag(i) == rArchiveListArray::convTagId("st0100")) {
-                sGame::getInstance()->keepArc(mArcTicket->getArcPtr(i));
-                break;
+void aStage::setStageFeature(const CommonU32Vec& featureVec) {
+    mStageFeature[4] = 0;
+    mStageFeature[2] = 0;
+    mStageFeature[3] = 0;
+    mStageFeature[0] = 0;
+    mStageFeature[1] = 0;
+    if (featureVec.mLength != 0) {
+        u32 i = 0;
+        do {
+            if (i <= 4u) {
+                mStageFeature[i] = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(featureVec.mpArray[i]) + 8);
             }
-        }
+            i += 1u;
+        } while (i < featureVec.mLength);
     }
-    sGame::getInstance()->keepArcGUI();
-    sGame::getInstance()->keepArcTex();
-    sGame::getInstance()->keepArcOm();
 }
 
-void aStage::releaseKeepStage() {
-    if (!isReleaseArchive()) {
-        return;
-    }
-    if (mArcTicket != sArchiveManager::INVALID_TICKET) {
-        for (u32 i = 0; i < mArcTicket->mNum; i++) {
-            if (mArcTicket->getArcTag(i) == rArchiveListArray::convTagId("st0100")) {
-                sGame::getInstance()->releaseKeepArc(mArcTicket->getArcPtr(i));
-                break;
-            }
-        }
-    }
-    sGame::getInstance()->releaseKeepGUI();
-    sGame::getInstance()->releaseKeepTex();
-    sGame::getInstance()->releaseKeepOm();
+u32 aStage::getStageFeatureNum() {
+    return static_cast<unsigned char>(((((mStageFeature[0] != 0) + (mStageFeature[1] != 0)) + (mStageFeature[2] != 0)) + (mStageFeature[3] != 0)) + (mStageFeature[4] != 0));
 }
 
-inline aStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+u32 aStage::getStageFeature(u32 idx) {
+    if (idx <= 4u) {
+        return mStageFeature[idx];
+    } else {
+        return 0;
+    }
+}
 
-aStage::MyDTI aStage::DTI("aStage", &::cArea::DTI, 976ul, 0u, 0u);
+const MtDTI& aStage::getDTI() const {
+    return aStage::DTI;
+}
 
-MtObject* aStage::MyDTI::newInstance() const {
-    return new (16u) aStage;
+bool aStage::isRnoMain() {
+    return this->cArea::mRno0 == 1;
+}
+
+bool aStage::isRno0MainRno1Main() {
+    if (static_cast<unsigned char>(this->cArea::mRno) == 1) {
+        return (this->cArea::mRno & 0xFF00u) == 256;
+    } else {
+        return false;
+    }
 }
 
 template MtTypedArray<cOmTreeControl>::~MtTypedArray();
 
 template const char* MtStringEx<64>::format(const char*, ...);
+
+template sItemManager::stRequest* sItemManager::cItemBag::changeJobReq<aStage>(sItemManager::cChangeJob*, void(aStage::*)(void*), void*);
 

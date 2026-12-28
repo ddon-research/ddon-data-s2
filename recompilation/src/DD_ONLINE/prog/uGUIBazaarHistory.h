@@ -183,6 +183,14 @@ inline uGUIBazaarHistory::cItemHistory::cItemHistory() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MT_CTSTR uGUIBazaarHistory::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline MT_CTSTR uGUIBazaarHistory::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
 inline MtAllocator* uGUIBazaarHistory::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarHistory::DTI);
 }

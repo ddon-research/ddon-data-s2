@@ -192,7 +192,7 @@ namespace via {
                 static MtAllocator* getAllocator();
                 static void setAllocator(u32);
                 static void* operator new(size_t sz, u32 align);
-                static void* operator new[](size_t sz, u32 align);
+                static void* operator new[](size_t sz, u32 align = 16);
                 static void* operator new(size_t sz, void* p_addr);
                 static void* operator new[](size_t sz, void* p_addr);
                 static void operator delete(void* p_addr);
@@ -279,8 +279,32 @@ inline via::module::http_patch::ParallelsFileData::ParallelsFileData() : no(0xFF
     memset(binary_hash, 0, sizeof(binary_hash));
 }
 
+inline void via::module::http_patch::ParallelsFileData::copy(const via::module::http_patch::ParallelsFileData& param) {
+    no = param.no;
+    file_version = param.file_version;
+    hash = param.hash;
+    file_size = param.file_size;
+    memcpy(binary_hash, param.binary_hash, sizeof(binary_hash));
+    attribute = param.attribute;
+    boot = param.boot;
+    redownload = param.redownload;
+    name = param.name;
+    path = param.path;
+    split_file = param.split_file;
+}
+
+__attribute__((used)) inline void via::module::http_patch::ParallelsFileData::operator delete[](void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
+}
+
 inline void* via::module::http_patch::ParallelsFileData::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline const via::module::http_patch::ParallelsFileData& via::module::http_patch::ParallelsFileData::operator=(const via::module::http_patch::ParallelsFileData& param) {
+    copy(param);
+    return *this;
 }
 
 inline MtAllocator* via::module::http_patch::ParallelsFileData::getAllocator() {

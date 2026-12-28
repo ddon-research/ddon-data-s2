@@ -18,8 +18,16 @@
 extern template __attribute__((noinline)) void rTbl2<cFurnitureData>::allocData(unsigned int);
 #endif
 
-const MtDTI& cFurnitureData::getDTI() const {
-    return cFurnitureData::DTI;
+inline cFurnitureData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFurnitureData::MyDTI cFurnitureData::DTI("cFurnitureData", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rFurnitureData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFurnitureData::MyDTI rFurnitureData::DTI("rFurnitureData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cFurnitureData::MyDTI::newInstance() const {
+    return new (16u) cFurnitureData;
 }
 
 cFurnitureData::~cFurnitureData() {
@@ -31,16 +39,8 @@ void cFurnitureData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAngle", &mAngle, 0u, 0u);
 }
 
-inline cFurnitureData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFurnitureData::MyDTI cFurnitureData::DTI("cFurnitureData", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cFurnitureData::MyDTI::newInstance() const {
-    return new (16u) cFurnitureData;
-}
-
-const MtDTI& rFurnitureData::getDTI() const {
-    return rFurnitureData::DTI;
+MtObject* rFurnitureData::MyDTI::newInstance() const {
+    return new (16u) rFurnitureData;
 }
 
 bool rFurnitureData::loadData(MtDataReader& in, cFurnitureData* pData) {
@@ -52,14 +52,6 @@ bool rFurnitureData::loadData(MtDataReader& in, cFurnitureData* pData) {
     } else {
         return false;
     }
-}
-
-MT_CTSTR rFurnitureData::getExt() const {
-    return "fnd";
-}
-
-u32 rFurnitureData::getDataVersion() const {
-    return 4;
 }
 
 bool rFurnitureData::load(MtStream& in) {
@@ -111,12 +103,20 @@ cFurnitureData* rFurnitureData::searchOmId(u32 omId) {
     return v2_0;
 }
 
-inline rFurnitureData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cFurnitureData::getDTI() const {
+    return cFurnitureData::DTI;
+}
 
-rFurnitureData::MyDTI rFurnitureData::DTI("rFurnitureData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+const MtDTI& rFurnitureData::getDTI() const {
+    return rFurnitureData::DTI;
+}
 
-MtObject* rFurnitureData::MyDTI::newInstance() const {
-    return new (16u) rFurnitureData;
+MT_CTSTR rFurnitureData::getExt() const {
+    return "fnd";
+}
+
+u32 rFurnitureData::getDataVersion() const {
+    return 4;
 }
 
 template cFurnitureData* rTbl2<cFurnitureData>::getData(unsigned int);

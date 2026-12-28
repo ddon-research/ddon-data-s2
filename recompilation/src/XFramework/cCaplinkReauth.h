@@ -136,6 +136,10 @@ inline void nCaplink::ReauthReqCtx::setUniqueId(MT_CTSTR unique_id) {
     mUniqueId = unique_id;
 }
 
+inline nCaplink::ReauthReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
 inline void* nCaplink::ReauthReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ReauthReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ReauthReqCtx::DTI.::MtDTI::mID);
 }

@@ -123,6 +123,14 @@ inline void* cTalkStateOrbPlPowerUp::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "aStage.h"
+#include "../../XFramework/sArea.h"
+
+inline void cTalkStateOrbPlPowerUp::requestPowerUpCamera() {
+    if (sArea::getInstance()->getArea(2) != nullptr) {
+        static_cast<aStage*>(sArea::getInstance()->getArea(2))->requestCameraEvt(28, nullptr);
+    }
+}
 
 inline MtAllocator* cTalkStateOrbPlPowerUp::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStateOrbPlPowerUp::DTI);

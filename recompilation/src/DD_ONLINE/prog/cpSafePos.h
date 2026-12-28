@@ -118,6 +118,17 @@ inline void cpSafePos::initPos(const MtVector3& clearPos) {
     }
 }
 
+inline void cpSafePos::updateSafePos(const MtVector3& pos) {
+    for (s32 i = 59; i > 0; --i) {
+        mPosHistory[i] = mPosHistory[i - 1];
+    }
+    mPosHistory[0] = pos;
+    if (mpModel->isMaster()) {
+        cContextInterface context = mpModel->getContextInterface();
+        context.setLastSafePos(mPosHistory[0]);
+    }
+}
+
 inline MtAllocator* cpSafePos::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpSafePos::DTI);
 }

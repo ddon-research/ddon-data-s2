@@ -142,8 +142,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCharacter::getDTI() const {
-    return uCharacter::DTI;
+inline uCharacter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCharacter::MyDTI uCharacter::DTI("uCharacter", &::uDDOModel::DTI, 9824ul, 0u, 0u);
+
+MtObject* uCharacter::MyDTI::newInstance() const {
+    return new (16u) uCharacter;
 }
 
 uCharacter::uCharacter() {
@@ -213,71 +217,121 @@ uCharacter::~uCharacter() {
     }
 }
 
-__attribute__((weak)) void uCharacter::setup() {
-    DDON_STUB("uCharacter::setup")
+__attribute__((weak)) void uCharacter::createComponent() {
+    DDON_STUB("uCharacter::createComponent")
     /* stub */
 }
 
-void uCharacter::move() {
-    this->uDDOModel::move();
-}
-
-void uCharacter::sync() {
-    this->uDDOModel::sync();
-}
-
-void uCharacter::moveAfter() {
-    if (mpHugeble != nullptr) {
-        mpHugeble->moveHugeble();
-    }
-    this->uDDOModel::moveAfter();
-    if (mpJointEx2 != nullptr) {
-        mpJointEx2->update();
-    }
-    checkWarpCheat();
-}
-
-void uCharacter::kill() {
-    this->uDDOModel::kill();
-    cpLockOn* p_lockon = static_cast<cpLockOn*>(mComponentMgr.getRootComponent()->find(cpLockOn::DTI, true, true));
-    if (p_lockon == nullptr) {
-        return;
-    }
-    p_lockon->unregister();
-}
-
-void uCharacter::updatePtr() {
-    this->uDDOModel::updatePtr();
-    if (mpGUIGaugeNpc != nullptr) {
-        if (!mpGUIGaugeNpc->isEnable()) {
-            mpGUIGaugeNpc = nullptr;
+void uCharacter::setupComponentPtr() {
+    this->uDDOModel::setupComponentPtr();
+    mpAltitudeFallCtrl = static_cast<cpAltitudeFallCtrl*>(mComponentMgr.getRootComponent()->find(cpAltitudeFallCtrl::DTI, true, true));
+    mpEfcFootSmoke = static_cast<cpEfcFootSmoke*>(mComponentMgr.getRootComponent()->find(cpEfcFootSmoke::DTI, true, true));
+    mpEfcWeaponAfterimage = static_cast<cpEfcWeaponAfterimage*>(mComponentMgr.getRootComponent()->find(cpEfcWeaponAfterimage::DTI, true, true));
+    mpEfcTouchDownSmoke = static_cast<cpEfcTouchDownSmoke*>(mComponentMgr.getRootComponent()->find(cpEfcTouchDownSmoke::DTI, true, true));
+    mpEfcSequenceGeneral = static_cast<cpEfcSequenceGeneral*>(mComponentMgr.getRootComponent()->find(cpEfcSequenceGeneral::DTI, true, true));
+    mpIKCtrl = static_cast<cpIKCtrl*>(mComponentMgr.getRootComponent()->find(cpIKCtrl::DTI, true, true));
+    mpHeadCtrl = static_cast<cpHeadCtrl*>(mComponentMgr.getRootComponent()->find(cpHeadCtrl::DTI, true, true));
+    mpLegCtrl = static_cast<cpLegCtrl*>(mComponentMgr.getRootComponent()->find(cpLegCtrl::DTI, true, true));
+    mpShakeCtrl = static_cast<cpShakeCtrl*>(mComponentMgr.getRootComponent()->find(cpShakeCtrl::DTI, true, true));
+    mpJointOrder = static_cast<cpJointOrder*>(mComponentMgr.getRootComponent()->find(cpJointOrder::DTI, true, true));
+    mpReturnTerritory = static_cast<cpReturnTerritory*>(mComponentMgr.getRootComponent()->find(cpReturnTerritory::DTI, true, true));
+    mpVibration = static_cast<cpVibration*>(mComponentMgr.getRootComponent()->find(cpVibration::DTI, true, true));
+    mpAIPawnEmChecker = static_cast<cpAIPawnEmChecker*>(mComponentMgr.getRootComponent()->find(cpAIPawnEmChecker::DTI, true, true));
+    mpTinyChain = static_cast<cpTinyChain*>(mComponentMgr.getRootComponent()->find(cpTinyChain::DTI, true, true));
+    mpJointEx2 = static_cast<cpJointEx2*>(mComponentMgr.getRootComponent()->find(cpJointEx2::DTI, true, true));
+    if (mpShakeCtrl != nullptr) {
+        if (mpIKCtrl != nullptr) {
+            mpShakeCtrl->mpIKCtrl = mpIKCtrl;
         }
     }
-    if (mpGUIGaugeEnemy == nullptr) {
+    if (mpLegCtrl == nullptr) {
         return;
     }
-    if (mpGUIGaugeEnemy->isEnable()) {
+    if (mpIKCtrl == nullptr) {
         return;
     }
-    mpGUIGaugeEnemy = nullptr;
+    mpLegCtrl->mpIKCtrl = mpIKCtrl;
 }
 
-void uCharacter::setParent(uCoord* pparent, s32 parent_no) {
-    mpParent = pparent;
-    mParentNo = parent_no;
-    setMoveVelAverage(0.0f);
-    setMoveVelAveInter(0.0f);
-    setCheatCheckOldPos(getWorldPos());
+void uCharacter::setup() {
+    if (mGuardComponent.mpStateAction != nullptr) {
+        getStateLivePtr()->addState(cState::STATE_ALIVE, &cStateLiveAlive::DTI);
+        getStateLivePtr()->addState(cState::STATE_INJURED, &cStateLiveInjured::DTI);
+        getStateLivePtr()->addState(cState::STATE_LOST, &cStateLiveLost::DTI);
+        getStateLivePtr()->addState(cState::STATE_LOST_END, &cStateLiveLostEnd::DTI);
+        getStateLivePtr()->addState(cState::STATE_RETURN_TERRITORY, &cStateLiveReturnTerritory::DTI);
+    }
+    uDDOModel::setup();
+    initObjCollision();
+    initScrCollision();
+    cpSequenceCtrl* pSeqCtrl = static_cast<cpSequenceCtrl*>(mComponentMgr.find(cpSequenceCtrl::DTI, true));
+    if (pSeqCtrl != nullptr) {
+        initEfcSequence(pSeqCtrl);
+    }
+    uDDOModel::callbackMoveBegin.add(this, &uCharacter::callbackMoveBegin, "");
+    uDDOModel::before.add(this, &uCharacter::before, "");
+    uDDOModel::update.add(this, &uCharacter::update, "");
+    uDDOModel::checkAction.add(this, &uCharacter::checkAction, "");
+    uDDOModel::updateMotion.add(this, &uCharacter::updateMotion, "");
+    uDDOModel::updatePosition.add(this, &uCharacter::updatePosition, "");
+    uDDOModel::after.add(this, &uCharacter::after, "");
+    if (getActMgrPtr() != nullptr) {
+        getActMgrPtr()->setState.add(getStateActionPtr(), &cpStateManager::setState, "");
+        getActMgrPtr()->callbackEndAction.add(this, &uCharacter::callbackEndAction, "");
+    }
+    if (getStateActionPtr() != nullptr) {
+        getStateActionPtr()->addState(cState::STATE_CLUTCH, &cStateActClutch::DTI);
+        getStateActionPtr()->addState(cState::STATE_CATCH, &cStateActCatch::DTI);
+        getStateActionPtr()->addState(cState::STATE_CLUTCHED, &cStateActClutched::DTI);
+        getStateActionPtr()->addState(cState::STATE_CAUGHT, &cStateActCaught::DTI);
+    }
+    if (mpAltitudeFallCtrl != nullptr) {
+        mpAltitudeFallCtrl->callbackAltitudeFall.add(this, &uCharacter::callbackAltitudeFall, "");
+        mpAltitudeFallCtrl->callbackAltitudeFallLand.add(this, &uCharacter::callbackAltitudeFallLand, "");
+    }
+    if (getCatchCtrlPtr() != nullptr) {
+        getCatchCtrlPtr()->callbackSetCaught.add(this, &uCharacter::callbackSetCaught, "");
+    }
+    if (mpReturnTerritory != nullptr) {
+        mpReturnTerritory->setHomePoint();
+    }
+    setCheatCheckOldPos(mPos);
 }
 
-void uCharacter::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    this->uDDOModel::applyWorldOffset(offset, absolute_offset);
-    const f32 t0 = offset.y;
-    const f32 t1 = offset.z;
-    mCheatCheckOldPos.x = mCheatCheckOldPos.x + offset.x;
-    mCheatCheckOldPos.y = mCheatCheckOldPos.y + t0;
-    mCheatCheckOldPos.z = mCheatCheckOldPos.z + t1;
-    mCheatCheckOldPos.pad_ = 0.0f;
+void uCharacter::initObjCollision() {
+    if (getObjCollisionPtr() == nullptr) {
+        return;
+    }
+    if (getSequenceCtrlPtr() == nullptr) {
+        return;
+    }
+    getSequenceCtrlPtr()->callbackSequenceTrigger.cDelegateCore<void, void (MtObject::*)(cpSequenceCtrl *, unsigned int, unsigned int, unsigned short)>::add(static_cast<MtObject*>(getObjCollisionPtr()), &::cpObjCollisionBase::callbackSequenceTrigger, "");
+    getSequenceCtrlPtr()->callbackSequenceRelease.cDelegateCore<void, void (MtObject::*)(cpSequenceCtrl *, unsigned int, unsigned int, unsigned short)>::add(static_cast<MtObject*>(getObjCollisionPtr()), &::cpObjCollisionBase::callbackSequenceRelease, "");
+    getSequenceCtrlPtr()->setupSequenceCallback(nSequence::SEQ_CALLBACK_COL_TRG, cpSequenceCtrl::CHECK_TRIGGER, MOT_BASE, 0u, 0u, 29u);
+    getSequenceCtrlPtr()->setupSequenceCallback(nSequence::SEQ_CALLBACK_COL_REL, cpSequenceCtrl::CHECK_RELEASE, MOT_BASE, 0u, 0u, 29u);
+    callbackSetMotion.cDelegateCore<void, void (MtObject::*)(unsigned int, unsigned int, float, float, float, unsigned int)>::add(static_cast<MtObject*>(getObjCollisionPtr()), &::cpObjCollisionBase::callbackSetMotion, "");
+}
+
+void uCharacter::initScrCollision() {
+    if (getScrCollisionPtr() == nullptr) {
+        return;
+    }
+    getScrCollisionPtr()->callbackHitLand.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::uCharacter::callbackHitLand, "");
+    getScrCollisionPtr()->callbackFall.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::uCharacter::callbackFall, "");
+}
+
+void uCharacter::initEfcSequence(cpSequenceCtrl* pSeqCtrl) {
+    pSeqCtrl->callbackSequenceTrigger.add(mpEfcFootSmoke, &cpEfcFootSmoke::callbackSequenceTrigger, "");
+    pSeqCtrl->callbackSequenceTrigger.add(mpEfcWeaponAfterimage, &cpEfcWeaponAfterimage::callbackSequenceTrigger, "");
+    pSeqCtrl->callbackSequenceRelease.add(mpEfcWeaponAfterimage, &cpEfcWeaponAfterimage::callbackSequenceRelease, "");
+    pSeqCtrl->callbackSequenceTrigger.add(mpEfcTouchDownSmoke, &cpEfcTouchDownSmoke::callbackSequenceTrigger, "");
+    pSeqCtrl->callbackSequenceTrigger.add(mpEfcSequenceGeneral, &cpEfcSequenceGeneral::callbackSequenceTrigger, "");
+    pSeqCtrl->callbackSequenceRelease.add(mpEfcSequenceGeneral, &cpEfcSequenceGeneral::callbackSequenceRelease, "");
+    pSeqCtrl->setupSequenceCallback(nSequence::SEQ_CALLBACK_EFF_MOT_BASE_TRG, cpSequenceCtrl::CHECK_TRIGGER, MOT_BASE, 2, 0, 15);
+    pSeqCtrl->setupSequenceCallback(nSequence::SEQ_CALLBACK_EFF_MOT_BASE_REL, cpSequenceCtrl::CHECK_RELEASE, MOT_BASE, 2, 0, 15);
+    pSeqCtrl->setupSequenceCallback(nSequence::SEQ_CALLBACK_EFF_MOT_BLEND_1_TRG, cpSequenceCtrl::CHECK_TRIGGER, MOT_BLEND1, 2, 0, 15);
+    callbackSetMotion.add(mpEfcWeaponAfterimage, &cpEfcWeaponAfterimage::callbackSetMotion, "");
+    callbackSetMotion.add(mpEfcSequenceGeneral, &cpEfcSequenceGeneral::callbackSetMotion, "");
 }
 
 void uCharacter::callbackMoveBegin() {
@@ -314,10 +368,6 @@ __attribute__((weak)) void uCharacter::checkAction() {
     /* stub */
 }
 
-u32 uCharacter::actionConvert(u32 actNo) {
-    return actNo;
-}
-
 void uCharacter::updateMotion() {
     if (this->uDDOModel::mIsHuman) {
         if (getMotionNo(0u) == 0xFFFF) {
@@ -333,21 +383,6 @@ void uCharacter::updateMotion() {
         return;
     }
     mpMotionRate->loadMotionSpeed(static_cast<uDDOModel*>(this));
-}
-
-void uCharacter::updateMatrix() {
-    if (mpIKCtrl != nullptr) {
-        mpIKCtrl->updateIKHandle();
-    }
-    updateLocalMatrix();
-    updateWorldMatrix();
-}
-
-void uCharacter::callbackUpdateAfter() {
-    if (mpVibration == nullptr) {
-        return;
-    }
-    mpVibration->updateSequence();
 }
 
 void uCharacter::updatePosition() {
@@ -432,71 +467,6 @@ void uCharacter::after() {
     }
 }
 
-void uCharacter::moveMotionEx() {
-    if (mpModel == nullptr || mBlendNum == 0) {
-        return;
-    }
-    const u32 blendNum = mBlendNum;
-    for (u32 i = 0; i != blendNum; i++) {
-        if (mMotion[i].mState & Motion::S_SETUP) {
-            setupMotion();
-            break;
-        }
-    }
-    u32 attr = 0;
-    for (u32 i = 0; i != blendNum; i++) {
-        attr |= mMotion[i].getAttr();
-    }
-    mMotionCalcFlag = (mMotionCalcFlag & 0xff000000) | (attr & 0x00ffffff);
-    mMotionCalcFlag |= mMotionInterpolateAttr & 0x00ffffff;
-    mFlgMotionStopOld = mFlgMotionStop;
-    if (mIsHitStopSlow && mIsHitStopAttacker && mHitStopRno == 1 && getDeltaTime() == 0.0f) {
-        mFlgMotionStop = true;
-    } else if (isObjStatus(nDDOModel::SEQ_OST_FREE01)) {
-        mFlgMotionStop = true;
-    } else {
-        mFlgMotionStop = false;
-    }
-    updateMotionParamEx();
-    updateFrame();
-}
-
-__attribute__((weak)) void uCharacter::createComponent() {
-    DDON_STUB("uCharacter::createComponent")
-    /* stub */
-}
-
-void uCharacter::setupComponentPtr() {
-    this->uDDOModel::setupComponentPtr();
-    mpAltitudeFallCtrl = static_cast<cpAltitudeFallCtrl*>(mComponentMgr.getRootComponent()->find(cpAltitudeFallCtrl::DTI, true, true));
-    mpEfcFootSmoke = static_cast<cpEfcFootSmoke*>(mComponentMgr.getRootComponent()->find(cpEfcFootSmoke::DTI, true, true));
-    mpEfcWeaponAfterimage = static_cast<cpEfcWeaponAfterimage*>(mComponentMgr.getRootComponent()->find(cpEfcWeaponAfterimage::DTI, true, true));
-    mpEfcTouchDownSmoke = static_cast<cpEfcTouchDownSmoke*>(mComponentMgr.getRootComponent()->find(cpEfcTouchDownSmoke::DTI, true, true));
-    mpEfcSequenceGeneral = static_cast<cpEfcSequenceGeneral*>(mComponentMgr.getRootComponent()->find(cpEfcSequenceGeneral::DTI, true, true));
-    mpIKCtrl = static_cast<cpIKCtrl*>(mComponentMgr.getRootComponent()->find(cpIKCtrl::DTI, true, true));
-    mpHeadCtrl = static_cast<cpHeadCtrl*>(mComponentMgr.getRootComponent()->find(cpHeadCtrl::DTI, true, true));
-    mpLegCtrl = static_cast<cpLegCtrl*>(mComponentMgr.getRootComponent()->find(cpLegCtrl::DTI, true, true));
-    mpShakeCtrl = static_cast<cpShakeCtrl*>(mComponentMgr.getRootComponent()->find(cpShakeCtrl::DTI, true, true));
-    mpJointOrder = static_cast<cpJointOrder*>(mComponentMgr.getRootComponent()->find(cpJointOrder::DTI, true, true));
-    mpReturnTerritory = static_cast<cpReturnTerritory*>(mComponentMgr.getRootComponent()->find(cpReturnTerritory::DTI, true, true));
-    mpVibration = static_cast<cpVibration*>(mComponentMgr.getRootComponent()->find(cpVibration::DTI, true, true));
-    mpAIPawnEmChecker = static_cast<cpAIPawnEmChecker*>(mComponentMgr.getRootComponent()->find(cpAIPawnEmChecker::DTI, true, true));
-    mpTinyChain = static_cast<cpTinyChain*>(mComponentMgr.getRootComponent()->find(cpTinyChain::DTI, true, true));
-    mpJointEx2 = static_cast<cpJointEx2*>(mComponentMgr.getRootComponent()->find(cpJointEx2::DTI, true, true));
-    if (mpShakeCtrl != nullptr) {
-        if (mpIKCtrl != nullptr) {
-            mpShakeCtrl->mpIKCtrl = mpIKCtrl;
-        }
-    }
-    if (mpLegCtrl == nullptr) {
-        return;
-    }
-    if (mpIKCtrl == nullptr) {
-        return;
-    }
-    mpLegCtrl->mpIKCtrl = mpIKCtrl;
-}
-
 void uCharacter::setupActPreInit() {
     if (mGuardComponent.mpActMgr == nullptr) {
         return;
@@ -531,6 +501,336 @@ void uCharacter::setupContextCondition(bool recvFlag) {
 
 void uCharacter::setupContextTarget(bool recvFlag) {
     this->uDDOModel::setupContextTarget(recvFlag);
+}
+
+void uCharacter::move() {
+    this->uDDOModel::move();
+}
+
+void uCharacter::sync() {
+    this->uDDOModel::sync();
+}
+
+void uCharacter::moveAfter() {
+    if (mpHugeble != nullptr) {
+        mpHugeble->moveHugeble();
+    }
+    this->uDDOModel::moveAfter();
+    if (mpJointEx2 != nullptr) {
+        mpJointEx2->update();
+    }
+    checkWarpCheat();
+}
+
+void uCharacter::checkWarpCheat() {
+    if (!isMaster()) {
+        return;
+    }
+    if (mpParent != nullptr) {
+        return;
+    }
+    if (sArea::getInstance()->getArea(2) != nullptr && static_cast<aStage*>(sArea::getInstance()->getArea(2))->isEventBusy()) {
+        return;
+    }
+    
+    f32 inter = mMoveVelAveInter + sMain::getInstance()->getDeltaTime();
+    setMoveVelAveInter(inter);
+    
+    if (inter > 0.0f) {
+        MtVector3 addVel = MtVector3::Zero;
+        MtVector3 old = mCheatCheckOldPos;
+        MtVector3 movVel = mPos - old;
+        if (sMain::getInstance()->getDeltaTime() < 0.01f) {
+            return;
+        }
+    
+        addVel = movVel * (1.0f / sMain::getInstance()->getDeltaTime());
+    
+        f32 aveTotal = mMoveVelAverage + addVel.length();
+        setMoveVelAverage(aveTotal);
+    
+        if (inter >= 30.0f) {
+            f32 ave = aveTotal / (sMain::getInstance()->getFps() * (sMain::getInstance()->getMaxFps() / sMain::getInstance()->getFps()));
+            if (isPlayer() || isPawn()) {
+                if (ave >= static_cast<f32>(sPlayerManager::getInstance()->mPlWarpLength)) {
+                    u32 num = sPlayerManager::getInstance()->mWarpCheatCntHm;
+                    sPlayerManager::getInstance()->setWarpCheatCntHm(num + 1);
+                    setMoveVelAverage(0.0f);
+                    setMoveVelAveInter(0.0f);
+                }
+            } else {
+                if (ave >= static_cast<f32>(sPlayerManager::getInstance()->mPlWarpLength)) {
+                    bool isPass = false;
+                    if (isEnemy()) {
+                        uEnemy* pEm = static_cast<uEnemy*>(this);
+                        switch (pEm->getEnemyID()) {
+                        case 0x20402:
+                        case 0x20500:
+                        case 0x21002:
+                        case 0x22000:
+                        case 0x71300:
+                        case 0x80100:
+                        case 0x80300:
+                        case 0x80400:
+                            isPass = true;
+                            break;
+                        default:
+                            break;
+                        }
+                    }
+                    if (!isPass) {
+                        u32 num = sPlayerManager::getInstance()->mWarpCheatCntEm;
+                        sPlayerManager::getInstance()->setWarpCheatCntEm(num + 1);
+                        setMoveVelAverage(0.0f);
+                        setMoveVelAveInter(0.0f);
+                    }
+                }
+            }
+            setMoveVelAverage(0.0f);
+            setMoveVelAveInter(0.0f);
+        }
+    
+        setCheatCheckOldPos(mPos);
+    }
+}
+
+void uCharacter::kill() {
+    this->uDDOModel::kill();
+    cpLockOn* p_lockon = static_cast<cpLockOn*>(mComponentMgr.getRootComponent()->find(cpLockOn::DTI, true, true));
+    if (p_lockon == nullptr) {
+        return;
+    }
+    p_lockon->unregister();
+}
+
+void uCharacter::updatePtr() {
+    this->uDDOModel::updatePtr();
+    if (mpGUIGaugeNpc != nullptr) {
+        if (!mpGUIGaugeNpc->isEnable()) {
+            mpGUIGaugeNpc = nullptr;
+        }
+    }
+    if (mpGUIGaugeEnemy == nullptr) {
+        return;
+    }
+    if (mpGUIGaugeEnemy->isEnable()) {
+        return;
+    }
+    mpGUIGaugeEnemy = nullptr;
+}
+
+void uCharacter::setParent(uCoord* pparent, s32 parent_no) {
+    mpParent = pparent;
+    mParentNo = parent_no;
+    setMoveVelAverage(0.0f);
+    setMoveVelAveInter(0.0f);
+    setCheatCheckOldPos(getWorldPos());
+}
+
+void uCharacter::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    this->uDDOModel::applyWorldOffset(offset, absolute_offset);
+    const f32 t0 = offset.y;
+    const f32 t1 = offset.z;
+    mCheatCheckOldPos.x = mCheatCheckOldPos.x + offset.x;
+    mCheatCheckOldPos.y = mCheatCheckOldPos.y + t0;
+    mCheatCheckOldPos.z = mCheatCheckOldPos.z + t1;
+    mCheatCheckOldPos.pad_ = 0.0f;
+}
+
+void uCharacter::updateObjStatus() {
+    u32 seq = mMotion[MOT_BASE].getSequence(1);
+    if (seq & (1 << nDDOModel::SEQ_OST_NO_LAND)) {
+        mObjStatus |= 1;
+    }
+    if (seq & (1 << nDDOModel::SEQ_OST_NO_AIR)) {
+        mObjStatus |= 2;
+    }
+    updateOSTFree(seq, nDDOModel::SEQ_OST_NO_FREE00);
+    updateOSTFree(seq, nDDOModel::SEQ_OST_NO_FREE01);
+    updateOSTFree(seq, nDDOModel::SEQ_OST_NO_FREE02);
+    updateOSTFree(seq, nDDOModel::SEQ_OST_NO_FREE03);
+    updateOSTFree(seq, nDDOModel::SEQ_OST_NO_FREE04);
+    u64 errOst = 3;
+    if ((mObjStatus & errOst) == errOst) {
+        mObjStatus &= ~u64(2);
+    }
+}
+
+f32 uCharacter::getActRotateSpeed(u32 actNo) {
+    if (getActMgrPtr() == nullptr) {
+        return -1.0f;
+    }
+    const cActParam* pActParam = getActMgrPtr()->getActParam(actNo);
+    if (pActParam == nullptr) {
+        return -1.0f;
+    }
+    if (pActParam->getRotSpeed() > 0.0f) {
+        return pActParam->getRotSpeed() * 0.0174532942f;
+    }
+    return pActParam->getRotSpeed();
+}
+
+void uCharacter::callbackUpdateAfter() {
+    if (mpVibration == nullptr) {
+        return;
+    }
+    mpVibration->updateSequence();
+}
+
+void uCharacter::moveMotionEx() {
+    if (mpModel == nullptr || mBlendNum == 0) {
+        return;
+    }
+    const u32 blendNum = mBlendNum;
+    for (u32 i = 0; i != blendNum; i++) {
+        if (mMotion[i].mState & Motion::S_SETUP) {
+            setupMotion();
+            break;
+        }
+    }
+    u32 attr = 0;
+    for (u32 i = 0; i != blendNum; i++) {
+        attr |= mMotion[i].getAttr();
+    }
+    mMotionCalcFlag = (mMotionCalcFlag & 0xff000000) | (attr & 0x00ffffff);
+    mMotionCalcFlag |= mMotionInterpolateAttr & 0x00ffffff;
+    mFlgMotionStopOld = mFlgMotionStop;
+    if (mIsHitStopSlow && mIsHitStopAttacker && mHitStopRno == 1 && getDeltaTime() == 0.0f) {
+        mFlgMotionStop = true;
+    } else if (isObjStatus(nDDOModel::SEQ_OST_FREE01)) {
+        mFlgMotionStop = true;
+    } else {
+        mFlgMotionStop = false;
+    }
+    updateMotionParamEx();
+    updateFrame();
+}
+
+void uCharacter::updateMotionParamEx() {
+    if ((mMotionCalcFlag & 0x20000000u) != 0) {
+        if (!mFlgMotionStopOld) {
+            updateMotionFrame();
+        }
+        updateMotionNullParam();
+        if (mJointNum != 0) {
+            if ((mMotion[0].mAttr & 512u) == 0) {
+                if ((mMotionCalcFlag & 0x82004140u) != 0) {
+                    updateMotionJointParamEx();
+                } else {
+                    updateMotionJointParam();
+                }
+            }
+        }
+    } else {
+        if (isInterpolating()) {
+            initJointLocalMatrix();
+        }
+    }
+}
+
+void uCharacter::calcWorldMatrix(u32 mode, bool debug_disp, MtColor col) {
+    this->uCoord::updateLocalMatrix();
+    this->uBaseModel::updateWorldMatrix();
+    updateJointWorldMatrix(mJointDepthTable, mJointNum, 0u);
+}
+
+void uCharacter::updateWorldMatrix() {
+    calcWorldMatrix(0, false, MtColor::Green);
+    if (!isDraw()) {
+        mMotionBlurSetup = 2;
+    }
+    if (mpModel != nullptr) {
+        mModelStatus |= S_JOINT_READY;
+    }
+    uModel::updateBoundary();
+}
+
+void uCharacter::updateJointWorldMatrixEx(const u8* jointTable, const u32 jointNum, const u32 updateWorldMode) {
+    if (!jointTable || !jointNum) {
+        return;
+    }
+    bool adjust_ok = true;
+    if (mDDOModelFlag & 0x100) {
+        uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+        MtSphere sp;
+        if (pCam && mBoundingSphere.r < 500.0f) {
+            MtVector3 dir(getWorldPos().x, getWorldPos().y, getWorldPos().z);
+            f32 dist;
+            MtVector3 pos = dir.transformCoord(pCam->getViewMat());
+            f32 far_dist = 10000.0f;
+            f32 behind_dist = 100.0f;
+            if ((pos.z < -far_dist) | (pos.z > behind_dist)) {
+                adjust_ok = false;
+            }
+        }
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+            if (static_cast<sAreaExt*>(sArea::getInstance())->getArea(2)) {
+                if (static_cast<aStage*>(static_cast<sAreaExt*>(sArea::getInstance())->getArea(2))->isFsmEventPlay()) {
+                    adjust_ok = true;
+                }
+            }
+        }
+    }
+    const bool ConstraintEnable = !(updateWorldMode & UPDWM_DISABLE_CONSTRAINT) && (mMotionCalcFlag & Motion::A_MODE_CONSTRAINT);
+    const bool PreUpdate = (updateWorldMode & UPDWM_PRE_UPDATE) != 0;
+    if (mUpdateJointDependencyReq) {
+        calcJointDependency();
+        mUpdateJointDependencyReq = false;
+    }
+    const u32 attr = mMotionCalcFlag;
+    CalcWMatFunctionEx calcwmat = nullptr;
+    if (!(attr & Motion::A_MODE_DISABLE_CALCJWM)) {
+        if (attr & Motion::A_MODE_NOSCALE) {
+            calcwmat = &uCharacter::calcWMatNoScale;
+        } else if (attr & Motion::A_ENABLE_SCALE) {
+            if (attr & Motion::A_SCALE_INHERIT_WDIR) {
+                calcwmat = &uCharacter::calcWMat;
+            } else if (attr & Motion::A_SCALE_INHERIT_OFF) {
+                calcwmat = &uCharacter::calcWMatScaleGlobal;
+            } else {
+                calcwmat = &uCharacter::calcWMatScaleInherit;
+            }
+            mVFCullScale = true;
+        } else {
+            calcwmat = &uCharacter::calcWMat;
+        }
+    }
+    for (u32 i = 0; i < jointNum; i++) {
+        u32 jointIndex = getJointIndexFromNo(jointTable[i]);
+        uModel::Joint* pwk = &mJoint[jointIndex];
+        if (pwk && !pwk->isAttr(Joint::A_DISABLE_CALC_WMAT) && (!PreUpdate || pwk->isPreUpdate())) {
+            if (calcwmat) {
+                (this->*calcwmat)(pwk);
+            }
+            if (ConstraintEnable && pwk->getConstraint() && adjust_ok) {
+                pwk->getConstraint()->adjust(pwk, this);
+            }
+        }
+    }
+}
+
+void uCharacter::calcWMatNoScale(uModel::Joint* pwk) {
+    this->uModel::calcWMatNoScale(pwk);
+}
+
+void uCharacter::calcWMat(uModel::Joint* pwk) {
+    this->uModel::calcWMat(pwk);
+}
+
+void uCharacter::calcWMatScaleGlobal(uModel::Joint* pwk) {
+    this->uModel::calcWMatScaleGlobal(pwk);
+}
+
+void uCharacter::calcWMatScaleInherit(uModel::Joint* pwk) {
+    this->uModel::calcWMatScaleInherit(pwk);
+}
+
+void uCharacter::updateMatrix() {
+    if (mpIKCtrl != nullptr) {
+        mpIKCtrl->updateIKHandle();
+    }
+    updateLocalMatrix();
+    updateWorldMatrix();
 }
 
 void uCharacter::callbackInjured(bool setupFlag) {
@@ -702,22 +1002,12 @@ void uCharacter::callbackReturnTerritory(bool setupFlag) {
 }
 
 void uCharacter::checkReturnTerritory(bool forceReturnTeritory) {
-    // Approximate from the ELF
-    if (mGuardComponent.mpLayout == nullptr) {
-        return;
-    }
-    if (getStateLivePtr() == nullptr) {
-        return;
-    }
-    if (getStateLivePtr()->getStateNo() == 516) {
-        return;
-    }
-    if (getLayoutPtr()->isInsideLifeArea() == true) {
-        if (forceReturnTeritory) {
-            callbackReturnTerritory(false);
+    if (mGuardComponent.mpLayout != nullptr) {
+        if (getStateLivePtr() != nullptr && getStateLivePtr()->getStateNo() != cState::STATE_RETURN_TERRITORY) {
+            if (getLayoutPtr()->isInsideLifeArea() != true || forceReturnTeritory) {
+                callbackReturnTerritory(false);
+            }
         }
-    } else {
-        callbackReturnTerritory(false);
     }
 }
 
@@ -727,6 +1017,16 @@ bool uCharacter::isReturnTerritoryFlag() {
     } else {
         return false;
     }
+}
+
+void uCharacter::resetPos(const MtVector3& pos) {
+    this->uDDOModel::resetPos(pos);
+    mMoveVelAverage = 0.0f;
+    mMoveVelAveInter = 0.0f;
+    mCheatCheckOldPos.x = pos.x;
+    mCheatCheckOldPos.y = pos.y;
+    mCheatCheckOldPos.z = pos.z;
+    mCheatCheckOldPos.pad_ = 0.0f;
 }
 
 void uCharacter::callbackEndAction(cpActionManager* pActMgr) {
@@ -777,26 +1077,6 @@ void uCharacter::callbackSetCaught() {
     getOcdCtrlPtr()->callbackSetCaught();
 }
 
-void uCharacter::callbackMoveFreeze_On() {
-}
-
-void uCharacter::callbackMoveFreeze_Update() {
-}
-
-void uCharacter::callbackMoveFreeze_Off() {
-}
-
-bool uCharacter::isMoveFreeze() const {
-    if (!getOcdCtrlPtr()->isOcdActive(4109u)) {
-        if (!getOcdCtrlPtr()->isOcdActive(4107u)) {
-            if (!getOcdCtrlPtr()->isOcdActive(4106u)) {
-                return getOcdCtrlPtr()->isOcdActive(4126u);
-            }
-        }
-    }
-    return true;
-}
-
 u32 uCharacter::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
     if (isDead()) {
         if (attr & 0x8) {
@@ -824,276 +1104,15 @@ u32 uCharacter::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
     return attr;
 }
 
-void uCharacter::updateHitStop() {
-    if (!mIsHitStopSlow) {
-        return;
-    }
-    if (mHitStopRno != 0) {
-        f32 t0 = sWorkRate::getInstance()->calc(3u);
-        f32 t1 = mHitStopSlowTimer;
-        mHitStopSlowTimer = t1 - t0;
-        if (mHitStopSlowTimer > 0.0f) {
-            if (0.0f >= (static_cast<float>(static_cast<int>(0.5f + (1000.0f * (t1 - t0)))) / 1000.0f)) {
-                mIsHitStopSlow = false;
-                mIsHitStopAttacker = false;
-                mHitStopRno = 0;
-                mHitStopSlowTimer = 0.0f;
-                if (getWorkRatePtr() != nullptr) {
-                    getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_HIT_STOP);
-                    getWorkRatePtr()->reUpdateRate();
-                }
-            }
-        } else {
-            if (0.0f > mHitStopSlowTimer) {
-                if (0.0f >= (static_cast<float>(static_cast<int>(-0.5f + (1000.0f * (t1 - t0)))) / 1000.0f)) {
-                    mIsHitStopSlow = false;
-                    mIsHitStopAttacker = false;
-                    mHitStopRno = 0;
-                    mHitStopSlowTimer = 0.0f;
-                    if (getWorkRatePtr() != nullptr) {
-                        getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_HIT_STOP);
-                        getWorkRatePtr()->reUpdateRate();
-                    }
-                }
-            } else {
-                mIsHitStopSlow = false;
-                mIsHitStopAttacker = false;
-                mHitStopRno = 0;
-                mHitStopSlowTimer = 0.0f;
-                if (getWorkRatePtr() != nullptr) {
-                    getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_HIT_STOP);
-                    getWorkRatePtr()->reUpdateRate();
-                }
+bool uCharacter::isMoveFreeze() const {
+    if (!getOcdCtrlPtr()->isOcdActive(4109u)) {
+        if (!getOcdCtrlPtr()->isOcdActive(4107u)) {
+            if (!getOcdCtrlPtr()->isOcdActive(4106u)) {
+                return getOcdCtrlPtr()->isOcdActive(4126u);
             }
         }
-    } else {
-        mHitStopRno = 1;
     }
-}
-
-void uCharacter::hitInstantDeath(bool isFall, bool isWall) {
-    setInstantDeath();
-}
-
-void uCharacter::initObjCollision() {
-    if (getObjCollisionPtr() == nullptr) {
-        return;
-    }
-    if (getSequenceCtrlPtr() == nullptr) {
-        return;
-    }
-    getSequenceCtrlPtr()->callbackSequenceTrigger.cDelegateCore<void, void (MtObject::*)(cpSequenceCtrl *, unsigned int, unsigned int, unsigned short)>::add(static_cast<MtObject*>(getObjCollisionPtr()), &::cpObjCollisionBase::callbackSequenceTrigger, "");
-    getSequenceCtrlPtr()->callbackSequenceRelease.cDelegateCore<void, void (MtObject::*)(cpSequenceCtrl *, unsigned int, unsigned int, unsigned short)>::add(static_cast<MtObject*>(getObjCollisionPtr()), &::cpObjCollisionBase::callbackSequenceRelease, "");
-    getSequenceCtrlPtr()->setupSequenceCallback(nSequence::SEQ_CALLBACK_COL_TRG, cpSequenceCtrl::CHECK_TRIGGER, MOT_BASE, 0u, 0u, 29u);
-    getSequenceCtrlPtr()->setupSequenceCallback(nSequence::SEQ_CALLBACK_COL_REL, cpSequenceCtrl::CHECK_RELEASE, MOT_BASE, 0u, 0u, 29u);
-    callbackSetMotion.cDelegateCore<void, void (MtObject::*)(unsigned int, unsigned int, float, float, float, unsigned int)>::add(static_cast<MtObject*>(getObjCollisionPtr()), &::cpObjCollisionBase::callbackSetMotion, "");
-}
-
-void uCharacter::initScrCollision() {
-    if (getScrCollisionPtr() == nullptr) {
-        return;
-    }
-    getScrCollisionPtr()->callbackHitLand.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::uCharacter::callbackHitLand, "");
-    getScrCollisionPtr()->callbackFall.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::uCharacter::callbackFall, "");
-}
-
-__attribute__((weak)) void uCharacter::initEfcSequence(cpSequenceCtrl* pSeqCtrl) {
-    DDON_STUB("uCharacter::initEfcSequence")
-    /* stub */
-}
-
-void uCharacter::effectCondistionFromScr() {
-}
-
-void uCharacter::clearOcdAll() {
-    cpOcdCtrl* pOcdCtrl = getOcdCtrlPtr();
-    unsigned int i0_3;
-    if (pOcdCtrl == nullptr) {
-        return;
-    } else {
-        i0_3 = 1;
-    }
-    for (;;) {
-        pOcdCtrl->reqOcdCure(i0_3);
-        if ((i0_3 + 1u) != 28) {
-            i0_3 += 1u;
-        } else {
-            break;
-        }
-    }
-    for (unsigned int i2_3 = 4097; i2_3 != 4128; i2_3 += 1u) {
-        pOcdCtrl->reqOcdCure(i2_3);
-    }
-    pOcdCtrl->reqOcdCure(8193u);
-    pOcdCtrl->reqOcdCure(8194u);
-    pOcdCtrl->reqOcdCure(8195u);
-    pOcdCtrl->reqOcdCure(8196u);
-    pOcdCtrl->reqOcdCure(8197u);
-}
-
-void uCharacter::updateObjStatus() {
-    // Approximate from the ELF
-    u32 seq = mMotion[0].mSequence[1];
-    if ((mMotion[0].mSequence[1] & 0x40000000u) != 0) {
-        mObjStatus = mObjStatus | 1ul;
-    }
-    if ((seq & 0x20000000u) != 0) {
-        mObjStatus = mObjStatus | 2ul;
-    }
-    unsigned short v2_1;
-    if ((seq & 0x1000000u) != 0) {
-        if (mMotion[0].mpSeqInfo[1] == nullptr) {
-            v2_1 = 0;
-        } else {
-            if (mMotion[0].mpSeqInfo[1]->work[24] <= 63) {
-                v2_1 = mMotion[0].mpSeqInfo[1]->work[24];
-            } else {
-                if (mMotion[0].mpSeqInfo[1]->work[24] > 127) {
-                    goto region_89a368;
-                } else {
-                    mObjStatusExt = static_cast<u64>(static_cast<unsigned long>(mObjStatusExt) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(mMotion[0].mpSeqInfo[1]->work[24] + 192) & 63)));
-                    goto region_89a368;
-                }
-            }
-        }
-    } else {
-        goto region_89a368;
-    }
-    mObjStatus = static_cast<u64>(static_cast<unsigned long>(mObjStatus) | (1ul << static_cast<unsigned long>(v2_1 & 63)));
-    region_89a368:;
-    unsigned short v4_1;
-    if ((seq & 0x2000000u) != 0) {
-        if (mMotion[0].mpSeqInfo[1] == nullptr) {
-            v4_1 = 0;
-        } else {
-            if (mMotion[0].mpSeqInfo[1]->work[25] <= 63) {
-                v4_1 = mMotion[0].mpSeqInfo[1]->work[25];
-            } else {
-                if (mMotion[0].mpSeqInfo[1]->work[25] > 127) {
-                    goto region_89a3ae;
-                } else {
-                    mObjStatusExt = static_cast<u64>(static_cast<unsigned long>(mObjStatusExt) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(mMotion[0].mpSeqInfo[1]->work[25] + 192) & 63)));
-                    goto region_89a3ae;
-                }
-            }
-        }
-    } else {
-        goto region_89a3ae;
-    }
-    mObjStatus = static_cast<u64>(static_cast<unsigned long>(mObjStatus) | (1ul << static_cast<unsigned long>(v4_1 & 63)));
-    region_89a3ae:;
-    unsigned short v6_1;
-    if ((seq & 0x4000000u) != 0) {
-        if (mMotion[0].mpSeqInfo[1] == nullptr) {
-            v6_1 = 0;
-        } else {
-            if (mMotion[0].mpSeqInfo[1]->work[26] <= 63) {
-                v6_1 = mMotion[0].mpSeqInfo[1]->work[26];
-            } else {
-                if (mMotion[0].mpSeqInfo[1]->work[26] > 127) {
-                    goto region_89a3f4;
-                } else {
-                    mObjStatusExt = static_cast<u64>(static_cast<unsigned long>(mObjStatusExt) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(mMotion[0].mpSeqInfo[1]->work[26] + 192) & 63)));
-                    goto region_89a3f4;
-                }
-            }
-        }
-    } else {
-        goto region_89a3f4;
-    }
-    mObjStatus = static_cast<u64>(static_cast<unsigned long>(mObjStatus) | (1ul << static_cast<unsigned long>(v6_1 & 63)));
-    region_89a3f4:;
-    unsigned short v8_1;
-    if ((seq & 0x8000000u) != 0) {
-        if (mMotion[0].mpSeqInfo[1] == nullptr) {
-            v8_1 = 0;
-        } else {
-            if (mMotion[0].mpSeqInfo[1]->work[27] <= 63) {
-                v8_1 = mMotion[0].mpSeqInfo[1]->work[27];
-            } else {
-                if (mMotion[0].mpSeqInfo[1]->work[27] > 127) {
-                    goto region_89a43a;
-                } else {
-                    mObjStatusExt = static_cast<u64>(static_cast<unsigned long>(mObjStatusExt) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(mMotion[0].mpSeqInfo[1]->work[27] + 192) & 63)));
-                    goto region_89a43a;
-                }
-            }
-        }
-    } else {
-        goto region_89a43a;
-    }
-    mObjStatus = static_cast<u64>(static_cast<unsigned long>(mObjStatus) | (1ul << static_cast<unsigned long>(v8_1 & 63)));
-    region_89a43a:;
-    unsigned short v10_1;
-    if ((seq & 0x10000000u) != 0) {
-        if (mMotion[0].mpSeqInfo[1] == nullptr) {
-            v10_1 = 0;
-        } else {
-            if (mMotion[0].mpSeqInfo[1]->work[28] <= 63) {
-                v10_1 = mMotion[0].mpSeqInfo[1]->work[28];
-            } else {
-                if (mMotion[0].mpSeqInfo[1]->work[28] > 127) {
-                    goto region_89a480;
-                } else {
-                    mObjStatusExt = static_cast<u64>(static_cast<unsigned long>(mObjStatusExt) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(mMotion[0].mpSeqInfo[1]->work[28] + 192) & 63)));
-                    goto region_89a480;
-                }
-            }
-        }
-    } else {
-        goto region_89a480;
-    }
-    mObjStatus = static_cast<u64>(static_cast<unsigned long>(mObjStatus) | (1ul << static_cast<unsigned long>(v10_1 & 63)));
-    region_89a480:;
-    if ((mObjStatus & 3ul) == 3) {
-        mObjStatus = mObjStatus & 0xFFFFFFFFFFFFFFFDul;
-    }
-}
-
-void uCharacter::updateMotionParamEx() {
-    if ((mMotionCalcFlag & 0x20000000u) != 0) {
-        if (!mFlgMotionStopOld) {
-            updateMotionFrame();
-        }
-        updateMotionNullParam();
-        if (mJointNum != 0) {
-            if ((mMotion[0].mAttr & 512u) == 0) {
-                if ((mMotionCalcFlag & 0x82004140u) != 0) {
-                    updateMotionJointParamEx();
-                } else {
-                    updateMotionJointParam();
-                }
-            }
-        }
-    } else {
-        if (isInterpolating()) {
-            initJointLocalMatrix();
-        }
-    }
-}
-
-void uCharacter::resetPos(const MtVector3& pos) {
-    this->uDDOModel::resetPos(pos);
-    mMoveVelAverage = 0.0f;
-    mMoveVelAveInter = 0.0f;
-    mCheatCheckOldPos.x = pos.x;
-    mCheatCheckOldPos.y = pos.y;
-    mCheatCheckOldPos.z = pos.z;
-    mCheatCheckOldPos.pad_ = 0.0f;
-}
-
-f32 uCharacter::getActRotateSpeed(u32 actNo) {
-    if (getActMgrPtr() == nullptr) {
-        return -1.0f;
-    }
-    const cActParam* pActParam = getActMgrPtr()->getActParam(actNo);
-    if (pActParam == nullptr) {
-        return -1.0f;
-    }
-    if (pActParam->getRotSpeed() > 0.0f) {
-        return pActParam->getRotSpeed() * 0.0174532942f;
-    }
-    return pActParam->getRotSpeed();
+    return true;
 }
 
 void uCharacter::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
@@ -1110,6 +1129,162 @@ void uCharacter::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
 __attribute__((weak)) void uCharacter::callbackDamageAfter_makeEnd(cHitInfoAfter* pHitInfo) {
     DDON_STUB("uCharacter::callbackDamageAfter_makeEnd")
     /* stub */
+}
+
+void uCharacter::applyOcdDamageAdj(cHitInfoAfter* pHitInfo) {
+    if (!pHitInfo) {
+        return;
+    }
+    uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
+    uDDOModel* pDefender = pHitInfo->mCommonInfo.mpDfdModel;
+    if (!pDefender || !pDefender->isCharacter()) {
+        return;
+    }
+    uCharacter* pDfdChar = static_cast<uCharacter*>(pDefender);
+    cpOcdCtrl* pOcdCtrl = pDfdChar->getOcdCtrl();
+    if (!pOcdCtrl) {
+        return;
+    }
+    
+    if (pOcdCtrl->isOcdActive(0x100du)) {
+        f32 adj0 = pOcdCtrl->getOcdFreeParam(0x100du, 0);
+        pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+    }
+    
+    if (!pOcdCtrl->isUseSleepChangeTime() && pOcdCtrl->isOcdActive(0x1003u) && isObjStatus(nDDOModel::SEQ_OST_FREE04)) {
+        f32 adj0 = pOcdCtrl->getOcdFreeParam(0x1003u, 0);
+        f32 adj1 = pOcdCtrl->getOcdFreeParam(0x1003u, 1);
+        pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+        pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+        pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+    } else if (pOcdCtrl->isUseSleepChangeTime() && pOcdCtrl->isOcdActive(0x1003u) &&
+               isObjStatus(nDDOModel::SEQ_OST_FREE04) && !pOcdCtrl->isOcdActive(0x101au)) {
+        f32 adj = sObjCollision::getInstance()->getSystemParam(sObjCollision::SLEEP_CHANCE_HP_DAMAGE);
+        pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj);
+    }
+    
+    nDDOGame::ELEMENT_TYPE type = pHitInfo->mOcdDamageInfo.mElementResultType;
+    switch (type) {
+    case nDDOGame::ELEMENT_TYPE_FIRE:
+        if (pOcdCtrl->isOcdActive(8u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(8u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(8u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        if (pOcdCtrl->isOcdActive(0x1011u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(0x1011u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(0x1011u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        if (pOcdCtrl->isOcdActive(0x1006u)) {
+            bool isStartOnce = false;
+            if (pDfdChar->isPlayer() || pDfdChar->isPawn()) {
+                isStartOnce = true;
+            }
+            if (!isStartOnce) {
+                cOcdDamageInfo::stDamageData* pData = pHitInfo->mOcdDamageInfo.getOcdDataEnchantTarget(type);
+                if (pData) {
+                    f32 rate = pOcdCtrl->getOcdFreeParam(0x1006u, 0);
+                    pData->addOcdAttackAdj(nObjCollision::OCD_ATTACK_ADJ_STATUS, rate);
+                }
+            }
+        }
+        break;
+    case nDDOGame::ELEMENT_TYPE_ICE:
+        if (pOcdCtrl->isOcdActive(9u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(9u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(9u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        if (pOcdCtrl->isOcdActive(0x1012u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(0x1012u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(0x1012u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        if (pOcdCtrl->isOcdActive(0x1005u)) {
+            bool isStartOnce = false;
+            if (pDfdChar->isPlayer() || pDfdChar->isPawn()) {
+                isStartOnce = true;
+            }
+            if (!isStartOnce) {
+                cOcdDamageInfo::stDamageData* pData = pHitInfo->mOcdDamageInfo.getOcdDataEnchantTarget(type);
+                if (pData) {
+                    pData->addOcdAttackAdj(nObjCollision::OCD_ATTACK_ADJ_STATUS, pOcdCtrl->getOcdFreeParam(0x1005u, 0));
+                }
+            }
+        }
+        break;
+    case nDDOGame::ELEMENT_TYPE_THUNDER:
+        if (pOcdCtrl->isOcdActive(10u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(10u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(10u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        if (pOcdCtrl->isOcdActive(0x1013u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(0x1013u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(0x1013u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        if (pOcdCtrl->isOcdActive(0x1005u)) {
+            bool isStartOnce = false;
+            if (pDfdChar->isPlayer() || pDfdChar->isPawn()) {
+                isStartOnce = true;
+            }
+            if (!isStartOnce) {
+                cOcdDamageInfo::stDamageData* pData = pHitInfo->mOcdDamageInfo.getOcdDataEnchantTarget(type);
+                if (pData) {
+                    pData->addOcdAttackAdj(nObjCollision::OCD_ATTACK_ADJ_STATUS, pOcdCtrl->getOcdFreeParam(0x1005u, 1));
+                }
+            }
+        }
+        break;
+    case nDDOGame::ELEMENT_TYPE_HOLY:
+        if (pOcdCtrl->isOcdActive(11u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(11u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(11u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        if (pOcdCtrl->isOcdActive(0x1014u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(0x1014u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(0x1014u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        break;
+    case nDDOGame::ELEMENT_TYPE_DARK:
+        if (pOcdCtrl->isOcdActive(12u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(12u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(12u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        if (pOcdCtrl->isOcdActive(0x1015u)) {
+            f32 adj0 = pOcdCtrl->getOcdFreeParam(0x1015u, 0);
+            f32 adj1 = pOcdCtrl->getOcdFreeParam(0x1015u, 1);
+            pHitInfo->mHpDamageInfo.addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_STATUS, adj0);
+            pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(nObjCollision::SHRINK_DEFENCE_ADJ_STATUS, adj1);
+            pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(nObjCollision::BLOW_DEFENCE_ADJ_STATUS, adj1);
+        }
+        break;
+    default:
+        break;
+    }
 }
 
 void uCharacter::callbackDamageAfter_calc(cHitInfoAfter* pHitInfo) {
@@ -1153,201 +1328,34 @@ void uCharacter::callbackDamageAfter_apply(cHitInfoAfter* pHitInfo) {
     getOcdCtrlPtr()->callbackDamageAfter_apply(pHitInfo);
 }
 
-void uCharacter::callbackGuard_apply(cHitInfo* pHitInfo) {
-    this->uDDOModel::callbackGuard_apply(pHitInfo);
-    playGuardHitStop(pHitInfo);
-}
-
-void uCharacter::callbackShrink(cHitInfoAfter* pHitInfo) {
-    this->uDDOModel::callbackShrink(pHitInfo);
-    if (getActMgrPtr() == nullptr) {
-        return;
-    }
-    if (mGuardComponent.mpActionRequest == nullptr) {
-        return;
-    }
-    if (!getActMgrPtr()->checkPriority(nAction::PRIO_DMG_SHRINK, pHitInfo, false)) {
-        return;
-    }
-    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
-    if (pAttackParam == nullptr) {
-        return;
-    }
-    if (pHitInfo == nullptr) {
-        return;
-    }
-    if (mDmActParam.mpAttackParam != nullptr) {
-        mDmActParam.mpAttackParam->copy(*pAttackParam);
-        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
-        if (t0 != mDmActParam.mpAttackParamTable) {
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                mDmActParam.mpAttackParamTable->release();
-                mDmActParam.mpAttackParamTable = nullptr;
-            }
-            mDmActParam.mpAttackParamTable = t0;
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                t0->addRef();
-            }
-        }
-        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
-    } else {
-        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
-        if (t0 != mDmActParam.mpAttackParamTable) {
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                mDmActParam.mpAttackParamTable->release();
-                mDmActParam.mpAttackParamTable = nullptr;
-            }
-            mDmActParam.mpAttackParamTable = t0;
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                t0->addRef();
-            }
-        }
-        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
-    }
-}
-
-void uCharacter::callbackBlow(cHitInfoAfter* pHitInfo) {
-    this->uDDOModel::callbackBlow(pHitInfo);
-    if (getActMgrPtr() == nullptr) {
-        return;
-    }
-    if (mGuardComponent.mpActionRequest == nullptr) {
-        return;
-    }
-    if (!getActMgrPtr()->checkPriority(nAction::PRIO_DMG_BLOW, pHitInfo, false)) {
-        return;
-    }
-    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
-    if (pAttackParam == nullptr) {
-        return;
-    }
-    if (mDmActParam.mpAttackParam != nullptr) {
-        mDmActParam.mpAttackParam->copy(*pAttackParam);
-        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
-        if (t0 != mDmActParam.mpAttackParamTable) {
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                mDmActParam.mpAttackParamTable->release();
-                mDmActParam.mpAttackParamTable = nullptr;
-            }
-            mDmActParam.mpAttackParamTable = t0;
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                t0->addRef();
-            }
-        }
-        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
-    } else {
-        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
-        if (t0 != mDmActParam.mpAttackParamTable) {
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                mDmActParam.mpAttackParamTable->release();
-                mDmActParam.mpAttackParamTable = nullptr;
-            }
-            mDmActParam.mpAttackParamTable = t0;
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                t0->addRef();
-            }
-        }
-        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
-    }
-}
-
-void uCharacter::callbackStorm(cHitInfoAfter* pHitInfo) {
-    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
-    if (pAttackParam == nullptr) {
-        return;
-    }
-    if (mDmActParam.mpAttackParam != nullptr) {
-        mDmActParam.mpAttackParam->copy(*pAttackParam);
-        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
-        if (t0 != mDmActParam.mpAttackParamTable) {
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                mDmActParam.mpAttackParamTable->release();
-                mDmActParam.mpAttackParamTable = nullptr;
-            }
-            mDmActParam.mpAttackParamTable = t0;
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                t0->addRef();
-            }
-        }
-    } else {
-        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
-        if (t0 != mDmActParam.mpAttackParamTable) {
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                mDmActParam.mpAttackParamTable->release();
-                mDmActParam.mpAttackParamTable = nullptr;
-            }
-            mDmActParam.mpAttackParamTable = t0;
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                t0->addRef();
-            }
-        }
-    }
-}
-
-bool uCharacter::isEnableStorm(cHitInfoAfter* pHitInfo) {
-    if (getActMgrPtr() != nullptr) {
-        if (mGuardComponent.mpActionRequest != nullptr) {
-            if (getActMgrPtr()->checkPriority(nAction::PRIO_DMG_STORM, pHitInfo, false)) {
-                return pHitInfo->mCommonInfo.mpAttackParam != nullptr;
-            }
-        }
-    }
-    return false;
-}
-
-bool uCharacter::isEnableQuake(cHitInfoAfter* pHitInfo) {
-    if (getActMgrPtr() != nullptr) {
-        if (mGuardComponent.mpActionRequest != nullptr) {
-            return getActMgrPtr()->checkPriority(nAction::PRIO_DMG_QUAKE, pHitInfo, false);
-        }
-    }
-    return false;
-}
-
-void uCharacter::callbackShrinkSub(cHitInfoAfter* pHitInfo) {
-    if (pHitInfo == nullptr) {
-        return;
-    }
-    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
-    if (pAttackParam == nullptr) {
-        return;
-    }
-    if (mDmActParam.mpAttackParam != nullptr) {
-        mDmActParam.mpAttackParam->copy(*pAttackParam);
-        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
-        if (t0 != mDmActParam.mpAttackParamTable) {
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                mDmActParam.mpAttackParamTable->release();
-                mDmActParam.mpAttackParamTable = nullptr;
-            }
-            mDmActParam.mpAttackParamTable = t0;
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                t0->addRef();
-            }
-        }
-        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
-    } else {
-        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
-        if (t0 != mDmActParam.mpAttackParamTable) {
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                mDmActParam.mpAttackParamTable->release();
-                mDmActParam.mpAttackParamTable = nullptr;
-            }
-            mDmActParam.mpAttackParamTable = t0;
-            if (mDmActParam.mpAttackParamTable != nullptr) {
-                t0->addRef();
-            }
-        }
-        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
-    }
-}
-
 void uCharacter::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
     if (pHitInfo == nullptr) {
         return;
     }
     this->uDDOModel::makeDamageAttackInfo(pHitInfo);
     makeDamageAttackInfoCom(pHitInfo);
+}
+
+void uCharacter::makeDamageAttackInfoCom(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (getOcdCtrlPtr() == nullptr) {
+        return;
+    }
+    if (getOcdCtrlPtr()->isOcdActive(1u)) {
+        pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_COMMON_NUM, getOcdCtrlPtr()->getOcdFreeParam(1u, 0u));
+    }
+    if (getOcdCtrlPtr()->isOcdActive(4118u)) {
+        pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_COMMON_NUM, getOcdCtrlPtr()->getOcdFreeParam(4118u, 0u));
+    }
+    if (getOcdCtrlPtr()->isOcdActive(3u)) {
+        pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_MAGIC, getOcdCtrlPtr()->getOcdFreeParam(3u, 0u));
+    }
+    if (!getOcdCtrlPtr()->isOcdActive(4120u)) {
+        return;
+    }
+    pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_MAGIC, getOcdCtrlPtr()->getOcdFreeParam(4120u, 0u));
 }
 
 void uCharacter::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
@@ -1399,33 +1407,6 @@ void uCharacter::makeDamageDefenceInfo(cHitInfoAfter* pHitInfo) {
     }
 }
 
-void uCharacter::makeDamageAttackInfoCom(cHitInfoAfter* pHitInfo) {
-    if (pHitInfo == nullptr) {
-        return;
-    }
-    if (getOcdCtrlPtr() == nullptr) {
-        return;
-    }
-    if (getOcdCtrlPtr()->isOcdActive(1u)) {
-        pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_COMMON_NUM, getOcdCtrlPtr()->getOcdFreeParam(1u, 0u));
-    }
-    if (getOcdCtrlPtr()->isOcdActive(4118u)) {
-        pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_COMMON_NUM, getOcdCtrlPtr()->getOcdFreeParam(4118u, 0u));
-    }
-    if (getOcdCtrlPtr()->isOcdActive(3u)) {
-        pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_MAGIC, getOcdCtrlPtr()->getOcdFreeParam(3u, 0u));
-    }
-    if (!getOcdCtrlPtr()->isOcdActive(4120u)) {
-        return;
-    }
-    pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_MAGIC, getOcdCtrlPtr()->getOcdFreeParam(4120u, 0u));
-}
-
-__attribute__((weak)) void uCharacter::applyOcdDamageAdj(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uCharacter::applyOcdDamageAdj")
-    /* stub */
-}
-
 void uCharacter::makeBlowShrinkAttackInfo(cBlowShrinkDmInfo* pInfo, uDDOModel* pAttacker, uDDOModel* pDefender, u32 atkAdjustUniqueId) {
     this->uDDOModel::makeBlowShrinkAttackInfo(pInfo, pAttacker, pDefender, atkAdjustUniqueId);
     makeBlowShrinkAttackInfoCom(pInfo, pAttacker, pDefender, atkAdjustUniqueId);
@@ -1440,14 +1421,6 @@ void uCharacter::makeOcdDefenceInfo(cHitInfoAfter* pHitInfo) {
     if (pHitInfo == nullptr) {
         return;
     }
-    makeOcdAttackInfoCom(pHitInfo);
-}
-
-void uCharacter::makeOcdAttackInfoShl(cHitInfoAfter* pHitInfo) {
-    if (pHitInfo == nullptr) {
-        return;
-    }
-    this->uDDOModel::makeOcdAttackInfoShl(pHitInfo);
     makeOcdAttackInfoCom(pHitInfo);
 }
 
@@ -1471,6 +1444,41 @@ void uCharacter::makeOcdAttackInfoCom(cHitInfoAfter* pHitInfo) {
             }
         }
     }
+}
+
+void uCharacter::makeOcdAttackInfoShl(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    this->uDDOModel::makeOcdAttackInfoShl(pHitInfo);
+    makeOcdAttackInfoCom(pHitInfo);
+}
+
+cNamedParam* uCharacter::getNamedParam() const {
+    uControl* v0_3 = getCtrl();
+    if (v0_3 != nullptr) {
+        const MtDTI& t0 = v0_3->getDTI();
+        MT_CTSTR v0_1 = uControlEnemy::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                if (static_cast<uControlEnemy*>(v0_3)->mRaidBossID != 0) {
+                    if (getCtrl() != nullptr) {
+                        if (getCtrl()->mCtrlType == 32) {
+                            return sQuestManagerExt::getInstance()->getRaidBossEnemyParam(static_cast<uControlEnemy*>(getCtrl())->getRaidBossID());
+                        }
+                    }
+                }
+                return mpNamedParam;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return mpNamedParam;
 }
 
 void uCharacter::callbackHitStopSlowRecv(cHitInfoAfter* pHitInfo) {
@@ -1501,6 +1509,21 @@ void uCharacter::callbackHitStopSlowRecv(cHitInfoAfter* pHitInfo) {
 __attribute__((weak)) void uCharacter::playHitStopSlow(cHitInfoAfter* pHitInfo) {
     DDON_STUB("uCharacter::playHitStopSlow")
     /* stub */
+}
+
+void uCharacter::callbackGuard_apply(cHitInfo* pHitInfo) {
+    this->uDDOModel::callbackGuard_apply(pHitInfo);
+    playGuardHitStop(pHitInfo);
+}
+
+void uCharacter::playGuardHitStop(cHitInfo* pHitInfo) {
+    f32 rate = 0.0f;
+    f32 time = sObjCollision::getInstance()->getSystemParam(sObjCollision::GUARD_STOP_TIME);
+    bool IsAttacker = false;
+    if (pHitInfo->mpAtkModel != nullptr && pHitInfo->mpAtkModel == this) {
+        IsAttacker = true;
+    }
+    startStopSloTimer(rate, time, IsAttacker, nObjCollision::INV_THROUGH_TYPE_NONE);
 }
 
 void uCharacter::callbackGuard(cHitInfo* pHitInfo) {
@@ -1539,64 +1562,55 @@ void uCharacter::callbackGuarded(cHitInfo* pHitInfo) {
     playGuardHitStop(pHitInfo);
 }
 
-bool uCharacter::callbackShake(cHitInfoAfter* pHitInfo) {
-    return this->uDDOModel::callbackShake(pHitInfo);
-}
-
-bool uCharacter::callbackDown(cHitInfoAfter* pHitInfo) {
-    return this->uDDOModel::callbackDown(pHitInfo);
-}
-
-void uCharacter::callbackReqOcdAction(cOcdInfo& OcdInfo, bool initFlag) {
-    if (getActMgrPtr() == nullptr || getActionRequestPtr() == nullptr) {
+void uCharacter::updateHitStop() {
+    if (!mIsHitStopSlow) {
         return;
     }
-    if (isDead()) {
-        return;
-    }
-    u32 actNo;
-    nAction::ACT_PRIO priority;
-    if (isObjStatusOld(0x200)) {
-        actNo = OcdInfo.getOcdActParam().getInitDownActNo();
-        priority = OcdInfo.getOcdActParam().getInitDownActPrio();
-        if (actNo == -1) {
-            return;
+    if (mHitStopRno != 0) {
+        f32 t0 = sWorkRate::getInstance()->calc(3u);
+        f32 t1 = mHitStopSlowTimer;
+        mHitStopSlowTimer = t1 - t0;
+        if (mHitStopSlowTimer > 0.0f) {
+            if (0.0f >= (static_cast<float>(static_cast<int>(0.5f + (1000.0f * (t1 - t0)))) / 1000.0f)) {
+                mIsHitStopSlow = false;
+                mIsHitStopAttacker = false;
+                mHitStopRno = 0;
+                mHitStopSlowTimer = 0.0f;
+                if (getWorkRatePtr() != nullptr) {
+                    getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_HIT_STOP);
+                    getWorkRatePtr()->reUpdateRate();
+                }
+            }
+        } else {
+            if (0.0f > mHitStopSlowTimer) {
+                if (0.0f >= (static_cast<float>(static_cast<int>(-0.5f + (1000.0f * (t1 - t0)))) / 1000.0f)) {
+                    mIsHitStopSlow = false;
+                    mIsHitStopAttacker = false;
+                    mHitStopRno = 0;
+                    mHitStopSlowTimer = 0.0f;
+                    if (getWorkRatePtr() != nullptr) {
+                        getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_HIT_STOP);
+                        getWorkRatePtr()->reUpdateRate();
+                    }
+                }
+            } else {
+                mIsHitStopSlow = false;
+                mIsHitStopAttacker = false;
+                mHitStopRno = 0;
+                mHitStopSlowTimer = 0.0f;
+                if (getWorkRatePtr() != nullptr) {
+                    getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_HIT_STOP);
+                    getWorkRatePtr()->reUpdateRate();
+                }
+            }
         }
-        if (!getActMgrPtr()->checkPriority(priority, nullptr, false)) {
-            return;
-        }
-    } else if (!isObjStatusOld(0x1)) {
-        actNo = OcdInfo.getOcdActParam().getInitActionNo();
-        priority = OcdInfo.getOcdActParam().getInitActPriority();
-        if (actNo == -1) {
-            return;
-        }
-        if (!getActMgrPtr()->checkPriority(priority, nullptr, false)) {
-            return;
-        }
-        MtVector3 dir = nDDOMath::normalizeOwnerXZ(mDmActParam.getDamageDir(), *this);
-        MtMatrix mat;
-        nDDOMath::calcRotateVectorYZPos(mat, MtVector3::AxisY, dir, MtVector3::Zero);
-        mDamageQuat.setRotationMatrix(mat);
     } else {
-        actNo = OcdInfo.getOcdActParam().getInitLandActNo();
-        priority = OcdInfo.getOcdActParam().getInitLandActPrio();
-        if (actNo == -1) {
-            return;
-        }
-        if (!getActMgrPtr()->checkPriority(priority, nullptr, false)) {
-            return;
-        }
+        mHitStopRno = 1;
     }
-    getActionRequestPtr()->setDamageAction(actNo);
 }
 
-void uCharacter::callbackChecked(cHitInfo* pHitInfo) {
-    this->uDDOModel::callbackChecked(pHitInfo);
-    if (getOcdCtrlPtr() == nullptr) {
-        return;
-    }
-    getOcdCtrlPtr()->callbackChecked(pHitInfo);
+void uCharacter::hitInstantDeath(bool isFall, bool isWall) {
+    setInstantDeath();
 }
 
 bool uCharacter::linkCallBackNavigationMesh(cAISvPathFinding::Node& next, cAISvPathFinding::Node& current) {
@@ -1658,94 +1672,358 @@ u32 uCharacter::checkExistRouteAction(u32 stAttr, u32 enAttr, cRouteInfoIDFlag& 
     return ret;
 }
 
-__attribute__((weak)) bool uCharacter::isExecRouteAction(cAISvPathFinding::Node& stNode, cAISvPathFinding::Node& edNode, cRouteInfoIDFlag& act) {
-    DDON_STUB("uCharacter::isExecRouteAction")
-    return {};
-}
-
-void uCharacter::startStopSloTimer(f32 rate, f32 time, bool is_attacker, nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType) {
-    if (mGuardComponent.mpWorkRate == nullptr) {
-        return;
+bool uCharacter::isExecRouteAction(cAISvPathFinding::Node& stNode, cAISvPathFinding::Node& edNode, cRouteInfoIDFlag& act) {
+    cpPathFinding* p_path_finding = getPathFindingPtr();
+    if (p_path_finding == nullptr) {
+        return false;
     }
-    if (1.1920929e-7f > time) {
-    } else {
-        if (!isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_HIT_STOP, invThroughType)) {
-            if (mIsHitStopSlow) {
-                f32 currentSpeed = getWorkRatePtr()->getSpeed(cpWorkRate::RATE_HIT_STOP);
-                if (1.1920929e-7f > currentSpeed) {
-                    if (mHitStopSlowTimer > time) {
-                    } else {
-                        mIsHitStopSlow = true;
-                        mIsHitStopAttacker = is_attacker;
-                        mHitStopRno = 0;
-                        mHitStopSlowTimer = time;
-                        getWorkRatePtr()->setSpeed(rate, cpWorkRate::RATE_HIT_STOP);
-                    }
-                } else {
-                    mIsHitStopSlow = true;
-                    mIsHitStopAttacker = is_attacker;
-                    mHitStopRno = 0;
-                    mHitStopSlowTimer = time;
-                    getWorkRatePtr()->setSpeed(rate, cpWorkRate::RATE_HIT_STOP);
-                }
-            } else {
-                mIsHitStopSlow = true;
-                mIsHitStopAttacker = is_attacker;
-                mHitStopRno = 0;
-                mHitStopSlowTimer = time;
-                getWorkRatePtr()->setSpeed(rate, cpWorkRate::RATE_HIT_STOP);
+    
+    for (u32 i = 0; i < 7; i++) {
+        if (act.check(i)) {
+            if (!p_path_finding->mCheckRouteInfoID.check(i)) {
+                return false;
             }
         }
     }
-}
-
-void uCharacter::playGuardHitStop(cHitInfo* pHitInfo) {
-    // Approximate from the ELF
-    f32 time = sObjCollision::getInstance()->getSystemParam(sObjCollision::GUARD_STOP_TIME);
-    uDDOModel* t0 = pHitInfo->mpAtkModel;
-    if (mGuardComponent.mpWorkRate == nullptr) {
-        return;
+    
+    cAINavPathTrace* p_trace = p_path_finding->getNavigationMesh();
+    if (p_trace == nullptr) {
+        return false;
     }
-    if (1.1920929e-7f > time) {
-    } else {
-        if (!isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_HIT_STOP, nObjCollision::INV_THROUGH_TYPE_NONE)) {
-            if (mIsHitStopSlow) {
-                f32 t1 = getWorkRatePtr()->getSpeed(cpWorkRate::RATE_HIT_STOP);
-                if (1.1920929e-7f > t1) {
-                    if (mHitStopSlowTimer > time) {
-                    } else {
-                        mIsHitStopSlow = true;
-                        mIsHitStopAttacker = (this == t0) && (t0 != nullptr);
-                        mHitStopRno = 0;
-                        mHitStopSlowTimer = time;
-                        getWorkRatePtr()->setSpeed(0.0f, cpWorkRate::RATE_HIT_STOP);
-                    }
-                } else {
-                    mIsHitStopSlow = true;
-                    mIsHitStopAttacker = (this == t0) && (t0 != nullptr);
-                    mHitStopRno = 0;
-                    mHitStopSlowTimer = time;
-                    getWorkRatePtr()->setSpeed(0.0f, cpWorkRate::RATE_HIT_STOP);
+    
+    cAISvNavPathFinding* p_nav_sv = static_cast<cAISvNavPathFinding*>(p_trace->getPathFinding());
+    f32 chk_dis = 0.0f;
+    MtLineSegment line_fm;
+    MtLineSegment line_to;
+    f32 dis_trace = 0.0f;
+    f32 dis_enabl = 0.0f;
+    f32 dis_tmp = 0.0f;
+    
+    if (p_nav_sv != nullptr) {
+        if (!p_nav_sv->getJointEdge(stNode.mNodeIndex, edNode.mNodeIndex, line_fm)) {
+            return false;
+        }
+    
+        if (!p_nav_sv->getJointEdge(edNode.mNodeIndex, stNode.mNodeIndex, line_to)) {
+            return false;
+        }
+    
+        dis_trace = MtCollision::sqrDistance(line_fm, line_to, nullptr, nullptr, 0.001f);
+        chk_dis = cpPathFinding::ROUTE_ENABLE_DISTANCE;
+        if (dis_trace >= chk_dis * chk_dis) {
+            if (act.check(1)) {
+                line_fm.p0.y = 0.0f;
+                line_fm.p1.y = 0.0f;
+                line_to.p0.y = 0.0f;
+                line_to.p1.y = 0.0f;
+                dis_trace = MtCollision::sqrDistance(line_fm, line_to, nullptr, nullptr, 0.00001f);
+                dis_enabl = p_path_finding->getJumpDistance();
+                dis_enabl *= dis_enabl;
+                if (dis_trace > dis_enabl) {
+                    return false;
                 }
-            } else {
-                mIsHitStopSlow = true;
-                mIsHitStopAttacker = (this == t0) && (t0 != nullptr);
-                mHitStopRno = 0;
-                mHitStopSlowTimer = time;
-                getWorkRatePtr()->setSpeed(0.0f, cpWorkRate::RATE_HIT_STOP);
+            }
+    
+            if (act.check(2)) {
+                if (isObjStatus(0x4000000ull)) {
+                    return false;
+                }
+                dis_tmp = line_to.p0.y - line_fm.p0.y;
+                dis_trace = line_to.p1.y - line_fm.p1.y;
+                if (dis_tmp > 0.0f && dis_trace > 0.0f) {
+                    dis_tmp = dis_tmp < dis_trace ? dis_trace : dis_tmp;
+                    if (dis_tmp > p_path_finding->getClimbHeight()) {
+                        return false;
+                    }
+                }
+            }
+    
+            if (act.check(3)) {
+                dis_tmp = line_to.p0.y - line_fm.p0.y;
+                dis_trace = line_to.p1.y - line_fm.p1.y;
+                if (dis_tmp < 0.0f && dis_trace < 0.0f) {
+                    dis_tmp = dis_tmp > dis_trace ? dis_trace : dis_tmp;
+                    dis_tmp = -dis_tmp;
+                    if (dis_tmp > p_path_finding->getDismountHeight()) {
+                        return false;
+                    }
+                }
             }
         }
     }
-}
-
-__attribute__((weak)) void uCharacter::checkWarpCheat() {
-    DDON_STUB("uCharacter::checkWarpCheat")
-    /* stub */
+    
+    return true;
 }
 
 __attribute__((weak)) bool uCharacter::getLifeAreaPointForEnemy(cGeneralPoint* * ppDst, u32 filterObjID, f32 maxRadius, f32 minRadius) {
     DDON_STUB("uCharacter::getLifeAreaPointForEnemy")
     return {};
+}
+
+void uCharacter::callbackShrink(cHitInfoAfter* pHitInfo) {
+    this->uDDOModel::callbackShrink(pHitInfo);
+    if (getActMgrPtr() == nullptr) {
+        return;
+    }
+    if (mGuardComponent.mpActionRequest == nullptr) {
+        return;
+    }
+    if (!getActMgrPtr()->checkPriority(nAction::PRIO_DMG_SHRINK, pHitInfo, false)) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (mDmActParam.mpAttackParam != nullptr) {
+        mDmActParam.mpAttackParam->copy(*pAttackParam);
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    } else {
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    }
+}
+
+void uCharacter::callbackShrinkSub(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    if (mDmActParam.mpAttackParam != nullptr) {
+        mDmActParam.mpAttackParam->copy(*pAttackParam);
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    } else {
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    }
+}
+
+void uCharacter::stDmActColParam::setAttackParam(const cAttackParam* pParam) {
+    if (mpAttackParam == nullptr) {
+        return;
+    }
+    mpAttackParam->copy(*pParam);
+}
+
+void uCharacter::stDmActColParam::setAttackParamTable(rAttackParam* pParam) {
+    if (pParam == mpAttackParamTable) {
+        return;
+    }
+    if (mpAttackParamTable != nullptr) {
+        mpAttackParamTable->release();
+        mpAttackParamTable = nullptr;
+    }
+    mpAttackParamTable = pParam;
+    if (pParam == nullptr) {
+        return;
+    }
+    pParam->addRef();
+}
+
+void uCharacter::callbackBlow(cHitInfoAfter* pHitInfo) {
+    this->uDDOModel::callbackBlow(pHitInfo);
+    if (getActMgrPtr() == nullptr) {
+        return;
+    }
+    if (mGuardComponent.mpActionRequest == nullptr) {
+        return;
+    }
+    if (!getActMgrPtr()->checkPriority(nAction::PRIO_DMG_BLOW, pHitInfo, false)) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    if (mDmActParam.mpAttackParam != nullptr) {
+        mDmActParam.mpAttackParam->copy(*pAttackParam);
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    } else {
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    }
+}
+
+bool uCharacter::callbackShake(cHitInfoAfter* pHitInfo) {
+    return this->uDDOModel::callbackShake(pHitInfo);
+}
+
+bool uCharacter::callbackDown(cHitInfoAfter* pHitInfo) {
+    return this->uDDOModel::callbackDown(pHitInfo);
+}
+
+void uCharacter::callbackStorm(cHitInfoAfter* pHitInfo) {
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    if (mDmActParam.mpAttackParam != nullptr) {
+        mDmActParam.mpAttackParam->copy(*pAttackParam);
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+    } else {
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+    }
+}
+
+bool uCharacter::isEnableQuake(cHitInfoAfter* pHitInfo) {
+    if (getActMgrPtr() != nullptr) {
+        if (mGuardComponent.mpActionRequest != nullptr) {
+            return getActMgrPtr()->checkPriority(nAction::PRIO_DMG_QUAKE, pHitInfo, false);
+        }
+    }
+    return false;
+}
+
+bool uCharacter::isEnableStorm(cHitInfoAfter* pHitInfo) {
+    if (getActMgrPtr() != nullptr) {
+        if (mGuardComponent.mpActionRequest != nullptr) {
+            if (getActMgrPtr()->checkPriority(nAction::PRIO_DMG_STORM, pHitInfo, false)) {
+                return pHitInfo->mCommonInfo.mpAttackParam != nullptr;
+            }
+        }
+    }
+    return false;
+}
+
+void uCharacter::callbackReqOcdAction(cOcdInfo& OcdInfo, bool initFlag) {
+    if (getActMgrPtr() == nullptr || getActionRequestPtr() == nullptr) {
+        return;
+    }
+    if (isDead()) {
+        return;
+    }
+    u32 actNo;
+    nAction::ACT_PRIO priority;
+    if (isObjStatusOld(0x200)) {
+        actNo = OcdInfo.getOcdActParam().getInitDownActNo();
+        priority = OcdInfo.getOcdActParam().getInitDownActPrio();
+        if (actNo == -1) {
+            return;
+        }
+        if (!getActMgrPtr()->checkPriority(priority, nullptr, false)) {
+            return;
+        }
+    } else if (!isObjStatusOld(0x1)) {
+        actNo = OcdInfo.getOcdActParam().getInitActionNo();
+        priority = OcdInfo.getOcdActParam().getInitActPriority();
+        if (actNo == -1) {
+            return;
+        }
+        if (!getActMgrPtr()->checkPriority(priority, nullptr, false)) {
+            return;
+        }
+        MtVector3 dir = nDDOMath::normalizeOwnerXZ(mDmActParam.getDamageDir(), *this);
+        MtMatrix mat;
+        nDDOMath::calcRotateVectorYZPos(mat, MtVector3::AxisY, dir, MtVector3::Zero);
+        mDamageQuat.setRotationMatrix(mat);
+    } else {
+        actNo = OcdInfo.getOcdActParam().getInitLandActNo();
+        priority = OcdInfo.getOcdActParam().getInitLandActPrio();
+        if (actNo == -1) {
+            return;
+        }
+        if (!getActMgrPtr()->checkPriority(priority, nullptr, false)) {
+            return;
+        }
+    }
+    getActionRequestPtr()->setDamageAction(actNo);
+}
+
+void uCharacter::callbackChecked(cHitInfo* pHitInfo) {
+    this->uDDOModel::callbackChecked(pHitInfo);
+    if (getOcdCtrlPtr() == nullptr) {
+        return;
+    }
+    getOcdCtrlPtr()->callbackChecked(pHitInfo);
 }
 
 bool uCharacter::makeDamageVec(nObjCollision::stDmageVecInfo* pInfo, nObjCollision::REACTION_TYPE reactionTyep, bool isAir, u32 type) {
@@ -1881,102 +2159,57 @@ bool uCharacter::makeDamageVec(nObjCollision::stDmageVecInfo* pInfo, nObjCollisi
     }
 }
 
-u32 uCharacter::decideDamageReactionOnlyFront(const MtVector3& dmVector, u32 ActNoF, bool isAdjustDir) {
-    MtVector3 curDir = getFinalQuat().getDirection();
-    MtVector3 curDir2D = nDDOMath::normalizeOwnerXZ(curDir, *this);
-    MtVector3 dmDir2D = nDDOMath::normalizeOwnerXZ(dmVector, *this);
-    nObjCollision::DM_REACTION_DIR dir = nObjCollision::DIR_FRONT;
-    if (isAdjustDir) {
-        setMyDirByDamageVec(dir, dmDir2D);
+void uCharacter::stDmActColParam::setAttackParam(u64 uID) {
+    u32 t0 = sObjCollision::getInstance()->extractTableUID(uID);
+    u32 attackParamIndex = sObjCollision::getInstance()->extractParamIndex(uID);
+    rAttackParam* pTable = sObjCollision::getInstance()->findAttackParamTable(t0);
+    if (pTable != nullptr) {
+        rAttackParam* v1_3;
+        if (mpAttackParamTable == pTable) {
+            v1_3 = pTable;
+        } else {
+            if (mpAttackParamTable != nullptr) {
+                mpAttackParamTable->release();
+                mpAttackParamTable = nullptr;
+            }
+            mpAttackParamTable = pTable;
+            pTable->addRef();
+            v1_3 = mpAttackParamTable;
+        }
+        cAttackParam* t1 = v1_3->getData(attackParamIndex);
+        if (t1 != nullptr) {
+            if (mpAttackParam != nullptr) {
+                mpAttackParam->copy(*t1);
+                return;
+            }
+        }
     }
-    return ActNoF;
 }
 
-__attribute__((weak)) u32 uCharacter::decideDamageReaction4Dir(cHitInfoAfter* pHitInfo, u32 ActNoF, u32 ActNoB, u32 ActNoL, u32 ActNoR, bool isAdjustDir) {
-    DDON_STUB("uCharacter::decideDamageReaction4Dir")
-    return {};
-}
-
-__attribute__((weak)) u32 uCharacter::decideDamageReaction2DirFB(cHitInfoAfter* pHitInfo, u32 ActNoF, u32 ActNoB, bool isAdjustDir) {
-    DDON_STUB("uCharacter::decideDamageReaction2DirFB")
-    return {};
-}
-
-__attribute__((weak)) u32 uCharacter::decideDamageReaction2DirLR(cHitInfoAfter* pHitInfo, u32 ActNoL, u32 ActNoR, bool isAdjustDir) {
-    DDON_STUB("uCharacter::decideDamageReaction2DirLR")
-    return {};
-}
-
-__attribute__((weak)) u32 uCharacter::decideDamageReactionOnlyFront(cHitInfoAfter* pHitInfo, u32 ActNoF, bool isAdjustDir) {
-    DDON_STUB("uCharacter::decideDamageReactionOnlyFront")
-    return {};
-}
-
-void uCharacter::setMyDirByDamageVec(nObjCollision::DM_REACTION_DIR dir, const MtVector3& dmVec) {
-    MtVector3 finalMyDir(dmVec);
-    switch (dir) {
-    case nObjCollision::DIR_FRONT:
-        setFinalDirByFrame(finalMyDir, 0.0f);
-        break;
-    case nObjCollision::DIR_BACK:
-        setFinalDirByFrame(finalMyDir * -1.0f, 0.0f);
-        break;
-    case nObjCollision::DIR_LEFT: {
-        f32 rot = -1.57079649f;
-        MtMatrix mat;
-        mat.setRotateY(rot);
-        finalMyDir = finalMyDir.transform(mat);
-        setFinalDirByFrame(finalMyDir, 0.0f);
-        break;
+void uCharacter::clearOcdAll() {
+    cpOcdCtrl* pOcdCtrl = getOcdCtrlPtr();
+    unsigned int i0_3;
+    if (pOcdCtrl == nullptr) {
+        return;
+    } else {
+        i0_3 = 1;
     }
-    case nObjCollision::DIR_RIGHT: {
-        f32 rot = 1.57079649f;
-        MtMatrix mat;
-        mat.setRotateY(rot);
-        finalMyDir = finalMyDir.transform(mat);
-        setFinalDirByFrame(finalMyDir, 0.0f);
-        break;
+    for (;;) {
+        pOcdCtrl->reqOcdCure(i0_3);
+        if ((i0_3 + 1u) != 28) {
+            i0_3 += 1u;
+        } else {
+            break;
+        }
     }
+    for (unsigned int i2_3 = 4097; i2_3 != 4128; i2_3 += 1u) {
+        pOcdCtrl->reqOcdCure(i2_3);
     }
-    setQuat(getFinalQuat());
-}
-
-void uCharacter::calcWorldMatrix(u32 mode, bool debug_disp, MtColor col) {
-    this->uCoord::updateLocalMatrix();
-    this->uBaseModel::updateWorldMatrix();
-    updateJointWorldMatrix(mJointDepthTable, mJointNum, 0u);
-}
-
-void uCharacter::updateWorldMatrix() {
-    calcWorldMatrix(0, false, MtColor::Green);
-    if (!isDraw()) {
-        mMotionBlurSetup = 2;
-    }
-    if (mpModel != nullptr) {
-        mModelStatus |= S_JOINT_READY;
-    }
-    uModel::updateBoundary();
-}
-
-void uCharacter::calcWMat(uModel::Joint* pwk) {
-    this->uModel::calcWMat(pwk);
-}
-
-void uCharacter::calcWMatScaleInherit(uModel::Joint* pwk) {
-    this->uModel::calcWMatScaleInherit(pwk);
-}
-
-void uCharacter::calcWMatScaleGlobal(uModel::Joint* pwk) {
-    this->uModel::calcWMatScaleGlobal(pwk);
-}
-
-void uCharacter::calcWMatNoScale(uModel::Joint* pwk) {
-    this->uModel::calcWMatNoScale(pwk);
-}
-
-__attribute__((weak)) void uCharacter::updateJointWorldMatrixEx(const u8* jointTable, const u32 jointNum, const u32 updateWorldMode) {
-    DDON_STUB("uCharacter::updateJointWorldMatrixEx")
-    /* stub */
+    pOcdCtrl->reqOcdCure(8193u);
+    pOcdCtrl->reqOcdCure(8194u);
+    pOcdCtrl->reqOcdCure(8195u);
+    pOcdCtrl->reqOcdCure(8196u);
+    pOcdCtrl->reqOcdCure(8197u);
 }
 
 f32 uCharacter::getMotionInterFrame(u32 mot_no) {
@@ -2015,10 +2248,6 @@ u32 uCharacter::getThinkMode() {
 void uCharacter::setThinkMode(u32) {
 }
 
-cEvaluationName::cEvaluation* uCharacter::getEvaluation() {
-    return nullptr;
-}
-
 void uCharacter::callbackAttackEva(cHitInfo* pHitInfo) {
     cEvaluationName::cEvaluation* p_eva = getEvaluation();
     if (p_eva == nullptr) {
@@ -2039,6 +2268,25 @@ void uCharacter::callbackAttackEva(cHitInfo* pHitInfo) {
     f32 t4 = frame64.mEvalutionCategoryHosei;
     uDDOModel* t5 = pHitInfo->mpDfdModel;
     p_eva->perNeverEvaValue(static_cast<MtObject*>(t5), t4);
+}
+
+void uCharacter::callbackCreateNodeEva(cHitNode* pHitNode) {
+    if (pHitNode == nullptr) {
+        return;
+    }
+    const cCollNode* pNolCode = pHitNode->getCollNode();
+    if (pNolCode != nullptr && (pNolCode->mColNodeFlag & 1u) != 0) {
+        cEvaluationName::cEvaluation* p_eva = getEvaluation();
+        if (p_eva != nullptr) {
+            uDDOModel* pEvaTop = p_eva->getEvaHighUnit();
+            if (pEvaTop != nullptr) {
+                cEvaluationName::cEvaluation::EVALUATION_RESULT data = p_eva->getCategoryData(13);
+                if (data.mEvalutionCategory == 13) {
+                    p_eva->perNeverEvaValue(pEvaTop, data.mEvalutionCategoryEizokuHosei);
+                }
+            }
+        }
+    }
 }
 
 void uCharacter::callbackDamageAfterEva(cHitInfoAfter* pHitInfo) {
@@ -2107,61 +2355,83 @@ void uCharacter::callbackDamageAfterEva(cHitInfoAfter* pHitInfo) {
     }
 }
 
-void uCharacter::callbackCreateNodeEva(cHitNode* pHitNode) {
-    if (pHitNode == nullptr) {
-        return;
+void uCharacter::setMyDirByDamageVec(nObjCollision::DM_REACTION_DIR dir, const MtVector3& dmVec) {
+    MtVector3 finalMyDir(dmVec);
+    switch (dir) {
+    case nObjCollision::DIR_FRONT:
+        setFinalDirByFrame(finalMyDir, 0.0f);
+        break;
+    case nObjCollision::DIR_BACK:
+        setFinalDirByFrame(finalMyDir * -1.0f, 0.0f);
+        break;
+    case nObjCollision::DIR_LEFT: {
+        f32 rot = -1.57079649f;
+        MtMatrix mat;
+        mat.setRotateY(rot);
+        finalMyDir = finalMyDir.transform(mat);
+        setFinalDirByFrame(finalMyDir, 0.0f);
+        break;
     }
-    const cCollNode* pNolCode = pHitNode->getCollNode();
-    if (pNolCode != nullptr && (pNolCode->mColNodeFlag & 1u) != 0) {
-        cEvaluationName::cEvaluation* p_eva = getEvaluation();
-        if (p_eva != nullptr) {
-            uDDOModel* pEvaTop = p_eva->getEvaHighUnit();
-            if (pEvaTop != nullptr) {
-                cEvaluationName::cEvaluation::EVALUATION_RESULT data = p_eva->getCategoryData(13);
-                if (data.mEvalutionCategory == 13) {
-                    p_eva->perNeverEvaValue(pEvaTop, data.mEvalutionCategoryEizokuHosei);
-                }
-            }
-        }
+    case nObjCollision::DIR_RIGHT: {
+        f32 rot = 1.57079649f;
+        MtMatrix mat;
+        mat.setRotateY(rot);
+        finalMyDir = finalMyDir.transform(mat);
+        setFinalDirByFrame(finalMyDir, 0.0f);
+        break;
     }
+    }
+    setQuat(getFinalQuat());
+}
+
+u32 uCharacter::decideDamageReaction4Dir(cHitInfoAfter* pHitInfo, u32 ActNoF, u32 ActNoB, u32 ActNoL, u32 ActNoR, bool isAdjustDir) {
+    if (pHitInfo == nullptr) {
+        return ActNoF;
+    }
+    MtVector3 dmDir(pHitInfo->mCommonInfo.mDamageDir);
+    return decideDamageReaction4Dir(dmDir, ActNoF, ActNoB, ActNoL, ActNoR, isAdjustDir);
+}
+
+u32 uCharacter::decideDamageReaction2DirFB(cHitInfoAfter* pHitInfo, u32 ActNoF, u32 ActNoB, bool isAdjustDir) {
+    if (pHitInfo == nullptr) {
+        return ActNoF;
+    }
+    MtVector3 dmDir(pHitInfo->mCommonInfo.mDamageDir);
+    return decideDamageReaction2DirFB(dmDir, ActNoF, ActNoB, isAdjustDir);
+}
+
+u32 uCharacter::decideDamageReaction2DirLR(cHitInfoAfter* pHitInfo, u32 ActNoL, u32 ActNoR, bool isAdjustDir) {
+    if (pHitInfo == nullptr) {
+        return ActNoL;
+    }
+    MtVector3 dmDir(pHitInfo->mCommonInfo.mDamageDir);
+    return decideDamageReaction2DirFB(dmDir, ActNoL, ActNoR, isAdjustDir);
+}
+
+u32 uCharacter::decideDamageReactionOnlyFront(const MtVector3& dmVector, u32 ActNoF, bool isAdjustDir) {
+    MtVector3 curDir = getFinalQuat().getDirection();
+    MtVector3 curDir2D = nDDOMath::normalizeOwnerXZ(curDir, *this);
+    MtVector3 dmDir2D = nDDOMath::normalizeOwnerXZ(dmVector, *this);
+    nObjCollision::DM_REACTION_DIR dir = nObjCollision::DIR_FRONT;
+    if (isAdjustDir) {
+        setMyDirByDamageVec(dir, dmDir2D);
+    }
+    return ActNoF;
+}
+
+u32 uCharacter::decideDamageReactionOnlyFront(cHitInfoAfter* pHitInfo, u32 ActNoF, bool isAdjustDir) {
+    if (pHitInfo == nullptr) {
+        return ActNoF;
+    }
+    MtVector3 dmDir(pHitInfo->mCommonInfo.mDamageDir);
+    return decideDamageReactionOnlyFront(dmDir, ActNoF, isAdjustDir);
 }
 
 bool uCharacter::callbackMotRateCheck(uModel::Motion* pMotion) {
     return false;
 }
 
-void uCharacter::setNamedId(u32 namedId) {
-    if ((mpNamedParam = sSetManager::getInstance()->getNamedData(namedId)) == nullptr) {
-        return;
-    }
-    mNamedNo = namedId;
-}
-
-cNamedParam* uCharacter::getNamedParam() const {
-    uControl* v0_3 = getCtrl();
-    if (v0_3 != nullptr) {
-        const MtDTI& t0 = v0_3->getDTI();
-        MT_CTSTR v0_1 = uControlEnemy::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                if (static_cast<uControlEnemy*>(v0_3)->mRaidBossID != 0) {
-                    if (getCtrl() != nullptr) {
-                        if (getCtrl()->mCtrlType == 32) {
-                            return sQuestManagerExt::getInstance()->getRaidBossEnemyParam(static_cast<uControlEnemy*>(getCtrl())->getRaidBossID());
-                        }
-                    }
-                }
-                return mpNamedParam;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    return mpNamedParam;
+void uCharacter::effectCondistionFromScr() {
 }
 
 bool uCharacter::createEnemyNpcHeadUI() {
@@ -2229,64 +2499,35 @@ bool uCharacter::isRaidBoss() const {
     return false;
 }
 
+void uCharacter::callbackMoveFreeze_On() {
+}
+
+void uCharacter::callbackMoveFreeze_Update() {
+}
+
+void uCharacter::callbackMoveFreeze_Off() {
+}
+
+void uCharacter::setNamedId(u32 namedId) {
+    if ((mpNamedParam = sSetManager::getInstance()->getNamedData(namedId)) == nullptr) {
+        return;
+    }
+    mNamedNo = namedId;
+}
+
+const MtDTI& uCharacter::getDTI() const {
+    return uCharacter::DTI;
+}
+
+u32 uCharacter::actionConvert(u32 actNo) {
+    return actNo;
+}
+
+cEvaluationName::cEvaluation* uCharacter::getEvaluation() {
+    return nullptr;
+}
+
 bool uCharacter::isUseAdvBgmEnemy() const {
     return false;
-}
-
-inline uCharacter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCharacter::MyDTI uCharacter::DTI("uCharacter", &::uDDOModel::DTI, 9824ul, 0u, 0u);
-
-MtObject* uCharacter::MyDTI::newInstance() const {
-    return new (16u) uCharacter;
-}
-
-void uCharacter::stDmActColParam::setAttackParam(u64 uID) {
-    u32 t0 = sObjCollision::getInstance()->extractTableUID(uID);
-    u32 attackParamIndex = sObjCollision::getInstance()->extractParamIndex(uID);
-    rAttackParam* pTable = sObjCollision::getInstance()->findAttackParamTable(t0);
-    if (pTable != nullptr) {
-        rAttackParam* v1_3;
-        if (mpAttackParamTable == pTable) {
-            v1_3 = pTable;
-        } else {
-            if (mpAttackParamTable != nullptr) {
-                mpAttackParamTable->release();
-                mpAttackParamTable = nullptr;
-            }
-            mpAttackParamTable = pTable;
-            pTable->addRef();
-            v1_3 = mpAttackParamTable;
-        }
-        cAttackParam* t1 = v1_3->getData(attackParamIndex);
-        if (t1 != nullptr) {
-            if (mpAttackParam != nullptr) {
-                mpAttackParam->copy(*t1);
-                return;
-            }
-        }
-    }
-}
-
-void uCharacter::stDmActColParam::setAttackParam(const cAttackParam* pParam) {
-    if (mpAttackParam == nullptr) {
-        return;
-    }
-    mpAttackParam->copy(*pParam);
-}
-
-void uCharacter::stDmActColParam::setAttackParamTable(rAttackParam* pParam) {
-    if (pParam == mpAttackParamTable) {
-        return;
-    }
-    if (mpAttackParamTable != nullptr) {
-        mpAttackParamTable->release();
-        mpAttackParamTable = nullptr;
-    }
-    mpAttackParamTable = pParam;
-    if (pParam == nullptr) {
-        return;
-    }
-    pParam->addRef();
 }
 

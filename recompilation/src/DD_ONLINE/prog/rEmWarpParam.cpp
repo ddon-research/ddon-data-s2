@@ -10,20 +10,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmWarpParam::getDTI() const {
-    return cEmWarpParam::DTI;
-}
-
 inline cEmWarpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEmWarpParam::MyDTI cEmWarpParam::DTI("cEmWarpParam", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rEmWarpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmWarpParam::MyDTI rEmWarpParam::DTI("rEmWarpParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEmWarpParam::MyDTI::newInstance() const {
     return new (16u) cEmWarpParam;
 }
 
-const MtDTI& rEmWarpParam::getDTI() const {
-    return rEmWarpParam::DTI;
+MtObject* rEmWarpParam::MyDTI::newInstance() const {
+    return new (16u) rEmWarpParam;
 }
 
 bool rEmWarpParam::loadData(MtDataReader& r, cEmWarpParam* pData) {
@@ -35,6 +35,10 @@ bool rEmWarpParam::loadData(MtDataReader& r, cEmWarpParam* pData) {
     return true;
 }
 
+const MtDTI& rEmWarpParam::getDTI() const {
+    return rEmWarpParam::DTI;
+}
+
 MT_CTSTR rEmWarpParam::getExt() const {
     return "ewp";
 }
@@ -43,12 +47,8 @@ u32 rEmWarpParam::getDataVersion() const {
     return 3;
 }
 
-inline rEmWarpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmWarpParam::MyDTI rEmWarpParam::DTI("rEmWarpParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmWarpParam::MyDTI::newInstance() const {
-    return new (16u) rEmWarpParam;
+const MtDTI& cEmWarpParam::getDTI() const {
+    return cEmWarpParam::DTI;
 }
 
 template cEmWarpParam* rTbl2<cEmWarpParam>::getData(unsigned int);

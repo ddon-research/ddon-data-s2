@@ -33,40 +33,17 @@ u32 sCollision::castConvex(MtVector3& pos, const MtVector3& old, const MtSphere&
     return castConvex(pos, old, sphere, static_cast<sCollision::TriangleInfo*>(nullptr), param);
 }
 
-__attribute__((weak)) u32 sCollision::castConvex(MtVector3& pos, const MtVector3& old, const MtSphere& sphere, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param) {
-    DDON_STUB("sCollision::castConvex")
-    return {};
-}
-
-__attribute__((weak)) u32 sCollision::castConvexCached(MtVector3& pos, const MtVector3& old, const MtSphere& sphere, sCollision::PreTraverseInfo& TraverseInfo, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param) {
-    DDON_STUB("sCollision::castConvexCached")
-    return {};
-}
-
-u32 sCollision::castConvexCached(MtVector3& pos, const MtVector3& old, const MtCapsule& capsule, sCollision::PreTraverseInfo& TraverseInfo, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param) {
+u32 sCollision::castConvex(MtVector3& pos, const MtVector3& old, const MtSphere& sphere, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param) {
     setUseMvFuncForDebugDraw(false);
-    alignas(sCollision::TraverseInfo) unsigned char t1[sizeof(sCollision::TraverseInfo)];
-    sCollision::TraverseInfo& MyTraverseInfo = *reinterpret_cast<sCollision::TraverseInfo*>(t1);
-    MyTraverseInfo.mTraverseConvexAABB.mType = MtGeometry::TYPE_AABB;
-    *reinterpret_cast<f32*>(reinterpret_cast<char*>(&MyTraverseInfo.mTraverseConvexAABB) + 12) = MtGeomConvex::DISTANCE_DEFAULT_MARGIN;
-    // workaround
-    new (&MyTraverseInfo.mTraverseConvexAABB) MtGeomAABB(MyTraverseInfo.mTraverseConvexAABB);
-    MyTraverseInfo.mFlgExtendTraverseGeometry = false;
-    __builtin_memset(&MyTraverseInfo.mCallbackStack[0], 0, sizeof(MyTraverseInfo.mCallbackStack) + sizeof(MyTraverseInfo.mRegistCallbackNum) + sizeof(MyTraverseInfo.mCallbackUseIndex));
-    MyTraverseInfo.mpCollisionInfo = nullptr;
-    MyTraverseInfo.mpSbc = nullptr;
-    MyTraverseInfo.mpDSbc = nullptr;
-    MyTraverseInfo.mpSbcInfo = nullptr;
-    MyTraverseInfo.mpOwnerObj = this;
-    MyTraverseInfo.mpCollisionParam = &param;
-    MyTraverseInfo.mFlgBaseNormal = false;
-    MyTraverseInfo.mCallbackStack[0].mpFuncN = static_cast<CONTACT_CALLBACK_HIT>(&sCollision::enumCapsuleTriangleFunc);
-    MyTraverseInfo.mCallbackStack[0].mpMoveFuncN = static_cast<CONTACT_CALLBACK_MV>(&sCollision::enumCapsuleMoveFunc);
-    MyTraverseInfo.mCallbackStack[0].mpResetFuncN = static_cast<CONTACT_CALLBACK_RESET>(&sCollision::enumCapsuleResetFunc);
-    MyTraverseInfo.mCallbackStack[0].mpNodeFunc = reinterpret_cast<CONTACT_CALLBACK_BASIC_SCR>(&sCollision::enumNodeContactCast);
-    MyTraverseInfo.mCallbackStack[0].mpHeightFieldFunc = static_cast<CONTACT_CALLBACK_HEIGHTFIELD_SCR>(&sCollision::enumCapsuleHeightFieldFunc);
-    MyTraverseInfo.mpPreTraverseInfo = &TraverseInfo;
-    const u32 ret = castConvexCoreCached(pos, old, capsule, pTriInfo, param, MyTraverseInfo);
+    sCollision::TraverseInfo MyTraverseInfo;
+    MyTraverseInfo.initialize(this, param, false);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpFuncPairPolygonN = static_cast<CONTACT_CALLBACK_HIT_PAIR_POLYGON>(&sCollision::enumSphereTriangleFuncForPairPolygon);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpFuncN = static_cast<CONTACT_CALLBACK_HIT>(&sCollision::enumSphereTriangleFunc);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpMoveFuncN = static_cast<CONTACT_CALLBACK_MV>(&sCollision::enumSphereMoveFunc);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpResetFuncN = static_cast<CONTACT_CALLBACK_RESET>(&sCollision::enumSphereResetFunc);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpNodeFunc = reinterpret_cast<CONTACT_CALLBACK_BASIC_SCR>(&sCollision::enumNodeContactCast);
+    MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpHeightFieldFunc = static_cast<CONTACT_CALLBACK_HEIGHTFIELD_SCR>(&sCollision::enumSphereHeightFieldFunc);
+    u32 ret = castConvexCore(pos, old, sphere, pTriInfo, param, MyTraverseInfo);
     return ret;
 }
 
@@ -80,19 +57,22 @@ void sCollision::castConvexBeforeFunc_Sphere(sCollision::TraverseInfo& MyTravers
     MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpHeightFieldFunc = static_cast<sCollision::CONTACT_CALLBACK_HEIGHTFIELD_SCR>(&sCollision::enumSphereHeightFieldFunc);
 }
 
-__attribute__((weak)) u32 sCollision::castConvexCore(MtVector3& pos, const MtVector3& old, const MtCapsule& capsule, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param, sCollision::TraverseInfo& MyTraverseInfo) {
-    DDON_STUB("sCollision::castConvexCore")
-    return {};
-}
-
-__attribute__((weak)) u32 sCollision::castConvexCoreCached(MtVector3& pos, const MtVector3& old, const MtCapsule& capsule, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param, sCollision::TraverseInfo& MyTraverseInfo) {
-    DDON_STUB("sCollision::castConvexCoreCached")
-    return {};
-}
-
-__attribute__((weak)) u32 sCollision::castConvexCore(MtVector3& pos, const MtVector3& old, const MtAABB& aabb, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param, sCollision::TraverseInfo& MyTraverseInfo) {
-    DDON_STUB("sCollision::castConvexCore")
-    return {};
+u32 sCollision::castConvexCached(MtVector3& pos, const MtVector3& old, const MtSphere& sphere, sCollision::PreTraverseInfo& TraverseInfo, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param) {
+    setUseMvFuncForDebugDraw(false);
+    sCollision::TraverseInfo MyTraverseInfo;
+    MyTraverseInfo.initialize(this, param, false);
+    MyTraverseInfo.mCallbackStack[0].mpFuncPairPolygonN = static_cast<CONTACT_CALLBACK_HIT_PAIR_POLYGON>(&sCollision::enumSphereTriangleFuncForPairPolygon);
+    MyTraverseInfo.mCallbackStack[0].mpFuncN = static_cast<CONTACT_CALLBACK_HIT>(&sCollision::enumSphereTriangleFunc);
+    MyTraverseInfo.mCallbackStack[0].mpMoveFuncN = static_cast<CONTACT_CALLBACK_MV>(&sCollision::enumSphereMoveFunc);
+    MyTraverseInfo.mCallbackStack[0].mpResetFuncN = static_cast<CONTACT_CALLBACK_RESET>(&sCollision::enumSphereResetFunc);
+    MyTraverseInfo.mCallbackStack[0].mpNodeFunc = reinterpret_cast<CONTACT_CALLBACK_BASIC_SCR>(&sCollision::enumNodeContactCast);
+    MyTraverseInfo.mCallbackStack[0].mpHeightFieldFunc = static_cast<CONTACT_CALLBACK_HEIGHTFIELD_SCR>(&sCollision::enumSphereHeightFieldFunc);
+    MyTraverseInfo.registPreTraverseInfo(TraverseInfo);
+    MtGeomSphere s(sphere);
+    MtGeomSphere sT(sphere);
+    sCollision::ScrCollisionInfoCastConvex MyCollisionInfo(old, pos - old, &s, &sT, pTriInfo, 0.01f);
+    u32 ret = castConvexCoreMain(pos, old, pTriInfo, param, MyTraverseInfo, MyCollisionInfo, static_cast<CONTACT_CALLBACK_ENUM>(&sCollision::enumContactPolygonCached));
+    return ret;
 }
 
 u32 sCollision::castConvexCoreMain(MtVector3& pos, const MtVector3& old, sCollision::TriangleInfo* pTriangleInfo, const sCollision::Param& param, sCollision::TraverseInfo& MyTraverseInfo, sCollision::ScrCollisionInfoCastConvex& MyCollisionInfo, sCollision::CONTACT_CALLBACK_ENUM pCheckFunc) {
@@ -141,9 +121,69 @@ u32 sCollision::castConvexCoreMain(MtVector3& pos, const MtVector3& old, sCollis
     return getAdjustContactTypeWithForceAttribute(MODE_AUTO, hplaneNormalW.y, info.getAttribute());
 }
 
+u32 sCollision::castConvexCore(MtVector3& pos, const MtVector3& old, const MtCapsule& capsule, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param, sCollision::TraverseInfo& MyTraverseInfo) {
+    MtGeomCapsule s(capsule);
+    MtGeomCapsule sT(capsule);
+    ScrCollisionInfoCastConvex MyCollisionInfo(old, pos - old, &s, &sT, pTriInfo, 0.01f);
+    MyCollisionInfo.workVec[3] = capsule.r;
+    return castConvexCoreMain(pos, old, pTriInfo, param, MyTraverseInfo, MyCollisionInfo, static_cast<CONTACT_CALLBACK_ENUM>(&sCollision::enumContactPolygonNormal));
+}
+
+u32 sCollision::castConvexCached(MtVector3& pos, const MtVector3& old, const MtCapsule& capsule, sCollision::PreTraverseInfo& TraverseInfo, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param) {
+    setUseMvFuncForDebugDraw(false);
+    alignas(sCollision::TraverseInfo) unsigned char t1[sizeof(sCollision::TraverseInfo)];
+    sCollision::TraverseInfo& MyTraverseInfo = *reinterpret_cast<sCollision::TraverseInfo*>(t1);
+    MyTraverseInfo.mTraverseConvexAABB.mType = MtGeometry::TYPE_AABB;
+    *reinterpret_cast<f32*>(reinterpret_cast<char*>(&MyTraverseInfo.mTraverseConvexAABB) + 12) = MtGeomConvex::DISTANCE_DEFAULT_MARGIN;
+    // workaround
+    new (&MyTraverseInfo.mTraverseConvexAABB) MtGeomAABB(MyTraverseInfo.mTraverseConvexAABB);
+    MyTraverseInfo.mFlgExtendTraverseGeometry = false;
+    __builtin_memset(&MyTraverseInfo.mCallbackStack[0], 0, sizeof(MyTraverseInfo.mCallbackStack) + sizeof(MyTraverseInfo.mRegistCallbackNum) + sizeof(MyTraverseInfo.mCallbackUseIndex));
+    MyTraverseInfo.mpCollisionInfo = nullptr;
+    MyTraverseInfo.mpSbc = nullptr;
+    MyTraverseInfo.mpDSbc = nullptr;
+    MyTraverseInfo.mpSbcInfo = nullptr;
+    MyTraverseInfo.mpOwnerObj = this;
+    MyTraverseInfo.mpCollisionParam = &param;
+    MyTraverseInfo.mFlgBaseNormal = false;
+    MyTraverseInfo.mCallbackStack[0].mpFuncN = static_cast<CONTACT_CALLBACK_HIT>(&sCollision::enumCapsuleTriangleFunc);
+    MyTraverseInfo.mCallbackStack[0].mpMoveFuncN = static_cast<CONTACT_CALLBACK_MV>(&sCollision::enumCapsuleMoveFunc);
+    MyTraverseInfo.mCallbackStack[0].mpResetFuncN = static_cast<CONTACT_CALLBACK_RESET>(&sCollision::enumCapsuleResetFunc);
+    MyTraverseInfo.mCallbackStack[0].mpNodeFunc = reinterpret_cast<CONTACT_CALLBACK_BASIC_SCR>(&sCollision::enumNodeContactCast);
+    MyTraverseInfo.mCallbackStack[0].mpHeightFieldFunc = static_cast<CONTACT_CALLBACK_HEIGHTFIELD_SCR>(&sCollision::enumCapsuleHeightFieldFunc);
+    MyTraverseInfo.mpPreTraverseInfo = &TraverseInfo;
+    const u32 ret = castConvexCoreCached(pos, old, capsule, pTriInfo, param, MyTraverseInfo);
+    return ret;
+}
+
+u32 sCollision::castConvexCoreCached(MtVector3& pos, const MtVector3& old, const MtCapsule& capsule, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param, sCollision::TraverseInfo& MyTraverseInfo) {
+    MtGeomCapsule s(capsule);
+    MtGeomCapsule sT(capsule);
+    ScrCollisionInfoCastConvex MyCollisionInfo(old, pos - old, &s, &sT, pTriInfo, 0.01f);
+    MyCollisionInfo.workVec[3] = capsule.r;
+    return castConvexCoreMain(pos, old, pTriInfo, param, MyTraverseInfo, MyCollisionInfo, static_cast<CONTACT_CALLBACK_ENUM>(&sCollision::enumContactPolygonCached));
+}
+
+u32 sCollision::castConvexCore(MtVector3& pos, const MtVector3& old, const MtAABB& aabb, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param, sCollision::TraverseInfo& MyTraverseInfo) {
+    MtGeomAABB aabbWork(aabb);
+    MtGeomOBB obbWorkT;
+    aabb.convertOBB(obbWorkT.mOBB);
+    ScrCollisionInfoCastConvex MyCollisionInfo(old, pos - old, &aabbWork, &obbWorkT, pTriInfo, 0.01f);
+    return castConvexCoreMain(pos, old, pTriInfo, param, MyTraverseInfo, MyCollisionInfo, static_cast<CONTACT_CALLBACK_ENUM>(&sCollision::enumContactPolygonNormal));
+}
+
 __attribute__((weak)) u32 sCollision::castConvexWithConvexCheck(MtVector3& pos, const MtVector3& old, const MtGeometry* pConvex, sCollision::TriangleInfo& triInfo, const sCollision::Param& param) {
     DDON_STUB("sCollision::castConvexWithConvexCheck")
     return {};
+}
+
+inline u32 sCollision::castConvexCore(MtVector3& pos, const MtVector3& old, const MtSphere& sphere, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param, sCollision::TraverseInfo& MyTraverseInfo) {
+    // unproven
+    MtGeomSphere s(sphere);
+    MtGeomSphere sT(sphere);
+    ScrCollisionInfoCastConvex MyCollisionInfo(old, pos - old, &s, &sT, pTriInfo, 0.01f);
+    enumSphereTriBeforeFunc(sphere, MyCollisionInfo);
+    return castConvexCoreMain(pos, old, pTriInfo, param, MyTraverseInfo, MyCollisionInfo, static_cast<CONTACT_CALLBACK_ENUM>(&sCollision::enumContactPolygonNormal));
 }
 
 inline void sCollision::ActiveNodeInfo::startCallback(sCollision::CALLBACK_MODE mode, sCollision::Node* pNode, MtContact* pContact, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
@@ -151,5 +191,14 @@ inline void sCollision::ActiveNodeInfo::startCallback(sCollision::CALLBACK_MODE 
         return;
     }
     (mpCallbackOwner->*mpCallbackFunc)(mode, mpActiveNode, pNode, pContact, mCallbackParam, pTriInfo, HitGeomThisID, HitGeomID, Hited);
+}
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
 }
 

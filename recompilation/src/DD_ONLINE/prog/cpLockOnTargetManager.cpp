@@ -34,8 +34,12 @@
 using u32 = unsigned int;
 void GUIAIM_TARGET_MARKER_SAFE_END(u32& targetMarkerId);
 
-const MtDTI& cpLockOnTargetManager::getDTI() const {
-    return cpLockOnTargetManager::DTI;
+inline cpLockOnTargetManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpLockOnTargetManager::MyDTI cpLockOnTargetManager::DTI("cpLockOnTargetManager", &::cpComponent::DTI, 304ul, 0u, 0u);
+
+MtObject* cpLockOnTargetManager::MyDTI::newInstance() const {
+    return new (16u) cpLockOnTargetManager;
 }
 
 void* cpLockOnTargetManager::operator new(size_t sz, u32 align) {
@@ -69,6 +73,19 @@ cpLockOnTargetManager::~cpLockOnTargetManager() {
     mprSE = nullptr;
 }
 
+void cpLockOnTargetManager::setup() {
+    this->cpComponent::setup();
+    uDDOModel* p = static_cast<uDDOModel*>(this->mpOwner);
+    this->mpModel = p;
+    if (p != nullptr && p->isMyPlayer()) {
+        rSoundRequest* pRes = static_cast<rSoundRequest*>(sArchiveManager::mpInstance->createRes("Human", "RES_ID_HM_COM_SRQR", 1u, false));
+        if (pRes != nullptr) {
+            this->mprSE = pRes;
+        }
+        this->mSENoLockOn = 201;
+    }
+}
+
 void cpLockOnTargetManager::init(u32 maxLockOnNum, bool isSameMulti, nGUIAim::TARGET_MARKER_TYPE targetMarkerType, nDDOModel::LOCKON_TARGET_TYPE lockOnTargetType) {
     mMaxNum = maxLockOnNum;
     mNextIndex = 0;
@@ -90,39 +107,88 @@ void cpLockOnTargetManager::init(u32 maxLockOnNum, bool isSameMulti, nGUIAim::TA
     mMaterialFlag = 0xFFFFFFFF;
 }
 
-void cpLockOnTargetManager::setMaxLockOnNum(u32 num) {
-    mMaxNum = num;
-    if (mPtrs.elems[(mNextIndex <= 7u) ? mNextIndex : 0u].mpPtr == nullptr) {
+void cpLockOnTargetManager::add(const cpLockOn::cLockOnTarget* p, bool isEffect) {
+    if (p == nullptr) {
         return;
     }
-    mNextIndex = ((mNextIndex + 1u) < num) ? (mNextIndex + 1u) : 0u;
-}
-
-__attribute__((weak)) void cpLockOnTargetManager::add(const cpLockOn::cLockOnTarget* p, bool isEffect) {
-    DDON_STUB("cpLockOnTargetManager::add")
-    /* stub */
-}
-
-__attribute__((weak)) bool cpLockOnTargetManager::insertToEmpty(const cpLockOn::cLockOnTarget* p, bool isEffect, bool isSE) {
-    DDON_STUB("cpLockOnTargetManager::insertToEmpty")
-    return {};
-}
-
-__attribute__((weak)) void cpLockOnTargetManager::erase(const cpLockOn::cLockOnTarget* p) {
-    DDON_STUB("cpLockOnTargetManager::erase")
-    /* stub */
-}
-
-void cpLockOnTargetManager::setup() {
-    this->cpComponent::setup();
-    uDDOModel* p = static_cast<uDDOModel*>(this->mpOwner);
-    this->mpModel = p;
-    if (p != nullptr && p->isMyPlayer()) {
-        rSoundRequest* pRes = static_cast<rSoundRequest*>(sArchiveManager::mpInstance->createRes("Human", "RES_ID_HM_COM_SRQR", 1u, false));
-        if (pRes != nullptr) {
-            this->mprSE = pRes;
+    if (mTargetMarkerIdNow == 0xffffffff) {
+        uDDOModel* p_model = mpModel;
+        if (p_model && p_model->isMyPlayer() && mLockOnType != nDDOModel::TYPE_NO_EFF) {
+            mTargetMarkerIdNow = static_cast<sGUIExt*>(sGUI::getInstance())->setAimTargetMarker(mTargetMarkerType, mLockOnType, p->mPos);
         }
-        this->mSENoLockOn = 201;
+    }
+    mpLockOnLast = p;
+    if (!mIsSameMulti) {
+        for (u32 i = 0; i < mMaxNum; i++) {
+            const cpLockOn::cLockOnTarget* p_tgt = mPtrs[i].get();
+            if (p_tgt == p) {
+                return;
+            }
+        }
+    }
+    mPtrs[mNextIndex] = p;
+    if (isEffect) {
+        setLockOnEffect(mNextIndex, p);
+        if (mprSE) {
+            uDDOModel* p_model = mpModel;
+            if (p_model && p_model->isMyPlayer() && mLockOnType != nDDOModel::TYPE_NO_EFF) {
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mprSE, mSENoLockOn, reinterpret_cast<uintptr>(p_model), p_model->getWorldPos(), 0, nullptr, nullptr);
+            }
+        }
+    }
+    mNextIndex++;
+    if (mNextIndex >= mMaxNum) {
+        mNextIndex = 0;
+    }
+}
+
+bool cpLockOnTargetManager::insertToEmpty(const cpLockOn::cLockOnTarget* p, bool isEffect, bool isSE) {
+    if (p == nullptr) {
+        return false;
+    }
+    if (!mIsSameMulti) {
+        for (u32 i = 0; i < mMaxNum; i++) {
+            const cpLockOn::cLockOnTarget* p_tgt = mPtrs[i].get();
+            if (p_tgt == p) {
+                return false;
+            }
+        }
+    }
+    s32 emptyIndex = -1;
+    for (u32 i = 0; i < mMaxNum; i++) {
+        const cpLockOn::cLockOnTarget* p_tgt = mPtrs[i].get();
+        if (p_tgt == nullptr) {
+            emptyIndex = static_cast<s32>(i);
+            break;
+        }
+    }
+    if (emptyIndex == -1) {
+        return false;
+    }
+    if (mTargetMarkerIdNow == 0xffffffff) {
+        if (mpModel != nullptr && mpModel->isMyPlayer() && mLockOnType != nDDOModel::TYPE_NO_EFF) {
+            mTargetMarkerIdNow = static_cast<sGUIExt*>(sGUI::getInstance())->setAimTargetMarker(mTargetMarkerType, mLockOnType, p->mPos);
+        }
+    }
+    mpLockOnLast = p;
+    mPtrs[emptyIndex] = p;
+    if (isEffect) {
+        setLockOnEffect(emptyIndex, p);
+    }
+    if (isSE) {
+        if (mprSE != nullptr && mpModel != nullptr && mpModel->isMyPlayer() && mLockOnType != nDDOModel::TYPE_NO_EFF) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mprSE, mSENoLockOn, reinterpret_cast<uintptr>(mpModel), mpModel->getWorldPos(), 0u, nullptr, nullptr);
+        }
+    }
+    return true;
+}
+
+void cpLockOnTargetManager::erase(const cpLockOn::cLockOnTarget* p) {
+    for (u32 i = 0; i < mMaxNum; i++) {
+        if (mPtrs[i] == p) {
+            mPtrs[i] = nullptr;
+            GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds[i]);
+        }
     }
 }
 
@@ -210,9 +276,23 @@ void cpLockOnTargetManager::endAll() {
     mIsInit = false;
 }
 
-__attribute__((weak)) u32 cpLockOnTargetManager::getLockNum() const {
-    DDON_STUB("cpLockOnTargetManager::getLockNum")
-    return {};
+void cpLockOnTargetManager::setMaxLockOnNum(u32 num) {
+    mMaxNum = num;
+    if (mPtrs.elems[(mNextIndex <= 7u) ? mNextIndex : 0u].mpPtr == nullptr) {
+        return;
+    }
+    mNextIndex = ((mNextIndex + 1u) < num) ? (mNextIndex + 1u) : 0u;
+}
+
+u32 cpLockOnTargetManager::getLockNum() const {
+    u32 cnt = 0;
+    for (u32 i = 0; i < mMaxNum; i++) {
+        const cpLockOn::cLockOnTarget* p_tgt = mPtrs[i].get();
+        if (p_tgt != nullptr) {
+            cnt++;
+        }
+    }
+    return cnt;
 }
 
 void cpLockOnTargetManager::setLockOnType(nDDOModel::LOCKON_TARGET_TYPE type) {
@@ -230,11 +310,7 @@ void cpLockOnTargetManager::setLockOnType(nDDOModel::LOCKON_TARGET_TYPE type) {
     }
 }
 
-inline cpLockOnTargetManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpLockOnTargetManager::MyDTI cpLockOnTargetManager::DTI("cpLockOnTargetManager", &::cpComponent::DTI, 304ul, 0u, 0u);
-
-MtObject* cpLockOnTargetManager::MyDTI::newInstance() const {
-    return new (16u) cpLockOnTargetManager;
+const MtDTI& cpLockOnTargetManager::getDTI() const {
+    return cpLockOnTargetManager::DTI;
 }
 

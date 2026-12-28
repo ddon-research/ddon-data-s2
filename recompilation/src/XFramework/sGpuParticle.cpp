@@ -31,12 +31,53 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sGpuParticle::getDTI() const {
-    return sGpuParticle::DTI;
+inline sGpuParticle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sGpuParticle::MyDTI sGpuParticle::DTI("sGpuParticle", &::cSystem::DTI, 288ul, 0u, 0u);
+
+sGpuParticle* sGpuParticle::mpInstance;
+
+MtObject* sGpuParticle::MyDTI::newInstance() const {
+    return new (16u) sGpuParticle;
 }
 
 void* sGpuParticle::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sGpuParticle::DTI)->memAlloc(sz, align, sGpuParticle::DTI.mID);
+}
+
+sGpuParticle::sGpuParticle(u32 vb_size, u32 ib_size) : mNearStart(0.0f), mNearEnd(0.0f), mFarStart(0.0f), mFarEnd(0.0f), mAlphaClip(0.01f), mReductionDist(100), mAutoReduction(false), mpContextList(nullptr), mpContextTail(nullptr), mpPacketBuffer(nullptr), mNewVBSize(0), mNewIBSize(0), mNewTempVBSize(0), mNewTempIBSize(0), mVBSize(0), mIBSize(0), mTotalVBSize(0), mTotalIBSize(0), mTempVBSize(0), mTempIBSize(0), mUsedTempVBSize(0), mUsedTempIBSize(0), mContextCount(0), mContextDrawNum(0), mDrawParticle(true) {
+    setDepthBlendDistance(256.0f, 512.0f, 1024.0f, 2048.0f);
+    u32 total_vb = vb_size / 4;
+    u32 total_ib = ib_size / 4;
+    u32 cvb_size = total_vb * 3;
+    u32 cib_size = total_ib * 3;
+    initialize(cvb_size, cib_size, total_vb, total_ib);
+}
+
+sGpuParticle::~sGpuParticle() {
+    Context* p_ctx;
+    while ((p_ctx = mpContextList) != nullptr) {
+        destroyContext(p_ctx);
+    }
+    if (mpPacketBuffer != nullptr) {
+        delete mpPacketBuffer;
+        mpPacketBuffer = nullptr;
+    }
+}
+
+void sGpuParticle::destroyContext(sGpuParticle::Context* p_context) {
+    lock();
+    if (mContextCount != 0) {
+        if (mpContextTail == p_context) {
+            mpContextTail = p_context->mpPrev;
+        }
+        if (mpContextList == p_context) {
+            mpContextList = p_context->mpNext;
+        }
+        delete p_context;
+        mContextCount--;
+    }
+    unlock();
 }
 
 void sGpuParticle::begin() {
@@ -81,9 +122,49 @@ void sGpuParticle::begin() {
     abort();
 }
 
-__attribute__((weak)) void sGpuParticle::end() {
-    DDON_STUB("sGpuParticle::end")
-    /* stub */
+void sGpuParticle::end() {
+    if (!mpPacketBuffer) {
+        return;
+    }
+    
+    lock();
+    
+    if (mNewVBSize && mNewIBSize && mNewTempVBSize && mNewTempIBSize) {
+        if (mpPacketBuffer) {
+            delete mpPacketBuffer;
+            mpPacketBuffer = nullptr;
+        }
+        mpPacketBuffer = new PacketBuffer(mNewVBSize, mNewIBSize, mNewTempVBSize, mNewTempIBSize);
+    
+        mVBSize = mpPacketBuffer->getVBSize();
+        mIBSize = mpPacketBuffer->getIBSize();
+        mTempVBSize = mpPacketBuffer->getTempVBSize();
+        mTempIBSize = mpPacketBuffer->getTempIBSize();
+        mTotalVBSize = mVBSize * 3;
+        mTotalIBSize = mIBSize * 3;
+        mNewVBSize = mNewIBSize = 0;
+    } else {
+        mUsedVBSize = mpPacketBuffer->getUsedVBSize();
+        mUsedIBSize = mpPacketBuffer->getUsedIBSize();
+        mUsedTempVBSize = mpPacketBuffer->getUsedTempVBSize();
+        mUsedTempIBSize = mpPacketBuffer->getUsedTempIBSize();
+    
+        mpPacketBuffer->swap();
+    }
+    
+    Context* p_ctx = mpContextList;
+    mContextDrawNum = 0;
+    while (p_ctx) {
+        u32 num = 0;
+        for (u32 i = 0; i < MAX_JOBTHREAD; ++i) {
+            num += p_ctx->mDrawCtx[i].drawn;
+        }
+        mContextDrawNum += num;
+        p_ctx->update();
+        p_ctx = p_ctx->mpNext;
+    }
+    
+    unlock();
 }
 
 void sGpuParticle::reset() {
@@ -534,21 +615,6 @@ sGpuParticle::Context* sGpuParticle::createContextInfParticle(u32 max_num) {
     }
 }
 
-void sGpuParticle::destroyContext(sGpuParticle::Context* p_context) {
-    lock();
-    if (mContextCount != 0) {
-        if (mpContextTail == p_context) {
-            mpContextTail = p_context->mpPrev;
-        }
-        if (mpContextList == p_context) {
-            mpContextList = p_context->mpNext;
-        }
-        delete p_context;
-        mContextCount--;
-    }
-    unlock();
-}
-
 void* sGpuParticle::allocVertexBuffer(u32 size, u32* offset) {
     PacketBuffer* v0_0 = mpPacketBuffer;
     if (v0_0 == nullptr) {
@@ -620,47 +686,6 @@ s32 sGpuParticle::allocTempBuffer(void* * p_vb, u32 vb_size, u16* * p_ib, u32 ib
         }
     }
     return nPrim::PRIM_ERR_CRITICAL;
-}
-
-sGpuParticle::sGpuParticle(u32 vb_size, u32 ib_size) : mNearStart(0.0f), mNearEnd(0.0f), mFarStart(0.0f), mFarEnd(0.0f), mAlphaClip(0.01f), mReductionDist(100), mAutoReduction(false), mpContextList(nullptr), mpContextTail(nullptr), mpPacketBuffer(nullptr), mNewVBSize(0), mNewIBSize(0), mNewTempVBSize(0), mNewTempIBSize(0), mVBSize(0), mIBSize(0), mTotalVBSize(0), mTotalIBSize(0), mTempVBSize(0), mTempIBSize(0), mUsedTempVBSize(0), mUsedTempIBSize(0), mContextCount(0), mContextDrawNum(0), mDrawParticle(true) {
-    setDepthBlendDistance(256.0f, 512.0f, 1024.0f, 2048.0f);
-    u32 total_vb = vb_size / 4;
-    u32 total_ib = ib_size / 4;
-    u32 cvb_size = total_vb * 3;
-    u32 cib_size = total_ib * 3;
-    initialize(cvb_size, cib_size, total_vb, total_ib);
-}
-
-sGpuParticle::~sGpuParticle() {
-    Context* p_ctx;
-    while ((p_ctx = mpContextList) != nullptr) {
-        destroyContext(p_ctx);
-    }
-    if (mpPacketBuffer != nullptr) {
-        delete mpPacketBuffer;
-        mpPacketBuffer = nullptr;
-    }
-}
-
-inline sGpuParticle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sGpuParticle::MyDTI sGpuParticle::DTI("sGpuParticle", &::cSystem::DTI, 288ul, 0u, 0u);
-
-sGpuParticle* sGpuParticle::mpInstance;
-
-MtObject* sGpuParticle::MyDTI::newInstance() const {
-    return new (16u) sGpuParticle;
-}
-
-s32 sGpuParticle::Context::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
-    u32 t0 = p_draw->mJobThreadIndex;
-    mDrawCtx[t0].p_texture = p_tex;
-    mDrawCtx[t0].tex_basepos.x = base_pos.x;
-    mDrawCtx[t0].tex_basepos.y = base_pos.y;
-    mDrawCtx[t0].tex_size = size;
-    mDrawCtx[t0].tex_row = row_num;
-    mDrawCtx[t0].tex_total = total_num;
-    return 0;
 }
 
 sGpuParticle::Context::~Context() {
@@ -759,6 +784,47 @@ __attribute__((weak)) void sGpuParticle::Context::setFogFunc(cDraw* p_draw, bool
     /* stub */
 }
 
+sGpuParticle::ContextParticle::ContextParticle(u32 max_num) : sGpuParticle::Context(MODE_BATCH, max_num) {
+}
+
+sGpuParticle::ContextParticle::~ContextParticle() {
+}
+
+__attribute__((weak)) s32 sGpuParticle::ContextParticle::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
+    DDON_STUB("sGpuParticle::ContextParticle::drawParticleArray")
+    return {};
+}
+
+sGpuParticle::ContextPoint::ContextPoint(u32 max_num) : sGpuParticle::Context(MODE_BATCH, max_num) {
+}
+
+sGpuParticle::ContextPoint::~ContextPoint() {
+}
+
+__attribute__((weak)) s32 sGpuParticle::ContextPoint::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
+    DDON_STUB("sGpuParticle::ContextPoint::drawParticleArray")
+    return {};
+}
+
+sGpuParticle::ContextLine::ContextLine(u32 max_num) : sGpuParticle::Context(MODE_BATCH, max_num) {
+}
+
+sGpuParticle::ContextLine::~ContextLine() {
+}
+
+__attribute__((weak)) s32 sGpuParticle::ContextLine::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
+    DDON_STUB("sGpuParticle::ContextLine::drawParticleArray")
+    return {};
+}
+
+sGpuParticle::ContextPolyline::~ContextPolyline() {
+}
+
+__attribute__((weak)) s32 sGpuParticle::ContextPolyline::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
+    DDON_STUB("sGpuParticle::ContextPolyline::drawParticleArray")
+    return {};
+}
+
 sGpuParticle::PacketBuffer::PacketBuffer(u32 vb_size, u32 ib_size, u32 tvb_size, u32 tib_size) {
     mCurrentIdx = 0;
     mCurrentIIdx = 0;
@@ -821,16 +887,57 @@ sGpuParticle::PacketBuffer::~PacketBuffer() {
     }
 }
 
-s32 sGpuParticle::ContextInfParticle::allocateParticle(cDraw* p_draw) {
-    return 1;
+sGpuParticle::ContextInfParticle::ContextInfParticle(u32 max_num) : sGpuParticle::Context(MODE_BURST, max_num <= 65535 / 6 ? max_num : 65535 / 6), mpBuffer(nullptr), mVertexNum(0), mIndexNum(0), mCurrentVertexNum(0), mCurrentIndexNum(0), mCurrentIndex(0), mLoopLength(180.0f), mCurrentLoop(0.0f), mIntensityScale(1.0f), mRandomizePos(false), mpTexture(nullptr), mTextureRowNum(0), mTextureColNum(0), mTexturePaternNum(0), mPathType(PATH_SPLINE), mColorType(VERTEX_COLOR), mPatternType(PATTERN_CONSTANT), mPatternConst(0), mPatternRect(0.0f, 0.0f, 1.0f, 1.0f) {
+    const MtColorF clr[4] = { MtColorF::Red, MtColorF::Green, MtColorF::Blue, MtColorF::Yellow };
+    const MtFloat3 sp[4] = {
+        MtFloat3(0.0f, 0.0f, 0.0f),
+        MtFloat3(0.0f, 100.0f, 0.0f),
+        MtFloat3(0.0f, 200.0f, 0.0f),
+        MtFloat3(0.0f, 300.0f, 0.0f),
+    };
+    mVertexNum = mMaxCapacity * 4;
+    mIndexNum = mMaxCapacity * 6 - 1;
+    mpBuffer = new StaticBuffer(mVertexNum * sizeof(Vertex), mIndexNum * sizeof(u16));
+    for (u32 ui = 0; ui < 4; ui++) {
+        mBoundingBox[ui][0] = 25.0f;
+        mBoundingBox[ui][1] = 25.0f;
+        mBoundingBox[ui][2] = 25.0f;
+        mBoundingBox[ui][3] = 0.0f;
+        mParticlePath[ui][0] = sp[ui].x;
+        mParticlePath[ui][1] = sp[ui].y;
+        mParticlePath[ui][2] = sp[ui].z;
+        mParticlePath[ui][3] = 0.0f;
+        mNodeColor[ui][0] = clr[ui].r;
+        mNodeColor[ui][1] = clr[ui].g;
+        mNodeColor[ui][2] = clr[ui].b;
+        mNodeColor[ui][3] = clr[ui].a;
+    }
+    mWorldMatrix[0][0] = 1.0f;
+    mWorldMatrix[0][1] = 0.0f;
+    mWorldMatrix[0][2] = 0.0f;
+    mWorldMatrix[0][3] = 0.0f;
+    mWorldMatrix[1][0] = 0.0f;
+    mWorldMatrix[1][1] = 1.0f;
+    mWorldMatrix[1][2] = 0.0f;
+    mWorldMatrix[1][3] = 0.0f;
+    mWorldMatrix[2][0] = 0.0f;
+    mWorldMatrix[2][1] = 0.0f;
+    mWorldMatrix[2][2] = 1.0f;
+    mWorldMatrix[2][3] = 0.0f;
+    mWorldMatrix[3][0] = 0.0f;
+    mWorldMatrix[3][1] = 0.0f;
+    mWorldMatrix[3][2] = 0.0f;
+    mWorldMatrix[3][3] = 1.0f;
 }
 
-s32 sGpuParticle::ContextInfParticle::setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle) {
-    return 1;
-}
-
-s32 sGpuParticle::ContextInfParticle::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
-    return this->sGpuParticle::ContextInfParticle::drawParticleArray(p_draw, pass, 0u, num, material, depth);
+sGpuParticle::ContextInfParticle::~ContextInfParticle() {
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
+    if (mpBuffer != nullptr) {
+        delete mpBuffer;
+    }
 }
 
 __attribute__((weak)) s32 sGpuParticle::ContextInfParticle::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 start, u32 num, const nPrim::Material& material, s32 depth) {
@@ -936,237 +1043,19 @@ s32 sGpuParticle::ContextInfParticle::setParticle(const sGpuParticle::ContextInf
     return 0;
 }
 
-s32 sGpuParticle::ContextInfParticle::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
-    return 1;
+const MtDTI& sGpuParticle::getDTI() const {
+    return sGpuParticle::DTI;
 }
 
-sGpuParticle::ContextInfParticle::~ContextInfParticle() {
-    if (mpTexture != nullptr) {
-        mpTexture->release();
-        mpTexture = nullptr;
-    }
-    if (mpBuffer != nullptr) {
-        delete mpBuffer;
-    }
-}
-
-s32 sGpuParticle::ContextParticle::allocateParticle(cDraw* p_draw) {
+s32 sGpuParticle::Context::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
     u32 t0 = p_draw->mJobThreadIndex;
-    if (mDrawCtx[t0].buffer_state == UNALLOCATED) {
-        u32 t1 = mMaxCapacity;
-        s32 t2 = (sGpuParticle::mpInstance)->sGpuParticle::allocBuffer(&mDrawCtx[t0].p_vtx_buffer, t1 * 128u, &mDrawCtx[t0].vtx_buffer_ofs, &mDrawCtx[t0].p_idx_buffer, t1 * 10u, &mDrawCtx[t0].idx_buffer_ofs);
-        if (t2 == 0) {
-            if (mDrawCtx[t0].p_temp_vb != nullptr) {
-                if (mDrawCtx[t0].p_temp_ib != nullptr) {
-                    if (mDrawCtx[t0].temp_vb_size >= (t1 * 128u)) {
-                        if (mDrawCtx[t0].temp_ib_size < (t1 * 10u)) {
-                            s32 t3 = (sGpuParticle::mpInstance)->sGpuParticle::allocTempBuffer(&mDrawCtx[t0].p_temp_vb, t1 * 128u, &mDrawCtx[t0].p_temp_ib, t1 * 10u);
-                            mDrawCtx[t0].temp_vb_size = t1 * 128u;
-                            mDrawCtx[t0].temp_ib_size = t1 * 10u;
-                            if (t3 != 0) {
-                                mDrawCtx[t0].buffer_state = NO_MEMORY;
-                                return t3;
-                            } else {
-                                mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
-                                mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
-                                mDrawCtx[t0].buffer_state = READY;
-                                mDrawCtx[t0].used = 0;
-                                return 0;
-                            }
-                        } else {
-                            mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
-                            mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
-                            mDrawCtx[t0].buffer_state = READY;
-                            mDrawCtx[t0].used = 0;
-                            return 0;
-                        }
-                    } else {
-                        s32 t3 = (sGpuParticle::mpInstance)->sGpuParticle::allocTempBuffer(&mDrawCtx[t0].p_temp_vb, t1 * 128u, &mDrawCtx[t0].p_temp_ib, t1 * 10u);
-                        mDrawCtx[t0].temp_vb_size = t1 * 128u;
-                        mDrawCtx[t0].temp_ib_size = t1 * 10u;
-                        if (t3 != 0) {
-                            mDrawCtx[t0].buffer_state = NO_MEMORY;
-                            return t3;
-                        } else {
-                            mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
-                            mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
-                            mDrawCtx[t0].buffer_state = READY;
-                            mDrawCtx[t0].used = 0;
-                            return 0;
-                        }
-                    }
-                } else {
-                    s32 t3 = (sGpuParticle::mpInstance)->sGpuParticle::allocTempBuffer(&mDrawCtx[t0].p_temp_vb, t1 * 128u, &mDrawCtx[t0].p_temp_ib, t1 * 10u);
-                    mDrawCtx[t0].temp_vb_size = t1 * 128u;
-                    mDrawCtx[t0].temp_ib_size = t1 * 10u;
-                    if (t3 != 0) {
-                        mDrawCtx[t0].buffer_state = NO_MEMORY;
-                        return t3;
-                    } else {
-                        mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
-                        mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
-                        mDrawCtx[t0].buffer_state = READY;
-                        mDrawCtx[t0].used = 0;
-                        return 0;
-                    }
-                }
-            } else {
-                s32 t3 = (sGpuParticle::mpInstance)->sGpuParticle::allocTempBuffer(&mDrawCtx[t0].p_temp_vb, t1 * 128u, &mDrawCtx[t0].p_temp_ib, t1 * 10u);
-                mDrawCtx[t0].temp_vb_size = t1 * 128u;
-                mDrawCtx[t0].temp_ib_size = t1 * 10u;
-                if (t3 != 0) {
-                    mDrawCtx[t0].buffer_state = NO_MEMORY;
-                    return t3;
-                } else {
-                    mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
-                    mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
-                    mDrawCtx[t0].buffer_state = READY;
-                    mDrawCtx[t0].used = 0;
-                    return 0;
-                }
-            }
-        } else {
-            mDrawCtx[t0].buffer_state = NO_MEMORY;
-            return t2;
-        }
-    } else {
-        return 1;
-    }
-}
-
-s32 sGpuParticle::ContextParticle::setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle) {
-    DrawCtx* p_ctx = &mDrawCtx[p_draw->mJobThreadIndex];
-    if (p_ctx->used >= mMaxCapacity) {
-        return 1;
-    }
-    
-    Particle* t_particle = static_cast<Particle*>(p_ctx->p_current_ptr);
-    t_particle[0] = particle;
-    t_particle[0].texcoord_scale[0] = -32767;
-    t_particle[0].texcoord_scale[1] = -32767;
-    t_particle[1] = particle;
-    t_particle[1].texcoord_scale[0] = 32767;
-    t_particle[1].texcoord_scale[1] = -32767;
-    t_particle[2] = particle;
-    t_particle[2].texcoord_scale[0] = -32767;
-    t_particle[2].texcoord_scale[1] = 32767;
-    t_particle[3] = particle;
-    t_particle[3].texcoord_scale[0] = 32767;
-    t_particle[3].texcoord_scale[1] = 32767;
-    
-    t_particle += 4;
-    ++p_ctx->used;
-    p_ctx->p_current_ptr = t_particle;
+    mDrawCtx[t0].p_texture = p_tex;
+    mDrawCtx[t0].tex_basepos.x = base_pos.x;
+    mDrawCtx[t0].tex_basepos.y = base_pos.y;
+    mDrawCtx[t0].tex_size = size;
+    mDrawCtx[t0].tex_row = row_num;
+    mDrawCtx[t0].tex_total = total_num;
     return 0;
-}
-
-__attribute__((weak)) s32 sGpuParticle::ContextParticle::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
-    DDON_STUB("sGpuParticle::ContextParticle::drawParticleArray")
-    return {};
-}
-
-sGpuParticle::ContextParticle::~ContextParticle() {
-}
-
-s32 sGpuParticle::ContextPoint::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
-    return 0;
-}
-
-s32 sGpuParticle::ContextPoint::allocateParticle(cDraw* p_draw) {
-    DrawCtx* p_ctx = &mDrawCtx[p_draw->getJobThreadIndex()];
-    u32 max_v = mMaxCapacity * sizeof(sGpuParticle::Particle);
-    if (p_ctx->buffer_state != UNALLOCATED) {
-        return nPrim::PRIM_ERR_CRITICAL;
-    }
-    p_ctx->p_vtx_buffer = sGpuParticle::getInstance()->allocVertexBuffer(max_v, &p_ctx->vtx_buffer_ofs);
-    if (p_ctx->p_vtx_buffer != nullptr) {
-        bool recreate_temp = false;
-        if (p_ctx->p_temp_vb == nullptr) {
-            recreate_temp = true;
-        }
-        if (recreate_temp || p_ctx->temp_vb_size < max_v) {
-            p_ctx->p_temp_vb = sGpuParticle::getInstance()->allocTemporaryVertexBuffer(max_v);
-            p_ctx->temp_vb_size = max_v;
-        }
-        if (p_ctx->p_temp_vb == nullptr) {
-            p_ctx->buffer_state = NO_MEMORY;
-            return nPrim::PRIM_ERR_VB_MAX;
-        }
-    } else {
-        p_ctx->buffer_state = NO_MEMORY;
-        return nPrim::PRIM_ERR_VB_MAX;
-    }
-    p_ctx->p_current_ptr = p_ctx->p_temp_vb;
-    p_ctx->buffer_state = READY;
-    p_ctx->used = 0;
-    return nPrim::PRIM_ERR_NONE;
-}
-
-s32 sGpuParticle::ContextPoint::setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle) {
-    DrawCtx* p_ctx = &mDrawCtx[p_draw->getJobThreadIndex()];
-    if (p_ctx->used < mMaxCapacity) {
-        sGpuParticle::Particle* t_particle = static_cast<sGpuParticle::Particle*>(p_ctx->p_current_ptr);
-        *t_particle = particle;
-        t_particle++;
-        p_ctx->used++;
-        p_ctx->p_current_ptr = t_particle;
-        return nPrim::PRIM_ERR_NONE;
-    }
-    return nPrim::PRIM_ERR_CRITICAL;
-}
-
-__attribute__((weak)) s32 sGpuParticle::ContextPoint::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
-    DDON_STUB("sGpuParticle::ContextPoint::drawParticleArray")
-    return {};
-}
-
-sGpuParticle::ContextPoint::~ContextPoint() {
-}
-
-s32 sGpuParticle::ContextLine::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
-    return 0;
-}
-
-s32 sGpuParticle::ContextLine::allocateParticle(cDraw* p_draw) {
-    DrawCtx* p_ctx = &mDrawCtx[p_draw->getJobThreadIndex()];
-    if (p_ctx->buffer_state != UNALLOCATED) {
-        return nPrim::PRIM_ERR_CRITICAL;
-    }
-    u32 max_v = mMaxCapacity * 2 * sizeof(sGpuParticle::Particle);
-    p_ctx->p_vtx_buffer = sGpuParticle::getInstance()->allocVertexBuffer(max_v, &p_ctx->vtx_buffer_ofs);
-    if (p_ctx->p_vtx_buffer != nullptr) {
-        bool recreate_temp = false;
-        if (p_ctx->p_temp_vb == nullptr) {
-            recreate_temp = true;
-        }
-        if (recreate_temp || p_ctx->temp_vb_size < max_v) {
-            p_ctx->p_temp_vb = sGpuParticle::getInstance()->allocTemporaryVertexBuffer(max_v);
-            p_ctx->temp_vb_size = max_v;
-        }
-        if (p_ctx->p_temp_vb == nullptr) {
-            p_ctx->buffer_state = NO_MEMORY;
-            return nPrim::PRIM_ERR_VB_MAX;
-        }
-    } else {
-        p_ctx->buffer_state = NO_MEMORY;
-        return nPrim::PRIM_ERR_VB_MAX;
-    }
-    p_ctx->p_current_ptr = p_ctx->p_temp_vb;
-    p_ctx->buffer_state = READY;
-    p_ctx->used = 0;
-    return nPrim::PRIM_ERR_NONE;
-}
-
-s32 sGpuParticle::ContextLine::setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle) {
-    return 1;
-}
-
-__attribute__((weak)) s32 sGpuParticle::ContextLine::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
-    DDON_STUB("sGpuParticle::ContextLine::drawParticleArray")
-    return {};
-}
-
-sGpuParticle::ContextLine::~ContextLine() {
 }
 
 s32 sGpuParticle::ContextPolyline::allocateParticle(cDraw* p_draw) {
@@ -1285,77 +1174,6 @@ s32 sGpuParticle::ContextPolyline::setParticle(cDraw* p_draw, const sGpuParticle
     return 1;
 }
 
-s32 sGpuParticle::ContextPolyline::setParticle(cDraw* p_draw, const sGpuParticle::Particle* particle, u32 num, const nPrim::Rect& rect) {
-    PolylineCtx* p_polyctx = &mPolyLineCtx[p_draw->getJobThreadIndex()];
-    u32 pl_num = num * 2;
-    u32 used_v = p_polyctx->num_vtx + pl_num;
-    u32 used_i = p_polyctx->num_idx + pl_num + 1;
-    if (used_v > p_polyctx->max_vtx) {
-        return 4;
-    }
-    if (used_i > p_polyctx->max_idx) {
-        return 7;
-    }
-    sGpuParticle::Particle* t_particle = static_cast<sGpuParticle::Particle*>(p_polyctx->p_ctx->p_current_ptr);
-    MtVector4 tc1;
-    MtVector4 tc2;
-    MtVector4 dv;
-    calcTexCoord(&tc1, &tc2, rect);
-    dv = (tc2 - tc1) * (1.0f / (num - 1));
-    for (u32 ui = 0; ui < num; ui++) {
-        t_particle[0] = t_particle[1] = particle[ui];
-        t_particle[0].pl_width = static_cast<s32>(t_particle[0].pl_scale);
-        t_particle[1].pl_width = static_cast<s32>(t_particle[1].pl_scale);
-        t_particle[0].pl_scale = -16.0f;
-        t_particle[1].pl_scale = 16.0f;
-        t_particle[0].setPolylineTexCoord(static_cast<s32>(tc1.x), static_cast<s32>(tc1.y));
-        t_particle[1].setPolylineTexCoord(static_cast<s32>(tc1.z), static_cast<s32>(tc1.w));
-        MtVector3 tangent;
-        if (ui == 0) {
-            tangent = MtVector3(particle[ui + 1].pos) - MtVector3(particle[ui].pos);
-        } else if (ui == num - 1) {
-            tangent = MtVector3(particle[ui].pos) - MtVector3(particle[ui - 1].pos);
-        } else {
-            MtVector3 up = particle[ui - 1].pos;
-            MtVector3 u0 = particle[ui].pos;
-            MtVector3 un = particle[ui + 1].pos;
-            MtVector3 v1 = un - u0;
-            MtVector3 v2 = u0 - up;
-            tangent = v1 + v2;
-        }
-        tangent = tangent.normalize();
-        t_particle[0].setPolylineTangent(tangent);
-        t_particle[1].pl_tangent_x = t_particle[0].pl_tangent_x;
-        t_particle[1].pl_tangent_y = t_particle[0].pl_tangent_y;
-        t_particle[1].pl_tangent_z = t_particle[0].pl_tangent_z;
-        *p_polyctx->p_ctx->p_current_idx = p_polyctx->current_idx;
-        p_polyctx->p_ctx->p_current_idx++;
-        p_polyctx->num_idx++;
-        p_polyctx->current_idx++;
-        *p_polyctx->p_ctx->p_current_idx = p_polyctx->current_idx;
-        p_polyctx->p_ctx->p_current_idx++;
-        p_polyctx->num_idx++;
-        p_polyctx->current_idx++;
-        tc1 += dv;
-        t_particle += 2;
-    }
-    p_polyctx->num_vtx += pl_num;
-    *p_polyctx->p_ctx->p_current_idx = 0xffff;
-    p_polyctx->p_ctx->p_current_idx++;
-    p_polyctx->num_idx++;
-    p_polyctx->p_ctx->p_current_ptr = t_particle;
-    p_polyctx->p_ctx->used++;
-    return 0;
-}
-
-__attribute__((weak)) s32 sGpuParticle::ContextPolyline::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
-    DDON_STUB("sGpuParticle::ContextPolyline::drawParticleArray")
-    return {};
-}
-
-sGpuParticle::ContextPolyline::~ContextPolyline() {
-}
-
 void sGpuParticle::ContextPolyline::update(cDraw* p_draw) {
     u32 t0 = p_draw->mJobThreadIndex;
     mDrawCtx[t0].p_texture = nullptr;
@@ -1472,6 +1290,280 @@ void sGpuParticle::ContextPolyline::update() {
     mPolyLineCtx[5].max_idx = 0;
 }
 
+s32 sGpuParticle::ContextParticle::allocateParticle(cDraw* p_draw) {
+    u32 t0 = p_draw->mJobThreadIndex;
+    if (mDrawCtx[t0].buffer_state == UNALLOCATED) {
+        u32 t1 = mMaxCapacity;
+        s32 t2 = (sGpuParticle::mpInstance)->sGpuParticle::allocBuffer(&mDrawCtx[t0].p_vtx_buffer, t1 * 128u, &mDrawCtx[t0].vtx_buffer_ofs, &mDrawCtx[t0].p_idx_buffer, t1 * 10u, &mDrawCtx[t0].idx_buffer_ofs);
+        if (t2 == 0) {
+            if (mDrawCtx[t0].p_temp_vb != nullptr) {
+                if (mDrawCtx[t0].p_temp_ib != nullptr) {
+                    if (mDrawCtx[t0].temp_vb_size >= (t1 * 128u)) {
+                        if (mDrawCtx[t0].temp_ib_size < (t1 * 10u)) {
+                            s32 t3 = (sGpuParticle::mpInstance)->sGpuParticle::allocTempBuffer(&mDrawCtx[t0].p_temp_vb, t1 * 128u, &mDrawCtx[t0].p_temp_ib, t1 * 10u);
+                            mDrawCtx[t0].temp_vb_size = t1 * 128u;
+                            mDrawCtx[t0].temp_ib_size = t1 * 10u;
+                            if (t3 != 0) {
+                                mDrawCtx[t0].buffer_state = NO_MEMORY;
+                                return t3;
+                            } else {
+                                mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
+                                mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
+                                mDrawCtx[t0].buffer_state = READY;
+                                mDrawCtx[t0].used = 0;
+                                return 0;
+                            }
+                        } else {
+                            mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
+                            mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
+                            mDrawCtx[t0].buffer_state = READY;
+                            mDrawCtx[t0].used = 0;
+                            return 0;
+                        }
+                    } else {
+                        s32 t3 = (sGpuParticle::mpInstance)->sGpuParticle::allocTempBuffer(&mDrawCtx[t0].p_temp_vb, t1 * 128u, &mDrawCtx[t0].p_temp_ib, t1 * 10u);
+                        mDrawCtx[t0].temp_vb_size = t1 * 128u;
+                        mDrawCtx[t0].temp_ib_size = t1 * 10u;
+                        if (t3 != 0) {
+                            mDrawCtx[t0].buffer_state = NO_MEMORY;
+                            return t3;
+                        } else {
+                            mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
+                            mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
+                            mDrawCtx[t0].buffer_state = READY;
+                            mDrawCtx[t0].used = 0;
+                            return 0;
+                        }
+                    }
+                } else {
+                    s32 t3 = (sGpuParticle::mpInstance)->sGpuParticle::allocTempBuffer(&mDrawCtx[t0].p_temp_vb, t1 * 128u, &mDrawCtx[t0].p_temp_ib, t1 * 10u);
+                    mDrawCtx[t0].temp_vb_size = t1 * 128u;
+                    mDrawCtx[t0].temp_ib_size = t1 * 10u;
+                    if (t3 != 0) {
+                        mDrawCtx[t0].buffer_state = NO_MEMORY;
+                        return t3;
+                    } else {
+                        mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
+                        mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
+                        mDrawCtx[t0].buffer_state = READY;
+                        mDrawCtx[t0].used = 0;
+                        return 0;
+                    }
+                }
+            } else {
+                s32 t3 = (sGpuParticle::mpInstance)->sGpuParticle::allocTempBuffer(&mDrawCtx[t0].p_temp_vb, t1 * 128u, &mDrawCtx[t0].p_temp_ib, t1 * 10u);
+                mDrawCtx[t0].temp_vb_size = t1 * 128u;
+                mDrawCtx[t0].temp_ib_size = t1 * 10u;
+                if (t3 != 0) {
+                    mDrawCtx[t0].buffer_state = NO_MEMORY;
+                    return t3;
+                } else {
+                    mDrawCtx[t0].p_current_ptr = mDrawCtx[t0].p_temp_vb;
+                    mDrawCtx[t0].p_current_idx = mDrawCtx[t0].p_temp_ib;
+                    mDrawCtx[t0].buffer_state = READY;
+                    mDrawCtx[t0].used = 0;
+                    return 0;
+                }
+            }
+        } else {
+            mDrawCtx[t0].buffer_state = NO_MEMORY;
+            return t2;
+        }
+    } else {
+        return 1;
+    }
+}
+
+s32 sGpuParticle::ContextParticle::setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle) {
+    DrawCtx* p_ctx = &mDrawCtx[p_draw->mJobThreadIndex];
+    if (p_ctx->used >= mMaxCapacity) {
+        return 1;
+    }
+    
+    Particle* t_particle = static_cast<Particle*>(p_ctx->p_current_ptr);
+    t_particle[0] = particle;
+    t_particle[0].texcoord_scale[0] = -32767;
+    t_particle[0].texcoord_scale[1] = -32767;
+    t_particle[1] = particle;
+    t_particle[1].texcoord_scale[0] = 32767;
+    t_particle[1].texcoord_scale[1] = -32767;
+    t_particle[2] = particle;
+    t_particle[2].texcoord_scale[0] = -32767;
+    t_particle[2].texcoord_scale[1] = 32767;
+    t_particle[3] = particle;
+    t_particle[3].texcoord_scale[0] = 32767;
+    t_particle[3].texcoord_scale[1] = 32767;
+    
+    t_particle += 4;
+    ++p_ctx->used;
+    p_ctx->p_current_ptr = t_particle;
+    return 0;
+}
+
+s32 sGpuParticle::ContextPoint::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
+    return 0;
+}
+
+s32 sGpuParticle::ContextPoint::allocateParticle(cDraw* p_draw) {
+    DrawCtx* p_ctx = &mDrawCtx[p_draw->getJobThreadIndex()];
+    u32 max_v = mMaxCapacity * sizeof(sGpuParticle::Particle);
+    if (p_ctx->buffer_state != UNALLOCATED) {
+        return nPrim::PRIM_ERR_CRITICAL;
+    }
+    p_ctx->p_vtx_buffer = sGpuParticle::getInstance()->allocVertexBuffer(max_v, &p_ctx->vtx_buffer_ofs);
+    if (p_ctx->p_vtx_buffer != nullptr) {
+        bool recreate_temp = false;
+        if (p_ctx->p_temp_vb == nullptr) {
+            recreate_temp = true;
+        }
+        if (recreate_temp || p_ctx->temp_vb_size < max_v) {
+            p_ctx->p_temp_vb = sGpuParticle::getInstance()->allocTemporaryVertexBuffer(max_v);
+            p_ctx->temp_vb_size = max_v;
+        }
+        if (p_ctx->p_temp_vb == nullptr) {
+            p_ctx->buffer_state = NO_MEMORY;
+            return nPrim::PRIM_ERR_VB_MAX;
+        }
+    } else {
+        p_ctx->buffer_state = NO_MEMORY;
+        return nPrim::PRIM_ERR_VB_MAX;
+    }
+    p_ctx->p_current_ptr = p_ctx->p_temp_vb;
+    p_ctx->buffer_state = READY;
+    p_ctx->used = 0;
+    return nPrim::PRIM_ERR_NONE;
+}
+
+s32 sGpuParticle::ContextPoint::setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle) {
+    DrawCtx* p_ctx = &mDrawCtx[p_draw->getJobThreadIndex()];
+    if (p_ctx->used < mMaxCapacity) {
+        sGpuParticle::Particle* t_particle = static_cast<sGpuParticle::Particle*>(p_ctx->p_current_ptr);
+        *t_particle = particle;
+        t_particle++;
+        p_ctx->used++;
+        p_ctx->p_current_ptr = t_particle;
+        return nPrim::PRIM_ERR_NONE;
+    }
+    return nPrim::PRIM_ERR_CRITICAL;
+}
+
+s32 sGpuParticle::ContextLine::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
+    return 0;
+}
+
+s32 sGpuParticle::ContextLine::allocateParticle(cDraw* p_draw) {
+    DrawCtx* p_ctx = &mDrawCtx[p_draw->getJobThreadIndex()];
+    if (p_ctx->buffer_state != UNALLOCATED) {
+        return nPrim::PRIM_ERR_CRITICAL;
+    }
+    u32 max_v = mMaxCapacity * 2 * sizeof(sGpuParticle::Particle);
+    p_ctx->p_vtx_buffer = sGpuParticle::getInstance()->allocVertexBuffer(max_v, &p_ctx->vtx_buffer_ofs);
+    if (p_ctx->p_vtx_buffer != nullptr) {
+        bool recreate_temp = false;
+        if (p_ctx->p_temp_vb == nullptr) {
+            recreate_temp = true;
+        }
+        if (recreate_temp || p_ctx->temp_vb_size < max_v) {
+            p_ctx->p_temp_vb = sGpuParticle::getInstance()->allocTemporaryVertexBuffer(max_v);
+            p_ctx->temp_vb_size = max_v;
+        }
+        if (p_ctx->p_temp_vb == nullptr) {
+            p_ctx->buffer_state = NO_MEMORY;
+            return nPrim::PRIM_ERR_VB_MAX;
+        }
+    } else {
+        p_ctx->buffer_state = NO_MEMORY;
+        return nPrim::PRIM_ERR_VB_MAX;
+    }
+    p_ctx->p_current_ptr = p_ctx->p_temp_vb;
+    p_ctx->buffer_state = READY;
+    p_ctx->used = 0;
+    return nPrim::PRIM_ERR_NONE;
+}
+
+s32 sGpuParticle::ContextLine::setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle) {
+    return 1;
+}
+
+s32 sGpuParticle::ContextInfParticle::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
+    return 1;
+}
+
+s32 sGpuParticle::ContextInfParticle::allocateParticle(cDraw* p_draw) {
+    return 1;
+}
+
+s32 sGpuParticle::ContextInfParticle::setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle) {
+    return 1;
+}
+
+s32 sGpuParticle::ContextInfParticle::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
+    return this->sGpuParticle::ContextInfParticle::drawParticleArray(p_draw, pass, 0u, num, material, depth);
+}
+
+s32 sGpuParticle::ContextPolyline::setParticle(cDraw* p_draw, const sGpuParticle::Particle* particle, u32 num, const nPrim::Rect& rect) {
+    PolylineCtx* p_polyctx = &mPolyLineCtx[p_draw->getJobThreadIndex()];
+    u32 pl_num = num * 2;
+    u32 used_v = p_polyctx->num_vtx + pl_num;
+    u32 used_i = p_polyctx->num_idx + pl_num + 1;
+    if (used_v > p_polyctx->max_vtx) {
+        return 4;
+    }
+    if (used_i > p_polyctx->max_idx) {
+        return 7;
+    }
+    sGpuParticle::Particle* t_particle = static_cast<sGpuParticle::Particle*>(p_polyctx->p_ctx->p_current_ptr);
+    MtVector4 tc1;
+    MtVector4 tc2;
+    MtVector4 dv;
+    calcTexCoord(&tc1, &tc2, rect);
+    dv = (tc2 - tc1) * (1.0f / (num - 1));
+    for (u32 ui = 0; ui < num; ui++) {
+        t_particle[0] = t_particle[1] = particle[ui];
+        t_particle[0].pl_width = static_cast<s32>(t_particle[0].pl_scale);
+        t_particle[1].pl_width = static_cast<s32>(t_particle[1].pl_scale);
+        t_particle[0].pl_scale = -16.0f;
+        t_particle[1].pl_scale = 16.0f;
+        t_particle[0].setPolylineTexCoord(static_cast<s32>(tc1.x), static_cast<s32>(tc1.y));
+        t_particle[1].setPolylineTexCoord(static_cast<s32>(tc1.z), static_cast<s32>(tc1.w));
+        MtVector3 tangent;
+        if (ui == 0) {
+            tangent = MtVector3(particle[ui + 1].pos) - MtVector3(particle[ui].pos);
+        } else if (ui == num - 1) {
+            tangent = MtVector3(particle[ui].pos) - MtVector3(particle[ui - 1].pos);
+        } else {
+            MtVector3 up = particle[ui - 1].pos;
+            MtVector3 u0 = particle[ui].pos;
+            MtVector3 un = particle[ui + 1].pos;
+            MtVector3 v1 = un - u0;
+            MtVector3 v2 = u0 - up;
+            tangent = v1 + v2;
+        }
+        tangent = tangent.normalize();
+        t_particle[0].setPolylineTangent(tangent);
+        t_particle[1].pl_tangent_x = t_particle[0].pl_tangent_x;
+        t_particle[1].pl_tangent_y = t_particle[0].pl_tangent_y;
+        t_particle[1].pl_tangent_z = t_particle[0].pl_tangent_z;
+        *p_polyctx->p_ctx->p_current_idx = p_polyctx->current_idx;
+        p_polyctx->p_ctx->p_current_idx++;
+        p_polyctx->num_idx++;
+        p_polyctx->current_idx++;
+        *p_polyctx->p_ctx->p_current_idx = p_polyctx->current_idx;
+        p_polyctx->p_ctx->p_current_idx++;
+        p_polyctx->num_idx++;
+        p_polyctx->current_idx++;
+        tc1 += dv;
+        t_particle += 2;
+    }
+    p_polyctx->num_vtx += pl_num;
+    *p_polyctx->p_ctx->p_current_idx = 0xffff;
+    p_polyctx->p_ctx->p_current_idx++;
+    p_polyctx->num_idx++;
+    p_polyctx->p_ctx->p_current_ptr = t_particle;
+    p_polyctx->p_ctx->used++;
+    return 0;
+}
+
 inline void* sGpuParticle::allocTemporaryVertexBuffer(u32 size) {
     void* ret = nullptr;
     if (mpPacketBuffer != nullptr) {
@@ -1490,6 +1582,43 @@ inline void sGpuParticle::initialize(u32 vb_size, u32 ib_size, u32 tvb_size, u32
     mTempIBSize = mpPacketBuffer->getTempIBSize();
     mTotalVBSize = mVBSize * 3;
     mTotalIBSize = mIBSize * 3;
+}
+
+inline sGpuParticle::Context::Context(sGpuParticle::Context::MODE mode, u32 max_num) : mpNext(nullptr), mpPrev(nullptr), mMode(mode), mMaxCapacity(max_num), mNewMaxCapacity(0) {
+    // unproven
+    for (u32 t1 = 0; t1 < 6; t1++) {
+        DrawCtx* t2 = &mDrawCtx[t1];
+        t2->p_texture = nullptr;
+        t2->used = 0;
+        t2->p_idx_buffer = nullptr;
+        t2->p_vtx_buffer = nullptr;
+        t2->buffer_state = UNALLOCATED;
+        t2->p_temp_ib = nullptr;
+        t2->p_temp_vb = nullptr;
+        t2->temp_ib_size = 0;
+        t2->temp_vb_size = 0;
+        t2->drawn = 0;
+    }
+}
+
+inline void sGpuParticle::Context::reset(sGpuParticle::Context::DrawCtx* p_ctx, bool release_temp) {
+    // unproven
+    p_ctx->used = 0;
+    p_ctx->p_idx_buffer = nullptr;
+    p_ctx->p_vtx_buffer = nullptr;
+    p_ctx->buffer_state = UNALLOCATED;
+    if (release_temp) {
+        p_ctx->p_temp_ib = nullptr;
+        p_ctx->p_temp_vb = nullptr;
+        p_ctx->temp_ib_size = 0;
+        p_ctx->temp_vb_size = 0;
+    }
+}
+
+inline sGpuParticle::StaticBuffer::StaticBuffer(u32 vb_size, u32 ib_size) : mpVertexBuffer(nullptr), mpIndexBuffer(nullptr), mpTempVertexBuffer(nullptr), mTempVertexBufferSize(vb_size), mpTempIndexBuffer(nullptr), mTempIndexBufferSize(ib_size) {
+    // unproven
+    mpVertexBuffer = new (16u) nDraw::VertexBuffer(mTempVertexBufferSize, nDraw::USAGE_DEFAULT, nullptr);
+    mpIndexBuffer = new (16u) nDraw::IndexBuffer(mTempIndexBufferSize, nDraw::USAGE_DEFAULT, nullptr);
 }
 
 inline void* sGpuParticle::StaticBuffer::mapIndexBuffer() {

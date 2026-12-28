@@ -38,8 +38,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIClock::getDTI() const {
-    return uGUIClock::DTI;
+inline uGUIClock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClock::MyDTI uGUIClock::DTI("uGUIClock", &::uGUIBase::DTI, 2528ul, 0u, 0u);
+
+MtObject* uGUIClock::MyDTI::newInstance() const {
+    return new (16u) uGUIClock;
 }
 
 void* uGUIClock::operator new(size_t sz, u32 align) {
@@ -304,6 +308,26 @@ void uGUIClock::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClock::updateInit);
 }
 
+void uGUIClock::updateInit() {
+    if (mGUIClockObj.msg_server != nullptr) {
+        if (!sGame::getInstance()->isPlayPrologue()) {
+            MtStringEx<32> str;
+            u32 server = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCurrentServerNo();
+            if (server != 0) {
+                cGUIUtility::getServerLobbyStr(str, server, 0, 1);
+            } else {
+                str = "";
+            }
+            MtString dispStr;
+            dispStr.format("%s:%s", static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 0x42), str.ptr());
+            mGUIClockObj.msg_server->setMessage(dispStr.ptr());
+        } else {
+            mGUIClockObj.msg_server->setMessage("");
+        }
+    }
+    setNextFunc(&uGUIClock::updateWait);
+}
+
 void uGUIClock::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
@@ -317,23 +341,90 @@ void uGUIClock::kill() {
     mpGMDRes = nullptr;
 }
 
-__attribute__((weak)) void uGUIClock::updateInit() {
-    DDON_STUB("uGUIClock::updateInit")
-    /* stub */
-}
-
 void uGUIClock::updateWait() {
     updateDisp();
 }
 
-__attribute__((weak)) void uGUIClock::updateDisp() {
-    DDON_STUB("uGUIClock::updateDisp")
-    /* stub */
+void uGUIClock::updateDisp() {
+    if (mGUIClockInst.Null == nullptr || mGUIClockInst.Null->getDTI() != cGUIInstNull::DTI) {
+        return;
+    }
+    mGUIClockInst.Null->setVisible(true);
+    bool is_visible = true;
+    cCharacterData* const char_data = sGame::getInstance()->getCharData();
+    const cCharacterData::stOptionData& option_data = char_data->mCharData.mOption;
+    MtVector4 color_scale(1.0f, 1.0f, 1.0f, option_data.mAlphaHUDCmn / 100.0f);
+    cGUIUtility::setColorScale(getInstNull(), color_scale);
+    dispTime();
+    dispInfo();
+    dispMail();
+    dispServer();
+    dispPop();
+    dispCount();
+    if (mGUIClockInst.fix_online != nullptr) {
+        bool is_online_status = true;
+        u8 online_status = 0;
+        const cContextInstHm* pPlInfo = sContextManager::getInstance()->getContextMyPlayer();
+        if (pPlInfo != nullptr) {
+            online_status = cContextInterface::getOnlineStatus(pPlInfo);
+        }
+        mIconOnlineStatus.setOnlineStatus(online_status);
+        const bool is_visible_online_status = is_visible && is_online_status;
+        mIconOnlineStatus.setVisible(is_visible_online_status);
+        mIconOnlineStatus.setExecute(is_visible_online_status);
+    }
 }
 
-__attribute__((weak)) void uGUIClock::dispTime() {
-    DDON_STUB("uGUIClock::dispTime")
-    /* stub */
+void uGUIClock::dispTime() {
+    if (mGUIClockObj.msg_time == nullptr || mGUIClockObj.msg_time->getDTI() != cGUIObjMessage::DTI) {
+        return;
+    }
+    if (mGUIClockObj.msg_type == nullptr || mGUIClockObj.msg_type->getDTI() != cGUIObjMessage::DTI) {
+        return;
+    }
+    MtTime time;
+    u32 min;
+    u32 hour;
+    MtString strTime;
+    cCharacterData* pCharData = sGame::getInstance()->getCharData();
+    bool dispclock = pCharData->getOptionData().mIsClockDispTime;
+    mGUIClockInst.msg_time->setVisible(dispclock);
+    mGUIClockInst.msg_type->setVisible(dispclock);
+    if (dispclock) {
+        MtString strType;
+        u8 typevalue = pCharData->getOptionData().mClockDispType;
+        switch (typevalue) {
+        default:
+            hour = sGame::getInstance()->getGameHour();
+            min = sGame::getInstance()->getGameMinute();
+            strType = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 63);
+            break;
+        case 2:
+            time = MtTime::getCurrent();
+            hour = time.getHour();
+            min = time.getMinute();
+            strType = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 64);
+            break;
+        case 1:
+            time = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
+            hour = time.getHour();
+            min = time.getMinute();
+            strType = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 65);
+            break;
+        case 3:
+            mGUIClockInst.Null->setVisible(false);
+            hour = 0;
+            min = 0;
+            break;
+        }
+        setObjectMessage(mGUIClockObj.msg_type, strType, 0, false);
+        if (mOldHour != hour || mOldMin != min) {
+            strTime.format("%02d:%02d", hour, min);
+            setObjectMessage(mGUIClockObj.msg_time, strTime, 0, false);
+            mOldHour = hour;
+            mOldMin = min;
+        }
+    }
 }
 
 void uGUIClock::dispInfo() {
@@ -360,11 +451,7 @@ __attribute__((weak)) void uGUIClock::dispCount() {
     /* stub */
 }
 
-inline uGUIClock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIClock::MyDTI uGUIClock::DTI("uGUIClock", &::uGUIBase::DTI, 2528ul, 0u, 0u);
-
-MtObject* uGUIClock::MyDTI::newInstance() const {
-    return new (16u) uGUIClock;
+const MtDTI& uGUIClock::getDTI() const {
+    return uGUIClock::DTI;
 }
 

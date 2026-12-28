@@ -5,6 +5,7 @@
 
 // Forward declarations
 class cGeneralPoint;
+class cHmFreeMagic;
 class cHumanCustomDodgeBeforeBase;
 class cJob06ProminentSphereControlSphere;
 class cJob06ProminentSpherePreShot;
@@ -21,6 +22,7 @@ class cpOmElfSW;
 class cpOmHeal;
 class cpPawnThink;
 class sGeneralPoint;
+class uShlSpeed;
 
 // Declarations
 class cGeneralPointPtr;
@@ -33,6 +35,7 @@ using size_t = _Sizet;
 
 class cGeneralPointPtr
 {
+    friend class cHmFreeMagic;
     friend class cHumanCustomDodgeBeforeBase;
     friend class cJob06ProminentSphereControlSphere;
     friend class cJob06ProminentSpherePreShot;
@@ -49,6 +52,7 @@ class cGeneralPointPtr
     friend class cpOmHeal;
     friend class cpPawnThink;
     friend class sGeneralPoint;
+    friend class uShlSpeed;
 public:
     cGeneralPointPtr();
     cGeneralPointPtr(const cGeneralPointPtr& src);
@@ -106,8 +110,29 @@ inline T* cGpPtr<T>::get() const {
 }
 
 template <typename T>
+inline T* cGpPtr<T>::get() {
+    return getPtr();
+}
+
+template <typename T>
 inline T* cGpPtr<T>::getPtr() const {
     return static_cast<T*>(mpPtr);
+}
+
+template <typename T>
+inline T* cGpPtr<T>::operator=(T* p) {
+    setPtr(p);
+    return p;
+}
+
+template <typename T>
+inline bool cGpPtr<T>::operator==(T* p) const {
+    return getPtr() == p;
+}
+
+template <typename T>
+inline void cGpPtr<T>::setPtr(T* ptr) {
+    mpPtr = const_cast<cGeneralPoint*>(static_cast<const cGeneralPoint*>(ptr));
 }
 
 inline const cGeneralPoint* cGeneralPointPtr::get() const {
@@ -117,6 +142,10 @@ inline const cGeneralPoint* cGeneralPointPtr::get() const {
 inline bool cGeneralPointPtr::operator!=(const cGeneralPoint* p) const {
     // unproven
     return mpPtr != p;
+}
+
+inline bool cGeneralPointPtr::operator!=(const cGeneralPointPtr& p) const {
+    return mpPtr != p.mpPtr;
 }
 
 inline cGeneralPoint* cGeneralPointPtr::operator=(cGeneralPoint* p) {

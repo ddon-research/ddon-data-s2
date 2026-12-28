@@ -32,8 +32,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopSkillInfo::getDTI() const {
-    return uGUIPopSkillInfo::DTI;
+inline uGUIPopSkillInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopSkillInfo::MyDTI uGUIPopSkillInfo::DTI("uGUIPopSkillInfo", &::uGUIBase::DTI, 2656ul, 0u, 0u);
+
+MtObject* uGUIPopSkillInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPopSkillInfo(false);
 }
 
 void* uGUIPopSkillInfo::operator new(size_t sz, u32 align) {
@@ -77,6 +81,14 @@ bool uGUIPopSkillInfo::loadResource() {
         return false;
     }
     return true;
+}
+
+void uGUIPopSkillInfo::kill() {
+    this->uGUIBase::kill();
+}
+
+void uGUIPopSkillInfo::move() {
+    this->uGUIBase::move();
 }
 
 void uGUIPopSkillInfo::setup() {
@@ -143,12 +155,8 @@ void uGUIPopSkillInfo::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopSkillInfo::updateMove);
 }
 
-void uGUIPopSkillInfo::kill() {
-    this->uGUIBase::kill();
-}
-
-void uGUIPopSkillInfo::move() {
-    this->uGUIBase::move();
+void uGUIPopSkillInfo::updateMove() {
+    mIcon.uGUIBase::cReferenceUIIconSkill::update();
 }
 
 __attribute__((weak)) void uGUIPopSkillInfo::setupInfo(u32 type, u32 job_id, u32 id, u32 lv, bool isPlayer, u32 need_pl_lv, u32 now_pl_lv, u32 need_jp, u32 now_jp) {
@@ -156,15 +164,7 @@ __attribute__((weak)) void uGUIPopSkillInfo::setupInfo(u32 type, u32 job_id, u32
     /* stub */
 }
 
-void uGUIPopSkillInfo::updateMove() {
-    mIcon.uGUIBase::cReferenceUIIconSkill::update();
-}
-
-inline uGUIPopSkillInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPopSkillInfo::MyDTI uGUIPopSkillInfo::DTI("uGUIPopSkillInfo", &::uGUIBase::DTI, 2656ul, 0u, 0u);
-
-MtObject* uGUIPopSkillInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIPopSkillInfo(false);
+const MtDTI& uGUIPopSkillInfo::getDTI() const {
+    return uGUIPopSkillInfo::DTI;
 }
 

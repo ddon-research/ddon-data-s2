@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateNewspaper::getDTI() const {
-    return cTalkStateNewspaper::DTI;
+inline cTalkStateNewspaper::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateNewspaper::MyDTI cTalkStateNewspaper::DTI("cTalkStateNewspaper", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateNewspaper::MyDTI::newInstance() const {
+    return new (16u) cTalkStateNewspaper;
 }
 
 void* cTalkStateNewspaper::operator new(size_t sz, u32 align) {
@@ -66,11 +70,7 @@ cTalkStateNewspaper::~cTalkStateNewspaper() {
 void cTalkStateNewspaper::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateNewspaper::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateNewspaper::MyDTI cTalkStateNewspaper::DTI("cTalkStateNewspaper", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateNewspaper::MyDTI::newInstance() const {
-    return new (16u) cTalkStateNewspaper;
+const MtDTI& cTalkStateNewspaper::getDTI() const {
+    return cTalkStateNewspaper::DTI;
 }
 

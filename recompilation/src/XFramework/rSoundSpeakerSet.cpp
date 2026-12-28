@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundSpeakerSetXml::getDTI() const {
-    return rSoundSpeakerSetXml::DTI;
+inline rSoundSpeakerSetXml::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSpeakerSetXml::MyDTI rSoundSpeakerSetXml::DTI("rSoundSpeakerSetXml", &::cResource::DTI, 368ul, 0u, 0u);
+
+MtObject* rSoundSpeakerSetXml::MyDTI::newInstance() const {
+    return new (16u) rSoundSpeakerSetXml;
 }
 
 rSoundSpeakerSetXml::~rSoundSpeakerSetXml() {
@@ -71,10 +75,6 @@ bool rSoundSpeakerSetXml::load(MtStream& in) {
 bool rSoundSpeakerSetXml::save(MtStream& out) {
     MtSerializer sz(65536);
     return sz.serializeXML(out, "SoundSpeakerSet", static_cast<MtObject*>(this), MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO);
-}
-
-MT_CTSTR rSoundSpeakerSetXml::getExt() const {
-    return "sssr.xml";
 }
 
 MtVector4 rSoundSpeakerSetXml::getPositionAndIntensity(void* pSpeakerSet, u32 spk_num, const MtMatrix& lmtx, const MtMatrix& smtx, const MtVector3& listenerPos) {
@@ -156,17 +156,48 @@ MtVector4 rSoundSpeakerSetXml::getPositionAndIntensity(void* pSpeakerSet, u32 sp
     return MtVector4(pos, it);
 }
 
-__attribute__((weak)) f32 rSoundSpeakerSetXml::getDirectionalIntensity(rSoundSpeakerSetXml::DirectionalCurve* pCurve, f32 cos_theta) {
-    DDON_STUB("rSoundSpeakerSetXml::getDirectionalIntensity")
-    return {};
+f32 rSoundSpeakerSetXml::getDirectionalIntensity(rSoundSpeakerSetXml::DirectionalCurve* pCurve, f32 cos_theta) {
+    if (cos_theta >= 1.0f) {
+        return pCurve->mZeroRadianValue <= -96.0f ? 0.0f : powf(10.0f, pCurve->mZeroRadianValue / 20.0f);
+    }
+    if (cos_theta <= -1.0f) {
+        return pCurve->mPiRadianValue <= -96.0f ? 0.0f : powf(10.0f, pCurve->mPiRadianValue / 20.0f);
+    }
+    DirectionalCurveElement* pElem = pCurve->mpElement;
+    u32 num = pCurve->mElementNum;
+    f32 as = acosf(cos_theta) / 3.14159265f;
+    if (as <= 0.0f) {
+        return pCurve->mZeroRadianValue <= -96.0f ? 0.0f : powf(10.0f, pCurve->mZeroRadianValue / 20.0f);
+    }
+    if (as >= 1.0f) {
+        return pCurve->mPiRadianValue <= -96.0f ? 0.0f : powf(10.0f, pCurve->mPiRadianValue / 20.0f);
+    }
+    f32 a0 = 0.0f;
+    f32 a1 = 1.0f;
+    f32 v0 = pCurve->mZeroRadianValue <= -96.0f ? 0.0f : powf(10.0f, pCurve->mZeroRadianValue / 20.0f);
+    f32 v1 = pCurve->mPiRadianValue <= -96.0f ? 0.0f : powf(10.0f, pCurve->mPiRadianValue / 20.0f);
+    for (u32 i = 0; i < num; i++) {
+            f32 a = pElem->mAngle;
+    f32 v = pElem->mValue <= -96.0f ? 0.0f : powf(10.0f, pElem->mValue / 20.0f);
+    pElem++;
+        if (a > as) {
+            a1 = a;
+            v1 = v;
+            break;
+        }
+        a0 = a;
+        v0 = v;
+    }
+    f32 t = (as - a0) / (a1 - a0);
+    return v0 + t * (v1 - v0);
 }
 
-inline rSoundSpeakerSetXml::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSoundSpeakerSetXml::getDTI() const {
+    return rSoundSpeakerSetXml::DTI;
+}
 
-rSoundSpeakerSetXml::MyDTI rSoundSpeakerSetXml::DTI("rSoundSpeakerSetXml", &::cResource::DTI, 368ul, 0u, 0u);
-
-MtObject* rSoundSpeakerSetXml::MyDTI::newInstance() const {
-    return new (16u) rSoundSpeakerSetXml;
+MT_CTSTR rSoundSpeakerSetXml::getExt() const {
+    return "sssr.xml";
 }
 
 inline void* rSoundSpeakerSetXml::operator new(size_t sz, u32 align) {

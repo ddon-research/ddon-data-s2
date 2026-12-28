@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCharParamEnemyFly::getDTI() const {
-    return cCharParamEnemyFly::DTI;
+inline cCharParamEnemyFly::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCharParamEnemyFly::MyDTI cCharParamEnemyFly::DTI("cCharParamEnemyFly", &::cCharParamEnemy::DTI, 520ul, 0u, 0u);
+
+MtObject* cCharParamEnemyFly::MyDTI::newInstance() const {
+    return new (16u) cCharParamEnemyFly;
 }
 
 void* cCharParamEnemyFly::operator new(size_t sz, u32 align) {
@@ -54,11 +58,7 @@ void cCharParamEnemyFly::paramClassCopy(MtObject* pObject) {
     cDDOParam::paramClassCopy<cCharParamEnemyFly>(this, pObject);
 }
 
-inline cCharParamEnemyFly::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCharParamEnemyFly::MyDTI cCharParamEnemyFly::DTI("cCharParamEnemyFly", &::cCharParamEnemy::DTI, 520ul, 0u, 0u);
-
-MtObject* cCharParamEnemyFly::MyDTI::newInstance() const {
-    return new (16u) cCharParamEnemyFly;
+const MtDTI& cCharParamEnemyFly::getDTI() const {
+    return cCharParamEnemyFly::DTI;
 }
 

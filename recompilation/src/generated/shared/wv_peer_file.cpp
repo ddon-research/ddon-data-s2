@@ -30,11 +30,6 @@ using slim_byte = unsigned char;
 using slim_char = slim_byte;
 using slim_int = int;
 static slim_char* alloc_file_name(slim_char* in_fname, slim_int w) __asm__("alloc_file_name");
-static __attribute__((used)) slim_char* alloc_file_name(slim_char* in_fname, slim_int w) {
-    DDON_STUB("alloc_file_name")
-    return nullptr;
-}
-
 slim_int file_peer_initialize() {
     return 0;
 }
@@ -45,6 +40,11 @@ void file_peer_finalize() {
 __attribute__((weak)) slim_int slimFileOpenPeer(slim_char* in_fname, slim_int in_flag) {
     DDON_STUB("slimFileOpenPeer")
     return {};
+}
+
+static __attribute__((used)) slim_char* alloc_file_name(slim_char* in_fname, slim_int w) {
+    DDON_STUB("alloc_file_name")
+    return nullptr;
 }
 
 void slimFileClosePeer(slim_int in_desc) {

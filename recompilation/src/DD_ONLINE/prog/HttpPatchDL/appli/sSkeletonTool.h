@@ -60,6 +60,17 @@ inline void* sSkeletonTool::operator new(size_t sz, void* p_addr) {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* sSkeletonTool::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::sSkeletonTool::DTI);
+}
+
+inline void* sSkeletonTool::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::sSkeletonTool::DTI.::MtDTI::getID());
+}
+
+inline sSkeletonTool::sSkeletonTool(u32 buf_size) : sTool(buf_size) {
+}
+
 inline void sSkeletonTool::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sSkeletonTool::DTI)->memFree(p_addr);
 }

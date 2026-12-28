@@ -2452,6 +2452,18 @@ inline rEffectList::ResourceInfo* rEffectList::getUnitResourceInfo() {
     return mListNum != mResourceInfoNum ? &mResourceInfo[mListNum] : nullptr;
 }
 
+inline rEffectList::EFL_PARAM_BOUNDARY* rEffectList::EFL_GENERATOR::getBoundaryParam() {
+    if (BoundaryParamOffset == 0) {
+        return nullptr;
+    }
+    return (EFL_PARAM_BOUNDARY*)((u8*)this + BoundaryParamOffset);
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_GENERATOR::getKeyframeSetNumParam() {
+    // unproven
+    return KeyframeSetNumParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeSetNumParamOffset) : nullptr;
+}
+
 inline rEffectList::EFL_PARAM_ANGLE_RANGE* rEffectList::EFL_JOINT::getAngleRangeParam() {
     return AngleRangeParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_ANGLE_RANGE*>(reinterpret_cast<u8*>(this) + AngleRangeParamOffset) : nullptr;
 }
@@ -2468,8 +2480,33 @@ inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_JOINT::getKeyframeScaleParam() 
     return KeyframeScaleParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeScaleParamOffset) : nullptr;
 }
 
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_LIFE_FRAME::getKeyframeKeepFrameParam() {
+    // unproven
+    return KeyframeKeepFrameParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeKeepFrameParamOffset) : nullptr;
+}
+
 inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_LIFE_KEYFRAME::getKeyframeLifeRateParam() {
     return KeyframeLifeRateParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeLifeRateParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_MOVE_BASE::getKeyframeFallSpeedParam() {
+    return KeyframeFallSpeedParamOffset ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeFallSpeedParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_MOVE_BASE::getKeyframeRotParam() {
+    return KeyframeRotParamOffset ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeRotParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_MOVE_BASE::getKeyframeSpeedParam() {
+    return KeyframeSpeedParamOffset ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeSpeedParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_MOVE_PATH_COMMON::getKeyframeReleaseFrameParam() {
+    return KeyframeReleaseFrameParamOffset ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeReleaseFrameParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_MOVE_PATH_KEYFRAME::getKeyframeOfsParam() {
+    return KeyframeOfsParamOffset ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeOfsParamOffset) : nullptr;
 }
 
 inline rEffectList::EFL_PARAM_SUB_EFFECT* rEffectList::EFL_PARAM_COLL::getBounceEffectParam() {
@@ -2484,6 +2521,10 @@ inline MtPoint rEffectList::EFL_PARAM_LENS_FLARE::getPatCenter() const {
     return MtPoint(PatCenterX, PatCenterY);
 }
 
+inline MtVector3* rEffectList::EFL_PARAM_LINE_FIX::getLineOfs() {
+    return reinterpret_cast<MtVector3*>(this + 1);
+}
+
 inline u32 rEffectList::EFL_PARAM_PAT_ANIM::getPatNo(u32 Random) const {
     return PatNoRange != 0 ? PatNoMin + Random % (PatNoRange + 1) : PatNoMin;
 }
@@ -2494,6 +2535,10 @@ inline u32 rEffectList::EFL_PARAM_PAT_ANIM::getSeqNo(u32 Random) const {
 
 inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_BILLBOARD::getKeyframeAngleParam() {
     return getKeyframeParam(KeyframeAngleParamOffset);
+}
+
+inline rEffectList::EFL_PARAM_SHADE_LIGHT* rEffectList::EFL_PARTICLE_BILLBOARD::getShadeLightParam() {
+    return ShadeLightParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_SHADE_LIGHT*>(reinterpret_cast<u8*>(this) + ShadeLightParamOffset) : nullptr;
 }
 
 inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_BILLBOARD_STRIP::getKeyframePlaceColorParam() {
@@ -2565,6 +2610,14 @@ inline rEffectList::EFL_PARAM_CLOTH_ZIGZAG* rEffectList::EFL_PARTICLE_LINE::getC
 
 inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_LINE::getKeyframePlaceColorParam() {
     return KeyframePlaceColorParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframePlaceColorParamOffset) : nullptr;
+}
+
+inline rEffectList::EFL_PARAM_LINE_FIX* rEffectList::EFL_PARTICLE_LINE::getLineFixParam() {
+    return static_cast<rEffectList::EFL_PARAM_LINE_FIX*>(getParam());
+}
+
+inline rEffectList::EFL_PARAM_LINE_LENGTH* rEffectList::EFL_PARTICLE_LINE::getLineLengthParam() {
+    return static_cast<rEffectList::EFL_PARAM_LINE_LENGTH*>(getParam());
 }
 
 inline void* rEffectList::EFL_PARTICLE_LINE::getParam() {
@@ -2645,6 +2698,14 @@ inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_POLYLINE::getKeyframeP
     return getKeyframeParam(KeyframePlaceSizeParamOffset);
 }
 
+inline rEffectList::EFL_PARAM_LINE_FIX* rEffectList::EFL_PARTICLE_POLYLINE::getLineFixParam() {
+    return static_cast<rEffectList::EFL_PARAM_LINE_FIX*>(getParam());
+}
+
+inline rEffectList::EFL_PARAM_LINE_LENGTH* rEffectList::EFL_PARTICLE_POLYLINE::getLineLengthParam() {
+    return static_cast<rEffectList::EFL_PARAM_LINE_LENGTH*>(getParam());
+}
+
 inline void* rEffectList::EFL_PARTICLE_POLYLINE::getParam() {
     // unproven
     return this + 1;
@@ -2701,6 +2762,10 @@ inline nEffect::KEYFRAME_INDEX* rEffectList::EFL_PARTICLE_SIZE_BILLBOARD::getKey
     return getKeyframeParam(KeyframeWidthParamOffset);
 }
 
+inline rEffectList::EFL_PARAM_SHADE_LIGHT* rEffectList::EFL_PARTICLE_SIZE_BILLBOARD::getShadeLightParam() {
+    return ShadeLightParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_SHADE_LIGHT*>(reinterpret_cast<u8*>(this) + ShadeLightParamOffset) : nullptr;
+}
+
 inline rEffectList::EFL_PARAM_CLOTH_CHAIN* rEffectList::EFL_PARTICLE_TEXLINE::getClothChainParam() {
     return static_cast<rEffectList::EFL_PARAM_CLOTH_CHAIN*>(getParam());
 }
@@ -2742,6 +2807,26 @@ inline rEffectList::EFL_PARAM_SUB_EFFECT* rEffectList::EFL_UNIT::getSerialEffect
 
 inline rEffectAnim* rEffectList::ResourceInfo::getAnim() {
     return mpAnim;
+}
+
+inline cResource* rEffectList::ResourceInfo::getForce() {
+    // unproven
+    return mpForce;
+}
+
+inline f32 rEffectList::ResourceInfo::getFresnelBias() const {
+    // unproven
+    return mFresnelBias;
+}
+
+inline f32 rEffectList::ResourceInfo::getFresnelExponent() const {
+    // unproven
+    return mFresnelExponent;
+}
+
+inline f32 rEffectList::ResourceInfo::getFresnelFactor() const {
+    // unproven
+    return mFresnelFactor;
 }
 
 inline rModel* rEffectList::ResourceInfo::getModel() {

@@ -19,8 +19,21 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rGrassWind::getDTI() const {
-    return rGrassWind::DTI;
+inline rGrassWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGrassWind::MyDTI rGrassWind::DTI("rGrassWind", &::cResource::DTI, 160ul, 0u, 0u);
+
+inline rGrassWind::cParamSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGrassWind::cParamSet::MyDTI rGrassWind::cParamSet::DTI("rGrassWind::cParamSet", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* rGrassWind::MyDTI::newInstance() const {
+    void* t0 = MtMemoryAllocator::getAllocator(rGrassWind::DTI)->memAlloc(sizeof(rGrassWind), 16u, rGrassWind::DTI.getID());
+    return new (t0) rGrassWind;
+}
+
+MtObject* rGrassWind::cParamSet::MyDTI::newInstance() const {
+    return new (16u) cParamSet(nullptr);
 }
 
 rGrassWind::~rGrassWind() {
@@ -96,23 +109,6 @@ bool rGrassWind::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rGrassWind::getExt() const {
-    return "grw";
-}
-
-inline rGrassWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGrassWind::MyDTI rGrassWind::DTI("rGrassWind", &::cResource::DTI, 160ul, 0u, 0u);
-
-MtObject* rGrassWind::MyDTI::newInstance() const {
-    void* t0 = MtMemoryAllocator::getAllocator(rGrassWind::DTI)->memAlloc(sizeof(rGrassWind), 16u, rGrassWind::DTI.getID());
-    return new (t0) rGrassWind;
-}
-
-const MtDTI& rGrassWind::cParamSet::getDTI() const {
-    return rGrassWind::cParamSet::DTI;
-}
-
 rGrassWind::cParamSet::~cParamSet() {
     if (mpParams == nullptr) {
         return;
@@ -162,26 +158,15 @@ bool rGrassWind::cParamSet::load(MtStream& in) {
     return true;
 }
 
-bool rGrassWind::cParamSet::isEnable() const {
-    return true;
-}
-
 f32 rGrassWind::cParamSet::getValue(f32 frame) {
     u32 param_no = seekFrame(0, static_cast<u32>(frame));
     return getValue(param_no, frame);
 }
 
-inline rGrassWind::cParamSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGrassWind::cParamSet::MyDTI rGrassWind::cParamSet::DTI("rGrassWind::cParamSet", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* rGrassWind::cParamSet::MyDTI::newInstance() const {
-    return new (16u) cParamSet(nullptr);
-}
-
 rGrassWind::cParamSetSync::cParamSetSync() {
-    DDON_STUB("rGrassWind::cParamSetSync::cParamSetSync")
-    /* stub */
+    mpResource = nullptr;
+    mpUnit = nullptr;
+    mCurrentFrame = 0.0f;
 }
 
 rGrassWind::cParamSetSync::~cParamSetSync() {
@@ -243,6 +228,22 @@ void rGrassWind::cParamSetSync::synchronization(cUnit* p_unit, rGrassWind* p_res
         mpResource = p_resource;
         mpUnit = p_unit;
     }
+}
+
+const MtDTI& rGrassWind::getDTI() const {
+    return rGrassWind::DTI;
+}
+
+MT_CTSTR rGrassWind::getExt() const {
+    return "grw";
+}
+
+const MtDTI& rGrassWind::cParamSet::getDTI() const {
+    return rGrassWind::cParamSet::DTI;
+}
+
+bool rGrassWind::cParamSet::isEnable() const {
+    return true;
 }
 
 inline rGrassWind::rGrassWind() {

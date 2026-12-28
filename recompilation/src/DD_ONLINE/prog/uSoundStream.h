@@ -181,6 +181,82 @@ inline void* uSoundStream::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/uScheduler.h"
 
+inline void uSoundStream::callStreamGlobal() {
+    if (mpStream != nullptr) {
+        requestStream(mpStream, mStreamId, getThisID(), mStreamPos);
+        setRequestStartFrame();
+    }
+}
+
+inline void uSoundStream::callStreamNormal() {
+    if (mpStream != nullptr) {
+        requestStream(mpStream, mStreamId, getThisID());
+        setRequestStartFrame();
+    }
+}
+
+inline MtAllocator* uSoundStream::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uSoundStream::DTI);
+}
+
+inline u32 uSoundStream::getThisID() {
+    if (mIsUseThisID) {
+        return mThisID;
+    }
+    return 0xFFFFFFFFu;
+}
+
+inline void* uSoundStream::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uSoundStream::DTI.::MtDTI::getID());
+}
+
+inline void uSoundStream::setThisID(u32 id) {
+    mThisID = id;
+}
+
+inline uSoundStream::uSoundStream() {
+    mpTgtModel = nullptr;
+    mpStream = nullptr;
+    mStreamId = 0;
+    mPrepareId = -1;
+    mOldPrepareId = -1;
+    mStreamPos = MtVector3::Zero;
+    mStreamMode = USE_MODE_NORMAL;
+    mStreamVolume = 0.0f;
+    mEndStreamVolume = 0.0f;
+    mStreamVolumeOld = 0.0f;
+    mStreamPitch = 0.0f;
+    mStreamPitchOld = 0.0f;
+    mStreamJointAttach = true;
+    mRno0 = USE_R00_CALL;
+    mJointId = 0;
+    mIsContinue = false;
+    mIsFirstPlay = true;
+    mStreamCallFlag = false;
+    mOldStreamCallFlag = false;
+    mIsUseThisID = true;
+    setThisID(static_cast<u32>(reinterpret_cast<uintptr_t>(this)));
+    mRno0 = USE_R00_FINISH;
+    uSoundStream::setSchedulerLines();
+    mEndReqMode = END_REQ_CHECK_ALREADY_PLAY;
+    mbEndNotNormal = false;
+    mpEndStream = nullptr;
+    mEndStreamId = 0;
+    mDemoStartFlag = false;
+    mpScheduler = nullptr;
+    mIsPauseStream = false;
+    mRequestStartFrame = -1;
+    mSchedulerFrame = 0;
+    mConditionalNo = -1;
+    mConditionalFlag = false;
+    mBGMControlFlag = true;
+    mBGMSTQReqNo = -1;
+    mbPrepareOK = false;
+    for (u32 i = 0; i < 2; i++) {
+        mAlreadyCheckReqNo[i] = -1;
+    }
+}
+
 inline void uSoundStream::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uSoundStream::DTI)->memFree(p_addr);
 }

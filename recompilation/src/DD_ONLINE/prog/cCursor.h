@@ -81,6 +81,10 @@ inline void* cCursor::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cCursor::stop(bool isStop) {
+    mIsStop = isStop;
+}
+
 inline void* cCursor::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCursor::DTI)->memAlloc(sz, align, ::cCursor::DTI.::MtDTI::getID());
 }

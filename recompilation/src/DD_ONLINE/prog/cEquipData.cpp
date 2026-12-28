@@ -26,8 +26,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEquipData::getDTI() const {
-    return cEquipData::DTI;
+alignas(4) unsigned char cEquipData_mEquipTbl_bytes[60] __asm__("_ZN10cEquipData9mEquipTblE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00};
+
+alignas(1) unsigned char cEquipData_mCostumeDisableSlotTbl_bytes[15] __asm__("_ZN10cEquipData22mCostumeDisableSlotTblE") = {0x00, 0x00, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+alignas(4) unsigned char cEquipData_mEquipWepTbl_bytes[8] __asm__("_ZN10cEquipData12mEquipWepTblE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00};
+
+alignas(4) unsigned char cEquipData_mEquipArmorTbl_bytes[52] __asm__("_ZN10cEquipData14mEquipArmorTblE") = {0x05, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00};
+
+MtObject* nEquipDataJewelry::cJewelryData::MyDTI::newInstance() const {
+    return new (16u) ::nEquipDataJewelry::cJewelryData;
+}
+
+MtObject* nEquipAbilityInfo::cEquipAbilityData::MyDTI::newInstance() const {
+    return new (16u) ::nEquipAbilityInfo::cEquipAbilityData;
+}
+
+MtObject* cEquipData::MyDTI::newInstance() const {
+    return new (16u) cEquipData;
 }
 
 void* cEquipData::operator new(size_t sz, u32 align) {
@@ -38,77 +54,70 @@ cEquipData::cEquipData() {
     init();
 }
 
+void cEquipData::init() {
+    for (u8 type = 0; type < nCharacterData::EQUIP_TYPE_NUM; type++) {
+        for (u8 index = 0; index < 15; index++) {
+            u32 cateIdx = convEquipCateToIndex(mEquipTbl[index]);
+            mEquip[type][cateIdx].init(0);
+            mEquipOld[cateIdx] = 0;
+            mColorOld[cateIdx] = 0;
+        }
+    }
+    for (u8 preset = 0; preset < 10; preset++) {
+        for (u8 type = 0; type < nCharacterData::EQUIP_TYPE_NUM; type++) {
+            for (u8 index = 0; index < 15; index++) {
+                u32 cateIdx = convEquipCateToIndex(mEquipTbl[index]);
+                mPreset[preset][type][cateIdx] = 0;
+            }
+        }
+    }
+    for (u8 index = 0; index < 15; index++) {
+        u32 cateIdx = convEquipCateToIndex(mEquipTbl[index]);
+        mIsEquipCondition[cateIdx] = false;
+    }
+    mPresetMax = 10;
+    mPresetNum = 1;
+    mEquipOpt = 0;
+    mEquipOptOld = 0;
+    mJewelrySlotNum = 1;
+    memset(mArrowEquip, 0, sizeof(mArrowEquip));
+    mStAttack = 0;
+    mStMagicAttack = 0;
+    mStPowerRev = 0;
+    mStShieldStagger = 0;
+    mStDefense = 0;
+    mStMagicDefense = 0;
+    mStDurability = 0;
+    mStChanceNum = 0;
+    memset(mStVsEm, 0, sizeof(mStVsEm));
+    mStMaxHpRev = 0;
+    mStMaxStRev = 0;
+    memset(mKindParamU16, 0, sizeof(mKindParamU16));
+    memset(mKindParamS16, 0, sizeof(mKindParamS16));
+    memset(mKindParamU8, 0, sizeof(mKindParamU8));
+    memset(mKindParamS8, 0, sizeof(mKindParamS8));
+    mStWeight = 0;
+    mAwakeParam = 0;
+    mMainWepPhysical = 3;
+    mSubWepPhysical = 3;
+    mMainWepElement = 1;
+    mMainWepElementOld = 1;
+    mSubWepElement = 1;
+    mSubWepElementOld = 1;
+    mIsAbilityUse = true;
+    for (u32 i = 0; i < 5; i++) {
+        mAbilityData[i].setID(0);
+        mAbilityData[i].setLv(0);
+    }
+    mAbilityNum = 0;
+}
+
 cEquipData::~cEquipData() {
 }
 
 __attribute__((weak)) void cEquipData::createProperty(MtPropertyList& s) {
     DDON_STUB("cEquipData::createProperty")
     /* stub */
-}
-
-__attribute__((weak)) void cEquipData::setEquipFromCharacterData(const nCharacterData::stEquipData& src) {
-    DDON_STUB("cEquipData::setEquipFromCharacterData")
-    /* stub */
-}
-
-__attribute__((weak)) void cEquipData::retEquipToCharacterData(nCharacterData::stEquipData& dst) const {
-    DDON_STUB("cEquipData::retEquipToCharacterData")
-    /* stub */
-}
-
-void cEquipData::setHumanEnemyEquip(u32 presetId, u32 seed) {
-    const cHumanEnemyEquip* pData = sEnemyManager::getInstance()->getHumanEnemyEquipData(presetId);
-    if (pData == nullptr) {
-        return;
-    }
-    setEquipNoItemParam(static_cast<u8>(1), static_cast<u8>(0), pData->mMainWeaponId);
-    setEquipNoItemParam(static_cast<u8>(2), static_cast<u8>(0), pData->mSubWeaponId);
-    setEquipNoItemParam(static_cast<u8>(5), static_cast<u8>(0), pData->mWearTopId);
-    setEquipNoItemParam(static_cast<u8>(8), static_cast<u8>(0), pData->mWearBottomId);
-    setEquipNoItemParam(static_cast<u8>(3), static_cast<u8>(0), pData->mHeadId);
-    setEquipNoItemParam(static_cast<u8>(4), static_cast<u8>(0), pData->mArmorId);
-    setEquipNoItemParam(static_cast<u8>(6), static_cast<u8>(0), pData->mHandId);
-    setEquipNoItemParam(static_cast<u8>(7), static_cast<u8>(0), pData->mLegId);
-    setEquipNoItemParam(static_cast<u8>(9), static_cast<u8>(0), pData->mAccessoryId);
-    setEquipNoItemParam(static_cast<u8>(10), static_cast<u8>(0), pData->mJewelry);
-}
-
-void cEquipData::copyEquipData(cEquipData* pSrc) {
-    if (pSrc == nullptr) {
-        return;
-    }
-    for (u8 i = 0; i < 2; i++) {
-        for (u8 j = 0; j < 15; j++) {
-            mEquip[i][j].copyParam(&pSrc->mEquip[i][j]);
-        }
-    }
-    memcpy(mPreset, pSrc->mPreset, sizeof(mPreset));
-    mPresetMax = pSrc->mPresetMax;
-    mPresetNum = pSrc->mPresetNum;
-    mEquipOpt = pSrc->mEquipOpt;
-    mJewelrySlotNum = pSrc->mJewelrySlotNum;
-    for (u8 i = 0; i < 2; i++) {
-        mArrowEquip[i] = pSrc->mArrowEquip[i];
-    }
-    calcStatus();
-}
-
-cEquipData& cEquipData::operator=(const cEquipData& source) {
-    for (u8 i = 0; i < 2; i++) {
-        for (u8 j = 0; j < 15; j++) {
-            mEquip[i][j].copyParam(&source.mEquip[i][j]);
-        }
-    }
-    memcpy(mPreset, source.mPreset, sizeof(mPreset));
-    mPresetMax = source.mPresetMax;
-    mPresetNum = source.mPresetNum;
-    mEquipOpt = source.mEquipOpt;
-    mJewelrySlotNum = source.mJewelrySlotNum;
-    for (u8 i = 0; i < 2; i++) {
-        mArrowEquip[i] = source.mArrowEquip[i];
-    }
-    calcStatus();
-    return *this;
 }
 
 u32 cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_TYPE category) {
@@ -118,6 +127,10 @@ u32 cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_TYPE category) {
         }
     }
     return 0;
+}
+
+u32 cEquipData::getEquipCategoryNum() {
+    return 15;
 }
 
 u32 cEquipData::convEquipCateWepToIndex(nCharacterData::EQUIP_SLOT_TYPE category) {
@@ -286,13 +299,16 @@ nCharacterData::EQUIP_SLOT_TYPE cEquipData::convIndexToEquipCate(u32 index) {
     }
 }
 
-u32 cEquipData::getEquipCategoryNum() {
-    return 15;
+__attribute__((weak)) void cEquipData::setEquipFromCharacterData(const nCharacterData::stEquipData& src) {
+    DDON_STUB("cEquipData::setEquipFromCharacterData")
+    /* stub */
 }
 
-__attribute__((weak)) void cEquipData::init() {
-    DDON_STUB("cEquipData::init")
-    /* stub */
+void cEquipData::setArrowEquip(nCharacterData::ARROW_EQUIP index, u32 id) {
+    if (index == nCharacterData::ARROW_EQUIP_NONE) {
+        return;
+    }
+    mArrowEquip[index - 1] = id;
 }
 
 void cEquipData::setEquipVisual(bool flag) {
@@ -303,35 +319,11 @@ void cEquipData::setEquipVisual(bool flag) {
     }
 }
 
-bool cEquipData::checkEquipVisual() const {
-    return static_cast<bool>(mEquipOpt & 1);
-}
-
 void cEquipData::setHelmVisualOff(bool flag) {
     if (!flag) {
         mEquipOpt = mEquipOpt & 253;
     } else {
         mEquipOpt = mEquipOpt | 2;
-    }
-}
-
-bool cEquipData::checkHelmVisualOff() const {
-    return static_cast<bool>(static_cast<unsigned long>(mEquipOpt & 2) >> 1);
-}
-
-bool cEquipData::checkHelmVisualChange() {
-    if ((mEquipOptOld & 2) != 0) {
-        if ((mEquipOpt & 2) == 0) {
-            return true;
-        } else {
-            return false;
-        }
-    } else {
-        if ((mEquipOpt & 2) == 0) {
-            return false;
-        } else {
-            return true;
-        }
     }
 }
 
@@ -343,29 +335,50 @@ void cEquipData::setLanternVisualOff(bool flag) {
     }
 }
 
-bool cEquipData::checkLanternVisualOff() const {
-    return static_cast<bool>(static_cast<unsigned long>(mEquipOpt & 4) >> 2);
+__attribute__((weak)) void cEquipData::calcStatus() {
+    DDON_STUB("cEquipData::calcStatus")
+    /* stub */
 }
 
-bool cEquipData::checkLanternVisualChange() {
-    if ((mEquipOptOld & 4) != 0) {
-        if ((mEquipOpt & 4) == 0) {
-            return true;
-        } else {
-            return false;
-        }
-    } else {
-        if ((mEquipOpt & 4) == 0) {
-            return false;
-        } else {
-            return true;
+void cEquipData::retEquipToCharacterData(nCharacterData::stEquipData& dst) const {
+    for (u8 type = 0; type < nCharacterData::EQUIP_TYPE_NUM; type++) {
+        for (u8 index = 0; index < 15; index++) {
+            dst.setEquip(mEquipTbl[index], getEquip(mEquipTbl[index], type, true), type);
         }
     }
-}
-
-__attribute__((weak)) const cItemParam* cEquipData::getEquipParam(u8 category, u8 type, bool isMarge) const {
-    DDON_STUB("cEquipData::getEquipParam")
-    return nullptr;
+    for (u8 preset = 0; preset < 10; preset++) {
+        for (u8 type = 0; type < nCharacterData::EQUIP_TYPE_NUM; type++) {
+            for (u8 index = 0; index < 15; index++) {
+                dst.setPreset(preset, mEquipTbl[index], getEquip(mEquipTbl[index], type, true), type);
+            }
+        }
+    }
+    for (u32 index = 0; index < 15; index++) {
+        u8 category = mEquipTbl[index];
+        for (u32 no = 0; no < 4; no++) {
+            const cItemParam* pItemParam = getEquipParam(category, 0, true);
+            const cCraftParam* pCraftParam = pItemParam->getCraftParam();
+            u32 elementNo = pCraftParam->getElementItemNo(no);
+            dst.setElementParam(category, elementNo, no, 0);
+        }
+    }
+    for (u32 index = 0; index < 15; index++) {
+        const cItemParam* pItemParam = getEquipParam(mEquipTbl[index], 0, true);
+        const cCraftParam* pCraftParam = pItemParam->getCraftParam();
+        u32 craftParam = pCraftParam->getPlusParam();
+        dst.setCraftParam(mEquipTbl[index], craftParam, 0);
+    }
+    for (u8 type = 0; type < nCharacterData::EQUIP_TYPE_NUM; type++) {
+        for (u32 index = 0; index < 15; index++) {
+            u8 category = mEquipTbl[index];
+            const cItemParam* pItemParam = getEquipParam(category, type, true);
+            u8 colorNo = pItemParam->getColorNo();
+            dst.setColor(category, colorNo, type);
+        }
+    }
+    dst.setPresetMax(getPresetMax());
+    dst.setPresetNum(getPresetNum());
+    dst.setEquipVisual(checkEquipVisual());
 }
 
 u16 cEquipData::getEquip(u8 category, u8 type, bool isMarge) const {
@@ -407,179 +420,220 @@ u16 cEquipData::getEquip(u8 category, u8 type, bool isMarge) const {
     return itemNo;
 }
 
-__attribute__((weak)) void cEquipData::setEquip(u8 category, u8 type, const cItemParam* pItem) {
-    DDON_STUB("cEquipData::setEquip")
-    /* stub */
+const cItemParam* cEquipData::getEquipParam(u8 category, u8 type, bool isMarge) const {
+    switch (category) {
+    case nCharacterData::EQUIP_SLOT_JOB_ITEM_A:
+    case nCharacterData::EQUIP_SLOT_JOB_ITEM_B:
+        return nullptr;
+    }
+    u32 cateIdx = convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category));
+    u32 itemNo = 0;
+    u8 tmpType = 0;
+    if (type == nCharacterData::EQUIP_TYPE_VISUAL) {
+        if (isMarge) {
+            if (checkEquipVisual()) {
+                itemNo = mEquip[nCharacterData::EQUIP_TYPE_VISUAL][cateIdx].getItemNo();
+                if (itemNo != 0) {
+                    tmpType = nCharacterData::EQUIP_TYPE_VISUAL;
+                } else if (category != nCharacterData::EQUIP_SLOT_WEP_MAIN && category != nCharacterData::EQUIP_SLOT_WEP_SUB && category != nCharacterData::EQUIP_SLOT_LANTERN) {
+                    if (category == nCharacterData::EQUIP_SLOT_ARMOR_BODY) {
+                        if (isCostume(nCharacterData::EQUIP_TYPE_PERFORMANCE) && isEquipVisualExceptArmor()) {
+                            tmpType = nCharacterData::EQUIP_TYPE_VISUAL;
+                        }
+                    } else if (isCostume(nCharacterData::EQUIP_TYPE_VISUAL)) {
+                        tmpType = nCharacterData::EQUIP_TYPE_VISUAL;
+                    }
+                }
+            }
+        } else {
+            tmpType = nCharacterData::EQUIP_TYPE_VISUAL;
+        }
+    }
+    return &mEquip[tmpType][cateIdx];
 }
 
-__attribute__((weak)) void cEquipData::setEquipNoItemParam(u8 category, u8 type, u32 id) {
-    DDON_STUB("cEquipData::setEquipNoItemParam")
-    /* stub */
+bool cEquipData::checkEquipVisual() const {
+    return static_cast<bool>(mEquipOpt & 1);
 }
 
 bool cEquipData::isEquipChangeAll(u8 type, bool isMarge) {
-    // Approximate from the ELF
-    unsigned int i0_3 = 0;
-    bool b1_0;
-    for (;;) {
-        if (isEquipChange(type, static_cast<u32>(cEquipData::mEquipTbl[i0_3]), isMarge)) {
+    for (u8 index = 0; index < 15; index++) {
+        if (isEquipChange(type, mEquipTbl[index], isMarge)) {
             return true;
-        } else {
-            if (static_cast<unsigned char>(i0_3 + 1u) <= 14) {
-                i0_3 = i0_3 + 1u;
-            } else {
-                b1_0 = true;
-                break;
-            }
         }
     }
-    if (mEquipOptOld == mEquipOpt) {
-        if (mMainWepElement == mMainWepElementOld) {
-            return mSubWepElement != mSubWepElementOld;
-        }
+    if (mEquipOpt != mEquipOptOld) {
+        return true;
     }
-    return b1_0;
+    if (mMainWepElement != mMainWepElementOld) {
+        return true;
+    }
+    if (mSubWepElement != mSubWepElementOld) {
+        return true;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cEquipData::isEquipChange(u8 type, u32 category, bool isMarge) {
-    DDON_STUB("cEquipData::isEquipChange")
-    return {};
+bool cEquipData::isEquipChange(u8 type, u32 category, bool isMarge) {
+    u32 cateIdx = convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category));
+    u32 itemNo;
+    u32 colorNo = 0;
+    if (type == nCharacterData::EQUIP_TYPE_VISUAL) {
+        if (isMarge) {
+            if (checkEquipVisual()) {
+                itemNo = mEquip[nCharacterData::EQUIP_TYPE_VISUAL][cateIdx].getItemNo();
+                colorNo = mEquip[nCharacterData::EQUIP_TYPE_VISUAL][cateIdx].getColorNo();
+                if (itemNo == 0) {
+                    if (!isCostume(nCharacterData::EQUIP_TYPE_VISUAL)) {
+                        bool isArmorMarge = true;
+                        if (category == nCharacterData::EQUIP_SLOT_ARMOR_BODY) {
+                            if (isCostume(nCharacterData::EQUIP_TYPE_PERFORMANCE)) {
+                                if (isEquipVisualExceptArmor()) {
+                                    isArmorMarge = false;
+                                }
+                            }
+                        }
+                        if (isArmorMarge) {
+                            itemNo = mEquip[nCharacterData::EQUIP_TYPE_PERFORMANCE][cateIdx].getItemNo();
+                            colorNo = mEquip[nCharacterData::EQUIP_TYPE_PERFORMANCE][cateIdx].getColorNo();
+                        }
+                    } else {
+                        switch (category) {
+                        case nCharacterData::EQUIP_SLOT_WEP_MAIN:
+                        case nCharacterData::EQUIP_SLOT_WEP_SUB:
+                        case nCharacterData::EQUIP_SLOT_LANTERN:
+                            itemNo = mEquip[nCharacterData::EQUIP_TYPE_PERFORMANCE][cateIdx].getItemNo();
+                            colorNo = mEquip[nCharacterData::EQUIP_TYPE_PERFORMANCE][cateIdx].getColorNo();
+                            break;
+                        }
+                    }
+                }
+            } else {
+                itemNo = mEquip[nCharacterData::EQUIP_TYPE_PERFORMANCE][cateIdx].getItemNo();
+                colorNo = mEquip[nCharacterData::EQUIP_TYPE_PERFORMANCE][cateIdx].getColorNo();
+            }
+        } else {
+            itemNo = mEquip[nCharacterData::EQUIP_TYPE_VISUAL][cateIdx].getItemNo();
+            colorNo = mEquip[nCharacterData::EQUIP_TYPE_VISUAL][cateIdx].getColorNo();
+        }
+    } else {
+        itemNo = mEquip[type][cateIdx].getItemNo();
+        colorNo = mEquip[type][cateIdx].getColorNo();
+    }
+    if (category == nCharacterData::EQUIP_SLOT_WEP_MAIN || category == nCharacterData::EQUIP_SLOT_WEP_SUB) {
+        if (itemNo == mEquipOld[cateIdx] && colorNo == mColorOld[cateIdx]) {
+            if (category == nCharacterData::EQUIP_SLOT_WEP_MAIN) {
+                if (mMainWepElement == mMainWepElementOld) {
+                    return false;
+                }
+            } else {
+                if (mSubWepElement == mSubWepElementOld) {
+                    return false;
+                }
+            }
+        }
+    } else {
+        if (itemNo == mEquipOld[cateIdx] && colorNo == mColorOld[cateIdx]) {
+            return false;
+        }
+    }
+    return true;
 }
 
 void cEquipData::condisionInit() {
-    // Approximate from the ELF
-    unsigned int i0_4 = 0;
-    const nCharacterData::EQUIP_SLOT_TYPE* p1_1;
-    unsigned int i1_3;
-    u32 cateIdx;
-    for (;;) {
-        nCharacterData::EQUIP_SLOT_TYPE v1_2 = cEquipData::mEquipTbl[i0_4];
-        p1_1 = cEquipData::mEquipTbl;
-        i1_3 = 0;
-        for (;;) {
-            if ((*p1_1) != v1_2) {
-                if ((i1_3 + 1u) <= 14u) {
-                    p1_1 += 1;
-                    i1_3 += 1u;
-                } else {
-                    cateIdx = 0;
-                    break;
-                }
-            } else {
-                cateIdx = i1_3;
-                break;
-            }
-        }
+    for (u8 index = 0; index < 15; index++) {
+        u32 cateIdx = convEquipCateToIndex(mEquipTbl[index]);
         mEquipOld[cateIdx] = 0;
         mColorOld[cateIdx] = 0;
-        if ((i0_4 + 1u) != 15) {
-            i0_4 = i0_4 + 1u;
-        } else {
-            break;
-        }
     }
     mEquipOptOld = 0;
     mMainWepElementOld = 1;
     mSubWepElementOld = 1;
 }
 
-__attribute__((weak)) void cEquipData::condisionReset(u8 type, bool isMarge) {
-    DDON_STUB("cEquipData::condisionReset")
-    /* stub */
-}
-
-bool cEquipData::isLanternEquip() {
-    if (mEquip[0][14].cItemParam::getItemParamConst() != nullptr) {
-        return mEquip[0][14].cItemParam::getItemParamConst()->getEquipCategory() == 11;
-    } else {
-        return false;
+void cEquipData::condisionReset(u8 type, bool isMarge) {
+    for (u8 index = 0; index < 15; index++) {
+        u32 cateIdx = convEquipCateToIndex(mEquipTbl[index]);
+        u32 itemNo;
+        u32 colorNo = 0;
+        if (type == 1) {
+            if (isMarge) {
+                if (checkEquipVisual()) {
+                    itemNo = mEquip[1][cateIdx].getItemNo();
+                    colorNo = mEquip[1][cateIdx].getColorNo();
+                    if (itemNo == 0) {
+                        if (isCostume(nCharacterData::EQUIP_TYPE_VISUAL)) {
+                            if (index == 0 || index == 1 || index == 14) {
+                                itemNo = mEquip[0][cateIdx].getItemNo();
+                                colorNo = mEquip[0][cateIdx].getColorNo();
+                            }
+                        } else {
+                            bool isArmorMarge = true;
+                            if (index == 5) {
+                                if (isCostume(nCharacterData::EQUIP_TYPE_PERFORMANCE)) {
+                                    if (isEquipVisualExceptArmor()) {
+                                        isArmorMarge = false;
+                                    }
+                                }
+                            }
+                            if (isArmorMarge) {
+                                itemNo = mEquip[0][cateIdx].getItemNo();
+                                colorNo = mEquip[0][cateIdx].getColorNo();
+                            }
+                        }
+                    }
+                } else {
+                    itemNo = mEquip[0][cateIdx].getItemNo();
+                    colorNo = mEquip[0][cateIdx].getColorNo();
+                }
+            } else {
+                itemNo = mEquip[1][cateIdx].getItemNo();
+                colorNo = mEquip[1][cateIdx].getColorNo();
+            }
+        } else {
+            itemNo = mEquip[type][cateIdx].getItemNo();
+            colorNo = mEquip[type][cateIdx].getColorNo();
+        }
+        mEquipOld[cateIdx] = itemNo;
+        mColorOld[cateIdx] = colorNo;
     }
+    mEquipOptOld = mEquipOpt;
+    mMainWepElementOld = mMainWepElement;
+    mSubWepElementOld = mSubWepElement;
 }
 
-__attribute__((weak)) u32 cEquipData::calcCrestElement(u32* pParam, u32* pType, u32 wepElement) {
-    DDON_STUB("cEquipData::calcCrestElement")
-    return {};
-}
-
-void cEquipData::setArrowEquip(nCharacterData::ARROW_EQUIP index, u32 id) {
-    if (index == nCharacterData::ARROW_EQUIP_NONE) {
+void cEquipData::setEquip(u8 category, u8 type, const cItemParam* pItem) {
+    if (pItem == nullptr) {
         return;
     }
-    mArrowEquip[index - 1] = id;
-}
-
-void cEquipData::attachCraftEnchantElement(uDDOModel* pTarget, bool isMain) {
-    u32 Elem = isMain ? getMainWepElement() : getSubWepElement();
-    u32 SetMaterialType = 0;
-    if (Elem >= 2) {
-        if (pTarget->mpDDMrlMgr == nullptr) {
-            return;
-        }
-        SetMaterialType = Elem + 11;
-    }
-    pTarget->mpDDMrlMgr->setDefaultMaterialMode(SetMaterialType);
-    pTarget->mpDDMrlMgr->resetMaterialMode();
-}
-
-__attribute__((weak)) u32 cEquipData::getItemRankAverage() const {
-    DDON_STUB("cEquipData::getItemRankAverage")
-    return {};
-}
-
-u32 cEquipData::getMainWeaponItemRank() const {
-    const rItemList::rItemParam* pMainWepParam = sItemManager::getInstance()->getItemParam(*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 16));
-    if (pMainWepParam != nullptr) {
-        return pMainWepParam->mRank;
-    } else {
-        return 1;
-    }
-}
-
-void cEquipData::getItemAbilityData(MtTypedArray<nEquipAbilityInfo::cEquipAbilityData>& list) {
-    for (u32 i = 0; i < mAbilityNum; i++) {
-        list.add(&mAbilityData[i]);
-    }
-}
-
-void cEquipData::getJewelryKindNum(MtTypedArray<nEquipDataJewelry::cJewelryData>& list) const {
-    static const u8 slot[5] = {nCharacterData::EQUIP_SLOT_JEWELRY1, nCharacterData::EQUIP_SLOT_JEWELRY2, nCharacterData::EQUIP_SLOT_JEWELRY3, nCharacterData::EQUIP_SLOT_JEWELRY4, nCharacterData::EQUIP_SLOT_JEWELRY5};
-    static const u8 category[4] = {1, 4, 3, 2};
-    u32 num[4];
-    for (u32 i = 0; i < 4; i++) {
-        num[i] = 0;
-    }
-    for (u32 i = 0; i < 5; i++) {
-        const rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(getEquip(slot[i], 0, false));
-        if (pItemParam != nullptr) {
-            rItemList::rItemParam::EQUIP_SUB_CATEGORY subCategory = pItemParam->getEquipSubCategory();
-            switch (subCategory) {
-            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_COMMON:
-            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_RING:
-            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_BRACELET:
-            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_PIERCE:
-                num[subCategory - 1]++;
-                break;
-            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_NONE:
-                num[0]++;
-                break;
-            default:
-                break;
+    switch (category) {
+    case nCharacterData::EQUIP_SLOT_JOB_ITEM_A:
+        setArrowEquip(nCharacterData::ARROW_EQUIP_1, pItem->getItemNo());
+        break;
+    case nCharacterData::EQUIP_SLOT_JOB_ITEM_B:
+        setArrowEquip(nCharacterData::ARROW_EQUIP_2, pItem->getItemNo());
+        break;
+    default:
+        if (checkEquipCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category)) && type < nCharacterData::EQUIP_TYPE_NUM) {
+            mEquip[type][convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category))].copyParam(pItem);
+            if (type == nCharacterData::EQUIP_TYPE_PERFORMANCE && !pItem->isFlag(nCharacterData::FLAG_IS_NOT_CALC)) {
+                calcStatus();
             }
         }
-    }
-    for (u8 i = 0; i < 4; i++) {
-        if (num[category[i] - 1] != 0) {
-            nEquipDataJewelry::cJewelryData* pData = new (16) nEquipDataJewelry::cJewelryData(num[category[i] - 1], static_cast<rItemList::rItemParam::EQUIP_SUB_CATEGORY>(category[i]));
-            if (pData != nullptr) {
-                list.add(pData);
-            }
-        }
+        break;
     }
 }
 
-__attribute__((weak)) void cEquipData::calcStatus() {
-    DDON_STUB("cEquipData::calcStatus")
-    /* stub */
+void cEquipData::setEquipNoItemParam(u8 category, u8 type, u32 id) {
+    if (id == 0) {
+        return;
+    }
+    cItemParam item;
+    item.setFlag(nCharacterData::FLAG_IS_NOT_CALC);
+    item.setItemNo(id);
+    item.setItemNum(1);
+    item.setItemLocalNum(1);
+    setEquip(category, type, &item);
 }
 
 void cEquipData::calcWeightDownElement(rItemList::rParam* pElementParam) {
@@ -900,10 +954,6 @@ void cEquipData::calcVsEm14UpElement(rItemList::rParam* pElementParam) {
     mStVsEm[15] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[15];
 }
 
-void cEquipData::calcVsEm15UpElement(rItemList::rParam* pElementParam) {
-    mStVsEm[16] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[16];
-}
-
 void cEquipData::calcColorElement(rItemList::rParam* pElementParam) {
 }
 
@@ -926,37 +976,218 @@ void cEquipData::calcAwakeningWeightLightryElement(rItemList::rParam* pElementPa
 void cEquipData::calcLowLvExpUpElement(rItemList::rParam* pElementParam) {
 }
 
-__attribute__((weak)) void cEquipData::calcAbilityElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcAbilityElement")
-    /* stub */
+void cEquipData::calcAbilityElement(rItemList::rParam* pElementParam) {
+    if (mAbilityNum < 5) {
+        bool isAdd = true;
+        for (u32 i = 0; i < mAbilityNum; i++) {
+            if (mAbilityData[i].getID() == pElementParam->mParam.mAbilityAssignment.mAbilityNo) {
+                isAdd = false;
+                if (mAbilityData[i].getLv() < static_cast<u8>(pElementParam->mParam.mAbilityAssignment.mLv)) {
+                    mAbilityData[i].setID(pElementParam->mParam.mAbilityAssignment.mAbilityNo);
+                    mAbilityData[i].setLv(static_cast<u8>(pElementParam->mParam.mAbilityAssignment.mLv));
+                    break;
+                }
+            }
+        }
+        if (isAdd) {
+            mAbilityData[mAbilityNum].setID(pElementParam->mParam.mAbilityAssignment.mAbilityNo);
+            mAbilityData[mAbilityNum].setLv(static_cast<u8>(pElementParam->mParam.mAbilityAssignment.mLv));
+            mAbilityNum++;
+        }
+    }
 }
 
-alignas(4) unsigned char cEquipData_mEquipTbl_bytes[60] __asm__("_ZN10cEquipData9mEquipTblE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00};
-
-alignas(1) unsigned char cEquipData_mCostumeDisableSlotTbl_bytes[15] __asm__("_ZN10cEquipData22mCostumeDisableSlotTblE") = {0x00, 0x00, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-
-alignas(4) unsigned char cEquipData_mEquipWepTbl_bytes[8] __asm__("_ZN10cEquipData12mEquipWepTblE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00};
-
-alignas(4) unsigned char cEquipData_mEquipArmorTbl_bytes[52] __asm__("_ZN10cEquipData14mEquipArmorTblE") = {0x05, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00};
-
-MtObject* cEquipData::MyDTI::newInstance() const {
-    return new (16u) cEquipData;
+void cEquipData::calcVsEm15UpElement(rItemList::rParam* pElementParam) {
+    mStVsEm[16] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[16];
 }
 
-const MtDTI& nEquipAbilityInfo::cEquipAbilityData::getDTI() const {
-    return nEquipAbilityInfo::cEquipAbilityData::DTI;
+__attribute__((weak)) u32 cEquipData::calcCrestElement(u32* pParam, u32* pType, u32 wepElement) {
+    DDON_STUB("cEquipData::calcCrestElement")
+    return {};
 }
 
-MtObject* nEquipAbilityInfo::cEquipAbilityData::MyDTI::newInstance() const {
-    return new (16u) ::nEquipAbilityInfo::cEquipAbilityData;
+void cEquipData::setHumanEnemyEquip(u32 presetId, u32 seed) {
+    const cHumanEnemyEquip* pData = sEnemyManager::getInstance()->getHumanEnemyEquipData(presetId);
+    if (pData == nullptr) {
+        return;
+    }
+    setEquipNoItemParam(static_cast<u8>(1), static_cast<u8>(0), pData->mMainWeaponId);
+    setEquipNoItemParam(static_cast<u8>(2), static_cast<u8>(0), pData->mSubWeaponId);
+    setEquipNoItemParam(static_cast<u8>(5), static_cast<u8>(0), pData->mWearTopId);
+    setEquipNoItemParam(static_cast<u8>(8), static_cast<u8>(0), pData->mWearBottomId);
+    setEquipNoItemParam(static_cast<u8>(3), static_cast<u8>(0), pData->mHeadId);
+    setEquipNoItemParam(static_cast<u8>(4), static_cast<u8>(0), pData->mArmorId);
+    setEquipNoItemParam(static_cast<u8>(6), static_cast<u8>(0), pData->mHandId);
+    setEquipNoItemParam(static_cast<u8>(7), static_cast<u8>(0), pData->mLegId);
+    setEquipNoItemParam(static_cast<u8>(9), static_cast<u8>(0), pData->mAccessoryId);
+    setEquipNoItemParam(static_cast<u8>(10), static_cast<u8>(0), pData->mJewelry);
+}
+
+void cEquipData::copyEquipData(cEquipData* pSrc) {
+    if (pSrc == nullptr) {
+        return;
+    }
+    for (u8 i = 0; i < 2; i++) {
+        for (u8 j = 0; j < 15; j++) {
+            mEquip[i][j].copyParam(&pSrc->mEquip[i][j]);
+        }
+    }
+    memcpy(mPreset, pSrc->mPreset, sizeof(mPreset));
+    mPresetMax = pSrc->mPresetMax;
+    mPresetNum = pSrc->mPresetNum;
+    mEquipOpt = pSrc->mEquipOpt;
+    mJewelrySlotNum = pSrc->mJewelrySlotNum;
+    for (u8 i = 0; i < 2; i++) {
+        mArrowEquip[i] = pSrc->mArrowEquip[i];
+    }
+    calcStatus();
+}
+
+bool cEquipData::checkHelmVisualOff() const {
+    return static_cast<bool>(static_cast<unsigned long>(mEquipOpt & 2) >> 1);
+}
+
+bool cEquipData::checkHelmVisualChange() {
+    if ((mEquipOptOld & 2) != 0) {
+        if ((mEquipOpt & 2) == 0) {
+            return true;
+        } else {
+            return false;
+        }
+    } else {
+        if ((mEquipOpt & 2) == 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+}
+
+bool cEquipData::checkLanternVisualOff() const {
+    return static_cast<bool>(static_cast<unsigned long>(mEquipOpt & 4) >> 2);
+}
+
+bool cEquipData::checkLanternVisualChange() {
+    if ((mEquipOptOld & 4) != 0) {
+        if ((mEquipOpt & 4) == 0) {
+            return true;
+        } else {
+            return false;
+        }
+    } else {
+        if ((mEquipOpt & 4) == 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+}
+
+bool cEquipData::isLanternEquip() {
+    if (mEquip[0][14].cItemParam::getItemParamConst() != nullptr) {
+        return mEquip[0][14].cItemParam::getItemParamConst()->getEquipCategory() == 11;
+    } else {
+        return false;
+    }
+}
+
+void cEquipData::attachCraftEnchantElement(uDDOModel* pTarget, bool isMain) {
+    u32 Elem = isMain ? getMainWepElement() : getSubWepElement();
+    u32 SetMaterialType = 0;
+    if (Elem >= 2) {
+        if (pTarget->mpDDMrlMgr == nullptr) {
+            return;
+        }
+        SetMaterialType = Elem + 11;
+    }
+    pTarget->mpDDMrlMgr->setDefaultMaterialMode(SetMaterialType);
+    pTarget->mpDDMrlMgr->resetMaterialMode();
+}
+
+__attribute__((weak)) u32 cEquipData::getItemRankAverage() const {
+    DDON_STUB("cEquipData::getItemRankAverage")
+    return {};
+}
+
+u32 cEquipData::getMainWeaponItemRank() const {
+    const rItemList::rItemParam* pMainWepParam = sItemManager::getInstance()->getItemParam(*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 16));
+    if (pMainWepParam != nullptr) {
+        return pMainWepParam->mRank;
+    } else {
+        return 1;
+    }
+}
+
+void cEquipData::getItemAbilityData(MtTypedArray<nEquipAbilityInfo::cEquipAbilityData>& list) {
+    for (u32 i = 0; i < mAbilityNum; i++) {
+        list.add(&mAbilityData[i]);
+    }
+}
+
+void cEquipData::getJewelryKindNum(MtTypedArray<nEquipDataJewelry::cJewelryData>& list) const {
+    static const u8 slot[5] = {nCharacterData::EQUIP_SLOT_JEWELRY1, nCharacterData::EQUIP_SLOT_JEWELRY2, nCharacterData::EQUIP_SLOT_JEWELRY3, nCharacterData::EQUIP_SLOT_JEWELRY4, nCharacterData::EQUIP_SLOT_JEWELRY5};
+    static const u8 category[4] = {1, 4, 3, 2};
+    u32 num[4];
+    for (u32 i = 0; i < 4; i++) {
+        num[i] = 0;
+    }
+    for (u32 i = 0; i < 5; i++) {
+        const rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(getEquip(slot[i], 0, false));
+        if (pItemParam != nullptr) {
+            rItemList::rItemParam::EQUIP_SUB_CATEGORY subCategory = pItemParam->getEquipSubCategory();
+            switch (subCategory) {
+            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_COMMON:
+            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_RING:
+            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_BRACELET:
+            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_JEWELRY_PIERCE:
+                num[subCategory - 1]++;
+                break;
+            case rItemList::rItemParam::EQUIP_SUB_CATEGORY_NONE:
+                num[0]++;
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    for (u8 i = 0; i < 4; i++) {
+        if (num[category[i] - 1] != 0) {
+            nEquipDataJewelry::cJewelryData* pData = new (16) nEquipDataJewelry::cJewelryData(num[category[i] - 1], static_cast<rItemList::rItemParam::EQUIP_SUB_CATEGORY>(category[i]));
+            if (pData != nullptr) {
+                list.add(pData);
+            }
+        }
+    }
+}
+
+const MtDTI& cEquipData::getDTI() const {
+    return cEquipData::DTI;
 }
 
 const MtDTI& nEquipDataJewelry::cJewelryData::getDTI() const {
     return nEquipDataJewelry::cJewelryData::DTI;
 }
 
-MtObject* nEquipDataJewelry::cJewelryData::MyDTI::newInstance() const {
-    return new (16u) ::nEquipDataJewelry::cJewelryData;
+const MtDTI& nEquipAbilityInfo::cEquipAbilityData::getDTI() const {
+    return nEquipAbilityInfo::cEquipAbilityData::DTI;
+}
+
+cEquipData& cEquipData::operator=(const cEquipData& source) {
+    for (u8 i = 0; i < 2; i++) {
+        for (u8 j = 0; j < 15; j++) {
+            mEquip[i][j].copyParam(&source.mEquip[i][j]);
+        }
+    }
+    memcpy(mPreset, source.mPreset, sizeof(mPreset));
+    mPresetMax = source.mPresetMax;
+    mPresetNum = source.mPresetNum;
+    mEquipOpt = source.mEquipOpt;
+    mJewelrySlotNum = source.mJewelrySlotNum;
+    for (u8 i = 0; i < 2; i++) {
+        mArrowEquip[i] = source.mArrowEquip[i];
+    }
+    calcStatus();
+    return *this;
 }
 
 inline nEquipDataJewelry::cJewelryData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

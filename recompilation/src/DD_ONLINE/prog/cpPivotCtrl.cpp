@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpPivotCtrl::getDTI() const {
-    return cpPivotCtrl::DTI;
+inline cpPivotCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpPivotCtrl::MyDTI cpPivotCtrl::DTI("cpPivotCtrl", &::cpComponent::DTI, 160ul, 0u, 0u);
+
+MtObject* cpPivotCtrl::MyDTI::newInstance() const {
+    return new (16u) cpPivotCtrl;
 }
 
 void* cpPivotCtrl::operator new(size_t sz, u32 align) {
@@ -34,9 +38,36 @@ cpPivotCtrl::cpPivotCtrl() {
 cpPivotCtrl::~cpPivotCtrl() {
 }
 
-void cpPivotCtrl::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
+void cpPivotCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mOrgPos.x = offset.x + mOrgPos.x;
+    mOrgPos.y = offset.y + mOrgPos.y;
+    mOrgPos.z = offset.z + mOrgPos.z;
+    mOrgPosModel.x = offset.x + mOrgPosModel.x;
+    mOrgPosModel.y = offset.y + mOrgPosModel.y;
+    mOrgPosModel.z = offset.z + mOrgPosModel.z;
+    mPivotPos.x = offset.x + mPivotPos.x;
+    mPivotPos.y = offset.y + mPivotPos.y;
+    mPivotPos.z = offset.z + mPivotPos.z;
+}
+
+void cpPivotCtrl::setActive(bool active) {
+    cpComponent::setActive(active);
+    if (active) {
+        uModel::Joint* pJnt = mpModel->getJointFromNo(mPivotJointNo);
+        mOrgPos = mpModel->getPos() + mPivotOffset.transformNormal(mpModel->getWorldMatrix(-1));
+        mOrgPosModel = mpModel->getPos();
+        if (mPivotJointNo != 255) {
+            mOrgPos = pJnt->getWorldPos() + mPivotOffset.transformNormal(pJnt->getWorldMat());
+        }
+        MtVector3 PivotPos;
+        if (mPivotJointNo != 255) {
+            uModel::Joint* pJnt = mpModel->getJointFromNo(mPivotJointNo);
+            PivotPos = pJnt->getWorldPos() + mPivotOffset.transformNormal(pJnt->getWorldMat());
+        } else {
+            PivotPos = mpModel->getPos() + mPivotOffset.transformNormal(mpModel->getWorldMatrix(-1));
+        }
+        mPivotPos = PivotPos;
+    }
 }
 
 void cpPivotCtrl::setup() {
@@ -55,26 +86,16 @@ void cpPivotCtrl::updatePtr() {
     mpModel = nullptr;
 }
 
-void cpPivotCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mOrgPos.x = offset.x + mOrgPos.x;
-    mOrgPos.y = offset.y + mOrgPos.y;
-    mOrgPos.z = offset.z + mOrgPos.z;
-    mOrgPosModel.x = offset.x + mOrgPosModel.x;
-    mOrgPosModel.y = offset.y + mOrgPosModel.y;
-    mOrgPosModel.z = offset.z + mOrgPosModel.z;
-    mPivotPos.x = offset.x + mPivotPos.x;
-    mPivotPos.y = offset.y + mPivotPos.y;
-    mPivotPos.z = offset.z + mPivotPos.z;
-}
-
-__attribute__((weak)) void cpPivotCtrl::setActive(bool active) {
-    DDON_STUB("cpPivotCtrl::setActive")
-    /* stub */
-}
-
-__attribute__((weak)) void cpPivotCtrl::before() {
-    DDON_STUB("cpPivotCtrl::before")
-    /* stub */
+void cpPivotCtrl::before() {
+    if (!isActive()) {
+        return;
+    }
+    uModel::Joint* pJnt = mpModel->getJointFromNo(mPivotJointNo);
+    mOrgPos = mpModel->getPos() + mPivotOffset.transformNormal(mpModel->getWorldMatrix(-1));
+    mOrgPosModel = mpModel->getPos();
+    if (mPivotJointNo != 255) {
+        mOrgPos = pJnt->getWorldPos() + mPivotOffset.transformNormal(pJnt->getWorldMat());
+    }
 }
 
 __attribute__((weak)) void cpPivotCtrl::after() {
@@ -82,21 +103,43 @@ __attribute__((weak)) void cpPivotCtrl::after() {
     /* stub */
 }
 
-__attribute__((weak)) void cpPivotCtrl::setPivotOffset(const MtVector3& offset) {
-    DDON_STUB("cpPivotCtrl::setPivotOffset")
-    /* stub */
+void cpPivotCtrl::setPivotOffset(const MtVector3& offset) {
+    mPivotOffset = offset;
+    MtVector3 PivotPos;
+    if (mPivotJointNo != 255) {
+        uModel::Joint* pJnt = mpModel->getJointFromNo(mPivotJointNo);
+        PivotPos = pJnt->getWorldPos() + mPivotOffset.transformNormal(pJnt->mWmat);
+        mOrgPos = PivotPos;
+    } else {
+        PivotPos = mpModel->mPos + mPivotOffset.transformNormal(mpModel->getWorldMatrix(-1));
+        mOrgPos = mpModel->mPos + mPivotOffset.transformNormal(mpModel->getWorldMatrix(-1));
+    }
+    mPivotPos = PivotPos;
 }
 
-__attribute__((weak)) void cpPivotCtrl::setPivotPos(const MtVector3& pos) {
-    DDON_STUB("cpPivotCtrl::setPivotPos")
-    /* stub */
+void cpPivotCtrl::setPivotPos(const MtVector3& pos) {
+    if (!isActive()) {
+        return;
+    }
+    MtVector3 PivotPos;
+    if (mPivotJointNo != 255) {
+        uModel::Joint* pJnt = mpModel->getJointFromNo(mPivotJointNo);
+        PivotPos = pJnt->getWorldPos() + mPivotOffset.transformNormal(pJnt->getWorldMat());
+    } else {
+        PivotPos = mpModel->getPos() + mPivotOffset.transformNormal(mpModel->getWorldMatrix(-1));
+    }
+    MtVector3 Dir = mpModel->getPos() - PivotPos;
+    MtVector3 Pos = Dir + pos;
+    mPivotPos = pos;
+    mpModel->setPos(Pos);
 }
 
-inline cpPivotCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cpPivotCtrl::getDTI() const {
+    return cpPivotCtrl::DTI;
+}
 
-cpPivotCtrl::MyDTI cpPivotCtrl::DTI("cpPivotCtrl", &::cpComponent::DTI, 160ul, 0u, 0u);
-
-MtObject* cpPivotCtrl::MyDTI::newInstance() const {
-    return new (16u) cpPivotCtrl;
+void cpPivotCtrl::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

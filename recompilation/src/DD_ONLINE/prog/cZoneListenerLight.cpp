@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cZoneListenerLight::getDTI() const {
-    return cZoneListenerLight::DTI;
+inline cZoneListenerLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneListenerLight::MyDTI cZoneListenerLight::DTI("cZoneListenerLight", &::cZoneListener::DTI, 272ul, 0u, 0u);
+
+MtObject* cZoneListenerLight::MyDTI::newInstance() const {
+    return new (16u) cZoneListenerLight;
 }
 
 cZoneListenerLight::cZoneListenerLight() {
@@ -35,14 +39,36 @@ cZoneListenerLight::cZoneListenerLight() {
 cZoneListenerLight::~cZoneListenerLight() {
 }
 
-__attribute__((weak)) void cZoneListenerLight::notified(const nZone::cLayoutElement& e) {
-    DDON_STUB("cZoneListenerLight::notified")
-    /* stub */
-}
-
 void cZoneListenerLight::resetHitParam() {
     mDayNightLighId = -1;
     mDayNightColorFogId = -1;
+}
+
+void cZoneListenerLight::notified(const nZone::cLayoutElement& e) {
+    u32 hit_contents_num = e.getContentsSize();
+    for (u32 j = 0; j < hit_contents_num; j++) {
+        cZoneContents* p_contents = e.getContents(j);
+        if (p_contents == nullptr) {
+            continue;
+        }
+        if (!p_contents->isUse()) {
+            continue;
+        }
+        u32 dti_id = p_contents->getDTI().getID();
+        if (dti_id == cZoneCategoryDayNightHemiSphere::DTI.getID()) {
+            cZoneCategoryDayNightHemiSphere* p_param = static_cast<cZoneCategoryDayNightHemiSphere*>(p_contents);
+            cDayNightLightParam SetParam;
+            SetParam.lerp(*p_param->getDayParam(), *p_param->getNightParam(), sWeatherManager::getInstance()->getDayNightBlendRate());
+            mDayNightLightParam = SetParam;
+            mDayNightLighId = e.getContentsPoolID();
+        } else if (dti_id == cZoneCategoryDayNightColorFog::DTI.getID()) {
+            cZoneCategoryDayNightColorFog* p_param = static_cast<cZoneCategoryDayNightColorFog*>(p_contents);
+            cDayNightColorFogParam SetParam;
+            SetParam.lerp(*p_param->getDayParam(), *p_param->getNightParam(), sWeatherManager::getInstance()->getDayNightBlendRate());
+            mDayNightColorFogParam = SetParam;
+            mDayNightColorFogId = e.getContentsPoolID();
+        }
+    }
 }
 
 s32 cZoneListenerLight::getHitZoneID(u32 type) const {
@@ -57,15 +83,11 @@ s32 cZoneListenerLight::getHitZoneID(u32 type) const {
     }
 }
 
-MtVector3 cZoneListenerLight::myPos() {
-    return mCheckPos;
+const MtDTI& cZoneListenerLight::getDTI() const {
+    return cZoneListenerLight::DTI;
 }
 
-inline cZoneListenerLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneListenerLight::MyDTI cZoneListenerLight::DTI("cZoneListenerLight", &::cZoneListener::DTI, 272ul, 0u, 0u);
-
-MtObject* cZoneListenerLight::MyDTI::newInstance() const {
-    return new (16u) cZoneListenerLight;
+MtVector3 cZoneListenerLight::myPos() {
+    return mCheckPos;
 }
 

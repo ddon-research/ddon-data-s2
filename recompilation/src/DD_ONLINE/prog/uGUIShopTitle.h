@@ -114,6 +114,16 @@ inline void uGUIShopTitle::setChargesAttr(u32 uAttr) {
     mChargesAttr = uAttr;
 }
 
+inline void uGUIShopTitle::setDrawType(sGUIExt::SHOPTITLE_TYPE::Type Type) {
+    mType = Type;
+    changeMoneyType();
+}
+
+inline void uGUIShopTitle::setTitle(MT_CTSTR title, MT_CTSTR sub_title) {
+    mTitleText = title;
+    mTitleTextSub = sub_title;
+}
+
 inline MtAllocator* uGUIShopTitle::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIShopTitle::DTI);
 }

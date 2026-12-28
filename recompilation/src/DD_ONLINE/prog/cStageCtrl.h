@@ -151,6 +151,17 @@ inline void* cStageCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cStageCtrl::DTI)->memAlloc(sz, align, ::cStageCtrl::DTI.getID());
 }
 
+inline cStageCtrl::Area::Area(s32 areaNo, s32 depth, s32 groupNo) {
+    this->mAreaNo = areaNo;
+    this->mDepth = depth;
+    this->mGroupNo = groupNo;
+}
+
+inline MtAllocator* cStageCtrl::Area::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cStageCtrl::Area::DTI);
+}
+
 inline void cStageCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cStageCtrl::DTI)->memFree(p_addr);
 }

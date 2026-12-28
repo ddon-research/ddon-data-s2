@@ -351,6 +351,21 @@ inline void* uSpotShadowRegion::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uCapsuleShadowRegion::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCapsuleShadowRegion::DTI);
+}
+
+inline MtAllocator* uPointShadowRegion::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uPointShadowRegion::DTI);
+}
+
+inline MtAllocator* uSpotShadowRegion::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uSpotShadowRegion::DTI);
+}
+
 inline void uCapsuleShadowRegion::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCapsuleShadowRegion::DTI)->memFree(p_addr);
 }

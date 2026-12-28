@@ -15,8 +15,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rLoadingParam::getDTI() const {
-    return rLoadingParam::DTI;
+MtObject* rLoadingParam::MyDTI::newInstance() const {
+    return new (16u) rLoadingParam;
 }
 
 rLoadingParam::~rLoadingParam() {
@@ -45,14 +45,6 @@ rLoadingParam::~rLoadingParam() {
     mArray.mpArray = nullptr;
     mArray.mBufsiz = 0;
     mArray.mLength = 0;
-}
-
-MT_CTSTR rLoadingParam::getExt() const {
-    return "ldp";
-}
-
-MT_CTSTR rLoadingParam::getName() const {
-    return "rLoadingParam";
 }
 
 void rLoadingParam::createProperty(MtPropertyList& s) {
@@ -98,12 +90,20 @@ void rLoadingParam::clear() {
     mArray.mLength = 0;
 }
 
-MtObject* rLoadingParam::MyDTI::newInstance() const {
-    return new (16u) rLoadingParam;
+MtObject* rLoadingParam::cData::MyDTI::newInstance() const {
+    return new (16u) rLoadingParam::cData;
 }
 
-const MtDTI& rLoadingParam::cDataList::getDTI() const {
-    return rLoadingParam::cDataList::DTI;
+rLoadingParam::cData::~cData() {
+}
+
+void rLoadingParam::cData::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mMsgIdx", &mMsgIdx, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mImgId", &mImgId, 0u, 0u);
+}
+
+MtObject* rLoadingParam::cDataList::MyDTI::newInstance() const {
+    return new (16u) cDataList;
 }
 
 rLoadingParam::cDataList::~cDataList() {
@@ -147,22 +147,6 @@ bool rLoadingParam::cDataList::save(MtDataWriter& w) {
     return true;
 }
 
-MtObject* rLoadingParam::cDataList::MyDTI::newInstance() const {
-    return new (16u) cDataList;
-}
-
-const MtDTI& rLoadingParam::cData::getDTI() const {
-    return rLoadingParam::cData::DTI;
-}
-
-rLoadingParam::cData::~cData() {
-}
-
-void rLoadingParam::cData::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mMsgIdx", &mMsgIdx, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mImgId", &mImgId, 0u, 0u);
-}
-
 bool rLoadingParam::cData::load(MtDataReader& r) {
     return true;
 }
@@ -179,8 +163,24 @@ void rLoadingParam::cData::copy(rLoadingParam::cData* pSrc, bool isXml) {
     mImgId = pSrc->mImgId;
 }
 
-MtObject* rLoadingParam::cData::MyDTI::newInstance() const {
-    return new (16u) rLoadingParam::cData;
+const MtDTI& rLoadingParam::getDTI() const {
+    return rLoadingParam::DTI;
+}
+
+MT_CTSTR rLoadingParam::getExt() const {
+    return "ldp";
+}
+
+MT_CTSTR rLoadingParam::getName() const {
+    return "rLoadingParam";
+}
+
+const MtDTI& rLoadingParam::cData::getDTI() const {
+    return rLoadingParam::cData::DTI;
+}
+
+const MtDTI& rLoadingParam::cDataList::getDTI() const {
+    return rLoadingParam::cDataList::DTI;
 }
 
 inline rLoadingParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -195,7 +195,7 @@ inline rLoadingParam::cDataList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 rLoadingParam::cDataList::MyDTI rLoadingParam::cDataList::DTI("rLoadingParam::cDataList", &::MtObject::DTI, 48ul, 0u, 0u);
 
-template MtTypedArray<rLoadingParam::cData>::~MtTypedArray();
-
 template MtTypedArray<rLoadingParam::cDataList>::~MtTypedArray();
+
+template MtTypedArray<rLoadingParam::cData>::~MtTypedArray();
 

@@ -393,12 +393,50 @@ inline uSoundSubMixer::FaderParam::FaderParam() {
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 
+inline void uSoundSubMixer::applyAllParameter(sSound::VoiceAccessor& va, uSoundSubMixer::FaderParam* pFader) {
+    f32 vol = pFader->getVol();
+    f32 efcSend = vol;
+    s8 eqNo = pFader->getEqNo();
+    s8 effectNo = pFader->getEffectNo();
+    applyVol(va, vol);
+    applyEfcSend(va, efcSend);
+    applyEqNo(va, eqNo);
+    applyEffectNo(va, effectNo);
+}
+
+inline void uSoundSubMixer::applyEffectNo(sSound::VoiceAccessor& va, s8 efcIndex) {
+    if (efcIndex != rSoundSubMixer::Fader::DEFAULT_EFFECTNO) {
+        va.setEffectIndex(efcIndex);
+    }
+}
+
+inline void uSoundSubMixer::applyEqNo(sSound::VoiceAccessor& va, s8 eqIndex) {
+    if (eqIndex != rSoundSubMixer::Fader::DEFAULT_EQNO) {
+        va.setEqIndex(eqIndex);
+    }
+}
+
+inline void uSoundSubMixer::applyFaderParameter() {
+    sSound::getInstance()->enumSeVoice(nullptr, 0xffffffff, 0xffffffffffffffff, applyVoiceCallback, this);
+    sSound::getInstance()->enumStreamVoice(nullptr, 0xffffffff, 0xffffffffffffffff, applyVoiceCallback, this);
+}
+
 inline void uSoundSubMixer::createPropertyGroupSubMixerEQ(MtPropertyList& s) {
     s << MtProperty(this, "EQ", mEQPreset, MtProperty::ATTR_ARRAY | MtProperty::ATTR_READONLY, 4);
 }
 
 inline void uSoundSubMixer::createPropertyGroupSubMixerEffect(MtPropertyList& s) {
     s << MtProperty(this, "Effect", mReverbPreset, MtProperty::ATTR_ARRAY | MtProperty::ATTR_READONLY, 4);
+}
+
+inline uSoundSubMixer::FaderParam* uSoundSubMixer::getFaderParamByID(u8 faderID) {
+    for (u32 i = 0; i < mFaderParam.size(); i++) {
+        FaderParam* pFaderParam = mFaderParam.at(i);
+        if (pFaderParam->getFaderID() == faderID) {
+            return pFaderParam;
+        }
+    }
+    return nullptr;
 }
 
 inline void uSoundSubMixer::setCalcFaderAbs(u8 subMixerIndex, u8 faderIndex, bool abs) {
@@ -457,6 +495,23 @@ inline void uSoundSubMixer::setSubMixerActivate(u8 subMixerIndex, bool b) {
             }
         }
     }
+}
+
+inline MtAllocator* uSoundSubMixer::CurrentSubMixer::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline s16 uSoundSubMixer::CurrentSubMixer::getIndexByID(u8 id) {
+    if (id < mIDToIndexTblNum && mpIDToIndexTbl != nullptr) {
+        return mpIDToIndexTbl[id];
+    }
+    return -1;
+}
+
+inline MtAllocator* uSoundSubMixer::FaderParam::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline MtAllocator* uSoundSubMixer::getAllocator() {

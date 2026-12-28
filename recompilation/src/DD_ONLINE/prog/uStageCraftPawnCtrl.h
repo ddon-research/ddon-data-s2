@@ -108,8 +108,59 @@ inline void* uStageCraftPawnCtrl::operator new(size_t sz, void* p_addr) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "Protocol/PacketData/Craft.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void uStageCraftPawnCtrl::updateWaitPawnListCore(u32* Dest, u32 WorkNum) {
+    for (u32 i = 0; i < PAWN_REGIST_NUM; i++) {
+        if (Dest[i] == 0) {
+            continue;
+        }
+        bool isHit = false;
+        for (u32 j = 0; j <= WorkNum - 1; j++) {
+            for (u32 k = 0; k <= WORK_TASK_PAWN_NUM - 1; k++) {
+                if (Dest[i] == mBlackSmithPawn[j][k] ||
+                    Dest[i] == mDeskWorkPawn[j][k] ||
+                    Dest[i] == mCookingPawn[j][k]) {
+                    isHit = true;
+                    break;
+                }
+            }
+            if (isHit) {
+                break;
+            }
+        }
+        if (isHit) {
+            Dest[i] = 0;
+        }
+    }
+    for (u32 i = 0; i < PAWN_REGIST_NUM; i++) {
+        if (Dest[i] == 0) {
+            for (u32 j = i; j < PAWN_REGIST_NUM; j++) {
+                if (Dest[j] != 0) {
+                    Dest[i] = Dest[j];
+                    Dest[j] = 0;
+                    break;
+                }
+            }
+        }
+    }
+}
+
+inline void uStageCraftPawnCtrl::updateWorkPawnListCore(u32(*Dest)[4], CDataCraftProgress* pCraftData) {
+    for (u32 i = 0; i < WORK_TASK_NUM; i++) {
+        if (Dest[i][0] == 0) {
+            Dest[i][0] = pCraftData->m_CraftMainPawnInfo.m_unPawnID;
+            for (u32 j = 0; j < pCraftData->m_CraftSupportPawnInfoList.length(); j++) {
+                if (j < WORK_TASK_PAWN_NUM - 1) {
+                    Dest[i][j + 1] = pCraftData->m_CraftSupportPawnInfoList[j]->m_unPawnID;
+                }
+            }
+            break;
+        }
+    }
+}
 
 inline MtAllocator* uStageCraftPawnCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uStageCraftPawnCtrl::DTI);

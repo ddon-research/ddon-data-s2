@@ -347,10 +347,30 @@ inline cShlParamCondition<uShlCondition<uShlStick>, cShlParamStick>::cShlParamCo
     this->mInfo.mBoostLv = static_cast<nObjCondition::IMMUNE_BOOST_LV>(9);
 }
 
+inline MtAllocator* uShlCondition<uShlBase>::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void uShlCondition<uShlBase>::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
+}
+
 inline uShlCondition<uShlBase>::uShlCondition() {
 }
 
 inline uShlCondition<uShlBase>::~uShlCondition() {
+}
+
+inline MtAllocator* uShlCondition<uShlFollowMove>::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void uShlCondition<uShlFollowMove>::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
 }
 
 inline uShlCondition<uShlFollowMove>::uShlCondition() {
@@ -359,7 +379,21 @@ inline uShlCondition<uShlFollowMove>::uShlCondition() {
 inline uShlCondition<uShlFollowMove>::~uShlCondition() {
 }
 
+inline MtAllocator* uShlCondition<uShlStick>::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void uShlCondition<uShlStick>::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
+}
+
 inline uShlCondition<uShlStick>::uShlCondition() {
+}
+
+__attribute__((used)) inline uShlCondition<uShlStick>::~uShlCondition() {
+    // unproven
 }
 
 // Included after the classes: the generic bodies below need these complete.

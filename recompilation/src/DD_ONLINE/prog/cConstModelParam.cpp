@@ -9,8 +9,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cConstModelParam::getDTI() const {
-    return cConstModelParam::DTI;
+inline cConstModelParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cConstModelParam::MyDTI cConstModelParam::DTI("cConstModelParam", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cConstModelParam::MyDTI::newInstance() const {
+    return new (16u) cConstModelParam;
 }
 
 void* cConstModelParam::operator new[](size_t sz, u32 align) {
@@ -21,11 +25,7 @@ void cConstModelParam::operator delete[](void* p_addr) {
     cConstModelParam::getAllocator()->memFree(p_addr);
 }
 
-inline cConstModelParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cConstModelParam::MyDTI cConstModelParam::DTI("cConstModelParam", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cConstModelParam::MyDTI::newInstance() const {
-    return new (16u) cConstModelParam;
+const MtDTI& cConstModelParam::getDTI() const {
+    return cConstModelParam::DTI;
 }
 

@@ -9,11 +9,11 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataNamedEnemyParamClient::getDTI() const {
-    return CDataNamedEnemyParamClient::DTI;
-}
-
 const MtDTI& CDataTraningRoomEnemyHeader::getDTI() const {
     return CDataTraningRoomEnemyHeader::DTI;
+}
+
+const MtDTI& CDataNamedEnemyParamClient::getDTI() const {
+    return CDataNamedEnemyParamClient::DTI;
 }
 

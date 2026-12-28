@@ -13,15 +13,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsScaleNormalize::getDTI() const {
-    return rCnsScaleNormalize::DTI;
+inline rCnsScaleNormalize::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsScaleNormalize::MyDTI rCnsScaleNormalize::DTI("rCnsScaleNormalize", &::rConstraint::DTI, 128ul, 0u, 0u);
+
+MtObject* rCnsScaleNormalize::MyDTI::newInstance() const {
+    return new (16u) rCnsScaleNormalize;
 }
 
 rCnsScaleNormalize::~rCnsScaleNormalize() {
-}
-
-MT_CTSTR rCnsScaleNormalize::getExt() const {
-    return "scl";
 }
 
 MtUI* rCnsScaleNormalize::createUI(MtProperty& prop) {
@@ -31,6 +31,9 @@ MtUI* rCnsScaleNormalize::createUI(MtProperty& prop) {
 void rCnsScaleNormalize::createProperty(MtPropertyList& s) {
     this->rConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mJointNo", &mJointNo, 0u, 0u);
+}
+
+void rCnsScaleNormalize::copyUnitProperty(uConstraint* pSrcUnit) {
 }
 
 bool rCnsScaleNormalize::load(MtStream& in) {
@@ -52,14 +55,11 @@ bool rCnsScaleNormalize::save(MtStream& out) {
     return false;
 }
 
-void rCnsScaleNormalize::copyUnitProperty(uConstraint* pSrcUnit) {
+const MtDTI& rCnsScaleNormalize::getDTI() const {
+    return rCnsScaleNormalize::DTI;
 }
 
-inline rCnsScaleNormalize::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCnsScaleNormalize::MyDTI rCnsScaleNormalize::DTI("rCnsScaleNormalize", &::rConstraint::DTI, 128ul, 0u, 0u);
-
-MtObject* rCnsScaleNormalize::MyDTI::newInstance() const {
-    return new (16u) rCnsScaleNormalize;
+MT_CTSTR rCnsScaleNormalize::getExt() const {
+    return "scl";
 }
 

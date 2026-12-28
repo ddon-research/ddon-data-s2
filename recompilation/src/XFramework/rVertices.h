@@ -222,6 +222,16 @@ inline u32 rVertices::getResourceSize() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline const MtVector3 rNulls::Null::getPos() {
+    // unproven
+    return MtVector3(t3x4.m[0][0], t3x4.m[0][1], t3x4.m[0][2]);
+}
+
+inline const MtQuaternion rNulls::Null::getQuat() {
+    // unproven
+    return MtQuaternion(t3x4.m[2][0], t3x4.m[2][1], t3x4.m[2][2], t3x4.m[2][3]);
+}
+
 inline MtVector3 rVertices::getVertex(u32 No) {
     return reinterpret_cast<MtVector3*>(mpParamBuff)[No];
 }

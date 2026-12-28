@@ -50,6 +50,7 @@ public:
 public:
     class Controller : public MtObject
     {
+        friend class uMaterialControl;
     public:
         class MyDTI;
     public:
@@ -183,6 +184,15 @@ inline void uMaterialControl::Controller::setSlot(u32 slot) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* uMaterialControl::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uMaterialControl::DTI);
+}
+
+inline uBaseModel* uMaterialControl::getTarget() {
+    return mpTarget;
+}
 
 inline void uMaterialControl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uMaterialControl::DTI)->memFree(p_addr);

@@ -21,6 +21,8 @@ namespace cEvaluationName { class cEvaluation; }
 class cHitInfo;
 class cHitInfoAfter;
 class cHitNode;
+class cHumanActDead;
+class cHumanActLostEnd;
 class cResource;
 class cpErosionEnemySmall;
 class rChildRegionStatusParam;
@@ -43,6 +45,8 @@ using u32 = unsigned int;
 
 class uHumanEnemy : public uHuman
 {
+    friend class cHumanActDead;
+    friend class cHumanActLostEnd;
     friend class sControlManager;
 public:
     class MyDTI;
@@ -184,8 +188,16 @@ inline MtAllocator* uHumanEnemy::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uHumanEnemy::DTI);
 }
 
+inline u32 uHumanEnemy::getGuardCounterCnt() const {
+    return mGuardCounterCnt;
+}
+
 inline void* uHumanEnemy::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uHumanEnemy::DTI.getID());
+}
+
+inline void uHumanEnemy::setIsBloodOrbEff(bool flg) {
+    mIsBloodOrbEff = flg;
 }
 
 inline uHumanEnemy::uHumanEnemy() {

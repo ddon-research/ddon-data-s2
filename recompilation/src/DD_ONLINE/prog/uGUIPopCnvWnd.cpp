@@ -42,8 +42,12 @@ static const u32 pop_transliteration_msg_window_ObjectIdTable2[11] = {
     12,
 };
 
-const MtDTI& uGUIPopCnvWnd::getDTI() const {
-    return uGUIPopCnvWnd::DTI;
+inline uGUIPopCnvWnd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopCnvWnd::MyDTI uGUIPopCnvWnd::DTI("uGUIPopCnvWnd", &::uGUIBase::DTI, 27136ul, 0u, 0u);
+
+MtObject* uGUIPopCnvWnd::MyDTI::newInstance() const {
+    return new (16u) uGUIPopCnvWnd;
 }
 
 void* uGUIPopCnvWnd::operator new(size_t sz, u32 align) {
@@ -80,6 +84,10 @@ __attribute__((weak)) void uGUIPopCnvWnd::setup() {
     /* stub */
 }
 
+void uGUIPopCnvWnd::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCnvWnd::updateWait);
+}
+
 void uGUIPopCnvWnd::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -109,13 +117,20 @@ void uGUIPopCnvWnd::applyCandidateList(const nInputText::CandidateList& candidat
     replacePriority(14u);
 }
 
-void uGUIPopCnvWnd::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCnvWnd::updateWait);
-}
-
-__attribute__((weak)) void uGUIPopCnvWnd::updateWait() {
-    DDON_STUB("uGUIPopCnvWnd::updateWait")
-    /* stub */
+void uGUIPopCnvWnd::updateWait() {
+    bool is_visible = mIsVisible;
+    if (is_visible) {
+        updateDisp();
+    } else {
+        for (u32 i = 0; i < INPAGE_MAX; i++) {
+            cStrData& str_data = mDupliStrs[i];
+            str_data.mStr.setStr(nullptr);
+            cGUIUtility::setSequenceId(str_data.mpInst_msgText, 1, false);
+        }
+    }
+    cGUIUtility::setVisible(mInst.null_all, is_visible);
+    cGUIUtility::setExecute(mInst.null_all, is_visible);
+    mIsVisible = false;
 }
 
 __attribute__((weak)) void uGUIPopCnvWnd::updateDisp() {
@@ -123,17 +138,61 @@ __attribute__((weak)) void uGUIPopCnvWnd::updateDisp() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPopCnvWnd::updateWindowSize(f32 maxTextWidth, f32 dispNum, cGUIObjPolygon* objCursor) {
-    DDON_STUB("uGUIPopCnvWnd::updateWindowSize")
-    /* stub */
+void uGUIPopCnvWnd::updateWindowSize(f32 maxTextWidth, f32 dispNum, cGUIObjPolygon* objCursor) {
+    if (dispNum > 0.0f) {
+        const MtFloat2 default_text_size = cGUIUtility::getSize(mObj.txt);
+        const f32 default_text_width = default_text_size.x;
+        f32 plus_width = maxTextWidth - default_text_width;
+        const f32 offset_y = static_cast<f32>(getVariableInitParamS32FromId(1));
+        const f32 plus_height = (dispNum - 1.0f) * offset_y;
+        const MtSize default_center_size = mWindow.getDefaultCenterSize();
+        f32 center_w = plus_width + default_center_size.w;
+        if (center_w < 0.0f) {
+            plus_width = -default_center_size.w;
+            center_w = 0.0f;
+        }
+        const f32 center_h = plus_height + default_center_size.h;
+        const cAdjustableWindow::CELL resize_w_cells[2] = { cAdjustableWindow::CELL_CT, cAdjustableWindow::CELL_CB };
+        for (u32 i = 0; i < 2; ++i) {
+            const cAdjustableWindow::CELL cell = resize_w_cells[i];
+            cGUIObjPolygon* const obj_polygon = mWindow.getObj(cell);
+            if (obj_polygon != nullptr) {
+                obj_polygon->setSize(MtFloat2(center_w, obj_polygon->getSize().y));
+            }
+        }
+        const cAdjustableWindow::CELL move_x_cells[3] = { cAdjustableWindow::CELL_RT, cAdjustableWindow::CELL_RC, cAdjustableWindow::CELL_RB };
+        for (u32 i = 0; i < 3; ++i) {
+            const cAdjustableWindow::CELL cell = move_x_cells[i];
+            cGUIUtility::setPosX(mWindow.getObj(cell), center_w);
+        }
+        const cAdjustableWindow::CELL resize_h_cells[2] = { cAdjustableWindow::CELL_LC, cAdjustableWindow::CELL_RC };
+        for (u32 i = 0; i < 2; ++i) {
+            const cAdjustableWindow::CELL cell = resize_h_cells[i];
+            cGUIObjPolygon* const obj_polygon = mWindow.getObj(cell);
+            if (obj_polygon != nullptr) {
+                obj_polygon->setSize(MtFloat2(obj_polygon->getSize().x, center_h));
+            }
+        }
+        const cAdjustableWindow::CELL move_y_cells[3] = { cAdjustableWindow::CELL_LB, cAdjustableWindow::CELL_CB, cAdjustableWindow::CELL_RB };
+        for (u32 i = 0; i < 3; ++i) {
+            const cAdjustableWindow::CELL cell = move_y_cells[i];
+            cGUIUtility::setPosY(mWindow.getObj(cell), center_h);
+        }
+        cGUIObjPolygon* const obj_polygon = mWindow.getObj(cAdjustableWindow::CELL_CC);
+        if (obj_polygon != nullptr) {
+            obj_polygon->setSize(MtFloat2(center_w, center_h));
+        }
+        if (objCursor != nullptr) {
+            const MtFloat2 default_cursor_size = cGUIUtility::getSize(mObj.cursor);
+            f32 cursor_width = plus_width + default_cursor_size.x;
+            cursor_width = cursor_width < 0.0f ? 0.0f : cursor_width;
+            objCursor->setSize(MtFloat2(cursor_width, default_cursor_size.y));
+        }
+    }
 }
 
-inline uGUIPopCnvWnd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPopCnvWnd::MyDTI uGUIPopCnvWnd::DTI("uGUIPopCnvWnd", &::uGUIBase::DTI, 27136ul, 0u, 0u);
-
-MtObject* uGUIPopCnvWnd::MyDTI::newInstance() const {
-    return new (16u) uGUIPopCnvWnd;
+const MtDTI& uGUIPopCnvWnd::getDTI() const {
+    return uGUIPopCnvWnd::DTI;
 }
 
 template uGUIBase::cExGUIMessageObj<256>::~cExGUIMessageObj();

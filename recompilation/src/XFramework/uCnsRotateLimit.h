@@ -144,6 +144,11 @@ inline void uCnsRotateLimit::setAxis(u32 axis) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uCnsRotateLimit::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsRotateLimit::DTI);
+}
+
 inline void uCnsRotateLimit::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsRotateLimit::DTI)->memFree(p_addr);
 }

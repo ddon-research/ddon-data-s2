@@ -100,6 +100,11 @@ inline void cOcdMsgCtrl2::clearReceiveFlag() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cOcdMsgCtrl2::isRecoverEnd() const {
+    // unproven
+    return mIsRecoverEnd;
+}
+
 inline void* cOcdMsgCtrl2::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cOcdMsgCtrl2::DTI)->memAlloc(sz, align, ::cOcdMsgCtrl2::DTI.::MtDTI::getID());
 }

@@ -15,35 +15,35 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataGameSetting::getDTI() const {
-    return CDataGameSetting::DTI;
+inline CDataGameSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGameSetting::MyDTI CDataGameSetting::DTI("CDataGameSetting", &::CPacketDataBase::DTI, 320ul, 0u, 0u);
+
+inline CDataLoginSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataLoginSetting::MyDTI CDataLoginSetting::DTI("CDataLoginSetting", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
+
+MtObject* CDataGameSetting::MyDTI::newInstance() const {
+    return new (16u) CDataGameSetting;
 }
 
 void CDataGameSetting::operator delete(void* p_addr) {
     CDataGameSetting::getAllocator()->memFree(p_addr);
 }
 
-inline CDataGameSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataGameSetting::MyDTI CDataGameSetting::DTI("CDataGameSetting", &::CPacketDataBase::DTI, 320ul, 0u, 0u);
-
-MtObject* CDataGameSetting::MyDTI::newInstance() const {
-    return new (16u) CDataGameSetting;
-}
-
-const MtDTI& CDataLoginSetting::getDTI() const {
-    return CDataLoginSetting::DTI;
+MtObject* CDataLoginSetting::MyDTI::newInstance() const {
+    return new (16u) CDataLoginSetting;
 }
 
 void CDataLoginSetting::operator delete(void* p_addr) {
     CDataLoginSetting::getAllocator()->memFree(p_addr);
 }
 
-inline CDataLoginSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& CDataGameSetting::getDTI() const {
+    return CDataGameSetting::DTI;
+}
 
-CDataLoginSetting::MyDTI CDataLoginSetting::DTI("CDataLoginSetting", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
-
-MtObject* CDataLoginSetting::MyDTI::newInstance() const {
-    return new (16u) CDataLoginSetting;
+const MtDTI& CDataLoginSetting::getDTI() const {
+    return CDataLoginSetting::DTI;
 }
 

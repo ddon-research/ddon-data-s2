@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPushRate::getDTI() const {
-    return cPushRate::DTI;
+inline cPushRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPushRate::MyDTI cPushRate::DTI("cPushRate", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rPushRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPushRate::MyDTI rPushRate::DTI("rPushRate", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cPushRate::MyDTI::newInstance() const {
+    return new (16u) cPushRate;
 }
 
 void cPushRate::createProperty(MtPropertyList& s) {
@@ -22,18 +30,6 @@ void cPushRate::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "VeryLarge", &mRate[3], 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Player", &mRate[4], 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "NPC", &mRate[5], 0u, 0u);
-}
-
-inline cPushRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPushRate::MyDTI cPushRate::DTI("cPushRate", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cPushRate::MyDTI::newInstance() const {
-    return new (16u) cPushRate;
-}
-
-const MtDTI& rPushRate::getDTI() const {
-    return rPushRate::DTI;
 }
 
 bool rPushRate::loadData(MtDataReader& in, cPushRate* pData) {
@@ -46,20 +42,24 @@ bool rPushRate::loadData(MtDataReader& in, cPushRate* pData) {
     return true;
 }
 
+MtObject* rPushRate::MyDTI::newInstance() const {
+    return new (16u) rPushRate;
+}
+
+const MtDTI& cPushRate::getDTI() const {
+    return cPushRate::DTI;
+}
+
+const MtDTI& rPushRate::getDTI() const {
+    return rPushRate::DTI;
+}
+
 MT_CTSTR rPushRate::getExt() const {
     return "push_rate";
 }
 
 u32 rPushRate::getDataVersion() const {
     return 256;
-}
-
-inline rPushRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPushRate::MyDTI rPushRate::DTI("rPushRate", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rPushRate::MyDTI::newInstance() const {
-    return new (16u) rPushRate;
 }
 
 template cPushRate* rTbl2<cPushRate>::getData(unsigned int);

@@ -216,6 +216,24 @@ inline void* uGUIDamage::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline bool uGUIDamage::popTextCoreInfo(uGUIDamage::CoreInfo& coreInfo) {
+    bool is_pop = false;
+    if (mTextCoreInfoNum > 0 && mTextCoreInfoHead < TEXT_CORE_INFO_NUM) {
+        CoreInfo& tmp = mTextCoreInfos[mTextCoreInfoHead];
+        if (tmp.mWaitFrame > 0) {
+            tmp.mWaitFrame--;
+        } else {
+            coreInfo = tmp;
+            memset(&tmp, 0, sizeof(CoreInfo));
+            mTextCoreInfoHead = (mTextCoreInfoHead + 1) % TEXT_CORE_INFO_NUM;
+            mTextCoreInfoNum--;
+            is_pop = true;
+        }
+    }
+    return is_pop;
+}
+
 inline void uGUIDamage::stInstInfo::init() {
     mEnable = false;
     mType = TYPE_DAMAGE;
@@ -242,12 +260,31 @@ inline void uGUIDamage::stInstInfo::init() {
     mPosMoveY = 0.0f;
 }
 
+inline void uGUIDamage::stInstInfo::setColor(const MtColor& color) {
+    if (mpOBJ_msg_ColorAdjust != nullptr) {
+        mpOBJ_msg_ColorAdjust->setAmbientColor(color);
+    }
+}
+
 inline void uGUIDamage::stInstInfo::setColorScale(const MtVector4& colorScale) {
     if (mpOBJ_msg_ColorAdjust != nullptr) {
         mpOBJ_msg_ColorAdjust->setColorScale(colorScale);
     }
     if (mpINST_Null_status != nullptr) {
         mpINST_Null_status->setColorScale(colorScale);
+    }
+}
+
+inline void uGUIDamage::stInstInfo::setSequence(u16 flags) {
+    if (mpINST_msg != nullptr) {
+        u32 seq_id = 1;
+        if ((flags & FLAG_SLIP) != 0) {
+            seq_id = 1000000;
+        } else if ((flags & FLAG_FATAL) != 0) {
+            seq_id = 1000001;
+        }
+        mpINST_msg->setSequenceId(seq_id);
+        mpINST_msg->setCurrentFrame(0.0f, false);
     }
 }
 

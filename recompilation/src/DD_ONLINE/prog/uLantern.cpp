@@ -38,23 +38,23 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cLanternParam::getDTI() const {
-    return cLanternParam::DTI;
-}
-
-cLanternParam::~cLanternParam() {
-}
-
 inline cLanternParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cLanternParam::MyDTI cLanternParam::DTI("cLanternParam", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline uLantern::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uLantern::MyDTI uLantern::DTI("uLantern", &::uModel::DTI, 8080ul, 0u, 0u);
 
 MtObject* cLanternParam::MyDTI::newInstance() const {
     return new (16u) cLanternParam;
 }
 
-const MtDTI& uLantern::getDTI() const {
-    return uLantern::DTI;
+cLanternParam::~cLanternParam() {
+}
+
+MtObject* uLantern::MyDTI::newInstance() const {
+    return new (16u) uLantern(nullptr);
 }
 
 void* uLantern::operator new(size_t sz, u32 align) {
@@ -86,10 +86,114 @@ void uLantern::setup() {
     setEffect();
 }
 
+void uLantern::setPointLight() {
+    if (mpLight != nullptr) {
+        mpLight->kill();
+        mpLight = nullptr;
+    }
+    if (mpShadow != nullptr) {
+        mpShadow->kill();
+        mpShadow = nullptr;
+    }
+    if (mpOwner == nullptr) {
+        return;
+    }
+    mpLight = new (16u) uLanternLight();
+    if (mpLight != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_LIGHT), mpLight, static_cast<u64>(0));
+        mpLight->setGroup(115u);
+        mpLight->setShadowAtten(MtFloat2(0.9f, 0.0f));
+        mpLight->setPriority(140u);
+        mpLight->setParent(mpOwner, -1);
+        mpLight->setPos(MtVector3(-35.0f, 120.0f, 65.0f));
+        mpShadow = new (16u) uPointShadowExt();
+        if (mpShadow != nullptr) {
+            sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_FILTER), mpShadow, sUnitExt::GPT_FILTER);
+            mpShadow->setTargetLight(mpLight);
+            mpShadow->setTargetLightEnable(true);
+            mpShadow->setShadowMapType(uShadow::SHADOW_VARIANCE_MAP);
+            mpShadow->setMapSize(256u);
+            mpShadow->setVSMBlurType(uShadow::VSM_BLUR_BOX_5x5);
+            mpShadow->setMappedToLight(true);
+            if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby() && !sGame::getInstance()->isEnableLobbyLanternShadow()) {
+                mpShadow->setMove(false);
+                mpShadow->setDraw(false);
+            }
+        }
+    }
+    updateParameter();
+}
+
+void uLantern::setEffect() {
+    uDDOModel* pParent = mpOwner;
+    if (pParent != nullptr) {
+        if (pParent->isKindOf(uHuman::DTI)) {
+            uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+            if (pHuman->mpEquip != nullptr && pHuman->mpEquip->getLantern() != nullptr) {
+                pParent = reinterpret_cast<uDDOModel*>(pHuman->mpEquip->getLantern());
+            }
+        }
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0u);
+        if (pEpv != nullptr) {
+            sEffectExt::EfcParam param;
+            param.setParent(pParent, 0);
+            mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 8, 0, param, pParent);
+            mpEfcParent = pParent;
+        }
+    }
+}
+
 void uLantern::move() {
     this->uModel::move();
     updateParameter();
     updateEffect();
+}
+
+void uLantern::updateParameter() {
+    if (mpOwner != nullptr) {
+        u32 tblIndex;
+        const cLanternParam* pParam = getParameter();
+        if (pParam != nullptr) {
+            if (mpLight != nullptr) {
+                mpLight->setColor(pParam->getLightColor());
+                mpLight->setAttenuation(pParam->getLightAttenuationStart(), pParam->getLightAttenuationEnd());
+                mpLight->setPos(pParam->getLightOffset());
+            }
+            if (mpShadow != nullptr) {
+                mpShadow->setLightPosOffset(pParam->getShadowLightOffset());
+            }
+        }
+        bool flag = true;
+        if (sFlag::getInstance()->chkFlag_SystemFix(5) || sFlag::getInstance()->chkFlag_SystemFix(6)) {
+            flag = sUnit::getInstance()->isGroupDraw(mpOwner);
+        }
+        if (mpLight != nullptr) {
+            mpLight->setDraw(flag);
+        }
+        if (mpShadow != nullptr) {
+            mpShadow->setDraw(flag);
+        }
+    } else {
+        kill();
+    }
+}
+
+void uLantern::updateEffect() {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (mpEfcParent != nullptr) {
+        if (!mpEfcParent->isEnable()) {
+            mpEfcParent = nullptr;
+        }
+        return;
+    }
+    if (mpOwner->isKindOf(uHuman::DTI)) {
+        uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+        if (pHuman->mpEquip != nullptr && pHuman->mpEquip->getLantern() != nullptr && pHuman->mpEquip->getLantern()->isEnable()) {
+            setEffect();
+        }
+    }
 }
 
 void uLantern::kill() {
@@ -140,58 +244,11 @@ void uLantern::updatePtr() {
 void uLantern::setEnablePointShadow(bool f) {
 }
 
-__attribute__((weak)) void uLantern::setPointLight() {
-    DDON_STUB("uLantern::setPointLight")
-    /* stub */
+const MtDTI& cLanternParam::getDTI() const {
+    return cLanternParam::DTI;
 }
 
-void uLantern::setEffect() {
-    uDDOModel* pParent = mpOwner;
-    if (pParent != nullptr) {
-        if (pParent->isKindOf(uHuman::DTI)) {
-            uHuman* pHuman = static_cast<uHuman*>(mpOwner);
-            if (pHuman->mpEquip != nullptr && pHuman->mpEquip->getLantern() != nullptr) {
-                pParent = reinterpret_cast<uDDOModel*>(pHuman->mpEquip->getLantern());
-            }
-        }
-        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0u);
-        if (pEpv != nullptr) {
-            sEffectExt::EfcParam param;
-            param.setParent(pParent, 0);
-            mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 8, 0, param, pParent);
-            mpEfcParent = pParent;
-        }
-    }
-}
-
-void uLantern::updateEffect() {
-    if (mpOwner == nullptr) {
-        return;
-    }
-    if (mpEfcParent != nullptr) {
-        if (!mpEfcParent->isEnable()) {
-            mpEfcParent = nullptr;
-        }
-        return;
-    }
-    if (mpOwner->isKindOf(uHuman::DTI)) {
-        uHuman* pHuman = static_cast<uHuman*>(mpOwner);
-        if (pHuman->mpEquip != nullptr && pHuman->mpEquip->getLantern() != nullptr && pHuman->mpEquip->getLantern()->isEnable()) {
-            setEffect();
-        }
-    }
-}
-
-__attribute__((weak)) void uLantern::updateParameter() {
-    DDON_STUB("uLantern::updateParameter")
-    /* stub */
-}
-
-inline uLantern::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uLantern::MyDTI uLantern::DTI("uLantern", &::uModel::DTI, 8080ul, 0u, 0u);
-
-MtObject* uLantern::MyDTI::newInstance() const {
-    return new (16u) uLantern(nullptr);
+const MtDTI& uLantern::getDTI() const {
+    return uLantern::DTI;
 }
 

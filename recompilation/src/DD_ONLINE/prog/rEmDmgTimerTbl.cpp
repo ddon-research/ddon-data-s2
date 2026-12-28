@@ -13,26 +13,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmDmgTimerTbl::getDTI() const {
-    return cEmDmgTimerTbl::DTI;
-}
-
 inline cEmDmgTimerTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEmDmgTimerTbl::MyDTI cEmDmgTimerTbl::DTI("cEmDmgTimerTbl", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rEmDmgTimerTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmDmgTimerTbl::MyDTI rEmDmgTimerTbl::DTI("rEmDmgTimerTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEmDmgTimerTbl::MyDTI::newInstance() const {
     return new (16u) cEmDmgTimerTbl;
 }
 
-const MtDTI& rEmDmgTimerTbl::getDTI() const {
-    return rEmDmgTimerTbl::DTI;
+MtObject* rEmDmgTimerTbl::MyDTI::newInstance() const {
+    return new (16u) rEmDmgTimerTbl;
 }
 
 bool rEmDmgTimerTbl::loadData(MtDataReader& r, cEmDmgTimerTbl* pData) {
     nDDOIO::readData(r, pData->mType);
     nDDOIO::readData(r, pData->mTimer);
     return true;
+}
+
+const MtDTI& rEmDmgTimerTbl::getDTI() const {
+    return rEmDmgTimerTbl::DTI;
 }
 
 MT_CTSTR rEmDmgTimerTbl::getExt() const {
@@ -43,12 +47,8 @@ u32 rEmDmgTimerTbl::getDataVersion() const {
     return 2;
 }
 
-inline rEmDmgTimerTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmDmgTimerTbl::MyDTI rEmDmgTimerTbl::DTI("rEmDmgTimerTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmDmgTimerTbl::MyDTI::newInstance() const {
-    return new (16u) rEmDmgTimerTbl;
+const MtDTI& cEmDmgTimerTbl::getDTI() const {
+    return cEmDmgTimerTbl::DTI;
 }
 
 template cEmDmgTimerTbl* rTbl2<cEmDmgTimerTbl>::getData(unsigned int);

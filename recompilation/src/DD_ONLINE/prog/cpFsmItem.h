@@ -83,6 +83,25 @@ inline void* cpFsmItem::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uDDOModel.h"
+#include "uWeapon.h"
+
+inline void cpFsmItem::killFsmItem() {
+    if (mpItem != nullptr) {
+        mpItem->kill();
+        mpItem = nullptr;
+    }
+}
+
+inline void cpFsmItem::setFsmItem(uWeapon* pFsmItem) {
+    if (mpItem != nullptr) {
+        mpItem->kill();
+        mpItem = nullptr;
+    }
+    if (pFsmItem != nullptr) {
+        mpItem = pFsmItem;
+    }
+}
 
 inline MtAllocator* cpFsmItem::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpFsmItem::DTI);

@@ -300,6 +300,37 @@ inline void* rMetaSetXml::ObjectData::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rMetaSetXml::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rMetaSetXml::DTI);
+}
+
+inline MtArray* rMetaSetXml::getObjectArray() {
+    return &mObjectArray;
+}
+
+inline MtAllocator* rMetaSetXml::ObjectData::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rMetaSetXml::ObjectData::DTI);
+}
+
+inline bool rMetaSetXml::ObjectData::getAutoCreation() const {
+    return mAutoCreation;
+}
+
+inline u32 rMetaSetXml::ObjectData::getManagementNo() const {
+    return mManagementNo;
+}
+
+inline rMetaSetXml::ObjectData::PropertyID::PropertyID(rMetaSetXml::ObjectData* pobj, MtProperty::TYPE type, MT_CTSTR name) : mpObjectData(pobj), mType(type), mName(name) {
+    // unproven
+}
+
+inline void* rMetaSetXml::ObjectData::PropertyID::operator new(size_t s) {
+    // unproven
+    return MtMemory::mpAllocatorType[12]->memAlloc(s, 16);
+}
+
 inline void* rMetaSet::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rMetaSet::DTI)->memAlloc(sz, align, ::rMetaSet::DTI.::MtDTI::mID);
 }

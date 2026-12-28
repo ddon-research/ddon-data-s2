@@ -12,25 +12,25 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPlayerExpTable::getDTI() const {
-    return cPlayerExpTable::DTI;
-}
-
-void cPlayerExpTable::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "必要経験値", &mNeedExp, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "得られる職業ポイント", &mGainJobPoint, 0u, 0u);
-}
-
 inline cPlayerExpTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cPlayerExpTable::MyDTI cPlayerExpTable::DTI("cPlayerExpTable", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rPlayerExpTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPlayerExpTable::MyDTI rPlayerExpTable::DTI("rPlayerExpTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cPlayerExpTable::MyDTI::newInstance() const {
     return new (16u) cPlayerExpTable;
 }
 
-const MtDTI& rPlayerExpTable::getDTI() const {
-    return rPlayerExpTable::DTI;
+MtObject* rPlayerExpTable::MyDTI::newInstance() const {
+    return new (16u) rPlayerExpTable;
+}
+
+void cPlayerExpTable::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "必要経験値", &mNeedExp, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "得られる職業ポイント", &mGainJobPoint, 0u, 0u);
 }
 
 bool rPlayerExpTable::loadData(MtDataReader& in, cPlayerExpTable* pData) {
@@ -39,24 +39,24 @@ bool rPlayerExpTable::loadData(MtDataReader& in, cPlayerExpTable* pData) {
     return true;
 }
 
+void rPlayerExpTable::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+}
+
+const MtDTI& cPlayerExpTable::getDTI() const {
+    return cPlayerExpTable::DTI;
+}
+
+const MtDTI& rPlayerExpTable::getDTI() const {
+    return rPlayerExpTable::DTI;
+}
+
 MT_CTSTR rPlayerExpTable::getExt() const {
     return "exp";
 }
 
 u32 rPlayerExpTable::getDataVersion() const {
     return 2;
-}
-
-void rPlayerExpTable::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-}
-
-inline rPlayerExpTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPlayerExpTable::MyDTI rPlayerExpTable::DTI("rPlayerExpTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rPlayerExpTable::MyDTI::newInstance() const {
-    return new (16u) rPlayerExpTable;
 }
 
 template cPlayerExpTable* rTbl2<cPlayerExpTable>::getData(unsigned int);

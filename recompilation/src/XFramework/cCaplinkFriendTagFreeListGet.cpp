@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::FriendTagFreeListGetReqCtx::getDTI() const {
-    return nCaplink::FriendTagFreeListGetReqCtx::DTI;
+inline nCaplink::FriendTagFreeListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::FriendTagFreeListGetReqCtx::MyDTI nCaplink::FriendTagFreeListGetReqCtx::DTI("FriendTagFreeListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
+
+MtObject* nCaplink::FriendTagFreeListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendTagFreeListGetReqCtx;
 }
 
 void* nCaplink::FriendTagFreeListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -60,22 +64,63 @@ nCaplink::FriendTagFreeListGetReqCtx::FriendTagFreeListGetReqCtx(MT_CTSTR from_d
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendTagFreeListGetReqCtx::update() {
-    DDON_STUB("nCaplink::FriendTagFreeListGetReqCtx::update")
-    /* stub */
+void nCaplink::FriendTagFreeListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::FriendTagFreeListGetAns* pListener = static_cast<nCaplink::FriendTagFreeListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::FriendTagFreeListGetAns* pListener = static_cast<nCaplink::FriendTagFreeListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setTotal(mTotal);
+                    pListener->setFreeTagInfoTbl(mFreeTagInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::FriendTagFreeListGetAns* pListener = static_cast<nCaplink::FriendTagFreeListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::FriendTagFreeListGetAns* pListener = static_cast<nCaplink::FriendTagFreeListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
 __attribute__((weak)) void nCaplink::FriendTagFreeListGetReqCtx::request() {
     DDON_STUB("nCaplink::FriendTagFreeListGetReqCtx::request")
     /* stub */
-}
-
-inline nCaplink::FriendTagFreeListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::FriendTagFreeListGetReqCtx::MyDTI nCaplink::FriendTagFreeListGetReqCtx::DTI("FriendTagFreeListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
-
-MtObject* nCaplink::FriendTagFreeListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::FriendTagFreeListGetReqCtx;
 }
 
 void nCaplink::FriendTagFreeListGetReqCtx::JsonParser::beginArray() {
@@ -205,5 +250,9 @@ void nCaplink::FriendTagFreeListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::FriendTagFreeListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::FriendTagFreeListGetReqCtx::getDTI() const {
+    return nCaplink::FriendTagFreeListGetReqCtx::DTI;
 }
 

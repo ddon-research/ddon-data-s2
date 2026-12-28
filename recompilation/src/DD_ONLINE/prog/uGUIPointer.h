@@ -180,6 +180,13 @@ inline void* uGUIPointer::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIPointer::setGuideSize(f32 size) {
+    const f32 offset = size * 0.5f;
+    cGUIUtility::setSizeX(mpObjTexGuideBaseCenter, size);
+    cGUIUtility::setPosX(mpObjTexGuideBaseLeft, -offset);
+    cGUIUtility::setPosX(mpObjTexGuideBaseRight, offset);
+}
+
 inline void uGUIPointer::setVisibleIcon(bool b) {
     mIcon.setVisibleIcon(b);
     mIcon.setVisibleBG(b);

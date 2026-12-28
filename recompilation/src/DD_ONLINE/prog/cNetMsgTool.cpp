@@ -25,8 +25,33 @@ MtObject* nNetMsg::cNetMsgToolBase::MyDTI::newInstance() const {
     return nullptr;
 }
 
-const MtDTI& nNetMsg::cNetMsgToolEasy::getDTI() const {
-    return nNetMsg::cNetMsgToolEasy::DTI;
+MtObject* nNetMsg::cNetMsgToolNormal::MyDTI::newInstance() const {
+    return new (16u) ::nNetMsg::cNetMsgToolNormal;
+}
+
+bool nNetMsg::cNetMsgToolNormal::sendMessage(sToolExt& rTool) {
+    return sendMessageCore();
+}
+
+bool nNetMsg::cNetMsgToolNormal::receiveMessage(sToolExt& rTool) {
+    if (!receiveMessageCore()) {
+        return false;
+    }
+    mpMsgToolBaseData = ::nNetMsgData::ToolBase::deserialize(*mpMsgHead, getDecoder());
+    if (mpMsgToolBaseData == nullptr) {
+        return false;
+    }
+    ::nNetMsgData::ToolBase::freeData(mpMsgToolBaseData);
+    mpMsgToolNormalData = ::nNetMsgData::ToolNormal::deserialize(*mpMsgHead, getDecoder());
+    if (mpMsgToolNormalData == nullptr) {
+        return false;
+    }
+    ::nNetMsgData::ToolNormal::freeData(mpMsgToolNormalData);
+    return true;
+}
+
+MtObject* nNetMsg::cNetMsgToolEasy::MyDTI::newInstance() const {
+    return new (16u) ::nNetMsg::cNetMsgToolEasy;
 }
 
 bool nNetMsg::cNetMsgToolEasy::sendMessage(sToolExt& rTool) {
@@ -60,37 +85,12 @@ bool nNetMsg::cNetMsgToolEasy::receiveMessage(sToolExt& rTool) {
     return true;
 }
 
-MtObject* nNetMsg::cNetMsgToolEasy::MyDTI::newInstance() const {
-    return new (16u) ::nNetMsg::cNetMsgToolEasy;
-}
-
 const MtDTI& nNetMsg::cNetMsgToolNormal::getDTI() const {
     return nNetMsg::cNetMsgToolNormal::DTI;
 }
 
-bool nNetMsg::cNetMsgToolNormal::sendMessage(sToolExt& rTool) {
-    return sendMessageCore();
-}
-
-bool nNetMsg::cNetMsgToolNormal::receiveMessage(sToolExt& rTool) {
-    if (!receiveMessageCore()) {
-        return false;
-    }
-    mpMsgToolBaseData = ::nNetMsgData::ToolBase::deserialize(*mpMsgHead, getDecoder());
-    if (mpMsgToolBaseData == nullptr) {
-        return false;
-    }
-    ::nNetMsgData::ToolBase::freeData(mpMsgToolBaseData);
-    mpMsgToolNormalData = ::nNetMsgData::ToolNormal::deserialize(*mpMsgHead, getDecoder());
-    if (mpMsgToolNormalData == nullptr) {
-        return false;
-    }
-    ::nNetMsgData::ToolNormal::freeData(mpMsgToolNormalData);
-    return true;
-}
-
-MtObject* nNetMsg::cNetMsgToolNormal::MyDTI::newInstance() const {
-    return new (16u) ::nNetMsg::cNetMsgToolNormal;
+const MtDTI& nNetMsg::cNetMsgToolEasy::getDTI() const {
+    return nNetMsg::cNetMsgToolEasy::DTI;
 }
 
 inline nNetMsg::cNetMsgToolBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

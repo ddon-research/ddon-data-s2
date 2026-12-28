@@ -38,22 +38,52 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIServerUITimeEvent::getDTI() const {
-    return uGUIServerUITimeEvent::DTI;
+MtObject* uGUIServerUITimeEvent::MyDTI::newInstance() const {
+    return new (16u) uGUIServerUITimeEvent;
 }
 
 void* uGUIServerUITimeEvent::operator new(size_t sz, u32 align) {
     return uGUIServerUITimeEvent::getAllocator()->memAlloc(sz, align, uGUIServerUITimeEvent::DTI.getID());
 }
 
-bool uGUIServerUITimeEvent::loadResource() {
-    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_TIME_EVENT_GUI"), 129u, 1469153249l))) == nullptr)) {
-        return false;
+MtObject* uGUIServerUITimeEvent::cScrollMenuItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIServerUITimeEvent::cScrollMenuItemList;
+}
+
+MtObject* uGUIServerUITimeEvent::cScrollMenuDispList::MyDTI::newInstance() const {
+    return new (16u) uGUIServerUITimeEvent::cScrollMenuDispList;
+}
+
+MtObject* uGUIServerUITimeEvent::cScrollInfoItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIServerUITimeEvent::cScrollInfoItemList;
+}
+
+MtObject* uGUIServerUITimeEvent::cScrollInfoDispList::MyDTI::newInstance() const {
+    return new (16u) uGUIServerUITimeEvent::cScrollInfoDispList;
+}
+
+uGUIServerUITimeEvent::uGUIServerUITimeEvent() : uGUIServerUIBase(0u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpPopDetail(nullptr), mMenuBaseY(0.0f), mMenuListNum(0u), mMenuIndex(0), mVAR_MenuCursorOfsX(0.0f), mVAR_MenuOfsY(0.0f), mVAR_CaptionOfsY(0.0f), mVAR_CaptionMsgOfsY(0.0f), mVAR_AchieveOfsY(0.0f), mVAR_RewardIconOfsY(0.0f), mVAR_MouseCollision(0.0f), mVAR_RewardOfsY(0.0f), mpTitleEng(nullptr), mpTitleJp(nullptr), mpLoadIcon(nullptr), mpEventNone(nullptr), mpEventPeriod(nullptr), mInfoRewardNum(0u), mState(TIME_EVENT_STATE_MENU), mPopIndex(-1) {
+    orBaseF(BASEF_AAM | BASEF_WINDOW | BASEF_USE_ITEM_INFO);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUITimeEvent"), 0, false);
+    mInfoData.clear();
+}
+
+uGUIServerUITimeEvent::~uGUIServerUITimeEvent() {
+    this->mMenuScrollbar.clearInfo();
+    this->mInfoScrollbar.clearInfo();
+    if (this->mpPopDetail != nullptr) {
+        this->mpPopDetail->exitGUI();
     }
-    if ((mpGMDRes == nullptr) && ((mpGMDRes = static_cast<rGUIMessage*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_TIME_EVENT_GMD"), 129u, 0l))) == nullptr)) {
-        return false;
+    this->mpPopDetail = nullptr;
+    if (this->mpGMDRes != nullptr) {
+        this->mpGMDRes->release();
+        this->mpGMDRes = nullptr;
     }
-    return true;
+    if (this->mpGUIRes != nullptr) {
+        this->mpGUIRes->release();
+        this->mpGUIRes = nullptr;
+    }
 }
 
 void uGUIServerUITimeEvent::setup() {
@@ -70,13 +100,23 @@ void uGUIServerUITimeEvent::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerUITimeEvent::updateTimeEvent);
 }
 
+__attribute__((weak)) void uGUIServerUITimeEvent::initTimeEvent() {
+    DDON_STUB("uGUIServerUITimeEvent::initTimeEvent")
+    /* stub */
+}
+
 void uGUIServerUITimeEvent::kill() {
     this->uGUIBase::kill();
 }
 
-__attribute__((noinline)) uGUIServerUITimeEvent::~uGUIServerUITimeEvent() {
-    DDON_STUB("uGUIServerUITimeEvent::~uGUIServerUITimeEvent")
-    /* stub */
+bool uGUIServerUITimeEvent::loadResource() {
+    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_TIME_EVENT_GUI"), 129u, 1469153249l))) == nullptr)) {
+        return false;
+    }
+    if ((mpGMDRes == nullptr) && ((mpGMDRes = static_cast<rGUIMessage*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_TIME_EVENT_GMD"), 129u, 0l))) == nullptr)) {
+        return false;
+    }
+    return true;
 }
 
 void uGUIServerUITimeEvent::moveInput() {
@@ -87,49 +127,46 @@ void uGUIServerUITimeEvent::moveInput() {
     mClose.execute();
 }
 
-__attribute__((weak)) void uGUIServerUITimeEvent::moveEvent() {
-    DDON_STUB("uGUIServerUITimeEvent::moveEvent")
-    /* stub */
+void uGUIServerUITimeEvent::moveEvent() {
+    if (mMenuScrollbar.moveEvent()) {
+        updateMenuCursor(true);
+        return;
+    }
+    switch (getInputEvent()) {
+    case INPUTEVENT_END:
+        end();
+        break;
+    case INPUTEVENT_SHIFT_MENU:
+        shiftMenu();
+        break;
+    case INPUTEVENT_SHIFT_INFO:
+        shiftInfo();
+        updateGuide();
+        break;
+    case INPUTEVENT_CURSOR_UD_INFO:
+        updateInfoCursor(true);
+        updateGuide();
+        break;
+    }
 }
 
-__attribute__((weak)) void uGUIServerUITimeEvent::initTimeEvent() {
-    DDON_STUB("uGUIServerUITimeEvent::initTimeEvent")
-    /* stub */
+void uGUIServerUITimeEvent::shiftMenu() {
+    setupState(TIME_EVENT_STATE_MENU);
+    mTimeEventControl.setCurrentPos(MGR_ID_MENU, mTimeEventControl.getCurrentPos(MGR_ID_MENU));
+    updateMenuCursor(true);
+    updateGuide();
 }
 
-__attribute__((weak)) void uGUIServerUITimeEvent::setupTimeEvent() {
-    DDON_STUB("uGUIServerUITimeEvent::setupTimeEvent")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIServerUITimeEvent::updateTimeEvent() {
-    DDON_STUB("uGUIServerUITimeEvent::updateTimeEvent")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIServerUITimeEvent::updateTimeEventInfo() {
-    DDON_STUB("uGUIServerUITimeEvent::updateTimeEventInfo")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIServerUITimeEvent::shiftMenu() {
-    DDON_STUB("uGUIServerUITimeEvent::shiftMenu")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIServerUITimeEvent::shiftInfo() {
-    DDON_STUB("uGUIServerUITimeEvent::shiftInfo")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIServerUITimeEvent::setupInfo(s32 index) {
-    DDON_STUB("uGUIServerUITimeEvent::setupInfo")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIServerUITimeEvent::updateItemDetail() {
-    DDON_STUB("uGUIServerUITimeEvent::updateItemDetail")
-    /* stub */
+void uGUIServerUITimeEvent::shiftInfo() {
+    updateMenuCursor(true);
+    s32 idx = getMenuListInstNo();
+    if (idx >= 0) {
+        mMenuList[idx].mInst.pInst->setSequenceId(5);
+    }
+    setupState(TIME_EVENT_STATE_INFO);
+    mTimeEventControl.setCurrentPos(MGR_ID_INFO, 0);
+    mInfoScrollbar.setListPos(0, false);
+    updateGuide();
 }
 
 void uGUIServerUITimeEvent::updateGuide() {
@@ -214,23 +251,18 @@ void uGUIServerUITimeEvent::updateScrollInfoListDisp(uGUIBase::cScrollListItemBa
 void uGUIServerUITimeEvent::updateScrollInfoListHide(uGUIBase::cScrollListItemBase* pDispItem) {
 }
 
-u32 uGUIServerUITimeEvent::evCtrlClose(cControl::Message* pMsg) {
-    setInputEvent(66u);
+u32 uGUIServerUITimeEvent::evCtrlMenuDecide(cControl::Message* pMsg) {
+    setInputEvent(68u);
     return 1;
 }
 
-u32 uGUIServerUITimeEvent::evCtrlMenuDecide(cControl::Message* pMsg) {
+u32 uGUIServerUITimeEvent::evCtrlMenuMouseClick(cControl::Message* pMsg) {
     setInputEvent(68u);
     return 1;
 }
 
 u32 uGUIServerUITimeEvent::evCtrlMenuCancel(cControl::Message* pMsg) {
     setInputEvent(66u);
-    return 1;
-}
-
-u32 uGUIServerUITimeEvent::evCtrlMenuMouseClick(cControl::Message* pMsg) {
-    setInputEvent(68u);
     return 1;
 }
 
@@ -244,40 +276,205 @@ u32 uGUIServerUITimeEvent::evCtrlInfoCursorUD(cControl::Message* pMsg) {
     return 1;
 }
 
-MtObject* uGUIServerUITimeEvent::MyDTI::newInstance() const {
-    return new (16u) uGUIServerUITimeEvent;
+u32 uGUIServerUITimeEvent::evCtrlClose(cControl::Message* pMsg) {
+    setInputEvent(66u);
+    return 1;
 }
 
-const MtDTI& uGUIServerUITimeEvent::cScrollMenuDispList::getDTI() const {
-    return uGUIServerUITimeEvent::cScrollMenuDispList::DTI;
+void uGUIServerUITimeEvent::setupTimeEvent() {
+    setupState(TIME_EVENT_STATE_MENU);
+    updateMenuCursor(true);
+    setupInfo(0);
+    updateGuide();
 }
 
-MtObject* uGUIServerUITimeEvent::cScrollMenuDispList::MyDTI::newInstance() const {
-    return new (16u) uGUIServerUITimeEvent::cScrollMenuDispList;
+void uGUIServerUITimeEvent::updateTimeEvent() {
+    for (u32 i = 0; i < INFO_REWARD_MAX; i++) {
+        mRewardData[i].mItemIcon.update();
+    }
+    
+    mClose.update();
+    
+    mMenuScrollbar.update(getDeltaTime());
+    mInfoScrollbar.update(getDeltaTime());
+    
+    updateItemDetail();
+    
+    switch (mState) {
+    case TIME_EVENT_STATE_MENU:
+        updateTimeEventMenu();
+        break;
+    case TIME_EVENT_STATE_INFO:
+        updateTimeEventInfo();
+        break;
+    default:
+        break;
+    }
+    
+    f32 scale = getScaleForDefaultResolution(1.0f);
+    f32 top = getObjectScreenPos(mInfoData.pMaskTop, MtVector3::Zero).y + (mVAR_RewardIconOfsY * scale) * 0.5f;
+    f32 bottom = top + mInfoData.pMaskCenter->getSize().x * scale - (mVAR_RewardIconOfsY * scale) * 2.0f;
+    cControl* pCtrl = mTimeEventControl.getControl(MGR_ID_INFO);
+    for (u32 i = 0; i < mInfoRewardNum; i++) {
+        MtVector2 pos = getInstanceScreenPos(mRewardData[i].pIconBase, MtVector3::Zero);
+        if (top > pos.y || bottom < pos.y) {
+            pCtrl->setMouseTouchListFlg(i, cControl::cMouseExecution::cMouseTouchInfo::MTIF_DISABLE);
+        } else {
+            pCtrl->setMouseTouchListFlg(i, cControl::cMouseExecution::cMouseTouchInfo::MTIF_INMASK);
+        }
+    }
 }
 
-const MtDTI& uGUIServerUITimeEvent::cScrollMenuItemList::getDTI() const {
-    return uGUIServerUITimeEvent::cScrollMenuItemList::DTI;
+void uGUIServerUITimeEvent::setupInfo(s32 index) {
+    if (index < 0 || index >= static_cast<s32>(mMenuListNum)) {
+        if (mInfoData.pRoot != nullptr) {
+            setInstanceVisibleTree(mInfoData.pRoot, false);
+        }
+        return;
+    }
+    if (index == mMenuIndex) {
+        return;
+    }
+    mMenuIndex = index;
+    CDataUIListElement* pElement = mElementList.at(index);
+    if (pElement == nullptr) {
+        return;
+    }
+    if (mInfoData.pName != nullptr) {
+        setObjectMessage(mInfoData.pName, pElement->m_wstrText1, 0, false);
+    }
+    if (mInfoData.pStamp != nullptr) {
+        if (pElement->m_unArgNum1 / pElement->m_unArgNum2 != 0) {
+            mInfoData.pStamp->setVisible(true);
+        } else {
+            mInfoData.pStamp->setVisible(false);
+        }
+    }
+    if (mInfoData.pPeriod != nullptr) {
+        if (pElement->m_ullTime == 0) {
+            setObjectMessage(mInfoData.pPeriod, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 6), 0, false);
+        } else {
+            MtString str;
+            cGUIUtility::makeFutureTimeLimit(pElement->m_ullTime, str);
+            setObjectMessage(mInfoData.pPeriod, str, 0, false);
+        }
+    }
+    mInfoScrollbar.clearInfo();
+    f32 top = 0.0f;
+    f32 ofs = 0.0f;
+    cScrollInfoItemList* plist;
+    if (mInfoData.pCaption != nullptr) {
+        mInfoData.pCaption->setVisible(false);
+    }
+    if (mInfoData.pAchieveGauge != nullptr) {
+        mInfoData.pAchieveGauge->setCurrentFrame(static_cast<f32>(pElement->m_unArgNum1) / static_cast<f32>(pElement->m_unArgNum2) * 99.0f, true);
+    }
+    if (mInfoData.pAchieveMsg != nullptr) {
+        MtString str;
+        str.format("%d/%d", pElement->m_unArgNum1, pElement->m_unArgNum2);
+        setObjectMessage(mInfoData.pAchieveMsg, str, 0, false);
+    }
+    if (mInfoData.pAchieve != nullptr) {
+        mInfoData.pAchieve->setPositionY(ofs);
+        top = ofs + mVAR_AchieveOfsY;
+        plist = new (16u) cScrollInfoItemList(ofs, top);
+        mInfoScrollbar.addInfo(plist);
+        ofs = top;
+    }
+    mInfoRewardNum = pElement->m_List.length();
+    if (mInfoData.pReward != nullptr) {
+        mInfoData.pReward->setPositionY(ofs);
+    }
+    top = ofs + (mVAR_RewardOfsY + mRewardData[0].pNull->getPosition().y - 4.0f);
+    ofs = mVAR_RewardIconOfsY;
+    for (u32 i = 0; i < mInfoRewardNum; i++) {
+        CDataUIListElementChild* pInfo = pElement->m_List[i];
+        if (pInfo != nullptr) {
+            mRewardData[i].pNull->setVisible(true);
+            mRewardData[i].mItemId = pInfo->m_unArgNum1;
+            rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(mRewardData[i].mItemId);
+            mRewardData[i].mItemIcon.setIconFromParam(pParam);
+            mRewardData[i].mItemIcon.setVisible(true);
+            mRewardData[i].mItemIcon.update();
+            mRewardData[i].mItemIcon.setFocus(false);
+            setObjectMessage(mRewardData[i].pName, pInfo->m_wstrText1, 0, false);
+            plist = new (16u) cScrollInfoItemList(top, top + ofs);
+            mInfoScrollbar.addInfo(plist);
+            top += ofs;
+        }
+    }
+    for (u32 i = mInfoRewardNum; i < 18; i++) {
+        mRewardData[i].pNull->setVisible(false);
+    }
+    f32 size = 100.0f;
+    if (mInfoData.pMaskCenter != nullptr) {
+        size = mInfoData.pMaskCenter->getSize().y;
+    }
+    mInfoScrollbar.setupList(size, size, 0.0f, size, 0, 0.0f, true);
+    mTimeEventControl.resetItemNum(MGR_ID_INFO, mInfoRewardNum + 1, 0);
 }
 
-MtObject* uGUIServerUITimeEvent::cScrollMenuItemList::MyDTI::newInstance() const {
-    return new (16u) uGUIServerUITimeEvent::cScrollMenuItemList;
+void uGUIServerUITimeEvent::updateItemDetail() {
+    if (mpPopDetail == nullptr) {
+        return;
+    }
+    s32 idx;
+    cControl* pCtrl = mTimeEventControl.getControl(MGR_ID_INFO);
+    if (pCtrl != nullptr && pCtrl->isMouseOver()) {
+        idx = pCtrl->getMouseOverClickVol();
+    } else {
+        idx = mTimeEventControl.getCurrentPos(MGR_ID_INFO);
+        idx--;
+    }
+    if (idx >= 0) {
+        if (mPopIndex != idx) {
+            mPopIndex = idx;
+            u32 itemId = mRewardData[idx].mItemId;
+            setupItemDetail(itemId);
+        }
+    } else {
+        mPopIndex = -1;
+        mpPopDetail->setDraw(false);
+    }
+}
+
+void uGUIServerUITimeEvent::updateTimeEventInfo() {
+    s32 idx = mTimeEventControl.getCurrentPos(MGR_ID_INFO);
+    MtVector2 pos;
+    if (idx == INFO_LIST_CATEGORY_ACHIEVE) {
+        pos = getObjectScreenPos(mInfoData.pAchievePointer, mPos);
+    } else {
+        pos = getObjectScreenPos(mRewardData[idx - INFO_LIST_CATEGORY_NUM].mItemIcon.getObjPointer(), MtVector3::Zero);
+    }
+    f32 top = getObjectScreenPos(mInfoData.pMaskTop, mPos).y;
+    f32 bottom = top + mInfoData.pMaskCenter->getSize().x * getScaleForDefaultResolution(1.0f);
+    if (top > pos.y) {
+        pos.y = top;
+    }
+    if (pos.y > bottom) {
+        pos.y = bottom;
+    }
+    setPointerPosReq(pos, getNextBasePointerPriority());
+}
+
+const MtDTI& uGUIServerUITimeEvent::getDTI() const {
+    return uGUIServerUITimeEvent::DTI;
 }
 
 const MtDTI& uGUIServerUITimeEvent::cScrollInfoItemList::getDTI() const {
     return uGUIServerUITimeEvent::cScrollInfoItemList::DTI;
 }
 
-MtObject* uGUIServerUITimeEvent::cScrollInfoItemList::MyDTI::newInstance() const {
-    return new (16u) uGUIServerUITimeEvent::cScrollInfoItemList;
+const MtDTI& uGUIServerUITimeEvent::cScrollMenuItemList::getDTI() const {
+    return uGUIServerUITimeEvent::cScrollMenuItemList::DTI;
 }
 
 const MtDTI& uGUIServerUITimeEvent::cScrollInfoDispList::getDTI() const {
     return uGUIServerUITimeEvent::cScrollInfoDispList::DTI;
 }
 
-MtObject* uGUIServerUITimeEvent::cScrollInfoDispList::MyDTI::newInstance() const {
-    return new (16u) uGUIServerUITimeEvent::cScrollInfoDispList;
+const MtDTI& uGUIServerUITimeEvent::cScrollMenuDispList::getDTI() const {
+    return uGUIServerUITimeEvent::cScrollMenuDispList::DTI;
 }
 
 inline uGUIServerUITimeEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

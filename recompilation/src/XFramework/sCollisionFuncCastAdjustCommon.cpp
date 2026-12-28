@@ -5,8 +5,10 @@
 #include "../MT/MtCollection.h"
 #include "../MT/MtCollision.h"
 #include "../MT/MtCollisionAllocator.h"
+#include "../MT/MtCollisionEpa.h"
 #include "../MT/MtCollisionGjk.h"
 #include "../MT/MtCollisionMath.h"
+#include "../MT/MtCollisionMinkowskiDiff.h"
 #include "../MT/MtCollisionPrimitive3D.h"
 #include "../MT/MtCollisionUtil.h"
 #include "../MT/MtDTI.h"
@@ -33,49 +35,6 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
-
-MtGeomConvex* sCollision::getCloneGeometry(const MtGeometry& SrcGeom, u32 CopyItemIndex, const MtVector3& Offset) {
-    u32 t0 = sMain::getInstance()->getJobThreadIndex();
-    if (t0 == 0xffffffff) {
-        t0 = sMain::getInstance()->getDelayJobThreadIndex();
-        if (t0 != 0xffffffff) {
-            t0 += 6;
-        } else {
-            t0 = nPhysics::Thread::getIndex(reinterpret_cast<uintptr>(scePthreadSelf()));
-            t0 = t0 != 0xffffffff ? t0 + 12 : 18;
-        }
-    }
-    const u32 ThreadIndex = t0;
-    switch (SrcGeom.mType) {
-    case MtGeometry::TYPE_SPHERE:
-        mCloneGeomSphere[CopyItemIndex][ThreadIndex].mSphere = static_cast<const MtGeomSphere&>(SrcGeom).mSphere;
-        mCloneGeomSphere[CopyItemIndex][ThreadIndex].mSphere += Offset;
-        return &mCloneGeomSphere[CopyItemIndex][ThreadIndex];
-    case MtGeometry::TYPE_CAPSULE:
-        mCloneGeomCapsule[CopyItemIndex][ThreadIndex].mCapsule = static_cast<const MtGeomCapsule&>(SrcGeom).mCapsule;
-        mCloneGeomCapsule[CopyItemIndex][ThreadIndex].mCapsule += Offset;
-        return &mCloneGeomCapsule[CopyItemIndex][ThreadIndex];
-    case MtGeometry::TYPE_OBB:
-        mCloneGeomOBB[CopyItemIndex][ThreadIndex].mOBB = static_cast<const MtGeomOBB&>(SrcGeom).mOBB;
-        mCloneGeomOBB[CopyItemIndex][ThreadIndex].mOBB += Offset;
-        return &mCloneGeomOBB[CopyItemIndex][ThreadIndex];
-    case MtGeometry::TYPE_TRIANGLE:
-        mCloneGeomTriangle[CopyItemIndex][ThreadIndex].mTriangle = static_cast<const MtGeomTriangle&>(SrcGeom).mTriangle;
-        mCloneGeomTriangle[CopyItemIndex][ThreadIndex].mTriangle += Offset;
-        return &mCloneGeomTriangle[CopyItemIndex][ThreadIndex];
-    case MtGeometry::TYPE_LINE_SEGMENT:
-        mCloneGeomLineSegment[CopyItemIndex][ThreadIndex].mLineSegment = static_cast<const MtGeomLineSegment&>(SrcGeom).mLineSegment;
-        mCloneGeomLineSegment[CopyItemIndex][ThreadIndex].mLineSegment += Offset;
-        return &mCloneGeomLineSegment[CopyItemIndex][ThreadIndex];
-    case MtGeometry::TYPE_AABB:
-        mCloneGeomAABB[CopyItemIndex][ThreadIndex].mAABB = static_cast<const MtGeomAABB&>(SrcGeom).mAABB;
-        mCloneGeomAABB[CopyItemIndex][ThreadIndex].mAABB += Offset;
-        return &mCloneGeomAABB[CopyItemIndex][ThreadIndex];
-    default:
-        break;
-    }
-    return nullptr;
-}
 
 u32 sCollision::enumSphereTriangleFuncForPairPolygon(sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
     ScrCollisionInfoCastConvex& MyCollisionInfo = static_cast<ScrCollisionInfoCastConvex&>(CollisionInfo);
@@ -213,14 +172,49 @@ u32 sCollision::enumSphereTriangleFuncCore(const sCollision::SbcInfo& info, cons
     return 1;
 }
 
-__attribute__((weak)) u32 sCollision::enumSphereMoveFunc(MtGeometry* pTraverseGeometry, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
-    DDON_STUB("sCollision::enumSphereMoveFunc")
-    return {};
+u32 sCollision::enumSphereMoveFunc(MtGeometry* pTraverseGeometry, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
+    ScrCollisionInfoCastConvex& MyCollisionInfo = static_cast<ScrCollisionInfoCastConvex&>(CollisionInfo);
+    const MtSphere& sphere = static_cast<MtGeomSphere*>(MyCollisionInfo.pGeomOrg)->mSphere;
+    MtSphere& sphereT = static_cast<MtGeomSphere*>(MyCollisionInfo.pGeomTrans)->mSphere;
+    MtMatrix matI = *info.pMoveMatrixInverse;
+    const MtVector3& spos = sphere.getPosFast();
+    MyCollisionInfo.cposTrans = MtCollisionUtil::calcVec3MtxTransformPos(MyCollisionInfo.cpos, matI);
+    MyCollisionInfo.cspeedTrans = MyCollisionInfo.cspeed.transformNormal(matI);
+    sphereT.initialize(spos.transformNormal(matI), sphere.r);
+    MyCollisionInfo.pcposUse = &MyCollisionInfo.cposTrans;
+    MyCollisionInfo.pcspeedUse = &MyCollisionInfo.cspeedTrans;
+    MyCollisionInfo.pGeomUse = MyCollisionInfo.pGeomTrans;
+    if (pTraverseGeometry != nullptr) {
+        MtAABB& aabb = static_cast<MtGeomAABB*>(pTraverseGeometry)->mAABB;
+        MtAABB aabbStart;
+        sphereT.getBoundingAABB(aabbStart);
+        aabbStart += MyCollisionInfo.cposTrans;
+        MtAABB aabbEnd = aabbStart + MyCollisionInfo.cspeedTrans;
+        aabb = aabbStart.getInflateAABB(aabbEnd);
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 sCollision::enumSphereMoveFunc_mv(MtGeometry* pTraverseGeometry, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
-    DDON_STUB("sCollision::enumSphereMoveFunc_mv")
-    return {};
+u32 sCollision::enumSphereMoveFunc_mv(MtGeometry* pTraverseGeometry, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
+    ScrCollisionInfoCastConvex& MyCollisionInfo = static_cast<ScrCollisionInfoCastConvex&>(CollisionInfo);
+    MtSphere& sphere = static_cast<MtGeomSphere*>(MyCollisionInfo.pGeomOrg)->mSphere;
+    MtSphere& sphereT = static_cast<MtGeomSphere*>(MyCollisionInfo.pGeomTrans)->mSphere;
+    MtMatrix matI = *info.pMoveMatrixInverse;
+    MtMatrix matIOld = *info.pMoveMatrixOInverse;
+    MtVector3 MovedPos = MyCollisionInfo.cpos + MyCollisionInfo.cspeed;
+    MovedPos = MtCollisionUtil::calcVec3MtxTransformPos(MovedPos, matI);
+    MyCollisionInfo.cposTrans = MtCollisionUtil::calcVec3MtxTransformPos(MyCollisionInfo.cpos, matIOld);
+    MyCollisionInfo.cspeedTrans = MovedPos - MyCollisionInfo.cposTrans;
+    MtVector3 sposInv = sphere.getPos().transformNormal(matIOld);
+    sphereT.initialize(sposInv, sphere.r);
+    MyCollisionInfo.pcposUse = &MyCollisionInfo.cposTrans;
+    MyCollisionInfo.pcspeedUse = &MyCollisionInfo.cspeedTrans;
+    MyCollisionInfo.pGeomUse = MyCollisionInfo.pGeomTrans;
+    if (pTraverseGeometry != nullptr) {
+        MtAABB& aabb = static_cast<MtGeomAABB*>(pTraverseGeometry)->mAABB;
+        MyCollisionInfo.getBoundingAABBByTrans(aabb);
+    }
+    return 0;
 }
 
 u32 sCollision::enumSphereResetFunc(MtGeometry* pTraverseGeometry, const sCollision::SbcInfo& sbc, sCollision::ScrCollisionInfoBase& CollisionInfo) {
@@ -304,25 +298,9 @@ u32 sCollision::enumSphereHeightFieldFunc(sCollision::TraverseInfo* pCallback, s
 }
 
 void sCollision::enumSphereTriBeforeFunc(const MtSphere& s, sCollision::ScrCollisionInfo& MyCollisionInfo) {
-    // Approximate from the ELF
-    const f32 t0 = s.r;
-    MyCollisionInfo.workVec[3].z = t0;
-    MyCollisionInfo.workVec[3].y = MyCollisionInfo.workVec[3].z;
-    MyCollisionInfo.workVec[3].x = MyCollisionInfo.workVec[3].y;
-    MyCollisionInfo.workVec[3].pad_ = 0.0f;
-    const f32 t1 = s.pos.y;
-    const f32 t2 = s.pos.z;
-    const f32 t3 = sCollision::EPSILON_LOOSELY;
-    MyCollisionInfo.workVec[1].x = (s.pos.x - t0) - t3;
-    MyCollisionInfo.workVec[1].y = (t1 - t0) - t3;
-    MyCollisionInfo.workVec[1].z = (t2 - t0) - t3;
-    MyCollisionInfo.workVec[1].pad_ = 0.0f;
-    const f32 t4 = s.pos.y;
-    const f32 t5 = s.pos.z;
-    MyCollisionInfo.workVec[2].x = t3 + (t0 + s.pos.x);
-    MyCollisionInfo.workVec[2].y = t3 + (t0 + t4);
-    MyCollisionInfo.workVec[2].z = t3 + (t0 + t5);
-    MyCollisionInfo.workVec[2].pad_ = 0.0f;
+    MyCollisionInfo.workVec[3] = s.r;
+    MyCollisionInfo.workVec[1] = s.getPosFast() - s.r - EPSILON_LOOSELY;
+    MyCollisionInfo.workVec[2] = s.getPosFast() + s.r + EPSILON_LOOSELY;
 }
 
 u32 sCollision::enumCapsuleTriangleFunc(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
@@ -566,9 +544,100 @@ bool sCollision::enumNodeContactCast(const MtGeometry* pTraverseGeometry, sColli
     return enumNodeContactCommon(pTraverseGeometry, MyTraverseInfo, ScrGeometry, CollisionInfo, static_cast<MtObject*>(this), static_cast<ENUMNODECONTACTCOMMON_CALLBACK>(&::sCollision::enumNodeContactCastCore));
 }
 
-__attribute__((weak)) bool sCollision::enumNodeContactCastCore(sCollision::TraverseInfo& MyTraverseInfo, sCollision::SbcInfo& info, const MtGeomConvex& TargetConvex, sCollision::ScrCollisionInfoBase& CollisionInfo, uScrollCollisionGeometry& ScrGeometry, u32 GeometryIndex) {
-    DDON_STUB("sCollision::enumNodeContactCastCore")
-    return {};
+bool sCollision::enumNodeContactCastCore(sCollision::TraverseInfo& MyTraverseInfo, sCollision::SbcInfo& info, const MtGeomConvex& TargetConvex, sCollision::ScrCollisionInfoBase& CollisionInfo, uScrollCollisionGeometry& ScrGeometry, u32 GeometryIndex) {
+    ScrCollisionInfoCastConvex& MyCollisionInfo = static_cast<ScrCollisionInfoCastConvex&>(*MyTraverseInfo.mpCollisionInfo);
+    MtGeomConvex& convex0 = static_cast<MtGeomConvex&>(*MyCollisionInfo.pGeomUse);
+    MtVector3& cpos = *MyCollisionInfo.pcposUse;
+    MtVector3& cspeed = *MyCollisionInfo.pcspeedUse;
+    MtContact contactTmp;
+    MtGeomConvex* pCopy = getCloneGeometry(convex0, 5, cpos);
+    f32 HitToi;
+    if (cspeed.lengthSq() < 1.1920929e-07f) {
+        if (!pCopy->getClosest(TargetConvex, &contactTmp)) {
+            return false;
+        }
+        HitToi = 0.0f;
+        if (!isSetHitNodeResult(MyCollisionInfo.deepestDistance, MyCollisionInfo.NearestToi, contactTmp.distance, HitToi)) {
+            return false;
+        }
+    } else {
+        if (!pCopy->isFind(TargetConvex, cspeed, &contactTmp)) {
+            return false;
+        }
+        const f32 cspeedLen = cspeed.length();
+        HitToi = cspeedLen > 0.0f ? contactTmp.toi * (1.0f / cspeedLen) : 0.0f;
+        if (!isSetHitNodeResult(MyCollisionInfo.deepestDistance, MyCollisionInfo.NearestToi, contactTmp.distance, HitToi)) {
+            return false;
+        }
+    }
+    {
+        contactTmp.bFind = true;
+        MyCollisionInfo.contact.initialize(contactTmp);
+        MyCollisionInfo.cposHited = *MyCollisionInfo.pcposUse;
+        MyCollisionInfo.cspeedHited = *MyCollisionInfo.pcspeedUse;
+        MyCollisionInfo.FlgObjHited = true;
+        MyCollisionInfo.info.copy(info);
+        const f32 SetDistance = contactTmp.distance == 0.0f ? 0.0f : contactTmp.distance + EPSILON;
+        MyCollisionInfo.NearestToi = HitToi;
+        MyCollisionInfo.deepestDistance = SetDistance;
+        MyCollisionInfo.hitPos = contactTmp.pos;
+        MyCollisionInfo.hitNormal = -contactTmp.normal;
+        MyCollisionInfo.hitPlane = MtVector4(-contactTmp.normal, -(-contactTmp.normal).innerProduct(contactTmp.pos));
+        MyCollisionInfo.contact.distance = SetDistance;
+        return true;
+    }
+}
+
+MtGeomConvex* sCollision::getCloneGeometry(const MtGeometry& SrcGeom, u32 CopyItemIndex, const MtVector3& Offset) {
+    u32 t0 = sMain::getInstance()->getJobThreadIndex();
+    if (t0 == 0xffffffff) {
+        t0 = sMain::getInstance()->getDelayJobThreadIndex();
+        if (t0 != 0xffffffff) {
+            t0 += 6;
+        } else {
+            t0 = nPhysics::Thread::getIndex(reinterpret_cast<uintptr>(scePthreadSelf()));
+            t0 = t0 != 0xffffffff ? t0 + 12 : 18;
+        }
+    }
+    const u32 ThreadIndex = t0;
+    switch (SrcGeom.mType) {
+    case MtGeometry::TYPE_SPHERE:
+        mCloneGeomSphere[CopyItemIndex][ThreadIndex].mSphere = static_cast<const MtGeomSphere&>(SrcGeom).mSphere;
+        mCloneGeomSphere[CopyItemIndex][ThreadIndex].mSphere += Offset;
+        return &mCloneGeomSphere[CopyItemIndex][ThreadIndex];
+    case MtGeometry::TYPE_CAPSULE:
+        mCloneGeomCapsule[CopyItemIndex][ThreadIndex].mCapsule = static_cast<const MtGeomCapsule&>(SrcGeom).mCapsule;
+        mCloneGeomCapsule[CopyItemIndex][ThreadIndex].mCapsule += Offset;
+        return &mCloneGeomCapsule[CopyItemIndex][ThreadIndex];
+    case MtGeometry::TYPE_OBB:
+        mCloneGeomOBB[CopyItemIndex][ThreadIndex].mOBB = static_cast<const MtGeomOBB&>(SrcGeom).mOBB;
+        mCloneGeomOBB[CopyItemIndex][ThreadIndex].mOBB += Offset;
+        return &mCloneGeomOBB[CopyItemIndex][ThreadIndex];
+    case MtGeometry::TYPE_TRIANGLE:
+        mCloneGeomTriangle[CopyItemIndex][ThreadIndex].mTriangle = static_cast<const MtGeomTriangle&>(SrcGeom).mTriangle;
+        mCloneGeomTriangle[CopyItemIndex][ThreadIndex].mTriangle += Offset;
+        return &mCloneGeomTriangle[CopyItemIndex][ThreadIndex];
+    case MtGeometry::TYPE_LINE_SEGMENT:
+        mCloneGeomLineSegment[CopyItemIndex][ThreadIndex].mLineSegment = static_cast<const MtGeomLineSegment&>(SrcGeom).mLineSegment;
+        mCloneGeomLineSegment[CopyItemIndex][ThreadIndex].mLineSegment += Offset;
+        return &mCloneGeomLineSegment[CopyItemIndex][ThreadIndex];
+    case MtGeometry::TYPE_AABB:
+        mCloneGeomAABB[CopyItemIndex][ThreadIndex].mAABB = static_cast<const MtGeomAABB&>(SrcGeom).mAABB;
+        mCloneGeomAABB[CopyItemIndex][ThreadIndex].mAABB += Offset;
+        return &mCloneGeomAABB[CopyItemIndex][ThreadIndex];
+    default:
+        break;
+    }
+    return nullptr;
+}
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
 }
 
 inline void sCollision::ScrCollisionInfo::getBoundingAABBByTrans(MtAABB& aabb_out, const MtSphere& sphere) {
@@ -597,4 +666,90 @@ inline void sCollision::ScrCollisionInfo::getBoundingAABBByTrans(MtAABB& aabb_ou
     aabb_out.minpos -= capsule.r - sCollision::EPSILON;
     aabb_out.maxpos += capsule.r + sCollision::EPSILON;
 }
+
+template MtCollisionUtil::EpaFace* MtCollisionEpa<MtOBB, MtTriangle>::addFace(unsigned short, unsigned short, unsigned short);
+
+template bool MtCollisionEpa<MtOBB, MtTriangle>::getPenetrateDepth(MtCollisionUtil::MtMinkowskiDiffBase<MtOBB, MtTriangle>&, MtCollisionUtil::MtSimplexSolver&, MtContact&, MtContact&);
+
+template bool MtCollisionEpa<MtOBB, MtTriangle>::isInsideOriginInTetrahedron(const MtVector3&, const MtVector3&, const MtVector3&, const MtVector3&);
+
+template bool MtCollisionEpa<MtOBB, MtTriangle>::makeFirstConvex(MtCollisionUtil::MtMinkowskiDiffBase<MtOBB, MtTriangle>&, MtCollisionUtil::MtSimplexSolver&);
+
+template const MtVector3& MtCollisionEpa<MtOBB, MtTriangle>::addVertex(MtCollisionUtil::MtMinkowskiDiffBase<MtOBB, MtTriangle>&, const MtVector3&);
+
+template void MtCollisionEpa<MtOBB, MtTriangle>::searchExpandEdge(MtCollisionUtil::EpaFace&, unsigned int, const MtVector3&, unsigned int);
+
+template bool MtCollisionGjk::calcTOICoreTemplate<MtCollisionUtil::MtMinkowskiDiffBase<MtOBB, MtTriangle> >(MtCollisionUtil::MtMinkowskiDiffBase<MtOBB, MtTriangle>&, const MtVector3&, MtCollisionUtil::MtSimplexSolver&, MtContact*, MtContact*);
+
+template <typename CONVEX0, typename CONVEX1>
+bool MtCollisionGjk::closest(const CONVEX0& Geom0, const CONVEX1& Geom1, MtContact* pContact0, MtContact* pContact1) {
+    MtCollisionUtil::MtMinkowskiDiffBase<CONVEX0, CONVEX1> cso(&Geom0, &Geom1);
+    mSolver.init();
+    const MtVector3 pos0 = Geom0.getInternalPos();
+    const MtVector3 pos1 = Geom1.getInternalPos();
+    const MtVector3 csoCenter = -(pos1 - pos0);
+    MtVector3 SeparateAxisN = csoCenter.normalize();
+    MtVector3 SeparateAxis = csoCenter;
+    MtVector3 w = cso.getSupportMargin(-SeparateAxisN);
+    MtVector3 v0 = cso.getLastSupportA();
+    MtVector3 v1 = cso.getLastSupportB();
+    for (u32 i = 0; i < mIteration; i++) {
+        if (isEndGjkLoop(SeparateAxis, w, 0.0001f)) {
+            if (i == 0) {
+                mSolver.addVertex(w, v0, v1);
+            }
+            break;
+        }
+        if (!mSolver.addVertex(w, v0, v1)) {
+            break;
+        }
+        testDrawSolverVertex(mSolver, i, MtVector3::Zero);
+        if (!mSolver.update(SeparateAxis, i)) {
+            return false;
+        }
+        if (mEpsilon > SeparateAxis.lengthSq()) {
+            break;
+        }
+        SeparateAxisN = SeparateAxis.normalizeFast();
+        w = cso.getSupportMargin(-SeparateAxisN);
+        v0 = cso.getLastSupportA();
+        v1 = cso.getLastSupportB();
+    }
+    bool FlgHit = false;
+    if (mEpsilon > SeparateAxis.lengthSq()) {
+        FlgHit = true;
+    }
+    if (FlgHit) {
+        if (pContact0 != nullptr || pContact1 != nullptr) {
+            MtCollisionEpa<CONVEX0, CONVEX1> epa(mEpaEpsilon);
+            MtContact contactA;
+            MtContact contactB;
+            const bool FlgRet = epa.getPenetrateDepth(cso, mSolver, contactA, contactB);
+            if (pContact0 != nullptr) {
+                *pContact0 = contactA;
+            }
+            if (pContact1 != nullptr) {
+                *pContact1 = contactB;
+            }
+            return FlgRet;
+        }
+        return true;
+    }
+    if (pContact0 != nullptr || pContact1 != nullptr) {
+        MtVector3 posA;
+        MtVector3 posB;
+        MtVector3 normalA;
+        MtVector3 normalB;
+        mSolver.getClosestPosRegistedSimplex(posA, posB, normalA, normalB, MtVector3::Zero, MtVector3::Zero);
+        if (pContact0 != nullptr) {
+            pContact0->initialize(posA, normalA.normalize(), normalA.length(), 0.0f, false);
+        }
+        if (pContact1 != nullptr) {
+            pContact1->initialize(posB, normalB.normalize(), normalB.length(), 0.0f, false);
+        }
+    }
+    return false;
+}
+
+template bool MtCollisionGjk::closest(const MtOBB&, const MtTriangle&, MtContact*, MtContact*);
 

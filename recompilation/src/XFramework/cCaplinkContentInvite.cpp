@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ContentInviteAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::ContentInviteReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ContentInviteReqCtx::getDTI() const {
-    return nCaplink::ContentInviteReqCtx::DTI;
+nCaplink::ContentInviteReqCtx::MyDTI nCaplink::ContentInviteReqCtx::DTI("ContentInviteReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
+
+MtObject* nCaplink::ContentInviteReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ContentInviteReqCtx;
 }
 
 void* nCaplink::ContentInviteReqCtx::operator new(size_t sz, u32 align) {
@@ -108,14 +108,6 @@ void nCaplink::ContentInviteReqCtx::request() {
     }
 }
 
-inline nCaplink::ContentInviteReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ContentInviteReqCtx::MyDTI nCaplink::ContentInviteReqCtx::DTI("ContentInviteReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
-
-MtObject* nCaplink::ContentInviteReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ContentInviteReqCtx;
-}
-
 void nCaplink::ContentInviteReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -151,5 +143,13 @@ void nCaplink::ContentInviteReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ContentInviteReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ContentInviteReqCtx::getDTI() const {
+    return nCaplink::ContentInviteReqCtx::DTI;
+}
+
+void nCaplink::ContentInviteAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

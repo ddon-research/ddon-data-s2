@@ -1,13 +1,13 @@
 {
-  "golden": "golden/040-t1889",
+  "golden": "golden/040-t1925",
   "notes": "stripped",
-  "run": "output_2026-12-26_024_merge1889",
+  "run": "output_2026-12-28_024_merge1925",
   "verification": {
-    "date": "2026-12-26",
+    "date": "2026-12-28",
     "elf_sha256": "4236f598acc8f15893181455ed195e39dfa4dbfda4eeda8b56fcbd82312c63c0",
-    "generator_commit": "a1e1e290d36d61c610bdd8dae953e2f8d3ef813a",
-    "golden": "golden/040-t1889",
-    "golden_commit": "a1e1e290d36d61c610bdd8dae953e2f8d3ef813a",
+    "generator_commit": "64fb1670386b7f24394053985124b66468c8df45",
+    "golden": "golden/040-t1925",
+    "golden_commit": "bd9c06530fd69fae867b37db4bd9aec58a8aea1d",
     "routes": [
       {
         "compiler": "Clang 23.1.8 (C:/msys64/clang64/bin/clang++.exe)",
@@ -33,7 +33,7 @@
         "tests": null
       },
       {
-        "compiler": "Clang 23.1.7 (/usr/sbin/clang++)",
+        "compiler": null,
         "exit": 0,
         "route": "wsl",
         "tests": {

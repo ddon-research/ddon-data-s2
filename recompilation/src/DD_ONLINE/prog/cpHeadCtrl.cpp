@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpHeadCtrl::getDTI() const {
-    return cpHeadCtrl::DTI;
+inline cpHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpHeadCtrl::MyDTI cpHeadCtrl::DTI("cpHeadCtrl", &::cpComponent::DTI, 208ul, 0u, 0u);
+
+MtObject* cpHeadCtrl::MyDTI::newInstance() const {
+    return new (16u) cpHeadCtrl;
 }
 
 void* cpHeadCtrl::operator new(size_t sz, u32 align) {
@@ -105,22 +109,16 @@ cpHeadCtrl::~cpHeadCtrl() {
     }
 }
 
-void cpHeadCtrl::setup() {
-    this->cpComponent::setup();
+void cpHeadCtrl::setupComponentPtr() {
 }
 
-void cpHeadCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mTargetPos.x = offset.x + mTargetPos.x;
-    mTargetPos.y = offset.y + mTargetPos.y;
-    mTargetPos.z = offset.z + mTargetPos.z;
+void cpHeadCtrl::setup() {
+    this->cpComponent::setup();
 }
 
 void cpHeadCtrl::setOwner(MtObject* pOwner) {
     mpOwner = pOwner;
     mpModel = static_cast<uDDOModel*>(pOwner);
-}
-
-void cpHeadCtrl::setupComponentPtr() {
 }
 
 void cpHeadCtrl::initHeadCtrl() {
@@ -211,9 +209,85 @@ void cpHeadCtrl::initHeadCtrl() {
     }
 }
 
-__attribute__((weak)) void cpHeadCtrl::updateHeadCtrl() {
-    DDON_STUB("cpHeadCtrl::updateHeadCtrl")
-    /* stub */
+void cpHeadCtrl::setTargetPos(const MtVector3& pos) {
+    mTargetPos = pos;
+}
+
+void cpHeadCtrl::updateHeadCtrl() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    cHeadCtrl* pHeadCtrl = nullptr;
+    uCnsHeadCtrl* pCnsHeadCtrl = nullptr;
+    mEnable = mActive;
+    if (mpResource != nullptr) {
+        if ((mFlag & FLAG_DISABLE_SEQUENCE) == 0) {
+            bool mot_sync = false;
+            if (mpResource->mMotionSync != rHeadCtrl::MOT_SYNC_MANUAL) {
+                for (u32 i = 0; i < mpModel->getBlendNum(); i++) {
+                    u32 seq = mpModel->getMotion(static_cast<MOT_TYPE>(i))->getSequence(mpResource->mSeqPage);
+                    if ((seq & (1 << mpResource->mSeqNo)) != 0) {
+                        mot_sync = true;
+                        break;
+                    }
+                }
+                switch (mpResource->mMotionSync) {
+                case rHeadCtrl::MOT_SYNC_ON_SEQUENCE:
+                    if (mot_sync) {
+                        mEnable = true;
+                    } else {
+                        mEnable = false;
+                    }
+                    break;
+                case rHeadCtrl::MOT_SYNC_OFF_SEQUENCE:
+                    if (mot_sync) {
+                        mEnable = false;
+                    } else {
+                        mEnable = true;
+                    }
+                    break;
+                default:
+                    break;
+                }
+            }
+        }
+        if (!mActive) {
+            mEnable = false;
+        }
+        for (u32 i = 0; i < mpResource->getDataNum(); i++) {
+            pHeadCtrl = mpResource->getData(i);
+            pCnsHeadCtrl = nullptr;
+            if (i < mCnsHeadCtrlArray.length()) {
+                pCnsHeadCtrl = mCnsHeadCtrlArray.at(i);
+            }
+            if (pCnsHeadCtrl != nullptr && pHeadCtrl != nullptr) {
+                pCnsHeadCtrl->mAngleBlend = pHeadCtrl->mAngleBlend;
+                pCnsHeadCtrl->mPitchBlend = pHeadCtrl->mPitchBlend;
+                pCnsHeadCtrl->mLeftLimit = pHeadCtrl->mAngleLimit.x * 0.017453294f;
+                pCnsHeadCtrl->mRightLimit = -(pHeadCtrl->mAngleLimit.y * 0.017453294f);
+                pCnsHeadCtrl->mUpperLimit = -(pHeadCtrl->mPitchLimit.x * 0.017453294f);
+                pCnsHeadCtrl->mLowerLimit = pHeadCtrl->mPitchLimit.y * 0.017453294f;
+                pCnsHeadCtrl->mLocal = pHeadCtrl->mLocal;
+                pCnsHeadCtrl->mLocalAxis = pHeadCtrl->mLocalAxis;
+            }
+        }
+        mAngleYMax = mpResource->mBaseAngleLimit.x * 0.017453294f;
+        mAngleYMin = -(mpResource->mBaseAngleLimit.y * 0.017453294f);
+        mPitchMin = -(mpResource->mBasePitchLimit.x * 0.017453294f);
+        mPitchMax = mpResource->mBasePitchLimit.y * 0.017453294f;
+        adjustYaw();
+        adjustPitch();
+        if (mTgtAngleY * mTgtAngleY < 1.1920929e-07f &&
+            mAngleY * mAngleY < 1.1920929e-07f &&
+            mTgtPitch * mTgtPitch < 1.1920929e-07f &&
+            mPitch * mPitch < 1.1920929e-07f) {
+            mIsSleep = true;
+        } else {
+            mIsSleep = false;
+        }
+    } else {
+        mIsSleep = true;
+    }
 }
 
 void cpHeadCtrl::adjustYaw() {
@@ -298,9 +372,53 @@ void cpHeadCtrl::adjustYaw() {
     }
 }
 
-__attribute__((weak)) void cpHeadCtrl::adjustPitch() {
-    DDON_STUB("cpHeadCtrl::adjustPitch")
-    /* stub */
+void cpHeadCtrl::adjustPitch() {
+    if (mpResource == nullptr) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    MtMatrix PMat;
+    PMat = mpModel->getWorldMatrix(-1);
+    if (mpResource->mBaseJntNo != -1) {
+        uModel::Joint* pJnt = mpModel->getJointFromNo(mpResource->mBaseJntNo);
+        if (pJnt != nullptr) {
+            PMat.m[3] = pJnt->mWmat.m[3];
+        }
+    }
+    MtVector3 dir = mTargetPos - PMat.pos();
+    MtVector3 dir_xz = dir;
+    dir_xz.y = 0.0f;
+    f32 len = dir_xz.length();
+    mTgtPitch = -atan2(dir.y, len);
+    if (!mEnable) {
+        mTgtPitch = 0.0f;
+    }
+    f32 speed = mpResource->mPitchSpeed * 0.0174532942f * mPitchSpeedRate;
+    if (mTgtPitch > mPitch) {
+        mPitch += speed * mpModel->getDeltaTime();
+        if (mPitch >= mTgtPitch) {
+            mPitch = mTgtPitch;
+        }
+        if (mPitch >= mPitchMax) {
+            mPitch = mPitchMax;
+        }
+    } else if (mTgtPitch <= mPitch) {
+        mPitch -= speed * mpModel->getDeltaTime();
+        if (mPitch <= mTgtPitch) {
+            mPitch = mTgtPitch;
+        }
+        if (mPitch <= mPitchMin) {
+            mPitch = mPitchMin;
+        }
+    }
+}
+
+void cpHeadCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mTargetPos.x = offset.x + mTargetPos.x;
+    mTargetPos.y = offset.y + mTargetPos.y;
+    mTargetPos.z = offset.z + mTargetPos.z;
 }
 
 void cpHeadCtrl::setResource(rHeadCtrl* pRes) {
@@ -315,16 +433,8 @@ void cpHeadCtrl::setResource(rHeadCtrl* pRes) {
     initHeadCtrl();
 }
 
-void cpHeadCtrl::setTargetPos(const MtVector3& pos) {
-    mTargetPos = pos;
-}
-
-inline cpHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpHeadCtrl::MyDTI cpHeadCtrl::DTI("cpHeadCtrl", &::cpComponent::DTI, 208ul, 0u, 0u);
-
-MtObject* cpHeadCtrl::MyDTI::newInstance() const {
-    return new (16u) cpHeadCtrl;
+const MtDTI& cpHeadCtrl::getDTI() const {
+    return cpHeadCtrl::DTI;
 }
 
 template MtTypedArray<uCnsHeadCtrl>::~MtTypedArray();

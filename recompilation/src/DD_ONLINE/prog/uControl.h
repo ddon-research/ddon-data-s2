@@ -24,6 +24,7 @@ class cContextInstance;
 class cContextInterface;
 class cCycle01QuestManager;
 class cEmActNmlTraceMove;
+class cFSMEvent;
 class cFSMUnit;
 class cGroupParam;
 class cLayoutSetEnemy;
@@ -56,6 +57,7 @@ class uControlNpc;
 class uDDOModel;
 class uEnemy;
 class uGUIGaugeNpcBase;
+class uGUIMap;
 class uNpc;
 class uPlayer;
 class uStageRevivalPawn;
@@ -81,6 +83,7 @@ class uControl : public cUnit
     friend class cAction;
     friend class cCycle01QuestManager;
     friend class cEmActNmlTraceMove;
+    friend class cFSMEvent;
     friend class cFSMUnit;
     friend class cLayoutSetEnemy;
     friend class cLayoutSetNpc;
@@ -105,6 +108,7 @@ class uControl : public cUnit
     friend class uControlNpc;
     friend class uEnemy;
     friend class uGUIGaugeNpcBase;
+    friend class uGUIMap;
     friend class uNpc;
     friend class uPlayer;
     friend class uStageRevivalPawn;
@@ -451,8 +455,24 @@ inline const nLayout::stLayoutID uControl::getLayoutId() const {
     return mLayout.mLayoutId;
 }
 
+__attribute__((used)) inline s32 uControl::getNpcId() {
+    return this->mNpcId;
+}
+
+inline u32 uControl::getPriorityNo() const {
+    return mPriorityNo;
+}
+
 inline const nLayout::stSplitID uControl::getSplitId() const {
     return mLayout.mSplitId;
+}
+
+inline bool uControl::isArcLoadStart() {
+    return this->mArcLoadMgr.isArcLoad();
+}
+
+inline bool uControl::isCommunicate() {
+    return mIsCommunicate;
 }
 
 inline bool uControl::isInForceDispTime() {
@@ -463,17 +483,85 @@ inline void* uControl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uControl::DTI)->memAlloc(sz, align, ::uControl::DTI.getID());
 }
 
+inline void uControl::reconnectModel(uDDOModel* pModel) {
+    disconnectModel(false);
+    connectModel(pModel);
+}
+
+inline void uControl::setBloodEnemy(bool flag) {
+    mIsBloodEnemy = flag;
+}
+
 inline void uControl::setContextInst(cContextInstance* pContextInst) {
     mpContextInst = pContextInst;
     mContextInterface.setContextInstance(pContextInst);
+}
+
+inline void uControl::setCtrlType(u8 ctrlType) {
+    mCtrlType = ctrlType;
+}
+
+inline void uControl::setDispEnable(bool Disp) {
+    mIsDisp = Disp;
 }
 
 inline void uControl::setForcePeriodic(nNetMsgData::nCtrl::NET_MSG_ID msgId) {
     mForcePeriodic = msgId;
 }
 
+inline void uControl::setIsAdvantageBgm(bool flag) {
+    mIsAdvantageBgm = flag;
+}
+
+inline void uControl::setIsCommunicate(bool f) {
+    mIsCommunicate = f;
+}
+
+inline void uControl::setLayoutId(const nLayout::stLayoutID& layoutID) {
+    mLayout.setLayoutId(layoutID);
+}
+
+inline void uControl::setLoadPriority(u32 Priority) {
+    mLoadPriority = Priority;
+}
+
+inline void uControl::setNamedParamsId(u32 id) {
+    mNamedParamsId = id;
+}
+
+inline void uControl::setOwner(uDDOModel* pOwner) {
+    this->mpModel = pOwner;
+}
+
+inline void uControl::setPriorityNo(u32 PriorityNo) {
+    mPriorityNo = PriorityNo;
+}
+
+inline void uControl::setQuestId(u32 QuestId) {
+    mLayout.setQuestId(QuestId);
+    cContextInterface::setQuestId(mpContextInst, nullptr, QuestId);
+}
+
 inline void uControl::setSetDir(f32 dir) {
     mSetDir = dir;
+}
+
+inline void uControl::setSetNo(s32 no) {
+    mLayout.setSetNo(no);
+}
+
+inline void uControl::setSplitId(const nLayout::stSplitID& splitID) {
+    mLayout.setSplitId(splitID);
+}
+
+inline void uControl::setUnitInfo(u32 Gitk, u32 UniqueId, u32 UnitId) {
+    mGitk = Gitk;
+    mUniqueId = UniqueId;
+    mUnitId = UnitId;
+}
+
+inline void uControl::setUnitMove(bool flag) {
+    mUnitMove = flag;
 }
 
 inline void uControl::operator delete(void* p_addr) {

@@ -42,94 +42,111 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCamExParamLock::getDTI() const {
-    return cCamExParamLock::DTI;
-}
-
-void* cCamExParamLock::operator new(size_t sz, u32 align) {
-    return cCamExParamLock::getAllocator()->memAlloc(sz, align, cCamExParamLock::DTI.getID());
-}
-
 inline void cCamExParamLock::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cCamExParamLock::DTI)->memFree(p_addr);
-}
-
-void cCamExParamLock::createProperty(MtPropertyList& s) {
-    createPropertyCommon(s);
-    createPropertyCameraTarget(s);
-    createPropertyCoord(s);
-    createPropertyInterporate(s);
-    createPropertyCtrl(s);
-    createPropertyChangeInterporate(s);
-    createPropertyAdjust(s);
-    createPropertyEx(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetType", reinterpret_cast<s32*>(&mTargetType), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetGroup", &mTargetGroup, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetId", &mTargetId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetJoint", &mTargetJoint, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetOffset", &mTargetOffset, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOptionFlag", &mOptionFlag, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOffsetH", &mOffsetH, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOffsetV", &mOffsetV, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMarginH", &mMarginH, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMarginV", &mMarginV, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAngLimitX", &mAngLimitX, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMarginChangeAngV", &mMarginChangeAngV, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMarginHLimit", &mMarginHLimit, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMarginInterTime", &mMarginInterTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLockOnPosMargin", &mLockOnPosMargin, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLockOnPosInterRate", &mLockOnPosInterRate, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "isTalkAdjust", &isTalkAdjust, 0u, 0u);
-}
-
-cCamImpBase* cCamExParamLock::createCamImpInstance(uCameraGame* pCamera) const {
-    cCamImpBase* pImp = new (16u) cCamImpLock;
-    pImp->setParam(this);
-    pImp->setUp(pCamera);
-    return pImp;
-}
-
-void cCamExParamLock::copy(const cCamExParam* pParam) {
-    this->cCamExParam::copy(pParam);
-    const cCamExParamLock* pParamLock = static_cast<const cCamExParamLock*>(pParam);
-    mTargetType = pParamLock->mTargetType;
-    mTargetGroup = pParamLock->mTargetGroup;
-    mTargetId = pParamLock->mTargetId;
-    mTargetJoint = pParamLock->mTargetJoint;
-    mTargetOffset = pParamLock->mTargetOffset;
-    mOptionFlag = pParamLock->mOptionFlag;
-    mOffsetH = pParamLock->mOffsetH;
-    mOffsetV = pParamLock->mOffsetV;
-    mMarginH = pParamLock->mMarginH;
-    mMarginV = pParamLock->mMarginV;
-    mAngLimitX = pParamLock->mAngLimitX;
-    mMarginChangeAngV = pParamLock->mMarginChangeAngV;
-    mMarginHLimit = pParamLock->mMarginHLimit;
-    mMarginInterTime = pParamLock->mMarginInterTime;
-    mLockOnPosMargin = pParamLock->mLockOnPosMargin;
-    mLockOnPosInterRate = pParamLock->mLockOnPosInterRate;
-    isTalkAdjust = pParamLock->isTalkAdjust;
 }
 
 inline cCamExParamLock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCamExParamLock::MyDTI cCamExParamLock::DTI("cCamExParamLock", &::cCamExParam::DTI, 592ul, 0u, 0u);
 
+inline cCamImpLock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCamImpLock::MyDTI cCamImpLock::DTI("cCamImpLock", &::cCamImpBase::DTI, 352ul, 0u, 0u);
+
 MtObject* cCamExParamLock::MyDTI::newInstance() const {
     return new (16u) cCamExParamLock;
 }
 
-const MtDTI& cCamImpLock::getDTI() const {
-    return cCamImpLock::DTI;
+void* cCamExParamLock::operator new(size_t sz, u32 align) {
+    return cCamExParamLock::getAllocator()->memAlloc(sz, align, cCamExParamLock::DTI.getID());
+}
+
+MtObject* cCamImpLock::MyDTI::newInstance() const {
+    return new (16u) cCamImpLock;
 }
 
 cCamImpLock::~cCamImpLock() {
     return;
 }
 
-__attribute__((weak)) void cCamImpLock::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
-    DDON_STUB("cCamImpLock::initSub")
-    /* stub */
+void cCamImpLock::createProperty(MtPropertyList& s) {
+}
+
+void cCamImpLock::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
+    mpParamLock = static_cast<const cCamExParamLock*>(getParam());
+    mRevWait = 0.0f;
+    mIdealRotX = mIdealRotY = 0.0f;
+    mInterLockX.initialize(0.0f, 0.0f, 0.1f);
+    mInterLockY.initialize(0.0f, 0.0f, 0.25f);
+    calcTargetPos();
+    mLockOnPosInit = mLockOnPos;
+    mInitLock = false;
+    mInterLockPos.initialize(mLockOnPos, MtVector3::Zero, mpParamLock->mLockOnPosInterRate);
+    moveSub(cameraPos, targetPos, angX, angY);
+    initInterParam(mpParamLock->mInterCamRate, mpParamLock->mMarginAdjPow);
+}
+
+void cCamImpLock::calcTargetPos() {
+    switch (mpParamLock->mTargetType) {
+    case nCameraGame::TARGET_TYPE_PLAYER:
+        if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
+            mLockOnPos = mpParamLock->mTargetOffset.transformNormal(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(-1));
+            mLockOnPos += MtVector3(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(mpParamLock->mTargetJoint).m[3]);
+        }
+        return;
+    case nCameraGame::TARGET_TYPE_WORLD:
+        mLockOnPos = mpParamLock->mTargetOffset;
+        return;
+    case nCameraGame::TARGET_TYPE_REQ_OWNER:
+        if (mpC->getCameraReqOwner() != nullptr) {
+            uDDOModel* pTarget = const_cast<uDDOModel*>(mpC->getCameraReqOwner());
+            mLockOnPos = mpParamLock->mTargetOffset.transformNormal(pTarget->getWorldMatrix(-1));
+            mLockOnPos += MtVector3(pTarget->getWorldMatrix(mpParamLock->mTargetJoint).m[3]);
+            return;
+        }
+        break;
+    case nCameraGame::TARGET_TYPE_SET_OM: {
+        u32 uniqueId = nLayout::createUniqueID(nLayout::U_OM, mpParamLock->mTargetGroup, mpParamLock->mTargetId, sGame::getInstance()->getStageNo());
+        uBaseModel* pTarget = sOmManager::getInstance()->getLayoutUnit(uniqueId);
+        if (pTarget != nullptr) {
+            mLockOnPos = mpParamLock->mTargetOffset.transform(pTarget->getWorldMatrix(0));
+            return;
+        }
+        break;
+    }
+    case nCameraGame::TARGET_TYPE_SET_EM: {
+        nLayout::stLayoutID layoutID(sGame::getInstance()->getStageNo(), mpParamLock->mTargetGroup);
+        uBaseModel* pTarget = sEnemyManager::getInstance()->sUnitManager::getLayoutUnit(layoutID, mpParamLock->mTargetId);
+        if (pTarget != nullptr) {
+            mLockOnPos = mpParamLock->mTargetOffset.transformNormal(pTarget->getWorldMatrix(0));
+            mLockOnPos += MtVector3(pTarget->getWorldMatrix(mpParamLock->mTargetJoint).m[3]);
+            return;
+        }
+        break;
+    }
+    case nCameraGame::TARGET_TYPE_SET_NPC: {
+        nLayout::stLayoutID layoutID(sGame::getInstance()->getStageNo(), mpParamLock->mTargetGroup);
+        uDDOModel* pTarget = static_cast<uDDOModel*>(sNpcManager::getInstance()->sUnitManager::getLayoutUnit(layoutID, mpParamLock->mTargetId));
+        if (pTarget != nullptr) {
+            mLockOnPos = mpParamLock->mTargetOffset.transformNormal(pTarget->getWorldMatrix(-1));
+            mLockOnPos += MtVector3(pTarget->getWorldMatrix(mpParamLock->mTargetJoint).m[3]);
+            return;
+        }
+        break;
+    }
+    case nCameraGame::TARGET_TYPE_PL_EX:
+        mLockOnPos = sPlayerManager::getInstance()->getMyPlayer()->getCameraExPos();
+        return;
+    default:
+        break;
+    }
+    if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
+        mLockOnPos = mpParamLock->mTargetOffset.transform(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(-1));
+    } else {
+        mLockOnPos = MtVector3::Zero;
+    }
+    mIsActEnd = true;
 }
 
 void cCamImpLock::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
@@ -294,13 +311,6 @@ void cCamImpLock::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVector
 void cCamImpLock::finalSub() {
 }
 
-nCameraGame::CAMERA_TYPE cCamImpLock::getType() const {
-    return nCameraGame::TYPE_LOCK;
-}
-
-void cCamImpLock::createProperty(MtPropertyList& s) {
-}
-
 void cCamImpLock::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
     mLockOnPos.x = offset.x + mLockOnPos.x;
     mLockOnPos.y = offset.y + mLockOnPos.y;
@@ -313,73 +323,72 @@ void cCamImpLock::applyWorldOffset(const MtVector3& offset, const MtVector3& abs
     mInterLockPos.mNow.z = offset.z + mInterLockPos.mNow.z;
 }
 
-void cCamImpLock::calcTargetPos() {
-    switch (mpParamLock->mTargetType) {
-    case nCameraGame::TARGET_TYPE_PLAYER:
-        if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
-            mLockOnPos = mpParamLock->mTargetOffset.transformNormal(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(-1));
-            mLockOnPos += MtVector3(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(mpParamLock->mTargetJoint).m[3]);
-        }
-        return;
-    case nCameraGame::TARGET_TYPE_WORLD:
-        mLockOnPos = mpParamLock->mTargetOffset;
-        return;
-    case nCameraGame::TARGET_TYPE_REQ_OWNER:
-        if (mpC->getCameraReqOwner() != nullptr) {
-            uDDOModel* pTarget = const_cast<uDDOModel*>(mpC->getCameraReqOwner());
-            mLockOnPos = mpParamLock->mTargetOffset.transformNormal(pTarget->getWorldMatrix(-1));
-            mLockOnPos += MtVector3(pTarget->getWorldMatrix(mpParamLock->mTargetJoint).m[3]);
-            return;
-        }
-        break;
-    case nCameraGame::TARGET_TYPE_SET_OM: {
-        u32 uniqueId = nLayout::createUniqueID(nLayout::U_OM, mpParamLock->mTargetGroup, mpParamLock->mTargetId, sGame::getInstance()->getStageNo());
-        uBaseModel* pTarget = sOmManager::getInstance()->getLayoutUnit(uniqueId);
-        if (pTarget != nullptr) {
-            mLockOnPos = mpParamLock->mTargetOffset.transform(pTarget->getWorldMatrix(0));
-            return;
-        }
-        break;
-    }
-    case nCameraGame::TARGET_TYPE_SET_EM: {
-        nLayout::stLayoutID layoutID(sGame::getInstance()->getStageNo(), mpParamLock->mTargetGroup);
-        uBaseModel* pTarget = sEnemyManager::getInstance()->sUnitManager::getLayoutUnit(layoutID, mpParamLock->mTargetId);
-        if (pTarget != nullptr) {
-            mLockOnPos = mpParamLock->mTargetOffset.transformNormal(pTarget->getWorldMatrix(0));
-            mLockOnPos += MtVector3(pTarget->getWorldMatrix(mpParamLock->mTargetJoint).m[3]);
-            return;
-        }
-        break;
-    }
-    case nCameraGame::TARGET_TYPE_SET_NPC: {
-        nLayout::stLayoutID layoutID(sGame::getInstance()->getStageNo(), mpParamLock->mTargetGroup);
-        uDDOModel* pTarget = static_cast<uDDOModel*>(sNpcManager::getInstance()->sUnitManager::getLayoutUnit(layoutID, mpParamLock->mTargetId));
-        if (pTarget != nullptr) {
-            mLockOnPos = mpParamLock->mTargetOffset.transformNormal(pTarget->getWorldMatrix(-1));
-            mLockOnPos += MtVector3(pTarget->getWorldMatrix(mpParamLock->mTargetJoint).m[3]);
-            return;
-        }
-        break;
-    }
-    case nCameraGame::TARGET_TYPE_PL_EX:
-        mLockOnPos = sPlayerManager::getInstance()->getMyPlayer()->getCameraExPos();
-        return;
-    default:
-        break;
-    }
-    if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
-        mLockOnPos = mpParamLock->mTargetOffset.transform(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(-1));
-    } else {
-        mLockOnPos = MtVector3::Zero;
-    }
-    mIsActEnd = true;
+const MtDTI& cCamImpLock::getDTI() const {
+    return cCamImpLock::DTI;
 }
 
-inline cCamImpLock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+nCameraGame::CAMERA_TYPE cCamImpLock::getType() const {
+    return nCameraGame::TYPE_LOCK;
+}
 
-cCamImpLock::MyDTI cCamImpLock::DTI("cCamImpLock", &::cCamImpBase::DTI, 352ul, 0u, 0u);
+void cCamExParamLock::createProperty(MtPropertyList& s) {
+    createPropertyCommon(s);
+    createPropertyCameraTarget(s);
+    createPropertyCoord(s);
+    createPropertyInterporate(s);
+    createPropertyCtrl(s);
+    createPropertyChangeInterporate(s);
+    createPropertyAdjust(s);
+    createPropertyEx(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetType", reinterpret_cast<s32*>(&mTargetType), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetGroup", &mTargetGroup, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetId", &mTargetId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetJoint", &mTargetJoint, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetOffset", &mTargetOffset, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOptionFlag", &mOptionFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOffsetH", &mOffsetH, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOffsetV", &mOffsetV, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMarginH", &mMarginH, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMarginV", &mMarginV, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAngLimitX", &mAngLimitX, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMarginChangeAngV", &mMarginChangeAngV, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMarginHLimit", &mMarginHLimit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMarginInterTime", &mMarginInterTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLockOnPosMargin", &mLockOnPosMargin, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLockOnPosInterRate", &mLockOnPosInterRate, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "isTalkAdjust", &isTalkAdjust, 0u, 0u);
+}
 
-MtObject* cCamImpLock::MyDTI::newInstance() const {
-    return new (16u) cCamImpLock;
+const MtDTI& cCamExParamLock::getDTI() const {
+    return cCamExParamLock::DTI;
+}
+
+cCamImpBase* cCamExParamLock::createCamImpInstance(uCameraGame* pCamera) const {
+    cCamImpBase* pImp = new (16u) cCamImpLock;
+    pImp->setParam(this);
+    pImp->setUp(pCamera);
+    return pImp;
+}
+
+void cCamExParamLock::copy(const cCamExParam* pParam) {
+    this->cCamExParam::copy(pParam);
+    const cCamExParamLock* pParamLock = static_cast<const cCamExParamLock*>(pParam);
+    mTargetType = pParamLock->mTargetType;
+    mTargetGroup = pParamLock->mTargetGroup;
+    mTargetId = pParamLock->mTargetId;
+    mTargetJoint = pParamLock->mTargetJoint;
+    mTargetOffset = pParamLock->mTargetOffset;
+    mOptionFlag = pParamLock->mOptionFlag;
+    mOffsetH = pParamLock->mOffsetH;
+    mOffsetV = pParamLock->mOffsetV;
+    mMarginH = pParamLock->mMarginH;
+    mMarginV = pParamLock->mMarginV;
+    mAngLimitX = pParamLock->mAngLimitX;
+    mMarginChangeAngV = pParamLock->mMarginChangeAngV;
+    mMarginHLimit = pParamLock->mMarginHLimit;
+    mMarginInterTime = pParamLock->mMarginInterTime;
+    mLockOnPosMargin = pParamLock->mLockOnPosMargin;
+    mLockOnPosInterRate = pParamLock->mLockOnPosInterRate;
+    isTalkAdjust = pParamLock->isTalkAdjust;
 }
 

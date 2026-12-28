@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetwork::SessionDriver::getDTI() const {
-    return nNetwork::SessionDriver::DTI;
+inline nNetwork::SessionDriver::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::SessionDriver::MyDTI nNetwork::SessionDriver::DTI("nNetwork::SessionDriver", &::MtObject::DTI, 1744ul, 0u, 0u);
+
+MtObject* nNetwork::SessionDriver::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::SessionDriver;
 }
 
 nNetwork::SessionDriver::SessionDriver() : mBinaryPtr(mBinary) {
@@ -62,6 +66,27 @@ MtUI* nNetwork::SessionDriver::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
+void nNetwork::SessionDriver::setup(nNetwork::Session* parent) {
+    mpParent = parent;
+    mReceiver.mpObject = static_cast<MtObject*>(this);
+    mReceiver.mpCallback = &::nNetwork::SessionDriver::receiveCore;
+    parent->mCallback.set(1, static_cast<nNetwork::ReceiverBase*>(&mReceiver), false, true);
+}
+
+void nNetwork::SessionDriver::receiveCore(s32 route_index, const void* pbuf, u32 length) {
+    mpDriver->onNtcP2pReceive(route_index, pbuf, static_cast<s32>(length));
+}
+
+void nNetwork::SessionDriver::removeDriver() {
+    if (mpDriver != nullptr) {
+        delete mpDriver;
+        mpDriver = nullptr;
+    }
+    mDrop = false;
+    mFinal = false;
+    mState = 0;
+}
+
 void nNetwork::SessionDriver::move() {
     if (mpDriver != nullptr) {
         if (mCanHost != mCanHostOld) {
@@ -85,23 +110,6 @@ void nNetwork::SessionDriver::move() {
     }
 }
 
-void nNetwork::SessionDriver::setup(nNetwork::Session* parent) {
-    mpParent = parent;
-    mReceiver.mpObject = static_cast<MtObject*>(this);
-    mReceiver.mpCallback = &::nNetwork::SessionDriver::receiveCore;
-    parent->mCallback.set(1, static_cast<nNetwork::ReceiverBase*>(&mReceiver), false, true);
-}
-
-void nNetwork::SessionDriver::removeDriver() {
-    if (mpDriver != nullptr) {
-        delete mpDriver;
-        mpDriver = nullptr;
-    }
-    mDrop = false;
-    mFinal = false;
-    mState = 0;
-}
-
 bool nNetwork::SessionDriver::tryFinal() {
     if (mpDriver == nullptr) {
         return false;
@@ -120,16 +128,6 @@ bool nNetwork::SessionDriver::tryFinal() {
     mpParent->mpDatabase->mAttribute &= ~1u;
     mState = 6;
     return true;
-}
-
-bool nNetwork::SessionDriver::tryAbort() {
-    if (mpDriver != nullptr) {
-        if (mCoreSeq != 0) {
-            mpDriver->abortRequest(mCoreSeq);
-            return true;
-        }
-    }
-    return false;
 }
 
 void nNetwork::SessionDriver::onNtcDestruct() {
@@ -320,16 +318,18 @@ void nNetwork::SessionDriver::onAnsEnd(u32 req_seq) {
     mpParent->onGameEnd();
 }
 
-void nNetwork::SessionDriver::receiveCore(s32 route_index, const void* pbuf, u32 length) {
-    mpDriver->onNtcP2pReceive(route_index, pbuf, static_cast<s32>(length));
+bool nNetwork::SessionDriver::tryAbort() {
+    if (mpDriver != nullptr) {
+        if (mCoreSeq != 0) {
+            mpDriver->abortRequest(mCoreSeq);
+            return true;
+        }
+    }
+    return false;
 }
 
-inline nNetwork::SessionDriver::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::SessionDriver::MyDTI nNetwork::SessionDriver::DTI("nNetwork::SessionDriver", &::MtObject::DTI, 1744ul, 0u, 0u);
-
-MtObject* nNetwork::SessionDriver::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::SessionDriver;
+const MtDTI& nNetwork::SessionDriver::getDTI() const {
+    return nNetwork::SessionDriver::DTI;
 }
 
 template void nNetwork::Receiver<nNetwork::SessionDriver>::receive(int, const void*, unsigned int);

@@ -349,9 +349,58 @@ void nPhysics::System::detect_pair() {
     mStackMemory.pop(mQuantizeAABB[0].OutputQuantizationRigidBodyAABB);
 }
 
-__attribute__((weak)) void nPhysics::System::detect_collision_with_scroll() {
-    DDON_STUB("nPhysics::System::detect_collision_with_scroll")
-    /* stub */
+void nPhysics::System::detect_collision_with_scroll() {
+    u32 num_thread = 0;
+    mDetectCollisionWithScroll[0].OutputNumNewPair = 0;
+    const u32 num_rigid_body_per_thread = (((mNumRigidBody + mNumUseTask - 1) / mNumUseTask) + 3) & ~3;
+    const u32 num_new_pair_space_per_thread = (((mMaxContactPair * 2 - mNumNewPair) / mNumUseTask) + 3) & ~3;
+    u32 start = 0;
+    for (u32 i = 0; i < mNumUseTask; i++) {
+        nPhysics::IoSPU::DETECT_COLLISION_WITH_SCROLL& io = mDetectCollisionWithScroll[i];
+        io.NumBatch = mNumRigidBody - start < num_rigid_body_per_thread ? mNumRigidBody - start : num_rigid_body_per_thread;
+        if (io.NumBatch == 0) {
+            break;
+        }
+        io.StartBatch = start;
+        io.AddressRigidBodyAABB = mSetupRigidBody[0].OutputRigidBodyAABB + start;
+        io.OutputGroundLayerRigidBodyID = mGroundLayerRigidBodyID + start;
+        io.OutputNewPair = mTemporaryContactPair + mNumNewPair + i * num_new_pair_space_per_thread;
+        io.AddressRigidBodyShapes = mTransformedRigidBodyShapes;
+        io.AddressRigidBodyData = mCurrentRigidBodyData;
+        io.AddressRigidBodyScrollContactInfo = mDetectCollisionWithScroll[0].AddressRigidBodyScrollContactInfo;
+        io.AddressCollisionInformation = mCollisionInformation;
+        io.MaxRigidBody = mMaxRigidBody;
+        start += io.NumBatch;
+        num_thread++;
+    }
+    sCollision::getInstance()->lockSystem();
+    execute_same_job(static_cast<MT_MFUNC32>(&nPhysics::System::detect_collision_with_scroll_function), num_thread);
+    sCollision::getInstance()->unlockSystem();
+    mNumGroundLayerRigidBody = mDetectCollisionWithScroll[0].OutputNumNewPair;
+    for (u32 i = 0; i < mNumGroundLayerRigidBody; i++) {
+        const u32 id = mGroundLayerRigidBodyID[i];
+        mRigidBodyStatus[id].add_state(nPhysics::RIGID_BODY_STATUS::STATE_SCROLL);
+    }
+    mNumNewPair += mDetectCollisionWithScroll[0].OutputNumNewPair;
+    for (u32 i = 1; i < num_thread; i++) {
+        nPhysics::SORTED_PAIR* current_store_new_pair = mTemporaryContactPair + mNumNewPair;
+        nPhysics::SORTED_PAIR* current_load_new_pair = mDetectCollisionWithScroll[i].OutputNewPair;
+        for (u32 j = 0; j < mDetectCollisionWithScroll[i].OutputNumNewPair; j++) {
+            current_store_new_pair[j] = current_load_new_pair[j];
+        }
+        u32* current_store_ground_layer_rigid_body_id = mGroundLayerRigidBodyID + mNumGroundLayerRigidBody;
+        u32* current_load_ground_layer_rigid_body_id = mDetectCollisionWithScroll[i].OutputGroundLayerRigidBodyID;
+        for (u32 j = 0; j < mDetectCollisionWithScroll[i].OutputNumNewPair; j++) {
+            const u32 id = current_load_ground_layer_rigid_body_id[j];
+            current_store_ground_layer_rigid_body_id[j] = id;
+            mRigidBodyStatus[id].add_state(nPhysics::RIGID_BODY_STATUS::STATE_SCROLL);
+        }
+        mNumGroundLayerRigidBody += mDetectCollisionWithScroll[i].OutputNumNewPair;
+        mNumNewPair += mDetectCollisionWithScroll[i].OutputNumNewPair;
+    }
+    if (mNumNewPair >= mMaxContactPair) {
+        mNumNewPair = mMaxContactPair;
+    }
 }
 
 void nPhysics::System::merge_pair() {
@@ -515,8 +564,66 @@ __attribute__((weak)) void nPhysics::System::solve_constraint() {
     /* stub */
 }
 
-__attribute__((weak)) void nPhysics::System::update_rigid_body() {
-    DDON_STUB("nPhysics::System::update_rigid_body")
-    /* stub */
+void nPhysics::System::update_rigid_body() {
+    nPhysics::UPDATE_RIGID_BODY_CONFIG config;
+    config.setLinearExtraDamping(mLinearExtraDamping);
+    config.setLinearExtraDampingRange2(mLinearExtraDampingRange2);
+    config.setAngularExtraDamping(mAngularExtraDamping);
+    config.setAngularExtraDampingRange2(mAngularExtraDampingRange2);
+    config.setLinearSleepRange2(mLinearSleepRange2);
+    config.setAngularSleepRange2(mAngularSleepRange2);
+    config.setWakeupPosition(mWakeupPosition);
+    config.setWakeupRotation(mWakeupRotation);
+    u32 num_use_task = 0;
+    for (u32 start = 0, i = 0; i < mNumUseTask; i++) {
+        if (mNumRigidBodyPerTask[i] == 0) {
+            break;
+        }
+        nPhysics::IoSPU::UPDATE_RIGID_BODY &io = mUpdateRigidBody[i];
+        io.AddressRigidBodyData = mCurrentRigidBodyData;
+        io.AddressDeltaVelocity = mSolveConstraint[0].AddressDeltaVelocity;
+        io.AddressRigidBodyInformation = mRigidBodyInformation;
+        io.AddressRigidBodyStatus = mRigidBodyStatus;
+        io.AddressRigidBodyID = mProcessRigidBodyID;
+        io.AddressRigidBodyLayer = mRigidBodyLayer;
+        io.AddressProfiler = nullptr;
+        io.StartBatch = start;
+        io.NumBatch = mNumRigidBodyPerTask[i];
+        io.MaxRigidBody = mMaxRigidBody + 1;
+        io.Config = config;
+        io.AddressIslandIndexOfRigidBody = mIslandIndexOfRigidBody;
+        io.AddressIslandStatus = mIslandStatus[i];
+        num_use_task++;
+        start += mNumRigidBodyPerTask[i];
+    }
+    execute_same_job(static_cast<MT_MFUNC32>(&nPhysics::System::update_rigid_body_function), num_use_task);
+    for (u32 i = 1; i < num_use_task; i++) {
+        for (u32 j = 0; j < mCalculateIsland.OutputNumIsland; j++) {
+            mIslandStatus[0][j] |= mIslandStatus[i][j];
+        }
+    }
+    for (u32 i = 0; i < mCalculateIsland.OutputNumIsland; i++) {
+        mIsland[i].mStatus &= ~nPhysics::ISLAND::STATE_SLEEP;
+        if (!(mIslandStatus[0][i] & nPhysics::ISLAND::STATE_ACTIVE)) {
+            if (mIsland[i].mAggressiveSleepCount < mSleepStartCount) {
+                mIsland[i].mAggressiveSleepCount++;
+            } else {
+                mIsland[i].mStatus |= nPhysics::ISLAND::STATE_SLEEP;
+            }
+        }
+    }
+    for (u32 i = 0; i < mNumRigidBody; i++) {
+        const u32 rigid_body_id = mRigidBodyID.get_valid_id_top()[i];
+        const u32 island_index = static_cast<u8>(mIslandIndexOfRigidBody[rigid_body_id]);
+        if (island_index == 0xff) {
+            const nPhysics::RIGID_BODY_INFORMATION &information = mRigidBodyInformation[rigid_body_id];
+            if (information.AggressiveSleepCount < mSleepStartCount) {
+                continue;
+            }
+        } else if (!(mIsland[island_index].mStatus & nPhysics::ISLAND::STATE_SLEEP)) {
+            continue;
+        }
+        mRigidBodyInstance[rigid_body_id].sleepSystem();
+    }
 }
 

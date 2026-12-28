@@ -8,11 +8,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdCustomReqInfo::getDTI() const {
-    return cOcdCustomReqInfo::DTI;
+inline cOcdCustomReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOcdCustomReqInfo::MyDTI cOcdCustomReqInfo::DTI("cOcdCustomReqInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cOcdCustomReqInfo::MyDTI::newInstance() const {
+    return new (16u) cOcdCustomReqInfo;
 }
 
 cOcdCustomReqInfo::cOcdCustomReqInfo() {
+    mActiveTime = -1.0f;
+    mImmuneBoostLv = nObjCondition::IMMUNE_BOOST_LV_INVALID;
+    mPriority = -20000;
+    mIsRequest = false;
+}
+
+void cOcdCustomReqInfo::clear() {
     mActiveTime = -1.0f;
     mImmuneBoostLv = nObjCondition::IMMUNE_BOOST_LV_INVALID;
     mPriority = -20000;
@@ -24,18 +35,7 @@ void cOcdCustomReqInfo::copy(const cOcdCustomReqInfo& src) {
     mImmuneBoostLv = src.mImmuneBoostLv;
 }
 
-void cOcdCustomReqInfo::clear() {
-    mActiveTime = -1.0f;
-    mImmuneBoostLv = nObjCondition::IMMUNE_BOOST_LV_INVALID;
-    mPriority = -20000;
-    mIsRequest = false;
-}
-
-inline cOcdCustomReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOcdCustomReqInfo::MyDTI cOcdCustomReqInfo::DTI("cOcdCustomReqInfo", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cOcdCustomReqInfo::MyDTI::newInstance() const {
-    return new (16u) cOcdCustomReqInfo;
+const MtDTI& cOcdCustomReqInfo::getDTI() const {
+    return cOcdCustomReqInfo::DTI;
 }
 

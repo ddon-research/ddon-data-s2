@@ -19,40 +19,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateJobChange::getDTI() const {
-    return cTalkStateJobChange::DTI;
-}
-
-void* cTalkStateJobChange::operator new(size_t sz, u32 align) {
-    return cTalkStateJobChange::getAllocator()->memAlloc(sz, align, cTalkStateJobChange::DTI.getID());
-}
-
-nTalk::TALK_STATE cTalkStateJobChange::getState() const {
-    return nTalk::TALK_STATE_JOB_CHANGE;
-}
-
-MtObject* cTalkStateJobChange::MyDTI::newInstance() const {
+MtObject* cTalkStateSkillShop::MyDTI::newInstance() const {
     return nullptr;
-}
-
-const MtDTI& cTalkStateSkillAbility::getDTI() const {
-    return cTalkStateSkillAbility::DTI;
-}
-
-void* cTalkStateSkillAbility::operator new(size_t sz, u32 align) {
-    return cTalkStateSkillAbility::getAllocator()->memAlloc(sz, align, cTalkStateSkillAbility::DTI.getID());
-}
-
-nTalk::TALK_STATE cTalkStateSkillAbility::getState() const {
-    return nTalk::TALK_STATE_SKILL_ABILITY;
-}
-
-MtObject* cTalkStateSkillAbility::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-const MtDTI& cTalkStateSkillShop::getDTI() const {
-    return cTalkStateSkillShop::DTI;
 }
 
 void cTalkStateSkillShop::initialize() {
@@ -101,8 +69,40 @@ cTalkStateSkillShop::~cTalkStateSkillShop() {
 void cTalkStateSkillShop::createProperty(MtPropertyList& s) {
 }
 
-MtObject* cTalkStateSkillShop::MyDTI::newInstance() const {
+MtObject* cTalkStateJobChange::MyDTI::newInstance() const {
     return nullptr;
+}
+
+void* cTalkStateJobChange::operator new(size_t sz, u32 align) {
+    return cTalkStateJobChange::getAllocator()->memAlloc(sz, align, cTalkStateJobChange::DTI.getID());
+}
+
+nTalk::TALK_STATE cTalkStateJobChange::getState() const {
+    return nTalk::TALK_STATE_JOB_CHANGE;
+}
+
+MtObject* cTalkStateSkillAbility::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+void* cTalkStateSkillAbility::operator new(size_t sz, u32 align) {
+    return cTalkStateSkillAbility::getAllocator()->memAlloc(sz, align, cTalkStateSkillAbility::DTI.getID());
+}
+
+nTalk::TALK_STATE cTalkStateSkillAbility::getState() const {
+    return nTalk::TALK_STATE_SKILL_ABILITY;
+}
+
+const MtDTI& cTalkStateSkillShop::getDTI() const {
+    return cTalkStateSkillShop::DTI;
+}
+
+const MtDTI& cTalkStateJobChange::getDTI() const {
+    return cTalkStateJobChange::DTI;
+}
+
+const MtDTI& cTalkStateSkillAbility::getDTI() const {
+    return cTalkStateSkillAbility::DTI;
 }
 
 inline cTalkStateSkillShop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

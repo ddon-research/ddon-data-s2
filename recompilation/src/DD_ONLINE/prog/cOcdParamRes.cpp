@@ -10,36 +10,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdImmuneParamRes::getDTI() const {
-    return cOcdImmuneParamRes::DTI;
-}
-
-void* cOcdImmuneParamRes::operator new[](size_t sz, u32 align) {
-    return cOcdImmuneParamRes::getAllocator()->memAlloc(sz, align, cOcdImmuneParamRes::DTI.getID());
-}
-
-void cOcdImmuneParamRes::operator delete[](void* p_addr) {
-    cOcdImmuneParamRes::getAllocator()->memFree(p_addr);
-}
-
-cOcdImmuneParamRes::cOcdImmuneParamRes() {
-    mOcdUID = 0;
-    mImmuneRate = 1.1f;
-    mImmuneNum = 5;
-}
-
-void cOcdImmuneParamRes::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "異常名称", &mOcdUID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "免疫力補正値", &mImmuneRate, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "補正回数", &mImmuneNum, 0u, 0u);
-}
-
-MtObject* cOcdImmuneParamRes::MyDTI::newInstance() const {
-    return new (16u) cOcdImmuneParamRes;
-}
-
-const MtDTI& cOcdStatusParamRes::getDTI() const {
-    return cOcdStatusParamRes::DTI;
+MtObject* cOcdStatusParamRes::MyDTI::newInstance() const {
+    return new (16u) cOcdStatusParamRes;
 }
 
 void* cOcdStatusParamRes::operator new[](size_t sz, u32 align) {
@@ -48,6 +20,18 @@ void* cOcdStatusParamRes::operator new[](size_t sz, u32 align) {
 
 void cOcdStatusParamRes::operator delete[](void* p_addr) {
     cOcdStatusParamRes::getAllocator()->memFree(p_addr);
+}
+
+MtObject* cOcdImmuneParamRes::MyDTI::newInstance() const {
+    return new (16u) cOcdImmuneParamRes;
+}
+
+void* cOcdImmuneParamRes::operator new[](size_t sz, u32 align) {
+    return cOcdImmuneParamRes::getAllocator()->memAlloc(sz, align, cOcdImmuneParamRes::DTI.getID());
+}
+
+void cOcdImmuneParamRes::operator delete[](void* p_addr) {
+    cOcdImmuneParamRes::getAllocator()->memFree(p_addr);
 }
 
 cOcdStatusParamRes::cOcdStatusParamRes() {
@@ -65,6 +49,63 @@ cOcdStatusParamRes::cOcdStatusParamRes() {
     mFreeParam0CheatCheck = 0.0f;
     mFreeParam1 = 0.0f;
     mFreeParam1CheatCheck = 0.0f;
+}
+
+void cOcdStatusParamRes::setEndurance(f32 endurance) {
+    mEndurance = endurance;
+    mEnduranceCheatCheck = endurance;
+}
+
+void cOcdStatusParamRes::setActiveTime(f32 ActiveTime) {
+    mActiveTime = ActiveTime;
+    mActiveTimeCheatCheck = ActiveTime;
+}
+
+void cOcdStatusParamRes::setCureValue(f32 CureValue) {
+    mCureValue = CureValue;
+    mCureValueCheatCheck = CureValue;
+}
+
+void cOcdStatusParamRes::setFreeParam0(f32 FreeParam0) {
+    mFreeParam0 = FreeParam0;
+    mFreeParam0CheatCheck = FreeParam0;
+}
+
+void cOcdStatusParamRes::setFreeParam1(f32 FreeParam1) {
+    mFreeParam1 = FreeParam1;
+    mFreeParam1CheatCheck = FreeParam1;
+}
+
+void cOcdStatusParamRes::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "異常名称", &mOcdUID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "異常有無", &mIsEffective, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "耐性値", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getEndurance), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setEndurance), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "時間経過で治る", &mIsTimeRecover, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "有効時間", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getActiveTime), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setActiveTime), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "回復待機時間", &mCureWaitTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "回復量", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getCureValue), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setCureValue), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "汎用パラメータ0", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getFreeParam0), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setFreeParam0), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "汎用パラメータ1", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getFreeParam1), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setFreeParam1), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+f32 cOcdStatusParamRes::getEndurance() const {
+    return mEndurance;
+}
+
+f32 cOcdStatusParamRes::getActiveTime() const {
+    return mActiveTime;
+}
+
+f32 cOcdStatusParamRes::getCureValue() const {
+    return mCureValue;
+}
+
+f32 cOcdStatusParamRes::getFreeParam0() const {
+    return mFreeParam0;
+}
+
+f32 cOcdStatusParamRes::getFreeParam1() const {
+    return mFreeParam1;
 }
 
 void cOcdStatusParamRes::copyParam(const cOcdStatusParamRes& param) {
@@ -115,61 +156,16 @@ void cOcdStatusParamRes::copyEffectiveParam(const cOcdStatusParamRes& param) {
     }
 }
 
-void cOcdStatusParamRes::createProperty(MtPropertyList& s) {
+cOcdImmuneParamRes::cOcdImmuneParamRes() {
+    mOcdUID = 0;
+    mImmuneRate = 1.1f;
+    mImmuneNum = 5;
+}
+
+void cOcdImmuneParamRes::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "異常名称", &mOcdUID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "異常有無", &mIsEffective, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "耐性値", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getEndurance), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setEndurance), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "時間経過で治る", &mIsTimeRecover, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "有効時間", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getActiveTime), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setActiveTime), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "回復待機時間", &mCureWaitTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "回復量", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getCureValue), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setCureValue), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "汎用パラメータ0", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getFreeParam0), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setFreeParam0), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "汎用パラメータ1", reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::getFreeParam1), reinterpret_cast<MT_MFUNC>(&::cOcdStatusParamRes::setFreeParam1), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-f32 cOcdStatusParamRes::getEndurance() const {
-    return mEndurance;
-}
-
-f32 cOcdStatusParamRes::getActiveTime() const {
-    return mActiveTime;
-}
-
-f32 cOcdStatusParamRes::getCureValue() const {
-    return mCureValue;
-}
-
-f32 cOcdStatusParamRes::getFreeParam0() const {
-    return mFreeParam0;
-}
-
-f32 cOcdStatusParamRes::getFreeParam1() const {
-    return mFreeParam1;
-}
-
-void cOcdStatusParamRes::setEndurance(f32 endurance) {
-    mEndurance = endurance;
-    mEnduranceCheatCheck = endurance;
-}
-
-void cOcdStatusParamRes::setActiveTime(f32 ActiveTime) {
-    mActiveTime = ActiveTime;
-    mActiveTimeCheatCheck = ActiveTime;
-}
-
-void cOcdStatusParamRes::setCureValue(f32 CureValue) {
-    mCureValue = CureValue;
-    mCureValueCheatCheck = CureValue;
-}
-
-void cOcdStatusParamRes::setFreeParam0(f32 FreeParam0) {
-    mFreeParam0 = FreeParam0;
-    mFreeParam0CheatCheck = FreeParam0;
-}
-
-void cOcdStatusParamRes::setFreeParam1(f32 FreeParam1) {
-    mFreeParam1 = FreeParam1;
-    mFreeParam1CheatCheck = FreeParam1;
+    s << MtProperty(static_cast<MtObject*>(this), "免疫力補正値", &mImmuneRate, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "補正回数", &mImmuneNum, 0u, 0u);
 }
 
 f32 cOcdStatusParamRes::getEnduranceCheatCheck() const {
@@ -192,8 +188,12 @@ f32 cOcdStatusParamRes::getFreeParam1CheatCheck() const {
     return mFreeParam1CheatCheck;
 }
 
-MtObject* cOcdStatusParamRes::MyDTI::newInstance() const {
-    return new (16u) cOcdStatusParamRes;
+const MtDTI& cOcdStatusParamRes::getDTI() const {
+    return cOcdStatusParamRes::DTI;
+}
+
+const MtDTI& cOcdImmuneParamRes::getDTI() const {
+    return cOcdImmuneParamRes::DTI;
 }
 
 inline cOcdStatusParamRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

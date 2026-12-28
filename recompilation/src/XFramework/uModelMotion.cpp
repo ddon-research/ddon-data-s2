@@ -23,51 +23,243 @@
 #define DDON_STUB(name)
 #endif
 
-void uModel::setMotionList(rMotionList* pmot, u32 bank) {
-    if (mpMotionList[bank] != nullptr) {
-        mpMotionList[bank]->release();
-        mpMotionList[bank] = nullptr;
-    }
-    if (pmot != nullptr) {
-        pmot->addRef();
-    }
-    mpMotionList[bank] = pmot;
-    for (u32 i = 0; i < mBlendNum; i++) {
-        if (((mMotion[i].mMotionNo >> 8) & 0xf) == bank) {
-            mMotion[i].mState = Motion::S_SETUP;
-        }
-    }
+inline uModel::Motion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uModel::Motion::MyDTI uModel::Motion::DTI("uModel::Motion", &::MtObject::DTI, 384ul, 0u, 0u);
+
+MtObject* uModel::Motion::MyDTI::newInstance() const {
+    return new (16u) Motion;
 }
 
-__attribute__((weak)) bool uModel::setMotionEx(u32 src, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
-    DDON_STUB("uModel::setMotionEx")
-    return {};
+uModel::Motion::Motion() {
+    setMotionNo(0xffffu);
+    mBlend = 1.0f;
+    mInterCount = 0.0f;
+    mInterFrame = 0.0f;
+    mInterRate = 0.0f;
+    mState = 0u;
+    mPrevState = 0u;
+    mAttr = 0u;
+    mFrame = 0.0f;
+    mPrevFrame = 0.0f;
+    mCarryFrame = 0.0f;
+    mSpeed = 1.0f;
+    mFrameMax = 0.0f;
+    mStartFrame = 0.0f;
+    mJoint = nullptr;
+    mPrevDeltaFrame = 1.0f;
+    mCarryQuat = MtQuaternion::Identity;
+    mCarryTrans = MtVector3::Zero;
+    memset(mpSeqInfo, 0, sizeof(mpSeqInfo));
+    memset(mSequence, 0, sizeof(mSequence));
+    memset(mPrevSequence, 0, sizeof(mPrevSequence));
+    mInterCurve = MtEaseCurve::Exponent;
+    memset(&mTransParam, 0, sizeof(mTransParam));
+    mKeyFrameNum = 0u;
+    mpKeyFrameInfo = nullptr;
+    mpKeyFrameData = nullptr;
 }
 
-void uModel::moveMotion() {
-    if (mpModel == nullptr || mBlendNum == 0) {
+void uModel::Motion::setMotionNo(u32 no) {
+    mMotionNo = static_cast<unsigned short>(no);
+    u16 t0 = mState;
+    mState = t0 | 2;
+    mInterCount = mInterFrame;
+    if (mInterCount == 0.0f) {
         return;
     }
-    const u32 blendNum = mBlendNum;
-    for (u32 i = 0; i != blendNum; i++) {
-        if (mMotion[i].mState & Motion::S_SETUP) {
-            setupMotion();
+    mState = t0 | 258;
+}
+
+static auto ddon_emit_0x01b637f0 __attribute__((used)) = &uModel::Motion::setSpeed;
+
+uModel::Motion::~Motion() {
+    MtMemoryAllocator::getAllocator(uModel::Motion::DTI)->memFree(static_cast<void*>(mJoint));
+}
+
+MtUI* uModel::Motion::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void uModel::Motion::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mMotionNo", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getMotionNo), reinterpret_cast<MT_MFUNC>(&::uModel::Motion::setMotionNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mMotionNoHex", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getMotionNo), reinterpret_cast<MT_MFUNC>(&::uModel::Motion::setMotionNo), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mFrame", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getPrevFrame), reinterpret_cast<MT_MFUNC>(&::uModel::Motion::setFrame), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mFrameMax", &mFrameMax, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mSpeed", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getSpeed), reinterpret_cast<MT_MFUNC>(&::uModel::Motion::setSpeed), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mBlend", &mBlend, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInterCount", &mInterCount, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInterFrame", &mInterFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLoopFrame", &mLoopFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mState", &mState, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAttr", &mAttr, 2048u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInterCurve", &mInterCurve, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSequence", &mSequence[0], 2080u, 4u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPrevSequence", &mPrevSequence[0], 2080u, 4u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "KeyFrameNum", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "HasKeyFrame", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::hasKeyFrame), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "KeyFrame", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrame), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "PrevKeyFrame", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getPrevKeyFrame), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U16, "KeyFrameWork", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameWork), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mPrevTrans", &mPrevTrans, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPrevQuat", &mPrevQuat, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBaseTrans", &mBaseTrans, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBaseQuat", &mBaseQuat, 1u, 0u);
+}
+
+static auto ddon_emit_0x01b63800 __attribute__((used)) = &uModel::Motion::getMotionNo;
+
+static auto ddon_emit_0x01b63810 __attribute__((used)) = &uModel::Motion::getPrevFrame;
+
+static auto ddon_emit_0x01b63820 __attribute__((used)) = &uModel::Motion::setFrame;
+
+static auto ddon_emit_0x01b63830 __attribute__((used)) = &uModel::Motion::getSpeed;
+
+static auto ddon_emit_0x01b63840 __attribute__((used)) = &uModel::Motion::getKeyFrameNum;
+
+bool uModel::Motion::hasKeyFrame(u32 idx) const {
+    if (idx < mKeyFrameNum) {
+        return mpKeyFrameInfo[idx].key_num != 0;
+    } else {
+        return false;
+    }
+}
+
+u32 uModel::Motion::getKeyFrame(u32 idx) const {
+    if (idx < mKeyFrameNum) {
+        return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mpKeyFrameData[idx]) + 4);
+    } else {
+        return 0;
+    }
+}
+
+u32 uModel::Motion::getPrevKeyFrame(u32 idx) const {
+    return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mpKeyFrameData[idx]) + 8);
+}
+
+u16 uModel::Motion::getKeyFrameWork(u32 idx) const {
+    if (idx < mKeyFrameNum) {
+        return static_cast<unsigned short>(mpKeyFrameInfo[idx].info >> 8);
+    } else {
+        return 0;
+    }
+}
+
+u32 uModel::Motion::calcSequence(u32 page, s32 minframe, s32 maxframe) {
+    nMotion::SEQUENCE_INFO* pinfo = mpSeqInfo[page];
+    if (pinfo == nullptr) {
+        return 0;
+    }
+    u32 dst = 0;
+    s32 frame = 0;
+    u32* psrc = pinfo->seq;
+    for (s32 i = 0; i < static_cast<s32>(pinfo->seq_num); ++i) {
+        u32 seq = psrc[i * 2];
+        s32 len = psrc[i * 2 + 1];
+        frame += len;
+        if (frame > minframe) {
+            dst |= seq;
+        }
+        if (frame > maxframe) {
             break;
         }
     }
-    u32 attr = 0;
-    for (u32 i = 0; i != blendNum; i++) {
-        attr |= mMotion[i].mAttr;
-    }
-    mMotionCalcFlag = (mMotionCalcFlag & 0xff000000) | (attr & 0x00ffffff);
-    mMotionCalcFlag |= mMotionInterpolateAttr & 0x00ffffff;
-    updateMotionParam();
-    updateFrame();
+    return dst;
 }
 
-__attribute__((weak)) void uModel::setBlendNum(u32 n) {
-    DDON_STUB("uModel::setBlendNum")
-    /* stub */
+bool uModel::Motion::isMotionEnd() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 10)) & 4) >> 2);
+}
+
+bool uModel::Motion::isMotionNextEnd() const {
+    return (mState & 5) != 0;
+}
+
+f32 uModel::Motion::getKeyFrameF32(u32 idx) const {
+    return mpKeyFrameData[idx].value_f32;
+}
+
+void uModel::Motion::calcKeyFrame(f32 frame) {
+    if (mpKeyFrameInfo == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < mKeyFrameNum; i++) {
+        nMotion::KEYFRAME_INFO& spi = mpKeyFrameInfo[i];
+        KeyFrameData& kfd = mpKeyFrameData[i];
+        if (spi.key_num == 0) {
+            kfd.value = 0;
+            continue;
+        }
+        if (spi.key_num == 1) {
+            kfd.value = spi.key[0].value;
+            continue;
+        }
+        const u32 lastIdx = spi.key_num - 1;
+        u32 keyIdx = kfd.index;
+        nMotion::KEYINFO_U32* curr;
+        nMotion::KEYINFO_U32* next;
+        curr = &spi.key[keyIdx];
+        if (curr->frame > frame) {
+            if (keyIdx == 0) {
+                kfd.value = curr->value;
+                continue;
+            }
+            keyIdx = 0;
+            curr = &spi.key[keyIdx];
+            if (curr->frame > frame) {
+                kfd.index = keyIdx;
+                kfd.value = curr->value;
+                continue;
+            }
+        } else if (keyIdx == lastIdx) {
+            kfd.value = curr->value;
+            continue;
+        }
+        next = &spi.key[keyIdx + 1];
+        while (next->frame < frame) {
+            keyIdx++;
+            if (keyIdx == lastIdx) {
+                break;
+            }
+            next++;
+        }
+        if (keyIdx == lastIdx) {
+            kfd.index = keyIdx;
+            kfd.value = next->value;
+            continue;
+        }
+        curr = &spi.key[keyIdx];
+        kfd.index = keyIdx;
+        f32 d;
+        switch (curr->curve) {
+        case 1:
+            d = (frame - curr->frame) / (next->frame - curr->frame);
+            switch (spi.type) {
+            case 0:
+                kfd.value_s32 = static_cast<s32>(d * (next->valS32 - curr->valS32)) + curr->valS32;
+                continue;
+            case 1:
+                kfd.value_f32 = d * (next->valF32 - curr->valF32) + curr->valF32;
+                continue;
+            }
+            break;
+        case 0:
+            kfd.value = curr->value;
+            continue;
+        case 2:
+            d = (frame - curr->frame) / (next->frame - curr->frame);
+            switch (spi.type) {
+            case 0:
+                kfd.value_s32 = curr->valS32 + static_cast<s32>((2 * curr->valS32 + curr->paramF[0] - 2 * next->valS32 + curr->paramF[1]) * d * d * d + (-3 * curr->valS32 + -2.0f * curr->paramF[0] + 3 * next->valS32 - curr->paramF[1]) * d * d + curr->paramF[0] * d);
+                continue;
+            case 1:
+                kfd.value_f32 = (2.0f * curr->valF32 + curr->paramF[0] - 2.0f * next->valF32 + curr->paramF[1]) * d * d * d + (-3.0f * curr->valF32 - 2.0f * curr->paramF[0] + 3.0f * next->valF32 - curr->paramF[1]) * d * d + curr->paramF[0] * d + curr->valF32;
+                continue;
+            }
+            break;
+        }
+        kfd.value = 0;
+    }
 }
 
 void uModel::interpolateMotion() {
@@ -92,8 +284,62 @@ void uModel::interpolateMotion() {
     }
 }
 
+bool uModel::isInterpolating() {
+    u32 v0_1 = mBlendNum;
+    bool b2_0;
+    if (v0_1 == 0) {
+        b2_0 = false;
+    } else {
+        for (unsigned int i0_2 = 0;;) {
+            if ((mMotion[i0_2].mState & 256) != 0) {
+                b2_0 = true;
+                return b2_0;
+            } else {
+                if ((i0_2 + 1u) < v0_1) {
+                    i0_2 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        b2_0 = false;
+    }
+    return b2_0;
+}
+
+void uModel::moveMotion() {
+    if (mpModel == nullptr || mBlendNum == 0) {
+        return;
+    }
+    const u32 blendNum = mBlendNum;
+    for (u32 i = 0; i != blendNum; i++) {
+        if (mMotion[i].mState & Motion::S_SETUP) {
+            setupMotion();
+            break;
+        }
+    }
+    u32 attr = 0;
+    for (u32 i = 0; i != blendNum; i++) {
+        attr |= mMotion[i].mAttr;
+    }
+    mMotionCalcFlag = (mMotionCalcFlag & 0xff000000) | (attr & 0x00ffffff);
+    mMotionCalcFlag |= mMotionInterpolateAttr & 0x00ffffff;
+    updateMotionParam();
+    updateFrame();
+}
+
+__attribute__((weak)) void uModel::setupMotion() {
+    DDON_STUB("uModel::setupMotion")
+    /* stub */
+}
+
 __attribute__((weak)) void uModel::updateMotionParam() {
     DDON_STUB("uModel::updateMotionParam")
+    /* stub */
+}
+
+__attribute__((weak)) void uModel::updateFrame() {
+    DDON_STUB("uModel::updateFrame")
     /* stub */
 }
 
@@ -441,27 +687,9 @@ __attribute__((weak)) void uModel::calcSymmetry(uModel::Joint* pJnt, MtVector3* 
     /* stub */
 }
 
-bool uModel::isInterpolating() {
-    u32 v0_1 = mBlendNum;
-    bool b2_0;
-    if (v0_1 == 0) {
-        b2_0 = false;
-    } else {
-        for (unsigned int i0_2 = 0;;) {
-            if ((mMotion[i0_2].mState & 256) != 0) {
-                b2_0 = true;
-                return b2_0;
-            } else {
-                if ((i0_2 + 1u) < v0_1) {
-                    i0_2 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-        b2_0 = false;
-    }
-    return b2_0;
+__attribute__((weak)) bool uModel::setMotionEx(u32 src, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
+    DDON_STUB("uModel::setMotionEx")
+    return {};
 }
 
 void uModel::updateMotionFrame() {
@@ -497,267 +725,99 @@ __attribute__((weak)) void uModel::updateMotionNullParam() {
     /* stub */
 }
 
-__attribute__((weak)) void uModel::updateMotionJointParam() {
-    DDON_STUB("uModel::updateMotionJointParam")
-    /* stub */
-}
-
 __attribute__((weak)) void uModel::updateMotionJointParamEx() {
     DDON_STUB("uModel::updateMotionJointParamEx")
     /* stub */
 }
 
-__attribute__((weak)) void uModel::updateFrame() {
-    DDON_STUB("uModel::updateFrame")
-    /* stub */
+void uModel::updateMotionJointParam() {
+    const u32 MOTION_ROOT = 1;
+    const u32 MOTION_BASE = 2;
+    u32 baseMot = MOTION_ROOT;
+    
+    const MtMatrix* lmat = mpModel->mLmat;
+    const u32 blendNum = mBlendNum;
+    const u32 jntnum = mJointNum;
+    
+    uModel::Motion* pmot = mMotion;
+    for (u32 j = 0; j < blendNum; j++, pmot++) {
+        if (pmot->getMotionNo() == 0xffff) {
+            continue;
+        }
+        if (pmot->getAttr() & Motion::A_BASE_MOT) {
+            baseMot |= MOTION_BASE;
+        }
+        const f32 frame = pmot->mNowFrame;
+        const f32 blend = pmot->getBlendRate();
+        const bool isAdd = (pmot->getAttr() & Motion::A_ADD_BLEND) != 0;
+        const bool isInitIdentiy = isJointInitIdentity() | isAdd;
+    
+        uModel::Joint* pwk = mJoint;
+        uModel::MJOINT_WORK* mjw = pmot->mJoint;
+        for (u32 i = 0; i < jntnum; i++, pwk++, mjw++) {
+            if (pwk->getAttr() & Joint::A_DISABLE_MOTION) {
+                continue;
+            }
+            _mm_prefetch(reinterpret_cast<const char*>(pwk), _MM_HINT_T0);
+            _mm_prefetch(reinterpret_cast<const char*>(pwk), _MM_HINT_T0);
+            if (baseMot != MOTION_ROOT) {
+                if ((mjw->mState & MJS_USE_MASK) == 0) {
+                    continue;
+                }
+            }
+            nMotion::MPARAM_WORK* pqp = &mjw->mQuatParam;
+            nMotion::MPARAM_WORK* ptp = &mjw->mTransParam;
+            _mm_prefetch(reinterpret_cast<const char*>(pqp), _MM_HINT_T0);
+            _mm_prefetch(reinterpret_cast<const char*>(ptp), _MM_HINT_T0);
+    
+            const MtQuaternion quat = (pqp->pparam != nullptr) ? MtQuaternion(nMotion::calcMotionKey(pqp, frame))
+                                    : (isInitIdentiy ? MtQuaternion::Identity : MtQuaternion(lmat[i]));
+            const MtVector3 trans = (ptp->pparam != nullptr) ? MtVector3(nMotion::calcMotionKey(ptp, frame))
+                                  : (isInitIdentiy ? MtVector3::Zero : pwk->mOffset);
+    
+            if (baseMot != 0) {
+                pwk->mQuat = quat;
+                pwk->mScale = MtVector3::One;
+                pwk->mTrans = trans;
+            } else {
+                const f32 qrate = blend * pqp->weight;
+                const f32 trate = blend * ptp->weight;
+                if (isAdd) {
+                    pwk->mQuat *= MtQuaternion::lerp(MtQuaternion::Identity, quat, qrate);
+                    pwk->mTrans += trans * trate;
+                } else {
+                    pwk->mQuat = MtQuaternion::lerp(pwk->mQuat, quat, qrate);
+                    pwk->mTrans = MtVector3::lerp(pwk->mTrans, trans, trate);
+                }
+            }
+        }
+        baseMot = 0;
+    }
 }
 
-__attribute__((weak)) void uModel::setupMotion() {
-    DDON_STUB("uModel::setupMotion")
+void uModel::setMotionList(rMotionList* pmot, u32 bank) {
+    if (mpMotionList[bank] != nullptr) {
+        mpMotionList[bank]->release();
+        mpMotionList[bank] = nullptr;
+    }
+    if (pmot != nullptr) {
+        pmot->addRef();
+    }
+    mpMotionList[bank] = pmot;
+    for (u32 i = 0; i < mBlendNum; i++) {
+        if (((mMotion[i].mMotionNo >> 8) & 0xf) == bank) {
+            mMotion[i].mState = Motion::S_SETUP;
+        }
+    }
+}
+
+__attribute__((weak)) void uModel::setBlendNum(u32 n) {
+    DDON_STUB("uModel::setBlendNum")
     /* stub */
 }
 
 const MtDTI& uModel::Motion::getDTI() const {
     return uModel::Motion::DTI;
-}
-
-uModel::Motion::Motion() {
-    setMotionNo(0xffffu);
-    mBlend = 1.0f;
-    mInterCount = 0.0f;
-    mInterFrame = 0.0f;
-    mInterRate = 0.0f;
-    mState = 0u;
-    mPrevState = 0u;
-    mAttr = 0u;
-    mFrame = 0.0f;
-    mPrevFrame = 0.0f;
-    mCarryFrame = 0.0f;
-    mSpeed = 1.0f;
-    mFrameMax = 0.0f;
-    mStartFrame = 0.0f;
-    mJoint = nullptr;
-    mPrevDeltaFrame = 1.0f;
-    mCarryQuat = MtQuaternion::Identity;
-    mCarryTrans = MtVector3::Zero;
-    memset(mpSeqInfo, 0, sizeof(mpSeqInfo));
-    memset(mSequence, 0, sizeof(mSequence));
-    memset(mPrevSequence, 0, sizeof(mPrevSequence));
-    mInterCurve = MtEaseCurve::Exponent;
-    memset(&mTransParam, 0, sizeof(mTransParam));
-    mKeyFrameNum = 0u;
-    mpKeyFrameInfo = nullptr;
-    mpKeyFrameData = nullptr;
-}
-
-uModel::Motion::~Motion() {
-    MtMemoryAllocator::getAllocator(uModel::Motion::DTI)->memFree(static_cast<void*>(mJoint));
-}
-
-MtUI* uModel::Motion::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void uModel::Motion::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mMotionNo", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getMotionNo), reinterpret_cast<MT_MFUNC>(&::uModel::Motion::setMotionNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mMotionNoHex", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getMotionNo), reinterpret_cast<MT_MFUNC>(&::uModel::Motion::setMotionNo), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mFrame", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getPrevFrame), reinterpret_cast<MT_MFUNC>(&::uModel::Motion::setFrame), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mFrameMax", &mFrameMax, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mSpeed", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getSpeed), reinterpret_cast<MT_MFUNC>(&::uModel::Motion::setSpeed), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mBlend", &mBlend, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mInterCount", &mInterCount, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mInterFrame", &mInterFrame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLoopFrame", &mLoopFrame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mState", &mState, 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAttr", &mAttr, 2048u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mInterCurve", &mInterCurve, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSequence", &mSequence[0], 2080u, 4u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPrevSequence", &mPrevSequence[0], 2080u, 4u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "KeyFrameNum", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "HasKeyFrame", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::hasKeyFrame), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "KeyFrame", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrame), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "PrevKeyFrame", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getPrevKeyFrame), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U16, "KeyFrameWork", reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameWork), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::uModel::Motion::getKeyFrameNum), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mPrevTrans", &mPrevTrans, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPrevQuat", &mPrevQuat, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBaseTrans", &mBaseTrans, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBaseQuat", &mBaseQuat, 1u, 0u);
-}
-
-void uModel::Motion::setMotionNo(u32 no) {
-    mMotionNo = static_cast<unsigned short>(no);
-    u16 t0 = mState;
-    mState = t0 | 2;
-    mInterCount = mInterFrame;
-    if (mInterCount == 0.0f) {
-        return;
-    }
-    mState = t0 | 258;
-}
-
-static auto ddon_emit_0x01b63800 __attribute__((used)) = &uModel::Motion::getMotionNo;
-
-static auto ddon_emit_0x01b63820 __attribute__((used)) = &uModel::Motion::setFrame;
-
-static auto ddon_emit_0x01b63810 __attribute__((used)) = &uModel::Motion::getPrevFrame;
-
-bool uModel::Motion::isMotionEnd() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 10)) & 4) >> 2);
-}
-
-bool uModel::Motion::isMotionNextEnd() const {
-    return (mState & 5) != 0;
-}
-
-static auto ddon_emit_0x01b63830 __attribute__((used)) = &uModel::Motion::getSpeed;
-
-static auto ddon_emit_0x01b637f0 __attribute__((used)) = &uModel::Motion::setSpeed;
-
-u32 uModel::Motion::calcSequence(u32 page, s32 minframe, s32 maxframe) {
-    nMotion::SEQUENCE_INFO* pinfo = mpSeqInfo[page];
-    if (pinfo == nullptr) {
-        return 0;
-    }
-    u32 dst = 0;
-    s32 frame = 0;
-    u32* psrc = pinfo->seq;
-    for (s32 i = 0; i < static_cast<s32>(pinfo->seq_num); ++i) {
-        u32 seq = psrc[i * 2];
-        s32 len = psrc[i * 2 + 1];
-        frame += len;
-        if (frame > minframe) {
-            dst |= seq;
-        }
-        if (frame > maxframe) {
-            break;
-        }
-    }
-    return dst;
-}
-
-static auto ddon_emit_0x01b63840 __attribute__((used)) = &uModel::Motion::getKeyFrameNum;
-
-bool uModel::Motion::hasKeyFrame(u32 idx) const {
-    if (idx < mKeyFrameNum) {
-        return mpKeyFrameInfo[idx].key_num != 0;
-    } else {
-        return false;
-    }
-}
-
-u16 uModel::Motion::getKeyFrameWork(u32 idx) const {
-    if (idx < mKeyFrameNum) {
-        return static_cast<unsigned short>(mpKeyFrameInfo[idx].info >> 8);
-    } else {
-        return 0;
-    }
-}
-
-u32 uModel::Motion::getKeyFrame(u32 idx) const {
-    if (idx < mKeyFrameNum) {
-        return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mpKeyFrameData[idx]) + 4);
-    } else {
-        return 0;
-    }
-}
-
-u32 uModel::Motion::getPrevKeyFrame(u32 idx) const {
-    return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mpKeyFrameData[idx]) + 8);
-}
-
-f32 uModel::Motion::getKeyFrameF32(u32 idx) const {
-    return mpKeyFrameData[idx].value_f32;
-}
-
-void uModel::Motion::calcKeyFrame(f32 frame) {
-    if (mpKeyFrameInfo == nullptr) {
-        return;
-    }
-    for (u32 i = 0; i < mKeyFrameNum; i++) {
-        nMotion::KEYFRAME_INFO& spi = mpKeyFrameInfo[i];
-        KeyFrameData& kfd = mpKeyFrameData[i];
-        if (spi.key_num == 0) {
-            kfd.value = 0;
-            continue;
-        }
-        if (spi.key_num == 1) {
-            kfd.value = spi.key[0].value;
-            continue;
-        }
-        const u32 lastIdx = spi.key_num - 1;
-        u32 keyIdx = kfd.index;
-        nMotion::KEYINFO_U32* curr;
-        nMotion::KEYINFO_U32* next;
-        curr = &spi.key[keyIdx];
-        if (curr->frame > frame) {
-            if (keyIdx == 0) {
-                kfd.value = curr->value;
-                continue;
-            }
-            keyIdx = 0;
-            curr = &spi.key[keyIdx];
-            if (curr->frame > frame) {
-                kfd.index = keyIdx;
-                kfd.value = curr->value;
-                continue;
-            }
-        } else if (keyIdx == lastIdx) {
-            kfd.value = curr->value;
-            continue;
-        }
-        next = &spi.key[keyIdx + 1];
-        while (next->frame < frame) {
-            keyIdx++;
-            if (keyIdx == lastIdx) {
-                break;
-            }
-            next++;
-        }
-        if (keyIdx == lastIdx) {
-            kfd.index = keyIdx;
-            kfd.value = next->value;
-            continue;
-        }
-        curr = &spi.key[keyIdx];
-        kfd.index = keyIdx;
-        f32 d;
-        switch (curr->curve) {
-        case 1:
-            d = (frame - curr->frame) / (next->frame - curr->frame);
-            switch (spi.type) {
-            case 0:
-                kfd.value_s32 = static_cast<s32>(d * (next->valS32 - curr->valS32)) + curr->valS32;
-                continue;
-            case 1:
-                kfd.value_f32 = d * (next->valF32 - curr->valF32) + curr->valF32;
-                continue;
-            }
-            break;
-        case 0:
-            kfd.value = curr->value;
-            continue;
-        case 2:
-            d = (frame - curr->frame) / (next->frame - curr->frame);
-            switch (spi.type) {
-            case 0:
-                kfd.value_s32 = curr->valS32 + static_cast<s32>((2 * curr->valS32 + curr->paramF[0] - 2 * next->valS32 + curr->paramF[1]) * d * d * d + (-3 * curr->valS32 + -2.0f * curr->paramF[0] + 3 * next->valS32 - curr->paramF[1]) * d * d + curr->paramF[0] * d);
-                continue;
-            case 1:
-                kfd.value_f32 = (2.0f * curr->valF32 + curr->paramF[0] - 2.0f * next->valF32 + curr->paramF[1]) * d * d * d + (-3.0f * curr->valF32 - 2.0f * curr->paramF[0] + 3.0f * next->valF32 - curr->paramF[1]) * d * d + curr->paramF[0] * d + curr->valF32;
-                continue;
-            }
-            break;
-        }
-        kfd.value = 0;
-    }
-}
-
-inline uModel::Motion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uModel::Motion::MyDTI uModel::Motion::DTI("uModel::Motion", &::MtObject::DTI, 384ul, 0u, 0u);
-
-MtObject* uModel::Motion::MyDTI::newInstance() const {
-    return new (16u) Motion;
 }
 
 inline void* uModel::Motion::operator new(size_t sz, u32 align) {

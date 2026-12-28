@@ -93,6 +93,16 @@ inline void* rPlPartsInfo::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s16 rPlPartsInfo::getPartsID(s32 parts, s32 index) {
+    s16* pParts = mpHeader->parts;
+    pParts += pParts[parts];
+    return pParts[index];
+}
+
+inline s32 rPlPartsInfo::getPartsNum() {
+    return mpHeader->parts_num;
+}
+
 inline MtAllocator* rPlPartsInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::rPlPartsInfo::DTI);
 }

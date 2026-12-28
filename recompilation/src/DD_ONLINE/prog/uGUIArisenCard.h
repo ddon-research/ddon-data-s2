@@ -686,7 +686,118 @@ inline void* uGUIArisenCard::cScrollHistoryInfoList::operator new(size_t sz, voi
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sContextManager.h"
 #include "uGUIPopDetail01.h"
+#include "uGUIPopSkillInfo.h"
+
+inline u32 uGUIArisenCard::getIconPos() {
+    s32 pos = mControls.getCurrentChildPos(MGR_ID_EQUIP_H);
+    if (mControls.getCurrentPos(MGR_ID_EQUIP_H) == EQUIP_CURSOR_R) {
+        pos += EQICON_L_NUM;
+    }
+    return pos;
+}
+
+inline const cContextInstHm* uGUIArisenCard::getPartyContext(const cContextInstHm* pContext) {
+    return sContextManager::getInstance()->getContextPartyPlayer(cContextInterface::getRawCharacterId(pContext), cContextInterface::getPawnId(pContext));
+}
+
+inline s32 uGUIArisenCard::getPawnValueFromType(const cCharacterData::stCardPawnTotalValue& PawnValue, u32 Type) {
+    for (u32 idx = 0; idx < PawnValue.mValues.size(); idx++) {
+        if (PawnValue.mValues[idx].mType == Type) {
+            return static_cast<s32>(idx);
+        }
+    }
+    return -1;
+}
+
+inline void uGUIArisenCard::initSkillAbility() {
+    mSKABControls.addControl(cGUIControlMgr::KIND_HLIST, 0, 0, 3, 0);
+    mSKABControls.setEvent(0, &uGUIArisenCard::evCtrlSKABMoveLR, nGUIExt::TRG_LEFT, static_cast<MtObject*>(nullptr));
+    mSKABControls.setEvent(0, &uGUIArisenCard::evCtrlSKABMoveLR, nGUIExt::TRG_RIGHT, static_cast<MtObject*>(nullptr));
+    mSKABControls.offChildPosTransfar();
+    cControl* pctrl = mSKABControls.getControl(0);
+    if (pctrl != nullptr) {
+        pctrl->setTrgLoop(false);
+    }
+}
+
+inline bool uGUIArisenCard::isEffectiveSkill(u32 SkillId) {
+    return SkillId != nHuman::CUSTOM_SKILL_ID_NONE;
+}
+
+inline void uGUIArisenCard::offDispSkillDetail() {
+    if (mpSkillDetail != nullptr) {
+        mpSkillDetail->setDraw(false);
+    }
+}
+
+inline void uGUIArisenCard::setAchievement(u32 Uid, u32 Index) {
+    updateAchievementDisp(Uid, Index, true, false);
+}
+
+inline void uGUIArisenCard::setChangeBG(u32 BgNo) {
+    updateBGDisp(BgNo, true, false);
+}
+
+inline void uGUIArisenCard::setExit() {
+    if (mIsUpdateEditData) {
+        if (mIsPlayer) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSaveArisenCardData(mEditData);
+        } else {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSavePawnCardData(mPawnId, mEditData, mPawnComment);
+        }
+    }
+    if (mpCtrl != nullptr) {
+        mpCtrl->setFocus(false);
+    }
+    end();
+}
+
+inline void uGUIArisenCard::setJobIcon(u32 JobId, u32 JobLv, cGUIInstAnimation* pIcon, cGUIObjMessage* pLv) {
+    // unproven
+    if (pIcon) { pIcon->setCurrentFrame(static_cast<f32>(JobId - 1), true); }
+    MtString str;
+    str.format("%d", JobLv);
+    if (pLv) { setObjectMessage(pLv, str, 0, false); }
+}
+
+inline void uGUIArisenCard::updateBtnGuide() {
+    u32 bit = 0;
+    if (mIsEditEnable && mNowPage == TAB_PROFILE) {
+        bit |= AC_EDIT;
+    }
+    if (mpItemDetail != nullptr && mpItemDetail->isDraw() && static_cast<s32>(mpItemDetail->mRefPageDot.getDispPageNum()) > 1) {
+        bit |= AC_ITEM_DETAIL;
+    }
+    mGuide.setDispBit(bit);
+    mGuide.update();
+}
+
+inline void uGUIArisenCard::updateEmotionDisp(u16 EmotionNo, u32 FrameNo, bool IsSave, bool IsInit) {
+    if (mEditData.m_usMotionID == EmotionNo && mEditData.m_unMotionFrameNo == FrameNo && !IsInit) {
+        return;
+    }
+    if (IsSave) {
+        mIsUpdateEditData = true;
+        mEditData.m_usMotionID = EmotionNo;
+        mEditData.m_unMotionFrameNo = FrameNo;
+    } else if (IsInit) {
+        mEditData.m_usMotionID = EmotionNo;
+        mEditData.m_unMotionFrameNo = FrameNo;
+    }
+    setMotion(EmotionNo, FrameNo, 0.0f);
+}
+
+inline void uGUIArisenCard::updateEquipIcon() {
+    for (u32 idx = 0; idx < EQICON_NUM; ++idx) {
+        mIcon[idx].update();
+    }
+}
+
+inline cGUIInstAnimation* uGUIArisenCard::cScrollHistoryDispList::getInstance() {
+    return static_cast<cGUIInstAnimation*>(mpInstPointerTarget);
+}
 
 inline uGUIArisenCard::cScrollHistoryInfoList::cScrollHistoryInfoList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mType(0), mIndex(0), mTime(0) {
 }

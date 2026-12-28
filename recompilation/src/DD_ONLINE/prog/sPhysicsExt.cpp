@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sPhysicsExt::getDTI() const {
-    return sPhysicsExt::DTI;
+inline sPhysicsExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sPhysicsExt::MyDTI sPhysicsExt::DTI("sPhysicsExt", &::nPhysics::System::DTI, 38432ul, 0u, 0u);
+
+MtObject* sPhysicsExt::MyDTI::newInstance() const {
+    return new (16u) sPhysicsExt(nPhysics::INITIALIZE_PARAMETER());
 }
 
 void* sPhysicsExt::operator new(size_t sz, u32 align) {
@@ -45,16 +49,22 @@ void sPhysicsExt::move() {
     moveWorldCenterCamera();
 }
 
-__attribute__((weak)) void sPhysicsExt::moveWorldCenterCamera() {
-    DDON_STUB("sPhysicsExt::moveWorldCenterCamera")
-    /* stub */
+void sPhysicsExt::moveWorldCenterCamera() {
+    bool isSet = false;
+    sCamera::Viewport* pVP = sCamera::getInstance()->getViewport(sCamera::VIEWPORT_0);
+    if (pVP != nullptr) {
+        uCamera* pCam = pVP->getCamera();
+        if (pCam != nullptr) {
+            setWorldCenter(pCam->getWorldPos());
+            isSet = true;
+        }
+    }
+    if (!isSet) {
+        setWorldCenter(MtVector3::Zero);
+    }
 }
 
-inline sPhysicsExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sPhysicsExt::MyDTI sPhysicsExt::DTI("sPhysicsExt", &::nPhysics::System::DTI, 38432ul, 0u, 0u);
-
-MtObject* sPhysicsExt::MyDTI::newInstance() const {
-    return new (16u) sPhysicsExt(nPhysics::INITIALIZE_PARAMETER());
+const MtDTI& sPhysicsExt::getDTI() const {
+    return sPhysicsExt::DTI;
 }
 

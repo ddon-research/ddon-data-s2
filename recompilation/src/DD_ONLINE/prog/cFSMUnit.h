@@ -1741,6 +1741,25 @@ inline bool cFSMUnit::setWaitInput() {
     return true;
 }
 
+inline u32 cFSMUnit::cParamSetMotion::getMotionNo() const {
+    static const s32 bank[21] = {0x000, 0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x700, 0x800, 0x900, 0xa00, 0xb00, 0xc00, 0x000, 0x100, 0x200, 0x300, 0x400, 0x500, 0xd00, 0x900};
+    return bank[mBankNo] + mMotNo;
+}
+
+inline cFSMUnit::cParamSetMotionGoto::cParamSetMotionGoto() : mTargetPos(MtVector3::Zero), mStopBorder(50.0f), mIsSetVelocity(false), mVelocity(MtVector3::Zero), mAcceleration(MtVector3::Zero), mVelocityScalar(0.0f), mAccelerationScalar(0.0f), mIsHover(false), mIsPosHokan(true) {
+    mBankNo = 5;
+}
+
+inline MtAllocator* cFSMUnit::cParamSetMotionGoto::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cFSMUnit::cParamSetMotionGoto::DTI);
+}
+
+inline MtAllocator* cFSMUnit::uEvHeadTarget::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline MtAllocator* cFSMUnit::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cFSMUnit::DTI);
 }
@@ -1894,28 +1913,6 @@ inline void* cFSMUnit::cParamSetMotionGoto::operator new(size_t sz, u32 align) {
 
 inline void cFSMUnit::cParamSetMotionGoto::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cFSMUnit::cParamSetMotionGoto::DTI)->memFree(p_addr);
-}
-
-inline cFSMUnit::cParamSetMotionGoto::cParamSetMotionGoto() {
-    this->mTargetPos.x = ::MtVector3::Zero.x;
-    this->mTargetPos.y = ::MtVector3::Zero.y;
-    this->mTargetPos.z = ::MtVector3::Zero.z;
-    this->mTargetPos.pad_ = 0.0f;
-    this->mStopBorder = 50.0f;
-    this->mIsSetVelocity = false;
-    this->mVelocity.x = ::MtVector3::Zero.x;
-    this->mVelocity.y = ::MtVector3::Zero.y;
-    this->mVelocity.z = ::MtVector3::Zero.z;
-    this->mVelocity.pad_ = 0.0f;
-    this->mAcceleration.x = ::MtVector3::Zero.x;
-    this->mAcceleration.y = ::MtVector3::Zero.y;
-    this->mAcceleration.z = ::MtVector3::Zero.z;
-    this->mIsHover = false;
-    this->mAccelerationScalar = 0.0f;
-    this->mAcceleration.pad_ = 0.0f;
-    this->mVelocityScalar = 0.0f;
-    this->mIsPosHokan = true;
-    this->::cFSMUnit::cParamSetMotion::mBankNo = 5;
 }
 
 inline void* cFSMUnit::cParamSetEffect::operator new(size_t sz, u32 align) {

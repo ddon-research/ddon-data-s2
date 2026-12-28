@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStatePartyMake::getDTI() const {
-    return cTalkStatePartyMake::DTI;
+inline cTalkStatePartyMake::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStatePartyMake::MyDTI cTalkStatePartyMake::DTI("cTalkStatePartyMake", &::cTalkState::DTI, 24ul, 0u, 0u);
+
+MtObject* cTalkStatePartyMake::MyDTI::newInstance() const {
+    return new (16u) cTalkStatePartyMake;
 }
 
 void* cTalkStatePartyMake::operator new(size_t sz, u32 align) {
@@ -112,16 +116,6 @@ void cTalkStatePartyMake::update() {
     }
 }
 
-void cTalkStatePartyMake::updateUnitPtr() {
-    if (mpGUIPopTopSel == nullptr) {
-        return;
-    }
-    if (mpGUIPopTopSel->cUnit::isEnable()) {
-        return;
-    }
-    mpGUIPopTopSel = nullptr;
-}
-
 void cTalkStatePartyMake::routineMain() {
     if (sTalkManager::getInstance()->isMoveGUISingleton()) {
         if (mpGUIPopTopSel->mSelectResult == 1) {
@@ -170,6 +164,16 @@ void cTalkStatePartyMake::routineMain() {
     }
 }
 
+void cTalkStatePartyMake::updateUnitPtr() {
+    if (mpGUIPopTopSel == nullptr) {
+        return;
+    }
+    if (mpGUIPopTopSel->cUnit::isEnable()) {
+        return;
+    }
+    mpGUIPopTopSel = nullptr;
+}
+
 cTalkStatePartyMake::cTalkStatePartyMake() {
     mpGUIPopTopSel = nullptr;
 }
@@ -181,11 +185,7 @@ cTalkStatePartyMake::~cTalkStatePartyMake() {
 void cTalkStatePartyMake::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStatePartyMake::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStatePartyMake::MyDTI cTalkStatePartyMake::DTI("cTalkStatePartyMake", &::cTalkState::DTI, 24ul, 0u, 0u);
-
-MtObject* cTalkStatePartyMake::MyDTI::newInstance() const {
-    return new (16u) cTalkStatePartyMake;
+const MtDTI& cTalkStatePartyMake::getDTI() const {
+    return cTalkStatePartyMake::DTI;
 }
 

@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEditChargeInfoUpdator::getDTI() const {
-    return cEditChargeInfoUpdator::DTI;
+inline cEditChargeInfoUpdator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEditChargeInfoUpdator::MyDTI cEditChargeInfoUpdator::DTI("cEditChargeInfoUpdator", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* cEditChargeInfoUpdator::MyDTI::newInstance() const {
+    return new (16u) cEditChargeInfoUpdator;
 }
 
 cEditChargeInfoUpdator::cEditChargeInfoUpdator() {
@@ -128,11 +132,7 @@ bool cEditChargeInfoUpdator::isEnd() const {
     return mResultType != RESULT_NONE;
 }
 
-inline cEditChargeInfoUpdator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEditChargeInfoUpdator::MyDTI cEditChargeInfoUpdator::DTI("cEditChargeInfoUpdator", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cEditChargeInfoUpdator::MyDTI::newInstance() const {
-    return new (16u) cEditChargeInfoUpdator;
+const MtDTI& cEditChargeInfoUpdator::getDTI() const {
+    return cEditChargeInfoUpdator::DTI;
 }
 

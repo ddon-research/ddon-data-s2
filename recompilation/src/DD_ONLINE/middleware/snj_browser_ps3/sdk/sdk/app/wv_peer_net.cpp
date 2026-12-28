@@ -63,51 +63,21 @@ using slim_int = int;
 extern "C" slim_char* slimURLAliasPeer(slim_char* in_url, slim_int in_len);
 
 static void initEpoll() __asm__("initEpoll");
-static __attribute__((used)) void initEpoll() {
-    DDON_STUB("initEpoll")
-    /* stub */
-}
-
 static void termEpoll() __asm__("termEpoll");
-static __attribute__((used)) void termEpoll() {
-    DDON_STUB("termEpoll")
-    /* stub */
-}
-
 static int setEpoll(int desc_in) __asm__("setEpoll");
-static __attribute__((used)) int setEpoll(int desc_in) {
-    DDON_STUB("setEpoll")
-    return {};
-}
-
 static int deleteEpoll(int desc_in) __asm__("deleteEpoll");
-static __attribute__((used)) int deleteEpoll(int desc_in) {
-    DDON_STUB("deleteEpoll")
-    return {};
-}
-
 static void notify_readwrite() __asm__("notify_readwrite");
-static __attribute__((used)) void notify_readwrite() {
-    DDON_STUB("notify_readwrite")
-    /* stub */
-}
-
 static void* threadEpoll(void* pArg) __asm__("threadEpoll");
-static __attribute__((used)) void* threadEpoll(void* pArg) {
-    DDON_STUB("threadEpoll")
-    return nullptr;
-}
-
 using slim_bool = unsigned int;
 static slim_bool updateEpollEventTable(int call_no) __asm__("updateEpollEventTable");
-static __attribute__((used)) slim_bool updateEpollEventTable(int call_no) {
-    DDON_STUB("updateEpollEventTable")
-    return {};
-}
-
 __attribute__((weak)) slim_int slimNetInitializePeer() {
     DDON_STUB("slimNetInitializePeer")
     return {};
+}
+
+static __attribute__((used)) void initEpoll() {
+    DDON_STUB("initEpoll")
+    /* stub */
 }
 
 __attribute__((weak)) slim_int slimNetFinalizePeer() {
@@ -115,14 +85,29 @@ __attribute__((weak)) slim_int slimNetFinalizePeer() {
     return {};
 }
 
+static __attribute__((used)) void termEpoll() {
+    DDON_STUB("termEpoll")
+    /* stub */
+}
+
 __attribute__((weak)) slim_int slimTCPOpenPeer(slim_int in_domain) {
     DDON_STUB("slimTCPOpenPeer")
+    return {};
+}
+
+static __attribute__((used)) int setEpoll(int desc_in) {
+    DDON_STUB("setEpoll")
     return {};
 }
 
 __attribute__((weak)) void slimTCPClosePeer(slim_int in_desc) {
     DDON_STUB("slimTCPClosePeer")
     /* stub */
+}
+
+static __attribute__((used)) int deleteEpoll(int desc_in) {
+    DDON_STUB("deleteEpoll")
+    return {};
 }
 
 __attribute__((weak)) slim_int slimTCPIsConnectedPeer(slim_int in_desc) {
@@ -143,6 +128,11 @@ __attribute__((weak)) slim_int slimTCPConnectPeer(slim_int in_desc, slim_ip_addr
 __attribute__((weak)) slim_int slimTCPReadPeer(slim_int in_desc, slim_byte* out_buf, slim_int in_len) {
     DDON_STUB("slimTCPReadPeer")
     return {};
+}
+
+static __attribute__((used)) void notify_readwrite() {
+    DDON_STUB("notify_readwrite")
+    /* stub */
 }
 
 __attribute__((weak)) slim_int slimTCPWritePeer(slim_int in_desc, slim_byte* in_buf, slim_int in_len) {
@@ -199,5 +189,15 @@ __attribute__((weak)) slim_int slimGetHostnamePeer(slim_char* in_domainname, sli
 __attribute__((weak)) slim_char* slimURLAliasPeer(slim_char* in_url, slim_int in_len) {
     DDON_STUB("slimURLAliasPeer")
     return nullptr;
+}
+
+static __attribute__((used)) void* threadEpoll(void* pArg) {
+    DDON_STUB("threadEpoll")
+    return nullptr;
+}
+
+static __attribute__((used)) slim_bool updateEpollEventTable(int call_no) {
+    DDON_STUB("updateEpollEventTable")
+    return {};
 }
 

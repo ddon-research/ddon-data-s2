@@ -12,52 +12,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataMailAttachmentInfo::getDTI() const {
-    return CDataMailAttachmentInfo::DTI;
-}
-
-void* CDataMailAttachmentInfo::operator new(size_t sz, u32 align) {
-    return CDataMailAttachmentInfo::getAllocator()->memAlloc(sz, align, CDataMailAttachmentInfo::DTI.getID());
-}
-
-void CDataMailAttachmentInfo::operator delete(void* p_addr) {
-    CDataMailAttachmentInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataMailAttachmentInfo::MyDTI::newInstance() const {
-    return new (16u) CDataMailAttachmentInfo;
-}
-
-const MtDTI& CDataMailAttachmentList::getDTI() const {
-    return CDataMailAttachmentList::DTI;
-}
-
-void CDataMailAttachmentList::operator delete(void* p_addr) {
-    CDataMailAttachmentList::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataMailAttachmentList::MyDTI::newInstance() const {
-    return new (16u) CDataMailAttachmentList;
-}
-
-const MtDTI& CDataMailGPInfo::getDTI() const {
-    return CDataMailGPInfo::DTI;
-}
-
-void* CDataMailGPInfo::operator new(size_t sz, u32 align) {
-    return CDataMailGPInfo::getAllocator()->memAlloc(sz, align, CDataMailGPInfo::DTI.getID());
-}
-
-void CDataMailGPInfo::operator delete(void* p_addr) {
-    CDataMailGPInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataMailGPInfo::MyDTI::newInstance() const {
-    return new (16u) CDataMailGPInfo;
-}
-
-const MtDTI& CDataMailInfo::getDTI() const {
-    return CDataMailInfo::DTI;
+MtObject* CDataMailInfo::MyDTI::newInstance() const {
+    return new (16u) CDataMailInfo;
 }
 
 void* CDataMailInfo::operator new(size_t sz, u32 align) {
@@ -68,12 +24,20 @@ void CDataMailInfo::operator delete(void* p_addr) {
     CDataMailInfo::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataMailInfo::MyDTI::newInstance() const {
-    return new (16u) CDataMailInfo;
+MtObject* CDataMailAttachmentInfo::MyDTI::newInstance() const {
+    return new (16u) CDataMailAttachmentInfo;
 }
 
-const MtDTI& CDataMailItemInfo::getDTI() const {
-    return CDataMailItemInfo::DTI;
+void* CDataMailAttachmentInfo::operator new(size_t sz, u32 align) {
+    return CDataMailAttachmentInfo::getAllocator()->memAlloc(sz, align, CDataMailAttachmentInfo::DTI.getID());
+}
+
+void CDataMailAttachmentInfo::operator delete(void* p_addr) {
+    CDataMailAttachmentInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataMailItemInfo::MyDTI::newInstance() const {
+    return new (16u) CDataMailItemInfo;
 }
 
 void* CDataMailItemInfo::operator new(size_t sz, u32 align) {
@@ -84,28 +48,20 @@ void CDataMailItemInfo::operator delete(void* p_addr) {
     CDataMailItemInfo::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataMailItemInfo::MyDTI::newInstance() const {
-    return new (16u) CDataMailItemInfo;
+MtObject* CDataMailGPInfo::MyDTI::newInstance() const {
+    return new (16u) CDataMailGPInfo;
 }
 
-const MtDTI& CDataMailLegendPawnInfo::getDTI() const {
-    return CDataMailLegendPawnInfo::DTI;
+void* CDataMailGPInfo::operator new(size_t sz, u32 align) {
+    return CDataMailGPInfo::getAllocator()->memAlloc(sz, align, CDataMailGPInfo::DTI.getID());
 }
 
-void* CDataMailLegendPawnInfo::operator new(size_t sz, u32 align) {
-    return CDataMailLegendPawnInfo::getAllocator()->memAlloc(sz, align, CDataMailLegendPawnInfo::DTI.getID());
+void CDataMailGPInfo::operator delete(void* p_addr) {
+    CDataMailGPInfo::getAllocator()->memFree(p_addr);
 }
 
-void CDataMailLegendPawnInfo::operator delete(void* p_addr) {
-    CDataMailLegendPawnInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataMailLegendPawnInfo::MyDTI::newInstance() const {
-    return new (16u) CDataMailLegendPawnInfo;
-}
-
-const MtDTI& CDataMailOptionCourseInfo::getDTI() const {
-    return CDataMailOptionCourseInfo::DTI;
+MtObject* CDataMailOptionCourseInfo::MyDTI::newInstance() const {
+    return new (16u) CDataMailOptionCourseInfo;
 }
 
 void* CDataMailOptionCourseInfo::operator new(size_t sz, u32 align) {
@@ -116,28 +72,72 @@ void CDataMailOptionCourseInfo::operator delete(void* p_addr) {
     CDataMailOptionCourseInfo::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataMailOptionCourseInfo::MyDTI::newInstance() const {
-    return new (16u) CDataMailOptionCourseInfo;
+MtObject* CDataMailLegendPawnInfo::MyDTI::newInstance() const {
+    return new (16u) CDataMailLegendPawnInfo;
 }
 
-const MtDTI& CDataMailTextInfo::getDTI() const {
-    return CDataMailTextInfo::DTI;
+void* CDataMailLegendPawnInfo::operator new(size_t sz, u32 align) {
+    return CDataMailLegendPawnInfo::getAllocator()->memAlloc(sz, align, CDataMailLegendPawnInfo::DTI.getID());
 }
 
-void CDataMailTextInfo::operator delete(void* p_addr) {
-    CDataMailTextInfo::getAllocator()->memFree(p_addr);
+void CDataMailLegendPawnInfo::operator delete(void* p_addr) {
+    CDataMailLegendPawnInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataMailAttachmentList::MyDTI::newInstance() const {
+    return new (16u) CDataMailAttachmentList;
+}
+
+void CDataMailAttachmentList::operator delete(void* p_addr) {
+    CDataMailAttachmentList::getAllocator()->memFree(p_addr);
 }
 
 MtObject* CDataMailTextInfo::MyDTI::newInstance() const {
     return new (16u) CDataMailTextInfo;
 }
 
-const MtDTI& CDataServerMailTextInfo::getDTI() const {
-    return CDataServerMailTextInfo::DTI;
+void CDataMailTextInfo::operator delete(void* p_addr) {
+    CDataMailTextInfo::getAllocator()->memFree(p_addr);
 }
 
 MtObject* CDataServerMailTextInfo::MyDTI::newInstance() const {
     return new (16u) CDataServerMailTextInfo;
+}
+
+const MtDTI& CDataMailInfo::getDTI() const {
+    return CDataMailInfo::DTI;
+}
+
+const MtDTI& CDataMailAttachmentList::getDTI() const {
+    return CDataMailAttachmentList::DTI;
+}
+
+const MtDTI& CDataMailTextInfo::getDTI() const {
+    return CDataMailTextInfo::DTI;
+}
+
+const MtDTI& CDataServerMailTextInfo::getDTI() const {
+    return CDataServerMailTextInfo::DTI;
+}
+
+const MtDTI& CDataMailLegendPawnInfo::getDTI() const {
+    return CDataMailLegendPawnInfo::DTI;
+}
+
+const MtDTI& CDataMailOptionCourseInfo::getDTI() const {
+    return CDataMailOptionCourseInfo::DTI;
+}
+
+const MtDTI& CDataMailGPInfo::getDTI() const {
+    return CDataMailGPInfo::DTI;
+}
+
+const MtDTI& CDataMailItemInfo::getDTI() const {
+    return CDataMailItemInfo::DTI;
+}
+
+const MtDTI& CDataMailAttachmentInfo::getDTI() const {
+    return CDataMailAttachmentInfo::DTI;
 }
 
 inline CDataMailInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

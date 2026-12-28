@@ -10,232 +10,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataAdditionalDropItem::getDTI() const {
-    return CDataAdditionalDropItem::DTI;
-}
-
-MtObject* CDataAdditionalDropItem::MyDTI::newInstance() const {
-    return new (16u) CDataAdditionalDropItem;
-}
-
-const MtDTI& CDataAdditionalGatheringItem::getDTI() const {
-    return CDataAdditionalGatheringItem::DTI;
-}
-
-MtObject* CDataAdditionalGatheringItem::MyDTI::newInstance() const {
-    return new (16u) CDataAdditionalGatheringItem;
-}
-
-const MtDTI& CDataAdditionalSetItemCondition::getDTI() const {
-    return CDataAdditionalSetItemCondition::DTI;
-}
-
-MtObject* CDataAdditionalSetItemCondition::MyDTI::newInstance() const {
-    return new (16u) CDataAdditionalSetItemCondition;
-}
-
-const MtDTI& CDataAdditionalSetItemElement::getDTI() const {
-    return CDataAdditionalSetItemElement::DTI;
-}
-
-MtObject* CDataAdditionalSetItemElement::MyDTI::newInstance() const {
-    return new (16u) CDataAdditionalSetItemElement;
-}
-
-const MtDTI& CDataAdditionalSetItemEvent::getDTI() const {
-    return CDataAdditionalSetItemEvent::DTI;
-}
-
-MtObject* CDataAdditionalSetItemEvent::MyDTI::newInstance() const {
-    return new (16u) CDataAdditionalSetItemEvent;
-}
-
-const MtDTI& CDataDropItemSetInfo::getDTI() const {
-    return CDataDropItemSetInfo::DTI;
-}
-
-void* CDataDropItemSetInfo::operator new(size_t sz, u32 align) {
-    return CDataDropItemSetInfo::getAllocator()->memAlloc(sz, align, CDataDropItemSetInfo::DTI.getID());
-}
-
-void CDataDropItemSetInfo::operator delete(void* p_addr) {
-    CDataDropItemSetInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataDropItemSetInfo::MyDTI::newInstance() const {
-    return new (16u) CDataDropItemSetInfo;
-}
-
-const MtDTI& CDataEncounterPawnInfo::getDTI() const {
-    return CDataEncounterPawnInfo::DTI;
-}
-
-void CDataEncounterPawnInfo::operator delete(void* p_addr) {
-    CDataEncounterPawnInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataEncounterPawnInfo::MyDTI::newInstance() const {
-    return new (16u) CDataEncounterPawnInfo;
-}
-
-const MtDTI& CDataGatheringEnemyLinkData::getDTI() const {
-    return CDataGatheringEnemyLinkData::DTI;
-}
-
-MtObject* CDataGatheringEnemyLinkData::MyDTI::newInstance() const {
-    return new (16u) CDataGatheringEnemyLinkData;
-}
-
-const MtDTI& CDataGatheringEnemySetData::getDTI() const {
-    return CDataGatheringEnemySetData::DTI;
-}
-
-MtObject* CDataGatheringEnemySetData::MyDTI::newInstance() const {
-    return new (16u) CDataGatheringEnemySetData;
-}
-
-const MtDTI& CDataGatheringItemElement::getDTI() const {
-    return CDataGatheringItemElement::DTI;
-}
-
-void* CDataGatheringItemElement::operator new(size_t sz, u32 align) {
-    return CDataGatheringItemElement::getAllocator()->memAlloc(sz, align, CDataGatheringItemElement::DTI.getID());
-}
-
-void CDataGatheringItemElement::operator delete(void* p_addr) {
-    CDataGatheringItemElement::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataGatheringItemElement::MyDTI::newInstance() const {
-    return new (16u) CDataGatheringItemElement;
-}
-
-const MtDTI& CDataGatheringItemGetRequest::getDTI() const {
-    return CDataGatheringItemGetRequest::DTI;
-}
-
-void* CDataGatheringItemGetRequest::operator new(size_t sz, u32 align) {
-    return CDataGatheringItemGetRequest::getAllocator()->memAlloc(sz, align, CDataGatheringItemGetRequest::DTI.getID());
-}
-
-void CDataGatheringItemGetRequest::operator delete(void* p_addr) {
-    CDataGatheringItemGetRequest::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataGatheringItemGetRequest::MyDTI::newInstance() const {
-    return new (16u) CDataGatheringItemGetRequest;
-}
-
-const MtDTI& CDataLayoutEnemyData::getDTI() const {
-    return CDataLayoutEnemyData::DTI;
-}
-
-void* CDataLayoutEnemyData::operator new(size_t sz, u32 align) {
-    return CDataLayoutEnemyData::getAllocator()->memAlloc(sz, align, CDataLayoutEnemyData::DTI.getID());
-}
-
-void CDataLayoutEnemyData::operator delete(void* p_addr) {
-    CDataLayoutEnemyData::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataLayoutEnemyData::MyDTI::newInstance() const {
-    return new (16u) CDataLayoutEnemyData;
-}
-
-const MtDTI& CDataLayoutItemData::getDTI() const {
-    return CDataLayoutItemData::DTI;
-}
-
-void* CDataLayoutItemData::operator new(size_t sz, u32 align) {
-    return CDataLayoutItemData::getAllocator()->memAlloc(sz, align, CDataLayoutItemData::DTI.getID());
-}
-
-void CDataLayoutItemData::operator delete(void* p_addr) {
-    CDataLayoutItemData::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataLayoutItemData::MyDTI::newInstance() const {
-    return new (16u) CDataLayoutItemData;
-}
-
-const MtDTI& CDataOmData::getDTI() const {
-    return CDataOmData::DTI;
-}
-
-void* CDataOmData::operator new(size_t sz, u32 align) {
-    return CDataOmData::getAllocator()->memAlloc(sz, align, CDataOmData::DTI.getID());
-}
-
-void CDataOmData::operator delete(void* p_addr) {
-    CDataOmData::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataOmData::MyDTI::newInstance() const {
-    return new (16u) CDataOmData;
-}
-
-const MtDTI& CDataRandomStageGroupPreset::getDTI() const {
-    return CDataRandomStageGroupPreset::DTI;
-}
-
-MtObject* CDataRandomStageGroupPreset::MyDTI::newInstance() const {
-    return new (16u) CDataRandomStageGroupPreset;
-}
-
-const MtDTI& CDataRandomStageInfo::getDTI() const {
-    return CDataRandomStageInfo::DTI;
-}
-
-void* CDataRandomStageInfo::operator new(size_t sz, u32 align) {
-    return CDataRandomStageInfo::getAllocator()->memAlloc(sz, align, CDataRandomStageInfo::DTI.getID());
-}
-
-void CDataRandomStageInfo::operator delete(void* p_addr) {
-    CDataRandomStageInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataRandomStageInfo::MyDTI::newInstance() const {
-    return new (16u) CDataRandomStageInfo;
-}
-
-const MtDTI& CDataRandomStageLayer::getDTI() const {
-    return CDataRandomStageLayer::DTI;
-}
-
-MtObject* CDataRandomStageLayer::MyDTI::newInstance() const {
-    return new (16u) CDataRandomStageLayer;
-}
-
-const MtDTI& CDataRandomStageLayerElement::getDTI() const {
-    return CDataRandomStageLayerElement::DTI;
-}
-
-MtObject* CDataRandomStageLayerElement::MyDTI::newInstance() const {
-    return new (16u) CDataRandomStageLayerElement;
-}
-
-const MtDTI& CDataRandomStagePart::getDTI() const {
-    return CDataRandomStagePart::DTI;
-}
-
-MtObject* CDataRandomStagePart::MyDTI::newInstance() const {
-    return new (16u) CDataRandomStagePart;
-}
-
-const MtDTI& CDataStageAttribute::getDTI() const {
-    return CDataStageAttribute::DTI;
+MtObject* CDataStageAttribute::MyDTI::newInstance() const {
+    return new (16u) CDataStageAttribute;
 }
 
 void CDataStageAttribute::operator delete(void* p_addr) {
     CDataStageAttribute::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataStageAttribute::MyDTI::newInstance() const {
-    return new (16u) CDataStageAttribute;
-}
-
-const MtDTI& CDataStageInfo::getDTI() const {
-    return CDataStageInfo::DTI;
+MtObject* CDataStageInfo::MyDTI::newInstance() const {
+    return new (16u) CDataStageInfo;
 }
 
 void* CDataStageInfo::operator new(size_t sz, u32 align) {
@@ -246,88 +30,304 @@ void CDataStageInfo::operator delete(void* p_addr) {
     CDataStageInfo::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataStageInfo::MyDTI::newInstance() const {
-    return new (16u) CDataStageInfo;
-}
-
-const MtDTI& CDataStageLayoutEnemyGroup::getDTI() const {
-    return CDataStageLayoutEnemyGroup::DTI;
-}
-
-MtObject* CDataStageLayoutEnemyGroup::MyDTI::newInstance() const {
-    return new (16u) CDataStageLayoutEnemyGroup;
-}
-
-const MtDTI& CDataStageLayoutEnemyGroupPreset::getDTI() const {
-    return CDataStageLayoutEnemyGroupPreset::DTI;
-}
-
-MtObject* CDataStageLayoutEnemyGroupPreset::MyDTI::newInstance() const {
-    return new (16u) CDataStageLayoutEnemyGroupPreset;
-}
-
-const MtDTI& CDataStageLayoutEnemyPoint::getDTI() const {
-    return CDataStageLayoutEnemyPoint::DTI;
-}
-
-MtObject* CDataStageLayoutEnemyPoint::MyDTI::newInstance() const {
-    return new (16u) CDataStageLayoutEnemyPoint;
-}
-
-const MtDTI& CDataStageLayoutEnemyPresetEnemyInfoClient::getDTI() const {
-    return CDataStageLayoutEnemyPresetEnemyInfoClient::DTI;
-}
-
-void CDataStageLayoutEnemyPresetEnemyInfoClient::operator delete(void* p_addr) {
-    CDataStageLayoutEnemyPresetEnemyInfoClient::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataStageLayoutEnemyPresetEnemyInfoClient::MyDTI::newInstance() const {
-    return new (16u) CDataStageLayoutEnemyPresetEnemyInfoClient;
-}
-
-const MtDTI& CDataStageLayoutID::getDTI() const {
-    return CDataStageLayoutID::DTI;
+MtObject* CDataStageLayoutID::MyDTI::newInstance() const {
+    return new (16u) CDataStageLayoutID;
 }
 
 void CDataStageLayoutID::operator delete(void* p_addr) {
     CDataStageLayoutID::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataStageLayoutID::MyDTI::newInstance() const {
-    return new (16u) CDataStageLayoutID;
+MtObject* CDataGatheringEnemySetData::MyDTI::newInstance() const {
+    return new (16u) CDataGatheringEnemySetData;
 }
 
-const MtDTI& CDataStageLayoutItemGroup::getDTI() const {
-    return CDataStageLayoutItemGroup::DTI;
+MtObject* CDataGatheringEnemyLinkData::MyDTI::newInstance() const {
+    return new (16u) CDataGatheringEnemyLinkData;
 }
 
-MtObject* CDataStageLayoutItemGroup::MyDTI::newInstance() const {
-    return new (16u) CDataStageLayoutItemGroup;
+MtObject* CDataStageLayoutEnemyPoint::MyDTI::newInstance() const {
+    return new (16u) CDataStageLayoutEnemyPoint;
 }
 
-const MtDTI& CDataStageLayoutItemPoint::getDTI() const {
-    return CDataStageLayoutItemPoint::DTI;
+MtObject* CDataStageLayoutEnemyGroupPreset::MyDTI::newInstance() const {
+    return new (16u) CDataStageLayoutEnemyGroupPreset;
+}
+
+MtObject* CDataStageLayoutEnemyGroup::MyDTI::newInstance() const {
+    return new (16u) CDataStageLayoutEnemyGroup;
+}
+
+MtObject* CDataStageLayoutEnemyPresetEnemyInfoClient::MyDTI::newInstance() const {
+    return new (16u) CDataStageLayoutEnemyPresetEnemyInfoClient;
+}
+
+void CDataStageLayoutEnemyPresetEnemyInfoClient::operator delete(void* p_addr) {
+    CDataStageLayoutEnemyPresetEnemyInfoClient::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataEncounterPawnInfo::MyDTI::newInstance() const {
+    return new (16u) CDataEncounterPawnInfo;
+}
+
+void CDataEncounterPawnInfo::operator delete(void* p_addr) {
+    CDataEncounterPawnInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataLayoutEnemyData::MyDTI::newInstance() const {
+    return new (16u) CDataLayoutEnemyData;
+}
+
+void* CDataLayoutEnemyData::operator new(size_t sz, u32 align) {
+    return CDataLayoutEnemyData::getAllocator()->memAlloc(sz, align, CDataLayoutEnemyData::DTI.getID());
+}
+
+void CDataLayoutEnemyData::operator delete(void* p_addr) {
+    CDataLayoutEnemyData::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataLayoutItemData::MyDTI::newInstance() const {
+    return new (16u) CDataLayoutItemData;
+}
+
+void* CDataLayoutItemData::operator new(size_t sz, u32 align) {
+    return CDataLayoutItemData::getAllocator()->memAlloc(sz, align, CDataLayoutItemData::DTI.getID());
+}
+
+void CDataLayoutItemData::operator delete(void* p_addr) {
+    CDataLayoutItemData::getAllocator()->memFree(p_addr);
 }
 
 MtObject* CDataStageLayoutItemPoint::MyDTI::newInstance() const {
     return new (16u) CDataStageLayoutItemPoint;
 }
 
-const MtDTI& CDataStageLayoutItemPreset::getDTI() const {
-    return CDataStageLayoutItemPreset::DTI;
+MtObject* CDataStageLayoutItemGroup::MyDTI::newInstance() const {
+    return new (16u) CDataStageLayoutItemGroup;
+}
+
+MtObject* CDataStageLayoutItemPresetElement::MyDTI::newInstance() const {
+    return new (16u) CDataStageLayoutItemPresetElement;
 }
 
 MtObject* CDataStageLayoutItemPreset::MyDTI::newInstance() const {
     return new (16u) CDataStageLayoutItemPreset;
 }
 
+MtObject* CDataGatheringItemElement::MyDTI::newInstance() const {
+    return new (16u) CDataGatheringItemElement;
+}
+
+void* CDataGatheringItemElement::operator new(size_t sz, u32 align) {
+    return CDataGatheringItemElement::getAllocator()->memAlloc(sz, align, CDataGatheringItemElement::DTI.getID());
+}
+
+void CDataGatheringItemElement::operator delete(void* p_addr) {
+    CDataGatheringItemElement::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataGatheringItemGetRequest::MyDTI::newInstance() const {
+    return new (16u) CDataGatheringItemGetRequest;
+}
+
+void* CDataGatheringItemGetRequest::operator new(size_t sz, u32 align) {
+    return CDataGatheringItemGetRequest::getAllocator()->memAlloc(sz, align, CDataGatheringItemGetRequest::DTI.getID());
+}
+
+void CDataGatheringItemGetRequest::operator delete(void* p_addr) {
+    CDataGatheringItemGetRequest::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataOmData::MyDTI::newInstance() const {
+    return new (16u) CDataOmData;
+}
+
+void* CDataOmData::operator new(size_t sz, u32 align) {
+    return CDataOmData::getAllocator()->memAlloc(sz, align, CDataOmData::DTI.getID());
+}
+
+void CDataOmData::operator delete(void* p_addr) {
+    CDataOmData::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataDropItemSetInfo::MyDTI::newInstance() const {
+    return new (16u) CDataDropItemSetInfo;
+}
+
+void* CDataDropItemSetInfo::operator new(size_t sz, u32 align) {
+    return CDataDropItemSetInfo::getAllocator()->memAlloc(sz, align, CDataDropItemSetInfo::DTI.getID());
+}
+
+void CDataDropItemSetInfo::operator delete(void* p_addr) {
+    CDataDropItemSetInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataRandomStageLayer::MyDTI::newInstance() const {
+    return new (16u) CDataRandomStageLayer;
+}
+
+MtObject* CDataRandomStageLayerElement::MyDTI::newInstance() const {
+    return new (16u) CDataRandomStageLayerElement;
+}
+
+MtObject* CDataRandomStageGroupPreset::MyDTI::newInstance() const {
+    return new (16u) CDataRandomStageGroupPreset;
+}
+
+MtObject* CDataRandomStagePart::MyDTI::newInstance() const {
+    return new (16u) CDataRandomStagePart;
+}
+
+MtObject* CDataRandomStageInfo::MyDTI::newInstance() const {
+    return new (16u) CDataRandomStageInfo;
+}
+
+void* CDataRandomStageInfo::operator new(size_t sz, u32 align) {
+    return CDataRandomStageInfo::getAllocator()->memAlloc(sz, align, CDataRandomStageInfo::DTI.getID());
+}
+
+void CDataRandomStageInfo::operator delete(void* p_addr) {
+    CDataRandomStageInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataAdditionalSetItemElement::MyDTI::newInstance() const {
+    return new (16u) CDataAdditionalSetItemElement;
+}
+
+MtObject* CDataAdditionalSetItemCondition::MyDTI::newInstance() const {
+    return new (16u) CDataAdditionalSetItemCondition;
+}
+
+MtObject* CDataAdditionalDropItem::MyDTI::newInstance() const {
+    return new (16u) CDataAdditionalDropItem;
+}
+
+MtObject* CDataAdditionalGatheringItem::MyDTI::newInstance() const {
+    return new (16u) CDataAdditionalGatheringItem;
+}
+
+MtObject* CDataAdditionalSetItemEvent::MyDTI::newInstance() const {
+    return new (16u) CDataAdditionalSetItemEvent;
+}
+
+const MtDTI& CDataAdditionalSetItemEvent::getDTI() const {
+    return CDataAdditionalSetItemEvent::DTI;
+}
+
+const MtDTI& CDataAdditionalGatheringItem::getDTI() const {
+    return CDataAdditionalGatheringItem::DTI;
+}
+
+const MtDTI& CDataAdditionalDropItem::getDTI() const {
+    return CDataAdditionalDropItem::DTI;
+}
+
+const MtDTI& CDataAdditionalSetItemCondition::getDTI() const {
+    return CDataAdditionalSetItemCondition::DTI;
+}
+
+const MtDTI& CDataAdditionalSetItemElement::getDTI() const {
+    return CDataAdditionalSetItemElement::DTI;
+}
+
+const MtDTI& CDataRandomStageInfo::getDTI() const {
+    return CDataRandomStageInfo::DTI;
+}
+
+const MtDTI& CDataRandomStagePart::getDTI() const {
+    return CDataRandomStagePart::DTI;
+}
+
+const MtDTI& CDataRandomStageGroupPreset::getDTI() const {
+    return CDataRandomStageGroupPreset::DTI;
+}
+
+const MtDTI& CDataRandomStageLayerElement::getDTI() const {
+    return CDataRandomStageLayerElement::DTI;
+}
+
+const MtDTI& CDataRandomStageLayer::getDTI() const {
+    return CDataRandomStageLayer::DTI;
+}
+
+const MtDTI& CDataDropItemSetInfo::getDTI() const {
+    return CDataDropItemSetInfo::DTI;
+}
+
+const MtDTI& CDataOmData::getDTI() const {
+    return CDataOmData::DTI;
+}
+
+const MtDTI& CDataGatheringItemGetRequest::getDTI() const {
+    return CDataGatheringItemGetRequest::DTI;
+}
+
+const MtDTI& CDataGatheringItemElement::getDTI() const {
+    return CDataGatheringItemElement::DTI;
+}
+
+const MtDTI& CDataStageLayoutItemPreset::getDTI() const {
+    return CDataStageLayoutItemPreset::DTI;
+}
+
 const MtDTI& CDataStageLayoutItemPresetElement::getDTI() const {
     return CDataStageLayoutItemPresetElement::DTI;
 }
 
-MtObject* CDataStageLayoutItemPresetElement::MyDTI::newInstance() const {
-    return new (16u) CDataStageLayoutItemPresetElement;
+const MtDTI& CDataStageLayoutItemGroup::getDTI() const {
+    return CDataStageLayoutItemGroup::DTI;
+}
+
+const MtDTI& CDataStageLayoutItemPoint::getDTI() const {
+    return CDataStageLayoutItemPoint::DTI;
+}
+
+const MtDTI& CDataLayoutItemData::getDTI() const {
+    return CDataLayoutItemData::DTI;
+}
+
+const MtDTI& CDataLayoutEnemyData::getDTI() const {
+    return CDataLayoutEnemyData::DTI;
+}
+
+const MtDTI& CDataEncounterPawnInfo::getDTI() const {
+    return CDataEncounterPawnInfo::DTI;
+}
+
+const MtDTI& CDataStageLayoutEnemyPresetEnemyInfoClient::getDTI() const {
+    return CDataStageLayoutEnemyPresetEnemyInfoClient::DTI;
+}
+
+const MtDTI& CDataStageLayoutEnemyGroup::getDTI() const {
+    return CDataStageLayoutEnemyGroup::DTI;
+}
+
+const MtDTI& CDataGatheringEnemyLinkData::getDTI() const {
+    return CDataGatheringEnemyLinkData::DTI;
+}
+
+const MtDTI& CDataStageLayoutEnemyGroupPreset::getDTI() const {
+    return CDataStageLayoutEnemyGroupPreset::DTI;
+}
+
+const MtDTI& CDataStageLayoutEnemyPoint::getDTI() const {
+    return CDataStageLayoutEnemyPoint::DTI;
+}
+
+const MtDTI& CDataGatheringEnemySetData::getDTI() const {
+    return CDataGatheringEnemySetData::DTI;
+}
+
+const MtDTI& CDataStageLayoutID::getDTI() const {
+    return CDataStageLayoutID::DTI;
+}
+
+const MtDTI& CDataStageInfo::getDTI() const {
+    return CDataStageInfo::DTI;
+}
+
+const MtDTI& CDataStageAttribute::getDTI() const {
+    return CDataStageAttribute::DTI;
 }
 
 inline CDataStageAttribute::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

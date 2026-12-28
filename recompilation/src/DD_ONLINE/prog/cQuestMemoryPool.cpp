@@ -16,16 +16,34 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestMemoryPool::getDTI() const {
-    return cQuestMemoryPool::DTI;
+inline cQuestMemoryPool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestMemoryPool::MyDTI cQuestMemoryPool::DTI("cQuestMemoryPool", &::cQuestFunctionManagerBase::DTI, 0x1C210ul, 0u, 0u);
+
+inline cQuestMemoryPool::cQuestMemoryCore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestMemoryPool::cQuestMemoryCore::MyDTI cQuestMemoryPool::cQuestMemoryCore::DTI("cQuestMemoryPool::cQuestMemoryCore", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* cQuestMemoryPool::MyDTI::newInstance() const {
+    return new (16u) cQuestMemoryPool;
 }
 
 void* cQuestMemoryPool::operator new(size_t sz, u32 align) {
     return cQuestMemoryPool::getAllocator()->memAlloc(sz, align, cQuestMemoryPool::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::cQuestCommand* cQuestMemoryPool::allocQuestCommand(cQuestTask* pTask) {
-    DDON_STUB("cQuestMemoryPool::allocQuestCommand")
+nQuest::cQuestCommand* cQuestMemoryPool::allocQuestCommand(cQuestTask* pTask) {
+    sQuestManagerExt::getInstance()->csLock();
+    for (u32 i = 0; i < POOL_QUEST_COMMAND_SIZE; i++) {
+        cQuestMemoryBlock<nQuest::cQuestCommand>& memBlock = mQuestCommandPool[i];
+        if (!memBlock.isUsed()) {
+            memBlock.setUsed(true);
+            mUsedNum++;
+            sQuestManagerExt::getInstance()->csUnlock();
+            return memBlock.getManagedClass();
+        }
+    }
+    sQuestManagerExt::getInstance()->csUnlock();
     return nullptr;
 }
 
@@ -63,16 +81,8 @@ cQuestMemoryPool::~cQuestMemoryPool() {
 void cQuestMemoryPool::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestMemoryPool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestMemoryPool::MyDTI cQuestMemoryPool::DTI("cQuestMemoryPool", &::cQuestFunctionManagerBase::DTI, 0x1C210ul, 0u, 0u);
-
-MtObject* cQuestMemoryPool::MyDTI::newInstance() const {
-    return new (16u) cQuestMemoryPool;
-}
-
-const MtDTI& cQuestMemoryPool::cQuestMemoryCore::getDTI() const {
-    return cQuestMemoryPool::cQuestMemoryCore::DTI;
+MtObject* cQuestMemoryPool::cQuestMemoryCore::MyDTI::newInstance() const {
+    return new (16u) cQuestMemoryPool::cQuestMemoryCore;
 }
 
 cQuestMemoryPool::cQuestMemoryCore::~cQuestMemoryCore() {
@@ -81,11 +91,15 @@ cQuestMemoryPool::cQuestMemoryCore::~cQuestMemoryCore() {
 void cQuestMemoryPool::cQuestMemoryCore::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestMemoryPool::cQuestMemoryCore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cQuestMemoryPool::cQuestMemoryCore::getDTI() const {
+    return cQuestMemoryPool::cQuestMemoryCore::DTI;
+}
 
-cQuestMemoryPool::cQuestMemoryCore::MyDTI cQuestMemoryPool::cQuestMemoryCore::DTI("cQuestMemoryPool::cQuestMemoryCore", &::MtObject::DTI, 16ul, 0u, 0u);
+const MtDTI& cQuestMemoryPool::getDTI() const {
+    return cQuestMemoryPool::DTI;
+}
 
-MtObject* cQuestMemoryPool::cQuestMemoryCore::MyDTI::newInstance() const {
-    return new (16u) cQuestMemoryPool::cQuestMemoryCore;
+inline bool cQuestMemoryPool::cQuestMemoryCore::isUsed() const {
+    return mIsUsed;
 }
 

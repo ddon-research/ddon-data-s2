@@ -200,6 +200,20 @@ void cQuestEventManager::pushEvent(u32 eventNo, const _Tx& arg) {
     }
 }
 
+inline cQuestEventArg* cQuestEventManager::cEvent::getArg() const {
+    return mpEventArg;
+}
+
+inline void cQuestEventManager::cEventListener::callSubRoutine(cQuestEventArg* pArg) {
+    if (mpClass != nullptr && mpFunc != nullptr) {
+        (mpClass->*mpFunc)(pArg);
+    }
+}
+
+inline u32 cQuestEventManager::cEventListener::getEventNo() const {
+    return mEventNo;
+}
+
 inline MtAllocator* cQuestEventManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestEventManager::DTI);
 }

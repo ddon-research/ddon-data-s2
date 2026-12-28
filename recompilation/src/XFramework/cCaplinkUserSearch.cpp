@@ -19,38 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::UserSearchAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mUserInfoTbl.mAutoDelete = true;
-    if (mUserInfoTbl.mLength != 0) {
-        u32 v0_0 = mUserInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mUserInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mUserInfoTbl.mpArray[i0_3];
-                v1_0 = mUserInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mUserInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mUserInfoTbl.mpArray));
-    }
-    mUserInfoTbl.mpArray = nullptr;
-    mUserInfoTbl.mBufsiz = 0;
-    mUserInfoTbl.mLength = 0;
-}
+inline nCaplink::UserSearchReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::UserSearchReqCtx::getDTI() const {
-    return nCaplink::UserSearchReqCtx::DTI;
+nCaplink::UserSearchReqCtx::MyDTI nCaplink::UserSearchReqCtx::DTI("UserSearchReqCtx", &::nCaplink::HttpRequestContext::DTI, 168ul, 0u, 0u);
+
+MtObject* nCaplink::UserSearchReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserSearchReqCtx;
 }
 
 void* nCaplink::UserSearchReqCtx::operator new(size_t sz, u32 align) {
@@ -91,9 +65,60 @@ nCaplink::UserSearchReqCtx::UserSearchReqCtx(s32 searchType, MT_CTSTR keyword, s
     }
 }
 
-__attribute__((weak)) void nCaplink::UserSearchReqCtx::update() {
-    DDON_STUB("nCaplink::UserSearchReqCtx::update")
-    /* stub */
+void nCaplink::UserSearchReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::UserSearchAns* pListener = static_cast<nCaplink::UserSearchAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+                mUserInfoTbl.deleteAll(true);
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            mIsInProgress = false;
+            nCaplink::UserSearchAns* pListener = static_cast<nCaplink::UserSearchAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setUserInfoTbl(mUserInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+                mUserInfoTbl.deleteAll(true);
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::UserSearchAns* pListener = static_cast<nCaplink::UserSearchAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::UserSearchAns* pListener = static_cast<nCaplink::UserSearchAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
 void nCaplink::UserSearchReqCtx::request() {
@@ -119,14 +144,6 @@ void nCaplink::UserSearchReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::UserSearchReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::UserSearchReqCtx::MyDTI nCaplink::UserSearchReqCtx::DTI("UserSearchReqCtx", &::nCaplink::HttpRequestContext::DTI, 168ul, 0u, 0u);
-
-MtObject* nCaplink::UserSearchReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::UserSearchReqCtx;
 }
 
 void nCaplink::UserSearchReqCtx::JsonParser::beginArray() {
@@ -248,5 +265,9 @@ void nCaplink::UserSearchReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::UserSearchReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::UserSearchReqCtx::getDTI() const {
+    return nCaplink::UserSearchReqCtx::DTI;
 }
 

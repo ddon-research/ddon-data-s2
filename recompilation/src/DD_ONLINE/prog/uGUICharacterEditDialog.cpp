@@ -27,13 +27,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUICharacterEditDialog::getDTI() const {
-    return uGUICharacterEditDialog::DTI;
+inline uGUICharacterEditDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICharacterEditDialog::MyDTI uGUICharacterEditDialog::DTI("uGUICharacterEditDialog", &::uGUIsMenuBase::DTI, 2928ul, 0u, 0u);
+
+MtObject* uGUICharacterEditDialog::MyDTI::newInstance() const {
+    return new (16u) uGUICharacterEditDialog;
 }
 
-__attribute__((noinline)) uGUICharacterEditDialog::~uGUICharacterEditDialog() {
-    DDON_STUB("uGUICharacterEditDialog::~uGUICharacterEditDialog")
-    /* stub */
+uGUICharacterEditDialog::~uGUICharacterEditDialog() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->setSCMModeEdit(0);
+    if (mpGUIRes) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 bool uGUICharacterEditDialog::loadResource() {
@@ -61,6 +68,14 @@ void uGUICharacterEditDialog::setup() {
     }
 }
 
+u32 uGUICharacterEditDialog::evCtrlDecide(cControl::Message* msg) {
+    return 0;
+}
+
+u32 uGUICharacterEditDialog::evCtrlCancel(cControl::Message* msg) {
+    return 0;
+}
+
 void uGUICharacterEditDialog::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -84,20 +99,7 @@ void uGUICharacterEditDialog::updateInit() {
 void uGUICharacterEditDialog::updateWait() {
 }
 
-u32 uGUICharacterEditDialog::evCtrlDecide(cControl::Message* msg) {
-    return 0;
-}
-
-u32 uGUICharacterEditDialog::evCtrlCancel(cControl::Message* msg) {
-    return 0;
-}
-
-inline uGUICharacterEditDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICharacterEditDialog::MyDTI uGUICharacterEditDialog::DTI("uGUICharacterEditDialog", &::uGUIsMenuBase::DTI, 2928ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUICharacterEditDialog::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacterEditDialog::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uGUICharacterEditDialog::getDTI() const {
+    return uGUICharacterEditDialog::DTI;
 }
 

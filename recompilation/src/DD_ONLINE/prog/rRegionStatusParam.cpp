@@ -25,33 +25,8 @@ extern template __attribute__((noinline)) void rTbl2<cChildRegionStatusParamList
 extern template __attribute__((noinline)) void rTbl2<cParentRegionStatusParam>::allocData(unsigned int);
 #endif
 
-const MtDTI& cChildRegionStatusParam::getDTI() const {
-    return cChildRegionStatusParam::DTI;
-}
-
-MtObject* cChildRegionStatusParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cChildRegionStatusParam;
-}
-
-const MtDTI& cChildRegionStatusParamList::getDTI() const {
-    return cChildRegionStatusParamList::DTI;
-}
-
-cChildRegionStatusParamList::~cChildRegionStatusParamList() {
-    if (mpChildRegion == nullptr) {
-        return;
-    }
-    mpChildRegion->release();
-    mpChildRegion = nullptr;
-}
-
-MtObject* cChildRegionStatusParamList::MyDTI::newInstance() const {
-    return new (16u) cChildRegionStatusParamList;
-}
-
-const MtDTI& cParentRegionStatusParam::getDTI() const {
-    return cParentRegionStatusParam::DTI;
+MtObject* cParentRegionStatusParam::MyDTI::newInstance() const {
+    return new (16u) cParentRegionStatusParam;
 }
 
 cParentRegionStatusParam::~cParentRegionStatusParam() {
@@ -62,12 +37,50 @@ cParentRegionStatusParam::~cParentRegionStatusParam() {
     mpBreakInfo = nullptr;
 }
 
-MtObject* cParentRegionStatusParam::MyDTI::newInstance() const {
-    return new (16u) cParentRegionStatusParam;
+MtObject* rParentRegionStatusParam::MyDTI::newInstance() const {
+    return new (16u) rParentRegionStatusParam;
 }
 
-const MtDTI& rChildRegionStatusParam::getDTI() const {
-    return rChildRegionStatusParam::DTI;
+bool rParentRegionStatusParam::loadData(MtDataReader& in, cParentRegionStatusParam* pData) {
+    nDDOIO::readData(in, pData->mNo);
+    nDDOIO::readData(in, pData->mRegionCategory);
+    nDDOIO::readData(in, pData->mIsReGenerate);
+    nDDOIO::readData(in, pData->mRegenerateProprirty);
+    nDDOIO::readData(in, pData->mHPForEdit[0]);
+    nDDOIO::readData(in, pData->mHPForEdit[1]);
+    nDDOIO::readData(in, pData->mHPForEdit[2]);
+    nDDOIO::readData(in, pData->mHPForEdit[3]);
+    nDDOIO::readData(in, pData->mHPForEdit[4]);
+    pData->mHpMax = pData->getHpMaxFromHpEdit();
+    nDDOIO::readData(in, pData->mShPMax);
+    nDDOIO::readData(in, pData->mShPSpeed);
+    nDDOIO::readData(in, pData->mShPResetTimerMax);
+    nDDOIO::readData(in, pData->mBlPMax);
+    nDDOIO::readData(in, pData->mBlPSpeed);
+    nDDOIO::readData(in, pData->mBlResetTimerMax);
+    nDDOIO::readData(in, pData->mDownPMax);
+    nDDOIO::readData(in, pData->mDownPSpeed);
+    nDDOIO::readData(in, pData->mDownPResetTimerMax);
+    nDDOIO::readData(in, pData->mShakePMax);
+    nDDOIO::readData(in, pData->mShakePSpeed);
+    nDDOIO::readData(in, pData->mShakeResetTimerMax);
+    nDDOIO::readData(in, pData->mRageShrinkMax);
+    nDDOIO::readData(in, pData->mIsDamageToMain);
+    nDDOIO::readData(in, pData->mBreakReactionNo);
+    bool ret = false;
+    if (pData->mpBreakInfo != nullptr) {
+        ret = pData->mpBreakInfo->loadRoot(in);
+    }
+    return ret;
+}
+
+MtObject* cChildRegionStatusParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cChildRegionStatusParam;
+}
+
+MtObject* rChildRegionStatusParam::MyDTI::newInstance() const {
+    return new (16u) rChildRegionStatusParam;
 }
 
 bool rChildRegionStatusParam::loadData(MtDataReader& in, cChildRegionStatusParam* pData) {
@@ -135,20 +148,20 @@ bool rChildRegionStatusParam::loadData(MtDataReader& in, cChildRegionStatusParam
     return true;
 }
 
-MT_CTSTR rChildRegionStatusParam::getExt() const {
-    return "crs";
+MtObject* cChildRegionStatusParamList::MyDTI::newInstance() const {
+    return new (16u) cChildRegionStatusParamList;
 }
 
-u32 rChildRegionStatusParam::getDataVersion() const {
-    return 65;
+cChildRegionStatusParamList::~cChildRegionStatusParamList() {
+    if (mpChildRegion == nullptr) {
+        return;
+    }
+    mpChildRegion->release();
+    mpChildRegion = nullptr;
 }
 
-MtObject* rChildRegionStatusParam::MyDTI::newInstance() const {
-    return new (16u) rChildRegionStatusParam;
-}
-
-const MtDTI& rChildRegionStatusParamList::getDTI() const {
-    return rChildRegionStatusParamList::DTI;
+MtObject* rChildRegionStatusParamList::MyDTI::newInstance() const {
+    return new (16u) rChildRegionStatusParamList;
 }
 
 bool rChildRegionStatusParamList::loadData(MtDataReader& in, cChildRegionStatusParamList* pData) {
@@ -161,53 +174,12 @@ bool rChildRegionStatusParamList::loadData(MtDataReader& in, cChildRegionStatusP
     return false;
 }
 
-MT_CTSTR rChildRegionStatusParamList::getExt() const {
-    return "rsl";
-}
-
-u32 rChildRegionStatusParamList::getDataVersion() const {
-    return 65;
-}
-
-MtObject* rChildRegionStatusParamList::MyDTI::newInstance() const {
-    return new (16u) rChildRegionStatusParamList;
+const MtDTI& cParentRegionStatusParam::getDTI() const {
+    return cParentRegionStatusParam::DTI;
 }
 
 const MtDTI& rParentRegionStatusParam::getDTI() const {
     return rParentRegionStatusParam::DTI;
-}
-
-bool rParentRegionStatusParam::loadData(MtDataReader& in, cParentRegionStatusParam* pData) {
-    nDDOIO::readData(in, pData->mNo);
-    nDDOIO::readData(in, pData->mRegionCategory);
-    nDDOIO::readData(in, pData->mIsReGenerate);
-    nDDOIO::readData(in, pData->mRegenerateProprirty);
-    nDDOIO::readData(in, pData->mHPForEdit[0]);
-    nDDOIO::readData(in, pData->mHPForEdit[1]);
-    nDDOIO::readData(in, pData->mHPForEdit[2]);
-    nDDOIO::readData(in, pData->mHPForEdit[3]);
-    nDDOIO::readData(in, pData->mHPForEdit[4]);
-    pData->mHpMax = pData->getHpMaxFromHpEdit();
-    nDDOIO::readData(in, pData->mShPMax);
-    nDDOIO::readData(in, pData->mShPSpeed);
-    nDDOIO::readData(in, pData->mShPResetTimerMax);
-    nDDOIO::readData(in, pData->mBlPMax);
-    nDDOIO::readData(in, pData->mBlPSpeed);
-    nDDOIO::readData(in, pData->mBlResetTimerMax);
-    nDDOIO::readData(in, pData->mDownPMax);
-    nDDOIO::readData(in, pData->mDownPSpeed);
-    nDDOIO::readData(in, pData->mDownPResetTimerMax);
-    nDDOIO::readData(in, pData->mShakePMax);
-    nDDOIO::readData(in, pData->mShakePSpeed);
-    nDDOIO::readData(in, pData->mShakeResetTimerMax);
-    nDDOIO::readData(in, pData->mRageShrinkMax);
-    nDDOIO::readData(in, pData->mIsDamageToMain);
-    nDDOIO::readData(in, pData->mBreakReactionNo);
-    bool ret = false;
-    if (pData->mpBreakInfo != nullptr) {
-        ret = pData->mpBreakInfo->loadRoot(in);
-    }
-    return ret;
 }
 
 MT_CTSTR rParentRegionStatusParam::getExt() const {
@@ -218,8 +190,36 @@ u32 rParentRegionStatusParam::getDataVersion() const {
     return 65;
 }
 
-MtObject* rParentRegionStatusParam::MyDTI::newInstance() const {
-    return new (16u) rParentRegionStatusParam;
+const MtDTI& rChildRegionStatusParam::getDTI() const {
+    return rChildRegionStatusParam::DTI;
+}
+
+MT_CTSTR rChildRegionStatusParam::getExt() const {
+    return "crs";
+}
+
+u32 rChildRegionStatusParam::getDataVersion() const {
+    return 65;
+}
+
+const MtDTI& cChildRegionStatusParamList::getDTI() const {
+    return cChildRegionStatusParamList::DTI;
+}
+
+const MtDTI& rChildRegionStatusParamList::getDTI() const {
+    return rChildRegionStatusParamList::DTI;
+}
+
+MT_CTSTR rChildRegionStatusParamList::getExt() const {
+    return "rsl";
+}
+
+u32 rChildRegionStatusParamList::getDataVersion() const {
+    return 65;
+}
+
+const MtDTI& cChildRegionStatusParam::getDTI() const {
+    return cChildRegionStatusParam::DTI;
 }
 
 inline cParentRegionStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -246,45 +246,45 @@ inline rChildRegionStatusParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 
 rChildRegionStatusParamList::MyDTI rChildRegionStatusParamList::DTI("rChildRegionStatusParamList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
+template cParentRegionStatusParam* rTbl2<cParentRegionStatusParam>::getData(unsigned int);
+
 template cChildRegionStatusParam* rTbl2<cChildRegionStatusParam>::getData(unsigned int);
 
 template cChildRegionStatusParamList* rTbl2<cChildRegionStatusParamList>::getData(unsigned int);
 
-template cParentRegionStatusParam* rTbl2<cParentRegionStatusParam>::getData(unsigned int);
+template bool rTbl2<cParentRegionStatusParam>::load(MtStream&);
 
 template bool rTbl2<cChildRegionStatusParam>::load(MtStream&);
 
 template bool rTbl2<cChildRegionStatusParamList>::load(MtStream&);
 
-template bool rTbl2<cParentRegionStatusParam>::load(MtStream&);
+template bool rTbl2<cParentRegionStatusParam>::loadCore(MtDataReader&);
 
 template bool rTbl2<cChildRegionStatusParam>::loadCore(MtDataReader&);
 
 template bool rTbl2<cChildRegionStatusParamList>::loadCore(MtDataReader&);
 
-template bool rTbl2<cParentRegionStatusParam>::loadCore(MtDataReader&);
+template const cParentRegionStatusParam* rTbl2<cParentRegionStatusParam>::getData(unsigned int) const;
 
 template const cChildRegionStatusParam* rTbl2<cChildRegionStatusParam>::getData(unsigned int) const;
 
 template const cChildRegionStatusParamList* rTbl2<cChildRegionStatusParamList>::getData(unsigned int) const;
 
-template const cParentRegionStatusParam* rTbl2<cParentRegionStatusParam>::getData(unsigned int) const;
+template unsigned int rTbl2<cParentRegionStatusParam>::getDataNum() const;
 
 template unsigned int rTbl2<cChildRegionStatusParam>::getDataNum() const;
 
 template unsigned int rTbl2<cChildRegionStatusParamList>::getDataNum() const;
 
-template unsigned int rTbl2<cParentRegionStatusParam>::getDataNum() const;
+template rTbl2<cChildRegionStatusParamList>::~rTbl2();
 
 template rTbl2<cChildRegionStatusParam>::~rTbl2();
 
-template rTbl2<cChildRegionStatusParamList>::~rTbl2();
-
 template rTbl2<cParentRegionStatusParam>::~rTbl2();
 
-template void rTbl2<cChildRegionStatusParam>::allocData(unsigned int);
-
 template void rTbl2<cChildRegionStatusParamList>::allocData(unsigned int);
+
+template void rTbl2<cChildRegionStatusParam>::allocData(unsigned int);
 
 template void rTbl2<cParentRegionStatusParam>::allocData(unsigned int);
 

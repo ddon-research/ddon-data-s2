@@ -9,9 +9,9 @@
 #define DDON_STUB(name)
 #endif
 
-MtUI* MtObject::createUI(MtProperty& prop) {
-    return nullptr;
-}
+inline MtObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps) : MtDTI(class_name, ps, 8ul, 0u, 1u, 0u) {}
+
+MtObject::MyDTI MtObject::DTI("MtObject", static_cast<MtDTI*>(nullptr));
 
 void* MtObject::operator new(size_t s) {
     return MtMemory::mpAllocatorType[1]->memAlloc(s, 16u);
@@ -29,6 +29,10 @@ void MtObject::operator delete[](void* padr) {
     MtMemory::mpAllocatorType[1]->memFree(padr);
 }
 
+MtUI* MtObject::createUI(MtProperty& prop) {
+    return nullptr;
+}
+
 bool MtObject::isEnableInstance() const {
     return true;
 }
@@ -36,10 +40,6 @@ bool MtObject::isEnableInstance() const {
 const MtDTI& MtObject::getDTI() const {
     return MtObject::DTI;
 }
-
-inline MtObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps) : MtDTI(class_name, ps, 8ul, 0u, 1u, 0u) {}
-
-MtObject::MyDTI MtObject::DTI("MtObject", static_cast<MtDTI*>(nullptr));
 
 MtObject* MtObject::MyDTI::newInstance() const {
     return new MtObject;

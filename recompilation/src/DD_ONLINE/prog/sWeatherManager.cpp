@@ -71,17 +71,50 @@
 #include "uSkyLight.h"
 #include "uSkyShadow.h"
 #include "uSoundTrigger.h"
+
+f32 MinOver(f32 mn, f32 val) {
+    f32 tmp = val + -1.1920929e-07f;
+    if (mn <= tmp) {
+        return mn;
+    }
+    return val;
+}
+
+f32 MaxOver(f32 mx, f32 val) {
+    f32 tmp = val + 1.1920929e-07f;
+    if (tmp <= mx) {
+        return mx;
+    }
+    return val;
+}
+
+template <typename T>
+inline T MT_MIN(T a, T b) {
+    return a < b ? a : b;
+}
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
+using u32 = unsigned int;
+bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, cWeatherParamInfo* pRes, u32 time);
 extern const MtVector3 elf_WindDefDirection_25a63e0 __asm__("_ZL16WindDefDirection") __attribute__((visibility("hidden")));
 extern const stDumyDirection elf_dumyDirectionTbl_25a63f0[9] __asm__("_ZL16dumyDirectionTbl") __attribute__((visibility("hidden")));
 extern cWeatherParamInfo elf_WeatherParamInfoNone_25a6510 __asm__("_ZL20WeatherParamInfoNone") __attribute__((visibility("hidden")));
 extern cWeatherParamEfcInfo elf_WeatherParamEfcInfoNone_25a6630 __asm__("_ZL23WeatherParamEfcInfoNone") __attribute__((visibility("hidden")));
 
-const MtDTI& cCustomWeatherParam::getDTI() const {
-    return cCustomWeatherParam::DTI;
+sWeatherManager* sWeatherManager::mpInstance;
+
+MtObject* cCustomWeatherParam::MyDTI::newInstance() const {
+    return new (16u) cCustomWeatherParam;
+}
+
+MtObject* sWeatherManager::MyDTI::newInstance() const {
+    return new (16u) sWeatherManager;
+}
+
+void* sWeatherManager::operator new(size_t sz, u32 align) {
+    return sWeatherManager::getAllocator()->memAlloc(sz, align, sWeatherManager::DTI.getID());
 }
 
 void cCustomWeatherParam::setCustomWeatherID(u32 val) {
@@ -96,8 +129,16 @@ void cCustomWeatherParam::setCustomTimeHour(u32 val) {
     mCustomWeatherTime = (val * 0x36EE80u) + (((((((mCustomWeatherTime / 1000u) % 0x15180u) / 3600u) * 0xFFFFF1F0u) + ((mCustomWeatherTime / 1000u) % 0x15180u)) / 60u) * 60000u);
 }
 
+u32 cCustomWeatherParam::getCustomTimeMinite() const {
+    return (((((mCustomWeatherTime / 1000u) % 0x15180u) / 3600u) * 0xFFFFF1F0u) + ((mCustomWeatherTime / 1000u) % 0x15180u)) / 60u;
+}
+
 void cCustomWeatherParam::setCustomTimeMinite(u32 val) {
     mCustomWeatherTime = (val * 60000u) + ((((mCustomWeatherTime / 1000u) % 0x15180u) / 3600u) * 0x36EE80u);
+}
+
+u32 cCustomWeatherParam::getCustomTimeHour() const {
+    return ((mCustomWeatherTime / 1000u) % 0x15180u) / 3600u;
 }
 
 void cCustomWeatherParam::setCustomShadowViewDistance(f32 val) {
@@ -144,6 +185,14 @@ void cCustomWeatherParam::setCustomGrassWindDir(const MtVector3& val) {
     mCustomGrassWindDir = val;
 }
 
+void cCustomWeatherParam::setCustomGrassFadeBeginDistance(f32 val) {
+    mCustomGrassFadeBeginDistance = val;
+}
+
+void cCustomWeatherParam::setCustomGrassFadeEndDistance(f32 val) {
+    mCustomGrassFadeEndDistance = val;
+}
+
 void cCustomWeatherParam::setCustomFogStart(f32 val) {
     mCustomFogStart = val;
 }
@@ -160,25 +209,35 @@ void cCustomWeatherParam::setCustomFogColor(const MtVector3& val) {
     mCustomFogColor = val;
 }
 
-void cCustomWeatherParam::setCustomGrassFadeBeginDistance(f32 val) {
-    mCustomGrassFadeBeginDistance = val;
-}
-
-void cCustomWeatherParam::setCustomGrassFadeEndDistance(f32 val) {
-    mCustomGrassFadeEndDistance = val;
+void cCustomWeatherParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "CustomFlag", mCustomFlag.toArrayPtr(), MtProperty::ATTR_ARRAY, 1);
+    s << MtProperty(this, MtProperty::TYPE_U32, "WeatherID", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomWeatherID), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomWeatherID), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "WeatherTime Full", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomTime), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomTime), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "WeatherTime Hour", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomTimeHour), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomTimeHour), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "WeatherTime Minute", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomTimeMinite), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomTimeMinite), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "ShadowViewDistance", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomShadowViewDistance), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomShadowViewDistance), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "ShadowDepthBias", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomShadowDepthBias), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomShadowDepthBias), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "ShadowSlopeScaledDepthBias", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomShadowSlopeScaledDepthBias), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomShadowSlopeScaledDepthBias), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "ShadowDistanceScaledDepthBias", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomShadowDistanceScaledDepthBias), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomShadowDistanceScaledDepthBias), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "ShadowGroup0", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomShadowGroup0), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomShadowGroup0), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "ShadowGroup1", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomShadowGroup1), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomShadowGroup1), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_VECTOR3, "ShadowDir", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomShadowDir), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomShadowDir), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_VECTOR3, "SunDir", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomSunDir), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomSunDir), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_VECTOR3, "HemiLightColor", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomHemiLightColor), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomHemiLightColor), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_VECTOR3, "HemiLightRevColor", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomHemiLightRevColor), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomHemiLightRevColor), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_VECTOR3, "GrassWindDir", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomGrassWindDir), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomGrassWindDir), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "GrassFadeBeginDistance", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomGrassFadeBeginDistance), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomGrassFadeBeginDistance), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "GrassFadeEndDistance", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomGrassFadeEndDistance), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomGrassFadeEndDistance), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_VECTOR3, "GrassWindDir", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomGrassWindDir), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomGrassWindDir), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "FogStart", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomFogStart), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomFogStart), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "FogEnd", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomFogEnd), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomFogEnd), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_F32, "FogExponentDensity", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomFogExponentDensity), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomFogExponentDensity), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_VECTOR3, "FogColor", reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::getCustomFogColor), reinterpret_cast<MT_MFUNC>(&cCustomWeatherParam::setCustomFogColor), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
 }
 
 static auto ddon_emit_0x01acff60 __attribute__((used)) = &cCustomWeatherParam::getCustomWeatherID;
 
 static auto ddon_emit_0x01acff70 __attribute__((used)) = &cCustomWeatherParam::getCustomTime;
-
-u32 cCustomWeatherParam::getCustomTimeHour() const {
-    return ((mCustomWeatherTime / 1000u) % 0x15180u) / 3600u;
-}
-
-u32 cCustomWeatherParam::getCustomTimeMinite() const {
-    return (((((mCustomWeatherTime / 1000u) % 0x15180u) / 3600u) * 0xFFFFF1F0u) + ((mCustomWeatherTime / 1000u) % 0x15180u)) / 60u;
-}
 
 static auto ddon_emit_0x01acff80 __attribute__((used)) = &cCustomWeatherParam::getCustomShadowViewDistance;
 
@@ -213,27 +272,6 @@ static auto ddon_emit_0x01ad0110 __attribute__((used)) = &cCustomWeatherParam::g
 static auto ddon_emit_0x01ad0120 __attribute__((used)) = &cCustomWeatherParam::getCustomFogExponentDensity;
 
 static auto ddon_emit_0x01ad0130 __attribute__((used)) = &cCustomWeatherParam::getCustomFogColor;
-
-__attribute__((weak)) void cCustomWeatherParam::createProperty(MtPropertyList& s) {
-    DDON_STUB("cCustomWeatherParam::createProperty")
-    /* stub */
-}
-
-inline cCustomWeatherParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCustomWeatherParam::MyDTI cCustomWeatherParam::DTI("cCustomWeatherParam", &::MtObject::DTI, 160ul, 0u, 0u);
-
-MtObject* cCustomWeatherParam::MyDTI::newInstance() const {
-    return new (16u) cCustomWeatherParam;
-}
-
-const MtDTI& sWeatherManager::getDTI() const {
-    return sWeatherManager::DTI;
-}
-
-void* sWeatherManager::operator new(size_t sz, u32 align) {
-    return sWeatherManager::getAllocator()->memAlloc(sz, align, sWeatherManager::DTI.getID());
-}
 
 sWeatherManager::sWeatherManager() {
     if (mpInstance == nullptr) {
@@ -288,8 +326,81 @@ sWeatherManager::sWeatherManager() {
     mLightAndFogZoneMultiListener.setCallbackFunc(&mLightAndFogZoneListener, &cZoneListenerLight::notified);
 }
 
+void sWeatherManager::clearEventParams() {
+    mOnEvent = false;
+    mEventWeatherTime = 0;
+}
+
+void sWeatherManager::clearQuestWeatherParams() {
+    mOnQuestWeather = false;
+}
+
+void sWeatherManager::resetGrassFadeDistanceStage() {
+    mGrassReqFadeDistanceStage = false;
+    mGrassFadeBeginDistanceStage = 3000.0f;
+    mGrassFadeEndDistancStage = 5000.0f;
+}
+
+void sWeatherManager::constructWeatherParam() {
+    mpWeatherSky = nullptr;
+    mpWeatherRefSky = nullptr;
+    mWeatherID = -1;
+    mWeatherIdRef = -1;
+    mWeatherIDOld = -1;
+    mSkyInfiniteLightGroupType = 1;
+    mReqWeatherID = -1;
+    mReqWeatherRate = 0.0f;
+    
+    mInfiniteLightMainDayColor = MtVector3::One;
+    mInfiniteLightSubDayColor = MtVector3::One;
+    mSunScatteredColorLight = MtVector3::One;
+    mSunScatteredColorCloud = MtVector3::One;
+    mSunScatteredColorWater = MtVector3::One;
+    mSunAmbientColorCloud = MtVector3::One;
+    mSunAmbientColorWater = MtVector3::One;
+    mSunDirection = MtVector3::AxisY;
+    
+    mLightMainIntensityScaleBlend = 1.0f;
+    mLightMainSatuationScaleBlend = 1.0f;
+    mDayNightLightChgFrame = 20.0f;
+    mDayNightFogChgFrame = 20.0f;
+    mHemiMoonAgeRate = 1.0f;
+    mHemiLightDayColorBlend = MtVector3::One;
+    mHemiLightDayRevColorBlend = MtVector3::One;
+    mWaterReflectionRate = 1.0f;
+    mWaterLRate = 1.0f;
+    
+    mLightFogZoneChgFrame = 60.0f;
+    mOldWeatherMoonAgeType = MOON_TYPE_OTHER;
+    mHemiMoonAgeChgFrame = 30.0f;
+    mHemiMoonAgeBlend = 1.0f;
+    
+    mpWeatherInfoNow = &WeatherInfoNone;
+    mpWeatherInfomOld = &WeatherInfoNone;
+    mpWeatherParamNow = &::elf_WeatherParamInfoNone_25a6510;
+    mpWeatherParamOld = &::elf_WeatherParamInfoNone_25a6510;
+    mpWeatherParamEfcNow = &::elf_WeatherParamEfcInfoNone_25a6630;
+    mpWeatherParamEfcOld = &::elf_WeatherParamEfcInfoNone_25a6630;
+    
+    mCloudHeightOffset = 20000.0f;
+    
+    mpWeatherScriptEfcNow = &mWeatherScript[0];
+    mpWeatherScriptEfcOld = &mWeatherScript[1];
+    mpWeatherScriptSndNow = &mWeatherScript[2];
+    mpWeatherScriptSndOld = &mWeatherScript[3];
+}
+
+void sWeatherManager::resetEffectColorUpdateTime() {
+    mEffectColorUpdateTime = 30.0f;
+}
+
 __attribute__((noinline)) sWeatherManager::~sWeatherManager() {
     DDON_STUB("sWeatherManager::~sWeatherManager")
+    /* stub */
+}
+
+__attribute__((weak)) void sWeatherManager::clearWeatherStageUnit() {
+    DDON_STUB("sWeatherManager::clearWeatherStageUnit")
     /* stub */
 }
 
@@ -332,15 +443,510 @@ void sWeatherManager::move() {
     }
 }
 
+void sWeatherManager::updatePtr() {
+    nDDOUtility::updateUnitPtr(&mpStarModel);
+    nDDOUtility::updateUnitPtr(&mpSkySchdl);
+    nDDOUtility::updateUnitPtr(&mpGrassWindNml);
+    nDDOUtility::updateUnitPtrArrayErase(&mSkyClouds);
+    nDDOUtility::updateUnitPtr(&mpWeatherSky);
+    nDDOUtility::updateUnitPtr(&mpWeatherRefSky);
+    nDDOUtility::updateUnitPtr(&mpSkySpotLight);
+    nDDOUtility::updateUnitPtr(&mpSkyInfiniteLightMain);
+    nDDOUtility::updateUnitPtr(&mpSkyInfiniteLightSub);
+    nDDOUtility::updateUnitPtr(&mpSkyStableShadow);
+    for (u32 i = 0; i < 4; i++) {
+        mWeatherScript[i].updatePtr();
+    }
+}
+
+void sWeatherManager::updateCustomWeather() {
+    if (mOnEvent || mOnQuestWeather) {
+        if (mOnEvent && mOnQuestWeather) {
+            mBlendWeather = mQuestWeather;
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_ID)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_ID);
+                mBlendWeather.mCustomWeatherID = mEventWeather.mCustomWeatherID;
+            }
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_TIME)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_TIME);
+                mBlendWeather.mCustomWeatherTime = mEventWeather.mCustomWeatherTime;
+            }
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_SHADOW_PARAM)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_SHADOW_PARAM);
+                mBlendWeather.mCustomShadowViewDistance = mEventWeather.mCustomShadowViewDistance;
+                mBlendWeather.mCustomShadowDepthBias = mEventWeather.mCustomShadowDepthBias;
+                mBlendWeather.mCustomShadowSlopeScaledDepthBias = mEventWeather.mCustomShadowSlopeScaledDepthBias;
+                mBlendWeather.mCustomShadowDistanceScaledDepthBias = mEventWeather.mCustomShadowDistanceScaledDepthBias;
+            }
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_SHADOW_GROUP)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_SHADOW_GROUP);
+                mBlendWeather.mCustomShadowAtten = mEventWeather.mCustomShadowAtten;
+            }
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_SHADOW_DIRECTION)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_SHADOW_DIRECTION);
+                mBlendWeather.mCustomShadowDir = mEventWeather.mCustomShadowDir;
+            }
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_LENSFLARE_OFF)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_LENSFLARE_OFF);
+            }
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_LIGHT_DIRECTION)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_LIGHT_DIRECTION);
+                mBlendWeather.mCustomSunDir = mEventWeather.mCustomSunDir;
+            }
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_LIGHT_HEMI_COLOR)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_LIGHT_HEMI_COLOR);
+                mBlendWeather.mCustomHemiLightColor = mEventWeather.mCustomHemiLightColor;
+                mBlendWeather.mCustomHemiLightRevColor = mEventWeather.mCustomHemiLightRevColor;
+            }
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_GRASSWIND_PARAM)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_GRASSWIND_PARAM);
+                mBlendWeather.mCustomGrassWindDir = mEventWeather.mCustomGrassWindDir;
+            }
+            if (mEventWeather.mCustomFlag.check(CUSTOM_WEATHER_FLAG_FOG)) {
+                mBlendWeather.mCustomFlag.set(CUSTOM_WEATHER_FLAG_FOG);
+                mBlendWeather.mCustomFogStart = mEventWeather.mCustomFogStart;
+                mBlendWeather.mCustomFogEnd = mEventWeather.mCustomFogEnd;
+                mBlendWeather.mCustomFogExponentDensity = mEventWeather.mCustomFogExponentDensity;
+                mBlendWeather.mCustomFogColor = mEventWeather.mCustomFogColor;
+            }
+        } else if (mOnEvent) {
+            mBlendWeather = mEventWeather;
+        } else {
+            mBlendWeather = mQuestWeather;
+        }
+        if (isCustomWeatherDisableScrlZone()) {
+            sZoneUnitCtrl::getInstance()->reqZoneCtrlDisable(ZONE_UNIT_CTRL_TYPE_SCRL);
+        }
+    
+    }
+}
+
+void sWeatherManager::updateWeatherTime() {
+    if (mIsReqWeatherTime) {
+        mWeatherTime = mReqWeatherTime;
+    }
+    mIsReqWeatherTime = false;
+    if (mbSyncGameTime) {
+        updateWeatherTimeSync();
+    } else {
+        updateWeatherTimeNoSync();
+    }
+    const cCustomWeatherParam* p_custom = getActCustomWeather(CUSTOM_WEATHER_FLAG_TIME);
+    if (p_custom != nullptr) {
+        mWeatherTime = p_custom->getCustomTime();
+    } else if (mOnEvent) {
+        mWeatherTime = mEventWeatherTime;
+    }
+}
+
+MtVector3 sWeatherManager::calcDummySkySunDirection() const {
+    f32 w_time = static_cast<f32>(mWeatherTime);
+    for (u32 i = 1; i < 9; i++) {
+        const stDumyDirection& tmp = ::elf_dumyDirectionTbl_25a63f0[i];
+        if (w_time > tmp.time) {
+            continue;
+        }
+        if (tmp.time == w_time) {
+            return tmp.dir;
+        }
+        const stDumyDirection& pre = ::elf_dumyDirectionTbl_25a63f0[i - 1];
+        if (pre.time + 1.1920929e-07f >= tmp.time) {
+            continue;
+        }
+        f32 rate = (w_time - pre.time) / (tmp.time - pre.time);
+        MtVector3 ret = MtVector3::lerp(pre.dir, tmp.dir, rate);
+        return ret;
+    }
+    return MtVector3(0.0f, 0.916363f, 0.400349f);
+}
+
+__attribute__((weak)) void sWeatherManager::updateSkyParam() {
+    DDON_STUB("sWeatherManager::updateSkyParam")
+    /* stub */
+}
+
+void sWeatherManager::updateWeatherScript() {
+    u32 w_time = mWeatherTime;
+    float t0 = -6.0f;
+    if (w_time <= 0x112A87Fu) {
+        float t6 = 1.0f;
+        f32 t7 = mZoneIndoorEfcBlend;
+        mWeatherScript[0].setScriptEffectRate(t6 - t7);
+        mWeatherScript[0].setScriptSoundAddVolume(t0);
+        mWeatherScript[0].updateScript();
+        mWeatherScript[1].setScriptEffectRate(t6 - t7);
+        mWeatherScript[1].setScriptSoundAddVolume(t0);
+        mWeatherScript[1].updateScript();
+        mWeatherScript[2].setScriptEffectRate(t6 - t7);
+        mWeatherScript[2].setScriptSoundAddVolume(t0);
+        mWeatherScript[2].updateScript();
+        mWeatherScript[3].setScriptEffectRate(t6 - t7);
+        mWeatherScript[3].setScriptSoundAddVolume(t0);
+        mWeatherScript[3].updateScript();
+        cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
+        if (p_snd_now != nullptr) {
+            f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
+            mWeatherSoundVolumeSub = t13;
+        }
+    } else {
+        if (w_time <= 0x14996FFu) {
+            float t1 = 3600000.0f;
+            float t2 = -6.0f;
+            f32 t5 = nDDOMath::lerp(t2, 0.0f, static_cast<float>(static_cast<int>(w_time - 0x112A880u)) / t1);
+            float t6 = 1.0f;
+            f32 t7 = mZoneIndoorEfcBlend;
+            mWeatherScript[0].setScriptEffectRate(t6 - t7);
+            mWeatherScript[0].setScriptSoundAddVolume(t5);
+            mWeatherScript[0].updateScript();
+            mWeatherScript[1].setScriptEffectRate(t6 - t7);
+            mWeatherScript[1].setScriptSoundAddVolume(t5);
+            mWeatherScript[1].updateScript();
+            mWeatherScript[2].setScriptEffectRate(t6 - t7);
+            mWeatherScript[2].setScriptSoundAddVolume(t5);
+            mWeatherScript[2].updateScript();
+            mWeatherScript[3].setScriptEffectRate(t6 - t7);
+            mWeatherScript[3].setScriptSoundAddVolume(t5);
+            mWeatherScript[3].updateScript();
+            cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
+            if (p_snd_now != nullptr) {
+                f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
+                mWeatherSoundVolumeSub = t13;
+            }
+        } else {
+            if (w_time > 0x3A5D67Fu) {
+                if (w_time <= 0x3DCC4FFu) {
+                    float t3 = 3600000.0f;
+                    float t4 = -6.0f;
+                    f32 t5 = nDDOMath::lerp(0.0f, t4, static_cast<float>(static_cast<int>(w_time - 0x3A5D680u)) / t3);
+                    float t6 = 1.0f;
+                    f32 t7 = mZoneIndoorEfcBlend;
+                    mWeatherScript[0].setScriptEffectRate(t6 - t7);
+                    mWeatherScript[0].setScriptSoundAddVolume(t5);
+                    mWeatherScript[0].updateScript();
+                    mWeatherScript[1].setScriptEffectRate(t6 - t7);
+                    mWeatherScript[1].setScriptSoundAddVolume(t5);
+                    mWeatherScript[1].updateScript();
+                    mWeatherScript[2].setScriptEffectRate(t6 - t7);
+                    mWeatherScript[2].setScriptSoundAddVolume(t5);
+                    mWeatherScript[2].updateScript();
+                    mWeatherScript[3].setScriptEffectRate(t6 - t7);
+                    mWeatherScript[3].setScriptSoundAddVolume(t5);
+                    mWeatherScript[3].updateScript();
+                    cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
+                    if (p_snd_now != nullptr) {
+                        f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
+                        mWeatherSoundVolumeSub = t13;
+                    }
+                } else {
+                    float t6 = 1.0f;
+                    f32 t7 = mZoneIndoorEfcBlend;
+                    mWeatherScript[0].setScriptEffectRate(t6 - t7);
+                    mWeatherScript[0].setScriptSoundAddVolume(t0);
+                    mWeatherScript[0].updateScript();
+                    mWeatherScript[1].setScriptEffectRate(t6 - t7);
+                    mWeatherScript[1].setScriptSoundAddVolume(t0);
+                    mWeatherScript[1].updateScript();
+                    mWeatherScript[2].setScriptEffectRate(t6 - t7);
+                    mWeatherScript[2].setScriptSoundAddVolume(t0);
+                    mWeatherScript[2].updateScript();
+                    mWeatherScript[3].setScriptEffectRate(t6 - t7);
+                    mWeatherScript[3].setScriptSoundAddVolume(t0);
+                    mWeatherScript[3].updateScript();
+                    cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
+                    if (p_snd_now != nullptr) {
+                        f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
+                        mWeatherSoundVolumeSub = t13;
+                    }
+                }
+            } else {
+                float t6 = 1.0f;
+                f32 t7 = mZoneIndoorEfcBlend;
+                mWeatherScript[0].setScriptEffectRate(t6 - t7);
+                mWeatherScript[0].setScriptSoundAddVolume(0.0f);
+                mWeatherScript[0].updateScript();
+                mWeatherScript[1].setScriptEffectRate(t6 - t7);
+                mWeatherScript[1].setScriptSoundAddVolume(0.0f);
+                mWeatherScript[1].updateScript();
+                mWeatherScript[2].setScriptEffectRate(t6 - t7);
+                mWeatherScript[2].setScriptSoundAddVolume(0.0f);
+                mWeatherScript[2].updateScript();
+                mWeatherScript[3].setScriptEffectRate(t6 - t7);
+                mWeatherScript[3].setScriptSoundAddVolume(0.0f);
+                mWeatherScript[3].updateScript();
+                cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
+                if (p_snd_now != nullptr) {
+                    f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
+                    mWeatherSoundVolumeSub = t13;
+                }
+            }
+        }
+    }
+}
+
+void sWeatherManager::updateLightParam() {
+    sZone* t0 = sZone::mpInstance;
+    if (t0 == nullptr) {
+        return;
+    }
+    sCamera* t1 = sCamera::getInstance();
+    uCamera* p_cam = static_cast<sCameraExt*>(t1)->getMainCamera();
+    if (p_cam == nullptr) {
+        return;
+    }
+    unsigned long t3 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(p_cam) + 0);
+    MtMatrix frame104(p_cam->getViewMat());
+    f32 t4 = frame104.m[3].x;
+    f32 t5 = frame104.m[3].y;
+    f32 t6 = frame104.m[0].x;
+    f32 t7 = frame104.m[0].y;
+    f32 t8 = frame104.m[3].z;
+    f32 t9 = frame104.m[0].z;
+    float t10 = -0.0f;
+    f32 t11 = frame104.m[1].x;
+    f32 t12 = frame104.m[1].y;
+    f32 t13 = frame104.m[1].z;
+    f32 t14 = frame104.m[2].x;
+    f32 t15 = frame104.m[2].y;
+    f32 t16 = frame104.m[2].z;
+    mLightAndFogZoneMultiListener.mCheckPos.x = -(((t4 * t6) + (t5 * t7)) + (t8 * t9));
+    mLightAndFogZoneMultiListener.mCheckPos.y = -(((t4 * t11) + (t5 * t12)) + (t8 * t13));
+    mLightAndFogZoneMultiListener.mCheckPos.z = -(((t4 * t14) + (t5 * t15)) + (t8 * t16));
+    mLightAndFogZoneMultiListener.mCheckPos.pad_ = 0.0f;
+    mLightAndFogZoneMultiListener.mIsLine = false;
+    mLightAndFogZoneListener.resetHitParam();
+    mLightAndFogZoneMultiListener.cZoneMultiListener::moveMultiListener(&mLightAndFogZoneMultiListener.mStack);
+}
+
+void sWeatherManager::updateWeatherParamBlend() {
+    uSkyExt* p_sky = mpWeatherSky;
+    if (p_sky != nullptr) {
+        MtVector3 sun_color_light = p_sky->getSunScatteredColor(100.0f);
+        MtVector3 sun_color_cloud = p_sky->getSunScatteredColor(600000.0f);
+        MtVector3 sun_color_water = p_sky->getSunScatteredColor(200000.0f);
+        MtVector3 sun_ambient_water = p_sky->getAmbientColor(200000.0f, 1.0f);
+        MtVector3 sun_ambient_cloud = p_sky->getAmbientColor(200000.0f, 1.0f);
+        setSunScatteredColorLight(sun_color_light);
+        setSunScatteredColorCloud(sun_color_cloud);
+        setSunScatteredColorWater(sun_color_water);
+        setSunAmbientColorWater(sun_ambient_water);
+        setSunAmbientColorCloud(sun_ambient_cloud);
+        mCloudHeightOffset = p_sky->getHeightOffset();
+    } else {
+        mSunScatteredColorLight = MtVector3::One;
+        mSunScatteredColorCloud = MtVector3::One;
+        mSunScatteredColorWater = MtVector3::One;
+        mSunAmbientColorCloud = MtVector3::One;
+        mSunAmbientColorWater = MtVector3::One;
+        mCloudHeightOffset = 20000.0f;
+    }
+    cWeatherParamInfo* p_old = mpWeatherParamOld;
+    if (p_old == nullptr) {
+        return;
+    }
+    cWeatherParamInfo* p_now = mpWeatherParamNow;
+    if (p_now == nullptr) {
+        return;
+    }
+    mWeatherParamResult.lerp(p_old->mWeatherParam, p_now->mWeatherParam, mWeatherBlend);
+    updateWeatherParamMainLightBlend();
+    updateWeatherParamSubLightBlend();
+    updateWeatherParamHemiLightBlend();
+    updateWeatherFogParamBlend();
+}
+
+sWeatherManager::WEATHER_PHASE sWeatherManager::getWeatherPhase() const {
+    return static_cast<WEATHER_PHASE>(!(0.5f > mDayNightBlendRate));
+}
+
+void sWeatherManager::updateZoneIndoor() {
+    if (sCamera::getInstance() != nullptr) {
+        uCamera* p_camera = static_cast<sCameraExt*>(sCamera::getInstance())->getMainCamera();
+        if (p_camera != nullptr) {
+            MtVector3 tgt_pos(p_camera->getTargetPos());
+            MtVector3 cam_pos(p_camera->getCameraPos());
+            MtVector3 sub = tgt_pos - cam_pos;
+            f32 len = sub.length();
+            MtVector3 center_pos;
+            if (len <= 1.1920929e-07f) {
+                center_pos = cam_pos;
+            } else {
+                MtVector3 vec = sub.normalizeFast();
+                f32 add = MT_MIN(len, mZoneIndoorPosIsCameraToPl);
+                center_pos = cam_pos + vec * add;
+            }
+            mZoneIndoorListenerScr.setMyPos(center_pos);
+            mZoneIndoorListenerEfc.setMyPos(center_pos);
+            mZoneIndoorListenerSnd.setMyPos(center_pos);
+        }
+    }
+    mZoneIndoorEfcWeatherOff = false;
+    mZoneIndoorLightIn = false;
+    mZoneIndoorEfcEpvOff = false;
+    mZoneIndoorWindCtrlOff = false;
+    updateZoneIndoorLightBlendBefore(&mZoneIndoorInfiniteLightRate);
+    updateZoneIndoorLightBlendBefore(&mZoneIndoorHemiLightRate);
+    updateZoneIndoorLightBlendBefore(&mZoneIndoorHemiLightRevRate);
+    updateZoneIndoorLightBlendBefore(&mZoneIndoorSubLightRate);
+    mZoneIndoorListenerScr.moveMultiListener();
+    mZoneIndoorListenerEfc.moveMultiListener();
+    mZoneIndoorListenerSnd.moveMultiListener();
+    f32 add_rate = 1.0f / mZoneIndoorBlendFrame * sMain::getInstance()->mDeltaTime;
+    if (mZoneIndoorEfcWeatherOff) {
+        mZoneIndoorEfcBlend = MinOver(1.0f, mZoneIndoorEfcBlend + add_rate);
+    } else {
+        mZoneIndoorEfcBlend = MaxOver(0.0f, mZoneIndoorEfcBlend - add_rate);
+    }
+    mZoneIsUseSkyColorFogOld = mZoneIsUseSkyColorFog;
+    mZoneIsUseSkyColorFog = false;
+    updateZoneIndoorLightBlendAfter(&mZoneIndoorInfiniteLightRate);
+    updateZoneIndoorLightBlendAfter(&mZoneIndoorHemiLightRate);
+    updateZoneIndoorLightBlendAfter(&mZoneIndoorHemiLightRevRate);
+    updateZoneIndoorLightBlendAfter(&mZoneIndoorSubLightRate);
+    updateZoneIndoorSoundChange();
+}
+
+void sWeatherManager::updateOption() {
+    uScheduler* p_schdl = mpSkySchdl;
+    if (p_schdl != nullptr) {
+        if (mOptFlag.check(OPT_SKY_SPOT_OFF)) {
+            if (mpSkySpotLight == nullptr) {
+                cUnit* p_unit = updateOptionSubSkySchdlUnitOff(*p_schdl, uSkySpotLight::DTI, "SkySpotLight");
+                mpSkySpotLight = static_cast<uSkySpotLight*>(p_unit);
+            }
+        }
+        if (mOptFlag.check(OPT_SKY_INF_MAIN_OFF)) {
+            if (mpSkyInfiniteLightMain == nullptr) {
+                cUnit* p_unit = updateOptionSubSkySchdlUnitOff(*p_schdl, uSkyInfiniteLight::DTI, "Light-DMain-SPE");
+                mpSkyInfiniteLightMain = static_cast<uSkyInfiniteLight*>(p_unit);
+            }
+        }
+        if (mOptFlag.check(OPT_SKY_INF_SUB_OFF)) {
+            if (mpSkyInfiniteLightSub == nullptr) {
+                cUnit* p_unit = updateOptionSubSkySchdlUnitOff(*p_schdl, uSkyInfiniteLight::DTI, "Light_sub_SPE");
+                mpSkyInfiniteLightSub = static_cast<uSkyInfiniteLight*>(p_unit);
+            }
+        }
+        if (mOptFlag.check(OPT_SKY_SHADOW_OFF)) {
+            if (mpSkyStableShadow == nullptr) {
+                cUnit* p_unit = updateOptionSubSkySchdlUnitOff(*p_schdl, uSkyStableShadow::DTI, "SkyStableShadow");
+                mpSkyStableShadow = static_cast<uSkyStableShadow*>(p_unit);
+            }
+        }
+    }
+    if (mOptFlag.check(OPT_SKY_CLOUD_OFF)) {
+        for (s32 i = static_cast<s32>(mSkyClouds.length()) - 1; i >= 0; i--) {
+            uSkyCloudModel* p_cloud = mSkyClouds[i];
+            p_cloud->setDraw(false);
+        }
+    }
+}
+
+u32 sWeatherManager::getWeatherTime() const {
+    return mWeatherTime;
+}
+
+void sWeatherManager::updateSkyParamNextWeather() {
+    if (mbSyncGameWeather) {
+        mReqWeatherID = sGame::getInstance()->getWeatherID();
+        mReqWeatherRate = 0.0f;
+    }
+    const cCustomWeatherParam* p_custom = getActCustomWeather(CUSTOM_WEATHER_FLAG_ID);
+    if (p_custom != nullptr) {
+        mReqWeatherID = p_custom->getCustomWeatherID();
+        mReqWeatherRate = 0.0f;
+    }
+    if (getWeatherParamInfo(mReqWeatherID) == nullptr) {
+        s32 req_id = 1;
+        rWeatherParamInfoTbl* p_res = mpWeatherParamInfoTbl.getResPtr();
+        if (p_res != nullptr) {
+            if (p_res->getDataNum() > 0) {
+                cWeatherParamInfo* p_data = p_res->getData(0);
+                if (p_data != nullptr) {
+                    req_id = p_data->mWeatherID;
+                }
+            }
+        }
+        mReqWeatherID = req_id;
+    }
+    if (mReqWeatherID != mWeatherID) {
+        f32 blend = mReqWeatherRate;
+        if (mWeatherID == -1) {
+            blend = 1.0f;
+        }
+        setWeatherID(mReqWeatherID, blend);
+    }
+}
+
+__attribute__((weak)) void sWeatherManager::updateWaterReflectionRate() {
+    DDON_STUB("sWeatherManager::updateWaterReflectionRate")
+    /* stub */
+}
+
+__attribute__((weak)) void sWeatherManager::updateEffectColorParam() {
+    DDON_STUB("sWeatherManager::updateEffectColorParam")
+    /* stub */
+}
+
+void sWeatherManager::updateSkyParamEnvMap() {
+    if (sEnvMapManager::getInstance() == nullptr) {
+        return;
+    }
+    f32 rate = getDayNightBlendRate();
+    rWeatherStageInfo* p_info = mpWeatherStageInfo.getResPtr();
+    if (p_info == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < sEnvMapManager::ENVMAP_MAX_NUM; ++i) {
+        sEnvMapManager::cManageEnvMapBase* p_env = sEnvMapManager::getInstance()->mapManagedEnvMap[i];
+        if (p_env == nullptr) {
+            continue;
+        }
+        sEnvMapManager::cManageEnvMapField* p_env_unit = static_cast<sEnvMapManager::cManageEnvMapField*>(p_env->cast(sEnvMapManager::cManageEnvMapField::DTI));
+        if (p_env_unit == nullptr) {
+            continue;
+        }
+        MtVector3& base_color = p_info->mEnvMapBaseColor[i];
+        MtVector3 color = base_color * p_info->mEnvMapBlendColorScale[i];
+        MtVector4 color_blend(color.x, color.y, color.z, rate);
+        p_env_unit->mBlendColor = color_blend;
+        f32 scale = getEnvMapBaseScale(mpWeatherParamNow, i);
+        f32 scale_old = getEnvMapBaseScale(mpWeatherParamOld, i);
+        p_env_unit->mBaseBlendColor = base_color * nDDOMath::lerp(scale_old, scale, mWeatherBlend);
+    }
+}
+
+void sWeatherManager::setWeatherID(s32 weatherID, f32 blend) {
+    if (!isEnableWeatherIDOnStage(weatherID)) {
+        weatherID = 1;
+    }
+    mWeatherIDOld = mWeatherID;
+    mWeatherID = weatherID;
+    mWeatherBlend = blend;
+    updateWeatherParamNowOld();
+    mWeatherChangeFrame = mpWeatherInfoNow->mToFrame;
+    bool flash = blend > 0.5f;
+    changeWeatherScript(flash);
+}
+
+s32 sWeatherManager::getWeatherMoonAge() const {
+    return mWeatherMoonAge;
+}
+
+f32 sWeatherManager::getWeatherMoonColorRate() const {
+    return mWeatherParamResult.mMoonLRate;
+}
+
+void sWeatherManager::setWeatherMoonEnable(bool b) {
+    if (mpWeatherSky == nullptr) {
+        return;
+    }
+    mpWeatherSky->mMoonEnable = b;
+}
+
 void sWeatherManager::setSyncGame(bool sync) {
     mbSyncGameTime = sync;
     mbSyncGameWeather = sync;
     mbSyncGameMoonAge = sync;
-}
-
-__attribute__((weak)) void sWeatherManager::updatePtr() {
-    DDON_STUB("sWeatherManager::updatePtr")
-    /* stub */
 }
 
 void sWeatherManager::setupEnvMapTexture() {
@@ -435,89 +1041,28 @@ void sWeatherManager::setupEnvMapTexture() {
     }
 }
 
-void sWeatherManager::releaseEnvMapTexture() {
-    // Approximate from the ELF
-    sEnvMapManager* t0 = sEnvMapManager::mpInstance;
-    if (t0 == nullptr) {
-        return;
+bool sWeatherManager::isEnableSky() const {
+    if (mpWeatherSky != nullptr) {
+        return mpWeatherSky->mpResource != nullptr;
+    } else {
+        return false;
     }
-    sEnvMapManager::cManageEnvMapBase* t1 = t0->mapManagedEnvMap[0];
-    if (t1 != nullptr) {
-        t1->setTexture(static_cast<rTexture*>(nullptr));
-        sEnvMapManager* t3 = sEnvMapManager::mpInstance;
-        sEnvMapManager::cManageEnvMapBase* t4 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-        if (t4 != nullptr) {
-            t4->setTexture(static_cast<rTexture*>(nullptr));
-            sEnvMapManager* t6 = sEnvMapManager::mpInstance;
-            if (t6 != nullptr) {
-                sEnvMapManager::cManageEnvMapBase* t7 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[0];
-                if (t7 != nullptr) {
-                    t7->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                    sEnvMapManager* t9 = sEnvMapManager::mpInstance;
-                    sEnvMapManager::cManageEnvMapBase* t10 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-                    if (t10 != nullptr) {
-                        t10->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                    }
-                } else {
-                    sEnvMapManager::cManageEnvMapBase* t10 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-                    if (t10 != nullptr) {
-                        t10->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                    }
-                }
-            }
-        } else {
-            if (t3 != nullptr) {
-                sEnvMapManager::cManageEnvMapBase* t7 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[0];
-                if (t7 != nullptr) {
-                    t7->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                    sEnvMapManager* t9 = sEnvMapManager::mpInstance;
-                    sEnvMapManager::cManageEnvMapBase* t10 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-                    if (t10 != nullptr) {
-                        t10->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                    }
-                } else {
-                    sEnvMapManager::cManageEnvMapBase* t10 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-                    if (t10 != nullptr) {
-                        t10->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                    }
-                }
+}
+
+void sWeatherManager::releaseEnvMapTexture() {
+    if (sEnvMapManager::getInstance() != nullptr) {
+        for (u32 i = 0; i < sEnvMapManager::ENVMAP_MAX_NUM; i++) {
+            sEnvMapManager::cManageEnvMapBase* pEnvMap = sEnvMapManager::getInstance()->mapManagedEnvMap[i];
+            if (pEnvMap != nullptr) {
+                pEnvMap->setTexture(nullptr);
             }
         }
-    } else {
-        sEnvMapManager::cManageEnvMapBase* t4 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-        if (t4 != nullptr) {
-            t4->setTexture(static_cast<rTexture*>(nullptr));
-            sEnvMapManager* t6 = sEnvMapManager::mpInstance;
-            if (t6 != nullptr) {
-                sEnvMapManager::cManageEnvMapBase* t7 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[0];
-                if (t7 != nullptr) {
-                    t7->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                    sEnvMapManager* t9 = sEnvMapManager::mpInstance;
-                    sEnvMapManager::cManageEnvMapBase* t10 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-                    if (t10 != nullptr) {
-                        t10->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                    }
-                } else {
-                    sEnvMapManager::cManageEnvMapBase* t10 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-                    if (t10 != nullptr) {
-                        t10->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                    }
-                }
-            }
-        } else {
-            sEnvMapManager::cManageEnvMapBase* t7 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[0];
-            if (t7 != nullptr) {
-                t7->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                sEnvMapManager* t9 = sEnvMapManager::mpInstance;
-                sEnvMapManager::cManageEnvMapBase* t10 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-                if (t10 != nullptr) {
-                    t10->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                }
-            } else {
-                sEnvMapManager::cManageEnvMapBase* t10 = (sEnvMapManager::mpInstance)->mapManagedEnvMap[1];
-                if (t10 != nullptr) {
-                    t10->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(nullptr));
-                }
+    }
+    if (sEnvMapManager::getInstance() != nullptr) {
+        for (u32 i = 0; i < sEnvMapManager::ENVMAP_MAX_NUM; i++) {
+            sEnvMapManager::cManageEnvMapBase* pEnvMap = sEnvMapManager::getInstance()->mapManagedEnvMap[i];
+            if (pEnvMap != nullptr) {
+                pEnvMap->setRenderTargetTexture(nullptr);
             }
         }
     }
@@ -527,44 +1072,38 @@ void sWeatherManager::setEnvMapSkyForce(bool on) {
     mEnvMapSkyForce = on;
 }
 
-u32 sWeatherManager::getWeatherTime() const {
-    return mWeatherTime;
+void sWeatherManager::releaseWeatherInfoTbl() {
+    mpWeatherInfoTbl.setPtr(static_cast<rWeatherInfoTbl*>(nullptr));
+    mpWeatherInfoNow = &WeatherInfoNone;
+    mpWeatherInfomOld = mpWeatherInfoNow;
+    mWeatherScript[0].endScript();
+    mWeatherScript[1].endScript();
+    mWeatherScript[2].endScript();
+    mWeatherScript[3].endScript();
 }
 
-u32 sWeatherManager::getWeatherTimeHour() const {
-    return ((mWeatherTime / 1000u) % 0x15180u) / 3600u;
+void sWeatherManager::releaseWeatherParamInfoTbl() {
+    mpWeatherParamInfoTbl = nullptr;
+    mpWeatherParamNow = mpWeatherParamOld = &::elf_WeatherParamInfoNone_25a6510;
 }
 
-void sWeatherManager::setWeatherTimefromHMS(u32 hour, u32 min, u32 sec) {
-    mIsReqWeatherTime = true;
-    mReqWeatherTime = ((hour * 0x36EE80u) + (min * 60000u)) + (sec * 1000u);
+void sWeatherManager::releaseWeatherStageInfo() {
+    mpWeatherStageInfo.setPtr(static_cast<rWeatherStageInfo*>(nullptr));
 }
 
-__attribute__((weak)) void sWeatherManager::updateWeatherTime() {
-    DDON_STUB("sWeatherManager::updateWeatherTime")
-    /* stub */
+void sWeatherManager::releaseWeatherParamEfcInfo() {
+    mpWeatherParamEfcInfo = nullptr;
+    mpWeatherParamEfcNow = mpWeatherParamEfcOld = &::elf_WeatherParamEfcInfoNone_25a6630;
 }
 
-__attribute__((weak)) void sWeatherManager::updateSkyParam() {
-    DDON_STUB("sWeatherManager::updateSkyParam")
-    /* stub */
+void sWeatherManager::releaseWeatherEffectParam() {
+    mpWeatherEffectParam.setPtr(static_cast<rWeatherEffectParam*>(nullptr));
 }
 
-__attribute__((weak)) void sWeatherManager::updateSkyParamNextWeather() {
-    DDON_STUB("sWeatherManager::updateSkyParamNextWeather")
-    /* stub */
-}
-
-bool sWeatherManager::isEnableSky() const {
-    if (mpWeatherSky != nullptr) {
-        return mpWeatherSky->mpResource != nullptr;
-    } else {
-        return false;
-    }
-}
-
-sWeatherManager::WEATHER_PHASE sWeatherManager::getWeatherPhase() const {
-    return static_cast<WEATHER_PHASE>(!(0.5f > mDayNightBlendRate));
+void sWeatherManager::setGrassFadeDistanceStage(f32 begin, f32 end) {
+    mGrassReqFadeDistanceStage = true;
+    mGrassFadeBeginDistanceStage = begin;
+    mGrassFadeEndDistancStage = end;
 }
 
 void sWeatherManager::reqWeatherIDFix(u32 id) {
@@ -576,31 +1115,45 @@ void sWeatherManager::reqWeatherIDFix(u32 id) {
     mReqWeatherRate = 1.0f;
 }
 
-s32 sWeatherManager::getWeatherMoonAge() const {
-    return mWeatherMoonAge;
+void sWeatherManager::setLightZoneRes(rZone* resource) {
+    mpLightAndFogZone.setPtr(resource);
 }
 
-f32 sWeatherManager::getWeatherMoonColorRate() const {
-    return mWeatherParamResult.mMoonLRate;
+void sWeatherManager::releaseLightZoneRes() {
+    mpLightAndFogZone.setPtr(static_cast<rZone*>(nullptr));
 }
 
-void sWeatherManager::setWeatherMoonEnable(bool b) {
-    if (mpWeatherSky == nullptr) {
-        return;
-    }
-    mpWeatherSky->mMoonEnable = b;
+u32 sWeatherManager::addLightZoneRes(rZone* pZone, const MtVector3& pos) {
+    return mLightAndFogZoneMultiListener.mStack.addZone(pZone, pos);
 }
 
-void sWeatherManager::setGrassFadeDistanceStage(f32 begin, f32 end) {
-    mGrassReqFadeDistanceStage = true;
-    mGrassFadeBeginDistanceStage = begin;
-    mGrassFadeEndDistancStage = end;
+void sWeatherManager::eraseLightZoneRes(u32 handle) {
+    mLightAndFogZoneMultiListener.mStack.releaseZone(handle);
 }
 
-void sWeatherManager::resetGrassFadeDistanceStage() {
-    mGrassReqFadeDistanceStage = false;
-    mGrassFadeBeginDistanceStage = 3000.0f;
-    mGrassFadeEndDistancStage = 5000.0f;
+s32 sWeatherManager::getCustomDayNightLightID() const {
+    return static_cast<const cZoneListenerLight&>(mLightAndFogZoneListener).getHitZoneID(1u);
+}
+
+s32 sWeatherManager::getCustomDayNightColorFogID() const {
+    return static_cast<const cZoneListenerLight&>(mLightAndFogZoneListener).getHitZoneID(2u);
+}
+
+const cDayNightLightParam& sWeatherManager::getCustomDayNightLight() const {
+    return mLightAndFogZoneListener.mDayNightLightParam;
+}
+
+const cDayNightColorFogParam& sWeatherManager::getCustomDayNightColorFog() const {
+    return mLightAndFogZoneListener.mDayNightColorFogParam;
+}
+
+void sWeatherManager::setWeatherTimefromHMS(u32 hour, u32 min, u32 sec) {
+    mIsReqWeatherTime = true;
+    mReqWeatherTime = ((hour * 0x36EE80u) + (min * 60000u)) + (sec * 1000u);
+}
+
+u32 sWeatherManager::getWeatherTimeHour() const {
+    return ((mWeatherTime / 1000u) % 0x15180u) / 3600u;
 }
 
 void sWeatherManager::setGrassWindOff(bool b) {
@@ -632,6 +1185,14 @@ f32 sWeatherManager::getGrassWindFreq() const {
 
 f32 sWeatherManager::getGrassWindPhase() const {
     return mGrassWindPhase * 3.5f;
+}
+
+f32 sWeatherManager::getEffectColorUpdateTime() const {
+    return mEffectColorUpdateTime;
+}
+
+void sWeatherManager::setEffectColorUpdateTime(f32 val) {
+    mEffectColorUpdateTime = val;
 }
 
 const MtColor& sWeatherManager::getEffectColor(u32 correctType) const {
@@ -670,25 +1231,151 @@ f32 sWeatherManager::getEffectShadowIntensityBlend(u32 correctType) const {
     return mEffectColorParam[(correctType <= 6u) ? correctType : 0u].getShadowIntensityBlend();
 }
 
-f32 sWeatherManager::getEffectColorUpdateTime() const {
-    return mEffectColorUpdateTime;
-}
-
-void sWeatherManager::setEffectColorUpdateTime(f32 val) {
-    mEffectColorUpdateTime = val;
-}
-
-void sWeatherManager::resetEffectColorUpdateTime() {
-    mEffectColorUpdateTime = 30.0f;
+f32 sWeatherManager::getWeatherSoundVolume() const {
+    return mWeatherSoundVolumeSub;
 }
 
 void sWeatherManager::resetWeather() {
     mWeatherID = -1;
 }
 
-__attribute__((weak)) void sWeatherManager::constructWeatherParam() {
-    DDON_STUB("sWeatherManager::constructWeatherParam")
-    /* stub */
+bool sWeatherManager::isEnableWeather() const {
+    return mWeatherSetupRno > 2u;
+}
+
+void sWeatherManager::loadWeatherInfoTbl() {
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    ARC_TAGID t1 = rArchiveListArray::convTagId("weather");
+    cResource* t2 = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_TBL"), 1u, false);
+    mpWeatherInfoTbl.setPtr(static_cast<rWeatherInfoTbl*>(t2));
+    if (t2 != nullptr) {
+        t2->release();
+        sArchiveManager* t3 = sArchiveManager::getInstance();
+        ARC_TAGID t4 = rArchiveListArray::convTagId("weather");
+        cResource* t5 = t3->createRes(t4, rArchiveListArray::convSearchId("RES_ID_PRM"), 1u, false);
+        mpWeatherInfoParam.setPtr(static_cast<rFreeF32Tbl*>(t5));
+        if (t5 != nullptr) {
+            t5->release();
+        }
+        mpWeatherInfoNow = &WeatherInfoNone;
+        mpWeatherInfomOld = mpWeatherInfoNow;
+    } else {
+        sArchiveManager* t3 = sArchiveManager::getInstance();
+        ARC_TAGID t4 = rArchiveListArray::convTagId("weather");
+        cResource* t5 = t3->createRes(t4, rArchiveListArray::convSearchId("RES_ID_PRM"), 1u, false);
+        mpWeatherInfoParam.setPtr(static_cast<rFreeF32Tbl*>(t5));
+        if (t5 != nullptr) {
+            t5->release();
+        }
+        mpWeatherInfoNow = &WeatherInfoNone;
+        mpWeatherInfomOld = mpWeatherInfoNow;
+    }
+}
+
+void sWeatherManager::setWeatherParamInfoTbl(rWeatherParamInfoTbl* pRes) {
+    mpWeatherParamInfoTbl = pRes;
+    mpWeatherParamNow = mpWeatherParamOld = &::elf_WeatherParamInfoNone_25a6510;
+}
+
+f32 sWeatherManager::isDisableSun() const {
+    if (!mOnEvent) {
+        if (mOnQuestWeather && mBlendWeather.mCustomFlag.check(11u)) {
+            return 1.0f;
+        }
+        return 0.0f;
+    } else {
+        if (!mBlendWeather.mCustomFlag.check(11u)) {
+            return 0.0f;
+        } else {
+            return 1.0f;
+        }
+    }
+}
+
+void sWeatherManager::setWeatherStageInfo(rWeatherStageInfo* pRes) {
+    mpWeatherStageInfo.setPtr(pRes);
+}
+
+void sWeatherManager::setWeatherParamEfcInfo(rWeatherParamEfcInfo* pRes) {
+    mpWeatherParamEfcInfo = pRes;
+    mpWeatherParamEfcNow = mpWeatherParamEfcOld = &::elf_WeatherParamEfcInfoNone_25a6630;
+}
+
+void sWeatherManager::setWeatherEffectParam(rWeatherEffectParam* pRes) {
+    mpWeatherEffectParam.setPtr(pRes);
+}
+
+void sWeatherManager::setupWeatherStageUnit() {
+    clearWeatherStageUnit();
+    rWeatherStageInfo* p_wst_info = mpWeatherStageInfo.getResPtr();
+    if (p_wst_info != nullptr) {
+        uSkyExt* p_sky = createSkyUnit(p_wst_info->getSkyRes(), 1, 256, 256);
+        mpWeatherSky = p_sky;
+        loadResStageWeatherSkyStar(p_wst_info, p_sky);
+        if (p_sky != nullptr) {
+            p_sky->onMoon();
+        }
+        {
+            uSkyExt* p_sky = createSkyUnit(p_wst_info->getRefSkyRes(), 18, 128, 128);
+            mpWeatherRefSky = p_sky;
+        }
+        mpStarModel = createStageWeatherModel(p_wst_info->getStarModel());
+        mpSkySchdl = createLightScheduler(p_wst_info->getModelScheduler());
+    }
+    mGrassWindDirection = ::elf_WindDefDirection_25a63e0;
+    mGrassWindAmp = 1.0f;
+    mGrassWindFreq = 1.0f;
+    mGrassWindPhase = 1.0f;
+    createGrassWind();
+    setupEnvMapTexture();
+    initWeatherCloud();
+    initLightZoneRes();
+    initZoneIndoorRes();
+    initZoneIndoorParam();
+    mWeatherParamResult.setupDefault();
+    mFogParamBlend.resetParam();
+    setWeatherID(mWeatherID, 1.0f);
+    updateSkyStar();
+    mWeatherSetupRno = 0;
+    for (u32 i = 0; i < 4; i++) {
+        mWeatherScript[i].setScriptMoveEnable(true);
+    }
+}
+
+void sWeatherManager::loadResStageWeatherSkyStar(rWeatherStageInfo* pStInfo, uSkyExt* pSky) {
+    if (pStInfo == nullptr) {
+        return;
+    }
+    if (pSky == nullptr) {
+        return;
+    }
+    rTexture* p_tex = pStInfo->mpStarTex.mpPtr;
+    if (p_tex == nullptr) {
+        return;
+    }
+    rStarCatalog* p_catalog = pStInfo->mpStarCatalog.mpPtr;
+    if (p_catalog == nullptr) {
+        return;
+    }
+    pSky->setStarTexture(p_tex);
+    pSky->setStarIntensity(30.0f);
+    pSky->setStarSize(pStInfo->mStarSize);
+    pSky->setStarCount(3000u);
+    pSky->setStarrySkyIntensity(pStInfo->mStarrySkyIntensity);
+    pSky->setStarTwinkleAmplitude(pStInfo->mStarTwinkleAmplitude);
+    pSky->setStarCatalog(p_catalog);
+}
+
+void sWeatherManager::initWeatherCloud() {
+    clearWeatherCloud();
+    rWeatherParamInfoTbl* p_info = mpWeatherParamInfoTbl.getResPtr();
+    if (p_info != nullptr) {
+        u32 num = p_info->getDataNum();
+        for (u32 i = 0; i < num; i++) {
+            cWeatherParamInfo* p_w_prm_info = p_info->getData(i);
+            initWeatherCloudSub(p_w_prm_info);
+        }
+    }
 }
 
 bool sWeatherManager::isWeatherAttrFlag(u32 attr) {
@@ -701,54 +1388,6 @@ bool sWeatherManager::isWeatherAttrFlag(u32 attr) {
 __attribute__((weak)) void sWeatherManager::updateWeatherParamNowOld() {
     DDON_STUB("sWeatherManager::updateWeatherParamNowOld")
     /* stub */
-}
-
-void sWeatherManager::setWeatherID(s32 weatherID, f32 blend) {
-    unsigned int v3_9;
-    if (mpWeatherParamInfoTbl.mpPtr == nullptr) {
-        v3_9 = 1;
-    } else {
-        if (mpWeatherParamInfoTbl.mpPtr->getDataNum() == 0) {
-            v3_9 = 1;
-        } else {
-            rWeatherParamInfoTbl* v0_10 = mpWeatherParamInfoTbl.mpPtr;
-            if (v0_10 == nullptr) {
-                v3_9 = 1;
-            } else {
-                if (v0_10->getDataNum() == 0) {
-                    v3_9 = 1;
-                } else {
-                    for (unsigned int i0_3 = 0;;) {
-                        cWeatherParamInfo* t0 = v0_10->getData(i0_3);
-                        if (t0 != nullptr) {
-                            if (t0->mWeatherID == weatherID) {
-                                v3_9 = weatherID;
-                                mWeatherIDOld = mWeatherID;
-                                mWeatherID = static_cast<s32>(v3_9);
-                                mWeatherBlend = blend;
-                                updateWeatherParamNowOld();
-                                mWeatherChangeFrame = mpWeatherInfoNow->mToFrame;
-                                changeWeatherScript(blend > 0.5f);
-                                return;
-                            }
-                        }
-                        if ((i0_3 + 1u) < v0_10->getDataNum()) {
-                            i0_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                    v3_9 = 1;
-                }
-            }
-        }
-    }
-    mWeatherIDOld = mWeatherID;
-    mWeatherID = static_cast<s32>(v3_9);
-    mWeatherBlend = blend;
-    updateWeatherParamNowOld();
-    mWeatherChangeFrame = mpWeatherInfoNow->mToFrame;
-    changeWeatherScript(blend > 0.5f);
 }
 
 void sWeatherManager::changeWeatherScript(bool flash) {
@@ -1083,173 +1722,82 @@ void sWeatherManager::changeWeatherScript(bool flash) {
     }
 }
 
-__attribute__((weak)) void sWeatherManager::initWeatherCloud() {
-    DDON_STUB("sWeatherManager::initWeatherCloud")
-    /* stub */
-}
-
-__attribute__((weak)) void sWeatherManager::initWeatherCloudSub(cWeatherParamInfo* pInfo) {
-    DDON_STUB("sWeatherManager::initWeatherCloudSub")
-    /* stub */
-}
-
-void sWeatherManager::updateWeatherScript() {
-    u32 w_time = mWeatherTime;
-    float t0 = -6.0f;
-    if (w_time <= 0x112A87Fu) {
-        float t6 = 1.0f;
-        f32 t7 = mZoneIndoorEfcBlend;
-        mWeatherScript[0].setScriptEffectRate(t6 - t7);
-        mWeatherScript[0].setScriptSoundAddVolume(t0);
-        mWeatherScript[0].updateScript();
-        mWeatherScript[1].setScriptEffectRate(t6 - t7);
-        mWeatherScript[1].setScriptSoundAddVolume(t0);
-        mWeatherScript[1].updateScript();
-        mWeatherScript[2].setScriptEffectRate(t6 - t7);
-        mWeatherScript[2].setScriptSoundAddVolume(t0);
-        mWeatherScript[2].updateScript();
-        mWeatherScript[3].setScriptEffectRate(t6 - t7);
-        mWeatherScript[3].setScriptSoundAddVolume(t0);
-        mWeatherScript[3].updateScript();
-        cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
-        if (p_snd_now != nullptr) {
-            f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
-            mWeatherSoundVolumeSub = t13;
-        }
-    } else {
-        if (w_time <= 0x14996FFu) {
-            float t1 = 3600000.0f;
-            float t2 = -6.0f;
-            f32 t5 = nDDOMath::lerp(t2, 0.0f, static_cast<float>(static_cast<int>(w_time - 0x112A880u)) / t1);
-            float t6 = 1.0f;
-            f32 t7 = mZoneIndoorEfcBlend;
-            mWeatherScript[0].setScriptEffectRate(t6 - t7);
-            mWeatherScript[0].setScriptSoundAddVolume(t5);
-            mWeatherScript[0].updateScript();
-            mWeatherScript[1].setScriptEffectRate(t6 - t7);
-            mWeatherScript[1].setScriptSoundAddVolume(t5);
-            mWeatherScript[1].updateScript();
-            mWeatherScript[2].setScriptEffectRate(t6 - t7);
-            mWeatherScript[2].setScriptSoundAddVolume(t5);
-            mWeatherScript[2].updateScript();
-            mWeatherScript[3].setScriptEffectRate(t6 - t7);
-            mWeatherScript[3].setScriptSoundAddVolume(t5);
-            mWeatherScript[3].updateScript();
-            cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
-            if (p_snd_now != nullptr) {
-                f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
-                mWeatherSoundVolumeSub = t13;
-            }
-        } else {
-            if (w_time > 0x3A5D67Fu) {
-                if (w_time <= 0x3DCC4FFu) {
-                    float t3 = 3600000.0f;
-                    float t4 = -6.0f;
-                    f32 t5 = nDDOMath::lerp(0.0f, t4, static_cast<float>(static_cast<int>(w_time - 0x3A5D680u)) / t3);
-                    float t6 = 1.0f;
-                    f32 t7 = mZoneIndoorEfcBlend;
-                    mWeatherScript[0].setScriptEffectRate(t6 - t7);
-                    mWeatherScript[0].setScriptSoundAddVolume(t5);
-                    mWeatherScript[0].updateScript();
-                    mWeatherScript[1].setScriptEffectRate(t6 - t7);
-                    mWeatherScript[1].setScriptSoundAddVolume(t5);
-                    mWeatherScript[1].updateScript();
-                    mWeatherScript[2].setScriptEffectRate(t6 - t7);
-                    mWeatherScript[2].setScriptSoundAddVolume(t5);
-                    mWeatherScript[2].updateScript();
-                    mWeatherScript[3].setScriptEffectRate(t6 - t7);
-                    mWeatherScript[3].setScriptSoundAddVolume(t5);
-                    mWeatherScript[3].updateScript();
-                    cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
-                    if (p_snd_now != nullptr) {
-                        f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
-                        mWeatherSoundVolumeSub = t13;
-                    }
-                } else {
-                    float t6 = 1.0f;
-                    f32 t7 = mZoneIndoorEfcBlend;
-                    mWeatherScript[0].setScriptEffectRate(t6 - t7);
-                    mWeatherScript[0].setScriptSoundAddVolume(t0);
-                    mWeatherScript[0].updateScript();
-                    mWeatherScript[1].setScriptEffectRate(t6 - t7);
-                    mWeatherScript[1].setScriptSoundAddVolume(t0);
-                    mWeatherScript[1].updateScript();
-                    mWeatherScript[2].setScriptEffectRate(t6 - t7);
-                    mWeatherScript[2].setScriptSoundAddVolume(t0);
-                    mWeatherScript[2].updateScript();
-                    mWeatherScript[3].setScriptEffectRate(t6 - t7);
-                    mWeatherScript[3].setScriptSoundAddVolume(t0);
-                    mWeatherScript[3].updateScript();
-                    cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
-                    if (p_snd_now != nullptr) {
-                        f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
-                        mWeatherSoundVolumeSub = t13;
-                    }
-                }
-            } else {
-                float t6 = 1.0f;
-                f32 t7 = mZoneIndoorEfcBlend;
-                mWeatherScript[0].setScriptEffectRate(t6 - t7);
-                mWeatherScript[0].setScriptSoundAddVolume(0.0f);
-                mWeatherScript[0].updateScript();
-                mWeatherScript[1].setScriptEffectRate(t6 - t7);
-                mWeatherScript[1].setScriptSoundAddVolume(0.0f);
-                mWeatherScript[1].updateScript();
-                mWeatherScript[2].setScriptEffectRate(t6 - t7);
-                mWeatherScript[2].setScriptSoundAddVolume(0.0f);
-                mWeatherScript[2].updateScript();
-                mWeatherScript[3].setScriptEffectRate(t6 - t7);
-                mWeatherScript[3].setScriptSoundAddVolume(0.0f);
-                mWeatherScript[3].updateScript();
-                cWeatherScript* p_snd_now = mpWeatherScriptSndNow;
-                if (p_snd_now != nullptr) {
-                    f32 t13 = p_snd_now->mScriptIO.mRetSoundVolumeSub;
-                    mWeatherSoundVolumeSub = t13;
-                }
-            }
-        }
-    }
-}
-
-f32 sWeatherManager::getWeatherSoundVolume() const {
-    return mWeatherSoundVolumeSub;
-}
-
-void sWeatherManager::updateWeatherParamBlend() {
-    uSkyExt* p_sky = mpWeatherSky;
-    if (p_sky != nullptr) {
-        MtVector3 sun_color_light = p_sky->getSunScatteredColor(100.0f);
-        MtVector3 sun_color_cloud = p_sky->getSunScatteredColor(600000.0f);
-        MtVector3 sun_color_water = p_sky->getSunScatteredColor(200000.0f);
-        MtVector3 sun_ambient_water = p_sky->getAmbientColor(200000.0f, 1.0f);
-        MtVector3 sun_ambient_cloud = p_sky->getAmbientColor(200000.0f, 1.0f);
-        setSunScatteredColorLight(sun_color_light);
-        setSunScatteredColorCloud(sun_color_cloud);
-        setSunScatteredColorWater(sun_color_water);
-        setSunAmbientColorWater(sun_ambient_water);
-        setSunAmbientColorCloud(sun_ambient_cloud);
-        mCloudHeightOffset = p_sky->getHeightOffset();
-    } else {
-        mSunScatteredColorLight = MtVector3::One;
-        mSunScatteredColorCloud = MtVector3::One;
-        mSunScatteredColorWater = MtVector3::One;
-        mSunAmbientColorCloud = MtVector3::One;
-        mSunAmbientColorWater = MtVector3::One;
-        mCloudHeightOffset = 20000.0f;
+void sWeatherManager::updateWeatherParamHemiLightBlend() {
+    MtVector3 now_day_color(0.039f, 0.1118f, 0.221f);
+    MtVector3 now_day_rev_color(0.09f, 0.108f, 0.11f);
+    MtVector3 old_day_color(0.039f, 0.1118f, 0.221f);
+    MtVector3 old_day_rev_color(0.09f, 0.108f, 0.11f);
+    cWeatherParamInfo* p_now = mpWeatherParamNow;
+    if (p_now != nullptr) {
+        now_day_color = p_now->mLightHemiDayColor;
+        now_day_rev_color = p_now->mLightHemiDayRevColor;
     }
     cWeatherParamInfo* p_old = mpWeatherParamOld;
-    if (p_old == nullptr) {
-        return;
+    if (p_old != nullptr) {
+        old_day_color = p_old->mLightHemiDayColor;
+        old_day_rev_color = p_old->mLightHemiDayRevColor;
     }
-    cWeatherParamInfo* p_now = mpWeatherParamNow;
-    if (p_now == nullptr) {
-        return;
+    MtVector3 day_color = MtVector3::lerp(old_day_color, now_day_color, mWeatherBlend);
+    mHemiLightDayColorBlend = day_color;
+    MtVector3 day_rev_color = MtVector3::lerp(old_day_rev_color, now_day_rev_color, mWeatherBlend);
+    mHemiLightDayRevColorBlend = day_rev_color;
+    rFreeF32Tbl* p_info = mpWeatherInfoParam.getResPtr();
+    if (p_info != nullptr) {
+        u32 type = 2;
+        if (!mZoneIndoorLightIn) {
+            if (isWeatherMoonAgeNew()) {
+                type = 0;
+            }
+            if (isWeatherMoonAgeFullMoon()) {
+                type = 1;
+            }
+        }
+        if (mOldWeatherMoonAgeType != type) {
+            mHemiMoonAgeBlend = 0.0f;
+            mOldWeatherMoonAgeType = type;
+        }
+        f32 moon_rate = p_info->getTagF32("MOON_HEMI_MOON_OTHER", 0.0f);
+        if (!mZoneIndoorLightIn) {
+            if (isWeatherMoonAgeNew()) {
+                moon_rate = p_info->getTagF32("MOON_HEMI_RATE_NEW", 0.0f);
+            } else if (isWeatherMoonAgeFullMoon()) {
+                moon_rate = p_info->getTagF32("MOON_HEMI_RATE_FULL", 0.0f);
+            } else {
+                moon_rate = p_info->getTagF32("MOON_HEMI_RATE_OTHER", 0.0f);
+            }
+        } else {
+            moon_rate = p_info->getTagF32("MOON_HEMI_RATE_OTHER", 0.0f);
+        }
+        f32 chg_spd = 1.0f / mHemiMoonAgeChgFrame;
+        f32 rate = mHemiMoonAgeBlend;
+        if (rate < 1.0f) {
+            moon_rate = MtMath::lerp(mHemiMoonAgeRate, moon_rate, rate);
+            rate += chg_spd * sMain::getInstance()->mDeltaTime;
+            mHemiMoonAgeBlend = rate;
+        }
+        mHemiMoonAgeRate = moon_rate;
+        mOldWeatherMoonAgeType = type;
     }
-    mWeatherParamResult.lerp(p_old->mWeatherParam, p_now->mWeatherParam, mWeatherBlend);
-    updateWeatherParamMainLightBlend();
-    updateWeatherParamSubLightBlend();
-    updateWeatherParamHemiLightBlend();
-    updateWeatherFogParamBlend();
+}
+
+void sWeatherManager::updateWeatherFogParamBlend() {
+    const cCustomWeatherParam* p_custom = getActCustomWeather(CUSTOM_WEATHER_FLAG_FOG);
+    if (p_custom != nullptr) {
+        mFogParamBlend.mStart = p_custom->mCustomFogStart;
+        mFogParamBlend.mEnd = p_custom->mCustomFogEnd;
+        mFogParamBlend.mExponentDensity = p_custom->mCustomFogExponentDensity;
+        mFogParamBlend.mColor = p_custom->mCustomFogColor;
+    } else if (::calcWeatherFogInfoTime(&mFogParamBlend, mpWeatherParamNow, getWeatherTime())) {
+        if (mWeatherID != mWeatherIDOld) {
+            f32 blend = mWeatherBlend;
+            if (blend < 1.0f) {
+                cWeatherFogInfo old_fog;
+                if (::calcWeatherFogInfoTime(&old_fog, mpWeatherParamOld, getWeatherTime())) {
+                    mFogParamBlend.lerp(old_fog, mFogParamBlend, blend);
+                }
+            }
+        }
+    }
 }
 
 f32 sWeatherManager::calcShadowViewDistance(f32 val) const {
@@ -1311,1577 +1859,61 @@ f32 sWeatherManager::getTransparencyMoonEffect() const {
     return mFollowMoonTransparency;
 }
 
-__attribute__((weak)) void sWeatherManager::updateCustomWeather() {
-    DDON_STUB("sWeatherManager::updateCustomWeather")
-    /* stub */
-}
-
-void sWeatherManager::clearEventParams() {
-    mOnEvent = false;
-    mEventWeatherTime = 0;
-}
-
-__attribute__((weak)) void sWeatherManager::beginEventWeather() {
-    DDON_STUB("sWeatherManager::beginEventWeather")
-    /* stub */
+void sWeatherManager::beginEventWeather() {
+    mOnEvent = true;
+    mEventWeatherTime = mWeatherTime;
+    mEventWeather.resetCustomWeatherParam();
 }
 
 void sWeatherManager::endEventWeather() {
     mOnEvent = false;
 }
 
-void sWeatherManager::clearQuestWeatherParams() {
-    mOnQuestWeather = false;
-}
-
-__attribute__((weak)) void sWeatherManager::beginQuestWeather() {
-    DDON_STUB("sWeatherManager::beginQuestWeather")
-    /* stub */
+void sWeatherManager::beginQuestWeather() {
+    mOnQuestWeather = true;
+    mQuestWeather.resetCustomWeatherParam();
 }
 
 void sWeatherManager::endQuestWeather() {
     mOnQuestWeather = false;
 }
 
-void sWeatherManager::loadResStageWeatherSkyStar(rWeatherStageInfo* pStInfo, uSkyExt* pSky) {
-    if (pStInfo == nullptr) {
+void sWeatherManager::initWeatherCloudSub(cWeatherParamInfo* pInfo) {
+    if (pInfo == nullptr) {
         return;
     }
-    if (pSky == nullptr) {
-        return;
-    }
-    rTexture* p_tex = pStInfo->mpStarTex.mpPtr;
-    if (p_tex == nullptr) {
-        return;
-    }
-    rStarCatalog* p_catalog = pStInfo->mpStarCatalog.mpPtr;
-    if (p_catalog == nullptr) {
-        return;
-    }
-    pSky->setStarTexture(p_tex);
-    pSky->setStarIntensity(30.0f);
-    pSky->setStarSize(pStInfo->mStarSize);
-    pSky->setStarCount(3000u);
-    pSky->setStarrySkyIntensity(pStInfo->mStarrySkyIntensity);
-    pSky->setStarTwinkleAmplitude(pStInfo->mStarTwinkleAmplitude);
-    pSky->setStarCatalog(p_catalog);
-}
-
-bool sWeatherManager::isEnableWeather() const {
-    return mWeatherSetupRno > 2u;
-}
-
-void sWeatherManager::loadWeatherInfoTbl() {
-    sArchiveManager* t0 = sArchiveManager::getInstance();
-    ARC_TAGID t1 = rArchiveListArray::convTagId("weather");
-    cResource* t2 = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_TBL"), 1u, false);
-    mpWeatherInfoTbl.setPtr(static_cast<rWeatherInfoTbl*>(t2));
-    if (t2 != nullptr) {
-        t2->release();
-        sArchiveManager* t3 = sArchiveManager::getInstance();
-        ARC_TAGID t4 = rArchiveListArray::convTagId("weather");
-        cResource* t5 = t3->createRes(t4, rArchiveListArray::convSearchId("RES_ID_PRM"), 1u, false);
-        mpWeatherInfoParam.setPtr(static_cast<rFreeF32Tbl*>(t5));
-        if (t5 != nullptr) {
-            t5->release();
-        }
-        mpWeatherInfoNow = &WeatherInfoNone;
-        mpWeatherInfomOld = mpWeatherInfoNow;
-    } else {
-        sArchiveManager* t3 = sArchiveManager::getInstance();
-        ARC_TAGID t4 = rArchiveListArray::convTagId("weather");
-        cResource* t5 = t3->createRes(t4, rArchiveListArray::convSearchId("RES_ID_PRM"), 1u, false);
-        mpWeatherInfoParam.setPtr(static_cast<rFreeF32Tbl*>(t5));
-        if (t5 != nullptr) {
-            t5->release();
-        }
-        mpWeatherInfoNow = &WeatherInfoNone;
-        mpWeatherInfomOld = mpWeatherInfoNow;
-    }
-}
-
-void sWeatherManager::setWeatherParamInfoTbl(rWeatherParamInfoTbl* pRes) {
-    mpWeatherParamInfoTbl = pRes;
-    mpWeatherParamNow = mpWeatherParamOld = &::elf_WeatherParamInfoNone_25a6510;
-}
-
-void sWeatherManager::setWeatherStageInfo(rWeatherStageInfo* pRes) {
-    mpWeatherStageInfo.setPtr(pRes);
-}
-
-void sWeatherManager::setWeatherParamEfcInfo(rWeatherParamEfcInfo* pRes) {
-    mpWeatherParamEfcInfo = pRes;
-    mpWeatherParamEfcNow = mpWeatherParamEfcOld = &::elf_WeatherParamEfcInfoNone_25a6630;
-}
-
-void sWeatherManager::setWeatherEffectParam(rWeatherEffectParam* pRes) {
-    mpWeatherEffectParam.setPtr(pRes);
-}
-
-__attribute__((weak)) void sWeatherManager::setupWeatherStageUnit() {
-    DDON_STUB("sWeatherManager::setupWeatherStageUnit")
-    /* stub */
-}
-
-__attribute__((weak)) void sWeatherManager::clearWeatherStageUnit() {
-    DDON_STUB("sWeatherManager::clearWeatherStageUnit")
-    /* stub */
-}
-
-void sWeatherManager::releaseWeatherInfoTbl() {
-    mpWeatherInfoTbl.setPtr(static_cast<rWeatherInfoTbl*>(nullptr));
-    mpWeatherInfoNow = &WeatherInfoNone;
-    mpWeatherInfomOld = mpWeatherInfoNow;
-    mWeatherScript[0].endScript();
-    mWeatherScript[1].endScript();
-    mWeatherScript[2].endScript();
-    mWeatherScript[3].endScript();
-}
-
-void sWeatherManager::releaseWeatherParamInfoTbl() {
-    mpWeatherParamInfoTbl = nullptr;
-    mpWeatherParamNow = mpWeatherParamOld = &::elf_WeatherParamInfoNone_25a6510;
-}
-
-void sWeatherManager::releaseWeatherStageInfo() {
-    mpWeatherStageInfo.setPtr(static_cast<rWeatherStageInfo*>(nullptr));
-}
-
-void sWeatherManager::releaseWeatherParamEfcInfo() {
-    mpWeatherParamEfcInfo = nullptr;
-    mpWeatherParamEfcNow = mpWeatherParamEfcOld = &::elf_WeatherParamEfcInfoNone_25a6630;
-}
-
-void sWeatherManager::releaseWeatherEffectParam() {
-    mpWeatherEffectParam.setPtr(static_cast<rWeatherEffectParam*>(nullptr));
-}
-
-f32 sWeatherManager::isDisableSun() const {
-    if (!mOnEvent) {
-        if (mOnQuestWeather && mBlendWeather.mCustomFlag.check(11u)) {
-            return 1.0f;
-        }
-        return 0.0f;
-    } else {
-        if (!mBlendWeather.mCustomFlag.check(11u)) {
-            return 0.0f;
-        } else {
-            return 1.0f;
+    u32 cloud_num = pInfo->mClouds.length();
+    for (u32 i = 0; i < cloud_num; i++) {
+        cWeatherCloudModel* p_cloud_info = pInfo->mClouds[i];
+        uSkyCloudModel* p_cloud = createWeatherSkyCloud(pInfo, p_cloud_info);
+        if (p_cloud != nullptr) {
+            mSkyClouds.add(p_cloud);
         }
     }
 }
 
-MtVector3 sWeatherManager::calcDummySkySunDirection() const {
-    f32 w_time = static_cast<f32>(mWeatherTime);
-    for (u32 i = 1; i < 9; i++) {
-        const stDumyDirection& tmp = ::elf_dumyDirectionTbl_25a63f0[i];
-        if (w_time > tmp.time) {
-            continue;
-        }
-        if (tmp.time == w_time) {
-            return tmp.dir;
-        }
-        const stDumyDirection& pre = ::elf_dumyDirectionTbl_25a63f0[i - 1];
-        if (pre.time + 1.1920929e-07f >= tmp.time) {
-            continue;
-        }
-        f32 rate = (w_time - pre.time) / (tmp.time - pre.time);
-        MtVector3 ret = MtVector3::lerp(pre.dir, tmp.dir, rate);
-        return ret;
-    }
-    return MtVector3(0.0f, 0.916363f, 0.400349f);
+void sWeatherManager::setWeatherSkyStableShadowCascadeSmoothOff(bool b) {
+    this->mOptFlag.onoff(sWeatherManager::OPT_SKY_SHADOW_SMOOTH_OFF, b);
 }
 
-void sWeatherManager::updateWeatherParamHemiLightBlend() {
-    // Approximate from the ELF
-    cWeatherParamInfo* p_now = mpWeatherParamNow;
-    float t0 = 0.09f;
-    float t1 = 0.108f;
-    float t2 = 0.11f;
-    float t3 = 0.039f;
-    float t4 = 0.1118f;
-    float t5 = 0.221f;
-    if (p_now == nullptr) {
-        cWeatherParamInfo* p_old = mpWeatherParamOld;
-        if (p_old == nullptr) {
-            f32 t18 = mWeatherBlend;
-            float t19 = 1.0f;
-            mHemiLightDayColorBlend.x = (t3 * t18) + (t3 * (t19 - t18));
-            mHemiLightDayColorBlend.y = (t4 * t18) + (t4 * (t19 - t18));
-            mHemiLightDayColorBlend.z = (t5 * t18) + (t5 * (t19 - t18));
-            mHemiLightDayColorBlend.pad_ = 0.0f;
-            mHemiLightDayRevColorBlend.x = (t0 * t18) + (t0 * (t19 - t18));
-            mHemiLightDayRevColorBlend.y = (t1 * t18) + (t1 * (t19 - t18));
-            mHemiLightDayRevColorBlend.z = (t2 * t18) + (t2 * (t19 - t18));
-            mHemiLightDayRevColorBlend.pad_ = 0.0f;
-            rFreeF32Tbl* p_info = mpWeatherInfoParam.mpPtr;
-            if (p_info != nullptr) {
-                bool t20 = mZoneIndoorLightIn;
-                if (t20) {
-                    u32 t22 = mOldWeatherMoonAgeType;
-                    if (t22 == 2) {
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = 2;
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = 2;
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = 2;
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = 2;
-                            }
-                        }
-                    } else {
-                        mHemiMoonAgeBlend = 0.0f;
-                        mOldWeatherMoonAgeType = 2;
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = 2;
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = 2;
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = 2;
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = 2;
-                            }
-                        }
-                    }
-                } else {
-                    s32 t21 = mWeatherMoonAge;
-                    u32 t22 = mOldWeatherMoonAgeType;
-                    if (t22 == ((t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2))) {
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            }
-                        }
-                    } else {
-                        mHemiMoonAgeBlend = 0.0f;
-                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            f32 t12 = p_old->mLightHemiDayColor.x;
-            f32 t13 = p_old->mLightHemiDayColor.y;
-            f32 t14 = p_old->mLightHemiDayColor.z;
-            f32 t15 = p_old->mLightHemiDayRevColor.x;
-            f32 t16 = p_old->mLightHemiDayRevColor.y;
-            f32 t17 = p_old->mLightHemiDayRevColor.z;
-            f32 t18 = mWeatherBlend;
-            float t19 = 1.0f;
-            mHemiLightDayColorBlend.x = (t3 * t18) + (t12 * (t19 - t18));
-            mHemiLightDayColorBlend.y = (t4 * t18) + (t13 * (t19 - t18));
-            mHemiLightDayColorBlend.z = (t5 * t18) + (t14 * (t19 - t18));
-            mHemiLightDayColorBlend.pad_ = 0.0f;
-            mHemiLightDayRevColorBlend.x = (t0 * t18) + (t15 * (t19 - t18));
-            mHemiLightDayRevColorBlend.y = (t1 * t18) + (t16 * (t19 - t18));
-            mHemiLightDayRevColorBlend.z = (t2 * t18) + (t17 * (t19 - t18));
-            mHemiLightDayRevColorBlend.pad_ = 0.0f;
-            rFreeF32Tbl* p_info = mpWeatherInfoParam.mpPtr;
-            if (p_info != nullptr) {
-                bool t20 = mZoneIndoorLightIn;
-                if (t20) {
-                    u32 t22 = mOldWeatherMoonAgeType;
-                    if (t22 == 2) {
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = 2;
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = 2;
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = 2;
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = 2;
-                            }
-                        }
-                    } else {
-                        mHemiMoonAgeBlend = 0.0f;
-                        mOldWeatherMoonAgeType = 2;
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = 2;
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = 2;
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = 2;
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = 2;
-                            }
-                        }
-                    }
-                } else {
-                    s32 t21 = mWeatherMoonAge;
-                    u32 t22 = mOldWeatherMoonAgeType;
-                    if (t22 == ((t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2))) {
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            }
-                        }
-                    } else {
-                        mHemiMoonAgeBlend = 0.0f;
-                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    } else {
-        f32 t6 = p_now->mLightHemiDayColor.x;
-        f32 t7 = p_now->mLightHemiDayColor.y;
-        f32 t8 = p_now->mLightHemiDayColor.z;
-        f32 t9 = p_now->mLightHemiDayRevColor.x;
-        f32 t10 = p_now->mLightHemiDayRevColor.y;
-        f32 t11 = p_now->mLightHemiDayRevColor.z;
-        cWeatherParamInfo* p_old = mpWeatherParamOld;
-        if (p_old == nullptr) {
-            f32 t18 = mWeatherBlend;
-            float t19 = 1.0f;
-            mHemiLightDayColorBlend.x = (t3 * (t19 - t18)) + (t6 * t18);
-            mHemiLightDayColorBlend.y = (t4 * (t19 - t18)) + (t7 * t18);
-            mHemiLightDayColorBlend.z = (t5 * (t19 - t18)) + (t8 * t18);
-            mHemiLightDayColorBlend.pad_ = 0.0f;
-            mHemiLightDayRevColorBlend.x = (t0 * (t19 - t18)) + (t9 * t18);
-            mHemiLightDayRevColorBlend.y = (t1 * (t19 - t18)) + (t10 * t18);
-            mHemiLightDayRevColorBlend.z = (t2 * (t19 - t18)) + (t11 * t18);
-            mHemiLightDayRevColorBlend.pad_ = 0.0f;
-            rFreeF32Tbl* p_info = mpWeatherInfoParam.mpPtr;
-            if (p_info != nullptr) {
-                bool t20 = mZoneIndoorLightIn;
-                if (t20) {
-                    u32 t22 = mOldWeatherMoonAgeType;
-                    if (t22 == 2) {
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = 2;
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = 2;
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = 2;
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = 2;
-                            }
-                        }
-                    } else {
-                        mHemiMoonAgeBlend = 0.0f;
-                        mOldWeatherMoonAgeType = 2;
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = 2;
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = 2;
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = 2;
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = 2;
-                            }
-                        }
-                    }
-                } else {
-                    s32 t21 = mWeatherMoonAge;
-                    u32 t22 = mOldWeatherMoonAgeType;
-                    if (t22 == ((t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2))) {
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            }
-                        }
-                    } else {
-                        mHemiMoonAgeBlend = 0.0f;
-                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            f32 t12 = p_old->mLightHemiDayColor.x;
-            f32 t13 = p_old->mLightHemiDayColor.y;
-            f32 t14 = p_old->mLightHemiDayColor.z;
-            f32 t15 = p_old->mLightHemiDayRevColor.x;
-            f32 t16 = p_old->mLightHemiDayRevColor.y;
-            f32 t17 = p_old->mLightHemiDayRevColor.z;
-            f32 t18 = mWeatherBlend;
-            float t19 = 1.0f;
-            mHemiLightDayColorBlend.x = (t6 * t18) + (t12 * (t19 - t18));
-            mHemiLightDayColorBlend.y = (t7 * t18) + (t13 * (t19 - t18));
-            mHemiLightDayColorBlend.z = (t8 * t18) + (t14 * (t19 - t18));
-            mHemiLightDayColorBlend.pad_ = 0.0f;
-            mHemiLightDayRevColorBlend.x = (t9 * t18) + (t15 * (t19 - t18));
-            mHemiLightDayRevColorBlend.y = (t10 * t18) + (t16 * (t19 - t18));
-            mHemiLightDayRevColorBlend.z = (t11 * t18) + (t17 * (t19 - t18));
-            mHemiLightDayRevColorBlend.pad_ = 0.0f;
-            rFreeF32Tbl* p_info = mpWeatherInfoParam.mpPtr;
-            if (p_info != nullptr) {
-                bool t20 = mZoneIndoorLightIn;
-                if (t20) {
-                    u32 t22 = mOldWeatherMoonAgeType;
-                    if (t22 == 2) {
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = 2;
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = 2;
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = 2;
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = 2;
-                            }
-                        }
-                    } else {
-                        mHemiMoonAgeBlend = 0.0f;
-                        mOldWeatherMoonAgeType = 2;
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = 2;
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = 2;
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = 2;
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = 2;
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = 2;
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = 2;
-                            }
-                        }
-                    }
-                } else {
-                    s32 t21 = mWeatherMoonAge;
-                    u32 t22 = mOldWeatherMoonAgeType;
-                    if (t22 == ((t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2))) {
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            }
-                        }
-                    } else {
-                        mHemiMoonAgeBlend = 0.0f;
-                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                        u32 t23 = MtCRC::getCRC("MOON_HEMI_MOON_OTHER", 0xFFFFFFFFu);
-                        f32 t24 = p_info->getTagF32(t23, 0.0f);
-                        bool t25 = mZoneIndoorLightIn;
-                        if (!t25) {
-                            s32 t26 = mWeatherMoonAge;
-                            if (t26 == 15) {
-                                u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_FULL", 0xFFFFFFFFu);
-                                f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                float t29 = 1.0f;
-                                f32 rate = mHemiMoonAgeBlend;
-                                if (t29 > rate) {
-                                    f32 t30 = mHemiMoonAgeChgFrame;
-                                    f32 t31 = mHemiMoonAgeRate;
-                                    sMain* t32 = sMain::getInstance();
-                                    f32 t33 = t32->mDeltaTime;
-                                    mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                    mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                } else {
-                                    mHemiMoonAgeRate = moon_rate;
-                                    mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                }
-                            } else {
-                                if (t26 == 0) {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_NEW", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                } else {
-                                    u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                                    f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                                    float t29 = 1.0f;
-                                    f32 rate = mHemiMoonAgeBlend;
-                                    if (t29 > rate) {
-                                        f32 t30 = mHemiMoonAgeChgFrame;
-                                        f32 t31 = mHemiMoonAgeRate;
-                                        sMain* t32 = sMain::getInstance();
-                                        f32 t33 = t32->mDeltaTime;
-                                        mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                        mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    } else {
-                                        mHemiMoonAgeRate = moon_rate;
-                                        mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                                    }
-                                }
-                            }
-                        } else {
-                            u32 t27 = MtCRC::getCRC("MOON_HEMI_RATE_OTHER", 0xFFFFFFFFu);
-                            f32 moon_rate = p_info->getTagF32(t27, 0.0f);
-                            float t29 = 1.0f;
-                            f32 rate = mHemiMoonAgeBlend;
-                            if (t29 > rate) {
-                                f32 t30 = mHemiMoonAgeChgFrame;
-                                f32 t31 = mHemiMoonAgeRate;
-                                sMain* t32 = sMain::getInstance();
-                                f32 t33 = t32->mDeltaTime;
-                                mHemiMoonAgeBlend = rate + (t33 * (t29 / t30));
-                                mHemiMoonAgeRate = t31 + (rate * (moon_rate - t31));
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            } else {
-                                mHemiMoonAgeRate = moon_rate;
-                                mOldWeatherMoonAgeType = (t21 == 15) ? 1u : static_cast<unsigned int>((t21 != 0) * 2);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+void sWeatherManager::setWeatherSkyStableShadowCascade(s32 val) {
+    mOptShadowCascade = val;
+}
+
+bool sWeatherManager::isWeatherSkyStableShadowCascadeSmoothOff() const {
+    return mOptFlag.check(5u);
+}
+
+s32 sWeatherManager::getWeatherSkyStableShadowCascade() const {
+    return mOptShadowCascade;
+}
+
+void sWeatherManager::setWeatherSkyStableShadowBackforwardViewDistance(f32 val) {
+    mOptShadowBackforwardViewDistance = val;
+}
+
+f32 sWeatherManager::getWeatherSkyStableShadowBackforwardViewDistance() const {
+    return mOptShadowBackforwardViewDistance;
 }
 
 void sWeatherManager::calcMainLightColor(MtVector3* pDstColor, f32* pDstColorScale, const MtVector3& nightColor, f32 lightScale, f32 colorScale, bool enableNight) {
@@ -2909,45 +1941,21 @@ void sWeatherManager::calcMainLightColor(MtVector3* pDstColor, f32* pDstColorSca
 }
 
 MtFloat2 sWeatherManager::calcMainLightShadowAtten(const MtFloat2& dayAtten, const MtFloat2& nightAtten, bool enableNight) {
-    // Approximate from the ELF
-    if (!mOnEvent) {
-        if (mOnQuestWeather && mBlendWeather.mCustomFlag.check(4u)) {
-            MtFloat2 ret;
-            ret.x = mBlendWeather.mCustomShadowAtten.x;
-            ret.y = mBlendWeather.mCustomShadowAtten.y;
-            return ret;
-        }
-        if (enableNight) {
-            MtFloat2 ret;
-            ret.x = dayAtten.x + (mDayNightBlendRate * (nightAtten.x - dayAtten.x));
-            ret.y = dayAtten.y + (mDayNightBlendRate * (nightAtten.y - dayAtten.y));
-            return ret;
-        } else {
-            MtFloat2 ret;
-            ret.x = dayAtten.x;
-            ret.y = dayAtten.y;
-            return ret;
-        }
-    } else {
-        if (mBlendWeather.mCustomFlag.check(4u)) {
-            MtFloat2 ret;
-            ret.x = mBlendWeather.mCustomShadowAtten.x;
-            ret.y = mBlendWeather.mCustomShadowAtten.y;
-            return ret;
-        } else {
-            if (enableNight) {
-                MtFloat2 ret;
-                ret.x = dayAtten.x + (mDayNightBlendRate * (nightAtten.x - dayAtten.x));
-                ret.y = dayAtten.y + (mDayNightBlendRate * (nightAtten.y - dayAtten.y));
-                return ret;
-            } else {
-                MtFloat2 ret;
-                ret.x = dayAtten.x;
-                ret.y = dayAtten.y;
-                return ret;
-            }
-        }
+    const cCustomWeatherParam* p_custom = getActCustomWeather(CUSTOM_WEATHER_FLAG_SHADOW_GROUP);
+    if (p_custom != nullptr) {
+        return MtFloat2(p_custom->getCustomShadowGroup0(), p_custom->getCustomShadowGroup1());
     }
+    MtFloat2 ret;
+    if (enableNight) {
+        MtVector2 atten_d(dayAtten);
+        MtVector2 atten_n(nightAtten);
+        MtVector2 atten_dn = MtVector2::lerp(atten_d, atten_n, mDayNightBlendRate);
+        ret = MtFloat2(atten_dn.x, atten_dn.y);
+    } else {
+        MtVector2 atten_d(dayAtten);
+        ret = MtFloat2(atten_d.x, atten_d.y);
+    }
+    return ret;
 }
 
 MtVector3 sWeatherManager::calcMainLightDir(bool enableNight) {
@@ -3009,82 +2017,6 @@ MtVector3 sWeatherManager::calcHemiLightRevColor(const MtVector3& nightColor) {
     return MtVector3(mZoneIndoorHemiLightRevRate.now * ((mDayNightBlendRate * (mHemiMoonAgeRate * nightColor.x)) + (mHemiLightDayRevColorBlend.x * (1.0f - mDayNightBlendRate))), mZoneIndoorHemiLightRevRate.now * ((mDayNightBlendRate * (mHemiMoonAgeRate * nightColor.y)) + (mHemiLightDayRevColorBlend.y * (1.0f - mDayNightBlendRate))), mZoneIndoorHemiLightRevRate.now * ((mDayNightBlendRate * (mHemiMoonAgeRate * nightColor.z)) + (mHemiLightDayRevColorBlend.z * (1.0f - mDayNightBlendRate))));
 }
 
-void sWeatherManager::setLightZoneRes(rZone* resource) {
-    mpLightAndFogZone.setPtr(resource);
-}
-
-void sWeatherManager::releaseLightZoneRes() {
-    mpLightAndFogZone.setPtr(static_cast<rZone*>(nullptr));
-}
-
-u32 sWeatherManager::addLightZoneRes(rZone* pZone, const MtVector3& pos) {
-    return mLightAndFogZoneMultiListener.mStack.addZone(pZone, pos);
-}
-
-void sWeatherManager::eraseLightZoneRes(u32 handle) {
-    mLightAndFogZoneMultiListener.mStack.releaseZone(handle);
-}
-
-void sWeatherManager::updateLightParam() {
-    sZone* t0 = sZone::mpInstance;
-    if (t0 == nullptr) {
-        return;
-    }
-    sCamera* t1 = sCamera::getInstance();
-    uCamera* p_cam = static_cast<sCameraExt*>(t1)->getMainCamera();
-    if (p_cam == nullptr) {
-        return;
-    }
-    unsigned long t3 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(p_cam) + 0);
-    MtMatrix frame104(p_cam->getViewMat());
-    f32 t4 = frame104.m[3].x;
-    f32 t5 = frame104.m[3].y;
-    f32 t6 = frame104.m[0].x;
-    f32 t7 = frame104.m[0].y;
-    f32 t8 = frame104.m[3].z;
-    f32 t9 = frame104.m[0].z;
-    float t10 = -0.0f;
-    f32 t11 = frame104.m[1].x;
-    f32 t12 = frame104.m[1].y;
-    f32 t13 = frame104.m[1].z;
-    f32 t14 = frame104.m[2].x;
-    f32 t15 = frame104.m[2].y;
-    f32 t16 = frame104.m[2].z;
-    mLightAndFogZoneMultiListener.mCheckPos.x = -(((t4 * t6) + (t5 * t7)) + (t8 * t9));
-    mLightAndFogZoneMultiListener.mCheckPos.y = -(((t4 * t11) + (t5 * t12)) + (t8 * t13));
-    mLightAndFogZoneMultiListener.mCheckPos.z = -(((t4 * t14) + (t5 * t15)) + (t8 * t16));
-    mLightAndFogZoneMultiListener.mCheckPos.pad_ = 0.0f;
-    mLightAndFogZoneMultiListener.mIsLine = false;
-    mLightAndFogZoneListener.resetHitParam();
-    mLightAndFogZoneMultiListener.cZoneMultiListener::moveMultiListener(&mLightAndFogZoneMultiListener.mStack);
-}
-
-s32 sWeatherManager::getCustomDayNightLightID() const {
-    return static_cast<const cZoneListenerLight&>(mLightAndFogZoneListener).getHitZoneID(1u);
-}
-
-s32 sWeatherManager::getCustomDayNightColorFogID() const {
-    return static_cast<const cZoneListenerLight&>(mLightAndFogZoneListener).getHitZoneID(2u);
-}
-
-const cDayNightLightParam& sWeatherManager::getCustomDayNightLight() const {
-    return mLightAndFogZoneListener.mDayNightLightParam;
-}
-
-const cDayNightColorFogParam& sWeatherManager::getCustomDayNightColorFog() const {
-    return mLightAndFogZoneListener.mDayNightColorFogParam;
-}
-
-__attribute__((weak)) void sWeatherManager::updateSkyParamEnvMap() {
-    DDON_STUB("sWeatherManager::updateSkyParamEnvMap")
-    /* stub */
-}
-
-__attribute__((weak)) void sWeatherManager::updateWeatherFogParamBlend() {
-    DDON_STUB("sWeatherManager::updateWeatherFogParamBlend")
-    /* stub */
-}
-
 cCommonSkyFogData sWeatherManager::getWeatherFogInfoBlend() {
     f32 SupplimentFrame = mZoneSkyColorFogUseFrame;
     if (mWeatherBlend != 1.0f) {
@@ -3109,83 +2041,6 @@ cCommonSkyFogData sWeatherManager::getIndoorSkyColorFogData() {
 
 MtVector3 sWeatherManager::getSkyAmbientColor(f32 height, f32 scale) {
     return MtVector3(mSunAmbientColorCloud.x * scale, mSunAmbientColorCloud.y * scale, mSunAmbientColorCloud.z * scale);
-}
-
-__attribute__((weak)) void sWeatherManager::updateWaterReflectionRate() {
-    DDON_STUB("sWeatherManager::updateWaterReflectionRate")
-    /* stub */
-}
-
-__attribute__((weak)) void sWeatherManager::updateEffectColorParam() {
-    DDON_STUB("sWeatherManager::updateEffectColorParam")
-    /* stub */
-}
-
-__attribute__((weak)) cZoneIndoorHandle sWeatherManager::addZoneIndoorRes(rZone* pComZone, rZone* pScrZone, rZone* pEfcZone, const MtVector3& pos) {
-    DDON_STUB("sWeatherManager::addZoneIndoorRes")
-    __builtin_unreachable();
-}
-
-__attribute__((weak)) cZoneIndoorHandle sWeatherManager::addZoneIndoorRes(rZone* pComZone, rZone* pScrZone, rZone* pEfcZone, const MtVector3& pos, const MtQuaternion& quat) {
-    DDON_STUB("sWeatherManager::addZoneIndoorRes")
-    __builtin_unreachable();
-}
-
-void sWeatherManager::eraseZoneIndoorRes(cZoneIndoorHandle& handle) {
-    mZoneIndoorListenerScr.mStack.releaseZone(handle.mHandles.elems[0]);
-    mZoneIndoorListenerEfc.mStack.releaseZone(handle.mHandles.elems[1]);
-    mZoneIndoorListenerSnd.mStack.releaseZone(handle.mHandles.elems[2]);
-    mZoneIndoorListenerScr.mStack.releaseZone(handle.mHandles.elems[3]);
-    mZoneIndoorListenerEfc.mStack.releaseZone(handle.mHandles.elems[4]);
-    handle.clear();
-}
-
-void sWeatherManager::releaseZoneIndoorRes() {
-}
-
-__attribute__((weak)) void sWeatherManager::updateZoneIndoor() {
-    DDON_STUB("sWeatherManager::updateZoneIndoor")
-    /* stub */
-}
-
-void sWeatherManager::updateZoneIndoorSoundChange() {
-    s32 req_no = mZoneIndoorSoundReqNo;
-    s32 req_no_old = mZoneIndoorSoundReqNoOld;
-    if (req_no != req_no_old) {
-        rSoundRequest* p_snd_req = mpZoneIndoorSoundAmbientRes.mpPtr;
-        if (req_no > 0) {
-            if (p_snd_req != nullptr) {
-                if (req_no_old > 0) {
-                    sSound::getInstance()->stopSe(p_snd_req, static_cast<const u32>(req_no_old), reinterpret_cast<const uintptr>(this), false);
-                }
-                static_cast<sSoundExt*>(sSound::getInstance())->requestSe(p_snd_req, static_cast<u32>(req_no), reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-            }
-            if (mpWeatherScriptSndNow != nullptr) {
-                mpWeatherScriptSndNow->reqStepScript(3u);
-            }
-        } else {
-            if (p_snd_req != nullptr) {
-                if (req_no_old > 0) {
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(p_snd_req, 315u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                }
-            }
-            if (mpWeatherScriptSndNow != nullptr) {
-                mpWeatherScriptSndNow->reqStepScript(2u);
-            }
-        }
-        mZoneIndoorSoundReqNoOld = req_no;
-        mZoneIndoorSoundReqNo = 0;
-    } else {
-        mZoneIndoorSoundReqNo = 0;
-    }
-}
-
-void sWeatherManager::setSoundAmbientRes(rSoundRequest* pRes) {
-    mpZoneIndoorSoundAmbientRes.setPtr(pRes);
-}
-
-void sWeatherManager::releaseSoundAmbientRes() {
-    mpZoneIndoorSoundAmbientRes.setPtr(static_cast<rSoundRequest*>(nullptr));
 }
 
 void sWeatherManager::callbackZoneIndoorNotifiedScr(const nZone::cLayoutElement& e) {
@@ -3269,6 +2124,82 @@ void sWeatherManager::callbackZoneIndoorNotifiedSnd(const nZone::cLayoutElement&
     }
 }
 
+cZoneIndoorHandle sWeatherManager::addZoneIndoorRes(rZone* pComZone, rZone* pScrZone, rZone* pEfcZone, const MtVector3& pos) {
+    cZoneIndoorHandle ret;
+    if (pComZone != nullptr) {
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_COM_SCR] = mZoneIndoorListenerScr.addZone(pComZone, pos);
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_COM_EFC] = mZoneIndoorListenerEfc.addZone(pComZone, pos);
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_COM_SND] = mZoneIndoorListenerSnd.addZone(pComZone, pos);
+    }
+    if (pScrZone != nullptr) {
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_SP_SCR] = mZoneIndoorListenerScr.addZone(pScrZone, pos);
+    }
+    if (pEfcZone != nullptr) {
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_SP_EFC] = mZoneIndoorListenerEfc.addZone(pEfcZone, pos);
+    }
+    return ret;
+}
+
+cZoneIndoorHandle sWeatherManager::addZoneIndoorRes(rZone* pComZone, rZone* pScrZone, rZone* pEfcZone, const MtVector3& pos, const MtQuaternion& quat) {
+    cZoneIndoorHandle ret;
+    if (pComZone != nullptr) {
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_COM_SCR] = mZoneIndoorListenerScr.addZone(pComZone, pos, quat);
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_COM_EFC] = mZoneIndoorListenerEfc.addZone(pComZone, pos, quat);
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_COM_SND] = mZoneIndoorListenerSnd.addZone(pComZone, pos, quat);
+    }
+    if (pScrZone != nullptr) {
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_SP_SCR] = mZoneIndoorListenerScr.addZone(pScrZone, pos, quat);
+    }
+    if (pEfcZone != nullptr) {
+        ret.mHandles[cZoneIndoorHandle::INZN_IDX_SP_EFC] = mZoneIndoorListenerEfc.addZone(pEfcZone, pos, quat);
+    }
+    return ret;
+}
+
+void sWeatherManager::eraseZoneIndoorRes(cZoneIndoorHandle& handle) {
+    mZoneIndoorListenerScr.mStack.releaseZone(handle.mHandles.elems[0]);
+    mZoneIndoorListenerEfc.mStack.releaseZone(handle.mHandles.elems[1]);
+    mZoneIndoorListenerSnd.mStack.releaseZone(handle.mHandles.elems[2]);
+    mZoneIndoorListenerScr.mStack.releaseZone(handle.mHandles.elems[3]);
+    mZoneIndoorListenerEfc.mStack.releaseZone(handle.mHandles.elems[4]);
+    handle.clear();
+}
+
+void sWeatherManager::releaseZoneIndoorRes() {
+}
+
+void sWeatherManager::updateZoneIndoorSoundChange() {
+    s32 req_no = mZoneIndoorSoundReqNo;
+    s32 req_no_old = mZoneIndoorSoundReqNoOld;
+    if (req_no != req_no_old) {
+        rSoundRequest* p_snd_req = mpZoneIndoorSoundAmbientRes.mpPtr;
+        if (req_no > 0) {
+            if (p_snd_req != nullptr) {
+                if (req_no_old > 0) {
+                    sSound::getInstance()->stopSe(p_snd_req, static_cast<const u32>(req_no_old), reinterpret_cast<const uintptr>(this), false);
+                }
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSe(p_snd_req, static_cast<u32>(req_no), reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+            }
+            if (mpWeatherScriptSndNow != nullptr) {
+                mpWeatherScriptSndNow->reqStepScript(3u);
+            }
+        } else {
+            if (p_snd_req != nullptr) {
+                if (req_no_old > 0) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(p_snd_req, 315u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+                }
+            }
+            if (mpWeatherScriptSndNow != nullptr) {
+                mpWeatherScriptSndNow->reqStepScript(2u);
+            }
+        }
+        mZoneIndoorSoundReqNoOld = req_no;
+        mZoneIndoorSoundReqNo = 0;
+    } else {
+        mZoneIndoorSoundReqNo = 0;
+    }
+}
+
 bool sWeatherManager::callbackZoneIndoorAnalyzeScr(cZoneContents& contents) {
     u32 dti_id = contents.getDTI().getID();
     if (dti_id == cZoneIndoorLight::DTI.mID) {
@@ -3311,75 +2242,43 @@ bool sWeatherManager::callbackZoneIndoorAnalyzeScr(cZoneContents& contents) {
     }
 }
 
-void sWeatherManager::updateOption() {
-    uScheduler* p_schdl = mpSkySchdl;
-    if (p_schdl != nullptr) {
-        if (mOptFlag.check(OPT_SKY_SPOT_OFF)) {
-            if (mpSkySpotLight == nullptr) {
-                cUnit* p_unit = updateOptionSubSkySchdlUnitOff(*p_schdl, uSkySpotLight::DTI, "SkySpotLight");
-                mpSkySpotLight = static_cast<uSkySpotLight*>(p_unit);
-            }
-        }
-        if (mOptFlag.check(OPT_SKY_INF_MAIN_OFF)) {
-            if (mpSkyInfiniteLightMain == nullptr) {
-                cUnit* p_unit = updateOptionSubSkySchdlUnitOff(*p_schdl, uSkyInfiniteLight::DTI, "Light-DMain-SPE");
-                mpSkyInfiniteLightMain = static_cast<uSkyInfiniteLight*>(p_unit);
-            }
-        }
-        if (mOptFlag.check(OPT_SKY_INF_SUB_OFF)) {
-            if (mpSkyInfiniteLightSub == nullptr) {
-                cUnit* p_unit = updateOptionSubSkySchdlUnitOff(*p_schdl, uSkyInfiniteLight::DTI, "Light_sub_SPE");
-                mpSkyInfiniteLightSub = static_cast<uSkyInfiniteLight*>(p_unit);
-            }
-        }
-        if (mOptFlag.check(OPT_SKY_SHADOW_OFF)) {
-            if (mpSkyStableShadow == nullptr) {
-                cUnit* p_unit = updateOptionSubSkySchdlUnitOff(*p_schdl, uSkyStableShadow::DTI, "SkyStableShadow");
-                mpSkyStableShadow = static_cast<uSkyStableShadow*>(p_unit);
-            }
-        }
-    }
-    if (mOptFlag.check(OPT_SKY_CLOUD_OFF)) {
-        for (s32 i = static_cast<s32>(mSkyClouds.length()) - 1; i >= 0; i--) {
-            uSkyCloudModel* p_cloud = mSkyClouds[i];
-            p_cloud->setDraw(false);
-        }
-    }
+void sWeatherManager::setSoundAmbientRes(rSoundRequest* pRes) {
+    mpZoneIndoorSoundAmbientRes.setPtr(pRes);
 }
 
-void sWeatherManager::setWeatherSkyStableShadowCascadeSmoothOff(bool b) {
-    this->mOptFlag.onoff(sWeatherManager::OPT_SKY_SHADOW_SMOOTH_OFF, b);
+void sWeatherManager::releaseSoundAmbientRes() {
+    mpZoneIndoorSoundAmbientRes.setPtr(static_cast<rSoundRequest*>(nullptr));
 }
 
-void sWeatherManager::setWeatherSkyStableShadowCascade(s32 val) {
-    mOptShadowCascade = val;
+const MtDTI& cCustomWeatherParam::getDTI() const {
+    return cCustomWeatherParam::DTI;
 }
 
-bool sWeatherManager::isWeatherSkyStableShadowCascadeSmoothOff() const {
-    return mOptFlag.check(5u);
+const MtDTI& sWeatherManager::getDTI() const {
+    return sWeatherManager::DTI;
 }
 
-s32 sWeatherManager::getWeatherSkyStableShadowCascade() const {
-    return mOptShadowCascade;
-}
+inline cCustomWeatherParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-void sWeatherManager::setWeatherSkyStableShadowBackforwardViewDistance(f32 val) {
-    mOptShadowBackforwardViewDistance = val;
-}
-
-f32 sWeatherManager::getWeatherSkyStableShadowBackforwardViewDistance() const {
-    return mOptShadowBackforwardViewDistance;
-}
+cCustomWeatherParam::MyDTI cCustomWeatherParam::DTI("cCustomWeatherParam", &::MtObject::DTI, 160ul, 0u, 0u);
 
 inline sWeatherManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sWeatherManager::MyDTI sWeatherManager::DTI("sWeatherManager", &::cSystem::DTI, 8240ul, 0u, 0u);
 
-sWeatherManager* sWeatherManager::mpInstance;
+static const MtVector3 WindDefDirection(-0.7071f, 0.0f, -0.7071f);
 
-MtObject* sWeatherManager::MyDTI::newInstance() const {
-    return new (16u) sWeatherManager;
-}
+static const stDumyDirection dumyDirectionTbl[9] = {
+    {MtVector3(0.0f, -0.335452f, -0.942057f), 0},
+    {MtVector3(0.648951f, -0.152128f, -0.745467f), 10800000},
+    {MtVector3(0.917755f, 0.290456f, -0.270854f), 21600000},
+    {MtVector3(0.648951f, 0.733039f, -0.203758f), 32400000},
+    {MtVector3(0.0f, 0.916363f, 0.400349f), 43200000},
+    {MtVector3(-0.648951f, 0.733039f, 0.203758f), 54000000},
+    {MtVector3(-0.917755f, 0.290456f, -0.270854f), 64800000},
+    {MtVector3(-0.64895f, -0.152128f, -0.745467f), 75600000},
+    {MtVector3(0.0f, -0.335452f, -0.942057f), 86400000},
+};
 
 template MtTypedArray<uSkyCloudModel>::~MtTypedArray();
 

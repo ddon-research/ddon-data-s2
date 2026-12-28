@@ -15,13 +15,16 @@
 #define DDON_STUB(name)
 #endif
 
-cZoneListenerEx::~cZoneListenerEx() {
-    DDON_STUB("cZoneListenerEx::~cZoneListenerEx")
-    /* stub */
-}
+inline cZoneListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& cZoneListener::getDTI() const {
-    return cZoneListener::DTI;
+cZoneListener::MyDTI cZoneListener::DTI("cZoneListener", &::MtObject::DTI, 48ul, 0u, 1u);
+
+inline cZoneListenerEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneListenerEx::MyDTI cZoneListenerEx::DTI("cZoneListenerEx", &::cZoneListener::DTI, 184ul, 0u, 0u);
+
+MtObject* cZoneListener::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cZoneListener::cZoneListener() {
@@ -49,18 +52,6 @@ void cZoneListener::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "Call notified", &mFlgCallNotifiedFunction, 3u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Call Contents Callback", &mFlgCallContentsCallbackFunction, 3u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Call Single On Contents Group", &mFlgCallbackSingleCallContentsGroup, 3u, 0u);
-}
-
-MtVector3 cZoneListener::myPos() {
-    return MtVector3::Zero;
-}
-
-MtLineSegment cZoneListener::myLineSegment() {
-    return MtLineSegment(MtVector3::Zero, MtVector3::AxisX);
-}
-
-MtGeomConvex* cZoneListener::myConvex() {
-    return nullptr;
 }
 
 const MtVector3& cZoneListener::getZoneLayoutWorldOffset() const {
@@ -96,16 +87,14 @@ void cZoneListener::unregisterTargetZoneLayout() {
     mpGroupManager = nullptr;
 }
 
-inline cZoneListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneListener::MyDTI cZoneListener::DTI("cZoneListener", &::MtObject::DTI, 48ul, 0u, 1u);
-
-MtObject* cZoneListener::MyDTI::newInstance() const {
-    return nullptr;
+MtObject* cZoneListenerEx::MyDTI::newInstance() const {
+    return new (16u) cZoneListenerEx;
 }
 
-const MtDTI& cZoneListenerEx::getDTI() const {
-    return cZoneListenerEx::DTI;
+cZoneListenerEx::~cZoneListenerEx() {
+    if (mppLayoutElementArray != nullptr) {
+        getAllocator()->memFree(mppLayoutElementArray);
+    }
 }
 
 MtUI* cZoneListenerEx::createUI(MtProperty& prop) {
@@ -117,18 +106,6 @@ void cZoneListenerEx::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mLayoutElementArrayNum", &mLayoutElementArrayNum, 3u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mLayoutElementArrayMax", &mLayoutElementArrayMax, 3u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "HitLayoutArray", reinterpret_cast<MT_MFUNC>(&::cZoneListenerEx::getLayoutElement), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::cZoneListenerEx::getLayoutElementNum), static_cast<MT_MFUNC>(0));
-}
-
-void cZoneListenerEx::notified(const nZone::cLayoutElement& e) {
-    registerLayoutContents(e);
-}
-
-MtVector3 cZoneListenerEx::myPos() {
-    if (mPropMyPosition.mType == 20) {
-        return mPropMyPosition.getVector3();
-    } else {
-        return MtVector3::Zero;
-    }
 }
 
 const nZone::cLayoutElement* cZoneListenerEx::getLayoutElement(u32 LayoutIndex) const {
@@ -143,17 +120,83 @@ u32 cZoneListenerEx::getLayoutElementNum() const {
     return mLayoutElementArrayNum;
 }
 
-__attribute__((weak)) bool cZoneListenerEx::registerLayoutContents(const nZone::cLayoutElement& HitLayoutElement) {
-    DDON_STUB("cZoneListenerEx::registerLayoutContents")
-    return {};
+void cZoneListenerEx::notified(const nZone::cLayoutElement& e) {
+    registerLayoutContents(e);
 }
 
-inline cZoneListenerEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool cZoneListenerEx::registerLayoutContents(const nZone::cLayoutElement& HitLayoutElement) {
+    if (mLayoutElementArrayNum >= mLayoutElementArrayMax) {
+        if (!mFlgAutoExpandBuffer) {
+            return false;
+        }
+        setLayoutElementMax(mLayoutElementArrayMax + 2);
+    }
+    mppLayoutElementArray[mLayoutElementArrayNum] = &HitLayoutElement;
+    mLayoutElementArrayNum++;
+    return true;
+}
 
-cZoneListenerEx::MyDTI cZoneListenerEx::DTI("cZoneListenerEx", &::cZoneListener::DTI, 184ul, 0u, 0u);
+MtVector3 cZoneListenerEx::myPos() {
+    if (mPropMyPosition.mType == 20) {
+        return mPropMyPosition.getVector3();
+    } else {
+        return MtVector3::Zero;
+    }
+}
 
-__attribute__((weak)) MtObject* cZoneListenerEx::MyDTI::newInstance() const {
-    DDON_STUB("cZoneListenerEx::MyDTI::newInstance")
+const MtDTI& cZoneListener::getDTI() const {
+    return cZoneListener::DTI;
+}
+
+MtVector3 cZoneListener::myPos() {
+    return MtVector3::Zero;
+}
+
+MtLineSegment cZoneListener::myLineSegment() {
+    return MtLineSegment(MtVector3::Zero, MtVector3::AxisX);
+}
+
+MtGeomConvex* cZoneListener::myConvex() {
     return nullptr;
+}
+
+const MtDTI& cZoneListenerEx::getDTI() const {
+    return cZoneListenerEx::DTI;
+}
+
+inline cZoneListenerEx::cZoneListenerEx() {
+    // unproven
+    mppLayoutElementArray = nullptr;
+    mLayoutElementArrayNum = 0;
+    mLayoutElementArrayMax = 0;
+    mFlgAutoExpandBuffer = true;
+}
+
+inline void cZoneListenerEx::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
+}
+
+inline void* cZoneListenerEx::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::cZoneListenerEx::DTI.::MtDTI::getID());
+}
+
+inline void cZoneListenerEx::setLayoutElementMax(u32 MaxNum) {
+    const nZone::cLayoutElement** ppArray = static_cast<const nZone::cLayoutElement**>(getAllocator()->memAlloc(sizeof(const nZone::cLayoutElement*) * MaxNum, 16u));
+    if (mLayoutElementArrayNum != 0) {
+        u32 copyNum = mLayoutElementArrayNum;
+        if (copyNum > MaxNum) {
+            copyNum = MaxNum;
+        }
+        memcpy(ppArray, mppLayoutElementArray, sizeof(const nZone::cLayoutElement*) * copyNum);
+        mLayoutElementArrayNum = copyNum;
+    }
+    if (mppLayoutElementArray != nullptr) {
+        getAllocator()->memFree(mppLayoutElementArray);
+    }
+    mppLayoutElementArray = ppArray;
+    mLayoutElementArrayNum = 0;
+    mLayoutElementArrayMax = MaxNum;
 }
 

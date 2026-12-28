@@ -13,72 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataDispelBaseItem::getDTI() const {
-    return CDataDispelBaseItem::DTI;
+MtObject* CDataGetDispelItem::MyDTI::newInstance() const {
+    return new (16u) CDataGetDispelItem;
 }
 
-void* CDataDispelBaseItem::operator new(size_t sz, u32 align) {
-    return CDataDispelBaseItem::getAllocator()->memAlloc(sz, align, CDataDispelBaseItem::DTI.getID());
+void* CDataGetDispelItem::operator new(size_t sz, u32 align) {
+    return CDataGetDispelItem::getAllocator()->memAlloc(sz, align, CDataGetDispelItem::DTI.getID());
 }
 
-void CDataDispelBaseItem::operator delete(void* p_addr) {
-    CDataDispelBaseItem::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataDispelBaseItem::MyDTI::newInstance() const {
-    return new (16u) CDataDispelBaseItem;
-}
-
-const MtDTI& CDataDispelBaseItemData::getDTI() const {
-    return CDataDispelBaseItemData::DTI;
-}
-
-void* CDataDispelBaseItemData::operator new(size_t sz, u32 align) {
-    return CDataDispelBaseItemData::getAllocator()->memAlloc(sz, align, CDataDispelBaseItemData::DTI.getID());
-}
-
-void CDataDispelBaseItemData::operator delete(void* p_addr) {
-    CDataDispelBaseItemData::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataDispelBaseItemData::MyDTI::newInstance() const {
-    return new (16u) CDataDispelBaseItemData;
-}
-
-const MtDTI& CDataDispelCategoryInfo::getDTI() const {
-    return CDataDispelCategoryInfo::DTI;
-}
-
-void* CDataDispelCategoryInfo::operator new(size_t sz, u32 align) {
-    return CDataDispelCategoryInfo::getAllocator()->memAlloc(sz, align, CDataDispelCategoryInfo::DTI.getID());
-}
-
-void CDataDispelCategoryInfo::operator delete(void* p_addr) {
-    CDataDispelCategoryInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataDispelCategoryInfo::MyDTI::newInstance() const {
-    return new (16u) CDataDispelCategoryInfo;
-}
-
-const MtDTI& CDataDispelLotColor::getDTI() const {
-    return CDataDispelLotColor::DTI;
-}
-
-void* CDataDispelLotColor::operator new(size_t sz, u32 align) {
-    return CDataDispelLotColor::getAllocator()->memAlloc(sz, align, CDataDispelLotColor::DTI.getID());
-}
-
-void CDataDispelLotColor::operator delete(void* p_addr) {
-    CDataDispelLotColor::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataDispelLotColor::MyDTI::newInstance() const {
-    return new (16u) CDataDispelLotColor;
-}
-
-const MtDTI& CDataDispelLotCrest::getDTI() const {
-    return CDataDispelLotCrest::DTI;
+MtObject* CDataDispelLotCrest::MyDTI::newInstance() const {
+    return new (16u) CDataDispelLotCrest;
 }
 
 void* CDataDispelLotCrest::operator new(size_t sz, u32 align) {
@@ -89,40 +33,20 @@ void CDataDispelLotCrest::operator delete(void* p_addr) {
     CDataDispelLotCrest::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataDispelLotCrest::MyDTI::newInstance() const {
-    return new (16u) CDataDispelLotCrest;
+MtObject* CDataDispelLotColor::MyDTI::newInstance() const {
+    return new (16u) CDataDispelLotColor;
 }
 
-const MtDTI& CDataDispelLotData::getDTI() const {
-    return CDataDispelLotData::DTI;
+void* CDataDispelLotColor::operator new(size_t sz, u32 align) {
+    return CDataDispelLotColor::getAllocator()->memAlloc(sz, align, CDataDispelLotColor::DTI.getID());
 }
 
-void* CDataDispelLotData::operator new(size_t sz, u32 align) {
-    return CDataDispelLotData::getAllocator()->memAlloc(sz, align, CDataDispelLotData::DTI.getID());
+void CDataDispelLotColor::operator delete(void* p_addr) {
+    CDataDispelLotColor::getAllocator()->memFree(p_addr);
 }
 
-void CDataDispelLotData::operator delete(void* p_addr) {
-    CDataDispelLotData::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataDispelLotData::MyDTI::newInstance() const {
-    return new (16u) CDataDispelLotData;
-}
-
-const MtDTI& CDataDispelLotItem::getDTI() const {
-    return CDataDispelLotItem::DTI;
-}
-
-void CDataDispelLotItem::operator delete(void* p_addr) {
-    CDataDispelLotItem::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataDispelLotItem::MyDTI::newInstance() const {
-    return new (16u) CDataDispelLotItem;
-}
-
-const MtDTI& CDataDispelLotPlus::getDTI() const {
-    return CDataDispelLotPlus::DTI;
+MtObject* CDataDispelLotPlus::MyDTI::newInstance() const {
+    return new (16u) CDataDispelLotPlus;
 }
 
 void* CDataDispelLotPlus::operator new(size_t sz, u32 align) {
@@ -133,20 +57,52 @@ void CDataDispelLotPlus::operator delete(void* p_addr) {
     CDataDispelLotPlus::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataDispelLotPlus::MyDTI::newInstance() const {
-    return new (16u) CDataDispelLotPlus;
+MtObject* CDataDispelLotItem::MyDTI::newInstance() const {
+    return new (16u) CDataDispelLotItem;
 }
 
-const MtDTI& CDataDispelMasterCategoryInfo::getDTI() const {
-    return CDataDispelMasterCategoryInfo::DTI;
+void CDataDispelLotItem::operator delete(void* p_addr) {
+    CDataDispelLotItem::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataDispelMasterCategoryInfo::MyDTI::newInstance() const {
-    return new (16u) CDataDispelMasterCategoryInfo;
+MtObject* CDataDispelLotData::MyDTI::newInstance() const {
+    return new (16u) CDataDispelLotData;
 }
 
-const MtDTI& CDataDispelResultInfo::getDTI() const {
-    return CDataDispelResultInfo::DTI;
+void* CDataDispelLotData::operator new(size_t sz, u32 align) {
+    return CDataDispelLotData::getAllocator()->memAlloc(sz, align, CDataDispelLotData::DTI.getID());
+}
+
+void CDataDispelLotData::operator delete(void* p_addr) {
+    CDataDispelLotData::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataDispelBaseItemData::MyDTI::newInstance() const {
+    return new (16u) CDataDispelBaseItemData;
+}
+
+void* CDataDispelBaseItemData::operator new(size_t sz, u32 align) {
+    return CDataDispelBaseItemData::getAllocator()->memAlloc(sz, align, CDataDispelBaseItemData::DTI.getID());
+}
+
+void CDataDispelBaseItemData::operator delete(void* p_addr) {
+    CDataDispelBaseItemData::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataDispelBaseItem::MyDTI::newInstance() const {
+    return new (16u) CDataDispelBaseItem;
+}
+
+void* CDataDispelBaseItem::operator new(size_t sz, u32 align) {
+    return CDataDispelBaseItem::getAllocator()->memAlloc(sz, align, CDataDispelBaseItem::DTI.getID());
+}
+
+void CDataDispelBaseItem::operator delete(void* p_addr) {
+    CDataDispelBaseItem::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataDispelResultInfo::MyDTI::newInstance() const {
+    return new (16u) CDataDispelResultInfo;
 }
 
 void* CDataDispelResultInfo::operator new(size_t sz, u32 align) {
@@ -157,20 +113,64 @@ void CDataDispelResultInfo::operator delete(void* p_addr) {
     CDataDispelResultInfo::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataDispelResultInfo::MyDTI::newInstance() const {
-    return new (16u) CDataDispelResultInfo;
+MtObject* CDataDispelMasterCategoryInfo::MyDTI::newInstance() const {
+    return new (16u) CDataDispelMasterCategoryInfo;
+}
+
+MtObject* CDataDispelCategoryInfo::MyDTI::newInstance() const {
+    return new (16u) CDataDispelCategoryInfo;
+}
+
+void* CDataDispelCategoryInfo::operator new(size_t sz, u32 align) {
+    return CDataDispelCategoryInfo::getAllocator()->memAlloc(sz, align, CDataDispelCategoryInfo::DTI.getID());
+}
+
+void CDataDispelCategoryInfo::operator delete(void* p_addr) {
+    CDataDispelCategoryInfo::getAllocator()->memFree(p_addr);
+}
+
+const MtDTI& CDataDispelCategoryInfo::getDTI() const {
+    return CDataDispelCategoryInfo::DTI;
+}
+
+const MtDTI& CDataDispelMasterCategoryInfo::getDTI() const {
+    return CDataDispelMasterCategoryInfo::DTI;
+}
+
+const MtDTI& CDataDispelResultInfo::getDTI() const {
+    return CDataDispelResultInfo::DTI;
+}
+
+const MtDTI& CDataDispelBaseItem::getDTI() const {
+    return CDataDispelBaseItem::DTI;
+}
+
+const MtDTI& CDataDispelBaseItemData::getDTI() const {
+    return CDataDispelBaseItemData::DTI;
+}
+
+const MtDTI& CDataDispelLotData::getDTI() const {
+    return CDataDispelLotData::DTI;
+}
+
+const MtDTI& CDataDispelLotItem::getDTI() const {
+    return CDataDispelLotItem::DTI;
+}
+
+const MtDTI& CDataDispelLotPlus::getDTI() const {
+    return CDataDispelLotPlus::DTI;
+}
+
+const MtDTI& CDataDispelLotColor::getDTI() const {
+    return CDataDispelLotColor::DTI;
+}
+
+const MtDTI& CDataDispelLotCrest::getDTI() const {
+    return CDataDispelLotCrest::DTI;
 }
 
 const MtDTI& CDataGetDispelItem::getDTI() const {
     return CDataGetDispelItem::DTI;
-}
-
-void* CDataGetDispelItem::operator new(size_t sz, u32 align) {
-    return CDataGetDispelItem::getAllocator()->memAlloc(sz, align, CDataGetDispelItem::DTI.getID());
-}
-
-MtObject* CDataGetDispelItem::MyDTI::newInstance() const {
-    return new (16u) CDataGetDispelItem;
 }
 
 inline CDataGetDispelItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

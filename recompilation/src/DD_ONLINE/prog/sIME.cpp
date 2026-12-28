@@ -7,6 +7,23 @@
 #define DDON_STUB(name)
 #endif
 
+inline sIME::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sIME::MyDTI sIME::DTI("sIME", &::cSystem::DTI, 40ul, 0u, 1u);
+
+sIME* sIME::mpInstance;
+
+void nIME::InputEvent::clear() {
+    mId = ::nIME::INPUT_EVENT_ID_NONE;
+    mFlags = 0;
+}
+
+nIME::InputInfo::InputInfo() {
+}
+
+nIME::InputInfo::~InputInfo() {
+}
+
 nIME::CandidateDispInfo::CandidateDispInfo() {
     mListNum = 0;
     mListSelectIndex = 0;
@@ -45,19 +62,8 @@ u32 nIME::CandidateDispInfo::getDispNum() const {
     return disp_num;
 }
 
-void nIME::InputEvent::clear() {
-    mId = ::nIME::INPUT_EVENT_ID_NONE;
-    mFlags = 0;
-}
-
-nIME::InputInfo::InputInfo() {
-}
-
-nIME::InputInfo::~InputInfo() {
-}
-
-const MtDTI& sIME::getDTI() const {
-    return sIME::DTI;
+MtObject* sIME::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 sIME::sIME() {
@@ -78,9 +84,6 @@ MtUI* sIME::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-void sIME::move() {
-}
-
 bool sIME::start(MT_CWSTR initialString, cInputTextKeyboardHook* keyboardHook) {
     mInputEvent.mId = nIME::INPUT_EVENT_ID_NONE;
     mInputEvent.mFlags = 0;
@@ -92,6 +95,9 @@ bool sIME::start(MT_CWSTR initialString, cInputTextKeyboardHook* keyboardHook) {
 void sIME::end() {
     mKeyboardHook = nullptr;
     mActive = false;
+}
+
+void sIME::move() {
 }
 
 bool sIME::confirm() {
@@ -113,13 +119,7 @@ MT_CWSTR sIME::getConfirmString() const {
 void sIME::clearConfirmString() {
 }
 
-inline sIME::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sIME::MyDTI sIME::DTI("sIME", &::cSystem::DTI, 40ul, 0u, 1u);
-
-sIME* sIME::mpInstance;
-
-MtObject* sIME::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& sIME::getDTI() const {
+    return sIME::DTI;
 }
 

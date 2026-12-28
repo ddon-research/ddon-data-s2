@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateCraft::getDTI() const {
-    return cTalkStateCraft::DTI;
+inline cTalkStateCraft::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateCraft::MyDTI cTalkStateCraft::DTI("cTalkStateCraft", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateCraft::MyDTI::newInstance() const {
+    return new (16u) cTalkStateCraft;
 }
 
 void* cTalkStateCraft::operator new(size_t sz, u32 align) {
@@ -42,9 +46,28 @@ void cTalkStateCraft::finalize() {
     this->cTalkState::finalize();
 }
 
-__attribute__((weak)) void cTalkStateCraft::update() {
-    DDON_STUB("cTalkStateCraft::update")
-    /* stub */
+void cTalkStateCraft::update() {
+    cTalkState::update();
+    switch (getRno0()) {
+    case R0_CHECK:
+        routineCheck();
+        break;
+    case R0_CREATE:
+        routineCreate();
+        break;
+    case R0_DISP:
+        routineDisp();
+        break;
+    case R0_DISABLE_CREATE:
+        routineDisableCreate();
+        break;
+    case R0_DISABLE_DISP:
+        routineDisableDisp();
+        break;
+    case R0_END:
+        routineEnd();
+        break;
+    }
 }
 
 cTalkStateCraft::cTalkStateCraft() {
@@ -56,11 +79,7 @@ cTalkStateCraft::~cTalkStateCraft() {
 void cTalkStateCraft::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateCraft::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateCraft::MyDTI cTalkStateCraft::DTI("cTalkStateCraft", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateCraft::MyDTI::newInstance() const {
-    return new (16u) cTalkStateCraft;
+const MtDTI& cTalkStateCraft::getDTI() const {
+    return cTalkStateCraft::DTI;
 }
 

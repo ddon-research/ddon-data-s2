@@ -30,8 +30,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateBeautyParlor::getDTI() const {
-    return cTalkStateBeautyParlor::DTI;
+inline cTalkStateBeautyParlor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateBeautyParlor::MyDTI cTalkStateBeautyParlor::DTI("cTalkStateBeautyParlor", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateBeautyParlor::MyDTI::newInstance() const {
+    return new (16u) cTalkStateBeautyParlor;
 }
 
 void* cTalkStateBeautyParlor::operator new(size_t sz, u32 align) {
@@ -127,9 +131,35 @@ void cTalkStateBeautyParlor::update() {
     }
 }
 
-__attribute__((weak)) void cTalkStateBeautyParlor::routineSelectInit() {
-    DDON_STUB("cTalkStateBeautyParlor::routineSelectInit")
-    /* stub */
+void cTalkStateBeautyParlor::routineSelectInit() {
+    cPawnListVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    sTalkManager::getInstance()->clearSelectMember();
+    sTalkManager::getInstance()->addSelectMember(0, cContextInterface::getName(sContextManager::getInstance()->getContextMyPlayer()), 0);
+    for (u32 i = 0; i < list.length(); i++) {
+        CHAR_NAME name;
+        name.setFirstName(list.at(i)->m_wstrName);
+        name.setLastName("");
+        sTalkManager::getInstance()->addSelectMember(list.at(i)->m_unSlotNo, name, list.at(i)->m_nPawnId);
+    }
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
+        return;
+    }
+    cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+    MsgData.setDispGrpNoFromGrpType(58, false, true);
+    static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowInfo(pTalkCp->getName(), sTalkManager::getInstance()->getNpcSex(), 0, false);
+    sTalkManager::getInstance()->setNpcWindowText(MsgData);
+    u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
+    MT_CHAR str[512];
+    for (u32 i = 0; i < sTalkManager::getInstance()->getSelectMemberNum(); i++) {
+        const nTalk::cSelectMember* pMember = sTalkManager::getInstance()->getSelectMember(i);
+        snprintf(str, sizeof(str), "%s %s", pMember->getName().getFirstName(), pMember->getName().getLastName());
+        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(str, 0, nHuman::JOB_ID_NONE, uFinalPageIdx, true);
+        sTalkManager::getInstance()->addSelectData(i, i, 16);
+    }
+    setRno0(4, 0);
 }
 
 void cTalkStateBeautyParlor::routineSelect() {
@@ -161,11 +191,7 @@ cTalkStateBeautyParlor::~cTalkStateBeautyParlor() {
 void cTalkStateBeautyParlor::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateBeautyParlor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateBeautyParlor::MyDTI cTalkStateBeautyParlor::DTI("cTalkStateBeautyParlor", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateBeautyParlor::MyDTI::newInstance() const {
-    return new (16u) cTalkStateBeautyParlor;
+const MtDTI& cTalkStateBeautyParlor::getDTI() const {
+    return cTalkStateBeautyParlor::DTI;
 }
 

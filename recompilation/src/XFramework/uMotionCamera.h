@@ -142,6 +142,14 @@ inline f32 uMotionCamera::getRoll() {
     return mRoll;
 }
 
+inline void uMotionCamera::setCutNo(u32 no) {
+    this->mCut = no;
+}
+
+inline void uMotionCamera::setFrame(f32 v) {
+    this->mFrame = v;
+}
+
 inline void* uMotionCamera::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uMotionCamera::DTI)->memAlloc(sz, align, ::uMotionCamera::DTI.::MtDTI::mID);
 }

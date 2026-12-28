@@ -13,6 +13,7 @@
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class cHumanActCliffClimb;
 class cState;
 class cStateInfo;
 class uDDOModel;
@@ -30,6 +31,7 @@ using u32 = unsigned int;
 
 class cpStateManager : public cpComponent
 {
+    friend class cHumanActCliffClimb;
 public:
     class MyDTI;
 public:

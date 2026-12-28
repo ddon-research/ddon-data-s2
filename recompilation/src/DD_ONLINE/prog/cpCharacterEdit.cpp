@@ -22,6 +22,7 @@
 #include "cpComponent.h"
 #include "cpEquip.h"
 #include "cpTinyChain.h"
+#include "nCharacterEdit.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "../../XFramework/nDrawConstantTable.h"
 #include "../../XFramework/nDrawMaterial.h"
@@ -42,6 +43,8 @@
 #include "rFacialEditJointPreset.h"
 #include "rFatAdjust.h"
 #include "../../XFramework/rModel.h"
+#include "../../XFramework/rSoundRequest.h"
+#include "../../XFramework/rSoundStreamRequest.h"
 #include "../../XFramework/rTexture.h"
 #include "sArchiveManager.h"
 #include "sBakingJointOrder.h"
@@ -183,8 +186,12 @@ u32 FacialJntNo[65] = {
     223,
 };
 
-const MtDTI& cpCharacterEdit::getDTI() const {
-    return cpCharacterEdit::DTI;
+inline cpCharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpCharacterEdit::MyDTI cpCharacterEdit::DTI("cpCharacterEdit", &::cpComponent::DTI, 1680ul, 0u, 0u);
+
+MtObject* cpCharacterEdit::MyDTI::newInstance() const {
+    return new (16u) cpCharacterEdit;
 }
 
 void* cpCharacterEdit::operator new(size_t sz, u32 align) {
@@ -249,9 +256,135 @@ __attribute__((noinline)) cpCharacterEdit::~cpCharacterEdit() {
     /* stub */
 }
 
+void cpCharacterEdit::removeConstraint() {
+    for (s32 i = 0; i < 134; i++) {
+        if (mpCnsEdit[i] != nullptr) {
+            mpCnsEdit[i]->remove();
+            if (mpCnsEdit[i] != nullptr) {
+                delete mpCnsEdit[i];
+                mpCnsEdit[i] = nullptr;
+            }
+        }
+    }
+    for (s32 i = 0; i < 12; i++) {
+        if (mpCnsScaleFix[i] != nullptr) {
+            mpCnsScaleFix[i]->remove();
+            if (mpCnsScaleFix[i] != nullptr) {
+                delete mpCnsScaleFix[i];
+                mpCnsScaleFix[i] = nullptr;
+            }
+        }
+    }
+}
+
 void cpCharacterEdit::setOwner(MtObject* pOwner) {
     mpOwner = pOwner;
     mpBodyModel = static_cast<uModel*>(pOwner);
+}
+
+void cpCharacterEdit::setResource(rCharacterEdit* pRes) {
+    if (pRes == mpResource) {
+        return;
+    } else {
+        if (mpResource != nullptr) {
+            mpResource->release();
+            mpResource = nullptr;
+        }
+        if ((mFlag & 1u) != 0) {
+            if (pRes == nullptr) {
+                return;
+            }
+        }
+        mpResource = pRes;
+        if (pRes != nullptr) {
+            pRes->addRef();
+        }
+        return;
+    }
+}
+
+void cpCharacterEdit::setJobFatAdjust(rFatAdjust* pRes) {
+    if (mpJobFatAdjust != nullptr) {
+        mpJobFatAdjust->release();
+        mpJobFatAdjust = nullptr;
+    }
+    mpJobFatAdjust = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+}
+
+void cpCharacterEdit::setCustomFatAdjust(rFatAdjust* pRes) {
+    if (mpCustomFatAdjust != nullptr) {
+        mpCustomFatAdjust->release();
+        mpCustomFatAdjust = nullptr;
+    }
+    mpCustomFatAdjust = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+}
+
+void cpCharacterEdit::setEventFatAdjust(rFatAdjust* pRes) {
+    if (mpEventFatAdjust != nullptr) {
+        mpEventFatAdjust->release();
+        mpEventFatAdjust = nullptr;
+    }
+    mpEventFatAdjust = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+}
+
+void cpCharacterEdit::setMuscleConstRes(rCharacterEditMuscle* pRes) {
+    if (mpMuscleConstRes != nullptr) {
+        mpMuscleConstRes->release();
+        mpMuscleConstRes = nullptr;
+    }
+    mpMuscleConstRes = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+}
+
+void cpCharacterEdit::setOrgJointPresetRes(rFacialEditJointPreset* pRes) {
+    if (mpOrgJointPresetRes != nullptr) {
+        mpOrgJointPresetRes->release();
+        mpOrgJointPresetRes = nullptr;
+    }
+    mpOrgJointPresetRes = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+}
+
+void cpCharacterEdit::setFacialEditJointPresetRes(rFacialEditJointPreset* pRes, u32 type) {
+    if (mpFacialEditJointPreset[type] != nullptr) {
+        mpFacialEditJointPreset[type]->cResource::release();
+        mpFacialEditJointPreset[type] = nullptr;
+    }
+    mpFacialEditJointPreset[type] = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+}
+
+void cpCharacterEdit::setColorDef(rCharacterEditColorDef* pRes, u32 type) {
+    if (mpColorDef[type] != nullptr) {
+        mpColorDef[type]->cResource::release();
+        mpColorDef[type] = nullptr;
+    }
+    mpColorDef[type] = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 void cpCharacterEdit::setup() {
@@ -282,138 +415,75 @@ void cpCharacterEdit::setup() {
     mpEventFatAdjust = static_cast<rFatAdjust*>(sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_EVENT_FAT_ADJUST", 1u, false));
 }
 
+__attribute__((weak)) void cpCharacterEdit::createConstraint() {
+    DDON_STUB("cpCharacterEdit::createConstraint")
+    /* stub */
+}
+
+void cpCharacterEdit::adjustCOG(uModel::Joint* pJnt, uModel* pModel, uCnsEdit* pCnsEdit) {
+    MtVector3 pos;
+    pos.x = pJnt->mTrans.x * pCnsEdit->mTrans.x;
+    pos.y = pJnt->mTrans.y * pCnsEdit->mTrans.y;
+    pos.z = pJnt->mTrans.z * pCnsEdit->mTrans.z;
+    pos = pos.transformCoord(pModel->getWorldMatrix(-1));
+    pJnt->mWmat.m[3] = MtVector4(pos, 1.0f);
+}
+
+__attribute__((weak)) void cpCharacterEdit::adjustWeaponNull(uModel::Joint* pJnt, uModel* pModel, uCnsEdit* pCnsEdit) {
+    DDON_STUB("cpCharacterEdit::adjustWeaponNull")
+    /* stub */
+}
+
+__attribute__((weak)) void cpCharacterEdit::adjustBody(uModel::Joint* pJnt, uModel* pModel, uCnsEdit* pCnsEdit) {
+    DDON_STUB("cpCharacterEdit::adjustBody")
+    /* stub */
+}
+
+void cpCharacterEdit::adjustFacial(uModel::Joint* pJnt, uModel* pModel, uCnsEdit* pCnsEdit) {
+    u32 ParentIndex = pJnt->getParentIndex();
+    MtMatrix PMat;
+    PMat.identity();
+    if (ParentIndex != 0xff) {
+        uModel::Joint* pParentJnt = pModel->getJointFromIndex(ParentIndex);
+        if (pParentJnt != nullptr) {
+            PMat = pParentJnt->mWmat;
+        }
+    }
+    
+    MtVector3 trans = pJnt->mTrans - pCnsEdit->mOrgTrans;
+    trans.x = trans.x + pCnsEdit->mTrans.x + pCnsEdit->mPresetTrans.x;
+    trans.y = trans.y * pCnsEdit->mEyeAnimScaleY + pCnsEdit->mTrans.y + pCnsEdit->mPresetTrans.y;
+    trans.z = trans.z + pCnsEdit->mTrans.z + pCnsEdit->mPresetTrans.z;
+    
+    MtVector3 scale = (pJnt->mScale - pCnsEdit->mOrgScl + pCnsEdit->mScl + pCnsEdit->mPresetScl) * mHeadScale;
+    
+    MtQuaternion quat = pCnsEdit->mPresetQuat * (pCnsEdit->mQuat * (pCnsEdit->mOrgQuat.inverse() * pJnt->mQuat));
+    
+    if (pJnt->getNo() == 106) {
+        uCnsEdit* pBodyChin106 = mpCnsEdit[31];
+        if (pBodyChin106 != nullptr) {
+            scale.x *= pBodyChin106->mScl.x;
+            scale.y *= pBodyChin106->mScl.y;
+            scale.z *= pBodyChin106->mScl.z;
+    
+            trans.x += pBodyChin106->mTrans.x;
+            trans.y = pBodyChin106->mTrans.y;
+            trans.z += pBodyChin106->mTrans.z;
+        }
+    }
+    
+    MtMatrix wmat;
+    wmat.setRotateQuaternion(quat);
+    wmat = wmat * PMat;
+    wmat.m[0].setLength(scale.x);
+    wmat.m[1].setLength(scale.y);
+    wmat.m[2].setLength(scale.z);
+    wmat.m[3] = MtVector4(trans.transformCoord(PMat), 1.0f);
+    pJnt->mWmat = wmat;
+}
+
 __attribute__((weak)) void cpCharacterEdit::move() {
     DDON_STUB("cpCharacterEdit::move")
-    /* stub */
-}
-
-void cpCharacterEdit::updatePtr() {
-    cpComponent::updatePtr();
-    if (mpBodyModel != nullptr) {
-        if (!mpBodyModel->isEnable()) {
-            mpBodyModel = nullptr;
-        }
-    }
-    if (mpMakeupModel != nullptr) {
-        if (!mpMakeupModel->isEnable()) {
-            mpMakeupModel = nullptr;
-        }
-    }
-    if (mpHairModel != nullptr) {
-        if (!mpHairModel->isEnable()) {
-            mpHairModel = nullptr;
-        }
-    }
-    if (mpBeardModel != nullptr) {
-        if (!mpBeardModel->isEnable()) {
-            mpBeardModel = nullptr;
-        }
-    }
-    for (s32 i = 0; i < 134; i++) {
-        if (mpCnsEdit[i] != nullptr) {
-            if (!mpCnsEdit[i]->isEnable()) {
-                mpCnsEdit[i] = nullptr;
-            }
-        }
-    }
-}
-
-void cpCharacterEdit::createProperty(MtPropertyList& s) {
-    this->cpComponent::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpBodyModel", reinterpret_cast<MtObject* *>(&mpBodyModel), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpResource", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getResource), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mpMuscleConstRes", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getMuscleConstRes), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setMuscleConstRes), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mpOrgJointPresetRes", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getOrgJointPresetRes), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setOrgJointPresetRes), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mpFacialEditJointPresetRes", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getFacialEditJointPresetRes), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setFacialEditJointPresetRes), 32u, reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getFacialEditJointPresetResNum), static_cast<MT_MFUNC>(&::cpCharacterEdit::setFacialEditJointPresetResNum));
-    s << MtProperty(static_cast<MtObject*>(this), "mpColorDef", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getColorDef), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setColorDef), 32u, reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getColorDefNum), static_cast<MT_MFUNC>(&::cpCharacterEdit::setColorDefNum));
-    s << MtProperty(static_cast<MtObject*>(this), "mpCnsEdit", reinterpret_cast<MtObject* *>(&mpCnsEdit[0]), 32u, 134u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSleep", &mSleep, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSleepRno", &mSleepRno, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeightScale", &mHeightScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFlag", &mFlag, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsArcReady", &mIsArcReady[0], 32u, 9u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpJobFatAdjust", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getJobFatAdjust), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setJobFatAdjust), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mpCustomFatAdjust", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getCustomFatAdjust), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setCustomFatAdjust), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mpEventFatAdjust", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getEventFatAdjust), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setEventFatAdjust), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mFatAdjust", &mFatAdjust, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFatAdjustTrans", &mFatAdjustTrans, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFatAdjustBlend", &mFatAdjustBlend, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "createConstraint", static_cast<MT_MFUNC>(&::cpCharacterEdit::createConstraint), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "removeConstraint", static_cast<MT_MFUNC>(&::cpCharacterEdit::removeConstraint), 10u);
-}
-
-void cpCharacterEdit::setResource(rCharacterEdit* pRes) {
-    if (pRes == mpResource) {
-        return;
-    } else {
-        if (mpResource != nullptr) {
-            mpResource->release();
-            mpResource = nullptr;
-        }
-        if ((mFlag & 1u) != 0) {
-            if (pRes == nullptr) {
-                return;
-            }
-        }
-        mpResource = pRes;
-        if (pRes != nullptr) {
-            pRes->addRef();
-        }
-        return;
-    }
-}
-
-static auto ddon_emit_0x01a58380 __attribute__((used)) = &cpCharacterEdit::getResource;
-
-void cpCharacterEdit::setJobFatAdjust(rFatAdjust* pRes) {
-    if (mpJobFatAdjust != nullptr) {
-        mpJobFatAdjust->release();
-        mpJobFatAdjust = nullptr;
-    }
-    mpJobFatAdjust = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-}
-
-static auto ddon_emit_0x01a58410 __attribute__((used)) = &cpCharacterEdit::getJobFatAdjust;
-
-void cpCharacterEdit::setCustomFatAdjust(rFatAdjust* pRes) {
-    if (mpCustomFatAdjust != nullptr) {
-        mpCustomFatAdjust->release();
-        mpCustomFatAdjust = nullptr;
-    }
-    mpCustomFatAdjust = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-}
-
-static auto ddon_emit_0x01a58420 __attribute__((used)) = &cpCharacterEdit::getCustomFatAdjust;
-
-void cpCharacterEdit::setEventFatAdjust(rFatAdjust* pRes) {
-    if (mpEventFatAdjust != nullptr) {
-        mpEventFatAdjust->release();
-        mpEventFatAdjust = nullptr;
-    }
-    mpEventFatAdjust = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-}
-
-static auto ddon_emit_0x01a58430 __attribute__((used)) = &cpCharacterEdit::getEventFatAdjust;
-
-__attribute__((weak)) void cpCharacterEdit::updateBody(bool generate_body) {
-    DDON_STUB("cpCharacterEdit::updateBody")
-    /* stub */
-}
-
-__attribute__((weak)) void cpCharacterEdit::updateUnderwear() {
-    DDON_STUB("cpCharacterEdit::updateUnderwear")
     /* stub */
 }
 
@@ -492,330 +562,84 @@ void cpCharacterEdit::updateAll() {
     }
 }
 
-rCharacterEdit* cpCharacterEdit::createBodyPresetResource(u32 body_type) {
-    u32 PresetID = rArchiveListArray::convSearchId("RES_ID_HUMAN_M_PRESET_EDT");
-    if (body_type == 1) {
-        ARC_SEARCHID t0 = rArchiveListArray::convSearchId("RES_ID_HUMAN_F_PRESET_EDT");
-        sArchiveManager* t1 = sArchiveManager::getInstance();
-        return static_cast<rCharacterEdit*>(t1->createRes(rArchiveListArray::convTagId("character_edit_common"), t0, 1u, false));
-    } else {
-        if (body_type == 0) {
-            ARC_SEARCHID t0 = rArchiveListArray::convSearchId("RES_ID_HUMAN_M_PRESET_EDT");
-            sArchiveManager* t1 = sArchiveManager::getInstance();
-            return static_cast<rCharacterEdit*>(t1->createRes(rArchiveListArray::convTagId("character_edit_common"), t0, 1u, false));
-        } else {
-            sArchiveManager* t1 = sArchiveManager::getInstance();
-            return static_cast<rCharacterEdit*>(t1->createRes(rArchiveListArray::convTagId("character_edit_common"), PresetID, 1u, false));
-        }
+void cpCharacterEdit::updateBody(bool generate_body) {
+    if (mpBodyModel == nullptr) {
+        return;
     }
-}
-
-ARC_TAGID cpCharacterEdit::makeHairArcTagId(s32 no) {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("hr10%04d_mod", no);
-    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-}
-
-ARC_TAGID cpCharacterEdit::makeBeardArcTagId(s32 no) {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("bd11%04d_mod", no);
-    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-}
-
-ARC_TAGID cpCharacterEdit::makeEyebrowArcTagId(s32 no) {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("pl000000_eyebrow_%02d_BM_dds", no);
-    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-}
-
-ARC_TAGID cpCharacterEdit::makeMakeupArcTagId(s32 no) {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("mk120000_%03d_BM_dds", no);
-    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-}
-
-ARC_TAGID cpCharacterEdit::makeScarArcTagId(s32 no) {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("mk120000_%03d_BM_dds", no);
-    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-}
-
-ARC_TAGID cpCharacterEdit::makeEyeArcTagId(s32 no) {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("eye%d_fedt_jntpreset", no);
-    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-}
-
-ARC_TAGID cpCharacterEdit::makeNoseArcTagId(s32 no) {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("nose%d_fedt_jntpreset", no);
-    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-}
-
-ARC_TAGID cpCharacterEdit::makeMouthArcTagId(s32 no) {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("mouth%d_fedt_jntpreset", no);
-    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-}
-
-__attribute__((weak)) void cpCharacterEdit::randomFace() {
-    DDON_STUB("cpCharacterEdit::randomFace")
-    /* stub */
-}
-
-bool cpCharacterEdit::findModelPalette(u32 No, MT_CTSTR arc_tag, MT_CTSTR search_name) {
-    // Approximate from the ELF
-    sArchiveManager* t0 = sArchiveManager::getInstance();
-    ARC_TAGID t1 = rArchiveListArray::convTagId(arc_tag);
-    rCharacterEditModelPalette* pPalette = static_cast<rCharacterEditModelPalette*>(t0->createRes(t1, rArchiveListArray::convSearchId(search_name), 1u, false));
-    unsigned int v3_3;
-    if (pPalette == nullptr) {
-        v3_3 = 0;
-    } else {
-        unsigned int v2_3;
-        if (pPalette->getDataNum() == 0) {
-            v2_3 = 0;
+    rCharacterEdit* pEditRes = getResource();
+    if (pEditRes == nullptr) {
+        return;
+    }
+    pEditRes->addRef();
+    cResource* pRes;
+    MtStringEx<64> search_id;
+    if (generate_body) {
+        removeConstraint();
+        u32 ModelID;
+        if (pEditRes->mpEditParam->mBodyType == nCharacterEdit::FEMALE) {
+            ModelID = rArchiveListArray::convSearchId("RES_ID_PL000000_01_MOD");
         } else {
-            for (unsigned int i0_3 = 0;;) {
-                cCharacterEditModelPalette* t3 = pPalette->getData(i0_3);
-                if (t3 != nullptr) {
-                    if (t3->mUID == No) {
-                        if (pPalette == nullptr) {
-                            v3_3 = (i0_3 & 0xFFFFFF00u) | 1u;
-                            return static_cast<bool>(static_cast<unsigned char>(v3_3));
-                        } else {
-                            v2_3 = (i0_3 & 0xFFFFFF00u) | 1u;
-                            break;
-                        }
-                    }
+            ModelID = rArchiveListArray::convSearchId("RES_ID_PL000000_00_MOD");
+        }
+        pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("Human"), ModelID, 1, false);
+        if (pRes != nullptr) {
+            mpBodyModel->setModel(static_cast<rModel*>(pRes));
+            pRes->release();
+            setResource(pEditRes);
+            mSleep = false;
+            mSleepRno = 0;
+        }
+        if (!mIsBaking && pEditRes->mpEditParam->mBodyType == nCharacterEdit::FEMALE) {
+            cpTinyChain* pTinyChain = nullptr;
+            if (mpBodyModel->isKindOf(uCharacter::DTI)) {
+                uCharacter* pModel = static_cast<uCharacter*>(mpBodyModel);
+                if (pModel != nullptr) {
+                    pTinyChain = pModel->getCpTinyChain();
                 }
-                if ((i0_3 + 1u) < pPalette->getDataNum()) {
-                    i0_3 += 1u;
-                } else {
-                    v2_3 = 0;
-                    break;
+            } else if (mpBodyModel->isKindOf(uMockUpModel::DTI)) {
+                uMockUpModel* pModel = static_cast<uMockUpModel*>(mpBodyModel);
+                if (pModel != nullptr) {
+                    pTinyChain = pModel->mpTinyChain;
+                }
+            } else if (mpBodyModel->isKindOf(uDDOActorModelPl::DTI)) {
+                uDDOActorModelPl* pModel = static_cast<uDDOActorModelPl*>(mpBodyModel);
+                if (pModel != nullptr) {
+                    pTinyChain = pModel->mpTinyChain;
+                }
+            }
+            if (pTinyChain != nullptr) {
+                rCnsTinyChain* pTinyChainRes = static_cast<rCnsTinyChain*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_PL000000_01_CTC", 1, false));
+                if (pTinyChainRes != nullptr) {
+                    pTinyChain->setCnsTinyChain(mpBodyModel, pTinyChainRes);
+                    pTinyChain->setActive(true);
+                    pTinyChainRes->release();
                 }
             }
         }
-        pPalette->release();
-        v3_3 = v2_3;
+        createConstraint();
     }
-    return static_cast<bool>(static_cast<unsigned char>(v3_3));
-}
-
-bool cpCharacterEdit::findPresetPalette(u32 No, MT_CTSTR arc_tag, MT_CTSTR search_name) {
-    // Approximate from the ELF
-    sArchiveManager* t0 = sArchiveManager::getInstance();
-    ARC_TAGID t1 = rArchiveListArray::convTagId(arc_tag);
-    rCharacterEditPresetPalette* pPalette = static_cast<rCharacterEditPresetPalette*>(t0->createRes(t1, rArchiveListArray::convSearchId(search_name), 1u, false));
-    unsigned int v3_3;
-    if (pPalette == nullptr) {
-        v3_3 = 0;
+    pRes = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_COLOR_SKIN_EDT_COLOR_DEF", 1, false);
+    setColorDef(static_cast<rCharacterEditColorDef*>(pRes), 0);
+    if (pRes != nullptr) { pRes->release(); }
+    pRes = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_COLOR_HAIR_EDT_COLOR_DEF", 1, false);
+    setColorDef(static_cast<rCharacterEditColorDef*>(pRes), 1);
+    if (pRes != nullptr) { pRes->release(); }
+    pRes = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_COLOR_MAKEUP_EDT_COLOR_DEF", 1, false);
+    setColorDef(static_cast<rCharacterEditColorDef*>(pRes), 2);
+    if (pRes != nullptr) { pRes->release(); }
+    getResource()->mpEditParam->copyConstValue(pEditRes->mpEditParam->mBodyType);
+    if (pEditRes->mpEditParam->mBodyType == 0) {
+        pRes = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_HUMAN_M_MUSCLE_EDT_MUSCLE", 1, false);
     } else {
-        unsigned int v2_3;
-        if (pPalette->getDataNum() == 0) {
-            v2_3 = 0;
-        } else {
-            for (unsigned int i0_3 = 0;;) {
-                cCharacterEditPresetPalette* t3 = pPalette->getData(i0_3);
-                if (t3 != nullptr) {
-                    if (t3->mUID == No) {
-                        if (pPalette == nullptr) {
-                            v3_3 = (i0_3 & 0xFFFFFF00u) | 1u;
-                            return static_cast<bool>(static_cast<unsigned char>(v3_3));
-                        } else {
-                            v2_3 = (i0_3 & 0xFFFFFF00u) | 1u;
-                            break;
-                        }
-                    }
-                }
-                if ((i0_3 + 1u) < pPalette->getDataNum()) {
-                    i0_3 += 1u;
-                } else {
-                    v2_3 = 0;
-                    break;
-                }
-            }
-        }
-        pPalette->release();
-        v3_3 = v2_3;
+        pRes = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_HUMAN_F_MUSCLE_EDT_MUSCLE", 1, false);
     }
-    return static_cast<bool>(static_cast<unsigned char>(v3_3));
-}
-
-bool cpCharacterEdit::findTexturePalette(u32 No, MT_CTSTR arc_tag, MT_CTSTR search_name) {
-    // Approximate from the ELF
-    sArchiveManager* t0 = sArchiveManager::getInstance();
-    ARC_TAGID t1 = rArchiveListArray::convTagId(arc_tag);
-    rCharacterEditTexturePalette* pPalette = static_cast<rCharacterEditTexturePalette*>(t0->createRes(t1, rArchiveListArray::convSearchId(search_name), 1u, false));
-    unsigned int v3_3;
-    if (pPalette == nullptr) {
-        v3_3 = 0;
-    } else {
-        unsigned int v2_3;
-        if (pPalette->getDataNum() == 0) {
-            v2_3 = 0;
-        } else {
-            for (unsigned int i0_3 = 0;;) {
-                cCharacterEditTexturePalette* t3 = pPalette->getData(i0_3);
-                if (t3 != nullptr) {
-                    if (t3->mUID == No) {
-                        if (pPalette == nullptr) {
-                            v3_3 = (i0_3 & 0xFFFFFF00u) | 1u;
-                            return static_cast<bool>(static_cast<unsigned char>(v3_3));
-                        } else {
-                            v2_3 = (i0_3 & 0xFFFFFF00u) | 1u;
-                            break;
-                        }
-                    }
-                }
-                if ((i0_3 + 1u) < pPalette->getDataNum()) {
-                    i0_3 += 1u;
-                } else {
-                    v2_3 = 0;
-                    break;
-                }
-            }
-        }
-        pPalette->release();
-        v3_3 = v2_3;
-    }
-    return static_cast<bool>(static_cast<unsigned char>(v3_3));
-}
-
-bool cpCharacterEdit::findVoicePalette(u32 No, MT_CTSTR arc_tag, MT_CTSTR search_name) {
-    // Approximate from the ELF
-    sArchiveManager* t0 = sArchiveManager::getInstance();
-    ARC_TAGID t1 = rArchiveListArray::convTagId(arc_tag);
-    rCharacterEditVoicePalette* pPalette = static_cast<rCharacterEditVoicePalette*>(t0->createRes(t1, rArchiveListArray::convSearchId(search_name), 1u, false));
-    unsigned int v3_3;
-    if (pPalette == nullptr) {
-        v3_3 = 0;
-    } else {
-        unsigned int v2_3;
-        if (pPalette->getDataNum() == 0) {
-            v2_3 = 0;
-        } else {
-            for (unsigned int i0_3 = 0;;) {
-                cCharacterEditVoicePalette* t3 = pPalette->getData(i0_3);
-                if (t3 != nullptr) {
-                    if (t3->mUID == No) {
-                        if (pPalette == nullptr) {
-                            v3_3 = (i0_3 & 0xFFFFFF00u) | 1u;
-                            return static_cast<bool>(static_cast<unsigned char>(v3_3));
-                        } else {
-                            v2_3 = (i0_3 & 0xFFFFFF00u) | 1u;
-                            break;
-                        }
-                    }
-                }
-                if ((i0_3 + 1u) < pPalette->getDataNum()) {
-                    i0_3 += 1u;
-                } else {
-                    v2_3 = 0;
-                    break;
-                }
-            }
-        }
-        pPalette->release();
-        v3_3 = v2_3;
-    }
-    return static_cast<bool>(static_cast<unsigned char>(v3_3));
-}
-
-__attribute__((weak)) rCharacterEditVoicePalette* cpCharacterEdit::getVoicePalette(u8 bodyType, u32 unitType) const {
-    DDON_STUB("cpCharacterEdit::getVoicePalette")
-    return nullptr;
-}
-
-bool cpCharacterEdit::isLoading() {
-    // Approximate from the ELF
-    u32 i = 0;
-    bool* p2 = &mArcLoadReq[0];
-    do {
-        if (*p2) {
-            return true;
-        }
-        i += 1u;
-        p2 += static_cast<int>(1);
-    } while (i <= 8u);
-    return false;
-}
-
-static auto ddon_emit_0x01a583e0 __attribute__((used)) = &cpCharacterEdit::getColorDef;
-
-void cpCharacterEdit::setMuscleConstRes(rCharacterEditMuscle* pRes) {
-    if (mpMuscleConstRes != nullptr) {
-        mpMuscleConstRes->release();
-        mpMuscleConstRes = nullptr;
-    }
-    mpMuscleConstRes = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-}
-
-rCharacterEditMuscle* cpCharacterEdit::getMuscleConstRes() {
-    return mpMuscleConstRes;
-}
-
-void cpCharacterEdit::setOrgJointPresetRes(rFacialEditJointPreset* pRes) {
-    if (mpOrgJointPresetRes != nullptr) {
-        mpOrgJointPresetRes->release();
-        mpOrgJointPresetRes = nullptr;
-    }
-    mpOrgJointPresetRes = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-}
-
-rFacialEditJointPreset* cpCharacterEdit::getOrgJointPresetRes() {
-    return mpOrgJointPresetRes;
-}
-
-void cpCharacterEdit::setFacialEditJointPresetRes(rFacialEditJointPreset* pRes, u32 type) {
-    if (mpFacialEditJointPreset[type] != nullptr) {
-        mpFacialEditJointPreset[type]->cResource::release();
-        mpFacialEditJointPreset[type] = nullptr;
-    }
-    mpFacialEditJointPreset[type] = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-}
-
-rFacialEditJointPreset* cpCharacterEdit::getFacialEditJointPresetRes(u32 type) {
-    return mpFacialEditJointPreset[type];
-}
-
-void cpCharacterEdit::setFacialEditJointPresetResNum() {
-}
-
-u32 cpCharacterEdit::getFacialEditJointPresetResNum() {
-    return 3;
-}
-
-void cpCharacterEdit::setColorDef(rCharacterEditColorDef* pRes, u32 type) {
-    if (mpColorDef[type] != nullptr) {
-        mpColorDef[type]->cResource::release();
-        mpColorDef[type] = nullptr;
-    }
-    mpColorDef[type] = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-}
-
-void cpCharacterEdit::setColorDefNum() {
-}
-
-u32 cpCharacterEdit::getColorDefNum() {
-    return 3;
+    setMuscleConstRes(static_cast<rCharacterEditMuscle*>(pRes));
+    if (pRes != nullptr) { pRes->release(); }
+    pRes = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_FACIAL_NORMAL_JOINT_FEDT_JNTPRESET", 1, false);
+    setOrgJointPresetRes(static_cast<rFacialEditJointPreset*>(pRes));
+    if (pRes != nullptr) { pRes->release(); }
+    updateAll();
+    pEditRes->release();
 }
 
 __attribute__((weak)) void cpCharacterEdit::calcBodyEdit() {
@@ -823,9 +647,225 @@ __attribute__((weak)) void cpCharacterEdit::calcBodyEdit() {
     /* stub */
 }
 
-__attribute__((weak)) void cpCharacterEdit::calcFacialEdit() {
-    DDON_STUB("cpCharacterEdit::calcFacialEdit")
+void cpCharacterEdit::calcFacialEdit() {
+    extern stFacialJntTbl EyePresetJntTbl[EYE_PRESET_NUM];
+    extern stFacialJntTbl NosePresetJntTbl[NOSE_PRESET_NUM];
+    extern stFacialJntTbl MouthPresetJntTbl[MOUTH_PRESET_NUM];
+    
+    if (mpBodyModel == nullptr) {
+        return;
+    }
+    if (mpResource == nullptr) {
+        return;
+    }
+    if (mpOrgJointPresetRes == nullptr) {
+        return;
+    }
+    for (s32 i = 0; i < FACIAL_PARTS_PRESET_TYPE_NUM; ++i) {
+        if (mpFacialEditJointPreset[i] == nullptr) {
+            return;
+        }
+    }
+    
+    uCnsEdit* pCnsEdit;
+    for (s32 i = 0; i < FACIAL_JOINT_NUM; ++i) {
+        cFacialEditJointPreset* pPreset = mpOrgJointPresetRes->getData(i);
+        pCnsEdit = mpCnsEdit[FACIAL_TOP + i];
+        if (pCnsEdit != nullptr) {
+            pCnsEdit->mOrgTrans = pPreset->mTrans;
+            pCnsEdit->mOrgScl = pPreset->mScale;
+            pCnsEdit->mOrgQuat = nDDOMath::calcQuaternionFromRotationXYZ(nDDOMath::deg2rad(pPreset->mRot));
+    
+            pCnsEdit->mPresetTrans = MtVector3::Zero;
+            pCnsEdit->mPresetScl = MtVector3::Zero;
+            pCnsEdit->mPresetQuat = MtQuaternion::Identity;
+    
+            pCnsEdit->mTrans = pPreset->mTrans;
+            pCnsEdit->mScl = MtVector3::One;
+            pCnsEdit->mQuat = MtQuaternion::Identity;
+        }
+    }
+    
+    for (s32 i = 0; i < EYE_PRESET_NUM; ++i) {
+        cFacialEditJointPreset* pPreset = mpFacialEditJointPreset[FACIAL_PARTS_PRESET_TYPE_EYE]->getData(i);
+        pCnsEdit = mpCnsEdit[EyePresetJntTbl[i].mCnsNo];
+        if (pCnsEdit != nullptr) {
+            pCnsEdit->mPresetTrans = pPreset->mTrans - pCnsEdit->mOrgTrans;
+            pCnsEdit->mPresetScl = pPreset->mScale - pCnsEdit->mOrgScl;
+            const MtQuaternion& presetRotation = nDDOMath::calcQuaternionFromRotationXYZ(nDDOMath::deg2rad(pPreset->mRot));
+            pCnsEdit->mPresetQuat = pCnsEdit->mOrgQuat.inverse() * presetRotation;
+        }
+    }
+    
+    for (s32 i = 0; i < NOSE_PRESET_NUM; ++i) {
+        cFacialEditJointPreset* pPreset = mpFacialEditJointPreset[FACIAL_PARTS_PRESET_TYPE_NOSE]->getData(i);
+        pCnsEdit = mpCnsEdit[NosePresetJntTbl[i].mCnsNo];
+        if (pCnsEdit != nullptr) {
+            pCnsEdit->mPresetTrans = pPreset->mTrans - pCnsEdit->mOrgTrans;
+            pCnsEdit->mPresetScl = pPreset->mScale - pCnsEdit->mOrgScl;
+            const MtQuaternion& presetRotation = nDDOMath::calcQuaternionFromRotationXYZ(nDDOMath::deg2rad(pPreset->mRot));
+            pCnsEdit->mPresetQuat = pCnsEdit->mOrgQuat.inverse() * presetRotation;
+        }
+    }
+    
+    for (s32 i = 0; i < MOUTH_PRESET_NUM; ++i) {
+        cFacialEditJointPreset* pPreset = mpFacialEditJointPreset[FACIAL_PARTS_PRESET_TYPE_MOUTH]->getData(i);
+        pCnsEdit = mpCnsEdit[MouthPresetJntTbl[i].mCnsNo];
+        if (pCnsEdit != nullptr) {
+            pCnsEdit->mPresetTrans = pPreset->mTrans - pCnsEdit->mOrgTrans;
+            pCnsEdit->mPresetScl = pPreset->mScale - pCnsEdit->mOrgScl;
+            const MtQuaternion& presetRotation = nDDOMath::calcQuaternionFromRotationXYZ(nDDOMath::deg2rad(pPreset->mRot));
+            pCnsEdit->mPresetQuat = pCnsEdit->mOrgQuat.inverse() * presetRotation;
+        }
+    }
+    
+    calcHitai();
+    calcMemoto();
+    calcHoho();
+    calcMe();
+    calcMayu();
+    calcMimi();
+    calcMiken();
+    calcUehoho();
+    calcShitahoho();
+    calcHana();
+    calcKuchi();
+    calcMaterial();
+    
+    calcEyeScale(EYE_089, EYE_089, EYE_ORG_089, EYE_093, EYE_ORG_093);
+    calcEyeScale(EYE_090, EYE_090, EYE_ORG_090, EYE_092, EYE_ORG_092);
+    calcEyeScale(EYE_092, EYE_090, EYE_ORG_090, EYE_092, EYE_ORG_092);
+    calcEyeScale(EYE_093, EYE_089, EYE_ORG_089, EYE_093, EYE_ORG_093);
+    
+    calcEyeScale(EYE_096, EYE_096, EYE_ORG_096, EYE_100, EYE_ORG_100);
+    calcEyeScale(EYE_097, EYE_097, EYE_ORG_097, EYE_099, EYE_ORG_099);
+    calcEyeScale(EYE_099, EYE_097, EYE_ORG_097, EYE_099, EYE_ORG_099);
+    calcEyeScale(EYE_100, EYE_096, EYE_ORG_096, EYE_100, EYE_ORG_100);
+}
+
+bool cpCharacterEdit::isLoading() {
+    for (u32 i = 0; i < ARC_NUM; i++) {
+        if (mArcLoadReq[i]) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void cpCharacterEdit::waitArcLoad() {
+    for (u32 i = 0; i != 9; i = i + 1u) {
+        if (mArcLoadReq[i]) {
+            if (sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket[i])) {
+                mArcLoadReq[i] = false;
+                mIsArcReady[i] = true;
+                switch (i) {
+                    case 0:
+                    {
+                        setupHair();
+                        break;
+                    }
+                    case 1:
+                    {
+                        setupBeard();
+                        break;
+                    }
+                    case 2:
+                    {
+                        setupEyebrow();
+                        break;
+                    }
+                    case 3:
+                    {
+                        setupMakeup();
+                        break;
+                    }
+                    case 4:
+                    {
+                        setupScar();
+                        break;
+                    }
+                    case 5:
+                    {
+                        setupEyePreset();
+                        break;
+                    }
+                    case 6:
+                    {
+                        setupNosePreset();
+                        break;
+                    }
+                    case 7:
+                    {
+                        setupMouthPreset();
+                        break;
+                    }
+                    case 8:
+                    {
+                        setupVoice();
+                        break;
+                    }
+                    default:
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void cpCharacterEdit::updateFatAdjust(uModel* pModel) {
+    DDON_STUB("cpCharacterEdit::updateFatAdjust")
     /* stub */
+}
+
+void cpCharacterEdit::updatePtr() {
+    cpComponent::updatePtr();
+    if (mpBodyModel != nullptr) {
+        if (!mpBodyModel->isEnable()) {
+            mpBodyModel = nullptr;
+        }
+    }
+    if (mpMakeupModel != nullptr) {
+        if (!mpMakeupModel->isEnable()) {
+            mpMakeupModel = nullptr;
+        }
+    }
+    if (mpHairModel != nullptr) {
+        if (!mpHairModel->isEnable()) {
+            mpHairModel = nullptr;
+        }
+    }
+    if (mpBeardModel != nullptr) {
+        if (!mpBeardModel->isEnable()) {
+            mpBeardModel = nullptr;
+        }
+    }
+    for (s32 i = 0; i < 134; i++) {
+        if (mpCnsEdit[i] != nullptr) {
+            if (!mpCnsEdit[i]->isEnable()) {
+                mpCnsEdit[i] = nullptr;
+            }
+        }
+    }
+}
+
+void cpCharacterEdit::getMuscle(u32 MuscleConstIdx, MtVector3& fat, MtVector3& muscle) {
+    MtVector3 scl;
+    fat = MtVector3::One;
+    muscle = MtVector3::One;
+    if (mpMuscleConstRes != nullptr) {
+        cEditParam& p = *mpResource->mpEditParam;
+        cCharacterEditMuscle* pMuscleParam = mpMuscleConstRes->getData(MuscleConstIdx);
+        if (pMuscleParam != nullptr) {
+            if (p.mFat.mValue > 0.0f) {
+                fat = pMuscleParam->mFatP * p.mFat.mValue + MtVector3::One * (1.0f - p.mFat.mValue);
+            } else {
+                fat = pMuscleParam->mFatM * -p.mFat.mValue + MtVector3::One * (1.0f + p.mFat.mValue);
+            }
+            muscle = pMuscleParam->mMuscle * p.mMuscle.mValue + MtVector3::One * (1.0f - p.mMuscle.mValue);
+        }
+    }
 }
 
 void cpCharacterEdit::calcMemoto() {
@@ -1458,178 +1498,319 @@ __attribute__((weak)) void cpCharacterEdit::calcMaterial() {
     /* stub */
 }
 
-void cpCharacterEdit::getMuscle(u32 MuscleConstIdx, MtVector3& fat, MtVector3& muscle) {
-    MtVector3 scl;
-    fat = MtVector3::One;
-    muscle = MtVector3::One;
-    if (mpMuscleConstRes != nullptr) {
-        cEditParam& p = *mpResource->mpEditParam;
-        cCharacterEditMuscle* pMuscleParam = mpMuscleConstRes->getData(MuscleConstIdx);
-        if (pMuscleParam != nullptr) {
-            if (p.mFat.mValue > 0.0f) {
-                fat = pMuscleParam->mFatP * p.mFat.mValue + MtVector3::One * (1.0f - p.mFat.mValue);
-            } else {
-                fat = pMuscleParam->mFatM * -p.mFat.mValue + MtVector3::One * (1.0f + p.mFat.mValue);
+void cpCharacterEdit::createProperty(MtPropertyList& s) {
+    this->cpComponent::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpBodyModel", reinterpret_cast<MtObject* *>(&mpBodyModel), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpResource", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getResource), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mpMuscleConstRes", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getMuscleConstRes), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setMuscleConstRes), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mpOrgJointPresetRes", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getOrgJointPresetRes), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setOrgJointPresetRes), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mpFacialEditJointPresetRes", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getFacialEditJointPresetRes), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setFacialEditJointPresetRes), 32u, reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getFacialEditJointPresetResNum), static_cast<MT_MFUNC>(&::cpCharacterEdit::setFacialEditJointPresetResNum));
+    s << MtProperty(static_cast<MtObject*>(this), "mpColorDef", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getColorDef), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setColorDef), 32u, reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getColorDefNum), static_cast<MT_MFUNC>(&::cpCharacterEdit::setColorDefNum));
+    s << MtProperty(static_cast<MtObject*>(this), "mpCnsEdit", reinterpret_cast<MtObject* *>(&mpCnsEdit[0]), 32u, 134u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSleep", &mSleep, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSleepRno", &mSleepRno, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeightScale", &mHeightScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFlag", &mFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsArcReady", &mIsArcReady[0], 32u, 9u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpJobFatAdjust", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getJobFatAdjust), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setJobFatAdjust), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mpCustomFatAdjust", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getCustomFatAdjust), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setCustomFatAdjust), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mpEventFatAdjust", "resource", reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::getEventFatAdjust), reinterpret_cast<MT_MFUNC>(&::cpCharacterEdit::setEventFatAdjust), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mFatAdjust", &mFatAdjust, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFatAdjustTrans", &mFatAdjustTrans, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFatAdjustBlend", &mFatAdjustBlend, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "createConstraint", static_cast<MT_MFUNC>(&::cpCharacterEdit::createConstraint), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "removeConstraint", static_cast<MT_MFUNC>(&::cpCharacterEdit::removeConstraint), 0u);
+}
+
+static auto ddon_emit_0x01a58380 __attribute__((used)) = &cpCharacterEdit::getResource;
+
+rCharacterEditMuscle* cpCharacterEdit::getMuscleConstRes() {
+    return mpMuscleConstRes;
+}
+
+rFacialEditJointPreset* cpCharacterEdit::getOrgJointPresetRes() {
+    return mpOrgJointPresetRes;
+}
+
+rFacialEditJointPreset* cpCharacterEdit::getFacialEditJointPresetRes(u32 type) {
+    return mpFacialEditJointPreset[type];
+}
+
+u32 cpCharacterEdit::getFacialEditJointPresetResNum() {
+    return 3;
+}
+
+void cpCharacterEdit::setFacialEditJointPresetResNum() {
+}
+
+static auto ddon_emit_0x01a583e0 __attribute__((used)) = &cpCharacterEdit::getColorDef;
+
+u32 cpCharacterEdit::getColorDefNum() {
+    return 3;
+}
+
+void cpCharacterEdit::setColorDefNum() {
+}
+
+static auto ddon_emit_0x01a58410 __attribute__((used)) = &cpCharacterEdit::getJobFatAdjust;
+
+static auto ddon_emit_0x01a58420 __attribute__((used)) = &cpCharacterEdit::getCustomFatAdjust;
+
+static auto ddon_emit_0x01a58430 __attribute__((used)) = &cpCharacterEdit::getEventFatAdjust;
+
+rCharacterEdit* cpCharacterEdit::createBodyPresetResource(u32 body_type) {
+    u32 PresetID = rArchiveListArray::convSearchId("RES_ID_HUMAN_M_PRESET_EDT");
+    if (body_type == 1) {
+        ARC_SEARCHID t0 = rArchiveListArray::convSearchId("RES_ID_HUMAN_F_PRESET_EDT");
+        sArchiveManager* t1 = sArchiveManager::getInstance();
+        return static_cast<rCharacterEdit*>(t1->createRes(rArchiveListArray::convTagId("character_edit_common"), t0, 1u, false));
+    } else {
+        if (body_type == 0) {
+            ARC_SEARCHID t0 = rArchiveListArray::convSearchId("RES_ID_HUMAN_M_PRESET_EDT");
+            sArchiveManager* t1 = sArchiveManager::getInstance();
+            return static_cast<rCharacterEdit*>(t1->createRes(rArchiveListArray::convTagId("character_edit_common"), t0, 1u, false));
+        } else {
+            sArchiveManager* t1 = sArchiveManager::getInstance();
+            return static_cast<rCharacterEdit*>(t1->createRes(rArchiveListArray::convTagId("character_edit_common"), PresetID, 1u, false));
+        }
+    }
+}
+
+void cpCharacterEdit::updateUnderwear() {
+    if (mpBodyModel == nullptr) {
+        return;
+    }
+    rCharacterEdit* pEditRes = getResource();
+    if (pEditRes == nullptr) {
+        return;
+    }
+    pEditRes->addRef();
+    cResource* pRes = nullptr;
+    switch (pEditRes->mpEditParam->mBodyType) {
+        case 0: {
+            pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("character_edit_common"), rArchiveListArray::convSearchId("RES_ID_WL250012_00_MOD"), 1u, false);
+            if (pRes != nullptr) {
+                mpEquip->setUnderwear(nullptr);
+                mpEquip->setUnderwear2(nullptr);
+                uArmor* pArmor = uArmor::createArmorModel(mpBodyModel, static_cast<rModel*>(pRes), nullptr);
+                mpEquip->setUnderwear(pArmor);
+                if (pArmor != nullptr) {
+                    pArmor->onDDOModelFlag(2u);
+                }
+                pRes->release();
             }
-            muscle = pMuscleParam->mMuscle * p.mMuscle.mValue + MtVector3::One * (1.0f - p.mMuscle.mValue);
+            break;
         }
-    }
-}
-
-__attribute__((weak)) void cpCharacterEdit::adjustCOG(uModel::Joint* pJnt, uModel* pModel, uCnsEdit* pCnsEdit) {
-    DDON_STUB("cpCharacterEdit::adjustCOG")
-    /* stub */
-}
-
-__attribute__((weak)) void cpCharacterEdit::adjustBody(uModel::Joint* pJnt, uModel* pModel, uCnsEdit* pCnsEdit) {
-    DDON_STUB("cpCharacterEdit::adjustBody")
-    /* stub */
-}
-
-__attribute__((weak)) void cpCharacterEdit::adjustWeaponNull(uModel::Joint* pJnt, uModel* pModel, uCnsEdit* pCnsEdit) {
-    DDON_STUB("cpCharacterEdit::adjustWeaponNull")
-    /* stub */
-}
-
-void cpCharacterEdit::adjustFacial(uModel::Joint* pJnt, uModel* pModel, uCnsEdit* pCnsEdit) {
-    u32 ParentIndex = pJnt->getParentIndex();
-    MtMatrix PMat;
-    PMat.identity();
-    if (ParentIndex != 0xff) {
-        uModel::Joint* pParentJnt = pModel->getJointFromIndex(ParentIndex);
-        if (pParentJnt != nullptr) {
-            PMat = pParentJnt->mWmat;
-        }
-    }
-    
-    MtVector3 trans = pJnt->mTrans - pCnsEdit->mOrgTrans;
-    trans.x = trans.x + pCnsEdit->mTrans.x + pCnsEdit->mPresetTrans.x;
-    trans.y = trans.y * pCnsEdit->mEyeAnimScaleY + pCnsEdit->mTrans.y + pCnsEdit->mPresetTrans.y;
-    trans.z = trans.z + pCnsEdit->mTrans.z + pCnsEdit->mPresetTrans.z;
-    
-    MtVector3 scale = (pJnt->mScale - pCnsEdit->mOrgScl + pCnsEdit->mScl + pCnsEdit->mPresetScl) * mHeadScale;
-    
-    MtQuaternion quat = pCnsEdit->mPresetQuat * (pCnsEdit->mQuat * (pCnsEdit->mOrgQuat.inverse() * pJnt->mQuat));
-    
-    if (pJnt->getNo() == 106) {
-        uCnsEdit* pBodyChin106 = mpCnsEdit[31];
-        if (pBodyChin106 != nullptr) {
-            scale.x *= pBodyChin106->mScl.x;
-            scale.y *= pBodyChin106->mScl.y;
-            scale.z *= pBodyChin106->mScl.z;
-    
-            trans.x += pBodyChin106->mTrans.x;
-            trans.y = pBodyChin106->mTrans.y;
-            trans.z += pBodyChin106->mTrans.z;
-        }
-    }
-    
-    MtMatrix wmat;
-    wmat.setRotateQuaternion(quat);
-    wmat = wmat * PMat;
-    wmat.m[0].setLength(scale.x);
-    wmat.m[1].setLength(scale.y);
-    wmat.m[2].setLength(scale.z);
-    wmat.m[3] = MtVector4(trans.transformCoord(PMat), 1.0f);
-    pJnt->mWmat = wmat;
-}
-
-__attribute__((weak)) void cpCharacterEdit::updateFatAdjust(uModel* pModel) {
-    DDON_STUB("cpCharacterEdit::updateFatAdjust")
-    /* stub */
-}
-
-__attribute__((weak)) void cpCharacterEdit::createConstraint() {
-    DDON_STUB("cpCharacterEdit::createConstraint")
-    /* stub */
-}
-
-void cpCharacterEdit::removeConstraint() {
-    for (s32 i = 0; i < 134; i++) {
-        if (mpCnsEdit[i] != nullptr) {
-            mpCnsEdit[i]->remove();
-            if (mpCnsEdit[i] != nullptr) {
-                delete mpCnsEdit[i];
-                mpCnsEdit[i] = nullptr;
+        case 1: {
+            uArmor* pArmor = nullptr;
+            pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("character_edit_common"), rArchiveListArray::convSearchId("RES_ID_WL250012_01_MOD"), 1u, false);
+            if (pRes != nullptr) {
+                mpEquip->setUnderwear(nullptr);
+                pArmor = uArmor::createArmorModel(mpBodyModel, static_cast<rModel*>(pRes), nullptr);
+                mpEquip->setUnderwear(pArmor);
+                if (pArmor != nullptr) {
+                    pArmor->onDDOModelFlag(2u);
+                }
+                pRes->release();
             }
-        }
-    }
-    for (s32 i = 0; i < 12; i++) {
-        if (mpCnsScaleFix[i] != nullptr) {
-            mpCnsScaleFix[i]->remove();
-            if (mpCnsScaleFix[i] != nullptr) {
-                delete mpCnsScaleFix[i];
-                mpCnsScaleFix[i] = nullptr;
+            pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("character_edit_common"), rArchiveListArray::convSearchId("RES_ID_WB240012_01_MOD"), 1u, false);
+            if (pRes != nullptr) {
+                mpEquip->setUnderwear2(nullptr);
+                pArmor = uArmor::createArmorModel(mpBodyModel, static_cast<rModel*>(pRes), nullptr);
+                mpEquip->setUnderwear2(pArmor);
+                if (pArmor != nullptr) {
+                    pArmor->onDDOModelFlag(2u);
+                }
+                pRes->release();
             }
+            break;
         }
     }
+    mpEquip->setMakeup(nullptr);
+    pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("character_edit_common"), rArchiveListArray::convSearchId("RES_ID_MK120000_MOD"), 1u, false);
+    if (pRes != nullptr) {
+        uArmor* pArmor = uArmor::createArmorModel(mpBodyModel, static_cast<rModel*>(pRes), nullptr);
+        mpMakeupModel = pArmor;
+        mpEquip->setMakeup(pArmor);
+        if (pArmor != nullptr) {
+            pArmor->onDDOModelFlag(2u);
+        }
+        pRes->release();
+    }
+    pEditRes->release();
+}
+
+bool cpCharacterEdit::findPresetPalette(u32 No, MT_CTSTR arc_tag, MT_CTSTR search_name) {
+    bool result = false;
+    rCharacterEditPresetPalette* pPalette = static_cast<rCharacterEditPresetPalette*>(sArchiveManager::getInstance()->createRes(
+        rArchiveListArray::convTagId(arc_tag), rArchiveListArray::convSearchId(search_name), sArchiveManager::ARC_LOAD_MODE_ONCE, false));
+    result = findPresetPalette(No, pPalette);
+    if (pPalette != nullptr) {
+        pPalette->release();
+    }
+    return result;
+}
+
+bool cpCharacterEdit::setupBakeingEyePreset() {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("eye%d_fedt_jntpreset", mRequestedNo[5]);
+    ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    cResource* t1 = t0->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
+    if (t1 != nullptr) {
+        if ((t1->mState & 1u) != 0) {
+            if (mpFacialEditJointPreset[0] != nullptr) {
+                mpFacialEditJointPreset[0]->cResource::release();
+                mpFacialEditJointPreset[0] = nullptr;
+            }
+            mpFacialEditJointPreset[0] = static_cast<rFacialEditJointPreset*>(t1);
+            t1->addRef();
+            t1->release();
+            return true;
+        }
+        t1->release();
+    }
+    return false;
+}
+
+bool cpCharacterEdit::setupBakeingNosePreset() {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("nose%d_fedt_jntpreset", mRequestedNo[6]);
+    ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    cResource* t1 = t0->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
+    if (t1 != nullptr) {
+        if ((t1->mState & 1u) != 0) {
+            if (mpFacialEditJointPreset[1] != nullptr) {
+                mpFacialEditJointPreset[1]->cResource::release();
+                mpFacialEditJointPreset[1] = nullptr;
+            }
+            mpFacialEditJointPreset[1] = static_cast<rFacialEditJointPreset*>(t1);
+            t1->addRef();
+            t1->release();
+            return true;
+        }
+        t1->release();
+    }
+    return false;
+}
+
+bool cpCharacterEdit::setupBakeingMouthPreset() {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("mouth%d_fedt_jntpreset", mRequestedNo[7]);
+    ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    cResource* t1 = t0->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
+    if (t1 != nullptr) {
+        if ((t1->mState & 1u) != 0) {
+            if (mpFacialEditJointPreset[2] != nullptr) {
+                mpFacialEditJointPreset[2]->cResource::release();
+                mpFacialEditJointPreset[2] = nullptr;
+            }
+            mpFacialEditJointPreset[2] = static_cast<rFacialEditJointPreset*>(t1);
+            t1->addRef();
+            t1->release();
+            return true;
+        }
+        t1->release();
+    }
+    return false;
+}
+
+bool cpCharacterEdit::findModelPalette(u32 No, MT_CTSTR arc_tag, MT_CTSTR search_name) {
+    bool result = false;
+    rCharacterEditModelPalette* pPalette = static_cast<rCharacterEditModelPalette*>(sArchiveManager::getInstance()->createRes(
+        rArchiveListArray::convTagId(arc_tag), rArchiveListArray::convSearchId(search_name), sArchiveManager::ARC_LOAD_MODE_ONCE, false));
+    result = findModelPalette(No, pPalette);
+    if (pPalette != nullptr) {
+        pPalette->release();
+    }
+    return result;
+}
+
+bool cpCharacterEdit::findTexturePalette(u32 No, MT_CTSTR arc_tag, MT_CTSTR search_name) {
+    bool result = false;
+    rCharacterEditTexturePalette* pPalette = static_cast<rCharacterEditTexturePalette*>(sArchiveManager::getInstance()->createRes(
+        rArchiveListArray::convTagId(arc_tag), rArchiveListArray::convSearchId(search_name), sArchiveManager::ARC_LOAD_MODE_ONCE, false));
+    result = findTexturePalette(No, pPalette);
+    if (pPalette != nullptr) {
+        pPalette->release();
+    }
+    return result;
+}
+
+bool cpCharacterEdit::findVoicePalette(u32 No, MT_CTSTR arc_tag, MT_CTSTR search_name) {
+    bool result = false;
+    rCharacterEditVoicePalette* pPalette = static_cast<rCharacterEditVoicePalette*>(sArchiveManager::getInstance()->createRes(
+        rArchiveListArray::convTagId(arc_tag), rArchiveListArray::convSearchId(search_name), sArchiveManager::ARC_LOAD_MODE_ONCE, false));
+    result = findVoicePalette(No, pPalette);
+    if (pPalette != nullptr) {
+        pPalette->release();
+    }
+    return result;
+}
+
+rCharacterEditVoicePalette* cpCharacterEdit::getVoicePalette(u8 bodyType, u32 unitType) const {
+    MtString searchName;
+    MtStringEx<32> strType;
+    MtStringEx<32> strSex;
+    strType = PaletteTypeName[unitType];
+    strSex = bodyType == 0 ? "M" : "F";
+    searchName.format("RES_ID_%s_%s_EDT_VOICE_PAL", strType.ptr(), strSex.ptr());
+    return static_cast<rCharacterEditVoicePalette*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("character_edit_common"), rArchiveListArray::convSearchId(searchName.ptr()), 1, false));
+}
+
+ARC_TAGID cpCharacterEdit::makeHairArcTagId(s32 no) {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("hr10%04d_mod", no);
+    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+}
+
+ARC_TAGID cpCharacterEdit::makeBeardArcTagId(s32 no) {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("bd11%04d_mod", no);
+    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+}
+
+ARC_TAGID cpCharacterEdit::makeEyebrowArcTagId(s32 no) {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("pl000000_eyebrow_%02d_BM_dds", no);
+    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+}
+
+ARC_TAGID cpCharacterEdit::makeMakeupArcTagId(s32 no) {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("mk120000_%03d_BM_dds", no);
+    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+}
+
+ARC_TAGID cpCharacterEdit::makeScarArcTagId(s32 no) {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("mk120000_%03d_BM_dds", no);
+    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+}
+
+ARC_TAGID cpCharacterEdit::makeEyeArcTagId(s32 no) {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("eye%d_fedt_jntpreset", no);
+    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+}
+
+ARC_TAGID cpCharacterEdit::makeNoseArcTagId(s32 no) {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("nose%d_fedt_jntpreset", no);
+    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+}
+
+ARC_TAGID cpCharacterEdit::makeMouthArcTagId(s32 no) {
+    MtStringEx<64> arc_tag;
+    arc_tag.format("mouth%d_fedt_jntpreset", no);
+    return rArchiveListArray::convTagId(&arc_tag.mStr[0]);
 }
 
 __attribute__((weak)) void cpCharacterEdit::requestArcLoad(u32 type) {
     DDON_STUB("cpCharacterEdit::requestArcLoad")
     /* stub */
-}
-
-void cpCharacterEdit::waitArcLoad() {
-    for (u32 i = 0; i != 9; i = i + 1u) {
-        if (mArcLoadReq[i]) {
-            if (sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket[i])) {
-                mArcLoadReq[i] = false;
-                mIsArcReady[i] = true;
-                switch (i) {
-                    case 0:
-                    {
-                        setupHair();
-                        break;
-                    }
-                    case 1:
-                    {
-                        setupBeard();
-                        break;
-                    }
-                    case 2:
-                    {
-                        setupEyebrow();
-                        break;
-                    }
-                    case 3:
-                    {
-                        setupMakeup();
-                        break;
-                    }
-                    case 4:
-                    {
-                        setupScar();
-                        break;
-                    }
-                    case 5:
-                    {
-                        setupEyePreset();
-                        break;
-                    }
-                    case 6:
-                    {
-                        setupNosePreset();
-                        break;
-                    }
-                    case 7:
-                    {
-                        setupMouthPreset();
-                        break;
-                    }
-                    case 8:
-                    {
-                        setupVoice();
-                        break;
-                    }
-                    default:
-                    {
-                        break;
-                    }
-                }
-            }
-        }
-    }
 }
 
 bool cpCharacterEdit::setupHair() {
@@ -1692,93 +1873,6 @@ bool cpCharacterEdit::setupBeard() {
                         }
                         pRes->release();
                     }
-                }
-            }
-        }
-    }
-    return false;
-}
-
-bool cpCharacterEdit::setupEyePreset() {
-    if (mpBodyModel != nullptr) {
-        if (mpResource != nullptr) {
-            MtStringEx<64> arc_tag;
-            arc_tag.format("eye%d_fedt_jntpreset", mRequestedNo[5]);
-            ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-            u32 t0 = sArchiveManager::getInstance()->getTagLoadState(arc_tag_id);
-            if (t0 == 0) {
-                sArchiveManager* t1 = sArchiveManager::getInstance();
-                cResource* pRes = t1->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
-                if (pRes != nullptr) {
-                    if (pRes->isUsage()) {
-                        if (mpFacialEditJointPreset[0] != nullptr) {
-                            mpFacialEditJointPreset[0]->cResource::release();
-                            mpFacialEditJointPreset[0] = nullptr;
-                        }
-                        mpFacialEditJointPreset[0] = static_cast<rFacialEditJointPreset*>(pRes);
-                        pRes->addRef();
-                        pRes->release();
-                        return true;
-                    }
-                    pRes->release();
-                }
-            }
-        }
-    }
-    return false;
-}
-
-bool cpCharacterEdit::setupNosePreset() {
-    if (mpBodyModel != nullptr) {
-        if (mpResource != nullptr) {
-            MtStringEx<64> arc_tag;
-            arc_tag.format("nose%d_fedt_jntpreset", mRequestedNo[6]);
-            ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-            u32 t0 = sArchiveManager::getInstance()->getTagLoadState(arc_tag_id);
-            if (t0 == 0) {
-                sArchiveManager* t1 = sArchiveManager::getInstance();
-                cResource* pRes = t1->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
-                if (pRes != nullptr) {
-                    if (pRes->isUsage()) {
-                        if (mpFacialEditJointPreset[1] != nullptr) {
-                            mpFacialEditJointPreset[1]->cResource::release();
-                            mpFacialEditJointPreset[1] = nullptr;
-                        }
-                        mpFacialEditJointPreset[1] = static_cast<rFacialEditJointPreset*>(pRes);
-                        pRes->addRef();
-                        pRes->release();
-                        return true;
-                    }
-                    pRes->release();
-                }
-            }
-        }
-    }
-    return false;
-}
-
-bool cpCharacterEdit::setupMouthPreset() {
-    if (mpBodyModel != nullptr) {
-        if (mpResource != nullptr) {
-            MtStringEx<64> arc_tag;
-            arc_tag.format("mouth%d_fedt_jntpreset", mRequestedNo[7]);
-            ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-            u32 t0 = sArchiveManager::getInstance()->getTagLoadState(arc_tag_id);
-            if (t0 == 0) {
-                sArchiveManager* t1 = sArchiveManager::getInstance();
-                cResource* pRes = t1->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
-                if (pRes != nullptr) {
-                    if (pRes->isUsage()) {
-                        if (mpFacialEditJointPreset[2] != nullptr) {
-                            mpFacialEditJointPreset[2]->cResource::release();
-                            mpFacialEditJointPreset[2] = nullptr;
-                        }
-                        mpFacialEditJointPreset[2] = static_cast<rFacialEditJointPreset*>(pRes);
-                        pRes->addRef();
-                        pRes->release();
-                        return true;
-                    }
-                    pRes->release();
                 }
             }
         }
@@ -1873,82 +1967,155 @@ bool cpCharacterEdit::setupScar() {
     return false;
 }
 
-__attribute__((weak)) bool cpCharacterEdit::setupVoice() {
-    DDON_STUB("cpCharacterEdit::setupVoice")
-    return {};
-}
-
-bool cpCharacterEdit::setupBakeingEyePreset() {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("eye%d_fedt_jntpreset", mRequestedNo[5]);
-    ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-    sArchiveManager* t0 = sArchiveManager::getInstance();
-    cResource* t1 = t0->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
-    if (t1 != nullptr) {
-        if ((t1->mState & 1u) != 0) {
-            if (mpFacialEditJointPreset[0] != nullptr) {
-                mpFacialEditJointPreset[0]->cResource::release();
-                mpFacialEditJointPreset[0] = nullptr;
+bool cpCharacterEdit::setupEyePreset() {
+    if (mpBodyModel != nullptr) {
+        if (mpResource != nullptr) {
+            MtStringEx<64> arc_tag;
+            arc_tag.format("eye%d_fedt_jntpreset", mRequestedNo[5]);
+            ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+            u32 t0 = sArchiveManager::getInstance()->getTagLoadState(arc_tag_id);
+            if (t0 == 0) {
+                sArchiveManager* t1 = sArchiveManager::getInstance();
+                cResource* pRes = t1->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
+                if (pRes != nullptr) {
+                    if (pRes->isUsage()) {
+                        if (mpFacialEditJointPreset[0] != nullptr) {
+                            mpFacialEditJointPreset[0]->cResource::release();
+                            mpFacialEditJointPreset[0] = nullptr;
+                        }
+                        mpFacialEditJointPreset[0] = static_cast<rFacialEditJointPreset*>(pRes);
+                        pRes->addRef();
+                        pRes->release();
+                        return true;
+                    }
+                    pRes->release();
+                }
             }
-            mpFacialEditJointPreset[0] = static_cast<rFacialEditJointPreset*>(t1);
-            t1->addRef();
-            t1->release();
-            return true;
         }
-        t1->release();
     }
     return false;
 }
 
-bool cpCharacterEdit::setupBakeingNosePreset() {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("nose%d_fedt_jntpreset", mRequestedNo[6]);
-    ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-    sArchiveManager* t0 = sArchiveManager::getInstance();
-    cResource* t1 = t0->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
-    if (t1 != nullptr) {
-        if ((t1->mState & 1u) != 0) {
-            if (mpFacialEditJointPreset[1] != nullptr) {
-                mpFacialEditJointPreset[1]->cResource::release();
-                mpFacialEditJointPreset[1] = nullptr;
+bool cpCharacterEdit::setupNosePreset() {
+    if (mpBodyModel != nullptr) {
+        if (mpResource != nullptr) {
+            MtStringEx<64> arc_tag;
+            arc_tag.format("nose%d_fedt_jntpreset", mRequestedNo[6]);
+            ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+            u32 t0 = sArchiveManager::getInstance()->getTagLoadState(arc_tag_id);
+            if (t0 == 0) {
+                sArchiveManager* t1 = sArchiveManager::getInstance();
+                cResource* pRes = t1->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
+                if (pRes != nullptr) {
+                    if (pRes->isUsage()) {
+                        if (mpFacialEditJointPreset[1] != nullptr) {
+                            mpFacialEditJointPreset[1]->cResource::release();
+                            mpFacialEditJointPreset[1] = nullptr;
+                        }
+                        mpFacialEditJointPreset[1] = static_cast<rFacialEditJointPreset*>(pRes);
+                        pRes->addRef();
+                        pRes->release();
+                        return true;
+                    }
+                    pRes->release();
+                }
             }
-            mpFacialEditJointPreset[1] = static_cast<rFacialEditJointPreset*>(t1);
-            t1->addRef();
-            t1->release();
-            return true;
         }
-        t1->release();
     }
     return false;
 }
 
-bool cpCharacterEdit::setupBakeingMouthPreset() {
-    MtStringEx<64> arc_tag;
-    arc_tag.format("mouth%d_fedt_jntpreset", mRequestedNo[7]);
-    ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
-    sArchiveManager* t0 = sArchiveManager::getInstance();
-    cResource* t1 = t0->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
-    if (t1 != nullptr) {
-        if ((t1->mState & 1u) != 0) {
-            if (mpFacialEditJointPreset[2] != nullptr) {
-                mpFacialEditJointPreset[2]->cResource::release();
-                mpFacialEditJointPreset[2] = nullptr;
+bool cpCharacterEdit::setupMouthPreset() {
+    if (mpBodyModel != nullptr) {
+        if (mpResource != nullptr) {
+            MtStringEx<64> arc_tag;
+            arc_tag.format("mouth%d_fedt_jntpreset", mRequestedNo[7]);
+            ARC_TAGID arc_tag_id = rArchiveListArray::convTagId(&arc_tag.mStr[0]);
+            u32 t0 = sArchiveManager::getInstance()->getTagLoadState(arc_tag_id);
+            if (t0 == 0) {
+                sArchiveManager* t1 = sArchiveManager::getInstance();
+                cResource* pRes = t1->createRes(arc_tag_id, rArchiveListArray::convSearchId("RES_ID_FEDT_JNTPRESET"), mLoadMode, false);
+                if (pRes != nullptr) {
+                    if (pRes->isUsage()) {
+                        if (mpFacialEditJointPreset[2] != nullptr) {
+                            mpFacialEditJointPreset[2]->cResource::release();
+                            mpFacialEditJointPreset[2] = nullptr;
+                        }
+                        mpFacialEditJointPreset[2] = static_cast<rFacialEditJointPreset*>(pRes);
+                        pRes->addRef();
+                        pRes->release();
+                        return true;
+                    }
+                    pRes->release();
+                }
             }
-            mpFacialEditJointPreset[2] = static_cast<rFacialEditJointPreset*>(t1);
-            t1->addRef();
-            t1->release();
-            return true;
         }
-        t1->release();
     }
     return false;
 }
 
-inline cpCharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool cpCharacterEdit::setupVoice() {
+    bool ret = false;
+    cResource* pRes = nullptr;
+    MtString arc_tag;
+    
+    if (mpResource == nullptr || mpResource->mpEditParam == nullptr) {
+        return false;
+    }
+    
+    if (mpResource->mpEditParam->mUnitType == 0) {
+        static_cast<sSoundExt*>(sSound::getInstance())->createPlVoiceArcStr(arc_tag, mpResource->mpEditParam->mBodyType, mRequestedNo[8]);
+    } else if (mpResource->mpEditParam->mUnitType == 1) {
+        static_cast<sSoundExt*>(sSound::getInstance())->createPawnVoiceArcStr(arc_tag, mpResource->mpEditParam->mBodyType, mRequestedNo[8], mpResource->mpEditParam->mPersonality);
+    } else {
+        return false;
+    }
+    
+    if (sArchiveManager::getInstance()->getTagLoadState(rArchiveListArray::convTagId(arc_tag)) == 0) {
+        pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId(arc_tag), rArchiveListArray::convSearchId("RES_ID_PL_VOICE_SE"), mLoadMode, false);
+        if (pRes != nullptr) {
+            if (pRes->isUsage()) {
+                if (mpVoice != nullptr) {
+                    mpVoice->release();
+                    mpVoice = nullptr;
+                }
+                mpVoice = static_cast<rSoundRequest*>(pRes);
+                pRes->addRef();
+                ret = true;
+            }
+            pRes->release();
+        }
+    
+        if (mpResource != nullptr && mpResource->mpEditParam != nullptr) {
+            if (mpResource->mpEditParam->mUnitType == 1) {
+                pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId(arc_tag), rArchiveListArray::convSearchId("RES_ID_PWVO"), mLoadMode, false);
+                if (pRes != nullptr) {
+                    if (pRes->isUsage()) {
+                        if (mpVoiceStream != nullptr) {
+                            mpVoiceStream->release();
+                            mpVoiceStream = nullptr;
+                        }
+                        mpVoiceStream = static_cast<rSoundStreamRequest*>(pRes);
+                        pRes->addRef();
+                        ret = true;
+                    }
+                    pRes->release();
+                }
+            }
+        }
+    
+        callbackSetupVoice();
+    }
+    
+    return ret;
+}
 
-cpCharacterEdit::MyDTI cpCharacterEdit::DTI("cpCharacterEdit", &::cpComponent::DTI, 1680ul, 0u, 0u);
+__attribute__((weak)) void cpCharacterEdit::randomFace() {
+    DDON_STUB("cpCharacterEdit::randomFace")
+    /* stub */
+}
 
-MtObject* cpCharacterEdit::MyDTI::newInstance() const {
-    return new (16u) cpCharacterEdit;
+const MtDTI& cpCharacterEdit::getDTI() const {
+    return cpCharacterEdit::DTI;
 }
 

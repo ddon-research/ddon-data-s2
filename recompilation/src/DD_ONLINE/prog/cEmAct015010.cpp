@@ -23,13 +23,29 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmAct01501YoroyoroDamage::getDTI() const {
-    return cEmAct01501YoroyoroDamage::DTI;
+inline cEmAct01501YoroyoroDamage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmAct01501YoroyoroDamage::MyDTI cEmAct01501YoroyoroDamage::DTI("cEmAct01501YoroyoroDamage", &::cEmActDamageBase::DTI, 112ul, 0u, 0u);
+
+MtObject* cEmAct01501YoroyoroDamage::MyDTI::newInstance() const {
+    return new (16u) cEmAct01501YoroyoroDamage;
 }
 
-__attribute__((weak)) void cEmAct01501YoroyoroDamage::preInit() {
-    DDON_STUB("cEmAct01501YoroyoroDamage::preInit")
-    /* stub */
+void cEmAct01501YoroyoroDamage::preInit() {
+    cEmActDamageBase::preInit();
+    if (mpModel == nullptr || mpModel->getActMgrPtr() == nullptr) {
+        return;
+    }
+    if (mpActMgr != nullptr) {
+        mpActMgr->checkPriority(nAction::PRIO_DMG_SHAKE, nullptr, false);
+    }
+    if (mpModel->isKindOf(uEm015010::DTI)) {
+        uEm015010* pEm = static_cast<uEm015010*>(mpModel);
+        if (pEm != nullptr) {
+            pEm->resetYoroyoro();
+            pEm->setIsCalcYoroyoro(false);
+        }
+    }
 }
 
 void cEmAct01501YoroyoroDamage::init() {
@@ -59,21 +75,50 @@ void cEmAct01501YoroyoroDamage::init() {
     }
 }
 
-__attribute__((weak)) void cEmAct01501YoroyoroDamage::move() {
-    DDON_STUB("cEmAct01501YoroyoroDamage::move")
-    /* stub */
+void cEmAct01501YoroyoroDamage::move() {
+    cEmActDamageBase::move();
+    mpModel->mObjStatus |= 0x4ul;
+    mpModel->mObjStatus |= 0x400000000ul;
+    mpEnemy->mpEmDmgTimer->updateSwayTimer();
+    if (isActionMotionEnd(MOT_BASE)) {
+        mRno0 = 1;
+    }
+    bool isFreeze = mpEnemy->isMoveFreeze();
+    if (mRno0 != 0) {
+        if (isFreeze) {
+            u32 num = mpModel->getBlendNum();
+            for (u32 i = 0; i < num; i++) {
+                mpModel->setMotionSpeed(i, 0.0f);
+            }
+        } else {
+            u32 num = mpModel->getBlendNum();
+            for (u32 i = 0; i < num; i++) {
+                mpModel->setMotionSpeed(i, 1.0f);
+            }
+        }
+    }
+    if (mpEnemy->mpEmDmgTimer->isEndActiveSwayTimer()) {
+        if (mpEnemy->isMaster() && !isFreeze) {
+            endDamageAction();
+        }
+    }
 }
 
-__attribute__((weak)) void cEmAct01501YoroyoroDamage::final() {
-    DDON_STUB("cEmAct01501YoroyoroDamage::final")
-    /* stub */
+void cEmAct01501YoroyoroDamage::final() {
+    cEmActDamageBase::final();
+    if (mpEnemy->getHpDamageCtrlPtr() != nullptr) {
+        mpEnemy->getHpDamageCtrlPtr()->resetDownInfo();
+    }
+    if (mpEnemy->isKindOf(uEm015010::DTI)) {
+        uEm015010* pEm = static_cast<uEm015010*>(mpEnemy);
+        if (pEm != nullptr) {
+            pEm->resetYoroyoro();
+            pEm->setIsCalcYoroyoro(true);
+        }
+    }
 }
 
-inline cEmAct01501YoroyoroDamage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEmAct01501YoroyoroDamage::MyDTI cEmAct01501YoroyoroDamage::DTI("cEmAct01501YoroyoroDamage", &::cEmActDamageBase::DTI, 112ul, 0u, 0u);
-
-MtObject* cEmAct01501YoroyoroDamage::MyDTI::newInstance() const {
-    return new (16u) cEmAct01501YoroyoroDamage;
+const MtDTI& cEmAct01501YoroyoroDamage::getDTI() const {
+    return cEmAct01501YoroyoroDamage::DTI;
 }
 

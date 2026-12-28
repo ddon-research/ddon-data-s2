@@ -34,16 +34,40 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFSMTaskCtrl::getDTI() const {
-    return cFSMTaskCtrl::DTI;
+inline cFSMTaskCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMTaskCtrl::MyDTI cFSMTaskCtrl::DTI("cFSMTaskCtrl", &::MtObject::DTI, 56ul, 0u, 0u);
+
+inline uFSMTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFSMTask::MyDTI uFSMTask::DTI("uFSMTask", &::cUnit::DTI, 88ul, 0u, 0u);
+
+MtObject* cFSMTaskCtrl::MyDTI::newInstance() const {
+    return new (16u) cFSMTaskCtrl;
 }
 
 void* cFSMTaskCtrl::operator new(size_t sz, u32 align) {
     return cFSMTaskCtrl::getAllocator()->memAlloc(sz, align, cFSMTaskCtrl::DTI.getID());
 }
 
-__attribute__((weak)) uFSMTask* cFSMTaskCtrl::getFSMTask(MT_CTSTR name) const {
-    DDON_STUB("cFSMTaskCtrl::getFSMTask")
+uFSMTask* cFSMTaskCtrl::getFSMTask(MT_CTSTR name) const {
+    const u32 size = mFSMTaskList.size();
+    for (u32 i = 0; i < size; i++) {
+        if (mFSMTaskList[i] == nullptr) {
+            continue;
+        }
+        uFSMTask* pTask = static_cast<uFSMTask*>(mFSMTaskList[i]);
+        if (!pTask->isEnable()) {
+            continue;
+        }
+        if (pTask->getFSMCore() == nullptr) {
+            continue;
+        }
+        MtString fsmName(pTask->getFSMName());
+        if (fsmName.compare(name) == 0) {
+            return pTask;
+        }
+    }
     return nullptr;
 }
 
@@ -55,9 +79,34 @@ uFSMTask* cFSMTaskCtrl::getFSMTask(u32 no) const {
     }
 }
 
-__attribute__((weak)) bool cFSMTaskCtrl::addFSMTaskOrderFromName(MT_CTSTR filePath, u32 starter) {
-    DDON_STUB("cFSMTaskCtrl::addFSMTaskOrderFromName")
-    return {};
+bool cFSMTaskCtrl::addFSMTaskOrderFromName(MT_CTSTR filePath, u32 starter) {
+    if (filePath == nullptr) {
+        return false;
+    }
+    if (mpStage == nullptr) {
+        return false;
+    }
+    MT_CTSTR fileName = MtFilePath(filePath).getFileName();
+    if (getFSMTask(fileName) != nullptr) {
+        return false;
+    }
+    uFSMTask* pTask = createFSMTask();
+    cFSMOrder* pOrder = new (16u) cFSMOrder;
+    pOrder->setOwner(pTask);
+    if (!pOrder->setupFSM(filePath)) {
+        delete pOrder;
+        return false;
+    }
+    pOrder->setAHStarter(starter);
+    pTask->setFSMOrder(pOrder, 0);
+    return true;
+}
+
+uFSMTask* cFSMTaskCtrl::createFSMTask() {
+    uFSMTask* t1 = new (16) uFSMTask();
+    mFSMTaskList.add(t1);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_PREPROCESS), t1, sUnitExt::GPT_PREPROCESS);
+    return t1;
 }
 
 bool cFSMTaskCtrl::addFSMTaskEventFromName(MT_CTSTR filePath) {
@@ -99,13 +148,6 @@ bool cFSMTaskCtrl::addFSMTaskCamEvFromName(MT_CTSTR filePath) {
     return true;
 }
 
-uFSMTask* cFSMTaskCtrl::createFSMTask() {
-    uFSMTask* t1 = new (16) uFSMTask();
-    mFSMTaskList.add(t1);
-    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_PREPROCESS), t1, sUnitExt::GPT_PREPROCESS);
-    return t1;
-}
-
 cFSMTaskCtrl::cFSMTaskCtrl() {
     mIsStopFSM = false;
     mIsStopFSM_mix = false;
@@ -113,25 +155,48 @@ cFSMTaskCtrl::cFSMTaskCtrl() {
 }
 
 cFSMTaskCtrl::~cFSMTaskCtrl() {
-    DDON_STUB("cFSMTaskCtrl::~cFSMTaskCtrl")
-    /* stub */
+    deleteAllFSMTask();
 }
 
-__attribute__((weak)) void cFSMTaskCtrl::move() {
-    DDON_STUB("cFSMTaskCtrl::move")
-    /* stub */
+void cFSMTaskCtrl::move() {
+    if (mpStage == nullptr) {
+        return;
+    }
+    u32 size = mFSMTaskList.size();
+    for (u32 i = 0; i < size; i++) {
+        uFSMTask* pTask = static_cast<uFSMTask*>(mFSMTaskList[i]);
+        if (pTask == nullptr) {
+            continue;
+        }
+        if (!pTask->isEnable()) {
+            mFSMTaskList.erase(pTask);
+            size--;
+            i--;
+            continue;
+        }
+        cFSMCore* pCore = pTask->getFSMCore();
+        if (pCore == nullptr) {
+            pTask->kill();
+            continue;
+        }
+        if (!pCore->isEnable()) {
+            pTask->kill();
+            continue;
+        }
+        cUnit* pOwner = static_cast<cUnit*>(pCore->getOwner());
+        if (pOwner != nullptr && !pOwner->isEnable()) {
+            pTask->kill();
+        }
+    }
+    bool isStop = false;
+    if (mIsStopFSM) {
+        isStop = true;
+    }
+    mIsStopFSM_mix = isStop;
 }
 
-inline cFSMTaskCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMTaskCtrl::MyDTI cFSMTaskCtrl::DTI("cFSMTaskCtrl", &::MtObject::DTI, 56ul, 0u, 0u);
-
-MtObject* cFSMTaskCtrl::MyDTI::newInstance() const {
-    return new (16u) cFSMTaskCtrl;
-}
-
-const MtDTI& uFSMTask::getDTI() const {
-    return uFSMTask::DTI;
+MtObject* uFSMTask::MyDTI::newInstance() const {
+    return new (16u) uFSMTask;
 }
 
 void uFSMTask::forcedTermination() {
@@ -228,11 +293,11 @@ void uFSMTask::move() {
     }
 }
 
-inline uFSMTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uFSMTask::getDTI() const {
+    return uFSMTask::DTI;
+}
 
-uFSMTask::MyDTI uFSMTask::DTI("uFSMTask", &::cUnit::DTI, 88ul, 0u, 0u);
-
-MtObject* uFSMTask::MyDTI::newInstance() const {
-    return new (16u) uFSMTask;
+const MtDTI& cFSMTaskCtrl::getDTI() const {
+    return cFSMTaskCtrl::DTI;
 }
 

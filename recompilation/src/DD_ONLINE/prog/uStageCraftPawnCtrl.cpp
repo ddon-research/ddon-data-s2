@@ -28,8 +28,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uStageCraftPawnCtrl::getDTI() const {
-    return uStageCraftPawnCtrl::DTI;
+inline void uStageCraftPawnCtrl::clearPawnList() {
+    memset(static_cast<void*>(&mMainPawnList[0]), 0, 640ul);
+}
+
+inline uStageCraftPawnCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uStageCraftPawnCtrl::MyDTI uStageCraftPawnCtrl::DTI("uStageCraftPawnCtrl", &::cUnit::DTI, 720ul, 0u, 0u);
+
+MtObject* uStageCraftPawnCtrl::MyDTI::newInstance() const {
+    return new (16u) uStageCraftPawnCtrl;
 }
 
 void* uStageCraftPawnCtrl::operator new(size_t sz, u32 align) {
@@ -68,17 +76,6 @@ void uStageCraftPawnCtrl::move() {
             }
         }
     }
-}
-
-void uStageCraftPawnCtrl::requestUpdatePawn() {
-    if (this->cUnit::mRno0 != 1) {
-        return;
-    }
-    updatePawnList();
-    updatePawnDisp();
-}
-
-void uStageCraftPawnCtrl::createProperty(MtPropertyList& s) {
 }
 
 void uStageCraftPawnCtrl::moveMain() {
@@ -141,32 +138,59 @@ void uStageCraftPawnCtrl::updatePawnList() {
     updateWaitPawnList();
 }
 
-__attribute__((weak)) void uStageCraftPawnCtrl::updateWorkPawnList() {
-    DDON_STUB("uStageCraftPawnCtrl::updateWorkPawnList")
-    /* stub */
-}
-
-__attribute__((weak)) void uStageCraftPawnCtrl::updateWaitPawnList() {
-    DDON_STUB("uStageCraftPawnCtrl::updateWaitPawnList")
-    /* stub */
-}
-
-inline void uStageCraftPawnCtrl::clearPawnList() {
-    memset(static_cast<void*>(&mMainPawnList[0]), 0, 640ul);
-}
-
 __attribute__((weak)) void uStageCraftPawnCtrl::updatePawnDisp() {
     DDON_STUB("uStageCraftPawnCtrl::updatePawnDisp")
     /* stub */
 }
 
-__attribute__((weak)) void uStageCraftPawnCtrl::updateWaitPawnDispCore(u32* PawnList, const s32* NpcIdList, MtTypedArray<uControlNpc>& NpcList) {
-    DDON_STUB("uStageCraftPawnCtrl::updateWaitPawnDispCore")
-    /* stub */
+void uStageCraftPawnCtrl::requestUpdatePawn() {
+    if (this->cUnit::mRno0 != 1) {
+        return;
+    }
+    updatePawnList();
+    updatePawnDisp();
+}
+
+void uStageCraftPawnCtrl::updateWorkPawnList() {
+    for (u32 i = 0; i < PAWN_REGIST_NUM; i++) {
+        if (mMainPawnList[i] == 0) {
+            continue;
+        }
+        CDataCraftProgress* pCraftData = sCraftManager::getInstance()->getMyPawnCraftTaskInfo(mMainPawnList[i]);
+        if (pCraftData == nullptr) {
+            continue;
+        }
+        rCraftRecipe::NPC_ACTION npcAction = static_cast<rCraftRecipe::NPC_ACTION>(pCraftData->m_nNpcActionID);
+        switch (npcAction) {
+        case rCraftRecipe::NPC_ACTION_STITHY:
+            updateWorkPawnListCore(mBlackSmithPawn, pCraftData);
+            break;
+        case rCraftRecipe::NPC_ACTION_DESK:
+            updateWorkPawnListCore(mDeskWorkPawn, pCraftData);
+            break;
+        case rCraftRecipe::NPC_ACTION_COOK:
+            updateWorkPawnListCore(mCookingPawn, pCraftData);
+            break;
+        default:
+            break;
+        }
+    }
+}
+
+void uStageCraftPawnCtrl::updateWaitPawnList() {
+    memcpy(mWaitMainPawn, mMainPawnList, sizeof(mWaitMainPawn));
+    memcpy(mWaitRentalPawn, mRentalPawnList, sizeof(mWaitRentalPawn));
+    updateWaitPawnListCore(mWaitMainPawn, WORK_TASK_NUM);
+    updateWaitPawnListCore(mWaitRentalPawn, WORK_TASK_NUM);
 }
 
 __attribute__((weak)) void uStageCraftPawnCtrl::updateWorkPawnDispCore(u32(*PawnList)[4], const s32(*NpcIdList)[4], MtTypedArray<uControlNpc>& NpcList) {
     DDON_STUB("uStageCraftPawnCtrl::updateWorkPawnDispCore")
+    /* stub */
+}
+
+__attribute__((weak)) void uStageCraftPawnCtrl::updateWaitPawnDispCore(u32* PawnList, const s32* NpcIdList, MtTypedArray<uControlNpc>& NpcList) {
+    DDON_STUB("uStageCraftPawnCtrl::updateWaitPawnDispCore")
     /* stub */
 }
 
@@ -219,11 +243,10 @@ void uStageCraftPawnCtrl::onDispPawn(uControlNpc* pCtrlNpc, u32 PawnId) {
     pCtrlNpc->setNpcName(sCraftManager::getInstance()->getPawnName(PawnId));
 }
 
-inline uStageCraftPawnCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uStageCraftPawnCtrl::createProperty(MtPropertyList& s) {
+}
 
-uStageCraftPawnCtrl::MyDTI uStageCraftPawnCtrl::DTI("uStageCraftPawnCtrl", &::cUnit::DTI, 720ul, 0u, 0u);
-
-MtObject* uStageCraftPawnCtrl::MyDTI::newInstance() const {
-    return new (16u) uStageCraftPawnCtrl;
+const MtDTI& uStageCraftPawnCtrl::getDTI() const {
+    return uStageCraftPawnCtrl::DTI;
 }
 

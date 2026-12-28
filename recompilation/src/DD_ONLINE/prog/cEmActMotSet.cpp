@@ -31,34 +31,96 @@ namespace nNpc { u32 actTalkTurnInit(uDDOModel* pNpc, nNpc::tActTurnParam& Param
 using u32 = unsigned int;
 namespace nNpc { u32 actTalkTurnMove(uDDOModel* pNpc, nNpc::tActTurnParam& Param); }
 
-const MtDTI& cEmActMotSet::getDTI() const {
-    return cEmActMotSet::DTI;
+inline cEmActMotSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmActMotSet::MyDTI cEmActMotSet::DTI("cEmActMotSet", &::cEmActMotPlay::DTI, 112ul, 0u, 0u);
+
+inline cEmActNpcTalk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmActNpcTalk::MyDTI cEmActNpcTalk::DTI("cEmActNpcTalk", &::cEmActMotPlay::DTI, 112ul, 0u, 0u);
+
+MtObject* cEmActMotSet::MyDTI::newInstance() const {
+    return new (16u) cEmActMotSet;
 }
 
-__attribute__((weak)) void cEmActMotSet::init() {
-    DDON_STUB("cEmActMotSet::init")
-    /* stub */
+void cEmActMotSet::init() {
+    cEmActBase::init();
+    
+    u32 category = mpParam->getParam0() - 1;
+    u32 motionNo = mpParam->getParam1();
+    u32 noHokan = mpParam->getUParam2();
+    bool random = sNpcManager::getInstance()->isRandomOn(category, motionNo);
+    if (!random) {
+        mMotIndex = 0;
+    } else {
+        u32 num = sNpcManager::getInstance()->getMotionListNum(category, motionNo);
+        mMotIndex = (num != 0) ? (MtRandom::getInstance().randomU32() % num) : 0;
+    }
+    
+    mMotTimer = -1.0f;
+    f32 inter = 0.0f;
+    f32 start = 0.0f;
+    bool dispItem;
+    u32 motion = sNpcManager::getInstance()->getNPCMotion(category, motionNo, mMotIndex, mMotTimer, inter, start, dispItem);
+    if (noHokan != 0) {
+        inter = 0.0f;
+    }
+    
+    if (random) {
+        start = static_cast<f32>(MtRandom::getInstance().randomU32() % mpModel->getMotionList(motion >> 8)->getMotionInfo(motion & 0xff)->frame_num);
+        if (mMotTimer > 0.0f) {
+            mMotTimer = static_cast<f32>(MtRandom::getInstance().randomU32() % static_cast<u32>(mMotTimer));
+        }
+    }
+    
+    u32 attr = 0;
+    if (sNpcManager::getInstance()->isTransOff(category, motionNo)) {
+        attr = 9;
+    }
+    
+    mpModel->setDDOMotion(motion, true, attr, inter, start, 1.0f);
+    
+    mInitPos = sWorldOffset::getInstance()->getRealPos(mpModel->getPos());
 }
 
-__attribute__((weak)) void cEmActMotSet::move() {
-    DDON_STUB("cEmActMotSet::move")
-    /* stub */
+void cEmActMotSet::move() {
+    cEmActMotPlay::move();
+    bool changeMotion = false;
+    if (mMotTimer < 0.0f) {
+        changeMotion = mpModel->getMotion(MOT_BASE)->isMotionEnd();
+    } else {
+        mMotTimer -= sMain::getInstance()->getDeltaTime();
+        if (mMotTimer < 0.0f) {
+            changeMotion = true;
+        }
+    }
+    if (changeMotion) {
+        mMotTimer = -1.0f;
+        f32 inter = 0.0f;
+        f32 start = 0.0f;
+        bool dispItem;
+        u32 category = mpParam->getParam0() - 1;
+        u32 motionNo = mpParam->getParam1();
+        u32 motion = sNpcManager::getInstance()->getNPCMotion(category, motionNo, mMotIndex, mMotTimer, inter, start, dispItem);
+        u32 attr = 0;
+        if (sNpcManager::getInstance()->isTransOff(category, motionNo)) {
+            attr = uModel::Motion::A_NULL_TRANS_OFF | uModel::Motion::A_ADD_TRANS_OFF;
+        }
+        mpModel->setDDOMotion(motion, true, attr, inter, start, 1.0f);
+        MtVector3 setPos(mInitPos.x, mpModel->mPos.y, mInitPos.z);
+        if (setPos.y > mInitPos.y) {
+            setPos.y = mInitPos.y;
+        }
+        mpModel->setPos(sWorldOffset::getInstance()->getOffsetPos(setPos));
+    }
 }
 
 void cEmActMotSet::final() {
     this->cEmActMotPlay::final();
 }
 
-inline cEmActMotSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEmActMotSet::MyDTI cEmActMotSet::DTI("cEmActMotSet", &::cEmActMotPlay::DTI, 112ul, 0u, 0u);
-
-MtObject* cEmActMotSet::MyDTI::newInstance() const {
-    return new (16u) cEmActMotSet;
-}
-
-const MtDTI& cEmActNpcTalk::getDTI() const {
-    return cEmActNpcTalk::DTI;
+MtObject* cEmActNpcTalk::MyDTI::newInstance() const {
+    return new (16u) cEmActNpcTalk;
 }
 
 void cEmActNpcTalk::init() {
@@ -90,12 +152,11 @@ void cEmActNpcTalk::final() {
     this->cEmActMotPlay::final();
 }
 
-inline cEmActNpcTalk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cEmActMotSet::getDTI() const {
+    return cEmActMotSet::DTI;
+}
 
-cEmActNpcTalk::MyDTI cEmActNpcTalk::DTI("cEmActNpcTalk", &::cEmActMotPlay::DTI, 112ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cEmActNpcTalk::MyDTI::newInstance() const {
-    DDON_STUB("cEmActNpcTalk::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cEmActNpcTalk::getDTI() const {
+    return cEmActNpcTalk::DTI;
 }
 

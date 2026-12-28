@@ -203,6 +203,20 @@ inline void* nNetwork::TagChecker::RpcSyncAns::operator new(size_t sz, void* p_a
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nNetwork::TagChecker::Record::clear() {
+    mMemberIndex = -1;
+    mMemberId = 0;
+    mLocal = 0;
+    mOther = 0;
+    mCheckList = 0;
+    mOtherList = 0;
+}
+
+inline void nNetwork::TagChecker::Record::clear(s32 member_index) {
+    mCheckList &= ~(1 << member_index);
+    mOtherList &= ~(1 << member_index);
+}
+
 inline void* nNetwork::TagChecker::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::TagChecker::DTI)->memAlloc(sz, align, ::nNetwork::TagChecker::DTI.::MtDTI::mID);
 }

@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetBase::cNetCtrl::getDTI() const {
-    return nNetBase::cNetCtrl::DTI;
+inline nNetBase::cNetCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetBase::cNetCtrl::MyDTI nNetBase::cNetCtrl::DTI("cNetCtrl", &::nNetBase::cNetBase::DTI, 136ul, 0x30000000u, 0u);
+
+MtObject* nNetBase::cNetCtrl::MyDTI::newInstance() const {
+    return new (16u) ::nNetBase::cNetCtrl;
 }
 
 nNetBase::cNetCtrl::~cNetCtrl() {
@@ -75,6 +79,19 @@ void nNetBase::cNetCtrl::sendNetMessage(u32 netMsgId) {
     }
 }
 
+void nNetBase::cNetCtrl::sendNetAction(nNetMsgData::nCtrl::NET_MSG_ID msgId, nNetMsg::MSG_PRIO prio, nNetMsg::MSG_ADR adr, u32 characterId) {
+    uControl* pCtrl = getOwner();
+    if (pCtrl != nullptr && pCtrl->isEnable()) {
+        u8 netType = 0;
+        u32 netMsgId = (64u << 24) + (1u << 16) + (netType << 8) + static_cast<u8>(msgId);
+        setGITK(netMsgId);
+        setPrio(prio);
+        setAdr(adr);
+        setCharacterId(characterId);
+        sendNetMessage(netMsgId);
+    }
+}
+
 void nNetBase::cNetCtrl::receiveNetMessage(nNetMsg::cNetMsgBase& call, s32 characterId) {
     uControl* pCtrl = getOwner();
     if (pCtrl != nullptr) {
@@ -92,17 +109,8 @@ void nNetBase::cNetCtrl::receiveNetMessage(nNetMsg::cNetMsgBase& call, s32 chara
     }
 }
 
-void nNetBase::cNetCtrl::sendNetAction(nNetMsgData::nCtrl::NET_MSG_ID msgId, nNetMsg::MSG_PRIO prio, nNetMsg::MSG_ADR adr, u32 characterId) {
-    uControl* pCtrl = getOwner();
-    if (pCtrl != nullptr && pCtrl->isEnable()) {
-        u8 netType = 0;
-        u32 netMsgId = (64u << 24) + (1u << 16) + (netType << 8) + static_cast<u8>(msgId);
-        setGITK(netMsgId);
-        setPrio(prio);
-        setAdr(adr);
-        setCharacterId(characterId);
-        sendNetMessage(netMsgId);
-    }
+const MtDTI& nNetBase::cNetCtrl::getDTI() const {
+    return nNetBase::cNetCtrl::DTI;
 }
 
 uControl* nNetBase::cNetCtrl::getOwner() const {
@@ -111,13 +119,5 @@ uControl* nNetBase::cNetCtrl::getOwner() const {
 
 void nNetBase::cNetCtrl::setOwner(uControl* pOwner) {
     mpOwner = pOwner;
-}
-
-inline nNetBase::cNetCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetBase::cNetCtrl::MyDTI nNetBase::cNetCtrl::DTI("cNetCtrl", &::nNetBase::cNetBase::DTI, 136ul, 0x30000000u, 0u);
-
-MtObject* nNetBase::cNetCtrl::MyDTI::newInstance() const {
-    return new (16u) ::nNetBase::cNetCtrl;
 }
 

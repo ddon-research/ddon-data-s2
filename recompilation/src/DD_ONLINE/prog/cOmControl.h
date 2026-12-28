@@ -33,6 +33,10 @@ class cZoneIndoorHandle;
 class cZoneUnitCtrl;
 class cpOmAloneWarp;
 class cpOmBase;
+class cpOmDoor;
+class cpOmElfSW;
+class cpOmErosionBlock;
+class cpOmFxBlock;
 class cpOmGather;
 namespace nLayout { struct stLayoutID; }
 namespace nLayout { struct stSplitID; }
@@ -129,6 +133,10 @@ struct stInsValue
 {
     friend class cpOmAloneWarp;
     friend class cpOmBase;
+    friend class cpOmDoor;
+    friend class cpOmElfSW;
+    friend class cpOmErosionBlock;
+    friend class cpOmFxBlock;
 public:
     struct Data;
 public:
@@ -495,13 +503,42 @@ inline stInsValue::Data::Data() {
 #include "sWeatherManager.h"
 #include "uSoundGenerator.h"
 
+inline u32 cOmControl::getOmID() const {
+    return mOmID;
+}
+
 inline bool cOmControl::isReceive() const {
     return mCommunicateData.mbReceive;
+}
+
+inline void cOmControl::setReceive(bool NewValue) {
+    // unproven
+    mCommunicateData.mbReceive = NewValue;
+}
+
+inline void cOmControl::setUseItem(bool NewValue) {
+    mCommunicateData.mbUseItem = NewValue;
+}
+
+inline void cOmControl::setWarpOK(bool NewValue) {
+    mCommunicateData.mbWarpOK = NewValue;
+}
+
+inline void cOmControl::setWarpReq(bool NewValue) {
+    mCommunicateData.mbWarpReq = NewValue;
+}
+
+inline void cOmTreeControl::reqkillInsUnit() {
+    killInsUnit();
 }
 
 inline u32 stInsValue::getGimmick() const {
     // unproven
     return mData.mGimmick;
+}
+
+inline u32 stInsValue::getMemberIndex() const {
+    return mData.mMemberIndex;
 }
 
 inline u32 stInsValue::getOpposite() const {
@@ -515,6 +552,10 @@ inline u32 stInsValue::getRno() const {
 
 inline u32 stInsValue::getU32() const {
     return mData.mU32;
+}
+
+inline u32 stInsValue::getUseItem() const {
+    return mData.mUseItem;
 }
 
 inline void stInsValue::setU32(u32 NewValue) {

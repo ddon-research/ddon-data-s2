@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpSequenceCtrl::getDTI() const {
-    return cpSequenceCtrl::DTI;
+inline cpSequenceCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpSequenceCtrl::MyDTI cpSequenceCtrl::DTI("cpSequenceCtrl", &::cpComponent::DTI, 1120ul, 0u, 0u);
+
+MtObject* cpSequenceCtrl::MyDTI::newInstance() const {
+    return new (16u) cpSequenceCtrl;
 }
 
 void* cpSequenceCtrl::operator new(size_t sz, u32 align) {
@@ -63,14 +67,56 @@ cpSequenceCtrl::~cpSequenceCtrl() {
     /* stub */
 }
 
-void cpSequenceCtrl::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
+void cpSequenceCtrl::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
 }
 
 __attribute__((weak)) void cpSequenceCtrl::setup() {
     DDON_STUB("cpSequenceCtrl::setup")
     /* stub */
+}
+
+void cpSequenceCtrl::callbackAfterUpdateMotion() {
+    updateSequence();
+}
+
+void cpSequenceCtrl::callbackSetMotion(u32 blend, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
+    if (!mActive) {
+        return;
+    }
+    if (!mpModel) {
+        return;
+    }
+    for (s32 page = 0; page < 4; page++) {
+        mMotSeqOld[blend][page] = 0;
+        updateSequence(page, blend);
+        mMotSeqStatus[blend][page] = 0;
+    }
+    for (s32 i = 0; i < 10; i++) {
+        if (mSeqCnt[i].mBlend == blend) {
+            mSeqCnt[i].mFrame = 0;
+            mSeqCnt[i].mCount = 0;
+        }
+    }
+}
+
+__attribute__((weak)) void cpSequenceCtrl::updateMotion() {
+    DDON_STUB("cpSequenceCtrl::updateMotion")
+    /* stub */
+}
+
+bool cpSequenceCtrl::checkSequence(u32 bit, u32 page, MOT_TYPE s) {
+    if (page <= 3 && static_cast<u32>(s) <= 7) {
+        return (mMotSeqNew[static_cast<u32>(s)][page] & (1 << bit)) != 0;
+    }
+    return false;
 }
 
 void cpSequenceCtrl::move() {
@@ -115,58 +161,23 @@ void cpSequenceCtrl::move() {
     }
 }
 
-void cpSequenceCtrl::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
+void cpSequenceCtrl::updateSequence() {
+    if (!mActive) {
         return;
     }
-    if (mpModel->isEnable()) {
+    if (!mpModel) {
         return;
     }
-    mpModel = nullptr;
-}
-
-__attribute__((weak)) void cpSequenceCtrl::callbackSetMotion(u32 blend, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
-    DDON_STUB("cpSequenceCtrl::callbackSetMotion")
-    /* stub */
-}
-
-void cpSequenceCtrl::callbackAfterUpdateMotion() {
-    updateSequence();
-}
-
-void cpSequenceCtrl::createProperty(MtPropertyList& s) {
-    this->cpComponent::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "callbackSequenceTrigger", &callbackSequenceTrigger, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "callbackSequenceRelease", &callbackSequenceRelease, 0u, 0u);
-}
-
-u32 cpSequenceCtrl::getSequence(u32 page, MOT_TYPE s) {
-    if (page <= 3 && static_cast<u32>(s) <= 7) {
-        return mMotSeqNew[static_cast<u32>(s)][page];
+    for (s32 blend = 0; blend < static_cast<s32>(mpModel->getBlendNum()); blend++) {
+        for (s32 page = 0; page < 4; page++) {
+            if (!mMotSeqStatus[blend][page]) {
+                mMotSeqStatus[blend][page] = 1;
+            }
+            mMotSeqOld[blend][page] = mMotSeqNew[blend][page];
+            updateSequence(page, blend);
+        }
     }
-    return 0;
-}
-
-u32 cpSequenceCtrl::getSequenceTrg(u32 page, MOT_TYPE s) {
-    if (page <= 3 && static_cast<u32>(s) <= 7) {
-        return mMotSeqTrg[static_cast<u32>(s)][page];
-    }
-    return 0;
-}
-
-u32 cpSequenceCtrl::getSequenceRel(u32 page, MOT_TYPE s) {
-    if (page <= 3 && static_cast<u32>(s) <= 7) {
-        return mMotSeqRel[static_cast<u32>(s)][page];
-    }
-    return 0;
-}
-
-bool cpSequenceCtrl::checkSequence(u32 bit, u32 page, MOT_TYPE s) {
-    if (page <= 3 && static_cast<u32>(s) <= 7) {
-        return (mMotSeqNew[static_cast<u32>(s)][page] & (1 << bit)) != 0;
-    }
-    return false;
+    updateSequenceCount();
 }
 
 void cpSequenceCtrl::setupSequenceCallback(nSequence::SEQ_CALLBACK_NO no, cpSequenceCtrl::CHECK_TYPE check_type, MOT_TYPE blend, u32 page, u32 top, u32 bottom) {
@@ -197,21 +208,39 @@ s32 cpSequenceCtrl::getSequenceCount(s32 no) {
     return 0;
 }
 
-__attribute__((weak)) void cpSequenceCtrl::updateSequence() {
-    DDON_STUB("cpSequenceCtrl::updateSequence")
-    /* stub */
+void cpSequenceCtrl::createProperty(MtPropertyList& s) {
+    this->cpComponent::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "callbackSequenceTrigger", &callbackSequenceTrigger, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "callbackSequenceRelease", &callbackSequenceRelease, 0u, 0u);
 }
 
-__attribute__((weak)) void cpSequenceCtrl::updateMotion() {
-    DDON_STUB("cpSequenceCtrl::updateMotion")
-    /* stub */
+u32 cpSequenceCtrl::getSequence(u32 page, MOT_TYPE s) {
+    if (page <= 3 && static_cast<u32>(s) <= 7) {
+        return mMotSeqNew[static_cast<u32>(s)][page];
+    }
+    return 0;
 }
 
-inline cpSequenceCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+u32 cpSequenceCtrl::getSequenceTrg(u32 page, MOT_TYPE s) {
+    if (page <= 3 && static_cast<u32>(s) <= 7) {
+        return mMotSeqTrg[static_cast<u32>(s)][page];
+    }
+    return 0;
+}
 
-cpSequenceCtrl::MyDTI cpSequenceCtrl::DTI("cpSequenceCtrl", &::cpComponent::DTI, 1120ul, 0u, 0u);
+u32 cpSequenceCtrl::getSequenceRel(u32 page, MOT_TYPE s) {
+    if (page <= 3 && static_cast<u32>(s) <= 7) {
+        return mMotSeqRel[static_cast<u32>(s)][page];
+    }
+    return 0;
+}
 
-MtObject* cpSequenceCtrl::MyDTI::newInstance() const {
-    return new (16u) cpSequenceCtrl;
+const MtDTI& cpSequenceCtrl::getDTI() const {
+    return cpSequenceCtrl::DTI;
+}
+
+void cpSequenceCtrl::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

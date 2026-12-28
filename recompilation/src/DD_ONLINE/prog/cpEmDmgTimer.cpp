@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEmDmgTimer::getDTI() const {
-    return cpEmDmgTimer::DTI;
+inline cpEmDmgTimer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEmDmgTimer::MyDTI cpEmDmgTimer::DTI("cpEmDmgTimer", &::cpComponent::DTI, 112ul, 0u, 0u);
+
+MtObject* cpEmDmgTimer::MyDTI::newInstance() const {
+    return new (16u) cpEmDmgTimer;
 }
 
 void* cpEmDmgTimer::operator new(size_t sz, u32 align) {
@@ -41,11 +45,6 @@ cpEmDmgTimer::~cpEmDmgTimer() {
     }
     mprEmDmgTimer->release();
     mprEmDmgTimer = nullptr;
-}
-
-void cpEmDmgTimer::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
 void cpEmDmgTimer::setResource(rEmDmgTimerTbl* pRes) {
@@ -104,6 +103,11 @@ void cpEmDmgTimer::setDownTimer(nEnemy::DMG_TIMER_TYPE type) {
     }
 }
 
+void cpEmDmgTimer::setDownTimerEx(nEnemy::DMG_TIMER_TYPE type, f32 addTime) {
+    setDownTimer(type);
+    mDownTimer = mDownTimer + addTime;
+}
+
 void cpEmDmgTimer::setSwayTimer(nEnemy::DMG_TIMER_TYPE type) {
     f32 timer = 0.0f;
     f32 defaultTimer = 0.0f;
@@ -123,11 +127,6 @@ void cpEmDmgTimer::setSwayTimer(nEnemy::DMG_TIMER_TYPE type) {
         mSwayTimer = timer == 0.0f ? defaultTimer : timer;
         mCurrentType = type;
     }
-}
-
-void cpEmDmgTimer::setDownTimerEx(nEnemy::DMG_TIMER_TYPE type, f32 addTime) {
-    setDownTimer(type);
-    mDownTimer = mDownTimer + addTime;
 }
 
 void cpEmDmgTimer::setSwayTimerEx(nEnemy::DMG_TIMER_TYPE type, f32 addTime) {
@@ -153,11 +152,12 @@ void cpEmDmgTimer::updateSwayTimer() {
     }
 }
 
-inline cpEmDmgTimer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cpEmDmgTimer::getDTI() const {
+    return cpEmDmgTimer::DTI;
+}
 
-cpEmDmgTimer::MyDTI cpEmDmgTimer::DTI("cpEmDmgTimer", &::cpComponent::DTI, 112ul, 0u, 0u);
-
-MtObject* cpEmDmgTimer::MyDTI::newInstance() const {
-    return new (16u) cpEmDmgTimer;
+void cpEmDmgTimer::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

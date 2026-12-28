@@ -145,6 +145,35 @@ inline uShlFriendSupport::uShlFriendSupport() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <math.h>
+inline void uShlFriendSupport::movePos() {
+    const cShlParamFriendSupport* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return;
+    }
+    if (mFlgMove) {
+        return;
+    }
+    mSpeedY += pParam->mAccel * getDeltaTime();
+    if (pParam->mAccel > 0.0f) {
+        if (mSpeedY > pParam->mSpeedLimit) {
+            mSpeedY = pParam->mSpeedLimit;
+        }
+    } else {
+        if (mSpeedY < pParam->mSpeedLimit) {
+            mSpeedY = pParam->mSpeedLimit;
+        }
+    }
+    MtVector3 pos(mPos);
+    pos.y += mSpeedY * getDeltaTime();
+    f32 delta_y = pos.y - mInitPos.y;
+    if (fabsf(delta_y) > pParam->mDistanceLimit) {
+        f32 y = delta_y > 0.0f ? pParam->mDistanceLimit : -pParam->mDistanceLimit;
+        pos.y = mInitPos.y + y;
+    }
+    setPos(pos);
+}
+
 inline void* cShlParamFriendSupport::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamFriendSupport::DTI)->memAlloc(sz, align, ::cShlParamFriendSupport::DTI.::MtDTI::getID());
 }

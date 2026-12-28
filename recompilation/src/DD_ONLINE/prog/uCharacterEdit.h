@@ -513,6 +513,7 @@ public:
 
 class uCharacterEdit : public uCharacterEditBase
 {
+    friend class uCharacterEditCameraBase;
     friend class uGUICharacterEdit;
 public:
     enum EDIT_LOAD_RNO
@@ -1024,7 +1025,9 @@ inline void uCharacterEditCameraBase::cLimit::set(f32 _max, f32 _min) {
 #include "cNetGameServer.h"
 #include "cNetLoginServer.h"
 #include "../../XFramework/cResource.h"
+#include "cpCharacterEdit.h"
 #include "rCharacterEdit.h"
+#include "rCharacterEditVoicePalette.h"
 #include "rEquipPresetPalette.h"
 #include "sUnitExt.h"
 #include "uGUICharacterEdit.h"
@@ -1032,6 +1035,16 @@ inline void uCharacterEditCameraBase::cLimit::set(f32 _max, f32 _min) {
 #include "uGUIJobSelect.h"
 #include "uMockUpModel.h"
 #include "../../XFramework/uScheduler.h"
+
+template <typename T>
+s32 uCharacterEdit::getDataNum(T* p) {
+    return p != nullptr ? p->getDataNum() : 0;
+}
+
+template <typename cT, typename cS>
+void uCharacterEditBase::applyCast(cT& pDest, cS pSrc) {
+    pDest = static_cast<cT>(pSrc);
+}
 
 inline cUndoData::cUndoData() {
     mpEditParam = nullptr;
@@ -1047,6 +1060,10 @@ inline void* cUndoData::operator new(size_t sz, u32 align) {
 }
 
 inline void cUndoData::resetUndoData() {
+    if (mpEditParam != nullptr) {
+        delete mpEditParam;
+        mpEditParam = nullptr;
+    }
     mEdit = nCharacterEdit::EDIT_TYPE_NONE;
     mSaveValue = 0;
     mNeedBodyPreset = 0;
@@ -1070,6 +1087,33 @@ inline void uCharacterEdit::applyChangeReq(nCharacterEdit::EDIT_TYPE type) {
     }
 }
 
+inline void uCharacterEdit::changeActionTbl() {
+    if (isMale()) {
+        mActNo = 0;
+        mActNoMax = 6;
+        mpActTable = const_cast<s32*>(ActListMale);
+    } else {
+        mActNo = 0;
+        mActNoMax = 6;
+        mpActTable = const_cast<s32*>(ActListFemale);
+    }
+    setAction(mpActTable[mActNo], true);
+}
+
+inline void uCharacterEdit::changeDefaultVoice() {
+    cEditParam* pEditParam = getEditParam();
+    if (pEditParam == nullptr) {
+        return;
+    }
+    rCharacterEditVoicePalette* pVoicePalette = mpCharacterEdit->getVoicePalette(pEditParam->mBodyType, pEditParam->mUnitType);
+    if (pVoicePalette != nullptr) {
+        if (pVoicePalette->getDataNum() != 0) {
+            pEditParam->mVoice = pVoicePalette->getData(0)->mUID;
+        }
+        pVoicePalette->release();
+    }
+}
+
 inline void uCharacterEdit::copyCompareEditParam(cEditParam* pParam) {
     if (pParam == nullptr) {
         return;
@@ -1080,6 +1124,14 @@ inline void uCharacterEdit::copyCompareEditParam(cEditParam* pParam) {
     if (cGUIUtility::isSalon(mEdit)) {
         mpCompareEditParam->copy(pParam, false);
         searchDiffEditParam(mPalorParam.mpEditParam, true);
+    }
+}
+
+inline void uCharacterEdit::copyEditParam(cEditParam* pParam) {
+    cEditParam* pEditParam = getEditParam();
+    if (pEditParam != nullptr) {
+        pEditParam->copy(pParam, true);
+        copyCompareEditParam(pParam);
     }
 }
 
@@ -1143,8 +1195,41 @@ inline cEditParamListArray& uCharacterEdit::getCategporyParamListArray(nCharacte
     return mCategporyParamListArray[category];
 }
 
+inline u32 uCharacterEdit::getCountInitWarn(nCharacterEdit::EDIT_WARN_TYPE category) const {
+    return mInitWarnCount[category];
+}
+
+inline u32 uCharacterEdit::getDefaultPresetNo() const {
+    switch (mEdit) {
+    case nGUIExt::CHARA_EDIT_PLAYER:
+    case nGUIExt::CHARA_EDIT_BEAUTY_PARLOR_PLAYER:
+        return 0;
+    case nGUIExt::CHARA_EDIT_PAWN:
+    case nGUIExt::CHARA_EDIT_BEAUTY_PARLOR_PAWN:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+inline const nCharacterEdit::stEquipIconCash& uCharacterEdit::getEquipSaveInfo(u32 index) const {
+    return mStageEquipChash.mEquipIconCash[index];
+}
+
+inline nHuman::JOB_ENUM uCharacterEdit::getJob() {
+    return mJobNo;
+}
+
 inline s32 uCharacterEdit::getPaletteNum(nCharacterEdit::PALETTE palette) const {
     return mPaletteNums[palette];
+}
+
+inline cResource* uCharacterEdit::getPaletteResource(MT_CTSTR search_name) {
+    return sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("character_edit_common"), rArchiveListArray::convSearchId(search_name), 1, false);
+}
+
+inline nNet::PAWN_SHARE_RANGE uCharacterEdit::getShareRange() const {
+    return mShareRange;
 }
 
 inline void uCharacterEdit::initCategoryParamList() {
@@ -1196,10 +1281,39 @@ inline bool uCharacterEdit::isSalon() const {
     return mEdit == nGUIExt::CHARA_EDIT_BEAUTY_PARLOR_PLAYER || mEdit == nGUIExt::CHARA_EDIT_BEAUTY_PARLOR_PAWN;
 }
 
+inline bool uCharacterEdit::isSavedStageEquipInfo() const {
+    return mStageEquipChash.mIsSaved;
+}
+
+inline void uCharacterEdit::mergeParamSlider(cEditParam* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < nCharacterEdit::EDIT_TYPE_MAX; i++) {
+        mergeParamSlider(pParam, static_cast<nCharacterEdit::EDIT_TYPE>(i));
+    }
+}
+
+inline void uCharacterEdit::mergeParamSlider(cEditParam* pParam, nCharacterEdit::EDIT_TYPE type) {
+    cEditValue* pValue = getEditValueParameter(type, pParam);
+    if (pValue != nullptr) {
+        pValue->mergeOnSlider();
+    }
+}
+
 inline void uCharacterEdit::reqChatActive() {
     static_cast<sGUIExt*>(sGUI::getInstance())->setChatForbid(false);
     if (sChat::getInstance()->checkChatOk()) {
         static_cast<sGUIExt*>(sGUI::getInstance())->setChatAlpha(1.0f);
+    }
+}
+
+inline void uCharacterEdit::saveTemp() {
+    cEditParam* pParam = getEditParam();
+    if (pParam != nullptr) {
+        mTemp.mVoice = pParam->mVoice;
+        mTemp.mPersonal = pParam->mPersonality;
+        mTemp.mSpeechFreq = pParam->mSpeechFreq;
     }
 }
 
@@ -1253,6 +1367,14 @@ inline uCharacterEdit::stStageEquipCash::stStageEquipCash() {
     mIsSaved = false;
 }
 
+inline uCharacterEditBase::MODE uCharacterEditBase::getMode() {
+    return mMode;
+}
+
+inline u32 uCharacterEditBase::getProc() {
+    return mProc;
+}
+
 inline bool uCharacterEditBase::isProcInit() {
     bool ret = mIsProcInit;
     mIsProcInit = false;
@@ -1278,6 +1400,12 @@ inline void uCharacterEditBase::releaseScrScheduler() {
     }
 }
 
+inline void uCharacterEditBase::setMode(uCharacterEditBase::MODE mode) {
+    // unproven
+    mMode = mode;
+    mProc = 0;
+}
+
 inline void uCharacterEditBase::setProc(s32 pr) {
     mProc = pr;
     mIsProcInit = true;
@@ -1301,6 +1429,25 @@ inline void uCharacterEditCameraBase::reset() {
     mInterCameraPos.mZ.setValue(mInterCameraPos.mZ.getMax());
     setTargetPos(MtVector3(mInterTargetPos.mX.getMax(), mInterTargetPos.mY.getMax(), mInterTargetPos.mZ.getMax()));
     setCameraPos(MtVector3(mInterCameraPos.mX.getMax(), mInterCameraPos.mY.getMax(), mInterCameraPos.mZ.getMax()));
+}
+
+inline void uCharacterEditCameraBase::rotateModel() {
+    if (!mIsLSenableRotate) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mMode != MODE_DEFAULT) {
+        return;
+    }
+    f32 angY = mpModel->getAngle().y;
+    angY -= mRotateLS.y;
+    mpModel->setAngle(angY);
+}
+
+inline void uCharacterEditCameraBase::setCameraRiviseSpeed(f32 f) {
+    mCameraRiviseSpeed = f;
 }
 
 inline void* cEditParamList::operator new(size_t sz, u32 align) {

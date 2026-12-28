@@ -28,23 +28,19 @@
 #define DDON_STUB(name)
 #endif
 
-void uScreenSpace::usage() {
-}
+inline uScreenSpace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& uScreenSpace::getDTI() const {
-    return uScreenSpace::DTI;
+uScreenSpace::MyDTI uScreenSpace::DTI("uScreenSpace", &::cUnit::DTI, 672ul, 0u, 0u);
+
+MtObject* uScreenSpace::MyDTI::newInstance() const {
+    return new (16u) uScreenSpace;
 }
 
 void* uScreenSpace::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uScreenSpace::DTI)->memAlloc(sz, align, uScreenSpace::DTI.mID);
 }
 
-uScreenSpace::~uScreenSpace() {
-    if (mpRenderTarget != nullptr) {
-        mpRenderTarget->release();
-        mpRenderTarget = nullptr;
-    }
-    releaseTexture();
+void uScreenSpace::usage() {
 }
 
 void uScreenSpace::setup() {
@@ -54,21 +50,6 @@ void uScreenSpace::setup() {
         }
     }
     this->cUnit::setup();
-}
-
-void uScreenSpace::draw(cDraw* p_draw) {
-    nDraw::Texture* p_rt = mpRenderTarget != nullptr ? mpRenderTarget->mpTexture : mpColorTarget;
-    nDraw::Texture* p_ds = mpDepthTarget;
-    if (!drawScene(p_draw, p_rt, p_ds)) {
-        return;
-    }
-    if (mDraw2D) {
-        cPrim* p_prim = sPrimitive::getInstance()->getCPrim(p_draw, static_cast<nDraw::PASS_TYPE>(mPass), this);
-        nPrim::Material mat = nPrim::Material::Default;
-        mat.tex_handle = p_prim->setTexture(p_rt, nullptr, nullptr, nullptr);
-        mat.attribute = mAttribute;
-        p_prim->draw2DPolyFT4(mVertices[0].getVertex(), mVertices[1].getVertex(), mVertices[2].getVertex(), mVertices[3].getVertex(), mat, mDepth);
-    }
 }
 
 MtUI* uScreenSpace::createUI(MtProperty& prop) {
@@ -103,9 +84,26 @@ void uScreenSpace::createProperty(MtPropertyList& prop_list) {
     prop_list << MtProperty(static_cast<MtObject*>(this), "mPointTable", static_cast<MtObject*>(&mPointTable), 0u, 0u);
 }
 
+static auto ddon_emit_0x01b63d50 __attribute__((used)) = &uScreenSpace::getTextureSize;
+
 static auto ddon_emit_0x01b63d60 __attribute__((used)) = &uScreenSpace::setTextureSize;
 
-static auto ddon_emit_0x01b63d50 __attribute__((used)) = &uScreenSpace::getTextureSize;
+static auto ddon_emit_0x01b63d80 __attribute__((used)) = &uScreenSpace::isDistortionEnabled;
+
+void uScreenSpace::setDistortionEnable(bool enable) {
+    static const u32 size[6] = {
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        0,
+    };
+    if (mDistortionEnabled != enable) {
+        mDistortionEnabled = enable;
+        createDistortion(size[mTextureSize], size[mTextureSize]);
+    }
+}
 
 static auto ddon_emit_0x01b63d90 __attribute__((used)) = &uScreenSpace::getRenderTarget;
 
@@ -134,23 +132,6 @@ void uScreenSpace::setRenderTarget(rRenderTargetTexture* p_rt) {
     }
 }
 
-static auto ddon_emit_0x01b63d80 __attribute__((used)) = &uScreenSpace::isDistortionEnabled;
-
-void uScreenSpace::setDistortionEnable(bool enable) {
-    static const u32 size[6] = {
-        128,
-        256,
-        512,
-        1024,
-        2048,
-        0,
-    };
-    if (mDistortionEnabled != enable) {
-        mDistortionEnabled = enable;
-        createDistortion(size[mTextureSize], size[mTextureSize]);
-    }
-}
-
 __attribute__((weak)) s32 uScreenSpace::createTexture(u32 sz) {
     DDON_STUB("uScreenSpace::createTexture")
     return {};
@@ -176,21 +157,24 @@ s32 uScreenSpace::releaseTexture() {
     return 0;
 }
 
-s32 uScreenSpace::createDepth(rRenderTargetTexture* p_rt) {
-    const nDraw::FORMAT_TYPE dep_tf = nDraw::FORMAT_D24_UNORM_S8_UINT;
-    const nDraw::FORMAT_TYPE col_tf = p_rt->getHandle()->getFormat();
-    u32 d_flag = 0x80;
-    if (mpDepthTarget != nullptr) {
-        mpDepthTarget->release();
-        mpDepthTarget = nullptr;
+void uScreenSpace::draw(cDraw* p_draw) {
+    nDraw::Texture* p_rt = mpRenderTarget != nullptr ? mpRenderTarget->mpTexture : mpColorTarget;
+    nDraw::Texture* p_ds = mpDepthTarget;
+    if (!drawScene(p_draw, p_rt, p_ds)) {
+        return;
     }
-    // workaround
-    mpDepthTarget = new(16) nDraw::Texture(getDTI().getName(), "DepthTarget", *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf0), *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf4), 1, 1, dep_tf, nDraw::USAGE_DEPTHSTENCIL, d_flag, nDraw::TEXMEMORY_VRAM);
-    // workaround
-    mpTempColorTarget = new(16) nDraw::Texture(getDTI().getName(), "TempColor", *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf0), *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf4), 1, 1, col_tf, nDraw::USAGE_RENDERTARGET, 0, nDraw::TEXMEMORY_VRAM);
-    // workaround
-    createDistortion(*reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf0), *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf4));
-    return 0;
+    if (mDraw2D) {
+        cPrim* p_prim = sPrimitive::getInstance()->getCPrim(p_draw, static_cast<nDraw::PASS_TYPE>(mPass), this);
+        nPrim::Material mat = nPrim::Material::Default;
+        mat.tex_handle = p_prim->setTexture(p_rt, nullptr, nullptr, nullptr);
+        mat.attribute = mAttribute;
+        p_prim->draw2DPolyFT4(mVertices[0].getVertex(), mVertices[1].getVertex(), mVertices[2].getVertex(), mVertices[3].getVertex(), mat, mDepth);
+    }
+}
+
+__attribute__((weak)) s32 uScreenSpace::drawScene(cDraw* p_draw, nDraw::Texture* p_rt, nDraw::Texture* p_ds) {
+    DDON_STUB("uScreenSpace::drawScene")
+    return {};
 }
 
 void uScreenSpace::drawUnit(cDraw* p_draw) {
@@ -206,9 +190,21 @@ void uScreenSpace::drawUnit(cDraw* p_draw) {
     }
 }
 
-__attribute__((weak)) s32 uScreenSpace::drawScene(cDraw* p_draw, nDraw::Texture* p_rt, nDraw::Texture* p_ds) {
-    DDON_STUB("uScreenSpace::drawScene")
-    return {};
+s32 uScreenSpace::createDepth(rRenderTargetTexture* p_rt) {
+    const nDraw::FORMAT_TYPE dep_tf = nDraw::FORMAT_D24_UNORM_S8_UINT;
+    const nDraw::FORMAT_TYPE col_tf = p_rt->getHandle()->getFormat();
+    u32 d_flag = 0x80;
+    if (mpDepthTarget != nullptr) {
+        mpDepthTarget->release();
+        mpDepthTarget = nullptr;
+    }
+    // workaround
+    mpDepthTarget = new(16) nDraw::Texture(getDTI().getName(), "DepthTarget", *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf0), *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf4), 1, 1, dep_tf, nDraw::USAGE_DEPTHSTENCIL, d_flag, nDraw::TEXMEMORY_VRAM);
+    // workaround
+    mpTempColorTarget = new(16) nDraw::Texture(getDTI().getName(), "TempColor", *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf0), *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf4), 1, 1, col_tf, nDraw::USAGE_RENDERTARGET, 0, nDraw::TEXMEMORY_VRAM);
+    // workaround
+    createDistortion(*reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf0), *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf4));
+    return 0;
 }
 
 void uScreenSpace::createDistortion(u32 width, u32 height) {
@@ -233,11 +229,7 @@ void uScreenSpace::createDistortion(u32 width, u32 height) {
     }
 }
 
-inline uScreenSpace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uScreenSpace::MyDTI uScreenSpace::DTI("uScreenSpace", &::cUnit::DTI, 672ul, 0u, 0u);
-
-MtObject* uScreenSpace::MyDTI::newInstance() const {
-    return new (16u) uScreenSpace;
+const MtDTI& uScreenSpace::getDTI() const {
+    return uScreenSpace::DTI;
 }
 

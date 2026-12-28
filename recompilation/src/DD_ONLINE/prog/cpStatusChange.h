@@ -217,6 +217,92 @@ inline void* cpStatusChange::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cStatusChange::cStatusChange() {
+    init();
+}
+
+inline u32 cStatusChange::getNextGroupSubNo() const {
+    return mData.mNextGroupSubNo;
+}
+
+inline u32 cStatusChange::getStatus() const {
+    // unproven
+    return mData.mStatus;
+}
+
+inline void cStatusChange::init() {
+    setRepeatOnce(false);
+    setRepeatCount(0);
+    setStatus(STATUS_SLEEP);
+    setGroupNo(0);
+    setGroupSubNo(0);
+    setNextGroupSubNo(0);
+    setNextGroupSubOneGo(false);
+    setTimer(0.0f);
+    setStandby(false);
+    setTypeCheckOk(false);
+    setLocal(false);
+    mData.mIsRepeatFuncUse = false;
+}
+
+inline void cStatusChange::restart() {
+    setTimer(0.0f); setTypeCheckOk(false); setStandby(false);
+}
+
+inline void cStatusChange::setGroupNo(u32 NewValue) {
+    mData.mGroupNo = NewValue;
+}
+
+inline void cStatusChange::setGroupSubNo(u32 NewValue) {
+    mData.mGroupSubNo = NewValue;
+}
+
+inline void cStatusChange::setLocal(bool NewValue) {
+    mData.mIsLocal = NewValue;
+}
+
+inline void cStatusChange::setNextGroupSubNo(u32 NewValue) {
+    mData.mNextGroupSubNo = NewValue;
+}
+
+inline void cStatusChange::setNextGroupSubOneGo(bool NewValue) {
+    mData.mNextGroupSubOneGo = NewValue;
+}
+
+inline void cStatusChange::setRepeatCount(u32 NewValue) {
+    mData.mRepeatCount = NewValue;
+}
+
+inline void cStatusChange::setRepeatOnce(bool NewValue) {
+    mData.mRepeatOnce = NewValue;
+}
+
+inline void cStatusChange::setStandby(bool NewValue) {
+    mData.mIsStandby = NewValue;
+}
+
+inline void cStatusChange::setStatus(u32 NewValue) {
+    mData.mStatus = NewValue;
+}
+
+inline void cStatusChange::setTimer(f32 NewValue) {
+    mData.mTimer = NewValue;
+}
+
+inline void cStatusChange::setTypeCheckOk(bool NewValue) {
+    mData.mIsTypeCheckOk = NewValue;
+}
+
+inline BitData cpStatusChange::integrateBitData(BitData resBit, BitData progBit, BitData progMask) {
+    return (resBit & ~progMask) | (progBit & progMask);
+}
+
+inline void cpStatusChange::updateMontageBit() {
+    BitData bitData = integrateBitData(mMontageBitCtrl.getBitData(), mMontageBitProg, mMontageBitProgMask);
+    mMontageBitCtrl.setBitData(bitData);
+    applyMontagePartsDisp();
+}
+
 inline MtAllocator* cpStatusChange::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpStatusChange::DTI);
 }

@@ -243,6 +243,76 @@ inline uEm015720::uEm015720() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpEffectStatusManager.h"
+#include "cpHpDamageCtrl.h"
+#include "cpMotionSe.h"
+
+inline MtAllocator* cEm015720LegCtrl::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cEm015720LegCtrl::DTI);
+}
+
+inline void cEm015720LegCtrl::setOwner(uEnemy* pEnemy) {
+    // unproven
+    mpEnemy = pEnemy;
+}
+
+inline void cEm015720LegCtrl::setup() {
+    // unproven
+    for (u32 i = 0; i < 4; i++) {
+        mEm015720LegInfoArray.elems[i].resetData();
+        mEm015720LegInfoArray.elems[i].mRegionNo = uEm015720::REGION_LEG_FRONT_RIGHT + i;
+    }
+}
+
+inline cEm015720LegCtrl::cEm015720LegInfo::cEm015720LegInfo() {
+    resetData();
+}
+
+inline void cEm015720LegCtrl::cEm015720LegInfo::resetData() {
+    stepNo = 0;
+    mRegionNo = -1;
+}
+
+inline MtAllocator* uEm015720::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uEm015720::DTI);
+}
+
+inline void uEm015720::killCarapaceSe() {
+    if (this->mCarapaceLoopStopSe != -1) {
+        if (this->mpMotionSe != nullptr) {
+            rSoundRequest* pSeRes = this->mpMotionSe->getRequest(0);
+            if (pSeRes != nullptr) {
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pSeRes, this->mCarapaceLoopStopSe, reinterpret_cast<uintptr>(this), this, 73, 0, nullptr, nullptr);
+            }
+        }
+        this->mCarapaceLoopStopSe = -1;
+    }
+}
+
+inline void uEm015720::updateChanceDown() {
+    if (isDead() || !isObjStatus(0x80000000)) {
+        mCreatedWeakPointEffect = false;
+        mIsWeakPointBreak = false;
+        mCreatedGroundEffect = false;
+        return;
+    }
+    if (mpEffectStatusManager == nullptr) {
+        return;
+    }
+    if (mCreatedWeakPointEffect) {
+        bool isBreak = getHpDamageCtrlPtr()->isDead(REGION_SCAR);
+        if (isBreak && !mIsWeakPointBreak) {
+            requestWeakPointEffect();
+        }
+        u64 syncBit = isBreak ? 0x400000 : 0x200000;
+        mpEffectStatusManager->onSyncFlag(syncBit);
+    }
+    if (mCreatedGroundEffect) {
+        mpEffectStatusManager->onSyncFlag(0x800000);
+    }
+}
 
 inline void* cEm015720LegCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cEm015720LegCtrl::DTI)->memAlloc(sz, align, ::cEm015720LegCtrl::DTI.::MtDTI::getID());

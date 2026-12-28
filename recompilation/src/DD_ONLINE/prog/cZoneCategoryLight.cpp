@@ -27,22 +27,28 @@ inline void* cZoneCategoryDayNightColorFog::operator new(size_t sz, u32 align) {
 inline cZoneCategoryDayNightColorFog::cZoneCategoryDayNightColorFog() {
 }
 
-const MtDTI& cZoneCategoryDayNightColorFog::getDTI() const {
-    return cZoneCategoryDayNightColorFog::DTI;
+MtObject* cZoneCategoryLight::MyDTI::newInstance() const {
+    return new (16u) cZoneCategoryLight;
 }
 
-u32 cZoneCategoryDayNightColorFog::getCategoryType() const {
-    return 2;
+MtObject* cZoneCategoryDayNightHemiSphere::MyDTI::newInstance() const {
+    return new (16u) ::cZoneCategoryDayNightHemiSphere;
+}
+
+void cZoneCategoryDayNightHemiSphere::createProperty(MtPropertyList& s) {
+    this->cZoneContents::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "DayHemiParam", static_cast<MtObject*>(&mDayParam), 4u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NightHemiParam", static_cast<MtObject*>(&mNightParam), 4u, 0u);
+}
+
+MtObject* cZoneCategoryDayNightColorFog::MyDTI::newInstance() const {
+    return new (16u) ::cZoneCategoryDayNightColorFog;
 }
 
 void cZoneCategoryDayNightColorFog::createProperty(MtPropertyList& s) {
     this->cZoneContents::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "DayFogParam", static_cast<MtObject*>(&mDayParam), 4u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "NightFogParam", static_cast<MtObject*>(&mNightParam), 4u, 0u);
-}
-
-MtObject* cZoneCategoryDayNightColorFog::MyDTI::newInstance() const {
-    return new (16u) ::cZoneCategoryDayNightColorFog;
 }
 
 const MtDTI& cZoneCategoryDayNightHemiSphere::getDTI() const {
@@ -53,14 +59,12 @@ u32 cZoneCategoryDayNightHemiSphere::getCategoryType() const {
     return 1;
 }
 
-void cZoneCategoryDayNightHemiSphere::createProperty(MtPropertyList& s) {
-    this->cZoneContents::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "DayHemiParam", static_cast<MtObject*>(&mDayParam), 4u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "NightHemiParam", static_cast<MtObject*>(&mNightParam), 4u, 0u);
+const MtDTI& cZoneCategoryDayNightColorFog::getDTI() const {
+    return cZoneCategoryDayNightColorFog::DTI;
 }
 
-MtObject* cZoneCategoryDayNightHemiSphere::MyDTI::newInstance() const {
-    return new (16u) ::cZoneCategoryDayNightHemiSphere;
+u32 cZoneCategoryDayNightColorFog::getCategoryType() const {
+    return 2;
 }
 
 const MtDTI& cZoneCategoryLight::getDTI() const {
@@ -69,10 +73,6 @@ const MtDTI& cZoneCategoryLight::getDTI() const {
 
 u32 cZoneCategoryLight::getCategoryType() const {
     return 0;
-}
-
-MtObject* cZoneCategoryLight::MyDTI::newInstance() const {
-    return new (16u) cZoneCategoryLight;
 }
 
 inline cZoneCategoryLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

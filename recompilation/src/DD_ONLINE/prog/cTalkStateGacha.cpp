@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateGacha::getDTI() const {
-    return cTalkStateGacha::DTI;
+inline cTalkStateGacha::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateGacha::MyDTI cTalkStateGacha::DTI("cTalkStateGacha", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateGacha::MyDTI::newInstance() const {
+    return new (16u) cTalkStateGacha;
 }
 
 void* cTalkStateGacha::operator new(size_t sz, u32 align) {
@@ -59,11 +63,7 @@ cTalkStateGacha::~cTalkStateGacha() {
 void cTalkStateGacha::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateGacha::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateGacha::MyDTI cTalkStateGacha::DTI("cTalkStateGacha", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateGacha::MyDTI::newInstance() const {
-    return new (16u) cTalkStateGacha;
+const MtDTI& cTalkStateGacha::getDTI() const {
+    return cTalkStateGacha::DTI;
 }
 

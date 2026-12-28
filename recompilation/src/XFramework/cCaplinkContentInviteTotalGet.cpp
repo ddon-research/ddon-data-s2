@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ContentInviteTotalGetAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::ContentInviteTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ContentInviteTotalGetReqCtx::getDTI() const {
-    return nCaplink::ContentInviteTotalGetReqCtx::DTI;
+nCaplink::ContentInviteTotalGetReqCtx::MyDTI nCaplink::ContentInviteTotalGetReqCtx::DTI("ContentInviteTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
+
+MtObject* nCaplink::ContentInviteTotalGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ContentInviteTotalGetReqCtx;
 }
 
 void* nCaplink::ContentInviteTotalGetReqCtx::operator new(size_t sz, u32 align) {
@@ -122,14 +122,6 @@ void nCaplink::ContentInviteTotalGetReqCtx::request() {
     }
 }
 
-inline nCaplink::ContentInviteTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ContentInviteTotalGetReqCtx::MyDTI nCaplink::ContentInviteTotalGetReqCtx::DTI("ContentInviteTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
-
-MtObject* nCaplink::ContentInviteTotalGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ContentInviteTotalGetReqCtx;
-}
-
 void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "total") != 0) {
         if (::strcmp(chars, "code") != 0) {
@@ -176,5 +168,13 @@ void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ContentInviteTotalGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ContentInviteTotalGetReqCtx::getDTI() const {
+    return nCaplink::ContentInviteTotalGetReqCtx::DTI;
+}
+
+void nCaplink::ContentInviteTotalGetAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

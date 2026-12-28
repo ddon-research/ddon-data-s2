@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEvaluationTable::getDTI() const {
-    return cEvaluationTable::DTI;
+inline cEvaluationTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEvaluationTable::MyDTI cEvaluationTable::DTI("cEvaluationTable", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rEvaluationTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEvaluationTable::MyDTI rEvaluationTable::DTI("rEvaluationTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEvaluationTable::MyDTI::newInstance() const {
+    return new (16u) cEvaluationTable;
 }
 
 void cEvaluationTable::createProperty(MtPropertyList& s) {
@@ -21,18 +29,6 @@ void cEvaluationTable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEvalutionCategoryDecPer", &mEvalutionCategoryDecPer, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mEvalutionCategoryHosei", &mEvalutionCategoryHosei, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mEvalutionCategoryEizokuHosei", &mEvalutionCategoryEizokuHosei, 0u, 0u);
-}
-
-inline cEvaluationTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEvaluationTable::MyDTI cEvaluationTable::DTI("cEvaluationTable", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cEvaluationTable::MyDTI::newInstance() const {
-    return new (16u) cEvaluationTable;
-}
-
-const MtDTI& rEvaluationTable::getDTI() const {
-    return rEvaluationTable::DTI;
 }
 
 bool rEvaluationTable::loadData(MtDataReader& in, cEvaluationTable* pData) {
@@ -44,20 +40,24 @@ bool rEvaluationTable::loadData(MtDataReader& in, cEvaluationTable* pData) {
     return true;
 }
 
+MtObject* rEvaluationTable::MyDTI::newInstance() const {
+    return new (16u) rEvaluationTable;
+}
+
+const MtDTI& cEvaluationTable::getDTI() const {
+    return cEvaluationTable::DTI;
+}
+
+const MtDTI& rEvaluationTable::getDTI() const {
+    return rEvaluationTable::DTI;
+}
+
 MT_CTSTR rEvaluationTable::getExt() const {
     return "evl";
 }
 
 u32 rEvaluationTable::getDataVersion() const {
     return 4;
-}
-
-inline rEvaluationTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEvaluationTable::MyDTI rEvaluationTable::DTI("rEvaluationTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEvaluationTable::MyDTI::newInstance() const {
-    return new (16u) rEvaluationTable;
 }
 
 template cEvaluationTable* rTbl2<cEvaluationTable>::getData(unsigned int);

@@ -14,8 +14,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sGuideExt::getDTI() const {
-    return sGuideExt::DTI;
+inline sGuideExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sGuideExt::MyDTI sGuideExt::DTI("sGuideExt", &::cSystem::DTI, 64ul, 0u, 0u);
+
+sGuideExt* sGuideExt::mpInstance;
+
+MtObject* sGuideExt::MyDTI::newInstance() const {
+    return new (16u) sGuideExt;
 }
 
 void* sGuideExt::operator new(size_t sz, u32 align) {
@@ -37,7 +43,7 @@ sGuideExt::~sGuideExt() {
 
 void sGuideExt::createProperty(MtPropertyList& s) {
     this->sGuideBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "内部文言の初期化", static_cast<MT_MFUNC>(&::sGuideExt::initInnerString), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "内部文言の初期化", static_cast<MT_MFUNC>(&::sGuideExt::initInnerString), 0u);
 }
 
 void sGuideExt::initInnerString() {
@@ -53,13 +59,7 @@ void sGuideExt::moveEx() {
 void sGuideExt::onNotifyEvent(u32 notifyID, u32 param) {
 }
 
-inline sGuideExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sGuideExt::MyDTI sGuideExt::DTI("sGuideExt", &::cSystem::DTI, 64ul, 0u, 0u);
-
-sGuideExt* sGuideExt::mpInstance;
-
-MtObject* sGuideExt::MyDTI::newInstance() const {
-    return new (16u) sGuideExt;
+const MtDTI& sGuideExt::getDTI() const {
+    return sGuideExt::DTI;
 }
 

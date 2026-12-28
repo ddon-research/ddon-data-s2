@@ -141,6 +141,10 @@ inline void* rScenario::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cScenarioParam* cScenarioData::getParam() {
+    return this->mpParam;
+}
+
 inline void* cScenarioData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cScenarioData::DTI)->memAlloc(sz, align, ::cScenarioData::DTI.::MtDTI::getID());
 }

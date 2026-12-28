@@ -30,8 +30,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCollision::cSbcHeightField::getDTI() const {
-    return sCollision::cSbcHeightField::DTI;
+MtObject* sCollision::cSbcHeightField::cHeightField::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcHeightField::cHeightField;
+}
+
+sCollision::cSbcHeightField::cHeightField::~cHeightField() {
+    if (mpHeightField == nullptr) {
+        return;
+    }
+    mpHeightField->release();
+    mpHeightField = nullptr;
+}
+
+rCollisionHeightField* sCollision::cSbcHeightField::cHeightField::getHeightFieldResource() {
+    return mpHeightField;
+}
+
+nCollision::cScrCommonFilter& sCollision::cSbcHeightField::cHeightField::getScrFilter() {
+    return mScrFilter;
+}
+
+MtObject* sCollision::cSbcHeightField::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcHeightField;
 }
 
 sCollision::cSbcHeightField::cSbcHeightField() {
@@ -66,16 +86,16 @@ sCollision::cSbcHeightField::~cSbcHeightField() {
     mHeightFieldArray.mLength = 0;
 }
 
-sCollision::cSbcHeightField::cHeightField* sCollision::cSbcHeightField::getArrayElementByHandle(sCollision::SBC_HANDLE_HF TargetHandle) {
-    return static_cast<cHeightField*>(mHeightFieldArray.mpArray[TargetHandle]);
+u32 sCollision::cSbcHeightField::getArrayLength() const {
+    return mHeightFieldArray.mLength;
 }
 
 sCollision::cSbcHeightField::cHeightField* sCollision::cSbcHeightField::getArrayElementByIndex(u32 TargetIndex) {
     return static_cast<cHeightField*>(mHeightFieldArray.mpArray[TargetIndex]);
 }
 
-u32 sCollision::cSbcHeightField::getArrayLength() const {
-    return mHeightFieldArray.mLength;
+sCollision::cSbcHeightField::cHeightField* sCollision::cSbcHeightField::getArrayElementByHandle(sCollision::SBC_HANDLE_HF TargetHandle) {
+    return static_cast<cHeightField*>(mHeightFieldArray.mpArray[TargetHandle]);
 }
 
 void sCollision::cSbcHeightField::clear() {
@@ -106,32 +126,12 @@ void sCollision::cSbcHeightField::clear() {
     mHeightFieldArray.mLength = 0;
 }
 
-MtObject* sCollision::cSbcHeightField::MyDTI::newInstance() const {
-    return new (16u) sCollision::cSbcHeightField;
-}
-
 const MtDTI& sCollision::cSbcHeightField::cHeightField::getDTI() const {
     return sCollision::cSbcHeightField::cHeightField::DTI;
 }
 
-sCollision::cSbcHeightField::cHeightField::~cHeightField() {
-    if (mpHeightField == nullptr) {
-        return;
-    }
-    mpHeightField->release();
-    mpHeightField = nullptr;
-}
-
-rCollisionHeightField* sCollision::cSbcHeightField::cHeightField::getHeightFieldResource() {
-    return mpHeightField;
-}
-
-nCollision::cScrCommonFilter& sCollision::cSbcHeightField::cHeightField::getScrFilter() {
-    return mScrFilter;
-}
-
-MtObject* sCollision::cSbcHeightField::cHeightField::MyDTI::newInstance() const {
-    return new (16u) sCollision::cSbcHeightField::cHeightField;
+const MtDTI& sCollision::cSbcHeightField::getDTI() const {
+    return sCollision::cSbcHeightField::DTI;
 }
 
 inline sCollision::cSbcHeightField::cHeightField::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

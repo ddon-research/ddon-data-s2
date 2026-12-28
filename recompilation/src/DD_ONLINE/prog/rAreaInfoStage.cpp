@@ -16,12 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rAreaInfoStage::getDTI() const {
-    return rAreaInfoStage::DTI;
-}
+inline rAreaInfoStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rAreaInfoStage::getExt() const {
-    return "ars";
+rAreaInfoStage::MyDTI rAreaInfoStage::DTI("rAreaInfoStage", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rAreaInfoStage::cAreaInfoStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAreaInfoStage::cAreaInfoStage::MyDTI rAreaInfoStage::cAreaInfoStage::DTI("rAreaInfoStage::cAreaInfoStage", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* rAreaInfoStage::MyDTI::newInstance() const {
+    return new (16u) rAreaInfoStage;
 }
 
 rAreaInfoStage::~rAreaInfoStage() {
@@ -87,16 +91,8 @@ bool rAreaInfoStage::load(MtStream& in) {
     return false;
 }
 
-inline rAreaInfoStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAreaInfoStage::MyDTI rAreaInfoStage::DTI("rAreaInfoStage", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rAreaInfoStage::MyDTI::newInstance() const {
-    return new (16u) rAreaInfoStage;
-}
-
-const MtDTI& rAreaInfoStage::cAreaInfoStage::getDTI() const {
-    return rAreaInfoStage::cAreaInfoStage::DTI;
+MtObject* rAreaInfoStage::cAreaInfoStage::MyDTI::newInstance() const {
+    return new (16u) rAreaInfoStage::cAreaInfoStage;
 }
 
 rAreaInfoStage::cAreaInfoStage::~cAreaInfoStage() {
@@ -107,12 +103,16 @@ void rAreaInfoStage::cAreaInfoStage::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAreaId", &mAreaId, 0u, 0u);
 }
 
-inline rAreaInfoStage::cAreaInfoStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rAreaInfoStage::getDTI() const {
+    return rAreaInfoStage::DTI;
+}
 
-rAreaInfoStage::cAreaInfoStage::MyDTI rAreaInfoStage::cAreaInfoStage::DTI("rAreaInfoStage::cAreaInfoStage", &::MtObject::DTI, 16ul, 0u, 0u);
+MT_CTSTR rAreaInfoStage::getExt() const {
+    return "ars";
+}
 
-MtObject* rAreaInfoStage::cAreaInfoStage::MyDTI::newInstance() const {
-    return new (16u) rAreaInfoStage::cAreaInfoStage;
+const MtDTI& rAreaInfoStage::cAreaInfoStage::getDTI() const {
+    return rAreaInfoStage::cAreaInfoStage::DTI;
 }
 
 template MtTypedArray<rAreaInfoStage::cAreaInfoStage>::~MtTypedArray();

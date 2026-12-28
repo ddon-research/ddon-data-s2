@@ -15,6 +15,7 @@ class MtObject;
 class MtVector3;
 class cHitInfo;
 class cHitNode;
+class cPlActWpnBow;
 class uBaseModel;
 class uHuman;
 
@@ -32,6 +33,7 @@ using u32 = unsigned int;
 
 class uAimCheck : public uDDOModel
 {
+    friend class cPlActWpnBow;
 public:
     enum AIM_TYPE
     {
@@ -138,6 +140,15 @@ inline MtAllocator* uAimCheck::getAllocator() {
 
 inline void* uAimCheck::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uAimCheck::DTI.getID());
+}
+
+inline void uAimCheck::setActive(bool a) {
+    // unproven
+    this->mIsActive = a;
+}
+
+inline void uAimCheck::setRadiusRate(f32 rate) {
+    mRadiusRate = rate;
 }
 
 inline uAimCheck::uAimCheck() : mAimType(AIM_NONE), mIsActive(false), mpOwner(nullptr), mpTarget(nullptr), mAimFlag(0), mAimFlagOld(0), mAimPos(0.0f), mAimOfs0(0.0f), mAimOfs1(0.0f), mAimRad(0.0f), mJoint(-1), mAimVec(0.0f), mHitCnt(0u), mFilter(0u), mPrioDot(0.0f), mRadiusRate(0.0f), mAimLength(3.40282347e+38f), mpNode(nullptr) {

@@ -16,11 +16,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uCnsLookAt::usage() {
+inline uCnsLookAt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsLookAt::MyDTI uCnsLookAt::DTI("uCnsLookAt", &::uConstraint::DTI, 208ul, 0u, 0u);
+
+MtObject* uCnsLookAt::MyDTI::newInstance() const {
+    return new (16u) uCnsLookAt;
 }
 
-const MtDTI& uCnsLookAt::getDTI() const {
-    return uCnsLookAt::DTI;
+void uCnsLookAt::usage() {
 }
 
 uCnsLookAt::uCnsLookAt() {
@@ -57,6 +61,60 @@ void uCnsLookAt::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "TargetWPos", reinterpret_cast<MT_MFUNC>(&::uCnsLookAt::getTargetWPos), reinterpret_cast<MT_MFUNC>(&::uCnsLookAt::setTargetWPos), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
+static auto ddon_emit_0x01b67620 __attribute__((used)) = &uCnsLookAt::getJoint;
+
+void uCnsLookAt::setJointForProperty(u32 JntNo) {
+    if (!uConstraint::checkJointNo(getModel(), static_cast<s32>(JntNo))) {
+        return;
+    }
+    mJoint = JntNo;
+    update();
+}
+
+static auto ddon_emit_0x01b67680 __attribute__((used)) = &uCnsLookAt::getDirection;
+
+static auto ddon_emit_0x01b67690 __attribute__((used)) = &uCnsLookAt::getUpvector;
+
+uModel* uCnsLookAt::getTargetModel() {
+    return mpTargetModel;
+}
+
+void uCnsLookAt::setTargetModel(uModel* pModel) {
+    mpTargetModel = pModel;
+}
+
+static auto ddon_emit_0x01b676a0 __attribute__((used)) = &uCnsLookAt::getTargetJoint;
+
+void uCnsLookAt::setTargetJoint(u32 JntNo) {
+    mTargetJointNo = JntNo;
+}
+
+MtVector3 uCnsLookAt::getTargetWPos() {
+    MtVector3 wpos = mTargetPos;
+    if (mpTargetModel != nullptr) {
+        uModel::Joint* joint = mpTargetModel->getJointFromNo(mTargetJointNo);
+        if (joint != nullptr) {
+            wpos = wpos.transform(joint->mWmat);
+        } else {
+            wpos = wpos.transform(mpTargetModel->getWorldMatrix(-1));
+        }
+    }
+    return wpos;
+}
+
+void uCnsLookAt::setTargetWPos(const MtVector3& pos) {
+    MtVector3 wpos = pos;
+    if (mpTargetModel != nullptr) {
+        uModel::Joint* joint = mpTargetModel->getJointFromNo(mTargetJointNo);
+        if (joint != nullptr) {
+            wpos = wpos.transform(joint->mWmat.inverseFast());
+        } else {
+            wpos = wpos.transform(mpTargetModel->getWorldMatrix(-1).inverseFast());
+        }
+    }
+    mTargetPos = wpos;
+}
+
 MtUI* uCnsLookAt::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
@@ -70,9 +128,6 @@ void uCnsLookAt::move() {
     this->uConstraint::move();
 }
 
-void uCnsLookAt::draw(cDraw* pDraw) {
-}
-
 void uCnsLookAt::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
     if (mpTargetModel != nullptr) {
         return;
@@ -82,70 +137,14 @@ void uCnsLookAt::applyWorldOffset(const MtVector3& offset, const MtVector3& abso
     mTargetPos.z = offset.z + mTargetPos.z;
 }
 
-__attribute__((weak)) void uCnsLookAt::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsLookAt::adjust")
-    /* stub */
-}
-
-void uCnsLookAt::setResource(cResource* pRes) {
-    if (pRes != nullptr) {
-        const MtDTI& t0 = pRes->getDTI();
-        MT_CTSTR v0_1 = rCnsLookAt::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                setCnsLookAtRes(static_cast<rCnsLookAt*>(pRes));
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+bool uCnsLookAt::setJoint(u32 JntNo) {
+    if (uConstraint::checkJointNo(getModel(), static_cast<s32>(JntNo))) {
+        mJoint = JntNo;
+        update();
+        return true;
     } else {
-        if (mpCnsLookAtRes != nullptr) {
-            mpCnsLookAtRes->release();
-            mpCnsLookAtRes = nullptr;
-        }
+        return false;
     }
-}
-
-cResource* uCnsLookAt::getResource() {
-    return mpCnsLookAtRes;
-}
-
-void uCnsLookAt::remove() {
-    removeConstraint();
-}
-
-void uCnsLookAt::update() {
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-u32 uCnsLookAt::getDependentJointNum() {
-    return mpTargetModel != nullptr;
-}
-
-uModel::Joint* uCnsLookAt::getDependentJoint(u32 Idx) {
-    if (mpTargetModel != nullptr) {
-        if ((mpTargetModel->mJointTable[mTargetJointNo] != 0xFF) && ((&mpTargetModel->mJoint[mpTargetModel->mJointTable[mTargetJointNo]]) != nullptr)) {
-            return &mpTargetModel->mJoint[mpTargetModel->mJointTable[mTargetJointNo]];
-        }
-    }
-    return nullptr;
-}
-
-void uCnsLookAt::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    if (Num == 0) {
-        return;
-    }
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*pJnts) + 160);
-    if (!uConstraint::checkJointNo(getModel(), static_cast<s32>(t0 >> 24))) {
-        return;
-    }
-    mJoint = t0 >> 24;
-    update();
 }
 
 void uCnsLookAt::set(uModel* pModel, rCnsLookAt* pRes, uModel* pTargetModel) {
@@ -194,75 +193,76 @@ void uCnsLookAt::setCnsLookAtRes(rCnsLookAt* pRes) {
     }
 }
 
-bool uCnsLookAt::setJoint(u32 JntNo) {
-    if (uConstraint::checkJointNo(getModel(), static_cast<s32>(JntNo))) {
-        mJoint = JntNo;
-        update();
-        return true;
+void uCnsLookAt::update() {
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+void uCnsLookAt::remove() {
+    removeConstraint();
+}
+
+__attribute__((weak)) void uCnsLookAt::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    DDON_STUB("uCnsLookAt::adjust")
+    /* stub */
+}
+
+void uCnsLookAt::draw(cDraw* pDraw) {
+}
+
+void uCnsLookAt::setResource(cResource* pRes) {
+    if (pRes != nullptr) {
+        const MtDTI& t0 = pRes->getDTI();
+        MT_CTSTR v0_1 = rCnsLookAt::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                setCnsLookAtRes(static_cast<rCnsLookAt*>(pRes));
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
     } else {
-        return false;
-    }
-}
-
-static auto ddon_emit_0x01b67620 __attribute__((used)) = &uCnsLookAt::getJoint;
-
-MtVector3 uCnsLookAt::getTargetWPos() {
-    MtVector3 wpos = mTargetPos;
-    if (mpTargetModel != nullptr) {
-        uModel::Joint* joint = mpTargetModel->getJointFromNo(mTargetJointNo);
-        if (joint != nullptr) {
-            wpos = wpos.transform(joint->mWmat);
-        } else {
-            wpos = wpos.transform(mpTargetModel->getWorldMatrix(-1));
+        if (mpCnsLookAtRes != nullptr) {
+            mpCnsLookAtRes->release();
+            mpCnsLookAtRes = nullptr;
         }
     }
-    return wpos;
 }
 
-void uCnsLookAt::setTargetWPos(const MtVector3& pos) {
-    MtVector3 wpos = pos;
+cResource* uCnsLookAt::getResource() {
+    return mpCnsLookAtRes;
+}
+
+u32 uCnsLookAt::getDependentJointNum() {
+    return mpTargetModel != nullptr;
+}
+
+uModel::Joint* uCnsLookAt::getDependentJoint(u32 Idx) {
     if (mpTargetModel != nullptr) {
-        uModel::Joint* joint = mpTargetModel->getJointFromNo(mTargetJointNo);
-        if (joint != nullptr) {
-            wpos = wpos.transform(joint->mWmat.inverseFast());
-        } else {
-            wpos = wpos.transform(mpTargetModel->getWorldMatrix(-1).inverseFast());
+        if ((mpTargetModel->mJointTable[mTargetJointNo] != 0xFF) && ((&mpTargetModel->mJoint[mpTargetModel->mJointTable[mTargetJointNo]]) != nullptr)) {
+            return &mpTargetModel->mJoint[mpTargetModel->mJointTable[mTargetJointNo]];
         }
     }
-    mTargetPos = wpos;
+    return nullptr;
 }
 
-void uCnsLookAt::setTargetModel(uModel* pModel) {
-    mpTargetModel = pModel;
+const MtDTI& uCnsLookAt::getDTI() const {
+    return uCnsLookAt::DTI;
 }
 
-uModel* uCnsLookAt::getTargetModel() {
-    return mpTargetModel;
-}
-
-void uCnsLookAt::setTargetJoint(u32 JntNo) {
-    mTargetJointNo = JntNo;
-}
-
-static auto ddon_emit_0x01b676a0 __attribute__((used)) = &uCnsLookAt::getTargetJoint;
-
-static auto ddon_emit_0x01b67680 __attribute__((used)) = &uCnsLookAt::getDirection;
-
-static auto ddon_emit_0x01b67690 __attribute__((used)) = &uCnsLookAt::getUpvector;
-
-void uCnsLookAt::setJointForProperty(u32 JntNo) {
-    if (!uConstraint::checkJointNo(getModel(), static_cast<s32>(JntNo))) {
+void uCnsLookAt::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    if (Num == 0) {
         return;
     }
-    mJoint = JntNo;
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*pJnts) + 160);
+    if (!uConstraint::checkJointNo(getModel(), static_cast<s32>(t0 >> 24))) {
+        return;
+    }
+    mJoint = t0 >> 24;
     update();
-}
-
-inline uCnsLookAt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsLookAt::MyDTI uCnsLookAt::DTI("uCnsLookAt", &::uConstraint::DTI, 208ul, 0u, 0u);
-
-MtObject* uCnsLookAt::MyDTI::newInstance() const {
-    return new (16u) uCnsLookAt;
 }
 

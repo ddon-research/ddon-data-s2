@@ -14,6 +14,14 @@
 #define DDON_STUB(name)
 #endif
 
+void nCameraGame::calcCameraPos(MtVector3& out, const MtVector3& center, f32 angX, f32 angY, f32 dist) {
+    MtMatrix mat;
+    mat.setRotateX(angX);
+    mat.mulRotateY(angY);
+    mat.m[2].setLength(dist);
+    out = center + mat.m[2];
+}
+
 bool nCameraGame::scrollCollision(MtVector3& pos0, const MtVector3& pos1, const MtVector3& camVec, const sCollision::Param& param) {
     MtVector3 vec = pos0 - pos1;
     if (vec.lengthSq() <= 0.001f) {
@@ -57,14 +65,6 @@ bool nCameraGame::scrollCollision(MtVector3& pos0, const MtVector3& pos1, const 
         }
     }
     return bAdjust;
-}
-
-void nCameraGame::calcCameraPos(MtVector3& out, const MtVector3& center, f32 angX, f32 angY, f32 dist) {
-    MtMatrix mat;
-    mat.setRotateX(angX);
-    mat.mulRotateY(angY);
-    mat.m[2].setLength(dist);
-    out = center + mat.m[2];
 }
 
 bool nCameraGame::addAnlgAngle(f32& outA, f32 anlg, f32 maxDeg, bool isRev, f32 fTime) {

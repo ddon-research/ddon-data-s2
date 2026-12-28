@@ -153,6 +153,10 @@ inline void* uSwingModel::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline rSwingModel* uSwingModel::getSwing() {
+    return mSwing.getSwing();
+}
+
 inline void* uSwingJointModel::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uSwingJointModel::DTI)->memAlloc(sz, align, ::uSwingJointModel::DTI.::MtDTI::mID);
 }

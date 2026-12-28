@@ -98,6 +98,11 @@ inline const nPhysics::RigidBody* nPhysics::Constraint::Object::getRigidBody(con
     return mRigidBody[index];
 }
 
+inline void nPhysics::Constraint::Object::setError() {
+    // unproven
+    mType = nPhysics::CONSTRAINT::TYPE_ERROR;
+}
+
 inline void nPhysics::Constraint::Object::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::Constraint::Object::DTI)->memFree(p_addr);
 }

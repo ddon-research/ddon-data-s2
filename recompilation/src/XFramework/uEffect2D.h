@@ -28,6 +28,7 @@ class cParticle2DGenerator;
 class cParticle2DMoveCustom;
 namespace nDraw { class Texture; }
 class rEffect2D;
+class sEffectExt;
 
 // Declarations
 class uEffect2D;
@@ -46,6 +47,7 @@ using u64 = __uint64_t;
 class uEffect2D : public uCoord
 {
     friend class cParticle2DGenerator;
+    friend class sEffectExt;
 public:
     enum STATUS
     {
@@ -386,6 +388,14 @@ inline u32 uEffect2D::getStatus() const {
 
 inline f32 uEffect2D::getTimeInterpolationRate() const {
     return mTimeInterpolationRate;
+}
+
+inline void uEffect2D::restart() {
+    mStatus = (mStatus & ~(STATUS_ERROR | STATUS_FINISH | STATUS_RESTART | STATUS_SLEEP | STATUS_INIT)) | STATUS_INIT;
+    mTimeInterpolationRate = 1.0f;
+    mIntTimeInterpolationRate = 256;
+    mTimer = 0;
+    mLifeTimer = mLifeFrame;
 }
 
 inline void uEffect2D::setEffectScale(f32 EffectScale) {

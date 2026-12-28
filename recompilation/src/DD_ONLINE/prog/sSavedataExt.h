@@ -484,6 +484,7 @@ inline bool sSavedataExt::isCheckTrophySize() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtDataReader.h"
 #include "../../MT/MtDataWriter.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtStream.h"
@@ -509,9 +510,34 @@ inline void* cStorageData::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::cStorageData::DTI.getID());
 }
 
+inline bool cStorageData::stAreaMasterTalk::isOn(u32 No) {
+    return (mIsFirstTalkEnd[No / 32] & (1 << (No % 32))) != 0;
+}
+
+inline void cStorageData::stAreaMasterTalk::readData(MtDataReader& r, u32 CurrentVersion, u32 LoadVersion) {
+    if (LoadVersion >= 0x1000003) {
+        for (u32 i = 0; i < AREA_WORK_NUM; i++) {
+            mIsFirstTalkEnd[i] = r.readU32();
+        }
+    }
+}
+
 inline void cStorageData::stAreaMasterTalk::setDefault() {
     // unproven
     memset(mIsFirstTalkEnd, 0, sizeof(mIsFirstTalkEnd));
+}
+
+inline void cStorageData::stAreaMasterTalk::writeData(MtDataWriter& w, u32 SaveVersion) {
+    for (u32 i = 0; i < AREA_WORK_NUM; i++) {
+        w.writeU32(mIsFirstTalkEnd[i]);
+    }
+}
+
+inline void cStorageData::stTitle::readData(MtDataReader& r, u32 CurrentVersion, u32 LoadVersion) {
+    mLookOpMovie = r.readU8();
+    if (LoadVersion >= 0x100000f) {
+        mIsFirstOption = r.readU8() != 0;
+    }
 }
 
 inline void cStorageData::stTitle::setDefault() {
@@ -519,9 +545,23 @@ inline void cStorageData::stTitle::setDefault() {
     mIsFirstOption = false;
 }
 
+inline void cStorageData::stTitle::writeData(MtDataWriter& w, u32 SaveVersion) {
+    w.writeU8(mLookOpMovie);
+    w.writeU8(mIsFirstOption);
+}
+
 inline void cStorageData::stTutorialGuide::setDefault() {
     memset(mFinishTutorial, 0, sizeof(mFinishTutorial));
     memset(mLatestTutorial, 0, sizeof(mLatestTutorial));
+}
+
+inline void cStorageData::stTutorialGuide::writeData(MtDataWriter& w, u32 SaveVersion) {
+    for (u32 i = 0; i < TUTORIAL_GUIDE_WORK_NUM; i++) {
+        w.writeU32(mFinishTutorial[i]);
+    }
+    for (u32 i = 0; i < LATEST_TUTORIAL_GUIDE_NUM; i++) {
+        w.writeU32(mLatestTutorial[i]);
+    }
 }
 
 inline cStorageDataEdit::cStorageDataEdit() {
@@ -593,6 +633,47 @@ inline cStorageDataEdit::cStorageDataEdit() {
     mColorREye = 0;
     mColorLEye = 0;
     mColorMakeup = 0;
+}
+
+inline MtAllocator* cStorageDataEdit::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cStorageDataEdit::DTI);
+}
+
+inline void* cStorageDataEdit::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cStorageDataEdit::DTI.getID());
+}
+
+inline void cStorageDataEdit::setComment(MT_CTSTR comment) {
+    snprintf(mComment, sizeof(mComment), comment);
+}
+
+inline void cStorageDataEdit::setPlayerName(MT_CTSTR name) {
+    snprintf(mPlayerName, sizeof(mPlayerName), name);
+}
+
+inline MT_CTSTR sSavedataExt::getDirectoryPostfixName(SAVEDATA_TYPE Type) {
+    if (Type >= SAVEDATA_TYPE_NUM) {
+        return nullptr;
+    }
+    return mSaveDataInfo[Type].mDirectoryPostfixName;
+}
+
+inline cStorageDataBase* sSavedataExt::getStorageDataBase(SAVEDATA_TYPE Type) {
+    // unproven
+    switch (Type) {
+    case SAVEDATA_TYPE_MAIN:
+        return &mStorageData;
+    case SAVEDATA_TYPE_EDIT:
+        return &mStorageDataEdit;
+    default:
+        return nullptr;
+    }
+}
+
+inline sSavedata::RESULT sSavedataExt::saveDataList(SAVEDATA_TYPE Type) {
+    // unproven
+    setSaveInfo(Type);
+    return saveDataList(getDirectoryPostfixName(Type), getStorageDataBase(Type));
 }
 
 inline void sSavedataExt::setSaveData(cStorageDataBase& StorageData, u32 SaveVersion) {

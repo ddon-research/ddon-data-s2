@@ -32,8 +32,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSetInfoNpc::getDTI() const {
-    return cSetInfoNpc::DTI;
+inline cSetInfoNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoNpc::MyDTI cSetInfoNpc::DTI("cSetInfoNpc", &::cSetInfoCharacter::DTI, 120ul, 0u, 0u);
+
+MtObject* cSetInfoNpc::MyDTI::newInstance() const {
+    return new (16u) cSetInfoNpc;
 }
 
 void* cSetInfoNpc::operator new(size_t sz, void* p_addr) {
@@ -233,11 +237,7 @@ void cSetInfoNpc::copy(cSetInfo* p) {
     mDispElseQuestTalk = pSin->mDispElseQuestTalk;
 }
 
-inline cSetInfoNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoNpc::MyDTI cSetInfoNpc::DTI("cSetInfoNpc", &::cSetInfoCharacter::DTI, 120ul, 0u, 0u);
-
-MtObject* cSetInfoNpc::MyDTI::newInstance() const {
-    return new (16u) cSetInfoNpc;
+const MtDTI& cSetInfoNpc::getDTI() const {
+    return cSetInfoNpc::DTI;
 }
 

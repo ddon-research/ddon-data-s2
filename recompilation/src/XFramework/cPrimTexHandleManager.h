@@ -78,6 +78,27 @@ inline void* cPrimTexHandleManager::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "nPrim.h"
+
+inline void cPrimTexHandleManager::clear() {
+    mUsedTex = 1;
+}
+
+inline u32 cPrimTexHandleManager::reserveTex(nPrim::Texture* * p_tex, u32* idx, u32 num_tex) {
+    if (mUsedTex >= mTextureMax) {
+        *p_tex = nullptr;
+        *idx = 0;
+        return 0;
+    }
+    u32 ret = mTextureMax - mUsedTex;
+    if (mUsedTex + num_tex <= mTextureMax) {
+        ret = num_tex;
+    }
+    *p_tex = &mpTexture[mUsedTex];
+    *idx = mUsedTex;
+    mUsedTex += num_tex;
+    return ret;
+}
 
 inline void cPrimTexHandleManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPrimTexHandleManager::DTI)->memFree(p_addr);

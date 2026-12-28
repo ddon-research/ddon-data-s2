@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIEngageInfo::getDTI() const {
-    return uGUIEngageInfo::DTI;
+inline uGUIEngageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIEngageInfo::MyDTI uGUIEngageInfo::DTI("uGUIEngageInfo", &::uGUIBase::DTI, 2272ul, 0u, 0u);
+
+MtObject* uGUIEngageInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIEngageInfo;
 }
 
 void* uGUIEngageInfo::operator new(size_t sz, u32 align) {
@@ -69,6 +73,10 @@ void uGUIEngageInfo::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEngageInfo::updateInit);
 }
 
+void uGUIEngageInfo::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEngageInfo::updateWait);
+}
+
 void uGUIEngageInfo::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -76,10 +84,6 @@ void uGUIEngageInfo::kill() {
     }
     mpGUIRes->release();
     mpGUIRes = nullptr;
-}
-
-void uGUIEngageInfo::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEngageInfo::updateWait);
 }
 
 void uGUIEngageInfo::updateWait() {
@@ -110,11 +114,7 @@ void uGUIEngageInfo::updateWait() {
     }
 }
 
-inline uGUIEngageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIEngageInfo::MyDTI uGUIEngageInfo::DTI("uGUIEngageInfo", &::uGUIBase::DTI, 2272ul, 0u, 0u);
-
-MtObject* uGUIEngageInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIEngageInfo;
+const MtDTI& uGUIEngageInfo::getDTI() const {
+    return uGUIEngageInfo::DTI;
 }
 

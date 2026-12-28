@@ -7,6 +7,8 @@
 #define DDON_STUB(name)
 #endif
 
+MtDTI* MtDTI::mpHashTable[256];
+
 MtDTI::MtDTI() {
 }
 
@@ -59,6 +61,31 @@ const MtDTI* MtDTI::from(MT_CTSTR name, const MtDTI& root) {
     }
 }
 
+MtDTI* MtDTI::getType(MT_CTSTR name) const {
+    MtDTI* pt = mpChild;
+    MtDTI* v1_0;
+    for (;;) {
+        if (pt == nullptr) {
+            v1_0 = nullptr;
+            break;
+        } else {
+            if (strcmp(pt->mName, name) != 0) {
+                MtDTI* ppt = pt->getType(name);
+                if (ppt != nullptr) {
+                    v1_0 = ppt;
+                    break;
+                } else {
+                    pt = pt->mpNext;
+                }
+            } else {
+                v1_0 = pt;
+                break;
+            }
+        }
+    }
+    return v1_0;
+}
+
 const MtDTI* MtDTI::from(u32 id) {
     MtDTI* v2_0;
     if (MtDTI::mpHashTable[static_cast<unsigned char>(id)] == nullptr) {
@@ -101,14 +128,6 @@ void MtDTI::trace() {
     }
 }
 
-void MtDTI::init() {
-    MtDTI::mDTI.sort();
-}
-
-MtObject* MtDTI::newInstance() const {
-    return nullptr;
-}
-
 void MtDTI::sort() {
     MtDTI* pentry = nullptr;
     MtDTI* pchild = nullptr;
@@ -148,29 +167,8 @@ void MtDTI::sort() {
     }
 }
 
-MtDTI* MtDTI::getType(MT_CTSTR name) const {
-    MtDTI* pt = mpChild;
-    MtDTI* v1_0;
-    for (;;) {
-        if (pt == nullptr) {
-            v1_0 = nullptr;
-            break;
-        } else {
-            if (strcmp(pt->mName, name) != 0) {
-                MtDTI* ppt = pt->getType(name);
-                if (ppt != nullptr) {
-                    v1_0 = ppt;
-                    break;
-                } else {
-                    pt = pt->mpNext;
-                }
-            } else {
-                v1_0 = pt;
-                break;
-            }
-        }
-    }
-    return v1_0;
+void MtDTI::init() {
+    MtDTI::mDTI.sort();
 }
 
 void MtDTI::updateChildAlloc() {
@@ -187,5 +185,7 @@ void MtDTI::updateChildAlloc() {
     }
 }
 
-MtDTI* MtDTI::mpHashTable[256];
+MtObject* MtDTI::newInstance() const {
+    return nullptr;
+}
 

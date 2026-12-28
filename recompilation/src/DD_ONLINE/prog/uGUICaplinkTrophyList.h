@@ -242,9 +242,6 @@ inline void uGUICaplinkTrophyList::setOwner(uGUICaplinkTopMenu* pOwner) {
     this->mpOwner = pOwner;
 }
 
-inline uGUICaplinkTrophyList::stVariable::stVariable() {
-}
-
 inline void* uGUICaplinkTrophyList::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -253,9 +250,6 @@ inline uGUICaplinkTrophyList::cListItem::cListItem() {
     this->mpObjMsgStatus = nullptr;
     this->mpObjMsgTrophyName = nullptr;
     this->mpInstAnimStatus = nullptr;
-}
-
-inline uGUICaplinkTrophyList::stDetail::stDetail() {
 }
 
 inline void* uGUICaplinkTrophyList::cListInfo::operator new(size_t sz, void* p_addr) {
@@ -269,6 +263,31 @@ inline uGUICaplinkTrophyList::cListInfo::cListInfo() : uGUIBase::cScrollListInfo
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline uGUICaplinkTrophyList::cListInfo* uGUICaplinkTrophyList::getListInfo() {
+    return getListInfo(mList.mListCtrl.getListPos());
+}
+
+inline uGUICaplinkTrophyList::cListInfo* uGUICaplinkTrophyList::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUICaplinkTrophyList::stDetail::stDetail() : mpInstAnimStamp(nullptr), mpObjMsgTrophyName(nullptr), mpObjMsgDifficulty(nullptr), mpObjMsgCaptionTitle(nullptr), mpObjMsgCaption(nullptr), mpObjMsgPeriod(nullptr), mpObjTexCaptionBG(nullptr), mpObjTexCaptionBottom(nullptr), mCaptionBGDefaultSize(0.0f), mCaptionBottomDefaultPos(0.0f) {
+    // unproven
+    for (u32 i = 0; i < 10; i++) {
+        mpInstAnimStar[i] = nullptr;
+    }
+}
+
+inline uGUICaplinkTrophyList::stList::stList() : mpInstAnimMask(nullptr) {
+}
+
+inline uGUICaplinkTrophyList::stMain::stMain() : mpInstAnimStamp(nullptr), mpInstAnimLoading(nullptr), mpObjMsgTitle(nullptr), mpObjMsgSubTitle(nullptr), mpObjMsgContentName(nullptr), mpObjMsgComment(nullptr), mpObjMsgCompleteNum(nullptr) {
+}
+
+inline uGUICaplinkTrophyList::stVariable::stVariable() : mParam_ofst_list_y(0), mParam_ofst_star_x(0), mParam_cr_list_x(0), mParam_ofst_caption_y(0) {
+    // unproven
+}
 
 inline MtAllocator* uGUICaplinkTrophyList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkTrophyList::DTI);

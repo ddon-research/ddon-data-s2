@@ -326,8 +326,26 @@ inline uGUIPick01::cGUIItem::cGUIItem() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIPick01::changeFocusMatrix(s32 focus) {
+    for (u32 i = 0; i < mGUIItemArray.length(); i++) {
+        mGUIItemArray[i]->mIcon.setFocus(false);
+    }
+    if (focus >= 0 && focus < static_cast<s32>(mGUIItemArray.length())) {
+        mGUIItemArray[mMatrixSelPos]->mIcon.setFocus(true);
+    }
+}
+
 inline MtAllocator* uGUIPick01::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPick01::DTI);
+}
+
+inline nGUIItem::cItem* uGUIPick01::getSelectItem() {
+    sItemManager::cItemBag::ITEM_CATEGORY nowCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
+    for (u32 i = 0; i < mItemList.size(nowCategory); i++) {
+        s32 now = mMatrixSelPos;
+        if (static_cast<s32>(i) == now) { return mItemList.getItem(nowCategory, i); }
+    }
+    return nullptr;
 }
 
 inline void* uGUIPick01::operator new(size_t sz, u32 align) {

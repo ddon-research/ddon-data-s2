@@ -363,6 +363,23 @@ inline void cpPartnerPawn::changeEquip(s32 index) {
     }
 }
 
+inline s16 cpPartnerPawn::getMyRoomActMessage(u16 act) {
+    MtObject* pOwner = getOwner();
+    if (pOwner != nullptr) {
+        uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+        if (pNpc != nullptr && mprMyRoomActParam != nullptr) {
+            u32 dataNum = mprMyRoomActParam->getDataNum();
+            if (act < dataNum) {
+                cMyRoomActParam* pParam = mprMyRoomActParam->getData(act);
+                if (pParam != nullptr) {
+                    return pParam->getMessage();
+                }
+            }
+        }
+    }
+    return -1;
+}
+
 inline bool cpPartnerPawn::isClearTutorialQuest() {
     return sQuestManagerExt::getInstance()->isClearedTutorialQuest(nQuest::QUEST_ID(60200000));
 }

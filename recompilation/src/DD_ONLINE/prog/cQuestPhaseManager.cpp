@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestPhaseManager::getDTI() const {
-    return cQuestPhaseManager::DTI;
+inline cQuestPhaseManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestPhaseManager::MyDTI cQuestPhaseManager::DTI("cQuestPhaseManager", &::cQuestFunctionManagerBase::DTI, 56ul, 0u, 0u);
+
+MtObject* cQuestPhaseManager::MyDTI::newInstance() const {
+    return new (16u) cQuestPhaseManager;
 }
 
 void* cQuestPhaseManager::operator new(size_t sz, u32 align) {
@@ -54,9 +58,42 @@ void cQuestPhaseManager::move() {
     }
 }
 
-__attribute__((weak)) void cQuestPhaseManager::callbackQuestPhaseNotice(void* pPacket) {
-    DDON_STUB("cQuestPhaseManager::callbackQuestPhaseNotice")
-    /* stub */
+void cQuestPhaseManager::callbackQuestPhaseNotice(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE*>(pPacket);
+    if (mpState == nullptr) {
+        const u32 phaseGroupId = pNoticePacket->GroupId();
+        if (phaseGroupId == 1) {
+            mpState = new (16u) cQuestPhaseState002;
+        } else if (phaseGroupId == 2) {
+            mpState = new (16u) cQuestPhaseState002;
+        }
+    }
+    if (mpState != nullptr) {
+        {
+            const u32 eventNum = mEventList.length();
+            for (u32 i = 0; i < eventNum; i++) {
+                cQuestPhaseEvent* pEvent = mEventList[i];
+                cQuestPhaseEvent::callPhaseEventCancel(mpState, pEvent, pEvent->getParamList());
+            }
+        }
+        mEventList.deleteAll(true);
+    }
+        mPhaseId = pNoticePacket->PhaseId();
+    const u32 eventNum = pNoticePacket->m_EventList.length();
+    for (u32 i = 0; i < eventNum; i++) {
+        CDataQuestPhaseEvent* pEvent = pNoticePacket->m_EventList[i];
+        cQuestPhaseEvent* pNewEvent = new (16u) cQuestPhaseEvent(pEvent->m_unEventId);
+        const u32 num = pEvent->m_Params.length();
+        for (u32 j = 0; j < num; j++) {
+            CDataQuestPhaseEventParam* pParam = pEvent->m_Params[j];
+            pNewEvent->addParam(pParam->m_unType, pParam->m_unIndex, pParam->m_unValue);
+        }
+        mEventList.add(pNewEvent);
+    }
+    move();
 }
 
 void cQuestPhaseManager::release() {
@@ -138,12 +175,8 @@ MtUI* cQuestPhaseManager::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cQuestPhaseManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestPhaseManager::MyDTI cQuestPhaseManager::DTI("cQuestPhaseManager", &::cQuestFunctionManagerBase::DTI, 56ul, 0u, 0u);
-
-MtObject* cQuestPhaseManager::MyDTI::newInstance() const {
-    return new (16u) cQuestPhaseManager;
+const MtDTI& cQuestPhaseManager::getDTI() const {
+    return cQuestPhaseManager::DTI;
 }
 
 template MtTypedArray<cQuestPhaseEvent>::~MtTypedArray();

@@ -130,6 +130,11 @@ inline cWepCateResTbl::cWepCateResTbl() {
     mComment = nullptr;
 }
 
+inline MtAllocator* cWepCateResTbl::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cWepCateResTbl::DTI);
+}
+
 inline void cWepCateResTbl::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cWepCateResTbl::DTI)->memFree(p_addr);
 }

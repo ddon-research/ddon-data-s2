@@ -247,8 +247,18 @@ inline u32 uSoundMotionSe::getAttributeRequestNum() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uSoundMotionSe::UpdatePtr(uModel* * ppUnit) {
+    if (*ppUnit != nullptr && !(*ppUnit)->isEnable()) {
+        *ppUnit = nullptr;
+    }
+}
+
 inline void* uSoundMotionSe::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uSoundMotionSe::DTI.getID());
+}
+
+inline void uSoundMotionSe::setSeqFilter(u32 seq) {
+    mFilterSeq |= 1 << seq;
 }
 
 inline MtAllocator* uSoundMotionSe::getAllocator() {

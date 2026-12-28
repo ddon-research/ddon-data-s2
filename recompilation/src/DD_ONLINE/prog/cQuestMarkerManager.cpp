@@ -55,8 +55,10 @@
 using u32 = unsigned int;
 bool sortMarkerData(const cQuestMarkerManager::cMarkerData* pDataA, const cQuestMarkerManager::cMarkerData* pDataB, u32 param);
 
-const MtDTI& cQuestMarkerManager::getDTI() const {
-    return cQuestMarkerManager::DTI;
+cQuestMarkerManager* cQuestMarkerManager::cMarkerTask::mpParent;
+
+MtObject* cQuestMarkerManager::MyDTI::newInstance() const {
+    return new (16u) cQuestMarkerManager;
 }
 
 void* cQuestMarkerManager::operator new(size_t sz, u32 align) {
@@ -68,19 +70,87 @@ __attribute__((weak)) void cQuestMarkerManager::callbackChangeFieldArea(const rF
     /* stub */
 }
 
-__attribute__((weak)) void cQuestMarkerManager::callbackChangeStage(s32 stageNo) {
-    DDON_STUB("cQuestMarkerManager::callbackChangeStage")
-    /* stub */
+void cQuestMarkerManager::callbackChangeResourceCore(cQuestMarkerManager::DATA_TYPE dataType, u32 stageNo) {
+    const u32 dataNum = mMarkerData[dataType].length();
+    for (u32 i = 0; i < dataNum; i++) {
+        mSetupMarkerData.erase(mMarkerData[dataType][i]);
+        mSetupMapGroupNo.erase(mMarkerData[dataType][i]);
+    }
+    mpNpcUnitMarkerData[dataType] = nullptr;
+    mMarkerData[dataType].deleteAll(true);
+    mMarkerDispList[dataType].clear(true);
+    const u32 taskNum = mMarkerTask.length();
+    for (u32 i = 0; i < taskNum; i++) {
+        cMarkerTask* pTask = mMarkerTask[i];
+        if (pTask == nullptr) {
+            continue;
+        }
+        cMarkerData* pMarkerData = new (16u) cMarkerData(pTask, static_cast<u8>(dataType));
+        if (pMarkerData == nullptr) {
+            continue;
+        }
+        loadQuestSetMarker(pTask->getQuestId());
+        mMarkerData[dataType].add(pMarkerData);
+        mSetupMarkerData.add(pMarkerData);
+        if (pTask->getTargetType() == nQuest::MARKER_DISP_TYPE_NPC_UNIT) {
+            if (mpNpcUnitMarkerData[dataType] == nullptr) {
+                mpNpcUnitMarkerData[dataType] = pMarkerData;
+            }
+        }
+    }
+    modifyPriority();
 }
 
-__attribute__((weak)) void cQuestMarkerManager::callbackChangeResourceCore(cQuestMarkerManager::DATA_TYPE dataType, u32 stageNo) {
-    DDON_STUB("cQuestMarkerManager::callbackChangeResourceCore")
-    /* stub */
+void cQuestMarkerManager::callbackChangeStage(s32 stageNo) {
+    DATA_TYPE dataType = DATA_TYPE_MINIMAP;
+    if (mCurrentStageNo == stageNo) {
+        return;
+    }
+    mCurrentStageNo = stageNo;
+    const u32 infoNum = mQuestListMarker[dataType].length();
+    for (u32 i = 0; i < infoNum; i++) {
+        mSetupQuestListMarker.erase(mQuestListMarker[dataType][i]);
+    }
+    mQuestListMarker[dataType].deleteAll(true);
+    const u32 questNum = mQuestList.length();
+    for (u32 i = 0; i < questNum; i++) {
+        nQuest::QUEST_ID* pQuestId = mQuestList[i];
+        if (pQuestId == nullptr) {
+            continue;
+        }
+        cQuestSetMarkerInfoBase* pInfo = new (16u) cQuestSetMarkerInfoStage(*pQuestId, getCurrentStageNo());
+        if (pInfo == nullptr) {
+            continue;
+        }
+        mQuestListMarker[dataType].add(pInfo);
+        mSetupQuestListMarker.add(pInfo);
+    }
+    callbackChangeResourceCore(dataType, questNum);
 }
 
 __attribute__((weak)) void cQuestMarkerManager::loadQuestSetMarker(nQuest::QUEST_ID questId) {
     DDON_STUB("cQuestMarkerManager::loadQuestSetMarker")
     /* stub */
+}
+
+void cQuestMarkerManager::addDispMarkerList(nQuest::QuestMarkerArray& dispMarkerList, const cQuestMarkerManager::MarkerDataArray& src, bool enableQuestMarker) const {
+    const u32 markerDataNum = src.length();
+    for (u32 i = 0; i < markerDataNum; i++) {
+        cMarkerData* pMarkerData = src[i];
+        if (pMarkerData->getTask()->getQuestType() == nQuest::QUEST_TYPE_WORLD_SETTING) {
+            continue;
+        }
+        if (!enableQuestMarker && !nQuest::isContents(pMarkerData->getTask()->getQuestType())) {
+            continue;
+        }
+        const u32 markerNum = pMarkerData->mMarker.length();
+        for (u32 j = 0; j < markerNum; j++) {
+            nQuest::cQuestMarker* pMarker = static_cast<const cMarkerData*>(pMarkerData)->mMarker[j];
+            if (pMarker->isActive()) {
+                dispMarkerList.add(pMarker);
+            }
+        }
+    }
 }
 
 void cQuestMarkerManager::releaseQuestSetMarker(nQuest::QUEST_ID questId) {
@@ -121,14 +191,163 @@ void cQuestMarkerManager::removeMarker(nQuest::SCHEDULE_ID scheduleId) {
     removeMarker(scheduleId, -1);
 }
 
-__attribute__((weak)) void cQuestMarkerManager::removeMarker(nQuest::SCHEDULE_ID scheduleId, s32 processNo) {
-    DDON_STUB("cQuestMarkerManager::removeMarker")
-    /* stub */
+void cQuestMarkerManager::removeMarker(nQuest::SCHEDULE_ID scheduleId, s32 processNo) {
+    sQuestManagerExt::getInstance()->csLock();
+    u32 markerNum = mMarkerTask.length();
+    for (u32 i = 0; i < markerNum; i++) {
+        cMarkerTask* pTask = mMarkerTask[i];
+        if (pTask->getScheduleId() != scheduleId) {
+            continue;
+        }
+        if (processNo != -1 && pTask->getProcessNo() != static_cast<u32>(processNo)) {
+            continue;
+        }
+        for (u32 j = 0; j < DATA_TYPE_NUM; j++) {
+            u32 num = mMarkerData[j].length();
+            for (u32 k = 0; k < num; k++) {
+                cMarkerData* pMarkerData = mMarkerData[j][k];
+                if (pMarkerData == nullptr) {
+                    continue;
+                }
+                if (pMarkerData->getTask() != pTask) {
+                    continue;
+                }
+                if (pTask->getTargetType() == nQuest::MARKER_DISP_TYPE_NPC_UNIT) {
+                    if (mpNpcUnitMarkerData[j] == pMarkerData) {
+                        mpNpcUnitMarkerData[j] = nullptr;
+                    }
+                }
+                mMarkerData[j].erase(pMarkerData);
+                mSetupMarkerData.erase(pMarkerData);
+                mSetupMapGroupNo.erase(pMarkerData);
+                delete pMarkerData;
+                num--;
+                k--;
+            }
+        }
+        mMarkerTask.erase(pTask);
+        markerNum--;
+        i--;
+    }
+    calcPriority();
+    sortMarkerDataList();
+    updateDisp();
+    sQuestManagerExt::getInstance()->csUnlock();
 }
 
-__attribute__((weak)) void cQuestMarkerManager::removeMarkerAtReturnAreaPos(nQuest::SCHEDULE_ID scheduleId, s32 processNo, u32 stageNo, u32 groupNo) {
-    DDON_STUB("cQuestMarkerManager::removeMarkerAtReturnAreaPos")
-    /* stub */
+void cQuestMarkerManager::updateDisp() {
+    if (mMarkerDispList[0].mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mMarkerDispList[0].mpArray));
+    }
+    mMarkerDispList[0].mpArray = nullptr;
+    mMarkerDispList[0].mLength = 0;
+    mMarkerDispList[0].mBufsiz = 0;
+    u32 v0_8 = mMarkerData[0].mLength;
+    if (v0_8 != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (static_cast<cMarkerData*>(mMarkerData[0].getBuffer()[static_cast<int>(i0_3)])->mIsSetup) {
+                static_cast<cQuestMarkerManager::cMarkerData*>(mMarkerData[0].getBuffer()[static_cast<int>(i0_3)])->updateDisp();
+            }
+            if (v0_8 != (i0_3 + 1u)) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
+        addDispMarkerList(mMarkerDispList[0], mMarkerData[0], false);
+    } else {
+        addDispMarkerList(mMarkerDispList[0], mMarkerData[0], !static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow());
+    }
+    if (mMarkerDispList[1].mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mMarkerDispList[1].mpArray));
+    }
+    mMarkerDispList[1].mpArray = nullptr;
+    mMarkerDispList[1].mLength = 0;
+    mMarkerDispList[1].mBufsiz = 0;
+    u32 v3_10 = mMarkerData[1].mLength;
+    if (v3_10 != 0) {
+        for (unsigned int i3_3 = 0;;) {
+            if (static_cast<cMarkerData*>(mMarkerData[1].mpArray[static_cast<int>(i3_3)])->mIsSetup) {
+                static_cast<cQuestMarkerManager::cMarkerData*>(mMarkerData[1].mpArray[static_cast<int>(i3_3)])->updateDisp();
+            }
+            if (v3_10 != (i3_3 + 1u)) {
+                i3_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
+        addDispMarkerList(mMarkerDispList[1], mMarkerData[1], false);
+    } else {
+        addDispMarkerList(mMarkerDispList[1], mMarkerData[1], !static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow());
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mIsUpdateQuestMarker = true;
+}
+
+void cQuestMarkerManager::removeMarkerAtReturnAreaPos(nQuest::SCHEDULE_ID scheduleId, s32 processNo, u32 stageNo, u32 groupNo) {
+    sQuestManagerExt::getInstance()->csLock();
+    
+    u32 markerNum = mMarkerTask.length();
+    for (u32 i = 0; i < markerNum; i++) {
+        cMarkerTask* pTask = mMarkerTask[i];
+        if (pTask->getScheduleId() != scheduleId) {
+            continue;
+        }
+        if (processNo != -1 && pTask->mProcessNo != static_cast<u32>(processNo)) {
+            continue;
+        }
+    
+        const u32 isEncountAreaMarker = pTask->getTargetType() == nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA;
+        const u32 isEncountAreaMarkerGmMain = pTask->getTargetType() == nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_MAIN;
+        const u32 isEncountAreaMarkerGmSub = pTask->getTargetType() == nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_SUB;
+        if (!isEncountAreaMarker && !isEncountAreaMarkerGmMain && !isEncountAreaMarkerGmSub) {
+            continue;
+        }
+    
+        if (pTask->mStageNo != stageNo) {
+            continue;
+        }
+        if (pTask->mGroupNo != groupNo) {
+            continue;
+        }
+    
+        for (u32 j = 0; j < DATA_TYPE_NUM; j++) {
+            u32 num = mMarkerData[j].length();
+            for (u32 k = 0; k < num; k++) {
+                cMarkerData* pMarkerData = mMarkerData[j][k];
+                if (pMarkerData == nullptr) {
+                    continue;
+                }
+                if (pMarkerData->mpParent != pTask) {
+                    continue;
+                }
+                if (pTask->mTargetType == nQuest::MARKER_DISP_TYPE_NPC_UNIT) {
+                    if (mpNpcUnitMarkerData[j] == pMarkerData) {
+                        mpNpcUnitMarkerData[j] = nullptr;
+                    }
+                }
+                mMarkerData[j].erase(pMarkerData);
+                mSetupMarkerData.erase(pMarkerData);
+                mSetupMapGroupNo.erase(pMarkerData);
+                delete pMarkerData;
+                num--;
+                k--;
+            }
+        }
+    
+        mMarkerTask.erase(pTask);
+        markerNum--;
+        i--;
+    }
+    
+    calcPriority();
+    sortMarkerDataList();
+    updateDisp();
+    
+    sQuestManagerExt::getInstance()->csUnlock();
 }
 
 void cQuestMarkerManager::addMarkerAtNpcPos(nQuest::QUEST_TYPE questType, nQuest::SCHEDULE_ID scheduleId, u32 processNo, u32 stageNo, u32 npcNo) {
@@ -142,6 +361,27 @@ void cQuestMarkerManager::addMarkerAtNpcPos(nQuest::QUEST_TYPE questType, nQuest
         addMarkerTask(pTask);
     }
     sQuestManagerExt::getInstance()->csUnlock();
+}
+
+void cQuestMarkerManager::addMarkerTask(cQuestMarkerManager::cMarkerTask* pTask) {
+    if (pTask == nullptr) {
+        return;
+    }
+    mMarkerTask.add(pTask);
+    loadQuestSetMarker(pTask->getTargetQuestId());
+    for (u32 i = 0; i < DATA_TYPE_NUM; i++) {
+        cMarkerData* pMarkerData = new (16u) cMarkerData(pTask, i);
+        if (pMarkerData != nullptr) {
+            mMarkerData[i].add(pMarkerData);
+            mSetupMarkerData.add(pMarkerData);
+            if (pTask->mTargetType == nQuest::MARKER_DISP_TYPE_NPC_UNIT) {
+                if (mpNpcUnitMarkerData[i] == nullptr) {
+                    mpNpcUnitMarkerData[i] = pMarkerData;
+                }
+            }
+        }
+    }
+    modifyPriority();
 }
 
 void cQuestMarkerManager::addMarkerAtNpcPosQuestSet(nQuest::QUEST_TYPE questType, nQuest::SCHEDULE_ID scheduleId, u32 processNo, u32 stageNo, u32 groupNo, u32 setNo, u32 setQuestId) {
@@ -352,14 +592,60 @@ void cQuestMarkerManager::addMarkerAtRenten(nQuest::QUEST_TYPE questType, nQuest
     sQuestManagerExt::getInstance()->csUnlock();
 }
 
-__attribute__((weak)) bool cQuestMarkerManager::hasMarkerNpc(nQuest::SCHEDULE_ID scheduleId, u32 npcId, nQuest::QUEST_ID setQuestId) const {
-    DDON_STUB("cQuestMarkerManager::hasMarkerNpc")
-    return {};
+bool cQuestMarkerManager::hasMarkerNpc(nQuest::SCHEDULE_ID scheduleId, u32 npcId, nQuest::QUEST_ID setQuestId) const {
+    const u32 taskNum = mMarkerTask.length();
+    for (u32 i = 0; i < taskNum; i++) {
+        cMarkerTask* pTask = mMarkerTask[i];
+        const bool isTypeLayoutNpc = pTask->getTargetType() == nQuest::MARKER_DISP_TYPE_LAYOUT_NPC;
+        const bool isTypeNpcQuest = pTask->getTargetType() == nQuest::MARKER_DISP_TYPE_QUEST_NPC;
+        const bool isTypeNpcUnit = pTask->getTargetType() == nQuest::MARKER_DISP_TYPE_NPC_UNIT;
+        if (!isTypeLayoutNpc && !isTypeNpcQuest && !isTypeNpcUnit) {
+            continue;
+        }
+        if (scheduleId != pTask->getScheduleId()) {
+            continue;
+        }
+        if (isTypeLayoutNpc) {
+            if (pTask->getUniqueId() == npcId) {
+                if (pTask->getStageNo() == 0 || pTask->getStageNo() == static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo()) {
+                    return true;
+                }
+            }
+        } else if (isTypeNpcQuest || isTypeNpcUnit) {
+            if (pTask->getStageNo() != static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo()) {
+                continue;
+            }
+            nQuest::QUEST_ID qid2seq = pTask->getQuestId();
+            if (pTask->getUniqueId()) {
+                qid2seq = nQuest::QUEST_ID(pTask->getUniqueId());
+            }
+            if (!(setQuestId != qid2seq)) {
+                u32 uniqueId = nLayout::createUniqueIDQuestSet(qid2seq, static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo(), pTask->getGroupNo(), pTask->getSetNo());
+                uControl* pCtrlNpc = sControlManager::getInstance()->getUnitFromUniqueId(uniqueId);
+                if (pCtrlNpc && pCtrlNpc->getNpcId() == npcId) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID cQuestMarkerManager::getScheduleIdFromMarkerType(nQuest::MARKER_DISP_TYPE type) const {
-    DDON_STUB("cQuestMarkerManager::getScheduleIdFromMarkerType")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID cQuestMarkerManager::getScheduleIdFromMarkerType(nQuest::MARKER_DISP_TYPE type) const {
+    nQuest::SCHEDULE_ID scheduleId;
+    u32 priority = 0;
+    const u32 taskNum = mMarkerTask.length();
+    for (u32 i = 0; i < taskNum; i++) {
+        cMarkerTask* pTask = mMarkerTask[i];
+        const bool isSameType = pTask->getTargetType() == type;
+        if (isSameType) {
+            if (priority < nQuest::getQuestDispPriority(pTask->getScheduleId())) {
+                scheduleId = pTask->getScheduleId();
+                priority = nQuest::getQuestDispPriority(pTask->getScheduleId());
+            }
+        }
+    }
+    return scheduleId;
 }
 
 nQuest::SCHEDULE_ID cQuestMarkerManager::getScheduleIdFromMarkerWarpPoint(u32 warpPointId) const {
@@ -401,71 +687,116 @@ nQuest::cQuestMarker* cQuestMarkerManager::getQuestMarkerEm(nQuest::SCHEDULE_ID 
     return nullptr;
 }
 
-__attribute__((weak)) void cQuestMarkerManager::addMarkerTask(cQuestMarkerManager::cMarkerTask* pTask) {
-    DDON_STUB("cQuestMarkerManager::addMarkerTask")
-    /* stub */
-}
-
-__attribute__((weak)) void cQuestMarkerManager::addDispMarkerList(nQuest::QuestMarkerArray& dispMarkerList, const cQuestMarkerManager::MarkerDataArray& src, bool enableQuestMarker) const {
-    DDON_STUB("cQuestMarkerManager::addDispMarkerList")
-    /* stub */
-}
-
-__attribute__((weak)) void cQuestMarkerManager::move() {
-    DDON_STUB("cQuestMarkerManager::move")
-    /* stub */
-}
-
-void cQuestMarkerManager::updateDisp() {
-    if (mMarkerDispList[0].mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mMarkerDispList[0].mpArray));
+nQuest::QUEST_ID cQuestMarkerManager::cMarkerTask::getTargetQuestId() const {
+    nQuest::QUEST_ID questId = mQuestId;
+    switch (getTargetType()) {
+        case nQuest::MARKER_DISP_TYPE_QUEST_NPC:
+            questId = nQuest::QUEST_ID(getUniqueId());
+            break;
+        case nQuest::MARKER_DISP_TYPE_NPC_UNIT:
+            questId = nQuest::QUEST_ID(getUniqueId());
+            break;
+        case nQuest::MARKER_DISP_TYPE_QUEST_OM:
+            questId = nQuest::QUEST_ID(getUniqueId());
+            break;
+        default:
+            break;
     }
-    mMarkerDispList[0].mpArray = nullptr;
-    mMarkerDispList[0].mLength = 0;
-    mMarkerDispList[0].mBufsiz = 0;
-    u32 v0_8 = mMarkerData[0].mLength;
-    if (v0_8 != 0) {
-        for (unsigned int i0_3 = 0;;) {
-            if (static_cast<cMarkerData*>(mMarkerData[0].getBuffer()[static_cast<int>(i0_3)])->mIsSetup) {
-                static_cast<cQuestMarkerManager::cMarkerData*>(mMarkerData[0].getBuffer()[static_cast<int>(i0_3)])->updateDisp();
-            }
-            if (v0_8 != (i0_3 + 1u)) {
-                i0_3 += 1u;
-            } else {
-                break;
+    if (questId == nQuest::INVALID_QUEST_ID) {
+        questId = mQuestId;
+    }
+    return questId;
+}
+
+bool sortMarkerData(const cQuestMarkerManager::cMarkerData* pDataA, const cQuestMarkerManager::cMarkerData* pDataB, u32 param) {
+    const u32 prioA = pDataA->getTask()->getPriority(), prioB = pDataB->getTask()->getPriority();
+    const u32 idA = pDataA->getTask()->getScheduleIdU32(), idB = pDataB->getTask()->getScheduleIdU32();
+    const bool isSortPriority = prioA < prioB;
+    const bool isSortScheduleId = isSortPriority || (prioA == prioB && idA < idB);
+    const bool isSortProcessNo = isSortScheduleId || (prioA == prioB && idA == idB && pDataA->getTask()->getProcessNo() < pDataB->getTask()->getProcessNo());
+    const bool isSortResult = isSortProcessNo;
+    return isSortResult;
+}
+
+void cQuestMarkerManager::move() {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage() || !sArea::getInstance()->getArea(2) || !sArea::getInstance()->getArea(2)->isInit()) {
+        return;
+    }
+    bool canUpdateDisp = false;
+    s32 setupNum = mSetupQuestListMarker.length();
+    const s32 prevNum = setupNum;
+    for (s32 i = 0; i < setupNum; i++) {
+        cQuestSetMarkerInfoBase* pInfo = mSetupQuestListMarker[i];
+        if (pInfo != nullptr) {
+            pInfo->move();
+            if (pInfo->isFinishedLoading()) {
+                mSetupQuestListMarker.erase(pInfo);
+                setupNum--;
+                i--;
             }
         }
     }
-    if (sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
-        addDispMarkerList(mMarkerDispList[0], mMarkerData[0], false);
-    } else {
-        addDispMarkerList(mMarkerDispList[0], mMarkerData[0], !static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow());
-    }
-    if (mMarkerDispList[1].mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mMarkerDispList[1].mpArray));
-    }
-    mMarkerDispList[1].mpArray = nullptr;
-    mMarkerDispList[1].mLength = 0;
-    mMarkerDispList[1].mBufsiz = 0;
-    u32 v3_10 = mMarkerData[1].mLength;
-    if (v3_10 != 0) {
-        for (unsigned int i3_3 = 0;;) {
-            if (static_cast<cMarkerData*>(mMarkerData[1].mpArray[static_cast<int>(i3_3)])->mIsSetup) {
-                static_cast<cQuestMarkerManager::cMarkerData*>(mMarkerData[1].mpArray[static_cast<int>(i3_3)])->updateDisp();
-            }
-            if (v3_10 != (i3_3 + 1u)) {
-                i3_3 += 1u;
-            } else {
-                break;
+    s32 num = mSetupMapGroupNo.length();
+    const uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (num && pPl) {
+        s32 plGroupNo = cGUIFloorManager::DISABLE_FLOOR;
+        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorIdFromPos(pPl->getPos(), plGroupNo);
+        if (plGroupNo != cGUIFloorManager::DISABLE_FLOOR) {
+            for (s32 i = 0; i < num; i++) {
+                cMarkerData* pData = mSetupMapGroupNo[i];
+                if (pData->mMarker.length()) {
+                    nQuest::cQuestMarker* pMarker = pData->mMarker[0];
+                    if (pMarker->getMarkerInfo().getPosList().length()) {
+                        MtVector3 pos = *pMarker->getMarkerInfo().getPosList()[0];
+                        s32 targetGroupNo = cGUIFloorManager::DISABLE_GROUP;
+                        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorIdFromPos(pos, targetGroupNo);
+                        pData->setMapGroupNo(targetGroupNo);
+                        num--;
+                        i--;
+                    }
+                }
             }
         }
     }
-    if (sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
-        addDispMarkerList(mMarkerDispList[1], mMarkerData[1], false);
-    } else {
-        addDispMarkerList(mMarkerDispList[1], mMarkerData[1], !static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isPlayNow());
+    s32 setupNumData = mSetupMarkerData.length();
+    const s32 prevNumData = setupNumData;
+    for (s32 i = 0; i < setupNumData; i++) {
+        cMarkerData* pData = mSetupMarkerData[i];
+        if (pData != nullptr) {
+            pData->setup();
+            if (pData->isSetup()) {
+                mSetupMarkerData.erase(pData);
+                setupNumData--;
+                i--;
+            }
+        }
     }
-    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mIsUpdateQuestMarker = true;
+    if (setupNum != prevNum && setupNum == 0) {
+        canUpdateDisp = true;
+    }
+    if (setupNumData != prevNumData && setupNumData == 0) {
+        canUpdateDisp = true;
+    }
+    if (canUpdateDisp) {
+        calcPriority();
+        sortMarkerDataList();
+        updateDisp();
+    }
+    for (u32 i = 0; i < DATA_TYPE_NUM; i++) {
+        if (mpNpcUnitMarkerData[i] != nullptr) {
+            mpNpcUnitMarkerData[i]->updateDisp();
+        }
+    }
+}
+
+__attribute__((weak)) void cQuestMarkerManager::cMarkerData::setup() {
+    DDON_STUB("cQuestMarkerManager::cMarkerData::setup")
+    /* stub */
+}
+
+__attribute__((weak)) void cQuestMarkerManager::cMarkerData::updateDisp() {
+    DDON_STUB("cQuestMarkerManager::cMarkerData::updateDisp")
+    /* stub */
 }
 
 void cQuestMarkerManager::callbackActiveQuest(cQuestEventArg* pArg) {
@@ -670,53 +1001,8 @@ void cQuestMarkerManager::release() {
     mMarkerTask.mLength = 0;
 }
 
-MtObject* cQuestMarkerManager::MyDTI::newInstance() const {
-    return new (16u) cQuestMarkerManager;
-}
-
-const MtDTI& cQuestMarkerManager::cMarkerTask::getDTI() const {
-    return cQuestMarkerManager::cMarkerTask::DTI;
-}
-
-nQuest::QUEST_ID cQuestMarkerManager::cMarkerTask::getTargetQuestId() const {
-    nQuest::QUEST_ID questId = mQuestId;
-    switch (getTargetType()) {
-        case nQuest::MARKER_DISP_TYPE_QUEST_NPC:
-            questId = nQuest::QUEST_ID(getUniqueId());
-            break;
-        case nQuest::MARKER_DISP_TYPE_NPC_UNIT:
-            questId = nQuest::QUEST_ID(getUniqueId());
-            break;
-        case nQuest::MARKER_DISP_TYPE_QUEST_OM:
-            questId = nQuest::QUEST_ID(getUniqueId());
-            break;
-        default:
-            break;
-    }
-    if (questId == nQuest::INVALID_QUEST_ID) {
-        questId = mQuestId;
-    }
-    return questId;
-}
-
-cQuestMarkerManager::cMarkerTask::~cMarkerTask() {
-}
-
-void cQuestMarkerManager::cMarkerTask::createProperty(MtPropertyList& s) {
-}
-
-MtUI* cQuestMarkerManager::cMarkerTask::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-cQuestMarkerManager* cQuestMarkerManager::cMarkerTask::mpParent;
-
-MtObject* cQuestMarkerManager::cMarkerTask::MyDTI::newInstance() const {
-    return new (16u) cMarkerTask;
-}
-
-const MtDTI& cQuestMarkerManager::cQuestSetMarkerInfoBase::getDTI() const {
-    return cQuestMarkerManager::cQuestSetMarkerInfoBase::DTI;
+MtObject* cQuestMarkerManager::cQuestSetMarkerInfoBase::MyDTI::newInstance() const {
+    return new (16u) cQuestMarkerManager::cQuestSetMarkerInfoBase;
 }
 
 cResource* cQuestMarkerManager::cQuestSetMarkerInfoBase::getMarkerInfoForNpc() const {
@@ -736,17 +1022,118 @@ cQuestMarkerManager::cQuestSetMarkerInfoBase::~cQuestSetMarkerInfoBase() {
 void cQuestMarkerManager::cQuestSetMarkerInfoBase::createProperty(MtPropertyList& s) {
 }
 
-MtObject* cQuestMarkerManager::cQuestSetMarkerInfoBase::MyDTI::newInstance() const {
-    return new (16u) cQuestMarkerManager::cQuestSetMarkerInfoBase;
+MtObject* cQuestMarkerManager::cQuestSetMarkerInfoStage::MyDTI::newInstance() const {
+    return new (16u) cQuestMarkerManager::cQuestSetMarkerInfoStage;
 }
 
-const MtDTI& cQuestMarkerManager::cMarkerData::getDTI() const {
-    return cQuestMarkerManager::cMarkerData::DTI;
+cResource* cQuestMarkerManager::cQuestSetMarkerInfoStage::getMarkerInfoForNpc() const {
+    return mpMarkerInfoNpc;
 }
 
-__attribute__((weak)) void cQuestMarkerManager::cMarkerData::updateDisp() {
-    DDON_STUB("cQuestMarkerManager::cMarkerData::updateDisp")
-    /* stub */
+cResource* cQuestMarkerManager::cQuestSetMarkerInfoStage::getMarkerInfoForOm() const {
+    return mpMarkerInfoOm;
+}
+
+void cQuestMarkerManager::cQuestSetMarkerInfoStage::move() {
+    if (mIsFinishedLoading) {
+        return;
+    }
+    if (!sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(getQuestId())) {
+        return;
+    }
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return;
+    }
+    MtString arcName;
+    MtString resId;
+    arcName.format("q%08d", getQuestId().toU32());
+    resId.format("RES_ID_MARKER_ST%04d_NPC", mStageNo);
+    mpMarkerInfoNpc = static_cast<rQuestMarkerInfo*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), resId.ptr(), 0x80, false));
+    resId.format("RES_ID_MARKER_ST%04d_OM", mStageNo);
+    mpMarkerInfoOm = static_cast<rQuestMarkerInfo*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), resId.ptr(), 0x80, false));
+    mIsFinishedLoading = true;
+}
+
+cQuestMarkerManager::cQuestSetMarkerInfoStage::~cQuestSetMarkerInfoStage() {
+    if (mpMarkerInfoNpc != nullptr) {
+        mpMarkerInfoNpc->release();
+        mpMarkerInfoNpc = nullptr;
+    }
+    if (mpMarkerInfoOm == nullptr) {
+        return;
+    }
+    mpMarkerInfoOm->release();
+    mpMarkerInfoOm = nullptr;
+}
+
+void cQuestMarkerManager::cQuestSetMarkerInfoStage::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
+}
+
+MtObject* cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::MyDTI::newInstance() const {
+    return new (16u) cQuestMarkerManager::cQuestSetMarkerInfoFieldArea;
+}
+
+cResource* cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::getMarkerInfoForNpc() const {
+    return mpMarkerInfoNpc;
+}
+
+cResource* cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::getMarkerInfoForOm() const {
+    return mpMarkerInfoOm;
+}
+
+void cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::move() {
+    if (mIsFinishedLoading) {
+        return;
+    }
+    if (!sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(getQuestId())) {
+        return;
+    }
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return;
+    }
+    MtString arcName;
+    MtString resId;
+    arcName.format("q%08d", getQuestId().toU32());
+    resId.format("RES_ID_MARKER_FA%03d_NPC", mFieldAreaId);
+    mpMarkerInfoNpc = static_cast<rFieldAreaMarkerInfo*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), resId.ptr(), 0x80, false));
+    resId.format("RES_ID_MARKER_FA%03d_OM", mFieldAreaId);
+    mpMarkerInfoOm = static_cast<rFieldAreaMarkerInfo*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), resId.ptr(), 0x80, false));
+    mIsFinishedLoading = true;
+}
+
+cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::~cQuestSetMarkerInfoFieldArea() {
+    if (mpMarkerInfoNpc != nullptr) {
+        mpMarkerInfoNpc->release();
+        mpMarkerInfoNpc = nullptr;
+    }
+    if (mpMarkerInfoOm == nullptr) {
+        return;
+    }
+    mpMarkerInfoOm->release();
+    mpMarkerInfoOm = nullptr;
+}
+
+void cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mFieldAreaId", &mFieldAreaId, 0u, 0u);
+}
+
+MtObject* cQuestMarkerManager::cMarkerTask::MyDTI::newInstance() const {
+    return new (16u) cMarkerTask;
+}
+
+cQuestMarkerManager::cMarkerTask::~cMarkerTask() {
+}
+
+void cQuestMarkerManager::cMarkerTask::createProperty(MtPropertyList& s) {
+}
+
+MtUI* cQuestMarkerManager::cMarkerTask::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* cQuestMarkerManager::cMarkerData::MyDTI::newInstance() const {
+    return new (16u) cQuestMarkerManager::cMarkerData;
 }
 
 bool cQuestMarkerManager::cMarkerData::isDispSameStage() {
@@ -773,19 +1160,93 @@ bool cQuestMarkerManager::cMarkerData::isDispSameStage() {
     return true;
 }
 
-__attribute__((weak)) void cQuestMarkerManager::cMarkerData::setup() {
-    DDON_STUB("cQuestMarkerManager::cMarkerData::setup")
-    /* stub */
+bool cQuestMarkerManager::cMarkerData::setupMarkerAtNpcUnit(MtVector3& pos) const {
+    nQuest::QUEST_ID searchQuestId(getTask()->getTargetQuestId());
+    u32 t0 = nLayout::createUniqueIDQuestSet(searchQuestId.nQuest::QUEST_ID::operator unsigned int(), static_cast<s32>(getTask()->getStageNo()), getTask()->getGroupNo(), getTask()->getSetNo());
+    const uBaseModel* pModel = sNpcManager::getInstance()->getLayoutUnit(t0);
+    if (pModel != nullptr) {
+        const MtDTI& t2 = pModel->getDTI();
+        MT_CTSTR v0_1 = uNpc::DTI.mName;
+        for (const MtDTI* v0_0 = &t2;;) {
+            if (v0_1 == v0_0->mName) {
+                pos.x = pModel->mPos.x;
+                pos.y = pModel->mPos.y;
+                pos.z = pModel->mPos.z;
+                pos.pad_ = 0.0f;
+                return true;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    setupMarkerAtQuestNpc(pos);
+    return false;
 }
 
-__attribute__((weak)) void cQuestMarkerManager::cMarkerData::setupSameStage(nQuest::QuestMarkerArray& marker) {
-    DDON_STUB("cQuestMarkerManager::cMarkerData::setupSameStage")
-    /* stub */
+void cQuestMarkerManager::cMarkerData::setupSameStage(nQuest::QuestMarkerArray& marker) {
+    MtVector3 pos(MtVector3::Zero);
+    bool isFailed = false;
+    switch (getTask()->getTargetType()) {
+    case nQuest::MARKER_DISP_TYPE_LAYOUT_NPC:
+    case nQuest::MARKER_DISP_TYPE_MYROOM_PARTERPAWN:
+        isFailed = !setupMarkerAtLayoutNpc(pos); break;
+    case nQuest::MARKER_DISP_TYPE_QUEST_NPC: isFailed = !setupMarkerAtQuestNpc(pos); break;
+    case nQuest::MARKER_DISP_TYPE_NPC_UNIT: isFailed = !setupMarkerAtNpcUnit(pos); break;
+    case nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA:
+    case nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_MAIN:
+    case nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_SUB: isFailed = !setupMarkerAtEnemyEncountArea(pos); break;
+    case nQuest::MARKER_DISP_TYPE_SCENARIO: isFailed = !setupMarkerAtScenario(pos); break;
+    case nQuest::MARKER_DISP_TYPE_QUEST_OM: isFailed = !setupMarkerAtQuestOm(pos); break;
+    case nQuest::MARKER_DISP_TYPE_LAYOUT_OM: isFailed = !setupMarkerAtLayoutOm(pos); break;
+    case nQuest::MARKER_DISP_TYPE_STAGE:
+    case nQuest::MARKER_DISP_TYPE_PRT:
+    case nQuest::MARKER_DISP_TYPE_WHITE_DRAGON:
+    case nQuest::MARKER_DISP_TYPE_QUEST_BOARD:
+    case nQuest::MARKER_DISP_TYPE_WARP_POINT:
+    case nQuest::MARKER_DISP_TYPE_WAREHOUSE:
+    case nQuest::MARKER_DISP_TYPE_MYROOM_RIMSTONE:
+    case nQuest::MARKER_DISP_TYPE_CLAN_QUEST_BOARD:
+    case nQuest::MARKER_DISP_TYPE_PHOTO: setupMarkerAtDirect(pos); break;
+    default: break;
+    }
+    nQuest::cQuestMarker* pMarker = new (16u) nQuest::cQuestMarker();
+    if (pMarker) {
+        if (isFailed) {
+            pMarker->setActive(false);
+        }
+        marker.add(pMarker);
+        pMarker->setActive(true);
+        pMarker->setQuestId(getTask()->getQuestId());
+        pMarker->setScheduleId(getTask()->getScheduleId());
+        pMarker->setTargetType(getTask()->getTargetType());
+        pMarker->setIsOrder(getTask()->isOrder());
+        pMarker->setStageNo(getTask()->getStageNo());
+        pMarker->setGroupNo(getTask()->getGroupNo());
+        pMarker->setPosition(pos);
+        pMarker->setQuestType(getTask()->getQuestType());
+        cMarkerTask::getManager()->mSetupMapGroupNo.add(this);
+    }
 }
 
-__attribute__((weak)) void cQuestMarkerManager::cMarkerData::setupOtherStage(nQuest::QuestMarkerArray& marker, u32 goalStage) const {
-    DDON_STUB("cQuestMarkerManager::cMarkerData::setupOtherStage")
-    /* stub */
+void cQuestMarkerManager::cMarkerData::setupOtherStage(nQuest::QuestMarkerArray& marker, u32 goalStage) const {
+    nQuest::cQuestMarker* pMarker = new (16u) nQuest::cQuestMarker;
+    if (pMarker == nullptr) {
+        return;
+    }
+    pMarker->setPosition(MtVector3::Zero);
+    pMarker->setQuestType(getTask()->getQuestType());
+    pMarker->setActive(true);
+    pMarker->setQuestId(getTask()->getQuestId());
+    pMarker->setScheduleId(getTask()->getScheduleId());
+    pMarker->setTargetType(getTask()->getTargetType());
+    pMarker->setIsOrder(getTask()->isOrder());
+    pMarker->setStageNo(goalStage);
+    pMarker->setMapGroupNo(getTask()->getMapGroupNo());
+    marker.add(pMarker);
 }
 
 bool cQuestMarkerManager::cMarkerData::setupMarkerAtLayoutNpc(MtVector3& pos) const {
@@ -870,33 +1331,6 @@ __attribute__((weak)) bool cQuestMarkerManager::cMarkerData::setupMarkerAtQuestN
     return {};
 }
 
-bool cQuestMarkerManager::cMarkerData::setupMarkerAtNpcUnit(MtVector3& pos) const {
-    nQuest::QUEST_ID searchQuestId(getTask()->getTargetQuestId());
-    u32 t0 = nLayout::createUniqueIDQuestSet(searchQuestId.nQuest::QUEST_ID::operator unsigned int(), static_cast<s32>(getTask()->getStageNo()), getTask()->getGroupNo(), getTask()->getSetNo());
-    const uBaseModel* pModel = sNpcManager::getInstance()->getLayoutUnit(t0);
-    if (pModel != nullptr) {
-        const MtDTI& t2 = pModel->getDTI();
-        MT_CTSTR v0_1 = uNpc::DTI.mName;
-        for (const MtDTI* v0_0 = &t2;;) {
-            if (v0_1 == v0_0->mName) {
-                pos.x = pModel->mPos.x;
-                pos.y = pModel->mPos.y;
-                pos.z = pModel->mPos.z;
-                pos.pad_ = 0.0f;
-                return true;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    setupMarkerAtQuestNpc(pos);
-    return false;
-}
-
 bool cQuestMarkerManager::cMarkerData::setupMarkerAtEnemyEncountArea(MtVector3& pos) const {
     const cResource* pInfo = nullptr;
     switch (getDataType()) {
@@ -974,9 +1408,81 @@ bool cQuestMarkerManager::cMarkerData::setupMarkerAtEnemyEncountArea(MtVector3& 
     return false;
 }
 
-__attribute__((weak)) bool cQuestMarkerManager::cMarkerData::setupMarkerAtScenario(MtVector3& pos) const {
-    DDON_STUB("cQuestMarkerManager::cMarkerData::setupMarkerAtScenario")
-    return {};
+bool cQuestMarkerManager::cMarkerData::setupMarkerAtScenario(MtVector3& pos) const {
+    const cResource* pInfo = nullptr;
+    switch (getDataType()) {
+    case DATA_TYPE_MINIMAP:
+        pInfo = sMarker::getInstance()->getStageMarkerInfo(rQuestMarkerInfo::RES_TYPE_SCE_HIT);
+        break;
+    case DATA_TYPE_MAP:
+        pInfo = sMarker::getInstance()->getFieldAreaMarkerInfo(rQuestMarkerInfo::RES_TYPE_SCE_HIT);
+        break;
+    default:
+        break;
+    }
+    if (pInfo == nullptr) {
+        return false;
+    }
+    u32 num;
+    switch (getDataType()) {
+    case DATA_TYPE_MINIMAP:
+        num = static_cast<const rQuestMarkerInfo*>(pInfo)->mInfoList.length();
+        break;
+    case DATA_TYPE_MAP:
+        num = static_cast<const rFieldAreaMarkerInfo*>(pInfo)->getMarkerInfoList().length();
+        break;
+    default:
+        num = 0;
+        break;
+    }
+    const u32 nodeNum = num;
+    for (u32 i = 0; i < nodeNum; i++) {
+        u32 stageNo;
+        switch (getDataType()) {
+        case DATA_TYPE_MINIMAP:
+            stageNo = static_cast<const rQuestMarkerInfo*>(pInfo)->mStageNo;
+            break;
+        case DATA_TYPE_MAP:
+            stageNo = static_cast<const rFieldAreaMarkerInfo*>(pInfo)->getMarkerInfoList()[i]->mStageNo;
+            break;
+        default:
+            stageNo = 0;
+            break;
+        }
+        if (stageNo != getTask()->getStageNo()) {
+            continue;
+        }
+        u32 uniqueId;
+        switch (getDataType()) {
+        case DATA_TYPE_MINIMAP:
+            uniqueId = static_cast<const rQuestMarkerInfo*>(pInfo)->mInfoList[i]->mUniqueId;
+            break;
+        case DATA_TYPE_MAP:
+            uniqueId = static_cast<const rFieldAreaMarkerInfo*>(pInfo)->getMarkerInfoList()[i]->mUniqueId;
+            break;
+        default:
+            uniqueId = 0;
+            break;
+        }
+        if (uniqueId != getTask()->getUniqueId()) {
+            continue;
+        }
+        const MtVector3* pPos;
+        switch (getDataType()) {
+        case DATA_TYPE_MINIMAP:
+            pPos = &static_cast<const rQuestMarkerInfo*>(pInfo)->mInfoList[i]->mPos;
+            break;
+        case DATA_TYPE_MAP:
+            pPos = &static_cast<const rFieldAreaMarkerInfo*>(pInfo)->getMarkerInfoList()[i]->mPos;
+            break;
+        default:
+            pPos = &MtVector3::Zero;
+            break;
+        }
+        pos = *pPos;
+        return true;
+    }
+    return false;
 }
 
 __attribute__((weak)) bool cQuestMarkerManager::cMarkerData::setupMarkerAtQuestOm(MtVector3& pos) const {
@@ -984,9 +1490,96 @@ __attribute__((weak)) bool cQuestMarkerManager::cMarkerData::setupMarkerAtQuestO
     return {};
 }
 
-__attribute__((weak)) bool cQuestMarkerManager::cMarkerData::setupMarkerAtLayoutOm(MtVector3& pos) const {
-    DDON_STUB("cQuestMarkerManager::cMarkerData::setupMarkerAtLayoutOm")
-    return {};
+bool cQuestMarkerManager::cMarkerData::setupMarkerAtLayoutOm(MtVector3& pos) const {
+    const cResource* pInfo = nullptr;
+    switch (getDataType()) {
+    case DATA_TYPE_MINIMAP:
+        pInfo = sMarker::getInstance()->getStageMarkerInfo(rQuestMarkerInfo::RES_TYPE_OM);
+        break;
+    case DATA_TYPE_MAP:
+        pInfo = sMarker::getInstance()->getFieldAreaMarkerInfo(rQuestMarkerInfo::RES_TYPE_OM);
+        break;
+    default:
+        break;
+    }
+    if (pInfo == nullptr) {
+        return false;
+    }
+    u32 num;
+    switch (getDataType()) {
+    case DATA_TYPE_MINIMAP:
+        num = static_cast<const rQuestMarkerInfo*>(pInfo)->mInfoList.length();
+        break;
+    case DATA_TYPE_MAP:
+        num = static_cast<const rFieldAreaMarkerInfo*>(pInfo)->getMarkerInfoList().length();
+        break;
+    default:
+        num = 0;
+        break;
+    }
+    const u32 nodeNum = num;
+    for (u32 i = 0; i < nodeNum; i++) {
+        u32 stageNo;
+        switch (getDataType()) {
+        case DATA_TYPE_MINIMAP:
+            stageNo = static_cast<const rQuestMarkerInfo*>(pInfo)->mStageNo;
+            break;
+        case DATA_TYPE_MAP:
+            stageNo = static_cast<const rFieldAreaMarkerInfo*>(pInfo)->getMarkerInfoList()[i]->mStageNo;
+            break;
+        default:
+            stageNo = 0;
+            break;
+        }
+        if (stageNo != getTask()->getStageNo()) {
+            continue;
+        }
+        u32 groupNo;
+        switch (getDataType()) {
+        case DATA_TYPE_MINIMAP:
+            groupNo = static_cast<const rQuestMarkerInfo*>(pInfo)->mInfoList[i]->mGroupNo;
+            break;
+        case DATA_TYPE_MAP:
+            groupNo = static_cast<const rFieldAreaMarkerInfo*>(pInfo)->getMarkerInfoList()[i]->mGroupNo;
+            break;
+        default:
+            groupNo = 0;
+            break;
+        }
+        if (groupNo != getTask()->getGroupNo()) {
+            continue;
+        }
+        u32 setNo;
+        switch (getDataType()) {
+        case DATA_TYPE_MINIMAP:
+            setNo = static_cast<const rQuestMarkerInfo*>(pInfo)->mInfoList[i]->mUniqueId;
+            break;
+        case DATA_TYPE_MAP:
+            setNo = static_cast<const rFieldAreaMarkerInfo*>(pInfo)->getMarkerInfoList()[i]->mUniqueId;
+            break;
+        default:
+            setNo = 0;
+            break;
+        }
+        if (setNo != getTask()->getSetNo()) {
+            continue;
+        }
+        const MtVector3* pPos;
+        switch (getDataType()) {
+        case DATA_TYPE_MINIMAP:
+            pPos = &static_cast<const rQuestMarkerInfo*>(pInfo)->mInfoList[i]->mPos;
+            break;
+        case DATA_TYPE_MAP:
+            pPos = &static_cast<const rFieldAreaMarkerInfo*>(pInfo)->getMarkerInfoList()[i]->mPos;
+            break;
+        default:
+            pPos = &MtVector3::Zero;
+            break;
+        }
+        pos = *pPos;
+        return true;
+    }
+    return false;
 }
 
 cQuestMarkerManager::cMarkerData::~cMarkerData() {
@@ -1021,87 +1614,28 @@ cQuestMarkerManager::cMarkerData::~cMarkerData() {
 void cQuestMarkerManager::cMarkerData::createProperty(MtPropertyList& s) {
 }
 
-MtObject* cQuestMarkerManager::cMarkerData::MyDTI::newInstance() const {
-    return new (16u) cQuestMarkerManager::cMarkerData;
+const MtDTI& cQuestMarkerManager::cQuestSetMarkerInfoBase::getDTI() const {
+    return cQuestMarkerManager::cQuestSetMarkerInfoBase::DTI;
+}
+
+const MtDTI& cQuestMarkerManager::cMarkerData::getDTI() const {
+    return cQuestMarkerManager::cMarkerData::DTI;
+}
+
+const MtDTI& cQuestMarkerManager::getDTI() const {
+    return cQuestMarkerManager::DTI;
 }
 
 const MtDTI& cQuestMarkerManager::cQuestSetMarkerInfoStage::getDTI() const {
     return cQuestMarkerManager::cQuestSetMarkerInfoStage::DTI;
 }
 
-cResource* cQuestMarkerManager::cQuestSetMarkerInfoStage::getMarkerInfoForNpc() const {
-    return mpMarkerInfoNpc;
-}
-
-cResource* cQuestMarkerManager::cQuestSetMarkerInfoStage::getMarkerInfoForOm() const {
-    return mpMarkerInfoOm;
-}
-
-__attribute__((weak)) void cQuestMarkerManager::cQuestSetMarkerInfoStage::move() {
-    DDON_STUB("cQuestMarkerManager::cQuestSetMarkerInfoStage::move")
-    /* stub */
-}
-
-cQuestMarkerManager::cQuestSetMarkerInfoStage::~cQuestSetMarkerInfoStage() {
-    if (mpMarkerInfoNpc != nullptr) {
-        mpMarkerInfoNpc->release();
-        mpMarkerInfoNpc = nullptr;
-    }
-    if (mpMarkerInfoOm == nullptr) {
-        return;
-    }
-    mpMarkerInfoOm->release();
-    mpMarkerInfoOm = nullptr;
-}
-
-void cQuestMarkerManager::cQuestSetMarkerInfoStage::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
-}
-
-MtObject* cQuestMarkerManager::cQuestSetMarkerInfoStage::MyDTI::newInstance() const {
-    return new (16u) cQuestMarkerManager::cQuestSetMarkerInfoStage;
-}
-
 const MtDTI& cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::getDTI() const {
     return cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::DTI;
 }
 
-cResource* cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::getMarkerInfoForNpc() const {
-    return mpMarkerInfoNpc;
-}
-
-cResource* cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::getMarkerInfoForOm() const {
-    return mpMarkerInfoOm;
-}
-
-__attribute__((weak)) void cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::move() {
-    DDON_STUB("cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::move")
-    /* stub */
-}
-
-cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::~cQuestSetMarkerInfoFieldArea() {
-    if (mpMarkerInfoNpc != nullptr) {
-        mpMarkerInfoNpc->release();
-        mpMarkerInfoNpc = nullptr;
-    }
-    if (mpMarkerInfoOm == nullptr) {
-        return;
-    }
-    mpMarkerInfoOm->release();
-    mpMarkerInfoOm = nullptr;
-}
-
-void cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mFieldAreaId", &mFieldAreaId, 0u, 0u);
-}
-
-MtObject* cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::MyDTI::newInstance() const {
-    return new (16u) cQuestMarkerManager::cQuestSetMarkerInfoFieldArea;
-}
-
-__attribute__((weak)) bool sortMarkerData(const cQuestMarkerManager::cMarkerData* pDataA, const cQuestMarkerManager::cMarkerData* pDataB, u32 param) {
-    DDON_STUB("sortMarkerData")
-    return {};
+const MtDTI& cQuestMarkerManager::cMarkerTask::getDTI() const {
+    return cQuestMarkerManager::cMarkerTask::DTI;
 }
 
 inline cQuestMarkerManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1128,11 +1662,20 @@ inline cQuestMarkerManager::cMarkerData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 cQuestMarkerManager::cMarkerData::MyDTI cQuestMarkerManager::cMarkerData::DTI("cQuestMarkerManager::cMarkerData", &::MtObject::DTI, 56ul, 0u, 0u);
 
-template MtTypedArray<cQuestMarkerManager::cMarkerData>::~MtTypedArray();
+inline s32 cQuestMarkerManager::cMarkerTask::getMapGroupNo() const {
+    return mMapGroupNo;
+}
 
-template MtTypedArray<cQuestMarkerManager::cMarkerTask>::~MtTypedArray();
+inline const MtVector3& cQuestMarkerManager::cMarkerTask::getPos() const {
+    // unproven
+    return mPos;
+}
+
+template MtTypedArray<nQuest::cQuestMarker>::~MtTypedArray();
+
+template MtTypedArray<cQuestMarkerManager::cMarkerData>::~MtTypedArray();
 
 template MtTypedArray<cQuestMarkerManager::cQuestSetMarkerInfoBase>::~MtTypedArray();
 
-template MtTypedArray<nQuest::cQuestMarker>::~MtTypedArray();
+template MtTypedArray<cQuestMarkerManager::cMarkerTask>::~MtTypedArray();
 

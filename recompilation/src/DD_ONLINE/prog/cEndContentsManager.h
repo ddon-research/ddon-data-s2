@@ -263,10 +263,60 @@ inline u32 cEndContentsManager::cEndContentsGroupInfo::getEntryNpcId() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetSessionManager.h"
+#include "cQuestSvRequestManager.h"
 #include "cQuestTask.h"
+
+inline void cEndContentsManager::getClearTimeStr(MtString& rStr) {
+    u32 tmpClearTime = sQuestManagerExt::getInstance()->getEndContentsClearTimeU32();
+    if (tmpClearTime != 0) {
+        const u32 ms = (tmpClearTime % 1000) / 10;
+        const u32 s = (tmpClearTime / 1000) % 60;
+        const u32 m = tmpClearTime / 60000;
+        rStr.format("%02d'%02d''%02d", m, s, ms);
+    }
+}
+
+inline u8 cEndContentsManager::getRno1() const {
+    return mRno1;
+}
 
 inline bool cEndContentsManager::isFinish() const {
     return this->mIsClear || this->mIsInterrupt || this->mIsFailed || this->mIsExit;
+}
+
+inline void cEndContentsManager::moveEndContentsClear() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+        cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqEndContentsPlayEnd::DTI);
+        if (pReq != nullptr) {
+            pReq->setFromClass(this);
+        }
+    }
+    setRno0(R0_END);
+}
+
+inline void cEndContentsManager::moveEndContentsInitialize() {
+    resetFlag();
+    mIsStart = true;
+    mIsLeader = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader();
+    sNetworkExt* pNet = static_cast<sNetworkExt*>(sNetwork::getInstance());
+    pNet->setLeaveOnTheWayTimer(0.0f);
+    pNet->setLeaveOnTheWayBusy(false);
+    pNet->setLeaveOnTheWayAnswer(false);
+    setRno0(mNextR0, mNextR1);
+}
+
+inline void cEndContentsManager::moveEndContentsInterrupt() {
+    if (mpMainTask != nullptr) {
+        mpMainTask->forceDelete();
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+        cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqEndContentsPlayEnd::DTI);
+        if (pReq != nullptr) {
+            pReq->setFromClass(this);
+        }
+    }
+    setRno0(R0_END);
 }
 
 inline void cEndContentsManager::resetFlag() {
@@ -287,6 +337,15 @@ inline void cEndContentsManager::setQuestId(u32 id) {
 inline void cEndContentsManager::setRno0(u8 r0) {
     mRno0 = r0;
     mRno1 = 0u;
+}
+
+inline void cEndContentsManager::setRno0(u8 r0, u8 r1) {
+    mRno0 = r0;
+    mRno1 = r1;
+}
+
+inline void cEndContentsManager::setRno1(u8 r1) {
+    mRno1 = r1;
 }
 
 inline void cEndContentsManager::setScheduleId(u32 id) {

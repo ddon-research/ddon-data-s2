@@ -21,8 +21,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEditParam::getDTI() const {
-    return cEditParam::DTI;
+inline cEditParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEditParam::MyDTI cEditParam::DTI("cEditParam", &::MtObject::DTI, 2128ul, 0u, 0u);
+
+inline cEditUserData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEditUserData::MyDTI cEditUserData::DTI("cEditUserData", &::cEditParam::DTI, 2128ul, 0u, 0u);
+
+inline cEditValue::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEditValue::MyDTI cEditValue::DTI("cEditValue", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cEditParam::MyDTI::newInstance() const {
+    return new (16u) cEditParam;
 }
 
 void* cEditParam::operator new(size_t sz, u32 align) {
@@ -1522,16 +1534,8 @@ void cEditParam::resetCharacterEdit() {
     }
 }
 
-inline cEditParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEditParam::MyDTI cEditParam::DTI("cEditParam", &::MtObject::DTI, 2128ul, 0u, 0u);
-
-MtObject* cEditParam::MyDTI::newInstance() const {
-    return new (16u) cEditParam;
-}
-
-const MtDTI& cEditUserData::getDTI() const {
-    return cEditUserData::DTI;
+MtObject* cEditUserData::MyDTI::newInstance() const {
+    return new (16u) cEditUserData;
 }
 
 void cEditUserData::createProperty(MtPropertyList& s) {
@@ -1601,16 +1605,8 @@ void cEditUserData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "VoicePitch", &mVoicePitch, 0u, 0u);
 }
 
-inline cEditUserData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEditUserData::MyDTI cEditUserData::DTI("cEditUserData", &::cEditParam::DTI, 2128ul, 0u, 0u);
-
-MtObject* cEditUserData::MyDTI::newInstance() const {
-    return new (16u) cEditUserData;
-}
-
-const MtDTI& cEditValue::getDTI() const {
-    return cEditValue::DTI;
+MtObject* cEditValue::MyDTI::newInstance() const {
+    return new (16u) cEditValue;
 }
 
 void cEditValue::createProperty(MtPropertyList& s) {
@@ -1632,11 +1628,15 @@ void cEditValue::mergeOnSlider() {
     }
 }
 
-inline cEditValue::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cEditValue::getDTI() const {
+    return cEditValue::DTI;
+}
 
-cEditValue::MyDTI cEditValue::DTI("cEditValue", &::MtObject::DTI, 32ul, 0u, 0u);
+const MtDTI& cEditUserData::getDTI() const {
+    return cEditUserData::DTI;
+}
 
-MtObject* cEditValue::MyDTI::newInstance() const {
-    return new (16u) cEditValue;
+const MtDTI& cEditParam::getDTI() const {
+    return cEditParam::DTI;
 }
 

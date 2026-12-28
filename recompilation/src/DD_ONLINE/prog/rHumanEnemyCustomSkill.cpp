@@ -9,20 +9,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cHumanEnemyCustomSkill::getDTI() const {
-    return cHumanEnemyCustomSkill::DTI;
-}
-
 inline cHumanEnemyCustomSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cHumanEnemyCustomSkill::MyDTI cHumanEnemyCustomSkill::DTI("cHumanEnemyCustomSkill", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rHumanEnemyCustomSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rHumanEnemyCustomSkill::MyDTI rHumanEnemyCustomSkill::DTI("rHumanEnemyCustomSkill", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cHumanEnemyCustomSkill::MyDTI::newInstance() const {
     return new (16u) cHumanEnemyCustomSkill;
 }
 
-const MtDTI& rHumanEnemyCustomSkill::getDTI() const {
-    return rHumanEnemyCustomSkill::DTI;
+MtObject* rHumanEnemyCustomSkill::MyDTI::newInstance() const {
+    return new (16u) rHumanEnemyCustomSkill;
 }
 
 bool rHumanEnemyCustomSkill::loadData(MtDataReader& r, cHumanEnemyCustomSkill* pData) {
@@ -38,6 +38,10 @@ bool rHumanEnemyCustomSkill::loadData(MtDataReader& r, cHumanEnemyCustomSkill* p
     return true;
 }
 
+const MtDTI& rHumanEnemyCustomSkill::getDTI() const {
+    return rHumanEnemyCustomSkill::DTI;
+}
+
 MT_CTSTR rHumanEnemyCustomSkill::getExt() const {
     return "hmcs";
 }
@@ -46,12 +50,8 @@ u32 rHumanEnemyCustomSkill::getDataVersion() const {
     return 3;
 }
 
-inline rHumanEnemyCustomSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rHumanEnemyCustomSkill::MyDTI rHumanEnemyCustomSkill::DTI("rHumanEnemyCustomSkill", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rHumanEnemyCustomSkill::MyDTI::newInstance() const {
-    return new (16u) rHumanEnemyCustomSkill;
+const MtDTI& cHumanEnemyCustomSkill::getDTI() const {
+    return cHumanEnemyCustomSkill::DTI;
 }
 
 template cHumanEnemyCustomSkill* rTbl2<cHumanEnemyCustomSkill>::getData(unsigned int);

@@ -30,87 +30,20 @@
 #define DDON_STUB(name)
 #endif
 
-cContextCharacter::~cContextCharacter() {
-    // Approximate from the ELF
-    if (mDamageMsgArray.mLength != 0) {
-        u32 v0_0 = mDamageMsgArray.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mDamageMsgArray.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mDamageMsgArray.mpArray[i0_3];
-                v1_0 = mDamageMsgArray.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mDamageMsgArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDamageMsgArray.mpArray));
-    }
-    mDamageMsgArray.mpArray = nullptr;
-    mDamageMsgArray.mBufsiz = 0;
-    mDamageMsgArray.mLength = 0;
-    if (mServerDamageMsgArray.mLength != 0) {
-        u32 v3_0 = mServerDamageMsgArray.mLength;
-        unsigned int i3_3 = 0;
-        u32 v4_0;
-        for (;;) {
-            if (mServerDamageMsgArray.mpArray[i3_3] == nullptr) {
-                v4_0 = v3_0;
-            } else {
-                delete mServerDamageMsgArray.mpArray[i3_3];
-                v4_0 = mServerDamageMsgArray.mLength;
-            }
-            if ((i3_3 + 1u) < v4_0) {
-                v3_0 = v4_0;
-                i3_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mServerDamageMsgArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerDamageMsgArray.mpArray));
-    }
-    mServerDamageMsgArray.mpArray = nullptr;
-    mServerDamageMsgArray.mBufsiz = 0;
-    mServerDamageMsgArray.mLength = 0;
-    if (mShlStickInfoArray.mLength != 0) {
-        u32 v6_0 = mShlStickInfoArray.mLength;
-        unsigned int i6_3 = 0;
-        u32 v7_0;
-        for (;;) {
-            if (mShlStickInfoArray.mpArray[i6_3] == nullptr) {
-                v7_0 = v6_0;
-            } else {
-                delete mShlStickInfoArray.mpArray[i6_3];
-                v7_0 = mShlStickInfoArray.mLength;
-            }
-            if ((i6_3 + 1u) < v7_0) {
-                v6_0 = v7_0;
-                i6_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mShlStickInfoArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mShlStickInfoArray.mpArray));
-    }
-    mShlStickInfoArray.mpArray = nullptr;
-    mShlStickInfoArray.mBufsiz = 0;
-    mShlStickInfoArray.mLength = 0;
+inline cContext::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cContext::MyDTI cContext::DTI("cContext", &::MtObject::DTI, 32ul, 0u, 1u);
+
+inline cContextCharacter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cContextCharacter::MyDTI cContextCharacter::DTI("cContextCharacter", &::cContext::DTI, 2240ul, 0x50000000u, 0u);
+
+MtObject* cContext::MyDTI::newInstance() const {
+    return nullptr;
 }
 
-const MtDTI& cContext::getDTI() const {
-    return cContext::DTI;
+MtObject* cContextCharacter::MyDTI::newInstance() const {
+    return new (16u) cContextCharacter;
 }
 
 cContext::cContext() {
@@ -129,110 +62,6 @@ MtUI* cContext::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cContext::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cContext::MyDTI cContext::DTI("cContext", &::MtObject::DTI, 32ul, 0u, 1u);
-
-MtObject* cContext::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-const MtDTI& cContextCharacter::getDTI() const {
-    return cContextCharacter::DTI;
-}
-
-cContextCharacter::cContextCharacter() {
-    mPosReceiveTime = 0;
-    mPosReceiveInterval = -1;
-    mIsReqAction = 0u;
-    mAttackParamUIDForDmVec = 0u;
-    mIsSlaveDamaged = false;
-    mIsServerDamaged = false;
-    mAttackerUID = 0u;
-    mDamage = 0.0f;
-    mShlOwnerID = 0u;
-    mDfdCollNodeUID = 0u;
-    mAttackParamUID = 0u;
-    mDamageDir = MtVector3::Zero;
-    mCatchResult = 0u;
-    mIsCatchHit = false;
-    mIsCaughtResult = false;
-    mDamageDir.pad_ = 0.0f;
-    mAttackAttr = 0u;
-    mCatchHitPos = MtVector3::Zero;
-    mIsOmReleaseThrow = false;
-    mIsOmReleasePut = false;
-    mOmReleasePos.x = 0.0f;
-    mOmReleasePos.y = 0.0f;
-    mOmReleasePos.z = 0.0f;
-    mOmReleaseAngle = 0.0f;
-    mOmReleaseQuat = MtQuaternion::Identity;
-    mIsInstantDead = false;
-    mShlDelete = 0u;
-    mShlShotReceiveNum = 0u;
-    mIsShotReqNoAct = false;
-    for (u32 i = 0; i < 8; i++) {
-        mShlNetSts[i] = 0u;
-        mShlTargetUId[i] = 0u;
-        mShlUniqueId[i] = 0u;
-        mShlGroup[i] = -1;
-        mShlIndex[i] = -1;
-        mShlPos[i].x = 0.0f;
-        mShlPos[i].y = 0.0f;
-        mShlPos[i].z = 0.0f;
-        mShlTarget[i].x = 0.0f;
-        mShlTarget[i].y = 0.0f;
-        mShlTarget[i].z = 0.0f;
-        mShlDir[i] = MtVector3::Zero;
-        mIsShlReqSlave[i] = false;
-        mShlLockOnId[i] = 0u;
-    }
-    mIsStickCreateControl = false;
-    mStickShlIndex = 0u;
-    mStickJointNo = 0u;
-    mStickShlGroup = 0u;
-    mStickUniqueId = 0u;
-    mStickJointOffset = MtVector3::Zero;
-    mStickDirection = MtVector3::Zero;
-    mShlSlaveKillSyncSts = 0u;
-    mIsShlKillSync = false;
-    mIsShlSlaveKill = false;
-    mPower = 0.0f;
-    mDefenceWepPhys = 0.0f;
-    mDefenceWepMagic = 0.0f;
-    mDefenceBasePhys = 0.0f;
-    mDefenceBaseMagic = 0.0f;
-    mAttackWepPhys = 0.0f;
-    mAttackWepMagic = 0.0f;
-    mAttackBasePhys = 0.0f;
-    mAttackBaseMagic = 0.0f;
-    mWeight = 10.0f;
-    mGuardDefenceBase = 0.0f;
-    mGuardDefenceWep = 0.0f;
-    mShakeBase = 0.0f;
-    mGuardAttackBase = 0.0f;
-    mDownBase = 0.0f;
-    mDownWep = 0.0f;
-    mShrinkWep = 0.0f;
-    mBlowWep = 0.0f;
-    mWeaponType = 1u;
-    mWeaponTypeSe = 0xffffffffu;
-    mBodySize = 1u;
-    mDamageMsgArray.setAutoDelete(true);
-    mDamageMsgArray.deleteAll(true);
-    mServerDamageMsgArray.setAutoDelete(true);
-    mServerDamageMsgArray.deleteAll(true);
-    mShlStickInfoArray.setAutoDelete(true);
-    mShlStickInfoArray.deleteAll(true);
-    mIsSendCorePointSlaveMsg = false;
-    mISendHolyAbsorpMsg = false;
-    mISendSoulAbsorpMsg = false;
-    mIsSendShlRequestMsg = false;
-    mBowNetUpdateFlag = 0u;
-    mMoveBowRadian = 0.0f;
-    mBowNetAimPos = MtVector3::AxisZ;
-}
-
 void cContextCharacter::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "行動リクエスト", &mIsReqAction, 1u, 0u);
 }
@@ -241,55 +70,34 @@ MtUI* cContextCharacter::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-const cDamageMsg* cContextCharacter::getServerDamageMsgTop() const {
-    if (mServerDamageMsgArray.mLength != 0) {
-        return static_cast<const cDamageMsg*>(*mServerDamageMsgArray.mpArray);
-    } else {
-        return nullptr;
+void cContextCharacter::copySendData(cContextInstance* pInst) {
+    cContextInterface inter;
+    inter.setContextCharacter(this);
+    inter.setContextInstance(pInst);
+    mSendDataBuff.mNetPos = inter.getNetRealPos();
+    mSendDataBuff.mMoveSpeed = inter.getMoveSpeed();
+    mSendDataBuff.mMoveAngle = inter.getMoveAngle();
+    mSendDataBuff.mNetDir = inter.getNetDir();
+    for (u32 i = 0; i < 8; i++) {
+        mSendDataBuff.mActNo[i] = inter.getActNo(i);
     }
-}
-
-void cContextCharacter::eraseServerDamageMsgTop() {
-    u32 length = mServerDamageMsgArray.length();
-    if (length == 0) {
-        return;
+    mSendDataBuff.mActReqPrio = inter.getActReqPrio();
+    mSendDataBuff.mActAtkAdjustUniqueId = inter.getActAtkAdjustUniqueId();
+    mSendDataBuff.mActFreeWork = inter.getActFreeWork();
+    for (u32 i = 0; i < 10; i++) {
+        mSendDataBuff.mHp[i] = inter.getHp(i);
     }
-    mServerDamageMsgArray.erase(0);
-}
-
-__attribute__((weak)) void cContextCharacter::addServerDamageMsg(const cDamageMsg* pSrc) {
-    DDON_STUB("cContextCharacter::addServerDamageMsg")
-    /* stub */
-}
-
-const cDamageMsg* cContextCharacter::getDamageMsgTop() const {
-    if (mDamageMsgArray.mLength != 0) {
-        return static_cast<const cDamageMsg*>(*mDamageMsgArray.mpArray);
-    } else {
-        return nullptr;
+    mSendDataBuff.mHpWhite = inter.getHpWhite();
+    mSendDataBuff.mCustomWork = inter.getCustomWork();
+    mSendDataBuff.mCustomWork = inter.getCustomWork();
+    mSendDataBuff.mOcdActiveMsgNum = inter.getOcdActiveMsgNum();
+    for (u32 i = 0; i < mSendDataBuff.mOcdActiveMsgNum; i++) {
+        mSendDataBuff.mOcdActiveMsgArray[i].copy(inter.getOcdActiveMsg(i));
     }
-}
-
-void cContextCharacter::eraseDamageMsgTop() {
-    u32 length = mDamageMsgArray.length();
-    if (length == 0) {
-        return;
-    }
-    mDamageMsgArray.erase(0);
-}
-
-__attribute__((weak)) void cContextCharacter::addDamageMsg(const cDamageMsg* pSrc) {
-    DDON_STUB("cContextCharacter::addDamageMsg")
-    /* stub */
-}
-
-MtVector3 cContextCharacter::getOmReleasePos() const {
-    return sWorldOffset::getInstance()->getOffsetNetPos(mOmReleasePos);
-}
-
-void cContextCharacter::setOmReleasePos(const MtVector3& pos) {
-    nNetMsgData::stNetPos frame56(sWorldOffset::getInstance()->getRealNetPos(pos));
-    mOmReleasePos = frame56;
+    mSendDataBuff.mTargetUid = inter.getTargetUid();
+    mSendDataBuff.mTargetPos = inter.getTargetPos();
+    mSendDataBuff.mShakeEndurance = inter.getShakeEndurance();
+    mSendDataBuff.mRageShrinkEndurance = inter.getRageShrinkEndurance();
 }
 
 MtVector3 cContextCharacter::getShlPos(u32 index) const {
@@ -355,6 +163,62 @@ void cContextCharacter::pushBowPeriodNetData(const nHumanBow::stNetData& d) {
     mBowNetDataPeriod = d;
 }
 
+void cContextCharacter::addServerDamageMsg(const cDamageMsg* pSrc) {
+    if (pSrc == nullptr) {
+        return;
+    }
+    cDamageMsg* pMsg = new (16u) cDamageMsg;
+    if (pMsg == nullptr) {
+        return;
+    }
+    pMsg->copy(*pSrc);
+    mServerDamageMsgArray.add(pMsg);
+}
+
+const cDamageMsg* cContextCharacter::getServerDamageMsgTop() const {
+    if (mServerDamageMsgArray.mLength != 0) {
+        return static_cast<const cDamageMsg*>(*mServerDamageMsgArray.mpArray);
+    } else {
+        return nullptr;
+    }
+}
+
+void cContextCharacter::eraseServerDamageMsgTop() {
+    u32 length = mServerDamageMsgArray.length();
+    if (length == 0) {
+        return;
+    }
+    mServerDamageMsgArray.erase(0);
+}
+
+void cContextCharacter::addDamageMsg(const cDamageMsg* pSrc) {
+    if (pSrc == nullptr) {
+        return;
+    }
+    cDamageMsg* pMsg = new (16u) cDamageMsg;
+    if (pMsg == nullptr) {
+        return;
+    }
+    pMsg->copy(*pSrc);
+    mDamageMsgArray.add(pMsg);
+}
+
+const cDamageMsg* cContextCharacter::getDamageMsgTop() const {
+    if (mDamageMsgArray.mLength != 0) {
+        return static_cast<const cDamageMsg*>(*mDamageMsgArray.mpArray);
+    } else {
+        return nullptr;
+    }
+}
+
+void cContextCharacter::eraseDamageMsgTop() {
+    u32 length = mDamageMsgArray.length();
+    if (length == 0) {
+        return;
+    }
+    mDamageMsgArray.erase(0);
+}
+
 void cContextCharacter::addCorePointSlaveMsg(const nRegionStatus::stCorePointSlaveMsg& src) {
     u16 v0_3 = src.mRegionCorePointID;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; i0_1 = i0_1 + 1u) {
@@ -405,28 +269,22 @@ void cContextCharacter::clearCorePointSlaveMsgAll() {
     mCorePointSlaveMsg[7].mIsStandby = false;
 }
 
-void cContextCharacter::clearCorePointSlaveMsgTop() {
-    // Approximate from the ELF
-    bool* v0_0 = &mCorePointSlaveMsg[0].mIsStandby;
-    for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 6, i0_1 = i0_1 + 1u) {
-        if (*v0_0) {
-            mCorePointSlaveMsg[i0_1].mRegionCorePointID = 0;
-            mCorePointSlaveMsg[i0_1].mActiveTimer = 0;
-            *v0_0 = false;
-            return;
-        }
-    }
-}
-
 const nRegionStatus::stCorePointSlaveMsg& cContextCharacter::getCorePointSlaveMsgTop() const {
-    // Approximate from the ELF
-    unsigned int i0_0 = 0;
-    for (const bool* v0_1 = &mCorePointSlaveMsg[0].mIsStandby; i0_0 <= 7u; i0_0 = i0_0 + 1u, v0_1 += 6) {
-        if (*v0_1) {
-            return mCorePointSlaveMsg[i0_0];
+    for (u32 i = 0; i < 8; i++) {
+        if (mCorePointSlaveMsg[i].mIsStandby) {
+            return mCorePointSlaveMsg[i];
         }
     }
     return mCorePointSlaveMsg[0];
+}
+
+void cContextCharacter::clearCorePointSlaveMsgTop() {
+    for (u32 i = 0; i < 8; i++) {
+        if (mCorePointSlaveMsg[i].mIsStandby) {
+            mCorePointSlaveMsg[i].clear();
+            return;
+        }
+    }
 }
 
 u32 cContextCharacter::getCorePointSlaveMsgNum() const {
@@ -443,6 +301,15 @@ void cContextCharacter::sendCorePointSlaveFlag_On() {
 
 void cContextCharacter::sendCorePointSlaveFlag_Off() {
     mIsSendCorePointSlaveMsg = false;
+}
+
+MtVector3 cContextCharacter::getOmReleasePos() const {
+    return sWorldOffset::getInstance()->getOffsetNetPos(mOmReleasePos);
+}
+
+void cContextCharacter::setOmReleasePos(const MtVector3& pos) {
+    nNetMsgData::stNetPos frame56(sWorldOffset::getInstance()->getRealNetPos(pos));
+    mOmReleasePos = frame56;
 }
 
 const nObjCondition::stHolyAbsorpReqInfo& cContextCharacter::getAbsorpReqInfoTop() const {
@@ -871,6 +738,10 @@ void cContextCharacter::addShlStickInfo(nShlBase::cShlStickContextInfo* pInfo) {
     }
 }
 
+bool cContextCharacter::isReqStickShl() const {
+    return mShlStickInfoArray.mLength != 0;
+}
+
 void cContextCharacter::requestShlStickInfoContext() {
     if (mShlStickInfoArray.length() != 0) {
         nShlBase::cShlStickContextInfo* pInfo = static_cast<nShlBase::cShlStickContextInfo*>(mShlStickInfoArray.mpArray[0]);
@@ -888,24 +759,186 @@ void cContextCharacter::requestShlStickInfoContext() {
     }
 }
 
-bool cContextCharacter::isReqStickShl() const {
-    return mShlStickInfoArray.mLength != 0;
+const MtDTI& cContext::getDTI() const {
+    return cContext::DTI;
 }
 
-__attribute__((weak)) void cContextCharacter::copySendData(cContextInstance* pInst) {
-    DDON_STUB("cContextCharacter::copySendData")
-    /* stub */
+cContextCharacter::~cContextCharacter() {
+    // Approximate from the ELF
+    if (mDamageMsgArray.mLength != 0) {
+        u32 v0_0 = mDamageMsgArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mDamageMsgArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mDamageMsgArray.mpArray[i0_3];
+                v1_0 = mDamageMsgArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mDamageMsgArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDamageMsgArray.mpArray));
+    }
+    mDamageMsgArray.mpArray = nullptr;
+    mDamageMsgArray.mBufsiz = 0;
+    mDamageMsgArray.mLength = 0;
+    if (mServerDamageMsgArray.mLength != 0) {
+        u32 v3_0 = mServerDamageMsgArray.mLength;
+        unsigned int i3_3 = 0;
+        u32 v4_0;
+        for (;;) {
+            if (mServerDamageMsgArray.mpArray[i3_3] == nullptr) {
+                v4_0 = v3_0;
+            } else {
+                delete mServerDamageMsgArray.mpArray[i3_3];
+                v4_0 = mServerDamageMsgArray.mLength;
+            }
+            if ((i3_3 + 1u) < v4_0) {
+                v3_0 = v4_0;
+                i3_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mServerDamageMsgArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerDamageMsgArray.mpArray));
+    }
+    mServerDamageMsgArray.mpArray = nullptr;
+    mServerDamageMsgArray.mBufsiz = 0;
+    mServerDamageMsgArray.mLength = 0;
+    if (mShlStickInfoArray.mLength != 0) {
+        u32 v6_0 = mShlStickInfoArray.mLength;
+        unsigned int i6_3 = 0;
+        u32 v7_0;
+        for (;;) {
+            if (mShlStickInfoArray.mpArray[i6_3] == nullptr) {
+                v7_0 = v6_0;
+            } else {
+                delete mShlStickInfoArray.mpArray[i6_3];
+                v7_0 = mShlStickInfoArray.mLength;
+            }
+            if ((i6_3 + 1u) < v7_0) {
+                v6_0 = v7_0;
+                i6_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mShlStickInfoArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mShlStickInfoArray.mpArray));
+    }
+    mShlStickInfoArray.mpArray = nullptr;
+    mShlStickInfoArray.mBufsiz = 0;
+    mShlStickInfoArray.mLength = 0;
 }
 
-inline cContextCharacter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cContextCharacter::MyDTI cContextCharacter::DTI("cContextCharacter", &::cContext::DTI, 2240ul, 0x50000000u, 0u);
-
-MtObject* cContextCharacter::MyDTI::newInstance() const {
-    return new (16u) cContextCharacter;
+const MtDTI& cContextCharacter::getDTI() const {
+    return cContextCharacter::DTI;
 }
 
-template MtTypedArray<cDamageMsg>::~MtTypedArray();
+cContextCharacter::cContextCharacter() {
+    mPosReceiveTime = 0;
+    mPosReceiveInterval = -1;
+    mIsReqAction = 0u;
+    mAttackParamUIDForDmVec = 0u;
+    mIsSlaveDamaged = false;
+    mIsServerDamaged = false;
+    mAttackerUID = 0u;
+    mDamage = 0.0f;
+    mShlOwnerID = 0u;
+    mDfdCollNodeUID = 0u;
+    mAttackParamUID = 0u;
+    mDamageDir = MtVector3::Zero;
+    mCatchResult = 0u;
+    mIsCatchHit = false;
+    mIsCaughtResult = false;
+    mDamageDir.pad_ = 0.0f;
+    mAttackAttr = 0u;
+    mCatchHitPos = MtVector3::Zero;
+    mIsOmReleaseThrow = false;
+    mIsOmReleasePut = false;
+    mOmReleasePos.x = 0.0f;
+    mOmReleasePos.y = 0.0f;
+    mOmReleasePos.z = 0.0f;
+    mOmReleaseAngle = 0.0f;
+    mOmReleaseQuat = MtQuaternion::Identity;
+    mIsInstantDead = false;
+    mShlDelete = 0u;
+    mShlShotReceiveNum = 0u;
+    mIsShotReqNoAct = false;
+    for (u32 i = 0; i < 8; i++) {
+        mShlNetSts[i] = 0u;
+        mShlTargetUId[i] = 0u;
+        mShlUniqueId[i] = 0u;
+        mShlGroup[i] = -1;
+        mShlIndex[i] = -1;
+        mShlPos[i].x = 0.0f;
+        mShlPos[i].y = 0.0f;
+        mShlPos[i].z = 0.0f;
+        mShlTarget[i].x = 0.0f;
+        mShlTarget[i].y = 0.0f;
+        mShlTarget[i].z = 0.0f;
+        mShlDir[i] = MtVector3::Zero;
+        mIsShlReqSlave[i] = false;
+        mShlLockOnId[i] = 0u;
+    }
+    mIsStickCreateControl = false;
+    mStickShlIndex = 0u;
+    mStickJointNo = 0u;
+    mStickShlGroup = 0u;
+    mStickUniqueId = 0u;
+    mStickJointOffset = MtVector3::Zero;
+    mStickDirection = MtVector3::Zero;
+    mShlSlaveKillSyncSts = 0u;
+    mIsShlKillSync = false;
+    mIsShlSlaveKill = false;
+    mPower = 0.0f;
+    mDefenceWepPhys = 0.0f;
+    mDefenceWepMagic = 0.0f;
+    mDefenceBasePhys = 0.0f;
+    mDefenceBaseMagic = 0.0f;
+    mAttackWepPhys = 0.0f;
+    mAttackWepMagic = 0.0f;
+    mAttackBasePhys = 0.0f;
+    mAttackBaseMagic = 0.0f;
+    mWeight = 10.0f;
+    mGuardDefenceBase = 0.0f;
+    mGuardDefenceWep = 0.0f;
+    mShakeBase = 0.0f;
+    mGuardAttackBase = 0.0f;
+    mDownBase = 0.0f;
+    mDownWep = 0.0f;
+    mShrinkWep = 0.0f;
+    mBlowWep = 0.0f;
+    mWeaponType = 1u;
+    mWeaponTypeSe = 0xffffffffu;
+    mBodySize = 1u;
+    mDamageMsgArray.setAutoDelete(true);
+    mDamageMsgArray.deleteAll(true);
+    mServerDamageMsgArray.setAutoDelete(true);
+    mServerDamageMsgArray.deleteAll(true);
+    mShlStickInfoArray.setAutoDelete(true);
+    mShlStickInfoArray.deleteAll(true);
+    mIsSendCorePointSlaveMsg = false;
+    mISendHolyAbsorpMsg = false;
+    mISendSoulAbsorpMsg = false;
+    mIsSendShlRequestMsg = false;
+    mBowNetUpdateFlag = 0u;
+    mMoveBowRadian = 0.0f;
+    mBowNetAimPos = MtVector3::AxisZ;
+}
 
 template MtTypedArray<nShlBase::cShlStickContextInfo>::~MtTypedArray();
+
+template MtTypedArray<cDamageMsg>::~MtTypedArray();
 

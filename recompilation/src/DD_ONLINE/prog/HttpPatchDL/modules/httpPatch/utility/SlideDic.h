@@ -274,6 +274,10 @@ namespace Patch_SlideDic {
     };
 }  // namespace Patch_SlideDic
 
+inline void Patch_SlideDic::cPSlideDicDecode::setSingleMode(bool sw) {
+    mSwSingleMode = sw;
+}
+
 inline Patch_SlideDic::cPSlideDicDecode::cPDFile::cPDFile() : mF(nullptr, MtFile::MODE_UNDEFINED) {
     // unproven
     mBe = false;
@@ -290,4 +294,106 @@ inline Patch_SlideDic::cPSlideDicDecode::cPDFile::cPDFile() : mF(nullptr, MtFile
     mMemSize = 0u;
     mMemPos = 0u;
     mMemAdrs = nullptr;
+}
+
+inline u32 Patch_SlideDic::cPSlideDicDecode::cPDFile::getMemBufferRemain() {
+    u32 size = mMemSize - mMemPos;
+    if (size > mMemSize) {
+        size = 0;
+    }
+    return size;
+}
+
+inline u8* Patch_SlideDic::cPSlideDicDecode::cPDFile::getStoreAdrs() {
+    return mMemAdrs + mMemPos;
+}
+
+inline u32 Patch_SlideDic::cPSlideDicDecode::cPDFile::getStoredSize(bool swSabun) {
+    u32 size = mWriteSize + mMemPos;
+    if (swSabun) {
+        if (mFileSize < size) {
+            return 0;
+        }
+        return mFileSize - size;
+    }
+    return size;
+}
+
+inline bool Patch_SlideDic::cPSlideDicDecode::cPDFile::initialLoad(u32 r_ofs, u32 f_ofs) {
+    mReadOffset = r_ofs;
+    mFileOffset = f_ofs;
+    if (mOnMemory && mMemSize != 0) {
+        if (!mBe) {
+            return false;
+        }
+        if (mMemAdrs == nullptr) {
+            return false;
+        }
+        mCntSeek++;
+        mFS.seek(r_ofs + f_ofs, MtStream::ORG_BEGIN);
+        mCntRead++;
+        return mFS.read(mMemAdrs, mMemSize) == mMemSize;
+    }
+    return true;
+}
+
+inline void Patch_SlideDic::cPSlideDicDecode::cPDFile::opClose() {
+    if (mBe) {
+        mFS.close();
+    }
+    mBe = false;
+}
+
+inline bool Patch_SlideDic::cPSlideDicDecode::cPDFile::opRead(u8* buff, u32 pos, u32 size) {
+    mPos = pos;
+    if (mOnMemory) {
+        for (u32 i = 0; i < size; i++) {
+            buff[i] = mMemAdrs[mPos + i];
+        }
+    } else {
+        mCntSeek++;
+        mFS.seek(mReadOffset + mPos + mFileOffset, MtStream::ORG_BEGIN);
+        mCntRead++;
+        if (mFS.read(buff, size) != size) { return false; }
+    }
+    return true;
+}
+
+inline bool Patch_SlideDic::cPSlideDicDecode::cPDFile::opStore(u32 num, u32 size) {
+    if (mMemAdrs == nullptr || mMemSize == 0) {
+        return false;
+    }
+    s32 i, j;
+    if (getMemBufferRemain() < size && mMemPos != 0) {
+        if (!opWrite()) {
+            return false;
+        }
+    }
+    for (i = 0, j = size - 1; i < static_cast<s32>(size); i++, j--) {
+        mMemAdrs[mMemPos + i] = num >> (j * 8);
+    }
+    mMemPos += size;
+    return true;
+}
+
+inline bool Patch_SlideDic::cPSlideDicDecode::cPDFile::opWrite() {
+    mCntWrite++;
+    u32 ws = mFS.write(mMemAdrs, mMemPos);
+    if (ws != mMemPos) {
+        return false;
+    }
+    mWriteSize += ws;
+    mMemPos = 0;
+    return true;
+}
+
+inline void Patch_SlideDic::cPSlideDicDecode::cPDFile::setWorkingMemory(u8* adrs, u32 size, bool swOnMem) {
+    mMemAdrs = adrs;
+    mMemSize = size;
+    mMemPos = 0;
+    mOnMemory = swOnMem;
+}
+
+inline Patch_SlideDic::cPSlideDicDecode::cPDFile::~cPDFile() {
+    opClose();
 }

@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rPlPartsInfo::getDTI() const {
-    return rPlPartsInfo::DTI;
+inline rPlPartsInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPlPartsInfo::MyDTI rPlPartsInfo::DTI("rPlPartsInfo", &::cResource::DTI, 120ul, 0u, 0u);
+
+MtObject* rPlPartsInfo::MyDTI::newInstance() const {
+    return new (16u) rPlPartsInfo;
 }
 
 rPlPartsInfo::~rPlPartsInfo() {
@@ -52,25 +56,81 @@ bool rPlPartsInfo::load(MtStream& in) {
     return false;
 }
 
+void rPlPartsInfo::setParts(uModel* pModel, s32 parts, bool flag, cpEquip* pEquip) {
+    if (pModel == nullptr) {
+        return;
+    }
+    if (getPartsNum() <= parts) {
+        return;
+    }
+    for (s32 i = 0;; i++) {
+        bool newFlag = flag;
+        s16 id = getPartsID(parts, i);
+        if (id < 0) {
+            break;
+        }
+        if (flag && pEquip != nullptr) { newFlag = pEquip->isEquipPartsDisp(id); }
+        pModel->setPartsDisp(newFlag, id);
+    }
+}
+
+void rPlPartsInfo::setScar(uModel* pModel, s32 parts, bool flag, cpEquip* pEquip) {
+    if (pModel == nullptr || pEquip == nullptr) {
+        return;
+    }
+    u32 scarParts, dispFlag, setFlag;
+    if (parts == 8) {
+        scarParts = PARTS_ARISEN_SCAR;
+        dispFlag = cEditParam::FLAG_ARISEN_SCAR_DISP;
+        setFlag = cEditParam::FLAG_ARISEN_SCAR_SET;
+    } else if (parts == 10) {
+        scarParts = PARTS_PAWN_SCAR;
+        dispFlag = cEditParam::FLAG_PAWN_SCAR_DISP;
+        setFlag = cEditParam::FLAG_PAWN_SCAR_SET;
+    } else {
+        return;
+    }
+    cpCharacterEdit* pEdit = nullptr;
+    if (pModel->isKindOf(uHuman::DTI)) {
+        pEdit = static_cast<uHuman*>(pModel)->mpCharacterEdit;
+    } else if (pModel->isKindOf(uDDOActorModelPl::DTI)) {
+        pEdit = static_cast<uDDOActorModelPl*>(pModel)->mpCharacterEdit;
+    } else if (pModel->isKindOf(uMockUpModel::DTI)) {
+        pEdit = static_cast<uMockUpModel*>(pModel)->mpCharacterEdit;
+    }
+    if (pEdit != nullptr) {
+        cEditParam& EditParam = *pEdit->getResource()->mpEditParam;
+        bool newFlag = flag;
+        if (EditParam.mFlag & setFlag) {
+            if (newFlag) {
+                newFlag = pEquip->isEquipPartsDisp(scarParts);
+            }
+        } else {
+            newFlag = false;
+        }
+        if (newFlag) {
+            EditParam.mFlag |= dispFlag;
+        } else {
+            EditParam.mFlag &= ~dispFlag;
+        }
+        if (EditParam.mFlag & cEditParam::FLAG_ARISEN_SCAR_DISP) {
+            pModel->setPartsDisp(true, PARTS_ARISEN_SCAR);
+        } else {
+            pModel->setPartsDisp(false, PARTS_ARISEN_SCAR);
+        }
+        if (EditParam.mFlag & cEditParam::FLAG_PAWN_SCAR_DISP) {
+            pModel->setPartsDisp(true, PARTS_PAWN_SCAR);
+        } else {
+            pModel->setPartsDisp(false, PARTS_PAWN_SCAR);
+        }
+    }
+}
+
+const MtDTI& rPlPartsInfo::getDTI() const {
+    return rPlPartsInfo::DTI;
+}
+
 MT_CTSTR rPlPartsInfo::getExt() const {
     return "psi";
-}
-
-__attribute__((weak)) void rPlPartsInfo::setParts(uModel* pModel, s32 parts, bool flag, cpEquip* pEquip) {
-    DDON_STUB("rPlPartsInfo::setParts")
-    /* stub */
-}
-
-__attribute__((weak)) void rPlPartsInfo::setScar(uModel* pModel, s32 parts, bool flag, cpEquip* pEquip) {
-    DDON_STUB("rPlPartsInfo::setScar")
-    /* stub */
-}
-
-inline rPlPartsInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPlPartsInfo::MyDTI rPlPartsInfo::DTI("rPlPartsInfo", &::cResource::DTI, 120ul, 0u, 0u);
-
-MtObject* rPlPartsInfo::MyDTI::newInstance() const {
-    return new (16u) rPlPartsInfo;
 }
 

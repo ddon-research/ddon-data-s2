@@ -45,6 +45,14 @@ void MtDataWriter::writeU16(u16 n) {
     mSeekPt = mSeekPt + 2u;
 }
 
+void MtDataWriter::setU32(u32 bufofs, u32 value) {
+    [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(value, &mBuffer[bufofs]);
+}
+
+void MtDataWriter::setU64(u32 bufofs, u64 value) {
+    [](unsigned long v, void* p) { typedef unsigned long t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(static_cast<unsigned long>(value), &mBuffer[bufofs]);
+}
+
 void MtDataWriter::writeU32(u32 n) {
     if ((mSeekPt + 3u) >= mBufsiz) {
         flush();
@@ -109,19 +117,6 @@ void MtDataWriter::writeSPtr(intptr n) {
     writeS64(n);
 }
 
-void MtDataWriter::writeV3(const MtFloat3& ft3) {
-    writeF32(ft3.x);
-    writeF32(ft3.y);
-    writeF32(ft3.z);
-}
-
-void MtDataWriter::writeV4(const MtFloat4& ft4) {
-    writeF32(ft4.x);
-    writeF32(ft4.y);
-    writeF32(ft4.z);
-    writeF32(ft4.w);
-}
-
 void MtDataWriter::writeString(MT_CTSTR str) {
     write(static_cast<const void*>(str), static_cast<unsigned int>(strlen(str) + 1ul));
 }
@@ -178,6 +173,15 @@ void MtDataWriter::writeFormat(const void* ptr, MT_CTSTR format, u32 count) {
     }
 }
 
+u32 MtDataWriter::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
+    flush();
+    return mStream.seek(offset, origin);
+}
+
+u32 MtDataWriter::getPosition() {
+    return mStream.getPosition() + mSeekPt;
+}
+
 void MtDataWriter::flush() {
     if (mSeekPt == 0) {
         return;
@@ -186,13 +190,21 @@ void MtDataWriter::flush() {
     mSeekPt = 0;
 }
 
-u32 MtDataWriter::getPosition() {
-    return mStream.getPosition() + mSeekPt;
+void MtDataWriter::pushLabel() {
+    s32 t0 = mFramePt;
+    mFrameStack[t0 + 1] = mFrameStack[t0];
+    s32 t1 = mFramePt;
+    mFramePt = t1 + 1;
+    mFrame = &mFrameStack[t1 + 1];
+    mFrameStack[t1 + 1].base = mFrameStack[t1 + 1].pt;
+    u32 t2 = getPosition();
+    mFrame->offset = t2;
 }
 
-u32 MtDataWriter::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
-    flush();
-    return mStream.seek(offset, origin);
+void MtDataWriter::popLabel() {
+    s32 t0 = mFramePt;
+    mFramePt = t0 - 1;
+    mFrame = &mFrameStack[t0 - 1];
 }
 
 bool MtDataWriter::addLabel(const void* addr) {
@@ -238,6 +250,15 @@ bool MtDataWriter::addLabel(const void* addr) {
     return true;
 }
 
+void MtDataWriter::align(u32 n) {
+    u32 d = getPosition() & (n - 1);
+    if (d != 0) {
+        for (u32 i = 0; i < n - d; i++) {
+            writeU8(0);
+        }
+    }
+}
+
 void MtDataWriter::writeLabel(const void* addr) {
     for (u32 i = mFrame->base; i < mFrame->pt; i++) {
         if (mLabel[i].address == addr && !mLabel[i].backtrack) {
@@ -252,42 +273,17 @@ void MtDataWriter::writeLabel(const void* addr) {
     writeU64(0);
 }
 
-void MtDataWriter::pushLabel() {
-    s32 t0 = mFramePt;
-    mFrameStack[t0 + 1] = mFrameStack[t0];
-    s32 t1 = mFramePt;
-    mFramePt = t1 + 1;
-    mFrame = &mFrameStack[t1 + 1];
-    mFrameStack[t1 + 1].base = mFrameStack[t1 + 1].pt;
-    u32 t2 = getPosition();
-    mFrame->offset = t2;
+void MtDataWriter::writeV3(const MtFloat3& ft3) {
+    writeF32(ft3.x);
+    writeF32(ft3.y);
+    writeF32(ft3.z);
 }
 
-void MtDataWriter::popLabel() {
-    s32 t0 = mFramePt;
-    mFramePt = t0 - 1;
-    mFrame = &mFrameStack[t0 - 1];
-}
-
-void MtDataWriter::align(u32 n) {
-    u32 d = getPosition() & (n - 1);
-    if (d != 0) {
-        for (u32 i = 0; i < n - d; i++) {
-            writeU8(0);
-        }
-    }
-}
-
-u32 MtDataWriter::getLength() {
-    return mStream.getLength();
-}
-
-void MtDataWriter::setU32(u32 bufofs, u32 value) {
-    [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(value, &mBuffer[bufofs]);
-}
-
-void MtDataWriter::setU64(u32 bufofs, u64 value) {
-    [](unsigned long v, void* p) { typedef unsigned long t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(static_cast<unsigned long>(value), &mBuffer[bufofs]);
+void MtDataWriter::writeV4(const MtFloat4& ft4) {
+    writeF32(ft4.x);
+    writeF32(ft4.y);
+    writeF32(ft4.z);
+    writeF32(ft4.w);
 }
 
 MtREDataWriter::MtREDataWriter(MtStream& out, u32 bufsiz, u32 labelsiz) : MtDataWriter(out, bufsiz, labelsiz) {
@@ -302,6 +298,10 @@ void MtREDataWriter::writeU16(u16 n) {
     }
     [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(n)), &mBuffer[mSeekPt]);
     mSeekPt = mSeekPt + 2u;
+}
+
+void MtREDataWriter::setU32(u32 bufofs, u32 n) {
+    [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap32(static_cast<unsigned int>(n)), &mBuffer[bufofs]);
 }
 
 void MtREDataWriter::writeU32(u32 n) {
@@ -423,7 +423,7 @@ void MtREDataWriter::writeFormat(const void* ptr, MT_CTSTR format, u32 count) {
     }
 }
 
-void MtREDataWriter::setU32(u32 bufofs, u32 n) {
-    [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap32(static_cast<unsigned int>(n)), &mBuffer[bufofs]);
+u32 MtDataWriter::getLength() {
+    return mStream.getLength();
 }
 

@@ -38,8 +38,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpInput::getDTI() const {
-    return cpInput::DTI;
+inline cpInput::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpInput::MyDTI cpInput::DTI("cpInput", &::cpComponent::DTI, 512ul, 0u, 0u);
+
+bool cpInput::cRendaInfo::isSuccess() const {
+    return mDecisionType == DEC_SUCCESS;
+}
+
+bool cpInput::cRendaInfo::isFailed() const {
+    return mDecisionType == DEC_FAILED;
+}
+
+u32 cpInput::cRendaInfo::getNowRendaCount() const {
+    return mCount;
+}
+
+MtObject* cpInput::MyDTI::newInstance() const {
+    return new (16u) cpInput;
 }
 
 void* cpInput::operator new(size_t sz, u32 align) {
@@ -77,11 +93,6 @@ cpInput::cpInput() {
 
 cpInput::~cpInput() {
     // Approximate from the ELF
-}
-
-void cpInput::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
 void cpInput::setup() {
@@ -126,6 +137,11 @@ void cpInput::setup() {
     mForcus = 0;
 }
 
+__attribute__((weak)) void cpInput::updateInput() {
+    DDON_STUB("cpInput::updateInput")
+    /* stub */
+}
+
 void cpInput::updatePtr() {
     this->cpComponent::updatePtr();
     if (mpModel == nullptr) {
@@ -135,11 +151,6 @@ void cpInput::updatePtr() {
         return;
     }
     mpModel = nullptr;
-}
-
-__attribute__((weak)) void cpInput::updateInput() {
-    DDON_STUB("cpInput::updateInput")
-    /* stub */
 }
 
 cpInput::STICK_ANGLE_TYPE cpInput::getLeftStickAngle() const {
@@ -187,14 +198,12 @@ cpInput::STICK_ANGLE_TYPE cpInput::getLeftStickRelativeAngleFB() const {
     }
 }
 
-__attribute__((weak)) void cpInput::startRendaCheck(f32 TimeLimit, u32 MaxCount, cpInput::unBtnInfo btnInfo, f32 TimerSpeed) {
-    DDON_STUB("cpInput::startRendaCheck")
-    /* stub */
+void cpInput::startRendaCheck(f32 TimeLimit, u32 MaxCount, cpInput::unBtnInfo btnInfo, f32 TimerSpeed) {
+    mRendaInfo.startup(TimeLimit, MaxCount, btnInfo, TimerSpeed);
 }
 
-__attribute__((weak)) void cpInput::restartRendaCheck(f32 TimeLimit, u32 now_count, u32 MaxCount, cpInput::unBtnInfo btnInfo, f32 TimerSpeed) {
-    DDON_STUB("cpInput::restartRendaCheck")
-    /* stub */
+void cpInput::restartRendaCheck(f32 TimeLimit, u32 now_count, u32 MaxCount, cpInput::unBtnInfo btnInfo, f32 TimerSpeed) {
+    mRendaInfo.restartup(TimeLimit, now_count, MaxCount, btnInfo, TimerSpeed);
 }
 
 void cpInput::endRendaCheck() {
@@ -206,11 +215,6 @@ void cpInput::endRendaCheck() {
     *reinterpret_cast<u64*>(reinterpret_cast<char*>(&mRendaInfo) + 0x18) = 0;
     *reinterpret_cast<u32*>(reinterpret_cast<char*>(&mRendaInfo) + 0x10) = 0;
     *reinterpret_cast<u32*>(reinterpret_cast<char*>(&mRendaInfo) + 0x14) = 0;
-}
-
-void cpInput::resetPadOnTrg() {
-    mBtnInfo.on.raw = 0;
-    mBtnInfo.trg.raw = 0;
 }
 
 void cpInput::initLeverGacha(s32 count) {
@@ -232,6 +236,11 @@ bool cpInput::checkLeverGacha() {
 
 bool cpInput::isLeverGachaSuccess() {
     return mLeverGacha.mResult;
+}
+
+void cpInput::resetPadOnTrg() {
+    mBtnInfo.on.raw = 0;
+    mBtnInfo.trg.raw = 0;
 }
 
 bool cpInput::checkCommandList(const cpInput::KEY_CMD_DEF* pCheckCmdList) {
@@ -338,23 +347,12 @@ void cpInput::clearBowTggle() {
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144) = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) & 0xBFFFFFF3u;
 }
 
-inline cpInput::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpInput::MyDTI cpInput::DTI("cpInput", &::cpComponent::DTI, 512ul, 0u, 0u);
-
-MtObject* cpInput::MyDTI::newInstance() const {
-    return new (16u) cpInput;
+const MtDTI& cpInput::getDTI() const {
+    return cpInput::DTI;
 }
 
-bool cpInput::cRendaInfo::isSuccess() const {
-    return mDecisionType == DEC_SUCCESS;
-}
-
-bool cpInput::cRendaInfo::isFailed() const {
-    return mDecisionType == DEC_FAILED;
-}
-
-u32 cpInput::cRendaInfo::getNowRendaCount() const {
-    return mCount;
+void cpInput::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

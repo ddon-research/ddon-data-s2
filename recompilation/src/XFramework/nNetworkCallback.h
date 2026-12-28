@@ -283,6 +283,12 @@ void nNetwork::Receiver<T>::receive(s32 src_index, const void* data_ptr, u32 dat
     (object->*mpCallback)(src_index, data_ptr, data_size);
 }
 
+template <typename T>
+inline void nNetwork::Receiver<T>::setup(T* object, RECEIVE_CALLBACK callback) {
+    this->mpObject = object;
+    this->mpCallback = callback;
+}
+
 inline nNetwork::ReceiverBase::ReceiverBase() {
     mpObject = nullptr;
     mRefCount = 0;

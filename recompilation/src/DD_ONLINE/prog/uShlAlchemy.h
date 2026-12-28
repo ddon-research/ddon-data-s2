@@ -376,6 +376,7 @@ inline void uShlAlchemyCS03::requestDeleteDamageAlchemy() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cpDDMrlMgr.h"
+#include "uEnemy.h"
 
 inline void cShlParamAlchemyCS03::cDamageAlchemyValueInfo::copy(cShlParamAlchemyCS03::cDamageAlchemyValueInfo* pData) {
     mMinRate = pData->mMinRate;
@@ -383,12 +384,74 @@ inline void cShlParamAlchemyCS03::cDamageAlchemyValueInfo::copy(cShlParamAlchemy
     mAlchemyValue = pData->mAlchemyValue;
 }
 
+inline void uShlAlchemy::checkAbility(f32& add_value) {
+    s32 level = 0;
+    s32 param = 0;
+    if (mpOwner != nullptr && mpOwner->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+        cContextPlayerInfo* pPlInfo = pHuman->getContextPlayerInfo();
+        if (pPlInfo != nullptr && pPlInfo->checkAbility(nAbility::ABILITY_0201, level, param, 0)) {
+            f32 abilityrate = static_cast<f32>(param) / 100.0f;
+            add_value *= abilityrate;
+        }
+    }
+}
+
 inline bool uShlAlchemy::getStateBurst() {
     return mStateBurst;
 }
 
+inline void uShlAlchemy::requestStopLoopSe() {
+    if (mMaxLvGrow) {
+        const cShlParamAlchemy* pParam = getShlParam();
+        if (pParam != nullptr) {
+            requestSE(pParam->mMaxValueLoopStopSe, this);
+            mFlgMaxGrowLoopSeRequest = false;
+        }
+    }
+}
+
 inline void uShlAlchemy::setStateBurst(const bool flg) {
     mStateBurst = flg;
+}
+
+inline void uShlAlchemy::setUseBurstRelease(const bool flg) {
+    mUseBurstRelease = flg;
+}
+
+inline bool uShlAlchemy::setupInfo() {
+    f32 scale = 1.0f;
+    const cShlParamAlchemy* param = getShlParam();
+    const uDDOModel* model = mStickObjCtrl.getStickModel();
+    if (model != nullptr) {
+        bool isEnemy = model->isEnemy();
+        if (isEnemy && param != nullptr) {
+            uEnemy* pEnemy = static_cast<uEnemy*>(mStickObjCtrl.mpStickModel);
+            nEnemy::ENEMY_BODY_SIZE size = pEnemy->getBodySize();
+            if (pEnemy->isEnemyGroup(nEnemy::EM_GRP_SLIME)) {
+                size = nEnemy::SIZE_NORMAL;
+            }
+            if (static_cast<u32>(size) < nEnemy::SIZE_NUM) {
+                scale = param->mChipScale[size];
+            }
+        }
+    }
+    setScale(MtVector3(scale, scale, scale));
+    return true;
+}
+
+inline void uShlAlchemy::updateAlchemyValue() {
+    const cShlParamAlchemy* param = getShlParam();
+    if (param == nullptr) {
+        return;
+    }
+    if (mAlchemyReduceTime > 0.0f) {
+        mAlchemyReduceTime -= mDeltaTime;
+    }
+    if (mAlchemyReduceTime <= 0.0f) {
+        mAlchemyReduceTime = param->mSubAlchemyValueTime;
+        addAlchemyValue(-param->mSubAlchemyValueOnce, false);
+    }
 }
 
 inline void uShlAlchemy::updateColor(s32 lv) {
@@ -410,6 +473,23 @@ inline void uShlAlchemy::updateParts(s32 lv) {
             setPartsDisp(i <= lv, i);
         }
     }
+}
+
+inline void uShlAlchemyCS03::deleteDamageAlchemy() {
+    mFlgDamageAlchemy = false;
+    requestLoopStopSE();
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 4);
+        mpEfcHandle = nullptr;
+    }
+    const cShlParamAlchemyCS03* pParam = getShlParam();
+    if (pParam != nullptr) {
+        mSlaveDispOffTimer = pParam->mSlaveDispOffTimer;
+    }
+}
+
+inline const cShlParamAlchemyCS03* uShlAlchemyCS03::getShlParam() const {
+    return static_cast<const cShlParamAlchemyCS03*>(getShlParamBase());
 }
 
 inline void* uShlAlchemyCS03::operator new(size_t sz, u32 align) {

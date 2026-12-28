@@ -1905,6 +1905,7 @@ public:
 
 class cQuestSvReqSendLeaderWaitOrderQuestList : public cQuestSvRequest
 {
+    friend class sQuestManagerExt;
 public:
     class MyDTI;
 public:
@@ -2290,6 +2291,50 @@ inline cQuestSvReqCancelActiveQuest& cQuestSvReqCancelActiveQuest::setScheduleId
     return *this;
 }
 
+inline cQuestSvReqCheckQuestDistribution::cQuestSvReqCheckQuestDistribution() : mScheduleId(nQuest::INVALID_SCHEDULE_ID) {
+}
+
+inline MtAllocator* cQuestSvReqCheckQuestDistribution::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cQuestSvReqCheckQuestDistribution::DTI);
+}
+
+inline void* cQuestSvReqCheckQuestDistribution::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cQuestSvReqCheckQuestDistribution::DTI.::MtDTI::getID());
+}
+
+inline cQuestSvReqDebugMainQuestJump::cQuestSvReqDebugMainQuestJump() : mQuestId(nQuest::INVALID_QUEST_ID) {
+}
+
+inline MtAllocator* cQuestSvReqDebugMainQuestJump::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cQuestSvReqDebugMainQuestJump::DTI);
+}
+
+inline void* cQuestSvReqDebugMainQuestJump::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cQuestSvReqDebugMainQuestJump::DTI.::MtDTI::getID());
+}
+
+inline cQuestSvReqDebugQuestForceProgress::cQuestSvReqDebugQuestForceProgress() : mScheduleId(nQuest::INVALID_SCHEDULE_ID), mProcessNo(0) {
+}
+
+inline MtAllocator* cQuestSvReqDebugQuestForceProgress::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cQuestSvReqDebugQuestForceProgress::DTI);
+}
+
+inline void* cQuestSvReqDebugQuestForceProgress::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cQuestSvReqDebugQuestForceProgress::DTI.::MtDTI::getID());
+}
+
+inline cQuestSvReqDebugQuestReset::cQuestSvReqDebugQuestReset() : mQuestId(nQuest::INVALID_QUEST_ID) {
+}
+
+inline MtAllocator* cQuestSvReqDebugQuestReset::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cQuestSvReqDebugQuestReset::DTI);
+}
+
+inline void* cQuestSvReqDebugQuestReset::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cQuestSvReqDebugQuestReset::DTI.::MtDTI::getID());
+}
+
 inline cQuestSvReqDecideDeliveryItem::cQuestSvReqDecideDeliveryItem() : mScheduleId(nQuest::INVALID_SCHEDULE_ID) {
 }
 
@@ -2304,6 +2349,22 @@ inline void* cQuestSvReqGetCycleContentsBorderRewardList::operator new(size_t sz
     return ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetCycleContentsBorderRewardList::DTI)->memAlloc(sz, align, ::cQuestSvReqGetCycleContentsBorderRewardList::DTI.::MtDTI::getID());
 }
 
+inline cQuestSvReqGetCycleContentsBorderRewardList& cQuestSvReqGetCycleContentsBorderRewardList::setScheduleId(nQuest::SCHEDULE_ID scheduleId) {
+    mScheduleId = scheduleId;
+    return *this;
+}
+
+inline cQuestSvReqGetCycleContentsNowPointList::cQuestSvReqGetCycleContentsNowPointList() : mScheduleId(nQuest::INVALID_SCHEDULE_ID) {
+}
+
+inline MtAllocator* cQuestSvReqGetCycleContentsNowPointList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetCycleContentsNowPointList::DTI);
+}
+
+inline void* cQuestSvReqGetCycleContentsNowPointList::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cQuestSvReqGetCycleContentsNowPointList::DTI.::MtDTI::getID());
+}
+
 inline cQuestSvReqGetCycleContentsPointList::cQuestSvReqGetCycleContentsPointList() : mScheduleId(nQuest::INVALID_SCHEDULE_ID) {
 }
 
@@ -2311,11 +2372,32 @@ inline void* cQuestSvReqGetCycleContentsPointList::operator new(size_t sz, u32 a
     return ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetCycleContentsPointList::DTI)->memAlloc(sz, align, ::cQuestSvReqGetCycleContentsPointList::DTI.getID());
 }
 
+inline cQuestSvReqGetCycleContentsPointList& cQuestSvReqGetCycleContentsPointList::setScheduleId(nQuest::SCHEDULE_ID scheduleId) {
+    mScheduleId = scheduleId;
+    return *this;
+}
+
 inline cQuestSvReqGetCycleContentsRankingRewardList::cQuestSvReqGetCycleContentsRankingRewardList() : mScheduleId(0u) {
 }
 
 inline void* cQuestSvReqGetCycleContentsRankingRewardList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetCycleContentsRankingRewardList::DTI)->memAlloc(sz, align, ::cQuestSvReqGetCycleContentsRankingRewardList::DTI.::MtDTI::getID());
+}
+
+inline cQuestSvReqGetCycleContentsRankingRewardList& cQuestSvReqGetCycleContentsRankingRewardList::setScheduleId(nQuest::SCHEDULE_ID scheduleId) {
+    mScheduleId = scheduleId;
+    return *this;
+}
+
+inline cQuestSvReqGetQuestDetailList::cQuestSvReqGetQuestDetailList() : mScheduleId(nQuest::INVALID_SCHEDULE_ID) {
+}
+
+inline MtAllocator* cQuestSvReqGetQuestDetailList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetQuestDetailList::DTI);
+}
+
+inline void* cQuestSvReqGetQuestDetailList::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cQuestSvReqGetQuestDetailList::DTI.::MtDTI::getID());
 }
 
 inline cQuestSvReqGetRankingDataRankByQuestScheduleId::cQuestSvReqGetRankingDataRankByQuestScheduleId() : mScheduleId(nQuest::INVALID_SCHEDULE_ID), mRank(1u), mNum(50u) {
@@ -2335,6 +2417,21 @@ inline cQuestSvReqLeaderQuestProgress::cQuestSvReqLeaderQuestProgress() : mSched
 
 inline void* cQuestSvReqLeaderQuestProgress::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cQuestSvReqLeaderQuestProgress::DTI)->memAlloc(sz, align, ::cQuestSvReqLeaderQuestProgress::DTI.::MtDTI::getID());
+}
+
+inline cQuestSvReqLeaderQuestProgress& cQuestSvReqLeaderQuestProgress::setBlockNo(u16 x) {
+    mBlockNo = x;
+    return *this;
+}
+
+inline cQuestSvReqLeaderQuestProgress& cQuestSvReqLeaderQuestProgress::setProcessNo(u16 x) {
+    mProcessNo = x;
+    return *this;
+}
+
+inline cQuestSvReqLeaderQuestProgress& cQuestSvReqLeaderQuestProgress::setScheduleId(nQuest::SCHEDULE_ID scheduleId) {
+    mScheduleId = scheduleId;
+    return *this;
 }
 
 inline cQuestSvReqQuestCancel::cQuestSvReqQuestCancel() : mScheduleId(nQuest::INVALID_SCHEDULE_ID) {
@@ -2397,6 +2494,11 @@ inline cQuestSvReqSetActiveQuest::cQuestSvReqSetActiveQuest() : mScheduleId(nQue
 
 inline void* cQuestSvReqSetActiveQuest::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cQuestSvReqSetActiveQuest::DTI)->memAlloc(sz, align, ::cQuestSvReqSetActiveQuest::DTI.getID());
+}
+
+inline cQuestSvReqSetActiveQuest& cQuestSvReqSetActiveQuest::setScheduleId(nQuest::SCHEDULE_ID scheduleId) {
+    mScheduleId = scheduleId;
+    return *this;
 }
 
 inline bool cQuestSvRequest::hasCallbackFunc() const {

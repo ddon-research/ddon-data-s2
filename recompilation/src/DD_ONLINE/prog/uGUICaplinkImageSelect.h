@@ -214,10 +214,55 @@ inline uGUICaplinkImageSelect::stVariable::stVariable() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUICaplinkImageSelect::adjustTab() {
+    mMain.mTab.setFocus(mpTabCtrl != nullptr ? mpTabCtrl->getCurrentPos() : 0, true, true);
+    setupList();
+}
+
 inline void uGUICaplinkImageSelect::callPointer() {
     if (mPointerPos != MtVector2::Zero) {
         const MtVector2 pos = mPointerPos + MtVector2(mPos);
         setPointerPosReq(pos, getBasePointerPriority());
+    }
+}
+
+inline void uGUICaplinkImageSelect::decideButton() {
+    mSelectResult = 1;
+    setFlowId(2);
+}
+
+inline void uGUICaplinkImageSelect::decideList() {
+    mSelectIndex = getListIndex();
+    setupPreviewIcon();
+}
+
+inline void uGUICaplinkImageSelect::eventAdjustCursor() {
+    adjustCursor();
+}
+
+inline void uGUICaplinkImageSelect::eventAdjustTab() {
+    adjustTab();
+}
+
+inline void uGUICaplinkImageSelect::eventDecide() {
+    // unproven
+    decideList();
+}
+
+inline u32 uGUICaplinkImageSelect::getListIndex() {
+    const u32 offset = mpTabCtrl != nullptr ? mpTabCtrl->getCurrentPos() * 9 : 0;
+    const u32 index = mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+    return offset + index;
+}
+
+inline void uGUICaplinkImageSelect::setDefaultIndex(u32 index) {
+    mSelectIndex = index;
+}
+
+inline void uGUICaplinkImageSelect::setupPreviewIcon() {
+    mMain.mPreviewIcon.setVisible(false);
+    if (mSelectIndex < static_cast<sGUIExt*>(sGUI::getInstance())->mCaplinkIcon.length()) {
+        mMain.mPreviewIcon.request(mSelectIndex);
     }
 }
 

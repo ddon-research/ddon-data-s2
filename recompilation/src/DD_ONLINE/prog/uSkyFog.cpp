@@ -29,73 +29,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCommonSkyFogData::getDTI() const {
-    return cCommonSkyFogData::DTI;
+MtObject* cCommonSkyFogData::MyDTI::newInstance() const {
+    return new (16u) cCommonSkyFogData;
 }
 
 void cCommonSkyFogData::operator delete(void* p_addr) {
     cCommonSkyFogData::getAllocator()->memFree(p_addr);
 }
 
-void cCommonSkyFogData::init() {
-    mIsEnable = false;
-    mColor = MtVector3::One;
-    mIntensity = 1.0f;
-    mDensity = 1.0f;
-    mExponentDensity = 1.0f;
-    mStart = 1000.0f;
-    mEnd = 3000.0f;
-    mSupplementFrame = 30.0f;
-    mKind = 0;
-    mId = 0;
-}
-
-void cCommonSkyFogData::initFromData(cIndoorSkyFogParam* pData, MtVector3& color, f32 exdensity, f32 frame, bool enable, u32 kind) {
-    mIsEnable = enable;
-    mSupplementFrame = frame;
-    mColor = color;
-    mIntensity = pData->getIntensity();
-    mDensity = pData->getDensity();
-    mExponentDensity = exdensity;
-    mStart = pData->getStart();
-    mEnd = pData->getEnd();
-    mKind = kind;
-    mId = pData->getId();
-}
-
-void cCommonSkyFogData::initFromData(cWeatherFogInfo* pData, f32 density, f32 frame, u32 kind) {
-    mIsEnable = true;
-    mSupplementFrame = frame;
-    
-    const MT_CHAR* t1 = reinterpret_cast<const MT_CHAR*>(pData);
-    // workaround
-    mColor = *reinterpret_cast<const MtVector3*>(t1 + 0x20);
-    mIntensity = 1.0f;
-    mDensity = density;
-    mExponentDensity = *reinterpret_cast<const f32*>(t1 + 0x14);
-    mStart = *reinterpret_cast<const f32*>(t1 + 0xc);
-    mEnd = *reinterpret_cast<const f32*>(t1 + 0x10);
-    mKind = kind;
-    mId = static_cast<u32>(reinterpret_cast<size_t>(pData));
-}
-
-void cCommonSkyFogData::updateDataFromLerp(cCommonSkyFogData* pStart, cCommonSkyFogData* pEnd, f32 rate) {
-    mColor.x = nDDOMath::lerp(pStart->mColor.x, pEnd->mColor.x, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
-    mColor.y = nDDOMath::lerp(pStart->mColor.y, pEnd->mColor.y, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
-    mColor.z = nDDOMath::lerp(pStart->mColor.z, pEnd->mColor.z, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
-    mIntensity = nDDOMath::lerp(pStart->mIntensity, pEnd->mIntensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
-    mDensity = nDDOMath::lerp(pStart->mDensity, pEnd->mDensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
-    mExponentDensity = nDDOMath::lerp(pStart->mExponentDensity, pEnd->mExponentDensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
-    mStart = nDDOMath::lerp(pStart->mStart, pEnd->mStart, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
-    mEnd = nDDOMath::lerp(pStart->mEnd, pEnd->mEnd, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
-}
-
-MtObject* cCommonSkyFogData::MyDTI::newInstance() const {
-    return new (16u) cCommonSkyFogData;
-}
-
-const MtDTI& cDayNightColorFogParam::getDTI() const {
-    return cDayNightColorFogParam::DTI;
+MtObject* cDayNightColorFogParam::MyDTI::newInstance() const {
+    return new (16u) cDayNightColorFogParam;
 }
 
 cDayNightColorFogParam::cDayNightColorFogParam() {
@@ -152,12 +95,57 @@ void cDayNightColorFogParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 2048u, 0u);
 }
 
-MtObject* cDayNightColorFogParam::MyDTI::newInstance() const {
-    return new (16u) cDayNightColorFogParam;
+__attribute__((weak)) MtObject* uSkyColorFog::MyDTI::newInstance() const {
+    DDON_STUB("uSkyColorFog::MyDTI::newInstance")
+    return nullptr;
 }
 
-const MtDTI& uDayNightColorFog::getDTI() const {
-    return uDayNightColorFog::DTI;
+uSkyColorFog::~uSkyColorFog() {
+}
+
+void uSkyColorFog::createProperty(MtPropertyList& s) {
+    this->uColorFog::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendPassage", &mBlendPassage, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStartData", static_cast<MtObject*>(&mStartData), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEndData", static_cast<MtObject*>(&mEndData), 0u, 0u);
+}
+
+void uSkyColorFog::move() {
+    uFog::move();
+    if (sWeatherManager::getInstance() == nullptr) {
+        return;
+    }
+    mBlendPassage += sMain::getInstance()->getDeltaTime();
+    cCommonSkyFogData lEndData;
+    cCommonSkyFogData Indoor = sWeatherManager::getInstance()->getIndoorSkyColorFogData();
+    cCommonSkyFogData Weather = sWeatherManager::getInstance()->getWeatherFogInfoBlend();
+    if (Indoor.isEnable() && Weather.getKind() == cCommonSkyFogData::CSFK_WEATHER) {
+        lEndData.initFromData(&Indoor);
+    } else {
+        lEndData.initFromData(&Weather);
+    }
+    updateEndData(&lEndData);
+    mReflectData.updateDataFromLerp(&mStartData, &mEndData, mBlendPassage / mEndData.getSupplementFrame());
+    setColor(mReflectData.getColor() * mReflectData.getIntensity());
+    setDensity(mReflectData.getDensity());
+    setExponentDensity(mReflectData.getExponentDensity());
+    setStart(mReflectData.getStart());
+    setEnd(mReflectData.getEnd());
+}
+
+void cCommonSkyFogData::updateDataFromLerp(cCommonSkyFogData* pStart, cCommonSkyFogData* pEnd, f32 rate) {
+    mColor.x = nDDOMath::lerp(pStart->mColor.x, pEnd->mColor.x, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mColor.y = nDDOMath::lerp(pStart->mColor.y, pEnd->mColor.y, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mColor.z = nDDOMath::lerp(pStart->mColor.z, pEnd->mColor.z, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mIntensity = nDDOMath::lerp(pStart->mIntensity, pEnd->mIntensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mDensity = nDDOMath::lerp(pStart->mDensity, pEnd->mDensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mExponentDensity = nDDOMath::lerp(pStart->mExponentDensity, pEnd->mExponentDensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mStart = nDDOMath::lerp(pStart->mStart, pEnd->mStart, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mEnd = nDDOMath::lerp(pStart->mEnd, pEnd->mEnd, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+}
+
+MtObject* uDayNightColorFog::MyDTI::newInstance() const {
+    return new (16u) uDayNightColorFog;
 }
 
 uDayNightColorFog::uDayNightColorFog() {
@@ -168,9 +156,18 @@ uDayNightColorFog::uDayNightColorFog() {
 uDayNightColorFog::~uDayNightColorFog() {
 }
 
-__attribute__((weak)) void uDayNightColorFog::setup() {
-    DDON_STUB("uDayNightColorFog::setup")
-    /* stub */
+void uDayNightColorFog::setup() {
+    uColorFogExt::setup();
+    setHeightStart(mBase.mHeightStart);
+    setHeightEnd(mBase.mHeightEnd);
+    setHeightDensity(mBase.mHeightDensity);
+    setHeightColor(mBase.mHeightColor);
+    setStart(mBase.mStart);
+    setEnd(mBase.mEnd);
+    setDensity(mBase.mDensity);
+    setColor(mBase.mColor);
+    mDiffuseBlendFactor = mBase.mDiffuseBlendFactor;
+    mStartData = mBase;
 }
 
 __attribute__((weak)) void uDayNightColorFog::move() {
@@ -192,32 +189,62 @@ void uDayNightColorFog::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "NightColor", &mNight.mColor, 2048u, 0u);
 }
 
-MtObject* uDayNightColorFog::MyDTI::newInstance() const {
-    return new (16u) uDayNightColorFog;
+void cCommonSkyFogData::init() {
+    mIsEnable = false;
+    mColor = MtVector3::One;
+    mIntensity = 1.0f;
+    mDensity = 1.0f;
+    mExponentDensity = 1.0f;
+    mStart = 1000.0f;
+    mEnd = 3000.0f;
+    mSupplementFrame = 30.0f;
+    mKind = 0;
+    mId = 0;
+}
+
+void cCommonSkyFogData::initFromData(cIndoorSkyFogParam* pData, MtVector3& color, f32 exdensity, f32 frame, bool enable, u32 kind) {
+    mIsEnable = enable;
+    mSupplementFrame = frame;
+    mColor = color;
+    mIntensity = pData->getIntensity();
+    mDensity = pData->getDensity();
+    mExponentDensity = exdensity;
+    mStart = pData->getStart();
+    mEnd = pData->getEnd();
+    mKind = kind;
+    mId = pData->getId();
+}
+
+void cCommonSkyFogData::initFromData(cWeatherFogInfo* pData, f32 density, f32 frame, u32 kind) {
+    mIsEnable = true;
+    mSupplementFrame = frame;
+    
+    const MT_CHAR* t1 = reinterpret_cast<const MT_CHAR*>(pData);
+    // workaround
+    mColor = *reinterpret_cast<const MtVector3*>(t1 + 0x20);
+    mIntensity = 1.0f;
+    mDensity = density;
+    mExponentDensity = *reinterpret_cast<const f32*>(t1 + 0x14);
+    mStart = *reinterpret_cast<const f32*>(t1 + 0xc);
+    mEnd = *reinterpret_cast<const f32*>(t1 + 0x10);
+    mKind = kind;
+    mId = static_cast<u32>(reinterpret_cast<size_t>(pData));
+}
+
+const MtDTI& cDayNightColorFogParam::getDTI() const {
+    return cDayNightColorFogParam::DTI;
 }
 
 const MtDTI& uSkyColorFog::getDTI() const {
     return uSkyColorFog::DTI;
 }
 
-uSkyColorFog::~uSkyColorFog() {
+const MtDTI& uDayNightColorFog::getDTI() const {
+    return uDayNightColorFog::DTI;
 }
 
-__attribute__((weak)) void uSkyColorFog::move() {
-    DDON_STUB("uSkyColorFog::move")
-    /* stub */
-}
-
-void uSkyColorFog::createProperty(MtPropertyList& s) {
-    this->uColorFog::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlendPassage", &mBlendPassage, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStartData", static_cast<MtObject*>(&mStartData), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEndData", static_cast<MtObject*>(&mEndData), 0u, 0u);
-}
-
-__attribute__((weak)) MtObject* uSkyColorFog::MyDTI::newInstance() const {
-    DDON_STUB("uSkyColorFog::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cCommonSkyFogData::getDTI() const {
+    return cCommonSkyFogData::DTI;
 }
 
 inline cCommonSkyFogData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

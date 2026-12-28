@@ -18,115 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rMsgSet::getDTI() const {
-    return rMsgSet::DTI;
-}
-
-MT_CTSTR rMsgSet::getExt() const {
-    return "mss";
+MtObject* rMsgSet::MyDTI::newInstance() const {
+    return new (16u) rMsgSet;
 }
 
 rMsgSet::~rMsgSet() {
     deleteAllocateMemory();
-}
-
-void rMsgSet::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mArray", static_cast<MtObject*>(&mArray), 0u, 0u);
-}
-
-bool rMsgSet::load(MtStream& in) {
-    MtDataReader r(in, 4096u);
-    if (!r.isReadable()) {
-        return false;
-    }
-    const u32 LoadMagic = r.readU32();
-    const u32 LoadVersion = r.readU16();
-    if (LoadMagic != MAGIC || LoadVersion != DATA_VERSION) {
-        return false;
-    }
-    mArray.setAutoDelete(false);
-    const u32 LoadMsgGroupTotalNum = r.readU32();
-    const u32 LoadMsgDataTotalNum = r.readU32();
-    const u32 AllocateSize = LoadMsgGroupTotalNum * sizeof(cMsgGroup) + LoadMsgDataTotalNum * sizeof(cMsgData);
-    void* pAllocateBuffer = MtMemoryAllocator::getAllocator(DTI)->memAlloc(AllocateSize, 16u, DTI.getID());
-    if (pAllocateBuffer == nullptr) {
-        deleteAllocateMemory();
-        return false;
-    }
-    mpNativeMsgGroupArray = static_cast<cMsgGroup*>(pAllocateBuffer);
-    for (u32 i = 0; i < LoadMsgGroupTotalNum; i++) {
-        new (&static_cast<cMsgGroup*>(pAllocateBuffer)[i]) cMsgGroup(0u, 0u, 0u, 0u, false);
-    }
-    mNativeMsgGroupArrayNum = LoadMsgGroupTotalNum;
-    mpNativeMsgDataArray = reinterpret_cast<cMsgData*>(&static_cast<cMsgGroup*>(pAllocateBuffer)[LoadMsgGroupTotalNum]);
-    for (u32 i = 0; i < LoadMsgDataTotalNum; i++) {
-        new (&reinterpret_cast<cMsgData*>(&static_cast<cMsgGroup*>(pAllocateBuffer)[LoadMsgGroupTotalNum])[i]) cMsgData(0u, 0u, 0u, 0u, 0u, 0u, -1, 1u);
-    }
-    mNativeMsgDataArrayNum = LoadMsgDataTotalNum;
-    u32 MsgGroupUseCount = 0;
-    u32 MsgDataUseCount = 0;
-    mArray.resize(LoadMsgGroupTotalNum);
-    for (u32 i = 0; i < LoadMsgGroupTotalNum; i++) {
-        const u8 GroupEnable = r.readU8();
-        if (GroupEnable == 0) {
-            mArray.mpArray[static_cast<s32>(i)] = nullptr;
-            continue;
-        }
-        if (MsgGroupUseCount > LoadMsgGroupTotalNum) {
-            deleteAllocateMemory();
-            return false;
-        }
-        mArray.mpArray[static_cast<s32>(i)] = &mpNativeMsgGroupArray[MsgGroupUseCount++];
-        if (!static_cast<cMsgGroup*>(mArray.mpArray[static_cast<s32>(i)])->load(r, mpNativeMsgDataArray, MsgDataUseCount, LoadMsgDataTotalNum)) {
-            deleteAllocateMemory();
-            return false;
-        }
-    }
-    return true;
-}
-
-bool rMsgSet::save(MtStream& out) {
-    MtDataWriter w(out, 4096u, 4096u);
-    if (!w.isWritable()) {
-        return false;
-    }
-    w.writeU32(MAGIC);
-    w.writeU16(DATA_VERSION);
-    u32 MsgGroupTotalNum = 0;
-    u32 MsgDataTotalNum = 0;
-    for (u32 i = 0; i < getMsgGroupNum(); i++) {
-        cMsgGroup* pNowGroup = getGroupData(i);
-        if (pNowGroup == nullptr) {
-            continue;
-        }
-        const u32 MsgDataNum = pNowGroup->getMsgDataNum();
-        for (u32 j = 0; j < MsgDataNum; j++) {
-            if (pNowGroup->getMsgData(j) != nullptr) {
-                MsgDataTotalNum++;
-            }
-        }
-        MsgGroupTotalNum++;
-    }
-    w.writeU32(MsgGroupTotalNum);
-    w.writeU32(MsgDataTotalNum);
-    for (u32 i = 0; i < mArray.mLength; i++) {
-        cMsgGroup* pNowGroup = getGroupData(i);
-        if (pNowGroup == nullptr) {
-            w.writeU8(0u);
-            continue;
-        }
-        w.writeU8(1u);
-        pNowGroup->save(w);
-    }
-    return true;
-}
-
-rMsgSet::cMsgGroup* rMsgSet::getGroupData(u32 Idx) {
-    if (Idx < mArray.mLength) {
-        return static_cast<cMsgGroup*>(mArray.getBuffer()[static_cast<int>(Idx)]);
-    } else {
-        return nullptr;
-    }
 }
 
 void rMsgSet::deleteAllocateMemory() {
@@ -192,51 +89,59 @@ void rMsgSet::deleteAllocateMemory() {
     }
 }
 
-MtObject* rMsgSet::MyDTI::newInstance() const {
-    return new (16u) rMsgSet;
+void rMsgSet::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mArray", static_cast<MtObject*>(&mArray), 0u, 0u);
 }
 
-const MtDTI& rMsgSet::cMsgGroup::getDTI() const {
-    return rMsgSet::cMsgGroup::DTI;
-}
-
-rMsgSet::cMsgGroup::~cMsgGroup() {
-    if (mMsgData.mAutoDelete) {
-        u32 v3_0;
-        if (mMsgData.mLength != 0) {
-            u32 v0_0 = mMsgData.mLength;
-            unsigned int i0_3 = 0;
-            u32 v1_0;
-            for (;;) {
-                if (mMsgData.mpArray[i0_3] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    delete mMsgData.mpArray[i0_3];
-                    v1_0 = mMsgData.mLength;
-                }
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            v3_0 = v1_0;
-        } else {
-            v3_0 = 0;
-        }
-        memset(static_cast<void*>(mMsgData.mpArray), 0, static_cast<size_t>(v3_0) * 8);
+bool rMsgSet::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    if (!r.isReadable()) {
+        return false;
     }
-    mMsgData.mLength = 0;
-}
-
-void rMsgSet::cMsgGroup::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mGroupSerial", &mGroupSerial, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNpcId", &mNpcId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroupNameSerial", &mGroupNameSerial, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroupType", &mGroupType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNameDispOff", &mNameDispOff, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMsgData", static_cast<MtObject*>(&mMsgData), 0u, 0u);
+    const u32 LoadMagic = r.readU32();
+    const u32 LoadVersion = r.readU16();
+    if (LoadMagic != MAGIC || LoadVersion != DATA_VERSION) {
+        return false;
+    }
+    mArray.setAutoDelete(false);
+    const u32 LoadMsgGroupTotalNum = r.readU32();
+    const u32 LoadMsgDataTotalNum = r.readU32();
+    const u32 AllocateSize = LoadMsgGroupTotalNum * sizeof(cMsgGroup) + LoadMsgDataTotalNum * sizeof(cMsgData);
+    void* pAllocateBuffer = MtMemoryAllocator::getAllocator(DTI)->memAlloc(AllocateSize, 16u, DTI.getID());
+    if (pAllocateBuffer == nullptr) {
+        deleteAllocateMemory();
+        return false;
+    }
+    mpNativeMsgGroupArray = static_cast<cMsgGroup*>(pAllocateBuffer);
+    for (u32 i = 0; i < LoadMsgGroupTotalNum; i++) {
+        new (&static_cast<cMsgGroup*>(pAllocateBuffer)[i]) cMsgGroup(0u, 0u, 0u, 0u, false);
+    }
+    mNativeMsgGroupArrayNum = LoadMsgGroupTotalNum;
+    mpNativeMsgDataArray = reinterpret_cast<cMsgData*>(&static_cast<cMsgGroup*>(pAllocateBuffer)[LoadMsgGroupTotalNum]);
+    for (u32 i = 0; i < LoadMsgDataTotalNum; i++) {
+        new (&reinterpret_cast<cMsgData*>(&static_cast<cMsgGroup*>(pAllocateBuffer)[LoadMsgGroupTotalNum])[i]) cMsgData(0u, 0u, 0u, 0u, 0u, 0u, -1, 1u);
+    }
+    mNativeMsgDataArrayNum = LoadMsgDataTotalNum;
+    u32 MsgGroupUseCount = 0;
+    u32 MsgDataUseCount = 0;
+    mArray.resize(LoadMsgGroupTotalNum);
+    for (u32 i = 0; i < LoadMsgGroupTotalNum; i++) {
+        const u8 GroupEnable = r.readU8();
+        if (GroupEnable == 0) {
+            mArray.mpArray[static_cast<s32>(i)] = nullptr;
+            continue;
+        }
+        if (MsgGroupUseCount > LoadMsgGroupTotalNum) {
+            deleteAllocateMemory();
+            return false;
+        }
+        mArray.mpArray[static_cast<s32>(i)] = &mpNativeMsgGroupArray[MsgGroupUseCount++];
+        if (!static_cast<cMsgGroup*>(mArray.mpArray[static_cast<s32>(i)])->load(r, mpNativeMsgDataArray, MsgDataUseCount, LoadMsgDataTotalNum)) {
+            deleteAllocateMemory();
+            return false;
+        }
+    }
+    return true;
 }
 
 bool rMsgSet::cMsgGroup::load(MtDataReader& r, rMsgSet::cMsgData* PreAllocMsgDataArray, u32& PreAllocMsgDataUseCount, const u32 PreAllocMsgDataMaxCount) {
@@ -270,6 +175,58 @@ bool rMsgSet::cMsgGroup::load(MtDataReader& r, rMsgSet::cMsgData* PreAllocMsgDat
     return true;
 }
 
+bool rMsgSet::save(MtStream& out) {
+    MtDataWriter w(out, 4096u, 4096u);
+    if (!w.isWritable()) {
+        return false;
+    }
+    w.writeU32(MAGIC);
+    w.writeU16(DATA_VERSION);
+    u32 MsgGroupTotalNum = 0;
+    u32 MsgDataTotalNum = 0;
+    for (u32 i = 0; i < getMsgGroupNum(); i++) {
+        cMsgGroup* pNowGroup = getGroupData(i);
+        if (pNowGroup == nullptr) {
+            continue;
+        }
+        const u32 MsgDataNum = pNowGroup->getMsgDataNum();
+        for (u32 j = 0; j < MsgDataNum; j++) {
+            if (pNowGroup->getMsgData(j) != nullptr) {
+                MsgDataTotalNum++;
+            }
+        }
+        MsgGroupTotalNum++;
+    }
+    w.writeU32(MsgGroupTotalNum);
+    w.writeU32(MsgDataTotalNum);
+    for (u32 i = 0; i < mArray.mLength; i++) {
+        cMsgGroup* pNowGroup = getGroupData(i);
+        if (pNowGroup == nullptr) {
+            w.writeU8(0u);
+            continue;
+        }
+        w.writeU8(1u);
+        pNowGroup->save(w);
+    }
+    return true;
+}
+
+rMsgSet::cMsgGroup* rMsgSet::getGroupData(u32 Idx) {
+    if (Idx < mArray.mLength) {
+        return static_cast<cMsgGroup*>(mArray.getBuffer()[static_cast<int>(Idx)]);
+    } else {
+        return nullptr;
+    }
+}
+
+rMsgSet::cMsgData* rMsgSet::cMsgGroup::getMsgData(u32 Idx) {
+    if (Idx < mMsgData.mLength) {
+        return static_cast<cMsgData*>(mMsgData.getBuffer()[static_cast<int>(Idx)]);
+    } else {
+        return nullptr;
+    }
+}
+
 bool rMsgSet::cMsgGroup::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mGroupSerial);
     nDDOIO::writeData(w, mNpcId);
@@ -290,20 +247,8 @@ bool rMsgSet::cMsgGroup::save(MtDataWriter& w) {
     return true;
 }
 
-rMsgSet::cMsgData* rMsgSet::cMsgGroup::getMsgData(u32 Idx) {
-    if (Idx < mMsgData.mLength) {
-        return static_cast<cMsgData*>(mMsgData.getBuffer()[static_cast<int>(Idx)]);
-    } else {
-        return nullptr;
-    }
-}
-
-MtObject* rMsgSet::cMsgGroup::MyDTI::newInstance() const {
-    return new (16u) cMsgGroup(0u, 0u, 0u, 0u, false);
-}
-
-const MtDTI& rMsgSet::cMsgData::getDTI() const {
-    return rMsgSet::cMsgData::DTI;
+MtObject* rMsgSet::cMsgData::MyDTI::newInstance() const {
+    return new (16u) cMsgData;
 }
 
 rMsgSet::cMsgData::~cMsgData() {
@@ -352,8 +297,63 @@ bool rMsgSet::cMsgData::save(MtDataWriter& w) {
     return true;
 }
 
-MtObject* rMsgSet::cMsgData::MyDTI::newInstance() const {
-    return new (16u) cMsgData;
+MtObject* rMsgSet::cMsgGroup::MyDTI::newInstance() const {
+    return new (16u) cMsgGroup(0u, 0u, 0u, 0u, false);
+}
+
+rMsgSet::cMsgGroup::~cMsgGroup() {
+    if (mMsgData.mAutoDelete) {
+        u32 v3_0;
+        if (mMsgData.mLength != 0) {
+            u32 v0_0 = mMsgData.mLength;
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (mMsgData.mpArray[i0_3] == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    delete mMsgData.mpArray[i0_3];
+                    v1_0 = mMsgData.mLength;
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_0 = v1_0;
+        } else {
+            v3_0 = 0;
+        }
+        memset(static_cast<void*>(mMsgData.mpArray), 0, static_cast<size_t>(v3_0) * 8);
+    }
+    mMsgData.mLength = 0;
+}
+
+void rMsgSet::cMsgGroup::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mGroupSerial", &mGroupSerial, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNpcId", &mNpcId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroupNameSerial", &mGroupNameSerial, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroupType", &mGroupType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNameDispOff", &mNameDispOff, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMsgData", static_cast<MtObject*>(&mMsgData), 0u, 0u);
+}
+
+const MtDTI& rMsgSet::getDTI() const {
+    return rMsgSet::DTI;
+}
+
+MT_CTSTR rMsgSet::getExt() const {
+    return "mss";
+}
+
+const MtDTI& rMsgSet::cMsgGroup::getDTI() const {
+    return rMsgSet::cMsgGroup::DTI;
+}
+
+const MtDTI& rMsgSet::cMsgData::getDTI() const {
+    return rMsgSet::cMsgData::DTI;
 }
 
 inline rMsgSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -368,7 +368,7 @@ inline rMsgSet::cMsgGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 rMsgSet::cMsgGroup::MyDTI rMsgSet::cMsgGroup::DTI("rMsgSet::cMsgGroup", &::MtObject::DTI, 64ul, 0u, 0u);
 
-template MtTypedArray<rMsgSet::cMsgData>::~MtTypedArray();
-
 template MtTypedArray<rMsgSet::cMsgGroup>::~MtTypedArray();
+
+template MtTypedArray<rMsgSet::cMsgData>::~MtTypedArray();
 

@@ -60,12 +60,197 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEquip::getDTI() const {
-    return cpEquip::DTI;
+inline cpEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEquip::MyDTI cpEquip::DTI("cpEquip", &::cpComponent::DTI, 2536ul, 0u, 0u);
+
+inline cpEquip::cEquipInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEquip::cEquipInfo::MyDTI cpEquip::cEquipInfo::DTI("cpEquip::cEquipInfo", &::MtObject::DTI, 96ul, 0u, 0u);
+
+MtObject* cpEquip::MyDTI::newInstance() const {
+    return new (16u) cpEquip;
 }
 
 void* cpEquip::operator new(size_t sz, u32 align) {
     return cpEquip::getAllocator()->memAlloc(sz, align, cpEquip::DTI.getID());
+}
+
+MtObject* cpEquip::cEquipInfo::MyDTI::newInstance() const {
+    return new (16u) cpEquip::cEquipInfo;
+}
+
+u32 cpEquip::cEquipInfo::getMaterialNum() {
+    u32 Num = 0;
+    switch (mBakeType) {
+    case 2: {
+        cBakeModel& BakeModel = sBakingJointOrder::getInstance()->mBakeModelQueue[mBakeHandle].mSoftModels[mBakeIndex];
+        if ((BakeModel.getState() & cBakeModel::S_BAKED) != 0) {
+            return BakeModel.getMaterialNum();
+        }
+        break;
+    }
+    case 1: {
+        cBakeModel& BakeModel = sBakingJointOrder::getInstance()->mBakeModelQueue[mBakeHandle].mSolidModels[mBakeIndex];
+        if ((BakeModel.getState() & cBakeModel::S_BAKED) != 0) {
+            return BakeModel.getMaterialNum();
+        }
+        break;
+    }
+    case 0:
+        break;
+    default:
+        return Num;
+    }
+    if (mpModel != nullptr) {
+        Num = mpModel->mMaterialNum;
+    }
+    return Num;
+}
+
+nDraw::Material* cpEquip::cEquipInfo::getMaterial(u32 index) {
+    nDraw::Material* pMaterial = nullptr;
+    switch (mBakeType) {
+    case BAKE_TYPE_NONE:
+        if (mpModel != nullptr) {
+            pMaterial = mpModel->getMaterial(index);
+        }
+        break;
+    case BAKE_TYPE_SOLID: {
+        cBakeModel& BakeModel = sBakingJointOrder::getInstance()->mBakeModelQueue[mBakeHandle].mSolidModels[mBakeIndex];
+        if ((BakeModel.getState() & 2) != 0) {
+            pMaterial = BakeModel.getMaterial(index);
+        } else if (mpModel != nullptr) {
+            pMaterial = mpModel->getMaterial(index);
+        }
+        break;
+    }
+    case BAKE_TYPE_SOFT: {
+        cBakeModel& BakeModel = sBakingJointOrder::getInstance()->mBakeModelQueue[mBakeHandle].mSoftModels[mBakeIndex];
+        if ((BakeModel.getState() & 2) != 0) {
+            pMaterial = BakeModel.getMaterial(index);
+        } else if (mpModel != nullptr) {
+            pMaterial = mpModel->getMaterial(index);
+        }
+        break;
+    }
+    }
+    return pMaterial;
+}
+
+cBakeModel* cpEquip::cEquipInfo::getBakeModel() {
+    if (mBakeType == cpEquip::BAKE_TYPE_SOFT) {
+        cBakeModel* pBakeModel = &sBakingJointOrder::getInstance()->mBakeModelQueue[static_cast<u32>(mBakeHandle)].mSoftModels[mBakeIndex];
+        return (pBakeModel->getState() & 2u) != 0 ? pBakeModel : nullptr;
+    }
+    if (mBakeType == cpEquip::BAKE_TYPE_SOLID) {
+        cBakeModel* pBakeModel = &sBakingJointOrder::getInstance()->mBakeModelQueue[static_cast<u32>(mBakeHandle)].mSolidModels[mBakeIndex];
+        return (pBakeModel->getState() & 2u) != 0 ? pBakeModel : nullptr;
+    }
+    return nullptr;
+}
+
+void cpEquip::cEquipInfo::move(cpEquip* const pCpEquip) {
+    if (mpDDMrlCtrl == nullptr && sBakingJointOrder::getInstance()->isBaked(mBakeHandle)) {
+        mpDDMrlCtrl = new (16u) cDDMaterialCtrl();
+        if (mpDDMrlCtrl != nullptr) {
+            mpDDMrlCtrl->setBakeModel(getBakeModel());
+            mpDDMrlCtrl->setOwner(static_cast<uBaseModel*>(pCpEquip->getOwner()));
+            mpDDMrlCtrl->getToDefaultData()->setForceEquip(true);
+            mpDDMrlCtrl->init();
+    
+            MtObject* pOwner = pCpEquip->getOwner();
+            if (pOwner != nullptr) {
+                cpDDMrlMgr* pMrlMgr = nullptr;
+                bool IsHuman = pOwner->isKindOf(uHuman::DTI);
+                if (IsHuman) {
+                    uHuman* pHOwner = static_cast<uHuman*>(pOwner);
+                    pMrlMgr = pHOwner->mpDDMrlMgr;
+                } else {
+                    uDDOActorModel* pAOwner = static_cast<uDDOActorModel*>(pOwner);
+                    pMrlMgr = pAOwner->getMrlMgr();
+                }
+                pMrlMgr->setDDMrlCtrlEquip(mpDDMrlCtrl);
+    
+                if (IsHuman && mWepCategory == nWeapon::GUN) {
+                    uHuman* pDDOOwner = static_cast<uHuman*>(pOwner);
+                    uControl* pCtrl = pDDOOwner->getCtrl();
+                    if (pCtrl != nullptr) {
+                        cContextInstHm* pContext = static_cast<cContextInstHm*>(pCtrl->getContextInst());
+                        if (pContext != nullptr) {
+                            cEquipData EquipData = cContextInterface::getContextEquipConst(pContext);
+                            u32 Elem = EquipData.getMainWepElement();
+                            if (Elem >= 2) {
+                                u32 SetElemType = Elem - 2;
+                                u32 SetMaterialType = 13;
+                                mpDDMrlCtrl->setDefaultMaterialMode(SetMaterialType + SetElemType);
+                                pDDOOwner->mpDDMrlMgr->resetMaterialMode();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else if (mpDDMrlCtrl != nullptr && !sBakingJointOrder::getInstance()->isBaked(mBakeHandle)) {
+        MtObject* pOwner = pCpEquip->getOwner();
+        if (pOwner != nullptr) {
+            releaseDDMrlCtrl();
+            if (mpDDMrlCtrl != nullptr) {
+                delete mpDDMrlCtrl;
+                mpDDMrlCtrl = nullptr;
+            }
+        }
+    }
+}
+
+void cpEquip::cEquipInfo::clear() {
+    releaseDDMrlCtrl();
+    mUpdate = false;
+    mpModel = nullptr;
+    if (mpModelRes != nullptr) {
+        mpModelRes->release();
+        mpModelRes = nullptr;
+    }
+    mPartsPatern = 0;
+    mpWepResData = nullptr;
+    mpOwner = nullptr;
+    mColorPatern = -1;
+    mWepCategory = nWeapon::HAND;
+    mHideInfo = 0;
+    mOtherInfo = 0;
+    mModelType = nWeapon::OTHER_MODEL_NUM;
+    mMontageType = MONTAGE_TYPE_PATTERN;
+    if (mpMontage != nullptr) {
+        mpMontage->release();
+        mpMontage = nullptr;
+    }
+    mBakeType = BAKE_TYPE_NONE;
+    mBakeIndex = 0;
+    mBakeHandle = sBakingJointOrder::INVALID_BAKE_HANDLE;
+    if (mpDDMrlCtrl != nullptr) {
+        delete mpDDMrlCtrl;
+        mpDDMrlCtrl = nullptr;
+    }
+}
+
+cpEquip::cEquipInfo::~cEquipInfo() {
+    if (mpModelRes != nullptr) {
+        mpModelRes->release();
+        mpModelRes = nullptr;
+    }
+    if (mpMontage != nullptr) {
+        mpMontage->release();
+        mpMontage = nullptr;
+    }
+    if (mpModel != nullptr) {
+        mpModel->kill();
+        mpModel = nullptr;
+    }
+    releaseDDMrlCtrl();
+    if (mpDDMrlCtrl != nullptr) {
+        delete mpDDMrlCtrl;
+        mpDDMrlCtrl = nullptr;
+    }
 }
 
 cpEquip::cpEquip() {
@@ -128,9 +313,44 @@ cpEquip::~cpEquip() {
     }
 }
 
-void cpEquip::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uModel*>(pOwner);
+void cpEquip::killAllEquip() {
+    killAllWeapon();
+    killAllArmor();
+    if (mHair.mpModel != nullptr) {
+        mHair.mpModel->kill();
+        mHair.mpModel = nullptr;
+    }
+    mHair.clear();
+    if (mBeard.mpModel != nullptr) {
+        mBeard.mpModel->kill();
+        mBeard.mpModel = nullptr;
+    }
+    mBeard.clear();
+    if (mMakeup.mpModel != nullptr) {
+        mMakeup.mpModel->kill();
+        mMakeup.mpModel = nullptr;
+    }
+    mMakeup.clear();
+    if (mUnderwear.mpModel != nullptr) {
+        mUnderwear.mpModel->kill();
+        mUnderwear.mpModel = nullptr;
+    }
+    mUnderwear.clear();
+    if (mUnderwear2.mpModel != nullptr) {
+        mUnderwear2.mpModel->kill();
+        mUnderwear2.mpModel = nullptr;
+    }
+    mUnderwear2.clear();
+    if (mLantern.mpModel != nullptr) {
+        mLantern.mpModel->kill();
+        mLantern.mpModel = nullptr;
+    }
+    mLantern.clear();
+    if (mNpcItem.mpModel != nullptr) {
+        mNpcItem.mpModel->kill();
+        mNpcItem.mpModel = nullptr;
+    }
+    mNpcItem.clear();
 }
 
 void cpEquip::setup() {
@@ -146,219 +366,6 @@ void cpEquip::setup() {
         return;
     }
     pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpEquip::compMoveAfter, "");
-}
-
-void cpEquip::move() {
-    if (!mActive) {
-        return;
-    } else {
-        if (mpOwner != nullptr) {
-            const MtDTI& t0 = mpOwner->getDTI();
-            MT_CTSTR v0_1 = uDDOModel::DTI.mName;
-            for (const MtDTI* v0_0 = &t0;;) {
-                if (v0_1 != v0_0->mName) {
-                    if (v0_0->mpParent != nullptr) {
-                        v0_0 = v0_0->mpParent;
-                    } else {
-                        break;
-                    }
-                } else {
-                    updateWeaponCtrl();
-                    break;
-                }
-            }
-        }
-    }
-    if (mUpdateEquipPresetReq) {
-        mUpdateEquipPresetReq = false;
-        updateEquipPreset();
-        mPresetOption = 0;
-    }
-    mWeapon[0].move(this);
-    mWeapon[1].move(this);
-    mWeapon[2].move(this);
-    mWeapon[3].move(this);
-    mArmor[0].move(this);
-    mArmor[1].move(this);
-    mArmor[2].move(this);
-    mArmor[3].move(this);
-    mArmor[4].move(this);
-    mArmor[5].move(this);
-    mArmor[6].move(this);
-    mHair.move(this);
-    mMakeup.move(this);
-    mBeard.move(this);
-    mUnderwear.move(this);
-    mUnderwear2.move(this);
-    mLantern.move(this);
-    mNpcItem.move(this);
-}
-
-void cpEquip::kill() {
-    killAllEquip();
-}
-
-void cpEquip::updatePtr() {
-    // Approximate from the ELF
-    this->cpComponent::updatePtr();
-    if (mpModel != nullptr) {
-        if (!mpModel->isEnable()) {
-            mpModel = nullptr;
-        }
-    }
-    if (mWeapon[0].mpModel != nullptr) {
-        if ((mWeapon[0].mpModel->mBeFlag - 1u) > 1u) {
-            mWeapon[0].mpModel = nullptr;
-        }
-    }
-    if (mWeapon[0].mpOwner != nullptr) {
-        if ((mWeapon[0].mpOwner->mBeFlag - 1u) > 1u) {
-            mWeapon[0].mpOwner = nullptr;
-        }
-    }
-    if (mWeapon[1].mpModel != nullptr) {
-        if ((mWeapon[1].mpModel->mBeFlag - 1u) > 1u) {
-            mWeapon[1].mpModel = nullptr;
-        }
-    }
-    if (mWeapon[1].mpOwner != nullptr) {
-        if ((mWeapon[1].mpOwner->mBeFlag - 1u) > 1u) {
-            mWeapon[1].mpOwner = nullptr;
-        }
-    }
-    if (mWeapon[2].mpModel != nullptr) {
-        if ((mWeapon[2].mpModel->mBeFlag - 1u) > 1u) {
-            mWeapon[2].mpModel = nullptr;
-        }
-    }
-    if (mWeapon[2].mpOwner != nullptr) {
-        if ((mWeapon[2].mpOwner->mBeFlag - 1u) > 1u) {
-            mWeapon[2].mpOwner = nullptr;
-        }
-    }
-    if (mWeapon[3].mpModel != nullptr) {
-        if ((mWeapon[3].mpModel->mBeFlag - 1u) > 1u) {
-            mWeapon[3].mpModel = nullptr;
-        }
-    }
-    if (mWeapon[3].mpOwner != nullptr) {
-        if ((mWeapon[3].mpOwner->mBeFlag - 1u) > 1u) {
-            mWeapon[3].mpOwner = nullptr;
-        }
-    }
-    for (unsigned int i9_0 = 0; i9_0 != 672; i9_0 = i9_0 + 96u) {
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i9_0) + 1096)) != 0) {
-            if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i9_0) + 1096)) + 16)) & 7u) - 1u) > 1u) {
-                *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i9_0) + 1096) = 0;
-            }
-        }
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i9_0) + 1112)) != 0) {
-            if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i9_0) + 1112)) + 16)) & 7u) - 1u) > 1u) {
-                *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i9_0) + 1112) = 0;
-            }
-        }
-    }
-    if (mHair.mpModel != nullptr) {
-        if (!mHair.mpModel->isEnable()) {
-            mHair.mpModel = nullptr;
-        }
-    }
-    if (mHair.mpOwner != nullptr) {
-        if (!mHair.mpOwner->isEnable()) {
-            mHair.mpOwner = nullptr;
-        }
-    }
-    if (mBeard.mpModel != nullptr) {
-        if (!mBeard.mpModel->isEnable()) {
-            mBeard.mpModel = nullptr;
-        }
-    }
-    if (mBeard.mpOwner != nullptr) {
-        if (!mBeard.mpOwner->isEnable()) {
-            mBeard.mpOwner = nullptr;
-        }
-    }
-    if (mMakeup.mpModel != nullptr) {
-        if (!mMakeup.mpModel->isEnable()) {
-            mMakeup.mpModel = nullptr;
-        }
-    }
-    if (mMakeup.mpOwner != nullptr) {
-        if (!mMakeup.mpOwner->isEnable()) {
-            mMakeup.mpOwner = nullptr;
-        }
-    }
-    if (mUnderwear.mpModel != nullptr) {
-        if (!mUnderwear.mpModel->isEnable()) {
-            mUnderwear.mpModel = nullptr;
-        }
-    }
-    if (mUnderwear.mpOwner != nullptr) {
-        if (!mUnderwear.mpOwner->isEnable()) {
-            mUnderwear.mpOwner = nullptr;
-        }
-    }
-    if (mUnderwear2.mpModel != nullptr) {
-        if (!mUnderwear2.mpModel->isEnable()) {
-            mUnderwear2.mpModel = nullptr;
-        }
-    }
-    if (mUnderwear2.mpOwner != nullptr) {
-        if (!mUnderwear2.mpOwner->isEnable()) {
-            mUnderwear2.mpOwner = nullptr;
-        }
-    }
-    if (mNpcItem.mpModel != nullptr) {
-        if (!mNpcItem.mpModel->isEnable()) {
-            mNpcItem.mpModel = nullptr;
-        }
-    }
-    if (mNpcItem.mpOwner != nullptr) {
-        if (!mNpcItem.mpOwner->isEnable()) {
-            mNpcItem.mpOwner = nullptr;
-        }
-    }
-    if (mLantern.mpModel != nullptr) {
-        if (!mLantern.mpModel->isEnable()) {
-            mLantern.mpModel = nullptr;
-        }
-    }
-    if (mLantern.mpOwner != nullptr) {
-        if (!mLantern.mpOwner->isEnable()) {
-            mLantern.mpOwner = nullptr;
-        }
-    }
-}
-
-void cpEquip::compMoveAfter() {
-    if (!mActive) {
-        return;
-    }
-    if (checkUpdateArmor()) {
-        mUpdate = true;
-    }
-    if (mUpdate) {
-        mUpdate = false;
-        updateArmor();
-    }
-}
-
-void cpEquip::createProperty(MtPropertyList& s) {
-    this->cpComponent::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mArmor", static_cast<MtObject*>(&mArmor[0]), 32u, 7u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWeapon", static_cast<MtObject*>(&mWeapon[0]), 32u, 4u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHair", static_cast<MtObject*>(&mHair), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBeard", static_cast<MtObject*>(&mBeard), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMakeup", static_cast<MtObject*>(&mMakeup), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUnderwear", static_cast<MtObject*>(&mUnderwear), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUnderwear2", static_cast<MtObject*>(&mUnderwear2), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLantern", static_cast<MtObject*>(&mLantern), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNpcItem", static_cast<MtObject*>(&mNpcItem), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpWeaponResTable", "resource", static_cast<void*>(&mpWeaponResTable), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpPartsInfo", "resource", static_cast<void*>(&mpPartsInfo), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpEquipPresetRes", "resource", reinterpret_cast<MT_MFUNC>(&::cpEquip::getEquipPreset), reinterpret_cast<MT_MFUNC>(&::cpEquip::setEquipPreset), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mFlag", &mFlag, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUpdate", &mUpdate, 0u, 0u);
 }
 
 void cpEquip::callbackSetMotion(u32 src, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
@@ -466,6 +473,253 @@ void cpEquip::callbackSetMotion(u32 src, u32 mot_no, f32 hokan, f32 frame, f32 s
             return;
         }
     }
+}
+
+void cpEquip::compMoveAfter() {
+    if (!mActive) {
+        return;
+    }
+    if (checkUpdateArmor()) {
+        mUpdate = true;
+    }
+    if (mUpdate) {
+        mUpdate = false;
+        updateArmor();
+    }
+}
+
+void cpEquip::move() {
+    if (!mActive) {
+        return;
+    } else {
+        if (mpOwner != nullptr) {
+            const MtDTI& t0 = mpOwner->getDTI();
+            MT_CTSTR v0_1 = uDDOModel::DTI.mName;
+            for (const MtDTI* v0_0 = &t0;;) {
+                if (v0_1 != v0_0->mName) {
+                    if (v0_0->mpParent != nullptr) {
+                        v0_0 = v0_0->mpParent;
+                    } else {
+                        break;
+                    }
+                } else {
+                    updateWeaponCtrl();
+                    break;
+                }
+            }
+        }
+    }
+    if (mUpdateEquipPresetReq) {
+        mUpdateEquipPresetReq = false;
+        updateEquipPreset();
+        mPresetOption = 0;
+    }
+    mWeapon[0].move(this);
+    mWeapon[1].move(this);
+    mWeapon[2].move(this);
+    mWeapon[3].move(this);
+    mArmor[0].move(this);
+    mArmor[1].move(this);
+    mArmor[2].move(this);
+    mArmor[3].move(this);
+    mArmor[4].move(this);
+    mArmor[5].move(this);
+    mArmor[6].move(this);
+    mHair.move(this);
+    mMakeup.move(this);
+    mBeard.move(this);
+    mUnderwear.move(this);
+    mUnderwear2.move(this);
+    mLantern.move(this);
+    mNpcItem.move(this);
+}
+
+void cpEquip::updateWeaponCtrl() {
+    if (mFlag & 1) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    u32 seq0 = mpModel->getSequence(2, MOT_BASE);
+    u32 seq1 = mpModel->getSequence(2, MOT_BLEND1);
+    for (u32 i = 0; i < 2; i++) {
+        u32 seq_index = 16 + i;
+        u16 work0 = 0;
+        u16 work1 = 0;
+        bool flag0 = false;
+        bool flag1 = false;
+        if (mpModel->getMotion(MOT_BASE)->getMotionNo() != 0xffff) {
+            work0 = mpModel->getSequenceWork(2, seq_index, MOT_BASE);
+            flag0 = (seq0 & (1 << seq_index)) != 0;
+        }
+        if (mpModel->getMotion(MOT_BLEND1)->getMotionNo() != 0xffff) {
+            work1 = mpModel->getSequenceWork(2, seq_index, MOT_BLEND1);
+            flag1 = (seq1 & (1 << seq_index)) != 0;
+        }
+        u16 work = 0;
+        bool flag = false;
+        if (work0 != 0) {
+            work = work0;
+            flag = flag0;
+        }
+        if (work1 != 0) {
+            work = work1;
+            flag = flag1;
+        }
+        nWeapon::WPN_CTRL cmd = static_cast<nWeapon::WPN_CTRL>(work / 10);
+        nWeapon::WPN_MODEL_INDEX index = static_cast<nWeapon::WPN_MODEL_INDEX>(work % 10);
+        if (cmd == nWeapon::WPN_CTRL_DISP) {
+            setWeaponDisp(index, flag);
+        } else {
+            setWeaponCtrl(index, cmd, flag);
+        }
+    }
+}
+
+__attribute__((weak)) void cpEquip::updateEquipPreset() {
+    DDON_STUB("cpEquip::updateEquipPreset")
+    /* stub */
+}
+
+bool cpEquip::checkUpdateArmor() {
+    bool b0_0;
+    if (mArmor[0].mUpdate) {
+        b0_0 = false;
+    } else {
+        if (mArmor[0].mpWepResData != nullptr) {
+            if (mArmor[0].mpModel != nullptr) {
+                if (mArmor[0].mpModel->mpModel != nullptr) {
+                    mArmor[0].mUpdate = true;
+                    b0_0 = true;
+                } else {
+                    b0_0 = false;
+                }
+            } else {
+                b0_0 = false;
+            }
+        } else {
+            b0_0 = false;
+        }
+    }
+    if (!mArmor[1].mUpdate) {
+        if (mArmor[1].mpWepResData != nullptr) {
+            if (mArmor[1].mpModel != nullptr) {
+                if (mArmor[1].mpModel->mpModel != nullptr) {
+                    mArmor[1].mUpdate = true;
+                    b0_0 = true;
+                }
+            }
+        }
+    }
+    if (!mArmor[2].mUpdate) {
+        if (mArmor[2].mpWepResData != nullptr) {
+            if (mArmor[2].mpModel != nullptr) {
+                if (mArmor[2].mpModel->mpModel != nullptr) {
+                    mArmor[2].mUpdate = true;
+                    b0_0 = true;
+                }
+            }
+        }
+    }
+    if (!mArmor[3].mUpdate) {
+        if (mArmor[3].mpWepResData != nullptr) {
+            if (mArmor[3].mpModel != nullptr) {
+                if (mArmor[3].mpModel->mpModel != nullptr) {
+                    mArmor[3].mUpdate = true;
+                    b0_0 = true;
+                }
+            }
+        }
+    }
+    if (!mArmor[4].mUpdate) {
+        if (mArmor[4].mpWepResData != nullptr) {
+            if (mArmor[4].mpModel != nullptr) {
+                if (mArmor[4].mpModel->mpModel != nullptr) {
+                    mArmor[4].mUpdate = true;
+                    b0_0 = true;
+                }
+            }
+        }
+    }
+    if (!mArmor[5].mUpdate) {
+        if (mArmor[5].mpWepResData != nullptr) {
+            if (mArmor[5].mpModel != nullptr) {
+                if (mArmor[5].mpModel->mpModel != nullptr) {
+                    mArmor[5].mUpdate = true;
+                    b0_0 = true;
+                }
+            }
+        }
+    }
+    if (!mArmor[6].mUpdate) {
+        if (mArmor[6].mpWepResData != nullptr) {
+            if (mArmor[6].mpModel != nullptr) {
+                if (mArmor[6].mpModel->mpModel != nullptr) {
+                    mArmor[6].mUpdate = true;
+                    b0_0 = true;
+                }
+            }
+        }
+    }
+    return b0_0;
+}
+
+void cpEquip::kill() {
+    killAllEquip();
+}
+
+void cpEquip::updatePtr() {
+    cpComponent::updatePtr();
+    if (mpModel != nullptr && !mpModel->isEnable()) {
+        mpModel = nullptr;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        mWeapon[i].updatePtr();
+    }
+    for (u32 i = 0; i < 7; i++) {
+        mArmor[i].updatePtr();
+    }
+    mHair.updatePtr();
+    mBeard.updatePtr();
+    mMakeup.updatePtr();
+    mUnderwear.updatePtr();
+    mUnderwear2.updatePtr();
+    mNpcItem.updatePtr();
+    mLantern.updatePtr();
+}
+
+void cpEquip::createProperty(MtPropertyList& s) {
+    this->cpComponent::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mArmor", static_cast<MtObject*>(&mArmor[0]), 32u, 7u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWeapon", static_cast<MtObject*>(&mWeapon[0]), 32u, 4u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHair", static_cast<MtObject*>(&mHair), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBeard", static_cast<MtObject*>(&mBeard), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMakeup", static_cast<MtObject*>(&mMakeup), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUnderwear", static_cast<MtObject*>(&mUnderwear), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUnderwear2", static_cast<MtObject*>(&mUnderwear2), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLantern", static_cast<MtObject*>(&mLantern), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNpcItem", static_cast<MtObject*>(&mNpcItem), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpWeaponResTable", "resource", static_cast<void*>(&mpWeaponResTable), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpPartsInfo", "resource", static_cast<void*>(&mpPartsInfo), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpEquipPresetRes", "resource", reinterpret_cast<MT_MFUNC>(&::cpEquip::getEquipPreset), reinterpret_cast<MT_MFUNC>(&::cpEquip::setEquipPreset), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mFlag", &mFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUpdate", &mUpdate, 0u, 0u);
+}
+
+static auto ddon_emit_0x01a59a60 __attribute__((used)) = &cpEquip::getEquipPreset;
+
+void cpEquip::setEquipPreset(rEquipPreset* pEquipPreset, u32 option) {
+    if (mpEquipPresetRes != nullptr) {
+        mpEquipPresetRes->release();
+        mpEquipPresetRes = nullptr;
+    }
+    if (pEquipPreset != nullptr) {
+        mpEquipPresetRes = pEquipPreset;
+        pEquipPreset->addRef();
+    }
+    mUpdateEquipPresetReq = true;
+    mPresetOption = option;
 }
 
 void cpEquip::setWeapon(u32 index, uWeapon* pWpn) {
@@ -963,6 +1217,14 @@ void cpEquip::killAllWeapon() {
     mWeapon[3].clear();
 }
 
+void cpEquip::killWeaponBJ(u32 index) {
+    if (mWeapon[index].mpModel == nullptr) {
+        return;
+    }
+    mWeapon[index].mpModel->kill();
+    mWeapon[index].mpModel = nullptr;
+}
+
 void cpEquip::killAllArmor() {
     if (mArmor[0].mpModel != nullptr) {
         mArmor[0].mpModel->kill();
@@ -1001,85 +1263,227 @@ void cpEquip::killAllArmor() {
     mArmor[6].clear();
 }
 
-void cpEquip::killAllEquip() {
-    killAllWeapon();
-    killAllArmor();
-    if (mHair.mpModel != nullptr) {
-        mHair.mpModel->kill();
-        mHair.mpModel = nullptr;
+void cpEquip::killAllArmorBJ() {
+    if (mArmor[0].mpModel != nullptr) {
+        mArmor[0].mpModel->kill();
+        mArmor[0].mpModel = nullptr;
     }
-    mHair.clear();
-    if (mBeard.mpModel != nullptr) {
-        mBeard.mpModel->kill();
-        mBeard.mpModel = nullptr;
+    if (mArmor[1].mpModel != nullptr) {
+        mArmor[1].mpModel->kill();
+        mArmor[1].mpModel = nullptr;
     }
-    mBeard.clear();
-    if (mMakeup.mpModel != nullptr) {
-        mMakeup.mpModel->kill();
-        mMakeup.mpModel = nullptr;
+    if (mArmor[2].mpModel != nullptr) {
+        mArmor[2].mpModel->kill();
+        mArmor[2].mpModel = nullptr;
     }
-    mMakeup.clear();
-    if (mUnderwear.mpModel != nullptr) {
-        mUnderwear.mpModel->kill();
-        mUnderwear.mpModel = nullptr;
+    if (mArmor[3].mpModel != nullptr) {
+        mArmor[3].mpModel->kill();
+        mArmor[3].mpModel = nullptr;
     }
-    mUnderwear.clear();
-    if (mUnderwear2.mpModel != nullptr) {
-        mUnderwear2.mpModel->kill();
-        mUnderwear2.mpModel = nullptr;
+    if (mArmor[4].mpModel != nullptr) {
+        mArmor[4].mpModel->kill();
+        mArmor[4].mpModel = nullptr;
     }
-    mUnderwear2.clear();
-    if (mLantern.mpModel != nullptr) {
-        mLantern.mpModel->kill();
-        mLantern.mpModel = nullptr;
+    if (mArmor[5].mpModel != nullptr) {
+        mArmor[5].mpModel->kill();
+        mArmor[5].mpModel = nullptr;
     }
-    mLantern.clear();
-    if (mNpcItem.mpModel != nullptr) {
-        mNpcItem.mpModel->kill();
-        mNpcItem.mpModel = nullptr;
+    if (mArmor[6].mpModel != nullptr) {
+        mArmor[6].mpModel->kill();
+        mArmor[6].mpModel = nullptr;
     }
-    mNpcItem.clear();
 }
 
-void cpEquip::updateWeaponCtrl() {
-    if (mFlag & 1) {
+void cpEquip::killHairBJ() {
+    if (mHair.mpModel == nullptr) {
         return;
     }
-    if (mpModel == nullptr) {
+    mHair.mpModel->kill();
+    mHair.mpModel = nullptr;
+}
+
+void cpEquip::killBeardBJ() {
+    if (mBeard.mpModel == nullptr) {
         return;
     }
-    u32 seq0 = mpModel->getSequence(2, MOT_BASE);
-    u32 seq1 = mpModel->getSequence(2, MOT_BLEND1);
-    for (u32 i = 0; i < 2; i++) {
-        u32 seq_index = 16 + i;
-        u16 work0 = 0;
-        u16 work1 = 0;
-        bool flag0 = false;
-        bool flag1 = false;
-        if (mpModel->getMotion(MOT_BASE)->getMotionNo() != 0xffff) {
-            work0 = mpModel->getSequenceWork(2, seq_index, MOT_BASE);
-            flag0 = (seq0 & (1 << seq_index)) != 0;
+    mBeard.mpModel->kill();
+    mBeard.mpModel = nullptr;
+}
+
+void cpEquip::killMakeupBJ() {
+    if (mMakeup.mpModel == nullptr) {
+        return;
+    }
+    mMakeup.mpModel->kill();
+    mMakeup.mpModel = nullptr;
+}
+
+void cpEquip::killUnderwearBJ() {
+    if (mUnderwear.mpModel == nullptr) {
+        return;
+    }
+    mUnderwear.mpModel->kill();
+    mUnderwear.mpModel = nullptr;
+}
+
+void cpEquip::killUnderwear2BJ() {
+    if (mUnderwear2.mpModel == nullptr) {
+        return;
+    }
+    mUnderwear2.mpModel->kill();
+    mUnderwear2.mpModel = nullptr;
+}
+
+void cpEquip::setWeaponDisp(nWeapon::WPN_MODEL_INDEX index, bool flag) {
+    if (index == nWeapon::WPN_MODEL_ALL) {
+        unsigned int i0_3 = 0;
+        const MtDTI* v1_0;
+        for (;;) {
+            if (mWeapon[i0_3].mpModel != nullptr) {
+                const MtDTI& t0 = mWeapon[i0_3].mpModel->getDTI();
+                MT_CTSTR v1_1 = uWeapon::DTI.mName;
+                v1_0 = &t0;
+                for (;;) {
+                    if (v1_1 != v1_0->mName) {
+                        if (v1_0->mpParent != nullptr) {
+                            v1_0 = v1_0->mpParent;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        uModel* t1 = mWeapon[i0_3].mpModel;
+                        if (t1 != nullptr) {
+                            unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16);
+                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16) = !flag ? (t2 & 0xFFFFF7FFu) : (t2 | 2048u);
+                            if ((t2 & 18439u) == 18434) {
+                                if (((!flag ? (t2 & 0xFFFFF7FFu) : (t2 | 2048u)) & 18439u) != 18434) {
+                                    t1->callbackChangeVisibleTrueToFalse();
+                                }
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+            if ((i0_3 + 1u) != 4) {
+                i0_3 = i0_3 + 1u;
+            } else {
+                break;
+            }
         }
-        if (mpModel->getMotion(MOT_BLEND1)->getMotionNo() != 0xffff) {
-            work1 = mpModel->getSequenceWork(2, seq_index, MOT_BLEND1);
-            flag1 = (seq1 & (1 << seq_index)) != 0;
+    } else {
+        unsigned int i4_3 = 0;
+        const MtDTI* v5_0;
+        for (;;) {
+            if (mWeapon[i4_3].mpModel != nullptr) {
+                const MtDTI& t3 = mWeapon[i4_3].mpModel->getDTI();
+                MT_CTSTR v5_1 = uWeapon::DTI.mName;
+                v5_0 = &t3;
+                for (;;) {
+                    if (v5_1 != v5_0->mName) {
+                        if (v5_0->mpParent != nullptr) {
+                            v5_0 = v5_0->mpParent;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        uModel* t4 = mWeapon[i4_3].mpModel;
+                        if (t4 != nullptr) {
+                            if (static_cast<unsigned int>(index) == i4_3) {
+                                unsigned int t5 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t4) + 16);
+                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t4) + 16) = !flag ? (t5 & 0xFFFFF7FFu) : (t5 | 2048u);
+                                if ((t5 & 18439u) == 18434) {
+                                    if (((!flag ? (t5 & 0xFFFFF7FFu) : (t5 | 2048u)) & 18439u) != 18434) {
+                                        t4->callbackChangeVisibleTrueToFalse();
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+            if ((i4_3 + 1u) != 4) {
+                i4_3 = i4_3 + 1u;
+            } else {
+                break;
+            }
         }
-        u16 work = 0;
-        bool flag = false;
-        if (work0 != 0) {
-            work = work0;
-            flag = flag0;
+    }
+}
+
+void cpEquip::setWeaponCtrl(nWeapon::WPN_MODEL_INDEX index, nWeapon::WPN_CTRL cmd, bool flag) {
+    if (static_cast<u32>(cmd) >= nWeapon::WPN_CTRL_NUM || cmd == nWeapon::WPN_CTRL_DISP || static_cast<u32>(index) > nWeapon::WPN_MODEL_ALL) {
+        return;
+    }
+    bool update = true;
+    uWeapon::WPN_MODE mode = uWeapon::WPN_MODE_DEFAULT;
+    if (cmd == nWeapon::WPN_CTRL_DEFAULT) {
+        if (!flag) {
+            update = false;
         }
-        if (work1 != 0) {
-            work = work1;
-            flag = flag1;
+    } else if (flag) {
+        switch (cmd) {
+        case nWeapon::WPN_CTRL_HOLD:
+            mode = uWeapon::WPN_MODE_HOLD;
+            break;
+        case nWeapon::WPN_CTRL_USE_DAMAGE_OFFSET:
+            mode = uWeapon::WPN_MODE_USE_DAMAGE_OFFSET;
+            break;
+        case nWeapon::WPN_CTRL_FORCE_DAMAGE_OFFSET:
+            mode = uWeapon::WPN_MODE_FORCE_DAMAGE_OFFSET;
+            break;
+        case nWeapon::WPN_CTRL_SPECIAL_OFFSET:
+            mode = uWeapon::WPN_MODE_SPECIAL_OFFSET;
+            break;
+        default:
+            break;
         }
-        nWeapon::WPN_CTRL cmd = static_cast<nWeapon::WPN_CTRL>(work / 10);
-        nWeapon::WPN_MODEL_INDEX index = static_cast<nWeapon::WPN_MODEL_INDEX>(work % 10);
-        if (cmd == nWeapon::WPN_CTRL_DISP) {
-            setWeaponDisp(index, flag);
-        } else {
-            setWeaponCtrl(index, cmd, flag);
+    } else {
+        mode = uWeapon::WPN_MODE_NORMAL;
+    }
+    if (!update) {
+        return;
+    }
+    if (index == nWeapon::WPN_MODEL_ALL) {
+        for (u32 i = 0; i < 4; i++) {
+            uWeapon* pWpn = static_cast<uWeapon*>(mWeapon[i].mpModel);
+            if (pWpn != nullptr) {
+                pWpn->setWeaponMode(mode);
+            }
+        }
+    } else if (index == nWeapon::WPN_MODEL_RIGHT || index == nWeapon::WPN_MODEL_LEFT) {
+        s32 right_jnt_no[5] = {150, 152, 6, 7, 8};
+        s32 left_jnt_no[4] = {151, 10, 11, 12};
+        s32* pJntNoTbl;
+        u32 JntNoTblNum;
+        switch (index) {
+        case nWeapon::WPN_MODEL_RIGHT:
+            pJntNoTbl = right_jnt_no;
+            JntNoTblNum = 5;
+            break;
+        case nWeapon::WPN_MODEL_LEFT:
+            pJntNoTbl = left_jnt_no;
+            JntNoTblNum = 4;
+            break;
+        default:
+            return;
+        }
+        for (u32 i = 0; i < 4; i++) {
+            uWeapon* pWpn = static_cast<uWeapon*>(mWeapon[i].mpModel);
+            if (pWpn != nullptr) {
+                for (u32 j = 0; j < JntNoTblNum; j++) {
+                    if (pWpn->mCnsJointNo[1] == pJntNoTbl[j]) {
+                        pWpn->setWeaponMode(mode);
+                        break;
+                    }
+                }
+            }
+        }
+    } else if (static_cast<u32>(index) <= nWeapon::WPN_MODEL_SUB1) {
+        uWeapon* pWpn = static_cast<uWeapon*>(mWeapon[index].mpModel);
+        if (pWpn != nullptr) {
+            pWpn->setWeaponMode(mode);
         }
     }
 }
@@ -1087,145 +1491,6 @@ void cpEquip::updateWeaponCtrl() {
 __attribute__((weak)) void cpEquip::resetWeaponCtrl() {
     DDON_STUB("cpEquip::resetWeaponCtrl")
     /* stub */
-}
-
-bool cpEquip::checkUpdateArmor() {
-    bool b0_0;
-    if (mArmor[0].mUpdate) {
-        b0_0 = false;
-    } else {
-        if (mArmor[0].mpWepResData != nullptr) {
-            if (mArmor[0].mpModel != nullptr) {
-                if (mArmor[0].mpModel->mpModel != nullptr) {
-                    mArmor[0].mUpdate = true;
-                    b0_0 = true;
-                } else {
-                    b0_0 = false;
-                }
-            } else {
-                b0_0 = false;
-            }
-        } else {
-            b0_0 = false;
-        }
-    }
-    if (!mArmor[1].mUpdate) {
-        if (mArmor[1].mpWepResData != nullptr) {
-            if (mArmor[1].mpModel != nullptr) {
-                if (mArmor[1].mpModel->mpModel != nullptr) {
-                    mArmor[1].mUpdate = true;
-                    b0_0 = true;
-                }
-            }
-        }
-    }
-    if (!mArmor[2].mUpdate) {
-        if (mArmor[2].mpWepResData != nullptr) {
-            if (mArmor[2].mpModel != nullptr) {
-                if (mArmor[2].mpModel->mpModel != nullptr) {
-                    mArmor[2].mUpdate = true;
-                    b0_0 = true;
-                }
-            }
-        }
-    }
-    if (!mArmor[3].mUpdate) {
-        if (mArmor[3].mpWepResData != nullptr) {
-            if (mArmor[3].mpModel != nullptr) {
-                if (mArmor[3].mpModel->mpModel != nullptr) {
-                    mArmor[3].mUpdate = true;
-                    b0_0 = true;
-                }
-            }
-        }
-    }
-    if (!mArmor[4].mUpdate) {
-        if (mArmor[4].mpWepResData != nullptr) {
-            if (mArmor[4].mpModel != nullptr) {
-                if (mArmor[4].mpModel->mpModel != nullptr) {
-                    mArmor[4].mUpdate = true;
-                    b0_0 = true;
-                }
-            }
-        }
-    }
-    if (!mArmor[5].mUpdate) {
-        if (mArmor[5].mpWepResData != nullptr) {
-            if (mArmor[5].mpModel != nullptr) {
-                if (mArmor[5].mpModel->mpModel != nullptr) {
-                    mArmor[5].mUpdate = true;
-                    b0_0 = true;
-                }
-            }
-        }
-    }
-    if (!mArmor[6].mUpdate) {
-        if (mArmor[6].mpWepResData != nullptr) {
-            if (mArmor[6].mpModel != nullptr) {
-                if (mArmor[6].mpModel->mpModel != nullptr) {
-                    mArmor[6].mUpdate = true;
-                    b0_0 = true;
-                }
-            }
-        }
-    }
-    return b0_0;
-}
-
-void cpEquip::setEquipPreset(rEquipPreset* pEquipPreset, u32 option) {
-    if (mpEquipPresetRes != nullptr) {
-        mpEquipPresetRes->release();
-        mpEquipPresetRes = nullptr;
-    }
-    if (pEquipPreset != nullptr) {
-        mpEquipPresetRes = pEquipPreset;
-        pEquipPreset->addRef();
-    }
-    mUpdateEquipPresetReq = true;
-    mPresetOption = option;
-}
-
-__attribute__((weak)) void cpEquip::updateEquipPreset() {
-    DDON_STUB("cpEquip::updateEquipPreset")
-    /* stub */
-}
-
-__attribute__((weak)) void cpEquip::removeEquip(const nCharacterData::EQUIP_SLOT_TYPE category) {
-    DDON_STUB("cpEquip::removeEquip")
-    /* stub */
-}
-
-__attribute__((weak)) bool cpEquip::setEquip(u32 itemID, u32 colorNo, u32 sex, const cItemParam* pItemParam, const cItemParam* pPerformanceParam, bool isDefaultDisp) {
-    DDON_STUB("cpEquip::setEquip")
-    return {};
-}
-
-static auto ddon_emit_0x01a59a60 __attribute__((used)) = &cpEquip::getEquipPreset;
-
-void cpEquip::changeArmor(u64 ResId, u32 index, u8 partsPatern, s8 colorPatern) {
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpWeaponResTable == nullptr) {
-        return;
-    }
-    cWeaponResTable* pData = nullptr;
-    setArmor(index, nullptr);
-    for (u32 i = 0; i < mpWeaponResTable->getDataNum(); i++) {
-        pData = mpWeaponResTable->getData(i);
-        if (pData->mpModelRes.mId == ResId) {
-            break;
-        }
-    }
-    if (pData != nullptr) {
-        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(pData->mArcTag);
-        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MODEL");
-        bool result = sArchiveManager::getInstance()->isEnableArcRes(ArcTagId, SearchId);
-        if (result) {
-            uArmor* pArmor = uArmor::createArmorModel(pData, mpModel, partsPatern, colorPatern);
-            setArmor(index, pArmor);
-        }
-    }
 }
 
 void cpEquip::changeWeapon(nWeapon::WEAPON_CATEGORY wepCategory, u64 ResId, u32 index, u8 partsPatern, s8 colorPatern) {
@@ -1264,6 +1529,100 @@ void cpEquip::changeWeapon(nWeapon::WEAPON_CATEGORY wepCategory, u64 ResId, u32 
             }
         }
     }
+}
+
+void cpEquip::changeArmor(u64 ResId, u32 index, u8 partsPatern, s8 colorPatern) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpWeaponResTable == nullptr) {
+        return;
+    }
+    cWeaponResTable* pData = nullptr;
+    setArmor(index, nullptr);
+    for (u32 i = 0; i < mpWeaponResTable->getDataNum(); i++) {
+        pData = mpWeaponResTable->getData(i);
+        if (pData->mpModelRes.mId == ResId) {
+            break;
+        }
+    }
+    if (pData != nullptr) {
+        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(pData->mArcTag);
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MODEL");
+        bool result = sArchiveManager::getInstance()->isEnableArcRes(ArcTagId, SearchId);
+        if (result) {
+            uArmor* pArmor = uArmor::createArmorModel(pData, mpModel, partsPatern, colorPatern);
+            setArmor(index, pArmor);
+        }
+    }
+}
+
+void cpEquip::removeEquip(const nCharacterData::EQUIP_SLOT_TYPE category) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    const u32 index = cEquipData::convEquipCateToIndex(category);
+    if (category < nCharacterData::EQUIP_SLOT_WEP_END) {
+        setWeapon(index, nullptr);
+        setWeapon(index + 2, nullptr);
+    } else if (category != nCharacterData::EQUIP_SLOT_LANTERN) {
+        u32 armor_index = convEquipCatgoryToArmorIndex(category);
+        if (armor_index < ARMOR_MAX) {
+            setArmor(armor_index, nullptr);
+        }
+    } else {
+        setLantern(nullptr);
+    }
+}
+
+__attribute__((weak)) void cpEquip::applyPrimeFieldParts(MtObject* pObj) {
+    DDON_STUB("cpEquip::applyPrimeFieldParts")
+    /* stub */
+}
+
+void cpEquip::setPrimeFieldParts(uModel* pModel, s32 parts, cpEquip* pEquip) {
+    if (pModel == nullptr) {
+        return;
+    }
+    if (pModel->mpModel == nullptr) {
+        return;
+    }
+    if (pEquip->mpPartsInfo == nullptr) {
+        return;
+    }
+    bool partsOn = true;
+    for (u32 i = 0; i < ARMOR_MAX; i++) {
+        cEquipInfo* pInfo = &pEquip->mArmor[i];
+        if (pInfo->mpMontage != nullptr && (pInfo->mHideInfo & (1 << parts)) != 0) {
+            partsOn = false;
+            break;
+        }
+    }
+    pEquip->mpPartsInfo->setParts(pModel, parts, partsOn, pEquip);
+    pEquip->mpPartsInfo->setScar(pModel, parts, partsOn, pEquip);
+    for (u32 i = 0; i < ARMOR_MAX; i++) {
+        uArmor* pArmor = pEquip->getArmor(i);
+        if (pArmor != nullptr) {
+            pEquip->mpPartsInfo->setParts(pArmor, parts, partsOn, pEquip);
+        }
+    }
+    uArmor* pHair = pEquip->getHair();
+    if (pHair != nullptr) {
+        pEquip->mpPartsInfo->setParts(pHair, parts, partsOn, nullptr);
+    }
+    uArmor* pBeard = pEquip->getBeard();
+    if (pBeard != nullptr) {
+        pEquip->mpPartsInfo->setParts(pBeard, parts, partsOn, nullptr);
+    }
+    uArmor* pMakeup = pEquip->getMakeup();
+    if (pMakeup != nullptr) {
+        pEquip->mpPartsInfo->setParts(pMakeup, parts, partsOn, nullptr);
+    }
+}
+
+__attribute__((weak)) void cpEquip::applyPrimeFieldPartsBJ(MtObject* pObj) {
+    DDON_STUB("cpEquip::applyPrimeFieldPartsBJ")
+    /* stub */
 }
 
 void cpEquip::resetSimulation() {
@@ -1430,376 +1789,61 @@ void cpEquip::setGrassWind(bool isGrassWind) {
     }
 }
 
-void cpEquip::killAllArmorBJ() {
-    if (mArmor[0].mpModel != nullptr) {
-        mArmor[0].mpModel->kill();
-        mArmor[0].mpModel = nullptr;
-    }
-    if (mArmor[1].mpModel != nullptr) {
-        mArmor[1].mpModel->kill();
-        mArmor[1].mpModel = nullptr;
-    }
-    if (mArmor[2].mpModel != nullptr) {
-        mArmor[2].mpModel->kill();
-        mArmor[2].mpModel = nullptr;
-    }
-    if (mArmor[3].mpModel != nullptr) {
-        mArmor[3].mpModel->kill();
-        mArmor[3].mpModel = nullptr;
-    }
-    if (mArmor[4].mpModel != nullptr) {
-        mArmor[4].mpModel->kill();
-        mArmor[4].mpModel = nullptr;
-    }
-    if (mArmor[5].mpModel != nullptr) {
-        mArmor[5].mpModel->kill();
-        mArmor[5].mpModel = nullptr;
-    }
-    if (mArmor[6].mpModel != nullptr) {
-        mArmor[6].mpModel->kill();
-        mArmor[6].mpModel = nullptr;
-    }
-}
-
-void cpEquip::killHairBJ() {
-    if (mHair.mpModel == nullptr) {
-        return;
-    }
-    mHair.mpModel->kill();
-    mHair.mpModel = nullptr;
-}
-
-void cpEquip::killBeardBJ() {
-    if (mBeard.mpModel == nullptr) {
-        return;
-    }
-    mBeard.mpModel->kill();
-    mBeard.mpModel = nullptr;
-}
-
-void cpEquip::killMakeupBJ() {
-    if (mMakeup.mpModel == nullptr) {
-        return;
-    }
-    mMakeup.mpModel->kill();
-    mMakeup.mpModel = nullptr;
-}
-
-void cpEquip::killUnderwearBJ() {
-    if (mUnderwear.mpModel == nullptr) {
-        return;
-    }
-    mUnderwear.mpModel->kill();
-    mUnderwear.mpModel = nullptr;
-}
-
-void cpEquip::killUnderwear2BJ() {
-    if (mUnderwear2.mpModel == nullptr) {
-        return;
-    }
-    mUnderwear2.mpModel->kill();
-    mUnderwear2.mpModel = nullptr;
-}
-
-void cpEquip::killWeaponBJ(u32 index) {
-    if (mWeapon[index].mpModel == nullptr) {
-        return;
-    }
-    mWeapon[index].mpModel->kill();
-    mWeapon[index].mpModel = nullptr;
-}
-
-__attribute__((weak)) void cpEquip::applyAllArmorMontage() {
-    DDON_STUB("cpEquip::applyAllArmorMontage")
-    /* stub */
-}
-
-void cpEquip::setWeaponCtrl(nWeapon::WPN_MODEL_INDEX index, nWeapon::WPN_CTRL cmd, bool flag) {
-    if (static_cast<u32>(cmd) >= nWeapon::WPN_CTRL_NUM || cmd == nWeapon::WPN_CTRL_DISP || static_cast<u32>(index) > nWeapon::WPN_MODEL_ALL) {
-        return;
-    }
-    bool update = true;
-    uWeapon::WPN_MODE mode = uWeapon::WPN_MODE_DEFAULT;
-    if (cmd == nWeapon::WPN_CTRL_DEFAULT) {
-        if (!flag) {
-            update = false;
-        }
-    } else if (flag) {
-        switch (cmd) {
-        case nWeapon::WPN_CTRL_HOLD:
-            mode = uWeapon::WPN_MODE_HOLD;
-            break;
-        case nWeapon::WPN_CTRL_USE_DAMAGE_OFFSET:
-            mode = uWeapon::WPN_MODE_USE_DAMAGE_OFFSET;
-            break;
-        case nWeapon::WPN_CTRL_FORCE_DAMAGE_OFFSET:
-            mode = uWeapon::WPN_MODE_FORCE_DAMAGE_OFFSET;
-            break;
-        case nWeapon::WPN_CTRL_SPECIAL_OFFSET:
-            mode = uWeapon::WPN_MODE_SPECIAL_OFFSET;
-            break;
-        default:
-            break;
-        }
-    } else {
-        mode = uWeapon::WPN_MODE_NORMAL;
-    }
-    if (!update) {
-        return;
-    }
-    if (index == nWeapon::WPN_MODEL_ALL) {
-        for (u32 i = 0; i < 4; i++) {
-            uWeapon* pWpn = static_cast<uWeapon*>(mWeapon[i].mpModel);
-            if (pWpn != nullptr) {
-                pWpn->setWeaponMode(mode);
-            }
-        }
-    } else if (index == nWeapon::WPN_MODEL_RIGHT || index == nWeapon::WPN_MODEL_LEFT) {
-        s32 right_jnt_no[5] = {150, 152, 6, 7, 8};
-        s32 left_jnt_no[4] = {151, 10, 11, 12};
-        s32* pJntNoTbl;
-        u32 JntNoTblNum;
-        switch (index) {
-        case nWeapon::WPN_MODEL_RIGHT:
-            pJntNoTbl = right_jnt_no;
-            JntNoTblNum = 5;
-            break;
-        case nWeapon::WPN_MODEL_LEFT:
-            pJntNoTbl = left_jnt_no;
-            JntNoTblNum = 4;
-            break;
-        default:
-            return;
-        }
-        for (u32 i = 0; i < 4; i++) {
-            uWeapon* pWpn = static_cast<uWeapon*>(mWeapon[i].mpModel);
-            if (pWpn != nullptr) {
-                for (u32 j = 0; j < JntNoTblNum; j++) {
-                    if (pWpn->mCnsJointNo[1] == pJntNoTbl[j]) {
-                        pWpn->setWeaponMode(mode);
-                        break;
+void cpEquip::applyAllArmorMontage() {
+    applyPrimeFieldPartsBJ(mpModel);
+    
+    for (u32 i = 0; i < ARMOR_MAX; ++i) {
+        cEquipInfo* pEquipInfo = &mArmor[i];
+        if (pEquipInfo->mpMontage != nullptr) {
+            cBakeModel* pBakeModel = pEquipInfo->getBakeModel();
+            if (pBakeModel != nullptr) {
+                if (pEquipInfo->mMontageType == MONTAGE_TYPE_PATTERN_AND_COLOR) {
+                    u32 PartsPattern = pEquipInfo->mPartsPatern;
+                    pEquipInfo->mpMontage->applyColorBJ_NPC(pBakeModel, PartsPattern);
+                } else {
+                    s8 ColorPattern = pEquipInfo->mColorPatern;
+                    if (ColorPattern >= 0) {
+                        pEquipInfo->mpMontage->applyColorBJ(pBakeModel, ColorPattern, false);
                     }
                 }
             }
         }
-    } else if (static_cast<u32>(index) <= nWeapon::WPN_MODEL_SUB1) {
-        uWeapon* pWpn = static_cast<uWeapon*>(mWeapon[index].mpModel);
-        if (pWpn != nullptr) {
-            pWpn->setWeaponMode(mode);
-        }
     }
-}
-
-void cpEquip::setWeaponDisp(nWeapon::WPN_MODEL_INDEX index, bool flag) {
-    if (index == nWeapon::WPN_MODEL_ALL) {
-        unsigned int i0_3 = 0;
-        const MtDTI* v1_0;
-        for (;;) {
-            if (mWeapon[i0_3].mpModel != nullptr) {
-                const MtDTI& t0 = mWeapon[i0_3].mpModel->getDTI();
-                MT_CTSTR v1_1 = uWeapon::DTI.mName;
-                v1_0 = &t0;
-                for (;;) {
-                    if (v1_1 != v1_0->mName) {
-                        if (v1_0->mpParent != nullptr) {
-                            v1_0 = v1_0->mpParent;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        uModel* t1 = mWeapon[i0_3].mpModel;
-                        if (t1 != nullptr) {
-                            unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16);
-                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16) = !flag ? (t2 & 0xFFFFF7FFu) : (t2 | 2048u);
-                            if ((t2 & 18439u) == 18434) {
-                                if (((!flag ? (t2 & 0xFFFFF7FFu) : (t2 | 2048u)) & 18439u) != 18434) {
-                                    t1->callbackChangeVisibleTrueToFalse();
-                                }
-                            }
-                        }
-                        break;
+    
+    if (mWeapon[WEAPON_MAIN].mWepCategory == nWeapon::GUN) {
+        cEquipInfo* pEquipInfo = &mWeapon[WEAPON_MAIN];
+        if (pEquipInfo->mpMontage != nullptr) {
+            cBakeModel* pBakeModel = pEquipInfo->getBakeModel();
+            if (pBakeModel != nullptr) {
+                if (pEquipInfo->mMontageType == MONTAGE_TYPE_PATTERN_AND_COLOR) {
+                    u32 PartsPattern = pEquipInfo->mPartsPatern;
+                    pEquipInfo->mpMontage->applyColorBJ_NPC(pBakeModel, PartsPattern);
+                } else {
+                    s8 ColorPattern = pEquipInfo->mColorPatern;
+                    if (ColorPattern >= 0) {
+                        pEquipInfo->mpMontage->applyColorBJ(pBakeModel, ColorPattern, false);
                     }
                 }
-            }
-            if ((i0_3 + 1u) != 4) {
-                i0_3 = i0_3 + 1u;
-            } else {
-                break;
-            }
-        }
-    } else {
-        unsigned int i4_3 = 0;
-        const MtDTI* v5_0;
-        for (;;) {
-            if (mWeapon[i4_3].mpModel != nullptr) {
-                const MtDTI& t3 = mWeapon[i4_3].mpModel->getDTI();
-                MT_CTSTR v5_1 = uWeapon::DTI.mName;
-                v5_0 = &t3;
-                for (;;) {
-                    if (v5_1 != v5_0->mName) {
-                        if (v5_0->mpParent != nullptr) {
-                            v5_0 = v5_0->mpParent;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        uModel* t4 = mWeapon[i4_3].mpModel;
-                        if (t4 != nullptr) {
-                            if (static_cast<unsigned int>(index) == i4_3) {
-                                unsigned int t5 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t4) + 16);
-                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t4) + 16) = !flag ? (t5 & 0xFFFFF7FFu) : (t5 | 2048u);
-                                if ((t5 & 18439u) == 18434) {
-                                    if (((!flag ? (t5 & 0xFFFFF7FFu) : (t5 | 2048u)) & 18439u) != 18434) {
-                                        t4->callbackChangeVisibleTrueToFalse();
-                                    }
-                                }
-                            }
-                        }
-                        break;
-                    }
-                }
-            }
-            if ((i4_3 + 1u) != 4) {
-                i4_3 = i4_3 + 1u;
-            } else {
-                break;
             }
         }
     }
 }
 
-__attribute__((weak)) void cpEquip::applyPrimeFieldParts(MtObject* pObj) {
-    DDON_STUB("cpEquip::applyPrimeFieldParts")
-    /* stub */
-}
-
-__attribute__((weak)) void cpEquip::setPrimeFieldParts(uModel* pModel, s32 parts, cpEquip* pEquip) {
-    DDON_STUB("cpEquip::setPrimeFieldParts")
-    /* stub */
-}
-
-__attribute__((weak)) void cpEquip::applyPrimeFieldPartsBJ(MtObject* pObj) {
-    DDON_STUB("cpEquip::applyPrimeFieldPartsBJ")
-    /* stub */
-}
-
-inline cpEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEquip::MyDTI cpEquip::DTI("cpEquip", &::cpComponent::DTI, 2536ul, 0u, 0u);
-
-MtObject* cpEquip::MyDTI::newInstance() const {
-    return new (16u) cpEquip;
+__attribute__((weak)) bool cpEquip::setEquip(u32 itemID, u32 colorNo, u32 sex, const cItemParam* pItemParam, const cItemParam* pPerformanceParam, bool isDefaultDisp) {
+    DDON_STUB("cpEquip::setEquip")
+    return {};
 }
 
 const MtDTI& cpEquip::cEquipInfo::getDTI() const {
     return cpEquip::cEquipInfo::DTI;
 }
 
-cpEquip::cEquipInfo::~cEquipInfo() {
-    if (mpModelRes != nullptr) {
-        mpModelRes->release();
-        mpModelRes = nullptr;
-    }
-    if (mpMontage != nullptr) {
-        mpMontage->release();
-        mpMontage = nullptr;
-    }
-    if (mpModel != nullptr) {
-        mpModel->kill();
-        mpModel = nullptr;
-    }
-    releaseDDMrlCtrl();
-    if (mpDDMrlCtrl != nullptr) {
-        delete mpDDMrlCtrl;
-        mpDDMrlCtrl = nullptr;
-    }
+const MtDTI& cpEquip::getDTI() const {
+    return cpEquip::DTI;
 }
 
-__attribute__((weak)) void cpEquip::cEquipInfo::clear() {
-    DDON_STUB("cpEquip::cEquipInfo::clear")
-    /* stub */
-}
-
-u32 cpEquip::cEquipInfo::getMaterialNum() {
-    u32 Num = 0;
-    switch (mBakeType) {
-    case 2: {
-        cBakeModel& BakeModel = sBakingJointOrder::getInstance()->mBakeModelQueue[mBakeHandle].mSoftModels[mBakeIndex];
-        if ((BakeModel.getState() & cBakeModel::S_BAKED) != 0) {
-            return BakeModel.getMaterialNum();
-        }
-        break;
-    }
-    case 1: {
-        cBakeModel& BakeModel = sBakingJointOrder::getInstance()->mBakeModelQueue[mBakeHandle].mSolidModels[mBakeIndex];
-        if ((BakeModel.getState() & cBakeModel::S_BAKED) != 0) {
-            return BakeModel.getMaterialNum();
-        }
-        break;
-    }
-    case 0:
-        break;
-    default:
-        return Num;
-    }
-    if (mpModel != nullptr) {
-        Num = mpModel->mMaterialNum;
-    }
-    return Num;
-}
-
-nDraw::Material* cpEquip::cEquipInfo::getMaterial(u32 index) {
-    nDraw::Material* pMaterial = nullptr;
-    switch (mBakeType) {
-    case BAKE_TYPE_NONE:
-        if (mpModel != nullptr) {
-            pMaterial = mpModel->getMaterial(index);
-        }
-        break;
-    case BAKE_TYPE_SOLID: {
-        cBakeModel& BakeModel = sBakingJointOrder::getInstance()->mBakeModelQueue[mBakeHandle].mSolidModels[mBakeIndex];
-        if ((BakeModel.getState() & 2) != 0) {
-            pMaterial = BakeModel.getMaterial(index);
-        } else if (mpModel != nullptr) {
-            pMaterial = mpModel->getMaterial(index);
-        }
-        break;
-    }
-    case BAKE_TYPE_SOFT: {
-        cBakeModel& BakeModel = sBakingJointOrder::getInstance()->mBakeModelQueue[mBakeHandle].mSoftModels[mBakeIndex];
-        if ((BakeModel.getState() & 2) != 0) {
-            pMaterial = BakeModel.getMaterial(index);
-        } else if (mpModel != nullptr) {
-            pMaterial = mpModel->getMaterial(index);
-        }
-        break;
-    }
-    }
-    return pMaterial;
-}
-
-cBakeModel* cpEquip::cEquipInfo::getBakeModel() {
-    if (mBakeType == cpEquip::BAKE_TYPE_SOFT) {
-        cBakeModel* pBakeModel = &sBakingJointOrder::getInstance()->mBakeModelQueue[static_cast<u32>(mBakeHandle)].mSoftModels[mBakeIndex];
-        return (pBakeModel->getState() & 2u) != 0 ? pBakeModel : nullptr;
-    }
-    if (mBakeType == cpEquip::BAKE_TYPE_SOLID) {
-        cBakeModel* pBakeModel = &sBakingJointOrder::getInstance()->mBakeModelQueue[static_cast<u32>(mBakeHandle)].mSolidModels[mBakeIndex];
-        return (pBakeModel->getState() & 2u) != 0 ? pBakeModel : nullptr;
-    }
-    return nullptr;
-}
-
-__attribute__((weak)) void cpEquip::cEquipInfo::move(cpEquip* const pCpEquip) {
-    DDON_STUB("cpEquip::cEquipInfo::move")
-    /* stub */
-}
-
-inline cpEquip::cEquipInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEquip::cEquipInfo::MyDTI cpEquip::cEquipInfo::DTI("cpEquip::cEquipInfo", &::MtObject::DTI, 96ul, 0u, 0u);
-
-MtObject* cpEquip::cEquipInfo::MyDTI::newInstance() const {
-    return new (16u) cpEquip::cEquipInfo;
+void cpEquip::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uModel*>(pOwner);
 }
 

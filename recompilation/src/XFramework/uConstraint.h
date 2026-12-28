@@ -217,6 +217,10 @@ inline void* uConstraint::cConstraint::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline bool uConstraint::getEnable() const {
+    return mEnable;
+}
+
 inline void uConstraint::setBlend(f32 Blend, f32 Speed) {
     // unproven
     mBlend = Blend;

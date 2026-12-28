@@ -288,6 +288,21 @@ public:
 inline HttpClient::Listener::Listener() {
 }
 
+#include <string.h>
+inline void HttpClient::cbFail(HPDErrCategory ecType, s32 error) {
+    if (mListenerPtr != nullptr) {
+        mListenerPtr->onFail(ecType, error);
+    }
+}
+
+inline void HttpClient::clearWork() {
+    mUrlStr = "";
+    mTemplateId = 0;
+    mConnectionId = 0;
+    mRequestId = 0;
+    memset(mRecvBuf, 0, mRecvBufSize);
+}
+
 inline bool HttpClient::setupThread(MT_CTSTR thread_name, void* argument_ptr) {
     if (mThread == nullptr) {
         mThread = new (16u) MtThread_HttpReqTaskProcessThread(this, 0x80000, argument_ptr, thread_name);

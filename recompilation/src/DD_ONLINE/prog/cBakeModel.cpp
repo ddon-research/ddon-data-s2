@@ -46,8 +46,20 @@ static MtScalableAllocator* gCELAllocator;
 
 static MtScalableAllocator* gCESAllocator;
 
-const MtDTI& cBakeModel::getDTI() const {
-    return cBakeModel::DTI;
+inline cBakeModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBakeModel::MyDTI cBakeModel::DTI("cBakeModel", &::MtObject::DTI, 2992ul, 0u, 0u);
+
+void nCEnvelope::setConvertEnvelopeLargeAllocator(void* padr, u32 size) {
+    gCELAllocator = MtScalableAllocator::createAllocator("Convert Allocator", padr, size, MtScalableAllocator::DefaultAttr, 2, 1);
+}
+
+void nCEnvelope::setConvertEnvelopeSmallAllocator(void* padr, u32 size) {
+    gCESAllocator = MtScalableAllocator::createAllocator("BakeModel Allocator", padr, size, MtScalableAllocator::DefaultAttr, 2, 1);
+}
+
+MtObject* cBakeModel::MyDTI::newInstance() const {
+    return new (16u) cBakeModel;
 }
 
 void cBakeModel::finalize() {
@@ -135,27 +147,21 @@ bool cBakeModel::setModel(rModel* pmod, bool material_flag) {
     return true;
 }
 
-void cBakeModel::buildJointIndexTable(uModel* pumodel) {
-    // Approximate from the ELF
-    if (mpModel != nullptr) {
-        if (pumodel != nullptr) {
-            if (pumodel->isEnable()) {
-                if (pumodel->mpModel != nullptr) {
-                    if (mpModel->getJointNum() != 0) {
-                        u32 v0_0 = mpModel->getJointNum();
-                        const rModel::JOINT_INFO* p0_1 = mpModel->getJointInfo();
-                        for (unsigned char* p0_3 = &mOrgToMod[0];;) {
-                            *p0_3 = pumodel->mJointTable[p0_1->no];
-                            if ((v0_0 - 1u) != 0) {
-                                v0_0 += 0xFFFFFFFFu;
-                                p0_1 += 1;
-                                p0_3 += 1;
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                }
+void cBakeModel::setConvertJointTable(uModel* punit) {
+    const u32 PrimeJointNum = punit->getJointNum();
+    u8 primeTbl[256] = {0};
+    for (u32 i = 0; i < PrimeJointNum; i++) {
+        primeTbl[i] = punit->getJointFromIndex(i)->getNo();
+    }
+    const u32 SubJointNum = getModel()->getJointNum();
+    const rModel::JOINT_INFO* jnt = getModel()->getJointInfo();
+    memset(mConvertJointForCE, 0, sizeof(mConvertJointForCE));
+    for (u32 i = 0; i < SubJointNum; i++) {
+        const u8 jntNo = jnt[i].no;
+        for (u32 k = 0; k < PrimeJointNum; k++) {
+            if (primeTbl[k] == jntNo) {
+                mConvertJointForCE[i] = k;
+                break;
             }
         }
     }
@@ -199,8 +205,16 @@ void cBakeModel::setMaterial(nDraw::Material* pmaterial, u32 index) {
     pmaterial->addRef();
 }
 
-u32 cBakeModel::callDrawPrimWrapper(cDraw* pdraw, u32 primIdx, u32 step, u32 lodidx) {
-    return 1;
+void cBakeModel::buildJointIndexTable(uModel* pumodel) {
+    if (mpModel != nullptr && pumodel != nullptr && pumodel->isEnable() && pumodel->mpModel != nullptr) {
+        u32 JointNum = mpModel->getJointNum();
+        const rModel::JOINT_INFO* JInfo = mpModel->getJointInfo();
+        for (u32 i = 0; i < JointNum; i++) {
+            u32 jno = JInfo[i].no;
+            u32 iMod = pumodel->getJointIndexFromNo(jno);
+            mOrgToMod[i] = iMod;
+        }
+    }
 }
 
 void cBakeModel::drawIndexedPolymorphic(u32 i, cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp, bool edge) {
@@ -214,34 +228,6 @@ void cBakeModel::setTransparencySortPolymorphic(cDraw* pdraw, const rModel::PRIM
     pdraw->setDrawPriority(pdraw->getTransparentPriority(pdraw->getViewDistance(wpos) + pumodel->mPriorityBias) | pp->alphapri);
 }
 
-bool cBakeModel::checkSoftBodyResource() {
-    return true;
-}
-
-bool cBakeModel::convertSoftBody() {
-    return true;
-}
-
-void cBakeModel::setConvertJointTable(uModel* punit) {
-    const u32 PrimeJointNum = punit->getJointNum();
-    u8 primeTbl[256] = {0};
-    for (u32 i = 0; i < PrimeJointNum; i++) {
-        primeTbl[i] = punit->getJointFromIndex(i)->getNo();
-    }
-    const u32 SubJointNum = getModel()->getJointNum();
-    const rModel::JOINT_INFO* jnt = getModel()->getJointInfo();
-    memset(mConvertJointForCE, 0, sizeof(mConvertJointForCE));
-    for (u32 i = 0; i < SubJointNum; i++) {
-        const u8 jntNo = jnt[i].no;
-        for (u32 k = 0; k < PrimeJointNum; k++) {
-            if (primeTbl[k] == jntNo) {
-                mConvertJointForCE[i] = k;
-                break;
-            }
-        }
-    }
-}
-
 __attribute__((weak)) void cBakeModel::issueBakingModel(cDraw* pdraw, uModel* pCallerUnit, const MtVector3& cpos, u32 lod, s32 basecullmask, s32 shadow_cullmask, f32 vdist, u32 vpri, u32 spri) {
     DDON_STUB("cBakeModel::issueBakingModel")
     /* stub */
@@ -252,35 +238,74 @@ __attribute__((weak)) void cBakeModel::issueBakedModel(cDraw* pdraw, uModel* pCa
     /* stub */
 }
 
-inline cBakeModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cBakeModel::MyDTI cBakeModel::DTI("cBakeModel", &::MtObject::DTI, 2992ul, 0u, 0u);
-
-MtObject* cBakeModel::MyDTI::newInstance() const {
-    return new (16u) cBakeModel;
-}
-
-void cBakeModelEx::initialize() {
-    // Approximate from the ELF
-    mStat = 0;
-    mpPrimitiveInfo = nullptr;
-    mPrimitiveInfoNum = 0;
-    mTempVertexBufferSize = 0;
-    mpTempVertexBuffer = nullptr;
-    mpIndexBuffer = nullptr;
-    mpVertexBuffer = nullptr;
-    mpModel = nullptr;
-    mMaterialNum = 0;
-    mpaNukiMaterials = nullptr;
-    mpaMaterials = nullptr;
-    memset(static_cast<void*>(&mConvertJointForCE[0]), 0, 1025ul);
-    memset(static_cast<void*>(&mpCommandCache[0]), 0, 1152ul);
-    memset(static_cast<void*>(&mCacheThread[0]), 255, 384ul);
-    mQuantPosScale = 1.0f;
-    mpCallBack = nullptr;
-    mDisableSoftBody = false;
-    mpDeformWeightMap = nullptr;
-    mpCustomSoftBody = nullptr;
+void cBakeModelEx::issueBakedSoftModel(cDraw* pdraw, uModel* pCallerUnit, const MtVector3& cpos, u32 lod, s32 basecullmask, s32 shadow_cullmask, f32 vdist, u32 vpri, u32 spri) {
+    const rModel::PRIMITIVE_INFO* pprim = getPrimitives();
+    u32 prim_num = getPrimitiveNum();
+    nDraw::VertexBuffer* pvbuf = getVertexBuffer();
+    nDraw::Material** pmaterials = getMaterials();
+    u32 draw_mode = pdraw->getDrawMode();
+    __builtin_prefetch(pprim);
+    if ((draw_mode & nDraw::MODE_MOTIONBLUR) != 0 && vdist > pCallerUnit->mMotionBlurDist) {
+        return;
+    }
+    pdraw->setIndexBuffer(getIndexBuffer(), 0);
+    s32 material = -1;
+    for (u32 i = 0; i < prim_num; i++) {
+        const rModel::PRIMITIVE_INFO* pp = &pprim[i];
+        __builtin_prefetch(pp + 2);
+        if (!pCallerUnit->isPartsDisp(pp->parts_no) || !pp->disp) {
+            continue;
+        }
+        if ((pp->lod & lod) == 0) {
+            continue;
+        }
+        u32 mode = pp->draw_mode;
+        if (pCallerUnit->mbFilpShadowCast && pCallerUnit->mIgnoreFilpShadowPartNo != pp->parts_no) {
+            mode ^= nDraw::MODE_SHADOW0_CAST | nDraw::MODE_SHADOW1_CAST;
+        }
+        if ((mode & draw_mode) == 0) {
+            continue;
+        }
+        nDraw::Material* pmat = pmaterials[pp->material_no];
+        if (material != pp->material_no) {
+            if (material >= 0) {
+                pdraw->endMaterial();
+            }
+            material = pp->material_no;
+            mpCustomSoftBody->callDrawPrim(pdraw, 0, 2);
+            pdraw->beginMaterial(pmat);
+        }
+        pCallerUnit->setPrimState(pdraw, pp);
+        pdraw->setVertexBuffer(0, pvbuf, pp->vertex_stride, pp->vertex_base);
+        u32 sbdraw = mpCustomSoftBody->callDrawPrim(pdraw, i, 1);
+        if (pmat->getDrawPass() == nDraw::PASS_OVERLAP || pmat->getDrawPass() == nDraw::PASS_TRANSPARENT) {
+            if (pp->sort) {
+                MtVector3 wpos;
+                                if (pCallerUnit->mJointNum == 0) {
+                    wpos = MtVector3(MtVector3(pp->boundary->sphere.pos).transform(pCallerUnit->mWmat));
+                } else {
+                    uModel::Joint* joint = pCallerUnit->getJointFromIndex(pp->boundary->joint);
+                    wpos = MtVector3(MtVector3(pp->boundary->sphere.pos).transform(joint->mWmat));
+                }
+                pdraw->setDrawPriority(pdraw->getTransparentPriority(pdraw->getViewDistance(wpos) + pCallerUnit->mPriorityBias) | pp->alphapri);
+            } else {
+                pdraw->setDrawPriority(pp->alphapri + vpri);
+            }
+        } else {
+            pdraw->setDrawPriority(spri);
+        }
+        pdraw->beginDraw();
+        pdraw->drawIndexed(pp->index_num, pp->index_ofs, pp->index_base);
+        pdraw->endDraw();
+        mpCustomSoftBody->callDrawPrim(pdraw, 0, 2);
+    }
+    if (material >= 0) {
+        pdraw->endMaterial();
+    }
+    pdraw->setInputLayout(0, 1);
+    pdraw->setVertexBuffer(1, nullptr, 0, 0);
+    pdraw->setFunction(0xC270E61Cu, 0xC270E61Cu);
+    pdraw->setFunction(0x673u, 0x673u);
 }
 
 void cBakeModelEx::finalize() {
@@ -293,30 +318,6 @@ void cBakeModelEx::finalize() {
     }
     mpDeformWeightMap->release();
     mpDeformWeightMap = nullptr;
-}
-
-bool cBakeModelEx::isEnable() {
-    return mpCallerUnit->isEnable();
-}
-
-u32 cBakeModelEx::getJointNum() {
-    return mpCallBack->getSkinJointNum();
-}
-
-bool cBakeModelEx::isPartsDisp(u32 no) {
-    return ((mpCallerUnit->mPartsDisp[no >> 5] >> (no & 31u)) & 1u) != 0;
-}
-
-const MtVector3& cBakeModelEx::getPos() {
-    return mpCallerUnit->mPos;
-}
-
-const MtMatrix& cBakeModelEx::getWorldNullMatrix() {
-    return mpCallerUnit->mWmat;
-}
-
-const uModel::Joint* cBakeModelEx::getJointFromIndex(s32 jointIndex) {
-    return &mpCallerUnit->mJoint[static_cast<unsigned int>(jointIndex)];
 }
 
 void cBakeModelEx::setCustomSimSoftBody(MT_CTSTR path, BakedQueue* pbq, uModel* mpCallerUnit) {
@@ -343,6 +344,48 @@ void cBakeModelEx::setCustomSimSoftBody(MT_CTSTR path, BakedQueue* pbq, uModel* 
     }
 }
 
+bool cBakeModelEx::checkSoftBodyResource() {
+    if (mpCustomSoftBody != nullptr) {
+        return mpCustomSoftBody->mpTargetUnit != nullptr;
+    } else {
+        return false;
+    }
+}
+
+bool cBakeModelEx::convertSoftBody() {
+    if (mpCustomSoftBody != nullptr) {
+        mpCustomSoftBody->rebuildSkinningData(mpVertexBuffer, mpPrimitiveInfo);
+        mpCustomSoftBody->mBakeRebuildComplete = true;
+        return true;
+    } else {
+        return false;
+    }
+}
+
+bool cBakeModelEx::isEnable() {
+    return mpCallerUnit->isEnable();
+}
+
+u32 cBakeModelEx::getJointNum() {
+    return mpCallBack->getSkinJointNum();
+}
+
+bool cBakeModelEx::isPartsDisp(u32 no) {
+    return ((mpCallerUnit->mPartsDisp[no >> 5] >> (no & 31u)) & 1u) != 0;
+}
+
+const MtVector3& cBakeModelEx::getPos() {
+    return mpCallerUnit->mPos;
+}
+
+const MtMatrix& cBakeModelEx::getWorldNullMatrix() {
+    return mpCallerUnit->mWmat;
+}
+
+const uModel::Joint* cBakeModelEx::getJointFromIndex(s32 jointIndex) {
+    return &mpCallerUnit->mJoint[static_cast<unsigned int>(jointIndex)];
+}
+
 u32 cBakeModelEx::callDrawPrimWrapper(cDraw* pdraw, u32 primIdx, u32 step, u32 lodidx) {
     if (!mDisableSoftBody) {
         if ((mpCustomSoftBody != nullptr) && ((mpCustomSoftBody->mBuildState & 6u) == 0)) {
@@ -350,6 +393,29 @@ u32 cBakeModelEx::callDrawPrimWrapper(cDraw* pdraw, u32 primIdx, u32 step, u32 l
         }
     }
     return 1;
+}
+
+u32 cBakeModel::callDrawPrimWrapper(cDraw* pdraw, u32 primIdx, u32 step, u32 lodidx) {
+    return 1;
+}
+
+void cBakeModelEx::setTransparencySortPolymorphic(cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp, uModel* pumodel) {
+}
+
+void cBakeModelEx::drawIndexedPolymorphic(u32 i, cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp, bool edge) {
+    if (!mDisableSoftBody) {
+        if (mpCustomSoftBody != nullptr) {
+            if ((mpCustomSoftBody->mBuildState & 6u) == 0) {
+                pdraw->beginDraw();
+                pdraw->drawIndexed(pp->index_num, pp->index_ofs, pp->index_base);
+                pdraw->endDraw();
+            }
+        }
+    } else {
+        pdraw->beginDraw();
+        pdraw->drawIndexed(pp->index_num, pp->index_ofs, pp->index_base);
+        pdraw->endDraw();
+    }
 }
 
 void cBakeModelEx::resetSoftBodyStream(cDraw* pdraw) {
@@ -433,121 +499,26 @@ void cBakeModelEx::resetSoftBodyStream(cDraw* pdraw) {
     }
 }
 
-bool cBakeModelEx::checkSoftBodyResource() {
-    if (mpCustomSoftBody != nullptr) {
-        return mpCustomSoftBody->mpTargetUnit != nullptr;
-    } else {
-        return false;
-    }
-}
-
-void cBakeModelEx::drawIndexedPolymorphic(u32 i, cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp, bool edge) {
-    if (!mDisableSoftBody) {
-        if (mpCustomSoftBody != nullptr) {
-            if ((mpCustomSoftBody->mBuildState & 6u) == 0) {
-                pdraw->beginDraw();
-                pdraw->drawIndexed(pp->index_num, pp->index_ofs, pp->index_base);
-                pdraw->endDraw();
-            }
-        }
-    } else {
-        pdraw->beginDraw();
-        pdraw->drawIndexed(pp->index_num, pp->index_ofs, pp->index_base);
-        pdraw->endDraw();
-    }
-}
-
-void cBakeModelEx::setTransparencySortPolymorphic(cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp, uModel* pumodel) {
-}
-
 void cBakeModelEx::udpatePtr() {
 }
 
-bool cBakeModelEx::convertSoftBody() {
-    if (mpCustomSoftBody != nullptr) {
-        mpCustomSoftBody->rebuildSkinningData(mpVertexBuffer, mpPrimitiveInfo);
-        mpCustomSoftBody->mBakeRebuildComplete = true;
-        return true;
-    } else {
-        return false;
-    }
+const MtDTI& cBakeModel::getDTI() const {
+    return cBakeModel::DTI;
 }
 
-void cBakeModelEx::issueBakedSoftModel(cDraw* pdraw, uModel* pCallerUnit, const MtVector3& cpos, u32 lod, s32 basecullmask, s32 shadow_cullmask, f32 vdist, u32 vpri, u32 spri) {
-    const rModel::PRIMITIVE_INFO* pprim = getPrimitives();
-    u32 prim_num = getPrimitiveNum();
-    nDraw::VertexBuffer* pvbuf = getVertexBuffer();
-    nDraw::Material** pmaterials = getMaterials();
-    u32 draw_mode = pdraw->getDrawMode();
-    __builtin_prefetch(pprim);
-    if ((draw_mode & nDraw::MODE_MOTIONBLUR) != 0 && vdist > pCallerUnit->mMotionBlurDist) {
-        return;
-    }
-    pdraw->setIndexBuffer(getIndexBuffer(), 0);
-    s32 material = -1;
-    for (u32 i = 0; i < prim_num; i++) {
-        const rModel::PRIMITIVE_INFO* pp = &pprim[i];
-        __builtin_prefetch(pp + 2);
-        if (!pCallerUnit->isPartsDisp(pp->parts_no) || !pp->disp) {
-            continue;
-        }
-        if ((pp->lod & lod) == 0) {
-            continue;
-        }
-        u32 mode = pp->draw_mode;
-        if (pCallerUnit->mbFilpShadowCast && pCallerUnit->mIgnoreFilpShadowPartNo != pp->parts_no) {
-            mode ^= nDraw::MODE_SHADOW0_CAST | nDraw::MODE_SHADOW1_CAST;
-        }
-        if ((mode & draw_mode) == 0) {
-            continue;
-        }
-        nDraw::Material* pmat = pmaterials[pp->material_no];
-        if (material != pp->material_no) {
-            if (material >= 0) {
-                pdraw->endMaterial();
-            }
-            material = pp->material_no;
-            mpCustomSoftBody->callDrawPrim(pdraw, 0, 2);
-            pdraw->beginMaterial(pmat);
-        }
-        pCallerUnit->setPrimState(pdraw, pp);
-        pdraw->setVertexBuffer(0, pvbuf, pp->vertex_stride, pp->vertex_base);
-        u32 sbdraw = mpCustomSoftBody->callDrawPrim(pdraw, i, 1);
-        if (pmat->getDrawPass() == nDraw::PASS_OVERLAP || pmat->getDrawPass() == nDraw::PASS_TRANSPARENT) {
-            if (pp->sort) {
-                MtVector3 wpos;
-                                if (pCallerUnit->mJointNum == 0) {
-                    wpos = MtVector3(MtVector3(pp->boundary->sphere.pos).transform(pCallerUnit->mWmat));
-                } else {
-                    uModel::Joint* joint = pCallerUnit->getJointFromIndex(pp->boundary->joint);
-                    wpos = MtVector3(MtVector3(pp->boundary->sphere.pos).transform(joint->mWmat));
-                }
-                pdraw->setDrawPriority(pdraw->getTransparentPriority(pdraw->getViewDistance(wpos) + pCallerUnit->mPriorityBias) | pp->alphapri);
-            } else {
-                pdraw->setDrawPriority(pp->alphapri + vpri);
-            }
-        } else {
-            pdraw->setDrawPriority(spri);
-        }
-        pdraw->beginDraw();
-        pdraw->drawIndexed(pp->index_num, pp->index_ofs, pp->index_base);
-        pdraw->endDraw();
-        mpCustomSoftBody->callDrawPrim(pdraw, 0, 2);
-    }
-    if (material >= 0) {
-        pdraw->endMaterial();
-    }
-    pdraw->setInputLayout(0, 1);
-    pdraw->setVertexBuffer(1, nullptr, 0, 0);
-    pdraw->setFunction(0xC270E61Cu, 0xC270E61Cu);
-    pdraw->setFunction(0x673u, 0x673u);
+bool cBakeModel::checkSoftBodyResource() {
+    return true;
 }
 
-void nCEnvelope::setConvertEnvelopeLargeAllocator(void* padr, u32 size) {
-    gCELAllocator = MtScalableAllocator::createAllocator("Convert Allocator", padr, size, MtScalableAllocator::DefaultAttr, 2, 1);
+bool cBakeModel::convertSoftBody() {
+    return true;
 }
 
-void nCEnvelope::setConvertEnvelopeSmallAllocator(void* padr, u32 size) {
-    gCESAllocator = MtScalableAllocator::createAllocator("BakeModel Allocator", padr, size, MtScalableAllocator::DefaultAttr, 2, 1);
+void cBakeModelEx::initialize() {
+    cBakeModel::initialize();
+    mpCallBack = nullptr;
+    mpDeformWeightMap = nullptr;
+    mpCustomSoftBody = nullptr;
+    mDisableSoftBody = false;
 }
 

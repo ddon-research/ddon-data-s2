@@ -153,6 +153,10 @@ inline u32 nInputText::cUnicodeString::getSelectIndex() const {
     return this->mSelectIndex;
 }
 
+inline bool nInputText::cUnicodeString::isSelecting() const {
+    return mSelectIndex != 0xffffffff && mSelectIndex != mIndex;
+}
+
 inline u32 nInputText::cUnicodeString::moveTop() {
     mIndex = 0;
     return mIndex;

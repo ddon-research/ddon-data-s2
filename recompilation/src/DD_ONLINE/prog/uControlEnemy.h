@@ -229,8 +229,28 @@ inline bool uControlEnemy::isWaitting() const {
     return mIsWaitting;
 }
 
+inline void uControlEnemy::setAreaBoss(bool f) {
+    mIsAreaBoss = f;
+}
+
+inline void uControlEnemy::setBigUI(bool f) {
+    mIsBigUI = f;
+}
+
 inline void uControlEnemy::setEmReactNo(u32 no) {
     mEmReactNo = no;
+}
+
+inline void uControlEnemy::setErosionMode(u32 lv) {
+    mErosionMode = lv;
+}
+
+inline void uControlEnemy::setFsmEvent(bool f) {
+    mIsFsmEvent = f;
+}
+
+inline void uControlEnemy::setFsmPath(MT_CTSTR path) {
+    mFsmPath = path;
 }
 
 inline void uControlEnemy::setKillOneself(bool f) {
@@ -243,6 +263,18 @@ inline void uControlEnemy::setLifeAreaGroup(s32 val) {
 
 inline void uControlEnemy::setReturnPoint2nd(bool f) {
     mReturnPoint2nd = f;
+}
+
+inline void uControlEnemy::setStartThinkTbl(u32 ThinkTbl) {
+    mThinkTbl_Select = ThinkTbl;
+}
+
+inline void uControlEnemy::setTargetType(u32 type) {
+    mTargetType = type;
+}
+
+inline void uControlEnemy::setWaitting(bool f) {
+    mIsWaitting = f;
 }
 
 inline void* uControlEnemy::operator new(size_t sz, u32 align) {

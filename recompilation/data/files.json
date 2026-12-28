@@ -3823,12 +3823,6 @@
       "src": "XFramework/cAI.h"
     },
     {
-      "detail": "XFramework/cAI.h",
-      "generated_as": "shared/cAI.placed.cpp",
-      "origin": "dwarf",
-      "src": "XFramework/cAI.placed.cpp"
-    },
-    {
       "detail": "XFramework/cAIConditionTree.h",
       "generated_as": "shared/cAIConditionTree.cpp",
       "origin": "dwarf",
@@ -12571,28 +12565,28 @@
       "src": "generated/shared/nEnemyAction.h"
     },
     {
-      "detail": "no class with a decl_file",
+      "detail": "MT/MtDTI.h",
       "generated_as": "shared/nEnemyAction015506.cpp",
-      "origin": "generated",
-      "src": "generated/shared/nEnemyAction015506.shared.cpp"
+      "origin": "dwarf",
+      "src": "MT/nEnemyAction015506.cpp"
     },
     {
-      "detail": "no class with a decl_file",
+      "detail": "MT/MtDTI.h",
       "generated_as": "shared/nEnemyAction015720.cpp",
-      "origin": "generated",
-      "src": "generated/shared/nEnemyAction015720.shared.cpp"
+      "origin": "dwarf",
+      "src": "MT/nEnemyAction015720.cpp"
     },
     {
-      "detail": "no class with a decl_file",
+      "detail": "MT/MtDTI.h",
       "generated_as": "shared/nEnemyAction015850.cpp",
-      "origin": "generated",
-      "src": "generated/shared/nEnemyAction015850.shared.cpp"
+      "origin": "dwarf",
+      "src": "MT/nEnemyAction015850.cpp"
     },
     {
-      "detail": "no class with a decl_file",
+      "detail": "MT/MtDTI.h",
       "generated_as": "shared/nEnemyAction020601.cpp",
-      "origin": "generated",
-      "src": "generated/shared/nEnemyAction020601.shared.cpp"
+      "origin": "dwarf",
+      "src": "MT/nEnemyAction020601.cpp"
     },
     {
       "detail": "no class with a decl_file",
@@ -13093,10 +13087,10 @@
       "src": "DD_ONLINE/prog/nHumanBow.h"
     },
     {
-      "detail": "no class with a decl_file",
+      "detail": "MT/MtDTI.h",
       "generated_as": "shared/nHumanJob.cpp",
-      "origin": "generated",
-      "src": "generated/shared/nHumanJob.shared.cpp"
+      "origin": "dwarf",
+      "src": "MT/nHumanJob.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/nHumanMsg.h",
@@ -14333,6 +14327,12 @@
       "generated_as": "shared/nSoundZone.h",
       "origin": "generated",
       "src": "generated/shared/nSoundZone.h"
+    },
+    {
+      "detail": "DD_ONLINE/prog/nStage.h",
+      "generated_as": "shared/nStage.cpp",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/nStage.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/nStage.h",
@@ -19579,12 +19579,6 @@
       "src": "DD_ONLINE/prog/sReward.h"
     },
     {
-      "detail": "DD_ONLINE/prog/sReward.h",
-      "generated_as": "shared/sReward.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/sReward.placed.cpp"
-    },
-    {
       "detail": "XFramework/sSavedata.h",
       "generated_as": "shared/sSavedata.cpp",
       "origin": "dwarf",
@@ -20561,12 +20555,6 @@
       "generated_as": "shared/uChain.h",
       "origin": "dwarf",
       "src": "XFramework/uChain.h"
-    },
-    {
-      "detail": "XFramework/uChain.h",
-      "generated_as": "shared/uChain.placed.cpp",
-      "origin": "dwarf",
-      "src": "XFramework/uChain.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uCharacter.h",
@@ -21667,12 +21655,6 @@
       "src": "XFramework/uFullbodyIKHuman2.h"
     },
     {
-      "detail": "XFramework/uFullbodyIKHuman2.h",
-      "generated_as": "shared/uFullbodyIKHuman2.placed.cpp",
-      "origin": "dwarf",
-      "src": "XFramework/uFullbodyIKHuman2.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uFullbodyIKHumanDDO.h",
       "generated_as": "shared/uFullbodyIKHumanDDO.cpp",
       "origin": "dwarf",
@@ -21683,12 +21665,6 @@
       "generated_as": "shared/uFullbodyIKHumanDDO.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uFullbodyIKHumanDDO.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uFullbodyIKHumanDDO.h",
-      "generated_as": "shared/uFullbodyIKHumanDDO.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uFullbodyIKHumanDDO.placed.cpp"
     },
     {
       "detail": "XFramework/uGUI.h",
@@ -21797,12 +21773,6 @@
       "generated_as": "shared/uGUIArisenCardPop.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIArisenCardPop.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIArisenCardPop.h",
-      "generated_as": "shared/uGUIArisenCardPop.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIArisenCardPop.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIArisenCardPopPawn.h",
@@ -22021,12 +21991,6 @@
       "src": "DD_ONLINE/prog/uGUICaplinkFilter.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUICaplinkFilter.h",
-      "generated_as": "shared/uGUICaplinkFilter.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUICaplinkFilter.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUICaplinkFriendList.h",
       "generated_as": "shared/uGUICaplinkFriendList.cpp",
       "origin": "dwarf",
@@ -22099,12 +22063,6 @@
       "src": "DD_ONLINE/prog/uGUICaplinkProfile.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUICaplinkProfile.h",
-      "generated_as": "shared/uGUICaplinkProfile.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUICaplinkProfile.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUICaplinkProfileEdit.h",
       "generated_as": "shared/uGUICaplinkProfileEdit.cpp",
       "origin": "dwarf",
@@ -22115,12 +22073,6 @@
       "generated_as": "shared/uGUICaplinkProfileEdit.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUICaplinkProfileEdit.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUICaplinkProfileEdit.h",
-      "generated_as": "shared/uGUICaplinkProfileEdit.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUICaplinkProfileEdit.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUICaplinkTag.h",
@@ -22171,12 +22123,6 @@
       "src": "DD_ONLINE/prog/uGUICaplinkTrophyList.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUICaplinkTrophyList.h",
-      "generated_as": "shared/uGUICaplinkTrophyList.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUICaplinkTrophyList.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUICaplinkTrophyReceive.h",
       "generated_as": "shared/uGUICaplinkTrophyReceive.cpp",
       "origin": "dwarf",
@@ -22189,12 +22135,6 @@
       "src": "DD_ONLINE/prog/uGUICaplinkTrophyReceive.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUICaplinkTrophyReceive.h",
-      "generated_as": "shared/uGUICaplinkTrophyReceive.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUICaplinkTrophyReceive.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUICaplinkTrophyTop.h",
       "generated_as": "shared/uGUICaplinkTrophyTop.cpp",
       "origin": "dwarf",
@@ -22205,12 +22145,6 @@
       "generated_as": "shared/uGUICaplinkTrophyTop.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUICaplinkTrophyTop.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUICaplinkTrophyTop.h",
-      "generated_as": "shared/uGUICaplinkTrophyTop.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUICaplinkTrophyTop.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUICharaEditPartsWrap.h",
@@ -22235,12 +22169,6 @@
       "generated_as": "shared/uGUICharacter.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUICharacter.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUICharacter.h",
-      "generated_as": "shared/uGUICharacter.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUICharacter.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUICharacterEdit.h",
@@ -22393,12 +22321,6 @@
       "src": "DD_ONLINE/prog/uGUIClanShop.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIClanShop.h",
-      "generated_as": "shared/uGUIClanShop.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIClanShop.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIClanStatus.h",
       "generated_as": "shared/uGUIClanStatus.cpp",
       "origin": "dwarf",
@@ -22409,12 +22331,6 @@
       "generated_as": "shared/uGUIClanStatus.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIClanStatus.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIClanStatus.h",
-      "generated_as": "shared/uGUIClanStatus.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIClanStatus.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIClock.h",
@@ -22439,12 +22355,6 @@
       "generated_as": "shared/uGUICommunityList.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUICommunityList.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUICommunityList.h",
-      "generated_as": "shared/uGUICommunityList.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUICommunityList.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIContentsBoard.h",
@@ -22825,12 +22735,6 @@
       "src": "DD_ONLINE/prog/uGUIGaugeEnemy.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIGaugeEnemy.h",
-      "generated_as": "shared/uGUIGaugeEnemy.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIGaugeEnemy.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIGaugeEnemyBoss.h",
       "generated_as": "shared/uGUIGaugeEnemyBoss.cpp",
       "origin": "dwarf",
@@ -22987,12 +22891,6 @@
       "src": "DD_ONLINE/prog/uGUIItemAppraise.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIItemAppraise.h",
-      "generated_as": "shared/uGUIItemAppraise.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIItemAppraise.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIItemBaggageEx.h",
       "generated_as": "shared/uGUIItemBaggageEx.cpp",
       "origin": "dwarf",
@@ -23065,12 +22963,6 @@
       "src": "DD_ONLINE/prog/uGUIJobSelectCommon.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIJobSelectCommon.h",
-      "generated_as": "shared/uGUIJobSelectCommon.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIJobSelectCommon.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIKeyConfig.h",
       "generated_as": "shared/uGUIKeyConfig.cpp",
       "origin": "dwarf",
@@ -23081,12 +22973,6 @@
       "generated_as": "shared/uGUIKeyConfig.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIKeyConfig.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIKeyConfig.h",
-      "generated_as": "shared/uGUIKeyConfig.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIKeyConfig.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUILoading.h",
@@ -23185,12 +23071,6 @@
       "src": "DD_ONLINE/prog/uGUIMenuAreaInfo.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIMenuAreaInfo.h",
-      "generated_as": "shared/uGUIMenuAreaInfo.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIMenuAreaInfo.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIMenuCmdPawn.h",
       "generated_as": "shared/uGUIMenuCmdPawn.cpp",
       "origin": "dwarf",
@@ -23201,12 +23081,6 @@
       "generated_as": "shared/uGUIMenuCmdPawn.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIMenuCmdPawn.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIMenuCmdPawn.h",
-      "generated_as": "shared/uGUIMenuCmdPawn.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIMenuCmdPawn.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIMenuComm.h",
@@ -23221,12 +23095,6 @@
       "src": "DD_ONLINE/prog/uGUIMenuComm.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIMenuComm.h",
-      "generated_as": "shared/uGUIMenuComm.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIMenuComm.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIMenuTutorial.h",
       "generated_as": "shared/uGUIMenuTutorial.cpp",
       "origin": "dwarf",
@@ -23237,12 +23105,6 @@
       "generated_as": "shared/uGUIMenuTutorial.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIMenuTutorial.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIMenuTutorial.h",
-      "generated_as": "shared/uGUIMenuTutorial.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIMenuTutorial.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIMissionInfo.h",
@@ -23267,12 +23129,6 @@
       "generated_as": "shared/uGUIMissionResult.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIMissionResult.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIMissionResult.h",
-      "generated_as": "shared/uGUIMissionResult.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIMissionResult.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIMouseOverCursor.h",
@@ -23309,12 +23165,6 @@
       "generated_as": "shared/uGUIMyRoom.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIMyRoom.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIMyRoom.h",
-      "generated_as": "shared/uGUIMyRoom.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIMyRoom.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUINewspaper.h",
@@ -23377,12 +23227,6 @@
       "src": "DD_ONLINE/prog/uGUIPPShop.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIPPShop.h",
-      "generated_as": "shared/uGUIPPShop.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIPPShop.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIPPShopBuy.h",
       "generated_as": "shared/uGUIPPShopBuy.cpp",
       "origin": "dwarf",
@@ -23405,12 +23249,6 @@
       "generated_as": "shared/uGUIPSStore.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIPSStore.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIPSStore.h",
-      "generated_as": "shared/uGUIPSStore.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIPSStore.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIPartyList.h",
@@ -23659,12 +23497,6 @@
       "src": "DD_ONLINE/prog/uGUIPopItemSelect.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIPopItemSelect.h",
-      "generated_as": "shared/uGUIPopItemSelect.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIPopItemSelect.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIPopListDialog.h",
       "generated_as": "shared/uGUIPopListDialog.cpp",
       "origin": "dwarf",
@@ -23875,12 +23707,6 @@
       "src": "DD_ONLINE/prog/uGUIQuestDelivery.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIQuestDelivery.h",
-      "generated_as": "shared/uGUIQuestDelivery.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIQuestDelivery.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIQuestHistory.h",
       "generated_as": "shared/uGUIQuestHistory.cpp",
       "origin": "dwarf",
@@ -23891,12 +23717,6 @@
       "generated_as": "shared/uGUIQuestHistory.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIQuestHistory.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIQuestHistory.h",
-      "generated_as": "shared/uGUIQuestHistory.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIQuestHistory.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIQuestInfo.h",
@@ -23933,12 +23753,6 @@
       "generated_as": "shared/uGUIQuestReward.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIQuestReward.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIQuestReward.h",
-      "generated_as": "shared/uGUIQuestReward.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIQuestReward.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIQueueAnnounce.h",
@@ -24049,12 +23863,6 @@
       "src": "DD_ONLINE/prog/uGUIRimWarp.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIRimWarp.h",
-      "generated_as": "shared/uGUIRimWarp.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIRimWarp.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUISaveListComment.h",
       "generated_as": "shared/uGUISaveListComment.cpp",
       "origin": "dwarf",
@@ -24077,12 +23885,6 @@
       "generated_as": "shared/uGUIServerSelect.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIServerSelect.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUIServerSelect.h",
-      "generated_as": "shared/uGUIServerSelect.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIServerSelect.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUIServerUIBase.h",
@@ -24121,12 +23923,6 @@
       "src": "DD_ONLINE/prog/uGUIServerUITimeEvent.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIServerUITimeEvent.h",
-      "generated_as": "shared/uGUIServerUITimeEvent.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIServerUITimeEvent.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIShakeEnemy.h",
       "generated_as": "shared/uGUIShakeEnemy.cpp",
       "origin": "dwarf",
@@ -24163,12 +23959,6 @@
       "src": "DD_ONLINE/prog/uGUIShop.h"
     },
     {
-      "detail": "DD_ONLINE/prog/uGUIShop.h",
-      "generated_as": "shared/uGUIShop.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIShop.placed.cpp"
-    },
-    {
       "detail": "DD_ONLINE/prog/uGUIShopBuy.h",
       "generated_as": "shared/uGUIShopBuy.cpp",
       "origin": "dwarf",
@@ -24203,12 +23993,6 @@
       "generated_as": "shared/uGUISkill.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUISkill.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uGUISkill.h",
-      "generated_as": "shared/uGUISkill.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUISkill.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uGUISkillLvUp.h",
@@ -25165,12 +24949,6 @@
       "src": "XFramework/uScrollCollisionGeometry.h"
     },
     {
-      "detail": "XFramework/uScrollCollisionGeometry.h",
-      "generated_as": "shared/uScrollCollisionGeometry.placed.cpp",
-      "origin": "dwarf",
-      "src": "XFramework/uScrollCollisionGeometry.placed.cpp"
-    },
-    {
       "detail": "XFramework/uScrollCollisionGeometryGroupModel.h",
       "generated_as": "shared/uScrollCollisionGeometryGroupModel.cpp",
       "origin": "dwarf",
@@ -25217,12 +24995,6 @@
       "generated_as": "shared/uShadow.h",
       "origin": "dwarf",
       "src": "XFramework/uShadow.h"
-    },
-    {
-      "detail": "XFramework/uShadow.h",
-      "generated_as": "shared/uShadow.placed.cpp",
-      "origin": "dwarf",
-      "src": "XFramework/uShadow.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uShadowExt.h",
@@ -25511,12 +25283,6 @@
       "generated_as": "shared/uSkyLight.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uSkyLight.h"
-    },
-    {
-      "detail": "DD_ONLINE/prog/uSkyLight.h",
-      "generated_as": "shared/uSkyLight.placed.cpp",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uSkyLight.placed.cpp"
     },
     {
       "detail": "DD_ONLINE/prog/uSkyShadow.h",
@@ -26053,9 +25819,9 @@
       "src": "ZLIB/1.2.8/zlib.h"
     }
   ],
-  "from_dwarf": 4015,
-  "generated": 327,
-  "includes_to_regroup": 24,
+  "from_dwarf": 3981,
+  "generated": 322,
+  "includes_to_regroup": 31,
   "originals_with_several_headers": {
     "DD_ONLINE/prog/Protocol/UserSession/C2S.h": [
       "rCharacterEditCameraParam/Effect.h",

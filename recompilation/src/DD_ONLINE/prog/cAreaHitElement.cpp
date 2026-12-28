@@ -17,8 +17,43 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& AHShapeBox::getDTI() const {
-    return AHShapeBox::DTI;
+MtObject* AHShapeBox::MyDTI::newInstance() const {
+    return new (16u) AHShapeBox;
+}
+
+MtObject* AHShapeBoxRotate::MyDTI::newInstance() const {
+    return new (16u) AHShapeBoxRotate;
+}
+
+MtObject* AHShapeCylinder::MyDTI::newInstance() const {
+    return new (16u) AHShapeCylinder;
+}
+
+MtObject* AHShapeSphere::MyDTI::newInstance() const {
+    return new (16u) AHShapeSphere;
+}
+
+MtObject* AHShapeCone::MyDTI::newInstance() const {
+    return new (16u) AHShapeCone;
+}
+
+MtObject* AHShapePolygon::MyDTI::newInstance() const {
+    return new (16u) AHShapePolygon;
+}
+
+MtObject* AHShapePolygon::PosUnit::MyDTI::newInstance() const {
+    void* t1 = MtMemoryAllocator::getAllocator(AHShapePolygon::PosUnit::DTI)->memAlloc(sizeof(AHShapePolygon::PosUnit), 16u, AHShapePolygon::PosUnit::DTI.getID());
+    // workaround
+    AHShapePolygon::PosUnit* t2 = new (t1) AHShapePolygon::PosUnit(*static_cast<AHShapePolygon::PosUnit*>(t1));
+    t2->mpOwner = nullptr;
+    t2->mPos = MtVector3::Zero;
+    t2->mChildPosIndex[0] = 0;
+    t2->mChildPosIndex[1] = 0;
+    return t2;
+}
+
+MtObject* AHShapeTriangle::MyDTI::newInstance() const {
+    return new (16u) AHShapeTriangle;
 }
 
 void AHShapeBox::createProperty(MtPropertyList& s) {
@@ -102,6 +137,54 @@ bool AHShapeBox::calcIntersectionLine(cAreaHit* pArea, const MtVector3& pos0, co
         return true;
     }
     return false;
+}
+
+void AHShapeBox::setCenter(const MtVector3& pos) {
+    MtVector3 frame56(getCenter());
+    f32 t0 = frame56.x;
+    f32 t1 = frame56.y;
+    f32 t2 = frame56.z;
+    const f32 t3 = pos.x;
+    const f32 t4 = pos.y;
+    const f32 t5 = pos.z;
+    f32 t6 = mPos[0].x;
+    mPos[0].x = t6 - (t0 - t3);
+    f32 t7 = mPos[0].z;
+    mPos[0].z = t7 - (t2 - t5);
+    f32 t8 = mPos[1].x;
+    mPos[1].x = t8 - (t0 - t3);
+    f32 t9 = mPos[1].z;
+    mPos[1].z = t9 - (t2 - t5);
+    f32 t10 = mPos[2].x;
+    mPos[2].x = t10 - (t0 - t3);
+    f32 t11 = mPos[2].z;
+    mPos[2].z = t11 - (t2 - t5);
+    f32 t12 = mPos[3].x;
+    mPos[3].x = t12 - (t0 - t3);
+    f32 t13 = mPos[3].z;
+    mPos[3].z = t13 - (t2 - t5);
+    f32 t14 = mPosY;
+    mPosY = t14 - (t1 - t4);
+    mPos[0].y = mPosY;
+    mPos[1].y = mPos[0].y;
+    mPos[2].y = mPos[1].y;
+    mPos[3].y = mPos[2].y;
+    makeCircle();
+}
+
+MtVector3 AHShapeBox::getCenter() const {
+    MtVector3 buf;
+    const f32 t0 = MtVector3::Zero.x;
+    const f32 t1 = MtVector3::Zero.z;
+    buf.pad_ = 0.0f;
+    const f32 t2 = mPos[0].z;
+    const f32 t3 = mPos[1].z;
+    const f32 t4 = mPos[2].z;
+    const f32 t5 = mPos[3].z;
+    buf.x = 0.25f * (mPos[3].x + (mPos[2].x + (mPos[1].x + (t0 + mPos[0].x))));
+    buf.y = mPosY;
+    buf.z = 0.25f * (t5 + (t4 + (t3 + (t1 + t2))));
+    return buf;
 }
 
 void AHShapeBox::makeCircle() {
@@ -215,70 +298,6 @@ void AHShapeBox::makeCircle() {
     }
 }
 
-void AHShapeBox::setCenter(const MtVector3& pos) {
-    MtVector3 frame56(getCenter());
-    f32 t0 = frame56.x;
-    f32 t1 = frame56.y;
-    f32 t2 = frame56.z;
-    const f32 t3 = pos.x;
-    const f32 t4 = pos.y;
-    const f32 t5 = pos.z;
-    f32 t6 = mPos[0].x;
-    mPos[0].x = t6 - (t0 - t3);
-    f32 t7 = mPos[0].z;
-    mPos[0].z = t7 - (t2 - t5);
-    f32 t8 = mPos[1].x;
-    mPos[1].x = t8 - (t0 - t3);
-    f32 t9 = mPos[1].z;
-    mPos[1].z = t9 - (t2 - t5);
-    f32 t10 = mPos[2].x;
-    mPos[2].x = t10 - (t0 - t3);
-    f32 t11 = mPos[2].z;
-    mPos[2].z = t11 - (t2 - t5);
-    f32 t12 = mPos[3].x;
-    mPos[3].x = t12 - (t0 - t3);
-    f32 t13 = mPos[3].z;
-    mPos[3].z = t13 - (t2 - t5);
-    f32 t14 = mPosY;
-    mPosY = t14 - (t1 - t4);
-    mPos[0].y = mPosY;
-    mPos[1].y = mPos[0].y;
-    mPos[2].y = mPos[1].y;
-    mPos[3].y = mPos[2].y;
-    makeCircle();
-}
-
-MtVector3 AHShapeBox::getCenter() const {
-    MtVector3 buf;
-    const f32 t0 = MtVector3::Zero.x;
-    const f32 t1 = MtVector3::Zero.z;
-    buf.pad_ = 0.0f;
-    const f32 t2 = mPos[0].z;
-    const f32 t3 = mPos[1].z;
-    const f32 t4 = mPos[2].z;
-    const f32 t5 = mPos[3].z;
-    buf.x = 0.25f * (mPos[3].x + (mPos[2].x + (mPos[1].x + (t0 + mPos[0].x))));
-    buf.y = mPosY;
-    buf.z = 0.25f * (t5 + (t4 + (t3 + (t1 + t2))));
-    return buf;
-}
-
-f32 AHShapeBox::getHeight() {
-    return mHeight;
-}
-
-AREAHIT_SHAPE_TYPE_ENUM AHShapeBox::getShapeType() const {
-    return AREAHIT_SHAPE_TYPE_BOX;
-}
-
-MtObject* AHShapeBox::MyDTI::newInstance() const {
-    return new (16u) AHShapeBox;
-}
-
-const MtDTI& AHShapeBoxRotate::getDTI() const {
-    return AHShapeBoxRotate::DTI;
-}
-
 void AHShapeBoxRotate::createProperty(MtPropertyList& s) {
     this->AreaHitShape::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "BoxRotate.mHeight", &mHeight, 0u, 0u);
@@ -294,9 +313,50 @@ MtUI* AHShapeBoxRotate::createUI(MtProperty& prop) {
     return this->AreaHitShape::createUI(prop);
 }
 
-__attribute__((weak)) AreaHitShape& AHShapeBoxRotate::operator=(const AreaHitShape& shape) {
-    DDON_STUB("AHShapeBoxRotate::operator=")
-    __builtin_unreachable();
+AreaHitShape& AHShapeBoxRotate::operator=(const AreaHitShape& shape) {
+    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_DUMMY_05) {
+        const AHShapeBoxRotate& box = static_cast<const AHShapeBoxRotate&>(shape);
+        mAngleFlag = box.mAngleFlag;
+        mCheckAngle = box.mCheckAngle;
+        mCheckRange = box.mCheckRange;
+        mHeight = box.mHeight;
+        mName = box.mName;
+        mPos[0] = box.mPos[0];
+        mPos[1] = box.mPos[1];
+        mPos[2] = box.mPos[2];
+        mPos[3] = box.mPos[3];
+        mCtr = box.mCtr;
+        mAngle = box.mAngle;
+    }
+    return *this;
+}
+
+void AHShapeBoxRotate::setCenter(const MtVector3& pos) {
+    mCtr = pos;
+    makeCircle();
+}
+
+MtVector3 AHShapeBoxRotate::getCenter() const {
+    return mCtr;
+}
+
+void AHShapeBoxRotate::setAngle(const MtVector3& ang) {
+    MtVector3 angle = ang;
+    for (u32 i = 0; i < 3; i++) {
+        while ((&angle.x)[i] > 3.14159274f) {
+            if ((&angle.x)[i] == (&angle.x)[i] - 6.28318548f) {
+                break;
+            }
+            (&angle.x)[i] -= 6.28318548f;
+        }
+        while ((&angle.x)[i] < -3.14159274f) {
+            if ((&angle.x)[i] == (&angle.x)[i] + 6.28318548f) {
+                break;
+            }
+            (&angle.x)[i] += 6.28318548f;
+        }
+    }
+    mAngle = angle;
 }
 
 void AHShapeBoxRotate::makeCircle() {
@@ -410,23 +470,6 @@ void AHShapeBoxRotate::makeCircle() {
     }
 }
 
-MtVector3 AHShapeBoxRotate::getCenter() const {
-    return mCtr;
-}
-
-void AHShapeBoxRotate::setCenter(const MtVector3& pos) {
-    mCtr = pos;
-    makeCircle();
-}
-
-f32 AHShapeBoxRotate::getHeight() {
-    return mHeight;
-}
-
-AREAHIT_SHAPE_TYPE_ENUM AHShapeBoxRotate::getShapeType() const {
-    return AREAHIT_SHAPE_TYPE_DUMMY_05;
-}
-
 bool AHShapeBoxRotate::hitCheck(const MtVector3& _pos) const {
     MtVector3 tpos;
     tpos = _pos - mCircleCenter;
@@ -471,35 +514,78 @@ bool AHShapeBoxRotate::hitCheck(const MtVector3& _pos) const {
     return true;
 }
 
-MtVector3 AHShapeBoxRotate::getAngle() const {
-    return mAngle;
+void AHShapeCylinder::createProperty(MtPropertyList& s) {
+    this->AreaHitShape::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "Cylinder.mCenterPos", &mCenterPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Cylinder.mHeight", &mHeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Cylinder.mRadius", &mRadius, 0u, 0u);
 }
 
-void AHShapeBoxRotate::setAngle(const MtVector3& ang) {
-    MtVector3 angle = ang;
-    for (u32 i = 0; i < 3; i++) {
-        while ((&angle.x)[i] > 3.14159274f) {
-            if ((&angle.x)[i] == (&angle.x)[i] - 6.28318548f) {
-                break;
-            }
-            (&angle.x)[i] -= 6.28318548f;
-        }
-        while ((&angle.x)[i] < -3.14159274f) {
-            if ((&angle.x)[i] == (&angle.x)[i] + 6.28318548f) {
-                break;
-            }
-            (&angle.x)[i] += 6.28318548f;
+MtUI* AHShapeCylinder::createUI(MtProperty& prop) {
+    return this->AreaHitShape::createUI(prop);
+}
+
+AreaHitShape& AHShapeCylinder::operator=(const AreaHitShape& shape) {
+    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_CYLINDER) {
+        const AHShapeCylinder& cyl = static_cast<const AHShapeCylinder&>(shape);
+        mAngleFlag = cyl.mAngleFlag;
+        mCheckAngle = cyl.mCheckAngle;
+        mCheckRange = cyl.mCheckRange;
+        mCenterPos = cyl.mCenterPos;
+        mHeight = cyl.mHeight;
+        mName = cyl.mName;
+        mRadius = cyl.mRadius;
+    }
+    return *this;
+}
+
+bool AHShapeCylinder::hitCheck(const MtVector3& pos) const {
+    if (mCenterPos.y > pos.y) {
+        return false;
+    } else {
+        if (pos.y > (mCenterPos.y + mHeight)) {
+            return false;
+        } else {
+            return !(((0.0f + ((pos.x - mCenterPos.x) * (pos.x - mCenterPos.x))) + ((pos.z - mCenterPos.z) * (pos.z - mCenterPos.z))) > (mRadius * mRadius));
         }
     }
-    mAngle = angle;
 }
 
-MtObject* AHShapeBoxRotate::MyDTI::newInstance() const {
-    return new (16u) AHShapeBoxRotate;
+void AHShapeSphere::createProperty(MtPropertyList& s) {
+    this->AreaHitShape::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "Sphere.mCenterPos", &mCenterPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Sphere.mRadius", &mRadius, 0u, 0u);
 }
 
-const MtDTI& AHShapeCone::getDTI() const {
-    return AHShapeCone::DTI;
+MtUI* AHShapeSphere::createUI(MtProperty& prop) {
+    return this->AreaHitShape::createUI(prop);
+}
+
+AreaHitShape& AHShapeSphere::operator=(const AreaHitShape& shape) {
+    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_SPHERE) {
+        const AHShapeSphere& sph = static_cast<const AHShapeSphere&>(shape);
+        mAngleFlag = sph.mAngleFlag;
+        mCheckAngle = sph.mCheckAngle;
+        mCheckRange = sph.mCheckRange;
+        mName = sph.mName;
+        mCenterPos = sph.mCenterPos;
+        mRadius = sph.mRadius;
+    }
+    return *this;
+}
+
+bool AHShapeSphere::hitCheck(const MtVector3& pos) const {
+    return !(((((pos.x - mCenterPos.x) * (pos.x - mCenterPos.x)) + ((pos.y - mCenterPos.y) * (pos.y - mCenterPos.y))) + ((pos.z - mCenterPos.z) * (pos.z - mCenterPos.z))) > (mRadius * mRadius));
+}
+
+void AHShapeSphere::setCenter(const MtVector3& pos) {
+    MtVector3 buf = getCenter();
+    buf -= pos;
+    this->mCenterPos -= buf;
+}
+
+MtVector3 AHShapeSphere::getCenter() const {
+    return mCenterPos;
 }
 
 void AHShapeCone::createProperty(MtPropertyList& s) {
@@ -550,91 +636,6 @@ bool AHShapeCone::hitCheck(const MtVector3& pos) const {
             }
         }
     }
-}
-
-void AHShapeCone::setCenter(const MtVector3& pos) {
-    mCenterPos = pos;
-}
-
-MtVector3 AHShapeCone::getCenter() const {
-    return mCenterPos;
-}
-
-f32 AHShapeCone::getHeight() {
-    return mHeight;
-}
-
-AREAHIT_SHAPE_TYPE_ENUM AHShapeCone::getShapeType() const {
-    return AREAHIT_SHAPE_TYPE_CONE;
-}
-
-MtObject* AHShapeCone::MyDTI::newInstance() const {
-    return new (16u) AHShapeCone;
-}
-
-const MtDTI& AHShapeCylinder::getDTI() const {
-    return AHShapeCylinder::DTI;
-}
-
-void AHShapeCylinder::createProperty(MtPropertyList& s) {
-    this->AreaHitShape::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "Cylinder.mCenterPos", &mCenterPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Cylinder.mHeight", &mHeight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Cylinder.mRadius", &mRadius, 0u, 0u);
-}
-
-MtUI* AHShapeCylinder::createUI(MtProperty& prop) {
-    return this->AreaHitShape::createUI(prop);
-}
-
-AreaHitShape& AHShapeCylinder::operator=(const AreaHitShape& shape) {
-    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_CYLINDER) {
-        const AHShapeCylinder& cyl = static_cast<const AHShapeCylinder&>(shape);
-        mAngleFlag = cyl.mAngleFlag;
-        mCheckAngle = cyl.mCheckAngle;
-        mCheckRange = cyl.mCheckRange;
-        mCenterPos = cyl.mCenterPos;
-        mHeight = cyl.mHeight;
-        mName = cyl.mName;
-        mRadius = cyl.mRadius;
-    }
-    return *this;
-}
-
-bool AHShapeCylinder::hitCheck(const MtVector3& pos) const {
-    if (mCenterPos.y > pos.y) {
-        return false;
-    } else {
-        if (pos.y > (mCenterPos.y + mHeight)) {
-            return false;
-        } else {
-            return !(((0.0f + ((pos.x - mCenterPos.x) * (pos.x - mCenterPos.x))) + ((pos.z - mCenterPos.z) * (pos.z - mCenterPos.z))) > (mRadius * mRadius));
-        }
-    }
-}
-
-MtVector3 AHShapeCylinder::getCenter() const {
-    return mCenterPos;
-}
-
-void AHShapeCylinder::setCenter(const MtVector3& pos) {
-    mCenterPos = pos;
-}
-
-f32 AHShapeCylinder::getHeight() {
-    return mHeight;
-}
-
-AREAHIT_SHAPE_TYPE_ENUM AHShapeCylinder::getShapeType() const {
-    return AREAHIT_SHAPE_TYPE_CYLINDER;
-}
-
-MtObject* AHShapeCylinder::MyDTI::newInstance() const {
-    return new (16u) AHShapeCylinder;
-}
-
-const MtDTI& AHShapePolygon::getDTI() const {
-    return AHShapePolygon::DTI;
 }
 
 AHShapePolygon::AHShapePolygon() {
@@ -730,6 +731,35 @@ __attribute__((weak)) AreaHitShape& AHShapePolygon::operator=(const AreaHitShape
     __builtin_unreachable();
 }
 
+MtVector3 AHShapePolygon::getCenter() const {
+    if (mPosList.length() == 0) {
+        return MtVector3::Zero;
+    }
+    MtVector3 buf = MtVector3::Zero;
+    for (u32 i = 0; i < mPosList.length(); i++) {
+        buf += getPos(i);
+    }
+    f32 len = 1.0f / mPosList.length();
+    buf.x *= len;
+    buf.z *= len;
+    buf.y = mPosY;
+    return buf;
+}
+
+void AHShapePolygon::setCenter(const MtVector3& pos) {
+    MtVector3 buf;
+    buf = getCenter();
+    buf -= pos;
+    mPosY -= buf.y;
+    for (u32 i = 0; i < mPosList.length(); i++) {
+        MtVector3 tmp = getPos(i);
+        tmp -= buf;
+        tmp.y = mPosY;
+        setPos(i, tmp);
+    }
+    makeCircle();
+}
+
 bool AHShapePolygon::hitCheck(const MtVector3& tarPos) const {
     MtVector3 tpos = tarPos - mCircleCenter;
     if (tpos.lengthSq() > mCircleRadSq) {
@@ -750,38 +780,20 @@ bool AHShapePolygon::hitCheck(const MtVector3& tarPos) const {
     return false;
 }
 
-__attribute__((weak)) void AHShapePolygon::makeCircle() {
-    DDON_STUB("AHShapePolygon::makeCircle")
-    /* stub */
-}
-
-__attribute__((weak)) MtVector3 AHShapePolygon::getCenter() const {
-    DDON_STUB("AHShapePolygon::getCenter")
-    __builtin_unreachable();
-}
-
-__attribute__((weak)) void AHShapePolygon::setCenter(const MtVector3& pos) {
-    DDON_STUB("AHShapePolygon::setCenter")
-    /* stub */
-}
-
-AREAHIT_SHAPE_TYPE_ENUM AHShapePolygon::getShapeType() const {
-    return AREAHIT_SHAPE_TYPE_DUMMY_04;
-}
-
-MtObject* AHShapePolygon::MyDTI::newInstance() const {
-    return new (16u) AHShapePolygon;
-}
-
-const MtDTI& AHShapePolygon::PosUnit::getDTI() const {
-    return AHShapePolygon::PosUnit::DTI;
+void AHShapePolygon::makeCircle() {
+    mCircleCenter = getCenter();
+    mCircleCenter.y += mHeight * 0.5f;
+    mCircleRadSq = 0.0f;
+    MtVector3 rad;
+    for (u32 i = 0; i < mPosList.length(); i++) {
+        rad = getPos(i) - mCircleCenter;
+        if (rad.lengthSq() > mCircleRadSq) {
+            mCircleRadSq = rad.lengthSq();
+        }
+    }
 }
 
 void AHShapePolygon::PosUnit::createProperty(MtPropertyList& s) {
-}
-
-MtUI* AHShapePolygon::PosUnit::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
 }
 
 AHShapePolygon::PosUnit& AHShapePolygon::PosUnit::operator=(const AHShapePolygon::PosUnit& unit) {
@@ -789,70 +801,6 @@ AHShapePolygon::PosUnit& AHShapePolygon::PosUnit::operator=(const AHShapePolygon
     mChildPosIndex[0] = unit.mChildPosIndex[0];
     mChildPosIndex[1] = unit.mChildPosIndex[1];
     return *this;
-}
-
-MtObject* AHShapePolygon::PosUnit::MyDTI::newInstance() const {
-    void* t1 = MtMemoryAllocator::getAllocator(AHShapePolygon::PosUnit::DTI)->memAlloc(sizeof(AHShapePolygon::PosUnit), 16u, AHShapePolygon::PosUnit::DTI.getID());
-    // workaround
-    AHShapePolygon::PosUnit* t2 = new (t1) AHShapePolygon::PosUnit(*static_cast<AHShapePolygon::PosUnit*>(t1));
-    t2->mpOwner = nullptr;
-    t2->mPos = MtVector3::Zero;
-    t2->mChildPosIndex[0] = 0;
-    t2->mChildPosIndex[1] = 0;
-    return t2;
-}
-
-const MtDTI& AHShapeSphere::getDTI() const {
-    return AHShapeSphere::DTI;
-}
-
-void AHShapeSphere::createProperty(MtPropertyList& s) {
-    this->AreaHitShape::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "Sphere.mCenterPos", &mCenterPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Sphere.mRadius", &mRadius, 0u, 0u);
-}
-
-MtUI* AHShapeSphere::createUI(MtProperty& prop) {
-    return this->AreaHitShape::createUI(prop);
-}
-
-AreaHitShape& AHShapeSphere::operator=(const AreaHitShape& shape) {
-    if (shape.getShapeType() == AREAHIT_SHAPE_TYPE_SPHERE) {
-        const AHShapeSphere& sph = static_cast<const AHShapeSphere&>(shape);
-        mAngleFlag = sph.mAngleFlag;
-        mCheckAngle = sph.mCheckAngle;
-        mCheckRange = sph.mCheckRange;
-        mName = sph.mName;
-        mCenterPos = sph.mCenterPos;
-        mRadius = sph.mRadius;
-    }
-    return *this;
-}
-
-bool AHShapeSphere::hitCheck(const MtVector3& pos) const {
-    return !(((((pos.x - mCenterPos.x) * (pos.x - mCenterPos.x)) + ((pos.y - mCenterPos.y) * (pos.y - mCenterPos.y))) + ((pos.z - mCenterPos.z) * (pos.z - mCenterPos.z))) > (mRadius * mRadius));
-}
-
-MtVector3 AHShapeSphere::getCenter() const {
-    return mCenterPos;
-}
-
-void AHShapeSphere::setCenter(const MtVector3& pos) {
-    MtVector3 buf = getCenter();
-    buf -= pos;
-    this->mCenterPos -= buf;
-}
-
-AREAHIT_SHAPE_TYPE_ENUM AHShapeSphere::getShapeType() const {
-    return AREAHIT_SHAPE_TYPE_SPHERE;
-}
-
-MtObject* AHShapeSphere::MyDTI::newInstance() const {
-    return new (16u) AHShapeSphere;
-}
-
-const MtDTI& AHShapeTriangle::getDTI() const {
-    return AHShapeTriangle::DTI;
 }
 
 void AHShapeTriangle::createProperty(MtPropertyList& s) {
@@ -906,8 +854,100 @@ bool AHShapeTriangle::hitCheck(const MtVector3& pos) const {
     }
 }
 
-MtObject* AHShapeTriangle::MyDTI::newInstance() const {
-    return new (16u) AHShapeTriangle;
+MtUI* AHShapePolygon::PosUnit::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+const MtDTI& AHShapePolygon::PosUnit::getDTI() const {
+    return AHShapePolygon::PosUnit::DTI;
+}
+
+const MtDTI& AHShapeBox::getDTI() const {
+    return AHShapeBox::DTI;
+}
+
+f32 AHShapeBox::getHeight() {
+    return mHeight;
+}
+
+AREAHIT_SHAPE_TYPE_ENUM AHShapeBox::getShapeType() const {
+    return AREAHIT_SHAPE_TYPE_BOX;
+}
+
+const MtDTI& AHShapeBoxRotate::getDTI() const {
+    return AHShapeBoxRotate::DTI;
+}
+
+f32 AHShapeBoxRotate::getHeight() {
+    return mHeight;
+}
+
+AREAHIT_SHAPE_TYPE_ENUM AHShapeBoxRotate::getShapeType() const {
+    return AREAHIT_SHAPE_TYPE_DUMMY_05;
+}
+
+MtVector3 AHShapeBoxRotate::getAngle() const {
+    return mAngle;
+}
+
+const MtDTI& AHShapeCylinder::getDTI() const {
+    return AHShapeCylinder::DTI;
+}
+
+MtVector3 AHShapeCylinder::getCenter() const {
+    return mCenterPos;
+}
+
+void AHShapeCylinder::setCenter(const MtVector3& pos) {
+    mCenterPos = pos;
+}
+
+f32 AHShapeCylinder::getHeight() {
+    return mHeight;
+}
+
+AREAHIT_SHAPE_TYPE_ENUM AHShapeCylinder::getShapeType() const {
+    return AREAHIT_SHAPE_TYPE_CYLINDER;
+}
+
+const MtDTI& AHShapeSphere::getDTI() const {
+    return AHShapeSphere::DTI;
+}
+
+AREAHIT_SHAPE_TYPE_ENUM AHShapeSphere::getShapeType() const {
+    return AREAHIT_SHAPE_TYPE_SPHERE;
+}
+
+const MtDTI& AHShapeCone::getDTI() const {
+    return AHShapeCone::DTI;
+}
+
+void AHShapeCone::setCenter(const MtVector3& pos) {
+    mCenterPos = pos;
+}
+
+MtVector3 AHShapeCone::getCenter() const {
+    return mCenterPos;
+}
+
+f32 AHShapeCone::getHeight() {
+    return mHeight;
+}
+
+AREAHIT_SHAPE_TYPE_ENUM AHShapeCone::getShapeType() const {
+    return AREAHIT_SHAPE_TYPE_CONE;
+}
+
+const MtDTI& AHShapePolygon::getDTI() const {
+    return AHShapePolygon::DTI;
+}
+
+AREAHIT_SHAPE_TYPE_ENUM AHShapePolygon::getShapeType() const {
+    return AREAHIT_SHAPE_TYPE_DUMMY_04;
+}
+
+const MtDTI& AHShapeTriangle::getDTI() const {
+    return AHShapeTriangle::DTI;
 }
 
 inline AHShapeBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

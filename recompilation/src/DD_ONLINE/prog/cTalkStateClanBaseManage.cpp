@@ -46,8 +46,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateClanBaseManage::getDTI() const {
-    return cTalkStateClanBaseManage::DTI;
+inline cTalkStateClanBaseManage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateClanBaseManage::MyDTI cTalkStateClanBaseManage::DTI("cTalkStateClanBaseManage", &::cTalkState::DTI, 56ul, 0u, 0u);
+
+MtObject* cTalkStateClanBaseManage::MyDTI::newInstance() const {
+    return new (16u) cTalkStateClanBaseManage;
 }
 
 void* cTalkStateClanBaseManage::operator new(size_t sz, u32 align) {
@@ -151,27 +155,6 @@ void cTalkStateClanBaseManage::update() {
             break;
         }
     }
-}
-
-void cTalkStateClanBaseManage::updateUnitPtr() {
-    this->cTalkState::updateUnitPtr();
-    if (mpGUIPopTopSel != nullptr) {
-        if (!mpGUIPopTopSel->cUnit::isEnable()) {
-            mpGUIPopTopSel = nullptr;
-        }
-    }
-    if (mpGUIClanShop != nullptr) {
-        if (!mpGUIClanShop->isEnable()) {
-            mpGUIClanShop = nullptr;
-        }
-    }
-    if (mpGUISystemMsg == nullptr) {
-        return;
-    }
-    if (mpGUISystemMsg->isEnable()) {
-        return;
-    }
-    mpGUISystemMsg = nullptr;
 }
 
 __attribute__((weak)) void cTalkStateClanBaseManage::routineCreate() {
@@ -326,6 +309,27 @@ __attribute__((weak)) void cTalkStateClanBaseManage::routinePawnExpeditionState(
     /* stub */
 }
 
+void cTalkStateClanBaseManage::updateUnitPtr() {
+    this->cTalkState::updateUnitPtr();
+    if (mpGUIPopTopSel != nullptr) {
+        if (!mpGUIPopTopSel->cUnit::isEnable()) {
+            mpGUIPopTopSel = nullptr;
+        }
+    }
+    if (mpGUIClanShop != nullptr) {
+        if (!mpGUIClanShop->isEnable()) {
+            mpGUIClanShop = nullptr;
+        }
+    }
+    if (mpGUISystemMsg == nullptr) {
+        return;
+    }
+    if (mpGUISystemMsg->isEnable()) {
+        return;
+    }
+    mpGUISystemMsg = nullptr;
+}
+
 cTalkStateClanBaseManage::cTalkStateClanBaseManage() {
     mTicket = sArchiveManager::INVALID_TICKET;
     mpGUISystemMsg = nullptr;
@@ -340,11 +344,7 @@ cTalkStateClanBaseManage::~cTalkStateClanBaseManage() {
 void cTalkStateClanBaseManage::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateClanBaseManage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateClanBaseManage::MyDTI cTalkStateClanBaseManage::DTI("cTalkStateClanBaseManage", &::cTalkState::DTI, 56ul, 0u, 0u);
-
-MtObject* cTalkStateClanBaseManage::MyDTI::newInstance() const {
-    return new (16u) cTalkStateClanBaseManage;
+const MtDTI& cTalkStateClanBaseManage::getDTI() const {
+    return cTalkStateClanBaseManage::DTI;
 }
 

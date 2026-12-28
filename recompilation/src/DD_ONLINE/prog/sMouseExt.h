@@ -111,6 +111,10 @@ inline u32 sMouseExt::getOn(sMouse::TYPE type) const {
     return mState[type].on | mStateExt.on;
 }
 
+inline u32 sMouseExt::getRelease(sMouse::TYPE type) const {
+    return mState[type].release | mStateExt.release;
+}
+
 inline u32 sMouseExt::getTrigger(sMouse::TYPE type) const {
     return mState[type].trg | mStateExt.trg;
 }

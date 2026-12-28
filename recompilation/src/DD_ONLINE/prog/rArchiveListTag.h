@@ -53,3 +53,25 @@ public:
     u32 mNodeNum;  // offset: 0x14
     cArchiveListNode* mpNodeArray;  // offset: 0x18
 };
+
+inline cArchiveListNode* cArchiveListTag::searchListNode(u32 searchId) {
+    cArchiveListNode* p_nodes = mpNodeArray;
+    if (p_nodes == nullptr) {
+        return nullptr;
+    }
+    int min_idx = 0;
+    int max_idx = static_cast<int>(mNodeNum) - 1;
+    while (min_idx <= max_idx) {
+        int c_idx = (min_idx + max_idx) / 2;
+        cArchiveListNode& node = p_nodes[c_idx];
+        if (node.mSearchId == searchId) {
+            return &node;
+        }
+        if (node.mSearchId < searchId) {
+            min_idx = c_idx + 1;
+        } else {
+            max_idx = c_idx - 1;
+        }
+    }
+    return nullptr;
+}

@@ -5122,6 +5122,17 @@ inline CDataCycleContentsPlayEnd::CDataCycleContentsPlayEnd() {
     m_bIsCreateRanking = false;
 }
 
+inline MtAllocator* CDataCycleContentsRankingRecord::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::CDataCycleContentsRankingRecord::DTI);
+}
+
+inline void* CDataCycleContentsRankingRecord::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::CDataCycleContentsRankingRecord::DTI.::MtDTI::getID());
+}
+
+inline CDataGetRewardBoxItem::CDataGetRewardBoxItem(const char* in_strUID) : m_wstrUID(in_strUID) {
+}
+
 inline CDataLightQuestDetail::CDataLightQuestDetail() : m_unAreaId(0), m_unBaseAreaPoint(0), m_unGetCP(0), m_unOrderLimit(0), m_unClearNum(0), m_unBoardType(1) {
 }
 

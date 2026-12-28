@@ -15,12 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::TagVisibleModifyAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::TagVisibleModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::TagVisibleModifyReqCtx::getDTI() const {
-    return nCaplink::TagVisibleModifyReqCtx::DTI;
+nCaplink::TagVisibleModifyReqCtx::MyDTI nCaplink::TagVisibleModifyReqCtx::DTI("TagVisibleModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::TagVisibleModifyReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::TagVisibleModifyReqCtx;
 }
 
 void nCaplink::TagVisibleModifyReqCtx::update() {
@@ -92,14 +92,6 @@ void nCaplink::TagVisibleModifyReqCtx::request() {
     }
 }
 
-inline nCaplink::TagVisibleModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::TagVisibleModifyReqCtx::MyDTI nCaplink::TagVisibleModifyReqCtx::DTI("TagVisibleModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::TagVisibleModifyReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::TagVisibleModifyReqCtx;
-}
-
 void nCaplink::TagVisibleModifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -132,5 +124,13 @@ void nCaplink::TagVisibleModifyReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::TagVisibleModifyReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::TagVisibleModifyReqCtx::getDTI() const {
+    return nCaplink::TagVisibleModifyReqCtx::DTI;
+}
+
+void nCaplink::TagVisibleModifyAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

@@ -12,26 +12,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmScaleTable::getDTI() const {
-    return cEmScaleTable::DTI;
+inline cEmScaleTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmScaleTable::MyDTI cEmScaleTable::DTI("cEmScaleTable", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rEmScaleTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmScaleTable::MyDTI rEmScaleTable::DTI("rEmScaleTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEmScaleTable::MyDTI::newInstance() const {
+    return new (16u) cEmScaleTable;
 }
 
 void cEmScaleTable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mBoneNo", &mBoneNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mFrame", &mFrame, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mScale", &mScale, 0u, 0u);
-}
-
-inline cEmScaleTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEmScaleTable::MyDTI cEmScaleTable::DTI("cEmScaleTable", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cEmScaleTable::MyDTI::newInstance() const {
-    return new (16u) cEmScaleTable;
-}
-
-const MtDTI& rEmScaleTable::getDTI() const {
-    return rEmScaleTable::DTI;
 }
 
 bool rEmScaleTable::loadData(MtDataReader& in, cEmScaleTable* pData) {
@@ -41,20 +37,24 @@ bool rEmScaleTable::loadData(MtDataReader& in, cEmScaleTable* pData) {
     return true;
 }
 
+MtObject* rEmScaleTable::MyDTI::newInstance() const {
+    return new (16u) rEmScaleTable;
+}
+
+const MtDTI& cEmScaleTable::getDTI() const {
+    return cEmScaleTable::DTI;
+}
+
+const MtDTI& rEmScaleTable::getDTI() const {
+    return rEmScaleTable::DTI;
+}
+
 MT_CTSTR rEmScaleTable::getExt() const {
     return "esl";
 }
 
 u32 rEmScaleTable::getDataVersion() const {
     return 257;
-}
-
-inline rEmScaleTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmScaleTable::MyDTI rEmScaleTable::DTI("rEmScaleTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmScaleTable::MyDTI::newInstance() const {
-    return new (16u) rEmScaleTable;
 }
 
 template cEmScaleTable* rTbl2<cEmScaleTable>::getData(unsigned int);

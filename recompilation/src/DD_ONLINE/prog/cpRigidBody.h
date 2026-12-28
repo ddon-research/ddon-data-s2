@@ -215,8 +215,94 @@ inline void* cpRigidBody::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/nPhysicsRigidBody.h"
+#include "sPhysicsExt.h"
 #include "uRagdollExt.h"
 #include "uRigidBodyExt.h"
+
+inline cPhysicsContactInfo::cPhysicsContactInfo() {
+    init();
+}
+
+inline void cPhysicsContactInfo::init() {
+    mMaterialNo = 0;
+    mHitPos = MtVector3::Zero;
+}
+
+inline void cPhysicsContactInfo::setHitPos(MtVector3& pos) {
+    mHitPos = pos;
+}
+
+inline void cPhysicsContactInfo::setMaterialNo(u32 No) {
+    mMaterialNo = No;
+}
+
+inline void cpRigidBody::addContactInfo(cPhysicsContactInfo* pInfo) {
+    if (pInfo != nullptr) {
+        mContactArray[static_cast<sPhysicsExt*>(nPhysics::System::getInstance())->getContactArrayIndex()].add(pInfo);
+    }
+}
+
+inline cpRigidBody::COLLIDE_CALLBACK cpRigidBody::getCollideCallback() {
+    return mpCollideCallback;
+}
+
+inline uBaseModel* cpRigidBody::getOwnerModel() {
+    return mpOwnerModel;
+}
+
+inline uRigidBodyExt* cpRigidBody::getRigidBodyUnit() {
+    return mpRigidBodyUnit;
+}
+
+inline void cpRigidBody::releaseUsage() {
+    mCS.lock();
+    if (mUseCounter != 0) {
+        mUseCounter--;
+    }
+    mCS.unlock();
+}
+
+inline void cpRigidBody::resetCallback(u32 Index) {
+    mContactArray[Index].deleteAll(true);
+}
+
+inline void cpRigidBody::setCollideCallback(cpRigidBody::COLLIDE_CALLBACK Callback) {
+    mpCollideCallback = Callback;
+}
+
+inline void cpRigidBody::setRigidBodyEnable(bool isEnable) {
+    if (mpRagdollUnit) {
+        for (u32 ix = 0; ix < mpRagdollUnit->getNumRigidBody(); ix++) {
+            setRigidBodyEnable(ix, isEnable);
+        }
+    }
+}
+
+inline void cpRigidBody::setRigidBodyEnable(u32 index, bool isEnable) {
+    if (mpRagdollUnit) {
+        nPhysics::RigidBody* pRigidBody = mpRagdollUnit->getRigidBody(index);
+        if (pRigidBody) {
+            if (isEnable) {
+                pRigidBody->enable();
+            } else {
+                pRigidBody->disable();
+            }
+        }
+    }
+}
+
+inline bool cpRigidBody::setUsage() {
+    bool ret = false;
+    u32 num = MAX_USE_NUM;
+    mCS.lock();
+    if (mUseCounter < num) {
+        mUseCounter++;
+        ret = true;
+    }
+    mCS.unlock();
+    return ret;
+}
 
 inline cpRigidBody::Listener::Listener() {
     // unproven

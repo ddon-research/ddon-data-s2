@@ -87,6 +87,10 @@ inline rGUIIconInfo::rGUIIconInfo() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void rGUIIconInfo::memFree(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rGUIIconInfo::DTI)->memFree(p_addr);
+}
+
 inline void* rGUIIconInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rGUIIconInfo::DTI)->memAlloc(sz, align, ::rGUIIconInfo::DTI.::MtDTI::mID);
 }

@@ -20,8 +20,20 @@
 extern template __attribute__((noinline)) void rTbl2<cEnemyGroup>::deleteData();
 #endif
 
-const MtDTI& cEnemyGroup::getDTI() const {
-    return cEnemyGroup::DTI;
+inline cEnemyGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEnemyGroup::MyDTI cEnemyGroup::DTI("cEnemyGroup", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline cEnemyGroup::cEmList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEnemyGroup::cEmList::MyDTI cEnemyGroup::cEmList::DTI("cEnemyGroup::cEmList", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rEnemyGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEnemyGroup::MyDTI rEnemyGroup::DTI("rEnemyGroup", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEnemyGroup::MyDTI::newInstance() const {
+    return new (16u) cEnemyGroup;
 }
 
 cEnemyGroup::~cEnemyGroup() {
@@ -58,34 +70,6 @@ void cEnemyGroup::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEmList", static_cast<MtObject*>(&mEmList), 0u, 0u);
 }
 
-inline cEnemyGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEnemyGroup::MyDTI cEnemyGroup::DTI("cEnemyGroup", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cEnemyGroup::MyDTI::newInstance() const {
-    return new (16u) cEnemyGroup;
-}
-
-const MtDTI& cEnemyGroup::cEmList::getDTI() const {
-    return cEnemyGroup::cEmList::DTI;
-}
-
-void cEnemyGroup::cEmList::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mEmId", &mEmId, 0u, 0u);
-}
-
-inline cEnemyGroup::cEmList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEnemyGroup::cEmList::MyDTI cEnemyGroup::cEmList::DTI("cEnemyGroup::cEmList", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cEnemyGroup::cEmList::MyDTI::newInstance() const {
-    return new (16u) cEnemyGroup::cEmList;
-}
-
-const MtDTI& rEnemyGroup::getDTI() const {
-    return rEnemyGroup::DTI;
-}
-
 bool rEnemyGroup::loadData(MtDataReader& in, cEnemyGroup* pData) {
     if (pData == nullptr) {
         return false;
@@ -103,20 +87,36 @@ bool rEnemyGroup::loadData(MtDataReader& in, cEnemyGroup* pData) {
     return true;
 }
 
+MtObject* cEnemyGroup::cEmList::MyDTI::newInstance() const {
+    return new (16u) cEnemyGroup::cEmList;
+}
+
+void cEnemyGroup::cEmList::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mEmId", &mEmId, 0u, 0u);
+}
+
+MtObject* rEnemyGroup::MyDTI::newInstance() const {
+    return new (16u) rEnemyGroup;
+}
+
+const MtDTI& cEnemyGroup::cEmList::getDTI() const {
+    return cEnemyGroup::cEmList::DTI;
+}
+
+const MtDTI& cEnemyGroup::getDTI() const {
+    return cEnemyGroup::DTI;
+}
+
+const MtDTI& rEnemyGroup::getDTI() const {
+    return rEnemyGroup::DTI;
+}
+
 MT_CTSTR rEnemyGroup::getExt() const {
     return "emg";
 }
 
 u32 rEnemyGroup::getDataVersion() const {
     return 1;
-}
-
-inline rEnemyGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEnemyGroup::MyDTI rEnemyGroup::DTI("rEnemyGroup", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEnemyGroup::MyDTI::newInstance() const {
-    return new (16u) rEnemyGroup;
 }
 
 template MtTypedArray<cEnemyGroup::cEmList>::~MtTypedArray();

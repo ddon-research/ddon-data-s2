@@ -25,8 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSetInfoEnemy::getDTI() const {
-    return cSetInfoEnemy::DTI;
+inline cSetInfoEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoEnemy::MyDTI cSetInfoEnemy::DTI("cSetInfoEnemy", &::cSetInfoCharacter::DTI, 88ul, 0u, 0u);
+
+MtObject* cSetInfoEnemy::MyDTI::newInstance() const {
+    return new (16u) cSetInfoEnemy;
 }
 
 void* cSetInfoEnemy::operator new(size_t sz, void* p_addr) {
@@ -150,11 +154,7 @@ void cSetInfoEnemy::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoEnemy::MyDTI cSetInfoEnemy::DTI("cSetInfoEnemy", &::cSetInfoCharacter::DTI, 88ul, 0u, 0u);
-
-MtObject* cSetInfoEnemy::MyDTI::newInstance() const {
-    return new (16u) cSetInfoEnemy;
+const MtDTI& cSetInfoEnemy::getDTI() const {
+    return cSetInfoEnemy::DTI;
 }
 

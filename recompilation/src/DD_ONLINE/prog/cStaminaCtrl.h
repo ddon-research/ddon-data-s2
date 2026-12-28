@@ -24,6 +24,7 @@ class cHumanActWallClimbFastMove;
 class cHumanActWallClimbShrink;
 class cJob01Custom06;
 class cJob02Custom12;
+class cJob02Evasion00;
 class cJob05Custom11Shot;
 class cJob06BackStep;
 class cJob07Custom01UpthrustChop;
@@ -74,6 +75,7 @@ class cStaminaCtrl : public MtObject
     friend class cHumanActWallClimbShrink;
     friend class cJob01Custom06;
     friend class cJob02Custom12;
+    friend class cJob02Evasion00;
     friend class cJob05Custom11Shot;
     friend class cJob06BackStep;
     friend class cJob07Custom01UpthrustChop;
@@ -211,12 +213,24 @@ inline void* cStaminaCtrl::operator new(size_t sz, void* p_addr) {
 #include "../../generated/shared/nDDOMath.h"
 #include "../../XFramework/sMain.h"
 
+inline void cStaminaCtrl::addExtDecreaseRate(f32 rate) {
+    mExtDecreaseRate += rate;
+}
+
+inline f32 cStaminaCtrl::getExtDecreaseRate() const {
+    return mExtDecreaseRate;
+}
+
 inline void* cStaminaCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cStaminaCtrl::DTI)->memAlloc(sz, align, ::cStaminaCtrl::DTI.getID());
 }
 
 inline void cStaminaCtrl::requestStopRecover() {
     mSleepRecover = true;
+}
+
+inline void cStaminaCtrl::setExtDecreaseRate(f32 rate) {
+    mExtDecreaseRate = rate;
 }
 
 inline cStaminaCtrl::stOverRideParam::stOverRideParam() : mIsRequested(false), mPriority(PRIO_MIN) {

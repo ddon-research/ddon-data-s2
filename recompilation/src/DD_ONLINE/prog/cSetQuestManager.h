@@ -140,8 +140,30 @@ inline MtAllocator* cSetQuestManager::cMemberInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(cSetQuestManager::cMemberInfo::DTI);
 }
 
+inline u32 cSetQuestManager::cMemberInfo::getCharacterId() const {
+    return mCharacterId;
+}
+
+inline u32 cSetQuestManager::cMemberInfo::getSetQuestDistributeId() const {
+    return mSetQuestDistributeId;
+}
+
+inline void cSetQuestManager::cMemberInfo::init(u32 characterId, u32 setQuestDistId) {
+    mCharacterId = characterId;
+    mSetQuestDistributeId = setQuestDistId;
+}
+
 inline void* cSetQuestManager::cMemberInfo::operator new[](size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, cSetQuestManager::cMemberInfo::DTI.getID());
+}
+
+inline void cSetQuestManager::cMemberInfo::reset() {
+    mCharacterId = 0;
+    mSetQuestDistributeId = 0;
+}
+
+inline void cSetQuestManager::cMemberInfo::update(u32 setQuestDistId) {
+    mSetQuestDistributeId = setQuestDistId;
 }
 
 inline MtAllocator* cSetQuestManager::getAllocator() {

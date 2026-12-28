@@ -30,8 +30,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIEventSkip::getDTI() const {
-    return uGUIEventSkip::DTI;
+inline uGUIEventSkip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIEventSkip::MyDTI uGUIEventSkip::DTI("uGUIEventSkip", &::uGUIBase::DTI, 2448ul, 0u, 0u);
+
+MtObject* uGUIEventSkip::MyDTI::newInstance() const {
+    return new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
 }
 
 void* uGUIEventSkip::operator new(size_t sz, u32 align) {
@@ -72,9 +76,30 @@ bool uGUIEventSkip::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIEventSkip::setup() {
-    DDON_STUB("uGUIEventSkip::setup")
-    /* stub */
+void uGUIEventSkip::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11), true);
+    setPlay(true);
+    mBtnGuide.setup(this, getInstance(8, false), 0.0f);
+    mBtnGuide.addGuide(nKeyCustom::KEY_CUSTOM_UI_START, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgGuide, 0), nGUIExt::ICONTAGKB_2WAY, nullptr, false);
+    mBtnGuide.setVisible(false);
+    mpInstSkip = static_cast<cGUIInstAnimation*>(getInstance(5, false));
+    if (mpInstSkip) {
+        mpInstSkip->setColorControl(0);
+        mpInstSkip->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
+        if (mMode == GENERAL_SKIP_MODE) {
+            setSequenceId(mpInstSkip, 1000000, false);
+            mpInstSkip->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, 1.0f));
+        }
+    }
+    setNextFunc(&uGUIEventSkip::updateInit);
+}
+
+void uGUIEventSkip::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEventSkip::updateWait);
 }
 
 void uGUIEventSkip::kill() {
@@ -84,10 +109,6 @@ void uGUIEventSkip::kill() {
     }
     mpGUIRes->release();
     mpGUIRes = nullptr;
-}
-
-void uGUIEventSkip::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEventSkip::updateWait);
 }
 
 void uGUIEventSkip::updateWait() {
@@ -118,6 +139,31 @@ void uGUIEventSkip::updateWait() {
     }
 }
 
+void uGUIEventSkip::updateEventMode() {
+    if (sEventManager::getInstance()->isPlayingNow() || sFlag::getInstance()->chkFlag_SystemFix(13)) {
+        setVisible(true);
+        updateAlpha();
+        if (sFlag::getInstance()->chkFlag_SystemFix(13)) {
+            mBtnGuide.setVisible(true);
+            setSequenceId(mpInstSkip, 1000000, false);
+        } else {
+            switch (sEventManager::getInstance()->getRnoSkip()) {
+            case sEventManager::RNOSKIP_EXEC:
+                mBtnGuide.setVisible(true);
+                setSequenceId(mpInstSkip, 1000000, false);
+                break;
+            case sEventManager::RNOSKIP_PMSKIP:
+                mBtnGuide.setVisible(false);
+                setSequenceId(mpInstSkip, 1000001, false);
+                break;
+            }
+        }
+    } else {
+        mBtnGuide.setVisible(false);
+        setVisible(false);
+    }
+}
+
 void uGUIEventSkip::updateAlpha() {
     if (mpInstSkip == nullptr) {
         return;
@@ -144,16 +190,7 @@ void uGUIEventSkip::updateAlpha() {
     mpInstSkip->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
 }
 
-__attribute__((weak)) void uGUIEventSkip::updateEventMode() {
-    DDON_STUB("uGUIEventSkip::updateEventMode")
-    /* stub */
-}
-
-inline uGUIEventSkip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIEventSkip::MyDTI uGUIEventSkip::DTI("uGUIEventSkip", &::uGUIBase::DTI, 2448ul, 0u, 0u);
-
-MtObject* uGUIEventSkip::MyDTI::newInstance() const {
-    return new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
+const MtDTI& uGUIEventSkip::getDTI() const {
+    return uGUIEventSkip::DTI;
 }
 

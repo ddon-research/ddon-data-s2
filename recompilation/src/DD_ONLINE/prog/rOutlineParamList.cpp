@@ -26,30 +26,6 @@
 #define DDON_STUB(name)
 #endif
 
-void cOutlineCtrl::request(sEffectExt::OUTLINE type) {
-    if (type <= 39) {
-        const cOutlineParam* pNew = static_cast<sEffectExt*>(sEffect::getInstance())->getOutlineParam(type);
-        if (pNew != nullptr) {
-            if (mpRequestParam != nullptr) {
-                if (pNew->mPriority >= mpRequestParam->mPriority) {
-                    mpRequestParam = pNew;
-                }
-            } else {
-                mpRequestParam = pNew;
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void cOutlineCtrl::update(cpDDMrlMgr* pOwnerMrlMgr) {
-    DDON_STUB("cOutlineCtrl::update")
-    /* stub */
-}
-
-const MtDTI& cOutlineParam::getDTI() const {
-    return cOutlineParam::DTI;
-}
-
 cOutlineParam::~cOutlineParam() {
     return;
 }
@@ -74,12 +50,32 @@ void cOutlineParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mShaderBasePower", &mShaderBasePower, 0u, 0u);
 }
 
-MtObject* cOutlineParam::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cOutlineParam::DTI)->memAlloc(sizeof(cOutlineParam), 16u, cOutlineParam::DTI.getID())) cOutlineParam;
+void cOutlineCtrl::request(sEffectExt::OUTLINE type) {
+    if (type <= 39) {
+        const cOutlineParam* pNew = static_cast<sEffectExt*>(sEffect::getInstance())->getOutlineParam(type);
+        if (pNew != nullptr) {
+            if (mpRequestParam != nullptr) {
+                if (pNew->mPriority >= mpRequestParam->mPriority) {
+                    mpRequestParam = pNew;
+                }
+            } else {
+                mpRequestParam = pNew;
+            }
+        }
+    }
 }
 
-const MtDTI& rOutlineParamList::getDTI() const {
-    return rOutlineParamList::DTI;
+__attribute__((weak)) void cOutlineCtrl::update(cpDDMrlMgr* pOwnerMrlMgr) {
+    DDON_STUB("cOutlineCtrl::update")
+    /* stub */
+}
+
+MtObject* rOutlineParamList::MyDTI::newInstance() const {
+    return new (16u) rOutlineParamList;
+}
+
+MtObject* cOutlineParam::MyDTI::newInstance() const {
+    return new (16u) cOutlineParam;
 }
 
 rOutlineParamList::~rOutlineParamList() {
@@ -128,10 +124,6 @@ bool rOutlineParamList::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rOutlineParamList::DTI));
 }
 
-MT_CTSTR rOutlineParamList::getExt() const {
-    return "olp";
-}
-
 const cOutlineParam* const rOutlineParamList::getParam(sEffectExt::OUTLINE index) {
     if (static_cast<unsigned int>(index) < mParamList.mLength) {
         return static_cast<const cOutlineParam* const>(mParamList.mpArray[index]);
@@ -140,8 +132,16 @@ const cOutlineParam* const rOutlineParamList::getParam(sEffectExt::OUTLINE index
     }
 }
 
-MtObject* rOutlineParamList::MyDTI::newInstance() const {
-    return new (16u) rOutlineParamList;
+const MtDTI& cOutlineParam::getDTI() const {
+    return cOutlineParam::DTI;
+}
+
+const MtDTI& rOutlineParamList::getDTI() const {
+    return rOutlineParamList::DTI;
+}
+
+MT_CTSTR rOutlineParamList::getExt() const {
+    return "olp";
 }
 
 inline rOutlineParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -404,6 +404,14 @@ inline void nPhysics::Math::Vector3::operator=(const MtVector3& value) {
     load(value);
 }
 
+inline void nPhysics::Math::Vector3::operator=(const MtVector4& value) {
+    // unproven
+    mF32[0] = value.x;
+    mF32[1] = value.y;
+    mF32[2] = value.z;
+    mF32[3] = value.w;
+}
+
 inline void nPhysics::Math::Vector3::setW(const f32 value) {
     // unproven
     mF32[3] = value;

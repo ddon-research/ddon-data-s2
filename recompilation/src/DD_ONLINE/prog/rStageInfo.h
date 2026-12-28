@@ -384,12 +384,36 @@ inline rEffectProvider* rStageInfo::getEpv() {
     return mprEpv.mpPtr;
 }
 
+inline rLocationData* rStageInfo::getLocation() {
+    return mprLocation.getResPtr();
+}
+
 inline MtVector3 rStageInfo::getPos() const {
     return mPos;
 }
 
 inline u32 rStageInfo::getSceLoadFlag() const {
     return mSceLoadFlag;
+}
+
+inline rSoundAreaInfo* rStageInfo::getSoundAreaInfo() {
+    return mprSoundInfo.getResPtr();
+}
+
+inline rScheduler* rStageInfo::getStageLightSchdl() {
+    return mpStageLightSchdl.getResPtr();
+}
+
+inline rZone* rStageInfo::getZoneIndoorEfc() {
+    return mpZoneIndoorEfc.getResPtr();
+}
+
+__attribute__((used)) inline rZone* rStageInfo::getZoneIndoorScr() {
+    return mpZoneIndoorScr.getResPtr();
+}
+
+inline bool rStageInfo::isCraftStage() const {
+    return mIsCraftStage;
 }
 
 inline bool rStageInfo::isCustom() const {
@@ -400,8 +424,32 @@ inline bool rStageInfo::isDark() const {
     return (mFlag & 0x800) != 0;
 }
 
+inline bool rStageInfo::isDisableFadeIn() const {
+    return (mFlag & 0x20000000) != 0;
+}
+
+inline bool rStageInfo::isEnvMapSky() const {
+    return (mFlag & 4096u) != 0;
+}
+
+inline bool rStageInfo::isJoint() const {
+    return (mFlag & 2) != 0;
+}
+
+inline bool rStageInfo::isLargeParty() const {
+    return (mFlag & 16) != 0;
+}
+
 inline bool rStageInfo::isRand() const {
     return (mFlag & 4) != 0;
+}
+
+inline bool rStageInfo::isWindOff() const {
+    return (mFlag & 1024u) != 0;
+}
+
+inline bool rStageInfo::isWrdOfs() const {
+    return (mFlag & 0x20) != 0;
 }
 
 inline void rStageInfo::operator delete(void* p_addr) {

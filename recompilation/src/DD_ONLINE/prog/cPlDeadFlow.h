@@ -99,6 +99,33 @@ inline void* cPlDeadFlow::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpStateManager.h"
+#include "sPlayerManager.h"
+#include "uHuman.h"
+#include "uPlayer.h"
+
+inline bool cPlDeadFlow::checkPlInjured() {
+    uHuman* pHm = sPlayerManager::getInstance()->getMyPlayer();
+    if (pHm && pHm->isEnable() && pHm->getStateLivePtr()) {
+        u32 stateNo = pHm->getStateLivePtr()->getStateNo();
+        return stateNo == cState::STATE_INJURED || stateNo == cState::STATE_LOST;
+    }
+    return false;
+}
+
+inline void cPlDeadFlow::resetTouchPawn() {
+    if (mpTouchPawn) {
+        mpTouchPawn = nullptr;
+    }
+}
+
+inline void cPlDeadFlow::setReviveMenuWait() {
+    mReviveMenuWait = true;
+}
+
+inline void cPlDeadFlow::setTouchPawn(uDDOModel* pPawn) {
+    mpTouchPawn = pPawn;
+}
 
 inline void* cPlDeadFlow::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cPlDeadFlow::DTI)->memAlloc(sz, align, ::cPlDeadFlow::DTI.::MtDTI::getID());

@@ -700,6 +700,178 @@ inline bool cpCharacterEdit::isNeedUpdateMatrixRetry() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cEditParam.h"
+#include "rCharacterEdit.h"
+#include "rCharacterEditModelPalette.h"
+#include "rCharacterEditPresetPalette.h"
+#include "rCharacterEditTexturePalette.h"
+#include "rCharacterEditVoicePalette.h"
+#include "rFacialEditJointPreset.h"
+#include "uCnsEdit.h"
+
+inline void cpCharacterEdit::calcEyeScale(u32 CnsNo, u32 UpperCnsNo, u32 UpperOrgNo, u32 LowerCnsNo, u32 LowerOrgNo) {
+    uCnsEdit* pCnsEdit = mpCnsEdit[CnsNo];
+    uCnsEdit* pCnsEditU = mpCnsEdit[UpperCnsNo];
+    uCnsEdit* pCnsEditL = mpCnsEdit[LowerCnsNo];
+    if (pCnsEdit != nullptr) {
+        cFacialEditJointPreset* pOrgU = mpOrgJointPresetRes->getData(UpperOrgNo);
+        cFacialEditJointPreset* pOrgL = mpOrgJointPresetRes->getData(LowerOrgNo);
+        if (pOrgU != nullptr && pOrgL != nullptr) {
+            f32 OrgRange = pOrgU->mTrans.y - pOrgL->mTrans.y;
+            if (OrgRange > 1.1920929e-07f) {
+                pCnsEdit->mEyeAnimScaleY = (pCnsEditU->mTrans.y - pCnsEditL->mTrans.y) / OrgRange;
+            } else {
+                pCnsEdit->mEyeAnimScaleY = 0.0f;
+            }
+        }
+    }
+}
+
+inline void cpCharacterEdit::calcHitai() {
+    cEditParam& EditParam = *mpResource->mpEditParam;
+    uCnsEdit* pCnsEdit;
+    
+    pCnsEdit = mpCnsEdit[HEAD_200];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mScl.x += EditParam.mSokutoubu.getValue() * 0.4f;
+    }
+    
+    pCnsEdit = mpCnsEdit[FOREHEAD_201];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.z += EditParam.mHitai.getValue() * 2.172f;
+        pCnsEdit->mScl.x += EditParam.mSokutoubu.getValue() * 0.2f;
+    }
+}
+
+inline void cpCharacterEdit::calcMayu() {
+    cEditParam& EditParam = *mpResource->mpEditParam;
+    uCnsEdit* pCnsEdit;
+    f32 Kaiten = EditParam.mMayukaiten.getValue();
+    
+    pCnsEdit = mpCnsEdit[EYEBROW_080];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Kaiten * -0.02f;
+    }
+    
+    pCnsEdit = mpCnsEdit[EYEBROW_081];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Kaiten * -0.5f;
+    }
+    
+    pCnsEdit = mpCnsEdit[EYEBROW_082];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Kaiten * 0.2f;
+    }
+    
+    pCnsEdit = mpCnsEdit[EYEBROW_083];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Kaiten * 0.2f;
+    }
+    
+    pCnsEdit = mpCnsEdit[EYEBROW_084];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Kaiten * -0.5f;
+    }
+    
+    pCnsEdit = mpCnsEdit[EYEBROW_085];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Kaiten * 0.2f;
+    }
+    
+    pCnsEdit = mpCnsEdit[EYEBROW_086];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Kaiten * 0.2f;
+    }
+}
+
+inline void cpCharacterEdit::calcMiken() {
+    cEditParam& EditParam = *mpResource->mpEditParam;
+    uCnsEdit* pCnsEdit;
+    f32 Takasa = EditParam.mMikentakasa.getValue();
+    f32 Haba = EditParam.mMikenhaba.getValue();
+    
+    pCnsEdit = mpCnsEdit[EYEBROW_210];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Takasa * -0.6f;
+        pCnsEdit->mScl.x += Haba * 0.78f;
+    }
+    
+    pCnsEdit = mpCnsEdit[NOSE_211];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Takasa * -0.3f;
+        pCnsEdit->mScl.x += Haba * 0.17f;
+    }
+    
+    pCnsEdit = mpCnsEdit[NOSE_214];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.y += Haba * -0.35f;
+    }
+    
+    pCnsEdit = mpCnsEdit[NOSE_215];
+    if (pCnsEdit != nullptr) {
+        pCnsEdit->mTrans.x += Haba * 0.35f;
+    }
+}
+
+inline bool cpCharacterEdit::findModelPalette(u32 No, rCharacterEditModelPalette* pPalette) {
+    bool result = false;
+    if (pPalette != nullptr) {
+        for (u32 i = 0; i < pPalette->getDataNum(); i++) {
+            cCharacterEditModelPalette* pData = pPalette->getData(i);
+            if (pData != nullptr && pData->mUID == No) {
+                result = true;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+inline bool cpCharacterEdit::findPresetPalette(u32 No, rCharacterEditPresetPalette* pPalette) {
+    bool result = false;
+    if (pPalette != nullptr) {
+        for (u32 i = 0; i < pPalette->getDataNum(); i++) {
+            cCharacterEditPresetPalette* pData = pPalette->getData(i);
+            if (pData != nullptr && pData->mUID == No) {
+                result = true;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+inline bool cpCharacterEdit::findTexturePalette(u32 No, rCharacterEditTexturePalette* pPalette) {
+    bool result = false;
+    if (pPalette != nullptr) {
+        for (u32 i = 0; i < pPalette->getDataNum(); i++) {
+            cCharacterEditTexturePalette* pData = pPalette->getData(i);
+            if (pData != nullptr && pData->mUID == No) {
+                result = true;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+inline bool cpCharacterEdit::findVoicePalette(u32 No, rCharacterEditVoicePalette* pPalette) {
+    bool result = false;
+    if (pPalette != nullptr) {
+        for (u32 i = 0; i < pPalette->getDataNum(); i++) {
+            cCharacterEditVoicePalette* pData = pPalette->getData(i);
+            if (pData != nullptr && pData->mUID == No) {
+                result = true;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+inline void cpCharacterEdit::updateVoice() {
+    requestArcLoad(VOICE_ARC);
+}
 
 inline MtAllocator* cpCharacterEdit::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpCharacterEdit::DTI);

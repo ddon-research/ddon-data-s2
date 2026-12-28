@@ -179,8 +179,38 @@ inline void cpSlave::setMoveMinSpeed(f32 sp) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cpActionManager.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
+
+inline u32 cpSlave::checkCommand() {
+    if (mpModel != nullptr) {
+        cContextInterface& pInterface = mpModel->mContextInterface;
+        if (pInterface.getIsReqAction(0)) {
+            pInterface.clrIsReqAction(0);
+            u32 ActNo = pInterface.getActNo(0);
+            if (mpModel->getActMgrPtr() != nullptr) {
+                mpModel->getActMgrPtr()->setActReqPrio(static_cast<nAction::ACT_PRIO>(pInterface.getActReqPrio()));
+            }
+            return ActNo;
+        }
+    }
+    return 0xffffffff;
+}
+
+inline u32 cpSlave::checkCsChange(const u32 act_no) {
+    u32 ret_act = act_no;
+    if (mpModel->isHuman() && mpModel->isPlayer()) {
+        uHuman* pHuman = static_cast<uHuman*>(mpModel);
+        if (pHuman != nullptr) {
+            if (pHuman->mCsChangeState != 0 && act_no != 0xffffffff && (act_no & 0x1000) != 0) {
+                ret_act = 0;
+            }
+        }
+    }
+    return ret_act;
+}
 
 inline const MtVector3& cpSlave::getMoveTargetPos() const {
+    // unproven
     return mMoveTargetPos;
 }
 
@@ -210,8 +240,43 @@ inline f32 cpSlave::getRotTargetAngle() const {
     return mRotTargetAngle;
 }
 
+inline void cpSlave::interpolateAngle() {
+    // unproven
+    if (mForceSetAngle) {
+        setAngle();
+    } else if (0.0f >= mInterpolateAngleTimer) {
+    } else {
+        if (mpModel != nullptr) {
+            mpModel->setFinalAngleYByFrame(getRotTargetAngle(), mInterpolateAngleTimer);
+        }
+        mInterpolateAngleTimer = 0.0f;
+    }
+}
+
+inline void cpSlave::interpolateAngleForMove() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->getActMgrPtr() == nullptr || !mpModel->isHuman()) {
+        return;
+    }
+    bool mIsStop = false;
+    if (!mIsStop) {
+        mpModel->setFinalAngleYByFrame(mMoveAngle, 5.0f);
+    }
+}
+
 inline bool cpSlave::isMove() {
     return mIsMove;
+}
+
+inline void cpSlave::setAngle() {
+    if (mForceSetAngle) {
+        mpModel->setFinalAngleY(getRotTargetAngle(), -1.0f);
+        mpModel->setAngle(getRotTargetAngle());
+        mForceSetAngle = false;
+        mInterpolateAngleTimer = 0.0f;
+    }
 }
 
 inline void cpSlave::setPos() {

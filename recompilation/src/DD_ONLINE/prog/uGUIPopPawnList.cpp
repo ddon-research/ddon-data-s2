@@ -43,8 +43,12 @@ static const u32 PawnMotionSituations[7] = {
     9,
 };
 
-const MtDTI& uGUIPopPawnList::getDTI() const {
-    return uGUIPopPawnList::DTI;
+inline uGUIPopPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopPawnList::MyDTI uGUIPopPawnList::DTI("uGUIPopPawnList", &::uGUIBase::DTI, 23376ul, 0u, 0u);
+
+MtObject* uGUIPopPawnList::MyDTI::newInstance() const {
+    return new (16u) uGUIPopPawnList;
 }
 
 uGUIPopPawnList::~uGUIPopPawnList() {
@@ -84,6 +88,77 @@ void uGUIPopPawnList::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopPawnList::updateInit);
 }
 
+void uGUIPopPawnList::setupInstancesAndObjects() {
+    getCastInstance<cGUIInstNull*>(mData.mpINST_Null_all, 3);
+    getCastInstance<cGUIInstNull*>(mData.mpINST_Null_pulldown, 271);
+    getCastObjectMessage<cGUIObjMessage*>(mData.mpOBJ_msg_title_m_title01, 283, 8, getGMDMsg(8, 0));
+    getCastObject<cGUIObjMessage*>(mData.mpOBJ_msg_pawn_m_pawn, 276, 2);
+    getCastObjectMessage<cGUIObjMessage*>(mData.mpOBJ_msg_pawn_m_character, 276, 3, getGMDMsg(9, 0));
+    getCastObject<cGUIObjMessage*>(mData.mpOBJ_msg_pawn_m_character00, 276, 5);
+    for (u32 i = 0; i < BUTTON_NUM; i++) {
+        cGUIInstAnimation* inst;
+        getCastInstance<cGUIInstAnimation*>(inst, i == 0 ? 277 : 331);
+        if (inst != nullptr) {
+            mButtons[i].setup(this, inst, getGMDMsg(10 + i, 0), -1.0f);
+        }
+    }
+    if (mData.mpINST_Null_pulldown != nullptr) {
+        const s32 y_interval = getVariableInitParamS32FromId(4);
+        for (int i = 0; i < PULLDOWN_NUM; i++) {
+            cGUIInstNull* const null_duplicated = static_cast<cGUIInstNull*>(ManageDuplicateAuto(mData.mpINST_Null_pulldown));
+            Pulldown& pulldown = mPulldowns[i];
+            pulldown.setup(static_cast<f32>(i * y_interval), this, mData.mpINST_Null_pulldown, null_duplicated);
+        }
+        mData.mpINST_Null_pulldown->setVisible(false);
+        mData.mpINST_Null_pulldown->setExecute(false);
+    }
+    cGUIUtility::setVisible(mData.mpINST_Null_all, false);
+}
+
+void uGUIPopPawnList::setupControls() {
+    mControlMgr.setup(this);
+    mControlMgr.offChildPosTransfar();
+    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, CONTROL_V, CONTROL_CATEGORY_DEFAULT, POS_V_NUM, POS_V_PULLDOWN_START);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlDecide, nGUIExt::TRG_DECIDE, 4);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlCancel, nGUIExt::TRG_CANCEL, 5);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_UP, nullptr);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_DOWN, nullptr);
+    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlDecide, nGUIExt::MOUSE_LCLICK, 2);
+    cControl* const control_v = mControlMgr.getControl(CONTROL_V);
+    if (control_v != nullptr) {
+        for (u32 i = 0; i < PULLDOWN_NUM; i++) {
+            uGUIBase::cReferenceUIPullDown& pulldown = mPulldowns[i].mPulldown;
+            pulldown.addMouseTouchList(control_v, POS_V_PULLDOWN_START + i, -1, false);
+        }
+    }
+    mControlMgr.addChildControl(CONTROL_V, POS_V_BUTTON, 0, cGUIControlMgr::KIND_HLIST, CONTROL_BUTTON, BUTTON_NUM, BUTTON_ID_DECIDE);
+    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_LEFT, nullptr);
+    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_RIGHT, nullptr);
+    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIPopPawnList::evCtrlDecide, nGUIExt::MOUSE_LCLICK, 4);
+    cControl* const control_button = mControlMgr.getControl(CONTROL_BUTTON);
+    if (control_button != nullptr) {
+        for (u32 i = 0; i < BUTTON_NUM; i++) {
+            uGUIBase::cReferenceUIButton& button = mButtons[i];
+            button.addMouseTouchList(control_button, i, POS_V_BUTTON, false);
+        }
+    }
+    mControlMgr.setCategoryFocus(CONTROL_CATEGORY_DEFAULT, true);
+}
+
+void uGUIPopPawnList::updateInit() {
+    initPulldownData(0);
+    initPulldownData(1);
+    initPulldownData(2);
+    initPulldownData(3);
+    initPulldownData(4);
+    initPulldownData(5);
+    initPulldownData(6);
+    applySetting();
+    mProc = PR_MAIN;
+    setInstanceVisible(static_cast<cGUIInstance*>(mData.mpINST_Null_all), true);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopPawnList::updateWait);
+}
+
 void uGUIPopPawnList::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -101,23 +176,64 @@ void uGUIPopPawnList::show() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopPawnList::updateInit);
 }
 
-void uGUIPopPawnList::updateInit() {
-    initPulldownData(0);
-    initPulldownData(1);
-    initPulldownData(2);
-    initPulldownData(3);
-    initPulldownData(4);
-    initPulldownData(5);
-    initPulldownData(6);
-    applySetting();
-    mProc = PR_MAIN;
-    setInstanceVisible(static_cast<cGUIInstance*>(mData.mpINST_Null_all), true);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopPawnList::updateWait);
+__attribute__((weak)) void uGUIPopPawnList::initPulldownData(s32 pulldownId) {
+    DDON_STUB("uGUIPopPawnList::initPulldownData")
+    /* stub */
 }
 
-__attribute__((weak)) void uGUIPopPawnList::updateWait() {
-    DDON_STUB("uGUIPopPawnList::updateWait")
-    /* stub */
+void uGUIPopPawnList::applySetting() {
+    cCharacterData::stPawnData& pawn_data = refPawnData();
+    setObjectMessage(mData.mpOBJ_msg_pawn_m_pawn, pawn_data.getFirstName(), 0, false);
+    const MT_CTSTR personality_text = cGUIUtility::GetPawnPersonalityStr(this, pawn_data.mCharacterEdit.mPersonality);
+    setObjectMessage(mData.mpOBJ_msg_pawn_m_character00, personality_text, 0, false);
+    for (s32 pulldown_id = 0; pulldown_id < PULLDOWN_NUM; pulldown_id++) {
+        Pulldown& pulldown = mPulldowns[pulldown_id];
+        const u32 situation = PawnMotionSituations[pulldown_id];
+        u16 group = pawn_data.mAutoMotion[situation];
+        if (group < 1 || group > 43) {
+            group = 1;
+        }
+        for (u32 group_i = 0; group_i < pulldown.mVars.mMotionGroupNum; group_i++) {
+            if (group == pulldown.mMotionGroupArray[group_i]) {
+                pulldown.mPulldown.setIdx(group_i);
+            }
+        }
+    }
+}
+
+void uGUIPopPawnList::updateWait() {
+    updateFocus();
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->update();
+    }
+    for (u32 i = 0; i < PULLDOWN_NUM; i++) {
+        Pulldown& pulldown = mPulldowns[i];
+        const u32 priority = pulldown.mPulldown.isWakeup() ? 1 : 0;
+        pulldown.mInst.setRefPriority(priority);
+    }
+    if (mProc == PR_PULLDOWN) {
+        if (static_cast<size_t>(mPulldownId) < PULLDOWN_NUM) {
+            Pulldown& pulldown = mPulldowns[mPulldownId];
+            if (pulldown.mPulldown.isDecide()) {
+                cCharacterData::stPawnData& pawn_data = refPawnData();
+                const s32 group_index = pulldown.mPulldown.getIdx();
+                const u16 group = pulldown.mMotionGroupArray[group_index];
+                const u32 situation = PawnMotionSituations[mPulldownId];
+                pawn_data.mAutoMotion[situation] = group;
+                mProc = PR_PULLDOWN_END;
+            } else if (pulldown.mPulldown.isCancel()) {
+                mProc = PR_PULLDOWN_END;
+            }
+        }
+    } else if (mProc == PR_PULLDOWN_END) {
+        if (static_cast<size_t>(mPulldownId) < PULLDOWN_NUM) {
+            Pulldown& pulldown = mPulldowns[mPulldownId];
+            if (!pulldown.mPulldown.isWakeup()) {
+                mPulldownId = PULLDOWN_NUM;
+                mProc = PR_MAIN;
+            }
+        }
+    }
 }
 
 void uGUIPopPawnList::moveInput() {
@@ -170,41 +286,6 @@ void uGUIPopPawnList::moveEvent() {
     }
 }
 
-void uGUIPopPawnList::setupControls() {
-    mControlMgr.setup(this);
-    mControlMgr.offChildPosTransfar();
-    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, CONTROL_V, CONTROL_CATEGORY_DEFAULT, POS_V_NUM, POS_V_PULLDOWN_START);
-    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlDecide, nGUIExt::TRG_DECIDE, 4);
-    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlCancel, nGUIExt::TRG_CANCEL, 5);
-    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_UP, nullptr);
-    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_DOWN, nullptr);
-    mControlMgr.setEvent(CONTROL_V, &uGUIPopPawnList::evCtrlDecide, nGUIExt::MOUSE_LCLICK, 2);
-    cControl* const control_v = mControlMgr.getControl(CONTROL_V);
-    if (control_v != nullptr) {
-        for (u32 i = 0; i < PULLDOWN_NUM; i++) {
-            uGUIBase::cReferenceUIPullDown& pulldown = mPulldowns[i].mPulldown;
-            pulldown.addMouseTouchList(control_v, POS_V_PULLDOWN_START + i, -1, false);
-        }
-    }
-    mControlMgr.addChildControl(CONTROL_V, POS_V_BUTTON, 0, cGUIControlMgr::KIND_HLIST, CONTROL_BUTTON, BUTTON_NUM, BUTTON_ID_DECIDE);
-    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_LEFT, nullptr);
-    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIPopPawnList::evCtrlMoveFocus, nGUIExt::TRG_RIGHT, nullptr);
-    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIPopPawnList::evCtrlDecide, nGUIExt::MOUSE_LCLICK, 4);
-    cControl* const control_button = mControlMgr.getControl(CONTROL_BUTTON);
-    if (control_button != nullptr) {
-        for (u32 i = 0; i < BUTTON_NUM; i++) {
-            uGUIBase::cReferenceUIButton& button = mButtons[i];
-            button.addMouseTouchList(control_button, i, POS_V_BUTTON, false);
-        }
-    }
-    mControlMgr.setCategoryFocus(CONTROL_CATEGORY_DEFAULT, true);
-}
-
-u32 uGUIPopPawnList::evCtrlMoveFocus(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
-}
-
 u32 uGUIPopPawnList::evCtrlDecide(cControl::Message* msg) {
     if (msg != nullptr) {
         if (msg->reason == nGUIExt::MOUSE_LCLICK) {
@@ -230,31 +311,17 @@ u32 uGUIPopPawnList::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) void uGUIPopPawnList::initPulldownData(s32 pulldownId) {
-    DDON_STUB("uGUIPopPawnList::initPulldownData")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPopPawnList::applySetting() {
-    DDON_STUB("uGUIPopPawnList::applySetting")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPopPawnList::setupInstancesAndObjects() {
-    DDON_STUB("uGUIPopPawnList::setupInstancesAndObjects")
-    /* stub */
-}
-
-inline uGUIPopPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPopPawnList::MyDTI uGUIPopPawnList::DTI("uGUIPopPawnList", &::uGUIBase::DTI, 23376ul, 0u, 0u);
-
-MtObject* uGUIPopPawnList::MyDTI::newInstance() const {
-    return new (16u) uGUIPopPawnList;
+u32 uGUIPopPawnList::evCtrlMoveFocus(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
 }
 
 __attribute__((weak)) void uGUIPopPawnList::Pulldown::setup(f32 yOffset, uGUIBase* guiBase, cGUIInstNull* pINST_Null, cGUIInstNull* pINST_duplicated) {
     DDON_STUB("uGUIPopPawnList::Pulldown::setup")
     /* stub */
+}
+
+const MtDTI& uGUIPopPawnList::getDTI() const {
+    return uGUIPopPawnList::DTI;
 }
 

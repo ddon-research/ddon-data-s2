@@ -602,3 +602,6 @@ namespace nObjCollision {
         f32 mGravityY;  // offset: 0xc
     };
 }  // namespace nObjCollision
+
+inline nObjCollision::stDmageVecInfo::stDmageVecInfo() : mSpeedXZ(0.0f), mAccelerateXZ(0.0f), mSpeedY(0.0f), mGravityY(0.0f) {
+}

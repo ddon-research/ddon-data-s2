@@ -113,6 +113,7 @@ public:
 
 class rSoundSourceStreamAT9 : public rSoundSourceAT9
 {
+    friend class rSoundStreamSourcePackage;
 public:
     class MyDTI;
 public:
@@ -176,6 +177,21 @@ inline u32 rSoundSourceStreamAT9::getPackageFileOffset() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* rSoundSourceAT9::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rSoundSourceAT9::DTI);
+}
+
+inline MtAllocator* rSoundSourceSeAT9::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rSoundSourceSeAT9::DTI);
+}
+
+inline MtAllocator* rSoundSourceStreamAT9::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rSoundSourceStreamAT9::DTI);
+}
 
 inline void rSoundSourceAT9::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundSourceAT9::DTI)->memFree(p_addr);

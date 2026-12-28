@@ -8,8 +8,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestPhaseState001::getDTI() const {
-    return cQuestPhaseState001::DTI;
+inline cQuestPhaseState001::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestPhaseState001::MyDTI cQuestPhaseState001::DTI("cQuestPhaseState001", &::cQuestPhaseState::DTI, 48ul, 0u, 0u);
+
+MtObject* cQuestPhaseState001::MyDTI::newInstance() const {
+    return new (16u) cQuestPhaseState001;
 }
 
 u32 cQuestPhaseState001::getType() const {
@@ -171,11 +175,7 @@ void cQuestPhaseState001::createProperty(MtPropertyList& s) {
     this->cQuestPhaseState::createProperty(s);
 }
 
-inline cQuestPhaseState001::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestPhaseState001::MyDTI cQuestPhaseState001::DTI("cQuestPhaseState001", &::cQuestPhaseState::DTI, 48ul, 0u, 0u);
-
-MtObject* cQuestPhaseState001::MyDTI::newInstance() const {
-    return new (16u) cQuestPhaseState001;
+const MtDTI& cQuestPhaseState001::getDTI() const {
+    return cQuestPhaseState001::DTI;
 }
 

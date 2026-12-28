@@ -29,24 +29,83 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamElemntCover::getDTI() const {
-    return cShlParamElemntCover::DTI;
-}
-
 inline void cShlParamElemntCover::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamElemntCover::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamElemntCover::getShlDTI() const {
-    return uShlElementCover::DTI;
+MtObject* uShlElementCover::MyDTI::newInstance() const {
+    return new (16u) uShlElementCover;
 }
 
-void cShlParamElemntCover::createProperty(MtPropertyList& proplist) {
-    cShlParamCustomConditionBase::createProperty(proplist);
-    for (u8 i = 0; i < 10; i++) {
-        proplist << MtProperty(static_cast<MtObject*>(this), "mAdjustRateCover", mAdjustRateCover, MtProperty::ATTR_ARRAY, 10);
-        proplist << MtProperty(static_cast<MtObject*>(this), "adjustRateDamage", adjustRateDamage, MtProperty::ATTR_ARRAY, 10);
+void uShlElementCover::setup() {
+    this->uShlCondition<uShlBase>::setup();
+}
+
+void uShlElementCover::initSub() {
+    uShlCustomConditionBase::initSub();
+    setCoverEffect();
+    setCoverSe();
+}
+
+void uShlElementCover::setCoverEffect() {
+    if (mprEpv == nullptr) {
+        return;
     }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
+        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return;
+    }
+    
+    sEffectExt::EfcParam param;
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+        param.setParent(getEfctParent(), -1);
+    } else {
+        param.setPos(mPos);
+    }
+    uDDOModel* pOrigin = this;
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+        pOrigin = mpOwner;
+    }
+    const cShlParamElemntCover* pParam = static_cast<const cShlParamElemntCover*>(getShlParamBase());
+    mpCoverEffHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+        mprEpv, pParam->mEffectInfo[mElementTypeCover].mEpvIndex, pParam->mEffectInfo[mElementTypeCover].mEpvElement, param, pOrigin);
+}
+
+void uShlElementCover::kill() {
+    this->uShlBase::kill();
+    if (mpCoverEffHandle == nullptr) {
+        return;
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpCoverEffHandle, 4u);
+    mpCoverEffHandle = nullptr;
+}
+
+void uShlElementCover::updateEfcHandle() {
+    this->uShlBase::updateEfcHandle();
+    if (mpCoverEffHandle == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpCoverEffHandle)) {
+        return;
+    }
+    mpCoverEffHandle->mpOwner = nullptr;
+    mpCoverEffHandle = nullptr;
+}
+
+void uShlElementCover::reCreateInfo() {
+    uShlCondition<uShlBase>::reCreateInfo();
+    mInfo.mElementType = mElementTypeCover;
+    s32 lv = mOwnerSkillLv - 1;
+    mInfo.mAdjustParam0 = getShlParam()->mAdjustRateCover[lv];
+    mInfo.mAdjustParam1 = getShlParam()->adjustRateDamage[lv];
+}
+
+void uShlElementCover::setElementTypeCover(nDDOGame::ELEMENT_TYPE type) {
+    mElementTypeCover = type;
+}
+
+MtObject* cShlParamElemntCover::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cShlParamElemntCover::DTI)->memAlloc(sizeof(cShlParamElemntCover), 16u, cShlParamElemntCover::DTI.getID())) cShlParamElemntCover;
 }
 
 void cShlParamElemntCover::createPropertyEffect(MtPropertyList& s) {
@@ -70,6 +129,26 @@ void cShlParamElemntCover::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEffectInfo[nDDOGame::ELEMENT_TYPE_THUNDER].mSeReqNo", &mEffectInfo.elems[4].mSeReqNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mEffectInfo[nDDOGame::ELEMENT_TYPE_HOLY].mSeReqNo", &mEffectInfo.elems[5].mSeReqNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mEffectInfo[nDDOGame::ELEMENT_TYPE_DARK].mSeReqNo", &mEffectInfo.elems[6].mSeReqNo, 0u, 0u);
+}
+
+const MtDTI& uShlElementCover::getDTI() const {
+    return uShlElementCover::DTI;
+}
+
+void cShlParamElemntCover::createProperty(MtPropertyList& proplist) {
+    cShlParamCustomConditionBase::createProperty(proplist);
+    for (u8 i = 0; i < 10; i++) {
+        proplist << MtProperty(static_cast<MtObject*>(this), "mAdjustRateCover", mAdjustRateCover, MtProperty::ATTR_ARRAY, 10);
+        proplist << MtProperty(static_cast<MtObject*>(this), "adjustRateDamage", adjustRateDamage, MtProperty::ATTR_ARRAY, 10);
+    }
+}
+
+const MtDTI& cShlParamElemntCover::getDTI() const {
+    return cShlParamElemntCover::DTI;
+}
+
+MtDTI& cShlParamElemntCover::getShlDTI() const {
+    return uShlElementCover::DTI;
 }
 
 void cShlParamElemntCover::copy(const cShlParamBase* pParamBase) {
@@ -135,82 +214,6 @@ void cShlParamElemntCover::copy(const cShlParamBase* pParamBase) {
     adjustRateDamage[8] = pParam->adjustRateDamage[8];
     mAdjustRateCover[9] = pParam->mAdjustRateCover[9];
     adjustRateDamage[9] = pParam->adjustRateDamage[9];
-}
-
-MtObject* cShlParamElemntCover::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamElemntCover::DTI)->memAlloc(sizeof(cShlParamElemntCover), 16u, cShlParamElemntCover::DTI.getID())) cShlParamElemntCover;
-}
-
-const MtDTI& uShlElementCover::getDTI() const {
-    return uShlElementCover::DTI;
-}
-
-void uShlElementCover::setup() {
-    this->uShlCondition<uShlBase>::setup();
-}
-
-void uShlElementCover::initSub() {
-    uShlCustomConditionBase::initSub();
-    setCoverEffect();
-    setCoverSe();
-}
-
-void uShlElementCover::kill() {
-    this->uShlBase::kill();
-    if (mpCoverEffHandle == nullptr) {
-        return;
-    }
-    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpCoverEffHandle, 4u);
-    mpCoverEffHandle = nullptr;
-}
-
-void uShlElementCover::updateEfcHandle() {
-    this->uShlBase::updateEfcHandle();
-    if (mpCoverEffHandle == nullptr) {
-        return;
-    }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpCoverEffHandle)) {
-        return;
-    }
-    mpCoverEffHandle->mpOwner = nullptr;
-    mpCoverEffHandle = nullptr;
-}
-
-void uShlElementCover::setCoverEffect() {
-    if (mprEpv == nullptr) {
-        return;
-    }
-    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
-        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
-        return;
-    }
-    
-    sEffectExt::EfcParam param;
-    if ((getShlParamBase()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
-        param.setParent(getEfctParent(), -1);
-    } else {
-        param.setPos(mPos);
-    }
-    uDDOModel* pOrigin = this;
-    if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
-        pOrigin = mpOwner;
-    }
-    const cShlParamElemntCover* pParam = static_cast<const cShlParamElemntCover*>(getShlParamBase());
-    mpCoverEffHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
-        mprEpv, pParam->mEffectInfo[mElementTypeCover].mEpvIndex, pParam->mEffectInfo[mElementTypeCover].mEpvElement, param, pOrigin);
-}
-
-void uShlElementCover::setElementTypeCover(nDDOGame::ELEMENT_TYPE type) {
-    mElementTypeCover = type;
-}
-
-__attribute__((weak)) void uShlElementCover::reCreateInfo() {
-    DDON_STUB("uShlElementCover::reCreateInfo")
-    /* stub */
-}
-
-MtObject* uShlElementCover::MyDTI::newInstance() const {
-    return new (16u) uShlElementCover;
 }
 
 inline uShlElementCover::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

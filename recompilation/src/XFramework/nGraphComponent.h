@@ -58,6 +58,7 @@ namespace nGraphComponent {
         friend class nGraphComponent::Color;
         friend class nGraphComponent::Edge;
         friend class nGraphComponent::Filter;
+        friend class nGraphComponent::PortList;
     public:
         enum PortType
         {
@@ -766,13 +767,25 @@ inline void* nGraphComponent::Variable::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nGraphComponent::Base::Base() : mEnable(true), mType(UNKNOWN), mObjectListID(0) {
+    // unproven
+}
+
 inline nGraphComponent::Base::Base(nGraphComponent::Base::Type type) : mEnable(true), mType(type), mObjectListID(0) {
     // unproven
+}
+
+inline u32 nGraphComponent::Base::getObjectListID() const {
+    return mObjectListID;
 }
 
 inline nGraphComponent::Base::Type nGraphComponent::Base::getType() const {
     // unproven
     return static_cast<Type>(mType);
+}
+
+inline bool nGraphComponent::Base::isEnable() const {
+    return mEnable;
 }
 
 inline nGraphComponent::Base::ListAttr::ListAttr() {
@@ -784,6 +797,10 @@ inline nGraphComponent::Base::ListAttr::ListAttr() {
 
 inline nGraphComponent::Base::ListAttr::~ListAttr() {
     // unproven
+}
+
+inline nGraphComponent::Edge::Edge() : mResult(MtVariable::UINT), mpObject0(nullptr), mpPort0(nullptr), mpObject1(nullptr), mpPort1(nullptr) {
+    mType = EDGE;
 }
 
 inline void nGraphComponent::Edge::disconnect() {
@@ -800,6 +817,27 @@ inline void nGraphComponent::Edge::disconnect() {
     }
 }
 
+inline MtAllocator* nGraphComponent::Edge::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nGraphComponent::Edge::DTI);
+}
+
+inline nGraphComponent::Base* nGraphComponent::Edge::getObject0() const {
+    return mpObject0;
+}
+
+inline nGraphComponent::Base* nGraphComponent::Edge::getObject1() const {
+    return mpObject1;
+}
+
+inline nGraphComponent::Port* nGraphComponent::Edge::getPort0() const {
+    return mpPort0;
+}
+
+inline nGraphComponent::Port* nGraphComponent::Edge::getPort1() const {
+    return mpPort1;
+}
+
 inline const MtVariable& nGraphComponent::Edge::getResult() const {
     // unproven
     return mResult;
@@ -808,6 +846,58 @@ inline const MtVariable& nGraphComponent::Edge::getResult() const {
 inline void nGraphComponent::Edge::setResult(MtVariable& var) {
     // unproven
     mResult = var;
+}
+
+inline nGraphComponent::List::List() {
+    // unproven
+    mpFirst = nullptr;
+    mpLast = nullptr;
+    mpOutput = nullptr;
+    mNumOfComponent = 0;
+}
+
+inline u32 nGraphComponent::List::count(nGraphComponent::Base::Type type) const {
+    u32 n = 0;
+    for (nGraphComponent::Base* p = mpFirst; p != nullptr; p = p->mListAttr.mpNext) { if (p->getType() == type) { ++n; } }
+    return n;
+}
+
+inline nGraphComponent::Base* nGraphComponent::List::getFirst() const {
+    return mpFirst;
+}
+
+inline nGraphComponent::Base* nGraphComponent::List::getFirst(nGraphComponent::Base::Type type) const {
+    nGraphComponent::Base* p = mpFirst;
+    while (p != nullptr && p->getType() != type) { p = p->mListAttr.mpNext; }
+    return p;
+}
+
+inline nGraphComponent::Base* nGraphComponent::List::getNext(nGraphComponent::Base* p_component) const {
+    return p_component->mListAttr.mpNext;
+}
+
+inline nGraphComponent::Base* nGraphComponent::List::getNext(nGraphComponent::Base::Type type, nGraphComponent::Base* p_component) const {
+    // unproven
+    nGraphComponent::Base* p = p_component->mListAttr.mpNext;
+    while (p != nullptr) {
+        if (p->getType() == type) {
+            return p;
+        }
+    }
+    return nullptr;
+}
+
+inline u32 nGraphComponent::List::getNumOfComponent() const {
+    return mNumOfComponent;
+}
+
+inline nGraphComponent::Base* nGraphComponent::List::getOutput() const {
+    return mpOutput;
+}
+
+inline nGraphComponent::List::~List() {
+    // unproven
+    destroyAll();
 }
 
 inline nGraphComponent::Port::Port(nGraphComponent::Port::PortType tt) : mType(tt), mName("NoName"), mID(0), mpEdge(nullptr), mpNext(nullptr) {
@@ -825,6 +915,10 @@ inline void nGraphComponent::Port::disconnect() {
 inline nGraphComponent::Edge* nGraphComponent::Port::getEdge() {
     // unproven
     return mpEdge;
+}
+
+inline u32 nGraphComponent::Port::getID() const {
+    return mID;
 }
 
 inline nGraphComponent::Port::~Port() {

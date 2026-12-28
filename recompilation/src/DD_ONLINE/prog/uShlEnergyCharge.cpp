@@ -15,6 +15,7 @@
 #include "../../generated/shared/nGUIExt.constants.h"
 #include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nSound.constants.h"
+#include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "uControl.h"
@@ -25,38 +26,23 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamEnergyCharge::getDTI() const {
-    return cShlParamEnergyCharge::DTI;
-}
-
 inline void cShlParamEnergyCharge::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamEnergyCharge::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamEnergyCharge::getShlDTI() const {
-    return uShlEnergyCharge::DTI;
-}
-
-void cShlParamEnergyCharge::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxPowerVal", &mMaxPowerVal, 0u, 0u);
-}
-
-void cShlParamEnergyCharge::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamEnergyCharge* pParam = static_cast<const cShlParamEnergyCharge*>(pParamBase);
-    mMaxPowerVal = pParam->mMaxPowerVal;
+MtObject* uShlEnergyCharge::MyDTI::newInstance() const {
+    return new (16u) uShlEnergyCharge;
 }
 
 MtObject* cShlParamEnergyCharge::MyDTI::newInstance() const {
     return new (16u) cShlParamEnergyCharge;
 }
 
-const MtDTI& uShlEnergyCharge::getDTI() const {
-    return uShlEnergyCharge::DTI;
+uShlEnergyCharge::~uShlEnergyCharge() {
 }
 
-uShlEnergyCharge::~uShlEnergyCharge() {
+void uShlEnergyCharge::updatePtr() {
+    this->uShlBase::updatePtr();
 }
 
 void uShlEnergyCharge::setup() {
@@ -65,15 +51,6 @@ void uShlEnergyCharge::setup() {
 }
 
 void uShlEnergyCharge::updateSub() {
-}
-
-__attribute__((weak)) void uShlEnergyCharge::kill() {
-    DDON_STUB("uShlEnergyCharge::kill")
-    /* stub */
-}
-
-void uShlEnergyCharge::updatePtr() {
-    this->uShlBase::updatePtr();
 }
 
 void uShlEnergyCharge::callbackCheck(cHitInfo* pHitInfo) {
@@ -92,8 +69,69 @@ void uShlEnergyCharge::executeAddDamage() {
     }
 }
 
-MtObject* uShlEnergyCharge::MyDTI::newInstance() const {
-    return new (16u) uShlEnergyCharge;
+void uShlEnergyCharge::kill() {
+    if (this->mpOwner != nullptr) {
+        this->setFinishEfct();
+    }
+    if (this->mShotReqInfo.isNotifyDelete()) {
+        if (this->mpOwner != nullptr) {
+            this->mpOwner->notifyDeleteShell(this->mShotReqInfo.getWork());
+        }
+    }
+    this->mLockOnTarget = nullptr;
+    this->requestLoopStopSE();
+    MtVector3 finishSePos(this->mPos);
+    uCoord* pParent = this->uCoord::getParent();
+    if (pParent != nullptr) {
+        finishSePos = pParent->mPos;
+    }
+    this->requestSE(this->getShlParam()->seNoFinish, finishSePos);
+    this->requestShlVibration(2);
+    this->requestCmnCastSE(30);
+    if (this->mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(this->mpEfcHandle, 4);
+        this->mpEfcHandle = nullptr;
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&this->mEnchantEfcHandle, 1);
+    if (this->mprEpv != nullptr) {
+        this->mprEpv->release();
+        this->mprEpv = nullptr;
+    }
+    if (this->mprSE != nullptr) {
+        this->mprSE->release();
+        this->mprSE = nullptr;
+    }
+    this->mpAtkNode = nullptr;
+    this->getObjCollisionPtr()->mGripAttackOnly.clear();
+    uControl* pCtrl = this->getCtrl();
+    if (pCtrl != nullptr) {
+        pCtrl->disconnectModel(false);
+        pCtrl->kill();
+    }
+    uDDOModel::kill();
+}
+
+void cShlParamEnergyCharge::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxPowerVal", &mMaxPowerVal, 0u, 0u);
+}
+
+const MtDTI& cShlParamEnergyCharge::getDTI() const {
+    return cShlParamEnergyCharge::DTI;
+}
+
+MtDTI& cShlParamEnergyCharge::getShlDTI() const {
+    return uShlEnergyCharge::DTI;
+}
+
+void cShlParamEnergyCharge::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamEnergyCharge* pParam = static_cast<const cShlParamEnergyCharge*>(pParamBase);
+    mMaxPowerVal = pParam->mMaxPowerVal;
+}
+
+const MtDTI& uShlEnergyCharge::getDTI() const {
+    return uShlEnergyCharge::DTI;
 }
 
 inline uShlEnergyCharge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

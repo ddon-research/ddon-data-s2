@@ -10,20 +10,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cWarpLocation::getDTI() const {
-    return cWarpLocation::DTI;
-}
-
 inline cWarpLocation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cWarpLocation::MyDTI cWarpLocation::DTI("cWarpLocation", &::cUIResource::DTI, 40ul, 0u, 0u);
+
+inline rWarpLocation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWarpLocation::MyDTI rWarpLocation::DTI("rWarpLocation", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cWarpLocation::MyDTI::newInstance() const {
     return new (16u) cWarpLocation;
 }
 
-const MtDTI& rWarpLocation::getDTI() const {
-    return rWarpLocation::DTI;
+MtObject* rWarpLocation::MyDTI::newInstance() const {
+    return new (16u) rWarpLocation;
 }
 
 bool rWarpLocation::loadData(MtDataReader& in, cWarpLocation* pData) {
@@ -39,6 +39,10 @@ bool rWarpLocation::loadData(MtDataReader& in, cWarpLocation* pData) {
     return true;
 }
 
+const MtDTI& rWarpLocation::getDTI() const {
+    return rWarpLocation::DTI;
+}
+
 MT_CTSTR rWarpLocation::getExt() const {
     return "wal";
 }
@@ -47,12 +51,8 @@ u32 rWarpLocation::getDataVersion() const {
     return 352;
 }
 
-inline rWarpLocation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWarpLocation::MyDTI rWarpLocation::DTI("rWarpLocation", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rWarpLocation::MyDTI::newInstance() const {
-    return new (16u) rWarpLocation;
+const MtDTI& cWarpLocation::getDTI() const {
+    return cWarpLocation::DTI;
 }
 
 template cWarpLocation* rTbl2<cWarpLocation>::getData(unsigned int);

@@ -99,3 +99,7 @@ inline void* cSetInfoNpc::operator new(size_t sz, u32 align) {
 inline void cSetInfoNpc::operator delete(void* p_addr) {
     MtMemoryAllocator::getAllocator(cSetInfoNpc::DTI)->memFree(p_addr);
 }
+
+inline s32 cSetInfoNpc::getNpcId() const {
+    return mNpcId;
+}

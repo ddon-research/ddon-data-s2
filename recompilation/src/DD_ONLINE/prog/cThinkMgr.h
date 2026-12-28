@@ -878,7 +878,29 @@ inline cThinkMgrName::cThinkTblList::cThinkTblList() {
 #include "rkThinkData.h"
 
 template <typename T>
+inline bool cThinkMgrName::cSyncFlagCtrlName::cSyncFlagCtrl<T>::checkOnSyncFlagOld(T checkSyncFlag) {
+    return (mSyncFlagOld & checkSyncFlag) != 0;
+}
+
+template <typename T>
 inline cThinkMgrName::cSyncFlagCtrlName::cSyncFlagCtrl<T>::cSyncFlagCtrl() {
+}
+
+template <typename T>
+inline void cThinkMgrName::cSyncFlagCtrlName::cSyncFlagCtrl<T>::onSyncFlag(T flag) {
+    mSyncFlag |= flag;
+}
+
+template <typename T>
+inline cThinkMgrName::cSyncFlagCtrlName::cSyncFlagCtrl<T>::~cSyncFlagCtrl() {
+}
+
+inline void cThinkMgrName::cTargetLink::init() {
+    mIdx = 0;
+    mLinkID = 0;
+    mIdxMax = 0;
+    mIsDown = true;
+    mMoveMode = TARGETLINK_MODE_STOP;
 }
 
 inline void cThinkMgrName::cThinkMgr::InitRetSet() {
@@ -902,6 +924,36 @@ inline void cThinkMgrName::cThinkMgr::InitTimer() {
     }
 }
 
+inline void cThinkMgrName::cThinkMgr::InitTimerProgramReset() {
+    for (s32 ii = 0; ii < 32; ii++) {
+        if (mkTimer[ii].mIsProgramReset) {
+            mkTimer[ii].no = -1;
+            mkTimer[ii].timer = 0.0f;
+            mkTimer[ii].group = -1;
+            mkTimer[ii].mEnable = 1;
+            mkTimer[ii].mIsCountUp = 0;
+            mkTimer[ii].mIsCountDown = 0;
+            mkTimer[ii].mIsProgramReset = 0;
+        }
+    }
+}
+
+inline bool cThinkMgrName::cThinkMgr::ResetThinkTbl(bool clrEnable) {
+    if (clrEnable) {
+        flgClr();
+    }
+    if (mpThinkTblReset == nullptr) {
+        return false;
+    }
+    mpThinkTbl = mpThinkTblReset;
+    mpTopSelectThinkTbl = mpThinkTblReset;
+    return true;
+}
+
+inline void cThinkMgrName::cThinkMgr::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mTargetMgr.applyWorldOffset(offset, absolute_offset);
+}
+
 inline void cThinkMgrName::cThinkMgr::clrWaitFlg() {
     this->mbWaitEnable = false;
     this->mfWaitTime = 0.0f;
@@ -919,16 +971,42 @@ inline u32 cThinkMgrName::cThinkMgr::getNexOffsetAdd(u32 tbltype) {
     return size;
 }
 
+inline cThinkMgrName::cThinkTblList* cThinkMgrName::cThinkMgr::getThinkTblList() {
+    return &mcThinkTblList;
+}
+
 inline void* cThinkMgrName::cThinkMgr::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, cThinkMgrName::cThinkMgr::DTI.getID());
+}
+
+inline bool cThinkMgrName::cThinkMgr::setActEnd(bool enable) {
+    return mbActEndFlg = enable;
 }
 
 inline void cThinkMgrName::cThinkMgr::setMtObj(MtObject* pMtObj) {
     this->m_pMtObj = pMtObj;
 }
 
+inline bool cThinkMgrName::cThinkMgr::setTableScale(f32 scale, bool enable) {
+    if (enable && scale > 0.0f && scale != 1.0f) {
+        mbTableScaleEnable = true;
+        mTableScale = scale;
+    } else {
+        mbTableScaleEnable = false;
+        mTableScale = 1.0f;
+    }
+    return mbTableScaleEnable;
+}
+
 inline void cThinkMgrName::cThinkMgr::setUserFlg(u32 idx, bool flg) {
     mbCheck[idx] = flg;
+}
+
+inline void cThinkMgrName::cThinkMgrTargetData::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    if (isTargetData()) {
+        mMyPos += offset;
+        mTargetPos += offset;
+    }
 }
 
 inline bool cThinkMgrName::cThinkMgrTargetData::isTargetData() {
@@ -936,9 +1014,54 @@ inline bool cThinkMgrName::cThinkMgrTargetData::isTargetData() {
     return mIsTargetData;
 }
 
+inline cThinkMgrName::cThinkMgrTargetData* cThinkMgrName::cThinkMgrTargetData::operator=(const cThinkMgrName::cThinkMgrTargetData& targetData) {
+    if (this != &targetData) {
+        mMyPos = targetData.mMyPos;
+        mTargetPos = targetData.mTargetPos;
+        mTargetAngleY = targetData.mTargetAngleY;
+        mXyzLength = targetData.mXyzLength;
+        mXzLength = targetData.mXzLength;
+        mYLength = targetData.mYLength;
+        mAngle = targetData.mAngle;
+        mStatus = targetData.mStatus;
+        mStatusBefore = targetData.mStatusBefore;
+        mPriority = targetData.mPriority;
+        mId = targetData.mId;
+        mMotState = targetData.mMotState;
+        mpTargetChar = targetData.mpTargetChar;
+        mIsTargetType = targetData.mIsTargetType;
+        mTargetId = targetData.mTargetId;
+        mIsTargetDataAll = targetData.mIsTargetDataAll;
+        mTargetAngleY = targetData.mTargetAngleY;
+        mLinkID = targetData.mLinkID;
+        mLinkIdx = targetData.mLinkIdx;
+        mTargetHandlingType = targetData.mTargetHandlingType;
+        mTargetHandlingTypeThink = targetData.mTargetHandlingTypeThink;
+    }
+    return this;
+}
+
+inline void cThinkMgrName::cThinkMgrTargetMgr::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    for (u32 i = 0; i < 23; ++i) {
+        mTargetData[i].applyWorldOffset(offset, absolute_offset);
+    }
+}
+
 inline cThinkMgrName::cThinkMgrTargetMgr::cThinkMgrTargetMgr() {
     initAllTargetData();
     initTargetHandlingData(23);
+}
+
+inline void cThinkMgrName::cThinkMgrTargetMgr::clrLinkID() {
+    mLinkID = 0;
+    mLinkIDIdx = 0;
+}
+
+inline void cThinkMgrName::cThinkMgrTargetMgr::clrTargetOrderList() {
+    mNewTargetOderNum = 0;
+    for (u32 i = 0; i < 23; i++) {
+        mNewTargetOderList[i] = 23;
+    }
 }
 
 inline MtAllocator* cThinkMgrName::cThinkMgrTargetMgr::getAllocator() {
@@ -952,6 +1075,17 @@ inline cThinkMgrName::cThinkMgrTargetData* cThinkMgrName::cThinkMgrTargetMgr::ge
     return &mTargetData[mSelectNewTargetIdx];
 }
 
+inline cThinkMgrName::cThinkMgrTargetData* cThinkMgrName::cThinkMgrTargetMgr::getpTargetData(u32 idx) {
+    return &mTargetData[idx];
+}
+
+inline void cThinkMgrName::cThinkMgrTargetMgr::initTargetDataRealPosIdx() {
+    mTargetDataRealTargetIdx = 12;
+    for (u32 i = 9; i < 23; i++) {
+        mTargetData[i].init();
+    }
+}
+
 inline void cThinkMgrName::cThinkMgrTargetMgr::initTargetHandlingData(u32 clridx) {
     for (u32 i = 0; i < 16; i++) {
         this->mTargetHandlingDataIdx[i] = clridx;
@@ -960,6 +1094,33 @@ inline void cThinkMgrName::cThinkMgrTargetMgr::initTargetHandlingData(u32 clridx
 
 inline void* cThinkMgrName::cThinkMgrTargetMgr::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, cThinkMgrName::cThinkMgrTargetMgr::DTI.getID());
+}
+
+inline bool cThinkMgrName::cThinkMgrTargetMgr::setTargetData(MtObject* pTgt, u32 idx, u32 id, const MtVector3& myPos, const MtVector3& targetPos, f32 targetAngleY, f32 xyzlen, f32 xzlen, f32 degang, f32 height, bool isPri, u32 targetHandlingType, f32 pri, u64 status, u64 statusBefore, u32 motState, bool enable) {
+    if (idx >= 23) {
+        return false;
+    }
+    mTargetData[idx].mMyPos = myPos;
+    mTargetData[idx].mTargetPos = targetPos;
+    mTargetData[idx].mTargetAngleY = targetAngleY;
+    mTargetData[idx].mIsPriority = isPri;
+    mTargetData[idx].mXyzLength = xyzlen;
+    mTargetData[idx].mXzLength = xzlen;
+    mTargetData[idx].mYLength = height;
+    mTargetData[idx].mAngle = degang;
+    mTargetData[idx].mStatus = status;
+    mTargetData[idx].mStatusBefore = statusBefore;
+    mTargetData[idx].mMotState = motState;
+    mTargetData[idx].mId = id;
+    mTargetData[idx].mpTargetChar = pTgt;
+    mTargetData[idx].mIsTargetType = 0;
+    mTargetData[idx].mTargetId = 0;
+    mTargetData[idx].mIsTargetData = enable;
+    mTargetData[idx].mTargetHandlingType = targetHandlingType;
+    mTargetData[idx].mTargetHandlingTypeThink = 1;
+    mTargetData[idx].mLinkID = 0;
+    mTargetData[idx].mLinkIdx = 0;
+    return true;
 }
 
 inline kTHINKDATA* cThinkMgrName::cThinkTblList::getThinkTbl(s32 tblIdx) {
@@ -976,6 +1137,13 @@ inline kTHINKDATA* cThinkMgrName::cThinkTblList::getThinkTbl(s32 tblIdx) {
         return nullptr;
     }
     return mpThinkTblList[static_cast<u32>(tblIdx)];
+}
+
+__attribute__((used)) inline cThinkMgrName::cThinkTblList::~cThinkTblList() {
+    if (mpThinkTblRes != nullptr) {
+        mpThinkTblRes->release();
+        mpThinkTblRes = nullptr;
+    }
 }
 
 inline void* cThinkMgrName::cTargetLink::operator new(size_t sz, u32 align) {

@@ -29,8 +29,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sMyRoom::getDTI() const {
-    return sMyRoom::DTI;
+inline sMyRoom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sMyRoom::MyDTI sMyRoom::DTI("sMyRoom", &::cSystem::DTI, 64ul, 0u, 0u);
+
+sMyRoom* sMyRoom::mpInstance;
+
+MtObject* sMyRoom::MyDTI::newInstance() const {
+    return new(16) sMyRoom();
 }
 
 void* sMyRoom::operator new(size_t sz, u32 align) {
@@ -50,6 +56,16 @@ sMyRoom::sMyRoom() {
     sMyRoom::mpInstance = this;
 }
 
+void sMyRoom::init() {
+    mPawnBathWear = -1;
+    mPawnRoomWear = -1;
+    mPawnSleepWear = -1;
+    mPawnWear = -1;
+    mPawnWearType = -1;
+    mPlayerRoomWear = -1;
+    mReqPlayerRoomWear = -1;
+}
+
 sMyRoom::~sMyRoom() {
     sMyRoom::mpInstance = nullptr;
 }
@@ -60,16 +76,6 @@ void sMyRoom::createProperty(MtPropertyList& s) {
 
 MtUI* sMyRoom::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
-}
-
-void sMyRoom::init() {
-    mPawnBathWear = -1;
-    mPawnRoomWear = -1;
-    mPawnSleepWear = -1;
-    mPawnWear = -1;
-    mPawnWearType = -1;
-    mPlayerRoomWear = -1;
-    mReqPlayerRoomWear = -1;
 }
 
 void sMyRoom::move() {
@@ -127,12 +133,53 @@ bool sMyRoom::isChangePlayerWear(u32 category, const cContextInstance* pContext)
     }
 }
 
-u16 sMyRoom::getItemIdPlayerWearNew(u32 category, const cContextInstance* pContext) {
-    return getItemIdPlayerWearSub(category, pContext, false);
+u16 sMyRoom::getResRoomWear(u32 index, u32 category, u32 sex) {
+    if (mprRoomWear != nullptr) {
+        if (index < mprRoomWear->getDataNum()) {
+            switch (category - 3u) {
+                case 0:
+                {
+                    return mprRoomWear->getData(index)->getAH(sex);
+                }
+                case 1:
+                {
+                    return mprRoomWear->getData(index)->getAB(sex);
+                }
+                case 2:
+                {
+                    return mprRoomWear->getData(index)->getWB(sex);
+                }
+                case 3:
+                {
+                    return mprRoomWear->getData(index)->getAA(sex);
+                }
+                case 4:
+                {
+                    return mprRoomWear->getData(index)->getAL(sex);
+                }
+                case 5:
+                {
+                    return mprRoomWear->getData(index)->getWL(sex);
+                }
+                case 6:
+                {
+                    return mprRoomWear->getData(index)->getAC(sex);
+                }
+                default:
+                {
+                    return 0;
+                }
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
-u16 sMyRoom::getItemIdPlayerWearNow(u32 category, const cContextInstance* pContext) {
-    return getItemIdPlayerWearSub(category, pContext, true);
+u16 sMyRoom::getItemIdPlayerWearNew(u32 category, const cContextInstance* pContext) {
+    return getItemIdPlayerWearSub(category, pContext, false);
 }
 
 u16 sMyRoom::getItemIdPlayerWearSub(u32 category, const cContextInstance* pContext, bool isNow) {
@@ -184,6 +231,10 @@ u16 sMyRoom::getItemIdPlayerWearSub(u32 category, const cContextInstance* pConte
     }
 }
 
+u16 sMyRoom::getItemIdPlayerWearNow(u32 category, const cContextInstance* pContext) {
+    return getItemIdPlayerWearSub(category, pContext, true);
+}
+
 bool sMyRoom::isReqPlayerRoomWear(const cContextInstance* pContext) {
     if (sArea::getInstance()->mpArea[2] != nullptr) {
         if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isMyRoomStage() && (pContext == sContextManager::getInstance()->getContextMyPlayer())) {
@@ -229,51 +280,6 @@ void sMyRoom::releaseRoomWearResource() {
     }
     mprRoomWear->release();
     mprRoomWear = nullptr;
-}
-
-u16 sMyRoom::getResRoomWear(u32 index, u32 category, u32 sex) {
-    if (mprRoomWear != nullptr) {
-        if (index < mprRoomWear->getDataNum()) {
-            switch (category - 3u) {
-                case 0:
-                {
-                    return mprRoomWear->getData(index)->getAH(sex);
-                }
-                case 1:
-                {
-                    return mprRoomWear->getData(index)->getAB(sex);
-                }
-                case 2:
-                {
-                    return mprRoomWear->getData(index)->getWB(sex);
-                }
-                case 3:
-                {
-                    return mprRoomWear->getData(index)->getAA(sex);
-                }
-                case 4:
-                {
-                    return mprRoomWear->getData(index)->getAL(sex);
-                }
-                case 5:
-                {
-                    return mprRoomWear->getData(index)->getWL(sex);
-                }
-                case 6:
-                {
-                    return mprRoomWear->getData(index)->getAC(sex);
-                }
-                default:
-                {
-                    return 0;
-                }
-            }
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
 }
 
 void sMyRoom::checkRoomWear(u32 itemId) {
@@ -376,13 +382,7 @@ bool sMyRoom::isPawnChanging() {
     }
 }
 
-inline sMyRoom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sMyRoom::MyDTI sMyRoom::DTI("sMyRoom", &::cSystem::DTI, 64ul, 0u, 0u);
-
-sMyRoom* sMyRoom::mpInstance;
-
-MtObject* sMyRoom::MyDTI::newInstance() const {
-    return new(16) sMyRoom();
+const MtDTI& sMyRoom::getDTI() const {
+    return sMyRoom::DTI;
 }
 

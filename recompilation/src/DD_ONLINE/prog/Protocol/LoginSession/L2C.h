@@ -27,6 +27,7 @@ class MtDTI;
 class MtObject;
 class MtString;
 class aTitle;
+class cChargeEffectUID;
 class cNetGameServer;
 class cNetLoginServer;
 class cSeedLoginSvConnection;
@@ -642,6 +643,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_GP_COURSE_GET_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cChargeEffectUID;
         friend class ::cSeedLoginSvConnection;
         friend class ::sGame;
     public:
@@ -737,6 +739,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_LOGIN_SERVER_CERT_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:
@@ -1246,6 +1249,28 @@ inline nLoginSession::CPacket_L2C_PING_RES::CPacket_L2C_PING_RES() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline u16 nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::Error() const {
+    // unproven
+    return m_usError;
+}
+
+inline auto nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::PasswordEnc() -> u8(&)[62] {
+    return m_ucPasswordEnc;
+}
+
+inline u8 nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::PasswordEncSize() const {
+    return m_ucPasswordEncSize;
+}
+
+inline u8 nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::PasswordSrcSize() const {
+    return m_ucPasswordSrcSize;
+}
+
+inline s32 nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::Result() const {
+    // unproven
+    return m_nResult;
+}
+
 inline u32 nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::CharacterID() const {
     return m_unCharacterID;
 }
@@ -1515,6 +1540,19 @@ inline s32 nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::Result() const {
     return m_nResult;
 }
 
+inline MtTypedArray<CDataGPCourseInfo>& nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::CourseInfo() {
+    return m_CourseInfo;
+}
+
+inline MtTypedArray<CDataGPCourseEffectParam>& nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::Effects() {
+    // unproven
+    return m_Effects;
+}
+
+inline u32 nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::Version() const {
+    return m_unVersion;
+}
+
 inline u16 nLoginSession::CPacket_L2C_LOGIN_RES::Error() const {
     // unproven
     return m_usError;
@@ -1538,6 +1576,15 @@ inline s32 nLoginSession::CPacket_L2C_LOGIN_RES::ReadPacket(CPacket* pPacket) {
     } else {
         return 0;
     }
+}
+
+inline nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE() : m_usError(0), m_ucOpenModulo(), m_ucOpenExpo() {
+    m_bIsReceived = false;
+    m_unOpenHash[4] = 0;
+    m_unOpenHash[3] = 0;
+    m_unOpenHash[2] = 0;
+    m_unOpenHash[1] = 0;
+    m_unOpenHash[0] = 0;
 }
 
 inline s32 nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::ReadPacket(CPacket* pPacket) {

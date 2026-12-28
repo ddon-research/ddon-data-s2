@@ -247,6 +247,10 @@ inline u32 cpJob06::getIceRemainingBullets() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cpJob06::addgeAirChantCount() {
+    mAirChantCount++;
+}
+
 inline cpJob06::cpJob06() : mCanFloating(true), mClearFloating(false), mAirChantCount(0), tutorialSkillCount01(0), tutorialSkillCount02(0), mpEfcHandle(nullptr), mpAimEfcUnit(nullptr), mCheckInterval(0.0f) {
     mpEfcCS12Unit = nullptr;
     mEfcCS12Hnd = nullptr;
@@ -271,6 +275,34 @@ inline cpJob06::cpJob06() : mCanFloating(true), mClearFloating(false), mAirChant
     mCS13LastShotRate = 0.0f;
     mReqKillCS13LandEffect = false;
     mIsPressAttack2 = false;
+}
+
+inline bool cpJob06::getIsPressAttack2() {
+    return mIsPressAttack2;
+}
+
+inline void cpJob06::setBeforeMagicTarget(cGeneralPointPtr tgt) {
+    mBeforeMagicTarget = tgt;
+}
+
+inline void cpJob06::setCanFloating(bool flg) {
+    mCanFloating = flg;
+}
+
+inline void cpJob06::setIceShotBeforeLockMode(bool flg) {
+    mIceShotBeforeLockMode = flg;
+}
+
+inline void cpJob06::setIsCanCS12Shot(bool flg) {
+    this->mIsCanCS12Shot = flg;
+}
+
+inline void cpJob06::setIsCanShotIceShot(bool flg) {
+    mIsCanShotIceShot = flg;
+}
+
+inline void cpJob06::setIsPressAttack2(bool val) {
+    mIsPressAttack2 = val;
 }
 
 inline MtAllocator* cpJob06::getAllocator() {

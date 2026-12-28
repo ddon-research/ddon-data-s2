@@ -160,6 +160,7 @@ private:
 
 class sDDOMain : public sMain
 {
+    friend class sInputManager;
 public:
     enum MOVE_PROFILE
     {
@@ -434,6 +435,30 @@ inline void* sDDOMain::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cCmdLineLoginInfo::getDownloadServerURL(MT_CHAR* output) {
+    __builtin_memcpy(output, downloadServerURL, DL_SERVER_URL_SIZE);
+}
+
+inline bool sDDOMain::runAsyncFunction() {
+    for (u32 i = 0; i < MAX_ASYNC_FUNCTION_CHAIN; i++) {
+        if (mASynchronousFunction[i].func == nullptr) {
+            return false;
+        }
+        (mASynchronousFunction[i].object->*mASynchronousFunction[i].func)();
+        mASynchronousFunction[i].sync_point = true;
+        mASynchronousFunction[i].func = nullptr;
+    }
+    return true;
+}
+
+inline void sDDOMain::updatePtrProc() {
+    while (!isAsyncThreadExit) {
+        mpAsyncSemaphore->wait(0);
+        runAsyncFunction();
+        mIsThreadRunning = false;
+    }
+}
 
 inline void* sDDOMain::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sDDOMain::DTI)->memAlloc(sz, align, ::sDDOMain::DTI.::MtDTI::getID());

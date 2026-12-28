@@ -34,6 +34,7 @@ class cFSMEvent;
 class cFSMOrder;
 class cFSMTaskCtrl;
 class cOmTreeControl;
+class cPawnQuestManager;
 class cPlDeadFlow;
 class cPrioThkCmdIsStageNo;
 class cPrioThkCmdIsStageType;
@@ -42,6 +43,7 @@ class cSplitLot;
 class cStageEpvCtrl;
 class cTalkMsgData;
 class cUnit;
+class cpEmMontageCtrl;
 class cpPawnThink;
 class cpShlShotCtrl;
 class cpStatusChange;
@@ -63,6 +65,7 @@ class rZone;
 class sAreaExt;
 class sControlManager;
 class sEventManager;
+class sGUIExt;
 class sNetworkExt;
 class sQuestManagerExt;
 class sSoundManager;
@@ -70,6 +73,7 @@ class sWorldOffset;
 class uColorCorrectFilter;
 class uDDOModel;
 class uEnemy;
+class uGUIAnnounce;
 class uGUIClock;
 class uGUICredit;
 class uGUIGaugeEnemy;
@@ -113,9 +117,11 @@ class aStage : public cArea
     friend class cFSMBase;
     friend class cFSMEvent;
     friend class cFSMOrder;
+    friend class cPawnQuestManager;
     friend class cPrioThkCmdIsStageNo;
     friend class cPrioThkCmdIsStageType;
     friend class cSplitLot;
+    friend class cpEmMontageCtrl;
     friend class cpPawnThink;
     friend class cpShlShotCtrl;
     friend class cpStatusChange;
@@ -124,11 +130,13 @@ class aStage : public cArea
     friend class sAreaExt;
     friend class sControlManager;
     friend class sEventManager;
+    friend class sGUIExt;
     friend class sNetworkExt;
     friend class sQuestManagerExt;
     friend class sSoundManager;
     friend class sWorldOffset;
     friend class uEnemy;
+    friend class uGUIAnnounce;
     friend class uGUIGaugeEnemy;
     friend class uGUIGaugeEnemyBoss;
     friend class uGUIGaugeNpc;
@@ -817,20 +825,67 @@ inline void aStage::initEventLoading() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "aMenu.h"
 #include "aTitle.h"
+#include "rPlantTree.h"
 #include "rStageInfo.h"
 #include "res_ptr.h"
+#include "sCameraExt.h"
+#include "sFlag.h"
 #include "sInputManager.h"
+#include "sOmManager.h"
 #include "sZoneStatus.h"
 #include "../../XFramework/uScheduler.h"
+#include "uStageField.h"
+#include "uStageJoint.h"
+#include "uStageParts.h"
 
+#include <stdio.h>
 inline void aStage::clearStageFeature() {
     for (u32 i = 0; i < FEATURE_MAX_NUM; i++) {
         mStageFeature[i] = 0u;
     }
 }
 
+inline uScheduler* aStage::createStageWeatherScheduler(rScheduler* pRes) {
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    uScheduler* p_sdr = new (16u) uScheduler;
+    if (p_sdr == nullptr) {
+        return nullptr;
+    }
+    p_sdr->setData(pRes);
+    p_sdr->setPause(true);
+    sUnit::getInstance()->addBottom(LINE_1, p_sdr, sUnitExt::GPT_SCHEDULER);
+    p_sdr->setPauseToFullStop(true);
+    return p_sdr;
+}
+
+inline sCollision::SBC_HANDLE aStage::getEffSbcHandle(u32 idx) {
+    return mEffSbcHandle[idx];
+}
+
+inline s32 aStage::getExecEventId() const {
+    return mExecEventId;
+}
+
+inline rSoundStreamRequest* aStage::getFSMEventStreamSeData() {
+    return mpEventStream;
+}
+
+inline uScheduler* aStage::getLightSchdl() const {
+    return mpLightSchdl;
+}
+
 inline u32 aStage::getNowBaseId() const {
     return mNowBaseId;
+}
+
+inline sCollision::SBC_HANDLE aStage::getScrSbcHandle(u32 idx) {
+    return mScrSbcHandle[idx];
+}
+
+inline uScheduler* aStage::getScrSchdl() const {
+    return mpScrSchdl;
 }
 
 inline rStageInfo* aStage::getStageInfo() const {
@@ -841,8 +896,16 @@ inline bool aStage::isBase() const {
     return mIsBase;
 }
 
+inline bool aStage::isDisableFadeIn() const {
+    return mpStageInfo != nullptr && mpStageInfo->isDisableFadeIn();
+}
+
 inline bool aStage::isField() const {
     return mStageType == 2;
+}
+
+inline bool aStage::isFindamStage() const {
+    return static_cast<u32>(mTrueStageNo - 120) < 10;
 }
 
 inline bool aStage::isReleaseArchive() {
@@ -853,6 +916,24 @@ inline bool aStage::isSafeArea() const {
     return mStageType == 3;
 }
 
+inline bool aStage::isStageSetup() {
+    if (getStageJointCtrl() != nullptr && !getStageJointCtrl()->isSetup()) { return false; }
+    if (getStageFieldCtrl() != nullptr && !getStageFieldCtrl()->isSetup()) { return false; }
+    if (getStagePartsCtrl() != nullptr && !getStagePartsCtrl()->isSetup()) { return false; }
+    return true;
+}
+
+inline void aStage::loadTreeResource(s32 stgNo) {
+    MT_CHAR path[64];
+    u32 mode = 129;
+    snprintf(path, 64, "scr\\st%04d\\etc\\st%04d", stgNo, stgNo);
+    rPlantTree* rsrc = static_cast<rPlantTree*>(sArchiveManager::getInstance()->createRes(rPlantTree::DTI, path, mode, false));
+    if (rsrc) {
+        initPlantTree(rsrc);
+        rsrc->release();
+    }
+}
+
 inline void aStage::movePause() {
     if (sInputManager::getInstance()->getCustomKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_GAME_MENU, 0) != 0 ||
         sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_CANCEL, 0) != 0) {
@@ -861,12 +942,50 @@ inline void aStage::movePause() {
     }
 }
 
+inline void aStage::releasePlantTree() {
+    for (u32 i = 0; i < mOmTreeCtrl.length(); i++) {
+        sOmManager::getInstance()->releaseTreeInsCtrl(mOmTreeCtrl[i]);
+    }
+    uStageJointCtrl* pStageUnit = getStageJointCtrl();
+    if (pStageUnit != nullptr) {
+        pStageUnit->releaseAllMdlInstancing();
+    }
+    mOmTreeCtrl.clear(true);
+}
+
+inline void aStage::releaseResZoneStatus() {
+    if (sZoneStatus::getInstance()) {
+        sZoneStatus::getInstance()->releaseZoneStatus();
+    }
+}
+
+inline void aStage::reqEventLoading(f32 wait) {
+    if (sGame::getInstance()->isFadeOut()) {
+        mLoadingTimer += sMain::getInstance()->getDeltaTime();
+        if (mLoadingTimer > wait) {
+            sFlag::getInstance()->setFlagOn_Status(8);
+        }
+    }
+}
+
+inline void aStage::setIsBase(bool f) {
+    mIsBase = f;
+}
+
 inline void aStage::setJmpStageNo(s32 NewValue) {
     mGuardData.mJmpStageNo = NewValue;
 }
 
 inline void aStage::setJmpStatus(s32 NewValue) {
     mGuardData.mJmpStatus = NewValue;
+}
+
+inline void aStage::setRno23(u8 r2, u8 r3) {
+    mRno = (mRno & 0xffff) | (r2 << 16) | (r3 << 24);
+}
+
+inline void aStage::warpCommon() {
+    static_cast<sCameraExt*>(sCamera::getInstance())->resetGameCamera();
 }
 
 inline void* aStage::operator new(size_t sz, u32 align) {

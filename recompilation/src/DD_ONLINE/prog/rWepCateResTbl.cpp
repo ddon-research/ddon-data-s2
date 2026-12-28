@@ -22,8 +22,16 @@
 extern template __attribute__((noinline)) void rTbl2<cWepCateResTbl>::deleteData();
 #endif
 
-const MtDTI& cWepCateResTbl::getDTI() const {
-    return cWepCateResTbl::DTI;
+inline cWepCateResTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWepCateResTbl::MyDTI cWepCateResTbl::DTI("cWepCateResTbl", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rWepCateResTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWepCateResTbl::MyDTI rWepCateResTbl::DTI("rWepCateResTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cWepCateResTbl::MyDTI::newInstance() const {
+    return new (16u) cWepCateResTbl;
 }
 
 void cWepCateResTbl::createProperty(MtPropertyList& s) {
@@ -40,16 +48,8 @@ u64 cWepCateResTbl::getSndResId() {
     return mpSndRes.getResId();
 }
 
-inline cWepCateResTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWepCateResTbl::MyDTI cWepCateResTbl::DTI("cWepCateResTbl", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cWepCateResTbl::MyDTI::newInstance() const {
-    return new (16u) cWepCateResTbl;
-}
-
-const MtDTI& rWepCateResTbl::getDTI() const {
-    return rWepCateResTbl::DTI;
+MtObject* rWepCateResTbl::MyDTI::newInstance() const {
+    return new (16u) rWepCateResTbl;
 }
 
 bool rWepCateResTbl::loadData(MtDataReader& in, cWepCateResTbl* pData) {
@@ -60,20 +60,20 @@ bool rWepCateResTbl::loadData(MtDataReader& in, cWepCateResTbl* pData) {
     return true;
 }
 
+const MtDTI& cWepCateResTbl::getDTI() const {
+    return cWepCateResTbl::DTI;
+}
+
+const MtDTI& rWepCateResTbl::getDTI() const {
+    return rWepCateResTbl::DTI;
+}
+
 MT_CTSTR rWepCateResTbl::getExt() const {
     return "wcrt";
 }
 
 u32 rWepCateResTbl::getDataVersion() const {
     return 1;
-}
-
-inline rWepCateResTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWepCateResTbl::MyDTI rWepCateResTbl::DTI("rWepCateResTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rWepCateResTbl::MyDTI::newInstance() const {
-    return new (16u) rWepCateResTbl;
 }
 
 template cWepCateResTbl* rTbl2<cWepCateResTbl>::getData(unsigned int);

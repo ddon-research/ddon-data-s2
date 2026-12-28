@@ -17,8 +17,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundSequenceSe::getDTI() const {
-    return rSoundSequenceSe::DTI;
+inline rSoundSequenceSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSequenceSe::MyDTI rSoundSequenceSe::DTI("rSoundSequenceSe", &::cResource::DTI, 168ul, 0u, 0u);
+
+inline rSoundSequenceSe::SequenceSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSequenceSe::SequenceSe::MyDTI rSoundSequenceSe::SequenceSe::DTI("rSoundSequenceSe::SequenceSe", &::MtObject::DTI, 56ul, 0u, 0u);
+
+inline rSoundSequenceSe::SequenceSe::Command::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSequenceSe::SequenceSe::Command::MyDTI rSoundSequenceSe::SequenceSe::Command::DTI("rSoundSequenceSe::SequenceSe::Command", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* rSoundSequenceSe::MyDTI::newInstance() const {
+    return new (16u) rSoundSequenceSe;
 }
 
 rSoundSequenceSe::~rSoundSequenceSe() {
@@ -60,6 +72,20 @@ void rSoundSequenceSe::createProperty(MtPropertyList& s) {
     this->cResource::createProperty(s);
 }
 
+static auto ddon_emit_0x01ab3660 __attribute__((used)) = &rSoundSequenceSe::getSoundRequest;
+
+void rSoundSequenceSe::setSoundRequest(rSoundRequest* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpRequest != nullptr) {
+        mpRequest->release();
+        mpRequest = nullptr;
+    }
+    pRes->addRef();
+    mpRequest = pRes;
+}
+
 MtUI* rSoundSequenceSe::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
@@ -80,10 +106,6 @@ bool rSoundSequenceSe::load(MtStream& in) {
     }
 }
 
-MT_CTSTR rSoundSequenceSe::getExt() const {
-    return "ssqr";
-}
-
 rSoundSequenceSe::SequenceSe* rSoundSequenceSe::getSequenceSe(u32 index) {
     if (mSeqSe.mLength != 0) {
         if (index < mSeqSe.mLength) {
@@ -93,30 +115,8 @@ rSoundSequenceSe::SequenceSe* rSoundSequenceSe::getSequenceSe(u32 index) {
     return nullptr;
 }
 
-static auto ddon_emit_0x01ab3660 __attribute__((used)) = &rSoundSequenceSe::getSoundRequest;
-
-void rSoundSequenceSe::setSoundRequest(rSoundRequest* pRes) {
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpRequest != nullptr) {
-        mpRequest->release();
-        mpRequest = nullptr;
-    }
-    pRes->addRef();
-    mpRequest = pRes;
-}
-
-inline rSoundSequenceSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundSequenceSe::MyDTI rSoundSequenceSe::DTI("rSoundSequenceSe", &::cResource::DTI, 168ul, 0u, 0u);
-
-MtObject* rSoundSequenceSe::MyDTI::newInstance() const {
-    return new (16u) rSoundSequenceSe;
-}
-
-const MtDTI& rSoundSequenceSe::SequenceSe::getDTI() const {
-    return rSoundSequenceSe::SequenceSe::DTI;
+MtObject* rSoundSequenceSe::SequenceSe::MyDTI::newInstance() const {
+    return new (16u) rSoundSequenceSe::SequenceSe;
 }
 
 rSoundSequenceSe::SequenceSe::~SequenceSe() {
@@ -165,16 +165,8 @@ rSoundSequenceSe::SequenceSe::Command* rSoundSequenceSe::SequenceSe::getCommand(
     return nullptr;
 }
 
-inline rSoundSequenceSe::SequenceSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundSequenceSe::SequenceSe::MyDTI rSoundSequenceSe::SequenceSe::DTI("rSoundSequenceSe::SequenceSe", &::MtObject::DTI, 56ul, 0u, 0u);
-
-MtObject* rSoundSequenceSe::SequenceSe::MyDTI::newInstance() const {
-    return new (16u) rSoundSequenceSe::SequenceSe;
-}
-
-const MtDTI& rSoundSequenceSe::SequenceSe::Command::getDTI() const {
-    return rSoundSequenceSe::SequenceSe::Command::DTI;
+MtObject* rSoundSequenceSe::SequenceSe::Command::MyDTI::newInstance() const {
+    return new (16u) rSoundSequenceSe::SequenceSe::Command;
 }
 
 rSoundSequenceSe::SequenceSe::Command::~Command() {
@@ -190,15 +182,23 @@ MtUI* rSoundSequenceSe::SequenceSe::Command::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline rSoundSequenceSe::SequenceSe::Command::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundSequenceSe::SequenceSe::Command::MyDTI rSoundSequenceSe::SequenceSe::Command::DTI("rSoundSequenceSe::SequenceSe::Command", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* rSoundSequenceSe::SequenceSe::Command::MyDTI::newInstance() const {
-    return new (16u) rSoundSequenceSe::SequenceSe::Command;
+const MtDTI& rSoundSequenceSe::getDTI() const {
+    return rSoundSequenceSe::DTI;
 }
 
-template MtTypedArray<rSoundSequenceSe::SequenceSe::Command>::~MtTypedArray();
+MT_CTSTR rSoundSequenceSe::getExt() const {
+    return "ssqr";
+}
+
+const MtDTI& rSoundSequenceSe::SequenceSe::getDTI() const {
+    return rSoundSequenceSe::SequenceSe::DTI;
+}
+
+const MtDTI& rSoundSequenceSe::SequenceSe::Command::getDTI() const {
+    return rSoundSequenceSe::SequenceSe::Command::DTI;
+}
 
 template MtTypedArray<rSoundSequenceSe::SequenceSe>::~MtTypedArray();
+
+template MtTypedArray<rSoundSequenceSe::SequenceSe::Command>::~MtTypedArray();
 

@@ -61,6 +61,16 @@ void nPhysics::System::create_thread() {
     scePthreadAttrDestroy(&attr);
 }
 
+void* nPhysics::System::MainThreadFunction(void* parameter) {
+    mInstance->main_thread_function();
+    ::scePthreadExit(nullptr);
+}
+
+void* nPhysics::System::JobThreadFunction(void* parameter) {
+    mInstance->job_thread_function(mInstance->mJobThreadInfo[reinterpret_cast<uintptr>(parameter)]);
+    ::scePthreadExit(nullptr);
+}
+
 void nPhysics::System::destroy_thread() {
     mExitThread = true;
     const u32 num_create_job_thread = mMaxJobThread - 1;
@@ -74,16 +84,6 @@ void nPhysics::System::destroy_thread() {
         scePthreadJoin(mJobThreadInfo[i].ID, nullptr);
     }
     sceKernelDeleteEventFlag(mSyncThreadEventFlag);
-}
-
-void* nPhysics::System::MainThreadFunction(void* parameter) {
-    mInstance->main_thread_function();
-    ::scePthreadExit(nullptr);
-}
-
-void* nPhysics::System::JobThreadFunction(void* parameter) {
-    mInstance->job_thread_function(mInstance->mJobThreadInfo[reinterpret_cast<uintptr>(parameter)]);
-    ::scePthreadExit(nullptr);
 }
 
 void nPhysics::System::job_thread_function(nPhysics::System::THREAD_INFO& thread_info) {

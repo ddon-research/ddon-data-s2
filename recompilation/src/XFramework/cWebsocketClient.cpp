@@ -167,8 +167,12 @@ static const char version[3] = {
     0,
 };
 
-const MtDTI& cWebsocketClient::getDTI() const {
-    return cWebsocketClient::DTI;
+inline cWebsocketClient::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWebsocketClient::MyDTI cWebsocketClient::DTI("cWebsocketClient", &::MtObject::DTI, 16856ul, 0u, 0u);
+
+MtObject* cWebsocketClient::MyDTI::newInstance() const {
+    return new (16u) cWebsocketClient;
 }
 
 void* cWebsocketClient::operator new(size_t sz, u32 align) {
@@ -188,6 +192,11 @@ cWebsocketClient::cWebsocketClient() : mStream(4096u, MtMemoryStream::MODE_WRITE
 
 __attribute__((noinline)) cWebsocketClient::~cWebsocketClient() {
     DDON_STUB("cWebsocketClient::~cWebsocketClient")
+    /* stub */
+}
+
+__attribute__((weak)) void cWebsocketClient::freeHandshake() {
+    DDON_STUB("cWebsocketClient::freeHandshake")
     /* stub */
 }
 
@@ -234,153 +243,13 @@ bool cWebsocketClient::addListener(cWebsocketClient::cListener* pListener) {
 }
 
 void cWebsocketClient::removeListener(cWebsocketClient::cListener* pListener) {
-    // Approximate from the ELF
-    if (mpListenerArray.mLength != 0) {
-        u32 v0_0 = mpListenerArray.mLength;
-        unsigned int i0_8 = 0;
-        unsigned int i1_2;
-        u32 v4_0;
-        unsigned int v5_1;
-        u32 v5_2;
-        unsigned int v5_3;
-        u32 v7_0;
-        for (;;) {
-            MtObject* * v1_0 = mpListenerArray.mpArray;
-            MtObject* v1_3 = v1_0[i0_8];
-            if ((pListener != v1_3) && (v1_3 == nullptr)) {
-                v7_0 = v0_0;
-            } else {
-                if (v0_0 == 0) {
-                    v7_0 = v0_0;
-                } else {
-                    i1_2 = 0;
-                    for (;;) {
-                        if (v1_3 == v1_0[i1_2]) {
-                            if (!mpListenerArray.mAutoDelete) {
-                                v4_0 = v0_0;
-                            } else {
-                                if (v1_3 == nullptr) {
-                                    v4_0 = v0_0;
-                                } else {
-                                    delete v1_3;
-                                    v4_0 = mpListenerArray.mLength;
-                                }
-                            }
-                            if ((i1_2 + 1u) < v4_0) {
-                                v5_1 = i1_2 + 1u;
-                                v5_2 = v4_0;
-                                v5_3 = i1_2;
-                                for (;;) {
-                                    mpListenerArray.mpArray[v5_3] = mpListenerArray.mpArray[v5_1];
-                                    if (v5_2 != (v5_1 + 1u)) {
-                                        v5_3 = v5_1;
-                                        v5_1 = v5_1 + 1u;
-                                    } else {
-                                        break;
-                                    }
-                                }
-                            }
-                            mpListenerArray.mLength = v4_0 - 1u;
-                            v7_0 = v4_0 - 1u;
-                            break;
-                        } else {
-                            if ((i1_2 + 1u) < v0_0) {
-                                i1_2 = i1_2 + 1u;
-                            } else {
-                                v7_0 = v0_0;
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-            if ((i0_8 + 1u) < v7_0) {
-                v0_0 = v7_0;
-                i0_8 += 1u;
-            } else {
-                break;
-            }
+    for (u32 i = 0; i < mpListenerArray.length(); i++) {
+        cListener* listener = static_cast<cListener*>(mpListenerArray[i]);
+        if (listener == nullptr && listener != pListener) {
+            continue;
         }
+        mpListenerArray.erase(listener);
     }
-}
-
-void cWebsocketClient::close() {
-    mWsState = WS_STATE_CLOSING;
-}
-
-__attribute__((weak)) bool cWebsocketClient::openHandshake(MT_CTSTR pUrl, MT_CTSTR key) {
-    DDON_STUB("cWebsocketClient::openHandshake")
-    return {};
-}
-
-__attribute__((weak)) void cWebsocketClient::freeHandshake() {
-    DDON_STUB("cWebsocketClient::freeHandshake")
-    /* stub */
-}
-
-__attribute__((weak)) bool cWebsocketClient::send(char* pBuffer, size_t length, cWebsocketClient::wsFrameType frameType) {
-    DDON_STUB("cWebsocketClient::send")
-    return {};
-}
-
-__attribute__((weak)) void cWebsocketClient::move() {
-    DDON_STUB("cWebsocketClient::move")
-    /* stub */
-}
-
-cWebsocketClient::wsFrameType cWebsocketClient::wsParseInputFrame(char* inputFrame, size_t inputLength, char* * dataPtr, size_t* dataLength) {
-    if (inputLength < 2) {
-        return WS_INCOMPLETE_FRAME;
-    }
-    const auto t0 = [](const char* t1, size_t t2, char* t3) -> s64 {
-        size_t t4 = static_cast<u8>(t1[1]);
-        *t3 = 0;
-        if ((t4 == 0x7E && t2 < 4) || (t4 == 0x7F && t2 < 10)) {
-            return -1;
-        }
-        if (t4 == 0x7F && (t1[3] & 0x80) != 0) {
-            return -2;
-        }
-        if (t4 == 0x7E) {
-            *t3 = 2;
-            return MtNetByteOrder::netToHost16(*reinterpret_cast<const u16*>(&t1[2]));
-        }
-        if (t4 == 0x7F) {
-            u64 t5 = *reinterpret_cast<const u64*>(&t1[2]);
-            if ((t5 >> 32) != 0) {
-                return -2;
-            }
-            *t3 = 8;
-            return MtNetByteOrder::netToHost64(t5);
-        }
-        return t4;
-    };
-    wsFrameType frameType = WS_ERROR_FRAME;
-    char payloadFieldExtraBytes;
-    s64 ret64 = t0(inputFrame, inputLength, &payloadFieldExtraBytes);
-    if (ret64 < 0) {
-        if (ret64 == -1) {
-            frameType = WS_INCOMPLETE_FRAME;
-        }
-        return frameType;
-    }
-    size_t payloadLength = ret64;
-    if (inputLength - 2 - payloadFieldExtraBytes < payloadLength) {
-        return WS_INCOMPLETE_FRAME;
-    }
-    *dataPtr = &inputFrame[2 + payloadFieldExtraBytes];
-    *dataLength = payloadLength;
-    if ((static_cast<u8>(inputFrame[0]) & 0xF0) != 0x80) {
-        return WS_EMPTY_FRAME;
-    }
-    if ((inputFrame[1] & 0x80) != 0) {
-        return WS_EMPTY_FRAME;
-    }
-    char opcode = inputFrame[0] & 0x0F;
-    if (opcode == WS_TEXT_FRAME || opcode == WS_BINARY_FRAME || opcode == WS_CLOSING_FRAME || opcode == WS_PING_FRAME || opcode == WS_PONG_FRAME) {
-        return static_cast<wsFrameType>(opcode);
-    }
-    return WS_EMPTY_FRAME;
 }
 
 bool cWebsocketClient::parseUrl(MT_CTSTR pUrl) {
@@ -436,6 +305,44 @@ s32 cWebsocketClient::parseResponseHeader(MT_CTSTR pBuffer, cWebsocketClient::Ha
         }
     }
     return size;
+}
+
+void cWebsocketClient::close() {
+    mWsState = WS_STATE_CLOSING;
+}
+
+bool cWebsocketClient::openHandshake(MT_CTSTR pUrl, MT_CTSTR key) {
+    mUrl = pUrl;
+    if (!parseUrl(pUrl)) {
+        return false;
+    }
+    MtString add;
+    mHeader.format("GET %s HTTP/1.1\r\n", mPath);
+    add.format("%s%s\r\n", hostField, mHostName);
+    mHeader += add;
+    add.format("%s%s\r\n", upgradeField, websocket);
+    mHeader += add;
+    add.format("%s%s\r\n", connectionField, upgrade2);
+    mHeader += add;
+    add.format("%s%s\r\n", keyField, key);
+    mHeader += add;
+    add.format("%schat, superchat\r\n", protocolField);
+    mHeader += add;
+    add.format("%s%s\r\n", versionField, version);
+    mHeader += add;
+    mHeader.concat("\r\n");
+    mWsState = WS_STATE_OPENING;
+    return true;
+}
+
+__attribute__((weak)) bool cWebsocketClient::send(char* pBuffer, size_t length, cWebsocketClient::wsFrameType frameType) {
+    DDON_STUB("cWebsocketClient::send")
+    return {};
+}
+
+__attribute__((weak)) void cWebsocketClient::move() {
+    DDON_STUB("cWebsocketClient::move")
+    /* stub */
 }
 
 void cWebsocketClient::connect() {
@@ -495,6 +402,61 @@ void cWebsocketClient::handshake() {
     }
 }
 
+cWebsocketClient::wsFrameType cWebsocketClient::wsParseInputFrame(char* inputFrame, size_t inputLength, char* * dataPtr, size_t* dataLength) {
+    if (inputLength < 2) {
+        return WS_INCOMPLETE_FRAME;
+    }
+    const auto t0 = [](const char* t1, size_t t2, char* t3) -> s64 {
+        size_t t4 = static_cast<u8>(t1[1]);
+        *t3 = 0;
+        if ((t4 == 0x7E && t2 < 4) || (t4 == 0x7F && t2 < 10)) {
+            return -1;
+        }
+        if (t4 == 0x7F && (t1[3] & 0x80) != 0) {
+            return -2;
+        }
+        if (t4 == 0x7E) {
+            *t3 = 2;
+            return MtNetByteOrder::netToHost16(*reinterpret_cast<const u16*>(&t1[2]));
+        }
+        if (t4 == 0x7F) {
+            u64 t5 = *reinterpret_cast<const u64*>(&t1[2]);
+            if ((t5 >> 32) != 0) {
+                return -2;
+            }
+            *t3 = 8;
+            return MtNetByteOrder::netToHost64(t5);
+        }
+        return t4;
+    };
+    wsFrameType frameType = WS_ERROR_FRAME;
+    char payloadFieldExtraBytes;
+    s64 ret64 = t0(inputFrame, inputLength, &payloadFieldExtraBytes);
+    if (ret64 < 0) {
+        if (ret64 == -1) {
+            frameType = WS_INCOMPLETE_FRAME;
+        }
+        return frameType;
+    }
+    size_t payloadLength = ret64;
+    if (inputLength - 2 - payloadFieldExtraBytes < payloadLength) {
+        return WS_INCOMPLETE_FRAME;
+    }
+    *dataPtr = &inputFrame[2 + payloadFieldExtraBytes];
+    *dataLength = payloadLength;
+    if ((static_cast<u8>(inputFrame[0]) & 0xF0) != 0x80) {
+        return WS_EMPTY_FRAME;
+    }
+    if ((inputFrame[1] & 0x80) != 0) {
+        return WS_EMPTY_FRAME;
+    }
+    char opcode = inputFrame[0] & 0x0F;
+    if (opcode == WS_TEXT_FRAME || opcode == WS_BINARY_FRAME || opcode == WS_CLOSING_FRAME || opcode == WS_PING_FRAME || opcode == WS_PONG_FRAME) {
+        return static_cast<wsFrameType>(opcode);
+    }
+    return WS_EMPTY_FRAME;
+}
+
 void cWebsocketClient::message(MT_CTSTR message) {
     for (u32 i = 0; i < mpListenerArray.size(); i++) {
         cListener* listener = static_cast<cListener*>(mpListenerArray[i]);
@@ -504,12 +466,8 @@ void cWebsocketClient::message(MT_CTSTR message) {
     }
 }
 
-inline cWebsocketClient::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWebsocketClient::MyDTI cWebsocketClient::DTI("cWebsocketClient", &::MtObject::DTI, 16856ul, 0u, 0u);
-
-MtObject* cWebsocketClient::MyDTI::newInstance() const {
-    return new (16u) cWebsocketClient;
+const MtDTI& cWebsocketClient::getDTI() const {
+    return cWebsocketClient::DTI;
 }
 
 inline void cWebsocketClient::changeState(cWebsocketClient::wsState state) {

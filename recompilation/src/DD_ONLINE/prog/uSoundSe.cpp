@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uSoundSe::getDTI() const {
-    return uSoundSe::DTI;
+inline uSoundSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundSe::MyDTI uSoundSe::DTI("uSoundSe", &::cUnit::DTI, 176ul, 0u, 0u);
+
+MtObject* uSoundSe::MyDTI::newInstance() const {
+    return new (16u) uSoundSe;
 }
 
 uSoundSe::~uSoundSe() {
@@ -134,6 +138,34 @@ void uSoundSe::move() {
     }
 }
 
+void uSoundSe::callSeTgt() {
+    if (mpTgtModel) {
+        if (mpSe) {
+            switch (mSeCallMode) {
+            case 1:
+                requestSe(mpSe, mSeId, getThisID(), mpTgtModel, -1);
+                break;
+            case 2: {
+                uModel::Joint* p_Joint;
+                MtVector3 se_pos;
+                p_Joint = mpTgtModel->getJointFromNo(static_cast<u8>(mJointId));
+                if (p_Joint) {
+                    se_pos = p_Joint->mWmat.m[3];
+                    requestSe(mpSe, mSeId, getThisID(), se_pos);
+                }
+                break;
+            }
+            case 3:
+                requestSe(mpSe, mSeId, getThisID(), mpTgtModel, mJointId);
+                break;
+            }
+        }
+    }
+}
+
+void uSoundSe::stopSeModelTransOff() {
+}
+
 void uSoundSe::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpSe", "resource", static_cast<void*>(&mpSe), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mSeId", &mSeId, 0u, 0u);
@@ -170,9 +202,6 @@ bool uSoundSe::isDemoFinished() {
 
 bool uSoundSe::checkConditional() {
     return true;
-}
-
-void uSoundSe::stopSeModelTransOff() {
 }
 
 void uSoundSe::setSeVolume(rSoundRequest* pRequest, u32 reqNo, u32 thisId, f32 volume) {
@@ -227,17 +256,7 @@ void uSoundSe::requestSe(rSoundRequest* pRequest, u32 reqNo, u32 thisId, uCoord*
     static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, thisId, pCoord, jointId, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
 }
 
-__attribute__((weak)) void uSoundSe::callSeTgt() {
-    DDON_STUB("uSoundSe::callSeTgt")
-    /* stub */
-}
-
-inline uSoundSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSoundSe::MyDTI uSoundSe::DTI("uSoundSe", &::cUnit::DTI, 176ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uSoundSe::MyDTI::newInstance() const {
-    DDON_STUB("uSoundSe::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uSoundSe::getDTI() const {
+    return uSoundSe::DTI;
 }
 

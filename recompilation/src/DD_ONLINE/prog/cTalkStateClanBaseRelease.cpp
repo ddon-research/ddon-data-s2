@@ -25,8 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateClanBaseRelease::getDTI() const {
-    return cTalkStateClanBaseRelease::DTI;
+inline cTalkStateClanBaseRelease::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateClanBaseRelease::MyDTI cTalkStateClanBaseRelease::DTI("cTalkStateClanBaseRelease", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateClanBaseRelease::MyDTI::newInstance() const {
+    return new (16u) cTalkStateClanBaseRelease;
 }
 
 void* cTalkStateClanBaseRelease::operator new(size_t sz, u32 align) {
@@ -128,11 +132,7 @@ cTalkStateClanBaseRelease::~cTalkStateClanBaseRelease() {
 void cTalkStateClanBaseRelease::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateClanBaseRelease::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateClanBaseRelease::MyDTI cTalkStateClanBaseRelease::DTI("cTalkStateClanBaseRelease", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateClanBaseRelease::MyDTI::newInstance() const {
-    return new (16u) cTalkStateClanBaseRelease;
+const MtDTI& cTalkStateClanBaseRelease::getDTI() const {
+    return cTalkStateClanBaseRelease::DTI;
 }
 

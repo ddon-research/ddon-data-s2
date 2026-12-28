@@ -347,6 +347,51 @@ inline rGrass2Setting::rGrass2Setting() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rGrass2::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rGrass2::DTI);
+}
+
+inline u32 rGrass2::getClusterNum() const {
+    return mClusterNum;
+}
+
+inline rGrass2Setting* rGrass2::getSetting(u32 index) {
+    return mpSetting[index];
+}
+
+inline void rGrass2::Cluster::operator delete[](void* pObj) {
+    // unproven
+    MtMemoryAllocator::getAllocator(rGrass2::DTI)->memFree(pObj);
+}
+
+inline void* rGrass2::Cluster::operator new[](size_t s) {
+    return MtMemoryAllocator::getAllocator(rGrass2::DTI)->memAlloc(s, 16);
+}
+
+inline void* rGrass2::Grass::operator new(size_t s) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(rGrass2::DTI)->memAlloc(s, 16);
+}
+
+inline void rGrass2::Triangle::operator delete[](void* pObj) {
+    // unproven
+    MtMemoryAllocator::getAllocator(rGrass2::DTI)->memFree(pObj);
+}
+
+inline void* rGrass2::Triangle::operator new[](size_t s) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(rGrass2::DTI)->memAlloc(s, 16);
+}
+
+inline rGrass2::XOrShift::XOrShift(u32 seed) {
+    // unproven
+    mRandom[0] = 123456789;
+    mRandom[1] = 362436069;
+    mRandom[2] = 521288629;
+    mRandom[3] = seed;
+}
+
 inline void rGrass2::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rGrass2::DTI)->memFree(p_addr);
 }

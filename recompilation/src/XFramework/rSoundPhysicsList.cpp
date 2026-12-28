@@ -15,16 +15,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundPhysicsList::getDTI() const {
-    return rSoundPhysicsList::DTI;
-}
-
 inline rSoundPhysicsList::rSoundPhysicsList() {
     mAttr = 16;
     mHeader.Magic = 0x4C5053;
     mHeader.Version = 0x77DDBE00;
     memset(static_cast<void*>(&mHeader.NumMaterial), 0, 528ul);
     memset(static_cast<void*>(&mIndexTable[0]), 255, 260ul);
+}
+
+inline rSoundPhysicsList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundPhysicsList::MyDTI rSoundPhysicsList::DTI("rSoundPhysicsList", &::cResource::DTI, 912ul, 0u, 0u);
+
+MtObject* rSoundPhysicsList::MyDTI::newInstance() const {
+    return new (16u) rSoundPhysicsList;
 }
 
 rSoundPhysicsList::~rSoundPhysicsList() {
@@ -96,10 +100,6 @@ void rSoundPhysicsList::clear() {
     memset(static_cast<void*>(&mIndexTable[0]), 255, 260ul);
 }
 
-MT_CTSTR rSoundPhysicsList::getExt() const {
-    return "splr";
-}
-
 s32 rSoundPhysicsList::getIndex(const s32 material_no) {
     if (static_cast<unsigned int>(material_no + 1) <= 64) {
         return mIndexTable[material_no + 1];
@@ -116,11 +116,11 @@ rSoundPhysicsRigidBody* rSoundPhysicsList::getResource(const u32 index) {
     }
 }
 
-inline rSoundPhysicsList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSoundPhysicsList::getDTI() const {
+    return rSoundPhysicsList::DTI;
+}
 
-rSoundPhysicsList::MyDTI rSoundPhysicsList::DTI("rSoundPhysicsList", &::cResource::DTI, 912ul, 0u, 0u);
-
-MtObject* rSoundPhysicsList::MyDTI::newInstance() const {
-    return new (16u) rSoundPhysicsList;
+MT_CTSTR rSoundPhysicsList::getExt() const {
+    return "splr";
 }
 

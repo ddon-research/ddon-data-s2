@@ -378,11 +378,39 @@ inline cpJob03::uLineCtrlUnit::~uLineCtrlUnit() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cpJob03::getCS14RendaLv() const {
+    return mCS14RendaLv;
+}
+
+inline bool cpJob03::getCS14StartRenda() const {
+    return mCS14StartRenda;
+}
+
+inline bool cpJob03::getCS14StartTurn() const {
+    return mCS14StartTurn;
+}
+
+inline u32 cpJob03::getShotArrowType() const {
+    return mShotArrowType;
+}
+
+inline const MtVector3& cpJob03::getShotUpShotPos() const {
+    return mShotUpShotPos;
+}
+
+inline const MtVector3& cpJob03::getShotUpTargetPos() const {
+    return mShotUpTargetPos;
+}
+
 inline bool cpJob03::isActiveReloadTime() const {
     if (mReloadTime >= mActiveReloadTime && mReloadTime <= mActiveReloadTime + mActiveReloadLast) {
         return true;
     }
     return false;
+}
+
+inline bool cpJob03::isEnableUpShot() const {
+    return this->mIsUpShotCalcEnd;
 }
 
 inline bool cpJob03::isJustReloadTime() const {
@@ -402,6 +430,25 @@ inline void cpJob03::setArrowNum(u32 NewValue) {
 
 inline void cpJob03::setArrowNumMax(u32 NewValue) {
     mArrowNumMax_Gi = NewValue;
+}
+
+inline void cpJob03::setCS14BowStance(bool flg) {
+    mCS14BowStance = flg;
+}
+
+inline void cpJob03::setCriticalRangeData(f32 len, f32 nearlen, f32 farlen) {
+    mTargetLength = len;
+    mCriticalNear = nearlen;
+    mCriticalFar = farlen;
+}
+
+inline void cpJob03::setCs05Eff(bool isEnable, f32 rate) {
+    mIsCs05Eff = isEnable;
+    mCs05EffRate = rate;
+}
+
+inline void cpJob03::setShotArrowType(u32 type) {
+    mShotArrowType = type;
 }
 
 inline void* cpJob03::uLineCtrlUnit::operator new(size_t sz, u32 align) {

@@ -69,6 +69,7 @@ using u8 = unsigned char;
 
 class cQuestTask : public MtObject
 {
+    friend class cQuestPersonalData;
 public:
     enum PERSONAL_DATA_TYPE
     {
@@ -1449,7 +1450,31 @@ inline cQuestTask* cQuestTask::cQuestProcess::getQuestTask() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cNetGameServer.h"
+#include "cQuestMarkerManager.h"
 #include "cQuestMemoryPool.h"
+#include "cQuestSvRequestManager.h"
+#include "sTalkManager.h"
+
+inline void cQuestPersonalData::addMarker() {
+    u32 processNum = mProcessList.length();
+    for (u32 i = 0; i < processNum; i++) {
+        cQuestTask::cQuestProcess* pProcess = mProcessList[i];
+        if (pProcess != nullptr) {
+            pProcess->addMarker();
+        }
+    }
+}
+
+inline void cQuestPersonalData::addProcess(const CQuestProcessState* pProcessState) {
+    if (getQuestTask()->isWaitOrder() && getQuestTask()->getWaitOrderProcessNo() == pProcessState->m_usProcessNo) {
+        getQuestTask()->callbackEndWaitOrder();
+    }
+    addProcessForHelper(pProcessState);
+}
+
+inline void cQuestPersonalData::deletePurpose() {
+    mAnnounceLog.deleteAll(true);
+}
 
 inline MtAllocator* cQuestPersonalData::getAllocator() {
     // unproven
@@ -1496,6 +1521,14 @@ inline nQuest::cTalkData* cQuestPersonalData::getTalkData(u32 npcId) {
     return nullptr;
 }
 
+inline bool cQuestPersonalData::hasProcessInitialized() const {
+    return mProcessList.length() != 0;
+}
+
+inline bool cQuestPersonalData::isDelete() const {
+    return mIsEndProcess0 && mIsClear;
+}
+
 inline bool cQuestPersonalData::isFlag(u32 flagNo, const cQuestPersonalData::QuestFlagArray& flags) const {
     return getFlag(flagNo, flags) != nullptr;
 }
@@ -1511,6 +1544,54 @@ inline void cQuestPersonalData::offFlag(u32 flagNo, cQuestPersonalData::QuestFla
     }
     flags.erase(pFlag);
     delete pFlag;
+}
+
+inline void cQuestPersonalData::offLayoutFlag(u32 flagNo) {
+    offFlag(flagNo, mQuestLayoutFlag);
+}
+
+inline void cQuestPersonalData::onFlag(u32 flagNo) {
+    // unproven
+    onFlag(flagNo, mQuestFlag);
+}
+
+inline void cQuestPersonalData::onLayoutFlag(u32 flagNo) {
+    // unproven
+    onFlag(flagNo, mQuestLayoutFlag);
+}
+
+inline void cQuestPersonalData::popPurpose() {
+    const u32 logNum = mAnnounceLog.length();
+    if (logNum == 0) {
+        return;
+    }
+    cQuestPurpose* pPurpose = mAnnounceLog[logNum - 1];
+    mAnnounceLog.erase(pPurpose);
+    delete pPurpose;
+}
+
+inline void cQuestPersonalData::removeTalkData(u32 npcId) {
+    nQuest::cTalkData* pTalkData = getTalkData(npcId);
+    if (pTalkData == nullptr) {
+        return;
+    }
+    mTalkData.erase(pTalkData);
+    delete pTalkData;
+}
+
+inline void cQuestPersonalData::resetDispOrderUI() {
+    const u32 talkNum = mTalkData.length();
+    for (u32 i = 0; i < talkNum; i++) {
+        nQuest::cTalkData* pTalkData = mTalkData[i];
+        if (pTalkData == nullptr) {
+            continue;
+        }
+        pTalkData->mIsDispOrderUI = false;
+    }
+}
+
+inline void cQuestPersonalData::setIsOrder(bool isOrder) {
+    mIsOrder = isOrder;
 }
 
 inline cQuestPersonalData& cQuestPersonalData::setParent(cQuestTask* pTask) {
@@ -1540,6 +1621,14 @@ inline MtAllocator* cQuestPersonalData::cQuestPurpose::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(cQuestPersonalData::cQuestPurpose::DTI);
 }
 
+inline void cQuestTask::addOrderCondition(u32 type, u32 param1, u32 param2) {
+    mTaskParam.addOrderCondition(type, param1, param2);
+}
+
+inline void cQuestTask::callbackEndWaitOrder() {
+    offWaitOrder();
+}
+
 inline cQuestPersonalData* cQuestTask::getPersonalData(cQuestTask::PERSONAL_DATA_TYPE personalData) const {
     if (personalData == PERSONAL_DATA_TYPE_LEADER) {
         return mpLeaderData;
@@ -1560,12 +1649,38 @@ inline bool cQuestTask::hasEnemyInfo(u32 enemyGroupId, u32 enemyLv) {
     return false;
 }
 
+inline bool cQuestTask::isCallClearAnnounce() const {
+    return mBoolMember.check(BOOL_IS_CALL_CLEAR_ANNOUNCE);
+}
+
+inline void cQuestTask::pushPurpose(u32 purposeNo) {
+    mpMyData->pushPurpose(purposeNo);
+}
+
+inline void cQuestTask::pushPurposeForParty(u32 purposeNo) {
+    if (mpLeaderData != nullptr) {
+        mpLeaderData->pushPurpose(purposeNo);
+    }
+}
+
+inline void cQuestTask::resetOrderCondition() {
+    mTaskParam.resetOrderCondition();
+}
+
 inline void cQuestTask::setErase(bool isErased) {
     if (isErased) {
         mTaskParam.onTaskState(cQuestTaskParam::TASK_STATE_ERASE);
     } else {
         mTaskParam.offTaskState(cQuestTaskParam::TASK_STATE_ERASE);
     }
+}
+
+inline cQuestTask::cDeliveryItemInfo::cDeliveryItemInfo(u32 itemId, u32 itemNum) : mItemId(itemId), mItemNum(itemNum) {
+}
+
+inline MtAllocator* cQuestTask::cDeliveryItemInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline cQuestTask::cEnemyGroupInfo::cEnemyGroupInfo(u32 enemyGroupId, u32 enemyLevel, bool isPartyRecommanded) : mEnemyGroupId(enemyGroupId), mEnemyLevel(enemyLevel), mIsPartyRecommanded(isPartyRecommanded) {
@@ -1582,6 +1697,88 @@ inline cQuestTask::cLeaderQuestProgress::cLeaderQuestProgress(u32 characterId, u
     mBlockNo = blockNo;
 }
 
+inline void cQuestTask::cQuestProcess::addMarkerAtArchibald(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtArchibald(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtClanQuestBoard(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtClanQuestBoard(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtEnemyEncountArea(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtReturnAreaPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01), static_cast<u32>(pCommand->m_nParam02), nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtEnemyEncountAreaGmMain(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtReturnAreaPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01), static_cast<u32>(pCommand->m_nParam02), nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_MAIN);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtEnemyEncountAreaGmSub(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtReturnAreaPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01), static_cast<u32>(pCommand->m_nParam02), nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_SUB);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtLayoutOm(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtLayoutOmPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01), static_cast<u32>(pCommand->m_nParam02), static_cast<u32>(pCommand->m_nParam03));
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtMyRoomPartner(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtMyRoomPartner(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtMyRoomRimStone(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtMyRoomRimStone(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtNpcUnit(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtNpcUnit(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01), static_cast<u32>(pCommand->m_nParam02), static_cast<u32>(pCommand->m_nParam03), static_cast<u32>(pCommand->m_nParam04));
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtPrt(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtPrt(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01), MtVector3(static_cast<f32>(pCommand->m_nParam02), static_cast<f32>(pCommand->m_nParam03), static_cast<f32>(pCommand->m_nParam04)));
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtQuestBoard(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtQuestBoard(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtQuestNpc(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtNpcPosQuestSet(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01), static_cast<u32>(pCommand->m_nParam02), static_cast<u32>(pCommand->m_nParam03), static_cast<u32>(pCommand->m_nParam04));
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtQuestOm(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtQuestOmPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01), static_cast<u32>(pCommand->m_nParam02), static_cast<u32>(pCommand->m_nParam03), static_cast<u32>(pCommand->m_nParam04));
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtRenten(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtRenten(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtScenario(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtScenarioPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01), static_cast<u32>(pCommand->m_nParam02));
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtStage(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtStage(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01));
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtWarehouse(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtWarehouse(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo);
+}
+
+inline void cQuestTask::cQuestProcess::addMarkerAtWhiteDragon(const nQuest::cQuestCommand* pCommand) const {
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtWhiteDragon(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo);
+}
+
+inline bool cQuestTask::cQuestProcess::checkTalkNpcCore(s32 StageNo, s32 NpcId) {
+    if (sGame::getInstance()->getStageNo() != StageNo) {
+        return false;
+    }
+    if (sTalkManager::getInstance()->getNpcId() != NpcId) {
+        return false;
+    }
+    return sTalkManager::getInstance()->isQuestTalkExited(getQuestTask()->getScheduleId());
+}
+
 inline void cQuestTask::cQuestProcess::deleteCommandList(nQuest::QuestCommandList& commandList) {
     const u32 num = commandList.length();
     if (num != 0) {
@@ -1592,8 +1789,92 @@ inline void cQuestTask::cQuestProcess::deleteCommandList(nQuest::QuestCommandLis
     }
 }
 
+inline bool cQuestTask::cQuestProcess::executeCheckCommand(const nQuest::cQuestCommand* pCommand) {
+    // workaround
+    extern bool (cQuestTask::cQuestProcess::*elf_pCheckfuncTable_237ac60[211])(s32, s32, s32, s32) __asm__("_ZL15pCheckfuncTable") __attribute__((visibility("hidden")));
+    const u32 commandFuncNum = sizeof(elf_pCheckfuncTable_237ac60) / sizeof(elf_pCheckfuncTable_237ac60[0]);
+    if (pCommand->m_usCommand >= commandFuncNum) {
+        return false;
+    }
+    bool isSucceeded = false;
+    isSucceeded = (this->*elf_pCheckfuncTable_237ac60[pCommand->m_usCommand])(pCommand->m_nParam01, pCommand->m_nParam02, pCommand->m_nParam03, pCommand->m_nParam04);
+    return isSucceeded;
+}
+
+inline bool cQuestTask::cQuestProcess::executeCheckCommand() {
+    bool isSucceeded = false;
+    if (mCheckCommandGourpList.length() != 0) {
+        isSucceeded = executeCommandListGroup(mCheckCommandGourpList, &cQuestTask::cQuestProcess::executeCheckCommand);
+    } else if (mIsReturnCheckPoint) {
+        isSucceeded = true;
+    } else {
+        mStatus = STATUS_PROCESS_END;
+    }
+    return isSucceeded;
+}
+
+inline bool cQuestTask::cQuestProcess::executeCommandList(const nQuest::QuestCommandList& cmdList, bool(cQuestTask::cQuestProcess::*pExecuteFunc)(const nQuest::cQuestCommand*)) {
+    const u32 cmdNum = cmdList.length();
+    if (cmdNum == 0) {
+        return false;
+    }
+    bool isFailed = false;
+    for (u32 i = 0; i < cmdNum; i++) {
+        nQuest::cQuestCommand* pCmd = cmdList[i];
+        isFailed = !(this->*pExecuteFunc)(pCmd);
+        if (isFailed) {
+            break;
+        }
+    }
+    return !isFailed;
+}
+
+inline bool cQuestTask::cQuestProcess::executeCommandListGroup(const nQuest::QuestCommandGroupList& cmdListGroup, bool(cQuestTask::cQuestProcess::*pExecuteFunc)(const nQuest::cQuestCommand*)) {
+    const u32 grpNum = cmdListGroup.length();
+    for (u32 i = 0; i < grpNum; i++) {
+        nQuest::QuestCommandList* pCmdList = cmdListGroup[i];
+        if (pCmdList == nullptr) {
+            continue;
+        }
+        mIsLeaderOnly = pCmdList->mIsNotLeaderOnly;
+        bool isFailed = !executeCommandList(*pCmdList, pExecuteFunc);
+        if (!isFailed) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool cQuestTask::cQuestProcess::executeResultCommand(const nQuest::cQuestCommand* pCommand) {
+    // workaround
+    extern bool (cQuestTask::cQuestProcess::*elf_pResultfuncTable_237a630[99])(s32, s32, s32, s32) __asm__("_ZL16pResultfuncTable") __attribute__((visibility("hidden")));
+    const u32 commandFuncNum = sizeof(elf_pResultfuncTable_237a630) / sizeof(elf_pResultfuncTable_237a630[0]);
+    if (pCommand->m_usCommand < commandFuncNum) {
+        (this->*elf_pResultfuncTable_237a630[pCommand->m_usCommand])(pCommand->m_nParam01, pCommand->m_nParam02, pCommand->m_nParam03, pCommand->m_nParam04);
+    }
+    return true;
+}
+
+inline s32 cQuestTask::cQuestProcess::getCurrentBlockNo() const {
+    return mCurrentBlockNo;
+}
+
 inline bool cQuestTask::cQuestProcess::isCheckLeaderOnly() const {
     return !static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader() && !getQuestTask()->isSoloQuest();
+}
+
+inline void cQuestTask::cQuestProcess::moveExecuteCommand() {
+    if (getQuestTask()->mProgressProcessNo == -1 && sQuestManagerExt::getInstance()->getQuestSvRequestMgr()->canReqQuestProgres()) {
+        if (executeProcess()) {
+            mStatus = STATUS_QUEST_PROGRESS;
+        }
+    }
+}
+
+inline void cQuestTask::cQuestProcess::moveWaitProgress() {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader() && sQuestManagerExt::getInstance()->isLeaderReturn()) {
+        mStatus = STATUS_EXECUTE_COMMAND;
+    }
 }
 
 inline void* cQuestPersonalData::operator new(size_t sz, u32 align) {

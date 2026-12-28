@@ -14,7 +14,9 @@ class CDataFurnitureLayout;
 class MtAllocator;
 class MtDTI;
 class MtVector3;
+class cFurnitureMenuFlow;
 class cOmControl;
+namespace nFurnitureMenuFlow { class cFurnitureListItems; }
 class rFurnitureData;
 class rFurnitureItem;
 class rFurnitureLayout;
@@ -33,6 +35,8 @@ using u8 = unsigned char;
 
 class cFurniture : public MtObject
 {
+    friend class cFurnitureMenuFlow;
+    friend class nFurnitureMenuFlow::cFurnitureListItems;
 public:
     enum
     {
@@ -181,6 +185,27 @@ inline void* cFurniture::Info::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 cFurniture::getResult() const {
+    // unproven
+    return mResult;
+}
+
+inline void cFurniture::Info::copy(cFurniture::Info* src) {
+    if (src) {
+        mLayoutId = src->mLayoutId;
+        mOnOff = src->mOnOff;
+        mItemId = src->mItemId;
+        mOmId = src->mOmId;
+        mPos = src->mPos;
+        mAngle = src->mAngle;
+    }
+}
+
+inline MtAllocator* cFurniture::Info::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cFurniture::Info::DTI);
+}
 
 inline MtAllocator* cFurniture::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cFurniture::DTI);

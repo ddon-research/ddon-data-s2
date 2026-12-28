@@ -134,6 +134,9 @@ inline void* rSoundStreamSourcePackage::PackageFile::operator new(size_t sz, voi
     return p_addr;
 }
 
+inline rSoundStreamSourcePackage::PackageFile::~PackageFile() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"

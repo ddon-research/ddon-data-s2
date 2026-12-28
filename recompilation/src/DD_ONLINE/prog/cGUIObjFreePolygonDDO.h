@@ -113,6 +113,40 @@ inline void cGUIObjFreePolygonDDO::setBlendState(u32 value) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/sGUI.h"
 
+inline cGUIObjFreePolygonDDO::cGUIObjFreePolygonDDO() : mColor(MtColor::White), mPoints(nullptr), mPointNum(0), mBlendState(0) {
+}
+
+inline MtAllocator* cGUIObjFreePolygonDDO::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjFreePolygonDDO::DTI);
+}
+
+inline void* cGUIObjFreePolygonDDO::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cGUIObjFreePolygonDDO::DTI.::MtDTI::getID());
+}
+
+inline void cGUIObjFreePolygonDDO::setupVertex(nGUI::VERTEX* pVertex, const nGUI::FreePolygonPoint& point, const MtColor& color) const {
+    pVertex->x = point.pos.x;
+    pVertex->y = point.pos.y;
+    pVertex->z = point.pos.z;
+    pVertex->color = color;
+}
+
+inline void cGUIObjFreePolygonDDO::updateDrawBuffer() {
+    nGUI::VERTEX* pVertex = static_cast<nGUI::VERTEX*>(sGUI::getInstance()->getVertexBuffer(mVertexObject));
+    sGUI::getInstance()->resetUpdateBuffer(mVertexObject);
+    for (u32 i = 0; i < mPointNum; i++) {
+        setupVertex(&pVertex[i], mPoints[i], mColor);
+    }
+}
+
+inline void cGUIObjFreePolygonDDO::updateDrawable() {
+    if (mColor.a != 0 && mPointNum != 0 && mPoints != nullptr) {
+        setDrawable(true);
+    } else {
+        setDrawable(false);
+    }
+}
+
 inline void cGUIObjFreePolygonDDO::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIObjFreePolygonDDO::DTI)->memFree(p_addr);
 }

@@ -2647,6 +2647,7 @@ public:
 
 class cPawnActInterIO
 {
+    friend class cpPawnThink;
 public:
     enum
     {
@@ -3582,12 +3583,6 @@ inline void* cPawnActInterMove::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cPawnActInterMove::cPawnActInterMove() {
-    this->mMovePosType = 4;
-    this->mEnableRangeActNo = -1;
-    this->mNearRange = -1.0f;
-}
-
 inline void* cPawnActInterMoveAlchemyTrap::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3717,8 +3712,12 @@ inline void* cPawnActInterface::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtRandom.h"
 #include "cAITargetInfo.h"
 #include "cGeneralPoint.h"
+#include "cpCatchCtrl.h"
+#include "cpJob09.h"
+#include "cpPathFinding.h"
 #include "cpSequenceCtrl.h"
 #include "sAIPawnSys.h"
+#include "sEnemyManager.h"
 #include "sPlayerManager.h"
 #include "sSetManager.h"
 #include "sWorldOffset.h"
@@ -3741,6 +3740,20 @@ inline cPawnActInterActBindAnchor::cPawnActInterActBindAnchor() {
     mIsEndDanger = false;
     mStaminaRateMin = 0.0f;
     mStaminaRateMax = 1.0f;
+}
+
+inline bool cPawnActInterActBindAnchor::isEnableActInterPreAreaSupport(uCharacter& owner) const {
+    return cPawnActInterActNo::isEnableActInterPre(owner);
+}
+
+inline bool cPawnActInterActBindAnchor::isEnableActInterPreCircleShift(uCharacter& owner) const {
+    extern bool isAIPawnOnActiveCircle(uCharacter&);
+    extern bool isAIPawnOnActiveField(uCharacter&);
+    bool ret = isAIPawnOnActiveCircle(owner);
+    if (ret) {
+        return true;
+    }
+    return isAIPawnOnActiveField(owner);
 }
 
 inline void* cPawnActInterActBindAnchor::operator new(size_t sz, u32 align) {
@@ -3796,12 +3809,106 @@ inline void* cPawnActInterActEnchant::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cPawnActInterActEnchant::DTI)->memAlloc(sz, align, ::cPawnActInterActEnchant::DTI.getID());
 }
 
+inline bool cPawnActInterActEnchant::updateEnchantSelect(cPawnActInterIO& param, uCharacter& owner, u32& rno, f32& time) {
+    if (!owner.isHuman()) {
+        return true;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(&owner);
+    switch (pHuman->getJob()) {
+    case nHuman::JOB_ID_05:
+        return updateEnchantSelectSubJob05(param, *pHuman, rno, time);
+    case nHuman::JOB_ID_09:
+        return updateEnchantSelectSubJob09(param, *pHuman, rno, time);
+    default:
+        break;
+    }
+    return false;
+}
+
 inline cPawnActInterActLight::cPawnActInterActLight() {
     mUseTime = 0.0f;
 }
 
 inline void* cPawnActInterActLight::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cPawnActInterActLight::DTI)->memAlloc(sz, align, ::cPawnActInterActLight::DTI.getID());
+}
+
+inline bool cPawnActInterActMedalChange::moveMedalChange(cPawnActInterIO& param, uCharacter& owner, u32 medalgroup, u32& localRno, f32& time) {
+    extern u32 getAIPawnActGroupFromUseMedal(uCharacter&);
+    if (!owner.isHuman()) {
+        return false;
+    }
+    uHuman* pHm = static_cast<uHuman*>(&owner);
+    if (pHm->mpJob09 == nullptr || !pHm->mpJob09->isActive()) {
+        return false;
+    }
+    const uHuman* pHuman = pHm;
+    if (sPlayerManager::getInstance()->isItemSeal(pHuman)) {
+        return false;
+    }
+    u32 now_medal_group = getAIPawnActGroupFromUseMedal(owner);
+    if (now_medal_group == medalgroup) {
+        return false;
+    }
+    switch (localRno) {
+    case 0:
+        if (param.mInParam.mActionMedalChgWaitTimer > 0.0f) {
+            return false;
+        }
+        localRno = 1;
+    case 1:
+    case 3:
+        pHm->mpJob09->requestChangeMedal(-1);
+        time = 15.0f;
+        localRno++;
+    case 2:
+    case 4:
+        time -= owner.getDeltaTime();
+        if (time < 0.0f) {
+            localRno++;
+        }
+        return true;
+    }
+    return false;
+}
+
+inline u32 cPawnActInterActNo::getDoActionNo(u32 baseActNo) const {
+    u32 do_act_no;
+    switch (mDoActType) {
+    case DOACT_TYPE_BASE_ACT_NO:
+        do_act_no = baseActNo;
+        break;
+    case DOACT_TYPE_USER_IDX:
+        do_act_no = 0xffffffff;
+        break;
+    default:
+        do_act_no = getDoActionNoCore();
+        break;
+    }
+    return do_act_no;
+}
+
+inline bool cPawnActInterActNo::isJustChargeAct(cPawnActInterIO& param, uCharacter& owner) {
+    if (param.mInParam.mActionRequestFlag & 0x1000) {
+        return true;
+    }
+    MtVector4 val = sAIPawnSys::getInstance()->getPawnPrmVec4("SKILL_CHG_JUST", MtVector4(0.3f, 0.6f, 0.8f, 1.0f));
+    u32 lv = owner.getLv();
+    f32 rate;
+    if (lv <= 10) {
+        rate = val.x;
+    } else if (lv <= 20) {
+        rate = val.y;
+    } else if (lv <= 30) {
+        rate = val.z;
+    } else {
+        rate = val.w;
+    }
+    f32 lot = MtRandom::instance.randomF32();
+    if (lot > rate) {
+        return false;
+    }
+    return true;
 }
 
 inline bool cPawnActInterActNo::isNoneTarget(cPawnActInterIO& param, uCharacter& owner) {
@@ -3851,6 +3958,22 @@ inline void* cPawnActInterActRapid::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cPawnActInterActRapid::DTI)->memAlloc(sz, align, ::cPawnActInterActRapid::DTI.getID());
 }
 
+inline bool cPawnActInterBase::calcMoveSpeedFromInParam(f32* pDst, cPawnActInterIO& param, uCharacter& owner, const MtVector3& targetPos) {
+    if (param.mInParam.mActionRequestFlag & 4) {
+        *pDst = 0.5f;
+        return true;
+    }
+    if (param.mInParam.mActionRequestFlag & 8) {
+        *pDst = 1.0f;
+        return true;
+    }
+    if (param.mInParam.mActionRequestFlag & 16) {
+        *pDst = 1.5f;
+        return true;
+    }
+    return false;
+}
+
 inline f32 cPawnActInterBase::calcTargetAngle(const MtVector3& ownerPos, cPawnActInterIO& param, f32 def, u32 targetIdx) {
     MtVector3 target_pos;
     if (!param.calcTargetOfsPos(&target_pos, targetIdx)) {
@@ -3868,6 +3991,27 @@ inline u64 cPawnActInterBase::convInputTrg(uCharacter& owner, u64 btn) {
     return 0;
 }
 
+inline f32 cPawnActInterBase::getGuardActCheckAngleY(cPawnActInterIO& param, uCharacter& owner) {
+    f32 chk_angle = owner.getAngle().y;
+    return chk_angle;
+}
+
+inline s32 cPawnActInterBase::getGuardActNo(cPawnActInterIO& param, uCharacter& owner) {
+    u32 owner_job = owner.getContextInterface().getJob();
+    s32 act_no = -1;
+    switch (owner_job) {
+        case nHuman::JOB_ID_01:
+            act_no = nHuman::ACT_JOB_01_GUARD_START;
+            break;
+        case nHuman::JOB_ID_05:
+            act_no = nHuman::ACT_JOB_05_GUARD_START;
+            break;
+        default:
+            break;
+    }
+    return act_no;
+}
+
 inline u32 cPawnActInterBase::getNoticeFlag(cPawnActInterIO& param, uCharacter& owner, const MtVector3& pos) {
     // unproven
     cAIGrid* p_grid = param.mInParam.mpOwnerNoticeGrid;
@@ -3880,6 +4024,25 @@ inline u32 cPawnActInterBase::getNoticeFlag(cPawnActInterIO& param, uCharacter& 
     }
     s32 flag = *p_val;
     return flag;
+}
+
+inline u32 cPawnActInterBase::getRouteInfo(MtVector3* pDstPos, uCharacter& owner) {
+    cpPathFinding* p_cmp_trace = static_cast<cpPathFinding*>(owner.getRootComponent()->find(cpPathFinding::DTI, true, true));
+    if (p_cmp_trace == nullptr) {
+        return 0;
+    }
+    u32 route_info_id = p_cmp_trace->getRouteInfo(pDstPos, nullptr, 50.0f);
+    return route_info_id;
+}
+
+inline bool cPawnActInterBase::isCompActNo(uCharacter& owner, u32 jobId, u32 doActNo, u32 actNo) const {
+    if (doActNo == actNo) {
+        cContextInterface& context = owner.getContextInterface();
+        if (context.getJob() == jobId) {
+            return true;
+        }
+    }
+    return false;
 }
 
 inline bool cPawnActInterBase::isEnableGuard(cPawnActInterIO& param, uCharacter& owner) {
@@ -3905,6 +4068,56 @@ inline bool cPawnActInterBase::isEnableTargetArea(const MtVector3& ownerPos, cPa
     return area.isEnableArea(ownerPos, target_pos, 0.0f);
 }
 
+inline bool cPawnActInterBase::isFookWorkActionNo(u32 actNo, uCharacter& owner) const {
+    switch (actNo) {
+    case nHuman::ACT_WALK:
+    case nHuman::ACT_RUN:
+        return true;
+    }
+    if (owner.isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(&owner);
+        return pHm->isFootWork();
+    }
+    return false;
+}
+
+inline bool cPawnActInterBase::isGuardAction(cPawnActInterIO& param, uCharacter& owner) {
+    s32 act_no = getGuardActNo(param, owner);
+    if (act_no == -1) {
+        return false;
+    }
+    cpInput::unBtnInfo btn_on;
+    btn_on.raw = 0;
+    getActionBtn(param, owner, act_no, btn_on, btn_on, false);
+    cpInput* p_input = owner.getInputPtr();
+    if (p_input == nullptr) {
+        return false;
+    }
+    if ((p_input->mBtnInfo.on.raw & btn_on.raw) == 0) {
+        return false;
+    }
+    return true;
+}
+
+inline bool cPawnActInterBase::isReadyAction(cPawnActInterIO& param, uCharacter& owner, u32 actNo) {
+    cpInput::unBtnInfo btn_on;
+    btn_on.raw = 0;
+    getActionBtn(param, owner, actNo, btn_on, btn_on, true);
+    cpInput* p_input = owner.getInputPtr();
+    if (p_input == nullptr) {
+        return false;
+    }
+    return (btn_on.raw & p_input->mBtnInfo.on.raw) != 0;
+}
+
+inline bool cPawnActInterBase::moveActionGoto(cPawnActInterIO& param, uCharacter& owner, const cPawnEnableArea& area, f32 range, u32 targetIdx, f32 speed) {
+    MtVector3 move_pos;
+    if (!calcMoveActionGoto(param, owner, &move_pos, area, range, targetIdx, speed)) {
+        return true;
+    }
+    return moveActionGoto(param, owner, move_pos, range, speed);
+}
+
 inline void cPawnActInterBase::setResultActNo(cPawnActInterIO& param, uCharacter& owner, u32 actNo) {
     setResultActNoInput(param, owner, actNo, 0.0f, false, false, false);
 }
@@ -3919,6 +4132,10 @@ inline void cPawnActInterBase::setResultActNo(cPawnActInterIO& param, uCharacter
 
 inline void cPawnActInterBase::setResultActNoHold(cPawnActInterIO& param, uCharacter& owner, u32 actNo) {
     setResultActNoInput(param, owner, actNo, 0.0f, false, false, true);
+}
+
+inline void cPawnActInterBase::setResultActNoReady(cPawnActInterIO& param, uCharacter& owner, u32 actNo) {
+    setResultActNoInput(param, owner, actNo, 0.0f, false, true, false);
 }
 
 inline void cPawnActInterBase::setResultBtnDirect(cPawnActInterIO& param, uCharacter& owner, cpInput::unBtnInfo btnOn, cpInput::unBtnInfo btnTrg) {
@@ -3963,6 +4180,73 @@ inline f32 cPawnActInterDamage::getUseSkillRate(cPawnActInterIO& param, uCharact
     return rate;
 }
 
+inline void cPawnActInterDamage::updateInterEngetsu(cPawnActInterIO& param, uCharacter& owner) {
+    setResultActNo(param, owner, nHuman::ACT_JOB01_CUSTOM06);
+}
+
+inline void cPawnActInterDamage::updateInterJob10CS02(cPawnActInterIO& param, uCharacter& owner) {
+    setResultActNo(param, owner, nHuman::ACT_JOB10_CUSTOM02);
+}
+
+inline void cPawnActInterDamage::updateInterTaima(cPawnActInterIO& param, uCharacter& owner) {
+    setResultActNo(param, owner, nHuman::ACT_JOB07_CUSTOM09);
+}
+
+inline void cPawnActInterDamage::updateInterUkemi(cPawnActInterIO& param, uCharacter& owner) {
+    cpInput::unBtnInfo btn_on;
+    cpInput::unBtnInfo btn_trg;
+    btn_on.raw = 0;
+    btn_trg.raw = 0;
+    btn_trg.jump = true;
+    setResultBtnDirect(param, owner, btn_on, btn_trg);
+}
+
+inline void cPawnActInterDisableMgr::addDisableActInter(u32 pwActId, cGeneralPoint* pTarget, f32 timer) {
+    cNode* p_node = getNewNode();
+    if (p_node != nullptr) {
+        p_node->mpTargetGP = pTarget;
+        p_node->mpTargetUnit = nullptr;
+        p_node->mPwActId = pwActId;
+        p_node->mDisableTimer = timer;
+    }
+}
+
+inline void cPawnActInterDisableMgr::addDisableActInter(u32 pwActId, uCoord* pTarget, f32 timer) {
+    cNode* p_node = getNewNode();
+    if (p_node != nullptr) {
+        p_node->mpTargetGP = nullptr;
+        p_node->mpTargetUnit = pTarget;
+        p_node->mPwActId = pwActId;
+        p_node->mDisableTimer = timer;
+    }
+}
+
+inline void cPawnActInterDisableMgr::addDisableActInter(u32 pwActId, f32 timer) {
+    cNode* p_node = getNewNode();
+    if (p_node != nullptr) {
+        p_node->mpTargetGP = nullptr;
+        p_node->mPwActId = pwActId;
+        p_node->mDisableTimer = timer;
+    }
+}
+
+inline void cPawnActInterDisableMgr::clearNode(cPawnActInterDisableMgr::cNode& node) {
+    node.mpTargetGP = nullptr;
+    node.mpTargetUnit = nullptr;
+    node.mPwActId = 0;
+    node.mDisableTimer = 0.0f;
+}
+
+inline cPawnActInterDisableMgr::cNode* cPawnActInterDisableMgr::getNewNode() {
+    for (u32 i = 0; i < 16; i++) {
+        if (mNodes[i].mDisableTimer <= 0.0f) {
+            clearNode(mNodes[i]);
+            return &mNodes[i];
+        }
+    }
+    return nullptr;
+}
+
 inline void cPawnActInterDisableMgr::updateNode(cPawnActInterDisableMgr::cNode& node, f32 deltaTime) {
     if (node.mDisableTimer > 0.0f) {
         node.mDisableTimer -= deltaTime;
@@ -3975,6 +4259,35 @@ inline cPawnActInterEnemyClimbMove::cPawnActInterEnemyClimbMove() {
 
 inline void* cPawnActInterEnemyClimbMove::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cPawnActInterEnemyClimbMove::DTI)->memAlloc(sz, align, ::cPawnActInterEnemyClimbMove::DTI.getID());
+}
+
+inline bool cPawnActInterEscapeNotice::isEndGuardImpact(cPawnActInterIO& param, uCharacter& owner) {
+    u32& mActTypeFree = param.mFreeU32[FREEU32_ACT_TYPE_FREE];
+    return mActTypeFree == ACT_FREE_GUARD_IMPACT_END;
+}
+
+inline bool cPawnActInterEscapeNotice::isEndTypeCenturionSpike(cPawnActInterIO& param, uCharacter& owner) {
+    u32& mActTypeFree = param.mFreeU32[FREEU32_ACT_TYPE_FREE];
+    return mActTypeFree == ACT_FREE_CENTURION_END;
+}
+
+inline bool cPawnActInterEscapeNotice::isEndTypeGoldBody(cPawnActInterIO& param, uCharacter& owner) {
+    u32& mActTypeFree = param.mFreeU32[FREEU32_ACT_TYPE_FREE];
+    return mActTypeFree == ACT_FREE_GOLD_BODY_END;
+}
+
+inline bool cPawnActInterEscapeNotice::isEndTypeKawashiKiri(cPawnActInterIO& param, uCharacter& owner) {
+    u32& mActTypeFree = param.mFreeU32[FREEU32_ACT_TYPE_FREE];
+    if (mActTypeFree == ACT_FREE_KAWASHI_KIRI_END) {
+        return true;
+    }
+    cpSequenceCtrl* p_seq = owner.getSequenceCtrlPtr();
+    return p_seq != nullptr ? p_seq->checkSequence(0, nHuman::SEQ_PAGE_CANCEL_SEQ, MOT_BASE) : true;
+}
+
+inline bool cPawnActInterEscapeNotice::isEndTypeShoryutate(cPawnActInterIO& param, uCharacter& owner) {
+    u32& mActTypeFree = param.mFreeU32[FREEU32_ACT_TYPE_FREE];
+    return mActTypeFree != ACT_FREE_SHORYUTATE_SUCCESS;
 }
 
 inline bool cPawnActInterEscapeNotice::lotUseSkill(u32 lv, f32 lv1to10, f32 lv11to20, f32 lv21to30, f32 lv32over, bool use_npc) {
@@ -4056,6 +4369,25 @@ inline void* cPawnActInterGuard::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cPawnActInterGuard::DTI)->memAlloc(sz, align, ::cPawnActInterGuard::DTI.getID());
 }
 
+inline void cPawnActInterIO::allocFreeGpPtrArray(u32 num) {
+    releaseFreeGpPtrArray();
+    if (num > 0) {
+        mpFreeGPPtrArray = new cGeneralPointPtr[num];
+        mFreeGPPtrNum = num;
+    }
+}
+
+inline cGeneralPoint* cPawnActInterIO::getFreeGpPtr(u32 idx) {
+    if (idx < mFreeGPPtrNum) {
+        return mpFreeGPPtrArray[idx].get();
+    }
+    return nullptr;
+}
+
+inline u32 cPawnActInterIO::getFreeGpPtrNum() const {
+    return mFreeGPPtrNum;
+}
+
 inline cAITargetInfo* cPawnActInterIO::getNearEnemyTargetInfoAttack(const MtVector3& pos, f32 maxLen) {
     cAITargetInfoArray* p_em_list = this->mInParam.mpEnemyList;
     if (p_em_list == nullptr) {
@@ -4073,6 +4405,39 @@ inline cAITargetInfo* cPawnActInterIO::getNearEnemyTargetInfoAttackLv(const MtVe
     u32 maxLv = 0;
     cAITargetInfo* p_near = p_em_list->findNearFunc(pos, checkFunAttackLv, &maxLv, maxLen);
     return p_near;
+}
+
+inline f32 cPawnActInterIO::getTargetAngle(u32 targetIdx) {
+    if (targetIdx >= mInParam.mTargetNum) {
+        return 0.0f;
+    }
+    switch (mInParam.mTargetType) {
+    case 2: {
+        const u32 uid = mInParam.mTargetUID[targetIdx];
+        uBaseModel* p_model = nullptr;
+        if (uid != 0) {
+            if (sSetManager::getInstance() != nullptr) {
+                p_model = sSetManager::getInstance()->getLayoutUnit(uid);
+            }
+            if (p_model == nullptr) {
+                p_model = sPlayerManager::getInstance()->getMyPlayer();
+            }
+        }
+        if (p_model == nullptr) {
+            return 0.0f;
+        }
+        return p_model->getAngle().y;
+    }
+    case 3: {
+        cGeneralPoint* p_gp = mInParam.mTargetGeneralPoint[targetIdx];
+        if (p_gp == nullptr) {
+            return 0.0f;
+        }
+        const f32 ang_y = std::atan2(p_gp->mAngle.x, p_gp->mAngle.z);
+        return ang_y;
+    }
+    }
+    return 0.0f;
 }
 
 inline u32 cPawnActInterIO::getTargetEnableAngleType(u32 targetIdx) {
@@ -4115,6 +4480,15 @@ inline f32 cPawnActInterIO::getTargetRange(u32 targetIdx) {
     return this->mInParam.mTargetRange[targetIdx];
 }
 
+inline uCharacter* cPawnActInterIO::getTargetUnitCharacter(u32 targetIdx) {
+    uDDOModel* p_target = getTargetUnitDDO(targetIdx);
+    if (p_target != nullptr) {
+        uCharacter* p_ret = static_cast<uCharacter*>(p_target->cast(uDDOModel::DTI));
+        return p_ret;
+    }
+    return nullptr;
+}
+
 inline uDDOModel* cPawnActInterIO::getTargetUnitDDO(u32 targetIdx) {
     if (targetIdx >= this->mInParam.mTargetNum) {
         return nullptr;
@@ -4148,6 +4522,31 @@ inline uDDOModel* cPawnActInterIO::getTargetUnitDDO(u32 targetIdx) {
     return nullptr;
 }
 
+inline void cPawnActInterIO::releaseFreeGpPtrArray() {
+    if (mpFreeGPPtrArray != nullptr) {
+        delete[] mpFreeGPPtrArray;
+        mpFreeGPPtrArray = nullptr;
+    }
+    mFreeGPPtrNum = 0;
+}
+
+inline void cPawnActInterIO::setFreeGpPtr(u32 idx, cGeneralPoint* pGp) {
+    if (idx < mFreeGPPtrNum) {
+        mpFreeGPPtrArray[idx] = pGp;
+    }
+}
+
+inline cPawnActInterMove::cPawnActInterMove() {
+    mMovePosType = POS_TYPE_TARGET_NEAR_EX_BASE_ACT;
+    mEnableRangeActNo = -1;
+    mNearRange = -1.0f;
+}
+
+inline MtAllocator* cPawnActInterMove::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cPawnActInterMove::DTI);
+}
+
 inline MtVector3 cPawnActInterMove::getMoveTargetPos(cPawnActInterIO& param, uCharacter& owner) {
     MtVector3 tmp_pos;
     switch (mMovePosType) {
@@ -4166,11 +4565,186 @@ inline MtVector3 cPawnActInterMove::getMoveTargetPos(cPawnActInterIO& param, uCh
     return owner.getWorldPos();
 }
 
+inline bool cPawnActInterMove::isEnableActInterTargetHikiyose(uCharacter& owner, cGeneralPoint* pTarget) const {
+    if (pTarget == nullptr) {
+        return false;
+    }
+    uDDOModel* p_unit = pTarget->getDDOModelOwner();
+    if (p_unit == nullptr) {
+        return false;
+    }
+    cpCatchCtrl* p_catch = p_unit->getCatchCtrlPtr();
+    if (p_catch == nullptr) {
+        return false;
+    }
+    if (p_unit->isObjStatus(0x40000ULL)) {
+        return false;
+    }
+    return p_catch->isCatch(10);
+}
+
+inline bool cPawnActInterMove::isEnableHealingArrowTraceEnd(cPawnActInterIO& param, uCharacter& owner, const MtVector3& target, const MtVector3& base_pos) {
+    const cAIGrid* p_healing = param.mInParam.mpOwnerHealingArrowGrid;
+    if (p_healing == nullptr) {
+        return true;
+    }
+    cAIGrid tmpGrid;
+    return tmpGrid.judgeCanUseHealingArrow(base_pos, target, *p_healing);
+}
+
+inline void cPawnActInterMove::updateInterReady(cPawnActInterIO& param, uCharacter& owner) {
+    if (mOptFlag.check(OPT_FLAG_ON_READY)) {
+        const u32 act_no = mEnableRangeActNo;
+        if (isReadyAction(param, owner, act_no)) {
+            setResultActNoReady(param, owner, act_no);
+        }
+    }
+}
+
 inline void cPawnActInterface::breakActInterCode(cPawnActInterBase* pInter) {
     if (mActInterNowCtrl.check(1)) {
         pInter->endInter();
     }
     mActInterNowCtrl.set(3);
+}
+
+inline MtAllocator* cPawnActInterface::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cPawnActInterface::DTI);
+}
+
+inline bool cPawnActInterface::isActInterBreak() {
+    // unproven
+    return mActInterNowCtrl.check(CTRL_FLAG_BREAK);
+}
+
+inline bool cPawnActInterface::isActInterEnd() {
+    // unproven
+    return getActiveActInter() == nullptr;
+}
+
+inline bool cPawnActInterface::isActInterEndOrBreak() {
+    if (isActInterBreak()) {
+        return true;
+    }
+    return isActInterEnd();
+}
+
+inline void cPawnActInterface::resetActInterCode() {
+    mActInterIO.mLifeFrameCode = 0.0f;
+    mActInterNowCtrl.clear();
+    for (u32 i = 0; i < 8; i++) {
+        mActInterIO.mFreeU32.elems[i] = 0;
+        mActInterIO.mFreeF32.elems[i] = 0.0f;
+    }
+    for (u32 i = 0; i < 3; i++) {
+        mActInterIO.mFreeRealPos.elems[i] = MtVector3::Zero;
+    }
+    mActInterIO.releaseFreeGpPtrArray();
+    mActInterIO.mMoveActionGotoCtrl.clearMvCtrl();
+    mActInterIO.mOnLadder = cPawnActInterIO::LADDER_CTRL_NONE;
+}
+
+inline void cPawnActInterface::resetActInterResult() {
+    mActInterIO.mAIRetActNo = -1;
+    mActInterIO.mAIRetActNoReq = -1;
+    mActInterIO.mAIRetPawnSituation = 0;
+    mActInterIO.mAIRetAngle = -1.0f;
+    mActInterIO.mAIRetTargetOfsPos = MtVector3::Zero;
+    mActInterIO.mAIRetTargetUID = 0;
+    mActInterIO.mAIRetEnableFall = false;
+    mActInterIO.mAIRetUseTrace = false;
+    mActInterIO.mAIRetDrawnSword = false;
+    mActInterIO.mAIRetPaySword = false;
+    mActInterIO.mAIRetReqWarp = false;
+    mActInterIO.mAIRetJustGuard = false;
+    mActInterIO.mAIRetNormalGuard = false;
+    mActInterIO.mAIRetOrderClear = false;
+    mActInterIO.mAIRetOrderActEnd = false;
+    mActInterIO.mAIRetForceChgArrowTime = false;
+    mActInterIO.mAIRetBtnInfo.raw = 0;
+    mActInterIO.mAIRetMoveInfo.type = 0;
+    mActInterIO.mAIRetMoveInfo.angle = 0.0f;
+    mActInterIO.mAIRetMoveInfo.dir = MtVector3::Zero;
+    mActInterIO.mAIRetMoveInfo.speed = 0.0f;
+    mActInterIO.mAIRetMoveInfo.relativeDir = MtVector3::Zero;
+    mActInterIO.mAIRetMoveInfo.relativeAngle = 0.0f;
+    mActInterIO.mAIRetMoveInfo.camera_dir = MtVector3::Zero;
+    mActInterIO.mAIRetMoveInfo.lvLX = 0.0f;
+    mActInterIO.mAIRetMoveInfo.lvLY = 0.0f;
+    mActInterIO.mAIRetMoveInfo.lvRX = 0.0f;
+    mActInterIO.mAIRetMoveInfo.lvRY = 0.0f;
+    mActInterIO.mAIRetMoveSpeed = 1.0f;
+    mActInterIO.mAIRetWarpRealPos = MtVector3::Zero;
+    mActInterIO.mAIReqTraceRet = 0;
+    mActInterIO.mAIRetDisableNotice = 0;
+    mActInterIO.mAiRetUseNoAvoidPos = false;
+    mActInterIO.mAIRetNoAvoidPos = MtVector3::Zero;
+    mActInterIO.mAIRetJob06ChantActNo = 0xffffffff;
+    mActInterIO.mAIRetEscapeThink = false;
+    mActInterIO.mAIRetCanNotLightingAnchorEle = false;
+    mActInterIO.mAIRetCanNotGoldBurst = false;
+    mActInterIO.mAIRetCanNotClimb = false;
+    mActInterIO.mAIRetNoUseMoveNoJump = false;
+}
+
+inline void cPawnActInterface::updateBeforeInput(uCharacter& owner) {
+    cpInput* p_input = owner.mGuardComponent.mpInput;
+    if (p_input == nullptr) {
+        return;
+    }
+    mActInterIO.mAIRetBtnInfo.raw = 0;
+    mActInterIO.mAIRetMoveInfo.type = 0;
+    mActInterIO.mAIRetMoveInfo.speed = 0.0f;
+    mActInterIO.mAIRetMoveInfo.dir = MtVector3::Zero;
+    mActInterIO.mAIRetMoveInfo.lvLX = 0.0f;
+    mActInterIO.mAIRetMoveInfo.lvLY = 0.0f;
+    mActInterIO.mAIRetMoveInfo.lvRX = 0.0f;
+    mActInterIO.mAIRetMoveInfo.lvRY = 0.0f;
+}
+
+inline bool cPawnActInterface::updateLifeTimer(uCharacter& owner) {
+    if (mActInterNowCtrl.check(CTRL_FLAG_BREAK)) {
+        return false;
+    }
+    cPawnActInterBase* p_cur = getActiveActInter();
+    if (p_cur == nullptr) {
+        return false;
+    }
+    f32 cur_limit = p_cur->mLifeFrame;
+    if (cur_limit > 0.0f) {
+        if (mActInterIO.mLifeFrameCode > cur_limit) {
+            return true;
+        }
+    }
+    f32 all_limit = mActInterIO.mInParam.mActionLimitFrame;
+    if (all_limit > 0.0f) {
+        if (mActInterIO.mLifeFrameAll > all_limit) {
+            return true;
+        }
+    }
+    f32 tim = owner.getDeltaTime();
+    mActInterIO.mLifeFrameCode += tim;
+    mActInterIO.mLifeFrameAll += tim;
+    return false;
+}
+
+inline void stMoveAngleCtrl::clearMvCtrl() {
+    wallTime = 0.0f;
+    wallAngleY = 0.0f;
+    wallChkTime = 0.0f;
+    forceTraceTime = 0.0f;
+}
+
+inline void stMoveAngleRet::clearMvRet() {
+    traceRet = 0;
+    nextAngleY = 0.0f;
+    nextPos = MtVector3::Zero;
+    isJump = false;
+    isClimb = false;
+    isHashigo = false;
+    isFall = false;
+    isUseTrace = false;
 }
 
 inline void cPawnActInterActArrow::operator delete(void* p_addr) {

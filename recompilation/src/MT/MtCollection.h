@@ -23,10 +23,10 @@ class MtString;
 class MtUI;
 class SCE_AH_LIST;
 class aStage;
-class cAINavMultiPathTrace;
 class cAINavPathTrace;
 class cAIPathTrace;
 class cAIRouteInfo;
+class cAISvPathManager;
 class cAITargetInfoArray;
 class cAIWayGraphTrace;
 class cAbilityData;
@@ -71,9 +71,11 @@ class cKeyCustomManager;
 class cLayoutSet;
 class cLayoutSetEnemy;
 class cLayoutSetNpc;
+class cLayoutSetOm;
 class cLightQuestManager;
 class cMagicCommandList;
 class cMainQuestManager;
+class cMenuAreaMasterRankUp;
 class cMenuBase;
 class cMenuBlackList;
 class cMenuCharacterList;
@@ -108,6 +110,7 @@ class cMenuRentalPawnList;
 class cMenuSearchFilter;
 class cMenuServerList;
 class cMenuSimplePartyReq;
+class cMetaSetPropertyData;
 class cModelList;
 class cNetGameServer;
 class cNetLoginServer;
@@ -421,6 +424,7 @@ class sNpcManager;
 class sOccluderEx;
 class sOmManager;
 class sQuestManagerExt;
+class sRemoteProcedure;
 class sReward;
 class sScenario;
 class sSetManager;
@@ -466,6 +470,7 @@ class uGUICharaEditPartsWrap;
 class uGUICharacter;
 class uGUICharacterEdit;
 class uGUICharacterEditPopCard;
+class uGUICharacterSelect;
 class uGUIClanEditCommon;
 class uGUIClanEditInputNameBase;
 class uGUIClanList;
@@ -484,6 +489,7 @@ class uGUIEmblemEdit;
 class uGUIEntryBoard;
 class uGUIEntryBoardInfo;
 class uGUIEntryBoardPopRecruit;
+class uGUIEntryBoardSearch;
 class uGUIGPShop;
 class uGUIGPShopDialog;
 class uGUIGachaAnnounce;
@@ -529,6 +535,7 @@ class uGUIPopNumber01;
 class uGUIPopPartyList;
 class uGUIPopPawnPoint;
 class uGUIPopProfile;
+class uGUIPopRimStone;
 class uGUIPresetEquip;
 class uGUIQuestBoard;
 class uGUIQuestDelivery;
@@ -547,6 +554,7 @@ class uGUISystemMsg;
 class uGUIWarehouseSelect;
 class uGUIsMenuBase;
 class uGeometry2;
+class uGeometry2Collider;
 class uGeometry2Group;
 class uGeometry2GroupCollider;
 class uGeometry3;
@@ -555,6 +563,7 @@ class uMetaSet;
 class uModel;
 class uScrollCollisionGeometry;
 class uScrollCollisionGeometryGroupModel;
+class uShlAlchemy;
 class uShlArrowRainCtrl;
 class uShlComponentCtrl;
 class uShlEmMultiLock;
@@ -609,13 +618,13 @@ class MtArray : public MtObject
     friend class MtNet::Utility::PS4::WebApi;
     friend class SCE_AH_LIST;
     friend class aStage;
-    friend class cAINavMultiPathTrace;
     friend class cAINavPathTrace;
 
     friend class rSoundRequest;
     friend class rSoundStreamRequest;
     friend class cAIPathTrace;
     friend class cAIRouteInfo;
+    friend class cAISvPathManager;
     friend class cAITargetInfoArray;
     friend class cAIWayGraphTrace;
     friend class cAbilityData;
@@ -660,9 +669,11 @@ class MtArray : public MtObject
     friend class cLayoutSet;
     friend class cLayoutSetEnemy;
     friend class cLayoutSetNpc;
+    friend class cLayoutSetOm;
     friend class cLightQuestManager;
     friend class cMagicCommandList;
     friend class cMainQuestManager;
+    friend class cMenuAreaMasterRankUp;
     friend class cMenuBase;
     friend class cMenuBlackList;
     friend class cMenuCharacterList;
@@ -697,6 +708,7 @@ class MtArray : public MtObject
     friend class cMenuSearchFilter;
     friend class cMenuServerList;
     friend class cMenuSimplePartyReq;
+    friend class cMetaSetPropertyData;
     friend class cModelList;
     friend class cNetGameServer;
     friend class cNetLoginServer;
@@ -1056,6 +1068,7 @@ class MtArray : public MtObject
     friend class uGUICharacter;
     friend class uGUICharacterEdit;
     friend class uGUICharacterEditPopCard;
+    friend class uGUICharacterSelect;
     friend class uGUIClanEditCommon;
     friend class uGUIClanEditInputNameBase;
     friend class uGUIClanList;
@@ -1074,6 +1087,7 @@ class MtArray : public MtObject
     friend class uGUIEntryBoard;
     friend class uGUIEntryBoardInfo;
     friend class uGUIEntryBoardPopRecruit;
+    friend class uGUIEntryBoardSearch;
     friend class uGUIGPShop;
     friend class uGUIGPShopDialog;
     friend class uGUIGachaAnnounce;
@@ -1119,6 +1133,7 @@ class MtArray : public MtObject
     friend class uGUIPopPartyList;
     friend class uGUIPopPawnPoint;
     friend class uGUIPopProfile;
+    friend class uGUIPopRimStone;
     friend class uGUIPresetEquip;
     friend class uGUIQuestBoard;
     friend class uGUIQuestDelivery;
@@ -1137,6 +1152,7 @@ class MtArray : public MtObject
     friend class uGUIWarehouseSelect;
     friend class uGUIsMenuBase;
     friend class uGeometry2;
+    friend class uGeometry2Collider;
     friend class uGeometry2Group;
     friend class uGeometry2GroupCollider;
     friend class uGeometry3;
@@ -1145,6 +1161,7 @@ class MtArray : public MtObject
     friend class uModel;
     friend class uScrollCollisionGeometry;
     friend class uScrollCollisionGeometryGroupModel;
+    friend class uShlAlchemy;
     friend class uShlArrowRainCtrl;
     friend class uShlComponentCtrl;
     friend class uShlEmMultiLock;
@@ -1282,6 +1299,7 @@ public:
 class MtMap : public MtObject
 {
     friend class nNetwork::nSharedMemory2::CSessionListener;
+    friend class sRemoteProcedure;
 public:
     struct Cell;
     class MyDTI;
@@ -1586,10 +1604,27 @@ inline void* MtTree::Node::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
+#include "MtCRC.h"
 #include "MtMemoryAllocator.h"
 
 template <typename T>
 MtTypedArray<T>::~MtTypedArray() {
+}
+
+template <typename T>
+void MtTypedArray<T>::insert(T* obj, u32 index) {
+    const u32 len = length();
+    MtObject** ppbuf = getBuffer();
+    if (index < len && ppbuf[index] == nullptr) {
+        ppbuf[index] = obj;
+    } else {
+        add(nullptr);
+        ppbuf = getBuffer();
+        for (u32 i = 0; i < len - index; i++) {
+            ppbuf[len - i] = ppbuf[len - i - 1];
+        }
+        ppbuf[index] = obj;
+    }
 }
 
 template <typename T>
@@ -1598,6 +1633,16 @@ inline MtTypedArray<T>::MtTypedArray() {
 
 template <typename T>
 inline MtTypedArray<T>::MtTypedArray(const MtTypedArray<T>& that) : MtArray(that) {
+}
+
+template <typename T>
+inline MtTypedArray<T>::MtTypedArray(s32 size) : MtArray(size) {
+}
+
+template <typename T>
+inline MtTypedArray<T>& MtTypedArray<T>::operator=(const MtTypedArray<T>& that) {
+    MtArray::operator=(that);
+    return *this;
 }
 
 template <typename T>
@@ -1661,6 +1706,12 @@ inline void MtTypedArray<T>::erase(u32 index) {
 }
 
 template <typename T>
+inline void MtTypedArray<T>::operator+=(const MtTypedArray<T>& that) {
+    // unproven
+    MtArray::add(that);
+}
+
+template <typename T>
 inline void MtTypedArray<T>::sort(MtObject* pFuncOwner, bool(MtObject::*pFunc)(const T*, const T*, const u32), u32 param) {
     MtArray::sort(pFuncOwner, reinterpret_cast<bool (MtObject::*)(const MtObject*, const MtObject*, u32)>(pFunc), param);
 }
@@ -1717,6 +1768,10 @@ inline MtObject* MtArray::at(u32 index) {
 
 inline MtObject* MtArray::at(u32 index) const {
     return this->mpArray[index];
+}
+
+inline u32 MtArray::capacity() const {
+    return mBufsiz;
 }
 
 inline void MtArray::clear(bool buffree) {
@@ -1808,10 +1863,36 @@ inline MtAllocator* MtArray::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::MtArray::DTI);
 }
 
+inline MtArray& MtArray::operator=(const MtArray& a) {
+    if (this != &a) {
+        size_t length = a.mLength;
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(mpArray);
+        if (length != 0) {
+            mpArray = static_cast<MtObject**>(MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(sizeof(MtObject*) * length, 16u));
+            memcpy(mpArray, a.mpArray, sizeof(MtObject*) * length);
+        } else {
+            mpArray = nullptr;
+        }
+        mLength = length;
+        mBufsiz = length;
+        mAutoDelete = a.mAutoDelete;
+    }
+    return *this;
+}
+
 inline void MtArray::reserve(u32 siz) {
     if (mBufsiz < siz) {
         extendBuffer(siz);
     }
+}
+
+inline MtHeapArray::MtHeapArray() {
+    // unproven
+}
+
+inline MtAllocator* MtHeapArray::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtHeapArray::DTI);
 }
 
 inline MtMap::MtMap() {
@@ -6240,6 +6321,16 @@ inline void MtMap::hash_del(u32 _crc) {
 inline u32 MtMap::hash_func(u32 _crc) {
     // unproven
     return _crc & 0xff;
+}
+
+inline MtMap::Cell* MtMap::hash_get(u32 _crc) {
+    // unproven
+    for (Cell* pcell = mpHashTable[hash_func(_crc)]; pcell != nullptr; pcell = pcell->mpNext) {
+        if (pcell->mCrc == _crc) {
+            return pcell;
+        }
+    }
+    return nullptr;
 }
 
 inline void MtMap::setAutoSort(bool f) {

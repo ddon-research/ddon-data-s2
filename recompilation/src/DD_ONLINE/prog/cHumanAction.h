@@ -23,7 +23,12 @@ class MtQuaternion;
 class MtVector3;
 class cActParam;
 class cHmFreeMagic;
+class cHmMagicChantNormalPreShot;
 class cHmMagicChantWalk;
+class cJob02WireJumpBase;
+class cJob06IceSpearChargeShotSpear;
+class cJob06IceSpearMode;
+class cJob06ProminentSphereBegin;
 class cJumpParamCtrl;
 class cpFsmCtrl;
 namespace nNpc { struct tActTurnParam; }
@@ -214,7 +219,12 @@ namespace nHumanActUtility {
 class cHumanActBase : public cAction
 {
     friend class cHmFreeMagic;
+    friend class cHmMagicChantNormalPreShot;
     friend class cHmMagicChantWalk;
+    friend class cJob02WireJumpBase;
+    friend class cJob06IceSpearChargeShotSpear;
+    friend class cJob06IceSpearMode;
+    friend class cJob06ProminentSphereBegin;
 public:
     enum
     {
@@ -5581,7 +5591,12 @@ inline void* cHumanPickUp::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cActList.h"
+#include "cFSMUnit.h"
 #include "cpActionManager.h"
+#include "cpFsmCtrl.h"
+#include "cpStateManager.h"
+#include "sCollisionExt.h"
+#include "sPlayerManager.h"
 #include "uHuman.h"
 
 inline bool cHumanActBase::checkActParamBit(nHuman::HM_ACTPARAM_BIT bit) {
@@ -5600,8 +5615,228 @@ inline void cHumanActBase::clearActionWorkFlag() {
     }
 }
 
+inline nHuman::CUSTOM_SKILL_ENUM cHumanActBase::getActCustomSkillId() const {
+    return mCustomSkillID;
+}
+
+inline void cHumanActBase::setSkillLevel(nHuman::HM_SKILL_LV lv) {
+    mSkillLv = lv;
+}
+
+inline bool cHumanActClimbLadder::cheakTopLeg() {
+    MtVector3 p1 = mpHuman->getJointFromNo(20)->getWorldPos();
+    MtVector3 p2 = mpHuman->getJointFromNo(16)->getWorldPos();
+    return p1.y > p2.y;
+}
+
+inline void cHumanActDeathWarp::fallInit() {
+    MtVector3 offset(0.0f, 105.0f, 0.0f);
+    mpHuman->setPos(mpHuman->getPos() + offset);
+    nowSpeed = MtVector3::AxisY * -0.1f;
+    maxSpeed = -1.0f;
+    addSpeed = 0.016f;
+}
+
+inline cHumanActErosionRescue::cHumanActErosionRescue() {
+    mWaitFrame = 0.0f;
+    mNowCount = 0.0f;
+    mMovePoint = MtVector3::Zero;
+    StartPoint = MtVector3::Zero;
+}
+
+inline bool cHumanActErosionRescue::checkScrPos() {
+    MtLineSegment ls;
+    ls.p0 = mMovePoint;
+    ls.p1 = mMovePoint + MtVector3(0.0f, -100.0f, 0.0f);
+    sCollision::TriangleInfo info;
+    sCollision::Param param(sCollision::TYPE_ALL, sCollision::FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, sCollision::MODE_AUTO, true);
+    param.setCollisionTarget(1, 0x20070101, 1, true);
+    return static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &info, param) != 0;
+}
+
+inline MtAllocator* cHumanActErosionRescue::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cHumanActErosionRescue::DTI);
+}
+
+inline void* cHumanActErosionRescue::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cHumanActErosionRescue::DTI.::MtDTI::getID());
+}
+
+inline void cHumanActHomingAutoRun::updateTargetPos() {
+    if (mpHuman) {
+        cContextInterface& pInterface = mpHuman->getContextInterface();
+        if (mpHuman->isMaster()) {
+            const uDDOModel* pTarget = mpHuman->getAutoRunTarget();
+            if (pTarget) {
+                mTargetPos = pTarget->getWorldPos();
+            } else {
+                mTargetPos = mpHuman->getWorldPos();
+                endAction();
+            }
+            pInterface.setTargetPos(mTargetPos);
+        }
+        mTargetPos = pInterface.getTargetPos();
+    }
+}
+
+inline void cHumanActItemPickOutWait::checkThrowItem() {
+    if (mpHuman->isMaster()) {
+        sItemManager::cItemBag* pItemBag = sItemManager::getInstance()->getEnableUseItemStorage();
+        if (pItemBag != nullptr) {
+            bool isFailed = false;
+            if (pItemBag->checkItemReq<sPlayerManager>(mpHuman->getThrowItemUId(), 1, &sPlayerManager::callBackItemThrowCheck, mpHuman) != nullptr) {
+                mpModel->getActionRequestPtr()->setEndAction(nHuman::ACT_ITEM_WHIP_OUT);
+            } else {
+                isFailed = true;
+            }
+            if (isFailed) {
+                mpModel->getActionRequestPtr()->setEndAction(nHuman::ACT_ITEM_FINISH);
+                mpHuman->getActionRequestPtr()->reqEndAction();
+            }
+        }
+    }
+}
+
+inline MtAllocator* cHumanActNpcTalk::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cHumanActNpcTalk::DTI);
+}
+
+inline void* cHumanActNpcTalk::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cHumanActNpcTalk::DTI.::MtDTI::getID());
+}
+
+inline void cHumanActRescue::checkSendMsgProc() {
+    if (!mpModel->isMaster()) {
+        return;
+    }
+    mMsgSendInterval += sMain::getInstance()->getDeltaTime();
+    if (mMsgSendInterval > 90.0f) {
+        mpModel->getCtrl()->getNetRpc()->sendNetAction(
+            nNetMsgData::nCtrl::NET_MSG_ID_ACT_RESCUE_ONLY,
+            nNetMsg::MSG_PRIO_MAX,
+            nNetMsg::MSG_ADR_OTHER,
+            0);
+        mMsgSendInterval = 0.0f;
+    }
+}
+
+inline bool cHumanActRescue::checkStopRescue() {
+    if (!mpModel->isMaster()) {
+        return false;
+    }
+    uDDOModel* pTgt = mpHuman->getTarget();
+    if (pTgt == nullptr) {
+        mRno0++;
+        return true;
+    }
+    if (!pTgt->isHuman()) {
+        return true;
+    }
+    if (cContextInterface::isSessionLost(pTgt->getContextInst())) {
+        return true;
+    }
+    if ((mpHuman->getWorldPos() - pTgt->getWorldPos()).length() > 500.0f) {
+        return true;
+    }
+    if (pTgt->getStateLivePtr() == nullptr) {
+        return true;
+    }
+    if (pTgt->getStateLivePtr()->getStateNo() != cState::STATE_INJURED) {
+        if (pTgt->getStateLivePtr()->getStateNo() == cState::STATE_ALIVE) {
+            progRescueSucceed();
+        }
+        return true;
+    }
+    return false;
+}
+
+inline bool cHumanActSetMotion::checkMotEnd() {
+    if (mpModel == nullptr) {
+        return false;
+    }
+    bool isMotionEnd = isActionMotionEnd(MOT_BASE);
+    if (mpModel->getMotion(MOT_BASE)->getFrame() >= getEndFrame() && (mpModel->getActMgrPtr()->mActExParam.mUParam[2] & 2) != 0) {
+        isMotionEnd = true;
+    }
+    return isMotionEnd;
+}
+
+inline f32 cHumanActSetMotion::getEndFrame() const {
+    return mpModel->getActMgrPtr()->mActExParam.mFParam[3];
+}
+
+inline u32 cHumanActSetMotion::getFsmAttr() const {
+    return mpModel->getActMgrPtr()->mActExParam.mUParam[2];
+}
+
+inline cpFsmCtrl* cHumanActSetMotion::getFsmCtrl() const {
+    cpComponent* pCp = mpModel->getRootComponent();
+    if (pCp != nullptr) {
+        return static_cast<cpFsmCtrl*>(pCp->find(cpFsmCtrl::DTI, true, true));
+    }
+    return nullptr;
+}
+
+inline void cHumanActSetMotion::setupMotParam() {
+    const bool isLoopOffFsm = (getFsmAttr() & cFSMUnit::cParamSetMotion::A_LOOP_OFF) != 0;
+    const bool isLoopOffAttr = (mpModel->getMotion(MOT_BASE)->getAttr() & uModel::Motion::A_LOOP_OFF) != 0;
+    if (!isLoopOffFsm && isLoopOffAttr) {
+        const u32 setNewAttr = mpModel->getMotion(MOT_BASE)->getAttr() & ~uModel::Motion::A_LOOP_OFF;
+        mpModel->getMotion(MOT_BASE)->setAttr(setNewAttr);
+        mpModel->getMotion(MOT_BASE)->setLoopFrame(0.1f);
+    }
+}
+
+inline u32 cHumanActSetNpcMotMyRoom::getIndex() const {
+    return mpModel->getActMgrPtr()->mActExParam.mUParam[1];
+}
+
+inline u32 cHumanActSetNpcMotMyRoom::getMotionNo() const {
+    return mpModel->getActMgrPtr()->mActExParam.mUParam[0];
+}
+
+inline u32 cHumanActSetNpcMotMyRoom::getNoHokan() const {
+    return mpModel->getActMgrPtr()->mActExParam.mUParam[2];
+}
+
+inline u32 cHumanActSetNpcMotion::getNoHokan() const {
+    return mpModel->getActMgrPtr()->mActExParam.mUParam[2];
+}
+
 inline void* cHumanActSetNpcMotion::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cHumanActSetNpcMotion::DTI)->memAlloc(sz, align, ::cHumanActSetNpcMotion::DTI.::MtDTI::getID());
+}
+
+inline u32 cHumanActShrinkBase::getShrinkType(u32 actNo) {
+    switch (actNo) {
+    case nHuman::ACT_SHRINK_S_FRONT:
+    case nHuman::ACT_SHRINK_S_FRONT_AIR:
+    case nHuman::ACT_SHRINK_S_BACK:
+    case nHuman::ACT_SHRINK_S_BACK_AIR:
+    case nHuman::ACT_SHRINK_S_CLIMB:
+    case nHuman::ACT_SHRINK_S_LADDER:
+        return 1;
+    case nHuman::ACT_SHRINK_L_FRONT:
+    case nHuman::ACT_SHRINK_L_FRONT_AIR:
+    case nHuman::ACT_SHRINK_L_BACK:
+    case nHuman::ACT_SHRINK_L_BACK_AIR:
+    case nHuman::ACT_SHRINK_L_CLIMB:
+    case nHuman::ACT_SHRINK_L_LADDER:
+        return 2;
+    }
+    return 0;
+}
+
+inline void cHumanActTouchAct::judgeVisibleItem() {
+    if (mpHuman->getMotion(MOT_BASE)->getSequence(nHuman::SEQ_PAGE_SEQ_CNT) & (1 << nHuman::SEQ_C_SPECIAL_1)) {
+        if (!mIsItemVisi) {
+            mpModItem->setVisible(true);
+            mIsItemVisi = true;
+        }
+    } else if (mIsItemVisi) {
+        mpModItem->setVisible(false);
+        mIsItemVisi = false;
+    }
 }
 
 inline cpInput::unBtnInfo nHumanActUtility::getAllocatedBtnInfo(nHuman::CUSTOM_SKILL_ENUM skillID, uHuman* pHuman) {
@@ -5631,6 +5866,11 @@ inline cpInput::unBtnInfo nHumanActUtility::getAllocatedBtnInfo(nHuman::CUSTOM_S
         }
     }
     return resultBtnInfo;
+}
+
+inline bool nHumanActUtility::judgeDirLorR(const MtVector3& v1, const MtVector3& v2) {
+    f32 angle = nDDOMath::calcAngleSign(v1, v2, MtVector3::AxisY);
+    return angle > 0.0f && angle < 3.14159274f;
 }
 
 inline void* cHumanActAirCatchLadder::operator new(size_t sz, u32 align) {

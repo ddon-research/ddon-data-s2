@@ -32,8 +32,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopEventTop::getDTI() const {
-    return uGUIPopEventTop::DTI;
+inline uGUIPopEventTop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopEventTop::MyDTI uGUIPopEventTop::DTI("uGUIPopEventTop", &::uGUIsMenuBase::DTI, 3168ul, 0u, 0u);
+
+MtObject* uGUIPopEventTop::MyDTI::newInstance() const {
+    return new (16u) uGUIPopEventTop;
 }
 
 void* uGUIPopEventTop::operator new(size_t sz, u32 align) {
@@ -74,6 +78,18 @@ __attribute__((weak)) void uGUIPopEventTop::setup() {
     /* stub */
 }
 
+u32 uGUIPopEventTop::evCtrlDecide(cControl::Message* msg) {
+    return 0;
+}
+
+u32 uGUIPopEventTop::evCtrlCancel(cControl::Message* msg) {
+    return 0;
+}
+
+u32 uGUIPopEventTop::evCtrlVMove(cControl::Message* msg) {
+    return 0;
+}
+
 void uGUIPopEventTop::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -101,28 +117,29 @@ __attribute__((weak)) void uGUIPopEventTop::updateInfo() {
     /* stub */
 }
 
-__attribute__((weak)) bool uGUIPopEventTop::changeSizeWindow() {
-    DDON_STUB("uGUIPopEventTop::changeSizeWindow")
-    return {};
+bool uGUIPopEventTop::changeSizeWindow() {
+    if (!mbSetupInfo) {
+        return false;
+    }
+    f32 plusSize = mCategoryNum * mOffsetListY;
+    cGUIUtility::setPosY(mDataObj.msg_fix_plinfo_left_bottom, cGUIUtility::getPosY(mDataObj.msg_fix_plinfo_left_bottom) + plusSize);
+    cGUIUtility::setPosY(mDataObj.msg_fix_plinfo_right_bottom, cGUIUtility::getPosY(mDataObj.msg_fix_plinfo_right_bottom) + plusSize);
+    cGUIUtility::setPosY(mDataObj.msg_fix_plinfo_center_bottom, cGUIUtility::getPosY(mDataObj.msg_fix_plinfo_center_bottom) + plusSize);
+    cGUIUtility::setPosY(mDataObj.bg_left_bottom, cGUIUtility::getPosY(mDataObj.bg_left_bottom) + plusSize);
+    cGUIUtility::setPosY(mDataObj.bg_right_bottom, cGUIUtility::getPosY(mDataObj.bg_right_bottom) + plusSize);
+    cGUIUtility::setPosY(mDataObj.bg_center_bottom00, cGUIUtility::getPosY(mDataObj.bg_center_bottom00) + plusSize);
+    cGUIUtility::setSizeY(mDataObj.msg_fix_plinfo_left_center, cGUIUtility::getSize(mDataObj.msg_fix_plinfo_left_center).y + plusSize);
+    cGUIUtility::setSizeY(mDataObj.msg_fix_plinfo_right_center, cGUIUtility::getSize(mDataObj.msg_fix_plinfo_right_center).y + plusSize);
+    cGUIUtility::setSizeY(mDataObj.msg_fix_plinfo_center_center, cGUIUtility::getSize(mDataObj.msg_fix_plinfo_center_center).y + plusSize);
+    cGUIUtility::setSizeX(mDataObj.bg_left_center00, cGUIUtility::getSize(mDataObj.bg_left_center00).x + plusSize);
+    cGUIUtility::setSizeX(mDataObj.bg_left_center01, cGUIUtility::getSize(mDataObj.bg_left_center01).x + plusSize);
+    cGUIUtility::setSizeX(mDataObj.bg_right_center00, cGUIUtility::getSize(mDataObj.bg_right_center00).x + plusSize);
+    cGUIUtility::setSizeX(mDataObj.bg_right_center01, cGUIUtility::getSize(mDataObj.bg_right_center01).x + plusSize);
+    cGUIUtility::setSizeY(mDataObj.bg_center_center, cGUIUtility::getSize(mDataObj.bg_center_center).y + plusSize);
+    return true;
 }
 
-u32 uGUIPopEventTop::evCtrlVMove(cControl::Message* msg) {
-    return 0;
-}
-
-u32 uGUIPopEventTop::evCtrlDecide(cControl::Message* msg) {
-    return 0;
-}
-
-u32 uGUIPopEventTop::evCtrlCancel(cControl::Message* msg) {
-    return 0;
-}
-
-inline uGUIPopEventTop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPopEventTop::MyDTI uGUIPopEventTop::DTI("uGUIPopEventTop", &::uGUIsMenuBase::DTI, 3168ul, 0u, 0u);
-
-MtObject* uGUIPopEventTop::MyDTI::newInstance() const {
-    return new (16u) uGUIPopEventTop;
+const MtDTI& uGUIPopEventTop::getDTI() const {
+    return uGUIPopEventTop::DTI;
 }
 

@@ -273,7 +273,24 @@ inline void* cEffectCycleCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sEffect.h"
+#include "sEffectExt.h"
 #include "uDDOModel.h"
+
+inline void cCyclePartInfo::kill() {
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, sEffectExt::EFC_END_TYPE_FINISH);
+        mpEfcHandle = nullptr;
+    }
+}
+
+inline void cCyclePartInfo::partMove() {
+    mEffLoopTimer -= mpModel->getDeltaTime();
+    if (mEffLoopTimer <= 0.0f) {
+        mEffLoopTimer = mEffLoopTimerMax;
+        requestPartEnd();
+    }
+}
 
 inline void cCyclePartInfo::reqestKill() {
     mPartKillPhase = nEffectCycle::PART_KILL_PAHSE_STANBY;
@@ -283,8 +300,28 @@ inline void cCyclePartInfo::reqestKillReserve() {
     mPartKillPhase = nEffectCycle::PART_KILL_PAHSE_RESERVE;
 }
 
+inline void cCyclePartInfo::requestPartEnd() {
+    mPartPhase = nEffectCycle::PART_PAHSE_END;
+}
+
 inline void cCyclePartInfo::updatePtr() {
     nDDOUtility::updateUnitPtr(&mpModel);
+}
+
+inline void cEffectCycleCtrl::checkKillReqest() {
+    for (s32 i = 0; i < static_cast<s32>(mEffectPartArray.length()); i++) {
+        if (mEffectPartArray[i] != nullptr) {
+            bool isKill = true;
+            if (mEffectPartArray[i]->mPartKillPhase != nEffectCycle::PART_KILL_PAHSE_STANBY) {
+                isKill = false;
+            }
+            if (isKill) {
+                if (erasetCyclePartFromIndex(i)) {
+                    i--;
+                }
+            }
+        }
+    }
 }
 
 inline s32 cEffectCycleCtrl::findCyclePartIndex(s32 Order) const {

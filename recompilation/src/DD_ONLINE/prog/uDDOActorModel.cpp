@@ -34,8 +34,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uDDOActorModel::getDTI() const {
-    return uDDOActorModel::DTI;
+inline uDDOActorModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uDDOActorModel::MyDTI uDDOActorModel::DTI("uDDOActorModel", &::uActorModel::DTI, 9696ul, 0u, 0u);
+
+MtObject* uDDOActorModel::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(uDDOActorModel::DTI)->memAlloc(sizeof(uDDOActorModel), 16u, uDDOActorModel::DTI.getID())) uDDOActorModel;
 }
 
 uDDOActorModel::uDDOActorModel() {
@@ -52,74 +56,6 @@ uDDOActorModel::uDDOActorModel() {
     createComponent();
     mAnkleAdjust = false;
     mFootAdjust = false;
-}
-
-uDDOActorModel::~uDDOActorModel() {
-    if (mpEquipMontage == nullptr) {
-        return;
-    }
-    mpEquipMontage->release();
-    mpEquipMontage = nullptr;
-}
-
-void uDDOActorModel::setup() {
-    this->cUnit::setup();
-    u32 t0 = getHitLightToModel();
-    mMaxLightNum = t0;
-    mComponentMgr.setOwner(static_cast<MtObject*>(this));
-    mComponentMgr.setup();
-    mpJointEx2 = static_cast<cpJointEx2*>(mComponentMgr.find(cpJointEx2::DTI, true));
-    if (mpEquipMontage != nullptr) {
-        return;
-    }
-    if (mpModel == nullptr) {
-        return;
-    }
-    rDDOModelMontage* pRes = static_cast<rDDOModelMontage*>(sResource::getInstance()->create(rDDOModelMontage::DTI, &mpModel->mPath[0], 128u));
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpEquipMontage != pRes) {
-        if (mpEquipMontage != nullptr) {
-            mpEquipMontage->release();
-            mpEquipMontage = nullptr;
-        }
-        mpEquipMontage = pRes;
-        pRes->addRef();
-    }
-    pRes->release();
-}
-
-__attribute__((weak)) void uDDOActorModel::move() {
-    DDON_STUB("uDDOActorModel::move")
-    /* stub */
-}
-
-void uDDOActorModel::sync() {
-}
-
-void uDDOActorModel::moveAfter() {
-    mComponentMgr.moveAfter();
-    this->uBaseModel::moveAfter();
-    if (mpJointEx2 != nullptr) {
-        mpJointEx2->update();
-    }
-    if (!mIsInit) {
-        return;
-    }
-    if (mpDDMrlMgr == nullptr) {
-        return;
-    }
-    mpDDMrlMgr->setCommonStateMrlCtrl();
-}
-
-void uDDOActorModel::draw(cDraw* pDraw) {
-    this->uModel::draw(pDraw);
-}
-
-void uDDOActorModel::kill() {
-    mComponentMgr.kill();
-    this->uActorModel::kill();
 }
 
 void uDDOActorModel::createComponent() {
@@ -169,17 +105,40 @@ void uDDOActorModel::createComponent() {
     }
 }
 
-void uDDOActorModel::createProperty(MtPropertyList& s) {
-    this->uActorModel::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mComponentMgr", static_cast<MtObject*>(&mComponentMgr), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEditEnable", &mEditEnable, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMayaScale", &mMayaScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParentScale", &mParentScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpResetCtrl", reinterpret_cast<MtObject* *>(&mpResetCtrl), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpDDMrlMgr", reinterpret_cast<MtObject* *>(&mpDDMrlMgr), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpEquipMontage", "resource", reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::getEquipMontage), reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::setEquipMontage), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mEquipMontageId", reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::getEquipMontageId), reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::setEquipMontageId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mEquipColorId", reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::getEquipColorId), reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::setEquipColorId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+uDDOActorModel::~uDDOActorModel() {
+    if (mpEquipMontage == nullptr) {
+        return;
+    }
+    mpEquipMontage->release();
+    mpEquipMontage = nullptr;
+}
+
+void uDDOActorModel::setup() {
+    this->cUnit::setup();
+    u32 t0 = getHitLightToModel();
+    mMaxLightNum = t0;
+    mComponentMgr.setOwner(static_cast<MtObject*>(this));
+    mComponentMgr.setup();
+    mpJointEx2 = static_cast<cpJointEx2*>(mComponentMgr.find(cpJointEx2::DTI, true));
+    if (mpEquipMontage != nullptr) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    rDDOModelMontage* pRes = static_cast<rDDOModelMontage*>(sResource::getInstance()->create(rDDOModelMontage::DTI, &mpModel->mPath[0], 128u));
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEquipMontage != pRes) {
+        if (mpEquipMontage != nullptr) {
+            mpEquipMontage->release();
+            mpEquipMontage = nullptr;
+        }
+        mpEquipMontage = pRes;
+        pRes->addRef();
+    }
+    pRes->release();
 }
 
 void uDDOActorModel::setEquipMontage(rDDOModelMontage* pRes) {
@@ -197,7 +156,96 @@ void uDDOActorModel::setEquipMontage(rDDOModelMontage* pRes) {
     pRes->addRef();
 }
 
+void uDDOActorModel::move() {
+    if (!mIsInit && mpModel && isOkMrlCtrl()) {
+        mpDDMrlMgr = static_cast<cpDDMrlMgr*>(getRootComponent()->find(cpDDMrlMgr::DTI, true, true));
+        mpDDMrlMgr->initDDMaterialCtrl();
+        mIsInit = true;
+    }
+    uDDOModel::enableScale(this, true, true);
+    mComponentMgr.move();
+    moveMotion();
+    mPos += mOffsetPos;
+    if (!getParent() && sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
+        mPos += sWorldOffset::getInstance()->getWorldAbsoluteOffset();
+    }
+    MtVector3 angle = getAngle();
+    setAngle(angle + mOffsetAngle);
+    MtVector3 OrgScale = mScale;
+    MtVector3 ParentScale = MtVector3::One;
+    uModel* pParent = static_cast<uModel*>(getParent());
+    if (mParentScale && pParent) {
+        s32 ParentNo = getParentNo();
+        if (ParentNo != 255) {
+            uModel::Joint* pParentJnt = pParent->getJointFromNo(ParentNo);
+            if (pParentJnt) {
+                u32 flag = getParentFlags();
+                flag &= ~PARENT_SCALE;
+                setParentFlags(flag);
+                ParentScale.x = pParentJnt->mWmat.m[0].length();
+                ParentScale.y = pParentJnt->mWmat.m[1].length();
+                ParentScale.z = pParentJnt->mWmat.m[2].length();
+            }
+        }
+        mScale.x = OrgScale.x * ParentScale.x;
+        mScale.y = OrgScale.y * ParentScale.y;
+        mScale.z = OrgScale.z * ParentScale.z;
+    }
+    updateLocalMatrix();
+    updateWorldMatrix();
+    if (mParentScale) {
+        mScale = OrgScale;
+    }
+    mPos -= mOffsetPos;
+    if (!getParent() && sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
+        mPos -= sWorldOffset::getInstance()->getWorldAbsoluteOffset();
+    }
+    setAngle(angle);
+}
+
+void uDDOActorModel::sync() {
+}
+
+void uDDOActorModel::moveAfter() {
+    mComponentMgr.moveAfter();
+    this->uBaseModel::moveAfter();
+    if (mpJointEx2 != nullptr) {
+        mpJointEx2->update();
+    }
+    if (!mIsInit) {
+        return;
+    }
+    if (mpDDMrlMgr == nullptr) {
+        return;
+    }
+    mpDDMrlMgr->setCommonStateMrlCtrl();
+}
+
+void uDDOActorModel::kill() {
+    mComponentMgr.kill();
+    this->uActorModel::kill();
+}
+
+void uDDOActorModel::draw(cDraw* pDraw) {
+    this->uModel::draw(pDraw);
+}
+
+void uDDOActorModel::createProperty(MtPropertyList& s) {
+    this->uActorModel::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mComponentMgr", static_cast<MtObject*>(&mComponentMgr), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEditEnable", &mEditEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMayaScale", &mMayaScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParentScale", &mParentScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpResetCtrl", reinterpret_cast<MtObject* *>(&mpResetCtrl), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpDDMrlMgr", reinterpret_cast<MtObject* *>(&mpDDMrlMgr), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpEquipMontage", "resource", reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::getEquipMontage), reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::setEquipMontage), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mEquipMontageId", reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::getEquipMontageId), reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::setEquipMontageId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mEquipColorId", reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::getEquipColorId), reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::setEquipColorId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
 static auto ddon_emit_0x01ad44d0 __attribute__((used)) = &uDDOActorModel::getEquipMontage;
+
+static auto ddon_emit_0x01ad44e0 __attribute__((used)) = &uDDOActorModel::getEquipMontageId;
 
 void uDDOActorModel::setEquipMontageId(s32 id) {
     if (mpEquipMontage == nullptr) {
@@ -229,7 +277,7 @@ void uDDOActorModel::setEquipMontageId(s32 id) {
     }
 }
 
-static auto ddon_emit_0x01ad44e0 __attribute__((used)) = &uDDOActorModel::getEquipMontageId;
+static auto ddon_emit_0x01ad44f0 __attribute__((used)) = &uDDOActorModel::getEquipColorId;
 
 void uDDOActorModel::setEquipColorId(s32 id) {
     if (mpEquipMontage == nullptr) {
@@ -244,7 +292,13 @@ void uDDOActorModel::setEquipColorId(s32 id) {
     }
 }
 
-static auto ddon_emit_0x01ad44f0 __attribute__((used)) = &uDDOActorModel::getEquipColorId;
+const MtDTI& uDDOActorModel::getDTI() const {
+    return uDDOActorModel::DTI;
+}
+
+u32 uDDOActorModel::getHitLightToModel() {
+    return 4;
+}
 
 bool uDDOActorModel::isOkMrlCtrl() {
     return true;
@@ -252,17 +306,5 @@ bool uDDOActorModel::isOkMrlCtrl() {
 
 bool uDDOActorModel::chkJointForEditDelete(u32 jntNo) {
     return true;
-}
-
-u32 uDDOActorModel::getHitLightToModel() {
-    return 4;
-}
-
-inline uDDOActorModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uDDOActorModel::MyDTI uDDOActorModel::DTI("uDDOActorModel", &::uActorModel::DTI, 9696ul, 0u, 0u);
-
-MtObject* uDDOActorModel::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(uDDOActorModel::DTI)->memAlloc(sizeof(uDDOActorModel), 16u, uDDOActorModel::DTI.getID())) uDDOActorModel;
 }
 

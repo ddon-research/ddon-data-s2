@@ -27,12 +27,29 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sApp::getDTI() const {
-    return sApp::DTI;
+inline sApp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sApp::MyDTI sApp::DTI("sApp", &::cSystem::DTI, 10320ul, 0u, 0u);
+
+sApp* sApp::mpInstance;
+
+s32 sApp::mArgumentCount;
+
+MT_CHAR* * sApp::mArgumentVector;
+
+inline sApp::Item::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sApp::Item::MyDTI sApp::Item::DTI("sApp::Item", &::MtObject::DTI, 176ul, 0u, 0u);
+
+MtObject* sApp::MyDTI::newInstance() const {
+    return new (16u) sApp(nullptr);
 }
 
 void* sApp::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sApp::DTI)->memAlloc(sz, align, sApp::DTI.mID);
+}
+
+void sApp::abortHandler(MT_CTSTR buf, void* param) {
 }
 
 sApp::sApp(MT_CTSTR remote_config_name) {
@@ -80,68 +97,6 @@ sApp::~sApp() {
     nAutomation::finalize();
 }
 
-__attribute__((weak)) void sApp::createProperty(MtPropertyList& s) {
-    DDON_STUB("sApp::createProperty")
-    /* stub */
-}
-
-MtUI* sApp::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
-}
-
-__attribute__((weak)) void sApp::createMenu(MtPropertyList& s) {
-    DDON_STUB("sApp::createMenu")
-    /* stub */
-}
-
-void sApp::init(const MtDTI& dti, s32 argc, const char* * argv) {
-    initApp();
-    initPS4Resolution();
-    mpMain = static_cast<sMain*>(dti.newInstance());
-}
-
-void sApp::execute() {
-    if (!mpMain->mExit) {
-        do {
-            (sRender::mpInstance)->sRender::resetDevice();
-            mpMain->move();
-        } while (!mpMain->mExit);
-    }
-}
-
-__attribute__((weak)) bool sApp::addEnumItem(u32 group, MtProperty prop, const MT_ENUM* penum, MT_MFUNC getmask, MT_MFUNC isenable, u32 attr) {
-    DDON_STUB("sApp::addEnumItem")
-    return {};
-}
-
-__attribute__((weak)) bool sApp::addFloatItem(u32 group, MtProperty prop, f32 minvalue, f32 maxvalue, MT_MFUNC isenable, u32 attr) {
-    DDON_STUB("sApp::addFloatItem")
-    return {};
-}
-
-__attribute__((weak)) bool sApp::addIntItem(u32 group, MtProperty prop, s32 minvalue, s32 maxvalue, MT_MFUNC isenable, u32 attr) {
-    DDON_STUB("sApp::addIntItem")
-    return {};
-}
-
-__attribute__((weak)) bool sApp::addBoolItem(u32 group, MtProperty prop, MT_MFUNC isenable, u32 attr) {
-    DDON_STUB("sApp::addBoolItem")
-    return {};
-}
-
-void sApp::resetItem(u32 group) {
-}
-
-__attribute__((weak)) void sApp::loadItem(u32 group_mask) {
-    DDON_STUB("sApp::loadItem")
-    /* stub */
-}
-
-__attribute__((weak)) void sApp::saveItem() {
-    DDON_STUB("sApp::saveItem")
-    /* stub */
-}
-
 void sApp::setItemGroupKeyword(u32 group, MT_CTSTR keyword) {
     if ((group & 1u) != 0) {
         strcpy(&mItemGroupKeyword[0][0], keyword);
@@ -170,28 +125,138 @@ void sApp::setItemGroupKeyword(u32 group, MT_CTSTR keyword) {
     strcpy(&mItemGroupKeyword[7][0], keyword);
 }
 
-void sApp::abortHandler(MT_CTSTR buf, void* param) {
+void sApp::resetItem(u32 group) {
+}
+
+__attribute__((weak)) void sApp::loadItem(u32 group_mask) {
+    DDON_STUB("sApp::loadItem")
+    /* stub */
+}
+
+void sApp::Item::toString(MT_STR str) {
+    switch (mType) {
+    case TYPE_FLOAT:
+        sprintf(str, "%f", mProp.getF32());
+        break;
+    case TYPE_INT:
+        sprintf(str, "%d", mProp.getInteger());
+        break;
+    case TYPE_ENUM: {
+        s32 v = mProp.getInteger();
+        u32 n = getEnumCount();
+        strcpy(str, "Unknown");
+        for (u32 i = 0; i < n; i++) {
+            const MT_ENUM& e = getEnum(i);
+            if (e.value == v) {
+                strcpy(str, e.name);
+                break;
+            }
+        }
+        break;
+    }
+    case TYPE_FLAG: {
+        s32 v = mProp.getInteger();
+        u32 n = getEnumCount();
+        strcpy(str, "");
+        bool first = true;
+        for (u32 i = 0; i < n; i++) {
+            const MT_ENUM& e = getEnum(i);
+            if (e.value & v) {
+                if (first) {
+                    strcat(str, e.name);
+                    first = false;
+                } else {
+                    strcat(str, " | ");
+                    strcat(str, e.name);
+                }
+            }
+        }
+        break;
+    }
+    case TYPE_BOOL:
+        if (mProp.getBool()) {
+            strcpy(str, "ON");
+        } else {
+            strcpy(str, "OFF");
+        }
+        break;
+    default:
+        strcpy(str, "");
+        break;
+    }
+}
+
+void sApp::Item::fromString(MT_CTSTR str) {
+    switch (mType) {
+    case TYPE_FLOAT:
+        setFloat(static_cast<f32>(atof(str)));
+        break;
+    case TYPE_INT:
+        setInt(atoi(str));
+        break;
+    case TYPE_ENUM: {
+        u32 n = getEnumCount();
+        for (u32 i = 0; i < n; i++) {
+            const MT_ENUM& e = getEnum(i);
+            if (strcasecmp(e.name, str) == 0) {
+                setInt(e.value);
+                return;
+            }
+        }
+        break;
+    }
+    case TYPE_FLAG: {
+        u32 n = getEnumCount();
+        for (u32 i = 0; i < n; i++) {
+            const MT_ENUM& e = getEnum(i);
+            if (strcasecmp(e.name, str) == 0) {
+                setInt(e.value);
+                return;
+            }
+        }
+        break;
+    }
+    case TYPE_BOOL:
+        if (strcasecmp(str, "ON") == 0) {
+            setBool(true);
+        } else if (strcasecmp(str, "OFF") == 0) {
+            setBool(false);
+        } else if (strcasecmp(str, "TRUE") == 0) {
+            setBool(true);
+        } else if (strcasecmp(str, "FALSE") == 0) {
+            setBool(true);
+        } else {
+            setBool(atoi(str) != 0);
+        }
+        break;
+    }
+}
+
+__attribute__((weak)) void sApp::saveItem() {
+    DDON_STUB("sApp::saveItem")
+    /* stub */
 }
 
 void sApp::finalAppInStableMem() {
 }
 
-inline sApp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sApp::MyDTI sApp::DTI("sApp", &::cSystem::DTI, 10320ul, 0u, 0u);
-
-sApp* sApp::mpInstance;
-
-s32 sApp::mArgumentCount;
-
-MT_CHAR* * sApp::mArgumentVector;
-
-MtObject* sApp::MyDTI::newInstance() const {
-    return new (16u) sApp(nullptr);
+void sApp::init(const MtDTI& dti, s32 argc, const char* * argv) {
+    initApp();
+    initPS4Resolution();
+    mpMain = static_cast<sMain*>(dti.newInstance());
 }
 
-const MtDTI& sApp::Item::getDTI() const {
-    return sApp::Item::DTI;
+void sApp::execute() {
+    if (!mpMain->mExit) {
+        do {
+            (sRender::mpInstance)->sRender::resetDevice();
+            mpMain->move();
+        } while (!mpMain->mExit);
+    }
+}
+
+MtObject* sApp::Item::MyDTI::newInstance() const {
+    return new (16u) sApp::Item;
 }
 
 void sApp::Item::createProperty(MtPropertyList& s) {
@@ -228,6 +293,56 @@ void sApp::Item::createProperty(MtPropertyList& s) {
     }
 }
 
+bool sApp::Item::getBool() {
+    return static_cast<const MtProperty&>(mProp).getBool();
+}
+
+void sApp::Item::setBool(bool v) {
+    if (mpIsEnable == nullptr || (mProp.mpOwner->*reinterpret_cast<bool (MtObject::*)()>(mpIsEnable))()) {
+        mProp.setBool(v);
+    }
+}
+
+s32 sApp::Item::getInt() {
+    return static_cast<const MtProperty&>(mProp).getInteger();
+}
+
+void sApp::Item::setInt(s32 v) {
+    if (!check(v)) {
+        return;
+    }
+    mProp.setInteger(v);
+}
+
+f32 sApp::Item::getFloat() {
+    return static_cast<const MtProperty&>(mProp).getF32();
+}
+
+void sApp::Item::setFloat(f32 v) {
+    if (!check(v)) {
+        return;
+    }
+    mProp.setF32(v);
+}
+
+MT_CTSTR sApp::Item::getEnumName() {
+    u32 n = 0;
+    s32 v = mProp.getInteger();
+    for (; mpEnum[n].name != nullptr; n++) {
+        if (mpEnum[n].value == v) {
+            return mpEnum[n].name;
+        }
+    }
+    return "Unknown";
+}
+
+void sApp::Item::setEnumValue(s32 v) {
+    if (!check(v)) {
+        return;
+    }
+    mProp.setInteger(v);
+}
+
 void sApp::Item::createMenu(MtPropertyList& s) {
     if (mType == TYPE_ENUM) {
         s << MtProperty(this, MtProperty::TYPE_CSTRING, getName(), reinterpret_cast<MT_MFUNC>(&Item::getEnumName), reinterpret_cast<MT_MFUNC>(&Item::setEnumName), MtProperty::ATTR_READONLY | MtProperty::ATTR_NOSERIALIZE | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
@@ -237,6 +352,9 @@ void sApp::Item::createMenu(MtPropertyList& s) {
     } else {
         createProperty(s);
     }
+}
+
+void sApp::Item::setEnumName(MT_CTSTR) {
 }
 
 MtUI* sApp::Item::createUI(MtProperty& prop) {
@@ -289,135 +407,64 @@ bool sApp::Item::check(s32 v) {
     return false;
 }
 
-void sApp::Item::setInt(s32 v) {
-    if (!check(v)) {
-        return;
-    }
-    mProp.setInteger(v);
-}
-
-s32 sApp::Item::getInt() {
-    return static_cast<const MtProperty&>(mProp).getInteger();
-}
-
-void sApp::Item::setBool(bool v) {
-    if (mpIsEnable == nullptr || (mProp.mpOwner->*reinterpret_cast<bool (MtObject::*)()>(mpIsEnable))()) {
-        mProp.setBool(v);
-    }
-}
-
-bool sApp::Item::getBool() {
-    return static_cast<const MtProperty&>(mProp).getBool();
-}
-
-void sApp::Item::setFloat(f32 v) {
-    if (!check(v)) {
-        return;
-    }
-    mProp.setF32(v);
-}
-
-f32 sApp::Item::getFloat() {
-    return static_cast<const MtProperty&>(mProp).getF32();
-}
-
-__attribute__((weak)) void sApp::Item::toString(MT_STR str) {
-    DDON_STUB("sApp::Item::toString")
+__attribute__((weak)) void sApp::createProperty(MtPropertyList& s) {
+    DDON_STUB("sApp::createProperty")
     /* stub */
 }
 
-void sApp::Item::fromString(MT_CTSTR str) {
-    switch (mType) {
-    case TYPE_FLOAT:
-        setFloat(static_cast<f32>(atof(str)));
-        break;
-    case TYPE_INT:
-        setInt(atoi(str));
-        break;
-    case TYPE_ENUM: {
-        u32 n = getEnumCount();
-        for (u32 i = 0; i < n; i++) {
-            const MT_ENUM& e = getEnum(i);
-            if (strcasecmp(e.name, str) == 0) {
-                setInt(e.value);
-                return;
-            }
-        }
-        break;
-    }
-    case TYPE_FLAG: {
-        u32 n = getEnumCount();
-        for (u32 i = 0; i < n; i++) {
-            const MT_ENUM& e = getEnum(i);
-            if (strcasecmp(e.name, str) == 0) {
-                setInt(e.value);
-                return;
-            }
-        }
-        break;
-    }
-    case TYPE_BOOL:
-        if (strcasecmp(str, "ON") == 0) {
-            setBool(true);
-        } else if (strcasecmp(str, "OFF") == 0) {
-            setBool(false);
-        } else if (strcasecmp(str, "TRUE") == 0) {
-            setBool(true);
-        } else if (strcasecmp(str, "FALSE") == 0) {
-            setBool(true);
-        } else {
-            setBool(atoi(str) != 0);
-        }
-        break;
-    }
+MtUI* sApp::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
 }
 
-void sApp::Item::setEnumValue(s32 v) {
-    if (!check(v)) {
-        return;
+__attribute__((weak)) void sApp::createMenu(MtPropertyList& s) {
+    DDON_STUB("sApp::createMenu")
+    /* stub */
+}
+
+bool sApp::addEnumItem(u32 group, MtProperty prop, const MT_ENUM* penum, MT_MFUNC getmask, MT_MFUNC isenable, u32 attr) {
+    Item* pitem = addItem(Item::TYPE_ENUM, group, prop, isenable, attr);
+    if (pitem != nullptr) {
+        pitem->mpEnum = penum;
+        pitem->mpGetMask = getmask;
+        return true;
     }
-    mProp.setInteger(v);
+    return false;
 }
 
-MT_CTSTR sApp::Item::getEnumName() {
-    // Approximate from the ELF
-    s32 v = mProp.getInteger();
-    const MT_ENUM* v0_3 = mpEnum;
-    const char* v2_1;
-    if (v0_3->name != nullptr) {
-        MT_CTSTR v0_1 = v0_3->name;
-        unsigned int v0_2 = 0;
-        for (unsigned int i0_4 = 1;;) {
-            if (v0_3[v0_2].value == v) {
-                v2_1 = v0_1;
-                return v2_1;
-            } else {
-                if (v0_3[i0_4].name != nullptr) {
-                    v0_1 = v0_3[i0_4].name;
-                    v0_2 = i0_4;
-                    i0_4 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-        v2_1 = "Unknown";
-    } else {
-        v2_1 = "Unknown";
+bool sApp::addFloatItem(u32 group, MtProperty prop, f32 minvalue, f32 maxvalue, MT_MFUNC isenable, u32 attr) {
+    Item* pitem = addItem(Item::TYPE_FLOAT, group, prop, isenable, attr);
+    if (pitem != nullptr) {
+        pitem->mMinFValue = minvalue;
+        pitem->mMaxFValue = maxvalue;
+        return true;
     }
-    return v2_1;
+    return false;
 }
 
-void sApp::Item::setEnumName(MT_CTSTR) {
+bool sApp::addIntItem(u32 group, MtProperty prop, s32 minvalue, s32 maxvalue, MT_MFUNC isenable, u32 attr) {
+    Item* pitem = addItem(Item::TYPE_INT, group, prop, isenable, attr);
+    if (pitem != nullptr) {
+        pitem->mMinIValue = minvalue;
+        pitem->mMaxIValue = maxvalue;
+        return true;
+    }
+    return false;
 }
 
-inline sApp::Item::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool sApp::addBoolItem(u32 group, MtProperty prop, MT_MFUNC isenable, u32 attr) {
+    Item* pitem = addItem(Item::TYPE_BOOL, group, prop, isenable, attr);
+    if (pitem != nullptr) {
+        return true;
+    }
+    return false;
+}
 
-sApp::Item::MyDTI sApp::Item::DTI("sApp::Item", &::MtObject::DTI, 176ul, 0u, 0u);
+const MtDTI& sApp::getDTI() const {
+    return sApp::DTI;
+}
 
-__attribute__((weak)) MtObject* sApp::Item::MyDTI::newInstance() const {
-    DDON_STUB("sApp::Item::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& sApp::Item::getDTI() const {
+    return sApp::Item::DTI;
 }
 
 inline sApp::Item* sApp::addItem(sApp::Item::TYPE type, u32 group, MtProperty& prop, MT_MFUNC isenable, u32 attr) {
@@ -470,6 +517,19 @@ inline void sApp::initPS4Resolution() {
     mPS4Resolution = MtSize::Zero;
 }
 
+inline sApp::Item::Item() {
+    // unproven
+    mType = TYPE_UNKNOWN;
+    mGroup = 0;
+    mAttr = 0;
+    mProp = MtProperty::Null;
+    mpGetMask = nullptr;
+    mpIsEnable = nullptr;
+    mMinFValue = 0.0f;
+    mMaxFValue = 0.0f;
+    mpEnum = nullptr;
+}
+
 inline bool sApp::Item::check(f32 v) {
     if (mType != TYPE_FLOAT) {
         return false;
@@ -503,5 +563,10 @@ inline u32 sApp::Item::getEnumCount() {
 inline bool sApp::Item::isEnable() {
     // unproven
     return mpIsEnable == nullptr || (mProp.mpOwner->*reinterpret_cast<bool (MtObject::*)()>(mpIsEnable))();
+}
+
+inline void* sApp::Item::operator new(size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sApp::Item::DTI)->memAlloc(sz, align, ::sApp::Item::DTI.::MtDTI::getID());
 }
 

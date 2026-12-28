@@ -113,6 +113,12 @@ inline void* cpHumanWarpCtrl::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cpHumanWarpCtrl::stHumanWarpInfo::reset() {
+    mWarpWorldPos = MtVector3::Zero;
+    mWarpAngle = 0.0f;
+    mWarpRno = WARP_RNO_COMMON_NONE;
+}
+
 inline MtAllocator* cpHumanWarpCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpHumanWarpCtrl::DTI);
 }

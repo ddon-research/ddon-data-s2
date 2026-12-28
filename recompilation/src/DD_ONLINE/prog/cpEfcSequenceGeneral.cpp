@@ -19,27 +19,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEfcSequenceGeneral::getDTI() const {
-    return cpEfcSequenceGeneral::DTI;
+inline cpEfcSequenceGeneral::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEfcSequenceGeneral::MyDTI cpEfcSequenceGeneral::DTI("cpEfcSequenceGeneral", &::cpComponent::DTI, 144ul, 0u, 0u);
+
+MtObject* cpEfcSequenceGeneral::MyDTI::newInstance() const {
+    return new (16u) cpEfcSequenceGeneral;
 }
 
 void* cpEfcSequenceGeneral::operator new(size_t sz, u32 align) {
     return cpEfcSequenceGeneral::getAllocator()->memAlloc(sz, align, cpEfcSequenceGeneral::DTI.getID());
-}
-
-cpEfcSequenceGeneral::cpEfcSequenceGeneral() {
-    for (u32 i = 0; i < 2; i++) {
-        mEfcHandle[i].deleteAll(true);
-    }
-}
-
-cpEfcSequenceGeneral::~cpEfcSequenceGeneral() {
-}
-
-void cpEfcSequenceGeneral::updateEfcHandle() {
-    for (u32 i = 0; i < 2; i++) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandle[i]);
-    }
 }
 
 void cpEfcSequenceGeneral::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
@@ -76,11 +65,22 @@ void cpEfcSequenceGeneral::callbackSetMotion(u32 blend, u32 mot_no, f32 hokan, f
     static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandle[1], 1u);
 }
 
-inline cpEfcSequenceGeneral::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpEfcSequenceGeneral::updateEfcHandle() {
+    for (u32 i = 0; i < 2; i++) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandle[i]);
+    }
+}
 
-cpEfcSequenceGeneral::MyDTI cpEfcSequenceGeneral::DTI("cpEfcSequenceGeneral", &::cpComponent::DTI, 144ul, 0u, 0u);
+cpEfcSequenceGeneral::cpEfcSequenceGeneral() {
+    for (u32 i = 0; i < 2; i++) {
+        mEfcHandle[i].deleteAll(true);
+    }
+}
 
-MtObject* cpEfcSequenceGeneral::MyDTI::newInstance() const {
-    return new (16u) cpEfcSequenceGeneral;
+cpEfcSequenceGeneral::~cpEfcSequenceGeneral() {
+}
+
+const MtDTI& cpEfcSequenceGeneral::getDTI() const {
+    return cpEfcSequenceGeneral::DTI;
 }
 

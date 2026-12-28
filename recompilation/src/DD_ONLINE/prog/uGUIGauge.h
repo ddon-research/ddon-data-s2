@@ -381,6 +381,38 @@ inline uGUIGauge::cGaugeInfo::StatusInfo::StatusInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIGauge::Aura* uGUIGauge::getUnusedAura(uGUIGauge::AuraGroup auraGroup) {
+    Aura* aura = nullptr;
+    Aura& a = mAuras[auraGroup];
+    if (a.mAuraType == AuraTypeInvalid) {
+        aura = &a;
+    }
+    return aura;
+}
+
+inline void uGUIGauge::initMemberGauge(u32 gaugeId) {
+    setInstanceVisible(mGaugePtrs[gaugeId].mpInst, false);
+    setInstanceExecute(mGaugePtrs[gaugeId].mpInst, false);
+}
+
+inline uGUIGauge::cGaugeInfo* uGUIGauge::setGauge(u32 gaugeId, s32 memberIndex) {
+    cGaugeInfo& gauge_info = mTblGaugeInfo[gaugeId];
+    gauge_info.initGaugeInfo();
+    gauge_info.mEnable = true;
+    gauge_info.mUpdate = true;
+    gauge_info.mUpdateEnd = false;
+    gauge_info.mMemberIndex = memberIndex;
+    return &gauge_info;
+}
+
+inline void uGUIGauge::setMemberGaugePosition(cGUIInstNull* instGauge, f32 moveFrame) {
+    if (instGauge && mpINST_move && mpOBJ_move_Null) {
+        mpINST_move->setCurrentFrame(moveFrame, true);
+        const f32 x = mPartyMengerGaugeInstX + mpOBJ_move_Null->getPosition().x;
+        instGauge->setPositionX(x);
+    }
+}
+
 inline uGUIGauge::cGaugeInfo::cGaugeInfo() {
     mEnable = false;
     mUpdate = false;

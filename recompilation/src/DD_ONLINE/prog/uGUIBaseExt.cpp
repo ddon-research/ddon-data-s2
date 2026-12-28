@@ -25,12 +25,58 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIBaseExt::getDTI() const {
-    return uGUIBaseExt::DTI;
+inline uGUIBaseExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBaseExt::MyDTI uGUIBaseExt::DTI("uGUIBaseExt", &::uGUIBase::DTI, 2304ul, 0u, 1u);
+
+inline uGUIBaseExtHud::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBaseExtHud::MyDTI uGUIBaseExtHud::DTI("uGUIBaseExtHud", &::uGUIBaseExt::DTI, 2320ul, 0u, 1u);
+
+inline uGUIBaseExtWindow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBaseExtWindow::MyDTI uGUIBaseExtWindow::DTI("uGUIBaseExtWindow", &::uGUIBaseExt::DTI, 2304ul, 0u, 1u);
+
+MtObject* uGUIBaseExt::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 uGUIBaseExt::~uGUIBaseExt() {
     releaseResources();
+}
+
+void uGUIBaseExt::releaseResources() {
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    releaseGMD();
+    if (mResources.size() != 0) {
+        u32 v0_0 = mResources.size();
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mResources.getBuffer()[static_cast<int>(i0_3)] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                static_cast<cResource*>(mResources.getBuffer()[static_cast<int>(i0_3)])->release();
+                mResources.getBuffer()[static_cast<int>(i0_3)] = nullptr;
+                v1_0 = mResources.size();
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mResources.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mResources.mpArray));
+    }
+    mResources.mpArray = nullptr;
+    mResources.mBufsiz = 0;
+    mResources.mLength = 0;
 }
 
 void uGUIBaseExt::setAutoShow(bool isAutoShow) {
@@ -67,9 +113,15 @@ bool uGUIBaseExt::show() {
     }
 }
 
-__attribute__((weak)) bool uGUIBaseExt::hide() {
-    DDON_STUB("uGUIBaseExt::hide")
-    return {};
+bool uGUIBaseExt::hide() {
+    bool is_hide = isHide();
+    if (!is_hide) {
+        if (isAttachedResource()) {
+            setUpdateMode(UPDATE_MODE_HIDE);
+            is_hide = true;
+        }
+    }
+    return is_hide;
 }
 
 void uGUIBaseExt::pauseInput(bool isPauseInput) {
@@ -277,6 +329,17 @@ void uGUIBaseExt::setup() {
     }
 }
 
+void uGUIBaseExt::updateMain() {
+    if (mUpdateMode == UPDATE_MODE_HIDE) {
+        onUpdateHide();
+    } else if (mUpdateMode == UPDATE_MODE_SHOW) {
+        onUpdateShow();
+    }
+    onAfterUpdate();
+    const bool is_draw = mUpdateMode != UPDATE_MODE_NONE && !mFlags.IsPauseDraw && isDrawable();
+    setDraw(is_draw);
+}
+
 void uGUIBaseExt::kill() {
     this->uGUIBase::kill();
     releaseResources();
@@ -321,61 +384,8 @@ void uGUIBaseExt::moveEvent() {
     onMoveEvent();
 }
 
-void uGUIBaseExt::releaseResources() {
-    if (mpGUIRes != nullptr) {
-        mpGUIRes->release();
-        mpGUIRes = nullptr;
-    }
-    releaseGMD();
-    if (mResources.size() != 0) {
-        u32 v0_0 = mResources.size();
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mResources.getBuffer()[static_cast<int>(i0_3)] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                static_cast<cResource*>(mResources.getBuffer()[static_cast<int>(i0_3)])->release();
-                mResources.getBuffer()[static_cast<int>(i0_3)] = nullptr;
-                v1_0 = mResources.size();
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mResources.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mResources.mpArray));
-    }
-    mResources.mpArray = nullptr;
-    mResources.mBufsiz = 0;
-    mResources.mLength = 0;
-}
-
-void uGUIBaseExt::updateMain() {
-    if (mUpdateMode == UPDATE_MODE_HIDE) {
-        onUpdateHide();
-    } else if (mUpdateMode == UPDATE_MODE_SHOW) {
-        onUpdateShow();
-    }
-    onAfterUpdate();
-    const bool is_draw = mUpdateMode != UPDATE_MODE_NONE && !mFlags.IsPauseDraw && isDrawable();
-    setDraw(is_draw);
-}
-
-inline uGUIBaseExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBaseExt::MyDTI uGUIBaseExt::DTI("uGUIBaseExt", &::uGUIBase::DTI, 2304ul, 0u, 1u);
-
-MtObject* uGUIBaseExt::MyDTI::newInstance() const {
+MtObject* uGUIBaseExtHud::MyDTI::newInstance() const {
     return nullptr;
-}
-
-const MtDTI& uGUIBaseExtHud::getDTI() const {
-    return uGUIBaseExtHud::DTI;
 }
 
 uGUIBaseExtHud::uGUIBaseExtHud() : uGUIBaseExt(0, false), mAlpha(0.0f), mIsDrawable(false) {
@@ -388,9 +398,10 @@ uGUIBaseExtHud::~uGUIBaseExtHud() {
 void uGUIBaseExtHud::onSetupAfterLoad() {
 }
 
-__attribute__((weak)) void uGUIBaseExtHud::onShow() {
-    DDON_STUB("uGUIBaseExtHud::onShow")
-    /* stub */
+void uGUIBaseExtHud::onShow() {
+    cGUIInstNull* const inst_null_design = getInstNullDesign();
+    cGUIUtility::setColorScale(inst_null_design, MtVector4(1.0f));
+    setVisibleState(true);
 }
 
 void uGUIBaseExtHud::onHide() {
@@ -439,16 +450,8 @@ void uGUIBaseExtHud::setupAfterLoad() {
     mIsDrawable = false;
 }
 
-inline uGUIBaseExtHud::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBaseExtHud::MyDTI uGUIBaseExtHud::DTI("uGUIBaseExtHud", &::uGUIBaseExt::DTI, 2320ul, 0u, 1u);
-
-MtObject* uGUIBaseExtHud::MyDTI::newInstance() const {
+MtObject* uGUIBaseExtWindow::MyDTI::newInstance() const {
     return nullptr;
-}
-
-const MtDTI& uGUIBaseExtWindow::getDTI() const {
-    return uGUIBaseExtWindow::DTI;
 }
 
 uGUIBaseExtWindow::uGUIBaseExtWindow(u32 initFlags, bool isChatSubMenu) : uGUIBaseExt(initFlags, isChatSubMenu) {
@@ -458,12 +461,16 @@ uGUIBaseExtWindow::uGUIBaseExtWindow(u32 initFlags, bool isChatSubMenu) : uGUIBa
 uGUIBaseExtWindow::~uGUIBaseExtWindow() {
 }
 
-inline uGUIBaseExtWindow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uGUIBaseExt::getDTI() const {
+    return uGUIBaseExt::DTI;
+}
 
-uGUIBaseExtWindow::MyDTI uGUIBaseExtWindow::DTI("uGUIBaseExtWindow", &::uGUIBaseExt::DTI, 2304ul, 0u, 1u);
+const MtDTI& uGUIBaseExtHud::getDTI() const {
+    return uGUIBaseExtHud::DTI;
+}
 
-MtObject* uGUIBaseExtWindow::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& uGUIBaseExtWindow::getDTI() const {
+    return uGUIBaseExtWindow::DTI;
 }
 
 template MtTypedArray<cResource>::~MtTypedArray();

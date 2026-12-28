@@ -69,8 +69,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uControlNpc::getDTI() const {
-    return uControlNpc::DTI;
+inline uControlNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uControlNpc::MyDTI uControlNpc::DTI("uControlNpc", &::uControl::DTI, 792ul, 0u, 0u);
+
+MtObject* uControlNpc::MyDTI::newInstance() const {
+    return new (16u) uControlNpc;
 }
 
 uControlNpc::~uControlNpc() {
@@ -85,6 +89,15 @@ void uControlNpc::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsDisableTouchAction", &mIsDisableTouchAction, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mIsEyeClose", &mIsEyeClose, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mIsInvincible", &mIsInvincible, 0u, 0u);
+}
+
+void uControlNpc::setNpcName(MT_CTSTR name) {
+    mNpcName = name;
+    uDDOModel* pModel = getObjModel();
+    if (pModel != nullptr && pModel->mIsNpc) {
+        uNpc* pNpc = static_cast<uNpc*>(pModel);
+        pNpc->setNpcName(mNpcName);
+    }
 }
 
 void uControlNpc::updatePtr() {
@@ -103,18 +116,180 @@ void uControlNpc::setup() {
     mIsSetup = true;
 }
 
-__attribute__((weak)) void uControlNpc::move() {
-    DDON_STUB("uControlNpc::move")
+void uControlNpc::setupNpcLedgerParam() {
+    const s32 npcId = getNpcId();
+    if (npcId == 9012) {
+        setNpcName(sNpcManager::getInstance()->getNpcName(npcId));
+        setClassName(sNpcManager::getInstance()->getNpcClassName(npcId));
+        return;
+    }
+    MtString error;
+    sNpcManager::getInstance()->setUTF8Msg(error, "未登録[No.%04d]", npcId);
+    setNpcName(error);
+    setClassName("");
+    setSex(0);
+    setJobId(1);
+    setFinger(0);
+    setVoiceType(0);
+    setUnitType(0);
+    setUnitTypeParam(0);
+    const rNpcLedgerList* pLedgerList = sNpcManager::getInstance()->getLedgerList();
+    if (pLedgerList == nullptr) {
+        return;
+    }
+    const rNpcLedgerList::cItem* pNpcInfo = pLedgerList->searchNpcInfo(npcId);
+    if (pNpcInfo == nullptr) {
+        return;
+    }
+    setNpcName(sNpcManager::getInstance()->getNpcName(npcId));
+    setClassName(sNpcManager::getInstance()->getNpcClassName(npcId));
+    if (pNpcInfo->getSex() == 2) {
+        mContextInterface.setSex(1);
+        setSex(1);
+    } else {
+        mContextInterface.setSex(0);
+        setSex(0);
+    }
+    if (pNpcInfo->getJobId() != 0 && pNpcInfo->getJobId() <= 10) {
+        mContextInterface.setJob(pNpcInfo->getJobId());
+        setJobId(pNpcInfo->getJobId());
+    } else {
+        mContextInterface.setJob(1);
+        setJobId(1);
+    }
+    if (mDisableLedgerFinger) {
+        setFinger(-1);
+    } else {
+        u8 finger = pNpcInfo->getFinger();
+        if (finger == 0) {
+            setFinger(-1);
+        } else {
+            setFinger(finger - 1);
+        }
+    }
+    setVoiceType(pNpcInfo->getVoiceType());
+    setUnitType(pNpcInfo->getUnitType());
+    setUnitTypeParam(pNpcInfo->getUnitTypeParam());
+    if (getUnitType() == 6) {
+        u32 idx = getUnitTypeParam();
+        mPawnId = sNpcManager::getInstance()->getNoraPawnId(idx);
+        if (mPawnId == static_cast<u32>(-1)) {
+            setForceDispOff(true);
+        }
+    } else if (getUnitType() == 18) {
+        u32 tmpPawnId = getClanMyPartnerPawn();
+        u32 myPawnSlotNo = -1;
+        if (tmpPawnId == 0) {
+            setForceDispOff(true);
+        } else {
+            cPawnListVec& pawnList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+            u32 pawnNum = pawnList.length();
+            for (u32 i = 0; i < pawnNum; i++) {
+                if (pawnList.at(i)->m_nPawnId == tmpPawnId) {
+                    myPawnSlotNo = pawnList.at(i)->m_unSlotNo;
+                    break;
+                }
+            }
+            setMyPawnSlotNo(myPawnSlotNo, true);
+        }
+    } else if (getUnitType() == 19) {
+        u32 idx = getUnitTypeParam();
+        u32 tmpPawnId = getClanMemberPartnerPawn(idx);
+        if (tmpPawnId == 0) {
+            setForceDispOff(true);
+        } else {
+            mPawnId = tmpPawnId;
+        }
+    }
+}
+
+void uControlNpc::move() {
+    uControl::move();
+    updateDispWeapon();
+    mPlDistCalcTimer -= sMain::getInstance()->getDeltaTime();
+    if (mPlDistCalcTimer <= 0.0f) {
+        uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPl != nullptr) {
+            mPlDistance = (getNetPos() - pPl->getPos()).length();
+        }
+        mPlDistCalcTimer = mPlDistCalcTime;
+    }
+    checkMasterChange();
+    if (mpModel != nullptr && mpModel->isEnable()) {
+        uCharacter* pChara = static_cast<uCharacter*>(mpModel);
+        cpScrCollision* pScrCollision = pChara->getScrCollisionPtr();
+        if (pScrCollision != nullptr) {
+            bool isFallCtrl = true;
+            if (isAttend()) {
+                isFallCtrl = false;
+            }
+            if (pChara->isNpc()) {
+                uNpc* pNpc = static_cast<uNpc*>(pChara);
+                if (pNpc->isBattleModel()) {
+                    isFallCtrl = false;
+                }
+            }
+            if (isFallCtrl) {
+                if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isSplitSbc(getNetPos())) {
+                    pScrCollision->setEnableFall(true);
+                } else {
+                    pScrCollision->setEnableFall(false);
+                }
+            }
+        }
+    }
+}
+
+void uControlNpc::updateDispWeapon() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    cpEquip* pEquipCp = mpModel->mpEquip;
+    if (pEquipCp == nullptr) {
+        return;
+    }
+    struct {
+        u32 wepType;
+        bool isDisp;
+    } wepParam[] = {
+        {0, mIsDispWepMain},
+        {2, mIsDispWepMain},
+        {1, mIsDispWepSub},
+        {3, mIsDispWepSub},
+    };
+    const u32 wepParamNum = sizeof(wepParam) / sizeof(wepParam[0]);
+    for (u32 i = 0; i < wepParamNum; i++) {
+        uWeapon* pWeapon = pEquipCp->getWeapon(wepParam[i].wepType);
+        if (pWeapon == nullptr) {
+            continue;
+        }
+        pWeapon->offDDOModelFlag(2);
+        if (!mpModel->isDDOModelFlag(1)) {
+            pWeapon->offDDOModelFlag(1);
+            continue;
+        }
+        if (wepParam[i].isDisp != pWeapon->isDDOModelFlag(1)) {
+            if (wepParam[i].isDisp) {
+                pWeapon->onDDOModelFlag(1);
+            } else {
+                pWeapon->offDDOModelFlag(1);
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void uControlNpc::checkMasterChange() {
+    DDON_STUB("uControlNpc::checkMasterChange")
+    /* stub */
+}
+
+__attribute__((weak)) void uControlNpc::setEquipInfo() {
+    DDON_STUB("uControlNpc::setEquipInfo")
     /* stub */
 }
 
 void uControlNpc::setOwner(uDDOModel* pOwner) {
     mpModel = pOwner;
-}
-
-__attribute__((weak)) s32 uControlNpc::getNpcId() {
-    DDON_STUB("uControlNpc::getNpcId")
-    return {};
 }
 
 MT_CTSTR uControlNpc::getName() {
@@ -169,22 +344,15 @@ MT_CTSTR uControlNpc::getClassName() {
     }
 }
 
-void uControlNpc::setNpcName(MT_CTSTR name) {
-    mNpcName = name;
-    uDDOModel* pModel = getObjModel();
-    if (pModel != nullptr && pModel->mIsNpc) {
-        uNpc* pNpc = static_cast<uNpc*>(pModel);
-        pNpc->setNpcName(mNpcName);
+bool uControlNpc::isCharaData() {
+    if (mPawnId == 0xFFFFFFFFu) {
+        if (mMyPawnSlotNo == 0xFFFFFFFFu) {
+            if ((mRentalPawnSlotNo == 0xFFFFFFFFu) && (mUnitType != 6)) {
+                return true;
+            }
+        }
     }
-}
-
-__attribute__((weak)) void uControlNpc::setJobParam() {
-    DDON_STUB("uControlNpc::setJobParam")
-    /* stub */
-}
-
-void uControlNpc::setInvincible(bool IsInvincible) {
-    mIsInvincible = IsInvincible;
+    return mIsPawnData;
 }
 
 void uControlNpc::setPawnId(u32 pawnId, bool equip) {
@@ -246,25 +414,71 @@ void uControlNpc::setRentalPawnSlotNo(u32 slotNo, bool equip) {
     }
 }
 
-bool uControlNpc::isCharaData() {
-    if (mPawnId == 0xFFFFFFFFu) {
-        if (mMyPawnSlotNo == 0xFFFFFFFFu) {
-            if ((mRentalPawnSlotNo == 0xFFFFFFFFu) && (mUnitType != 6)) {
-                return true;
-            }
-        }
-    }
-    return mIsPawnData;
-}
-
-__attribute__((weak)) void uControlNpc::setEquipInfo() {
-    DDON_STUB("uControlNpc::setEquipInfo")
-    /* stub */
-}
-
 __attribute__((weak)) void uControlNpc::moveGetPawnData() {
     DDON_STUB("uControlNpc::moveGetPawnData")
     /* stub */
+}
+
+void uControlNpc::setJobParam() {
+    nJobParam::cJobInfo jobInfo;
+    u32 hp = 0;
+    sNpcManager::getInstance()->calcJobParam(mJobId, mJobLv, jobInfo, hp, this, mIsUseJobParamEx);
+    cContextInstHm* pConHm = static_cast<cContextInstHm*>(getContextInst());
+    if (pConHm) {
+        cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(pConHm);
+        if (pPlInfo) {
+            nJobParam::cHumanBaseInfo base;
+            f32 currentHp;
+            if (isCommunicate() && (pConHm->mIsValid & cContextInstance::ATTR_CREATE)) {
+                currentHp = cContextInterface::getHp(pConHm, nullptr, 0);
+            } else {
+                currentHp = hp;
+            }
+            base.setHP(currentHp);
+            base.setMaxHP(hp);
+            base.setFinalMaxHP(hp);
+            base.setStamina(1000.0f);
+            base.setMaxStamina(1000.0f);
+            base.setFinalMaxStamina(1000.0f);
+            base.setLostPower(120);
+            base.setAbilityCapacity(10);
+            base.setAbilityCapaLv(1);
+            base.setLostNum(3);
+            base.setMaxLostNum(3);
+            pPlInfo->setBaseInfo(base);
+            pPlInfo->setJobInfo(mJobId, jobInfo);
+            if (mThinkIndex) {
+                cNpcCustomSkill* pCustom = sNpcManager::getInstance()->getNpcCustomSkill(mThinkIndex);
+                if (pCustom) {
+                    if (pCustom->mCustomSkill1 != nHuman::CUSTOM_SKILL_ID_NONE) {
+                        pPlInfo->setCustomSkillPalletR(static_cast<nHuman::CUSTOM_SKILL_ENUM>(pCustom->mCustomSkill1), nHuman::CUSTOM_SKILL_PALLET_1, nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+                        pPlInfo->setCustomSkillLvJob(static_cast<nHuman::JOB_ENUM>(mJobId), static_cast<nHuman::CUSTOM_SKILL_ENUM>(pCustom->mCustomSkill1), static_cast<nHuman::HM_SKILL_LV>(pCustom->mCustomSkillLv1));
+                    }
+                    if (pCustom->mCustomSkill2 != nHuman::CUSTOM_SKILL_ID_NONE) {
+                        pPlInfo->setCustomSkillPalletR(static_cast<nHuman::CUSTOM_SKILL_ENUM>(pCustom->mCustomSkill2), nHuman::CUSTOM_SKILL_PALLET_2, nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+                        pPlInfo->setCustomSkillLvJob(static_cast<nHuman::JOB_ENUM>(mJobId), static_cast<nHuman::CUSTOM_SKILL_ENUM>(pCustom->mCustomSkill2), static_cast<nHuman::HM_SKILL_LV>(pCustom->mCustomSkillLv2));
+                    }
+                    if (pCustom->mCustomSkill3 != nHuman::CUSTOM_SKILL_ID_NONE) {
+                        pPlInfo->setCustomSkillPalletL(static_cast<nHuman::CUSTOM_SKILL_ENUM>(pCustom->mCustomSkill3), nHuman::CUSTOM_SKILL_PALLET_1, nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+                        pPlInfo->setCustomSkillLvJob(static_cast<nHuman::JOB_ENUM>(mJobId), static_cast<nHuman::CUSTOM_SKILL_ENUM>(pCustom->mCustomSkill3), static_cast<nHuman::HM_SKILL_LV>(pCustom->mCustomSkillLv3));
+                    }
+                    if (pCustom->mCustomSkill4 != nHuman::CUSTOM_SKILL_ID_NONE) {
+                        pPlInfo->setCustomSkillPalletL(static_cast<nHuman::CUSTOM_SKILL_ENUM>(pCustom->mCustomSkill4), nHuman::CUSTOM_SKILL_PALLET_2, nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+                        pPlInfo->setCustomSkillLvJob(static_cast<nHuman::JOB_ENUM>(mJobId), static_cast<nHuman::CUSTOM_SKILL_ENUM>(pCustom->mCustomSkill4), static_cast<nHuman::HM_SKILL_LV>(pCustom->mCustomSkillLv4));
+                    }
+                    if (pCustom->mNormalSkillBit & 2) {
+                        pPlInfo->setNormalSkillLvJob(static_cast<nHuman::JOB_ENUM>(mJobId), nHuman::GROW_NORMAL_SKILL_ID_01, nHuman::HM_SKILL_LV_01);
+                    }
+                    if (pCustom->mNormalSkillBit & 4) {
+                        pPlInfo->setNormalSkillLvJob(static_cast<nHuman::JOB_ENUM>(mJobId), nHuman::GROW_NORMAL_SKILL_ID_02, nHuman::HM_SKILL_LV_01);
+                    }
+                    if (pCustom->mNormalSkillBit & 8) {
+                        pPlInfo->setNormalSkillLvJob(static_cast<nHuman::JOB_ENUM>(mJobId), nHuman::GROW_NORMAL_SKILL_ID_03, nHuman::HM_SKILL_LV_01);
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uControlNpc::setHumanData(u32 type, u32 index) {
@@ -315,46 +529,9 @@ void uControlNpc::setHumanData(u32 type, u32 index) {
     mIsEditData = true;
 }
 
-void uControlNpc::setAttend(bool IsAttend) {
-    mIsAttend = IsAttend;
-    if (mpModel != nullptr) {
-        if (mpModel->mIsNpc) {
-            if (IsAttend) {
-                static_cast<uNpc*>(mpModel)->setCheckedCollisionBtl();
-            } else {
-                static_cast<uNpc*>(mpModel)->setCheckedCollisionNml();
-            }
-            if (mIsAttend) {
-                mIsInvincible = false;
-            }
-        } else {
-            if (IsAttend) {
-                mIsInvincible = false;
-            }
-        }
-    } else {
-        if (IsAttend) {
-            mIsInvincible = false;
-        }
-    }
-}
-
-bool uControlNpc::isDisableTouchAction() {
-    if (!mIsDisableTouchAction) {
-        return isFadeOut();
-    } else {
-        return true;
-    }
-}
-
 u32 uControlNpc::getFunctionType(u32 Idx) {
     sNpcManager* t0 = sNpcManager::getInstance();
     return t0->getFunctionId(static_cast<u32>(getNpcId()), Idx);
-}
-
-__attribute__((weak)) void uControlNpc::checkMasterChange() {
-    DDON_STUB("uControlNpc::checkMasterChange")
-    /* stub */
 }
 
 bool uControlNpc::isUseMotionListLight() {
@@ -384,54 +561,50 @@ bool uControlNpc::isArcLoadFinish() {
     return this->uControl::isArcLoadFinish();
 }
 
-void uControlNpc::updateDispWeapon() {
-    if (mpModel == nullptr) {
-        return;
-    }
-    cpEquip* pEquipCp = mpModel->mpEquip;
-    if (pEquipCp == nullptr) {
-        return;
-    }
-    struct {
-        u32 wepType;
-        bool isDisp;
-    } wepParam[] = {
-        {0, mIsDispWepMain},
-        {2, mIsDispWepMain},
-        {1, mIsDispWepSub},
-        {3, mIsDispWepSub},
-    };
-    const u32 wepParamNum = sizeof(wepParam) / sizeof(wepParam[0]);
-    for (u32 i = 0; i < wepParamNum; i++) {
-        uWeapon* pWeapon = pEquipCp->getWeapon(wepParam[i].wepType);
-        if (pWeapon == nullptr) {
-            continue;
-        }
-        pWeapon->offDDOModelFlag(2);
-        if (!mpModel->isDDOModelFlag(1)) {
-            pWeapon->offDDOModelFlag(1);
-            continue;
-        }
-        if (wepParam[i].isDisp != pWeapon->isDDOModelFlag(1)) {
-            if (wepParam[i].isDisp) {
-                pWeapon->onDDOModelFlag(1);
+void uControlNpc::setAttend(bool IsAttend) {
+    mIsAttend = IsAttend;
+    if (mpModel != nullptr) {
+        if (mpModel->mIsNpc) {
+            if (IsAttend) {
+                static_cast<uNpc*>(mpModel)->setCheckedCollisionBtl();
             } else {
-                pWeapon->offDDOModelFlag(1);
+                static_cast<uNpc*>(mpModel)->setCheckedCollisionNml();
+            }
+            if (mIsAttend) {
+                mIsInvincible = false;
+            }
+        } else {
+            if (IsAttend) {
+                mIsInvincible = false;
             }
         }
+    } else {
+        if (IsAttend) {
+            mIsInvincible = false;
+        }
     }
 }
 
-__attribute__((weak)) void uControlNpc::setupNpcLedgerParam() {
-    DDON_STUB("uControlNpc::setupNpcLedgerParam")
-    /* stub */
+void uControlNpc::setInvincible(bool IsInvincible) {
+    mIsInvincible = IsInvincible;
 }
 
-inline uControlNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+s32 uControlNpc::getNpcId() {
+    if (sNpcManager::getInstance()->getNpcUnitType(uControl::getNpcId()) == 17) {
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanBaseInfoRef().ConciergeInfo().m_unNpcId;
+    }
+    return uControl::getNpcId();
+}
 
-uControlNpc::MyDTI uControlNpc::DTI("uControlNpc", &::uControl::DTI, 792ul, 0u, 0u);
+bool uControlNpc::isDisableTouchAction() {
+    if (!mIsDisableTouchAction) {
+        return isFadeOut();
+    } else {
+        return true;
+    }
+}
 
-MtObject* uControlNpc::MyDTI::newInstance() const {
-    return new (16u) uControlNpc;
+const MtDTI& uControlNpc::getDTI() const {
+    return uControlNpc::DTI;
 }
 

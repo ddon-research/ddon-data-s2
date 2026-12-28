@@ -18,11 +18,16 @@
 #define DDON_STUB(name)
 #endif
 
-void uScrollCollisionSbc::usage() {
+inline uScrollCollisionSbc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uScrollCollisionSbc::MyDTI uScrollCollisionSbc::DTI("uScrollCollisionSbc", &::uScrollCollision::DTI, 256ul, 0u, 0u);
+
+MtObject* uScrollCollisionSbc::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(uScrollCollisionSbc::DTI)->memAlloc(sizeof(uScrollCollisionSbc), 16u, uScrollCollisionSbc::DTI.getID())) uScrollCollisionSbc;
 }
 
-const MtDTI& uScrollCollisionSbc::getDTI() const {
-    return uScrollCollisionSbc::DTI;
+void uScrollCollisionSbc::usage() {
 }
 
 uScrollCollisionSbc::~uScrollCollisionSbc() {
@@ -39,9 +44,197 @@ uScrollCollisionSbc::~uScrollCollisionSbc() {
     mpRSbc = nullptr;
 }
 
-__attribute__((weak)) void uScrollCollisionSbc::createProperty(MtPropertyList& s) {
-    DDON_STUB("uScrollCollisionSbc::createProperty")
-    /* stub */
+void uScrollCollisionSbc::createProperty(MtPropertyList& s) {
+    cUnit::createProperty(s);
+    
+    s << MtProperty(this, MtProperty::TYPE_CLASSREF, "Owner", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::getRegistOwner), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::registOwner), MtProperty::ATTR_NOINSTANCE | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, "Resource(rCollision)", "resource", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::getRegistResource), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::registResourceForUI), 0, nullptr, nullptr);
+    s << MtProperty(this, "SbcHandle", &mSbcHandle, MtProperty::ATTR_READONLY | MtProperty::ATTR_NOSERIALIZE, 0);
+    s << MtProperty(this, MtProperty::TYPE_U32, "SbcType", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::getSbcType), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::setSbcType), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "SbcGroup", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::getSbcGroupByBit), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::setSbcGroupByBit), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "ConnectEnable", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::isRegistConnectJoint), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::setDummyBool), MtProperty::ATTR_READONLY | MtProperty::ATTR_NOSERIALIZE | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    
+    s << MtProperty(this, "Connect ON", static_cast<MT_MFUNC>(&uScrollCollisionSbc::startConnectJointForUI), 0);
+    s << MtProperty(this, "Connect OFF", static_cast<MT_MFUNC>(&uScrollCollisionSbc::unregistConnectJoint), 0);
+    
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "UseJointNo(Flag)", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::isRegistConnectJointByNo), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::registConnectJointByNoForUI), MtProperty::ATTR_NOSERIALIZE | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "UseJointIndex(Flag)", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::isRegistConnectJointByIndex), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::registConnectJointByIndexForUI), MtProperty::ATTR_NOSERIALIZE | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    
+    s << MtProperty(this, "UseJointNo", &mConnectModelJointNo, MtProperty::ATTR_NOSERIALIZE, 0);
+    s << MtProperty(this, "JointIndex", &mConnectModelJointIndex, MtProperty::ATTR_NOSERIALIZE, 0);
+    
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "UseJointWorldMatrix", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::isUseWorldMatrix), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::setUseWorldMatrix), MtProperty::ATTR_NOSERIALIZE | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    
+    s << MtProperty(this, "EraseWorldMatrixScale", &mFlgUseWorldMatrixEraseScale, 0, 0);
+    
+    s << MtProperty(this, "OffsetMode", &mConnectOffsetMode, 0, 0);
+    s << MtProperty(this, "Offset", &mConnectOffset, 0, 0);
+    
+    s << MtProperty(this, "LimitMode", &mMoveTargetLimitMode, 0, 0);
+    s << MtProperty(this, "TargetPartsIndex", &mMoveTargetPartsIndex, 0, 0);
+    s << MtProperty(this, "TargetPartsID", &mMoveTargetPartsID, 0, 0);
+    
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "OwnerMoveSyncEnable", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::isEnableActiveLink), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::setEnableActiveLink), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Sbc Active", reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::isSbcActive), reinterpret_cast<MT_MFUNC>(&uScrollCollisionSbc::setSbcActiveForUI), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    
+    s << MtProperty(this, "mFlgNextForceUpdate", &mFlgNextForceUpdate, MtProperty::ATTR_READONLY | MtProperty::ATTR_NOSERIALIZE, 0);
+    s << MtProperty(this, "mFlgNextForceResetset", &mFlgNextForceResetset, MtProperty::ATTR_READONLY | MtProperty::ATTR_NOSERIALIZE, 0);
+    
+    s << MtProperty(this, "Move", &mFlgBeforeOwnerMove, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "Pos", &mBeforeOwnerPos, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "Qt", &mBeforeOwnerQt, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "WMat", &mBeforeOwnerWorldMatrix, MtProperty::ATTR_READONLY, 0);
+    
+    s << MtProperty(this, "ConnectModelJoint(IO)", &mFlgConnectModelJoint, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "ConnectModelJointIndex(IO)", &mFlgConnectModelJointIndex, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "UseJointIndex(IO)", &mConnectModelJointIndex, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "ConnectJointNo(IO)", &mFlgConnectModelJoint, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "UseJointNo(IO)", &mConnectModelJointNo, MtProperty::ATTR_READONLY, 0);
+}
+
+uModel* uScrollCollisionSbc::getRegistOwner() {
+    return mpOwner;
+}
+
+void uScrollCollisionSbc::registOwner(uModel* pOwner) {
+    if (mpOwner == pOwner) {
+        return;
+    }
+    mpOwner = pOwner;
+    mFlgBeforeOwnerMove = false;
+    if (pOwner == nullptr) {
+        return;
+    }
+    if (pOwner->getMoveLine() != 127 && pOwner->getMoveLine() >= getMoveLine()) {
+        mpOwner = nullptr;
+        return;
+    }
+    mFlgEnableOwner = true;
+    mBeforeOwnerPos = getConnectPos();
+    mBeforeOwnerQt = getConnectQuat();
+    sCollision::getInstance()->setSbcOwnerFromHandle(mpOwner, mSbcHandle);
+}
+
+rCollision* uScrollCollisionSbc::getRegistResource() {
+    return mpRSbc;
+}
+
+void uScrollCollisionSbc::registResourceForUI(rCollision* pRSbc) {
+    u32 RegistType = 0xFFFFFFFFu;
+    u8 RegistGroup = 0;
+    if (mSbcHandle != sCollision::INVALID_HANDLE && sCollision::mpInstance->getSbc(mSbcHandle) != nullptr) {
+        if (sCollision::mpInstance->getResourceFromHandle(mSbcHandle) == pRSbc) {
+            mpRSbc = pRSbc;
+            if (pRSbc != nullptr) {
+                pRSbc->addRef();
+            }
+            return;
+        }
+        RegistType = sCollision::mpInstance->getSbcTypeFromHandle(mSbcHandle);
+        RegistGroup = sCollision::mpInstance->getSbcGroupByIndexFromHandle(mSbcHandle);
+    }
+    unregistResource();
+    if (pRSbc != nullptr) {
+        mSbcHandle = sCollision::mpInstance->registResource(pRSbc, RegistType, RegistGroup, true, false);
+        mpRSbc = pRSbc;
+        pRSbc->addRef();
+    }
+}
+
+u32 uScrollCollisionSbc::getSbcType() {
+    return (sCollision::mpInstance)->sCollision::getType(mSbcHandle);
+}
+
+void uScrollCollisionSbc::setSbcType(u32 NewSbcType) {
+    (sCollision::mpInstance)->sCollision::setType(mSbcHandle, NewSbcType);
+}
+
+u32 uScrollCollisionSbc::getSbcGroupByBit() {
+    return (sCollision::mpInstance)->sCollision::getSbcGroupByBitFromHandle(mSbcHandle);
+}
+
+void uScrollCollisionSbc::setSbcGroupByBit(u32 NewScrollGroupBit) {
+    (sCollision::mpInstance)->sCollision::setSbcGroupByBitFromHandle(NewScrollGroupBit, mSbcHandle);
+}
+
+bool uScrollCollisionSbc::isRegistConnectJoint() {
+    return mFlgConnectModelJoint;
+}
+
+void uScrollCollisionSbc::setDummyBool(bool FlgSet) {
+}
+
+void uScrollCollisionSbc::startConnectJointForUI() {
+    mFlgConnectModelJoint = true;
+    mFlgConnectModelJointIndex = false;
+    mConnectModelJointIndex = 0;
+    mFlgConnectModelJointNo = true;
+    mConnectModelJointNo = 0;
+}
+
+void uScrollCollisionSbc::unregistConnectJoint() {
+    mFlgConnectModelJoint = false;
+    mFlgConnectModelJointIndex = false;
+    mConnectModelJointIndex = 0;
+    mFlgConnectModelJointNo = false;
+    mConnectModelJointNo = 0;
+}
+
+bool uScrollCollisionSbc::isRegistConnectJointByNo() {
+    return mFlgConnectModelJointNo;
+}
+
+void uScrollCollisionSbc::registConnectJointByNoForUI(bool FlgRegist) {
+    if (FlgRegist) {
+        mFlgConnectModelJoint = true;
+        mFlgConnectModelJointIndex = false;
+        mConnectModelJointIndex = 0;
+        mFlgConnectModelJointNo = true;
+    } else {
+        mFlgConnectModelJoint = false;
+        mFlgConnectModelJointIndex = false;
+        mConnectModelJointIndex = 0;
+        mFlgConnectModelJointNo = false;
+        mConnectModelJointNo = 0;
+    }
+}
+
+bool uScrollCollisionSbc::isRegistConnectJointByIndex() {
+    return mFlgConnectModelJointIndex;
+}
+
+void uScrollCollisionSbc::registConnectJointByIndexForUI(bool FlgRegist) {
+    if (FlgRegist) {
+        mFlgConnectModelJoint = true;
+        mFlgConnectModelJointIndex = true;
+    } else {
+        mFlgConnectModelJoint = false;
+        mFlgConnectModelJointIndex = false;
+        mConnectModelJointIndex = 0;
+    }
+    mFlgConnectModelJointNo = false;
+    mConnectModelJointNo = 0;
+}
+
+static auto ddon_emit_0x01bbd520 __attribute__((used)) = &uScrollCollisionSbc::isUseWorldMatrix;
+
+static auto ddon_emit_0x01bbd530 __attribute__((used)) = &uScrollCollisionSbc::setUseWorldMatrix;
+
+bool uScrollCollisionSbc::isEnableActiveLink() const {
+    return mFlgEnableActiveLink;
+}
+
+void uScrollCollisionSbc::setEnableActiveLink(bool flag) {
+    mFlgEnableActiveLink = flag;
+}
+
+bool uScrollCollisionSbc::isSbcActive() const {
+    return (sCollision::mpInstance)->sCollision::isSbcActiveFromHandle(mSbcHandle);
+}
+
+void uScrollCollisionSbc::setSbcActiveForUI(bool flag) {
+    setSbcActive(flag);
 }
 
 void uScrollCollisionSbc::setup() {
@@ -109,122 +302,6 @@ void uScrollCollisionSbc::moveAfter() {
 void uScrollCollisionSbc::draw(cDraw* pDraw) {
 }
 
-rCollision* uScrollCollisionSbc::getRegistResource() {
-    return mpRSbc;
-}
-
-u32 uScrollCollisionSbc::getSbcType() {
-    return (sCollision::mpInstance)->sCollision::getType(mSbcHandle);
-}
-
-void uScrollCollisionSbc::setSbcType(u32 NewSbcType) {
-    (sCollision::mpInstance)->sCollision::setType(mSbcHandle, NewSbcType);
-}
-
-u32 uScrollCollisionSbc::getSbcGroupByBit() {
-    return (sCollision::mpInstance)->sCollision::getSbcGroupByBitFromHandle(mSbcHandle);
-}
-
-void uScrollCollisionSbc::setSbcGroupByBit(u32 NewScrollGroupBit) {
-    (sCollision::mpInstance)->sCollision::setSbcGroupByBitFromHandle(NewScrollGroupBit, mSbcHandle);
-}
-
-void uScrollCollisionSbc::registOwner(uModel* pOwner) {
-    if (mpOwner == pOwner) {
-        return;
-    }
-    mpOwner = pOwner;
-    mFlgBeforeOwnerMove = false;
-    if (pOwner == nullptr) {
-        return;
-    }
-    if (pOwner->getMoveLine() != 127 && pOwner->getMoveLine() >= getMoveLine()) {
-        mpOwner = nullptr;
-        return;
-    }
-    mFlgEnableOwner = true;
-    mBeforeOwnerPos = getConnectPos();
-    mBeforeOwnerQt = getConnectQuat();
-    sCollision::getInstance()->setSbcOwnerFromHandle(mpOwner, mSbcHandle);
-}
-
-uModel* uScrollCollisionSbc::getRegistOwner() {
-    return mpOwner;
-}
-
-bool uScrollCollisionSbc::isEnableActiveLink() const {
-    return mFlgEnableActiveLink;
-}
-
-void uScrollCollisionSbc::setEnableActiveLink(bool flag) {
-    mFlgEnableActiveLink = flag;
-}
-
-bool uScrollCollisionSbc::isSbcActive() const {
-    return (sCollision::mpInstance)->sCollision::isSbcActiveFromHandle(mSbcHandle);
-}
-
-bool uScrollCollisionSbc::setSbcActive(bool flag) {
-    if (mSbcHandle == sCollision::INVALID_HANDLE) {
-        return false;
-    }
-    if (mFlgEnableActiveLink) {
-        return false;
-    }
-    if (sCollision::getInstance()->isSbcActiveFromHandle(mSbcHandle) != flag) {
-        switch (mMoveTargetLimitMode) {
-            case MODE_ALL:
-                sCollision::getInstance()->setSbcActiveFromHandle(flag, mSbcHandle);
-                break;
-            case MODE_TARGET_PARTS_INDEX_ONLY:
-                sCollision::getInstance()->setPartsActiveByIndex(mSbcHandle, mMoveTargetPartsIndex, flag);
-                break;
-            case MODE_TARGET_PARTS_ID_ONLY:
-                sCollision::getInstance()->setPartsActive(mSbcHandle, mMoveTargetPartsID, flag);
-                break;
-        }
-        if (flag) {
-            mFlgNextForceUpdate = true;
-            mFlgNextForceResetset = true;
-        }
-    }
-    return true;
-}
-
-bool uScrollCollisionSbc::isRegistConnectJointByIndex() {
-    return mFlgConnectModelJointIndex;
-}
-
-bool uScrollCollisionSbc::isRegistConnectJointByNo() {
-    return mFlgConnectModelJointNo;
-}
-
-void uScrollCollisionSbc::unregistConnectJoint() {
-    mFlgConnectModelJoint = false;
-    mFlgConnectModelJointIndex = false;
-    mConnectModelJointIndex = 0;
-    mFlgConnectModelJointNo = false;
-    mConnectModelJointNo = 0;
-}
-
-bool uScrollCollisionSbc::isRegistConnectJoint() {
-    return mFlgConnectModelJoint;
-}
-
-static auto ddon_emit_0x01bbd520 __attribute__((used)) = &uScrollCollisionSbc::isUseWorldMatrix;
-
-static auto ddon_emit_0x01bbd530 __attribute__((used)) = &uScrollCollisionSbc::setUseWorldMatrix;
-
-__attribute__((weak)) void uScrollCollisionSbc::moveConnectDefault() {
-    DDON_STUB("uScrollCollisionSbc::moveConnectDefault")
-    /* stub */
-}
-
-__attribute__((weak)) void uScrollCollisionSbc::moveConnectWorldMatrix() {
-    DDON_STUB("uScrollCollisionSbc::moveConnectWorldMatrix")
-    /* stub */
-}
-
 MtVector3 uScrollCollisionSbc::getConnectPos() {
     if (mpOwner == nullptr) {
         return MtVector3::Zero;
@@ -256,83 +333,93 @@ MtVector3 uScrollCollisionSbc::getConnectPos() {
     return ReturnPos;
 }
 
-__attribute__((weak)) MtMatrix uScrollCollisionSbc::getConnectWorldMatrix() {
-    DDON_STUB("uScrollCollisionSbc::getConnectWorldMatrix")
-    __builtin_unreachable();
-}
-
-void uScrollCollisionSbc::startConnectJointForUI() {
-    mFlgConnectModelJoint = true;
-    mFlgConnectModelJointIndex = false;
-    mConnectModelJointIndex = 0;
-    mFlgConnectModelJointNo = true;
-    mConnectModelJointNo = 0;
-}
-
-void uScrollCollisionSbc::registConnectJointByIndexForUI(bool FlgRegist) {
-    if (FlgRegist) {
-        mFlgConnectModelJoint = true;
-        mFlgConnectModelJointIndex = true;
-    } else {
-        mFlgConnectModelJoint = false;
-        mFlgConnectModelJointIndex = false;
-        mConnectModelJointIndex = 0;
+bool uScrollCollisionSbc::setSbcActive(bool flag) {
+    if (mSbcHandle == sCollision::INVALID_HANDLE) {
+        return false;
     }
-    mFlgConnectModelJointNo = false;
-    mConnectModelJointNo = 0;
-}
-
-void uScrollCollisionSbc::registConnectJointByNoForUI(bool FlgRegist) {
-    if (FlgRegist) {
-        mFlgConnectModelJoint = true;
-        mFlgConnectModelJointIndex = false;
-        mConnectModelJointIndex = 0;
-        mFlgConnectModelJointNo = true;
-    } else {
-        mFlgConnectModelJoint = false;
-        mFlgConnectModelJointIndex = false;
-        mConnectModelJointIndex = 0;
-        mFlgConnectModelJointNo = false;
-        mConnectModelJointNo = 0;
+    if (mFlgEnableActiveLink) {
+        return false;
     }
-}
-
-void uScrollCollisionSbc::setSbcActiveForUI(bool flag) {
-    setSbcActive(flag);
-}
-
-void uScrollCollisionSbc::registResourceForUI(rCollision* pRSbc) {
-    u32 RegistType = 0xFFFFFFFFu;
-    u8 RegistGroup = 0;
-    if (mSbcHandle != sCollision::INVALID_HANDLE && sCollision::mpInstance->getSbc(mSbcHandle) != nullptr) {
-        if (sCollision::mpInstance->getResourceFromHandle(mSbcHandle) == pRSbc) {
-            mpRSbc = pRSbc;
-            if (pRSbc != nullptr) {
-                pRSbc->addRef();
-            }
-            return;
+    if (sCollision::getInstance()->isSbcActiveFromHandle(mSbcHandle) != flag) {
+        switch (mMoveTargetLimitMode) {
+            case MODE_ALL:
+                sCollision::getInstance()->setSbcActiveFromHandle(flag, mSbcHandle);
+                break;
+            case MODE_TARGET_PARTS_INDEX_ONLY:
+                sCollision::getInstance()->setPartsActiveByIndex(mSbcHandle, mMoveTargetPartsIndex, flag);
+                break;
+            case MODE_TARGET_PARTS_ID_ONLY:
+                sCollision::getInstance()->setPartsActive(mSbcHandle, mMoveTargetPartsID, flag);
+                break;
         }
-        RegistType = sCollision::mpInstance->getSbcTypeFromHandle(mSbcHandle);
-        RegistGroup = sCollision::mpInstance->getSbcGroupByIndexFromHandle(mSbcHandle);
+        if (flag) {
+            mFlgNextForceUpdate = true;
+            mFlgNextForceResetset = true;
+        }
     }
-    unregistResource();
-    if (pRSbc != nullptr) {
-        mSbcHandle = sCollision::mpInstance->registResource(pRSbc, RegistType, RegistGroup, true, false);
-        mpRSbc = pRSbc;
-        pRSbc->addRef();
-    }
+    return true;
 }
 
-void uScrollCollisionSbc::setDummyBool(bool FlgSet) {
+__attribute__((weak)) void uScrollCollisionSbc::moveConnectWorldMatrix() {
+    DDON_STUB("uScrollCollisionSbc::moveConnectWorldMatrix")
+    /* stub */
 }
 
-inline uScrollCollisionSbc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) void uScrollCollisionSbc::moveConnectDefault() {
+    DDON_STUB("uScrollCollisionSbc::moveConnectDefault")
+    /* stub */
+}
 
-uScrollCollisionSbc::MyDTI uScrollCollisionSbc::DTI("uScrollCollisionSbc", &::uScrollCollision::DTI, 256ul, 0u, 0u);
+MtMatrix uScrollCollisionSbc::getConnectWorldMatrix() {
+    if (mpOwner == nullptr) {
+        return MtMatrix::Identity;
+    }
+    MtMatrix ReturnWorldMatrix;
+    if (!mFlgConnectModelJoint) {
+        ReturnWorldMatrix = mpOwner->mWmat;
+    } else {
+        uModel::Joint* pTargetJoint = nullptr;
+        if (mFlgConnectModelJointIndex) {
+            if (mConnectModelJointIndex == 0xff || mConnectModelJointIndex < mpOwner->mJointNum) {
+                pTargetJoint = nullptr;
+            } else {
+                pTargetJoint = &mpOwner->mJoint[mConnectModelJointIndex];
+            }
+        } else if (mFlgConnectModelJointNo) {
+            u8 idx = mpOwner->mJointTable[static_cast<u8>(mConnectModelJointNo)];
+            if (idx != 0xff) {
+                pTargetJoint = &mpOwner->mJoint[idx];
+            }
+        }
+        if (pTargetJoint != nullptr) {
+            ReturnWorldMatrix = pTargetJoint->mWmat;
+        } else {
+            ReturnWorldMatrix = mpOwner->mWmat;
+        }
+    }
+    if (mFlgUseWorldMatrixEraseScale) {
+        ReturnWorldMatrix.m[0] = ReturnWorldMatrix.m[0].normalize();
+        ReturnWorldMatrix.m[1] = ReturnWorldMatrix.m[1].normalize();
+        ReturnWorldMatrix.m[2] = ReturnWorldMatrix.m[2].normalize();
+    }
+    switch (mConnectOffsetMode) {
+    case JOINT_CONNECT_OFFSET_ADD:
+        ReturnWorldMatrix.m[3] += MtVector4(mConnectOffset, 0.0f);
+        break;
+    case JOINT_CONNECT_OFFSET_ROTATE_ADD:
+        {
+            MtMatrix RotateMat = ReturnWorldMatrix;
+            RotateMat.m[3] = MtMatrix::Identity.m[3];
+            const MtVector3 AddVec = mConnectOffset.transform(RotateMat);
+            ReturnWorldMatrix.m[3] += MtVector4(AddVec, 0.0f);
+        }
+        break;
+    }
+    return ReturnWorldMatrix;
+}
 
-MtObject* uScrollCollisionSbc::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(uScrollCollisionSbc::DTI)->memAlloc(sizeof(uScrollCollisionSbc), 16u, uScrollCollisionSbc::DTI.getID())) uScrollCollisionSbc;
+const MtDTI& uScrollCollisionSbc::getDTI() const {
+    return uScrollCollisionSbc::DTI;
 }
 
 inline uModel::Joint* uScrollCollisionSbc::getConnectJoint() {

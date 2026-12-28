@@ -13,64 +13,32 @@
 #define DDON_STUB(name)
 #endif
 
-nMarker::cWarpMarkerInfo::~cWarpMarkerInfo() {
-    if (mTargetPos.mLength != 0) {
-        u32 v0_0 = mTargetPos.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mTargetPos.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mTargetPos.mpArray[i0_3];
-                v1_0 = mTargetPos.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mTargetPos.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTargetPos.mpArray));
-    }
-    mTargetPos.mpArray = nullptr;
-    mTargetPos.mBufsiz = 0;
-    mTargetPos.mLength = 0;
-}
+inline nMarker::cMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-nMarker::cWarpMarkerInfoStage::~cWarpMarkerInfoStage() {
-    if (mTargetInfoList.mLength != 0) {
-        u32 v0_0 = mTargetInfoList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mTargetInfoList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mTargetInfoList.mpArray[i0_3];
-                v1_0 = mTargetInfoList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mTargetInfoList.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTargetInfoList.mpArray));
-    }
-    mTargetInfoList.mpArray = nullptr;
-    mTargetInfoList.mBufsiz = 0;
-    mTargetInfoList.mLength = 0;
-}
+nMarker::cMarkerInfo::MyDTI nMarker::cMarkerInfo::DTI("nMarker::cMarkerInfo", &::MtObject::DTI, 80ul, 0u, 0u);
 
-const MtDTI& nMarker::cMarkerInfo::getDTI() const {
-    return nMarker::cMarkerInfo::DTI;
+inline nMarker::cMarkerInfo::cVector3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nMarker::cMarkerInfo::cVector3::MyDTI nMarker::cMarkerInfo::cVector3::DTI("nMarker::cMarkerInfo::cVector3", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline nMarker::cMarkerInfo::cCtrlFlag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nMarker::cMarkerInfo::cCtrlFlag::MyDTI nMarker::cMarkerInfo::cCtrlFlag::DTI("nMarker::cMarkerInfo::cCtrlFlag", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline nMarker::cWarpMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nMarker::cWarpMarkerInfo::MyDTI nMarker::cWarpMarkerInfo::DTI("nMarker::cWarpMarkerInfo", &::nMarker::cMarkerInfo::DTI, 120ul, 0u, 0u);
+
+inline nMarker::cWarpMarkerInfoStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nMarker::cWarpMarkerInfoStage::MyDTI nMarker::cWarpMarkerInfoStage::DTI("nMarker::cWarpMarkerInfoStage", &::nMarker::cMarkerInfo::DTI, 120ul, 0u, 0u);
+
+inline nMarker::cWarpMarkerInfoStage::cTargetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nMarker::cWarpMarkerInfoStage::cTargetInfo::MyDTI nMarker::cWarpMarkerInfoStage::cTargetInfo::DTI("nMarker::cWarpMarkerInfoStage::cTargetInfo", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* nMarker::cMarkerInfo::MyDTI::newInstance() const {
+    return new (16u) ::nMarker::cMarkerInfo;
 }
 
 void* nMarker::cMarkerInfo::operator new(size_t sz, u32 align) {
@@ -190,16 +158,8 @@ nMarker::cMarkerInfo::~cMarkerInfo() {
 void nMarker::cMarkerInfo::createProperty(MtPropertyList& s) {
 }
 
-inline nMarker::cMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nMarker::cMarkerInfo::MyDTI nMarker::cMarkerInfo::DTI("nMarker::cMarkerInfo", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* nMarker::cMarkerInfo::MyDTI::newInstance() const {
-    return new (16u) ::nMarker::cMarkerInfo;
-}
-
-const MtDTI& nMarker::cMarkerInfo::cVector3::getDTI() const {
-    return nMarker::cMarkerInfo::cVector3::DTI;
+MtObject* nMarker::cMarkerInfo::cVector3::MyDTI::newInstance() const {
+    return new (16u) ::nMarker::cMarkerInfo::cVector3;
 }
 
 nMarker::cMarkerInfo::cVector3::operator MtVector3() {
@@ -216,16 +176,8 @@ nMarker::cMarkerInfo::cVector3::cVector3(const MtVector3& pos) {
 void nMarker::cMarkerInfo::cVector3::createProperty(MtPropertyList& s) {
 }
 
-inline nMarker::cMarkerInfo::cVector3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nMarker::cMarkerInfo::cVector3::MyDTI nMarker::cMarkerInfo::cVector3::DTI("nMarker::cMarkerInfo::cVector3", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* nMarker::cMarkerInfo::cVector3::MyDTI::newInstance() const {
-    return new (16u) ::nMarker::cMarkerInfo::cVector3;
-}
-
-const MtDTI& nMarker::cMarkerInfo::cCtrlFlag::getDTI() const {
-    return nMarker::cMarkerInfo::cCtrlFlag::DTI;
+MtObject* nMarker::cMarkerInfo::cCtrlFlag::MyDTI::newInstance() const {
+    return new (16u) ::nMarker::cMarkerInfo::cCtrlFlag;
 }
 
 u32 nMarker::cMarkerInfo::cCtrlFlag::getQuestId() const {
@@ -239,16 +191,8 @@ u32 nMarker::cMarkerInfo::cCtrlFlag::getFalgNo() const {
 void nMarker::cMarkerInfo::cCtrlFlag::createProperty(MtPropertyList& s) {
 }
 
-inline nMarker::cMarkerInfo::cCtrlFlag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nMarker::cMarkerInfo::cCtrlFlag::MyDTI nMarker::cMarkerInfo::cCtrlFlag::DTI("nMarker::cMarkerInfo::cCtrlFlag", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* nMarker::cMarkerInfo::cCtrlFlag::MyDTI::newInstance() const {
-    return new (16u) ::nMarker::cMarkerInfo::cCtrlFlag;
-}
-
-const MtDTI& nMarker::cWarpMarkerInfo::getDTI() const {
-    return nMarker::cWarpMarkerInfo::DTI;
+MtObject* nMarker::cWarpMarkerInfo::MyDTI::newInstance() const {
+    return new (16u) ::nMarker::cWarpMarkerInfo;
 }
 
 void* nMarker::cWarpMarkerInfo::operator new(size_t sz, u32 align) {
@@ -343,19 +287,39 @@ nMarker::cWarpMarkerInfo::cWarpMarkerInfo() {
     mIsAdjoin = true;
 }
 
+nMarker::cWarpMarkerInfo::~cWarpMarkerInfo() {
+    if (mTargetPos.mLength != 0) {
+        u32 v0_0 = mTargetPos.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mTargetPos.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mTargetPos.mpArray[i0_3];
+                v1_0 = mTargetPos.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mTargetPos.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTargetPos.mpArray));
+    }
+    mTargetPos.mpArray = nullptr;
+    mTargetPos.mBufsiz = 0;
+    mTargetPos.mLength = 0;
+}
+
 void nMarker::cWarpMarkerInfo::createProperty(MtPropertyList& s) {
 }
 
-inline nMarker::cWarpMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nMarker::cWarpMarkerInfo::MyDTI nMarker::cWarpMarkerInfo::DTI("nMarker::cWarpMarkerInfo", &::nMarker::cMarkerInfo::DTI, 120ul, 0u, 0u);
-
-MtObject* nMarker::cWarpMarkerInfo::MyDTI::newInstance() const {
-    return new (16u) ::nMarker::cWarpMarkerInfo;
-}
-
-const MtDTI& nMarker::cWarpMarkerInfoStage::getDTI() const {
-    return nMarker::cWarpMarkerInfoStage::DTI;
+MtObject* nMarker::cWarpMarkerInfoStage::MyDTI::newInstance() const {
+    return new (16u) ::nMarker::cWarpMarkerInfoStage;
 }
 
 void* nMarker::cWarpMarkerInfoStage::operator new(size_t sz, u32 align) {
@@ -413,19 +377,39 @@ nMarker::cWarpMarkerInfoStage::cWarpMarkerInfoStage() {
     mTargetStageNo = 0;
 }
 
+nMarker::cWarpMarkerInfoStage::~cWarpMarkerInfoStage() {
+    if (mTargetInfoList.mLength != 0) {
+        u32 v0_0 = mTargetInfoList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mTargetInfoList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mTargetInfoList.mpArray[i0_3];
+                v1_0 = mTargetInfoList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mTargetInfoList.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTargetInfoList.mpArray));
+    }
+    mTargetInfoList.mpArray = nullptr;
+    mTargetInfoList.mBufsiz = 0;
+    mTargetInfoList.mLength = 0;
+}
+
 void nMarker::cWarpMarkerInfoStage::createProperty(MtPropertyList& s) {
 }
 
-inline nMarker::cWarpMarkerInfoStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nMarker::cWarpMarkerInfoStage::MyDTI nMarker::cWarpMarkerInfoStage::DTI("nMarker::cWarpMarkerInfoStage", &::nMarker::cMarkerInfo::DTI, 120ul, 0u, 0u);
-
-MtObject* nMarker::cWarpMarkerInfoStage::MyDTI::newInstance() const {
-    return new (16u) ::nMarker::cWarpMarkerInfoStage;
-}
-
-const MtDTI& nMarker::cWarpMarkerInfoStage::cTargetInfo::getDTI() const {
-    return nMarker::cWarpMarkerInfoStage::cTargetInfo::DTI;
+MtObject* nMarker::cWarpMarkerInfoStage::cTargetInfo::MyDTI::newInstance() const {
+    return new (16u) ::nMarker::cWarpMarkerInfoStage::cTargetInfo;
 }
 
 const MtVector3& nMarker::cWarpMarkerInfoStage::cTargetInfo::getTargetPos() const {
@@ -470,12 +454,28 @@ nMarker::cWarpMarkerInfoStage::cTargetInfo::~cTargetInfo() {
 void nMarker::cWarpMarkerInfoStage::cTargetInfo::createProperty(MtPropertyList& s) {
 }
 
-inline nMarker::cWarpMarkerInfoStage::cTargetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& nMarker::cMarkerInfo::cVector3::getDTI() const {
+    return nMarker::cMarkerInfo::cVector3::DTI;
+}
 
-nMarker::cWarpMarkerInfoStage::cTargetInfo::MyDTI nMarker::cWarpMarkerInfoStage::cTargetInfo::DTI("nMarker::cWarpMarkerInfoStage::cTargetInfo", &::MtObject::DTI, 40ul, 0u, 0u);
+const MtDTI& nMarker::cMarkerInfo::getDTI() const {
+    return nMarker::cMarkerInfo::DTI;
+}
 
-MtObject* nMarker::cWarpMarkerInfoStage::cTargetInfo::MyDTI::newInstance() const {
-    return new (16u) ::nMarker::cWarpMarkerInfoStage::cTargetInfo;
+const MtDTI& nMarker::cMarkerInfo::cCtrlFlag::getDTI() const {
+    return nMarker::cMarkerInfo::cCtrlFlag::DTI;
+}
+
+const MtDTI& nMarker::cWarpMarkerInfo::getDTI() const {
+    return nMarker::cWarpMarkerInfo::DTI;
+}
+
+const MtDTI& nMarker::cWarpMarkerInfoStage::getDTI() const {
+    return nMarker::cWarpMarkerInfoStage::DTI;
+}
+
+const MtDTI& nMarker::cWarpMarkerInfoStage::cTargetInfo::getDTI() const {
+    return nMarker::cWarpMarkerInfoStage::cTargetInfo::DTI;
 }
 
 template MtTypedArray<nMarker::cMarkerInfo::cCtrlFlag>::~MtTypedArray();

@@ -12,8 +12,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAISvFSM::getDTI() const {
-    return cAISvFSM::DTI;
+inline cAISvFSM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAISvFSM::MyDTI cAISvFSM::DTI("cAISvFSM", &::cAIService::DTI, 64ul, 0u, 0u);
+
+inline cAISvFSM::FSMInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAISvFSM::FSMInfo::MyDTI cAISvFSM::FSMInfo::DTI("cAISvFSM::FSMInfo", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* cAISvFSM::MyDTI::newInstance() const {
+    return new (16u) cAISvFSM;
 }
 
 cAISvFSM::~cAISvFSM() {
@@ -27,6 +35,38 @@ MtUI* cAISvFSM::createUI(MtProperty& prop) {
 void cAISvFSM::createProperty(MtPropertyList& s) {
     this->cAIService::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mFSMList", reinterpret_cast<MT_MFUNC>(&::cAISvFSM::getFSMInfo), reinterpret_cast<MT_MFUNC>(&::cAISvFSM::setFSMInfo), 1184u, reinterpret_cast<MT_MFUNC>(&::cAISvFSM::getFSMInfoNum), reinterpret_cast<MT_MFUNC>(&::cAISvFSM::setFSMInfoNum));
+}
+
+cAISvFSM::FSMInfo* cAISvFSM::getFSMInfo(u32 index) {
+    FSMInfo* pFSM = mpFSMTop;
+    u32 n = 0;
+    while (pFSM != nullptr) {
+        if (n == index) {
+            return pFSM;
+        }
+        n++;
+        pFSM = pFSM->mpNext;
+    }
+    return nullptr;
+}
+
+void cAISvFSM::setFSMInfo(cAISvFSM::FSMInfo*, u32) {
+}
+
+u32 cAISvFSM::getFSMInfoNum() {
+    unsigned int i0_0 = 0;
+    for (FSMInfo* pFSM = mpFSMTop;;) {
+        if (pFSM == nullptr) {
+            break;
+        } else {
+            i0_0 += 1u;
+            pFSM = pFSM->mpNext;
+        }
+    }
+    return i0_0;
+}
+
+void cAISvFSM::setFSMInfoNum(u32) {
 }
 
 void cAISvFSM::reset() {
@@ -97,57 +137,13 @@ void cAISvFSM::removeFSM(cAIFSM* pFSM) {
     unlock();
 }
 
-cAISvFSM::FSMInfo* cAISvFSM::getFSMInfo(u32 index) {
-    FSMInfo* pFSM = mpFSMTop;
-    u32 n = 0;
-    while (pFSM != nullptr) {
-        if (n == index) {
-            return pFSM;
-        }
-        n++;
-        pFSM = pFSM->mpNext;
-    }
-    return nullptr;
-}
-
-u32 cAISvFSM::getFSMInfoNum() {
-    unsigned int i0_0 = 0;
-    for (FSMInfo* pFSM = mpFSMTop;;) {
-        if (pFSM == nullptr) {
-            break;
-        } else {
-            i0_0 += 1u;
-            pFSM = pFSM->mpNext;
-        }
-    }
-    return i0_0;
-}
-
-void cAISvFSM::setFSMInfo(cAISvFSM::FSMInfo*, u32) {
-}
-
-void cAISvFSM::setFSMInfoNum(u32) {
-}
-
-inline cAISvFSM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAISvFSM::MyDTI cAISvFSM::DTI("cAISvFSM", &::cAIService::DTI, 64ul, 0u, 0u);
-
-MtObject* cAISvFSM::MyDTI::newInstance() const {
-    return new (16u) cAISvFSM;
-}
-
-const MtDTI& cAISvFSM::FSMInfo::getDTI() const {
-    return cAISvFSM::FSMInfo::DTI;
+MtObject* cAISvFSM::FSMInfo::MyDTI::newInstance() const {
+    return new (16u) FSMInfo(nullptr, nullptr);
 }
 
 void cAISvFSM::FSMInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U64, "mInfoID", reinterpret_cast<MT_MFUNC>(&::cAISvFSM::FSMInfo::getInfoID), reinterpret_cast<MT_MFUNC>(&::cAISvFSM::FSMInfo::setInfoID), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mpFSM", reinterpret_cast<MtObject* *>(&mpFSM), 0u, 0u);
-}
-
-MtUI* cAISvFSM::FSMInfo::createUI(MtProperty& prop) {
-    return nullptr;
 }
 
 uintptr cAISvFSM::FSMInfo::getInfoID() {
@@ -157,13 +153,16 @@ uintptr cAISvFSM::FSMInfo::getInfoID() {
 void cAISvFSM::FSMInfo::setInfoID(uintptr) {
 }
 
-inline cAISvFSM::FSMInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAISvFSM::FSMInfo::MyDTI cAISvFSM::FSMInfo::DTI("cAISvFSM::FSMInfo", &::MtObject::DTI, 40ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cAISvFSM::FSMInfo::MyDTI::newInstance() const {
-    DDON_STUB("cAISvFSM::FSMInfo::MyDTI::newInstance")
+MtUI* cAISvFSM::FSMInfo::createUI(MtProperty& prop) {
     return nullptr;
+}
+
+const MtDTI& cAISvFSM::FSMInfo::getDTI() const {
+    return cAISvFSM::FSMInfo::DTI;
+}
+
+const MtDTI& cAISvFSM::getDTI() const {
+    return cAISvFSM::DTI;
 }
 
 inline void cAISvFSM::destroyFSMList() {

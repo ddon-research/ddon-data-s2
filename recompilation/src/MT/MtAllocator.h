@@ -44,10 +44,13 @@ using uintptr = __uintptr_t;
 
 class MtAllocator : public MtObject
 {
+    friend class MtBlockAllocator;
     friend class MtDefaultAllocator;
     friend class MtExHeapAllocator;
+    friend class MtHeapAllocator;
     friend class MtMemory;
     friend class MtScalableAllocator;
+    friend class MtVirtualAllocator;
     friend class cSystem;
     friend class sMain;
 public:
@@ -462,4 +465,26 @@ inline void MtAllocator::unlock() {
     if ((mAttr & ATTR_THREADSAFE) != 0 || (mJobSafe && (mAttr & ATTR_JOBSAFE) != 0)) {
         mCS.unlock();
     }
+}
+
+inline MtBlockAllocator::MtBlockAllocator() {
+    // unproven
+}
+
+inline MtHeapAllocator::MtHeapAllocator() {
+    // unproven
+}
+
+inline s32 MtHeapAllocator::getExponent(u64 n) {
+    // unproven
+    union {
+        float f;
+        u32 i;
+    } exchange;
+    exchange.f = static_cast<float>(n);
+    return static_cast<s32>(exchange.i >> 23) - 127;
+}
+
+inline MtVirtualAllocator::MtVirtualAllocator() {
+    // unproven
 }

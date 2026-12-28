@@ -11,12 +11,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpKeepAtkAdjust::getDTI() const {
-    return cpKeepAtkAdjust::DTI;
+inline cpKeepAtkAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpKeepAtkAdjust::MyDTI cpKeepAtkAdjust::DTI("cpKeepAtkAdjust", &::cpComponent::DTI, 2656ul, 0u, 0u);
+
+inline cpKeepAtkAdjust::cAtkAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpKeepAtkAdjust::cAtkAdjust::MyDTI cpKeepAtkAdjust::cAtkAdjust::DTI("cpKeepAtkAdjust::cAtkAdjust", &::MtObject::DTI, 80ul, 0u, 0u);
+
+MtObject* cpKeepAtkAdjust::MyDTI::newInstance() const {
+    return new (16u) cpKeepAtkAdjust;
 }
 
 void* cpKeepAtkAdjust::operator new(size_t sz, u32 align) {
     return cpKeepAtkAdjust::getAllocator()->memAlloc(sz, align, cpKeepAtkAdjust::DTI.getID());
+}
+
+MtObject* cpKeepAtkAdjust::cAtkAdjust::MyDTI::newInstance() const {
+    return new (16u) cpKeepAtkAdjust::cAtkAdjust;
 }
 
 cpKeepAtkAdjust::cpKeepAtkAdjust() {
@@ -194,23 +206,11 @@ f32 cpKeepAtkAdjust::getOcdValue(u16 uniqueId, u32 type) const {
     return 0.0f;
 }
 
-inline cpKeepAtkAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpKeepAtkAdjust::MyDTI cpKeepAtkAdjust::DTI("cpKeepAtkAdjust", &::cpComponent::DTI, 2656ul, 0u, 0u);
-
-MtObject* cpKeepAtkAdjust::MyDTI::newInstance() const {
-    return new (16u) cpKeepAtkAdjust;
+const MtDTI& cpKeepAtkAdjust::getDTI() const {
+    return cpKeepAtkAdjust::DTI;
 }
 
 const MtDTI& cpKeepAtkAdjust::cAtkAdjust::getDTI() const {
     return cpKeepAtkAdjust::cAtkAdjust::DTI;
-}
-
-inline cpKeepAtkAdjust::cAtkAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpKeepAtkAdjust::cAtkAdjust::MyDTI cpKeepAtkAdjust::cAtkAdjust::DTI("cpKeepAtkAdjust::cAtkAdjust", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* cpKeepAtkAdjust::cAtkAdjust::MyDTI::newInstance() const {
-    return new (16u) cpKeepAtkAdjust::cAtkAdjust;
 }
 

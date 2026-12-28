@@ -1274,6 +1274,66 @@ inline cEmActCaughtSuccess::cEmActCaughtSuccess() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uDDOModel.h"
+#include "uEnemy.h"
+
+inline void cEmActCatchStartStretch::setCatchMotionBlend(bool is_init) {
+    uDDOModel* pTgt = mpModel->getTarget();
+    if (pTgt != nullptr && pTgt->isEnable()) {
+        f32 length = (pTgt->getWorldPos() - mpModel->getWorldPos()).length();
+        f32 targetBlend = 0.0f;
+        f32 delta_lenth = length - 900.0f;
+        if (delta_lenth <= 0.0f) {
+            targetBlend = 1.0f;
+        } else {
+            f32 rate = delta_lenth * (1.0f / 1100.0f);
+            if (rate >= 1.0f) {
+                targetBlend = 0.0f;
+            } else {
+                targetBlend = 1.0f - rate;
+            }
+        }
+        if (is_init) {
+            mBlendRate = targetBlend;
+        } else if (mBlendRate <= targetBlend) {
+            mBlendRate += 0.05f;
+            if (mBlendRate > targetBlend) {
+                mBlendRate = targetBlend;
+            }
+        } else {
+            mBlendRate -= 0.05f;
+            if (targetBlend > mBlendRate) {
+                mBlendRate = targetBlend;
+            }
+        }
+        mpModel->setMotionBlendRate(MOT_BLEND1, mBlendRate);
+    }
+    mpEnemy->mContextInterface.setActFreeWork(static_cast<u32>(mBlendRate * 100.0f));
+}
+
+inline cEmActCaughtCancel::~cEmActCaughtCancel() {
+    // unproven
+}
+
+inline cEmActCaughtEscape::~cEmActCaughtEscape() {
+    // unproven
+}
+
+inline cEmActCaughtFailed::~cEmActCaughtFailed() {
+    // unproven
+}
+
+inline cEmActCaughtLoop::~cEmActCaughtLoop() {
+    // unproven
+}
+
+inline cEmActCaughtStart::~cEmActCaughtStart() {
+    // unproven
+}
+
+inline cEmActCaughtSuccess::~cEmActCaughtSuccess() {
+    // unproven
+}
 
 inline void* cEmActCatchAttack::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cEmActCatchAttack::DTI)->memAlloc(sz, align, ::cEmActCatchAttack::DTI.::MtDTI::getID());

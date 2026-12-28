@@ -42,11 +42,36 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uPlayer::getDTI() const {
-    return uPlayer::DTI;
+inline uPlayer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uPlayer::MyDTI uPlayer::DTI("uPlayer", &::uHuman::DTI, 14208ul, 0u, 0u);
+
+MtObject* uPlayer::MyDTI::newInstance() const {
+    return new (16u) uPlayer;
 }
 
 uPlayer::~uPlayer() {
+}
+
+void uPlayer::createComponent() {
+    uHuman::createComponent();
+    cpVibration* pVib = new (16u) cpVibration;
+    if (pVib != nullptr) {
+        pVib->setParent(getRootComponent());
+        pVib->setOwner(this);
+        pVib->setOwnerModel(this);
+    }
+    if (::sQuestManagerExt::getInstance()->isCycleContentsPlayNow() || ::sQuestManagerExt::getInstance()->isEndContentsPlayNow()) {
+        cpComponent* pComp = new (16u) cpContentsPlayer;
+        if (pComp != nullptr) {
+            pComp->setParent(getRootComponent());
+            pComp->setOwner(this);
+        }
+    }
+}
+
+void uPlayer::setupComponentPtr() {
+    this->uHuman::setupComponentPtr();
 }
 
 void uPlayer::setup() {
@@ -91,34 +116,53 @@ void uPlayer::setup() {
     setupActPreInit();
 }
 
-void uPlayer::createComponent() {
-    uHuman::createComponent();
-    cpVibration* pVib = new (16u) cpVibration;
-    if (pVib != nullptr) {
-        pVib->setParent(getRootComponent());
-        pVib->setOwner(this);
-        pVib->setOwnerModel(this);
+void uPlayer::update() {
+    if (!isMaster()) {
+        return;
     }
-    if (::sQuestManagerExt::getInstance()->isCycleContentsPlayNow() || ::sQuestManagerExt::getInstance()->isEndContentsPlayNow()) {
-        cpComponent* pComp = new (16u) cpContentsPlayer;
-        if (pComp != nullptr) {
-            pComp->setParent(getRootComponent());
-            pComp->setOwner(this);
+    if (isDead()) {
+        return;
+    }
+    bool isStone = getOcdCtrlPtr()->isOcdActive(0x100a) || getOcdCtrlPtr()->isOcdActive(0x100b);
+    f32 nowHelth = getHpRoot();
+    bool isDispFilter = false;
+    if (mpContextPlayerInfo == nullptr || mpContextPlayerInfo->checkDying()) {
+        if (!isStone) {
+            cCharacterData* pData = sGame::getInstance()->getCharData();
+            isDispFilter = pData->getOptionData().mIsDyingFilterDisp;
+            if (!mIsDying) {
+                if (isDispFilter) {
+                    rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+                    mpDyingEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setE2DEffect(pEpv, 1, 6, this);
+                }
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSe(static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), 90, reinterpret_cast<uintptr>(this), this, -1, 0, nullptr, nullptr);
+            } else if (!isDispFilter) {
+                if (mpDyingEfcHandle != nullptr) {
+                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpDyingEfcHandle, 1);
+                    mpDyingEfcHandle = nullptr;
+                }
+            }
+            if (isDispFilter && mpDyingEfcHandle == nullptr) {
+                rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+                mpDyingEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setE2DEffect(pEpv, 1, 6, this);
+            }
+            mIsDying = true;
+            return;
         }
+        if (!mIsDying) {
+            return;
+        }
+    } else if (isStone || !mIsDying) {
+        mIsDying = false;
+        return;
     }
-}
-
-void uPlayer::setupComponentPtr() {
-    this->uHuman::setupComponentPtr();
+    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpDyingEfcHandle, 1);
+    mpDyingEfcHandle = nullptr;
+    mIsDying = false;
 }
 
 void uPlayer::before() {
     mIsTargetIconOff = false;
-}
-
-__attribute__((weak)) void uPlayer::update() {
-    DDON_STUB("uPlayer::update")
-    /* stub */
 }
 
 void uPlayer::kill() {
@@ -136,14 +180,6 @@ void uPlayer::kill() {
     }
 }
 
-const MtVector3 uPlayer::getDefaultTargetPos() {
-    uModel::Joint* t0 = getJointFromNo(3u);
-    if (t0 != nullptr) {
-        return t0->getWorldPos();
-    }
-    return getTargetPos();
-}
-
 void uPlayer::updateEfcHandle() {
     this->uHuman::updateEfcHandle();
     if (mpDyingEfcHandle == nullptr) {
@@ -156,11 +192,15 @@ void uPlayer::updateEfcHandle() {
     mpDyingEfcHandle = nullptr;
 }
 
-inline uPlayer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtVector3 uPlayer::getDefaultTargetPos() {
+    uModel::Joint* t0 = getJointFromNo(3u);
+    if (t0 != nullptr) {
+        return t0->getWorldPos();
+    }
+    return getTargetPos();
+}
 
-uPlayer::MyDTI uPlayer::DTI("uPlayer", &::uHuman::DTI, 14208ul, 0u, 0u);
-
-MtObject* uPlayer::MyDTI::newInstance() const {
-    return new (16u) uPlayer;
+const MtDTI& uPlayer::getDTI() const {
+    return uPlayer::DTI;
 }
 

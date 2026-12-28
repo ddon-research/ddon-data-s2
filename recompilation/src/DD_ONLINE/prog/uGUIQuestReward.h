@@ -345,7 +345,7 @@ public:
         static void operator delete(void* p_addr, u32 align);
         static void operator delete[](void* p_addr, u32 align);
         cRewardItem();
-        inline virtual ~cRewardItem();
+        virtual ~cRewardItem();
     public:
         uGUIQuestReward::cRewardItemSub mItem[7];  // offset: 0x60
         static MyDTI DTI;
@@ -542,7 +542,84 @@ inline void* uGUIQuestReward::cRewardInfo::operator new(size_t sz, void* p_addr)
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
 #include "uGUIPopDetail01.h"
+
+inline bool uGUIQuestReward::checkCycleContentsAddReward(u32 reward_type) {
+    nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCycleContentsRewardItemPacket();
+    if (pData) {
+        for (u32 i = 0; i < pData->m_CycleContentsExtraRewardList.length(); i++) {
+            CDataCycleContentsExtraReward* pReward = static_cast<const MtTypedArray<CDataCycleContentsExtraReward>&>(pData->m_CycleContentsExtraRewardList)[i];
+            if (pReward && pReward->m_ucType == reward_type && pReward->m_RewardAbilityList.length() != 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+inline MT_CTSTR uGUIQuestReward::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline const CCycleContentsRewardRecord* uGUIQuestReward::getCycleContentsData(u32 index) {
+    if (mMode == 1) {
+        const CycleContentsRewardRecordVec& list = sQuestManagerExt::getInstance()->getCycleContentsRewardExData();
+        if (index < list.length()) {
+            return list[index];
+        }
+    }
+    return nullptr;
+}
+
+inline const CDataRewardBoxRecord* uGUIQuestReward::getData(uGUIQuestReward::cListInfo* pInfo) {
+    const RewardBoxRecordVec& list = getRewardVec();
+    if (pInfo->mDataIndex >= list.length()) {
+        return nullptr;
+    }
+    return list[pInfo->mDataIndex];
+}
+
+inline const CDataRewardBoxRecord* uGUIQuestReward::getData() {
+    cListInfo* pInfo = getListInfo();
+    const RewardBoxRecordVec& list = getRewardVec();
+    if (pInfo && pInfo->mDataIndex < list.length()) {
+        return list[pInfo->mDataIndex];
+    }
+    return nullptr;
+}
+
+inline uGUIQuestReward::cListInfo* uGUIQuestReward::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUIQuestReward::cListInfo* uGUIQuestReward::getListInfo() {
+    return getListInfo(mList.mListCtrl.getListPos());
+}
+
+inline u32 uGUIQuestReward::getMaxSlotNum() {
+    if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_STRAGE_EXTEND)) {
+        sItemManager::cItemBag* pBox = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
+        sItemManager::cItemBag* pExBox = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
+        if (pBox && pExBox) {
+            return pBox->getAllItemSlotNum() + pExBox->getAllItemSlotNum();
+        }
+    } else {
+        sItemManager::cItemBag* pBox = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
+        if (pBox) {
+            return pBox->getAllItemSlotNum();
+        }
+    }
+    return 0;
+}
+
+inline MT_CTSTR uGUIQuestReward::getMsg(u32 index) {
+    return getGMDMsg(index, 0);
+}
+
+inline uGUIQuestReward::cRewardInfo* uGUIQuestReward::getRewardInfo(u32 index) {
+    return static_cast<cRewardInfo*>(mReward.mListCtrl.getInfo(index));
+}
 
 inline const RewardBoxRecordVec& uGUIQuestReward::getRewardVec() {
     // unproven
@@ -550,6 +627,158 @@ inline const RewardBoxRecordVec& uGUIQuestReward::getRewardVec() {
         return sQuestManagerExt::getInstance()->getCycleContentsRewardData();
     }
     return sQuestManagerExt::getInstance()->getRewardBoxData();
+}
+
+inline u32 uGUIQuestReward::getSellPrice() {
+    u32 price = 0;
+    for (u32 i = 0; i < mReward.mInfo.length(); i++) {
+        cRewardInfoSub* pInfo = mReward.mInfo[i];
+        if (!pInfo->mIsCheck && !pInfo->mIsChoice) {
+            rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(pInfo->mItemId);
+            if (pParam && pParam->isSell()) {
+                price += pParam->mPrice * pInfo->mNum;
+            }
+        }
+    }
+    return price;
+}
+
+inline bool uGUIQuestReward::isChargeReward(uGUIQuestReward::cListInfo* pInfo) {
+    const CDataRewardBoxRecord* pData = getData(pInfo);
+    if (pData == nullptr) {
+        return false;
+    }
+    for (u32 i = 0; i < pData->m_RewardItemList.length(); i++) {
+        if (pData->m_RewardItemList[i] != nullptr && pData->m_RewardItemList[i]->m_bIsCharge) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool uGUIQuestReward::isSellAnything() {
+    bool isChoice = false;
+    bool isSelectChoice = false;
+    for (u32 i = 0; i < mReward.mInfo.length(); i++) {
+        cRewardInfoSub* pInfo = mReward.mInfo[i];
+        if (pInfo->mIsChoice) {
+            if (pInfo->mIsCheck) {
+                isSelectChoice = true;
+            }
+            isChoice = true;
+        } else {
+            rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(pInfo->mItemId);
+            if (!pParam || pParam->isSell()) {
+                if (!pInfo->mIsCheck) {
+                    return true;
+                }
+            }
+        }
+    }
+    if (isChoice) {
+        if (!isSelectChoice) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void uGUIQuestReward::rewardCancel() {
+    createRewardList();
+    setFlowId(2);
+}
+
+inline void uGUIQuestReward::setupItemDetail(u32 item_id) {
+    if (mpPopDetail != nullptr) {
+        mpPopDetail->setItemParam(nullptr, sItemManager::getInstance()->getItemParam(item_id), nCharacterData::EQUIP_SLOT_TYPE_START);
+        mpPopDetail->setDraw(true);
+        mDrawItemId = item_id;
+    }
+}
+
+inline void uGUIQuestReward::setupRewardLRNum(u32 pos) {
+    cRewardInfo* pInfo = getRewardInfo(pos);
+    if (pInfo != nullptr) {
+        if (pInfo->mNum != 0) {
+            if (mpRewardLRCtrl != nullptr) {
+                u32 t0 = pInfo->mNum - 1 < static_cast<u32>(mpRewardLRCtrl->getCurrentPos()) ? pInfo->mNum - 1 : static_cast<u32>(mpRewardLRCtrl->getCurrentPos());
+                pInfo->mSelect = t0;
+            } else {
+                pInfo->mSelect = 0;
+            }
+            if (mpRewardLRCtrl != nullptr) {
+                mpRewardLRCtrl->resetItemNum(pInfo->mNum, nullptr, pInfo->mSelect);
+            }
+            if (mpRewardLRCtrl != nullptr) {
+                mpRewardLRCtrl->setFocus(true);
+            }
+        } else if (mpRewardLRCtrl != nullptr) {
+            mpRewardLRCtrl->setFocus(false);
+        }
+    }
+}
+
+inline void uGUIQuestReward::updateFlash() {
+    if (!mReward.mpInstAnimFlash || mReward.mpInstAnimFlash->isAnimationEnd()) {
+        setFlowId(FLOW_REWARD);
+    }
+}
+
+inline void uGUIQuestReward::updateListInit() {
+    if (isLoadListComplete()) {
+        createList();
+        setFlowId(FLOW_LIST);
+    }
+}
+
+inline void uGUIQuestReward::updateReceiveWait() {
+    if (!(static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & sGUIExt::ITEMCBF_REWARD)) {
+        setFlowId(FLOW_NOTICE);
+    }
+}
+
+inline MtAllocator* uGUIQuestReward::cListInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uGUIQuestReward::cRewardInfo::cRewardInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mIconPosY(0.0f), mNum(0), mSelect(0) {
+}
+
+inline MtAllocator* uGUIQuestReward::cRewardInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestReward::cRewardInfo::DTI);
+}
+
+inline void* uGUIQuestReward::cRewardInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIQuestReward::cRewardInfo::DTI.::MtDTI::getID());
+}
+
+__attribute__((used)) inline uGUIQuestReward::cRewardInfo::~cRewardInfo() {
+    // unproven
+}
+
+inline uGUIQuestReward::cRewardInfoSub::cRewardInfoSub() : mpItem(nullptr), mItemId(0), mNum(0), mPosX(0), mPosY(0), mIsChoice(false), mIsCheck(false), mIsHide(false), mIsForceCheck(false) {
+}
+
+inline uGUIQuestReward::cRewardItem::cRewardItem() {
+    // unproven
+}
+
+inline MtAllocator* uGUIQuestReward::cRewardItem::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestReward::cRewardItem::DTI);
+}
+
+inline void* uGUIQuestReward::cRewardItem::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIQuestReward::cRewardItem::DTI.::MtDTI::getID());
+}
+
+inline uGUIQuestReward::cRewardItemSub::cRewardItemSub() : mpInstNull(nullptr), mpInstAnimFlash(nullptr) {
+}
+
+inline uGUIQuestReward::stList::stList() : mpInstAnimMask(nullptr), mListItemTopPos(0.0f) {
+}
+
+inline uGUIQuestReward::stRewardHeader::stRewardHeader() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsg(nullptr) {
 }
 
 inline MtAllocator* uGUIQuestReward::getAllocator() {

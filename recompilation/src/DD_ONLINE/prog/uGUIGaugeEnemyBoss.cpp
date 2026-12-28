@@ -45,8 +45,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIGaugeEnemyBoss::getDTI() const {
-    return uGUIGaugeEnemyBoss::DTI;
+inline uGUIGaugeEnemyBoss::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGaugeEnemyBoss::MyDTI uGUIGaugeEnemyBoss::DTI("uGUIGaugeEnemyBoss", &::uGUIBase::DTI, 8304ul, 0u, 0u);
+
+MtObject* uGUIGaugeEnemyBoss::MyDTI::newInstance() const {
+    return new (16u) uGUIGaugeEnemyBoss;
 }
 
 void* uGUIGaugeEnemyBoss::operator new(size_t sz, u32 align) {
@@ -139,9 +143,69 @@ bool uGUIGaugeEnemyBoss::loadResource() {
     }
 }
 
-__attribute__((weak)) void uGUIGaugeEnemyBoss::setup() {
-    DDON_STUB("uGUIGaugeEnemyBoss::setup")
-    /* stub */
+void uGUIGaugeEnemyBoss::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(sGUIExt::PRIOGRP_HUD), true);
+    setPlay(true);
+    changeFlow(3);
+    getCastInstance(mData.mpINST_fix_icon, 19);
+    getCastInstance(mData.mpINST_fix_icon_quest, 41);
+    const u32 inst_ids[2] = {14, 35};
+    for (u32 i = 0; i < 2; i++) {
+        mData.mTargetIcons[i].setup(this, inst_ids[i], 1000007);
+    }
+    mData.mHateIcon.setup(this, 42, 43);
+    getCastObject(mData.mpOBJ_msg_name_m_lv, 4, 4);
+    getCastObjectMessage(mData.mpOBJ_msg_name_m_lang, 4, 7, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgHud(), 1));
+    getCastObject(mData.mpOBJ_msg_name_m_name, 4, 2);
+    getCastInstance(mData.mpINST_fix_gauge, 2);
+    getCastInstance(mData.mpINST_fix_anger, 36);
+    const u32 life_ids[2] = {4, 61};
+    for (u32 i = 0; i < 2; i++) {
+        getCastObject(mData.mpOBJ_fix_gauge_f_life[i], 2, life_ids[i]);
+    }
+    const u32 anger_ids[4] = {43, 26, 28, 72};
+    for (u32 i = 0; i < 4; i++) {
+        getCastObject(mData.mpOBJ_fix_anger_f_anger[i], 36, anger_ids[i]);
+    }
+    getCastObject(mData.mpOBJ_fix_anger_f_delay, 36, 15);
+    const u32 effect_ids[3] = {66, 67, 70};
+    for (u32 i = 0; i < 3; i++) {
+        getCastObject(mData.mpOBJ_fix_anger_effect[i], 36, effect_ids[i]);
+    }
+    setSequenceId(mData.mpINST_fix_anger, 1, false);
+    const f32 x_offset = getVariableInitParamS32FromId(8);
+    const f32 y_offset = getVariableInitParamS32FromId(9);
+    cGUIInstNull* inst_null_jyoutai;
+    getCastInstance(inst_null_jyoutai, 8);
+    if (inst_null_jyoutai != nullptr) {
+        mData.mpINST_Null_jyoutais[0] = inst_null_jyoutai;
+        cGUIInstance* const inst_fix_status = inst_null_jyoutai->getInstanceFromId(7);
+        mStatusIcons[0].setup(inst_fix_status);
+        for (u32 i = 1; i < OCD_ICON_NUM; i++) {
+            cGUIInstNull* inst_null_jyoutai_copy;
+            getCastDupliInstance(inst_null_jyoutai_copy, inst_null_jyoutai);
+            if (inst_null_jyoutai_copy != nullptr) {
+                mData.mpINST_Null_jyoutais[i] = inst_null_jyoutai_copy;
+                cGUIInstance* const inst_fix_status = inst_null_jyoutai_copy->getDuplicateInstanceFromId(7);
+                mStatusIcons[i].setup(inst_fix_status);
+                const u32 column = i % OCD_ICON_COLUMN_NUM;
+                const u32 row = i / OCD_ICON_COLUMN_NUM;
+                inst_null_jyoutai_copy->setPositionX(inst_null_jyoutai_copy->getPositionX() + x_offset * column);
+                inst_null_jyoutai_copy->setPositionY(inst_null_jyoutai_copy->getPositionY() + y_offset * row);
+                inst_null_jyoutai_copy->setExecuteTree(true);
+            }
+        }
+    }
+    mQuestIcon.setup(this, mData.mpINST_fix_icon_quest);
+    mShakeIcon.setup(this, getInstance(39, false), getInstance(40, false));
+    mRageShrinkIcon.setup(this, 44, 45);
+    mSpacingLvAndLvNum = getVariableInitParamS32FromId(5);
+    mSpacingLvNumAndName = getVariableInitParamS32FromId(4);
+    cGUIUtility::setVisible(getInstNullDesign(), false);
 }
 
 void uGUIGaugeEnemyBoss::kill() {
@@ -155,30 +219,6 @@ void uGUIGaugeEnemyBoss::kill() {
     }
     mpGUIRes->release();
     mpGUIRes = nullptr;
-}
-
-void uGUIGaugeEnemyBoss::move() {
-    this->uGUIBase::move();
-}
-
-void uGUIGaugeEnemyBoss::draw(cDraw* pDraw) {
-    if (sArea::getInstance()->mpArea[2] != nullptr) {
-        if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mEventBusy) {
-            this->uGUIBase::draw(pDraw);
-        }
-    } else {
-        this->uGUIBase::draw(pDraw);
-    }
-}
-
-void uGUIGaugeEnemyBoss::updatePtr() {
-    if (mpCharacter == nullptr) {
-        return;
-    }
-    if (mpCharacter->isEnable()) {
-        return;
-    }
-    mpCharacter = nullptr;
 }
 
 void uGUIGaugeEnemyBoss::setCharacter(uCharacter* pCharacter) {
@@ -219,28 +259,6 @@ void uGUIGaugeEnemyBoss::changeFlow(u32 flowId) {
         }
     } else {
         mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGaugeEnemyBoss::updateDamage);
-    }
-}
-
-void uGUIGaugeEnemyBoss::updateExit() {
-    end();
-}
-
-void uGUIGaugeEnemyBoss::updateWait() {
-    if (mpCharacter == nullptr || !mpCharacter->isEnable() || mpCharacter->getHp(0u) == 0) {
-        changeFlow(8u);
-    } else if (!mIsInitDisp) {
-        if (static_cast<u32>(reinterpret_cast<const uGUIGaugeEnemy::RageShrinkIcon::STATE&>(mRageShrinkIcon)) <= uGUIGaugeEnemy::RageShrinkIcon::STATE_RAGE &&
-            (static_cast<u32>(mRageShrinkIcon.checkState(mpCharacter, false)) & ~1u) == uGUIGaugeEnemy::RageShrinkIcon::STATE_CHANCE) {
-            changeFlow(15u);
-        } else if (mpCharacter != nullptr && mpCharacter->isEnable() &&
-                   static_cast<f32>(mpCharacter->getHp(0u)) < mGaugeInfo.mHpLast) {
-            changeFlow(7u);
-        }
-    }
-    updateDisp();
-    if (mpInstNullDesign != nullptr) {
-        mpInstNullDesign->setVisible(!mIsInitDisp);
     }
 }
 
@@ -344,21 +362,145 @@ void uGUIGaugeEnemyBoss::updateDead() {
     }
 }
 
+void uGUIGaugeEnemyBoss::updateWait() {
+    if (mpCharacter == nullptr || !mpCharacter->isEnable() || mpCharacter->getHp(0u) == 0) {
+        changeFlow(8u);
+    } else if (!mIsInitDisp) {
+        if (static_cast<u32>(reinterpret_cast<const uGUIGaugeEnemy::RageShrinkIcon::STATE&>(mRageShrinkIcon)) <= uGUIGaugeEnemy::RageShrinkIcon::STATE_RAGE &&
+            (static_cast<u32>(mRageShrinkIcon.checkState(mpCharacter, false)) & ~1u) == uGUIGaugeEnemy::RageShrinkIcon::STATE_CHANCE) {
+            changeFlow(15u);
+        } else if (mpCharacter != nullptr && mpCharacter->isEnable() &&
+                   static_cast<f32>(mpCharacter->getHp(0u)) < mGaugeInfo.mHpLast) {
+            changeFlow(7u);
+        }
+    }
+    updateDisp();
+    if (mpInstNullDesign != nullptr) {
+        mpInstNullDesign->setVisible(!mIsInitDisp);
+    }
+}
+
+void uGUIGaugeEnemyBoss::move() {
+    this->uGUIBase::move();
+}
+
+void uGUIGaugeEnemyBoss::draw(cDraw* pDraw) {
+    if (sArea::getInstance()->mpArea[2] != nullptr) {
+        if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mEventBusy) {
+            this->uGUIBase::draw(pDraw);
+        }
+    } else {
+        this->uGUIBase::draw(pDraw);
+    }
+}
+
+void uGUIGaugeEnemyBoss::updatePtr() {
+    if (mpCharacter == nullptr) {
+        return;
+    }
+    if (mpCharacter->isEnable()) {
+        return;
+    }
+    mpCharacter = nullptr;
+}
+
+void uGUIGaugeEnemyBoss::updateExit() {
+    end();
+}
+
 __attribute__((weak)) void uGUIGaugeEnemyBoss::updateDisp() {
     DDON_STUB("uGUIGaugeEnemyBoss::updateDisp")
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGaugeEnemyBoss::updateIconStatus() {
-    DDON_STUB("uGUIGaugeEnemyBoss::updateIconStatus")
-    /* stub */
+void uGUIGaugeEnemyBoss::updateIconStatus() {
+    static const u32 ocd_id_bases[2] = {1, 4097};
+    static const u32 ocd_id_nums[2] = {27, 31};
+    OcdInfo* const ocd_infos_ptrs[2] = {mGoodOcdInfos, mBadOcdInfos};
+    const u32 category_num = 2;
+    cpOcdCtrl* const ocd_ctrl = mpCharacter->getOcdCtrlPtr();
+    const f32 delta_time = getDeltaTime();
+    u32 ocd_id_bitmaps[2] = {};
+    u32 accumulating_ocd_id_bitmaps[2] = {};
+    for (u32 i = 0; i < category_num; i++) {
+        u32 ocd_id_bitmap = 0;
+        u32 accumulating_ocd_id_bitmap = 0;
+        const u32 ocd_id_base = ocd_id_bases[i];
+        const u32 ocd_id_num = ocd_id_nums[i];
+        for (u32 ocd_id_index = 0; ocd_id_index < ocd_id_num; ocd_id_index++) {
+            const u32 ocd_id = ocd_id_base + ocd_id_index;
+            const u32 disp_ocd_id = cGUIUtility::GetDispOcdId(ocd_id);
+            if (cGUIUtility::IsValidOcdId(disp_ocd_id) && mpCharacter->isAbnormalConditionActive(ocd_id)) {
+                const u32 disp_ocd_id_index = disp_ocd_id - ocd_id_base;
+                ocd_id_bitmap |= 1U << disp_ocd_id_index;
+            } else if (cGUIUtility::IsValidAccumulationOcdId(ocd_id) && ocd_ctrl != nullptr) {
+                const f32 ocd_accumulation = ocd_ctrl->getOcdAccumulation(ocd_id);
+                if (ocd_accumulation > 0.0f) {
+                    accumulating_ocd_id_bitmap |= 1U << ocd_id_index;
+                }
+            }
+        }
+        ocd_id_bitmaps[i] = ocd_id_bitmap;
+        accumulating_ocd_id_bitmaps[i] = accumulating_ocd_id_bitmap;
+    }
+    u32 icon_num = 0;
+    for (u32 i = 0; i < category_num; i++) {
+        const u32 ocd_id_bitmap = ocd_id_bitmaps[i];
+        const u32 accumulating_ocd_id_bitmap = accumulating_ocd_id_bitmaps[i];
+        const u32 all_ocd_bitmap = ocd_id_bitmap | accumulating_ocd_id_bitmap;
+        if (all_ocd_bitmap != 0) {
+            OcdInfo* const ocd_infos_ptr = ocd_infos_ptrs[i];
+            const u32 ocd_id_base = ocd_id_bases[i];
+            const u32 ocd_id_num = ocd_id_nums[i];
+            for (u32 ocd_id_index = 0; ocd_id_index < ocd_id_num; ocd_id_index++) {
+                OcdInfo& ocd_info = ocd_infos_ptr[ocd_id_index];
+                f32 frame = -1.0f;
+                nGUIExt::OCD_ICON_ANIM ocd_icon_anim = nGUIExt::OCD_ICON_ANIM_NONE;
+                const u32 ocd_id_mask = 1U << ocd_id_index;
+                const u32 ocd_id = ocd_id_base + ocd_id_index;
+                if (ocd_id_bitmap & ocd_id_mask) {
+                    if (ocd_info.mIconAnim == nGUIExt::OCD_ICON_ANIM_ACCUMULATING) {
+                        frame = 0.0f;
+                        ocd_icon_anim = nGUIExt::OCD_ICON_ANIM_OCCURRED;
+                        mStatusIcons[icon_num].setOccurred(ocd_id, frame);
+                    } else if (ocd_info.mIconAnim == nGUIExt::OCD_ICON_ANIM_OCCURRED) {
+                        frame = ocd_info.mFrame + delta_time;
+                        ocd_icon_anim = nGUIExt::OCD_ICON_ANIM_OCCURRED;
+                        mStatusIcons[icon_num].setOccurred(ocd_id, frame);
+                    } else {
+                        frame = 0.0f;
+                        mStatusIcons[icon_num].set(ocd_id);
+                    }
+                } else if ((accumulating_ocd_id_bitmap & ocd_id_mask) && ocd_ctrl != nullptr) {
+                    const f32 ocd_accumulation = ocd_ctrl->getOcdAccumulation(ocd_id);
+                    if (ocd_accumulation > 0.0f) {
+                        const f32 ocd_endurance_max = ocd_ctrl->getOcdEnduranceMax(ocd_id);
+                        mStatusIcons[icon_num].set(ocd_id, ocd_accumulation, ocd_endurance_max);
+                        frame = 0.0f;
+                        ocd_icon_anim = nGUIExt::OCD_ICON_ANIM_ACCUMULATING;
+                    }
+                }
+                if (frame >= 0.0f) {
+                    cGUIInstNull* const inst_null_jyoutais = mData.mpINST_Null_jyoutais[icon_num];
+                    setInstanceVisible(inst_null_jyoutais, true);
+                    setInstanceExecute(inst_null_jyoutais, true);
+                    const f32 icon_alpha = ocd_icon_anim == nGUIExt::OCD_ICON_ANIM_ACCUMULATING ? uGUIGaugeEnemy::OCD_ICON_ACCUMULATING_ALPHA : 1.0f;
+                    const MtVector4 icon_color_scale(1.0f, 1.0f, 1.0f, icon_alpha);
+                    cGUIUtility::setColorScale(inst_null_jyoutais, icon_color_scale);
+                    icon_num++;
+                }
+                ocd_info.mFrame = frame;
+                ocd_info.mIconAnim = ocd_icon_anim;
+            }
+        }
+    }
+    for (u32 i = icon_num; i < 58; i++) {
+        setInstanceVisible(mData.mpINST_Null_jyoutais[i], false);
+        setInstanceExecute(mData.mpINST_Null_jyoutais[i], false);
+    }
 }
 
-inline uGUIGaugeEnemyBoss::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGaugeEnemyBoss::MyDTI uGUIGaugeEnemyBoss::DTI("uGUIGaugeEnemyBoss", &::uGUIBase::DTI, 8304ul, 0u, 0u);
-
-MtObject* uGUIGaugeEnemyBoss::MyDTI::newInstance() const {
-    return new (16u) uGUIGaugeEnemyBoss;
+const MtDTI& uGUIGaugeEnemyBoss::getDTI() const {
+    return uGUIGaugeEnemyBoss::DTI;
 }
 

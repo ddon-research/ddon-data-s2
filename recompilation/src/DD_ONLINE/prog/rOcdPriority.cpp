@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rOcdPriorityParam::getDTI() const {
-    return rOcdPriorityParam::DTI;
+inline rOcdPriorityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rOcdPriorityParam::MyDTI rOcdPriorityParam::DTI("rOcdPriorityParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* rOcdPriorityParam::MyDTI::newInstance() const {
+    return new (16u) rOcdPriorityParam;
 }
 
 bool rOcdPriorityParam::loadData(MtDataReader& in, cOcdPriorityParam* pData) {
@@ -40,20 +44,16 @@ bool rOcdPriorityParam::loadData(MtDataReader& in, cOcdPriorityParam* pData) {
     return true;
 }
 
+const MtDTI& rOcdPriorityParam::getDTI() const {
+    return rOcdPriorityParam::DTI;
+}
+
 MT_CTSTR rOcdPriorityParam::getExt() const {
     return "opp";
 }
 
 u32 rOcdPriorityParam::getDataVersion() const {
     return 23;
-}
-
-inline rOcdPriorityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rOcdPriorityParam::MyDTI rOcdPriorityParam::DTI("rOcdPriorityParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rOcdPriorityParam::MyDTI::newInstance() const {
-    return new (16u) rOcdPriorityParam;
 }
 
 template cOcdPriorityParam* rTbl2<cOcdPriorityParam>::getData(unsigned int);

@@ -11,24 +11,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataPartyListInfo::getDTI() const {
-    return CDataPartyListInfo::DTI;
-}
-
-void* CDataPartyListInfo::operator new(size_t sz, u32 align) {
-    return CDataPartyListInfo::getAllocator()->memAlloc(sz, align, CDataPartyListInfo::DTI.getID());
-}
-
-void CDataPartyListInfo::operator delete(void* p_addr) {
-    CDataPartyListInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataPartyListInfo::MyDTI::newInstance() const {
-    return new (16u) CDataPartyListInfo;
-}
-
-const MtDTI& CDataPartyMember::getDTI() const {
-    return CDataPartyMember::DTI;
+MtObject* CDataPartyMember::MyDTI::newInstance() const {
+    return new (16u) CDataPartyMember;
 }
 
 void* CDataPartyMember::operator new(size_t sz, u32 align) {
@@ -39,28 +23,20 @@ void CDataPartyMember::operator delete(void* p_addr) {
     CDataPartyMember::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataPartyMember::MyDTI::newInstance() const {
-    return new (16u) CDataPartyMember;
+MtObject* CDataPartyListInfo::MyDTI::newInstance() const {
+    return new (16u) CDataPartyListInfo;
 }
 
-const MtDTI& CDataPartyMemberMaxNum::getDTI() const {
-    return CDataPartyMemberMaxNum::DTI;
+void* CDataPartyListInfo::operator new(size_t sz, u32 align) {
+    return CDataPartyListInfo::getAllocator()->memAlloc(sz, align, CDataPartyListInfo::DTI.getID());
 }
 
-void* CDataPartyMemberMaxNum::operator new(size_t sz, u32 align) {
-    return CDataPartyMemberMaxNum::getAllocator()->memAlloc(sz, align, CDataPartyMemberMaxNum::DTI.getID());
+void CDataPartyListInfo::operator delete(void* p_addr) {
+    CDataPartyListInfo::getAllocator()->memFree(p_addr);
 }
 
-void CDataPartyMemberMaxNum::operator delete(void* p_addr) {
-    CDataPartyMemberMaxNum::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataPartyMemberMaxNum::MyDTI::newInstance() const {
-    return new (16u) CDataPartyMemberMaxNum;
-}
-
-const MtDTI& CDataPartyMemberMinimum::getDTI() const {
-    return CDataPartyMemberMinimum::DTI;
+MtObject* CDataPartyMemberMinimum::MyDTI::newInstance() const {
+    return new (16u) CDataPartyMemberMinimum;
 }
 
 void* CDataPartyMemberMinimum::operator new(size_t sz, u32 align) {
@@ -71,8 +47,32 @@ void CDataPartyMemberMinimum::operator delete(void* p_addr) {
     CDataPartyMemberMinimum::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataPartyMemberMinimum::MyDTI::newInstance() const {
-    return new (16u) CDataPartyMemberMinimum;
+MtObject* CDataPartyMemberMaxNum::MyDTI::newInstance() const {
+    return new (16u) CDataPartyMemberMaxNum;
+}
+
+void* CDataPartyMemberMaxNum::operator new(size_t sz, u32 align) {
+    return CDataPartyMemberMaxNum::getAllocator()->memAlloc(sz, align, CDataPartyMemberMaxNum::DTI.getID());
+}
+
+void CDataPartyMemberMaxNum::operator delete(void* p_addr) {
+    CDataPartyMemberMaxNum::getAllocator()->memFree(p_addr);
+}
+
+const MtDTI& CDataPartyMember::getDTI() const {
+    return CDataPartyMember::DTI;
+}
+
+const MtDTI& CDataPartyListInfo::getDTI() const {
+    return CDataPartyListInfo::DTI;
+}
+
+const MtDTI& CDataPartyMemberMaxNum::getDTI() const {
+    return CDataPartyMemberMaxNum::DTI;
+}
+
+const MtDTI& CDataPartyMemberMinimum::getDTI() const {
+    return CDataPartyMemberMinimum::DTI;
 }
 
 inline CDataPartyMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

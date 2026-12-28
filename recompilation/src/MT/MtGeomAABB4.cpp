@@ -16,12 +16,21 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomAABB4::getDTI() const {
-    return MtGeomAABB4::DTI;
+inline MtGeomAABB4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomAABB4::MyDTI MtGeomAABB4::DTI("MtGeomAABB4", &::MtGeometry::DTI, 112ul, 0u, 0u);
+
+MtObject* MtGeomAABB4::MyDTI::newInstance() const {
+    return new (16) MtGeomAABB4;
 }
 
 void* MtGeomAABB4::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(MtGeomAABB4::DTI)->memAlloc(sz, align, MtGeomAABB4::DTI.mID);
+}
+
+void MtGeomAABB4::createProperty(MtPropertyList& s) {
+    this->MtGeometry::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mAABB4", &mAABB4, 0u, 0u);
 }
 
 void MtGeomAABB4::load(MtDataReader& fin) {
@@ -46,9 +55,8 @@ void MtGeomAABB4::save(MtDataWriter& fout) {
     }
 }
 
-void MtGeomAABB4::createProperty(MtPropertyList& s) {
-    this->MtGeometry::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mAABB4", &mAABB4, 0u, 0u);
+const MtDTI& MtGeomAABB4::getDTI() const {
+    return MtGeomAABB4::DTI;
 }
 
 void MtGeomAABB4::getBoundingAABB(MtAABB& aabb) const {
@@ -84,13 +92,5 @@ void MtGeomAABB4::copy(const MtGeometry& input) {
     mAABB4.maxpos4.z.v.y = static_cast<const MtGeomAABB4&>(input).mAABB4.maxpos4.z.v.y;
     mAABB4.maxpos4.z.v.z = static_cast<const MtGeomAABB4&>(input).mAABB4.maxpos4.z.v.z;
     mAABB4.maxpos4.z.v.w = static_cast<const MtGeomAABB4&>(input).mAABB4.maxpos4.z.v.w;
-}
-
-inline MtGeomAABB4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomAABB4::MyDTI MtGeomAABB4::DTI("MtGeomAABB4", &::MtGeometry::DTI, 112ul, 0u, 0u);
-
-MtObject* MtGeomAABB4::MyDTI::newInstance() const {
-    return new (16) MtGeomAABB4;
 }
 

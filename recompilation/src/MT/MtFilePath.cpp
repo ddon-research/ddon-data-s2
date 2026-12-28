@@ -56,9 +56,6 @@ MtFilePath::MtFilePath(MT_CTSTR path) {
     this->splitPath(mFullPath);
 }
 
-MtFilePath::~MtFilePath() {
-}
-
 void MtFilePath::splitPath(MT_CTSTR path) {
     u32 i = 0;
     mDrive[0] = 0;
@@ -107,5 +104,8 @@ void MtFilePath::splitPath(MT_CTSTR path) {
     } else {
         mExt[0] = 0;
     }
+}
+
+MtFilePath::~MtFilePath() {
 }
 

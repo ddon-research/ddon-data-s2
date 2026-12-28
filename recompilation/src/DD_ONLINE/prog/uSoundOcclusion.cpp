@@ -63,65 +63,26 @@ inline nSoundOcclusion::cCategory::cCategory() {
     setAttribute(0x10000u, true);
 }
 
-const MtDTI& cSoundOcclusionLayoutInfo::getDTI() const {
-    return cSoundOcclusionLayoutInfo::DTI;
+MtObject* nSoundOcclusion::cCategory::MyDTI::newInstance() const {
+    return nullptr;
 }
 
-cSoundOcclusionLayoutInfo::~cSoundOcclusionLayoutInfo() {
+nSoundOcclusion::cCategory::~cCategory() {
 }
 
-MtUI* cSoundOcclusionLayoutInfo::createUI(MtProperty& prop) {
-    return this->cSoundLayoutInfo::createUI(prop);
-}
-
-void cSoundOcclusionLayoutInfo::createProperty(MtPropertyList& s) {
-    this->cSoundLayoutInfo::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mUseType", &mUseType, 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBoundingBoxIndex", &mBoundingBoxIndex, 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHollowManagerIndex", &mHollowManagerIndex, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mContentsIndex", &mContentsIndex[0], 33u, 2u);
-}
-
-void cSoundOcclusionLayoutInfo::setContentsIndex(nZone::cLayoutElement* pLayout) {
-    if (pLayout == nullptr) {
-        return;
-    }
-    mContentsIndex[0] = static_cast<int>(pLayout->getContentsIndex(nSoundOcclusion::cBaseContents::DTI, 0u));
-    mContentsIndex[1] = static_cast<int>(pLayout->getContentsIndex(nSoundOcclusion::cFreeWorkContents::DTI, 0u));
-}
-
-s32 cSoundOcclusionLayoutInfo::getContentsIndex(u32 index) {
-    if (index <= 1u) {
-        return mContentsIndex[index];
-    } else {
-        return -1;
-    }
-}
-
-MtObject* cSoundOcclusionLayoutInfo::MyDTI::newInstance() const {
-    return new (16u) ::cSoundOcclusionLayoutInfo;
-}
-
-const MtDTI& cSoundOcclusionListener::getDTI() const {
-    return cSoundOcclusionListener::DTI;
-}
-
-cSoundOcclusionListener::~cSoundOcclusionListener() {
-}
-
-void cSoundOcclusionListener::notified(const nZone::cLayoutElement& e) {
-}
-
-MtObject* cSoundOcclusionListener::MyDTI::newInstance() const {
-    return new (16u) cSoundOcclusionListener;
-}
-
-const MtDTI& nSoundOcclusion::cBaseContents::getDTI() const {
-    return nSoundOcclusion::cBaseContents::DTI;
-}
-
-MtUI* nSoundOcclusion::cBaseContents::createUI(MtProperty& prop) {
+MtUI* nSoundOcclusion::cCategory::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
+}
+
+void nSoundOcclusion::cCategory::createProperty(MtPropertyList& s) {
+    this->::cZoneContents::createProperty(s);
+}
+
+MtObject* nSoundOcclusion::cBaseContents::MyDTI::newInstance() const {
+    return new (16u) ::nSoundOcclusion::cBaseContents;
+}
+
+nSoundOcclusion::cBaseContents::~cBaseContents() {
 }
 
 void nSoundOcclusion::cBaseContents::createProperty(MtPropertyList& s) {
@@ -136,41 +97,15 @@ void nSoundOcclusion::cBaseContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "VolumeRate", &mVolumeRate, 0u, 0u);
 }
 
-MtObject* nSoundOcclusion::cBaseContents::MyDTI::newInstance() const {
-    return new (16u) ::nSoundOcclusion::cBaseContents;
-}
-
-const MtDTI& nSoundOcclusion::cCategory::getDTI() const {
-    return nSoundOcclusion::cCategory::DTI;
-}
-
-nSoundOcclusion::cCategory::~cCategory() {
-}
-
-MtUI* nSoundOcclusion::cCategory::createUI(MtProperty& prop) {
+MtUI* nSoundOcclusion::cBaseContents::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
-void nSoundOcclusion::cCategory::createProperty(MtPropertyList& s) {
-    this->::cZoneContents::createProperty(s);
-}
-
-MtObject* nSoundOcclusion::cCategory::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-nSoundOcclusion::cBaseContents::~cBaseContents() {
-}
-
-const MtDTI& nSoundOcclusion::cFreeWorkContents::getDTI() const {
-    return nSoundOcclusion::cFreeWorkContents::DTI;
+MtObject* nSoundOcclusion::cFreeWorkContents::MyDTI::newInstance() const {
+    return new (16u) nSoundOcclusion::cFreeWorkContents;
 }
 
 nSoundOcclusion::cFreeWorkContents::~cFreeWorkContents() {
-}
-
-MtUI* nSoundOcclusion::cFreeWorkContents::createUI(MtProperty& prop) {
-    return this->::MtObject::createUI(prop);
 }
 
 void nSoundOcclusion::cFreeWorkContents::createProperty(MtPropertyList& s) {
@@ -181,154 +116,27 @@ void nSoundOcclusion::cFreeWorkContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "FreeWork3", &mFreeWork[3], 0u, 0u);
 }
 
-MtObject* nSoundOcclusion::cFreeWorkContents::MyDTI::newInstance() const {
-    return new (16u) nSoundOcclusion::cFreeWorkContents;
+MtUI* nSoundOcclusion::cFreeWorkContents::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
 }
 
-const MtDTI& uSoundOcclusion::getDTI() const {
-    return uSoundOcclusion::DTI;
+MtObject* uSoundOcclusion::cOcclusionGroupManager::MyDTI::newInstance() const {
+    return new (16u) uSoundOcclusion::cOcclusionGroupManager;
 }
 
-void* uSoundOcclusion::operator new(size_t sz, u32 align) {
-    return uSoundOcclusion::getAllocator()->memAlloc(sz, align, uSoundOcclusion::DTI.getID());
+uSoundOcclusion::cOcclusionGroupManager::~cOcclusionGroupManager() {
 }
 
-uSoundOcclusion::uSoundOcclusion() : mpHollowManager(nullptr), mHollowManagerNum(0), mIsUseZoneSystemSpaceDivision(true) {
+void uSoundOcclusion::cOcclusionGroupManager::createProperty(MtPropertyList& s) {
+    this->uSoundZoneBase::cGroupManager::createProperty(s);
 }
 
-__attribute__((noinline)) uSoundOcclusion::~uSoundOcclusion() {
-    DDON_STUB("uSoundOcclusion::~uSoundOcclusion")
-    /* stub */
+MtUI* uSoundOcclusion::cOcclusionGroupManager::createUI(MtProperty& prop) {
+    return this->uSoundZoneBase::cGroupManager::createUI(prop);
 }
 
-MtUI* uSoundOcclusion::createUI(MtProperty& prop) {
-    return this->uSoundZoneBase::createUI(prop);
-}
-
-void uSoundOcclusion::createProperty(MtPropertyList& s) {
-    this->uSoundZoneBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mZoneListener", static_cast<MtObject*>(&mZoneListener), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsUseZoneSystemSpaceDivision", &mIsUseZoneSystemSpaceDivision, 0u, 0u);
-    if (mpHollowManager == nullptr) {
-        return;
-    }
-    s << MtProperty(static_cast<MtObject*>(this), "mpHollowManager", static_cast<MtObject*>(mpHollowManager), 36u, mHollowManagerNum);
-}
-
-void uSoundOcclusion::setup() {
-    this->uSoundZoneBase::setup();
-}
-
-__attribute__((weak)) void uSoundOcclusion::move() {
-    DDON_STUB("uSoundOcclusion::move")
-    /* stub */
-}
-
-void uSoundOcclusion::draw(cDraw* pDraw) {
-}
-
-const MtDTI* uSoundOcclusion::getGroupManagerDTI() const {
-    return &uSoundOcclusion::cOcclusionGroupManager::DTI;
-}
-
-cSoundZoneListener* uSoundOcclusion::getZoneListener() {
-    return &mZoneListener;
-}
-
-MtVector3 uSoundOcclusion::getZoneListenerPos() {
-    return (&mZoneListener)->myPos();
-}
-
-void uSoundOcclusion::setZoneListenerPos(const MtVector3& NewListenerPos) {
-    (&mZoneListener)->setMyPos(NewListenerPos);
-}
-
-void uSoundOcclusion::setupFromResource(rZone* pRes) {
-    this->uSoundZoneBase::setupFromResource(pRes);
-    setUseTypeAll();
-    mBoundingBox.createAllBoundingBox(getZoneLayout());
-    createHollowManager(pRes);
-    setMaxVolumeRateToHollowManagerAll(pRes);
-}
-
-void uSoundOcclusion::setupFromResource(rZone* pRes, const MtVector3& pos) {
-    this->uSoundZoneBase::setupFromResource(pRes, pos);
-    setUseTypeAll();
-    mBoundingBox.createAllBoundingBox(getZoneLayout());
-    createHollowManager(pRes);
-    setMaxVolumeRateToHollowManagerAll(pRes);
-}
-
-__attribute__((weak)) f32 uSoundOcclusion::calcOcclusionVolumeRate(const MtVector3& listenerPos, const MtVector3& requestPos) {
-    DDON_STUB("uSoundOcclusion::calcOcclusionVolumeRate")
-    return {};
-}
-
-void uSoundOcclusion::errorCheckZoneLayout(cZoneLayout* pZone) {
-}
-
-__attribute__((weak)) f32 uSoundOcclusion::calcOcclusionVolumeRateSub(const MtLineSegment& line, uSoundOcclusion::cBoundingBox::BoundingWork* boundingArray, const u32 arrayNum, bool* pIsHit) {
-    DDON_STUB("uSoundOcclusion::calcOcclusionVolumeRateSub")
-    return {};
-}
-
-__attribute__((weak)) f32 uSoundOcclusion::occlusionSurrounding(nZone::ShapeInfoPanel* pPanel, nSoundOcclusion::cBaseContents* pContents, const uSoundOcclusion::HIT_PANEL_INFO& hitInfo) {
-    DDON_STUB("uSoundOcclusion::occlusionSurrounding")
-    return {};
-}
-
-__attribute__((weak)) u32 uSoundOcclusion::checkHitHollow(cZoneLayout* pZone, nZone::cLayoutElement* pHitLayout, cSoundOcclusionLayoutInfo* pHitLayoutInfo, nSoundOcclusion::cBaseContents* pHitContents, const MtLineSegment& line, uSoundOcclusion::HIT_PANEL_INFO* pHitInfo) {
-    DDON_STUB("uSoundOcclusion::checkHitHollow")
-    return {};
-}
-
-bool uSoundOcclusion::isHitPanelVsLine(const nZone::ShapeInfoPanel& Panel, const MtLineSegment& line, uSoundOcclusion::HIT_PANEL_INFO* pHitInfo) const {
-    if (pHitInfo == nullptr) {
-        return false;
-    }
-    MtTriangle triangle;
-    MtVector3 hitPos;
-    triangle = Panel.getTriangle(0);
-    if (MtCollision::intersect(triangle, line, hitPos)) {
-        pHitInfo->HitType = HIT_TRIANGLE_301;
-        pHitInfo->HitPos = hitPos;
-        return true;
-    }
-    triangle = Panel.getTriangle(1);
-    if (MtCollision::intersect(triangle, line, hitPos)) {
-        pHitInfo->HitType = HIT_TRIANGLE_231;
-        pHitInfo->HitPos = hitPos;
-        return true;
-    }
-    return false;
-}
-
-__attribute__((weak)) bool uSoundOcclusion::followMatrixOcc() {
-    DDON_STUB("uSoundOcclusion::followMatrixOcc")
-    return {};
-}
-
-__attribute__((weak)) void uSoundOcclusion::createHollowManager(rZone* pRZone) {
-    DDON_STUB("uSoundOcclusion::createHollowManager")
-    /* stub */
-}
-
-__attribute__((weak)) void uSoundOcclusion::setMaxVolumeRateToHollowManagerAll(rZone* pRZone) {
-    DDON_STUB("uSoundOcclusion::setMaxVolumeRateToHollowManagerAll")
-    /* stub */
-}
-
-__attribute__((weak)) void uSoundOcclusion::setUseTypeAll() {
-    DDON_STUB("uSoundOcclusion::setUseTypeAll")
-    /* stub */
-}
-
-MtObject* uSoundOcclusion::MyDTI::newInstance() const {
-    return new (16u) uSoundOcclusion;
-}
-
-const MtDTI& uSoundOcclusion::cBoundingBox::getDTI() const {
-    return uSoundOcclusion::cBoundingBox::DTI;
+MtObject* uSoundOcclusion::cBoundingBox::MyDTI::newInstance() const {
+    return new (16u) uSoundOcclusion::cBoundingBox;
 }
 
 uSoundOcclusion::cBoundingBox::~cBoundingBox() {
@@ -343,11 +151,11 @@ uSoundOcclusion::cBoundingBox::~cBoundingBox() {
     mpDynamicBoundingArray = nullptr;
 }
 
-MtUI* uSoundOcclusion::cBoundingBox::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+void uSoundOcclusion::cBoundingBox::createProperty(MtPropertyList& s) {
 }
 
-void uSoundOcclusion::cBoundingBox::createProperty(MtPropertyList& s) {
+MtUI* uSoundOcclusion::cBoundingBox::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 void uSoundOcclusion::cBoundingBox::createAllBoundingBox(cZoneLayout* pZone) {
@@ -474,22 +282,86 @@ uSoundOcclusion::cBoundingBox::PairWork* uSoundOcclusion::cBoundingBox::createPa
     return pPairWork;
 }
 
-__attribute__((weak)) uSoundOcclusion::cBoundingBox::BoundingWork* uSoundOcclusion::cBoundingBox::createBoundingBox(cZoneLayout* pZone, uSoundOcclusion::cBoundingBox::PairWork* pairWork, const u32 pairWorkNum, u16* pBoundingNum) {
-    DDON_STUB("uSoundOcclusion::cBoundingBox::createBoundingBox")
-    return nullptr;
+uSoundOcclusion::cBoundingBox::BoundingWork* uSoundOcclusion::cBoundingBox::createBoundingBox(cZoneLayout* pZone, uSoundOcclusion::cBoundingBox::PairWork* pairWork, const u32 pairWorkNum, u16* pBoundingNum) {
+    *pBoundingNum = 0;
+    const u32 layoutNum = pZone->getLayoutElementNum();
+    if (layoutNum == 0) {
+        return nullptr;
+    }
+    BoundingWork* tempBounding = new BoundingWork[layoutNum];
+    if (!tempBounding) {
+        return nullptr;
+    }
+    u16 boundingNum = 0;
+    for (u32 i = 0; i < pairWorkNum; ++i) {
+        if (!pairWork[i].IsSetBounding) {
+            if (pairWork[i].NearWorkIndex == 0xFFFFFFFF) {
+                tempBounding[boundingNum].PairIndex[0] = pairWork[i].MyLayoutIndex;
+                pairWork[i].IsSetBounding = true;
+            } else {
+                tempBounding[boundingNum].PairIndex[0] = pairWork[i].MyLayoutIndex;
+                tempBounding[boundingNum].PairIndex[1] = pairWork[pairWork[i].NearWorkIndex].MyLayoutIndex;
+                pairWork[i].IsSetBounding = true;
+                pairWork[pairWork[i].NearWorkIndex].IsSetBounding = true;
+            }
+            ++boundingNum;
+        }
+    }
+    if (boundingNum == 0) {
+        delete[] tempBounding;
+        return nullptr;
+    }
+    BoundingWork* bounding = new BoundingWork[boundingNum];
+    if (!bounding) {
+        delete[] tempBounding;
+        return nullptr;
+    }
+    cSoundOcclusionLayoutInfo* pLayoutInfo;
+    for (u32 i = 0; i < boundingNum; ++i) {
+        bounding[i].PairIndex[0] = tempBounding[i].PairIndex[0];
+        bounding[i].PairIndex[1] = tempBounding[i].PairIndex[1];
+        pLayoutInfo = static_cast<cSoundOcclusionLayoutInfo*>(nSoundZone::getLayoutInfoFromZoneLayout(pZone, bounding[i].PairIndex[0]));
+        if (pLayoutInfo) {
+            pLayoutInfo->setBoundingBoxIndex(i);
+        }
+        pLayoutInfo = static_cast<cSoundOcclusionLayoutInfo*>(nSoundZone::getLayoutInfoFromZoneLayout(pZone, bounding[i].PairIndex[1]));
+        if (pLayoutInfo) {
+            pLayoutInfo->setBoundingBoxIndex(i);
+        }
+        calcSetAABB(pZone, &bounding[i]);
+    }
+    delete[] tempBounding;
+    *pBoundingNum = boundingNum;
+    return bounding;
 }
 
-__attribute__((weak)) void uSoundOcclusion::cBoundingBox::calcSetAABB(cZoneLayout* pZone, uSoundOcclusion::cBoundingBox::BoundingWork* pBoundingWork) {
-    DDON_STUB("uSoundOcclusion::cBoundingBox::calcSetAABB")
-    /* stub */
+void uSoundOcclusion::cBoundingBox::calcSetAABB(cZoneLayout* pZone, uSoundOcclusion::cBoundingBox::BoundingWork* pBoundingWork) {
+    nZone::ShapeInfoBase* pShape = nSoundZone::getShapeFromZoneLayout(pZone, pBoundingWork->PairIndex[0]);
+    nZone::ShapeInfoPanel* pPanel;
+    MtVector3 vertex[4];
+    if (pShape && pShape->getShapeType() == nZone::ShapeInfoBase::SHAPE_TYPE_PANEL) {
+        pPanel = static_cast<nZone::ShapeInfoPanel*>(pShape);
+        for (u32 i = 0; i < 4; ++i) {
+            vertex[i] = pPanel->getVertex(i);
+        }
+        pBoundingWork->AABB.minpos = checkGetMin(vertex[0], vertex[1], vertex[2], vertex[3]);
+        pBoundingWork->AABB.maxpos = checkGetMax(vertex[0], vertex[1], vertex[2], vertex[3]);
+    }
+    pShape = nSoundZone::getShapeFromZoneLayout(pZone, pBoundingWork->PairIndex[1]);
+    if (pShape && pShape->getShapeType() == nZone::ShapeInfoBase::SHAPE_TYPE_PANEL) {
+        pPanel = static_cast<nZone::ShapeInfoPanel*>(pShape);
+        for (u32 i = 0; i < 4; ++i) {
+            vertex[i] = pPanel->getVertex(i);
+        }
+        const MtVector3 min = checkGetMin(vertex[0], vertex[1], vertex[2], vertex[3]);
+        pBoundingWork->AABB.minpos = pBoundingWork->AABB.minpos.minimize(min);
+        const MtVector3 max = checkGetMax(vertex[0], vertex[1], vertex[2], vertex[3]);
+        pBoundingWork->AABB.maxpos = pBoundingWork->AABB.maxpos.maximize(max);
+    }
 }
 
-MtObject* uSoundOcclusion::cBoundingBox::MyDTI::newInstance() const {
-    return new (16u) uSoundOcclusion::cBoundingBox;
-}
-
-const MtDTI& uSoundOcclusion::cHollowManager::getDTI() const {
-    return uSoundOcclusion::cHollowManager::DTI;
+MtObject* uSoundOcclusion::cHollowManager::MyDTI::newInstance() const {
+    return new (16u) uSoundOcclusion::cHollowManager;
 }
 
 uSoundOcclusion::cHollowManager::~cHollowManager() {
@@ -499,37 +371,333 @@ uSoundOcclusion::cHollowManager::~cHollowManager() {
     MtMemoryAllocator::getAllocator(uSoundOcclusion::cHollowManager::DTI)->memFree(static_cast<void*>(mpIndexArray));
 }
 
-MtUI* uSoundOcclusion::cHollowManager::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
 void uSoundOcclusion::cHollowManager::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mHollowId", &mHollowId, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mIndexArrayNum", &mIndexArrayNum, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpIndexArray", mpIndexArray, 33u, mIndexArrayNum);
 }
 
-MtObject* uSoundOcclusion::cHollowManager::MyDTI::newInstance() const {
-    return new (16u) uSoundOcclusion::cHollowManager;
+MtUI* uSoundOcclusion::cHollowManager::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* uSoundOcclusion::MyDTI::newInstance() const {
+    return new (16u) uSoundOcclusion;
+}
+
+void* uSoundOcclusion::operator new(size_t sz, u32 align) {
+    return uSoundOcclusion::getAllocator()->memAlloc(sz, align, uSoundOcclusion::DTI.getID());
+}
+
+uSoundOcclusion::uSoundOcclusion() : mpHollowManager(nullptr), mHollowManagerNum(0), mIsUseZoneSystemSpaceDivision(true) {
+}
+
+uSoundOcclusion::~uSoundOcclusion() {
+    if (mpHollowManager != nullptr) {
+        delete[] mpHollowManager;
+        mpHollowManager = nullptr;
+    }
+    cSoundZoneListener* pListener = getZoneListener();
+    sZone::getInstance()->removeListener(pListener);
+}
+
+void uSoundOcclusion::createProperty(MtPropertyList& s) {
+    this->uSoundZoneBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mZoneListener", static_cast<MtObject*>(&mZoneListener), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsUseZoneSystemSpaceDivision", &mIsUseZoneSystemSpaceDivision, 0u, 0u);
+    if (mpHollowManager == nullptr) {
+        return;
+    }
+    s << MtProperty(static_cast<MtObject*>(this), "mpHollowManager", static_cast<MtObject*>(mpHollowManager), 36u, mHollowManagerNum);
+}
+
+MtUI* uSoundOcclusion::createUI(MtProperty& prop) {
+    return this->uSoundZoneBase::createUI(prop);
+}
+
+void uSoundOcclusion::setup() {
+    this->uSoundZoneBase::setup();
+}
+
+void uSoundOcclusion::draw(cDraw* pDraw) {
+}
+
+void uSoundOcclusion::move() {
+    if (mpParentModel) {
+        mFollowMatrix = mpParentModel->getWorldMatrix(mParentJntNo);
+    }
+    updateZoneHit();
+    bool isDynamic = followMatrixOcc();
+    if (!mIsUseZoneSystemSpaceDivision && isDynamic) {
+        mBoundingBox.createDynamicBoundingBox(getZoneLayout());
+    }
+    mFollowMatrixOld = mFollowMatrix;
+}
+
+bool uSoundOcclusion::followMatrixOcc() {
+    if (mpParentModel == nullptr) {
+        return false;
+    }
+    if (mFollowMatrix.m[0] == mFollowMatrixOld.m[0] &&
+        mFollowMatrix.m[1] == mFollowMatrixOld.m[1] &&
+        mFollowMatrix.m[2] == mFollowMatrixOld.m[2] &&
+        mFollowMatrix.m[3] == mFollowMatrixOld.m[3]) {
+        return false;
+    }
+    cBoundingBox::BoundingWork* pBounding = mBoundingBox.getDynamicBounding();
+    if (pBounding == nullptr) {
+        return false;
+    }
+    cZoneLayout* pZone = getZoneLayout();
+    if (pZone == nullptr) {
+        return false;
+    }
+    const u32 boundingNum = mBoundingBox.getDynamicBoundingNum();
+    for (u32 i = 0; i < boundingNum; ++i) {
+        for (u32 k = 0; k < 2; ++k) {
+            nZone::cLayoutElement* pLayout = pZone->getLayoutElement(pBounding[i].PairIndex[k]);
+            if (pLayout == nullptr) {
+                continue;
+            }
+            nZone::ShapeInfoBase* pShape = pLayout->getShapeInfo();
+            if (pShape == nullptr) {
+                continue;
+            }
+            cSoundLayoutInfo* pLayoutInfo = static_cast<cSoundLayoutInfo*>(pLayout->getExtendObj());
+            if (pLayoutInfo == nullptr) {
+                continue;
+            }
+            const nZone::ShapeInfoBase* pOriginalShape = pLayoutInfo->getOriginalShape();
+            if (pOriginalShape == nullptr) {
+                continue;
+            }
+            pLayout->setDynamic(true);
+            pOriginalShape->mulMatrix(*pShape, mFollowMatrix);
+        }
+    }
+    return true;
+}
+
+void uSoundOcclusion::errorCheckZoneLayout(cZoneLayout* pZone) {
+}
+
+void uSoundOcclusion::setupFromResource(rZone* pRes) {
+    this->uSoundZoneBase::setupFromResource(pRes);
+    setUseTypeAll();
+    mBoundingBox.createAllBoundingBox(getZoneLayout());
+    createHollowManager(pRes);
+    setMaxVolumeRateToHollowManagerAll(pRes);
+}
+
+void uSoundOcclusion::setUseTypeAll() {
+    cZoneLayout* pZone = getZoneLayout();
+    if (!pZone) {
+        return;
+    }
+    const u32 layoutNum = pZone->getLayoutElementNum();
+    for (u32 i = 0; i < layoutNum; i++) {
+        nZone::cLayoutElement* pLayout = pZone->getLayoutElement(i);
+        if (!pLayout) {
+            continue;
+        }
+        cSoundOcclusionLayoutInfo* pLayoutInfo = static_cast<cSoundOcclusionLayoutInfo*>(pLayout->getExtendObj());
+        if (!pLayoutInfo) {
+            continue;
+        }
+        nZone::ShapeInfoBase* pShape = pLayout->getShapeInfo();
+        if (pShape && pShape->getShapeType() == nZone::ShapeInfoBase::SHAPE_TYPE_PANEL) {
+            u32 contentsIndex = pLayoutInfo->getContentsIndex(0);
+            nSoundOcclusion::cBaseContents* pContents = static_cast<nSoundOcclusion::cBaseContents*>(pLayout->getContents(contentsIndex));
+            if (pContents) {
+                if (pContents->mOption & nSoundOcclusion::OPTION_DYNAMIC_MOVE) {
+                    pLayoutInfo->setUseType(cSoundOcclusionLayoutInfo::USE_TYPE_DYNAMIC);
+                } else {
+                    pLayoutInfo->setUseType(cSoundOcclusionLayoutInfo::USE_TYPE_STATIC);
+                }
+            }
+        } else {
+            pLayoutInfo->setUseType(cSoundOcclusionLayoutInfo::USE_TYPE_NONE);
+        }
+    }
+}
+
+__attribute__((weak)) void uSoundOcclusion::createHollowManager(rZone* pRZone) {
+    DDON_STUB("uSoundOcclusion::createHollowManager")
+    /* stub */
+}
+
+void uSoundOcclusion::setMaxVolumeRateToHollowManagerAll(rZone* pRZone) {
+    for (u32 i = 0; i < mHollowManagerNum; i++) {
+        cHollowManager& NowHollowManager = mpHollowManager[i];
+        cZoneLayout* pZone = getZoneLayout();
+        if (pZone == nullptr) {
+            return;
+        }
+        f32 maxVolRate = -1.0f;
+        for (u32 i = 0; i < NowHollowManager.getZoneLayoutIndexNum(); i++) {
+            const u32 LayoutIndex = NowHollowManager.getZoneLayoutIndex(i);
+            nZone::cLayoutElement* pLayout = pRZone->getLayoutElement(LayoutIndex);
+            if (pLayout == nullptr) {
+                continue;
+            }
+            cSoundOcclusionLayoutInfo* pLayoutInfo = static_cast<cSoundOcclusionLayoutInfo*>(pLayout->getExtendObj());
+            if (pLayoutInfo == nullptr) {
+                continue;
+            }
+            nSoundOcclusion::cBaseContents* pContents = static_cast<nSoundOcclusion::cBaseContents*>(nSoundZone::getContentsFromLayout(pLayout, 0));
+            if (pContents == nullptr) {
+                continue;
+            }
+            maxVolRate = pContents->mVolumeRate > maxVolRate ? pContents->mVolumeRate : maxVolRate;
+        }
+        NowHollowManager.setMaxVolumeRate(static_cast<s32>(maxVolRate));
+    }
+}
+
+void uSoundOcclusion::setupFromResource(rZone* pRes, const MtVector3& pos) {
+    this->uSoundZoneBase::setupFromResource(pRes, pos);
+    setUseTypeAll();
+    mBoundingBox.createAllBoundingBox(getZoneLayout());
+    createHollowManager(pRes);
+    setMaxVolumeRateToHollowManagerAll(pRes);
+}
+
+__attribute__((weak)) f32 uSoundOcclusion::calcOcclusionVolumeRate(const MtVector3& listenerPos, const MtVector3& requestPos) {
+    DDON_STUB("uSoundOcclusion::calcOcclusionVolumeRate")
+    return {};
+}
+
+__attribute__((weak)) f32 uSoundOcclusion::calcOcclusionVolumeRateSub(const MtLineSegment& line, uSoundOcclusion::cBoundingBox::BoundingWork* boundingArray, const u32 arrayNum, bool* pIsHit) {
+    DDON_STUB("uSoundOcclusion::calcOcclusionVolumeRateSub")
+    return {};
+}
+
+bool uSoundOcclusion::isHitPanelVsLine(const nZone::ShapeInfoPanel& Panel, const MtLineSegment& line, uSoundOcclusion::HIT_PANEL_INFO* pHitInfo) const {
+    if (pHitInfo == nullptr) {
+        return false;
+    }
+    MtTriangle triangle;
+    MtVector3 hitPos;
+    triangle = Panel.getTriangle(0);
+    if (MtCollision::intersect(triangle, line, hitPos)) {
+        pHitInfo->HitType = HIT_TRIANGLE_301;
+        pHitInfo->HitPos = hitPos;
+        return true;
+    }
+    triangle = Panel.getTriangle(1);
+    if (MtCollision::intersect(triangle, line, hitPos)) {
+        pHitInfo->HitType = HIT_TRIANGLE_231;
+        pHitInfo->HitPos = hitPos;
+        return true;
+    }
+    return false;
+}
+
+__attribute__((weak)) u32 uSoundOcclusion::checkHitHollow(cZoneLayout* pZone, nZone::cLayoutElement* pHitLayout, cSoundOcclusionLayoutInfo* pHitLayoutInfo, nSoundOcclusion::cBaseContents* pHitContents, const MtLineSegment& line, uSoundOcclusion::HIT_PANEL_INFO* pHitInfo) {
+    DDON_STUB("uSoundOcclusion::checkHitHollow")
+    return {};
+}
+
+__attribute__((weak)) f32 uSoundOcclusion::occlusionSurrounding(nZone::ShapeInfoPanel* pPanel, nSoundOcclusion::cBaseContents* pContents, const uSoundOcclusion::HIT_PANEL_INFO& hitInfo) {
+    DDON_STUB("uSoundOcclusion::occlusionSurrounding")
+    return {};
+}
+
+MtObject* cSoundOcclusionLayoutInfo::MyDTI::newInstance() const {
+    return new (16u) ::cSoundOcclusionLayoutInfo;
+}
+
+cSoundOcclusionLayoutInfo::~cSoundOcclusionLayoutInfo() {
+}
+
+MtUI* cSoundOcclusionLayoutInfo::createUI(MtProperty& prop) {
+    return this->cSoundLayoutInfo::createUI(prop);
+}
+
+void cSoundOcclusionLayoutInfo::createProperty(MtPropertyList& s) {
+    this->cSoundLayoutInfo::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseType", &mUseType, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBoundingBoxIndex", &mBoundingBoxIndex, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHollowManagerIndex", &mHollowManagerIndex, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mContentsIndex", &mContentsIndex[0], 33u, 2u);
+}
+
+void cSoundOcclusionLayoutInfo::setContentsIndex(nZone::cLayoutElement* pLayout) {
+    if (pLayout == nullptr) {
+        return;
+    }
+    mContentsIndex[0] = static_cast<int>(pLayout->getContentsIndex(nSoundOcclusion::cBaseContents::DTI, 0u));
+    mContentsIndex[1] = static_cast<int>(pLayout->getContentsIndex(nSoundOcclusion::cFreeWorkContents::DTI, 0u));
+}
+
+s32 cSoundOcclusionLayoutInfo::getContentsIndex(u32 index) {
+    if (index <= 1u) {
+        return mContentsIndex[index];
+    } else {
+        return -1;
+    }
+}
+
+MtObject* cSoundOcclusionListener::MyDTI::newInstance() const {
+    return new (16u) cSoundOcclusionListener;
+}
+
+cSoundOcclusionListener::~cSoundOcclusionListener() {
+}
+
+void cSoundOcclusionListener::notified(const nZone::cLayoutElement& e) {
+}
+
+const MtDTI& nSoundOcclusion::cCategory::getDTI() const {
+    return nSoundOcclusion::cCategory::DTI;
+}
+
+const MtDTI& nSoundOcclusion::cBaseContents::getDTI() const {
+    return nSoundOcclusion::cBaseContents::DTI;
+}
+
+const MtDTI& nSoundOcclusion::cFreeWorkContents::getDTI() const {
+    return nSoundOcclusion::cFreeWorkContents::DTI;
 }
 
 const MtDTI& uSoundOcclusion::cOcclusionGroupManager::getDTI() const {
     return uSoundOcclusion::cOcclusionGroupManager::DTI;
 }
 
-uSoundOcclusion::cOcclusionGroupManager::~cOcclusionGroupManager() {
+const MtDTI& uSoundOcclusion::cBoundingBox::getDTI() const {
+    return uSoundOcclusion::cBoundingBox::DTI;
 }
 
-MtUI* uSoundOcclusion::cOcclusionGroupManager::createUI(MtProperty& prop) {
-    return this->uSoundZoneBase::cGroupManager::createUI(prop);
+const MtDTI& uSoundOcclusion::cHollowManager::getDTI() const {
+    return uSoundOcclusion::cHollowManager::DTI;
 }
 
-void uSoundOcclusion::cOcclusionGroupManager::createProperty(MtPropertyList& s) {
-    this->uSoundZoneBase::cGroupManager::createProperty(s);
+const MtDTI& cSoundOcclusionListener::getDTI() const {
+    return cSoundOcclusionListener::DTI;
 }
 
-MtObject* uSoundOcclusion::cOcclusionGroupManager::MyDTI::newInstance() const {
-    return new (16u) uSoundOcclusion::cOcclusionGroupManager;
+const MtDTI& uSoundOcclusion::getDTI() const {
+    return uSoundOcclusion::DTI;
+}
+
+const MtDTI* uSoundOcclusion::getGroupManagerDTI() const {
+    return &uSoundOcclusion::cOcclusionGroupManager::DTI;
+}
+
+cSoundZoneListener* uSoundOcclusion::getZoneListener() {
+    return &mZoneListener;
+}
+
+MtVector3 uSoundOcclusion::getZoneListenerPos() {
+    return (&mZoneListener)->myPos();
+}
+
+void uSoundOcclusion::setZoneListenerPos(const MtVector3& NewListenerPos) {
+    (&mZoneListener)->setMyPos(NewListenerPos);
+}
+
+const MtDTI& cSoundOcclusionLayoutInfo::getDTI() const {
+    return cSoundOcclusionLayoutInfo::DTI;
 }
 
 inline nSoundOcclusion::cCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

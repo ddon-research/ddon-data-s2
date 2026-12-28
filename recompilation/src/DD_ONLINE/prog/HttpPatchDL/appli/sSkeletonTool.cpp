@@ -11,16 +11,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sSkeletonTool::getDTI() const {
-    return sSkeletonTool::DTI;
-}
-
 inline sSkeletonTool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sSkeletonTool::MyDTI sSkeletonTool::DTI("sSkeletonTool", &::sTool::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sSkeletonTool::MyDTI::newInstance() const {
-    DDON_STUB("sSkeletonTool::MyDTI::newInstance")
-    return nullptr;
+MtObject* sSkeletonTool::MyDTI::newInstance() const {
+    return new (16u) sSkeletonTool(64 * 1024);
+}
+
+const MtDTI& sSkeletonTool::getDTI() const {
+    return sSkeletonTool::DTI;
 }
 

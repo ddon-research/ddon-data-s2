@@ -283,6 +283,7 @@ public:
 public:
     class cKilledEnemy : public MtObject
     {
+        friend class sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -506,6 +507,7 @@ public:
     public:
         class cCallbackElapsedTime : public MtObject
         {
+            friend class sQuestManagerExt;
         public:
             cCallbackElapsedTime(u32 time, MtObject* pClass, void(MtObject::*pCallback)());
             void callback();
@@ -1630,8 +1632,35 @@ inline void* sQuestManagerExt::cSayInfo::operator new(size_t sz, void* p_addr) {
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 
+inline void sQuestManagerExt::addReleaseContents(u32 addContents) {
+    mReleaseContents.set(addContents);
+}
+
+inline void sQuestManagerExt::callbackFinishCycleContentsTimer() {
+    sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 168), sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, nullptr, nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+}
+
+inline void sQuestManagerExt::clearFuncChkData() {
+    mFuncChkArray.deleteAll(true);
+}
+
+inline sQuestManagerExt::cKilledEnemy* sQuestManagerExt::findKilledEnemy(u32 stageNo, u32 enemyId) {
+    const u32 num = mKilledEnemy.length();
+    for (u32 i = 0; i < num; ++i) {
+        cKilledEnemy* pKilledEnemy = mKilledEnemy[i];
+        if (pKilledEnemy->mStageNo == stageNo && pKilledEnemy->mEnemyId == enemyId) {
+            return pKilledEnemy;
+        }
+    }
+    return nullptr;
+}
+
 inline cAreaReleaseManager* sQuestManagerExt::getAreaReleaseMgr() const {
     return static_cast<cAreaReleaseManager*>(this->getFunctionManager(nQuest::FUNCTION_TYPE_AREA_RELEASE));
+}
+
+inline u32 sQuestManagerExt::getEndContentsClearTimeU32() {
+    return mEndContentsInfo.mPlayTimeMillSec;
 }
 
 inline cQuestFunctionManagerBase* sQuestManagerExt::getFunctionManager(nQuest::FUNCTION_TYPE type) const {
@@ -1669,6 +1698,11 @@ inline cQuestPartyManager* sQuestManagerExt::getQuestPartyMgr() const {
     return static_cast<cQuestPartyManager*>(this->getFunctionManager(nQuest::FUNCTION_TYPE_PARTY));
 }
 
+inline u8 sQuestManagerExt::getRno() const {
+    // unproven
+    return mRno0;
+}
+
 inline bool sQuestManagerExt::isClearedQuest(nQuest::SV_QUEST_TYPE questType, nQuest::QUEST_ID questId) const {
     const nQuest::QuestIdArray* pList;
     switch (questType) {
@@ -1700,10 +1734,42 @@ inline bool sQuestManagerExt::isGetCycleContentsInfoList() const {
     return mIsGetCycleContentsInfoList;
 }
 
+inline bool sQuestManagerExt::isGetCycleContentsRewardList() const {
+    return mIsCompleteGetCycleContentsRewardList;
+}
+
+inline bool sQuestManagerExt::isGetRewardBoxList() const {
+    return mIsCompleteGetRewardList;
+}
+
+inline bool sQuestManagerExt::isPartyBonus(nQuest::SCHEDULE_ID scheduleId) const {
+    const u32 num = mPartyBonusInfoList.length();
+    for (u32 i = 0; i < num; i++) {
+        const nQuest::cPartyBonusInfo* pInfo = mPartyBonusInfoList[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        if (pInfo->getScheduleId() != scheduleId) {
+            continue;
+        }
+        return true;
+    }
+    return false;
+}
+
 inline void sQuestManagerExt::onNoticeType(nQuest::NOTICE_TYPE noticeType) {
     lock();
     mNoticeInfo.onoff(noticeType, true);
     unlock();
+}
+
+inline void sQuestManagerExt::requestInformation() {
+    mIsEndDistQuestCancel = true;
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestInfomation(sGUIExt::INFO_FLAG_QUEST_END_DIST, nullptr, nullptr);
+}
+
+inline void sQuestManagerExt::resetReleaseContents() {
+    mReleaseContents.clear();
 }
 
 inline void sQuestManagerExt::setEndContentsEntryClan(bool flag) {
@@ -1726,6 +1792,11 @@ inline void sQuestManagerExt::setNowCallEntryBoardScheduleID(u32 id) {
     mNowCallEntryBoardScheduleID = id;
 }
 
+inline void sQuestManagerExt::setRno(u8 rno0) {
+    // unproven
+    mRno0 = rno0;
+}
+
 inline sQuestManagerExt::cCallQuestAnnounce::cCallQuestAnnounce() {
     mPurposeNo = -1;
     mIsDelete = false;
@@ -1735,13 +1806,35 @@ inline void* sQuestManagerExt::cCallQuestAnnounce::operator new(size_t sz, u32 a
     return ::MtMemoryAllocator::getAllocator(::sQuestManagerExt::cCallQuestAnnounce::DTI)->memAlloc(sz, align, ::sQuestManagerExt::cCallQuestAnnounce::DTI.::MtDTI::getID());
 }
 
+inline MtAllocator* sQuestManagerExt::cClearedQuestInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline sQuestManagerExt::cFunctionInfo::cFunctionInfo(nQuest::FUNCTION_TYPE type, cQuestFunctionManagerBase* pMgr) {
     mType = type;
     mpFuncMgr = pMgr;
 }
 
+inline MtAllocator* sQuestManagerExt::cFunctionInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sQuestManagerExt::cFunctionInfo::DTI);
+}
+
 inline bool sQuestManagerExt::cFunctionInfo::isSameType(nQuest::FUNCTION_TYPE type) const {
     return mType == type;
+}
+
+inline sQuestManagerExt::cKilledEnemy::cKilledEnemy(u32 stageNo, u32 enemyId) : mStageNo(stageNo), mEnemyId(enemyId), mKilledNum(1) {
+}
+
+inline MtAllocator* sQuestManagerExt::cKilledEnemy::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void sQuestManagerExt::cKilledEnemy::incrKilledNum() {
+    ++mKilledNum;
 }
 
 inline sQuestManagerExt::cManagerInfo::cManagerInfo(nQuest::QUEST_TYPE type, cQuestManagerBase* pMgr) {
@@ -1762,6 +1855,14 @@ inline sQuestManagerExt::cQstFunctionCheck::cQstFunctionCheck(u32 FunctionId, nQ
 inline sQuestManagerExt::cSayInfo::cSayInfo() : mQuestId(nQuest::INVALID_QUEST_ID), mMsgIdx(0) {
 }
 
+inline sQuestManagerExt::cSayInfo::cSayInfo(nQuest::QUEST_ID questId, u32 msgIdx) : mQuestId(questId), mMsgIdx(msgIdx) {
+}
+
+inline MtAllocator* sQuestManagerExt::cSayInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sQuestManagerExt::cSayInfo::DTI);
+}
+
 inline u32 sQuestManagerExt::cSayInfo::getMsgIdx() const {
     return mMsgIdx;
 }
@@ -1772,6 +1873,16 @@ inline nQuest::QUEST_ID sQuestManagerExt::cSayInfo::getQuestId() const {
 
 inline void* sQuestManagerExt::cSayInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sQuestManagerExt::cSayInfo::DTI)->memAlloc(sz, align, ::sQuestManagerExt::cSayInfo::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* sQuestManagerExt::cSystemLogNode::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sQuestManagerExt::cSystemLogNode::DTI);
+}
+
+inline bool sQuestManagerExt::cSystemLogNode::isDelete() const {
+    // unproven
+    return mIsDelete;
 }
 
 inline f32 sQuestManagerExt::cTimer::correctTimer(f32 timer) const {
@@ -1795,6 +1906,13 @@ inline t64 sQuestManagerExt::cTimer::getCurrentTime() const {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTimeSec();
 }
 
+inline f32 sQuestManagerExt::cTimer::getDeltaSec() const {
+    if (sMain::getInstance()->getFps() != 0.0f) {
+        return sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+    }
+    return 0.0f;
+}
+
 inline bool sQuestManagerExt::cTimer::hasStarted() const {
     return mHasStarted;
 }
@@ -1805,10 +1923,47 @@ inline void sQuestManagerExt::cTimer::restartTimer(t64 finishTime) {
     mRemainingTime = correctTimer(mRemainingTime);
 }
 
+inline bool sQuestManagerExt::cTimer::start(t64 startTime, t64 finishTime) {
+    if (mHasStarted) {
+        return false;
+    }
+    mHasStarted = true;
+    mStartTime = startTime;
+    mFinishTime = finishTime;
+    mMeasuringTime = static_cast<f32>(finishTime - startTime);
+    mRemainingTime = mMeasuringTime;
+    mStopTime = 0;
+    return true;
+}
+
+inline bool sQuestManagerExt::cTimer::start(t64 finishTime) {
+    return start(getCurrentTime(), finishTime);
+}
+
+inline bool sQuestManagerExt::cTimer::updateFinishTimer(t64 finishTime, f32& outAddTime) {
+    if (!hasStarted()) {
+        return false;
+    }
+    outAddTime = static_cast<f32>(finishTime - mFinishTime);
+    mMeasuringTime += outAddTime;
+    mFinishTime = finishTime;
+    mRemainingTime = correctTimer(mRemainingTime);
+    return true;
+}
+
 inline sQuestManagerExt::cTimer::cCallbackElapsedTime::cCallbackElapsedTime(u32 time, MtObject* pClass, void(MtObject::*pCallback)()) : mpCalss(pClass), mpCallback(pCallback), mTime(time) {
 }
 
+inline void sQuestManagerExt::cTimer::cCallbackElapsedTime::callback() {
+    if (mpCalss != nullptr && mpCallback != nullptr) {
+        (mpCalss->*mpCallback)();
+    }
+}
+
 inline sQuestManagerExt::cTouchOmInfo::cTouchOmInfo() : mSetNo(0), mQuestSeq(0) {
+}
+
+inline sQuestManagerExt::cTouchOmInfo::cTouchOmInfo(const nLayout::stLayoutID& layoutId, u32 setNo, u32 questSeq) : mLayoutId(layoutId), mSetNo(setNo), mQuestSeq(questSeq) {
 }
 
 inline sQuestManagerExt::cUnreleasedArea::cUnreleasedArea(u32 areaId) {

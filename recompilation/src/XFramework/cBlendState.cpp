@@ -8,8 +8,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cBlendState::getDTI() const {
-    return cBlendState::DTI;
+inline cBlendState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBlendState::MyDTI cBlendState::DTI("cBlendState", &::MtObject::DTI, 144ul, 0u, 0u);
+
+MtObject* cBlendState::MyDTI::newInstance() const {
+    return new (16u) cBlendState;
 }
 
 cBlendState::cBlendState() {
@@ -26,12 +30,8 @@ cBlendState::cBlendState() {
 cBlendState::~cBlendState() {
 }
 
-inline cBlendState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cBlendState::MyDTI cBlendState::DTI("cBlendState", &::MtObject::DTI, 144ul, 0u, 0u);
-
-MtObject* cBlendState::MyDTI::newInstance() const {
-    return new (16u) cBlendState;
+const MtDTI& cBlendState::getDTI() const {
+    return cBlendState::DTI;
 }
 
 inline void* cBlendState::operator new(size_t sz, u32 align) {

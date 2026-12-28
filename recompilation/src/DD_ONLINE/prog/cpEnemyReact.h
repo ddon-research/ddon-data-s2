@@ -137,6 +137,40 @@ inline void cEnemyReactIndividual::init() {
     mFResetParam = 0.0f;
 }
 
+inline bool cpEnemyReact::checkNonTesNo(u32 checkmode, bool flg) {
+    switch (checkmode) {
+        case 1:
+            return true;
+        case 2:
+            if (flg) {
+                return true;
+            }
+            return false;
+        case 3:
+            if (!flg) {
+                return true;
+            }
+            return false;
+        default:
+            return false;
+    }
+}
+
+inline void cpEnemyReact::resetCheck(u32 reactCheckType) {
+    for (u32 i = 0; i < ENEMY_RECT_RES_NUM; ++i) {
+        switch (reactCheckType) {
+        case 0:
+            if (mEnemyReactManager[i].mResetType == 2) {
+                if (mEnemyReactManager[i].mResetTimer >= mEnemyReactManager[i].mFResetParam) {
+                    mEnemyReactManager[i].init();
+                    mEnemyReactManager[i].mResetTiming = true;
+                }
+            }
+            break;
+        }
+    }
+}
+
 inline MtAllocator* cpEnemyReact::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpEnemyReact::DTI);
 }

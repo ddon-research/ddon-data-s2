@@ -27,6 +27,8 @@ class cParticle;
 class cParticleGenerator;
 class cParticleGeneratorFilter;
 class cParticleGeneratorPoint;
+class cParticleGeneratorPolygonStrip;
+class cParticleGeneratorTrail;
 class cParticleLifeCommon;
 class cParticleLifeCurveframe;
 class cParticleLifeFrame;
@@ -34,6 +36,7 @@ class cParticleLifeKeyframe;
 class cPrim;
 namespace nEffect { struct KEYFRAME_INDEX; }
 class rSoundRequest;
+class sEffectExt;
 class uEffect;
 class uEffectExt;
 
@@ -58,6 +61,7 @@ using u8 = unsigned char;
 
 class cEffectCulling
 {
+    friend class cParticleGenerator;
     friend class cParticleGeneratorFilter;
     friend class cParticleGeneratorPoint;
 public:
@@ -73,6 +77,10 @@ private:
 class cEffectJoint
 {
     friend class cParticleGenerator;
+    friend class cParticleGeneratorPolygonStrip;
+    friend class cParticleGeneratorTrail;
+    friend class cParticleManager;
+    friend class sEffectExt;
     friend class uEffect;
 public:
     enum JNT_STATUS
@@ -583,6 +591,14 @@ inline void cEffectJoint::applyWorldOffset(const MtVector3& Offset) {
     mPrevWorldPos += Offset;
 }
 
+inline MtMatrix cEffectJoint::calcScaleMatrix() {
+    MtMatrix wmat = mWmat;
+    wmat.m[0] *= mScale.x;
+    wmat.m[1] *= mScale.y;
+    wmat.m[2] *= mScale.z;
+    return wmat;
+}
+
 inline u32 cEffectJoint::getAllocBuffSize() const {
     return mAllocBuffSize;
 }
@@ -667,6 +683,11 @@ inline const MtVector3& cEffectJoint::getUpdateConstWorldOfs() const {
     return mUpdateConstWorldOfs;
 }
 
+inline u32 cEffectJoint::getWaitFrame() const {
+    // unproven
+    return mWaitFrame;
+}
+
 inline const MtMatrix& cEffectJoint::getWorldMatrix() const {
     return mWmat;
 }
@@ -730,6 +751,10 @@ inline void cEffectJoint::setScale(const MtVector3& Scale) {
     mLargestScale = Scale.z > largest ? Scale.z : largest;
 }
 
+inline void cEffectJoint::setSubOfs(MtFloat3& set) {
+    mSubOfs = set;
+}
+
 inline void cEffectJoint::setSubWorldMatrix(const MtMatrix& Mat) {
     mSubWmat = Mat;
 }
@@ -770,6 +795,10 @@ inline void cEffectJointAngle::updateAngle(u32 DataIndex, f32 Coef) {
     mAngleAdd *= Coef;
 }
 
+inline MtMatrix cParticleManager::calcScaleMatrix() {
+    return mpJoint->calcScaleMatrix();
+}
+
 inline u32 cParticleManager::getAllocBuffSize() const {
     // unproven
     return mAllocBuffSize;
@@ -788,6 +817,10 @@ inline u32 cParticleManager::getDrawMode() const {
 inline nDraw::PASS_TYPE cParticleManager::getDrawPass() const {
     // unproven
     return static_cast<nDraw::PASS_TYPE>(mDrawPass);
+}
+
+inline rEffectList::EFL_GENERATOR* cParticleManager::getGeneratorParam() const {
+    return mpGeneratorParam;
 }
 
 inline cEffectJoint* cParticleManager::getJoint() const {
@@ -845,6 +878,11 @@ inline f32 cParticleManager::getRandF() {
     return MtMath::randomTF(mRandCtr);
 }
 
+inline u32 cParticleManager::getRandFix8() {
+    u32 value = getRand();
+    return (value & 0xff) == 0 ? value & 0x100 : value & 0xff;
+}
+
 inline const MtVector3& cParticleManager::getScale() const {
     return mpJoint->getScale();
 }
@@ -888,6 +926,14 @@ inline bool cParticleManager::isFinish() const {
 
 inline bool cParticleManager::isKeepHold() const {
     return mKeepHoldFlag;
+}
+
+inline bool cParticleManager::isLimitedRestart() const {
+    return (mGeneratorOptionFlag & rEffectList::GENERATOR_OPTION_FLAG_LIMITED_RESTART) != 0;
+}
+
+inline void cParticleManager::releaseLimitedRestart() {
+    mGeneratorOptionFlag &= ~rEffectList::GENERATOR_OPTION_FLAG_LIMITED_RESTART;
 }
 
 inline void cParticleManager::setJoint(cEffectJoint* pJoint) {

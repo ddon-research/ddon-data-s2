@@ -124,6 +124,7 @@ inline void* rRegionStatusCtrlTable::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtDataWriter.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
@@ -143,6 +144,28 @@ inline bool rRegionStatusCtrlTable::loadData(MtDataReader& in, cRegionStatusCtrl
     nDDOIO::readData(in, pData->mRegionStatusKeyNo);
     for (u32 i = 0; i < 16; i++) {
         nDDOIO::readData(in, pData->mRegionStatusActive[i]);
+    }
+    return true;
+}
+
+inline bool rRegionStatusCtrlTable::saveData(MtDataWriter& out) {
+    out.writeU32(mMagic);
+    out.writeU16(cRegionStatusCtrlTable::DATA_VERSION);
+    out.writeU16(0);
+    out.writeU32(mArray.length());
+    for (u32 i = 0; i < mArray.length(); i++) {
+        cRegionStatusCtrlTable* pData = static_cast<cRegionStatusCtrlTable*>(mArray[i]);
+        if (pData != nullptr) {
+            saveData(out, pData);
+        }
+    }
+    return true;
+}
+
+inline bool rRegionStatusCtrlTable::saveData(MtDataWriter& out, cRegionStatusCtrlTable* pData) {
+    nDDOIO::writeData(out, pData->mRegionStatusKeyNo);
+    for (u32 i = 0; i < 16; i++) {
+        nDDOIO::writeData(out, pData->mRegionStatusActive[i]);
     }
     return true;
 }

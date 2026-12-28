@@ -9,8 +9,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGUIKeepString::getDTI() const {
-    return cGUIKeepString::DTI;
+inline cGUIKeepString::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIKeepString::MyDTI cGUIKeepString::DTI("cGUIKeepString", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cGUIKeepString::MyDTI::newInstance() const {
+    return new (16u) cGUIKeepString;
 }
 
 void* cGUIKeepString::operator new(size_t sz, u32 align) {
@@ -31,11 +35,7 @@ void cGUIKeepString::saveString(u32 Type, MT_CTSTR pString, u32 Arg) {
     mStr.format(pString);
 }
 
-inline cGUIKeepString::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIKeepString::MyDTI cGUIKeepString::DTI("cGUIKeepString", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cGUIKeepString::MyDTI::newInstance() const {
-    return new (16u) cGUIKeepString;
+const MtDTI& cGUIKeepString::getDTI() const {
+    return cGUIKeepString::DTI;
 }
 

@@ -31,6 +31,7 @@ class MtVector3;
 class MtVector4;
 class cDraw;
 class cLightVolume;
+class cLightVolumePoint;
 class cLightVolumePolyhedron;
 class cLightVolumeRectangle;
 class cLightVolumeSpot;
@@ -45,6 +46,8 @@ class uPointShadow;
 class uPointShadowExt;
 class uProjectionShadow;
 class uReflectiveShadowMap;
+class uSkyInfiniteLight;
+class uSkySpotLight;
 class uStableShadow;
 class uUniformShadow;
 class uWeather;
@@ -85,6 +88,8 @@ class uLight : public cUnit
     friend class sScene;
     friend class uDNInfLightStateTransSpritDragon;
     friend class uReflectiveShadowMap;
+    friend class uSkyInfiniteLight;
+    friend class uSkySpotLight;
     friend class uWeather;
 public:
     enum MODE
@@ -343,6 +348,7 @@ public:
 
 class uPointLight : public uLight
 {
+    friend class cLightVolumePoint;
     friend class uPointShadow;
     friend class uPointShadowExt;
 public:
@@ -1079,6 +1085,10 @@ inline void uHemiSphereLight::setRevDiffuse(const MtVector3& v) {
     mRevColor = v;
 }
 
+inline const MtVector3& uInfiniteLight::getDir() const {
+    return mDir;
+}
+
 inline void uInfiniteLight::setDir(const MtVector3& dir) {
     mDir = dir;
 }
@@ -1091,6 +1101,10 @@ inline const MtSphere& uLight::getBoundingSphere() const {
     return mBoundingSphere;
 }
 
+inline SO_HANDLE uLight::getFunction() {
+    return mLightFunction;
+}
+
 inline u32 uLight::getGroup() const {
     return mGroup;
 }
@@ -1100,12 +1114,28 @@ inline MtFloat2 uLight::getShadowAtten() const {
     return mShadowAtten;
 }
 
+inline bool uLight::isBound() const {
+    return mBound != 0;
+}
+
 inline bool uLight::isLighted(const MtSphere& sphere) const {
     return MtCollision::intersect(mBoundingSphere, sphere);
 }
 
+inline void uLight::setBalance(f32 v) {
+    mBalance = v;
+}
+
 __attribute__((used)) inline void uLight::setColor(const MtVector3& v) {
     mColor = v;
+}
+
+inline void uLight::setGroup(u32 group) {
+    mGroup = group;
+}
+
+inline void uLight::setMode(uLight::MODE mode) {
+    mMode = mode;
 }
 
 inline void uLight::setShadowAtten(const MtFloat2& se) {
@@ -1123,6 +1153,15 @@ inline uLight::cHardwareDispCtrlLight::cHardwareDispCtrlLight(cUnit* pOwner) : c
 inline f32 uPointLight::getEnd() {
     // unproven
     return mEnd;
+}
+
+inline void uPointLight::setAttenuation(f32 start, f32 end) {
+    mStart = start;
+    mEnd = end;
+}
+
+inline void uPointLight::setPos(const MtVector3& pos) {
+    mPos = pos;
 }
 
 inline f32 uSpotLight::getCone() {
@@ -1147,8 +1186,36 @@ inline const MtVector3& uSpotLight::getWorldPos() const {
     return mWPos;
 }
 
+inline void uSpotLight::setAttenuation(f32 start, f32 end, f32 cone, f32 spread, f32 falloff) {
+    mStart = start;
+    mEnd = end;
+    mCone = cone;
+    mSpread = spread;
+    mFalloff = falloff;
+}
+
+inline void uSpotLight::setCone(f32 set) {
+    mCone = set;
+}
+
 inline void uSpotLight::setDir(const MtVector3& dir) {
     mDir = dir;
+}
+
+inline void uSpotLight::setEnd(f32 set) {
+    mEnd = set;
+}
+
+inline void uSpotLight::setFalloff(f32 set) {
+    mFalloff = set;
+}
+
+inline void uSpotLight::setSpread(f32 set) {
+    mSpread = set;
+}
+
+inline void uSpotLight::setStart(f32 set) {
+    mStart = set;
 }
 
 inline void uAmbientLight::operator delete(void* p_addr) {

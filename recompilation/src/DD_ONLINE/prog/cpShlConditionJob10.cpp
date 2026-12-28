@@ -18,24 +18,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamCompConditionJob10Cs08::getDTI() const {
-    return cShlParamCompConditionJob10Cs08::DTI;
-}
-
-const MtDTI& cShlParamCompConditionJob10Cs08::getComponentDTI() const {
-    return cpShlConditionJob10Cs08::DTI;
-}
-
-MtUI* cShlParamCompConditionJob10Cs08::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* cShlParamCompConditionJob10Cs08::MyDTI::newInstance() const {
-    return new (16u) cShlParamCompConditionJob10Cs08;
-}
-
-const MtDTI& cpShlConditionJob10Cs08::getDTI() const {
-    return cpShlConditionJob10Cs08::DTI;
+MtObject* cpShlConditionJob10Cs08::MyDTI::newInstance() const {
+    return new (16u) cpShlConditionJob10Cs08;
 }
 
 nObjCondition::IMMUNE_BOOST_LV cpShlConditionJob10Cs08::getBoostLv() const {
@@ -66,8 +50,24 @@ nObjCondition::IMMUNE_BOOST_LV cpShlConditionJob10Cs08::getBoostLv() const {
     return boostLv;
 }
 
-MtObject* cpShlConditionJob10Cs08::MyDTI::newInstance() const {
-    return new (16u) cpShlConditionJob10Cs08;
+MtObject* cShlParamCompConditionJob10Cs08::MyDTI::newInstance() const {
+    return new (16u) cShlParamCompConditionJob10Cs08;
+}
+
+MtUI* cShlParamCompConditionJob10Cs08::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+const MtDTI& cShlParamCompConditionJob10Cs08::getDTI() const {
+    return cShlParamCompConditionJob10Cs08::DTI;
+}
+
+const MtDTI& cShlParamCompConditionJob10Cs08::getComponentDTI() const {
+    return cpShlConditionJob10Cs08::DTI;
+}
+
+const MtDTI& cpShlConditionJob10Cs08::getDTI() const {
+    return cpShlConditionJob10Cs08::DTI;
 }
 
 inline cpShlConditionJob10Cs08::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

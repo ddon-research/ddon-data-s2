@@ -24,91 +24,32 @@
 #define DDON_STUB(name)
 #endif
 
-uGrassWindLine::~uGrassWindLine() {
-    DDON_STUB("uGrassWindLine::~uGrassWindLine")
-    /* stub */
-}
-
-uGrassWindPoint::~uGrassWindPoint() {
-    sScene::getInstance()->detachNode(mNode);
+MtObject* uGrassWind::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 void uGrassWind::usage() {
 }
 
-const MtDTI& uGrassWind::getDTI() const {
-    return uGrassWind::DTI;
+MtObject* uGrassWind::cSwingParameters::MyDTI::newInstance() const {
+    return new (16u) uGrassWind::cSwingParameters;
 }
 
-uGrassWind::uGrassWind(f32 Amplification, f32 Frequency, f32 Phase, u32 Priority) : uGrassEffect(Priority) {
-    mAmplification = Amplification;
-    mFrequency = Frequency;
-    mPhase = Phase;
-    mElapsedPhase = 0.0f;
-    mWindGroup = 1;
-    mpResource = nullptr;
-    mSpeed = 1.0f;
-    (sScene::mpInstance)->sScene::attach(static_cast<cUnit*>(this));
-    mType = 0;
-}
-
-uGrassWind::~uGrassWind() {
-    (sScene::mpInstance)->sScene::detach(static_cast<cUnit*>(this));
-    if (mpResource == nullptr) {
-        return;
-    }
-    mpResource->release();
-    mpResource = nullptr;
-}
-
-void uGrassWind::createProperty(MtPropertyList& s) {
-    this->uGrassEffect::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mAmplification", &mAmplification, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFrequency", &mFrequency, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPhase", &mPhase, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mElapsedPhase", &mElapsedPhase, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWindGroup", &mWindGroup, 2048u, 0u);
-}
-
-MtUI* uGrassWind::createUI(MtProperty& prop) {
-    return this->uGrassEffect::createUI(prop);
-}
-
-MtVector4 uGrassWind::getInfo() {
-    return MtVector4::Zero;
-}
-
-MtVector4 uGrassWind::getInfo2() {
-    return MtVector4::Zero;
-}
-
-MtVector3 uGrassWind::getDirection(const MtVector3& pos) {
-    return MtVector3::Zero;
-}
-
-MtVector4 uGrassWind::getAngle(const MtVector3& pos, const f32& phase) {
-    return MtVector4::Zero;
-}
-
-MtVector3 uGrassWind::getForce(const MtVector3& pos) {
-    return MtVector3::Zero;
-}
-
-sScene::Node* uGrassWind::getSceneNode() {
+__attribute__((weak)) MtObject* uGrassWindDirection::MyDTI::newInstance() const {
+    DDON_STUB("uGrassWindDirection::MyDTI::newInstance")
     return nullptr;
 }
 
-void uGrassWind::getDrawUnitState(u32& type, u32& priority) const {
-    type = 7;
-    priority = (~getPriority()) & 255u;
+MtObject* uGrassWindPoint::MyDTI::newInstance() const {
+    return new (16u) uGrassWindPoint(MtFloat3(0.0f, 0.0f, 0.0f), 100.0f);
 }
 
-MtObject* uGrassWind::MyDTI::newInstance() const {
-    return nullptr;
+MtObject* uGrassWindLine::MyDTI::newInstance() const {
+    return new (16u) uGrassWindLine(MtFloat3(0.0f, 0.0f, 0.0f), MtFloat3(0.0f, 0.0f, 0.0f), 100.0f);
 }
 
-const MtDTI& uGrassWind::cSwingParameters::getDTI() const {
-    return uGrassWind::cSwingParameters::DTI;
+MtObject* uGrassWindGlobal::MyDTI::newInstance() const {
+    return new (16u) uGrassWindGlobal;
 }
 
 uGrassWind::cSwingParameters::cSwingParameters() {
@@ -163,6 +104,23 @@ MtUI* uGrassWind::cSwingParameters::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
+void uGrassWind::cSwingParameters::updateSpeed() {
+    if (mElapsed > mUpdateInterval) {
+        if (mUseLogistic) {
+            mPhaseSpeed = mBasePhaseSpeed + (mDirectionalLogistic.updateAmpValue() * 2.0f - 1.0f) * mNoiseRate;
+            mPhaseSpeed2 = mBasePhaseSpeed2 + (mTurblanceLogistic.updateAmpValue() * 2.0f - 1.0f) * mNoiseRate2;
+        } else {
+            mPhaseSpeed = mBasePhaseSpeed + (MtRandom::getInstance().randomF32() * 2.0f - 1.0f) * mNoiseRate;
+            mPhaseSpeed2 = mBasePhaseSpeed2 + (MtRandom::getInstance().randomF32() * 2.0f - 1.0f) * mNoiseRate2;
+        }
+        mPhaseSpeed = mPhaseSpeed < 1.0f ? mPhaseSpeed : 1.0f;
+        mPhaseSpeed2 = mPhaseSpeed2 < 1.0f ? mPhaseSpeed2 : 1.0f;
+        mPhaseSpeed = mPhaseSpeed > 0.0f ? mPhaseSpeed : 0.0f;
+        mPhaseSpeed2 = mPhaseSpeed2 > 0.0f ? mPhaseSpeed2 : 0.0f;
+        mElapsed -= mUpdateInterval;
+    }
+}
+
 void uGrassWind::cSwingParameters::update(f32 frequency, f32 phase) {
     const MtVector3 UP(0.0f, 1.0f, 0.0f);
     bool interpolate = mUseInterpolateSpeed;
@@ -194,33 +152,46 @@ void uGrassWind::cSwingParameters::update(f32 frequency, f32 phase) {
 }
 
 __attribute__((weak)) MtVector4 uGrassWind::cSwingParameters::getRotationAngle(const MtVector3& pos, const f32 user_phase) {
-    DDON_STUB("uGrassWind::cSwingParameters::getRotationAngle")
-    __builtin_unreachable();
+        MtVector4 angle;
+    angle = pos.transform(mWindMatrix);
+        angle.x = cosf(fmodf(angle.x + user_phase, 6.28318548f)) * mModelAmp - mBias;
+        angle.y = sinf(angle.x) * mModelAmp;
+        angle.z = cosf(angle.z) * mModelAmp;
+        return angle;
 }
 
-void uGrassWind::cSwingParameters::updateSpeed() {
-    if (mElapsed > mUpdateInterval) {
-        if (mUseLogistic) {
-            mPhaseSpeed = mBasePhaseSpeed + (mDirectionalLogistic.updateAmpValue() * 2.0f - 1.0f) * mNoiseRate;
-            mPhaseSpeed2 = mBasePhaseSpeed2 + (mTurblanceLogistic.updateAmpValue() * 2.0f - 1.0f) * mNoiseRate2;
-        } else {
-            mPhaseSpeed = mBasePhaseSpeed + (MtRandom::getInstance().randomF32() * 2.0f - 1.0f) * mNoiseRate;
-            mPhaseSpeed2 = mBasePhaseSpeed2 + (MtRandom::getInstance().randomF32() * 2.0f - 1.0f) * mNoiseRate2;
-        }
-        mPhaseSpeed = mPhaseSpeed < 1.0f ? mPhaseSpeed : 1.0f;
-        mPhaseSpeed2 = mPhaseSpeed2 < 1.0f ? mPhaseSpeed2 : 1.0f;
-        mPhaseSpeed = mPhaseSpeed > 0.0f ? mPhaseSpeed : 0.0f;
-        mPhaseSpeed2 = mPhaseSpeed2 > 0.0f ? mPhaseSpeed2 : 0.0f;
-        mElapsed -= mUpdateInterval;
+uGrassWind::uGrassWind(f32 Amplification, f32 Frequency, f32 Phase, u32 Priority) : uGrassEffect(Priority) {
+    mAmplification = Amplification;
+    mFrequency = Frequency;
+    mPhase = Phase;
+    mElapsedPhase = 0.0f;
+    mWindGroup = 1;
+    mpResource = nullptr;
+    mSpeed = 1.0f;
+    (sScene::mpInstance)->sScene::attach(static_cast<cUnit*>(this));
+    mType = 0;
+}
+
+uGrassWind::~uGrassWind() {
+    (sScene::mpInstance)->sScene::detach(static_cast<cUnit*>(this));
+    if (mpResource == nullptr) {
+        return;
     }
+    mpResource->release();
+    mpResource = nullptr;
 }
 
-MtObject* uGrassWind::cSwingParameters::MyDTI::newInstance() const {
-    return new (16u) uGrassWind::cSwingParameters;
+void uGrassWind::createProperty(MtPropertyList& s) {
+    this->uGrassEffect::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mAmplification", &mAmplification, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFrequency", &mFrequency, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPhase", &mPhase, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mElapsedPhase", &mElapsedPhase, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWindGroup", &mWindGroup, 2048u, 0u);
 }
 
-const MtDTI& uGrassWindDirection::getDTI() const {
-    return uGrassWindDirection::DTI;
+MtUI* uGrassWind::createUI(MtProperty& prop) {
+    return this->uGrassEffect::createUI(prop);
 }
 
 void uGrassWindDirection::createProperty(MtPropertyList& s) {
@@ -231,16 +202,6 @@ void uGrassWindDirection::createProperty(MtPropertyList& s) {
 
 MtUI* uGrassWindDirection::createUI(MtProperty& prop) {
     return this->uGrassEffect::createUI(prop);
-}
-
-void uGrassWindDirection::move() {
-    mParam.uGrassWind::cSwingParameters::update(mFrequency, mPhase);
-    mElapsedPhase = fmodf(mElapsedPhase + (mParam.mCurrentPhaseSpeed * ((mPhase * mDeltaTime) / (sMain::mpInstance)->mFps)), 6.2831855f);
-    play();
-}
-
-void uGrassWindDirection::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mElapsedPhase = fmodf(mElapsedPhase - (mFrequency * (((mDirection.x * offset.x) + (mDirection.y * offset.y)) + (mDirection.z * offset.z))), 6.2831855f);
 }
 
 void uGrassWindDirection::getAABB(MtAABB& aabb) {
@@ -260,28 +221,6 @@ void uGrassWindDirection::getAABB(MtAABB& aabb) {
     aabb.maxpos.z = 10000.0f;
 }
 
-MtVector4 uGrassWindDirection::getInfo() {
-    MtVector4 result;
-    result.x = mDirection.x;
-    result.y = mDirection.y;
-    result.z = mDirection.z;
-    result.w = 0.0f;
-    return result;
-}
-
-MtVector3 uGrassWindDirection::getDirection(const MtVector3& pos) {
-    MtVector3 result;
-    result.x = mDirection.x;
-    result.y = mDirection.y;
-    result.z = mDirection.z;
-    result.pad_ = 0.0f;
-    return result;
-}
-
-MtVector4 uGrassWindDirection::getAngle(const MtVector3& pos, const f32& phase) {
-    return mParam.uGrassWind::cSwingParameters::getRotationAngle(pos, phase);
-}
-
 MtVector3 uGrassWindDirection::getForce(const MtVector3& pos) {
     float t0 = _FSin(mElapsedPhase + (mFrequency * (((mDirection.x * pos.x) + (mDirection.y * pos.y)) + (mDirection.z * pos.z))), 0u, 0);
     f32 t1 = mAmplification;
@@ -290,18 +229,197 @@ MtVector3 uGrassWindDirection::getForce(const MtVector3& pos) {
     return MtVector3(mDirection.x * (t1 * (1.0f + t0)), t2 * (t1 * (1.0f + t0)), t3 * (t1 * (1.0f + t0)));
 }
 
-void uGrassWindDirection::getDrawUnitState(u32& type, u32& priority) const {
-    type = 8;
-    priority = (~getPriority()) & 255u;
+void uGrassWindDirection::move() {
+    mParam.uGrassWind::cSwingParameters::update(mFrequency, mPhase);
+    mElapsedPhase = fmodf(mElapsedPhase + (mParam.mCurrentPhaseSpeed * ((mPhase * mDeltaTime) / (sMain::mpInstance)->mFps)), 6.2831855f);
+    play();
 }
 
-__attribute__((weak)) MtObject* uGrassWindDirection::MyDTI::newInstance() const {
-    DDON_STUB("uGrassWindDirection::MyDTI::newInstance")
-    return nullptr;
+void uGrassWindDirection::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mElapsedPhase = fmodf(mElapsedPhase - (mFrequency * (((mDirection.x * offset.x) + (mDirection.y * offset.y)) + (mDirection.z * offset.z))), 6.2831855f);
 }
 
-const MtDTI& uGrassWindGlobal::getDTI() const {
-    return uGrassWindGlobal::DTI;
+uGrassWindPoint::~uGrassWindPoint() {
+    sScene::getInstance()->detachNode(mNode);
+}
+
+void uGrassWindPoint::createProperty(MtPropertyList& s) {
+    this->uGrassWind::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mPoint", &mPoint, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAttenuation", &mAttenuation, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParam", static_cast<MtObject*>(&mParam), 0u, 0u);
+}
+
+MtUI* uGrassWindPoint::createUI(MtProperty& prop) {
+    return this->uGrassEffect::createUI(prop);
+}
+
+void uGrassWindPoint::getAABB(MtAABB& aabb) {
+    aabb.minpos.x = mAABB.minpos.x;
+    aabb.minpos.y = mAABB.minpos.y;
+    aabb.minpos.z = mAABB.minpos.z;
+    aabb.minpos.pad_ = 0.0f;
+    aabb.maxpos.x = mAABB.maxpos.x;
+    aabb.maxpos.y = mAABB.maxpos.y;
+    aabb.maxpos.z = mAABB.maxpos.z;
+    aabb.maxpos.pad_ = 0.0f;
+}
+
+bool uGrassWindPoint::getBoundary(MtSphere* sphere) {
+    f32 t0 = mAABB.maxpos.x;
+    f32 t1 = mAABB.maxpos.y;
+    f32 t2 = mAABB.minpos.x;
+    f32 t3 = mAABB.minpos.y;
+    f32 t4 = mAABB.maxpos.z;
+    f32 t5 = mAABB.minpos.z;
+    sphere->pos.x = 0.5f * (t0 + t2);
+    sphere->pos.y = 0.5f * (t1 + t3);
+    sphere->pos.z = 0.5f * (t4 + t5);
+    sphere->r = __builtin_sqrtf((((t0 - (0.5f * (t0 + t2))) * (t0 - (0.5f * (t0 + t2)))) + ((t1 - (0.5f * (t1 + t3))) * (t1 - (0.5f * (t1 + t3))))) + ((t4 - (0.5f * (t4 + t5))) * (t4 - (0.5f * (t4 + t5)))));
+    return true;
+}
+
+MtVector3 uGrassWindPoint::getForce(const MtVector3& pos) {
+    MtVector3 dir = pos - mWorldPos;
+    f32 len = dir.length();
+    f32 angle = len * mFrequency + mElapsedPhase;
+    f32 sine = sinf(angle) + 1.0f;
+    f32 att = 1.0f - len / mAttenuation;
+    att = att < 1.0f ? att : 1.0f;
+    att = att > 0.0f ? att : 0.0f;
+    dir *= 1.0f / len;
+    return dir * (sine * (att * mAmplification));
+}
+
+void uGrassWindPoint::move() {
+    mParam.uGrassWind::cSwingParameters::update(mFrequency, mPhase);
+    mElapsedPhase = fmodf(mElapsedPhase + (mParam.mCurrentPhaseSpeed * ((mPhase * mDeltaTime) / (sMain::mpInstance)->mFps)), 6.2831855f);
+    play();
+}
+
+void uGrassWindPoint::moveAfter() {
+    mWorldPos = mPoint;
+    if (mpParent != nullptr && !mpParent->isEnable()) {
+        mpParent = nullptr;
+        kill();
+    }
+    if (mpParent != nullptr) {
+        mWorldPos = MtVector3(mWorldPos.transform(mpParent->getWorldMatrix(mParentNo)));
+    }
+    mAABB.minpos = mAABB.maxpos = mWorldPos;
+    mAABB.minpos -= mAttenuation;
+    mAABB.maxpos += mAttenuation;
+}
+
+void uGrassWindPoint::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    if (mpParent != nullptr) {
+        return;
+    }
+    mPoint.x = offset.x + mPoint.x;
+    mPoint.y = offset.y + mPoint.y;
+    mPoint.z = offset.z + mPoint.z;
+}
+
+__attribute__((weak)) MtVector4 uGrassWindPoint::getAngle(const MtVector3& pos, const f32& phase) {
+    DDON_STUB("uGrassWindPoint::getAngle")
+    __builtin_unreachable();
+}
+
+uGrassWindLine::uGrassWindLine(MtFloat3 Tail, MtFloat3 Head, f32 Attenuation) : uGrassWind(100.0f, 1.0f, 1.0f, 127), mHeadPoint(Head), mTailPoint(Tail), mHeadAttenuation(Attenuation), mTailAttenuation(Attenuation), mpParent(nullptr), mHeadParentNo(-1), mTailParentNo(-1) {
+    mType = GWT_LINE;
+}
+
+uGrassWindLine::~uGrassWindLine() {
+    sScene::getInstance()->detachNode(mNode);
+}
+
+void uGrassWindLine::createProperty(MtPropertyList& s) {
+    this->uGrassWind::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeadPoint", &mHeadPoint, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeadAttenuation", &mHeadAttenuation, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTailPoint", &mTailPoint, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTailAttenuation", &mTailAttenuation, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeadParentNo", &mHeadParentNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTailParentNo", &mTailParentNo, 0u, 0u);
+}
+
+MtUI* uGrassWindLine::createUI(MtProperty& prop) {
+    return this->uGrassEffect::createUI(prop);
+}
+
+void uGrassWindLine::getAABB(MtAABB& aabb) {
+    aabb.minpos.x = mAABB.minpos.x;
+    aabb.minpos.y = mAABB.minpos.y;
+    aabb.minpos.z = mAABB.minpos.z;
+    aabb.minpos.pad_ = 0.0f;
+    aabb.maxpos.x = mAABB.maxpos.x;
+    aabb.maxpos.y = mAABB.maxpos.y;
+    aabb.maxpos.z = mAABB.maxpos.z;
+    aabb.maxpos.pad_ = 0.0f;
+}
+
+bool uGrassWindLine::getBoundary(MtSphere* sphere) {
+    f32 t0 = mAABB.maxpos.x;
+    f32 t1 = mAABB.maxpos.y;
+    f32 t2 = mAABB.minpos.x;
+    f32 t3 = mAABB.minpos.y;
+    f32 t4 = mAABB.maxpos.z;
+    f32 t5 = mAABB.minpos.z;
+    sphere->pos.x = 0.5f * (t0 + t2);
+    sphere->pos.y = 0.5f * (t1 + t3);
+    sphere->pos.z = 0.5f * (t4 + t5);
+    sphere->r = __builtin_sqrtf((((t0 - (0.5f * (t0 + t2))) * (t0 - (0.5f * (t0 + t2)))) + ((t1 - (0.5f * (t1 + t3))) * (t1 - (0.5f * (t1 + t3))))) + ((t4 - (0.5f * (t4 + t5))) * (t4 - (0.5f * (t4 + t5)))));
+    return true;
+}
+
+__attribute__((weak)) MtVector3 uGrassWindLine::getForce(const MtVector3& pos) {
+    DDON_STUB("uGrassWindLine::getForce")
+    __builtin_unreachable();
+}
+
+void uGrassWindLine::move() {
+    mElapsedPhase = fmodf(mElapsedPhase + ((mPhase * mDeltaTime) / (sMain::mpInstance)->mFps), 6.2831855f);
+    play();
+}
+
+void uGrassWindLine::moveAfter() {
+    MtVector3 head = mHeadPoint;
+    MtVector3 tail = mTailPoint;
+    if (mpParent != nullptr && !mpParent->isEnable()) {
+        mpParent = nullptr;
+        kill();
+    }
+    if (mpParent != nullptr) {
+        head = MtVector3(head.transform(mpParent->getWorldMatrix(mHeadParentNo)));
+        tail = MtVector3(tail.transform(mpParent->getWorldMatrix(mTailParentNo)));
+    }
+    mOrigin = tail;
+    mAxis = head - tail;
+    MtAABB tail_aabb(tail - mTailAttenuation, tail + mTailAttenuation);
+    MtAABB head_aabb(head - mHeadAttenuation, head + mHeadAttenuation);
+    mAABB.minpos = MtVector3(
+        tail_aabb.minpos.x < head_aabb.minpos.x ? tail_aabb.minpos.x : head_aabb.minpos.x,
+        tail_aabb.minpos.y < head_aabb.minpos.y ? tail_aabb.minpos.y : head_aabb.minpos.y,
+        tail_aabb.minpos.z < head_aabb.minpos.z ? tail_aabb.minpos.z : head_aabb.minpos.z);
+    mAABB.maxpos = MtVector3(
+        head_aabb.maxpos.x < tail_aabb.maxpos.x ? tail_aabb.maxpos.x : head_aabb.maxpos.x,
+        head_aabb.maxpos.y < tail_aabb.maxpos.y ? tail_aabb.maxpos.y : head_aabb.maxpos.y,
+        head_aabb.maxpos.z < tail_aabb.maxpos.z ? tail_aabb.maxpos.z : head_aabb.maxpos.z);
+}
+
+void uGrassWindLine::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    if (mpParent != nullptr) {
+        return;
+    }
+    mHeadPoint.x = offset.x + mHeadPoint.x;
+    mHeadPoint.y = offset.y + mHeadPoint.y;
+    mHeadPoint.z = offset.z + mHeadPoint.z;
+    mTailPoint.x = offset.x + mTailPoint.x;
+    mTailPoint.y = offset.y + mTailPoint.y;
+    mTailPoint.z = offset.z + mTailPoint.z;
 }
 
 void uGrassWindGlobal::createProperty(MtPropertyList& s) {
@@ -335,6 +453,73 @@ MtVector3 uGrassWindGlobal::getForce(const MtVector3& pos) {
     }
 }
 
+const MtDTI& uGrassWind::cSwingParameters::getDTI() const {
+    return uGrassWind::cSwingParameters::DTI;
+}
+
+const MtDTI& uGrassWind::getDTI() const {
+    return uGrassWind::DTI;
+}
+
+void uGrassWind::getDrawUnitState(u32& type, u32& priority) const {
+    type = 7;
+    priority = (~getPriority()) & 255u;
+}
+
+MtVector4 uGrassWind::getInfo() {
+    return MtVector4::Zero;
+}
+
+MtVector4 uGrassWind::getInfo2() {
+    return MtVector4::Zero;
+}
+
+MtVector3 uGrassWind::getDirection(const MtVector3& pos) {
+    return MtVector3::Zero;
+}
+
+MtVector4 uGrassWind::getAngle(const MtVector3& pos, const f32& phase) {
+    return MtVector4::Zero;
+}
+
+MtVector3 uGrassWind::getForce(const MtVector3& pos) {
+    return MtVector3::Zero;
+}
+
+sScene::Node* uGrassWind::getSceneNode() {
+    return nullptr;
+}
+
+const MtDTI& uGrassWindPoint::getDTI() const {
+    return uGrassWindPoint::DTI;
+}
+
+MtVector4 uGrassWindPoint::getInfo() {
+    MtVector4 result;
+    f32 t0 = mAttenuation;
+    result.x = mWorldPos.x;
+    result.y = mWorldPos.y;
+    result.z = mWorldPos.z;
+    result.w = t0;
+    return result;
+}
+
+MtVector3 uGrassWindPoint::getDirection(const MtVector3& pos) {
+    if (1.1920929e-7f > __builtin_sqrtf((((pos.x - mWorldPos.x) * (pos.x - mWorldPos.x)) + ((pos.y - mWorldPos.y) * (pos.y - mWorldPos.y))) + ((pos.z - mWorldPos.z) * (pos.z - mWorldPos.z)))) {
+        return MtVector3(pos.x - mWorldPos.x, pos.y - mWorldPos.y, pos.z - mWorldPos.z);
+    } else {
+        return MtVector3((pos.x - mWorldPos.x) * (1.0f / __builtin_sqrtf((((pos.x - mWorldPos.x) * (pos.x - mWorldPos.x)) + ((pos.y - mWorldPos.y) * (pos.y - mWorldPos.y))) + ((pos.z - mWorldPos.z) * (pos.z - mWorldPos.z)))), (pos.y - mWorldPos.y) * (1.0f / __builtin_sqrtf((((pos.x - mWorldPos.x) * (pos.x - mWorldPos.x)) + ((pos.y - mWorldPos.y) * (pos.y - mWorldPos.y))) + ((pos.z - mWorldPos.z) * (pos.z - mWorldPos.z)))), (pos.z - mWorldPos.z) * (1.0f / __builtin_sqrtf((((pos.x - mWorldPos.x) * (pos.x - mWorldPos.x)) + ((pos.y - mWorldPos.y) * (pos.y - mWorldPos.y))) + ((pos.z - mWorldPos.z) * (pos.z - mWorldPos.z)))));
+    }
+}
+
+sScene::Node* uGrassWindPoint::getSceneNode() {
+    return &mNode;
+}
+
+const MtDTI& uGrassWindGlobal::getDTI() const {
+    return uGrassWindGlobal::DTI;
+}
+
 MtVector3 uGrassWindGlobal::getDirection(const MtVector3& pos) {
     MtVector3 frame56(getForce(pos));
     if (1.1920929e-7f > __builtin_sqrtf(((frame56.x * frame56.x) + (frame56.y * frame56.y)) + (frame56.z * frame56.z))) {
@@ -348,84 +533,39 @@ MtVector4 uGrassWindGlobal::getAngle(const MtVector3& pos, const f32& phase) {
     return MtVector4::Zero;
 }
 
-__attribute__((weak)) MtObject* uGrassWindGlobal::MyDTI::newInstance() const {
-    DDON_STUB("uGrassWindGlobal::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uGrassWindDirection::getDTI() const {
+    return uGrassWindDirection::DTI;
+}
+
+void uGrassWindDirection::getDrawUnitState(u32& type, u32& priority) const {
+    type = 8;
+    priority = (~getPriority()) & 255u;
+}
+
+MtVector4 uGrassWindDirection::getInfo() {
+    MtVector4 result;
+    result.x = mDirection.x;
+    result.y = mDirection.y;
+    result.z = mDirection.z;
+    result.w = 0.0f;
+    return result;
+}
+
+MtVector3 uGrassWindDirection::getDirection(const MtVector3& pos) {
+    MtVector3 result;
+    result.x = mDirection.x;
+    result.y = mDirection.y;
+    result.z = mDirection.z;
+    result.pad_ = 0.0f;
+    return result;
+}
+
+MtVector4 uGrassWindDirection::getAngle(const MtVector3& pos, const f32& phase) {
+    return mParam.uGrassWind::cSwingParameters::getRotationAngle(pos, phase);
 }
 
 const MtDTI& uGrassWindLine::getDTI() const {
     return uGrassWindLine::DTI;
-}
-
-uGrassWindLine::uGrassWindLine(MtFloat3 Tail, MtFloat3 Head, f32 Attenuation) : uGrassWind(100.0f, 1.0f, 1.0f, 127), mHeadPoint(Head), mTailPoint(Tail), mHeadAttenuation(Attenuation), mTailAttenuation(Attenuation), mpParent(nullptr), mHeadParentNo(-1), mTailParentNo(-1) {
-    mType = GWT_LINE;
-}
-
-void uGrassWindLine::createProperty(MtPropertyList& s) {
-    this->uGrassWind::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeadPoint", &mHeadPoint, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeadAttenuation", &mHeadAttenuation, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTailPoint", &mTailPoint, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTailAttenuation", &mTailAttenuation, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeadParentNo", &mHeadParentNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTailParentNo", &mTailParentNo, 0u, 0u);
-}
-
-MtUI* uGrassWindLine::createUI(MtProperty& prop) {
-    return this->uGrassEffect::createUI(prop);
-}
-
-void uGrassWindLine::move() {
-    mElapsedPhase = fmodf(mElapsedPhase + ((mPhase * mDeltaTime) / (sMain::mpInstance)->mFps), 6.2831855f);
-    play();
-}
-
-__attribute__((weak)) void uGrassWindLine::moveAfter() {
-    DDON_STUB("uGrassWindLine::moveAfter")
-    /* stub */
-}
-
-void uGrassWindLine::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    if (mpParent != nullptr) {
-        return;
-    }
-    mHeadPoint.x = offset.x + mHeadPoint.x;
-    mHeadPoint.y = offset.y + mHeadPoint.y;
-    mHeadPoint.z = offset.z + mHeadPoint.z;
-    mTailPoint.x = offset.x + mTailPoint.x;
-    mTailPoint.y = offset.y + mTailPoint.y;
-    mTailPoint.z = offset.z + mTailPoint.z;
-}
-
-bool uGrassWindLine::getBoundary(MtSphere* sphere) {
-    f32 t0 = mAABB.maxpos.x;
-    f32 t1 = mAABB.maxpos.y;
-    f32 t2 = mAABB.minpos.x;
-    f32 t3 = mAABB.minpos.y;
-    f32 t4 = mAABB.maxpos.z;
-    f32 t5 = mAABB.minpos.z;
-    sphere->pos.x = 0.5f * (t0 + t2);
-    sphere->pos.y = 0.5f * (t1 + t3);
-    sphere->pos.z = 0.5f * (t4 + t5);
-    sphere->r = __builtin_sqrtf((((t0 - (0.5f * (t0 + t2))) * (t0 - (0.5f * (t0 + t2)))) + ((t1 - (0.5f * (t1 + t3))) * (t1 - (0.5f * (t1 + t3))))) + ((t4 - (0.5f * (t4 + t5))) * (t4 - (0.5f * (t4 + t5)))));
-    return true;
-}
-
-void uGrassWindLine::getAABB(MtAABB& aabb) {
-    aabb.minpos.x = mAABB.minpos.x;
-    aabb.minpos.y = mAABB.minpos.y;
-    aabb.minpos.z = mAABB.minpos.z;
-    aabb.minpos.pad_ = 0.0f;
-    aabb.maxpos.x = mAABB.maxpos.x;
-    aabb.maxpos.y = mAABB.maxpos.y;
-    aabb.maxpos.z = mAABB.maxpos.z;
-    aabb.maxpos.pad_ = 0.0f;
-}
-
-__attribute__((weak)) MtVector3 uGrassWindLine::getForce(const MtVector3& pos) {
-    DDON_STUB("uGrassWindLine::getForce")
-    __builtin_unreachable();
 }
 
 MtVector4 uGrassWindLine::getInfo() {
@@ -451,126 +591,6 @@ MtVector4 uGrassWindLine::getInfo2() {
 
 sScene::Node* uGrassWindLine::getSceneNode() {
     return &mNode;
-}
-
-__attribute__((weak)) MtObject* uGrassWindLine::MyDTI::newInstance() const {
-    DDON_STUB("uGrassWindLine::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& uGrassWindPoint::getDTI() const {
-    return uGrassWindPoint::DTI;
-}
-
-void uGrassWindPoint::createProperty(MtPropertyList& s) {
-    this->uGrassWind::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mPoint", &mPoint, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAttenuation", &mAttenuation, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParam", static_cast<MtObject*>(&mParam), 0u, 0u);
-}
-
-MtUI* uGrassWindPoint::createUI(MtProperty& prop) {
-    return this->uGrassEffect::createUI(prop);
-}
-
-void uGrassWindPoint::move() {
-    mParam.uGrassWind::cSwingParameters::update(mFrequency, mPhase);
-    mElapsedPhase = fmodf(mElapsedPhase + (mParam.mCurrentPhaseSpeed * ((mPhase * mDeltaTime) / (sMain::mpInstance)->mFps)), 6.2831855f);
-    play();
-}
-
-void uGrassWindPoint::moveAfter() {
-    mWorldPos = mPoint;
-    if (mpParent != nullptr && !mpParent->isEnable()) {
-        mpParent = nullptr;
-        kill();
-    }
-    if (mpParent != nullptr) {
-        mWorldPos = MtVector3(mWorldPos.transform(mpParent->getWorldMatrix(mParentNo)));
-    }
-    mAABB.minpos = mAABB.maxpos = mWorldPos;
-    mAABB.minpos -= mAttenuation;
-    mAABB.maxpos += mAttenuation;
-}
-
-void uGrassWindPoint::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    if (mpParent != nullptr) {
-        return;
-    }
-    mPoint.x = offset.x + mPoint.x;
-    mPoint.y = offset.y + mPoint.y;
-    mPoint.z = offset.z + mPoint.z;
-}
-
-bool uGrassWindPoint::getBoundary(MtSphere* sphere) {
-    f32 t0 = mAABB.maxpos.x;
-    f32 t1 = mAABB.maxpos.y;
-    f32 t2 = mAABB.minpos.x;
-    f32 t3 = mAABB.minpos.y;
-    f32 t4 = mAABB.maxpos.z;
-    f32 t5 = mAABB.minpos.z;
-    sphere->pos.x = 0.5f * (t0 + t2);
-    sphere->pos.y = 0.5f * (t1 + t3);
-    sphere->pos.z = 0.5f * (t4 + t5);
-    sphere->r = __builtin_sqrtf((((t0 - (0.5f * (t0 + t2))) * (t0 - (0.5f * (t0 + t2)))) + ((t1 - (0.5f * (t1 + t3))) * (t1 - (0.5f * (t1 + t3))))) + ((t4 - (0.5f * (t4 + t5))) * (t4 - (0.5f * (t4 + t5)))));
-    return true;
-}
-
-void uGrassWindPoint::getAABB(MtAABB& aabb) {
-    aabb.minpos.x = mAABB.minpos.x;
-    aabb.minpos.y = mAABB.minpos.y;
-    aabb.minpos.z = mAABB.minpos.z;
-    aabb.minpos.pad_ = 0.0f;
-    aabb.maxpos.x = mAABB.maxpos.x;
-    aabb.maxpos.y = mAABB.maxpos.y;
-    aabb.maxpos.z = mAABB.maxpos.z;
-    aabb.maxpos.pad_ = 0.0f;
-}
-
-MtVector4 uGrassWindPoint::getInfo() {
-    MtVector4 result;
-    f32 t0 = mAttenuation;
-    result.x = mWorldPos.x;
-    result.y = mWorldPos.y;
-    result.z = mWorldPos.z;
-    result.w = t0;
-    return result;
-}
-
-MtVector3 uGrassWindPoint::getDirection(const MtVector3& pos) {
-    if (1.1920929e-7f > __builtin_sqrtf((((pos.x - mWorldPos.x) * (pos.x - mWorldPos.x)) + ((pos.y - mWorldPos.y) * (pos.y - mWorldPos.y))) + ((pos.z - mWorldPos.z) * (pos.z - mWorldPos.z)))) {
-        return MtVector3(pos.x - mWorldPos.x, pos.y - mWorldPos.y, pos.z - mWorldPos.z);
-    } else {
-        return MtVector3((pos.x - mWorldPos.x) * (1.0f / __builtin_sqrtf((((pos.x - mWorldPos.x) * (pos.x - mWorldPos.x)) + ((pos.y - mWorldPos.y) * (pos.y - mWorldPos.y))) + ((pos.z - mWorldPos.z) * (pos.z - mWorldPos.z)))), (pos.y - mWorldPos.y) * (1.0f / __builtin_sqrtf((((pos.x - mWorldPos.x) * (pos.x - mWorldPos.x)) + ((pos.y - mWorldPos.y) * (pos.y - mWorldPos.y))) + ((pos.z - mWorldPos.z) * (pos.z - mWorldPos.z)))), (pos.z - mWorldPos.z) * (1.0f / __builtin_sqrtf((((pos.x - mWorldPos.x) * (pos.x - mWorldPos.x)) + ((pos.y - mWorldPos.y) * (pos.y - mWorldPos.y))) + ((pos.z - mWorldPos.z) * (pos.z - mWorldPos.z)))));
-    }
-}
-
-__attribute__((weak)) MtVector4 uGrassWindPoint::getAngle(const MtVector3& pos, const f32& phase) {
-    DDON_STUB("uGrassWindPoint::getAngle")
-    __builtin_unreachable();
-}
-
-MtVector3 uGrassWindPoint::getForce(const MtVector3& pos) {
-    MtVector3 dir = pos - mWorldPos;
-    f32 len = dir.length();
-    f32 angle = len * mFrequency + mElapsedPhase;
-    f32 sine = sinf(angle) + 1.0f;
-    f32 att = 1.0f - len / mAttenuation;
-    att = att < 1.0f ? att : 1.0f;
-    att = att > 0.0f ? att : 0.0f;
-    dir *= 1.0f / len;
-    return dir * (sine * (att * mAmplification));
-}
-
-sScene::Node* uGrassWindPoint::getSceneNode() {
-    return &mNode;
-}
-
-__attribute__((weak)) MtObject* uGrassWindPoint::MyDTI::newInstance() const {
-    DDON_STUB("uGrassWindPoint::MyDTI::newInstance")
-    return nullptr;
 }
 
 inline uGrassWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -600,6 +620,20 @@ uGrassWindGlobal::MyDTI uGrassWindGlobal::DTI("uGrassWindGlobal", &::uGrassWind:
 inline void* uGrassWind::cSwingParameters::operator new(size_t sz, u32 align) {
     // unproven
     return MtMemoryAllocator::getAllocator(uGrassWind::cSwingParameters::DTI)->memAlloc(sz, align, uGrassWind::cSwingParameters::DTI.getID());
+}
+
+inline void* uGrassWindGlobal::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uGrassWindGlobal::DTI.::MtDTI::getID());
+}
+
+inline uGrassWindGlobal::uGrassWindGlobal() : uGrassWind(100.0f, 1.0f, 1.0f, 127), mpWind(nullptr), mStiffness(1.0f), mDamper(0.5f), mPhaseCoefficient(2.0f), mPhaseAttenuation(0.4f) {
+    // unproven
+}
+
+inline void* uGrassWindLine::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uGrassWindLine::DTI.::MtDTI::getID());
 }
 
 inline void* uGrassWindPoint::operator new(size_t sz, u32 align) {

@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uEm011400::getDTI() const {
-    return uEm011400::DTI;
+inline uEm011400::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEm011400::MyDTI uEm011400::DTI("uEm011400", &::uEm2Leg::DTI, 23744ul, 0u, 0u);
+
+MtObject* uEm011400::MyDTI::newInstance() const {
+    return new (16u) uEm011400;
 }
 
 void uEm011400::setup() {
@@ -82,11 +86,7 @@ void uEm011400::move() {
     }
 }
 
-inline uEm011400::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uEm011400::MyDTI uEm011400::DTI("uEm011400", &::uEm2Leg::DTI, 23744ul, 0u, 0u);
-
-MtObject* uEm011400::MyDTI::newInstance() const {
-    return new (16u) uEm011400;
+const MtDTI& uEm011400::getDTI() const {
+    return uEm011400::DTI;
 }
 

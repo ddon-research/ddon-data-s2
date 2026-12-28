@@ -23,32 +23,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamJob06CS14::getDTI() const {
-    return cShlParamJob06CS14::DTI;
-}
-
 inline void cShlParamJob06CS14::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamJob06CS14::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamJob06CS14::getShlDTI() const {
-    return uShlJob06CS14::DTI;
-}
-
-void cShlParamJob06CS14::createProperty(MtPropertyList& proplist) {
-    this->cShlParamBase::createProperty(proplist);
-}
-
-void cShlParamJob06CS14::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
+MtObject* uShlJob06CS14::MyDTI::newInstance() const {
+    return new (16u) uShlJob06CS14;
 }
 
 MtObject* cShlParamJob06CS14::MyDTI::newInstance() const {
     return new (16u) cShlParamJob06CS14;
-}
-
-const MtDTI& uShlJob06CS14::getDTI() const {
-    return uShlJob06CS14::DTI;
 }
 
 void uShlJob06CS14::setup() {
@@ -72,241 +56,37 @@ void uShlJob06CS14::setup() {
 }
 
 void uShlJob06CS14::updateSub() {
-    // Approximate from the ELF
     this->uShlBase::updateSub();
-    uDDOModel* t0 = mpOwner;
-    if (t0 != nullptr) {
-        if (t0->mIsHuman) {
-            if (t0->getActMgrPtr() != nullptr) {
-                u32 ActNo = t0->getActMgrPtr()->getActionNo();
-                if (ActNo != 4164) {
-                    if (ActNo == 4163) {
-                        if (mChargeEfcHnd == nullptr) {
-                            mChargeEfcHnd = reqAnchorEffect(mPos, 3);
-                        }
-                        if (mFirstEfcHnd != nullptr) {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-                            mFirstEfcHnd = nullptr;
-                        }
-                        if (mShotAfterEfcHnd != nullptr) {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, 1u);
-                            mShotAfterEfcHnd = nullptr;
-                        }
-                        if (mChargeShotEfcHnd != nullptr) {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-                            mChargeShotEfcHnd = nullptr;
-                        }
-                        mAlreadyShot = true;
-                    } else {
-                        if (ActNo != 4158) {
-                            if (mpOwner != nullptr) {
-                                if (t0->mIsHuman) {
-                                    if (mShotAfterEfcHnd == nullptr) {
-                                        if (mAlreadyShot) {
-                                            mShotAfterEfcHnd = reqAnchorEffect(mPos, 1);
-                                            if (mFirstEfcHnd != nullptr) {
-                                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-                                                mFirstEfcHnd = nullptr;
-                                            }
-                                            if (mChargeEfcHnd != nullptr) {
-                                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, 1u);
-                                                mChargeEfcHnd = nullptr;
-                                            }
-                                            if (mChargeShotEfcHnd != nullptr) {
-                                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-                                                mChargeShotEfcHnd = nullptr;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+    if (mpOwner != nullptr && mpOwner->isHuman()) {
+        uHuman* pHu = static_cast<uHuman*>(mpOwner);
+        if (pHu->getActMgrPtr() != nullptr) {
+            u32 ActNo = pHu->getActMgrPtr()->getActionNo();
+            if (ActNo == nHuman::ACT_JOB06_CUSTOM14_FINISH_CHAIN) {
+                if (mAlreadyShot) {
+                    reqAnchorEfType(ANCHOR_ACTIVE_AFTER);
                 } else {
-                    if (!mAlreadyShot) {
-                        if (mShotAfterEfcHnd == nullptr) {
-                            mShotAfterEfcHnd = reqAnchorEffect(mPos, 1);
-                            if (mFirstEfcHnd != nullptr) {
-                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-                                mFirstEfcHnd = nullptr;
-                            }
-                            if (mChargeEfcHnd != nullptr) {
-                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, 1u);
-                                mChargeEfcHnd = nullptr;
-                            }
-                            if (mChargeShotEfcHnd != nullptr) {
-                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-                                mChargeShotEfcHnd = nullptr;
-                            }
-                        } else {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, 1u);
-                            mShotAfterEfcHnd = nullptr;
-                            mShotAfterEfcHnd = reqAnchorEffect(mPos, 1);
-                            if (mFirstEfcHnd == nullptr) {
-                                if (mChargeEfcHnd != nullptr) {
-                                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, 1u);
-                                    mChargeEfcHnd = nullptr;
-                                }
-                                if (mChargeShotEfcHnd != nullptr) {
-                                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-                                    mChargeShotEfcHnd = nullptr;
-                                }
-                            } else {
-                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-                                mFirstEfcHnd = nullptr;
-                                if (mChargeEfcHnd == nullptr) {
-                                    if (mChargeShotEfcHnd != nullptr) {
-                                        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-                                        mChargeShotEfcHnd = nullptr;
-                                    }
-                                } else {
-                                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, 1u);
-                                    mChargeEfcHnd = nullptr;
-                                    if (mChargeShotEfcHnd != nullptr) {
-                                        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-                                        mChargeShotEfcHnd = nullptr;
-                                    }
-                                }
-                            }
-                        }
-                        mAlreadyShot = true;
-                    } else {
-                        if (mShotAfterEfcHnd == nullptr) {
-                            mShotAfterEfcHnd = reqAnchorEffect(mPos, 1);
-                        }
-                        if (mFirstEfcHnd != nullptr) {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-                            mFirstEfcHnd = nullptr;
-                        }
-                        if (mChargeEfcHnd != nullptr) {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, 1u);
-                            mChargeEfcHnd = nullptr;
-                        }
-                        if (mChargeShotEfcHnd != nullptr) {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-                            mChargeShotEfcHnd = nullptr;
-                        }
+                    if (mShotAfterEfcHnd != nullptr) {
+                        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, 1u);
+                        mShotAfterEfcHnd = nullptr;
                     }
+                    reqAnchorEfType(ANCHOR_ACTIVE_AFTER);
+                    mAlreadyShot = true;
                 }
-            } else {
-                if (t0->mIsHuman) {
-                    if (mShotAfterEfcHnd == nullptr) {
-                        if (mAlreadyShot) {
-                            mShotAfterEfcHnd = reqAnchorEffect(mPos, 1);
-                            if (mFirstEfcHnd != nullptr) {
-                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-                                mFirstEfcHnd = nullptr;
-                            }
-                            if (mChargeEfcHnd != nullptr) {
-                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, 1u);
-                                mChargeEfcHnd = nullptr;
-                            }
-                            if (mChargeShotEfcHnd != nullptr) {
-                                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-                                mChargeShotEfcHnd = nullptr;
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            if (t0->mIsHuman) {
-                if (mShotAfterEfcHnd == nullptr) {
-                    if (mAlreadyShot) {
-                        mShotAfterEfcHnd = reqAnchorEffect(mPos, 1);
-                        if (mFirstEfcHnd != nullptr) {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-                            mFirstEfcHnd = nullptr;
-                        }
-                        if (mChargeEfcHnd != nullptr) {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, 1u);
-                            mChargeEfcHnd = nullptr;
-                        }
-                        if (mChargeShotEfcHnd != nullptr) {
-                            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-                            mChargeShotEfcHnd = nullptr;
-                        }
-                    }
-                }
+                return;
+            } else if (ActNo == nHuman::ACT_JOB06_CUSTOM14_CHAIN_LOOP) {
+                reqAnchorEfType(ANCHOR_ACTIVE);
+                mAlreadyShot = true;
+                return;
+            } else if (ActNo == nHuman::ACT_JOB06_CUSTOM14) {
+                return;
             }
         }
     }
-}
-
-void uShlJob06CS14::kill() {
-    if (mChargeShotEfcHnd == nullptr) {
-        if (!mIsChargeShot) {
-            reqFinishEfct();
+    if (mpOwner != nullptr && mpOwner->isHuman()) {
+        if (mShotAfterEfcHnd == nullptr && mAlreadyShot) {
+            reqAnchorEfType(ANCHOR_ACTIVE_AFTER);
         }
     }
-    this->uShlBase::kill();
-    if (mFirstEfcHnd != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-        mFirstEfcHnd = nullptr;
-    }
-    if (mShotAfterEfcHnd != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, 1u);
-        mShotAfterEfcHnd = nullptr;
-    }
-    if (mChargeEfcHnd != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, 1u);
-        mChargeEfcHnd = nullptr;
-    }
-    if (mChargeShotEfcHnd == nullptr) {
-        return;
-    }
-    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
-    mChargeShotEfcHnd = nullptr;
-}
-
-void uShlJob06CS14::updateEfcHandle() {
-    this->uShlBase::updateEfcHandle();
-    if (mFirstEfcHnd != nullptr) {
-        if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mFirstEfcHnd)) {
-            mFirstEfcHnd->mpOwner = nullptr;
-            mFirstEfcHnd = nullptr;
-        }
-    }
-    if (mShotAfterEfcHnd != nullptr) {
-        if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mShotAfterEfcHnd)) {
-            mShotAfterEfcHnd->mpOwner = nullptr;
-            mShotAfterEfcHnd = nullptr;
-        }
-    }
-    if (mChargeShotEfcHnd == nullptr) {
-        return;
-    }
-    if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mChargeShotEfcHnd)) {
-        mChargeShotEfcHnd->mpOwner = nullptr;
-        mChargeShotEfcHnd = nullptr;
-    } else {
-        if (mChargeShotEfcHnd != nullptr) {
-            if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mChargeShotEfcHnd)) {
-                mChargeShotEfcHnd->mpOwner = nullptr;
-                mChargeShotEfcHnd = nullptr;
-            }
-        }
-    }
-}
-
-void uShlJob06CS14::reqFinishEfct() {
-    if (mprEpv == nullptr) {
-        return;
-    }
-    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
-        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
-        return;
-    }
-    
-    sEffectExt::EfcParam param;
-    param.setParent(getEfctParent(), -1);
-    uDDOModel* pOrigin = this;
-    if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
-        pOrigin = mpOwner;
-    }
-    param.setMaterialFlag(mMaterialFlag);
-    static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, 0, 2, param, pOrigin);
-    mIsEffectFinish = true;
 }
 
 cEfcHandle* uShlJob06CS14::reqAnchorEffect(const MtVector3& pos, s32 no) {
@@ -340,8 +120,100 @@ cEfcHandle* uShlJob06CS14::reqAnchorEffect(const MtVector3& pos, s32 no) {
     return static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, 0, no, param, pOrigin);
 }
 
-MtObject* uShlJob06CS14::MyDTI::newInstance() const {
-    return new (16u) uShlJob06CS14;
+void uShlJob06CS14::kill() {
+    if (mChargeShotEfcHnd == nullptr) {
+        if (!mIsChargeShot) {
+            reqFinishEfct();
+        }
+    }
+    this->uShlBase::kill();
+    if (mFirstEfcHnd != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
+        mFirstEfcHnd = nullptr;
+    }
+    if (mShotAfterEfcHnd != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, 1u);
+        mShotAfterEfcHnd = nullptr;
+    }
+    if (mChargeEfcHnd != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, 1u);
+        mChargeEfcHnd = nullptr;
+    }
+    if (mChargeShotEfcHnd == nullptr) {
+        return;
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, 1u);
+    mChargeShotEfcHnd = nullptr;
+}
+
+void uShlJob06CS14::reqFinishEfct() {
+    if (mprEpv == nullptr) {
+        return;
+    }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
+        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return;
+    }
+    
+    sEffectExt::EfcParam param;
+    param.setParent(getEfctParent(), -1);
+    uDDOModel* pOrigin = this;
+    if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+        pOrigin = mpOwner;
+    }
+    param.setMaterialFlag(mMaterialFlag);
+    static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, 0, 2, param, pOrigin);
+    mIsEffectFinish = true;
+}
+
+void uShlJob06CS14::updateEfcHandle() {
+    this->uShlBase::updateEfcHandle();
+    if (mFirstEfcHnd != nullptr) {
+        if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mFirstEfcHnd)) {
+            mFirstEfcHnd->mpOwner = nullptr;
+            mFirstEfcHnd = nullptr;
+        }
+    }
+    if (mShotAfterEfcHnd != nullptr) {
+        if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mShotAfterEfcHnd)) {
+            mShotAfterEfcHnd->mpOwner = nullptr;
+            mShotAfterEfcHnd = nullptr;
+        }
+    }
+    if (mChargeShotEfcHnd == nullptr) {
+        return;
+    }
+    if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mChargeShotEfcHnd)) {
+        mChargeShotEfcHnd->mpOwner = nullptr;
+        mChargeShotEfcHnd = nullptr;
+    } else {
+        if (mChargeShotEfcHnd != nullptr) {
+            if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mChargeShotEfcHnd)) {
+                mChargeShotEfcHnd->mpOwner = nullptr;
+                mChargeShotEfcHnd = nullptr;
+            }
+        }
+    }
+}
+
+const MtDTI& uShlJob06CS14::getDTI() const {
+    return uShlJob06CS14::DTI;
+}
+
+void cShlParamJob06CS14::createProperty(MtPropertyList& proplist) {
+    this->cShlParamBase::createProperty(proplist);
+}
+
+const MtDTI& cShlParamJob06CS14::getDTI() const {
+    return cShlParamJob06CS14::DTI;
+}
+
+MtDTI& cShlParamJob06CS14::getShlDTI() const {
+    return uShlJob06CS14::DTI;
+}
+
+void cShlParamJob06CS14::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
 }
 
 inline uShlJob06CS14::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -408,10 +408,15 @@ inline cHpDamageInfo::cHpDamageInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cChildRegionStatus.h"
 #include "rAttackParam.h"
 
 inline f32 cHealedInfo::getHpHealAttackAdj(nObjCollision::HP_HEAL_ATTACK_ADJ_TYPE type) const {
     return mHpHealAtkAdj[type];
+}
+
+inline f32 cHealedInfo::getHpHealDefenceAdj(nObjCollision::HP_HEAL_DEFENCE_ADJ_TYPE type) const {
+    return mHpHealDefAdj[type];
 }
 
 inline f32 cHealedInfo::getStaminaHealAttackAdj(nObjCollision::STAMINA_HEAL_ATTACK_ADJ_TYPE type) const {
@@ -424,6 +429,10 @@ inline f32 cHealedInfo::getStaminaHealDefenceAdj(nObjCollision::STAMINA_HEAL_DEF
 
 inline bool cHitInfoAfter::isCalcFlick() const {
     return mIsFlick;
+}
+
+inline bool cHitInfoAfter::isReceiveInfo() const {
+    return mIsReceiveInfo;
 }
 
 inline bool cHitInfoAfter::isUseVisualEffect() const {
@@ -475,6 +484,18 @@ inline f32 cHpDamageInfo::getDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ
 
 inline f32 cHpDamageInfo::getDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_TYPE type) const {
     return mDamageDefenceAdj[type];
+}
+
+inline void cHpDamageInfo::getInfoFromCM(const cHitInfoAfterCommon& info) {
+    if (info.mpAttackParam == nullptr) {
+        return;
+    }
+    const cAttackParam* pAttack = info.mpAttackParam;
+    if (info.mpChildRegion != nullptr) {
+        if (pAttack->mAttackType2 < 4) {
+            mAttackReactionType = info.mpChildRegion->mAttackReactionType[pAttack->mAttackType2];
+        }
+    }
 }
 
 inline void* cHealedInfo::operator new(size_t sz, u32 align) {

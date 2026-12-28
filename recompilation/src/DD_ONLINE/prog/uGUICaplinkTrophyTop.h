@@ -233,9 +233,6 @@ inline void uGUICaplinkTrophyTop::setOwner(uGUICaplinkTopMenu* pOwner) {
     this->mpOwner = pOwner;
 }
 
-inline uGUICaplinkTrophyTop::stVariable::stVariable() {
-}
-
 inline void* uGUICaplinkTrophyTop::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -255,12 +252,20 @@ inline void* uGUICaplinkTrophyTop::cListInfo::operator new(size_t sz, void* p_ad
 #include "../../MT/MtMemoryAllocator.h"
 #include "sCaplinkManager.h"
 
+inline void uGUICaplinkTrophyTop::setupGetAchieve() {
+    sCaplinkManager::getInstance()->contentAchievementGet(sCaplinkManager::getInstance()->getContentId());
+}
+
 inline void uGUICaplinkTrophyTop::setupGetAchieveList() {
     sCaplinkManager::getInstance()->contentAchievementListGet(sCaplinkManager::getInstance()->getContentId(), 0, 1, 0, mRequestOffset, mRequestCount);
 }
 
 inline void uGUICaplinkTrophyTop::setupGetAchieveRelation() {
     sCaplinkManager::getInstance()->contentAchievementRelationGet("", 0, 1, 0, mRequestOffset, mRequestCount);
+}
+
+inline void uGUICaplinkTrophyTop::setupLoadIcon() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->loadCaplinkTrophyIcon();
 }
 
 inline uGUICaplinkTrophyTop::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
@@ -273,6 +278,16 @@ inline MtAllocator* uGUICaplinkTrophyTop::cListInfo::getAllocator() {
 
 inline void* uGUICaplinkTrophyTop::cListInfo::operator new(size_t sz, u32 align) {
     return ::uGUICaplinkTrophyTop::cListInfo::getAllocator()->memAlloc(sz, align, ::uGUICaplinkTrophyTop::cListInfo::DTI.getID());
+}
+
+inline uGUICaplinkTrophyTop::stList::stList() : mpInstAnimMask(nullptr) {
+}
+
+inline uGUICaplinkTrophyTop::stMain::stMain() : mpObjMsgTitle(nullptr), mpObjMsgSubTitle(nullptr) {
+}
+
+inline uGUICaplinkTrophyTop::stVariable::stVariable() : mParam_spacing_trophylist(0) {
+    // unproven
 }
 
 inline MtAllocator* uGUICaplinkTrophyTop::getAllocator() {

@@ -90,6 +90,11 @@ inline rRenderTargetTexture* uVtxDisplacementCtrl::getRTTexture() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uVtxDisplacementCtrl::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uVtxDisplacementCtrl::DTI);
+}
+
 inline void uVtxDisplacementCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uVtxDisplacementCtrl::DTI)->memFree(p_addr);
 }

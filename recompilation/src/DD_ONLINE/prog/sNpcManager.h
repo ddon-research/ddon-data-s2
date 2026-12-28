@@ -260,10 +260,22 @@ inline bool sNpcManager::isRegisterdNoraPawnList() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
+#include "rHumanEnemyParam.h"
 #include "rNPCMotionSet.h"
 #include "rNpcConstItem.h"
 #include "rNpcCustomSkill.h"
+#include "rkThinkData.h"
 #include "sArchiveManager.h"
+
+inline rNpcLedgerList* sNpcManager::getLedgerList() {
+    return mpLedgerList;
+}
+
+inline void sNpcManager::initPawnTalkMsgData() {
+    for (u32 i = 0; i < 9; i++) {
+        initPawnTalkMsgDataCore(&mPawnTalkData[i], i);
+    }
+}
 
 inline void sNpcManager::releaseCommonVoiceArc() {
     for (u32 i = 0; i < 12; i++) {
@@ -274,6 +286,42 @@ inline void sNpcManager::releaseCommonVoiceArc() {
             }
         }
     }
+}
+
+inline void sNpcManager::setJobParam(u32 job, rHumanEnemyParam* pRes) {
+    if (pRes == mpJobParam[job - 1]) {
+        return;
+    }
+    if (mpJobParam[job - 1] != nullptr) {
+        mpJobParam[job - 1]->release();
+        mpJobParam[job - 1] = nullptr;
+    }
+    mpJobParam[job - 1] = pRes;
+    pRes->addRef();
+}
+
+inline void sNpcManager::setJobParamEx(u32 job, rHumanEnemyParam* pRes) {
+    if (pRes == mpJobParamEx[job - 1]) {
+        return;
+    }
+    if (mpJobParamEx[job - 1] != nullptr) {
+        mpJobParamEx[job - 1]->release();
+        mpJobParamEx[job - 1] = nullptr;
+    }
+    mpJobParamEx[job - 1] = pRes;
+    pRes->addRef();
+}
+
+inline void sNpcManager::setThinkData(u32 job, rkThinkData* pRes) {
+    if (pRes == mpThinkData[job - 1]) {
+        return;
+    }
+    if (mpThinkData[job - 1] != nullptr) {
+        mpThinkData[job - 1]->release();
+        mpThinkData[job - 1] = nullptr;
+    }
+    mpThinkData[job - 1] = pRes;
+    pRes->addRef();
 }
 
 inline MtAllocator* sNpcManager::getAllocator() {

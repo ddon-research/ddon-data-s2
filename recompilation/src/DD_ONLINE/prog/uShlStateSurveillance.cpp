@@ -21,77 +21,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamStateSurveillance::getDTI() const {
-    return cShlParamStateSurveillance::DTI;
+MtObject* uShlStateSurveillance::cStateSurveillanceInfo::MyDTI::newInstance() const {
+    return new (16u) uShlStateSurveillance::cStateSurveillanceInfo;
 }
 
-MtDTI& cShlParamStateSurveillance::getShlDTI() const {
-    return uShlStateSurveillance::DTI;
-}
-
-cShlParamStateSurveillance::~cShlParamStateSurveillance() {
-    for (u32 i = 0; i < mArrayInfo.mLength; i++) {
-        delete mArrayInfo.mpArray[i];
-    }
-    if (mArrayInfo.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mArrayInfo.mpArray));
-    }
-    mArrayInfo.mpArray = nullptr;
-    mArrayInfo.mBufsiz = 0;
-    mArrayInfo.mLength = 0;
-}
-
-void cShlParamStateSurveillance::createProperty(MtPropertyList& s) {
-    this->cShlParamStick::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mArrayInfo", static_cast<MtObject*>(&mArrayInfo), 0u, 0u);
-}
-
-void cShlParamStateSurveillance::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    stickOption = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 352);
-    if (mArrayInfo.mLength != 0) {
-        u32 v0_0 = mArrayInfo.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mArrayInfo.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mArrayInfo.mpArray[i0_3];
-                v1_0 = mArrayInfo.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mArrayInfo.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArrayInfo.mpArray));
-    }
-    mArrayInfo.mpArray = nullptr;
-    mArrayInfo.mBufsiz = 0;
-    mArrayInfo.mLength = 0;
-    addShlList(static_cast<const cShlParamStateSurveillance*>(pParamBase));
-}
-
-void cShlParamStateSurveillance::addShlList(const cShlParamStateSurveillance* pParam) {
-    for (u32 i = 0; i < pParam->mArrayInfo.length(); i++) {
-        uShlStateSurveillance::cStateSurveillanceInfo* pDest = new (16) uShlStateSurveillance::cStateSurveillanceInfo;
-        uShlStateSurveillance::cStateSurveillanceInfo* pSrc = pParam->mArrayInfo[i];
-        *pDest = *pSrc;
-        mArrayInfo.add(pDest);
-    }
+MtObject* uShlStateSurveillance::MyDTI::newInstance() const {
+    return new (16u) uShlStateSurveillance;
 }
 
 MtObject* cShlParamStateSurveillance::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamStateSurveillance::DTI)->memAlloc(sizeof(cShlParamStateSurveillance), 16u, cShlParamStateSurveillance::DTI.getID())) cShlParamStateSurveillance;
-}
-
-const MtDTI& uShlStateSurveillance::getDTI() const {
-    return uShlStateSurveillance::DTI;
 }
 
 uShlStateSurveillance::~uShlStateSurveillance() {
@@ -137,17 +76,79 @@ void uShlStateSurveillance::setup() {
     }
 }
 
-__attribute__((weak)) void uShlStateSurveillance::updateSub() {
-    DDON_STUB("uShlStateSurveillance::updateSub")
-    /* stub */
+void uShlStateSurveillance::updateSub() {
+    uShlStick::updateSub();
+    for (u32 i = 0; i < mCheckArray.length(); i++) {
+        cStateSurveillanceInfo* pInfo = mCheckArray.at(i);
+        if (pInfo == nullptr) {
+            continue;
+        }
+        if (checkData(*pInfo)) {
+            mCheckArray.erase(i);
+            i--;
+        }
+    }
 }
 
-MtObject* uShlStateSurveillance::MyDTI::newInstance() const {
-    return new (16u) uShlStateSurveillance;
+cShlParamStateSurveillance::~cShlParamStateSurveillance() {
+    mArrayInfo.deleteAll(true);
 }
 
-const MtDTI& uShlStateSurveillance::cStateSurveillanceInfo::getDTI() const {
-    return uShlStateSurveillance::cStateSurveillanceInfo::DTI;
+void cShlParamStateSurveillance::createProperty(MtPropertyList& s) {
+    this->cShlParamStick::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mArrayInfo", static_cast<MtObject*>(&mArrayInfo), 0u, 0u);
+}
+
+const MtDTI& cShlParamStateSurveillance::getDTI() const {
+    return cShlParamStateSurveillance::DTI;
+}
+
+MtDTI& cShlParamStateSurveillance::getShlDTI() const {
+    return uShlStateSurveillance::DTI;
+}
+
+void cShlParamStateSurveillance::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    stickOption = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 352);
+    if (mArrayInfo.mLength != 0) {
+        u32 v0_0 = mArrayInfo.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mArrayInfo.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mArrayInfo.mpArray[i0_3];
+                v1_0 = mArrayInfo.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mArrayInfo.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArrayInfo.mpArray));
+    }
+    mArrayInfo.mpArray = nullptr;
+    mArrayInfo.mBufsiz = 0;
+    mArrayInfo.mLength = 0;
+    addShlList(static_cast<const cShlParamStateSurveillance*>(pParamBase));
+}
+
+void cShlParamStateSurveillance::addShlList(const cShlParamStateSurveillance* pParam) {
+    for (u32 i = 0; i < pParam->mArrayInfo.length(); i++) {
+        uShlStateSurveillance::cStateSurveillanceInfo* pDest = new (16) uShlStateSurveillance::cStateSurveillanceInfo;
+        uShlStateSurveillance::cStateSurveillanceInfo* pSrc = pParam->mArrayInfo[i];
+        *pDest = *pSrc;
+        mArrayInfo.add(pDest);
+    }
+}
+
+const MtDTI& uShlStateSurveillance::getDTI() const {
+    return uShlStateSurveillance::DTI;
 }
 
 void uShlStateSurveillance::cStateSurveillanceInfo::createProperty(MtPropertyList& s) {
@@ -156,8 +157,8 @@ void uShlStateSurveillance::cStateSurveillanceInfo::createProperty(MtPropertyLis
     s << MtProperty(static_cast<MtObject*>(this), "mResultCallSeNo", &mResultCallSeNo, 0u, 0u);
 }
 
-MtObject* uShlStateSurveillance::cStateSurveillanceInfo::MyDTI::newInstance() const {
-    return new (16u) uShlStateSurveillance::cStateSurveillanceInfo;
+const MtDTI& uShlStateSurveillance::cStateSurveillanceInfo::getDTI() const {
+    return uShlStateSurveillance::cStateSurveillanceInfo::DTI;
 }
 
 inline uShlStateSurveillance::cStateSurveillanceInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -94,6 +94,18 @@ inline f32 uResetFlag::getSoftBodyLength() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uResetFlag::getGrassWind() {
+    return this->mGrassWind;
+}
+
+inline bool uResetFlag::getPauseSoftBody() {
+    return this->mPauseSoftBody;
+}
+
+inline bool uResetFlag::getResetSoftBody() {
+    return this->mResetSoftBody;
+}
+
 inline void* uResetFlag::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uResetFlag::DTI)->memAlloc(sz, align, ::uResetFlag::DTI.::MtDTI::getID());
 }

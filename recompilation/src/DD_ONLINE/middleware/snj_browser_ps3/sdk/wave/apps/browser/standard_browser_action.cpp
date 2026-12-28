@@ -196,66 +196,31 @@ using TSaveLinkTargetInfo = TSaveLinkTargetInfo_;
 using iTStandardBrowser = iTStandardBrowser_;
 using TStandardBrowser = iTStandardBrowser* *;
 static void TSaveLinkTargetInfo_Initialize(TSaveLinkTargetInfo* self, TStandardBrowser stdbrowser) __asm__("TSaveLinkTargetInfo_Initialize");
-static __attribute__((used)) void TSaveLinkTargetInfo_Initialize(TSaveLinkTargetInfo* self, TStandardBrowser stdbrowser) {
-    DDON_STUB("TSaveLinkTargetInfo_Initialize")
-    /* stub */
-}
-
 using TSaveLinkTargetInfo = TSaveLinkTargetInfo_;
 static void TSaveLinkTargetInfo_Finalize(TSaveLinkTargetInfo* self) __asm__("TSaveLinkTargetInfo_Finalize");
-static __attribute__((used)) void TSaveLinkTargetInfo_Finalize(TSaveLinkTargetInfo* self) {
-    DDON_STUB("TSaveLinkTargetInfo_Finalize")
-    /* stub */
-}
-
 using TSaveLinkTargetInfo = TSaveLinkTargetInfo_;
 using slim_int = int;
 static slim_int TSaveLinkTarget_AutoCrawl_SaveLinkTarget(TSaveLinkTargetInfo* in_info) __asm__("TSaveLinkTarget_AutoCrawl_SaveLinkTarget");
-static __attribute__((used)) slim_int TSaveLinkTarget_AutoCrawl_SaveLinkTarget(TSaveLinkTargetInfo* in_info) {
-    DDON_STUB("TSaveLinkTarget_AutoCrawl_SaveLinkTarget")
-    return {};
-}
-
 using iTStandardBrowser = iTStandardBrowser_;
 using TStandardBrowser = iTStandardBrowser* *;
 using slim_bool = unsigned int;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static slim_bool TStandardBrowser_CommonSettingGetItemInfo(TStandardBrowser self, slim_int in_id, slim_int* out_items, slim_opaque* out_item, slim_int* out_dialog_id) __asm__("TStandardBrowser_CommonSettingGetItemInfo");
-static __attribute__((used)) slim_bool TStandardBrowser_CommonSettingGetItemInfo(TStandardBrowser self, slim_int in_id, slim_int* out_items, slim_opaque* out_item, slim_int* out_dialog_id) {
-    DDON_STUB("TStandardBrowser_CommonSettingGetItemInfo")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool CommonSettingDialog_WBP(TWnd self, TEvent* in_event) __asm__("CommonSettingDialog_WBP");
-static __attribute__((used)) slim_bool CommonSettingDialog_WBP(TWnd self, TEvent* in_event) {
-    DDON_STUB("CommonSettingDialog_WBP")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool CommonSettingDialog_List_WBP(TWnd self, TEvent* in_event) __asm__("CommonSettingDialog_List_WBP");
-static __attribute__((used)) slim_bool CommonSettingDialog_List_WBP(TWnd self, TEvent* in_event) {
-    DDON_STUB("CommonSettingDialog_List_WBP")
-    return {};
-}
-
 using iTStandardBrowser = iTStandardBrowser_;
 using TStandardBrowser = iTStandardBrowser* *;
 using slim_int = int;
 static slim_int TStandardBrowser_AdjustDefaultFocus(TStandardBrowser self, slim_int in_id) __asm__("TStandardBrowser_AdjustDefaultFocus");
-static __attribute__((used)) slim_int TStandardBrowser_AdjustDefaultFocus(TStandardBrowser self, slim_int in_id) {
-    DDON_STUB("TStandardBrowser_AdjustDefaultFocus")
-    return {};
-}
-
 using iTStandardBrowser = iTStandardBrowser_;
 using TStandardBrowser = iTStandardBrowser* *;
 using slim_object = void*;
@@ -263,11 +228,6 @@ using TWnd = slim_object;
 using slim_bool = unsigned int;
 using slim_int = int;
 static slim_bool TStandardBrowser_AdjustListDialogStyle(TStandardBrowser self, TWnd in_dialog_wnd, TWnd in_list_wnd, TWnd in_parent, slim_int in_item_count, slim_int in_text_len, slim_int in_item_image_width) __asm__("TStandardBrowser_AdjustListDialogStyle");
-static __attribute__((used)) slim_bool TStandardBrowser_AdjustListDialogStyle(TStandardBrowser self, TWnd in_dialog_wnd, TWnd in_list_wnd, TWnd in_parent, slim_int in_item_count, slim_int in_text_len, slim_int in_item_image_width) {
-    DDON_STUB("TStandardBrowser_AdjustListDialogStyle")
-    return {};
-}
-
 using iTStandardBrowser = iTStandardBrowser_;
 using TStandardBrowser = iTStandardBrowser* *;
 using slim_object = void*;
@@ -275,67 +235,32 @@ using TWnd = slim_object;
 using slim_bool = unsigned int;
 using slim_int = int;
 static slim_bool TStandardBrowser_SetChangedConfiguration(TStandardBrowser self, TWnd in_wnd, slim_int in_index, slim_int in_id) __asm__("TStandardBrowser_SetChangedConfiguration");
-static __attribute__((used)) slim_bool TStandardBrowser_SetChangedConfiguration(TStandardBrowser self, TWnd in_wnd, slim_int in_index, slim_int in_id) {
-    DDON_STUB("TStandardBrowser_SetChangedConfiguration")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool SecurityDialog_WBP(TWnd self, TEvent* in_event) __asm__("SecurityDialog_WBP");
-static __attribute__((used)) slim_bool SecurityDialog_WBP(TWnd self, TEvent* in_event) {
-    DDON_STUB("SecurityDialog_WBP")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool CacheDialog_WBP(TWnd self, TEvent* in_event) __asm__("CacheDialog_WBP");
-static __attribute__((used)) slim_bool CacheDialog_WBP(TWnd self, TEvent* in_event) {
-    DDON_STUB("CacheDialog_WBP")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool ProxyDialog_WBP(TWnd self, TEvent* in_event) __asm__("ProxyDialog_WBP");
-static __attribute__((used)) slim_bool ProxyDialog_WBP(TWnd self, TEvent* in_event) {
-    DDON_STUB("ProxyDialog_WBP")
-    return {};
-}
-
 using iTStandardBrowser = iTStandardBrowser_;
 using TStandardBrowser = iTStandardBrowser* *;
 using slim_bool = unsigned int;
 using slim_int = int;
 static slim_bool TStandardBrowser_OpenCertDialog(TStandardBrowser self, slim_int in_id) __asm__("TStandardBrowser_OpenCertDialog");
-static __attribute__((used)) slim_bool TStandardBrowser_OpenCertDialog(TStandardBrowser self, slim_int in_id) {
-    DDON_STUB("TStandardBrowser_OpenCertDialog")
-    return {};
-}
-
 using iTStandardBrowser = iTStandardBrowser_;
 using TStandardBrowser = iTStandardBrowser* *;
 static void TStandardBrowser_RestoreCurrentTab(TStandardBrowser self) __asm__("TStandardBrowser_RestoreCurrentTab");
-static __attribute__((used)) void TStandardBrowser_RestoreCurrentTab(TStandardBrowser self) {
-    DDON_STUB("TStandardBrowser_RestoreCurrentTab")
-    /* stub */
-}
-
 using slim_object = void*;
 using TWnd = slim_object;
 static void ProxyDialog_SetupItems(TWnd self) __asm__("ProxyDialog_SetupItems");
-static __attribute__((used)) void ProxyDialog_SetupItems(TWnd self) {
-    DDON_STUB("ProxyDialog_SetupItems")
-    /* stub */
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
@@ -343,33 +268,18 @@ using slim_bool = unsigned int;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static slim_bool CommonSettingDialog_List_HandleAction(TWnd self, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) __asm__("CommonSettingDialog_List_HandleAction");
-static __attribute__((used)) slim_bool CommonSettingDialog_List_HandleAction(TWnd self, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) {
-    DDON_STUB("CommonSettingDialog_List_HandleAction")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 using slim_int = int;
 static slim_bool CommonSettingDialog_List_HandleKeyPress(TWnd self, slim_int in_keycode, slim_int in_keychar, slim_int in_modifiers, TEvent* in_event) __asm__("CommonSettingDialog_List_HandleKeyPress");
-static __attribute__((used)) slim_bool CommonSettingDialog_List_HandleKeyPress(TWnd self, slim_int in_keycode, slim_int in_keychar, slim_int in_modifiers, TEvent* in_event) {
-    DDON_STUB("CommonSettingDialog_List_HandleKeyPress")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 using slim_int = int;
 static slim_bool CommonSettingDialog_HandleKeyPress(TWnd self, slim_int in_keycode, slim_int in_keychar, slim_int in_modifiers, TEvent* in_event) __asm__("CommonSettingDialog_HandleKeyPress");
-static __attribute__((used)) slim_bool CommonSettingDialog_HandleKeyPress(TWnd self, slim_int in_keycode, slim_int in_keychar, slim_int in_modifiers, TEvent* in_event) {
-    DDON_STUB("CommonSettingDialog_HandleKeyPress")
-    return {};
-}
-
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
@@ -377,20 +287,10 @@ using slim_byte = unsigned char;
 using slim_char = slim_byte;
 using slim_int = int;
 static slim_bool SaveLinkTargetDialog_ReplaceLabel(TWnd in_dialog, slim_int in_id, slim_int in_argc, slim_char* * in_argv) __asm__("SaveLinkTargetDialog_ReplaceLabel");
-static __attribute__((used)) slim_bool SaveLinkTargetDialog_ReplaceLabel(TWnd in_dialog, slim_int in_id, slim_int in_argc, slim_char* * in_argv) {
-    DDON_STUB("SaveLinkTargetDialog_ReplaceLabel")
-    return {};
-}
-
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_opaque = slim_opaque_*;
 static void SaveLinkTargetcallback(TWnd dialog, slim_opaque in_arg) __asm__("SaveLinkTargetcallback");
-static __attribute__((used)) void SaveLinkTargetcallback(TWnd dialog, slim_opaque in_arg) {
-    DDON_STUB("SaveLinkTargetcallback")
-    /* stub */
-}
-
 __attribute__((weak)) slim_bool TStandardBrowser_EnableVP(TStandardBrowser self, slim_bool in_enable) {
     DDON_STUB("TStandardBrowser_EnableVP")
     return {};
@@ -501,8 +401,53 @@ __attribute__((weak)) slim_int TStandardBrowser_SaveLinkTarget(TStandardBrowser 
     return {};
 }
 
+static __attribute__((used)) void TSaveLinkTargetInfo_Initialize(TSaveLinkTargetInfo* self, TStandardBrowser stdbrowser) {
+    DDON_STUB("TSaveLinkTargetInfo_Initialize")
+    /* stub */
+}
+
+static __attribute__((used)) void TSaveLinkTargetInfo_Finalize(TSaveLinkTargetInfo* self) {
+    DDON_STUB("TSaveLinkTargetInfo_Finalize")
+    /* stub */
+}
+
+static __attribute__((used)) slim_int TSaveLinkTarget_AutoCrawl_SaveLinkTarget(TSaveLinkTargetInfo* in_info) {
+    DDON_STUB("TSaveLinkTarget_AutoCrawl_SaveLinkTarget")
+    return {};
+}
+
 __attribute__((weak)) slim_bool TStandardBrowser_CommonSettingDialog(TStandardBrowser self, slim_int in_id, TWnd in_parent) {
     DDON_STUB("TStandardBrowser_CommonSettingDialog")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TStandardBrowser_CommonSettingGetItemInfo(TStandardBrowser self, slim_int in_id, slim_int* out_items, slim_opaque* out_item, slim_int* out_dialog_id) {
+    DDON_STUB("TStandardBrowser_CommonSettingGetItemInfo")
+    return {};
+}
+
+static __attribute__((used)) slim_bool CommonSettingDialog_WBP(TWnd self, TEvent* in_event) {
+    DDON_STUB("CommonSettingDialog_WBP")
+    return {};
+}
+
+static __attribute__((used)) slim_bool CommonSettingDialog_List_WBP(TWnd self, TEvent* in_event) {
+    DDON_STUB("CommonSettingDialog_List_WBP")
+    return {};
+}
+
+static __attribute__((used)) slim_int TStandardBrowser_AdjustDefaultFocus(TStandardBrowser self, slim_int in_id) {
+    DDON_STUB("TStandardBrowser_AdjustDefaultFocus")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TStandardBrowser_AdjustListDialogStyle(TStandardBrowser self, TWnd in_dialog_wnd, TWnd in_list_wnd, TWnd in_parent, slim_int in_item_count, slim_int in_text_len, slim_int in_item_image_width) {
+    DDON_STUB("TStandardBrowser_AdjustListDialogStyle")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TStandardBrowser_SetChangedConfiguration(TStandardBrowser self, TWnd in_wnd, slim_int in_index, slim_int in_id) {
+    DDON_STUB("TStandardBrowser_SetChangedConfiguration")
     return {};
 }
 
@@ -516,6 +461,11 @@ __attribute__((weak)) slim_bool TStandardBrowser_OpenSecurityDialog(TStandardBro
     return {};
 }
 
+static __attribute__((used)) slim_bool SecurityDialog_WBP(TWnd self, TEvent* in_event) {
+    DDON_STUB("SecurityDialog_WBP")
+    return {};
+}
+
 __attribute__((weak)) slim_bool TStandardBrowser_DeleteCookie(TStandardBrowser self) {
     DDON_STUB("TStandardBrowser_DeleteCookie")
     return {};
@@ -526,8 +476,18 @@ __attribute__((weak)) slim_bool TStandardBrowser_OpenCacheDialog(TStandardBrowse
     return {};
 }
 
+static __attribute__((used)) slim_bool CacheDialog_WBP(TWnd self, TEvent* in_event) {
+    DDON_STUB("CacheDialog_WBP")
+    return {};
+}
+
 __attribute__((weak)) slim_bool TStandardBrowser_OpenProxyDialog(TStandardBrowser self) {
     DDON_STUB("TStandardBrowser_OpenProxyDialog")
+    return {};
+}
+
+static __attribute__((used)) slim_bool ProxyDialog_WBP(TWnd self, TEvent* in_event) {
+    DDON_STUB("ProxyDialog_WBP")
     return {};
 }
 
@@ -543,6 +503,11 @@ __attribute__((weak)) slim_bool TStandardBrowser_OpenServerCertDialog(TStandardB
 
 __attribute__((weak)) slim_bool TStandardBrowser_OpenRootCertDialog(TStandardBrowser self) {
     DDON_STUB("TStandardBrowser_OpenRootCertDialog")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TStandardBrowser_OpenCertDialog(TStandardBrowser self, slim_int in_id) {
+    DDON_STUB("TStandardBrowser_OpenCertDialog")
     return {};
 }
 
@@ -586,6 +551,11 @@ __attribute__((weak)) void TStandardBrowser_CloseTab(TStandardBrowser self) {
     /* stub */
 }
 
+static __attribute__((used)) void TStandardBrowser_RestoreCurrentTab(TStandardBrowser self) {
+    DDON_STUB("TStandardBrowser_RestoreCurrentTab")
+    /* stub */
+}
+
 __attribute__((weak)) void TStandardBrowser_NotificationDialogWithStopScript(TStandardBrowser self, slim_char* in_msg, slim_bool* out_stop) {
     DDON_STUB("TStandardBrowser_NotificationDialogWithStopScript")
     /* stub */
@@ -599,5 +569,35 @@ __attribute__((weak)) void TStandardBrowser_UpdateScrollIndicator(TStandardBrows
 __attribute__((weak)) slim_bool TStandardBrowser_HandleAction(TStandardBrowser self, slim_int in_id) {
     DDON_STUB("TStandardBrowser_HandleAction")
     return {};
+}
+
+static __attribute__((used)) void ProxyDialog_SetupItems(TWnd self) {
+    DDON_STUB("ProxyDialog_SetupItems")
+    /* stub */
+}
+
+static __attribute__((used)) slim_bool CommonSettingDialog_List_HandleAction(TWnd self, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) {
+    DDON_STUB("CommonSettingDialog_List_HandleAction")
+    return {};
+}
+
+static __attribute__((used)) slim_bool CommonSettingDialog_List_HandleKeyPress(TWnd self, slim_int in_keycode, slim_int in_keychar, slim_int in_modifiers, TEvent* in_event) {
+    DDON_STUB("CommonSettingDialog_List_HandleKeyPress")
+    return {};
+}
+
+static __attribute__((used)) slim_bool CommonSettingDialog_HandleKeyPress(TWnd self, slim_int in_keycode, slim_int in_keychar, slim_int in_modifiers, TEvent* in_event) {
+    DDON_STUB("CommonSettingDialog_HandleKeyPress")
+    return {};
+}
+
+static __attribute__((used)) slim_bool SaveLinkTargetDialog_ReplaceLabel(TWnd in_dialog, slim_int in_id, slim_int in_argc, slim_char* * in_argv) {
+    DDON_STUB("SaveLinkTargetDialog_ReplaceLabel")
+    return {};
+}
+
+static __attribute__((used)) void SaveLinkTargetcallback(TWnd dialog, slim_opaque in_arg) {
+    DDON_STUB("SaveLinkTargetcallback")
+    /* stub */
 }
 

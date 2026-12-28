@@ -12,6 +12,7 @@
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
 #include "cpCatchCtrl.h"
+#include "cpOcdCtrl.h"
 #include "../../generated/shared/nGUIExt.constants.h"
 #include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nSound.constants.h"
@@ -23,208 +24,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmActCatchAttack::getDTI() const {
-    return cEmActCatchAttack::DTI;
-}
-
-void cEmActCatchAttack::init() {
-    this->cEmActCatchBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpModel->getCatchCtrlPtr() != nullptr) {
-        setEndAction(mpModel->getCatchCtrlPtr()->getActNoRelease());
-    } else {
-        if (mpParam->getNextAction() != 0xFFFFFFFFu) {
-            setEndAction(mpParam->getNextAction());
-        }
-    }
-}
-
-void cEmActCatchAttack::move() {
-    this->cEmActCatchBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActCatchAttack::final() {
-    this->cEmActCatchBase::final();
-}
-
-MtObject* cEmActCatchAttack::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchAttack;
-}
-
-const MtDTI& cEmActCatchCancel::getDTI() const {
-    return cEmActCatchCancel::DTI;
-}
-
-void cEmActCatchCancel::init() {
-    this->cEmActCatchBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActCatchCancel::move() {
-    this->cEmActCatchBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActCatchCancel::final() {
-    this->cEmActCatchBase::final();
-}
-
-MtObject* cEmActCatchCancel::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchCancel;
-}
-
-const MtDTI& cEmActCatchFailed::getDTI() const {
-    return cEmActCatchFailed::DTI;
-}
-
-void cEmActCatchFailed::preInit() {
-}
-
-void cEmActCatchFailed::init() {
-    this->cEmActCatchBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActCatchFailed::move() {
-    this->cEmActCatchBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActCatchFailed::final() {
-    this->cEmActCatchBase::final();
-}
-
-MtObject* cEmActCatchFailed::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchFailed;
-}
-
-const MtDTI& cEmActCatchFailedStretch::getDTI() const {
-    return cEmActCatchFailedStretch::DTI;
-}
-
-void cEmActCatchFailedStretch::preInit() {
-}
-
-void cEmActCatchFailedStretch::init() {
-    this->cEmActCatchBase::init();
-    if (mpParam != nullptr) {
-        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-        mpModel->setDDOMotion(MOT_BLEND1, 418u, true, 0u, -1.0f, 0.0f, 1.0f);
-        u32 t0 = cContextInterface::getActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter);
-        mpModel->setMotionBlendRate(1u, static_cast<float>(t0) / 100.0f);
-    } else {
-        mpModel->setDDOMotion(MOT_BLEND1, 418u, true, 0u, -1.0f, 0.0f, 1.0f);
-        u32 t0 = cContextInterface::getActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter);
-        mpModel->setMotionBlendRate(1u, static_cast<float>(t0) / 100.0f);
-    }
-}
-
-void cEmActCatchFailedStretch::move() {
-    this->cEmActCatchBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActCatchFailedStretch::final() {
-    this->cEmActCatchBase::final();
-    mpModel->setDDOMotion(MOT_BLEND1, 0xFFFFu, true, 0u, -1.0f, 0.0f, 1.0f);
-    mpModel->setMotionBlendRate(1u, 0.0f);
-    cContextInterface::setActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter, 0u);
-}
-
-MtObject* cEmActCatchFailedStretch::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchFailedStretch;
-}
-
-const MtDTI& cEmActCatchLoop::getDTI() const {
-    return cEmActCatchLoop::DTI;
-}
-
-void cEmActCatchLoop::init() {
-    this->cEmActCatchBase::init();
-    if (mpParam != nullptr) {
-        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-        if (mpParam->getNextAction() != 0xFFFFFFFFu) {
-            setEndAction(mpParam->getNextAction());
-        }
-    }
-    mLoopTimer = 150.0f;
-    if (mpModel->getCatchCtrlPtr() == nullptr) {
-        return;
-    }
-    mLoopTimer = mpModel->getCatchCtrlPtr()->getCatchLoopTimer();
-}
-
-void cEmActCatchLoop::move() {
-    this->cEmActCatchBase::move();
-    mLoopTimer = mLoopTimer - sMain::getInstance()->mDeltaTime;
-    if (0.0f >= mLoopTimer) {
-        mLoopTimer = 0.0f;
-        if (mpModel->isMaster()) {
-            endAction();
-        }
-    }
-}
-
-void cEmActCatchLoop::final() {
-    this->cEmActCatchBase::final();
-}
-
-MtObject* cEmActCatchLoop::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchLoop;
-}
-
-const MtDTI& cEmActCatchRelease::getDTI() const {
-    return cEmActCatchRelease::DTI;
-}
-
-void cEmActCatchRelease::init() {
-    this->cEmActCatchBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActCatchRelease::move() {
-    this->cEmActCatchBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActCatchRelease::final() {
-    this->cEmActCatchBase::final();
-}
-
-MtObject* cEmActCatchRelease::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchRelease;
-}
-
-const MtDTI& cEmActCatchStart::getDTI() const {
-    return cEmActCatchStart::DTI;
+MtObject* cEmActCatchStart::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchStart;
 }
 
 void cEmActCatchStart::init() {
@@ -269,12 +70,201 @@ void cEmActCatchStart::final() {
     this->cEmActCatchBase::final();
 }
 
-MtObject* cEmActCatchStart::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchStart;
+MtObject* cEmActCatchWait::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchWait;
 }
 
-const MtDTI& cEmActCatchStartStretch::getDTI() const {
-    return cEmActCatchStartStretch::DTI;
+void cEmActCatchWait::init() {
+    this->cEmActCatchBase::init();
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getNextAction() != 0xFFFFFFFFu) {
+        setEndAction(mpParam->getNextAction());
+    }
+    mSyncTimer = 60.0f;
+}
+
+void cEmActCatchWait::move() {
+    this->cEmActCatchBase::move();
+    mSyncTimer = mSyncTimer - sMain::getInstance()->mDeltaTime;
+    if (0.0f >= mSyncTimer) {
+        mSyncTimer = 0.0f;
+        if (mpModel->isMaster()) {
+            endAction();
+        }
+    }
+}
+
+void cEmActCatchWait::final() {
+    this->cEmActCatchBase::final();
+}
+
+MtObject* cEmActCatchSuccess::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchSuccess;
+}
+
+void cEmActCatchSuccess::init() {
+    this->cEmActCatchBase::init();
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setEndAction(mpParam->getNextAction());
+}
+
+void cEmActCatchSuccess::move() {
+    this->cEmActCatchBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActCatchSuccess::final() {
+    this->cEmActCatchBase::final();
+}
+
+MtObject* cEmActCatchLoop::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchLoop;
+}
+
+void cEmActCatchLoop::init() {
+    this->cEmActCatchBase::init();
+    if (mpParam != nullptr) {
+        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+        if (mpParam->getNextAction() != 0xFFFFFFFFu) {
+            setEndAction(mpParam->getNextAction());
+        }
+    }
+    mLoopTimer = 150.0f;
+    if (mpModel->getCatchCtrlPtr() == nullptr) {
+        return;
+    }
+    mLoopTimer = mpModel->getCatchCtrlPtr()->getCatchLoopTimer();
+}
+
+void cEmActCatchLoop::move() {
+    this->cEmActCatchBase::move();
+    mLoopTimer = mLoopTimer - sMain::getInstance()->mDeltaTime;
+    if (0.0f >= mLoopTimer) {
+        mLoopTimer = 0.0f;
+        if (mpModel->isMaster()) {
+            endAction();
+        }
+    }
+}
+
+void cEmActCatchLoop::final() {
+    this->cEmActCatchBase::final();
+}
+
+MtObject* cEmActCatchAttack::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchAttack;
+}
+
+void cEmActCatchAttack::init() {
+    this->cEmActCatchBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpModel->getCatchCtrlPtr() != nullptr) {
+        setEndAction(mpModel->getCatchCtrlPtr()->getActNoRelease());
+    } else {
+        if (mpParam->getNextAction() != 0xFFFFFFFFu) {
+            setEndAction(mpParam->getNextAction());
+        }
+    }
+}
+
+void cEmActCatchAttack::move() {
+    this->cEmActCatchBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActCatchAttack::final() {
+    this->cEmActCatchBase::final();
+}
+
+MtObject* cEmActCatchFailed::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchFailed;
+}
+
+void cEmActCatchFailed::preInit() {
+}
+
+void cEmActCatchFailed::init() {
+    this->cEmActCatchBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActCatchFailed::move() {
+    this->cEmActCatchBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActCatchFailed::final() {
+    this->cEmActCatchBase::final();
+}
+
+MtObject* cEmActCatchRelease::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchRelease;
+}
+
+void cEmActCatchRelease::init() {
+    this->cEmActCatchBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActCatchRelease::move() {
+    this->cEmActCatchBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActCatchRelease::final() {
+    this->cEmActCatchBase::final();
+}
+
+MtObject* cEmActCatchCancel::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchCancel;
+}
+
+void cEmActCatchCancel::init() {
+    this->cEmActCatchBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActCatchCancel::move() {
+    this->cEmActCatchBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActCatchCancel::final() {
+    this->cEmActCatchBase::final();
+}
+
+MtObject* cEmActCatchStartStretch::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchStartStretch;
 }
 
 void cEmActCatchStartStretch::init() {
@@ -320,9 +310,47 @@ void cEmActCatchStartStretch::init() {
     }
 }
 
-__attribute__((weak)) void cEmActCatchStartStretch::move() {
-    DDON_STUB("cEmActCatchStartStretch::move")
-    /* stub */
+void cEmActCatchStartStretch::move() {
+    cEmActCatchBase::move();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->getMotionFrame(MOT_BASE) < 20.0f) {
+        setCatchMotionBlend(false);
+    }
+    if (mpModel != nullptr && isActionMotionEnd(MOT_BASE)) {
+        if (!mpModel->isMaster()) {
+            if (0.5f > mBlendRate) {
+                setEndAction(0x109d);
+            } else {
+                setEndAction(0x109c);
+            }
+            return;
+        }
+        uDDOModel* pTgt = mpModel->getTarget();
+        if (pTgt != nullptr && pTgt->isEnable()) {
+            if (pTgt->isMaster()) {
+                if (0.5f > mBlendRate) {
+                    setEndAction(0x10a0);
+                } else {
+                    setEndAction(0x109f);
+                }
+            } else {
+                if (0.5f > mBlendRate) {
+                    setEndAction(0x109d);
+                } else {
+                    setEndAction(0x109c);
+                }
+            }
+        } else {
+            if (0.5f > mBlendRate) {
+                setEndAction(0x10a0);
+            } else {
+                setEndAction(0x109f);
+            }
+        }
+        endAction();
+    }
 }
 
 void cEmActCatchStartStretch::final() {
@@ -331,101 +359,8 @@ void cEmActCatchStartStretch::final() {
     mpModel->setMotionBlendRate(1u, 0.0f);
 }
 
-MtObject* cEmActCatchStartStretch::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchStartStretch;
-}
-
-const MtDTI& cEmActCatchSuccess::getDTI() const {
-    return cEmActCatchSuccess::DTI;
-}
-
-void cEmActCatchSuccess::init() {
-    this->cEmActCatchBase::init();
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
-    }
-    setEndAction(mpParam->getNextAction());
-}
-
-void cEmActCatchSuccess::move() {
-    this->cEmActCatchBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActCatchSuccess::final() {
-    this->cEmActCatchBase::final();
-}
-
-MtObject* cEmActCatchSuccess::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchSuccess;
-}
-
-const MtDTI& cEmActCatchSuccessStretch::getDTI() const {
-    return cEmActCatchSuccessStretch::DTI;
-}
-
-__attribute__((weak)) void cEmActCatchSuccessStretch::init() {
-    DDON_STUB("cEmActCatchSuccessStretch::init")
-    /* stub */
-}
-
-void cEmActCatchSuccessStretch::move() {
-    this->cEmActCatchBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActCatchSuccessStretch::final() {
-    this->cEmActCatchBase::final();
-    mpModel->setDDOMotion(MOT_BLEND1, 0xFFFFu, true, 0u, -1.0f, 0.0f, 1.0f);
-    mpModel->setMotionBlendRate(1u, 0.0f);
-    cContextInterface::setActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter, 0u);
-}
-
-MtObject* cEmActCatchSuccessStretch::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchSuccessStretch;
-}
-
-const MtDTI& cEmActCatchWait::getDTI() const {
-    return cEmActCatchWait::DTI;
-}
-
-void cEmActCatchWait::init() {
-    this->cEmActCatchBase::init();
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpParam->getNextAction() != 0xFFFFFFFFu) {
-        setEndAction(mpParam->getNextAction());
-    }
-    mSyncTimer = 60.0f;
-}
-
-void cEmActCatchWait::move() {
-    this->cEmActCatchBase::move();
-    mSyncTimer = mSyncTimer - sMain::getInstance()->mDeltaTime;
-    if (0.0f >= mSyncTimer) {
-        mSyncTimer = 0.0f;
-        if (mpModel->isMaster()) {
-            endAction();
-        }
-    }
-}
-
-void cEmActCatchWait::final() {
-    this->cEmActCatchBase::final();
-}
-
-MtObject* cEmActCatchWait::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchWait;
-}
-
-const MtDTI& cEmActCatchWaitStretch::getDTI() const {
-    return cEmActCatchWaitStretch::DTI;
+MtObject* cEmActCatchWaitStretch::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchWaitStretch;
 }
 
 void cEmActCatchWaitStretch::init() {
@@ -462,158 +397,120 @@ void cEmActCatchWaitStretch::final() {
     mpModel->setMotionBlendRate(1u, 0.0f);
 }
 
-MtObject* cEmActCatchWaitStretch::MyDTI::newInstance() const {
-    return new (16u) cEmActCatchWaitStretch;
+MtObject* cEmActCatchSuccessStretch::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchSuccessStretch;
 }
 
-const MtDTI& cEmActCaughtBeardownCancel::getDTI() const {
-    return cEmActCaughtBeardownCancel::DTI;
+void cEmActCatchSuccessStretch::init() {
+    cEmActCatchSuccess::init();
+    uDDOModel* pTgt = mpModel->getTarget();
+    if (pTgt != nullptr && pTgt->isEnable()) {
+        f32 blendRate = 1.0f;
+        f32 length = (pTgt->getWorldPos() - mpModel->getWorldPos()).length();
+        f32 delta_lenth = length - 900.0f;
+        if (delta_lenth <= 0.0f) {
+            blendRate = 1.0f;
+        } else {
+            f32 rate = delta_lenth * (1.0f / 1100.0f);
+            if (rate >= 1.0f) {
+                blendRate = 0.0f;
+            } else {
+                blendRate = 1.0f - rate;
+            }
+        }
+        mpModel->setDDOMotion(MOT_BLEND1, 419u, true, 0u, -1.0f, 0.0f, 1.0f);
+        mpModel->setMotionBlendRate(MOT_BLEND1, blendRate);
+    }
 }
 
-MtObject* cEmActCaughtBeardownCancel::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBeardownCancel;
-}
-
-const MtDTI& cEmActCaughtBeardownEscape::getDTI() const {
-    return cEmActCaughtBeardownEscape::DTI;
-}
-
-MtObject* cEmActCaughtBeardownEscape::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBeardownEscape;
-}
-
-const MtDTI& cEmActCaughtBeardownFailed::getDTI() const {
-    return cEmActCaughtBeardownFailed::DTI;
-}
-
-MtObject* cEmActCaughtBeardownFailed::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBeardownFailed;
-}
-
-const MtDTI& cEmActCaughtBeardownLoop::getDTI() const {
-    return cEmActCaughtBeardownLoop::DTI;
-}
-
-__attribute__((weak)) void cEmActCaughtBeardownLoop::init() {
-    DDON_STUB("cEmActCaughtBeardownLoop::init")
-    /* stub */
-}
-
-void cEmActCaughtBeardownLoop::move() {
-    this->cEmActCaughtBase::move();
-    if (mpModel->mGuardComponent.mpOcdCtrl == nullptr) {
+void cEmActCatchSuccessStretch::move() {
+    this->cEmActCatchBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
         return;
     }
-    bool t0 = mpModel->isAbnormalConditionActive(4099u);
-    bool t1 = mpModel->isAbnormalConditionActive(4100u);
-    if (mIsConscious) {
-        if (t0 || t1) {
-            mIsConscious = false;
-            setMotion(mpParam->getMotNo0(), false, 0u, 10.0f, 0.0f, 1.0f);
-        }
-    } else {
-        if (!(t0 || t1)) {
-            mIsConscious = true;
-            setMotion(mpParam->getMotNo1(), false, 0u, 10.0f, 0.0f, 1.0f);
-        }
-    }
+    endAction();
 }
 
-MtObject* cEmActCaughtBeardownLoop::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBeardownLoop;
+void cEmActCatchSuccessStretch::final() {
+    this->cEmActCatchBase::final();
+    mpModel->setDDOMotion(MOT_BLEND1, 0xFFFFu, true, 0u, -1.0f, 0.0f, 1.0f);
+    mpModel->setMotionBlendRate(1u, 0.0f);
+    cContextInterface::setActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter, 0u);
 }
 
-const MtDTI& cEmActCaughtBeardownStart::getDTI() const {
-    return cEmActCaughtBeardownStart::DTI;
+MtObject* cEmActCatchFailedStretch::MyDTI::newInstance() const {
+    return new (16u) cEmActCatchFailedStretch;
 }
 
-MtObject* cEmActCaughtBeardownStart::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBeardownStart;
+void cEmActCatchFailedStretch::preInit() {
 }
 
-const MtDTI& cEmActCaughtBeardownSuccess::getDTI() const {
-    return cEmActCaughtBeardownSuccess::DTI;
-}
-
-MtObject* cEmActCaughtBeardownSuccess::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBeardownSuccess;
-}
-
-const MtDTI& cEmActCaughtBindCancel::getDTI() const {
-    return cEmActCaughtBindCancel::DTI;
-}
-
-MtObject* cEmActCaughtBindCancel::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBindCancel;
-}
-
-const MtDTI& cEmActCaughtBindEscape::getDTI() const {
-    return cEmActCaughtBindEscape::DTI;
-}
-
-MtObject* cEmActCaughtBindEscape::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBindEscape;
-}
-
-const MtDTI& cEmActCaughtBindFailed::getDTI() const {
-    return cEmActCaughtBindFailed::DTI;
-}
-
-MtObject* cEmActCaughtBindFailed::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBindFailed;
-}
-
-const MtDTI& cEmActCaughtBindLoop::getDTI() const {
-    return cEmActCaughtBindLoop::DTI;
-}
-
-MtObject* cEmActCaughtBindLoop::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBindLoop;
-}
-
-const MtDTI& cEmActCaughtBindStart::getDTI() const {
-    return cEmActCaughtBindStart::DTI;
-}
-
-MtObject* cEmActCaughtBindStart::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBindStart;
-}
-
-const MtDTI& cEmActCaughtBindSuccess::getDTI() const {
-    return cEmActCaughtBindSuccess::DTI;
-}
-
-void cEmActCaughtBindSuccess::move() {
-    this->cEmActCaughtBase::move();
-    if (isActionMotionEnd(MOT_BASE)) {
-        endAction();
-    }
-    if (this->cAction::mRno != 0) {
-        return;
-    }
-    if (!mpModel->isHitLand()) {
-        if (mpModel->isMaster()) {
-            ajustDirToCatchUnit(0.0f);
-            setEndAction(8217u);
-            endAction();
-        }
-    }
-    this->cAction::mRno = this->cAction::mRno + 1u;
-}
-
-MtObject* cEmActCaughtBindSuccess::MyDTI::newInstance() const {
-    return new (16u) cEmActCaughtBindSuccess;
-}
-
-void cEmActCaughtCancel::init() {
-    this->cEmActCaughtBase::init();
+void cEmActCatchFailedStretch::init() {
+    this->cEmActCatchBase::init();
     if (mpParam != nullptr) {
-        setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
+        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+        mpModel->setDDOMotion(MOT_BLEND1, 418u, true, 0u, -1.0f, 0.0f, 1.0f);
+        u32 t0 = cContextInterface::getActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter);
+        mpModel->setMotionBlendRate(1u, static_cast<float>(t0) / 100.0f);
+    } else {
+        mpModel->setDDOMotion(MOT_BLEND1, 418u, true, 0u, -1.0f, 0.0f, 1.0f);
+        u32 t0 = cContextInterface::getActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter);
+        mpModel->setMotionBlendRate(1u, static_cast<float>(t0) / 100.0f);
     }
-    setFallAction(41u);
 }
 
-void cEmActCaughtCancel::move() {
+void cEmActCatchFailedStretch::move() {
+    this->cEmActCatchBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActCatchFailedStretch::final() {
+    this->cEmActCatchBase::final();
+    mpModel->setDDOMotion(MOT_BLEND1, 0xFFFFu, true, 0u, -1.0f, 0.0f, 1.0f);
+    mpModel->setMotionBlendRate(1u, 0.0f);
+    cContextInterface::setActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter, 0u);
+}
+
+MtObject* cEmActCaughtStart::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+void cEmActCaughtStart::init() {
+    this->cEmActCaughtBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActCaughtStart::move() {
+    this->cEmActCaughtBase::move();
+}
+
+void cEmActCaughtStart::final() {
+    this->cEmActCaughtBase::final();
+}
+
+MtObject* cEmActCaughtSuccess::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+void cEmActCaughtSuccess::init() {
+    this->cEmActCaughtBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setEndAction(mpParam->getNextAction());
+}
+
+void cEmActCaughtSuccess::move() {
     this->cEmActCaughtBase::move();
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
@@ -621,11 +518,63 @@ void cEmActCaughtCancel::move() {
     endAction();
 }
 
-void cEmActCaughtCancel::final() {
+void cEmActCaughtSuccess::final() {
     this->cEmActCaughtBase::final();
 }
 
-MtObject* cEmActCaughtCancel::MyDTI::newInstance() const {
+MtObject* cEmActCaughtLoop::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+void cEmActCaughtLoop::preInit() {
+    this->cAction::preInit();
+    if (mpModel->getActMgrPtr() == nullptr) {
+        return;
+    }
+    mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_CONST, static_cast<cHitInfoAfter*>(nullptr), false);
+}
+
+void cEmActCaughtLoop::init() {
+    this->cEmActCaughtBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo1(), false, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActCaughtLoop::move() {
+    this->cEmActCaughtBase::move();
+}
+
+void cEmActCaughtLoop::final() {
+    this->cEmActCaughtBase::final();
+}
+
+MtObject* cEmActCaughtFailed::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+void cEmActCaughtFailed::init() {
+    this->cEmActCaughtBase::init();
+    if (mpParam != nullptr) {
+        setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
+    }
+    setFallAction(41u);
+}
+
+void cEmActCaughtFailed::move() {
+    this->cEmActCaughtBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActCaughtFailed::final() {
+    this->cEmActCaughtBase::final();
+}
+
+MtObject* cEmActCaughtEscape::MyDTI::newInstance() const {
     return nullptr;
 }
 
@@ -657,11 +606,11 @@ void cEmActCaughtEscape::final() {
     this->cEmActCaughtBase::final();
 }
 
-MtObject* cEmActCaughtEscape::MyDTI::newInstance() const {
+MtObject* cEmActCaughtCancel::MyDTI::newInstance() const {
     return nullptr;
 }
 
-void cEmActCaughtFailed::init() {
+void cEmActCaughtCancel::init() {
     this->cEmActCaughtBase::init();
     if (mpParam != nullptr) {
         setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
@@ -669,7 +618,7 @@ void cEmActCaughtFailed::init() {
     setFallAction(41u);
 }
 
-void cEmActCaughtFailed::move() {
+void cEmActCaughtCancel::move() {
     this->cEmActCaughtBase::move();
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
@@ -677,88 +626,205 @@ void cEmActCaughtFailed::move() {
     endAction();
 }
 
-void cEmActCaughtFailed::final() {
+void cEmActCaughtCancel::final() {
     this->cEmActCaughtBase::final();
 }
 
-MtObject* cEmActCaughtFailed::MyDTI::newInstance() const {
-    return nullptr;
+MtObject* cEmActCaughtBeardownStart::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBeardownStart;
 }
 
-void cEmActCaughtLoop::preInit() {
-    this->cAction::preInit();
-    if (mpModel->getActMgrPtr() == nullptr) {
-        return;
+MtObject* cEmActCaughtBeardownSuccess::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBeardownSuccess;
+}
+
+MtObject* cEmActCaughtBeardownLoop::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBeardownLoop;
+}
+
+MtObject* cEmActCaughtBeardownFailed::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBeardownFailed;
+}
+
+MtObject* cEmActCaughtBeardownEscape::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBeardownEscape;
+}
+
+MtObject* cEmActCaughtBeardownCancel::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBeardownCancel;
+}
+
+void cEmActCaughtBeardownLoop::init() {
+    cEmActCaughtLoop::init();
+    mIsConscious = true;
+    if (mpModel->getOcdCtrlPtr() != nullptr) {
+        bool isSleep = mpModel->isAbnormalConditionActive(nObjCondition::OCD_BAD_SLEEP);
+        bool isFaint = mpModel->isAbnormalConditionActive(nObjCondition::OCD_BAD_FAINT);
+        if (isSleep || isFaint) {
+            mIsConscious = false;
+        }
     }
-    mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_CONST, static_cast<cHitInfoAfter*>(nullptr), false);
-}
-
-void cEmActCaughtLoop::init() {
-    this->cEmActCaughtBase::init();
-    if (mpParam == nullptr) {
-        return;
+    if (mpParam != nullptr) {
+        setMotion(mIsConscious ? mpParam->getMotNo1() : mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
     }
-    setMotion(mpParam->getMotNo1(), false, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cEmActCaughtLoop::move() {
+void cEmActCaughtBeardownLoop::move() {
     this->cEmActCaughtBase::move();
-}
-
-void cEmActCaughtLoop::final() {
-    this->cEmActCaughtBase::final();
-}
-
-MtObject* cEmActCaughtLoop::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-void cEmActCaughtStart::init() {
-    this->cEmActCaughtBase::init();
-    if (mpParam == nullptr) {
+    if (mpModel->mGuardComponent.mpOcdCtrl == nullptr) {
         return;
     }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    bool t0 = mpModel->isAbnormalConditionActive(4099u);
+    bool t1 = mpModel->isAbnormalConditionActive(4100u);
+    if (mIsConscious) {
+        if (t0 || t1) {
+            mIsConscious = false;
+            setMotion(mpParam->getMotNo0(), false, 0u, 10.0f, 0.0f, 1.0f);
+        }
+    } else {
+        if (!(t0 || t1)) {
+            mIsConscious = true;
+            setMotion(mpParam->getMotNo1(), false, 0u, 10.0f, 0.0f, 1.0f);
+        }
+    }
 }
 
-void cEmActCaughtStart::move() {
+MtObject* cEmActCaughtBindStart::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBindStart;
+}
+
+MtObject* cEmActCaughtBindSuccess::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBindSuccess;
+}
+
+MtObject* cEmActCaughtBindLoop::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBindLoop;
+}
+
+MtObject* cEmActCaughtBindFailed::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBindFailed;
+}
+
+MtObject* cEmActCaughtBindEscape::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBindEscape;
+}
+
+MtObject* cEmActCaughtBindCancel::MyDTI::newInstance() const {
+    return new (16u) cEmActCaughtBindCancel;
+}
+
+void cEmActCaughtBindSuccess::move() {
     this->cEmActCaughtBase::move();
-}
-
-void cEmActCaughtStart::final() {
-    this->cEmActCaughtBase::final();
-}
-
-MtObject* cEmActCaughtStart::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-void cEmActCaughtSuccess::init() {
-    this->cEmActCaughtBase::init();
-    if (mpParam == nullptr) {
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+    if (this->cAction::mRno != 0) {
         return;
     }
-    setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
+    if (!mpModel->isHitLand()) {
+        if (mpModel->isMaster()) {
+            ajustDirToCatchUnit(0.0f);
+            setEndAction(8217u);
+            endAction();
+        }
     }
-    setEndAction(mpParam->getNextAction());
+    this->cAction::mRno = this->cAction::mRno + 1u;
 }
 
-void cEmActCaughtSuccess::move() {
-    this->cEmActCaughtBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
+const MtDTI& cEmActCatchStart::getDTI() const {
+    return cEmActCatchStart::DTI;
 }
 
-void cEmActCaughtSuccess::final() {
-    this->cEmActCaughtBase::final();
+const MtDTI& cEmActCatchWait::getDTI() const {
+    return cEmActCatchWait::DTI;
 }
 
-MtObject* cEmActCaughtSuccess::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& cEmActCatchSuccess::getDTI() const {
+    return cEmActCatchSuccess::DTI;
+}
+
+const MtDTI& cEmActCatchLoop::getDTI() const {
+    return cEmActCatchLoop::DTI;
+}
+
+const MtDTI& cEmActCatchAttack::getDTI() const {
+    return cEmActCatchAttack::DTI;
+}
+
+const MtDTI& cEmActCatchFailed::getDTI() const {
+    return cEmActCatchFailed::DTI;
+}
+
+const MtDTI& cEmActCatchRelease::getDTI() const {
+    return cEmActCatchRelease::DTI;
+}
+
+const MtDTI& cEmActCatchCancel::getDTI() const {
+    return cEmActCatchCancel::DTI;
+}
+
+const MtDTI& cEmActCatchStartStretch::getDTI() const {
+    return cEmActCatchStartStretch::DTI;
+}
+
+const MtDTI& cEmActCatchWaitStretch::getDTI() const {
+    return cEmActCatchWaitStretch::DTI;
+}
+
+const MtDTI& cEmActCatchSuccessStretch::getDTI() const {
+    return cEmActCatchSuccessStretch::DTI;
+}
+
+const MtDTI& cEmActCatchFailedStretch::getDTI() const {
+    return cEmActCatchFailedStretch::DTI;
+}
+
+const MtDTI& cEmActCaughtBeardownLoop::getDTI() const {
+    return cEmActCaughtBeardownLoop::DTI;
+}
+
+const MtDTI& cEmActCaughtBindSuccess::getDTI() const {
+    return cEmActCaughtBindSuccess::DTI;
+}
+
+const MtDTI& cEmActCaughtBindCancel::getDTI() const {
+    return cEmActCaughtBindCancel::DTI;
+}
+
+const MtDTI& cEmActCaughtBindEscape::getDTI() const {
+    return cEmActCaughtBindEscape::DTI;
+}
+
+const MtDTI& cEmActCaughtBindFailed::getDTI() const {
+    return cEmActCaughtBindFailed::DTI;
+}
+
+const MtDTI& cEmActCaughtBindLoop::getDTI() const {
+    return cEmActCaughtBindLoop::DTI;
+}
+
+const MtDTI& cEmActCaughtBindStart::getDTI() const {
+    return cEmActCaughtBindStart::DTI;
+}
+
+const MtDTI& cEmActCaughtBeardownCancel::getDTI() const {
+    return cEmActCaughtBeardownCancel::DTI;
+}
+
+const MtDTI& cEmActCaughtBeardownEscape::getDTI() const {
+    return cEmActCaughtBeardownEscape::DTI;
+}
+
+const MtDTI& cEmActCaughtBeardownFailed::getDTI() const {
+    return cEmActCaughtBeardownFailed::DTI;
+}
+
+const MtDTI& cEmActCaughtBeardownSuccess::getDTI() const {
+    return cEmActCaughtBeardownSuccess::DTI;
+}
+
+const MtDTI& cEmActCaughtBeardownStart::getDTI() const {
+    return cEmActCaughtBeardownStart::DTI;
 }
 
 inline cEmActCatchStart::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

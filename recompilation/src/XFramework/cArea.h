@@ -118,6 +118,14 @@ inline bool cArea::isInit() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void cArea::lock() {
+    mCs.lock();
+}
+
+inline void cArea::unlock() {
+    mCs.unlock();
+}
+
 inline void cArea::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cArea::DTI)->memFree(p_addr);
 }

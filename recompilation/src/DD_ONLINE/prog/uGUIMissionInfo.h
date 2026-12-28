@@ -366,6 +366,49 @@ inline uGUIMissionInfo::cItem::cItem() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "sMenu.h"
 #include "uGUIEntryBoardInfo.h"
+#include "uGUIPopDetail01.h"
+
+inline void uGUIMissionInfo::disableBtn() {
+    if (mpVCtrl != nullptr) {
+        mpVCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpItemHCtrl != nullptr) {
+        mpItemHCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpBtnHCtrl != nullptr) {
+        mpBtnHCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+}
+
+inline void uGUIMissionInfo::enableBtn() {
+    if (mpVCtrl != nullptr) {
+        mpVCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    switch (mpVCtrl != nullptr ? mpVCtrl->getCurrentPos() : 0) {
+    case BTN_MENU:
+        if (mpItemHCtrl != nullptr) {
+            mpItemHCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpBtnHCtrl != nullptr) {
+            mpBtnHCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        break;
+    case ITEM_MENU:
+        if (mpBtnHCtrl != nullptr) {
+            mpBtnHCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpItemHCtrl != nullptr) {
+            mpItemHCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        break;
+    }
+}
 
 inline bool uGUIMissionInfo::eventCheckWindow() {
     uGUIEntryBoardInfo* pUnitEntryBoardInfo = static_cast<uGUIEntryBoardInfo*>(sMenu::getInstance()->getMenuEntryBoardItem()->getGUI());
@@ -379,6 +422,43 @@ inline bool uGUIMissionInfo::eventCheckWindow() {
         }
     }
     return false;
+}
+
+inline void uGUIMissionInfo::eventCursorV(bool noneFocus) {
+    switch (mpVCtrl != nullptr ? mpVCtrl->getCurrentPos() : 0) {
+    case BTN_MENU:
+        eventCursorBtn(noneFocus);
+        break;
+    case ITEM_MENU:
+        eventCursorItem();
+        break;
+    }
+}
+
+inline bool uGUIMissionInfo::isDecide() {
+    return mIsDecide;
+}
+
+inline bool uGUIMissionInfo::isMemberInfo() {
+    return mIsMemberInfo;
+}
+
+inline void uGUIMissionInfo::setExecuteCtrl(bool flag) {
+    mIsExecuteCtrl = flag;
+}
+
+inline void uGUIMissionInfo::setItemDetail(u32 itemId) {
+    rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
+    if (pParam != nullptr) {
+        mpDetail->setItemParam(nullptr, pParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+        mpDetail->setVisible(true);
+        mpDetail->setMove(true);
+    }
+    if (static_cast<s32>(mpDetail->mRefPageDot.mDispPageNum) >= 2 && mpDetail->isVisible()) {
+        mIsGuideDetailEnable = true;
+    } else {
+        mIsGuideDetailEnable = false;
+    }
 }
 
 inline uGUIMissionInfo::missionInfo::missionInfo() : mQuestID(0u), mScheduleID(0u), mItemID() {

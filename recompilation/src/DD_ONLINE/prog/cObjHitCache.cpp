@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cObjHitCache::getDTI() const {
-    return cObjHitCache::DTI;
+inline cObjHitCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cObjHitCache::MyDTI cObjHitCache::DTI("cObjHitCache", &::MtObject::DTI, 88ul, 0u, 0u);
+
+MtObject* cObjHitCache::MyDTI::newInstance() const {
+    return new (16u) cObjHitCache;
 }
 
 cObjHitCache::cObjHitCache() {
@@ -89,11 +93,7 @@ void cObjHitCache::resetHitCache() {
     mpAtkNode->resetHitNode();
 }
 
-inline cObjHitCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cObjHitCache::MyDTI cObjHitCache::DTI("cObjHitCache", &::MtObject::DTI, 88ul, 0u, 0u);
-
-MtObject* cObjHitCache::MyDTI::newInstance() const {
-    return new (16u) cObjHitCache;
+const MtDTI& cObjHitCache::getDTI() const {
+    return cObjHitCache::DTI;
 }
 

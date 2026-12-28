@@ -41,7 +41,9 @@ class cHumanActErosionLost;
 class cHumanActStoneLost;
 class cHumanActWallClimbLand;
 class cJob01Custom01;
+class cJob02Evasion00;
 class cJob04AttackAirLEnd;
+class cJob04Floating;
 class cJob05ClimbEnemyAttackLoop;
 class cJob05Custom08_CatchWait;
 class cJob05Custom11Shot;
@@ -184,6 +186,7 @@ class uLight;
 class uLightSpaceShadow;
 class uMetaSet;
 class uModel;
+class uMotionCamera;
 class uMovie;
 class uMovieExt;
 class uOfsMotionCamera;
@@ -267,7 +270,9 @@ class cUnit : public MtObject
     friend class cHumanActStoneLost;
     friend class cHumanActWallClimbLand;
     friend class cJob01Custom01;
+    friend class cJob02Evasion00;
     friend class cJob04AttackAirLEnd;
+    friend class cJob04Floating;
     friend class cJob05ClimbEnemyAttackLoop;
     friend class cJob05Custom08_CatchWait;
     friend class cJob05Custom11Shot;
@@ -410,6 +415,7 @@ class cUnit : public MtObject
     friend class uLightSpaceShadow;
     friend class uMetaSet;
     friend class uModel;
+    friend class uMotionCamera;
     friend class uMovie;
     friend class uMovieExt;
     friend class uOfsMotionCamera;
@@ -778,6 +784,10 @@ __attribute__((used)) inline void cUnit::setDraw(bool draw) {
     if (IsDraw && !isDraw()) {
         callbackChangeVisibleTrueToFalse();
     }
+}
+
+inline void cUnit::setUnitParam(u32 v) {
+    mUnitParam = v;
 }
 
 inline void cUnit::setVisible(bool visible) {

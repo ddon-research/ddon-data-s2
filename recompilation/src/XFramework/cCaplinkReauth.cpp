@@ -18,23 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ReauthAns::init() {
-    this->::nCaplink::ContextListener::init();
-    ::memset(static_cast<void*>(&mMyInfo), 0, 640ul);
-    if (mMessage.value == nullptr) {
-        return;
-    }
-    if ("" == mMessage.ptr()) {
-        return;
-    }
-    if (::sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) == 1) {
-        (::MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-    }
-    mMessage.value = nullptr;
-}
+inline nCaplink::ReauthReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ReauthReqCtx::getDTI() const {
-    return nCaplink::ReauthReqCtx::DTI;
+nCaplink::ReauthReqCtx::MyDTI nCaplink::ReauthReqCtx::DTI("ReauthReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
+
+MtObject* nCaplink::ReauthReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ReauthReqCtx;
 }
 
 __attribute__((weak)) void nCaplink::ReauthReqCtx::update() {
@@ -66,14 +55,6 @@ void nCaplink::ReauthReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::ReauthReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ReauthReqCtx::MyDTI nCaplink::ReauthReqCtx::DTI("ReauthReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
-
-MtObject* nCaplink::ReauthReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ReauthReqCtx;
 }
 
 void nCaplink::ReauthReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -162,5 +143,24 @@ void nCaplink::ReauthReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ReauthReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ReauthReqCtx::getDTI() const {
+    return nCaplink::ReauthReqCtx::DTI;
+}
+
+void nCaplink::ReauthAns::init() {
+    this->::nCaplink::ContextListener::init();
+    ::memset(static_cast<void*>(&mMyInfo), 0, 640ul);
+    if (mMessage.value == nullptr) {
+        return;
+    }
+    if ("" == mMessage.ptr()) {
+        return;
+    }
+    if (::sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) == 1) {
+        (::MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
+    }
+    mMessage.value = nullptr;
 }
 

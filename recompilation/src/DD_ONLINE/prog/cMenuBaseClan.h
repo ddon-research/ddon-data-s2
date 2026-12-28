@@ -2494,7 +2494,7 @@ namespace nMenuClanHistory {
     {
     public:
         ListItems(const ClanHistoryElementVec& clanHistoryList);
-        inline virtual ~ListItems();
+        virtual ~ListItems();
         virtual u32 getItemNum() const;  // vtable slot 2
         virtual u64 getDate(u32 itemIndex) const;  // vtable slot 3
         virtual u8 getHistoryType(u32 itemIndex) const;  // vtable slot 4
@@ -2867,6 +2867,14 @@ inline nMenuClanHistory::ListItems::~ListItems() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cMenuClanApplyList::initClanApplyList(uGUIBase* pRefGUI) {
+    initMenu(); mMenuRno[CLAN_APPLY_LIST_RNO_BASE] = RNO_INIT; setupSupportList(1, 0, 0); createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanApplyListRef().length()); setRefGUI(pRefGUI, true);
+}
+
+inline void cMenuClanDirectInvitedList::initClanDirectInvitedList(uGUIBase* pRefGUI) {
+    initMenu(); mMenuRno[CLAN_DIRECT_INVITED_LIST_RNO_BASE] = RNO_INIT; setupSupportList(256, 11, 0); createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.length()); setRefGUI(pRefGUI, true);
+}
+
 inline void cMenuClanHistory::initClanHistory(uGUIBase* refGUI) {
     initMenu();
     mMenuRno[CLAN_MEMBER_LIST_RNO_BASE] = MOVE_CLAN_HISTORY_RNO_INIT;
@@ -2879,6 +2887,22 @@ inline void cMenuClanInfoDisp::initClanInfoDisp(CClanParam& dstParam, uGUIBase* 
     mMenuCursor[CLAN_INFO_DISP_CURSOR_SELECT] = 0;
     mpClanParam = &dstParam;
     setRefGUI(pRefGUI, true);
+}
+
+inline void cMenuClanInviteList::initClanInviteList(uGUIBase* pRefGUI) {
+    initMenu(); mMenuRno[CLAN_INVITE_LIST_RNO_BASE] = MOVE_CLAN_INVITE_LIST_RNO_INIT; static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanInviteList(); setupSupportList(256, 11, 0); setRefGUI(pRefGUI, true);
+}
+
+inline void cMenuClanInvitedList::initClanInvitedList(uGUIBase* pRefGUI) {
+    initMenu(); mMenuRno[CLAN_INVITED_LIST_RNO_BASE] = MOVE_CLAN_INVITED_LIST_RNO_INIT; static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanInvitedList(); setupSupportList(256, 11, 0); setRefGUI(pRefGUI, true);
+}
+
+inline void cMenuClanJoinReqList::initClanJoinReqList(u32 clanId, uGUIBase* pRefGUI) {
+    initMenu(); mMenuRno[CLAN_JOIN_REQ_LIST_RNO_BASE] = RNO_INIT; mClanId = clanId; static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanJoinRequestList(); setupSupportList(256, 11, 0); setRefGUI(pRefGUI, true);
+}
+
+inline u32 cMenuClanMemberList::getListLength() {
+    return mpMemberList != nullptr ? mpMemberList->length() : 0;
 }
 
 inline CClanScoutEntryParam& cMenuClanScoutEntry::getScoutEntryParam() {

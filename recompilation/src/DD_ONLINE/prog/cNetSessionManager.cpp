@@ -59,8 +59,643 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nSessionManager::MyListener::getDTI() const {
-    return nSessionManager::MyListener::DTI;
+MtObject* nSessionManager::cNetSessionManager::MyDTI::newInstance() const {
+    return new (16u) ::nSessionManager::cNetSessionManager;
+}
+
+void* nSessionManager::cNetSessionManager::operator new(size_t sz, u32 align) {
+    return ::nSessionManager::cNetSessionManager::getAllocator()->memAlloc(sz, align, ::nSessionManager::cNetSessionManager::DTI.getID());
+}
+
+MtObject* nSessionManager::cLobbyDataMessage::MyDTI::newInstance() const {
+    return new (16u) ::nSessionManager::cLobbyDataMessage;
+}
+
+nSessionManager::cNetSessionManager::cNetSessionManager() {
+    mEntryBit = 0u;
+    mStartBit = 0u;
+    mIsPartyInvited = false;
+    mIsPartyInvitedAnnounce = false;
+    mIsNowQuickMatch = false;
+    mQuickMatchRno = QUICK_MATCH_RNO_IDLE;
+    mIsQuickMatchReadyWaitAnnounce = false;
+    mNetworkAbortReq = false;
+    for (u32 i = 0; i < 8; i++) {
+        mSesMngProgress[i].setCommand(nNet::cProgress::CMD_ERROR);
+        mSesMngProgress[i].setCtrlIdx(nNet::cProgress::CTRL_IDX_NONE);
+        mSesMngProgress[i].setState(nNet::STATE_DEAD);
+        mSesMngProgress[i].mResult.init();
+    }
+    mpExeProgress = mSesMngProgress;
+    mPartyMemberMaxNum = 8;
+    mNormalPartyMemberMaxNum = 4;
+    mLobbyMemberMaxNum = 100;
+    mSessionChannel = 0u;
+}
+
+__attribute__((noinline)) nSessionManager::cNetSessionManager::~cNetSessionManager() {
+    DDON_STUB("nSessionManager::cNetSessionManager::~cNetSessionManager")
+    /* stub */
+}
+
+void nSessionManager::cNetSessionManager::setup() {
+    if (::sNetwork::getInstance()->mpSession[0] != nullptr) {
+        ::sNetwork::getInstance()->mpSession[0]->::nNetwork::Session::addListener(static_cast<nNetwork::SessionListener*>(&mListener[0]));
+    }
+    mListener[0].mSessionId = 0;
+    mListener[1].mSessionId = 1;
+}
+
+void nSessionManager::cNetSessionManager::move() {
+    moveSessionManager();
+}
+
+void nSessionManager::cNetSessionManager::moveSessionManager() {
+    // Approximate from the ELF
+    nNet::cProgress* v0_9 = mpExeProgress;
+    bool v0_0;
+    bool v5_0;
+    nNet::cProgress* v7_7;
+    if (v0_9->getState() == ::nNet::STATE_DEAD) {
+        nNet::cProgress* t0 = v0_9->mpNext;
+        if (t0 != nullptr) {
+            v0_9->mpNext = nullptr;
+            mpExeProgress = t0;
+        }
+        goto region_38e34b;
+    } else {
+        if (static_cast<unsigned char>(v0_9->getCommand()) != 0) {
+            if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) == 0x90000) {
+                v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->finalLobbyFlow(*v0_9);
+            } else {
+                if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x30000) {
+                    v7_7 = v0_9;
+                    goto region_38e343;
+                }
+                v5_0 = joinLobbyFlow(*v0_9);
+            }
+            goto region_38e2a4;
+        } else {
+            if ((v0_9->getCommand() & -65536) <= 589823) {
+                if ((v0_9->getCommand() & -65536) <= 458751) {
+                    if ((v0_9->getCommand() & -65536) <= 0x1FFFF) {
+                        if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x10000) {
+                            v7_7 = v0_9;
+                            goto region_38e343;
+                        } else {
+                            v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->createFlow(*v0_9);
+                            goto region_38e2a4;
+                        }
+                    } else {
+                        if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x20000) {
+                            if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) == 0x30000) {
+                                v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->joinFlow(*v0_9);
+                                goto region_38e2a4;
+                            } else {
+                                if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x40000) {
+                                    v7_7 = v0_9;
+                                    goto region_38e343;
+                                } else {
+                                    switch (v0_9->getState()) {
+                                        case ::nNet::STATE_INIT:
+                                        {
+                                            if (v0_9->mFlag) {
+                                                v0_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->entryPlay();
+                                            } else {
+                                                v0_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->entryCancelPlay();
+                                            }
+                                            break;
+                                        }
+                                        case ::nNet::STATE_WAIT:
+                                        {
+                                            if (!v0_9->getCancelFlag()) {
+                                                goto region_38e34b;
+                                            } else {
+                                                v0_9->mState = ::nNet::STATE_ERROR;
+                                                goto region_38e34b;
+                                            }
+                                            break;
+                                        }
+                                        case ::nNet::STATE_SUCCESS:
+                                        {
+                                            goto region_38e388;
+                                        }
+                                        case ::nNet::STATE_ERROR:
+                                        {
+                                            goto region_38e39b;
+                                        }
+                                        default:
+                                        {
+                                            goto region_38e335;
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            switch (v0_9->getState()) {
+                                case ::nNet::STATE_INIT:
+                                {
+                                    if (!static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->searchParty()) {
+                                        goto region_38e3e9;
+                                    } else {
+                                        v0_9->mState = ::nNet::STATE_WAIT;
+                                        goto region_38e34b;
+                                    }
+                                    break;
+                                }
+                                case ::nNet::STATE_RETRY:
+                                {
+                                    if (!static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->searchParty()) {
+                                        goto region_38e3e9;
+                                    } else {
+                                        v0_9->mState = ::nNet::STATE_WAIT;
+                                        goto region_38e34b;
+                                    }
+                                    break;
+                                }
+                                case ::nNet::STATE_WAIT:
+                                {
+                                    if (!v0_9->getCancelFlag()) {
+                                        goto region_38e34b;
+                                    } else {
+                                        v0_9->mState = ::nNet::STATE_ERROR;
+                                        goto region_38e34b;
+                                    }
+                                    break;
+                                }
+                                case ::nNet::STATE_SUCCESS:
+                                {
+                                    goto region_38e388;
+                                }
+                                case ::nNet::STATE_ERROR:
+                                {
+                                    goto region_38e39b;
+                                }
+                                default:
+                                {
+                                    goto region_38e335;
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x70000) {
+                        v7_7 = v0_9;
+                        goto region_38e343;
+                    } else {
+                        v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->startFlow(*v0_9);
+                        goto region_38e2a4;
+                    }
+                }
+            } else {
+                if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x90000) {
+                    v7_7 = v0_9;
+                    goto region_38e343;
+                } else {
+                    v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->finalFlow(*v0_9);
+                    goto region_38e2a4;
+                }
+            }
+        }
+    }
+    if (!v0_0) {
+        goto region_38e3e9;
+    } else {
+        v0_9->mState = ::nNet::STATE_WAIT;
+        goto region_38e34b;
+    }
+    region_38e39b:;
+    v0_9->mResult.error();
+    v0_9->mState = ::nNet::STATE_END;
+    goto region_38e34b;
+    region_38e388:;
+    v0_9->mResult.success();
+    v0_9->mState = ::nNet::STATE_END;
+    goto region_38e34b;
+    region_38e3e9:;
+    v0_9->mState = ::nNet::STATE_ERROR;
+    v0_9->mResult.mError.mNative = 0;
+    v0_9->mResult.mError.mCause = 0;
+    v0_9->mResult.mError.mNo = 0;
+    goto region_38e34b;
+    region_38e335:;
+    if (v0_9->getWaitFlag()) {
+        goto region_38e34b;
+    } else {
+        goto region_38e33c;
+    }
+    region_38e2a4:;
+    if (!v5_0) {
+        goto region_38e34b;
+    }
+    region_38e33c:;
+    v7_7 = mpExeProgress;
+    region_38e343:;
+    v7_7->mState = ::nNet::STATE_DEAD;
+    region_38e34b:;
+    mSesMngProgress[0].mWaitFlag = false;
+    mSesMngProgress[1].mWaitFlag = false;
+    mSesMngProgress[2].mWaitFlag = false;
+    mSesMngProgress[3].mWaitFlag = false;
+    mSesMngProgress[4].mWaitFlag = false;
+    mSesMngProgress[5].mWaitFlag = false;
+    mSesMngProgress[6].mWaitFlag = false;
+    mSesMngProgress[7].mWaitFlag = false;
+}
+
+void nSessionManager::cNetSessionManager::remove() {
+}
+
+bool nSessionManager::cNetSessionManager::isSessionOnline(s32 session_id) {
+    if (session_id == 1) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->checkSessionCommandRequest(1, nNet::cProgress::CMD_ORDER_FINAL)) {
+            return false;
+        }
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLobbyMemberList();
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->checkSessionCommandRequest(0, nNet::cProgress::CMD_ORDER_FINAL)) {
+        return false;
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isJoinParty();
+}
+
+bool nSessionManager::cNetSessionManager::checkSessionCommandRequest(s32 session_id, u32 order) {
+    for (u32 i = 0; i < 8; i++) {
+        nNet::cProgress* pProg = &mSesMngProgress[i];
+        if (pProg->getState() == nNet::STATE_DEAD) {
+            continue;
+        }
+        if (session_id < 0) {
+            return true;
+        }
+        if (getSessionIdFromCommand(pProg->getCommand()) == session_id && (order == nNet::cProgress::CMD_ORDER_NONE || (pProg->getCommand() & nNet::cProgress::CMD_ORDER_MASK) == order)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+__attribute__((weak)) bool nSessionManager::cNetSessionManager::isEnableQuickParty() {
+    DDON_STUB("nSessionManager::cNetSessionManager::isEnableQuickParty")
+    return {};
+}
+
+bool nSessionManager::cNetSessionManager::isPartyLarge(bool checkOnline) {
+    sNetwork* v0_0 = ::sNetwork::mpInstance;
+    cNetGameServer* v3_0;
+    if (checkOnline) {
+        nNet::cProgress* p0_1 = &static_cast<sNetworkExt*>(v0_0)->mpSessionManager->mSesMngProgress[0];
+        for (unsigned int i0_2 = 0; i0_2 <= 7u; p0_1 += 1, i0_2 += 1u) {
+            if (p0_1->mState != ::nNet::STATE_DEAD) {
+                if ((static_cast<unsigned int>(p0_1->mCommand) & 0xFFFF00FFu) == 0x90000) {
+                    return false;
+                }
+            }
+        }
+        if (!static_cast<sNetworkExt*>(v0_0)->getGameServer()->isJoinParty()) {
+            return false;
+        } else {
+            v3_0 = static_cast<sNetworkExt*>(v0_0)->getGameServer();
+        }
+    } else {
+        v3_0 = static_cast<sNetworkExt*>(v0_0)->getGameServer();
+    }
+    return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_0) + 21708)) - 3u) <= 2u;
+}
+
+bool nSessionManager::cNetSessionManager::isNowPartyReq() {
+    for (s32 i = 0; i < getPartyMemberMaxNum(); i++) {
+        if (mPartyReqInfo[i].m_LeaderBaseInfo.m_unCharacterID != 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+s32 nSessionManager::cNetSessionManager::getGameSessionPlayerMemberNum(bool isBeforeJoinMember) {
+    s32 num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyPlayerMemberNum(nParty::JOIN_STATE_NONE);
+    if (isBeforeJoinMember) {
+        num += static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyInviteJoinPlayerMemberNum();
+    }
+    return num;
+}
+
+__attribute__((weak)) void nSessionManager::cNetSessionManager::reqQuickPartyDisableAnnounce() {
+    DDON_STUB("nSessionManager::cNetSessionManager::reqQuickPartyDisableAnnounce")
+    /* stub */
+}
+
+void nSessionManager::cNetSessionManager::startQuickMatch(nNet::QUICK_MATCH_TYPE type, CQuickPartyMatching& matching) {
+    mQuickMatchTimer = 0.0f;
+    mQuickMatchRno = 1;
+    static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->reqQuickMatchParty(type, matching);
+    mQuickMatchJob = ::cContextInterface::getJob(::sContextManager::getInstance()->getContextMyPlayer());
+}
+
+void nSessionManager::cNetSessionManager::cancelQuickMatch(bool isReqServer) {
+    if (mQuickMatchRno == 0) {
+        return;
+    }
+    mIsNowQuickMatch = false;
+    mQuickMatchTimer = 0.0f;
+    if (isReqServer) {
+        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->reqQuickPartyCancel();
+    }
+    mQuickMatchRno = 0;
+}
+
+void nSessionManager::cNetSessionManager::unreadyQuickMatch() {
+    mIsNowQuickMatch = true;
+    mQuickMatchTimer = 0.0f;
+    mQuickMatchRno = 1;
+}
+
+void nSessionManager::cNetSessionManager::endQuickMatch() {
+    mIsNowQuickMatch = false;
+    mQuickMatchTimer = 0.0f;
+    mQuickMatchRno = 0;
+    static_cast<sNetworkExt*>(::sNetwork::getInstance())->mReserveJoinParty = true;
+    static_cast<sNetworkExt*>(::sNetwork::getInstance())->mIsQuickPartyJoin = true;
+    static_cast<sNetworkExt*>(::sNetwork::getInstance())->mReserveJob = getQuickMatchJob();
+    static_cast<aStage*>(::sArea::getInstance()->mpArea[2])->requestStageJump(static_cast<s32>(static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getInvitedStageNo()), static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mInvitedPosNo + (static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getInvitedPosOffset() & 3u), 0u, false);
+    ::sGame::getInstance()->mIsReqChangeServer = true;
+}
+
+void nSessionManager::cNetSessionManager::moveQuickMatch() {
+    switch (static_cast<unsigned int>(mQuickMatchRno - 1)) {
+        case 0:
+        {
+            static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->quickMatchPartyFlow();
+            if (static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mFlow[4].mCommand == 1) {
+                mQuickMatchRno = 2;
+                mIsQuickMatchReadyWaitAnnounce = true;
+                static_cast<sGUIExt*>(::sGUI::getInstance())->requestInfomation(::sGUIExt::INFO_FLAG_QUICK_READY, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
+                if (static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
+                    s32 mainMsgId = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getLastQuickMainPurposeMsgId();
+                    MT_CTSTR pSubStr = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getLastQuickSubPurposeMsg();
+                    if (mainMsgId != -1) {
+                        if (pSubStr != nullptr) {
+                            sChat* t0 = ::sChat::getInstance();
+                            MT_CTSTR t1 = static_cast<sGUIExt*>(::sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(::sGUI::getInstance())->getMsgSystemLog(), 237u);
+                            t0->addMessage(t1, 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<sGUIExt*>(::sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(::sGUI::getInstance())->getMsgCommonDialog(), static_cast<u32>(mainMsgId)), pSubStr, 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->quickMatchPartyFlow();
+            if (mQuickMatchRno != 2) {
+                mIsQuickMatchReadyWaitAnnounce = false;
+                if (static_cast<int>(mQuickMatchTimer) != 0) {
+                    mQuickMatchTimer = mQuickMatchTimer - ::sMain::getInstance()->mDeltaTime;
+                    if (0.0f > mQuickMatchTimer) {
+                        mQuickMatchTimer = 0.0f;
+                    }
+                }
+            } else {
+                if (static_cast<int>(mQuickMatchTimer) != 0) {
+                    mQuickMatchTimer = mQuickMatchTimer - ::sMain::getInstance()->mDeltaTime;
+                    if (0.0f > mQuickMatchTimer) {
+                        mQuickMatchTimer = 0.0f;
+                    }
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            mQuickMatchRno = 0;
+            break;
+        }
+        case 3:
+        {
+            if (::sMenu::getInstance()->mQuickMatchRetry.moveQuickMatchRetry() == ::nMenu::MENU_RET_CANCEL) {
+                mQuickMatchRno = 0;
+            }
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
+}
+
+u32 nSessionManager::cNetSessionManager::getInvitePartyLeaderId() {
+    return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getInviteLeaderCharacterId();
+}
+
+bool nSessionManager::cNetSessionManager::isExistLeaderChangeArea() {
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+        for (u32 i = 0; i < 8; i++) {
+            const cContextInstHm* pInst = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+            if (pInst != nullptr && !static_cast<sAreaExt*>(sArea::getInstance())->isLobby(cContextInterface::getStageNo(pInst, nullptr))) {
+                return false;
+            }
+        }
+        return true;
+    }
+    aStage* t0 = static_cast<aStage*>(sArea::getInstance()->getArea(2));
+    if (t0 != nullptr && t0->isBase()) {
+        for (u32 i = 0; i < 8; i++) {
+            const cContextInstHm* pInst = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+            if (pInst != nullptr && cContextInterface::getStageNo(pInst, nullptr) != sGame::getInstance()->mStageNo) {
+                return false;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+bool nSessionManager::cNetSessionManager::isEnableLeaderChange() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isGameSessionOnline() && isExistLeaderChangeArea()) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader()) {
+            return static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->mQuickMatchRno == 0;
+        }
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderMemberIndex() == -1) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool nSessionManager::cNetSessionManager::isPartyLeader() {
+    return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLobbyCharacterId;
+}
+
+bool nSessionManager::cNetSessionManager::isEnableReady(bool withPawn, bool pawnOnly) {
+    if (sSoundManager::getInstance()->getBattleState() == sBattleState::SYS_STATE_BATTLE) {
+        return false;
+    }
+    if (sArea::getInstance()->getArea(2) != nullptr && static_cast<aStage*>(sArea::getInstance()->getArea(2))->mGuardData.mJmpStatus != 0) {
+        return false;
+    }
+    if (sQuestManagerExt::getInstance()->getPRTMgr()->getReady()) {
+        return false;
+    }
+    if (!pawnOnly) {
+        uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPl == nullptr) {
+            return false;
+        }
+        if (!pPl->isCanSetEmotion()) {
+            return false;
+        }
+    }
+    if (withPawn && !static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+        for (s32 i = 0; i < 8u; i++) {
+            const cContextInstHm* pContext = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+            if (cContextInterface::isPawnOwner(pContext)) {
+                uHuman* pPawn = sPlayerManager::getInstance()->getPlayer(pContext);
+                if (pPawn == nullptr || !pPawn->isEnable() || !pPawn->isCanSetEmotion()) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+
+void nSessionManager::cNetSessionManager::setReadyAction(bool withPawn) {
+    ::sFlag::getInstance()->setFlag(4u, 14u, true, true, false);
+    if (::sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
+        if (::sPlayerManager::getInstance()->getMyPlayer()->isCanSetEmotion()) {
+            ::sPlayerManager::getInstance()->getMyPlayer()->requestHumanHighPriorityAction(373u);
+        }
+    }
+    if (withPawn) {
+        for (unsigned int i0_3 = 0; i0_3 != 8; i0_3 += 1u) {
+            cContextInstHm* t0 = ::sContextManager::getInstance()->getContextPartyPlayerIndex(i0_3, true);
+            if (::cContextInterface::isPawnOwner(t0)) {
+                uHuman* t1 = ::sPlayerManager::getInstance()->getPlayer(t0);
+                if (t1 != nullptr) {
+                    if (t1->isEnable()) {
+                        if (t1->isCanSetEmotion()) {
+                            t1->requestHumanHighPriorityAction(373u);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+bool nSessionManager::cNetSessionManager::isSetReadyAction() {
+    if ((::sPlayerManager::getInstance()->getMyPlayer() != nullptr) && (::nHumanActUtility::getActionNo(*::sPlayerManager::getInstance()->getMyPlayer()) == 373)) {
+        return true;
+    }
+    return false;
+}
+
+void nSessionManager::cNetSessionManager::endReadyAction() {
+    ::sFlag::getInstance()->setFlag(4u, 14u, false, true, false);
+    uPlayer* t0 = ::sPlayerManager::getInstance()->getMyPlayer();
+    if (t0 != nullptr) {
+        if (t0->getActMgrPtr() != nullptr) {
+            if (t0->getActMgrPtr()->getActionNo() == 373) {
+                t0->getActionRequestPtr()->mRequestActionReq = 374;
+            }
+        }
+    }
+    for (unsigned int i0_11 = 0; i0_11 != 8; i0_11 += 1u) {
+        cContextInstHm* t1 = ::sContextManager::getInstance()->getContextPartyPlayerIndex(i0_11, true);
+        if (::cContextInterface::isPawnOwner(t1)) {
+            uHuman* t2 = ::sPlayerManager::getInstance()->getPlayer(t1);
+            if (t2 != nullptr) {
+                if (t2->isEnable()) {
+                    if (t2->getActMgrPtr() != nullptr) {
+                        if (t2->getActMgrPtr()->getActionNo() == 373) {
+                            t2->getActionRequestPtr()->mRequestActionReq = 374;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void nSessionManager::cNetSessionManager::clearPartyReqInfo(s32 index) {
+    mPartyReqInfo[index].m_LeaderBaseInfo.m_unCharacterID = 0;
+    if (mPartyReqInfo[index].m_MemberList.mLength != 0) {
+        u32 v0_0 = mPartyReqInfo[index].m_MemberList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mPartyReqInfo[index].m_MemberList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mPartyReqInfo[index].m_MemberList.mpArray[i0_3];
+                v1_0 = mPartyReqInfo[index].m_MemberList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mPartyReqInfo[index].m_MemberList.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mPartyReqInfo[index].m_MemberList.mpArray));
+    }
+    mPartyReqInfo[index].m_MemberList.mpArray = nullptr;
+    mPartyReqInfo[index].m_MemberList.mBufsiz = 0;
+    mPartyReqInfo[index].m_MemberList.mLength = 0;
+}
+
+s32 nSessionManager::cNetSessionManager::getPartySpaceNum() {
+    s32 count = 0;
+    for (s32 i = 0; i < getPartyMemberMaxNum(); i++) {
+        const CClientPartyListInfo& info = mPartyReqInfo[i];
+        if (info.m_LeaderBaseInfo.m_unCharacterID != 0) {
+            count += info.m_MemberList.length();
+        }
+    }
+    count += static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyInviteJoinMemberPacket()->m_MemberMinimum.length();
+    return getNormalPartyMemberMaxNum() - count - getGameSessionMemberNum(false);
+}
+
+s32 nSessionManager::cNetSessionManager::getGameSessionMemberNum(bool isBeforeJoinMember) {
+    s32 num = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.size();
+    if (isBeforeJoinMember) {
+        return static_cast<s32>(num + static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getPartyInviteJoinMemberPacket()->m_MemberMinimum.mLength);
+    } else {
+        return num;
+    }
+}
+
+CPartyMember* nSessionManager::cNetSessionManager::getInvitedLeaderInfo() {
+    cNetGameServer* v0_4 = static_cast<sNetworkExt*>(::sNetwork::mpInstance)->getGameServer();
+    u32 v0_1 = v0_4->mInvitePartyListInfo.m_MemberList.size();
+    MtObject* v2_0;
+    if (v0_1 == 0) {
+        v2_0 = nullptr;
+    } else {
+        MtObject* * v0_2 = v0_4->mInvitePartyListInfo.m_MemberList.mpArray;
+        for (u32 i = 0;;) {
+            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_2[i]) + 125)) == 0) {
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[i]) + 24)) == v0_4->mInvitePartyListInfo.m_LeaderBaseInfo.m_unCharacterID) {
+                    v2_0 = v0_2[i];
+                    break;
+                }
+            }
+            if ((i + 1u) < v0_1) {
+                i = i + 1u;
+            } else {
+                v2_0 = nullptr;
+                break;
+            }
+        }
+    }
+    return static_cast<CPartyMember*>(v2_0);
+}
+
+MtObject* nSessionManager::MyListener::MyDTI::newInstance() const {
+    return new (16u) ::nSessionManager::MyListener;
 }
 
 void nSessionManager::MyListener::onCreateComplete(bool flag, MtNetError* err) {
@@ -87,17 +722,67 @@ void nSessionManager::MyListener::onSearchComplete(bool flag, MtNetError* err) {
     }
 }
 
-__attribute__((weak)) void nSessionManager::MyListener::onJoinComplete(bool flag, MtNetError* err) {
-    DDON_STUB("nSessionManager::MyListener::onJoinComplete")
-    /* stub */
+void nSessionManager::MyListener::onJoinComplete(bool flag, MtNetError* err) {
+    nNet::cProgress* pProg = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe();
+    const nNet::cProgress::CMD cmd = static_cast<nNet::cProgress::CMD>(pProg->mCommand);
+    if ((cmd & 0xffff0000) != nNet::cProgress::CMD_JOIN_GAME) {
+        return;
+    }
+    if (flag) {
+        pProg->setState(nNet::STATE_SUCCESS);
+        switch (getSessionId()) {
+        case nNet::SESSION_ID_GAME: {
+            cPartyMemberInfo* pInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyMemberInfoFromCharacterId(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderCharacterId());
+            if (pInfo != nullptr) {
+                MtString charName;
+                cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pInfo->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr(), pInfo->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrLastName.ptr(), nullptr);
+                if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isMySelfCharacterId(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderCharacterId())) {
+                    sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 19), sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, charName.ptr(), nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+                }
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isQuickPartyJoin()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 420), 0, charName.ptr(), nullptr, 0, 0, true);
+                }
+            }
+            break;
+        }
+        case nNet::SESSION_ID_LOBBY:
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->clearJoinLobby();
+            break;
+        }
+    } else {
+        pProg->setState(nNet::STATE_ERROR);
+        pProg->mResult.setError(err);
+    }
 }
 
 void nSessionManager::MyListener::onJoinMember(s32 index, MtNetSession::Member* member) {
 }
 
-__attribute__((weak)) void nSessionManager::MyListener::onEntryMember(s32 index, bool entry) {
-    DDON_STUB("nSessionManager::MyListener::onEntryMember")
-    /* stub */
+void nSessionManager::MyListener::onEntryMember(s32 index, bool entry) {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getSelfIndex(mSessionId) == index) {
+        nNet::cProgress* pProg = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe();
+        const nNet::cProgress::CMD cmd = pProg->mCommand;
+        if ((static_cast<u32>(cmd) & 0xFFFF0000u) == nNet::cProgress::CMD_ENTRY_GAME) {
+            MtNetError error;
+            error.mNo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getErrorCode(entry ? 44 : 45);
+            error.mCause = 0;
+            error.mNative = 0;
+            if (error.mNo != 0) {
+                pProg->setState(nNet::STATE_ERROR);
+                pProg->mResult.setError(&error);
+            } else {
+                pProg->setState(nNet::STATE_SUCCESS);
+            }
+        }
+    }
+}
+
+s32 nSessionManager::cNetSessionManager::getSelfIndex(s32 session_id) {
+    if (session_id != 1) {
+        return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getSelfIndex();
+    } else {
+        return 0;
+    }
 }
 
 void nSessionManager::MyListener::onLeaveMember(s32 index, MtNetSession::Member* member) {
@@ -109,6 +794,11 @@ void nSessionManager::MyListener::onDrop(MtNetError* err) {
     t0->requestSessionCommand(::nNet::cProgress::CMD_FINAL_LOBBY, ::nNet::cProgress::CTRL_IDX_FINAL_LOBBY, false, 0u);
 }
 
+void nSessionManager::cNetSessionManager::finalAllSessionRequest() {
+    requestSessionCommand(::nNet::cProgress::CMD_FINAL_GAME, ::nNet::cProgress::CTRL_IDX_FINAL_SESSION_GAME, false, 0u);
+    requestSessionCommand(::nNet::cProgress::CMD_FINAL_LOBBY, ::nNet::cProgress::CTRL_IDX_FINAL_LOBBY, false, 0u);
+}
+
 void nSessionManager::MyListener::onFinalize() {
     if ((static_cast<unsigned int>(static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mCommand) & 0xFFFF0000u) != 0x90000) {
         return;
@@ -117,18 +807,6 @@ void nSessionManager::MyListener::onFinalize() {
         return;
     }
     static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mState = ::nNet::STATE_SUCCESS;
-}
-
-void nSessionManager::MyListener::onGameStart(bool flag, MtNetError* err) {
-    if ((static_cast<unsigned int>(static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mCommand) & 0xFFFF0000u) != 0x70000) {
-        return;
-    }
-    if (flag) {
-        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mState = ::nNet::STATE_SUCCESS;
-    } else {
-        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mState = ::nNet::STATE_ERROR;
-        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mResult.mError = *err;
-    }
 }
 
 void nSessionManager::MyListener::onLobbyChatMsgNotice(u32 handleId, const CCommunityCharacterBaseInfo& charInfo, s32 type, MT_CTSTR str) {
@@ -223,300 +901,58 @@ void nSessionManager::MyListener::onLobbyInviteMsgNotice(bool isLeader) {
     }
 }
 
-__attribute__((weak)) void nSessionManager::MyListener::onLobbyInviteCancelMsgNotice(s32 errCode) {
-    DDON_STUB("nSessionManager::MyListener::onLobbyInviteCancelMsgNotice")
-    /* stub */
-}
-
-__attribute__((weak)) void nSessionManager::MyListener::onLobbyInviteDeclineMsgNotice(u32 serverId, u32 partyId, s32 errCode) {
-    DDON_STUB("nSessionManager::MyListener::onLobbyInviteDeclineMsgNotice")
-    /* stub */
-}
-
-MtObject* nSessionManager::MyListener::MyDTI::newInstance() const {
-    return new (16u) ::nSessionManager::MyListener;
-}
-
-const MtDTI& nSessionManager::cLobbyDataMessage::getDTI() const {
-    return nSessionManager::cLobbyDataMessage::DTI;
-}
-
-void nSessionManager::cLobbyDataMessage::serialize(BitWriter& w) const {
-    w.writeS32(0);
-    w.writeS32(static_cast<s32>(mMsgType));
-}
-
-void nSessionManager::cLobbyDataMessage::deserialize(BitReader& r) {
-    if (r.readS32() == 0) {
-        mMsgType = static_cast<nSessionManager::cLobbyDataMessage::LOBBY_MSG_TYPE>(r.readS32());
-    } else {
-        mMsgType = LOBBY_MSG_TYPE_RPC;
-    }
-}
-
-MtObject* nSessionManager::cLobbyDataMessage::MyDTI::newInstance() const {
-    return new (16u) ::nSessionManager::cLobbyDataMessage;
-}
-
-const MtDTI& nSessionManager::cNetSessionManager::getDTI() const {
-    return nSessionManager::cNetSessionManager::DTI;
-}
-
-void* nSessionManager::cNetSessionManager::operator new(size_t sz, u32 align) {
-    return ::nSessionManager::cNetSessionManager::getAllocator()->memAlloc(sz, align, ::nSessionManager::cNetSessionManager::DTI.getID());
-}
-
-nSessionManager::cNetSessionManager::cNetSessionManager() {
-    mEntryBit = 0u;
-    mStartBit = 0u;
-    mIsPartyInvited = false;
-    mIsPartyInvitedAnnounce = false;
-    mIsNowQuickMatch = false;
-    mQuickMatchRno = QUICK_MATCH_RNO_IDLE;
-    mIsQuickMatchReadyWaitAnnounce = false;
-    mNetworkAbortReq = false;
-    for (u32 i = 0; i < 8; i++) {
-        mSesMngProgress[i].setCommand(nNet::cProgress::CMD_ERROR);
-        mSesMngProgress[i].setCtrlIdx(nNet::cProgress::CTRL_IDX_NONE);
-        mSesMngProgress[i].setState(nNet::STATE_DEAD);
-        mSesMngProgress[i].mResult.init();
-    }
-    mpExeProgress = mSesMngProgress;
-    mPartyMemberMaxNum = 8;
-    mNormalPartyMemberMaxNum = 4;
-    mLobbyMemberMaxNum = 100;
-    mSessionChannel = 0u;
-}
-
-__attribute__((noinline)) nSessionManager::cNetSessionManager::~cNetSessionManager() {
-    DDON_STUB("nSessionManager::cNetSessionManager::~cNetSessionManager")
-    /* stub */
-}
-
-bool nSessionManager::cNetSessionManager::isPartyReqOk(s32 partyListIndex, bool onlyOne, bool large) {
-    if (static_cast<unsigned int>(partyListIndex) < static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyListInfoVec.mLength) {
-        if (onlyOne && (static_cast<CDataClientPartyListInfo*>(static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyListInfoVec.mpArray[partyListIndex])->m_MemberList.mLength != 1)) {
-            return false;
+void nSessionManager::MyListener::onLobbyInviteCancelMsgNotice(s32 errCode) {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyInvited()) {
+        MT_CTSTR pMsg = nullptr;
+        MT_CTSTR pMsg2 = nullptr;
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isSearchErrorMessage(errCode, &pMsg, &pMsg2)) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(pMsg, 1, nullptr, nullptr, 0, 0, true);
         }
-        return true;
-    } else {
-        return false;
+        CPartyMember* pLeaderInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getInvitedLeaderInfo();
+        if (pLeaderInfo != nullptr) {
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pLeaderInfo->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr(), pLeaderInfo->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrLastName.ptr(), nullptr);
+            sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 18), sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, charName.ptr(), nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+        }
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->setIsPartyInvited(false);
     }
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setIsInviteEntry(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId(), false);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->setJoinPartyWait(false);
 }
 
-__attribute__((weak)) void nSessionManager::cNetSessionManager::sendInvite(const CDataPartyListInfo& info) {
-    DDON_STUB("nSessionManager::cNetSessionManager::sendInvite")
-    /* stub */
-}
-
-void nSessionManager::cNetSessionManager::sendInviteCancel(u32 serverNo, u32 partyID) {
-    if (partyID == 0xFFFFFFFFu) {
-        return;
-    }
-    static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->cancelInviteParty(serverNo, partyID);
-}
-
-void nSessionManager::cNetSessionManager::sendInviteCancelAll() {
-    unsigned int i3_10;
-    if (getPartyMemberMaxNum() <= 0) {
-        i3_10 = 0;
-    } else {
-        s32 v0_0 = getPartyMemberMaxNum();
-        s32 i = 0;
-        u32* v0_8 = &mPartyReqInfo[0].m_unServerId;
-        s32 v1_0;
-        for (;;) {
-            if (v0_8[16] == 0) {
-                v1_0 = v0_0;
-            } else {
-                if (v0_8[1] == 0xFFFFFFFFu) {
-                    v1_0 = v0_0;
-                } else {
-                    static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->cancelInviteParty(*v0_8, v0_8[1]);
-                    v1_0 = getPartyMemberMaxNum();
-                }
+void nSessionManager::MyListener::onLobbyInviteDeclineMsgNotice(u32 serverId, u32 partyId, s32 errCode) {
+    for (s32 i = 0; i < 8u; i++) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getPartyReqInfo(i).m_unServerId == serverId
+            && static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getPartyReqInfo(i).m_unPartyId == partyId
+            && static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getPartyReqInfo(i).m_LeaderBaseInfo.m_unCharacterID != 0) {
+            MT_CTSTR pMsg = nullptr;
+            MT_CTSTR pMsg2 = nullptr;
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isSearchErrorMessage(errCode, &pMsg, &pMsg2)) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(pMsg, 1, nullptr, nullptr, 0, 0, true);
             }
-            if ((i + 1) < v1_0) {
-                v0_0 = v1_0;
-                i += 1;
-                v0_8 += 28;
-            } else {
-                break;
+            CPartyMember* pLeaderInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getPartyReqLeaderInfo(i);
+            if (pLeaderInfo != nullptr) {
+                MtString charName;
+                cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pLeaderInfo->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrFirstName.ptr(), pLeaderInfo->m_CharacterListElement.m_BaseInfo.m_CharacterName.m_wstrLastName.ptr(), nullptr);
+                sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 17), sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, charName.ptr(), nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSECmn(307);
             }
-        }
-        i3_10 = 0;
-    }
-    u32 v4_0;
-    unsigned int i4_7;
-    u32 v5_0;
-    for (;;) {
-        mPartyReqInfo[i3_10].m_LeaderBaseInfo.m_unCharacterID = 0;
-        if (mPartyReqInfo[i3_10].m_MemberList.mLength != 0) {
-            v4_0 = mPartyReqInfo[i3_10].m_MemberList.mLength;
-            i4_7 = 0;
-            for (;;) {
-                if (mPartyReqInfo[i3_10].m_MemberList.mpArray[i4_7] == nullptr) {
-                    v5_0 = v4_0;
-                } else {
-                    delete mPartyReqInfo[i3_10].m_MemberList.mpArray[i4_7];
-                    v5_0 = mPartyReqInfo[i3_10].m_MemberList.mLength;
-                }
-                if ((i4_7 + 1u) < v5_0) {
-                    v4_0 = v5_0;
-                    i4_7 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-        if (mPartyReqInfo[i3_10].m_MemberList.mpArray != nullptr) {
-            ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mPartyReqInfo[i3_10].m_MemberList.mpArray));
-        }
-        mPartyReqInfo[i3_10].m_MemberList.mpArray = nullptr;
-        mPartyReqInfo[i3_10].m_MemberList.mBufsiz = 0;
-        mPartyReqInfo[i3_10].m_MemberList.mLength = 0;
-        if ((i3_10 + 1u) != 8) {
-            i3_10 = i3_10 + 1u;
-        } else {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->clearPartyReqInfo(i);
             break;
         }
     }
 }
 
-void nSessionManager::cNetSessionManager::sendInviteDecline(u32 characterID) {
-    static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->refuseInviteParty();
-}
-
-void nSessionManager::cNetSessionManager::sendRpc(s32 sessionId, u8* data_ptr, u32 data_size, s32 sendMemberType, u32 characterId, u32 protocol) {
-    if (sessionId == 2) {
-        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->sendLobbyMessage(1, sendMemberType, characterId, data_ptr, data_size);
+void nSessionManager::MyListener::onGameStart(bool flag, MtNetError* err) {
+    if ((static_cast<unsigned int>(static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mCommand) & 0xFFFF0000u) != 0x70000) {
+        return;
+    }
+    if (flag) {
+        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mState = ::nNet::STATE_SUCCESS;
     } else {
-        if (sessionId == 0) {
-            static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->sendBinary(sendMemberType, characterId, data_ptr, data_size);
-        }
+        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mState = ::nNet::STATE_ERROR;
+        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->getSessionManager_ProgExe()->mResult.mError = *err;
     }
-}
-
-bool nSessionManager::cNetSessionManager::isSessionOnline(s32 session_id) {
-    if (session_id == 1) {
-        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->checkSessionCommandRequest(1, nNet::cProgress::CMD_ORDER_FINAL)) {
-            return false;
-        }
-        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLobbyMemberList();
-    }
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->checkSessionCommandRequest(0, nNet::cProgress::CMD_ORDER_FINAL)) {
-        return false;
-    }
-    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isJoinParty();
-}
-
-bool nSessionManager::cNetSessionManager::isGameSessionMySelf(s32 memberIndex) {
-    return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mSelfMemberIndex == memberIndex;
-}
-
-bool nSessionManager::cNetSessionManager::isPartyLeader(u32 characterId) {
-    return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == characterId;
-}
-
-bool nSessionManager::cNetSessionManager::isPartyLeader() {
-    return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLobbyCharacterId;
-}
-
-bool nSessionManager::cNetSessionManager::isPartyLarge(bool checkOnline) {
-    sNetwork* v0_0 = ::sNetwork::mpInstance;
-    cNetGameServer* v3_0;
-    if (checkOnline) {
-        nNet::cProgress* p0_1 = &static_cast<sNetworkExt*>(v0_0)->mpSessionManager->mSesMngProgress[0];
-        for (unsigned int i0_2 = 0; i0_2 <= 7u; p0_1 += 1, i0_2 += 1u) {
-            if (p0_1->mState != ::nNet::STATE_DEAD) {
-                if ((static_cast<unsigned int>(p0_1->mCommand) & 0xFFFF00FFu) == 0x90000) {
-                    return false;
-                }
-            }
-        }
-        if (!static_cast<sNetworkExt*>(v0_0)->getGameServer()->isJoinParty()) {
-            return false;
-        } else {
-            v3_0 = static_cast<sNetworkExt*>(v0_0)->getGameServer();
-        }
-    } else {
-        v3_0 = static_cast<sNetworkExt*>(v0_0)->getGameServer();
-    }
-    return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v3_0) + 21708)) - 3u) <= 2u;
-}
-
-u32 nSessionManager::cNetSessionManager::getPartyMemberCharId(s32 memberIndex) {
-    u32 v0_3 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.mLength;
-    unsigned int v2_0;
-    if (static_cast<int>(v0_3) <= 0) {
-        v2_0 = 0;
-    } else {
-        MtObject* * v0_1 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.mpArray;
-        for (int i0_2 = 0;;) {
-            cPartyMemberInfo* pInfo = static_cast<cPartyMemberInfo*>(v0_1[i0_2]);
-            if (pInfo->m_nMemberIndex != static_cast<unsigned char>(memberIndex)) {
-                if ((i0_2 + 1) < static_cast<int>(v0_3)) {
-                    i0_2 = i0_2 + 1;
-                } else {
-                    break;
-                }
-            } else {
-                if (pInfo == nullptr) {
-                    v2_0 = 0;
-                } else {
-                    v2_0 = pInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
-                }
-                return v2_0;
-            }
-        }
-        v2_0 = 0;
-    }
-    return v2_0;
-}
-
-s32 nSessionManager::cNetSessionManager::getSelfIndex(s32 session_id) {
-    if (session_id != 1) {
-        return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getSelfIndex();
-    } else {
-        return 0;
-    }
-}
-
-s32 nSessionManager::cNetSessionManager::getGameSessionMemberNum(bool isBeforeJoinMember) {
-    s32 num = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.size();
-    if (isBeforeJoinMember) {
-        return static_cast<s32>(num + static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getPartyInviteJoinMemberPacket()->m_MemberMinimum.mLength);
-    } else {
-        return num;
-    }
-}
-
-s32 nSessionManager::cNetSessionManager::getGameSessionPlayerMemberNum(bool isBeforeJoinMember) {
-    s32 num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyPlayerMemberNum(nParty::JOIN_STATE_NONE);
-    if (isBeforeJoinMember) {
-        num += static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyInviteJoinPlayerMemberNum();
-    }
-    return num;
-}
-
-__attribute__((weak)) s32 nSessionManager::cNetSessionManager::getGameSessionPawnMemberNum(bool isBeforeJoinMember) {
-    DDON_STUB("nSessionManager::cNetSessionManager::getGameSessionPawnMemberNum")
-    return {};
-}
-
-void nSessionManager::cNetSessionManager::setup() {
-    if (::sNetwork::getInstance()->mpSession[0] != nullptr) {
-        ::sNetwork::getInstance()->mpSession[0]->::nNetwork::Session::addListener(static_cast<nNetwork::SessionListener*>(&mListener[0]));
-    }
-    mListener[0].mSessionId = 0;
-    mListener[1].mSessionId = 1;
-}
-
-void nSessionManager::cNetSessionManager::move() {
-    moveSessionManager();
-}
-
-void nSessionManager::cNetSessionManager::remove() {
 }
 
 bool nSessionManager::cNetSessionManager::createFlow(nNet::cProgress& progress) {
@@ -773,123 +1209,166 @@ bool nSessionManager::cNetSessionManager::finalFlow(nNet::cProgress& progress) {
     }
 }
 
-bool nSessionManager::cNetSessionManager::joinLobbyFlow(nNet::cProgress& progress) {
-    // Approximate from the ELF
-    nSessionManager::cNetSessionManager* v0_1;
-    unsigned int i0_3;
-    switch (progress.mState) {
-        case ::nNet::STATE_INIT:
-        {
-            v0_1 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager();
-            i0_3 = 0;
-            break;
+void nSessionManager::cNetSessionManager::initFinalFlow(s32 session_id, bool noAreaJump) {
+    if (session_id == 0) {
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->setIsPartyInvited(false);
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->setJoinPartyWait(false);
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->setLeaveOnTheWayBusy(false);
+        for (s32 i = 0; i < 8; ++i) {
+            sGame::getInstance()->callbackLeaveParty(i);
         }
-        case ::nNet::STATE_WAIT:
-        {
-            if (progress.getCancelFlag()) {
-                progress.mState = ::nNet::STATE_ERROR;
-                return false;
-            } else {
-                return false;
-            }
-            break;
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->clearPartyReqInfoAll();
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->deleteAllPartyInviteJoinMember();
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearPartyMemberInfoList();
+        if (!static_cast<sAreaExt*>(sArea::getInstance())->isLobby() && !noAreaJump && !sMenu::getInstance()->isReadyWait()) {
+            requestJumpLobbyNoParty();
         }
-        case ::nNet::STATE_SUCCESS:
-        {
-            progress.mResult.success();
-            progress.mState = ::nNet::STATE_END;
-            return false;
+    } else if (session_id == 1) {
+        if (isGameSessionOnline()) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->finalGameSessionRequest(false);
         }
-        case ::nNet::STATE_ERROR:
-        {
-            progress.mResult.error();
-            progress.mState = ::nNet::STATE_END;
-            return false;
-        }
-        default:
-        {
-            if (!progress.getWaitFlag()) {
-                return true;
-            } else {
-                return false;
-            }
-            break;
-        }
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->abortSessionCommand(nNet::cProgress::CTRL_IDX_CREATE_SESSION);
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->abortSessionCommand(nNet::cProgress::CTRL_IDX_JOIN_SESSION);
+        sGame::getInstance()->callbackLeaveLobby(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId(), 0);
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearLobbyMemberList();
     }
-    u32 v1_0;
-    unsigned int i1_7;
-    for (;;) {
-        v0_1->mPartyReqInfo[i0_3].m_LeaderBaseInfo.m_unCharacterID = 0;
-        if (v0_1->mPartyReqInfo[i0_3].m_MemberList.mLength != 0) {
-            v1_0 = v0_1->mPartyReqInfo[i0_3].m_MemberList.mLength;
-            i1_7 = 0;
-            for (;;) {
-                if (v0_1->mPartyReqInfo[i0_3].m_MemberList.mpArray[i1_7] != nullptr) {
-                    delete v0_1->mPartyReqInfo[i0_3].m_MemberList.mpArray[i1_7];
-                    if ((i1_7 + 1u) < v0_1->mPartyReqInfo[i0_3].m_MemberList.mLength) {
-                        v1_0 = v0_1->mPartyReqInfo[i0_3].m_MemberList.mLength;
-                        i1_7 += 1u;
-                    } else {
-                        break;
-                    }
-                } else {
-                    if ((i1_7 + 1u) < v1_0) {
-                        i1_7 += 1u;
-                    } else {
-                        break;
+}
+
+void nSessionManager::cNetSessionManager::requestJumpLobbyNoParty() {
+    sGame* t0 = ::sGame::getInstance();
+    s32 t1 = t0->getSelfMemberIndex();
+    bool t3 = t0->mIsParty[t1];
+    if (!t3) {
+        sArea* t4 = ::sArea::getInstance();
+        if (!static_cast<sAreaExt*>(t4)->isLobby()) {
+            sNetwork* v0_0 = ::sNetwork::mpInstance;
+            nNet::cProgress* p0_1 = &static_cast<sNetworkExt*>(v0_0)->mpSessionManager->mSesMngProgress[0];
+            for (unsigned int i0_2 = 0; i0_2 <= 7u; p0_1 += 1, i0_2 += 1u) {
+                if (p0_1->mState != ::nNet::STATE_DEAD) {
+                    if ((static_cast<unsigned int>(p0_1->mCommand) & 0xFFFF00FFu) == 0x90001) {
+                        return;
                     }
                 }
             }
-        }
-        if (v0_1->mPartyReqInfo[i0_3].m_MemberList.mpArray != nullptr) {
-            ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(v0_1->mPartyReqInfo[i0_3].m_MemberList.mpArray));
-        }
-        v0_1->mPartyReqInfo[i0_3].m_MemberList.mpArray = nullptr;
-        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->mPartyReqInfo[i0_3].m_MemberList.mBufsiz = 0;
-        v0_1->mPartyReqInfo[i0_3].m_MemberList.mLength = 0;
-        if ((i0_3 + 1u) != 8) {
-            i0_3 = i0_3 + 1u;
-        } else {
-            break;
-        }
-    }
-    nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC* v4_12 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getPartyInviteJoinMemberPacket();
-    if (v4_12->m_MemberMinimum.mLength != 0) {
-        u32 v4_0 = v4_12->m_MemberMinimum.mLength;
-        for (unsigned int i4_3 = 0;;) {
-            if (v4_12->m_MemberMinimum.mpArray[i4_3] != nullptr) {
-                delete v4_12->m_MemberMinimum.mpArray[i4_3];
-                if ((i4_3 + 1u) < v4_12->m_MemberMinimum.mLength) {
-                    v4_0 = v4_12->m_MemberMinimum.mLength;
-                    i4_3 += 1u;
-                } else {
-                    break;
+            cNetGameServer* t5 = static_cast<sNetworkExt*>(v0_0)->getGameServer();
+            u32 t6 = t5->mLobbyMembers.mLength;
+            if (t6 != 0) {
+                sArea* t7 = ::sArea::getInstance();
+                if (static_cast<sAreaExt*>(t7)->getCurrentArea() != nullptr) {
+                    sArea* t9 = ::sArea::getInstance();
+                    cArea* t10 = static_cast<sAreaExt*>(t9)->getCurrentArea();
+                    unsigned long t12 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t10) + 0);
+                    const MtDTI& t0_ = t10->getDTI();
+                    MT_CTSTR v3_1 = ::aCharacterEditGame::DTI.mName;
+                    for (const MtDTI* v3_0 = &t0_;;) {
+                        if (v3_1 == v3_0->mName) {
+                            return;
+                        } else {
+                            if (v3_0->mpParent != nullptr) {
+                                v3_0 = v3_0->mpParent;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
                 }
-            } else {
-                if ((i4_3 + 1u) < v4_0) {
-                    i4_3 += 1u;
-                } else {
-                    break;
+                for (unsigned int i5_0 = 0; i5_0 <= 7u; i5_0 += 1u) {
+                    if (mSesMngProgress[i5_0].mState != ::nNet::STATE_DEAD) {
+                        if ((static_cast<unsigned int>(mSesMngProgress[i5_0].mCommand) & 0xFFFF00FFu) == 0x90001) {
+                            return;
+                        }
+                    }
+                }
+                sArea* t13 = ::sArea::getInstance();
+                cArea* t14 = t13->mpArea[2];
+                if (t14 != nullptr) {
+                    static_cast<aStage*>(t14)->requestStageJump(200, 0u, 0u, false);
+                    return;
                 }
             }
         }
     }
-    if (v4_12->m_MemberMinimum.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(v4_12->m_MemberMinimum.mpArray));
+}
+
+void nSessionManager::cNetSessionManager::finalGameSessionRequest(bool noAreaJump) {
+    requestSessionCommand(::nNet::cProgress::CMD_FINAL_GAME, ::nNet::cProgress::CTRL_IDX_FINAL_SESSION_GAME, noAreaJump, 0u);
+}
+
+void nSessionManager::cNetSessionManager::abortSessionCommand(const nNet::cProgress::CTRL_IDX ctrlIdx) {
+    nNet::cProgress* pProg = getSessionManager_ProgCtrlIdx(ctrlIdx);
+    if (pProg == nullptr) {
+        return;
     }
-    v4_12->m_MemberMinimum.mpArray = nullptr;
-    v4_12->m_MemberMinimum.mBufsiz = 0;
-    v4_12->m_MemberMinimum.mLength = 0;
-    v4_12->m_MemberMinimum.mAutoDelete = true;
-    if (static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->joinLobbyRequest(-1)) {
-        progress.mState = ::nNet::STATE_WAIT;
+    if ((pProg->getCommand() & nNet::cProgress::CMD_ORDER_MASK) == nNet::cProgress::CMD_ORDER_FINAL) {
+        return;
+    }
+    nNet::cProgress::CMD cmd;
+    if (static_cast<u32>(pProg->getState()) >= nNet::STATE_WAIT) {
+        if (static_cast<u32>(pProg->getState()) - nNet::STATE_WAIT > nNet::STATE_ERROR - nNet::STATE_WAIT) {
+            return;
+        }
+        abortRequest();
+        pProg->setCtrlIdx(nNet::cProgress::CTRL_IDX_ABORT);
+        cmd = pProg->getCommand();
+        if ((cmd & nNet::cProgress::CMD_ORDER_MASK) == nNet::cProgress::CMD_ORDER_CREATE || (cmd & nNet::cProgress::CMD_ORDER_MASK) == nNet::cProgress::CMD_ORDER_JOIN) {
+            nNet::cProgress* pNext = pProg->mpNext;
+            nNet::cProgress::CMD setCmd;
+            nNet::cProgress* pReqProg = getSessionManager_ProgEmpty();
+            if (pReqProg != nullptr) {
+                setCmd = static_cast<nNet::cProgress::CMD>(nNet::cProgress::CMD_ORDER_FINAL | getSessionIdFromCommand(cmd));
+                pReqProg->setCommand(setCmd);
+                pReqProg->setCtrlIdx(nNet::cProgress::CTRL_IDX_ABORT);
+                pReqProg->setState(nNet::STATE_INIT);
+                pReqProg->mResult.init();
+                pProg->mpNext = pReqProg;
+                pReqProg->mpNext = pNext;
+            }
+        }
     } else {
-        progress.mState = ::nNet::STATE_ERROR;
-        progress.mResult.mError.mNative = 0;
-        progress.mResult.mError.mCause = 0;
-        progress.mResult.mError.mNo = 0;
+        nNet::cProgress* pNext = pProg->mpNext;
+        nNet::cProgress* pPrev = getSessionManager_ProgConnect(pProg);
+        if (pPrev != nullptr) {
+            pPrev->mpNext = pNext;
+        }
+        pProg->mpNext = nullptr;
+        pProg->setCtrlIdx(nNet::cProgress::CTRL_IDX_CANCEL);
+        pProg->setState(nNet::STATE_DEAD);
+        pProg->mResult.init();
     }
-    ::sPlayerManager::getInstance()->mIsLobbyJoin = true;
+}
+
+bool nSessionManager::cNetSessionManager::joinLobbyFlow(nNet::cProgress& progress) {
+    switch (progress.getState()) {
+    case nNet::STATE_INIT:
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->clearPartyReqInfoAll();
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->deleteAllPartyInviteJoinMember();
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->joinLobbyRequest(-1)) {
+            progress.setState(nNet::STATE_WAIT);
+        } else {
+            progress.setState(nNet::STATE_ERROR);
+            progress.mResult.resetError();
+        }
+        sPlayerManager::getInstance()->setIsLobbyJoin(true);
+        break;
+    case nNet::STATE_WAIT:
+        if (progress.getCancelFlag()) {
+            progress.setState(nNet::STATE_ERROR);
+        }
+        break;
+    case nNet::STATE_SUCCESS:
+        progress.mResult.success();
+        progress.setState(nNet::STATE_END);
+        break;
+    case nNet::STATE_ERROR:
+        progress.mResult.error();
+        progress.setState(nNet::STATE_END);
+        break;
+    default:
+        if (!progress.getWaitFlag()) {
+            return true;
+        }
+        break;
+    }
     return false;
 }
 
@@ -995,546 +1474,6 @@ bool nSessionManager::cNetSessionManager::finalLobbyFlow(nNet::cProgress& progre
     }
 }
 
-void nSessionManager::cNetSessionManager::initFinalFlow(s32 session_id, bool noAreaJump) {
-    // Approximate from the ELF
-    if (session_id == 1) {
-        sNetwork* v0_0 = ::sNetwork::mpInstance;
-        nSessionManager::cNetSessionManager* v0_4 = static_cast<sNetworkExt*>(v0_0)->getSessionManager();
-        nNet::cProgress* p0_1 = &v0_4->mSesMngProgress[0];
-        unsigned int i0_2 = 0;
-        nSessionManager::cNetSessionManager* v1_5;
-        for (;;) {
-            if (p0_1->mState != ::nNet::STATE_DEAD) {
-                if ((static_cast<unsigned int>(p0_1->mCommand) & 0xFFFF00FFu) == 0x90000) {
-                    v1_5 = v0_4;
-                    break;
-                }
-            }
-            if ((i0_2 + 1u) <= 7u) {
-                p0_1 += 1;
-                i0_2 += 1u;
-            } else {
-                if (!static_cast<sNetworkExt*>(v0_0)->getGameServer()->isJoinParty()) {
-                    v1_5 = v0_4;
-                } else {
-                    v0_4->requestSessionCommand(::nNet::cProgress::CMD_FINAL_GAME, ::nNet::cProgress::CTRL_IDX_FINAL_SESSION_GAME, false, 0u);
-                    v1_5 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager();
-                }
-                break;
-            }
-        }
-        v1_5->abortSessionCommand(::nNet::cProgress::CTRL_IDX_CREATE_SESSION);
-        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->abortSessionCommand(::nNet::cProgress::CTRL_IDX_JOIN_SESSION);
-        ::sGame::getInstance()->callbackLeaveLobby(static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getCharacterId(), 0u);
-        cNetGameServer* v2_10 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer();
-        if (v2_10->mLobbyMembers.size() != 0) {
-            u32 v2_0 = v2_10->mLobbyMembers.size();
-            for (unsigned int i2_3 = 0;;) {
-                if (v2_10->mLobbyMembers.mpArray[i2_3] != nullptr) {
-                    delete v2_10->mLobbyMembers.mpArray[i2_3];
-                    if ((i2_3 + 1u) < v2_10->mLobbyMembers.mLength) {
-                        v2_0 = v2_10->mLobbyMembers.mLength;
-                        i2_3 += 1u;
-                    } else {
-                        break;
-                    }
-                } else {
-                    if ((i2_3 + 1u) < v2_0) {
-                        i2_3 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-            if (v2_10->mLobbyMembers.mpArray != nullptr) {
-                ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(v2_10->mLobbyMembers.mpArray));
-            }
-            v2_10->mLobbyMembers.mpArray = nullptr;
-            v2_10->mLobbyMembers.mBufsiz = 0;
-            v2_10->mLobbyMembers.mLength = 0;
-        }
-    } else {
-        if (session_id == 0) {
-            static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->mIsPartyInvited = false;
-            static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->mIsPartyInvitedAnnounce = false;
-            *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(::sNetwork::getInstance()) + 5761) = 0;
-            static_cast<sNetworkExt*>(::sNetwork::getInstance())->mLeaveOnTheWayBusy = false;
-            ::sGame::getInstance()->callbackLeaveParty(0);
-            ::sGame::getInstance()->callbackLeaveParty(1);
-            ::sGame::getInstance()->callbackLeaveParty(2);
-            ::sGame::getInstance()->callbackLeaveParty(3);
-            ::sGame::getInstance()->callbackLeaveParty(4);
-            ::sGame::getInstance()->callbackLeaveParty(5);
-            ::sGame::getInstance()->callbackLeaveParty(6);
-            ::sGame::getInstance()->callbackLeaveParty(7);
-            nSessionManager::cNetSessionManager* v4_1 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager();
-            unsigned int i4_3 = 0;
-            u32 v5_0;
-            unsigned int i5_9;
-            for (;;) {
-                v4_1->mPartyReqInfo[i4_3].m_LeaderBaseInfo.m_unCharacterID = 0;
-                if (v4_1->mPartyReqInfo[i4_3].m_MemberList.mLength != 0) {
-                    v5_0 = v4_1->mPartyReqInfo[i4_3].m_MemberList.mLength;
-                    i5_9 = 0;
-                    for (;;) {
-                        if (v4_1->mPartyReqInfo[i4_3].m_MemberList.mpArray[i5_9] != nullptr) {
-                            delete v4_1->mPartyReqInfo[i4_3].m_MemberList.mpArray[i5_9];
-                            if ((i5_9 + 1u) < v4_1->mPartyReqInfo[i4_3].m_MemberList.mLength) {
-                                v5_0 = v4_1->mPartyReqInfo[i4_3].m_MemberList.mLength;
-                                i5_9 += 1u;
-                            } else {
-                                break;
-                            }
-                        } else {
-                            if ((i5_9 + 1u) < v5_0) {
-                                i5_9 += 1u;
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                }
-                if (v4_1->mPartyReqInfo[i4_3].m_MemberList.mpArray != nullptr) {
-                    ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(v4_1->mPartyReqInfo[i4_3].m_MemberList.mpArray));
-                }
-                v4_1->mPartyReqInfo[i4_3].m_MemberList.mpArray = nullptr;
-                static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->mPartyReqInfo[i4_3].m_MemberList.mBufsiz = 0;
-                v4_1->mPartyReqInfo[i4_3].m_MemberList.mLength = 0;
-                if ((i4_3 + 1u) != 8) {
-                    i4_3 = i4_3 + 1u;
-                } else {
-                    break;
-                }
-            }
-            nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC* v8_12 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getPartyInviteJoinMemberPacket();
-            if (v8_12->m_MemberMinimum.mLength != 0) {
-                u32 v8_0 = v8_12->m_MemberMinimum.mLength;
-                for (unsigned int i8_3 = 0;;) {
-                    if (v8_12->m_MemberMinimum.mpArray[i8_3] != nullptr) {
-                        delete v8_12->m_MemberMinimum.mpArray[i8_3];
-                        if ((i8_3 + 1u) < v8_12->m_MemberMinimum.mLength) {
-                            v8_0 = v8_12->m_MemberMinimum.mLength;
-                            i8_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        if ((i8_3 + 1u) < v8_0) {
-                            i8_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-            if (v8_12->m_MemberMinimum.mpArray != nullptr) {
-                ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(v8_12->m_MemberMinimum.mpArray));
-            }
-            v8_12->m_MemberMinimum.mpArray = nullptr;
-            v8_12->m_MemberMinimum.mBufsiz = 0;
-            v8_12->m_MemberMinimum.mLength = 0;
-            v8_12->m_MemberMinimum.mAutoDelete = true;
-            cNetGameServer* v10_12 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer();
-            if (v10_12->mPartyMemberInfoVec.size() != 0) {
-                u32 v10_0 = v10_12->mPartyMemberInfoVec.size();
-                for (unsigned int i10_3 = 0;;) {
-                    if (v10_12->mPartyMemberInfoVec.mpArray[i10_3] != nullptr) {
-                        delete v10_12->mPartyMemberInfoVec.mpArray[i10_3];
-                        if ((i10_3 + 1u) < v10_12->mPartyMemberInfoVec.mLength) {
-                            v10_0 = v10_12->mPartyMemberInfoVec.mLength;
-                            i10_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        if ((i10_3 + 1u) < v10_0) {
-                            i10_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-                if (v10_12->mPartyMemberInfoVec.mpArray != nullptr) {
-                    ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(v10_12->mPartyMemberInfoVec.mpArray));
-                }
-                v10_12->mPartyMemberInfoVec.mpArray = nullptr;
-                v10_12->mPartyMemberInfoVec.mBufsiz = 0;
-                v10_12->mPartyMemberInfoVec.mLength = 0;
-            }
-            if (!static_cast<sAreaExt*>(::sArea::getInstance())->isLobby()) {
-                if (!noAreaJump) {
-                    if (!::sMenu::getInstance()->isReadyWait()) {
-                        requestJumpLobbyNoParty();
-                        return;
-                    }
-                }
-            }
-        }
-    }
-}
-
-void nSessionManager::cNetSessionManager::requestJumpLobbyNoParty() {
-    sGame* t0 = ::sGame::getInstance();
-    s32 t1 = t0->getSelfMemberIndex();
-    bool t3 = t0->mIsParty[t1];
-    if (!t3) {
-        sArea* t4 = ::sArea::getInstance();
-        if (!static_cast<sAreaExt*>(t4)->isLobby()) {
-            sNetwork* v0_0 = ::sNetwork::mpInstance;
-            nNet::cProgress* p0_1 = &static_cast<sNetworkExt*>(v0_0)->mpSessionManager->mSesMngProgress[0];
-            for (unsigned int i0_2 = 0; i0_2 <= 7u; p0_1 += 1, i0_2 += 1u) {
-                if (p0_1->mState != ::nNet::STATE_DEAD) {
-                    if ((static_cast<unsigned int>(p0_1->mCommand) & 0xFFFF00FFu) == 0x90001) {
-                        return;
-                    }
-                }
-            }
-            cNetGameServer* t5 = static_cast<sNetworkExt*>(v0_0)->getGameServer();
-            u32 t6 = t5->mLobbyMembers.mLength;
-            if (t6 != 0) {
-                sArea* t7 = ::sArea::getInstance();
-                if (static_cast<sAreaExt*>(t7)->getCurrentArea() != nullptr) {
-                    sArea* t9 = ::sArea::getInstance();
-                    cArea* t10 = static_cast<sAreaExt*>(t9)->getCurrentArea();
-                    unsigned long t12 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t10) + 0);
-                    const MtDTI& t0_ = t10->getDTI();
-                    MT_CTSTR v3_1 = ::aCharacterEditGame::DTI.mName;
-                    for (const MtDTI* v3_0 = &t0_;;) {
-                        if (v3_1 == v3_0->mName) {
-                            return;
-                        } else {
-                            if (v3_0->mpParent != nullptr) {
-                                v3_0 = v3_0->mpParent;
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                }
-                for (unsigned int i5_0 = 0; i5_0 <= 7u; i5_0 += 1u) {
-                    if (mSesMngProgress[i5_0].mState != ::nNet::STATE_DEAD) {
-                        if ((static_cast<unsigned int>(mSesMngProgress[i5_0].mCommand) & 0xFFFF00FFu) == 0x90001) {
-                            return;
-                        }
-                    }
-                }
-                sArea* t13 = ::sArea::getInstance();
-                cArea* t14 = t13->mpArea[2];
-                if (t14 != nullptr) {
-                    static_cast<aStage*>(t14)->requestStageJump(200, 0u, 0u, false);
-                    return;
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) bool nSessionManager::cNetSessionManager::isEnableQuickParty() {
-    DDON_STUB("nSessionManager::cNetSessionManager::isEnableQuickParty")
-    return {};
-}
-
-__attribute__((weak)) void nSessionManager::cNetSessionManager::reqQuickPartyDisableAnnounce() {
-    DDON_STUB("nSessionManager::cNetSessionManager::reqQuickPartyDisableAnnounce")
-    /* stub */
-}
-
-void nSessionManager::cNetSessionManager::startQuickMatch(nNet::QUICK_MATCH_TYPE type, CQuickPartyMatching& matching) {
-    mQuickMatchTimer = 0.0f;
-    mQuickMatchRno = 1;
-    static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->reqQuickMatchParty(type, matching);
-    mQuickMatchJob = ::cContextInterface::getJob(::sContextManager::getInstance()->getContextMyPlayer());
-}
-
-void nSessionManager::cNetSessionManager::cancelQuickMatch(bool isReqServer) {
-    if (mQuickMatchRno == 0) {
-        return;
-    }
-    mIsNowQuickMatch = false;
-    mQuickMatchTimer = 0.0f;
-    if (isReqServer) {
-        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->reqQuickPartyCancel();
-    }
-    mQuickMatchRno = 0;
-}
-
-void nSessionManager::cNetSessionManager::unreadyQuickMatch() {
-    mIsNowQuickMatch = true;
-    mQuickMatchTimer = 0.0f;
-    mQuickMatchRno = 1;
-}
-
-void nSessionManager::cNetSessionManager::endQuickMatch() {
-    mIsNowQuickMatch = false;
-    mQuickMatchTimer = 0.0f;
-    mQuickMatchRno = 0;
-    static_cast<sNetworkExt*>(::sNetwork::getInstance())->mReserveJoinParty = true;
-    static_cast<sNetworkExt*>(::sNetwork::getInstance())->mIsQuickPartyJoin = true;
-    static_cast<sNetworkExt*>(::sNetwork::getInstance())->mReserveJob = getQuickMatchJob();
-    static_cast<aStage*>(::sArea::getInstance()->mpArea[2])->requestStageJump(static_cast<s32>(static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getInvitedStageNo()), static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mInvitedPosNo + (static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getInvitedPosOffset() & 3u), 0u, false);
-    ::sGame::getInstance()->mIsReqChangeServer = true;
-}
-
-void nSessionManager::cNetSessionManager::moveQuickMatch() {
-    switch (static_cast<unsigned int>(mQuickMatchRno - 1)) {
-        case 0:
-        {
-            static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->quickMatchPartyFlow();
-            if (static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mFlow[4].mCommand == 1) {
-                mQuickMatchRno = 2;
-                mIsQuickMatchReadyWaitAnnounce = true;
-                static_cast<sGUIExt*>(::sGUI::getInstance())->requestInfomation(::sGUIExt::INFO_FLAG_QUICK_READY, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr));
-                if (static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
-                    s32 mainMsgId = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getLastQuickMainPurposeMsgId();
-                    MT_CTSTR pSubStr = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getLastQuickSubPurposeMsg();
-                    if (mainMsgId != -1) {
-                        if (pSubStr != nullptr) {
-                            sChat* t0 = ::sChat::getInstance();
-                            MT_CTSTR t1 = static_cast<sGUIExt*>(::sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(::sGUI::getInstance())->getMsgSystemLog(), 237u);
-                            t0->addMessage(t1, 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<sGUIExt*>(::sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(::sGUI::getInstance())->getMsgCommonDialog(), static_cast<u32>(mainMsgId)), pSubStr, 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
-                        }
-                    }
-                }
-            }
-            break;
-        }
-        case 1:
-        {
-            static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->quickMatchPartyFlow();
-            if (mQuickMatchRno != 2) {
-                mIsQuickMatchReadyWaitAnnounce = false;
-                if (static_cast<int>(mQuickMatchTimer) != 0) {
-                    mQuickMatchTimer = mQuickMatchTimer - ::sMain::getInstance()->mDeltaTime;
-                    if (0.0f > mQuickMatchTimer) {
-                        mQuickMatchTimer = 0.0f;
-                    }
-                }
-            } else {
-                if (static_cast<int>(mQuickMatchTimer) != 0) {
-                    mQuickMatchTimer = mQuickMatchTimer - ::sMain::getInstance()->mDeltaTime;
-                    if (0.0f > mQuickMatchTimer) {
-                        mQuickMatchTimer = 0.0f;
-                    }
-                }
-            }
-            break;
-        }
-        case 2:
-        {
-            mQuickMatchRno = 0;
-            break;
-        }
-        case 3:
-        {
-            if (::sMenu::getInstance()->mQuickMatchRetry.moveQuickMatchRetry() == ::nMenu::MENU_RET_CANCEL) {
-                mQuickMatchRno = 0;
-            }
-            break;
-        }
-        default:
-        {
-            break;
-        }
-    }
-}
-
-u32 nSessionManager::cNetSessionManager::getInvitePartyLeaderId() {
-    return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->getInviteLeaderCharacterId();
-}
-
-bool nSessionManager::cNetSessionManager::isExistLeaderChangeArea() {
-    if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
-        for (u32 i = 0; i < 8; i++) {
-            const cContextInstHm* pInst = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
-            if (pInst != nullptr && !static_cast<sAreaExt*>(sArea::getInstance())->isLobby(cContextInterface::getStageNo(pInst, nullptr))) {
-                return false;
-            }
-        }
-        return true;
-    }
-    aStage* t0 = static_cast<aStage*>(sArea::getInstance()->getArea(2));
-    if (t0 != nullptr && t0->isBase()) {
-        for (u32 i = 0; i < 8; i++) {
-            const cContextInstHm* pInst = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
-            if (pInst != nullptr && cContextInterface::getStageNo(pInst, nullptr) != sGame::getInstance()->mStageNo) {
-                return false;
-            }
-        }
-        return true;
-    }
-    return false;
-}
-
-__attribute__((weak)) bool nSessionManager::cNetSessionManager::isEnableLeaderChange() {
-    DDON_STUB("nSessionManager::cNetSessionManager::isEnableLeaderChange")
-    return {};
-}
-
-bool nSessionManager::cNetSessionManager::isEnableReady(bool withPawn, bool pawnOnly) {
-    if (sSoundManager::getInstance()->getBattleState() == sBattleState::SYS_STATE_BATTLE) {
-        return false;
-    }
-    if (sArea::getInstance()->getArea(2) != nullptr && static_cast<aStage*>(sArea::getInstance()->getArea(2))->mGuardData.mJmpStatus != 0) {
-        return false;
-    }
-    if (sQuestManagerExt::getInstance()->getPRTMgr()->getReady()) {
-        return false;
-    }
-    if (!pawnOnly) {
-        uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
-        if (pPl == nullptr) {
-            return false;
-        }
-        if (!pPl->isCanSetEmotion()) {
-            return false;
-        }
-    }
-    if (withPawn && !static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
-        for (s32 i = 0; i < 8u; i++) {
-            const cContextInstHm* pContext = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
-            if (cContextInterface::isPawnOwner(pContext)) {
-                uHuman* pPawn = sPlayerManager::getInstance()->getPlayer(pContext);
-                if (pPawn == nullptr || !pPawn->isEnable() || !pPawn->isCanSetEmotion()) {
-                    return false;
-                }
-            }
-        }
-    }
-    return true;
-}
-
-void nSessionManager::cNetSessionManager::setReadyAction(bool withPawn) {
-    ::sFlag::getInstance()->setFlag(4u, 14u, true, true, false);
-    if (::sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
-        if (::sPlayerManager::getInstance()->getMyPlayer()->isCanSetEmotion()) {
-            ::sPlayerManager::getInstance()->getMyPlayer()->requestHumanHighPriorityAction(373u);
-        }
-    }
-    if (withPawn) {
-        for (unsigned int i0_3 = 0; i0_3 != 8; i0_3 += 1u) {
-            cContextInstHm* t0 = ::sContextManager::getInstance()->getContextPartyPlayerIndex(i0_3, true);
-            if (::cContextInterface::isPawnOwner(t0)) {
-                uHuman* t1 = ::sPlayerManager::getInstance()->getPlayer(t0);
-                if (t1 != nullptr) {
-                    if (t1->isEnable()) {
-                        if (t1->isCanSetEmotion()) {
-                            t1->requestHumanHighPriorityAction(373u);
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-bool nSessionManager::cNetSessionManager::isSetReadyAction() {
-    if ((::sPlayerManager::getInstance()->getMyPlayer() != nullptr) && (::nHumanActUtility::getActionNo(*::sPlayerManager::getInstance()->getMyPlayer()) == 373)) {
-        return true;
-    }
-    return false;
-}
-
-void nSessionManager::cNetSessionManager::endReadyAction() {
-    ::sFlag::getInstance()->setFlag(4u, 14u, false, true, false);
-    uPlayer* t0 = ::sPlayerManager::getInstance()->getMyPlayer();
-    if (t0 != nullptr) {
-        if (t0->getActMgrPtr() != nullptr) {
-            if (t0->getActMgrPtr()->getActionNo() == 373) {
-                t0->getActionRequestPtr()->mRequestActionReq = 374;
-            }
-        }
-    }
-    for (unsigned int i0_11 = 0; i0_11 != 8; i0_11 += 1u) {
-        cContextInstHm* t1 = ::sContextManager::getInstance()->getContextPartyPlayerIndex(i0_11, true);
-        if (::cContextInterface::isPawnOwner(t1)) {
-            uHuman* t2 = ::sPlayerManager::getInstance()->getPlayer(t1);
-            if (t2 != nullptr) {
-                if (t2->isEnable()) {
-                    if (t2->getActMgrPtr() != nullptr) {
-                        if (t2->getActMgrPtr()->getActionNo() == 373) {
-                            t2->getActionRequestPtr()->mRequestActionReq = 374;
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-void nSessionManager::cNetSessionManager::clearPartyReqInfo(s32 index) {
-    mPartyReqInfo[index].m_LeaderBaseInfo.m_unCharacterID = 0;
-    if (mPartyReqInfo[index].m_MemberList.mLength != 0) {
-        u32 v0_0 = mPartyReqInfo[index].m_MemberList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mPartyReqInfo[index].m_MemberList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mPartyReqInfo[index].m_MemberList.mpArray[i0_3];
-                v1_0 = mPartyReqInfo[index].m_MemberList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mPartyReqInfo[index].m_MemberList.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mPartyReqInfo[index].m_MemberList.mpArray));
-    }
-    mPartyReqInfo[index].m_MemberList.mpArray = nullptr;
-    mPartyReqInfo[index].m_MemberList.mBufsiz = 0;
-    mPartyReqInfo[index].m_MemberList.mLength = 0;
-}
-
-__attribute__((weak)) bool nSessionManager::cNetSessionManager::setPartyReqInfo(const CDataPartyListInfo& info) {
-    DDON_STUB("nSessionManager::cNetSessionManager::setPartyReqInfo")
-    return {};
-}
-
-__attribute__((weak)) s32 nSessionManager::cNetSessionManager::getPartySpaceNum() {
-    DDON_STUB("nSessionManager::cNetSessionManager::getPartySpaceNum")
-    return {};
-}
-
-bool nSessionManager::cNetSessionManager::isNowPartyReq() {
-    for (s32 i = 0; i < getPartyMemberMaxNum(); i++) {
-        if (mPartyReqInfo[i].m_LeaderBaseInfo.m_unCharacterID != 0) {
-            return true;
-        }
-    }
-    return false;
-}
-
-CPartyMember* nSessionManager::cNetSessionManager::getInvitedLeaderInfo() {
-    cNetGameServer* v0_4 = static_cast<sNetworkExt*>(::sNetwork::mpInstance)->getGameServer();
-    u32 v0_1 = v0_4->mInvitePartyListInfo.m_MemberList.size();
-    MtObject* v2_0;
-    if (v0_1 == 0) {
-        v2_0 = nullptr;
-    } else {
-        MtObject* * v0_2 = v0_4->mInvitePartyListInfo.m_MemberList.mpArray;
-        for (u32 i = 0;;) {
-            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_2[i]) + 125)) == 0) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[i]) + 24)) == v0_4->mInvitePartyListInfo.m_LeaderBaseInfo.m_unCharacterID) {
-                    v2_0 = v0_2[i];
-                    break;
-                }
-            }
-            if ((i + 1u) < v0_1) {
-                i = i + 1u;
-            } else {
-                v2_0 = nullptr;
-                break;
-            }
-        }
-    }
-    return static_cast<CPartyMember*>(v2_0);
-}
-
 void nSessionManager::cNetSessionManager::sendChatLobby(MT_CTSTR str, nChatMsgType::E_CHAT_MSG_TYPE type) {
     if (static_cast<unsigned int>(type) <= 1) {
         static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->sendChatMessage(static_cast<u32>(type), str, 0u);
@@ -1565,201 +1504,35 @@ void nSessionManager::cNetSessionManager::sendChatEntryBoard(MT_CTSTR str) {
     static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->sendChatMessage(8u, str, 0u);
 }
 
-void nSessionManager::cNetSessionManager::moveSessionManager() {
-    // Approximate from the ELF
-    nNet::cProgress* v0_9 = mpExeProgress;
-    bool v0_0;
-    bool v5_0;
-    nNet::cProgress* v7_7;
-    if (v0_9->getState() == ::nNet::STATE_DEAD) {
-        nNet::cProgress* t0 = v0_9->mpNext;
-        if (t0 != nullptr) {
-            v0_9->mpNext = nullptr;
-            mpExeProgress = t0;
-        }
-        goto region_38e34b;
-    } else {
-        if (static_cast<unsigned char>(v0_9->getCommand()) != 0) {
-            if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) == 0x90000) {
-                v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->finalLobbyFlow(*v0_9);
-            } else {
-                if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x30000) {
-                    v7_7 = v0_9;
-                    goto region_38e343;
-                }
-                v5_0 = joinLobbyFlow(*v0_9);
-            }
-            goto region_38e2a4;
-        } else {
-            if ((v0_9->getCommand() & -65536) <= 589823) {
-                if ((v0_9->getCommand() & -65536) <= 458751) {
-                    if ((v0_9->getCommand() & -65536) <= 0x1FFFF) {
-                        if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x10000) {
-                            v7_7 = v0_9;
-                            goto region_38e343;
-                        } else {
-                            v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->createFlow(*v0_9);
-                            goto region_38e2a4;
-                        }
-                    } else {
-                        if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x20000) {
-                            if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) == 0x30000) {
-                                v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->joinFlow(*v0_9);
-                                goto region_38e2a4;
-                            } else {
-                                if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x40000) {
-                                    v7_7 = v0_9;
-                                    goto region_38e343;
-                                } else {
-                                    switch (v0_9->getState()) {
-                                        case ::nNet::STATE_INIT:
-                                        {
-                                            if (v0_9->mFlag) {
-                                                v0_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->entryPlay();
-                                            } else {
-                                                v0_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->entryCancelPlay();
-                                            }
-                                            break;
-                                        }
-                                        case ::nNet::STATE_WAIT:
-                                        {
-                                            if (!v0_9->getCancelFlag()) {
-                                                goto region_38e34b;
-                                            } else {
-                                                v0_9->mState = ::nNet::STATE_ERROR;
-                                                goto region_38e34b;
-                                            }
-                                            break;
-                                        }
-                                        case ::nNet::STATE_SUCCESS:
-                                        {
-                                            goto region_38e388;
-                                        }
-                                        case ::nNet::STATE_ERROR:
-                                        {
-                                            goto region_38e39b;
-                                        }
-                                        default:
-                                        {
-                                            goto region_38e335;
-                                        }
-                                    }
-                                }
-                            }
-                        } else {
-                            switch (v0_9->getState()) {
-                                case ::nNet::STATE_INIT:
-                                {
-                                    if (!static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->searchParty()) {
-                                        goto region_38e3e9;
-                                    } else {
-                                        v0_9->mState = ::nNet::STATE_WAIT;
-                                        goto region_38e34b;
-                                    }
-                                    break;
-                                }
-                                case ::nNet::STATE_RETRY:
-                                {
-                                    if (!static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->searchParty()) {
-                                        goto region_38e3e9;
-                                    } else {
-                                        v0_9->mState = ::nNet::STATE_WAIT;
-                                        goto region_38e34b;
-                                    }
-                                    break;
-                                }
-                                case ::nNet::STATE_WAIT:
-                                {
-                                    if (!v0_9->getCancelFlag()) {
-                                        goto region_38e34b;
-                                    } else {
-                                        v0_9->mState = ::nNet::STATE_ERROR;
-                                        goto region_38e34b;
-                                    }
-                                    break;
-                                }
-                                case ::nNet::STATE_SUCCESS:
-                                {
-                                    goto region_38e388;
-                                }
-                                case ::nNet::STATE_ERROR:
-                                {
-                                    goto region_38e39b;
-                                }
-                                default:
-                                {
-                                    goto region_38e335;
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x70000) {
-                        v7_7 = v0_9;
-                        goto region_38e343;
-                    } else {
-                        v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->startFlow(*v0_9);
-                        goto region_38e2a4;
-                    }
-                }
-            } else {
-                if ((static_cast<unsigned int>(v0_9->mCommand) & 0xFFFF0000u) != 0x90000) {
-                    v7_7 = v0_9;
-                    goto region_38e343;
-                } else {
-                    v5_0 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getSessionManager()->finalFlow(*v0_9);
-                    goto region_38e2a4;
-                }
-            }
-        }
-    }
-    if (!v0_0) {
-        goto region_38e3e9;
-    } else {
-        v0_9->mState = ::nNet::STATE_WAIT;
-        goto region_38e34b;
-    }
-    region_38e39b:;
-    v0_9->mResult.error();
-    v0_9->mState = ::nNet::STATE_END;
-    goto region_38e34b;
-    region_38e388:;
-    v0_9->mResult.success();
-    v0_9->mState = ::nNet::STATE_END;
-    goto region_38e34b;
-    region_38e3e9:;
-    v0_9->mState = ::nNet::STATE_ERROR;
-    v0_9->mResult.mError.mNative = 0;
-    v0_9->mResult.mError.mCause = 0;
-    v0_9->mResult.mError.mNo = 0;
-    goto region_38e34b;
-    region_38e335:;
-    if (v0_9->getWaitFlag()) {
-        goto region_38e34b;
-    } else {
-        goto region_38e33c;
-    }
-    region_38e2a4:;
-    if (!v5_0) {
-        goto region_38e34b;
-    }
-    region_38e33c:;
-    v7_7 = mpExeProgress;
-    region_38e343:;
-    v7_7->mState = ::nNet::STATE_DEAD;
-    region_38e34b:;
-    mSesMngProgress[0].mWaitFlag = false;
-    mSesMngProgress[1].mWaitFlag = false;
-    mSesMngProgress[2].mWaitFlag = false;
-    mSesMngProgress[3].mWaitFlag = false;
-    mSesMngProgress[4].mWaitFlag = false;
-    mSesMngProgress[5].mWaitFlag = false;
-    mSesMngProgress[6].mWaitFlag = false;
-    mSesMngProgress[7].mWaitFlag = false;
-}
-
 void nSessionManager::cNetSessionManager::createGameSessionRequest() {
     requestSessionCommand(static_cast<const nNet::cProgress::CMD>(65536), static_cast<const nNet::cProgress::CTRL_IDX>(0), false, 0u);
+}
+
+void nSessionManager::cNetSessionManager::requestSessionCommand(const nNet::cProgress::CMD cmd, const nNet::cProgress::CTRL_IDX ctrlIdx, const bool flag, const u32 value) {
+    if ((cmd & nNet::cProgress::CMD_ORDER_MASK) == nNet::cProgress::CMD_ORDER_FINAL) {
+        if (isSameCommandContinue(cmd)) {
+            return;
+        }
+    }
+    for (u32 i = 0; i < 8; i++) {
+        nNet::cProgress* pProg = &mSesMngProgress[i];
+        if (pProg->mCtrlIdx == ctrlIdx) {
+            pProg->setCtrlIdx(nNet::cProgress::CTRL_IDX_NONE);
+        }
+    }
+    nNet::cProgress* pLastProg = getSessionManager_ProgLast();
+    nNet::cProgress* pReqProg = getSessionManager_ProgEmpty();
+    if (pReqProg == nullptr) {
+        return;
+    }
+    pReqProg->reset();
+    pReqProg->setCommand(cmd);
+    pReqProg->setCtrlIdx(ctrlIdx);
+    pReqProg->setState(nNet::STATE_INIT);
+    pReqProg->mResult.init();
+    pReqProg->mFlag = flag;
+    pReqProg->setValue(value);
+    pLastProg->mpNext = pReqProg;
 }
 
 void nSessionManager::cNetSessionManager::searchGameSessionRequest() {
@@ -1778,22 +1551,8 @@ void nSessionManager::cNetSessionManager::startGameSessionRequest(u32 value) {
     requestSessionCommand(::nNet::cProgress::CMD_START_GAME, ::nNet::cProgress::CTRL_IDX_START_SESSION, false, value);
 }
 
-void nSessionManager::cNetSessionManager::finalGameSessionRequest(bool noAreaJump) {
-    requestSessionCommand(::nNet::cProgress::CMD_FINAL_GAME, ::nNet::cProgress::CTRL_IDX_FINAL_SESSION_GAME, noAreaJump, 0u);
-}
-
 void nSessionManager::cNetSessionManager::finalLobbySessionRequest() {
     requestSessionCommand(static_cast<const nNet::cProgress::CMD>(589825), static_cast<const nNet::cProgress::CTRL_IDX>(10), false, 0u);
-}
-
-void nSessionManager::cNetSessionManager::finalAllSessionRequest() {
-    requestSessionCommand(::nNet::cProgress::CMD_FINAL_GAME, ::nNet::cProgress::CTRL_IDX_FINAL_SESSION_GAME, false, 0u);
-    requestSessionCommand(::nNet::cProgress::CMD_FINAL_LOBBY, ::nNet::cProgress::CTRL_IDX_FINAL_LOBBY, false, 0u);
-}
-
-__attribute__((weak)) void nSessionManager::cNetSessionManager::abortSessionCommand(const nNet::cProgress::CTRL_IDX ctrlIdx) {
-    DDON_STUB("nSessionManager::cNetSessionManager::abortSessionCommand")
-    /* stub */
 }
 
 void nSessionManager::cNetSessionManager::abortAllSessionCommand() {
@@ -1824,43 +1583,199 @@ void nSessionManager::cNetSessionManager::abortAllSessionCommand() {
 }
 
 void nSessionManager::cNetSessionManager::waitSessionManager(const nNet::cProgress::CTRL_IDX ctrlIdx, nNet::cResult& result) {
-    // Approximate from the ELF
-    unsigned int i0_0 = 0;
-    for (nNet::cProgress::CTRL_IDX* v0_1 = &mSesMngProgress[0].mCtrlIdx; i0_0 <= 7u; i0_0 = i0_0 + 1u, v0_1 += 18) {
-        if ((*v0_1) == ctrlIdx) {
-            mSesMngProgress[i0_0].mWaitFlag = true;
-            if ((static_cast<unsigned int>(mSesMngProgress[i0_0].mState) & 0xFFFFFFFEu) == 6) {
-                result = mSesMngProgress[i0_0].mResult;
+    nNet::cProgress* pProg = getSessionManager_ProgCtrlIdx(ctrlIdx);
+    if (pProg != nullptr) {
+        pProg->setWaitFlag(true);
+        switch (pProg->getState()) {
+            case nNet::STATE_END:
+            case nNet::STATE_DEAD:
+                result = pProg->mResult;
+                break;
+            default:
+                break;
+        }
+    } else {
+        result.abort();
+    }
+}
+
+bool nSessionManager::cNetSessionManager::isPartyLeader(u32 characterId) {
+    return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == characterId;
+}
+
+bool nSessionManager::cNetSessionManager::isGameSessionMySelf(s32 memberIndex) {
+    return static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mSelfMemberIndex == memberIndex;
+}
+
+u32 nSessionManager::cNetSessionManager::getPartyMemberCharId(s32 memberIndex) {
+    u32 v0_3 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.mLength;
+    unsigned int v2_0;
+    if (static_cast<int>(v0_3) <= 0) {
+        v2_0 = 0;
+    } else {
+        MtObject* * v0_1 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.mpArray;
+        for (int i0_2 = 0;;) {
+            cPartyMemberInfo* pInfo = static_cast<cPartyMemberInfo*>(v0_1[i0_2]);
+            if (pInfo->m_nMemberIndex != static_cast<unsigned char>(memberIndex)) {
+                if ((i0_2 + 1) < static_cast<int>(v0_3)) {
+                    i0_2 = i0_2 + 1;
+                } else {
+                    break;
+                }
+            } else {
+                if (pInfo == nullptr) {
+                    v2_0 = 0;
+                } else {
+                    v2_0 = pInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+                }
+                return v2_0;
             }
-            return;
         }
+        v2_0 = 0;
     }
-    result.abort();
+    return v2_0;
 }
 
-bool nSessionManager::cNetSessionManager::checkSessionCommandRequest(s32 session_id, u32 order) {
-    for (u32 i = 0; i < 8; i++) {
-        nNet::cProgress* pProg = &mSesMngProgress[i];
-        if (pProg->getState() == nNet::STATE_DEAD) {
-            continue;
-        }
-        if (session_id < 0) {
-            return true;
-        }
-        if (getSessionIdFromCommand(pProg->getCommand()) == session_id && (order == nNet::cProgress::CMD_ORDER_NONE || (pProg->getCommand() & nNet::cProgress::CMD_ORDER_MASK) == order)) {
-            return true;
-        }
+s32 nSessionManager::cNetSessionManager::getGameSessionPawnMemberNum(bool isBeforeJoinMember) {
+    s32 num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyPawnMemberNum(nParty::JOIN_STATE_NONE);
+    if (isBeforeJoinMember) {
+        num += static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyInviteJoinPawnMemberNum();
     }
-    return false;
+    return num;
 }
 
-__attribute__((weak)) void nSessionManager::cNetSessionManager::requestSessionCommand(const nNet::cProgress::CMD cmd, const nNet::cProgress::CTRL_IDX ctrlIdx, const bool flag, const u32 value) {
-    DDON_STUB("nSessionManager::cNetSessionManager::requestSessionCommand")
+bool nSessionManager::cNetSessionManager::isPartyReqOk(s32 partyListIndex, bool onlyOne, bool large) {
+    if (static_cast<unsigned int>(partyListIndex) < static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyListInfoVec.mLength) {
+        if (onlyOne && (static_cast<CDataClientPartyListInfo*>(static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyListInfoVec.mpArray[partyListIndex])->m_MemberList.mLength != 1)) {
+            return false;
+        }
+        return true;
+    } else {
+        return false;
+    }
+}
+
+__attribute__((weak)) bool nSessionManager::cNetSessionManager::setPartyReqInfo(const CDataPartyListInfo& info) {
+    DDON_STUB("nSessionManager::cNetSessionManager::setPartyReqInfo")
+    return {};
+}
+
+__attribute__((weak)) void nSessionManager::cNetSessionManager::sendInvite(const CDataPartyListInfo& info) {
+    DDON_STUB("nSessionManager::cNetSessionManager::sendInvite")
     /* stub */
 }
 
-MtObject* nSessionManager::cNetSessionManager::MyDTI::newInstance() const {
-    return new (16u) ::nSessionManager::cNetSessionManager;
+void nSessionManager::cNetSessionManager::sendInviteCancel(u32 serverNo, u32 partyID) {
+    if (partyID == 0xFFFFFFFFu) {
+        return;
+    }
+    static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->cancelInviteParty(serverNo, partyID);
+}
+
+void nSessionManager::cNetSessionManager::sendInviteCancelAll() {
+    unsigned int i3_10;
+    if (getPartyMemberMaxNum() <= 0) {
+        i3_10 = 0;
+    } else {
+        s32 v0_0 = getPartyMemberMaxNum();
+        s32 i = 0;
+        u32* v0_8 = &mPartyReqInfo[0].m_unServerId;
+        s32 v1_0;
+        for (;;) {
+            if (v0_8[16] == 0) {
+                v1_0 = v0_0;
+            } else {
+                if (v0_8[1] == 0xFFFFFFFFu) {
+                    v1_0 = v0_0;
+                } else {
+                    static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->cancelInviteParty(*v0_8, v0_8[1]);
+                    v1_0 = getPartyMemberMaxNum();
+                }
+            }
+            if ((i + 1) < v1_0) {
+                v0_0 = v1_0;
+                i += 1;
+                v0_8 += 28;
+            } else {
+                break;
+            }
+        }
+        i3_10 = 0;
+    }
+    u32 v4_0;
+    unsigned int i4_7;
+    u32 v5_0;
+    for (;;) {
+        mPartyReqInfo[i3_10].m_LeaderBaseInfo.m_unCharacterID = 0;
+        if (mPartyReqInfo[i3_10].m_MemberList.mLength != 0) {
+            v4_0 = mPartyReqInfo[i3_10].m_MemberList.mLength;
+            i4_7 = 0;
+            for (;;) {
+                if (mPartyReqInfo[i3_10].m_MemberList.mpArray[i4_7] == nullptr) {
+                    v5_0 = v4_0;
+                } else {
+                    delete mPartyReqInfo[i3_10].m_MemberList.mpArray[i4_7];
+                    v5_0 = mPartyReqInfo[i3_10].m_MemberList.mLength;
+                }
+                if ((i4_7 + 1u) < v5_0) {
+                    v4_0 = v5_0;
+                    i4_7 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (mPartyReqInfo[i3_10].m_MemberList.mpArray != nullptr) {
+            ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mPartyReqInfo[i3_10].m_MemberList.mpArray));
+        }
+        mPartyReqInfo[i3_10].m_MemberList.mpArray = nullptr;
+        mPartyReqInfo[i3_10].m_MemberList.mBufsiz = 0;
+        mPartyReqInfo[i3_10].m_MemberList.mLength = 0;
+        if ((i3_10 + 1u) != 8) {
+            i3_10 = i3_10 + 1u;
+        } else {
+            break;
+        }
+    }
+}
+
+void nSessionManager::cNetSessionManager::sendInviteDecline(u32 characterID) {
+    static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->refuseInviteParty();
+}
+
+void nSessionManager::cNetSessionManager::sendRpc(s32 sessionId, u8* data_ptr, u32 data_size, s32 sendMemberType, u32 characterId, u32 protocol) {
+    if (sessionId == 2) {
+        static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->sendLobbyMessage(1, sendMemberType, characterId, data_ptr, data_size);
+    } else {
+        if (sessionId == 0) {
+            static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->sendBinary(sendMemberType, characterId, data_ptr, data_size);
+        }
+    }
+}
+
+void nSessionManager::cLobbyDataMessage::serialize(BitWriter& w) const {
+    w.writeS32(0);
+    w.writeS32(static_cast<s32>(mMsgType));
+}
+
+void nSessionManager::cLobbyDataMessage::deserialize(BitReader& r) {
+    if (r.readS32() == 0) {
+        mMsgType = static_cast<nSessionManager::cLobbyDataMessage::LOBBY_MSG_TYPE>(r.readS32());
+    } else {
+        mMsgType = LOBBY_MSG_TYPE_RPC;
+    }
+}
+
+const MtDTI& nSessionManager::MyListener::getDTI() const {
+    return nSessionManager::MyListener::DTI;
+}
+
+const MtDTI& nSessionManager::cNetSessionManager::getDTI() const {
+    return nSessionManager::cNetSessionManager::DTI;
+}
+
+const MtDTI& nSessionManager::cLobbyDataMessage::getDTI() const {
+    return nSessionManager::cLobbyDataMessage::DTI;
 }
 
 inline nSessionManager::cNetSessionManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

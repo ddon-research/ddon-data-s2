@@ -627,6 +627,19 @@ inline sOmManager::cClanEmblemTextureCtrl::cClanEmblemTextureCtrl() {
 #include "sPlayerManager.h"
 
 #include <string.h>
+inline void sOmManager::decWarpArcLoader() {
+    u32 num = mWarpArcLoader.length();
+    for (u32 cnt = 0; cnt < num; cnt++) {
+        cOmArcLoader* pload = mWarpArcLoader[cnt];
+        if (pload != nullptr) {
+            u32 ref_cnt = pload->getRefCnt();
+            for (u32 j = 0; j < ref_cnt; j++) {
+                pload->decRefCnt();
+            }
+        }
+    }
+}
+
 inline s32 sOmManager::findLoader(s32 omID) {
     for (u32 i = 0; i < mArcLoader.length(); i++) {
         cOmArcLoader* pload = mArcLoader[i];
@@ -812,6 +825,11 @@ inline void sOmManager::cOmArcLoader::decRefCnt() {
     mRefCnt--;
 }
 
+inline bool sOmManager::cOmArcLoader::isFailed() const {
+    // unproven
+    return mRnoArc == RNO_FAILED;
+}
+
 inline void* sOmManager::cOmArcLoader::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sOmManager::cOmArcLoader::DTI)->memAlloc(sz, align, ::sOmManager::cOmArcLoader::DTI.getID());
 }
@@ -821,6 +839,11 @@ inline void sOmManager::cOmArcLoader::reqLoad(s32 omID, f32 len, u32 prio) {
     mRnoArc = RNO_INIT;
     mLoadLength = len;
     mLoadPrio = prio;
+}
+
+inline MtAllocator* sOmManager::cWarpData::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(sOmManager::cWarpData::DTI);
 }
 
 inline MtAllocator* sOmManager::getAllocator() {

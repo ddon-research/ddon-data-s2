@@ -62,8 +62,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sAIPawnSys::getDTI() const {
-    return sAIPawnSys::DTI;
+inline sAIPawnSys::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sAIPawnSys::MyDTI sAIPawnSys::DTI("sAIPawnSys", &::cSystem::DTI, 144ul, 0u, 0u);
+
+sAIPawnSys* sAIPawnSys::mpInstance;
+
+MtObject* sAIPawnSys::MyDTI::newInstance() const {
+    return new (16u) sAIPawnSys;
 }
 
 void* sAIPawnSys::operator new(size_t sz, u32 align) {
@@ -99,6 +105,13 @@ sAIPawnSys::~sAIPawnSys() {
     }
 }
 
+void sAIPawnSys::reset() {
+    mpPawnWarpEpv.releasePtr();
+    mpAIPawnSkillParamTbl.releasePtr();
+    mpAIPawnParam.releasePtr();
+    mpAIPawnOrderRes.releasePtr();
+}
+
 void sAIPawnSys::move() {
     mAIPawnRotateNo = mAIPawnRotateNo % 3u + 1u;
     mAIPawnRotateFourceUpdate = sMain::getInstance()->mDeltaTime >= 3.0f;
@@ -118,11 +131,27 @@ void sAIPawnSys::move() {
     }
 }
 
-void sAIPawnSys::reset() {
-    mpPawnWarpEpv.releasePtr();
-    mpAIPawnSkillParamTbl.releasePtr();
-    mpAIPawnParam.releasePtr();
-    mpAIPawnOrderRes.releasePtr();
+void sAIPawnSys::updatePawnOrder() {
+    if (mAIPawnOrderTargetTime > 0.0f) {
+        mAIPawnOrderTargetTime -= sMain::getInstance()->mDeltaTime;
+    }
+    if (mAIPawnOrderTargetTime <= 0.0f) {
+        mpPawnOrderTarget = nullptr;
+    }
+    if (mNetMsgNgTimer > 0.0f) {
+        mNetMsgNgTimer -= sMain::getInstance()->mDeltaTime;
+    }
+    u32 cur = 0;
+    uHuman* p_pawn = sPlayerManager::getInstance()->getMyPawn(cur, 0);
+    while (p_pawn != nullptr) {
+        cpPawnThink* p_comp_think = p_pawn->getPawnThinkPtr();
+        if (p_comp_think != nullptr) {
+            p_comp_think->reqPawnOrder(mReqPawnOrder);
+            p_comp_think->reqPawnOrderTarget(mpPawnOrderTarget);
+        }
+        p_pawn = sPlayerManager::getInstance()->getMyPawn(cur, 0);
+    }
+    mReqPawnOrder.fill(0);
 }
 
 void sAIPawnSys::initGame() {
@@ -281,233 +310,6 @@ void sAIPawnSys::clear() {
     clearPawnOrder();
 }
 
-void sAIPawnSys::getAIPawnRotateNo(u32* pDst) {
-    if (pDst != nullptr) {
-        releaseAIPawnRotateNo(pDst);
-        lock();
-        u32 min_idx = 1;
-        for (u32 i = 2; i < 4; i++) {
-            if (mAIPawnRotateTbl[i] < mAIPawnRotateTbl[min_idx]) {
-                min_idx = i;
-            }
-        }
-        mAIPawnRotateTbl[min_idx]++;
-        unlock();
-        *pDst = min_idx;
-    }
-}
-
-bool sAIPawnSys::isAIPawnRotateEnable(u32 no) const {
-    if ((no - 1u) <= 2u) {
-        if (!mAIPawnRotateFourceUpdate) {
-            return mAIPawnRotateNo == no;
-        }
-    }
-    return true;
-}
-
-void sAIPawnSys::releaseAIPawnRotateNo(u32* pDst) {
-    if (pDst == nullptr) {
-        return;
-    }
-    u32 t0 = *pDst;
-    if ((t0 - 1u) > 2u) {
-        *pDst = 0;
-    } else {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-            }
-        }
-        if (mAIPawnRotateTbl.elems[(t0 <= 3u) ? t0 : 0u] != 0) {
-            mAIPawnRotateTbl.elems[(t0 <= 3u) ? t0 : 0u] = mAIPawnRotateTbl.elems[(t0 <= 3u) ? t0 : 0u] - 1u;
-        }
-        *pDst = 0;
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void sAIPawnSys::updatePawnOrder() {
-    DDON_STUB("sAIPawnSys::updatePawnOrder")
-    /* stub */
-}
-
-u32 sAIPawnSys::getPawnOrderNum() const {
-    if (mpAIPawnOrderRes.mpPtr != nullptr) {
-        return mpAIPawnOrderRes.mpPtr->getDataNum();
-    } else {
-        return 0;
-    }
-}
-
-cAIPawnOrderParam* sAIPawnSys::getPawnOrderFormId(u32 id) {
-    rAIPawnOrder* p_ptr = mpAIPawnOrderRes.mpPtr;
-    cAIPawnOrderParam* v1_0;
-    if (p_ptr == nullptr) {
-        v1_0 = nullptr;
-    } else {
-        u32 num = p_ptr->getDataNum();
-        if (num == 0) {
-            v1_0 = nullptr;
-        } else {
-            for (unsigned int i0_2 = 0;;) {
-                cAIPawnOrderParam* p_prm = p_ptr->getData(i0_2);
-                if (p_prm->mID == id) {
-                    v1_0 = p_prm;
-                    break;
-                } else {
-                    if ((i0_2 + 1u) < num) {
-                        i0_2 += 1u;
-                    } else {
-                        v1_0 = nullptr;
-                        break;
-                    }
-                }
-            }
-        }
-    }
-    return v1_0;
-}
-
-uDDOModel* sAIPawnSys::getPawnOrderTarget() {
-    return mpPawnOrderTarget;
-}
-
-void sAIPawnSys::reqPawnOrder(u32 order) {
-    // Approximate from the ELF
-    rAIPawnOrder* v0_10 = mpAIPawnOrderRes.mpPtr;
-    if (v0_10 != nullptr) {
-        u32 v0_11 = v0_10->getDataNum();
-        if (v0_11 != 0) {
-            for (unsigned int i0_12 = 0;;) {
-                cAIPawnOrderParam* t0 = v0_10->getData(i0_12);
-                if (t0->mID == order) {
-                    if (t0 != nullptr) {
-                        u32 t1 = t0->mOrderGroup;
-                        if (t1 <= 2u) {
-                            if (t0->mOrderType == 2) {
-                                mIsDispPawnTargetUi = false;
-                                if ((t0->mOrderAttrFlag & 0x780000u) == 0) {
-                                    mIsDispPawnTargetUi = true;
-                                }
-                                mpPawnOrderTarget = calcPawnOrderTarget();
-                                mAIPawnOrderTargetTime = t0->mEnableFrame;
-                            }
-                            mReqPawnOrder.elems[t1] = order;
-                            sendPawnOrder(order);
-                        }
-                    }
-                    return;
-                } else {
-                    if ((i0_12 + 1u) < v0_11) {
-                        i0_12 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) uDDOModel* sAIPawnSys::calcPawnOrderTarget() {
-    DDON_STUB("sAIPawnSys::calcPawnOrderTarget")
-    return nullptr;
-}
-
-void sAIPawnSys::receivePawnOrder(u32 party_index, u32 order) {
-    for (u32 i = 0; i < 8; i++) {
-        const cContextInstHm* pContextHm = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
-        if (pContextHm == nullptr) {
-            continue;
-        }
-        if (cContextInterface::getPlCharacterId(pContextHm) != party_index) {
-            continue;
-        }
-        if (cContextInterface::getStageNo(pContextHm, nullptr) != sGame::getInstance()->mStageNo) {
-            continue;
-        }
-        MtString full_name;
-        cGUIUtility::makeCharName(full_name, nGUIExt::NAME_TYPE_FULL_FULL, cContextInterface::getFirstName(pContextHm), cContextInterface::getLastName(pContextHm), nullptr);
-        sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 223), 20, nullptr, true, full_name, nullptr, 0, order, 0, 0, nullptr, nullptr, nullptr, 0);
-    }
-}
-
-void sAIPawnSys::sendPawnOrder(u32 order) {
-    if (mNetMsgNgTimer > 0.0f) {
-    } else {
-        rAIPawnOrder* v0_11 = mpAIPawnOrderRes.mpPtr;
-        if (v0_11 != nullptr) {
-            u32 v0_10 = v0_11->getDataNum();
-            if (v0_10 != 0) {
-                for (unsigned int i0_3 = 0;;) {
-                    cAIPawnOrderParam* t0 = v0_11->getData(i0_3);
-                    if (t0->mID != order) {
-                        if ((i0_3 + 1u) < v0_10) {
-                            i0_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        if (t0 != nullptr) {
-                            if (sPlayerManager::getInstance()->mpMyPlayer != nullptr) {
-                                mNetMsgPawnPartyIndex = cContextInterface::getPlCharacterId(sContextManager::getInstance()->getContextMyPlayer());
-                                mNetMsgPawnOrder = order;
-                                sGame::getInstance()->sendPawnOrder();
-                                mNetMsgPawnPartyIndex = 0xFFFFFFFF;
-                                mNetMsgPawnOrder = 0xFFFFFFFF;
-                                mNetMsgNgTimer = 60.0f;
-                            }
-                        }
-                        return;
-                    }
-                }
-            }
-        }
-    }
-}
-
-void sAIPawnSys::setPawnOwnerTarget(uDDOModel* pOwner, uDDOModel* pTarget) {
-    if (pOwner == nullptr) {
-        return;
-    }
-    if (!pOwner->isMaster()) {
-        return;
-    }
-    if (!pOwner->mIsPlayer) {
-        return;
-    }
-    if (pTarget == mpPawnOwnerTarget) {
-        return;
-    }
-    if (pTarget != nullptr) {
-        if (pTarget->mGpCategoy == 2) {
-            mpPawnOwnerTargetOld = mpPawnOwnerTarget;
-            mpPawnOwnerTarget = pTarget;
-        }
-    } else {
-        mpPawnOwnerTargetOld = mpPawnOwnerTarget;
-        mpPawnOwnerTarget = pTarget;
-    }
-}
-
-uDDOModel* sAIPawnSys::getPawnOwnerTarget() {
-    return mpPawnOwnerTarget;
-}
-
-uDDOModel* sAIPawnSys::getPawnOwnerTargetOld() {
-    return mpPawnOwnerTargetOld;
-}
-
-__attribute__((weak)) bool sAIPawnSys::isPawnGroupThinkEnableAct(uCharacter& chara, u32 groupThinkID) {
-    DDON_STUB("sAIPawnSys::isPawnGroupThinkEnableAct")
-    return {};
-}
-
 void sAIPawnSys::createPawnWarpEpv(uHuman* pModel, const MtVector3& ofsPos) {
     rEffectProvider* p_res_epv = mpPawnWarpEpv.mpPtr;
     if (p_res_epv != nullptr) {
@@ -521,43 +323,6 @@ void sAIPawnSys::createPawnWarpEpv(uHuman* pModel, const MtVector3& ofsPos) {
         param.setScale(scale);
         static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(p_res_epv, 0, 10, param, nullptr);
     }
-}
-
-cAIPawnSkillParamNode* sAIPawnSys::findAIPawnSkillParamNode(s32 job, s32 actNo) {
-    rAIPawnSkillParamTbl* p_aps_res = mpAIPawnSkillParamTbl.mpPtr;
-    cAIPawnSkillParamNode* v2_10;
-    if (p_aps_res == nullptr) {
-        v2_10 = nullptr;
-    } else {
-        u32 num = p_aps_res->getDataNum();
-        if (num == 0) {
-            v2_10 = nullptr;
-        } else {
-            for (unsigned int i0_3 = 0;;) {
-                cAIPawnSkillParamNode* t0 = p_aps_res->getData(i0_3);
-                if (t0 != nullptr) {
-                    if (actNo == t0->getActionNo()) {
-                        if (t0->mJob == 255) {
-                            v2_10 = t0;
-                            break;
-                        } else {
-                            if (t0->mJob == job) {
-                                v2_10 = t0;
-                                break;
-                            }
-                        }
-                    }
-                }
-                if ((i0_3 + 1u) < num) {
-                    i0_3 += 1u;
-                } else {
-                    v2_10 = nullptr;
-                    break;
-                }
-            }
-        }
-    }
-    return v2_10;
 }
 
 void sAIPawnSys::reqPartyInDeploy() {
@@ -598,16 +363,253 @@ MtVector4 sAIPawnSys::getPawnPrmVec4(MT_CTSTR tag, const MtVector4& def) {
     return def;
 }
 
+cAIPawnSkillParamNode* sAIPawnSys::findAIPawnSkillParamNode(s32 job, s32 actNo) {
+    rAIPawnSkillParamTbl* p_aps_res = mpAIPawnSkillParamTbl.mpPtr;
+    cAIPawnSkillParamNode* v2_10;
+    if (p_aps_res == nullptr) {
+        v2_10 = nullptr;
+    } else {
+        u32 num = p_aps_res->getDataNum();
+        if (num == 0) {
+            v2_10 = nullptr;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                cAIPawnSkillParamNode* t0 = p_aps_res->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (actNo == t0->getActionNo()) {
+                        if (t0->mJob == 255) {
+                            v2_10 = t0;
+                            break;
+                        } else {
+                            if (t0->mJob == job) {
+                                v2_10 = t0;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if ((i0_3 + 1u) < num) {
+                    i0_3 += 1u;
+                } else {
+                    v2_10 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_10;
+}
+
+u32 sAIPawnSys::getPawnOrderNum() const {
+    if (mpAIPawnOrderRes.mpPtr != nullptr) {
+        return mpAIPawnOrderRes.mpPtr->getDataNum();
+    } else {
+        return 0;
+    }
+}
+
+cAIPawnOrderParam* sAIPawnSys::getPawnOrderFormId(u32 id) {
+    rAIPawnOrder* p_ptr = mpAIPawnOrderRes.mpPtr;
+    cAIPawnOrderParam* v1_0;
+    if (p_ptr == nullptr) {
+        v1_0 = nullptr;
+    } else {
+        u32 num = p_ptr->getDataNum();
+        if (num == 0) {
+            v1_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                cAIPawnOrderParam* p_prm = p_ptr->getData(i0_2);
+                if (p_prm->mID == id) {
+                    v1_0 = p_prm;
+                    break;
+                } else {
+                    if ((i0_2 + 1u) < num) {
+                        i0_2 += 1u;
+                    } else {
+                        v1_0 = nullptr;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return v1_0;
+}
+
+void sAIPawnSys::reqPawnOrder(u32 order) {
+    cAIPawnOrderParam* p_prm = getPawnOrderFormId(order);
+    if (p_prm == nullptr) {
+        return;
+    }
+    const u32 group = p_prm->mOrderGroup;
+    if (group >= 3) {
+        return;
+    }
+    if (p_prm->mOrderType == 2) {
+        mIsDispPawnTargetUi = false;
+    if (!p_prm->isOrderFlag(1u << 19) && !p_prm->isOrderFlag(1u << 20) && !p_prm->isOrderFlag(1u << 21) && !p_prm->isOrderFlag(1u << 22)) {
+            mIsDispPawnTargetUi = true;
+        }
+        mpPawnOrderTarget = calcPawnOrderTarget();
+        mAIPawnOrderTargetTime = p_prm->mEnableFrame;
+    }
+    mReqPawnOrder[group] = order;
+    sendPawnOrder(order);
+}
+
+__attribute__((weak)) uDDOModel* sAIPawnSys::calcPawnOrderTarget() {
+    DDON_STUB("sAIPawnSys::calcPawnOrderTarget")
+    return nullptr;
+}
+
+void sAIPawnSys::sendPawnOrder(u32 order) {
+    if (mNetMsgNgTimer > 0.0f) {
+    } else {
+        rAIPawnOrder* v0_11 = mpAIPawnOrderRes.mpPtr;
+        if (v0_11 != nullptr) {
+            u32 v0_10 = v0_11->getDataNum();
+            if (v0_10 != 0) {
+                for (unsigned int i0_3 = 0;;) {
+                    cAIPawnOrderParam* t0 = v0_11->getData(i0_3);
+                    if (t0->mID != order) {
+                        if ((i0_3 + 1u) < v0_10) {
+                            i0_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        if (t0 != nullptr) {
+                            if (sPlayerManager::getInstance()->mpMyPlayer != nullptr) {
+                                mNetMsgPawnPartyIndex = cContextInterface::getPlCharacterId(sContextManager::getInstance()->getContextMyPlayer());
+                                mNetMsgPawnOrder = order;
+                                sGame::getInstance()->sendPawnOrder();
+                                mNetMsgPawnPartyIndex = 0xFFFFFFFF;
+                                mNetMsgPawnOrder = 0xFFFFFFFF;
+                                mNetMsgNgTimer = 60.0f;
+                            }
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+    }
+}
+
+uDDOModel* sAIPawnSys::getPawnOrderTarget() {
+    return mpPawnOrderTarget;
+}
+
+void sAIPawnSys::receivePawnOrder(u32 party_index, u32 order) {
+    for (u32 i = 0; i < 8; i++) {
+        const cContextInstHm* pContextHm = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pContextHm == nullptr) {
+            continue;
+        }
+        if (cContextInterface::getPlCharacterId(pContextHm) != party_index) {
+            continue;
+        }
+        if (cContextInterface::getStageNo(pContextHm, nullptr) != sGame::getInstance()->mStageNo) {
+            continue;
+        }
+        MtString full_name;
+        cGUIUtility::makeCharName(full_name, nGUIExt::NAME_TYPE_FULL_FULL, cContextInterface::getFirstName(pContextHm), cContextInterface::getLastName(pContextHm), nullptr);
+        sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 223), 20, nullptr, true, full_name, nullptr, 0, order, 0, 0, nullptr, nullptr, nullptr, 0);
+    }
+}
+
+void sAIPawnSys::getAIPawnRotateNo(u32* pDst) {
+    if (pDst != nullptr) {
+        releaseAIPawnRotateNo(pDst);
+        lock();
+        u32 min_idx = 1;
+        for (u32 i = 2; i < 4; i++) {
+            if (mAIPawnRotateTbl[i] < mAIPawnRotateTbl[min_idx]) {
+                min_idx = i;
+            }
+        }
+        mAIPawnRotateTbl[min_idx]++;
+        unlock();
+        *pDst = min_idx;
+    }
+}
+
+void sAIPawnSys::releaseAIPawnRotateNo(u32* pDst) {
+    if (pDst == nullptr) {
+        return;
+    }
+    u32 t0 = *pDst;
+    if ((t0 - 1u) > 2u) {
+        *pDst = 0;
+    } else {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+        if (mAIPawnRotateTbl.elems[(t0 <= 3u) ? t0 : 0u] != 0) {
+            mAIPawnRotateTbl.elems[(t0 <= 3u) ? t0 : 0u] = mAIPawnRotateTbl.elems[(t0 <= 3u) ? t0 : 0u] - 1u;
+        }
+        *pDst = 0;
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+    }
+}
+
+bool sAIPawnSys::isAIPawnRotateEnable(u32 no) const {
+    if ((no - 1u) <= 2u) {
+        if (!mAIPawnRotateFourceUpdate) {
+            return mAIPawnRotateNo == no;
+        }
+    }
+    return true;
+}
+
+void sAIPawnSys::setPawnOwnerTarget(uDDOModel* pOwner, uDDOModel* pTarget) {
+    if (pOwner == nullptr) {
+        return;
+    }
+    if (!pOwner->isMaster()) {
+        return;
+    }
+    if (!pOwner->mIsPlayer) {
+        return;
+    }
+    if (pTarget == mpPawnOwnerTarget) {
+        return;
+    }
+    if (pTarget != nullptr) {
+        if (pTarget->mGpCategoy == 2) {
+            mpPawnOwnerTargetOld = mpPawnOwnerTarget;
+            mpPawnOwnerTarget = pTarget;
+        }
+    } else {
+        mpPawnOwnerTargetOld = mpPawnOwnerTarget;
+        mpPawnOwnerTarget = pTarget;
+    }
+}
+
+uDDOModel* sAIPawnSys::getPawnOwnerTarget() {
+    return mpPawnOwnerTarget;
+}
+
+uDDOModel* sAIPawnSys::getPawnOwnerTargetOld() {
+    return mpPawnOwnerTargetOld;
+}
+
+__attribute__((weak)) bool sAIPawnSys::isPawnGroupThinkEnableAct(uCharacter& chara, u32 groupThinkID) {
+    DDON_STUB("sAIPawnSys::isPawnGroupThinkEnableAct")
+    return {};
+}
+
 void sAIPawnSys::createProperty(MtPropertyList& s) {
 }
 
-inline sAIPawnSys::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sAIPawnSys::MyDTI sAIPawnSys::DTI("sAIPawnSys", &::cSystem::DTI, 144ul, 0u, 0u);
-
-sAIPawnSys* sAIPawnSys::mpInstance;
-
-MtObject* sAIPawnSys::MyDTI::newInstance() const {
-    return new (16u) sAIPawnSys;
+const MtDTI& sAIPawnSys::getDTI() const {
+    return sAIPawnSys::DTI;
 }
 

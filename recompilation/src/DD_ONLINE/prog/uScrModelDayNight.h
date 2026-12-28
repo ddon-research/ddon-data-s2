@@ -78,6 +78,18 @@ inline void* uScrBaseModelDayNight::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uScrBaseModelDayNight::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uScrBaseModelDayNight::DTI);
+}
+
+inline void* uScrBaseModelDayNight::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uScrBaseModelDayNight::DTI.::MtDTI::getID());
+}
+
+inline uScrBaseModelDayNight::uScrBaseModelDayNight() {
+    mNightColor = MtVector4::Zero;
+}
+
 inline void uScrBaseModelDayNight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uScrBaseModelDayNight::DTI)->memFree(p_addr);
 }

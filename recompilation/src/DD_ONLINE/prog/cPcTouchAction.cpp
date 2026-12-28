@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPcTouchAction::getDTI() const {
-    return cPcTouchAction::DTI;
+inline cPcTouchAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPcTouchAction::MyDTI cPcTouchAction::DTI("cPcTouchAction", &::cUIObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cPcTouchAction::MyDTI::newInstance() const {
+    return new (16u) cPcTouchAction;
 }
 
 cPcTouchAction::cPcTouchAction() {
@@ -97,11 +101,7 @@ void cPcTouchAction::move() {
     }
 }
 
-inline cPcTouchAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPcTouchAction::MyDTI cPcTouchAction::DTI("cPcTouchAction", &::cUIObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cPcTouchAction::MyDTI::newInstance() const {
-    return new (16u) cPcTouchAction;
+const MtDTI& cPcTouchAction::getDTI() const {
+    return cPcTouchAction::DTI;
 }
 

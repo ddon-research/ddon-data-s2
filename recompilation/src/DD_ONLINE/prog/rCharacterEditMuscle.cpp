@@ -12,26 +12,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCharacterEditMuscle::getDTI() const {
-    return cCharacterEditMuscle::DTI;
+inline cCharacterEditMuscle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCharacterEditMuscle::MyDTI cCharacterEditMuscle::DTI("cCharacterEditMuscle", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rCharacterEditMuscle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCharacterEditMuscle::MyDTI rCharacterEditMuscle::DTI("rCharacterEditMuscle", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCharacterEditMuscle::MyDTI::newInstance() const {
+    return new (16u) cCharacterEditMuscle;
 }
 
 void cCharacterEditMuscle::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFatP", &mFatP, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mFatM", &mFatM, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMuscle", &mMuscle, 0u, 0u);
-}
-
-inline cCharacterEditMuscle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCharacterEditMuscle::MyDTI cCharacterEditMuscle::DTI("cCharacterEditMuscle", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* cCharacterEditMuscle::MyDTI::newInstance() const {
-    return new (16u) cCharacterEditMuscle;
-}
-
-const MtDTI& rCharacterEditMuscle::getDTI() const {
-    return rCharacterEditMuscle::DTI;
 }
 
 bool rCharacterEditMuscle::loadData(MtDataReader& in, cCharacterEditMuscle* pData) {
@@ -41,20 +37,24 @@ bool rCharacterEditMuscle::loadData(MtDataReader& in, cCharacterEditMuscle* pDat
     return true;
 }
 
+MtObject* rCharacterEditMuscle::MyDTI::newInstance() const {
+    return new (16u) rCharacterEditMuscle;
+}
+
+const MtDTI& cCharacterEditMuscle::getDTI() const {
+    return cCharacterEditMuscle::DTI;
+}
+
+const MtDTI& rCharacterEditMuscle::getDTI() const {
+    return rCharacterEditMuscle::DTI;
+}
+
 MT_CTSTR rCharacterEditMuscle::getExt() const {
     return "edt_muscle";
 }
 
 u32 rCharacterEditMuscle::getDataVersion() const {
     return 256;
-}
-
-inline rCharacterEditMuscle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCharacterEditMuscle::MyDTI rCharacterEditMuscle::DTI("rCharacterEditMuscle", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCharacterEditMuscle::MyDTI::newInstance() const {
-    return new (16u) rCharacterEditMuscle;
 }
 
 template cCharacterEditMuscle* rTbl2<cCharacterEditMuscle>::getData(unsigned int);

@@ -129,6 +129,25 @@ inline void nFsm::cCameraCtrl::setRno1(u8 r1) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sCameraExt.h"
+#include "uCameraGame.h"
+
+inline uCameraGame* nFsm::getTargetCamera() {
+    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+    if (pCam != nullptr && pCam->isInitial()) {
+        return pCam;
+    }
+    return nullptr;
+}
+
+inline u8 nFsm::cCameraCtrl::getRno0() const {
+    return mRno0;
+}
+
+inline void nFsm::cCameraCtrl::setRno0(u8 r0, u8 r1) {
+    mRno0 = r0;
+    mRno1 = r1;
+}
 
 inline MtAllocator* nFsm::cCameraCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nFsm::cCameraCtrl::DTI);

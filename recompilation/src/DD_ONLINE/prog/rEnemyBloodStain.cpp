@@ -13,20 +13,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEnemyBloodStain::getDTI() const {
-    return cEnemyBloodStain::DTI;
-}
-
 inline cEnemyBloodStain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEnemyBloodStain::MyDTI cEnemyBloodStain::DTI("cEnemyBloodStain", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rEnemyBloodStain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEnemyBloodStain::MyDTI rEnemyBloodStain::DTI("rEnemyBloodStain", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEnemyBloodStain::MyDTI::newInstance() const {
     return new (16u) cEnemyBloodStain;
 }
 
-const MtDTI& rEnemyBloodStain::getDTI() const {
-    return rEnemyBloodStain::DTI;
+MtObject* rEnemyBloodStain::MyDTI::newInstance() const {
+    return new (16u) rEnemyBloodStain;
 }
 
 bool rEnemyBloodStain::loadData(MtDataReader& r, cEnemyBloodStain* pData) {
@@ -40,6 +40,10 @@ bool rEnemyBloodStain::loadData(MtDataReader& r, cEnemyBloodStain* pData) {
     return true;
 }
 
+const MtDTI& rEnemyBloodStain::getDTI() const {
+    return rEnemyBloodStain::DTI;
+}
+
 MT_CTSTR rEnemyBloodStain::getExt() const {
     return "ebs";
 }
@@ -48,12 +52,8 @@ u32 rEnemyBloodStain::getDataVersion() const {
     return 1;
 }
 
-inline rEnemyBloodStain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEnemyBloodStain::MyDTI rEnemyBloodStain::DTI("rEnemyBloodStain", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEnemyBloodStain::MyDTI::newInstance() const {
-    return new (16u) rEnemyBloodStain;
+const MtDTI& cEnemyBloodStain::getDTI() const {
+    return cEnemyBloodStain::DTI;
 }
 
 template cEnemyBloodStain* rTbl2<cEnemyBloodStain>::getData(unsigned int);

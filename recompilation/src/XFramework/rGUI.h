@@ -21,6 +21,7 @@ class MtStream;
 class MtString;
 class MtUI;
 class cGUIFontFilter;
+class cGUIInstAnimation;
 namespace nDraw { class VertexBuffer; }
 namespace nGUI { struct ACTION; }
 namespace nGUI { struct ANIMATION; }
@@ -69,6 +70,7 @@ using u8 = unsigned char;
 
 class rGUI : public cResource
 {
+    friend class cGUIInstAnimation;
     friend class uGUI;
     friend class uGUIScheduler;
     friend class uGUISubtitles;
@@ -588,16 +590,57 @@ inline void rGUI::setFramerateMode(nGUI::FRAMERATE_MODE mode) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nGUI::ANIMATION* rGUI::getAnimationAdrs() const {
+    return mpHeader->pAnimation;
+}
+
+inline u32 rGUI::getAnimationNum() const {
+    return mpHeader->animationNum;
+}
+
 inline u32 rGUI::getCreateAnimationBufferSize() const {
     return mCreateAnimationBufferSize;
+}
+
+inline nGUI::FLOW* rGUI::getFlowAdrs() const {
+    return mpHeader->pFlow;
+}
+
+inline u32 rGUI::getFlowNum() const {
+    return mpHeader->flowNum;
+}
+
+inline u32 rGUI::getInstExeParamNum() const {
+    return mpHeader->instExeParamNum;
+}
+
+inline nGUI::INSTANCE* rGUI::getInstanceAdrs() const {
+    return mpHeader->pInstance;
+}
+
+inline u32 rGUI::getInstanceNum() const {
+    return mpHeader->instanceNum;
 }
 
 inline u32 rGUI::getObjRootNeedSetObjectBufferSize() const {
     return mObjRootNeedSetObjectBufferSize;
 }
 
+inline nGUI::OBJECT* rGUI::getObjectAdrs() const {
+    return mpHeader->pObject;
+}
+
+inline nGUI::FLOW* rGUI::getStartFlow() const {
+    return mpHeader->startFlowAdrs;
+}
+
 inline nDraw::VertexBuffer* rGUI::getVertexBuffer() const {
     return mpVertexBuffer;
+}
+
+inline MtSize rGUI::getViewSize() const {
+    // unproven
+    return mViewSize;
 }
 
 inline void* rGUI::operator new(size_t sz, u32 align) {

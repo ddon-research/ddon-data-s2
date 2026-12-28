@@ -72,6 +72,17 @@ inline bool res_ptr<T>::isResUsage() const {
 }
 
 template <typename T>
+inline bool res_ptr<T>::operator!=(res_ptr<T>& src) {
+    // unproven
+    return mpPtr != src.mpPtr;
+}
+
+template <typename T>
+inline const T* res_ptr<T>::getResPtr() const {
+    return mpPtr;
+}
+
+template <typename T>
 inline res_ptr<T>::res_ptr() {
     mpPtr = nullptr;
 }
@@ -94,8 +105,21 @@ inline res_ptr<T>& res_ptr<T>::operator=(T* pRes) {
 }
 
 template <typename T>
+inline res_ptr<T>& res_ptr<T>::operator=(res_ptr<T>& src) {
+    // unproven
+    setPtr(src);
+    return *this;
+}
+
+template <typename T>
 inline void res_ptr<T>::releasePtr() {
     cResPtrBase::releasePtr(reinterpret_cast<cResource*&>(mpPtr));
+}
+
+template <typename T>
+inline void res_ptr<T>::setPtr(res_ptr<T>& src) {
+    // unproven
+    setPtr(src.mpPtr);
 }
 
 template <typename T>

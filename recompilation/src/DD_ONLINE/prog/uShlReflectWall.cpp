@@ -23,74 +23,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamReflectWall::getDTI() const {
-    return cShlParamReflectWall::DTI;
-}
-
 inline void cShlParamReflectWall::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamReflectWall::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamReflectWall::getShlDTI() const {
-    return uShlReflectWall::DTI;
-}
-
-void cShlParamReflectWall::createProperty(MtPropertyList& s) {
-    this->cShlParamHoming::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "isReflectWall", &isReflectWall, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "reflectCheckRadius", &reflectCheckRadius, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "reflectCnt", &reflectCnt, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "shlNoReflectWall", &shlNoReflectWall, 0u, 0u);
-}
-
-void cShlParamReflectWall::createPropertyEffect(MtPropertyList& s) {
-    this->cShlParamBase::createPropertyEffect(s);
-    s << MtProperty(static_cast<MtObject*>(this), "epvNoReflectWall", &epvNoReflectWall, 0u, 0u);
-}
-
-void cShlParamReflectWall::copy(const cShlParamBase* pParamBase) {
-    // workaround
-    this->cShlParamSpeed::copy(pParamBase);
-    const cShlParamReflectWall* pParam = static_cast<const cShlParamReflectWall*>(pParamBase);
-    this->isSpecifyTargetPos = pParam->isSpecifyTargetPos;
-    this->hmgRad = pParam->hmgRad;
-    this->hmgRadFrame = pParam->hmgRadFrame;
-    this->hmgBgnDist = pParam->hmgBgnDist;
-    this->hmgEndTargetDist = pParam->hmgEndTargetDist;
-    this->hmgEndRad = pParam->hmgEndRad;
-    this->hmgEndFrame = pParam->hmgEndFrame;
-    this->hmgEndWaitHmgRad = pParam->hmgEndWaitHmgRad;
-    this->hmgEndWaitSpdMax = pParam->hmgEndWaitSpdMax;
-    this->hmgEndWaitEndFrame = pParam->hmgEndWaitEndFrame;
-    this->hmgEndHmgRad = pParam->hmgEndHmgRad;
-    this->hmgEndSpdMax = pParam->hmgEndSpdMax;
-    this->hmgType = pParam->hmgType;
-    this->hmInitSpd = pParam->hmInitSpd;
-    this->hmAccel = pParam->hmAccel;
-    this->hmMaxSpped = pParam->hmMaxSpped;
-    this->hmHmgRad = pParam->hmHmgRad;
-    this->hmEndTargetDist = pParam->hmEndTargetDist;
-    this->hmEndRad = pParam->hmEndRad;
-    this->hmRotate = pParam->hmRotate;
-    this->hmIsRotateRndFlip = pParam->hmIsRotateRndFlip;
-    this->seNoHoming = pParam->seNoHoming;
-    this->homingSeDeg = pParam->homingSeDeg;
-    if (this->hmgEndFrame <= 0.0f) {
-        this->hmgEndFrame = -1.0f;
-    }
-    this->isReflectWall = pParam->isReflectWall;
-    this->reflectCheckRadius = pParam->reflectCheckRadius;
-    this->reflectCnt = pParam->reflectCnt;
-    this->shlNoReflectWall = pParam->shlNoReflectWall;
-    this->epvNoReflectWall = pParam->epvNoReflectWall;
+MtObject* uShlReflectWall::MyDTI::newInstance() const {
+    return new (16u) uShlReflectWall;
 }
 
 MtObject* cShlParamReflectWall::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamReflectWall::DTI)->memAlloc(sizeof(cShlParamReflectWall), 16u, cShlParamReflectWall::DTI.getID())) cShlParamReflectWall;
-}
-
-const MtDTI& uShlReflectWall::getDTI() const {
-    return uShlReflectWall::DTI;
 }
 
 uShlReflectWall::~uShlReflectWall() {
@@ -141,8 +83,66 @@ void uShlReflectWall::updateSub() {
     uShlSpeed::updateSub();
 }
 
-MtObject* uShlReflectWall::MyDTI::newInstance() const {
-    return new (16u) uShlReflectWall;
+void cShlParamReflectWall::createProperty(MtPropertyList& s) {
+    this->cShlParamHoming::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "isReflectWall", &isReflectWall, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "reflectCheckRadius", &reflectCheckRadius, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "reflectCnt", &reflectCnt, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "shlNoReflectWall", &shlNoReflectWall, 0u, 0u);
+}
+
+void cShlParamReflectWall::createPropertyEffect(MtPropertyList& s) {
+    this->cShlParamBase::createPropertyEffect(s);
+    s << MtProperty(static_cast<MtObject*>(this), "epvNoReflectWall", &epvNoReflectWall, 0u, 0u);
+}
+
+const MtDTI& cShlParamReflectWall::getDTI() const {
+    return cShlParamReflectWall::DTI;
+}
+
+MtDTI& cShlParamReflectWall::getShlDTI() const {
+    return uShlReflectWall::DTI;
+}
+
+void cShlParamReflectWall::copy(const cShlParamBase* pParamBase) {
+    // workaround
+    this->cShlParamSpeed::copy(pParamBase);
+    const cShlParamReflectWall* pParam = static_cast<const cShlParamReflectWall*>(pParamBase);
+    this->isSpecifyTargetPos = pParam->isSpecifyTargetPos;
+    this->hmgRad = pParam->hmgRad;
+    this->hmgRadFrame = pParam->hmgRadFrame;
+    this->hmgBgnDist = pParam->hmgBgnDist;
+    this->hmgEndTargetDist = pParam->hmgEndTargetDist;
+    this->hmgEndRad = pParam->hmgEndRad;
+    this->hmgEndFrame = pParam->hmgEndFrame;
+    this->hmgEndWaitHmgRad = pParam->hmgEndWaitHmgRad;
+    this->hmgEndWaitSpdMax = pParam->hmgEndWaitSpdMax;
+    this->hmgEndWaitEndFrame = pParam->hmgEndWaitEndFrame;
+    this->hmgEndHmgRad = pParam->hmgEndHmgRad;
+    this->hmgEndSpdMax = pParam->hmgEndSpdMax;
+    this->hmgType = pParam->hmgType;
+    this->hmInitSpd = pParam->hmInitSpd;
+    this->hmAccel = pParam->hmAccel;
+    this->hmMaxSpped = pParam->hmMaxSpped;
+    this->hmHmgRad = pParam->hmHmgRad;
+    this->hmEndTargetDist = pParam->hmEndTargetDist;
+    this->hmEndRad = pParam->hmEndRad;
+    this->hmRotate = pParam->hmRotate;
+    this->hmIsRotateRndFlip = pParam->hmIsRotateRndFlip;
+    this->seNoHoming = pParam->seNoHoming;
+    this->homingSeDeg = pParam->homingSeDeg;
+    if (this->hmgEndFrame <= 0.0f) {
+        this->hmgEndFrame = -1.0f;
+    }
+    this->isReflectWall = pParam->isReflectWall;
+    this->reflectCheckRadius = pParam->reflectCheckRadius;
+    this->reflectCnt = pParam->reflectCnt;
+    this->shlNoReflectWall = pParam->shlNoReflectWall;
+    this->epvNoReflectWall = pParam->epvNoReflectWall;
+}
+
+const MtDTI& uShlReflectWall::getDTI() const {
+    return uShlReflectWall::DTI;
 }
 
 inline uShlReflectWall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

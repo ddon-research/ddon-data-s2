@@ -29,8 +29,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFurnitureMenuFlow::getDTI() const {
-    return cFurnitureMenuFlow::DTI;
+inline cFurnitureMenuFlow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFurnitureMenuFlow::MyDTI cFurnitureMenuFlow::DTI("cFurnitureMenuFlow", &::cUIObject::DTI, 232ul, 0u, 0u);
+
+MtObject* cFurnitureMenuFlow::MyDTI::newInstance() const {
+    return new (16u) cFurnitureMenuFlow;
 }
 
 cFurnitureMenuFlow::cFurnitureMenuFlow() : mStateId(), mFurnitureGroups(nullptr), mFurnitureGroupNames(nullptr), mFurnitureLayouts(nullptr), mFurnitureLayoutNames(nullptr), mGUIMyRoom(nullptr), mGUIMyRoomPopup(nullptr), mPawnJobId(255), mPawnJobLevel(0), mPawnCraftLevel(0), mCameraNo(0xffffffff), mItemId(0xffffffff), mItemIdRequest(0xffffffff) {
@@ -38,26 +42,6 @@ cFurnitureMenuFlow::cFurnitureMenuFlow() : mStateId(), mFurnitureGroups(nullptr)
 
 cFurnitureMenuFlow::~cFurnitureMenuFlow() {
     end();
-}
-
-void cFurnitureMenuFlow::updatePtr() {
-    if (mGUIMyRoom != nullptr) {
-        if (!mGUIMyRoom->isEnable()) {
-            mGUIMyRoom = nullptr;
-        }
-    }
-    if (mGUIMyRoomPopup == nullptr) {
-        return;
-    }
-    if (mGUIMyRoomPopup->isEnable()) {
-        return;
-    }
-    mGUIMyRoomPopup = nullptr;
-}
-
-__attribute__((weak)) void cFurnitureMenuFlow::start(cFurniture& furniture, rFurnitureGroup* furnitureGroups, rGUIMessage* furnitureGroupNames, rFurnitureLayout* furnitureLayouts, rGUIMessage* furnitureLayoutNames, MT_CTSTR pawnName, u32 pawnJobId, u32 pawnJobLevel, u32 pawnCraftLevel) {
-    DDON_STUB("cFurnitureMenuFlow::start")
-    /* stub */
 }
 
 void cFurnitureMenuFlow::end() {
@@ -90,9 +74,108 @@ void cFurnitureMenuFlow::end() {
     mStateId = STATE_ID_INVALID;
 }
 
-__attribute__((weak)) void cFurnitureMenuFlow::move(cFurniture& furniture) {
-    DDON_STUB("cFurnitureMenuFlow::move")
-    /* stub */
+void cFurnitureMenuFlow::updatePtr() {
+    if (mGUIMyRoom != nullptr) {
+        if (!mGUIMyRoom->isEnable()) {
+            mGUIMyRoom = nullptr;
+        }
+    }
+    if (mGUIMyRoomPopup == nullptr) {
+        return;
+    }
+    if (mGUIMyRoomPopup->isEnable()) {
+        return;
+    }
+    mGUIMyRoomPopup = nullptr;
+}
+
+void cFurnitureMenuFlow::start(cFurniture& furniture, rFurnitureGroup* furnitureGroups, rGUIMessage* furnitureGroupNames, rFurnitureLayout* furnitureLayouts, rGUIMessage* furnitureLayoutNames, MT_CTSTR pawnName, u32 pawnJobId, u32 pawnJobLevel, u32 pawnCraftLevel) {
+    if (furnitureGroups == nullptr || furnitureGroupNames == nullptr || furnitureLayouts == nullptr || furnitureLayoutNames == nullptr) {
+        return;
+    }
+    uGUIMyRoom* const gui_my_room = new (16u) uGUIMyRoom;
+    if (gui_my_room == nullptr) {
+        return;
+    }
+    sUnit::getInstance()->addBottom(LINE_18, gui_my_room, sUnitExt::GPT_UI_SUB);
+    mGUIMyRoom = gui_my_room;
+    furnitureGroups->addRef();
+    mFurnitureGroups = furnitureGroups;
+    furnitureGroupNames->addRef();
+    mFurnitureGroupNames = furnitureGroupNames;
+    furnitureLayouts->addRef();
+    mFurnitureLayouts = furnitureLayouts;
+    furnitureLayoutNames->addRef();
+    mFurnitureLayoutNames = furnitureLayoutNames;
+    mPawnName = pawnName;
+    mPawnJobId = pawnJobId;
+    mPawnJobLevel = pawnJobLevel;
+    mPawnCraftLevel = pawnCraftLevel;
+    mFurnitureGroupListItems.init(furniture, furnitureGroups, furnitureGroupNames, furnitureLayouts, furnitureLayoutNames);
+    mStateId = STATE_ID_MYROOM_LOAD;
+}
+
+void cFurnitureMenuFlow::move(cFurniture& furniture) {
+    const STATE_ID state_id = mStateId;
+    if (state_id != STATE_ID_INVALID) {
+        uGUIMyRoom* const gui_my_room = mGUIMyRoom;
+        if (gui_my_room == nullptr) {
+            end();
+        } else {
+            switch (state_id) {
+            case STATE_ID_MYROOM_LOAD:
+                moveStateMyRoomLoad(*gui_my_room, furniture);
+                break;
+            case STATE_ID_MYROOM_INPUT:
+                break;
+            default:
+            {
+                uGUIMyRoomPopup* const gui_my_room_popup = mGUIMyRoomPopup;
+                if (gui_my_room_popup == nullptr) {
+                    end();
+                    break;
+                }
+                switch (state_id) {
+                case STATE_ID_MYROOM_POPUP_LOAD:
+                    moveStateMyRoomPopupLoad(*gui_my_room_popup, *gui_my_room, furniture);
+                    break;
+                case STATE_ID_MYROOM_POPUP_INPUT:
+                    moveStateMyRoomPopupInput(*gui_my_room_popup, *gui_my_room, furniture);
+                    break;
+                case STATE_ID_MYROOM_POPUP_CANCEL:
+                    moveStateMyRoomPopupCancel(*gui_my_room_popup, *gui_my_room, furniture);
+                    break;
+                case STATE_ID_MYROOM_POPUP_DECIDE:
+                    moveStateMyRoomPopupDecide(*gui_my_room_popup, *gui_my_room, furniture);
+                    break;
+                case STATE_ID_MYROOM_POPUP_WAIT:
+                    moveStateMyRoomPopupWait(*gui_my_room_popup, *gui_my_room, furniture);
+                    break;
+                default:
+                    break;
+                }
+                break;
+            }
+            }
+        }
+    }
+    if (mCameraNo != 0xffffffff) {
+        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraCmnEvtResource(mCameraNo, nullptr, false);
+    }
+}
+
+void cFurnitureMenuFlow::moveStateMyRoomPopupLoad(uGUIMyRoomPopup& guiMyRoomPopup, uGUIMyRoom& guiMyRoom, cFurniture& furniture) {
+    if (guiMyRoomPopup.isAttachedResource()) {
+        const u32 furniture_group_list_item_index = guiMyRoom.getItemIndex();
+        const MT_CTSTR furniture_group_name = mFurnitureGroupListItems.getItemString(furniture_group_list_item_index);
+        const u32 furniture_group_id = mFurnitureGroupListItems.getGroupId(furniture_group_list_item_index);
+        mFurnitureListItems.init(furniture_group_id, furniture, mFurnitureLayouts, mFurnitureLayoutNames);
+        guiMyRoomPopup.setTitle(furniture_group_name);
+        guiMyRoomPopup.setListItems(mFurnitureListItems);
+        guiMyRoomPopup.setInputEventHandler(this);
+        guiMyRoomPopup.show();
+        mStateId = STATE_ID_MYROOM_POPUP_INPUT;
+    }
 }
 
 bool cFurnitureMenuFlow::isMove() const {
@@ -148,25 +231,7 @@ void cFurnitureMenuFlow::onPopupListInputEventCancel(uGUIMyRoomPopup& guiMyRoomP
     mStateId = STATE_ID_MYROOM_POPUP_CANCEL;
 }
 
-void cFurnitureMenuFlow::moveStateMyRoomPopupLoad(uGUIMyRoomPopup& guiMyRoomPopup, uGUIMyRoom& guiMyRoom, cFurniture& furniture) {
-    if (guiMyRoomPopup.isAttachedResource()) {
-        const u32 furniture_group_list_item_index = guiMyRoom.getItemIndex();
-        const MT_CTSTR furniture_group_name = mFurnitureGroupListItems.getItemString(furniture_group_list_item_index);
-        const u32 furniture_group_id = mFurnitureGroupListItems.getGroupId(furniture_group_list_item_index);
-        mFurnitureListItems.init(furniture_group_id, furniture, mFurnitureLayouts, mFurnitureLayoutNames);
-        guiMyRoomPopup.setTitle(furniture_group_name);
-        guiMyRoomPopup.setListItems(mFurnitureListItems);
-        guiMyRoomPopup.setInputEventHandler(this);
-        guiMyRoomPopup.show();
-        mStateId = STATE_ID_MYROOM_POPUP_INPUT;
-    }
-}
-
-inline cFurnitureMenuFlow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFurnitureMenuFlow::MyDTI cFurnitureMenuFlow::DTI("cFurnitureMenuFlow", &::cUIObject::DTI, 232ul, 0u, 0u);
-
-MtObject* cFurnitureMenuFlow::MyDTI::newInstance() const {
-    return new (16u) cFurnitureMenuFlow;
+const MtDTI& cFurnitureMenuFlow::getDTI() const {
+    return cFurnitureMenuFlow::DTI;
 }
 

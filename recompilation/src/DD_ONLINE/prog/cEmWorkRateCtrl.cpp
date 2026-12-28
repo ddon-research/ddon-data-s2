@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmWorkRateCtrl::getDTI() const {
-    return cEmWorkRateCtrl::DTI;
+inline cEmWorkRateCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmWorkRateCtrl::MyDTI cEmWorkRateCtrl::DTI("cEmWorkRateCtrl", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* cEmWorkRateCtrl::MyDTI::newInstance() const {
+    return new (16u) cEmWorkRateCtrl;
 }
 
 cEmWorkRateCtrl::cEmWorkRateCtrl() {
@@ -39,13 +43,62 @@ cEmWorkRateCtrl::~cEmWorkRateCtrl() {
     mpEmWorkRateTableRes = nullptr;
 }
 
+void cEmWorkRateCtrl::setOwner(uEnemy* pEnemy) {
+    mpEnemy = pEnemy;
+}
+
 void cEmWorkRateCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "現在の状態番号", &mStatusNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "現在の状態優先度", &mStatusPriority, 0u, 0u);
 }
 
-void cEmWorkRateCtrl::setOwner(uEnemy* pEnemy) {
-    mpEnemy = pEnemy;
+void cEmWorkRateCtrl::updateEmWorkRate() {
+    if (!mpEnemy->isMaster()) {
+        return;
+    }
+    if (mpEmWorkRateTableRes == nullptr) {
+        return;
+    }
+    if (mStatusType == nStatusEnemy::WORKRATE_STATUS_SCRIPT) {
+        return;
+    }
+    if (!mpEnemy->isEnemy()) {
+        return;
+    }
+    uEnemy* pEnemy = mpEnemy;
+    u32 priority = 1;
+    u32 statusNo = INVALID_STATUS_NO;
+    u32 dataNum = mpEmWorkRateTableRes->getDataNum();
+    for (u32 i = 0; i < dataNum; i++) {
+        const cEmWorkRateTable* pData = mpEmWorkRateTableRes->getData(i);
+        if (pData == nullptr) {
+            continue;
+        }
+        nStatusEnemy::WORKRATE_STATUS_TYPE statusType = static_cast<nStatusEnemy::WORKRATE_STATUS_TYPE>(pData->getWorkRateStatus());
+        if (statusType == nStatusEnemy::WORKRATE_STATUS_SCRIPT) {
+            continue;
+        }
+        u32 checkPrioroty = getStatusPriority(statusType);
+        if (priority > checkPrioroty) {
+            continue;
+        }
+        bool isApply = false;
+        switch (statusType) {
+        case nStatusEnemy::WORKRATE_STATUS_NORMAL:
+            isApply = true;
+            break;
+        case nStatusEnemy::WORKRATE_STATUS_RAGE:
+            isApply = pEnemy->isStatusRage();
+            break;
+        }
+        if (isApply) {
+            statusNo = i;
+            priority = checkPrioroty;
+        }
+    }
+    if (statusNo != INVALID_STATUS_NO) {
+        changeWorkRateNo(statusNo, nStatusEnemy::WORKRATE_CHANGE_TYPE_PROG);
+    }
 }
 
 void cEmWorkRateCtrl::changeWorkRateNo(u32 statusNo, nStatusEnemy::WORKRATE_CHANGE_TYPE changeType) {
@@ -114,16 +167,7 @@ void cEmWorkRateCtrl::setEmWorkRateRes(rEmWorkRateTable* pRes) {
     pRes->addRef();
 }
 
-__attribute__((weak)) void cEmWorkRateCtrl::updateEmWorkRate() {
-    DDON_STUB("cEmWorkRateCtrl::updateEmWorkRate")
-    /* stub */
-}
-
-inline cEmWorkRateCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEmWorkRateCtrl::MyDTI cEmWorkRateCtrl::DTI("cEmWorkRateCtrl", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* cEmWorkRateCtrl::MyDTI::newInstance() const {
-    return new (16u) cEmWorkRateCtrl;
+const MtDTI& cEmWorkRateCtrl::getDTI() const {
+    return cEmWorkRateCtrl::DTI;
 }
 

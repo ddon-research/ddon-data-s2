@@ -207,6 +207,10 @@ inline nCollision::ScrMaterialInfo& rDynamicSbc::getMaterialInfo(u32 triNo) {
     return mpMaterialInfo[getTriangle(triNo).MaterialIndex];
 }
 
+inline const nCollision::ScrMaterialInfo& rDynamicSbc::getMaterialInfoConst(u32 triNo) const {
+    return mpMaterialInfo[mpTriList[triNo].MaterialIndex];
+}
+
 inline rDynamicSbc::Triangle& rDynamicSbc::getTriangle(u32 triNo) {
     // unproven
     return mpTriList[triNo];

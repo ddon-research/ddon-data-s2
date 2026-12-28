@@ -11,25 +11,21 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmWorkRateTable::getDTI() const {
-    return cEmWorkRateTable::DTI;
-}
-
-void cEmWorkRateTable::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mWorkRate", &mWorkRate, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWorkRateStatus", &mWorkRateStatus, 0u, 0u);
-}
-
 inline cEmWorkRateTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEmWorkRateTable::MyDTI cEmWorkRateTable::DTI("cEmWorkRateTable", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rEmWorkRateTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmWorkRateTable::MyDTI rEmWorkRateTable::DTI("rEmWorkRateTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEmWorkRateTable::MyDTI::newInstance() const {
     return new (16u) cEmWorkRateTable;
 }
 
-const MtDTI& rEmWorkRateTable::getDTI() const {
-    return rEmWorkRateTable::DTI;
+void cEmWorkRateTable::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mWorkRate", &mWorkRate, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWorkRateStatus", &mWorkRateStatus, 0u, 0u);
 }
 
 bool rEmWorkRateTable::loadData(MtDataReader& in, cEmWorkRateTable* pData) {
@@ -38,20 +34,24 @@ bool rEmWorkRateTable::loadData(MtDataReader& in, cEmWorkRateTable* pData) {
     return true;
 }
 
+MtObject* rEmWorkRateTable::MyDTI::newInstance() const {
+    return new (16u) rEmWorkRateTable;
+}
+
+const MtDTI& cEmWorkRateTable::getDTI() const {
+    return cEmWorkRateTable::DTI;
+}
+
+const MtDTI& rEmWorkRateTable::getDTI() const {
+    return rEmWorkRateTable::DTI;
+}
+
 MT_CTSTR rEmWorkRateTable::getExt() const {
     return "ewk";
 }
 
 u32 rEmWorkRateTable::getDataVersion() const {
     return 258;
-}
-
-inline rEmWorkRateTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmWorkRateTable::MyDTI rEmWorkRateTable::DTI("rEmWorkRateTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmWorkRateTable::MyDTI::newInstance() const {
-    return new (16u) rEmWorkRateTable;
 }
 
 template cEmWorkRateTable* rTbl2<cEmWorkRateTable>::getData(unsigned int);

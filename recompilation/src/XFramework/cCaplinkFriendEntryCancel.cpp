@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::FriendEntryCancelAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::FriendEntryCancelReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::FriendEntryCancelReqCtx::getDTI() const {
-    return nCaplink::FriendEntryCancelReqCtx::DTI;
+nCaplink::FriendEntryCancelReqCtx::MyDTI nCaplink::FriendEntryCancelReqCtx::DTI("FriendEntryCancelReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::FriendEntryCancelReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendEntryCancelReqCtx;
 }
 
 void* nCaplink::FriendEntryCancelReqCtx::operator new(size_t sz, u32 align) {
@@ -119,14 +119,6 @@ void nCaplink::FriendEntryCancelReqCtx::request() {
     }
 }
 
-inline nCaplink::FriendEntryCancelReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::FriendEntryCancelReqCtx::MyDTI nCaplink::FriendEntryCancelReqCtx::DTI("FriendEntryCancelReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::FriendEntryCancelReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::FriendEntryCancelReqCtx;
-}
-
 void nCaplink::FriendEntryCancelReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -162,5 +154,13 @@ void nCaplink::FriendEntryCancelReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::FriendEntryCancelReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::FriendEntryCancelReqCtx::getDTI() const {
+    return nCaplink::FriendEntryCancelReqCtx::DTI;
+}
+
+void nCaplink::FriendEntryCancelAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

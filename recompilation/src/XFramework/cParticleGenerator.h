@@ -513,6 +513,41 @@ inline void cParticleGenerator::initColor(u32 ColorPlaceType, MtColor* pOrgPlace
     mpOrgColor = pOrgPlaceColor;
 }
 
+inline void cParticleGenerator::initParticleRotParam(rEffectList::EFL_PARAM_LINE_FIX* pParam) {
+    mParticleRotOrder = pParam->RotOrder;
+    mParticleRotAxisType = pParam->RotAxisType;
+    mParticleDirAxisType = pParam->DirAxisType;
+    if (mParticleDirAxisType != 6) {
+        mParticleFlagBase |= cParticle::PTCL_FLAG_DEPEND_DIR;
+    }
+}
+
+inline void cParticleGenerator::initParticleRotParam(rEffectList::EFL_PARAM_LINE_LENGTH* pParam) {
+    mParticleRotOrder = pParam->RotOrder;
+    mParticleRotAxisType = pParam->RotAxisType;
+    mParticleDirAxisType = pParam->DirAxisType;
+    if (mParticleDirAxisType != 6) {
+        mParticleFlagBase |= cParticle::PTCL_FLAG_DEPEND_DIR;
+    }
+}
+
+inline void cParticleGenerator::initParticleRotParam(rEffectList::EFL_PARAM_CLOTH_CHAIN* pParam) {
+    mParticleRotOrder = pParam->RotOrder;
+    mParticleRotAxisType = pParam->RotAxisType;
+    if (mParticleDirAxisType != 6) {
+        mParticleFlagBase |= cParticle::PTCL_FLAG_DEPEND_DIR;
+    }
+}
+
+inline void cParticleGenerator::initParticleRotParam(rEffectList::EFL_PARAM_CLOTH_CURVE* pParam) {
+    mParticleRotOrder = pParam->RotOrder;
+    mParticleRotAxisType = pParam->RotAxisType;
+    mParticleDirAxisType = pParam->DirAxisType;
+    if (mParticleDirAxisType != 6) {
+        mParticleFlagBase |= cParticle::PTCL_FLAG_DEPEND_DIR;
+    }
+}
+
 inline MtVector3 cParticleGenerator::interpolateCullingDir(f32 InpRate) {
     // unproven
     if (mpCulling != nullptr) {

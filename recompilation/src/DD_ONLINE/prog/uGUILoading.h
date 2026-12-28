@@ -118,6 +118,14 @@ inline void uGUILoading::changeUVSize() {
     mpObjTexRefBack->setTextureRect(v4UV);
 }
 
+inline void uGUILoading::setAreaNo(u32 uAreaNo) {
+    mAreaNo = uAreaNo;
+}
+
+inline void uGUILoading::setStageNo(u32 uStageNo) {
+    mStageNo = uStageNo;
+}
+
 inline MtAllocator* uGUILoading::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUILoading::DTI);
 }

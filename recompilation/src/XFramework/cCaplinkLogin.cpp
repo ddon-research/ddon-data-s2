@@ -18,32 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::LoginAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mIsLogin = false;
-    ::memset(static_cast<void*>(&mMyInfo), 0, 640ul);
-    if (mMessage.value != nullptr) {
-        if ("" != mMessage.ptr()) {
-            if (::sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) == 1) {
-                (::MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-            }
-            mMessage.value = nullptr;
-        }
-    }
-    if (mContentId.value == nullptr) {
-        return;
-    }
-    if ("" == mContentId.ptr()) {
-        return;
-    }
-    if (::sceAtomicAdd32Relaxed(&mContentId.value->ref, -1) == 1) {
-        (::MtString::mpAllocator)->memFree(static_cast<void*>(mContentId.value));
-    }
-    mContentId.value = nullptr;
-}
+inline nCaplink::LoginReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::LoginReqCtx::getDTI() const {
-    return nCaplink::LoginReqCtx::DTI;
+nCaplink::LoginReqCtx::MyDTI nCaplink::LoginReqCtx::DTI("LoginReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
+
+MtObject* nCaplink::LoginReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::LoginReqCtx;
 }
 
 __attribute__((weak)) void nCaplink::LoginReqCtx::update() {
@@ -111,14 +91,6 @@ void nCaplink::LoginReqCtx::reqAuth() {
         }
         mPhase = 5;
     }
-}
-
-inline nCaplink::LoginReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::LoginReqCtx::MyDTI nCaplink::LoginReqCtx::DTI("LoginReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
-
-MtObject* nCaplink::LoginReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::LoginReqCtx;
 }
 
 void nCaplink::LoginReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -291,5 +263,33 @@ void nCaplink::LoginReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::LoginReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::LoginReqCtx::getDTI() const {
+    return nCaplink::LoginReqCtx::DTI;
+}
+
+void nCaplink::LoginAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mIsLogin = false;
+    ::memset(static_cast<void*>(&mMyInfo), 0, 640ul);
+    if (mMessage.value != nullptr) {
+        if ("" != mMessage.ptr()) {
+            if (::sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) == 1) {
+                (::MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
+            }
+            mMessage.value = nullptr;
+        }
+    }
+    if (mContentId.value == nullptr) {
+        return;
+    }
+    if ("" == mContentId.ptr()) {
+        return;
+    }
+    if (::sceAtomicAdd32Relaxed(&mContentId.value->ref, -1) == 1) {
+        (::MtString::mpAllocator)->memFree(static_cast<void*>(mContentId.value));
+    }
+    mContentId.value = nullptr;
 }
 

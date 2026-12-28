@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAIService::getDTI() const {
-    return cAIService::DTI;
+inline cAIService::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIService::MyDTI cAIService::DTI("cAIService", &::cAIObject::DTI, 48ul, 0u, 0u);
+
+MtObject* cAIService::MyDTI::newInstance() const {
+    return new (16u) cAIService;
 }
 
 cAIService::cAIService() : mID(0), mAttribute(0) {
@@ -40,6 +44,13 @@ void cAIService::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mID", &mID, 1u, 0u);
 }
 
+MT_CTSTR cAIService::getDTIName() {
+    return getDTI().mName;
+}
+
+void cAIService::setDTIName(MT_CTSTR) {
+}
+
 void cAIService::lock() {
     if (!((sAI::mpInstance)->::cSystem::mThreadSafe || (cSystem::mJobSafe))) {
         return;
@@ -58,18 +69,7 @@ void cAIService::unlock() {
     }
 }
 
-MT_CTSTR cAIService::getDTIName() {
-    return getDTI().mName;
-}
-
-void cAIService::setDTIName(MT_CTSTR) {
-}
-
-inline cAIService::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIService::MyDTI cAIService::DTI("cAIService", &::cAIObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cAIService::MyDTI::newInstance() const {
-    return new (16u) cAIService;
+const MtDTI& cAIService::getDTI() const {
+    return cAIService::DTI;
 }
 

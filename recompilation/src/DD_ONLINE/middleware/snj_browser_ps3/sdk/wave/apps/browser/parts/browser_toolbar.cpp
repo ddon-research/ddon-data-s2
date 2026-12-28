@@ -47,11 +47,6 @@ using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool ToolBar_WBP(TWnd in_wnd, TEvent* in_event) __asm__("ToolBar_WBP");
-static __attribute__((used)) slim_bool ToolBar_WBP(TWnd in_wnd, TEvent* in_event) {
-    DDON_STUB("ToolBar_WBP")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
@@ -59,33 +54,23 @@ using slim_bool = unsigned int;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static slim_bool ToolBar_HandleAction(TWnd in_wnd, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) __asm__("ToolBar_HandleAction");
-static __attribute__((used)) slim_bool ToolBar_HandleAction(TWnd in_wnd, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) {
-    DDON_STUB("ToolBar_HandleAction")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool ToolBar_HandleGotFocus(TWnd in_wnd, TWnd in_lost, TEvent* in_event) __asm__("ToolBar_HandleGotFocus");
-static __attribute__((used)) slim_bool ToolBar_HandleGotFocus(TWnd in_wnd, TWnd in_lost, TEvent* in_event) {
-    DDON_STUB("ToolBar_HandleGotFocus")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool ToolBar_HandleLostFocus(TWnd in_wnd, TWnd in_got, TEvent* in_event) __asm__("ToolBar_HandleLostFocus");
-static __attribute__((used)) slim_bool ToolBar_HandleLostFocus(TWnd in_wnd, TWnd in_got, TEvent* in_event) {
-    DDON_STUB("ToolBar_HandleLostFocus")
+__attribute__((weak)) TToolBar ToolBar_New(TStandardBrowser in_browser) {
+    DDON_STUB("ToolBar_New")
     return {};
 }
 
-__attribute__((weak)) TToolBar ToolBar_New(TStandardBrowser in_browser) {
-    DDON_STUB("ToolBar_New")
+static __attribute__((used)) slim_bool ToolBar_WBP(TWnd in_wnd, TEvent* in_event) {
+    DDON_STUB("ToolBar_WBP")
     return {};
 }
 
@@ -122,5 +107,20 @@ __attribute__((weak)) void TToolBar_SetFocus(TToolBar self) {
 __attribute__((weak)) void TToolBar_UpdateLabel(TToolBar self, TWnd in_button) {
     DDON_STUB("TToolBar_UpdateLabel")
     /* stub */
+}
+
+static __attribute__((used)) slim_bool ToolBar_HandleAction(TWnd in_wnd, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) {
+    DDON_STUB("ToolBar_HandleAction")
+    return {};
+}
+
+static __attribute__((used)) slim_bool ToolBar_HandleGotFocus(TWnd in_wnd, TWnd in_lost, TEvent* in_event) {
+    DDON_STUB("ToolBar_HandleGotFocus")
+    return {};
+}
+
+static __attribute__((used)) slim_bool ToolBar_HandleLostFocus(TWnd in_wnd, TWnd in_got, TEvent* in_event) {
+    DDON_STUB("ToolBar_HandleLostFocus")
+    return {};
 }
 

@@ -20,11 +20,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uFacial::usage() {
+inline uFacial::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFacial::MyDTI uFacial::DTI("uFacial", &::cUnit::DTI, 128ul, 0u, 0u);
+
+MtObject* uFacial::MyDTI::newInstance() const {
+    return new (16u) uFacial;
 }
 
-const MtDTI& uFacial::getDTI() const {
-    return uFacial::DTI;
+void uFacial::usage() {
 }
 
 uFacial::~uFacial() {
@@ -65,23 +69,13 @@ void uFacial::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPause", &mPause, 0u, 0u);
 }
 
-void uFacial::setup() {
-    this->cUnit::setup();
-}
-
-__attribute__((weak)) void uFacial::move() {
-    DDON_STUB("uFacial::move")
-    /* stub */
-}
-
-void uFacial::draw(cDraw* pdraw) {
-}
+static auto ddon_emit_0x01b5e740 __attribute__((used)) = &uFacial::getModel;
 
 void uFacial::attachModel(uModel* pModel) {
     mpModel = pModel;
 }
 
-static auto ddon_emit_0x01b5e740 __attribute__((used)) = &uFacial::getModel;
+static auto ddon_emit_0x01b5e750 __attribute__((used)) = &uFacial::getPattern;
 
 void uFacial::setPattern(rFacialPattern* ppat) {
     if (ppat == mpPattern) {
@@ -98,7 +92,7 @@ void uFacial::setPattern(rFacialPattern* ppat) {
     setupFacialWork();
 }
 
-static auto ddon_emit_0x01b5e750 __attribute__((used)) = &uFacial::getPattern;
+static auto ddon_emit_0x01b5e760 __attribute__((used)) = &uFacial::getAnimation;
 
 void uFacial::setAnimation(rFacialAnimation* pRAnimation) {
     if (pRAnimation == mpAnimation) {
@@ -114,64 +108,6 @@ void uFacial::setAnimation(rFacialAnimation* pRAnimation) {
     }
     setupFacialWork();
 }
-
-static auto ddon_emit_0x01b5e760 __attribute__((used)) = &uFacial::getAnimation;
-
-void uFacial::updateFrame() {
-    // Approximate from the ELF
-    mFrame = mFrame + (mSpeed * mDeltaTime);
-    if (mpAnimation != nullptr) {
-        if (mpNowTrackKeyIndexArray != nullptr) {
-            if (mpAnimation->mHeader.TrackNum != 0) {
-                s32* v0_0 = mpNowTrackKeyIndexArray;
-                unsigned int i0_3 = 0;
-                for (rFacialAnimation* v0_5 = mpAnimation;;) {
-                    const MtFCurve::DescKey* t0 = v0_5->getKey(i0_3, v0_0[i0_3] + 1);
-                    if (t0 != nullptr) {
-                        if (t0->frame < static_cast<int>(mFrame)) {
-                            s32 t1 = mpAnimation->getKeyIndex(i0_3, mFrame, mpNowTrackKeyIndexArray[i0_3] + 1);
-                            mpNowTrackKeyIndexArray[i0_3] = t1;
-                        }
-                    }
-                    if ((i0_3 + 1u) >= mpAnimation->mHeader.TrackNum) {
-                        break;
-                    } else {
-                        v0_0 = mpNowTrackKeyIndexArray;
-                        i0_3 += 1u;
-                        v0_5 = mpAnimation;
-                    }
-                }
-            }
-        }
-    }
-}
-
-void uFacial::setFrame(f32 fnum) {
-    // Approximate from the ELF
-    mFrame = fnum;
-    if (mpAnimation != nullptr) {
-        if (mpNowTrackKeyIndexArray != nullptr) {
-            if (mpAnimation->mHeader.TrackNum != 0) {
-                u32 i = 0;
-                rFacialAnimation* v0_5 = mpAnimation;
-                u32 v0_8 = mpAnimation->mHeader.TrackNum - 1u;
-                for (f32 v0_9 = fnum;;) {
-                    s32 t0 = v0_5->getKeyIndex(i, v0_9, 0);
-                    mpNowTrackKeyIndexArray[i] = t0;
-                    if (i == v0_8) {
-                        break;
-                    } else {
-                        i = i + 1u;
-                        v0_5 = mpAnimation;
-                        v0_9 = mFrame;
-                    }
-                }
-            }
-        }
-    }
-}
-
-static auto ddon_emit_0x01b5e770 __attribute__((used)) = &uFacial::getFrame;
 
 s32 uFacial::getREyeJointNo() {
     if (mpAnimation != nullptr) {
@@ -195,19 +131,95 @@ s32 uFacial::getLEyeJointNo() {
 void uFacial::setLEyeJointNo(s32 NewEyeJointNo) {
 }
 
-MT_CTSTR uFacial::getName() {
-    if (mpAnimation != nullptr) {
-        MT_CTSTR path = mpAnimation->getPath();
-        s32 i;
-        s32 p = 0;
-        for (i = 0; path[i] != '\0'; i++) {
-            if (path[i] == '\\') {
-                p = i + 1;
-            }
-        }
-        return &path[p];
+static auto ddon_emit_0x01b5e770 __attribute__((used)) = &uFacial::getFrame;
+
+void uFacial::setFrame(f32 fnum) {
+    mFrame = fnum;
+    if (mpAnimation == nullptr || mpNowTrackKeyIndexArray == nullptr) {
+        return;
     }
-    return cUnit::getName();
+    const u32 TrackNum = mpAnimation->getTrackNum();
+    for (u32 i = 0; i < TrackNum; i++) {
+        mpNowTrackKeyIndexArray[i] = mpAnimation->getKeyIndex(i, mFrame, 0);
+    }
+}
+
+void uFacial::setup() {
+    this->cUnit::setup();
+}
+
+void uFacial::move() {
+    if (mpModel != nullptr && !mpModel->isEnable()) {
+        detachModel();
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpPattern == nullptr || mpAnimation == nullptr) {
+        return;
+    }
+    updateFacial();
+    updateEye();
+    mpModel->updateWorldMatrixEx(0);
+    if (!mPause) {
+        updateFrame();
+    }
+    const f32 FrameMax = getFrameNum();
+    if (mFrame >= FrameMax) {
+        if (mLoop) {
+            mFrame -= FrameMax;
+            memset(mpNowTrackKeyIndexArray, 0, sizeof(s32) * mpAnimation->getTrackNum());
+        } else {
+            mFrame = FrameMax - 1.0f;
+        }
+    }
+}
+
+__attribute__((weak)) void uFacial::updateFacial() {
+    DDON_STUB("uFacial::updateFacial")
+    /* stub */
+}
+
+void uFacial::updateEye() {
+    if (mpAnimation == nullptr) {
+        return;
+    }
+    if (mpAnimation->isEnableExtendEye()) {
+        return;
+    }
+    uModel::Joint* pj = nullptr;
+    const s32 EyeJointNoRight = mpAnimation ? mpAnimation->getEyeJointNoRight() : -1;
+    const s32 EyeJointNoLeft = mpAnimation ? mpAnimation->getEyeJointNoLeft() : 0;
+    pj = mpModel->mJointTable[EyeJointNoRight & 0xff] == 0xff ? nullptr : &mpModel->mJoint[mpModel->mJointTable[EyeJointNoRight & 0xff]];
+    if (pj) {
+        updateEyeJoint(EyeJointNoRight);
+        MtMatrix mat(pj->mQuat);
+        mat.mulRotTransXYZ(MtVector3(mpAnimation->getValue(rFacialAnimation::EYE_DEFAULT_TRACK_RY, mFrame, mpNowTrackKeyIndexArray[rFacialAnimation::EYE_DEFAULT_TRACK_RY]), mpAnimation->getValue(rFacialAnimation::EYE_DEFAULT_TRACK_RX, mFrame, mpNowTrackKeyIndexArray[rFacialAnimation::EYE_DEFAULT_TRACK_RX]), 0.0f), pj->mTrans);
+        pj->mQuat.setRotationMatrix(mat);
+    }
+    pj = mpModel->mJointTable[EyeJointNoLeft & 0xff] == 0xff ? nullptr : &mpModel->mJoint[mpModel->mJointTable[EyeJointNoLeft & 0xff]];
+    if (pj) {
+        updateEyeJoint(EyeJointNoLeft);
+        MtMatrix mat(pj->mQuat);
+        mat.mulRotTransXYZ(MtVector3(mpAnimation->getValue(rFacialAnimation::EYE_DEFAULT_TRACK_LY, mFrame, mpNowTrackKeyIndexArray[rFacialAnimation::EYE_DEFAULT_TRACK_LY]), mpAnimation->getValue(rFacialAnimation::EYE_DEFAULT_TRACK_LX, mFrame, mpNowTrackKeyIndexArray[rFacialAnimation::EYE_DEFAULT_TRACK_LX]), 0.0f), pj->mTrans);
+        pj->mQuat.setRotationMatrix(mat);
+    }
+}
+
+void uFacial::updateFrame() {
+    mFrame += mSpeed * mDeltaTime;
+    if (mpAnimation == nullptr || mpNowTrackKeyIndexArray == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < mpAnimation->getTrackNum(); i++) {
+        const MtFCurve::DescKey* pKey = mpAnimation->getKey(i, mpNowTrackKeyIndexArray[i] + 1);
+        if (pKey == nullptr) {
+            continue;
+        }
+        if (static_cast<s32>(mFrame) > pKey->frame) {
+            mpNowTrackKeyIndexArray[i] = mpAnimation->getKeyIndex(i, mFrame, mpNowTrackKeyIndexArray[i] + 1);
+        }
+    }
 }
 
 void uFacial::setupFacialWork() {
@@ -272,26 +284,41 @@ void uFacial::setupFacialWork() {
     }
 }
 
-__attribute__((weak)) void uFacial::updateFacial() {
-    DDON_STUB("uFacial::updateFacial")
-    /* stub */
-}
-
-__attribute__((weak)) void uFacial::updateEye() {
-    DDON_STUB("uFacial::updateEye")
-    /* stub */
-}
-
 __attribute__((weak)) void uFacial::updateEyeJoint(u32 TargetEyeJointNo) {
     DDON_STUB("uFacial::updateEyeJoint")
     /* stub */
 }
 
-inline uFacial::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uFacial::draw(cDraw* pdraw) {
+}
 
-uFacial::MyDTI uFacial::DTI("uFacial", &::cUnit::DTI, 128ul, 0u, 0u);
+MT_CTSTR uFacial::getName() {
+    if (mpAnimation != nullptr) {
+        MT_CTSTR path = mpAnimation->getPath();
+        s32 i;
+        s32 p = 0;
+        for (i = 0; path[i] != '\0'; i++) {
+            if (path[i] == '\\') {
+                p = i + 1;
+            }
+        }
+        return &path[p];
+    }
+    return cUnit::getName();
+}
 
-MtObject* uFacial::MyDTI::newInstance() const {
-    return new (16u) uFacial;
+const MtDTI& uFacial::getDTI() const {
+    return uFacial::DTI;
+}
+
+inline void uFacial::detachModel() {
+    mpModel = nullptr;
+}
+
+inline s32 uFacial::getFrameNum() {
+    if (mpAnimation != nullptr) {
+        return mpAnimation->getFrameNum();
+    }
+    return 0;
 }
 

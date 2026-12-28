@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEmLvUpCtrl::getDTI() const {
-    return cpEmLvUpCtrl::DTI;
+inline cpEmLvUpCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEmLvUpCtrl::MyDTI cpEmLvUpCtrl::DTI("cpEmLvUpCtrl", &::cpComponent::DTI, 104ul, 0u, 0u);
+
+MtObject* cpEmLvUpCtrl::MyDTI::newInstance() const {
+    return new (16u) cpEmLvUpCtrl;
 }
 
 void* cpEmLvUpCtrl::operator new(size_t sz, u32 align) {
@@ -102,16 +106,42 @@ void cpEmLvUpCtrl::changeLv(u32 Lv, nEnemy::PARAM_RESET_TYPE resetType) {
     pEmParamCtrl->calcSetStatus(cpEmParamCtrl::TYPE_ALL, resetType);
 }
 
-__attribute__((weak)) void cpEmLvUpCtrl::calcEmLvUpParam(u32 Lv) {
-    DDON_STUB("cpEmLvUpCtrl::calcEmLvUpParam")
-    /* stub */
+void cpEmLvUpCtrl::calcEmLvUpParam(u32 Lv) {
+    if (mpResource == nullptr) {
+        return;
+    }
+    u32 dataNum = mpResource->getDataNum();
+    const cEmLvUpParam* pUpperParam = nullptr;
+    const cEmLvUpParam* pLowerParam = nullptr;
+    for (u32 i = 0; i < dataNum; ++i) {
+        const cEmLvUpParam* pData = mpResource->getData(i);
+        if (pData == nullptr) {
+            return;
+        }
+        if (pData->mLv == Lv) {
+            mpLvUpParam->copy(pData);
+            return;
+        }
+        if (pData->mLv > Lv) {
+            pUpperParam = pData;
+            pLowerParam = mpResource->getData(i - 1);
+            break;
+        }
+    }
+    if (pUpperParam == nullptr || pLowerParam == nullptr) {
+        return;
+    }
+    f32 upperWeight = 0.0f;
+    f32 diffLvMax = static_cast<f32>(pUpperParam->mLv - pLowerParam->mLv);
+    f32 diffLv = static_cast<f32>(Lv - pLowerParam->mLv);
+    if (diffLvMax < 1.1920929e-07f) {
+        return;
+    }
+    upperWeight = diffLv / diffLvMax;
+    weightCopy(mpLvUpParam, upperWeight, pUpperParam, pLowerParam);
 }
 
-inline cpEmLvUpCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEmLvUpCtrl::MyDTI cpEmLvUpCtrl::DTI("cpEmLvUpCtrl", &::cpComponent::DTI, 104ul, 0u, 0u);
-
-MtObject* cpEmLvUpCtrl::MyDTI::newInstance() const {
-    return new (16u) cpEmLvUpCtrl;
+const MtDTI& cpEmLvUpCtrl::getDTI() const {
+    return cpEmLvUpCtrl::DTI;
 }
 

@@ -32,8 +32,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateGrandMission::getDTI() const {
-    return cTalkStateGrandMission::DTI;
+inline cTalkStateGrandMission::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateGrandMission::MyDTI cTalkStateGrandMission::DTI("cTalkStateGrandMission", &::cTalkState::DTI, 32ul, 0u, 0u);
+
+MtObject* cTalkStateGrandMission::MyDTI::newInstance() const {
+    return new (16u) cTalkStateGrandMission;
 }
 
 void* cTalkStateGrandMission::operator new(size_t sz, u32 align) {
@@ -343,26 +347,66 @@ void cTalkStateGrandMission::update() {
     }
 }
 
-void cTalkStateGrandMission::updateUnitPtr() {
-    if (mpGUIContentsExecutor == nullptr) {
+void cTalkStateGrandMission::routineInit() {
+    bool isJoin = false;
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true) || static_cast<sNetworkExt*>(sNetwork::getInstance())->isEntryBoardItem()) {
+        if (sQuestManagerExt::getInstance()->getContentEntryNpcId() != 0
+            && sQuestManagerExt::getInstance()->getContentEntryNpcId() != sTalkManager::getInstance()->getNpcId()) {
+            setRno0(R0_DISABLE_INIT, 0);
+            return;
+        }
+        isJoin = true;
+    }
+    mNpcId = sTalkManager::getInstance()->getNpcId();
+    cCycleQuestSubCategoryManager* pMgr = sQuestManagerExt::getInstance()->getCycleContentsSubCategoryMgr(mNpcId);
+    if (pMgr == nullptr) {
+        setRno0(R0_END, 0);
         return;
     }
-    mpGUIContentsExecutor->updateUnitPtr();
+    u32 scheduleId = pMgr->getCycleContentsScheduleId();
+    if (scheduleId == 0) {
+        setRno0(R0_END, 0);
+        return;
+    }
+    if (isJoin) {
+        u32 scid = sQuestManagerExt::getInstance()->getNowCallCycleContentsScheduleId();
+        if (scid != scheduleId) {
+            setRno0(R0_DISABLE_INIT, 0);
+            return;
+        }
+    }
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCycleContentsSituationInfoList(scheduleId);
+    setRno0(R0_WAIT, 0);
 }
 
-__attribute__((weak)) void cTalkStateGrandMission::routineInit() {
-    DDON_STUB("cTalkStateGrandMission::routineInit")
-    /* stub */
+void cTalkStateGrandMission::routineWait() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST) == sNetworkExt::NET_STAT_ERROR) {
+        setRno0(R0_ERROR, 0);
+    } else if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST) == sNetworkExt::NET_STAT_SUCCESS) {
+        QuestContentsSituationInfoVec& contents = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestCOntentsSituationInfoRef();
+        for (u32 i = 0; i < contents.length(); i++) {
+            sQuestManagerExt::getInstance()->loadQuestResource(nQuest::QUEST_ID(contents[i]->m_unQuestId));
+        }
+        setRno0(R0_COPY, 0);
+    }
 }
 
-__attribute__((weak)) void cTalkStateGrandMission::routineWait() {
-    DDON_STUB("cTalkStateGrandMission::routineWait")
-    /* stub */
-}
-
-__attribute__((weak)) void cTalkStateGrandMission::routineCreate() {
-    DDON_STUB("cTalkStateGrandMission::routineCreate")
-    /* stub */
+void cTalkStateGrandMission::routineCreate() {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
+        return;
+    }
+    if (mpGUIContentsExecutor == nullptr) {
+        mpGUIContentsExecutor = new (16u) cGUIContentsExecutor(static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader());
+    }
+    if (mpGUIContentsExecutor != nullptr) {
+        mpGUIContentsExecutor->start(0);
+        mpGUIContentsExecutor->setNpcId(mNpcId);
+    }
+    sQuestManagerExt::getInstance()->setNowCallEntryBoardContentsType(nNetSv::CONTENT_TYPE_CYCLE);
+    sQuestManagerExt::getInstance()->notifyOpenEntryBoard();
+    setRno0(R0_DISP, 0);
 }
 
 void cTalkStateGrandMission::routineDisp() {
@@ -418,14 +462,53 @@ void cTalkStateGrandMission::routineWaitEntry() {
     }
 }
 
-__attribute__((weak)) void cTalkStateGrandMission::routineSynchroLeader() {
-    DDON_STUB("cTalkStateGrandMission::routineSynchroLeader")
-    /* stub */
+void cTalkStateGrandMission::routineSynchroLeader() {
+    if (mpGUIContentsExecutor != nullptr) {
+        mpGUIContentsExecutor->update();
+    }
+    nNet::stEntryBoardItemInfo& info = static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyBoardInfo();
+    s32 minMember = info.memberNumMin;
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true) &&
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPlayEntryNum() >= minMember &&
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPlayEntryNum() == static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionMemberNum(true)) {
+        u32 scheduleId = 0;
+        cCycleQuestSubCategoryManager* pMgr = sQuestManagerExt::getInstance()->getCycleContentsSubCategoryMgr(sTalkManager::getInstance()->getNpcId());
+        if (pMgr != nullptr) {
+            scheduleId = pMgr->getCycleContentsScheduleId();
+        }
+        if (scheduleId == 0) {
+            setRno0(R0_END, 0);
+            return;
+        }
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setPlayStartCycleContentsScheduleId(scheduleId);
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->startGameSessionRequest(1);
+        setRno0(R0_SYNCHRO_LEADER_WAIT, 0);
+    } else if (mpGUIContentsExecutor != nullptr) {
+        if (mpGUIContentsExecutor->getProc() == cGUIContentsExecutor::PR_EXIT_CANCEL) {
+            setRno0(R0_CANCEL, 0);
+        }
+    }
 }
 
-__attribute__((weak)) void cTalkStateGrandMission::routineSynchroLeaderWait() {
-    DDON_STUB("cTalkStateGrandMission::routineSynchroLeaderWait")
-    /* stub */
+void cTalkStateGrandMission::routineSynchroLeaderWait() {
+    if (mpGUIContentsExecutor != nullptr) {
+        mpGUIContentsExecutor->update();
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
+        nNet::cResult ret;
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->waitSessionManager(nNet::cProgress::CTRL_IDX_START_SESSION, ret);
+        if (ret.isSuccess()) {
+            setRno0(R0_END, 0);
+            return;
+        }
+        if (ret.isError()) {
+            setRno0(R0_CANCEL, 0);
+            return;
+        }
+    }
+    if (mpGUIContentsExecutor != nullptr && mpGUIContentsExecutor->getProc() == cGUIContentsExecutor::PR_EXIT_CANCEL) {
+        setRno0(R0_CANCEL, 0);
+    }
 }
 
 void cTalkStateGrandMission::routineSynchro() {
@@ -470,6 +553,13 @@ void cTalkStateGrandMission::routineDisableInit() {
     }
 }
 
+void cTalkStateGrandMission::updateUnitPtr() {
+    if (mpGUIContentsExecutor == nullptr) {
+        return;
+    }
+    mpGUIContentsExecutor->updateUnitPtr();
+}
+
 cTalkStateGrandMission::cTalkStateGrandMission() {
     mpGUIContentsExecutor = nullptr;
     mNpcId = 0;
@@ -486,11 +576,7 @@ cTalkStateGrandMission::~cTalkStateGrandMission() {
 void cTalkStateGrandMission::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateGrandMission::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateGrandMission::MyDTI cTalkStateGrandMission::DTI("cTalkStateGrandMission", &::cTalkState::DTI, 32ul, 0u, 0u);
-
-MtObject* cTalkStateGrandMission::MyDTI::newInstance() const {
-    return new (16u) cTalkStateGrandMission;
+const MtDTI& cTalkStateGrandMission::getDTI() const {
+    return cTalkStateGrandMission::DTI;
 }
 

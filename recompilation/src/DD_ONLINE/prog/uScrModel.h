@@ -154,6 +154,16 @@ inline const MtVector3& uScrModel::getOffsetPos() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void uScrBaseModel::setOffsetPos(const MtVector3& ofs) {
+    mOffsetPos = ofs;
+    mMoveSkip = false;
+}
+
+__attribute__((used)) inline void uScrModel::setOffsetPos(const MtVector3& ofs) {
+    mOffsetPos = ofs;
+    mMoveSkip = false;
+}
+
 inline void* uScrBaseModel::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uScrBaseModel::DTI)->memAlloc(sz, align, ::uScrBaseModel::DTI.::MtDTI::getID());
 }

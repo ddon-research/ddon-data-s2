@@ -29,6 +29,7 @@ using u32 = unsigned int;
 
 class cShlParamEnchant : public cShlParamBase
 {
+    friend class uShlEnchant;
 public:
     class MyDTI;
 public:
@@ -204,6 +205,20 @@ __attribute__((used)) inline void cShlParamEnchant::copy(const cShlParamBase* pP
         mEnchantExtendRate[i] = pParam->mEnchantExtendRate[i];
     }
     mKillDistance = pParam->mKillDistance;
+}
+
+inline f32 cShlParamEnchant::getEnchantRateSkill(s32 skill_lv) const {
+    if (skill_lv >= 1 && skill_lv <= 10) {
+        return mEnchantExtendRate[skill_lv - 1];
+    }
+    return 0.0f;
+}
+
+inline f32 cShlParamEnchant::getEnchantTimeSkill(s32 skill_lv) const {
+    if (skill_lv < 1 || skill_lv > 10) {
+        return 0.0f;
+    }
+    return mEnchantExtendTime[skill_lv - 1];
 }
 
 inline void uShlEnchant::storeCustomSkillLevel() {

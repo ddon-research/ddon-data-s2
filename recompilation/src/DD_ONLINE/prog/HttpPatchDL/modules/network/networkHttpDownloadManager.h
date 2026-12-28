@@ -126,7 +126,7 @@ namespace via {
                             static MtAllocator* getAllocator();
                             static void setAllocator(u32);
                             static void* operator new(size_t sz, u32 align);
-                            static void* operator new[](size_t sz, u32 align);
+                            static void* operator new[](size_t sz, u32 align = 16);
                             static void* operator new(size_t sz, void* p_addr);
                             static void* operator new[](size_t sz, void* p_addr);
                             static void operator delete(void* p_addr);
@@ -234,9 +234,19 @@ inline void* via::module::network::utility::HttpDownloadManager::UriTbl::Uri::op
 #include "../../../../../MT/MtAllocator.h"
 #include "../../../../../MT/MtMemoryAllocator.h"
 
+inline s32 via::module::network::utility::HttpDownloadManager::taskNext(const size_t task_index, MtString* & ptr) {
+    return mPathUriTbl.next(task_index, ptr);
+}
+
 inline void via::module::network::utility::HttpDownloadManager::taskReceiveHeader(size_t task_index, size_t uri_index, const MtString& uri_path_str, const HttpClient::ResponseHeader& header, HttpClient::RecvBuf& next_buf) {
     if (mListenerPtr != nullptr) {
         mListenerPtr->onReceiveHeader(task_index, uri_index, uri_path_str, header, next_buf);
+    }
+}
+
+inline void via::module::network::utility::HttpDownloadManager::taskStart(size_t task_index, size_t uri_index, const MtString& uri_path_str) {
+    if (mListenerPtr != nullptr) {
+        mListenerPtr->onStart(task_index, uri_index, uri_path_str);
     }
 }
 
@@ -259,13 +269,61 @@ inline void via::module::network::utility::HttpDownloadManager::Task::clear() {
     mCbReceiveLength = 0u;
 }
 
+inline void via::module::network::utility::HttpDownloadManager::Task::dispatch(via::module::network::utility::HttpDownloadManager* ptr, size_t index) {
+    MtNetSubObject::ScopedLock asl(this);
+    mManagerPtr = ptr;
+    mIndex = index;
+}
+
+inline bool via::module::network::utility::HttpDownloadManager::Task::isEnd() {
+    MtNetSubObject::ScopedLock asl(this);
+    return mManagerPtr == nullptr;
+}
+
+inline via::module::network::utility::HttpDownloadManager::UriTbl::UriTbl() {
+    clear();
+}
+
 inline void via::module::network::utility::HttpDownloadManager::UriTbl::abort() {
     MtNetSubObject::ScopedLock lock(this);
     mIsAbort = true;
 }
 
+inline bool via::module::network::utility::HttpDownloadManager::UriTbl::isFail(s32& error) {
+    MtNetSubObject::ScopedLock asl(this);
+    if (mIsAbort) {
+        error = 1;
+        return true;
+    }
+    if (mIsFail) {
+        error = mLastError;
+        return true;
+    }
+    return false;
+}
+
+inline MtAllocator* via::module::network::utility::HttpDownloadManager::UriTbl::Uri::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline void via::module::network::utility::HttpDownloadManager::UriTbl::Uri::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::via::module::network::utility::HttpDownloadManager::UriTbl::Uri::DTI)->memFree(p_addr);
+}
+
+inline void* via::module::network::utility::HttpDownloadManager::UriTbl::Uri::operator new[](size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(DTI)->memAlloc(sz, align, DTI.getID());
+}
+
+inline via::module::network::utility::HttpDownloadManager::UriTbl::Uri& via::module::network::utility::HttpDownloadManager::UriTbl::Uri::operator=(const via::module::network::utility::HttpDownloadManager::UriTbl::Uri& obj) {
+    mStr = obj.mStr;
+    mFailCount = obj.mFailCount;
+    mIsEnd = obj.mIsEnd;
+    mAffinity = obj.mAffinity;
+    mIsStart = obj.mIsStart;
+    mLastError = obj.mLastError;
+    mEcType = obj.mEcType;
+    return *this;
 }
 
 inline void via::module::network::utility::HttpDownloadManager::UriTbl::Uri::operator delete(void* p_addr) {

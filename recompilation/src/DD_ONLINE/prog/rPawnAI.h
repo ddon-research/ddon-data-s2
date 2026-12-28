@@ -221,6 +221,10 @@ inline void* rPawnAIAction::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 
+inline cPawnActInterBase* cPawnAIActInter::getInter() {
+    return mpCmdInter.get();
+}
+
 inline cPawnAIAction::cPawnAIAction() {
     mPawnActID = 0u;
     mLifeFrame = 600.0f;
@@ -247,6 +251,29 @@ inline cPawnAIAction::cPawnAIAction() {
     mSupportHpRateMin = 0.0f;
     mSupportHpRateMax = 1.0f;
     mAIPawnGroupThinkID = 0u;
+}
+
+inline u32 cPawnAIAction::exclusionByStamina(uCharacter* pOwner) const {
+    if (pOwner->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(pOwner);
+        if (!pHm->getContextPlayerInfo()) {
+            return 0;
+        }
+        f32 st_rate = pHm->getContextPlayerInfo()->getStamina() / pHm->getContextPlayerInfo()->getFinalMaxStamina();
+        if (st_rate > 0.8f) {
+            return mUseRateFromStaminaVeryHigh;
+        } else if (st_rate > 0.6f) {
+            return mUseRateFromStaminaHigh;
+        } else if (st_rate > 0.4f) {
+            return mUseRateFromStaminaMiddleHigh;
+        } else if (st_rate > 0.3f) {
+            return mUseRateFromStaminaMiddleLow;
+        } else if (st_rate > 0.2f) {
+            return mUseRateFromStaminaLow;
+        }
+        return mUseRateFromStaminaVeryLow;
+    }
+    return 100;
 }
 
 inline cPawnAIAction* cPawnAIAction::findActInterfaceFromID(rPawnAIAction* pRes, u32 id) {

@@ -17,6 +17,7 @@ class MtProperty;
 class MtPropertyList;
 class MtStream;
 class MtUI;
+class sVibration;
 
 // Declarations
 class rVibration;
@@ -32,6 +33,7 @@ using u8 = unsigned char;
 
 class rVibration : public cResource
 {
+    friend class sVibration;
 public:
     enum VIB_TYPE
     {

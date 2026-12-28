@@ -52,6 +52,7 @@ class cJob04ShortChargeEnd;
 class cJob04SoulImpact;
 class cJob06AnchorDischarge;
 class cJob06AnchorDischargeEnd;
+class cJob06BackStep;
 class cJob06IceSpearBegin;
 class cJob06IceSpearChargeShotSpear;
 class cJob06IceSpearMode;
@@ -98,12 +99,14 @@ class cQuestTask;
 class cSeedGameSvConnection;
 class cStateMagicChant;
 class cStateMagicShot;
+class cTalkStateRecoverWeak;
 class cpChargeCtrl;
 class cpHpDamageCtrl;
 class cpKeyCommand;
 class cpShlSelectorJob10Cs08;
 namespace nJobParam { class cHumanBaseInfo; }
 namespace nJobParam { class cJobInfo; }
+class sContextManager;
 class sControlManager;
 class sPlayerManager;
 class uGUIArisenCard;
@@ -156,6 +159,7 @@ class cContextPlayerInfo : public cContext
     friend class cJob04SoulImpact;
     friend class cJob06AnchorDischarge;
     friend class cJob06AnchorDischargeEnd;
+    friend class cJob06BackStep;
     friend class cJob06IceSpearBegin;
     friend class cJob06IceSpearChargeShotSpear;
     friend class cJob06IceSpearMode;
@@ -201,10 +205,12 @@ class cContextPlayerInfo : public cContext
     friend class cSeedGameSvConnection;
     friend class cStateMagicChant;
     friend class cStateMagicShot;
+    friend class cTalkStateRecoverWeak;
     friend class cpChargeCtrl;
     friend class cpHpDamageCtrl;
     friend class cpKeyCommand;
     friend class cpShlSelectorJob10Cs08;
+    friend class sContextManager;
     friend class sControlManager;
     friend class sPlayerManager;
     friend class uGUIArisenCard;
@@ -598,6 +604,30 @@ inline void* rJobBaseParam::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rAbilityList.h"
+
+inline void cContextPlayerInfo::addStamina(f32 add) {
+    mBaseInfo.setStamina(mBaseInfo.getStamina() + add);
+    if (mBaseInfo.getStamina() > getFinalMaxStamina()) {
+        mBaseInfo.setStamina(getFinalMaxStamina());
+    }
+    if (mBaseInfo.getStamina() < 0.0f) {
+        mBaseInfo.setStamina(0.0f);
+    }
+}
+
+inline const cAbilityParam* cContextPlayerInfo::getAbilityParam(nAbility::ABILITY_ID id, u32 index) const {
+    // unproven
+    if (id == nAbility::ABILITY_ID_NONE || id == nAbility::ABILITY_ERROR_ID || static_cast<unsigned int>(id) >= nAbility::ABILITY_ID_NUM) {
+        return nullptr;
+    }
+    const cAbilityData* pAbilityData = sGame::getInstance()->getAbilityData(id);
+    if (pAbilityData == nullptr) {
+        return nullptr;
+    }
+    const cAbilityParam* pAbilityParam = pAbilityData->getAbilityParam(index);
+    return pAbilityParam;
+}
 
 inline MtAllocator* cContextPlayerInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cContextPlayerInfo::DTI);
@@ -652,8 +682,17 @@ inline nHuman::CUSTOM_SKILL_ENUM cContextPlayerInfo::getCustomSkillPalletR(nHuma
     return mCustomSkillPalletR[index][group];
 }
 
+inline const nJobParam::cJobInfo& cContextPlayerInfo::getFinalJobInfo(u32 jobNo) const {
+    // unproven
+    return mFinalJobInfoList[nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(jobNo))];
+}
+
 inline f32 cContextPlayerInfo::getFinalMaxHP() const {
     return mBaseInfo.getFinalMaxHP();
+}
+
+inline f32 cContextPlayerInfo::getFinalMaxHPCheatCheck() const {
+    return mBaseInfo.getFinalMaxHPCheatCheck();
 }
 
 inline const nJobParam::cJobInfo& cContextPlayerInfo::getJobInfo(u32 JobNo) const {
@@ -669,6 +708,10 @@ inline nHuman::HM_SKILL_LV cContextPlayerInfo::getNormalSkillLv(const nHuman::GR
         return this->getNormalSkillLv(nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(this->mCurrentJob_pri)), nHuman::getNormalSkillIdArrayIndex(id));
     }
     return nHuman::HM_SKILL_LV_NONE;
+}
+
+inline cContextInstHm* cContextPlayerInfo::getOwnerContext() const {
+    return mpOwnerContext;
 }
 
 inline f32 cContextPlayerInfo::getStamina() const {
@@ -734,12 +777,30 @@ inline void cContextPlayerInfo::setNormalSkillLv(nHuman::HM_SKILL_LV NewValue, u
     mNormalSkillLv_pri[index0][index1] = NewValue;
 }
 
+inline void cContextPlayerInfo::setOwner(uHuman* powner) {
+    mpOwner = powner;
+}
+
 inline void cContextPlayerInfo::setOwnerContext(cContextInstHm* pInst) {
     mpOwnerContext = pInst;
 }
 
+inline void cContextPlayerInfo::setStamina(f32 stamina) {
+    mBaseInfo.setStamina(stamina);
+    if (stamina > mBaseInfo.getFinalMaxStamina()) {
+        mBaseInfo.setStamina(stamina);
+    }
+}
+
 inline void cContextPlayerInfo::setWeakHpMax(f32 NewValue) {
     mWeakHpMax_pri = NewValue;
+}
+
+inline void cContextPlayerInfo::subLostNum() {
+    if (mBaseInfo.getLostNum() > 0) {
+        u32 num = mBaseInfo.getLostNum();
+        mBaseInfo.setLostNum(num);
+    }
 }
 
 inline void cContextPlayerInfo::cAbility::clear() {
@@ -748,6 +809,13 @@ inline void cContextPlayerInfo::cAbility::clear() {
     mLevel = 1;
     mIsEnable = true;
     mIsUsed = false;
+}
+
+inline void cContextPlayerInfo::cAbility::copy(const cContextPlayerInfo::cAbility& src) {
+    mAbilityId = src.mAbilityId;
+    mLevel = src.mLevel;
+    mIsEnable = src.mIsEnable;
+    mIsUsed = src.mIsUsed;
 }
 
 inline void cContextPlayerInfo::operator delete(void* p_addr) {

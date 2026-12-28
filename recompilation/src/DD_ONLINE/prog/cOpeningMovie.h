@@ -111,6 +111,33 @@ inline void cOpeningMovie::setEndFadeType(u8 type) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sInputManager.h"
+#include "../../XFramework/uMovie.h"
+#include "../../XFramework/uScheduler.h"
+
+inline bool cOpeningMovie::checkSkipButton() {
+    return sInputManager::getInstance()->getCustomKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_START, 0) ||
+        sInputManager::getInstance()->getCustomKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_CANCEL, 0) ||
+        sInputManager::getInstance()->getCustomKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_MOUSE_CANCEL, 0);
+}
+
+inline bool cOpeningMovie::syncMovie() {
+    if (!mpScheduler || !mpScheduler->isEnable()) {
+        mpScheduler = nullptr;
+        return true;
+    }
+    s32 index = mpScheduler->getUnitIndex(uMovie::DTI, "Movie");
+    if (index >= 0) {
+        uMovie* pMovie = static_cast<uMovie*>(mpScheduler->getUnit(index));
+        if (pMovie) {
+            if (!pMovie->isPlayable()) {
+                return false;
+            }
+            mpMovie = pMovie;
+        }
+    }
+    return true;
+}
 
 inline MtAllocator* cOpeningMovie::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cOpeningMovie::DTI);

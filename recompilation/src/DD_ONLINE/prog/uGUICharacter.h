@@ -1230,9 +1230,6 @@ inline uGUICharacter::cSkillInfo::cSkillInfo() : uGUIBase::cScrollListInfoBase(0
     this->::uGUIBase::cScrollListInfoBase::mItemType = 1;
 }
 
-inline uGUICharacter::stVariable::stVariable() {
-}
-
 inline uGUICharacter::stStatus::stStatus() {
     this->mpObjMsgMAtkBaseVal = nullptr;
     this->mpObjMsgMAtkBase = nullptr;
@@ -1295,27 +1292,6 @@ inline uGUICharacter::cSkillHeaderItem::cSkillHeaderItem() {
     this->mpInstAnim = nullptr;
 }
 
-inline uGUICharacter::stMoney::stMoney() {
-}
-
-inline uGUICharacter::stMoneyItem::stMoneyItem() {
-}
-
-inline uGUICharacter::stTicketItem::stTicketItem() {
-}
-
-inline uGUICharacter::stOtherItem::stOtherItem() {
-}
-
-inline uGUICharacter::stGainItem::stGainItem() {
-}
-
-inline uGUICharacter::stCraftSkill::stCraftSkill() {
-}
-
-inline uGUICharacter::stReviewItem::stReviewItem() {
-}
-
 inline void* uGUICharacter::cResistInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1353,14 +1329,118 @@ inline uGUICharacter::cJobInfo::cJobInfo() : uGUIBase::cScrollListInfoBase(0.0f,
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cEditParam.h"
 #include "cMenuBase.h"
+#include "rCharacterEdit.h"
+#include "sContextManager.h"
 #include "sMenu.h"
+#include "uGUIPopDetail01.h"
+#include "uGUIPopItemSelect.h"
+#include "uGUIPopSkillInfo.h"
+
+#include <string.h>
+inline void uGUICharacter::adjustResistCursor() {
+    cResistInfo* pInfo = getResistInfo();
+    if (pInfo != nullptr) {
+        if (pInfo->mIsAbility) {
+            setObjectMessage(mResist.mpObjMsgExp, static_cast<sGUIExt*>(sGUI::getInstance())->getAbilityExplain(mpGMDAbilityInfo, pInfo->mId), 0, false);
+        } else {
+            setObjectMessage(mResist.mpObjMsgExp, "", 0, false);
+        }
+    }
+}
+
+inline void uGUICharacter::adjustTab() {
+    const u32 select = mpTabCtrl != nullptr ? mpTabCtrl->getCurrentPos() : 0;
+    mMain.mTab.setFocus(select, true, true);
+}
+
+inline void uGUICharacter::eventAdjustCursor() {
+    switch (mFlowId) {
+    case FLOW_EQUIP:
+        adjustEquipCursor();
+        break;
+    case FLOW_SKILL:
+        adjustSkillCursor();
+        break;
+    }
+}
+
+inline void uGUICharacter::eventCancel() {
+    switch (mFlowId) {
+    case FLOW_EQUIP:
+    case FLOW_RESIST:
+    case FLOW_JOB:
+    case FLOW_SKILL:
+    case FLOW_MONEY:
+    case FLOW_CRAFT:
+        setFlowId(FLOW_END);
+        break;
+    }
+}
+
+inline void uGUICharacter::eventSubMenu() {
+    if (mFlowId == FLOW_EQUIP) {
+        setFlowId(FLOW_EQUIP_CMD);
+    }
+}
+
+inline MT_CTSTR uGUICharacter::getArtsMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDArts, index);
+}
+
+inline const nJobParam::cHumanBaseInfo* uGUICharacter::getBaseInfo(const cContextInstHm* pContext) {
+    const cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(pContext);
+    if (pPlInfo == nullptr) {
+        return nullptr;
+    }
+    return &pPlInfo->getBaseInfo();
+}
+
+inline MT_CTSTR uGUICharacter::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
 
 inline const cContextInstHm* uGUICharacter::getContext() {
     if (sMenu::getInstance()->mMenuDispStatus.mMenuRno[cMenuDispStatus::DISP_STATUS_RNO_BASE] != cMenuDispStatus::RNO_DISP) {
         return nullptr;
     }
     return sMenu::getInstance()->mMenuDispStatus.getContext();
+}
+
+inline cContextInstHm* uGUICharacter::getContextOrigin() {
+    if (mMode == MODE_PLAYER) {
+        return sContextManager::getInstance()->getContextMyPlayer();
+    } else {
+        return sContextManager::getInstance()->getMyPawnContext(mMain.mPawnId, 0);
+    }
+}
+
+inline cEquipData* uGUICharacter::getEquipData() {
+    return &cContextInterface::getContextEquip(const_cast<cContextInstHm*>(getContext()));
+}
+
+inline u32 uGUICharacter::getEquipJewelryNum(const MtTypedArray<nEquipDataJewelry::cJewelryData>& list, rItemList::rItemParam::EQUIP_SUB_CATEGORY sub_ctgr) {
+    for (u32 i = 0; i < list.length(); i++) {
+        const nEquipDataJewelry::cJewelryData* pList = list[i];
+        if (pList != nullptr && pList->getKind() == sub_ctgr) {
+            return pList->getNum();
+        }
+    }
+    return 0;
+}
+
+inline nCharacterData::EQUIP_TYPE uGUICharacter::getEquipType() {
+    return mIsMirage ? nCharacterData::EQUIP_TYPE_VISUAL : nCharacterData::EQUIP_TYPE_PERFORMANCE;
+}
+
+inline f32 uGUICharacter::getHeight() {
+    rCharacterEdit* pEdit = cContextInterface::getCharacterEdit(getContext());
+    return pEdit && pEdit->mpEditParam ? pEdit->mpEditParam->mHeight.getValue() : 0.0f;
+}
+
+inline MT_CTSTR uGUICharacter::getJewelryCtgrMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDJewelryCtgr, index);
 }
 
 inline u32 uGUICharacter::getJobId() {
@@ -1390,6 +1470,106 @@ inline u32 uGUICharacter::getJobLv() {
     return getJobLv(getJobId());
 }
 
+inline MT_CTSTR uGUICharacter::getMenuCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, index);
+}
+
+inline MT_CTSTR uGUICharacter::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline MT_CTSTR uGUICharacter::getParamMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDParameter, index);
+}
+
+inline uGUICharacter::cResistInfo* uGUICharacter::getResistInfo(u32 index) {
+    return static_cast<cResistInfo*>(mResist.mListCtrl.getInfo(index));
+}
+
+inline uGUICharacter::cResistInfo* uGUICharacter::getResistInfo() {
+    return getResistInfo(mResist.mListCtrl.getListPos());
+}
+
+inline u32 uGUICharacter::getSex() {
+    return cContextInterface::getSex(getContext());
+}
+
+inline uGUICharacter::cSkillInfo* uGUICharacter::getSkillInfo(u32 index) {
+    return static_cast<cSkillInfo*>(mSkill.mSkillCtrl.getInfo(index));
+}
+
+inline uGUICharacter::cSkillInfo* uGUICharacter::getSkillInfo() {
+    return getSkillInfo(mSkill.mSkillCtrl.mListPos);
+}
+
+inline void uGUICharacter::hideItemDetail() {
+    if (mpGUIPopDetail != nullptr) {
+        mpGUIPopDetail->setItemParam(nullptr, nullptr, nCharacterData::EQUIP_SLOT_TYPE_START);
+    }
+    mSelectItemParam.init(0);
+}
+
+inline void uGUICharacter::hideSkillInfo() {
+    if (mpGUIPopSkillInfo) {
+        mpGUIPopSkillInfo->setDraw(false);
+    }
+    mpSelectAbilityItem = nullptr;
+    mpSelectSkillInfo = nullptr;
+    mpDrawSkillInfoPtr = nullptr;
+}
+
+inline bool uGUICharacter::isMirageSlot(u32 slot_no) {
+    switch (slot_no) {
+    case nCharacterData::EQUIP_SLOT_WEP_MAIN:
+    case nCharacterData::EQUIP_SLOT_WEP_SUB:
+    case nCharacterData::EQUIP_SLOT_ARMOR_HELM:
+    case nCharacterData::EQUIP_SLOT_ARMOR_BODY:
+    case nCharacterData::EQUIP_SLOT_WEAR_BODY:
+    case nCharacterData::EQUIP_SLOT_ARMOR_ARM:
+    case nCharacterData::EQUIP_SLOT_ARMOR_LEG:
+    case nCharacterData::EQUIP_SLOT_WEAR_LEG:
+    case nCharacterData::EQUIP_SLOT_ACCESSORY:
+        return true;
+    }
+    return false;
+}
+
+inline bool uGUICharacter::isRequest(u32 flag) {
+    return (mRequestFlag & (1u << flag)) != 0;
+}
+
+inline void uGUICharacter::setProcess(u32 flow_id) {
+    setPlayingFlow(getFlow(flow_id), true);
+    play(0.0f);
+}
+
+inline void uGUICharacter::setRequest(u32 flag) {
+    this->mRequestFlag |= (1 << flag);
+}
+
+inline void uGUICharacter::setupItemDetail(cItemParam* pParam, u32 slot_no, bool isCompare) {
+    if (pParam->getItemNo() != 0) {
+        if (mpGUIPopDetail != nullptr) {
+            mpGUIPopDetail->setOwner(mpGUIPopItemSel != nullptr && mpGUIPopItemSel->isWindowActive() ? static_cast<uGUIBase*>(mpGUIPopItemSel) : this);
+            mpGUIPopDetail->setUseCompare(isCompare);
+            mpGUIPopDetail->setCompereEquipData(mEquipData);
+            const nCharacterData::EQUIP_SLOT_TYPE equip_slot_type = static_cast<nCharacterData::EQUIP_SLOT_TYPE>(slot_no);
+            mpGUIPopDetail->setItemParam(pParam, sItemManager::getInstance()->getItemParam(pParam->getItemNo()), equip_slot_type);
+        }
+    }
+}
+
+inline void uGUICharacter::setupTempStrName() {
+    MtString name;
+    cGUIUtility::makeCharName(name, getContext(), nGUIExt::NAME_TYPE_FULL_FULL);
+    mTempStr = name;
+}
+
+inline MtAllocator* uGUICharacter::cResistInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline uGUICharacter::stAbilityItem::stAbilityItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgCostVal(nullptr), mpObjMsgLv(nullptr), mpObjMsgLvVal(nullptr) {
     mJobId = 0;
     mNeedLv = 0;
@@ -1398,20 +1578,74 @@ inline uGUICharacter::stAbilityItem::stAbilityItem() : mpInstNull(nullptr), mpIn
     mLv = 0;
 }
 
+inline uGUICharacter::stCraft::stCraft() : mpInstAnimStatus(nullptr), mpObjMsgCraft(nullptr), mpObjMsgLv(nullptr), mpObjMsgLvVal(nullptr), mpObjMsgXpVal(nullptr), mpObjMsgXpUnit(nullptr), mpObjMsgPointRemaind(nullptr), mpObjMsgPointVal(nullptr), mpObjMsgPoint(nullptr), mpObjMsgProgress(nullptr), mpObjMsgTimer(nullptr), mpObjMsgItemName(nullptr), mpObjTexTimer(nullptr), mpObjTexRank(nullptr), mpObjPolyGauge(nullptr) {
+}
+
+inline uGUICharacter::stCraftSkill::stCraftSkill() : mpInstAnim(nullptr), mpObjMsg(nullptr), mpObjMsgVal(nullptr) {
+    // unproven
+}
+
 inline uGUICharacter::stEquipItem::stEquipItem() : mpInstNull(nullptr), mpInstAnimMirage(nullptr), mIsEnable(false), mIsMirageSlot(false) {
+}
+
+inline uGUICharacter::stGainItem::stGainItem() : mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgOrb(nullptr) {
+    // unproven
 }
 
 inline uGUICharacter::stGauge::stGauge() : mpObjMsgHp(nullptr), mpObjMsgHpVal(nullptr), mpObjMsgHpMax(nullptr), mpObjMsgStamina(nullptr), mpObjMsgStaminaVal(nullptr), mpObjMsgStaminaMax(nullptr), mpObjPolyHp(nullptr), mpObjPolyHpWhite(nullptr), mpObjPolyHpPain(nullptr), mpObjPolyStamina(nullptr) {
     // unproven
 }
 
+__attribute__((used)) inline uGUICharacter::stJob::stJob() : mpInstAnimMask(nullptr), mpObjPolyCenter(nullptr), mpObjMsgTotalJobLv(nullptr) {
+    // unproven
+    mOffset = 0.0f;
+}
+
 inline uGUICharacter::stJobOrbItem::stJobOrbItem() : mpInstNull(nullptr), mpInstAnimOrb(nullptr), mpInstAnimPercent(nullptr), mpObjMsgPercent(nullptr) {
+}
+
+inline uGUICharacter::stMain::stMain() : mpInstNull(nullptr), mpInstAnimWindowFrame(nullptr), mpObjMsgTitle(nullptr), mpObjMsgSubTitle(nullptr), mpObjMsgName(nullptr), mpObjMsgLv(nullptr), mpObjMsgLvVal(nullptr), mpObjMsgJobName(nullptr), mpObjMsgAverage(nullptr), mpObjMsgAverageVal(nullptr), mpObjTexEmblem(nullptr), mTabNum(0u), mPawnId(0u), mPawnIndex(0u) {
+}
+
+inline uGUICharacter::stMoney::stMoney() : mpObjMsgMoney(nullptr), mpObjMsgTicket(nullptr), mpObjMsgOther(nullptr), mpObjMsgOrb(nullptr) {
+    // unproven
+}
+
+inline uGUICharacter::stMoneyItem::stMoneyItem() : mpObjMsgName(nullptr), mpObjMsgVal(nullptr), mpObjMsgUnit(nullptr) {
+    // unproven
 }
 
 inline uGUICharacter::stOrbItem::stOrbItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjNullGaugeTree(nullptr), mpObjNullGaugeBranch00(nullptr), mpObjNullGaugeBranch01(nullptr), mpObjNullGaugeBranch02(nullptr), mpObjNullGaugeBranch03(nullptr), mpObjMsgClass(nullptr), mpObjMsgPer(nullptr) {
 }
 
+inline uGUICharacter::stOtherItem::stOtherItem() : mpObjTexIcon(nullptr), mpObjMsgName(nullptr), mpObjMsgVal(nullptr), mpObjMsgUnit(nullptr) {
+    // unproven
+}
+
 inline uGUICharacter::stParam::stParam() : mpObjMsgName(nullptr), mpObjMsgVal(nullptr), mVal(0) {
+}
+
+inline uGUICharacter::stResist::stResist() : mpInstAnimMask(nullptr), mpObjMsgResist(nullptr), mpObjMsgDetail(nullptr), mpObjMsgExp(nullptr) {
+    memset(mVal, 0, sizeof(mVal));
+}
+
+inline uGUICharacter::stReview::stReview() : mpObjMsgTitle(nullptr), mpObjMsgRental(nullptr), mpObjMsgRentalVal(nullptr), mpObjMsgBattle(nullptr), mpObjMsgBattleVal(nullptr), mpObjMsgCraft(nullptr), mpObjMsgCraftVal(nullptr) {
+}
+
+inline uGUICharacter::stReviewItem::stReviewItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpInstAnimStar(nullptr), mpObjMsgTitle(nullptr), mpObjMsgReview(nullptr), mpObjTexStar() {
+    // unproven
+}
+
+__attribute__((used)) inline uGUICharacter::stSkill::stSkill() : mpInstNull(nullptr), mpInstAnimMask(nullptr), mpObjMsgSkill(nullptr), mpObjMsgAbility(nullptr) {
+    // unproven
+}
+
+inline uGUICharacter::stTicketItem::stTicketItem() : mpObjMsgName(nullptr), mpObjMsgVal(nullptr) {
+    // unproven
+}
+
+inline uGUICharacter::stVariable::stVariable() : mParam_cr_list_y(0), mParam_skilllist(0), mParam_cr_list_x(0), mParam_list_y(0), mParam_customskill(0) {
+    // unproven
 }
 
 inline void* uGUICharacter::operator new(size_t sz, u32 align) {

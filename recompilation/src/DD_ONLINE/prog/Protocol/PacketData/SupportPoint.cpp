@@ -9,16 +9,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataCDSUseSupportPoint::getDTI() const {
-    return CDataCDSUseSupportPoint::DTI;
-}
-
-MtObject* CDataCDSUseSupportPoint::MyDTI::newInstance() const {
-    return new (16u) CDataCDSUseSupportPoint;
-}
-
-const MtDTI& CDataSupportRate::getDTI() const {
-    return CDataSupportRate::DTI;
+MtObject* CDataSupportRate::MyDTI::newInstance() const {
+    return new (16u) CDataSupportRate;
 }
 
 void* CDataSupportRate::operator new(size_t sz, u32 align) {
@@ -29,12 +21,8 @@ void CDataSupportRate::operator delete(void* p_addr) {
     CDataSupportRate::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataSupportRate::MyDTI::newInstance() const {
-    return new (16u) CDataSupportRate;
-}
-
-const MtDTI& CDataUseSupportPoint::getDTI() const {
-    return CDataUseSupportPoint::DTI;
+MtObject* CDataUseSupportPoint::MyDTI::newInstance() const {
+    return new (16u) CDataUseSupportPoint;
 }
 
 void* CDataUseSupportPoint::operator new(size_t sz, u32 align) {
@@ -45,12 +33,12 @@ void CDataUseSupportPoint::operator delete(void* p_addr) {
     CDataUseSupportPoint::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataUseSupportPoint::MyDTI::newInstance() const {
-    return new (16u) CDataUseSupportPoint;
+MtObject* CDataCDSUseSupportPoint::MyDTI::newInstance() const {
+    return new (16u) CDataCDSUseSupportPoint;
 }
 
-const MtDTI& CDataUseSupportPointRes::getDTI() const {
-    return CDataUseSupportPointRes::DTI;
+MtObject* CDataUseSupportPointRes::MyDTI::newInstance() const {
+    return new (16u) CDataUseSupportPointRes;
 }
 
 void* CDataUseSupportPointRes::operator new(size_t sz, u32 align) {
@@ -61,8 +49,20 @@ void CDataUseSupportPointRes::operator delete(void* p_addr) {
     CDataUseSupportPointRes::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataUseSupportPointRes::MyDTI::newInstance() const {
-    return new (16u) CDataUseSupportPointRes;
+const MtDTI& CDataUseSupportPointRes::getDTI() const {
+    return CDataUseSupportPointRes::DTI;
+}
+
+const MtDTI& CDataCDSUseSupportPoint::getDTI() const {
+    return CDataCDSUseSupportPoint::DTI;
+}
+
+const MtDTI& CDataUseSupportPoint::getDTI() const {
+    return CDataUseSupportPoint::DTI;
+}
+
+const MtDTI& CDataSupportRate::getDTI() const {
+    return CDataSupportRate::DTI;
 }
 
 inline CDataSupportRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

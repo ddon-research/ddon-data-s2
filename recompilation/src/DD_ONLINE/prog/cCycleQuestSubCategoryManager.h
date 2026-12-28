@@ -169,13 +169,30 @@ inline cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::cCycleContentsTask
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cQuestTask.h"
 
 inline nQuest::CYCLE_CONTENTS_NOTICE_TYPE cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::getNoticeType() const {
     return mNoticeType;
 }
 
+inline nQuest::QUEST_ID cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::getQuestId() const {
+    if (mpTask == nullptr) {
+        return nQuest::INVALID_QUEST_ID;
+    }
+    return mpTask->getQuestId();
+}
+
 inline nQuest::SCHEDULE_ID cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::getScheduleId() const {
     return mpTask != nullptr ? mpTask->getScheduleId() : nQuest::INVALID_SCHEDULE_ID;
+}
+
+inline void cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::update() {
+    if (mpTask == nullptr) {
+        return;
+    }
+    if (mpTask->isDelete()) {
+        mpTask = nullptr;
+    }
 }
 
 inline MtAllocator* cCycleQuestSubCategoryManager::getAllocator() {

@@ -13,6 +13,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../XFramework/cAIObject.h"
+#include "cDDMaterialCtrl.h"
 #include "cGeneralPoint.h"
 #include "cpComponent.h"
 #include "../../generated/shared/nDDOMath.h"
@@ -24,7 +25,9 @@
 #include "res_ptr.h"
 #include "../../XFramework/sCollision.h"
 #include "sCollisionExt.h"
+#include "sEffectExt.h"
 #include "sGeneralPoint.h"
+#include "sOmManager.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uOmModel.h"
@@ -32,16 +35,19 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAISensorNode::getDTI() const {
-    return cAISensorNode::DTI;
+inline cAISensorNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAISensorNode::MyDTI cAISensorNode::DTI("cAISensorNode", &::cAIObject::DTI, 128ul, 0u, 0u);
+
+inline cpAISensor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpAISensor::MyDTI cpAISensor::DTI("cpAISensor", &::cpComponent::DTI, 192ul, 0u, 0u);
+
+MtObject* cAISensorNode::MyDTI::newInstance() const {
+    return new (16u) cAISensorNode;
 }
 
 __attribute__((weak)) void cAISensorNode::searchSensor(MtTypedArray<uDDOModel>& dst, const cAISensorGetParam& param, cAISensorCheckFuncPtr& func, void* pParam) {
-    DDON_STUB("cAISensorNode::searchSensor")
-    /* stub */
-}
-
-__attribute__((weak)) void cAISensorNode::searchSensor(MtTypedArray<cGeneralPoint>& dst, const cAISensorGetParam& param, cAISensorCheckFuncPtr& func, void* pParam) {
     DDON_STUB("cAISensorNode::searchSensor")
     /* stub */
 }
@@ -51,16 +57,13 @@ __attribute__((weak)) bool cAISensorNode::searchSensorSubScr(u32 statusFlag, cGe
     return {};
 }
 
-inline cAISensorNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAISensorNode::MyDTI cAISensorNode::DTI("cAISensorNode", &::cAIObject::DTI, 128ul, 0u, 0u);
-
-MtObject* cAISensorNode::MyDTI::newInstance() const {
-    return new (16u) cAISensorNode;
+__attribute__((weak)) void cAISensorNode::searchSensor(MtTypedArray<cGeneralPoint>& dst, const cAISensorGetParam& param, cAISensorCheckFuncPtr& func, void* pParam) {
+    DDON_STUB("cAISensorNode::searchSensor")
+    /* stub */
 }
 
-const MtDTI& cpAISensor::getDTI() const {
-    return cpAISensor::DTI;
+MtObject* cpAISensor::MyDTI::newInstance() const {
+    return new (16u) cpAISensor;
 }
 
 void* cpAISensor::operator new(size_t sz, u32 align) {
@@ -75,9 +78,23 @@ cpAISensor::cpAISensor() {
 cpAISensor::~cpAISensor() {
 }
 
-__attribute__((weak)) void cpAISensor::setSensorRes(rAISensor* pRes) {
-    DDON_STUB("cpAISensor::setSensorRes")
-    /* stub */
+void cpAISensor::setSensorRes(rAISensor* pRes) {
+    mpSensorRes = pRes;
+    mpNodes.erase();
+    if (pRes != nullptr) {
+        u32 node_num = pRes->getNodeNum();
+        for (u32 i = 0; node_num != i; i++) {
+            const cAISensorNodeRes * p_node_res = pRes->getNode(i);
+            if (p_node_res == nullptr) {
+                continue;
+            }
+            cAISensorNode * p_node = new (16u) cAISensorNode();
+            if (p_node != nullptr) {
+                p_node->setSensorNode(p_node_res);
+                mpNodes.add(p_node);
+            }
+        }
+    }
 }
 
 void cpAISensor::move() {
@@ -99,9 +116,34 @@ void cpAISensor::move() {
     }
 }
 
-__attribute__((weak)) void cpAISensor::searchSensor(MtTypedArray<uDDOModel>& dst, const cAISensorGetParam& param) {
-    DDON_STUB("cpAISensor::searchSensor")
-    /* stub */
+void cpAISensor::updatePtr() {
+    this->cpComponent::updatePtr();
+}
+
+void cpAISensor::searchSensor(MtTypedArray<uDDOModel>& dst, const cAISensorGetParam& param) {
+    uCoord* p_owner = static_cast<uCoord*>(getOwner());
+    if (p_owner == nullptr) {
+        return;
+    }
+    u32 node_num = mpNodes.length();
+    for (u32 i = 0; i < node_num; i++) {
+        cAISensorNode* p_node = mpNodes[i];
+        if (p_node == nullptr) {
+            continue;
+        }
+        const cAISensorNodeRes* p_node_res = p_node->getRes();
+        if (p_node_res == nullptr) {
+            continue;
+        }
+        if ((p_node_res->mGroupFlag & mEnableGroupFlag) == 0 && p_node_res->mGroupFlag != 0) {
+            continue;
+        }
+        if (!p_node->aiSensorNodeFlag().check(cAISensorNode::FLAG_UPDATED)) {
+            p_node->updateNodeMatrix(p_owner);
+            p_node->aiSensorNodeFlag().set(cAISensorNode::FLAG_UPDATED);
+        }
+        p_node->searchSensor(dst, param, mFunc, mpFuncParam);
+    }
 }
 
 void cpAISensor::searchSensor(MtTypedArray<cGeneralPoint>& dst, const cAISensorGetParam& param) {
@@ -128,10 +170,6 @@ void cpAISensor::searchSensor(MtTypedArray<cGeneralPoint>& dst, const cAISensorG
     }
 }
 
-void cpAISensor::updatePtr() {
-    this->cpComponent::updatePtr();
-}
-
 void cpAISensor::setActiveGroupAll(bool active) {
     if (active) {
         mEnableGroupFlag = 0xFFFFFFFF;
@@ -148,13 +186,12 @@ void cpAISensor::setActiveGroup(bool active, u32 flag) {
     }
 }
 
-inline cpAISensor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cpAISensor::getDTI() const {
+    return cpAISensor::DTI;
+}
 
-cpAISensor::MyDTI cpAISensor::DTI("cpAISensor", &::cpComponent::DTI, 192ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cpAISensor::MyDTI::newInstance() const {
-    DDON_STUB("cpAISensor::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cAISensorNode::getDTI() const {
+    return cAISensorNode::DTI;
 }
 
 template MtTypedArray<cAISensorNode>::~MtTypedArray();

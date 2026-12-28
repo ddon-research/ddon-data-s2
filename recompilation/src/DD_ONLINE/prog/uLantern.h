@@ -154,6 +154,53 @@ inline void* uLantern::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "aStage.h"
+#include "../../XFramework/sArea.h"
+#include "sAreaExt.h"
+#include "uDDOModel.h"
+
+inline f32 cLanternParam::getLightAttenuationEnd() const {
+    return mLightAttenuationEnd;
+}
+
+inline f32 cLanternParam::getLightAttenuationStart() const {
+    return mLightAttenuationStart;
+}
+
+inline MtVector3 cLanternParam::getLightColor() const {
+    return mLightColor;
+}
+
+inline MtVector3 cLanternParam::getLightOffset() const {
+    return mLightOffset;
+}
+
+inline MtVector3 cLanternParam::getShadowLightOffset() const {
+    return mShadowLightOffset;
+}
+
+inline const cLanternParam* uLantern::getParameter() {
+    u32 idx = getParameterIndex();
+    u32 type = 4;
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        type = static_cast<sAreaExt*>(sArea::getInstance())->getStageType(static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo());
+    }
+    if (type == 1 || type == 3 || type == 4) {
+        return &mLanternParamDungeon[idx];
+    }
+    return &mLanternParam[idx];
+}
+
+inline u32 uLantern::getParameterIndex() {
+    u32 idx = 0;
+    u64 ost = mpOwner->getObjStatus();
+    if ((ost & 0x8020) != 0) {
+        idx = 1;
+    } else if ((ost & 0x10) != 0) {
+        idx = 2;
+    }
+    return idx;
+}
 
 inline void* cLanternParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cLanternParam::DTI)->memAlloc(sz, align, ::cLanternParam::DTI.::MtDTI::getID());

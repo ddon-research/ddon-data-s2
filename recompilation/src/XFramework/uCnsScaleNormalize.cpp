@@ -16,11 +16,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uCnsScaleNormalize::usage() {
+inline uCnsScaleNormalize::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsScaleNormalize::MyDTI uCnsScaleNormalize::DTI("uCnsScaleNormalize", &::uConstraint::DTI, 168ul, 0u, 0u);
+
+MtObject* uCnsScaleNormalize::MyDTI::newInstance() const {
+    return new (16u) uCnsScaleNormalize;
 }
 
-const MtDTI& uCnsScaleNormalize::getDTI() const {
-    return uCnsScaleNormalize::DTI;
+void uCnsScaleNormalize::usage() {
 }
 
 uCnsScaleNormalize::~uCnsScaleNormalize() {
@@ -37,8 +41,54 @@ void uCnsScaleNormalize::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Joint", reinterpret_cast<MT_MFUNC>(&::uCnsScaleNormalize::getJointNo), reinterpret_cast<MT_MFUNC>(&::uCnsScaleNormalize::setJointNoForProperty), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
+static auto ddon_emit_0x01b67bd0 __attribute__((used)) = &uCnsScaleNormalize::getJointNo;
+
+void uCnsScaleNormalize::setJointNoForProperty(u32 JntNo) {
+    uModel* t0 = getModel();
+    if (!uConstraint::checkJointNo(t0, static_cast<s32>(JntNo))) {
+        return;
+    }
+    setConstraint(t0, static_cast<s32>(JntNo));
+    mJointNo = JntNo;
+}
+
 MtUI* uCnsScaleNormalize::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
+}
+
+void uCnsScaleNormalize::remove() {
+    removeConstraint();
+}
+
+void uCnsScaleNormalize::update() {
+    u32 t0 = mJointNo;
+    uModel* t1 = getModel();
+    if (!uConstraint::checkJointNo(t1, static_cast<s32>(t0))) {
+        return;
+    }
+    setConstraint(t1, static_cast<s32>(t0));
+    mJointNo = t0;
+}
+
+void uCnsScaleNormalize::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    if (Num == 0) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*pJnts) + 160);
+    uModel* t1 = getModel();
+    if (!uConstraint::checkJointNo(t1, static_cast<s32>(t0 >> 24))) {
+        return;
+    }
+    setConstraint(t1, static_cast<s32>(t0 >> 24));
+    mJointNo = t0 >> 24;
+}
+
+void uCnsScaleNormalize::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    if (mEnable) {
+        pJnt->mWmat.m[0] = pJnt->mWmat.m[0].normalize();
+        pJnt->mWmat.m[1] = pJnt->mWmat.m[1].normalize();
+        pJnt->mWmat.m[2] = pJnt->mWmat.m[2].normalize();
+    }
 }
 
 void uCnsScaleNormalize::draw(cDraw* pDraw) {
@@ -82,59 +132,21 @@ void uCnsScaleNormalize::setResource(cResource* pRes) {
     }
 }
 
+const MtDTI& uCnsScaleNormalize::getDTI() const {
+    return uCnsScaleNormalize::DTI;
+}
+
 cResource* uCnsScaleNormalize::getResource() {
     return mpResource;
 }
 
-__attribute__((weak)) void uCnsScaleNormalize::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsScaleNormalize::adjust")
-    /* stub */
+inline void* uCnsScaleNormalize::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uCnsScaleNormalize::DTI.::MtDTI::getID());
 }
 
-void uCnsScaleNormalize::remove() {
-    removeConstraint();
-}
-
-void uCnsScaleNormalize::update() {
-    u32 t0 = mJointNo;
-    uModel* t1 = getModel();
-    if (!uConstraint::checkJointNo(t1, static_cast<s32>(t0))) {
-        return;
-    }
-    setConstraint(t1, static_cast<s32>(t0));
-    mJointNo = t0;
-}
-
-void uCnsScaleNormalize::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    if (Num == 0) {
-        return;
-    }
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*pJnts) + 160);
-    uModel* t1 = getModel();
-    if (!uConstraint::checkJointNo(t1, static_cast<s32>(t0 >> 24))) {
-        return;
-    }
-    setConstraint(t1, static_cast<s32>(t0 >> 24));
-    mJointNo = t0 >> 24;
-}
-
-static auto ddon_emit_0x01b67bd0 __attribute__((used)) = &uCnsScaleNormalize::getJointNo;
-
-void uCnsScaleNormalize::setJointNoForProperty(u32 JntNo) {
-    uModel* t0 = getModel();
-    if (!uConstraint::checkJointNo(t0, static_cast<s32>(JntNo))) {
-        return;
-    }
-    setConstraint(t0, static_cast<s32>(JntNo));
-    mJointNo = JntNo;
-}
-
-inline uCnsScaleNormalize::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsScaleNormalize::MyDTI uCnsScaleNormalize::DTI("uCnsScaleNormalize", &::uConstraint::DTI, 168ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uCnsScaleNormalize::MyDTI::newInstance() const {
-    DDON_STUB("uCnsScaleNormalize::MyDTI::newInstance")
-    return nullptr;
+inline uCnsScaleNormalize::uCnsScaleNormalize() {
+    mJointNo = 0;
+    mpResource = nullptr;
 }
 

@@ -174,6 +174,10 @@ inline nNetMsg::cNetMsgToolNormal::cNetMsgToolNormal() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline nNetMsg::cNetMsgToolBase::~cNetMsgToolBase() {
+    // unproven
+}
+
 inline void* nNetMsg::cNetMsgToolEasy::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetMsg::cNetMsgToolEasy::DTI)->memAlloc(sz, align, ::nNetMsg::cNetMsgToolEasy::DTI.::MtDTI::getID());
 }

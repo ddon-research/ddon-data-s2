@@ -142,15 +142,71 @@ nKeyCommand::stKeyCommandForFunction Job05FuncCommandTbl[1] = {
     {-1, 0, 0, static_cast<nKeyCommand::KEY_CMD_FUNC_SP>(4294967295), 255},
 };
 
-const MtDTI& cpJob05::getDTI() const {
-    return cpJob05::DTI;
+MtObject* cpJob05::ForceGaugeInfo::MyDTI::newInstance() const {
+    return new (16u) cpJob05::ForceGaugeInfo;
+}
+
+MtObject* cpJob05::MyDTI::newInstance() const {
+    return new (16u) cpJob05;
 }
 
 void* cpJob05::operator new(size_t sz, u32 align) {
     return cpJob05::getAllocator()->memAlloc(sz, align, cpJob05::DTI.getID());
 }
 
-// Approximate from the ELF
+void cpJob05::setupJobData() {
+    this->cpJobBase::setupJobData();
+    if (mpHuman == nullptr) {
+        return;
+    }
+    mpHuman->getActMgrPtr()->setActionList(1u, nHuman::HumanJob05CustomActList, static_cast<rActionParam*>(nullptr));
+    mpHuman->getActMgrPtr()->setActionList(2u, nHuman::HumanJob05BaseActList, static_cast<rActionParam*>(nullptr));
+    setJobMotion("job05", "RES_ID_M0005_CO_LMT", 768u);
+    setJobMotion("job05", "RES_ID_M0005_AT_LMT", 1024u);
+    setJobMotionParam("job05", "RES_ID_M0005_CO_MOTPARAM", 768u);
+    setJobMotionParam("job05", "RES_ID_M0005_AT_MOTPARAM", 1024u);
+    setJobParam("job05", "RES_ID_JOB05PARAM_AJP");
+    setJumpParam("job05", "RES_ID_JOB05JMPPARAM_JMP");
+    setCollision("job05", "RES_ID_JOB05_ATK_COL", 1u);
+    setShlParam("job05", "RES_ID_JOB05_SHL");
+    setEpvData("job05", "RES_ID_P_PL0005_EPV");
+    setJobSe("job05", "RES_ID_JOB_05_SRQR");
+    setStaminaParam("job05", "RES_ID_JOB05_SDT");
+    if (mpHuman->mpKeyCommand != nullptr) {
+        mpHuman->mpKeyCommand->setCommandTbl(1, Job05BaseActCommand);
+        mpHuman->mpKeyCommand->setCommandTbl(0, Job05CustomSkillCommand);
+        mpHuman->mpKeyCommand->mpFuncCmdTbl.elems[0] = Job05FuncCommandTbl;
+    }
+    if (mpHuman->isMaster()) {
+        setCameraParam("job05", "RES_ID_PL05_CPL");
+        mSlowRate = mpHuman->getJobAdjustParam(25u);
+        mSlowTime = mpHuman->getJobAdjustParam(26u);
+        mTransActTime = mpHuman->getJobAdjustParam(51u);
+        unsigned short t0 = cContextInterface::getContextEquip(mpHuman->mContextInterface.mpContextInstance).mKindParamU8[2];
+        mForceGauge.mGaugeMax_Gi = static_cast<float>(t0 * 1000);
+        mForceGauge.mStockMax_Gi = static_cast<int>(static_cast<float>(t0 * 1000) / 1000.0f);
+        mForceGauge.mNowGauge_Gi = 0.0f;
+        setMagicChantParam("job05", "RES_ID_JOB05_CHANT");
+    } else {
+        mSlowRate = mpHuman->getJobAdjustParam(25u);
+        mSlowTime = mpHuman->getJobAdjustParam(26u);
+        mTransActTime = mpHuman->getJobAdjustParam(51u);
+        unsigned short t0 = cContextInterface::getContextEquip(mpHuman->mContextInterface.mpContextInstance).mKindParamU8[2];
+        mForceGauge.mGaugeMax_Gi = static_cast<float>(t0 * 1000);
+        mForceGauge.mStockMax_Gi = static_cast<int>(static_cast<float>(t0 * 1000) / 1000.0f);
+        mForceGauge.mNowGauge_Gi = 0.0f;
+        setMagicChantParam("job05", "RES_ID_JOB05_CHANT");
+    }
+}
+
+void cpJob05::setupJobDataSafeArea() {
+    cContextInterface& pCon = mpHuman->getContextInterface();
+    setGuardChargeMax(pCon.getContextEquip().getTShieldStorage());
+    if (sArea::getInstance() != nullptr && static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+        resetGuardCharge();
+        writeContext(mpHuman->getContextInterface());
+    }
+}
 
 void cpJob05::setup() {
     this->cpJobBase::setup();
@@ -159,6 +215,55 @@ void cpJob05::setup() {
 void cpJob05::before() {
     this->cpJobBase::before();
     mIsCallSeLoop = false;
+}
+
+void cpJob05::kill() {
+    if (!mIsCallSeInit) {
+        return;
+    }
+    if (mIsCallSeLoop) {
+        return;
+    }
+    endSe_CS08_12();
+    mIsCallSeInit = false;
+}
+
+void cpJob05::updatePtr() {
+    this->cpJobBase::updatePtr();
+    if (mpShlLight == nullptr) {
+        return;
+    }
+    if (mpShlLight->isEnable()) {
+        return;
+    }
+    mpShlLight = nullptr;
+}
+
+void cpJob05::init() {
+    cContextInterface& pCon = mpHuman->mContextInterface;
+    switch (static_cast<u16>((cContextInterface::getCustomWork(pCon.mpContextInstance, pCon.mpContextCharacter) >> 8) & 7)) {
+    case 0:
+        mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+        break;
+    case 1:
+        mEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+        break;
+    case 2:
+        mEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+        break;
+    case 3:
+        mEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
+        break;
+    case 4:
+        mEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
+        break;
+    default:
+        mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+        break;
+    }
+    resetGuardCharge();
+    addGuardCharge(cContextInterface::getFJobWork0(pCon.mpContextInstance), true);
+    cContextInterface::setElementGuardTime(pCon.mpContextInstance, 0.0f);
 }
 
 void cpJob05::update() {
@@ -240,6 +345,228 @@ void cpJob05::update() {
     updateSaintWall();
 }
 
+void cpJob05::checkGCAction() {
+    static const cpInput::KEY_CMD_DEF AttackCmdList[5] = {cpInput::KCD_NEUTRAL, cpInput::KCD_BACK, cpInput::KCD_NEUTRAL, cpInput::KCD_FRONT, cpInput::KCD_END};
+    static const cpInput::KEY_CMD_DEF BackStepCmdList[5] = {cpInput::KCD_NEUTRAL, cpInput::KCD_FRONT, cpInput::KCD_NEUTRAL, cpInput::KCD_BACK, cpInput::KCD_END};
+    static const cpInput::KEY_CMD_DEF AttackKeyboardCmdList[5] = {cpInput::KCD_NEUTRAL, cpInput::KCD_FRONT, cpInput::KCD_NEUTRAL, cpInput::KCD_FRONT, cpInput::KCD_END};
+    static const cpInput::KEY_CMD_DEF BackStepKeyboardCmdList[5] = {cpInput::KCD_NEUTRAL, cpInput::KCD_BACK, cpInput::KCD_NEUTRAL, cpInput::KCD_BACK, cpInput::KCD_END};
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    if (!checkSkillLevel(nHuman::ACT_JOB_05_GC_HATE_ATTACK_PRE, nHuman::HM_SKILL_LV_01)) {
+        setTransActTimer(0.0f);
+        return;
+    }
+    if (!mpHuman->checkEnableMenuUIAct()) {
+        return;
+    }
+    if (mTransActTimer > 0.0f) {
+        bool isTrans = false;
+        if (mpHuman->isObjStatusOld(1) && mpHuman->getInputPtr() != nullptr) {
+            if (mpHuman->getInputPtr()->checkCommandList(sInputManager::getInstance()->getInputMode() == 0 ? AttackCmdList : AttackKeyboardCmdList)) {
+                if (mpHuman->getActionRequestPtr() != nullptr) {
+                    mpHuman->getActionRequestPtr()->requestAction(nHuman::ACT_JOB_05_GC_HATE_ATTACK_PRE);
+                }
+                setTransActTimer(0.0f);
+                isTrans = true;
+            } else if (mpHuman->getInputPtr()->checkCommandList(sInputManager::getInstance()->getInputMode() == 0 ? BackStepCmdList : BackStepKeyboardCmdList)) {
+                if (mpHuman->getActionRequestPtr() != nullptr) {
+                    mpHuman->getActionRequestPtr()->requestAction(nHuman::ACT_JOB_05_GC_BACK_STEP);
+                }
+                setTransActTimer(0.0f);
+                isTrans = true;
+            }
+        }
+        if (isTrans) {
+            s32 level;
+            s32 param;
+            if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0083, level, param, 0)) {
+                mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_JOB, 14, level, false);
+            }
+        }
+        mTransActTimer -= mpHuman->getDeltaTime();
+    }
+}
+
+void cpJob05::updateElementOutline() {
+    bool isOutline = mpHuman->isObjStatus(0x2000) || mpHuman->isBattleModel();
+    if (isOutline) {
+        u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+        if (actNo >= nHuman::ACT_ENEMY_CLIMB_JOLT_L && actNo <= nHuman::ACT_ENEMY_CLIMB_JOLT_M_END) {
+            isOutline = false;
+        }
+    }
+    if (!isOutline) {
+        mOutlineTimer = 0.0f;
+        return;
+    }
+    if (mOutlineTimer <= 0.0f) {
+        mOutlineTimer = mpHuman->getJobAdjustParam(56);
+        u32 outlineIndex = 23;
+        switch (mEnchantType) {
+        case nDDOGame::ELEMENT_TYPE_FIRE:
+            outlineIndex = 23;
+            break;
+        case nDDOGame::ELEMENT_TYPE_ICE:
+            outlineIndex = 24;
+            break;
+        case nDDOGame::ELEMENT_TYPE_THUNDER:
+            outlineIndex = 25;
+            break;
+        case nDDOGame::ELEMENT_TYPE_HOLY:
+            outlineIndex = 26;
+            break;
+        case nDDOGame::ELEMENT_TYPE_DARK:
+            outlineIndex = 27;
+            break;
+        default:
+            break;
+        }
+        if (mpHuman->mpEquip != nullptr) {
+            uDDOModel* pMod = mpHuman->mpEquip->getWeapon(1);
+            if (pMod != nullptr) {
+                pMod->requestOutline(outlineIndex);
+            }
+        }
+    }
+    mOutlineTimer -= mpHuman->getDeltaTime();
+}
+
+void cpJob05::updateGuardInfo() {
+    if ((mpHuman->mObjStatusOld & 32800) != 0) {
+        return;
+    }
+    mIsGuardMode = false;
+    mpHuman->getObjCollisionPtr()->killNode(1, 2);
+    mpHuman->getObjCollisionPtr()->killNode(1, 17);
+    mpHuman->getObjCollisionPtr()->killNode(1, 16);
+    u32 work = 0;
+    bool isGuardCancel = cheakSequence(*mpHuman, 7, 1, work);
+    bool isGuardAction = false;
+    if (mpHuman->getStateActionPtr()->getStateNo() == 289) {
+        return;
+    }
+    if (mpHuman->getStateActionPtr()->getStateNo() == 290) {
+        return;
+    }
+    if (mpHuman->isInvolveOCDAction()) {
+        return;
+    }
+    switch (mpHuman->getActMgrPtr()->getActionNo()) {
+    case 8201: case 8203: case 8204: case 8205: case 8206: case 8208: case 8211: case 8212:
+        isGuardAction = true;
+        break;
+    }
+    if (mpHuman->isMaster()) {
+        if (mpHuman->checkEnableMenuUIAct() && !mpHuman->isItemMode()) {
+            if (mpHuman->getInputPtr()->mBtnInfo.on.subWeapon) {
+                if (isGuardCancel | isGuardAction) {
+                    mIsGuardMode = true;
+                    if (mSaintWallInfo.mIsActive) {
+                        if (mSaintWallInfo.mLevel == cSaintWallInfo::WL_2) {
+                            mpHuman->getObjCollisionPtr()->createNodeFromIndex(1, 17, false, 0xffffffffu);
+                        } else {
+                            mpHuman->getObjCollisionPtr()->createNodeFromIndex(1, 16, false, 0xffffffffu);
+                        }
+                    } else {
+                        mpHuman->getObjCollisionPtr()->createNodeFromIndex(1, 2, false, 0xffffffffu);
+                    }
+                }
+            }
+        }
+    } else if (isGuardAction) {
+        mIsGuardMode = true;
+        if (mSaintWallInfo.mIsActive) {
+            if (mSaintWallInfo.mLevel == cSaintWallInfo::WL_2) {
+                mpHuman->getObjCollisionPtr()->createNodeFromIndex(1, 17, false, 0xffffffffu);
+            } else {
+                mpHuman->getObjCollisionPtr()->createNodeFromIndex(1, 16, false, 0xffffffffu);
+            }
+        } else {
+            mpHuman->getObjCollisionPtr()->createNodeFromIndex(1, 2, false, 0xffffffffu);
+        }
+    }
+    mJustGuardTimer -= mpHuman->getDeltaTime();
+    mJustGuardTimer = mJustGuardTimer < 0.0f ? 0.0f : mJustGuardTimer;
+    if (mpHuman->checkEnableMenuUIAct()) {
+        if (mpHuman->getInputPtr()->mBtnInfo.trg.subWeapon) {
+            mJustGuardTimer = mpHuman->getJobAdjustParam(1);
+            s32 level;
+            s32 param;
+            if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0087, level, param, 0)) {
+                mJustGuardTimer = static_cast<f32>(param) + mJustGuardTimer;
+            }
+        }
+    }
+    mIsGuardImpactMode = false;
+    u32 act_no = mpHuman->getActMgrPtr()->getActionNo();
+    if (act_no == 4151) {
+        mIsGuardImpactMode = true;
+        return;
+    }
+    if (act_no == 4149) {
+        mIsGuardImpactMode = true;
+        return;
+    }
+    if (act_no == 4148) {
+        mIsGuardImpactMode = true;
+    }
+}
+
+void cpJob05::updateSaintWall() {
+    if (!mSaintWallInfo.mIsActive) {
+        return;
+    }
+    nHuman::CUSTOM_SKILL_ENUM skillID = nHuman::CUSTOM_SKILL_ID_07;
+    nHuman::HM_SKILL_LV skillLv = mpHuman->getCustomSkillLv(skillID);
+    if (mpHuman->isDead()) {
+        mSaintWallInfo.mTimer = 0.0f;
+    }
+    if (mSaintWallInfo.mTimer <= 0.0f) {
+        mSaintWallInfo.clear();
+        u32 seNo = skillLv > nHuman::HM_SKILL_LV_05 ? 231 : 131;
+        rSoundRequest* pRes = mpHuman->getCstmMotionSe(skillID);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, seNo, mpHuman, mpHuman, 151);
+        return;
+    }
+    mSaintWallInfo.mTimer -= mpHuman->getDeltaTime();
+    if (!mSaintWallInfo.mIsDefense) {
+        if (mIsGuardMode) {
+            mSaintWallInfo.mIsDefense = true;
+            if (!mSaintWallInfo.mIsGuardEff) {
+                if (callSaintWallLoopEffect(288230376151711744ULL, 0)) {
+                    mSaintWallInfo.mIsGuardEff = true;
+                    u32 seNo = skillLv > nHuman::HM_SKILL_LV_05 ? 211 : 111;
+                    rSoundRequest* pRes = mpHuman->getCstmMotionSe(skillID);
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, seNo, mpHuman, mpHuman, 151);
+                }
+            }
+        } else if (!mSaintWallInfo.mIsGuardLoopEff) {
+            if (callSaintWallLoopEffect(144115188075855872ULL, 2)) {
+                mSaintWallInfo.mIsGuardLoopEff = true;
+            }
+        }
+    } else if (!mSaintWallInfo.mIsGuardEff) {
+        mSaintWallInfo.mIsDefense = false;
+        if (callSaintWallLoopEffect(144115188075855872ULL, 2)) {
+            mSaintWallInfo.mIsGuardLoopEff = true;
+        }
+        u32 seNo = skillLv > nHuman::HM_SKILL_LV_05 ? 200 : 100;
+        rSoundRequest* pRes = mpHuman->getCstmMotionSe(skillID);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, seNo, mpHuman, mpHuman, 151);
+    }
+    if (mSaintWallInfo.mIsGuardEff) {
+        bool keep_saintwall = mpHuman->isObjStatusOld(128ULL) || mIsGuardMode;
+        if (keep_saintwall && !mIsGuardImpactMode) {
+            mpHuman->mpEffectStatusManager->onSyncFlag(288230376151711744ULL);
+        } else {
+            mSaintWallInfo.mIsGuardEff = false;
+        }
+    } else {
+        mpHuman->mpEffectStatusManager->onSyncFlag(144115188075855872ULL);
+    }
+}
+
 void cpJob05::after() {
     this->cpJobBase::after();
     if (!mIsCallSeInit) {
@@ -252,103 +579,35 @@ void cpJob05::after() {
     mIsCallSeInit = false;
 }
 
-void cpJob05::kill() {
-    if (!mIsCallSeInit) {
-        return;
-    }
-    if (mIsCallSeLoop) {
-        return;
-    }
-    endSe_CS08_12();
-    mIsCallSeInit = false;
-}
-
-void cpJob05::updatePtr() {
-    this->cpJobBase::updatePtr();
-    if (mpShlLight == nullptr) {
-        return;
-    }
-    if (mpShlLight->isEnable()) {
-        return;
-    }
-    mpShlLight = nullptr;
-}
-
-void cpJob05::init() {
-    cContextInterface& pCon = mpHuman->mContextInterface;
-    switch (static_cast<u16>((cContextInterface::getCustomWork(pCon.mpContextInstance, pCon.mpContextCharacter) >> 8) & 7)) {
-    case 0:
-        mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
-        break;
-    case 1:
-        mEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-        break;
-    case 2:
-        mEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-        break;
-    case 3:
-        mEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
-        break;
-    case 4:
-        mEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
-        break;
-    default:
-        mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
-        break;
-    }
-    resetGuardCharge();
-    addGuardCharge(cContextInterface::getFJobWork0(pCon.mpContextInstance), true);
-    cContextInterface::setElementGuardTime(pCon.mpContextInstance, 0.0f);
-}
-
-void cpJob05::setupJobData() {
-    this->cpJobBase::setupJobData();
-    if (mpHuman == nullptr) {
-        return;
-    }
-    mpHuman->getActMgrPtr()->setActionList(1u, nHuman::HumanJob05CustomActList, static_cast<rActionParam*>(nullptr));
-    mpHuman->getActMgrPtr()->setActionList(2u, nHuman::HumanJob05BaseActList, static_cast<rActionParam*>(nullptr));
-    setJobMotion("job05", "RES_ID_M0005_CO_LMT", 768u);
-    setJobMotion("job05", "RES_ID_M0005_AT_LMT", 1024u);
-    setJobMotionParam("job05", "RES_ID_M0005_CO_MOTPARAM", 768u);
-    setJobMotionParam("job05", "RES_ID_M0005_AT_MOTPARAM", 1024u);
-    setJobParam("job05", "RES_ID_JOB05PARAM_AJP");
-    setJumpParam("job05", "RES_ID_JOB05JMPPARAM_JMP");
-    setCollision("job05", "RES_ID_JOB05_ATK_COL", 1u);
-    setShlParam("job05", "RES_ID_JOB05_SHL");
-    setEpvData("job05", "RES_ID_P_PL0005_EPV");
-    setJobSe("job05", "RES_ID_JOB_05_SRQR");
-    setStaminaParam("job05", "RES_ID_JOB05_SDT");
-    if (mpHuman->mpKeyCommand != nullptr) {
-        mpHuman->mpKeyCommand->setCommandTbl(1, Job05BaseActCommand);
-        mpHuman->mpKeyCommand->setCommandTbl(0, Job05CustomSkillCommand);
-        mpHuman->mpKeyCommand->mpFuncCmdTbl.elems[0] = Job05FuncCommandTbl;
-    }
-    if (mpHuman->isMaster()) {
-        setCameraParam("job05", "RES_ID_PL05_CPL");
-        mSlowRate = mpHuman->getJobAdjustParam(25u);
-        mSlowTime = mpHuman->getJobAdjustParam(26u);
-        mTransActTime = mpHuman->getJobAdjustParam(51u);
-        unsigned short t0 = cContextInterface::getContextEquip(mpHuman->mContextInterface.mpContextInstance).mKindParamU8[2];
-        mForceGauge.mGaugeMax_Gi = static_cast<float>(t0 * 1000);
-        mForceGauge.mStockMax_Gi = static_cast<int>(static_cast<float>(t0 * 1000) / 1000.0f);
-        mForceGauge.mNowGauge_Gi = 0.0f;
-        setMagicChantParam("job05", "RES_ID_JOB05_CHANT");
-    } else {
-        mSlowRate = mpHuman->getJobAdjustParam(25u);
-        mSlowTime = mpHuman->getJobAdjustParam(26u);
-        mTransActTime = mpHuman->getJobAdjustParam(51u);
-        unsigned short t0 = cContextInterface::getContextEquip(mpHuman->mContextInterface.mpContextInstance).mKindParamU8[2];
-        mForceGauge.mGaugeMax_Gi = static_cast<float>(t0 * 1000);
-        mForceGauge.mStockMax_Gi = static_cast<int>(static_cast<float>(t0 * 1000) / 1000.0f);
-        mForceGauge.mNowGauge_Gi = 0.0f;
-        setMagicChantParam("job05", "RES_ID_JOB05_CHANT");
-    }
-}
-
-__attribute__((weak)) void cpJob05::setupJobDataSafeArea() {
-    DDON_STUB("cpJob05::setupJobDataSafeArea")
+__attribute__((weak)) void cpJob05::chargeGuardGageCalc(cHitInfo* pHitInfo) {
+    DDON_STUB("cpJob05::chargeGuardGageCalc")
     /* stub */
+}
+
+void cpJob05::addGuardCharge(f32 add, bool isNoEff) {
+    s32 oldStockNum = getGuardChargeStock();
+    bool oldIsComplete = isCompleteGuardCharge();
+    mForceGauge.addNowGauge(add);
+    if (mpHuman->isMyPlayer()) {
+        if (!isNoEff) {
+            if (oldStockNum < getGuardChargeStock()) {
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 214, mpHuman, mpHuman, -1);
+            }
+        }
+        if (!oldIsComplete && isCompleteGuardCharge()) {
+            rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+            sEffectExt::EfcParam param;
+            param.setParent(mpHuman, -1);
+            static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 0, 0, param, mpHuman);
+            mpHuman->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
+            for (u32 i = 0; i < 4; i++) {
+                uDDOModel* pWep = mpHuman->mpEquip->getWeapon(i);
+                if (pWep) {
+                    pWep->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cpJob05::callbackGuard(cHitInfo* pHitInfo) {
@@ -454,6 +713,18 @@ void cpJob05::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
     }
 }
 
+void cpJob05::callbackCatch_Shl(cShlNotifyInfo* pInfo) {
+    uDDOModel* t0 = pInfo->mpDfdModel;
+    const s16 t1 = pInfo->mpDfdGeom->mpSrcGeom->mJnt0;
+    uHuman* t2 = mpHuman;
+    t2->mpClimbEnemy = t0;
+    u32 t3 = t0->getUnitParam();
+    t2->mClimbEnemyUId = t3;
+    t2->mClimbJointNo = t1;
+    cContextInterface::setClimbEnemyUId(t2->mContextInterface.mpContextInstance, t2->mContextInterface.mpContextCharacter, t3);
+    cContextInterface::setClimbEnemyJointNo(t2->mContextInterface.mpContextInstance, t2->mContextInterface.mpContextCharacter, mpHuman->getClimbJointNo());
+}
+
 void cpJob05::callbackAttackTest_ShlNotify(cHitInfo* pHitInfo) {
     if (pHitInfo == nullptr || pHitInfo->mpAtkModel == nullptr || !pHitInfo->mpAtkModel->isShlBase()) {
         return;
@@ -489,29 +760,6 @@ void cpJob05::callbackAttackTest_ShlNotify(cHitInfo* pHitInfo) {
     }
 }
 
-void cpJob05::callbackCatch_Shl(cShlNotifyInfo* pInfo) {
-    uDDOModel* t0 = pInfo->mpDfdModel;
-    const s16 t1 = pInfo->mpDfdGeom->mpSrcGeom->mJnt0;
-    uHuman* t2 = mpHuman;
-    t2->mpClimbEnemy = t0;
-    u32 t3 = t0->getUnitParam();
-    t2->mClimbEnemyUId = t3;
-    t2->mClimbJointNo = t1;
-    cContextInterface::setClimbEnemyUId(t2->mContextInterface.mpContextInstance, t2->mContextInterface.mpContextCharacter, t3);
-    cContextInterface::setClimbEnemyJointNo(t2->mContextInterface.mpContextInstance, t2->mContextInterface.mpContextCharacter, mpHuman->getClimbJointNo());
-}
-
-__attribute__((weak)) void cpJob05::chargeGuardGageCalc(cHitInfo* pHitInfo) {
-    DDON_STUB("cpJob05::chargeGuardGageCalc")
-    /* stub */
-}
-
-void cpJob05::callbackOcdSeal() {
-    cContextInterface::setElementGuardTime(mpHuman->mContextInterface.mpContextInstance, 0.0f);
-    mIsElementGuardEff = false;
-    mSaintWallInfo.mTimer = 0.0f;
-}
-
 u32 cpJob05::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
     if (mpHuman != nullptr) {
         if (mpHuman->getInvincibleTime() > 0.0f) {
@@ -531,564 +779,60 @@ u32 cpJob05::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
     return attr;
 }
 
-__attribute__((weak)) void cpJob05::checkReplaceInfo(cHitInfoAfter& HitInfo) {
-    DDON_STUB("cpJob05::checkReplaceInfo")
-    /* stub */
+void cpJob05::callbackOcdSeal() {
+    cContextInterface::setElementGuardTime(mpHuman->mContextInterface.mpContextInstance, 0.0f);
+    mIsElementGuardEff = false;
+    mSaintWallInfo.mTimer = 0.0f;
 }
 
-void cpJob05::setElementType(f32 angle) {
-    // Approximate from the ELF
-    nHuman::GROW_NORMAL_SKILL_ENUM t0 = cHumanActId::getNormalSkillId(8220u, nHuman::JOB_ID_05);
-    unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
-    if (t1 != 0) {
-        if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)) + 255) <= 9) {
-            u32 t3 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)));
-            u32 t4 = nHuman::getNormalSkillIdArrayIndex(t0);
-            nDDOGame::ELEMENT_TYPE t5 = mTmpEnchantType;
-            if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t1 + (static_cast<unsigned long>(t3) * 40)) + (static_cast<unsigned long>(t4) * 4)) + 3176)) > 0) {
-                if (angle > 0.6283186f) {
-                    if (1.8849558f >= angle) {
-                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                        if (t5 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                            sSound* t6 = sSound::getInstance();
-                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                        }
-                    } else {
-                        if (angle > 1.8849558f) {
-                            if (3.141593f >= angle) {
-                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
-                                if (t5 != nDDOGame::ELEMENT_TYPE_HOLY) {
-                                    sSound* t6 = sSound::getInstance();
-                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                }
-                            } else {
-                                if (angle > -3.141593f) {
-                                    if (-1.8849558f >= angle) {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_DARK) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    } else {
-                                        if (angle > -1.8849558f) {
-                                            if (-0.6283186f >= angle) {
-                                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                                                if (t5 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                                                    sSound* t6 = sSound::getInstance();
-                                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                                }
-                                            } else {
-                                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                                if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                                    sSound* t6 = sSound::getInstance();
-                                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                                }
-                                            }
-                                        } else {
-                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                            if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                                sSound* t6 = sSound::getInstance();
-                                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    if (angle > -1.8849558f) {
-                                        if (-0.6283186f >= angle) {
-                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                                            if (t5 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                                                sSound* t6 = sSound::getInstance();
-                                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                            }
-                                        } else {
-                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                            if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                                sSound* t6 = sSound::getInstance();
-                                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                            }
-                                        }
-                                    } else {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    }
-                                }
-                            }
-                        } else {
-                            if (angle > -3.141593f) {
-                                if (-1.8849558f >= angle) {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
-                                    if (t5 != nDDOGame::ELEMENT_TYPE_DARK) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                } else {
-                                    if (angle > -1.8849558f) {
-                                        if (-0.6283186f >= angle) {
-                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                                            if (t5 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                                                sSound* t6 = sSound::getInstance();
-                                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                            }
-                                        } else {
-                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                            if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                                sSound* t6 = sSound::getInstance();
-                                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                            }
-                                        }
-                                    } else {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    }
-                                }
-                            } else {
-                                if (angle > -1.8849558f) {
-                                    if (-0.6283186f >= angle) {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    } else {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    }
-                                } else {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                    if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    if (angle > 1.8849558f) {
-                        if (3.141593f >= angle) {
-                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
-                            if (t5 != nDDOGame::ELEMENT_TYPE_HOLY) {
-                                sSound* t6 = sSound::getInstance();
-                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                            }
-                        } else {
-                            if (angle > -3.141593f) {
-                                if (-1.8849558f >= angle) {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
-                                    if (t5 != nDDOGame::ELEMENT_TYPE_DARK) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                } else {
-                                    if (angle > -1.8849558f) {
-                                        if (-0.6283186f >= angle) {
-                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                                            if (t5 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                                                sSound* t6 = sSound::getInstance();
-                                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                            }
-                                        } else {
-                                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                            if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                                sSound* t6 = sSound::getInstance();
-                                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                            }
-                                        }
-                                    } else {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    }
-                                }
-                            } else {
-                                if (angle > -1.8849558f) {
-                                    if (-0.6283186f >= angle) {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    } else {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    }
-                                } else {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                    if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        if (angle > -3.141593f) {
-                            if (-1.8849558f >= angle) {
-                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
-                                if (t5 != nDDOGame::ELEMENT_TYPE_DARK) {
-                                    sSound* t6 = sSound::getInstance();
-                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                }
-                            } else {
-                                if (angle > -1.8849558f) {
-                                    if (-0.6283186f >= angle) {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    } else {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    }
-                                } else {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                    if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                }
-                            }
-                        } else {
-                            if (angle > -1.8849558f) {
-                                if (-0.6283186f >= angle) {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                                    if (t5 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                } else {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                    if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                }
-                            } else {
-                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                    sSound* t6 = sSound::getInstance();
-                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                }
-                            }
-                        }
-                    }
-                }
-            } else {
-                if (angle > -1.8849558f) {
-                    if (-0.6283186f >= angle) {
-                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                        if (t5 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                            sSound* t6 = sSound::getInstance();
-                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                        }
-                    } else {
-                        if (angle > -0.6283186f) {
-                            if (0.6283186f >= angle) {
-                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                                if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                    sSound* t6 = sSound::getInstance();
-                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                }
-                            } else {
-                                if (angle > 0.6283186f) {
-                                    if (1.8849558f >= angle) {
-                                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                                        if (t5 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                            sSound* t6 = sSound::getInstance();
-                                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                        }
-                                    }
-                                }
-                            }
-                        } else {
-                            if (angle > 0.6283186f) {
-                                if (1.8849558f >= angle) {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                                    if (t5 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    if (angle > -0.6283186f) {
-                        if (0.6283186f >= angle) {
-                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                            if (t5 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                sSound* t6 = sSound::getInstance();
-                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                            }
-                        } else {
-                            if (angle > 0.6283186f) {
-                                if (1.8849558f >= angle) {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                                    if (t5 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        if (angle > 0.6283186f) {
-                            if (1.8849558f >= angle) {
-                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                                if (t5 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                    sSound* t6 = sSound::getInstance();
-                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            nDDOGame::ELEMENT_TYPE t2 = mTmpEnchantType;
-            if (angle > -1.8849558f) {
-                if (-0.6283186f >= angle) {
-                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                    if (t2 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                        sSound* t6 = sSound::getInstance();
-                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                    }
-                } else {
-                    if (angle > -0.6283186f) {
-                        if (0.6283186f >= angle) {
-                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                            if (t2 != nDDOGame::ELEMENT_TYPE_ICE) {
-                                sSound* t6 = sSound::getInstance();
-                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                            }
-                        } else {
-                            if (angle > 0.6283186f) {
-                                if (1.8849558f >= angle) {
-                                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                                    if (t2 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                        sSound* t6 = sSound::getInstance();
-                                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        if (angle > 0.6283186f) {
-                            if (1.8849558f >= angle) {
-                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                                if (t2 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                    sSound* t6 = sSound::getInstance();
-                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                }
-                            }
-                        }
-                    }
-                }
-            } else {
-                if (angle > -0.6283186f) {
-                    if (0.6283186f >= angle) {
-                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                        if (t2 != nDDOGame::ELEMENT_TYPE_ICE) {
-                            sSound* t6 = sSound::getInstance();
-                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                        }
-                    } else {
-                        if (angle > 0.6283186f) {
-                            if (1.8849558f >= angle) {
-                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                                if (t2 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                    sSound* t6 = sSound::getInstance();
-                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    if (angle > 0.6283186f) {
-                        if (1.8849558f >= angle) {
-                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                            if (t2 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                sSound* t6 = sSound::getInstance();
-                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    } else {
-        nDDOGame::ELEMENT_TYPE t2 = mTmpEnchantType;
-        if (angle > -1.8849558f) {
-            if (-0.6283186f >= angle) {
-                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
-                if (t2 != nDDOGame::ELEMENT_TYPE_START_ELEMENT) {
-                    sSound* t6 = sSound::getInstance();
-                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                }
-            } else {
-                if (angle > -0.6283186f) {
-                    if (0.6283186f >= angle) {
-                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                        if (t2 != nDDOGame::ELEMENT_TYPE_ICE) {
-                            sSound* t6 = sSound::getInstance();
-                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                        }
-                    } else {
-                        if (angle > 0.6283186f) {
-                            if (1.8849558f >= angle) {
-                                mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                                if (t2 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                    sSound* t6 = sSound::getInstance();
-                                    static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    if (angle > 0.6283186f) {
-                        if (1.8849558f >= angle) {
-                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                            if (t2 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                sSound* t6 = sSound::getInstance();
-                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            if (angle > -0.6283186f) {
-                if (0.6283186f >= angle) {
-                    mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
-                    if (t2 != nDDOGame::ELEMENT_TYPE_ICE) {
-                        sSound* t6 = sSound::getInstance();
-                        static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                    }
-                } else {
-                    if (angle > 0.6283186f) {
-                        if (1.8849558f >= angle) {
-                            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                            if (t2 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                                sSound* t6 = sSound::getInstance();
-                                static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                            }
-                        }
-                    }
-                }
-            } else {
-                if (angle > 0.6283186f) {
-                    if (1.8849558f >= angle) {
-                        mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
-                        if (t2 != nDDOGame::ELEMENT_TYPE_THUNDER) {
-                            sSound* t6 = sSound::getInstance();
-                            static_cast<sSoundExt*>(t6)->requestSeEx(mpHuman->mpMotionSe->getRequest(3u), 213u, static_cast<MtObject*>(mpHuman));
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-void cpJob05::updateElementOutline() {
-    bool isOutline = mpHuman->isObjStatus(0x2000) || mpHuman->isBattleModel();
-    if (isOutline) {
-        u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
-        if (actNo >= nHuman::ACT_ENEMY_CLIMB_JOLT_L && actNo <= nHuman::ACT_ENEMY_CLIMB_JOLT_M_END) {
-            isOutline = false;
-        }
-    }
-    if (!isOutline) {
-        mOutlineTimer = 0.0f;
+void cpJob05::checkReplaceInfo(cHitInfoAfter& HitInfo) {
+    if (!mpHuman->checkCanCounter(HitInfo)) {
         return;
     }
-    if (mOutlineTimer <= 0.0f) {
-        mOutlineTimer = mpHuman->getJobAdjustParam(56);
-        u32 outlineIndex = 23;
-        switch (mEnchantType) {
-        case nDDOGame::ELEMENT_TYPE_FIRE:
-            outlineIndex = 23;
-            break;
-        case nDDOGame::ELEMENT_TYPE_ICE:
-            outlineIndex = 24;
-            break;
-        case nDDOGame::ELEMENT_TYPE_THUNDER:
-            outlineIndex = 25;
-            break;
-        case nDDOGame::ELEMENT_TYPE_HOLY:
-            outlineIndex = 26;
-            break;
-        case nDDOGame::ELEMENT_TYPE_DARK:
-            outlineIndex = 27;
-            break;
-        default:
-            break;
-        }
-        if (mpHuman->mpEquip != nullptr) {
-            uDDOModel* pMod = mpHuman->mpEquip->getWeapon(1);
-            if (pMod != nullptr) {
-                pMod->requestOutline(outlineIndex);
+    
+    u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+    bool isSuccess = false;
+    
+    switch (actNo) {
+    case nHuman::ACT_JOB05_CUSTOM10:
+        {
+            f32 angle = mpHuman->getJobAdjustParam(0x43);
+            f32 comp = cos(angle * 0.0174532942f);
+            MtVector3 dmDir(HitInfo.mCommonInfo.mDamageDir);
+            dmDir.y = 0.0f;
+            if (dmDir.length() > 0.001f) {
+                dmDir = dmDir.normalize();
+            }
+            f32 cosign = cos(nDDOMath::calcAngle(dmDir, mpHuman->mQuat.getDirection()));
+            if (cosign >= comp) {
+                isSuccess = true;
             }
         }
+        break;
+    case nHuman::ACT_JOB05_CUSTOM10_FORCE:
+        isSuccess = true;
+        break;
     }
-    mOutlineTimer -= mpHuman->getDeltaTime();
-}
-
-__attribute__((weak)) void cpJob05::updateGuardInfo() {
-    DDON_STUB("cpJob05::updateGuardInfo")
-    /* stub */
-}
-
-__attribute__((weak)) void cpJob05::updateSaintWall() {
-    DDON_STUB("cpJob05::updateSaintWall")
-    /* stub */
-}
-
-bool cpJob05::callSaintWallLoopEffect(u64 syncFlag, u32 ElementNo) {
-    rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(static_cast<cpEffectProvider::EPV_TYPE>(
-        mpHuman->getCustomEffectEpvIndex(static_cast<nHuman::CUSTOM_SKILL_ENUM>(7))));
-    if (pEpv == nullptr) {
-        return true;
+    
+    if (isSuccess) {
+        MtMatrix mat;
+        nDDOMath::calcRotateVectorYZPos(mat, MtVector3::AxisY, HitInfo.mCommonInfo.mDamageDir, MtVector3::Zero);
+        mpHuman->mDamageQuat.setRotationMatrix(mat);
+    
+        if (mpHuman->isMaster()) {
+            mIsCanStunShieldCounter = true;
+        }
+    
+        mpHuman->clearHitEffectFlag(HitInfo);
+        mpHuman->clearHitSEFlag(HitInfo);
+        mpHuman->clearHitStop(HitInfo);
+        mpHuman->clearPhysAttack(HitInfo);
+        mpHuman->clearMgcAttack(HitInfo);
+        mpHuman->clearShrinkDamage(HitInfo);
+        mpHuman->clearBlowDamage(HitInfo);
+        mpHuman->clearDownDamage(HitInfo);
+        mpHuman->setAnyFlag(HitInfo, 0x18000);
     }
-    sEffectExt::EfcParam param;
-    uDDOModel* pMod = nullptr;
-    if (mpHuman->mpEquip != nullptr) {
-        pMod = reinterpret_cast<uDDOModel*>(mpHuman->mpEquip->getWeapon(0u));
-    }
-    if (pMod == nullptr) {
-        return false;
-    }
-    u32 indexOffset = 0;
-    if (mSaintWallInfo.mLevel == cSaintWallInfo::WL_2) {
-        indexOffset = 1;
-    }
-    param.setParent(pMod, -1);
-    mpHuman->mpEffectStatusManager->setSynchronizeEffect(syncFlag, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1 + indexOffset, ElementNo, param, mpHuman);
-    mpHuman->mpEffectStatusManager->onSyncFlag(syncFlag);
-    return true;
-}
-
-__attribute__((weak)) void cpJob05::checkGCAction() {
-    DDON_STUB("cpJob05::checkGCAction")
-    /* stub */
 }
 
 bool cpJob05::changeElement(cpJob05::CHANGE_ELEMENT_MODE mode) {
@@ -1167,6 +911,42 @@ bool cpJob05::changeElement(cpJob05::CHANGE_ELEMENT_MODE mode) {
     return true;
 }
 
+void cpJob05::setElementType(f32 angle) {
+    nHuman::HM_SKILL_LV SkillLv = getElementChangeLV();
+    nDDOGame::ELEMENT_TYPE old = mTmpEnchantType;
+    if (SkillLv >= nHuman::HM_SKILL_LV_01) {
+        if (angle > 0.6283186f && angle <= 1.8849558f) {
+            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+        } else if (angle > 1.8849558f && angle <= 3.141593f) {
+            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
+        } else if (angle > -3.141593f && angle <= -1.8849558f) {
+            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
+        } else if (angle > -1.8849558f && angle <= -0.6283186f) {
+            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+        } else {
+            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+        }
+    } else {
+        if (angle > -1.8849558f && angle <= -0.6283186f) {
+            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+        } else if (angle > -0.6283186f && angle <= 0.6283186f) {
+            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+        } else if (angle > 0.6283186f && angle <= 1.8849558f) {
+            mTmpEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+        }
+    }
+    if (old != mTmpEnchantType) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 213, mpHuman);
+    }
+}
+
+nHuman::HM_SKILL_LV cpJob05::getElementChangeLV() const {
+    u32 ActNo = nHuman::ACT_JOB_05_ELEMENT_CHANGE_LOOP_A;
+    nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(ActNo, nHuman::JOB_ID_05);
+    nHuman::HM_SKILL_LV SkillLv = mpHuman->getNormalSkillLv(skillID);
+    return SkillLv;
+}
+
 nDDOGame::ELEMENT_TYPE cpJob05::getEnchantType() {
     uHuman* const t1 = mpHuman;
     if (t1 == nullptr) {
@@ -1200,29 +980,8 @@ nDDOGame::ELEMENT_TYPE cpJob05::getEnchantType() {
     return mEnchantType;
 }
 
-bool cpJob05::isElementChangeAction() const {
-    return (mpHuman->getActMgrPtr()->getActionNo() - 8220u) <= 5u;
-}
-
-nHuman::HM_SKILL_LV cpJob05::getElementChangeLV() const {
-    nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8220u, nHuman::JOB_ID_05);
-    unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
-    if (t0 != 0) {
-        if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)) + 255) <= 9) {
-            u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)));
-            return static_cast<nHuman::HM_SKILL_LV>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t0 + (static_cast<unsigned long>(t1) * 40)) + (static_cast<unsigned long>(nHuman::getNormalSkillIdArrayIndex(skillID)) * 4)) + 3176));
-        }
-    }
-    return nHuman::HM_SKILL_LV_NONE;
-}
-
 bool cpJob05::checkGuardCharge() const {
     return static_cast<int>(mForceGauge.mNowGauge_Gi / 1000.0f) != 0;
-}
-
-__attribute__((weak)) void cpJob05::addGuardCharge(f32 add, bool isNoEff) {
-    DDON_STUB("cpJob05::addGuardCharge")
-    /* stub */
 }
 
 void cpJob05::subGuardChargeStockSize(f32 stockNum) {
@@ -1235,6 +994,10 @@ void cpJob05::subGuardChargeStockSize(f32 stockNum) {
         stocksize *= abilityrate;
     }
     mForceGauge.addNowGauge(-stocksize);
+}
+
+bool cpJob05::isElementChangeAction() const {
+    return (mpHuman->getActMgrPtr()->getActionNo() - 8220u) <= 5u;
 }
 
 bool cpJob05::isButtonNagaoshi(u32 inputType) const {
@@ -1250,53 +1013,60 @@ bool cpJob05::isButtonNagaoshi(u32 inputType) const {
     }
 }
 
-__attribute__((weak)) void cpJob05::callbackEquipJob(nCharacterData::EQUIP_SLOT_TYPE category) {
-    DDON_STUB("cpJob05::callbackEquipJob")
-    /* stub */
+void cpJob05::callbackEquipJob(nCharacterData::EQUIP_SLOT_TYPE category) {
+    if (category == nCharacterData::EQUIP_SLOT_WEP_MAIN) {
+        calcEquipParam();
+        if (mpHuman->isMaster()) {
+            writeContext(mpHuman->getContextInterface());
+        }
+        mIsElementGuardEff = false;
+        mSaintWallInfo.mIsGuardLoopEff = false;
+    }
 }
 
 bool cpJob05::checkSkillLevel(s32 ActNo, nHuman::HM_SKILL_LV skillLv) const {
-    // Approximate from the ELF
-    if (mpHuman != nullptr) {
-        if (static_cast<unsigned int>(ActNo - 8213) <= 2) {
-            nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8213u, nHuman::JOB_ID_05);
-            unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
-            if (t0 != 0) {
-                if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)) + 255) <= 9) {
-                    u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)));
-                    nHuman::HM_SKILL_LV SkillLv = static_cast<nHuman::HM_SKILL_LV>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t0 + (static_cast<unsigned long>(t1) * 40)) + (static_cast<unsigned long>(nHuman::getNormalSkillIdArrayIndex(skillID)) * 4)) + 3176));
-                    return static_cast<int>(SkillLv) >= static_cast<int>(skillLv);
-                }
-            }
-            return static_cast<int>(skillLv) <= 0;
-        } else {
-            if (ActNo == 8193) {
-                nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8192u, nHuman::JOB_ID_05);
-                unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
-                if (t0 != 0) {
-                    if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)) + 255) <= 9) {
-                        u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)));
-                        nHuman::HM_SKILL_LV SkillLv = static_cast<nHuman::HM_SKILL_LV>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t0 + (static_cast<unsigned long>(t1) * 40)) + (static_cast<unsigned long>(nHuman::getNormalSkillIdArrayIndex(skillID)) * 4)) + 3176));
-                        return static_cast<int>(SkillLv) >= static_cast<int>(skillLv);
-                    }
-                }
-                return static_cast<int>(skillLv) <= 0;
-            } else {
-                nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(0xFFFFFFFFu, nHuman::JOB_ID_05);
-                unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
-                if (t0 != 0) {
-                    if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)) + 255) <= 9) {
-                        u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)));
-                        nHuman::HM_SKILL_LV SkillLv = static_cast<nHuman::HM_SKILL_LV>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t0 + (static_cast<unsigned long>(t1) * 40)) + (static_cast<unsigned long>(nHuman::getNormalSkillIdArrayIndex(skillID)) * 4)) + 3176));
-                        return static_cast<int>(SkillLv) >= static_cast<int>(skillLv);
-                    }
-                }
-                return static_cast<int>(skillLv) <= 0;
-            }
-        }
-    } else {
+    if (mpHuman == nullptr) {
         return false;
     }
+    u32 tmpAct = -1;
+    nHuman::GROW_NORMAL_SKILL_ENUM skillID;
+    nHuman::HM_SKILL_LV SkillLv;
+    bool result = false;
+    if (ActNo == nHuman::ACT_JOB_05_GC_HATE_ATTACK_PRE || ActNo == nHuman::ACT_JOB_05_GC_HATE_ATTACK || ActNo == nHuman::ACT_JOB_05_GC_BACK_STEP) {
+        tmpAct = nHuman::ACT_JOB_05_GC_HATE_ATTACK_PRE;
+    } else if (ActNo == nHuman::ACT_JOB_05_BASE_S_02) {
+        tmpAct = nHuman::ACT_JOB_05_BASE_S_01;
+    }
+    skillID = cHumanActId::getNormalSkillId(tmpAct, nHuman::JOB_ID_05);
+    SkillLv = mpHuman->getNormalSkillLv(skillID);
+    if (SkillLv >= skillLv) {
+        result = true;
+    }
+    return result;
+}
+
+bool cpJob05::callSaintWallLoopEffect(u64 syncFlag, u32 ElementNo) {
+    rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(static_cast<cpEffectProvider::EPV_TYPE>(
+        mpHuman->getCustomEffectEpvIndex(static_cast<nHuman::CUSTOM_SKILL_ENUM>(7))));
+    if (pEpv == nullptr) {
+        return true;
+    }
+    sEffectExt::EfcParam param;
+    uDDOModel* pMod = nullptr;
+    if (mpHuman->mpEquip != nullptr) {
+        pMod = reinterpret_cast<uDDOModel*>(mpHuman->mpEquip->getWeapon(0u));
+    }
+    if (pMod == nullptr) {
+        return false;
+    }
+    u32 indexOffset = 0;
+    if (mSaintWallInfo.mLevel == cSaintWallInfo::WL_2) {
+        indexOffset = 1;
+    }
+    param.setParent(pMod, -1);
+    mpHuman->mpEffectStatusManager->setSynchronizeEffect(syncFlag, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1 + indexOffset, ElementNo, param, mpHuman);
+    mpHuman->mpEffectStatusManager->onSyncFlag(syncFlag);
+    return true;
 }
 
 void cpJob05::setupSaintWall(nHuman::HM_SKILL_LV SkillLv, f32 Timer) {
@@ -1328,18 +1098,6 @@ void cpJob05::setupSaintWall(nHuman::HM_SKILL_LV SkillLv, f32 Timer) {
         s32 indexOffset = mSaintWallInfo.mLevel == cSaintWallInfo::WL_2 ? 2 : 1;
         param.setParent(pMod, -1);
         static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, indexOffset, 3, param, mpHuman);
-    }
-}
-
-void cpJob05::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
-    if (mpHuman == nullptr) {
-        return;
-    }
-    if (mpHuman->getActMgrPtr() == nullptr) {
-        return;
-    }
-    if ((mpHuman->getActMgrPtr()->getActionNo() - 4151u) <= 1u) {
-        mpHuman->attackParamReplace(pHitInfo, 2);
     }
 }
 
@@ -1449,6 +1207,18 @@ void cpJob05::endSe_CS08_12() {
     mCallSeCustomId = static_cast<nHuman::CUSTOM_SKILL_ENUM>(255);
 }
 
+void cpJob05::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
+    if (mpHuman == nullptr) {
+        return;
+    }
+    if (mpHuman->getActMgrPtr() == nullptr) {
+        return;
+    }
+    if ((mpHuman->getActMgrPtr()->getActionNo() - 4151u) <= 1u) {
+        mpHuman->attackParamReplace(pHitInfo, 2);
+    }
+}
+
 bool cpJob05::isCS13BtnReleased(const bool check_trg) {
     if (mpHuman == nullptr) {
         return false;
@@ -1477,21 +1247,35 @@ bool cpJob05::isCS13BtnReleased(const bool check_trg) {
     return false;
 }
 
-__attribute__((weak)) void cpJob05::callbackCSChange() {
-    DDON_STUB("cpJob05::callbackCSChange")
-    /* stub */
+void cpJob05::callbackCSChange() {
+    if (mSaintWallInfo.mIsActive) {
+        nHuman::CUSTOM_SKILL_ENUM skillID = nHuman::CUSTOM_SKILL_ID_07;
+        nHuman::HM_SKILL_LV skillLv = mpHuman->getCustomSkillLv(skillID);
+        mSaintWallInfo.clear();
+        u32 seNo = 131;
+        if (skillLv >= nHuman::HM_SKILL_LV_06) {
+            seNo = 231;
+        }
+        rSoundRequest* pRes = mpHuman->getCstmMotionSe(skillID);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, seNo, mpHuman, mpHuman, nHuman::JOINT_LEFT_CONST);
+    }
+    f32 eleGuardTime = mpHuman->getContextInterface().getElementGuardTime();
+    if (eleGuardTime > 0.0f) {
+        mIsElementGuardEff = false;
+        rSoundRequest* pRes = mpHuman->getCstmMotionSe(nHuman::CUSTOM_SKILL_ID_01);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, 131, mpHuman, mpHuman, nHuman::JOINT_LEFT_HAND);
+        mpHuman->getContextInterface().setElementGuardTime(0.0f);
+    }
 }
 
-MtObject* cpJob05::MyDTI::newInstance() const {
-    return new (16u) cpJob05;
+// Approximate from the ELF
+
+const MtDTI& cpJob05::getDTI() const {
+    return cpJob05::DTI;
 }
 
 const MtDTI& cpJob05::ForceGaugeInfo::getDTI() const {
     return cpJob05::ForceGaugeInfo::DTI;
-}
-
-MtObject* cpJob05::ForceGaugeInfo::MyDTI::newInstance() const {
-    return new (16u) cpJob05::ForceGaugeInfo;
 }
 
 inline cpJob05::ForceGaugeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

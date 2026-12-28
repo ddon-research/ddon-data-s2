@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPawnExpeditionResult::getDTI() const {
-    return uGUIPawnExpeditionResult::DTI;
+inline uGUIPawnExpeditionResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPawnExpeditionResult::MyDTI uGUIPawnExpeditionResult::DTI("uGUIPawnExpeditionResult", &::uGUIBase::DTI, 2304ul, 0u, 0u);
+
+MtObject* uGUIPawnExpeditionResult::MyDTI::newInstance() const {
+    return new (16u) uGUIPawnExpeditionResult;
 }
 
 void* uGUIPawnExpeditionResult::operator new(size_t sz, u32 align) {
@@ -71,6 +75,10 @@ bool uGUIPawnExpeditionResult::loadResource() {
     return true;
 }
 
+void uGUIPawnExpeditionResult::kill() {
+    this->uGUIBase::kill();
+}
+
 void uGUIPawnExpeditionResult::setup() {
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
@@ -109,33 +117,9 @@ void uGUIPawnExpeditionResult::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPawnExpeditionResult::updateMove);
 }
 
-void uGUIPawnExpeditionResult::kill() {
-    this->uGUIBase::kill();
-}
-
-void uGUIPawnExpeditionResult::moveInput() {
-    if (mFlowId != 2) {
-        return;
-    }
-    if (mpDecideCtrl == nullptr) {
-        return;
-    }
-    mpDecideCtrl->execute();
-}
-
-void uGUIPawnExpeditionResult::moveEvent() {
-    if (mInputEventId != 66) {
-        return;
-    }
-    if (mFlowId != 2) {
-        return;
-    }
-    mFlowId = 3;
-    if (mpDecideCtrl != nullptr) {
-        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
-    }
-    setPlayingFlow(getFlow(5u), true);
-    play(0.0f);
+u32 uGUIPawnExpeditionResult::evCtrlDecide(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
 }
 
 void uGUIPawnExpeditionResult::updateMove() {
@@ -188,16 +172,32 @@ void uGUIPawnExpeditionResult::updateExit() {
     end();
 }
 
-u32 uGUIPawnExpeditionResult::evCtrlDecide(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
+void uGUIPawnExpeditionResult::moveInput() {
+    if (mFlowId != 2) {
+        return;
+    }
+    if (mpDecideCtrl == nullptr) {
+        return;
+    }
+    mpDecideCtrl->execute();
 }
 
-inline uGUIPawnExpeditionResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIPawnExpeditionResult::moveEvent() {
+    if (mInputEventId != 66) {
+        return;
+    }
+    if (mFlowId != 2) {
+        return;
+    }
+    mFlowId = 3;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
+    }
+    setPlayingFlow(getFlow(5u), true);
+    play(0.0f);
+}
 
-uGUIPawnExpeditionResult::MyDTI uGUIPawnExpeditionResult::DTI("uGUIPawnExpeditionResult", &::uGUIBase::DTI, 2304ul, 0u, 0u);
-
-MtObject* uGUIPawnExpeditionResult::MyDTI::newInstance() const {
-    return new (16u) uGUIPawnExpeditionResult;
+const MtDTI& uGUIPawnExpeditionResult::getDTI() const {
+    return uGUIPawnExpeditionResult::DTI;
 }
 

@@ -31,8 +31,12 @@
 using u32 = unsigned int;
 namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
 
-const MtDTI& cParticleGeneratorLightShaft::getDTI() const {
-    return cParticleGeneratorLightShaft::DTI;
+inline cParticleGeneratorLightShaft::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorLightShaft::MyDTI cParticleGeneratorLightShaft::DTI("cParticleGeneratorLightShaft", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorLightShaft::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorLightShaft;
 }
 
 void* cParticleGeneratorLightShaft::operator new(size_t sz, u32 align) {
@@ -87,6 +91,24 @@ __attribute__((weak)) void cParticleGeneratorLightShaft::update() {
     /* stub */
 }
 
+uSynchroLightShaft* cParticleGeneratorLightShaft::getSynchroLightShaft(cLightShaft* pLightShaft) {
+    if (pLightShaft->updateSynchroEnable()) {
+        return static_cast<uSynchroLightShaft*>(pLightShaft->getSynchroUnit());
+    }
+    uSynchroLightShaft* pSynchroLightShaft = new (16u) uSynchroLightShaft(mpOwner);
+    if (pSynchroLightShaft != nullptr) {
+        if ((mpOwner->getStatus() & uBaseEffect::STATUS_EVENT) != 0) {
+            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectLightEventMoveLine(), pSynchroLightShaft, mpOwner);
+        } else {
+            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectLightMoveLine(), pSynchroLightShaft, mpOwner);
+        }
+        pSynchroLightShaft->setTexture(mpResourceInfo->getTexture(0));
+        pLightShaft->setSynchroUnit(pSynchroLightShaft);
+        return pSynchroLightShaft;
+    }
+    return nullptr;
+}
+
 void cParticleGeneratorLightShaft::draw(cDraw* pDraw, s32 Transparency, u8*) {
     if (mDrawType == 38) {
         drawParticleCullingLightShaftLoop(pDraw, Transparency);
@@ -95,6 +117,34 @@ void cParticleGeneratorLightShaft::draw(cDraw* pDraw, s32 Transparency, u8*) {
             drawParticleLightShaftLoop(pDraw, Transparency);
         }
     }
+}
+
+void cParticleGeneratorLightShaft::drawParticleLightShaftLoop(cDraw* pDraw, s32 Transparency) {
+    cPrim* pPrim = sPrimitive::getInstance()->getCPrim(pDraw, getDrawPass(), mpOwner);
+    s32 otDepth = setPrimEnv(pDraw, pPrim);
+    u32 skipMask = getLODSkipMask(pDraw);
+    setTexture(pPrim);
+    rEffectAnim* pAnim = mpResourceInfo->getAnim();
+    f32 inpRate = mTimeInterpolationRate;
+    s32 intInpRate = mIntTimeInterpolationRate;
+    cLightShaft* pLightShaft = static_cast<cLightShaft*>(mpMoveTopParticle->skip(skipMask));
+    cParticle* pNext;
+    cPrimDrawParam drawParam(otDepth, mpParticleParam->Zofs);
+    MtMatrix mat;
+    while (pLightShaft != nullptr) {
+        pNext = pLightShaft->prefetchNext2(skipMask);
+        if (pLightShaft->interpolateDrawParam(drawParam, inpRate, intInpRate, Transparency)) {
+            mat = calcParticleMatrix(pLightShaft->getFlag(), pLightShaft->interpolateRot(inpRate), pLightShaft->interpolateDir(inpRate), pLightShaft->interpolateScale(inpRate));
+            mat.m[3] = MtVector4(pLightShaft->interpolatePos(inpRate), 1.0f);
+            drawLightShaft(pPrim, pLightShaft, mat, pLightShaft->getSeqPatRect(pAnim, inpRate), drawParam);
+        }
+        pLightShaft = static_cast<cLightShaft*>(pNext);
+    }
+}
+
+__attribute__((weak)) void cParticleGeneratorLightShaft::drawParticleCullingLightShaftLoop(cDraw* pDraw, s32 Transparency) {
+    DDON_STUB("cParticleGeneratorLightShaft::drawParticleCullingLightShaftLoop")
+    /* stub */
 }
 
 bool cParticleGeneratorLightShaft::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
@@ -209,62 +259,12 @@ void cParticleGeneratorLightShaft::moveParticleLightShaftCullingLoop() {
     }
 }
 
-uSynchroLightShaft* cParticleGeneratorLightShaft::getSynchroLightShaft(cLightShaft* pLightShaft) {
-    if (pLightShaft->updateSynchroEnable()) {
-        return static_cast<uSynchroLightShaft*>(pLightShaft->getSynchroUnit());
-    }
-    uSynchroLightShaft* pSynchroLightShaft = new (16u) uSynchroLightShaft(mpOwner);
-    if (pSynchroLightShaft != nullptr) {
-        if ((mpOwner->getStatus() & uBaseEffect::STATUS_EVENT) != 0) {
-            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectLightEventMoveLine(), pSynchroLightShaft, mpOwner);
-        } else {
-            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectLightMoveLine(), pSynchroLightShaft, mpOwner);
-        }
-        pSynchroLightShaft->setTexture(mpResourceInfo->getTexture(0));
-        pLightShaft->setSynchroUnit(pSynchroLightShaft);
-        return pSynchroLightShaft;
-    }
-    return nullptr;
-}
-
-void cParticleGeneratorLightShaft::drawParticleLightShaftLoop(cDraw* pDraw, s32 Transparency) {
-    cPrim* pPrim = sPrimitive::getInstance()->getCPrim(pDraw, getDrawPass(), mpOwner);
-    s32 otDepth = setPrimEnv(pDraw, pPrim);
-    u32 skipMask = getLODSkipMask(pDraw);
-    setTexture(pPrim);
-    rEffectAnim* pAnim = mpResourceInfo->getAnim();
-    f32 inpRate = mTimeInterpolationRate;
-    s32 intInpRate = mIntTimeInterpolationRate;
-    cLightShaft* pLightShaft = static_cast<cLightShaft*>(mpMoveTopParticle->skip(skipMask));
-    cParticle* pNext;
-    cPrimDrawParam drawParam(otDepth, mpParticleParam->Zofs);
-    MtMatrix mat;
-    while (pLightShaft != nullptr) {
-        pNext = pLightShaft->prefetchNext2(skipMask);
-        if (pLightShaft->interpolateDrawParam(drawParam, inpRate, intInpRate, Transparency)) {
-            mat = calcParticleMatrix(pLightShaft->getFlag(), pLightShaft->interpolateRot(inpRate), pLightShaft->interpolateDir(inpRate), pLightShaft->interpolateScale(inpRate));
-            mat.m[3] = MtVector4(pLightShaft->interpolatePos(inpRate), 1.0f);
-            drawLightShaft(pPrim, pLightShaft, mat, pLightShaft->getSeqPatRect(pAnim, inpRate), drawParam);
-        }
-        pLightShaft = static_cast<cLightShaft*>(pNext);
-    }
-}
-
-__attribute__((weak)) void cParticleGeneratorLightShaft::drawParticleCullingLightShaftLoop(cDraw* pDraw, s32 Transparency) {
-    DDON_STUB("cParticleGeneratorLightShaft::drawParticleCullingLightShaftLoop")
-    /* stub */
-}
-
 __attribute__((weak)) void cParticleGeneratorLightShaft::drawLightShaft(cPrim* pPrim, cLightShaft* pLightShaft, const MtMatrix& Wmat, const nPrim::Rect& Rect, const cPrimDrawParam& DrawParam) {
     DDON_STUB("cParticleGeneratorLightShaft::drawLightShaft")
     /* stub */
 }
 
-inline cParticleGeneratorLightShaft::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorLightShaft::MyDTI cParticleGeneratorLightShaft::DTI("cParticleGeneratorLightShaft", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorLightShaft::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorLightShaft;
+const MtDTI& cParticleGeneratorLightShaft::getDTI() const {
+    return cParticleGeneratorLightShaft::DTI;
 }
 

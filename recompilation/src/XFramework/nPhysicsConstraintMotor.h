@@ -110,6 +110,11 @@ inline nPhysics::Constraint::Motor::INITIALIZER::INITIALIZER() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* nPhysics::Constraint::Motor::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nPhysics::Constraint::Motor::DTI);
+}
+
 inline void nPhysics::Constraint::Motor::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::Constraint::Motor::DTI)->memFree(p_addr);
 }

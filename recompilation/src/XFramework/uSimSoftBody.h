@@ -592,6 +592,46 @@ inline bool uSimSoftBody::getColliderCollision() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void uSimSoftBody::disable8Weight() {
+    mUse8Weight = false;
+}
+
+inline void uSimSoftBody::disableGrassWind() {
+    mGrassWind = false;
+}
+
+inline void uSimSoftBody::disableISCollision() {
+    mImageSpaceCollision = false;
+}
+
+inline void uSimSoftBody::disableNCollision() {
+    mNCollision = false;
+}
+
+inline void uSimSoftBody::disableResetRestart() {
+    mResetRestart = false;
+}
+
+inline void uSimSoftBody::disableScrCollision() {
+    mScrCollision = false;
+}
+
+inline void uSimSoftBody::disableSimCulling() {
+    mSimCulling = false;
+}
+
+inline void uSimSoftBody::enable8Weight() {
+    mUse8Weight = true;
+}
+
+inline void uSimSoftBody::enableGrassWind() {
+    this->mGrassWind = true;
+}
+
+inline void uSimSoftBody::setGrassWindScaleDirection(f32 scale) {
+    mWindScaleDirection = scale;
+}
+
 inline void uSimSoftBody::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uSimSoftBody::DTI)->memFree(p_addr);
 }

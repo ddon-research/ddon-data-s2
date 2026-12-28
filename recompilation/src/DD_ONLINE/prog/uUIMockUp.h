@@ -265,6 +265,19 @@ inline void uUIMockUp::setHideEnable(bool isEnable) {
     mIsHideEnable = isEnable;
 }
 
+inline void uUIMockUp::setResetType(u32 type) {
+    mResetType = type;
+}
+
+inline void uUIMockUp::setupEquipFromContext(const cContextInstHm* pContext, uMockUpModel::stItemData(&item_id_table)[15]) {
+    if (pContext != nullptr) {
+        mEquipData.init();
+        mEquipData = cContextInterface::getContextEquipConst(pContext);
+        mEquipData.setEquipVisual(true);
+        setupEquipFromEquipData(mEquipData, item_id_table);
+    }
+}
+
 inline void uUIMockUp::updateCameraPos() {
     setupCameraDist();
     if (mCamDist == 0.0f) {
@@ -284,6 +297,22 @@ inline void uUIMockUp::updateCameraPos() {
     setCameraPos(pos);
     setCameraTarget(target);
     setCameraUp(MtVector3::AxisY);
+}
+
+inline void uUIMockUp::DispInfo::endMannequine() {
+    mMannequineItemData.init();
+    mIsMannequine = false;
+}
+
+inline void uUIMockUp::DispInfo::removeItem(u8 category) {
+    const u32 index = cEquipData::convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category));
+    mItemData[index].init();
+}
+
+inline void uUIMockUp::DispInfo::resetItem() {
+    for (u32 i = 0; i < 15; i++) {
+        mItemData[i].init();
+    }
 }
 
 inline uUIMockUp::cAutoCriticalSection::cAutoCriticalSection() {

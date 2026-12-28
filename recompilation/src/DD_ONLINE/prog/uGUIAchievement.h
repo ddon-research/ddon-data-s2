@@ -515,14 +515,226 @@ inline uGUIAchievement::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "rArchiveListArray.h"
+#include "uGUISystemMsg.h"
+
+inline void uGUIAchievement::adjustCateCursor() {
+    mCate.mListCtrl.setListPos(mCate.mListCtrl.getCtrl() != nullptr ? mCate.mListCtrl.getCtrl()->getCurrentPos() : 0, false);
+    cCateInfo* pInfo = getCateInfo();
+    if (pInfo != nullptr) {
+        mCate.mListCtrl.getCursor()->setPosTargetY(pInfo->mBottomPos - mCate.mListHeight, false);
+    }
+}
+
+inline void uGUIAchievement::adjustListCursor() {
+    mList.mListCtrl.setListPos(mList.mListCtrl.getCtrl() != nullptr ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0, false);
+}
+
+inline void uGUIAchievement::cancelList() {
+    setFlowId(FLOW_CATE, false, false);
+}
+
+inline void uGUIAchievement::decideCate(bool is_create_list) {
+    setFlowId(FLOW_LIST, is_create_list, false);
+}
+
+inline void uGUIAchievement::eventCancel() {
+    if (mFlowId == FLOW_LIST) {
+        cancelList();
+    } else if (mFlowId == FLOW_CATE) {
+        setFlowId(FLOW_END, false, false);
+    }
+}
+
+inline void uGUIAchievement::eventDecide() {
+    if (mFlowId == FLOW_CATE) {
+        decideCate(false);
+    } else if (mFlowId == FLOW_LIST) {
+        decideList();
+    }
+}
+
+inline void uGUIAchievement::eventMenu() {
+    if (mFlowId == FLOW_CATE || mFlowId == FLOW_LIST) {
+        mNextFlowId = mFlowId;
+        setFlowId(FLOW_FILTER, false, false);
+    }
+}
+
+inline const CAchievementProgress* uGUIAchievement::getAchieveProgress(const CAchievementIdentifier& identifier) {
+    const nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementGetProgressListPacket();
+    if (pData == nullptr) {
+        return nullptr;
+    }
+    const MtTypedArray<CDataAchievementProgress>& list = pData->m_AchievementProgressList;
+    for (u32 i = 0; i < list.length(); i++) {
+        const CAchievementProgress* pList = list[i];
+        if (pList != nullptr && pList->m_AchieveIdenfier.m_unUid == identifier.m_unUid && pList->m_AchieveIdenfier.m_unIndex == identifier.m_unIndex) {
+            return pList;
+        }
+    }
+    return nullptr;
+}
+
+inline MtAllocator* uGUIAchievement::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIAchievement::DTI);
+}
+
+inline uGUIAchievement::cCateInfo* uGUIAchievement::getCateInfo(u32 index) {
+    return static_cast<cCateInfo*>(mCate.mListCtrl.getInfo(index));
+}
+
+inline uGUIAchievement::cCateInfo* uGUIAchievement::getCateInfo() {
+    return getCateInfo(mCate.mListCtrl.getListPos());
+}
+
+inline MT_CTSTR uGUIAchievement::getCateMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDCateRes, index);
+}
+
+inline MT_CTSTR uGUIAchievement::getInfoMsg(u32 id) {
+    return cGUIUtility::GetMsgFromIndexName(mpGMDInfoRes, "ACHIEVEMENT_INFO_%d", id);
+}
+
+inline uGUIAchievement::cListInfo* uGUIAchievement::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUIAchievement::cListInfo* uGUIAchievement::getListInfo() {
+    return getListInfo(mList.mListCtrl.getListPos());
+}
+
+inline MT_CTSTR uGUIAchievement::getMenuCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, index);
+}
+
+inline MT_CTSTR uGUIAchievement::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline MT_CTSTR uGUIAchievement::getWallPaperInfo(u32 index) {
+    return (mpGMDWallPaperInfoRes != nullptr) ? mpGMDWallPaperInfoRes->getMessage(index) : "";
+}
+
+inline MT_CTSTR uGUIAchievement::getWallPaperName(u32 index) {
+    return (mpGMDWallPaperNameRes != nullptr) ? mpGMDWallPaperNameRes->getMessage(index) : "";
+}
+
+inline bool uGUIAchievement::isReceiveEnable(const AchieveRewardCommonVec& list, u32 id) {
+    for (u32 i = 0; i < list.length(); i++) {
+        const CAchieveRewardCommon* pList = list[i];
+        if (pList != nullptr && pList->m_unRewardId == id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool uGUIAchievement::isRequest(u32 flag) {
+    return (mRequestFlag & (1 << flag)) != 0;
+}
+
+inline void* uGUIAchievement::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIAchievement::DTI.::MtDTI::getID());
+}
+
+inline void uGUIAchievement::requestServer(u32 next_flow_id, bool is_init) {
+    mNextFlowId = next_flow_id;
+    mIsNextInit = is_init;
+    requestNext();
+}
+
+inline void uGUIAchievement::setCtrlFocus(cControl* pCtrl, bool isFocus) {
+    if (pCtrl != nullptr) {
+        pCtrl->setFocus(isFocus);
+    }
+}
+
+inline void uGUIAchievement::setObjFrame(cGUIObject* pObj, f32 frame) {
+    if (pObj != nullptr) {
+        pObj->setCurrentFrame(frame, true);
+    }
+}
+
+inline void uGUIAchievement::setRequest(u32 flag) {
+    mRequestFlag |= 1 << flag;
+}
+
+inline void uGUIAchievement::setupCateHeader(u32 index, MT_CTSTR pName, s32& top_pos, s32& list_pos) {
+    cCateItem& item = mCate.mHeader[index];
+    if (mCate.mListCtrl.length() != 0) {
+        list_pos += mCate.mListToHead;
+    }
+    cGUIUtility::setPosY(item.mpInstBase, static_cast<f32>(list_pos));
+    setObjectMessage(item.mpObjMsg, pName, 0, false);
+    list_pos += mCate.mHeadHeight;
+}
+
+inline uGUIAchievement::uGUIAchievement() : uGUIBase(1, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpGMDMenuCmn(nullptr), mpGMDInfoRes(nullptr), mpGMDCateRes(nullptr), mpGMDWallPaperNameRes(nullptr), mpGMDWallPaperInfoRes(nullptr), mpInstNull(nullptr), mFilter(FILTER_NONE), mMode(MODE_NORMAL), mRequestFlag(0), mFlowId(0), mNextFlowId(0), mIsNextInit(false), mpDecideCtrl(nullptr), mpMenuCtrl(nullptr), mpCancelCtrl(nullptr), mpSystemMsg(nullptr) {
+    mReceiveEnableWallPaperList.setAutoDelete(true);
+    mReceiveEnableFurnitureList.setAutoDelete(true);
+    mReceiveList.setAutoDelete(true);
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_EXIT);
+    orBaseF(BASEF_WINDOW);
+    setArcTag(rArchiveListArray::convTagId("uGUIAchievement"), 0, false);
+    setOpenSE(33);
+}
+
+inline void uGUIAchievement::updateFilter() {
+    bool isCreateList = false;
+    if (mpSystemMsg != nullptr) {
+        if (mpSystemMsg->mResult != uGUIBase::RESULT_EXIT) {
+            return;
+        }
+        const u32 select = mpSystemMsg->getChoicePos(-1);
+        if (select < FILTER_NUM && select != mFilter) {
+            mFilter = select;
+            isCreateList = true;
+        }
+    }
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->exitGUI();
+    }
+    mpSystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    setFlowId(mNextFlowId, isCreateList, false);
+}
+
+inline MtAllocator* uGUIAchievement::cListInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIAchievement::cListInfo::DTI);
+}
+
+inline bool uGUIAchievement::cListInfo::isComplete() {
+    return mNum >= mMax;
+}
 
 inline uGUIAchievement::cListItem::cListItem() : mpInstAnimIcon(nullptr), mpInstAnimIconRef(nullptr), mpInstAnimGauge(nullptr), mpInstAnimMsg(nullptr), mpInstAnimGetIcon(nullptr), mpInstAnimGetStatus(nullptr), mpObjMsgName(nullptr), mpObjMsgExp(nullptr), mpObjMsgNum(nullptr), mpObjMsgGetStatus(nullptr), mpObjTexIcon00(nullptr), mpObjTexIcon01(nullptr), mpObjTexIconLight(nullptr), mpObjColIcon00(nullptr), mpObjColIcon01(nullptr), mpObjTexGauge(nullptr), mpObjTexRewardIcon(nullptr) {
+}
+
+inline MtAllocator* uGUIAchievement::cListItem::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIAchievement::cListItem::DTI);
+}
+
+inline void* uGUIAchievement::cListItem::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIAchievement::cListItem::DTI.::MtDTI::getID());
+}
+
+__attribute__((used)) inline uGUIAchievement::stCateList::stCateList() : mpInstAnimMask(nullptr) {
     // unproven
+    mListHeight = 0;
+    mHeadHeight = 0;
+    mListToHead = 0;
 }
 
 __attribute__((used)) inline uGUIAchievement::stList::stList() : mpObjMsgNotice(nullptr), mpObjPolyMaskTop(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr), mPointerPos(MtVector2::Zero), mListTop(0.0f), mListOffset(0.0f) {
     // unproven
         mWallPaperTexLoader.setAutoDelete(true);
+}
+
+inline uGUIAchievement::stMain::stMain() : mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgCategory(nullptr), mpObjMsgPerVal(nullptr), mpObjMsgPerUnit(nullptr), mpObjMsgExp(nullptr), mpObjMsgNum(nullptr), mpObjTexIcon(nullptr), mpObjTexGauge(nullptr) {
 }
 
 inline void uGUIAchievement::operator delete(void* p_addr) {

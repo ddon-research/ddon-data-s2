@@ -294,17 +294,142 @@ inline void* uGUIPopRimStone::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sMenu.h"
+
+template <unsigned int N>
+void uGUIPopRimStone::VPosList::add(const uGUIPopRimStone::VPOS(&vPos)[N]) {
+    add(vPos, N);
+}
+
+inline u32 uGUIPopRimStone::getNumBoxIdFromPosV(s32 posV) const {
+    u32 numbox_id = NUMBOX_NUM;
+    switch (posV) {
+    case VPOS_JOB_LEVEL_LOW:
+        numbox_id = NUMBOX_JOB_LEVEL_LOW;
+        break;
+    case VPOS_JOB_LEVEL_HIGH:
+        numbox_id = NUMBOX_JOB_LEVEL_HIGH;
+        break;
+    case VPOS_ITEM_RANK_LOW:
+        numbox_id = NUMBOX_ITEM_RANK_LOW;
+        break;
+    case VPOS_ITEM_RANK_HIGH:
+        numbox_id = NUMBOX_ITEM_RANK_HIGH;
+        break;
+    case VPOS_CRAFT_SKILL_01:
+        numbox_id = NUMBOX_CRAFT_SKILL_01;
+        break;
+    case VPOS_CRAFT_SKILL_02:
+        numbox_id = NUMBOX_CRAFT_SKILL_02;
+        break;
+    case VPOS_CRAFT_SKILL_03:
+        numbox_id = NUMBOX_CRAFT_SKILL_03;
+        break;
+    case VPOS_CRAFT_SKILL_04:
+        numbox_id = NUMBOX_CRAFT_SKILL_04;
+        break;
+    case VPOS_CRAFT_SKILL_05:
+        numbox_id = NUMBOX_CRAFT_SKILL_05;
+        break;
+    }
+    return numbox_id;
+}
+
+inline cCharacterData::stSearchFilterSetting* uGUIPopRimStone::getSetting() {
+    cCharacterData::stSearchFilterSetting *setting = nullptr;
+    cMenuSearchFilter *const s_menu_search_filter = &sMenu::getInstance()->mSearchFilter;
+    if (s_menu_search_filter->isMove()) { setting = s_menu_search_filter->getSetting(); }
+    if (!setting) { setting = &mSetting; }
+    return setting;
+}
 
 inline uGUIPopRimStone::VPOS uGUIPopRimStone::getVPos() const {
     const s32 cursor_pos = mControlMgr.getCurrentPos(1);
     return mVPosList.getVPos(cursor_pos);
 }
 
+inline void uGUIPopRimStone::onChangeNumBox(u32 numboxId, u32 lowNumboxId, u32 highNumboxId) {
+    if (numboxId != lowNumboxId && numboxId != highNumboxId) {
+        return;
+    }
+    uGUIBase::cReferenceUINumBox &numbox_low = mNumBoxes[lowNumboxId];
+    uGUIBase::cReferenceUINumBox &numbox_high = mNumBoxes[highNumboxId];
+    const s32 low = numbox_low.getNum();
+    const s32 high = numbox_high.getNum();
+    if (numboxId == lowNumboxId) {
+        if (low > high) {
+            numbox_high.setNum(low);
+        }
+    } else {
+        if (low > high) {
+            numbox_low.setNum(high);
+        }
+    }
+}
+
+inline void uGUIPopRimStone::onCloseTextBox(u32 textboxId) {
+    cCharacterData::stSearchFilterSetting *const setting = getSetting();
+    uGUIBase::cReferenceUITextBox &textbox = mTextBoxes[textboxId];
+    if (textboxId == TEXTBOX_OWNER_FIRST) { setting->mCharacterName.setFirstName(textbox.getMessage()); }
+    else if (textboxId == TEXTBOX_OWNER_LAST) { setting->mCharacterName.setLastName(textbox.getMessage()); }
+}
+
+inline void uGUIPopRimStone::setItemRankSetting(cCharacterData::stSearchFilterSetting* setting, bool isEnableJob) {
+    uGUIBase::cReferenceUICheckbox& checkbox_item_rank = mCheckBoxes[CHECKBOX_ITEM_RANK];
+    const bool is_check_item_rank = checkbox_item_rank.isCheck();
+    checkbox_item_rank.setForbid(!isEnableJob, is_check_item_rank);
+    const bool is_enable_item_rank = isEnableJob && is_check_item_rank;
+    mNumBoxes[NUMBOX_ITEM_RANK_LOW].setEnable(is_enable_item_rank);
+    mNumBoxes[NUMBOX_ITEM_RANK_HIGH].setEnable(is_enable_item_rank);
+    if (setting != nullptr) {
+        setting->mItemRankSetting = is_enable_item_rank;
+    }
+}
+
+inline void uGUIPopRimStone::setJobLevelSetting(cCharacterData::stSearchFilterSetting* setting, bool isEnableJob) {
+    uGUIBase::cReferenceUICheckbox& checkbox_job_level = mCheckBoxes[CHECKBOX_JOB_LEVEL];
+    const bool is_check_job_level = checkbox_job_level.isCheck();
+    checkbox_job_level.setForbid(!isEnableJob, is_check_job_level);
+    const bool is_eneble_job_level = isEnableJob && is_check_job_level;
+    mNumBoxes[NUMBOX_JOB_LEVEL_LOW].setEnable(is_eneble_job_level);
+    mNumBoxes[NUMBOX_JOB_LEVEL_HIGH].setEnable(is_eneble_job_level);
+    if (setting != nullptr) {
+        setting->mRankSetting = is_eneble_job_level;
+    }
+}
+
+inline bool uGUIPopRimStone::setProc(uGUIPopRimStone::PR proc, bool force) {
+    if (mProc == proc && !force) { return false; }
+    mProc = proc;
+    return true;
+}
+
 inline uGUIPopRimStone::PullDown::PullDown() : mpINST_msg_pulldown(nullptr), mpINST_mask_pulldown(nullptr), mpINST_Null_pull_scroll(nullptr), mpINST_Null_scroll01(nullptr), mpINST_scr_bar(nullptr), mpINST_window(nullptr), mpINST_cursor(nullptr), mpINST_mask_pulldownlist(nullptr), mpINST_msg_list(nullptr) {
+}
+
+inline uGUIPopRimStone::PullDown::~PullDown() {
+    // unproven
 }
 
 inline uGUIPopRimStone::VPosList::VPosList() {
     empty();
+}
+
+inline void uGUIPopRimStone::VPosList::add(uGUIPopRimStone::VPOS vpos) {
+    const u32 n = mNum;
+    if (n < VPOS_NUM) {
+        (*this)[n] = vpos;
+        mNum = n + 1;
+    }
+}
+
+inline void uGUIPopRimStone::VPosList::add(const uGUIPopRimStone::VPOS* vPos, u32 vPosNum) {
+    const u32 n = mNum;
+    const u32 empty_num = VPOS_NUM - n;
+    const u32 add_num = empty_num < vPosNum ? empty_num : vPosNum;
+    for (u32 i = 0; i < add_num; i++) {
+        add(vPos[i]);
+    }
 }
 
 inline void uGUIPopRimStone::VPosList::empty() {

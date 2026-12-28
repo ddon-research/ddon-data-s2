@@ -16,12 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rQuestTextData::getDTI() const {
-    return rQuestTextData::DTI;
-}
+inline rQuestTextData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rQuestTextData::getExt() const {
-    return "qtd";
+rQuestTextData::MyDTI rQuestTextData::DTI("rQuestTextData", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rQuestTextData::cTextData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rQuestTextData::cTextData::MyDTI rQuestTextData::cTextData::DTI("rQuestTextData::cTextData", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* rQuestTextData::MyDTI::newInstance() const {
+    return new (16u) rQuestTextData;
 }
 
 rQuestTextData::~rQuestTextData() {
@@ -87,16 +91,8 @@ bool rQuestTextData::load(MtStream& in) {
     return false;
 }
 
-inline rQuestTextData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rQuestTextData::MyDTI rQuestTextData::DTI("rQuestTextData", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rQuestTextData::MyDTI::newInstance() const {
-    return new (16u) rQuestTextData;
-}
-
-const MtDTI& rQuestTextData::cTextData::getDTI() const {
-    return rQuestTextData::cTextData::DTI;
+MtObject* rQuestTextData::cTextData::MyDTI::newInstance() const {
+    return new (16u) rQuestTextData::cTextData;
 }
 
 rQuestTextData::cTextData::~cTextData() {
@@ -107,12 +103,16 @@ void rQuestTextData::cTextData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMsgGmdIdx", &mMsgGmdIdx, 0u, 0u);
 }
 
-inline rQuestTextData::cTextData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rQuestTextData::getDTI() const {
+    return rQuestTextData::DTI;
+}
 
-rQuestTextData::cTextData::MyDTI rQuestTextData::cTextData::DTI("rQuestTextData::cTextData", &::MtObject::DTI, 16ul, 0u, 0u);
+MT_CTSTR rQuestTextData::getExt() const {
+    return "qtd";
+}
 
-MtObject* rQuestTextData::cTextData::MyDTI::newInstance() const {
-    return new (16u) rQuestTextData::cTextData;
+const MtDTI& rQuestTextData::cTextData::getDTI() const {
+    return rQuestTextData::cTextData::DTI;
 }
 
 template MtTypedArray<rQuestTextData::cTextData>::~MtTypedArray();

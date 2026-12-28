@@ -40,8 +40,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPawnExpedition::getDTI() const {
-    return uGUIPawnExpedition::DTI;
+MtObject* uGUIPawnExpedition::MyDTI::newInstance() const {
+    return new (16u) uGUIPawnExpedition;
+}
+
+MtObject* uGUIPawnExpedition::cHeaderInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPawnExpedition::cHeaderInfo;
+}
+
+MtObject* uGUIPawnExpedition::cHeaderItem::MyDTI::newInstance() const {
+    return new (16u) uGUIPawnExpedition::cHeaderItem;
+}
+
+MtObject* uGUIPawnExpedition::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPawnExpedition::cListInfo;
+}
+
+MtObject* uGUIPawnExpedition::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUIPawnExpedition::cListItem;
 }
 
 uGUIPawnExpedition::uGUIPawnExpedition() : uGUIBase(0u, false), mpGUIRes(nullptr), mFlowId(FLOW_NONE), mNextFlowId(FLOW_NONE), mRequestFlag(0u), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpGUIAreaMaster(nullptr), mpGUIPopBuffBonus(nullptr), mIsSally(false), mIsGetSallyInfo(false) {
@@ -71,11 +87,6 @@ bool uGUIPawnExpedition::loadResource() {
     }
     loadGMD("RES_ID_PAWN_EXPEDITION_GMD", 0u);
     return true;
-}
-
-__attribute__((weak)) void uGUIPawnExpedition::setup() {
-    DDON_STUB("uGUIPawnExpedition::setup")
-    /* stub */
 }
 
 void uGUIPawnExpedition::kill() {
@@ -109,62 +120,17 @@ void uGUIPawnExpedition::updatePtr() {
     mpGUIPopBuffBonus = nullptr;
 }
 
-void uGUIPawnExpedition::adjustScale() {
-    this->uGUIBase::adjustScale();
-    float t0 = 1.0f;
-    const f32 fScaleRate = getScaleForDefaultResolution(t0);
-    uGUIPopBuffBonus* t1 = mpGUIPopBuffBonus;
-    if (t1 == nullptr) {
-        return;
-    }
-    cGUIInstNull* t2 = mMain.mpInstNullPop;
-    MtVector2 frame40(uGUIBase::getInstanceScreenPos(static_cast<cGUIInstance*>(t2), mPos));
-    uGUIPopBuffBonus* t3 = mpGUIPopBuffBonus;
-    f32 t4 = frame40.x;
-    f32 t5 = frame40.y;
-    t3->mPos.x = t4;
-    t3->mPos.y = t5;
-    t3->mPos.z = 0.0f;
-    t3->mPos.pad_ = 0.0f;
-}
-
-__attribute__((weak)) void uGUIPawnExpedition::setFlowId(u32 flow_id, bool is_init) {
-    DDON_STUB("uGUIPawnExpedition::setFlowId")
+__attribute__((weak)) void uGUIPawnExpedition::setup() {
+    DDON_STUB("uGUIPawnExpedition::setup")
     /* stub */
 }
 
-void uGUIPawnExpedition::moveInput() {
-    if (mFlowId != 2) {
-        return;
+u32 uGUIPawnExpedition::evCtrlClose(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 5;
     }
-    mMain.mClose.execute();
-    if (mpCancelCtrl != nullptr) {
-        mpCancelCtrl->execute();
-    }
-    mList.mListCtrl.executeCtrl();
-    if (mpDecideCtrl == nullptr) {
-        return;
-    }
-    mpDecideCtrl->execute();
-}
-
-__attribute__((weak)) void uGUIPawnExpedition::moveEvent() {
-    DDON_STUB("uGUIPawnExpedition::moveEvent")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPawnExpedition::updateMove() {
-    DDON_STUB("uGUIPawnExpedition::updateMove")
-    /* stub */
-}
-
-void uGUIPawnExpedition::updateExit() {
-    end();
-}
-
-__attribute__((weak)) void uGUIPawnExpedition::setupList() {
-    DDON_STUB("uGUIPawnExpedition::setupList")
-    /* stub */
+    setInputEvent(68u);
+    return 0;
 }
 
 void uGUIPawnExpedition::setupListItem(uGUIBase::cScrollListItemBase* pItem, uGUIBase::cScrollListInfoBase* pInfo, u32 index) {
@@ -224,6 +190,142 @@ void uGUIPawnExpedition::hideListItem(uGUIBase::cScrollListItemBase* pItem) {
     cGUIUtility::setExecuteTree(static_cast<cGUIInstance*>(pItem->mpInstBase), false);
 }
 
+u32 uGUIPawnExpedition::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 4;
+    }
+    setInputEvent(66u);
+    return 1;
+}
+
+u32 uGUIPawnExpedition::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+void uGUIPawnExpedition::setFlowId(u32 flow_id, bool is_init) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->orCtrlF(8);
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->orCtrlF(8);
+    }
+    mList.mListCtrl.setEnableKey(false);
+    mList.mListCtrl.setAutoDispCursorPointer(false);
+    switch (mFlowId) {
+    case FLOW_LIST:
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->clrCtrlF(8);
+        }
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->clrCtrlF(8);
+        }
+        mList.mListCtrl.setEnableKey(true);
+        mList.mListCtrl.setAutoDispCursorPointer(true);
+        if (is_init) {
+            setupList();
+        }
+        adjustListCursor(is_init);
+        setupBuffBonus();
+        setDraw(true);
+        break;
+    case FLOW_SELECT_SPOT:
+        hideBuffBonus();
+        setDraw(false);
+        setupSelectSpot();
+        break;
+    case FLOW_END:
+        setDraw(false);
+        setNextFunc(&uGUIPawnExpedition::updateExit);
+        break;
+    }
+}
+
+void uGUIPawnExpedition::updateMove() {
+    mMain.mClose.update();
+    mMain.mGuide.update();
+    mList.mListCtrl.update(getDeltaTime());
+    if (mFlowId == FLOW_SELECT_SPOT) {
+        updateSelectSpot();
+    }
+}
+
+void uGUIPawnExpedition::adjustScale() {
+    this->uGUIBase::adjustScale();
+    float t0 = 1.0f;
+    const f32 fScaleRate = getScaleForDefaultResolution(t0);
+    uGUIPopBuffBonus* t1 = mpGUIPopBuffBonus;
+    if (t1 == nullptr) {
+        return;
+    }
+    cGUIInstNull* t2 = mMain.mpInstNullPop;
+    MtVector2 frame40(uGUIBase::getInstanceScreenPos(static_cast<cGUIInstance*>(t2), mPos));
+    uGUIPopBuffBonus* t3 = mpGUIPopBuffBonus;
+    f32 t4 = frame40.x;
+    f32 t5 = frame40.y;
+    t3->mPos.x = t4;
+    t3->mPos.y = t5;
+    t3->mPos.z = 0.0f;
+    t3->mPos.pad_ = 0.0f;
+}
+
+void uGUIPawnExpedition::updateExit() {
+    end();
+}
+
+void uGUIPawnExpedition::setupList() {
+    mList.mListCtrl.clearInfo();
+    mList.mListCtrl.clear();
+    const MtTypedArray<CDataAreaBaseInfo>& list = static_cast<sGUIExt*>(sGUI::getInstance())->mAreaPointList;
+    MtTypedArray<cListInfo> sort_list;
+    sort_list.setAutoDelete(false);
+    for (u32 i = 0; i < list.length(); i++) {
+        CDataAreaBaseInfo* pList = list[i];
+        if (pList != nullptr && isReleasedArea(pList->m_unAreaID)) {
+            cListInfo* pInfo = new (16u) cListInfo;
+            pInfo->mAreaId = pList->m_unAreaID;
+            pInfo->mLandId = sGame::getInstance()->getLandId(pInfo->mAreaId);
+            pInfo->mAreaIndex = sGame::getInstance()->getAreaIndexFromId(pInfo->mAreaId);
+            pInfo->mIsHotSpotArea = isHotSpotArea(pInfo->mAreaId);
+            pInfo->mSallyNum = getAreaSallyNum(pInfo->mAreaId);
+            sort_list.add(pInfo);
+        }
+    }
+    struct stSort {
+        static bool sort(const cListInfo* pA, const cListInfo* pB, u32 param) {
+            return pA->mAreaIndex > pB->mAreaIndex;
+        }
+    };
+    sort_list.sort(stSort::sort, 0);
+    s32 list_pos = 0;
+    s32 height;
+    u32 land_id = 0;
+    const s32 offset = mVar.mParam_list_y;
+    for (u32 i = 0; i < sort_list.length(); i++) {
+        cListInfo* pInfo = sort_list[i];
+        height = offset;
+        if (pInfo->mLandId != land_id) {
+            cHeaderInfo* pHeader = new (16u) cHeaderInfo;
+            pHeader->mTopPos = static_cast<f32>(list_pos);
+            pHeader->mBottomPos = static_cast<f32>(list_pos + offset);
+            height += offset;
+            pHeader->mLandId = pInfo->mLandId;
+            mList.mListCtrl.addVisualInfo(pHeader);
+            land_id = pInfo->mLandId;
+        }
+        pInfo->mTopPos = static_cast<f32>(list_pos);
+        list_pos += height;
+        pInfo->mBottomPos = static_cast<f32>(list_pos);
+        pInfo->mMouseTopPos = pInfo->mBottomPos - static_cast<f32>(offset);
+        pInfo->mMouseBottomPos = pInfo->mBottomPos;
+        mList.mListCtrl.addInfo(pInfo);
+    }
+    const f32 length = cGUIUtility::getSize(mList.mpObjPolyMaskCenter).y;
+    mList.mListCtrl.setupList(length, length, 0.0f, length, 0, 0.0f, true);
+    mList.mListCtrl.setMsgEventFunc(&uGUIPawnExpedition::evCtrlScrl);
+}
+
 void uGUIPawnExpedition::setupSelectSpot() {
     s32 v0_0;
     if (mList.mListCtrl.getCtrl() == nullptr) {
@@ -247,6 +349,51 @@ void uGUIPawnExpedition::setupSelectSpot() {
             mpGUIAreaMaster->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
         }
     }
+}
+
+void uGUIPawnExpedition::moveInput() {
+    if (mFlowId != 2) {
+        return;
+    }
+    mMain.mClose.execute();
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->execute();
+    }
+    mList.mListCtrl.executeCtrl();
+    if (mpDecideCtrl == nullptr) {
+        return;
+    }
+    mpDecideCtrl->execute();
+}
+
+void uGUIPawnExpedition::moveEvent() {
+    if (mList.mListCtrl.moveEvent()) {
+        adjustListCursor(false);
+        return;
+    }
+    switch (getInputEvent()) {
+    case INPUTEVENT_DECIDE:
+        eventDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        eventCancel();
+        break;
+    case INPUTEVENT_CLOSE:
+        eventCancel();
+        break;
+    case INPUTEVENT_ADJUST_CURSOR:
+        eventAdjustCursor();
+        break;
+    }
+}
+
+bool uGUIPawnExpedition::evCtrlScrl(cControl::Message* msg) {
+    if (msg != nullptr && msg->reason == nGUIExt::MOUSE_LCLICK) {
+        adjustListCursor(false);
+        evCtrlDecide(msg);
+        return false;
+    }
+    return true;
 }
 
 bool uGUIPawnExpedition::requestGetSallyInfo() {
@@ -302,66 +449,24 @@ void uGUIPawnExpedition::callbackGetBuffItemList() {
     }
 }
 
-u32 uGUIPawnExpedition::evCtrlDecide(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 4;
-    }
-    setInputEvent(66u);
-    return 1;
-}
-
-u32 uGUIPawnExpedition::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIPawnExpedition::evCtrlClose(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 5;
-    }
-    setInputEvent(68u);
-    return 0;
-}
-
-__attribute__((weak)) bool uGUIPawnExpedition::evCtrlScrl(cControl::Message* msg) {
-    DDON_STUB("uGUIPawnExpedition::evCtrlScrl")
-    return {};
-}
-
-MtObject* uGUIPawnExpedition::MyDTI::newInstance() const {
-    return new (16u) uGUIPawnExpedition;
+const MtDTI& uGUIPawnExpedition::getDTI() const {
+    return uGUIPawnExpedition::DTI;
 }
 
 const MtDTI& uGUIPawnExpedition::cListItem::getDTI() const {
     return uGUIPawnExpedition::cListItem::DTI;
 }
 
-MtObject* uGUIPawnExpedition::cListItem::MyDTI::newInstance() const {
-    return new (16u) uGUIPawnExpedition::cListItem;
+const MtDTI& uGUIPawnExpedition::cListInfo::getDTI() const {
+    return uGUIPawnExpedition::cListInfo::DTI;
 }
 
 const MtDTI& uGUIPawnExpedition::cHeaderItem::getDTI() const {
     return uGUIPawnExpedition::cHeaderItem::DTI;
 }
 
-MtObject* uGUIPawnExpedition::cHeaderItem::MyDTI::newInstance() const {
-    return new (16u) uGUIPawnExpedition::cHeaderItem;
-}
-
-const MtDTI& uGUIPawnExpedition::cListInfo::getDTI() const {
-    return uGUIPawnExpedition::cListInfo::DTI;
-}
-
-MtObject* uGUIPawnExpedition::cListInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIPawnExpedition::cListInfo;
-}
-
 const MtDTI& uGUIPawnExpedition::cHeaderInfo::getDTI() const {
     return uGUIPawnExpedition::cHeaderInfo::DTI;
-}
-
-MtObject* uGUIPawnExpedition::cHeaderInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIPawnExpedition::cHeaderInfo;
 }
 
 inline uGUIPawnExpedition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

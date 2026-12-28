@@ -167,6 +167,8 @@ inline void* uGUIWarehouseSelect::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "sNetworkExt.h"
 #include "uGUISystemMsg.h"
 
 inline void uGUIWarehouseSelect::adjustCursor() {
@@ -174,6 +176,41 @@ inline void uGUIWarehouseSelect::adjustCursor() {
     setBtnFocus(index);
     if (index < SEL_NUM) {
         mPointerPos = getObjectScreenPos(mMain.mButton[index].mpObjNullPointer, MtVector3::Zero);
+    }
+}
+
+inline void uGUIWarehouseSelect::decideList() {
+    const u32 select = mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+    switch (select) {
+    case SEL_WAREHOUSE:
+    case SEL_REWARD:
+    case SEL_GM_REWARD:
+        setFlowId(FLOW_MENU);
+        break;
+    case SEL_EQUIP:
+        setFlowId(FLOW_CHARA_SELECT_WAIT);
+        break;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+}
+
+inline void uGUIWarehouseSelect::eventAdjustCursor() {
+    if (mFlowId == FLOW_LIST) {
+        adjustCursor();
+    }
+}
+
+inline void uGUIWarehouseSelect::eventCancel() {
+    if (mFlowId == FLOW_CHARA_SELECT_WAIT) {
+        setFlowId(FLOW_LIST);
+    } else if (mFlowId == FLOW_LIST) {
+        setFlowId(FLOW_END);
+    }
+}
+
+inline void uGUIWarehouseSelect::eventDecide() {
+    if (mFlowId == FLOW_LIST) {
+        decideList();
     }
 }
 
@@ -213,6 +250,12 @@ inline void uGUIWarehouseSelect::setupWindowActive() {
 inline uGUIWarehouseSelect::uGUIWarehouseSelect() : uGUIBase(1u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpInstNull(nullptr), mPointerPos(MtVector2::Zero), mFlowId(FLOW_NONE), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpListCtrl(nullptr), mpMenu(nullptr), mpSystemMsg(nullptr), mPawnId(0u) {
     setEndType(ENDTYPE_EXIT);
     setArcTag(rArchiveListArray::convTagId("uGUIWarehouseSelect"), 0u, true);
+}
+
+inline void uGUIWarehouseSelect::updateCharaSelectWait() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[cNetGameServer::COM_GET_MYPAWN_LIST] != sNetworkExt::NET_STAT_REQ) {
+        setFlowId(FLOW_CHARA_SELECT);
+    }
 }
 
 inline uGUIWarehouseSelect::stButton::stButton() : mpInstAnim(nullptr), mpObjMsg(nullptr), mpObjPolyMouseCollision(nullptr), mpObjNullPointer(nullptr), mIsEnable(true) {

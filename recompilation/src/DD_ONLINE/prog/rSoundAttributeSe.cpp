@@ -17,8 +17,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundAttributeSe::getDTI() const {
-    return rSoundAttributeSe::DTI;
+inline rSoundAttributeSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundAttributeSe::MyDTI rSoundAttributeSe::DTI("rSoundAttributeSe", &::cResource::DTI, 128ul, 0u, 0u);
+
+inline void* rSoundAttributeSe::cSoundAttributeSeData::operator new[](size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(cSoundAttributeSeData::DTI)->memAlloc(sz, align, cSoundAttributeSeData::DTI.getID());
+}
+
+inline rSoundAttributeSe::cSoundAttributeSeData::cSoundAttributeSeData() {
+    memset(static_cast<void*>(&mReqType), 0, 133ul);
+}
+
+inline rSoundAttributeSe::cSoundAttributeSeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundAttributeSe::cSoundAttributeSeData::MyDTI rSoundAttributeSe::cSoundAttributeSeData::DTI("rSoundAttributeSe::cSoundAttributeSeData", &::MtObject::DTI, 144ul, 0u, 0u);
+
+MtObject* rSoundAttributeSe::MyDTI::newInstance() const {
+    return new (16u) rSoundAttributeSe;
+}
+
+MtObject* rSoundAttributeSe::cSoundAttributeSeData::MyDTI::newInstance() const {
+    return new (16u) rSoundAttributeSe::cSoundAttributeSeData;
 }
 
 rSoundAttributeSe::~rSoundAttributeSe() {
@@ -29,27 +49,10 @@ rSoundAttributeSe::~rSoundAttributeSe() {
     mpAttributeSeData = nullptr;
 }
 
-MT_CTSTR rSoundAttributeSe::getExt() const {
-    return "aser";
-}
-
 void rSoundAttributeSe::createProperty(MtPropertyList& s) {
     this->cResource::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mAttributeSeDataNum", &mAttributeSeDataNum, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpAttributeSeData", reinterpret_cast<MT_MFUNC>(&::rSoundAttributeSe::getAttributeSeData), reinterpret_cast<MT_MFUNC>(&::rSoundAttributeSe::setAttributeSeDataList), 1184u, reinterpret_cast<MT_MFUNC>(&::rSoundAttributeSe::getAttributeSeDataNum), reinterpret_cast<MT_MFUNC>(&::rSoundAttributeSe::createAttributeSeDataForProperty));
-}
-
-bool rSoundAttributeSe::load(MtStream& in) {
-    MtSerializer sz(65536);
-    return sz.deserializeBinary(in, static_cast<u16>(3), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
-}
-
-bool rSoundAttributeSe::save(MtStream& out) {
-    return true;
-}
-
-s32 rSoundAttributeSe::getAttributeSeDataNum() {
-    return mAttributeSeDataNum;
 }
 
 rSoundAttributeSe::cSoundAttributeSeData* rSoundAttributeSe::getAttributeSeData(s32 index) {
@@ -63,11 +66,6 @@ rSoundAttributeSe::cSoundAttributeSeData* rSoundAttributeSe::getAttributeSeData(
     return nullptr;
 }
 
-__attribute__((weak)) u32 rSoundAttributeSe::getAttributeSeData_reqID(s32 index, u32 se_id) {
-    DDON_STUB("rSoundAttributeSe::getAttributeSeData_reqID")
-    return {};
-}
-
 void rSoundAttributeSe::setAttributeSeDataList(rSoundAttributeSe::cSoundAttributeSeData* pData, s32 index) {
     if (pData == nullptr) {
         return;
@@ -75,36 +73,8 @@ void rSoundAttributeSe::setAttributeSeDataList(rSoundAttributeSe::cSoundAttribut
     mpAttributeSeData[index].copy(pData);
 }
 
-bool rSoundAttributeSe::getUseFindIntersect(s32 index) {
-    if (mpAttributeSeData != nullptr) {
-        if (index > -1) {
-            if (index < mAttributeSeDataNum) {
-                return mpAttributeSeData[index].getUseFindIntersect();
-            }
-        }
-    }
-    return false;
-}
-
-void rSoundAttributeSe::requestSe(rSoundRequest* pRequest, u32 reqNo, u32 thisId) {
-    if (sSound::getInstance() == nullptr) {
-        return;
-    }
-    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, thisId, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-}
-
-void rSoundAttributeSe::requestSe(rSoundRequest* pRequest, u32 reqNo, u32 thisId, const MtVector3& pos) {
-    if (sSound::getInstance() == nullptr) {
-        return;
-    }
-    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, thisId, pos, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-}
-
-void rSoundAttributeSe::requestSe(rSoundRequest* pRequest, u32 reqNo, u32 thisId, uCoord* pCoord, s32 jointId) {
-    if (sSound::getInstance() == nullptr) {
-        return;
-    }
-    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, thisId, pCoord, jointId, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+s32 rSoundAttributeSe::getAttributeSeDataNum() {
+    return mAttributeSeDataNum;
 }
 
 void rSoundAttributeSe::createAttributeSeDataForProperty(u32 num) {
@@ -117,24 +87,31 @@ void rSoundAttributeSe::createAttributeSeDataForProperty(u32 num) {
     mAttributeSeDataNum = static_cast<s32>(num);
 }
 
-inline rSoundAttributeSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundAttributeSe::MyDTI rSoundAttributeSe::DTI("rSoundAttributeSe", &::cResource::DTI, 128ul, 0u, 0u);
-
-MtObject* rSoundAttributeSe::MyDTI::newInstance() const {
-    return new (16u) rSoundAttributeSe;
+bool rSoundAttributeSe::load(MtStream& in) {
+    MtSerializer sz(65536);
+    return sz.deserializeBinary(in, static_cast<u16>(3), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
 }
 
-const MtDTI& rSoundAttributeSe::cSoundAttributeSeData::getDTI() const {
-    return rSoundAttributeSe::cSoundAttributeSeData::DTI;
+bool rSoundAttributeSe::save(MtStream& out) {
+    return true;
 }
 
-inline void* rSoundAttributeSe::cSoundAttributeSeData::operator new[](size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(cSoundAttributeSeData::DTI)->memAlloc(sz, align, cSoundAttributeSeData::DTI.getID());
+u32 rSoundAttributeSe::getAttributeSeData_reqID(s32 index, u32 se_id) {
+    if (mpAttributeSeData != nullptr && index >= 0 && index < mAttributeSeDataNum) {
+        return mpAttributeSeData[index].getSeReqID(se_id);
+    }
+    return 0;
 }
 
-inline rSoundAttributeSe::cSoundAttributeSeData::cSoundAttributeSeData() {
-    memset(static_cast<void*>(&mReqType), 0, 133ul);
+bool rSoundAttributeSe::getUseFindIntersect(s32 index) {
+    if (mpAttributeSeData != nullptr) {
+        if (index > -1) {
+            if (index < mAttributeSeDataNum) {
+                return mpAttributeSeData[index].getUseFindIntersect();
+            }
+        }
+    }
+    return false;
 }
 
 rSoundAttributeSe::cSoundAttributeSeData::~cSoundAttributeSeData() {
@@ -221,11 +198,36 @@ void rSoundAttributeSe::cSoundAttributeSeData::copy(rSoundAttributeSe::cSoundAtt
     mUseFindIntersect = p_src->mUseFindIntersect;
 }
 
-inline rSoundAttributeSe::cSoundAttributeSeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void rSoundAttributeSe::requestSe(rSoundRequest* pRequest, u32 reqNo, u32 thisId) {
+    if (sSound::getInstance() == nullptr) {
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, thisId, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+}
 
-rSoundAttributeSe::cSoundAttributeSeData::MyDTI rSoundAttributeSe::cSoundAttributeSeData::DTI("rSoundAttributeSe::cSoundAttributeSeData", &::MtObject::DTI, 144ul, 0u, 0u);
+void rSoundAttributeSe::requestSe(rSoundRequest* pRequest, u32 reqNo, u32 thisId, const MtVector3& pos) {
+    if (sSound::getInstance() == nullptr) {
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, thisId, pos, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+}
 
-MtObject* rSoundAttributeSe::cSoundAttributeSeData::MyDTI::newInstance() const {
-    return new (16u) rSoundAttributeSe::cSoundAttributeSeData;
+void rSoundAttributeSe::requestSe(rSoundRequest* pRequest, u32 reqNo, u32 thisId, uCoord* pCoord, s32 jointId) {
+    if (sSound::getInstance() == nullptr) {
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, thisId, pCoord, jointId, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+}
+
+const MtDTI& rSoundAttributeSe::getDTI() const {
+    return rSoundAttributeSe::DTI;
+}
+
+MT_CTSTR rSoundAttributeSe::getExt() const {
+    return "aser";
+}
+
+const MtDTI& rSoundAttributeSe::cSoundAttributeSeData::getDTI() const {
+    return rSoundAttributeSe::cSoundAttributeSeData::DTI;
 }
 

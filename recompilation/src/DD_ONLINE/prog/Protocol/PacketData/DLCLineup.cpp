@@ -10,8 +10,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataDLCLineupBought::getDTI() const {
-    return CDataDLCLineupBought::DTI;
+inline CDataDLCLineupBought::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataDLCLineupBought::MyDTI CDataDLCLineupBought::DTI("CDataDLCLineupBought", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataDLCLineupHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataDLCLineupHistory::MyDTI CDataDLCLineupHistory::DTI("CDataDLCLineupHistory", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+MtObject* CDataDLCLineupBought::MyDTI::newInstance() const {
+    return new (16u) CDataDLCLineupBought;
 }
 
 void* CDataDLCLineupBought::operator new(size_t sz, u32 align) {
@@ -22,16 +30,8 @@ void CDataDLCLineupBought::operator delete(void* p_addr) {
     CDataDLCLineupBought::getAllocator()->memFree(p_addr);
 }
 
-inline CDataDLCLineupBought::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataDLCLineupBought::MyDTI CDataDLCLineupBought::DTI("CDataDLCLineupBought", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
-
-MtObject* CDataDLCLineupBought::MyDTI::newInstance() const {
-    return new (16u) CDataDLCLineupBought;
-}
-
-const MtDTI& CDataDLCLineupHistory::getDTI() const {
-    return CDataDLCLineupHistory::DTI;
+MtObject* CDataDLCLineupHistory::MyDTI::newInstance() const {
+    return new (16u) CDataDLCLineupHistory;
 }
 
 void* CDataDLCLineupHistory::operator new(size_t sz, u32 align) {
@@ -42,11 +42,11 @@ void CDataDLCLineupHistory::operator delete(void* p_addr) {
     CDataDLCLineupHistory::getAllocator()->memFree(p_addr);
 }
 
-inline CDataDLCLineupHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& CDataDLCLineupHistory::getDTI() const {
+    return CDataDLCLineupHistory::DTI;
+}
 
-CDataDLCLineupHistory::MyDTI CDataDLCLineupHistory::DTI("CDataDLCLineupHistory", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
-
-MtObject* CDataDLCLineupHistory::MyDTI::newInstance() const {
-    return new (16u) CDataDLCLineupHistory;
+const MtDTI& CDataDLCLineupBought::getDTI() const {
+    return CDataDLCLineupBought::DTI;
 }
 

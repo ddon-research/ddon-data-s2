@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIServerUIBase::getDTI() const {
-    return uGUIServerUIBase::DTI;
+inline uGUIServerUIBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerUIBase::MyDTI uGUIServerUIBase::DTI("uGUIServerUIBase", &::uGUIBase::DTI, 2400ul, 0u, 1u);
+
+MtObject* uGUIServerUIBase::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 uGUIServerUIBase::uGUIServerUIBase(u32 initFlags, bool isChatSubMenu) : uGUIBase(initFlags, isChatSubMenu), mServerUIId(0), mServerUIType(0), mArgNum1(0), mIsEnableServerUI(false), mpServerUIControl(nullptr), mIsRequestCommand(false) {
@@ -32,9 +36,12 @@ uGUIServerUIBase::uGUIServerUIBase(u32 initFlags, bool isChatSubMenu) : uGUIBase
     setEndType(ENDTYPE_EXIT);
 }
 
-__attribute__((noinline)) uGUIServerUIBase::~uGUIServerUIBase() {
-    DDON_STUB("uGUIServerUIBase::~uGUIServerUIBase")
-    /* stub */
+uGUIServerUIBase::~uGUIServerUIBase() {
+    mCommandList.deleteAll(true);
+    for (u32 i = 0; i < mElementList.length(); i++) {
+        mElementList[i]->m_List.deleteAll(true);
+    }
+    mElementList.deleteAll(true);
 }
 
 bool uGUIServerUIBase::setupBase() {
@@ -63,9 +70,40 @@ void uGUIServerUIBase::disableControl() {
     mIsEnableServerUI = false;
 }
 
-__attribute__((weak)) void uGUIServerUIBase::initServerUI(cServerUIClientControl* pControl, nUserSession::CPacket_S2C_OPEN_UI_NTC* packet) {
-    DDON_STUB("uGUIServerUIBase::initServerUI")
-    /* stub */
+void uGUIServerUIBase::initServerUI(cServerUIClientControl* pControl, nUserSession::CPacket_S2C_OPEN_UI_NTC* packet) {
+    if (packet == nullptr) {
+        end();
+        return;
+    }
+    mServerUIId = packet->Id();
+    mServerUIType = packet->Type();
+    mTitleJP = packet->TitleJP();
+    mTitleEN = packet->TitleEN();
+    mArgNum1 = packet->ArgNum1();
+    UIListCommandVec* cmd = &packet->Commands();
+    for (u32 i = 0; i < cmd->length(); i++) {
+        CDataUIListCommand* pCommand = (*cmd)[i];
+        if (pCommand != nullptr) {
+            mCommandList.add(new (16u) CDataUIListCommand(*pCommand));
+        }
+    }
+    UIListElementVec* emt = &packet->Elements();
+    for (u32 i = 0; i < emt->length(); i++) {
+        CDataUIListElement* pElement = (*emt)[i];
+        if (pElement != nullptr) {
+            CDataUIListElement* pCreate = new (16u) CDataUIListElement(*pElement);
+            mElementList.add(pCreate);
+            pCreate->m_List.clear(true);
+            MtTypedArray<CDataUIListElementChild>* cld = &pCreate->m_List;
+            for (u32 j = 0; j < pElement->m_List.length(); j++) {
+                CDataUIListElementChild* pChild = pElement->m_List[j];
+                if (pChild != nullptr) {
+                    CDataUIListElementChild* child = new (16u) CDataUIListElementChild(*pChild);
+                    cld->add(child);
+                }
+            }
+        }
+    }
 }
 
 CDataUIListCommand* uGUIServerUIBase::getCommnadInfo(u32 commnadId) {
@@ -146,11 +184,7 @@ void uGUIServerUIBase::callbackUICommand() {
     mIsRequestCommand = false;
 }
 
-inline uGUIServerUIBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerUIBase::MyDTI uGUIServerUIBase::DTI("uGUIServerUIBase", &::uGUIBase::DTI, 2400ul, 0u, 1u);
-
-MtObject* uGUIServerUIBase::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& uGUIServerUIBase::getDTI() const {
+    return uGUIServerUIBase::DTI;
 }
 

@@ -16,35 +16,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataAllContextPlayer::getDTI() const {
-    return CDataAllContextPlayer::DTI;
+MtObject* CDataVector3::MyDTI::newInstance() const {
+    return new (16u) CDataVector3;
 }
 
-void CDataAllContextPlayer::operator delete(void* p_addr) {
-    CDataAllContextPlayer::getAllocator()->memFree(p_addr);
+void CDataVector3::operator delete(void* p_addr) {
+    CDataVector3::getAllocator()->memFree(p_addr);
 }
 
-CDataAllContextPlayer::CDataAllContextPlayer() {
+MtObject* CDataNetPos::MyDTI::newInstance() const {
+    return new (16u) CDataNetPos;
 }
 
-MtObject* CDataAllContextPlayer::MyDTI::newInstance() const {
-    return new (16u) CDataAllContextPlayer;
+void CDataNetPos::operator delete(void* p_addr) {
+    CDataNetPos::getAllocator()->memFree(p_addr);
 }
 
-const MtDTI& CDataContextBase::getDTI() const {
-    return CDataContextBase::DTI;
-}
-
-void CDataContextBase::operator delete(void* p_addr) {
-    CDataContextBase::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataContextBase::MyDTI::newInstance() const {
-    return new (16u) CDataContextBase;
-}
-
-const MtDTI& CDataContextCrestData::getDTI() const {
-    return CDataContextCrestData::DTI;
+MtObject* CDataContextCrestData::MyDTI::newInstance() const {
+    return new (16u) CDataContextCrestData;
 }
 
 void* CDataContextCrestData::operator new(size_t sz, u32 align) {
@@ -55,12 +44,8 @@ void CDataContextCrestData::operator delete(void* p_addr) {
     CDataContextCrestData::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataContextCrestData::MyDTI::newInstance() const {
-    return new (16u) CDataContextCrestData;
-}
-
-const MtDTI& CDataContextEquipData::getDTI() const {
-    return CDataContextEquipData::DTI;
+MtObject* CDataContextEquipData::MyDTI::newInstance() const {
+    return new (16u) CDataContextEquipData;
 }
 
 void* CDataContextEquipData::operator new(size_t sz, u32 align) {
@@ -71,13 +56,8 @@ void CDataContextEquipData::operator delete(void* p_addr) {
     CDataContextEquipData::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) MtObject* CDataContextEquipData::MyDTI::newInstance() const {
-    DDON_STUB("CDataContextEquipData::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& CDataContextEquipJobItemData::getDTI() const {
-    return CDataContextEquipJobItemData::DTI;
+MtObject* CDataContextEquipJobItemData::MyDTI::newInstance() const {
+    return new (16u) CDataContextEquipJobItemData;
 }
 
 void* CDataContextEquipJobItemData::operator new(size_t sz, u32 align) {
@@ -88,12 +68,8 @@ void CDataContextEquipJobItemData::operator delete(void* p_addr) {
     CDataContextEquipJobItemData::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataContextEquipJobItemData::MyDTI::newInstance() const {
-    return new (16u) CDataContextEquipJobItemData;
-}
-
-const MtDTI& CDataContextJobData::getDTI() const {
-    return CDataContextJobData::DTI;
+MtObject* CDataContextJobData::MyDTI::newInstance() const {
+    return new (16u) CDataContextJobData;
 }
 
 void* CDataContextJobData::operator new(size_t sz, u32 align) {
@@ -104,108 +80,8 @@ void CDataContextJobData::operator delete(void* p_addr) {
     CDataContextJobData::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataContextJobData::MyDTI::newInstance() const {
-    return new (16u) CDataContextJobData;
-}
-
-const MtDTI& CDataContextPawnInfo::getDTI() const {
-    return CDataContextPawnInfo::DTI;
-}
-
-void CDataContextPawnInfo::operator delete(void* p_addr) {
-    CDataContextPawnInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataContextPawnInfo::MyDTI::newInstance() const {
-    return new (16u) CDataContextPawnInfo;
-}
-
-const MtDTI& CDataContextPlayerInfo::getDTI() const {
-    return CDataContextPlayerInfo::DTI;
-}
-
-void CDataContextPlayerInfo::operator delete(void* p_addr) {
-    CDataContextPlayerInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataContextPlayerInfo::MyDTI::newInstance() const {
-    return new (16u) CDataContextPlayerInfo;
-}
-
-const MtDTI& CDataContextResist::getDTI() const {
-    return CDataContextResist::DTI;
-}
-
-void CDataContextResist::operator delete(void* p_addr) {
-    CDataContextResist::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataContextResist::MyDTI::newInstance() const {
-    return new (16u) CDataContextResist;
-}
-
-const MtDTI& CDataContextSetAdditional::getDTI() const {
-    return CDataContextSetAdditional::DTI;
-}
-
-void CDataContextSetAdditional::operator delete(void* p_addr) {
-    CDataContextSetAdditional::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataContextSetAdditional::MyDTI::newInstance() const {
-    return new (16u) CDataContextSetAdditional;
-}
-
-const MtDTI& CDataContextSetBase::getDTI() const {
-    return CDataContextSetBase::DTI;
-}
-
-void CDataContextSetBase::operator delete(void* p_addr) {
-    CDataContextSetBase::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataContextSetBase::MyDTI::newInstance() const {
-    return new (16u) CDataContextSetBase;
-}
-
-const MtDTI& CDataContextSetInfo::getDTI() const {
-    return CDataContextSetInfo::DTI;
-}
-
-void CDataContextSetInfo::operator delete(void* p_addr) {
-    CDataContextSetInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataContextSetInfo::MyDTI::newInstance() const {
-    return new (16u) CDataContextSetInfo;
-}
-
-const MtDTI& CDataLobbyContextPlayer::getDTI() const {
-    return CDataLobbyContextPlayer::DTI;
-}
-
-void CDataLobbyContextPlayer::operator delete(void* p_addr) {
-    CDataLobbyContextPlayer::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataLobbyContextPlayer::MyDTI::newInstance() const {
-    return new (16u) CDataLobbyContextPlayer;
-}
-
-const MtDTI& CDataNetPos::getDTI() const {
-    return CDataNetPos::DTI;
-}
-
-void CDataNetPos::operator delete(void* p_addr) {
-    CDataNetPos::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataNetPos::MyDTI::newInstance() const {
-    return new (16u) CDataNetPos;
-}
-
-const MtDTI& CDataOcdActive::getDTI() const {
-    return CDataOcdActive::DTI;
+MtObject* CDataOcdActive::MyDTI::newInstance() const {
+    return new (16u) CDataOcdActive;
 }
 
 void* CDataOcdActive::operator new(size_t sz, u32 align) {
@@ -216,12 +92,8 @@ void CDataOcdActive::operator delete(void* p_addr) {
     CDataOcdActive::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataOcdActive::MyDTI::newInstance() const {
-    return new (16u) CDataOcdActive;
-}
-
-const MtDTI& CDataOcdImmuneLv::getDTI() const {
-    return CDataOcdImmuneLv::DTI;
+MtObject* CDataOcdImmuneLv::MyDTI::newInstance() const {
+    return new (16u) CDataOcdImmuneLv;
 }
 
 void* CDataOcdImmuneLv::operator new(size_t sz, u32 align) {
@@ -232,50 +104,177 @@ void CDataOcdImmuneLv::operator delete(void* p_addr) {
     CDataOcdImmuneLv::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataOcdImmuneLv::MyDTI::newInstance() const {
-    return new (16u) CDataOcdImmuneLv;
+MtObject* CDataContextBase::MyDTI::newInstance() const {
+    return new (16u) CDataContextBase;
 }
 
-const MtDTI& CDataPartyContextPawn::getDTI() const {
-    return CDataPartyContextPawn::DTI;
+void CDataContextBase::operator delete(void* p_addr) {
+    CDataContextBase::getAllocator()->memFree(p_addr);
 }
 
-void CDataPartyContextPawn::operator delete(void* p_addr) {
-    CDataPartyContextPawn::getAllocator()->memFree(p_addr);
+MtObject* CDataContextPlayerInfo::MyDTI::newInstance() const {
+    return new (16u) CDataContextPlayerInfo;
 }
 
-CDataPartyContextPawn::CDataPartyContextPawn() {
+void CDataContextPlayerInfo::operator delete(void* p_addr) {
+    CDataContextPlayerInfo::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataPartyContextPawn::MyDTI::newInstance() const {
-    return new (16u) CDataPartyContextPawn;
+MtObject* CDataContextResist::MyDTI::newInstance() const {
+    return new (16u) CDataContextResist;
 }
 
-const MtDTI& CDataPartyContextPlayer::getDTI() const {
-    return CDataPartyContextPlayer::DTI;
+void CDataContextResist::operator delete(void* p_addr) {
+    CDataContextResist::getAllocator()->memFree(p_addr);
 }
 
-void CDataPartyContextPlayer::operator delete(void* p_addr) {
-    CDataPartyContextPlayer::getAllocator()->memFree(p_addr);
+MtObject* CDataContextPawnInfo::MyDTI::newInstance() const {
+    return new (16u) CDataContextPawnInfo;
 }
 
-CDataPartyContextPlayer::CDataPartyContextPlayer() {
+void CDataContextPawnInfo::operator delete(void* p_addr) {
+    CDataContextPawnInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataLobbyContextPlayer::MyDTI::newInstance() const {
+    return new (16u) CDataLobbyContextPlayer;
+}
+
+void CDataLobbyContextPlayer::operator delete(void* p_addr) {
+    CDataLobbyContextPlayer::getAllocator()->memFree(p_addr);
 }
 
 MtObject* CDataPartyContextPlayer::MyDTI::newInstance() const {
     return new (16u) CDataPartyContextPlayer;
 }
 
+void CDataPartyContextPlayer::operator delete(void* p_addr) {
+    CDataPartyContextPlayer::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataAllContextPlayer::MyDTI::newInstance() const {
+    return new (16u) CDataAllContextPlayer;
+}
+
+void CDataAllContextPlayer::operator delete(void* p_addr) {
+    CDataAllContextPlayer::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataPartyContextPawn::MyDTI::newInstance() const {
+    return new (16u) CDataPartyContextPawn;
+}
+
+void CDataPartyContextPawn::operator delete(void* p_addr) {
+    CDataPartyContextPawn::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataContextSetBase::MyDTI::newInstance() const {
+    return new (16u) CDataContextSetBase;
+}
+
+void CDataContextSetBase::operator delete(void* p_addr) {
+    CDataContextSetBase::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataContextSetAdditional::MyDTI::newInstance() const {
+    return new (16u) CDataContextSetAdditional;
+}
+
+void CDataContextSetAdditional::operator delete(void* p_addr) {
+    CDataContextSetAdditional::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataContextSetInfo::MyDTI::newInstance() const {
+    return new (16u) CDataContextSetInfo;
+}
+
+void CDataContextSetInfo::operator delete(void* p_addr) {
+    CDataContextSetInfo::getAllocator()->memFree(p_addr);
+}
+
+const MtDTI& CDataContextSetInfo::getDTI() const {
+    return CDataContextSetInfo::DTI;
+}
+
+const MtDTI& CDataContextSetAdditional::getDTI() const {
+    return CDataContextSetAdditional::DTI;
+}
+
+const MtDTI& CDataPartyContextPawn::getDTI() const {
+    return CDataPartyContextPawn::DTI;
+}
+
+const MtDTI& CDataContextBase::getDTI() const {
+    return CDataContextBase::DTI;
+}
+
+const MtDTI& CDataContextPlayerInfo::getDTI() const {
+    return CDataContextPlayerInfo::DTI;
+}
+
+const MtDTI& CDataContextPawnInfo::getDTI() const {
+    return CDataContextPawnInfo::DTI;
+}
+
+const MtDTI& CDataAllContextPlayer::getDTI() const {
+    return CDataAllContextPlayer::DTI;
+}
+
+const MtDTI& CDataPartyContextPlayer::getDTI() const {
+    return CDataPartyContextPlayer::DTI;
+}
+
+const MtDTI& CDataLobbyContextPlayer::getDTI() const {
+    return CDataLobbyContextPlayer::DTI;
+}
+
+const MtDTI& CDataContextSetBase::getDTI() const {
+    return CDataContextSetBase::DTI;
+}
+
+CDataPartyContextPawn::CDataPartyContextPawn() {
+}
+
+CDataAllContextPlayer::CDataAllContextPlayer() {
+}
+
+CDataPartyContextPlayer::CDataPartyContextPlayer() {
+}
+
+const MtDTI& CDataContextResist::getDTI() const {
+    return CDataContextResist::DTI;
+}
+
+const MtDTI& CDataOcdImmuneLv::getDTI() const {
+    return CDataOcdImmuneLv::DTI;
+}
+
+const MtDTI& CDataOcdActive::getDTI() const {
+    return CDataOcdActive::DTI;
+}
+
+const MtDTI& CDataContextJobData::getDTI() const {
+    return CDataContextJobData::DTI;
+}
+
+const MtDTI& CDataContextEquipJobItemData::getDTI() const {
+    return CDataContextEquipJobItemData::DTI;
+}
+
+const MtDTI& CDataContextEquipData::getDTI() const {
+    return CDataContextEquipData::DTI;
+}
+
+const MtDTI& CDataContextCrestData::getDTI() const {
+    return CDataContextCrestData::DTI;
+}
+
+const MtDTI& CDataNetPos::getDTI() const {
+    return CDataNetPos::DTI;
+}
+
 const MtDTI& CDataVector3::getDTI() const {
     return CDataVector3::DTI;
-}
-
-void CDataVector3::operator delete(void* p_addr) {
-    CDataVector3::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataVector3::MyDTI::newInstance() const {
-    return new (16u) CDataVector3;
 }
 
 inline CDataVector3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

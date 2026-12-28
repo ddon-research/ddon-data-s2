@@ -117,6 +117,10 @@ inline s32 cSetInfoCoord::getAreaHitNo() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cSetInfoCoord::getVersion() const {
+    return mVersion;
+}
+
 inline void* cSetInfoCoord::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSetInfoCoord::DTI)->memAlloc(sz, align, ::cSetInfoCoord::DTI.::MtDTI::getID());
 }

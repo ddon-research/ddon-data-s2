@@ -120,6 +120,14 @@ inline void* cEmActNpcTalk::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cEmActNpcTalk::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cEmActNpcTalk::DTI);
+}
+
+inline void* cEmActNpcTalk::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cEmActNpcTalk::DTI.::MtDTI::getID());
+}
+
 inline void* cEmActMotSet::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cEmActMotSet::DTI)->memAlloc(sz, align, ::cEmActMotSet::DTI.::MtDTI::getID());
 }

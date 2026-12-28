@@ -23,6 +23,10 @@
 #define DDON_STUB(name)
 #endif
 
+MtObject* nNetwork::Protocol::MyDTI::newInstance() const {
+    return nullptr;
+}
+
 void nNetwork::Protocol::createProperty(MtPropertyList& s) {
 }
 
@@ -30,119 +34,8 @@ void nNetwork::Protocol::setup(nNetwork::Session* ps) {
     mpSession = ps;
 }
 
-void nNetwork::Protocol::move() {
-}
-
-void nNetwork::Protocol::create(s32 index) {
-}
-
-void nNetwork::Protocol::remove(s32 index) {
-}
-
-void nNetwork::Protocol::dbgGetSummary(s32 index, MtString& sum) {
-}
-
-MtObject* nNetwork::Protocol::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-nNetwork::ProtocolBroadcast::~ProtocolBroadcast() {
-    clear();
-}
-
-const MtDTI& nNetwork::ProtocolBroadcast::getDTI() const {
-    return nNetwork::ProtocolBroadcast::DTI;
-}
-
-void nNetwork::ProtocolBroadcast::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "mState", &mState, 1u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mProgress", &mProgress, 1u, 0u);
-}
-
-__attribute__((weak)) void nNetwork::ProtocolBroadcast::move() {
-    DDON_STUB("nNetwork::ProtocolBroadcast::move")
-    /* stub */
-}
-
-bool nNetwork::ProtocolBroadcast::put(const void* data_ptr, u32 data_size, s32 index, u32 param, u32 callback, s32 tag) {
-    if (mpSendBuffer == nullptr) {
-        if (data_size <= 0x1C00000u) {
-            if ((param & 16u) != 0) {
-                void* t0 = ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolBroadcast::DTI)->memAlloc(data_size, 16u);
-                if ((mpSendBuffer = static_cast<u8*>(t0)) != nullptr) {
-                    mIndex = callback;
-                    mParam = param;
-                    mSendSize = data_size;
-                    mSendSequence = mSendSequence + 1u;
-                    ::memcpy(t0, data_ptr, data_size);
-                }
-                return true;
-            }
-            if (data_size <= 448u) {
-                mIndex = callback;
-                mParam = param;
-                mUnrelSize = data_size;
-                ::memcpy(static_cast<void*>(&mUnrelBuffer[0]), data_ptr, data_size);
-            }
-        }
-    }
-    return true;
-}
-
-__attribute__((weak)) bool nNetwork::ProtocolBroadcast::get(s32 index, nNetwork::PacketWriter& packet, u32 target, const nNetwork::Route* route) {
-    DDON_STUB("nNetwork::ProtocolBroadcast::get")
-    return {};
-}
-
-__attribute__((weak)) void nNetwork::ProtocolBroadcast::receive(s32 index, nNetwork::PacketReader& packet) {
-    DDON_STUB("nNetwork::ProtocolBroadcast::receive")
-    /* stub */
-}
-
-__attribute__((weak)) MtObject* nNetwork::ProtocolBroadcast::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::ProtocolBroadcast::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& nNetwork::ProtocolMinimum::getDTI() const {
-    return nNetwork::ProtocolMinimum::DTI;
-}
-
-void nNetwork::ProtocolMinimum::remove(s32 index) {
-    mBuffer[index].mLength = 0;
-}
-
-bool nNetwork::ProtocolMinimum::put(const void* data_ptr, u32 data_size, s32 index, u32 param, u32 callback, s32 tag) {
-    if (data_size > 255u) {
-        return false;
-    } else {
-        mBuffer[index].mFlag = static_cast<u8>(callback & 15u);
-        mBuffer[index].mLength = static_cast<unsigned char>(data_size);
-        ::memcpy(static_cast<void*>(&mBuffer[index].mBuffer[0]), data_ptr, data_size);
-        return true;
-    }
-}
-
-__attribute__((weak)) bool nNetwork::ProtocolMinimum::get(s32 index, nNetwork::PacketWriter& packet, u32 target, const nNetwork::Route* route) {
-    DDON_STUB("nNetwork::ProtocolMinimum::get")
-    return {};
-}
-
-__attribute__((weak)) void nNetwork::ProtocolMinimum::receive(s32 index, nNetwork::PacketReader& packet) {
-    DDON_STUB("nNetwork::ProtocolMinimum::receive")
-    /* stub */
-}
-
-void nNetwork::ProtocolMinimum::dbgGetSummary(s32 index, MtString& sum) {
-}
-
-__attribute__((weak)) MtObject* nNetwork::ProtocolMinimum::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::ProtocolMinimum::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& nNetwork::ProtocolStandard::getDTI() const {
-    return nNetwork::ProtocolStandard::DTI;
+MtObject* nNetwork::ProtocolStandard::MyDTI::newInstance() const {
+    return new (16u) nNetwork::ProtocolStandard(nullptr, false);
 }
 
 void* nNetwork::ProtocolStandard::operator new(size_t sz, u32 align) {
@@ -169,6 +62,9 @@ MtUI* nNetwork::ProtocolStandard::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
+void nNetwork::ProtocolStandard::dbgGetSummary(s32 index, MtString& sum) {
+}
+
 void nNetwork::ProtocolStandard::move() {
     for (s32 i = 0; i < 16; i++) {
         QHeader qh;
@@ -189,6 +85,9 @@ void nNetwork::ProtocolStandard::move() {
             mQueue[i].shift();
         }
     }
+}
+
+void nNetwork::Protocol::move() {
 }
 
 void nNetwork::ProtocolStandard::create(s32 index) {
@@ -357,29 +256,6 @@ void nNetwork::ProtocolStandard::receive(s32 index, nNetwork::PacketReader& pack
     }
 }
 
-void nNetwork::ProtocolStandard::dbgGetSummary(s32 index, MtString& sum) {
-}
-
-MtObject* nNetwork::ProtocolStandard::MyDTI::newInstance() const {
-    return new (16u) nNetwork::ProtocolStandard(nullptr, false);
-}
-
-const MtDTI& nNetwork::ProtocolStandard::Queue::getDTI() const {
-    return nNetwork::ProtocolStandard::Queue::DTI;
-}
-
-void nNetwork::ProtocolStandard::Queue::createProperty(MtPropertyList& s) {
-    this->::nNetwork::BlockQueue::createProperty(s);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mHeadSequence", &mHeadSequence, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mTailSequence", &mTailSequence, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mSendSequence", &mSendSequence, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mRecvSequence", &mRecvSequence, 0u, 0u);
-}
-
-MtObject* nNetwork::ProtocolStandard::Queue::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::ProtocolStandard::Queue;
-}
-
 void nNetwork::ProtocolStandard::Buffer::write(nNetwork::Decoder* pdec, u32 data_size, u16 seq) {
     if (mFatal || mpBlock == nullptr) {
         return;
@@ -405,6 +281,287 @@ void nNetwork::ProtocolStandard::Buffer::write(nNetwork::Decoder* pdec, u32 data
         pdec->read(mpBlock + mLength, data_size);
         mLength += data_size;
     }
+}
+
+MtObject* nNetwork::ProtocolStandard::Queue::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::ProtocolStandard::Queue;
+}
+
+void nNetwork::ProtocolStandard::Queue::createProperty(MtPropertyList& s) {
+    this->::nNetwork::BlockQueue::createProperty(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mHeadSequence", &mHeadSequence, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mTailSequence", &mTailSequence, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mSendSequence", &mSendSequence, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mRecvSequence", &mRecvSequence, 0u, 0u);
+}
+
+MtObject* nNetwork::ProtocolMinimum::MyDTI::newInstance() const {
+    return new (16u) ProtocolMinimum(nullptr);
+}
+
+void nNetwork::ProtocolMinimum::remove(s32 index) {
+    mBuffer[index].mLength = 0;
+}
+
+bool nNetwork::ProtocolMinimum::put(const void* data_ptr, u32 data_size, s32 index, u32 param, u32 callback, s32 tag) {
+    if (data_size > 255u) {
+        return false;
+    } else {
+        mBuffer[index].mFlag = static_cast<u8>(callback & 15u);
+        mBuffer[index].mLength = static_cast<unsigned char>(data_size);
+        ::memcpy(static_cast<void*>(&mBuffer[index].mBuffer[0]), data_ptr, data_size);
+        return true;
+    }
+}
+
+bool nNetwork::ProtocolMinimum::get(s32 index, nNetwork::PacketWriter& packet, u32 target, const nNetwork::Route* route) {
+    if (mBuffer[index].mLength == 0) {
+        return false;
+    }
+    if (packet.space() < mBuffer[index].mLength + static_cast<s32>(HEAD_SIZE)) {
+        mBuffer[index].mLength = 0;
+        return false;
+    }
+    nNetwork::Coder cod(packet.getGameStream());
+    cod.writeU8(mBuffer[index].mFlag);
+    cod.writeU8(mBuffer[index].mLength);
+    cod.write(mBuffer[index].mBuffer, mBuffer[index].mLength);
+    mBuffer[index].mLength = 0;
+    return true;
+}
+
+void nNetwork::ProtocolMinimum::receive(s32 index, nNetwork::PacketReader& packet) {
+    nNetwork::Decoder dec(packet.getGameStream());
+    u32 flag = dec.readU8();
+    u32 length = dec.readU8();
+    const u8* buf = static_cast<const u8*>(packet.getGameStream().getBuffer()) + packet.getGameStream().getPosition();
+    packet.getGameStream().seek(length, MtStream::ORG_CURRENT);
+    process(flag & MASK_CALLBACK, index, buf, length);
+}
+
+void nNetwork::ProtocolMinimum::dbgGetSummary(s32 index, MtString& sum) {
+}
+
+MtObject* nNetwork::ProtocolBroadcast::MyDTI::newInstance() const {
+    return new (16u) ProtocolBroadcast(nullptr);
+}
+
+nNetwork::ProtocolBroadcast::~ProtocolBroadcast() {
+    clear();
+}
+
+void nNetwork::ProtocolBroadcast::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mState", &mState, 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mProgress", &mProgress, 1u, 0u);
+}
+
+void nNetwork::ProtocolBroadcast::move() {
+    const nNetwork::SessionDatabase* pdb = mpSession->mpDatabase;
+    if (pdb == nullptr || !pdb->isOnline()) {
+        if (mpSendBuffer != nullptr) {
+            ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolBroadcast::DTI)->memFree(mpSendBuffer);
+            mpSendBuffer = nullptr;
+        }
+        if (mpRecvBuffer != nullptr) {
+            ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolBroadcast::DTI)->memFree(mpRecvBuffer);
+            mpRecvBuffer = nullptr;
+        }
+        if (mState != 0) {
+            mSendStart = 0;
+            mRecvSize = 0;
+            mSrcKey = 0;
+            ::memset(&mState, 0, 24ul);
+            ::memset(&mRecvPos[0], 0, 4160ul);
+        }
+        mLastSec = 0;
+        mUnrelSize = 0;
+        mSendSequence = 0;
+        for (s32 i = 0; i < 16; i++) {
+            mRecvSequence[i] = 0;
+        }
+        return;
+    }
+    switch (mState) {
+    case STATE_NONE:
+        if (mpSendBuffer != nullptr) {
+            mState = STATE_SEND;
+            mSendPos = 0;
+            mProgress = 0;
+            ::memset(&mRecvPos[0], 0, 4160ul);
+            mSendStart = MtNetTime::getInstance()->getTotalTime();
+        }
+        break;
+    case STATE_SEND: {
+        s32 self = pdb->getSelfIndex();
+        mRecvPos[self] = ~0u;
+        for (s32 i = 0; i < 16; i++) {
+            if (!pdb->isValid(i)) {
+                mRecvPos[i] = 0;
+                continue;
+            }
+            if (pdb->getSelfIndex() == i) {
+                continue;
+            }
+            if (mRecvPos[i] == mRecvPos[self]) {
+                for (u32 j = 0; j < ACK_SIZE; j++) {
+                    mRecvAck[self][j] &= mRecvAck[i][j];
+                }
+            }
+            if (mRecvPos[i] < mRecvPos[self]) {
+                mRecvPos[self] = mRecvPos[i];
+                ::memcpy(mRecvAck[self], mRecvAck[i], ACK_SIZE);
+            }
+        }
+        bool complete = mRecvPos[self] == ~0u;
+        if (mSendSize <= mSendPos * UNIT_SIZE) {
+            complete = true;
+            for (u32 pos = mRecvPos[self]; pos < mSendPos; pos++) {
+                if ((mRecvAck[self][(pos / 8) % ACK_SIZE] & (1 << (pos % 8))) == 0) {
+                    complete = false;
+                    break;
+                }
+            }
+        }
+        if (complete) {
+            s32 diff = MtNetTime::getInstance()->getTotalTime() - mSendStart;
+            mState = STATE_NONE;
+            mProgress = mSendSize;
+            mSendSize = 0;
+            ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolBroadcast::DTI)->memFree(mpSendBuffer);
+            mpSendBuffer = nullptr;
+        } else {
+            if (mSendPos < mRecvPos[self]) {
+                mSendPos = mRecvPos[self];
+            }
+            if (mRecvPos[self] + ACK_SIZE * 8 < mSendPos) {
+                mSendPos = mRecvPos[self];
+            }
+            if (mSendSize <= mSendPos * UNIT_SIZE) {
+                mSendPos = mRecvPos[self];
+            }
+        }
+        break;
+    }
+    case STATE_RECV:
+        if (pdb->findRoute(mSrcKey) < 0) {
+            ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolBroadcast::DTI)->memFree(mpRecvBuffer);
+            mpRecvBuffer = nullptr;
+            mState = STATE_NONE;
+        }
+        break;
+    }
+}
+
+bool nNetwork::ProtocolBroadcast::put(const void* data_ptr, u32 data_size, s32 index, u32 param, u32 callback, s32 tag) {
+    if (mpSendBuffer == nullptr) {
+        if (data_size <= 0x1C00000u) {
+            if ((param & 16u) != 0) {
+                void* t0 = ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolBroadcast::DTI)->memAlloc(data_size, 16u);
+                if ((mpSendBuffer = static_cast<u8*>(t0)) != nullptr) {
+                    mIndex = callback;
+                    mParam = param;
+                    mSendSize = data_size;
+                    mSendSequence = mSendSequence + 1u;
+                    ::memcpy(t0, data_ptr, data_size);
+                }
+                return true;
+            }
+            if (data_size <= 448u) {
+                mIndex = callback;
+                mParam = param;
+                mUnrelSize = data_size;
+                ::memcpy(static_cast<void*>(&mUnrelBuffer[0]), data_ptr, data_size);
+            }
+        }
+    }
+    return true;
+}
+
+bool nNetwork::ProtocolBroadcast::get(s32 index, nNetwork::PacketWriter& packet, u32 target, const nNetwork::Route* route) {
+    const nNetwork::SessionDatabase* pdb = mpSession->mpDatabase;
+    if (mState == STATE_NONE) {
+        u32 sec = MtNetTime::getInstance()->getTotalTime() / 1000;
+        if (sec == mLastSec && mUnrelSize == 0) { return false; }
+        if (static_cast<u32>(packet.space()) < mUnrelSize + HEAD_SIZE) { return false; }
+        mLastSec = sec;
+        nNetwork::Coder cod(packet.getGameStream());
+        cod.writeU8(mState);
+        cod.writeU8(mIndex);
+        cod.writeU16(0);
+        cod.writeU32(mUnrelSize);
+        cod.writeU32(0);
+        cod.write(mUnrelBuffer, mUnrelSize);
+        mUnrelSize = 0;
+    }
+    if (mState == STATE_RECV) {
+        u32 sec = MtNetTime::getInstance()->getTotalTime() / 1000;
+        if (sec == mLastSec) { return false; }
+        if (static_cast<u32>(packet.space()) < ACK_SIZE + HEAD_SIZE) { return false; }
+        mLastSec = sec;
+        nNetwork::Coder cod(packet.getGameStream());
+        s32 src_index = pdb->mRouteList[pdb->findRoute(mSrcKey)].getMemberIndex();
+        if (src_index < 0) { return false; }
+        cod.writeU8(mState);
+        cod.writeU8(mIndex);
+        cod.writeU16(mRecvPos[src_index]);
+        cod.writeU32(mRecvSize);
+        cod.writeU32(mSrcKey);
+        cod.write(mRecvAck[src_index], ACK_SIZE);
+    }
+    if (mState == STATE_SEND) {
+        s32 self = pdb->mSelfIndex;
+        for (;;) {
+            s32 rel = mSendPos - mRecvPos[self];
+            if (static_cast<u32>(rel) >= ACK_SIZE * 8) { break; }
+            if (!(mRecvAck[self][rel / 8] & (1 << (rel % 8)))) { break; }
+            mSendPos++;
+        }
+        s32 len = mSendSize - mSendPos * UNIT_SIZE;
+        if (len <= 0) { return false; }
+        if (static_cast<u32>(len) > UNIT_SIZE) { len = UNIT_SIZE; }
+        if (static_cast<u32>(packet.space()) < len + HEAD_SIZE) { return false; }
+        nNetwork::Coder cod(packet.getGameStream());
+        cod.writeU8(mState);
+        cod.writeU8(mIndex);
+        cod.writeU16(mSendPos);
+        cod.writeU32(mSendSize);
+        cod.writeU32(mSendSequence);
+        cod.write(mpSendBuffer + mSendPos * UNIT_SIZE, len);
+        u32 prog = mSendPos * UNIT_SIZE;
+        if (mProgress < prog && prog < mSendSize) { mProgress = prog; }
+        mSendPos++;
+    }
+    return true;
+}
+
+__attribute__((weak)) void nNetwork::ProtocolBroadcast::receive(s32 index, nNetwork::PacketReader& packet) {
+    DDON_STUB("nNetwork::ProtocolBroadcast::receive")
+    /* stub */
+}
+
+void nNetwork::Protocol::create(s32 index) {
+}
+
+void nNetwork::Protocol::remove(s32 index) {
+}
+
+void nNetwork::Protocol::dbgGetSummary(s32 index, MtString& sum) {
+}
+
+const MtDTI& nNetwork::ProtocolStandard::Queue::getDTI() const {
+    return nNetwork::ProtocolStandard::Queue::DTI;
+}
+
+const MtDTI& nNetwork::ProtocolStandard::getDTI() const {
+    return nNetwork::ProtocolStandard::DTI;
+}
+
+const MtDTI& nNetwork::ProtocolMinimum::getDTI() const {
+    return nNetwork::ProtocolMinimum::DTI;
+}
+
+const MtDTI& nNetwork::ProtocolBroadcast::getDTI() const {
+    return nNetwork::ProtocolBroadcast::DTI;
 }
 
 inline nNetwork::Protocol::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -456,6 +613,27 @@ inline void nNetwork::Protocol::recTag(s32 route_index, u32 tag) {
     mpSession->mpDatabase->setTag(mpSession->getRoute(route_index).getMemberIndex(), tag);
 }
 
+inline nNetwork::ProtocolBroadcast::ProtocolBroadcast(MT_CTSTR name) : nNetwork::Protocol(name, false, true) {
+    // unproven
+    mState = STATE_NONE;
+    mIndex = 0;
+    mParam = 0;
+    mProgress = 0;
+    mSendPos = 0;
+    mSendSize = 0;
+    mSendSequence = 0;
+    mpSendBuffer = nullptr;
+    mSendStart = 0;
+    mRecvSize = 0;
+    mpRecvBuffer = nullptr;
+    mLastSec = 0;
+    mUnrelSize = 0;
+    memset(mUnrelBuffer, 0, sizeof(mUnrelBuffer));
+    memset(mRecvSequence, 0, sizeof(mRecvSequence));
+    memset(mRecvPos, 0, sizeof(mRecvPos));
+    memset(mRecvAck, 0, sizeof(mRecvAck));
+}
+
 inline void nNetwork::ProtocolBroadcast::clear() {
     if (mpSendBuffer != nullptr) {
         getAllocator()->memFree(mpSendBuffer);
@@ -482,6 +660,23 @@ inline void nNetwork::ProtocolBroadcast::clear() {
     mUnrelSize = 0;
     mSendSequence = 0;
     memset(mRecvSequence, 0, sizeof(mRecvSequence));
+}
+
+inline void* nNetwork::ProtocolBroadcast::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::nNetwork::ProtocolBroadcast::DTI.::MtDTI::getID());
+}
+
+inline nNetwork::ProtocolMinimum::ProtocolMinimum(MT_CTSTR name) : nNetwork::Protocol(name, false, false) {
+    // unproven
+    for (u32 i = 0; i < 16; i++) {
+        mBuffer[i].clear();
+    }
+}
+
+inline void* nNetwork::ProtocolMinimum::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::nNetwork::ProtocolMinimum::DTI.::MtDTI::getID());
 }
 
 inline void nNetwork::ProtocolStandard::Buffer::clear() {

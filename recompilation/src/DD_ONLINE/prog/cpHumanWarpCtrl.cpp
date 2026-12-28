@@ -26,8 +26,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpHumanWarpCtrl::getDTI() const {
-    return cpHumanWarpCtrl::DTI;
+inline cpHumanWarpCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpHumanWarpCtrl::MyDTI cpHumanWarpCtrl::DTI("cpHumanWarpCtrl", &::cpComponent::DTI, 128ul, 0u, 0u);
+
+MtObject* cpHumanWarpCtrl::MyDTI::newInstance() const {
+    return new (16u) cpHumanWarpCtrl;
 }
 
 void* cpHumanWarpCtrl::operator new(size_t sz, u32 align) {
@@ -46,6 +50,21 @@ cpHumanWarpCtrl::cpHumanWarpCtrl() {
     mpHuman = nullptr;
 }
 
+void cpHumanWarpCtrl::updatePtr() {
+    this->cpComponent::updatePtr();
+}
+
+void cpHumanWarpCtrl::setOwner(MtObject* pOwner) {
+    cpComponent::setOwner(pOwner);
+    mpHuman = static_cast<uHuman*>(pOwner->cast(uHuman::DTI));
+}
+
+void cpHumanWarpCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+}
+
+void cpHumanWarpCtrl::kill() {
+}
+
 void cpHumanWarpCtrl::setup() {
     this->cpComponent::setup();
     if (mpHuman == nullptr) {
@@ -54,16 +73,6 @@ void cpHumanWarpCtrl::setup() {
     mpHuman->uDDOModel::before.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHumanWarpCtrl::before, "");
     mpHuman->uDDOModel::update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHumanWarpCtrl::update, "");
     mpHuman->uDDOModel::after.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpHumanWarpCtrl::after, "");
-}
-
-void cpHumanWarpCtrl::kill() {
-}
-
-void cpHumanWarpCtrl::updatePtr() {
-    this->cpComponent::updatePtr();
-}
-
-void cpHumanWarpCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
 }
 
 void cpHumanWarpCtrl::before() {
@@ -76,9 +85,73 @@ void cpHumanWarpCtrl::update() {
 void cpHumanWarpCtrl::after() {
 }
 
-void cpHumanWarpCtrl::setOwner(MtObject* pOwner) {
-    cpComponent::setOwner(pOwner);
-    mpHuman = static_cast<uHuman*>(pOwner->cast(uHuman::DTI));
+void cpHumanWarpCtrl::beforeSubOneWayOm() {
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    stHumanWarpInfo& info = mHumanWarpInfo[WARP_TYPE_ONE_WAY_OM];
+    if (mpHuman->isPlayer()) {
+        switch (info.mWarpRno) {
+        case WARP_RNO_ONEWAY_OM_START:
+            info.mWarpRno = WARP_RNO_ONEWAY_OM_MOVE;
+            break;
+        case WARP_RNO_ONEWAY_OM_MOVE:
+            mpHuman->requestVanishEffect(false);
+            mpHuman->getActionRequestPtr()->requestAction(1);
+            mpHuman->resetPos(sWorldOffset::getInstance()->getOffsetPos(info.mWarpWorldPos));
+            mpHuman->setAngle(info.mWarpAngle);
+            if (mpHuman->mpSafePos != nullptr) {
+                mpHuman->mpSafePos->forceUpdateSafePos(sWorldOffset::getInstance()->getOffsetPos(info.mWarpWorldPos));
+            }
+            info.mWarpRno = WARP_RNO_ONEWAY_OM_AFTER_MOVE;
+            break;
+        case WARP_RNO_ONEWAY_OM_AFTER_MOVE:
+            mpHuman->requestVanishEffect(false);
+            if (mpHuman->isMyPlayer()) {
+                static_cast<sCameraExt*>(sCamera::getInstance())->resetGameCamera();
+            }
+            info.reset();
+            break;
+        default:
+            break;
+        }
+    } else if (mpHuman->isPawn()) {
+        switch (info.mWarpRno) {
+        case WARP_RNO_ONEWAY_OM_START:
+            info.mWarpRno = WARP_RNO_ONEWAY_OM_MOVE;
+            break;
+        case WARP_RNO_ONEWAY_OM_MOVE: {
+            uHuman* pMaster = sPlayerManager::getInstance()->getMyPlayer();
+            const cpHumanWarpCtrl* pCtrl = pMaster->getHumanWarpCtrl();
+            if (pCtrl == nullptr) {
+                info.reset();
+                break;
+            }
+            bool isEndAction = false;
+            if (pCtrl->mHumanWarpInfo[WARP_TYPE_ONE_WAY_OM].mWarpRno != WARP_RNO_COMMON_NONE) {
+                break;
+            }
+            mpHuman->requestVanishEffect(false);
+            mpHuman->resetPos(sWorldOffset::getInstance()->getOffsetPos(info.mWarpWorldPos));
+            mpHuman->setAngle(info.mWarpAngle);
+            isEndAction = mpHuman->isEventEndWaitSet();
+            if (isEndAction) {
+                mpHuman->getActionRequestPtr()->requestAction(1);
+            }
+            if (mpHuman->mpSafePos != nullptr) {
+                mpHuman->mpSafePos->forceUpdateSafePos(sWorldOffset::getInstance()->getOffsetPos(info.mWarpWorldPos));
+            }
+            info.mWarpRno = WARP_RNO_ONEWAY_OM_AFTER_MOVE;
+            break;
+        }
+        case WARP_RNO_ONEWAY_OM_AFTER_MOVE:
+            mpHuman->requestVanishEffect(false);
+            info.reset();
+            break;
+        default:
+            break;
+        }
+    }
 }
 
 void cpHumanWarpCtrl::requestOneWayWarp(const MtVector3& worldPos, const f32 angle) {
@@ -87,16 +160,7 @@ void cpHumanWarpCtrl::requestOneWayWarp(const MtVector3& worldPos, const f32 ang
     mHumanWarpInfo.elems[0].mWarpAngle = angle;
 }
 
-__attribute__((weak)) void cpHumanWarpCtrl::beforeSubOneWayOm() {
-    DDON_STUB("cpHumanWarpCtrl::beforeSubOneWayOm")
-    /* stub */
-}
-
-inline cpHumanWarpCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpHumanWarpCtrl::MyDTI cpHumanWarpCtrl::DTI("cpHumanWarpCtrl", &::cpComponent::DTI, 128ul, 0u, 0u);
-
-MtObject* cpHumanWarpCtrl::MyDTI::newInstance() const {
-    return new (16u) cpHumanWarpCtrl;
+const MtDTI& cpHumanWarpCtrl::getDTI() const {
+    return cpHumanWarpCtrl::DTI;
 }
 

@@ -34,3 +34,18 @@ namespace nStageSetUtility {
     MtString getLastTokenOfResPath(MT_CTSTR resPath, MT_CHAR delimiter);
 
 }  // namespace nStageSetUtility
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtString.h"
+
+inline MtString nStageSetUtility::getStageFolderEtcPath(u32 stageNo, nStageSetUtility::PATH_FLAG pathFlags) {
+    MtString stageFolderEtcPath;
+    stageFolderEtcPath.format("%s\\etc", getStageFolderPath(stageNo, pathFlags).ptr());
+    return stageFolderEtcPath;
+}
+
+inline MtString nStageSetUtility::getStageFolderPath(u32 stageNo, nStageSetUtility::PATH_FLAG pathFlags) {
+    MtString stageFolderShortPath;
+    stageFolderShortPath.format("scr\\st%04d", stageNo);
+    return stageFolderShortPath;
+}

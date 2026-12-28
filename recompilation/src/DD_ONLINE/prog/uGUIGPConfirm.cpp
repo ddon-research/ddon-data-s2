@@ -34,30 +34,23 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIGPConfirm::getDTI() const {
-    return uGUIGPConfirm::DTI;
+inline uGUIGPConfirm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGPConfirm::MyDTI uGUIGPConfirm::DTI("uGUIGPConfirm", &::uGUIBase::DTI, 3408ul, 0u, 0u);
+
+MtObject* uGUIGPConfirm::MyDTI::newInstance() const {
+    return new (16u) uGUIGPConfirm;
 }
 
 void* uGUIGPConfirm::operator new(size_t sz, u32 align) {
     return uGUIGPConfirm::getAllocator()->memAlloc(sz, align, uGUIGPConfirm::DTI.getID());
 }
 
-void uGUIGPConfirm::setItemInfo(MT_CTSTR pCategoryName, MT_CTSTR pItemName, u32 Price, u32 IconId, u32 LineupId) {
-    setMsgAnalyzerWork(0u, pCategoryName);
-    setMsgAnalyzerWork(1u, pItemName);
-    setMsgAnalyzerWork(2u, static_cast<s32>(Price));
-    mPrice = Price;
-    mIconId = IconId;
-    mLineupId = LineupId;
-    mType = 0;
-}
-
-void uGUIGPConfirm::setGoldStoneInfo(u32 GoldStoneNum, u32 Price) {
-    setMsgAnalyzerWork(0u, static_cast<s32>(GoldStoneNum));
-    setMsgAnalyzerWork(1u, static_cast<s32>(Price));
-    mPrice = GoldStoneNum;
-    mIconId = 0;
-    mType = 1;
+uGUIGPConfirm::uGUIGPConfirm() : uGUIBase(1u, false), mpGUIRes(nullptr), mpGMDRes(nullptr), mpCtrl(nullptr), mIsPushOK(false), mType(TYPE_ITEM), mBrowserOfs(0.0f, 0.0f, 0.0f), mIsInitBrowser(false), mpOrgTex(nullptr), mIsUsingBrowser(false), mpBrowserArea(nullptr) {
+    setEndType(ENDTYPE_EXIT);
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setArcTag(rArchiveListArray::convTagId("uGUIGPConfirm"), 0u, false);
+    setPS4ShareNG(true);
 }
 
 uGUIGPConfirm::~uGUIGPConfirm() {
@@ -104,60 +97,22 @@ void uGUIGPConfirm::setup() {
     static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 9u);
 }
 
+__attribute__((weak)) void uGUIGPConfirm::initConfirm() {
+    DDON_STUB("uGUIGPConfirm::initConfirm")
+    /* stub */
+}
+
 void uGUIGPConfirm::kill() {
-    this->uGUIBase::kill();
-    if (mIsUsingBrowser) {
-        mIsUsingBrowser = false;
-        if (mpOrgTex != nullptr) {
-            mBrowserArea.replaceTex(mpOrgTex, false);
-            static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
-            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
-            if ((t0 & 18439u) == 18434) {
-                callbackChangeVisibleTrueToFalse();
-            }
-            if (mBrowserArea.mpObjTex != nullptr) {
-                mBrowserArea.mpObjTex->setVisible(false);
-            }
-            if (mpGUIRes != nullptr) {
-                mpGUIRes->release();
-                mpGUIRes = nullptr;
-            }
-            if (mpGMDRes != nullptr) {
-                mpGMDRes->release();
-                mpGMDRes = nullptr;
-            }
-        } else {
-            static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
-            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
-            if ((t0 & 18439u) == 18434) {
-                callbackChangeVisibleTrueToFalse();
-            }
-            if (mBrowserArea.mpObjTex != nullptr) {
-                mBrowserArea.mpObjTex->setVisible(false);
-            }
-            if (mpGUIRes != nullptr) {
-                mpGUIRes->release();
-                mpGUIRes = nullptr;
-            }
-            if (mpGMDRes != nullptr) {
-                mpGMDRes->release();
-                mpGMDRes = nullptr;
-            }
-        }
-    } else {
-        if (mBrowserArea.mpObjTex != nullptr) {
-            mBrowserArea.mpObjTex->setVisible(false);
-        }
-        if (mpGUIRes != nullptr) {
-            mpGUIRes->release();
-            mpGUIRes = nullptr;
-        }
-        if (mpGMDRes != nullptr) {
-            mpGMDRes->release();
-            mpGMDRes = nullptr;
-        }
+    uGUIBase::kill();
+    endBrowser();
+    mBrowserArea.setVisible(false);
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
     }
 }
 
@@ -521,9 +476,14 @@ void uGUIGPConfirm::updateWait() {
     (&mButtonNG)->update();
 }
 
-__attribute__((weak)) void uGUIGPConfirm::initConfirm() {
-    DDON_STUB("uGUIGPConfirm::initConfirm")
-    /* stub */
+void uGUIGPConfirm::updateBrowserPointer() {
+    if (mpBrowserArea == nullptr) {
+        return;
+    }
+    f32 scale = cGUIUtility::getScaleForDefaultResolution(1.0f);
+    MtVector2 pos = getObjectScreenPos(mpBrowserArea, mBrowserOfs * scale);
+    pos.y += 20.0f;
+    setPointerPosReq(pos);
 }
 
 u32 uGUIGPConfirm::evCtrlCancel(cControl::Message* pMsg) {
@@ -603,22 +563,25 @@ u32 uGUIGPConfirm::evCtrlMouseClick(cControl::Message* pMsg) {
     return 0;
 }
 
-void uGUIGPConfirm::updateBrowserPointer() {
-    if (mpBrowserArea == nullptr) {
-        return;
-    }
-    f32 scale = cGUIUtility::getScaleForDefaultResolution(1.0f);
-    MtVector2 pos = getObjectScreenPos(mpBrowserArea, mBrowserOfs * scale);
-    pos.y += 20.0f;
-    setPointerPosReq(pos);
+void uGUIGPConfirm::setItemInfo(MT_CTSTR pCategoryName, MT_CTSTR pItemName, u32 Price, u32 IconId, u32 LineupId) {
+    setMsgAnalyzerWork(0u, pCategoryName);
+    setMsgAnalyzerWork(1u, pItemName);
+    setMsgAnalyzerWork(2u, static_cast<s32>(Price));
+    mPrice = Price;
+    mIconId = IconId;
+    mLineupId = LineupId;
+    mType = 0;
 }
 
-inline uGUIGPConfirm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIGPConfirm::setGoldStoneInfo(u32 GoldStoneNum, u32 Price) {
+    setMsgAnalyzerWork(0u, static_cast<s32>(GoldStoneNum));
+    setMsgAnalyzerWork(1u, static_cast<s32>(Price));
+    mPrice = GoldStoneNum;
+    mIconId = 0;
+    mType = 1;
+}
 
-uGUIGPConfirm::MyDTI uGUIGPConfirm::DTI("uGUIGPConfirm", &::uGUIBase::DTI, 3408ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIGPConfirm::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPConfirm::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uGUIGPConfirm::getDTI() const {
+    return uGUIGPConfirm::DTI;
 }
 

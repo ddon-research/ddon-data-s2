@@ -230,8 +230,68 @@ inline void uShlKeepOwnerLog::clearRequestTrace() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline const MtVector3& cShlLogNode::getPos() const {
+    return mPos;
+}
+
 inline void* cShlLogNode::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlLogNode::DTI)->memAlloc(sz, align, ::cShlLogNode::DTI.::MtDTI::getID());
+}
+
+inline void cShlLogNode::setOwnerUnit(uDDOModel* pModel, uShlKeepOwnerLog* pOwnerShl) {
+    mpModel = pModel;
+    mpOwnerShl = pOwnerShl;
+}
+
+inline void uShlKeepOwnerLog::checkLogExecute() {
+    bool isTraceExecute = false;
+    if (mIsKeepLogReqest) {
+        if (isLogAble()) {
+            isTraceExecute = true;
+        }
+    }
+    if (isTraceExecute) {
+        addLogNode();
+        resetLogParam();
+    }
+    clearRequestTrace();
+}
+
+inline bool uShlKeepOwnerLog::checkLogWait() {
+    bool isTraceWait = false;
+    if (isWaitAttrOn(1)) {
+        u64 ownerOST = mpOwner->getObjStatus();
+        u64 checkOST = getShlParam()->mWaitObjStatus;
+        if ((ownerOST & checkOST) != 0) {
+            isTraceWait = true;
+        }
+    }
+    return isTraceWait;
+}
+
+inline void uShlKeepOwnerLog::eraseTopNode() {
+    if (mLogNodeArray.length() != 0) {
+        mLogNodeArray.erase(0);
+    }
+}
+
+inline bool uShlKeepOwnerLog::isExecuteAttrOn(u32 attr) {
+    u32 exeAttr = getShlParam()->mExecuteAttrFlag;
+    return (exeAttr & attr) != 0;
+}
+
+inline bool uShlKeepOwnerLog::isLogAble() {
+    return !checkLogWait();
+}
+
+inline bool uShlKeepOwnerLog::isLogOptionOn(u32 option) {
+    u32 LogOption = getShlParam()->mLogOptionFlag;
+    return (LogOption & option) != 0;
+}
+
+inline bool uShlKeepOwnerLog::isWaitAttrOn(u32 attr) {
+    u32 waitAttr = getShlParam()->mWaitAttrFlag;
+    return (waitAttr & attr) != 0;
 }
 
 inline void uShlKeepOwnerLog::resetLogParam() {
@@ -244,6 +304,22 @@ inline void uShlKeepOwnerLog::resetLogParam() {
     }
     mKeepLogTimer = pParam->mExeLogTime;
     mKeepLogPosLast = mpOwner->mPos;
+}
+
+inline void uShlKeepOwnerLog::updateLog() {
+    if (isExecuteAttrOn(1)) {
+        mKeepLogTimer -= mpOwner->getDeltaTime();
+        if (mKeepLogTimer < 0.0f) {
+            requestTrace();
+        }
+    }
+    if (isExecuteAttrOn(2)) {
+        f32 moveDis = (mpOwner->mPos - mKeepLogPosLast).length();
+        f32 traceDis = getShlParam()->mExeLogDistance;
+        if (moveDis > traceDis) {
+            requestTrace();
+        }
+    }
 }
 
 inline void cShlLogNode::operator delete(void* p_addr) {

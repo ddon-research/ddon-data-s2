@@ -30,6 +30,7 @@ class MtVector4;
 class cDraw;
 namespace nDraw { class VertexBuffer; }
 class rTexture;
+class uGrass;
 
 // Declarations
 class rGrass;
@@ -47,6 +48,7 @@ using u8 = unsigned char;
 
 class rGrass : public cResource
 {
+    friend class uGrass;
 public:
     enum GRASSTYPE
     {
@@ -169,6 +171,7 @@ public:
 public:
     class cSetting : public MtObject
     {
+        friend class uGrass;
     public:
         class MyDTI;
         struct CBGrassChain;
@@ -434,6 +437,14 @@ inline rGrass::cChainGrass::cChainGrass() : mDirection(0.32f, 0.95f, 0.08f) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline u32 rGrass::getGrassType() const {
+    return mGrassType;
+}
+
+inline rGrass::cSetting* rGrass::getSettingList() {
+    return this->mSettingList;
+}
+
 inline f32 rGrass::cChainGrass::getTheta() {
     // unproven
     return mTheta;
@@ -442,6 +453,18 @@ inline f32 rGrass::cChainGrass::getTheta() {
 inline MtVector3 rGrass::cChainGrass::getVelocity() {
     // unproven
     return mDirection * mPower;
+}
+
+inline f32 rGrass::cSetting::getCurveBeginValue() const {
+    return this->mCurveBeginValue;
+}
+
+inline f32 rGrass::cSetting::getCurveEndValue() const {
+    return this->mCurveEndValue;
+}
+
+inline MtVector4* rGrass::cSetting::getGlobalWindParam() {
+    return &this->mGlobalWindParam;
 }
 
 inline void rGrass::operator delete(void* p_addr) {

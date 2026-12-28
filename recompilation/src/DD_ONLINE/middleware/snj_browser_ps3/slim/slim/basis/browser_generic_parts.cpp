@@ -42,61 +42,36 @@ using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool TBrowserButtonWnd_WBP(TWnd self, TEvent* in_event) __asm__("TBrowserButtonWnd_WBP");
-static __attribute__((used)) slim_bool TBrowserButtonWnd_WBP(TWnd self, TEvent* in_event) {
-    DDON_STUB("TBrowserButtonWnd_WBP")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool TAlignedButtonWnd_WBP(TWnd self, TEvent* in_event) __asm__("TAlignedButtonWnd_WBP");
-static __attribute__((used)) slim_bool TAlignedButtonWnd_WBP(TWnd self, TEvent* in_event) {
-    DDON_STUB("TAlignedButtonWnd_WBP")
-    return {};
-}
-
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_opaque = slim_opaque_*;
 static void TAlignedButtonWnd_ProgressUpdateTimer(TWnd self, slim_opaque in_arg) __asm__("TAlignedButtonWnd_ProgressUpdateTimer");
-static __attribute__((used)) void TAlignedButtonWnd_ProgressUpdateTimer(TWnd self, slim_opaque in_arg) {
-    DDON_STUB("TAlignedButtonWnd_ProgressUpdateTimer")
-    /* stub */
-}
-
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_opaque = slim_opaque_*;
 static void TAlignedButtonWnd_ProgressValidateCheckTimer(TWnd self, slim_opaque in_arg) __asm__("TAlignedButtonWnd_ProgressValidateCheckTimer");
-static __attribute__((used)) void TAlignedButtonWnd_ProgressValidateCheckTimer(TWnd self, slim_opaque in_arg) {
-    DDON_STUB("TAlignedButtonWnd_ProgressValidateCheckTimer")
-    /* stub */
-}
-
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_opaque = slim_opaque_*;
 static void TAlignedButtonWnd_CloseTimer(TWnd self, slim_opaque in_arg) __asm__("TAlignedButtonWnd_CloseTimer");
-static __attribute__((used)) void TAlignedButtonWnd_CloseTimer(TWnd self, slim_opaque in_arg) {
-    DDON_STUB("TAlignedButtonWnd_CloseTimer")
-    /* stub */
-}
-
 using TEvent = TEvent_;
 using TGraphics = TGraphics_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool TAlignedButtonWnd_HandlePaint(TWnd self, TGraphics* in_g, TEvent* in_event) __asm__("TAlignedButtonWnd_HandlePaint");
-static __attribute__((used)) slim_bool TAlignedButtonWnd_HandlePaint(TWnd self, TGraphics* in_g, TEvent* in_event) {
-    DDON_STUB("TAlignedButtonWnd_HandlePaint")
+__attribute__((weak)) slim_bool TBrowserButtonWnd_Initialize(TWnd self) {
+    DDON_STUB("TBrowserButtonWnd_Initialize")
     return {};
 }
 
-__attribute__((weak)) slim_bool TBrowserButtonWnd_Initialize(TWnd self) {
-    DDON_STUB("TBrowserButtonWnd_Initialize")
+static __attribute__((used)) slim_bool TBrowserButtonWnd_WBP(TWnd self, TEvent* in_event) {
+    DDON_STUB("TBrowserButtonWnd_WBP")
     return {};
 }
 
@@ -115,6 +90,11 @@ __attribute__((weak)) slim_bool TAlignedButtonWnd_Initialize(TWnd self, slim_int
     return {};
 }
 
+static __attribute__((used)) slim_bool TAlignedButtonWnd_WBP(TWnd self, TEvent* in_event) {
+    DDON_STUB("TAlignedButtonWnd_WBP")
+    return {};
+}
+
 __attribute__((weak)) void TAlignedButtonWnd_SetProgressMode(TWnd self, slim_bool in_progress) {
     DDON_STUB("TAlignedButtonWnd_SetProgressMode")
     /* stub */
@@ -125,8 +105,28 @@ __attribute__((weak)) void TAlignedButtonWnd_SetProgressPercent(TWnd self, slim_
     /* stub */
 }
 
+static __attribute__((used)) void TAlignedButtonWnd_ProgressUpdateTimer(TWnd self, slim_opaque in_arg) {
+    DDON_STUB("TAlignedButtonWnd_ProgressUpdateTimer")
+    /* stub */
+}
+
+static __attribute__((used)) void TAlignedButtonWnd_ProgressValidateCheckTimer(TWnd self, slim_opaque in_arg) {
+    DDON_STUB("TAlignedButtonWnd_ProgressValidateCheckTimer")
+    /* stub */
+}
+
 __attribute__((weak)) void TAlignedButtonWnd_Finalize(TWnd self) {
     DDON_STUB("TAlignedButtonWnd_Finalize")
     /* stub */
+}
+
+static __attribute__((used)) void TAlignedButtonWnd_CloseTimer(TWnd self, slim_opaque in_arg) {
+    DDON_STUB("TAlignedButtonWnd_CloseTimer")
+    /* stub */
+}
+
+static __attribute__((used)) slim_bool TAlignedButtonWnd_HandlePaint(TWnd self, TGraphics* in_g, TEvent* in_event) {
+    DDON_STUB("TAlignedButtonWnd_HandlePaint")
+    return {};
 }
 

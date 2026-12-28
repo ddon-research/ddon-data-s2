@@ -13,8 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTbl2ItemIconId::getDTI() const {
-    return cTbl2ItemIconId::DTI;
+inline cTbl2ItemIconId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTbl2ItemIconId::MyDTI cTbl2ItemIconId::DTI("cTbl2ItemIconId", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rTbl2ItemIconId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTbl2ItemIconId::MyDTI rTbl2ItemIconId::DTI("rTbl2ItemIconId", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cTbl2ItemIconId::MyDTI::newInstance() const {
+    return new (16u) cTbl2ItemIconId;
 }
 
 void cTbl2ItemIconId::createProperty(MtPropertyList& s) {
@@ -22,21 +30,24 @@ void cTbl2ItemIconId::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
 }
 
-inline cTbl2ItemIconId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool rTbl2ItemIconId::loadData(MtDataReader& in, cTbl2ItemIconId* pData) {
+    MT_CHAR str[64] = {0};
+    in.readString(str, 63);
+    pData->mName = str;
+    pData->mId = in.readU32();
+    return true;
+}
 
-cTbl2ItemIconId::MyDTI cTbl2ItemIconId::DTI("cTbl2ItemIconId", &::MtObject::DTI, 24ul, 0u, 0u);
+MtObject* rTbl2ItemIconId::MyDTI::newInstance() const {
+    return new (16u) rTbl2ItemIconId;
+}
 
-MtObject* cTbl2ItemIconId::MyDTI::newInstance() const {
-    return new (16u) cTbl2ItemIconId;
+const MtDTI& cTbl2ItemIconId::getDTI() const {
+    return cTbl2ItemIconId::DTI;
 }
 
 const MtDTI& rTbl2ItemIconId::getDTI() const {
     return rTbl2ItemIconId::DTI;
-}
-
-__attribute__((weak)) bool rTbl2ItemIconId::loadData(MtDataReader& in, cTbl2ItemIconId* pData) {
-    DDON_STUB("rTbl2ItemIconId::loadData")
-    return {};
 }
 
 MT_CTSTR rTbl2ItemIconId::getExt() const {
@@ -45,14 +56,6 @@ MT_CTSTR rTbl2ItemIconId::getExt() const {
 
 u32 rTbl2ItemIconId::getDataVersion() const {
     return 256;
-}
-
-inline rTbl2ItemIconId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTbl2ItemIconId::MyDTI rTbl2ItemIconId::DTI("rTbl2ItemIconId", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rTbl2ItemIconId::MyDTI::newInstance() const {
-    return new (16u) rTbl2ItemIconId;
 }
 
 template cTbl2ItemIconId* rTbl2<cTbl2ItemIconId>::getData(unsigned int);

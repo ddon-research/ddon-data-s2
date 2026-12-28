@@ -9,20 +9,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cMotionParam::getDTI() const {
-    return cMotionParam::DTI;
-}
-
 inline cMotionParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cMotionParam::MyDTI cMotionParam::DTI("cMotionParam", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rMotionParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMotionParam::MyDTI rMotionParam::DTI("rMotionParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cMotionParam::MyDTI::newInstance() const {
     return new (16u) cMotionParam;
 }
 
-const MtDTI& rMotionParam::getDTI() const {
-    return rMotionParam::DTI;
+MtObject* rMotionParam::MyDTI::newInstance() const {
+    return new (16u) rMotionParam;
 }
 
 bool rMotionParam::loadData(MtDataReader& r, cMotionParam* pData) {
@@ -33,6 +33,10 @@ bool rMotionParam::loadData(MtDataReader& r, cMotionParam* pData) {
     return true;
 }
 
+const MtDTI& rMotionParam::getDTI() const {
+    return rMotionParam::DTI;
+}
+
 MT_CTSTR rMotionParam::getExt() const {
     return "motparam";
 }
@@ -41,12 +45,8 @@ u32 rMotionParam::getDataVersion() const {
     return 21;
 }
 
-inline rMotionParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMotionParam::MyDTI rMotionParam::DTI("rMotionParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rMotionParam::MyDTI::newInstance() const {
-    return new (16u) rMotionParam;
+const MtDTI& cMotionParam::getDTI() const {
+    return cMotionParam::DTI;
 }
 
 template cMotionParam* rTbl2<cMotionParam>::getData(unsigned int);

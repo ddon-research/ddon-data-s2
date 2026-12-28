@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEffectUnitGenerator::getDTI() const {
-    return cEffectUnitGenerator::DTI;
+inline cEffectUnitGenerator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEffectUnitGenerator::MyDTI cEffectUnitGenerator::DTI("cEffectUnitGenerator", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cEffectUnitGenerator::MyDTI::newInstance() const {
+    return new (16u) cEffectUnitGenerator;
 }
 
 void* cEffectUnitGenerator::operator new(size_t sz, u32 align) {
@@ -56,10 +60,6 @@ bool cEffectUnitGenerator::constructParam(uEffect* pOwner, u32 ListNo, u32 Manag
     return true;
 }
 
-bool cEffectUnitGenerator::setParticleBuff(u8* pBuff) {
-    return true;
-}
-
 void cEffectUnitGenerator::finish(bool Mode) {
     cParticleManager::finish(Mode);
     const u32 t0 = mGeneratorOptionFlag;
@@ -72,10 +72,6 @@ void cEffectUnitGenerator::finish(bool Mode) {
         mStatus |= 0x80000000;
         mRno = 5;
     }
-}
-
-u32 cEffectUnitGenerator::getParticleNum() const {
-    return 0;
 }
 
 bool cEffectUnitGenerator::move() {
@@ -159,11 +155,15 @@ void cEffectUnitGenerator::moveChildUnitParticle(cParticle* pParticle, cParticle
     pParticle->mFlag = pParticle->mFlag | 1u;
 }
 
-inline cEffectUnitGenerator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cEffectUnitGenerator::getDTI() const {
+    return cEffectUnitGenerator::DTI;
+}
 
-cEffectUnitGenerator::MyDTI cEffectUnitGenerator::DTI("cEffectUnitGenerator", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+bool cEffectUnitGenerator::setParticleBuff(u8* pBuff) {
+    return true;
+}
 
-MtObject* cEffectUnitGenerator::MyDTI::newInstance() const {
-    return new (16u) cEffectUnitGenerator;
+u32 cEffectUnitGenerator::getParticleNum() const {
+    return 0;
 }
 

@@ -129,3 +129,20 @@ namespace sce {
         };
     }  // namespace Gnmx
 }  // namespace sce
+
+inline void sce::Gnmx::LightweightGfxContext::drawIndexAuto(uint32_t indexCount) {
+    // unproven
+    m_lwcue.preDraw();
+    m_dcb.drawIndexAuto(indexCount);
+}
+
+inline void sce::Gnmx::LightweightGfxContext::drawIndexOffset(uint32_t indexOffset, uint32_t indexCount) {
+    // unproven
+    m_lwcue.preDraw();
+    m_dcb.drawIndexOffset(indexOffset, indexCount);
+}
+
+inline void sce::Gnmx::LightweightGfxContext::setVertexBuffers(sce::Gnm::ShaderStage stage, uint32_t startSlot, uint32_t numSlots, const sce::Gnm::Buffer* buffers) {
+    // unproven
+    m_lwcue.setVertexBuffers(stage, startSlot, numSlots, buffers);
+}

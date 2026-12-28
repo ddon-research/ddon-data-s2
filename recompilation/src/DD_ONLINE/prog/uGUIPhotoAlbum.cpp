@@ -51,8 +51,8 @@ static const f32 cate_frame[2] = {
 };
 }
 
-const MtDTI& uGUIPhotoAlbum::getDTI() const {
-    return uGUIPhotoAlbum::DTI;
+MtObject* uGUIPhotoAlbum::MyDTI::newInstance() const {
+    return new (16u) uGUIPhotoAlbum;
 }
 
 void* uGUIPhotoAlbum::operator new(size_t sz, u32 align) {
@@ -115,6 +115,100 @@ __attribute__((weak)) void uGUIPhotoAlbum::setup() {
     /* stub */
 }
 
+u32 uGUIPhotoAlbum::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIPhotoAlbum::evCtrlDecide(cControl::Message* msg) {
+    const u32 select = getCtrlPos(mpVCtrl);
+    if (mFlowId == 3) {
+        if (select != 0) {
+            if (sScreenShot::getInstance()->isExistsScreenShot() && !mbSetupPhoto) {
+                msg->changeSE = 0;
+                return 0;
+            }
+        } else if (mMaxPage <= 0) {
+            return 0;
+        }
+        setInputEvent(66);
+    } else if (msg != nullptr) {
+        msg->changeSE = 0;
+    }
+    return 0;
+}
+
+u32 uGUIPhotoAlbum::evCtrlStart(cControl::Message* msg) {
+    setInputEvent(70u);
+    return 0;
+}
+
+u32 uGUIPhotoAlbum::evCtrlAdjustSideCursor(cControl::Message* msg) {
+    if (mFlowId != 7) {
+        if (mFlowId == 3) {
+            setInputEvent(69u);
+        }
+    } else {
+        setInputEvent(69u);
+    }
+    return 0;
+}
+
+u32 uGUIPhotoAlbum::evCtrlAdjustCursor(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+u32 uGUIPhotoAlbum::evCtrlMouse(cControl::Message* msg) {
+    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+        if (msg->mouse_hit_id <= 1) {
+            if (mpVCtrl != nullptr) {
+                if (msg != nullptr) {
+                    msg->changeSE = 4;
+                    if (mFlowId == 3) {
+                        if (mpVCtrl->mCurrentPos != 0) {
+                            if (sScreenShot::getInstance()->isExistsScreenShot()) {
+                                if (!mbSetupPhoto) {
+                                    msg->changeSE = 0;
+                                } else {
+                                    setInputEvent(66u);
+                                }
+                            } else {
+                                setInputEvent(66u);
+                            }
+                        } else {
+                            if (mMaxPage > 0) {
+                                setInputEvent(66u);
+                            }
+                        }
+                    } else {
+                        msg->changeSE = 0;
+                    }
+                } else {
+                    if (mFlowId == 3) {
+                        if (mpVCtrl->mCurrentPos != 0) {
+                            if (sScreenShot::getInstance()->isExistsScreenShot()) {
+                                if (!mbSetupPhoto) {
+                                    msg->changeSE = 0;
+                                } else {
+                                    setInputEvent(66u);
+                                }
+                            } else {
+                                setInputEvent(66u);
+                            }
+                        } else {
+                            if (mMaxPage > 0) {
+                                setInputEvent(66u);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 void uGUIPhotoAlbum::kill() {
     this->uGUIBase::kill();
     if (mAlbum.mpObjTexRefSamnail != nullptr) {
@@ -166,6 +260,37 @@ void uGUIPhotoAlbum::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPhotoAlbum::updateWait);
 }
 
+void uGUIPhotoAlbum::init() {
+    MtStringEx<128> tmp;
+    s32 saveMaxPage = 100;
+    mMaxPage = 1;
+    if (mpHCtrl != nullptr) {
+        mpHCtrl->resetItemNum(1, nullptr, 0);
+    }
+    setObjectMessage(mAlbum.mpObjMsgTitle00, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 5), 0, false);
+    setObjectMessage(mAlbum.mpObjMsgTitle01, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 4), 0, false);
+    setObjectMessage(mAlbum.mpObjMsgSaveTitle, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 3), 0, false);
+    setObjectMessage(mAlbum.mpObjMsgSaveSlash, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8), 0, false);
+    MtColor color;
+    color.rgba = mMaxPage == saveMaxPage ? 0xff1414aau : 0xff969696u;
+    setMsgAnalyzerWork(0, cGUIUtility::getNumberString<128>(tmp, mMaxPage));
+    setObjectMessageColor(mAlbum.mpObjMsgSaveNum, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 10), color, 0, false);
+    setMsgAnalyzerWork(0, cGUIUtility::getNumberString<128>(tmp, saveMaxPage));
+    setObjectMessage(mAlbum.mpObjMsgSaveMax, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 10), 0, false);
+    setObjectMessage(mAlbum.mpObjMsgHeadTitle, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 2), 0, false);
+    mAlbum.mNumPageBtn.setOwnerCtrl(mpHCtrl);
+    setObjectMessage(mFull.mpObjMsgTitle00, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 1), 0, false);
+    setObjectMessage(mFull.mpObjMsgTitle01, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 0), 0, false);
+    mFull.mNumPageBtn.setOwnerCtrl(mpHCtrl);
+    setSequenceId(mFull.mpInstAnmTitle, 0xf4240, false);
+    setObjectMessage(mCateList.mCate[0].mpObjMsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 6), 0, false);
+    mCateList.mCate[0].mpObjTex->setCurrentFrame(1.0f, true);
+    setObjectMessage(mCateList.mCate[1].mpObjMsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 12), 0, false);
+    mCateList.mCate[1].mpObjTex->setCurrentFrame(3.0f, true);
+    adjustCategory();
+    mbChangePhoto = true;
+}
+
 void uGUIPhotoAlbum::updateWait() {
     if (mFlowId == 7) {
         updateAlpha();
@@ -186,6 +311,35 @@ void uGUIPhotoAlbum::updateWait() {
         return;
     }
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPhotoAlbum::updateUpload);
+}
+
+void uGUIPhotoAlbum::updateAlpha() {
+    if (mIsDisp) {
+        mAlpha += 0.2f;
+        if (mAlpha > 1.0f) {
+            mAlpha = 1.0f;
+        }
+        mTimer += sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+        if (mTimer >= 5.0f) {
+            mIsDisp = false;
+        }
+    } else {
+        mAlpha += -0.2f;
+        if (mAlpha < 0.0f) {
+            mAlpha = 0.0f;
+        }
+    }
+    if (sPad::getInstance()->getOn(0u) != 0 || static_cast<sKeyboardExt*>(sKeyboard::getInstance())->isKbGetOn() || (static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isMouseMode() && static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.getPos() != static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.getPosOld())) {
+        mIsDisp = true;
+        mTimer = 0.0f;
+    }
+    mFull.mpInstNullLefttop->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
+    mFull.mpInstNullRightbottom->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
+}
+
+__attribute__((weak)) bool uGUIPhotoAlbum::changePhoto() {
+    DDON_STUB("uGUIPhotoAlbum::changePhoto")
+    return {};
 }
 
 void uGUIPhotoAlbum::updateUpload() {
@@ -324,21 +478,6 @@ void uGUIPhotoAlbum::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIPhotoAlbum::init() {
-    DDON_STUB("uGUIPhotoAlbum::init")
-    /* stub */
-}
-
-__attribute__((weak)) bool uGUIPhotoAlbum::changePhoto() {
-    DDON_STUB("uGUIPhotoAlbum::changePhoto")
-    return {};
-}
-
-__attribute__((weak)) void uGUIPhotoAlbum::updateAlpha() {
-    DDON_STUB("uGUIPhotoAlbum::updateAlpha")
-    /* stub */
-}
-
 void uGUIPhotoAlbum::evDecide() {
     const u32 select = getCtrlPos(mpVCtrl);
     if (mFlowId != 3) {
@@ -381,103 +520,20 @@ void uGUIPhotoAlbum::evDecide() {
     }
 }
 
-__attribute__((weak)) void uGUIPhotoAlbum::adjustCategory() {
-    DDON_STUB("uGUIPhotoAlbum::adjustCategory")
-    /* stub */
-}
-
-u32 uGUIPhotoAlbum::evCtrlDecide(cControl::Message* msg) {
+void uGUIPhotoAlbum::adjustCategory() {
     const u32 select = getCtrlPos(mpVCtrl);
     if (mFlowId == 3) {
-        if (select != 0) {
-            if (sScreenShot::getInstance()->isExistsScreenShot() && !mbSetupPhoto) {
-                msg->changeSE = 0;
-                return 0;
-            }
-        } else if (mMaxPage <= 0) {
-            return 0;
+        for (u32 i = 0; i < CATE_NUM; i++) {
+            setSequenceId(mCateList.mCate[i].mpInstAnm, 1u, false);
+            mCateList.mCate[i].mpObjTex->setCurrentFrame(cate_frame[i], true);
         }
-        setInputEvent(66);
-    } else if (msg != nullptr) {
-        msg->changeSE = 0;
-    }
-    return 0;
-}
-
-u32 uGUIPhotoAlbum::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIPhotoAlbum::evCtrlStart(cControl::Message* msg) {
-    setInputEvent(70u);
-    return 0;
-}
-
-u32 uGUIPhotoAlbum::evCtrlAdjustCursor(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-u32 uGUIPhotoAlbum::evCtrlAdjustSideCursor(cControl::Message* msg) {
-    if (mFlowId != 7) {
-        if (mFlowId == 3) {
-            setInputEvent(69u);
-        }
-    } else {
-        setInputEvent(69u);
-    }
-    return 0;
-}
-
-u32 uGUIPhotoAlbum::evCtrlMouse(cControl::Message* msg) {
-    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-        if (msg->mouse_hit_id <= 1) {
-            if (mpVCtrl != nullptr) {
-                if (msg != nullptr) {
-                    msg->changeSE = 4;
-                    if (mFlowId == 3) {
-                        if (mpVCtrl->mCurrentPos != 0) {
-                            if (sScreenShot::getInstance()->isExistsScreenShot()) {
-                                if (!mbSetupPhoto) {
-                                    msg->changeSE = 0;
-                                } else {
-                                    setInputEvent(66u);
-                                }
-                            } else {
-                                setInputEvent(66u);
-                            }
-                        } else {
-                            if (mMaxPage > 0) {
-                                setInputEvent(66u);
-                            }
-                        }
-                    } else {
-                        msg->changeSE = 0;
-                    }
-                } else {
-                    if (mFlowId == 3) {
-                        if (mpVCtrl->mCurrentPos != 0) {
-                            if (sScreenShot::getInstance()->isExistsScreenShot()) {
-                                if (!mbSetupPhoto) {
-                                    msg->changeSE = 0;
-                                } else {
-                                    setInputEvent(66u);
-                                }
-                            } else {
-                                setInputEvent(66u);
-                            }
-                        } else {
-                            if (mMaxPage > 0) {
-                                setInputEvent(66u);
-                            }
-                        }
-                    }
-                }
-            }
+        if (select < CATE_NUM) {
+            setSequenceId(mCateList.mCate[select].mpInstAnm, 5u, false);
+            mCateList.mCate[select].mpObjTex->setCurrentFrame(cate_frame[select], true);
+            mCateList.mCursor.setPosTargetY(cGUIUtility::getPosY(mCateList.mCate[select].mpInstNull) + mCateList.mCursorOffset.y, false);
+            mCateList.mCursor.setVisible(true);
         }
     }
-    return 0;
 }
 
 void uGUIPhotoAlbum::adjustScale() {
@@ -551,12 +607,16 @@ bool uGUIPhotoAlbum::isForceSamplerLinear(cGUIObject* pObj) const {
     }
 }
 
+const MtDTI& uGUIPhotoAlbum::getDTI() const {
+    return uGUIPhotoAlbum::DTI;
+}
+
 inline uGUIPhotoAlbum::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIPhotoAlbum::MyDTI uGUIPhotoAlbum::DTI("uGUIPhotoAlbum", &::uGUIsMenuBase::DTI, 3600ul, 0u, 0u);
 
-MtObject* uGUIPhotoAlbum::MyDTI::newInstance() const {
-    return new (16u) uGUIPhotoAlbum;
+namespace {
+static const MtFloat2 LIMIT_RESOLUTION(1920.0f, 1080.0f);
 }
 
 template MtTypedArray<uGUIPhotoAlbum::cItem>::~MtTypedArray();

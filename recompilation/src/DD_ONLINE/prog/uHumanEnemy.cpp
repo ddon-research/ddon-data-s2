@@ -101,8 +101,12 @@ using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 namespace nEnemy { extern const MT_CTSTR EM_RES_SEARCH_NAME[122]; }
 
-const MtDTI& uHumanEnemy::getDTI() const {
-    return uHumanEnemy::DTI;
+inline uHumanEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uHumanEnemy::MyDTI uHumanEnemy::DTI("uHumanEnemy", &::uHuman::DTI, 14320ul, 0u, 0u);
+
+MtObject* uHumanEnemy::MyDTI::newInstance() const {
+    return new (16u) uHumanEnemy;
 }
 
 uHumanEnemy::~uHumanEnemy() {
@@ -133,9 +137,16 @@ uHumanEnemy::~uHumanEnemy() {
     mprHmEmCRegion = nullptr;
 }
 
-__attribute__((weak)) void uHumanEnemy::setup() {
-    DDON_STUB("uHumanEnemy::setup")
-    /* stub */
+void uHumanEnemy::updateEfcHandle() {
+    this->uHuman::updateEfcHandle();
+    if (mpEmEffect == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEmEffect)) {
+        return;
+    }
+    mpEmEffect->mpOwner = nullptr;
+    mpEmEffect = nullptr;
 }
 
 void uHumanEnemy::kill() {
@@ -151,14 +162,9 @@ void uHumanEnemy::kill() {
     mpEmEffect = nullptr;
 }
 
-void uHumanEnemy::move() {
-    if (getPawnThinkPtr() != nullptr) {
-        getPawnThinkPtr()->setActive(isMaster());
-    }
-    if ((mEnemyID - 0x11030u) <= 5u) {
-        requestOutline(6u);
-    }
-    this->uCharacter::move();
+__attribute__((weak)) void uHumanEnemy::setup() {
+    DDON_STUB("uHumanEnemy::setup")
+    /* stub */
 }
 
 void uHumanEnemy::before() {
@@ -208,16 +214,9 @@ void uHumanEnemy::after() {
     cContextInterface::setTargetUid(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter, getPawnThinkPtr()->getThinkMgrTarget()->getUnitParam());
 }
 
-void uHumanEnemy::updateEfcHandle() {
-    this->uHuman::updateEfcHandle();
-    if (mpEmEffect == nullptr) {
-        return;
-    }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEmEffect)) {
-        return;
-    }
-    mpEmEffect->mpOwner = nullptr;
-    mpEmEffect = nullptr;
+__attribute__((weak)) void uHumanEnemy::setHumanEnemyParam() {
+    DDON_STUB("uHumanEnemy::setHumanEnemyParam")
+    /* stub */
 }
 
 void uHumanEnemy::setupBeforeContext(bool initSet) {
@@ -243,8 +242,59 @@ void uHumanEnemy::setupBeforeContext(bool initSet) {
     pErosionEnemy->setupBeforeContext(initSet);
 }
 
-void uHumanEnemy::draw(cDraw* pDraw) {
-    this->uHuman::draw(pDraw);
+void uHumanEnemy::move() {
+    if (getPawnThinkPtr() != nullptr) {
+        getPawnThinkPtr()->setActive(isMaster());
+    }
+    if ((mEnemyID - 0x11030u) <= 5u) {
+        requestOutline(6u);
+    }
+    this->uCharacter::move();
+}
+
+void uHumanEnemy::createComponent() {
+    cpAISensor* p_comp_sensor = new (16u) cpAISensor;
+    if (p_comp_sensor) {
+        p_comp_sensor->setParent(mComponentMgr.getRootComponent());
+        p_comp_sensor->setOwner(this);
+    }
+    
+    cpPawnThink* p_comp_think = new (16u) cpPawnThink;
+    if (p_comp_think) {
+        p_comp_think->setParent(mComponentMgr.getRootComponent());
+        p_comp_think->setOwner(this);
+        p_comp_think->setModeHumanEnemy(nullptr);
+    }
+    
+    cpPathFinding* p_comp_trace = new (16u) cpPathFinding;
+    if (p_comp_trace) {
+        p_comp_trace->setParent(mComponentMgr.getRootComponent());
+        p_comp_trace->setOwner(this);
+    }
+    
+    uHuman::createComponent();
+    
+    cpInput* p_input = static_cast<cpInput*>(mComponentMgr.getRootComponent()->find(cpInput::DTI, true, true));
+    if (p_input) {
+        p_input->mUsePad = false;
+    }
+    
+    cpLayout* p_layout = new (16u) cpLayout;
+    if (p_layout) {
+        p_layout->setParent(mComponentMgr.getRootComponent());
+        p_layout->setOwner(this);
+    }
+    
+    cpReturnTerritory* p_ret_terri = new (16u) cpReturnTerritory;
+    if (p_ret_terri) {
+        p_ret_terri->setParent(mComponentMgr.getRootComponent());
+        p_ret_terri->setOwner(this);
+    }
+}
+
+void uHumanEnemy::setupComponentPtr() {
+    this->uHuman::setupComponentPtr();
+    mpErosionEnemySmall = static_cast<cpErosionEnemySmall*>(mComponentMgr.getRootComponent()->find(cpErosionEnemySmall::DTI, true, true));
 }
 
 void uHumanEnemy::registResource(bool initSet, u32 tagId) {
@@ -472,10 +522,6 @@ void uHumanEnemy::setEnemyEnumID(nEnemy::ENEMY_ID id) {
     }
 }
 
-u32 uHumanEnemy::getEnemyID() const {
-    return mEnemyID;
-}
-
 nHuman::JOB_ENUM uHumanEnemy::getJobIDFromEmID(u32 emID) {
     switch (emID - 0x11000u) {
         case 0:
@@ -693,82 +739,12 @@ void uHumanEnemy::setThinkMode(u32 thinkMode) {
     mThinkMode = thinkMode;
 }
 
-cEvaluationName::cEvaluation* uHumanEnemy::getEvaluation() {
-    return (getPawnThinkPtr() == nullptr) ? static_cast<cEvaluationName::cEvaluation*>(nullptr) : (&getPawnThinkPtr()->mcEvaluation);
-}
-
-void uHumanEnemy::createComponent() {
-    cpAISensor* p_comp_sensor = new (16u) cpAISensor;
-    if (p_comp_sensor) {
-        p_comp_sensor->setParent(mComponentMgr.getRootComponent());
-        p_comp_sensor->setOwner(this);
+void uHumanEnemy::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
+    this->uHuman::makeDamageAttackInfo(pHitInfo);
+    if (pHitInfo == nullptr) {
+        return;
     }
-    
-    cpPawnThink* p_comp_think = new (16u) cpPawnThink;
-    if (p_comp_think) {
-        p_comp_think->setParent(mComponentMgr.getRootComponent());
-        p_comp_think->setOwner(this);
-        p_comp_think->setModeHumanEnemy(nullptr);
-    }
-    
-    cpPathFinding* p_comp_trace = new (16u) cpPathFinding;
-    if (p_comp_trace) {
-        p_comp_trace->setParent(mComponentMgr.getRootComponent());
-        p_comp_trace->setOwner(this);
-    }
-    
-    uHuman::createComponent();
-    
-    cpInput* p_input = static_cast<cpInput*>(mComponentMgr.getRootComponent()->find(cpInput::DTI, true, true));
-    if (p_input) {
-        p_input->mUsePad = false;
-    }
-    
-    cpLayout* p_layout = new (16u) cpLayout;
-    if (p_layout) {
-        p_layout->setParent(mComponentMgr.getRootComponent());
-        p_layout->setOwner(this);
-    }
-    
-    cpReturnTerritory* p_ret_terri = new (16u) cpReturnTerritory;
-    if (p_ret_terri) {
-        p_ret_terri->setParent(mComponentMgr.getRootComponent());
-        p_ret_terri->setOwner(this);
-    }
-}
-
-void uHumanEnemy::setupComponentPtr() {
-    this->uHuman::setupComponentPtr();
-    mpErosionEnemySmall = static_cast<cpErosionEnemySmall*>(mComponentMgr.getRootComponent()->find(cpErosionEnemySmall::DTI, true, true));
-}
-
-__attribute__((weak)) void uHumanEnemy::setHumanEnemyParam() {
-    DDON_STUB("uHumanEnemy::setHumanEnemyParam")
-    /* stub */
-}
-
-bool uHumanEnemy::checkCalc(const cAttackParam* pAtkParam) {
-    // Approximate from the ELF
-    if (pAtkParam->mAttackID == 5) {
-        sEnemyManager* t0 = sEnemyManager::getInstance();
-        if (!t0->isCategoryActive(nEnemy::EM_CATEGORY_ZOMBIE, getEnemyID())) {
-            sEnemyManager* t1 = sEnemyManager::getInstance();
-            if (!t1->isCategoryActive(nEnemy::EM_CATEGORY_GHOST, getEnemyID())) {
-                sEnemyManager* t2 = sEnemyManager::getInstance();
-                if (t2->isCategoryActive(nEnemy::EM_CATEGORY_SKELETON, getEnemyID())) {
-                    return false;
-                } else {
-                    return true;
-                }
-            } else {
-                return false;
-            }
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
+    pHitInfo->mCommonInfo.mpAttackParam->mHitSlowRate = 0.0f;
 }
 
 void uHumanEnemy::callbackAttack(cHitInfo* pHitInfo) {
@@ -848,14 +824,6 @@ void uHumanEnemy::callbackHealedAfter_make(cHitInfoAfter* pHitInfo) {
     this->uDDOModel::callbackHealedAfter_make(pHitInfo);
 }
 
-void uHumanEnemy::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
-    this->uHuman::makeDamageAttackInfo(pHitInfo);
-    if (pHitInfo == nullptr) {
-        return;
-    }
-    pHitInfo->mCommonInfo.mpAttackParam->mHitSlowRate = 0.0f;
-}
-
 void uHumanEnemy::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
     uHuman::makeOcdAttackInfo(pHitInfo);
     const cDmJobAdjParam* pParam = static_cast<sObjCollision*>(sObjCollision::getInstance())->getDmJobAdjParam(getJob());
@@ -893,11 +861,30 @@ u32 uHumanEnemy::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
     return !isReturnTerritoryFlag() ? t0 : (t0 & 0xFFFFFFFEu);
 }
 
-inline uHumanEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+cEvaluationName::cEvaluation* uHumanEnemy::getEvaluation() {
+    return (getPawnThinkPtr() == nullptr) ? static_cast<cEvaluationName::cEvaluation*>(nullptr) : (&getPawnThinkPtr()->mcEvaluation);
+}
 
-uHumanEnemy::MyDTI uHumanEnemy::DTI("uHumanEnemy", &::uHuman::DTI, 14320ul, 0u, 0u);
+bool uHumanEnemy::checkCalc(const cAttackParam* pAtkParam) {
+    if (pAtkParam->mAttackID == 5) {
+        if (!sEnemyManager::getInstance()->isCategoryActive(nEnemy::EM_CATEGORY_ZOMBIE, getEnemyID()) &&
+            !sEnemyManager::getInstance()->isCategoryActive(nEnemy::EM_CATEGORY_GHOST, getEnemyID()) &&
+            !sEnemyManager::getInstance()->isCategoryActive(nEnemy::EM_CATEGORY_SKELETON, getEnemyID())) {
+            return true;
+        }
+    }
+    return false;
+}
 
-MtObject* uHumanEnemy::MyDTI::newInstance() const {
-    return new (16u) uHumanEnemy;
+void uHumanEnemy::draw(cDraw* pDraw) {
+    this->uHuman::draw(pDraw);
+}
+
+const MtDTI& uHumanEnemy::getDTI() const {
+    return uHumanEnemy::DTI;
+}
+
+u32 uHumanEnemy::getEnemyID() const {
+    return mEnemyID;
 }
 

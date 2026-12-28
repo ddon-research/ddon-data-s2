@@ -28,70 +28,100 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamStick::getDTI() const {
-    return cShlParamStick::DTI;
-}
-
 inline void cShlParamStick::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamStick::DTI)->memFree(p_addr);
-}
-
-MtDTI& cShlParamStick::getShlDTI() const {
-    return uShlStick::DTI;
-}
-
-void cShlParamStick::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "stickOption", &stickOption, 0u, 0u);
-}
-
-void cShlParamStick::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamStick* pParam = static_cast<const cShlParamStick*>(pParamBase);
-    stickOption = pParam->stickOption;
-}
-
-MtObject* cShlParamStick::MyDTI::newInstance() const {
-    return new (16u) cShlParamStick;
-}
-
-const MtDTI& cShlParamStickCtrl::getDTI() const {
-    return cShlParamStickCtrl::DTI;
 }
 
 inline void cShlParamStickCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamStickCtrl::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamStickCtrl::getShlDTI() const {
-    return uShlStickCtrl::DTI;
+MtObject* uShlStickCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlStickCtrl;
 }
 
-void cShlParamStickCtrl::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "stickShlNo", &stickShlNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "isControl", &isControl, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "noConstShlNo", &noConstShlNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "isInheritStickInfo", &isInheritStickInfo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "isCallNotHitEndShl", &isCallNotHitEndShl, 0u, 0u);
-}
-
-void cShlParamStickCtrl::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamStickCtrl* pParam = static_cast<const cShlParamStickCtrl*>(pParamBase);
-    stickShlNo = pParam->stickShlNo;
-    isControl = pParam->isControl;
-    isInheritStickInfo = pParam->isInheritStickInfo;
-    noConstShlNo = pParam->noConstShlNo;
-    isCallNotHitEndShl = pParam->isCallNotHitEndShl;
+MtObject* uShlStick::MyDTI::newInstance() const {
+    return new (16u) uShlStick;
 }
 
 MtObject* cShlParamStickCtrl::MyDTI::newInstance() const {
     return new (16u) cShlParamStickCtrl;
 }
 
-const MtDTI& uShlStick::getDTI() const {
-    return uShlStick::DTI;
+MtObject* cShlParamStick::MyDTI::newInstance() const {
+    return new (16u) cShlParamStick;
+}
+
+void uShlStickCtrl::setup() {
+    this->uShlBase::setup();
+    if (static_cast<int>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 356)) > -1) {
+        if (mShotReqInfo.mLockOnIndex == -1) {
+            createNextShl(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 356), 0u, false);
+            requestKill();
+            mIsAlreadyKill = true;
+        }
+    }
+}
+
+void uShlStickCtrl::sync() {
+    if (getShlParam()->isInheritStickInfo && isMaster() && !mIsOnce && mpOwner != nullptr) {
+        mIsOnce = true;
+        cpShlShotCtrl::cShlShotReqInfo info;
+        info.mShotGroup = getShlParamGroup();
+        info.mShotIndex = getShlParam()->stickShlNo;
+        if (getShlParam()->isControl) {
+            info.addShotSts(cpShlShotCtrl::SHL_NET_STS_CONTROLER);
+        }
+        info.mDirection = mStickObjCtrl.mTgtQuat.getDirection();
+        uShlBase* pShl = mpOwner->getShlShotCtrlPtr()->requestShotShell(info, true);
+        if (pShl != nullptr) {
+            uShlStick* pStick = static_cast<uShlStick*>(pShl->cast(uShlStick::DTI));
+            if (pStick != nullptr) {
+                pStick->setSitckObjectData(mStickObjCtrl);
+            }
+            nShlBase::cShlStickContextInfo stickInfo;
+            if (getShlParam()->isControl) {
+                stickInfo.mIsStickCreateControl = true;
+                stickInfo.mStickShlUniqueId = pStick->getUnitParam();
+            }
+            stickInfo.mStickUniqueId = mStickObjCtrl.mTargetUID;
+            stickInfo.mStickJointNo = mStickObjCtrl.mJoint0;
+            stickInfo.mStickJointOffset = mStickObjCtrl.mOffset0;
+            stickInfo.mStickShlGroup = getShlParamGroup();
+            stickInfo.mStickShlIndex = getShlParam()->stickShlNo;
+            stickInfo.mStickDirection = mStickObjCtrl.mTgtQuat.getDirection();
+            if (sSetManager::getInstance()->getLayoutUnit(mStickObjCtrl.mTargetUID) != nullptr) {
+                mpOwner->getContextInterface().addShlStickInfo(&stickInfo);
+            }
+        }
+        requestKill();
+    }
+    uShlBase::sync();
+}
+
+void uShlStickCtrl::update() {
+    uShlBase::update();
+    if (getShlParam()->isCallNotHitEndShl && getShlParam()->isTimeDie) {
+        f32 dieFrame = getShlParam()->dieFrame + mExtendDieTime;
+        bool isTimeDieSkip = (getShlParam()->shlOption & cShlParamBase::SO_SLAVE_KILL_SYNC) != 0 && !isMaster();
+        if (!isTimeDieSkip && mTimer >= dieFrame * dieFrameRate) {
+            getContextInterface().setSlaveKillSyncSts(1);
+            if (getShlParam()->stickShlNo != 0) {
+                if (!mIsOnce) {
+                    createNextShl(getShlParam()->noConstShlNo, 0, false);
+                    requestKill();
+                    mIsAlreadyKill = true;
+                }
+            } else {
+                requestKill();
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void uShlStickCtrl::callbackAttackTest(cHitInfo* pHitInfo) {
+    DDON_STUB("uShlStickCtrl::callbackAttackTest")
+    /* stub */
 }
 
 void uShlStick::initSub() {
@@ -132,9 +162,10 @@ void uShlStick::updateSub() {
     updateStickAngle();
 }
 
-__attribute__((weak)) void uShlStick::updateStickPos() {
-    DDON_STUB("uShlStick::updateStickPos")
-    /* stub */
+void uShlStick::updateStickPos() {
+    MtMatrix worldmat = mStickObjCtrl.mpStickModel->getWorldMatrix(mStickObjCtrl.mJoint0);
+    MtVector3 targetPos = mStickObjCtrl.mOffset0.transformCoord(worldmat);
+    setPos(targetPos);
 }
 
 __attribute__((weak)) void uShlStick::updateStickAngle() {
@@ -142,73 +173,58 @@ __attribute__((weak)) void uShlStick::updateStickAngle() {
     /* stub */
 }
 
-MtObject* uShlStick::MyDTI::newInstance() const {
-    return new (16u) uShlStick;
+void cShlParamStick::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "stickOption", &stickOption, 0u, 0u);
+}
+
+void cShlParamStickCtrl::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "stickShlNo", &stickShlNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "isControl", &isControl, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "noConstShlNo", &noConstShlNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "isInheritStickInfo", &isInheritStickInfo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "isCallNotHitEndShl", &isCallNotHitEndShl, 0u, 0u);
 }
 
 const MtDTI& uShlStickCtrl::getDTI() const {
     return uShlStickCtrl::DTI;
 }
 
-void uShlStickCtrl::sync() {
-    if (getShlParam()->isInheritStickInfo && isMaster() && !mIsOnce && mpOwner != nullptr) {
-        mIsOnce = true;
-        cpShlShotCtrl::cShlShotReqInfo info;
-        info.mShotGroup = getShlParamGroup();
-        info.mShotIndex = getShlParam()->stickShlNo;
-        if (getShlParam()->isControl) {
-            info.addShotSts(cpShlShotCtrl::SHL_NET_STS_CONTROLER);
-        }
-        info.mDirection = mStickObjCtrl.mTgtQuat.getDirection();
-        uShlBase* pShl = mpOwner->getShlShotCtrlPtr()->requestShotShell(info, true);
-        if (pShl != nullptr) {
-            uShlStick* pStick = static_cast<uShlStick*>(pShl->cast(uShlStick::DTI));
-            if (pStick != nullptr) {
-                pStick->setSitckObjectData(mStickObjCtrl);
-            }
-            nShlBase::cShlStickContextInfo stickInfo;
-            if (getShlParam()->isControl) {
-                stickInfo.mIsStickCreateControl = true;
-                stickInfo.mStickShlUniqueId = pStick->getUnitParam();
-            }
-            stickInfo.mStickUniqueId = mStickObjCtrl.mTargetUID;
-            stickInfo.mStickJointNo = mStickObjCtrl.mJoint0;
-            stickInfo.mStickJointOffset = mStickObjCtrl.mOffset0;
-            stickInfo.mStickShlGroup = getShlParamGroup();
-            stickInfo.mStickShlIndex = getShlParam()->stickShlNo;
-            stickInfo.mStickDirection = mStickObjCtrl.mTgtQuat.getDirection();
-            if (sSetManager::getInstance()->getLayoutUnit(mStickObjCtrl.mTargetUID) != nullptr) {
-                mpOwner->getContextInterface().addShlStickInfo(&stickInfo);
-            }
-        }
-        requestKill();
-    }
-    uShlBase::sync();
+const MtDTI& uShlStick::getDTI() const {
+    return uShlStick::DTI;
 }
 
-void uShlStickCtrl::setup() {
-    this->uShlBase::setup();
-    if (static_cast<int>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 356)) > -1) {
-        if (mShotReqInfo.mLockOnIndex == -1) {
-            createNextShl(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 356), 0u, false);
-            requestKill();
-            mIsAlreadyKill = true;
-        }
-    }
+const MtDTI& cShlParamStick::getDTI() const {
+    return cShlParamStick::DTI;
 }
 
-__attribute__((weak)) void uShlStickCtrl::update() {
-    DDON_STUB("uShlStickCtrl::update")
-    /* stub */
+MtDTI& cShlParamStick::getShlDTI() const {
+    return uShlStick::DTI;
 }
 
-__attribute__((weak)) void uShlStickCtrl::callbackAttackTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlStickCtrl::callbackAttackTest")
-    /* stub */
+void cShlParamStick::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamStick* pParam = static_cast<const cShlParamStick*>(pParamBase);
+    stickOption = pParam->stickOption;
 }
 
-MtObject* uShlStickCtrl::MyDTI::newInstance() const {
-    return new (16u) uShlStickCtrl;
+const MtDTI& cShlParamStickCtrl::getDTI() const {
+    return cShlParamStickCtrl::DTI;
+}
+
+MtDTI& cShlParamStickCtrl::getShlDTI() const {
+    return uShlStickCtrl::DTI;
+}
+
+void cShlParamStickCtrl::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamStickCtrl* pParam = static_cast<const cShlParamStickCtrl*>(pParamBase);
+    stickShlNo = pParam->stickShlNo;
+    isControl = pParam->isControl;
+    isInheritStickInfo = pParam->isInheritStickInfo;
+    noConstShlNo = pParam->noConstShlNo;
+    isCallNotHitEndShl = pParam->isCallNotHitEndShl;
 }
 
 inline uShlStickCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

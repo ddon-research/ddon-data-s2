@@ -33,8 +33,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopPartyMember::getDTI() const {
-    return uGUIPopPartyMember::DTI;
+inline uGUIPopPartyMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopPartyMember::MyDTI uGUIPopPartyMember::DTI("uGUIPopPartyMember", &::uGUIsMenuBase::DTI, 4368ul, 0u, 0u);
+
+MtObject* uGUIPopPartyMember::MyDTI::newInstance() const {
+    return new (16u) uGUIPopPartyMember;
 }
 
 uGUIPopPartyMember::~uGUIPopPartyMember() {
@@ -92,66 +96,6 @@ void uGUIPopPartyMember::setup() {
     }
 }
 
-void uGUIPopPartyMember::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
-void uGUIPopPartyMember::move() {
-    this->uGUIsMenuBase::move();
-}
-
-s32 uGUIPopPartyMember::getSMenuCursorY() {
-    if (mpCtrlV != nullptr) {
-        return mpCtrlV->getCurrentPos();
-    } else {
-        return 0;
-    }
-}
-
-bool uGUIPopPartyMember::show() {
-    if (mIsSetup) {
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopPartyMember::updateInit);
-        return true;
-    } else {
-        return false;
-    }
-}
-
-void uGUIPopPartyMember::moveInput() {
-    if (mpCtrlV == nullptr) {
-        return;
-    }
-    mpCtrlV->execute();
-}
-
-void uGUIPopPartyMember::moveEvent() {
-}
-
-__attribute__((weak)) void uGUIPopPartyMember::updateInit() {
-    DDON_STUB("uGUIPopPartyMember::updateInit")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPopPartyMember::updateWait() {
-    DDON_STUB("uGUIPopPartyMember::updateWait")
-    /* stub */
-}
-
-u32 uGUIPopPartyMember::evCtrlDecide(cControl::Message* msg) {
-    setInputEvent(5u);
-    return 0;
-}
-
-u32 uGUIPopPartyMember::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(5u);
-    return 0;
-}
-
 void uGUIPopPartyMember::partyMemberSetup(uGUIPopPartyMember::PartyMember& partyMember, cGUIInstNull* pINST_Null_list, f32 offsetY) {
     cGUIInstNull* inst_null_list;
     if (pINST_Null_list != nullptr) {
@@ -193,22 +137,113 @@ void uGUIPopPartyMember::partyMemberSetup(uGUIPopPartyMember::PartyMember& party
     }
 }
 
-__attribute__((weak)) void uGUIPopPartyMember::partyMemberSetParam(uGUIPopPartyMember::PartyMember& partyMember, const CDataPartyMember& dataPartyMember) {
-    DDON_STUB("uGUIPopPartyMember::partyMemberSetParam")
-    /* stub */
+u32 uGUIPopPartyMember::evCtrlDecide(cControl::Message* msg) {
+    setInputEvent(5u);
+    return 0;
 }
 
-__attribute__((weak)) void uGUIPopPartyMember::partyMemberSetParam(uGUIPopPartyMember::PartyMember& partyMember, MT_CTSTR name, u32 onlineStatus, u32 jobId, u32 jobLv, bool isPawn) {
-    DDON_STUB("uGUIPopPartyMember::partyMemberSetParam")
-    /* stub */
+u32 uGUIPopPartyMember::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(5u);
+    return 0;
 }
 
-inline uGUIPopPartyMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIPopPartyMember::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
+}
 
-uGUIPopPartyMember::MyDTI uGUIPopPartyMember::DTI("uGUIPopPartyMember", &::uGUIsMenuBase::DTI, 4368ul, 0u, 0u);
+void uGUIPopPartyMember::move() {
+    this->uGUIsMenuBase::move();
+}
 
-MtObject* uGUIPopPartyMember::MyDTI::newInstance() const {
-    return new (16u) uGUIPopPartyMember;
+s32 uGUIPopPartyMember::getSMenuCursorY() {
+    if (mpCtrlV != nullptr) {
+        return mpCtrlV->getCurrentPos();
+    } else {
+        return 0;
+    }
+}
+
+bool uGUIPopPartyMember::show() {
+    if (mIsSetup) {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopPartyMember::updateInit);
+        return true;
+    } else {
+        return false;
+    }
+}
+
+void uGUIPopPartyMember::moveInput() {
+    if (mpCtrlV == nullptr) {
+        return;
+    }
+    mpCtrlV->execute();
+}
+
+void uGUIPopPartyMember::moveEvent() {
+}
+
+void uGUIPopPartyMember::updateInit() {
+    if (sMenu::getInstance()->mPartyManager.isMove()) {
+        cMenuPartyListMemberInfo *const party_list_member_info = &sMenu::getInstance()->mPartyListMemberInfo;
+        MtTypedArray<CDataPartyMember> *const party_members = party_list_member_info->mpMemberInfo;
+        if (party_members != nullptr) {
+            u32 valid_member_index = 0;
+            const u32 member_num = party_members->size();
+            for (u32 i = 0; i < member_num; i++) {
+                if (i <= 7) {
+                    CDataPartyMember *const data_party_member = (*party_members)[i];
+                    if (data_party_member != nullptr && data_party_member->m_ucJoinState == nParty::JOIN_STATE_ON) {
+                        partyMemberSetParam(mPartyMembers[valid_member_index], *data_party_member);
+                        valid_member_index++;
+                    }
+                }
+            }
+            for (u32 i = valid_member_index; i < 8; i++) {
+                cGUIUtility::setVisible(mPartyMembers[i].mpINST_Null_list, false);
+            }
+        }
+    }
+    cGUIUtility::setVisible(mData.mpINST_Null_all, true);
+    setNextFunc(&uGUIPopPartyMember::updateWait);
+}
+
+void uGUIPopPartyMember::partyMemberSetParam(uGUIPopPartyMember::PartyMember& partyMember, const CDataPartyMember& dataPartyMember) {
+    MtStringEx<64> str_char_name;
+    cGUIUtility::makeCharName(str_char_name, dataPartyMember.m_CharacterListElement.m_BaseInfo.m_CharacterName);
+    const CDataCharacterListElement& character_list_element = dataPartyMember.m_CharacterListElement;
+    const CJobBaseInfo job_base_info = character_list_element.m_CurrentJobInfo;
+    partyMemberSetParam(partyMember, str_char_name, character_list_element.m_ucOnlineStatus, job_base_info.m_ucJob, job_base_info.m_ucLv, dataPartyMember.m_bIsPawn);
+}
+
+void uGUIPopPartyMember::updateWait() {
+    mButton.update();
+    updatePointerPos();
+}
+
+void uGUIPopPartyMember::partyMemberSetParam(uGUIPopPartyMember::PartyMember& partyMember, MT_CTSTR name, u32 onlineStatus, u32 jobId, u32 jobLv, bool isPawn) {
+    if (isPawn) {
+        partyMember.mIconOnlineStatus.setCurrentFrame(uGUIBase::cReferenceUIIconOnlineStatus::FIXF_PAWN_NORMAL);
+    } else {
+        partyMember.mIconOnlineStatus.setOnlineStatus(onlineStatus);
+    }
+    partyMember.mIconJob.set(jobId);
+    if (partyMember.mpOBJ_msg_list_m_name != nullptr && name != nullptr) {
+        partyMember.mpOBJ_msg_list_m_name->setMessage(name);
+    }
+    if (partyMember.mpOBJ_msg_list_m_num != nullptr) {
+        MtStringEx<16> str_num;
+        str_num.format("%u", jobLv);
+        partyMember.mpOBJ_msg_list_m_num->setMessage(str_num, str_num.length());
+    }
+}
+
+const MtDTI& uGUIPopPartyMember::getDTI() const {
+    return uGUIPopPartyMember::DTI;
 }
 
 inline uGUIPopPartyMember::PartyMember::PartyMember() {

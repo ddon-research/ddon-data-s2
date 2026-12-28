@@ -12,6 +12,7 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class MtStream;
+class uScheduler;
 
 // Declarations
 class rScheduler;
@@ -30,6 +31,7 @@ using u8 = unsigned char;
 
 class rScheduler : public cResource
 {
+    friend class uScheduler;
 public:
     class MyDTI;
     struct HEADER;

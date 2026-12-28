@@ -18,11 +18,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uCnsLookAtEyeball::usage() {
+inline uCnsLookAtEyeball::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsLookAtEyeball::MyDTI uCnsLookAtEyeball::DTI("uCnsLookAtEyeball", &::uConstraint::DTI, 1072ul, 0u, 0u);
+
+MtObject* uCnsLookAtEyeball::MyDTI::newInstance() const {
+    return new (16u) uCnsLookAtEyeball;
 }
 
-const MtDTI& uCnsLookAtEyeball::getDTI() const {
-    return uCnsLookAtEyeball::DTI;
+void uCnsLookAtEyeball::usage() {
 }
 
 uCnsLookAtEyeball::uCnsLookAtEyeball() {
@@ -49,6 +53,33 @@ uCnsLookAtEyeball::uCnsLookAtEyeball() {
     mLEyeCns.setUpvector(uConstraint::X);
 }
 
+void uCnsLookAtEyeball::setTargetModel(uModel* pModel) {
+    mpTargetModel = pModel;
+    mREyeCns.setTargetModel(pModel);
+    mLEyeCns.setTargetModel(pModel);
+}
+
+void uCnsLookAtEyeball::setTargetWPos(const MtVector3& pos) {
+    MtVector3 wpos = pos;
+    if (mpTargetModel != nullptr) {
+        uModel::Joint* joint = mpTargetModel->getJointFromNo(mTargetJointNo);
+        if (joint != nullptr) {
+            wpos = MtVector4(wpos, 1.0f).transformPos(joint->mWmat.inverseFast());
+        } else {
+            wpos = MtVector4(wpos, 1.0f).transformPos(mpTargetModel->getWorldMatrix(-1).inverseFast());
+        }
+    }
+    mTargetPos = wpos;
+    mREyeCns.mTargetPos = mTargetPos;
+    mLEyeCns.mTargetPos = mREyeCns.mTargetPos;
+}
+
+void uCnsLookAtEyeball::setTargetJoint(u32 JntNo) {
+    mTargetJointNo = JntNo;
+    mREyeCns.setTargetJoint(JntNo);
+    mLEyeCns.setTargetJoint(JntNo);
+}
+
 uCnsLookAtEyeball::~uCnsLookAtEyeball() {
 }
 
@@ -67,39 +98,117 @@ void uCnsLookAtEyeball::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "LimitDown", reinterpret_cast<MT_MFUNC>(&::uCnsLookAtEyeball::getLimitDown), reinterpret_cast<MT_MFUNC>(&::uCnsLookAtEyeball::setLimitDown), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-MtUI* uCnsLookAtEyeball::createUI(MtProperty& prop) {
-    return this->uConstraint::createUI(prop);
+static auto ddon_emit_0x01b5e460 __attribute__((used)) = &uCnsLookAtEyeball::getREyeJntNo;
+
+void uCnsLookAtEyeball::setREyeJntNoForProperty(u32 JntNo) {
+    uModel* t0 = getModel();
+    if (!uConstraint::checkJointNo(t0, static_cast<s32>(JntNo))) {
+        return;
+    }
+    setConstraint(t0, static_cast<s32>(JntNo));
+    mREyeJointNo = JntNo;
+    mREyeCns.setJoint(JntNo);
+    mREyeLimit.setJointNo(JntNo);
 }
 
-void uCnsLookAtEyeball::draw(cDraw* pDraw) {
+static auto ddon_emit_0x01b5e4f0 __attribute__((used)) = &uCnsLookAtEyeball::getLEyeJntNo;
+
+void uCnsLookAtEyeball::setLEyeJntNoForProperty(u32 JntNo) {
+    uModel* t0 = getModel();
+    if (!uConstraint::checkJointNo(t0, static_cast<s32>(JntNo))) {
+        return;
+    }
+    setConstraint(t0, static_cast<s32>(JntNo));
+    mLEyeJointNo = JntNo;
+    mLEyeCns.setJoint(JntNo);
+    mLEyeLimit.setJointNo(JntNo);
 }
 
-void uCnsLookAtEyeball::setResource(cResource* pRes) {
-    if (pRes != nullptr) {
-        const MtDTI& t0 = pRes->getDTI();
-        MT_CTSTR v0_1 = rCnsLookAtEyeball::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                setCnsLookAtEyeballRes(static_cast<rCnsLookAtEyeball*>(pRes));
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
+uModel* uCnsLookAtEyeball::getTargetModel() {
+    return mpTargetModel;
+}
+
+static auto ddon_emit_0x01b5e580 __attribute__((used)) = &uCnsLookAtEyeball::getTargetJoint;
+
+MtVector3 uCnsLookAtEyeball::getTargetWPos() {
+    MtVector3 wpos = mTargetPos;
+    if (mpTargetModel != nullptr) {
+        uModel::Joint* joint = mpTargetModel->getJointFromNo(mTargetJointNo);
+        if (joint != nullptr) {
+            wpos = wpos.transform(joint->mWmat);
+        } else {
+            wpos = wpos.transform(mpTargetModel->getWorldMatrix(-1));
         }
+    }
+    return wpos;
+}
+
+f32 uCnsLookAtEyeball::getLimitInside() const {
+    return mRotLimitInside;
+}
+
+void uCnsLookAtEyeball::setLimitInside(f32 deg) {
+    if (deg > 180.0f) {
     } else {
-        if (mpResource != nullptr) {
-            mpResource->release();
-            mpResource = nullptr;
+        if (0.0f > deg) {
+        } else {
+            mRotLimitInside = deg;
         }
     }
 }
 
-cResource* uCnsLookAtEyeball::getResource() {
-    return mpResource;
+f32 uCnsLookAtEyeball::getLimitOutside() const {
+    return mRotLimitOutside;
+}
+
+void uCnsLookAtEyeball::setLimitOutside(f32 deg) {
+    if (deg > 180.0f) {
+    } else {
+        if (0.0f > deg) {
+        } else {
+            mRotLimitOutside = deg;
+        }
+    }
+}
+
+f32 uCnsLookAtEyeball::getLimitUp() const {
+    return mRotLimitUp;
+}
+
+void uCnsLookAtEyeball::setLimitUp(f32 deg) {
+    if (deg > 180.0f) {
+    } else {
+        if (0.0f > deg) {
+        } else {
+            mRotLimitUp = deg;
+        }
+    }
+}
+
+f32 uCnsLookAtEyeball::getLimitDown() const {
+    return mRotLimitDown;
+}
+
+void uCnsLookAtEyeball::setLimitDown(f32 deg) {
+    if (deg > 180.0f) {
+    } else {
+        if (0.0f > deg) {
+        } else {
+            mRotLimitDown = deg;
+        }
+    }
+}
+
+MtUI* uCnsLookAtEyeball::createUI(MtProperty& prop) {
+    return this->uConstraint::createUI(prop);
+}
+
+void uCnsLookAtEyeball::setModel(uModel* pmod) {
+    (&mREyeCns)->setModel(pmod);
+    (&mLEyeCns)->setModel(pmod);
+    (&mREyeLimit)->setModel(pmod);
+    (&mLEyeLimit)->setModel(pmod);
+    this->uConstraint::setModel(pmod);
 }
 
 void uCnsLookAtEyeball::move() {
@@ -119,69 +228,35 @@ void uCnsLookAtEyeball::move() {
     this->uConstraint::move();
 }
 
-void uCnsLookAtEyeball::adjust(uModel::Joint* pJnt, uModel* pModel) {
+void uCnsLookAtEyeball::updateLimit() {
+    MtVector3 rmin = mREyeLimit.getRotMin();
+    MtVector3 lmax = mLEyeLimit.getRotMax();
+    rmin.y = -mRotLimitInside;
+    lmax.y = mRotLimitInside;
+    mREyeLimit.setRotMin(rmin * mBlendWeight);
+    mLEyeLimit.setRotMax(lmax * mBlendWeight);
+    
+    MtVector3 rmax = mREyeLimit.getRotMax();
+    MtVector3 lmin = mLEyeLimit.getRotMin();
+    rmax.y = mRotLimitOutside;
+    lmin.y = -mRotLimitOutside;
+    mREyeLimit.setRotMax(rmax * mBlendWeight);
+    mLEyeLimit.setRotMin(lmin * mBlendWeight);
+    
+    rmin = mREyeLimit.getRotMin();
+    lmin = mLEyeLimit.getRotMin();
+    rmin.x = -mRotLimitUp;
+    lmin.x = -mRotLimitUp;
+    mREyeLimit.setRotMin(rmin * mBlendWeight);
+    mLEyeLimit.setRotMin(lmin * mBlendWeight);
+    
+    rmax = mREyeLimit.getRotMax();
+    lmax = mLEyeLimit.getRotMax();
+    rmax.x = mRotLimitDown;
+    lmax.x = mRotLimitDown;
+    mREyeLimit.setRotMax(rmax * mBlendWeight);
+    mLEyeLimit.setRotMax(lmax * mBlendWeight);
 }
-
-void uCnsLookAtEyeball::remove() {
-    uModel* pModel = getModel();
-    removeConstraint(pModel, static_cast<s32>(mREyeJointNo));
-    removeConstraint(pModel, static_cast<s32>(mLEyeJointNo));
-    mREyeCns.uCnsLookAt::remove();
-    mLEyeCns.uCnsLookAt::remove();
-    mREyeLimit.uCnsRotateLimit::remove();
-    mLEyeLimit.uCnsRotateLimit::remove();
-}
-
-__attribute__((weak)) void uCnsLookAtEyeball::update() {
-    DDON_STUB("uCnsLookAtEyeball::update")
-    /* stub */
-}
-
-void uCnsLookAtEyeball::setModel(uModel* pmod) {
-    (&mREyeCns)->setModel(pmod);
-    (&mLEyeCns)->setModel(pmod);
-    (&mREyeLimit)->setModel(pmod);
-    (&mLEyeLimit)->setModel(pmod);
-    this->uConstraint::setModel(pmod);
-}
-
-__attribute__((weak)) MtVector3 uCnsLookAtEyeball::getTargetWPos() {
-    DDON_STUB("uCnsLookAtEyeball::getTargetWPos")
-    __builtin_unreachable();
-}
-
-void uCnsLookAtEyeball::setTargetWPos(const MtVector3& pos) {
-    MtVector3 wpos = pos;
-    if (mpTargetModel != nullptr) {
-        uModel::Joint* joint = mpTargetModel->getJointFromNo(mTargetJointNo);
-        if (joint != nullptr) {
-            wpos = MtVector4(wpos, 1.0f).transformPos(joint->mWmat.inverseFast());
-        } else {
-            wpos = MtVector4(wpos, 1.0f).transformPos(mpTargetModel->getWorldMatrix(-1).inverseFast());
-        }
-    }
-    mTargetPos = wpos;
-    mREyeCns.mTargetPos = mTargetPos;
-    mLEyeCns.mTargetPos = mREyeCns.mTargetPos;
-}
-
-void uCnsLookAtEyeball::setTargetModel(uModel* pModel) {
-    mpTargetModel = pModel;
-    mREyeCns.setTargetModel(pModel);
-    mLEyeCns.setTargetModel(pModel);
-}
-
-uModel* uCnsLookAtEyeball::getTargetModel() {
-    return mpTargetModel;
-}
-
-void uCnsLookAtEyeball::setTargetJoint(u32 JntNo) {
-    mTargetJointNo = JntNo;
-    mREyeCns.setTargetJoint(JntNo);
-    mLEyeCns.setTargetJoint(JntNo);
-}
-
-static auto ddon_emit_0x01b5e580 __attribute__((used)) = &uCnsLookAtEyeball::getTargetJoint;
 
 void uCnsLookAtEyeball::setCnsLookAtEyeballRes(rCnsLookAtEyeball* pRes) {
     if (pRes != mpResource) {
@@ -256,123 +331,85 @@ void uCnsLookAtEyeball::setCnsLookAtEyeballRes(rCnsLookAtEyeball* pRes) {
     }
 }
 
-static auto ddon_emit_0x01b5e460 __attribute__((used)) = &uCnsLookAtEyeball::getREyeJntNo;
-
-static auto ddon_emit_0x01b5e4f0 __attribute__((used)) = &uCnsLookAtEyeball::getLEyeJntNo;
-
-f32 uCnsLookAtEyeball::getLimitInside() const {
-    return mRotLimitInside;
+void uCnsLookAtEyeball::remove() {
+    uModel* pModel = getModel();
+    removeConstraint(pModel, static_cast<s32>(mREyeJointNo));
+    removeConstraint(pModel, static_cast<s32>(mLEyeJointNo));
+    mREyeCns.uCnsLookAt::remove();
+    mLEyeCns.uCnsLookAt::remove();
+    mREyeLimit.uCnsRotateLimit::remove();
+    mLEyeLimit.uCnsRotateLimit::remove();
 }
 
-f32 uCnsLookAtEyeball::getLimitOutside() const {
-    return mRotLimitOutside;
+void uCnsLookAtEyeball::update() {
+    remove();
+    setREyeJntNo(mREyeJointNo);
+    setLEyeJntNo(mLEyeJointNo);
+    mREyeCns.update();
+    mLEyeCns.update();
+    mREyeLimit.update();
+    mLEyeLimit.update();
 }
 
-f32 uCnsLookAtEyeball::getLimitUp() const {
-    return mRotLimitUp;
+void uCnsLookAtEyeball::adjust(uModel::Joint* pJnt, uModel* pModel) {
 }
 
-f32 uCnsLookAtEyeball::getLimitDown() const {
-    return mRotLimitDown;
+void uCnsLookAtEyeball::draw(cDraw* pDraw) {
 }
 
-void uCnsLookAtEyeball::setLimitInside(f32 deg) {
-    if (deg > 180.0f) {
+void uCnsLookAtEyeball::setResource(cResource* pRes) {
+    if (pRes != nullptr) {
+        const MtDTI& t0 = pRes->getDTI();
+        MT_CTSTR v0_1 = rCnsLookAtEyeball::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                setCnsLookAtEyeballRes(static_cast<rCnsLookAtEyeball*>(pRes));
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
     } else {
-        if (0.0f > deg) {
-        } else {
-            mRotLimitInside = deg;
+        if (mpResource != nullptr) {
+            mpResource->release();
+            mpResource = nullptr;
         }
     }
 }
 
-void uCnsLookAtEyeball::setLimitOutside(f32 deg) {
-    if (deg > 180.0f) {
-    } else {
-        if (0.0f > deg) {
-        } else {
-            mRotLimitOutside = deg;
-        }
+cResource* uCnsLookAtEyeball::getResource() {
+    return mpResource;
+}
+
+const MtDTI& uCnsLookAtEyeball::getDTI() const {
+    return uCnsLookAtEyeball::DTI;
+}
+
+inline bool uCnsLookAtEyeball::setLEyeJntNo(u32 JntNo) {
+    uModel* pModel = getModel();
+    if (checkJointNo(pModel, JntNo)) {
+        setConstraint(pModel, JntNo);
+        mLEyeJointNo = JntNo;
+        mLEyeCns.setJoint(JntNo);
+        mLEyeLimit.setJointNo(JntNo);
+        return true;
     }
+    return false;
 }
 
-void uCnsLookAtEyeball::setLimitUp(f32 deg) {
-    if (deg > 180.0f) {
-    } else {
-        if (0.0f > deg) {
-        } else {
-            mRotLimitUp = deg;
-        }
+inline bool uCnsLookAtEyeball::setREyeJntNo(u32 JntNo) {
+    uModel* pModel = getModel();
+    if (checkJointNo(pModel, JntNo)) {
+        setConstraint(pModel, JntNo);
+        mREyeJointNo = JntNo;
+        mREyeCns.setJoint(JntNo);
+        mREyeLimit.setJointNo(JntNo);
+        return true;
     }
-}
-
-void uCnsLookAtEyeball::setLimitDown(f32 deg) {
-    if (deg > 180.0f) {
-    } else {
-        if (0.0f > deg) {
-        } else {
-            mRotLimitDown = deg;
-        }
-    }
-}
-
-void uCnsLookAtEyeball::updateLimit() {
-    MtVector3 rmin = mREyeLimit.getRotMin();
-    MtVector3 lmax = mLEyeLimit.getRotMax();
-    rmin.y = -mRotLimitInside;
-    lmax.y = mRotLimitInside;
-    mREyeLimit.setRotMin(rmin * mBlendWeight);
-    mLEyeLimit.setRotMax(lmax * mBlendWeight);
-    
-    MtVector3 rmax = mREyeLimit.getRotMax();
-    MtVector3 lmin = mLEyeLimit.getRotMin();
-    rmax.y = mRotLimitOutside;
-    lmin.y = -mRotLimitOutside;
-    mREyeLimit.setRotMax(rmax * mBlendWeight);
-    mLEyeLimit.setRotMin(lmin * mBlendWeight);
-    
-    rmin = mREyeLimit.getRotMin();
-    lmin = mLEyeLimit.getRotMin();
-    rmin.x = -mRotLimitUp;
-    lmin.x = -mRotLimitUp;
-    mREyeLimit.setRotMin(rmin * mBlendWeight);
-    mLEyeLimit.setRotMin(lmin * mBlendWeight);
-    
-    rmax = mREyeLimit.getRotMax();
-    lmax = mLEyeLimit.getRotMax();
-    rmax.x = mRotLimitDown;
-    lmax.x = mRotLimitDown;
-    mREyeLimit.setRotMax(rmax * mBlendWeight);
-    mLEyeLimit.setRotMax(lmax * mBlendWeight);
-}
-
-void uCnsLookAtEyeball::setREyeJntNoForProperty(u32 JntNo) {
-    uModel* t0 = getModel();
-    if (!uConstraint::checkJointNo(t0, static_cast<s32>(JntNo))) {
-        return;
-    }
-    setConstraint(t0, static_cast<s32>(JntNo));
-    mREyeJointNo = JntNo;
-    mREyeCns.setJoint(JntNo);
-    mREyeLimit.setJointNo(JntNo);
-}
-
-void uCnsLookAtEyeball::setLEyeJntNoForProperty(u32 JntNo) {
-    uModel* t0 = getModel();
-    if (!uConstraint::checkJointNo(t0, static_cast<s32>(JntNo))) {
-        return;
-    }
-    setConstraint(t0, static_cast<s32>(JntNo));
-    mLEyeJointNo = JntNo;
-    mLEyeCns.setJoint(JntNo);
-    mLEyeLimit.setJointNo(JntNo);
-}
-
-inline uCnsLookAtEyeball::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsLookAtEyeball::MyDTI uCnsLookAtEyeball::DTI("uCnsLookAtEyeball", &::uConstraint::DTI, 1072ul, 0u, 0u);
-
-MtObject* uCnsLookAtEyeball::MyDTI::newInstance() const {
-    return new (16u) uCnsLookAtEyeball;
+    return false;
 }
 

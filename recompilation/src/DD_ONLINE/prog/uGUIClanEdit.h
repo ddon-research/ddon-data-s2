@@ -44,6 +44,7 @@ using u32 = unsigned int;
 
 class uGUIClanEditBase : public uGUIBase
 {
+    friend class uGUIClanEditCommon;
 public:
     enum BUTTON_INDEX
     {
@@ -575,6 +576,22 @@ inline uGUIClanEditInputNickname::~uGUIClanEditInputNickname() {
 #include "rArchiveListArray.h"
 
 #include <string.h>
+inline MtAllocator* uGUIClanCreate::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanCreate::DTI);
+}
+
+inline void* uGUIClanCreate::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIClanCreate::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* uGUIClanEdit::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanEdit::DTI);
+}
+
+inline void* uGUIClanEdit::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIClanEdit::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* uGUIClanEditBase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIClanEditBase::DTI);
 }
@@ -590,6 +607,44 @@ inline uGUIClanEditBase::uGUIClanEditBase() : uGUIBase(1u, false) {
     orBaseF(BASEF_AAM | BASEF_WINDOW | BASEF_USE_MENU_CMN);
     setEndType(ENDTYPE_KILL);
     setArcTag(rArchiveListArray::convTagId("uGUIClanEdit"), 0u, false);
+}
+
+inline uGUIClanEditCommon::EDITBUTTON_ID uGUIClanEditCommon::getEditButtonId(uGUIClanEditCommon::POS_V posV) {
+    EDITBUTTON_ID editbutton_id = EDITBUTTON_NUM;
+    switch (posV) {
+    case POS_V_MOTTO:
+    case POS_V_TIME:
+    case POS_V_FEATURE:
+        editbutton_id = static_cast<EDITBUTTON_ID>(posV + 1);
+        break;
+    }
+    return editbutton_id;
+}
+
+inline uGUIClanEditCommon::EDITBUTTON_ID uGUIClanEditCommon::getEditButtonId(uGUIClanEditCommon::POS_TOP posTop) {
+    EDITBUTTON_ID editbutton_id = EDITBUTTON_NUM;
+    switch (posTop) {
+    case POS_TOP_NAME:
+    case POS_TOP_NICKNAME:
+        editbutton_id = static_cast<EDITBUTTON_ID>(posTop - 1);
+        break;
+    }
+    return editbutton_id;
+}
+
+inline uGUIClanEditCommon::TEXTBOX_ID uGUIClanEditCommon::getTextBoxId(uGUIClanEditCommon::POS_V posV) {
+    TEXTBOX_ID textbox_id = TEXTBOX_NUM;
+    switch (posV) {
+    case POS_V_COMMENT:
+    case POS_V_MESSAGE:
+        textbox_id = static_cast<TEXTBOX_ID>(posV - POS_V_COMMENT);
+        break;
+    }
+    return textbox_id;
+}
+
+inline void uGUIClanEditCommon::setupClanEmblem() {
+    mClanEmblem.setup(this, getInstance(92, false), getInstance(93, false), getInstance(94, false), getInstance(95, false));
 }
 
 inline MtAllocator* uGUIClanEditInputName::getAllocator() {

@@ -14,8 +14,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtScalableAllocator::getDTI() const {
-    return MtScalableAllocator::DTI;
+inline MtScalableAllocator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtScalableAllocator::MyDTI MtScalableAllocator::DTI("MtScalableAllocator", &::MtAllocator::DTI, 1304ul, 0u, 0u);
+
+inline MtVirtualExtendAllocator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtVirtualExtendAllocator::MyDTI MtVirtualExtendAllocator::DTI("MtVirtualExtendAllocator", &::MtScalableAllocator::DTI, 1304ul, 0u, 0u);
+
+MtObject* MtScalableAllocator::MyDTI::newInstance() const {
+    return new (16u) MtScalableAllocator;
 }
 
 void* MtScalableAllocator::operator new(size_t sz, u32 align) {
@@ -48,6 +56,47 @@ void MtScalableAllocator::initializeAllocator(MT_CTSTR name, MtAllocator::TYPE t
     void* p_mem = MtMemory::memAlloc(static_cast<TYPE>(mType), (size + 15ul) & 0xFFFFFFFFFFFFFFF0ul);
     mReleaseMem = true;
     initialize(p_mem, (size + 15ul) & 0xFFFFFFFFFFFFFFF0ul);
+}
+
+void MtScalableAllocator::initialize(void* p_mem, size_t aligned_size) {
+    mpMemoryHead = p_mem;
+    if (p_mem != nullptr) {
+        CTRL* p_ctrl = static_cast<CTRL*>(p_mem);
+        mTotalSize = aligned_size;
+        mpMemoryTail = static_cast<u8*>(p_mem) + aligned_size;
+        mBlockNum = aligned_size >> 4;
+        mAvailableBlockNum = mBlockNum;
+        p_ctrl->p_sblock = nullptr;
+        p_ctrl->sblock_ctr = 0;
+        p_ctrl->size = 0;
+        p_ctrl->tag = 0;
+        p_ctrl->p_bprev = nullptr;
+        p_ctrl->p_bnext = nullptr;
+        p_ctrl->p_wnext = nullptr;
+        p_ctrl->p_wprev = nullptr;
+        p_ctrl->flag = NODE;
+        p_ctrl->used_block = static_cast<u32>(mAvailableBlockNum);
+        p_ctrl->alloc_id = mAllocatorIndex;
+        CTRL* p_tail = mGlobalPool.p_tail;
+        if (p_tail != nullptr) {
+            mGlobalPool.p_tail = p_ctrl;
+            p_ctrl->p_wprev = p_tail;
+            p_ctrl->p_wnext = nullptr;
+            p_tail->p_wnext = p_ctrl;
+        } else {
+            mGlobalPool.p_head = p_ctrl;
+            mGlobalPool.p_tail = p_ctrl;
+            p_ctrl->p_wnext = nullptr;
+            p_ctrl->p_wprev = nullptr;
+        }
+        mGlobalPool.block_available += p_ctrl->used_block;
+        mGlobalPool.el_num++;
+    }
+    mDebugDataSize = ((mAttr >> 8) & (ATTR_DEV_ENABLE_TERM >> 8)) + 4;
+    for (u32 ui = 0; ui < MANAGER_MAX; ++ui) {
+        mManager[ui].id = ui + 1;
+        sprintf(mManager[ui].name, "Manager-%d", ui + 1);
+    }
 }
 
 void MtScalableAllocator::initializeAllocator(MT_CTSTR name, MtAllocator::TYPE type, size_t size, u16 attr, u32 sa_type, u32 n_mgr) {
@@ -100,18 +149,29 @@ void* MtScalableAllocator::memAlloc(size_t size, u32 align) {
     return memAlloc(size, align, 0u, 0u);
 }
 
-void* MtScalableAllocator::memAlloc(size_t size, u32 align, u32 user_tag) {
-    return memAlloc(size, align, user_tag, 0u);
-}
-
 __attribute__((weak)) void* MtScalableAllocator::memAlloc(size_t size, u32 align, u32 user_tag, u32 user_data) {
     DDON_STUB("MtScalableAllocator::memAlloc")
     return nullptr;
 }
 
-__attribute__((weak)) void* MtScalableAllocator::memAlloc(size_t size, MtScalableAllocator::ManagerIndex mgr_idx, u32 align, u32 user_tag, u32 user_data) {
-    DDON_STUB("MtScalableAllocator::memAlloc")
-    return nullptr;
+void* MtScalableAllocator::memAlloc(size_t size, MtScalableAllocator::ManagerIndex mgr_idx, u32 align, u32 user_tag, u32 user_data) {
+    if (mpMemoryHead == nullptr) {
+        return nullptr;
+    }
+    MGR* p_mgr = &mManager[mgr_idx];
+    u32 err_code = 0;
+    void* ret = memAllocMgr(p_mgr, size, align, user_tag, user_data, &err_code, false);
+    if (ret != nullptr) {
+        return ret;
+    }
+    for (u32 ui = 0; ui < mNumOfMgr; ++ui) {
+        p_mgr = &mManager[ui];
+        ret = memAllocMgr(p_mgr, size, align, user_tag, user_data, &err_code, false);
+        if (ret != nullptr) {
+            break;
+        }
+    }
+    return ret;
 }
 
 void MtScalableAllocator::memFree(void* addr) {
@@ -137,50 +197,73 @@ void MtScalableAllocator::memFree(void* addr) {
     }
 }
 
-size_t MtScalableAllocator::memSize(void* addr) {
-    return getCtrl(addr)->size;
-}
-
-MtScalableAllocator::MtScalableAllocator() {
-}
-
-__attribute__((weak)) MtScalableAllocator::CTRL* MtScalableAllocator::mergeBlankNode(MtScalableAllocator::MGR* p_mgr, MtScalableAllocator::CTRL* p_ctrl, u32* err_code) {
-    DDON_STUB("MtScalableAllocator::mergeBlankNode")
-    return nullptr;
+MtScalableAllocator::CTRL* MtScalableAllocator::mergeBlankNode(MtScalableAllocator::MGR* p_mgr, MtScalableAllocator::CTRL* p_ctrl, u32* err_code) {
+    CTRL* p_next = p_ctrl->p_bnext;
+    CTRL* p_sblock = p_ctrl->p_sblock;
+    bool is_pool = false;
+    CTRL* p_next_next = nullptr;
+    if (p_next != nullptr && p_next->used == 0 && p_next->mgr_id == p_mgr->id && p_next->p_sblock == p_sblock) {
+        p_next_next = p_next->p_bnext;
+        p_mgr->blank.remove(p_next);
+        if (p_next->flag == NODE) {
+            p_ctrl->p_bnext = p_next_next;
+            if (p_next_next != nullptr) {
+                p_next_next->p_bprev = p_ctrl;
+            }
+            p_ctrl->used_block += p_next->used_block;
+        } else if (p_next->flag == POOL) {
+            p_ctrl->p_bnext = p_next_next;
+            p_ctrl->used_block += p_next->used_block;
+            p_ctrl->used = 0;
+            p_ctrl->flag = POOL;
+            is_pool = true;
+            p_next_next = nullptr;
+        } else {
+            p_next_next = p_next;
+        }
+    } else {
+        p_next_next = p_next;
+    }
+    CTRL* p_prev = p_ctrl->p_bprev;
+    if (p_prev != nullptr && p_prev->used == 0 && p_prev->flag == NODE && p_prev->mgr_id == p_mgr->id && p_prev->p_sblock == p_sblock) {
+        p_mgr->blank.remove(p_prev);
+        if (p_sblock->sblock_ctr == 0) {
+            addGlobalPool(p_sblock, err_code);
+            return nullptr;
+        }
+        if (is_pool) {
+            p_prev->p_bnext = nullptr;
+            p_prev->used = 0;
+            p_prev->flag = POOL;
+            p_prev->used_block += p_ctrl->used_block;
+            p_mgr->blank.addTail(p_prev);
+        } else {
+            p_prev->p_bnext = p_next_next;
+            if (p_next_next != nullptr) {
+                p_next_next->p_bprev = p_prev;
+            }
+            p_prev->used_block += p_ctrl->used_block;
+            p_mgr->blank.addHead(p_prev);
+        }
+        return nullptr;
+    }
+    if (p_sblock->sblock_ctr == 0) {
+        addGlobalPool(p_sblock, err_code);
+        return nullptr;
+    }
+    p_ctrl->used = 0;
+    p_ctrl->flag = NODE;
+    if (is_pool) {
+        p_mgr->blank.addTail(p_ctrl);
+    } else {
+        p_mgr->blank.addHead(p_ctrl);
+    }
+    return p_ctrl;
 }
 
 __attribute__((weak)) MtScalableAllocator::CTRL* MtScalableAllocator::allocPool(MtScalableAllocator::MGR* p_mgr, size_t sz, u32* err_code, bool global_search) {
     DDON_STUB("MtScalableAllocator::allocPool")
     return nullptr;
-}
-
-void MtScalableAllocator::addGlobalPool(MtScalableAllocator::CTRL* p_sblock, u32* err_code) {
-    MtAutoCriticalSection acs(&mGlobalCS);
-    CTRL* p_next = p_sblock->p_bnext;
-    p_sblock->used = 0;
-    p_sblock->flag = 1;
-    p_sblock->mgr_id = 0;
-    if (p_next != nullptr && p_next->used == 0 && p_next->flag == 1 && p_next->mgr_id == 0) {
-        CTRL* p_next_next = p_next->p_bnext;
-        mGlobalPool.remove(p_next);
-        p_sblock->p_bnext = p_next_next;
-        if (p_next_next != nullptr) {
-            p_next_next->p_bprev = p_sblock;
-        }
-        p_sblock->used_block += p_next->used_block;
-        p_next = p_next_next;
-    }
-    CTRL* p_prev = p_sblock->p_bprev;
-    if (p_prev != nullptr && p_prev->used == 0 && p_prev->flag == 1 && p_prev->mgr_id == 0) {
-        mGlobalPool.remove(p_prev);
-        p_prev->p_bnext = p_next;
-        if (p_next != nullptr) {
-            p_next->p_bprev = p_prev;
-        }
-        p_prev->used_block += p_sblock->used_block;
-        p_sblock = p_prev;
-    }
-    mGlobalPool.addSort(p_sblock);
 }
 
 MtScalableAllocator::CTRL* MtScalableAllocator::allocGlobalPool(MtScalableAllocator::MGR* p_mgr, size_t min_sz, size_t block_sz, u32* err_code) {
@@ -225,53 +308,33 @@ MtScalableAllocator::CTRL* MtScalableAllocator::allocGlobalPool(MtScalableAlloca
     return nullptr;
 }
 
-void MtScalableAllocator::initialize(void* p_mem, size_t aligned_size) {
-    mpMemoryHead = p_mem;
-    if (p_mem != nullptr) {
-        CTRL* p_ctrl = static_cast<CTRL*>(p_mem);
-        mTotalSize = aligned_size;
-        mpMemoryTail = static_cast<u8*>(p_mem) + aligned_size;
-        mBlockNum = aligned_size >> 4;
-        mAvailableBlockNum = mBlockNum;
-        p_ctrl->p_sblock = nullptr;
-        p_ctrl->sblock_ctr = 0;
-        p_ctrl->size = 0;
-        p_ctrl->tag = 0;
-        p_ctrl->p_bprev = nullptr;
-        p_ctrl->p_bnext = nullptr;
-        p_ctrl->p_wnext = nullptr;
-        p_ctrl->p_wprev = nullptr;
-        p_ctrl->flag = NODE;
-        p_ctrl->used_block = static_cast<u32>(mAvailableBlockNum);
-        p_ctrl->alloc_id = mAllocatorIndex;
-        CTRL* p_tail = mGlobalPool.p_tail;
-        if (p_tail != nullptr) {
-            mGlobalPool.p_tail = p_ctrl;
-            p_ctrl->p_wprev = p_tail;
-            p_ctrl->p_wnext = nullptr;
-            p_tail->p_wnext = p_ctrl;
-        } else {
-            mGlobalPool.p_head = p_ctrl;
-            mGlobalPool.p_tail = p_ctrl;
-            p_ctrl->p_wnext = nullptr;
-            p_ctrl->p_wprev = nullptr;
+void MtScalableAllocator::addGlobalPool(MtScalableAllocator::CTRL* p_sblock, u32* err_code) {
+    MtAutoCriticalSection acs(&mGlobalCS);
+    CTRL* p_next = p_sblock->p_bnext;
+    p_sblock->used = 0;
+    p_sblock->flag = 1;
+    p_sblock->mgr_id = 0;
+    if (p_next != nullptr && p_next->used == 0 && p_next->flag == 1 && p_next->mgr_id == 0) {
+        CTRL* p_next_next = p_next->p_bnext;
+        mGlobalPool.remove(p_next);
+        p_sblock->p_bnext = p_next_next;
+        if (p_next_next != nullptr) {
+            p_next_next->p_bprev = p_sblock;
         }
-        mGlobalPool.block_available += p_ctrl->used_block;
-        mGlobalPool.el_num++;
+        p_sblock->used_block += p_next->used_block;
+        p_next = p_next_next;
     }
-    mDebugDataSize = ((mAttr >> 8) & (ATTR_DEV_ENABLE_TERM >> 8)) + 4;
-    for (u32 ui = 0; ui < MANAGER_MAX; ++ui) {
-        mManager[ui].id = ui + 1;
-        sprintf(mManager[ui].name, "Manager-%d", ui + 1);
+    CTRL* p_prev = p_sblock->p_bprev;
+    if (p_prev != nullptr && p_prev->used == 0 && p_prev->flag == 1 && p_prev->mgr_id == 0) {
+        mGlobalPool.remove(p_prev);
+        p_prev->p_bnext = p_next;
+        if (p_next != nullptr) {
+            p_next->p_bprev = p_prev;
+        }
+        p_prev->used_block += p_sblock->used_block;
+        p_sblock = p_prev;
     }
-}
-
-inline MtScalableAllocator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtScalableAllocator::MyDTI MtScalableAllocator::DTI("MtScalableAllocator", &::MtAllocator::DTI, 1304ul, 0u, 0u);
-
-MtObject* MtScalableAllocator::MyDTI::newInstance() const {
-    return new (16u) MtScalableAllocator;
+    mGlobalPool.addSort(p_sblock);
 }
 
 void MtScalableAllocator::CTRLLIST::addSort(MtScalableAllocator::CTRL* p_ctrl) {
@@ -303,8 +366,8 @@ void MtScalableAllocator::CTRLLIST::addSort(MtScalableAllocator::CTRL* p_ctrl) {
     el_num++;
 }
 
-const MtDTI& MtVirtualExtendAllocator::getDTI() const {
-    return MtVirtualExtendAllocator::DTI;
+MtObject* MtVirtualExtendAllocator::MyDTI::newInstance() const {
+    return new (16u) MtVirtualExtendAllocator;
 }
 
 void* MtVirtualExtendAllocator::memAlloc(size_t size, u32 align) {
@@ -317,6 +380,10 @@ void* MtVirtualExtendAllocator::memAllocLocked(size_t size, u32 align, size_t lo
 
 void* MtVirtualExtendAllocator::memAlloc(size_t size, u32 align, u32 user_tag) {
     return memAlloc((size + 0xFFFFul) & 0xFFFFFFFFFFFF0000ul, 0x10000u, user_tag, 0u);
+}
+
+void* MtScalableAllocator::memAlloc(size_t size, u32 align, u32 user_tag) {
+    return memAlloc(size, align, user_tag, 0u);
 }
 
 void* MtVirtualExtendAllocator::memAlloc(size_t size, u32 align, u32 user_tag, u32 user_data) {
@@ -335,11 +402,38 @@ void MtVirtualExtendAllocator::memFree(void* addr) {
     this->MtScalableAllocator::memFree(addr);
 }
 
-inline MtVirtualExtendAllocator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& MtScalableAllocator::getDTI() const {
+    return MtScalableAllocator::DTI;
+}
 
-MtVirtualExtendAllocator::MyDTI MtVirtualExtendAllocator::DTI("MtVirtualExtendAllocator", &::MtScalableAllocator::DTI, 1304ul, 0u, 0u);
+size_t MtScalableAllocator::memSize(void* addr) {
+    return getCtrl(addr)->size;
+}
 
-MtObject* MtVirtualExtendAllocator::MyDTI::newInstance() const {
-    return new (16u) MtVirtualExtendAllocator;
+const MtDTI& MtVirtualExtendAllocator::getDTI() const {
+    return MtVirtualExtendAllocator::DTI;
+}
+
+MtScalableAllocator::MtScalableAllocator() {
+}
+
+inline void* MtScalableAllocator::memAllocMgr(MtScalableAllocator::MGR* p_mgr, size_t size, u32 align, u32 user_tag, u32 user_data, u32* err_code, bool global_search) {
+    // unproven
+    if (align < 16) {
+        align = 16;
+    }
+    const u8 t1 = mDebugDataSize;
+    const size_t t2 = align;
+    const size_t t5 = (size + t2 + t1 + (t2 - 1)) & ~(t2 - 1);
+    void* t3 = nullptr;
+    p_mgr->cs.lock();
+    CTRL* t4 = allocPool(p_mgr, t5, err_code, global_search);
+    if (t4 != nullptr) {
+        t4->size = size;
+        t3 = reinterpret_cast<void*>((reinterpret_cast<uintptr>(t4 + 1) + (t2 - 1)) & ~(t2 - 1));
+        static_cast<size_t*>(t3)[-1] = static_cast<u8*>(t3) - reinterpret_cast<u8*>(t4);
+    }
+    p_mgr->cs.unlock();
+    return t3;
 }
 

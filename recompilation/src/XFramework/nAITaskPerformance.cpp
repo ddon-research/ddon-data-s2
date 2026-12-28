@@ -12,8 +12,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nAI::TaskPerformanceInfo::getDTI() const {
-    return nAI::TaskPerformanceInfo::DTI;
+inline nAI::TaskPerformanceInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nAI::TaskPerformanceInfo::MyDTI nAI::TaskPerformanceInfo::DTI("nAI::TaskPerformanceInfo", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline nAI::TaskPerformanceInfo::LOD::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nAI::TaskPerformanceInfo::LOD::MyDTI nAI::TaskPerformanceInfo::LOD::DTI("nAI::TaskPerformanceInfo::LOD", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* nAI::TaskPerformanceInfo::MyDTI::newInstance() const {
+    return new (16u) ::nAI::TaskPerformanceInfo;
 }
 
 void* nAI::TaskPerformanceInfo::operator new[](size_t sz, u32 align) {
@@ -32,12 +40,11 @@ void nAI::TaskPerformanceInfo::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_CLASSREF, "LODList", reinterpret_cast<MT_MFUNC>(&::nAI::TaskPerformanceInfo::getLOD), reinterpret_cast<MT_MFUNC>(&::nAI::TaskPerformanceInfo::setLOD), 160u, reinterpret_cast<MT_MFUNC>(&::nAI::TaskPerformanceInfo::getLODNum), reinterpret_cast<MT_MFUNC>(&::nAI::TaskPerformanceInfo::setLODNum));
 }
 
-MtUI* nAI::TaskPerformanceInfo::createUI(MtProperty& prop) {
-    return nullptr;
-}
-
 MT_CTSTR nAI::TaskPerformanceInfo::getName() {
     return mpDTI->mName;
+}
+
+void nAI::TaskPerformanceInfo::setName(MtString& s) {
 }
 
 nAI::TaskPerformanceInfo::LOD* nAI::TaskPerformanceInfo::getLOD(u32 level) {
@@ -49,9 +56,16 @@ nAI::TaskPerformanceInfo::LOD* nAI::TaskPerformanceInfo::getLOD(u32 level) {
     return nullptr;
 }
 
+void nAI::TaskPerformanceInfo::setLOD(nAI::TaskPerformanceInfo::LOD* pl, u32 level) {
+}
+
 static auto ddon_emit_0x01b829a0 __attribute__((used)) = &nAI::TaskPerformanceInfo::getLODNum;
 
-void nAI::TaskPerformanceInfo::setName(MtString& s) {
+void nAI::TaskPerformanceInfo::setLODNum(u32 n) {
+}
+
+MtUI* nAI::TaskPerformanceInfo::createUI(MtProperty& prop) {
+    return nullptr;
 }
 
 void nAI::TaskPerformanceInfo::destroyLODList() {
@@ -64,22 +78,8 @@ void nAI::TaskPerformanceInfo::destroyLODList() {
     mLODList = nullptr;
 }
 
-void nAI::TaskPerformanceInfo::setLOD(nAI::TaskPerformanceInfo::LOD* pl, u32 level) {
-}
-
-void nAI::TaskPerformanceInfo::setLODNum(u32 n) {
-}
-
-inline nAI::TaskPerformanceInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nAI::TaskPerformanceInfo::MyDTI nAI::TaskPerformanceInfo::DTI("nAI::TaskPerformanceInfo", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* nAI::TaskPerformanceInfo::MyDTI::newInstance() const {
-    return new (16u) ::nAI::TaskPerformanceInfo;
-}
-
-const MtDTI& nAI::TaskPerformanceInfo::LOD::getDTI() const {
-    return nAI::TaskPerformanceInfo::LOD::DTI;
+MtObject* nAI::TaskPerformanceInfo::LOD::MyDTI::newInstance() const {
+    return new (16u) LOD(true, 1.0f, 0u);
 }
 
 void nAI::TaskPerformanceInfo::LOD::createProperty(MtPropertyList& s) {
@@ -92,12 +92,12 @@ MtUI* nAI::TaskPerformanceInfo::LOD::createUI(MtProperty& prop) {
     return nullptr;
 }
 
-inline nAI::TaskPerformanceInfo::LOD::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& nAI::TaskPerformanceInfo::LOD::getDTI() const {
+    return nAI::TaskPerformanceInfo::LOD::DTI;
+}
 
-nAI::TaskPerformanceInfo::LOD::MyDTI nAI::TaskPerformanceInfo::LOD::DTI("nAI::TaskPerformanceInfo::LOD", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* nAI::TaskPerformanceInfo::LOD::MyDTI::newInstance() const {
-    return new (16u) LOD(true, 1.0f, 0u);
+const MtDTI& nAI::TaskPerformanceInfo::getDTI() const {
+    return nAI::TaskPerformanceInfo::DTI;
 }
 
 inline void* nAI::TaskPerformanceInfo::LOD::operator new(size_t sz, u32 align) {

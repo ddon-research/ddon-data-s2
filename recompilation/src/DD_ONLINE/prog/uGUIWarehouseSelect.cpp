@@ -41,8 +41,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIWarehouseSelect::getDTI() const {
-    return uGUIWarehouseSelect::DTI;
+inline uGUIWarehouseSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIWarehouseSelect::MyDTI uGUIWarehouseSelect::DTI("uGUIWarehouseSelect", &::uGUIBase::DTI, 2848ul, 0u, 0u);
+
+MtObject* uGUIWarehouseSelect::MyDTI::newInstance() const {
+    return new (16u) uGUIWarehouseSelect;
 }
 
 uGUIWarehouseSelect::~uGUIWarehouseSelect() {
@@ -69,6 +73,38 @@ bool uGUIWarehouseSelect::loadResource() {
         return false;
     }
     return true;
+}
+
+void uGUIWarehouseSelect::kill() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteShopTitle();
+    if (mpMenu != nullptr) {
+        mpMenu->mEndType = 0;
+        mpMenu->end();
+    }
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->kill();
+        mpSystemMsg = nullptr;
+    }
+    this->uGUIBase::kill();
+}
+
+void uGUIWarehouseSelect::move() {
+    this->uGUIBase::move();
+}
+
+void uGUIWarehouseSelect::updatePtr() {
+    if (mpMenu != nullptr) {
+        if (!mpMenu->isEnable()) {
+            mpMenu = nullptr;
+        }
+    }
+    if (mpSystemMsg == nullptr) {
+        return;
+    }
+    if (mpSystemMsg->isEnable()) {
+        return;
+    }
+    mpSystemMsg = nullptr;
 }
 
 void uGUIWarehouseSelect::setup() {
@@ -146,36 +182,38 @@ void uGUIWarehouseSelect::setup() {
     setNextFunc(&uGUIWarehouseSelect::updateMove);
 }
 
-void uGUIWarehouseSelect::kill() {
-    static_cast<sGUIExt*>(sGUI::getInstance())->deleteShopTitle();
-    if (mpMenu != nullptr) {
-        mpMenu->mEndType = 0;
-        mpMenu->end();
-    }
-    if (mpSystemMsg != nullptr) {
-        mpSystemMsg->kill();
-        mpSystemMsg = nullptr;
-    }
-    this->uGUIBase::kill();
-}
-
-void uGUIWarehouseSelect::move() {
-    this->uGUIBase::move();
-}
-
-void uGUIWarehouseSelect::updatePtr() {
-    if (mpMenu != nullptr) {
-        if (!mpMenu->isEnable()) {
-            mpMenu = nullptr;
+u32 uGUIWarehouseSelect::evCtrlCancel(cControl::Message* msg) {
+    if (mFlowId == 1) {
+        if (msg != nullptr) {
+            msg->changeSE = 10;
         }
     }
-    if (mpSystemMsg == nullptr) {
-        return;
+    setInputEvent(67u);
+    return 1;
+}
+
+u32 uGUIWarehouseSelect::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 4;
     }
-    if (mpSystemMsg->isEnable()) {
-        return;
+    setInputEvent(66u);
+    return 1;
+}
+
+u32 uGUIWarehouseSelect::evCtrlAdjustCursor(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 1;
     }
-    mpSystemMsg = nullptr;
+    setInputEvent(68u);
+    return 1;
+}
+
+u32 uGUIWarehouseSelect::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 4;
+    }
+    setInputEvent(66u);
+    return 1;
 }
 
 void uGUIWarehouseSelect::setFlowId(u32 flow_id) {
@@ -222,81 +260,27 @@ void uGUIWarehouseSelect::setFlowId(u32 flow_id) {
     setupWindowActive();
 }
 
-void uGUIWarehouseSelect::moveInput() {
-    if (mFlowId != 2) {
-        if (mFlowId == 1) {
-            mClose.execute();
-            if (mpListCtrl != nullptr) {
-                mpListCtrl->execute();
-            }
-            if (mpDecideCtrl != nullptr) {
-                mpDecideCtrl->execute();
-            }
-            if (mpCancelCtrl != nullptr) {
-                mpCancelCtrl->execute();
-            }
-        }
-    } else {
-        if (mpCancelCtrl != nullptr) {
-            mpCancelCtrl->execute();
-        }
+void uGUIWarehouseSelect::updateMove() {
+    switch (mFlowId) {
+        case FLOW_CHARA_SELECT_WAIT:
+            updateCharaSelectWait();
+            break;
+        case FLOW_CHARA_SELECT:
+            updateCharaSelect();
+            break;
+        case FLOW_MENU:
+            updateMenu();
+            break;
     }
-}
-
-__attribute__((weak)) void uGUIWarehouseSelect::moveEvent() {
-    DDON_STUB("uGUIWarehouseSelect::moveEvent")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIWarehouseSelect::updateMove() {
-    DDON_STUB("uGUIWarehouseSelect::updateMove")
-    /* stub */
+    if (mFlowId == FLOW_LIST) {
+        mClose.update();
+        adjustCursor();
+        setPointerPosReq(mPointerPos + MtVector2(mPos));
+    }
 }
 
 void uGUIWarehouseSelect::updateExit() {
     end();
-}
-
-void uGUIWarehouseSelect::setBtnFocus(u32 index) {
-    if (mMain.mButton[0].mIsEnable) {
-        setSequenceId(mMain.mButton[0].mpInstAnim, static_cast<u32>((index == 0) ? 4 : 1), true);
-    } else {
-        setSequenceId(mMain.mButton[0].mpInstAnim, (index == 0) ? 0xF4243u : 7u, true);
-    }
-    if (mMain.mButton[1].mIsEnable) {
-        setSequenceId(mMain.mButton[1].mpInstAnim, static_cast<u32>((index == 1) ? 4 : 1), true);
-    } else {
-        setSequenceId(mMain.mButton[1].mpInstAnim, (index == 1) ? 0xF4243u : 7u, true);
-    }
-    if (mMain.mButton[2].mIsEnable) {
-        setSequenceId(mMain.mButton[2].mpInstAnim, static_cast<u32>((index == 2) ? 4 : 1), true);
-    } else {
-        setSequenceId(mMain.mButton[2].mpInstAnim, (index == 2) ? 0xF4243u : 7u, true);
-    }
-    if (mMain.mButton[3].mIsEnable) {
-        setSequenceId(mMain.mButton[3].mpInstAnim, static_cast<u32>((index == 3) ? 4 : 1), true);
-    } else {
-        setSequenceId(mMain.mButton[3].mpInstAnim, (index == 3) ? 0xF4243u : 7u, true);
-    }
-}
-
-void uGUIWarehouseSelect::setupCharaSelect() {
-    if (mpSystemMsg != nullptr) {
-        mpSystemMsg->mEndType = 0;
-        mpSystemMsg->end();
-        mpSystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        mpSystemMsg = cGUIUtility::createPawnSelectDialog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 5u), mPawnId);
-        sUnit* t0 = sUnit::getInstance();
-        t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
-    } else {
-        mpSystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        mpSystemMsg = cGUIUtility::createPawnSelectDialog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 5u), mPawnId);
-        sUnit* t0 = sUnit::getInstance();
-        t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
-    }
-    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 void uGUIWarehouseSelect::updateCharaSelect() {
@@ -339,11 +323,6 @@ void uGUIWarehouseSelect::updateCharaSelect() {
         mpSystemMsg = nullptr;
         static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
     }
-}
-
-__attribute__((weak)) void uGUIWarehouseSelect::setupMenu() {
-    DDON_STUB("uGUIWarehouseSelect::setupMenu")
-    /* stub */
 }
 
 void uGUIWarehouseSelect::updateMenu() {
@@ -414,45 +393,128 @@ void uGUIWarehouseSelect::updateMenu() {
     }
 }
 
-u32 uGUIWarehouseSelect::evCtrlDecide(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 4;
+void uGUIWarehouseSelect::setupCharaSelect() {
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        mpSystemMsg = cGUIUtility::createPawnSelectDialog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 5u), mPawnId);
+        sUnit* t0 = sUnit::getInstance();
+        t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    } else {
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        mpSystemMsg = cGUIUtility::createPawnSelectDialog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 5u), mPawnId);
+        sUnit* t0 = sUnit::getInstance();
+        t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
     }
-    setInputEvent(66u);
-    return 1;
+    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
-u32 uGUIWarehouseSelect::evCtrlCancel(cControl::Message* msg) {
-    if (mFlowId == 1) {
-        if (msg != nullptr) {
-            msg->changeSE = 10;
+void uGUIWarehouseSelect::setupMenu() {
+    const u32 select = (mpListCtrl != nullptr) ? mpListCtrl->getCurrentPos() : SEL_WAREHOUSE;
+    switch (select) {
+    case SEL_WAREHOUSE: {
+        uGUIItemBaggageEx::START_STORAGE_DATA storageData = {
+            nItem::STORAGE_TYPE_STORAGE_ALL,
+            nItem::STORAGE_TYPE_BAG_USE
+        };
+        mpMenu = new (16u) uGUIStorageEx(&storageData);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpMenu, sUnitExt::GPT_UI_SUB);
+        sQuestManagerExt::getInstance()->notifyOpenWarehouse();
+        break;
+    }
+    case SEL_REWARD: {
+        mpMenu = new (16u) uGUIQuestReward(uGUIQuestReward::MODE_NORMAL);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpMenu, sUnitExt::GPT_UI_SUB);
+        sQuestManagerExt::getInstance()->notifyOpneRewardBox();
+        break;
+    }
+    case SEL_GM_REWARD: {
+        mpMenu = new (16u) uGUIQuestReward(uGUIQuestReward::MODE_CYCLE_CONTENTS);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpMenu, sUnitExt::GPT_UI_SUB);
+        sQuestManagerExt::getInstance()->notifyOpneRewardBox();
+        break;
+    }
+    case SEL_EQUIP: {
+        const bool isPawn = (mPawnId != 0);
+        const cContextInstHm* pContext = isPawn
+            ? sContextManager::getInstance()->getMyPawnContext(mPawnId, 0)
+            : sContextManager::getInstance()->getContextMyPlayer();
+        if (pContext != nullptr) {
+            sMenu::getInstance()->getMenuDispStatus()->initDispStatus(0, *pContext, getNextBasePointerPriority(), false);
+        } else if (isPawn) {
+            sMenu::getInstance()->getMenuDispStatus()->initDispStatus(0, 1, mPawnId, 0, getNextBasePointerPriority(), false);
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    setDraw(false);
+}
+
+void uGUIWarehouseSelect::moveInput() {
+    if (mFlowId != 2) {
+        if (mFlowId == 1) {
+            mClose.execute();
+            if (mpListCtrl != nullptr) {
+                mpListCtrl->execute();
+            }
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->execute();
+            }
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->execute();
+            }
+        }
+    } else {
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->execute();
         }
     }
-    setInputEvent(67u);
-    return 1;
 }
 
-u32 uGUIWarehouseSelect::evCtrlAdjustCursor(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 1;
+void uGUIWarehouseSelect::moveEvent() {
+    switch (getInputEvent()) {
+    case INPUTEVENT_DECIDE:
+        eventAdjustCursor();
+        eventDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        eventCancel();
+        break;
+    case INPUTEVENT_ADJUST_CURSOR:
+        eventAdjustCursor();
+        break;
     }
-    setInputEvent(68u);
-    return 1;
 }
 
-u32 uGUIWarehouseSelect::evCtrlMouseClick(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 4;
+void uGUIWarehouseSelect::setBtnFocus(u32 index) {
+    if (mMain.mButton[0].mIsEnable) {
+        setSequenceId(mMain.mButton[0].mpInstAnim, static_cast<u32>((index == 0) ? 4 : 1), true);
+    } else {
+        setSequenceId(mMain.mButton[0].mpInstAnim, (index == 0) ? 0xF4243u : 7u, true);
     }
-    setInputEvent(66u);
-    return 1;
+    if (mMain.mButton[1].mIsEnable) {
+        setSequenceId(mMain.mButton[1].mpInstAnim, static_cast<u32>((index == 1) ? 4 : 1), true);
+    } else {
+        setSequenceId(mMain.mButton[1].mpInstAnim, (index == 1) ? 0xF4243u : 7u, true);
+    }
+    if (mMain.mButton[2].mIsEnable) {
+        setSequenceId(mMain.mButton[2].mpInstAnim, static_cast<u32>((index == 2) ? 4 : 1), true);
+    } else {
+        setSequenceId(mMain.mButton[2].mpInstAnim, (index == 2) ? 0xF4243u : 7u, true);
+    }
+    if (mMain.mButton[3].mIsEnable) {
+        setSequenceId(mMain.mButton[3].mpInstAnim, static_cast<u32>((index == 3) ? 4 : 1), true);
+    } else {
+        setSequenceId(mMain.mButton[3].mpInstAnim, (index == 3) ? 0xF4243u : 7u, true);
+    }
 }
 
-inline uGUIWarehouseSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIWarehouseSelect::MyDTI uGUIWarehouseSelect::DTI("uGUIWarehouseSelect", &::uGUIBase::DTI, 2848ul, 0u, 0u);
-
-MtObject* uGUIWarehouseSelect::MyDTI::newInstance() const {
-    return new (16u) uGUIWarehouseSelect;
+const MtDTI& uGUIWarehouseSelect::getDTI() const {
+    return uGUIWarehouseSelect::DTI;
 }
 

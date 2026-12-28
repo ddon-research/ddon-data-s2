@@ -514,9 +514,6 @@ inline void* uGUIRimWarp::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline uGUIRimWarp::stTop::stTop() {
-}
-
 inline void* uGUIRimWarp::cHeaderItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -538,9 +535,6 @@ inline uGUIRimWarp::cListItem::cListItem() {
     this->mpInstAnimIcon = nullptr;
     this->mpInstAnim = nullptr;
     this->::uGUIBase::cScrollListItemBase::mItemType = 1;
-}
-
-inline uGUIRimWarp::stDialogItem::stDialogItem() {
 }
 
 inline uGUIRimWarp::stMap::stMap() {
@@ -583,6 +577,9 @@ inline uGUIRimWarp::cHeaderInfo::cHeaderInfo() : uGUIBase::cScrollListInfoBase(0
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "rWarpLocation.h"
+#include "uGUISystemMsg.h"
 
 inline void uGUIRimWarp::adjustListCursor(bool isImmediate) {
     cListInfo* t1 = getListInfo();
@@ -592,7 +589,99 @@ inline void uGUIRimWarp::adjustListCursor(bool isImmediate) {
 }
 
 inline void uGUIRimWarp::clearRequest(u32 flag) {
-    mRequestFlag &= ~flag;
+    mRequestFlag &= ~(1u << flag);
+}
+
+inline u32 uGUIRimWarp::getAreaId(u32 index) {
+    const cWarpLocation* pData = getLocData(index);
+    if (pData != nullptr) {
+        return pData->mAreaId;
+    }
+    return 0;
+}
+
+inline MT_CTSTR uGUIRimWarp::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline u32 uGUIRimWarp::getDataNum() {
+    if (mpWarpLoc != nullptr) {
+        return mpWarpLoc->getDataNum();
+    }
+    return 0;
+}
+
+inline MT_CTSTR uGUIRimWarp::getDlgMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), index);
+}
+
+inline u32 uGUIRimWarp::getFavoriteSlotNo(u32 point_id) {
+    const CFavoriteWarpPoint* pData = getFavoriteWarpPoint(point_id);
+    if (pData != nullptr) {
+        return pData->m_ulSlotNo;
+    }
+    return 0;
+}
+
+inline const CFavoriteWarpPoint* uGUIRimWarp::getFavoriteWarpPoint(u32 point_id) {
+    nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetFavoriteWarpPointListPacket();
+    if (pData == nullptr) {
+        return nullptr;
+    }
+    const MtTypedArray<CDataFavoriteWarpPoint>& list = pData->FavoriteWarpPointList();
+    for (u32 i = 0; i < list.length(); i++) {
+        const CDataFavoriteWarpPoint* pPoint = list[i];
+        if (pPoint != nullptr && pPoint->m_ulWarpPointID == point_id) {
+            return pPoint;
+        }
+    }
+    return nullptr;
+}
+
+inline f32 uGUIRimWarp::getIconFrame(u32 index, u32 slot) {
+    const u32 icon_type = getIconType(index);
+    if (icon_type == 0) {
+        return 112.0f;
+    } else if (icon_type == 1) {
+        return 150.0f;
+    } else if (slot != 0) {
+        return 114.0f;
+    } else if (icon_type == 2) {
+        return 151.0f;
+    } else if (icon_type == 3) {
+        return 152.0f;
+    }
+    return 0.0f;
+}
+
+inline u32 uGUIRimWarp::getIconType(u32 index) {
+    if (index >= getDataNum()) {
+        return 0;
+    }
+    const cWarpLocation* pData = getLocData(index);
+    if (pData != nullptr) {
+        return pData->mIconType;
+    }
+    return 0;
+}
+
+inline u32 uGUIRimWarp::getIndexFromId(u32 id) {
+    if (mpWarpLoc == nullptr) {
+        return 0;
+    }
+    const cWarpLocation* pData;
+    const u32 num = mpWarpLoc->getDataNum();
+    for (u32 i = 0; i < num; i++) {
+        pData = mpWarpLoc->getData(i);
+        if (pData != nullptr && pData->mId == id) {
+            return i;
+        }
+    }
+    return 0;
+}
+
+inline u32 uGUIRimWarp::getLandId(u32 index) {
+    return sGame::getInstance()->getLandId(getAreaId(index));
 }
 
 inline uGUIRimWarp::cListInfo* uGUIRimWarp::getListInfo(u32 index) {
@@ -603,8 +692,200 @@ inline uGUIRimWarp::cListInfo* uGUIRimWarp::getListInfo() {
     return getListInfo(mList.mListCtrl.getCurrentPos());
 }
 
+inline u32 uGUIRimWarp::getLobbyDataNum() {
+    if (mpLobbyWarpLoc != nullptr) {
+        return mpLobbyWarpLoc->getDataNum();
+    }
+    return 0;
+}
+
+inline const cWarpLocation* uGUIRimWarp::getLocData(u32 index) {
+    u32 num = getDataNum();
+    if (index < num) {
+        return mpWarpLoc->getData(index);
+    }
+    index -= num;
+    if (index < getLobbyDataNum()) {
+        return mpLobbyWarpLoc->getData(index);
+    }
+    return nullptr;
+}
+
+inline MtVector2 uGUIRimWarp::getMapPos(u32 index) {
+    const cWarpLocation* pData = getLocData(index);
+    if (pData != nullptr) {
+        return MtVector2(pData->mMapPosX, pData->mMapPosY);
+    }
+    return MtVector2::Zero;
+}
+
+inline MT_CTSTR uGUIRimWarp::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline MT_CTSTR uGUIRimWarp::getPlaceName(u32 index) {
+    const u32 spot_id = getSpotId(index);
+    return cGUIUtility::GetSpotName(spot_id);
+}
+
+inline u32 uGUIRimWarp::getRegistMax() {
+    nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetFavoriteWarpPointListPacket();
+    if (pData == nullptr) {
+        return 0;
+    }
+    return pData->SlotIDMax() != 0 ? pData->SlotIDMax() - 1 : 0;
+}
+
+inline u32 uGUIRimWarp::getRegistNum() {
+    nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetFavoriteWarpPointListPacket();
+    if (pData == nullptr) {
+        return 0;
+    }
+    u32 num = 0;
+    const MtTypedArray<CDataFavoriteWarpPoint>& list = pData->FavoriteWarpPointList();
+    for (u32 i = 0; i < list.length(); i++) {
+        const CDataFavoriteWarpPoint* pPoint = list[i];
+        if (pPoint != nullptr && pPoint->m_ulSlotNo != 0) {
+            num++;
+        }
+    }
+    return num != 0 ? num - 1 : 0;
+}
+
+inline u32 uGUIRimWarp::getSortNo(u32 index) {
+    const cWarpLocation* pData = getLocData(index);
+    if (pData != nullptr) {
+        return pData->mSortNo;
+    }
+    return 0;
+}
+
+inline u32 uGUIRimWarp::getSpotId(u32 index) {
+    const cWarpLocation* pData = getLocData(index);
+    if (pData != nullptr) {
+        return pData->mSpotId;
+    }
+    return 0;
+}
+
+inline s32 uGUIRimWarp::getStageNo(u32 index) {
+    const cWarpLocation* pData = getLocData(index);
+    if (pData != nullptr) {
+        return pData->mStageNo;
+    }
+    return 0;
+}
+
+inline bool uGUIRimWarp::isAlreadyRegisted() {
+    const CFavoriteWarpPoint* pPoint = getFavoriteWarpPoint(mNowPlaceId);
+    if (pPoint != nullptr) {
+        return pPoint->m_ulSlotNo != 0;
+    }
+    return false;
+}
+
+inline bool uGUIRimWarp::isAnyEnableWarpPoint() {
+    nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetWarpPointListPacket();
+    if (pData == nullptr) {
+        return false;
+    }
+    const MtTypedArray<CDataWarpPoint>& list = pData->WarpPointList();
+    for (u32 i = 0; i < list.length(); i++) {
+        const CDataWarpPoint* pPoint = list[i];
+        if (pPoint != nullptr && pPoint->m_ulID != mNowPlaceId) {
+            return true;
+        }
+    }
+    return false;
+}
+
 inline bool uGUIRimWarp::isRequest(u32 flag) {
     return (mRequestFlag & (1u << flag)) != 0;
+}
+
+inline void uGUIRimWarp::setRequest(u32 flag) {
+    // unproven
+    mRequestFlag |= 1 << flag;
+}
+
+inline void uGUIRimWarp::setupEnd() {
+    setDraw(false);
+    setNextFunc(&uGUIRimWarp::updateExit);
+}
+
+inline void uGUIRimWarp::setupSystemMsgEnable() {
+    if (mpSystemMsg == nullptr || mpSystemMsg->mResult == uGUIBase::RESULT_EXIT) {
+        return;
+    }
+    switch (mFlowId) {
+    case FLOW_FAVORITE_WARP_CONFIRM:
+    case FLOW_PARTY_WARP_CONFIRM:
+    case FLOW_WARP_CONFIRM:
+        mpSystemMsg->setChoiceEnable(0, static_cast<sGUIExt*>(sGUI::getInstance())->isEnableRimWarpDecide(true), -1);
+        break;
+    default:
+        break;
+    }
+}
+
+inline void uGUIRimWarp::setupWarp() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->setGameMenuJumpPlace(getStageNo(), getPosNo());
+    if (mIsPartyWarp) {
+        sGame::getInstance()->setPartyWarpInfo(0, 0);
+    }
+    mWarpResult = WARP_RESULT_DECIDE;
+}
+
+inline void uGUIRimWarp::setupWindowActive() {
+    switch (mFlowId) {
+    case FLOW_NONE:
+    case FLOW_SERVER_WAIT:
+    case FLOW_WARP:
+    case FLOW_END:
+        break;
+    case FLOW_FAVORITE_WARP_CONFIRM:
+    case FLOW_PARTY_WARP_CONFIRM:
+    case FLOW_WARP_CONFIRM:
+    case FLOW_REGIST_CONFIRM:
+    case FLOW_OVERWRITE_CONFIRM:
+        if (mpSystemMsg != nullptr && !mpSystemMsg->mIsWindowActive) {
+            mpSystemMsg->setWindowActive(true);
+        }
+        break;
+    default:
+        setWindowActive(true);
+        break;
+    }
+}
+
+inline MtAllocator* uGUIRimWarp::cHeaderInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIRimWarp::cHeaderInfo::DTI);
+}
+
+inline MtAllocator* uGUIRimWarp::cListInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIRimWarp::cListInfo::DTI);
+}
+
+inline uGUIRimWarp::stDialog::stDialog() : mpInstNull(nullptr), mpInstAnimWindowFrame(nullptr) {
+}
+
+inline uGUIRimWarp::stDialogItem::stDialogItem() : mpInstAnim(nullptr), mpObjMsg(nullptr) {
+    // unproven
+}
+
+inline uGUIRimWarp::stList::stList() : mpInstAnimMask(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr), mpObjMsgNotice(nullptr), mListOffset(0), mCursorOffset(0.0f), mListBasePos(MtFloat2::Zero) {
+}
+
+inline uGUIRimWarp::stMain::stMain() : mpInstNull(nullptr), mpInstAnimWindow(nullptr), mpInstAnimWindowFrame(nullptr) {
+}
+
+inline uGUIRimWarp::stPlace::stPlace() : mpInstAnim(nullptr), mpObjMsgPlace(nullptr), mpObjMsgRim(nullptr), mpObjMsgRimVal(nullptr) {
+}
+
+inline uGUIRimWarp::stTop::stTop() : mpInstAnim(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr) {
+    // unproven
 }
 
 inline MtAllocator* uGUIRimWarp::getAllocator() {

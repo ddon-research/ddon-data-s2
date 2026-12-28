@@ -61,8 +61,18 @@ namespace nNetMsgData { namespace CtrlAction { void freeData(nNetMsgData::CtrlAc
 namespace nNetMsgData { namespace CtrlBase { nNetMsgData::CtrlBase::stMsgCtrlBaseData* deserialize(const nNetMsgData::Head::stMsgHead& head, nNetMsg::cDecoder& dec); } }
 namespace nNetMsgData { namespace CtrlBase { void freeData(nNetMsgData::CtrlBase::stMsgCtrlBaseData* pData); } }
 
-const MtDTI& nNetMsg::cNetMsgCtrlAction::getDTI() const {
-    return nNetMsg::cNetMsgCtrlAction::DTI;
+MtObject* nNetMsg::cNetMsgCtrlBase::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+void nNetMsg::cNetMsgCtrlBase::receiveControlBaseCore(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlBase::stMsgCtrlBaseData* pMsgData, u32 msgId) {
+    if (msgId != 40) {
+        ::cContextInterface::setSetWaitFlag(context.mpContextInstance, false);
+    }
+}
+
+MtObject* nNetMsg::cNetMsgCtrlAction::MyDTI::newInstance() const {
+    return new (16u) ::nNetMsg::cNetMsgCtrlAction;
 }
 
 void nNetMsg::cNetMsgCtrlAction::setupIncludePacket(uControl& ctrl) {
@@ -73,51 +83,6 @@ void nNetMsg::cNetMsgCtrlAction::setupIncludePacket(uControl& ctrl) {
 __attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendMessage(uControl& rfCtrl) {
     DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendMessage")
     return {};
-}
-
-bool nNetMsg::cNetMsgCtrlAction::receiveMessage(uControl& rfCtrl) {
-    if (this->::nNetMsg::cNetMsgBase::receiveMessageCore()) {
-        setupIncludePacket(rfCtrl);
-        nNetMsgData::CtrlBase::stMsgCtrlBaseData* t0 = ::nNetMsgData::CtrlBase::deserialize(*mpMsgHead, mDec);
-        if ((mpMsgCtrlBaseData = t0) != nullptr) {
-            if (mMsgId != 40) {
-                ::cContextInterface::setSetWaitFlag(rfCtrl.mContextInterface.mpContextInstance, false);
-                ::nNetMsgData::CtrlBase::freeData(mpMsgCtrlBaseData);
-                nNetMsgData::CtrlAction::stMsgCtrlActionData* t1 = ::nNetMsgData::CtrlAction::deserialize(*mpMsgHead, mDec, true);
-                if ((mpMsgCtrlActionData = t1) != nullptr) {
-                    ::nNetMsg::cNetMsgCtrlAction::receiveMessageCore(rfCtrl.mContextInterface, rfCtrl.getObjModel(), t1, mMsgId, getIncludePacket());
-                    ::nNetMsgData::CtrlAction::freeData(mpMsgCtrlActionData);
-                    return true;
-                } else {
-                    return false;
-                }
-            } else {
-                ::nNetMsgData::CtrlBase::freeData(t0);
-                nNetMsgData::CtrlAction::stMsgCtrlActionData* t1 = ::nNetMsgData::CtrlAction::deserialize(*mpMsgHead, mDec, true);
-                if ((mpMsgCtrlActionData = t1) != nullptr) {
-                    ::nNetMsg::cNetMsgCtrlAction::receiveMessageCore(rfCtrl.mContextInterface, rfCtrl.getObjModel(), t1, mMsgId, getIncludePacket());
-                    ::nNetMsgData::CtrlAction::freeData(mpMsgCtrlActionData);
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
-}
-
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receiveMessageCore(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData, u32 msgId, u32 includePacket) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receiveMessageCore")
-    /* stub */
-}
-
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::popPos(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData, bool set) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::popPos")
-    /* stub */
 }
 
 bool nNetMsg::cNetMsgCtrlAction::sendPktBase(uControl& rfCtrl) {
@@ -147,9 +112,107 @@ bool nNetMsg::cNetMsgCtrlAction::sendPktAction(uControl& rfCtrl) {
     return true;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendPktCondition(uControl& rfCtrl) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendPktCondition")
-    return {};
+bool nNetMsg::cNetMsgCtrlAction::sendPktCondition(uControl& rfCtrl) {
+    bool result = true;
+    cContextInterface& pInterface = rfCtrl.getContextInterface();
+    uDDOModel* pMod = rfCtrl.getObjModel();
+    
+    if (pMod && pMod->isEnemyLarge()) {
+        u32 hp = static_cast<u32>(pInterface.getSendBuffHp(0));
+        push(hp);
+        rfCtrl.updateBossCondSendInterval();
+    } else if (pMod && pMod->isEnemy()) {
+        u32 hp = static_cast<u32>(pInterface.getSendBuffHp(0));
+        push(hp);
+    } else if (pMod && pMod->isHuman()) {
+        u16 hp = static_cast<u16>(pInterface.getSendBuffHp(0));
+        push(hp);
+        u16 whiteHp = static_cast<u16>(pInterface.getSendBuffHpWhite());
+        push(whiteHp);
+        u32 stamina = 0;
+        uHuman* pHm = static_cast<uHuman*>(pMod);
+        if (pHm->getContextPlayerInfo()) {
+            stamina = static_cast<u32>(pHm->getContextPlayerInfo()->getStamina());
+        }
+        push(stamina);
+    } else {
+        u16 hp = static_cast<u16>(pInterface.getSendBuffHp(0));
+        push(hp);
+    }
+    
+    u16 useRegionBit = pInterface.getUseRegionBit();
+    push(useRegionBit);
+    
+    u32 useNum = 0;
+    u64 regionRateBit = 0;
+    for (u32 regionNo = 1; regionNo < 10; regionNo++) {
+        u8 check = 1;
+        bool isUseRegion = (useRegionBit & (check << regionNo)) != 0;
+        if (isUseRegion) {
+            u64 rate = 0;
+            HP_DATATYPE hpSub = pInterface.getHp(regionNo);
+            HP_DATATYPE hpSubMax = pInterface.getHpMax(regionNo);
+            if (hpSub == 0) {
+                rate = 0;
+            } else if (hpSub == hpSubMax) {
+                rate = 15;
+            } else {
+                HP_DATATYPE hpCheck = hpSubMax / 15;
+                if (hpCheck == 0) {
+                    rate = 1;
+                } else {
+                    rate = (hpSub + hpCheck) / hpCheck;
+                }
+            }
+            if (rate > 15) {
+                rate = 15;
+            }
+            regionRateBit |= (rate << (useNum * 4));
+            useNum++;
+        }
+    }
+    
+    if (useNum >= 9) {
+        push(regionRateBit);
+    } else if (useNum >= 5) {
+        u32 TempBit = static_cast<u32>(regionRateBit);
+        push(TempBit);
+    } else {
+        u16 TempBit = static_cast<u16>(regionRateBit);
+        push(TempBit);
+    }
+    
+    u16 tmp = pInterface.getSendBuffCommonWork();
+    push(tmp);
+    tmp = pInterface.getSendBuffCustomWork();
+    push(tmp);
+    
+    if (pMod && pMod->isCharacter()) {
+        pInterface.makeOcdMsgArray();
+        u32 num = pInterface.getOcdActiveMsgNum();
+        push(num);
+        for (u32 i = 0; i < num; i++) {
+            const nObjCondition::stOcdActiveMsg& msg = pInterface.getOcdActiveMsg(i);
+            push(msg.mOcdUIDMsg);
+            push(msg.mOcdActiveLvMsg);
+        }
+    }
+    
+    f32 enchantRate = pInterface.getEnchantRate();
+    push(enchantRate);
+    f32 ailmentDamage = pInterface.getAilmentDamage();
+    push(ailmentDamage);
+    
+    if (pMod && pMod->isEnemy()) {
+        f32 shake = pInterface.getShakeEndurance();
+        push(shake);
+    }
+    if (pMod && pMod->isEnemy()) {
+        f32 rageShrink = pInterface.getRageShrinkEndurance();
+        push(rageShrink);
+    }
+    
+    return result;
 }
 
 bool nNetMsg::cNetMsgCtrlAction::sendPktCliffHang(uControl& rfCtrl) {
@@ -199,14 +262,74 @@ bool nNetMsg::cNetMsgCtrlAction::sendPktEnemyClimb(uControl& rfCtrl) {
     return true;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendPktShlShot(uControl& rfCtrl) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendPktShlShot")
-    return {};
+bool nNetMsg::cNetMsgCtrlAction::sendPktShlShot(uControl& rfCtrl) {
+    cContextInterface& pinterface = rfCtrl.getContextInterface();
+    u8 sendNum = 0;
+    for (u32 i = 0; i < 8; i++) {
+        u32 shlSts = pinterface.getShlNetSts(i);
+        if (shlSts) {
+            sendNum++;
+        }
+    }
+    push(sendNum);
+    if (sendNum) {
+        for (u32 i = 0; i < 8; i++) {
+            u32 shlSts = pinterface.getShlNetSts(i);
+            if (shlSts) {
+                u8 index = static_cast<u8>(i);
+                push(index);
+                push(shlSts);
+                u8 shl_group = static_cast<u8>(pinterface.getShlGroup(i));
+                u8 shl_index = static_cast<u8>(pinterface.getShlIndex(i));
+                push(shl_group);
+                push(shl_index);
+                if (pinterface.isShlNetSts(cpShlShotCtrl::SHL_NET_STS_CONTROLER, i)) {
+                    u32 uid = pinterface.getShlUniqueId(i);
+                    push(uid);
+                }
+                if (pinterface.isShlNetSts(cpShlShotCtrl::SHL_NET_STS_POS, i)) {
+                    nNetMsgData::stNetPos pos = pinterface.getShlRealPos(i);
+                    push(pos.x); push(pos.y); push(pos.z);
+                }
+                if (pinterface.isShlNetSts(cpShlShotCtrl::SHL_NET_STS_TARGET_POS, i)) {
+                    nNetMsgData::stNetPos pos = pinterface.getShlTargetRealPos(i);
+                    push(pos.x); push(pos.y); push(pos.z);
+                }
+                if (pinterface.isShlNetSts(cpShlShotCtrl::SHL_NET_STS_TARGET_UID, i)) {
+                    u32 id = pinterface.getShlTargetUId(i);
+                    pushUniqueId(id);
+                }
+                if (pinterface.isShlNetSts(cpShlShotCtrl::SHL_NET_STS_DIR, i)) {
+                    MtVector3 dir = pinterface.getShlDir(i);
+                    push(dir.x); push(dir.y); push(dir.z);
+                }
+                if (pinterface.isShlNetSts(cpShlShotCtrl::SHL_NET_STS_LOCKON_ID, i)) {
+                    u8 lockonId = pinterface.getShlLockOnId(i);
+                    push(lockonId);
+                }
+            }
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendPktKillArea(uControl& rfCtrl) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendPktKillArea")
-    return {};
+bool nNetMsg::cNetMsgCtrlAction::sendPktKillArea(uControl& rfCtrl) {
+    cContextInterface& contextInterface = rfCtrl.getContextInterface();
+    bool isPlayer = (rfCtrl.getCtrlType() == 0);
+    s32 Buff[3];
+    for (s32 i = 0; i < 3; i++) {
+        Buff[i] = -1;
+    }
+    MtVector3 pos = sWorldOffset::getInstance()->getOffsetNetPos(contextInterface.getSendBuffNetPos());
+    u32 encountAreaNum = sSetManager::getInstance()->getEncountAreaNo(pos, Buff, 3);
+    if (isPlayer) {
+        cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+        cContextInterface::setEncountArea(pContext, Buff, encountAreaNum);
+    }
+    for (s32 i = 0; i < 3; i++) {
+        push(Buff[i]);
+    }
+    return true;
 }
 
 bool nNetMsg::cNetMsgCtrlAction::sendPktEnemyStatusCtrl(uControl& rfCtrl) {
@@ -308,34 +431,218 @@ bool nNetMsg::cNetMsgCtrlAction::sendMsgCaughtResult(uControl& rfCtrl) {
     return true;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendMsgActBow(uControl& ctrl) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendMsgActBow")
-    return {};
+bool nNetMsg::cNetMsgCtrlAction::sendMsgActBow(uControl& ctrl) {
+    uDDOModel* pObj = ctrl.getObjModel();
+    if (!pObj->isHuman()) {
+        return false;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(pObj);
+    u32 updateFlag = 0;
+    if (pHuman->isBowUpActUpdate()) {
+        nHumanBow::stNetData data = pHuman->popBowUpNetData();
+        updateFlag |= 1;
+        if (data.isAimPos()) { updateFlag |= 8; }
+        if (data.mIsShlShotNum) { updateFlag |= 16; }
+        if (data.mIsArrowNum) { updateFlag |= 32; }
+        if (data.mIsFirstFrame) { updateFlag |= 64; }
+    }
+    if (pHuman->isBowLowActUpdate()) {
+        nHumanBow::stNetData data = pHuman->popBowLowNetData();
+        updateFlag |= 2;
+        if (data.isAimPos()) { updateFlag |= 8; }
+        if (data.mIsShlShotNum) { updateFlag |= 16; }
+        if (data.mIsArrowNum) { updateFlag |= 32; }
+        if (data.mIsFirstFrame) { updateFlag |= 128; }
+    }
+    if (pHuman->isBowPeriodUpdate()) {
+        nHumanBow::stNetData data = pHuman->popBowPeriodNetData();
+        updateFlag |= 4;
+        if (data.isAimPos()) { updateFlag |= 8; }
+        if (data.mIsShlShotNum) { updateFlag |= 16; }
+        if (data.mIsArrowNum) { updateFlag |= 32; }
+    }
+    if (!updateFlag) { updateFlag |= 8; }
+    push(updateFlag);
+    if (updateFlag & 1) {
+        nHumanBow::stNetData data = pHuman->popBowUpNetData();
+        push(data.mType);
+        push(data.mActNo);
+        push(data.mSkillType);
+        push(data.mBowNetBit);
+        uDDOModel* pObj = ctrl.getObjModel();
+        uHuman* pHm = static_cast<uHuman*>(pObj);
+        u8 type = pHm->mpJob03->getShotArrowType();
+        push(type);
+        if (updateFlag & 16) {
+            u8 shotNum = data.mShlShotNum;
+            push(shotNum);
+            for (u32 i = 0; i < shotNum; i++) {
+                pushUniqueId(data.mTargetUId[i]);
+                push(data.mLockOnID[i]);
+            }
+        }
+        if (updateFlag & 32) {
+            u8 arrowNum = data.mArrowNum;
+            push(arrowNum);
+        }
+    }
+    if (updateFlag & 2) {
+        nHumanBow::stNetData data = pHuman->popBowLowNetData();
+        push(data.mType);
+        push(data.mActNo);
+        push(data.mSkillType);
+        push(data.mBowNetBit);
+        if (updateFlag & 32) {
+            u8 arrowNum = data.mArrowNum;
+            push(arrowNum);
+        }
+    }
+    if (updateFlag & 4) {
+        nHumanBow::stNetData data = pHuman->popBowPeriodNetData();
+        if (updateFlag & 32) {
+            u8 arrowNum = data.mArrowNum;
+            push(arrowNum);
+        }
+    }
+    if (updateFlag & 8) {
+        nNetMsgData::stNetPos aimPos;
+        aimPos = sWorldOffset::getInstance()->getRealNetPos(pHuman->getBowNetAimPos());
+        push(aimPos.x);
+        push(aimPos.y);
+        push(aimPos.z);
+    }
+    return true;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendMsgMasterParam(uControl& rfCtrl) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendMsgMasterParam")
-    return {};
+bool nNetMsg::cNetMsgCtrlAction::sendMsgMasterParam(uControl& rfCtrl) {
+    cContextInterface& pInterface = rfCtrl.getContextInterface();
+    uDDOModel* pObj = rfCtrl.getObjModel();
+    if (pObj == nullptr) {
+        return false;
+    }
+    u16 useRegionBit = pInterface.getUseRegionBit();
+    push(useRegionBit);
+    if (pObj->mIsEnemyLarge) {
+        u32 hp;
+        for (u32 regionNo = 1; regionNo < 10; regionNo++) {
+            bool isUseRegion = (useRegionBit & (1 << regionNo)) != 0;
+            if (isUseRegion) {
+                hp = pInterface.getHp(regionNo);
+                push(hp);
+            }
+        }
+    } else if (pObj->isEnemy()) {
+        u32 hp;
+        for (u32 regionNo = 1; regionNo < 10; regionNo++) {
+            bool isUseRegion = (useRegionBit & (1 << regionNo)) != 0;
+            if (isUseRegion) {
+                hp = pInterface.getHp(regionNo);
+                push(hp);
+            }
+        }
+    } else {
+        u16 hp;
+        for (u32 regionNo = 1; regionNo < 10; regionNo++) {
+            bool isUseRegion = (useRegionBit & (1 << regionNo)) != 0;
+            if (isUseRegion) {
+                hp = pInterface.getHp(regionNo);
+                push(hp);
+            }
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendMsgOmAction(uControl& rfCtrl, u32 msgId) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendMsgOmAction")
-    return {};
+bool nNetMsg::cNetMsgCtrlAction::sendMsgOmAction(uControl& rfCtrl, u32 msgId) {
+    cContextInterface& pInterface = rfCtrl.getContextInterface();
+    nNetMsgData::stNetPos pos;
+    f32 angle;
+    MtQuaternion quat;
+    pos = pInterface.getOmReleaseRealPos();
+    angle = pInterface.getOmReleaseAngle();
+    quat = pInterface.getOmReleaseQuat();
+    push(pos.x);
+    push(pos.y);
+    push(pos.z);
+    push(angle);
+    if (msgId == nNetMsgData::nCtrl::NET_MSG_ID_OM_THROW) {
+        push(quat.w);
+        push(quat.x);
+        push(quat.y);
+        push(quat.z);
+    }
+    return true;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendMsgStickShlParam(uControl& rfCtrl) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendMsgStickShlParam")
-    return {};
+bool nNetMsg::cNetMsgCtrlAction::sendMsgStickShlParam(uControl& rfCtrl) {
+    cContextInterface& pInterface = rfCtrl.getContextInterface();
+    u32 uid = pInterface.getStickUniqueId();
+    u8 joint = pInterface.getStickJointNo();
+    u8 group = pInterface.getStickShlGroup();
+    u8 index = pInterface.getStickShlIndex();
+    MtVector3 offset = pInterface.getStickJointOffset();
+    MtVector3 dir = pInterface.getStickDirection();
+    if (pInterface.isStickCreateControl()) {
+        u8 flg = 1;
+        u32 shlUId = pInterface.getStickShlUniqueId();
+        push(flg);
+        pushUniqueId(shlUId);
+    } else {
+        u8 flg = 0;
+        push(flg);
+    }
+    pInterface.setIsStickCreateControl(false);
+    pushUniqueId(uid);
+    push(joint);
+    push(group);
+    push(index);
+    push(offset.x);
+    push(offset.y);
+    push(offset.z);
+    push(dir.x);
+    push(dir.y);
+    push(dir.z);
+    return true;
 }
 
-__attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendMsgCustomSkillSync(uControl& rfCtrl) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendMsgCustomSkillSync")
-    return {};
-}
-
-__attribute__((weak)) bool nNetMsg::cNetMsgCtrlAction::sendMsgDamageCore(uControl& rfCtrl, const cDamageMsg* pMsg, bool isServer) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::sendMsgDamageCore")
-    return {};
+bool nNetMsg::cNetMsgCtrlAction::sendMsgCustomSkillSync(uControl& rfCtrl) {
+    cContextPlayerInfo* pInfo = rfCtrl.getContextInterface().getContextPlayerInfo();
+    if (!pInfo) {
+        return false;
+    }
+    
+    u8 custom1[2];
+    u8 custom2[2];
+    u8 custom3[2];
+    u8 custom4[2];
+    u8 custom1Lv[2];
+    u8 custom2Lv[2];
+    u8 custom3Lv[2];
+    u8 custom4Lv[2];
+    
+    for (u32 i = 0; i < 2; i++) {
+        custom1[i] = pInfo->getCustomSkillPalletL(nHuman::CUSTOM_SKILL_PALLET_1, static_cast<nHuman::CUSTOM_SKILL_GROUP>(i));
+        custom2[i] = pInfo->getCustomSkillPalletL(nHuman::CUSTOM_SKILL_PALLET_2, static_cast<nHuman::CUSTOM_SKILL_GROUP>(i));
+        custom3[i] = pInfo->getCustomSkillPalletR(nHuman::CUSTOM_SKILL_PALLET_1, static_cast<nHuman::CUSTOM_SKILL_GROUP>(i));
+        custom4[i] = pInfo->getCustomSkillPalletR(nHuman::CUSTOM_SKILL_PALLET_2, static_cast<nHuman::CUSTOM_SKILL_GROUP>(i));
+        custom1Lv[i] = pInfo->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(custom1[i]));
+        custom2Lv[i] = pInfo->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(custom2[i]));
+        custom3Lv[i] = pInfo->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(custom3[i]));
+        custom4Lv[i] = pInfo->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(custom4[i]));
+    }
+    
+    for (u32 i = 0; i < 2; i++) {
+        push<u8>(custom1[i]);
+        push<u8>(custom2[i]);
+        push<u8>(custom3[i]);
+        push<u8>(custom4[i]);
+        push<u8>(custom1Lv[i]);
+        push<u8>(custom2Lv[i]);
+        push<u8>(custom3Lv[i]);
+        push<u8>(custom4Lv[i]);
+    }
+    
+    return true;
 }
 
 bool nNetMsg::cNetMsgCtrlAction::sendMsgShlRequestFromSlave(uControl& rfCtrl) {
@@ -352,14 +659,133 @@ bool nNetMsg::cNetMsgCtrlAction::sendMsgShlRequestFromSlave(uControl& rfCtrl) {
     return true;
 }
 
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receivePktCondition(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receivePktCondition")
+bool nNetMsg::cNetMsgCtrlAction::receiveMessage(uControl& rfCtrl) {
+    if (this->::nNetMsg::cNetMsgBase::receiveMessageCore()) {
+        setupIncludePacket(rfCtrl);
+        nNetMsgData::CtrlBase::stMsgCtrlBaseData* t0 = ::nNetMsgData::CtrlBase::deserialize(*mpMsgHead, mDec);
+        if ((mpMsgCtrlBaseData = t0) != nullptr) {
+            if (mMsgId != 40) {
+                ::cContextInterface::setSetWaitFlag(rfCtrl.mContextInterface.mpContextInstance, false);
+                ::nNetMsgData::CtrlBase::freeData(mpMsgCtrlBaseData);
+                nNetMsgData::CtrlAction::stMsgCtrlActionData* t1 = ::nNetMsgData::CtrlAction::deserialize(*mpMsgHead, mDec, true);
+                if ((mpMsgCtrlActionData = t1) != nullptr) {
+                    ::nNetMsg::cNetMsgCtrlAction::receiveMessageCore(rfCtrl.mContextInterface, rfCtrl.getObjModel(), t1, mMsgId, getIncludePacket());
+                    ::nNetMsgData::CtrlAction::freeData(mpMsgCtrlActionData);
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                ::nNetMsgData::CtrlBase::freeData(t0);
+                nNetMsgData::CtrlAction::stMsgCtrlActionData* t1 = ::nNetMsgData::CtrlAction::deserialize(*mpMsgHead, mDec, true);
+                if ((mpMsgCtrlActionData = t1) != nullptr) {
+                    ::nNetMsg::cNetMsgCtrlAction::receiveMessageCore(rfCtrl.mContextInterface, rfCtrl.getObjModel(), t1, mMsgId, getIncludePacket());
+                    ::nNetMsgData::CtrlAction::freeData(mpMsgCtrlActionData);
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receiveMessageCore(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData, u32 msgId, u32 includePacket) {
+    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receiveMessageCore")
     /* stub */
 }
 
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receivePktCliffHang(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receivePktCliffHang")
-    /* stub */
+void nNetMsg::cNetMsgCtrlAction::receivePktCondition(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
+    HP_DATATYPE hp = pMsgData->mHp;
+    context.setHp(hp, 0);
+    if (hp == 0) {
+        context.setIsDead(true, 0);
+    } else {
+        context.setIsDead(false, 0);
+    }
+    if (pMsgData->mIsHuman) {
+        context.setHpWhite(pMsgData->mHpWhite);
+        context.setStamina(static_cast<f32>(pMsgData->mStamina));
+    }
+    bool isCalcHpMax = true;
+    if (pMsgData->mIsEnemy) {
+        isCalcHpMax = context.isHpMax_calc();
+    }
+    bool isRegionBreak[10] = {};
+    u16 useRegionBit = pMsgData->mUseRegionBit;
+    u64 regionRateBit = pMsgData->mRegionRateBit;
+    u32 useNum = 0;
+    for (u32 regionNo = 1; regionNo < 10; regionNo++) {
+        u8 check = 1;
+        bool isUseRegion = (useRegionBit & (check << regionNo)) != 0;
+        if (isUseRegion) {
+            u8 mask = 15;
+            u8 rate = (regionRateBit >> (useNum * 4)) & mask;
+            HP_DATATYPE hpSubMax = context.getHpMax(regionNo);
+            HP_DATATYPE hpCheck = isCalcHpMax ? hpSubMax / 15 : 66;
+            HP_DATATYPE hpSub = hpCheck * rate;
+            if (hpSub == 0) {
+                if (!context.isDead(regionNo)) {
+                    isRegionBreak[regionNo] = true;
+                }
+                context.setIsDead(true, regionNo);
+                context.setHp(0, regionNo);
+            } else {
+                context.setIsDead(false, regionNo);
+            }
+            if (isCalcHpMax) {
+                context.setHp(hpSub, regionNo);
+            }
+            useNum++;
+        }
+    }
+    context.setCommonWork(pMsgData->mCommonWork);
+    context.setCustomWork(pMsgData->mCustomWork);
+    if (pMsgData->mIsCharacter) {
+        context.resetOcdActiveDataAll(false);
+        u32 num = pMsgData->mOcdActiveMsgNum;
+        for (u32 i = 0; i < num; i++) {
+            nObjCondition::stOcdActiveInfo& info = pMsgData->mOcdActiveMsgArray[i];
+            nObjCondition::stOcdActiveData data;
+            data.setInfo(info, true);
+            context.setOcdActiveData(info.mBank, info.mIndex, data, false);
+        }
+    }
+    context.setEnchantRate(pMsgData->mEnchantRate);
+    context.setAilmentDamage(pMsgData->mAilmentDamage);
+    if (pMsgData->mIsEnemy) {
+        context.setShakeEndurance(pMsgData->mShakeEndurance);
+        context.setRageShrinkEndurance(pMsgData->mRageShrinkEndurance);
+    }
+    if (pModel != nullptr) {
+        pModel->setupContextCondition(true);
+        for (u32 i = 1; i < 10; i++) {
+            if (isRegionBreak[i]) {
+                pModel->callbackRegionBreakSlave(i);
+            }
+        }
+    }
+}
+
+void nNetMsg::cNetMsgCtrlAction::receivePktCliffHang(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
+    MtVector3 cliffPos;
+    MtVector3 cliffNormal;
+    MtVector3 cliffStartPos;
+    MtVector3 cliffStartOldPos;
+    cliffPos = sWorldOffset::getInstance()->getOffsetNetPos(pMsgData->mCliffPos);
+    cliffNormal.x = pMsgData->mCliffNormal.x;
+    cliffNormal.y = pMsgData->mCliffNormal.y;
+    cliffNormal.z = pMsgData->mCliffNormal.z;
+    cliffStartPos = sWorldOffset::getInstance()->getOffsetNetPos(pMsgData->mCliffStartPos);
+    cliffStartOldPos = sWorldOffset::getInstance()->getOffsetNetPos(pMsgData->mCliffStartOldPos);
+    context.setCliffPos(cliffPos);
+    context.setCliffNormal(cliffNormal);
+    context.setCliffStartPos(cliffStartPos);
+    context.setCliffStartOldPos(cliffStartOldPos);
 }
 
 void nNetMsg::cNetMsgCtrlAction::receivePktEnemyClimb(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
@@ -382,33 +808,85 @@ void nNetMsg::cNetMsgCtrlAction::receivePktEnemyClimb(cContextInterface& context
 }
 
 void nNetMsg::cNetMsgCtrlAction::receivePktTarget(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    // Approximate from the ELF
-    u32 t0 = pMsgData->mTargetUid;
-    u32 tgtUid = ::nNetMsg::cNetMsgBase::popUniqueId(t0);
-    sWorldOffset* t2 = ::sWorldOffset::getInstance();
-    MtVector3 frame88(t2->getOffsetNetPos(pMsgData->mTargetPos));
-    f32 t3 = frame88.x;
-    f32 t4 = frame88.y;
-    f32 t5 = frame88.z;
-    cContextInstance* t6 = context.mpContextInstance;
-    cContextCharacter* t7 = context.mpContextCharacter;
-    ::cContextInterface::setTargetUid(t6, t7, tgtUid);
-    cContextInstance* t9 = context.mpContextInstance;
-    cContextCharacter* t10 = context.mpContextCharacter;
+    u32 tgtUid = cNetMsgBase::popUniqueId(pMsgData->mTargetUid);
     MtVector3 tag;
-    ::cContextInterface::setTargetPos(t9, t10, tag);
-    if (pModel == nullptr) {
-        return;
-    }
-    unsigned int t12 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pModel) + 16);
-    if (pModel->isEnable()) {
+    tag = sWorldOffset::getInstance()->getOffsetNetPos(pMsgData->mTargetPos);
+    context.setTargetUid(tgtUid);
+    context.setTargetPos(tag);
+    if (pModel != nullptr && pModel->isEnable()) {
         pModel->setupContextTarget(true);
     }
 }
 
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receivePktShlShot(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receivePktShlShot")
-    /* stub */
+void nNetMsg::cNetMsgCtrlAction::receivePktShlShot(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
+    u8 receiveNum = pMsgData->mReceiveNum;
+    context.setShlShotReceiveNum(receiveNum);
+    if (receiveNum && pMsgData->mpShlShot) {
+        for (u32 i = 0; i < receiveNum; ++i) {
+            u8 index = pMsgData->mpShlShot[i].mIndex;
+            u8 shlGroup = pMsgData->mpShlShot[i].mShlGroup;
+            u8 shlIndex = pMsgData->mpShlShot[i].mShlIndex;
+            u32 shlSts = pMsgData->mpShlShot[i].mShlStatus;
+            nNetMsgData::CtrlAction::stShlShot* pShlShot = &pMsgData->mpShlShot[i];
+            if (shlSts) {
+                context.setShlNetSts(shlSts, index);
+                context.setShlGroup(shlGroup, index);
+                context.setShlIndex(shlIndex, index);
+                bool isNow = false;
+                if (shlSts & cpShlShotCtrl::SHL_NET_STS_NO_ACTION) {
+                    isNow = true;
+                }
+                if (shlSts & cpShlShotCtrl::SHL_NET_STS_CONTROLER) {
+                    u32 uid = pShlShot->mUid;
+                    context.setShlUniqueId(uid, index);
+                }
+                if (shlSts & cpShlShotCtrl::SHL_NET_STS_POS) {
+                    MtVector3 pos;
+                    pos = sWorldOffset::getInstance()->getOffsetNetPos(pShlShot->mPos);
+                    context.setShlPos(pos, index);
+                }
+                if (shlSts & cpShlShotCtrl::SHL_NET_STS_TARGET_POS) {
+                    MtVector3 pos;
+                    pos = sWorldOffset::getInstance()->getOffsetNetPos(pShlShot->mTargetPos);
+                    context.setShlTarget(pos, index);
+                }
+                if (shlSts & cpShlShotCtrl::SHL_NET_STS_TARGET_UID) {
+                    u32 id = popUniqueId(pShlShot->mId);
+                    context.setShlTargetUId(id, index);
+                }
+                if (shlSts & cpShlShotCtrl::SHL_NET_STS_DIR) {
+                    MtVector3 dir;
+                    dir.x = pShlShot->mDir.x;
+                    dir.y = pShlShot->mDir.y;
+                    dir.z = pShlShot->mDir.z;
+                    context.setShlDir(dir, index);
+                }
+                if (shlSts & cpShlShotCtrl::SHL_NET_STS_LOCKON_ID) {
+                    u8 lockOnId = pShlShot->mShlLockOnId;
+                    context.setShlLockOnId(lockOnId, index);
+                }
+                if (isNow) {
+                    cpShlShotCtrl::cShlShotReqInfo info;
+                    info.addShotSts(static_cast<cpShlShotCtrl::SHL_NET_STS>(context.getShlNetSts(index)));
+                    if (shlSts & cpShlShotCtrl::SHL_NET_STS_POS) { info.mPos = context.getShlPos(index); }
+                    if (shlSts & cpShlShotCtrl::SHL_NET_STS_TARGET_POS) { info.mTargetPos = context.getShlTarget(index); }
+                    if (shlSts & cpShlShotCtrl::SHL_NET_STS_TARGET_UID) { info.mTargetUId = context.getShlTargetUId(index); }
+                    if (shlSts & cpShlShotCtrl::SHL_NET_STS_CONTROLER) { info.mShlUId = context.getShlUniqueId(index); }
+                    if (shlSts & cpShlShotCtrl::SHL_NET_STS_DIR) { info.mDirection = context.getShlDir(index); }
+                    info.mShotGroup = context.getShlGroup(index);
+                    info.mShotIndex = context.getShlIndex(index);
+                    if (shlSts & cpShlShotCtrl::SHL_NET_STS_LOCKON_ID) { info.mLockOnIndex = context.getShlLockOnId(index); }
+                    info.mShotTimer = 0.0f;
+                    if (info.isShotSts(cpShlShotCtrl::SHL_NET_STS_DIR_CALC)) { info.mIsCalcDirTargetPos = true; }
+                    if (pModel) { pModel->getShlShotCtrlPtr()->requestShotShell(info, true); }
+                    context.setShlNetSts(0, index);
+                    context.setIsShlReqSlave(false, index);
+                    context.setShlGroup(-1, index);
+                    context.setShlIndex(-1, index);
+                }
+            }
+        }
+    }
 }
 
 void nNetMsg::cNetMsgCtrlAction::receivePktEnemyStatusCtrl(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
@@ -446,24 +924,86 @@ void nNetMsg::cNetMsgCtrlAction::receivePktEnemyStatusCtrl(cContextInterface& co
     }
 }
 
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receivePktStateLive(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receivePktStateLive")
-    /* stub */
+void nNetMsg::cNetMsgCtrlAction::receivePktEnemyWaitting(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
+    context.setEnemyWaitting(pMsgData->mEnemyWaitting);
+    if (pModel != nullptr && pModel->isEnemy()) {
+        static_cast<uEnemy*>(pModel)->setEnemyWaitting(pMsgData->mEnemyWaitting, false);
+    }
 }
 
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receivePktEnemyWaitting(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receivePktEnemyWaitting")
-    /* stub */
+void nNetMsg::cNetMsgCtrlAction::receivePktEnemyStartWait(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
+    context.setEnemyStartWait(pMsgData->mEnemyStartWait);
+    if (pModel != nullptr && pModel->isEnemy()) {
+        static_cast<uEnemy*>(pModel)->setStartWait(pMsgData->mEnemyStartWait, false);
+    }
 }
 
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receivePktEnemyStartWait(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receivePktEnemyStartWait")
-    /* stub */
+void nNetMsg::cNetMsgCtrlAction::receivePktStateLive(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
+    cContextInstance* pSetInst = context.getContextInstance();
+    cContextInterface SetContext;
+    SetContext.setContextInstance(pSetInst);
+    u32 state = pMsgData->mStateLive;
+    SetContext.setStateLive(state);
+    SetContext.setStateLiveChange(false);
+    if (state == 513) {
+        popPos(SetContext, pModel, pMsgData, true);
+        if (pModel != nullptr) {
+            pModel->updateInterpolatePos(SetContext.getNetPos(), true);
+        }
+    }
+    cContextInstHm* pInst = SetContext.getContextInstHm();
+    if (pInst != nullptr && sContextManager::getInstance()->isPartyMember(pInst)) {
+        s32 msgNo = -1;
+        if (state == 513) {
+            switch (SetContext.getHumanType()) {
+            case 0: msgNo = 26; break;
+            case 1: msgNo = 27; break;
+            }
+        } else if (state == 514) {
+            switch (SetContext.getHumanType()) {
+            case 0: msgNo = 29; break;
+            case 1: msgNo = 30; break;
+            }
+        } else if (state == 512) {
+            switch (SetContext.getHumanType()) {
+            case 0: msgNo = 32; break;
+            case 1: msgNo = 33; break;
+            }
+        }
+        if (msgNo != -1) {
+            MtString charName;
+            cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, SetContext.getFirstName(), SetContext.getLastName(), nullptr);
+            sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), msgNo), 20, nullptr, true, charName.ptr(), nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+        }
+    }
+    if (pModel != nullptr) {
+        pModel->setupContextStateLive(true);
+    }
 }
 
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receiveMsgSlaveDamage(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receiveMsgSlaveDamage")
-    /* stub */
+void nNetMsg::cNetMsgCtrlAction::receiveMsgSlaveDamage(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
+    if (pModel == nullptr || !pModel->isEnable()) {
+        return;
+    }
+    if (!pModel->isMaster()) {
+        return;
+    }
+    cDamageMsg dmMsg;
+    dmMsg.setAttackerUID(cNetMsgBase::popUniqueId(pMsgData->mAtkUID));
+    dmMsg.setAttackParamUID(pMsgData->mAtkParamUID);
+    dmMsg.setDfdNodeUID(pMsgData->mdfdNodeUID);
+    dmMsg.setAtkAdjustUniqueId(pMsgData->mAtkAdjustUniqueId);
+    dmMsg.setAttackAttr(pMsgData->mAttackAttr);
+    MtVector3 damage_dir;
+    damage_dir.x = pMsgData->mDamageDir.x;
+    damage_dir.y = pMsgData->mDamageDir.y;
+    damage_dir.z = pMsgData->mDamageDir.z;
+    dmMsg.setDamageDir(damage_dir);
+    if (nLayout::getUniqueIDKind(cNetMsgBase::popUniqueId(pMsgData->mAtkUID)) == nLayout::U_SHL) {
+        dmMsg.setShlOwnerUID(cNetMsgBase::popUniqueId(pMsgData->mShlOwnerUID));
+    }
+    dmMsg.onReceiveFlag();
+    pModel->addDamageMsg(dmMsg);
 }
 
 void nNetMsg::cNetMsgCtrlAction::receiveMsgCatchRequest(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
@@ -518,9 +1058,115 @@ void nNetMsg::cNetMsgCtrlAction::receiveMsgCaughtResult(cContextInterface& conte
     }
 }
 
-__attribute__((weak)) void nNetMsg::cNetMsgCtrlAction::receiveMsgActBow(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    DDON_STUB("nNetMsg::cNetMsgCtrlAction::receiveMsgActBow")
-    /* stub */
+void nNetMsg::cNetMsgCtrlAction::receiveMsgActBow(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
+    if (pModel == nullptr || !pModel->isHuman()) {
+        return;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(pModel);
+    
+    bool isBowAct = false;
+    u32 actNo = pHuman->getActMgrPtr()->getActionNo();
+    if (pHuman->getJob() == nHuman::JOB_ID_03) {
+        if (actNo == 0x2002 || actNo == 0x2003) {
+            isBowAct = true;
+        }
+    }
+    if (pHuman->getJob() == nHuman::JOB_ID_06) {
+        if (actNo == 0x1037) {
+            isBowAct = true;
+        }
+    } else if (pHuman->getJob() == nHuman::JOB_ID_08) {
+        if (actNo == 0x2000 || actNo == 0x2001) {
+            isBowAct = true;
+        }
+    }
+    
+    bool isNextBowAct = false;
+    if (context.getIsReqAction(0)) {
+        u32 contextActNo = context.getActNo(0);
+        if (pHuman->getJob() == nHuman::JOB_ID_03) {
+            if (contextActNo == 0x2002 || contextActNo == 0x2003) {
+                isNextBowAct = true;
+            }
+        }
+        if (pHuman->getJob() == nHuman::JOB_ID_08) {
+            if (contextActNo == 0x2000 || contextActNo == 0x2001) {
+                isNextBowAct = true;
+            }
+        }
+    }
+    
+    if (!isBowAct && !isNextBowAct) {
+        return;
+    }
+    
+    u8 updateFlag = pMsgData->mBowNetUpdateFlag;
+    if (updateFlag & 0x1) {
+        nHumanBow::stNetData data;
+        data.mType = pMsgData->mBowNetDataUp.mType;
+        data.mActNo = pMsgData->mBowNetDataUp.mActNo;
+        data.mBowNetBit = pMsgData->mBowNetDataUp.mBowNetBit;
+        data.mSkillType = pMsgData->mBowNetDataUp.mSkillType;
+        data.mArrowNum = pMsgData->mBowNetDataUp.mArrowNum;
+        data.mIsArrowNum = pMsgData->mBowNetDataUp.mIsArrowNum;
+        data.mShlShotNum = pMsgData->mBowNetDataUp.mShlShotNum;
+        for (u32 i = 0; i < data.mShlShotNum; i++) {
+            data.mTargetUId[i] = popUniqueId(pMsgData->mBowNetDataUp.mTargetUId[i]);
+            data.mLockOnID[i] = pMsgData->mBowNetDataUp.mLockOnId[i];
+        }
+        if (updateFlag & 0x40) {
+            data.mIsFirstFrame = true;
+        }
+        pHuman->pushBowUpNetData(data);
+    
+        if (pHuman->getJob() == nHuman::JOB_ID_03) {
+            pHuman->mpJob03->setShotArrowType(pMsgData->mBowArrowType);
+            if (data.mActNo == 4) {
+                pHuman->mpJob03->setKeepAdjustSpecialArrow(pMsgData->mBowArrowType);
+            }
+        }
+        if (pHuman->getJob() == nHuman::JOB_ID_08 && data.mActNo == 4) {
+            pHuman->resetAtkAdjust();
+            pHuman->mpJob08->lockOnDamageAdjust(data.mBowNetBit);
+        }
+    }
+    
+    if (updateFlag & 0x2) {
+        nHumanBow::stNetData data;
+        data.mType = pMsgData->mBowNetDataLow.mType;
+        data.mActNo = pMsgData->mBowNetDataLow.mActNo;
+        data.mBowNetBit = pMsgData->mBowNetDataLow.mBowNetBit;
+        data.mSkillType = pMsgData->mBowNetDataLow.mSkillType;
+        data.mArrowNum = pMsgData->mBowNetDataUp.mArrowNum;
+        data.mIsArrowNum = pMsgData->mBowNetDataUp.mIsArrowNum;
+        if (updateFlag & 0x80) {
+            data.mIsFirstFrame = true;
+        }
+        pHuman->pushBowLowNetData(data);
+    
+        switch (data.mActNo) {
+        case 4:
+        case 5:
+        case 6:
+            pHuman->getSlavePtr()->setInterpolateType(4);
+            break;
+        default:
+            break;
+        }
+    }
+    
+    if (updateFlag & 0x4) {
+        nHumanBow::stNetData data;
+        data.mArrowNum = pMsgData->mBowNetDataUp.mArrowNum;
+        data.mIsArrowNum = pMsgData->mBowNetDataUp.mIsArrowNum;
+        pHuman->pushBowPeriodNetData(data);
+    }
+    
+    if (updateFlag & 0x8) {
+        MtVector3 aimPos;
+        aimPos = sWorldOffset::getInstance()->getOffsetNetPos(pMsgData->mBowNetAimPos);
+        pHuman->setBowNetAimPos(aimPos);
+    }
 }
 
 void nNetMsg::cNetMsgCtrlAction::receiveMsgMasterParam(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
@@ -550,34 +1196,27 @@ void nNetMsg::cNetMsgCtrlAction::receiveMsgMasterParam(cContextInterface& contex
 }
 
 void nNetMsg::cNetMsgCtrlAction::receiveMsgOmAction(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData, u32 msgId) {
-    // Approximate from the ELF
-    MtVector3 frame104(::sWorldOffset::getInstance()->getOffsetNetPos(pMsgData->mOmReleasePos));
+    f32 angle;
+    MtQuaternion quat;
     MtVector3 pos;
-    pos.x = frame104.x;
-    pos.y = frame104.y;
-    pos.z = frame104.z;
-    ::cContextInterface::setOmReleasePos(context.mpContextInstance, context.mpContextCharacter, pos);
-    ::cContextInterface::setOmReleaseAngle(context.mpContextInstance, context.mpContextCharacter, pMsgData->mOmReleaseAngle);
+    pos = sWorldOffset::getInstance()->getOffsetNetPos(pMsgData->mOmReleasePos);
+    context.setOmReleasePos(pos);
+    angle = pMsgData->mOmReleaseAngle;
+    context.setOmReleaseAngle(angle);
     if (msgId == 34) {
-        MtQuaternion quat;
+        quat.w = pMsgData->mOmReleaseQuatW;
         quat.x = pMsgData->mOmReleaseQuatX;
         quat.y = pMsgData->mOmReleaseQuatY;
         quat.z = pMsgData->mOmReleaseQuatZ;
-        quat.w = pMsgData->mOmReleaseQuatW;
-        ::cContextInterface::setOmReleaseQuat(context.mpContextInstance, context.mpContextCharacter, quat);
-        if (pModel != nullptr) {
-            if (pModel->isEnable()) {
-                if (pModel->getCatchCtrlPtr() != nullptr) {
-                    pModel->getCatchCtrlPtr()->setThrowOm();
-                }
-            }
-        }
-    } else {
-        if (pModel != nullptr) {
-            if (pModel->isEnable()) {
-                if (pModel->getCatchCtrlPtr() != nullptr) {
-                    pModel->getCatchCtrlPtr()->setPutOm();
-                }
+        context.setOmReleaseQuat(quat);
+    }
+    if (pModel != nullptr && pModel->isEnable()) {
+        cpCatchCtrl* pCc = pModel->getCatchCtrlPtr();
+        if (pCc != nullptr) {
+            if (msgId == 34) {
+                pCc->setThrowOm();
+            } else {
+                pCc->setPutOm();
             }
         }
     }
@@ -646,56 +1285,83 @@ void nNetMsg::cNetMsgCtrlAction::receiveMsgCustomSkillChange(cContextInterface& 
 }
 
 void nNetMsg::cNetMsgCtrlAction::receiveMsgShlRequestFromSlave(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData) {
-    // Approximate from the ELF
-    if (pModel != nullptr) {
-        unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pModel) + 16);
-        if (pModel->isEnable()) {
-            u32 t3 = pMsgData->mShlRequestShlOwnerUID;
-            u32 uniq_id = ::nNetMsg::cNetMsgBase::popUniqueId(t3);
-            for (unsigned int i0_3 = 0; i0_3 <= 7u; i0_3 += 1u) {
-                sPlayerManager* t4 = ::sPlayerManager::getInstance();
-                uHuman* pPartyMenber = t4->getPlayerParty(static_cast<s32>(i0_3));
-                if (pPartyMenber != nullptr) {
-                    u32 t6 = pPartyMenber->mUnitParam;
-                    if (t6 == uniq_id) {
-                        if (!pPartyMenber->isMaster()) {
-                            break;
-                        } else {
-                            u32 t8 = pMsgData->mShlRequestShlOwnerUID;
-                            u32 t9 = ::nNetMsg::cNetMsgBase::popUniqueId(t8);
-                            u32 t11 = pMsgData->mShlRequestTargetUID;
-                            u32 t12 = ::nNetMsg::cNetMsgBase::popUniqueId(t11);
-                            u32 t14 = pMsgData->mShlRequestShotSys;
-                            u8 t15 = pMsgData->mShlRequestShotGroup;
-                            u8 t16 = pMsgData->mShlRequestShotIndex;
-                            u8 t17 = pMsgData->mShlRequestLockOnIndex;
-                            nHuman::stShellRequestMsg frame72;
-                            frame72.mTargetUID = t12;
-                            frame72.mShotSys = t14;
-                            frame72.mShotGroup = t15;
-                            frame72.mShotIndex = t16;
-                            frame72.mLockOnIndex = t17;
-                            pPartyMenber->registShlRequest(frame72);
-                        }
-                    }
-                }
+    if (pModel == nullptr || !pModel->isEnable()) {
+        return;
+    }
+    u32 uniq_id = cNetMsgBase::popUniqueId(pMsgData->mShlRequestShlOwnerUID);
+    for (u32 i = 0; i < 8; i++) {
+        uHuman* pPartyMenber = sPlayerManager::getInstance()->getPlayerParty(i);
+        if (pPartyMenber == nullptr) {
+            continue;
+        }
+        if (pPartyMenber->mUnitParam == uniq_id) {
+            if (!pPartyMenber->isMaster()) {
+                break;
             }
+            nHuman::stShellRequestMsg msg;
+            msg.mShlOwnerUID = cNetMsgBase::popUniqueId(pMsgData->mShlRequestShlOwnerUID);
+            msg.mTargetUID = cNetMsgBase::popUniqueId(pMsgData->mShlRequestTargetUID);
+            msg.mShotSys = pMsgData->mShlRequestShotSys;
+            msg.mShotGroup = pMsgData->mShlRequestShotGroup;
+            msg.mShotIndex = pMsgData->mShlRequestShotIndex;
+            msg.mLockOnIndex = pMsgData->mShlRequestLockOnIndex;
+            pPartyMenber->registShlRequest(msg);
         }
     }
 }
 
-MtObject* nNetMsg::cNetMsgCtrlAction::MyDTI::newInstance() const {
-    return new (16u) ::nNetMsg::cNetMsgCtrlAction;
-}
-
-void nNetMsg::cNetMsgCtrlBase::receiveControlBaseCore(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlBase::stMsgCtrlBaseData* pMsgData, u32 msgId) {
-    if (msgId != 40) {
-        ::cContextInterface::setSetWaitFlag(context.mpContextInstance, false);
+void nNetMsg::cNetMsgCtrlAction::popPos(cContextInterface& context, uDDOModel* pModel, nNetMsgData::CtrlAction::stMsgCtrlActionData* pMsgData, bool set) {
+    MtVector3 pos;
+    f32 moveSpeed;
+    f32 moveAngle;
+    pos = sWorldOffset::getInstance()->getOffsetNetPos(pMsgData->mPos);
+    moveSpeed = pMsgData->mMoveSpeed;
+    moveAngle = pMsgData->mMoveAngle;
+    if (set) {
+        if (context.getPosReceiveInterval() < 0) {
+            context.setPosReceiveInterval(0);
+        } else {
+            context.setPosReceiveInterval(MtNetTime::getInstance()->getTotalTime() - context.getPosReceiveTime());
+        }
+        context.setPosReceiveTime(MtNetTime::getInstance()->getTotalTime());
+        context.setNetPos(pos);
+        context.setMoveSpeed(moveSpeed);
+        context.setMoveAngle(moveAngle);
+        if (pModel != nullptr) {
+            pModel->setupContextPos(true);
+        }
     }
 }
 
-MtObject* nNetMsg::cNetMsgCtrlBase::MyDTI::newInstance() const {
-    return nullptr;
+bool nNetMsg::cNetMsgCtrlAction::sendMsgDamageCore(uControl& rfCtrl, const cDamageMsg* pMsg, bool isServer) {
+    if (pMsg == nullptr) {
+        return false;
+    }
+    u32 atkUID = pMsg->getAttackerUID();
+    u64 atkParamUID = pMsg->getAttackParamUID();
+    u64 dfdNodeUID = pMsg->getDfdNodeUID();
+    u16 atkAdjustUID = pMsg->getAtkAdjustUniqueId();
+    MtVector3 damage_dir = pMsg->getDamageDir();
+    u32 AtkAttr = pMsg->getAttackAttr();
+    pushUniqueId(atkUID);
+    push(atkParamUID);
+    push(dfdNodeUID);
+    push(atkAdjustUID);
+    if (!isServer) {
+        push(damage_dir.x);
+        push(damage_dir.y);
+        push(damage_dir.z);
+    }
+    push(AtkAttr);
+    if (nLayout::getUniqueIDKind(atkUID) == nLayout::U_SHL) {
+        u32 ownerID = pMsg->getShlOwnerUID();
+        pushUniqueId(ownerID);
+    }
+    return true;
+}
+
+const MtDTI& nNetMsg::cNetMsgCtrlAction::getDTI() const {
+    return nNetMsg::cNetMsgCtrlAction::DTI;
 }
 
 inline nNetMsg::cNetMsgCtrlBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

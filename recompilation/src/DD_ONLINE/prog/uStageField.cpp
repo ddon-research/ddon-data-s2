@@ -42,8 +42,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uStageFieldCtrl::getDTI() const {
-    return uStageFieldCtrl::DTI;
+inline uStageFieldCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uStageFieldCtrl::MyDTI uStageFieldCtrl::DTI("uStageFieldCtrl", &::cUnit::DTI, 192ul, 0u, 0u);
+
+alignas(4) unsigned char uStageFieldCtrl_mSplitDataTbl_bytes[48] __asm__("_ZN15uStageFieldCtrl13mSplitDataTblE") = {0x6e, 0x00, 0x00, 0x00, 0x00, 0x50, 0x43, 0xc7, 0x00, 0x40, 0x9c, 0xc7, 0x0a, 0x00, 0x0a, 0x00, 0x00, 0x40, 0x1c, 0x46, 0x00, 0x40, 0x1c, 0x46, 0x78, 0x00, 0x00, 0x00, 0x00, 0x24, 0x74, 0xc8, 0x00, 0x50, 0x43, 0xc8, 0x32, 0x00, 0x2d, 0x00, 0x00, 0x40, 0x1c, 0x46, 0x00, 0x40, 0x1c, 0x46};
+
+MtObject* uStageFieldCtrl::MyDTI::newInstance() const {
+    return new (16u) uStageFieldCtrl;
 }
 
 void* uStageFieldCtrl::operator new(size_t sz, u32 align) {
@@ -109,48 +115,230 @@ void uStageFieldCtrl::setup() {
     }
 }
 
-__attribute__((weak)) void uStageFieldCtrl::move() {
-    DDON_STUB("uStageFieldCtrl::move")
-    /* stub */
+bool uStageFieldCtrl::updateLot(bool isBlocking, bool update) {
+    bool ans = false;
+    s32 x;
+    s32 z;
+    s32 xmin;
+    s32 xmax;
+    s32 zmin;
+    s32 zmax;
+    cSplitLot* pSplitLot;
+    
+    calcEnableSplitAreaRange(mNowX, mNowZ, xmin, xmax, zmin, zmax);
+    
+    u32 idx = 0;
+    while (idx < mSplitLotAry.length()) {
+        pSplitLot = mSplitLotAry[idx];
+        if (pSplitLot != nullptr) {
+            if (pSplitLot->getStatus() == cSplitBase::STATUS_LOADING) {
+                if (pSplitLot->updateLotSbcResourceUsage()) {
+                    pSplitLot->setLotResource();
+                }
+            } else if (pSplitLot->getStatus() == cSplitBase::STATUS_USAGE) {
+                pSplitLot->setLotResource();
+            }
+    
+            if (pSplitLot->getStatus() >= cSplitBase::STATUS_COMPLETE) {
+                bool outside = false;
+                x = pSplitLot->getX();
+                z = pSplitLot->getZ();
+                if (x < xmin || x > xmax || z < zmin || z > zmax) {
+                    outside = true;
+                } else if (!checkPlayerRange(x, z)) {
+                    outside = true;
+                }
+    
+                if (!outside && pSplitLot->getStatus() != cSplitBase::STATUS_ERASE && pSplitLot->getStatus() != cSplitBase::STATUS_KILL) {
+                    idx++;
+                    continue;
+                }
+                switch (pSplitLot->getStatus()) {
+                case cSplitBase::STATUS_COMPLETE:
+                    pSplitLot->setStatus(cSplitBase::STATUS_ERASE);
+                    pSplitLot->eraseInsListUnit();
+                    break;
+                case cSplitBase::STATUS_ERASE:
+                    pSplitLot->eraseWait();
+                    break;
+                case cSplitBase::STATUS_KILL:
+                    mCS.lock();
+                    mSplitLotAry.erase(idx);
+                    mCS.unlock();
+                    continue;
+                default:
+                    continue;
+                }
+            }
+        }
+        idx++;
+    }
+    
+    for (x = xmin; x <= xmax; x++) {
+        for (z = zmin; z <= zmax; z++) {
+            bool setEnable = true;
+            for (u32 i = 0; i < mSplitLotAry.length(); i++) {
+                pSplitLot = mSplitLotAry[i];
+                if (pSplitLot != nullptr) {
+                    if (pSplitLot->getX() == x && pSplitLot->getZ() == z) {
+                        setEnable = false;
+                        break;
+                    }
+                }
+            }
+            if (setEnable) {
+                setEnable = isBlockArcLoadOk(x, z);
+                if (setEnable && mIsSetup) {
+                    setEnable = checkPlayerRange(x, z);
+                }
+            }
+            if (setEnable) {
+                pSplitLot = new (16u) cSplitLot();
+                if (pSplitLot != nullptr) {
+                    pSplitLot->setStatus(isBlocking ? cSplitBase::STATUS_USAGE : cSplitBase::STATUS_LOADING);
+                    pSplitLot->setXZ(x, z);
+                    mCS.lock();
+                    mSplitLotAry.add(pSplitLot);
+                    mCS.unlock();
+    
+                    sSetManager::getInstance()->createSplitUnitSet(rLayout::TYPE_NPC, x, z, isBlocking);
+                    sSetManager::getInstance()->createSplitUnitSet(rLayout::TYPE_SCR, x, z, isBlocking);
+                    sSetManager::getInstance()->createSplitUnitSet(rLayout::TYPE_PLAN, x, z, isBlocking);
+                    sSetManager::getInstance()->createSplitUnitSet(rLayout::TYPE_TARGET, x, z, isBlocking);
+                    ans = true;
+                }
+            }
+        }
+    }
+    
+    return ans;
+}
+
+void uStageFieldCtrl::move() {
+    updateXZ();
+    bool update = false;
+    updateArc(false, update);
+    updateLot(true, update);
+    if (!mIsSetupOffsetModel) {
+        uScheduler* pMdlSchdl = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getScrSchdl();
+        if (pMdlSchdl && pMdlSchdl->getUnitNum()) {
+            u32 num = 0;
+            MtVector3 ofsPos(MtVector3::Zero);
+            if (sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
+                ofsPos = sWorldOffset::getInstance()->getWorldAbsoluteOffset();
+            }
+            for (u32 i = 0; i < pMdlSchdl->getUnitNum(); i++) {
+                cUnit* punit = pMdlSchdl->getUnit(i);
+                if (punit && punit->isEnable()) {
+                    if (punit->isKindOf(uScrModel::DTI)) {
+                        static_cast<uScrModel*>(punit)->setOffsetPos(ofsPos);
+                    } else if (punit->isKindOf(uScrBaseModel::DTI)) {
+                        static_cast<uScrBaseModel*>(punit)->setOffsetPos(ofsPos);
+                    } else if (punit->isKindOf(uSkyWaterModel::DTI)) {
+                        static_cast<uSkyWaterModel*>(punit)->setOffsetPos(ofsPos);
+                    }
+                    num++;
+                }
+            }
+            if (num == pMdlSchdl->getUnitNum()) {
+                pMdlSchdl->setMove(false);
+                pMdlSchdl->setPause(true);
+                mIsSetupOffsetModel = true;
+            }
+        }
+    }
+    if (!mIsSetupOffsetLight) {
+        uScheduler* pLightSchdl = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getLightSchdl();
+        if (pLightSchdl && pLightSchdl->getUnitNum()) {
+            if (pLightSchdl->getUnitNum()) {
+                u32 num = 0;
+                for (u32 i = 0; i < pLightSchdl->getUnitNum(); i++) {
+                    cUnit* punit = pLightSchdl->getUnit(i);
+                    if (punit && punit->isEnable()) {
+                        if (punit->isKindOf(uPointLightExt::DTI)) {
+                            static_cast<uPointLightExt*>(punit)->setEnableSchedulerWorldOffset(true);
+                        } else if (punit->isKindOf(uSpotLightExt::DTI)) {
+                            static_cast<uSpotLightExt*>(punit)->setEnableSchedulerWorldOffset(true);
+                        }
+                        num++;
+                    }
+                }
+                if (num == pLightSchdl->getUnitNum()) {
+                    mIsSetupOffsetLight = true;
+                }
+            }
+        }
+    }
+    mIsSetup = true;
+}
+
+void uStageFieldCtrl::updateXZ() {
+    mOldX = mNowX;
+    mOldZ = mNowZ;
+    if (sWorldOffset::getInstance()->isWorldOffset()) {
+        mNowX = sWorldOffset::getInstance()->getX();
+        mNowZ = sWorldOffset::getInstance()->getZ();
+        return;
+    }
+    MtVector3 pos = getMyPlayerPos();
+    calcFieldArea(pos, mNowX, mNowZ);
+}
+
+bool uStageFieldCtrl::updateArc(bool isBlocking, bool update) {
+    bool ans = false;
+    s32 x;
+    s32 z;
+    s32 xmin;
+    s32 xmax;
+    s32 zmin;
+    s32 zmax;
+    cSplitArc* pSplitArc;
+    calcEnableSplitAreaRange(mNowX, mNowZ, xmin, xmax, zmin, zmax);
+    u32 idx = 0;
+    while (idx < mSplitArcAry.length()) {
+        pSplitArc = mSplitArcAry[idx];
+        if (pSplitArc != nullptr) {
+            bool outside = false;
+            x = pSplitArc->getX();
+            z = pSplitArc->getZ();
+            if (x < xmin || x > xmax || z < zmin || z > zmax) {
+                outside = true;
+            } else if (!checkPlayerRange(x, z)) {
+                outside = true;
+            }
+            if (outside) {
+                mSplitArcAry.erase(idx);
+                continue;
+            }
+        }
+        idx++;
+    }
+    for (x = xmin; x <= xmax; x++) {
+        for (z = zmin; z <= zmax; z++) {
+            bool setEnable = true;
+            for (u32 i = 0; i < mSplitArcAry.length(); i++) {
+                pSplitArc = mSplitArcAry[i];
+                if (pSplitArc != nullptr && pSplitArc->getX() == x && pSplitArc->getZ() == z) {
+                    setEnable = false;
+                    break;
+                }
+            }
+            if (setEnable && mIsSetup) {
+                setEnable = checkPlayerRange(x, z);
+            }
+            if (setEnable) {
+                pSplitArc = new (16u) cSplitArc;
+                if (pSplitArc != nullptr) {
+                    pSplitArc->setArcTicket(sGame::getInstance()->getStageNo(), x, z, nullptr, -1);
+                    mSplitArcAry.add(pSplitArc);
+                }
+            }
+        }
+    }
+    return ans;
 }
 
 void uStageFieldCtrl::draw(cDraw* pDraw) {
-}
-
-void uStageFieldCtrl::kill() {
-    cUnit::kill();
-    u32 idx = 0;
-    while (idx < mSplitLotAry.length()) {
-        cSplitLot* pSplitLot = mSplitLotAry[idx];
-        if (pSplitLot != nullptr) {
-            mCS.lock();
-            mSplitLotAry.erase(idx);
-            mCS.unlock();
-        } else {
-            idx++;
-        }
-    }
-    idx = 0;
-    while (idx < mSplitArcAry.length()) {
-        cSplitArc* pSplitArc = mSplitArcAry[idx];
-        if (pSplitArc != nullptr) {
-            mSplitArcAry.erase(idx);
-        } else {
-            idx++;
-        }
-    }
-}
-
-void uStageFieldCtrl::updatePtr() {
-    u32 idx = 0;
-    if (mSplitLotAry.mLength != 0) {
-        do {
-            if (mSplitLotAry.getBuffer()[static_cast<int>(idx)] != nullptr) {
-                static_cast<cSplitLot*>(mSplitLotAry.getBuffer()[static_cast<int>(idx)])->updatePtr();
-            }
-            idx += 1u;
-        } while (idx < mSplitLotAry.mLength);
-    }
 }
 
 void uStageFieldCtrl::initSplitData(s32 stageNo) {
@@ -195,29 +383,63 @@ bool uStageFieldCtrl::calcFieldArea(const MtVector3& pos, s32& outX, s32& outZ) 
     }
 }
 
-__attribute__((weak)) void uStageFieldCtrl::sbcSetMatrix() {
-    DDON_STUB("uStageFieldCtrl::sbcSetMatrix")
-    /* stub */
-}
-
-__attribute__((weak)) void uStageFieldCtrl::setBlockArcLoad(s32 stageNo, MtVector3& plPos) {
-    DDON_STUB("uStageFieldCtrl::setBlockArcLoad")
-    /* stub */
-}
-
-bool uStageFieldCtrl::isBlockArcLoadOk() {
-    for (u32 i = 0; i < mSplitArcAry.length(); i++) {
-        cSplitArc* pSplitArc = mSplitArcAry[i];
-        if (pSplitArc != nullptr && pSplitArc->mArcTicket != sArchiveManager::INVALID_TICKET && !sArchiveManager::getInstance()->isTicketLoadFinish(pSplitArc->mArcTicket)) {
-            return false;
+void uStageFieldCtrl::kill() {
+    cUnit::kill();
+    u32 idx = 0;
+    while (idx < mSplitLotAry.length()) {
+        cSplitLot* pSplitLot = mSplitLotAry[idx];
+        if (pSplitLot != nullptr) {
+            mCS.lock();
+            mSplitLotAry.erase(idx);
+            mCS.unlock();
+        } else {
+            idx++;
         }
     }
-    return true;
+    idx = 0;
+    while (idx < mSplitArcAry.length()) {
+        cSplitArc* pSplitArc = mSplitArcAry[idx];
+        if (pSplitArc != nullptr) {
+            mSplitArcAry.erase(idx);
+        } else {
+            idx++;
+        }
+    }
 }
 
-__attribute__((weak)) void uStageFieldCtrl::updateXZ() {
-    DDON_STUB("uStageFieldCtrl::updateXZ")
-    /* stub */
+void uStageFieldCtrl::updatePtr() {
+    u32 idx = 0;
+    if (mSplitLotAry.mLength != 0) {
+        do {
+            if (mSplitLotAry.getBuffer()[static_cast<int>(idx)] != nullptr) {
+                static_cast<cSplitLot*>(mSplitLotAry.getBuffer()[static_cast<int>(idx)])->updatePtr();
+            }
+            idx += 1u;
+        } while (idx < mSplitLotAry.mLength);
+    }
+}
+
+void uStageFieldCtrl::sbcSetMatrix() {
+    if (sArea::getInstance()->getArea(2) == nullptr) {
+        return;
+    }
+    MtVector3 vec(MtVector3::Zero);
+    if (sWorldOffset::getInstance()->getStatus() != sWorldOffset::ST_NONE) {
+        vec.x += sWorldOffset::getInstance()->getWorldAbsoluteOffset().x;
+        vec.z += sWorldOffset::getInstance()->getWorldAbsoluteOffset().z;
+    }
+    MtQuaternion quat(MtQuaternion::Identity);
+    MtMatrix wmat(MtMatrix::Zero);
+    wmat.setRotateQuaternion(quat);
+    wmat.m[3] = MtVector4(vec, 1.0f);
+    for (u32 j = 0; j < 3; ++j) {
+        if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getScrSbcHandle(j) != sCollision::INVALID_HANDLE) {
+            sCollision::getInstance()->setMatrixAll(static_cast<aStage*>(sArea::getInstance()->getArea(2))->getScrSbcHandle(j), &wmat, true);
+        }
+        if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getEffSbcHandle(j) != sCollision::INVALID_HANDLE) {
+            sCollision::getInstance()->setMatrixAll(static_cast<aStage*>(sArea::getInstance()->getArea(2))->getEffSbcHandle(j), &wmat, true);
+        }
+    }
 }
 
 bool uStageFieldCtrl::checkPlayerRange(s32 x, s32 z) {
@@ -248,24 +470,42 @@ bool uStageFieldCtrl::checkPlayerRangePos(s32 x, s32 z, MtVector3& pos) const {
     return length < enableLength;
 }
 
-__attribute__((weak)) bool uStageFieldCtrl::updateLot(bool isBlocking, bool update) {
-    DDON_STUB("uStageFieldCtrl::updateLot")
-    return {};
+void uStageFieldCtrl::setBlockArcLoad(s32 stageNo, MtVector3& plPos) {
+    s32 nowX;
+    s32 nowZ;
+    s32 x;
+    s32 z;
+    s32 xmin;
+    s32 xmax;
+    s32 zmin;
+    s32 zmax;
+    calcFieldArea(plPos, nowX, nowZ);
+    calcEnableSplitAreaRange(nowX, nowZ, xmin, xmax, zmin, zmax);
+    for (x = xmin; x <= xmax; x++) {
+        for (z = zmin; z <= zmax; z++) {
+            if (checkPlayerRangePos(x, z, plPos)) {
+                cSplitArc* pSplitArc = new (16u) cSplitArc();
+                if (pSplitArc != nullptr) {
+                    pSplitArc->setArcTicket(stageNo, x, z, nullptr, -1);
+                    mSplitArcAry.add(pSplitArc);
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) bool uStageFieldCtrl::updateArc(bool isBlocking, bool update) {
-    DDON_STUB("uStageFieldCtrl::updateArc")
-    return {};
+bool uStageFieldCtrl::isBlockArcLoadOk() {
+    for (u32 i = 0; i < mSplitArcAry.length(); i++) {
+        cSplitArc* pSplitArc = mSplitArcAry[i];
+        if (pSplitArc != nullptr && pSplitArc->mArcTicket != sArchiveManager::INVALID_TICKET && !sArchiveManager::getInstance()->isTicketLoadFinish(pSplitArc->mArcTicket)) {
+            return false;
+        }
+    }
+    return true;
 }
 
-inline uStageFieldCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uStageFieldCtrl::MyDTI uStageFieldCtrl::DTI("uStageFieldCtrl", &::cUnit::DTI, 192ul, 0u, 0u);
-
-alignas(4) unsigned char uStageFieldCtrl_mSplitDataTbl_bytes[48] __asm__("_ZN15uStageFieldCtrl13mSplitDataTblE") = {0x6e, 0x00, 0x00, 0x00, 0x00, 0x50, 0x43, 0xc7, 0x00, 0x40, 0x9c, 0xc7, 0x0a, 0x00, 0x0a, 0x00, 0x00, 0x40, 0x1c, 0x46, 0x00, 0x40, 0x1c, 0x46, 0x78, 0x00, 0x00, 0x00, 0x00, 0x24, 0x74, 0xc8, 0x00, 0x50, 0x43, 0xc8, 0x32, 0x00, 0x2d, 0x00, 0x00, 0x40, 0x1c, 0x46, 0x00, 0x40, 0x1c, 0x46};
-
-MtObject* uStageFieldCtrl::MyDTI::newInstance() const {
-    return new (16u) uStageFieldCtrl;
+const MtDTI& uStageFieldCtrl::getDTI() const {
+    return uStageFieldCtrl::DTI;
 }
 
 template MtTypedArray<cSplitArc>::~MtTypedArray();

@@ -23,6 +23,7 @@ class MtVector3;
 class cDraw;
 class cResource;
 class rCnsIK;
+class uFullbodyIKHuman2;
 class uModel;
 
 // Declarations
@@ -39,6 +40,7 @@ using u32 = unsigned int;
 
 class uCnsIK : public uConstraint
 {
+    friend class uFullbodyIKHuman2;
 public:
     enum LIMIT_MODE
     {

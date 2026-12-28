@@ -280,8 +280,21 @@ inline MtColorF::MtColorF(const MtColor& c) {
     a = c.a * (1.0f / 255.0f);
 }
 
+inline MtColorF::MtColorF(const MtColorF& c) {
+    // unproven
+    r = c.r;
+    g = c.g;
+    b = c.b;
+    a = c.a;
+}
+
 inline MtColorF::operator MtColor() const {
     return MtColor(*this);
+}
+
+inline MtColorF MtColorF::operator*(const f32 s) {
+    // unproven
+    return MtColorF(r * s, g * s, b * s, a * s);
 }
 
 inline MtColorHLS::MtColorHLS(f32 _h, f32 _l, f32 _s) {

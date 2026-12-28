@@ -275,6 +275,80 @@ inline cCommonSkyFogData::cCommonSkyFogData() {
     init();
 }
 
+inline void cCommonSkyFogData::copyData(cCommonSkyFogData* pData) {
+    mColor = pData->mColor;
+    mIntensity = pData->mIntensity;
+    mDensity = pData->mDensity;
+    mExponentDensity = pData->mExponentDensity;
+    mStart = pData->mStart;
+    mEnd = pData->mEnd;
+    mKind = pData->mKind;
+    mId = pData->mId;
+}
+
+inline MtVector3 cCommonSkyFogData::getColor() {
+    // unproven
+    return mColor;
+}
+
+inline f32 cCommonSkyFogData::getDensity() {
+    return mDensity;
+}
+
+inline f32 cCommonSkyFogData::getEnd() {
+    return mEnd;
+}
+
+inline f32 cCommonSkyFogData::getExponentDensity() {
+    return mExponentDensity;
+}
+
+inline f32 cCommonSkyFogData::getIntensity() {
+    return mIntensity;
+}
+
+inline u32 cCommonSkyFogData::getKind() {
+    // unproven
+    return mKind;
+}
+
+inline f32 cCommonSkyFogData::getStart() {
+    return mStart;
+}
+
+inline f32 cCommonSkyFogData::getSupplementFrame() {
+    // unproven
+    return mSupplementFrame;
+}
+
+inline void cCommonSkyFogData::initFromData(cCommonSkyFogData* pData) {
+    mIsEnable = pData->mIsEnable;
+    mSupplementFrame = pData->mSupplementFrame;
+    copyData(pData);
+}
+
+inline bool cCommonSkyFogData::isEnable() {
+    return mIsEnable;
+}
+
+inline bool cCommonSkyFogData::isSameData(cCommonSkyFogData* pData) {
+    return mId == pData->mId;
+}
+
+inline void uSkyColorFog::updateEndData(cCommonSkyFogData* lEndData) {
+    if (!mEndData.isSameData(lEndData)) {
+        if (mEndData.getKind() == cCommonSkyFogData::CSFK_NONE) {
+            mBlendPassage = lEndData->getSupplementFrame();
+        } else {
+            mBlendPassage = 0.0f;
+            mStartData.initFromData(&mReflectData);
+        }
+        mEndData.initFromData(lEndData);
+    } else {
+        mEndData.initFromData(lEndData);
+    }
+}
+
 inline MtAllocator* cCommonSkyFogData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCommonSkyFogData::DTI);
 }

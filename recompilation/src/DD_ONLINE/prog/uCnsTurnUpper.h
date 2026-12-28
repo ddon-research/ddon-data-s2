@@ -99,6 +99,12 @@ inline void* uCnsTurnUpper::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uCnsTurnUpper::resetRotInfo() {
+    // unproven
+    mRot = MtVector3::Zero;
+    mTurnSpeed = -1.0f;
+}
+
 inline void* uCnsTurnUpper::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uCnsTurnUpper::DTI)->memAlloc(sz, align, ::uCnsTurnUpper::DTI.::MtDTI::getID());
 }

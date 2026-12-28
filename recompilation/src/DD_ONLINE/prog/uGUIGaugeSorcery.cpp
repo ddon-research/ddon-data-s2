@@ -34,6 +34,37 @@
 #include "uGUIBase.h"
 #include "uHuman.h"
 #include "uPlayer.h"
+
+template <typename T>
+void SetObjectCurrentFrame(T* object, f32 frame, bool changeFixFrame) {
+    if (object != nullptr) {
+        object->setCurrentFrame(frame, changeFixFrame);
+    }
+}
+
+f32 GetCurrentFrame(cGUIObject* object) {
+    return object != nullptr ? object->getCurrentFrame() : -1.0f;
+}
+
+bool IsObjectAnimationEnd(cGUIObject* object) {
+    bool is_end = true;
+    if (object != nullptr) {
+        const u32 frame_count = object->getFrameCount();
+        if (frame_count != 0) {
+            const f32 current_frame = object->getCurrentFrame();
+            if (0.0f <= current_frame && static_cast<u32>(current_frame) < frame_count) {
+                is_end = false;
+            }
+        }
+    }
+    return is_end;
+}
+
+void SetCurrentFrame(uGUIGaugeSorcery::FontTexObjs& fontTexObjs, f32 frame, bool changeFixFrame) {
+    for (u32 i = 0; i < fontTexObjs.size(); i++) {
+        SetObjectCurrentFrame(fontTexObjs[i], frame, changeFixFrame);
+    }
+}
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -48,8 +79,120 @@ static const SuccessCountSeqId SuccessCountSeqIds[4] = {
     {20, 1000005},
 };
 
-const MtDTI& uGUIGaugeSorcery::getDTI() const {
-    return uGUIGaugeSorcery::DTI;
+inline uGUIGaugeSorcery::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGaugeSorcery::MyDTI uGUIGaugeSorcery::DTI("uGUIGaugeSorcery", &::uGUIBase::DTI, 3216ul, 0u, 0u);
+
+void SetChildSequenceId(cGUIObjChildAnimationRoot* pOBJ_msg_fix_base_fix_font, uGUIGaugeSorcery::FontTexObjs& fontTexObjs, u32 id, bool isReset) {
+    cGUIObjTexture* t0 = fontTexObjs.elems[0];
+    if (t0 != nullptr) {
+        f32 t1 = t0->getCurrentFrame();
+        if (pOBJ_msg_fix_base_fix_font != nullptr) {
+            pOBJ_msg_fix_base_fix_font->setChildSequenceId(id);
+            pOBJ_msg_fix_base_fix_font->setCurrentFrame(0.0f, false);
+            cGUIObjTexture* t5 = fontTexObjs.elems[0];
+            if (t5 != nullptr) {
+                t5->setCurrentFrame(t1, true);
+                cGUIObjTexture* t8 = fontTexObjs.elems[1];
+                if (t8 != nullptr) {
+                    t8->setCurrentFrame(t1, true);
+                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                    if (t11 != nullptr) {
+                        t11->setCurrentFrame(t1, true);
+                    }
+                } else {
+                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                    if (t11 != nullptr) {
+                        t11->setCurrentFrame(t1, true);
+                    }
+                }
+            } else {
+                cGUIObjTexture* t8 = fontTexObjs.elems[1];
+                if (t8 != nullptr) {
+                    t8->setCurrentFrame(t1, true);
+                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                    if (t11 != nullptr) {
+                        t11->setCurrentFrame(t1, true);
+                    }
+                } else {
+                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                    if (t11 != nullptr) {
+                        t11->setCurrentFrame(t1, true);
+                    }
+                }
+            }
+        } else {
+            t0->setCurrentFrame(t1, true);
+            cGUIObjTexture* t8 = fontTexObjs.elems[1];
+            if (t8 != nullptr) {
+                t8->setCurrentFrame(t1, true);
+                cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                if (t11 != nullptr) {
+                    t11->setCurrentFrame(t1, true);
+                }
+            } else {
+                cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                if (t11 != nullptr) {
+                    t11->setCurrentFrame(t1, true);
+                }
+            }
+        }
+    } else {
+        float t2 = -1.0f;
+        if (pOBJ_msg_fix_base_fix_font != nullptr) {
+            pOBJ_msg_fix_base_fix_font->setChildSequenceId(id);
+            pOBJ_msg_fix_base_fix_font->setCurrentFrame(0.0f, false);
+            cGUIObjTexture* t5 = fontTexObjs.elems[0];
+            if (t5 != nullptr) {
+                t5->setCurrentFrame(t2, true);
+                cGUIObjTexture* t8 = fontTexObjs.elems[1];
+                if (t8 != nullptr) {
+                    t8->setCurrentFrame(t2, true);
+                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                    if (t11 != nullptr) {
+                        t11->setCurrentFrame(t2, true);
+                    }
+                } else {
+                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                    if (t11 != nullptr) {
+                        t11->setCurrentFrame(t2, true);
+                    }
+                }
+            } else {
+                cGUIObjTexture* t8 = fontTexObjs.elems[1];
+                if (t8 != nullptr) {
+                    t8->setCurrentFrame(t2, true);
+                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                    if (t11 != nullptr) {
+                        t11->setCurrentFrame(t2, true);
+                    }
+                } else {
+                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                    if (t11 != nullptr) {
+                        t11->setCurrentFrame(t2, true);
+                    }
+                }
+            }
+        } else {
+            cGUIObjTexture* t8 = fontTexObjs.elems[1];
+            if (t8 != nullptr) {
+                t8->setCurrentFrame(t2, true);
+                cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                if (t11 != nullptr) {
+                    t11->setCurrentFrame(t2, true);
+                }
+            } else {
+                cGUIObjTexture* t11 = fontTexObjs.elems[2];
+                if (t11 != nullptr) {
+                    t11->setCurrentFrame(t2, true);
+                }
+            }
+        }
+    }
+}
+
+MtObject* uGUIGaugeSorcery::MyDTI::newInstance() const {
+    return new (16u) uGUIGaugeSorcery;
 }
 
 void* uGUIGaugeSorcery::operator new(size_t sz, u32 align) {
@@ -198,9 +341,72 @@ bool uGUIGaugeSorcery::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIGaugeSorcery::setup() {
-    DDON_STUB("uGUIGaugeSorcery::setup")
-    /* stub */
+void uGUIGaugeSorcery::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(7), true);
+    getCastInstance(mpINST_Null, 5);
+    setInstNull(mpINST_Null, true);
+    getCastInstance(mpINST_Null_all, 57);
+    getCastInstance(mpINST_Null_cursor, 100);
+    getCastInstance(mpINST_cursor, 99);
+    getCastInstance(mpINST_msg_fix_base, 77);
+    getCastObject(mpOBJ_msg_fix_base_m_btn, 77, 89);
+    getCastObject(mpOBJ_msg_fix_base_Null_rate, 77, 93);
+    getCastObject(mpOBJ_msg_fix_base_m_stock, 77, 88);
+    getCastObject(mpOBJ_msg_fix_base_m_stock01, 77, 25);
+    getCastObject(mpOBJ_msg_fix_base_arrow, 77, 23);
+    getCastObject(mpOBJ_msg_fix_base_fix_font, 77, 72);
+    if (mpOBJ_msg_fix_base_fix_font != nullptr) {
+        mFontTexObjs[0] = static_cast<cGUIObjTexture*>(mpOBJ_msg_fix_base_fix_font->getChildAnimationObjectFromId(2));
+        if (mpOBJ_msg_fix_base_fix_font != nullptr) {
+            mFontTexObjs[1] = static_cast<cGUIObjTexture*>(mpOBJ_msg_fix_base_fix_font->getChildAnimationObjectFromId(5));
+            if (mpOBJ_msg_fix_base_fix_font != nullptr) {
+                mFontTexObjs[2] = static_cast<cGUIObjTexture*>(mpOBJ_msg_fix_base_fix_font->getChildAnimationObjectFromId(10));
+            }
+        }
+    }
+    getCastObject(mpOBJ_msg_fix_base_fix_gauge, 77, 68);
+    if (mpOBJ_msg_fix_base_fix_gauge != nullptr) {
+        getCastObject(mpOBJ_fix_gauge_f_gauge00, mpOBJ_msg_fix_base_fix_gauge, 32);
+        getCastObject(mpOBJ_fix_gauge_f_gauge01, mpOBJ_msg_fix_base_fix_gauge, 33);
+    }
+    getCastInstance(mpINST_ef_base, 79);
+    getCastObject(mpOBJ_ef_base_ColorAdjust, mpINST_ef_base, 70);
+    stPoint& point0 = mPoints[0];
+    getCastInstance(point0.mpINST_Null, 81);
+    cGUIUtility::setVisible(point0.mpINST_Null, false);
+    getCastInstance(point0.mpINST_point, 58);
+    getCastObject(point0.mpOBJ_point_ColorAdjust00, point0.mpINST_point, 3);
+    for (u32 i = 1; i < 32; i++) {
+        stPoint& point = mPoints[i];
+        getCastDupliInstance(point.mpINST_Null, point0.mpINST_Null);
+        if (point.mpINST_Null != nullptr) {
+            point.mpINST_Null->setExecuteTree(true);
+        }
+        cGUIUtility::setVisible(point.mpINST_Null, false);
+        if (point.mpINST_Null == nullptr) {
+            point.mpINST_point = nullptr;
+        } else {
+            cGUIInstAnimation*& duplicate = point.mpINST_point;
+            duplicate = static_cast<cGUIInstAnimation*>(point.mpINST_Null->getDuplicateInstanceFromId(58));
+        }
+        getCastObject(point.mpOBJ_point_ColorAdjust00, point.mpINST_point, 3);
+    }
+    cGUIUtility::setVisible(mpINST_Null_all, false);
+    cGUIUtility::setExecute(mpINST_Null_all, false);
+    setNextFunc(&uGUIGaugeSorcery::updateInit);
+}
+
+void uGUIGaugeSorcery::updateInit() {
+    stPoint& point = mPoints[0];
+    if (point.mpINST_point != nullptr) {
+        MtVector3 pos(point.mpINST_point->getPosition());
+        mGaugeLimitLength = pos.length();
+    }
+    setNextFunc(&uGUIGaugeSorcery::updateWait);
 }
 
 void uGUIGaugeSorcery::kill() {
@@ -219,72 +425,8 @@ void uGUIGaugeSorcery::move() {
 void uGUIGaugeSorcery::updatePtr() {
 }
 
-const MtVector2 uGUIGaugeSorcery::getGaugeMouseChantInfo() {
-    if (getGaugeMouseInputMode()) {
-        MtVector2 vec = sInputManager::getInstance()->getMouseMove();
-        addGaugeCursorOffset(vec);
-        MtVector2 offset = getGaugeCursorOffset();
-        if (mGaugeLimitLength != 0.0f) {
-            f32 mvX = offset.x / mGaugeLimitLength;
-            f32 mvY = -offset.y / mGaugeLimitLength;
-            const MtVector2 v(mvX, mvY);
-            return v;
-        }
-    }
-    return MtVector2::Zero;
-}
-
-void uGUIGaugeSorcery::updateInit() {
-    stPoint& point = mPoints[0];
-    if (point.mpINST_point != nullptr) {
-        MtVector3 pos(point.mpINST_point->getPosition());
-        mGaugeLimitLength = pos.length();
-    }
-    setNextFunc(&uGUIGaugeSorcery::updateWait);
-}
-
 __attribute__((weak)) void uGUIGaugeSorcery::updateWait() {
     DDON_STUB("uGUIGaugeSorcery::updateWait")
-    /* stub */
-}
-
-void uGUIGaugeSorcery::updateDisp(cpChantCommand& chantCommand) {
-    updateBonusRate(chantCommand);
-    const s32 now_word_no = chantCommand.getNowWordNo();
-    s32 t0 = chantCommand.getNowWord();
-    if (t0 > 0) {
-        if (mFontTexObjs.elems[0] != nullptr) {
-            mFontTexObjs.elems[0]->cGUIObject::setCurrentFrame(static_cast<float>(t0 - 1), true);
-        }
-        if (mFontTexObjs.elems[1] != nullptr) {
-            mFontTexObjs.elems[1]->cGUIObject::setCurrentFrame(static_cast<float>(t0 - 1), true);
-        }
-        if (mFontTexObjs.elems[2] != nullptr) {
-            mFontTexObjs.elems[2]->cGUIObject::setCurrentFrame(static_cast<float>(t0 - 1), true);
-            const s32 now_point_no = chantCommand.getNowPointNo();
-            uGUIGaugeSorcery::UpdatePoints(mPoints, chantCommand.getPointNum(), now_point_no, now_word_no, chantCommand);
-        } else {
-            const s32 now_point_no = chantCommand.getNowPointNo();
-            uGUIGaugeSorcery::UpdatePoints(mPoints, chantCommand.getPointNum(), now_point_no, now_word_no, chantCommand);
-        }
-    } else {
-        const s32 now_point_no = chantCommand.getNowPointNo();
-        uGUIGaugeSorcery::UpdatePoints(mPoints, chantCommand.getPointNum(), now_point_no, now_word_no, chantCommand);
-    }
-}
-
-__attribute__((weak)) void uGUIGaugeSorcery::UpdatePoints(uGUIGaugeSorcery::Points& points, s32 pointNum, s32 nowPointNo, s32 wordNo, cpChantCommand& chantCommand) {
-    DDON_STUB("uGUIGaugeSorcery::UpdatePoints")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIGaugeSorcery::updateBonusRate(cpChantCommand& chantCommand) {
-    DDON_STUB("uGUIGaugeSorcery::updateBonusRate")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIGaugeSorcery::changeBonusRate(cpChantCommand& chantCommand) {
-    DDON_STUB("uGUIGaugeSorcery::changeBonusRate")
     /* stub */
 }
 
@@ -333,119 +475,95 @@ void uGUIGaugeSorcery::setState(uGUIGaugeSorcery::STATE state) {
     mState = state;
 }
 
-inline uGUIGaugeSorcery::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGaugeSorcery::MyDTI uGUIGaugeSorcery::DTI("uGUIGaugeSorcery", &::uGUIBase::DTI, 3216ul, 0u, 0u);
-
-MtObject* uGUIGaugeSorcery::MyDTI::newInstance() const {
-    return new (16u) uGUIGaugeSorcery;
+void uGUIGaugeSorcery::updateBonusRate(cpChantCommand& chantCommand) {
+    switch (mBonusRateStep) {
+    case BONUS_RATE_STEP_INIT: {
+        const f32 bonus_rate = chantCommand.getBounusAtkRateForGui();
+        setBonusRateMessage(mpOBJ_msg_fix_base_m_stock, bonus_rate);
+        setBonusRateMessage(mpOBJ_msg_fix_base_m_stock01, bonus_rate);
+        mBonusRateStep = BONUS_RATE_STEP_IDLE;
+        break;
+    }
+    case BONUS_RATE_STEP_CHANGE:
+        if (IsObjectAnimationEnd(mpOBJ_msg_fix_base_arrow)) {
+            const f32 fontnext_frame = GetCurrentFrame(mFontTexObjs[0]);
+            cGUIUtility::setSequenceId(mpINST_msg_fix_base, 1, true);
+            SetCurrentFrame(mFontTexObjs, fontnext_frame, true);
+            setBonusRateMessage(mpOBJ_msg_fix_base_m_stock01, chantCommand.getBounusAtkRateForGui());
+            mBonusRateStep = BONUS_RATE_STEP_IDLE;
+        }
+        break;
+    case BONUS_RATE_STEP_FIX:
+        if (cGUIUtility::getSequenceId(mpINST_msg_fix_base) != 1000009 && IsObjectAnimationEnd(mpOBJ_msg_fix_base_arrow)) {
+            const f32 fontnext_frame = GetCurrentFrame(mFontTexObjs[0]);
+            cGUIUtility::setSequenceId(mpINST_msg_fix_base, 1000009, true);
+            setSequenceId(mpOBJ_msg_fix_base_fix_gauge, 1000002, true);
+            SetCurrentFrame(mFontTexObjs, fontnext_frame, true);
+        }
+        break;
+    }
 }
 
-void SetChildSequenceId(cGUIObjChildAnimationRoot* pOBJ_msg_fix_base_fix_font, uGUIGaugeSorcery::FontTexObjs& fontTexObjs, u32 id, bool isReset) {
-    cGUIObjTexture* t0 = fontTexObjs.elems[0];
-    if (t0 != nullptr) {
-        f32 t1 = t0->getCurrentFrame();
-        if (pOBJ_msg_fix_base_fix_font != nullptr) {
-            pOBJ_msg_fix_base_fix_font->setChildSequenceId(id);
-            pOBJ_msg_fix_base_fix_font->setCurrentFrame(0.0f, false);
-            cGUIObjTexture* t5 = fontTexObjs.elems[0];
-            if (t5 != nullptr) {
-                t5->setCurrentFrame(t1, true);
-                cGUIObjTexture* t8 = fontTexObjs.elems[1];
-                if (t8 != nullptr) {
-                    t8->setCurrentFrame(t1, true);
-                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                    if (t11 != nullptr) {
-                        t11->setCurrentFrame(t1, true);
-                    }
-                } else {
-                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                    if (t11 != nullptr) {
-                        t11->setCurrentFrame(t1, true);
-                    }
-                }
-            } else {
-                cGUIObjTexture* t8 = fontTexObjs.elems[1];
-                if (t8 != nullptr) {
-                    t8->setCurrentFrame(t1, true);
-                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                    if (t11 != nullptr) {
-                        t11->setCurrentFrame(t1, true);
-                    }
-                } else {
-                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                    if (t11 != nullptr) {
-                        t11->setCurrentFrame(t1, true);
-                    }
-                }
-            }
+void uGUIGaugeSorcery::updateDisp(cpChantCommand& chantCommand) {
+    updateBonusRate(chantCommand);
+    const s32 now_word_no = chantCommand.getNowWordNo();
+    s32 t0 = chantCommand.getNowWord();
+    if (t0 > 0) {
+        if (mFontTexObjs.elems[0] != nullptr) {
+            mFontTexObjs.elems[0]->cGUIObject::setCurrentFrame(static_cast<float>(t0 - 1), true);
+        }
+        if (mFontTexObjs.elems[1] != nullptr) {
+            mFontTexObjs.elems[1]->cGUIObject::setCurrentFrame(static_cast<float>(t0 - 1), true);
+        }
+        if (mFontTexObjs.elems[2] != nullptr) {
+            mFontTexObjs.elems[2]->cGUIObject::setCurrentFrame(static_cast<float>(t0 - 1), true);
+            const s32 now_point_no = chantCommand.getNowPointNo();
+            uGUIGaugeSorcery::UpdatePoints(mPoints, chantCommand.getPointNum(), now_point_no, now_word_no, chantCommand);
         } else {
-            t0->setCurrentFrame(t1, true);
-            cGUIObjTexture* t8 = fontTexObjs.elems[1];
-            if (t8 != nullptr) {
-                t8->setCurrentFrame(t1, true);
-                cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                if (t11 != nullptr) {
-                    t11->setCurrentFrame(t1, true);
-                }
-            } else {
-                cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                if (t11 != nullptr) {
-                    t11->setCurrentFrame(t1, true);
-                }
-            }
+            const s32 now_point_no = chantCommand.getNowPointNo();
+            uGUIGaugeSorcery::UpdatePoints(mPoints, chantCommand.getPointNum(), now_point_no, now_word_no, chantCommand);
         }
     } else {
-        float t2 = -1.0f;
-        if (pOBJ_msg_fix_base_fix_font != nullptr) {
-            pOBJ_msg_fix_base_fix_font->setChildSequenceId(id);
-            pOBJ_msg_fix_base_fix_font->setCurrentFrame(0.0f, false);
-            cGUIObjTexture* t5 = fontTexObjs.elems[0];
-            if (t5 != nullptr) {
-                t5->setCurrentFrame(t2, true);
-                cGUIObjTexture* t8 = fontTexObjs.elems[1];
-                if (t8 != nullptr) {
-                    t8->setCurrentFrame(t2, true);
-                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                    if (t11 != nullptr) {
-                        t11->setCurrentFrame(t2, true);
-                    }
-                } else {
-                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                    if (t11 != nullptr) {
-                        t11->setCurrentFrame(t2, true);
-                    }
-                }
-            } else {
-                cGUIObjTexture* t8 = fontTexObjs.elems[1];
-                if (t8 != nullptr) {
-                    t8->setCurrentFrame(t2, true);
-                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                    if (t11 != nullptr) {
-                        t11->setCurrentFrame(t2, true);
-                    }
-                } else {
-                    cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                    if (t11 != nullptr) {
-                        t11->setCurrentFrame(t2, true);
-                    }
-                }
-            }
-        } else {
-            cGUIObjTexture* t8 = fontTexObjs.elems[1];
-            if (t8 != nullptr) {
-                t8->setCurrentFrame(t2, true);
-                cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                if (t11 != nullptr) {
-                    t11->setCurrentFrame(t2, true);
-                }
-            } else {
-                cGUIObjTexture* t11 = fontTexObjs.elems[2];
-                if (t11 != nullptr) {
-                    t11->setCurrentFrame(t2, true);
-                }
+        const s32 now_point_no = chantCommand.getNowPointNo();
+        uGUIGaugeSorcery::UpdatePoints(mPoints, chantCommand.getPointNum(), now_point_no, now_word_no, chantCommand);
+    }
+}
+
+void uGUIGaugeSorcery::changeBonusRate(cpChantCommand& chantCommand) {
+    if (mBonusRateStep == BONUS_RATE_STEP_IDLE) {
+        const f32 fontnext_frame = mFontTexObjs.elems[0] != nullptr ? mFontTexObjs.elems[0]->getCurrentFrame() : -1.0f;
+        cGUIUtility::setSequenceId(mpINST_msg_fix_base, 1000008, true);
+        for (u32 i = 0; i < 3; ++i) {
+            if (mFontTexObjs.elems[i] != nullptr) {
+                mFontTexObjs.elems[i]->setCurrentFrame(fontnext_frame, true);
             }
         }
+        setBonusRateMessage(mpOBJ_msg_fix_base_m_stock, chantCommand.getBounusAtkRateForGui());
+        mBonusRateStep = BONUS_RATE_STEP_CHANGE;
     }
+}
+
+const MtVector2 uGUIGaugeSorcery::getGaugeMouseChantInfo() {
+    if (getGaugeMouseInputMode()) {
+        MtVector2 vec = sInputManager::getInstance()->getMouseMove();
+        addGaugeCursorOffset(vec);
+        MtVector2 offset = getGaugeCursorOffset();
+        if (mGaugeLimitLength != 0.0f) {
+            f32 mvX = offset.x / mGaugeLimitLength;
+            f32 mvY = -offset.y / mGaugeLimitLength;
+            const MtVector2 v(mvX, mvY);
+            return v;
+        }
+    }
+    return MtVector2::Zero;
+}
+
+__attribute__((weak)) void uGUIGaugeSorcery::UpdatePoints(uGUIGaugeSorcery::Points& points, s32 pointNum, s32 nowPointNo, s32 wordNo, cpChantCommand& chantCommand) {
+    DDON_STUB("uGUIGaugeSorcery::UpdatePoints")
+    /* stub */
+}
+
+const MtDTI& uGUIGaugeSorcery::getDTI() const {
+    return uGUIGaugeSorcery::DTI;
 }
 

@@ -327,12 +327,21 @@ inline u32 MtCollisionUtil::MtLinerTree::convertMortonParent2Child3D(u32 BaseMor
     return (BaseMortonID << 3) + 1;
 }
 
+inline u32 MtCollisionUtil::MtLinerTree::getElementArrayNumTotal() const {
+    return mElemNumTotal;
+}
+
 inline void MtCollisionUtil::MtLinerTree::memFree(void* padr) {
     MtMemoryAllocator::getAllocator(DTI)->memFree(padr);
 }
 
 inline u32 MtCollisionUtil::MtLinerTree::cGridInfo::getElemNum() {
     return mLength;
+}
+
+inline void* MtCollisionUtil::MtLinerTree::cGridInfo::memAlloc(size_t s) {
+    // unproven
+    return MtMemory::getAllocator(4)->memAlloc(s, 16u);
 }
 
 inline void MtCollisionUtil::MtLinerTree::cGridInfo::memFree(void* padr) {
@@ -342,6 +351,15 @@ inline void MtCollisionUtil::MtLinerTree::cGridInfo::memFree(void* padr) {
 inline void MtCollisionUtil::MtLinerTree::cGridInfo::operator delete[](void* padr) {
     // unproven
     MtMemory::getAllocator(4)->memFree(padr);
+}
+
+inline MtCollisionUtil::MtLinerTree::cRegistInfo::cRegistInfo() {
+    // unproven
+    FlgRegist = false;
+}
+
+inline MtCollisionUtil::MtLinerTree::cRegistInfo::~cRegistInfo() {
+    // unproven
 }
 
 inline void* MtCollisionUtil::MtLinerTree::operator new(size_t sz, u32 align) {

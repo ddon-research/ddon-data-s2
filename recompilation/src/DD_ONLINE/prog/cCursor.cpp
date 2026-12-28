@@ -14,8 +14,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCursor::getDTI() const {
-    return cCursor::DTI;
+inline cCursor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCursor::MyDTI cCursor::DTI("cCursor", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cCursor::MyDTI::newInstance() const {
+    return new (16u) cCursor;
 }
 
 cCursor::cCursor() {
@@ -62,21 +66,129 @@ void cCursor::setupY(s32 min, s32 max, bool loop, bool trg, bool arrowOnly, bool
     mIsClamp = clamp;
 }
 
-__attribute__((weak)) s32 cCursor::updateX(s32& cursor) {
-    DDON_STUB("cCursor::updateX")
-    return {};
+s32 cCursor::updateX(s32& cursor) {
+    if (mIsStop) {
+        return 0;
+    }
+    s32 ret = 0;
+    u32 input;
+    if (mIsTrg) {
+        input = sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_KEY_LEFT, 0);
+        if (!mIsArrowOnly) {
+            input |= sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_LSTICK_LEFT, 0);
+        }
+    } else {
+        input = sInputManager::getInstance()->getSystemKeyRepeat(nKeyCustom::KEY_CUSTOM_KEY_LEFT, 0);
+        if (!mIsArrowOnly) {
+            input |= sInputManager::getInstance()->getSystemKeyRepeat(nKeyCustom::KEY_CUSTOM_LSTICK_LEFT, 0);
+        }
+    }
+    if (input) {
+        cursor--;
+        ret = -1;
+        if (cursor < mMinX) {
+            if (mIsLoop) {
+                cursor = mMaxX;
+            } else {
+                cursor = mMinX;
+            }
+        }
+    } else {
+        if (mIsTrg) {
+            input = sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_KEY_RIGHT, 0);
+            if (!mIsArrowOnly) {
+                input |= sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_LSTICK_RIGHT, 0);
+            }
+        } else {
+            input = sInputManager::getInstance()->getSystemKeyRepeat(nKeyCustom::KEY_CUSTOM_KEY_RIGHT, 0);
+            if (!mIsArrowOnly) {
+                input |= sInputManager::getInstance()->getSystemKeyRepeat(nKeyCustom::KEY_CUSTOM_LSTICK_RIGHT, 0);
+            }
+        }
+        if (input) {
+            cursor++;
+            ret = 1;
+            if (cursor > mMaxX) {
+                if (mIsLoop) {
+                    cursor = mMinX;
+                } else {
+                    cursor = mMaxX;
+                }
+            }
+        }
+    }
+    if (mIsClamp) {
+        if (cursor < mMinX) {
+            cursor = mMinX;
+        } else if (cursor > mMaxX) {
+            cursor = mMaxX;
+        }
+    }
+    return ret;
 }
 
-__attribute__((weak)) s32 cCursor::updateY(s32& cursor) {
-    DDON_STUB("cCursor::updateY")
-    return {};
+s32 cCursor::updateY(s32& cursor) {
+    if (mIsStop) {
+        return 0;
+    }
+    s32 ret = 0;
+    u32 input;
+    if (mIsTrg) {
+        input = sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_KEY_UP, 0);
+        if (!mIsArrowOnly) {
+            input |= sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_LSTICK_UP, 0);
+        }
+    } else {
+        input = sInputManager::getInstance()->getSystemKeyRepeat(nKeyCustom::KEY_CUSTOM_KEY_UP, 0);
+        if (!mIsArrowOnly) {
+            input |= sInputManager::getInstance()->getSystemKeyRepeat(nKeyCustom::KEY_CUSTOM_LSTICK_UP, 0);
+        }
+    }
+    if (input) {
+        cursor--;
+        ret = -1;
+        if (cursor < mMinY) {
+            if (mIsLoop) {
+                cursor = mMaxY;
+            } else {
+                cursor = mMinY;
+            }
+        }
+    } else {
+        if (mIsTrg) {
+            input = sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_KEY_DOWN, 0);
+            if (!mIsArrowOnly) {
+                input |= sInputManager::getInstance()->getSystemKeyTrigger(nKeyCustom::KEY_CUSTOM_LSTICK_DOWN, 0);
+            }
+        } else {
+            input = sInputManager::getInstance()->getSystemKeyRepeat(nKeyCustom::KEY_CUSTOM_KEY_DOWN, 0);
+            if (!mIsArrowOnly) {
+                input |= sInputManager::getInstance()->getSystemKeyRepeat(nKeyCustom::KEY_CUSTOM_LSTICK_DOWN, 0);
+            }
+        }
+        if (input) {
+            cursor++;
+            ret = 1;
+            if (cursor > mMaxY) {
+                if (mIsLoop) {
+                    cursor = mMinY;
+                } else {
+                    cursor = mMaxY;
+                }
+            }
+        }
+    }
+    if (mIsClamp) {
+        if (cursor < mMinY) {
+            cursor = mMinY;
+        } else if (cursor > mMaxY) {
+            cursor = mMaxY;
+        }
+    }
+    return ret;
 }
 
-inline cCursor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCursor::MyDTI cCursor::DTI("cCursor", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cCursor::MyDTI::newInstance() const {
-    return new (16u) cCursor;
+const MtDTI& cCursor::getDTI() const {
+    return cCursor::DTI;
 }
 

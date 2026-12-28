@@ -18,40 +18,24 @@
 extern template __attribute__((noinline)) void rTbl2<cReaction>::allocData(unsigned int);
 #endif
 
-const MtDTI& cReaction::getDTI() const {
-    return cReaction::DTI;
-}
-
-MtObject* cReaction::MyDTI::newInstance() const {
-    return new (16u) cReaction;
-}
-
-const MtDTI& cReaction::cCondition::getDTI() const {
-    return cReaction::cCondition::DTI;
-}
-
 MtObject* cReaction::cCondition::MyDTI::newInstance() const {
     return new (16u) cReaction::cCondition;
-}
-
-const MtDTI& cReaction::cTrigger::getDTI() const {
-    return cReaction::cTrigger::DTI;
 }
 
 MtObject* cReaction::cTrigger::MyDTI::newInstance() const {
     return new (16u) cReaction::cTrigger;
 }
 
-const MtDTI& cReaction::cAction::getDTI() const {
-    return cReaction::cAction::DTI;
-}
-
 MtObject* cReaction::cAction::MyDTI::newInstance() const {
     return new (16u) cReaction::cAction;
 }
 
-const MtDTI& rReaction::getDTI() const {
-    return rReaction::DTI;
+MtObject* cReaction::MyDTI::newInstance() const {
+    return new (16u) cReaction;
+}
+
+MtObject* rReaction::MyDTI::newInstance() const {
+    return new (16u) rReaction;
 }
 
 bool rReaction::loadData(MtDataReader& r, cReaction* pData) {
@@ -92,6 +76,10 @@ bool rReaction::loadData(MtDataReader& r, cReaction* pData) {
     return true;
 }
 
+const MtDTI& rReaction::getDTI() const {
+    return rReaction::DTI;
+}
+
 MT_CTSTR rReaction::getExt() const {
     return "rac";
 }
@@ -100,8 +88,20 @@ u32 rReaction::getDataVersion() const {
     return 13;
 }
 
-MtObject* rReaction::MyDTI::newInstance() const {
-    return new (16u) rReaction;
+const MtDTI& cReaction::getDTI() const {
+    return cReaction::DTI;
+}
+
+const MtDTI& cReaction::cAction::getDTI() const {
+    return cReaction::cAction::DTI;
+}
+
+const MtDTI& cReaction::cTrigger::getDTI() const {
+    return cReaction::cTrigger::DTI;
+}
+
+const MtDTI& cReaction::cCondition::getDTI() const {
+    return cReaction::cCondition::DTI;
 }
 
 inline cReaction::cCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

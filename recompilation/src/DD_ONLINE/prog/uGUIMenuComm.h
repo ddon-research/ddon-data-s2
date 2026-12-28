@@ -250,6 +250,51 @@ inline void* uGUIMenuComm::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sPlayerManager.h"
+#include "uPlayer.h"
+
+inline void uGUIMenuComm::evCtgrMove() {
+    updateMsgList();
+    updateDisp();
+}
+
+inline void uGUIMenuComm::evMsgCancel() {
+    mRno0 = FLOWSUB_CTGR;
+    if (mpCtrlVLEdit != nullptr) {
+        mpCtrlVLEdit->setVisibleSize(2);
+        mpCtrlVLEdit->resetItemNum(2, nullptr, 0);
+    }
+    if (mpCtrlVLCtgr != nullptr) {
+        mpCtrlVLCtgr->clrCtrlF(8);
+    }
+    mScrollList.setEnableKey(false);
+    mScrollList.clearCursorFocus();
+    updateDisp();
+}
+
+inline void uGUIMenuComm::evTabMove() {
+    mVarFlow = (mpCtrlHLTab != nullptr) ? static_cast<u32>(mpCtrlHLTab->getCurrentPos()) : 0;
+    changeFlow(2, mVarFlow, 1);
+    mRno0 = FLOWSUB_CTGR;
+    updateCtgrList();
+    if (mpCtrlVLCtgr != nullptr) {
+        mpCtrlVLCtgr->clrCtrlF(8);
+    }
+    mScrollList.setEnableKey(false);
+    mScrollList.clearCursorFocus();
+    updateDisp();
+}
+
+inline void uGUIMenuComm::reqEmotion(u32 uNo, bool bEmotToChat) {
+    if (uNo >= 242u && uNo <= 372u) {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer != nullptr && pPlayer->getActionRequestPtr() != nullptr && pPlayer->isCanSetEmotion()) {
+            if (pPlayer->isContinuousCallEmotion(uNo)) {
+                pPlayer->getActionRequestPtr()->requestAction(uNo);
+            }
+        }
+    }
+}
 
 inline void uGUIMenuComm::updateMsgList() {
     if (mpCtrlVLCtgr != nullptr) {

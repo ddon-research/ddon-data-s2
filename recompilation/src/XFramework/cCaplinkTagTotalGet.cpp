@@ -15,13 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::TagTotalGetAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mTotal = 0;
-}
+inline nCaplink::TagTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::TagTotalGetReqCtx::getDTI() const {
-    return nCaplink::TagTotalGetReqCtx::DTI;
+nCaplink::TagTotalGetReqCtx::MyDTI nCaplink::TagTotalGetReqCtx::DTI("TagTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
+
+MtObject* nCaplink::TagTotalGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::TagTotalGetReqCtx;
 }
 
 void nCaplink::TagTotalGetReqCtx::update() {
@@ -97,14 +96,6 @@ void nCaplink::TagTotalGetReqCtx::request() {
     }
 }
 
-inline nCaplink::TagTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::TagTotalGetReqCtx::MyDTI nCaplink::TagTotalGetReqCtx::DTI("TagTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
-
-MtObject* nCaplink::TagTotalGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::TagTotalGetReqCtx;
-}
-
 void nCaplink::TagTotalGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "total") != 0) {
         if (::strcmp(chars, "code") != 0) {
@@ -148,5 +139,14 @@ void nCaplink::TagTotalGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::TagTotalGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::TagTotalGetReqCtx::getDTI() const {
+    return nCaplink::TagTotalGetReqCtx::DTI;
+}
+
+void nCaplink::TagTotalGetAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mTotal = 0;
 }
 

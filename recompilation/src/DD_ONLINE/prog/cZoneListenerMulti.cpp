@@ -29,8 +29,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cZoneContactInfo::getDTI() const {
-    return cZoneContactInfo::DTI;
+MtObject* cZoneMultiStackNode::MyDTI::newInstance() const {
+    return new (16u) cZoneMultiStackNode;
+}
+
+MtObject* cZoneContactInfo::MyDTI::newInstance() const {
+    return new (16u) cZoneContactInfo;
+}
+
+MtObject* cZoneContactPairInfo::MyDTI::newInstance() const {
+    return new (16u) cZoneContactPairInfo;
+}
+
+MtObject* cZoneContactInfoList::MyDTI::newInstance() const {
+    return new (16u) cZoneContactInfoList;
 }
 
 void cZoneContactInfo::createProperty(MtPropertyList& s) {
@@ -39,21 +51,9 @@ void cZoneContactInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOffset", &mOffset, 0u, 0u);
 }
 
-MtObject* cZoneContactInfo::MyDTI::newInstance() const {
-    return new (16u) cZoneContactInfo;
-}
-
-const MtDTI& cZoneContactInfoList::getDTI() const {
-    return cZoneContactInfoList::DTI;
-}
-
-cZoneContactInfoList::~cZoneContactInfoList() {
-    initList();
-}
-
-void cZoneContactInfoList::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mContactPairListStart", static_cast<MtObject*>(&mContactPairListStart), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mContactPairListEnd", static_cast<MtObject*>(&mContactPairListEnd), 0u, 0u);
+void cZoneContactPairInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mBasic", static_cast<MtObject*>(&mBasic), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mObject", static_cast<MtObject*>(&mObject), 0u, 0u);
 }
 
 void cZoneContactInfoList::initList() {
@@ -109,82 +109,196 @@ void cZoneContactInfoList::initList() {
     mContactPairListEnd.mLength = 0;
 }
 
-bool cZoneContactInfoList::isContactStart(cZoneContactPairInfo* pData) {
-    return isContact(pData, mContactPairListStart);
+cZoneContactInfoList::~cZoneContactInfoList() {
+    initList();
 }
 
-bool cZoneContactInfoList::isContactEnd(cZoneContactPairInfo* pData) {
-    return isContact(pData, mContactPairListEnd);
+void cZoneContactInfoList::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mContactPairListStart", static_cast<MtObject*>(&mContactPairListStart), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mContactPairListEnd", static_cast<MtObject*>(&mContactPairListEnd), 0u, 0u);
 }
 
-MtObject* cZoneContactInfoList::MyDTI::newInstance() const {
-    return new (16u) cZoneContactInfoList;
+cZoneMultiStackNode::~cZoneMultiStackNode() {
+    releaseZone();
 }
 
-const MtDTI& cZoneContactPairInfo::getDTI() const {
-    return cZoneContactPairInfo::DTI;
-}
-
-void cZoneContactPairInfo::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mBasic", static_cast<MtObject*>(&mBasic), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mObject", static_cast<MtObject*>(&mObject), 0u, 0u);
-}
-
-MtObject* cZoneContactPairInfo::MyDTI::newInstance() const {
-    return new (16u) cZoneContactPairInfo;
-}
-
-const MtDTI& cZoneListenerMulti::getDTI() const {
-    return cZoneListenerMulti::DTI;
-}
-
-MtObject* cZoneListenerMulti::MyDTI::newInstance() const {
-    return new (16u) cZoneListenerMulti;
-}
-
-const MtDTI& cZoneMultiListener::getDTI() const {
-    return cZoneMultiListener::DTI;
-}
-
-cZoneMultiListener::cZoneMultiListener() {
-    mpCallbackFunc = nullptr;
-    mpCallbackOwner = nullptr;
-    mNotifiedStackNum = 0;
-    mCheckHandle = cZoneLayout::INVALID_HANDLE;
-    mCheckPos = MtVector3::Zero;
-    mCheckLine = MtLineSegment(MtVector3::Zero, MtVector3::Zero);
-    mLastHitNum = 0;
-    mIsLine = false;
-}
-
-__attribute__((weak)) void cZoneMultiListener::moveMultiListener(cZoneMultiStack* pStack) {
-    DDON_STUB("cZoneMultiListener::moveMultiListener")
-    /* stub */
-}
-
-void cZoneMultiListener::notified(const nZone::cLayoutElement& e) {
-    if (mNotifiedStackNum <= 47u) {
-        mNotifiedStack.elems[mNotifiedStackNum].pElement = &e;
-        u32 t0 = mNotifiedStackNum;
-        mNotifiedStack.elems[(t0 <= 47u) ? t0 : 0u].Handle = mCheckHandle;
-        mNotifiedStackNum = t0 + 1u;
+void cZoneMultiStackNode::setZone(rZone* pZone, const MtVector3& pos) {
+    const u32 t0 = cZoneLayout::INVALID_HANDLE;
+    if (t0 != mZoneHandle) {
+        sZone::getInstance()->deleteZoneHandle(mZoneHandle);
+        mZoneHandle = t0;
+        mRes.releasePtr();
+        u32 handle = sZone::getInstance()->addZoneLayout(pZone, static_cast<const MtDTI*>(nullptr));
+        mZoneHandle = handle;
+        if (mZoneHandle < sZone::getInstance()->mZoneLayoutArray.mLength) {
+            if (sZone::getInstance()->mZoneLayoutArray.mpArray[handle] != nullptr) {
+                static_cast<cZoneLayout*>(sZone::getInstance()->mZoneLayoutArray.mpArray[handle])->applyWorldOffset(MtVector3::Zero, pos);
+            }
+        }
+        mRes.setPtr(pZone);
+    } else {
+        mRes.releasePtr();
+        u32 handle = sZone::getInstance()->addZoneLayout(pZone, static_cast<const MtDTI*>(nullptr));
+        mZoneHandle = handle;
+        if (mZoneHandle < sZone::getInstance()->mZoneLayoutArray.mLength) {
+            if (sZone::getInstance()->mZoneLayoutArray.mpArray[handle] != nullptr) {
+                static_cast<cZoneLayout*>(sZone::getInstance()->mZoneLayoutArray.mpArray[handle])->applyWorldOffset(MtVector3::Zero, pos);
+            }
+        }
+        mRes.setPtr(pZone);
     }
 }
 
-MtVector3 cZoneMultiListener::myPos() {
-    return mCheckPos;
+void cZoneMultiStackNode::setZone(rZone* pZone, const MtVector3& pos, const MtQuaternion& quat) {
+    const u32 t0 = cZoneLayout::INVALID_HANDLE;
+    if (t0 != mZoneHandle) {
+        sZone::getInstance()->deleteZoneHandle(mZoneHandle);
+        mZoneHandle = t0;
+        mRes.releasePtr();
+        u32 handle = sZone::getInstance()->addZoneLayout(pZone, static_cast<const MtDTI*>(nullptr));
+        mZoneHandle = handle;
+        if (mZoneHandle < sZone::getInstance()->mZoneLayoutArray.mLength) {
+            if (sZone::getInstance()->mZoneLayoutArray.mpArray[handle] != nullptr) {
+                static_cast<cZoneLayout*>(sZone::getInstance()->mZoneLayoutArray.mpArray[handle])->applyWorldOffset(MtVector3::Zero, pos);
+            }
+        }
+        sZone::getInstance()->setQuaternion(handle, quat);
+        mRes.setPtr(pZone);
+    } else {
+        mRes.releasePtr();
+        u32 handle = sZone::getInstance()->addZoneLayout(pZone, static_cast<const MtDTI*>(nullptr));
+        mZoneHandle = handle;
+        if (mZoneHandle < sZone::getInstance()->mZoneLayoutArray.mLength) {
+            if (sZone::getInstance()->mZoneLayoutArray.mpArray[handle] != nullptr) {
+                static_cast<cZoneLayout*>(sZone::getInstance()->mZoneLayoutArray.mpArray[handle])->applyWorldOffset(MtVector3::Zero, pos);
+            }
+        }
+        sZone::getInstance()->setQuaternion(handle, quat);
+        mRes.setPtr(pZone);
+    }
 }
 
-MtLineSegment cZoneMultiListener::myLineSegment() {
-    return mCheckLine;
+MtObject* cZoneMultiStack::MyDTI::newInstance() const {
+    return new (16u) cZoneMultiStack;
 }
 
-MtObject* cZoneMultiListener::MyDTI::newInstance() const {
-    return new (16u) cZoneMultiListener;
+bool cZoneMultiStack::createZoneContactInfo(const nZone::cLayoutElement* BasicLERes, u32 ObjectHandle, s32 ObjectLinkType, cZoneContactPairInfo* dst) {
+    cZoneLayout* pObjectLayout = sZone::getInstance()->getZoneLayoutFromHandle(ObjectHandle);
+    if (pObjectLayout) {
+        u32 ObjectLElemNum = pObjectLayout->getLayoutElementNum();
+        for (u32 ObjectLElemIdx = 0; ObjectLElemIdx < ObjectLElemNum; ObjectLElemIdx++) {
+            const nZone::cLayoutElement* ObjectLERes = pObjectLayout->getLayoutElement(ObjectLElemIdx);
+            cZoneCategoryUnitCtrl* ObjectZoneContents = getZoneCategoryUnitCtrl(ObjectLERes);
+            if (ObjectZoneContents) {
+                dst->setObjectHandle(ObjectHandle);
+                dst->setObjectGroupId(ObjectLERes->getContentsPoolGroupID());
+                dst->setObjectOffset(pObjectLayout->getWorldOffset());
+                if (ObjectZoneContents->getZoneLinkType() == ObjectLinkType) {
+                    if (ObjectZoneContents->getZoneLinkType() == 1) {
+                        dst->setObjectGroupId(99);
+                    } else if (ObjectZoneContents->getZoneLinkType() == 2) {
+                        dst->setObjectGroupId(100);
+                    }
+                    bool isContact = isContactShape(BasicLERes->getShapeInfoConst(), ObjectLERes->getShapeInfoConst(), dst);
+                    if (isContact) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
-const MtDTI& cZoneMultiStack::getDTI() const {
-    return cZoneMultiStack::DTI;
+bool cZoneMultiStack::isContactShape(const nZone::ShapeInfoBase* pBasicShape, const nZone::ShapeInfoBase* pObjectShape, cZoneContactPairInfo* dst) {
+    MtAABB BasicAABB = pBasicShape->getAABB();
+    BasicAABB.maxpos += dst->getBasic()->getOffset();
+    BasicAABB.minpos += dst->getBasic()->getOffset();
+    MtAABB ObjectAABB = pObjectShape->getAABB();
+    ObjectAABB.maxpos += dst->getObject()->getOffset();
+    ObjectAABB.minpos += dst->getObject()->getOffset();
+    ObjectAABB.maxpos += 50.0f;
+    ObjectAABB.minpos -= 50.0f;
+    return MtCollision::intersect(BasicAABB, ObjectAABB);
+}
+
+void cZoneMultiStack::createZoneContactInfo(u32 BasicHandle, u32 ObjectHandle, u32 BasicIdx, u32 ObjectIdx) {
+    cZoneLayout* pBasicLayout = sZone::getInstance()->getZoneLayoutFromHandle(BasicHandle);
+    if (pBasicLayout == nullptr) {
+        return;
+    }
+    u32 BasicLElemNum = pBasicLayout->getLayoutElementNum();
+    for (u32 BasicLElemIdx = 0; BasicLElemIdx < BasicLElemNum; BasicLElemIdx++) {
+        const nZone::cLayoutElement* BasicLERes = pBasicLayout->getLayoutElement(BasicLElemIdx);
+        cZoneCategoryUnitCtrl* pBasicZoneContents = getZoneCategoryUnitCtrl(BasicLERes);
+        if (pBasicZoneContents == nullptr) {
+            continue;
+        }
+        cZoneContactPairInfo* dst = new (16u) cZoneContactPairInfo();
+        if (dst == nullptr) {
+            continue;
+        }
+        dst->setBasicHandle(BasicHandle);
+        dst->setBasicGroupId(BasicLERes->getContentsPoolGroupID());
+        dst->setBasicOffset(pBasicLayout->mWorldOffset);
+        bool isContact = false;
+        switch (pBasicZoneContents->getZoneLinkType()) {
+        case 1:
+            dst->setBasicGroupId(99);
+            isContact = createZoneContactInfo(BasicLERes, ObjectHandle, 2, dst);
+            if (isContact) {
+                mNotifiedStack.at(BasicIdx)->addZoneContactInfoListStart(dst);
+            }
+            break;
+        case 2:
+            dst->setBasicGroupId(100);
+            isContact = createZoneContactInfo(BasicLERes, ObjectHandle, 1, dst);
+            if (isContact) {
+                mNotifiedStack.at(BasicIdx)->addZoneContactInfoListEnd(dst);
+            }
+            break;
+        }
+        if (!isContact) {
+            delete dst;
+        }
+    }
+}
+
+void cZoneMultiStack::updateZoneContactInfo() {
+    u32 t0 = mNotifiedStack.length();
+    for (u32 t1 = 0; t1 < t0; t1++) {
+        static_cast<cZoneMultiStackNode*>(mNotifiedStack.MtArray::operator[](t1))->resetZoneContactInfo();
+    }
+    t0 = mNotifiedStack.length();
+    for (u32 t1 = 0; t1 < t0; t1++) {
+        const u32 t2 = static_cast<cZoneMultiStackNode*>(mNotifiedStack.MtArray::operator[](t1))->getZoneHandle();
+        for (u32 t3 = 0; t3 < t0; t3++) {
+            if (t1 != t3) {
+                createZoneContactInfo(t2, static_cast<cZoneMultiStackNode*>(mNotifiedStack.MtArray::operator[](t3))->getZoneHandle(), t1, t3);
+            }
+        }
+    }
+}
+
+bool cZoneMultiStack::isZoneContact(u32 BasicHandle, u32 ObjectHandle, s8 BasicGroupNo, s32 ObjectGroupNo) {
+    u32 ZoneNum = mNotifiedStack.length();
+    for (u32 ZoneIdx = 0; ZoneIdx < ZoneNum; ZoneIdx++) {
+        cZoneMultiStackNode* pStack = mNotifiedStack.at(ZoneIdx);
+        if (pStack->mZoneHandle == BasicHandle) {
+            cZoneContactPairInfo ckData;
+            ckData.setBasicHandle(BasicHandle);
+            ckData.setBasicGroupId(BasicGroupNo);
+            ckData.setObjectHandle(ObjectHandle);
+            ckData.setObjectGroupId(ObjectGroupNo);
+            if (BasicGroupNo == 99) {
+                return pStack->isZoneContactStart(&ckData);
+            }
+            if (BasicGroupNo == 100) {
+                return pStack->isZoneContactEnd(&ckData);
+            }
+        }
+    }
+    return false;
 }
 
 u32 cZoneMultiStack::addZone(rZone* pZone, const MtVector3& pos) {
@@ -273,112 +387,126 @@ u32 cZoneMultiStack::getZoneHandle(u32 idx) {
     return cZoneLayout::INVALID_HANDLE;
 }
 
-__attribute__((weak)) void cZoneMultiStack::createZoneContactInfo(u32 BasicHandle, u32 ObjectHandle, u32 BasicIdx, u32 ObjectIdx) {
-    DDON_STUB("cZoneMultiStack::createZoneContactInfo")
-    /* stub */
+MtObject* cZoneMultiListener::MyDTI::newInstance() const {
+    return new (16u) cZoneMultiListener;
 }
 
-__attribute__((weak)) bool cZoneMultiStack::createZoneContactInfo(const nZone::cLayoutElement* BasicLERes, u32 ObjectHandle, s32 ObjectLinkType, cZoneContactPairInfo* dst) {
-    DDON_STUB("cZoneMultiStack::createZoneContactInfo")
-    return {};
+cZoneMultiListener::cZoneMultiListener() {
+    mpCallbackFunc = nullptr;
+    mpCallbackOwner = nullptr;
+    mNotifiedStackNum = 0;
+    mCheckHandle = cZoneLayout::INVALID_HANDLE;
+    mCheckPos = MtVector3::Zero;
+    mCheckLine = MtLineSegment(MtVector3::Zero, MtVector3::Zero);
+    mLastHitNum = 0;
+    mIsLine = false;
 }
 
-__attribute__((weak)) bool cZoneMultiStack::isContactShape(const nZone::ShapeInfoBase* pBasicShape, const nZone::ShapeInfoBase* pObjectShape, cZoneContactPairInfo* dst) {
-    DDON_STUB("cZoneMultiStack::isContactShape")
-    return {};
-}
-
-void cZoneMultiStack::updateZoneContactInfo() {
-    u32 t0 = mNotifiedStack.length();
-    for (u32 t1 = 0; t1 < t0; t1++) {
-        static_cast<cZoneMultiStackNode*>(mNotifiedStack.MtArray::operator[](t1))->resetZoneContactInfo();
+void cZoneMultiListener::moveMultiListener(cZoneMultiStack* pStack) {
+    if (pStack == nullptr) {
+        return;
     }
-    t0 = mNotifiedStack.length();
-    for (u32 t1 = 0; t1 < t0; t1++) {
-        const u32 t2 = static_cast<cZoneMultiStackNode*>(mNotifiedStack.MtArray::operator[](t1))->getZoneHandle();
-        for (u32 t3 = 0; t3 < t0; t3++) {
-            if (t1 != t3) {
-                createZoneContactInfo(t2, static_cast<cZoneMultiStackNode*>(mNotifiedStack.MtArray::operator[](t3))->getZoneHandle(), t1, t3);
+    mNotifiedStackNum = 0;
+    mLastHitNum = 0;
+    u32 num = pStack->getZoneNum();
+    for (u32 i = 0; i < num; i++) {
+        u32 handle = pStack->getZoneHandle(i);
+        if (cZoneLayout::INVALID_HANDLE == handle) {
+            continue;
+        }
+        mCheckHandle = handle;
+        sZone::getInstance()->addListener(this, handle);
+        if (mIsLine) {
+            sZone::getInstance()->moveListenerLineSegment(this);
+        } else {
+            sZone::getInstance()->moveListener(this);
+        }
+        sZone::getInstance()->removeListener(this);
+    }
+    s32 max_prio = -1;
+    for (u32 i = 0; i < mNotifiedStackNum; i++) {
+        const nZone::cLayoutElement* p_elm = mNotifiedStack[i].pElement;
+        if (p_elm == nullptr) {
+            continue;
+        }
+        if (max_prio < p_elm->getPriority()) {
+            max_prio = p_elm->getPriority();
+        }
+    }
+    if (max_prio >= 0) {
+        for (u32 i = 0; i < mNotifiedStackNum; i++) {
+            const nZone::cLayoutElement* p_elm = mNotifiedStack[i].pElement;
+            if (max_prio == p_elm->getPriority()) {
+                if (mLastHitNum < 16) {
+                    mpLastHit[mLastHitNum] = mNotifiedStack[i];
+                    mLastHitNum++;
+                }
             }
+        }
+    }
+    CallbackFunc p_func = mpCallbackFunc;
+    if (p_func != nullptr) {
+        for (u32 i = 0; i < mLastHitNum; i++) {
+            (mpCallbackOwner->*p_func)(*mpLastHit[i].pElement);
         }
     }
 }
 
-__attribute__((weak)) bool cZoneMultiStack::isZoneContact(u32 BasicHandle, u32 ObjectHandle, s8 BasicGroupNo, s32 ObjectGroupNo) {
-    DDON_STUB("cZoneMultiStack::isZoneContact")
-    return {};
+void cZoneMultiListener::notified(const nZone::cLayoutElement& e) {
+    if (mNotifiedStackNum <= 47u) {
+        mNotifiedStack.elems[mNotifiedStackNum].pElement = &e;
+        u32 t0 = mNotifiedStackNum;
+        mNotifiedStack.elems[(t0 <= 47u) ? t0 : 0u].Handle = mCheckHandle;
+        mNotifiedStackNum = t0 + 1u;
+    }
 }
 
-MtObject* cZoneMultiStack::MyDTI::newInstance() const {
-    return new (16u) cZoneMultiStack;
+MtObject* cZoneListenerMulti::MyDTI::newInstance() const {
+    return new (16u) cZoneListenerMulti;
+}
+
+const MtDTI& cZoneContactInfo::getDTI() const {
+    return cZoneContactInfo::DTI;
+}
+
+const MtDTI& cZoneContactPairInfo::getDTI() const {
+    return cZoneContactPairInfo::DTI;
+}
+
+const MtDTI& cZoneMultiListener::getDTI() const {
+    return cZoneMultiListener::DTI;
+}
+
+MtVector3 cZoneMultiListener::myPos() {
+    return mCheckPos;
+}
+
+MtLineSegment cZoneMultiListener::myLineSegment() {
+    return mCheckLine;
+}
+
+const MtDTI& cZoneContactInfoList::getDTI() const {
+    return cZoneContactInfoList::DTI;
 }
 
 const MtDTI& cZoneMultiStackNode::getDTI() const {
     return cZoneMultiStackNode::DTI;
 }
 
-cZoneMultiStackNode::~cZoneMultiStackNode() {
-    releaseZone();
+const MtDTI& cZoneListenerMulti::getDTI() const {
+    return cZoneListenerMulti::DTI;
 }
 
-void cZoneMultiStackNode::setZone(rZone* pZone, const MtVector3& pos) {
-    const u32 t0 = cZoneLayout::INVALID_HANDLE;
-    if (t0 != mZoneHandle) {
-        sZone::getInstance()->deleteZoneHandle(mZoneHandle);
-        mZoneHandle = t0;
-        mRes.releasePtr();
-        u32 handle = sZone::getInstance()->addZoneLayout(pZone, static_cast<const MtDTI*>(nullptr));
-        mZoneHandle = handle;
-        if (mZoneHandle < sZone::getInstance()->mZoneLayoutArray.mLength) {
-            if (sZone::getInstance()->mZoneLayoutArray.mpArray[handle] != nullptr) {
-                static_cast<cZoneLayout*>(sZone::getInstance()->mZoneLayoutArray.mpArray[handle])->applyWorldOffset(MtVector3::Zero, pos);
-            }
-        }
-        mRes.setPtr(pZone);
-    } else {
-        mRes.releasePtr();
-        u32 handle = sZone::getInstance()->addZoneLayout(pZone, static_cast<const MtDTI*>(nullptr));
-        mZoneHandle = handle;
-        if (mZoneHandle < sZone::getInstance()->mZoneLayoutArray.mLength) {
-            if (sZone::getInstance()->mZoneLayoutArray.mpArray[handle] != nullptr) {
-                static_cast<cZoneLayout*>(sZone::getInstance()->mZoneLayoutArray.mpArray[handle])->applyWorldOffset(MtVector3::Zero, pos);
-            }
-        }
-        mRes.setPtr(pZone);
-    }
+const MtDTI& cZoneMultiStack::getDTI() const {
+    return cZoneMultiStack::DTI;
 }
 
-void cZoneMultiStackNode::setZone(rZone* pZone, const MtVector3& pos, const MtQuaternion& quat) {
-    const u32 t0 = cZoneLayout::INVALID_HANDLE;
-    if (t0 != mZoneHandle) {
-        sZone::getInstance()->deleteZoneHandle(mZoneHandle);
-        mZoneHandle = t0;
-        mRes.releasePtr();
-        u32 handle = sZone::getInstance()->addZoneLayout(pZone, static_cast<const MtDTI*>(nullptr));
-        mZoneHandle = handle;
-        if (mZoneHandle < sZone::getInstance()->mZoneLayoutArray.mLength) {
-            if (sZone::getInstance()->mZoneLayoutArray.mpArray[handle] != nullptr) {
-                static_cast<cZoneLayout*>(sZone::getInstance()->mZoneLayoutArray.mpArray[handle])->applyWorldOffset(MtVector3::Zero, pos);
-            }
-        }
-        sZone::getInstance()->setQuaternion(handle, quat);
-        mRes.setPtr(pZone);
-    } else {
-        mRes.releasePtr();
-        u32 handle = sZone::getInstance()->addZoneLayout(pZone, static_cast<const MtDTI*>(nullptr));
-        mZoneHandle = handle;
-        if (mZoneHandle < sZone::getInstance()->mZoneLayoutArray.mLength) {
-            if (sZone::getInstance()->mZoneLayoutArray.mpArray[handle] != nullptr) {
-                static_cast<cZoneLayout*>(sZone::getInstance()->mZoneLayoutArray.mpArray[handle])->applyWorldOffset(MtVector3::Zero, pos);
-            }
-        }
-        sZone::getInstance()->setQuaternion(handle, quat);
-        mRes.setPtr(pZone);
-    }
+bool cZoneContactInfoList::isContactEnd(cZoneContactPairInfo* pData) {
+    return isContact(pData, mContactPairListEnd);
 }
 
-MtObject* cZoneMultiStackNode::MyDTI::newInstance() const {
-    return new (16u) cZoneMultiStackNode;
+bool cZoneContactInfoList::isContactStart(cZoneContactPairInfo* pData) {
+    return isContact(pData, mContactPairListStart);
 }
 
 inline cZoneMultiStackNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

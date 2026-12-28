@@ -287,6 +287,10 @@ inline uDDOModel* sLightExt::getTargetModel() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 
+inline f32 sLightExt::getZoneFadeRate() const {
+    return 1.0f / mZoneFadeFrame;
+}
+
 inline void sLightExt::setTargetModel(uDDOModel* target) {
     mpuTargetModel = target;
 }

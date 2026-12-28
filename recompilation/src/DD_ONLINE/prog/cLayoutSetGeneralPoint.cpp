@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cLayoutSetGeneralPoint::getDTI() const {
-    return cLayoutSetGeneralPoint::DTI;
+inline cLayoutSetGeneralPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cLayoutSetGeneralPoint::MyDTI cLayoutSetGeneralPoint::DTI("cLayoutSetGeneralPoint", &::cLayoutSet::DTI, 792ul, 0u, 0u);
+
+MtObject* cLayoutSetGeneralPoint::MyDTI::newInstance() const {
+    return new (16u) cLayoutSetGeneralPoint;
 }
 
 void* cLayoutSetGeneralPoint::operator new(size_t sz, u32 align) {
@@ -74,11 +78,6 @@ void cLayoutSetGeneralPoint::move() {
     this->cLayoutSet::move();
 }
 
-__attribute__((weak)) void cLayoutSetGeneralPoint::finish() {
-    DDON_STUB("cLayoutSetGeneralPoint::finish")
-    /* stub */
-}
-
 MtObject* cLayoutSetGeneralPoint::setLayoutUnit(rLayout* pLayout, u32 no, bool isForceSet, u32 mode) {
     MtAutoCriticalSection cs(&mCS);
     if (pLayout == nullptr) {
@@ -124,15 +123,18 @@ MtObject* cLayoutSetGeneralPoint::setLayoutUnit(rLayout* pLayout, u32 no, bool i
     return nullptr;
 }
 
-bool cLayoutSetGeneralPoint::isUseUnitData() const {
-    return false;
+void cLayoutSetGeneralPoint::finish() {
+    for (u32 i = 0; i < 32; i++) {
+        mGpArray.elems[i].releaseGpPtr();
+    }
+    mGpNoArray.fill(0);
 }
 
-inline cLayoutSetGeneralPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cLayoutSetGeneralPoint::getDTI() const {
+    return cLayoutSetGeneralPoint::DTI;
+}
 
-cLayoutSetGeneralPoint::MyDTI cLayoutSetGeneralPoint::DTI("cLayoutSetGeneralPoint", &::cLayoutSet::DTI, 792ul, 0u, 0u);
-
-MtObject* cLayoutSetGeneralPoint::MyDTI::newInstance() const {
-    return new (16u) cLayoutSetGeneralPoint;
+bool cLayoutSetGeneralPoint::isUseUnitData() const {
+    return false;
 }
 

@@ -11,20 +11,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cHumanEnemyParam::getDTI() const {
-    return cHumanEnemyParam::DTI;
-}
-
 inline cHumanEnemyParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cHumanEnemyParam::MyDTI cHumanEnemyParam::DTI("cHumanEnemyParam", &::nJobParam::cJobInfo::DTI, 144ul, 0u, 0u);
+
+inline rHumanEnemyParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rHumanEnemyParam::MyDTI rHumanEnemyParam::DTI("rHumanEnemyParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cHumanEnemyParam::MyDTI::newInstance() const {
     return new (16u) cHumanEnemyParam;
 }
 
-const MtDTI& rHumanEnemyParam::getDTI() const {
-    return rHumanEnemyParam::DTI;
+MtObject* rHumanEnemyParam::MyDTI::newInstance() const {
+    return new (16u) rHumanEnemyParam;
 }
 
 bool rHumanEnemyParam::loadData(MtDataReader& in, cHumanEnemyParam* pData) {
@@ -679,6 +679,10 @@ bool rHumanEnemyParam::loadData(MtDataReader& in, cHumanEnemyParam* pData) {
     return true;
 }
 
+const MtDTI& rHumanEnemyParam::getDTI() const {
+    return rHumanEnemyParam::DTI;
+}
+
 MT_CTSTR rHumanEnemyParam::getExt() const {
     return "hmeparam";
 }
@@ -687,12 +691,8 @@ u32 rHumanEnemyParam::getDataVersion() const {
     return 10;
 }
 
-inline rHumanEnemyParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rHumanEnemyParam::MyDTI rHumanEnemyParam::DTI("rHumanEnemyParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rHumanEnemyParam::MyDTI::newInstance() const {
-    return new (16u) rHumanEnemyParam;
+const MtDTI& cHumanEnemyParam::getDTI() const {
+    return cHumanEnemyParam::DTI;
 }
 
 template cHumanEnemyParam* rTbl2<cHumanEnemyParam>::getData(unsigned int);

@@ -33,8 +33,19 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uOmSwingModel::getDTI() const {
-    return uOmSwingModel::DTI;
+inline uOmSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOmSwingModel::MyDTI uOmSwingModel::DTI("uOmSwingModel", &::uSwingModel::DTI, 4832ul, 0u, 0u);
+
+void uOmSwingModel::draw(cDraw* pdraw) {
+    if (!isPossibleDrawFromDrawBuffer()) {
+        return;
+    }
+    this->uSwingModel::draw(pdraw);
+}
+
+MtObject* uOmSwingModel::MyDTI::newInstance() const {
+    return new (16u) uOmSwingModel;
 }
 
 void* uOmSwingModel::operator new(size_t sz, u32 align) {
@@ -267,13 +278,6 @@ void uOmSwingModel::applyWorldOffset(const MtVector3& offset, const MtVector3& a
     this->uCoord::applyWorldOffset(offset, absolute_offset);
 }
 
-void uOmSwingModel::draw(cDraw* pdraw) {
-    if (!isPossibleDrawFromDrawBuffer()) {
-        return;
-    }
-    this->uSwingModel::draw(pdraw);
-}
-
 void uOmSwingModel::updateLodDistance() {
     f32 t0 = sOmManager::getInstance()->mAQCLODScale;
     if (t0 > 0.0f) {
@@ -283,16 +287,27 @@ void uOmSwingModel::updateLodDistance() {
     }
 }
 
-__attribute__((weak)) f32 uOmSwingModel::getLodDist(f32 vdist, const MtVector3& cpos) {
-    DDON_STUB("uOmSwingModel::getLodDist")
-    return {};
+f32 uOmSwingModel::getLodDist(f32 vdist, const MtVector3& cpos) {
+    f32 returnDist = vdist;
+    bool IsTarget = false;
+    u32 TargetOmIdList[2] = {512130, 512131};
+    u32 TargetOmIdNum = 2;
+    if (mpControl != nullptr) {
+        u32 ThisOmId = mpControl->getOmID();
+        for (u32 TargetOmIdIdx = 0; TargetOmIdIdx < TargetOmIdNum; TargetOmIdIdx++) {
+            if (TargetOmIdList[TargetOmIdIdx] == ThisOmId) {
+                IsTarget = true;
+                break;
+            }
+        }
+    }
+    if (IsTarget) {
+        returnDist = (cpos - sCamera::getInstance()->getCamera(sCamera::VIEWPORT_0)->getCameraPos()).length();
+    }
+    return returnDist;
 }
 
-inline uOmSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uOmSwingModel::MyDTI uOmSwingModel::DTI("uOmSwingModel", &::uSwingModel::DTI, 4832ul, 0u, 0u);
-
-MtObject* uOmSwingModel::MyDTI::newInstance() const {
-    return new (16u) uOmSwingModel;
+const MtDTI& uOmSwingModel::getDTI() const {
+    return uOmSwingModel::DTI;
 }
 

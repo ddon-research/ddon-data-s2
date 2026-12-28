@@ -18,8 +18,16 @@
 extern template __attribute__((noinline)) void rTbl2<cCollGeom>::allocData(unsigned int);
 #endif
 
-const MtDTI& cCollGeom::getDTI() const {
-    return cCollGeom::DTI;
+inline cCollGeom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCollGeom::MyDTI cCollGeom::DTI("cCollGeom", &::MtObject::DTI, 112ul, 0u, 0u);
+
+inline rCollGeom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCollGeom::MyDTI rCollGeom::DTI("rCollGeom", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCollGeom::MyDTI::newInstance() const {
+    return new (16u) cCollGeom;
 }
 
 void cCollGeom::createProperty(MtPropertyList& s) {
@@ -40,22 +48,6 @@ void cCollGeom::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAngle0", &mAngle0, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mAngle1", &mAngle1, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 1u, 0u);
-}
-
-inline cCollGeom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCollGeom::MyDTI cCollGeom::DTI("cCollGeom", &::MtObject::DTI, 112ul, 0u, 0u);
-
-MtObject* cCollGeom::MyDTI::newInstance() const {
-    return new (16u) cCollGeom;
-}
-
-const MtDTI& rCollGeom::getDTI() const {
-    return rCollGeom::DTI;
-}
-
-void* rCollGeom::operator new(size_t sz, u32 align) {
-    return rCollGeom::getAllocator()->memAlloc(sz, align, rCollGeom::DTI.getID());
 }
 
 bool rCollGeom::loadData(MtDataReader& in, cCollGeom* pData) {
@@ -82,20 +74,28 @@ bool rCollGeom::loadData(MtDataReader& in, cCollGeom* pData) {
     return true;
 }
 
+MtObject* rCollGeom::MyDTI::newInstance() const {
+    return new (16u) rCollGeom;
+}
+
+void* rCollGeom::operator new(size_t sz, u32 align) {
+    return rCollGeom::getAllocator()->memAlloc(sz, align, rCollGeom::DTI.getID());
+}
+
+const MtDTI& cCollGeom::getDTI() const {
+    return cCollGeom::DTI;
+}
+
+const MtDTI& rCollGeom::getDTI() const {
+    return rCollGeom::DTI;
+}
+
 MT_CTSTR rCollGeom::getExt() const {
     return "coll_geom";
 }
 
 u32 rCollGeom::getDataVersion() const {
     return 110;
-}
-
-inline rCollGeom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCollGeom::MyDTI rCollGeom::DTI("rCollGeom", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCollGeom::MyDTI::newInstance() const {
-    return new (16u) rCollGeom;
 }
 
 template cCollGeom* rTbl2<cCollGeom>::getData(unsigned int);

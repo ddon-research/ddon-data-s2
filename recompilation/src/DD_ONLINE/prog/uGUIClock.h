@@ -146,6 +146,61 @@ inline void* uGUIClock::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+
+inline u32 uGUIClock::convCommuStatus(u32 idx) {
+    u32 tbl[] = {0xf4246, 0xf4245, 0xf4247, 0xf4244, 0xf4248, 0xf4242};
+    return tbl[idx];
+}
+
+inline void uGUIClock::dispMail() {
+    u32 mailNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getUnreadMailNum();
+    if (mailNum == 0) {
+        mOldMailNum = 0;
+        mGUIClockInst.msg_mail->setVisible(false);
+    } else {
+        if (mailNum != mOldMailNum) {
+            mGUIClockInst.msg_mail->setVisible(true);
+            mOldMailNum = mailNum;
+        }
+    }
+}
+
+inline void uGUIClock::dispPop() {
+    if (mGUIClockInst.indicator == nullptr) {
+        return;
+    }
+    const cCharacterData::stOptionData& option_data = sGame::getInstance()->getCharData()->mCharData.mOption;
+    if (!option_data.mIsClockDispPing) {
+        mGUIClockInst.indicator->setVisible(false);
+        return;
+    }
+    mGUIClockInst.indicator->setVisible(true);
+    u32 idx = 0;
+    s32 rtt = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAverageRTT();
+    if (rtt == 0) {
+        idx = 5;
+    } else if (rtt <= 300) {
+        idx = 0;
+    } else if (rtt <= 500) {
+        idx = 2;
+    } else {
+        idx = 4;
+    }
+    mGUIClockInst.indicator->setSequenceId(convCommuStatus(idx));
+}
+
+inline void uGUIClock::dispServer() {
+    if (mGUIClockObj.msg_server == nullptr || mGUIClockObj.msg_server->getDTI() != cGUIObjMessage::DTI) {
+        return;
+    }
+    const cCharacterData::stOptionData& option_data = sGame::getInstance()->getCharData()->mCharData.mOption;
+    if (!option_data.mIsClockDispCh) {
+        mGUIClockInst.msg_server->setVisible(false);
+    } else {
+        mGUIClockInst.msg_server->setVisible(true);
+    }
+}
 
 inline MtAllocator* uGUIClock::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIClock::DTI);

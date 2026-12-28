@@ -192,6 +192,31 @@ inline void* rMagicCommandList::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 cMagicCommand::getDegree() {
+    return mDegree;
+}
+
+inline cMagicCommand* cMagicCommandList::getParamEasy(u32 index) const {
+    if (index >= mMagicCommandListEasy.length()) {
+        return nullptr;
+    }
+    return mMagicCommandListEasy[index];
+}
+
+inline cMagicCommand* cMagicCommandList::getParamHard(u32 index) const {
+    if (index >= mMagicCommandListHard.length()) {
+        return nullptr;
+    }
+    return mMagicCommandListHard[index];
+}
+
+inline cMagicCommand* cMagicCommandList::getParamNormal(u32 index) const {
+    if (index >= mMagicCommandListNormal.length()) {
+        return nullptr;
+    }
+    return mMagicCommandListNormal[index];
+}
+
 inline void* cMagicCommand::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMagicCommand::DTI)->memAlloc(sz, align, ::cMagicCommand::DTI.::MtDTI::getID());
 }

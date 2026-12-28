@@ -437,12 +437,39 @@ inline void* uGUICaplinkFriendList::cIndex::operator new(size_t sz, void* p_addr
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline void uGUICaplinkFriendList::eventCancel() {
+    switch (mFlowId) {
+    case FLOW_FRIEND:
+    case FLOW_REQUEST:
+    case FLOW_RECEIVE:
+    case FLOW_IGNORE:
+    case FLOW_INVITED:
+    case FLOW_SEARCH:
+        setFlowId(FLOW_END, true);
+        break;
+    default:
+        break;
+    }
+}
+
 inline MT_CTSTR uGUICaplinkFriendList::getDateStr(MT_CTSTR date) {
     return getDateStr(cDate(date));
 }
 
 inline MT_CTSTR uGUICaplinkFriendList::getDateStr(const uGUICaplinkFriendList::cDate& date) {
     return date.makeStrYMDHM(mTempStr);
+}
+
+inline const sCaplinkManager::cFriendData* uGUICaplinkFriendList::getFriendListInfo(u32 index) {
+    if (sCaplinkManager::getInstance()->getFriendNum() <= index) {
+        return nullptr;
+    }
+    return sCaplinkManager::getInstance()->getFriendData(index);
+}
+
+inline const sCaplinkManager::cFriendData* uGUICaplinkFriendList::getFriendListInfo() {
+    return getFriendListInfo(getListIndex());
 }
 
 inline const nCaplink::cIgnoreUserInfo* uGUICaplinkFriendList::getIgnoreListInfo(u32 index) {
@@ -458,6 +485,10 @@ inline const nCaplink::cIgnoreUserInfo* uGUICaplinkFriendList::getIgnoreListInfo
     return nullptr;
 }
 
+inline const nCaplink::cIgnoreUserInfo* uGUICaplinkFriendList::getIgnoreListInfo() {
+    return getIgnoreListInfo(getListIndex());
+}
+
 inline const nCaplink::cContentInviteUserInfo* uGUICaplinkFriendList::getInvitedListInfo(u32 index) {
     const u32 offset = getListOffset();
     if (index < offset) {
@@ -471,6 +502,16 @@ inline const nCaplink::cContentInviteUserInfo* uGUICaplinkFriendList::getInvited
     return nullptr;
 }
 
+inline const nCaplink::cContentInviteUserInfo* uGUICaplinkFriendList::getInvitedListInfo() {
+    return getInvitedListInfo(getListIndex());
+}
+
+inline u32 uGUICaplinkFriendList::getListIndex() {
+    const u32 index = getListOffset() + (mpListCtrl ? mpListCtrl->getCurrentPos() : 0);
+    if (index < mIndexList.length()) { return mIndexList[index]->mIndex; }
+    return 0;
+}
+
 inline u32 uGUICaplinkFriendList::getListOffset() {
     return mMain.mPage.getNum() * 8;
 }
@@ -480,6 +521,10 @@ inline const sCaplinkManager::cFriendRecvData* uGUICaplinkFriendList::getReceive
         return sCaplinkManager::getInstance()->getFriendRecvData(index);
     }
     return nullptr;
+}
+
+inline const sCaplinkManager::cFriendRecvData* uGUICaplinkFriendList::getReceiveListInfo() {
+    return getReceiveListInfo(getListIndex());
 }
 
 inline const nCaplink::cFriendEntryInfo* uGUICaplinkFriendList::getRequestListInfo(u32 index) {
@@ -493,6 +538,22 @@ inline const nCaplink::cFriendEntryInfo* uGUICaplinkFriendList::getRequestListIn
         return listener.getFriendEntryInfo(index);
     }
     return nullptr;
+}
+
+inline const nCaplink::cFriendEntryInfo* uGUICaplinkFriendList::getRequestListInfo() {
+    return getRequestListInfo(getListIndex());
+}
+
+inline const nCaplink::cUserBaseInfo* uGUICaplinkFriendList::getSearchListInfo(u32 index) {
+    const nCaplink::UserSearchAns& listener = sCaplinkManager::getInstance()->getUserSearchAns();
+    if (index < listener.getUserCount()) {
+        return listener.getUserInfo(index);
+    }
+    return nullptr;
+}
+
+inline const nCaplink::cUserBaseInfo* uGUICaplinkFriendList::getSearchListInfo() {
+    return getSearchListInfo(getListIndex());
 }
 
 inline u32 uGUICaplinkFriendList::getTopFlow() {
@@ -519,6 +580,10 @@ inline void uGUICaplinkFriendList::initPage(u32 num_par_page, bool isReset) {
     mMain.mPage.setMax(page_max);
     if (isReset) {
         mMain.mPage.setNum(0);
+    } else {
+        if (mMain.mPage.getNum() >= static_cast<s32>(page_max)) {
+            mMain.mPage.setNum(page_max - 1);
+        }
     }
     if (mpPageCtrl != nullptr) {
         const bool is_plural = page_max > 1;
@@ -529,11 +594,98 @@ inline void uGUICaplinkFriendList::initPage(u32 num_par_page, bool isReset) {
     }
 }
 
+inline bool uGUICaplinkFriendList::isAlreadyTalking(MT_CTSTR unique_id) {
+    if (mIdType == 1) {
+        return mGroupId.compare(unique_id) == 0;
+    } else {
+        const nCaplink::ChatGroupMemberListGetAns& listener = sCaplinkManager::getInstance()->getChatGroupMemberListGetAns();
+        for (u32 i = 0; i < listener.getUserInfoCount(); i++) {
+            const nCaplink::cUserBaseInfo* pInfo = listener.getUserInfo(i);
+            if (pInfo != nullptr && strcmp(pInfo->getUniqueId(), unique_id) == 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+inline bool uGUICaplinkFriendList::isSelectButton() {
+    if (mButtonNum == 0 || mpListCtrl == nullptr) {
+        return false;
+    }
+    return mpListCtrl->isBottomLimit();
+}
+
+inline void uGUICaplinkFriendList::setTab(u32 pos) {
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->setCurrentPos(pos, false);
+    }
+    mMain.mTab.setFocus(pos, true, true);
+}
+
 inline void uGUICaplinkFriendList::setTopFlow(bool isInit) {
     setFlowId(getTopFlow(), isInit);
 }
 
+inline void uGUICaplinkFriendList::setupSearchListItem(uGUICaplinkFriendList::stListItem& list, u32 index) {
+    const nCaplink::cUserBaseInfo* pInfo = getSearchListInfo(index);
+    if (pInfo != nullptr) {
+        setObjectMessageFit(list.mpObjMsgName, pInfo->getNickname(), 81);
+        setObjectMessageFit(list.mpObjMsgPass, pInfo->getUniqueId(), 33);
+        list.mProfIcon.request(pInfo->getIconNormalUrl());
+    }
+}
+
+inline void uGUICaplinkFriendList::sortFriendList(MtTypedArray<uGUICaplinkFriendList::cIndex>& list) {
+    struct stSort {
+        static bool sort_name(const cIndex* pA, const cIndex* pB, u32 param) {
+            const s32 cmp = strcmp(pA->mName, pB->mName);
+            if (cmp == 0) {
+                return sort_date(pA, pB, param);
+            }
+            return cmp > 0;
+        }
+        static bool sort_attr(const cIndex* pA, const cIndex* pB, u32 param) {
+            if (pA->mSortAttr == pB->mSortAttr) {
+                return sort_date(pA, pB, param);
+            }
+            return pA->mSortAttr > pB->mSortAttr;
+        }
+        static bool sort_tag(const cIndex* pA, const cIndex* pB, u32 param) {
+            if (pA->mSortTag == pB->mSortTag) {
+                return sort_date(pA, pB, param);
+            }
+            return pA->mSortTag < pB->mSortTag;
+        }
+        static bool sort_date(const cIndex* pA, const cIndex* pB, u32 param) {
+            if (pA->mSortDate == pB->mSortDate) {
+                return pA->mIndex > pB->mIndex;
+            }
+            return pA->mSortDate > pB->mSortDate;
+        }
+    };
+    switch (mSortNo) {
+    case SORT_NAME:
+        list.sort(stSort::sort_name, 0);
+        break;
+    case SORT_ATTRIBUTE:
+        list.sort(stSort::sort_attr, 0);
+        break;
+    case SORT_TAG_NUM:
+        list.sort(stSort::sort_tag, 0);
+        break;
+    default:
+        list.sort(stSort::sort_date, 0);
+        break;
+    }
+}
+
 inline uGUICaplinkFriendList::cIndex::cIndex(u32 index) : mSortDate(0), mIndex(static_cast<u16>(index)), mSortAttr(0), mSortTag(0), mName() {
+}
+
+inline MtAllocator* uGUICaplinkFriendList::cIndex::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkFriendList::cIndex::DTI);
 }
 
 inline void* uGUICaplinkFriendList::cIndex::operator new(size_t sz, u32 align) {

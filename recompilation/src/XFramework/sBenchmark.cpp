@@ -15,8 +15,21 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sBenchmark::getDTI() const {
-    return sBenchmark::DTI;
+sBenchmark* sBenchmark::mpInstance;
+
+MtObject* sBenchmark::BenchmarkInfo::MyDTI::newInstance() const {
+    return new (16u) sBenchmark::BenchmarkInfo;
+}
+
+void sBenchmark::BenchmarkInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMeasureFrame", &mMeasureFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAvgFPS", &mAvgFPS, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPrevAvgFPS", &mPrevAvgFPS, 0u, 0u);
+}
+
+MtObject* sBenchmark::MyDTI::newInstance() const {
+    return new (16u) sBenchmark;
 }
 
 void* sBenchmark::operator new(size_t sz, u32 align) {
@@ -40,6 +53,49 @@ sBenchmark::~sBenchmark() {
 }
 
 void sBenchmark::reset() {
+}
+
+bool sBenchmark::jumpArea(const sBenchmark::BenchmarkInfo* pinfo) {
+    sArea* v0_3 = sArea::mpInstance;
+    bool b2_0;
+    if (v0_3 != nullptr) {
+        const MtDTI* v0_2 = pinfo->mpArea;
+        MT_CTSTR v0_0 = cArea::DTI.mName;
+        if (v0_0 != v0_2->mName) {
+            for (const MtDTI* v0_1 = v0_2;;) {
+                if (v0_1->mpParent != nullptr) {
+                    if (v0_0 != v0_1->mpParent->mName) {
+                        v0_1 = v0_1->mpParent;
+                    } else {
+                        break;
+                    }
+                } else {
+                    b2_0 = false;
+                    return b2_0;
+                }
+            }
+        }
+        v0_3->jump(*v0_2);
+        b2_0 = true;
+    } else {
+        b2_0 = false;
+    }
+    return b2_0;
+}
+
+bool sBenchmark::isAreaInitialized(const sBenchmark::BenchmarkInfo* pinfo) {
+    if (sArea::getInstance() != nullptr && *pinfo->mpArea == cArea::DTI) {
+        u32 i = 0;
+        while (cArea* parea = sArea::getInstance()->getArea(i++)) {
+            if (parea->isKindOf(*pinfo->mpArea)) {
+                if (parea->isInit()) {
+                    return true;
+                }
+                break;
+            }
+        }
+    }
+    return false;
 }
 
 void sBenchmark::move() {
@@ -125,6 +181,27 @@ void sBenchmark::move() {
     }
 }
 
+static auto ddon_emit_0x01b9e880 __attribute__((used)) = &sBenchmark::getBenchmarkInfo;
+
+void sBenchmark::createMenu(MtPropertyList& s) {
+    if (mBenchmarkNum != 0) {
+        s << MtProperty(this, "All", reinterpret_cast<MT_MFUNC32>(&sBenchmark::startBenchmark), 0, -1);
+        for (u32 i = 0; i < mBenchmarkNum; i++) {
+            s << MtProperty(this, mBenchmark[i].getName(), reinterpret_cast<MT_MFUNC32>(&sBenchmark::startBenchmark), 0, i);
+        }
+    }
+}
+
+void sBenchmark::startBenchmark(s32 benchmark_index) {
+    mBenchmarkState = 2;
+    mBenchmarkIndex = (benchmark_index <= -1) ? 0u : static_cast<unsigned int>(benchmark_index);
+    mBenchmarkAll = static_cast<bool>(static_cast<unsigned int>(benchmark_index) >> 31);
+}
+
+MtUI* sBenchmark::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
+}
+
 void sBenchmark::createProperty(MtPropertyList& s) {
     this->cSystem::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mBenchmarkNum", &mBenchmarkNum, 3u, 0u);
@@ -138,17 +215,12 @@ void sBenchmark::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "BenchmarkInfo", reinterpret_cast<MT_MFUNC>(&::sBenchmark::getBenchmarkInfo), reinterpret_cast<MT_MFUNC>(&::sBenchmark::setBenchmarkInfo), 163u, reinterpret_cast<MT_MFUNC>(&::sBenchmark::getBenchmarkNum), reinterpret_cast<MT_MFUNC>(&::sBenchmark::setBenchmarkNum));
 }
 
-MtUI* sBenchmark::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
+void sBenchmark::setBenchmarkInfo(MtObject*, u32) {
 }
 
-void sBenchmark::createMenu(MtPropertyList& s) {
-    if (mBenchmarkNum != 0) {
-        s << MtProperty(this, "All", reinterpret_cast<MT_MFUNC32>(&sBenchmark::startBenchmark), 0, -1);
-        for (u32 i = 0; i < mBenchmarkNum; i++) {
-            s << MtProperty(this, mBenchmark[i].getName(), reinterpret_cast<MT_MFUNC32>(&sBenchmark::startBenchmark), 0, i);
-        }
-    }
+static auto ddon_emit_0x01b9e8a0 __attribute__((used)) = &sBenchmark::getBenchmarkNum;
+
+void sBenchmark::setBenchmarkNum(u32) {
 }
 
 s32 sBenchmark::addBenchmark(const MtDTI& area, u32 frame, MT_CTSTR name) {
@@ -170,84 +242,12 @@ s32 sBenchmark::addBenchmark(const MtDTI& area, u32 frame, MT_CTSTR name) {
     return -1;
 }
 
-void sBenchmark::startBenchmark(s32 benchmark_index) {
-    mBenchmarkState = 2;
-    mBenchmarkIndex = (benchmark_index <= -1) ? 0u : static_cast<unsigned int>(benchmark_index);
-    mBenchmarkAll = static_cast<bool>(static_cast<unsigned int>(benchmark_index) >> 31);
-}
-
-static auto ddon_emit_0x01b9e8a0 __attribute__((used)) = &sBenchmark::getBenchmarkNum;
-
-static auto ddon_emit_0x01b9e880 __attribute__((used)) = &sBenchmark::getBenchmarkInfo;
-
-bool sBenchmark::jumpArea(const sBenchmark::BenchmarkInfo* pinfo) {
-    sArea* v0_3 = sArea::mpInstance;
-    bool b2_0;
-    if (v0_3 != nullptr) {
-        const MtDTI* v0_2 = pinfo->mpArea;
-        MT_CTSTR v0_0 = cArea::DTI.mName;
-        if (v0_0 != v0_2->mName) {
-            for (const MtDTI* v0_1 = v0_2;;) {
-                if (v0_1->mpParent != nullptr) {
-                    if (v0_0 != v0_1->mpParent->mName) {
-                        v0_1 = v0_1->mpParent;
-                    } else {
-                        break;
-                    }
-                } else {
-                    b2_0 = false;
-                    return b2_0;
-                }
-            }
-        }
-        v0_3->jump(*v0_2);
-        b2_0 = true;
-    } else {
-        b2_0 = false;
-    }
-    return b2_0;
-}
-
-bool sBenchmark::isAreaInitialized(const sBenchmark::BenchmarkInfo* pinfo) {
-    if (sArea::getInstance() != nullptr && *pinfo->mpArea == cArea::DTI) {
-        u32 i = 0;
-        while (cArea* parea = sArea::getInstance()->getArea(i++)) {
-            if (parea->isKindOf(*pinfo->mpArea)) {
-                if (parea->isInit()) {
-                    return true;
-                }
-                break;
-            }
-        }
-    }
-    return false;
-}
-
-void sBenchmark::setBenchmarkInfo(MtObject*, u32) {
-}
-
-void sBenchmark::setBenchmarkNum(u32) {
-}
-
-sBenchmark* sBenchmark::mpInstance;
-
-MtObject* sBenchmark::MyDTI::newInstance() const {
-    return new (16u) sBenchmark;
-}
-
 const MtDTI& sBenchmark::BenchmarkInfo::getDTI() const {
     return sBenchmark::BenchmarkInfo::DTI;
 }
 
-void sBenchmark::BenchmarkInfo::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMeasureFrame", &mMeasureFrame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAvgFPS", &mAvgFPS, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPrevAvgFPS", &mPrevAvgFPS, 0u, 0u);
-}
-
-MtObject* sBenchmark::BenchmarkInfo::MyDTI::newInstance() const {
-    return new (16u) sBenchmark::BenchmarkInfo;
+const MtDTI& sBenchmark::getDTI() const {
+    return sBenchmark::DTI;
 }
 
 inline sBenchmark::BenchmarkInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

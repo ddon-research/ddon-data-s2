@@ -9,52 +9,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataAreaWarpPoint::getDTI() const {
-    return CDataAreaWarpPoint::DTI;
-}
-
-void* CDataAreaWarpPoint::operator new(size_t sz, u32 align) {
-    return CDataAreaWarpPoint::getAllocator()->memAlloc(sz, align, CDataAreaWarpPoint::DTI.getID());
-}
-
-void CDataAreaWarpPoint::operator delete(void* p_addr) {
-    CDataAreaWarpPoint::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataAreaWarpPoint::MyDTI::newInstance() const {
-    return new (16u) CDataAreaWarpPoint;
-}
-
-const MtDTI& CDataFavoriteWarpPoint::getDTI() const {
-    return CDataFavoriteWarpPoint::DTI;
-}
-
-void* CDataFavoriteWarpPoint::operator new(size_t sz, u32 align) {
-    return CDataFavoriteWarpPoint::getAllocator()->memAlloc(sz, align, CDataFavoriteWarpPoint::DTI.getID());
-}
-
-void CDataFavoriteWarpPoint::operator delete(void* p_addr) {
-    CDataFavoriteWarpPoint::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataFavoriteWarpPoint::MyDTI::newInstance() const {
-    return new (16u) CDataFavoriteWarpPoint;
-}
-
-const MtDTI& CDataJumpLocation::getDTI() const {
-    return CDataJumpLocation::DTI;
-}
-
-void CDataJumpLocation::operator delete(void* p_addr) {
-    CDataJumpLocation::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataJumpLocation::MyDTI::newInstance() const {
-    return new (16u) CDataJumpLocation;
-}
-
-const MtDTI& CDataWarpPoint::getDTI() const {
-    return CDataWarpPoint::DTI;
+MtObject* CDataWarpPoint::MyDTI::newInstance() const {
+    return new (16u) CDataWarpPoint;
 }
 
 void* CDataWarpPoint::operator new(size_t sz, u32 align) {
@@ -65,8 +21,52 @@ void CDataWarpPoint::operator delete(void* p_addr) {
     CDataWarpPoint::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataWarpPoint::MyDTI::newInstance() const {
-    return new (16u) CDataWarpPoint;
+MtObject* CDataFavoriteWarpPoint::MyDTI::newInstance() const {
+    return new (16u) CDataFavoriteWarpPoint;
+}
+
+void* CDataFavoriteWarpPoint::operator new(size_t sz, u32 align) {
+    return CDataFavoriteWarpPoint::getAllocator()->memAlloc(sz, align, CDataFavoriteWarpPoint::DTI.getID());
+}
+
+void CDataFavoriteWarpPoint::operator delete(void* p_addr) {
+    CDataFavoriteWarpPoint::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataAreaWarpPoint::MyDTI::newInstance() const {
+    return new (16u) CDataAreaWarpPoint;
+}
+
+void* CDataAreaWarpPoint::operator new(size_t sz, u32 align) {
+    return CDataAreaWarpPoint::getAllocator()->memAlloc(sz, align, CDataAreaWarpPoint::DTI.getID());
+}
+
+void CDataAreaWarpPoint::operator delete(void* p_addr) {
+    CDataAreaWarpPoint::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataJumpLocation::MyDTI::newInstance() const {
+    return new (16u) CDataJumpLocation;
+}
+
+void CDataJumpLocation::operator delete(void* p_addr) {
+    CDataJumpLocation::getAllocator()->memFree(p_addr);
+}
+
+const MtDTI& CDataJumpLocation::getDTI() const {
+    return CDataJumpLocation::DTI;
+}
+
+const MtDTI& CDataAreaWarpPoint::getDTI() const {
+    return CDataAreaWarpPoint::DTI;
+}
+
+const MtDTI& CDataFavoriteWarpPoint::getDTI() const {
+    return CDataFavoriteWarpPoint::DTI;
+}
+
+const MtDTI& CDataWarpPoint::getDTI() const {
+    return CDataWarpPoint::DTI;
 }
 
 inline CDataWarpPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

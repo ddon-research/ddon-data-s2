@@ -42,6 +42,7 @@ class rGUI;
 class rSndPitchLimit;
 class rSoundRequest;
 class uCharacterEdit;
+class uCharacterEditCameraBase;
 class uEditSaveLoadFlow;
 class uGUICharaEditPartsWrap;
 class uGUIGPShop;
@@ -64,6 +65,7 @@ using u32 = unsigned int;
 class uGUICharacterEdit : public uGUIsMenuBase
 {
     friend class uCharacterEdit;
+    friend class uCharacterEditCameraBase;
     friend class uGUICharaEditPartsWrap;
 public:
     enum HELPER_UI_TYPE
@@ -923,7 +925,9 @@ inline void* uGUICharacterEdit::cVerticalListEx::operator new(size_t sz, void* p
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cEditParam.h"
+#include "cpCharacterEdit.h"
 #include "uCharacterEdit.h"
+#include "uMockUpModel.h"
 
 template <typename T>
 T* uGUICharacterEdit::createParts(uGUICharaEditPartsWrap::cPartsBase* pParentParts, s32 editType, T* & p) {
@@ -957,6 +961,24 @@ void uGUICharacterEdit::_deleteDuplicateInstance(T* pMtArray) {
     }
 }
 
+inline void uGUICharacterEdit::addBuildPartsNum() {
+    mBuildPartsIndex++;
+}
+
+inline void uGUICharacterEdit::changeEquipCoordinate(u32 index) {
+    if (index >= mListEquipArray.length()) {
+        return;
+    }
+    cListEquip* p = mListEquipArray[index];
+    if (p == nullptr) {
+        return;
+    }
+    mpCharacterEdit->mNeedCoordinateTagID = p->mPresetTagID;
+    mpCharacterEdit->mIsNeedEquipHead = mListEquipArray[index]->mIsLeft;
+    mpCharacterEdit->mIsNeedCoordinateOriginal = p->mIsOriginal;
+    mpCharacterEdit->changeCoordinate(true);
+}
+
 inline uGUICharacterEdit::EDIT_UPDATE_TYPE uGUICharacterEdit::checkUpdateCategory(nCharacterEdit::CATE category) const {
     if (mpCharacterEdit == nullptr) {
         return EDIT_UPDATE_NONE;
@@ -979,6 +1001,29 @@ inline uGUICharacterEdit::EDIT_UPDATE_TYPE uGUICharacterEdit::checkUpdateCategor
     return decideUpdateType(flag);
 }
 
+inline void uGUICharacterEdit::clearMouseOverEquipLR(cControl* pCtrl) {
+    u32 length = mListEquipArray.length();
+    for (u32 i = 0; i < length; i++) {
+        if (mListEquipArray[i] != nullptr && !mListEquipArray[i]->mIsNonLeft) {
+            pCtrl->eraseMouseTouchListPosVol(i, 0);
+            pCtrl->eraseMouseTouchListPosVol(i, 1);
+        }
+    }
+}
+
+inline nCharacterEdit::EDIT_WARN_TYPE uGUICharacterEdit::convertWarnFromMainCate(nCharacterEdit::CATE category) const {
+    switch (category) {
+    case nCharacterEdit::CATE_SEX:
+        return nCharacterEdit::INIT_WARN_SEX;
+    case nCharacterEdit::CATE_PRISET:
+        return nCharacterEdit::INIT_WARN_PRISET;
+    case nCharacterEdit::CATE_FACE:
+        return nCharacterEdit::INIT_WARN_RANDOM;
+    default:
+        return nCharacterEdit::INIT_WARN_NONE;
+    }
+}
+
 inline uGUICharacterEdit::EDIT_UPDATE_TYPE uGUICharacterEdit::decideUpdateType(u32 flag) const {
     if ((flag & nCharacterEdit::EDIT_UPDATE_FLAG_PAY) != 0) {
         return EDIT_UPDATE_CHARGE;
@@ -989,12 +1034,94 @@ inline uGUICharacterEdit::EDIT_UPDATE_TYPE uGUICharacterEdit::decideUpdateType(u
     return EDIT_UPDATE_NONE;
 }
 
+inline cpCharacterEdit* uGUICharacterEdit::findCpCharacterEdit() const {
+    uMockUpModel* pModel = getModel();
+    if (pModel == nullptr) {
+        return nullptr;
+    }
+    return pModel->mpCharacterEdit;
+}
+
+inline rCharacterEditVoicePalette* uGUICharacterEdit::findeEditVoicePallete() const {
+    if (mpCharacterEdit == nullptr) {
+        return nullptr;
+    }
+    const cEditParam* pEditParam = mpCharacterEdit->getEditParam();
+    if (pEditParam == nullptr) {
+        return nullptr;
+    }
+    cpCharacterEdit* pCpCharEdit = findCpCharacterEdit();
+    if (pCpCharEdit == nullptr) {
+        return nullptr;
+    }
+    u32 unitType = 0;
+    switch (mEdit) {
+    case nGUIExt::CHARA_EDIT_PLAYER:
+    case nGUIExt::CHARA_EDIT_BEAUTY_PARLOR_PLAYER:
+        unitType = cEditParam::UNIT_TYPE_PL;
+        break;
+    case nGUIExt::CHARA_EDIT_PAWN:
+    case nGUIExt::CHARA_EDIT_BEAUTY_PARLOR_PAWN:
+        unitType = cEditParam::UNIT_TYPE_PAWN;
+        break;
+    default:
+        break;
+    }
+    return pCpCharEdit->getVoicePalette(pEditParam->mBodyType, unitType);
+}
+
+inline u32 uGUICharacterEdit::getBuildPartsNum() const {
+    return mBuildPartsIndex;
+}
+
+inline s32 uGUICharacterEdit::getCategoryNum() {
+    return mIndexArray.size();
+}
+
 inline MT_CTSTR uGUICharacterEdit::getFirstName() {
     return mFirstName;
 }
 
+inline MT_CTSTR uGUICharacterEdit::getGMDHelp(u32 id) {
+    return getGMDMsg(id, 1);
+}
+
 inline MT_CTSTR uGUICharacterEdit::getLastName() {
     return mLastName;
+}
+
+inline uMockUpModel* uGUICharacterEdit::getModel() const {
+    if (mpCharacterEdit == nullptr) {
+        return nullptr;
+    }
+    return mpCharacterEdit->getModel();
+}
+
+inline MT_CTSTR uGUICharacterEdit::getNameFromNowCategory() {
+    return getNameFromCategory(getNowCategory());
+}
+
+inline nCharacterEdit::CATE uGUICharacterEdit::getNowCategory() {
+    return static_cast<nCharacterEdit::CATE>(getVPos(PR_MAIN));
+}
+
+inline s32 uGUICharacterEdit::getOldPos(s32 idx) {
+    s32 pr = getVIdx(idx);
+    s32 oldPos = 0;
+    uGUIBase::cVerticalList* pListV = mVCtrlPtrArray[pr];
+    if (pListV != nullptr) {
+        oldPos = pListV->getOldPos();
+    }
+    if (idx == PR_MAIN) {
+        if (oldPos < static_cast<s32>(mIndexArray.size())) {
+            const cIndex* pIndex = mIndexArray[oldPos];
+            if (pIndex != nullptr) {
+                return pIndex->mCategory;
+            }
+        }
+        return nCharacterEdit::CATE_MAX;
+    }
+    return oldPos;
 }
 
 inline cGUIInstNull* uGUICharacterEdit::getOrgInstance(uGUICharaEditPartsWrap::cPartsBase* pBase) {
@@ -1063,10 +1190,98 @@ inline void uGUICharacterEdit::moveInputParts() {
     }
 }
 
+inline void uGUICharacterEdit::moveMainList() {
+    if (!manageEnv() || mIsChangeScr) {
+        return;
+    }
+    updateMainListFocus(true);
+}
+
+inline void uGUICharacterEdit::moveSub() {
+    s32 num = 0;
+    updateParts();
+    focusParts(mpPartsArray, num, getVPos(PR_MAX));
+}
+
+inline void uGUICharacterEdit::notifyInputName(nCharacterEdit::EDIT_NAME_TYPE type) {
+    mNameInputed[type] = true;
+}
+
+inline void uGUICharacterEdit::notifyNameInput() {
+    mIsNameInput_move = true;
+}
+
+inline void uGUICharacterEdit::registMouseOverEquipLR(cControl* pCtrl) {
+    u32 length = mListEquipArray.length();
+    for (u32 i = 0; i < length; i++) {
+        cListEquip* list = mListEquipArray[i];
+        if (list != nullptr && !list->mIsNonLeft) {
+            pCtrl->addMouseTouchList(list->mpInstAnim, list->mpObjMouseOverL, i, nullptr, 1, 1, 0);
+            pCtrl->addMouseTouchList(list->mpInstAnim, list->mpObjMouseOverR, i, nullptr, 1, 1, 1);
+        }
+    }
+}
+
+inline void uGUICharacterEdit::registMouseOverStageLR(cControl* pCtrl) {
+    u32 length = mListStageArray.length();
+    for (u32 i = 0; i < length; i++) {
+        cListStage* list = mListStageArray[i];
+        if (list != nullptr && !list->mIsNonRight) {
+            pCtrl->addMouseTouchList(list->mpInstAnim, list->mpObjMouseOverL, i, nullptr, 1, 1, 0);
+            pCtrl->addMouseTouchList(list->mpInstAnim, list->mpObjMouseOverR, i, nullptr, 1, 1, 1);
+        }
+    }
+}
+
+inline void uGUICharacterEdit::registerCategoryParamList(s32 category, s32 editType) {
+    if (mpCharacterEdit != nullptr) {
+        mpCharacterEdit->registerCategoryParamList(category, editType);
+    }
+}
+
+inline void uGUICharacterEdit::setEquipIconActive(bool flag) {
+    cGUIUtility::setCurrentFrame(mInst.msg_ctrl, flag ? 0.0f : 1.0f, true);
+}
+
+inline void uGUICharacterEdit::setInitWarnType(nCharacterEdit::EDIT_WARN_TYPE type) {
+    mInitWarnType = type;
+}
+
+inline void uGUICharacterEdit::setStageIconActive(bool flag) {
+    cGUIUtility::setCurrentFrame(mInst.msg_location, flag ? 0.0f : 1.0f, true);
+}
+
 inline void uGUICharacterEdit::setVPos(s32 vPos, uGUICharacterEdit::PR idx) {
     uGUIBase::cVerticalList* pCtrlV = getVControl(idx);
     if (pCtrlV != nullptr && vPos < pCtrlV->cControl::getItemNum()) {
         pCtrlV->setCurrentPos(vPos, false);
+    }
+}
+
+inline void uGUICharacterEdit::unfocusMainListArray() {
+    u32 length = mMainListArray.length();
+    for (u32 i = 0; i < length; i++) {
+        cList* list = mMainListArray[i];
+        if (list != nullptr) {
+            setSequenceId(list->mpInstFixMsgCategory, 6, false);
+            list->setPatern(i);
+        }
+    }
+    mRefCursor.setVisible(false);
+}
+
+inline void uGUICharacterEdit::cGUIUnderHelpMsg::setActive(bool isActive) {
+    cGUIInstAnimation* pInst = mInst.getInsDupli();
+    if (pInst != nullptr) {
+        const MtVector4 color = MtVector4::One;
+        pInst->setColorControl(0);
+        pInst->setColorScale(color);
+    }
+}
+
+inline void uGUICharacterEdit::cList::setPatern(u32 id) {
+    if (mpInstFixMsgCategory != nullptr) {
+        mpInstFixMsgCategory->setCurrentFrame(static_cast<f32>(id), true);
     }
 }
 

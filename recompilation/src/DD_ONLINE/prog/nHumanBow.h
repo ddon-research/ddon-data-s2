@@ -466,6 +466,30 @@ inline void* nHumanBow::cShootCtrlParam::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u8 nHumanBow::stNetData::getBowNetBit() const {
+    return mBowNetBit;
+}
+
+inline bool nHumanBow::stNetData::isAimPos() const {
+    return mIsAimPos;
+}
+
+inline void nHumanBow::stNetData::setActNo(u8 no) {
+    mActNo = no;
+}
+
+inline void nHumanBow::stNetData::setAimPosUse(bool b) {
+    mIsAimPos = b;
+}
+
+inline void nHumanBow::stNetData::setBowNetBit(u8 bit) {
+    mBowNetBit = bit;
+}
+
+inline void nHumanBow::stNetData::setType(u8 type) {
+    mType = type;
+}
+
 inline nHumanBow::stNetData::stNetData() : mType(TYPE_LOW), mActNo(0u), mSkillType(0u), mBowNetBit(0u), mShlShotNum(0u), mArrowNum(0u) {
     mIsAimPos = false;
     mIsArrowNum = false;

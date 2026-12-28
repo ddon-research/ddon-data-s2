@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCnsMotFilter::getDTI() const {
-    return uCnsMotFilter::DTI;
+inline uCnsMotFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsMotFilter::MyDTI uCnsMotFilter::DTI("uCnsMotFilter", &::uConstraint::DTI, 176ul, 0u, 0u);
+
+MtObject* uCnsMotFilter::MyDTI::newInstance() const {
+    return new (16u) uCnsMotFilter;
 }
 
 void* uCnsMotFilter::operator new(size_t sz, u32 align) {
@@ -38,26 +42,6 @@ uCnsMotFilter::~uCnsMotFilter() {
     removeConstraint();
 }
 
-cResource* uCnsMotFilter::getResource() {
-    return nullptr;
-}
-
-__attribute__((weak)) void uCnsMotFilter::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsMotFilter::adjust")
-    /* stub */
-}
-
-void uCnsMotFilter::remove() {
-    removeConstraint();
-}
-
-void uCnsMotFilter::update() {
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-void uCnsMotFilter::draw(cDraw* pDraw) {
-}
-
 void uCnsMotFilter::createProperty(MtPropertyList& s) {
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Joint", reinterpret_cast<MT_MFUNC>(&::uCnsMotFilter::getJoint), reinterpret_cast<MT_MFUNC>(&::uCnsMotFilter::setJoint), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -66,9 +50,7 @@ void uCnsMotFilter::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSleep", &mSleep, 0u, 0u);
 }
 
-MtUI* uCnsMotFilter::createUI(MtProperty& prop) {
-    return this->uConstraint::createUI(prop);
-}
+static auto ddon_emit_0x01ad3ad0 __attribute__((used)) = &uCnsMotFilter::getJoint;
 
 void uCnsMotFilter::setJoint(u32 JntNo) {
     mJoint = JntNo;
@@ -78,7 +60,9 @@ void uCnsMotFilter::setJoint(u32 JntNo) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
-static auto ddon_emit_0x01ad3ad0 __attribute__((used)) = &uCnsMotFilter::getJoint;
+MtUI* uCnsMotFilter::createUI(MtProperty& prop) {
+    return this->uConstraint::createUI(prop);
+}
 
 void uCnsMotFilter::set(uModel* pModel, u32 JntNo, cpMotionFilter* pMotFilter, u32 Pri) {
     setModel(pModel);
@@ -90,11 +74,27 @@ void uCnsMotFilter::set(uModel* pModel, u32 JntNo, cpMotionFilter* pMotFilter, u
     mpMotFlt = pMotFilter;
 }
 
-inline uCnsMotFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uCnsMotFilter::update() {
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
 
-uCnsMotFilter::MyDTI uCnsMotFilter::DTI("uCnsMotFilter", &::uConstraint::DTI, 176ul, 0u, 0u);
+void uCnsMotFilter::remove() {
+    removeConstraint();
+}
 
-MtObject* uCnsMotFilter::MyDTI::newInstance() const {
-    return new (16u) uCnsMotFilter;
+__attribute__((weak)) void uCnsMotFilter::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    DDON_STUB("uCnsMotFilter::adjust")
+    /* stub */
+}
+
+void uCnsMotFilter::draw(cDraw* pDraw) {
+}
+
+const MtDTI& uCnsMotFilter::getDTI() const {
+    return uCnsMotFilter::DTI;
+}
+
+cResource* uCnsMotFilter::getResource() {
+    return nullptr;
 }
 

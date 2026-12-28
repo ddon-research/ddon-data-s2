@@ -9,6 +9,7 @@
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
+#include "../../generated/shared/nDDOMath.h"
 #include "../../generated/shared/nGUIExt.constants.h"
 #include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nSound.constants.h"
@@ -25,8 +26,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIShakeStick::getDTI() const {
-    return uGUIShakeStick::DTI;
+inline uGUIShakeStick::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIShakeStick::MyDTI uGUIShakeStick::DTI("uGUIShakeStick", &::uGUIBase::DTI, 2640ul, 0u, 0u);
+
+MtObject* uGUIShakeStick::MyDTI::newInstance() const {
+    return new (16u) uGUIShakeStick;
 }
 
 void* uGUIShakeStick::operator new(size_t sz, u32 align) {
@@ -100,6 +105,10 @@ void uGUIShakeStick::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateInit);
 }
 
+void uGUIShakeStick::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateHide);
+}
+
 void uGUIShakeStick::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -107,20 +116,6 @@ void uGUIShakeStick::kill() {
     }
     mpGUIRes->release();
     mpGUIRes = nullptr;
-}
-
-__attribute__((weak)) void uGUIShakeStick::setCount(s32 count, s32 countMax) {
-    DDON_STUB("uGUIShakeStick::setCount")
-    /* stub */
-}
-
-void uGUIShakeStick::setSuccess() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateSuccess);
-    mRoutine = 0;
-}
-
-void uGUIShakeStick::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateHide);
 }
 
 void uGUIShakeStick::updateHide() {
@@ -237,11 +232,25 @@ void uGUIShakeStick::updateSuccess() {
     }
 }
 
-inline uGUIShakeStick::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIShakeStick::setCount(s32 count, s32 countMax) {
+    f32 percent = 0.0f;
+    if (static_cast<f32>(count) >= 0.0f && static_cast<f32>(countMax) > 0.0f) {
+        percent = count * 100.0f / countMax;
+        percent = nDDOMath::clampValue(percent, 0.0f, 100.0f);
+    }
+    mCurrent = percent;
+    updateActPltType();
+    if (cmpCurrentFunc(&uGUIShakeStick::updateHide)) {
+        setNextFuncWithClearRoutine(&uGUIShakeStick::updateWait);
+    }
+}
 
-uGUIShakeStick::MyDTI uGUIShakeStick::DTI("uGUIShakeStick", &::uGUIBase::DTI, 2640ul, 0u, 0u);
+void uGUIShakeStick::setSuccess() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateSuccess);
+    mRoutine = 0;
+}
 
-MtObject* uGUIShakeStick::MyDTI::newInstance() const {
-    return new (16u) uGUIShakeStick;
+const MtDTI& uGUIShakeStick::getDTI() const {
+    return uGUIShakeStick::DTI;
 }
 

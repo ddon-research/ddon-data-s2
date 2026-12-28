@@ -20,11 +20,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uCnsTinyIK::usage() {
+inline uCnsTinyIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsTinyIK::MyDTI uCnsTinyIK::DTI("uCnsTinyIK", &::uConstraint::DTI, 896ul, 0u, 0u);
+
+MtObject* uCnsTinyIK::MyDTI::newInstance() const {
+    return new (16u) uCnsTinyIK;
 }
 
-const MtDTI& uCnsTinyIK::getDTI() const {
-    return uCnsTinyIK::DTI;
+void uCnsTinyIK::usage() {
 }
 
 uCnsTinyIK::uCnsTinyIK() : mCollisionParam(0x7fffffffu, 0x3fffffffu, nullptr, 0, 10, nullptr, true, 1, 0, true) {
@@ -67,6 +71,16 @@ uCnsTinyIK::uCnsTinyIK() : mCollisionParam(0x7fffffffu, 0x3fffffffu, nullptr, 0,
     mpResource = nullptr;
 }
 
+void uCnsTinyIK::setIKDir(u32 dir) {
+    mIKDir = dir;
+    mIKNormalAxis = getNormalAxis(mIKDir, mIKUp);
+}
+
+void uCnsTinyIK::setFitDir(u32 dir) {
+    mFitDir = dir;
+    mFitNormalAxis = getNormalAxis(mFitDir, mFitUp);
+}
+
 uCnsTinyIK::~uCnsTinyIK() {
     if (mpResource == nullptr) {
         return;
@@ -107,6 +121,76 @@ void uCnsTinyIK::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "col_filter", &mCollisionParam.filter, 2048u, 0u);
 }
 
+static auto ddon_emit_0x01b68880 __attribute__((used)) = &uCnsTinyIK::getIKLiteResource;
+
+__attribute__((weak)) void uCnsTinyIK::setIKLiteResource(rCnsTinyIK* pRes) {
+    DDON_STUB("uCnsTinyIK::setIKLiteResource")
+    /* stub */
+}
+
+static auto ddon_emit_0x01b68890 __attribute__((used)) = &uCnsTinyIK::getJointNo;
+
+static auto ddon_emit_0x01b688a0 __attribute__((used)) = &uCnsTinyIK::setJointNo;
+
+static auto ddon_emit_0x01b688c0 __attribute__((used)) = &uCnsTinyIK::getJointNumMax;
+
+void uCnsTinyIK::setJointNumMax(u32 n) {
+}
+
+static auto ddon_emit_0x01b688e0 __attribute__((used)) = &uCnsTinyIK::getIKDir;
+
+static auto ddon_emit_0x01b68900 __attribute__((used)) = &uCnsTinyIK::getIKUp;
+
+void uCnsTinyIK::setIKUp(u32 up) {
+    mIKUp = up;
+    mIKNormalAxis = getNormalAxis(mIKDir, mIKUp);
+}
+
+static auto ddon_emit_0x01b689f0 __attribute__((used)) = &uCnsTinyIK::getFitDir;
+
+static auto ddon_emit_0x01b68a10 __attribute__((used)) = &uCnsTinyIK::getFitUp;
+
+void uCnsTinyIK::setFitUp(u32 up) {
+    mFitUp = up;
+    mFitNormalAxis = getNormalAxis(mFitDir, mFitUp);
+}
+
+static auto ddon_emit_0x01b68b10 __attribute__((used)) = &uCnsTinyIK::getAttr;
+
+static auto ddon_emit_0x01b68b20 __attribute__((used)) = &uCnsTinyIK::setAttr;
+
+static auto ddon_emit_0x01b68b40 __attribute__((used)) = &uCnsTinyIK::getBlendMode;
+
+void uCnsTinyIK::setBlendMode(u32 mode) {
+    mBlendMode = mode;
+}
+
+static auto ddon_emit_0x01b68ba0 __attribute__((used)) = &uCnsTinyIK::getJntRotMode;
+
+void uCnsTinyIK::setJntRotMode(u32 mode) {
+    mJntRotMode = mode;
+}
+
+static auto ddon_emit_0x01b68c00 __attribute__((used)) = &uCnsTinyIK::getEffRotMode;
+
+void uCnsTinyIK::setEffRotMode(u32 mode) {
+    mEffRotMode = mode;
+}
+
+static auto ddon_emit_0x01b68c60 __attribute__((used)) = &uCnsTinyIK::getFitMode;
+
+void uCnsTinyIK::setFitMode(u32 mode) {
+    mFitMode = mode;
+}
+
+u32 uCnsTinyIK::getFitBlendMode() const {
+    return (static_cast<unsigned int>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 148)) | ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 150)) * 65536)) >> 15) & 3u;
+}
+
+void uCnsTinyIK::setFitBlendMode(u32 mode) {
+    mFitBlendMode = mode;
+}
+
 MtUI* uCnsTinyIK::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
@@ -133,185 +217,63 @@ void uCnsTinyIK::setResource(cResource* pRes) {
     }
 }
 
-cResource* uCnsTinyIK::getResource() {
-    return mpResource;
-}
-
 void uCnsTinyIK::update() {
-    // Approximate from the ELF
     remove();
     if (mpModel != nullptr) {
-        unsigned int i0_0 = 0;
-        unsigned int v1_0;
-        for (;;) {
-            if (mJointNo[i0_0] == 0xFF) {
-                v1_0 = i0_0;
+        u32 jntNum = 0;
+        for (u32 i = 0; i < MaxJntNum; i++) {
+            if (mJointNo[i] == 0xFF) {
                 break;
-            } else {
-                if (mpModel->mJointTable[mJointNo[i0_0]] == 0xFF) {
-                    v1_0 = i0_0;
-                    break;
-                } else {
-                    if ((&mpModel->mJoint[mpModel->mJointTable[mJointNo[i0_0]]]) == nullptr) {
-                        v1_0 = i0_0;
-                        break;
-                    } else {
-                        if (i0_0 != 0) {
-                            mBoneLen[i0_0 - 1u] = __builtin_sqrtf(((mpModel->mJoint[mpModel->mJointTable[mJointNo[i0_0]]].mOffset.x * mpModel->mJoint[mpModel->mJointTable[mJointNo[i0_0]]].mOffset.x) + (mpModel->mJoint[mpModel->mJointTable[mJointNo[i0_0]]].mOffset.y * mpModel->mJoint[mpModel->mJointTable[mJointNo[i0_0]]].mOffset.y)) + (mpModel->mJoint[mpModel->mJointTable[mJointNo[i0_0]]].mOffset.z * mpModel->mJoint[mpModel->mJointTable[mJointNo[i0_0]]].mOffset.z));
-                            if ((i0_0 + 1u) <= 3u) {
-                                i0_0 += 1u;
-                            } else {
-                                v1_0 = i0_0 + 1u;
-                                break;
-                            }
-                        } else {
-                            i0_0 += 1u;
-                        }
-                    }
-                }
             }
+            uModel::Joint* pJnt = mpModel->getJointFromNo(mJointNo[i]);
+            if (pJnt == nullptr) {
+                break;
+            }
+            if (i > 0) {
+                mBoneLen[i - 1] = pJnt->mOffset.length();
+            }
+            jntNum++;
         }
-        if (v1_0 == 4) {
+        switch (jntNum) {
+        case 3:
+            setConstraint(mpModel, mJointNo[2]);
+            mIsReady = 1;
+            break;
+        case 4:
             setConstraint(mpModel, mJointNo[3]);
             mIsReady = 1;
-        } else {
-            if (v1_0 == 3) {
-                setConstraint(mpModel, mJointNo[2]);
-                mIsReady = 1;
-            }
+            break;
         }
     }
 }
 
-void uCnsTinyIK::remove() {
-    removeConstraint();
-    mIsReady = 0;
-}
-
-__attribute__((weak)) void uCnsTinyIK::setIKLiteResource(rCnsTinyIK* pRes) {
-    DDON_STUB("uCnsTinyIK::setIKLiteResource")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b68880 __attribute__((used)) = &uCnsTinyIK::getIKLiteResource;
-
-static auto ddon_emit_0x01b68b10 __attribute__((used)) = &uCnsTinyIK::getAttr;
-
-static auto ddon_emit_0x01b68b20 __attribute__((used)) = &uCnsTinyIK::setAttr;
-
-static auto ddon_emit_0x01b688e0 __attribute__((used)) = &uCnsTinyIK::getIKDir;
-
-void uCnsTinyIK::setIKDir(u32 dir) {
-    mIKDir = dir;
-    mIKNormalAxis = getNormalAxis(mIKDir, mIKUp);
-}
-
-static auto ddon_emit_0x01b68900 __attribute__((used)) = &uCnsTinyIK::getIKUp;
-
-void uCnsTinyIK::setIKUp(u32 up) {
-    mIKUp = up;
-    mIKNormalAxis = getNormalAxis(mIKDir, mIKUp);
-}
-
-static auto ddon_emit_0x01b689f0 __attribute__((used)) = &uCnsTinyIK::getFitDir;
-
-void uCnsTinyIK::setFitDir(u32 dir) {
-    mFitDir = dir;
-    mFitNormalAxis = getNormalAxis(mFitDir, mFitUp);
-}
-
-static auto ddon_emit_0x01b68a10 __attribute__((used)) = &uCnsTinyIK::getFitUp;
-
-void uCnsTinyIK::setFitUp(u32 up) {
-    mFitUp = up;
-    mFitNormalAxis = getNormalAxis(mFitDir, mFitUp);
-}
-
-static auto ddon_emit_0x01b68b40 __attribute__((used)) = &uCnsTinyIK::getBlendMode;
-
-void uCnsTinyIK::setBlendMode(u32 mode) {
-    mBlendMode = mode;
-}
-
-static auto ddon_emit_0x01b68890 __attribute__((used)) = &uCnsTinyIK::getJointNo;
-
-static auto ddon_emit_0x01b688a0 __attribute__((used)) = &uCnsTinyIK::setJointNo;
-
-static auto ddon_emit_0x01b688c0 __attribute__((used)) = &uCnsTinyIK::getJointNumMax;
-
-void uCnsTinyIK::setJointNumMax(u32 n) {
-}
-
-static auto ddon_emit_0x01b68ba0 __attribute__((used)) = &uCnsTinyIK::getJntRotMode;
-
-void uCnsTinyIK::setJntRotMode(u32 mode) {
-    mJntRotMode = mode;
-}
-
-static auto ddon_emit_0x01b68c00 __attribute__((used)) = &uCnsTinyIK::getEffRotMode;
-
-void uCnsTinyIK::setEffRotMode(u32 mode) {
-    mEffRotMode = mode;
-}
-
-u32 uCnsTinyIK::getFitBlendMode() const {
-    return (static_cast<unsigned int>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 148)) | ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 150)) * 65536)) >> 15) & 3u;
-}
-
-__attribute__((weak)) void uCnsTinyIK::setFitBlendMode(u32 mode) {
-    DDON_STUB("uCnsTinyIK::setFitBlendMode")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b68c60 __attribute__((used)) = &uCnsTinyIK::getFitMode;
-
-void uCnsTinyIK::setFitMode(u32 mode) {
-    mFitMode = mode;
-}
-
 void uCnsTinyIK::adjust(uModel::Joint* pjnt, uModel* pmod) {
-    // Approximate from the ELF
     if (mEnable) {
-        unsigned int i0_0 = 0;
-        unsigned char* p0_1 = &mJointNo[0];
-        unsigned int v1_0;
-        for (;;) {
-            if ((*p0_1) == 0xFF) {
-                v1_0 = i0_0;
+        u32 jntNum = 0;
+        for (u32 i = 0; i < MaxJntNum; i++) {
+            if (mJointNo[i] == 0xFF) {
                 break;
-            } else {
-                if (pmod->mJointTable[*p0_1] == 0xFF) {
-                    v1_0 = i0_0;
-                    break;
-                } else {
-                    if ((&pmod->mJoint[pmod->mJointTable[*p0_1]]) == nullptr) {
-                        v1_0 = i0_0;
-                        break;
-                    } else {
-                        if ((i0_0 + 1u) <= 3u) {
-                            i0_0 += 1u;
-                            p0_1 += 1;
-                        } else {
-                            v1_0 = i0_0 + 1u;
-                            break;
-                        }
-                    }
-                }
             }
+            if (pmod->getJointFromNo(mJointNo[i]) == nullptr) {
+                break;
+            }
+            jntNum++;
         }
-        if (v1_0 == 4) {
+        switch (jntNum) {
+        case 3:
+            calculate2BoneIK();
+            mActive = 1;
+            mJointNum = 3;
+            break;
+        case 4:
             calculate3BoneIK();
             mActive = 1;
             mJointNum = 4;
-        } else {
-            if (v1_0 == 3) {
-                calculate2BoneIK();
-                mActive = 1;
-                mJointNum = 3;
-            } else {
-                mActive = 0;
-                mJointNum = 0;
-            }
+            break;
+        default:
+            mActive = 0;
+            mJointNum = 0;
+            break;
         }
     }
 }
@@ -341,12 +303,17 @@ __attribute__((weak)) void uCnsTinyIK::ikCommonCalcJointBlend(const u32 lastIdx,
     /* stub */
 }
 
-inline uCnsTinyIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uCnsTinyIK::getDTI() const {
+    return uCnsTinyIK::DTI;
+}
 
-uCnsTinyIK::MyDTI uCnsTinyIK::DTI("uCnsTinyIK", &::uConstraint::DTI, 896ul, 0u, 0u);
+void uCnsTinyIK::remove() {
+    removeConstraint();
+    mIsReady = 0;
+}
 
-MtObject* uCnsTinyIK::MyDTI::newInstance() const {
-    return new (16u) uCnsTinyIK;
+cResource* uCnsTinyIK::getResource() {
+    return mpResource;
 }
 
 inline u32 uCnsTinyIK::getNormalAxis(u32 dir, u32 up) {

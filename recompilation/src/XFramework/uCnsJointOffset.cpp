@@ -20,15 +20,19 @@
 #define DDON_STUB(name)
 #endif
 
-void uCnsJointOffset::usage() {
-}
+inline uCnsJointOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& uCnsJointOffset::getDTI() const {
-    return uCnsJointOffset::DTI;
+uCnsJointOffset::MyDTI uCnsJointOffset::DTI("uCnsJointOffset", &::uConstraint::DTI, 240ul, 0u, 0u);
+
+MtObject* uCnsJointOffset::MyDTI::newInstance() const {
+    return new (16u) uCnsJointOffset;
 }
 
 void* uCnsJointOffset::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uCnsJointOffset::DTI)->memAlloc(sz, align, uCnsJointOffset::DTI.mID);
+}
+
+void uCnsJointOffset::usage() {
 }
 
 uCnsJointOffset::uCnsJointOffset() {
@@ -48,54 +52,57 @@ uCnsJointOffset::~uCnsJointOffset() {
     mpCnsJointOffsetRes = nullptr;
 }
 
-void uCnsJointOffset::setResource(cResource* pRes) {
-    if (pRes != nullptr) {
-        const MtDTI& t0 = pRes->getDTI();
-        MT_CTSTR v0_1 = rCnsJointOffset::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent == nullptr) {
-                    return;
-                } else {
-                    v0_0 = v0_0->mpParent;
-                }
-            } else {
-                break;
-            }
-        }
-    }
-    if (pRes != mpCnsJointOffsetRes) {
-        if (mpCnsJointOffsetRes != nullptr) {
-            mpCnsJointOffsetRes->release();
-            mpCnsJointOffsetRes = nullptr;
-        }
-        if (pRes != nullptr) {
-            pRes->addRef();
-            mpCnsJointOffsetRes = static_cast<rCnsJointOffset*>(pRes);
-            this->uConstraint::setResource(pRes);
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 208) = mpCnsJointOffsetRes->mOrder;
-            mScl.x = mpCnsJointOffsetRes->mScl.x;
-            mScl.y = mpCnsJointOffsetRes->mScl.y;
-            mScl.z = mpCnsJointOffsetRes->mScl.z;
-            mScl.pad_ = 0.0f;
-            mRot.x = mpCnsJointOffsetRes->mRot.x;
-            mRot.y = mpCnsJointOffsetRes->mRot.y;
-            mRot.z = mpCnsJointOffsetRes->mRot.z;
-            mRot.pad_ = 0.0f;
-            mTrans.x = mpCnsJointOffsetRes->mTrans.x;
-            mTrans.y = mpCnsJointOffsetRes->mTrans.y;
-            mTrans.z = mpCnsJointOffsetRes->mTrans.z;
-            mTrans.pad_ = 0.0f;
-            mJoint = mpCnsJointOffsetRes->mJoint;
-            if (getModel() != nullptr) {
-                setConstraint(getModel(), static_cast<s32>(mJoint));
-            }
-        }
-    }
+void uCnsJointOffset::createProperty(MtPropertyList& s) {
+    this->uConstraint::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpCnsJointOffsetRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::getResource), reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "Joint", reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::getJoint), reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::setJointForProperty), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mScl", &mScl, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOrder", &(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 208)), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRot", &mRot, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTrans", &mTrans, 0u, 0u);
 }
 
-cResource* uCnsJointOffset::getResource() {
-    return mpCnsJointOffsetRes;
+static auto ddon_emit_0x01b67450 __attribute__((used)) = &uCnsJointOffset::getJoint;
+
+void uCnsJointOffset::setJointForProperty(u32 JntNo) {
+    mJoint = JntNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+MtUI* uCnsJointOffset::createUI(MtProperty& prop) {
+    return this->uConstraint::createUI(prop);
+}
+
+void uCnsJointOffset::set(uModel* pModel, u32 JntNo, u32 Pri) {
+    setModel(pModel);
+    setPri(Pri);
+    mJoint = JntNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+void uCnsJointOffset::update() {
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+void uCnsJointOffset::remove() {
+    removeConstraint();
+}
+
+void uCnsJointOffset::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    if (Num == 0) {
+        return;
+    }
+    mJoint = (*pJnts)->mNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
 void uCnsJointOffset::adjust(uModel::Joint* pJnt, uModel* pModel) {
@@ -148,67 +155,60 @@ void uCnsJointOffset::adjust(uModel::Joint* pJnt, uModel* pModel) {
     pJnt->mWmat.m[2] *= Scl.z;
 }
 
-void uCnsJointOffset::remove() {
-    removeConstraint();
-}
-
-void uCnsJointOffset::update() {
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-void uCnsJointOffset::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    if (Num == 0) {
-        return;
-    }
-    mJoint = (*pJnts)->mNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-static auto ddon_emit_0x01b67450 __attribute__((used)) = &uCnsJointOffset::getJoint;
-
-void uCnsJointOffset::createProperty(MtPropertyList& s) {
-    this->uConstraint::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpCnsJointOffsetRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::getResource), reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "Joint", reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::getJoint), reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::setJointForProperty), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mScl", &mScl, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOrder", &(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 208)), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRot", &mRot, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTrans", &mTrans, 0u, 0u);
-}
-
-MtUI* uCnsJointOffset::createUI(MtProperty& prop) {
-    return this->uConstraint::createUI(prop);
-}
-
 void uCnsJointOffset::draw(cDraw* pDraw) {
 }
 
-void uCnsJointOffset::set(uModel* pModel, u32 JntNo, u32 Pri) {
-    setModel(pModel);
-    setPri(Pri);
-    mJoint = JntNo;
-    if (getModel() == nullptr) {
-        return;
+void uCnsJointOffset::setResource(cResource* pRes) {
+    if (pRes != nullptr) {
+        const MtDTI& t0 = pRes->getDTI();
+        MT_CTSTR v0_1 = rCnsJointOffset::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent == nullptr) {
+                    return;
+                } else {
+                    v0_0 = v0_0->mpParent;
+                }
+            } else {
+                break;
+            }
+        }
     }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
+    if (pRes != mpCnsJointOffsetRes) {
+        if (mpCnsJointOffsetRes != nullptr) {
+            mpCnsJointOffsetRes->release();
+            mpCnsJointOffsetRes = nullptr;
+        }
+        if (pRes != nullptr) {
+            pRes->addRef();
+            mpCnsJointOffsetRes = static_cast<rCnsJointOffset*>(pRes);
+            this->uConstraint::setResource(pRes);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 208) = mpCnsJointOffsetRes->mOrder;
+            mScl.x = mpCnsJointOffsetRes->mScl.x;
+            mScl.y = mpCnsJointOffsetRes->mScl.y;
+            mScl.z = mpCnsJointOffsetRes->mScl.z;
+            mScl.pad_ = 0.0f;
+            mRot.x = mpCnsJointOffsetRes->mRot.x;
+            mRot.y = mpCnsJointOffsetRes->mRot.y;
+            mRot.z = mpCnsJointOffsetRes->mRot.z;
+            mRot.pad_ = 0.0f;
+            mTrans.x = mpCnsJointOffsetRes->mTrans.x;
+            mTrans.y = mpCnsJointOffsetRes->mTrans.y;
+            mTrans.z = mpCnsJointOffsetRes->mTrans.z;
+            mTrans.pad_ = 0.0f;
+            mJoint = mpCnsJointOffsetRes->mJoint;
+            if (getModel() != nullptr) {
+                setConstraint(getModel(), static_cast<s32>(mJoint));
+            }
+        }
+    }
 }
 
-void uCnsJointOffset::setJointForProperty(u32 JntNo) {
-    mJoint = JntNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
+cResource* uCnsJointOffset::getResource() {
+    return mpCnsJointOffsetRes;
 }
 
-inline uCnsJointOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsJointOffset::MyDTI uCnsJointOffset::DTI("uCnsJointOffset", &::uConstraint::DTI, 240ul, 0u, 0u);
-
-MtObject* uCnsJointOffset::MyDTI::newInstance() const {
-    return new (16u) uCnsJointOffset;
+const MtDTI& uCnsJointOffset::getDTI() const {
+    return uCnsJointOffset::DTI;
 }
 

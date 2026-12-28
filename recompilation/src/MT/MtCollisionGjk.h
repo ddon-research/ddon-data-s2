@@ -82,6 +82,8 @@ public:
     template <typename CONVEX0, typename CONVEX1> bool intersect(const CONVEX0& Geom0, const CONVEX1& Geom1);
     template <typename CONVEX0, typename CONVEX1> bool closest(const CONVEX0& Geom0, const CONVEX1& Geom1, MtContact* pContact0, MtContact* pContact1);
     template <typename CONVEX0, typename CONVEX1> bool find(const CONVEX0& Geom0, const CONVEX1& Geom1, const MtVector3& v0, MtContact* pContact0, MtContact* pContact1, bool FlgEnableNoHitClosest);
+    template <typename CONVEX0, typename CONVEX1> bool contact(const CONVEX0& Geom0, const CONVEX1& Geom1, const MtVector3& v0, const MtVector3& v1, MtContact* pContact0, MtContact* pContact1);
+    template <typename CONVEX0, typename CONVEX1> bool calcTOITemplateV2(const CONVEX0& Geom0, const CONVEX1& Geom1, const MtVector3& v0, const MtVector3& v1, MtContact* pContact0, MtContact* pContact1);
     template <typename CONVEX0, typename CONVEX1> bool calcTOITemplateV1(const CONVEX0& Geom0, const CONVEX1& Geom1, const MtVector3& v0, MtContact* pContact0, MtContact* pContact1);
 public:
     MtCollisionUtil::MtSimplexSolver mSolver;  // offset: 0x10
@@ -102,6 +104,84 @@ inline void* MtCollisionGjk::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+// Included after the classes: the generic bodies below need these complete.
+#include "MtCollision.h"
+#include "MtCollisionEpa.h"
+
+template <typename MINKOWDKI_DIFF>
+bool MtCollisionGjk::calcTOICoreTemplate(MINKOWDKI_DIFF& convex, const MtVector3& RBase, MtCollisionUtil::MtSimplexSolver& solver, MtContact* pContact0, MtContact* pContact1) {
+    MtVector3 r = RBase;
+    f32 rLenSq = r.lengthSq();
+    solver.init();
+    MtVector3 rn;
+    if (rLenSq < mEpsilon) {
+        rn = r = MtVector3::AxisX;
+    } else {
+        rn = r.normalizeFast();
+    }
+    MtVector3 s = MtVector3::Zero;
+    f32 t = 0.0f;
+    MtVector3 origin = MtVector3::Zero;
+    MtVector3 v = s - convex.getSupportMargin(rn);
+    MtVector3 vn = v.normalizeFast();
+    MtVector3 p = convex.getSupportMargin(vn);
+    MtVector3 w = s - p;
+    f32 dot_v_w = w.innerProduct(v);
+    f32 dot_v_r = v.innerProduct(r);
+    f32 vLenSq = v.lengthSq();
+    MtVector3 n = MtVector3::Zero;
+    bool ret = true;
+    if (vLenSq > mEpsilon) {
+        for (u32 i = 0; i < mIteration; i++) {
+            if (dot_v_w > 0.0f) {
+                if (dot_v_r >= 0.0f) {
+                    return false;
+                }
+                t -= dot_v_w / dot_v_r;
+                s = r * t;
+                solver.init();
+                w = s - p;
+                if (t > 1.0f) {
+                    return false;
+                }
+                n = v;
+            }
+            if (!solver.addVertex(w, convex.getLastSupportA(), convex.getLastSupportB())) {
+                break;
+            }
+            if (!solver.update(v, i)) {
+                return false;
+            }
+            vLenSq = v.lengthSq();
+            vn = v.normalize();
+            if (vLenSq <= mEpsilon) {
+                break;
+            }
+            p = convex.getSupportMargin(vn);
+            w = s - p;
+            dot_v_r = v.innerProduct(r);
+            dot_v_w = v.innerProduct(w);
+        }
+    }
+    n = n.normalize();
+    if (pContact0 != nullptr) {
+        pContact0->initialize(MtVector3::Zero, n, 0.0f, t, true);
+    }
+    if (pContact1 != nullptr) {
+        pContact1->initialize(MtVector3::Zero, -n, 0.0f, t, true);
+    }
+    return ret;
+}
+
+template <typename CONVEX0, typename CONVEX1>
+bool MtCollisionGjk::calcTOITemplateV1(const CONVEX0& Geom0, const CONVEX1& Geom1, const MtVector3& v0, MtContact* pContact0, MtContact* pContact1) {
+    // unproven
+    MtCollisionUtil::MtMinkowskiDiffBase<CONVEX0, CONVEX1> convex(&Geom0, &Geom1);
+    const MtVector3 RBase = -v0;
+    MtCollisionUtil::MtSimplexSolver solver(mSimplexSolverEpsilon);
+    return calcTOICoreTemplate(convex, RBase, solver, pContact0, pContact1);
+}
+
 inline MtCollisionGjk::MtCollisionGjk(f32 GjkEpsilon, u32 GjkLoopMax, f32 EpaEpsilon, f32 SimplexSolverEpsilon) : mSolver(SimplexSolverEpsilon) {
     mpConvexA = nullptr;
     mpConvexB = nullptr;
@@ -110,4 +190,9 @@ inline MtCollisionGjk::MtCollisionGjk(f32 GjkEpsilon, u32 GjkLoopMax, f32 EpaEps
     mEpaEpsilon = EpaEpsilon;
     mIteration = GjkLoopMax;
     mSimplexSolverEpsilon = SimplexSolverEpsilon;
+}
+
+inline bool MtCollisionGjk::isEndGjkLoop(const MtVector3& SeparateAxis, MtVector3& w, f32 epsilon) {
+    // unproven
+    return SeparateAxis.lengthSq() - SeparateAxis.innerProduct(w) <= SeparateAxis.lengthSq() * epsilon;
 }

@@ -57,8 +57,12 @@ static const nNetMsgData::stNetPos NetPosZero = {
 
 static CHAR_NAME dummyCharName;
 
-const MtDTI& cContextInterface::getDTI() const {
-    return cContextInterface::DTI;
+inline cContextInterface::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cContextInterface::MyDTI cContextInterface::DTI("cContextInterface", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cContextInterface::MyDTI::newInstance() const {
+    return new (16u) cContextInterface;
 }
 
 cContextInterface::cContextInterface() {
@@ -1184,9 +1188,24 @@ void cContextInterface::setHp(cContextInstance* pInst, cContextCharacter* pChara
     }
 }
 
-__attribute__((weak)) HP_DATATYPE cContextInterface::getHpMax(const cContextInstance* pInst, const cContextCharacter* pChara, u32 i) {
-    DDON_STUB("cContextInterface::getHpMax")
-    return {};
+cContextPlayerInfo* cContextInterface::getContextPlayerInfo(cContextInstance* pInst) {
+    cContextInstHm* t1 = nullptr;
+    if (pInst != nullptr) {
+        t1 = pInst->getDTI() == cContextInstHm::DTI ? static_cast<cContextInstHm*>(pInst) : nullptr;
+    }
+    return getContextPlayerInfo(t1);
+}
+
+HP_DATATYPE cContextInterface::getHpMax(const cContextInstance* pInst, const cContextCharacter* pChara, u32 i) {
+    cContextPlayerInfo* pInfo = getContextPlayerInfo(const_cast<cContextInstance*>(pInst));
+    if (i == 0 && pInfo != nullptr) {
+        return pInfo->getFinalMaxHP();
+    }
+    const cContextInstChar* pInstChar = pInst != nullptr && pInst->getDTI() == cContextInstChar::DTI ? static_cast<const cContextInstChar*>(pInst) : nullptr;
+    if (pInstChar != nullptr) {
+        return pInstChar->getHpMax(i);
+    }
+    return 0;
 }
 
 void cContextInterface::setHpMax(cContextInstance* pInst, cContextCharacter* pChara, HP_DATATYPE hp, u32 i) {
@@ -1251,9 +1270,16 @@ HP_DATATYPE cContextInterface::getHpCheatCheck(const cContextInstance* pInst, co
     return 0;
 }
 
-__attribute__((weak)) HP_DATATYPE cContextInterface::getHpMaxCheatCheck(const cContextInstance* pInst, const cContextCharacter* pChara, u32 i) {
-    DDON_STUB("cContextInterface::getHpMaxCheatCheck")
-    return {};
+HP_DATATYPE cContextInterface::getHpMaxCheatCheck(const cContextInstance* pInst, const cContextCharacter* pChara, u32 i) {
+    cContextPlayerInfo* pInfo = getContextPlayerInfo(const_cast<cContextInstance*>(pInst));
+    if (i == 0 && pInfo != nullptr) {
+        return pInfo->getFinalMaxHPCheatCheck();
+    }
+    const cContextInstChar* pInstChar = pInst != nullptr && pInst->getDTI() == cContextInstChar::DTI ? static_cast<const cContextInstChar*>(pInst) : nullptr;
+    if (pInstChar != nullptr) {
+        return pInstChar->getHpMaxCheatCheck(i);
+    }
+    return 0;
 }
 
 bool cContextInterface::isHpMax_calc(const cContextInstance* pInst, const cContextCharacter* pChara) {
@@ -1358,6 +1384,25 @@ void cContextInterface::setStamina(cContextInstance* pInst, cContextCharacter* p
     }
 }
 
+void cContextInterface::setUseRegionBit(cContextInstance* pInst, cContextCharacter* pChara, u16 useRegionBit) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                static_cast<cContextInstChar*>(pInst)->mUseRegionBit_pri = useRegionBit;
+                return;
+            }
+        }
+    }
+}
+
 u16 cContextInterface::getUseRegionBit(const cContextInstance* pInst, const cContextCharacter* pChara) {
     u16 v2_0;
     if (pInst != nullptr) {
@@ -1381,25 +1426,6 @@ u16 cContextInterface::getUseRegionBit(const cContextInstance* pInst, const cCon
         v2_0 = 0;
     }
     return v2_0;
-}
-
-void cContextInterface::setUseRegionBit(cContextInstance* pInst, cContextCharacter* pChara, u16 useRegionBit) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                static_cast<cContextInstChar*>(pInst)->mUseRegionBit_pri = useRegionBit;
-                return;
-            }
-        }
-    }
 }
 
 s32 cContextInterface::getLv(const cContextInstance* pInst, const cContextCharacter* pChara) {
@@ -1458,6 +1484,56 @@ f32 cContextInterface::getShakeEndurance(const cContextInstance* pInst, const cC
         v2_7 = pInstChar->getShakeEndurance();
     }
     return v2_7;
+}
+
+bool cContextInterface::isPlayer(const cContextInstHm* pInst) {
+    return (pInst != nullptr) && (pInst->mHumanType == 0);
+}
+
+bool cContextInterface::isPawn(const cContextInstance* pInst) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                if (static_cast<const cContextInstHm*>(pInst)->mHumanType == 1) {
+                    return true;
+                } else {
+                    break;
+                }
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+bool cContextInterface::isPawn(const cContextInstHm* pInst) {
+    return (pInst != nullptr) && (pInst->mHumanType == 1);
+}
+
+bool cContextInterface::isNpc(const cContextInstHm* pInst) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstNpc::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                return true;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return false;
 }
 
 void cContextInterface::setShakeEndurance(cContextInstance* pInst, cContextCharacter* pChara, f32 endurance) {
@@ -1522,399 +1598,6 @@ void cContextInterface::setRageShrinkEndurance(cContextInstance* pInst, cContext
             }
         }
     }
-}
-
-u32 cContextInterface::getOcdActiveMsgNum(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    u32 v2_7;
-    if (pInst == nullptr) {
-        v2_7 = 0;
-    } else {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                v2_7 = static_cast<const cContextInstChar*>(pInst)->getOcdActiveMsgNum();
-                return v2_7;
-            }
-        }
-        v2_7 = 0;
-    }
-    return v2_7;
-}
-
-const nObjCondition::stOcdActiveMsg& cContextInterface::getOcdActiveMsg(const cContextInstance* pInst, const cContextCharacter* pChara, u32 index) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                return static_cast<const cContextInstChar*>(pInst)->getOcdActiveMsg(index);
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    return elf_dummyOcdActiveMsg_252b14c;
-}
-
-void cContextInterface::makeOcdMsgArray(cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                static_cast<cContextInstChar*>(pInst)->makeOcdMsgArray();
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-const nObjCondition::stOcdActiveData& cContextInterface::getOcdActiveData(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                return static_cast<const cContextInstChar*>(pInst)->getOcdActiveData(OcdUID);
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    return elf_dummyOcdActiveData_252b14f;
-}
-
-const nObjCondition::stOcdActiveData& cContextInterface::getOcdActiveData(const cContextInstance* pInst, const cContextCharacter* pChara, u32 bank, u32 index) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                return static_cast<const cContextInstChar*>(pInst)->getOcdActiveData(bank, index);
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    return elf_dummyOcdActiveData_252b14f;
-}
-
-void cContextInterface::setOcdActiveData(cContextInstance* pInst, cContextCharacter* pChara, u32 OcdUID, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                static_cast<cContextInstChar*>(pInst)->setOcdActiveData(OcdUID, data, isTimerReset);
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void cContextInterface::setOcdActiveData(cContextInstance* pInst, cContextCharacter* pChara, u32 bank, u32 index, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                static_cast<cContextInstChar*>(pInst)->setOcdActiveData(bank, index, data, isTimerReset);
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void cContextInterface::setOcdActiveTimer(cContextInstance* pInst, cContextCharacter* pChara, u32 OcdUID, f32 timer) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                static_cast<cContextInstChar*>(pInst)->setOcdActiveTimer(OcdUID, timer);
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void cContextInterface::setOcdActiveTimer(cContextInstance* pInst, cContextCharacter* pChara, u32 bank, u32 index, f32 timer) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                static_cast<cContextInstChar*>(pInst)->setOcdActiveTimer(bank, index, timer);
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-f32 cContextInterface::getOcdActiveTimer(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                return static_cast<const cContextInstChar*>(pInst)->getOcdActiveTimer(OcdUID);
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    return 0.0f;
-}
-
-void cContextInterface::setOcdAllTimerResetFlag(cContextInstance* pInst, cContextCharacter* pChara, bool flag) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                static_cast<cContextInstChar*>(pInst)->setOcdAllTimerResetFlag(flag);
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-bool cContextInterface::isOcdAllTimerReset(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    bool v2_0;
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                v2_0 = static_cast<const cContextInstChar*>(pInst)->isOcdAllTimerReset();
-                return v2_0;
-            }
-        }
-        v2_0 = false;
-    } else {
-        v2_0 = false;
-    }
-    return v2_0;
-}
-
-bool cContextInterface::isOcdTimerReset(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
-    bool v2_0;
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                v2_0 = static_cast<const cContextInstChar*>(pInst)->isOcdTimerReset(OcdUID);
-                return v2_0;
-            }
-        }
-        v2_0 = false;
-    } else {
-        v2_0 = false;
-    }
-    return v2_0;
-}
-
-void cContextInterface::resetOcdTimerReset(cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                static_cast<cContextInstChar*>(pInst)->resetOcdTimerReset();
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void cContextInterface::resetOcdActiveDataAll(cContextInstance* pInst, cContextCharacter* pChara, bool isImmuneReset) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                static_cast<cContextInstChar*>(pInst)->resetOcdActiveDataAll(isImmuneReset);
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void cContextInterface::resetOcdActiveDataGoodStatus(cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                static_cast<cContextInstChar*>(pInst)->resetOcdActiveDataGoodStatus();
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-bool cContextInterface::isOcdActive(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
-    bool v2_0;
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                v2_0 = static_cast<const cContextInstChar*>(pInst)->isOcdActive(OcdUID);
-                return v2_0;
-            }
-        }
-        v2_0 = false;
-    } else {
-        v2_0 = false;
-    }
-    return v2_0;
-}
-
-bool cContextInterface::isPlayer(const cContextInstHm* pInst) {
-    return (pInst != nullptr) && (pInst->mHumanType == 0);
-}
-
-bool cContextInterface::isPawn(const cContextInstance* pInst) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                if (static_cast<const cContextInstHm*>(pInst)->mHumanType == 1) {
-                    return true;
-                } else {
-                    break;
-                }
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    return false;
-}
-
-bool cContextInterface::isPawn(const cContextInstHm* pInst) {
-    return (pInst != nullptr) && (pInst->mHumanType == 1);
-}
-
-bool cContextInterface::isNpc(const cContextInstHm* pInst) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstNpc::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                return true;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    return false;
 }
 
 f32 cContextInterface::getEnchantRate(const cContextInstance* pInst, const cContextCharacter* pChara) {
@@ -2322,6 +2005,14 @@ void cContextInterface::clrIsServerDamage(cContextInstance* pInst, cContextChara
     pChara->mIsServerDamaged = false;
 }
 
+u32 cContextInterface::getServerDamageMsgNum(cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pChara != nullptr) {
+        return pChara->getServerDamageMsgNum();
+    } else {
+        return 0;
+    }
+}
+
 const cDamageMsg* cContextInterface::getServerDamageMsgTop(const cContextInstance* pInst, cContextCharacter* pChara) {
     if (pChara != nullptr) {
         return pChara->getServerDamageMsgTop();
@@ -2335,14 +2026,6 @@ void cContextInterface::eraseServerDamageMsgTop(const cContextInstance* pInst, c
         return;
     }
     pChara->eraseServerDamageMsgTop();
-}
-
-u32 cContextInterface::getServerDamageMsgNum(cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pChara != nullptr) {
-        return pChara->getServerDamageMsgNum();
-    } else {
-        return 0;
-    }
 }
 
 void cContextInterface::addServerDamageMsg(cContextInstance* pInst, cContextCharacter* pChara, const cDamageMsg* pMsg) {
@@ -2374,6 +2057,14 @@ void cContextInterface::clrIsSlaveDamage(cContextInstance* pInst, cContextCharac
     pChara->mIsSlaveDamaged = false;
 }
 
+u32 cContextInterface::getDamageMsgNum(cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pChara != nullptr) {
+        return pChara->getDamageMsgNum();
+    } else {
+        return 0;
+    }
+}
+
 const cDamageMsg* cContextInterface::getDamageMsgTop(const cContextInstance* pInst, cContextCharacter* pChara) {
     if (pChara != nullptr) {
         return pChara->getDamageMsgTop();
@@ -2387,14 +2078,6 @@ void cContextInterface::eraseDamageMsgTop(const cContextInstance* pInst, cContex
         return;
     }
     pChara->eraseDamageMsgTop();
-}
-
-u32 cContextInterface::getDamageMsgNum(cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pChara != nullptr) {
-        return pChara->getDamageMsgNum();
-    } else {
-        return 0;
-    }
 }
 
 void cContextInterface::addDamageMsg(cContextInstance* pInst, cContextCharacter* pChara, const cDamageMsg* pMsg) {
@@ -2506,21 +2189,6 @@ void cContextInterface::setCatchType(cContextInstance* pInst, cContextCharacter*
     pInst->mCatchType = type;
 }
 
-u8 cContextInterface::getCatchJointNo(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    if (pInst != nullptr) {
-        return pInst->mCatchJointNo;
-    } else {
-        return 0;
-    }
-}
-
-void cContextInterface::setCatchJointNo(cContextInstance* pInst, cContextCharacter* pChara, u8 no) {
-    if (pInst == nullptr) {
-        return;
-    }
-    pInst->mCatchJointNo = no;
-}
-
 u32 cContextInterface::getCatchTargetUID(const cContextInstance* pInst, const cContextCharacter* pChara) {
     if (pInst != nullptr) {
         return pInst->getCatchTargetUID();
@@ -2534,6 +2202,21 @@ void cContextInterface::setCatchTargetUID(cContextInstance* pInst, cContextChara
         return;
     }
     pInst->mCatchTargetUid = uid;
+}
+
+u8 cContextInterface::getCatchJointNo(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    if (pInst != nullptr) {
+        return pInst->mCatchJointNo;
+    } else {
+        return 0;
+    }
+}
+
+void cContextInterface::setCatchJointNo(cContextInstance* pInst, cContextCharacter* pChara, u8 no) {
+    if (pInst == nullptr) {
+        return;
+    }
+    pInst->mCatchJointNo = no;
 }
 
 MtVector3 cContextInterface::getCatchHitPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
@@ -2584,16 +2267,16 @@ void cContextInterface::setIsOmReleasePut(cContextInstance* pInst, cContextChara
     pChara->mIsOmReleasePut = isOmReleasePut;
 }
 
-const nNetMsgData::stNetPos& cContextInterface::getOmReleaseRealPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    return *((pChara == nullptr) ? (&NetPosZero) : (&pChara->mOmReleasePos));
-}
-
 MtVector3 cContextInterface::getOmReleasePos(const cContextInstance* pInst, const cContextCharacter* pChara) {
     if (pChara != nullptr) {
         return pChara->getOmReleasePos();
     } else {
         return MtVector3::Zero;
     }
+}
+
+const nNetMsgData::stNetPos& cContextInterface::getOmReleaseRealPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    return *((pChara == nullptr) ? (&NetPosZero) : (&pChara->mOmReleasePos));
 }
 
 void cContextInterface::setOmReleasePos(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
@@ -2927,14 +2610,6 @@ void cContextInterface::setShlShotReceiveNum(cContextInstance* pInst, cContextCh
     pChara->mShlShotReceiveNum = num;
 }
 
-bool cContextInterface::isReqStickShl(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    if (pChara != nullptr) {
-        return pChara->isReqStickShl();
-    } else {
-        return false;
-    }
-}
-
 void cContextInterface::addShlStickInfo(cContextInstance* pInst, cContextCharacter* pChara, nShlBase::cShlStickContextInfo* pinfo) {
     if (pChara == nullptr) {
         return;
@@ -2949,9 +2624,9 @@ void cContextInterface::requestShlStickInfoContext(cContextInstance* pInst, cCon
     pChara->requestShlStickInfoContext();
 }
 
-bool cContextInterface::isStickCreateControl(const cContextInstance* pInst, const cContextCharacter* pChara) {
+bool cContextInterface::isReqStickShl(const cContextInstance* pInst, const cContextCharacter* pChara) {
     if (pChara != nullptr) {
-        return pChara->isStickCreateControl();
+        return pChara->isReqStickShl();
     } else {
         return false;
     }
@@ -2962,6 +2637,14 @@ void cContextInterface::setIsStickCreateControl(cContextInstance* pInst, cContex
         return;
     }
     pChara->mIsStickCreateControl = flg;
+}
+
+bool cContextInterface::isStickCreateControl(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    if (pChara != nullptr) {
+        return pChara->isStickCreateControl();
+    } else {
+        return false;
+    }
 }
 
 u32 cContextInterface::getStickShlUniqueId(const cContextInstance* pInst, const cContextCharacter* pChara) {
@@ -2988,17 +2671,17 @@ u8 cContextInterface::getStickJointNo(const cContextInstance* pInst, const cCont
     }
 }
 
-u8 cContextInterface::getStickShlGroup(const cContextInstance* pInst, const cContextCharacter* pChara) {
+u8 cContextInterface::getStickShlIndex(const cContextInstance* pInst, const cContextCharacter* pChara) {
     if (pChara != nullptr) {
-        return pChara->getStickShlGroup();
+        return pChara->getStickShlIndex();
     } else {
         return 0;
     }
 }
 
-u8 cContextInterface::getStickShlIndex(const cContextInstance* pInst, const cContextCharacter* pChara) {
+u8 cContextInterface::getStickShlGroup(const cContextInstance* pInst, const cContextCharacter* pChara) {
     if (pChara != nullptr) {
-        return pChara->getStickShlIndex();
+        return pChara->getStickShlGroup();
     } else {
         return 0;
     }
@@ -3020,14 +2703,6 @@ const MtVector3 cContextInterface::getStickDirection(const cContextInstance* pIn
     }
 }
 
-bool cContextInterface::isShlKillSync(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    if (pChara != nullptr) {
-        return pChara->isShlKillSync();
-    } else {
-        return false;
-    }
-}
-
 void cContextInterface::setIsShlKillSync(cContextInstance* pInst, cContextCharacter* pChara, bool flg) {
     if (pChara == nullptr) {
         return;
@@ -3035,9 +2710,9 @@ void cContextInterface::setIsShlKillSync(cContextInstance* pInst, cContextCharac
     pChara->mIsShlKillSync = flg;
 }
 
-bool cContextInterface::isShlSlaveKill(const cContextInstance* pInst, const cContextCharacter* pChara) {
+bool cContextInterface::isShlKillSync(const cContextInstance* pInst, const cContextCharacter* pChara) {
     if (pChara != nullptr) {
-        return pChara->isShlSlaveKill();
+        return pChara->isShlKillSync();
     } else {
         return false;
     }
@@ -3050,11 +2725,11 @@ void cContextInterface::setIsShlSlaveKill(cContextInstance* pInst, cContextChara
     pChara->mIsShlSlaveKill = flg;
 }
 
-u8 cContextInterface::getSlaveKillSyncSts(const cContextInstance* pInst, const cContextCharacter* pChara) {
+bool cContextInterface::isShlSlaveKill(const cContextInstance* pInst, const cContextCharacter* pChara) {
     if (pChara != nullptr) {
-        return pChara->getSlaveKillSyncSts();
+        return pChara->isShlSlaveKill();
     } else {
-        return 0;
+        return false;
     }
 }
 
@@ -3063,6 +2738,14 @@ void cContextInterface::setSlaveKillSyncSts(cContextInstance* pInst, cContextCha
         return;
     }
     pChara->mShlSlaveKillSyncSts = bit;
+}
+
+u8 cContextInterface::getSlaveKillSyncSts(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    if (pChara != nullptr) {
+        return pChara->getSlaveKillSyncSts();
+    } else {
+        return 0;
+    }
 }
 
 u32 cContextInterface::getEnemyStatusGroupNum(const cContextInstance* pInst, const cContextCharacter* pChara) {
@@ -3601,6 +3284,93 @@ void cContextInterface::setEnemyStartWaitChange(cContextInstance* pInst, cContex
     }
 }
 
+u32 cContextInterface::getMontageFixNo(const cContextInstance* pInst) {
+    u32 v2_7;
+    if (pInst == nullptr) {
+        v2_7 = 0;
+    } else {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                v2_7 = static_cast<const cContextInstChar*>(pInst)->getMontageFixNo();
+                return v2_7;
+            }
+        }
+        v2_7 = 0;
+    }
+    return v2_7;
+}
+
+void cContextInterface::setMontageFixNo(cContextInstance* pInst, u32 fixNo) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                static_cast<cContextInstChar*>(pInst)->mMontageFixNo = fixNo;
+                return;
+            }
+        }
+    }
+}
+
+u32 cContextInterface::getMontageRandom(const cContextInstance* pInst) {
+    u32 v2_7;
+    if (pInst == nullptr) {
+        v2_7 = 0;
+    } else {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
+                v2_7 = pInstChar->getMontageRandom();
+                return v2_7;
+            }
+        }
+        v2_7 = 0;
+    }
+    return v2_7;
+}
+
+void cContextInterface::setMontageRandom(cContextInstance* pInst, u32 rand) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                static_cast<cContextInstChar*>(pInst)->mMontageRandom = rand;
+                return;
+            }
+        }
+    }
+}
+
 void cContextInterface::addCorePointMsg(cContextInstance* pInst, cContextCharacter* pChara, const cCorePointMsg* pMsg) {
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -3715,101 +3485,6 @@ void cContextInterface::eraseCorePointMsg(cContextInstance* pInst, cContextChara
     }
 }
 
-u32 cContextInterface::getMontageFixNo(const cContextInstance* pInst) {
-    u32 v2_7;
-    if (pInst == nullptr) {
-        v2_7 = 0;
-    } else {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                v2_7 = static_cast<const cContextInstChar*>(pInst)->getMontageFixNo();
-                return v2_7;
-            }
-        }
-        v2_7 = 0;
-    }
-    return v2_7;
-}
-
-void cContextInterface::setMontageFixNo(cContextInstance* pInst, u32 fixNo) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                static_cast<cContextInstChar*>(pInst)->mMontageFixNo = fixNo;
-                return;
-            }
-        }
-    }
-}
-
-u32 cContextInterface::getMontageRandom(const cContextInstance* pInst) {
-    u32 v2_7;
-    if (pInst == nullptr) {
-        v2_7 = 0;
-    } else {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
-                v2_7 = pInstChar->getMontageRandom();
-                return v2_7;
-            }
-        }
-        v2_7 = 0;
-    }
-    return v2_7;
-}
-
-void cContextInterface::setMontageRandom(cContextInstance* pInst, u32 rand) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                static_cast<cContextInstChar*>(pInst)->mMontageRandom = rand;
-                return;
-            }
-        }
-    }
-}
-
-u32 cContextInterface::getCorePointSlaveMsgNum(cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pChara != nullptr) {
-        return pChara->getCorePointSlaveMsgNum();
-    } else {
-        return 0;
-    }
-}
-
 bool cContextInterface::isSendCorePointSlaveFlag_On(cContextInstance* pInst, cContextCharacter* pChara) {
     if (pChara != nullptr) {
         return pChara->isSendCorePointSlaveFlag_On();
@@ -3832,6 +3507,14 @@ void cContextInterface::sendCorePointSlaveFlag_Off(cContextInstance* pInst, cCon
     pChara->sendCorePointSlaveFlag_Off();
 }
 
+u32 cContextInterface::getCorePointSlaveMsgNum(cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pChara != nullptr) {
+        return pChara->getCorePointSlaveMsgNum();
+    } else {
+        return 0;
+    }
+}
+
 void cContextInterface::addCorePointSlaveMsg(cContextInstance* pInst, cContextCharacter* pChara, const nRegionStatus::stCorePointSlaveMsg& src) {
     if (pChara == nullptr) {
         return;
@@ -3846,6 +3529,13 @@ void cContextInterface::clearCorePointSlaveMsgAll(cContextInstance* pInst, cCont
     pChara->clearCorePointSlaveMsgAll();
 }
 
+void cContextInterface::clearCorePointSlaveMsgTop(cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pChara == nullptr) {
+        return;
+    }
+    pChara->clearCorePointSlaveMsgTop();
+}
+
 const nRegionStatus::stCorePointSlaveMsg& cContextInterface::getCorePointSlaveMsgTop(cContextInstance* pInst, cContextCharacter* pChara) {
     if (pChara != nullptr) {
         return pChara->getCorePointSlaveMsgTop();
@@ -3854,11 +3544,347 @@ const nRegionStatus::stCorePointSlaveMsg& cContextInterface::getCorePointSlaveMs
     }
 }
 
-void cContextInterface::clearCorePointSlaveMsgTop(cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pChara == nullptr) {
-        return;
+u32 cContextInterface::getOcdActiveMsgNum(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    u32 v2_7;
+    if (pInst == nullptr) {
+        v2_7 = 0;
+    } else {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                v2_7 = static_cast<const cContextInstChar*>(pInst)->getOcdActiveMsgNum();
+                return v2_7;
+            }
+        }
+        v2_7 = 0;
     }
-    pChara->clearCorePointSlaveMsgTop();
+    return v2_7;
+}
+
+const nObjCondition::stOcdActiveMsg& cContextInterface::getOcdActiveMsg(const cContextInstance* pInst, const cContextCharacter* pChara, u32 index) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                return static_cast<const cContextInstChar*>(pInst)->getOcdActiveMsg(index);
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return elf_dummyOcdActiveMsg_252b14c;
+}
+
+void cContextInterface::makeOcdMsgArray(cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<cContextInstChar*>(pInst)->makeOcdMsgArray();
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+const nObjCondition::stOcdActiveData& cContextInterface::getOcdActiveData(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                return static_cast<const cContextInstChar*>(pInst)->getOcdActiveData(OcdUID);
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return elf_dummyOcdActiveData_252b14f;
+}
+
+const nObjCondition::stOcdActiveData& cContextInterface::getOcdActiveData(const cContextInstance* pInst, const cContextCharacter* pChara, u32 bank, u32 index) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                return static_cast<const cContextInstChar*>(pInst)->getOcdActiveData(bank, index);
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return elf_dummyOcdActiveData_252b14f;
+}
+
+void cContextInterface::setOcdActiveData(cContextInstance* pInst, cContextCharacter* pChara, u32 OcdUID, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<cContextInstChar*>(pInst)->setOcdActiveData(OcdUID, data, isTimerReset);
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+void cContextInterface::setOcdActiveData(cContextInstance* pInst, cContextCharacter* pChara, u32 bank, u32 index, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<cContextInstChar*>(pInst)->setOcdActiveData(bank, index, data, isTimerReset);
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+void cContextInterface::resetOcdActiveDataAll(cContextInstance* pInst, cContextCharacter* pChara, bool isImmuneReset) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<cContextInstChar*>(pInst)->resetOcdActiveDataAll(isImmuneReset);
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+void cContextInterface::resetOcdActiveDataGoodStatus(cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<cContextInstChar*>(pInst)->resetOcdActiveDataGoodStatus();
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+bool cContextInterface::isOcdActive(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
+    bool v2_0;
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                v2_0 = static_cast<const cContextInstChar*>(pInst)->isOcdActive(OcdUID);
+                return v2_0;
+            }
+        }
+        v2_0 = false;
+    } else {
+        v2_0 = false;
+    }
+    return v2_0;
+}
+
+f32 cContextInterface::getOcdActiveTimer(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                return static_cast<const cContextInstChar*>(pInst)->getOcdActiveTimer(OcdUID);
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return 0.0f;
+}
+
+void cContextInterface::setOcdActiveTimer(cContextInstance* pInst, cContextCharacter* pChara, u32 OcdUID, f32 timer) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<cContextInstChar*>(pInst)->setOcdActiveTimer(OcdUID, timer);
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+void cContextInterface::setOcdActiveTimer(cContextInstance* pInst, cContextCharacter* pChara, u32 bank, u32 index, f32 timer) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<cContextInstChar*>(pInst)->setOcdActiveTimer(bank, index, timer);
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+void cContextInterface::setOcdAllTimerResetFlag(cContextInstance* pInst, cContextCharacter* pChara, bool flag) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<cContextInstChar*>(pInst)->setOcdAllTimerResetFlag(flag);
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+bool cContextInterface::isOcdAllTimerReset(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    bool v2_0;
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                v2_0 = static_cast<const cContextInstChar*>(pInst)->isOcdAllTimerReset();
+                return v2_0;
+            }
+        }
+        v2_0 = false;
+    } else {
+        v2_0 = false;
+    }
+    return v2_0;
+}
+
+bool cContextInterface::isOcdTimerReset(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
+    bool v2_0;
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                v2_0 = static_cast<const cContextInstChar*>(pInst)->isOcdTimerReset(OcdUID);
+                return v2_0;
+            }
+        }
+        v2_0 = false;
+    } else {
+        v2_0 = false;
+    }
+    return v2_0;
+}
+
+void cContextInterface::resetOcdTimerReset(cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<cContextInstChar*>(pInst)->resetOcdTimerReset();
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 u16 cContextInterface::getCommonWork(const cContextInstance* pInst, const cContextCharacter* pChara) {
@@ -4065,169 +4091,6 @@ bool cContextInterface::isCustomWork(const cContextInstance* pInst, const cConte
     return false;
 }
 
-u32 cContextInterface::getStateLive(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    u32 v2_7;
-    if (pInst == nullptr) {
-        v2_7 = 0;
-    } else {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                v2_7 = static_cast<const cContextInstChar*>(pInst)->getStateLive();
-                return v2_7;
-            }
-        }
-        v2_7 = 0;
-    }
-    return v2_7;
-}
-
-void cContextInterface::setStateLive(cContextInstance* pInst, cContextCharacter* pChara, u32 state) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                if (static_cast<cContextInstChar*>(pInst)->mStateLive != state) {
-                    cContextInstChar* pInstChar = static_cast<cContextInstChar*>(pInst);
-                    pInstChar->mStateLive = state;
-                    pInstChar->mIsStateLiveChange = true;
-                }
-                return;
-            }
-        }
-    }
-}
-
-bool cContextInterface::isStateLiveChange(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
-        const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
-        return pInstChar->isStateLiveChange();
-    }
-    return false;
-}
-
-void cContextInterface::setStateLiveChange(cContextInstance* pInst, cContextCharacter* pChara, bool flg) {
-    if (pInst != nullptr) {
-        const MtDTI& t0 = pInst->getDTI();
-        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                cContextInstChar* pInstChar = static_cast<cContextInstChar*>(pInst);
-                pInstChar->mIsStateLiveChange = flg;
-                return;
-            }
-        }
-    }
-}
-
-const nHumanBow::stNetData& cContextInterface::popBowUpNetData(const cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pChara != nullptr) {
-        return pChara->popBowUpNetData();
-    } else {
-        return elf_dummyBowData_252b108;
-    }
-}
-
-void cContextInterface::pushBowUpNetData(cContextInstance* pInst, cContextCharacter* pChara, const nHumanBow::stNetData& d) {
-    if (pChara == nullptr) {
-        return;
-    }
-    pChara->pushBowUpNetData(d);
-}
-
-void cContextInterface::pushBowLockOnInfo(u32 index, u32 uid, u32 lockId) {
-    if (mpContextCharacter == nullptr) {
-        return;
-    }
-    mpContextCharacter->pushBowLockOnInfo(index, uid, lockId);
-}
-
-void cContextInterface::popBowLockOnInfo(u32 index, u32& uid, u32& lockId) {
-    if (mpContextCharacter == nullptr) {
-        return;
-    }
-    mpContextCharacter->popBowLockOnInfo(index, uid, lockId);
-}
-
-const nHumanBow::stNetData& cContextInterface::popBowLowNetData(const cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pChara != nullptr) {
-        return pChara->popBowLowNetData();
-    } else {
-        return elf_dummyBowData_252b108;
-    }
-}
-
-void cContextInterface::pushBowLowNetData(cContextInstance* pInst, cContextCharacter* pChara, const nHumanBow::stNetData& d) {
-    if (pChara == nullptr) {
-        return;
-    }
-    pChara->pushBowLowNetData(d);
-}
-
-const nHumanBow::stNetData& cContextInterface::popBowPeriodNetData(const cContextInstance* pInst, cContextCharacter* pChara) {
-    if (pChara != nullptr) {
-        return pChara->popBowPeriodNetData();
-    } else {
-        return elf_dummyBowData_252b108;
-    }
-}
-
-void cContextInterface::pushBowPeriodNetData(cContextInstance* pInst, cContextCharacter* pChara, const nHumanBow::stNetData& d) {
-    if (pChara == nullptr) {
-        return;
-    }
-    pChara->pushBowPeriodNetData(d);
-}
-
-const MtVector3& cContextInterface::getBowNetAimPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    return *((pChara == nullptr) ? (&MtVector3::Zero) : (&pChara->mBowNetAimPos));
-}
-
-void cContextInterface::setBowNetAimPos(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
-    if (pChara == nullptr) {
-        return;
-    }
-    pChara->mBowNetAimPos.x = pos.x;
-    pChara->mBowNetAimPos.y = pos.y;
-    pChara->mBowNetAimPos.z = pos.z;
-    pChara->mBowNetAimPos.pad_ = 0.0f;
-}
-
-u32 cContextInterface::getBowNetUpdateFlag(const cContextInstance* pInst, const cContextCharacter* pChara) {
-    if (pChara != nullptr) {
-        return pChara->getBowNetUpdateFlag();
-    } else {
-        return 0;
-    }
-}
-
-void cContextInterface::setBowNetUpdateFlag(cContextInstance* pInst, cContextCharacter* pChara, u32 flag) {
-    if (pChara == nullptr) {
-        return;
-    }
-    pChara->mBowNetUpdateFlag = flag;
-}
-
 bool cContextInterface::getMasterChangeFlag(const cContextInstance* pInst) {
     if (pInst != nullptr) {
         return pInst->getMasterChangeFlag();
@@ -4308,6 +4171,23 @@ bool cContextInterface::isSessionLost(const cContextInstHm* pInst) {
     return false;
 }
 
+s32 cContextInterface::getMemberIndex(const cContextInstHm* pInst) {
+    if (pInst != nullptr) {
+        return pInst->getMemberIndex();
+    } else {
+        return 0;
+    }
+}
+
+u32 cContextInterface::getPlCharacterId(const cContextInstHm* pInst) {
+    if (pInst != nullptr) {
+        if (pInst->mHumanType == 0) {
+            return pInst->getCharId();
+        }
+    }
+    return 0;
+}
+
 bool cContextInterface::isPartyLeader(const cContextInstance* pInst) {
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -4380,6 +4260,23 @@ bool cContextInterface::isPawnOwner(const cContextInstHm* pInst) {
         }
     }
     return false;
+}
+
+u8 cContextInterface::getHumanType(const cContextInstHm* pInst) {
+    if (pInst != nullptr) {
+        return pInst->getHumanType();
+    } else {
+        return 0;
+    }
+}
+
+u32 cContextInterface::getPawnOwnerCharacterId(const cContextInstHm* pInst) {
+    if (pInst != nullptr) {
+        if (pInst->mHumanType == 1) {
+            return pInst->getCharId();
+        }
+    }
+    return 0;
 }
 
 s32 cContextInterface::getPawnOwnerIndex(const cContextInstHm* pInst) {
@@ -4720,19 +4617,19 @@ bool cContextInterface::isClanMember(const cContextInstance* pInst) {
     return v2_0;
 }
 
-void cContextInterface::setOnlineStatus(cContextInstHm* pInst, const u8 status) {
-    if (pInst == nullptr) {
-        return;
-    }
-    pInst->mOnlineStatus = status;
-}
-
 u8 cContextInterface::getOnlineStatus(const cContextInstHm* pInst) {
     if (pInst != nullptr) {
         return pInst->getOnlineStatus();
     } else {
         return 0;
     }
+}
+
+void cContextInterface::setOnlineStatus(cContextInstHm* pInst, const u8 status) {
+    if (pInst == nullptr) {
+        return;
+    }
+    pInst->mOnlineStatus = status;
 }
 
 u8 cContextInterface::getJob(const cContextInstance* pInst) {
@@ -4910,14 +4807,6 @@ u8 cContextInterface::getHumanType(const cContextInstance* pInst) {
     return 0;
 }
 
-u8 cContextInterface::getHumanType(const cContextInstHm* pInst) {
-    if (pInst != nullptr) {
-        return pInst->getHumanType();
-    } else {
-        return 0;
-    }
-}
-
 void cContextInterface::setHumanType(cContextInstance* pInst, u8 type) {
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -5009,15 +4898,6 @@ u32 cContextInterface::getPlCharacterId(const cContextInstance* pInst) {
     return v2_7;
 }
 
-u32 cContextInterface::getPlCharacterId(const cContextInstHm* pInst) {
-    if (pInst != nullptr) {
-        if (pInst->mHumanType == 0) {
-            return pInst->getCharId();
-        }
-    }
-    return 0;
-}
-
 u32 cContextInterface::getPawnOwnerCharacterId(const cContextInstance* pInst) {
     u32 v2_7;
     if (pInst == nullptr) {
@@ -5044,15 +4924,6 @@ u32 cContextInterface::getPawnOwnerCharacterId(const cContextInstance* pInst) {
         v2_7 = 0;
     }
     return v2_7;
-}
-
-u32 cContextInterface::getPawnOwnerCharacterId(const cContextInstHm* pInst) {
-    if (pInst != nullptr) {
-        if (pInst->mHumanType == 1) {
-            return pInst->getCharId();
-        }
-    }
-    return 0;
 }
 
 u32 cContextInterface::getPawnId(const cContextInstance* pInst) {
@@ -5146,14 +5017,6 @@ s32 cContextInterface::getMemberIndex(const cContextInstance* pInst) {
         v2_7 = 0;
     }
     return v2_7;
-}
-
-s32 cContextInterface::getMemberIndex(const cContextInstHm* pInst) {
-    if (pInst != nullptr) {
-        return pInst->getMemberIndex();
-    } else {
-        return 0;
-    }
 }
 
 void cContextInterface::setMemberIndex(cContextInstHm* pInst, s32 memberIndex) {
@@ -5365,17 +5228,8 @@ bool cContextInterface::getPawnTalkSituationFlag(const cContextInstance* pInst, 
     return true;
 }
 
-__attribute__((weak)) void cContextInterface::setPawnTalkSituationFlag(cContextInstance* pInst, u32 flag, bool on) {
-    DDON_STUB("cContextInterface::setPawnTalkSituationFlag")
-    /* stub */
-}
-
-cContextPlayerInfo* cContextInterface::getContextPlayerInfo(cContextInstance* pInst) {
-    cContextInstHm* t1 = nullptr;
-    if (pInst != nullptr) {
-        t1 = pInst->getDTI() == cContextInstHm::DTI ? static_cast<cContextInstHm*>(pInst) : nullptr;
-    }
-    return getContextPlayerInfo(t1);
+void cContextInterface::setPawnTalkSituationFlag(cContextInstance* pInst, u32 flag, bool on) {
+    setPawnTalkSituationFlag(pInst != nullptr && pInst->getDTI() == cContextInstHm::DTI ? static_cast<cContextInstHm*>(pInst) : nullptr, flag, on);
 }
 
 cContextPlayerInfo* cContextInterface::getContextPlayerInfo(cContextInstHm* pInst) {
@@ -6230,9 +6084,11 @@ u32 cContextInterface::getSendBuffActFreeWork(const cContextCharacter* pChara) {
     }
 }
 
-__attribute__((weak)) f32 cContextInterface::getSendBuffHp(const cContextCharacter* pChara, u32 i) {
-    DDON_STUB("cContextInterface::getSendBuffHp")
-    return {};
+f32 cContextInterface::getSendBuffHp(const cContextCharacter* pChara, u32 i) {
+    if (pChara != nullptr) {
+        return pChara->getSendDataBuff().mHp[i];
+    }
+    return 0.0f;
 }
 
 HP_DATATYPE cContextInterface::getSendBuffHpWhite(const cContextCharacter* pChara) {
@@ -6257,6 +6113,169 @@ u16 cContextInterface::getSendBuffCustomWork(const cContextCharacter* pChara) {
     } else {
         return 0;
     }
+}
+
+u32 cContextInterface::getStateLive(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    u32 v2_7;
+    if (pInst == nullptr) {
+        v2_7 = 0;
+    } else {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                v2_7 = static_cast<const cContextInstChar*>(pInst)->getStateLive();
+                return v2_7;
+            }
+        }
+        v2_7 = 0;
+    }
+    return v2_7;
+}
+
+void cContextInterface::setStateLive(cContextInstance* pInst, cContextCharacter* pChara, u32 state) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                if (static_cast<cContextInstChar*>(pInst)->mStateLive != state) {
+                    cContextInstChar* pInstChar = static_cast<cContextInstChar*>(pInst);
+                    pInstChar->mStateLive = state;
+                    pInstChar->mIsStateLiveChange = true;
+                }
+                return;
+            }
+        }
+    }
+}
+
+bool cContextInterface::isStateLiveChange(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
+        const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
+        return pInstChar->isStateLiveChange();
+    }
+    return false;
+}
+
+void cContextInterface::setStateLiveChange(cContextInstance* pInst, cContextCharacter* pChara, bool flg) {
+    if (pInst != nullptr) {
+        const MtDTI& t0 = pInst->getDTI();
+        MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                cContextInstChar* pInstChar = static_cast<cContextInstChar*>(pInst);
+                pInstChar->mIsStateLiveChange = flg;
+                return;
+            }
+        }
+    }
+}
+
+const nHumanBow::stNetData& cContextInterface::popBowUpNetData(const cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pChara != nullptr) {
+        return pChara->popBowUpNetData();
+    } else {
+        return elf_dummyBowData_252b108;
+    }
+}
+
+void cContextInterface::pushBowUpNetData(cContextInstance* pInst, cContextCharacter* pChara, const nHumanBow::stNetData& d) {
+    if (pChara == nullptr) {
+        return;
+    }
+    pChara->pushBowUpNetData(d);
+}
+
+void cContextInterface::pushBowLockOnInfo(u32 index, u32 uid, u32 lockId) {
+    if (mpContextCharacter == nullptr) {
+        return;
+    }
+    mpContextCharacter->pushBowLockOnInfo(index, uid, lockId);
+}
+
+void cContextInterface::popBowLockOnInfo(u32 index, u32& uid, u32& lockId) {
+    if (mpContextCharacter == nullptr) {
+        return;
+    }
+    mpContextCharacter->popBowLockOnInfo(index, uid, lockId);
+}
+
+const nHumanBow::stNetData& cContextInterface::popBowLowNetData(const cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pChara != nullptr) {
+        return pChara->popBowLowNetData();
+    } else {
+        return elf_dummyBowData_252b108;
+    }
+}
+
+void cContextInterface::pushBowLowNetData(cContextInstance* pInst, cContextCharacter* pChara, const nHumanBow::stNetData& d) {
+    if (pChara == nullptr) {
+        return;
+    }
+    pChara->pushBowLowNetData(d);
+}
+
+const nHumanBow::stNetData& cContextInterface::popBowPeriodNetData(const cContextInstance* pInst, cContextCharacter* pChara) {
+    if (pChara != nullptr) {
+        return pChara->popBowPeriodNetData();
+    } else {
+        return elf_dummyBowData_252b108;
+    }
+}
+
+void cContextInterface::pushBowPeriodNetData(cContextInstance* pInst, cContextCharacter* pChara, const nHumanBow::stNetData& d) {
+    if (pChara == nullptr) {
+        return;
+    }
+    pChara->pushBowPeriodNetData(d);
+}
+
+const MtVector3& cContextInterface::getBowNetAimPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    return *((pChara == nullptr) ? (&MtVector3::Zero) : (&pChara->mBowNetAimPos));
+}
+
+void cContextInterface::setBowNetAimPos(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
+    if (pChara == nullptr) {
+        return;
+    }
+    pChara->mBowNetAimPos.x = pos.x;
+    pChara->mBowNetAimPos.y = pos.y;
+    pChara->mBowNetAimPos.z = pos.z;
+    pChara->mBowNetAimPos.pad_ = 0.0f;
+}
+
+u32 cContextInterface::getBowNetUpdateFlag(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    if (pChara != nullptr) {
+        return pChara->getBowNetUpdateFlag();
+    } else {
+        return 0;
+    }
+}
+
+void cContextInterface::setBowNetUpdateFlag(cContextInstance* pInst, cContextCharacter* pChara, u32 flag) {
+    if (pChara == nullptr) {
+        return;
+    }
+    pChara->mBowNetUpdateFlag = flag;
 }
 
 const nObjCondition::stHolyAbsorpReqInfo& cContextInterface::getAbsorpReqInfoTop(const cContextInstance* pInst, const cContextCharacter* pChara) {
@@ -6436,11 +6455,7 @@ void cContextInterface::shellRequestNetFlagOn(cContextInstance* pInst, cContextC
     pChara->shellRequestNetFlagOn();
 }
 
-inline cContextInterface::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cContextInterface::MyDTI cContextInterface::DTI("cContextInterface", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cContextInterface::MyDTI::newInstance() const {
-    return new (16u) cContextInterface;
+const MtDTI& cContextInterface::getDTI() const {
+    return cContextInterface::DTI;
 }
 

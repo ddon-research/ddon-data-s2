@@ -259,6 +259,18 @@ inline void sContextManager::List::remove(cContext* pContext) {
     }
 }
 
+inline void sContextManager::List::removeAll() {
+    cContext* pCtx = mpTop;
+    if (pCtx != nullptr) {
+        cContext* pNext;
+        while (pCtx != nullptr) {
+            pNext = pCtx->mpNext;
+            delete pCtx;
+            pCtx = pNext;
+        }
+    }
+}
+
 inline MtAllocator* sContextManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sContextManager::DTI);
 }

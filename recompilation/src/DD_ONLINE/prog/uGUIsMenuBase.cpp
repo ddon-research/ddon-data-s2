@@ -23,8 +23,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIsMenuBase::getDTI() const {
-    return uGUIsMenuBase::DTI;
+inline uGUIsMenuBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIsMenuBase::MyDTI uGUIsMenuBase::DTI("uGUIsMenuBase", &::uGUIBase::DTI, 2400ul, 0u, 1u);
+
+inline uGUIsMenuBase::cPulldown::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIsMenuBase::cPulldown::MyDTI uGUIsMenuBase::cPulldown::DTI("uGUIsMenuBase::cPulldown", &::MtObject::DTI, 1600ul, 0u, 0u);
+
+MtObject* uGUIsMenuBase::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+MtObject* uGUIsMenuBase::cPulldown::MyDTI::newInstance() const {
+    return new (16u) uGUIsMenuBase::cPulldown;
+}
+
+void* uGUIsMenuBase::cPulldown::operator new(size_t sz, u32 align) {
+    return uGUIsMenuBase::cPulldown::getAllocator()->memAlloc(sz, align, uGUIsMenuBase::cPulldown::DTI.getID());
+}
+
+void uGUIsMenuBase::cPulldown::operator delete(void* p_addr) {
+    uGUIsMenuBase::cPulldown::getAllocator()->memFree(p_addr);
 }
 
 uGUIsMenuBase::uGUIsMenuBase(u32 initFlags, bool isChatSubMenu) : uGUIBase(initFlags | 1u, isChatSubMenu) {
@@ -52,39 +72,6 @@ void uGUIsMenuBase::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mVAR_change_flow", &mVAR_change_flow, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mReserveSwitch", &mReserveSwitch, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mIsReserveForce", &mIsReserveForce, 1u, 0u);
-}
-
-bool uGUIsMenuBase::changeFlow(u32 sw, bool force) {
-    if (mSwitch == sw) {
-        if (!force) {
-            return false;
-        }
-    }
-    mSwitch = sw;
-    setVariableParamFromId(mVAR_sw, sw, true);
-    setChangeFlowVariable(mVAR_change_flow, true);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIsMenuBase::updateInit);
-    play(0.0f);
-    execChangeFlow();
-    return true;
-}
-
-bool uGUIsMenuBase::reserveFlow(u32 sw, bool force) {
-    if (mSwitch == sw) {
-        if (!force) {
-            return false;
-        }
-    }
-    if (mMoveNum != 0) {
-        mReserveSwitch = sw;
-        mIsReserveForce = force;
-    } else {
-        changeFlow(sw, force);
-    }
-    return true;
-}
-
-void uGUIsMenuBase::updateWaiting() {
 }
 
 void uGUIsMenuBase::move() {
@@ -144,32 +131,45 @@ void uGUIsMenuBase::setPointerPosReqIgnoreZeroPos(const MtVector2& pos, u32 uPri
     }
 }
 
-inline uGUIsMenuBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool uGUIsMenuBase::changeFlow(u32 sw, bool force) {
+    if (mSwitch == sw) {
+        if (!force) {
+            return false;
+        }
+    }
+    mSwitch = sw;
+    setVariableParamFromId(mVAR_sw, sw, true);
+    setChangeFlowVariable(mVAR_change_flow, true);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIsMenuBase::updateInit);
+    play(0.0f);
+    execChangeFlow();
+    return true;
+}
 
-uGUIsMenuBase::MyDTI uGUIsMenuBase::DTI("uGUIsMenuBase", &::uGUIBase::DTI, 2400ul, 0u, 1u);
+bool uGUIsMenuBase::reserveFlow(u32 sw, bool force) {
+    if (mSwitch == sw) {
+        if (!force) {
+            return false;
+        }
+    }
+    if (mMoveNum != 0) {
+        mReserveSwitch = sw;
+        mIsReserveForce = force;
+    } else {
+        changeFlow(sw, force);
+    }
+    return true;
+}
 
-MtObject* uGUIsMenuBase::MyDTI::newInstance() const {
-    return nullptr;
+void uGUIsMenuBase::updateWaiting() {
+}
+
+const MtDTI& uGUIsMenuBase::getDTI() const {
+    return uGUIsMenuBase::DTI;
 }
 
 const MtDTI& uGUIsMenuBase::cPulldown::getDTI() const {
     return uGUIsMenuBase::cPulldown::DTI;
-}
-
-void* uGUIsMenuBase::cPulldown::operator new(size_t sz, u32 align) {
-    return uGUIsMenuBase::cPulldown::getAllocator()->memAlloc(sz, align, uGUIsMenuBase::cPulldown::DTI.getID());
-}
-
-void uGUIsMenuBase::cPulldown::operator delete(void* p_addr) {
-    uGUIsMenuBase::cPulldown::getAllocator()->memFree(p_addr);
-}
-
-inline uGUIsMenuBase::cPulldown::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIsMenuBase::cPulldown::MyDTI uGUIsMenuBase::cPulldown::DTI("uGUIsMenuBase::cPulldown", &::MtObject::DTI, 1600ul, 0u, 0u);
-
-MtObject* uGUIsMenuBase::cPulldown::MyDTI::newInstance() const {
-    return new (16u) uGUIsMenuBase::cPulldown;
 }
 
 template MtTypedArray<uGUIsMenuBase::cPulldown>::~MtTypedArray();

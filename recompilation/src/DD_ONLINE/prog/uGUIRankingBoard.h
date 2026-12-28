@@ -564,6 +564,24 @@ inline void uGUIRankingBoard::changePage(u32 in_page) {
     setFlowId(FLOW_GET_RANK);
 }
 
+inline void uGUIRankingBoard::changeTab(u32 in_tab) {
+    if (mReqTab == in_tab) {
+        return;
+    }
+    mReqTab = in_tab;
+    mReqPage = 0;
+    setCtrlPos(mpPageCtrl, 0);
+    mRank.mListCtrl.resetPos();
+    if (mReqTab == TAB_WHOLE) {
+        setRequest(REQ_FLAG_GET_DATA_RANK);
+        requestServer();
+    }
+}
+
+inline void uGUIRankingBoard::clearRequest(u32 flag) {
+    mRequestFlag &= ~(1u << flag);
+}
+
 inline void uGUIRankingBoard::decideList() {
     setFlowId(FLOW_GET_RANK);
 }
@@ -620,6 +638,10 @@ inline MtAllocator* uGUIRankingBoard::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIRankingBoard::DTI);
 }
 
+inline MT_CTSTR uGUIRankingBoard::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
 inline s32 uGUIRankingBoard::getCtrlPos(cControl* pCtrl) {
     return pCtrl != nullptr ? pCtrl->getCurrentPos() : 0;
 }
@@ -630,6 +652,18 @@ inline uGUIRankingBoard::cListInfo* uGUIRankingBoard::getListInfo(u32 index) {
 
 inline uGUIRankingBoard::cListInfo* uGUIRankingBoard::getListInfo() {
     return getListInfo(getCtrlPos(mList.mListCtrl.getCtrl()));
+}
+
+inline const CRankingData* uGUIRankingBoard::getRankData(u32 index) {
+    if (mpRankList == nullptr || mpRankList->length() <= index) {
+        return nullptr;
+    }
+    return mpRankList->at(index);
+}
+
+inline bool uGUIRankingBoard::isDispRanking() {
+    cListInfo* pInfo = getListInfo();
+    return pInfo != nullptr && (pInfo->mState == 3 || pInfo->mState == 5);
 }
 
 inline bool uGUIRankingBoard::isRequest(u32 flag) {
@@ -649,6 +683,12 @@ inline void uGUIRankingBoard::setCtrlFocus(cControl* pCtrl, bool isFocus) {
 inline void uGUIRankingBoard::setCtrlPos(cControl* pCtrl, s32 pos) {
     if (pCtrl != nullptr) {
         pCtrl->setCurrentPos(pos, false);
+    }
+}
+
+inline void uGUIRankingBoard::setObjFrame(cGUIObject* pObj, f32 frame) {
+    if (pObj != nullptr) {
+        pObj->setCurrentFrame(frame, true);
     }
 }
 
@@ -684,6 +724,19 @@ inline uGUIRankingBoard::uGUIRankingBoard() : uGUIBase(1u, false), mpGUIRes(null
     setEndType(ENDTYPE_EXIT);
     setArcTag(rArchiveListArray::convTagId("uGUIRankingBoard"), 0u, false);
     setOpenSE(36u);
+}
+
+inline MtAllocator* uGUIRankingBoard::cListInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIRankingBoard::cListInfo::DTI);
+}
+
+__attribute__((used)) inline uGUIRankingBoard::stList::stList() : mpObjPolyMaskBottom(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskTop(nullptr), mpObjMsgNotice(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgTitle(nullptr), mpInstAnimFrame(nullptr) {
+    // unproven
+    mPointerPos.x = MtVector2::Zero.x;
+    mPointerPos.y = MtVector2::Zero.y;
+    mListTop = 0.0f;
+    mListOffset = 0.0f;
 }
 
 inline uGUIRankingBoard::stMyRanking::stMyRanking() {

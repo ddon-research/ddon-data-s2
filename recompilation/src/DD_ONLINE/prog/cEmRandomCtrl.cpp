@@ -60,8 +60,14 @@ f32 cEmRandomCtrl::makeRandomErosionTime(f32 time, uCharacter* pEnemy) {
     return rate * time;
 }
 
-__attribute__((weak)) f32 cEmRandomCtrl::makeRandomErosionScale(f32 scaleMax, f32 scaleMin, uCharacter* pEnemy) {
-    DDON_STUB("cEmRandomCtrl::makeRandomErosionScale")
-    return {};
+f32 cEmRandomCtrl::makeRandomErosionScale(f32 scaleMax, f32 scaleMin, uCharacter* pEnemy) {
+    if (pEnemy != nullptr) {
+        init(pEnemy->getUnitParam());
+        nrand();
+        nrand();
+        f32 rate = (scaleMax - scaleMin) * randomF32() + scaleMin;
+        return rate;
+    }
+    return 1.0f;
 }
 

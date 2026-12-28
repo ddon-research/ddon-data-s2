@@ -138,6 +138,37 @@ inline void* cpSequenceCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uDDOModel.h"
+
+inline void cpSequenceCtrl::updateSequence(s32 page, s32 blend) {
+    if (!mActive) {
+        return;
+    }
+    if (!mpModel) {
+        return;
+    }
+    u32 seq = mpModel->mMotion[static_cast<u32>(blend)].getSequence(page);
+    u32 prev = mMotSeqOld[blend][page];
+    u32 eor = seq ^ prev;
+    mMotSeqNew[blend][page] = seq;
+    mMotSeqTrg[blend][page] = seq & eor;
+    mMotSeqRel[blend][page] = prev & eor;
+}
+
+inline void cpSequenceCtrl::updateSequenceCount() {
+    for (s32 i = 0; i < 10; i++) {
+        stSeqCnt* pSeqCnt = &mSeqCnt[i];
+        if (pSeqCnt->mActive) {
+            s32 frm = static_cast<s32>(mpModel->getMotion(static_cast<MOT_TYPE>(pSeqCnt->mBlend))->getFrame());
+            for (; pSeqCnt->mFrame <= frm; pSeqCnt->mFrame++) {
+                u32 seq = mpModel->getMotion(static_cast<MOT_TYPE>(pSeqCnt->mBlend))->calcSequence(pSeqCnt->mPage, pSeqCnt->mFrame, pSeqCnt->mFrame);
+                if ((seq >> pSeqCnt->mBit) & 1) {
+                    pSeqCnt->mCount++;
+                }
+            }
+        }
+    }
+}
 
 inline MtAllocator* cpSequenceCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpSequenceCtrl::DTI);

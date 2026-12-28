@@ -22,8 +22,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uScrBaseModelDayNight::getDTI() const {
-    return uScrBaseModelDayNight::DTI;
+extern MtHermiteCurve elf_BlendRate_25b68c8 __asm__("_ZL9BlendRate") __attribute__((visibility("hidden")));
+
+inline uScrBaseModelDayNight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uScrBaseModelDayNight::MyDTI uScrBaseModelDayNight::DTI("uScrBaseModelDayNight", &::uScrBaseModel::DTI, 9392ul, 0u, 0u);
+
+MtObject* uScrBaseModelDayNight::MyDTI::newInstance() const {
+    return new (16u) uScrBaseModelDayNight;
 }
 
 uScrBaseModelDayNight::~uScrBaseModelDayNight() {
@@ -36,9 +42,15 @@ void uScrBaseModelDayNight::setup() {
     mMatCtrl.setMaterialMode(9u);
 }
 
-__attribute__((weak)) void uScrBaseModelDayNight::move() {
-    DDON_STUB("uScrBaseModelDayNight::move")
-    /* stub */
+void uScrBaseModelDayNight::move() {
+    if (mMatCtrl.mMaterialMode == 9 && sWeatherManager::getInstance() != nullptr) {
+        cDDMaterialCtrl::cShaderDataConstantMaterialColor* p_mat_ctrl = mMatCtrl.getConstantMaterialColor();
+        if (p_mat_ctrl != nullptr) {
+            f32 rate = ::elf_BlendRate_25b68c8.getValue(sWeatherManager::getInstance()->getDayNightBlendRate());
+            p_mat_ctrl->setDiffuse(mNightColor, rate);
+        }
+    }
+    uScrBaseModel::move();
 }
 
 void uScrBaseModelDayNight::moveAfter() {
@@ -54,12 +66,6 @@ void uScrBaseModelDayNight::setModel(rModel* pmod) {
     mMatCtrl.resetDataMaterialDefaultColors();
 }
 
-void uScrBaseModelDayNight::createProperty(MtPropertyList& s) {
-    this->uScrBaseModel::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mNightColor", &mNightColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "MaterialMode", reinterpret_cast<MT_MFUNC>(&::uScrBaseModelDayNight::getMaterialMode), reinterpret_cast<MT_MFUNC>(&::uScrBaseModelDayNight::setMaterialMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
 void uScrBaseModelDayNight::setMaterialMode(u32 mode) {
     mMatCtrl.setMaterialMode(mode);
 }
@@ -68,12 +74,13 @@ u32 uScrBaseModelDayNight::getMaterialMode() {
     return mMatCtrl.mMaterialMode;
 }
 
-inline uScrBaseModelDayNight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uScrBaseModelDayNight::createProperty(MtPropertyList& s) {
+    this->uScrBaseModel::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mNightColor", &mNightColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "MaterialMode", reinterpret_cast<MT_MFUNC>(&::uScrBaseModelDayNight::getMaterialMode), reinterpret_cast<MT_MFUNC>(&::uScrBaseModelDayNight::setMaterialMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
 
-uScrBaseModelDayNight::MyDTI uScrBaseModelDayNight::DTI("uScrBaseModelDayNight", &::uScrBaseModel::DTI, 9392ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uScrBaseModelDayNight::MyDTI::newInstance() const {
-    DDON_STUB("uScrBaseModelDayNight::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uScrBaseModelDayNight::getDTI() const {
+    return uScrBaseModelDayNight::DTI;
 }
 

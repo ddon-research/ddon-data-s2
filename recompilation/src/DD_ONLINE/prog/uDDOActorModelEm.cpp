@@ -33,6 +33,14 @@
 #define DDON_STUB(name)
 #endif
 
+inline uDDOActorModelEm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uDDOActorModelEm::MyDTI uDDOActorModelEm::DTI("uDDOActorModelEm", &::uDDOActorModel::DTI, 9744ul, 0u, 0u);
+
+MtObject* uDDOActorModelEm::MyDTI::newInstance() const {
+    return new (16u) uDDOActorModelEm;
+}
+
 uDDOActorModelEm::~uDDOActorModelEm() {
     if (mpDDOMontage == nullptr) {
         return;
@@ -41,18 +49,9 @@ uDDOActorModelEm::~uDDOActorModelEm() {
     mpDDOMontage = nullptr;
 }
 
-const MtDTI& uDDOActorModelEm::getDTI() const {
-    return uDDOActorModelEm::DTI;
-}
-
 void uDDOActorModelEm::setup() {
     this->uDDOActorModel::setup();
     initEnemy();
-}
-
-__attribute__((weak)) void uDDOActorModelEm::createComponent() {
-    DDON_STUB("uDDOActorModelEm::createComponent")
-    /* stub */
 }
 
 void uDDOActorModelEm::initEnemy() {
@@ -101,9 +100,37 @@ void uDDOActorModelEm::initEnemy() {
     }
 }
 
-__attribute__((weak)) void uDDOActorModelEm::move() {
-    DDON_STUB("uDDOActorModelEm::move")
-    /* stub */
+void uDDOActorModelEm::createComponent() {
+    cpTinyChain* pTinyChainComp = new (16u) cpTinyChain();
+    if (pTinyChainComp != nullptr) {
+        pTinyChainComp->setParent(getRootComponent());
+        pTinyChainComp->setOwner(this);
+        mpTinyChain = pTinyChainComp;
+    }
+    cpSoftBody* pSoftBody = new (16u) cpSoftBody();
+    if (pSoftBody != nullptr) {
+        pSoftBody->setOwner(this);
+        pSoftBody->setParent(getRootComponent());
+        mpSoftBody = pSoftBody;
+    }
+}
+
+void uDDOActorModelEm::move() {
+    uDDOActorModel::move();
+    if (mpSoftBody != nullptr && mpSoftBody->getSoftBodyResource() != mprDeformWeightMap) {
+        mprDeformWeightMap = mpSoftBody->getSoftBodyResource();
+        mpSoftBody->setSoftBody(this, mprDeformWeightMap, 1);
+    }
+    if (mSoftBodyPause != mSoftBodyPauseOld) {
+        pauseEquipSoftBody(mSoftBodyPause);
+    }
+    mSoftBodyPauseOld = mSoftBodyPause;
+    if (mpTinyChain != nullptr) {
+        if (mChainActiveOld != mChainActive) {
+            mpTinyChain->setActive(mChainActive);
+        }
+    }
+    mChainActiveOld = mChainActive;
 }
 
 void uDDOActorModelEm::draw(cDraw* pDraw) {
@@ -128,11 +155,13 @@ void uDDOActorModelEm::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mChainActive", &mChainActive, 0u, 0u);
 }
 
+static auto ddon_emit_0x01ad4560 __attribute__((used)) = &uDDOActorModelEm::getEnemyId;
+
 void uDDOActorModelEm::setEnemyId(u32 id) {
     mEnemyId = id;
 }
 
-static auto ddon_emit_0x01ad4560 __attribute__((used)) = &uDDOActorModelEm::getEnemyId;
+static auto ddon_emit_0x01ad4570 __attribute__((used)) = &uDDOActorModelEm::getMontageId;
 
 void uDDOActorModelEm::setMontageId(s32 id) {
     if (mpDDOMontage == nullptr) {
@@ -164,7 +193,7 @@ void uDDOActorModelEm::setMontageId(s32 id) {
     }
 }
 
-static auto ddon_emit_0x01ad4570 __attribute__((used)) = &uDDOActorModelEm::getMontageId;
+static auto ddon_emit_0x01ad4580 __attribute__((used)) = &uDDOActorModelEm::getDDOMontage;
 
 void uDDOActorModelEm::setDDOMontage(rDDOModelMontageEm* pRes) {
     if (pRes == mpDDOMontage) {
@@ -181,14 +210,7 @@ void uDDOActorModelEm::setDDOMontage(rDDOModelMontageEm* pRes) {
     pRes->addRef();
 }
 
-static auto ddon_emit_0x01ad4580 __attribute__((used)) = &uDDOActorModelEm::getDDOMontage;
-
-inline uDDOActorModelEm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uDDOActorModelEm::MyDTI uDDOActorModelEm::DTI("uDDOActorModelEm", &::uDDOActorModel::DTI, 9744ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uDDOActorModelEm::MyDTI::newInstance() const {
-    DDON_STUB("uDDOActorModelEm::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uDDOActorModelEm::getDTI() const {
+    return uDDOActorModelEm::DTI;
 }
 

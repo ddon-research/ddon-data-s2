@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uRigidBodyExt::getDTI() const {
-    return uRigidBodyExt::DTI;
+inline uRigidBodyExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uRigidBodyExt::MyDTI uRigidBodyExt::DTI("uRigidBodyExt", &::uRigidBody::DTI, 472ul, 0u, 0u);
+
+MtObject* uRigidBodyExt::MyDTI::newInstance() const {
+    return new (16u) uRigidBodyExt;
 }
 
 void* uRigidBodyExt::operator new(size_t sz, u32 align) {
@@ -51,32 +55,6 @@ void uRigidBodyExt::moveAfter() {
     }
 }
 
-void uRigidBodyExt::setRigidBodySleep(bool Flag) {
-    if (mRigidBodyResource != nullptr) {
-        if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
-            if (!Flag) {
-                for (unsigned int i2_3 = 0;;) {
-                    getRigidBody(i2_3)->wakeup();
-                    if ((i2_3 + 1u) < mRigidBodyResource->mHeader.NumRigidBody) {
-                        i2_3 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            } else {
-                for (unsigned int i0_3 = 0;;) {
-                    getRigidBody(i0_3)->sleep();
-                    if ((i0_3 + 1u) < mRigidBodyResource->mHeader.NumRigidBody) {
-                        i0_3 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    }
-}
-
 void uRigidBodyExt::setRigidBodyFix(bool Flag) {
     if (mRigidBodyResource != nullptr) {
         if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
@@ -104,6 +82,48 @@ void uRigidBodyExt::setRigidBodyFix(bool Flag) {
                         break;
                     }
                 }
+            }
+        }
+    }
+}
+
+void uRigidBodyExt::setRigidBodySleep(bool Flag) {
+    if (mRigidBodyResource != nullptr) {
+        if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+            if (!Flag) {
+                for (unsigned int i2_3 = 0;;) {
+                    getRigidBody(i2_3)->wakeup();
+                    if ((i2_3 + 1u) < mRigidBodyResource->mHeader.NumRigidBody) {
+                        i2_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            } else {
+                for (unsigned int i0_3 = 0;;) {
+                    getRigidBody(i0_3)->sleep();
+                    if ((i0_3 + 1u) < mRigidBodyResource->mHeader.NumRigidBody) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void uRigidBodyExt::setLinearVelocityExt(f32 velocity, const MtVector3& Pos) {
+    if (mRigidBodyResource != nullptr) {
+        for (u32 i = 0; i < mRigidBodyResource->getNumRigidBody(); i++) {
+            nPhysics::RigidBody* pRP = getRigidBody(i);
+            MtVector3 vec, pos;
+            pos = pRP->getPosition();
+            vec = pos - Pos;
+            if (vec.length() > 1.1920929e-07f) {
+                vec = vec.normalize();
+                vec *= velocity;
+                pRP->setLinearVelocity(vec);
             }
         }
     }
@@ -144,22 +164,6 @@ void uRigidBodyExt::setTorqueExt(u32 ForceType, MtVector3& Torque, f32 TorqueTim
     } while (i < mRigidBodyResource->mHeader.NumRigidBody);
 }
 
-void uRigidBodyExt::setLinearVelocityExt(f32 velocity, const MtVector3& Pos) {
-    if (mRigidBodyResource != nullptr) {
-        for (u32 i = 0; i < mRigidBodyResource->getNumRigidBody(); i++) {
-            nPhysics::RigidBody* pRP = getRigidBody(i);
-            MtVector3 vec, pos;
-            pos = pRP->getPosition();
-            vec = pos - Pos;
-            if (vec.length() > 1.1920929e-07f) {
-                vec = vec.normalize();
-                vec *= velocity;
-                pRP->setLinearVelocity(vec);
-            }
-        }
-    }
-}
-
 void uRigidBodyExt::setListener(nPhysics::Listener::Collision* pListener) {
     if (mRigidBodyResource == nullptr) {
         return;
@@ -174,11 +178,7 @@ void uRigidBodyExt::setListener(nPhysics::Listener::Collision* pListener) {
     } while (i < mRigidBodyResource->mHeader.NumRigidBody);
 }
 
-inline uRigidBodyExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uRigidBodyExt::MyDTI uRigidBodyExt::DTI("uRigidBodyExt", &::uRigidBody::DTI, 472ul, 0u, 0u);
-
-MtObject* uRigidBodyExt::MyDTI::newInstance() const {
-    return new (16u) uRigidBodyExt;
+const MtDTI& uRigidBodyExt::getDTI() const {
+    return uRigidBodyExt::DTI;
 }
 

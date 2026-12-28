@@ -10,35 +10,19 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cZoneCategoryCheckState::getDTI() const {
-    return cZoneCategoryCheckState::DTI;
+MtObject* cZoneCategoryStatusBase::MyDTI::newInstance() const {
+    return new (16u) cZoneCategoryStatusBase;
 }
 
-cZoneCategoryCheckState::~cZoneCategoryCheckState() {
-}
-
-u32 cZoneCategoryCheckState::getCheckState() const {
-    return mStateBit;
-}
-
-void cZoneCategoryCheckState::createProperty(MtPropertyList& s) {
-    this->cZoneContents::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mStateBit", &mStateBit, 0u, 0u);
+MtObject* cZoneCategoryStatus::MyDTI::newInstance() const {
+    return new (16u) cZoneCategoryStatus;
 }
 
 MtObject* cZoneCategoryCheckState::MyDTI::newInstance() const {
     return new (16u) cZoneCategoryCheckState;
 }
 
-const MtDTI& cZoneCategoryStatus::getDTI() const {
-    return cZoneCategoryStatus::DTI;
-}
-
 cZoneCategoryStatus::~cZoneCategoryStatus() {
-}
-
-u32 cZoneCategoryStatus::getChangeStatus() const {
-    return 4101;
 }
 
 void cZoneCategoryStatus::createProperty(MtPropertyList& s) {
@@ -46,16 +30,32 @@ void cZoneCategoryStatus::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mChangeStatus", &mChangeStatus, 0u, 0u);
 }
 
-MtObject* cZoneCategoryStatus::MyDTI::newInstance() const {
-    return new (16u) cZoneCategoryStatus;
+u32 cZoneCategoryStatus::getChangeStatus() const {
+    return 4101;
+}
+
+cZoneCategoryCheckState::~cZoneCategoryCheckState() {
+}
+
+void cZoneCategoryCheckState::createProperty(MtPropertyList& s) {
+    this->cZoneContents::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mStateBit", &mStateBit, 0u, 0u);
+}
+
+u32 cZoneCategoryCheckState::getCheckState() const {
+    return mStateBit;
+}
+
+const MtDTI& cZoneCategoryStatus::getDTI() const {
+    return cZoneCategoryStatus::DTI;
+}
+
+const MtDTI& cZoneCategoryCheckState::getDTI() const {
+    return cZoneCategoryCheckState::DTI;
 }
 
 const MtDTI& cZoneCategoryStatusBase::getDTI() const {
     return cZoneCategoryStatusBase::DTI;
-}
-
-MtObject* cZoneCategoryStatusBase::MyDTI::newInstance() const {
-    return new (16u) cZoneCategoryStatusBase;
 }
 
 inline cZoneCategoryStatusBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

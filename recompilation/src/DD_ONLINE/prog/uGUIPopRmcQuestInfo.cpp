@@ -32,8 +32,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopRmcQuestInfo::getDTI() const {
-    return uGUIPopRmcQuestInfo::DTI;
+inline uGUIPopRmcQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopRmcQuestInfo::MyDTI uGUIPopRmcQuestInfo::DTI("uGUIPopRmcQuestInfo", &::uGUIBase::DTI, 4704ul, 0u, 0u);
+
+MtObject* uGUIPopRmcQuestInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPopRmcQuestInfo;
 }
 
 void* uGUIPopRmcQuestInfo::operator new(size_t sz, u32 align) {
@@ -73,9 +77,51 @@ bool uGUIPopRmcQuestInfo::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIPopRmcQuestInfo::setup() {
-    DDON_STUB("uGUIPopRmcQuestInfo::setup")
-    /* stub */
+void uGUIPopRmcQuestInfo::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(10), true);
+    setPlay(true);
+    applyCast<cGUIInstNull*, cGUIInstance*>(mpInstNull, getInstance(3, false));
+    setInstNull(mpInstNull, true);
+    cGUIUtility::setVisible(mpInstNull, false);
+    mVar.mBaseSize = getVariableInitParamS32FromId(5);
+    mVar.mOneLineOffset = getVariableInitParamS32FromId(6);
+    mVar.mChargeSize = getVariableInitParamS32FromId(7);
+    setObjectMessageFromId(272, 11, getMsg(44), 0, false);
+    for (u32 i = 0; i < 6; i++) {
+        uGUIPopRmcQuestInfo::stBonusItem& bonus = mMain.mItem[i];
+        if (i == 0) {
+            applyCast<cGUIInstNull*, cGUIInstance*>(bonus.mpInstNull, getInstance(309, false));
+            applyCast<cGUIInstAnimation*, cGUIInstance*>(bonus.mpInstAnim, getInstance(304, false));
+            bonus.mCharge.setup(this, getInstance(312, false), 0);
+        } else {
+            applyCast<cGUIInstNull*, cGUIInstance*>(bonus.mpInstNull, ManageDuplicateAuto(mMain.mItem[0].mpInstNull));
+            if (bonus.mpInstNull != nullptr) {
+                setInstanceExecuteTree(bonus.mpInstNull, true);
+                applyCast<cGUIInstAnimation*, cGUIInstance*>(bonus.mpInstAnim, bonus.mpInstNull->getDuplicateInstanceFromId(304));
+                bonus.mCharge.setup(this, bonus.mpInstNull->getDuplicateInstanceFromId(312), 0);
+            }
+        }
+        applyCast<cGUIObjMessage*, cGUIObject*>(bonus.mpObjMsgBonus, getObjectFromId(bonus.mpInstAnim, 4));
+        applyCast<cGUIObjMessage*, cGUIObject*>(bonus.mpObjMsgExp, getObjectFromId(bonus.mpInstAnim, 7));
+        applyCast<cGUIObjPolygon*, cGUIObject*>(bonus.mpObjPolyLine, getObjectFromId(bonus.mpInstAnim, 2));
+        bonus.mCharge.setSizeWFix(static_cast<f32>(mVar.mChargeSize));
+    }
+    mMain.mLineBasePos = cGUIUtility::getPosY(mMain.mItem[0].mpObjPolyLine);
+    cGUIObjPolygon* pObjPolyMask;
+    applyCast<cGUIObjPolygon*, cGUIObject*>(pObjPolyMask, getObjectFromId(307, 3));
+    mMain.mHeightMax = static_cast<s32>(cGUIUtility::getSize(pObjPolyMask).y);
+    setNextFunc<uGUIPopRmcQuestInfo>(&uGUIPopRmcQuestInfo::updateInit);
+}
+
+void uGUIPopRmcQuestInfo::updateInit() {
+    if (mIsRequest) {
+        setScheduleId(mData.getScheduleId(), mQuestType);
+    }
+    mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIPopRmcQuestInfo::updateWait);
 }
 
 void uGUIPopRmcQuestInfo::kill() {
@@ -182,13 +228,6 @@ void uGUIPopRmcQuestInfo::setScheduleId(nQuest::SCHEDULE_ID schedule_id, nQuest:
     setupItem();
 }
 
-void uGUIPopRmcQuestInfo::updateInit() {
-    if (mIsRequest) {
-        setScheduleId(mData.getScheduleId(), mQuestType);
-    }
-    mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIPopRmcQuestInfo::updateWait);
-}
-
 void uGUIPopRmcQuestInfo::updateWait() {
     if (mMain.mIsChangePage) {
         mMain.mTimer = mMain.mTimer - mDeltaTime;
@@ -209,14 +248,71 @@ void uGUIPopRmcQuestInfo::updateWait() {
     }
 }
 
-__attribute__((weak)) void uGUIPopRmcQuestInfo::setupItem() {
-    DDON_STUB("uGUIPopRmcQuestInfo::setupItem")
-    /* stub */
+void uGUIPopRmcQuestInfo::setupItem() {
+    cGUIUtility::setVisible(mpInstNull, true);
+    for (u32 i = 0; i < stMain::item_num; i++) {
+        stBonusItem& bonus = mMain.mItem[i];
+        cGUIUtility::setVisible(bonus.mpInstNull, false);
+        setObjectMessage(bonus.mpObjMsgBonus, "", 0, false);
+        setObjectMessage(bonus.mpObjMsgExp, "", 0, false);
+        bonus.mCharge.deleteData();
+        bonus.mCharge.setVisible(false);
+        cGUIUtility::setVisible(bonus.mpObjPolyLine, true);
+    }
+    mMain.mHeight = 0;
+    mMain.mTimer = 0.0f;
+    bool isContinue = true;
+    for (u32 i = 0; i < stMain::item_num && mMain.mCurrent < mMain.mTotalNum; i++, mMain.mCurrent++) {
+        stBonusItem& bonus = mMain.mItem[i];
+        switch (mMain.mType[mMain.mCurrent]) {
+        case TYPE_UNKNOWN: isContinue = setupUnknown(bonus); break;
+        case TYPE_REPEAT: isContinue = setupRepeat(bonus); break;
+        case TYPE_AREA: isContinue = setupArea(bonus); break;
+        case TYPE_PARTY: isContinue = setupParty(bonus); break;
+        case TYPE_RAID: isContinue = setupRaid(bonus); break;
+        case TYPE_DAILY: isContinue = setupDaily(bonus); break;
+        case TYPE_OPTION_COURSE: isContinue = setupOptionCourse(bonus); break;
+        case TYPE_PROGRESS_BONUS: isContinue = setupProgressBonus(bonus); break;
+        default: isContinue = false; break;
+        }
+        if (!isContinue) {
+            break;
+        }
+    }
+    if (mMain.mCurrent >= mMain.mTotalNum) {
+        mMain.mCurrent = 0;
+        if (mMain.mIsChangePage) {
+            mMain.mTimer = stMain::disp_frame;
+        }
+    } else {
+        mMain.mIsChangePage = true;
+        mMain.mTimer = stMain::disp_frame;
+    }
 }
 
-__attribute__((weak)) bool uGUIPopRmcQuestInfo::setupUnknown(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
-    DDON_STUB("uGUIPopRmcQuestInfo::setupUnknown")
-    return {};
+bool uGUIPopRmcQuestInfo::setupUnknown(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
+    if (mData.getClearNum() != 0) {
+        setObjectMessage(bonus.mpObjMsgBonus, getMsg(96), 0, false);
+    } else {
+        setObjectMessage(bonus.mpObjMsgBonus, getMsg(52), 0, false);
+    }
+    if (mData.getDiscoverRewardItemId() != 0) {
+        MtString str;
+        cGUIUtility::makeItemName(str, mData.getDiscoverRewardItemId(), 0);
+        setObjectMessage(bonus.mpObjMsgExp, str.ptr(), 0, false);
+    } else if (mData.getDiscoverBonusGold() != 0) {
+        setMsgAnalyzerWork(0, static_cast<s32>(mData.getDiscoverBonusGold()));
+        setObjectMessage(bonus.mpObjMsgExp, "<VAL GOLD>", 0, false);
+    } else if (mData.getDiscoverBonusRim() != 0) {
+        setMsgAnalyzerWork(0, static_cast<s32>(mData.getDiscoverBonusRim()));
+        setObjectMessage(bonus.mpObjMsgExp, "<VAL RIM>", 0, false);
+    } else if (mData.getDiscoverBonusExp() != 0) {
+        setMsgAnalyzerWork(0, static_cast<s32>(mData.getDiscoverBonusExp()));
+        setObjectMessage(bonus.mpObjMsgExp, "<VAL XP>", 0, false);
+    } else {
+        setObjectMessage(bonus.mpObjMsgExp, getMsg(92), 0, false);
+    }
+    return setupBonusPos(bonus);
 }
 
 bool uGUIPopRmcQuestInfo::setupArea(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
@@ -255,9 +351,23 @@ bool uGUIPopRmcQuestInfo::setupParty(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
     }
 }
 
-__attribute__((weak)) bool uGUIPopRmcQuestInfo::setupRaid(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
-    DDON_STUB("uGUIPopRmcQuestInfo::setupRaid")
-    return {};
+bool uGUIPopRmcQuestInfo::setupRaid(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
+    const nQuest::cCycleContentsSituationInfo* pQuestInfo = sQuestManagerExt::getInstance()->getCycleContentsSituationData(mData.getScheduleId());
+    if (pQuestInfo != nullptr) {
+        u32 ratio = pQuestInfo->getMaxClearTimeBonusRatio();
+        setObjectMessage(bonus.mpObjMsgBonus, getMsg(97), 0, false);
+        MtStringEx<32> str;
+        if (ratio == 0) {
+            str.format("%.1f", 0.0f);
+        } else if (ratio % 10 != 0) {
+            str.format("%.2f", ratio / 100.0f);
+        } else {
+            str.format("%.1f", ratio / 100.0f);
+        }
+        setMsgAnalyzerWork(0, str);
+        setObjectMessage(bonus.mpObjMsgExp, getMsg(98), 0, false);
+    }
+    return setupBonusPos(bonus);
 }
 
 bool uGUIPopRmcQuestInfo::setupOptionCourse(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
@@ -309,11 +419,7 @@ bool uGUIPopRmcQuestInfo::setupBonusPos(uGUIPopRmcQuestInfo::stBonusItem& bonus)
     return false;
 }
 
-inline uGUIPopRmcQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPopRmcQuestInfo::MyDTI uGUIPopRmcQuestInfo::DTI("uGUIPopRmcQuestInfo", &::uGUIBase::DTI, 4704ul, 0u, 0u);
-
-MtObject* uGUIPopRmcQuestInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIPopRmcQuestInfo;
+const MtDTI& uGUIPopRmcQuestInfo::getDTI() const {
+    return uGUIPopRmcQuestInfo::DTI;
 }
 

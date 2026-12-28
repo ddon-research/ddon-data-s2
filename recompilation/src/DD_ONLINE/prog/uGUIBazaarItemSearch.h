@@ -549,6 +549,39 @@ inline uGUIBazaarItemSearch::cSearchItemData::cSearchItemData() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUIPopDetail01.h"
+
+inline void uGUIBazaarItemSearch::clearItem(u32 index, sBazaarManager::cBazaarItemListData* pListData) {
+    if (pListData->getItemParam() == nullptr) {
+        return;
+    }
+    setInstanceVisibleTree(mItemData[index].mpInstItemData, false);
+    mItemData[index].mItemIcon.setVisible(false);
+}
+
+inline u32 uGUIBazaarItemSearch::createItemList() {
+    sBazaarManager::cBazaarItemListCtrl* pCtrl = sBazaarManager::getInstance()->getBazaarItemListCtrl();
+    u32 listNum = pCtrl->getListNum();
+    if (listNum > ITEM_LIST_NUM) { listNum = ITEM_LIST_NUM; }
+    for (u32 i = 0; i < listNum; i++) {
+        sBazaarManager::cBazaarItemListData* pListData = pCtrl->mItemList.at(i);
+        setItem(i, pListData);
+    }
+    return pCtrl->getListNum();
+}
+
+inline MT_CTSTR uGUIBazaarItemSearch::getMsg(u32 index) {
+    // unproven
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline bool uGUIBazaarItemSearch::isCancel() const {
+    return mIsCancel;
+}
+
+inline bool uGUIBazaarItemSearch::isDecide() const {
+    return mIsDecide;
+}
 
 inline void uGUIBazaarItemSearch::referenceFocusAllOff() {
     mCateBigPullDown.setFocus(false);
@@ -557,6 +590,49 @@ inline void uGUIBazaarItemSearch::referenceFocusAllOff() {
     mCateSearchBtn.setFocus(false);
     mFreeSearchBtn.setFocus(false);
     mTextBox.setFocus(false);
+}
+
+inline void uGUIBazaarItemSearch::resetItemListNum(s32 listNum, s32 pos) {
+    if (mpItemListCtrl == nullptr || listNum > ITEM_LIST_NUM) {
+        return;
+    }
+    mpItemListCtrl->clearMouseTouchList();
+    mpItemListCtrl->resetItemNum(listNum, nullptr, pos);
+    for (s32 i = 0; i < listNum; i++) {
+        cGUIObjPolygon* const obj_mouse_over = mItemData[i].mpObjMouseOver;
+        cGUIUtility::AdjustMouseCollisionSize(obj_mouse_over, mItemSelCursor.getDistY());
+        mpItemListCtrl->addMouseTouchList(mItemData[i].mpInstAnimMsgList, obj_mouse_over, i, nullptr, 1, 1, -1);
+    }
+}
+
+inline void uGUIBazaarItemSearch::setItemDetail() {
+    if (mpItemDetail && mpItemListCtrl && mpPageCtrl) {
+        sBazaarManager::cBazaarItemListCtrl* pCtrl = sBazaarManager::getInstance()->getBazaarItemListCtrl();
+        u32 listNo = mpPageCtrl->getCurrentPos() * ITEM_LIST_NUM + mpItemListCtrl->getDetailPos();
+        if (pCtrl->getListNum() > listNo) {
+            sBazaarManager::cBazaarItemListData* pListData = pCtrl->mItemList.at(listNo);
+            mpItemDetail->setItemParam(nullptr, pListData->getItemParam(), nCharacterData::EQUIP_SLOT_TYPE_START);
+        }
+    }
+}
+
+inline void uGUIBazaarItemSearch::setSmallCateMessage() {
+    if (static_cast<u32>(mCateBigPullDown.getIdx()) < CATEGORY_BIG_TAG_NUM) {
+        u32 bigTag = mBigCategoryMenuList[mCateBigPullDown.getIdx()];
+        for (u32 i = 0; i < mCategoryList[bigTag].mData.length(); i++) {
+            cCategoryData* pData = mCategoryList[bigTag].mData.at(i);
+            mCateSmallPullDown.addMessage(pData->mStr.ptr(), true);
+        }
+        mCateSmallPullDown.setVisibleSize(mCategoryList[bigTag].mData.length());
+    }
+}
+
+inline MtAllocator* uGUIBazaarItemSearch::cCategoryData::getAllocator() {
+    return MtMemoryAllocator::getAllocator(uGUIBazaarItemSearch::cCategoryData::DTI);
+}
+
+inline void* uGUIBazaarItemSearch::cCategoryData::operator new(size_t sz, u32 align) {
+    return uGUIBazaarItemSearch::cCategoryData::getAllocator()->memAlloc(sz, align, uGUIBazaarItemSearch::cCategoryData::DTI.getID());
 }
 
 inline MtAllocator* uGUIBazaarItemSearch::getAllocator() {

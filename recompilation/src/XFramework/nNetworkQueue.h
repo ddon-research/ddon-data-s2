@@ -17,6 +17,7 @@ class MtPropertyList;
 class MtStream;
 namespace nNetwork { class Callback; }
 namespace nNetwork { class ProtocolStandard; }
+namespace nNetwork { class Transport; }
 
 // Declarations
 namespace nNetwork { class BlockBuffer; }
@@ -37,6 +38,7 @@ namespace nNetwork {
     {
         friend class nNetwork::BlockQueue;
         friend class nNetwork::ProtocolStandard;
+        friend class nNetwork::Transport;
     public:
         class MyDTI;
     public:
@@ -148,6 +150,7 @@ namespace nNetwork {
     class BlockQueue : public nNetwork::BlockBuffer
     {
         friend class nNetwork::Callback;
+        friend class nNetwork::Transport;
     public:
         class MyDTI;
     public:

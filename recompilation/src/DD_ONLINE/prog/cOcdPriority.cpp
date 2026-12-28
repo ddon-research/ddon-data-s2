@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdPriorityParam::getDTI() const {
-    return cOcdPriorityParam::DTI;
+inline cOcdPriorityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOcdPriorityParam::MyDTI cOcdPriorityParam::DTI("cOcdPriorityParam", &::MtObject::DTI, 104ul, 0u, 0u);
+
+MtObject* cOcdPriorityParam::MyDTI::newInstance() const {
+    return new (16u) cOcdPriorityParam;
 }
 
 void* cOcdPriorityParam::operator new[](size_t sz, u32 align) {
@@ -106,15 +110,6 @@ cOcdPriorityParam::cOcdPriorityParam() {
     mIsAnnihilateGoodOcd[7] = false;
 }
 
-void cOcdPriorityParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "異常名称", &mOcdUID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "重ね掛け有無", &mIsMultiApply, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "重ね掛け回数制限有り", &mIsMultiNumLimit, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "重ね掛け可能回数", &mMultiApplyNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "クラス優先", &mOcdClass, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ランク優先", &mOcdLank, 0u, 0u);
-}
-
 bool cOcdPriorityParam::isAnnihilateOcd(u32 OcdUID) const {
     switch ((OcdUID >> 12) & 15u) {
         case 0:
@@ -144,11 +139,16 @@ bool cOcdPriorityParam::isAnnihilateOcd(u32 OcdUID) const {
     }
 }
 
-inline cOcdPriorityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cOcdPriorityParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "異常名称", &mOcdUID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "重ね掛け有無", &mIsMultiApply, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "重ね掛け回数制限有り", &mIsMultiNumLimit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "重ね掛け可能回数", &mMultiApplyNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "クラス優先", &mOcdClass, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ランク優先", &mOcdLank, 0u, 0u);
+}
 
-cOcdPriorityParam::MyDTI cOcdPriorityParam::DTI("cOcdPriorityParam", &::MtObject::DTI, 104ul, 0u, 0u);
-
-MtObject* cOcdPriorityParam::MyDTI::newInstance() const {
-    return new (16u) cOcdPriorityParam;
+const MtDTI& cOcdPriorityParam::getDTI() const {
+    return cOcdPriorityParam::DTI;
 }
 

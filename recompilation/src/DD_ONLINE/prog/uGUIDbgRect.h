@@ -102,6 +102,25 @@ inline void* uGUIDbgRect::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rArchiveListArray.h"
+
+#include <string.h>
+inline MtAllocator* uGUIDbgRect::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIDbgRect::DTI);
+}
+
+inline void* uGUIDbgRect::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIDbgRect::DTI.::MtDTI::getID());
+}
+
+inline uGUIDbgRect::uGUIDbgRect() : uGUIBase(0, false) {
+    mpGUIRes = nullptr;
+    mpINST_Null = nullptr;
+    memset(mRectInfo, 0, sizeof(mRectInfo));
+    mUpdate = true;
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIDbgRect"), 0, false);
+}
 
 inline void uGUIDbgRect::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIDbgRect::DTI)->memFree(p_addr);

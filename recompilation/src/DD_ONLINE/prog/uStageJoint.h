@@ -353,8 +353,36 @@ inline uScheduler* uStageJointMdl::getLightSdl() const {
 #include "../../XFramework/cZoneLayout.h"
 #include "sArchiveManager.h"
 #include "sContextManager.h"
+#include "sOmManager.h"
 #include "sPlayerManager.h"
 #include "uPlayer.h"
+
+inline void uStageJointCtrl::calcEnableSplitAreaRange(s32 areaX, s32 areaZ, s32& xmin, s32& xmax, s32& zmin, s32& zmax) const {
+    s32 numX = 3;
+    s32 numZ = 3;
+    xmax = areaX + numX / 2;
+    if (xmax >= mSplitData.mSplitNumX) {
+        xmax = mSplitData.mSplitNumX - 1;
+    }
+    xmin = 0;
+    if (areaX > 0) {
+        xmin = areaX - numX / 2;
+    } else {
+        xmin = 0;
+    }
+    zmax = areaZ + numZ / 2;
+    if (zmax >= mSplitData.mSplitNumZ) {
+        zmax = mSplitData.mSplitNumZ - 1;
+    }
+    zmin = areaZ - numZ / 2;
+    if (zmin < 0) {
+        zmin = 0;
+    }
+}
+
+inline rStageJoint* uStageJointCtrl::getJointArea() const {
+    return mpJointArea;
+}
 
 inline MtVector3 uStageJointCtrl::getMyPlayerPos() {
     MtVector3 pos = MtVector3::Zero;
@@ -370,8 +398,50 @@ inline MtVector3 uStageJointCtrl::getMyPlayerPos() {
     return pos;
 }
 
+inline bool uStageJointCtrl::isBlockArcLoadOk(s32 x, s32 z) {
+    for (u32 i = 0; i < mSplitArcAry.length(); i++) {
+        cSplitArc* pSplitArc = mSplitArcAry[i];
+        if (pSplitArc != nullptr && pSplitArc->getX() == x && pSplitArc->getZ() == z) {
+            if (pSplitArc->mArcTicket == sArchiveManager::INVALID_TICKET) {
+                return true;
+            }
+            return sArchiveManager::getInstance()->isTicketLoadFinish(pSplitArc->mArcTicket);
+        }
+    }
+    return false;
+}
+
+inline void uStageJointCtrl::setLotResource() {
+    for (u32 i = 0; i < mSplitLotAry.length(); i++) {
+        cSplitLot* pSplitLot = mSplitLotAry[i];
+        if (pSplitLot != nullptr) {
+            pSplitLot->setLotResource();
+        }
+    }
+}
+
+inline void uStageJointCtrl::updateStageMdl(bool isBlocking, bool update) {
+    if (mNowX >= 0 && mNowZ >= 0) {
+        MtStlVector<s32, MtStlAllocator<int> > areasAfterUpdate = getJointAreaList(mNowX, mNowZ);
+        removeJointMdlsOutsideLoadedArea(areasAfterUpdate);
+        addJointMdlsInsideLoadedArea(areasAfterUpdate, isBlocking);
+    }
+}
+
 inline MtAllocator* uStageJointMdl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uStageJointMdl::DTI);
+}
+
+inline s32 uStageJointMdl::getAreaNo() const {
+    return mAreaNo;
+}
+
+inline sCollision::SBC_HANDLE uStageJointMdl::getSbcHandleEff(u32 idx) {
+    return mEffSbcHandle[idx];
+}
+
+inline sCollision::SBC_HANDLE uStageJointMdl::getSbcHandleScr(u32 idx) {
+    return mScrSbcHandle[idx];
 }
 
 inline uSoundOcclusion* uStageJointMdl::getSoundOcclusion() {
@@ -428,12 +498,26 @@ inline void* uStageJointMdl::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uStageJointMdl::DTI.getID());
 }
 
+inline void uStageJointMdl::releaseInstancing() {
+    for (u32 i = 0; i < mOmCtrl.length(); i++) {
+        sOmManager::getInstance()->releaseTreeInsCtrl(mOmCtrl[i]);
+    }
+    mOmCtrl.erase();
+}
+
 inline void uStageJointMdl::setSbcStatus(u32 st) {
     mSbcStatus = st;
 }
 
 inline uStageJointMdl::uStageJointMdl() {
     initializeVariables();
+}
+
+inline uStageJointMdl::uStageJointMdl(uStageJointCtrl* parent, s32 areaNo, const rStageJoint::Info* areaInfo) {
+    initializeVariables();
+    mpParent = parent;
+    mAreaNo = areaNo;
+    mpInfo = areaInfo;
 }
 
 inline MtAllocator* uStageJointCtrl::getAllocator() {

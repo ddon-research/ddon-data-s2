@@ -291,6 +291,10 @@ inline void rLayout::SetInfo::setSplitZ(u32 z) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline const nLayout::stLayoutID& rLayout::getLayoutID() const {
+    return mLayoutID;
+}
+
 inline void* rLayout::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rLayout::DTI)->memAlloc(sz, align, ::rLayout::DTI.::MtDTI::getID());
 }

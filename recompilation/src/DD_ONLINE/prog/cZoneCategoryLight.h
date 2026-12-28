@@ -191,6 +191,22 @@ inline void* cZoneCategoryLight::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cDayNightColorFogParam* cZoneCategoryDayNightColorFog::getDayParam() {
+    return &mDayParam;
+}
+
+inline cDayNightColorFogParam* cZoneCategoryDayNightColorFog::getNightParam() {
+    return &mNightParam;
+}
+
+inline cDayNightLightParam* cZoneCategoryDayNightHemiSphere::getDayParam() {
+    return &mDayParam;
+}
+
+inline cDayNightLightParam* cZoneCategoryDayNightHemiSphere::getNightParam() {
+    return &mNightParam;
+}
+
 inline void cZoneCategoryDayNightColorFog::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cZoneCategoryDayNightColorFog::DTI)->memFree(p_addr);
 }

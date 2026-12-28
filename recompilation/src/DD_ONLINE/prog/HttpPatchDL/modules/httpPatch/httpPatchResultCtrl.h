@@ -237,6 +237,7 @@ namespace via {
         namespace http_patch {
             class ExeVersionResult : public via::module::http_patch::ResultBase
             {
+                friend class via::module::http_patch::HttpPatchManager;
             public:
                 ExeVersionResult();
                 virtual ~ExeVersionResult();
@@ -308,6 +309,14 @@ inline via::module::http_patch::VersionResult::~VersionResult() {
 }
 
 #include <string.h>
+inline void via::module::http_patch::ExeVersionResult::setDefineVersionGameApp(u32 version) {
+    mDefineVersionGameApp = version;
+}
+
+inline void via::module::http_patch::ExeVersionResult::setDefineVersionLauncher(u32 version) {
+    mDefineVersionLauncher = version;
+}
+
 inline via::module::http_patch::ResultBase::ResultBase(MT_CTSTR name) {
     mPhase = Phase_None;
     mResult = Result_None;
@@ -340,6 +349,11 @@ inline void via::module::http_patch::ResultBase::setDLRetryParams(s32 Prm_LSR, s
     clearDLRetryStatus();
 }
 
+inline void via::module::http_patch::ResultBase::setFailedCount(s64 num) {
+    // unproven
+    mFailedCount = num;
+}
+
 inline void via::module::http_patch::ResultBase::setFilePath(MT_CHAR* src, via::module::http_patch::ResultBase::RBPathData* dst) {
     dst->toName = 0;
     if (src == nullptr) {
@@ -357,6 +371,11 @@ inline void via::module::http_patch::ResultBase::setFilePath(MT_CHAR* src, via::
         }
     }
     dst->fnPath[i] = '\0';
+}
+
+inline void via::module::http_patch::ResultBase::setPhase(via::module::http_patch::Phase phase) {
+    // unproven
+    mPhase = phase;
 }
 
 inline void via::module::http_patch::ResultBase::endTotalPerfCounter() {

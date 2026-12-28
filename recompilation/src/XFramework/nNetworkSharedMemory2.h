@@ -418,8 +418,29 @@ inline MtAllocator* nNetwork::nSharedMemory2::CConsistentHash::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::nSharedMemory2::CConsistentHash::DTI);
 }
 
+inline void nNetwork::nSharedMemory2::CConsistentHash::init(u32 replica_num) {
+    // unproven
+    if (mInit) {
+        return;
+    }
+    mNumberOfReplicas = replica_num;
+    mCircle.setAutoSort(true);
+    mInit = true;
+}
+
 inline s32 nNetwork::nSharedMemory2::CNode::getMemberId() {
     return mMemberId;
+}
+
+inline nNetwork::nSharedMemory2::CProtocol::CProtocol(nNetwork::nSharedMemory2::Object* parent) {
+    // unproven
+    mpParent = parent;
+    mInit = false;
+}
+
+inline s32 nNetwork::nSharedMemory2::CRecord::getLock() {
+    // unproven
+    return mLock;
 }
 
 inline MT_CTSTR nNetwork::nSharedMemory2::CRecord::getName() {
@@ -432,6 +453,16 @@ inline nNetwork::nSharedMemory2::CNode* nNetwork::nSharedMemory2::CRecord::getNo
 
 inline bool nNetwork::nSharedMemory2::CRecord::getReliable() {
     return mReliable;
+}
+
+inline void nNetwork::nSharedMemory2::CRecord::setLock(s32 lock) {
+    // unproven
+    mLock = lock;
+}
+
+inline void nNetwork::nSharedMemory2::CSessionListener::setParent(nNetwork::nSharedMemory2::Object* parent) {
+    // unproven
+    mpParent = parent;
 }
 
 inline void nNetwork::nSharedMemory2::CConsistentHash::operator delete(void* p_addr) {

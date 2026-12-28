@@ -63,3 +63,16 @@ public:
 inline void* MtCollisionMpr::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "MtMemoryAllocator.h"
+
+inline MtCollisionMpr::MtCollisionMpr(f32 MprEpsilon, u32 MprLoopMax) {
+    mEpsilon = MprEpsilon;
+    mIterator = MprLoopMax;
+}
+
+inline MtAllocator* MtCollisionMpr::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::MtCollisionMpr::DTI);
+}

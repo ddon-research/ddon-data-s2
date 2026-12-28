@@ -106,6 +106,7 @@ class sTalkManager : public cSystem
     friend class cTalkStateStampBonus;
     friend class cpOmHakuryuu;
     friend class cpPartnerPawn;
+    friend class cpTalk;
     friend class cpTalkPartnerPawn;
     friend class cpTalkPawn;
     friend class sControlManager;
@@ -402,6 +403,10 @@ inline sTalkManager::cTellQueueNode::cTellQueueNode() {
 #include "uDDOModel.h"
 #include "uPlayer.h"
 
+inline nQuest::QUEST_ID sTalkManager::getEventQstNo() const {
+    return mEventQstNo;
+}
+
 inline bool sTalkManager::isNormalMsgInterrupt() {
     if (!isTalkNow()) {
         return false;
@@ -487,6 +492,7 @@ inline void sTalkManager::resetDispPage() {
 }
 
 inline void sTalkManager::setRno(u8 r0) {
+    // unproven
     mRno0 = r0;
 }
 

@@ -83,6 +83,36 @@ inline const cEmLvUpParam* cpEmLvUpCtrl::getLvUpParam() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rEmLvUpParam.h"
+
+inline void cpEmLvUpCtrl::weightCopy(cEmLvUpParam* pOutPutParam, f32 upperWeight, const cEmLvUpParam* pUpperParam, const cEmLvUpParam* pLowerParam) {
+    if (pOutPutParam == nullptr || pUpperParam == nullptr || pLowerParam == nullptr) {
+        return;
+    }
+    if (upperWeight < 0.0f || upperWeight > 1.0f) {
+        return;
+    }
+    f32 lowerWeight = 1.0f - upperWeight;
+    for (u32 i = 0; i < 10; ++i) {
+        pOutPutParam->mHp_Cor[i] = pUpperParam->mHp_Cor[i] * upperWeight + pLowerParam->mHp_Cor[i] * lowerWeight;
+        pOutPutParam->mShP_Cor[i] = pUpperParam->mShP_Cor[i] * upperWeight + pLowerParam->mShP_Cor[i] * lowerWeight;
+        pOutPutParam->mBlP_Cor[i] = pUpperParam->mBlP_Cor[i] * upperWeight + pLowerParam->mBlP_Cor[i] * lowerWeight;
+    }
+    pOutPutParam->mOcd_Cor = pUpperParam->mOcd_Cor * upperWeight + pLowerParam->mOcd_Cor * lowerWeight;
+    pOutPutParam->mAttackWepPhys_Cor = pUpperParam->mAttackWepPhys_Cor * upperWeight + pLowerParam->mAttackWepPhys_Cor * lowerWeight;
+    pOutPutParam->mAttackWepMagic_Cor = pUpperParam->mAttackWepMagic_Cor * upperWeight + pLowerParam->mAttackWepMagic_Cor * lowerWeight;
+    pOutPutParam->mDefenceWepPhys_Cor = pUpperParam->mDefenceWepPhys_Cor * upperWeight + pLowerParam->mDefenceWepPhys_Cor * lowerWeight;
+    pOutPutParam->mDefenceWepMagic_Cor = pUpperParam->mDefenceWepMagic_Cor * upperWeight + pLowerParam->mDefenceWepMagic_Cor * lowerWeight;
+    pOutPutParam->mAttackBasePhys_Cor = pUpperParam->mAttackBasePhys_Cor * upperWeight + pLowerParam->mAttackBasePhys_Cor * lowerWeight;
+    pOutPutParam->mAttackBaseMagic_Cor = pUpperParam->mAttackBaseMagic_Cor * upperWeight + pLowerParam->mAttackBaseMagic_Cor * lowerWeight;
+    pOutPutParam->mDefenceBasePhys_Cor = pUpperParam->mDefenceBasePhys_Cor * upperWeight + pLowerParam->mDefenceBasePhys_Cor * lowerWeight;
+    pOutPutParam->mDefenceBaseMagic_Cor = pUpperParam->mDefenceBaseMagic_Cor * upperWeight + pLowerParam->mDefenceBaseMagic_Cor * lowerWeight;
+    pOutPutParam->mPower_Cor = pUpperParam->mPower_Cor * upperWeight + pLowerParam->mPower_Cor * lowerWeight;
+    pOutPutParam->mGuardDefBase_Cor = pUpperParam->mGuardDefBase_Cor * upperWeight + pLowerParam->mGuardDefBase_Cor * lowerWeight;
+    pOutPutParam->mGuardDefWep_Cor = pUpperParam->mGuardDefWep_Cor * upperWeight + pLowerParam->mGuardDefWep_Cor * lowerWeight;
+    pOutPutParam->mDownP_Cor = pUpperParam->mDownP_Cor * upperWeight + pLowerParam->mDownP_Cor * lowerWeight;
+    pOutPutParam->mShakeP_Cor = pUpperParam->mShakeP_Cor * upperWeight + pLowerParam->mShakeP_Cor * lowerWeight;
+}
 
 inline MtAllocator* cpEmLvUpCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpEmLvUpCtrl::DTI);

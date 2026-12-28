@@ -130,11 +130,49 @@ inline void* cpBakeJoint::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rBakeJoint.h"
 
 inline void cpBakeJoint::bake() {
     if (mpResource != nullptr && mpModel != nullptr) {
         sBakingJointOrder::getInstance()->orderBakeQueue(mHandle, mpModel, sBakingJointOrder::ORDER_PRIORITY::NORMAL);
     }
+}
+
+inline bool cpBakeJoint::chkJointForEditDelete(u32 jntNo) {
+    bool ret = false;
+    if (mpModel != nullptr) {
+        if (mpModel->getJointFromNo(jntNo) == nullptr) {
+            return true;
+        }
+    }
+    if (mpResource != nullptr) {
+        cBakeJoint* pData = mpResource->getData(jntNo);
+        if (pData != nullptr) {
+            ret = pData->mBake;
+        }
+    }
+    return ret;
+}
+
+inline u32 cpBakeJoint::getCERefJntNo(u32 SrcJntNo) {
+    u32 RefJntNo = 255;
+    if (mpModel != nullptr) {
+        if (mpModel->getJointFromNo(SrcJntNo) == nullptr) {
+            return RefJntNo;
+        }
+    }
+    if (mpResource != nullptr) {
+        cBakeJoint* pData = mpResource->getData(SrcJntNo);
+        if (pData != nullptr) {
+            RefJntNo = pData->mRefJnt;
+        }
+    }
+    return RefJntNo;
+}
+
+inline void cpBakeJoint::writeBakedQuantPosAndOffset(f32& scale, MtVector4& offset) {
+    mQuantPosScale = scale;
+    mQuantPosOffset = offset;
 }
 
 inline void cpBakeJoint::operator delete(void* p_addr) {

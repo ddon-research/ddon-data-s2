@@ -16,8 +16,12 @@ inline void cZoneContents::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cZoneContents::DTI)->memFree(p_addr);
 }
 
-const MtDTI& cZoneContents::getDTI() const {
-    return cZoneContents::DTI;
+inline cZoneContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneContents::MyDTI cZoneContents::DTI("cZoneContents", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cZoneContents::MyDTI::newInstance() const {
+    return new (16u) cZoneContents;
 }
 
 cZoneContents::cZoneContents() {
@@ -32,6 +36,13 @@ cZoneContents::~cZoneContents() {
 
 void cZoneContents::createProperty(MtPropertyList& s) {
     createPropertyContentsBase(s);
+}
+
+void cZoneContents::createPropertyContentsBase(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 8193u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCategoryName", &mCategoryName, 8193u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Use", &mFlgUse, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Native", &mIsNativeData, 1u, 0u);
 }
 
 void cZoneContents::createPropertyForUI(MtPropertyList& s) {
@@ -50,13 +61,6 @@ bool cZoneContents::copyResource(cZoneContents* pContents) {
     mCategoryName = pContents->mCategoryName.ptr();
     mFlgUse = pContents->mFlgUse;
     return false;
-}
-
-void cZoneContents::createPropertyContentsBase(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 8193u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCategoryName", &mCategoryName, 8193u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Use", &mFlgUse, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Native", &mIsNativeData, 1u, 0u);
 }
 
 void cZoneContents::setCategoryName(MT_CTSTR CategoryName) {
@@ -91,11 +95,7 @@ void cZoneContents::copyMainFromGame(cZoneContents* pSourceContents) {
     mIsNativeData = false;
 }
 
-inline cZoneContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneContents::MyDTI cZoneContents::DTI("cZoneContents", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cZoneContents::MyDTI::newInstance() const {
-    return new (16u) cZoneContents;
+const MtDTI& cZoneContents::getDTI() const {
+    return cZoneContents::DTI;
 }
 

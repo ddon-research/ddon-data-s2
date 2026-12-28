@@ -177,6 +177,67 @@ inline sScenario* sScenario::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rScenario.h"
+
+inline void SCE_AH_LIST::add(cScenario* pSce) {
+    this->mArray.add(pSce);
+}
+
+inline bool SCE_AH_LIST::clear(cScenario* pSce) {
+    s32 find = mArray.find(pSce);
+    if (find >= 0) {
+        mArray[find] = nullptr;
+        return true;
+    }
+    return false;
+}
+
+inline MtAllocator* SCE_AH_LIST::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::SCE_AH_LIST::DTI);
+}
+
+inline void SCE_AH_LIST::insert(u32 no, cScenario* pSce) {
+    // unproven
+    if (no < mArray.mLength) {
+        if (mArray[no] != nullptr) {
+            delete mArray[no];
+            mArray[no] = nullptr;
+        }
+    } else {
+        mArray.resize(no + 1);
+    }
+    mArray[no] = pSce;
+}
+
+inline cScenario* sScenario::addData(cScenarioData* pCopySrc) {
+    SCENARIO_PRIO_ENUM prio = SCENARIO_PRIO_04_DEF;
+    SCENARIO_TASK_ENUM task = SCENARIO_TASK_SCE;
+    cScenarioParam* pParam = pCopySrc->getParam();
+    if (pParam != nullptr) {
+        prio = static_cast<SCENARIO_PRIO_ENUM>(pParam->mPriority);
+        task = static_cast<SCENARIO_TASK_ENUM>(pParam->mTaskType);
+    }
+    cScenario* pSce = create(prio);
+    if (pSce != nullptr) {
+        pSce->init(task);
+        pSce->copyData(pCopySrc);
+        pSce->setup();
+        return pSce;
+    }
+    return nullptr;
+}
+
+inline void sScenario::releaseAccess(cScenario* p) {
+    for (u32 i = 0; i < 4; i++) {
+        SCE_AH_LIST* pRes = mAccessList[i];
+        if (pRes != nullptr) {
+            if (pRes->clear(p)) {
+                break;
+            }
+        }
+    }
+}
 
 inline void* SCE_AH_LIST::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::SCE_AH_LIST::DTI)->memAlloc(sz, align, ::SCE_AH_LIST::DTI.::MtDTI::getID());

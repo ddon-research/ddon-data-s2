@@ -28,6 +28,7 @@
 #include "cpEffectStatusManager.h"
 #include "cpFsmItem.h"
 #include "cpHeadCtrl.h"
+#include "cpHmHeadCtrl.h"
 #include "cpInput.h"
 #include "cpMotionSe.h"
 #include "cpTalk.h"
@@ -49,6 +50,7 @@
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "../../XFramework/sCamera.h"
+#include "sCameraExt.h"
 #include "sChat.h"
 #include "sContextManager.h"
 #include "sEffectExt.h"
@@ -75,8 +77,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpPartnerPawn::getDTI() const {
-    return cpPartnerPawn::DTI;
+inline cpPartnerPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpPartnerPawn::MyDTI cpPartnerPawn::DTI("cpPartnerPawn", &::cpComponent::DTI, 288ul, 0u, 0u);
+
+MtObject* cpPartnerPawn::MyDTI::newInstance() const {
+    return new (16u) cpPartnerPawn;
 }
 
 void* cpPartnerPawn::operator new(size_t sz, u32 align) {
@@ -259,75 +265,50 @@ void cpPartnerPawn::move() {
     updateChangeEquip();
 }
 
-void cpPartnerPawn::reqTalkVoice() {
-    u32 voiceNo = 0;
-    if (!this->mIsVoiceEva) {
-        uStageMyRoom* pStage = nullptr;
-        if (sArea::getInstance()->getArea(2) != nullptr) {
-            pStage = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageMyRoom();
-        }
-        if (pStage == nullptr) {
-            return;
-        }
-    
-        u8 eva = pStage->getPawnEva();
-        if (eva != 0xff) {
-            this->mIsVoiceEva = true;
-            switch (eva) {
-            case 0:
-                voiceNo = 74;
-                break;
-            case 1:
-                voiceNo = 73;
-                break;
-            case 2:
-                voiceNo = 72;
-                break;
-            default:
-                break;
-            }
-        }
+void cpPartnerPawn::moveInit() {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
     }
-    
-    if (voiceNo == 0) {
-        voiceNo = MtRandom::getInstance().randomU32() % 5 + 67;
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return;
     }
-    this->reqPawnVoice(voiceNo, false);
-}
-
-__attribute__((weak)) void cpPartnerPawn::reqPawnVoice(u32 mes, bool isForce) {
-    DDON_STUB("cpPartnerPawn::reqPawnVoice")
-    /* stub */
-}
-
-u16 cpPartnerPawn::getGreetingMessage() {
-    if (mprPartnerPawnTalk == nullptr) {
-        return 0;
+    pNpc->setHeadCtrl(0);
+    pNpc->mpHmHeadCtrl->setActive(false);
+    pNpc->mpHeadCtrl->onFlag(cpHeadCtrl::FLAG_DISABLE_SEQUENCE);
+    pNpc->mpHeadCtrl->setAngleSpeedRate(1.0f);
+    pNpc->mpHeadCtrl->setPitchSpeedRate(1.0f);
+    if (mprMyRoomActParam != nullptr) {
+        mprMyRoomActParam->release();
+        mprMyRoomActParam = nullptr;
     }
-    u32 talkLv = sReward::getInstance()->getTalkReleaseLv();
-    u32 index = talkLv == 0 ? talkLv : talkLv - 1;
-    if (index < mprPartnerPawnTalk->mArrayNum) {
-        u16 mesNo = mprPartnerPawnTalk->getInfo(index)->getGreetingMessage();
-        return mesNo;
+    mprMyRoomActParam = static_cast<rMyRoomActParam*>(sArchiveManager::getInstance()->createRes("MyRoom", "RES_ID_MYROOMACT", 1, false));
+    if (mprMyRoomActParam != nullptr) {
+        mActNum = mprMyRoomActParam->getDataNum();
     }
-    return 0;
-}
-
-u16 cpPartnerPawn::getTalkMessage() {
-    if (mprPartnerPawnTalk == nullptr) {
-        return 0;
+    if (mprPartnerReactParam != nullptr) {
+        mprPartnerReactParam->release();
+        mprPartnerReactParam = nullptr;
     }
-    u32 t0 = sReward::getInstance()->getTalkReleaseLv();
-    u32 t1 = t0 == 0 ? t0 : t0 - 1u;
-    if (t1 < mprPartnerPawnTalk->mArrayNum) {
-        return mprPartnerPawnTalk->getInfo(t1)->getTalkMessage();
+    mprPartnerReactParam = static_cast<rPartnerReactParam*>(sArchiveManager::getInstance()->createRes("MyRoom", "RES_ID_PARTNERREACT", 1, false));
+    if (mprPartnerPawnTalk != nullptr) {
+        mprPartnerPawnTalk->release();
+        mprPartnerPawnTalk = nullptr;
     }
-    return 0;
-}
-
-__attribute__((weak)) void cpPartnerPawn::moveInit() {
-    DDON_STUB("cpPartnerPawn::moveInit")
-    /* stub */
+    mprPartnerPawnTalk = static_cast<rPartnerPawnTalk*>(sArchiveManager::getInstance()->createRes("MyRoom", "RES_ID_PARTNERPAWNTALK", 1, false));
+    if (mprEmoteGroup != nullptr) {
+        mprEmoteGroup->release();
+        mprEmoteGroup = nullptr;
+    }
+    mprEmoteGroup = static_cast<rEmoteGroup*>(sArchiveManager::getInstance()->createRes("MyRoom", "RES_ID_EMOTEGROUP", 1, false));
+    mpWaypoint = static_cast<cpWaypoint*>(pNpc->getRootComponent()->find(cpWaypoint::DTI, true, true));
+    mpActionRequest = static_cast<cpActionRequest*>(pNpc->getRootComponent()->find(cpActionRequest::DTI, true, true));
+    mpActionManager = static_cast<cpActionManager*>(pNpc->getRootComponent()->find(cpActionManager::DTI, true, true));
+    mNowAct = static_cast<u32>(-1);
+    mIsAvailableEdit = sReward::getInstance()->isAvailableRewardEdit();
+    mFreeWillTimer = sMain::getInstance()->getFps() * (MtRandom::instance.randomU32() % 20 + 20);
+    selectAction();
 }
 
 void cpPartnerPawn::moveMove() {
@@ -450,9 +431,43 @@ void cpPartnerPawn::moveMove() {
     }
 }
 
-__attribute__((weak)) void cpPartnerPawn::moveNpcMotion() {
-    DDON_STUB("cpPartnerPawn::moveNpcMotion")
-    /* stub */
+void cpPartnerPawn::moveNpcMotion() {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return;
+    }
+    if (mpActionRequest == nullptr) {
+        return;
+    }
+    switch (mRno1) {
+    case 0:
+        mRno0Bak = 2;
+        stopWaypoint();
+        mpActionRequest->requestArgAction(nHuman::ACT_SET_NPC_MOT_MY_ROOM, mNpcMotNo, mStartIdx, mHokan, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+        mRno1 = 1;
+        break;
+    case 1:
+        if (checkMotionCancel()) {
+            mIsCancel = true;
+            setNextMotion();
+        }
+        if (isMotionFinish()) {
+            cpFsmItem* pFsmItem = static_cast<cpFsmItem*>(pNpc->getRootComponent()->find(cpFsmItem::DTI, true, true));
+            if (pFsmItem != nullptr) {
+                pFsmItem->setItemMyRoom(0);
+            }
+            if (mIsCancel || mChgAct != 0) {
+                selectAction();
+            } else {
+                setRno0(8);
+            }
+        }
+        break;
+    }
 }
 
 void cpPartnerPawn::moveWarpIn() {
@@ -785,134 +800,138 @@ void cpPartnerPawn::moveReaction() {
     }
 }
 
-__attribute__((weak)) void cpPartnerPawn::moveFreeWill() {
-    DDON_STUB("cpPartnerPawn::moveFreeWill")
-    /* stub */
-}
-
-void cpPartnerPawn::moveWait() {
-    // Approximate from the ELF
-    if (getOwner() != nullptr) {
-        const MtDTI& t0 = getOwner()->getDTI();
-        MT_CTSTR v0_1 = uNpc::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        const MtDTI* v2_0;
-        for (;;) {
-            if (v0_1 == v0_0->mName) {
-                if (mRno1 == 2) {
-                    if (!checkReaction()) {
-                        if (checkMotionCancel()) {
-                            mIsCancel = true;
-                            mTimer = 0.0f;
-                        }
-                        lookPlayer(false);
-                        mTimer = mTimer - sMain::getInstance()->mDeltaTime;
-                        if (0.0f > mTimer) {
-                            mpActionRequest->mRequestActionReq = 0;
-                            selectAction();
-                        }
-                    }
-                    return;
-                } else {
-                    if (mRno1 == 1) {
-                        lookPlayer(false);
-                        mTimer = mTimer - sMain::getInstance()->mDeltaTime;
-                        if (0.0f > mTimer) {
-                            cpActionRequest* t1 = mpActionRequest;
-                            t1->mRequestActionReq = 386;
-                            t1->mIsArgument = true;
-                            t1->mFparam2 = 0.0f;
-                            t1->mFparam3 = 0.0f;
-                            t1->mFparam0 = 0.0f;
-                            t1->mFparam1 = 0.0f;
-                            t1->mUparam2 = 0;
-                            t1->mUparam3 = 0;
-                            t1->mUparam0 = 0;
-                            t1->mUparam1 = 0;
-                            f32 t2 = sMain::getInstance()->getFps();
-                            u32 t3 = MtRandom::instance.nrand();
-                            mTimer = t2 + (t2 * static_cast<float>(static_cast<int>(t3 % 10u)));
-                            mRno1 = 2;
-                        }
-                        return;
-                    } else {
-                        if (mRno1 != 0) {
-                            return;
-                        } else {
-                            mRno0Bak = 8;
-                            MtObject* v2_9 = getOwner();
-                            if (v2_9 != nullptr) {
-                                const MtDTI& t4 = v2_9->getDTI();
-                                MT_CTSTR v2_1 = uNpc::DTI.mName;
-                                v2_0 = &t4;
-                                for (;;) {
-                                    if (v2_1 != v2_0->mName) {
-                                        if (v2_0->mpParent != nullptr) {
-                                            v2_0 = v2_0->mpParent;
-                                        } else {
-                                            goto loop_19b0db_end;
-                                        }
-                                    } else {
-                                        uNpc* pNpc = static_cast<uNpc*>(v2_9);
-                                        cpInput* t5 = static_cast<uDDOModel*>(v2_9)->getInputPtr();
-                                        if (t5 != nullptr) {
-                                            t5->mMoveInfo.type = 0;
-                                            t5->mMoveInfo.speed = 0.0f;
-                                            if (mpWaypoint != nullptr) {
-                                                mpWaypoint->setActive(false);
-                                            }
-                                        }
-                                        goto loop_19b0db_end;
-                                    }
-                                }
-                            }
-                            break;
-                        }
-                    }
-                }
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    return;
-                }
-            }
-        }
-        loop_19b0db_end:;
-        mTimer = sMain::getInstance()->getFps() * 0.5f;
-        mRno1 = 1;
-    }
-}
-
-__attribute__((weak)) void cpPartnerPawn::moveWaitTutorial() {
-    DDON_STUB("cpPartnerPawn::moveWaitTutorial")
-    /* stub */
-}
-
-bool cpPartnerPawn::lookPlayer(bool isForce) {
+void cpPartnerPawn::moveFreeWill() {
+    static const u32 emoTbl[8][15] = {
+        {64, 37, 63, 16, 13, 31, 34, 14, 46, 47, 40, 55, 19, 66, 67},
+        {64, 37, 63, 16, 13, 31, 34, 14, 47, 48, 18, 20, 5, 6, 55},
+        {64, 37, 16, 13, 31, 34, 14, 46, 47, 53, 54, 36, 50, 35, 68},
+        {64, 37, 63, 16, 31, 34, 15, 46, 47, 51, 42, 38, 5, 6, 69},
+        {37, 63, 16, 13, 31, 34, 14, 46, 47, 51, 65, 43, 44, 29, 67},
+        {64, 37, 63, 16, 13, 31, 34, 14, 3, 49, 41, 55, 5, 27, 66},
+        {37, 63, 16, 13, 31, 34, 14, 15, 46, 47, 35, 51, 53, 52, 68},
+        {64, 37, 63, 16, 13, 31, 34, 14, 29, 39, 43, 44, 45, 48, 67}
+    };
     MtObject* pOwner = getOwner();
     if (pOwner == nullptr) {
-        return false;
+        return;
     }
     uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
     if (pNpc == nullptr) {
-        return false;
+        return;
     }
-    if (isForce) {
-        pNpc->mpHeadCtrl->setActive(true);
-        pNpc->mpHeadCtrl->setTargetPos(MtVector3(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(4).m[3]));
-        return true;
+    if (mpActionManager == nullptr) {
+        return;
     }
-    pNpc->mpHeadCtrl->setActive(false);
-    if (nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 800.0f, -1.0f)) {
-        if (nDDOMath::isFront(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), pNpc->getAngle().y, 1.30899704f) ||
-            nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 150.0f, -1.0f)) {
-            pNpc->mpHeadCtrl->setActive(true);
-            pNpc->mpHeadCtrl->setTargetPos(MtVector3(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(4).m[3]));
-            return true;
+    switch (mRno1) {
+    case R1_FREE_WILL_INIT:
+        if (mpActionRequest != nullptr) {
+            stopWaypoint();
+            pNpc->mpHeadCtrl->setActive(false);
+            u32 personality = 1;
+            cContextInstHm* pContext = static_cast<cContextInstHm*>(pNpc->getCtrl()->getContextInst());
+            if (pContext != nullptr) {
+                personality = cContextInterface::getPawnPersonality(pContext);
+            }
+            u32 reactNo = emoTbl[personality - 1][MtRandom::instance.randomU32() % 15];
+            setMyRoomAction(reactNo | 0x1000);
+            mRno1 = R1_FREE_WILL_MOTION;
+            mTimer = sMain::getInstance()->getFps() * (MtRandom::instance.randomU32() % 10 + 10);
         }
+        break;
+    case R1_FREE_WILL_MOTION:
+        if (isMotionFinish()) {
+            if (mpActionRequest == nullptr) {
+                return;
+            }
+            mpActionRequest->requestAction(0);
+            selectAction();
+        }
+        mTimer -= sMain::getInstance()->getDeltaTime();
+        if (mTimer < 0.0f) {
+            setNextMotion();
+        }
+        if (checkMotionCancel()) {
+            setNextMotion();
+        }
+        break;
     }
-    return false;
+}
+
+void cpPartnerPawn::moveWait() {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return;
+    }
+    switch (mRno1) {
+    case 0:
+        mRno0Bak = 8;
+        stopWaypoint();
+        mTimer = sMain::getInstance()->getFps() * 0.5f;
+        mRno1 = 1;
+        break;
+    case 1:
+        lookPlayer(false);
+        mTimer -= sMain::getInstance()->getDeltaTime();
+        if (0.0f > mTimer) {
+            setMyRoomAction(0);
+            mTimer = sMain::getInstance()->getFps() + sMain::getInstance()->getFps() * static_cast<f32>(static_cast<s32>(MtRandom::instance.randomU32() % 10));
+            mRno1 = 2;
+        }
+        break;
+    case 2:
+        if (!checkReaction()) {
+            if (checkMotionCancel()) {
+                mIsCancel = true;
+                mTimer = 0.0f;
+            }
+            lookPlayer(false);
+            mTimer -= sMain::getInstance()->getDeltaTime();
+            if (0.0f > mTimer) {
+                mpActionRequest->requestAction(0);
+                selectAction();
+            }
+        }
+        break;
+    }
+}
+
+void cpPartnerPawn::moveWaitTutorial() {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return;
+    }
+    switch (mRno1) {
+    case 0:
+        stopWaypoint();
+        setMyRoomAction(0);
+        mRno1 = 1;
+        break;
+    case 1:
+        lookPlayer(false);
+        if (isClearTutorialQuest()) {
+            mpActionRequest->requestAction(0);
+            selectAction();
+        }
+        break;
+    }
+}
+
+__attribute__((weak)) void cpPartnerPawn::checkOmTouch() {
+    DDON_STUB("cpPartnerPawn::checkOmTouch")
+    /* stub */
+}
+
+__attribute__((weak)) void cpPartnerPawn::updateChangeEquip() {
+    DDON_STUB("cpPartnerPawn::updateChangeEquip")
+    /* stub */
 }
 
 void cpPartnerPawn::selectAction() {
@@ -1002,97 +1021,9 @@ void cpPartnerPawn::selectAction() {
     }
 }
 
-__attribute__((weak)) void cpPartnerPawn::selectActionSub(bool isFirst) {
-    DDON_STUB("cpPartnerPawn::selectActionSub")
-    /* stub */
-}
-
-bool cpPartnerPawn::checkActionCancel(u16 act, f32 addDis) {
-    MtObject* pOwner = getOwner();
-    if (pOwner == nullptr) {
-        return false;
-    }
-    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
-    if (pNpc == nullptr) {
-        return false;
-    }
-    if (mprMyRoomActParam == nullptr) {
-        return false;
-    }
-    if (mChgAct != 0 && mChgAct != 2) {
-        return false;
-    }
-    u32 dataNum = mprMyRoomActParam->getDataNum();
-    if (act >= dataNum) {
-        return false;
-    }
-    cMyRoomActParam* pParam = mprMyRoomActParam->getData(act);
-    if (pParam == nullptr) {
-        return false;
-    }
-    if (!pParam->mIsNotAvoid) {
-        if (nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), addDis + 300.0f, -1.0f)) {
-            if (nDDOMath::isInSide(pParam->mPos, sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 150.0f, -1.0f)) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-__attribute__((weak)) bool cpPartnerPawn::isSelectAction(u16 act, bool isFirst) {
-    DDON_STUB("cpPartnerPawn::isSelectAction")
-    return {};
-}
-
-__attribute__((weak)) bool cpPartnerPawn::checkReactionPl() {
-    DDON_STUB("cpPartnerPawn::checkReactionPl")
-    return {};
-}
-
-bool cpPartnerPawn::checkReactionEmo() {
-    static const u32 emoTbl[5] = {4, 9, 22, 29, 56};
-    MtObject* pOwner = getOwner();
-    if (pOwner == nullptr) {
-        return false;
-    }
-    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
-    if (pNpc == nullptr) {
-        return false;
-    }
-    if (!nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 300.0f, -1.0f)) {
-        return false;
-    }
-    if (!nDDOMath::isFront(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), pNpc->getAngle().y, 1.30899704f)) {
-        return false;
-    }
-    mReactNo = emoTbl[MtRandom::instance.randomU32() % 5] | 0x1000;
-    return true;
-}
-
 __attribute__((weak)) bool cpPartnerPawn::checkReaction() {
     DDON_STUB("cpPartnerPawn::checkReaction")
     return {};
-}
-
-__attribute__((weak)) bool cpPartnerPawn::checkReactionStayAway() {
-    DDON_STUB("cpPartnerPawn::checkReactionStayAway")
-    return {};
-}
-
-__attribute__((weak)) s16 cpPartnerPawn::getPlLinkActNo() {
-    DDON_STUB("cpPartnerPawn::getPlLinkActNo")
-    return {};
-}
-
-__attribute__((weak)) void cpPartnerPawn::reqRewardVoice() {
-    DDON_STUB("cpPartnerPawn::reqRewardVoice")
-    /* stub */
-}
-
-__attribute__((weak)) void cpPartnerPawn::checkRequestVoice() {
-    DDON_STUB("cpPartnerPawn::checkRequestVoice")
-    /* stub */
 }
 
 bool cpPartnerPawn::checkMotionCancel() {
@@ -1169,22 +1100,492 @@ bool cpPartnerPawn::checkMotionCancel() {
     return false;
 }
 
-__attribute__((weak)) void cpPartnerPawn::updateChangeEquip() {
-    DDON_STUB("cpPartnerPawn::updateChangeEquip")
-    /* stub */
+bool cpPartnerPawn::lookPlayer(bool isForce) {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return false;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return false;
+    }
+    if (isForce) {
+        pNpc->mpHeadCtrl->setActive(true);
+        pNpc->mpHeadCtrl->setTargetPos(MtVector3(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(4).m[3]));
+        return true;
+    }
+    pNpc->mpHeadCtrl->setActive(false);
+    if (nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 800.0f, -1.0f)) {
+        if (nDDOMath::isFront(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), pNpc->getAngle().y, 1.30899704f) ||
+            nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 150.0f, -1.0f)) {
+            pNpc->mpHeadCtrl->setActive(true);
+            pNpc->mpHeadCtrl->setTargetPos(MtVector3(sPlayerManager::getInstance()->getMyPlayer()->getWorldMatrix(4).m[3]));
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void cpPartnerPawn::checkOmTouch() {
-    DDON_STUB("cpPartnerPawn::checkOmTouch")
-    /* stub */
+void cpPartnerPawn::reqRewardVoice() {
+    if (mIsCallVoice) {
+        return;
+    }
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return;
+    }
+    cpTalkPartnerPawn* pTalkCp = static_cast<cpTalkPartnerPawn*>(pNpc->getRootComponent()->find(cpTalkPartnerPawn::DTI, true, true));
+    if (pTalkCp == nullptr) {
+        return;
+    }
+    if (!sReward::getInstance()->isAvailableReward()) {
+        return;
+    }
+    u32 rewardType = sReward::getInstance()->getNextRewardType();
+    u32 voiceNo = 0;
+    switch (rewardType) {
+    case 1:
+        voiceNo = MES_COM_GREETING_REWARD_EDIT;
+        break;
+    case 2:
+    case 3:
+        voiceNo = MES_COM_GREETING_REWARD_COMMUNITY;
+        break;
+    case 4:
+        voiceNo = MES_COM_GREETING_REWARD_ABILITY;
+        break;
+    }
+    cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+    MsgData.setDispGrpNo(voiceNo);
+    sChat::getInstance()->addMessage(MsgData.getMessage(), sChat::CHAT_FILTER_GROUP_PAWN, pTalkCp->getName(), true, nullptr, nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+    pTalkCp->requestPawnTalkVoice(voiceNo);
+    mIsCallVoice = true;
 }
 
-inline cpPartnerPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool cpPartnerPawn::checkActionCancel(u16 act, f32 addDis) {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return false;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return false;
+    }
+    if (mprMyRoomActParam == nullptr) {
+        return false;
+    }
+    if (mChgAct != 0 && mChgAct != 2) {
+        return false;
+    }
+    u32 dataNum = mprMyRoomActParam->getDataNum();
+    if (act >= dataNum) {
+        return false;
+    }
+    cMyRoomActParam* pParam = mprMyRoomActParam->getData(act);
+    if (pParam == nullptr) {
+        return false;
+    }
+    if (!pParam->mIsNotAvoid) {
+        if (nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), addDis + 300.0f, -1.0f)) {
+            if (nDDOMath::isInSide(pParam->mPos, sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 150.0f, -1.0f)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
-cpPartnerPawn::MyDTI cpPartnerPawn::DTI("cpPartnerPawn", &::cpComponent::DTI, 288ul, 0u, 0u);
+__attribute__((weak)) bool cpPartnerPawn::isSelectAction(u16 act, bool isFirst) {
+    DDON_STUB("cpPartnerPawn::isSelectAction")
+    return {};
+}
 
-__attribute__((weak)) MtObject* cpPartnerPawn::MyDTI::newInstance() const {
-    DDON_STUB("cpPartnerPawn::MyDTI::newInstance")
-    return nullptr;
+void cpPartnerPawn::selectActionSub(bool isFirst) {
+    if (mprMyRoomActParam == nullptr) {
+        return;
+    }
+    s16 linkActNo = getPlLinkActNo();
+    u32 act = linkActNo >= 0 ? linkActNo : 0;
+    cMyRoomActParam* pParam = mprMyRoomActParam->getData(mNowAct);
+    if (linkActNo < 0 || act == mNowAct || !isSelectAction(act, isFirst) || checkActionCancel(act, 0.0f)) {
+        do {
+            act = MtRandom::instance.randomU32() % mActNum;
+            cMyRoomActParam* pParamAct = mprMyRoomActParam->getData(act);
+            if (act != mNowAct && (pParam == nullptr || pParam->mChangeEquip < 0 || pParamAct == nullptr || pParamAct->mChangeEquip < 0) && isSelectAction(act, isFirst) && !checkActionCancel(act, 0.0f)) {
+                break;
+            }
+        } while (true);
+    }
+    mNowAct = act;
+    pParam = mprMyRoomActParam->getData(act);
+    if (pParam != nullptr) {
+        if (pParam->mChangeEquip >= 0) {
+            mChgAct = 1;
+        } else {
+            mChgAct = 0;
+        }
+    }
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return;
+    }
+    pNpc->mpHeadCtrl->setActive(false);
+    if (isFirst) {
+        if (mprMyRoomActParam != nullptr) {
+            u32 selectedAct = mNowAct;
+            u32 dataNum = mprMyRoomActParam->getDataNum();
+            if (selectedAct < dataNum) {
+                cMyRoomActParam* pParam = mprMyRoomActParam->getData(selectedAct);
+                if (pParam != nullptr) {
+                    mTargetPos = pParam->mPos;
+                    mTargetWaypoint = pParam->mWaypoint;
+                    mTargetDir = pParam->mAngleY;
+                    mNpcMotNo = pParam->mNpcMotNo;
+                    mStartIdx = pParam->mStartIdx;
+                    mHokan = 1;
+                }
+            }
+        }
+        pNpc->resetPos(mTargetPos);
+        pNpc->setAngle(mTargetDir * 0.0174532942f);
+    } else if (mOldReqVoice == VOICE_MY_ROOM_ACT) {
+        mOldReqVoice = 0;
+    }
+}
+
+s16 cpPartnerPawn::getPlLinkActNo() {
+    if (!mprMyRoomActParam) {
+        return -1;
+    }
+    s16 act = -1;
+    if (mLinkActNo >= 0) {
+        u32 dataNum = mprMyRoomActParam->getDataNum();
+        if (mLinkActNo >= dataNum) {
+            return act;
+        }
+        cMyRoomActParam* pParam = mprMyRoomActParam->getData(mLinkActNo);
+        if (pParam) {
+            if (!nDDOMath::isInSide(pParam->mPos, sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 150.0f, -1.0f)) {
+                mLinkActNo = -1;
+            }
+        }
+    }
+    if (mLinkActNo < 0) {
+        u32 lv = sReward::getInstance()->getTalkReleaseLv();
+        u32 dataNum = mprMyRoomActParam->getDataNum();
+        for (u32 i = 0; i < dataNum; i++) {
+            cMyRoomActParam* pParam = mprMyRoomActParam->getData(i);
+            if (pParam && pParam->mLinkActLv <= lv && pParam->mLinkActNo >= 0) {
+                if (nDDOMath::isInSide(pParam->mPos, sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 150.0f, -1.0f)) {
+                    mLinkActNo = i;
+                    act = pParam->mLinkActNo;
+                    break;
+                }
+            }
+        }
+    }
+    return act;
+}
+
+void cpPartnerPawn::checkRequestVoice() {
+    if (mIsCallVoice) {
+        return;
+    }
+    
+    u32 voiceNo = 0;
+    
+    if (mOldReqVoice != VOICE_MY_ROOM_ACT) {
+        s16 mes = getMyRoomActMessage(mNowAct);
+        if (mes >= 0) {
+            mOldReqVoice = VOICE_MY_ROOM_ACT;
+            voiceNo = mes;
+        }
+    }
+    
+    if (voiceNo == 0 && mOldReqVoice != VOICE_WAREHOUSE) {
+        uDDOModel* pTarget = sPlayerManager::getInstance()->getMyPlayer()->getTouchSelectTarget();
+        if (pTarget != nullptr && pTarget->mIsOmModel) {
+            uOmModel* puom = static_cast<uOmModel*>(pTarget);
+            const cOmParam* pparam = puom->getOmParam();
+            if (pparam != nullptr && (pparam->mUseComponent & 0x20) != 0) {
+                mOldReqVoice = VOICE_WAREHOUSE;
+                voiceNo = MES_COM_WAREHOUSE + (MtRandom::getInstance().randomU32() & 1);
+            }
+        }
+    }
+    
+    if (voiceNo == 0 && mOldReqVoice != VOICE_BED) {
+        s32 plActNo = sPlayerManager::getInstance()->getMyPlayer()->getActMgrPtr()->getActionNo();
+        if (plActNo == nHuman::ACT_GO_TO_BED) {
+            mOldReqVoice = VOICE_BED;
+            voiceNo = MES_COM_BED + (MtRandom::getInstance().randomU32() & 1);
+        }
+    }
+    
+    if (voiceNo == 0 && mOldReqVoice != VOICE_CHAIR) {
+        s32 plActNo = sPlayerManager::getInstance()->getMyPlayer()->getActMgrPtr()->getActionNo();
+        if (plActNo >= nHuman::ACT_SIT_CHAIR_BEGIN && plActNo <= nHuman::ACT_SIT_CHAIR_END) {
+            mOldReqVoice = VOICE_CHAIR;
+            voiceNo = MES_COM_CHAIR + (MtRandom::getInstance().randomU32() & 1);
+        }
+    }
+    
+    if (voiceNo == 0 && mOldReqVoice != VOICE_CHANGE_EQUIP) {
+        if (mIsChange) {
+            mOldReqVoice = VOICE_CHANGE_EQUIP;
+            mIsChange = false;
+            voiceNo = MES_COM_CHANGE_EQUIP + (MtRandom::getInstance().randomU32() & 1);
+        }
+    }
+    
+    if (voiceNo == 0 && mOldReqVoice != VOICE_LAYOUT_FUNITURE) {
+        uStageMyRoom* pStage = nullptr;
+        if (sArea::getInstance()->getArea(sAreaExt::LV_STAGE) != nullptr) {
+            pStage = static_cast<aStage*>(sArea::getInstance()->getArea(sAreaExt::LV_STAGE))->getStageMyRoom();
+        }
+        if (pStage != nullptr && pStage->isLayoutFurniture()) {
+            mOldReqVoice = VOICE_LAYOUT_FUNITURE;
+            pStage->setLayoutFurniture(false);
+            voiceNo = MES_COM_LAYOUT_FUNITURE + (MtRandom::getInstance().randomU32() & 1);
+        }
+    }
+    
+    if (voiceNo != 0) {
+        mIsCallVoice = true;
+        reqPawnVoice(voiceNo, false);
+    }
+}
+
+bool cpPartnerPawn::checkReactionStayAway() {
+    if (mprMyRoomActParam == nullptr) {
+        return false;
+    }
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return false;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return false;
+    }
+    cMyRoomActParam* pParam = mprMyRoomActParam->getData(mNowAct);
+    if (pParam == nullptr) {
+        return false;
+    }
+    MtVector3 checkPos;
+    if (mChgAct != 1 && mChgAct != 3) {
+        return false;
+    }
+    checkPos = MtVector3(1811.76074f, -71.2082901f, 909.925293f);
+    f32 disStayReact;
+    f32 disReact;
+    if (static_cast<sCameraExt*>(sCamera::getInstance())->isPhotoMode()) {
+        disStayReact = 700.0f;
+        disReact = 500.0f;
+    } else {
+        disStayReact = 500.0f;
+        disReact = 300.0f;
+    }
+    if (!nDDOMath::isInSide(checkPos, sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), disStayReact, -1.0f)) {
+        return false;
+    }
+    if (!nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), disReact, -1.0f)) {
+        return false;
+    }
+    mIsStayAway = true;
+    mReactNo = 0x103C;
+    return true;
+}
+
+bool cpPartnerPawn::checkReactionPl() {
+    if (mprPartnerReactParam == nullptr) {
+        return false;
+    }
+    if (mprEmoteGroup == nullptr) {
+        return false;
+    }
+    if (!mIsCheckOK) {
+        return false;
+    }
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return false;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return false;
+    }
+    u32 plActNo = sPlayerManager::getInstance()->getMyPlayer()->getActMgrPtr()->getActionNo();
+    cPartnerReactParam* pReactParam = nullptr;
+    for (u32 i = 0; i < mprPartnerReactParam->getDataNum(); i++) {
+        cPartnerReactParam* pParam = mprPartnerReactParam->getData(i);
+        if (pParam != nullptr && pParam->getActNo() == plActNo) {
+            pReactParam = pParam;
+            break;
+        }
+    }
+    if (pReactParam == nullptr) {
+        return false;
+    }
+    if (!nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 300.0f, -1.0f)) {
+        return false;
+    }
+    if (!nDDOMath::isFront(sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getAngle().y, 1.30899704f)) {
+        return false;
+    }
+    u32 lv = sReward::getInstance()->getTalkReleaseLv();
+    s32 motNo = 0;
+    switch (lv) {
+    case 0:
+    case 1:
+        motNo = pReactParam->mNpcMotNo;
+        break;
+    case 2:
+        motNo = pReactParam->mNpcMotNo2;
+        break;
+    case 3:
+        motNo = pReactParam->mNpcMotNo3;
+        break;
+    default:
+        motNo = pReactParam->mNpcMotNo4;
+        break;
+    }
+    if (motNo < 0) {
+        return false;
+    }
+    rEmoteGroup::InfoBinary* pInfo = mprEmoteGroup->getInfo(motNo);
+    if (pInfo == nullptr) {
+        return false;
+    }
+    u32 num = pInfo->getMotListNum();
+    if (num == 0) {
+        return false;
+    }
+    u32 index = MtRandom::instance.randomU32() % num;
+    s32 emo = pInfo->getEmotionNo(index);
+    if (emo < 0) {
+        return false;
+    }
+    mReactNo = emo | 0x1000;
+    mPlActNoBak = plActNo;
+    mIsCheckOK = false;
+    return true;
+}
+
+bool cpPartnerPawn::checkReactionEmo() {
+    static const u32 emoTbl[5] = {4, 9, 22, 29, 56};
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return false;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return false;
+    }
+    if (!nDDOMath::isInSide(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), 300.0f, -1.0f)) {
+        return false;
+    }
+    if (!nDDOMath::isFront(pNpc->getWorldPos(), sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), pNpc->getAngle().y, 1.30899704f)) {
+        return false;
+    }
+    mReactNo = emoTbl[MtRandom::instance.randomU32() % 5] | 0x1000;
+    return true;
+}
+
+void cpPartnerPawn::reqPawnVoice(u32 mes, bool isForce) {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pOwner->cast(uNpc::DTI));
+    if (pNpc == nullptr) {
+        return;
+    }
+    cpTalkPartnerPawn* pTalkCp = static_cast<cpTalkPartnerPawn*>(pNpc->getRootComponent()->find(cpTalkPartnerPawn::DTI, true, true));
+    if (pTalkCp == nullptr) {
+        return;
+    }
+    if (!isForce) {
+        if (pTalkCp->isPlayVoice()) {
+            return;
+        }
+    }
+    cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+    MsgData.setDispGrpNo(mes);
+    sChat::getInstance()->addMessage(MsgData.getMessage(), sChat::CHAT_FILTER_GROUP_PAWN, pTalkCp->getName(), true, nullptr, nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+    pTalkCp->requestPawnTalkVoice(mes);
+}
+
+void cpPartnerPawn::reqTalkVoice() {
+    u32 voiceNo = 0;
+    if (!this->mIsVoiceEva) {
+        uStageMyRoom* pStage = nullptr;
+        if (sArea::getInstance()->getArea(2) != nullptr) {
+            pStage = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageMyRoom();
+        }
+        if (pStage == nullptr) {
+            return;
+        }
+    
+        u8 eva = pStage->getPawnEva();
+        if (eva != 0xff) {
+            this->mIsVoiceEva = true;
+            switch (eva) {
+            case 0:
+                voiceNo = 74;
+                break;
+            case 1:
+                voiceNo = 73;
+                break;
+            case 2:
+                voiceNo = 72;
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    
+    if (voiceNo == 0) {
+        voiceNo = MtRandom::getInstance().randomU32() % 5 + 67;
+    }
+    this->reqPawnVoice(voiceNo, false);
+}
+
+u16 cpPartnerPawn::getGreetingMessage() {
+    if (mprPartnerPawnTalk == nullptr) {
+        return 0;
+    }
+    u32 talkLv = sReward::getInstance()->getTalkReleaseLv();
+    u32 index = talkLv == 0 ? talkLv : talkLv - 1;
+    if (index < mprPartnerPawnTalk->mArrayNum) {
+        u16 mesNo = mprPartnerPawnTalk->getInfo(index)->getGreetingMessage();
+        return mesNo;
+    }
+    return 0;
+}
+
+u16 cpPartnerPawn::getTalkMessage() {
+    if (mprPartnerPawnTalk == nullptr) {
+        return 0;
+    }
+    u32 t0 = sReward::getInstance()->getTalkReleaseLv();
+    u32 t1 = t0 == 0 ? t0 : t0 - 1u;
+    if (t1 < mprPartnerPawnTalk->mArrayNum) {
+        return mprPartnerPawnTalk->getInfo(t1)->getTalkMessage();
+    }
+    return 0;
+}
+
+const MtDTI& cpPartnerPawn::getDTI() const {
+    return cpPartnerPawn::DTI;
 }
 

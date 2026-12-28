@@ -13,15 +13,20 @@
 #include "nDrawConstantTable.h"
 #include "nDrawResource.h"
 #include "rTexture.h"
+#include "uCoord.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-void uAmbientShadow::usage() {
+inline uAmbientShadow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uAmbientShadow::MyDTI uAmbientShadow::DTI("uAmbientShadow", &::cUnit::DTI, 224ul, 0u, 0u);
+
+MtObject* uAmbientShadow::MyDTI::newInstance() const {
+    return new (16u) uAmbientShadow;
 }
 
-const MtDTI& uAmbientShadow::getDTI() const {
-    return uAmbientShadow::DTI;
+void uAmbientShadow::usage() {
 }
 
 uAmbientShadow::~uAmbientShadow() {
@@ -57,9 +62,17 @@ MtUI* uAmbientShadow::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-__attribute__((weak)) void uAmbientShadow::moveAfter() {
-    DDON_STUB("uAmbientShadow::moveAfter")
-    /* stub */
+void uAmbientShadow::moveAfter() {
+    if (mpParent != nullptr && !mpParent->isEnable()) {
+        mpParent = nullptr;
+    }
+    if (mpParent != nullptr) {
+        mWPos = mPos.transform(mpParent->getWorldMatrix(mParentNo));
+        mWDir = mDir.transformNormal(mpParent->getWorldMatrix(mParentNo));
+    } else {
+        mWPos = mPos;
+        mWDir = mDir;
+    }
 }
 
 __attribute__((weak)) void uAmbientShadow::draw(cDraw* pdraw) {
@@ -67,21 +80,23 @@ __attribute__((weak)) void uAmbientShadow::draw(cDraw* pdraw) {
     /* stub */
 }
 
-__attribute__((weak)) MtMatrix uAmbientShadow::getGroundMatrix() const {
-    DDON_STUB("uAmbientShadow::getGroundMatrix")
-    __builtin_unreachable();
+MtMatrix uAmbientShadow::getGroundMatrix() const {
+    MtMatrix view;
+    view.setLookAtRH(mWPos, mWPos - MtVector3::AxisY, MtVector3::AxisZ);
+    MtMatrix proj;
+    proj.setOrthoRH(mSize, mSize, mStart, mEnd);
+    return view * proj;
 }
 
-__attribute__((weak)) MtMatrix uAmbientShadow::getPerspectiveMatrix() const {
-    DDON_STUB("uAmbientShadow::getPerspectiveMatrix")
-    __builtin_unreachable();
+MtMatrix uAmbientShadow::getPerspectiveMatrix() const {
+    MtMatrix view;
+    view.setLookAtRH(mWPos, mWPos + mWDir, MtVector3::AxisY);
+    MtMatrix proj;
+    proj.setPerspectiveFovRH(mStart, mEnd, mFov * 0.0174532942f, 1.0f);
+    return view * proj;
 }
 
-inline uAmbientShadow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uAmbientShadow::MyDTI uAmbientShadow::DTI("uAmbientShadow", &::cUnit::DTI, 224ul, 0u, 0u);
-
-MtObject* uAmbientShadow::MyDTI::newInstance() const {
-    return new (16u) uAmbientShadow;
+const MtDTI& uAmbientShadow::getDTI() const {
+    return uAmbientShadow::DTI;
 }
 

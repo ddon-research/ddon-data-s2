@@ -15,20 +15,20 @@
 extern template __attribute__((noinline)) void rTbl2<cJointEx2>::allocData(unsigned int);
 #endif
 
-const MtDTI& cJointEx2::getDTI() const {
-    return cJointEx2::DTI;
-}
-
 inline cJointEx2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cJointEx2::MyDTI cJointEx2::DTI("cJointEx2", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rJointEx2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rJointEx2::MyDTI rJointEx2::DTI("rJointEx2", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cJointEx2::MyDTI::newInstance() const {
     return new (16u) cJointEx2;
 }
 
-const MtDTI& rJointEx2::getDTI() const {
-    return rJointEx2::DTI;
+MtObject* rJointEx2::MyDTI::newInstance() const {
+    return new (16u) rJointEx2;
 }
 
 bool rJointEx2::loadData(MtDataReader& r, cJointEx2* pData) {
@@ -44,6 +44,14 @@ bool rJointEx2::loadData(MtDataReader& r, cJointEx2* pData) {
     return true;
 }
 
+bool rJointEx2::loadCore(MtDataReader& r) {
+    return rTbl2<cJointEx2>::loadCore(r);
+}
+
+const MtDTI& rJointEx2::getDTI() const {
+    return rJointEx2::DTI;
+}
+
 MT_CTSTR rJointEx2::getExt() const {
     return "jex2";
 }
@@ -52,16 +60,8 @@ u32 rJointEx2::getDataVersion() const {
     return 3;
 }
 
-bool rJointEx2::loadCore(MtDataReader& r) {
-    return rTbl2<cJointEx2>::loadCore(r);
-}
-
-inline rJointEx2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rJointEx2::MyDTI rJointEx2::DTI("rJointEx2", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rJointEx2::MyDTI::newInstance() const {
-    return new (16u) rJointEx2;
+const MtDTI& cJointEx2::getDTI() const {
+    return cJointEx2::DTI;
 }
 
 template cJointEx2* rTbl2<cJointEx2>::getData(unsigned int);

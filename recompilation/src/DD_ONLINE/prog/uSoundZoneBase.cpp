@@ -20,8 +20,42 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSoundLayoutInfo::getDTI() const {
-    return cSoundLayoutInfo::DTI;
+MtObject* nSoundZoneBase::cSoundZoneContents::MyDTI::newInstance() const {
+    return new (16u) ::nSoundZoneBase::cSoundZoneContents;
+}
+
+nSoundZoneBase::cSoundZoneContents::cSoundZoneContents() {
+}
+
+nSoundZoneBase::cSoundZoneContents::~cSoundZoneContents() {
+}
+
+MtObject* cSoundZoneListener::MyDTI::newInstance() const {
+    return new (16u) cSoundZoneListener;
+}
+
+cSoundZoneListener::cSoundZoneListener() {
+    mMyPos = MtVector3::Zero;
+}
+
+cSoundZoneListener::~cSoundZoneListener() {
+}
+
+void cSoundZoneListener::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mMyPos", &mMyPos, 0u, 0u);
+    this->cZoneListener::createProperty(s);
+}
+
+MtUI* cSoundZoneListener::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtVector3 cSoundZoneListener::myPos() {
+    return mMyPos;
+}
+
+MtObject* cSoundLayoutInfo::MyDTI::newInstance() const {
+    return new (16u) cSoundLayoutInfo;
 }
 
 cSoundLayoutInfo::cSoundLayoutInfo() {
@@ -43,10 +77,6 @@ void cSoundLayoutInfo::createProperty(MtPropertyList& s) {
 void cSoundLayoutInfo::evChangeEnable(bool flag) {
 }
 
-s32 cSoundLayoutInfo::getContentsIndex(u32 index) {
-    return -1;
-}
-
 const nZone::ShapeInfoBase* cSoundLayoutInfo::getOriginalShape() {
     if (getOwner() != nullptr) {
         return getOwner()->getShapeInfoResource();
@@ -55,58 +85,26 @@ const nZone::ShapeInfoBase* cSoundLayoutInfo::getOriginalShape() {
     }
 }
 
-MtObject* cSoundLayoutInfo::MyDTI::newInstance() const {
-    return new (16u) cSoundLayoutInfo;
+MtObject* uSoundZoneBase::cGroupManager::MyDTI::newInstance() const {
+    return new (16u) uSoundZoneBase::cGroupManager;
 }
 
-const MtDTI& cSoundZoneListener::getDTI() const {
-    return cSoundZoneListener::DTI;
+uSoundZoneBase::cGroupManager::cGroupManager() {
 }
 
-cSoundZoneListener::cSoundZoneListener() {
-    mMyPos = MtVector3::Zero;
+uSoundZoneBase::cGroupManager::~cGroupManager() {
 }
 
-cSoundZoneListener::~cSoundZoneListener() {
+void uSoundZoneBase::cGroupManager::createProperty(MtPropertyList& s) {
+    this->cZoneLayout::cInGameGroupManager::createProperty(s);
 }
 
-MtUI* cSoundZoneListener::createUI(MtProperty& prop) {
+MtUI* uSoundZoneBase::cGroupManager::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-void cSoundZoneListener::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mMyPos", &mMyPos, 0u, 0u);
-    this->cZoneListener::createProperty(s);
-}
-
-MtVector3 cSoundZoneListener::myPos() {
-    return mMyPos;
-}
-
-void cSoundZoneListener::setMyPos(const MtVector3& pos) {
-    mMyPos = pos;
-}
-
-MtObject* cSoundZoneListener::MyDTI::newInstance() const {
-    return new (16u) cSoundZoneListener;
-}
-
-const MtDTI& nSoundZoneBase::cSoundZoneContents::getDTI() const {
-    return nSoundZoneBase::cSoundZoneContents::DTI;
-}
-
-nSoundZoneBase::cSoundZoneContents::cSoundZoneContents() {
-}
-
-nSoundZoneBase::cSoundZoneContents::~cSoundZoneContents() {
-}
-
-MtObject* nSoundZoneBase::cSoundZoneContents::MyDTI::newInstance() const {
-    return new (16u) ::nSoundZoneBase::cSoundZoneContents;
-}
-
-const MtDTI& uSoundZoneBase::getDTI() const {
-    return uSoundZoneBase::DTI;
+MtObject* uSoundZoneBase::MyDTI::newInstance() const {
+    return new (16u) uSoundZoneBase;
 }
 
 uSoundZoneBase::uSoundZoneBase() {
@@ -122,14 +120,14 @@ uSoundZoneBase::~uSoundZoneBase() {
     sZone::getInstance()->deleteZoneHandle(mZoneHandle);
 }
 
-MtUI* uSoundZoneBase::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
 void uSoundZoneBase::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "ParentModel", reinterpret_cast<MtObject* *>(&mpParentModel), 16u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mParentJntNo", &mParentJntNo, 0u, 0u);
     this->cUnit::createProperty(s);
+}
+
+MtUI* uSoundZoneBase::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
 }
 
 void uSoundZoneBase::setup() {
@@ -162,6 +160,15 @@ void uSoundZoneBase::setupFromResource(rZone* pRes) {
         cSoundZoneListener* pListener = getZoneListener();
         sZone::getInstance()->addListener(static_cast<cZoneListener*>(pListener), mZoneHandle);
         getZoneListener();
+    }
+}
+
+cZoneLayout* uSoundZoneBase::getZoneLayout() {
+    cZoneListener* pListener = getZoneListener();
+    if (pListener != nullptr) {
+        return pListener->getZoneLayout();
+    } else {
+        return nullptr;
     }
 }
 
@@ -210,42 +217,6 @@ void uSoundZoneBase::setupFromResource(rZone* pRes, const MtVector3& pos) {
             sZone::getInstance()->addListener(static_cast<cZoneListener*>(pListener), mZoneHandle);
             getZoneListener();
         }
-    }
-}
-
-const MtDTI* uSoundZoneBase::getGroupManagerDTI() const {
-    return &uSoundZoneBase::cGroupManager::DTI;
-}
-
-cSoundZoneListener* uSoundZoneBase::getZoneListener() {
-    return nullptr;
-}
-
-MtVector3 uSoundZoneBase::getZoneListenerPos() {
-    if (getZoneListener() != nullptr) {
-        return getZoneListener()->myPos();
-    } else {
-        return MtVector3::Zero;
-    }
-}
-
-void uSoundZoneBase::setZoneListenerPos(const MtVector3& NewListenerPos) {
-    if (getZoneListener() == nullptr) {
-        return;
-    }
-    getZoneListener()->setMyPos(NewListenerPos);
-}
-
-cSoundLayoutInfo* uSoundZoneBase::getLayoutInfo(u32 index) {
-    return nullptr;
-}
-
-cZoneLayout* uSoundZoneBase::getZoneLayout() {
-    cZoneListener* pListener = getZoneListener();
-    if (pListener != nullptr) {
-        return pListener->getZoneLayout();
-    } else {
-        return nullptr;
     }
 }
 
@@ -331,9 +302,38 @@ void uSoundZoneBase::clearZoneHit() {
     }
 }
 
-__attribute__((weak)) void uSoundZoneBase::followMatrix() {
-    DDON_STUB("uSoundZoneBase::followMatrix")
-    /* stub */
+void uSoundZoneBase::followMatrix() {
+    if (mpParentModel == nullptr) {
+        return;
+    }
+    if (mFollowMatrix.m[0] == mFollowMatrixOld.m[0] && mFollowMatrix.m[1] == mFollowMatrixOld.m[1] && mFollowMatrix.m[2] == mFollowMatrixOld.m[2] && mFollowMatrix.m[3] == mFollowMatrixOld.m[3]) {
+        return;
+    }
+    cZoneLayout* pZone = getZoneLayout();
+    if (pZone == nullptr) {
+        return;
+    }
+    const u32 layoutNum = pZone->getLayoutElementNum();
+    for (u32 i = 0; i < layoutNum; i++) {
+        nZone::cLayoutElement* pLayout = pZone->getLayoutElement(i);
+        if (pLayout == nullptr) {
+            continue;
+        }
+        nZone::ShapeInfoBase* pShape = pLayout->getShapeInfo();
+        if (pShape == nullptr) {
+            continue;
+        }
+        cSoundLayoutInfo* pLayoutInfo = static_cast<cSoundLayoutInfo*>(pLayout->getExtendObj());
+        if (pLayoutInfo == nullptr) {
+            continue;
+        }
+        const nZone::ShapeInfoBase* pOriginalShape = pLayoutInfo->getOriginalShape();
+        if (pOriginalShape == nullptr) {
+            continue;
+        }
+        pLayout->setDynamic(true);
+        pOriginalShape->mulMatrix(*pShape, mFollowMatrix);
+    }
 }
 
 __attribute__((weak)) void uSoundZoneBase::followQuatMatrix() {
@@ -341,30 +341,59 @@ __attribute__((weak)) void uSoundZoneBase::followQuatMatrix() {
     /* stub */
 }
 
-MtObject* uSoundZoneBase::MyDTI::newInstance() const {
-    return new (16u) uSoundZoneBase;
+const MtDTI& uSoundZoneBase::getDTI() const {
+    return uSoundZoneBase::DTI;
+}
+
+const MtDTI* uSoundZoneBase::getGroupManagerDTI() const {
+    return &uSoundZoneBase::cGroupManager::DTI;
+}
+
+cSoundZoneListener* uSoundZoneBase::getZoneListener() {
+    return nullptr;
+}
+
+MtVector3 uSoundZoneBase::getZoneListenerPos() {
+    if (getZoneListener() != nullptr) {
+        return getZoneListener()->myPos();
+    } else {
+        return MtVector3::Zero;
+    }
+}
+
+void uSoundZoneBase::setZoneListenerPos(const MtVector3& NewListenerPos) {
+    if (getZoneListener() == nullptr) {
+        return;
+    }
+    getZoneListener()->setMyPos(NewListenerPos);
+}
+
+cSoundLayoutInfo* uSoundZoneBase::getLayoutInfo(u32 index) {
+    return nullptr;
+}
+
+const MtDTI& cSoundZoneListener::getDTI() const {
+    return cSoundZoneListener::DTI;
+}
+
+void cSoundZoneListener::setMyPos(const MtVector3& pos) {
+    mMyPos = pos;
+}
+
+const MtDTI& nSoundZoneBase::cSoundZoneContents::getDTI() const {
+    return nSoundZoneBase::cSoundZoneContents::DTI;
+}
+
+const MtDTI& cSoundLayoutInfo::getDTI() const {
+    return cSoundLayoutInfo::DTI;
+}
+
+s32 cSoundLayoutInfo::getContentsIndex(u32 index) {
+    return -1;
 }
 
 const MtDTI& uSoundZoneBase::cGroupManager::getDTI() const {
     return uSoundZoneBase::cGroupManager::DTI;
-}
-
-uSoundZoneBase::cGroupManager::cGroupManager() {
-}
-
-uSoundZoneBase::cGroupManager::~cGroupManager() {
-}
-
-MtUI* uSoundZoneBase::cGroupManager::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void uSoundZoneBase::cGroupManager::createProperty(MtPropertyList& s) {
-    this->cZoneLayout::cInGameGroupManager::createProperty(s);
-}
-
-MtObject* uSoundZoneBase::cGroupManager::MyDTI::newInstance() const {
-    return new (16u) uSoundZoneBase::cGroupManager;
 }
 
 inline nSoundZoneBase::cSoundZoneContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -78,8 +78,110 @@ inline cZCEffectColorControl::cZCEffectColorControl() {
     mUsePointLightSupplement = true;
 }
 
-const MtDTI& cZCEFLControl::getDTI() const {
-    return cZCEFLControl::DTI;
+__attribute__((weak)) MtObject* cZCEffectColorControl::MyDTI::newInstance() const {
+    DDON_STUB("cZCEffectColorControl::MyDTI::newInstance")
+    return nullptr;
+}
+
+MtObject* cZCEffectColorControlBase::MyDTI::newInstance() const {
+    return new (16u) ::cZCEffectColorControlBase;
+}
+
+MtObject* cZCEffectColorControlWater::MyDTI::newInstance() const {
+    return new (16u) ::cZCEffectColorControlWater;
+}
+
+MtObject* cZCEffectColorControlDayOff::MyDTI::newInstance() const {
+    return new (16u) ::cZCEffectColorControlDayOff;
+}
+
+MtObject* cZCEffectColorControlNightOff::MyDTI::newInstance() const {
+    return new (16u) ::cZCEffectColorControlNightOff;
+}
+
+MtObject* cZCEffectColorControlDisregard::MyDTI::newInstance() const {
+    return new (16u) ::cZCEffectColorControlDisregard;
+}
+
+MtObject* cZCEffectColorControlColorOff::MyDTI::newInstance() const {
+    return new (16u) ::cZCEffectColorControlColorOff;
+}
+
+void cZCEffectColorControl::setDefaultColor() {
+    MtColorHLS SetCol;
+    SetCol.h = 0.0f;
+    SetCol.l = 0.5f;
+    SetCol.s = 1.0f;
+    SetCol.a = 1.0f;
+    MtColorF t1 = SetCol.toRGB();
+    MtColor t2;
+    t2.r = t1.r > 1.0f ? 255 : (u8)(t1.r * 255.0f);
+    t2.g = t1.g > 1.0f ? 255 : (u8)(t1.g * 255.0f);
+    t2.b = t1.b > 1.0f ? 255 : (u8)(t1.b * 255.0f);
+    t2.a = t1.a > 1.0f ? 255 : (u8)(t1.a * 255.0f);
+    mColor.rgba = t2.rgba;
+    mColorBlend = 0.6f;
+    mIntensity = 0.0f;
+}
+
+void cZCEffectColorControl::copyColorToShadowColor() {
+    mShadowColor.rgba = mColor.rgba;
+}
+
+void cZCEffectColorControl::createProperty(MtPropertyList& s) {
+    this->cZoneContents::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCorrectType", &mCorrectType, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseSkyColor", &mUseSkyColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseShadowColor", &mUseShadowColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseMixColor", &mUseMixColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUsePointLightSupplement", &mUsePointLightSupplement, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColorBlend", &mColorBlend, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIntensity", &mIntensity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIntensityBlend", &mIntensityBlend, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShadowColor", &mShadowColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShadowColorBlend", &mShadowColorBlend, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShadowIntensity", &mShadowIntensity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShadowIntensityBlend", &mShadowIntensityBlend, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnvMapPowerScale", &mEnvMapPowerScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Default Color Set", static_cast<MT_MFUNC>(&::cZCEffectColorControl::setDefaultColor), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Color to ShadowColor", static_cast<MT_MFUNC>(&::cZCEffectColorControl::copyColorToShadowColor), 0u);
+}
+
+MtUI* cZCEffectColorControl::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* cZCEFLControl::cResourceSet::MyDTI::newInstance() const {
+    return new (16u) cZCEFLControl::cResourceSet;
+}
+
+void* cZCEFLControl::cResourceSet::operator new(size_t sz, u32 align) {
+    return cZCEFLControl::cResourceSet::getAllocator()->memAlloc(sz, align, cZCEFLControl::cResourceSet::DTI.getID());
+}
+
+cZCEFLControl::cResourceSet::cResourceSet() {
+    mResourceType = 0;
+    mIndexNo = 0;
+    mElementNo = 0;
+}
+
+void cZCEFLControl::cResourceSet::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mResourceType", &mResourceType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIndexNo", &mIndexNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mElementNo", &mElementNo, 0u, 0u);
+}
+
+MtUI* cZCEFLControl::cResourceSet::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* cZCEffectControl::MyDTI::newInstance() const {
+    return new (16u) cZCEffectControl;
+}
+
+MtObject* cZCEFLControl::MyDTI::newInstance() const {
+    return new (16u) cZCEFLControl;
 }
 
 cZCEFLControl::~cZCEFLControl() {
@@ -115,10 +217,6 @@ void cZCEFLControl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mSetList", reinterpret_cast<MT_MFUNC>(&::cZCEFLControl::getResourceSet), reinterpret_cast<MT_MFUNC>(&::cZCEFLControl::setResourceSet), 160u, reinterpret_cast<MT_MFUNC>(&::cZCEFLControl::getResourceSetNum), reinterpret_cast<MT_MFUNC>(&::cZCEFLControl::setResourceSetNum));
 }
 
-MtUI* cZCEFLControl::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
 cZCEFLControl::cResourceSet* cZCEFLControl::getResourceSet(u32 Index) {
     if (Index < mSetList.mLength) {
         return static_cast<cResourceSet*>(mSetList.getBuffer()[static_cast<int>(Index)]);
@@ -150,146 +248,48 @@ void cZCEFLControl::setResourceSetNum(u32 Num) {
     }
 }
 
-MtObject* cZCEFLControl::MyDTI::newInstance() const {
-    return new (16u) cZCEFLControl;
-}
-
-const MtDTI& cZCEFLControl::cResourceSet::getDTI() const {
-    return cZCEFLControl::cResourceSet::DTI;
-}
-
-void* cZCEFLControl::cResourceSet::operator new(size_t sz, u32 align) {
-    return cZCEFLControl::cResourceSet::getAllocator()->memAlloc(sz, align, cZCEFLControl::cResourceSet::DTI.getID());
-}
-
-cZCEFLControl::cResourceSet::cResourceSet() {
-    mResourceType = 0;
-    mIndexNo = 0;
-    mElementNo = 0;
-}
-
-void cZCEFLControl::cResourceSet::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mResourceType", &mResourceType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIndexNo", &mIndexNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mElementNo", &mElementNo, 0u, 0u);
-}
-
-MtUI* cZCEFLControl::cResourceSet::createUI(MtProperty& prop) {
+MtUI* cZCEFLControl::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
-}
-
-MtObject* cZCEFLControl::cResourceSet::MyDTI::newInstance() const {
-    return new (16u) cZCEFLControl::cResourceSet;
 }
 
 const MtDTI& cZCEffectColorControl::getDTI() const {
     return cZCEffectColorControl::DTI;
 }
 
-void cZCEffectColorControl::createProperty(MtPropertyList& s) {
-    this->cZoneContents::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mCorrectType", &mCorrectType, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUseSkyColor", &mUseSkyColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUseShadowColor", &mUseShadowColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUseMixColor", &mUseMixColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUsePointLightSupplement", &mUsePointLightSupplement, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mColorBlend", &mColorBlend, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIntensity", &mIntensity, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIntensityBlend", &mIntensityBlend, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShadowColor", &mShadowColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShadowColorBlend", &mShadowColorBlend, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShadowIntensity", &mShadowIntensity, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShadowIntensityBlend", &mShadowIntensityBlend, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnvMapPowerScale", &mEnvMapPowerScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Default Color Set", static_cast<MT_MFUNC>(&::cZCEffectColorControl::setDefaultColor), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Color to ShadowColor", static_cast<MT_MFUNC>(&::cZCEffectColorControl::copyColorToShadowColor), 10u);
+const MtDTI& cZCEFLControl::cResourceSet::getDTI() const {
+    return cZCEFLControl::cResourceSet::DTI;
 }
 
-MtUI* cZCEffectColorControl::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void cZCEffectColorControl::setDefaultColor() {
-    MtColorHLS SetCol;
-    SetCol.h = 0.0f;
-    SetCol.l = 0.5f;
-    SetCol.s = 1.0f;
-    SetCol.a = 1.0f;
-    MtColorF t1 = SetCol.toRGB();
-    MtColor t2;
-    t2.r = t1.r > 1.0f ? 255 : (u8)(t1.r * 255.0f);
-    t2.g = t1.g > 1.0f ? 255 : (u8)(t1.g * 255.0f);
-    t2.b = t1.b > 1.0f ? 255 : (u8)(t1.b * 255.0f);
-    t2.a = t1.a > 1.0f ? 255 : (u8)(t1.a * 255.0f);
-    mColor.rgba = t2.rgba;
-    mColorBlend = 0.6f;
-    mIntensity = 0.0f;
-}
-
-void cZCEffectColorControl::copyColorToShadowColor() {
-    mShadowColor.rgba = mColor.rgba;
-}
-
-__attribute__((weak)) MtObject* cZCEffectColorControl::MyDTI::newInstance() const {
-    DDON_STUB("cZCEffectColorControl::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cZCEffectColorControlBase::getDTI() const {
-    return cZCEffectColorControlBase::DTI;
-}
-
-MtObject* cZCEffectColorControlBase::MyDTI::newInstance() const {
-    return new (16u) ::cZCEffectColorControlBase;
-}
-
-const MtDTI& cZCEffectColorControlColorOff::getDTI() const {
-    return cZCEffectColorControlColorOff::DTI;
-}
-
-MtObject* cZCEffectColorControlColorOff::MyDTI::newInstance() const {
-    return new (16u) ::cZCEffectColorControlColorOff;
-}
-
-const MtDTI& cZCEffectColorControlDayOff::getDTI() const {
-    return cZCEffectColorControlDayOff::DTI;
-}
-
-MtObject* cZCEffectColorControlDayOff::MyDTI::newInstance() const {
-    return new (16u) ::cZCEffectColorControlDayOff;
-}
-
-const MtDTI& cZCEffectColorControlDisregard::getDTI() const {
-    return cZCEffectColorControlDisregard::DTI;
-}
-
-MtObject* cZCEffectColorControlDisregard::MyDTI::newInstance() const {
-    return new (16u) ::cZCEffectColorControlDisregard;
-}
-
-const MtDTI& cZCEffectColorControlNightOff::getDTI() const {
-    return cZCEffectColorControlNightOff::DTI;
-}
-
-MtObject* cZCEffectColorControlNightOff::MyDTI::newInstance() const {
-    return new (16u) ::cZCEffectColorControlNightOff;
-}
-
-const MtDTI& cZCEffectColorControlWater::getDTI() const {
-    return cZCEffectColorControlWater::DTI;
-}
-
-MtObject* cZCEffectColorControlWater::MyDTI::newInstance() const {
-    return new (16u) ::cZCEffectColorControlWater;
+const MtDTI& cZCEFLControl::getDTI() const {
+    return cZCEFLControl::DTI;
 }
 
 const MtDTI& cZCEffectControl::getDTI() const {
     return cZCEffectControl::DTI;
 }
 
-MtObject* cZCEffectControl::MyDTI::newInstance() const {
-    return new (16u) cZCEffectControl;
+const MtDTI& cZCEffectColorControlColorOff::getDTI() const {
+    return cZCEffectColorControlColorOff::DTI;
+}
+
+const MtDTI& cZCEffectColorControlDisregard::getDTI() const {
+    return cZCEffectColorControlDisregard::DTI;
+}
+
+const MtDTI& cZCEffectColorControlNightOff::getDTI() const {
+    return cZCEffectColorControlNightOff::DTI;
+}
+
+const MtDTI& cZCEffectColorControlDayOff::getDTI() const {
+    return cZCEffectColorControlDayOff::DTI;
+}
+
+const MtDTI& cZCEffectColorControlWater::getDTI() const {
+    return cZCEffectColorControlWater::DTI;
+}
+
+const MtDTI& cZCEffectColorControlBase::getDTI() const {
+    return cZCEffectColorControlBase::DTI;
 }
 
 inline cZCEffectColorControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

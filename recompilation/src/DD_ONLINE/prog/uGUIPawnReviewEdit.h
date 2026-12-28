@@ -223,7 +223,54 @@ inline void* uGUIPawnReviewEdit::RadioButton::operator new(size_t sz, void* p_ad
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIPawnReviewEdit::radioButtonSelect(u32 index) {
+    for (u32 i = 0; i < mRadioButtons.size(); i++) {
+        const bool is_select = i == index;
+        mRadioButtons[i].setSelect(0, is_select);
+    }
+}
+
+inline const CPawnFeedback& uGUIPawnReviewEdit::refPawnFeedback() const {
+    // unproven
+    return mPawnFeedback;
+}
+
 inline uGUIPawnReviewEdit::RadioButton::RadioButton() : mpINST_msg_list(nullptr), mpOBJ_msg_list_m_list(nullptr) {
+}
+
+inline MtAllocator* uGUIPawnReviewEdit::RadioButton::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPawnReviewEdit::RadioButton::DTI);
+}
+
+inline void* uGUIPawnReviewEdit::RadioButton::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIPawnReviewEdit::RadioButton::DTI.::MtDTI::getID());
+}
+
+inline void uGUIPawnReviewEdit::RadioButton::setMessage(MT_CTSTR msg) {
+    if (mpOBJ_msg_list_m_list != nullptr) {
+        setObjectMessage(mpOBJ_msg_list_m_list, msg, 0, false);
+    } else {
+        uGUIBase::cReferenceUIRadioButton::setMessage(0, msg);
+    }
+}
+
+inline void uGUIPawnReviewEdit::RadioButton::setup(uGUIBase* base, u32 instRadioButtonId, u32 instMessageId) {
+    if (base == nullptr) {
+        return;
+    }
+    cGUIInstAnimation* inst_radio_button;
+    base->getCastInstance(inst_radio_button, instRadioButtonId);
+    if (inst_radio_button == nullptr) {
+        return;
+    }
+    uGUIBase::cReferenceUIRadioButton::setup(base, inst_radio_button, 1, 0, MtVector2::Zero);
+    cGUIInstAnimation* inst_message;
+    base->getCastInstance(inst_message, instMessageId);
+    if (inst_message == nullptr) {
+        return;
+    }
+    mpINST_msg_list = inst_message;
+    base->getCastObject(mpOBJ_msg_list_m_list, inst_message, 2);
 }
 
 inline void* uGUIPawnReviewEdit::operator new(size_t sz, u32 align) {
@@ -232,10 +279,6 @@ inline void* uGUIPawnReviewEdit::operator new(size_t sz, u32 align) {
 
 inline void uGUIPawnReviewEdit::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPawnReviewEdit::DTI)->memFree(p_addr);
-}
-
-inline void* uGUIPawnReviewEdit::RadioButton::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::uGUIPawnReviewEdit::RadioButton::DTI)->memAlloc(sz, align, ::uGUIPawnReviewEdit::RadioButton::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPawnReviewEdit::RadioButton::operator delete(void* p_addr) {

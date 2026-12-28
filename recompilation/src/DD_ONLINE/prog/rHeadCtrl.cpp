@@ -17,20 +17,20 @@
 extern template __attribute__((noinline)) void rTbl2<cHeadCtrl>::allocData(unsigned int);
 #endif
 
-const MtDTI& cHeadCtrl::getDTI() const {
-    return cHeadCtrl::DTI;
-}
-
 inline cHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cHeadCtrl::MyDTI cHeadCtrl::DTI("cHeadCtrl", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rHeadCtrl::MyDTI rHeadCtrl::DTI("rHeadCtrl", &::rTbl2Base::DTI, 184ul, 0u, 0u);
 
 MtObject* cHeadCtrl::MyDTI::newInstance() const {
     return new (16u) cHeadCtrl;
 }
 
-const MtDTI& rHeadCtrl::getDTI() const {
-    return rHeadCtrl::DTI;
+MtObject* rHeadCtrl::MyDTI::newInstance() const {
+    return new (16u) rHeadCtrl;
 }
 
 bool rHeadCtrl::loadData(MtDataReader& r, cHeadCtrl* pData) {
@@ -44,14 +44,6 @@ bool rHeadCtrl::loadData(MtDataReader& r, cHeadCtrl* pData) {
     pData->mPitchLimit.x = r.readF32();
     pData->mPitchLimit.y = r.readF32();
     return true;
-}
-
-MT_CTSTR rHeadCtrl::getExt() const {
-    return "head_ctrl";
-}
-
-u32 rHeadCtrl::getDataVersion() const {
-    return 1;
 }
 
 bool rHeadCtrl::loadCore(MtDataReader& r) {
@@ -70,12 +62,20 @@ bool rHeadCtrl::loadCore(MtDataReader& r) {
         return rTbl2<cHeadCtrl>::loadCore(r);
 }
 
-inline rHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rHeadCtrl::getDTI() const {
+    return rHeadCtrl::DTI;
+}
 
-rHeadCtrl::MyDTI rHeadCtrl::DTI("rHeadCtrl", &::rTbl2Base::DTI, 184ul, 0u, 0u);
+MT_CTSTR rHeadCtrl::getExt() const {
+    return "head_ctrl";
+}
 
-MtObject* rHeadCtrl::MyDTI::newInstance() const {
-    return new (16u) rHeadCtrl;
+u32 rHeadCtrl::getDataVersion() const {
+    return 1;
+}
+
+const MtDTI& cHeadCtrl::getDTI() const {
+    return cHeadCtrl::DTI;
 }
 
 template cHeadCtrl* rTbl2<cHeadCtrl>::getData(unsigned int);

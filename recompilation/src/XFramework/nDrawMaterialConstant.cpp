@@ -8,11 +8,18 @@
 #define DDON_STUB(name)
 #endif
 
+inline nDraw::MaterialConstant::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::MaterialConstant::MyDTI nDraw::MaterialConstant::DTI("nDraw::MaterialConstant", &::nDraw::Material::DTI, 208ul, 0u, 0u);
+
+MtObject* nDraw::MaterialConstant::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::MaterialConstant;
+}
+
 void nDraw::MaterialConstant::usage() {
 }
 
-const MtDTI& nDraw::MaterialConstant::getDTI() const {
-    return nDraw::MaterialConstant::DTI;
+nDraw::MaterialConstant::~MaterialConstant() {
 }
 
 void nDraw::MaterialConstant::createProperty(MtPropertyList& s) {
@@ -23,14 +30,7 @@ MtUI* nDraw::MaterialConstant::createUI(MtProperty& prop) {
     return this->::nDraw::Material::createUI(prop);
 }
 
-nDraw::MaterialConstant::~MaterialConstant() {
-}
-
-inline nDraw::MaterialConstant::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nDraw::MaterialConstant::MyDTI nDraw::MaterialConstant::DTI("nDraw::MaterialConstant", &::nDraw::Material::DTI, 208ul, 0u, 0u);
-
-MtObject* nDraw::MaterialConstant::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::MaterialConstant;
+const MtDTI& nDraw::MaterialConstant::getDTI() const {
+    return nDraw::MaterialConstant::DTI;
 }
 

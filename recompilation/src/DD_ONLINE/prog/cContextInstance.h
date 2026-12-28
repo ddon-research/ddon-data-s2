@@ -46,8 +46,10 @@ class rCharacterEdit;
 class sContextManager;
 class sPlayerManager;
 class sQuestManagerExt;
+class uControlNpc;
 class uEm010210;
 class uEm011400;
+class uEm015720;
 class uEnemy;
 
 // Declarations
@@ -86,6 +88,7 @@ class cContextInstance : public cContext
     friend class sContextManager;
     friend class sPlayerManager;
     friend class sQuestManagerExt;
+    friend class uControlNpc;
 public:
     enum
     {
@@ -487,6 +490,7 @@ class cContextInstEm : public cContextInstChar
 {
     friend class uEm010210;
     friend class uEm011400;
+    friend class uEm015720;
     friend class uEnemy;
 public:
     class MyDTI;
@@ -541,6 +545,7 @@ public:
 
 class cContextInstHm : public cContextInstChar
 {
+    friend class cContextInstPl;
     friend class cContextInterface;
     friend class sContextManager;
 public:
@@ -1462,6 +1467,13 @@ inline bool cContextInstChar::addEnemyStatusGroup(u32 group, u32 subGroup) {
     return true;
 }
 
+inline void cContextInstChar::addOcdActiveMsg(const nObjCondition::stOcdActiveMsg& msg) {
+    if (mOcdActiveMsgNum < 75) {
+        mOcdActiveMsgArray[mOcdActiveMsgNum].setOcdActiveMsg(msg);
+        mOcdActiveMsgNum++;
+    }
+}
+
 inline cContextInstChar::cContextInstChar() {
     cContextInstChar::reset();
 }
@@ -1471,6 +1483,14 @@ inline u32 cContextInstChar::getEnemyStatusGroup(u32 idx) const {
         return mEnemyStatusGroupNo[idx];
     }
     return 0;
+}
+
+inline HP_DATATYPE cContextInstChar::getHpMax(u32 i) const {
+    return getHpMaxPrivate(i);
+}
+
+inline HP_DATATYPE cContextInstChar::getHpMaxPrivate(u32 index) const {
+    return mHpMax_pri[index];
 }
 
 inline f32 cContextInstChar::getOcdActiveTimer(u32 bank, u32 index) const {
@@ -1489,8 +1509,22 @@ inline bool cContextInstChar::isOcdActive(u32 bank, u32 index) const {
     return mOcdActiveData[bank][index].mActiveLv != 0;
 }
 
+inline bool cContextInstChar::isOcdTimerReset(u32 bank, u32 index) const {
+    if ((mOcdTimerResetBit[bank] & (1 << index)) != 0) {
+        return true;
+    }
+    return false;
+}
+
 inline void* cContextInstChar::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cContextInstChar::DTI)->memAlloc(sz, align, ::cContextInstChar::DTI.::MtDTI::getID());
+}
+
+inline void cContextInstChar::resetOcdMsgArray() {
+    for (u32 i = 0; i < 75; i++) {
+        mOcdActiveMsgArray[i].reset();
+    }
+    mOcdActiveMsgNum = 0;
 }
 
 inline void cContextInstChar::setActExParam(u32 idx, const nActionManager::stActExParam* pSrc) {
@@ -1532,8 +1566,29 @@ inline cContextInstEm::cContextInstEm() {
     mLastEnchantElementType = static_cast<nDDOGame::ELEMENT_TYPE>(1);
 }
 
+inline f32 cContextInstEm::getBellowTimer() const {
+    return mBellowTimer;
+}
+
 inline void* cContextInstEm::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cContextInstEm::DTI)->memAlloc(sz, align, ::cContextInstEm::DTI.::MtDTI::getID());
+}
+
+inline void cContextInstEm::setBellowTimer(f32 time) {
+    mBellowTimer = time;
+}
+
+inline void cContextInstEm::setFirstBellow(bool flg) {
+    mFlgFirstBellow = flg;
+}
+
+inline void cContextInstEm::setLastEnchantType(const nDDOGame::ELEMENT_TYPE type) {
+    mLastEnchantElementType = type;
+}
+
+inline cContextPlayerInfo& cContextInstHm::getContextPlayerInfo() {
+    // unproven
+    return mPlayerInfo;
 }
 
 inline u16 cContextInstHm::getEquipData(u8 category, u8 type, bool isMarge) const {
@@ -1552,6 +1607,10 @@ inline bool cContextInstHm::getPawnTalkSituationFlag(u32 flag) const {
     return mPawnTalkSituationFlag.check(flag);
 }
 
+inline void cContextInstHm::setFJobWork1(f32 NewValue) {
+    mFJobWork1 = NewValue;
+}
+
 inline void cContextInstHm::setName(const CHAR_NAME& name) {
     mName.setName(name);
 }
@@ -1560,12 +1619,32 @@ inline void cContextInstHm::setPawnTalkCharId(u32 idx, s32 charId) {
     mPawnTalkCharId[idx] = charId;
 }
 
+inline void cContextInstHm::setPawnTalkSituationFlag(u32 flag, bool on) {
+    if (on) {
+        mPawnTalkSituationFlag.set(flag);
+    } else {
+        mPawnTalkSituationFlag.off(flag);
+    }
+}
+
 inline cContextInstNpc::cContextInstNpc() {
     // unproven
 }
 
 inline void* cContextInstNpc::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cContextInstNpc::DTI)->memAlloc(sz, align, ::cContextInstNpc::DTI.::MtDTI::getID());
+}
+
+inline cContextInstPl::cContextInstPl() {
+    // unproven
+}
+
+inline MtAllocator* cContextInstPl::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cContextInstPl::DTI);
+}
+
+inline void* cContextInstPl::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cContextInstPl::DTI.::MtDTI::getID());
 }
 
 inline bool cContextInstance::isCreateFirst() const {
@@ -1580,8 +1659,20 @@ inline bool cContextInstance::isSync(bool isPartySync) const {
     return (mIsValid & checkAttr) == checkAttr;
 }
 
+inline void cContextInstance::onCreate() {
+    mIsValid |= 4;
+}
+
 inline void cContextInstance::onPartySync() {
     mIsValid |= ATTR_PARTY_SYNC;
+}
+
+inline void cContextInstance::onSync() {
+    mIsValid |= ATTR_SYNC;
+}
+
+inline void cContextInstance::onValid() {
+    mIsValid |= ATTR_VALID;
 }
 
 inline void cContextInstChar::operator delete(void* p_addr) {

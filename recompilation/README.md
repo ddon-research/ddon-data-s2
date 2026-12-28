@@ -63,10 +63,10 @@ Put the line back, and the workflow passes. [Change a function](docs/changing-a-
 
 | The game's 115,740 functions | Functions |
 | --- | ---: |
-| Proven: a body, equivalent to the game's machine code | 70,771 |
-| Written: a body that is not proven | 1,160 |
-| Stub: a definition without its body | 8,317 |
-| Missing: no definition | 1,444 |
+| Proven: a body, equivalent to the game's machine code | 77,631 |
+| Written: a body that is not proven | 154 |
+| Stub: a definition without its body | 3,069 |
+| Missing: no definition | 838 |
 | Without debug information: no source | 34,048 |
 
 | The PC client's 245,908 resource files, with this project's library | Files |

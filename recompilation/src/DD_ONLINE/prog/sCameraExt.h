@@ -23,6 +23,8 @@ class aStage;
 class cCamExParam;
 class cCamImpBase;
 class cCamImpNml;
+class cCameraQuake;
+class cJob02Custom06;
 class cOpeningMovie;
 class rCameraParamList;
 class rCameraQuakeList;
@@ -31,6 +33,7 @@ class uCamera;
 class uCameraGame;
 class uDDOModel;
 class uFreeCamera;
+class uGUIGameMenu;
 
 // Declarations
 class sCameraExt;
@@ -53,8 +56,11 @@ class sCameraExt : public sCamera
     friend class aStage;
     friend class cCamImpBase;
     friend class cCamImpNml;
+    friend class cCameraQuake;
+    friend class cJob02Custom06;
     friend class cOpeningMovie;
     friend class uCameraGame;
+    friend class uGUIGameMenu;
 public:
     enum FREE_CAMERA_TYPE
     {
@@ -250,6 +256,7 @@ inline f32 sCameraExt::getCameraOffsetX() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rCameraParamList.h"
 
 inline bool sCameraExt::gcfCk(sCameraExt::GAME_CAMERA_FLAG flag) {
     // unproven
@@ -262,6 +269,34 @@ inline void sCameraExt::gcfOff(sCameraExt::GAME_CAMERA_FLAG flag) {
 
 inline void sCameraExt::gcfOn(sCameraExt::GAME_CAMERA_FLAG flag) {
     mGcf.set(flag);
+}
+
+inline const cCamExParam* sCameraExt::getCameraParamJob(u32 no) {
+    if (no >= mprParamListJob->mParamList.length()) {
+        return nullptr;
+    }
+    return mprParamListJob->getParam(no);
+}
+
+inline f32 sCameraExt::getExtendAnimationTime() const {
+    return mExtendAnimationTime;
+}
+
+inline MtRect sCameraExt::getGameScreenRect() {
+    MtRect rect = getScreenRect();
+    if (mRateFix) {
+        f32 z = (rect.h() - rect.w() * mGameScreenRectVRatio) * 0.5f;
+        s32 v = z;
+        if (v > 0) {
+            rect.t += v;
+            rect.b -= v;
+        }
+    }
+    return rect;
+}
+
+inline const MtHermiteCurve sCameraExt::getRecoilCurve() const {
+    return mRecoilCurve;
 }
 
 inline f32 sCameraExt::getRecoilFrameX() const {
@@ -280,6 +315,10 @@ inline f32 sCameraExt::getRecoilScaleY() const {
     return mRecoilScaleY;
 }
 
+inline bool sCameraExt::isBehindPlayer() {
+    return mSetBehindPlayer;
+}
+
 inline bool sCameraExt::isCtrlLStick() const {
     return mIsCtrlLStick;
 }
@@ -288,8 +327,16 @@ inline bool sCameraExt::isPhotoModeException() const {
     return mPhotoModeException;
 }
 
+inline bool sCameraExt::isRateFix() const {
+    return mRateFix;
+}
+
 inline void sCameraExt::setDefaultPreset(u8 preset) {
     mDefaultPreset = preset;
+}
+
+inline void sCameraExt::setExtendAnimationTime(f32 deltaTime) {
+    mExtendAnimationTime = deltaTime;
 }
 
 inline MtAllocator* sCameraExt::getAllocator() {

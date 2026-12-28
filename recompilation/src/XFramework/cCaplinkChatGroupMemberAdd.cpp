@@ -19,12 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ChatGroupMemberAddAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::ChatGroupMemberAddReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ChatGroupMemberAddReqCtx::getDTI() const {
-    return nCaplink::ChatGroupMemberAddReqCtx::DTI;
+nCaplink::ChatGroupMemberAddReqCtx::MyDTI nCaplink::ChatGroupMemberAddReqCtx::DTI("ChatGroupMemberAddReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
+
+MtObject* nCaplink::ChatGroupMemberAddReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatGroupMemberAddReqCtx;
 }
 
 void* nCaplink::ChatGroupMemberAddReqCtx::operator new(size_t sz, u32 align) {
@@ -123,14 +123,6 @@ void nCaplink::ChatGroupMemberAddReqCtx::request() {
     }
 }
 
-inline nCaplink::ChatGroupMemberAddReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ChatGroupMemberAddReqCtx::MyDTI nCaplink::ChatGroupMemberAddReqCtx::DTI("ChatGroupMemberAddReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
-
-MtObject* nCaplink::ChatGroupMemberAddReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ChatGroupMemberAddReqCtx;
-}
-
 void nCaplink::ChatGroupMemberAddReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -166,5 +158,13 @@ void nCaplink::ChatGroupMemberAddReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ChatGroupMemberAddReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ChatGroupMemberAddReqCtx::getDTI() const {
+    return nCaplink::ChatGroupMemberAddReqCtx::DTI;
+}
+
+void nCaplink::ChatGroupMemberAddAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

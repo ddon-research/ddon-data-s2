@@ -21,8 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkMsgData::getDTI() const {
-    return cTalkMsgData::DTI;
+inline cTalkMsgData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkMsgData::MyDTI cTalkMsgData::DTI("cTalkMsgData", &::MtObject::DTI, 80ul, 0u, 0u);
+
+MtObject* cTalkMsgData::MyDTI::newInstance() const {
+    return new (16u) cTalkMsgData;
 }
 
 void* cTalkMsgData::operator new(size_t sz, u32 align) {
@@ -37,17 +41,6 @@ cTalkMsgData::cTalkMsgData() {
     mDispGrpNo = 0;
     mDispPageNo = 0;
     reset();
-}
-
-cTalkMsgData::~cTalkMsgData() {
-    reset();
-}
-
-void cTalkMsgData::createProperty(MtPropertyList& s) {
-}
-
-MtUI* cTalkMsgData::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
 }
 
 void cTalkMsgData::reset() {
@@ -73,6 +66,17 @@ void cTalkMsgData::reset() {
     mVoiceReqData.erase();
     getAllocator()->memFree(mpDispedMsgNo);
     mpDispedMsgNo = nullptr;
+}
+
+cTalkMsgData::~cTalkMsgData() {
+    reset();
+}
+
+void cTalkMsgData::createProperty(MtPropertyList& s) {
+}
+
+MtUI* cTalkMsgData::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 void cTalkMsgData::setMsgData(rGUIMessage* pMsgData) {
@@ -134,6 +138,14 @@ void cTalkMsgData::setVoiceReqTblFromQuest(u32 QuestNo) {
                 mVoiceReqData.add(pData);
             }
         }
+    }
+}
+
+u32 cTalkMsgData::getGrpDataNum() {
+    if (mpMsgSetData != nullptr) {
+        return mpMsgSetData->getMsgGroupNum();
+    } else {
+        return 0;
     }
 }
 
@@ -310,14 +322,6 @@ MT_CTSTR cTalkMsgData::getMessage() {
         }
     } else {
         return "";
-    }
-}
-
-u32 cTalkMsgData::getGrpDataNum() {
-    if (mpMsgSetData != nullptr) {
-        return mpMsgSetData->getMsgGroupNum();
-    } else {
-        return 0;
     }
 }
 
@@ -536,15 +540,6 @@ s32 cTalkMsgData::getVoiceReqNo() {
     }
 }
 
-rSoundStreamRequest* cTalkMsgData::getVoiceReqResource(u32 NpcId) {
-    for (u32 i = 0; i < mVoiceReqData.length(); i++) {
-        if (mVoiceReqData[i]->mNpcId == NpcId) {
-            return mVoiceReqData[i]->mpRequest;
-        }
-    }
-    return nullptr;
-}
-
 u32 cTalkMsgData::getSetMotionNo() {
     if (mpMsgSetData != nullptr) {
         rMsgSet::cMsgGroup* pGrp = mpMsgSetData->getGroupData(mDispGrpNo);
@@ -563,12 +558,17 @@ u32 cTalkMsgData::getSetMotionNo() {
     }
 }
 
-inline cTalkMsgData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+rSoundStreamRequest* cTalkMsgData::getVoiceReqResource(u32 NpcId) {
+    for (u32 i = 0; i < mVoiceReqData.length(); i++) {
+        if (mVoiceReqData[i]->mNpcId == NpcId) {
+            return mVoiceReqData[i]->mpRequest;
+        }
+    }
+    return nullptr;
+}
 
-cTalkMsgData::MyDTI cTalkMsgData::DTI("cTalkMsgData", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* cTalkMsgData::MyDTI::newInstance() const {
-    return new (16u) cTalkMsgData;
+const MtDTI& cTalkMsgData::getDTI() const {
+    return cTalkMsgData::DTI;
 }
 
 cVoiceReqTbl::~cVoiceReqTbl() {

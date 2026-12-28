@@ -123,9 +123,6 @@ inline void* cShlParamNotifyCatch::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cShlParamNotifyCatch::cShlParamNotifyCatch() : mIsOwnerCatch(true), mNotifyAttrFlag(0u) {
-}
-
 inline bool cShlParamNotifyCatch::isOwnerCatch() const {
     return this->mIsOwnerCatch;
 }
@@ -144,8 +141,21 @@ inline uShlNotifyCatch::uShlNotifyCatch() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
 
+inline cShlParamNotifyCatch::cShlParamNotifyCatch() {
+    mIsOwnerCatch = true;
+    mNotifyAttrFlag = 0;
+}
+
+inline MtAllocator* cShlParamNotifyCatch::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamNotifyCatch::DTI);
+}
+
 inline bool cShlParamNotifyCatch::isNotifyAttrFlagOn(u32 attr) const {
     return (mNotifyAttrFlag & attr) != 0;
+}
+
+inline void* cShlParamNotifyCatch::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cShlParamNotifyCatch::DTI.::MtDTI::getID());
 }
 
 inline bool uShlNotifyCatch::checkStateClutch() const {

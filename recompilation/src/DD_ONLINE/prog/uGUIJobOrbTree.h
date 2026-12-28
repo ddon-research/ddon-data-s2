@@ -242,7 +242,7 @@ public:
         static void operator delete(void* p_addr, u32 align);
         static void operator delete[](void* p_addr, u32 align);
         cSphereInfo();
-        inline virtual ~cSphereInfo();
+        virtual ~cSphereInfo();
     public:
         const CJobOrbDevoteElement* mpData;  // offset: 0x28
         MtTypedArray<uGUIJobOrbTree::cSphereInfo> mNext;  // offset: 0x30
@@ -510,14 +510,187 @@ inline uGUIJobOrbTree::cLineInfo::cLineInfo() : uGUIBase::cScrollListInfoBase(0.
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+
+inline void uGUIJobOrbTree::clearRequest(u32 flag) {
+    mRequestFlag &= ~(1u << flag);
+}
+
+inline uGUIJobOrbTree::cSphereInfo* uGUIJobOrbTree::getCurrentInfo() {
+    return getInfo(mList.mListCtrl.getListPos());
+}
+
+inline uGUIJobOrbTree::cSphereInfo* uGUIJobOrbTree::getInfo(u32 index) {
+    return static_cast<cSphereInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUIJobOrbTree::cSphereInfo* uGUIJobOrbTree::getInfoFromElementId(u32 id) {
+    MtTypedArray<uGUIBase::cScrollListInfoBase>& list = mList.mListCtrl.getListInfo();
+    for (u32 i = 0; i < list.length(); i++) {
+        cSphereInfo* pInfo = static_cast<cSphereInfo*>(list[i]);
+        if (pInfo != nullptr && pInfo->mpData != nullptr && pInfo->mpData->m_unElementID == id) {
+            return pInfo;
+        }
+    }
+    return nullptr;
+}
+
+inline bool uGUIJobOrbTree::isCompleteLoadQuestArchive(u32 job_id) {
+    const u32 job_index = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job_id));
+    const MtTypedArray<CDataCommonU32>& quest_list = mQuestIdList[job_index];
+    for (u32 i = 0; i < quest_list.length(); i++) {
+        const CDataCommonU32* pQuestId = quest_list[i];
+        if (pQuestId != nullptr && !sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(nQuest::QUEST_ID(pQuestId->m_unvalue))) {
+            return false;
+        }
+    }
+    mIsLoading = false;
+    return true;
+}
+
+inline bool uGUIJobOrbTree::isConnect(const MtTypedArray<uGUIJobOrbTree::cSphereInfo>& prev_list) {
+    for (u32 i = 0; i < prev_list.length(); i++) {
+        cSphereInfo* pInfo = prev_list[i];
+        if (pInfo != nullptr && pInfo->mpData != nullptr && !pInfo->mpData->m_bIsReleased) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline bool uGUIJobOrbTree::isReleasedJob(u32 job_id) {
+    const JobChangeInfoVec& list = static_cast<sGUIExt*>(sGUI::getInstance())->getJobChangeList(0);
+    for (u32 i = 0; i < list.length(); i++) {
+        const CJobChangeInfo* pInfo = list[i];
+        if (pInfo && pInfo->m_ucJobID == job_id) {
+            return true;
+        }
+    }
+    return false;
+}
 
 inline bool uGUIJobOrbTree::isRequest(u32 flag) {
     return (mRequestFlag & (1u << flag)) != 0;
 }
 
+inline void uGUIJobOrbTree::loadQuestArchive(u32 job_id) {
+    const u32 job_index = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job_id));
+    for (u32 i = 0; i < mQuestIdList[job_index].length(); i++) {
+        if (static_cast<const MtTypedArray<CDataCommonU32>&>(mQuestIdList[job_index])[i] != nullptr) {
+            sQuestManagerExt::getInstance()->loadQuestResource(nQuest::QUEST_ID(static_cast<const MtTypedArray<CDataCommonU32>&>(mQuestIdList[job_index])[i]->m_unvalue));
+        }
+    }
+    mIsLoading = true;
+}
+
+inline void uGUIJobOrbTree::requestGetJobOrbTreeElementListEx(u32 job_id) {
+    if (job_id == 0) {
+        return;
+    }
+    const u32 job_index = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job_id));
+    const MtTypedArray<CDataJobOrbDevoteElement>& element_list = mElementList[job_index];
+    if (element_list.length() != 0) {
+        return;
+    }
+    if (mRequestJobId == 0) {
+        mRequestJobId = job_id;
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIJobOrbTree::requestGetJobOrbTreeElementList);
+            mServerCommandStatusRsv = cNetGameServer::COM_GET_JOB_ORB_TREE_ELEMENT_LIST;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIJobOrbTree::callbackGetJobOrbTreeElementListEx);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIJobOrbTree::requestGetJobOrbTreeElementList);
+            mServerCommandStatus = cNetGameServer::COM_GET_JOB_ORB_TREE_ELEMENT_LIST;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIJobOrbTree::callbackGetJobOrbTreeElementListEx);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else {
+        mNextRequestJobId = job_id;
+    }
+}
+
+inline void uGUIJobOrbTree::requestServer(u32 next_flow_id) {
+    if (mFlowId != FLOW_SERVER_WAIT) {
+        setFlowId(FLOW_SERVER_WAIT);
+    }
+    mFlowIdNext = next_flow_id;
+    requestNext();
+}
+
+inline void uGUIJobOrbTree::setRequest(u32 flag) {
+    mRequestFlag |= 1 << flag;
+}
+
+inline void uGUIJobOrbTree::setupExplain() {
+    setupExplain(getCurrentInfo());
+}
+
+inline void uGUIJobOrbTree::setupHaveOrb() {
+    mTempStr.format("%llu", sItemManager::getInstance()->getDogma());
+    setObjectMessage(mMain.mpObjMsgOrbNum, mTempStr.ptr(), 0, false);
+    setObjectMessage(mMain.mpObjMsgHaveOrb, getGMDMsg(8, 0), 0, false);
+}
+
+inline void uGUIJobOrbTree::updateGetAnimation() {
+    if (mList.mpInstAnimFocus && !mList.mpInstAnimFocus->isAnimationEnd()) {
+        return;
+    }
+    cGUIUtility::setSequenceId(mList.mpInstAnimFocus, 1, true);
+    requestNotice();
+    setFlowId(FLOW_SELECT);
+}
+
+inline MtAllocator* uGUIJobOrbTree::cLineInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIJobOrbTree::cLineInfo::DTI);
+}
+
 inline uGUIJobOrbTree::cLineItem::cLineItem() : mpInstAnim(nullptr) {
     // unproven
     mItemType = ITEM_TYPE_LINE;
+}
+
+inline MtAllocator* uGUIJobOrbTree::cLineItem::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIJobOrbTree::cLineItem::DTI);
+}
+
+inline void* uGUIJobOrbTree::cLineItem::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIJobOrbTree::cLineItem::DTI.::MtDTI::getID());
+}
+
+inline uGUIJobOrbTree::cSphereInfo::cSphereInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mpData(nullptr), mIndex(0), mPosX(0), mPosY(0), mIsConnect(false), mIsEnoughOrb(false), mIsQuestClear(false) {
+    mItemType = ITEM_TYPE_SPHERE;
+}
+
+inline MtAllocator* uGUIJobOrbTree::cSphereInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIJobOrbTree::cSphereInfo::DTI);
+}
+
+inline void* uGUIJobOrbTree::cSphereInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIJobOrbTree::cSphereInfo::DTI.::MtDTI::getID());
+}
+
+inline void uGUIJobOrbTree::stLineInfo::set(bool is_visible, bool is_active) {
+    mIsVisible = is_visible;
+    mIsActive = is_active;
+}
+
+inline void uGUIJobOrbTree::stLineItem::hide() {
+    cGUIUtility::setVisible(mpObjTex, false);
+    cGUIUtility::setVisible(mpObjTexBase, false);
+    cGUIUtility::setVisible(mpObjTexBG, false);
+}
+
+inline void uGUIJobOrbTree::stLineItem::setVisible(const uGUIJobOrbTree::stLineInfo& info) {
+    // unproven
+    if (info.mIsVisible) {
+        cGUIUtility::setVisible(this->mpObjTex, info.mIsActive);
+        cGUIUtility::setVisible(this->mpObjTexBase, true);
+        cGUIUtility::setVisible(this->mpObjTexBG, true);
+    }
 }
 
 inline uGUIJobOrbTree::stLineItem::stLineItem() : mpObjTex(nullptr), mpObjTexBase(nullptr), mpObjTexBG(nullptr) {

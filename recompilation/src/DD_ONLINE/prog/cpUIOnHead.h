@@ -75,6 +75,39 @@ inline void* cpUIOnHead::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cGUIUtility.h"
+#include "rOmParam.h"
+#include "uOmModel.h"
+
+inline void cpUIOnHead::setupGUI(bool createForce) {
+    bool is_gui = false;
+    MT_CTSTR name = nullptr;
+    if (mpModel != nullptr && mpModel->isOmModel()) {
+        cOmComponent& omComp = static_cast<uOmModel*>(mpModel)->mOmComp;
+        const cOmControl* pOmCtrl = omComp.mpOmControl;
+        if (omComp.isOnFlag(0x400)) {
+            is_gui = true;
+        } else if (pOmCtrl != nullptr) {
+            const cOmParam* pOmParam = pOmCtrl->mpOmParam;
+            if (pOmParam != nullptr) {
+                const u32 om_map_icon = pOmParam->mMapIcon;
+                if (om_map_icon != 0) {
+                    name = cGUIUtility::GetOmFuncClassName(pOmParam->mOmID);
+                    if (name == nullptr) {
+                        name = cGUIUtility::GetOmMapIconName(om_map_icon);
+                    }
+                    is_gui = true;
+                } else if (createForce || pOmParam->mOmID == 0x7f8d2 || pOmParam->mOmID == 0x7f94a || pOmParam->mOmID == 0x94ed0) {
+                    is_gui = true;
+                }
+            }
+        }
+    }
+    if (is_gui) {
+        setupOmUI(name);
+    }
+    mIsCreateGUI = false;
+}
 
 inline MtAllocator* cpUIOnHead::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpUIOnHead::DTI);

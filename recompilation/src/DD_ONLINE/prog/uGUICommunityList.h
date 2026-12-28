@@ -695,6 +695,18 @@ inline uGUICommunityList::cTabDataBlackList::cTabDataBlackList() {
 #include "sGUIExt.h"
 
 #include <stdio.h>
+inline void uGUICommunityList::changeDispMode() {
+    setDispMode(!mDispMode);
+}
+
+inline u32 uGUICommunityList::getExEndType() {
+    return mExEndType;
+}
+
+inline MT_CTSTR uGUICommunityList::getGMDMessage(u32 GmdIdx) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(getMessageRes(), GmdIdx);
+}
+
 inline bool uGUICommunityList::isExclude(u32 characterId) {
     if (mpExcludeList != nullptr) {
         for (u32 i = 0; i < mpExcludeList->length(); i++) {
@@ -706,12 +718,102 @@ inline bool uGUICommunityList::isExclude(u32 characterId) {
     return false;
 }
 
+inline void uGUICommunityList::setExcludeList(CommunityCharacterBaseInfoVec* pExcludeList) {
+    mpExcludeList = pExcludeList;
+}
+
+inline void uGUICommunityList::setTabPos() {
+    mOldTabPos = mTabPos;
+    if (mpTabCtrl != nullptr) {
+        s32 pos = mpTabCtrl->getCurrentPos();
+        u32 count = 0;
+        for (u32 i = 0; i < 32; i++) {
+            if (mModeBit & (1u << i)) {
+                if (count == pos) {
+                    mTabPos = i;
+                    break;
+                }
+                count++;
+            }
+        }
+    }
+}
+
+inline void uGUICommunityList::tabLeft() {
+    setTabPos();
+    if (mOldTabPos != mTabPos) {
+        mRoNo = 0;
+        mTab.setFocus(mTabPos, true, true);
+    }
+}
+
+inline void uGUICommunityList::tabRight() {
+    setTabPos();
+    if (mOldTabPos != mTabPos) {
+        mRoNo = 0;
+        mTab.setFocus(mTabPos, true, true);
+    }
+}
+
+inline uGUICommunityList::cScrollItemList::cScrollItemList(f32 Top, f32 Bottom, u32 index, u32 listType) : uGUIBase::cScrollListInfoBase(Top, Bottom), mIndex(index), mListType(listType) {
+}
+
+inline MtAllocator* uGUICommunityList::cScrollItemList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline u32 uGUICommunityList::cTabData::getCursorXSize() {
+    return mpOwner->getVariableParamU32FromId(7);
+}
+
+inline uGUICommunityList::cTabDataInData* uGUICommunityList::cTabData::getDataArray(u32 index) {
+    return mDataArray.at(index);
+}
+
+inline u32 uGUICommunityList::cTabData::getFlowId() {
+    return this->mFlowId;
+}
+
 inline void uGUICommunityList::cTabData::setComment(MT_STR pDst, MT_CTSTR pSrc) {
     MT_CHAR tmpComment[61];
     cGUIUtility::getStrFromCharNum(tmpComment, pSrc, 20, sizeof(tmpComment));
     MtString replaceWord;
     cGUIUtility::replaceNGWord(replaceWord, tmpComment, 0);
     snprintf(pDst, uGUICommunityList::cTabDataInData::STR_MAX_LENGTH, "%s", replaceWord.ptr());
+}
+
+inline void uGUICommunityList::cTabData::setFlowId(u32 set) {
+    mFlowId = set;
+}
+
+inline void uGUICommunityList::cTabData::setFocus(bool flag) {
+    this->mScrollList.setFocus(flag);
+}
+
+inline void uGUICommunityList::cTabData::setOwner(uGUICommunityList* set) {
+    mpOwner = set;
+}
+
+inline void uGUICommunityList::cTabData::switchCommentUnion(bool IsComment) {
+    for (u32 i = 0; i < mDataArray.length(); i++) {
+        getDataArray(i)->switchCommentUnion(IsComment);
+    }
+}
+
+inline MtAllocator* uGUICommunityList::cTabDataActiveList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUICommunityList::cTabDataActiveList::DTI);
+}
+
+inline MtAllocator* uGUICommunityList::cTabDataBlackList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUICommunityList::cTabDataBlackList::DTI);
+}
+
+inline MtAllocator* uGUICommunityList::cTabDataFriendList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUICommunityList::cTabDataFriendList::DTI);
 }
 
 inline void uGUICommunityList::cTabDataInData::clearData() {
@@ -738,6 +840,11 @@ inline cGUIInstance* uGUICommunityList::cTabDataInData::getInstancePointer(cGUII
         return pInst->getDuplicateInstanceFromId(instId);
     }
     return pInst->getInstanceFromId(instId);
+}
+
+inline MtAllocator* uGUICommunityList::cTabDataNearPlayerList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUICommunityList::cTabDataNearPlayerList::DTI);
 }
 
 inline MtAllocator* uGUICommunityList::getAllocator() {

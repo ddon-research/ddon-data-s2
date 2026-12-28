@@ -431,6 +431,7 @@ inline void* cZoneMultiStackNode::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cZoneLayout.h"
+#include "cZoneUnitCtrl.h"
 #include "../../XFramework/sZone.h"
 
 template <typename T>
@@ -448,8 +449,33 @@ inline s32 cZoneContactInfo::getHandle() {
     return mHandle;
 }
 
+inline MtVector3& cZoneContactInfo::getOffset() {
+    return mOffset;
+}
+
 inline bool cZoneContactInfo::isSameData(cZoneContactInfo* pData) {
+    // unproven
     return mHandle == pData->getHandle() && mGroupId == pData->getGroupId();
+}
+
+inline void cZoneContactInfo::setGroupId(s32 set) {
+    mGroupId = set;
+}
+
+inline void cZoneContactInfo::setHandle(s32 set) {
+    mHandle = set;
+}
+
+inline void cZoneContactInfo::setOffset(const MtVector3& set) {
+    mOffset = set;
+}
+
+inline void cZoneContactInfoList::addEndList(cZoneContactPairInfo* pSet) {
+    mContactPairListEnd.add(pSet);
+}
+
+inline void cZoneContactInfoList::addStartList(cZoneContactPairInfo* pSet) {
+    mContactPairListStart.add(pSet);
 }
 
 inline cZoneContactInfoList::cZoneContactInfoList() {
@@ -473,6 +499,11 @@ inline cZoneContactPairInfo::cZoneContactPairInfo() {
     // unproven
 }
 
+inline MtAllocator* cZoneContactPairInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cZoneContactPairInfo::DTI);
+}
+
 inline cZoneContactInfo* cZoneContactPairInfo::getBasic() {
     // unproven
     return &mBasic;
@@ -491,8 +522,44 @@ inline void* cZoneContactPairInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cZoneContactPairInfo::DTI)->memAlloc(sz, align, ::cZoneContactPairInfo::DTI.::MtDTI::getID());
 }
 
+inline void cZoneContactPairInfo::setBasicGroupId(s32 set) {
+    mBasic.setGroupId(set);
+}
+
+inline void cZoneContactPairInfo::setBasicHandle(s32 set) {
+    mBasic.setHandle(set);
+}
+
+inline void cZoneContactPairInfo::setBasicOffset(const MtVector3& set) {
+    mBasic.setOffset(set);
+}
+
+inline void cZoneContactPairInfo::setObjectGroupId(s32 set) {
+    mObject.setGroupId(set);
+}
+
+inline void cZoneContactPairInfo::setObjectHandle(s32 set) {
+    mObject.setHandle(set);
+}
+
+inline void cZoneContactPairInfo::setObjectOffset(const MtVector3& set) {
+    mObject.setOffset(set);
+}
+
+inline u32 cZoneListenerMulti::addZone(rZone* pZone, const MtVector3& pos) {
+    return mStack.addZone(pZone, pos);
+}
+
+inline u32 cZoneListenerMulti::addZone(rZone* pZone, const MtVector3& pos, const MtQuaternion& quat) {
+    return mStack.addZone(pZone, pos, quat);
+}
+
 inline cZoneListenerMulti::cZoneListenerMulti() {
     // unproven
+}
+
+inline void cZoneListenerMulti::moveMultiListener() {
+    cZoneMultiListener::moveMultiListener(&mStack);
 }
 
 inline void* cZoneListenerMulti::operator new(size_t sz, u32 align) {
@@ -520,12 +587,38 @@ inline cZoneMultiListener::stStack::stStack() : pElement(nullptr) {
     Handle = 0u;
 }
 
+inline cZoneCategoryUnitCtrl* cZoneMultiStack::getZoneCategoryUnitCtrl(const nZone::cLayoutElement* LERes) {
+    cZoneContents* pZoneContents = LERes->getContents(cZoneCategoryUnitCtrl::DTI, 0);
+    return static_cast<cZoneCategoryUnitCtrl*>(pZoneContents);
+}
+
+inline void cZoneMultiStackNode::addZoneContactInfoListEnd(cZoneContactPairInfo* pSet) {
+    mZoneContactInfoList.addEndList(pSet);
+}
+
+inline void cZoneMultiStackNode::addZoneContactInfoListStart(cZoneContactPairInfo* pSet) {
+    mZoneContactInfoList.addStartList(pSet);
+}
+
 inline cZoneMultiStackNode::cZoneMultiStackNode() {
     mZoneHandle = ::cZoneLayout::INVALID_HANDLE;
 }
 
+inline MtAllocator* cZoneMultiStackNode::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cZoneMultiStackNode::DTI);
+}
+
 inline u32 cZoneMultiStackNode::getZoneHandle() const {
     return this->mZoneHandle;
+}
+
+inline bool cZoneMultiStackNode::isZoneContactEnd(cZoneContactPairInfo* pData) {
+    return mZoneContactInfoList.isContactEnd(pData);
+}
+
+inline bool cZoneMultiStackNode::isZoneContactStart(cZoneContactPairInfo* pData) {
+    return mZoneContactInfoList.isContactStart(pData);
 }
 
 inline void* cZoneMultiStackNode::operator new(size_t sz, u32 align) {

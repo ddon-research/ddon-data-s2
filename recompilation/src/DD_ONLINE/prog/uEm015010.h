@@ -82,6 +82,10 @@ inline uEm015010::uEm015010() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uEm015010::setIsCalcYoroyoro(bool flg) {
+    mCalcYoroyoro = flg;
+}
+
 inline void* uEm015010::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uEm015010::DTI)->memAlloc(sz, align, ::uEm015010::DTI.::MtDTI::getID());
 }

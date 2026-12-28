@@ -192,9 +192,19 @@ inline void cGUIContentsExecutor::offStatus(u32 Status) {
 #include "sArchiveManager.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
+#include "../../XFramework/sNetwork.h"
+#include "sNetworkExt.h"
 
 inline cGUIContentsExecutor::cGUIContentsExecutor() {
     init(false);
+}
+
+inline bool cGUIContentsExecutor::checkChangeLeader() {
+    if (!mIsLeader && static_cast<sNetworkExt*>(sNetwork::getInstance())->isEntryLeader()) {
+        mIsLeader = true;
+        return true;
+    }
+    return false;
 }
 
 inline cGUIContentsExecutor::PR cGUIContentsExecutor::getProc() {
@@ -227,6 +237,12 @@ inline void cGUIContentsExecutor::init(bool isLeader) {
     mPawnNum = 0u;
     mIsSolo = false;
     nNet::resetEntryBoardInfo(mBoardInfo);
+}
+
+inline void cGUIContentsExecutor::setProc(cGUIContentsExecutor::PR pr) {
+    mOldProc = mProc;
+    mProc = pr;
+    mIsInit = true;
 }
 
 inline MtAllocator* cGUIContentsExecutor::getAllocator() {

@@ -33,6 +33,7 @@ namespace nNetwork { class Connect; }
 namespace nNetwork { class Context; }
 namespace nNetwork { class Match; }
 namespace nNetwork { class Protocol; }
+namespace nNetwork { class ProtocolBroadcast; }
 namespace nNetwork { class ProtocolStandard; }
 namespace nNetwork { class Route; }
 namespace nNetwork { class RpcNetSystem_Leave; }
@@ -65,6 +66,7 @@ namespace nNetwork {
         friend class nNetwork::Context;
         friend class nNetwork::Match;
         friend class nNetwork::Protocol;
+        friend class nNetwork::ProtocolBroadcast;
         friend class nNetwork::ProtocolStandard;
         friend class nNetwork::SessionDriver;
         friend class nNetwork::TagChecker;
@@ -309,6 +311,10 @@ inline nNetwork::Route& nNetwork::Session::getRoute(s32 route_index) {
 
 inline const nNetwork::SessionDatabase* nNetwork::Session::getSessionDatabase() const {
     return mpDatabase;
+}
+
+inline s32 nNetwork::Session::getState() const {
+    return mDriver.getState();
 }
 
 inline const MtNetUniqueId& nNetwork::Session::getUniqueId() const {

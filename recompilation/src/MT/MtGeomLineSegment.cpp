@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomLineSegment::getDTI() const {
-    return MtGeomLineSegment::DTI;
+inline MtGeomLineSegment::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomLineSegment::MyDTI MtGeomLineSegment::DTI("MtGeomLineSegment", &::MtGeomConvex::DTI, 48ul, 0u, 0u);
+
+MtObject* MtGeomLineSegment::MyDTI::newInstance() const {
+    return new (16u) MtGeomLineSegment;
 }
 
 void* MtGeomLineSegment::operator new(size_t sz, u32 align) {
@@ -52,6 +56,10 @@ void MtGeomLineSegment::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mLineSegment.p0", &mLineSegment.p0, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mLineSegment.p1", &mLineSegment.p1, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mLineSegment", &mLineSegment, 0u, 0u);
+}
+
+const MtDTI& MtGeomLineSegment::getDTI() const {
+    return MtGeomLineSegment::DTI;
 }
 
 void MtGeomLineSegment::getBoundingAABB(MtAABB& aabb) const {
@@ -471,13 +479,5 @@ void MtGeomLineSegment::addPos(const MtVector3& pos) {
     mLineSegment.p1.x = pos.x + mLineSegment.p1.x;
     mLineSegment.p1.y = pos.y + mLineSegment.p1.y;
     mLineSegment.p1.z = pos.z + mLineSegment.p1.z;
-}
-
-inline MtGeomLineSegment::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomLineSegment::MyDTI MtGeomLineSegment::DTI("MtGeomLineSegment", &::MtGeomConvex::DTI, 48ul, 0u, 0u);
-
-MtObject* MtGeomLineSegment::MyDTI::newInstance() const {
-    return new (16u) MtGeomLineSegment;
 }
 

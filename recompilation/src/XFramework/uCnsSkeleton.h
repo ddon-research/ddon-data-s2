@@ -197,6 +197,20 @@ inline uCnsSkeleton::cNode::cNode() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uCnsSkeleton::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uCnsSkeleton::cCnsChild::cCnsChild() {
+    // unproven
+}
+
+inline MtAllocator* uCnsSkeleton::cCnsChild::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsSkeleton::cCnsChild::DTI);
+}
+
 inline void uCnsSkeleton::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsSkeleton::DTI)->memFree(p_addr);
 }

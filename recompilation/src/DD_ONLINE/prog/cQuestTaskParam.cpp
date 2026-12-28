@@ -21,8 +21,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestTaskParam::getDTI() const {
-    return cQuestTaskParam::DTI;
+inline cQuestTaskParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestTaskParam::MyDTI cQuestTaskParam::DTI("cQuestTaskParam", &::MtObject::DTI, 496ul, 0u, 0u);
+
+inline cQuestTaskParam::cQuestPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestTaskParam::cQuestPoint::MyDTI cQuestTaskParam::cQuestPoint::DTI("cQuestTaskParam::cQuestPoint", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* cQuestTaskParam::MyDTI::newInstance() const {
+    return new (16u) cQuestTaskParam;
 }
 
 nQuest::QUEST_TYPE cQuestTaskParam::getQuestType() const {
@@ -39,13 +47,72 @@ cQuestTaskParam& cQuestTaskParam::setDistributionParams(const CQuestList& param)
     return setDistributionParams(param.m_unBaseLevel, param.m_usContentJoinItemRank, param.m_unOrderNpcId, 0, MtTime(param.m_ullEndDistributionDate), param.m_QuestOrderConditionParamList, param.m_unBaseExp, param.m_unBaseGold, param.m_unBaseRim, param.m_FixedRewardItemList, param.m_FixedRewardSelectItemList);
 }
 
+cQuestTaskParam& cQuestTaskParam::setDistributionParams(u32 baseLevel, u32 itemRankAvg, u32 orderNpcId, u32 areaId, const MtTime& endDistributionData, const QuestOrderConditionParamVec& orderConditionList, u32 exp, u32 gold, u32 rim, const RewardItemVec& fixedRewardItemList, const RewardItemVec& selectRewardItemList) {
+    mBaseLevel = baseLevel;
+    mItemRankAvg = itemRankAvg;
+    mNpcId = orderNpcId;
+    mEndDistributionData = endDistributionData;
+    mAreaId = areaId;
+    resetOrderCondition();
+    const u32 orderConditionNum = orderConditionList.length();
+    for (u32 i = 0; i < orderConditionNum; i++) {
+        CDataQuestOrderConditionParam* pConditionParam = orderConditionList[i];
+        if (pConditionParam != nullptr) {
+            addOrderCondition(pConditionParam->m_unType, pConditionParam->m_nParam01, pConditionParam->m_nParam02);
+        }
+    }
+    mExp = exp;
+    mGold = gold;
+    mRim = rim;
+    if (mQuestType != nQuest::QUEST_TYPE_SET || mClearNum == 0) {
+        setSelectReward(selectRewardItemList);
+    }
+    if (mQuestType != nQuest::QUEST_TYPE_SET) {
+        setFixReward(fixedRewardItemList);
+    } else if (fixedRewardItemList.length() != 0) {
+        mUndiscoveryItemId = fixedRewardItemList[0]->m_unItemId;
+        for (u32 i = 0; i < 8; i++) {
+            mFixReward[i].setItemId(0).setItemNum(0);
+        }
+    }
+    return *this;
+}
+
 cQuestTaskParam& cQuestTaskParam::setDistributionParams(const CQuestOrderList& param) {
     return setDistributionParams(param.m_unBaseLevel, param.m_usContentJoinItemRank, param.m_unOrderNpcId, param.m_unAreaId, MtTime(param.m_ullEndDistributionDate), param.m_QuestOrderConditionParamList, param.m_unBaseExp, param.m_unBaseGold, param.m_unBaseRim, param.m_FixedRewardItemList, param.m_FixedRewardSelectItemList);
 }
 
-__attribute__((weak)) cQuestTaskParam& cQuestTaskParam::setDistributionParams(u32 baseLevel, u32 itemRankAvg, u32 orderNpcId, u32 areaId, const MtTime& endDistributionData, const QuestOrderConditionParamVec& orderConditionList, u32 exp, u32 gold, u32 rim, const RewardItemVec& fixedRewardItemList, const RewardItemVec& selectRewardItemList) {
-    DDON_STUB("cQuestTaskParam::setDistributionParams")
-    __builtin_unreachable();
+void cQuestTaskParam::resetOrderCondition() {
+    if (mOrderConditions.mLength != 0) {
+        u32 v0_0 = mOrderConditions.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mOrderConditions.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mOrderConditions.mpArray[i0_3];
+                v1_0 = mOrderConditions.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mOrderConditions.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mOrderConditions.mpArray));
+    }
+    mOrderConditions.mpArray = nullptr;
+    mOrderConditions.mBufsiz = 0;
+    mOrderConditions.mLength = 0;
+}
+
+void cQuestTaskParam::addOrderCondition(u32 Type, s32 Param1, s32 Param2) {
+    nQuest::cOrderCondition* pCondition = new (16u) nQuest::cOrderCondition(Type, Param1, Param2);
+    mOrderConditions.add(pCondition);
 }
 
 cQuestTaskParam& cQuestTaskParam::setSetQuestDetail(const CSetQuestDetail& detail) {
@@ -279,71 +346,15 @@ s32 cQuestTaskParam::getRandom(u32 idx) const {
 }
 
 void cQuestTaskParam::resetRandom(u32 idx) {
-    // Approximate from the ELF
-    const u32 randNum = mRandomValue.mLength;
-    if (randNum != 0) {
-        MtObject* * v0_1 = mRandomValue.getBuffer();
-        unsigned int i0_2 = 0;
-        unsigned int i3_3;
-        u32 v6_0;
-        unsigned int v7_1;
-        u32 v7_2;
-        unsigned int v7_3;
-        for (;;) {
-            MtObject* v3_5 = v0_1[static_cast<int>(i0_2)];
-            cQuestPoint* pRndValue = static_cast<cQuestPoint*>(v3_5);
-            if (pRndValue->mIdx == idx) {
-                i3_3 = 0;
-                for (;;) {
-                    if (v3_5 == v0_1[i3_3]) {
-                        if (!mRandomValue.mAutoDelete) {
-                            v6_0 = randNum;
-                        } else {
-                            if (v3_5 == nullptr) {
-                                v6_0 = randNum;
-                            } else {
-                                delete v3_5;
-                                v6_0 = mRandomValue.mLength;
-                            }
-                        }
-                        if ((i3_3 + 1u) < v6_0) {
-                            v7_1 = i3_3 + 1u;
-                            v7_2 = v6_0;
-                            v7_3 = i3_3;
-                            for (;;) {
-                                mRandomValue.mpArray[v7_3] = mRandomValue.mpArray[v7_1];
-                                if (v7_2 != (v7_1 + 1u)) {
-                                    v7_3 = v7_1;
-                                    v7_1 = v7_1 + 1u;
-                                } else {
-                                    break;
-                                }
-                            }
-                        }
-                        mRandomValue.mLength = v6_0 - 1u;
-                        break;
-                    } else {
-                        if ((i3_3 + 1u) < randNum) {
-                            i3_3 = i3_3 + 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-                if (v3_5 != nullptr) {
-                    delete v3_5;
-                    return;
-                } else {
-                    break;
-                }
-                break;
-            }
-            if ((i0_2 + 1u) < randNum) {
-                i0_2 += 1u;
-            } else {
-                break;
-            }
+    const u32 randNum = mRandomValue.length();
+    for (u32 i = 0; i < randNum; i++) {
+        cQuestPoint* pRndValue = mRandomValue[i];
+        if (pRndValue->mIdx != idx) {
+            continue;
         }
+        mRandomValue.erase(pRndValue);
+        delete pRndValue;
+        break;
     }
 }
 
@@ -392,71 +403,15 @@ void cQuestTaskParam::endTimer(u32 idx) {
 }
 
 void cQuestTaskParam::resetTimer(u32 idx) {
-    // Approximate from the ELF
-    const u32 timerNum = mTimer.mLength;
-    if (timerNum != 0) {
-        MtObject* * v0_1 = mTimer.getBuffer();
-        unsigned int i0_2 = 0;
-        unsigned int i3_3;
-        u32 v6_0;
-        unsigned int v7_1;
-        u32 v7_2;
-        unsigned int v7_3;
-        for (;;) {
-            MtObject* v3_5 = v0_1[static_cast<int>(i0_2)];
-            cQuestPoint* pTimer = static_cast<cQuestPoint*>(v3_5);
-            if (pTimer->mIdx == idx) {
-                i3_3 = 0;
-                for (;;) {
-                    if (v3_5 == v0_1[i3_3]) {
-                        if (!mTimer.mAutoDelete) {
-                            v6_0 = timerNum;
-                        } else {
-                            if (v3_5 == nullptr) {
-                                v6_0 = timerNum;
-                            } else {
-                                delete v3_5;
-                                v6_0 = mTimer.mLength;
-                            }
-                        }
-                        if ((i3_3 + 1u) < v6_0) {
-                            v7_1 = i3_3 + 1u;
-                            v7_2 = v6_0;
-                            v7_3 = i3_3;
-                            for (;;) {
-                                mTimer.mpArray[v7_3] = mTimer.mpArray[v7_1];
-                                if (v7_2 != (v7_1 + 1u)) {
-                                    v7_3 = v7_1;
-                                    v7_1 = v7_1 + 1u;
-                                } else {
-                                    break;
-                                }
-                            }
-                        }
-                        mTimer.mLength = v6_0 - 1u;
-                        break;
-                    } else {
-                        if ((i3_3 + 1u) < timerNum) {
-                            i3_3 = i3_3 + 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-                if (v3_5 != nullptr) {
-                    delete v3_5;
-                    return;
-                } else {
-                    break;
-                }
-                break;
-            }
-            if ((i0_2 + 1u) < timerNum) {
-                i0_2 += 1u;
-            } else {
-                break;
-            }
+    const u32 timerNum = mTimer.length();
+    for (u32 i = 0; i < timerNum; i++) {
+        cQuestPoint* pTimer = mTimer[i];
+        if (pTimer->mIdx != idx) {
+            continue;
         }
+        mTimer.erase(pTimer);
+        delete pTimer;
+        break;
     }
 }
 
@@ -500,39 +455,6 @@ bool cQuestTaskParam::loadOrderConditionQuest() {
         isLoadNow |= !pCondition->loadConditionInfo();
     }
     return !isLoadNow;
-}
-
-void cQuestTaskParam::resetOrderCondition() {
-    if (mOrderConditions.mLength != 0) {
-        u32 v0_0 = mOrderConditions.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mOrderConditions.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mOrderConditions.mpArray[i0_3];
-                v1_0 = mOrderConditions.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mOrderConditions.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mOrderConditions.mpArray));
-    }
-    mOrderConditions.mpArray = nullptr;
-    mOrderConditions.mBufsiz = 0;
-    mOrderConditions.mLength = 0;
-}
-
-void cQuestTaskParam::addOrderCondition(u32 Type, s32 Param1, s32 Param2) {
-    nQuest::cOrderCondition* pCondition = new (16u) nQuest::cOrderCondition(Type, Param1, Param2);
-    mOrderConditions.add(pCondition);
 }
 
 void cQuestTaskParam::updateOrderConditionMsg() {
@@ -695,16 +617,8 @@ MtUI* cQuestTaskParam::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cQuestTaskParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestTaskParam::MyDTI cQuestTaskParam::DTI("cQuestTaskParam", &::MtObject::DTI, 496ul, 0u, 0u);
-
-MtObject* cQuestTaskParam::MyDTI::newInstance() const {
-    return new (16u) cQuestTaskParam;
-}
-
-const MtDTI& cQuestTaskParam::cQuestPoint::getDTI() const {
-    return cQuestTaskParam::cQuestPoint::DTI;
+MtObject* cQuestTaskParam::cQuestPoint::MyDTI::newInstance() const {
+    return new (16u) cQuestTaskParam::cQuestPoint;
 }
 
 cQuestTaskParam::cQuestPoint::~cQuestPoint() {
@@ -713,15 +627,15 @@ cQuestTaskParam::cQuestPoint::~cQuestPoint() {
 void cQuestTaskParam::cQuestPoint::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestTaskParam::cQuestPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestTaskParam::cQuestPoint::MyDTI cQuestTaskParam::cQuestPoint::DTI("cQuestTaskParam::cQuestPoint", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cQuestTaskParam::cQuestPoint::MyDTI::newInstance() const {
-    return new (16u) cQuestTaskParam::cQuestPoint;
+const MtDTI& cQuestTaskParam::cQuestPoint::getDTI() const {
+    return cQuestTaskParam::cQuestPoint::DTI;
 }
 
-template MtTypedArray<cQuestTaskParam::cQuestPoint>::~MtTypedArray();
+const MtDTI& cQuestTaskParam::getDTI() const {
+    return cQuestTaskParam::DTI;
+}
 
 template MtTypedArray<nQuest::cOrderCondition>::~MtTypedArray();
+
+template MtTypedArray<cQuestTaskParam::cQuestPoint>::~MtTypedArray();
 

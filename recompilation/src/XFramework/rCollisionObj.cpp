@@ -24,52 +24,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCollisionObj::getDTI() const {
-    return rCollisionObj::DTI;
-}
-
-__attribute__((noinline)) rCollisionObj::~rCollisionObj() {
-    DDON_STUB("rCollisionObj::~rCollisionObj")
-    /* stub */
-}
-
-void rCollisionObj::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mMagic", &mMagic, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVersion", &mVersion, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPartsNum", &mPartsNum, 0u, 0u);
-    this->cResource::createProperty(s);
-}
-
-MT_CTSTR rCollisionObj::getExt() const {
-    return "obc";
-}
-
-bool rCollisionObj::load(MtStream& in) {
-    MtDataReader fin(in, 4096u);
-    return loadCore(fin);
-}
-
-__attribute__((weak)) bool rCollisionObj::loadCore(MtDataReader& fin) {
-    DDON_STUB("rCollisionObj::loadCore")
-    return {};
-}
-
-bool rCollisionObj::save(MtStream& out) {
-    MtDataWriter fout(out, 4096u, 4096u);
-    return saveCore(fout);
-}
-
-__attribute__((weak)) bool rCollisionObj::saveCore(MtDataWriter& fout) {
-    DDON_STUB("rCollisionObj::saveCore")
-    return {};
-}
-
-MtObject* rCollisionObj::MyDTI::newInstance() const {
-    return new (16u) rCollisionObj;
-}
-
-const MtDTI& rCollisionObj::cPartsData::getDTI() const {
-    return rCollisionObj::cPartsData::DTI;
+MtObject* rCollisionObj::cPartsData::MyDTI::newInstance() const {
+    return new (16u) rCollisionObj::cPartsData;
 }
 
 rCollisionObj::cPartsData::~cPartsData() {
@@ -119,13 +75,114 @@ void rCollisionObj::cPartsData::clear() {
     }
 }
 
-__attribute__((weak)) bool rCollisionObj::cPartsData::load(MtDataReader& fin) {
-    DDON_STUB("rCollisionObj::cPartsData::load")
-    return {};
+bool rCollisionObj::cPartsData::load(MtDataReader& fin) {
+    clear();
+    u32 ConvexNum;
+    fin.read(&ConvexNum, sizeof(ConvexNum));
+    fin.read(&mConnectPartsID, sizeof(mConnectPartsID));
+    fin.read(&mAABB, sizeof(mAABB));
+    mpMaterialID = static_cast<u32*>(memAlloc(sizeof(u32) * ConvexNum));
+    fin.read(mpMaterialID, sizeof(u32) * ConvexNum);
+    for (u32 i = 0; i < ConvexNum; i++) {
+        u32 GeomType = fin.readU32();
+        MtGeomConvex* pConvex = nullptr;
+        switch (GeomType) {
+        case MtGeometry::TYPE_SPHERE:
+            pConvex = new (16u) MtGeomSphere;
+            break;
+        case MtGeometry::TYPE_CAPSULE:
+            pConvex = new (16u) MtGeomCapsule;
+            break;
+        case MtGeometry::TYPE_AABB:
+            pConvex = new (16u) MtGeomAABB;
+            break;
+        case MtGeometry::TYPE_OBB:
+            pConvex = new (16u) MtGeomOBB;
+            break;
+        case MtGeometry::TYPE_TRIANGLE:
+            pConvex = new (16u) MtGeomTriangle;
+            break;
+        }
+        pConvex->load(fin);
+        mConvexArray.add(pConvex);
+    }
+    return true;
 }
 
-MtObject* rCollisionObj::cPartsData::MyDTI::newInstance() const {
-    return new (16u) rCollisionObj::cPartsData;
+MtObject* rCollisionObj::MyDTI::newInstance() const {
+    return new (16u) rCollisionObj;
+}
+
+rCollisionObj::~rCollisionObj() {
+    if (mpPartsData != nullptr) {
+        delete[] mpPartsData;
+        mpPartsData = nullptr;
+    }
+    if (mpMaterial != nullptr) {
+        memFree(mpMaterial);
+        mpMaterial = nullptr;
+    }
+}
+
+void rCollisionObj::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mMagic", &mMagic, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVersion", &mVersion, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPartsNum", &mPartsNum, 0u, 0u);
+    this->cResource::createProperty(s);
+}
+
+bool rCollisionObj::load(MtStream& in) {
+    MtDataReader fin(in, 4096u);
+    return loadCore(fin);
+}
+
+bool rCollisionObj::loadCore(MtDataReader& fin) {
+    fin.read(&mMagic, sizeof(mMagic));
+    fin.read(&mVersion, sizeof(mVersion));
+    if (mVersion != 0x77b15dd8) {
+        return false;
+    }
+    fin.read(&mMaterialNum, sizeof(mMaterialNum));
+    fin.read(&mPartsNum, sizeof(mPartsNum));
+    mpMaterial = static_cast<rCollision::MaterialInfo*>(memAlloc(sizeof(rCollision::MaterialInfo) * mMaterialNum));
+    fin.read(mpMaterial, sizeof(rCollision::MaterialInfo) * mMaterialNum);
+    mpPartsData = new (16u) cPartsData[mPartsNum];
+    for (u32 i = 0; i < mPartsNum; i++) {
+        mpPartsData[i].load(fin);
+    }
+    return true;
+}
+
+bool rCollisionObj::save(MtStream& out) {
+    MtDataWriter fout(out, 4096u, 4096u);
+    return saveCore(fout);
+}
+
+bool rCollisionObj::saveCore(MtDataWriter& fout) {
+    fout.write(&mMagic, sizeof(mMagic));
+    fout.write(&mVersion, sizeof(mVersion));
+    if (mVersion != 0x77b15dd8) {
+        return false;
+    }
+    fout.write(&mMaterialNum, sizeof(mMaterialNum));
+    fout.write(&mPartsNum, sizeof(mPartsNum));
+    fout.write(mpMaterial, sizeof(rCollision::MaterialInfo) * mMaterialNum);
+    for (u32 i = 0; i < mPartsNum; i++) {
+        mpPartsData[i].save(fout);
+    }
+    return true;
+}
+
+const MtDTI& rCollisionObj::cPartsData::getDTI() const {
+    return rCollisionObj::cPartsData::DTI;
+}
+
+const MtDTI& rCollisionObj::getDTI() const {
+    return rCollisionObj::DTI;
+}
+
+MT_CTSTR rCollisionObj::getExt() const {
+    return "obc";
 }
 
 inline rCollisionObj::cPartsData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -143,8 +200,33 @@ inline rCollisionObj::cPartsData::cPartsData() {
     mpMaterialID = nullptr;
 }
 
+inline void rCollisionObj::cPartsData::operator delete[](void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::rCollisionObj::cPartsData::DTI)->memFree(p_addr);
+}
+
 inline void* rCollisionObj::cPartsData::operator new(size_t sz, u32 align) {
     // unproven
     return ::MtMemoryAllocator::getAllocator(::rCollisionObj::cPartsData::DTI)->memAlloc(sz, align, ::rCollisionObj::cPartsData::DTI.getID());
+}
+
+inline void* rCollisionObj::cPartsData::operator new[](size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rCollisionObj::cPartsData::DTI)->memAlloc(sz, align, ::rCollisionObj::cPartsData::DTI.getID());
+}
+
+inline bool rCollisionObj::cPartsData::save(MtDataWriter& fout) {
+    const u32 ConvexNum = getConvexNum();
+    fout.write(&ConvexNum, sizeof(ConvexNum));
+    fout.write(&mConnectPartsID, sizeof(mConnectPartsID));
+    fout.write(&mAABB, sizeof(mAABB));
+    fout.write(mpMaterialID, sizeof(u32) * ConvexNum);
+    for (u32 i = 0; i < ConvexNum; i++) {
+        MtGeomConvex& convex = getConvex(i);
+        const u32 type = convex.getType();
+        fout.write(&type, sizeof(type));
+        convex.save(fout);
+    }
+    return true;
 }
 

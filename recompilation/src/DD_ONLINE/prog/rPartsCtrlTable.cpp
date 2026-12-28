@@ -11,17 +11,21 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPartsCtrlTable::getDTI() const {
-    return cPartsCtrlTable::DTI;
+inline cPartsCtrlTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPartsCtrlTable::MyDTI cPartsCtrlTable::DTI("cPartsCtrlTable", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline rPartsCtrlTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPartsCtrlTable::MyDTI rPartsCtrlTable::DTI("rPartsCtrlTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cPartsCtrlTable::MyDTI::newInstance() const {
+    return new (16u) cPartsCtrlTable;
 }
 
 void cPartsCtrlTable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPartsKeyNo", &mPartsKeyNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "PartsDisp", reinterpret_cast<MT_MFUNC>(&::cPartsCtrlTable::isPartsDisp), reinterpret_cast<MT_MFUNC>(&::cPartsCtrlTable::setPartsDisp), 160u, reinterpret_cast<MT_MFUNC>(&::cPartsCtrlTable::getPartsNum), reinterpret_cast<MT_MFUNC>(&::cPartsCtrlTable::setPartsNum));
-}
-
-bool cPartsCtrlTable::isPartsDisp(u32 no) const {
-    return ((mPartsDisp[no >> 5] >> (no & 31u)) & 1u) != 0;
 }
 
 void cPartsCtrlTable::setPartsDisp(bool disp, u32 no) {
@@ -31,18 +35,6 @@ void cPartsCtrlTable::setPartsDisp(bool disp, u32 no) {
 static auto ddon_emit_0x01aaaeb0 __attribute__((used)) = &cPartsCtrlTable::getPartsNum;
 
 void cPartsCtrlTable::setPartsNum(u32) {
-}
-
-inline cPartsCtrlTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPartsCtrlTable::MyDTI cPartsCtrlTable::DTI("cPartsCtrlTable", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* cPartsCtrlTable::MyDTI::newInstance() const {
-    return new (16u) cPartsCtrlTable;
-}
-
-const MtDTI& rPartsCtrlTable::getDTI() const {
-    return rPartsCtrlTable::DTI;
 }
 
 bool rPartsCtrlTable::loadData(MtDataReader& in, cPartsCtrlTable* pData) {
@@ -66,20 +58,24 @@ bool rPartsCtrlTable::loadData(MtDataReader& in, cPartsCtrlTable* pData) {
     return true;
 }
 
+MtObject* rPartsCtrlTable::MyDTI::newInstance() const {
+    return new (16u) rPartsCtrlTable;
+}
+
+const MtDTI& cPartsCtrlTable::getDTI() const {
+    return cPartsCtrlTable::DTI;
+}
+
+const MtDTI& rPartsCtrlTable::getDTI() const {
+    return rPartsCtrlTable::DTI;
+}
+
 MT_CTSTR rPartsCtrlTable::getExt() const {
     return "ptc";
 }
 
 u32 rPartsCtrlTable::getDataVersion() const {
     return 256;
-}
-
-inline rPartsCtrlTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPartsCtrlTable::MyDTI rPartsCtrlTable::DTI("rPartsCtrlTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rPartsCtrlTable::MyDTI::newInstance() const {
-    return new (16u) rPartsCtrlTable;
 }
 
 template cPartsCtrlTable* rTbl2<cPartsCtrlTable>::getData(unsigned int);

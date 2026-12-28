@@ -14,8 +14,57 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rPartnerPawnTalk::getDTI() const {
-    return rPartnerPawnTalk::DTI;
+MtObject* rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI::newInstance() const {
+    return new (16u) rPartnerPawnTalk::InfoBinary::TalkDataBinary;
+}
+
+MtObject* rPartnerPawnTalk::InfoBinary::MyDTI::newInstance() const {
+    return new (16u) rPartnerPawnTalk::InfoBinary;
+}
+
+rPartnerPawnTalk::InfoBinary::~InfoBinary() {
+    for (u32 i = 0; i < mTalkListNum; ++i) {
+        mpTalkList[i].~TalkDataBinary();
+    }
+    mpTalkList = nullptr;
+    mTalkListNum = 0;
+}
+
+u16 rPartnerPawnTalk::InfoBinary::getMessage(u16 type) {
+    u32 messageNum = 0;
+    for (u32 i = 0; i < getTalkListNum(); i++) {
+        TalkDataBinary* data = getTalkList(i);
+        if (data != nullptr && data->mType == type) {
+            messageNum++;
+        }
+    }
+    if (messageNum == 0) {
+        return 0;
+    }
+    u32 message = MtRandom::getInstance().randomU32() % messageNum;
+    u32 cnt = 0;
+    for (u32 i = 0; i < getTalkListNum(); i++) {
+        TalkDataBinary* data = getTalkList(i);
+        if (data != nullptr && data->mType == type) {
+            if (cnt == message) {
+                return data->mTalk;
+            }
+            cnt++;
+        }
+    }
+    return 0;
+}
+
+u16 rPartnerPawnTalk::InfoBinary::getGreetingMessage() {
+    return getMessage(static_cast<u16>(0));
+}
+
+u16 rPartnerPawnTalk::InfoBinary::getTalkMessage() {
+    return getMessage(static_cast<u16>(1));
+}
+
+MtObject* rPartnerPawnTalk::MyDTI::newInstance() const {
+    return new (16u) rPartnerPawnTalk;
 }
 
 rPartnerPawnTalk::~rPartnerPawnTalk() {
@@ -93,10 +142,6 @@ bool rPartnerPawnTalk::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rPartnerPawnTalk::getExt() const {
-    return "ppt";
-}
-
 u32 rPartnerPawnTalk::getInfoNum() const {
     return mArrayNum;
 }
@@ -109,53 +154,8 @@ rPartnerPawnTalk::InfoBinary* rPartnerPawnTalk::getInfo(u32 index) const {
     }
 }
 
-MtObject* rPartnerPawnTalk::MyDTI::newInstance() const {
-    return new (16u) rPartnerPawnTalk;
-}
-
 const MtDTI& rPartnerPawnTalk::InfoBinary::getDTI() const {
     return rPartnerPawnTalk::InfoBinary::DTI;
-}
-
-rPartnerPawnTalk::InfoBinary::~InfoBinary() {
-    for (u32 i = 0; i < mTalkListNum; ++i) {
-        mpTalkList[i].~TalkDataBinary();
-    }
-    mpTalkList = nullptr;
-    mTalkListNum = 0;
-}
-
-u16 rPartnerPawnTalk::InfoBinary::getMessage(u16 type) {
-    u32 messageNum = 0;
-    for (u32 i = 0; i < getTalkListNum(); i++) {
-        TalkDataBinary* data = getTalkList(i);
-        if (data != nullptr && data->mType == type) {
-            messageNum++;
-        }
-    }
-    if (messageNum == 0) {
-        return 0;
-    }
-    u32 message = MtRandom::getInstance().randomU32() % messageNum;
-    u32 cnt = 0;
-    for (u32 i = 0; i < getTalkListNum(); i++) {
-        TalkDataBinary* data = getTalkList(i);
-        if (data != nullptr && data->mType == type) {
-            if (cnt == message) {
-                return data->mTalk;
-            }
-            cnt++;
-        }
-    }
-    return 0;
-}
-
-u16 rPartnerPawnTalk::InfoBinary::getGreetingMessage() {
-    return getMessage(static_cast<u16>(0));
-}
-
-u16 rPartnerPawnTalk::InfoBinary::getTalkMessage() {
-    return getMessage(static_cast<u16>(1));
 }
 
 rPartnerPawnTalk::InfoBinary::TalkDataBinary* rPartnerPawnTalk::InfoBinary::getTalkList(u32 index) {
@@ -166,16 +166,16 @@ u32 rPartnerPawnTalk::InfoBinary::getTalkListNum() {
     return mTalkListNum;
 }
 
-MtObject* rPartnerPawnTalk::InfoBinary::MyDTI::newInstance() const {
-    return new (16u) rPartnerPawnTalk::InfoBinary;
+const MtDTI& rPartnerPawnTalk::getDTI() const {
+    return rPartnerPawnTalk::DTI;
+}
+
+MT_CTSTR rPartnerPawnTalk::getExt() const {
+    return "ppt";
 }
 
 const MtDTI& rPartnerPawnTalk::InfoBinary::TalkDataBinary::getDTI() const {
     return rPartnerPawnTalk::InfoBinary::TalkDataBinary::DTI;
-}
-
-MtObject* rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI::newInstance() const {
-    return new (16u) rPartnerPawnTalk::InfoBinary::TalkDataBinary;
 }
 
 inline rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -14,11 +14,27 @@
 #define DDON_STUB(name)
 #endif
 
-void rCnsIK::usage() {
+MtObject* rCnsIK::JointInfo::MyDTI::newInstance() const {
+    return new (16u) rCnsIK::JointInfo;
 }
 
-const MtDTI& rCnsIK::getDTI() const {
-    return rCnsIK::DTI;
+rCnsIK::JointInfo::~JointInfo() {
+}
+
+void rCnsIK::JointInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mJntNo", &mJntNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRotMin", &mRotMin, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRotMax", &mRotMax, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mReverse", &mReverse, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOffset", &mOffset, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScaleOffset", &mScaleOffset, 0u, 0u);
+}
+
+MtObject* rCnsIK::MyDTI::newInstance() const {
+    return new (16u) rCnsIK;
+}
+
+void rCnsIK::usage() {
 }
 
 rCnsIK::rCnsIK() {
@@ -67,10 +83,6 @@ rCnsIK::rCnsIK() {
 }
 
 rCnsIK::~rCnsIK() {
-}
-
-MT_CTSTR rCnsIK::getExt() const {
-    return "ik";
 }
 
 MtUI* rCnsIK::createUI(MtProperty& prop) {
@@ -134,28 +146,16 @@ bool rCnsIK::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(4), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rCnsIK::DTI));
 }
 
-MtObject* rCnsIK::MyDTI::newInstance() const {
-    return new (16u) rCnsIK;
-}
-
 const MtDTI& rCnsIK::JointInfo::getDTI() const {
     return rCnsIK::JointInfo::DTI;
 }
 
-rCnsIK::JointInfo::~JointInfo() {
+const MtDTI& rCnsIK::getDTI() const {
+    return rCnsIK::DTI;
 }
 
-void rCnsIK::JointInfo::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mJntNo", &mJntNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRotMin", &mRotMin, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRotMax", &mRotMax, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mReverse", &mReverse, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOffset", &mOffset, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mScaleOffset", &mScaleOffset, 0u, 0u);
-}
-
-MtObject* rCnsIK::JointInfo::MyDTI::newInstance() const {
-    return new (16u) rCnsIK::JointInfo;
+MT_CTSTR rCnsIK::getExt() const {
+    return "ik";
 }
 
 inline rCnsIK::JointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

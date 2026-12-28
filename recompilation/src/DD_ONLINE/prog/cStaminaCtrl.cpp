@@ -34,8 +34,76 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStaminaCtrl::getDTI() const {
-    return cStaminaCtrl::DTI;
+inline cStaminaCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStaminaCtrl::MyDTI cStaminaCtrl::DTI("cStaminaCtrl", &::MtObject::DTI, 488ul, 0u, 0u);
+
+bool cStaminaCtrl::stProcParam::convertFromSequence(uHuman& owner, cStaminaCtrl& stmnCtrl, const cContextPlayerInfo& context, u32 SeqIndex) {
+        cpSequenceCtrl* pSeqCtrl = owner.getSequenceCtrlPtr();
+        if (pSeqCtrl == nullptr) {
+            return false;
+        }
+        if (SeqIndex != 14u && SeqIndex != 15u) {
+            return false;
+        }
+        const nMotion::SEQUENCE_INFO* t1 = *reinterpret_cast<nMotion::SEQUENCE_INFO* const*>(
+    // workaround
+            reinterpret_cast<const unsigned char*>(&owner) + 0x1200 + 0x120 + sizeof(nMotion::SEQUENCE_INFO*));
+        u16 work = t1 != nullptr ? reinterpret_cast<const u16*>(t1)[SeqIndex] : static_cast<u16>(0);
+        cHumanActBase* pAct = static_cast<cHumanActBase*>(owner.getActMgrPtr()->getAction());
+        u32 skillLevel = pAct != nullptr
+            ? static_cast<u32>(*reinterpret_cast<const nHuman::HM_SKILL_LV*>(
+    // workaround
+                  reinterpret_cast<const unsigned char*>(pAct) + 0x38))
+            : 1u;
+        if (!work) {
+            return false;
+        }
+        cStaminaDecList* pDecList = owner.getStaminaDecList(work / 1000,
+                                                           static_cast<u16>(work % 1000));
+        if (pDecList == nullptr) {
+            return false;
+        }
+        const MtTypedArray<cStaminaDecParam>& t2 = *reinterpret_cast<const MtTypedArray<cStaminaDecParam>*>(
+    // workaround
+            reinterpret_cast<const unsigned char*>(pDecList) + 0x8);
+        if (t2.length() <= skillLevel) {
+            return false;
+        }
+        cStaminaDecParam* pParam = t2[skillLevel];
+        if (pParam == nullptr) {
+            return false;
+        }
+    // workaround
+        mStamina = *reinterpret_cast<const f32*>(reinterpret_cast<const unsigned char*>(pParam) + 0x8);
+        mVType = pDecList->getValueType();
+        mUType = pDecList->getExecuteType();
+        mCType = *reinterpret_cast<const nStamina::CONTINUATION_TYPE*>(
+    // workaround
+            reinterpret_cast<const unsigned char*>(pDecList) + 0x30);
+        mStaminaType = pDecList->getStaminaType();
+        if (SeqIndex == 15u) {
+            if (mUType != nStamina::TYPE_DECREASE) {
+                return false;
+            }
+        } else if (SeqIndex == 14u) {
+            if (mUType != nStamina::TYPE_RECOVERY) {
+                return false;
+            }
+        }
+        if (mVType == nStamina::TYPE_RATE) {
+            f32 max = context.getFinalMaxStamina();
+            mStamina = (mStamina < 0.0f ? 0.0f : mStamina);
+            mStamina = (mStamina > 1.0f ? 1.0f : mStamina) * max;
+        }
+        if (mCType == nStamina::TYPE_ALWAYS) {
+            mStamina *= sMain::getInstance()->getDeltaTime();
+        }
+        return true;
+}
+
+MtObject* cStaminaCtrl::MyDTI::newInstance() const {
+    return new (16u) cStaminaCtrl;
 }
 
 cStaminaCtrl::cStaminaCtrl() {
@@ -49,6 +117,11 @@ cStaminaCtrl::cStaminaCtrl() {
     cStaminaCtrl::clearRequestParam();
 }
 
+void cStaminaCtrl::clearRequestParam() {
+    mFocusIndex = 0;
+    mRequestFluctuationList.fill(stOverRideParam());
+}
+
 cStaminaCtrl::~cStaminaCtrl() {
 }
 
@@ -59,105 +132,162 @@ MtUI* cStaminaCtrl::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cStaminaCtrl::update(uHuman& owner) {
-    DDON_STUB("cStaminaCtrl::update")
-    /* stub */
-}
-
-void cStaminaCtrl::requestExternalUpdate(f32 stamina, nStamina::VALUE_TYPE vType, nStamina::UPDATE_TYPE uType, nStamina::CONTINUATION_TYPE cType, u32 staminaType, cStaminaCtrl::OVERRIDE_PRIO prio) {
-    // Approximate from the ELF
-    u32 i;
-    nStamina::CONTINUATION_TYPE v0_1;
-    u32 v0_5;
-    f32 v0_8;
-    if (mpOwner != nullptr) {
-        if (mpOwner->isMaster()) {
-            if (!mpOwner->mIsHumanEnemy) {
-                if (mFocusIndex > 15u) {
-                    i = 0;
-                    v0_1 = cType;
-                    v0_5 = staminaType;
-                    v0_8 = stamina;
-                } else {
-                    mRequestFluctuationList.elems[mFocusIndex].mIsRequested = true;
-                    mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mStamina = stamina;
-                    mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mVType = vType;
-                    mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mUType = uType;
-                    mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mCType = cType;
-                    mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mStaminaType = staminaType;
-                    mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mPriority = prio;
-                    mFocusIndex = mFocusIndex + 1u;
-                    return;
-                }
-            } else {
-                return;
-            }
-        } else {
-            return;
-        }
-    } else {
-        if (mFocusIndex > 15u) {
-            i = 0;
-            v0_1 = cType;
-            v0_5 = staminaType;
-            v0_8 = stamina;
-        } else {
-            mRequestFluctuationList.elems[mFocusIndex].mIsRequested = true;
-            mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mStamina = stamina;
-            mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mVType = vType;
-            mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mUType = uType;
-            mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mCType = cType;
-            mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mProcParam.mStaminaType = staminaType;
-            mRequestFluctuationList.elems[(mFocusIndex <= 15u) ? mFocusIndex : 0u].mPriority = prio;
-            mFocusIndex = mFocusIndex + 1u;
-            return;
-        }
+void cStaminaCtrl::update(uHuman& owner) {
+    if (!owner.isMaster()) {
+        return;
     }
-    for (;;) {
-        if (static_cast<unsigned int>(prio) >= static_cast<unsigned int>(mRequestFluctuationList.elems[i].mPriority)) {
-            mRequestFluctuationList.elems[i].mIsRequested = true;
-            mRequestFluctuationList.elems[i].mProcParam.mStamina = v0_8;
-            mRequestFluctuationList.elems[i].mProcParam.mVType = vType;
-            mRequestFluctuationList.elems[i].mProcParam.mUType = uType;
-            mRequestFluctuationList.elems[i].mProcParam.mCType = v0_1;
-            mRequestFluctuationList.elems[i].mProcParam.mStaminaType = v0_5;
-            mRequestFluctuationList.elems[i].mPriority = prio;
-        }
-        if (i != 15) {
-            i = i + 1u;
-        } else {
-            break;
-        }
+    if (owner.isHumanEnemy()) {
+        return;
     }
-}
-
-f32 cStaminaCtrl::calcStaminaTemporarily(uHuman& owner, f32 calcStamina, nStamina::VALUE_TYPE vType, nStamina::UPDATE_TYPE uType, nStamina::CONTINUATION_TYPE cType, u32 staminaType) {
     cContextPlayerInfo* pContext = owner.getContextPlayerInfo();
     if (pContext == nullptr) {
-        return 0.0f;
+        clearRequestParam();
+        return;
     }
-    stProcParam ProcParam;
-    ProcParam.mStamina = calcStamina;
-    ProcParam.mVType = vType;
-    ProcParam.mUType = uType;
-    ProcParam.mCType = cType;
-    ProcParam.mStaminaType = staminaType;
-    ProcParam.convertFromExternalRequest(owner, ProcParam, *pContext);
     f32 weight = pContext->getWeight();
     f32 recoveryRate = 1.0f;
     f32 decreaseRate = 1.0f;
     calcRateFromWeight(owner, weight, recoveryRate, decreaseRate);
-    f32 finalstamina = 0.0f;
-    switch (uType) {
-        case nStamina::TYPE_DECREASE:
-            decreaseStamina(owner, finalstamina, ProcParam, *pContext, decreaseRate);
-            break;
-        case nStamina::TYPE_RECOVERY:
-            recoveryStamina(owner, finalstamina, ProcParam, *pContext, recoveryRate);
-            break;
+    f32 finalcalcstamina;
+    f32 addstamina = 0.0f;
+    f32 substamina = 0.0f;
+    for (u32 i = 0; i < 16; i++) {
+        stOverRideParam& param = mRequestFluctuationList[i];
+        if (param.mIsRequested) {
+            if (!checkUpdateThroughReq(owner, param.mPriority)) {
+                stProcParam ProcParam;
+                ProcParam.convertFromExternalRequest(owner, param.mProcParam, *pContext);
+                switch (ProcParam.mUType) {
+                case nStamina::TYPE_RECOVERY:
+                    recoveryStamina(owner, addstamina, ProcParam, *pContext, recoveryRate);
+                    break;
+                case nStamina::TYPE_DECREASE:
+                    decreaseStamina(owner, substamina, ProcParam, *pContext, decreaseRate);
+                    break;
+                }
+            }
+        }
     }
-    f32 nowStamina = pContext->getStamina();
-    return nowStamina + finalstamina;
+    if (!checkUpdateThroughSequence(owner)) {
+        cpSequenceCtrl* pSeqCtrl = owner.getSequenceCtrlPtr();
+        if (pSeqCtrl != nullptr) {
+            stProcParam ProcParam;
+            if (pSeqCtrl->checkSequence(nHuman::SEQ_STAMINA_DECREASE, 1, MOT_BASE)) {
+                if (ProcParam.convertFromSequence(owner, *this, *pContext, nHuman::SEQ_STAMINA_DECREASE)) {
+                    decreaseStaminaSequence(owner, substamina, ProcParam, *pContext, decreaseRate);
+                }
+            }
+            if (!mSleepRecover) {
+                if (pSeqCtrl->checkSequence(nHuman::SEQ_STAMINA_RECOVER, 1, MOT_BASE)) {
+                    if (ProcParam.convertFromSequence(owner, *this, *pContext, nHuman::SEQ_STAMINA_RECOVER)) {
+                        recoveryStaminaSequence(owner, substamina, ProcParam, *pContext, recoveryRate);
+                    }
+                }
+            }
+        }
+    }
+    mSleepRecover = false;
+    finalcalcstamina = substamina + addstamina;
+    pContext->addStamina(finalcalcstamina);
+    clearRequestParam();
+    mExtRecoveryRate = mExtDecreaseRate = 1.0f;
+    if (mIsJumpRecoverSlow) {
+        if (mJumpRecoverSlowTime <= 0.0f || (owner.mObjStatus & 0x25) != 0) {
+            mIsJumpRecoverSlow = false;
+        }
+        mJumpRecoverSlowTime -= owner.getDeltaTime();
+    }
+}
+
+void cStaminaCtrl::calcRateFromWeight(uHuman& owner, f32 weight, f32& recoveryRate, f32& decreaseRate) {
+    recoveryRate = 1.0f;
+    decreaseRate = 1.0f;
+    if (owner.getContextPlayerInfo() != nullptr) {
+        switch (cContextPlayerInfo::getWeightType(owner.getContextPlayerInfo()->getWeight())) {
+            case nHuman::WEIGHT_VERY_LIGHT:
+            {
+                recoveryRate = owner.getComAdjustParam(13u);
+                decreaseRate = owner.getComAdjustParam(7u);
+                break;
+            }
+            case nHuman::WEIGHT_LIGHT:
+            {
+                recoveryRate = owner.getComAdjustParam(14u);
+                decreaseRate = owner.getComAdjustParam(8u);
+                break;
+            }
+            case nHuman::WEIGHT_MIDDLE:
+            {
+                recoveryRate = owner.getComAdjustParam(15u);
+                decreaseRate = owner.getComAdjustParam(9u);
+                break;
+            }
+            case nHuman::WEIGHT_HEAVY:
+            {
+                recoveryRate = owner.getComAdjustParam(16u);
+                decreaseRate = owner.getComAdjustParam(10u);
+                break;
+            }
+            case nHuman::WEIGHT_VERY_HEAVY:
+            {
+                recoveryRate = owner.getComAdjustParam(17u);
+                decreaseRate = owner.getComAdjustParam(11u);
+                break;
+            }
+            case nHuman::WEIGHT_OVER:
+            {
+                recoveryRate = owner.getComAdjustParam(18u);
+                decreaseRate = owner.getComAdjustParam(12u);
+                break;
+            }
+            default:
+            {
+                recoveryRate = owner.getComAdjustParam(18u);
+                decreaseRate = owner.getComAdjustParam(12u);
+                break;
+            }
+        }
+    } else {
+        recoveryRate = owner.getComAdjustParam(18u);
+        decreaseRate = owner.getComAdjustParam(12u);
+    }
+}
+
+bool cStaminaCtrl::recoveryStamina(uHuman& owner, f32& stamina, const cStaminaCtrl::stProcParam& procParam, const cContextPlayerInfo& context, f32 recoveryRate) {
+    switch (procParam.mStaminaType) {
+    case 1: {
+        s32 level, param;
+        f32 abilityrate;
+        if (owner.isBowAim()) {
+            if (owner.getContextPlayerInfo() != nullptr && owner.getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0036, level, param, 0)) {
+                abilityrate = static_cast<f32>(param) / 100.0f;
+                recoveryRate *= abilityrate;
+            }
+        }
+        if (context.checkAbility(nAbility::ABILITY_0213, level, param, 0)) {
+            abilityrate = static_cast<f32>(param) / 100.0f;
+            recoveryRate *= abilityrate;
+        }
+        if (context.checkDying() && context.checkAbility(nAbility::ABILITY_0214, level, param, 0)) {
+            abilityrate = static_cast<f32>(param) / 100.0f;
+            recoveryRate *= abilityrate;
+        }
+        if (mIsJumpRecoverSlow) {
+            recoveryRate *= owner.getComAdjustParam(144);
+        }
+        break;
+    }
+    case 15: {
+        s32 level, param;
+        if (context.checkAbility(nAbility::ABILITY_0217, level, param, 0)) {
+            recoveryRate *= (static_cast<f32>(param) / 100.0f);
+        }
+        break;
+    }
+    }
+    recoveryRate *= mExtRecoveryRate;
+    stamina += recoveryRate * procParam.mStamina;
+    return true;
 }
 
 bool cStaminaCtrl::decreaseStamina(uHuman& owner, f32& stamina, const cStaminaCtrl::stProcParam& procParam, const cContextPlayerInfo& context, f32 decreaseRate) {
@@ -236,68 +366,64 @@ bool cStaminaCtrl::decreaseStamina(uHuman& owner, f32& stamina, const cStaminaCt
     return true;
 }
 
-__attribute__((weak)) bool cStaminaCtrl::recoveryStamina(uHuman& owner, f32& stamina, const cStaminaCtrl::stProcParam& procParam, const cContextPlayerInfo& context, f32 recoveryRate) {
-    DDON_STUB("cStaminaCtrl::recoveryStamina")
-    return {};
-}
-
-void cStaminaCtrl::calcRateFromWeight(uHuman& owner, f32 weight, f32& recoveryRate, f32& decreaseRate) {
-    recoveryRate = 1.0f;
-    decreaseRate = 1.0f;
-    if (owner.getContextPlayerInfo() != nullptr) {
-        switch (cContextPlayerInfo::getWeightType(owner.getContextPlayerInfo()->getWeight())) {
-            case nHuman::WEIGHT_VERY_LIGHT:
-            {
-                recoveryRate = owner.getComAdjustParam(13u);
-                decreaseRate = owner.getComAdjustParam(7u);
-                break;
-            }
-            case nHuman::WEIGHT_LIGHT:
-            {
-                recoveryRate = owner.getComAdjustParam(14u);
-                decreaseRate = owner.getComAdjustParam(8u);
-                break;
-            }
-            case nHuman::WEIGHT_MIDDLE:
-            {
-                recoveryRate = owner.getComAdjustParam(15u);
-                decreaseRate = owner.getComAdjustParam(9u);
-                break;
-            }
-            case nHuman::WEIGHT_HEAVY:
-            {
-                recoveryRate = owner.getComAdjustParam(16u);
-                decreaseRate = owner.getComAdjustParam(10u);
-                break;
-            }
-            case nHuman::WEIGHT_VERY_HEAVY:
-            {
-                recoveryRate = owner.getComAdjustParam(17u);
-                decreaseRate = owner.getComAdjustParam(11u);
-                break;
-            }
-            case nHuman::WEIGHT_OVER:
-            {
-                recoveryRate = owner.getComAdjustParam(18u);
-                decreaseRate = owner.getComAdjustParam(12u);
-                break;
-            }
-            default:
-            {
-                recoveryRate = owner.getComAdjustParam(18u);
-                decreaseRate = owner.getComAdjustParam(12u);
-                break;
+void cStaminaCtrl::requestExternalUpdate(f32 stamina, nStamina::VALUE_TYPE vType, nStamina::UPDATE_TYPE uType, nStamina::CONTINUATION_TYPE cType, u32 staminaType, cStaminaCtrl::OVERRIDE_PRIO prio) {
+    if (mpOwner != nullptr) {
+        if (!mpOwner->isMaster() || mpOwner->isHumanEnemy()) {
+            return;
+        }
+    }
+    if (mFocusIndex < mRequestFluctuationList.size()) {
+        mRequestFluctuationList[mFocusIndex].mIsRequested = true;
+        mRequestFluctuationList[mFocusIndex].mProcParam.mStamina = stamina;
+        mRequestFluctuationList[mFocusIndex].mProcParam.mVType = vType;
+        mRequestFluctuationList[mFocusIndex].mProcParam.mUType = uType;
+        mRequestFluctuationList[mFocusIndex].mProcParam.mCType = cType;
+        mRequestFluctuationList[mFocusIndex].mProcParam.mStaminaType = staminaType;
+        mRequestFluctuationList[mFocusIndex].mPriority = prio;
+        mFocusIndex++;
+    } else {
+        for (u32 i = 0; i < mRequestFluctuationList.size(); i++) {
+            // workaround
+            if (static_cast<u32>(mRequestFluctuationList[i].mPriority) <= static_cast<u32>(prio)) {
+                mRequestFluctuationList[i].mIsRequested = true;
+                mRequestFluctuationList[i].mProcParam.mStamina = stamina;
+                mRequestFluctuationList[i].mProcParam.mVType = vType;
+                mRequestFluctuationList[i].mProcParam.mUType = uType;
+                mRequestFluctuationList[i].mProcParam.mCType = cType;
+                mRequestFluctuationList[i].mProcParam.mStaminaType = staminaType;
+                mRequestFluctuationList[i].mPriority = prio;
             }
         }
-    } else {
-        recoveryRate = owner.getComAdjustParam(18u);
-        decreaseRate = owner.getComAdjustParam(12u);
     }
 }
 
-void cStaminaCtrl::clearRequestParam() {
-    mFocusIndex = 0;
-    mRequestFluctuationList.fill(stOverRideParam());
+f32 cStaminaCtrl::calcStaminaTemporarily(uHuman& owner, f32 calcStamina, nStamina::VALUE_TYPE vType, nStamina::UPDATE_TYPE uType, nStamina::CONTINUATION_TYPE cType, u32 staminaType) {
+    cContextPlayerInfo* pContext = owner.getContextPlayerInfo();
+    if (pContext == nullptr) {
+        return 0.0f;
+    }
+    stProcParam ProcParam;
+    ProcParam.mStamina = calcStamina;
+    ProcParam.mVType = vType;
+    ProcParam.mUType = uType;
+    ProcParam.mCType = cType;
+    ProcParam.mStaminaType = staminaType;
+    ProcParam.convertFromExternalRequest(owner, ProcParam, *pContext);
+    f32 weight = pContext->getWeight();
+    f32 recoveryRate = 1.0f;
+    f32 decreaseRate = 1.0f;
+    calcRateFromWeight(owner, weight, recoveryRate, decreaseRate);
+    f32 finalstamina = 0.0f;
+    switch (uType) {
+        case nStamina::TYPE_DECREASE:
+            decreaseStamina(owner, finalstamina, ProcParam, *pContext, decreaseRate);
+            break;
+        case nStamina::TYPE_RECOVERY:
+            recoveryStamina(owner, finalstamina, ProcParam, *pContext, recoveryRate);
+            break;
+    }
+    f32 nowStamina = pContext->getStamina();
+    return nowStamina + finalstamina;
 }
 
 void cStaminaCtrl::setJumpSTRecoverSlow() {
@@ -311,75 +437,59 @@ void cStaminaCtrl::setJumpSTRecoverSlow() {
     mJumpRecoverSlowTime = static_cast<uHuman*>(mpOwner)->getComAdjustParam(143u);
 }
 
-inline cStaminaCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStaminaCtrl::MyDTI cStaminaCtrl::DTI("cStaminaCtrl", &::MtObject::DTI, 488ul, 0u, 0u);
-
-MtObject* cStaminaCtrl::MyDTI::newInstance() const {
-    return new (16u) cStaminaCtrl;
+const MtDTI& cStaminaCtrl::getDTI() const {
+    return cStaminaCtrl::DTI;
 }
 
-bool cStaminaCtrl::stProcParam::convertFromSequence(uHuman& owner, cStaminaCtrl& stmnCtrl, const cContextPlayerInfo& context, u32 SeqIndex) {
+bool cStaminaCtrl::checkUpdateThroughReq(uHuman& owner, cStaminaCtrl::OVERRIDE_PRIO prio) {
+    bool result = false;
+    switch (prio) {
+    case PRIO_MIN:
+    case PRIO_NORMAL:
+        result = owner.getOcdCtrl()->isOcdActive(nObjCondition::OCD_BAD_FREEZE);
+        break;
+    default:
+        break;
+    }
+    return result;
+}
+
+bool cStaminaCtrl::checkUpdateThroughSequence(uHuman& owner) {
+    bool result = owner.getOcdCtrl()->isOcdActive(nObjCondition::OCD_BAD_FREEZE);
+    return result;
+}
+
+bool cStaminaCtrl::decreaseStaminaSequence(uHuman& owner, f32& stamina, const cStaminaCtrl::stProcParam& procParam, const cContextPlayerInfo& context, f32 decreaseRate) {
+    bool result = false;
+    switch (procParam.mCType) {
+    case nStamina::TYPE_ALWAYS:
+        result = decreaseStamina(owner, stamina, procParam, context, decreaseRate);
+        break;
+    case nStamina::TYPE_ONE_TIME: {
         cpSequenceCtrl* pSeqCtrl = owner.getSequenceCtrlPtr();
-        if (pSeqCtrl == nullptr) {
-            return false;
+        if ((pSeqCtrl->getSequenceTrg(1, MOT_BASE) & (1 << nHuman::SEQ_STAMINA_DECREASE)) != 0) {
+            result = decreaseStamina(owner, stamina, procParam, context, decreaseRate);
         }
-        if (SeqIndex != 14u && SeqIndex != 15u) {
-            return false;
+        break;
+    }
+    }
+    return result;
+}
+
+bool cStaminaCtrl::recoveryStaminaSequence(uHuman& owner, f32& stamina, const cStaminaCtrl::stProcParam& procParam, const cContextPlayerInfo& context, f32 recoveryRate) {
+    bool result = false;
+    switch (procParam.mCType) {
+    case nStamina::TYPE_ALWAYS:
+        result = recoveryStamina(owner, stamina, procParam, context, recoveryRate);
+        break;
+    case nStamina::TYPE_ONE_TIME: {
+        cpSequenceCtrl* pSeqCtrl = owner.getSequenceCtrlPtr();
+        if ((pSeqCtrl->getSequenceTrg(1, MOT_BASE) & (1 << nHuman::SEQ_STAMINA_RECOVER)) != 0) {
+            result = recoveryStamina(owner, stamina, procParam, context, recoveryRate);
         }
-        const nMotion::SEQUENCE_INFO* t1 = *reinterpret_cast<nMotion::SEQUENCE_INFO* const*>(
-    // workaround
-            reinterpret_cast<const unsigned char*>(&owner) + 0x1200 + 0x120 + sizeof(nMotion::SEQUENCE_INFO*));
-        u16 work = t1 != nullptr ? reinterpret_cast<const u16*>(t1)[SeqIndex] : static_cast<u16>(0);
-        cHumanActBase* pAct = static_cast<cHumanActBase*>(owner.getActMgrPtr()->getAction());
-        u32 skillLevel = pAct != nullptr
-            ? static_cast<u32>(*reinterpret_cast<const nHuman::HM_SKILL_LV*>(
-    // workaround
-                  reinterpret_cast<const unsigned char*>(pAct) + 0x38))
-            : 1u;
-        if (!work) {
-            return false;
-        }
-        cStaminaDecList* pDecList = owner.getStaminaDecList(work / 1000,
-                                                           static_cast<u16>(work % 1000));
-        if (pDecList == nullptr) {
-            return false;
-        }
-        const MtTypedArray<cStaminaDecParam>& t2 = *reinterpret_cast<const MtTypedArray<cStaminaDecParam>*>(
-    // workaround
-            reinterpret_cast<const unsigned char*>(pDecList) + 0x8);
-        if (t2.length() <= skillLevel) {
-            return false;
-        }
-        cStaminaDecParam* pParam = t2[skillLevel];
-        if (pParam == nullptr) {
-            return false;
-        }
-    // workaround
-        mStamina = *reinterpret_cast<const f32*>(reinterpret_cast<const unsigned char*>(pParam) + 0x8);
-        mVType = pDecList->getValueType();
-        mUType = pDecList->getExecuteType();
-        mCType = *reinterpret_cast<const nStamina::CONTINUATION_TYPE*>(
-    // workaround
-            reinterpret_cast<const unsigned char*>(pDecList) + 0x30);
-        mStaminaType = pDecList->getStaminaType();
-        if (SeqIndex == 15u) {
-            if (mUType != nStamina::TYPE_DECREASE) {
-                return false;
-            }
-        } else if (SeqIndex == 14u) {
-            if (mUType != nStamina::TYPE_RECOVERY) {
-                return false;
-            }
-        }
-        if (mVType == nStamina::TYPE_RATE) {
-            f32 max = context.getFinalMaxStamina();
-            mStamina = (mStamina < 0.0f ? 0.0f : mStamina);
-            mStamina = (mStamina > 1.0f ? 1.0f : mStamina) * max;
-        }
-        if (mCType == nStamina::TYPE_ALWAYS) {
-            mStamina *= sMain::getInstance()->getDeltaTime();
-        }
-        return true;
+        break;
+    }
+    }
+    return result;
 }
 

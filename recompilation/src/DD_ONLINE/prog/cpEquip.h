@@ -348,9 +348,42 @@ inline void* cpEquip::cEquipInfo::operator new(size_t sz, void* p_addr) {
 #include "uDDOActorModel.h"
 #include "uDDOModel.h"
 
+inline u32 cpEquip::convEquipCatgoryToArmorIndex(u32 equip_category) {
+    switch (equip_category) {
+    case nCharacterData::EQUIP_SLOT_ARMOR_HELM:
+        return ARMOR_HELM;
+    case nCharacterData::EQUIP_SLOT_ARMOR_BODY:
+        return ARMOR_BODY;
+    case nCharacterData::EQUIP_SLOT_WEAR_BODY:
+        return WEAR_BODY;
+    case nCharacterData::EQUIP_SLOT_ARMOR_ARM:
+        return ARMOR_ARM;
+    case nCharacterData::EQUIP_SLOT_ARMOR_LEG:
+        return ARMOR_LEG;
+    case nCharacterData::EQUIP_SLOT_WEAR_LEG:
+        return WEAR_LEG;
+    case nCharacterData::EQUIP_SLOT_ACCESSORY:
+        return ARMOR_ACCESSORY;
+    default:
+        return ARMOR_MAX;
+    }
+}
+
+inline cpEquip::cEquipInfo* cpEquip::getArmorInfo(u32 index) {
+    return &this->mArmor[index];
+}
+
+inline cpEquip::cEquipInfo* cpEquip::getHairInfo() {
+    return &this->mHair;
+}
+
 inline cpEquip::cEquipInfo* cpEquip::getWeaponInfo(u32 index) {
     // unproven
     return &this->mWeapon[index];
+}
+
+inline bool cpEquip::isEquipPartsDisp(u32 no) const {
+    return (mEquipPartsDisp[no >> 5] & (1 << (no & 31))) != 0;
 }
 
 inline void cpEquip::setEquipPartsDisp(bool disp, u32 no) {
@@ -384,6 +417,15 @@ inline void cpEquip::cEquipInfo::releaseDDMrlCtrl() {
     }
     if (pMrlMgr != nullptr) {
         pMrlMgr->releaseDDMrlCtrlEquip(mpDDMrlCtrl);
+    }
+}
+
+inline void cpEquip::cEquipInfo::updatePtr() {
+    if (mpModel != nullptr && !mpModel->isEnable()) {
+        mpModel = nullptr;
+    }
+    if (mpOwner != nullptr && !mpOwner->isEnable()) {
+        mpOwner = nullptr;
     }
 }
 

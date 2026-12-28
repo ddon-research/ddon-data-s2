@@ -31,6 +31,7 @@ class MtVector3;
 class cAIGraph;
 class cAIQuadTree;
 class cAISvOpenField;
+class cAISvPathManager;
 class rAIWayPoint;
 class rAIWayPointGraph;
 class rNavigationMesh;
@@ -56,6 +57,7 @@ using u8 = unsigned char;
 class cAISvPathFinding : public cAIService
 {
     friend class cAISvOpenField;
+    friend class cAISvPathManager;
     friend class sAIExt;
 public:
     enum BOOLEAN
@@ -740,6 +742,11 @@ inline MtMatrix cAISvPathFinding::getMatrix() {
     return (mNumberOfMatrix != 0) ? mpMatrix[0] : MtMatrix::Identity;
 }
 
+inline MtMatrix cAISvPathFinding::getMatrix(u32 index) {
+    // unproven
+    return index < mNumberOfMatrix ? mpMatrix[index] : MtMatrix::Identity;
+}
+
 inline cAIGraph::Node* cAISvPathFinding::getNode(bool useWorldOffset, const MtVector3& pos, bool f) {
     return getNodeCore(useWorldOffset, pos, f, mUnder, mOver, 0, 0, 0, 0);
 }
@@ -789,6 +796,27 @@ inline bool cAISvPathFinding::isEnableWorldOffset() {
 inline bool cAISvPathFinding::isMovement() {
     // unproven
     return mMovement;
+}
+
+inline void cAISvPathFinding::setMatrix(const MtMatrix& mat) {
+    if (mNumberOfMatrix != 0) {
+        mpMatrix[0] = mat;
+    } else {
+        addMatrix(mat);
+    }
+}
+
+inline void cAISvPathFinding::setMovement(bool f) {
+    mMovement = f;
+}
+
+inline bool cAISvWayPathFinding::isWayPoint() {
+    return mPointEnable;
+}
+
+inline MtAllocator* cAISvWayPointGraph::LowNode::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAISvWayPointGraph::LowNode::DTI);
 }
 
 inline void* cAISvNavPathFinding::operator new(size_t sz, u32 align) {

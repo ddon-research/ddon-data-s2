@@ -355,6 +355,26 @@ inline void uShlDamageSyncCtrl::setChildBreak(uShlDamageSyncBreak* pShl) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rObjCollision.h"
+
+inline void uShlDamageSync::setSyncParent(uShlDamageSyncCtrl* pShl) {
+    mpShlParent = pShl;
+}
+
+inline void uShlDamageSyncCtrl::setAddCollision(s32 index) {
+    if (index < 0) {
+        return;
+    }
+    if (mpOwner == nullptr) {
+        return;
+    }
+    rObjCollision* pRes = getObjCollisionPtr()->getResource(0);
+    if (pRes == nullptr || !pRes->isUsage()) {
+        return;
+    }
+    getObjCollisionPtr()->createNodeFromIndex(0, index, false, 0xFFFFFFFF);
+    getObjCollisionPtr()->setPushGroup(getShlParam()->mPushGroup);
+}
 
 inline void* cShlParamDamageSync::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamDamageSync::DTI)->memAlloc(sz, align, ::cShlParamDamageSync::DTI.::MtDTI::getID());

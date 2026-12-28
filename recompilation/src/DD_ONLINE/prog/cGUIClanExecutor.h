@@ -105,6 +105,22 @@ inline bool cGUIClanExecutor::isEnd() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sUnit.h"
+#include "uGUIPopTopSel.h"
+
+inline bool cGUIClanExecutor::isInit() {
+    bool init = mIsInit; mIsInit = false; return init;
+}
+
+inline void cGUIClanExecutor::release() {
+    if (sUnit::getInstance() && mpUnitTopSel) { mpUnitTopSel->kill(); mpUnitTopSel = nullptr; }
+    if (sGUI::getInstance()) { static_cast<sGUIExt*>(sGUI::getInstance())->deleteShopTitle(); }
+    if (sArchiveManager::getInstance() && mArc != sArchiveManager::INVALID_TICKET) { sArchiveManager::getInstance()->returnTicket(mArc); mArc = sArchiveManager::INVALID_TICKET; }
+}
+
+inline void cGUIClanExecutor::setProc(cGUIClanExecutor::PR pr) {
+    mOldProc = mProc; mProc = pr; mIsInit = true;
+}
 
 inline MtAllocator* cGUIClanExecutor::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGUIClanExecutor::DTI);

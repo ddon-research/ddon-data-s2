@@ -17,8 +17,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundSubMixerSet::getDTI() const {
-    return rSoundSubMixerSet::DTI;
+inline rSoundSubMixerSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSubMixerSet::MyDTI rSoundSubMixerSet::DTI("rSoundSubMixerSet", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rSoundSubMixerSet::BasicSubMixers::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSubMixerSet::BasicSubMixers::MyDTI rSoundSubMixerSet::BasicSubMixers::DTI("rSoundSubMixerSet::BasicSubMixers", &::MtObject::DTI, 80ul, 0u, 0u);
+
+MtObject* rSoundSubMixerSet::MyDTI::newInstance() const {
+    return new (16u) rSoundSubMixerSet;
 }
 
 rSoundSubMixerSet::~rSoundSubMixerSet() {
@@ -39,42 +47,13 @@ bool rSoundSubMixerSet::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rSoundSubMixerSet::DTI));
 }
 
-MT_CTSTR rSoundSubMixerSet::getExt() const {
-    return "sms";
-}
-
 void rSoundSubMixerSet::createProperty(MtPropertyList& s) {
     this->cResource::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mSubMixerLists", static_cast<MtObject*>(&mSubMixerLists), 0u, 0u);
 }
 
-rSoundSubMixerSet::BasicSubMixers* rSoundSubMixerSet::getBasicSubMixers(u32 index) const {
-    if (mSubMixerLists.mLength >= index) {
-        return static_cast<BasicSubMixers*>(mSubMixerLists.mpArray[index]);
-    } else {
-        return nullptr;
-    }
-}
-
-void rSoundSubMixerSet::clear() {
-    if (mSubMixerLists.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSubMixerLists.mpArray));
-    }
-    mSubMixerLists.mpArray = nullptr;
-    mSubMixerLists.mLength = 0;
-    mSubMixerLists.mBufsiz = 0;
-}
-
-inline rSoundSubMixerSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundSubMixerSet::MyDTI rSoundSubMixerSet::DTI("rSoundSubMixerSet", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rSoundSubMixerSet::MyDTI::newInstance() const {
-    return new (16u) rSoundSubMixerSet;
-}
-
-const MtDTI& rSoundSubMixerSet::BasicSubMixers::getDTI() const {
-    return rSoundSubMixerSet::BasicSubMixers::DTI;
+MtObject* rSoundSubMixerSet::BasicSubMixers::MyDTI::newInstance() const {
+    return new (16u) rSoundSubMixerSet::BasicSubMixers;
 }
 
 rSoundSubMixerSet::BasicSubMixers::~BasicSubMixers() {
@@ -280,11 +259,32 @@ void rSoundSubMixerSet::BasicSubMixers::setResource7(rSoundSubMixer* res) {
     }
 }
 
-inline rSoundSubMixerSet::BasicSubMixers::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+rSoundSubMixerSet::BasicSubMixers* rSoundSubMixerSet::getBasicSubMixers(u32 index) const {
+    if (mSubMixerLists.mLength >= index) {
+        return static_cast<BasicSubMixers*>(mSubMixerLists.mpArray[index]);
+    } else {
+        return nullptr;
+    }
+}
 
-rSoundSubMixerSet::BasicSubMixers::MyDTI rSoundSubMixerSet::BasicSubMixers::DTI("rSoundSubMixerSet::BasicSubMixers", &::MtObject::DTI, 80ul, 0u, 0u);
+void rSoundSubMixerSet::clear() {
+    if (mSubMixerLists.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSubMixerLists.mpArray));
+    }
+    mSubMixerLists.mpArray = nullptr;
+    mSubMixerLists.mLength = 0;
+    mSubMixerLists.mBufsiz = 0;
+}
 
-MtObject* rSoundSubMixerSet::BasicSubMixers::MyDTI::newInstance() const {
-    return new (16u) rSoundSubMixerSet::BasicSubMixers;
+const MtDTI& rSoundSubMixerSet::getDTI() const {
+    return rSoundSubMixerSet::DTI;
+}
+
+MT_CTSTR rSoundSubMixerSet::getExt() const {
+    return "sms";
+}
+
+const MtDTI& rSoundSubMixerSet::BasicSubMixers::getDTI() const {
+    return rSoundSubMixerSet::BasicSubMixers::DTI;
 }
 

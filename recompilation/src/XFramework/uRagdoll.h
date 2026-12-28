@@ -402,6 +402,36 @@ inline uRagdoll::JOINT_INFO::JOINT_INFO() {
 #include "../MT/MtMemoryAllocator.h"
 #include "rRagdoll.h"
 
+inline void uRagdoll::add_state(const uRagdoll::STATE state) {
+    // unproven
+    mStatus |= 1u << state;
+}
+
+inline bool uRagdoll::check_state(const uRagdoll::STATE state) const {
+    // unproven
+    return (mStatus & (1u << state)) != 0;
+}
+
+inline void uRagdoll::disableMarionette() {
+    remove_state(STATE_MARIONETTE);
+}
+
+inline void uRagdoll::disableRagdoll() {
+    remove_state(STATE_ACTIVE);
+}
+
+inline void uRagdoll::enableMarionette() {
+    reset_motion_velocity(); add_state(STATE_MARIONETTE);
+}
+
+inline void uRagdoll::enableRagdoll() {
+    add_state(STATE_ACTIVE);
+}
+
+inline void uRagdoll::fixMotion() {
+    reset_motion_velocity(); add_state(STATE_FIX_MOTION);
+}
+
 inline u32 uRagdoll::getNumJoint() const {
     if (mRagdollResource != nullptr) {
         return mRagdollResource->getNumJoint();
@@ -409,8 +439,39 @@ inline u32 uRagdoll::getNumJoint() const {
     return 0;
 }
 
+inline bool uRagdoll::isActive() const {
+    return check_state(STATE_ACTIVE);
+}
+
+inline bool uRagdoll::isUpdateWorldMatrix() const {
+    return !check_state(STATE_DISABLE_UPDATE_WORLD_MATRIX);
+}
+
+inline void uRagdoll::remove_state(const uRagdoll::STATE state) {
+    // unproven
+    mStatus &= ~(1u << state);
+}
+
+inline void uRagdoll::setBlendRate(const f32 rate) {
+    for (u32 i = 0; i < getNumRigidBody(); i++) {
+        mRigidBodyInfo[i].setBlendRate(rate);
+    }
+}
+
+inline void uRagdoll::unfixMotion() {
+    remove_state(STATE_FIX_MOTION);
+}
+
 inline u8 uRagdoll::JOINT_INFO::getJointNo() {
     return mJointNo;
+}
+
+inline void uRagdoll::RIGID_BODY_INFO::disableRagdollConstraint() {
+    mConstraint.setEnable(false);
+}
+
+inline void uRagdoll::RIGID_BODY_INFO::enableRagdollConstraint() {
+    mConstraint.setEnable(true);
 }
 
 inline void cuSoundPhysicsJoint::operator delete(void* address) {

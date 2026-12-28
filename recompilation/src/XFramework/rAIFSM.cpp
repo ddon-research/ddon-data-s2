@@ -20,175 +20,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAIFSMCluster::getDTI() const {
-    return cAIFSMCluster::DTI;
-}
-
-cAIFSMCluster::~cAIFSMCluster() {
-    // Approximate from the ELF
-    if (mpNodeList != nullptr) {
-        if (mNodeNum != 0) {
-            u32 v0_0 = mNodeNum;
-            cAIFSMNode* * v0_1 = mpNodeList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpNodeList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mNodeNum) {
-                            break;
-                        }
-                        v0_0 = mNodeNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpNodeList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMCluster::DTI)->memFree(static_cast<void*>(mpNodeList));
-    }
-    mpNodeList = nullptr;
-    mNodeNum = 0;
-}
-
-void cAIFSMCluster::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOwnerNodeUniqueId", &mOwnerNodeUniqueId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mInitialStateId", &mInitialStateId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpNodeList", reinterpret_cast<MT_MFUNC>(&::cAIFSMCluster::getNode), reinterpret_cast<MT_MFUNC>(&::cAIFSMCluster::setNode), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMCluster::getNodeNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMCluster::setNodeNum));
-}
-
-void cAIFSMCluster::setup() {
-    u32 i = 0;
-    if (mNodeNum != 0) {
-        do {
-            mpNodeList[i]->setup();
-            i += 1u;
-        } while (i < mNodeNum);
-    }
-}
-
-void cAIFSMCluster::copy(cAIFSMCluster* pSource) {
-    mId = pSource->mId;
-    mInitialStateId = pSource->mInitialStateId;
-    destroyNodeList();
-    if (pSource->mNodeNum != 0) {
-        if (createNodeList(pSource->mNodeNum)) {
-            for (u32 i = 0; i < pSource->mNodeNum; i++) {
-                cAIFSMNode* pSrcNode = pSource->getNode(i);
-                cAIFSMNode* pDestNode = new (16u) cAIFSMNode();
-                if (pDestNode == nullptr) {
-                    return;
-                }
-                setNode(pDestNode, i);
-                pDestNode->copy(pSrcNode);
-            }
-        }
-    }
-}
-
-bool cAIFSMCluster::createNodeList(u32 num) {
-    // Approximate from the ELF
-    if (mpNodeList != nullptr) {
-        if (mNodeNum != 0) {
-            u32 v0_0 = mNodeNum;
-            cAIFSMNode* * v0_1 = mpNodeList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpNodeList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mNodeNum) {
-                            break;
-                        }
-                        v0_0 = mNodeNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpNodeList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMCluster::DTI)->memFree(static_cast<void*>(mpNodeList));
-    }
-    mpNodeList = nullptr;
-    mNodeNum = 0;
-    void* t0 = MtMemoryAllocator::getAllocator(cAIFSMCluster::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
-    if ((mpNodeList = static_cast<cAIFSMNode* *>(t0)) != nullptr) {
-        mNodeNum = num;
-        memset(t0, 0, static_cast<size_t>(num) * 8);
-        return true;
-    } else {
-        return false;
-    }
-}
-
-static auto ddon_emit_0x01b93740 __attribute__((used)) = &cAIFSMCluster::setNodeNum;
-
-static auto ddon_emit_0x01b93730 __attribute__((used)) = &cAIFSMCluster::getNodeNum;
-
-u32 cAIFSMCluster::getNodeNumWithSetting(u32 setting) {
-    u32 n = 0;
-    for (u32 i = 0; i < mNodeNum; i++) {
-        if (mpNodeList[i]->checkSetting(setting) != 0) {
-            n++;
-        }
-    }
-    return n;
-}
-
-void cAIFSMCluster::setNode(cAIFSMNode* pNode, u32 index) {
-    if (mpNodeList == nullptr) {
-        return;
-    }
-    if (index < mNodeNum) {
-        mpNodeList[index] = pNode;
-    }
-}
-
-cAIFSMNode* cAIFSMCluster::getNode(u32 index) {
-    if (mpNodeList != nullptr) {
-        if (index < mNodeNum) {
-            return mpNodeList[index];
-        }
-    }
-    return nullptr;
-}
-
-cAIFSMNode* cAIFSMCluster::searchNode(u32 id) {
-    if (mNodeNum != 0) {
-        u32 i = 0;
-        do {
-            if (mpNodeList[i]->mId == id) {
-                return mpNodeList[i];
-            }
-            i += 1u;
-        } while (i < mNodeNum);
-    }
-    return nullptr;
-}
-
-MtObject* cAIFSMCluster::MyDTI::newInstance() const {
-    return new (16u) cAIFSMCluster;
-}
-
-const MtDTI& cAIFSMLink::getDTI() const {
-    return cAIFSMLink::DTI;
+MtObject* cAIFSMLink::MyDTI::newInstance() const {
+    return new (16u) cAIFSMLink;
 }
 
 void cAIFSMLink::createProperty(MtPropertyList& s) {
@@ -204,82 +37,57 @@ void cAIFSMLink::copy(cAIFSMLink* pSource) {
     mConditionId = pSource->mConditionId;
 }
 
-MtObject* cAIFSMLink::MyDTI::newInstance() const {
-    return new (16u) cAIFSMLink;
+MtObject* cAIFSMNodeProcess::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cAIFSMNodeProcess::DTI)->memAlloc(sizeof(cAIFSMNodeProcess), 16u, cAIFSMNodeProcess::DTI.getID())) cAIFSMNodeProcess(nullptr);
 }
 
-const MtDTI& cAIFSMNode::getDTI() const {
-    return cAIFSMNode::DTI;
+void cAIFSMNodeProcess::setup() {
+    cAIUserProcessContainer* pContainer = getProcessContainer();
+    if (pContainer != nullptr) {
+        mpUpdateProcess = pContainer->searchProcess("update");
+        mpStateProcess = pContainer->searchProcess("state");
+        mpExitProcess = pContainer->searchProcess("exit");
+        mpStatusChangeProcess = pContainer->searchProcess("statuschange");
+        mpExportProcess = pContainer->searchProcess("export");
+        mpImportProcess = pContainer->searchProcess("import");
+    }
+    if (mpParameter != nullptr) {
+        MtPropertyList s;
+        mpParameter->createProperty(s);
+        for (MtProperty* pp = s.begin(); pp != nullptr; pp = pp->getNext()) {
+            if (pp->getType() == MtProperty::TYPE_CLASS || pp->getType() == MtProperty::TYPE_CLASSREF) {
+                MtObject* pClass = pp->getClass();
+                if (pClass != nullptr && pClass->getDTI().getID() == nAI::EnumProp::DTI.getID()) {
+                    nAI::EnumProp* pEnum = static_cast<nAI::EnumProp*>(pClass);
+                    pEnum->open();
+                }
+            }
+        }
+    }
+}
+
+void cAIFSMNodeProcess::copy(cAIFSMNodeProcess* pProcess) {
+    mContainerName = pProcess->mContainerName;
+    destroyParameter();
+    if (pProcess->mpParameter != nullptr) {
+        if (pProcess->mpParameter->getDTI() == cAICopiableParameter::DTI) {
+            cAICopiableParameter* pNewParam = static_cast<cAICopiableParameter*>(pProcess->mpParameter->getDTI().newInstance());
+            if (pNewParam != nullptr) {
+                pNewParam->copy(pProcess->mpParameter);
+            }
+            mpParameter = pNewParam;
+        }
+    }
+}
+
+MtObject* cAIFSMNode::MyDTI::newInstance() const {
+    return new (16u) cAIFSMNode;
 }
 
 cAIFSMNode::~cAIFSMNode() {
-    // Approximate from the ELF
-    if (mpLinkList != nullptr) {
-        if (mLinkNum != 0) {
-            u32 v0_0 = mLinkNum;
-            cAIFSMLink* * v0_1 = mpLinkList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpLinkList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mLinkNum) {
-                            break;
-                        }
-                        v0_0 = mLinkNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpLinkList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMNode::DTI)->memFree(static_cast<void*>(mpLinkList));
-    }
-    mLinkNum = 0;
-    mpLinkList = nullptr;
-    if (mpSubCluster != nullptr) {
-        delete mpSubCluster;
-    }
-    mpSubCluster = nullptr;
-    if (mpProcessList != nullptr) {
-        if (mProcessNum != 0) {
-            u32 v3_0 = mProcessNum;
-            cAIFSMNodeProcess* * v3_1 = mpProcessList;
-            for (unsigned int i3_3 = 1;;) {
-                if (v3_1 != nullptr) {
-                    if (v3_1[i3_3 - 1u] != nullptr) {
-                        delete v3_1[i3_3 - 1u];
-                        mpProcessList[i3_3 - 1u] = nullptr;
-                        if (i3_3 >= mProcessNum) {
-                            break;
-                        }
-                        v3_0 = mProcessNum;
-                    } else {
-                        if (i3_3 >= v3_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i3_3 >= v3_0) {
-                        break;
-                    }
-                }
-                v3_1 = mpProcessList;
-                i3_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMNode::DTI)->memFree(static_cast<void*>(mpProcessList));
-    }
-    mProcessNum = 0;
-    mpProcessList = nullptr;
+    destroyLinkList();
+    destroySubCluster();
+    destroyProcessList();
 }
 
 void cAIFSMNode::createProperty(MtPropertyList& s) {
@@ -296,6 +104,50 @@ void cAIFSMNode::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mExistConditionTrainsitionFromAll", &mExistConditionTrainsitionFromAll, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mConditionTrainsitionFromAllId", &mConditionTrainsitionFromAllId, 0u, 0u);
 }
+
+cAIFSMLink* cAIFSMNode::getLink(u32 index) {
+    if (mpLinkList != nullptr) {
+        if (index < mLinkNum) {
+            return mpLinkList[index];
+        }
+    }
+    return nullptr;
+}
+
+void cAIFSMNode::setLink(cAIFSMLink* pLink, u32 index) {
+    if (mpLinkList == nullptr) {
+        return;
+    }
+    if (index < mLinkNum) {
+        mpLinkList[index] = pLink;
+    }
+}
+
+static auto ddon_emit_0x01b936e0 __attribute__((used)) = &cAIFSMNode::getLinkNum;
+
+static auto ddon_emit_0x01b936f0 __attribute__((used)) = &cAIFSMNode::setLinkNum;
+
+cAIFSMNodeProcess* cAIFSMNode::getProcess(u32 index) {
+    if (mpProcessList != nullptr) {
+        if (index < mProcessNum) {
+            return mpProcessList[index];
+        }
+    }
+    return nullptr;
+}
+
+void cAIFSMNode::setProcess(cAIFSMNodeProcess* pProcess, u32 index) {
+    if (mpProcessList == nullptr) {
+        return;
+    }
+    if (index < mProcessNum) {
+        mpProcessList[index] = pProcess;
+    }
+}
+
+static auto ddon_emit_0x01b93700 __attribute__((used)) = &cAIFSMNode::getProcessNum;
+
+static auto ddon_emit_0x01b93710 __attribute__((used)) = &cAIFSMNode::setProcessNum;
 
 void cAIFSMNode::setup() {
     if (mProcessNum == 0) {
@@ -364,202 +216,133 @@ void cAIFSMNode::copy(cAIFSMNode* pSource) {
 }
 
 bool cAIFSMNode::createLinkList(u32 num) {
-    // Approximate from the ELF
-    if (mpLinkList != nullptr) {
-        if (mLinkNum != 0) {
-            u32 v0_0 = mLinkNum;
-            cAIFSMLink* * v0_1 = mpLinkList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpLinkList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mLinkNum) {
-                            break;
-                        }
-                        v0_0 = mLinkNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpLinkList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMNode::DTI)->memFree(static_cast<void*>(mpLinkList));
-    }
-    mLinkNum = 0;
-    mpLinkList = nullptr;
+    destroyLinkList();
     if (num != 0) {
-        void* t0 = MtMemoryAllocator::getAllocator(cAIFSMNode::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
-        if ((mpLinkList = static_cast<cAIFSMLink* *>(t0)) != nullptr) {
-            mLinkNum = num;
-            memset(t0, 0, static_cast<size_t>(num) * 8);
-            return true;
-        } else {
+        mpLinkList = static_cast<cAIFSMLink**>(getAllocator()->memAlloc(sizeof(cAIFSMLink*) * num, 16u));
+        if (mpLinkList == nullptr) {
             return false;
         }
-    } else {
-        return true;
+        mLinkNum = num;
+        memset(mpLinkList, 0, sizeof(cAIFSMLink*) * num);
     }
-}
-
-static auto ddon_emit_0x01b936f0 __attribute__((used)) = &cAIFSMNode::setLinkNum;
-
-static auto ddon_emit_0x01b936e0 __attribute__((used)) = &cAIFSMNode::getLinkNum;
-
-void cAIFSMNode::setLink(cAIFSMLink* pLink, u32 index) {
-    if (mpLinkList == nullptr) {
-        return;
-    }
-    if (index < mLinkNum) {
-        mpLinkList[index] = pLink;
-    }
-}
-
-cAIFSMLink* cAIFSMNode::getLink(u32 index) {
-    if (mpLinkList != nullptr) {
-        if (index < mLinkNum) {
-            return mpLinkList[index];
-        }
-    }
-    return nullptr;
+    return true;
 }
 
 bool cAIFSMNode::createProcessList(u32 num) {
-    // Approximate from the ELF
-    if (mpProcessList != nullptr) {
-        if (mProcessNum != 0) {
-            u32 v0_0 = mProcessNum;
-            cAIFSMNodeProcess* * v0_1 = mpProcessList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpProcessList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mProcessNum) {
-                            break;
-                        }
-                        v0_0 = mProcessNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpProcessList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(cAIFSMNode::DTI)->memFree(static_cast<void*>(mpProcessList));
-    }
-    mProcessNum = 0;
-    mpProcessList = nullptr;
+    destroyProcessList();
     if (num != 0) {
-        void* t0 = MtMemoryAllocator::getAllocator(cAIFSMNode::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
-        if ((mpProcessList = static_cast<cAIFSMNodeProcess* *>(t0)) != nullptr) {
-            mProcessNum = num;
-            memset(t0, 0, static_cast<size_t>(num) * 8);
-            return true;
-        } else {
+        mpProcessList = static_cast<cAIFSMNodeProcess**>(getAllocator()->memAlloc(sizeof(cAIFSMNodeProcess*) * num, 16u));
+        if (mpProcessList == nullptr) {
             return false;
         }
-    } else {
-        return true;
+        mProcessNum = num;
+        memset(mpProcessList, 0, sizeof(cAIFSMNodeProcess*) * num);
     }
+    return true;
 }
 
-static auto ddon_emit_0x01b93710 __attribute__((used)) = &cAIFSMNode::setProcessNum;
-
-static auto ddon_emit_0x01b93700 __attribute__((used)) = &cAIFSMNode::getProcessNum;
-
-void cAIFSMNode::setProcess(cAIFSMNodeProcess* pProcess, u32 index) {
-    if (mpProcessList == nullptr) {
-        return;
-    }
-    if (index < mProcessNum) {
-        mpProcessList[index] = pProcess;
-    }
+MtObject* cAIFSMCluster::MyDTI::newInstance() const {
+    return new (16u) cAIFSMCluster;
 }
 
-cAIFSMNodeProcess* cAIFSMNode::getProcess(u32 index) {
-    if (mpProcessList != nullptr) {
-        if (index < mProcessNum) {
-            return mpProcessList[index];
+cAIFSMCluster::~cAIFSMCluster() {
+    destroyNodeList();
+}
+
+void cAIFSMCluster::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOwnerNodeUniqueId", &mOwnerNodeUniqueId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInitialStateId", &mInitialStateId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpNodeList", reinterpret_cast<MT_MFUNC>(&::cAIFSMCluster::getNode), reinterpret_cast<MT_MFUNC>(&::cAIFSMCluster::setNode), 160u, reinterpret_cast<MT_MFUNC>(&::cAIFSMCluster::getNodeNum), reinterpret_cast<MT_MFUNC>(&::cAIFSMCluster::setNodeNum));
+}
+
+cAIFSMNode* cAIFSMCluster::getNode(u32 index) {
+    if (mpNodeList != nullptr) {
+        if (index < mNodeNum) {
+            return mpNodeList[index];
         }
     }
     return nullptr;
 }
 
-MtObject* cAIFSMNode::MyDTI::newInstance() const {
-    return new (16u) cAIFSMNode;
-}
-
-const MtDTI& cAIFSMNodeProcess::getDTI() const {
-    return cAIFSMNodeProcess::DTI;
-}
-
-void cAIFSMNodeProcess::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mContainerName", &mContainerName, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCategoryName", &mCategoryName, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpParameter", reinterpret_cast<MtObject* *>(&mpParameter), 0u, 0u);
-}
-
-void cAIFSMNodeProcess::setup() {
-    cAIUserProcessContainer* pContainer = getProcessContainer();
-    if (pContainer != nullptr) {
-        mpUpdateProcess = pContainer->searchProcess("update");
-        mpStateProcess = pContainer->searchProcess("state");
-        mpExitProcess = pContainer->searchProcess("exit");
-        mpStatusChangeProcess = pContainer->searchProcess("statuschange");
-        mpExportProcess = pContainer->searchProcess("export");
-        mpImportProcess = pContainer->searchProcess("import");
+void cAIFSMCluster::setNode(cAIFSMNode* pNode, u32 index) {
+    if (mpNodeList == nullptr) {
+        return;
     }
-    if (mpParameter != nullptr) {
-        MtPropertyList s;
-        mpParameter->createProperty(s);
-        for (MtProperty* pp = s.begin(); pp != nullptr; pp = pp->getNext()) {
-            if (pp->getType() == MtProperty::TYPE_CLASS || pp->getType() == MtProperty::TYPE_CLASSREF) {
-                MtObject* pClass = pp->getClass();
-                if (pClass != nullptr && pClass->getDTI().getID() == nAI::EnumProp::DTI.getID()) {
-                    nAI::EnumProp* pEnum = static_cast<nAI::EnumProp*>(pClass);
-                    pEnum->open();
+    if (index < mNodeNum) {
+        mpNodeList[index] = pNode;
+    }
+}
+
+static auto ddon_emit_0x01b93730 __attribute__((used)) = &cAIFSMCluster::getNodeNum;
+
+static auto ddon_emit_0x01b93740 __attribute__((used)) = &cAIFSMCluster::setNodeNum;
+
+void cAIFSMCluster::setup() {
+    u32 i = 0;
+    if (mNodeNum != 0) {
+        do {
+            mpNodeList[i]->setup();
+            i += 1u;
+        } while (i < mNodeNum);
+    }
+}
+
+void cAIFSMCluster::copy(cAIFSMCluster* pSource) {
+    mId = pSource->mId;
+    mInitialStateId = pSource->mInitialStateId;
+    destroyNodeList();
+    if (pSource->mNodeNum != 0) {
+        if (createNodeList(pSource->mNodeNum)) {
+            for (u32 i = 0; i < pSource->mNodeNum; i++) {
+                cAIFSMNode* pSrcNode = pSource->getNode(i);
+                cAIFSMNode* pDestNode = new (16u) cAIFSMNode();
+                if (pDestNode == nullptr) {
+                    return;
                 }
+                setNode(pDestNode, i);
+                pDestNode->copy(pSrcNode);
             }
         }
     }
 }
 
-void cAIFSMNodeProcess::copy(cAIFSMNodeProcess* pProcess) {
-    mContainerName = pProcess->mContainerName;
-    destroyParameter();
-    if (pProcess->mpParameter != nullptr) {
-        if (pProcess->mpParameter->getDTI() == cAICopiableParameter::DTI) {
-            cAICopiableParameter* pNewParam = static_cast<cAICopiableParameter*>(pProcess->mpParameter->getDTI().newInstance());
-            if (pNewParam != nullptr) {
-                pNewParam->copy(pProcess->mpParameter);
+bool cAIFSMCluster::createNodeList(u32 num) {
+    destroyNodeList();
+    mpNodeList = static_cast<cAIFSMNode**>(getAllocator()->memAlloc(sizeof(cAIFSMNode*) * num, 16u));
+    if (mpNodeList == nullptr) {
+        return false;
+    }
+    mNodeNum = num;
+    memset(mpNodeList, 0, sizeof(cAIFSMNode*) * num);
+    return true;
+}
+
+cAIFSMNode* cAIFSMCluster::searchNode(u32 id) {
+    if (mNodeNum != 0) {
+        u32 i = 0;
+        do {
+            if (mpNodeList[i]->mId == id) {
+                return mpNodeList[i];
             }
-            mpParameter = pNewParam;
+            i += 1u;
+        } while (i < mNodeNum);
+    }
+    return nullptr;
+}
+
+u32 cAIFSMCluster::getNodeNumWithSetting(u32 setting) {
+    u32 n = 0;
+    for (u32 i = 0; i < mNodeNum; i++) {
+        if (mpNodeList[i]->checkSetting(setting) != 0) {
+            n++;
         }
     }
+    return n;
 }
 
-MtObject* cAIFSMNodeProcess::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cAIFSMNodeProcess::DTI)->memAlloc(sizeof(cAIFSMNodeProcess), 16u, cAIFSMNodeProcess::DTI.getID())) cAIFSMNodeProcess(nullptr);
-}
-
-const MtDTI& rAIFSM::getDTI() const {
-    return rAIFSM::DTI;
+MtObject* rAIFSM::MyDTI::newInstance() const {
+    return new (16u) rAIFSM;
 }
 
 rAIFSM::~rAIFSM() {
@@ -572,10 +355,6 @@ rAIFSM::~rAIFSM() {
     }
     mpConditionTree->release();
     mpConditionTree = nullptr;
-}
-
-MT_CTSTR rAIFSM::getExt() const {
-    return "fsm";
 }
 
 bool rAIFSM::load(MtStream& in) {
@@ -653,51 +432,12 @@ void rAIFSM::getHierarchyDepth(cAIFSMCluster* pCluster, u32& level, MtArray* pCl
     level = subLevelMax + 1;
 }
 
-MtObject* rAIFSM::MyDTI::newInstance() const {
-    return new (16u) rAIFSM;
-}
-
-const MtDTI& rAIFSMList::getDTI() const {
-    return rAIFSMList::DTI;
+MtObject* rAIFSMList::MyDTI::newInstance() const {
+    return new (16u) rAIFSMList;
 }
 
 rAIFSMList::~rAIFSMList() {
-    // Approximate from the ELF
-    if (mpInfoList != nullptr) {
-        if (mInfoNum != 0) {
-            u32 v0_0 = mInfoNum;
-            Info* * v0_1 = mpInfoList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpInfoList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mInfoNum) {
-                            break;
-                        }
-                        v0_0 = mInfoNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpInfoList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(rAIFSMList::DTI)->memFree(static_cast<void*>(mpInfoList));
-    }
-    mInfoNum = 0;
-    mpInfoList = nullptr;
-}
-
-MT_CTSTR rAIFSMList::getExt() const {
-    return "fsl";
+    destroyInfoList();
 }
 
 bool rAIFSMList::load(MtStream& in) {
@@ -711,38 +451,7 @@ bool rAIFSMList::load(MtStream& in) {
 }
 
 void rAIFSMList::clear() {
-    // Approximate from the ELF
-    if (mpInfoList != nullptr) {
-        if (mInfoNum != 0) {
-            u32 v0_0 = mInfoNum;
-            Info* * v0_1 = mpInfoList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpInfoList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mInfoNum) {
-                            break;
-                        }
-                        v0_0 = mInfoNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpInfoList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(rAIFSMList::DTI)->memFree(static_cast<void*>(mpInfoList));
-    }
-    mInfoNum = 0;
-    mpInfoList = nullptr;
+    destroyInfoList();
 }
 
 void rAIFSMList::setup() {
@@ -776,57 +485,6 @@ void rAIFSMList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpInfoList", reinterpret_cast<MT_MFUNC>(&::rAIFSMList::getInfo), reinterpret_cast<MT_MFUNC>(&::rAIFSMList::setInfo), 1184u, reinterpret_cast<MT_MFUNC>(&::rAIFSMList::getInfoNum), reinterpret_cast<MT_MFUNC>(&::rAIFSMList::setInfoNum));
 }
 
-bool rAIFSMList::createInfoList(u32 num) {
-    // Approximate from the ELF
-    if (mpInfoList != nullptr) {
-        if (mInfoNum != 0) {
-            u32 v0_0 = mInfoNum;
-            Info* * v0_1 = mpInfoList;
-            for (unsigned int i0_3 = 1;;) {
-                if (v0_1 != nullptr) {
-                    if (v0_1[i0_3 - 1u] != nullptr) {
-                        delete v0_1[i0_3 - 1u];
-                        mpInfoList[i0_3 - 1u] = nullptr;
-                        if (i0_3 >= mInfoNum) {
-                            break;
-                        }
-                        v0_0 = mInfoNum;
-                    } else {
-                        if (i0_3 >= v0_0) {
-                            break;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= v0_0) {
-                        break;
-                    }
-                }
-                v0_1 = mpInfoList;
-                i0_3 += 1u;
-            }
-        }
-        MtMemoryAllocator::getAllocator(rAIFSMList::DTI)->memFree(static_cast<void*>(mpInfoList));
-    }
-    mInfoNum = 0;
-    mpInfoList = nullptr;
-    void* t0 = MtMemoryAllocator::getAllocator(rAIFSMList::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
-    if ((mpInfoList = static_cast<Info* *>(t0)) != nullptr) {
-        mInfoNum = num;
-        memset(t0, 0, static_cast<size_t>(num) * 8);
-        return true;
-    } else {
-        return false;
-    }
-}
-
-u32 rAIFSMList::getInfoNum() {
-    return mInfoNum;
-}
-
-void rAIFSMList::setInfoNum(u32 num) {
-    createInfoList(num);
-}
-
 rAIFSMList::Info* rAIFSMList::getInfo(u32 index) {
     if (mpInfoList != nullptr) {
         if (index < mInfoNum) {
@@ -845,12 +503,65 @@ void rAIFSMList::setInfo(rAIFSMList::Info* pInfo, u32 index) {
     }
 }
 
-MtObject* rAIFSMList::MyDTI::newInstance() const {
-    return new (16u) rAIFSMList;
+u32 rAIFSMList::getInfoNum() {
+    return mInfoNum;
 }
 
-const MtDTI& rAIFSMList::Info::getDTI() const {
-    return rAIFSMList::Info::DTI;
+void rAIFSMList::setInfoNum(u32 num) {
+    createInfoList(num);
+}
+
+bool rAIFSMList::createInfoList(u32 num) {
+    destroyInfoList();
+    mpInfoList = static_cast<Info**>(getAllocator()->memAlloc(sizeof(Info*) * num, 16u));
+    if (mpInfoList == nullptr) {
+        return false;
+    }
+    mInfoNum = num;
+    memset(mpInfoList, 0, sizeof(Info*) * num);
+    return true;
+}
+
+MtObject* rAIFSMList::Info::MyDTI::newInstance() const {
+    return new (16u) Info(nullptr);
+}
+
+const MtDTI& cAIFSMLink::getDTI() const {
+    return cAIFSMLink::DTI;
+}
+
+void cAIFSMNodeProcess::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mContainerName", &mContainerName, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCategoryName", &mCategoryName, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpParameter", reinterpret_cast<MtObject* *>(&mpParameter), 0u, 0u);
+}
+
+const MtDTI& cAIFSMNodeProcess::getDTI() const {
+    return cAIFSMNodeProcess::DTI;
+}
+
+const MtDTI& cAIFSMNode::getDTI() const {
+    return cAIFSMNode::DTI;
+}
+
+const MtDTI& cAIFSMCluster::getDTI() const {
+    return cAIFSMCluster::DTI;
+}
+
+const MtDTI& rAIFSM::getDTI() const {
+    return rAIFSM::DTI;
+}
+
+MT_CTSTR rAIFSM::getExt() const {
+    return "fsm";
+}
+
+const MtDTI& rAIFSMList::getDTI() const {
+    return rAIFSMList::DTI;
+}
+
+MT_CTSTR rAIFSMList::getExt() const {
+    return "fsl";
 }
 
 rAIFSMList::Info::~Info() {
@@ -866,9 +577,8 @@ void rAIFSMList::Info::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpFSM", reinterpret_cast<MtObject* *>(&mpFSM), 0u, 0u);
 }
 
-__attribute__((weak)) MtObject* rAIFSMList::Info::MyDTI::newInstance() const {
-    DDON_STUB("rAIFSMList::Info::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& rAIFSMList::Info::getDTI() const {
+    return rAIFSMList::Info::DTI;
 }
 
 inline cAIFSMLink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -981,5 +691,34 @@ inline void cAIFSMNode::eraseProcessAll() {
 inline void* cAIFSMNodeProcess::operator new(size_t sz, u32 align) {
     // unproven
     return MtMemoryAllocator::getAllocator(DTI)->memAlloc(sz, align, DTI.getID());
+}
+
+inline void rAIFSMList::destroyInfoList() {
+    if (mpInfoList != nullptr) {
+        eraseInfoAll();
+        getAllocator()->memFree(mpInfoList);
+    }
+    mInfoNum = 0;
+    mpInfoList = nullptr;
+}
+
+inline void rAIFSMList::eraseInfo(u32 index) {
+    // unproven
+    if (mpInfoList != nullptr && mpInfoList[index] != nullptr) {
+        delete mpInfoList[index];
+        mpInfoList[index] = nullptr;
+    }
+}
+
+inline void rAIFSMList::eraseInfoAll() {
+    // unproven
+    for (u32 i = 0; i < mInfoNum; i++) {
+        eraseInfo(i);
+    }
+}
+
+inline void* rAIFSMList::Info::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::rAIFSMList::Info::DTI.::MtDTI::getID());
 }
 

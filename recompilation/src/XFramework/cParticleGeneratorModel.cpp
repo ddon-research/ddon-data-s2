@@ -7,6 +7,7 @@
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtPrimitive3D.h"
 #include "cDraw.h"
 #include "cEffect.h"
 #include "cParticle.h"
@@ -36,8 +37,12 @@ namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u
 using u32 = unsigned int;
 namespace nEffect { MtVector3 calcKeyframeVector3(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, const MtFloat3& Rate, u32* pStatus); }
 
-const MtDTI& cParticleGeneratorModel::getDTI() const {
-    return cParticleGeneratorModel::DTI;
+inline cParticleGeneratorModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorModel::MyDTI cParticleGeneratorModel::DTI("cParticleGeneratorModel", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorModel::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorModel;
 }
 
 void* cParticleGeneratorModel::operator new(size_t sz, u32 align) {
@@ -124,6 +129,31 @@ __attribute__((weak)) void cParticleGeneratorModel::update() {
     /* stub */
 }
 
+uSynchroModel* cParticleGeneratorModel::getSynchroModel(cModelParticle* pModel) {
+    if (pModel->updateSynchroEnable()) {
+        return static_cast<uSynchroModel*>(pModel->getSynchroUnit());
+    }
+    uSynchroModel* pSynchroModel = new (16u) uSynchroModel(mpOwner);
+    if (pSynchroModel != nullptr) {
+        if ((mpOwner->getStatus() & uBaseEffect::STATUS_EVENT) != 0) {
+            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectModelEventMoveLine(), pSynchroModel, mpOwner);
+        } else {
+            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectModelMoveLine(), pSynchroModel, mpOwner);
+        }
+        rEffectList::EFL_PARTICLE_MODEL* pModelParam = static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam);
+        pSynchroModel->setModel(mpResourceInfo->getModel());
+        pSynchroModel->setLightGroup(pModelParam->LightGroupFlag);
+        pSynchroModel->setMaxLightNum(sPrimitive::getInstance()->getPrimModelLtNum());
+        if ((mParticleStatus & cParticle::PTCL_STATUS_SYMMETRY) != 0) {
+            pSynchroModel->setSymmetryFlag(true);
+        }
+        pModel->setSynchroUnit(pSynchroModel);
+        pModel->enableStatus(cParticle::PTCL_STATUS_UPDATE_PARTS_NO | cParticle::PTCL_STATUS_UPDATE_MATERIAL);
+        return pSynchroModel;
+    }
+    return nullptr;
+}
+
 void cParticleGeneratorModel::draw(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
     if (mDrawType == 30) {
         drawParticleCullingModelLoop(pDraw, Transparency);
@@ -132,6 +162,16 @@ void cParticleGeneratorModel::draw(cDraw* pDraw, s32 Transparency, u8* pDrawBuff
             drawParticleModelLoop(pDraw, Transparency);
         }
     }
+}
+
+__attribute__((weak)) void cParticleGeneratorModel::drawParticleModelLoop(cDraw* pDraw, s32 Transparency) {
+    DDON_STUB("cParticleGeneratorModel::drawParticleModelLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorModel::drawParticleCullingModelLoop(cDraw* pDraw, s32 Transparency) {
+    DDON_STUB("cParticleGeneratorModel::drawParticleCullingModelLoop")
+    /* stub */
 }
 
 bool cParticleGeneratorModel::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
@@ -189,112 +229,6 @@ bool cParticleGeneratorModel::initParticle(cParticle* pParticle, cParticleGenera
     }
     setVolumeBlendRate(pParticle);
     return pParticle->isEnable();
-}
-
-bool cParticleGeneratorModel::moveParticleLoop() {
-    if (!cParticleGenerator::moveParticleLoop()) {
-        return false;
-    }
-    cParticle* pParticle = mpMoveTopParticle;
-    while (pParticle != nullptr) {
-        pParticle->prefetch3();
-        if (moveParticleModel(pParticle)) {
-            pParticle = pParticle->getNext();
-        } else {
-            pParticle = closeParticle(pParticle);
-        }
-        mParticleMoveNum++;
-    }
-    if (getColorCorrectType() != 0) {
-        for (cModelParticle* pModel = static_cast<cModelParticle*>(mpMoveTopParticle); pModel != nullptr; pModel = static_cast<cModelParticle*>(pModel->getNext())) {
-            mpOwner->correctColorIntensity(this, pModel->getCurColorPtr(), 1, pModel->getCurIntIntensityPtr());
-            pModel->enableStatus(cParticle::PTCL_STATUS_UPDATE_MATERIAL);
-        }
-    }
-    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
-        moveParticleModelCullingLoop();
-    }
-    return true;
-}
-
-bool cParticleGeneratorModel::moveParticleModel(cParticle* pParticle) {
-    cModelParticle* pModel = static_cast<cModelParticle*>(pParticle);
-    u32 particleFlag = pParticle->getFlag();
-    if (pParticle->isAnimEnable()) {
-        if (!moveParticleAnim(pModel)) {
-            return false;
-        }
-    }
-    moveParticleIntensity(pParticle);
-    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_COLOR) != 0) {
-        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->getKeyframeColorParam();
-        pModel->setSrcColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pModel->getSrcColorKeyframeRate()));
-    }
-    if ((particleFlag & cParticle::PTCL_FLAG_UPDATE_LIFE) != 0) {
-        pModel->setCurColor(calcLifeColor(pModel->getSrcColor(), getParticleLifeCommon(pParticle)->mLifeRate));
-    } else {
-        pModel->updateCurColor();
-    }
-    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
-        if (!moveParticleScale(pParticle, 0.0f)) {
-            return false;
-        }
-    }
-    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_MODEL_SCALE) != 0) {
-        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->getKeyframeModelScaleParam();
-        pModel->setCurModelScale(::nEffect::calcKeyframeVector3(pIndex, getKeyframeTimer(pIndex, pParticle), pModel->getModelScaleKeyframeRate(), nullptr));
-    } else {
-        pModel->updateModelScale();
-        if ((pParticle->getStatus() & cParticle::PTCL_STATUS_CURVE_MODEL_SCALE_ADD) != 0) {
-            pModel->updateModelScaleAdd(static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->ModelScaleAddCoef);
-        }
-    }
-    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_ROT) != 0) {
-        moveParticleRot(pModel, static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->KeyframeRotParamOffset, static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->RotAddCoef);
-    }
-    pModel->setCurDir(getParticleMoveCommon(pParticle)->mCurDir.normalize());
-    if (isConstUpdate()) {
-        pModel->setOldDir(pModel->getCurDir());
-    }
-    if (pModel->isTexScroll()) {
-        moveParticleModelTexScroll(pModel);
-    }
-    return true;
-}
-
-void cParticleGeneratorModel::moveParticleModelCullingLoop() {
-    cModelParticle* pModel = static_cast<cModelParticle*>(mpMoveTopParticle);
-    while (pModel != nullptr) {
-        pModel->prefetch3();
-        MtMatrix wmat = calcParticleMatrix(pModel->getFlag(), pModel->getCurRot(), pModel->getCurDir(), pModel->getCurModelScale());
-        getParticleCulling(pModel)->move(pModel->getCurDataIndex(), wmat);
-        pModel = static_cast<cModelParticle*>(pModel->getNext());
-    }
-}
-
-uSynchroModel* cParticleGeneratorModel::getSynchroModel(cModelParticle* pModel) {
-    if (pModel->updateSynchroEnable()) {
-        return static_cast<uSynchroModel*>(pModel->getSynchroUnit());
-    }
-    uSynchroModel* pSynchroModel = new (16u) uSynchroModel(mpOwner);
-    if (pSynchroModel != nullptr) {
-        if ((mpOwner->getStatus() & uBaseEffect::STATUS_EVENT) != 0) {
-            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectModelEventMoveLine(), pSynchroModel, mpOwner);
-        } else {
-            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectModelMoveLine(), pSynchroModel, mpOwner);
-        }
-        rEffectList::EFL_PARTICLE_MODEL* pModelParam = static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam);
-        pSynchroModel->setModel(mpResourceInfo->getModel());
-        pSynchroModel->setLightGroup(pModelParam->LightGroupFlag);
-        pSynchroModel->setMaxLightNum(sPrimitive::getInstance()->getPrimModelLtNum());
-        if ((mParticleStatus & cParticle::PTCL_STATUS_SYMMETRY) != 0) {
-            pSynchroModel->setSymmetryFlag(true);
-        }
-        pModel->setSynchroUnit(pSynchroModel);
-        pModel->enableStatus(cParticle::PTCL_STATUS_UPDATE_PARTS_NO | cParticle::PTCL_STATUS_UPDATE_MATERIAL);
-        return pSynchroModel;
-    }
-    return nullptr;
 }
 
 void cParticleGeneratorModel::initParticleAnimParam(cModelParticle* pModel) {
@@ -400,6 +334,92 @@ void cParticleGeneratorModel::initParticleAnimParam(cModelParticle* pModel) {
         pModel->setAnimEnableFlag(true);
     } else {
         pModel->setAnimEnableFlag(false);
+    }
+}
+
+__attribute__((weak)) void cParticleGeneratorModel::initParticleModelTexScroll(cModelParticle* pModel) {
+    DDON_STUB("cParticleGeneratorModel::initParticleModelTexScroll")
+    /* stub */
+}
+
+bool cParticleGeneratorModel::moveParticleLoop() {
+    if (!cParticleGenerator::moveParticleLoop()) {
+        return false;
+    }
+    cParticle* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch3();
+        if (moveParticleModel(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+    if (getColorCorrectType() != 0) {
+        for (cModelParticle* pModel = static_cast<cModelParticle*>(mpMoveTopParticle); pModel != nullptr; pModel = static_cast<cModelParticle*>(pModel->getNext())) {
+            mpOwner->correctColorIntensity(this, pModel->getCurColorPtr(), 1, pModel->getCurIntIntensityPtr());
+            pModel->enableStatus(cParticle::PTCL_STATUS_UPDATE_MATERIAL);
+        }
+    }
+    if (mParticleCullingOffset != 0 && mpMoveTopParticle != nullptr) {
+        moveParticleModelCullingLoop();
+    }
+    return true;
+}
+
+bool cParticleGeneratorModel::moveParticleModel(cParticle* pParticle) {
+    cModelParticle* pModel = static_cast<cModelParticle*>(pParticle);
+    u32 particleFlag = pParticle->getFlag();
+    if (pParticle->isAnimEnable()) {
+        if (!moveParticleAnim(pModel)) {
+            return false;
+        }
+    }
+    moveParticleIntensity(pParticle);
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_COLOR) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->getKeyframeColorParam();
+        pModel->setSrcColor(::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), pModel->getSrcColorKeyframeRate()));
+    }
+    if ((particleFlag & cParticle::PTCL_FLAG_UPDATE_LIFE) != 0) {
+        pModel->setCurColor(calcLifeColor(pModel->getSrcColor(), getParticleLifeCommon(pParticle)->mLifeRate));
+    } else {
+        pModel->updateCurColor();
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_SCALE) != 0) {
+        if (!moveParticleScale(pParticle, 0.0f)) {
+            return false;
+        }
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_MODEL_SCALE) != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->getKeyframeModelScaleParam();
+        pModel->setCurModelScale(::nEffect::calcKeyframeVector3(pIndex, getKeyframeTimer(pIndex, pParticle), pModel->getModelScaleKeyframeRate(), nullptr));
+    } else {
+        pModel->updateModelScale();
+        if ((pParticle->getStatus() & cParticle::PTCL_STATUS_CURVE_MODEL_SCALE_ADD) != 0) {
+            pModel->updateModelScaleAdd(static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->ModelScaleAddCoef);
+        }
+    }
+    if ((pParticle->getStatus() & cParticle::PTCL_STATUS_UPDATE_ROT) != 0) {
+        moveParticleRot(pModel, static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->KeyframeRotParamOffset, static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam)->RotAddCoef);
+    }
+    pModel->setCurDir(getParticleMoveCommon(pParticle)->mCurDir.normalize());
+    if (isConstUpdate()) {
+        pModel->setOldDir(pModel->getCurDir());
+    }
+    if (pModel->isTexScroll()) {
+        moveParticleModelTexScroll(pModel);
+    }
+    return true;
+}
+
+void cParticleGeneratorModel::moveParticleModelCullingLoop() {
+    cModelParticle* pModel = static_cast<cModelParticle*>(mpMoveTopParticle);
+    while (pModel != nullptr) {
+        pModel->prefetch3();
+        MtMatrix wmat = calcParticleMatrix(pModel->getFlag(), pModel->getCurRot(), pModel->getCurDir(), pModel->getCurModelScale());
+        getParticleCulling(pModel)->move(pModel->getCurDataIndex(), wmat);
+        pModel = static_cast<cModelParticle*>(pModel->getNext());
     }
 }
 
@@ -515,36 +535,61 @@ bool cParticleGeneratorModel::moveParticleAnim(cModelParticle* pModel) {
         return true;
 }
 
-__attribute__((weak)) void cParticleGeneratorModel::initParticleModelTexScroll(cModelParticle* pModel) {
-    DDON_STUB("cParticleGeneratorModel::initParticleModelTexScroll")
-    /* stub */
+void cParticleGeneratorModel::moveParticleModelTexScroll(cModelParticle* pModel) {
+    rEffectList::EFL_PARTICLE_MODEL* pModelParam = static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam);
+    moveParticleTexScroll(pModel, pModelParam->TexScrollParamOffset != 0 ? reinterpret_cast<rEffectList::EFL_PARAM_TEX_SCROLL*>(reinterpret_cast<u8*>(pModelParam) + pModelParam->TexScrollParamOffset) : nullptr, pModel->getTexScrollWorkOffset());
+    if (pModel->isSubTexScroll()) {
+        u32 curDataIndex = pModel->getCurDataIndex();
+        u32 oldDataIndex = pModel->getOldDataIndex();
+        cTextureScroll* pSubTexScroll = reinterpret_cast<cTextureScroll*>(reinterpret_cast<u8*>(pModel) + pModel->getSubTexScrollWorkOffset());
+        u32 num = pModel->getSubTexScrollWorkNum();
+        for (u32 ctr = 0; ctr < num; ctr++) {
+            if (pSubTexScroll->mStatus & cParticle::PTCL_STATUS_CALC_TEX_SCRL_U) {
+                pSubTexScroll->mOffset[curDataIndex].x = pSubTexScroll->mOffset[oldDataIndex].x + pSubTexScroll->mSpeedU;
+                pSubTexScroll->mSpeedU *= pSubTexScroll->mSpeedCoef;
+                if (pSubTexScroll->mOffset[0].x > 2.0f && pSubTexScroll->mOffset[1].x > 2.0f) {
+                    pSubTexScroll->mOffset[0].x -= 2.0f;
+                    pSubTexScroll->mOffset[1].x -= 2.0f;
+                } else if (pSubTexScroll->mOffset[0].x < -2.0f && pSubTexScroll->mOffset[1].x < -2.0f) {
+                    pSubTexScroll->mOffset[0].x += 2.0f;
+                    pSubTexScroll->mOffset[1].x += 2.0f;
+                }
+            }
+            if (pSubTexScroll->mStatus & cParticle::PTCL_STATUS_CALC_TEX_SCRL_V) {
+                pSubTexScroll->mOffset[curDataIndex].y = pSubTexScroll->mOffset[oldDataIndex].y + pSubTexScroll->mSpeedV;
+                pSubTexScroll->mSpeedV *= pSubTexScroll->mSpeedCoef;
+                if (pSubTexScroll->mOffset[0].y > 2.0f && pSubTexScroll->mOffset[1].y > 2.0f) {
+                    pSubTexScroll->mOffset[0].y -= 2.0f;
+                    pSubTexScroll->mOffset[1].y -= 2.0f;
+                } else if (pSubTexScroll->mOffset[0].y < -2.0f && pSubTexScroll->mOffset[1].y < -2.0f) {
+                    pSubTexScroll->mOffset[0].y += 2.0f;
+                    pSubTexScroll->mOffset[1].y += 2.0f;
+                }
+            }
+            pSubTexScroll++;
+        }
+    }
 }
 
-__attribute__((weak)) void cParticleGeneratorModel::moveParticleModelTexScroll(cModelParticle* pModel) {
-    DDON_STUB("cParticleGeneratorModel::moveParticleModelTexScroll")
-    /* stub */
+void cParticleGeneratorModel::setModelEnv(cDraw* pDraw, cPrim* pPrim) {
+    rEffectList::EFL_PARTICLE_MODEL* pModelParam = static_cast<rEffectList::EFL_PARTICLE_MODEL*>(mpParticleParam);
+    if (pModelParam->LevelCorrectionParamOffset) {
+        rEffectList::EFL_PARAM_LEVEL_CORRECTION* pLevelCorrectionParam = pModelParam->getLevelCorrectionParam();
+        pPrim->setLvCorrection(pLevelCorrectionParam->LevelMin, pLevelCorrectionParam->LevelMax, pLevelCorrectionParam->Attenuation, pLevelCorrectionParam->Color);
+    }
+    if (mLightGroupFlag) {
+        pPrim->setLight(mpJoint->getWorldPos(), mLightGroupFlag);
+    }
+    cPrim::SmoothEdge smoothEdge;
+    if (pModelParam->EdgeSmoothingType) {
+        smoothEdge.type = pModelParam->EdgeSmoothingType;
+        smoothEdge.min_v = pModelParam->EdgeSmoothingCoefStart;
+        smoothEdge.max_v = pModelParam->EdgeSmoothingCoefStart < pModelParam->EdgeSmoothingCoefEnd ? pModelParam->EdgeSmoothingCoefEnd : pModelParam->EdgeSmoothingCoefStart;
+    }
+    pPrim->setModel(pDraw, mpResourceInfo->mpModel, MtSphere(mpJoint->getWorldPos(), pModelParam->ModelLightBoundaryRadius), pModelParam->LightGroupFlag, pModelParam->ShadowCastGroup, pModelParam->TransparentPriorityBias + mpOwner->getDrawDepthBias(), smoothEdge);
 }
 
-__attribute__((weak)) void cParticleGeneratorModel::drawParticleModelLoop(cDraw* pDraw, s32 Transparency) {
-    DDON_STUB("cParticleGeneratorModel::drawParticleModelLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorModel::drawParticleCullingModelLoop(cDraw* pDraw, s32 Transparency) {
-    DDON_STUB("cParticleGeneratorModel::drawParticleCullingModelLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorModel::setModelEnv(cDraw* pDraw, cPrim* pPrim) {
-    DDON_STUB("cParticleGeneratorModel::setModelEnv")
-    /* stub */
-}
-
-inline cParticleGeneratorModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorModel::MyDTI cParticleGeneratorModel::DTI("cParticleGeneratorModel", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorModel::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorModel;
+const MtDTI& cParticleGeneratorModel::getDTI() const {
+    return cParticleGeneratorModel::DTI;
 }
 

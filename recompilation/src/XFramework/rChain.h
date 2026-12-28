@@ -133,6 +133,10 @@ inline u32 rChain::getChainInfoNum() {
     return mHeader.chain_info_num;
 }
 
+inline u32 rChain::getTimeStamp() {
+    return mTimeStamp;
+}
+
 inline const nChain::ColInfo* rChainCol::getColInfo(u32 i) {
     // unproven
     return i < mHeader.colinfo_num ? &mpColInfo[i] : nullptr;
@@ -141,4 +145,8 @@ inline const nChain::ColInfo* rChainCol::getColInfo(u32 i) {
 inline u32 rChainCol::getColInfoNum() {
     // unproven
     return mHeader.colinfo_num;
+}
+
+inline u32 rChainCol::getTimeStamp() {
+    return mTimeStamp;
 }

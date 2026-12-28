@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rFreeF32Tbl::getDTI() const {
-    return rFreeF32Tbl::DTI;
+inline rFreeF32Tbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFreeF32Tbl::MyDTI rFreeF32Tbl::DTI("rFreeF32Tbl", &::cResource::DTI, 120ul, 0u, 0u);
+
+MtObject* rFreeF32Tbl::MyDTI::newInstance() const {
+    return new (16u) rFreeF32Tbl;
 }
 
 rFreeF32Tbl::~rFreeF32Tbl() {
@@ -69,40 +73,6 @@ MtVector4 rFreeF32Tbl::getTagVec4(u32 tag, const MtVector4& def) {
     return getIndexVec4(idx, def);
 }
 
-u32 rFreeF32Tbl::getTagIndex(u32 tag) {
-    // Approximate from the ELF
-    u32 v2_0;
-    if (mpHeader == nullptr) {
-        v2_0 = 0;
-    } else {
-        u32 v0_2 = mpHeader->TagNum;
-        if (v0_2 == 0) {
-            v2_0 = 0;
-        } else {
-            unsigned int i0_0 = 0;
-            for (stTag* p0_1 = &mpHeader->Tags[0];;) {
-                if (p0_1->Tag == tag) {
-                    v2_0 = i0_0;
-                    return v2_0;
-                } else {
-                    if ((i0_0 + 1u) < v0_2) {
-                        i0_0 += 1u;
-                        p0_1 += 1;
-                    } else {
-                        break;
-                    }
-                }
-            }
-            v2_0 = v0_2;
-        }
-    }
-    return v2_0;
-}
-
-MT_CTSTR rFreeF32Tbl::getExt() const {
-    return "f2p";
-}
-
 bool rFreeF32Tbl::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
     u32 len = in.getLength();
@@ -128,11 +98,25 @@ bool rFreeF32Tbl::load(MtStream& in) {
     return true;
 }
 
-inline rFreeF32Tbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+u32 rFreeF32Tbl::getTagIndex(u32 tag) {
+    stHeader* p_header = mpHeader;
+    if (p_header != nullptr) {
+        for (u32 i = 0; i < p_header->TagNum; i++) {
+            stTag& val_tag = p_header->Tags[i];
+            if (val_tag.Tag == tag) {
+                return i;
+            }
+        }
+        return p_header->TagNum;
+    }
+    return 0;
+}
 
-rFreeF32Tbl::MyDTI rFreeF32Tbl::DTI("rFreeF32Tbl", &::cResource::DTI, 120ul, 0u, 0u);
+const MtDTI& rFreeF32Tbl::getDTI() const {
+    return rFreeF32Tbl::DTI;
+}
 
-MtObject* rFreeF32Tbl::MyDTI::newInstance() const {
-    return new (16u) rFreeF32Tbl;
+MT_CTSTR rFreeF32Tbl::getExt() const {
+    return "f2p";
 }
 

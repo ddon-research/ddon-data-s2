@@ -35,6 +35,12 @@ using int32_t = __int32_t;
 extern "C" int32_t sceNpGetGamePresenceStatus(SceNpOnlineId*, SceNpGamePresenceStatus*);
 extern "C" int sceNpUnregisterPlusEventCallback();
 
+MtNetMediator* MtNetMediator::mpInstance;
+
+void MtNetMediator::createProperty(MtPropertyList& s) {
+    this->MtNetObject::createProperty(s);
+}
+
 MtNetMediator::MtNetMediator() {
     s32 i;
     s32 ret;
@@ -56,16 +62,206 @@ MtNetMediator::MtNetMediator() {
     ret = sceKernelCreateSema(&mNpMatchSema, "NpMatchSema", 1, 1, 1, nullptr);
 }
 
-MtNetMediator::~MtNetMediator() {
+void MtNetMediator::clearPsnUsrInfo(MtNetMediator::PsnUsrInfo& usr_info) {
+    if (usr_info.mPsPlusPtr != nullptr) {
+        stopPsPlus(usr_info.mSceUserId);
+    }
+    if (usr_info.mMatchPtr != nullptr) {
+        delete usr_info.mMatchPtr;
+        usr_info.mMatchPtr = nullptr;
+    }
+    usr_info.mIsValid = false;
+    usr_info.mSceUserId = 0;
+    usr_info.mXfUserNo = 0;
+    usr_info.mNpState = SCE_NP_STATE_UNKNOWN;
+    memset(&usr_info.mNpId, 0, sizeof(usr_info.mNpId));
+    memset(&usr_info.mNpAuthCode, 0, sizeof(usr_info.mNpAuthCode));
+    usr_info.mNpAuthIssuer = 0;
+    usr_info.mNpAuthAsyncPhase = 0;
+    usr_info.mNpAuthAsyncResult = 0;
+    usr_info.mNpAuthAsyncRequestId = 0;
+    usr_info.mIsChatRestriction = false;
+    usr_info.mIsUgcRestriction = false;
+    usr_info.mWebApiNormalPushFilterId = -1;
+    usr_info.mWebApiServicePushFilterId = -1;
+    usr_info.mWebApiUsrContextId = -1;
+    usr_info.mNpScoreContextId = 0;
+    usr_info.mNpTssContextId = 0;
+    usr_info.mNpTusContextId = 0;
+    usr_info.mNpTusLastChangedDate.tick = 0;
+    usr_info.mNpTusCompChangedDate.tick = 0;
+    usr_info.mPresenceCanUse = false;
+    usr_info.mPresenceStatusStr = "";
+    memset(usr_info.mPresenceDataTbl, 0, sizeof(usr_info.mPresenceDataTbl));
+    usr_info.mPresenceDataSize = 0;
+    usr_info.mPresenceUpdateFlag = 0;
+    usr_info.mPresenceReqCtxPtr = nullptr;
+    usr_info.mBrowserIsParamPos = false;
+    usr_info.mBrowserParamPosX = 0;
+    usr_info.mBrowserParamPosY = 0;
+    usr_info.mBrowserParamWidth = 0;
+    usr_info.mBrowserParamHeight = 0;
+    usr_info.mBrowserParamParts = 0;
+    usr_info.mBrowserIsParamCb = false;
+    usr_info.mBrowserParamCbStr = "";
+    usr_info.mBrowserResultCbStr = "";
+    usr_info.mBrowserIsRestrict = false;
+    for (s32 i = 0; i < 20; i++) {
+        usr_info.mBrowserParamRestrictTbl[i] = "";
+    }
+    usr_info.mBrowserResultValue = 0;
+    usr_info.mBrowserIsOpen = false;
+    usr_info.mErrorDialogIsOpen = false;
+    usr_info.mProfileDialogIsOpen = false;
+    usr_info.mInviteDialogIsOpen = false;
+    usr_info.mPlayedWithPhase = 0;
+    memset(usr_info.mPlayedWithIdTbl, 0, sizeof(usr_info.mPlayedWithIdTbl));
+    usr_info.mPlayedWithIdNum = 0;
+    usr_info.mPlayedWithExplain = "";
+    usr_info.mPlayedWithReqCtxPtr = nullptr;
+    usr_info.mBlockList.mValidNum = 0;
+    memset(usr_info.mBlockList.mNpId, 0, sizeof(usr_info.mBlockList.mNpId));
+    usr_info.mIsInviteAccept = false;
+    memset(&usr_info.mInviteSessionInfo, 0, sizeof(usr_info.mInviteSessionInfo));
+    memset(&usr_info.mInviteSessionParam, 0, sizeof(usr_info.mInviteSessionParam));
+    usr_info.mInviteSessionParam.mpDefaultName = "";
+    usr_info.mInviteSessionParam.mpDefaultStatus = "";
+    usr_info.mInviteSessionParam.mpImageData = const_cast<char*>("");
+    usr_info.mInviteSessionParam.mpMessageBody = "";
+    usr_info.mInnerMessageParam.mpPrgContext = "ネットワーク開始処理中（このメッセージはサンプルです）";
+    usr_info.mInnerMessageParam.mpNotSignInContext = "\"PSN\"にサインインしていないため、ネットワークの開始処理に失敗しました。\n（このメッセージはサンプルです）";
+    usr_info.mEntitlementReqCtxPtr = nullptr;
+    usr_info.mEntitlementId = "";
 }
 
-void MtNetMediator::createProperty(MtPropertyList& s) {
-    this->MtNetObject::createProperty(s);
+MtNetMediator::~MtNetMediator() {
 }
 
 __attribute__((weak)) void MtNetMediator::move() {
     DDON_STUB("MtNetMediator::move")
     /* stub */
+}
+
+void MtNetMediator::updatePsnUsrPresence(MtNetMediator::PsnUsrInfo& usr_info) {
+    if ((usr_info.mPresenceUpdateFlag & PresenceFlag_Str) != 0 && usr_info.mPresenceReqCtxPtr == nullptr) {
+        usr_info.mPresenceReqCtxPtr = MtNet::Utility::PS4::WebApi::instancePtr()->reqSetPresenceGameStatus(this, usr_info.mWebApiUsrContextId, &usr_info.mNpId.handle, &usr_info.mPresenceStatusStr);
+        usr_info.mPresenceUpdateFlag &= ~PresenceFlag_Str;
+    }
+    if ((usr_info.mPresenceUpdateFlag & PresenceFlag_Data) != 0 && usr_info.mPresenceReqCtxPtr == nullptr) {
+        usr_info.mPresenceReqCtxPtr = MtNet::Utility::PS4::WebApi::instancePtr()->reqSetPresenceGameData(this, usr_info.mWebApiUsrContextId, &usr_info.mNpId.handle, usr_info.mPresenceDataTbl, usr_info.mPresenceDataSize);
+        usr_info.mPresenceUpdateFlag &= ~PresenceFlag_Data;
+    }
+    if (usr_info.mPresenceReqCtxPtr != nullptr) {
+        s32 ret;
+        switch (usr_info.mPresenceReqCtxPtr->getReqType()) {
+        case MtNet::Utility::PS4::ReqCtx::ReqType_WebApiSetPresenceGameStatus:
+            if (MtNet::Utility::PS4::WebApi::instancePtr()->pollSetPresenceGameStatus(usr_info.mPresenceReqCtxPtr, ret)) {
+                usr_info.mPresenceReqCtxPtr = nullptr;
+            }
+            break;
+        case MtNet::Utility::PS4::ReqCtx::ReqType_WebApiSetPresenceGameData:
+            if (MtNet::Utility::PS4::WebApi::instancePtr()->pollSetPresenceGameData(usr_info.mPresenceReqCtxPtr, ret)) {
+                usr_info.mPresenceReqCtxPtr = nullptr;
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    if (usr_info.mPresenceReqCtxPtr == nullptr && !usr_info.mPresenceCanUse) {
+        usr_info.mPresenceStatusStr = "";
+        memset(usr_info.mPresenceDataTbl, 0, sizeof(usr_info.mPresenceDataTbl));
+        usr_info.mPresenceDataSize = 0;
+        usr_info.mPresenceUpdateFlag = 0;
+    }
+}
+
+void MtNetMediator::updatePsnUsrBrowser(MtNetMediator::PsnUsrInfo& usr_info) {
+    extern SceCommonDialogStatus webBrowserDialogUpdateStatus() __asm__("sceWebBrowserDialogUpdateStatus");
+    extern s32 webBrowserDialogGetResult(SceWebBrowserDialogResult*) __asm__("sceWebBrowserDialogGetResult");
+    extern s32 webBrowserDialogTerminate() __asm__("sceWebBrowserDialogTerminate");
+    if (usr_info.mBrowserIsOpen) {
+        SceCommonDialogStatus status = webBrowserDialogUpdateStatus();
+        if (status == SCE_COMMON_DIALOG_STATUS_FINISHED) {
+            SceWebBrowserDialogResult param;
+            memset(&param, 0, sizeof(param));
+            SceWebBrowserDialogCallbackResultParam cb_param;
+            memset(&cb_param, 0, sizeof(cb_param));
+            cb_param.size = sizeof(cb_param);
+            param.callbackResultParam = &cb_param;
+            s32 ret = webBrowserDialogGetResult(&param);
+            if (ret == 0) {
+                usr_info.mBrowserResultValue = param.result;
+            } else {
+                usr_info.mBrowserResultValue = ret;
+            }
+            if (ret == 0 && param.result == 30) {
+                if (param.callbackResultParam->type == 1) {
+                    usr_info.mBrowserResultCbStr = param.callbackResultParam->data;
+                }
+            }
+            usr_info.mBrowserIsOpen = false;
+            webBrowserDialogTerminate();
+            sceSysmoduleUnloadModule(SCE_SYSMODULE_WEB_BROWSER_DIALOG);
+        }
+    }
+}
+
+void MtNetMediator::updatePsnUsrAuthAsync(MtNetMediator::PsnUsrInfo& usr_info) {
+    s32 ret;
+    int async_result;
+    switch (usr_info.mNpAuthAsyncPhase) {
+    case 1: {
+        SceNpAuthCreateAsyncRequestParameter auth_req_param;
+        memset(&auth_req_param, 0, sizeof(auth_req_param));
+        auth_req_param.size = sizeof(auth_req_param);
+        auth_req_param.cpuAffinityMask = 0x3f;
+        auth_req_param.threadPriority = 700;
+        ret = ::sceNpAuthCreateAsyncRequest(&auth_req_param);
+        if (ret < 0) {
+            usr_info.mNpAuthAsyncResult = ret;
+            usr_info.mNpAuthAsyncPhase = 0;
+            break;
+        }
+        usr_info.mNpAuthAsyncRequestId = ret;
+        memset(&usr_info.mNpAuthGetParam, 0, sizeof(usr_info.mNpAuthGetParam));
+        usr_info.mNpAuthGetParam.size = sizeof(usr_info.mNpAuthGetParam);
+        usr_info.mNpAuthGetParam.pOnlineId = &usr_info.mNpId.handle;
+        usr_info.mNpAuthGetParam.pClientId = &mInitParam.mNpClientId;
+        usr_info.mNpAuthGetParam.pScope = "psn:s2s";
+        ret = ::sceNpAuthGetAuthorizationCode(usr_info.mNpAuthAsyncRequestId, &usr_info.mNpAuthGetParam, &usr_info.mNpAuthCode, &usr_info.mNpAuthIssuer);
+        if (ret < 0) {
+            s32 del_ret = ::sceNpAuthDeleteRequest(usr_info.mNpAuthAsyncRequestId);
+            usr_info.mNpAuthAsyncRequestId = 0;
+            usr_info.mNpAuthAsyncResult = ret;
+            usr_info.mNpAuthAsyncPhase = 0;
+            break;
+        }
+        usr_info.mNpAuthAsyncPhase = 2;
+        break;
+    }
+    case 2:
+        ret = ::sceNpAuthPollAsync(usr_info.mNpAuthAsyncRequestId, &async_result);
+        if (ret < 0) {
+            s32 del_ret = ::sceNpAuthDeleteRequest(usr_info.mNpAuthAsyncRequestId);
+            usr_info.mNpAuthAsyncRequestId = 0;
+            usr_info.mNpAuthAsyncResult = ret;
+            usr_info.mNpAuthAsyncPhase = 0;
+            break;
+        }
+        if (ret == 0) {
+            s32 del_ret = ::sceNpAuthDeleteRequest(usr_info.mNpAuthAsyncRequestId);
+            usr_info.mNpAuthAsyncRequestId = 0;
+            if (async_result < 0) {
+                usr_info.mNpAuthAsyncResult = async_result;
+                usr_info.mNpAuthAsyncPhase = 0;
+                break;
+            }
+            usr_info.mNpAuthAsyncResult = 1;
+            usr_info.mNpAuthAsyncPhase = 0;
+        }
+        break;
+    }
 }
 
 void MtNetMediator::setLibsslContextId(int id) {
@@ -123,9 +319,23 @@ void MtNetMediator::addPartyLocalUser(const SceNpPartyJoinedInfo& info) {
     }
 }
 
-__attribute__((weak)) void MtNetMediator::removePartyLocalUser(const SceNpPartyRoomLeftInfo& info) {
-    DDON_STUB("MtNetMediator::removePartyLocalUser")
-    /* stub */
+void MtNetMediator::removePartyLocalUser(const SceNpPartyRoomLeftInfo& info) {
+    ScopedLock sl(this);
+    MtNetCom::IPartyPS4::PartyMemberInfo& pminfo = mPartyInfo.mMember[getPartyMemberIndex(info.memberId)];
+    pminfo.clear();
+    mPartyInfo.mValidNum--;
+    s32 ret;
+    SceNpPartyId party_id;
+    // workaround
+    extern int elf_sceNpPartyGetId(SceNpPartyId*) __asm__("sceNpPartyGetId");
+    ret = elf_sceNpPartyGetId(&party_id);
+    if (ret != 0) {
+        for (s32 i = 0; i < MtNetCom::IPartyPS4::PartyInfo::MAX_NUM_MEMBER; i++) {
+            mPartyInfo.mMember[i].clear();
+        }
+        mPartyInfo.mValidNum = 0;
+        mPartyInfo.mIsPrivate = false;
+    }
 }
 
 void MtNetMediator::addPartyRemoteUser(const SceNpPartyMemberInfo& info) {
@@ -181,6 +391,15 @@ void MtNetMediator::removePsnUsrInfo(SceUserServiceUserId user_id) {
     clearPsnUsrInfo(usr_info);
 }
 
+bool MtNetMediator::isPsnUsrTask(SceUserServiceUserId user_id) {
+    MtNetObject::ScopedLock sl(this);
+    PsnUsrInfo& usr_info = getPsnUsrInfo(user_id);
+    if (!usr_info.mIsValid) {
+        return false;
+    }
+    return usr_info.mPresenceReqCtxPtr != nullptr || usr_info.mPlayedWithReqCtxPtr != nullptr || usr_info.mEntitlementReqCtxPtr != nullptr;
+}
+
 void MtNetMediator::setPsnUsrInfo(SceUserServiceUserId user_id, SceNpState np_state, const SceNpId* np_id) {
     MtNetObject::ScopedLock sl(this);
     PsnUsrInfo& usr_info = getPsnUsrInfo(user_id);
@@ -193,94 +412,21 @@ void MtNetMediator::setPsnUsrInfo(SceUserServiceUserId user_id, SceNpState np_st
 }
 
 SceNpState MtNetMediator::getPsnUsrNpState(SceUserServiceUserId user_id) {
-    // Approximate from the ELF
-    if (scePthreadMutexLock(&mCS.mCSection) == 0) {
-        int i0_0 = 0;
-        int v2_0;
-        for (;;) {
-            if (mPsnUsrInfoTbl[i0_0].mIsValid) {
-                if (mPsnUsrInfoTbl[i0_0].mSceUserId == user_id) {
-                    v2_0 = i0_0;
-                    break;
-                }
-            }
-            if ((i0_0 + 1) <= 4) {
-                i0_0 = i0_0 + 1;
-            } else {
-                clearPsnUsrInfo(mPsnUsrInfoTbl[4]);
-                v2_0 = 4;
-                break;
-            }
-        }
-        SceNpState t0 = mPsnUsrInfoTbl[v2_0].mNpState;
-        if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
-            return t0;
-        }
-    }
-    abort();
-}
-
-bool MtNetMediator::isPsnUsrTask(SceUserServiceUserId user_id) {
     MtNetObject::ScopedLock sl(this);
     PsnUsrInfo& usr_info = getPsnUsrInfo(user_id);
-    if (!usr_info.mIsValid) {
-        return false;
-    }
-    return usr_info.mPresenceReqCtxPtr != nullptr || usr_info.mPlayedWithReqCtxPtr != nullptr || usr_info.mEntitlementReqCtxPtr != nullptr;
+    return usr_info.mNpState;
 }
 
 SceNpAuthorizationCode& MtNetMediator::getNpAuthCode(SceUserServiceUserId user_id) {
-    // Approximate from the ELF
-    if (scePthreadMutexLock(&mCS.mCSection) == 0) {
-        int i0_3 = 0;
-        int v2_3;
-        for (;;) {
-            if (mPsnUsrInfoTbl[i0_3].mIsValid) {
-                if (mPsnUsrInfoTbl[i0_3].mSceUserId == user_id) {
-                    v2_3 = i0_3;
-                    break;
-                }
-            }
-            if ((i0_3 + 1) <= 4) {
-                i0_3 = i0_3 + 1;
-            } else {
-                clearPsnUsrInfo(mPsnUsrInfoTbl[4]);
-                v2_3 = 4;
-                break;
-            }
-        }
-        if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
-            return mPsnUsrInfoTbl[v2_3].mNpAuthCode;
-        }
-    }
-    abort();
+    MtNetObject::ScopedLock sl(this);
+    PsnUsrInfo& usr_info = getPsnUsrInfo(user_id);
+    return usr_info.mNpAuthCode;
 }
 
 s32& MtNetMediator::getNpAuthIssuer(SceUserServiceUserId user_id) {
-    // Approximate from the ELF
-    if (scePthreadMutexLock(&mCS.mCSection) == 0) {
-        int i0_3 = 0;
-        int v2_3;
-        for (;;) {
-            if (mPsnUsrInfoTbl[i0_3].mIsValid) {
-                if (mPsnUsrInfoTbl[i0_3].mSceUserId == user_id) {
-                    v2_3 = i0_3;
-                    break;
-                }
-            }
-            if ((i0_3 + 1) <= 4) {
-                i0_3 = i0_3 + 1;
-            } else {
-                clearPsnUsrInfo(mPsnUsrInfoTbl[4]);
-                v2_3 = 4;
-                break;
-            }
-        }
-        if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
-            return mPsnUsrInfoTbl[v2_3].mNpAuthIssuer;
-        }
-    }
-    abort();
+    MtNetObject::ScopedLock sl(this);
+    PsnUsrInfo& usr_info = getPsnUsrInfo(user_id);
+    return usr_info.mNpAuthIssuer;
 }
 
 void MtNetMediator::setChatRestriction(SceUserServiceUserId user_id, bool is_restict) {
@@ -469,30 +615,9 @@ bool MtNetMediator::isInviteAccept(SceUserServiceUserId user_id, MtNetSessionInf
 }
 
 const MtNetCom::IInnerStringPS4::MessageParam& MtNetMediator::getInnerMessageParam(SceUserServiceUserId user_id) {
-    // Approximate from the ELF
-    if (scePthreadMutexLock(&mCS.mCSection) == 0) {
-        int i0_3 = 0;
-        int v2_3;
-        for (;;) {
-            if (mPsnUsrInfoTbl[i0_3].mIsValid) {
-                if (mPsnUsrInfoTbl[i0_3].mSceUserId == user_id) {
-                    v2_3 = i0_3;
-                    break;
-                }
-            }
-            if ((i0_3 + 1) <= 4) {
-                i0_3 = i0_3 + 1;
-            } else {
-                clearPsnUsrInfo(mPsnUsrInfoTbl[4]);
-                v2_3 = 4;
-                break;
-            }
-        }
-        if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
-            return mPsnUsrInfoTbl[v2_3].mInnerMessageParam;
-        }
-    }
-    abort();
+    MtNetObject::ScopedLock sl(this);
+    PsnUsrInfo& usr_info = getPsnUsrInfo(user_id);
+    return usr_info.mInnerMessageParam;
 }
 
 s32 MtNetMediator::createNpScoreContextId(SceUserServiceUserId user_id, SceNpServiceLabel label) {
@@ -530,8 +655,6 @@ int MtNetMediator::getNpScoreContextId(SceUserServiceUserId user_id) {
     }
     return usr_info.mNpScoreContextId;
 }
-
-static auto ddon_emit_0x00dba250 __attribute__((used)) = &MtNetMediator::getNpScoreGameDataRankThreashold;
 
 s32 MtNetMediator::createNpTssContextId(SceUserServiceUserId user_id, SceNpServiceLabel label) {
     // workaround
@@ -587,6 +710,8 @@ void MtNetMediator::deleteNpTusContextId(SceUserServiceUserId user_id) {
     }
 }
 
+static auto ddon_emit_0x00dba250 __attribute__((used)) = &MtNetMediator::getNpScoreGameDataRankThreashold;
+
 s32 MtNetMediator::getNpMatchContextError(SceUserServiceUserId user_id) {
     MtNetObject::ScopedLock sl(this);
     PsnUsrInfo& usr_info = getPsnUsrInfo(user_id);
@@ -639,12 +764,12 @@ void MtNetMediator::setNpMatchContextEvent(SceNpMatching2ContextId context_id, S
     abort();
 }
 
-s32 MtNetMediator::waitNpMatchSema() {
-    return sceKernelWaitSema(mNpMatchSema, 1, static_cast<SceKernelUseconds*>(nullptr));
-}
-
 s32 MtNetMediator::signalNpMatchSema() {
     return sceKernelSignalSema(mNpMatchSema, 1);
+}
+
+s32 MtNetMediator::waitNpMatchSema() {
+    return sceKernelWaitSema(mNpMatchSema, 1, static_cast<SceKernelUseconds*>(nullptr));
 }
 
 bool MtNetMediator::isSceUserId(s32 xf_user_no) {
@@ -696,135 +821,6 @@ SceUserServiceUserId MtNetMediator::getSceUserId(s32 xf_user_no) {
     }
     abort();
 }
-
-__attribute__((weak)) void MtNetMediator::clearPsnUsrInfo(MtNetMediator::PsnUsrInfo& usr_info) {
-    DDON_STUB("MtNetMediator::clearPsnUsrInfo")
-    /* stub */
-}
-
-void MtNetMediator::updatePsnUsrPresence(MtNetMediator::PsnUsrInfo& usr_info) {
-    if ((usr_info.mPresenceUpdateFlag & PresenceFlag_Str) != 0 && usr_info.mPresenceReqCtxPtr == nullptr) {
-        usr_info.mPresenceReqCtxPtr = MtNet::Utility::PS4::WebApi::instancePtr()->reqSetPresenceGameStatus(this, usr_info.mWebApiUsrContextId, &usr_info.mNpId.handle, &usr_info.mPresenceStatusStr);
-        usr_info.mPresenceUpdateFlag &= ~PresenceFlag_Str;
-    }
-    if ((usr_info.mPresenceUpdateFlag & PresenceFlag_Data) != 0 && usr_info.mPresenceReqCtxPtr == nullptr) {
-        usr_info.mPresenceReqCtxPtr = MtNet::Utility::PS4::WebApi::instancePtr()->reqSetPresenceGameData(this, usr_info.mWebApiUsrContextId, &usr_info.mNpId.handle, usr_info.mPresenceDataTbl, usr_info.mPresenceDataSize);
-        usr_info.mPresenceUpdateFlag &= ~PresenceFlag_Data;
-    }
-    if (usr_info.mPresenceReqCtxPtr != nullptr) {
-        s32 ret;
-        switch (usr_info.mPresenceReqCtxPtr->getReqType()) {
-        case MtNet::Utility::PS4::ReqCtx::ReqType_WebApiSetPresenceGameStatus:
-            if (MtNet::Utility::PS4::WebApi::instancePtr()->pollSetPresenceGameStatus(usr_info.mPresenceReqCtxPtr, ret)) {
-                usr_info.mPresenceReqCtxPtr = nullptr;
-            }
-            break;
-        case MtNet::Utility::PS4::ReqCtx::ReqType_WebApiSetPresenceGameData:
-            if (MtNet::Utility::PS4::WebApi::instancePtr()->pollSetPresenceGameData(usr_info.mPresenceReqCtxPtr, ret)) {
-                usr_info.mPresenceReqCtxPtr = nullptr;
-            }
-            break;
-        default:
-            break;
-        }
-    }
-    if (usr_info.mPresenceReqCtxPtr == nullptr && !usr_info.mPresenceCanUse) {
-        usr_info.mPresenceStatusStr = "";
-        memset(usr_info.mPresenceDataTbl, 0, sizeof(usr_info.mPresenceDataTbl));
-        usr_info.mPresenceDataSize = 0;
-        usr_info.mPresenceUpdateFlag = 0;
-    }
-}
-
-void MtNetMediator::updatePsnUsrBrowser(MtNetMediator::PsnUsrInfo& usr_info) {
-    extern SceCommonDialogStatus webBrowserDialogUpdateStatus() __asm__("sceWebBrowserDialogUpdateStatus");
-    extern s32 webBrowserDialogGetResult(SceWebBrowserDialogResult*) __asm__("sceWebBrowserDialogGetResult");
-    extern s32 webBrowserDialogTerminate() __asm__("sceWebBrowserDialogTerminate");
-    if (usr_info.mBrowserIsOpen) {
-        SceCommonDialogStatus status = webBrowserDialogUpdateStatus();
-        if (status == SCE_COMMON_DIALOG_STATUS_FINISHED) {
-            SceWebBrowserDialogResult param;
-            memset(&param, 0, sizeof(param));
-            SceWebBrowserDialogCallbackResultParam cb_param;
-            memset(&cb_param, 0, sizeof(cb_param));
-            cb_param.size = sizeof(cb_param);
-            param.callbackResultParam = &cb_param;
-            s32 ret = webBrowserDialogGetResult(&param);
-            if (ret == 0) {
-                usr_info.mBrowserResultValue = param.result;
-            } else {
-                usr_info.mBrowserResultValue = ret;
-            }
-            if (ret == 0 && param.result == 30) {
-                if (param.callbackResultParam->type == 1) {
-                    usr_info.mBrowserResultCbStr = param.callbackResultParam->data;
-                }
-            }
-            usr_info.mBrowserIsOpen = false;
-            webBrowserDialogTerminate();
-            sceSysmoduleUnloadModule(SCE_SYSMODULE_WEB_BROWSER_DIALOG);
-        }
-    }
-}
-
-void MtNetMediator::updatePsnUsrAuthAsync(MtNetMediator::PsnUsrInfo& usr_info) {
-    s32 ret;
-    int async_result;
-    switch (usr_info.mNpAuthAsyncPhase) {
-    case 1: {
-        SceNpAuthCreateAsyncRequestParameter auth_req_param;
-        memset(&auth_req_param, 0, sizeof(auth_req_param));
-        auth_req_param.size = sizeof(auth_req_param);
-        auth_req_param.cpuAffinityMask = 0x3f;
-        auth_req_param.threadPriority = 700;
-        ret = ::sceNpAuthCreateAsyncRequest(&auth_req_param);
-        if (ret < 0) {
-            usr_info.mNpAuthAsyncResult = ret;
-            usr_info.mNpAuthAsyncPhase = 0;
-            break;
-        }
-        usr_info.mNpAuthAsyncRequestId = ret;
-        memset(&usr_info.mNpAuthGetParam, 0, sizeof(usr_info.mNpAuthGetParam));
-        usr_info.mNpAuthGetParam.size = sizeof(usr_info.mNpAuthGetParam);
-        usr_info.mNpAuthGetParam.pOnlineId = &usr_info.mNpId.handle;
-        usr_info.mNpAuthGetParam.pClientId = &mInitParam.mNpClientId;
-        usr_info.mNpAuthGetParam.pScope = "psn:s2s";
-        ret = ::sceNpAuthGetAuthorizationCode(usr_info.mNpAuthAsyncRequestId, &usr_info.mNpAuthGetParam, &usr_info.mNpAuthCode, &usr_info.mNpAuthIssuer);
-        if (ret < 0) {
-            s32 del_ret = ::sceNpAuthDeleteRequest(usr_info.mNpAuthAsyncRequestId);
-            usr_info.mNpAuthAsyncRequestId = 0;
-            usr_info.mNpAuthAsyncResult = ret;
-            usr_info.mNpAuthAsyncPhase = 0;
-            break;
-        }
-        usr_info.mNpAuthAsyncPhase = 2;
-        break;
-    }
-    case 2:
-        ret = ::sceNpAuthPollAsync(usr_info.mNpAuthAsyncRequestId, &async_result);
-        if (ret < 0) {
-            s32 del_ret = ::sceNpAuthDeleteRequest(usr_info.mNpAuthAsyncRequestId);
-            usr_info.mNpAuthAsyncRequestId = 0;
-            usr_info.mNpAuthAsyncResult = ret;
-            usr_info.mNpAuthAsyncPhase = 0;
-            break;
-        }
-        if (ret == 0) {
-            s32 del_ret = ::sceNpAuthDeleteRequest(usr_info.mNpAuthAsyncRequestId);
-            usr_info.mNpAuthAsyncRequestId = 0;
-            if (async_result < 0) {
-                usr_info.mNpAuthAsyncResult = async_result;
-                usr_info.mNpAuthAsyncPhase = 0;
-                break;
-            }
-            usr_info.mNpAuthAsyncResult = 1;
-            usr_info.mNpAuthAsyncPhase = 0;
-        }
-        break;
-    }
-}
-
-MtNetMediator* MtNetMediator::mpInstance;
 
 inline s32 MtNetMediator::getPartyMemberIndex(SceNpPartyRoomMemberId member_id) {
     s32 index = (member_id >> 4) & 0xf;

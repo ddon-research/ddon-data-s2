@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpRootComponent::getDTI() const {
-    return cpRootComponent::DTI;
+inline cpRootComponent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpRootComponent::MyDTI cpRootComponent::DTI("cpRootComponent", &::cpComponent::DTI, 128ul, 0u, 0u);
+
+MtObject* cpRootComponent::MyDTI::newInstance() const {
+    return new (16u) cpRootComponent;
 }
 
 void* cpRootComponent::operator new(size_t sz, u32 align) {
@@ -36,11 +40,7 @@ void cpRootComponent::move() {
 void cpRootComponent::kill() {
 }
 
-inline cpRootComponent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpRootComponent::MyDTI cpRootComponent::DTI("cpRootComponent", &::cpComponent::DTI, 128ul, 0u, 0u);
-
-MtObject* cpRootComponent::MyDTI::newInstance() const {
-    return new (16u) cpRootComponent;
+const MtDTI& cpRootComponent::getDTI() const {
+    return cpRootComponent::DTI;
 }
 

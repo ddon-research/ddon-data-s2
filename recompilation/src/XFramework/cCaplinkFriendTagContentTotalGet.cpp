@@ -15,12 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::FriendTagContentTotalGetAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::FriendTagContentTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::FriendTagContentTotalGetReqCtx::getDTI() const {
-    return nCaplink::FriendTagContentTotalGetReqCtx::DTI;
+nCaplink::FriendTagContentTotalGetReqCtx::MyDTI nCaplink::FriendTagContentTotalGetReqCtx::DTI("FriendTagContentTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
+
+MtObject* nCaplink::FriendTagContentTotalGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendTagContentTotalGetReqCtx;
 }
 
 void nCaplink::FriendTagContentTotalGetReqCtx::update() {
@@ -95,14 +95,6 @@ void nCaplink::FriendTagContentTotalGetReqCtx::request() {
     }
 }
 
-inline nCaplink::FriendTagContentTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::FriendTagContentTotalGetReqCtx::MyDTI nCaplink::FriendTagContentTotalGetReqCtx::DTI("FriendTagContentTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
-
-MtObject* nCaplink::FriendTagContentTotalGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::FriendTagContentTotalGetReqCtx;
-}
-
 void nCaplink::FriendTagContentTotalGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "total") != 0) {
         if (::strcmp(chars, "code") != 0) {
@@ -146,5 +138,13 @@ void nCaplink::FriendTagContentTotalGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::FriendTagContentTotalGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::FriendTagContentTotalGetReqCtx::getDTI() const {
+    return nCaplink::FriendTagContentTotalGetReqCtx::DTI;
+}
+
+void nCaplink::FriendTagContentTotalGetAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

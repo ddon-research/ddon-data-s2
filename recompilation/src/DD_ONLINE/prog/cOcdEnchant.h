@@ -142,6 +142,9 @@ inline cOcdEnchantEnemy::cOcdEnchantEnemy() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cOcdDamageInfo.h"
+#include "cpMrlChangeRequest.h"
+#include "uDDOModel.h"
+#include "uHuman.h"
 
 inline s32 cOcdEnchant::getElemType() {
     switch (mOcdUID) {
@@ -157,6 +160,46 @@ inline s32 cOcdEnchant::getElemType() {
         return nDDOGame::ELEMENT_TYPE_DARK;
     default:
         return nDDOGame::ELEMENT_TYPE_NONE;
+    }
+}
+
+inline void cOcdEnchant::resetEnchantBakeWep() {
+    uHuman* pHm = nullptr;
+    if (mpModel->isHuman()) {
+        pHm = static_cast<uHuman*>(mpModel);
+    }
+    if (pHm != nullptr && pHm->isBakeWep()) {
+        cpMrlChangeRequest* pCpMrlReq = static_cast<cpMrlChangeRequest*>(pHm->getRootComponent()->find(cpMrlChangeRequest::DTI, true, true));
+        if (pCpMrlReq != nullptr) {
+            pCpMrlReq->requestResetMaterial();
+        }
+    }
+}
+
+inline s32 cOcdEnchantEnemy::getElemType() {
+    switch (mOcdUID) {
+    case nObjCondition::OCD_ENCHANT_FIRE:
+        return nDDOGame::ELEMENT_TYPE_FIRE;
+    case nObjCondition::OCD_ENCHANT_ICE:
+        return nDDOGame::ELEMENT_TYPE_ICE;
+    case nObjCondition::OCD_ENCHANT_THUNDER:
+        return nDDOGame::ELEMENT_TYPE_THUNDER;
+    case nObjCondition::OCD_ENCHANT_HOLY:
+        return nDDOGame::ELEMENT_TYPE_HOLY;
+    case nObjCondition::OCD_ENCHANT_DARK:
+        return nDDOGame::ELEMENT_TYPE_DARK;
+    default:
+        return nDDOGame::ELEMENT_TYPE_NONE;
+    }
+}
+
+inline void cOcdEnchantEnemy::initEnchant(bool initFlag) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    cpMrlChangeRequest* pCpMrlReq = static_cast<cpMrlChangeRequest*>(mpModel->getRootComponent()->find(cpMrlChangeRequest::DTI, true, true));
+    if (pCpMrlReq != nullptr) {
+        pCpMrlReq->requestEnemyChangeElementMaterial(static_cast<nDDOGame::ELEMENT_TYPE>(getElemType()));
     }
 }
 

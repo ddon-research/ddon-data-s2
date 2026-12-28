@@ -35,8 +35,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpStatusChangeEx::getDTI() const {
-    return cpStatusChangeEx::DTI;
+inline cpStatusChangeEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpStatusChangeEx::MyDTI cpStatusChangeEx::DTI("cpStatusChangeEx", &::cpStatusChange::DTI, 5936ul, 0u, 0u);
+
+MtObject* cpStatusChangeEx::MyDTI::newInstance() const {
+    return new (16u) cpStatusChangeEx;
 }
 
 void* cpStatusChangeEx::operator new(size_t sz, u32 align) {
@@ -47,18 +51,16 @@ cpStatusChangeEx::cpStatusChangeEx() {
     memset(static_cast<void*>(&mIsLoopSeCalled[0]), 0, 362ul);
 }
 
-void cpStatusChangeEx::setup() {
-    this->cpStatusChange::setup();
-    setMontageBitProgMask(0xFFFFFFFF00000000ul);
-    setCollisionBitProgMask(0xFFFFFFFF00000001ul);
-}
-
-void cpStatusChangeEx::kill() {
-    callbackChangeStatusEx(nStatusEnemy::TYPE_EX_UNIT_KILL, nStatusEnemy::STATUS_CHANGE_REASON_MOVE, 0u, 0u, 0.0f, 0.0f);
-}
-
-void cpStatusChangeEx::updateEfcHandle() {
-    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandleAlwaysArray);
+void cpStatusChangeEx::updateChangeStatus() {
+    this->cpStatusChange::updateChangeStatus();
+    if (mpEnemy->getRegionStatusCtrlPtr() != nullptr) {
+        mpEnemy->getRegionStatusCtrlPtr()->updateRegionStatus();
+    }
+    mEmWorkRateCtrl.updateEmWorkRate();
+    if (!mpEnemy->isMaster()) {
+        return;
+    }
+    setToContextAllBit();
 }
 
 void cpStatusChangeEx::callbackChangeStatusEx(nStatusEnemy::CHECK_STATUS_TYPE_EX checkType, nStatusEnemy::STATUS_CHANGE_REASON reason, u32 param0, u32 param1, f32 param2, f32 param3) {
@@ -103,18 +105,6 @@ void cpStatusChangeEx::callbackChangeStatusEx(nStatusEnemy::CHECK_STATUS_TYPE_EX
             break;
         }
     }
-}
-
-void cpStatusChangeEx::updateChangeStatus() {
-    this->cpStatusChange::updateChangeStatus();
-    if (mpEnemy->getRegionStatusCtrlPtr() != nullptr) {
-        mpEnemy->getRegionStatusCtrlPtr()->updateRegionStatus();
-    }
-    mEmWorkRateCtrl.updateEmWorkRate();
-    if (!mpEnemy->isMaster()) {
-        return;
-    }
-    setToContextAllBit();
 }
 
 void cpStatusChangeEx::callbackSetup() {
@@ -357,12 +347,22 @@ void cpStatusChangeEx::callbackUnitKill() {
     }
 }
 
-inline cpStatusChangeEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpStatusChangeEx::updateEfcHandle() {
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandleAlwaysArray);
+}
 
-cpStatusChangeEx::MyDTI cpStatusChangeEx::DTI("cpStatusChangeEx", &::cpStatusChange::DTI, 5936ul, 0u, 0u);
+void cpStatusChangeEx::setup() {
+    this->cpStatusChange::setup();
+    setMontageBitProgMask(0xFFFFFFFF00000000ul);
+    setCollisionBitProgMask(0xFFFFFFFF00000001ul);
+}
 
-MtObject* cpStatusChangeEx::MyDTI::newInstance() const {
-    return new (16u) cpStatusChangeEx;
+void cpStatusChangeEx::kill() {
+    callbackChangeStatusEx(nStatusEnemy::TYPE_EX_UNIT_KILL, nStatusEnemy::STATUS_CHANGE_REASON_MOVE, 0u, 0u, 0.0f, 0.0f);
+}
+
+const MtDTI& cpStatusChangeEx::getDTI() const {
+    return cpStatusChangeEx::DTI;
 }
 
 template MtTypedArray<cEfcHandle>::~MtTypedArray();

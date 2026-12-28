@@ -113,7 +113,41 @@ inline void* rGraphPatch::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtDataWriter.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* rGraphPatch::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rGraphPatch::DTI);
+}
+
+inline nGraphComponent::List& rGraphPatch::getComponentList() {
+    return mComponentList;
+}
+
+inline rGraphPatch::Comp::Comp(u32 idti) : dti(idti) {
+}
+
+inline void rGraphPatch::Comp::write(MtDataWriter& dw) {
+    dw.write(this, sizeof(*this));
+}
+
+inline rGraphPatch::Conn::Conn() : t0obj(0), t0port(0), t1obj(0), t1port(0) {
+}
+
+inline rGraphPatch::Conn::Conn(u32 t0o, u32 t0p, u32 t1o, u32 t1p) : t0obj(t0o), t0port(t0p), t1obj(t1o), t1port(t1p) {
+}
+
+inline void rGraphPatch::Conn::write(MtDataWriter& dw) {
+    dw.write(this, sizeof(*this));
+}
+
+inline rGraphPatch::Hdr::Hdr(u32 mgc, u32 ver, u32 n_comp, u32 n_conn) : magic(mgc), version(ver), component_num(n_comp), connection_num(n_conn) {
+}
+
+inline void rGraphPatch::Hdr::write(MtDataWriter& dw) {
+    dw.write(this, sizeof(*this));
+}
 
 inline void rGraphPatch::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rGraphPatch::DTI)->memFree(p_addr);

@@ -9,25 +9,34 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cUnitTestSuite::getDTI() const {
-    return cUnitTestSuite::DTI;
-}
-
-__attribute__((weak)) void cUnitTestSuite::run() {
-    DDON_STUB("cUnitTestSuite::run")
-    /* stub */
-}
-
-bool cUnitTestSuite::isTestFinished() {
-    return mIsTestSuiteFinished;
-}
-
 inline cUnitTestSuite::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cUnitTestSuite::MyDTI cUnitTestSuite::DTI("cUnitTestSuite", &::cUnitTest::DTI, 56ul, 0u, 0u);
 
 MtObject* cUnitTestSuite::MyDTI::newInstance() const {
     return new (16u) cUnitTestSuite;
+}
+
+void cUnitTestSuite::run() {
+    if (mIsTestSuiteFinished) {
+        return;
+    }
+    bool haveAllTestsCompleted = true;
+    for (u32 i = 0; i < mTests.length(); i++) {
+        mTests[i]->run();
+        haveAllTestsCompleted &= mTests[i]->isTestFinished();
+    }
+    if (haveAllTestsCompleted) {
+        mIsTestSuiteFinished = true;
+    }
+}
+
+const MtDTI& cUnitTestSuite::getDTI() const {
+    return cUnitTestSuite::DTI;
+}
+
+bool cUnitTestSuite::isTestFinished() {
+    return mIsTestSuiteFinished;
 }
 
 template MtTypedArray<cUnitTest>::~MtTypedArray();

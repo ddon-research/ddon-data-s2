@@ -24,77 +24,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamFireWallCtrl::getDTI() const {
-    return cShlParamFireWallCtrl::DTI;
-}
-
 inline void cShlParamFireWallCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamFireWallCtrl::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamFireWallCtrl::getShlDTI() const {
-    return uShlFireWallCtrl::DTI;
-}
-
-void cShlParamFireWallCtrl::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "laserDist", &laserDist, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "laserRange", &laserRange, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "laserHeight", &laserHeight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "wallInter", &wallInter, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "wallRandom", &wallRandom, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "wait_2", &wait_2, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "wait_3", &wait_3, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "shlNoWall", &shlNoWall, 0u, 0u);
-}
-
-void cShlParamFireWallCtrl::createPropertyEffect(MtPropertyList& s) {
-    this->cShlParamBase::createPropertyEffect(s);
-    s << MtProperty(static_cast<MtObject*>(this), "epvNoLight", &epvNoLight, 0u, 0u);
-}
-
-void cShlParamFireWallCtrl::createPropertySE(MtPropertyList& s) {
-    this->cShlParamBase::createPropertySE(s);
-    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopL", &seNoLoopL, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopC", &seNoLoopC, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopR", &seNoLoopR, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopStopL", &seNoLoopStopL, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopStopC", &seNoLoopStopC, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopStopR", &seNoLoopStopR, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "seNoYochoL", &seNoYochoL, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "seNoYochoR", &seNoYochoR, 0u, 0u);
-}
-
-void cShlParamFireWallCtrl::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamFireWallCtrl* pParam = static_cast<const cShlParamFireWallCtrl*>(pParamBase);
-    laserDist = pParam->laserDist;
-    laserRange = pParam->laserRange;
-    laserHeight = pParam->laserHeight;
-    wallInter = pParam->wallInter;
-    wallRandom = pParam->wallRandom;
-    wait_0 = pParam->wait_0;
-    wait_1 = pParam->wait_1;
-    wait_2 = pParam->wait_2;
-    wait_3 = pParam->wait_3;
-    shlNoWall = pParam->shlNoWall;
-    epvNoLight = pParam->epvNoLight;
-    seNoLoopL = pParam->seNoLoopL;
-    seNoLoopC = pParam->seNoLoopC;
-    seNoLoopR = pParam->seNoLoopR;
-    seNoLoopStopL = pParam->seNoLoopStopL;
-    seNoLoopStopC = pParam->seNoLoopStopC;
-    seNoLoopStopR = pParam->seNoLoopStopR;
-    seNoYochoL = pParam->seNoYochoL;
-    seNoYochoR = pParam->seNoYochoR;
+MtObject* uShlFireWallCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlFireWallCtrl;
 }
 
 MtObject* cShlParamFireWallCtrl::MyDTI::newInstance() const {
     return new (16u) cShlParamFireWallCtrl;
-}
-
-const MtDTI& uShlFireWallCtrl::getDTI() const {
-    return uShlFireWallCtrl::DTI;
 }
 
 uShlFireWallCtrl::~uShlFireWallCtrl() {
@@ -190,8 +129,69 @@ void uShlFireWallCtrl::applyWorldOffset(const MtVector3& offset, const MtVector3
     }
 }
 
-MtObject* uShlFireWallCtrl::MyDTI::newInstance() const {
-    return new (16u) uShlFireWallCtrl;
+void cShlParamFireWallCtrl::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "laserDist", &laserDist, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "laserRange", &laserRange, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "laserHeight", &laserHeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "wallInter", &wallInter, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "wallRandom", &wallRandom, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "wait_2", &wait_2, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "wait_3", &wait_3, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "shlNoWall", &shlNoWall, 0u, 0u);
+}
+
+void cShlParamFireWallCtrl::createPropertyEffect(MtPropertyList& s) {
+    this->cShlParamBase::createPropertyEffect(s);
+    s << MtProperty(static_cast<MtObject*>(this), "epvNoLight", &epvNoLight, 0u, 0u);
+}
+
+void cShlParamFireWallCtrl::createPropertySE(MtPropertyList& s) {
+    this->cShlParamBase::createPropertySE(s);
+    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopL", &seNoLoopL, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopC", &seNoLoopC, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopR", &seNoLoopR, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopStopL", &seNoLoopStopL, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopStopC", &seNoLoopStopC, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "seNoLoopStopR", &seNoLoopStopR, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "seNoYochoL", &seNoYochoL, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "seNoYochoR", &seNoYochoR, 0u, 0u);
+}
+
+const MtDTI& cShlParamFireWallCtrl::getDTI() const {
+    return cShlParamFireWallCtrl::DTI;
+}
+
+MtDTI& cShlParamFireWallCtrl::getShlDTI() const {
+    return uShlFireWallCtrl::DTI;
+}
+
+void cShlParamFireWallCtrl::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamFireWallCtrl* pParam = static_cast<const cShlParamFireWallCtrl*>(pParamBase);
+    laserDist = pParam->laserDist;
+    laserRange = pParam->laserRange;
+    laserHeight = pParam->laserHeight;
+    wallInter = pParam->wallInter;
+    wallRandom = pParam->wallRandom;
+    wait_0 = pParam->wait_0;
+    wait_1 = pParam->wait_1;
+    wait_2 = pParam->wait_2;
+    wait_3 = pParam->wait_3;
+    shlNoWall = pParam->shlNoWall;
+    epvNoLight = pParam->epvNoLight;
+    seNoLoopL = pParam->seNoLoopL;
+    seNoLoopC = pParam->seNoLoopC;
+    seNoLoopR = pParam->seNoLoopR;
+    seNoLoopStopL = pParam->seNoLoopStopL;
+    seNoLoopStopC = pParam->seNoLoopStopC;
+    seNoLoopStopR = pParam->seNoLoopStopR;
+    seNoYochoL = pParam->seNoYochoL;
+    seNoYochoR = pParam->seNoYochoR;
+}
+
+const MtDTI& uShlFireWallCtrl::getDTI() const {
+    return uShlFireWallCtrl::DTI;
 }
 
 inline uShlFireWallCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

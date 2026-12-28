@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::NotifyTimeGetAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::NotifyTimeGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::NotifyTimeGetReqCtx::getDTI() const {
-    return nCaplink::NotifyTimeGetReqCtx::DTI;
+nCaplink::NotifyTimeGetReqCtx::MyDTI nCaplink::NotifyTimeGetReqCtx::DTI("NotifyTimeGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::NotifyTimeGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::NotifyTimeGetReqCtx;
 }
 
 void* nCaplink::NotifyTimeGetReqCtx::operator new(size_t sz, u32 align) {
@@ -99,14 +99,6 @@ void nCaplink::NotifyTimeGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::NotifyTimeGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::NotifyTimeGetReqCtx::MyDTI nCaplink::NotifyTimeGetReqCtx::DTI("NotifyTimeGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::NotifyTimeGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::NotifyTimeGetReqCtx;
 }
 
 void nCaplink::NotifyTimeGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -203,5 +195,13 @@ void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::NotifyTimeGetReqCtx::getDTI() const {
+    return nCaplink::NotifyTimeGetReqCtx::DTI;
+}
+
+void nCaplink::NotifyTimeGetAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

@@ -14,6 +14,7 @@
 #include "cUnit.h"
 #include "rGeometry2Group.h"
 #include "sUnit.h"
+#include "uGeometry2.h"
 #include "uGeometry2Group.h"
 #include "uModel.h"
 #include "uScrollCollision.h"
@@ -22,11 +23,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uScrollCollisionGeometryGroupModel::usage() {
+inline uScrollCollisionGeometryGroupModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uScrollCollisionGeometryGroupModel::MyDTI uScrollCollisionGeometryGroupModel::DTI("uScrollCollisionGeometryGroupModel", &::uScrollCollision::DTI, 160ul, 0u, 0u);
+
+MtObject* uScrollCollisionGeometryGroupModel::MyDTI::newInstance() const {
+    return new (16u) uScrollCollisionGeometryGroupModel;
 }
 
-const MtDTI& uScrollCollisionGeometryGroupModel::getDTI() const {
-    return uScrollCollisionGeometryGroupModel::DTI;
+void uScrollCollisionGeometryGroupModel::usage() {
 }
 
 uScrollCollisionGeometryGroupModel::~uScrollCollisionGeometryGroupModel() {
@@ -74,6 +79,40 @@ void uScrollCollisionGeometryGroupModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "オーナーモデル(uModel)", reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometryGroupModel::getOwner), reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometryGroupModel::registOwner), 144u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "ジオメトリグループユニット", reinterpret_cast<MtObject* *>(&mpGeometryGroupUnit_Inside), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "ジオメトリユニットリスト", static_cast<MtObject*>(&mGeometryUnitArray), 1u, 0u);
+}
+
+rGeometry2Group* uScrollCollisionGeometryGroupModel::getRegistResource() {
+    return mpRGeometryGroup;
+}
+
+bool uScrollCollisionGeometryGroupModel::registResource(rGeometry2Group* pRGeometry2) {
+    if (mpRGeometryGroup != nullptr) {
+        mpRGeometryGroup->release();
+        mpRGeometryGroup = nullptr;
+    }
+    mpRGeometryGroup = pRGeometry2;
+    if (pRGeometry2 != nullptr) {
+        pRGeometry2->addRef();
+    }
+    registMemberToUnit();
+    return true;
+}
+
+uModel* uScrollCollisionGeometryGroupModel::getOwner() {
+    return mpOwnerModel;
+}
+
+void uScrollCollisionGeometryGroupModel::registOwner(uModel* pOwner) {
+    if (pOwner == nullptr) {
+        return;
+    }
+    const s32 NewOwnerMoveLine = pOwner->getMoveLine();
+    const s32 MyMoveLine = getMoveLine();
+    if (sUnit::getInstance()->getMoveLineOrder(MyMoveLine) > sUnit::getInstance()->getMoveLineOrder(NewOwnerMoveLine)) {
+        mFlgOwnerRegist = true;
+        mpOwnerModel = pOwner;
+        registMemberToUnit();
+    }
 }
 
 MT_CTSTR uScrollCollisionGeometryGroupModel::getName() {
@@ -156,129 +195,37 @@ void uScrollCollisionGeometryGroupModel::moveAfter() {
     }
 }
 
-bool uScrollCollisionGeometryGroupModel::registResource(rGeometry2Group* pRGeometry2) {
-    if (mpRGeometryGroup != nullptr) {
-        mpRGeometryGroup->release();
-        mpRGeometryGroup = nullptr;
-    }
-    mpRGeometryGroup = pRGeometry2;
-    if (pRGeometry2 != nullptr) {
-        pRGeometry2->addRef();
-    }
-    registMemberToUnit();
-    return true;
-}
-
-rGeometry2Group* uScrollCollisionGeometryGroupModel::getRegistResource() {
-    return mpRGeometryGroup;
-}
-
-void uScrollCollisionGeometryGroupModel::registOwner(uModel* pOwner) {
-    if (pOwner == nullptr) {
-        return;
-    }
-    const s32 NewOwnerMoveLine = pOwner->getMoveLine();
-    const s32 MyMoveLine = getMoveLine();
-    if (sUnit::getInstance()->getMoveLineOrder(MyMoveLine) > sUnit::getInstance()->getMoveLineOrder(NewOwnerMoveLine)) {
-        mFlgOwnerRegist = true;
-        mpOwnerModel = pOwner;
-        registMemberToUnit();
-    }
-}
-
-uModel* uScrollCollisionGeometryGroupModel::getOwner() {
-    return mpOwnerModel;
-}
-
 void uScrollCollisionGeometryGroupModel::registMemberToUnit() {
-    // Approximate from the ELF
-    u32 i;
-    u32 t1;
     if (mpRGeometryGroup != nullptr) {
         if (mpGeometryGroupUnit_Inside == nullptr) {
-            uGeometry2Group* t0 = new (16u) uGeometry2Group;
-            if ((mpGeometryGroupUnit_Inside = t0) != nullptr) {
-                if (mpOwnerModel != nullptr) {
-                    t0->registOwner(mpOwnerModel);
-                    mpGeometryGroupUnit_Inside->loadResource(mpRGeometryGroup);
-                    t1 = mpRGeometryGroup->getGeometryResourceNum();
-                    mGeometryUnitArray.resize(t1);
-                    if (t1 != 0) {
-                        i = 0;
-                    } else {
-                        return;
-                    }
-                } else {
-                    return;
-                }
-            } else {
+            mpGeometryGroupUnit_Inside = new (16u) uGeometry2Group;
+            if (mpGeometryGroupUnit_Inside == nullptr) {
                 return;
             }
-        } else {
-            if (mpOwnerModel != nullptr) {
-                mpGeometryGroupUnit_Inside->registOwner(mpOwnerModel);
-                mpGeometryGroupUnit_Inside->loadResource(mpRGeometryGroup);
-                t1 = mpRGeometryGroup->getGeometryResourceNum();
-                mGeometryUnitArray.resize(t1);
-                if (t1 != 0) {
-                    i = 0;
-                } else {
-                    return;
-                }
-            } else {
-                return;
-            }
+        }
+        if (mpOwnerModel == nullptr) {
+            return;
+        }
+        mpGeometryGroupUnit_Inside->registOwner(mpOwnerModel);
+        mpGeometryGroupUnit_Inside->loadResource(mpRGeometryGroup);
+        const u32 RGroupNum = mpRGeometryGroup->getGeometryResourceNum();
+        mGeometryUnitArray.resize(RGroupNum);
+        for (u32 i = 0; i < RGroupNum; i++) {
+            uScrollCollisionGeometryModel* pGroupGeometryScr = static_cast<uScrollCollisionGeometryModel*>(mGeometryUnitArray[i]);
+            uGeometry2* pGroupGeometry = mpGeometryGroupUnit_Inside->getGeometryGroup(i);
+            pGroupGeometryScr->setGroupGeometry(mpOwnerModel, this, pGroupGeometry);
         }
     } else {
         if (mpGeometryGroupUnit_Inside != nullptr) {
             delete mpGeometryGroupUnit_Inside;
             mpGeometryGroupUnit_Inside = nullptr;
         }
-        if (mGeometryUnitArray.mLength != 0) {
-            u32 v2_0 = mGeometryUnitArray.mLength;
-            unsigned int i2_3 = 0;
-            u32 v3_0;
-            for (;;) {
-                if (mGeometryUnitArray.mpArray[i2_3] == nullptr) {
-                    v3_0 = v2_0;
-                } else {
-                    delete mGeometryUnitArray.mpArray[i2_3];
-                    v3_0 = mGeometryUnitArray.mLength;
-                }
-                if ((i2_3 + 1u) < v3_0) {
-                    v2_0 = v3_0;
-                    i2_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-        if (mGeometryUnitArray.mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mGeometryUnitArray.mpArray));
-        }
-        mGeometryUnitArray.mpArray = nullptr;
-        mGeometryUnitArray.mBufsiz = 0;
-        mGeometryUnitArray.mLength = 0;
-        return;
-    }
-    for (;;) {
-        MtObject* t2 = mGeometryUnitArray.mpArray[i];
-        uGeometry2* t3 = mpGeometryGroupUnit_Inside->getGeometryGroup(i);
-        static_cast<uScrollCollisionGeometryModel*>(t2)->setGroupGeometry(mpOwnerModel, this, t3);
-        if (t1 != (i + 1u)) {
-            i = i + 1u;
-        } else {
-            break;
-        }
+        mGeometryUnitArray.deleteAll(true);
     }
 }
 
-inline uScrollCollisionGeometryGroupModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uScrollCollisionGeometryGroupModel::MyDTI uScrollCollisionGeometryGroupModel::DTI("uScrollCollisionGeometryGroupModel", &::uScrollCollision::DTI, 160ul, 0u, 0u);
-
-MtObject* uScrollCollisionGeometryGroupModel::MyDTI::newInstance() const {
-    return new (16u) uScrollCollisionGeometryGroupModel;
+const MtDTI& uScrollCollisionGeometryGroupModel::getDTI() const {
+    return uScrollCollisionGeometryGroupModel::DTI;
 }
 
 inline void* uScrollCollisionGeometryGroupModel::operator new(size_t sz, u32 align) {

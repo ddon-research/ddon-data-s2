@@ -13,8 +13,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtCollisionUtil::MtLinerTree::getDTI() const {
-    return MtCollisionUtil::MtLinerTree::DTI;
+MtObject* MtCollisionUtil::MtLinerTree::cRegistReserveInfo::MyDTI::newInstance() const {
+    return new (16u) ::MtCollisionUtil::MtLinerTree::cRegistReserveInfo;
+}
+
+MtCollisionUtil::MtLinerTree::cRegistReserveInfo::~cRegistReserveInfo() {
+}
+
+MtObject* MtCollisionUtil::MtLinerTree::MyDTI::newInstance() const {
+    return new (16u) ::MtCollisionUtil::MtLinerTree;
 }
 
 MtCollisionUtil::MtLinerTree::MtLinerTree() {
@@ -48,32 +55,6 @@ MtCollisionUtil::MtLinerTree::MtLinerTree() {
 
 MtCollisionUtil::MtLinerTree::~MtLinerTree() {
     clear();
-}
-
-MtUI* MtCollisionUtil::MtLinerTree::createUI(MtProperty& prop) {
-    return this->::MtObject::createUI(prop);
-}
-
-void MtCollisionUtil::MtLinerTree::createProperty(MtPropertyList& s) {
-}
-
-void MtCollisionUtil::MtLinerTree::reRegistDataForChangeStatus(MtCollisionUtil::MtLinerTree::cGridInfo* OldTreeArray, u32 OldElemNumTotal) {
-    if (mpCallbackOwner == nullptr) {
-        return;
-    }
-    if (mpCallbackStatusChange == nullptr) {
-        return;
-    }
-    for (u32 i = 0; i < OldElemNumTotal; i++) {
-        const u32 GridElementNum = OldTreeArray[i].getElemNum();
-        for (u32 j = 0; j < GridElementNum; j++) {
-            void* pNowRegistElement = OldTreeArray[i].getElem(j);
-            if (pNowRegistElement == nullptr) {
-                continue;
-            }
-            (mpCallbackOwner->*mpCallbackStatusChange)(pNowRegistElement, 0);
-        }
-    }
 }
 
 void MtCollisionUtil::MtLinerTree::clear() {
@@ -111,14 +92,112 @@ void MtCollisionUtil::MtLinerTree::clear() {
     mAreaAABBMaxPos = MtVector3::Zero;
 }
 
-__attribute__((weak)) u32 MtCollisionUtil::MtLinerTree::registObject(void* pObj, MtCollisionUtil::MtLinerTree::cRegistReserveInfo& ReserveInfo, MtCollisionUtil::MtLinerTree::cRegistInfo& RegInfo) {
-    DDON_STUB("MtCollisionUtil::MtLinerTree::registObject")
+MtUI* MtCollisionUtil::MtLinerTree::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
+}
+
+void MtCollisionUtil::MtLinerTree::createProperty(MtPropertyList& s) {
+}
+
+__attribute__((weak)) bool MtCollisionUtil::MtLinerTree::setTreeStatus(const MtAABB& _areaAABB, u32 _Level, MtCollisionUtil::MtLinerTree::ETreeMode _TreeMode, bool FlgAnalizeMode) {
+    DDON_STUB("MtCollisionUtil::MtLinerTree::setTreeStatus")
     return {};
 }
 
-__attribute__((weak)) u32 MtCollisionUtil::MtLinerTree::registObjectCore(void* pObj, MtCollisionUtil::MtLinerTree::cRegistInfo& RegInfo, MtCollisionUtil::MtLinerTree::cGridInfo& ElemArray, u32 RootMortonID, u32 RootIndex, u32 CommonLevel, u32 ChildID) {
-    DDON_STUB("MtCollisionUtil::MtLinerTree::registObjectCore")
+void MtCollisionUtil::MtLinerTree::resetDataAll() {
+    const u32 num = getElementArrayNumTotal();
+    for (u32 i = 0; i < num; i++) {
+        mpTreeArray[i].resetData();
+    }
+}
+
+void MtCollisionUtil::MtLinerTree::reRegistDataForChangeStatus(MtCollisionUtil::MtLinerTree::cGridInfo* OldTreeArray, u32 OldElemNumTotal) {
+    if (mpCallbackOwner == nullptr) {
+        return;
+    }
+    if (mpCallbackStatusChange == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < OldElemNumTotal; i++) {
+        const u32 GridElementNum = OldTreeArray[i].getElemNum();
+        for (u32 j = 0; j < GridElementNum; j++) {
+            void* pNowRegistElement = OldTreeArray[i].getElem(j);
+            if (pNowRegistElement == nullptr) {
+                continue;
+            }
+            (mpCallbackOwner->*mpCallbackStatusChange)(pNowRegistElement, 0);
+        }
+    }
+}
+
+u32 MtCollisionUtil::MtLinerTree::traverse(const MtAABB& aabb, MtCollisionUtil::MtLinerTree::CollisionCheckFunc& ColInfo, uintptr param) {
+    if (mpTreeArray == nullptr) {
+        return 0;
+    }
+    
+    u32 RootMid;
+    u32 RootIndex;
+    u32 CommonLevel;
+    u32 ChildID;
+    cGridInfo& ElemArray = getAreaArray(aabb, RootMid, RootIndex, CommonLevel, ChildID);
+    u32 ret = 0;
+    u32 retTmp = 0;
+    u32 i = 0;
+    MtAABB aabbL;
+    aabbL.minpos.x = aabb.minpos.x;
+    aabbL.minpos.y = aabb.minpos.y;
+    aabbL.minpos.z = aabb.minpos.z;
+    aabbL.maxpos.x = aabb.maxpos.x;
+    aabbL.maxpos.y = aabb.maxpos.y;
+    aabbL.maxpos.z = aabb.maxpos.z;
+    aabbL.minpos.pad_ = 0.0f;
+    aabbL.maxpos.pad_ = 0.0f;
+    
+    for (i = 0; i < ElemArray.getElemNum(); i++) {
+        void* pElem = ElemArray.getElem(i);
+        retTmp = (ColInfo.pOwnerObj->*ColInfo.pFunc)(aabb, pElem, param);
+        if (retTmp != 0) {
+            ColInfo.pHitAddr = pElem;
+        }
+        ret |= retTmp;
+    }
+    
+    u32 mid = RootMid;
+    ret |= traverseChild(aabbL, mid, ColInfo, param);
+    
+    u32 retP = 0;
+    do {
+        mid = convertMortonChild2Parent(mid);
+        cGridInfo& ElemArrayParent = mpTreeArray[mid];
+        const u32 ElemNum = ElemArrayParent.getElemNum();
+        for (u32 j = 0; j < ElemNum; j++) {
+            void* pElem = ElemArrayParent.getElem(j);
+            const u32 retTmpP = (ColInfo.pOwnerObj->*ColInfo.pFunc)(aabbL, pElem, param);
+            if (retTmpP != 0) {
+                ColInfo.pHitAddr = pElem;
+            }
+            retP |= retTmpP;
+        }
+    } while (mid != 0);
+    
+    return ret | retP;
+}
+
+__attribute__((weak)) MtCollisionUtil::MtLinerTree::cGridInfo& MtCollisionUtil::MtLinerTree::getAreaArray(const MtAABB& areaAABB, u32& RegistIDOut, u32& RootIndex, u32& CommonLevel, u32& ChildID) {
+    DDON_STUB("MtCollisionUtil::MtLinerTree::getAreaArray")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) u32 MtCollisionUtil::MtLinerTree::traverseChild(const MtAABB& aabb, u32 mid, MtCollisionUtil::MtLinerTree::CollisionCheckFunc& ColInfo, uintptr param) {
+    DDON_STUB("MtCollisionUtil::MtLinerTree::traverseChild")
     return {};
+}
+
+MtCollisionUtil::MtLinerTree::cRegistReserveInfo MtCollisionUtil::MtLinerTree::createRegistReserveInfo(const MtAABB& areaAABB) {
+    cRegistReserveInfo ReserveInfo;
+    cGridInfo& ElemArray = getAreaArray(areaAABB, ReserveInfo.mTreeRootMortonID, ReserveInfo.mTreeRootIndex, ReserveInfo.mTreeCommonLevel, ReserveInfo.mTreeChildID);
+    ReserveInfo.mpTreeTargetElemArray = &ElemArray;
+    return ReserveInfo;
 }
 
 void MtCollisionUtil::MtLinerTree::unregistObject(MtCollisionUtil::MtLinerTree::cRegistInfo& cRegistInfo) {
@@ -141,70 +220,42 @@ void MtCollisionUtil::MtLinerTree::unregistObject(MtCollisionUtil::MtLinerTree::
     mRegistElemNum--;
 }
 
-__attribute__((weak)) bool MtCollisionUtil::MtLinerTree::setTreeStatus(const MtAABB& _areaAABB, u32 _Level, MtCollisionUtil::MtLinerTree::ETreeMode _TreeMode, bool FlgAnalizeMode) {
-    DDON_STUB("MtCollisionUtil::MtLinerTree::setTreeStatus")
-    return {};
-}
-
-void MtCollisionUtil::MtLinerTree::resetDataAll() {
-    // Approximate from the ELF
-    if (mElemNumTotal != 0) {
-        u32 v0_0 = mElemNumTotal;
-        for (u32 i = 0;;) {
-            mpTreeArray[i].mLength = 0;
-            mpTreeArray[i].mChildElemNum[4] = 0;
-            mpTreeArray[i].mChildElemNum[5] = 0;
-            mpTreeArray[i].mChildElemNum[6] = 0;
-            mpTreeArray[i].mChildElemNum[7] = 0;
-            mpTreeArray[i].mChildElemNum[0] = 0;
-            mpTreeArray[i].mChildElemNum[1] = 0;
-            mpTreeArray[i].mChildElemNum[2] = 0;
-            mpTreeArray[i].mChildElemNum[3] = 0;
-            if ((v0_0 - 1u) != 0) {
-                v0_0 += 0xFFFFFFFFu;
-                i = i + 1u;
-            } else {
-                break;
-            }
-        }
+u32 MtCollisionUtil::MtLinerTree::registObjectCore(void* pObj, MtCollisionUtil::MtLinerTree::cRegistInfo& RegInfo, MtCollisionUtil::MtLinerTree::cGridInfo& ElemArray, u32 RootMortonID, u32 RootIndex, u32 CommonLevel, u32 ChildID) {
+    RegInfo.RegistID = RootMortonID;
+    RegInfo.pRegistAddr = pObj;
+    RegInfo.FlgRegist = true;
+    ElemArray.add(pObj);
+    mRegistElemNum++;
+    if (CommonLevel != 0) {
+        u32 NowMortonID = RootMortonID;
+        do {
+            const u32 ParentMortonID = convertMortonChild2Parent(NowMortonID);
+            const u32 RootMortonIdx = convertMortonParent2Child(ParentMortonID);
+            const u32 OffsetFromRoot = NowMortonID - RootMortonIdx;
+            mpTreeArray[ParentMortonID].addChildElemNum(OffsetFromRoot);
+            NowMortonID = ParentMortonID;
+        } while (NowMortonID != 0);
     }
+    return 1;
 }
 
-__attribute__((weak)) u32 MtCollisionUtil::MtLinerTree::traverse(const MtAABB& aabb, MtCollisionUtil::MtLinerTree::CollisionCheckFunc& ColInfo, uintptr param) {
-    DDON_STUB("MtCollisionUtil::MtLinerTree::traverse")
-    return {};
-}
-
-__attribute__((weak)) u32 MtCollisionUtil::MtLinerTree::traverseChild(const MtAABB& aabb, u32 mid, MtCollisionUtil::MtLinerTree::CollisionCheckFunc& ColInfo, uintptr param) {
-    DDON_STUB("MtCollisionUtil::MtLinerTree::traverseChild")
-    return {};
-}
-
-__attribute__((weak)) MtCollisionUtil::MtLinerTree::cGridInfo& MtCollisionUtil::MtLinerTree::getAreaArray(const MtAABB& areaAABB, u32& RegistIDOut, u32& RootIndex, u32& CommonLevel, u32& ChildID) {
-    DDON_STUB("MtCollisionUtil::MtLinerTree::getAreaArray")
-    __builtin_unreachable();
-}
-
-MtCollisionUtil::MtLinerTree::cRegistReserveInfo MtCollisionUtil::MtLinerTree::createRegistReserveInfo(const MtAABB& areaAABB) {
-    cRegistReserveInfo ReserveInfo;
-    cGridInfo& ElemArray = getAreaArray(areaAABB, ReserveInfo.mTreeRootMortonID, ReserveInfo.mTreeRootIndex, ReserveInfo.mTreeCommonLevel, ReserveInfo.mTreeChildID);
-    ReserveInfo.mpTreeTargetElemArray = &ElemArray;
-    return ReserveInfo;
-}
-
-MtObject* MtCollisionUtil::MtLinerTree::MyDTI::newInstance() const {
-    return new (16u) ::MtCollisionUtil::MtLinerTree;
+u32 MtCollisionUtil::MtLinerTree::registObject(void* pObj, MtCollisionUtil::MtLinerTree::cRegistReserveInfo& ReserveInfo, MtCollisionUtil::MtLinerTree::cRegistInfo& RegInfo) {
+    if (RegInfo.FlgRegist) {
+        if (RegInfo.RegistID == ReserveInfo.mTreeRootMortonID) {
+            return 0;
+        }
+        unregistObject(RegInfo);
+    }
+    registObjectCore(pObj, RegInfo, *ReserveInfo.mpTreeTargetElemArray, ReserveInfo.mTreeRootMortonID, ReserveInfo.mTreeRootIndex, ReserveInfo.mTreeCommonLevel, ReserveInfo.mTreeChildID);
+    return 1;
 }
 
 const MtDTI& MtCollisionUtil::MtLinerTree::cRegistReserveInfo::getDTI() const {
     return MtCollisionUtil::MtLinerTree::cRegistReserveInfo::DTI;
 }
 
-MtCollisionUtil::MtLinerTree::cRegistReserveInfo::~cRegistReserveInfo() {
-}
-
-MtObject* MtCollisionUtil::MtLinerTree::cRegistReserveInfo::MyDTI::newInstance() const {
-    return new (16u) ::MtCollisionUtil::MtLinerTree::cRegistReserveInfo;
+const MtDTI& MtCollisionUtil::MtLinerTree::getDTI() const {
+    return MtCollisionUtil::MtLinerTree::DTI;
 }
 
 inline MtCollisionUtil::MtLinerTree::cRegistReserveInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -214,6 +265,19 @@ MtCollisionUtil::MtLinerTree::cRegistReserveInfo::MyDTI MtCollisionUtil::MtLiner
 inline MtCollisionUtil::MtLinerTree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 MtCollisionUtil::MtLinerTree::MyDTI MtCollisionUtil::MtLinerTree::DTI("MtCollisionUtil::MtLinerTree", &::MtObject::DTI, 208ul, 0u, 0u);
+
+inline void MtCollisionUtil::MtLinerTree::cGridInfo::add(void* pobj) {
+    if (mLength >= mBufSize) {
+        extendBuffer(mBufSize + 1);
+    }
+    mppArray[mLength] = pobj;
+    mLength++;
+}
+
+inline void MtCollisionUtil::MtLinerTree::cGridInfo::addChildElemNum(u32 ChildID) {
+    mChildElemNum[ChildID]++;
+    mChildElemNumTotal++;
+}
 
 inline void MtCollisionUtil::MtLinerTree::cGridInfo::erase(void* pObj) {
     u32 i;
@@ -228,8 +292,32 @@ inline void MtCollisionUtil::MtLinerTree::cGridInfo::erase(void* pObj) {
     mLength--;
 }
 
+inline void MtCollisionUtil::MtLinerTree::cGridInfo::erase(u32 index) {
+    // unproven
+    for (u32 i = index; i + 1 < mLength; i++) {
+        mppArray[i] = mppArray[i + 1];
+    }
+    mLength--;
+}
+
+inline void MtCollisionUtil::MtLinerTree::cGridInfo::extendBuffer(u32 ElemNum) {
+    // unproven
+    void** ppArray = static_cast<void**>(memAlloc(sizeof(void*) * ElemNum));
+    memset(ppArray, 0, sizeof(void*) * ElemNum);
+    const size_t OldSize = sizeof(void*) * mLength;
+    memcpy(ppArray, mppArray, OldSize);
+    memFree(mppArray);
+    mppArray = ppArray;
+    mBufSize = ElemNum;
+}
+
 inline void* MtCollisionUtil::MtLinerTree::cGridInfo::getElem(s32 index) {
     return mppArray[index];
+}
+
+inline void MtCollisionUtil::MtLinerTree::cGridInfo::resetData() {
+    mLength = 0;
+    memset(mChildElemNum, 0, sizeof(mChildElemNum));
 }
 
 inline void MtCollisionUtil::MtLinerTree::cGridInfo::subChildElemNum(u32 ChildID) {

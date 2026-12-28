@@ -657,6 +657,10 @@ inline void uCnsTinyChain::setStabilizeNum(s32 num) {
     this->mStabilizeNum = num;
 }
 
+inline f32 uCnsTinyChain::cChainGroup::getStepTime() {
+    return mpCnsChain->mCalcStepTime;
+}
+
 inline bool uCnsTinyChain::cChainGroup::isJointScale() {
     return (mpCnsChain->getAttr() & uCnsTinyChain::ATTR_JOINT_SCALE) != 0;
 }

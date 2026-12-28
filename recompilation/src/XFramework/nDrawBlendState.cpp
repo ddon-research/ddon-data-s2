@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::BlendState::getDTI() const {
-    return nDraw::BlendState::DTI;
+inline nDraw::BlendState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::BlendState::MyDTI nDraw::BlendState::DTI("nDraw::BlendState", &::nDraw::Resource::DTI, 48ul, 0u, 0u);
+
+MtObject* nDraw::BlendState::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::BlendState(static_cast<const nDraw::BLEND_DESC*>(nullptr));
 }
 
 void* nDraw::BlendState::operator new(size_t sz, u32 align) {
@@ -75,11 +79,7 @@ nDraw::BlendState::BlendState(const nDraw::BLEND_DESC* pdesc) {
 nDraw::BlendState::~BlendState() {
 }
 
-inline nDraw::BlendState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nDraw::BlendState::MyDTI nDraw::BlendState::DTI("nDraw::BlendState", &::nDraw::Resource::DTI, 48ul, 0u, 0u);
-
-MtObject* nDraw::BlendState::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::BlendState(static_cast<const nDraw::BLEND_DESC*>(nullptr));
+const MtDTI& nDraw::BlendState::getDTI() const {
+    return nDraw::BlendState::DTI;
 }
 

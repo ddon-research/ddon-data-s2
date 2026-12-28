@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataJobOrbDevoteElement::getDTI() const {
-    return CDataJobOrbDevoteElement::DTI;
+inline CDataJobOrbDevoteElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataJobOrbDevoteElement::MyDTI CDataJobOrbDevoteElement::DTI("CDataJobOrbDevoteElement", &::CPacketDataBase::DTI, 112ul, 0u, 0u);
+
+inline CDataJobOrbTreeStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataJobOrbTreeStatus::MyDTI CDataJobOrbTreeStatus::DTI("CDataJobOrbTreeStatus", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+MtObject* CDataJobOrbDevoteElement::MyDTI::newInstance() const {
+    return new (16u) CDataJobOrbDevoteElement;
 }
 
 void* CDataJobOrbDevoteElement::operator new(size_t sz, u32 align) {
@@ -23,16 +31,8 @@ void CDataJobOrbDevoteElement::operator delete(void* p_addr) {
     CDataJobOrbDevoteElement::getAllocator()->memFree(p_addr);
 }
 
-inline CDataJobOrbDevoteElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataJobOrbDevoteElement::MyDTI CDataJobOrbDevoteElement::DTI("CDataJobOrbDevoteElement", &::CPacketDataBase::DTI, 112ul, 0u, 0u);
-
-MtObject* CDataJobOrbDevoteElement::MyDTI::newInstance() const {
-    return new (16u) CDataJobOrbDevoteElement;
-}
-
-const MtDTI& CDataJobOrbTreeStatus::getDTI() const {
-    return CDataJobOrbTreeStatus::DTI;
+MtObject* CDataJobOrbTreeStatus::MyDTI::newInstance() const {
+    return new (16u) CDataJobOrbTreeStatus;
 }
 
 void* CDataJobOrbTreeStatus::operator new(size_t sz, u32 align) {
@@ -43,11 +43,11 @@ void CDataJobOrbTreeStatus::operator delete(void* p_addr) {
     CDataJobOrbTreeStatus::getAllocator()->memFree(p_addr);
 }
 
-inline CDataJobOrbTreeStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& CDataJobOrbTreeStatus::getDTI() const {
+    return CDataJobOrbTreeStatus::DTI;
+}
 
-CDataJobOrbTreeStatus::MyDTI CDataJobOrbTreeStatus::DTI("CDataJobOrbTreeStatus", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
-
-MtObject* CDataJobOrbTreeStatus::MyDTI::newInstance() const {
-    return new (16u) CDataJobOrbTreeStatus;
+const MtDTI& CDataJobOrbDevoteElement::getDTI() const {
+    return CDataJobOrbDevoteElement::DTI;
 }
 

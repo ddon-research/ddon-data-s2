@@ -35,8 +35,27 @@ MtObject* cUseComp::MyDTI::newInstance() const {
     return nullptr;
 }
 
-const MtDTI& cUseCompEnemy::getDTI() const {
-    return cUseCompEnemy::DTI;
+MtObject* cUseCompNpc::MyDTI::newInstance() const {
+    return new (16u) cUseCompNpc;
+}
+
+MtObject* cUseCompEnemy::MyDTI::newInstance() const {
+    return new (16u) cUseCompEnemy;
+}
+
+bool cUseCompNpc::applyInfo(uDDOModel* unit) const {
+    if (unit != nullptr) {
+        if (unit->mIsNpc) {
+            if (mIsCreateLightComp) {
+                unit->mIsLightNpc = true;
+            }
+            if (mIsPartnerPawn) {
+                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(unit) + 14249) = 1;
+            }
+            return true;
+        }
+    }
+    return false;
 }
 
 bool cUseCompEnemy::applyInfo(uDDOModel* unit) const {
@@ -55,35 +74,12 @@ bool cUseCompEnemy::applyInfo(uDDOModel* unit) const {
     }
 }
 
-MtObject* cUseCompEnemy::MyDTI::newInstance() const {
-    return new (16u) cUseCompEnemy;
+MtObject* sUnitManager::MyDTI::newInstance() const {
+    return nullptr;
 }
 
-const MtDTI& cUseCompNpc::getDTI() const {
-    return cUseCompNpc::DTI;
-}
-
-bool cUseCompNpc::applyInfo(uDDOModel* unit) const {
-    if (unit != nullptr) {
-        if (unit->mIsNpc) {
-            if (mIsCreateLightComp) {
-                unit->mIsLightNpc = true;
-            }
-            if (mIsPartnerPawn) {
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(unit) + 14249) = 1;
-            }
-            return true;
-        }
-    }
-    return false;
-}
-
-MtObject* cUseCompNpc::MyDTI::newInstance() const {
-    return new (16u) cUseCompNpc;
-}
-
-const MtDTI& sUnitManager::getDTI() const {
-    return sUnitManager::DTI;
+MtObject* sUnitManager::cLODDistData::MyDTI::newInstance() const {
+    return new (16u) sUnitManager::cLODDistData;
 }
 
 sUnitManager::sUnitManager() {
@@ -164,32 +160,31 @@ void sUnitManager::init() {
     createLodDistData();
 }
 
+void sUnitManager::createLodDistData() {
+    mLODDistData.deleteAll(true);
+    for (u32 i = 0; i < getLodDistDataKindNum(); i++) {
+        MtVector2 DistParam = getLosDistDataParam(i);
+        mLODDistData.add(new (16u) cLODDistData(DistParam.x, DistParam.y, this));
+    }
+}
+
 void sUnitManager::reset() {
     releaseUnitAll();
 }
 
-void sUnitManager::move() {
+void sUnitManager::releaseUnitAll() {
     update();
-}
-
-void sUnitManager::clear() {
-    // Approximate from the ELF
-    update();
-    if (mRefArray.mLength != 0) {
-        u32 v0_0 = mRefArray.mLength;
-        unsigned int i0_3 = 0;
-        for (u32 v0_12 = mRefArray.mLength - 1u;;) {
+    u32 num = mRefArray.mLength;
+    if (num != 0) {
+        u32 v0_0 = num;
+        for (unsigned int i0_3 = 0;;) {
             if (i0_3 < v0_0) {
-                MtObject* t0 = mRefArray.getBuffer()[static_cast<int>(i0_3)];
-                if (t0 != nullptr) {
-                    uBaseModel* p = static_cast<uBaseModel*>(t0);
-                    returnTicket(static_cast<cUnit*>(t0)->getUnitParam());
-                    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 17) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 17)) & 223;
-                    static_cast<uBaseModel*>(t0)->kill();
-                    mRefArray.getBuffer()[static_cast<int>(i0_3)] = nullptr;
+                if (mRefArray.getBuffer()[static_cast<int>(i0_3)] != nullptr) {
+                    releaseUnit(static_cast<uBaseModel*>(mRefArray.getBuffer()[static_cast<int>(i0_3)]));
                 }
             }
-            if (i0_3 == v0_12) {
+            mRefArray.getBuffer()[static_cast<int>(i0_3)] = nullptr;
+            if (num == (i0_3 + 1u)) {
                 break;
             } else {
                 v0_0 = getUnitNum();
@@ -197,102 +192,220 @@ void sUnitManager::clear() {
             }
         }
     }
+    mbModify = true;
     if (mRefArray.mpArray != nullptr) {
         MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mRefArray.mpArray));
     }
     mRefArray.mpArray = nullptr;
     mRefArray.mBufsiz = 0;
     mRefArray.mLength = 0;
+    if (mAddArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAddArray.mpArray));
+    }
+    mAddArray.mpArray = nullptr;
+    mAddArray.mLength = 0;
+    mAddArray.mBufsiz = 0;
+}
+
+void sUnitManager::move() {
+    update();
+}
+
+void sUnitManager::clear() {
+    update();
+    u32 num = mRefArray.length();
+    for (u32 i = 0; i < num; i++) {
+        uBaseModel* p = getUnitDirect(i).mpUnit;
+        if (p != nullptr) {
+            returnTicket(p->getUnitParam());
+            p->setFix(false);
+            p->kill();
+            mRefArray[i] = nullptr;
+        }
+    }
+    mRefArray.clear(true);
     mbModify = true;
 }
 
-__attribute__((weak)) bool sUnitManager::update() {
-    DDON_STUB("sUnitManager::update")
-    return {};
+bool sUnitManager::update() {
+    bool modified = mbModify;
+    for (u32 i = 0; i < mDelArray.length(); i++) {
+        uBaseModel* p = mDelArray[i];
+        if (p != nullptr) {
+            if (p->isEnable()) {
+                p->setFix(false);
+                p->kill();
+            }
+            mRefArray.erase(p);
+            modified = true;
+        }
+    }
+    mDelArray.clear(true);
+    u32 num = mRefArray.length();
+    for (u32 i = 0; i < num; i++) {
+        uBaseModel* p = getUnitNum() > i ? getUnitDirect(i).mpUnit : nullptr;
+        if (p == nullptr || !isEnableUnit(p)) {
+            mRefArray.erase(i);
+            num--;
+            i--;
+            modified = true;
+        }
+    }
+    u32 add = mAddArray.length();
+    if (add != 0) {
+        if (add > mRefArray.capacity() - mRefArray.length()) {
+            mRefArray.reserve(mRefArray.length() + add + 16);
+        }
+        for (u32 i = 0; i < add; i++) {
+            uBaseModel* pbm = mAddArray[i];
+            if (pbm != nullptr && pbm->isEnable()) {
+                mRefArray.add(pbm);
+                modified = true;
+            }
+        }
+    }
+    mAddArray.clear(true);
+    mbModify = false;
+    return modified;
 }
 
-void sUnitManager::addUnit(uBaseModel* p, u32 unique_id, u32 line, u64 unit_group, u32 add_type) {
-    // Approximate from the ELF
-    if (p == nullptr) {
-        return;
-    }
-    if (add_type != 0) {
-        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(line), static_cast<cUnit*>(p), unit_group);
-    } else {
-        sUnit::getInstance()->addTop(static_cast<MOVE_LINE>(line), static_cast<cUnit*>(p), unit_group);
+uBaseModel* sUnitManager::getLayoutUnit(u32 uid) {
+    u32 num = mRefArray.mLength;
+    if (num != 0) {
+        MtObject* * v0_1 = mRefArray.getBuffer();
+        for (unsigned int i0_2 = 0;;) {
+            uBaseModel* p = static_cast<uBaseModel*>(v0_1[static_cast<int>(i0_2)]);
+            if (p != nullptr) {
+                if (p->isEnable()) {
+                    if (p->mUnitParam == uid) {
+                        return p;
+                    }
+                }
+            }
+            if ((i0_2 + 1u) < num) {
+                i0_2 += 1u;
+            } else {
+                break;
+            }
+        }
     }
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
         }
-        u32 t0 = mAddArray.mLength;
-        u32 t1 = mAddArray.mBufsiz;
-        if (t0 < t1) {
-            mAddArray.mLength = t0 + 1u;
-            mAddArray.mpArray[t0] = static_cast<MtObject*>(p);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            p->mUnitParam = unique_id;
-        } else {
-            void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-            memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
-            memcpy(t2, static_cast<const void*>(mAddArray.mpArray), static_cast<size_t>(mAddArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAddArray.mpArray));
-            mAddArray.mpArray = static_cast<MtObject* *>(t2);
-            mAddArray.mBufsiz = t1 + 32u;
-            u32 t3 = mAddArray.mLength;
-            mAddArray.mLength = t3 + 1u;
-            mAddArray.mpArray[t3] = static_cast<MtObject*>(p);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            p->mUnitParam = unique_id;
-        }
+    }
+    MtObject* v5_3;
+    if (mAddArray.mLength == 0) {
+        v5_3 = nullptr;
     } else {
-        u32 t0 = mAddArray.mLength;
-        u32 t1 = mAddArray.mBufsiz;
-        if (t0 < t1) {
-            mAddArray.mLength = t0 + 1u;
-            mAddArray.mpArray[t0] = static_cast<MtObject*>(p);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
+        MtObject* * v3_2 = mAddArray.getBuffer();
+        num = mAddArray.mLength;
+        for (unsigned int i3_1 = 0;;) {
+            uBaseModel* p = static_cast<uBaseModel*>(v3_2[static_cast<int>(i3_1)]);
+            if (p != nullptr) {
+                if (p->isEnable()) {
+                    if (p->mUnitParam == uid) {
+                        v5_3 = p;
+                        break;
+                    }
                 }
             }
-            p->mUnitParam = unique_id;
-        } else {
-            void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-            memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
-            memcpy(t2, static_cast<const void*>(mAddArray.mpArray), static_cast<size_t>(mAddArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAddArray.mpArray));
-            mAddArray.mpArray = static_cast<MtObject* *>(t2);
-            mAddArray.mBufsiz = t1 + 32u;
-            u32 t3 = mAddArray.mLength;
-            mAddArray.mLength = t3 + 1u;
-            mAddArray.mpArray[t3] = static_cast<MtObject*>(p);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
+            if ((i3_1 + 1u) < num) {
+                i3_1 += 1u;
+            } else {
+                v5_3 = nullptr;
+                break;
             }
-            p->mUnitParam = unique_id;
         }
     }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    return static_cast<uBaseModel*>(v5_3);
 }
 
-__attribute__((weak)) estUnitType<uDDOModel, void> sUnitManager::newDDOModel(const MtDTI& dti, cUseComp* info) {
-    DDON_STUB("sUnitManager::newDDOModel")
-    __builtin_unreachable();
+uBaseModel* sUnitManager::getLayoutUnit(nLayout::stLayoutID lot, u32 no) {
+    u32 num = mRefArray.length();
+    for (u32 i = 0; i < num; i++) {
+        if (mRefArray[i] == nullptr) {
+            continue;
+        }
+        uDDOModel* p = static_cast<uDDOModel*>(mRefArray[i]);
+        if (!p->isEnable()) {
+            continue;
+        }
+        if (compareLayoutID(p->getLayoutId(), lot) && p->getSetNo() == no) {
+            return p;
+        }
+    }
+    lock();
+    uBaseModel* punit = nullptr;
+    num = mAddArray.length();
+    for (u32 i = 0; i < num; i++) {
+        if (mAddArray[i] == nullptr) {
+            continue;
+        }
+        uDDOModel* p = static_cast<uDDOModel*>(mAddArray[i]);
+        if (!p->isEnable()) {
+            continue;
+        }
+        if (compareLayoutID(p->getLayoutId(), lot) && p->getSetNo() == no) {
+            punit = p;
+            break;
+        }
+    }
+    unlock();
+    return punit;
 }
 
-__attribute__((weak)) estUnitType<uBaseModel, void> sUnitManager::createUnit(const MtDTI& dti, u32 unique_id, u32 line, u64 unit_group, u32 add_type, cUseComp* info) {
-    DDON_STUB("sUnitManager::createUnit")
-    __builtin_unreachable();
+void sUnitManager::addUnit(uBaseModel* p, u32 unique_id, u32 line, u64 unit_group, u32 add_type) {
+    if (p == nullptr) {
+        return;
+    }
+    if (add_type == ADD_TYPE_TOP) {
+        sUnit::getInstance()->addTop(static_cast<MOVE_LINE>(line), p, unit_group);
+    } else {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(line), p, unit_group);
+    }
+    lock();
+    mAddArray.add(p);
+    unlock();
+    p->setUnitParam(unique_id);
+}
+
+estUnitType<uDDOModel, void> sUnitManager::newDDOModel(const MtDTI& dti, cUseComp* info) {
+    MtObject* pObj = dti.newInstance();
+    if (pObj == nullptr) {
+        return nullptr;
+    }
+    if (!pObj->isKindOf(uDDOModel::DTI)) {
+        return nullptr;
+    }
+    uDDOModel* pDDOModel = static_cast<uDDOModel*>(pObj);
+    if (info != nullptr) {
+        info->applyInfo(pDDOModel);
+    }
+    pDDOModel->buildComponent();
+    return pDDOModel;
+}
+
+estUnitType<uBaseModel, void> sUnitManager::createUnit(const MtDTI& dti, u32 unique_id, u32 line, u64 unit_group, u32 add_type, cUseComp* info) {
+    if (dti != uBaseModel::DTI) {
+        return nullptr;
+    }
+    uBaseModel* p;
+    if (dti == uDDOModel::DTI) {
+        p = newDDOModel(dti, info).mpUnit;
+    } else {
+        p = static_cast<uBaseModel*>(dti.newInstance());
+    }
+    if (p == nullptr) {
+        return nullptr;
+    }
+    addUnit(p, unique_id, line, unit_group, add_type);
+    return p;
 }
 
 void sUnitManager::releaseUnit(uBaseModel* p) {
@@ -485,103 +598,6 @@ void sUnitManager::releaseUnit(u32 uniqId) {
     }
 }
 
-void sUnitManager::releaseUnitAll() {
-    update();
-    u32 num = mRefArray.mLength;
-    if (num != 0) {
-        u32 v0_0 = num;
-        for (unsigned int i0_3 = 0;;) {
-            if (i0_3 < v0_0) {
-                if (mRefArray.getBuffer()[static_cast<int>(i0_3)] != nullptr) {
-                    releaseUnit(static_cast<uBaseModel*>(mRefArray.getBuffer()[static_cast<int>(i0_3)]));
-                }
-            }
-            mRefArray.getBuffer()[static_cast<int>(i0_3)] = nullptr;
-            if (num == (i0_3 + 1u)) {
-                break;
-            } else {
-                v0_0 = getUnitNum();
-                i0_3 += 1u;
-            }
-        }
-    }
-    mbModify = true;
-    if (mRefArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mRefArray.mpArray));
-    }
-    mRefArray.mpArray = nullptr;
-    mRefArray.mBufsiz = 0;
-    mRefArray.mLength = 0;
-    if (mAddArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAddArray.mpArray));
-    }
-    mAddArray.mpArray = nullptr;
-    mAddArray.mLength = 0;
-    mAddArray.mBufsiz = 0;
-}
-
-uBaseModel* sUnitManager::getLayoutUnit(u32 uid) {
-    u32 num = mRefArray.mLength;
-    if (num != 0) {
-        MtObject* * v0_1 = mRefArray.getBuffer();
-        for (unsigned int i0_2 = 0;;) {
-            uBaseModel* p = static_cast<uBaseModel*>(v0_1[static_cast<int>(i0_2)]);
-            if (p != nullptr) {
-                if (p->isEnable()) {
-                    if (p->mUnitParam == uid) {
-                        return p;
-                    }
-                }
-            }
-            if ((i0_2 + 1u) < num) {
-                i0_2 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-        }
-    }
-    MtObject* v5_3;
-    if (mAddArray.mLength == 0) {
-        v5_3 = nullptr;
-    } else {
-        MtObject* * v3_2 = mAddArray.getBuffer();
-        num = mAddArray.mLength;
-        for (unsigned int i3_1 = 0;;) {
-            uBaseModel* p = static_cast<uBaseModel*>(v3_2[static_cast<int>(i3_1)]);
-            if (p != nullptr) {
-                if (p->isEnable()) {
-                    if (p->mUnitParam == uid) {
-                        v5_3 = p;
-                        break;
-                    }
-                }
-            }
-            if ((i3_1 + 1u) < num) {
-                i3_1 += 1u;
-            } else {
-                v5_3 = nullptr;
-                break;
-            }
-        }
-    }
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-            abort();
-        }
-    }
-    return static_cast<uBaseModel*>(v5_3);
-}
-
-__attribute__((weak)) uBaseModel* sUnitManager::getLayoutUnit(nLayout::stLayoutID lot, u32 no) {
-    DDON_STUB("sUnitManager::getLayoutUnit")
-    return nullptr;
-}
-
 bool sUnitManager::isEnableUnit(uBaseModel* pUnit) {
     if (pUnit != nullptr) {
         return pUnit->isEnable();
@@ -590,38 +606,14 @@ bool sUnitManager::isEnableUnit(uBaseModel* pUnit) {
     }
 }
 
-void sUnitManager::createLodDistData() {
-    mLODDistData.deleteAll(true);
-    for (u32 i = 0; i < getLodDistDataKindNum(); i++) {
-        MtVector2 DistParam = getLosDistDataParam(i);
-        mLODDistData.add(new (16u) cLODDistData(DistParam.x, DistParam.y, this));
-    }
-}
-
-u32 sUnitManager::getLodDistDataKindNum() {
-    return 1;
-}
-
-u32 sUnitManager::getLodDistDataKind(uBaseModel* bm) {
-    return 0;
-}
-
-MtVector2 sUnitManager::getLosDistDataParam(u32 num) {
-    MtVector2 result;
-    result.x = 3000.0f;
-    result.y = 1000.0f;
-    return result;
-}
-
-MtObject* sUnitManager::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-const MtDTI& sUnitManager::cLODDistData::getDTI() const {
-    return sUnitManager::cLODDistData::DTI;
-}
-
 static auto ddon_emit_0x01acfbe0 __attribute__((used)) = &sUnitManager::cLODDistData::getLow;
+
+static auto ddon_emit_0x01acfbf0 __attribute__((used)) = &sUnitManager::cLODDistData::getMed;
+
+void sUnitManager::cLODDistData::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mLow", reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::getLow), reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::setLow), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mMed", reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::getMed), reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::setMed), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
 
 void sUnitManager::cLODDistData::setLow(f32 set) {
     mLow = set;
@@ -648,8 +640,6 @@ void sUnitManager::cLODDistData::setLow(f32 set) {
     }
 }
 
-static auto ddon_emit_0x01acfbf0 __attribute__((used)) = &sUnitManager::cLODDistData::getMed;
-
 void sUnitManager::cLODDistData::setMed(f32 set) {
     mMed = set;
     sUnitManager* v0_9 = mpOwner;
@@ -675,13 +665,35 @@ void sUnitManager::cLODDistData::setMed(f32 set) {
     }
 }
 
-void sUnitManager::cLODDistData::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mLow", reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::getLow), reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::setLow), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mMed", reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::getMed), reinterpret_cast<MT_MFUNC>(&::sUnitManager::cLODDistData::setMed), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+const MtDTI& cUseCompNpc::getDTI() const {
+    return cUseCompNpc::DTI;
 }
 
-MtObject* sUnitManager::cLODDistData::MyDTI::newInstance() const {
-    return new (16u) sUnitManager::cLODDistData;
+const MtDTI& cUseCompEnemy::getDTI() const {
+    return cUseCompEnemy::DTI;
+}
+
+const MtDTI& sUnitManager::cLODDistData::getDTI() const {
+    return sUnitManager::cLODDistData::DTI;
+}
+
+const MtDTI& sUnitManager::getDTI() const {
+    return sUnitManager::DTI;
+}
+
+u32 sUnitManager::getLodDistDataKindNum() {
+    return 1;
+}
+
+u32 sUnitManager::getLodDistDataKind(uBaseModel* bm) {
+    return 0;
+}
+
+MtVector2 sUnitManager::getLosDistDataParam(u32 num) {
+    MtVector2 result;
+    result.x = 3000.0f;
+    result.y = 1000.0f;
+    return result;
 }
 
 inline cUseComp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

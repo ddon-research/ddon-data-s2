@@ -26,12 +26,39 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uDynamicSbc::getDTI() const {
-    return uDynamicSbc::DTI;
+inline uDynamicSbc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uDynamicSbc::MyDTI uDynamicSbc::DTI("uDynamicSbc", &::cUnit::DTI, 480ul, 0u, 0u);
+
+MtObject* uDynamicSbc::MyDTI::newInstance() const {
+    return new (16u) uDynamicSbc;
 }
 
 uDynamicSbc::~uDynamicSbc() {
     clear();
+}
+
+void uDynamicSbc::clear() {
+    if (mpRegisterInfo != nullptr && sCollision::getInstance() != nullptr) {
+        sCollision::getInstance()->unregistResource(*mpRegisterInfo);
+        mpRegisterInfo = nullptr;
+    }
+    if (mpStaticData != nullptr) {
+        mpStaticData->release();
+        mpStaticData = nullptr;
+    }
+    if (mpSkinX != nullptr) {
+        delete[] mpSkinX;
+        mpSkinX = nullptr;
+    }
+    if (mpPartsInfo != nullptr) {
+        delete[] mpPartsInfo;
+        mpPartsInfo = nullptr;
+    }
+    if (mpSkinningBuffer != nullptr) {
+        delete[] mpSkinningBuffer;
+        mpSkinningBuffer = nullptr;
+    }
 }
 
 MtUI* uDynamicSbc::createUI(MtProperty& prop) {
@@ -46,6 +73,43 @@ void uDynamicSbc::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFlgMultiThread", &mFlgMultiThread, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mFlgPartsActive", &mFlgPartsActive[0], 32u, 256u);
     this->cUnit::createProperty(s);
+}
+
+static auto ddon_emit_0x01bbd3d0 __attribute__((used)) = &uDynamicSbc::getSbcType;
+
+static auto ddon_emit_0x01bbd3e0 __attribute__((used)) = &uDynamicSbc::setSbcType;
+
+static auto ddon_emit_0x01bbd3f0 __attribute__((used)) = &uDynamicSbc::getSbcGroup;
+
+static auto ddon_emit_0x01bbd400 __attribute__((used)) = &uDynamicSbc::setSbcGroup;
+
+uModel* uDynamicSbc::getOwnerUI() {
+    return mpOwner;
+}
+
+void uDynamicSbc::setOwnerUI(uModel* pmod) {
+    setOwner(pmod, static_cast<rDynamicSbc*>(nullptr));
+}
+
+rDynamicSbc* uDynamicSbc::getStaticData() {
+    return mpStaticData;
+}
+
+void uDynamicSbc::setStaticData(rDynamicSbc* pRDSbc) {
+    if (mpStaticData != nullptr) {
+        mpStaticData->release();
+        mpStaticData = nullptr;
+    }
+    if (mpSkinningBuffer != nullptr) {
+        ::operator delete[](static_cast<void*>(mpSkinningBuffer));
+        mpSkinningBuffer = nullptr;
+    }
+    mpStaticData = pRDSbc;
+    if (pRDSbc == nullptr) {
+        return;
+    }
+    mpSkinningBuffer = static_cast<MtVector4*>(::operator new[](static_cast<size_t>(pRDSbc->mJointNum * 3u) * 16));
+    pRDSbc->addRef();
 }
 
 void uDynamicSbc::setup() {
@@ -99,6 +163,70 @@ void uDynamicSbc::applyWorldOffset(const MtVector3& offset, const MtVector3& abs
     updateCollision(true, true, true, true);
 }
 
+void uDynamicSbc::updateCollision(bool FlgRunPhase0, bool FlgRunPhase1, bool FlgRunPhase2, bool FlgRunExecute) {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    mFlgSetup = true;
+    if (FlgRunPhase0) {
+        if (mFlgMultiThread) {
+            updateVertexBefore();
+            sMain::getInstance()->addJob(this, static_cast<MT_MFUNC32>(&uDynamicSbc::updateVertexJob), 0);
+            sMain::getInstance()->addJob(this, static_cast<MT_MFUNC32>(&uDynamicSbc::updateVertexJob), 1);
+            if (FlgRunExecute) {
+                sMain::getInstance()->executeJob(sMain::JOB_DYNAMIC32);
+            }
+        } else {
+            updateVertexBefore();
+            updateVertexJob(2);
+        }
+    }
+    if (FlgRunPhase1) {
+        if (mFlgMultiThread) {
+            for (u32 PartsIndex = 0; PartsIndex < mPartsNum; PartsIndex++) {
+                cPartsInfo& PartsInfo = mpPartsInfo[PartsIndex];
+                const u32 BvhNum = PartsInfo.getBvhInfoNum();
+                if (mFlgPartsActive[PartsInfo.mPartsID]) {
+                    for (u32 BvhIndex = 0; BvhIndex < BvhNum; BvhIndex++) {
+                        MtCollisionUtil::MtU32_U16Two tmp;
+                        tmp.high = PartsIndex;
+                        tmp.low = BvhIndex;
+                        sMain::getInstance()->addJob(this, static_cast<MT_MFUNC32>(&uDynamicSbc::updateCollisionJob), tmp.param);
+                    }
+                }
+            }
+            if (FlgRunExecute) {
+                sMain::getInstance()->executeJob(sMain::JOB_DYNAMIC32);
+            }
+        } else {
+            for (u32 PartsIndex = 0; PartsIndex < mPartsNum; PartsIndex++) {
+                cPartsInfo& PartsInfo = mpPartsInfo[PartsIndex];
+                const u32 BvhNum = PartsInfo.getBvhInfoNum();
+                if (mFlgPartsActive[PartsInfo.mPartsID]) {
+                    for (u32 BvhIndex = 0; BvhIndex < BvhNum; BvhIndex++) {
+                        MtCollisionUtil::MtU32_U16Two tmp;
+                        tmp.high = PartsIndex;
+                        tmp.low = BvhIndex;
+                        updateCollisionJob(tmp.param);
+                    }
+                }
+            }
+        }
+    }
+    if (FlgRunPhase2) {
+        mBoundingAABB.setEmpty();
+        for (u32 PartsIndex = 0; PartsIndex < mPartsNum; PartsIndex++) {
+            cPartsInfo& PartsInfo = mpPartsInfo[PartsIndex];
+            const u32 BvhNum = PartsInfo.getBvhInfoNum();
+            if (mFlgPartsActive[PartsInfo.mPartsID]) {
+                for (u32 BvhIndex = 0; BvhIndex < BvhNum; BvhIndex++) {
+                    mBoundingAABB.inflate(PartsInfo.getBvhInfo(BvhIndex).getBvhPtr()->mHeader.aabb);
+                }
+            }
+        }
+    }
+}
+
 MT_CTSTR uDynamicSbc::getName() {
     return getDTI().mName;
 }
@@ -137,120 +265,6 @@ void uDynamicSbc::setOwner(uModel* pmod, rDynamicSbc* pUseDynamicSbc) {
     }
 }
 
-uModel* uDynamicSbc::getOwner() {
-    return mpOwner;
-}
-
-__attribute__((weak)) void uDynamicSbc::updateCollision(bool FlgRunPhase0, bool FlgRunPhase1, bool FlgRunPhase2, bool FlgRunExecute) {
-    DDON_STUB("uDynamicSbc::updateCollision")
-    /* stub */
-}
-
-MtVector3 uDynamicSbc::getTriangleNormal(u32 PartsIndex, u32 BvhIndex, u32 TriIndex) const {
-    return getTriangle(PartsIndex, BvhIndex, TriIndex).getNormal();
-}
-
-bool uDynamicSbc::isUse() {
-    bool ret = mpOwner != nullptr && mpOwner->mpModel != nullptr && mFlgSetup;
-    if (ret) {
-        if (mBeFlag == BEFLAG_MOVE && (mUnitAttr & UATTR_MOVE)) {
-            ret = true;
-        } else {
-            ret = false;
-        }
-    }
-    return ret;
-}
-
-rDynamicSbc* uDynamicSbc::getStaticData() {
-    return mpStaticData;
-}
-
-void uDynamicSbc::setStaticData(rDynamicSbc* pRDSbc) {
-    if (mpStaticData != nullptr) {
-        mpStaticData->release();
-        mpStaticData = nullptr;
-    }
-    if (mpSkinningBuffer != nullptr) {
-        ::operator delete[](static_cast<void*>(mpSkinningBuffer));
-        mpSkinningBuffer = nullptr;
-    }
-    mpStaticData = pRDSbc;
-    if (pRDSbc == nullptr) {
-        return;
-    }
-    mpSkinningBuffer = static_cast<MtVector4*>(::operator new[](static_cast<size_t>(pRDSbc->mJointNum * 3u) * 16));
-    pRDSbc->addRef();
-}
-
-static auto ddon_emit_0x01bbd3d0 __attribute__((used)) = &uDynamicSbc::getSbcType;
-
-static auto ddon_emit_0x01bbd3e0 __attribute__((used)) = &uDynamicSbc::setSbcType;
-
-static auto ddon_emit_0x01bbd3f0 __attribute__((used)) = &uDynamicSbc::getSbcGroup;
-
-static auto ddon_emit_0x01bbd400 __attribute__((used)) = &uDynamicSbc::setSbcGroup;
-
-void uDynamicSbc::setOwnerUI(uModel* pmod) {
-    setOwner(pmod, static_cast<rDynamicSbc*>(nullptr));
-}
-
-uModel* uDynamicSbc::getOwnerUI() {
-    return mpOwner;
-}
-
-__attribute__((weak)) void uDynamicSbc::updateCollisionJob(u32 JobInfo) {
-    DDON_STUB("uDynamicSbc::updateCollisionJob")
-    /* stub */
-}
-
-void uDynamicSbc::updateVertexBefore() {
-    for (u32 i = 0; i < 256; i++) {
-        MtMatrix tmat;
-        const u32 OwnerJointIndex = mpOwner->mJointTable[i];
-        const u32 MyJointIndex = mpStaticData->mJointTable[i];
-        if (OwnerJointIndex == 255 || MyJointIndex == 255) {
-            continue;
-        }
-        const uModel::Joint& JointNow = mpOwner->mJoint[OwnerJointIndex];
-        const rDynamicSbc::JointInfo& JointInfo = mpStaticData->mpJointInfo[MyJointIndex];
-        const MtMatrix& JointInvMat = JointInfo.BasePoseInverseMatrix;
-        tmat = JointInvMat * JointNow.mWmat;
-        tmat = tmat.transpose();
-        mpSkinningBuffer[MyJointIndex * 3 + 0] = tmat.m[0];
-        mpSkinningBuffer[MyJointIndex * 3 + 1] = tmat.m[1];
-        mpSkinningBuffer[MyJointIndex * 3 + 2] = tmat.m[2];
-    }
-}
-
-__attribute__((weak)) void uDynamicSbc::updateVertexJob(u32 JobID) {
-    DDON_STUB("uDynamicSbc::updateVertexJob")
-    /* stub */
-}
-
-void uDynamicSbc::clear() {
-    if (mpRegisterInfo != nullptr && sCollision::getInstance() != nullptr) {
-        sCollision::getInstance()->unregistResource(*mpRegisterInfo);
-        mpRegisterInfo = nullptr;
-    }
-    if (mpStaticData != nullptr) {
-        mpStaticData->release();
-        mpStaticData = nullptr;
-    }
-    if (mpSkinX != nullptr) {
-        delete[] mpSkinX;
-        mpSkinX = nullptr;
-    }
-    if (mpPartsInfo != nullptr) {
-        delete[] mpPartsInfo;
-        mpPartsInfo = nullptr;
-    }
-    if (mpSkinningBuffer != nullptr) {
-        delete[] mpSkinningBuffer;
-        mpSkinningBuffer = nullptr;
-    }
-}
-
 void uDynamicSbc::makeDynamicCollisionData() {
     if (mpOwner == nullptr) {
         return;
@@ -283,13 +297,136 @@ __attribute__((weak)) void uDynamicSbc::makeDynamicCollisionWorkData() {
     /* stub */
 }
 
-inline uDynamicSbc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uDynamicSbc::updateCollisionJob(u32 JobInfo) {
+    const MtCollisionUtil::MtU32_U16Two tmp = {.param = JobInfo};
+    u32 PartsNo = tmp.high;
+    u32 BvhNo = tmp.low;
+    cPartsInfo& PartsInfo = mpPartsInfo[PartsNo];
+    cBvhJobInfo& BvhInfo = PartsInfo.getBvhInfo(BvhNo);
+    MtAABB* pRootAABB = mpPartsInfo[PartsNo].getBvhInfo(BvhNo).mpTriangleAABB;
+    MtAABB TotalAABB(MtVector3::Max, MtVector3::Min);
+    MtAABB TriAABB;
+    u32 i = 0;
+    while (i < BvhInfo.mTriangleNum) {
+        const MtTriangle tri = getTriangle(PartsNo, BvhNo, i);
+        MtAABB& aabb = mpPartsInfo[PartsNo].getBvhInfo(BvhNo).mpTriangleAABB[i];
+        const MtVector3 min01 = tri.p0.minimize(tri.p1);
+        const MtVector3 max01 = tri.p0.maximize(tri.p1);
+        TriAABB.minpos = min01.minimize(tri.p2) - MtVector3::One;
+        TriAABB.maxpos = max01.maximize(tri.p2) + MtVector3::One;
+        TotalAABB.inflate(TriAABB);
+        aabb = TriAABB;
+        i++;
+    }
+    BvhInfo.getBvhPtr()->buildOnlineFast(TotalAABB, pRootAABB, false);
+}
 
-uDynamicSbc::MyDTI uDynamicSbc::DTI("uDynamicSbc", &::cUnit::DTI, 480ul, 0u, 0u);
+void uDynamicSbc::updateVertexBefore() {
+    for (u32 i = 0; i < 256; i++) {
+        MtMatrix tmat;
+        const u32 OwnerJointIndex = mpOwner->mJointTable[i];
+        const u32 MyJointIndex = mpStaticData->mJointTable[i];
+        if (OwnerJointIndex == 255 || MyJointIndex == 255) {
+            continue;
+        }
+        const uModel::Joint& JointNow = mpOwner->mJoint[OwnerJointIndex];
+        const rDynamicSbc::JointInfo& JointInfo = mpStaticData->mpJointInfo[MyJointIndex];
+        const MtMatrix& JointInvMat = JointInfo.BasePoseInverseMatrix;
+        tmat = JointInvMat * JointNow.mWmat;
+        tmat = tmat.transpose();
+        mpSkinningBuffer[MyJointIndex * 3 + 0] = tmat.m[0];
+        mpSkinningBuffer[MyJointIndex * 3 + 1] = tmat.m[1];
+        mpSkinningBuffer[MyJointIndex * 3 + 2] = tmat.m[2];
+    }
+}
 
-__attribute__((weak)) MtObject* uDynamicSbc::MyDTI::newInstance() const {
-    DDON_STUB("uDynamicSbc::MyDTI::newInstance")
-    return nullptr;
+void uDynamicSbc::updateVertexJob(u32 JobID) {
+    const CpuSkiningJobInfo& JobInfo = mCpuSkinningInfo[JobID];
+    for (u32 i = JobInfo.StartVertexIdx; i < JobInfo.EndVertexIdx; i++) {
+        MtVector3& wpos = mpSkinX[i];
+        const rDynamicSbc::VertexJointInfo& v = mpStaticData->mpVertexJointInfo[i];
+        const MtVector4& vpos = mpStaticData->mpVertexPos[i];
+        const MtVector4& vweight = mpStaticData->mpVertexWeight[i];
+        const bool FlgNext = vweight.y != 0.0f;
+        const f32 weight = vweight.x;
+        const u32 offset = v.j0 * 3;
+        MtVector4 wmat0 = mpSkinningBuffer[offset] * weight;
+        MtVector4 wmat1 = mpSkinningBuffer[offset + 1] * weight;
+        MtVector4 wmat2 = mpSkinningBuffer[offset + 2] * weight;
+        if (FlgNext) {
+            const bool FlgNext = vweight.z != 0.0f;
+            const f32 weight = vweight.y;
+            const u32 offset = v.j1 * 3;
+            wmat0 += mpSkinningBuffer[offset] * weight;
+            wmat1 += mpSkinningBuffer[offset + 1] * weight;
+            wmat2 += mpSkinningBuffer[offset + 2] * weight;
+            if (FlgNext) {
+                const bool FlgNext = vweight.w != 0.0f;
+                const f32 weight = vweight.z;
+                const u32 offset = v.j2 * 3;
+                wmat0 += mpSkinningBuffer[offset] * weight;
+                wmat1 += mpSkinningBuffer[offset + 1] * weight;
+                wmat2 += mpSkinningBuffer[offset + 2] * weight;
+                if (FlgNext) {
+                    const f32 weight = vweight.w;
+                    const u32 offset = v.j3 * 3;
+                    wmat0 += mpSkinningBuffer[offset] * weight;
+                    wmat1 += mpSkinningBuffer[offset + 1] * weight;
+                    wmat2 += mpSkinningBuffer[offset + 2] * weight;
+                }
+            }
+        }
+        wpos.x = wmat0.x * vpos.x + wmat0.y * vpos.y + wmat0.z * vpos.z + wmat0.w * vpos.w;
+        wpos.y = wmat1.x * vpos.x + wmat1.y * vpos.y + wmat1.z * vpos.z + wmat1.w * vpos.w;
+        wpos.z = wmat2.x * vpos.x + wmat2.y * vpos.y + wmat2.z * vpos.z + wmat2.w * vpos.w;
+    }
+}
+
+bool uDynamicSbc::isUse() {
+    bool ret = mpOwner != nullptr && mpOwner->mpModel != nullptr && mFlgSetup;
+    if (ret) {
+        if (mBeFlag == BEFLAG_MOVE && (mUnitAttr & UATTR_MOVE)) {
+            ret = true;
+        } else {
+            ret = false;
+        }
+    }
+    return ret;
+}
+
+const MtDTI& uDynamicSbc::getDTI() const {
+    return uDynamicSbc::DTI;
+}
+
+uModel* uDynamicSbc::getOwner() {
+    return mpOwner;
+}
+
+MtVector3 uDynamicSbc::getTriangleNormal(u32 PartsIndex, u32 BvhIndex, u32 TriIndex) const {
+    return getTriangle(PartsIndex, BvhIndex, TriIndex).getNormal();
+}
+
+inline void* uDynamicSbc::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uDynamicSbc::DTI.::MtDTI::getID());
+}
+
+inline uDynamicSbc::uDynamicSbc() {
+    mpSkinX = nullptr;
+    mpPartsInfo = nullptr;
+    mPartsNum = 0;
+    mpOwner = nullptr;
+    mpStaticData = nullptr;
+    mpSkinningBuffer = nullptr;
+    mBoundingAABB.setEmpty();
+    for (u32 i = 0; i < 3; i++) {
+        mCpuSkinningInfo[i].StartVertexIdx = 0;
+        mCpuSkinningInfo[i].EndVertexIdx = 0;
+    }
+    mpRegisterInfo = nullptr;
+    memset(mFlgPartsActive, true, sizeof(mFlgPartsActive));
+    mFlgSetup = false;
+    mFlgMultiThread = true;
 }
 
 inline uDynamicSbc::cBvhJobInfo::~cBvhJobInfo() {

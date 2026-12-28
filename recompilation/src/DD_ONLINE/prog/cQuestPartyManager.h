@@ -146,6 +146,10 @@ inline cQuestPartyManager::cLeaderScheduleInfo::cLeaderScheduleInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cQuestPartyManager::getLeaderQuestArrayNum() const {
+    return mLeaderQuestArray.length();
+}
+
 inline cQuestPartyManager::cLeaderScheduleInfo* cQuestPartyManager::getLeadersQuestSchedule(nQuest::SCHEDULE_ID scheduleId) {
     const u32 questNum = mLeaderQuestArray.length();
     for (u32 i = 0; i < questNum; i++) {
@@ -159,6 +163,18 @@ inline cQuestPartyManager::cLeaderScheduleInfo* cQuestPartyManager::getLeadersQu
         return pInfo;
     }
     return nullptr;
+}
+
+inline cQuestPartyManager::cLeaderScheduleInfo::cLeaderScheduleInfo(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId) : nQuest::cScheduleInfo(questId, scheduleId), mHasOrdered(false) {
+}
+
+inline MtAllocator* cQuestPartyManager::cLeaderScheduleInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void cQuestPartyManager::cLeaderScheduleInfo::order() {
+    mHasOrdered = true;
 }
 
 inline MtAllocator* cQuestPartyManager::getAllocator() {

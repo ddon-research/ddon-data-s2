@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::NotifyDeviceSettingModifyAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::NotifyDeviceSettingModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::NotifyDeviceSettingModifyReqCtx::getDTI() const {
-    return nCaplink::NotifyDeviceSettingModifyReqCtx::DTI;
+nCaplink::NotifyDeviceSettingModifyReqCtx::MyDTI nCaplink::NotifyDeviceSettingModifyReqCtx::DTI("NotifyDeviceSettingModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::NotifyDeviceSettingModifyReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::NotifyDeviceSettingModifyReqCtx;
 }
 
 void* nCaplink::NotifyDeviceSettingModifyReqCtx::operator new(size_t sz, u32 align) {
@@ -107,14 +107,6 @@ void nCaplink::NotifyDeviceSettingModifyReqCtx::request() {
     }
 }
 
-inline nCaplink::NotifyDeviceSettingModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::NotifyDeviceSettingModifyReqCtx::MyDTI nCaplink::NotifyDeviceSettingModifyReqCtx::DTI("NotifyDeviceSettingModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::NotifyDeviceSettingModifyReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::NotifyDeviceSettingModifyReqCtx;
-}
-
 void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -152,5 +144,13 @@ void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::NotifyDeviceSettingModifyReqCtx::getDTI() const {
+    return nCaplink::NotifyDeviceSettingModifyReqCtx::DTI;
+}
+
+void nCaplink::NotifyDeviceSettingModifyAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

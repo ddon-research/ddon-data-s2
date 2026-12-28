@@ -9,6 +9,7 @@ struct MtFloat4A;
 class MtVector3;
 class MtVector4;
 namespace nPhysics { namespace Constraint { class BallJoint; } }
+namespace nPhysics { namespace Constraint { class Muscle; } }
 namespace nPhysics { namespace Math { class Quaternion; } }
 namespace nPhysics { namespace Math { class Vector3; } }
 namespace nPhysics { class SHAPE; }
@@ -28,6 +29,7 @@ namespace nPhysics {
         class Vector4
         {
             friend class nPhysics::Constraint::BallJoint;
+            friend class nPhysics::Constraint::Muscle;
             friend class nPhysics::SHAPE;
         public:
             Vector4();

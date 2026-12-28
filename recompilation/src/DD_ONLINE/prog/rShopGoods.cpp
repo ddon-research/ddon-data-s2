@@ -18,12 +18,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShopGoods::getDTI() const {
-    return cShopGoods::DTI;
+inline cShopGoods::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShopGoods::MyDTI cShopGoods::DTI("cShopGoods", &::MtObject::DTI, 96ul, 0u, 0u);
+
+inline cShopGoods::rDate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShopGoods::rDate::MyDTI cShopGoods::rDate::DTI("cShopGoods::rDate", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rShopGoods::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rShopGoods::MyDTI rShopGoods::DTI("rShopGoods", &::rTable::DTI, 176ul, 0u, 0u);
+
+MtObject* cShopGoods::MyDTI::newInstance() const {
+    return new (16u) cShopGoods;
 }
 
 void* cShopGoods::operator new(size_t sz, u32 align) {
     return cShopGoods::getAllocator()->memAlloc(sz, align, cShopGoods::DTI.getID());
+}
+
+MtObject* cShopGoods::rDate::MyDTI::newInstance() const {
+    return new (16u) cShopGoods::rDate;
 }
 
 void cShopGoods::createProperty(MtPropertyList& s) {
@@ -41,24 +57,6 @@ void cShopGoods::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "在庫補充条件", &mReplenishType, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "ゲーム内日数", &mInGameDays, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "現実の日付", static_cast<MtObject*>(&mRealDate), 0u, 0u);
-}
-
-inline cShopGoods::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShopGoods::MyDTI cShopGoods::DTI("cShopGoods", &::MtObject::DTI, 96ul, 0u, 0u);
-
-MtObject* cShopGoods::MyDTI::newInstance() const {
-    return new (16u) cShopGoods;
-}
-
-const MtDTI& cShopGoods::rDate::getDTI() const {
-    return cShopGoods::rDate::DTI;
-}
-
-void cShopGoods::rDate::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "年", &mYear, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "月", &mMonth, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "日", &mDay, 0u, 0u);
 }
 
 bool cShopGoods::rDate::load(MtDataReader& in) {
@@ -101,57 +99,10 @@ bool cShopGoods::rDate::save(MtDataWriter& out) {
     }
 }
 
-inline cShopGoods::rDate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShopGoods::rDate::MyDTI cShopGoods::rDate::DTI("cShopGoods::rDate", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cShopGoods::rDate::MyDTI::newInstance() const {
-    return new (16u) cShopGoods::rDate;
-}
-
-const MtDTI& rShopGoods::getDTI() const {
-    return rShopGoods::DTI;
-}
-
-const MtDTI& rShopGoods::getDataDTI() {
-    return cShopGoods::DTI;
-}
-
-MT_CTSTR rShopGoods::getExt() const {
-    return "spg_tbl";
-}
-
-u16 rShopGoods::getDataVersion() {
-    return 259;
-}
-
-bool rShopGoods::load(MtStream& in) {
-    MtDataReader r(in, 4096u);
-    return loadData(r);
-}
-
-bool rShopGoods::loadData(MtDataReader& in) {
-    bool ret = false;
-    u32 magic = in.readU32();
-    u32 version = in.readU16();
-    if (magic == mMagic && version == cShopGoods::DATA_VERSION) {
-        u32 dmy = in.readU16();
-        u32 Num = in.readU32();
-        for (u32 i = 0; i < Num; ++i) {
-            cShopGoods* pObj = new (16u) cShopGoods;
-            if (pObj != nullptr) {
-                loadData(in, pObj);
-                mArray.add(pObj);
-            }
-        }
-        ret = true;
-    }
-    return ret;
-}
-
-bool rShopGoods::save(MtStream& out) {
-    MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
-    return saveData(w);
+void cShopGoods::rDate::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "年", &mYear, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "月", &mMonth, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "日", &mDay, 0u, 0u);
 }
 
 bool rShopGoods::loadData(MtDataReader& in, cShopGoods* pData) {
@@ -202,11 +153,60 @@ bool rShopGoods::saveData(MtDataWriter& out, cShopGoods* pData) {
     return true;
 }
 
-inline rShopGoods::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rShopGoods::MyDTI rShopGoods::DTI("rShopGoods", &::rTable::DTI, 176ul, 0u, 0u);
-
 MtObject* rShopGoods::MyDTI::newInstance() const {
     return new (16u) rShopGoods;
+}
+
+const MtDTI& cShopGoods::rDate::getDTI() const {
+    return cShopGoods::rDate::DTI;
+}
+
+const MtDTI& cShopGoods::getDTI() const {
+    return cShopGoods::DTI;
+}
+
+const MtDTI& rShopGoods::getDTI() const {
+    return rShopGoods::DTI;
+}
+
+MT_CTSTR rShopGoods::getExt() const {
+    return "spg_tbl";
+}
+
+bool rShopGoods::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    return loadData(r);
+}
+
+bool rShopGoods::save(MtStream& out) {
+    MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
+    return saveData(w);
+}
+
+const MtDTI& rShopGoods::getDataDTI() {
+    return cShopGoods::DTI;
+}
+
+u16 rShopGoods::getDataVersion() {
+    return 259;
+}
+
+bool rShopGoods::loadData(MtDataReader& in) {
+    bool ret = false;
+    u32 magic = in.readU32();
+    u32 version = in.readU16();
+    if (magic == mMagic && version == cShopGoods::DATA_VERSION) {
+        u32 dmy = in.readU16();
+        u32 Num = in.readU32();
+        for (u32 i = 0; i < Num; ++i) {
+            cShopGoods* pObj = new (16u) cShopGoods;
+            if (pObj != nullptr) {
+                loadData(in, pObj);
+                mArray.add(pObj);
+            }
+        }
+        ret = true;
+    }
+    return ret;
 }
 

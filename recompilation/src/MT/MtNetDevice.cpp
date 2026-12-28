@@ -15,9 +15,100 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) s32 MtNetBase64::encode(const void* pIn, u32 cIn, void* pOut, u32 cOut) {
-    DDON_STUB("MtNetBase64::encode")
-    return {};
+inline MtNetServiceError::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtNetServiceError::MyDTI MtNetServiceError::DTI("MtNetServiceError", &::MtNetObject::DTI, 360ul, 0u, 0u);
+
+MtNetServiceError* MtNetServiceError::mpInstance;
+
+MtNetTime::~MtNetTime() {
+}
+
+void MtNetTime::updateTime() {
+    mCS.lock();
+    SceKernelTimespec tp;
+    sceKernelClockGettime(4, &tp);
+    time_t now_time = tp.tv_sec * 1000 + tp.tv_nsec / u64(1000000);
+    time_t diff_time = now_time - mBaseMsecs;
+    if (diff_time > 0) {
+        mTotalTime += diff_time;
+    }
+    mBaseMsecs = now_time;
+    mCS.unlock();
+}
+
+MtNetTime::Total MtNetTime::getTotalTime() const {
+    return mTotalTime;
+}
+
+MtNetRandom::~MtNetRandom() {
+    DDON_STUB("MtNetRandom::~MtNetRandom")
+    /* stub */
+}
+
+u16 MtNetByteOrder::netToHost16(u16 net_u16) {
+    return __builtin_bswap16(static_cast<unsigned short>(net_u16));
+}
+
+u16 MtNetByteOrder::hostToNet16(u16 host_u16) {
+    return __builtin_bswap16(static_cast<unsigned short>(host_u16));
+}
+
+u32 MtNetByteOrder::netToHost32(u32 net_u32) {
+    return ((((net_u32 & 255u) * 0x1000000u) | (((net_u32 >> 8) & 255u) * 0x10000u)) | (((net_u32 >> 16) & 255u) * 256u)) | ((net_u32 >> 24) & 255u);
+}
+
+u32 MtNetByteOrder::hostToNet32(u32 host_u32) {
+    return ((((host_u32 & 255u) * 0x1000000u) | (((host_u32 >> 8) & 255u) * 0x10000u)) | (((host_u32 >> 16) & 255u) * 256u)) | ((host_u32 >> 24) & 255u);
+}
+
+u64 MtNetByteOrder::netToHost64(u64 net_u64) {
+    return ((((((((net_u64 & 255ul) * 0x100000000000000ul) | (((net_u64 >> 8) & 255ul) * 0x1000000000000ul)) | (((net_u64 >> 16) & 255ul) * 0x10000000000ul)) | (((net_u64 >> 24) & 255ul) * 0x100000000ul)) | (((net_u64 >> 32) & 255ul) * 0x1000000ul)) | (((net_u64 >> 40) & 255ul) * 0x10000ul)) | (((net_u64 >> 48) & 255ul) * 256ul)) | ((net_u64 >> 56) & 255ul);
+}
+
+u64 MtNetByteOrder::hostToNet64(u64 host_u64) {
+    return ((((((((host_u64 & 255ul) * 0x100000000000000ul) | (((host_u64 >> 8) & 255ul) * 0x1000000000000ul)) | (((host_u64 >> 16) & 255ul) * 0x10000000000ul)) | (((host_u64 >> 24) & 255ul) * 0x100000000ul)) | (((host_u64 >> 32) & 255ul) * 0x1000000ul)) | (((host_u64 >> 40) & 255ul) * 0x10000ul)) | (((host_u64 >> 48) & 255ul) * 256ul)) | ((host_u64 >> 56) & 255ul);
+}
+
+MtNetLog::~MtNetLog() {
+}
+
+void MtNetLog::setLevel(s32 level) {
+    mLevel = level;
+}
+
+s32 MtNetLog::getLevel() {
+    return mLevel;
+}
+
+s32 MtNetBase64::encode(const void* pIn, u32 cIn, void* pOut, u32 cOut) {
+    static const u8 base64trans[65] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    if (pIn == nullptr || cIn == 0) {
+        return -1;
+    }
+    u8* pIn8 = static_cast<u8*>(const_cast<void*>(pIn));
+    u8* pOut8 = static_cast<u8*>(pOut);
+    u32 ri = 0;
+    u32 wi = 0;
+    do {
+        u8 tmpIn[3];
+        u8 tmpOut[4];
+        for (u32 i = 0; i < 3; i++) {
+            tmpIn[i] = ri + i < cIn ? pIn8[ri + i] : 0;
+        }
+        tmpOut[0] = base64trans[tmpIn[0] >> 2];
+        tmpOut[1] = base64trans[((tmpIn[0] & 0x3) << 4) | (tmpIn[1] >> 4)];
+        tmpOut[2] = ri + 1 < cIn ? base64trans[((tmpIn[1] & 0xf) << 2) | (tmpIn[2] >> 6)] : '=';
+        tmpOut[3] = ri + 2 < cIn ? base64trans[tmpIn[2] & 0x3f] : '=';
+        for (u32 i = 0; i < 4; i++) {
+            if (pOut != nullptr && wi + i < cOut) {
+                pOut8[wi + i] = tmpOut[i];
+            }
+        }
+        ri += 3;
+        wi += 4;
+    } while (ri < cIn);
+    return wi;
 }
 
 s32 MtNetBase64Url::encode(const void* pIn, u32 cIn, void* pOut, u32 cOut) {
@@ -126,48 +217,8 @@ s32 MtNetBase64Url::decode(const void* pIn, u32 cIn, void* pOut, u32 cOut) {
     return size;
 }
 
-u16 MtNetByteOrder::netToHost16(u16 net_u16) {
-    return __builtin_bswap16(static_cast<unsigned short>(net_u16));
-}
-
-u16 MtNetByteOrder::hostToNet16(u16 host_u16) {
-    return __builtin_bswap16(static_cast<unsigned short>(host_u16));
-}
-
-u32 MtNetByteOrder::netToHost32(u32 net_u32) {
-    return ((((net_u32 & 255u) * 0x1000000u) | (((net_u32 >> 8) & 255u) * 0x10000u)) | (((net_u32 >> 16) & 255u) * 256u)) | ((net_u32 >> 24) & 255u);
-}
-
-u32 MtNetByteOrder::hostToNet32(u32 host_u32) {
-    return ((((host_u32 & 255u) * 0x1000000u) | (((host_u32 >> 8) & 255u) * 0x10000u)) | (((host_u32 >> 16) & 255u) * 256u)) | ((host_u32 >> 24) & 255u);
-}
-
-u64 MtNetByteOrder::netToHost64(u64 net_u64) {
-    return ((((((((net_u64 & 255ul) * 0x100000000000000ul) | (((net_u64 >> 8) & 255ul) * 0x1000000000000ul)) | (((net_u64 >> 16) & 255ul) * 0x10000000000ul)) | (((net_u64 >> 24) & 255ul) * 0x100000000ul)) | (((net_u64 >> 32) & 255ul) * 0x1000000ul)) | (((net_u64 >> 40) & 255ul) * 0x10000ul)) | (((net_u64 >> 48) & 255ul) * 256ul)) | ((net_u64 >> 56) & 255ul);
-}
-
-u64 MtNetByteOrder::hostToNet64(u64 host_u64) {
-    return ((((((((host_u64 & 255ul) * 0x100000000000000ul) | (((host_u64 >> 8) & 255ul) * 0x1000000000000ul)) | (((host_u64 >> 16) & 255ul) * 0x10000000000ul)) | (((host_u64 >> 24) & 255ul) * 0x100000000ul)) | (((host_u64 >> 32) & 255ul) * 0x1000000ul)) | (((host_u64 >> 40) & 255ul) * 0x10000ul)) | (((host_u64 >> 48) & 255ul) * 256ul)) | ((host_u64 >> 56) & 255ul);
-}
-
-void MtNetLog::setLevel(s32 level) {
-    mLevel = level;
-}
-
-s32 MtNetLog::getLevel() {
-    return mLevel;
-}
-
-MtNetLog::~MtNetLog() {
-}
-
-MtNetRandom::~MtNetRandom() {
-    DDON_STUB("MtNetRandom::~MtNetRandom")
-    /* stub */
-}
-
-const MtDTI& MtNetServiceError::getDTI() const {
-    return MtNetServiceError::DTI;
+MtObject* MtNetServiceError::MyDTI::newInstance() const {
+    return new (16u) MtNetServiceError;
 }
 
 void* MtNetServiceError::operator new(size_t sz, u32 align) {
@@ -303,34 +354,8 @@ void MtNetServiceError::removeTarget(const void* obj) {
     }
 }
 
-inline MtNetServiceError::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtNetServiceError::MyDTI MtNetServiceError::DTI("MtNetServiceError", &::MtNetObject::DTI, 360ul, 0u, 0u);
-
-MtNetServiceError* MtNetServiceError::mpInstance;
-
-MtObject* MtNetServiceError::MyDTI::newInstance() const {
-    return new (16u) MtNetServiceError;
-}
-
-void MtNetTime::updateTime() {
-    mCS.lock();
-    SceKernelTimespec tp;
-    sceKernelClockGettime(4, &tp);
-    time_t now_time = tp.tv_sec * 1000 + tp.tv_nsec / u64(1000000);
-    time_t diff_time = now_time - mBaseMsecs;
-    if (diff_time > 0) {
-        mTotalTime += diff_time;
-    }
-    mBaseMsecs = now_time;
-    mCS.unlock();
-}
-
-MtNetTime::Total MtNetTime::getTotalTime() const {
-    return mTotalTime;
-}
-
-MtNetTime::~MtNetTime() {
+const MtDTI& MtNetServiceError::getDTI() const {
+    return MtNetServiceError::DTI;
 }
 
 inline void MtNetServiceError::clearInternalError() {

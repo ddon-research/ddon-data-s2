@@ -123,9 +123,76 @@ inline void* cFurnitureMenuFlow::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cFurniture.h"
+#include "uGUIMyRoom.h"
+
+inline void cFurnitureMenuFlow::moveStateMyRoomLoad(uGUIMyRoom& guiMyRoom, cFurniture& furniture) {
+    if (!guiMyRoom.isAttachedResource()) {
+        return;
+    }
+    guiMyRoom.setPawnInfo(mPawnName, mPawnJobId, mPawnJobLevel, mPawnCraftLevel);
+    guiMyRoom.setListItems(mFurnitureGroupListItems);
+    guiMyRoom.setInputEventHandler(this);
+    guiMyRoom.show();
+    mStateId = STATE_ID_MYROOM_INPUT;
+}
+
+inline void cFurnitureMenuFlow::moveStateMyRoomPopupCancel(uGUIMyRoomPopup& guiMyRoomPopup, uGUIMyRoom& guiMyRoom, cFurniture& furniture) {
+    furniture.resetFurniture();
+    returnToMyRoomInput(guiMyRoom);
+}
+
+inline void cFurnitureMenuFlow::moveStateMyRoomPopupDecide(uGUIMyRoomPopup& guiMyRoomPopup, uGUIMyRoom& guiMyRoom, cFurniture& furniture) {
+    if (furniture.sendFurniture()) {
+        mStateId = STATE_ID_MYROOM_POPUP_WAIT;
+    } else {
+        returnToMyRoomInput(guiMyRoom);
+    }
+}
+
+inline void cFurnitureMenuFlow::moveStateMyRoomPopupInput(uGUIMyRoomPopup& guiMyRoomPopup, uGUIMyRoom& guiMyRoom, cFurniture& furniture) {
+    const u32 item_id = mItemId;
+    const u32 item_id_request = mItemIdRequest;
+    if (item_id == 0xffffffff || item_id_request == 0xffffffff) {
+        return;
+    }
+    bool is_changed = false;
+    if (item_id == item_id_request) {
+        is_changed = true;
+    } else if (item_id_request != 0) {
+        is_changed = furniture.changeFurniture(item_id_request, true);
+    } else {
+        is_changed = furniture.changeFurniture(item_id, false);
+    }
+    if (is_changed) {
+        mItemId = item_id_request;
+        mItemIdRequest = 0xffffffff;
+    }
+}
+
+inline void cFurnitureMenuFlow::moveStateMyRoomPopupWait(uGUIMyRoomPopup& guiMyRoomPopup, uGUIMyRoom& guiMyRoom, cFurniture& furniture) {
+    if (furniture.mRno0 != cFurniture::R0_MAIN) {
+        return;
+    }
+    if (furniture.getResult() == cFurniture::RESULT_LAYOUT_NG) {
+        furniture.resetFurniture();
+    }
+    returnToMyRoomInput(guiMyRoom);
+}
 
 inline void* cFurnitureMenuFlow::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cFurnitureMenuFlow::DTI)->memAlloc(sz, align, ::cFurnitureMenuFlow::DTI.::MtDTI::getID());
+}
+
+inline void cFurnitureMenuFlow::returnToMyRoomInput(uGUIMyRoom& guiMyRoom) {
+    if (mGUIMyRoomPopup != nullptr) {
+        mGUIMyRoomPopup->kill();
+        mGUIMyRoomPopup = nullptr;
+    }
+    mFurnitureListItems.release();
+    guiMyRoom.pauseInput(false);
+    mItemId = mItemIdRequest = 0xffffffff;
+    mStateId = STATE_ID_MYROOM_INPUT;
 }
 
 inline void cFurnitureMenuFlow::operator delete(void* p_addr) {

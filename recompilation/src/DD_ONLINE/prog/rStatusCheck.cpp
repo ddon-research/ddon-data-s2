@@ -16,8 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStatusCheck::getDTI() const {
-    return cStatusCheck::DTI;
+inline cStatusCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStatusCheck::MyDTI cStatusCheck::DTI("cStatusCheck", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rStatusCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStatusCheck::MyDTI rStatusCheck::DTI("rStatusCheck", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cStatusCheck::MyDTI::newInstance() const {
+    return new (16u) cStatusCheck;
 }
 
 void cStatusCheck::createProperty(MtPropertyList& s) {
@@ -30,18 +38,6 @@ void cStatusCheck::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mResultOver", &mResultOver, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mResultAdd", &mResultAdd, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mResult", &mResult, 0u, 0u);
-}
-
-inline cStatusCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStatusCheck::MyDTI cStatusCheck::DTI("cStatusCheck", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* cStatusCheck::MyDTI::newInstance() const {
-    return new (16u) cStatusCheck;
-}
-
-const MtDTI& rStatusCheck::getDTI() const {
-    return rStatusCheck::DTI;
 }
 
 bool rStatusCheck::loadData(MtDataReader& in, cStatusCheck* pData) {
@@ -57,20 +53,24 @@ bool rStatusCheck::loadData(MtDataReader& in, cStatusCheck* pData) {
     return true;
 }
 
+MtObject* rStatusCheck::MyDTI::newInstance() const {
+    return new (16u) rStatusCheck;
+}
+
+const MtDTI& cStatusCheck::getDTI() const {
+    return cStatusCheck::DTI;
+}
+
+const MtDTI& rStatusCheck::getDTI() const {
+    return rStatusCheck::DTI;
+}
+
 MT_CTSTR rStatusCheck::getExt() const {
     return "sck";
 }
 
 u32 rStatusCheck::getDataVersion() const {
     return 4;
-}
-
-inline rStatusCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStatusCheck::MyDTI rStatusCheck::DTI("rStatusCheck", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rStatusCheck::MyDTI::newInstance() const {
-    return new (16u) rStatusCheck;
 }
 
 template cStatusCheck* rTbl2<cStatusCheck>::getData(unsigned int);

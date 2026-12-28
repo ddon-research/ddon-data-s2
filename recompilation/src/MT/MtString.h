@@ -14,8 +14,10 @@ class CDataCycleContentsRankingRecord;
 class HttpClient;
 class MtAllocator;
 class MtMap;
+class cAIConditionTree;
 class cAISvUserProcess;
 class cAIUserProcessContainer;
+class cAIUserProcessReference;
 class cArea;
 class cGUIExtNetMgr;
 class cGUIUtility;
@@ -193,8 +195,10 @@ class MtString
     friend class CDataCycleContentsRankingRecord;
     friend class HttpClient;
     friend class MtMap;
+    friend class cAIConditionTree;
     friend class cAISvUserProcess;
     friend class cAIUserProcessContainer;
+    friend class cAIUserProcessReference;
     friend class cArea;
     friend class cGUIExtNetMgr;
     friend class cGUIUtility;
@@ -519,6 +523,17 @@ inline MtStringEx<_size>::MtStringEx(MT_CTSTR str) {
 }
 
 template <int _size>
+inline MtStringEx<_size>::MtStringEx(const MtString& str) {
+    // unproven
+    copy(str);
+}
+
+template <int _size>
+inline bool MtStringEx<_size>::operator==(MT_CTSTR str) const {
+    return compare(str) == 0;
+}
+
+template <int _size>
 inline MtStringEx<_size>::operator const char *() const {
     return ptr();
 }
@@ -529,7 +544,7 @@ inline s32 MtStringEx<_size>::compare(MT_CTSTR str) const {
         return 0;
     }
     if (str != nullptr) {
-        return strcmp(ptr(), str);
+        return __builtin_strcmp(ptr(), str);
     }
     return mLength;
 }
@@ -558,6 +573,11 @@ inline void MtStringEx<_size>::operator+=(MT_CTSTR str) {
     concat(str);
 }
 
+template <int _size>
+inline void MtStringEx<_size>::operator+=(MtString str) {
+    concat(static_cast<MT_CTSTR>(str));
+}
+
 template <int _s1>
 MtString::MtString(const MtStringEx<_s1>& str) {
     create(str.ptr());
@@ -578,6 +598,10 @@ inline MtString::MtString(const MtString& str) {
 
 inline s32 MtString::compare(MT_CTSTR a, MT_CTSTR b) {
     return strcmp(a, b);
+}
+
+inline s32 MtString::compare(MT_CTSTR a, MT_CTSTR b, u32 n) {
+    return strncmp(a, b, n);
 }
 
 inline s32 MtString::compare(MT_CTSTR str) const {
@@ -679,8 +703,25 @@ inline MtString::operator const char *() const {
     return ptr();
 }
 
+inline bool MtString::operator!=(MT_CTSTR str) const {
+    return compare(str) != 0;
+}
+
 inline bool MtString::operator!=(const MtString& str) const {
     return compare(str) != 0;
+}
+
+inline MtString MtString::operator+(MT_CTSTR str) {
+    MtString t(*this);
+    t.concat(str);
+    return t;
+}
+
+inline MtString MtString::operator+(const MtString& str) {
+    // unproven
+    MtString result(*this);
+    result += str;
+    return result;
 }
 
 inline void MtString::operator+=(MT_CHAR c) {
@@ -695,6 +736,11 @@ inline void MtString::operator+=(const MtString& str) {
     concat(str);
 }
 
+inline bool MtString::operator<(const MtString& str) const {
+    // unproven
+    return compare(str) < 0;
+}
+
 inline const MtString& MtString::operator=(MT_CTSTR str) {
     if (ptr() != str) {
         release();
@@ -705,6 +751,10 @@ inline const MtString& MtString::operator=(MT_CTSTR str) {
 
 inline bool MtString::operator==(MT_CTSTR str) const {
     return strcmp(ptr(), str) == 0;
+}
+
+inline bool MtString::operator==(const MtString& str) const {
+    return compare(str) == 0;
 }
 
 inline void MtString::release() {

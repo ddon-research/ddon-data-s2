@@ -54,8 +54,12 @@ static const u32 MENU_TITLE_MSG_IDS[3] = {
     2,
 };
 
-const MtDTI& uGUIPawnReviewEdit::getDTI() const {
-    return uGUIPawnReviewEdit::DTI;
+MtObject* uGUIPawnReviewEdit::RadioButton::MyDTI::newInstance() const {
+    return new (16u) uGUIPawnReviewEdit::RadioButton;
+}
+
+MtObject* uGUIPawnReviewEdit::MyDTI::newInstance() const {
+    return new (16u) uGUIPawnReviewEdit;
 }
 
 uGUIPawnReviewEdit::uGUIPawnReviewEdit() : uGUIBase(1u, false), mPawnFeedback(0u, 3u, 0u), mpGUIRes(nullptr), mIsStarSelecterFocus(false), mIsPushedArrowL(false), mIsPushedArrowR(false) {
@@ -81,111 +85,46 @@ bool uGUIPawnReviewEdit::loadResource() {
     return loadGMDarc(getArcTag(0u), "RES_ID_PAWNREVIEWEDIT_RES_GMD", 0u);
 }
 
-__attribute__((weak)) void uGUIPawnReviewEdit::setup() {
-    DDON_STUB("uGUIPawnReviewEdit::setup")
-    /* stub */
-}
-
-void uGUIPawnReviewEdit::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes == nullptr) {
+void uGUIPawnReviewEdit::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
         return;
     }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
-void uGUIPawnReviewEdit::move() {
-    this->uGUIBase::move();
-}
-
-s32 uGUIPawnReviewEdit::getSMenuCursorY() {
-    if (mControlMgr.getCurrentPos(0u) == 6) {
-        return static_cast<s32>(static_cast<unsigned long>(mControlMgr.getCurrentPos(2u) != 0) | 2);
-    } else {
-        return 3;
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(sGUIExt::PRIOGRP_HIGH), true);
+    setPlay(true);
+    setFlowAndInit(4, false);
+    getCastInstance(mData.mpINST_Null, 5);
+    setInstNull(mData.mpINST_Null, true);
+    getCastInstance(mData.mpINST_Null_all, 6);
+    cGUIUtility::setVisible(mData.mpINST_Null_all, false);
+    getCastInstance(mData.mpINST_Null_edit, 23);
+    getCastObject(mData.mpOBJ_msg_header_m_header, 26, 2);
+    getCastInstance(mData.mpINST_fix_starvote, 59);
+    getCastObject(mData.mpOBJ_fix_starvote_f_arrow_l, 59, 21);
+    getCastObject(mData.mpOBJ_fix_starvote_f_arrow_r, 59, 27);
+    getCastObject(mData.mpOBJ_fix_starvote_center_center, 59, 11);
+    getCastObject(mData.mpOBJ_fix_starvote_mouseover00, 59, 31);
+    getCastObject(mData.mpOBJ_fix_starvote_mouseover01, 59, 32);
+    getCastObject(mData.mpOBJ_fix_starvote_Null_pointer, 59, 33);
+    getCastObject(mData.mpOBJ_fix_starvote_Null_move_l, 59, 29);
+    getCastObject(mData.mpOBJ_fix_starvote_Null_move_r, 59, 30);
+    getCastInstance(mData.mpINST_fix_star03, 29);
+    for (u32 i = 0; i < 5; ++i) {
+        getCastObject(mData.mpOBJ_fix_star_f_stars[i], 29, i == 0 ? 2 : i + 3);
+        getCastObject(mData.mpOBJ_fix_star_mouseovers[i], 29, i + 11);
     }
-}
-
-void uGUIPawnReviewEdit::setPawnFeedback(nNet::FEEDBACK_TYPE feedbackType, const nNet::stFeedbackData& feedbackData) {
-    mPawnFeedback.m_ucType = static_cast<u8>(feedbackType);
-    if (feedbackData.mIsValid) {
-        mPawnFeedback.m_ucValue = feedbackData.mRank;
-        mPawnFeedback.m_ucCommentNo = feedbackData.mComment;
-    } else {
-        mPawnFeedback.m_ucValue = 3;
-        mPawnFeedback.m_ucCommentNo = 0;
+    for (u32 i = 0; i < 5; ++i) {
+        mRadioButtons[i].setup(this, RadioButtonInstanceIds[i], RadioButtonMessageInstanceIds[i]);
     }
-}
-
-__attribute__((weak)) void uGUIPawnReviewEdit::updateInit() {
-    DDON_STUB("uGUIPawnReviewEdit::updateInit")
-    /* stub */
-}
-
-void uGUIPawnReviewEdit::updateWait() {
-    updateFocus();
-    starSelectorUpdate();
-    u8 t0 = mPawnFeedback.m_ucCommentNo;
-    mRadioButtons.elems[0].setSelect(0, t0 == 0);
-    mRadioButtons.elems[1].setSelect(0, t0 == 1);
-    mRadioButtons.elems[2].setSelect(0, t0 == 2);
-    mRadioButtons.elems[3].setSelect(0, t0 == 3);
-    mRadioButtons.elems[4].setSelect(0, t0 == 4);
-    if (mRefrenceUIArray.mLength != 0) {
-        for (unsigned int i0_3 = 0;;) {
-            static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i0_3)])->update();
-            if ((i0_3 + 1u) < mRefrenceUIArray.mLength) {
-                i0_3 += 1u;
-            } else {
-                break;
-            }
+    for (u32 i = 0; i < 2; ++i) {
+        cGUIInstAnimation* inst;
+        getCastInstance(inst, 43 + i * 4);
+        if (inst != nullptr) {
+            mButtons[i].setup(this, inst, getGMDMsg(3 + i, 0), -1.0f);
         }
     }
-}
-
-void uGUIPawnReviewEdit::moveInput() {
-    if (!isWindowActive()) {
-        return;
-    }
-    mControlMgr.moveInput();
-}
-
-void uGUIPawnReviewEdit::moveEvent() {
-    if (getInputEvent() != 69) {
-        if (getInputEvent() == 68) {
-            mIsPushedArrowR = true;
-            s32 t0 = mControlMgr.getCurrentPos(0u);
-            if (t0 != 0) {
-                if (static_cast<unsigned int>(t0 - 1) <= 4) {
-                    mPawnFeedback.m_ucCommentNo = static_cast<unsigned char>(t0 + 255);
-                }
-            } else {
-                mPawnFeedback.m_ucValue = static_cast<unsigned char>(mControlMgr.getCurrentPos(1u) + 1);
-            }
-        } else {
-            if (getInputEvent() == 67) {
-                mIsPushedArrowL = true;
-                s32 t0 = mControlMgr.getCurrentPos(0u);
-                if (t0 != 0) {
-                    if (static_cast<unsigned int>(t0 - 1) <= 4) {
-                        mPawnFeedback.m_ucCommentNo = static_cast<unsigned char>(t0 + 255);
-                    }
-                } else {
-                    mPawnFeedback.m_ucValue = static_cast<unsigned char>(mControlMgr.getCurrentPos(1u) + 1);
-                }
-            }
-        }
-    } else {
-        s32 t0 = mControlMgr.getCurrentPos(0u);
-        if (t0 != 0) {
-            if (static_cast<unsigned int>(t0 - 1) <= 4) {
-                mPawnFeedback.m_ucCommentNo = static_cast<unsigned char>(t0 + 255);
-            }
-        } else {
-            mPawnFeedback.m_ucValue = static_cast<unsigned char>(mControlMgr.getCurrentPos(1u) + 1);
-        }
-    }
+    setupControls();
+    setNextFunc(&uGUIPawnReviewEdit::updateInit);
 }
 
 void uGUIPawnReviewEdit::setupControls() {
@@ -231,24 +170,187 @@ void uGUIPawnReviewEdit::setupControls() {
     mControlMgr.setCategoryFocus(CONTROL_CATEGORY_DEFAULT, true);
 }
 
-__attribute__((weak)) void uGUIPawnReviewEdit::updateFocus() {
-    DDON_STUB("uGUIPawnReviewEdit::updateFocus")
-    /* stub */
+void uGUIPawnReviewEdit::updateInit() {
+    if (!sMenu::getInstance()->getMenuPawnManager()->isMove()) {
+        mPawnFeedback.m_ucType = MtRandom::getInstance().randomU32() % 3;
+    }
+    const u8 feedback_type = mPawnFeedback.m_ucType;
+    if (feedback_type <= 2) {
+        setObjectMessage(mData.mpOBJ_msg_header_m_header, getGMDMsg(MENU_TITLE_MSG_IDS[feedback_type], 0), 0, false);
+    }
+    u8 star_num = mPawnFeedback.m_ucValue;
+    if (star_num < 1 || star_num > 5) {
+        star_num = 3;
+    }
+    starSelectorSetStarNum(mPawnFeedback.m_ucValue, false);
+    mControlMgr.setCurrentPos(CONTROL_STAR, star_num - 1);
+    radioButtonSelect(mPawnFeedback.m_ucCommentNo);
+    cGUIUtility::setVisible(mData.mpINST_Null_all, true);
+    updateWait();
+    setNextFunc(&uGUIPawnReviewEdit::updateWait);
 }
 
-u32 uGUIPawnReviewEdit::evCtrlMoveFocus(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
+void uGUIPawnReviewEdit::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
 }
 
-u32 uGUIPawnReviewEdit::evCtrlPushAllowL(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
+void uGUIPawnReviewEdit::move() {
+    this->uGUIBase::move();
 }
 
-u32 uGUIPawnReviewEdit::evCtrlPushAllowR(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
+s32 uGUIPawnReviewEdit::getSMenuCursorY() {
+    if (mControlMgr.getCurrentPos(0u) == 6) {
+        return static_cast<s32>(static_cast<unsigned long>(mControlMgr.getCurrentPos(2u) != 0) | 2);
+    } else {
+        return 3;
+    }
+}
+
+void uGUIPawnReviewEdit::setPawnFeedback(nNet::FEEDBACK_TYPE feedbackType, const nNet::stFeedbackData& feedbackData) {
+    mPawnFeedback.m_ucType = static_cast<u8>(feedbackType);
+    if (feedbackData.mIsValid) {
+        mPawnFeedback.m_ucValue = feedbackData.mRank;
+        mPawnFeedback.m_ucCommentNo = feedbackData.mComment;
+    } else {
+        mPawnFeedback.m_ucValue = 3;
+        mPawnFeedback.m_ucCommentNo = 0;
+    }
+}
+
+void uGUIPawnReviewEdit::starSelectorSetStarNum(u32 starNum, bool isForce) {
+    for (u32 i = 0; i < starNum; i++) {
+        cGUIUtility::setCurrentFrame(mData.mpOBJ_fix_star_f_stars[i], 0.0f, true);
+    }
+    for (u32 i = starNum; i < 5; i++) {
+        cGUIUtility::setCurrentFrame(mData.mpOBJ_fix_star_f_stars[i], 1.0f, true);
+    }
+    for (u32 i = 0; i < 5; i++) {
+        const MT_CTSTR comment = cGUIUtility::GetPawnFeedbackComment(this, mPawnFeedback.m_ucType, starNum, i);
+        mRadioButtons[i].setMessage(comment);
+    }
+}
+
+void uGUIPawnReviewEdit::updateWait() {
+    updateFocus();
+    starSelectorUpdate();
+    u8 t0 = mPawnFeedback.m_ucCommentNo;
+    mRadioButtons.elems[0].setSelect(0, t0 == 0);
+    mRadioButtons.elems[1].setSelect(0, t0 == 1);
+    mRadioButtons.elems[2].setSelect(0, t0 == 2);
+    mRadioButtons.elems[3].setSelect(0, t0 == 3);
+    mRadioButtons.elems[4].setSelect(0, t0 == 4);
+    if (mRefrenceUIArray.mLength != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i0_3)])->update();
+            if ((i0_3 + 1u) < mRefrenceUIArray.mLength) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+void uGUIPawnReviewEdit::updateFocus() {
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    mIsStarSelecterFocus = false;
+    const s32 pos_v = mControlMgr.getCurrentPos(CONTROL_V);
+    switch (pos_v) {
+    case POS_V_STAR:
+        mIsStarSelecterFocus = true;
+        break;
+    case POS_V_BUTTON: {
+        const s32 button_id = mControlMgr.getCurrentPos(CONTROL_BUTTON);
+        mButtons[button_id].setFocus(true);
+        break;
+    }
+    default:
+        if (pos_v >= POS_V_COMMENT_START && pos_v <= POS_V_COMMENT_END) {
+            const s32 comment_no = pos_v - POS_V_COMMENT_START;
+            mRadioButtons[comment_no].setFocus(true);
+        }
+        break;
+    }
+}
+
+void uGUIPawnReviewEdit::starSelectorUpdate() {
+    const u32 star_num = mPawnFeedback.m_ucValue;
+    cGUIInstAnimation* const inst_fix_starvote = mData.mpINST_fix_starvote;
+    const u32 seq_id = mIsStarSelecterFocus ? 4 : 1;
+    cGUIUtility::setSequenceId(inst_fix_starvote, seq_id, false);
+    const f32 null_move_l_frame = mIsPushedArrowL ? 1.0f : 0.0f;
+    cGUIUtility::setCurrentFrame(mData.mpOBJ_fix_starvote_Null_move_l, null_move_l_frame, true);
+    const f32 null_move_r_frame = mIsPushedArrowR ? 1.0f : 0.0f;
+    cGUIUtility::setCurrentFrame(mData.mpOBJ_fix_starvote_Null_move_r, null_move_r_frame, true);
+    f32 button_l_frame = 0.0f;
+    if (star_num == 1) {
+        button_l_frame = 1.0f;
+    }
+    cGUIUtility::setCurrentFrame(mData.mpOBJ_fix_starvote_f_arrow_l, button_l_frame, true);
+    f32 button_r_frame = 0.0f;
+    if (star_num == 5) {
+        button_r_frame = 1.0f;
+    }
+    cGUIUtility::setCurrentFrame(mData.mpOBJ_fix_starvote_f_arrow_r, button_r_frame, true);
+    starSelectorSetStarNum(star_num, false);
+    if (mIsStarSelecterFocus) {
+        const MtVector2 pos_pointer = getObjectScreenPos(mData.mpOBJ_fix_starvote_Null_pointer, getPos());
+        setPointerPosReq(pos_pointer, getBasePointerPriority());
+    }
+    mIsStarSelecterFocus = false;
+    mIsPushedArrowL = false;
+    mIsPushedArrowR = false;
+}
+
+void uGUIPawnReviewEdit::moveInput() {
+    if (!isWindowActive()) {
+        return;
+    }
+    mControlMgr.moveInput();
+}
+
+void uGUIPawnReviewEdit::moveEvent() {
+    if (getInputEvent() != 69) {
+        if (getInputEvent() == 68) {
+            mIsPushedArrowR = true;
+            s32 t0 = mControlMgr.getCurrentPos(0u);
+            if (t0 != 0) {
+                if (static_cast<unsigned int>(t0 - 1) <= 4) {
+                    mPawnFeedback.m_ucCommentNo = static_cast<unsigned char>(t0 + 255);
+                }
+            } else {
+                mPawnFeedback.m_ucValue = static_cast<unsigned char>(mControlMgr.getCurrentPos(1u) + 1);
+            }
+        } else {
+            if (getInputEvent() == 67) {
+                mIsPushedArrowL = true;
+                s32 t0 = mControlMgr.getCurrentPos(0u);
+                if (t0 != 0) {
+                    if (static_cast<unsigned int>(t0 - 1) <= 4) {
+                        mPawnFeedback.m_ucCommentNo = static_cast<unsigned char>(t0 + 255);
+                    }
+                } else {
+                    mPawnFeedback.m_ucValue = static_cast<unsigned char>(mControlMgr.getCurrentPos(1u) + 1);
+                }
+            }
+        }
+    } else {
+        s32 t0 = mControlMgr.getCurrentPos(0u);
+        if (t0 != 0) {
+            if (static_cast<unsigned int>(t0 - 1) <= 4) {
+                mPawnFeedback.m_ucCommentNo = static_cast<unsigned char>(t0 + 255);
+            }
+        } else {
+            mPawnFeedback.m_ucValue = static_cast<unsigned char>(mControlMgr.getCurrentPos(1u) + 1);
+        }
+    }
 }
 
 u32 uGUIPawnReviewEdit::evCtrlDecide(cControl::Message* msg) {
@@ -308,26 +410,27 @@ u32 uGUIPawnReviewEdit::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) void uGUIPawnReviewEdit::starSelectorUpdate() {
-    DDON_STUB("uGUIPawnReviewEdit::starSelectorUpdate")
-    /* stub */
+u32 uGUIPawnReviewEdit::evCtrlMoveFocus(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
 }
 
-__attribute__((weak)) void uGUIPawnReviewEdit::starSelectorSetStarNum(u32 starNum, bool isForce) {
-    DDON_STUB("uGUIPawnReviewEdit::starSelectorSetStarNum")
-    /* stub */
+u32 uGUIPawnReviewEdit::evCtrlPushAllowL(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
 }
 
-MtObject* uGUIPawnReviewEdit::MyDTI::newInstance() const {
-    return new (16u) uGUIPawnReviewEdit;
+u32 uGUIPawnReviewEdit::evCtrlPushAllowR(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+const MtDTI& uGUIPawnReviewEdit::getDTI() const {
+    return uGUIPawnReviewEdit::DTI;
 }
 
 const MtDTI& uGUIPawnReviewEdit::RadioButton::getDTI() const {
     return uGUIPawnReviewEdit::RadioButton::DTI;
-}
-
-MtObject* uGUIPawnReviewEdit::RadioButton::MyDTI::newInstance() const {
-    return new (16u) uGUIPawnReviewEdit::RadioButton;
 }
 
 inline uGUIPawnReviewEdit::RadioButton::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

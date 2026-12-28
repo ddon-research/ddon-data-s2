@@ -9,8 +9,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpThinkBase::getDTI() const {
-    return cpThinkBase::DTI;
+inline cpThinkBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpThinkBase::MyDTI cpThinkBase::DTI("cpThinkBase", &::cpComponent::DTI, 80ul, 0u, 0u);
+
+MtObject* cpThinkBase::MyDTI::newInstance() const {
+    return new (16u) cpThinkBase;
 }
 
 cpThinkBase::cpThinkBase() {
@@ -53,11 +57,7 @@ void cpThinkBase::setTargetPos(const MtVector3&) {
 void cpThinkBase::setTargetUID(u32) {
 }
 
-inline cpThinkBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpThinkBase::MyDTI cpThinkBase::DTI("cpThinkBase", &::cpComponent::DTI, 80ul, 0u, 0u);
-
-MtObject* cpThinkBase::MyDTI::newInstance() const {
-    return new (16u) cpThinkBase;
+const MtDTI& cpThinkBase::getDTI() const {
+    return cpThinkBase::DTI;
 }
 

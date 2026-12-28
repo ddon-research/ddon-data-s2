@@ -91,6 +91,7 @@
 #include "sChat.h"
 #include "sContextManager.h"
 #include "sControlManager.h"
+#include "sEnemyManager.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sItemManager.h"
@@ -150,108 +151,18 @@ static const u32 RoleTank[2] = {
     9,
 };
 
-const MtDTI& cChargeEffectUID::getDTI() const {
-    return cChargeEffectUID::DTI;
-}
+sGame* sGame::mpInstance;
 
-cChargeEffectUID::cChargeEffectUID() {
-    mpRefChargeEffectUID = nullptr;
-    mNum = 0;
-}
-
-cChargeEffectUID::~cChargeEffectUID() {
-    if (mpRefChargeEffectUID != nullptr) {
-        MtMemoryAllocator::getAllocator(cChargeEffectUID::DTI)->memFree(static_cast<void*>(mpRefChargeEffectUID));
-        mpRefChargeEffectUID = nullptr;
-    }
-    mNum = 0;
-}
-
-void cChargeEffectUID::createProperty(MtPropertyList& s) {
-}
-
-MtUI* cChargeEffectUID::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-u32 cChargeEffectUID::getUIDNum() const {
-    if (mpRefChargeEffectUID != nullptr) {
-        return mNum;
-    } else {
-        return 0;
-    }
-}
-
-void cChargeEffectUID::clearRefChargeEffect() {
-    if (mpRefChargeEffectUID != nullptr) {
-        MtMemoryAllocator::getAllocator(cChargeEffectUID::DTI)->memFree(static_cast<void*>(mpRefChargeEffectUID));
-        mpRefChargeEffectUID = nullptr;
-    }
-    mNum = 0;
-}
-
-void cChargeEffectUID::setUIDNum(u32 num) {
-    clearRefChargeEffect();
-    mpRefChargeEffectUID = static_cast<u8*>(getAllocator()->memAlloc(num, 16));
-    if (mpRefChargeEffectUID == nullptr) {
-        return;
-    }
-    mNum = num;
-    for (u32 i = 0; i < getUIDNum(); i++) {
-        setRefChargeEffectUID(0, i);
-    }
-}
-
-void cChargeEffectUID::resetChargeCount() {
-    for (u32 i = 0; i < getUIDNum(); i++) {
-        setRefChargeEffectUID(0, i);
-    }
-}
-
-__attribute__((weak)) bool cChargeEffectUID::isChargeEffect(s32 chargeId) const {
-    DDON_STUB("cChargeEffectUID::isChargeEffect")
-    return {};
-}
-
-__attribute__((weak)) u32 cChargeEffectUID::getChargeEffectParam0(s32 chargeId) const {
-    DDON_STUB("cChargeEffectUID::getChargeEffectParam0")
-    return {};
-}
-
-__attribute__((weak)) u32 cChargeEffectUID::getChargeEffectParam1(s32 chargeId) const {
-    DDON_STUB("cChargeEffectUID::getChargeEffectParam1")
-    return {};
-}
-
-void cChargeEffectUID::setChargeEffectUID(u32 chargeUID, bool flag) {
-    if (mpRefChargeEffectUID != nullptr) {
-        s32 idx = sGame::getInstance()->getChargeEffectUIDIdx(chargeUID);
-        if (idx >= 0) {
-            if (flag) {
-                u8 value = getRefChargeEffectUID(idx);
-                value++;
-                setRefChargeEffectUID(value, idx);
-            } else {
-                u8 value = getRefChargeEffectUID(idx);
-                if (value != 0) {
-                    value--;
-                    setRefChargeEffectUID(value, idx);
-                }
-            }
-        }
-    }
-}
-
-MtObject* cChargeEffectUID::MyDTI::newInstance() const {
-    return new (16u) cChargeEffectUID;
-}
-
-const MtDTI& sGame::getDTI() const {
-    return sGame::DTI;
+MtObject* sGame::MyDTI::newInstance() const {
+    return new (16u) sGame;
 }
 
 void* sGame::operator new(size_t sz, u32 align) {
     return sGame::getAllocator()->memAlloc(sz, align, sGame::DTI.getID());
+}
+
+MtObject* cChargeEffectUID::MyDTI::newInstance() const {
+    return new (16u) cChargeEffectUID;
 }
 
 sGame::sGame() : mStageNo(-1), mStageNoOld(-1), mStartPosNo(-1), mIsReqJumpStageFromLobby(false), mIsReqChangeServer(false), mIsNewGame(false), mIsViaPrologue(false), mIsPlayerEditNow(false), mIsReqSyncAreaJump(false), mpBaseParam(nullptr), mpJobBaseParam(nullptr), mpAblityList(nullptr), mpExpTable(nullptr), mpWepResIndexTbl(nullptr), mpWepResTable(nullptr), mpWepCateResTbl(nullptr), mpPlayPointInfo(nullptr), mIsLobbyIn(false), mpFade(nullptr), mFadeType(FADE_BLACK), mEventTreeHIGH(false), mPartnerPawnId(0), mPartnerPawnPersonality(1), mLikability(0), mPawnPresentItemID(0), mPawnPresentItemNum(0), mCanReviveStock(false), mIsGameOverLobby(false), mpAreaInfo(nullptr), mpAreaInfoJointArea(nullptr), mpAreaInfoStage(nullptr), mpLandInfo(nullptr), mpCommonMsgData(nullptr), mpStageToSpot(nullptr), mIsOpeningMovieLook(false), mLastBaseId(0), mPartyWarpLimit(0), mPartyWarpId(0), mPartyWarpSecOrigin(0) {
@@ -327,9 +238,83 @@ sGame::sGame() : mStageNo(-1), mStageNoOld(-1), mStartPosNo(-1), mIsReqJumpStage
     mpPlayPointInfo = new (16u) cPlayPointInfo();
 }
 
-__attribute__((noinline)) sGame::~sGame() {
-    DDON_STUB("sGame::~sGame")
-    /* stub */
+void sGame::setReqStageNoPrivate(s32 NewValue) {
+    mGuardData.mReqStageNo = NewValue;
+}
+
+void sGame::setReqStartPosNoPrivate(s32 NewValue) {
+    mGuardData.mReqStartPosNo = NewValue;
+}
+
+void sGame::resetChargeFlagAll() {
+    for (u32 i = 0; i < mChargeCourseParam.length(); i++) {
+        setChargeCourse(mChargeCourseParam[i]->mCourseId, false, 0, false, false, 0);
+    }
+    mChargeEffectUID.resetChargeCount();
+}
+
+sGame::~sGame() {
+    if (mpNetRpc != nullptr) {
+        delete mpNetRpc;
+        mpNetRpc = nullptr;
+    }
+    mpInstance = nullptr;
+    mChargeEffectUID.clearRefChargeEffect();
+    if (mpBaseParam != nullptr) {
+        mpBaseParam->release();
+        mpBaseParam = nullptr;
+    }
+    if (mpJobBaseParam != nullptr) {
+        mpJobBaseParam->release();
+        mpJobBaseParam = nullptr;
+    }
+    for (u32 i = 0; i < 10; i++) {
+        if (mpJobLevelUpTbl2[i] != nullptr) {
+            mpJobLevelUpTbl2[i]->release();
+            mpJobLevelUpTbl2[i] = nullptr;
+        }
+    }
+    if (mpAblityList != nullptr) {
+        mpAblityList->release();
+        mpAblityList = nullptr;
+    }
+    if (mpExpTable != nullptr) {
+        mpExpTable->release();
+        mpExpTable = nullptr;
+    }
+    if (mpPlayPointInfo != nullptr) {
+        delete mpPlayPointInfo;
+        mpPlayPointInfo = nullptr;
+    }
+    if (mpAreaInfo != nullptr) {
+        mpAreaInfo->release();
+        mpAreaInfo = nullptr;
+    }
+    if (mpAreaInfoJointArea != nullptr) {
+        mpAreaInfoJointArea->release();
+        mpAreaInfoJointArea = nullptr;
+    }
+    if (mpAreaInfoStage != nullptr) {
+        mpAreaInfoStage->release();
+        mpAreaInfoStage = nullptr;
+    }
+    if (mpLandInfo != nullptr) {
+        mpLandInfo->release();
+        mpLandInfo = nullptr;
+    }
+    if (mpCommonMsgData != nullptr) {
+        delete mpCommonMsgData;
+        mpCommonMsgData = nullptr;
+    }
+    releaseKeepAll();
+}
+
+void cChargeEffectUID::clearRefChargeEffect() {
+    if (mpRefChargeEffectUID != nullptr) {
+        MtMemoryAllocator::getAllocator(cChargeEffectUID::DTI)->memFree(static_cast<void*>(mpRefChargeEffectUID));
+        mpRefChargeEffectUID = nullptr;
+    }
+    mNum = 0;
 }
 
 void sGame::createProperty(MtPropertyList& s) {
@@ -348,13 +333,43 @@ void sGame::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsParty", &mIsParty[0], 32u, 8u);
 }
 
+s32 sGame::getReqStageNoPrivate() const {
+    return mGuardData.mReqStageNo;
+}
+
+s32 sGame::getReqStartPosNoPrivate() const {
+    return mGuardData.mReqStartPosNo;
+}
+
+s32 sGame::getNextStage() {
+    if (sArea::getInstance() != nullptr) {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+            return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getNextStage();
+        } else {
+            return sGame::getInstance()->getReqStageNo();
+        }
+    } else {
+        return -1;
+    }
+}
+
+void cChargeEffectUID::createProperty(MtPropertyList& s) {
+}
+
 MtUI* sGame::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sGame::reset() {
-    DDON_STUB("sGame::reset")
-    /* stub */
+void sGame::reset() {
+    mDisableActionPlayer = false;
+    mStageCtrl.clear();
+    clearPawnValue();
+    mLastBaseId = 0;
+    mStageNo = -1;
+    mStageNoOld = -1;
+    mStartPosNo = -1;
+    mIsReqSyncAreaJump = false;
+    releaseKeepAll();
 }
 
 void sGame::move() {
@@ -416,6 +431,10 @@ void sGame::move() {
     }
 }
 
+bool sGame::isFadeEnd() {
+    return (mpFade == nullptr) || mpFade->isEnd();
+}
+
 void sGame::initDecideCharacter() {
     static_cast<sNetworkExt*>(sNetwork::getInstance())->clearAllEntryBoardInfo();
     static_cast<sNetworkExt*>(sNetwork::getInstance())->clearMyClanInfo();
@@ -445,85 +464,6 @@ void sGame::reflectContextMyPlayer(cCharacterData* pData) {
     sContextManager::getInstance()->setContextCharacter(*pData, *pContext, static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId(), true);
 }
 
-s32 sGame::getPlayerMemberIndex(uHuman* pPl) {
-    if (pPl != nullptr) {
-        return cContextInterface::getMemberIndex(static_cast<const cContextInstHm*>(pPl->getContextInst()));
-    } else {
-        return -1;
-    }
-}
-
-void sGame::createPlayerInstance() {
-    if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
-        createPlayerInstance_Lobby();
-    } else {
-        createPlayerInstance_Party();
-    }
-}
-
-void sGame::createPlayerInstance_Lobby() {
-    s32 memberNum = 0;
-    for (u32 i = 0; i < 100; i++) {
-        cContextInstHm* pInst = sContextManager::getInstance()->getContextPlayerIndex(i, true);
-        if (pInst != nullptr) {
-            memberNum++;
-        }
-    }
-    for (u32 i = 0; i < 100; i++) {
-        cContextInstHm* pContext = sContextManager::getInstance()->getContextPlayerIndex(i, true);
-        if (pContext == nullptr || !pContext->isSync(false)) {
-            continue;
-        }
-        bool isExistInstance = sControlManager::getInstance()->getUnit(pContext) != nullptr;
-        if (cContextInterface::getStageNo(pContext, nullptr) != mStageNo) {
-            if (isExistInstance) {
-                u32 uniqId = cContextInterface::getUniqueId(pContext, nullptr);
-                sControlManager::getInstance()->releaseUnit(sControlManager::getInstance()->getUnitFromUniqueId(uniqId));
-            }
-        } else {
-            if (!isExistInstance) {
-                u32 setType = 0;
-                if (cContextInterface::getHumanType(pContext) == 1) {
-                    setType = 8;
-                }
-                sControlManager::getInstance()->createControl(setType, 0, cContextInterface::getUniqueId(pContext, nullptr), 0, pContext);
-            }
-        }
-    }
-    uControl* pPawnCtrl[8];
-    uControl* pPtPawnCtrl[8];
-    memset(pPawnCtrl, 0, sizeof(pPawnCtrl));
-    memset(pPtPawnCtrl, 0, sizeof(pPtPawnCtrl));
-    for (u32 i = 0; i < sControlManager::getInstance()->getUnitNum(); i++) {
-        uControl* pCtrl = sControlManager::getInstance()->getUnitDirect(i);
-        if (pCtrl != nullptr && pCtrl->isPawn()) {
-            for (u32 j = 0; j < 8; j++) {
-                if (pPawnCtrl[j] == nullptr) {
-                    pPawnCtrl[j] = pCtrl;
-                    break;
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void sGame::createPlayerInstance_Party() {
-    DDON_STUB("sGame::createPlayerInstance_Party")
-    /* stub */
-}
-
-s32 sGame::getNextStage() {
-    if (sArea::getInstance() != nullptr) {
-        if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
-            return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getNextStage();
-        } else {
-            return sGame::getInstance()->getReqStageNo();
-        }
-    } else {
-        return -1;
-    }
-}
-
 void sGame::reqJumpStageFromLobby(s32 stageNo, s32 posNo) {
     mIsReqJumpStageFromLobby = true;
     mGuardData.mReqStageNo = stageNo;
@@ -539,9 +479,33 @@ void sGame::reqJumpStageFromStage(s32 stageNo, s32 posNo) {
     static_cast<sGUIExt*>(sGUI::getInstance())->setLoadingAreaNo(stageNo, posNo, true);
 }
 
-__attribute__((weak)) void sGame::startFortDefense(u32 cycleContentsScheduleId, u32 StartPos) {
-    DDON_STUB("sGame::startFortDefense")
-    /* stub */
+void sGame::startFortDefense(u32 cycleContentsScheduleId, u32 StartPos) {
+    cCycleQuestSubCategoryManager* pMgr = static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->getSubCategoryMgr(nQuest::SCHEDULE_ID(cycleContentsScheduleId));
+    if (pMgr == nullptr) {
+        [this, cycleContentsScheduleId]() {
+            requestNextStage(static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->getMainStageNo(nQuest::SCHEDULE_ID(cycleContentsScheduleId)), 0);
+            setIsReqJumpStageFromLobby(true);
+            static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->reqPlayStart();
+        }();
+    } else {
+        static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->setJumpStartPos(StartPos);
+        switch (pMgr->getSubCategoryType()) {
+        case nQuest::CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_NEST:
+            static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->reqPlayStartDemo();
+            break;
+        case nQuest::CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_NORMAL:
+            static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->reqPlayStartDemoAfterJump();
+            break;
+        case nQuest::CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_BORD:
+            static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->reqPlayStartDemoAfterJump();
+            break;
+        case nQuest::CYCLE_CONTENTS_SUB_CATEGORY_FORT_DEFENSE_SHRINE:
+            static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01))->reqPlayStartDemoAfterJump();
+            break;
+        default:
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void sGame::startRaidBoss(u32 cycleContentsScheduleId, u32 StartPos) {
@@ -554,86 +518,61 @@ void sGame::startEndContents(u32 questId) {
     static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->reqPlayStartDemoAfterJump();
 }
 
-bool sGame::isPlayPrologue() {
-    return sQuestManagerExt::getInstance()->isPlayMainQuest(nQuest::QUEST_ID(1));
+__attribute__((weak)) void sGame::setContextStage() {
+    DDON_STUB("sGame::setContextStage")
+    /* stub */
 }
 
-__attribute__((weak)) uHuman* sGame::createPlayerUnit_Lobby(uControl* pCtrl) {
-    DDON_STUB("sGame::createPlayerUnit_Lobby")
-    return nullptr;
-}
-
-uHuman* sGame::createPlayerUnit(uControl* pCtrl) {
-    uHuman* v3_3;
-    uHuman* v5_0;
-    if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
-        v3_3 = createPlayerUnit_Lobby(pCtrl);
-    } else {
-        if (pCtrl == nullptr) {
-            v5_0 = nullptr;
-            return v5_0;
+void sGame::dispLimitJobPointLog(u32 jp, MT_CTSTR pawn_name) {
+    if (jp >= mLimitJobPoint) {
+        if (pawn_name != nullptr) {
+            sChat::getInstance()->addMessage(
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 0xe4),
+                sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, pawn_name, nullptr,
+                0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
         } else {
-            cContextInstance* v1_8 = pCtrl->getContextInst();
-            if (v1_8 == nullptr) {
-                v5_0 = nullptr;
-                return v5_0;
-            }
-            uDDOModel* v2_2 = sSetManager::getInstance()->createCharacterInstance(pCtrl);
-            if (v2_2 == nullptr) {
-                v5_0 = nullptr;
-                return v5_0;
-            }
-            u32 t0 = cContextInterface::getRawCharacterId(static_cast<const cContextInstHm*>(v1_8));
-            v2_2->setMaster(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId == t0);
-            v3_3 = static_cast<uHuman*>(v2_2);
+            sChat::getInstance()->addMessage(
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 0xe2),
+                sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, nullptr, nullptr,
+                0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+        }
+    } else if (jp >= mLimitJobPoint * 85 / 100) {
+        MtStringEx<32> point;
+        point.format("%d", jp);
+        MtStringEx<32> limit;
+        limit.format("%d", mLimitJobPoint);
+        if (pawn_name != nullptr) {
+            sChat::getInstance()->addMessage(
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 0xe3),
+                sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, pawn_name, point,
+                0, 0, 0, 0, nullptr, nullptr, limit, 0);
+        } else {
+            sChat::getInstance()->addMessage(
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 0xe1),
+                sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, point, limit,
+                0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
         }
     }
-    if (v3_3 == nullptr) {
-        v5_0 = nullptr;
-        return v5_0;
-    } else {
-        if (v3_3->isMaster()) {
-            if (v3_3->uDDOModel::mIsPlayer) {
-                sPlayerManager::getInstance()->registerMyPlayer(static_cast<uPlayer*>(v3_3));
-            }
-        }
-    }
-    v5_0 = v3_3;
-    return v5_0;
 }
 
-void sGame::initPlayerUnit(uHuman* pPl, const cContextInstHm* pContext, MtVector3& Pos, MtVector3& Angle) {
-    if (pPl == nullptr) {
+u8 sGame::getReviveStock() {
+    return cContextInterface::getReviveStock(sContextManager::getInstance()->getContextMyPlayer());
+}
+
+void sGame::setReviveStock(u8 stock) {
+    cContextInterface::setReviveStock(sContextManager::getInstance()->getContextMyPlayer(), stock);
+    mCharData.mCharData.mReviveStock = stock;
+}
+
+void sGame::sendContextFreeMarker() {
+    if (mpNetRpc == nullptr) {
         return;
     }
-    pPl->mPos.x = Pos.x;
-    pPl->mPos.y = Pos.y;
-    pPl->mPos.z = Pos.z;
-    pPl->mPos.pad_ = 0.0f;
-    pPl->setAngle(Angle);
-    pPl->setFinalAngleY(Angle.y, -1.0f);
-    pPl->updateLocalMatrix();
-    pPl->updateWorldMatrix();
-    if (pContext == nullptr) {
-        return;
-    }
-    pPl->mSex = cContextInterface::getSex(pContext);
-}
-
-s32 sGame::getReqStageNoPrivate() const {
-    return mGuardData.mReqStageNo;
-}
-
-void sGame::setReqStageNoPrivate(s32 NewValue) {
-    mGuardData.mReqStageNo = NewValue;
-}
-
-s32 sGame::getReqStartPosNoPrivate() const {
-    return mGuardData.mReqStartPosNo;
-}
-
-void sGame::setReqStartPosNoPrivate(s32 NewValue) {
-    mGuardData.mReqStartPosNo = NewValue;
+    mpNetRpc->sendNetGame(nNetMsgData::nGame::NET_MSG_ID_GAME_FREEMARKER, nNetMsg::MSG_PRIO_MAX, nNetMsg::MSG_ADR_ALL, 0u);
 }
 
 f32 sGame::getBaseParam(u32 index) const {
@@ -671,57 +610,6 @@ u32 sGame::getPlayerLvMax() const {
     } else {
         return 0;
     }
-}
-
-void sGame::LoadPlayerExpTable() {
-    if (mpExpTable != nullptr) {
-        return;
-    }
-    sArchiveManager* t0 = sArchiveManager::getInstance();
-    ARC_TAGID t1 = rArchiveListArray::convTagId("game_common");
-    cResource* pRes = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_PLAYEREXPTABLE_EXP"), 1u, false);
-    if (pRes == nullptr) {
-        return;
-    }
-    if (pRes->isUsage()) {
-        mpExpTable = static_cast<rPlayerExpTable*>(pRes);
-        pRes->addRef();
-    }
-    pRes->release();
-}
-
-void sGame::ReleasePlayerExpTable() {
-    if (mpExpTable == nullptr) {
-        return;
-    }
-    mpExpTable->release();
-    mpExpTable = nullptr;
-}
-
-void sGame::callbackEntryLobby(u32 characterId, u32 pawnId) {
-    sContextManager::getInstance()->entryContextPlayer(characterId, pawnId);
-}
-
-void sGame::callbackLeaveLobby(u32 characterId, u32 pawnId) {
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId == characterId) {
-        if (pawnId == 0) {
-            sContextManager::getInstance()->removeAllContextPlayer();
-        } else {
-            sContextManager::getInstance()->removeContextPlayer(characterId, pawnId);
-        }
-    } else {
-        sContextManager::getInstance()->removeContextPlayer(characterId, pawnId);
-    }
-}
-
-__attribute__((weak)) void sGame::callbackEntryParty(s32 memberIndex) {
-    DDON_STUB("sGame::callbackEntryParty")
-    /* stub */
-}
-
-__attribute__((weak)) void sGame::callbackLeaveParty(s32 memberIndex) {
-    DDON_STUB("sGame::callbackLeaveParty")
-    /* stub */
 }
 
 bool sGame::isMySelfPartyMemberIndex(s32 memberIndex) {
@@ -795,56 +683,214 @@ s32 sGame::getPlayerMemberNum(bool isBeforeJoinMember) {
     }
 }
 
-__attribute__((weak)) void sGame::setContextStage() {
-    DDON_STUB("sGame::setContextStage")
-    /* stub */
+void sGame::callbackEntryLobby(u32 characterId, u32 pawnId) {
+    sContextManager::getInstance()->entryContextPlayer(characterId, pawnId);
 }
 
-__attribute__((weak)) void sGame::onEnteredLand(u32 StageNo) {
-    DDON_STUB("sGame::onEnteredLand")
-    /* stub */
-}
-
-bool sGame::isEnteredLand(u32 LandId) {
-    // Approximate from the ELF
-    if (mpLandInfo != nullptr) {
-        if (mpLandInfo->mLandInfo.mLength < LandId) {
-            return false;
+void sGame::callbackLeaveLobby(u32 characterId, u32 pawnId) {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId == characterId) {
+        if (pawnId == 0) {
+            sContextManager::getInstance()->removeAllContextPlayer();
+        } else {
+            sContextManager::getInstance()->removeContextPlayer(characterId, pawnId);
         }
     } else {
-        if (LandId > 0u) {
-            return false;
-        }
+        sContextManager::getInstance()->removeContextPlayer(characterId, pawnId);
     }
-    return ((mCharData.mCharData.mEnteredLandInfo.mEnteredLand[LandId >> 5] >> (LandId & 31u)) & 1u) != 0;
 }
 
-__attribute__((weak)) void sGame::dispLimitJobPointLog(u32 jp, MT_CTSTR pawn_name) {
-    DDON_STUB("sGame::dispLimitJobPointLog")
+__attribute__((weak)) void sGame::callbackEntryParty(s32 memberIndex) {
+    DDON_STUB("sGame::callbackEntryParty")
     /* stub */
 }
 
-u8 sGame::getReviveStock() {
-    return cContextInterface::getReviveStock(sContextManager::getInstance()->getContextMyPlayer());
+__attribute__((weak)) void sGame::callbackLeaveParty(s32 memberIndex) {
+    DDON_STUB("sGame::callbackLeaveParty")
+    /* stub */
 }
 
-void sGame::setReviveStock(u8 stock) {
-    cContextInterface::setReviveStock(sContextManager::getInstance()->getContextMyPlayer(), stock);
-    mCharData.mCharData.mReviveStock = stock;
-}
-
-void sGame::sendContextFreeMarker() {
-    if (mpNetRpc == nullptr) {
+void sGame::leavePawn(u32 pawnMemIndex) {
+    if (sContextManager::getInstance()->getContextPartyPlayerFromMemberIndex(static_cast<s32>(pawnMemIndex)) == nullptr) {
         return;
     }
-    mpNetRpc->sendNetGame(nNetMsgData::nGame::NET_MSG_ID_GAME_FREEMARKER, nNetMsg::MSG_PRIO_MAX, nNetMsg::MSG_ADR_ALL, 0u);
+    sAIPawnTalkMgr::getInstance()->releasePawnTalkInfo(static_cast<s32>(pawnMemIndex));
+    sContextManager::getInstance()->removeContextPartyPlayer(static_cast<s32>(pawnMemIndex), true);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->removeUserListPartyMemberIndex(pawnMemIndex);
 }
 
-void sGame::resetChargeFlagAll() {
-    for (u32 i = 0; i < mChargeCourseParam.length(); i++) {
-        setChargeCourse(mChargeCourseParam[i]->mCourseId, false, 0, false, false, 0);
+s32 sGame::getPlayerMemberIndex(uHuman* pPl) {
+    if (pPl != nullptr) {
+        return cContextInterface::getMemberIndex(static_cast<const cContextInstHm*>(pPl->getContextInst()));
+    } else {
+        return -1;
     }
-    mChargeEffectUID.resetChargeCount();
+}
+
+void sGame::createPlayerInstance() {
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+        createPlayerInstance_Lobby();
+    } else {
+        createPlayerInstance_Party();
+    }
+}
+
+void sGame::createPlayerInstance_Lobby() {
+    s32 memberNum = 0;
+    for (u32 i = 0; i < 100; i++) {
+        cContextInstHm* pInst = sContextManager::getInstance()->getContextPlayerIndex(i, true);
+        if (pInst != nullptr) {
+            memberNum++;
+        }
+    }
+    for (u32 i = 0; i < 100; i++) {
+        cContextInstHm* pContext = sContextManager::getInstance()->getContextPlayerIndex(i, true);
+        if (pContext == nullptr || !pContext->isSync(false)) {
+            continue;
+        }
+        bool isExistInstance = sControlManager::getInstance()->getUnit(pContext) != nullptr;
+        if (cContextInterface::getStageNo(pContext, nullptr) != mStageNo) {
+            if (isExistInstance) {
+                u32 uniqId = cContextInterface::getUniqueId(pContext, nullptr);
+                sControlManager::getInstance()->releaseUnit(sControlManager::getInstance()->getUnitFromUniqueId(uniqId));
+            }
+        } else {
+            if (!isExistInstance) {
+                u32 setType = 0;
+                if (cContextInterface::getHumanType(pContext) == 1) {
+                    setType = 8;
+                }
+                sControlManager::getInstance()->createControl(setType, 0, cContextInterface::getUniqueId(pContext, nullptr), 0, pContext);
+            }
+        }
+    }
+    uControl* pPawnCtrl[8];
+    uControl* pPtPawnCtrl[8];
+    memset(pPawnCtrl, 0, sizeof(pPawnCtrl));
+    memset(pPtPawnCtrl, 0, sizeof(pPtPawnCtrl));
+    for (u32 i = 0; i < sControlManager::getInstance()->getUnitNum(); i++) {
+        uControl* pCtrl = sControlManager::getInstance()->getUnitDirect(i);
+        if (pCtrl != nullptr && pCtrl->isPawn()) {
+            for (u32 j = 0; j < 8; j++) {
+                if (pPawnCtrl[j] == nullptr) {
+                    pPawnCtrl[j] = pCtrl;
+                    break;
+                }
+            }
+        }
+    }
+}
+
+void sGame::createPlayerInstance_Party() {
+    for (u32 i = 0; i < 8; i++) {
+        cContextInstHm* pContext = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pContext != nullptr && pContext->isSync(true)) {
+            s32 memberIndex = cContextInterface::getMemberIndex(pContext);
+            bool isExistInstance = sControlManager::getInstance()->getUnit(pContext) != nullptr;
+            if (cContextInterface::getStageNo(pContext, nullptr) == mStageNo) {
+                if (!isExistInstance) {
+                    u32 setType = 0;
+                    if (cContextInterface::getHumanType(pContext) == 1) {
+                        setType = 8;
+                    }
+                    sControlManager::getInstance()->createControl(setType, 0, cContextInterface::getUniqueId(pContext, nullptr), 0, pContext);
+                }
+            } else {
+                if (isExistInstance) {
+                    const u32 uniqId = cContextInterface::getUniqueId(pContext, nullptr);
+                    sControlManager::getInstance()->releaseUnit(sControlManager::getInstance()->getUnitFromUniqueId(uniqId));
+                }
+            }
+        }
+    }
+}
+
+uHuman* sGame::createPlayerUnit(uControl* pCtrl) {
+    uHuman* v3_3;
+    uHuman* v5_0;
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+        v3_3 = createPlayerUnit_Lobby(pCtrl);
+    } else {
+        if (pCtrl == nullptr) {
+            v5_0 = nullptr;
+            return v5_0;
+        } else {
+            cContextInstance* v1_8 = pCtrl->getContextInst();
+            if (v1_8 == nullptr) {
+                v5_0 = nullptr;
+                return v5_0;
+            }
+            uDDOModel* v2_2 = sSetManager::getInstance()->createCharacterInstance(pCtrl);
+            if (v2_2 == nullptr) {
+                v5_0 = nullptr;
+                return v5_0;
+            }
+            u32 t0 = cContextInterface::getRawCharacterId(static_cast<const cContextInstHm*>(v1_8));
+            v2_2->setMaster(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId == t0);
+            v3_3 = static_cast<uHuman*>(v2_2);
+        }
+    }
+    if (v3_3 == nullptr) {
+        v5_0 = nullptr;
+        return v5_0;
+    } else {
+        if (v3_3->isMaster()) {
+            if (v3_3->uDDOModel::mIsPlayer) {
+                sPlayerManager::getInstance()->registerMyPlayer(static_cast<uPlayer*>(v3_3));
+            }
+        }
+    }
+    v5_0 = v3_3;
+    return v5_0;
+}
+
+uHuman* sGame::createPlayerUnit_Lobby(uControl* pCtrl) {
+    if (pCtrl == nullptr) {
+        return nullptr;
+    }
+    cContextInstHm* pContext = static_cast<cContextInstHm*>(pCtrl->getContextInst());
+    if (pContext == nullptr) {
+        return nullptr;
+    }
+    uHuman* pPl = static_cast<uHuman*>(sSetManager::getInstance()->createCharacterInstance(pCtrl));
+    if (pPl == nullptr) {
+        return nullptr;
+    }
+    s32 characterId = cContextInterface::getPlCharacterId(pContext);
+    bool isMaster = isMySelfCharacterId(characterId);
+    if (pCtrl->isPawn()) {
+        const cContextInstHm* pOwner = sContextManager::getInstance()->getContextPartyPlayer(pCtrl->getContextInterface().getPawnOwnerCharacterId(), 0);
+        if (pOwner != nullptr) {
+            uControl* pOwnerCtrl = sControlManager::getInstance()->getUnit(pOwner);
+            if (pOwnerCtrl != nullptr && pOwnerCtrl->isMaster()) {
+                isMaster = true;
+            }
+        }
+    }
+    pPl->setMaster(isMaster);
+    MtVector3 pos = pCtrl->getContextInterface().getNetPos();
+    MtVector3 dir(0.0f, 0.0f, 0.0f);
+    dir.y = pCtrl->getContextInterface().getNetDir();
+    initPlayerUnit(pPl, pContext, pos, dir);
+    pPl->setTransparency(1.0f);
+    return pPl;
+}
+
+void sGame::initPlayerUnit(uHuman* pPl, const cContextInstHm* pContext, MtVector3& Pos, MtVector3& Angle) {
+    if (pPl == nullptr) {
+        return;
+    }
+    pPl->mPos.x = Pos.x;
+    pPl->mPos.y = Pos.y;
+    pPl->mPos.z = Pos.z;
+    pPl->mPos.pad_ = 0.0f;
+    pPl->setAngle(Angle);
+    pPl->setFinalAngleY(Angle.y, -1.0f);
+    pPl->updateLocalMatrix();
+    pPl->updateWorldMatrix();
+    if (pContext == nullptr) {
+        return;
+    }
+    pPl->mSex = cContextInterface::getSex(pContext);
 }
 
 void sGame::clearChargeCourse() {
@@ -900,14 +946,38 @@ void sGame::clearChargeCourse() {
     mPacketGPCourseInfo.m_Effects.mLength = 0;
 }
 
-__attribute__((weak)) void sGame::initChargeCourse() {
-    DDON_STUB("sGame::initChargeCourse")
-    /* stub */
+void sGame::initChargeCourse() {
+    const GPCourseInfoVec& courseInfo = mPacketGPCourseInfo.CourseInfo();
+    const GPCourseEffectParamVec& effects = mPacketGPCourseInfo.Effects();
+    u32 version = mPacketGPCourseInfo.Version();
+    mChargeCourseParam.deleteAll(true);
+    for (u32 i = 0; i < courseInfo.length(); i++) {
+        chargeCourseParam* pParam = new chargeCourseParam();
+        CGPCourseInfo* p_info = courseInfo[i];
+        if (pParam) {
+            pParam->mCourseId = p_info->m_unCourseID;
+            pParam->mPrioGroup = p_info->m_ucPrioGroup;
+            pParam->mPrioSameTime = p_info->m_ucPrioSameTime;
+            pParam->mAnnounce = ANNOUNCE_NONE;
+            pParam->mAnnounceType = static_cast<ANNOUNCE_TYPE>(p_info->m_ucAnnounceType);
+            mChargeCourseParam.add(pParam);
+        }
+    }
+    mChargeCourseVersion = version;
+    mChargeEffectUID.setUIDNum(getChargeEffectUIDNum());
+    sContextManager::getInstance()->initChargeInfoAllContext();
 }
 
-__attribute__((weak)) void sGame::setChargeCourse(u32 courseId, bool flag, u64 endTime, bool isAnnounce, bool isExtend, u32 characterId) {
-    DDON_STUB("sGame::setChargeCourse")
-    /* stub */
+void cChargeEffectUID::setUIDNum(u32 num) {
+    clearRefChargeEffect();
+    mpRefChargeEffectUID = static_cast<u8*>(getAllocator()->memAlloc(num, 16));
+    if (mpRefChargeEffectUID == nullptr) {
+        return;
+    }
+    mNum = num;
+    for (u32 i = 0; i < getUIDNum(); i++) {
+        setRefChargeEffectUID(0, i);
+    }
 }
 
 sGame::chargeCourseParam* sGame::getChargeCourse(u32 courseId) {
@@ -975,63 +1045,24 @@ bool sGame::isChargeCourseEnableIndex(u32 index) {
     return false;
 }
 
-void sGame::setChargeCourseEndRserve() {
-    // Approximate from the ELF
-    u32 v0_0 = getChargeCourseNum();
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = mChargeCourseParam.getBuffer();
-        for (unsigned int i0_2 = 0;;) {
-            chargeCourseParam* pParam = static_cast<chargeCourseParam*>(v0_1[static_cast<int>(i0_2)]);
-            if (pParam != nullptr) {
-                if (pParam->mIsEnable) {
-                    pParam->mEndReserve = true;
-                }
-            }
-            if ((i0_2 + 1u) < v0_0) {
-                i0_2 += 1u;
-            } else {
-                break;
-            }
-        }
+__attribute__((weak)) void sGame::setChargeCourse(u32 courseId, bool flag, u64 endTime, bool isAnnounce, bool isExtend, u32 characterId) {
+    DDON_STUB("sGame::setChargeCourse")
+    /* stub */
+}
+
+sGame::ANNOUNCE_TIME sGame::checkChargeAnnounceTime(u64 endTime) {
+    MtTime currentTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
+    if (currentTime.getTime() >= static_cast<t64>(endTime)) {
+        return ANNOUNCE_NONE;
     }
-}
-
-void sGame::setChargeCourseEnd() {
-    if (getChargeCourseNum() != 0) {
-        u32 v0_0 = getChargeCourseNum();
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mChargeCourseParam.getBuffer()[static_cast<int>(i0_3)] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                if (!static_cast<chargeCourseParam*>(mChargeCourseParam.getBuffer()[static_cast<int>(i0_3)])->mIsEnable) {
-                    v1_0 = v0_0;
-                } else {
-                    if (!static_cast<chargeCourseParam*>(mChargeCourseParam.getBuffer()[static_cast<int>(i0_3)])->mEndReserve) {
-                        v1_0 = v0_0;
-                    } else {
-                        setChargeCourse(static_cast<chargeCourseParam*>(mChargeCourseParam.getBuffer()[static_cast<int>(i0_3)])->mCourseId, false, 0ul, true, false, 0u);
-                        v1_0 = getChargeCourseNum();
-                    }
-                }
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
+    t64 left = static_cast<t64>(endTime) - currentTime.getTime();
+    if (left <= 3600) {
+        return ANNOUNCE_LAST_1H;
     }
-}
-
-const GPCourseInfoVec& sGame::getGPCourseInfoVec() const {
-    return mPacketGPCourseInfo.m_CourseInfo;
-}
-
-const GPCourseEffectParamVec& sGame::getGPCourseEffectParamVec() const {
-    return mPacketGPCourseInfo.m_Effects;
+    if (left <= 86400) {
+        return ANNOUNCE_LAST_24H;
+    }
+    return ANNOUNCE_NONE;
 }
 
 void sGame::setChargeEffectFromCourse(u32 courseId, bool flag, u32 characterId) {
@@ -1051,118 +1082,8 @@ void sGame::setChargeEffectFromCourse(u32 courseId, bool flag, u32 characterId) 
     }
 }
 
-sGame::ANNOUNCE_TIME sGame::checkChargeAnnounceTime(u64 endTime) {
-    MtTime currentTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
-    if (currentTime.getTime() >= static_cast<t64>(endTime)) {
-        return ANNOUNCE_NONE;
-    }
-    t64 left = static_cast<t64>(endTime) - currentTime.getTime();
-    if (left <= 3600) {
-        return ANNOUNCE_LAST_1H;
-    }
-    if (left <= 86400) {
-        return ANNOUNCE_LAST_24H;
-    }
-    return ANNOUNCE_NONE;
-}
-
-bool sGame::isChargeEffect(nGpCourse::E_GP_COURSE_EFFECT chargeId) const {
-    return mChargeEffectUID.isChargeEffect(static_cast<s32>(chargeId));
-}
-
-bool sGame::isChargeEffectAttr(nGpCourse::E_GP_COURSE_EFFECT chargeId, u32 attr) const {
-    if ((sGame::mChargeEffectParam[chargeId].mAttr & 0x4000000u) != 0) {
-        if (sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
-            return false;
-        }
-    }
-    if ((sGame::mChargeEffectParam[chargeId].mAttr & 0x8000000u) != 0) {
-        if (sQuestManagerExt::getInstance()->isEndContentsPlayNow()) {
-            return false;
-        }
-    }
-    return (attr & sGame::mChargeEffectParam[chargeId].mAttr) != 0;
-}
-
-u32 sGame::getChargeEffectParam0(nGpCourse::E_GP_COURSE_EFFECT chargeId) const {
-    // Approximate from the ELF
-    u8* v0_1 = mChargeEffectUID.mpRefChargeEffectUID;
-    u32 b2_0;
-    if (v0_1 == nullptr) {
-        b2_0 = 0;
-    } else {
-        u32 v0_3 = sGame::getInstance()->mPacketGPCourseInfo.m_Effects.mLength;
-        if (v0_3 == 0) {
-            b2_0 = 0;
-        } else {
-            MtObject* * v0_2 = sGame::getInstance()->mPacketGPCourseInfo.m_Effects.mpArray;
-            unsigned int i0_0 = 0;
-            unsigned int v2_1;
-            unsigned int v3_1;
-            MtObject* * p3_3;
-            for (;;) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[i0_0]) + 12)) != static_cast<unsigned int>(chargeId)) {
-                    if ((i0_0 + 1u) < v0_3) {
-                        i0_0 = i0_0 + 1u;
-                    } else {
-                        b2_0 = 0;
-                        break;
-                    }
-                } else {
-                    b2_0 = 0;
-                    v2_1 = i0_0;
-                    for (;;) {
-                        if (static_cast<int>(v2_1) <= -1) {
-                            goto loop_785670_end;
-                        } else {
-                            if (v0_1[v2_1] != 0) {
-                                if ((v2_1 + 1u) >= v0_3) {
-                                    b2_0 = (b2_0 < (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[v2_1]) + 16))) ? (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[v2_1]) + 16)) : b2_0;
-                                    goto loop_785670_end;
-                                }
-                                b2_0 = (b2_0 < (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[v2_1]) + 16))) ? (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[v2_1]) + 16)) : b2_0;
-                            } else {
-                                if ((v2_1 + 1u) >= v0_3) {
-                                    goto loop_785670_end;
-                                }
-                            }
-                            v3_1 = v2_1 + 1u;
-                            p3_3 = &v0_2[v2_1 + 1u];
-                        }
-                        for (;;) {
-                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*p3_3) + 12)) == static_cast<unsigned int>(chargeId)) {
-                                v2_1 = v3_1;
-                                break;
-                            } else {
-                                if ((v3_1 + 1u) < v0_3) {
-                                    v3_1 += 1u;
-                                    p3_3 += 1;
-                                } else {
-                                    goto loop_785670_end;
-                                }
-                            }
-                        }
-                    }
-                    break;
-                }
-            }
-            loop_785670_end:;
-        }
-    }
-    return b2_0;
-}
-
-const CGPCourseInfo* sGame::getChargeInfo(u32 CourseId) {
-    if (mPacketGPCourseInfo.m_CourseInfo.mLength != 0) {
-        u32 idx = 0;
-        do {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mPacketGPCourseInfo.m_CourseInfo.mpArray[idx]) + 8)) == CourseId) {
-                return static_cast<const CGPCourseInfo*>(mPacketGPCourseInfo.m_CourseInfo.mpArray[idx]);
-            }
-            idx += 1u;
-        } while (idx < mPacketGPCourseInfo.m_CourseInfo.mLength);
-    }
-    return nullptr;
+const GPCourseInfoVec& sGame::getGPCourseInfoVec() const {
+    return mPacketGPCourseInfo.m_CourseInfo;
 }
 
 void sGame::setChargeEffectFlagContext(u32 charId, u32 chargeUID, bool flag) {
@@ -1199,6 +1120,173 @@ void sGame::setChargeEffectFlagContext(u32 charId, u32 chargeUID, bool flag) {
                 }
             }
         }
+    }
+}
+
+void sGame::setChargeCourseEndRserve() {
+    for (u32 i = 0; i < getChargeCourseNum(); i++) {
+        chargeCourseParam* pParam = getChargeCourseIndex(i);
+        if (pParam != nullptr && pParam->mIsEnable) {
+            pParam->mEndReserve = true;
+        }
+    }
+}
+
+void sGame::setChargeCourseEnd() {
+    if (getChargeCourseNum() != 0) {
+        u32 v0_0 = getChargeCourseNum();
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mChargeCourseParam.getBuffer()[static_cast<int>(i0_3)] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                if (!static_cast<chargeCourseParam*>(mChargeCourseParam.getBuffer()[static_cast<int>(i0_3)])->mIsEnable) {
+                    v1_0 = v0_0;
+                } else {
+                    if (!static_cast<chargeCourseParam*>(mChargeCourseParam.getBuffer()[static_cast<int>(i0_3)])->mEndReserve) {
+                        v1_0 = v0_0;
+                    } else {
+                        setChargeCourse(static_cast<chargeCourseParam*>(mChargeCourseParam.getBuffer()[static_cast<int>(i0_3)])->mCourseId, false, 0ul, true, false, 0u);
+                        v1_0 = getChargeCourseNum();
+                    }
+                }
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+const GPCourseEffectParamVec& sGame::getGPCourseEffectParamVec() const {
+    return mPacketGPCourseInfo.m_Effects;
+}
+
+void cChargeEffectUID::setChargeEffectUID(u32 chargeUID, bool flag) {
+    if (mpRefChargeEffectUID != nullptr) {
+        s32 idx = sGame::getInstance()->getChargeEffectUIDIdx(chargeUID);
+        if (idx >= 0) {
+            if (flag) {
+                u8 value = getRefChargeEffectUID(idx);
+                value++;
+                setRefChargeEffectUID(value, idx);
+            } else {
+                u8 value = getRefChargeEffectUID(idx);
+                if (value != 0) {
+                    value--;
+                    setRefChargeEffectUID(value, idx);
+                }
+            }
+        }
+    }
+}
+
+bool sGame::isChargeEffect(nGpCourse::E_GP_COURSE_EFFECT chargeId) const {
+    return mChargeEffectUID.isChargeEffect(static_cast<s32>(chargeId));
+}
+
+bool cChargeEffectUID::isChargeEffect(s32 chargeId) const {
+    if (mpRefChargeEffectUID == nullptr) {
+        return false;
+    }
+    const nGpCourse::E_GP_COURSE_EFFECT id = static_cast<nGpCourse::E_GP_COURSE_EFFECT>(chargeId);
+    const u32 attr = sGame::getInstance()->getChargeEffectAttr(id);
+    if ((attr & sGame::CH_EFT_ATTR_IGNORE_GM) != 0) {
+        if (sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
+            return false;
+        }
+    }
+    if ((attr & sGame::CH_EFT_ATTR_IGNORE_EXM) != 0) {
+        if (sQuestManagerExt::getInstance()->isEndContentsPlayNow()) {
+            return false;
+        }
+    }
+    s32 index = sGame::getInstance()->getChargeEffectIdx(id, 0);
+    while (index >= 0) {
+        if (isChargeEffectIndex(index)) {
+            return true;
+        }
+        index = sGame::getInstance()->getChargeEffectIdx(id, index + 1);
+    }
+    return false;
+}
+
+bool sGame::isChargeEffectAttr(nGpCourse::E_GP_COURSE_EFFECT chargeId, u32 attr) const {
+    if ((sGame::mChargeEffectParam[chargeId].mAttr & 0x4000000u) != 0) {
+        if (sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
+            return false;
+        }
+    }
+    if ((sGame::mChargeEffectParam[chargeId].mAttr & 0x8000000u) != 0) {
+        if (sQuestManagerExt::getInstance()->isEndContentsPlayNow()) {
+            return false;
+        }
+    }
+    return (attr & sGame::mChargeEffectParam[chargeId].mAttr) != 0;
+}
+
+u32 sGame::getChargeEffectParam0(nGpCourse::E_GP_COURSE_EFFECT chargeId) const {
+    return mChargeEffectUID.getChargeEffectParam0(chargeId);
+}
+
+u32 cChargeEffectUID::getChargeEffectParam0(s32 chargeId) const {
+    if (mpRefChargeEffectUID == nullptr) {
+        return 0;
+    }
+    const nGpCourse::E_GP_COURSE_EFFECT id = static_cast<nGpCourse::E_GP_COURSE_EFFECT>(chargeId);
+    const MtTypedArray<CDataGPCourseEffectParam>& effects = sGame::getInstance()->mPacketGPCourseInfo.m_Effects;
+    s32 index = sGame::getInstance()->getChargeEffectIdx(id, 0);
+    u32 param = 0;
+    while (index >= 0) {
+        if (isChargeEffectIndex(index)) {
+            if (param < effects[index]->m_unParam0) {
+                param = effects[index]->m_unParam0;
+            }
+        }
+        index = sGame::getInstance()->getChargeEffectIdx(id, index + 1);
+    }
+    return param;
+}
+
+u32 cChargeEffectUID::getChargeEffectParam1(s32 chargeId) const {
+    if (mpRefChargeEffectUID == nullptr) {
+        return 0;
+    }
+    const nGpCourse::E_GP_COURSE_EFFECT id = static_cast<nGpCourse::E_GP_COURSE_EFFECT>(chargeId);
+    const MtTypedArray<CDataGPCourseEffectParam>& effects = sGame::getInstance()->mPacketGPCourseInfo.m_Effects;
+    s32 index = sGame::getInstance()->getChargeEffectIdx(id, 0);
+    u32 param = 0;
+    while (index >= 0) {
+        if (isChargeEffectIndex(index)) {
+            if (param < effects[index]->m_unParam1) {
+                param = effects[index]->m_unParam1;
+            }
+        }
+        index = sGame::getInstance()->getChargeEffectIdx(id, index + 1);
+    }
+    return param;
+}
+
+const CGPCourseInfo* sGame::getChargeInfo(u32 CourseId) {
+    if (mPacketGPCourseInfo.m_CourseInfo.mLength != 0) {
+        u32 idx = 0;
+        do {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mPacketGPCourseInfo.m_CourseInfo.mpArray[idx]) + 8)) == CourseId) {
+                return static_cast<const CGPCourseInfo*>(mPacketGPCourseInfo.m_CourseInfo.mpArray[idx]);
+            }
+            idx += 1u;
+        } while (idx < mPacketGPCourseInfo.m_CourseInfo.mLength);
+    }
+    return nullptr;
+}
+
+void cChargeEffectUID::resetChargeCount() {
+    for (u32 i = 0; i < getUIDNum(); i++) {
+        setRefChargeEffectUID(0, i);
     }
 }
 
@@ -1246,11 +1334,11 @@ u32 sGame::getGameMinute() const {
     return (((((t0 / 1000u) % 0x15180u) / 3600u) * 0xFFFFF1F0u) + ((t0 / 1000u) % 0x15180u)) / 60u;
 }
 
-u32 sGame::getWeatherID() const {
-    return static_cast<const cGameWeather&>(mGameWeather).getWeatherID();
+void sGame::reqWeatherID(u32 id) {
 }
 
-void sGame::reqWeatherID(u32 id) {
+u32 sGame::getWeatherID() const {
+    return static_cast<const cGameWeather&>(mGameWeather).getWeatherID();
 }
 
 s32 sGame::getMoonAge() const {
@@ -1278,10 +1366,6 @@ void sGame::fadeIn(f32 frame, u32 type) {
     u32 fade_type = (type == 1) ? uFade::TYPE_WHITE_IN : uFade::TYPE_FADE_IN;
     mpFade = new (16u) uFade(fade_type, frame);
     sUnit::getInstance()->addBottom(LINE_24, mpFade, u64(0));
-}
-
-bool sGame::isFadeEnd() {
-    return (mpFade == nullptr) || mpFade->isEnd();
 }
 
 bool sGame::isFadeOut() {
@@ -1334,18 +1418,116 @@ bool sGame::isFadeTypeBlack() {
     }
 }
 
-__attribute__((weak)) void sGame::setContextPawn(const cCharacterData::stPawnData& src, cContextInstHm& dst, u8 pawnType, u32 ownerId, u32 pawnId, bool resetFlag) {
-    DDON_STUB("sGame::setContextPawn")
-    /* stub */
+void sGame::sendPawnOrder() {
+    if (mpNetRpc != nullptr) {
+        s32 v0_9;
+        if (!static_cast<sNetworkExt*>(sNetwork::mpInstance)->getSessionManager()->isSessionOnline(0)) {
+            v0_9 = 0;
+        } else {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getSelfIndex(0) <= -1) {
+                v0_9 = 0;
+            } else {
+                v0_9 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getSelfIndex(0);
+            }
+        }
+        if (mIsParty[v0_9]) {
+            mpNetRpc->sendNetGame(nNetMsgData::nGame::NET_MSG_ID_GAME_PAWN_ORDER, nNetMsg::MSG_PRIO_MAX, nNetMsg::MSG_ADR_OTHER, 0u);
+            return;
+        }
+    }
 }
 
-void sGame::leavePawn(u32 pawnMemIndex) {
-    if (sContextManager::getInstance()->getContextPartyPlayerFromMemberIndex(static_cast<s32>(pawnMemIndex)) == nullptr) {
-        return;
+u32 sGame::getPartnerPawnPersonality() const {
+    cContextInstHm* pContext = sContextManager::getInstance()->getMyPawnContext(mPartnerPawnId, 0u);
+    if (pContext != nullptr) {
+        return cContextInterface::getPawnPersonality(pContext);
+    } else {
+        return mPartnerPawnPersonality;
     }
-    sAIPawnTalkMgr::getInstance()->releasePawnTalkInfo(static_cast<s32>(pawnMemIndex));
-    sContextManager::getInstance()->removeContextPartyPlayer(static_cast<s32>(pawnMemIndex), true);
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->removeUserListPartyMemberIndex(pawnMemIndex);
+}
+
+void sGame::setPartnerPawnPersonality(u32 personality) {
+    mPartnerPawnPersonality = personality;
+}
+
+void sGame::setContextPawn(const cCharacterData::stPawnData& src, cContextInstHm& dst, u8 pawnType, u32 ownerId, u32 pawnId, bool resetFlag) {
+    if (resetFlag) {
+        dst.reset();
+    }
+    
+    cContextInterface::setHumanType(&dst, 1);
+    cContextInterface::setPawnType(&dst, pawnType);
+    cContextInterface::setCharacterId(&dst, ownerId);
+    cContextInterface::setPawnId(&dst, pawnId);
+    
+    cContextInterface::setName(&dst, src.getName());
+    cContextInterface::setSex(&dst, src.mCharacterEdit.mSex);
+    cContextInterface::setVoice(&dst, src.mCharacterEdit.mVoice);
+    cContextInterface::setVoicePitch(&dst, src.mCharacterEdit.mVoicePitch);
+    
+    cContextInterface::setJob(&dst, src.mCurrentJob);
+    cContextInterface::setLv(&dst, nullptr, src.mLv);
+    cContextInterface::setEquipFromCharData(&dst, src.mEquipData);
+    
+    rCharacterEdit* p_chr_edit = cContextInterface::getCharacterEdit(&dst);
+    if (p_chr_edit != nullptr) {
+        cEditParam* p_edt = p_chr_edit->mpEditParam;
+        if (p_edt != nullptr) {
+            p_edt->copyFromCharacterData(&src.mCharacterEdit);
+            p_edt->isEditValid();
+        }
+    }
+    
+    for (u32 i = 0; i < 10; i++) {
+        cContextInterface::setPawnAutoMotion(&dst, i, src.mAutoMotion[i]);
+    }
+    
+    cContextPlayerInfo* p_pl_info = cContextInterface::getContextPlayerInfo(&dst);
+    for (u32 i = nHuman::JOB_ID_TOP; i < nHuman::JOB_ID_END; i++) {
+        p_pl_info->setJobInfo(i, src.mJobInfo[nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(i))]);
+    }
+    
+    p_pl_info->resetCustomSkillPallet();
+    p_pl_info->resetCustomSkillLv();
+    p_pl_info->resetNormalSkillLv();
+    p_pl_info->resetAbility();
+    
+    for (u32 i = 0; i < nHuman::CUSTOM_SKILL_PALLET_NUM; i++) {
+        p_pl_info->setCustomSkillPalletL(src.mCustomSkillPalletL[i], static_cast<nHuman::CUSTOM_SKILL_PALLET>(i), nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+    }
+    for (u32 i = 0; i < nHuman::CUSTOM_SKILL_PALLET_NUM; i++) {
+        p_pl_info->setCustomSkillPalletR(src.mCustomSkillPalletR[i], static_cast<nHuman::CUSTOM_SKILL_PALLET>(i), nHuman::CSUTOM_SKILL_GROUP_CURRENT);
+    }
+    
+    for (u32 i = 0; i < nHuman::JOB_ID_NUM; i++) {
+        const cCharacterData::stPawnData::cSkillLvCustom& custom_list = src.mCustomSkillLv[i];
+        nHuman::JOB_ENUM src_job = static_cast<nHuman::JOB_ENUM>(i + nHuman::JOB_ID_TOP);
+        for (u32 j = 0; j < nHuman::CUSTOM_SKILL_ID_NUM; j++) {
+            nHuman::HM_SKILL_LV src_lv = custom_list[j];
+            nHuman::CUSTOM_SKILL_ENUM skill_id = static_cast<nHuman::CUSTOM_SKILL_ENUM>(j + nHuman::CUSTOM_SKILL_ID_TOP);
+            p_pl_info->setCustomSkillLvJob(src_job, skill_id, src_lv);
+        }
+    }
+    
+    for (u32 i = 0; i < nHuman::JOB_ID_NUM; i++) {
+        const cCharacterData::stPawnData::cSkillLvNormal& normal_list = src.mNormalSkillLv[i];
+        nHuman::JOB_ENUM src_job = static_cast<nHuman::JOB_ENUM>(i + nHuman::JOB_ID_TOP);
+        for (u32 j = 0; j < nHuman::GROW_NORMAL_SKILL_ID_NUM; j++) {
+            nHuman::HM_SKILL_LV src_lv = normal_list[j];
+            nHuman::GROW_NORMAL_SKILL_ENUM skill_id = static_cast<nHuman::GROW_NORMAL_SKILL_ENUM>(j + nHuman::GROW_NORMAL_SKILL_ID_TOP);
+            p_pl_info->setNormalSkillLvJob(src_job, skill_id, src_lv);
+        }
+    }
+    
+    for (u32 i = 0; i < nAbility::ABILITY_SLOT_NUM; i++) {
+        const cCharacterData::stPawnData::Ability& src_ability = src.mAbilityInfoList[i];
+        p_pl_info->setAbility(src_ability.mAbilityId, src_ability.mLevel, static_cast<nAbility::ABILITY_SLOT>(i + nAbility::ABILITY_SLOT_01));
+    }
+    
+    p_pl_info->setBaseInfo(src.mBaseInfo);
+    p_pl_info->recoverAll();
+    dst.onValid();
+    dst.onSync();
 }
 
 void sGame::lostPawn(uDDOModel* pLostPawn) {
@@ -1455,38 +1637,6 @@ void sGame::returnCharEdit() {
     }
 }
 
-void sGame::sendPawnOrder() {
-    if (mpNetRpc != nullptr) {
-        s32 v0_9;
-        if (!static_cast<sNetworkExt*>(sNetwork::mpInstance)->getSessionManager()->isSessionOnline(0)) {
-            v0_9 = 0;
-        } else {
-            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getSelfIndex(0) <= -1) {
-                v0_9 = 0;
-            } else {
-                v0_9 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getSelfIndex(0);
-            }
-        }
-        if (mIsParty[v0_9]) {
-            mpNetRpc->sendNetGame(nNetMsgData::nGame::NET_MSG_ID_GAME_PAWN_ORDER, nNetMsg::MSG_PRIO_MAX, nNetMsg::MSG_ADR_OTHER, 0u);
-            return;
-        }
-    }
-}
-
-u32 sGame::getPartnerPawnPersonality() const {
-    cContextInstHm* pContext = sContextManager::getInstance()->getMyPawnContext(mPartnerPawnId, 0u);
-    if (pContext != nullptr) {
-        return cContextInterface::getPawnPersonality(pContext);
-    } else {
-        return mPartnerPawnPersonality;
-    }
-}
-
-void sGame::setPartnerPawnPersonality(u32 personality) {
-    mPartnerPawnPersonality = personality;
-}
-
 void sGame::createHumanParam() {
     if (mpBaseParam == nullptr) {
         sArchiveManager* t0 = sArchiveManager::getInstance();
@@ -1541,6 +1691,31 @@ void sGame::createHumanParam() {
             }
         }
     }
+}
+
+void sGame::LoadPlayerExpTable() {
+    if (mpExpTable != nullptr) {
+        return;
+    }
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    ARC_TAGID t1 = rArchiveListArray::convTagId("game_common");
+    cResource* pRes = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_PLAYEREXPTABLE_EXP"), 1u, false);
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes->isUsage()) {
+        mpExpTable = static_cast<rPlayerExpTable*>(pRes);
+        pRes->addRef();
+    }
+    pRes->release();
+}
+
+void sGame::ReleasePlayerExpTable() {
+    if (mpExpTable == nullptr) {
+        return;
+    }
+    mpExpTable->release();
+    mpExpTable = nullptr;
 }
 
 void sGame::deleteHumanParam() {
@@ -1640,22 +1815,6 @@ void sGame::createWepArcParam() {
     }
 }
 
-void sGame::deleteWepArcParam() {
-    if (mpWepResIndexTbl != nullptr) {
-        MtMemoryAllocator::getAllocator(sGame::DTI)->memFree(static_cast<void*>(mpWepResIndexTbl));
-        mpWepResIndexTbl = nullptr;
-    }
-    if (mpWepResTable != nullptr) {
-        mpWepResTable->release();
-        mpWepResTable = nullptr;
-    }
-    if (mpWepCateResTbl == nullptr) {
-        return;
-    }
-    mpWepCateResTbl->release();
-    mpWepCateResTbl = nullptr;
-}
-
 void sGame::createWepResIndex() {
     u32 TagId = 0;
     u32 Num = 0;
@@ -1683,6 +1842,22 @@ void sGame::createWepResIndex() {
             mpWepResIndexTbl[index2] = i;
         }
     }
+}
+
+void sGame::deleteWepArcParam() {
+    if (mpWepResIndexTbl != nullptr) {
+        MtMemoryAllocator::getAllocator(sGame::DTI)->memFree(static_cast<void*>(mpWepResIndexTbl));
+        mpWepResIndexTbl = nullptr;
+    }
+    if (mpWepResTable != nullptr) {
+        mpWepResTable->release();
+        mpWepResTable = nullptr;
+    }
+    if (mpWepCateResTbl == nullptr) {
+        return;
+    }
+    mpWepCateResTbl->release();
+    mpWepCateResTbl = nullptr;
 }
 
 cWeaponResTable* sGame::getWepResData(u32 tagId, u32 sex) {
@@ -2084,9 +2259,8 @@ u32 sGame::getLandNum() const {
     }
 }
 
-__attribute__((weak)) u32 sGame::getLandId() {
-    DDON_STUB("sGame::getLandId")
-    return {};
+u32 sGame::getLandId() {
+    return getLandId(getArea(nullptr));
 }
 
 u32 sGame::getLandId(u32 areaId) {
@@ -2145,9 +2319,12 @@ u32 sGame::getLandIdFromIdx(u32 index) {
     return 0;
 }
 
-__attribute__((weak)) u32 sGame::getLandIdFromStage(s32 stageNo) {
-    DDON_STUB("sGame::getLandIdFromStage")
-    return {};
+u32 sGame::getLandIdFromStage(s32 stageNo) {
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isLestaniaStage(stageNo)) {
+        return 1;
+    }
+    u32 areaId = getArea(stageNo, nullptr);
+    return getLandId(areaId);
 }
 
 void sGame::loadCommonData() {
@@ -2235,34 +2412,6 @@ void sGame::releaseCommonData() {
     mpStageToSpot = nullptr;
 }
 
-cStageToSpot* sGame::getStageToSpot(u32 stageNo) {
-    cStageToSpot* v2_0;
-    if (mpStageToSpot == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        if (mpStageToSpot->getDataNum() == 0) {
-            v2_0 = nullptr;
-        } else {
-            for (unsigned int i0_2 = 0;;) {
-                cStageToSpot* t0 = mpStageToSpot->getData(i0_2);
-                if (t0 != nullptr) {
-                    if (t0->mStageNo == stageNo) {
-                        v2_0 = t0;
-                        break;
-                    }
-                }
-                if ((i0_2 + 1u) < mpStageToSpot->getDataNum()) {
-                    i0_2 += 1u;
-                } else {
-                    v2_0 = nullptr;
-                    break;
-                }
-            }
-        }
-    }
-    return v2_0;
-}
-
 void sGame::setOpeningMovieLook(bool isLook, bool isSave) {
     mIsOpeningMovieLook = isLook;
     if (isLook) {
@@ -2313,6 +2462,10 @@ u32 sGame::getClanPoint() {
 
 void sGame::setClanPoint(u32 cp) {
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setMyMoneyClanPoint(cp);
+}
+
+bool sGame::isPlayPrologue() {
+    return sQuestManagerExt::getInstance()->isPlayMainQuest(nQuest::QUEST_ID(1));
 }
 
 u32 sGame::getFromJobToRole(nHuman::JOB_ENUM jobId) {
@@ -2379,6 +2532,97 @@ void sGame::setEnableLobbyLanternShadow(bool flag) {
     }
 }
 
+cStageToSpot* sGame::getStageToSpot(u32 stageNo) {
+    cStageToSpot* v2_0;
+    if (mpStageToSpot == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        if (mpStageToSpot->getDataNum() == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                cStageToSpot* t0 = mpStageToSpot->getData(i0_2);
+                if (t0 != nullptr) {
+                    if (t0->mStageNo == stageNo) {
+                        v2_0 = t0;
+                        break;
+                    }
+                }
+                if ((i0_2 + 1u) < mpStageToSpot->getDataNum()) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
+}
+
+void sGame::releaseKeepArc() {
+    if (mKeepArc[0] != nullptr) {
+        mKeepArc[0]->cResource::release();
+        mKeepArc[0] = nullptr;
+    }
+    if (mKeepArc[1] != nullptr) {
+        mKeepArc[1]->cResource::release();
+        mKeepArc[1] = nullptr;
+    }
+    if (mKeepArc[2] != nullptr) {
+        mKeepArc[2]->cResource::release();
+        mKeepArc[2] = nullptr;
+    }
+    if (mKeepArc[3] != nullptr) {
+        mKeepArc[3]->cResource::release();
+        mKeepArc[3] = nullptr;
+    }
+    if (mKeepArc[4] != nullptr) {
+        mKeepArc[4]->cResource::release();
+        mKeepArc[4] = nullptr;
+    }
+    if (mKeepArc[5] != nullptr) {
+        mKeepArc[5]->cResource::release();
+        mKeepArc[5] = nullptr;
+    }
+    if (mKeepArc[6] != nullptr) {
+        mKeepArc[6]->cResource::release();
+        mKeepArc[6] = nullptr;
+    }
+    if (mKeepArc[7] != nullptr) {
+        mKeepArc[7]->cResource::release();
+        mKeepArc[7] = nullptr;
+    }
+}
+
+void sGame::releaseKeepGUI() {
+    for (u32 i = 0; i != 16; i = i + 1u) {
+        if (mKeepGUI[i] != nullptr) {
+            mKeepGUI[i]->cResource::release();
+            mKeepGUI[i] = nullptr;
+        }
+    }
+}
+
+void sGame::releaseKeepTex() {
+    for (u32 i = 0; i != 32; i = i + 1u) {
+        if (mKeepTex[i] != nullptr) {
+            mKeepTex[i]->cResource::release();
+            mKeepTex[i] = nullptr;
+        }
+    }
+}
+
+void sGame::releaseKeepOm() {
+    for (u32 i = 0; i < mKeepOm.length(); i++) {
+        if (mKeepOm[i] != nullptr) {
+            mKeepOm[i]->release();
+            mKeepOm[i] = nullptr;
+        }
+    }
+    mKeepOm.deleteAll(true);
+}
+
 bool sGame::keepArc(rArchive* arc_ptr) {
     if (arc_ptr == nullptr) {
         return false;
@@ -2427,41 +2671,6 @@ bool sGame::releaseKeepArc(rArchive* arc_ptr) {
     return false;
 }
 
-void sGame::releaseKeepArc() {
-    if (mKeepArc[0] != nullptr) {
-        mKeepArc[0]->cResource::release();
-        mKeepArc[0] = nullptr;
-    }
-    if (mKeepArc[1] != nullptr) {
-        mKeepArc[1]->cResource::release();
-        mKeepArc[1] = nullptr;
-    }
-    if (mKeepArc[2] != nullptr) {
-        mKeepArc[2]->cResource::release();
-        mKeepArc[2] = nullptr;
-    }
-    if (mKeepArc[3] != nullptr) {
-        mKeepArc[3]->cResource::release();
-        mKeepArc[3] = nullptr;
-    }
-    if (mKeepArc[4] != nullptr) {
-        mKeepArc[4]->cResource::release();
-        mKeepArc[4] = nullptr;
-    }
-    if (mKeepArc[5] != nullptr) {
-        mKeepArc[5]->cResource::release();
-        mKeepArc[5] = nullptr;
-    }
-    if (mKeepArc[6] != nullptr) {
-        mKeepArc[6]->cResource::release();
-        mKeepArc[6] = nullptr;
-    }
-    if (mKeepArc[7] != nullptr) {
-        mKeepArc[7]->cResource::release();
-        mKeepArc[7] = nullptr;
-    }
-}
-
 void sGame::keepArcGUI() {
     static const MT_CTSTR keep_arc_tbl[14] = {
         "ps4_rom\\ui\\GUIStage",
@@ -2487,27 +2696,25 @@ void sGame::keepArcGUI() {
     unlock();
 }
 
-void sGame::releaseKeepGUI() {
-    for (u32 i = 0; i != 16; i = i + 1u) {
-        if (mKeepGUI[i] != nullptr) {
-            mKeepGUI[i]->cResource::release();
-            mKeepGUI[i] = nullptr;
+void sGame::keepArcTex() {
+    if (sGUI::getInstance() == nullptr) {
+        return;
+    }
+    releaseKeepTex();
+    lock();
+    for (u32 i = 0; i < static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mMapGrid.length(); i++) {
+        rTexture* tex_ptr = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getGridTexture(i);
+        if (tex_ptr != nullptr && tex_ptr->isUsage()) {
+            for (u32 j = 0; j < 32; j++) {
+                if (mKeepTex[j] == nullptr) {
+                    mKeepTex[j] = tex_ptr;
+                    tex_ptr->addRef();
+                    break;
+                }
+            }
         }
     }
-}
-
-__attribute__((weak)) void sGame::keepArcTex() {
-    DDON_STUB("sGame::keepArcTex")
-    /* stub */
-}
-
-void sGame::releaseKeepTex() {
-    for (u32 i = 0; i != 32; i = i + 1u) {
-        if (mKeepTex[i] != nullptr) {
-            mKeepTex[i]->cResource::release();
-            mKeepTex[i] = nullptr;
-        }
-    }
+    unlock();
 }
 
 void sGame::keepArcOm() {
@@ -2574,20 +2781,52 @@ void sGame::keepArcOm() {
     }
 }
 
-void sGame::releaseKeepOm() {
-    for (u32 i = 0; i < mKeepOm.length(); i++) {
-        if (mKeepOm[i] != nullptr) {
-            mKeepOm[i]->release();
-            mKeepOm[i] = nullptr;
-        }
-    }
-    mKeepOm.deleteAll(true);
+cChargeEffectUID::cChargeEffectUID() {
+    mpRefChargeEffectUID = nullptr;
+    mNum = 0;
 }
 
-sGame* sGame::mpInstance;
+cChargeEffectUID::~cChargeEffectUID() {
+    if (mpRefChargeEffectUID != nullptr) {
+        MtMemoryAllocator::getAllocator(cChargeEffectUID::DTI)->memFree(static_cast<void*>(mpRefChargeEffectUID));
+        mpRefChargeEffectUID = nullptr;
+    }
+    mNum = 0;
+}
 
-MtObject* sGame::MyDTI::newInstance() const {
-    return new (16u) sGame;
+MtUI* cChargeEffectUID::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+u32 cChargeEffectUID::getUIDNum() const {
+    if (mpRefChargeEffectUID != nullptr) {
+        return mNum;
+    } else {
+        return 0;
+    }
+}
+
+bool sGame::isEnteredLand(u32 LandId) {
+    if (getLandNum() < LandId) {
+        return false;
+    }
+    return mCharData.mCharData.mEnteredLandInfo.isEnteredLand(LandId);
+}
+
+void sGame::onEnteredLand(u32 StageNo) {
+    u32 chkStageNo = mStageNo;
+    if (StageNo != 0) {
+        chkStageNo = StageNo;
+    }
+    mCharData.mCharData.mEnteredLandInfo.enterLand(getLandIdFromStage(chkStageNo));
+}
+
+const MtDTI& cChargeEffectUID::getDTI() const {
+    return cChargeEffectUID::DTI;
+}
+
+const MtDTI& sGame::getDTI() const {
+    return sGame::DTI;
 }
 
 inline sGame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -47,8 +47,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sAreaExt::getDTI() const {
-    return sAreaExt::DTI;
+inline sAreaExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sAreaExt::MyDTI sAreaExt::DTI("sAreaExt", &::sArea::DTI, 28832ul, 0u, 0u);
+
+MtObject* sAreaExt::MyDTI::newInstance() const {
+    return new (16u) sAreaExt;
 }
 
 void* sAreaExt::operator new(size_t sz, u32 align) {
@@ -59,8 +63,25 @@ sAreaExt::sAreaExt() : mPostponeFrames(0xfffffffd), mpAppendShaderPackageTable()
 }
 
 sAreaExt::~sAreaExt() {
-    DDON_STUB("sAreaExt::~sAreaExt")
-    /* stub */
+    for (s32 i = 7; i >= 0; i--) {
+        if (mpArea[i] != nullptr) {
+            mpArea[i]->final();
+            delete mpArea[i];
+            mpArea[i] = nullptr;
+        }
+    }
+    if (mpAppendShaderPackageTable[0] != nullptr) {
+        getAllocator()->memFree(mpAppendShaderPackageTable[0]);
+        mpAppendShaderPackageTable[0] = nullptr;
+    }
+    if (mpStageList != nullptr) {
+        mpStageList->release();
+        mpStageList = nullptr;
+    }
+}
+
+void sAreaExt::createProperty(MtPropertyList& s) {
+    this->sArea::createProperty(s);
 }
 
 cArea* sAreaExt::getCurrentArea() const {
@@ -82,20 +103,22 @@ aStage* sAreaExt::getCurrentStage() const {
 
 void sAreaExt::createMenu(MtPropertyList& s) {
     addMenuDDO(s, &mAreaInfo[0]);
-    s << MtProperty(static_cast<MtObject*>(this), "Reload", static_cast<MT_MFUNC>(&::sAreaExt::reloadViaMenu), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "Reload", static_cast<MT_MFUNC>(&::sAreaExt::reloadViaMenu), 0u);
 }
 
-void sAreaExt::loadResource() {
-    if (mpStageList != nullptr) {
-        mpStageList->release();
-        mpStageList = nullptr;
+void sAreaExt::addMenuDDO(MtPropertyList& s, sArea::AreaInfo* pinfo) {
+    if (pinfo != nullptr) {
+        for (sArea::AreaInfo* p = pinfo->getChild(); p != nullptr; p = p->getNext()) {
+            const MtDTI& dti = p->getAreaDTI();
+            if (!dti.isHide()) {
+                if (p->getChild() != nullptr) {
+                    addMenuDDO(s, p);
+                } else {
+                    s << MtProperty(this, p->getName(), reinterpret_cast<MT_MFUNC64>(&sAreaExt::jumpViaMenu), 0, reinterpret_cast<u64>(&dti));
+                }
+            }
+        }
     }
-    mpStageList = static_cast<rStageList*>(sArchiveManager::getInstance()->createRes(rStageList::DTI, "scr\\stage_list", 1u, false));
-}
-
-__attribute__((weak)) void sAreaExt::move() {
-    DDON_STUB("sAreaExt::move")
-    /* stub */
 }
 
 void sAreaExt::reload() {
@@ -136,185 +159,6 @@ void sAreaExt::reloadViaMenu() {
         v2_2 = &mpArea[0];
     }
     (*v2_2)->getDTI();
-}
-
-void sAreaExt::jump(const MtDTI& dti) {
-    sArchiveManager::getInstance()->setArcLoadMode(0u);
-    MT_CTSTR v0_0 = aCharacterEditGame::DTI.mName;
-    if (v0_0 != dti.mName) {
-        for (const MtDTI* v0_1 = &dti;;) {
-            if (v0_1->mpParent == nullptr) {
-                this->sArea::jump(dti);
-                return;
-            } else {
-                if (v0_0 != v0_1->mpParent->mName) {
-                    v0_1 = v0_1->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    jumpStage(160, 0);
-}
-
-void sAreaExt::jumpViaMenu(const MtDTI& dti) {
-    this->sArea::jump(dti);
-}
-
-void sAreaExt::jumpStage(s32 stageNo) {
-    jumpStage(stageNo, 0);
-}
-
-void sAreaExt::jumpStage(s32 stageNo, s32 posNo) {
-    // Approximate from the ELF
-    rStageList* v3_7;
-    aLobby::MyDTI* v9_4;
-    if (mpStageList == nullptr) {
-        v3_7 = nullptr;
-    } else {
-        bool t0 = mpStageList->isLobby(stageNo);
-        rStageList* v0_10 = getStageList();
-        if (!t0) {
-            v3_7 = v0_10;
-        } else {
-            if (v0_10 == nullptr) {
-                goto region_722bf8;
-            } else {
-                if (v0_10->getNum() == 0) {
-                    goto region_722bf8;
-                } else {
-                    for (unsigned int i0_3 = 0;;) {
-                        if (v0_10->getInfo(i0_3)->mStageNo != static_cast<unsigned int>(stageNo)) {
-                            if ((i0_3 + 1u) < v0_10->getNum()) {
-                                i0_3 += 1u;
-                            } else {
-                                break;
-                            }
-                        } else {
-                            if (sGame::getInstance() != nullptr) {
-                                sGame::getInstance()->mGuardData.mReqStageNo = stageNo;
-                                sGame::getInstance()->mGuardData.mReqStartPosNo = posNo;
-                            }
-                            goto region_722c61;
-                        }
-                    }
-                    goto region_722bf8;
-                    region_722c61:;
-                    v9_4 = &aLobby::DTI;
-                    goto region_722c68;
-                }
-            }
-        }
-    }
-    if (stageNo == 160) {
-        if (v3_7 == nullptr) {
-            goto region_722bf8;
-        } else {
-            if (v3_7->getNum() == 0) {
-                goto region_722bf8;
-            } else {
-                for (unsigned int i4_3 = 0;;) {
-                    if (v3_7->getInfo(i4_3)->mStageNo != 160) {
-                        if ((i4_3 + 1u) < v3_7->getNum()) {
-                            i4_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        if (sGame::getInstance() != nullptr) {
-                            sGame::getInstance()->mGuardData.mReqStageNo = 160;
-                            sGame::getInstance()->mGuardData.mReqStartPosNo = posNo;
-                        }
-                        goto region_722c21;
-                    }
-                }
-                goto region_722bf8;
-                region_722c21:;
-                v9_4 = reinterpret_cast<aLobby::MyDTI*>(&aCharacterEditGame::DTI);
-            }
-        }
-    } else {
-        if (v3_7 == nullptr) {
-            goto region_722bf8;
-        } else {
-            if (v3_7->getNum() == 0) {
-                goto region_722bf8;
-            } else {
-                for (unsigned int i7_3 = 0;;) {
-                    if (v3_7->getInfo(i7_3)->mStageNo != static_cast<unsigned int>(stageNo)) {
-                        if ((i7_3 + 1u) < v3_7->getNum()) {
-                            i7_3 += 1u;
-                        } else {
-                            goto region_722bf8;
-                        }
-                    } else {
-                        if (sGame::getInstance() != nullptr) {
-                            sGame::getInstance()->mGuardData.mReqStageNo = stageNo;
-                            sGame::getInstance()->mGuardData.mReqStartPosNo = posNo;
-                        }
-                        break;
-                    }
-                }
-                v9_4 = reinterpret_cast<aLobby::MyDTI*>(&aStage::DTI);
-            }
-        }
-    }
-    region_722c68:;
-    this->sArea::jump(*v9_4);
-    return;
-    region_722bf8:;
-}
-
-void sAreaExt::jumpStage(const MtDTI& dti, s32 stageNo, s32 posNo) {
-    rStageList* v0_3 = getStageList();
-    if (v0_3 != nullptr) {
-        if (v0_3->getNum() != 0) {
-            for (unsigned int i0_10 = 0;;) {
-                if (v0_3->getInfo(i0_10)->mStageNo == static_cast<unsigned int>(stageNo)) {
-                    if (sGame::getInstance() != nullptr) {
-                        sGame::getInstance()->mGuardData.mReqStageNo = stageNo;
-                        sGame::getInstance()->mGuardData.mReqStartPosNo = posNo;
-                    }
-                    this->sArea::jump(dti);
-                    return;
-                } else {
-                    if ((i0_10 + 1u) < v0_3->getNum()) {
-                        i0_10 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    }
-}
-
-s32 sAreaExt::getLobbyJumpPosNo() {
-    static const s32 lobbyJumpPosNo[17] = {
-        7,
-        8,
-        9,
-        10,
-        11,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-    };
-    return lobbyJumpPosNo[MtRandom::instance.nrand() % 17u];
-}
-
-bool sAreaExt::isAreaLoading() const {
-    return static_cast<bool>(mLoadingInfo.data & 1u);
 }
 
 bool sAreaExt::isLobby() const {
@@ -381,9 +225,11 @@ bool sAreaExt::isSafeArea() const {
     return pStage->isSafeArea();
 }
 
-__attribute__((weak)) bool sAreaExt::isJobActArea() const {
-    DDON_STUB("sAreaExt::isJobActArea")
-    return {};
+bool sAreaExt::isJobActArea() const {
+    if (!isSafeArea() && !isLobby()) {
+        return true;
+    }
+    return false;
 }
 
 bool sAreaExt::isJobActArea(s32 stgNo) const {
@@ -393,6 +239,14 @@ bool sAreaExt::isJobActArea(s32 stgNo) const {
         }
     }
     return true;
+}
+
+u32 sAreaExt::getStageType(s32 stgNo) const {
+    if (getStageList() != nullptr) {
+        return getStageList()->getStageType(stgNo);
+    } else {
+        return 0;
+    }
 }
 
 bool sAreaExt::isInBase() const {
@@ -452,20 +306,168 @@ bool sAreaExt::isClanBaseArea(s32 stgNo) {
     return false;
 }
 
-u32 sAreaExt::getStageType(s32 stgNo) const {
-    if (getStageList() != nullptr) {
-        return getStageList()->getStageType(stgNo);
-    } else {
-        return 0;
-    }
-}
-
 u32 sAreaExt::getStageMsgId(s32 stgNo) const {
     if (getStageList() != nullptr) {
         return getStageList()->getStageMsgId(stgNo);
     } else {
         return 0;
     }
+}
+
+void sAreaExt::loadResource() {
+    if (mpStageList != nullptr) {
+        mpStageList->release();
+        mpStageList = nullptr;
+    }
+    mpStageList = static_cast<rStageList*>(sArchiveManager::getInstance()->createRes(rStageList::DTI, "scr\\stage_list", 1u, false));
+}
+
+void sAreaExt::move() {
+    if (mpAppendShaderPackageTable[0] == nullptr) {
+        const u32 nArea = mAreaNum;
+        mpAppendShaderPackageTable[0] = static_cast<bool*>(getAllocator()->memAlloc(nArea * 3, 16));
+        memset(mpAppendShaderPackageTable[0], 0, nArea * 3);
+        mpAppendShaderPackageTable[1] = mpAppendShaderPackageTable[0] + nArea;
+        mpAppendShaderPackageTable[2] = mpAppendShaderPackageTable[1] + nArea;
+        MT_CHAR tpath[64];
+        MT_CHAR fullpath[1024];
+        for (u32 i = 0; i < nArea; i++) {
+            if (mAreaInfo[i].getAreaDTI().isAbstract()) {
+                continue;
+            }
+            cArea* pArea = static_cast<cArea*>(mAreaInfo[i].getAreaDTI().newInstance());
+            aStage* stage = static_cast<aStage*>(pArea->cast(aStage::DTI));
+            snprintf(tpath, sizeof(tpath), "sa_append\\%s\\%s_append", sShader2::getInstance()->getProfile(sRender::getInstance()->getFeatureLevel()), pArea->getShaderSegment());
+            sResource::getInstance()->getFullPath(fullpath, rArchive::DTI, tpath);
+            mpAppendShaderPackageTable[0][i] = MtFile::isExist(fullpath);
+            if (pArea != nullptr) {
+                delete pArea;
+            }
+        }
+    }
+    updateLoadingInfo();
+    sArea::move();
+}
+
+__attribute__((weak)) void sAreaExt::updateLoadingInfo() {
+    DDON_STUB("sAreaExt::updateLoadingInfo")
+    /* stub */
+}
+
+void sAreaExt::jump(const MtDTI& dti) {
+    sArchiveManager::getInstance()->setArcLoadMode(0u);
+    MT_CTSTR v0_0 = aCharacterEditGame::DTI.mName;
+    if (v0_0 != dti.mName) {
+        for (const MtDTI* v0_1 = &dti;;) {
+            if (v0_1->mpParent == nullptr) {
+                this->sArea::jump(dti);
+                return;
+            } else {
+                if (v0_0 != v0_1->mpParent->mName) {
+                    v0_1 = v0_1->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    jumpStage(160, 0);
+}
+
+void sAreaExt::jumpStage(s32 stageNo) {
+    jumpStage(stageNo, 0);
+}
+
+void sAreaExt::jumpViaMenu(const MtDTI& dti) {
+    this->sArea::jump(dti);
+}
+
+void sAreaExt::jumpStage(s32 stageNo, s32 posNo) {
+    if (mpStageList != nullptr && mpStageList->isLobby(stageNo)) {
+        jumpStage(aLobby::DTI, stageNo, posNo);
+    } else if (stageNo == 160) {
+        jumpStage(aCharacterEditGame::DTI, stageNo, posNo);
+    } else {
+        jumpStage(aStage::DTI, stageNo, posNo);
+    }
+}
+
+void sAreaExt::jumpStage(const MtDTI& dti, s32 stageNo, s32 posNo) {
+    rStageList* v0_3 = getStageList();
+    if (v0_3 != nullptr) {
+        if (v0_3->getNum() != 0) {
+            for (unsigned int i0_10 = 0;;) {
+                if (v0_3->getInfo(i0_10)->mStageNo == static_cast<unsigned int>(stageNo)) {
+                    if (sGame::getInstance() != nullptr) {
+                        sGame::getInstance()->mGuardData.mReqStageNo = stageNo;
+                        sGame::getInstance()->mGuardData.mReqStartPosNo = posNo;
+                    }
+                    this->sArea::jump(dti);
+                    return;
+                } else {
+                    if ((i0_10 + 1u) < v0_3->getNum()) {
+                        i0_10 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+bool sAreaExt::isExistStage(s32 stgNo) const {
+    rStageList* list = getStageList();
+    bool b2_0;
+    if (list == nullptr) {
+        b2_0 = false;
+    } else {
+        if (list->getNum() == 0) {
+            b2_0 = false;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                if (list->getInfo(i0_3)->mStageNo == static_cast<unsigned int>(stgNo)) {
+                    b2_0 = true;
+                    return b2_0;
+                } else {
+                    if ((i0_3 + 1u) < list->getNum()) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            b2_0 = false;
+        }
+    }
+    return b2_0;
+}
+
+s32 sAreaExt::getLobbyJumpPosNo() {
+    static const s32 lobbyJumpPosNo[17] = {
+        7,
+        8,
+        9,
+        10,
+        11,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+    };
+    return lobbyJumpPosNo[MtRandom::instance.nrand() % 17u];
+}
+
+bool sAreaExt::isAreaLoading() const {
+    return static_cast<bool>(mLoadingInfo.data & 1u);
 }
 
 s32 sAreaExt::convertStageId(s32 stgNo) const {
@@ -505,33 +507,6 @@ s32 sAreaExt::convertStageIndex(s32 stgNo) const {
         }
     }
     return static_cast<s32>(v2_9);
-}
-
-bool sAreaExt::isExistStage(s32 stgNo) const {
-    rStageList* list = getStageList();
-    bool b2_0;
-    if (list == nullptr) {
-        b2_0 = false;
-    } else {
-        if (list->getNum() == 0) {
-            b2_0 = false;
-        } else {
-            for (unsigned int i0_3 = 0;;) {
-                if (list->getInfo(i0_3)->mStageNo == static_cast<unsigned int>(stgNo)) {
-                    b2_0 = true;
-                    return b2_0;
-                } else {
-                    if ((i0_3 + 1u) < list->getNum()) {
-                        i0_3 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-            b2_0 = false;
-        }
-    }
-    return b2_0;
 }
 
 bool sAreaExt::isPartsStage() {
@@ -589,9 +564,29 @@ u32 sAreaExt::getPartsSize(u32 index) {
     return pCtrl->getAreaSize(areaNo);
 }
 
-__attribute__((weak)) MT_CTSTR sAreaExt::getPartsFileName(u32 index) {
-    DDON_STUB("sAreaExt::getPartsFileName")
-    return {};
+MT_CTSTR sAreaExt::getPartsFileName(u32 index) {
+    aStage* pStg = getCurrentStage();
+    if (pStg == nullptr) {
+        return nullptr;
+    }
+    uStagePartsCtrl* pCtrl = pStg->getStagePartsCtrl();
+    if (pCtrl == nullptr) {
+        return nullptr;
+    }
+    s32 areaNo;
+    cStageCtrl::Area* pArea = sGame::getInstance()->getStageCtrl().getArea(index);
+    if (pArea == nullptr) {
+        return nullptr;
+    }
+    areaNo = pArea->mAreaNo;
+    if (areaNo < 0) {
+        return nullptr;
+    }
+    if (pCtrl->getMdlSdlPath(areaNo) != nullptr) {
+        MtFilePath path(pCtrl->getMdlSdlPath(areaNo));
+        return strstr(pCtrl->getMdlSdlPath(areaNo), path.getFileName());
+    }
+    return nullptr;
 }
 
 s32 sAreaExt::getPartsGroupNo(u32 index) {
@@ -611,9 +606,24 @@ s32 sAreaExt::getPartsGroupNo(u32 index) {
     return groupNo;
 }
 
-__attribute__((weak)) u32 sAreaExt::getStageAreaNo(MtVector3& pos) {
-    DDON_STUB("sAreaExt::getStageAreaNo")
-    return {};
+u32 sAreaExt::getStageAreaNo(MtVector3& pos) {
+    aStage* pStg = getCurrentStage();
+    if (pStg == nullptr) {
+        return 0;
+    }
+    uStageJointCtrl* pJntCtrl = pStg->getStageJointCtrl();
+    if (pJntCtrl != nullptr) {
+        MtVector3 real_pos = sWorldOffset::getInstance()->getRealPos(pos);
+        return pJntCtrl->getInsideAreaNo(real_pos);
+    }
+    uStagePartsCtrl* pPtsCtrl = pStg->getStagePartsCtrl();
+    if (pPtsCtrl != nullptr) {
+        s32 x = 0;
+        s32 z = 0;
+        pPtsCtrl->calcPartsArea(pos, x, z);
+        return z;
+    }
+    return 0;
 }
 
 uSoundOcclusion* sAreaExt::getSoundOcclusion() {
@@ -656,9 +666,9 @@ u8 sAreaExt::getRecommendLevel(s32 stgNo) const {
 }
 
 bool sAreaExt::isDisableCreateCharacter(s32 stgNo) const {
-    // Approximate from the ELF
-    if (static_cast<unsigned int>(stgNo - 150) <= 10) {
-        return static_cast<bool>((1027u >> (static_cast<unsigned char>(stgNo + 106) & 31)) & 1u);
+    stgNo -= 150;
+    if (static_cast<unsigned int>(stgNo) <= 10) {
+        return static_cast<bool>((1027u >> stgNo) & 1u);
     } else {
         return false;
     }
@@ -672,25 +682,7 @@ bool sAreaExt::checkReadyBit(u32 index) {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->isNotifySync(mReadyBit, static_cast<s32>(index));
 }
 
-void sAreaExt::createProperty(MtPropertyList& s) {
-    this->sArea::createProperty(s);
-}
-
-__attribute__((weak)) void sAreaExt::addMenuDDO(MtPropertyList& s, sArea::AreaInfo* pinfo) {
-    DDON_STUB("sAreaExt::addMenuDDO")
-    /* stub */
-}
-
-__attribute__((weak)) void sAreaExt::updateLoadingInfo() {
-    DDON_STUB("sAreaExt::updateLoadingInfo")
-    /* stub */
-}
-
-inline sAreaExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sAreaExt::MyDTI sAreaExt::DTI("sAreaExt", &::sArea::DTI, 28832ul, 0u, 0u);
-
-MtObject* sAreaExt::MyDTI::newInstance() const {
-    return new (16u) sAreaExt;
+const MtDTI& sAreaExt::getDTI() const {
+    return sAreaExt::DTI;
 }
 

@@ -342,9 +342,6 @@ inline void uGUIQuestDelivery::setIndexData(nQuest::cGUIDeliveryData* pIndexData
     this->mpIndexData = pIndexData;
 }
 
-inline uGUIQuestDelivery::stVar::stVar() {
-}
-
 inline uGUIQuestDelivery::stQuestTitle::stQuestTitle() {
     this->mpObjMsgName = nullptr;
     this->mpInstNull = nullptr;
@@ -390,12 +387,50 @@ inline MtAllocator* uGUIQuestDelivery::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestDelivery::DTI);
 }
 
+inline uGUIQuestDelivery::cListInfo* uGUIQuestDelivery::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mQuest.mListCtrl.getInfo(index));
+}
+
+inline MT_CTSTR uGUIQuestDelivery::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDDeliveryRes, index);
+}
+
+inline const MtTypedArray<nQuest::cDeliveredItemInfo::cDeliverCharacterInfo>* uGUIQuestDelivery::getSetData(u32 itemId) {
+    if (mpIndexData == nullptr) {
+        return nullptr;
+    }
+    const nQuest::cQuestDeliveredInfo* pSetInfo = sQuestManagerExt::getInstance()->getQuestDeliveredInfo(mpIndexData->getScheduleId());
+    if (pSetInfo == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < pSetInfo->mItemList.length(); i++) {
+        const nQuest::cDeliveredItemInfo* pItem = pSetInfo->mItemList[i];
+        if (pItem != nullptr && pItem->mItemId == itemId) {
+            return &pItem->mCharacterDeliverInfo;
+        }
+    }
+    return nullptr;
+}
+
 inline void* uGUIQuestDelivery::operator new(size_t sz, u32 align) {
     return uGUIQuestDelivery::getAllocator()->memAlloc(sz, align, uGUIQuestDelivery::DTI.getID());
 }
 
 inline void uGUIQuestDelivery::setMode(u32 mode) {
     mMode = mode;
+}
+
+inline void uGUIQuestDelivery::setupListSequence(uGUIBase::cScrollListItemBase* pItemBase, const nQuest::cGUIDeliveryData* pData, u32 index) {
+    if (pItemBase == nullptr || pData == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    if (pData->isPreWaitDeliver()) {
+        setSequenceId(pItem->mpInstAnim, 7, true);
+    } else {
+        u32 seq_id = (mQuest.mListCtrl.mListPos == index) ? 4 : 1;
+        setSequenceId(pItem->mpInstAnim, seq_id, true);
+    }
 }
 
 inline void uGUIQuestDelivery::setupWindowActive() {
@@ -416,6 +451,22 @@ inline void uGUIQuestDelivery::setupWindowActive() {
         }
         break;
     }
+}
+
+inline uGUIQuestDelivery::cDeliveryItem::cDeliveryItem(const MtString& name, u32 num) : mItemName(name), mItemNum(num) {
+}
+
+inline uGUIQuestDelivery::stItem::stItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgBagVal(nullptr), mpObjMsgBoxVal(nullptr), mpObjMsgTerm(nullptr), mpObjMsgTermVal(nullptr), mpObjTexBag(nullptr), mpObjTexBox(nullptr) {
+}
+
+inline uGUIQuestDelivery::stItemList::stItemList() : mpInstNull(nullptr), mpInstAnimWindow(nullptr), mpObjMsgListTitle(nullptr), mpObjMsgQuestName(nullptr) {
+}
+
+inline uGUIQuestDelivery::stQuestList::stQuestList() : mpInstAnimFrame(nullptr), mpInstAnimMask(nullptr), mpObjMsgTitle(nullptr), mpObjMsgSubTitle(nullptr) {
+}
+
+inline uGUIQuestDelivery::stVar::stVar() : icon_item(0), param_cr_txt_x(0), param_cr_txt_y(0), param_list(0), param_item(0) {
+    // unproven
 }
 
 inline void uGUIQuestDelivery::operator delete(void* p_addr) {

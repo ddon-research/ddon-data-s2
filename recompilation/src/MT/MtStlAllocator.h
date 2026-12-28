@@ -25,6 +25,19 @@ public:
     void deallocate(pointer block, size_type);
 };
 
+// Included after the classes: the generic bodies below need these complete.
+#include "MtMemory.h"
+
 template <typename Type>
 inline MtStlAllocator<Type>::MtStlAllocator() {
+}
+
+template <typename Type>
+inline auto MtStlAllocator<Type>::allocate(size_type num) -> pointer {
+    return static_cast<pointer>(::MtMemory::getAllocator(3)->memAlloc(num * sizeof(Type), 16u));
+}
+
+template <typename Type>
+inline void MtStlAllocator<Type>::deallocate(pointer block, size_type) {
+    ::MtMemory::getAllocator(3)->memFree(block);
 }

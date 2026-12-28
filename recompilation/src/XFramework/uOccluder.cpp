@@ -14,11 +14,19 @@
 #define DDON_STUB(name)
 #endif
 
-void uOccluder::usage() {
+inline uOccluder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOccluder::MyDTI uOccluder::DTI("uOccluder", &::cUnit::DTI, 144ul, 0u, 0u);
+
+inline uOccluderMover::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOccluderMover::MyDTI uOccluderMover::DTI("uOccluderMover", &::uCoord::DTI, 272ul, 0u, 0u);
+
+MtObject* uOccluder::MyDTI::newInstance() const {
+    return new (16u) uOccluder;
 }
 
-const MtDTI& uOccluder::getDTI() const {
-    return uOccluder::DTI;
+void uOccluder::usage() {
 }
 
 uOccluder::~uOccluder() {
@@ -31,29 +39,21 @@ void uOccluder::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQuad[1]", &mQuad[1], 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mQuad[2]", &mQuad[2], 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mQuad[3]", &mQuad[3], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "fitting", static_cast<MT_MFUNC>(&::uOccluder::fitting), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "fitting", static_cast<MT_MFUNC>(&::uOccluder::fitting), 0u);
+}
+
+void uOccluder::fitting() {
+    MtVector3 normal = (mQuad[1] - mQuad[0]).outerProduct(mQuad[2] - mQuad[0]).normalizeFast();
+    f32 dist = mQuad[0].innerProduct(normal);
+    mQuad[3] += normal * (dist - mQuad[3].innerProduct(normal));
 }
 
 MtUI* uOccluder::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-__attribute__((weak)) void uOccluder::fitting() {
-    DDON_STUB("uOccluder::fitting")
-    /* stub */
-}
-
-inline uOccluder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uOccluder::MyDTI uOccluder::DTI("uOccluder", &::cUnit::DTI, 144ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uOccluder::MyDTI::newInstance() const {
-    DDON_STUB("uOccluder::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& uOccluderMover::getDTI() const {
-    return uOccluderMover::DTI;
+MtObject* uOccluderMover::MyDTI::newInstance() const {
+    return new (16u) uOccluderMover;
 }
 
 uOccluderMover::~uOccluderMover() {
@@ -80,11 +80,27 @@ void uOccluderMover::moveAfter() {
     t0->mWorld.m[3] = mWmat.m[3];
 }
 
-inline uOccluderMover::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uOccluder::getDTI() const {
+    return uOccluder::DTI;
+}
 
-uOccluderMover::MyDTI uOccluderMover::DTI("uOccluderMover", &::uCoord::DTI, 272ul, 0u, 0u);
+const MtDTI& uOccluderMover::getDTI() const {
+    return uOccluderMover::DTI;
+}
 
-MtObject* uOccluderMover::MyDTI::newInstance() const {
-    return new (16u) uOccluderMover;
+inline void* uOccluder::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uOccluder::DTI.::MtDTI::getID());
+}
+
+inline uOccluder::uOccluder() {
+    // unproven
+    if (!sOccluder::getInstance()->add(this)) {
+        kill();
+    }
+    mQuad[0] = MtVector3(100.0f, 100.0f, 0.0f);
+    mQuad[1] = MtVector3(-100.0f, 100.0f, 0.0f);
+    mQuad[2] = MtVector3(-100.0f, -100.0f, 0.0f);
+    mQuad[3] = MtVector3(100.0f, -100.0f, 0.0f);
 }
 

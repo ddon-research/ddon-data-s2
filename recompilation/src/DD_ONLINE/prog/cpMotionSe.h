@@ -115,6 +115,24 @@ inline void cpMotionSe::clearSeqFilter() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rSoundAreaInfo.h"
+
+inline void cpMotionSe::setAttributeRequest(rSoundRequest* pReq, u32 index, bool isClear) {
+    mMotionSe.setAttributeRequest(pReq, index, isClear);
+}
+
+inline void cpMotionSe::setAttributeRequestAll(rSoundAreaInfo* pInfo, bool isClear) {
+    if (pInfo != nullptr) {
+        for (u32 i = 0; i < uSoundMotionSe::ATTRIBUTE_SE_REQUEST_NUM; i++) {
+            rSoundRequest* pReq = pInfo->getAttributeRes(i);
+            setAttributeRequest(pReq, i, isClear);
+        }
+    }
+}
+
+inline void cpMotionSe::setSeqFilter(u32 seq) {
+    mMotionSe.setSeqFilter(seq);
+}
 
 inline MtAllocator* cpMotionSe::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpMotionSe::DTI);

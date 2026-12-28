@@ -1363,6 +1363,17 @@ inline void* cEmActWarpStart::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uEnemy.h"
+
+inline void cEmActPointJump::setJumpParam() {
+    mParabolicMoveCtrl.initParabolicParam(mpEnemy->getWorldPos(), mpEnemy->getTargetPos(), 200.0f, 5.0f);
+}
+
+inline void cEmActPointJump::updateJumpParam() {
+    MtVector3 newPos;
+    mParabolicMoveCtrl.updateParabolic(newPos, mpEnemy->getWorldPos(), mpEnemy->getDeltaTime());
+    mpEnemy->setPos(newPos);
+}
 
 inline void* cEmActAngryStart::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cEmActAngryStart::DTI)->memAlloc(sz, align, ::cEmActAngryStart::DTI.::MtDTI::getID());

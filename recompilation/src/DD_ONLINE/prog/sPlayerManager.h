@@ -36,11 +36,13 @@ class rOcdStatusParamRes;
 class rPrologueHmStatus;
 class sAIPawnSys;
 class sCameraExt;
+class sControlManager;
 class sEffectExt;
 class sOmManager;
 class sSoundManager;
 class sTalkManager;
 class uBaseModel;
+class uCharacter;
 class uDDOModel;
 class uGUIGaugeEnemy;
 class uGUIGaugeNpc;
@@ -74,10 +76,12 @@ class sPlayerManager : public sUnitManager
     friend class nSessionManager::cNetSessionManager;
     friend class sAIPawnSys;
     friend class sCameraExt;
+    friend class sControlManager;
     friend class sEffectExt;
     friend class sOmManager;
     friend class sSoundManager;
     friend class sTalkManager;
+    friend class uCharacter;
     friend class uGUIGaugeEnemy;
     friend class uGUIGaugeNpc;
     friend class uGUIGaugeNpcBase;
@@ -240,6 +244,7 @@ inline uPlayer* sPlayerManager::getMyPlayer() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sMain.h"
 
 inline bool sPlayerManager::isCheckHpMaxOver() const {
     return mIsCheckHpMaxOver;
@@ -249,8 +254,33 @@ inline void sPlayerManager::setIsCheckHpMaxOver(bool flg) {
     mIsCheckHpMaxOver = flg;
 }
 
+inline void sPlayerManager::setIsLobbyJoin(bool flg) {
+    mIsLobbyJoin = flg;
+}
+
+inline void sPlayerManager::setWarpCheatCntEm(u32 NewValue) {
+    mWarpCheatCntEm = NewValue;
+}
+
+inline void sPlayerManager::setWarpCheatCntHm(u32 NewValue) {
+    mWarpCheatCntHm = NewValue;
+}
+
 inline void sPlayerManager::setWeakeningTimer(f32 time) {
     mWeakeningTimer = time;
+}
+
+inline void sPlayerManager::updatePawn() {
+    updatePawnFarLost();
+    updatePawnLobbyHeal();
+}
+
+inline void sPlayerManager::updateWeakeningTimer() {
+    f32 sub_time = sMain::getInstance()->getDeltaTime();
+    mWeakeningTimer -= sub_time;
+    if (mWeakeningTimer <= 0.0f) {
+        mWeakeningTimer = 0.0f;
+    }
 }
 
 inline MtAllocator* sPlayerManager::getAllocator() {

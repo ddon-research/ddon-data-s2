@@ -46,12 +46,14 @@ class cGameTime;
 class cGameWeather;
 class cGroupParam;
 class cMenuEntryBoardItem;
+class cMenuGetItemBaggageListToServer;
 class cMenuGetItemListToServer;
 class cNetGameServer;
 class cPlayPointInfo;
 class cPlayerExpTable;
 class cQuestSvRequestManager;
 class cQuestTask;
+class cQuestUnitManager;
 class cSeedGameSvConnection;
 class cSeedLoginSvConnection;
 class cStageCtrl;
@@ -118,9 +120,11 @@ class uDDOModel;
 class uFade;
 class uGUIAreaMaster;
 class uGUICharacterSelect;
+class uGUICraft;
 class uGUIEngageInfo;
 class uGUIMapMini;
 class uGUIMenuComm;
+class uGUIMissionResult;
 class uGUIOption;
 class uGUIPhoto;
 class uGUIPopRimStone;
@@ -211,15 +215,19 @@ class sGame : public cSystem
     friend class aLobby;
     friend class aMenu;
     friend class aStage;
+    friend class cCharacterData;
+    friend class cChargeEffectUID;
     friend class cContextPlayerInfo;
     friend class cCycleQuestManagerBase;
     friend class cGUIUtility;
     friend class cGroupParam;
     friend class cMenuEntryBoardItem;
+    friend class cMenuGetItemBaggageListToServer;
     friend class cMenuGetItemListToServer;
     friend class cNetGameServer;
     friend class cQuestSvRequestManager;
     friend class cQuestTask;
+    friend class cQuestUnitManager;
     friend class cSeedGameSvConnection;
     friend class cSeedLoginSvConnection;
     friend class cTalkStateAppraise;
@@ -263,9 +271,11 @@ class sGame : public cSystem
     friend class uControl;
     friend class uGUIAreaMaster;
     friend class uGUICharacterSelect;
+    friend class uGUICraft;
     friend class uGUIEngageInfo;
     friend class uGUIMapMini;
     friend class uGUIMenuComm;
+    friend class uGUIMissionResult;
     friend class uGUIOption;
     friend class uGUIPhoto;
     friend class uGUIPopRimStone;
@@ -1053,11 +1063,21 @@ inline u32 sGame::getPartyWarpSecOrigin() {
 
 #include <string.h>
 inline MtAllocator* cChargeEffectUID::getAllocator() {
+    // unproven
     return ::MtMemoryAllocator::getAllocator(::cChargeEffectUID::DTI);
 }
 
 inline u8 cChargeEffectUID::getRefChargeEffectUID(u32 index) const {
     return mpRefChargeEffectUID[index];
+}
+
+inline bool cChargeEffectUID::isChargeEffectIndex(s32 index) const {
+    if (mpRefChargeEffectUID != nullptr) {
+        if (getRefChargeEffectUID(index) != 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
 inline void cChargeEffectUID::setRefChargeEffectUID(const u8& NewValue, u32 index) {
@@ -1075,9 +1095,30 @@ inline void sGame::clearPawnValue() {
     mPawnCreateItemNum = 10;
 }
 
+inline cCharacterData::stAreaMasterInfo* sGame::getAreaMasterInfo() {
+    // unproven
+    return &mCharData.mCharData.mAreaMasterInfo;
+}
+
 inline cCharacterData* sGame::getCharData() {
     // unproven
     return &mCharData;
+}
+
+inline u32 sGame::getChargeEffectAttr(nGpCourse::E_GP_COURSE_EFFECT chargeId) const {
+    if (chargeId < nGpCourse::GP_COURSE_EFFECT_MAX) {
+        return mChargeEffectParam[chargeId].mAttr;
+    }
+    return 0;
+}
+
+inline s32 sGame::getChargeEffectIdx(nGpCourse::E_GP_COURSE_EFFECT chargeId, s32 startIdx) const {
+    for (s32 i = startIdx; i < getChargeEffectUIDNum(); i++) {
+        if (mPacketGPCourseInfo.m_Effects[i]->m_unEffectID == chargeId) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 inline s32 sGame::getChargeEffectUIDIdx(u32 chargeUID) const {
@@ -1092,6 +1133,10 @@ inline s32 sGame::getChargeEffectUIDIdx(u32 chargeUID) const {
 
 inline u32 sGame::getChargeEffectUIDNum() const {
     return getGPCourseEffectParamVec().length();
+}
+
+inline s32 sGame::getFadeType() const {
+    return mFadeType;
 }
 
 inline cCharacterData::stJobMasterInfo* sGame::getJobMasterInfo() {
@@ -1118,6 +1163,18 @@ inline void sGame::initKeepArc() {
     mKeepOm.deleteAll(true);
 }
 
+inline bool sGame::isEventTreeHIGH() const {
+    return mEventTreeHIGH;
+}
+
+inline bool sGame::isNewGame() const {
+    return mIsNewGame;
+}
+
+inline bool sGame::isOpeningMovieLook() {
+    return mIsOpeningMovieLook;
+}
+
 inline bool sGame::isParty(s32 memberIndex) {
     return memberIndex >= 0 && mIsParty[memberIndex];
 }
@@ -1130,12 +1187,38 @@ inline bool sGame::isPlayerEditNow() const {
     return mIsPlayerEditNow;
 }
 
+inline void sGame::onDisableActionPlayer() {
+    mDisableActionPlayer = true;
+}
+
+inline void sGame::releaseKeepAll() {
+    releaseKeepArc();
+    releaseKeepGUI();
+    releaseKeepTex();
+    releaseKeepOm();
+}
+
 inline void sGame::setChargeEffectUID(u32 chargeUID, bool flag) {
     mChargeEffectUID.setChargeEffectUID(chargeUID, flag);
 }
 
+inline void sGame::setIsNewGame(bool flag) {
+    mIsNewGame = flag;
+}
+
 inline void sGame::setIsPlayerEditNow(bool flag) {
     mIsPlayerEditNow = flag;
+}
+
+inline void sGame::setIsReqChangeServer(bool flag) {
+    mIsReqChangeServer = flag;
+}
+
+inline void sGame::setIsReqJumpStageFromLobby(bool flag) {
+    this->mIsReqJumpStageFromLobby = flag;
+}
+
+inline sGame::chargeCourseParam::chargeCourseParam() : mIsEnable(false), mEndTime(0) {
 }
 
 inline void* cChargeEffectUID::operator new(size_t sz, u32 align) {

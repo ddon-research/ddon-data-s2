@@ -182,6 +182,38 @@ inline u64 uGUIPPShopBuy::getItemPrice() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIPPShopBuy::isActiveBuy() {
+    return mIsActive;
+}
+
+inline bool uGUIPPShopBuy::isBuyCheck() {
+    if ((mBagNum + getItemNum()) != 0) {
+        if (mSavePrice >= (getItemPrice() * (mBagNum + getItemNum()))) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool uGUIPPShopBuy::isCancel() {
+    return mIsCancel;
+}
+
+inline bool uGUIPPShopBuy::isDecide() {
+    return mIsDecide;
+}
+
+inline void uGUIPPShopBuy::setFocusBuy(bool isFocus) {
+    mIsFocus = isFocus;
+    if (mpCtrl != nullptr) {
+        if (isFocus) {
+            mpCtrl->clrCtrlF(8u);
+        }
+        mpCtrl->setFocus(isFocus);
+    }
+    setWindowActive(isFocus);
+}
+
 inline MtAllocator* uGUIPPShopBuy::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPPShopBuy::DTI);
 }

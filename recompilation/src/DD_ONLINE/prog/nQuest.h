@@ -27,6 +27,7 @@ class cCycleQuestManagerBase;
 class cCycleQuestSubCategoryManager;
 class cEndContentsManager;
 class cQuestDeliverManager;
+class cQuestResourceManager;
 class cQuestSyncDataManager;
 class cQuestTask;
 class cTalkStateCycle;
@@ -635,6 +636,7 @@ namespace nQuest {
     {
         friend class ::cCycleQuestManagerBase;
         friend class ::cEndContentsManager;
+        friend class ::cQuestResourceManager;
         friend class nQuest::cCycleContentsSituationInfo;
         friend class nQuest::cEndContentsGroupQuestInfo;
         friend class nQuest::cGUIInfoData;
@@ -644,6 +646,7 @@ namespace nQuest {
         friend class nQuest::cScheduleInfo;
         friend bool nQuest::isDispActiveQuest(nQuest::SCHEDULE_ID ScheduleId);
         friend class ::sQuestManagerExt;
+        friend class ::sTalkManager;
     public:
         operator unsigned int() const;
         bool operator==(nQuest::QUEST_ID id) const;
@@ -891,6 +894,7 @@ namespace nQuest {
 
     class cQuestDeliverRequestInfo : public nQuest::cQuestInfoBase
     {
+        friend class ::cQuestTask;
     public:
         class MyDTI;
     public:
@@ -1162,6 +1166,7 @@ namespace nQuest {
 
     class cCycleContentsInfo : public nQuest::cQuestInfoBase
     {
+        friend class ::sQuestManagerExt;
     public:
         enum
         {
@@ -1400,6 +1405,7 @@ namespace nQuest {
 
     class cGUINewspaperRecommededQuestInfo : public nQuest::cGUINewspaperSetQuestInfo
     {
+        friend class ::sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -2551,6 +2557,7 @@ namespace nQuest {
 
     class cGUINewspaperSetQuestInfoList : public ::MtTypedArray<nQuest::cGUINewspaperSetQuestInfo>
     {
+        friend class ::sQuestManagerExt;
     public:
         u32 getAreaId() const;
         u32 getUnderBaseLevel() const;
@@ -2938,14 +2945,60 @@ inline u32 nQuest::cGUINewspaperSetQuestInfoList::getOverBaseLevel() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 nQuest::cCycleContentsInfo::getContentsSubCategory() const {
+    return mCycleContentsSubCategory;
+}
+
+inline bool nQuest::cCycleContentsInfo::isCreateRanking() const {
+    return mIsCreateRanking;
+}
+
 inline nQuest::cCycleContentsPersonalRankInfo::cCycleContentsPersonalRankInfo() : mContentType(0), mRank(0), mScore(0), mUpdateTime(2014, 5, 16, 4, 0, 0) {
+}
+
+inline nQuest::cCycleContentsPersonalRankInfo::cCycleContentsPersonalRankInfo(u8 contentType, u32 rank, u32 score, MtTime time) : mContentType(contentType), mRank(rank), mScore(score), mUpdateTime(time) {
 }
 
 inline MtTime nQuest::cCycleContentsPersonalRankInfo::getUpdateTime() const {
     return mUpdateTime;
 }
 
+inline u32 nQuest::cCycleContentsResultInfo::getDieCount() const {
+    return mDieCount;
+}
+
+inline u32 nQuest::cCycleContentsResultInfo::getPointDownRate() const {
+    return mPointDownRate;
+}
+
+inline u32 nQuest::cCycleContentsResultInfo::getResultPointTotal() const {
+    return mResultPointTotal;
+}
+
+inline bool nQuest::cCycleContentsResultInfo::isCreateRanking() const {
+    return mIsCreateRanking;
+}
+
 inline nQuest::cGUIListData::cGUIListData() : mScheduleId(::nQuest::INVALID_SCHEDULE_ID) {
+}
+
+inline bool nQuest::cGUINewspaperSetQuestInfo::isPartyRecommanded() const {
+    bool isParty = false;
+    const u32 enemyNum = getTargetEnemyListNum();
+    for (u32 idx = 0; idx < enemyNum; idx++) {
+        if (isTargetEnemyParty(idx)) {
+            isParty = true;
+            break;
+        }
+    }
+    return isParty;
+}
+
+inline bool nQuest::cGUINewspaperSetQuestInfo::isTargetEnemyParty(u32 idx) const {
+    if (idx >= getTargetEnemyListNum()) {
+        return false;
+    }
+    return mTargetEnemyArray[idx]->mIsPartyRecommanded;
 }
 
 inline u32 nQuest::cOrderCondition::getConditionParam1() const {

@@ -127,9 +127,27 @@ inline void* uGUIAnnounce::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
-#include "../../MT/MtColor.h"
 #include "../../MT/MtMemoryAllocator.h"
-#include "../../XFramework/cGUIObject.h"
+
+inline void uGUIAnnounce::adjustWindowColor() {
+    if (mpObjColAdjWindow != nullptr) {
+        const MtColor color = mColor == COLOR_BLUE ? MtColor(0, 155, 255, 0) : MtColor(200, 15, 15, 0);
+        mpObjColAdjWindow->setAmbientColor(color);
+    }
+    if (mpObjColAdjText != nullptr) {
+        const MtColor color = mColor == COLOR_BLUE ? MtColor(0, 98, 166, 0) : MtColor(166, 0, 0, 0);
+        mpObjColAdjText->setAmbientColor(color);
+    }
+}
+
+inline void uGUIAnnounce::adjustWindowSize() {
+    if (mpObjMsg != nullptr) {
+        s32 h = mWindowSizeCtrl.getDefaultCenterSize().h * mpObjMsg->getLineNum(0);
+        MtSize size(mpObjMsg->mMsgWidth, h);
+        mWindowSizeCtrl.setWindowSize(uGUIBase::cAdjustableWindow::CELL_CT, size, MtFloat2::Zero, uGUIBase::cAdjustableWindow::CELL_CC);
+        mpObjMsg->setPositionY(mWindowSizeCtrl.getPos(uGUIBase::cAdjustableWindow::CELL_CC).y);
+    }
+}
 
 inline void uGUIAnnounce::setType(u32 type) {
     mType = type;
@@ -149,22 +167,4 @@ inline MtAllocator* uGUIAnnounce::getAllocator() {
 
 inline void uGUIAnnounce::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIAnnounce::DTI)->memFree(p_addr);
-}
-
-inline void uGUIAnnounce::adjustWindowColor() {
-    if (this->mpObjColAdjWindow != nullptr) {
-        if (this->mColor != 0) {
-            this->mpObjColAdjWindow->mAmbientColor.rgba = 0xF0FC8;
-        } else {
-            this->mpObjColAdjWindow->mAmbientColor.rgba = 0xFF9B00;
-        }
-    }
-    if (this->mpObjColAdjText == nullptr) {
-        return;
-    }
-    if (this->mColor != 0) {
-        this->mpObjColAdjText->mAmbientColor.rgba = 166;
-    } else {
-        this->mpObjColAdjText->mAmbientColor.rgba = 0xA66200;
-    }
 }

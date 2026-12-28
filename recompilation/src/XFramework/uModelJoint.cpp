@@ -21,6 +21,169 @@
 #define DDON_STUB(name)
 #endif
 
+MtObject* uModel::Constraint::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+MtObject* uModel::JointDAGNode::MyDTI::newInstance() const {
+    return new (16u) JointDAGNode;
+}
+
+MtObject* uModel::Joint::MyDTI::newInstance() const {
+    return new (16u) uModel::Joint;
+}
+
+void* uModel::Joint::operator new[](size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uModel::Joint::DTI)->memAlloc(sz, align, uModel::Joint::DTI.mID);
+}
+
+void uModel::Joint::operator delete[](void* p_addr) {
+    MtMemoryAllocator::getAllocator(uModel::Joint::DTI)->memFree(p_addr);
+}
+
+uModel::Joint* uModel::Joint::getParentJoint() {
+    if (mParentIndex != 255) {
+        return &mpModel->mJoint[mParentIndex];
+    } else {
+        return nullptr;
+    }
+}
+
+static auto ddon_emit_0x01b63590 __attribute__((used)) = &uModel::Joint::getParentIndex;
+
+MtUI* uModel::Joint::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void uModel::Joint::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAttr", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getAttr), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setAttr), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mParent", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getParentIndex), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setParentIndex), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mSymmetry", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getSymmetryIndex), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setSymmetryIndex), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mType", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getType), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setType), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mNo", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getNo), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setNo), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U8, "mCalcNo", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getCalcNo), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mChildNum", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getChildNum), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mLength", &mLength, 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOffset", &mOffset, 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShaderAttributes", &mShaderAttributes, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpConstraint", reinterpret_cast<MtObject* *>(&mpConstraint), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuat", &mQuat, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScale", &mScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTrans", &mTrans, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepth", &mDepth, 0u, 0u);
+}
+
+static auto ddon_emit_0x01b635a0 __attribute__((used)) = &uModel::Joint::getAttr;
+
+static auto ddon_emit_0x01b635b0 __attribute__((used)) = &uModel::Joint::setAttr;
+
+static auto ddon_emit_0x01b635c0 __attribute__((used)) = &uModel::Joint::setParentIndex;
+
+static auto ddon_emit_0x01b635d0 __attribute__((used)) = &uModel::Joint::getSymmetryIndex;
+
+static auto ddon_emit_0x01b635e0 __attribute__((used)) = &uModel::Joint::setSymmetryIndex;
+
+static auto ddon_emit_0x01b635f0 __attribute__((used)) = &uModel::Joint::getType;
+
+static auto ddon_emit_0x01b63600 __attribute__((used)) = &uModel::Joint::setType;
+
+static auto ddon_emit_0x01b63610 __attribute__((used)) = &uModel::Joint::getNo;
+
+static auto ddon_emit_0x01b63620 __attribute__((used)) = &uModel::Joint::setNo;
+
+u8 uModel::Joint::getCalcNo() {
+    if (mpModel == nullptr || mpModel->mJointDepthTable == nullptr) {
+        return 0xFF;
+    }
+    const u8* table = mpModel->mJointDepthTable;
+    const u32 idx = mpModel->mJointTable[mNo];
+    const u32 n = mpModel->mJointNum;
+    for (u32 i = 0; i < n; ++i) {
+        if (table[i] == idx) {
+            return i;
+        }
+    }
+    return 0xFF;
+}
+
+static auto ddon_emit_0x01b63630 __attribute__((used)) = &uModel::Joint::getChildNum;
+
+void uModel::Joint::setConstraint(uModel::Constraint* pc) {
+    mpConstraint = pc;
+    if (mpModel != nullptr) {
+        if (mpModel->isEnable()) {
+            mpModel->mMotionCalcFlag |= uModel::Motion::A_MODE_CONSTRAINT;
+            mpModel->setPreUpdate(this);
+        }
+    }
+}
+
+void uModel::Joint::setQuat(const MtQuaternion& quat) {
+    mQuat = quat;
+}
+
+void uModel::Joint::inverseCalcLMat(uModel* pModel, bool Scale) {
+    MtMatrix LMat;
+    MtMatrix PMat;
+    MtVector3 PScl;
+    MtVector3 LScl;
+    if (mParentIndex == 0xff) {
+        PMat = pModel->mWmat;
+    } else {
+        PMat = pModel->mJoint[mParentIndex].mWmat;
+    }
+    LMat = mWmat;
+    if (Scale) {
+        PScl = MtVector3(PMat.m[0].length(), PMat.m[1].length(), PMat.m[2].length());
+        LScl = MtVector3(LMat.m[0].length(), LMat.m[1].length(), LMat.m[2].length());
+        PMat.m[0] = PMat.m[0].normalizeFast();
+        PMat.m[1] = PMat.m[1].normalizeFast();
+        PMat.m[2] = PMat.m[2].normalizeFast();
+        LMat.m[0] = LMat.m[0].normalizeFast();
+        LMat.m[1] = LMat.m[1].normalizeFast();
+        LMat.m[2] = LMat.m[2].normalizeFast();
+        LMat *= PMat.inverseFast();
+        mQuat.setRotationMatrix(LMat);
+        mScale.x = LScl.x / PScl.x;
+        mScale.y = LScl.y / PScl.y;
+        mScale.z = LScl.z / PScl.z;
+        mTrans.x = LMat.m[3].x / PScl.x;
+        mTrans.y = LMat.m[3].y / PScl.y;
+        mTrans.z = LMat.m[3].z / PScl.z;
+    } else {
+        LMat *= PMat.inverseFast();
+        mQuat.setRotationMatrix(LMat);
+        mTrans = LMat.pos();
+    }
+}
+
+void uModel::Joint::setWorldPos(const MtVector3& pos) {
+    mWmat.m[3] = MtVector4(pos, 1.0f);
+}
+
+void uModel::initJointLocalMatrix() {
+    if ((mMotionCalcFlag & uModel::Motion::A_MODE_JOINT_IDENTITY) != 0) {
+        for (u32 j = 0; j < mJointNum; j++) {
+            Joint* pwk = &mJoint[j];
+            pwk->mTrans = MtVector3::Zero;
+            pwk->mQuat = MtQuaternion::Identity;
+            pwk->mScale = MtVector3::One;
+        }
+    } else {
+        const MtMatrix* pLMat = mpModel->mLmat;
+        for (u32 j = 0; j < mJointNum; j++) {
+            Joint* pwk = &mJoint[j];
+            pwk->mTrans = pwk->mOffset;
+            pwk->mQuat.setRotationMatrix(pLMat[j]);
+            pwk->mScale = MtVector3::One;
+        }
+    }
+}
+
+bool uModel::isJointInitIdentity() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 4603)) & 16) >> 4);
+}
+
 void uModel::updateLocalMatrix() {
     this->uCoord::updateLocalMatrix();
     if (mCalcBuiltInIKReq) {
@@ -41,6 +204,48 @@ void uModel::updateWorldMatrix() {
     updateBoundary();
 }
 
+void uModel::updateJointWorldMatrix(const u8* jointTable, const u32 jointNum, const u32 updateWorldMode) {
+    const bool ConstraintEnable = (updateWorldMode & UPDWM_DISABLE_CONSTRAINT) == 0 && (mMotionCalcFlag & Motion::A_MODE_CONSTRAINT) != 0;
+    const bool PreUpdate = (updateWorldMode & UPDWM_PRE_UPDATE) != 0;
+    if (mUpdateJointDependencyReq) {
+        calcJointDependency();
+        mUpdateJointDependencyReq = false;
+    }
+    const u32 attr = mMotionCalcFlag;
+    CalcWMatFunction calcwmat = nullptr;
+    if ((attr & Motion::A_MODE_DISABLE_CALCJWM) == 0) {
+        if ((attr & Motion::A_MODE_NOSCALE) != 0) {
+            calcwmat = &uModel::calcWMatNoScale;
+        } else if ((attr & Motion::A_ENABLE_SCALE) != 0) {
+            if ((attr & Motion::A_SCALE_INHERIT_WDIR) != 0) {
+                calcwmat = &uModel::calcWMat;
+            } else if ((attr & Motion::A_SCALE_INHERIT_OFF) != 0) {
+                calcwmat = &uModel::calcWMatScaleGlobal;
+            } else {
+                calcwmat = &uModel::calcWMatScaleInherit;
+            }
+            mVFCullScale = 1;
+        } else {
+            calcwmat = &uModel::calcWMat;
+        }
+    }
+    for (u32 i = 0; i < jointNum; i++) {
+        Joint* pwk = &mJoint[jointTable[i]];
+        if (PreUpdate && !pwk->mPreUpdate) {
+            continue;
+        }
+        if ((pwk->mAttr & Joint::A_DISABLE_CALC_WMAT) != 0) {
+            continue;
+        }
+        if (calcwmat != nullptr) {
+            (this->*calcwmat)(pwk);
+        }
+        if (ConstraintEnable && pwk->mpConstraint != nullptr) {
+            pwk->mpConstraint->adjust(pwk, this);
+        }
+    }
+}
+
 void uModel::updateWorldMatrixEx(u32 flag) {
     this->uBaseModel::updateWorldMatrix();
     if ((flag & 4u) != 0) {
@@ -58,9 +263,101 @@ void uModel::updateWorldMatrixEx(u32 flag) {
     }
 }
 
-__attribute__((weak)) void uModel::updateJointWorldMatrix(const u8* jointTable, const u32 jointNum, const u32 updateWorldMode) {
-    DDON_STUB("uModel::updateJointWorldMatrix")
-    /* stub */
+void uModel::calcJointDependency() {
+    const u32 JntNum = mJointNum;
+    Joint* pJnt;
+    for (u32 i = 0; i < JntNum; i++) {
+        pJnt = &mJoint[i];
+        pJnt->mPreUpdate = 0;
+        pJnt->mDepth = 0xffffffff;
+        pJnt->mCalcFlag = 0;
+    }
+    for (u32 i = 0; i < JntNum; i++) {
+        calcJointDependDepth(&mJoint[i]);
+    }
+    sortJointByDepth();
+}
+
+void uModel::calcWMatNoScale(uModel::Joint* pwk) {
+    MtMatrix mat = pwk->getLocalMat();
+    mat *= pwk->getParentIndex() == 0xff ? mWmat : mJoint[pwk->getParentIndex()].mWmat;
+    pwk->mWmat = mat;
+}
+
+void uModel::calcWMat(uModel::Joint* pwk) {
+    MtMatrix mat(pwk->mQuat, pwk->mTrans);
+    mat.m[0] *= pwk->mScale.x;
+    mat.m[1] *= pwk->mScale.y;
+    mat.m[2] *= pwk->mScale.z;
+    pwk->mWmat = mat * (pwk->mParentIndex == 0xff ? mWmat : mJoint[pwk->mParentIndex].mWmat);
+}
+
+void uModel::calcWMatScaleGlobal(uModel::Joint* pwk) {
+    MtMatrix wMat(pwk->mQuat, pwk->mTrans);
+    if (pwk->mParentIndex != 0xff) {
+        Joint* pparentwk = &mJoint[pwk->mParentIndex];
+        MtMatrix parentWMat = pparentwk->mWmat;
+        const MtVector4 parentScale(parentWMat.m[0].length(), parentWMat.m[1].length(), parentWMat.m[2].length(), 1.0f);
+        const MtVector3 currentScale(pwk->mScale.x * mScale.x, pwk->mScale.y * mScale.y, pwk->mScale.z * mScale.z);
+        if (parentScale.x > 1.1920929e-07f) {
+            parentWMat.m[0] *= 1.0f / parentScale.x;
+        }
+        if (parentScale.y > 1.1920929e-07f) {
+            parentWMat.m[1] *= 1.0f / parentScale.y;
+        }
+        if (parentScale.z > 1.1920929e-07f) {
+            parentWMat.m[2] *= 1.0f / parentScale.z;
+        }
+        wMat.m[0] *= currentScale.x;
+        wMat.m[1] *= currentScale.y;
+        wMat.m[2] *= currentScale.z;
+        wMat.m[3] *= parentScale;
+        pwk->mWmat = wMat * parentWMat;
+    } else {
+        const MtVector3& scale = pwk->mScale;
+        wMat.m[0] *= scale.x;
+        wMat.m[1] *= scale.y;
+        wMat.m[2] *= scale.z;
+        pwk->mWmat = wMat * mWmat;
+    }
+}
+
+void uModel::calcWMatScaleInherit(uModel::Joint* pwk) {
+    MtMatrix wMat(pwk->mQuat, pwk->mTrans);
+    if (pwk->mParentIndex != 0xff) {
+        uModel::Joint* pparentwk = &mJoint[pwk->mParentIndex];
+        MtMatrix parentWMat = pparentwk->mWmat;
+        const MtVector4 parentScale(parentWMat.m[0].length(), parentWMat.m[1].length(), parentWMat.m[2].length(), 1.0f);
+        const MtVector3 currentScale(parentScale.x * pwk->mScale.x, parentScale.y * pwk->mScale.y, parentScale.z * pwk->mScale.z);
+        if (parentScale.x > 1.1920929e-07f) {
+            parentWMat.m[0] *= 1.0f / parentScale.x;
+        }
+        if (parentScale.y > 1.1920929e-07f) {
+            parentWMat.m[1] *= 1.0f / parentScale.y;
+        }
+        if (parentScale.z > 1.1920929e-07f) {
+            parentWMat.m[2] *= 1.0f / parentScale.z;
+        }
+        wMat.m[0] *= currentScale.x;
+        wMat.m[1] *= currentScale.y;
+        wMat.m[2] *= currentScale.z;
+        wMat.m[3] *= parentScale;
+        pwk->mWmat = wMat * parentWMat;
+    } else {
+        const MtVector3& scale = pwk->mScale;
+        wMat.m[0] *= scale.x;
+        wMat.m[1] *= scale.y;
+        wMat.m[2] *= scale.z;
+        pwk->mWmat = wMat * mWmat;
+    }
+}
+
+void uModel::recomputeLocalMatrix() {
+    u32 JntNum = mJointNum;
+    for (u32 i = 0; i < JntNum; i++) {
+        Joint* pJnt = &mJoint[i];
+        pJnt->inverseCalcLMat(this, true);
+    }
 }
 
 void uModel::calcJointDepth() {
@@ -87,237 +384,13 @@ void uModel::calcJointDepth() {
     sortJointByDepth();
 }
 
-void uModel::calcJointDependency() {
-    const u32 JntNum = mJointNum;
-    Joint* pJnt;
-    for (u32 i = 0; i < JntNum; i++) {
-        pJnt = &mJoint[i];
-        pJnt->mPreUpdate = 0;
-        pJnt->mDepth = 0xffffffff;
-        pJnt->mCalcFlag = 0;
-    }
-    for (u32 i = 0; i < JntNum; i++) {
-        calcJointDependDepth(&mJoint[i]);
-    }
-    sortJointByDepth();
-}
-
-void uModel::initJointLocalMatrix() {
-    // Approximate from the ELF
-    if ((mMotionCalcFlag & 0x10000000u) != 0) {
-        u32 v0_0 = mJointNum;
-        if (v0_0 != 0) {
-            Joint* p0_1 = mJoint;
-            for (unsigned int i0_2 = 0;;) {
-                p0_1->mTrans.x = MtVector3::Zero.x;
-                p0_1->mTrans.y = MtVector3::Zero.y;
-                p0_1->mTrans.z = MtVector3::Zero.z;
-                p0_1->mTrans.pad_ = 0.0f;
-                p0_1->mQuat = MtQuaternion::Identity;
-                p0_1->mScale.x = MtVector3::One.x;
-                p0_1->mScale.y = MtVector3::One.y;
-                p0_1->mScale.z = MtVector3::One.z;
-                p0_1->mScale.pad_ = 0.0f;
-                if ((i0_2 + 1u) < v0_0) {
-                    p0_1 += 1;
-                    i0_2 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    } else {
-        if (mJointNum != 0) {
-            const MtMatrix* pLMat = mpModel->mLmat;
-            for (unsigned int i2_8 = 0;;) {
-                Joint* t0 = mJoint;
-                t0[i2_8].mTrans.x = t0[i2_8].mOffset.x;
-                t0[i2_8].mTrans.y = t0[i2_8].mOffset.y;
-                t0[i2_8].mTrans.z = t0[i2_8].mOffset.z;
-                t0[i2_8].mTrans.pad_ = 0.0f;
-                t0[i2_8].mQuat.setRotationMatrix(mpModel->mLmat[i2_8]);
-                t0[i2_8].mScale.x = MtVector3::One.x;
-                t0[i2_8].mScale.y = MtVector3::One.y;
-                t0[i2_8].mScale.z = MtVector3::One.z;
-                t0[i2_8].mScale.pad_ = 0.0f;
-                if ((i2_8 + 1u) < mJointNum) {
-                    i2_8 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void uModel::recomputeLocalMatrix() {
-    u32 JntNum = mJointNum;
-    for (u32 i = 0; i < JntNum; i++) {
-        Joint* pJnt = &mJoint[i];
-        pJnt->inverseCalcLMat(this, true);
-    }
-}
-
-bool uModel::isJointInitIdentity() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 4603)) & 16) >> 4);
-}
-
 __attribute__((weak)) void uModel::calcJointDependDepth(uModel::Joint* pJnt) {
     DDON_STUB("uModel::calcJointDependDepth")
     /* stub */
 }
 
-void uModel::calcWMat(uModel::Joint* pwk) {
-    MtMatrix mat(pwk->mQuat, pwk->mTrans);
-    mat.m[0] *= pwk->mScale.x;
-    mat.m[1] *= pwk->mScale.y;
-    mat.m[2] *= pwk->mScale.z;
-    pwk->mWmat = mat * (pwk->mParentIndex == 0xff ? mWmat : mJoint[pwk->mParentIndex].mWmat);
-}
-
-__attribute__((weak)) void uModel::calcWMatScaleInherit(uModel::Joint* pwk) {
-    DDON_STUB("uModel::calcWMatScaleInherit")
-    /* stub */
-}
-
-__attribute__((weak)) void uModel::calcWMatScaleGlobal(uModel::Joint* pwk) {
-    DDON_STUB("uModel::calcWMatScaleGlobal")
-    /* stub */
-}
-
-void uModel::calcWMatNoScale(uModel::Joint* pwk) {
-    MtMatrix mat = pwk->getLocalMat();
-    mat *= pwk->getParentIndex() == 0xff ? mWmat : mJoint[pwk->getParentIndex()].mWmat;
-    pwk->mWmat = mat;
-}
-
 const MtDTI& uModel::Joint::getDTI() const {
     return uModel::Joint::DTI;
-}
-
-void* uModel::Joint::operator new[](size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(uModel::Joint::DTI)->memAlloc(sz, align, uModel::Joint::DTI.mID);
-}
-
-void uModel::Joint::operator delete[](void* p_addr) {
-    MtMemoryAllocator::getAllocator(uModel::Joint::DTI)->memFree(p_addr);
-}
-
-void uModel::Joint::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAttr", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getAttr), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setAttr), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mParent", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getParentIndex), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setParentIndex), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mSymmetry", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getSymmetryIndex), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setSymmetryIndex), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mType", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getType), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setType), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mNo", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getNo), reinterpret_cast<MT_MFUNC>(&::uModel::Joint::setNo), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U8, "mCalcNo", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getCalcNo), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mChildNum", reinterpret_cast<MT_MFUNC>(&::uModel::Joint::getChildNum), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mLength", &mLength, 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOffset", &mOffset, 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShaderAttributes", &mShaderAttributes, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpConstraint", reinterpret_cast<MtObject* *>(&mpConstraint), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuat", &mQuat, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mScale", &mScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTrans", &mTrans, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDepth", &mDepth, 0u, 0u);
-}
-
-MtUI* uModel::Joint::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void uModel::Joint::setQuat(const MtQuaternion& quat) {
-    mQuat = quat;
-}
-
-void uModel::Joint::setWorldPos(const MtVector3& pos) {
-    mWmat.m[3] = MtVector4(pos, 1.0f);
-}
-
-__attribute__((weak)) void uModel::Joint::inverseCalcLMat(uModel* pModel, bool Scale) {
-    DDON_STUB("uModel::Joint::inverseCalcLMat")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b635a0 __attribute__((used)) = &uModel::Joint::getAttr;
-
-static auto ddon_emit_0x01b635b0 __attribute__((used)) = &uModel::Joint::setAttr;
-
-uModel::Joint* uModel::Joint::getParentJoint() {
-    if (mParentIndex != 255) {
-        return &mpModel->mJoint[mParentIndex];
-    } else {
-        return nullptr;
-    }
-}
-
-static auto ddon_emit_0x01b63590 __attribute__((used)) = &uModel::Joint::getParentIndex;
-
-static auto ddon_emit_0x01b635c0 __attribute__((used)) = &uModel::Joint::setParentIndex;
-
-static auto ddon_emit_0x01b635d0 __attribute__((used)) = &uModel::Joint::getSymmetryIndex;
-
-static auto ddon_emit_0x01b635e0 __attribute__((used)) = &uModel::Joint::setSymmetryIndex;
-
-static auto ddon_emit_0x01b63610 __attribute__((used)) = &uModel::Joint::getNo;
-
-static auto ddon_emit_0x01b63620 __attribute__((used)) = &uModel::Joint::setNo;
-
-static auto ddon_emit_0x01b635f0 __attribute__((used)) = &uModel::Joint::getType;
-
-static auto ddon_emit_0x01b63600 __attribute__((used)) = &uModel::Joint::setType;
-
-void uModel::Joint::setConstraint(uModel::Constraint* pc) {
-    // Approximate from the ELF
-    mpConstraint = pc;
-    uModel* t0 = mpModel;
-    if (t0 != nullptr) {
-        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16);
-        if ((t0->mBeFlag - 1u) <= 1u) {
-            unsigned char t2 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 4603);
-            t0->mMotionCalcFlag = t0->mMotionCalcFlag | 0x1000000u;
-            unsigned long t3 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 160);
-            mPreUpdate = 1;
-            for (unsigned int v0_3 = (static_cast<unsigned int>(t3) >> 8) & 255u;;) {
-                if (v0_3 == 255) {
-                    break;
-                } else {
-                    Joint* t4 = t0->mJoint;
-                    unsigned long t5 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&t4[v0_3]) + 160);
-                    t4[v0_3].mPreUpdate = 1;
-                    v0_3 = (static_cast<unsigned int>(t5) >> 8) & 255u;
-                }
-            }
-        }
-    }
-}
-
-static auto ddon_emit_0x01b63630 __attribute__((used)) = &uModel::Joint::getChildNum;
-
-u8 uModel::Joint::getCalcNo() {
-    if (mpModel == nullptr || mpModel->mJointDepthTable == nullptr) {
-        return 0xFF;
-    }
-    const u8* table = mpModel->mJointDepthTable;
-    const u32 idx = mpModel->mJointTable[mNo];
-    const u32 n = mpModel->mJointNum;
-    for (u32 i = 0; i < n; ++i) {
-        if (table[i] == idx) {
-            return i;
-        }
-    }
-    return 0xFF;
-}
-
-MtObject* uModel::Joint::MyDTI::newInstance() const {
-    return new (16u) uModel::Joint;
-}
-
-MtObject* uModel::Constraint::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-const MtDTI& uModel::JointDAGNode::getDTI() const {
-    return uModel::JointDAGNode::DTI;
 }
 
 uModel::JointDAGNode::~JointDAGNode() {
@@ -329,8 +402,8 @@ uModel::JointDAGNode::~JointDAGNode() {
     mLink.mBufsiz = 0;
 }
 
-MtObject* uModel::JointDAGNode::MyDTI::newInstance() const {
-    return new (16u) JointDAGNode;
+const MtDTI& uModel::JointDAGNode::getDTI() const {
+    return uModel::JointDAGNode::DTI;
 }
 
 inline uModel::Constraint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

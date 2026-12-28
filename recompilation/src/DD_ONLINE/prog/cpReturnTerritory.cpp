@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpReturnTerritory::getDTI() const {
-    return cpReturnTerritory::DTI;
+inline cpReturnTerritory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpReturnTerritory::MyDTI cpReturnTerritory::DTI("cpReturnTerritory", &::cpComponent::DTI, 144ul, 0u, 0u);
+
+MtObject* cpReturnTerritory::MyDTI::newInstance() const {
+    return new (16u) cpReturnTerritory;
 }
 
 void* cpReturnTerritory::operator new(size_t sz, u32 align) {
@@ -37,11 +41,6 @@ cpReturnTerritory::cpReturnTerritory() {
 }
 
 cpReturnTerritory::~cpReturnTerritory() {
-}
-
-void cpReturnTerritory::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
 void cpReturnTerritory::setup() {
@@ -75,6 +74,10 @@ void cpReturnTerritory::applyWorldOffset(const MtVector3& offset, const MtVector
     mHomePoint.x = offset.x + mHomePoint.x;
     mHomePoint.y = offset.y + mHomePoint.y;
     mHomePoint.z = offset.z + mHomePoint.z;
+}
+
+f32 cpReturnTerritory::referenceLimitTimer() {
+    return 1200.0f;
 }
 
 void cpReturnTerritory::setHomePoint() {
@@ -111,10 +114,6 @@ void cpReturnTerritory::setHomePoint() {
     }
 }
 
-f32 cpReturnTerritory::referenceLimitTimer() {
-    return 1200.0f;
-}
-
 bool cpReturnTerritory::isArrivalHomePoint() {
     MtVector3 distVec = mHomePoint - mpModel->getWorldPos();
     f32 dist = distVec.lengthSq();
@@ -122,11 +121,12 @@ bool cpReturnTerritory::isArrivalHomePoint() {
     return result;
 }
 
-inline cpReturnTerritory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cpReturnTerritory::getDTI() const {
+    return cpReturnTerritory::DTI;
+}
 
-cpReturnTerritory::MyDTI cpReturnTerritory::DTI("cpReturnTerritory", &::cpComponent::DTI, 144ul, 0u, 0u);
-
-MtObject* cpReturnTerritory::MyDTI::newInstance() const {
-    return new (16u) cpReturnTerritory;
+void cpReturnTerritory::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

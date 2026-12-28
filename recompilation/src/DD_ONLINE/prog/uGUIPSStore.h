@@ -436,12 +436,274 @@ inline uGUIPSStore::cHistoryListInfo::~cHistoryListInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "uGUISystemMsg.h"
+
+inline void uGUIPSStore::adjustHistoryItem() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isMouseMode()) {
+        return;
+    }
+    uGUIBase::cVerticalList* pCtrl = mHistoryScrlList.getCtrl();
+    if (pCtrl == nullptr) {
+        return;
+    }
+    mHistoryScrlList.setListPos(pCtrl->getCurrentPos(), false);
+}
+
+inline void uGUIPSStore::adjustStationItem() {
+    uGUIBase::cVerticalList* pCtrl = mStationScrlList.getCtrl();
+    if (pCtrl == nullptr) {
+        return;
+    }
+    const s32 pos = pCtrl->getCurrentPos();
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isMouseMode()) {
+        return;
+    }
+    mStationScrlList.setListPos(pos, false);
+}
+
+inline s32 uGUIPSStore::getCurrentMenuIndex() {
+    return mCategoryCtrlMgr.getCurrentPos(MGR_ID_CATEGORY_MENU);
+}
+
+inline void uGUIPSStore::initHistoryScroll() {
+    cGUIInstance* pInstScrollBar = mpHistoryScrollBar;
+    cGUIInstance* pInstNullScroll = getInstance(60, false);
+    cGUIObject* pObjWheelArea = getObjectFromId(59, 3);
+    mHistoryScrlList.mpOwner = this;
+    mHistoryScrlList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIPSStore::updateHistoryItemDisp);
+    mHistoryScrlList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIPSStore::updateHistoryItemHide);
+    mHistoryScrlList.setup(this, pInstScrollBar, pInstNullScroll, pObjWheelArea);
+}
+
+inline void uGUIPSStore::initStationScroll() {
+    cGUIInstance* pInstScrollBar = mpStationScrollBar;
+    cGUIInstance* pInstNullScroll = getInstance(27, false);
+    cGUIObject* pObjWheelArea = getObjectFromId(25, 3);
+    mStationScrlList.mpOwner = this;
+    mStationScrlList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIPSStore::updateStationItemDisp);
+    mStationScrlList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIPSStore::updateStationItemHide);
+    mStationScrlList.setup(this, pInstScrollBar, pInstNullScroll, pObjWheelArea);
+}
+
+inline void uGUIPSStore::psstoreEventCancel() {
+    if (mDlcFlow == LIST_FLOW_STATION || mDlcFlow == LIST_FLOW_HISTORY) {
+        setFlow(LIST_FLOW_CATEGORY);
+    } else {
+        psstoreEventClose();
+    }
+}
+
+inline void uGUIPSStore::psstoreEventCateCursorUD() {
+    if (mDlcFlow == LIST_FLOW_CATEGORY) {
+        checkRequestList();
+        adjustCategoryMenuCursor();
+        adjustList();
+    }
+}
+
+inline void uGUIPSStore::psstoreEventCateDecide() {
+    if (mDlcFlow == LIST_FLOW_CATEGORY) {
+        psstoreEventShiftList();
+    }
+}
+
+inline void uGUIPSStore::psstoreEventCateLClickUD() {
+    setFlow(LIST_FLOW_CATEGORY);
+    checkRequestList();
+    adjustCategoryMenuCursor();
+    adjustList();
+}
+
+inline void uGUIPSStore::psstoreEventClose() {
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearDLCLineupBoughts();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearDLCLineupHistorys();
+    end();
+}
+
+inline void uGUIPSStore::psstoreEventHistLClick() {
+    if (mDlcFlow != LIST_FLOW_HISTORY) {
+        psstoreEventShiftHistory();
+    }
+    if (mHistoryScrlList.getCtrl() != nullptr) {
+        s32 posIndex = mHistoryScrlList.getCtrl()->getCurrentPos();
+        mHistoryScrlList.setListPos(posIndex, false);
+    }
+}
+
+inline void uGUIPSStore::psstoreEventListCursorUD() {
+    if (mDlcFlow == LIST_FLOW_STATION) {
+        if (mStationScrlList.moveEvent()) {
+            adjustStationItem();
+        }
+    } else if (mDlcFlow == LIST_FLOW_HISTORY) {
+        if (mHistoryScrlList.moveEvent()) {
+            adjustHistoryItem();
+        }
+    }
+}
+
+inline void uGUIPSStore::psstoreEventListDecide() {
+    if (mDlcFlow == LIST_FLOW_STATION) {
+        if (mpReqItemInfo == nullptr) {
+            setupItemUseDialog();
+            setFlow(LIST_FLOW_ITEM_CONFIRM);
+        }
+    } else if (mDlcFlow == LIST_FLOW_HISTORY) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
+    }
+}
+
+inline void uGUIPSStore::psstoreEventShiftList() {
+    s32 index = getCurrentMenuIndex();
+    if (index == 0) {
+        psstoreEventShiftStation();
+    } else if (index == 1) {
+        psstoreEventShiftHistory();
+    }
+}
+
+inline void uGUIPSStore::psstoreEventStatLClick() {
+    if (mDlcFlow != LIST_FLOW_STATION) {
+        psstoreEventShiftStation();
+    }
+    if (mStationScrlList.getCtrl() != nullptr) {
+        s32 posIndex = mStationScrlList.getCtrl()->getCurrentPos();
+        mStationScrlList.setListPos(posIndex, false);
+    }
+    if (mpReqItemInfo == nullptr) {
+        setupItemUseDialog();
+        setFlow(LIST_FLOW_ITEM_CONFIRM);
+    }
+}
+
+inline void uGUIPSStore::requestServer(u8 reqFlag) {
+    if (reqFlag == REQ_FLAG_ITEM_USE) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIPSStore::requestServerUseItem);
+            mServerCommandStatusRsv = cNetGameServer::COM_REQ_DLC_USE;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIPSStore::itemUseCallback);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIPSStore::requestServerUseItem);
+            mServerCommandStatus = cNetGameServer::COM_REQ_DLC_USE;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIPSStore::itemUseCallback);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    }
+}
+
+inline void uGUIPSStore::resetButtonSequence() {
+    for (u32 i = 0; i < 50; ++i) {
+        setSequence(mStationListItem[i].mpInstButton, 1);
+    }
+}
+
+inline void uGUIPSStore::resetStationItemScrl() {
+    for (u32 i = 0; i < 50; ++i) {
+        mStationListItem[i].mpInstBase->setVisible(true);
+        setSequence(mStationListItem[i].mpInstButton, 1);
+    }
+}
+
+inline void uGUIPSStore::setButtonSequence(const s32 posIndex, const u32 sequenceID) {
+    for (u32 i = 0; i < 50; ++i) {
+        if (mStationListItem[i].mItemIndex == posIndex) {
+            setSequence(mStationListItem[i].mpInstButton, sequenceID);
+        } else {
+            setSequence(mStationListItem[i].mpInstButton, 1u);
+        }
+    }
+}
+
+inline void uGUIPSStore::setEnableKey(cControl* pCtrl, bool flag) {
+    if (pCtrl != nullptr) {
+        if (flag) {
+            pCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        } else {
+            pCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    }
+}
+
+inline void uGUIPSStore::setNoticeNum() {
+    if (mpHistoryCaption) {
+        setObjectMessage(mpHistoryCaption, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 11), 0, false);
+        mpHistoryCaption->setVisible(true);
+    }
+}
+
+inline void uGUIPSStore::setSequence(cGUIInstAnimation* pInst, const u32 id) {
+    if (pInst != nullptr) {
+        pInst->setSequenceId(id);
+    }
+}
+
+inline void uGUIPSStore::setVisibleHistory(bool isVisible) {
+    for (u32 i = 0; i < HISTORY_MAX; ++i) {
+        if (mHistoryListItem[i].mpInstBase) {
+            mHistoryListItem[i].mpInstBase->setVisible(isVisible);
+        }
+    }
+}
+
+inline void uGUIPSStore::setVisibleStation(bool isVisible) {
+    for (u32 i = 0; i < STATION_MAX; ++i) {
+        if (mStationListItem[i].mpInstBase) {
+            mStationListItem[i].mpInstBase->setVisible(isVisible);
+        }
+    }
+}
+
+inline void uGUIPSStore::updateGuide() {
+    u32 dispBit = 0;
+    switch (mDlcFlow) {
+    case LIST_FLOW_STATION:
+    case LIST_FLOW_CATEGORY:
+        dispBit |= DLC_GUIDE_DECIDE;
+        break;
+    default:
+        break;
+    }
+    mGuide.setDispBit(dispBit);
+}
+
+inline void uGUIPSStore::updateItemUseDialog() {
+    if (mpGUIDialog == nullptr) {
+        return;
+    }
+    if (mpGUIDialog->mResult == RESULT_EXIT) {
+        const s32 selectIndex = mpGUIDialog->getChoicePos(-1);
+        if (selectIndex == 0) {
+            useItem();
+        } else {
+            setFlow(LIST_FLOW_STATION);
+        }
+        if (mpGUIDialog != nullptr) {
+            mpGUIDialog->kill();
+            mpGUIDialog = nullptr;
+        }
+    }
+}
 
 inline uGUIPSStore::cHistoryListInfo::cHistoryListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mDate(0) {
 }
 
+inline MtAllocator* uGUIPSStore::cHistoryListInfo::getAllocator() {
+    
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline void* uGUIPSStore::cHistoryListInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIPSStore::cHistoryListInfo::DTI)->memAlloc(sz, align, ::uGUIPSStore::cHistoryListInfo::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* uGUIPSStore::cStationListInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline MtAllocator* uGUIPSStore::getAllocator() {

@@ -78,6 +78,11 @@ inline void* uCameraEffect::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uCameraEffect::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCameraEffect::DTI);
+}
+
 inline void uCameraEffect::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCameraEffect::DTI)->memFree(p_addr);
 }

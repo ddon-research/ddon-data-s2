@@ -130,6 +130,11 @@ inline void* uGUIInputText::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIInputText::setPosScale(const MtFloat2& pos, f32 scale) {
+    mPos = pos;
+    mScale = scale;
+}
+
 inline MtAllocator* uGUIInputText::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIInputText::DTI);
 }

@@ -10,18 +10,17 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nPhysics::Mass::getDTI() const {
-    return nPhysics::Mass::DTI;
+inline nPhysics::Mass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nPhysics::Mass::MyDTI nPhysics::Mass::DTI("nPhysics::Mass", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* nPhysics::Mass::MyDTI::newInstance() const {
+    return new (16u) ::nPhysics::Mass;
 }
 
 nPhysics::Mass::Mass() {
     mMass = 0.0f;
     mInverseMass = 0.0f;
-}
-
-void nPhysics::Mass::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "mMass", &mMass, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mInverseMass", &mInverseMass, 0u, 0u);
 }
 
 void nPhysics::Mass::add(const f32 mass) {
@@ -32,6 +31,11 @@ void nPhysics::Mass::add(const f32 mass) {
     } else {
         mInverseMass = 0.0f;
     }
+}
+
+void nPhysics::Mass::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mMass", &mMass, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mInverseMass", &mInverseMass, 0u, 0u);
 }
 
 f32 nPhysics::Mass::calculate(const MtOBB& obb, const f32 density) {
@@ -54,10 +58,6 @@ f32 nPhysics::Mass::getMass() const {
     return mMass;
 }
 
-f32 nPhysics::Mass::getInverseMass() const {
-    return mInverseMass;
-}
-
 void nPhysics::Mass::setMass(f32 mass) {
     mMass = mass;
     if (mass != 0.0f) {
@@ -67,11 +67,11 @@ void nPhysics::Mass::setMass(f32 mass) {
     }
 }
 
-inline nPhysics::Mass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+f32 nPhysics::Mass::getInverseMass() const {
+    return mInverseMass;
+}
 
-nPhysics::Mass::MyDTI nPhysics::Mass::DTI("nPhysics::Mass", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* nPhysics::Mass::MyDTI::newInstance() const {
-    return new (16u) ::nPhysics::Mass;
+const MtDTI& nPhysics::Mass::getDTI() const {
+    return nPhysics::Mass::DTI;
 }
 

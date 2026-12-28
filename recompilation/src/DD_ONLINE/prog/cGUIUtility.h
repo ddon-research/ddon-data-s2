@@ -412,13 +412,17 @@ public:
 
 // Included after the classes: the generic bodies below need these complete.
 #include "Protocol/PacketData/JobMaster.h"
+#include "cAcquirementData.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
+#include "../../XFramework/cUnit.h"
+#include "rAcquirement.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
+#include "uHuman.h"
 
 template <typename T>
 void cGUIUtility::setSizeX(T p, f32 val) {
@@ -473,6 +477,11 @@ MT_CTSTR cGUIUtility::makeCharName(MtStringEx<size>& rStr, MT_CTSTR firstName, M
     return rStr.ptr();
 }
 
+template <int size>
+MT_CTSTR cGUIUtility::makeCharName(MtStringEx<size>& rStr, const CCharacterName& name) {
+    return makeCharName(rStr, name.m_wstrFirstName, name.m_wstrLastName);
+}
+
 template <int _size>
 MT_CTSTR cGUIUtility::getServerLobbyStr(MtStringEx<_size>& tmp, u32 server, u32 lobby, u8 onlineStatus) {
     if (onlineStatus == 12) {
@@ -492,6 +501,14 @@ void cGUIUtility::makeTotalClanPoint(MtStringEx<SIZE>& out, u32 totalClanPoint, 
     }
 }
 
+template <typename T>
+void cGUIUtility::setPriority(T* p, u32 prio) {
+    if (p != nullptr) {
+        p->setPriority(prio);
+    }
+}
+
+#include <stdio.h>
 inline MT_CTSTR cGUIUtility::GetFuncClassName(u32 funcClassId) {
     MT_CTSTR func_class_name = nullptr;
     if (funcClassId != 0) {
@@ -508,8 +525,117 @@ inline MT_CTSTR cGUIUtility::GetFuncClassName(u32 funcClassId) {
     return func_class_name;
 }
 
+inline const nGUIExt::HeadUiInfo* cGUIUtility::GetHeadUiInfoPtr(nGUIExt::HEAD_UI_TYPE headUiType) {
+    // workaround
+    extern const nGUIExt::HeadUiInfo elf_HeadUiInfos_253b220[15] __asm__("_ZL11HeadUiInfos") __attribute__((visibility("hidden")));
+    if (headUiType < 0 || static_cast<u32>(headUiType) >= nGUIExt::HEAD_UI_TYPE_NUM) {
+        return nullptr;
+    }
+    return &elf_HeadUiInfos_253b220[headUiType];
+}
+
+inline bool cGUIUtility::GetJobItemEquipInfo(cGUIUtility::stJobItemEquipInfo& jobItemEquipInfo, uHuman* human, nCharacterData::EQUIP_SLOT_TYPE equipSlotType) {
+    bool result = false;
+    if (human != nullptr) {
+        switch (equipSlotType) {
+        case nCharacterData::EQUIP_SLOT_JOB_ITEM_A:
+        case nCharacterData::EQUIP_SLOT_JOB_ITEM_B:
+        {
+            const u32 item_id = human->getContextInterface().getContextEquip().getEquip(equipSlotType, nCharacterData::EQUIP_TYPE_PERFORMANCE, true);
+            if (item_id != 0) {
+                rItemList::rItemParam* const item_param = sItemManager::getInstance()->getItemParam(item_id);
+                if (item_param != nullptr) {
+                    u32 item_num = 0;
+                    sItemManager::cItemBag* const item_bag = human->mpItemBag;
+                    if (item_bag != nullptr) {
+                        item_num = item_bag->getItemTotalNum(item_id);
+                    }
+                    jobItemEquipInfo.param = item_param;
+                    jobItemEquipInfo.num = item_num;
+                    jobItemEquipInfo.dispNum = item_num < 999u ? item_num : 999u;
+                    result = true;
+                }
+            }
+            break;
+        }
+        }
+    }
+    return result;
+}
+
 inline void cGUIUtility::clearMessage(cGUIObjMessage* p) {
     setMessage(p, nullptr);
+}
+
+inline f32 cGUIUtility::getCrestIconFrame(cItemParam* pParam, u32 index) {
+    return getCrestIconFrame(getCrestItemId(pParam, index));
+}
+
+inline f32 cGUIUtility::getCurrentFrame(const cGUIObjChildAnimationRoot* pObjChildAnimRoot) {
+    return pObjChildAnimRoot != nullptr ? pObjChildAnimRoot->getChildAnimationCurrentFrame() : 0.0f;
+}
+
+inline f32 cGUIUtility::getFrameCount(const cGUIObject* pObj) {
+    // unproven
+    return pObj != nullptr ? static_cast<f32>(pObj->getFrameCount()) : 0.0f;
+}
+
+inline s32 cGUIUtility::getGameElementTypeFixFrame(u32 gameElementType) {
+    rItemList::rItemParam::ELEMENT_TYPE item_param_element_type = rItemList::rItemParam::ELEMENT_TYPE_NUM;
+    switch (gameElementType) {
+    case 1:
+        item_param_element_type = rItemList::rItemParam::ELEMENT_TYPE_NONE;
+        break;
+    case 2:
+        item_param_element_type = rItemList::rItemParam::ELEMENT_TYPE_FIRE;
+        break;
+    case 3:
+        item_param_element_type = rItemList::rItemParam::ELEMENT_TYPE_ICE;
+        break;
+    case 4:
+        item_param_element_type = rItemList::rItemParam::ELEMENT_TYPE_THUNDER;
+        break;
+    case 5:
+        item_param_element_type = rItemList::rItemParam::ELEMENT_TYPE_SAINT;
+        break;
+    case 6:
+        item_param_element_type = rItemList::rItemParam::ELEMENT_TYPE_DARK;
+        break;
+    default:
+        break;
+    }
+    return getItemParamElementTypeFixFrame(item_param_element_type);
+}
+
+inline s32 cGUIUtility::getItemParamElementTypeFixFrame(u32 itemParamElementType) {
+    switch (itemParamElementType) {
+    case rItemList::rItemParam::ELEMENT_TYPE_NONE:
+        return 0;
+    case rItemList::rItemParam::ELEMENT_TYPE_FIRE:
+        return 1;
+    case rItemList::rItemParam::ELEMENT_TYPE_ICE:
+        return 2;
+    case rItemList::rItemParam::ELEMENT_TYPE_THUNDER:
+        return 3;
+    case rItemList::rItemParam::ELEMENT_TYPE_SAINT:
+        return 5;
+    case rItemList::rItemParam::ELEMENT_TYPE_DARK:
+        return 4;
+    default:
+        return 0;
+    }
+}
+
+inline s32 cGUIUtility::getItemParamPhysicalTypeFixFrame(u32 itemParamPhysicalType) {
+    switch (itemParamPhysicalType) {
+    case rItemList::rItemParam::PHYSICAL_TYPE_SWORD:
+        return 20;
+    case rItemList::rItemParam::PHYSICAL_TYPE_HIT:
+        return 21;
+    case rItemList::rItemParam::PHYSICAL_TYPE_ARROW:
+        return 22;
+    }
+    return 0;
 }
 
 inline u32 cGUIUtility::getMsgLineNum(const cGUIObjMessage* p) {
@@ -523,7 +649,30 @@ inline f32 cGUIUtility::getMsgWidth(const cGUIObjMessage* p) {
     return 0.0f;
 }
 
+inline nHuman::HM_SKILL_LV cGUIUtility::getNormalSkillLevel(nHuman::JOB_ENUM JobId, u32 Index, u32 SlotNo) {
+    u32 lv = 0;
+    const cAcquirement::cNormalSkillData* pSkillData = static_cast<sGUIExt*>(sGUI::getInstance())->getNormalSkillData(JobId);
+    if (pSkillData != nullptr) {
+        for (u32 i = 0; i < pSkillData->length(); i++) {
+            const rAcquirement::cNormalSkillData* pData = pSkillData->getData(i);
+            if (pData != nullptr && pData->mSlotNo == SlotNo && pData->mSkillNo != 0) {
+                if (lv < nHuman::HM_SKILL_LV_MAX) {
+                    lv++;
+                }
+                if (pData->mIndex == Index) {
+                    break;
+                }
+            }
+        }
+    }
+    return static_cast<nHuman::HM_SKILL_LV>(lv);
+}
+
 inline MtVector4 cGUIUtility::getPos(const cGUIInstNull* p) {
+    return p != nullptr ? p->getPosition() : MtVector4::Zero;
+}
+
+inline MtVector4 cGUIUtility::getPos(const cGUIObj2D* p) {
     return p != nullptr ? p->getPosition() : MtVector4::Zero;
 }
 
@@ -555,17 +704,15 @@ inline MtVector2 cGUIUtility::getScreenPos(const cGUIInstance* p) {
 
 inline MtVector2 cGUIUtility::getScreenPos(const cGUIObject* p) {
     // unproven
-    if (p != nullptr) {
-        MtVector2 pos;
-        pos.x = p->mMat.m[3].x;
-        pos.y = p->mMat.m[3].y;
-        return pos;
-    }
-    return MtVector2::Zero;
+    return p != nullptr ? MtVector2(p->mMat.m[3].x, p->mMat.m[3].y) : MtVector2::Zero;
 }
 
 inline u32 cGUIUtility::getSequenceId(const cGUIInstAnimation* pInst) {
     return pInst != nullptr ? pInst->getSequenceId() : 0;
+}
+
+inline u32 cGUIUtility::getSequenceId(const cGUIObjChildAnimationRoot* pObjChildAnimRoot) {
+    return pObjChildAnimRoot != nullptr ? pObjChildAnimRoot->getChildSequenceId() : 0;
 }
 
 inline u32 cGUIUtility::getTotalJobLevel(const cContextInstHm* pContext) {
@@ -582,8 +729,22 @@ inline u32 cGUIUtility::getTotalJobLevel(const cContextInstHm* pContext) {
     return total;
 }
 
+inline bool cGUIUtility::isExecute(cGUIInstance* p) {
+    return p != nullptr && p->isExecute();
+}
+
 inline bool cGUIUtility::isVisible(const cGUIInstance* p) {
     return p != nullptr && p->isVisible();
+}
+
+inline bool cGUIUtility::isVisible(const cGUIObject* p) {
+    return p != nullptr && p->isVisible();
+}
+
+inline void cGUIUtility::setAnalyzeTag(cGUIObjMessage* p, bool b) {
+    if (p != nullptr) {
+        p->setAnalyzeTag(b);
+    }
 }
 
 inline void cGUIUtility::setColor(cGUIObjMessage* pObj, const MtColor& color) {
@@ -630,7 +791,19 @@ inline void cGUIUtility::setMessage(cGUIObjMessage* p, MT_CTSTR msg) {
     }
 }
 
+inline void cGUIUtility::setMessage(cGUIObjMessage* p, MT_CTSTR msg, u32 length) {
+    if (p != nullptr) {
+        p->setMessage(msg, length);
+    }
+}
+
 inline void cGUIUtility::setPos(cGUIInstNull* p, const MtVector4& pos) {
+    if (p != nullptr) {
+        p->setPosition(pos);
+    }
+}
+
+inline void cGUIUtility::setPos(cGUIObj2D* p, const MtVector4& pos) {
     if (p != nullptr) {
         p->setPosition(pos);
     }
@@ -669,6 +842,15 @@ inline void cGUIUtility::setSequenceId(cGUIInstAnimation* pInst, u32 id, bool re
     }
 }
 
+inline void cGUIUtility::setSequenceId(cGUIObjChildAnimationRoot* pObjChildAnimRoot, u32 id, bool reset) {
+    if (pObjChildAnimRoot != nullptr) {
+        if (reset) {
+            pObjChildAnimRoot->setChildSequenceId(1);
+        }
+        pObjChildAnimRoot->setChildSequenceId(id);
+    }
+}
+
 inline void cGUIUtility::setVisible(cGUIInstance* p, bool b) {
     if (p != nullptr) {
         p->setVisible(b);
@@ -679,6 +861,14 @@ inline void cGUIUtility::setVisible(cGUIObject* p, bool b) {
     if (p != nullptr) {
         p->setVisible(b);
     }
+}
+
+inline void cGUIUtility::setVisible(cUnit* p, bool b) {
+    if (p != nullptr) { p->setVisible(b); }
+}
+
+inline MtVector3 cGUIUtility::toVector3(const MtVector2& v) {
+    return MtVector3(v.x, v.y, 0.0f);
 }
 
 inline void cGUIUtility::setColor(cGUIObjPolygon* pObj, const MtColor& color) {

@@ -523,12 +523,24 @@ inline void uPointLightExt::setBaseLightColor(const MtVector3& v) {
     mBaseLightColor = v;
 }
 
+inline void uPointLightExt::setDisableZone(bool v) {
+    mDisableZone = v;
+}
+
+inline void uPointLightExt::setEnableSchedulerWorldOffset(bool f) {
+    mEnableSchedulerWorldOffset = f;
+}
+
 inline void* uSpotLightExt::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uSpotLightExt::DTI)->memAlloc(sz, align, ::uSpotLightExt::DTI.::MtDTI::getID());
 }
 
 inline void uSpotLightExt::setBaseLightColor(const MtVector3& v) {
     mBaseLightColor = v;
+}
+
+inline void uSpotLightExt::setEnableSchedulerWorldOffset(bool f) {
+    mEnableSchedulerWorldOffset = f;
 }
 
 inline void Bind::operator delete(void* p_addr) {

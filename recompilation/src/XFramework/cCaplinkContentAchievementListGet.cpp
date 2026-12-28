@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::ContentAchievementListGetReqCtx::getDTI() const {
-    return nCaplink::ContentAchievementListGetReqCtx::DTI;
+inline nCaplink::ContentAchievementListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::ContentAchievementListGetReqCtx::MyDTI nCaplink::ContentAchievementListGetReqCtx::DTI("ContentAchievementListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
+
+MtObject* nCaplink::ContentAchievementListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ContentAchievementListGetReqCtx;
 }
 
 void* nCaplink::ContentAchievementListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -144,14 +148,6 @@ void nCaplink::ContentAchievementListGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::ContentAchievementListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ContentAchievementListGetReqCtx::MyDTI nCaplink::ContentAchievementListGetReqCtx::DTI("ContentAchievementListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
-
-MtObject* nCaplink::ContentAchievementListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ContentAchievementListGetReqCtx;
 }
 
 nCaplink::ContentAchievementListGetReqCtx::JsonParser::~JsonParser() {
@@ -364,6 +360,10 @@ void nCaplink::ContentAchievementListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ContentAchievementListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ContentAchievementListGetReqCtx::getDTI() const {
+    return nCaplink::ContentAchievementListGetReqCtx::DTI;
 }
 
 inline void nCaplink::ContentAchievementListGetReqCtx::JsonParser::setParent(nCaplink::ContentAchievementListGetReqCtx* parent) {

@@ -27,6 +27,7 @@ class cOcdCache;
 class cOcdCustomReqInfo;
 class cOcdImmuneParamRes;
 class cOcdInfo;
+class cOcdMsgCtrl2;
 class cOcdPriorityParam;
 class cOcdStatusParamRes;
 class cShlConditionInfo;
@@ -233,6 +234,7 @@ public:
 class cOcdBase : public MtObject
 {
     friend class cOcdBadErosionLv3;
+    friend class cOcdMsgCtrl2;
     friend class cpOcdCtrl;
 public:
     enum OCD_CURE_MODE
@@ -456,10 +458,6 @@ inline bool cOcdStatusParam::isEffective() const {
     return this->mIsEffective;
 }
 
-inline f32 cOcdStatusParam::getAccumulationValue() const {
-    return this->mFreeParam1CheatCheck;
-}
-
 inline bool cOcdStatusParam::isTimeRecover() const {
     return this->mIsTimeRecover;
 }
@@ -483,17 +481,118 @@ inline void cOcdStatusParam::setFreeParam0Private(f32 NewValue) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cOcdInfo.h"
+#include "uDDOModel.h"
 
 inline void cOcdBase::clearOcdReqParam() {
     mOcdReqParam.clear();
+}
+
+inline void cOcdBase::enduranceReset() {
+    if (mImmuneMode == nObjCondition::OCD_IMMUNE_MODE_NORMAL) {
+        u32 immuneLv = mImmuneParam.getImmuneLv();
+        if (immuneLv < mImmuneParam.getImmuneLvMax()) {
+            applyImmuneNormal(immuneLv + 1);
+        }
+    }
+    mStatusParam.setEndurance(mStatusParam.getEnduranceMax());
+    mStatusParam.setAccumulationValue(0.0f);
+}
+
+inline bool cOcdBase::isEffetCallNone() const {
+    bool isNone = false;
+    if (mOcdUID == 0x1003) {
+        isNone = true;
+    }
+    return isNone;
+}
+
+inline void cOcdBase::reqChangeOcdMode(nObjCondition::OCD_REQ_MODE mode, nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType) {
+    if (mpOwner != nullptr && mpModel != nullptr && mpModel->isEnable() && mpModel->isMaster()) {
+        mpOwner->reqChangeOcdMode(mode, invThroughType);
+    }
+}
+
+inline void cOcdBase::setOcdReqParam(const cOcdCache& cache) {
+    mOcdReqParam.copy(cache);
+}
+
+inline u32 cOcdImmuneParam::getImmuneLv() const {
+    return mImmuneLv;
+}
+
+inline u32 cOcdImmuneParam::getImmuneLvMax() const {
+    // unproven
+    return mImmuneLvMax;
+}
+
+inline f32 cOcdImmuneParam::getImmuneRate() const {
+    return mImmuneRate;
 }
 
 inline void cOcdImmuneParam::setImmuneLv(u32 lv) {
     mImmuneLv = lv;
 }
 
+inline f32 cOcdStatusParam::getAccumulationValue() const {
+    return mAccumulationValue;
+}
+
+inline f32 cOcdStatusParam::getCureValuePrivate() const {
+    // unproven
+    return mCureValue;
+}
+
+inline f32 cOcdStatusParam::getCureWaitTime() const {
+    return mCureWaitTime;
+}
+
+inline f32 cOcdStatusParam::getCureWaitTimeMax() const {
+    return mCureWaitTimeMax;
+}
+
+inline f32 cOcdStatusParam::getEnduranceMaxPrivate() const {
+    // unproven
+    return mEnduranceMax;
+}
+
+inline u32 cOcdStatusParam::getMultiApplyNum() const {
+    return mMultiApplyNum;
+}
+
+inline u32 cOcdStatusParam::getMultiApplyNumMax() const {
+    return mMultiApplyNumMax;
+}
+
+inline void cOcdStatusParam::resetCureParam() {
+    mCureWaitTime = mCureWaitTimeMax;
+}
+
 inline void cOcdStatusParam::setAccumulationValue(f32 value) {
     mAccumulationValue = value;
+}
+
+inline void cOcdStatusParam::setCureWaitTime(f32 time) {
+    mCureWaitTime = time;
+}
+
+inline void cOcdStatusParam::setEnduranceCheatCheck(f32 value) {
+    // unproven
+    setEnduranceCheatCheckPrivate(value);
+}
+
+inline void cOcdStatusParam::setEnduranceCheatCheckPrivate(f32 NewValue) {
+    // unproven
+    mEnduranceCheatCheck = NewValue;
+}
+
+inline void cOcdStatusParam::setEndurancePrivate(f32 NewValue) {
+    // unproven
+    mEndurance = NewValue;
+}
+
+inline void cOcdStatusParam::setMultiApplyNum(u32 multiNum) {
+    mMultiApplyNum = multiNum;
 }
 
 inline void* cOcdBase::operator new(size_t sz, u32 align) {

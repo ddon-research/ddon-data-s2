@@ -102,6 +102,10 @@ inline u32 uCnsMatrix::getJoint() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void uCnsMatrix::setMatrix(MtMatrix& Mat) {
+    mMat = Mat;
+}
+
 inline void uCnsMatrix::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsMatrix::DTI)->memFree(p_addr);
 }

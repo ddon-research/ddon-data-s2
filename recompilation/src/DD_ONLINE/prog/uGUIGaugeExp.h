@@ -158,6 +158,39 @@ inline uGUIGaugeExp::cGaugeInfo::cGaugeInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIGaugeExp::setupExpDisablePP() {
+    if (mpINST_msg_fix_gauge) {
+        mpINST_msg_fix_gauge->setSequenceId(1);
+        play(0.0f);
+    }
+    if (mpOBJ_msg_fix_gauge_f_exp) {
+        mpOBJ_msg_fix_gauge_f_exp->setFixFrame(true);
+    }
+}
+
+inline void uGUIGaugeExp::setupType(u8 gaugeType) {
+    mGaugeType = gaugeType;
+    mGaugeInfo.initGaugeInfo();
+    switch (gaugeType) {
+    case GAUGE_TYPE_EXP_DISABLE_PP:
+        setupExpDisablePP();
+        break;
+    case GAUGE_TYPE_EXP_ENABLE_PP:
+        setupExpEnablePP();
+        break;
+    case GAUGE_TYPE_PP:
+        setupPp();
+        break;
+    }
+}
+
+inline void uGUIGaugeExp::cGaugeInfo::initGaugeInfo() {
+    mExpLatest = static_cast<u64>(-1);
+    mLvLatest = static_cast<u16>(-1);
+    mJobIdLatest = static_cast<u8>(-1);
+    mPlayPointLatest = static_cast<u32>(-1);
+}
+
 inline MtAllocator* uGUIGaugeExp::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGaugeExp::DTI);
 }

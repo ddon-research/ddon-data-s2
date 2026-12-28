@@ -222,6 +222,37 @@ inline bool cpActionManager::isEndAction() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sAreaExt.h"
+
+inline void cpActionManager::clearActReqPrio() {
+    mReqPrio = nAction::PRIO_LOWEST;
+    mPrio = nAction::PRIO_LOWEST;
+}
+
+inline void cpActionManager::endAction() {
+    // unproven
+    setEndAction(true);
+    callbackEndAction(this);
+}
+
+inline const nActionManager::stActExParam* cpActionManager::getActExParam() {
+    // unproven
+    return &mActExParam;
+}
+
+inline bool cpActionManager::isCommuAction(u32 actNo) {
+    const cActNetParam* pParam = getActNetParam(actNo);
+    if (pParam != nullptr && pParam->getMsg() != 0) {
+        if (pParam->getMsg() != 0x80 || !static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void cpActionManager::setActReqPrio(nAction::ACT_PRIO prio) {
+    mReqPrio = prio;
+}
 
 inline void cpActionManager::setEndAction(bool end) {
     // unproven

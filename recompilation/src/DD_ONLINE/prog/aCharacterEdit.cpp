@@ -40,8 +40,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& aCharacterEditGame::getDTI() const {
-    return aCharacterEditGame::DTI;
+inline aCharacterEditGame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+aCharacterEditGame::MyDTI aCharacterEditGame::DTI("aCharacterEditGame", &::aStage::DTI, 7600ul, 0u, 0u);
+
+MtObject* aCharacterEditGame::MyDTI::newInstance() const {
+    return new (16u) aCharacterEditGame;
 }
 
 aCharacterEditGame::aCharacterEditGame() {
@@ -90,11 +94,7 @@ void aCharacterEditGame::final() {
     this->aStage::final();
 }
 
-inline aCharacterEditGame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-aCharacterEditGame::MyDTI aCharacterEditGame::DTI("aCharacterEditGame", &::aStage::DTI, 7600ul, 0u, 0u);
-
-MtObject* aCharacterEditGame::MyDTI::newInstance() const {
-    return new (16u) aCharacterEditGame;
+const MtDTI& aCharacterEditGame::getDTI() const {
+    return aCharacterEditGame::DTI;
 }
 

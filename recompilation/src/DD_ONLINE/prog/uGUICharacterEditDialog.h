@@ -159,6 +159,27 @@ inline void* uGUICharacterEditDialog::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rArchiveListArray.h"
+
+#include <string.h>
+inline MtAllocator* uGUICharacterEditDialog::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacterEditDialog::DTI);
+}
+
+inline void* uGUICharacterEditDialog::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUICharacterEditDialog::DTI.::MtDTI::getID());
+}
+
+inline uGUICharacterEditDialog::uGUICharacterEditDialog() : uGUIsMenuBase(0, false) {
+    memset(&mInst, 0, sizeof(mInst));
+    memset(&mObj, 0, sizeof(mObj));
+    mpGUIRes = nullptr;
+    mpCtrlButton = nullptr;
+    mpCtrlV = nullptr;
+    mpCtrlH = nullptr;
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUICharacterEditDialog"), 0, false);
+}
 
 inline void uGUICharacterEditDialog::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacterEditDialog::DTI)->memFree(p_addr);

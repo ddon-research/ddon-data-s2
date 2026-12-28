@@ -32,8 +32,12 @@ namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u
 using u32 = unsigned int;
 namespace nEffect { MtVector3 calcKeyframeVector3(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, const MtFloat3& Rate, u32* pStatus); }
 
-const MtDTI& cParticleGeneratorPrimModel::getDTI() const {
-    return cParticleGeneratorPrimModel::DTI;
+inline cParticleGeneratorPrimModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorPrimModel::MyDTI cParticleGeneratorPrimModel::DTI("cParticleGeneratorPrimModel", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorPrimModel::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorPrimModel;
 }
 
 void* cParticleGeneratorPrimModel::operator new(size_t sz, u32 align) {
@@ -196,6 +200,76 @@ void cParticleGeneratorPrimModel::draw(cDraw* pDraw, s32 Transparency, u8* pDraw
     }
 }
 
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelRingLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelRingLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelTexRingLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelTexRingLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelSphereLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelSphereLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelTexSphereLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelTexSphereLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelTexSphereXZLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelTexSphereXZLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelGridLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelGridLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelTexGridLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelTexGridLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelRingLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelRingLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexRingLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexRingLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelSphereLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelSphereLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexSphereLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexSphereLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexSphereXZLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexSphereXZLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelGridLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelGridLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexGridLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexGridLoop")
+    /* stub */
+}
+
 __attribute__((weak)) bool cParticleGeneratorPrimModel::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
     DDON_STUB("cParticleGeneratorPrimModel::initParticle")
     return {};
@@ -313,73 +387,8 @@ void cParticleGeneratorPrimModel::moveParticlePrimModelCullingLoop() {
     }
 }
 
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelRingLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelRingLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelTexRingLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelTexRingLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelSphereLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelSphereLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelTexSphereLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelTexSphereLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelTexSphereXZLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelTexSphereXZLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelGridLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelGridLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticlePrimModelTexGridLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticlePrimModelTexGridLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelRingLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelRingLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexRingLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexRingLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelSphereLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelSphereLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexSphereLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexSphereLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexSphereXZLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexSphereXZLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelGridLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelGridLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexGridLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawParticleCullingPrimModelTexGridLoop")
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelRingAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelRingAttenuate")
     /* stub */
 }
 
@@ -388,8 +397,8 @@ __attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelRing(cPrim*
     /* stub */
 }
 
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelRingAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelRingAttenuate")
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexRingAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelTexRingAttenuate")
     /* stub */
 }
 
@@ -398,8 +407,8 @@ __attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexRing(cPr
     /* stub */
 }
 
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexRingAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelTexRingAttenuate")
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelSphereAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelSphereAttenuate")
     /* stub */
 }
 
@@ -408,8 +417,8 @@ __attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelSphere(cPri
     /* stub */
 }
 
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelSphereAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelSphereAttenuate")
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexSphereAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelTexSphereAttenuate")
     /* stub */
 }
 
@@ -418,18 +427,13 @@ __attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexSphere(c
     /* stub */
 }
 
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexSphereAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelTexSphereAttenuate")
+__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexSphereXZAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
+    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelTexSphereXZAttenuate")
     /* stub */
 }
 
 __attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexSphereXZ(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam) {
     DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelTexSphereXZ")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexSphereXZAttenuate(cPrim* pPrim, cPrimModel* pPrimModel, MtVector3* pVecArray, const MtMatrix& Wmat, const cPrimDrawParam& DrawParam, const MtVector3& CameraPos) {
-    DDON_STUB("cParticleGeneratorPrimModel::drawPrimModelTexSphereXZAttenuate")
     /* stub */
 }
 
@@ -443,16 +447,56 @@ __attribute__((weak)) void cParticleGeneratorPrimModel::drawPrimModelTexGrid(cPr
     /* stub */
 }
 
-__attribute__((weak)) bool cParticleGeneratorPrimModel::setPrimModelVertexPattern(cPrimModel* pPrimModel, nPrim::TexCoord* pCoord) {
-    DDON_STUB("cParticleGeneratorPrimModel::setPrimModelVertexPattern")
-    return {};
+bool cParticleGeneratorPrimModel::setPrimModelVertexPattern(cPrimModel* pPrimModel, nPrim::TexCoord* pCoord) {
+    f32 u0;
+    f32 v0;
+    f32 u1;
+    f32 v1;
+    if (pPrimModel->isAnimEnable()) {
+        rEffectAnim::SEQ_PAT* pSeqPat = pPrimModel->getSeqPat(mpResourceInfo->getAnim(), mTimeInterpolationRate);
+        u0 = pSeqPat->U0;
+        v0 = pSeqPat->V0;
+        u1 = pSeqPat->U1;
+        v1 = pSeqPat->V1;
+    } else {
+        MtFloat2 uv;
+        if (pPrimModel->isTexScroll()) {
+            uv = pPrimModel->interpolateTexScrollOffset(mTimeInterpolationRate);
+        } else {
+            uv = MtFloat2::Zero;
+        }
+        u0 = uv.x;
+        u1 = uv.x + 1.0f;
+        v0 = uv.y;
+        v1 = uv.y + 1.0f;
+    }
+    u32 animFlag = pPrimModel->getAnim()->getAnimFlag();
+    if ((animFlag & rEffectAnim::ANIM_FLAG_HFLIP) != 0) {
+        f32 tmp = u0;
+        u0 = u1;
+        u1 = tmp;
+    }
+    if ((animFlag & rEffectAnim::ANIM_FLAG_VFLIP) != 0) {
+        f32 tmp = v0;
+        v0 = v1;
+        v1 = tmp;
+    }
+    if ((animFlag & rEffectAnim::ANIM_FLAG_ROT) != 0) {
+        pCoord[0].u = pCoord[1].u = u1;
+        pCoord[0].v = pCoord[2].v = v0;
+        pCoord[2].u = pCoord[3].u = u0;
+        pCoord[1].v = pCoord[3].v = v1;
+        return true;
+    } else {
+        pCoord[0].u = pCoord[2].u = u0;
+        pCoord[0].v = pCoord[1].v = v0;
+        pCoord[1].u = pCoord[3].u = u1;
+        pCoord[2].v = pCoord[3].v = v1;
+        return false;
+    }
 }
 
-inline cParticleGeneratorPrimModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorPrimModel::MyDTI cParticleGeneratorPrimModel::DTI("cParticleGeneratorPrimModel", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorPrimModel::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorPrimModel;
+const MtDTI& cParticleGeneratorPrimModel::getDTI() const {
+    return cParticleGeneratorPrimModel::DTI;
 }
 

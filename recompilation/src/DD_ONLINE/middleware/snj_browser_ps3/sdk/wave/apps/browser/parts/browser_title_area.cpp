@@ -84,11 +84,6 @@ using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool TitleArea_WBP(TWnd in_wnd, TEvent* in_event) __asm__("TitleArea_WBP");
-static __attribute__((used)) slim_bool TitleArea_WBP(TWnd in_wnd, TEvent* in_event) {
-    DDON_STUB("TitleArea_WBP")
-    return {};
-}
-
 using iTTitleArea = iTTitleArea_;
 using TTitleArea = iTTitleArea* *;
 using slim_bool = unsigned int;
@@ -96,36 +91,16 @@ using slim_byte = unsigned char;
 using slim_char = slim_byte;
 using slim_int = int;
 static slim_bool TTitleArea_CreateTabWithTitle(TTitleArea self, slim_char* in_title, slim_int in_charset) __asm__("TTitleArea_CreateTabWithTitle");
-static __attribute__((used)) slim_bool TTitleArea_CreateTabWithTitle(TTitleArea self, slim_char* in_title, slim_int in_charset) {
-    DDON_STUB("TTitleArea_CreateTabWithTitle")
-    return {};
-}
-
 using iTTitleArea = iTTitleArea_;
 using TTitleArea = iTTitleArea* *;
 using slim_int = int;
 static void TTitleArea_DeleteTabNth(TTitleArea self, slim_int in_nth) __asm__("TTitleArea_DeleteTabNth");
-static __attribute__((used)) void TTitleArea_DeleteTabNth(TTitleArea self, slim_int in_nth) {
-    DDON_STUB("TTitleArea_DeleteTabNth")
-    /* stub */
-}
-
 using iTTitleArea = iTTitleArea_;
 using TTitleArea = iTTitleArea* *;
 static void TTitleArea_CalcTabWidth(TTitleArea self) __asm__("TTitleArea_CalcTabWidth");
-static __attribute__((used)) void TTitleArea_CalcTabWidth(TTitleArea self) {
-    DDON_STUB("TTitleArea_CalcTabWidth")
-    /* stub */
-}
-
 using iTTitleArea = iTTitleArea_;
 using TTitleArea = iTTitleArea* *;
 static void TTitleArea_Update(TTitleArea self) __asm__("TTitleArea_Update");
-static __attribute__((used)) void TTitleArea_Update(TTitleArea self) {
-    DDON_STUB("TTitleArea_Update")
-    /* stub */
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
@@ -133,11 +108,6 @@ using slim_bool = unsigned int;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static slim_bool TitleArea_HandleAction(TWnd in_wnd, slim_int in_action, slim_int in_compotype, slim_opaque in_arg, TEvent* in_event) __asm__("TitleArea_HandleAction");
-static __attribute__((used)) slim_bool TitleArea_HandleAction(TWnd in_wnd, slim_int in_action, slim_int in_compotype, slim_opaque in_arg, TEvent* in_event) {
-    DDON_STUB("TitleArea_HandleAction")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
@@ -147,22 +117,12 @@ using slim_char = slim_byte;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static slim_bool TitleArea_HandleSetTitle(TWnd in_wnd, slim_int in_nth, slim_char* in_title, slim_int in_charset, slim_opaque in_userdata, TEvent* in_event) __asm__("TitleArea_HandleSetTitle");
-static __attribute__((used)) slim_bool TitleArea_HandleSetTitle(TWnd in_wnd, slim_int in_nth, slim_char* in_title, slim_int in_charset, slim_opaque in_userdata, TEvent* in_event) {
-    DDON_STUB("TitleArea_HandleSetTitle")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 using slim_opaque = slim_opaque_*;
 static slim_bool TitleArea_HandleNewWindow(TWnd in_wnd, slim_opaque in_userdata, TEvent* in_event) __asm__("TitleArea_HandleNewWindow");
-static __attribute__((used)) slim_bool TitleArea_HandleNewWindow(TWnd in_wnd, slim_opaque in_userdata, TEvent* in_event) {
-    DDON_STUB("TitleArea_HandleNewWindow")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
@@ -170,11 +130,6 @@ using slim_bool = unsigned int;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static slim_bool TitleArea_HandleDeleteWindow(TWnd in_wnd, slim_int in_nth, slim_int* inout_active, slim_opaque in_userdata, TEvent* in_event) __asm__("TitleArea_HandleDeleteWindow");
-static __attribute__((used)) slim_bool TitleArea_HandleDeleteWindow(TWnd in_wnd, slim_int in_nth, slim_int* inout_active, slim_opaque in_userdata, TEvent* in_event) {
-    DDON_STUB("TitleArea_HandleDeleteWindow")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
@@ -182,53 +137,38 @@ using slim_bool = unsigned int;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static slim_bool TitleArea_HandleActivateWindow(TWnd in_wnd, slim_int in_nth, slim_opaque in_userdata, TEvent* in_event) __asm__("TitleArea_HandleActivateWindow");
-static __attribute__((used)) slim_bool TitleArea_HandleActivateWindow(TWnd in_wnd, slim_int in_nth, slim_opaque in_userdata, TEvent* in_event) {
-    DDON_STUB("TitleArea_HandleActivateWindow")
-    return {};
-}
-
 using iTTitleArea = iTTitleArea_;
 using TTitleArea = iTTitleArea* *;
 using slim_int = int;
 static void TTitleArea_ActivateTabOnlyNth(TTitleArea self, slim_int in_nth) __asm__("TTitleArea_ActivateTabOnlyNth");
-static __attribute__((used)) void TTitleArea_ActivateTabOnlyNth(TTitleArea self, slim_int in_nth) {
-    DDON_STUB("TTitleArea_ActivateTabOnlyNth")
-    /* stub */
-}
-
 using iTTitleArea = iTTitleArea_;
 using TTitleArea = iTTitleArea* *;
 using slim_int = int;
 static void TTitleArea_DeleteTabOnlyNth(TTitleArea self, slim_int in_nth) __asm__("TTitleArea_DeleteTabOnlyNth");
-static __attribute__((used)) void TTitleArea_DeleteTabOnlyNth(TTitleArea self, slim_int in_nth) {
-    DDON_STUB("TTitleArea_DeleteTabOnlyNth")
-    /* stub */
-}
-
 using iTTitleArea = iTTitleArea_;
 using TTitleArea = iTTitleArea* *;
 using slim_byte = unsigned char;
 using slim_char = slim_byte;
 using slim_int = int;
 static void TTitleArea_ReplaceTitleNth(TTitleArea self, slim_int in_nth, slim_char* in_title, slim_int in_charset) __asm__("TTitleArea_ReplaceTitleNth");
-static __attribute__((used)) void TTitleArea_ReplaceTitleNth(TTitleArea self, slim_int in_nth, slim_char* in_title, slim_int in_charset) {
-    DDON_STUB("TTitleArea_ReplaceTitleNth")
-    /* stub */
-}
-
 using slim_int = int;
 using TFont = slim_int;
 using iTTitleArea = iTTitleArea_;
 using TTitleArea = iTTitleArea* *;
 using slim_bool = unsigned int;
 static TFont TTitleArea_SwitchFont(TTitleArea self, slim_bool in_active) __asm__("TTitleArea_SwitchFont");
-static __attribute__((used)) TFont TTitleArea_SwitchFont(TTitleArea self, slim_bool in_active) {
-    DDON_STUB("TTitleArea_SwitchFont")
+__attribute__((weak)) TTitleArea TitleArea_New(TWnd in_parent, TWnd in_view, TRect* in_rect, TStandardBrowser in_browser) {
+    DDON_STUB("TitleArea_New")
     return {};
 }
 
-__attribute__((weak)) TTitleArea TitleArea_New(TWnd in_parent, TWnd in_view, TRect* in_rect, TStandardBrowser in_browser) {
-    DDON_STUB("TitleArea_New")
+static __attribute__((used)) slim_bool TitleArea_WBP(TWnd in_wnd, TEvent* in_event) {
+    DDON_STUB("TitleArea_WBP")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TTitleArea_CreateTabWithTitle(TTitleArea self, slim_char* in_title, slim_int in_charset) {
+    DDON_STUB("TTitleArea_CreateTabWithTitle")
     return {};
 }
 
@@ -259,6 +199,21 @@ __attribute__((weak)) slim_bool TTitleArea_NewTabWithTitle(TTitleArea self, slim
 
 __attribute__((weak)) void TTitleArea_DeleteTab(TTitleArea self) {
     DDON_STUB("TTitleArea_DeleteTab")
+    /* stub */
+}
+
+static __attribute__((used)) void TTitleArea_DeleteTabNth(TTitleArea self, slim_int in_nth) {
+    DDON_STUB("TTitleArea_DeleteTabNth")
+    /* stub */
+}
+
+static __attribute__((used)) void TTitleArea_CalcTabWidth(TTitleArea self) {
+    DDON_STUB("TTitleArea_CalcTabWidth")
+    /* stub */
+}
+
+static __attribute__((used)) void TTitleArea_Update(TTitleArea self) {
+    DDON_STUB("TTitleArea_Update")
     /* stub */
 }
 
@@ -304,5 +259,50 @@ __attribute__((weak)) void TTitleArea_ClearProgressInfo(TTitleArea self) {
 __attribute__((weak)) void TTitleArea_UpdateProgressInfo(TTitleArea self) {
     DDON_STUB("TTitleArea_UpdateProgressInfo")
     /* stub */
+}
+
+static __attribute__((used)) slim_bool TitleArea_HandleAction(TWnd in_wnd, slim_int in_action, slim_int in_compotype, slim_opaque in_arg, TEvent* in_event) {
+    DDON_STUB("TitleArea_HandleAction")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TitleArea_HandleSetTitle(TWnd in_wnd, slim_int in_nth, slim_char* in_title, slim_int in_charset, slim_opaque in_userdata, TEvent* in_event) {
+    DDON_STUB("TitleArea_HandleSetTitle")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TitleArea_HandleNewWindow(TWnd in_wnd, slim_opaque in_userdata, TEvent* in_event) {
+    DDON_STUB("TitleArea_HandleNewWindow")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TitleArea_HandleDeleteWindow(TWnd in_wnd, slim_int in_nth, slim_int* inout_active, slim_opaque in_userdata, TEvent* in_event) {
+    DDON_STUB("TitleArea_HandleDeleteWindow")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TitleArea_HandleActivateWindow(TWnd in_wnd, slim_int in_nth, slim_opaque in_userdata, TEvent* in_event) {
+    DDON_STUB("TitleArea_HandleActivateWindow")
+    return {};
+}
+
+static __attribute__((used)) void TTitleArea_ActivateTabOnlyNth(TTitleArea self, slim_int in_nth) {
+    DDON_STUB("TTitleArea_ActivateTabOnlyNth")
+    /* stub */
+}
+
+static __attribute__((used)) void TTitleArea_DeleteTabOnlyNth(TTitleArea self, slim_int in_nth) {
+    DDON_STUB("TTitleArea_DeleteTabOnlyNth")
+    /* stub */
+}
+
+static __attribute__((used)) void TTitleArea_ReplaceTitleNth(TTitleArea self, slim_int in_nth, slim_char* in_title, slim_int in_charset) {
+    DDON_STUB("TTitleArea_ReplaceTitleNth")
+    /* stub */
+}
+
+static __attribute__((used)) TFont TTitleArea_SwitchFont(TTitleArea self, slim_bool in_active) {
+    DDON_STUB("TTitleArea_SwitchFont")
+    return {};
 }
 

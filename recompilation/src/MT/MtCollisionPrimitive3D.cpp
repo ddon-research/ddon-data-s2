@@ -8,9 +8,32 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void MtCollisionUtil::MtRect3DC::initialize(const MtVector3& _normal, const MtVector3& center, const MtVector2& size) {
-    DDON_STUB("MtCollisionUtil::MtRect3DC::initialize")
-    /* stub */
+MtVector3 MtCollisionUtil::MtRect3DC::getCenter() const {
+    return ::MtVector3((lt.x + (0.5f * DirLR.x)) + (0.5f * DirTB.x), (lt.y + (0.5f * DirLR.y)) + (0.5f * DirTB.y), (lt.z + (0.5f * DirLR.z)) + (0.5f * DirTB.z));
+}
+
+MtVector2 MtCollisionUtil::MtRect3DC::getSize() const {
+    return MtVector2(DirLRLen, DirTBLen);
+}
+
+void MtCollisionUtil::MtRect3DC::initialize(const MtVector3& _normal, const MtVector3& center, const MtVector2& size) {
+    MtQuaternion qt(MtVector3::AxisY, _normal);
+    MtMatrix mat(qt);
+    const MtVector3 MyAxisX = MtVector3::AxisX.transformNormal(mat).normalize();
+    const MtVector3 MyAxisZ = MtVector3::AxisZ.transformNormal(mat).normalize();
+    const MtVector3 AddX = MyAxisX * (0.5f * size.x);
+    const MtVector3 AddZ = MyAxisZ * (0.5f * size.y);
+    lt = center - AddX - AddZ;
+    lb = center - AddX + AddZ;
+    rt = center + AddX - AddZ;
+    rb = center + AddX + AddZ;
+    plane.initialize(_normal, center);
+    DirLR = rt - lt;
+    DirTB = lb - lt;
+    DirLRLen = DirLR.length();
+    DirTBLen = DirTB.length();
+    DirLR_Normalize = DirLR.normalize();
+    DirTB_Normalize = DirTB.normalize();
 }
 
 void MtCollisionUtil::MtRect3DC::initialize(const MtVector3& _lt, const MtVector3& _lb, const MtVector3& _rt, const MtVector3& _rb, const MtVector3& _normal) {
@@ -79,13 +102,5 @@ void MtCollisionUtil::MtRect3DC::initialize(const MtVector3& _lt, const MtVector
         DirTB_Normalize.z = (t5 - t2) * (1.0f / ::__builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2))));
     }
     DirTB_Normalize.pad_ = 0.0f;
-}
-
-MtVector3 MtCollisionUtil::MtRect3DC::getCenter() const {
-    return ::MtVector3((lt.x + (0.5f * DirLR.x)) + (0.5f * DirTB.x), (lt.y + (0.5f * DirLR.y)) + (0.5f * DirTB.y), (lt.z + (0.5f * DirLR.z)) + (0.5f * DirTB.z));
-}
-
-MtVector2 MtCollisionUtil::MtRect3DC::getSize() const {
-    return MtVector2(DirLRLen, DirTBLen);
 }
 

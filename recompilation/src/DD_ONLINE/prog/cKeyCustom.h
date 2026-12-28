@@ -44,6 +44,7 @@ using u8 = unsigned char;
 
 class cKeyCustom : public MtObject
 {
+    friend class cKeyCustomManager;
     friend class nMenuKeyConfig::KeyListItems;
     friend class sInputManager;
 public:
@@ -392,6 +393,8 @@ inline void* cKeyCustomManager::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtDataReader.h"
+#include "../../MT/MtDataWriter.h"
 #include "../../MT/MtMemoryAllocator.h"
 
 inline cKeyCustom::cKeyCustom() {
@@ -434,21 +437,81 @@ inline bool cKeyCustom::checkSoloExcludeModifierKey(nKeyCustom::EXCLUDE_MODIFIER
     return (mSoloExcludeModifierKey & bit) != 0;
 }
 
+inline void cKeyCustom::dataRead(MtDataReader& rd) {
+    u32 size = rd.readU8();
+    rd.read(&mSt, size);
+}
+
+inline void cKeyCustom::dataWrite(MtDataWriter& dw) {
+    dw.writeU8(sizeof(mSt));
+    dw.write(&mSt, sizeof(mSt));
+}
+
 inline MtAllocator* cKeyCustom::getAllocator() {
     // unproven
     return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline sMouse::BUTTON cKeyCustom::getBtn() const {
+    return static_cast<sMouse::BUTTON>(mSt.mBtn);
+}
+
+inline nKeyCustom::KB_CUSTOM cKeyCustom::getKbcIndex() {
+    // unproven
+    return static_cast<nKeyCustom::KB_CUSTOM>(mSt.mKbcIndex);
+}
+
+inline sKeyboard::KB_TYPE cKeyCustom::getKey() const {
+    return static_cast<sKeyboard::KB_TYPE>(mSt.mKey);
+}
+
+inline bool cKeyCustom::isAlt() {
+    return mSt.mAlt;
+}
+
+inline bool cKeyCustom::isCtrl() {
+    return mSt.mCtrl;
+}
+
+inline bool cKeyCustom::isKbmBothMode() {
+    return mStR.mKbmBothMode;
 }
 
 inline bool cKeyCustom::isKbmNoBlank() {
     return mStR.mKbmNoBlank;
 }
 
+inline bool cKeyCustom::isShift() {
+    return mSt.mShift;
+}
+
+inline bool cKeyCustom::isTab() {
+    return mSt.mTab;
+}
+
 inline bool cKeyCustom::isToggleSetting() {
     return mSt.mToggle;
 }
 
+inline bool cKeyCustom::isValidBtn() {
+    return mSt.mValidBtn;
+}
+
+inline bool cKeyCustom::isValidKey() {
+    return mSt.mValidKey;
+}
+
+inline void cKeyCustom::onSoloExcludeModifierKey(nKeyCustom::EXCLUDE_MODIFIER_KEY bit) {
+    mSoloExcludeModifierKey |= bit;
+}
+
 inline void* cKeyCustom::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline bool cKeyCustom::operator!=(const cKeyCustom& custom) const {
+    // unproven
+    return !(*this == custom);
 }
 
 inline cKeyCustom& cKeyCustom::operator=(const cKeyCustom& custom) {
@@ -456,6 +519,23 @@ inline cKeyCustom& cKeyCustom::operator=(const cKeyCustom& custom) {
     mStR = custom.mStR;
     mOverlapGroup = custom.mOverlapGroup;
     return *this;
+}
+
+inline cKeyCustom& cKeyCustom::operator=(const cKeyCustom::stKeyCustom& st) {
+    mSt = st;
+    return *this;
+}
+
+inline bool cKeyCustom::operator==(const cKeyCustom& custom) const {
+    // unproven
+    return mSt.mJobId == custom.mSt.mJobId &&
+        mSt.mKbcIndex == custom.mSt.mKbcIndex &&
+        mSt.mKbmFlag == custom.mSt.mKbmFlag &&
+        mSt.mKey == custom.mSt.mKey &&
+        mSt.mBtn == custom.mSt.mBtn &&
+        mSt.mPadFlag == custom.mSt.mPadFlag &&
+        mSt.mPad == custom.mSt.mPad &&
+        mSt.mPad2 == custom.mSt.mPad2;
 }
 
 inline void cKeyCustom::setAlt(bool flag) {
@@ -478,12 +558,44 @@ inline void cKeyCustom::setValidKey(bool flag) {
     mSt.mValidKey = flag;
 }
 
+inline sMouse::BUTTON cKeyCustomManager::getBtn(u32 kb) {
+    return mCustomArray.at(kb)->getBtn();
+}
+
 inline cKeyCustom* cKeyCustomManager::getData(u32 kb) {
     return mCustomArray.at(kb);
 }
 
+inline sKeyboard::KB_TYPE cKeyCustomManager::getKey(u32 kb) {
+    return mCustomArray.at(kb)->getKey();
+}
+
 inline nKeyCustom::OVERLAP_GROUP cKeyCustomManager::getOverlapGroup(u32 kb) {
     return mCustomArray.at(kb)->getOverlapGroup();
+}
+
+inline const MtString& cKeyCustomManager::getUserName() const {
+    return mUserName;
+}
+
+inline bool cKeyCustomManager::isAlt(u32 kb) {
+    return mCustomArray.at(kb)->isAlt();
+}
+
+inline bool cKeyCustomManager::isCtrl(u32 kb) {
+    return mCustomArray.at(kb)->isCtrl();
+}
+
+inline bool cKeyCustomManager::isKbmBothMode(u32 kb) {
+    return mCustomArray.at(kb)->isKbmBothMode();
+}
+
+inline bool cKeyCustomManager::isKbmNoChange(u32 kb) {
+    return mCustomArray.at(kb)->isKbmNoChange();
+}
+
+inline bool cKeyCustomManager::isShift(u32 kb) {
+    return mCustomArray.at(kb)->isShift();
 }
 
 inline bool cKeyCustomManager::isSoloExcludeModifierKey(u32 kb, nKeyCustom::EXCLUDE_MODIFIER_KEY key) {
@@ -492,6 +604,14 @@ inline bool cKeyCustomManager::isSoloExcludeModifierKey(u32 kb, nKeyCustom::EXCL
 
 inline bool cKeyCustomManager::isToggleSetting(u32 kb) {
     return mCustomArray.at(kb)->isToggleSetting();
+}
+
+inline bool cKeyCustomManager::isValidBtn(u32 kb) {
+    return mCustomArray.at(kb)->isValidBtn();
+}
+
+inline bool cKeyCustomManager::isValidKey(u32 kb) {
+    return mCustomArray.at(kb)->isValidKey();
 }
 
 inline void cKeyCustomManager::setUserName(MT_CTSTR str) {

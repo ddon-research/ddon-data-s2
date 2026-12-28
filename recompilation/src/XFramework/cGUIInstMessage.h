@@ -35,6 +35,7 @@ namespace nGUI { struct MessageDrawState; }
 namespace nGUI { struct TEXT_STATUS; }
 class rGUIFont;
 class rGUIMessage;
+class uGUI;
 
 // Declarations
 class cGUIInstMessage;
@@ -52,6 +53,7 @@ using u8 = unsigned char;
 
 class cGUIInstMessage : public cGUIInstNull
 {
+    friend class cGUIInstText;
 public:
     class MyDTI;
 public:
@@ -228,6 +230,7 @@ private:
 
 class cGUIInstText : public cGUIInstMessage
 {
+    friend class uGUI;
 public:
     enum CONDITION
     {
@@ -443,6 +446,10 @@ inline void cGUIInstMessage::setMessage(MT_CTSTR msg) {
     } else {
         clearMessage();
     }
+}
+
+inline void cGUIInstText::resetRequest() {
+    mTextAttr &= ~ATTR_REQUEST_MASK;
 }
 
 inline void cGUIInstMessage::operator delete(void* p_addr) {

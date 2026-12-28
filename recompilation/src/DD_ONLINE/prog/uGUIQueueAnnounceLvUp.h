@@ -89,6 +89,10 @@ inline void* uGUIQueueAnnounceLvUp::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIQueueAnnounceLvUp::setCraftRank(u32 rank) {
+    mCraftRank = rank;
+}
+
 inline MtAllocator* uGUIQueueAnnounceLvUp::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnounceLvUp::DTI);
 }

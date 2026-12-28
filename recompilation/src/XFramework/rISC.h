@@ -85,6 +85,11 @@ inline void* rISC::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rISC::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rISC::DTI);
+}
+
 inline void rISC::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rISC::DTI)->memFree(p_addr);
 }

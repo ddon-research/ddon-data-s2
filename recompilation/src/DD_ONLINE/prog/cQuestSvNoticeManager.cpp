@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestSvNoticeManager::getDTI() const {
-    return cQuestSvNoticeManager::DTI;
+inline cQuestSvNoticeManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvNoticeManager::MyDTI cQuestSvNoticeManager::DTI("cQuestSvNoticeManager", &::cQuestFunctionManagerBase::DTI, 72ul, 0u, 0u);
+
+MtObject* cQuestSvNoticeManager::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNoticeManager;
 }
 
 void* cQuestSvNoticeManager::operator new(size_t sz, u32 align) {
@@ -32,10 +36,6 @@ cQuestSvNoticeCallback* cQuestSvNoticeManager::addCallbackFunc(const MtDTI& call
     return pCallback;
 }
 
-bool cQuestSvNoticeManager::isEmpty() const {
-    return mNoticeList.mLength == 0;
-}
-
 cQuestSvNoticeManager& cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback* pSvNotCallback) {
     const u32 callbackNum = mCallbackList.length();
     for (u32 i = 0; i < callbackNum; i++) {
@@ -47,6 +47,10 @@ cQuestSvNoticeManager& cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCall
     }
     mCallbackList.add(pSvNotCallback);
     return *this;
+}
+
+bool cQuestSvNoticeManager::isEmpty() const {
+    return mNoticeList.mLength == 0;
 }
 
 cQuestSvNoticeManager& cQuestSvNoticeManager::pushNotice(cQuestSvNotice* pSvNot) {
@@ -70,9 +74,14 @@ cQuestSvNoticeManager& cQuestSvNoticeManager::pushNotice(cQuestSvNotice* pSvNot)
     }
 }
 
-__attribute__((weak)) void cQuestSvNoticeManager::updateNotice() {
-    DDON_STUB("cQuestSvNoticeManager::updateNotice")
-    /* stub */
+void cQuestSvNoticeManager::updateNotice() {
+    if (mNoticeList.length() == 0) {
+        return;
+    }
+    cQuestSvNotice* pNotice = mNoticeList[0];
+    executeCallback(pNotice);
+    mNoticeList.erase(pNotice);
+    delete pNotice;
 }
 
 void cQuestSvNoticeManager::release() {
@@ -181,12 +190,8 @@ cQuestSvNoticeManager::~cQuestSvNoticeManager() {
 void cQuestSvNoticeManager::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestSvNoticeManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestSvNoticeManager::MyDTI cQuestSvNoticeManager::DTI("cQuestSvNoticeManager", &::cQuestFunctionManagerBase::DTI, 72ul, 0u, 0u);
-
-MtObject* cQuestSvNoticeManager::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNoticeManager;
+const MtDTI& cQuestSvNoticeManager::getDTI() const {
+    return cQuestSvNoticeManager::DTI;
 }
 
 template MtTypedArray<cQuestSvNotice>::~MtTypedArray();

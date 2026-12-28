@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIRankUp::getDTI() const {
-    return uGUIRankUp::DTI;
+inline uGUIRankUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIRankUp::MyDTI uGUIRankUp::DTI("uGUIRankUp", &::uGUIBase::DTI, 2304ul, 0u, 0u);
+
+MtObject* uGUIRankUp::MyDTI::newInstance() const {
+    return new (16u) uGUIRankUp;
 }
 
 void* uGUIRankUp::operator new(size_t sz, u32 align) {
@@ -71,17 +75,31 @@ bool uGUIRankUp::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIRankUp::setup() {
-    DDON_STUB("uGUIRankUp::setup")
-    /* stub */
-}
-
 void uGUIRankUp::kill() {
     this->uGUIBase::kill();
 }
 
 void uGUIRankUp::move() {
     this->uGUIBase::move();
+}
+
+void uGUIRankUp::setup() {
+    uGUIBase::setup();
+    if (mIsEndLoadResource) {
+        setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(sGUIExt::PRIOGRP_MENU), true);
+        setPlay(true);
+        applyCast(mpInstNull, getInstance(3, false));
+        setInstNull(mpInstNull, true);
+        applyCast(mpInstAnim, getInstance(2, false));
+        applyCast(mpObjMsgNum, getObjectFromId(mpInstAnim, 2));
+        if (mRank != 0) {
+            MtStringEx<16> str;
+            str.format("%d", mRank);
+            setObjectMessage(mpObjMsgNum, str, 0, false);
+        }
+        setFlowId(FLOW_IN);
+        setNextFunc(&uGUIRankUp::updateMove);
+    }
 }
 
 void uGUIRankUp::updateMove() {
@@ -122,11 +140,7 @@ void uGUIRankUp::updateExit() {
     end();
 }
 
-inline uGUIRankUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIRankUp::MyDTI uGUIRankUp::DTI("uGUIRankUp", &::uGUIBase::DTI, 2304ul, 0u, 0u);
-
-MtObject* uGUIRankUp::MyDTI::newInstance() const {
-    return new (16u) uGUIRankUp;
+const MtDTI& uGUIRankUp::getDTI() const {
+    return uGUIRankUp::DTI;
 }
 

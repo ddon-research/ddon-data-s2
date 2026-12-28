@@ -230,6 +230,16 @@ inline u64 cEfcHandle::getGroupID(u32 no) const {
     return GroupID[no];
 }
 
+inline bool cEfcHandle::isExistE2D(u32 e2dType, s32 index, s32 element) {
+    return (mE2DType == e2dType && mIndex == index && mElement == element);
+}
+
+inline void cEfcHandle::setE2DParam(u32 e2dType, s32 index, s32 element) {
+    mE2DType = e2dType;
+    mIndex = index;
+    mElement = element;
+}
+
 inline void cEfcHandle::setGroupID(u64 id, u32 no) {
     GroupID[no] = id;
 }

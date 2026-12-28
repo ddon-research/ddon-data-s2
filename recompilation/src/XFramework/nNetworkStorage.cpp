@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetwork::Storage::getDTI() const {
-    return nNetwork::Storage::DTI;
+inline nNetwork::Storage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::Storage::MyDTI nNetwork::Storage::DTI("nNetwork::Storage", &::MtObject::DTI, 352ul, 0u, 0u);
+
+MtObject* nNetwork::Storage::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::Storage;
 }
 
 void* nNetwork::Storage::operator new(size_t sz, u32 align) {
@@ -71,9 +75,23 @@ void nNetwork::Storage::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mUserIndex", &mUserIndex, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mService", &mService, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mOption", &mOption, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "close", static_cast<MT_MFUNC>(&::nNetwork::Storage::close), 10u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "abort", static_cast<MT_MFUNC>(&::nNetwork::Storage::abort), 10u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "close", static_cast<MT_MFUNC>(&::nNetwork::Storage::close), 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "abort", static_cast<MT_MFUNC>(&::nNetwork::Storage::abort), 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mpStorage", reinterpret_cast<MtObject* *>(&mpStorage), 2u, 0u);
+}
+
+void nNetwork::Storage::close() {
+    removeDriver();
+}
+
+void nNetwork::Storage::abort() {
+    if (mReqOpen != 0) {
+        mpStorage->abortRequest(mReqOpen);
+    }
+    if (mReqSeq == 0) {
+        return;
+    }
+    mpStorage->abortRequest(mReqSeq);
 }
 
 MtUI* nNetwork::Storage::createUI(MtProperty& prop) {
@@ -108,45 +126,6 @@ void nNetwork::Storage::move() {
             mCloser[i].mpStorage = nullptr;
         }
     }
-}
-
-void nNetwork::Storage::close() {
-    removeDriver();
-}
-
-void nNetwork::Storage::abort() {
-    if (mReqOpen != 0) {
-        mpStorage->abortRequest(mReqOpen);
-    }
-    if (mReqSeq == 0) {
-        return;
-    }
-    mpStorage->abortRequest(mReqSeq);
-}
-
-bool nNetwork::Storage::autoFinal(MtNetContext* pcon) {
-    u32 i;
-    if (pcon == mpContext) {
-        mClose = true;
-        return false;
-    } else {
-        i = 0;
-    }
-    bool b2_0;
-    for (;;) {
-        if (mCloser[i].mpStorage != nullptr) {
-            if (pcon == mCloser[i].mpContext) {
-                return false;
-            }
-        }
-        if ((i + 1u) <= 7u) {
-            i += 1u;
-        } else {
-            b2_0 = true;
-            break;
-        }
-    }
-    return b2_0;
 }
 
 void nNetwork::Storage::removeDriver() {
@@ -186,6 +165,31 @@ void nNetwork::Storage::removeDriver() {
         mCloseComplete = true;
         mState = STATE_CLOSED;
     }
+}
+
+bool nNetwork::Storage::autoFinal(MtNetContext* pcon) {
+    u32 i;
+    if (pcon == mpContext) {
+        mClose = true;
+        return false;
+    } else {
+        i = 0;
+    }
+    bool b2_0;
+    for (;;) {
+        if (mCloser[i].mpStorage != nullptr) {
+            if (pcon == mCloser[i].mpContext) {
+                return false;
+            }
+        }
+        if ((i + 1u) <= 7u) {
+            i += 1u;
+        } else {
+            b2_0 = true;
+            break;
+        }
+    }
+    return b2_0;
 }
 
 void nNetwork::Storage::onNtcDestruct() {
@@ -284,16 +288,8 @@ void nNetwork::Storage::onAnsReadFail(u32 req_seq, MtNetError* net_err) {
     mLastError = *net_err;
 }
 
-inline nNetwork::Storage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::Storage::MyDTI nNetwork::Storage::DTI("nNetwork::Storage", &::MtObject::DTI, 352ul, 0u, 0u);
-
-MtObject* nNetwork::Storage::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::Storage;
-}
-
-void nNetwork::Storage::Closer::onAnsFinalize(u32 req_seq) {
-    mFinal = false;
+const MtDTI& nNetwork::Storage::getDTI() const {
+    return nNetwork::Storage::DTI;
 }
 
 void nNetwork::Storage::Closer::onNtcFinalize() {
@@ -302,5 +298,9 @@ void nNetwork::Storage::Closer::onNtcFinalize() {
 
 void nNetwork::Storage::Closer::onNtcDrop(MtNetError* net_err) {
     mDrop = true;
+}
+
+void nNetwork::Storage::Closer::onAnsFinalize(u32 req_seq) {
+    mFinal = false;
 }
 

@@ -21,8 +21,99 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rNavigationMesh::getDTI() const {
-    return rNavigationMesh::DTI;
+MtObject* rNavigationMesh::nodeData::MyDTI::newInstance() const {
+    return new (16u) rNavigationMesh::nodeData;
+}
+
+rNavigationMesh::nodeData::~nodeData() {
+    if (mNoMemFree) {
+        return;
+    }
+    if (mpAttribute != nullptr) {
+        MtMemoryAllocator::getAllocator(rNavigationMesh::nodeData::DTI)->memFree(static_cast<void*>(mpAttribute));
+    }
+    if (mpCAttribute != nullptr) {
+        MtMemoryAllocator::getAllocator(rNavigationMesh::nodeData::DTI)->memFree(static_cast<void*>(mpCAttribute));
+    }
+    if (mPolygonArea.mpVertexIndex != nullptr) {
+        MtMemoryAllocator::getAllocator(rNavigationMesh::nodeData::DTI)->memFree(static_cast<void*>(mPolygonArea.mpVertexIndex));
+    }
+    if (mpLinkInformation == nullptr) {
+        return;
+    }
+    MtMemoryAllocator::getAllocator(rNavigationMesh::nodeData::DTI)->memFree(static_cast<void*>(mpLinkInformation));
+}
+
+void rNavigationMesh::nodeData::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNumberOfAttribute", &mNumberOfAttribute, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mpAttribute", reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::nodeData::getNodeAttribute), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::nodeData::setNodeAttribute), 160u, reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::nodeData::getNumberOfAttribute), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::nodeData::setNumberOfAttribute));
+}
+
+static auto ddon_emit_0x01b92f20 __attribute__((used)) = &rNavigationMesh::nodeData::getNodeAttribute;
+
+void rNavigationMesh::nodeData::setNodeAttribute(u32 attr, u32 index) {
+    if (index < mNumberOfAttribute) {
+        mpAttribute[index] = attr;
+    }
+}
+
+static auto ddon_emit_0x01b92f30 __attribute__((used)) = &rNavigationMesh::nodeData::getNumberOfAttribute;
+
+void rNavigationMesh::nodeData::setNumberOfAttribute(u32 num) {
+    if (mpAttribute) {
+        u32* pAttribute = static_cast<u32*>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(u32) * num, 16));
+        memset(pAttribute, 0, sizeof(u32) * num);
+        u32 n = 0;
+        if (mNumberOfAttribute < num) {
+            n = mNumberOfAttribute;
+        } else {
+            n = num;
+        }
+        for (u32 i = 0; i < n; i++) {
+            pAttribute[i] = mpAttribute[i];
+        }
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mpAttribute);
+        mpAttribute = static_cast<u32*>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(u32) * num, 16));
+        memset(mpAttribute, 0, sizeof(u32) * num);
+        for (u32 i = 0; i < n; i++) {
+            mpAttribute[i] = pAttribute[i];
+        }
+        MtMemoryAllocator::getAllocator(DTI)->memFree(pAttribute);
+    } else {
+        mpAttribute = static_cast<u32*>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(u32) * num, 16));
+        memset(mpAttribute, 0, sizeof(u32) * num);
+    }
+    mNumberOfAttribute = num;
+}
+
+MtUI* rNavigationMesh::nodeData::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+s32 rNavigationMesh::nodeData::getNodeArea(u32 index) {
+    if (index < mPolygonArea.mNumberOfIndex) {
+        return mPolygonArea.mpVertexIndex[index];
+    } else {
+        return -1;
+    }
+}
+
+MtObject* rNavigationMesh::nodeInfo::MyDTI::newInstance() const {
+    return new (16u) rNavigationMesh::nodeInfo;
+}
+
+void rNavigationMesh::nodeInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mNodeOffset", &mNodeOffset, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAABB", &mAABB, 0u, 0u);
+}
+
+MtUI* rNavigationMesh::nodeInfo::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* rNavigationMesh::MyDTI::newInstance() const {
+    return new (16u) rNavigationMesh;
 }
 
 rNavigationMesh::~rNavigationMesh() {
@@ -56,29 +147,6 @@ rNavigationMesh::~rNavigationMesh() {
     }
 }
 
-MT_CTSTR rNavigationMesh::getExt() const {
-    return "nav";
-}
-
-bool rNavigationMesh::save(MtStream& out) {
-    MtDataWriter w(out, 0x1000, 0x1000);
-    u32 Buffer;
-    u32 i;
-    w.writeU32(mCoreHeader.magic);
-    w.writeU32(mCoreHeader.version);
-    w.writeU32(mCoreHeader.type);
-    Buffer = 0;
-    for (i = 0; i < mNumberOfNode; ++i) {
-        Buffer += mpNode[i].mNumberOfAttribute;
-        Buffer += mpNode[i].mNumberOfCAttribute;
-        Buffer += mpNode[i].mPolygonArea.mNumberOfIndex;
-        Buffer += 6 * mpNode[i].mNumberOfLink;
-    }
-    w.writeU32(Buffer);
-    saveNavigation(w);
-    return true;
-}
-
 bool rNavigationMesh::load(MtStream& in) {
     u32 t0 = (sResource::mpInstance)->mRNavigationMeshDataReaderBufferSizeKB;
     u32 t1 = in.getLength();
@@ -94,112 +162,6 @@ bool rNavigationMesh::load(MtStream& in) {
         }
     }
     return false;
-}
-
-void rNavigationMesh::createProperty(MtPropertyList& s) {
-    this->rAIPathBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mCoreHeader.magic", &mCoreHeader.magic, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCoreHeader.version", &mCoreHeader.version, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCoreHeader.type", &mCoreHeader.type, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpNode", reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNode), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNode), 160u, reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNumberOfNode), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNumberOfNode));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpNodeInfo", reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNodeInfo), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNodeInfo), 160u, reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNumberOfNodeInfo), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNumberOfNodeInfo));
-}
-
-void rNavigationMesh::saveNavigation(MtDataWriter& w) {
-    u8 write;
-    u32 MaxLink;
-    u32 MaxAttr;
-    u32 MaxIndex;
-    u32 i;
-    u32 j;
-    rNavigationMesh::nodeData* ppNode;
-    MtAABB aabb;
-    cAITreeBase::Node* pNode;
-    u32 param;
-    u32 n;
-    w.writeU32(mName.length());
-    w.writeString(mName.ptr());
-    w.writeU32(mNumberOfVertex);
-    w.writeU32(mNumberOfNode);
-    w.writeU32(mNumberOfNodeInfo);
-    write = (mpNearWall != nullptr && mpWallDistance != nullptr);
-    w.writeU8(write);
-    if (write != 0) {
-        for (i = 0; i < mNumberOfVertex; ++i) {
-            w.writeF32(mpPolygonVertex[i].x);
-            w.writeF32(mpPolygonVertex[i].y);
-            w.writeF32(mpPolygonVertex[i].z);
-            w.writeU8(mpNearWall[i] ? 1 : 0);
-            w.writeU16(mpWallDistance[i]);
-        }
-    } else {
-        for (i = 0; i < mNumberOfVertex; ++i) {
-            w.writeF32(mpPolygonVertex[i].x);
-            w.writeF32(mpPolygonVertex[i].y);
-            w.writeF32(mpPolygonVertex[i].z);
-        }
-    }
-    MaxLink = 0;
-    MaxAttr = 0;
-    MaxIndex = 0;
-    for (i = 0; i < mNumberOfNode; ++i) {
-        w.writeS32(mpNode[i].mIndex);
-        w.writeU32(mpNode[i].mNumberOfAttribute);
-        MaxAttr += mpNode[i].mNumberOfAttribute;
-        for (j = 0; j < mpNode[i].mNumberOfAttribute; ++j) {
-            w.writeU32(mpNode[i].mpAttribute[j]);
-        }
-        w.writeU8(mpNode[i].mConnect ? 1 : 0);
-        w.writeV3(MtFloat3(mpNode[i].mDir));
-        w.writeF32(mpNode[i].mLength);
-        w.writeU8(static_cast<u8>(mpNode[i].mNumberOfCAttribute));
-        for (j = 0; j < mpNode[i].mNumberOfCAttribute; ++j) {
-            w.writeU32(mpNode[i].mpCAttribute[j]);
-        }
-        w.writeU32(mpNode[i].mPolygonArea.mNumberOfIndex);
-        MaxIndex += mpNode[i].mPolygonArea.mNumberOfIndex;
-        for (j = 0; j < mpNode[i].mPolygonArea.mNumberOfIndex; ++j) {
-            w.writeS32(mpNode[i].mPolygonArea.mpVertexIndex[j]);
-        }
-        w.writeU32(mpNode[i].mNumberOfLink);
-        n = mpNode[i].mNumberOfLink;
-        for (j = 0; j < n; ++j) {
-            if (mpNode[i].mpLinkInformation[j].mLinkNodeIndex > -2) {
-                w.writeU32(mpNode[i].mpLinkInformation[j].mLinkNodeIndex);
-                w.writeU32(mpNode[i].mpLinkInformation[j].mAttribute);
-                w.writeU32(mpNode[i].mpLinkInformation[j].mPortalNumber);
-                w.writeF32(mpNode[i].mpLinkInformation[j].mLinkCost);
-                w.writeF32(mpNode[i].mpLinkInformation[j].mSize);
-                w.writeF32(mpNode[i].mpLinkInformation[j].mHeight);
-            } else {
-                ++n;
-            }
-        }
-        MaxLink += mpNode[i].mNumberOfLink;
-    }
-    this->rAIPathBase::save(&w);
-    mNumberOfTotalLink = MaxLink;
-    w.writeU32(mNumberOfTotalLink);
-    mNumberOfTotalAttribute = MaxAttr;
-    w.writeU32(mNumberOfTotalAttribute);
-    mNumberOfTotalIndex = MaxIndex;
-    w.writeU32(mNumberOfTotalIndex);
-    for (i = 0; i < mNumberOfNodeInfo; ++i) {
-        w.writeU32(mpNodeInfo[i].mNodeOffset);
-        w.write(&mpNodeInfo[i].mAABB, 0x20);
-    }
-    w.writeU8(mpQuadTree->getNest());
-    w.writeU32(mpQuadTree->getNumberOfNode());
-    aabb = mpQuadTree->getRegion();
-    w.write(&aabb, 0x20);
-    for (i = 0; i < mpQuadTree->getNumberOfNode(); ++i) {
-        pNode = mpQuadTree->getNode(i);
-        w.writeU32(pNode->getNumberOfObject());
-        for (j = 0; j < pNode->getNumberOfObject(); ++j) {
-            w.writeU32(static_cast<nodeData*>(pNode->getObject(j, param))->getIndex());
-            w.writeU32(param);
-        }
-    }
 }
 
 void rNavigationMesh::loadNavigation(MtDataReader& r) {
@@ -318,57 +280,6 @@ void rNavigationMesh::loadNavigation(MtDataReader& r) {
     }
 }
 
-static auto ddon_emit_0x01b92f70 __attribute__((used)) = &rNavigationMesh::getNode;
-
-static auto ddon_emit_0x01b92f80 __attribute__((used)) = &rNavigationMesh::getNumberOfNode;
-
-MtVector3 rNavigationMesh::getNodePos(u32 index) {
-    MtVector3 pos = MtVector3::Zero;
-    u32 n = mpNode[index].mPolygonArea.mNumberOfIndex;
-    for (u32 i = 0; i < n; i++) {
-        pos += mpPolygonVertex[mpNode[index].mPolygonArea.mpVertexIndex[i]];
-    }
-    pos *= 1.0f / static_cast<f32>(n);
-    return pos;
-}
-
-static auto ddon_emit_0x01b92f90 __attribute__((used)) = &rNavigationMesh::getNodeInfo;
-
-static auto ddon_emit_0x01b92fb0 __attribute__((used)) = &rNavigationMesh::getNumberOfNodeInfo;
-
-void rNavigationMesh::setNode(rNavigationMesh::nodeData& node, u32 i) {
-    if (i >= mNumberOfNode) {
-        return;
-    }
-    if (mCoreHeader.type == 0) {
-        mpNode[i] = node;
-    }
-}
-
-void rNavigationMesh::setNumberOfNode(u32 size) {
-    if (size != 0) {
-        if (mpNode != nullptr) {
-            delete[] mpNode;
-        }
-        mpNode = new (16u) nodeData[size];
-    }
-    mNumberOfNode = size;
-}
-
-void rNavigationMesh::setNodeInfo(rNavigationMesh::nodeInfo& info, u32 i) {
-    if (i < mNumberOfNodeInfo) {
-        mpNodeInfo[i].mNodeOffset = info.mNodeOffset;
-        mpNodeInfo[i].mAABB.minpos.x = info.mAABB.minpos.x;
-        mpNodeInfo[i].mAABB.minpos.y = info.mAABB.minpos.y;
-        mpNodeInfo[i].mAABB.minpos.z = info.mAABB.minpos.z;
-        mpNodeInfo[i].mAABB.minpos.pad_ = 0.0f;
-        mpNodeInfo[i].mAABB.maxpos.x = info.mAABB.maxpos.x;
-        mpNodeInfo[i].mAABB.maxpos.y = info.mAABB.maxpos.y;
-        mpNodeInfo[i].mAABB.maxpos.z = info.mAABB.maxpos.z;
-        mpNodeInfo[i].mAABB.maxpos.pad_ = 0.0f;
-    }
-}
-
 void rNavigationMesh::setNumberOfNodeInfo(u32 size) {
     if (size != 0) {
         if (mpNodeInfo != nullptr) {
@@ -409,85 +320,196 @@ void rNavigationMesh::setNumberOfNodeInfo(u32 size) {
     mNumberOfNodeInfo = size;
 }
 
-MtObject* rNavigationMesh::MyDTI::newInstance() const {
-    return new (16u) rNavigationMesh;
+bool rNavigationMesh::save(MtStream& out) {
+    MtDataWriter w(out, 0x1000, 0x1000);
+    u32 Buffer;
+    u32 i;
+    w.writeU32(mCoreHeader.magic);
+    w.writeU32(mCoreHeader.version);
+    w.writeU32(mCoreHeader.type);
+    Buffer = 0;
+    for (i = 0; i < mNumberOfNode; ++i) {
+        Buffer += mpNode[i].mNumberOfAttribute;
+        Buffer += mpNode[i].mNumberOfCAttribute;
+        Buffer += mpNode[i].mPolygonArea.mNumberOfIndex;
+        Buffer += 6 * mpNode[i].mNumberOfLink;
+    }
+    w.writeU32(Buffer);
+    saveNavigation(w);
+    return true;
 }
 
-const MtDTI& rNavigationMesh::nodeData::getDTI() const {
-    return rNavigationMesh::nodeData::DTI;
-}
-
-rNavigationMesh::nodeData::~nodeData() {
-    if (mNoMemFree) {
-        return;
-    }
-    if (mpAttribute != nullptr) {
-        MtMemoryAllocator::getAllocator(rNavigationMesh::nodeData::DTI)->memFree(static_cast<void*>(mpAttribute));
-    }
-    if (mpCAttribute != nullptr) {
-        MtMemoryAllocator::getAllocator(rNavigationMesh::nodeData::DTI)->memFree(static_cast<void*>(mpCAttribute));
-    }
-    if (mPolygonArea.mpVertexIndex != nullptr) {
-        MtMemoryAllocator::getAllocator(rNavigationMesh::nodeData::DTI)->memFree(static_cast<void*>(mPolygonArea.mpVertexIndex));
-    }
-    if (mpLinkInformation == nullptr) {
-        return;
-    }
-    MtMemoryAllocator::getAllocator(rNavigationMesh::nodeData::DTI)->memFree(static_cast<void*>(mpLinkInformation));
-}
-
-void rNavigationMesh::nodeData::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNumberOfAttribute", &mNumberOfAttribute, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mpAttribute", reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::nodeData::getNodeAttribute), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::nodeData::setNodeAttribute), 160u, reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::nodeData::getNumberOfAttribute), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::nodeData::setNumberOfAttribute));
-}
-
-MtUI* rNavigationMesh::nodeData::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-s32 rNavigationMesh::nodeData::getNodeArea(u32 index) {
-    if (index < mPolygonArea.mNumberOfIndex) {
-        return mPolygonArea.mpVertexIndex[index];
+void rNavigationMesh::saveNavigation(MtDataWriter& w) {
+    u8 write;
+    u32 MaxLink;
+    u32 MaxAttr;
+    u32 MaxIndex;
+    u32 i;
+    u32 j;
+    rNavigationMesh::nodeData* ppNode;
+    MtAABB aabb;
+    cAITreeBase::Node* pNode;
+    u32 param;
+    u32 n;
+    w.writeU32(mName.length());
+    w.writeString(mName.ptr());
+    w.writeU32(mNumberOfVertex);
+    w.writeU32(mNumberOfNode);
+    w.writeU32(mNumberOfNodeInfo);
+    write = (mpNearWall != nullptr && mpWallDistance != nullptr);
+    w.writeU8(write);
+    if (write != 0) {
+        for (i = 0; i < mNumberOfVertex; ++i) {
+            w.writeF32(mpPolygonVertex[i].x);
+            w.writeF32(mpPolygonVertex[i].y);
+            w.writeF32(mpPolygonVertex[i].z);
+            w.writeU8(mpNearWall[i] ? 1 : 0);
+            w.writeU16(mpWallDistance[i]);
+        }
     } else {
-        return -1;
+        for (i = 0; i < mNumberOfVertex; ++i) {
+            w.writeF32(mpPolygonVertex[i].x);
+            w.writeF32(mpPolygonVertex[i].y);
+            w.writeF32(mpPolygonVertex[i].z);
+        }
+    }
+    MaxLink = 0;
+    MaxAttr = 0;
+    MaxIndex = 0;
+    for (i = 0; i < mNumberOfNode; ++i) {
+        w.writeS32(mpNode[i].mIndex);
+        w.writeU32(mpNode[i].mNumberOfAttribute);
+        MaxAttr += mpNode[i].mNumberOfAttribute;
+        for (j = 0; j < mpNode[i].mNumberOfAttribute; ++j) {
+            w.writeU32(mpNode[i].mpAttribute[j]);
+        }
+        w.writeU8(mpNode[i].mConnect ? 1 : 0);
+        w.writeV3(MtFloat3(mpNode[i].mDir));
+        w.writeF32(mpNode[i].mLength);
+        w.writeU8(static_cast<u8>(mpNode[i].mNumberOfCAttribute));
+        for (j = 0; j < mpNode[i].mNumberOfCAttribute; ++j) {
+            w.writeU32(mpNode[i].mpCAttribute[j]);
+        }
+        w.writeU32(mpNode[i].mPolygonArea.mNumberOfIndex);
+        MaxIndex += mpNode[i].mPolygonArea.mNumberOfIndex;
+        for (j = 0; j < mpNode[i].mPolygonArea.mNumberOfIndex; ++j) {
+            w.writeS32(mpNode[i].mPolygonArea.mpVertexIndex[j]);
+        }
+        w.writeU32(mpNode[i].mNumberOfLink);
+        n = mpNode[i].mNumberOfLink;
+        for (j = 0; j < n; ++j) {
+            if (mpNode[i].mpLinkInformation[j].mLinkNodeIndex > -2) {
+                w.writeU32(mpNode[i].mpLinkInformation[j].mLinkNodeIndex);
+                w.writeU32(mpNode[i].mpLinkInformation[j].mAttribute);
+                w.writeU32(mpNode[i].mpLinkInformation[j].mPortalNumber);
+                w.writeF32(mpNode[i].mpLinkInformation[j].mLinkCost);
+                w.writeF32(mpNode[i].mpLinkInformation[j].mSize);
+                w.writeF32(mpNode[i].mpLinkInformation[j].mHeight);
+            } else {
+                ++n;
+            }
+        }
+        MaxLink += mpNode[i].mNumberOfLink;
+    }
+    this->rAIPathBase::save(&w);
+    mNumberOfTotalLink = MaxLink;
+    w.writeU32(mNumberOfTotalLink);
+    mNumberOfTotalAttribute = MaxAttr;
+    w.writeU32(mNumberOfTotalAttribute);
+    mNumberOfTotalIndex = MaxIndex;
+    w.writeU32(mNumberOfTotalIndex);
+    for (i = 0; i < mNumberOfNodeInfo; ++i) {
+        w.writeU32(mpNodeInfo[i].mNodeOffset);
+        w.write(&mpNodeInfo[i].mAABB, 0x20);
+    }
+    w.writeU8(mpQuadTree->getNest());
+    w.writeU32(mpQuadTree->getNumberOfNode());
+    aabb = mpQuadTree->getRegion();
+    w.write(&aabb, 0x20);
+    for (i = 0; i < mpQuadTree->getNumberOfNode(); ++i) {
+        pNode = mpQuadTree->getNode(i);
+        w.writeU32(pNode->getNumberOfObject());
+        for (j = 0; j < pNode->getNumberOfObject(); ++j) {
+            w.writeU32(static_cast<nodeData*>(pNode->getObject(j, param))->getIndex());
+            w.writeU32(param);
+        }
     }
 }
 
-static auto ddon_emit_0x01b92f20 __attribute__((used)) = &rNavigationMesh::nodeData::getNodeAttribute;
+void rNavigationMesh::createProperty(MtPropertyList& s) {
+    this->rAIPathBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCoreHeader.magic", &mCoreHeader.magic, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCoreHeader.version", &mCoreHeader.version, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCoreHeader.type", &mCoreHeader.type, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpNode", reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNode), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNode), 160u, reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNumberOfNode), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNumberOfNode));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpNodeInfo", reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNodeInfo), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNodeInfo), 160u, reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::getNumberOfNodeInfo), reinterpret_cast<MT_MFUNC>(&::rNavigationMesh::setNumberOfNodeInfo));
+}
 
-static auto ddon_emit_0x01b92f30 __attribute__((used)) = &rNavigationMesh::nodeData::getNumberOfAttribute;
+static auto ddon_emit_0x01b92f70 __attribute__((used)) = &rNavigationMesh::getNode;
 
-void rNavigationMesh::nodeData::setNodeAttribute(u32 attr, u32 index) {
-    if (index < mNumberOfAttribute) {
-        mpAttribute[index] = attr;
+void rNavigationMesh::setNode(rNavigationMesh::nodeData& node, u32 i) {
+    if (i >= mNumberOfNode) {
+        return;
+    }
+    if (mCoreHeader.type == 0) {
+        mpNode[i] = node;
     }
 }
 
-__attribute__((weak)) void rNavigationMesh::nodeData::setNumberOfAttribute(u32 num) {
-    DDON_STUB("rNavigationMesh::nodeData::setNumberOfAttribute")
-    /* stub */
+static auto ddon_emit_0x01b92f80 __attribute__((used)) = &rNavigationMesh::getNumberOfNode;
+
+void rNavigationMesh::setNumberOfNode(u32 size) {
+    if (size != 0) {
+        if (mpNode != nullptr) {
+            delete[] mpNode;
+        }
+        mpNode = new (16u) nodeData[size];
+    }
+    mNumberOfNode = size;
 }
 
-MtObject* rNavigationMesh::nodeData::MyDTI::newInstance() const {
-    return new (16u) rNavigationMesh::nodeData;
+static auto ddon_emit_0x01b92f90 __attribute__((used)) = &rNavigationMesh::getNodeInfo;
+
+void rNavigationMesh::setNodeInfo(rNavigationMesh::nodeInfo& info, u32 i) {
+    if (i < mNumberOfNodeInfo) {
+        mpNodeInfo[i].mNodeOffset = info.mNodeOffset;
+        mpNodeInfo[i].mAABB.minpos.x = info.mAABB.minpos.x;
+        mpNodeInfo[i].mAABB.minpos.y = info.mAABB.minpos.y;
+        mpNodeInfo[i].mAABB.minpos.z = info.mAABB.minpos.z;
+        mpNodeInfo[i].mAABB.minpos.pad_ = 0.0f;
+        mpNodeInfo[i].mAABB.maxpos.x = info.mAABB.maxpos.x;
+        mpNodeInfo[i].mAABB.maxpos.y = info.mAABB.maxpos.y;
+        mpNodeInfo[i].mAABB.maxpos.z = info.mAABB.maxpos.z;
+        mpNodeInfo[i].mAABB.maxpos.pad_ = 0.0f;
+    }
+}
+
+static auto ddon_emit_0x01b92fb0 __attribute__((used)) = &rNavigationMesh::getNumberOfNodeInfo;
+
+MtVector3 rNavigationMesh::getNodePos(u32 index) {
+    MtVector3 pos = MtVector3::Zero;
+    u32 n = mpNode[index].mPolygonArea.mNumberOfIndex;
+    for (u32 i = 0; i < n; i++) {
+        pos += mpPolygonVertex[mpNode[index].mPolygonArea.mpVertexIndex[i]];
+    }
+    pos *= 1.0f / static_cast<f32>(n);
+    return pos;
 }
 
 const MtDTI& rNavigationMesh::nodeInfo::getDTI() const {
     return rNavigationMesh::nodeInfo::DTI;
 }
 
-void rNavigationMesh::nodeInfo::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mNodeOffset", &mNodeOffset, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAABB", &mAABB, 0u, 0u);
+const MtDTI& rNavigationMesh::nodeData::getDTI() const {
+    return rNavigationMesh::nodeData::DTI;
 }
 
-MtUI* rNavigationMesh::nodeInfo::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+const MtDTI& rNavigationMesh::getDTI() const {
+    return rNavigationMesh::DTI;
 }
 
-MtObject* rNavigationMesh::nodeInfo::MyDTI::newInstance() const {
-    return new (16u) rNavigationMesh::nodeInfo;
+MT_CTSTR rNavigationMesh::getExt() const {
+    return "nav";
 }
 
 inline rNavigationMesh::nodeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

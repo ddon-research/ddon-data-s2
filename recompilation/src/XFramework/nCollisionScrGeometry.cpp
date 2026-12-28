@@ -12,23 +12,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCollision::cScrGeometryGroupParam::getDTI() const {
-    return nCollision::cScrGeometryGroupParam::DTI;
-}
-
-nCollision::cScrGeometryGroupParam::~cScrGeometryGroupParam() {
-}
-
-void nCollision::cScrGeometryGroupParam::createProperty(MtPropertyList& s) {
-    mScrCommonFilter.createPropertySupport(s, static_cast<MtObject*>(this), "属性", "グループ", "グループインデックス");
-}
-
-MtObject* nCollision::cScrGeometryGroupParam::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::cScrGeometryGroupParam;
-}
-
-const MtDTI& nCollision::cScrGeometryParam::getDTI() const {
-    return nCollision::cScrGeometryParam::DTI;
+MtObject* nCollision::cScrGeometryParam::MyDTI::newInstance() const {
+    return new (16u) nCollision::cScrGeometryParam;
 }
 
 nCollision::cScrGeometryParam::~cScrGeometryParam() {
@@ -42,9 +27,23 @@ void nCollision::cScrGeometryParam::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "ユーザ属性3", &mScrMaterialInfo.attr[3], 0u, 0u);
 }
 
-__attribute__((weak)) MtObject* nCollision::cScrGeometryParam::MyDTI::newInstance() const {
-    DDON_STUB("nCollision::cScrGeometryParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCollision::cScrGeometryGroupParam::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cScrGeometryGroupParam;
+}
+
+nCollision::cScrGeometryGroupParam::~cScrGeometryGroupParam() {
+}
+
+void nCollision::cScrGeometryGroupParam::createProperty(MtPropertyList& s) {
+    mScrCommonFilter.createPropertySupport(s, static_cast<MtObject*>(this), "属性", "グループ", "グループインデックス");
+}
+
+const MtDTI& nCollision::cScrGeometryParam::getDTI() const {
+    return nCollision::cScrGeometryParam::DTI;
+}
+
+const MtDTI& nCollision::cScrGeometryGroupParam::getDTI() const {
+    return nCollision::cScrGeometryGroupParam::DTI;
 }
 
 inline nCollision::cScrGeometryParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -54,4 +53,16 @@ nCollision::cScrGeometryParam::MyDTI nCollision::cScrGeometryParam::DTI("nCollis
 inline nCollision::cScrGeometryGroupParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nCollision::cScrGeometryGroupParam::MyDTI nCollision::cScrGeometryGroupParam::DTI("nCollision::cScrGeometryGroupParam", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline nCollision::cScrGeometryParam::cScrGeometryParam() {
+    mScrMaterialInfo.attribute = 0x3fffffff;
+    for (u32 i = 0; i < nCollision::ScrMaterialInfo::USER_ATTRIBUTE_NUM; i++) {
+        mScrMaterialInfo.attr[i] = 0;
+    }
+}
+
+inline void* nCollision::cScrGeometryParam::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::nCollision::cScrGeometryParam::DTI.::MtDTI::getID());
+}
 

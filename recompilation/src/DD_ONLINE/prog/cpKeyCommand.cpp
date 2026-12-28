@@ -66,8 +66,12 @@ nKeyCommand::stKeyCommand NoActiveCommand[2] = {
     {4294967295, 4294967295, 0, 0, 0, 0, 0, 65535, 65535, 0, 0, 0, 255, false},
 };
 
-const MtDTI& cpKeyCommand::getDTI() const {
-    return cpKeyCommand::DTI;
+inline cpKeyCommand::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpKeyCommand::MyDTI cpKeyCommand::DTI("cpKeyCommand", &::cpThinkBase::DTI, 688ul, 0u, 0u);
+
+MtObject* cpKeyCommand::MyDTI::newInstance() const {
+    return new (16u) cpKeyCommand;
 }
 
 void* cpKeyCommand::operator new(size_t sz, u32 align) {
@@ -100,11 +104,6 @@ __attribute__((noinline)) cpKeyCommand::~cpKeyCommand() {
     /* stub */
 }
 
-void cpKeyCommand::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
-}
-
 void cpKeyCommand::setup() {
     this->cpComponent::setup();
     mpModel = static_cast<uDDOModel*>(getOwner());
@@ -124,21 +123,6 @@ void cpKeyCommand::setup() {
     }
 }
 
-void cpKeyCommand::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        return;
-    }
-    mpModel = nullptr;
-}
-
-void cpKeyCommand::move() {
-    mIsCanceled = false;
-}
-
 u32 cpKeyCommand::callbackGetAction() {
         this->mCtrlFlag = 0;
         u32 ActNo = this->checkCommand();
@@ -147,11 +131,6 @@ u32 cpKeyCommand::callbackGetAction() {
         }
         this->mCtrlFlag = 0;
         return ActNo;
-}
-
-__attribute__((weak)) MtQuaternion cpKeyCommand::callbackGetQuat(u32 actNo) {
-    DDON_STUB("cpKeyCommand::callbackGetQuat")
-    __builtin_unreachable();
 }
 
 void cpKeyCommand::callbackUpdate() {
@@ -186,133 +165,178 @@ void cpKeyCommand::callbackClearReserveAct() {
     mReserveActNoSet.init();
 }
 
+void cpKeyCommand::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
+}
+
+void cpKeyCommand::move() {
+    mIsCanceled = false;
+}
+
+__attribute__((weak)) u32 cpKeyCommand::checkCommand() {
+    DDON_STUB("cpKeyCommand::checkCommand")
+    return {};
+}
+
+MtQuaternion cpKeyCommand::callbackGetQuat(u32 actNo) {
+    if (actNo != 0xFFFFFFFF && mpModel != nullptr) {
+        cpActionManager* pCpActMgr = mpModel->getActMgrPtr();
+        if (pCpActMgr != nullptr) {
+            const cActParam* pActParam = pCpActMgr->getActParam(actNo);
+            if (pActParam != nullptr) {
+                switch (pActParam->getTurnType()) {
+                case 7: {
+                    uCharacter* pChar = static_cast<uCharacter*>(mpModel);
+                    mKeyCommandFinalQuat = pChar->mDamageQuat;
+                    break;
+                }
+                case 1:
+                    if (mpModel->getInputPtr() != nullptr && mpModel->getInputPtr()->mMoveInfo.type != 0) {
+                        mKeyCommandFinalQuat = nDDOMath::getQuatAngleY(mpModel->getInputPtr()->mMoveInfo.angle);
+                    } else {
+                        mKeyCommandFinalQuat = mpModel->mQuat;
+                    }
+                    break;
+                case 2:
+                    turnAndLockOn(actNo, -1.0f);
+                    break;
+                case 3:
+                    turnAndLockOn(actNo, pActParam->getFParam3());
+                    break;
+                case 4:
+                    turnAndLockOn2();
+                    break;
+                default:
+                    mKeyCommandFinalQuat = mpModel->mQuat;
+                    break;
+                }
+            }
+        }
+    }
+    return mKeyCommandFinalQuat;
+}
+
+void cpKeyCommand::turnAndLockOn(u32 ActNo, f32 limitAngle) {
+    f32 dist = 1000.0f;
+    f32 range = 1.5707965f;
+    uHuman* pHuman = static_cast<uHuman*>(mpModel);
+    if (pHuman != nullptr) {
+        dist = pHuman->getComAdjustParam(4);
+        range = pHuman->getComAdjustParam(3) * 0.0174532942f;
+    }
+    cpLockOn::cLockOnTarget* pLock = sLockOnManager::getInstance()->searchLockOnTarget(mpModel, cpLockOn::MODE_DEFAULT, dist, range, 0, 0.0f, nullptr);
+    if (pLock != nullptr) {
+        MtMatrix mat;
+        MtQuaternion q;
+        MtVector3 dir = pLock->mPos - mpModel->getWorldPos();
+        if (limitAngle > FLT_EPSILON) {
+            checkLimitAngle(dir, mpModel->getWorldMatrix(-1).m[2], limitAngle);
+        }
+        nDDOMath::calcRotateVectorYZPos(mat, MtVector3::AxisY, dir, MtVector3::Zero);
+        q.setRotationMatrix(mat);
+        mKeyCommandFinalQuat = q;
+        mAttackLockOnTarget = pLock;
+    } else if (mpModel->getInputPtr()->mMoveInfo.speed < 0.2f) {
+        cGeneralPoint* pGen = mAttackLockOnTarget.get();
+        if (pGen != nullptr) {
+            cpLockOn::cLockOnTarget* pLock = static_cast<cpLockOn::cLockOnTarget*>(pGen->cast(cpLockOn::cLockOnTarget::DTI));
+            if (pLock != nullptr && pLock->isActive()) {
+                MtMatrix mat;
+                MtQuaternion q;
+                MtVector3 dir = pLock->mPos - mpModel->getWorldPos();
+                if (limitAngle > FLT_EPSILON) {
+                    checkLimitAngle(dir, mpModel->getWorldMatrix(-1).m[2], limitAngle);
+                }
+                nDDOMath::calcRotateVectorYZPos(mat, MtVector3::AxisY, dir, MtVector3::Zero);
+                q.setRotationMatrix(mat);
+                mKeyCommandFinalQuat = q;
+            }
+        } else {
+            cpLockOn::cLockOnTarget* pLock = sLockOnManager::getInstance()->searchLockOnTarget(mpModel, cpLockOn::MODE_NEAREST, dist, -1.0f, 0, 0.0f, nullptr);
+            if (pLock != nullptr) {
+                MtMatrix mat;
+                MtQuaternion q;
+                MtVector3 dir = pLock->mPos - mpModel->getWorldPos();
+                if (limitAngle > FLT_EPSILON) {
+                    checkLimitAngle(dir, mpModel->getWorldMatrix(-1).m[2], limitAngle);
+                }
+                nDDOMath::calcRotateVectorYZPos(mat, MtVector3::AxisY, dir, MtVector3::Zero);
+                q.setRotationMatrix(mat);
+                mKeyCommandFinalQuat = q;
+                mAttackLockOnTarget = pLock;
+            } else {
+                mKeyCommandFinalQuat = pHuman->mQuat;
+            }
+        }
+    } else {
+        f32 moveAngel = mpModel->getInputPtr()->mMoveInfo.angle;
+        if (limitAngle > FLT_EPSILON) {
+            const MtVector3& curDir = mpModel->getWorldMatrix(-1).m[2];
+            MtVector3 targetDir = mpModel->getInputPtr()->mMoveInfo.dir;
+            checkLimitAngle(targetDir, curDir, limitAngle);
+            moveAngel = nDDOMath::getAngleFromVector(targetDir);
+        }
+        mKeyCommandFinalQuat = nDDOMath::getQuatAngleY(moveAngel);
+    }
+}
+
+void cpKeyCommand::turnAndLockOn2() {
+    f32 dist, range;
+    if (mpModel->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(mpModel);
+        dist = pHuman->getComAdjustParam(4);
+        range = pHuman->getComAdjustParam(3) * 0.0174532942f;
+    } else {
+        dist = 1000.0f;
+        range = 1.57079649f;
+    }
+    if (mpModel->getInputPtr()->mMoveInfo.type != 0) {
+        cpLockOn::cLockOnTarget* pLock = sLockOnManager::getInstance()->searchLockOnTarget(mpModel, cpLockOn::MODE_DEFAULT, dist, range, 0, 0.0f, nullptr);
+        if (pLock != nullptr) {
+            MtMatrix mat;
+            MtQuaternion q;
+            MtVector3 dir = pLock->mPos - mpModel->getWorldPos();
+            nDDOMath::calcRotateVectorYZPos(mat, MtVector3::AxisY, dir, MtVector3::Zero);
+            q.setRotationMatrix(mat);
+            mKeyCommandFinalQuat = q;
+            mAttackLockOnTarget = pLock;
+        } else {
+            f32 moveAngel = mpModel->getInputPtr()->mMoveInfo.angle;
+            mKeyCommandFinalQuat = nDDOMath::getQuatAngleY(moveAngel);
+        }
+    } else {
+        mKeyCommandFinalQuat = mpModel->getQuat();
+    }
+}
+
 void cpKeyCommand::setCommandTbl(s32 bank, nKeyCommand::stKeyCommand* pTbl) {
     mpCommandTbl[bank] = pTbl;
 }
 
-bool cpKeyCommand::checkCustomHoldOFF(s32 CustomSkillID, bool check_lr) {
-    if (mpModel == nullptr) {
-        return false;
-    }
-    if (mBeforeCustomSkillID != CustomSkillID) {
-        return false;
-    }
-    if (mpModel->isHuman()) {
-        uHuman* pHm = static_cast<uHuman*>(mpModel);
-        if (!pHm->checkEnableMenuUIAct()) {
-            return true;
-        }
-    }
-    cpInput::unBtnInfo BtnInfo;
-    BtnInfo = mpModel->getInputPtr()->mBtnInfo.on;
-    if (sInputManager::getInstance()->getInputMode() != 0) {
-        cpInput::unBtnInfo BeforeBtnInfo = mCstmBtnInfoTrg;
-        switch (mBeforeCustomPressType) {
-        case 2:
-            BeforeBtnInfo = mCstmBtnInfoOn;
-            break;
-        case 3:
-            BeforeBtnInfo = mCstmBtnInfoRel;
-            break;
-        case 4:
-        case 5:
-        case 6:
-            BeforeBtnInfo = mCstmBtnInfoOff;
-            break;
-        }
-        if (BeforeBtnInfo.csWait0 && BeforeBtnInfo.customSkill0) {
-            if (BtnInfo.csWait0 == BeforeBtnInfo.csWait0 || BtnInfo.csWait3 == BeforeBtnInfo.csWait0) {
-                return false;
-            }
-        }
-        if (BeforeBtnInfo.csWait1 && BeforeBtnInfo.customSkill1) {
-            if (BtnInfo.csWait1 == BeforeBtnInfo.csWait1 || BtnInfo.csWait2 == BeforeBtnInfo.csWait1) {
-                return false;
-            }
-        }
-        if (BeforeBtnInfo.csWait2 && BeforeBtnInfo.customSkill2) {
-            if (BtnInfo.csWait1 == BeforeBtnInfo.csWait2 || BtnInfo.csWait2 == BeforeBtnInfo.csWait2) {
-                return false;
-            }
-        }
-        if (BeforeBtnInfo.csWait3 && BeforeBtnInfo.customSkill3) {
-            if (BtnInfo.csWait0 == BeforeBtnInfo.csWait3 || BtnInfo.csWait3 == BeforeBtnInfo.csWait3) {
-                return false;
-            }
-        }
-        return true;
-    } else {
-        switch (mBeforeCustumPallet) {
-        case nHuman::CUSTOM_SKILL_PALLET_NONE:
-            return false;
-        case nHuman::CUSTOM_SKILL_PALLET_1:
-            if (!BtnInfo.attack1) {
-                if (!check_lr || (!BtnInfo.mainWeapon && !BtnInfo.subWeapon)) {
-                    return true;
-                }
-            }
-            break;
-        case nHuman::CUSTOM_SKILL_PALLET_2:
-            if (!BtnInfo.attack2) {
-                if (!check_lr || (!BtnInfo.mainWeapon && !BtnInfo.subWeapon)) {
-                    return true;
-                }
-            }
-            break;
-        default:
-            break;
-        }
-    }
-    return false;
+__attribute__((weak)) bool cpKeyCommand::checkCommandTblSub(nKeyCommand::stKeyCommand* pTbl, u32& ActNo, bool check_break) {
+    DDON_STUB("cpKeyCommand::checkCommandTblSub")
+    return {};
 }
 
-bool cpKeyCommand::checkCustomContinueTrg(s32 CustomSkillID) {
-    if (mBeforeCustomSkillID != CustomSkillID) {
-        return false;
-    }
-    cpInput::unBtnInfo BtnInfo;
-    BtnInfo = mpModel->getInputPtr()->mBtnInfo.trg;
-    if (sInputManager::getInstance()->getInputMode() != 0 && mpModel->isMyPlayer()) {
-        if ((mCstmBtnInfoTrg.customSkill0 || mCstmBtnInfoTrg.csDerive0) && BtnInfo.csDerive0) {
-            mCstmBtnInfoTrg.csDerive0 = 1;
-            return true;
-        }
-        if ((mCstmBtnInfoTrg.customSkill1 || mCstmBtnInfoTrg.csDerive1) && BtnInfo.csDerive1) {
-            mCstmBtnInfoTrg.csDerive1 = 1;
-            return true;
-        }
-        if ((mCstmBtnInfoTrg.customSkill2 || mCstmBtnInfoTrg.csDerive2) && BtnInfo.csDerive2) {
-            mCstmBtnInfoTrg.csDerive2 = 1;
-            return true;
-        }
-        if ((mCstmBtnInfoTrg.customSkill3 || mCstmBtnInfoTrg.csDerive3) && BtnInfo.csDerive3) {
-            mCstmBtnInfoTrg.csDerive3 = 1;
-            return true;
-        }
-    } else {
-        if (mCstmBtnInfoTrg.attack1 && BtnInfo.attack1) {
-            return true;
-        }
-        if (mCstmBtnInfoTrg.attack2 && BtnInfo.attack2) {
-            return true;
-        }
-    }
-    return false;
+__attribute__((weak)) bool cpKeyCommand::checkCondition(nKeyCommand::stKeyCommand* pTbl) {
+    DDON_STUB("cpKeyCommand::checkCondition")
+    return {};
+}
+
+__attribute__((weak)) bool cpKeyCommand::checkButtonTypeSub(u32 PressType, u32 InputType, s32 CustomSkillID) {
+    DDON_STUB("cpKeyCommand::checkButtonTypeSub")
+    return {};
 }
 
 s32 cpKeyCommand::getLeftStickRelativeAngleFB() const {
     return static_cast<s32>(mpInput->getLeftStickRelativeAngleFB());
-}
-
-void cpKeyCommand::setActiveCheckCommand(bool flag, cpKeyCommand::ACT_CHECK_CMD_PRI prio) {
-    if (prio >= mActCheckCmdPriority) {
-        mIsActiveCheckCommand = flag;
-        if (flag) {
-            mActCheckCmdPriority = CHECK_CMD_PRI_NONE;
-        } else {
-            mActCheckCmdPriority = prio;
-        }
-    }
 }
 
 s32 cpKeyCommand::checkKeyCommandFunction() {
@@ -332,87 +356,13 @@ s32 cpKeyCommand::checkKeyCommandFunction() {
     return funcNo;
 }
 
-__attribute__((weak)) f32 cpKeyCommand::getAngleY() {
-    DDON_STUB("cpKeyCommand::getAngleY")
-    return {};
-}
-
-f32 cpKeyCommand::getAngleYActBegin(u32 actNo) {
-    MtQuaternion q = callbackGetQuat(actNo);
-    MtVector3 v;
-    f32 rot;
-    q = q.normalize();
-    q.getRotationAxis(v, rot);
-    if (v.y < 0.0f) {
-        rot = -rot;
-    }
-    return rot;
-}
-
-f32 cpKeyCommand::getMoveSpeed() {
-    if (getCpInput() != nullptr) {
-        if (getCpInput()->mActive) {
-            return getCpInput()->mMoveInfo.speed;
-        }
-    }
-    return this->cpThinkBase::getMoveSpeed();
-}
-
-u32 cpKeyCommand::getMoveType() {
-    if (getCpInput() != nullptr) {
-        if (getCpInput()->mActive) {
-            return static_cast<u32>(getCpInput()->mMoveInfo.type);
-        }
-    }
-    return this->cpThinkBase::getMoveType();
-}
-
-f32 cpKeyCommand::getMoveLvLX() {
-    if (getCpInput() != nullptr) {
-        if (getCpInput()->mActive) {
-            return getCpInput()->mMoveInfo.lvLX;
-        }
-    }
-    return this->cpThinkBase::getMoveLvLX();
-}
-
-__attribute__((weak)) bool cpKeyCommand::checkCommandForActPltAN(u32 uActNoSearch, sPadExt::PAD_BTN_TYPE* pBtn) {
-    DDON_STUB("cpKeyCommand::checkCommandForActPltAN")
-    return {};
-}
-
-__attribute__((weak)) bool cpKeyCommand::checkCommandForActPltCS(bool bMainWeapon, nHuman::CUSTOM_SKILL_PALLET csplt, sPadExt::PAD_BTN_TYPE* pBtn, u32 actNo) {
-    DDON_STUB("cpKeyCommand::checkCommandForActPltCS")
-    return {};
-}
-
-__attribute__((weak)) bool cpKeyCommand::checkCommandForActPltEX(u32 funcType, sPadExt::PAD_BTN_TYPE* pBtn) {
-    DDON_STUB("cpKeyCommand::checkCommandForActPltEX")
-    return {};
-}
-
-__attribute__((weak)) u32 cpKeyCommand::checkCommand() {
-    DDON_STUB("cpKeyCommand::checkCommand")
-    return {};
-}
-
-__attribute__((weak)) bool cpKeyCommand::checkCommandTblSub(nKeyCommand::stKeyCommand* pTbl, u32& ActNo, bool check_break) {
-    DDON_STUB("cpKeyCommand::checkCommandTblSub")
-    return {};
-}
-
-__attribute__((weak)) bool cpKeyCommand::checkCondition(nKeyCommand::stKeyCommand* pTbl) {
-    DDON_STUB("cpKeyCommand::checkCondition")
-    return {};
-}
-
 __attribute__((weak)) s32 cpKeyCommand::checkCommandTbl(nKeyCommand::stKeyCommandForFunction* pTbl) {
     DDON_STUB("cpKeyCommand::checkCommandTbl")
     return {};
 }
 
-__attribute__((weak)) bool cpKeyCommand::checkButtonTypeSub(u32 PressType, u32 InputType, s32 CustomSkillID) {
-    DDON_STUB("cpKeyCommand::checkButtonTypeSub")
+__attribute__((weak)) bool cpKeyCommand::checkKeyCommandFunctionActPallet(nHuman::FUNC_TBL_NO func, sPadExt::PAD_BTN_TYPE* pBtn, u32 num) {
+    DDON_STUB("cpKeyCommand::checkKeyCommandFunctionActPallet")
     return {};
 }
 
@@ -670,26 +620,199 @@ bool cpKeyCommand::getActPltButtonType(u32 inputType, sPadExt::PAD_BTN_TYPE* pBt
     }
 }
 
-__attribute__((weak)) void cpKeyCommand::turnAndLockOn(u32 ActNo, f32 limitAngle) {
-    DDON_STUB("cpKeyCommand::turnAndLockOn")
-    /* stub */
+bool cpKeyCommand::checkCustomHoldOFF(s32 CustomSkillID, bool check_lr) {
+    if (mpModel == nullptr) {
+        return false;
+    }
+    if (mBeforeCustomSkillID != CustomSkillID) {
+        return false;
+    }
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (!pHm->checkEnableMenuUIAct()) {
+            return true;
+        }
+    }
+    cpInput::unBtnInfo BtnInfo;
+    BtnInfo = mpModel->getInputPtr()->mBtnInfo.on;
+    if (sInputManager::getInstance()->getInputMode() != 0) {
+        cpInput::unBtnInfo BeforeBtnInfo = mCstmBtnInfoTrg;
+        switch (mBeforeCustomPressType) {
+        case 2:
+            BeforeBtnInfo = mCstmBtnInfoOn;
+            break;
+        case 3:
+            BeforeBtnInfo = mCstmBtnInfoRel;
+            break;
+        case 4:
+        case 5:
+        case 6:
+            BeforeBtnInfo = mCstmBtnInfoOff;
+            break;
+        }
+        if (BeforeBtnInfo.csWait0 && BeforeBtnInfo.customSkill0) {
+            if (BtnInfo.csWait0 == BeforeBtnInfo.csWait0 || BtnInfo.csWait3 == BeforeBtnInfo.csWait0) {
+                return false;
+            }
+        }
+        if (BeforeBtnInfo.csWait1 && BeforeBtnInfo.customSkill1) {
+            if (BtnInfo.csWait1 == BeforeBtnInfo.csWait1 || BtnInfo.csWait2 == BeforeBtnInfo.csWait1) {
+                return false;
+            }
+        }
+        if (BeforeBtnInfo.csWait2 && BeforeBtnInfo.customSkill2) {
+            if (BtnInfo.csWait1 == BeforeBtnInfo.csWait2 || BtnInfo.csWait2 == BeforeBtnInfo.csWait2) {
+                return false;
+            }
+        }
+        if (BeforeBtnInfo.csWait3 && BeforeBtnInfo.customSkill3) {
+            if (BtnInfo.csWait0 == BeforeBtnInfo.csWait3 || BtnInfo.csWait3 == BeforeBtnInfo.csWait3) {
+                return false;
+            }
+        }
+        return true;
+    } else {
+        switch (mBeforeCustumPallet) {
+        case nHuman::CUSTOM_SKILL_PALLET_NONE:
+            return false;
+        case nHuman::CUSTOM_SKILL_PALLET_1:
+            if (!BtnInfo.attack1) {
+                if (!check_lr || (!BtnInfo.mainWeapon && !BtnInfo.subWeapon)) {
+                    return true;
+                }
+            }
+            break;
+        case nHuman::CUSTOM_SKILL_PALLET_2:
+            if (!BtnInfo.attack2) {
+                if (!check_lr || (!BtnInfo.mainWeapon && !BtnInfo.subWeapon)) {
+                    return true;
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void cpKeyCommand::turnAndLockOn2() {
-    DDON_STUB("cpKeyCommand::turnAndLockOn2")
-    /* stub */
+bool cpKeyCommand::checkCustomContinueTrg(s32 CustomSkillID) {
+    if (mBeforeCustomSkillID != CustomSkillID) {
+        return false;
+    }
+    cpInput::unBtnInfo BtnInfo;
+    BtnInfo = mpModel->getInputPtr()->mBtnInfo.trg;
+    if (sInputManager::getInstance()->getInputMode() != 0 && mpModel->isMyPlayer()) {
+        if ((mCstmBtnInfoTrg.customSkill0 || mCstmBtnInfoTrg.csDerive0) && BtnInfo.csDerive0) {
+            mCstmBtnInfoTrg.csDerive0 = 1;
+            return true;
+        }
+        if ((mCstmBtnInfoTrg.customSkill1 || mCstmBtnInfoTrg.csDerive1) && BtnInfo.csDerive1) {
+            mCstmBtnInfoTrg.csDerive1 = 1;
+            return true;
+        }
+        if ((mCstmBtnInfoTrg.customSkill2 || mCstmBtnInfoTrg.csDerive2) && BtnInfo.csDerive2) {
+            mCstmBtnInfoTrg.csDerive2 = 1;
+            return true;
+        }
+        if ((mCstmBtnInfoTrg.customSkill3 || mCstmBtnInfoTrg.csDerive3) && BtnInfo.csDerive3) {
+            mCstmBtnInfoTrg.csDerive3 = 1;
+            return true;
+        }
+    } else {
+        if (mCstmBtnInfoTrg.attack1 && BtnInfo.attack1) {
+            return true;
+        }
+        if (mCstmBtnInfoTrg.attack2 && BtnInfo.attack2) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cpKeyCommand::checkKeyCommandFunctionActPallet(nHuman::FUNC_TBL_NO func, sPadExt::PAD_BTN_TYPE* pBtn, u32 num) {
-    DDON_STUB("cpKeyCommand::checkKeyCommandFunctionActPallet")
+f32 cpKeyCommand::getAngleY() {
+    MtQuaternion q = callbackGetQuat(0xFFFFFFFFu);
+    MtVector3 v;
+    f32 rot;
+    q = q.normalize();
+    q.getRotationAxis(v, rot);
+    if (v.y < 0.0f) {
+        rot = -rot;
+    }
+    return rot;
+}
+
+f32 cpKeyCommand::getAngleYActBegin(u32 actNo) {
+    MtQuaternion q = callbackGetQuat(actNo);
+    MtVector3 v;
+    f32 rot;
+    q = q.normalize();
+    q.getRotationAxis(v, rot);
+    if (v.y < 0.0f) {
+        rot = -rot;
+    }
+    return rot;
+}
+
+f32 cpKeyCommand::getMoveSpeed() {
+    if (getCpInput() != nullptr) {
+        if (getCpInput()->mActive) {
+            return getCpInput()->mMoveInfo.speed;
+        }
+    }
+    return this->cpThinkBase::getMoveSpeed();
+}
+
+u32 cpKeyCommand::getMoveType() {
+    if (getCpInput() != nullptr) {
+        if (getCpInput()->mActive) {
+            return static_cast<u32>(getCpInput()->mMoveInfo.type);
+        }
+    }
+    return this->cpThinkBase::getMoveType();
+}
+
+f32 cpKeyCommand::getMoveLvLX() {
+    if (getCpInput() != nullptr) {
+        if (getCpInput()->mActive) {
+            return getCpInput()->mMoveInfo.lvLX;
+        }
+    }
+    return this->cpThinkBase::getMoveLvLX();
+}
+
+void cpKeyCommand::setActiveCheckCommand(bool flag, cpKeyCommand::ACT_CHECK_CMD_PRI prio) {
+    if (prio >= mActCheckCmdPriority) {
+        mIsActiveCheckCommand = flag;
+        if (flag) {
+            mActCheckCmdPriority = CHECK_CMD_PRI_NONE;
+        } else {
+            mActCheckCmdPriority = prio;
+        }
+    }
+}
+
+__attribute__((weak)) bool cpKeyCommand::checkCommandForActPltAN(u32 uActNoSearch, sPadExt::PAD_BTN_TYPE* pBtn) {
+    DDON_STUB("cpKeyCommand::checkCommandForActPltAN")
     return {};
 }
 
-inline cpKeyCommand::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) bool cpKeyCommand::checkCommandForActPltCS(bool bMainWeapon, nHuman::CUSTOM_SKILL_PALLET csplt, sPadExt::PAD_BTN_TYPE* pBtn, u32 actNo) {
+    DDON_STUB("cpKeyCommand::checkCommandForActPltCS")
+    return {};
+}
 
-cpKeyCommand::MyDTI cpKeyCommand::DTI("cpKeyCommand", &::cpThinkBase::DTI, 688ul, 0u, 0u);
+__attribute__((weak)) bool cpKeyCommand::checkCommandForActPltEX(u32 funcType, sPadExt::PAD_BTN_TYPE* pBtn) {
+    DDON_STUB("cpKeyCommand::checkCommandForActPltEX")
+    return {};
+}
 
-MtObject* cpKeyCommand::MyDTI::newInstance() const {
-    return new (16u) cpKeyCommand;
+const MtDTI& cpKeyCommand::getDTI() const {
+    return cpKeyCommand::DTI;
+}
+
+void cpKeyCommand::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

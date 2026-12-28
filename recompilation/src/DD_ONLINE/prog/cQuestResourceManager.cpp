@@ -37,22 +37,81 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestResourceManager::getDTI() const {
-    return cQuestResourceManager::DTI;
+inline cQuestResourceManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestResourceManager::MyDTI cQuestResourceManager::DTI("cQuestResourceManager", &::cQuestFunctionManagerBase::DTI, 1744ul, 0u, 0u);
+
+inline cQuestResourceManager::cQuestResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestResourceManager::cQuestResource::MyDTI cQuestResourceManager::cQuestResource::DTI("cQuestResourceManager::cQuestResource", &::MtObject::DTI, 88ul, 0u, 0u);
+
+inline cQuestResourceManager::cQuestContentResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestResourceManager::cQuestContentResource::MyDTI cQuestResourceManager::cQuestContentResource::DTI("cQuestResourceManager::cQuestContentResource", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* cQuestResourceManager::MyDTI::newInstance() const {
+    return new (16u) cQuestResourceManager;
 }
 
 void* cQuestResourceManager::operator new(size_t sz, u32 align) {
     return cQuestResourceManager::getAllocator()->memAlloc(sz, align, cQuestResourceManager::DTI.getID());
 }
 
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::getQuestName(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getQuestName")
-    return {};
+cJobMasterCtrl* cQuestResourceManager::getJobMasterCtrlData(u32 JobId) const {
+    cJobMasterCtrl* v2_8;
+    if (mpJobMasterCtrl == nullptr) {
+        v2_8 = nullptr;
+    } else {
+        if (mpJobMasterCtrl->getDataNum() == 0) {
+            v2_8 = nullptr;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                if (mpJobMasterCtrl->mpData[i0_3].mJobId != JobId) {
+                    if ((i0_3 + 1u) < mpJobMasterCtrl->getDataNum()) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                } else {
+                    v2_8 = &mpJobMasterCtrl->mpData[i0_3];
+                    return v2_8;
+                }
+            }
+            v2_8 = nullptr;
+        }
+    }
+    return v2_8;
 }
 
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::getRewardBoxQuestName(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getRewardBoxQuestName")
-    return {};
+MT_CTSTR cQuestResourceManager::getQuestName(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return "";
+    }
+    return pRes->getQuestName();
+}
+
+MT_CTSTR cQuestResourceManager::getRewardBoxQuestName(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResourceRewardBox(questId);
+    if (pRes == nullptr) {
+        return "";
+    }
+    return pRes->getRewardName();
+}
+
+MT_CTSTR cQuestResourceManager::cQuestResource::getRewardName() const {
+    if (!isFinishedLoading()) {
+        return "";
+    }
+    s32 gmdIdx = getGmdIdx(nQuest::QUEST_TEXT_TYPE_REWARD_NAME);
+    if (gmdIdx == -1) {
+        return getQuestName();
+    }
+    MT_CTSTR rewardName = mpQuestText->getMessage(gmdIdx);
+    if (rewardName[0] == '\0') {
+        return getQuestName();
+    }
+    return rewardName;
 }
 
 MT_CTSTR cQuestResourceManager::getOrderMsg(nQuest::QUEST_ID questId) const {
@@ -63,34 +122,75 @@ MT_CTSTR cQuestResourceManager::getOrderMsg(nQuest::QUEST_ID questId) const {
     return pRes->getOrderMsg();
 }
 
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::getPurposeMsg(nQuest::QUEST_ID questId, s32 purposeNo) const {
-    DDON_STUB("cQuestResourceManager::getPurposeMsg")
-    return {};
+MT_CTSTR cQuestResourceManager::cQuestResource::getOrderMsg() const {
+    if (!isFinishedLoading()) {
+        return "";
+    }
+    if (mpPawnQuestTalk == nullptr) {
+        s32 gmdIdx = getGmdIdx(nQuest::QUEST_TEXT_TYPE_ORDER);
+        if (gmdIdx != -1) {
+            return mpQuestText->getMessage(gmdIdx);
+        }
+    } else if (mpQuestMessageData != nullptr) {
+        u32 groupSerial = 0;
+        rPawnQuestTalk::RESTYPE resType = rPawnQuestTalk::RESTYPE_QUEST;
+        mpPawnQuestTalk->getTalkData(rPawnQuestTalk::MSGTYPE_BATTLE_ORDER_UI, sGame::getInstance()->getPartnerPawnPersonality(), groupSerial, resType);
+        mpQuestMessageData->setDispGrpSerialNo(groupSerial);
+        return mpQuestMessageData->getMessage();
+    }
+    return "";
 }
 
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::getFindInfoMsg(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getFindInfoMsg")
-    return {};
+MT_CTSTR cQuestResourceManager::getPurposeMsg(nQuest::QUEST_ID questId, s32 purposeNo) const {
+    if (purposeNo == -1) {
+        return "";
+    }
+    
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return "";
+    }
+    return pRes->getPurposeMsg(purposeNo);
 }
 
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::getFindInfoDetailMsg(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getFindInfoDetailMsg")
-    return {};
+MT_CTSTR cQuestResourceManager::getFindInfoMsg(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return "";
+    }
+    return pRes->getFindInfoMsg();
 }
 
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::getSayPatternMsg(nQuest::QUEST_ID questId, s32 msgIdx) const {
-    DDON_STUB("cQuestResourceManager::getSayPatternMsg")
-    return {};
+MT_CTSTR cQuestResourceManager::getFindInfoDetailMsg(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return "";
+    }
+    return pRes->getFindInfoDetailMsg();
 }
 
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::getContentsDetailMsg(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getContentsDetailMsg")
-    return {};
+MT_CTSTR cQuestResourceManager::getSayPatternMsg(nQuest::QUEST_ID questId, s32 msgIdx) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return "";
+    }
+    return pRes->getSayPatternMsg(msgIdx);
 }
 
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::getCycleContentsDetailMsg(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::getCycleContentsDetailMsg")
-    return {};
+MT_CTSTR cQuestResourceManager::getContentsDetailMsg(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return "";
+    }
+    return pRes->getContentsDetailMsg();
+}
+
+MT_CTSTR cQuestResourceManager::getCycleContentsDetailMsg(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes == nullptr) {
+        return "";
+    }
+    return pRes->getCycleContentsDetailMsg();
 }
 
 cTalkMsgData* cQuestResourceManager::getMessageData(nQuest::QUEST_ID questId) const {
@@ -164,32 +264,6 @@ MT_CTSTR cQuestResourceManager::getLightQuestPurpose(u32 Idx) const {
     return "";
 }
 
-cJobMasterCtrl* cQuestResourceManager::getJobMasterCtrlData(u32 JobId) const {
-    cJobMasterCtrl* v2_8;
-    if (mpJobMasterCtrl == nullptr) {
-        v2_8 = nullptr;
-    } else {
-        if (mpJobMasterCtrl->getDataNum() == 0) {
-            v2_8 = nullptr;
-        } else {
-            for (unsigned int i0_3 = 0;;) {
-                if (mpJobMasterCtrl->mpData[i0_3].mJobId != JobId) {
-                    if ((i0_3 + 1u) < mpJobMasterCtrl->getDataNum()) {
-                        i0_3 += 1u;
-                    } else {
-                        break;
-                    }
-                } else {
-                    v2_8 = &mpJobMasterCtrl->mpData[i0_3];
-                    return v2_8;
-                }
-            }
-            v2_8 = nullptr;
-        }
-    }
-    return v2_8;
-}
-
 u32 cQuestResourceManager::getJobTutorialQuestNum() const {
     if (mpJobTutoQuestList != nullptr) {
         return mpJobTutoQuestList->getJobTutorialQuestNum();
@@ -204,6 +278,323 @@ nQuest::QUEST_ID cQuestResourceManager::getJobTutorialQuestId(u32 idx) const {
     } else {
         return nQuest::INVALID_QUEST_ID;
     }
+}
+
+const rTutorialQuestGroup::cGroup* cQuestResourceManager::getTutorialQuestGroup(u32 groupId) const {
+    if (mpTutoQuestGroup != nullptr) {
+        return mpTutoQuestGroup->getGroup(groupId);
+    } else {
+        return nullptr;
+    }
+}
+
+bool cQuestResourceManager::isFinishedLoading(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes != nullptr) {
+        return pRes->isFinishedLoading();
+    }
+    return false;
+}
+
+bool cQuestResourceManager::isFinishedLoadingRewardBox(nQuest::QUEST_ID questId) const {
+    cQuestResource* pRes = getQuestResourceRewardBox(questId);
+    if (pRes != nullptr) {
+        return pRes->isFinishedLoading();
+    }
+    return false;
+}
+
+bool cQuestResourceManager::hasRequest(nQuest::QUEST_ID questId) const {
+    return getQuestResource(questId) != nullptr;
+}
+
+void cQuestResourceManager::setFlagContentRelease(u32 ContentCategory, u32 ContentSubCategory, bool isContentRelease) {
+    cQuestContentResource* pRes = getQuestContentResource(ContentCategory, ContentSubCategory);
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->setIsContentRelease(isContentRelease);
+    releaseContentResource();
+}
+
+void cQuestResourceManager::setFlagOpenNewspaper(bool isOpen) {
+    mIsOpenNews = isOpen;
+    releaseContentResource();
+}
+
+void cQuestResourceManager::requestLoadResource(nQuest::QUEST_ID questId) {
+    cQuestResource* pRes = getQuestResource(questId);
+    if (pRes != nullptr) {
+        pRes->setTimeStamp(static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime().getTime());
+        return;
+    }
+    while (mQuestResourceNum >= 200) {
+        releaseQuestResource();
+    }
+    pRes = newInstanceQuestResource(questId);
+    if (pRes != nullptr) {
+        for (u32 i = 0; i < 200; i++) {
+            if (mpQuestResource[i] == nullptr) {
+                mpQuestResource[i] = pRes;
+                break;
+            }
+        }
+    }
+}
+
+void cQuestResourceManager::releaseQuestResource() {
+    s32 deleteTargetIdx = -1;
+    for (u32 i = 0; i < QUEST_RESOURCE_NUM; i++) {
+        cQuestResource* pRes = mpQuestResource[i];
+        if (pRes == nullptr) {
+            continue;
+        }
+        if (deleteTargetIdx == -1) {
+            deleteTargetIdx = i;
+            continue;
+        }
+        cQuestResource* pDeleteTarget = mpQuestResource[deleteTargetIdx];
+        if (pDeleteTarget->getPriority() < pRes->getPriority()) {
+            continue;
+        }
+        if (pDeleteTarget->getPriority() == pRes->getPriority()) {
+            if (pDeleteTarget->getTimeStamp() < pRes->getTimeStamp()) {
+                continue;
+            }
+        }
+        deleteTargetIdx = i;
+    }
+    if (deleteTargetIdx != -1) {
+        deleteInstanceQuestResource(&mpQuestResource[deleteTargetIdx]);
+    }
+}
+
+void cQuestResourceManager::requestLoadResourceRewardBox(nQuest::QUEST_ID questId) {
+    if (getQuestResourceRewardBox(questId) != nullptr) {
+        return;
+    }
+    cQuestResource* pRes = new (16u) cQuestResource();
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->init(questId);
+    mRewardBoxResource.add(pRes);
+}
+
+void cQuestResourceManager::cQuestResource::init(nQuest::QUEST_ID questId) {
+    mQuestId = questId;
+    MtString archiveName;
+    archiveName.format("q%08d", mQuestId.toU32());
+    mArcTicket = sArchiveManager::getInstance()->IssueTicket();
+    sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(archiveName));
+    sArchiveManager::getInstance()->attestationTicket(mArcTicket);
+}
+
+void cQuestResourceManager::initContentCategory(u32 ContentCategory, u32 ContentSubCategory) {
+    cQuestContentResource* pRes = getQuestContentResource(ContentCategory, ContentSubCategory);
+    if (pRes == nullptr) {
+        pRes = new (16) cQuestContentResource;
+        if (pRes != nullptr) {
+            mContentResource.add(pRes);
+            pRes->initContentCategory(ContentCategory, ContentSubCategory);
+        }
+    } else {
+        pRes->setIsContentRelease(false);
+    }
+}
+
+void cQuestResourceManager::cQuestContentResource::initContentCategory(u32 ContentCategory, u32 ContentSubCategory) {
+    mContentCategory = ContentCategory;
+    mContentSubCategory = ContentSubCategory;
+    mIsContentRelease = false;
+    MtString archiveName;
+    archiveName.format("qci_%02d_%04d", ContentCategory, ContentSubCategory);
+    mArcTicket = sArchiveManager::getInstance()->IssueTicket();
+    sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(archiveName));
+    sArchiveManager::getInstance()->attestationTicket(mArcTicket);
+}
+
+void cQuestResourceManager::move() {
+    for (u32 i = 0; i < QUEST_RESOURCE_NUM; i++) {
+        if (mpQuestResource[i] != nullptr) {
+            mpQuestResource[i]->move();
+        }
+    }
+    const u32 rewardQuestNum = mRewardBoxResource.length();
+    for (u32 i = 0; i < rewardQuestNum; i++) {
+        cQuestResource* pRes = mRewardBoxResource[i];
+        if (pRes != nullptr) {
+            pRes->move();
+        }
+    }
+    const u32 contentQuestNum = mContentResource.length();
+    for (u32 i = 0; i < contentQuestNum; i++) {
+        cQuestContentResource* pRes = mContentResource[i];
+        if (pRes != nullptr) {
+            pRes->move();
+        }
+    }
+}
+
+void cQuestResourceManager::release() {
+    for (u32 i = 0; i < QUEST_RESOURCE_NUM; i++) {
+        deleteInstanceQuestResource(&mpQuestResource[i]);
+    }
+    if (mpQuestSequence != nullptr) {
+        mpQuestSequence->release();
+        mpQuestSequence = nullptr;
+    }
+    if (mpJobTutoQuestList != nullptr) {
+        mpJobTutoQuestList->release();
+        mpJobTutoQuestList = nullptr;
+    }
+    if (mpOrderCondition != nullptr) {
+        mpOrderCondition->release();
+        mpOrderCondition = nullptr;
+    }
+    if (mpLightQuestText != nullptr) {
+        mpLightQuestText->release();
+        mpLightQuestText = nullptr;
+    }
+    if (mpJobMasterCtrl != nullptr) {
+        mpJobMasterCtrl->release();
+        mpJobMasterCtrl = nullptr;
+    }
+    if (mpCycleQuestInfo != nullptr) {
+        mpCycleQuestInfo->release();
+        mpCycleQuestInfo = nullptr;
+    }
+    if (mpTutoQuestGroup != nullptr) {
+        mpTutoQuestGroup->release();
+        mpTutoQuestGroup = nullptr;
+    }
+}
+
+void cQuestResourceManager::releaseRewardBox() {
+    if (mRewardBoxResource.mLength != 0) {
+        u32 v0_0 = mRewardBoxResource.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mRewardBoxResource.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mRewardBoxResource.mpArray[i0_3];
+                v1_0 = mRewardBoxResource.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mRewardBoxResource.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mRewardBoxResource.mpArray));
+    }
+    mRewardBoxResource.mpArray = nullptr;
+    mRewardBoxResource.mBufsiz = 0;
+    mRewardBoxResource.mLength = 0;
+}
+
+void cQuestResourceManager::initGame() {
+    if (mpQuestSequence != nullptr) {
+        mpQuestSequence->release();
+        mpQuestSequence = nullptr;
+    }
+    cResource* t0 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_QST_SEQ", 1u, false);
+    if (t0 != nullptr) {
+        mpQuestSequence = static_cast<rQuestSequenceList*>(t0);
+        t0->addRef();
+        t0->release();
+    }
+    if (mpJobTutoQuestList != nullptr) {
+        mpJobTutoQuestList->release();
+        mpJobTutoQuestList = nullptr;
+    }
+    cResource* t1 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_JOB_TUTORIAL_QUEST_LIST", 1u, false);
+    if (t1 != nullptr) {
+        mpJobTutoQuestList = static_cast<rJobTutorialQuestList*>(t1);
+        t1->addRef();
+        t1->release();
+    }
+    if (mpOrderCondition != nullptr) {
+        mpOrderCondition->release();
+        mpOrderCondition = nullptr;
+    }
+    cResource* t2 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_ORDER_CONDITION_TEXT", 1u, false);
+    if (t2 != nullptr) {
+        mpOrderCondition = static_cast<rGUIMessage*>(t2);
+        t2->addRef();
+        t2->release();
+    }
+    if (mpLightQuestText != nullptr) {
+        mpLightQuestText->release();
+        mpLightQuestText = nullptr;
+    }
+    cResource* t3 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_LIGHT_QUEST_TEXT", 1u, false);
+    if (t3 != nullptr) {
+        mpLightQuestText = static_cast<rGUIMessage*>(t3);
+        t3->addRef();
+        t3->release();
+    }
+    if (mpJobMasterCtrl != nullptr) {
+        mpJobMasterCtrl->release();
+        mpJobMasterCtrl = nullptr;
+    }
+    cResource* t4 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_JOBMASTER_CTRL", 1u, false);
+    if (t4 != nullptr) {
+        mpJobMasterCtrl = static_cast<rJobMasterCtrl*>(t4);
+        t4->addRef();
+        t4->release();
+    }
+    if (mpCycleQuestInfo != nullptr) {
+        mpCycleQuestInfo->release();
+        mpCycleQuestInfo = nullptr;
+    }
+    cResource* t5 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_CYCLE_QUEST_INFO", 1u, false);
+    if (t5 != nullptr) {
+        mpCycleQuestInfo = static_cast<rCycleQuestInfo*>(t5);
+        t5->addRef();
+        t5->release();
+    }
+    if (mpTutoQuestGroup != nullptr) {
+        mpTutoQuestGroup->release();
+        mpTutoQuestGroup = nullptr;
+    }
+    cResource* t6 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_TUTO_QUEST_GROUP", 1u, false);
+    if (t6 != nullptr) {
+        mpTutoQuestGroup = static_cast<rTutorialQuestGroup*>(t6);
+        t6->addRef();
+        t6->release();
+        return;
+    }
+}
+
+u32 cQuestResourceManager::cQuestResource::getPriority() const {
+    // workaround
+    extern const nQuest::QUEST_TYPE cycleContentTypeTbl[2] __asm__("_ZN6nQuest19cycleContentTypeTblE");
+    u32 prio = 0;
+    const bool isMainQuest = sQuestManagerExt::getInstance()->getQuestType(getQuestId()) == nQuest::QUEST_TYPE_MAIN;
+    const bool isWorldSettingQuest = sQuestManagerExt::getInstance()->getQuestType(getQuestId()) == nQuest::QUEST_TYPE_WORLD_SETTING;
+    if (isMainQuest || isWorldSettingQuest) {
+        prio = 1;
+    }
+    for (u32 i = 0; i < 2; i++) {
+        cCycleQuestManagerBase* pMgr = static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(cycleContentTypeTbl[i]));
+        if (pMgr != nullptr && pMgr->getCycleContentsPeriodFromQuestId(getQuestId()) != nQuest::CYCLE_CONTENTS_PERIOD_NONE) {
+            prio = 3;
+        }
+    }
+    const cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(getQuestId());
+    if (pTask != nullptr) {
+        prio++;
+        if (pTask->isOrder() || pTask->isMyOrder()) {
+            prio++;
+        }
+    }
+    return prio;
 }
 
 MT_CTSTR cQuestResourceManager::getCycleContentsName(u32 ContentType, u32 ContentSubType) {
@@ -542,6 +933,19 @@ u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId) {
     return v2_0;
 }
 
+u32 cQuestResourceManager::getCycleContentsSubCategoryNum(u32 NpcId) {
+    u32 num = 0;
+    if (mpCycleQuestInfo == nullptr) {
+        return num;
+    }
+    for (u32 i = 0; i < mpCycleQuestInfo->mCycleQuestInfo.length(); i++) {
+        if (mpCycleQuestInfo->mCycleQuestInfo[i]->mGatherNpcId == NpcId) {
+            num++;
+        }
+    }
+    return num;
+}
+
 u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId, u32 Id) {
     if (mpCycleQuestInfo != nullptr) {
         u32 v0_2 = mpCycleQuestInfo->mCycleQuestInfo.mLength;
@@ -570,223 +974,6 @@ u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId, u32 Id) {
         }
     }
     return 0;
-}
-
-u32 cQuestResourceManager::getCycleContentsSubCategoryNum(u32 NpcId) {
-    u32 num = 0;
-    if (mpCycleQuestInfo == nullptr) {
-        return num;
-    }
-    for (u32 i = 0; i < mpCycleQuestInfo->mCycleQuestInfo.length(); i++) {
-        if (mpCycleQuestInfo->mCycleQuestInfo[i]->mGatherNpcId == NpcId) {
-            num++;
-        }
-    }
-    return num;
-}
-
-const rTutorialQuestGroup::cGroup* cQuestResourceManager::getTutorialQuestGroup(u32 groupId) const {
-    if (mpTutoQuestGroup != nullptr) {
-        return mpTutoQuestGroup->getGroup(groupId);
-    } else {
-        return nullptr;
-    }
-}
-
-bool cQuestResourceManager::isFinishedLoading(nQuest::QUEST_ID questId) const {
-    cQuestResource* pRes = getQuestResource(questId);
-    if (pRes != nullptr) {
-        return pRes->isFinishedLoading();
-    }
-    return false;
-}
-
-__attribute__((weak)) bool cQuestResourceManager::isFinishedLoadingRewardBox(nQuest::QUEST_ID questId) const {
-    DDON_STUB("cQuestResourceManager::isFinishedLoadingRewardBox")
-    return {};
-}
-
-bool cQuestResourceManager::hasRequest(nQuest::QUEST_ID questId) const {
-    return getQuestResource(questId) != nullptr;
-}
-
-__attribute__((weak)) void cQuestResourceManager::setFlagContentRelease(u32 ContentCategory, u32 ContentSubCategory, bool isContentRelease) {
-    DDON_STUB("cQuestResourceManager::setFlagContentRelease")
-    /* stub */
-}
-
-__attribute__((weak)) void cQuestResourceManager::setFlagOpenNewspaper(bool isOpen) {
-    DDON_STUB("cQuestResourceManager::setFlagOpenNewspaper")
-    /* stub */
-}
-
-__attribute__((weak)) void cQuestResourceManager::requestLoadResource(nQuest::QUEST_ID questId) {
-    DDON_STUB("cQuestResourceManager::requestLoadResource")
-    /* stub */
-}
-
-__attribute__((weak)) void cQuestResourceManager::requestLoadResourceRewardBox(nQuest::QUEST_ID questId) {
-    DDON_STUB("cQuestResourceManager::requestLoadResourceRewardBox")
-    /* stub */
-}
-
-void cQuestResourceManager::initContentCategory(u32 ContentCategory, u32 ContentSubCategory) {
-    cQuestContentResource* pRes = getQuestContentResource(ContentCategory, ContentSubCategory);
-    if (pRes == nullptr) {
-        pRes = new (16) cQuestContentResource;
-        if (pRes != nullptr) {
-            mContentResource.add(pRes);
-            pRes->initContentCategory(ContentCategory, ContentSubCategory);
-        }
-    } else {
-        pRes->setIsContentRelease(false);
-    }
-}
-
-__attribute__((weak)) void cQuestResourceManager::move() {
-    DDON_STUB("cQuestResourceManager::move")
-    /* stub */
-}
-
-void cQuestResourceManager::release() {
-    for (u32 i = 0; i < QUEST_RESOURCE_NUM; i++) {
-        deleteInstanceQuestResource(&mpQuestResource[i]);
-    }
-    if (mpQuestSequence != nullptr) {
-        mpQuestSequence->release();
-        mpQuestSequence = nullptr;
-    }
-    if (mpJobTutoQuestList != nullptr) {
-        mpJobTutoQuestList->release();
-        mpJobTutoQuestList = nullptr;
-    }
-    if (mpOrderCondition != nullptr) {
-        mpOrderCondition->release();
-        mpOrderCondition = nullptr;
-    }
-    if (mpLightQuestText != nullptr) {
-        mpLightQuestText->release();
-        mpLightQuestText = nullptr;
-    }
-    if (mpJobMasterCtrl != nullptr) {
-        mpJobMasterCtrl->release();
-        mpJobMasterCtrl = nullptr;
-    }
-    if (mpCycleQuestInfo != nullptr) {
-        mpCycleQuestInfo->release();
-        mpCycleQuestInfo = nullptr;
-    }
-    if (mpTutoQuestGroup != nullptr) {
-        mpTutoQuestGroup->release();
-        mpTutoQuestGroup = nullptr;
-    }
-}
-
-void cQuestResourceManager::releaseRewardBox() {
-    if (mRewardBoxResource.mLength != 0) {
-        u32 v0_0 = mRewardBoxResource.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mRewardBoxResource.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mRewardBoxResource.mpArray[i0_3];
-                v1_0 = mRewardBoxResource.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mRewardBoxResource.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mRewardBoxResource.mpArray));
-    }
-    mRewardBoxResource.mpArray = nullptr;
-    mRewardBoxResource.mBufsiz = 0;
-    mRewardBoxResource.mLength = 0;
-}
-
-void cQuestResourceManager::initGame() {
-    if (mpQuestSequence != nullptr) {
-        mpQuestSequence->release();
-        mpQuestSequence = nullptr;
-    }
-    cResource* t0 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_QST_SEQ", 1u, false);
-    if (t0 != nullptr) {
-        mpQuestSequence = static_cast<rQuestSequenceList*>(t0);
-        t0->addRef();
-        t0->release();
-    }
-    if (mpJobTutoQuestList != nullptr) {
-        mpJobTutoQuestList->release();
-        mpJobTutoQuestList = nullptr;
-    }
-    cResource* t1 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_JOB_TUTORIAL_QUEST_LIST", 1u, false);
-    if (t1 != nullptr) {
-        mpJobTutoQuestList = static_cast<rJobTutorialQuestList*>(t1);
-        t1->addRef();
-        t1->release();
-    }
-    if (mpOrderCondition != nullptr) {
-        mpOrderCondition->release();
-        mpOrderCondition = nullptr;
-    }
-    cResource* t2 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_ORDER_CONDITION_TEXT", 1u, false);
-    if (t2 != nullptr) {
-        mpOrderCondition = static_cast<rGUIMessage*>(t2);
-        t2->addRef();
-        t2->release();
-    }
-    if (mpLightQuestText != nullptr) {
-        mpLightQuestText->release();
-        mpLightQuestText = nullptr;
-    }
-    cResource* t3 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_LIGHT_QUEST_TEXT", 1u, false);
-    if (t3 != nullptr) {
-        mpLightQuestText = static_cast<rGUIMessage*>(t3);
-        t3->addRef();
-        t3->release();
-    }
-    if (mpJobMasterCtrl != nullptr) {
-        mpJobMasterCtrl->release();
-        mpJobMasterCtrl = nullptr;
-    }
-    cResource* t4 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_JOBMASTER_CTRL", 1u, false);
-    if (t4 != nullptr) {
-        mpJobMasterCtrl = static_cast<rJobMasterCtrl*>(t4);
-        t4->addRef();
-        t4->release();
-    }
-    if (mpCycleQuestInfo != nullptr) {
-        mpCycleQuestInfo->release();
-        mpCycleQuestInfo = nullptr;
-    }
-    cResource* t5 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_CYCLE_QUEST_INFO", 1u, false);
-    if (t5 != nullptr) {
-        mpCycleQuestInfo = static_cast<rCycleQuestInfo*>(t5);
-        t5->addRef();
-        t5->release();
-    }
-    if (mpTutoQuestGroup != nullptr) {
-        mpTutoQuestGroup->release();
-        mpTutoQuestGroup = nullptr;
-    }
-    cResource* t6 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_TUTO_QUEST_GROUP", 1u, false);
-    if (t6 != nullptr) {
-        mpTutoQuestGroup = static_cast<rTutorialQuestGroup*>(t6);
-        t6->addRef();
-        t6->release();
-        return;
-    }
-}
-
-__attribute__((weak)) void cQuestResourceManager::releaseQuestResource() {
-    DDON_STUB("cQuestResourceManager::releaseQuestResource")
-    /* stub */
 }
 
 cQuestResourceManager::cQuestResourceManager() : mpQuestSequence(nullptr), mpJobTutoQuestList(nullptr), mpOrderCondition(nullptr), mpLightQuestText(nullptr), mpJobMasterCtrl(nullptr), mpCycleQuestInfo(nullptr), mpTutoQuestGroup(nullptr), mQuestResourceNum(0) {
@@ -1032,45 +1219,34 @@ cQuestResourceManager::~cQuestResourceManager() {
 void cQuestResourceManager::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestResourceManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestResourceManager::MyDTI cQuestResourceManager::DTI("cQuestResourceManager", &::cQuestFunctionManagerBase::DTI, 1744ul, 0u, 0u);
-
-MtObject* cQuestResourceManager::MyDTI::newInstance() const {
-    return new (16u) cQuestResourceManager;
+MtObject* cQuestResourceManager::cQuestResource::MyDTI::newInstance() const {
+    return new (16u) cQuestResourceManager::cQuestResource;
 }
 
-const MtDTI& cQuestResourceManager::cQuestResource::getDTI() const {
-    return cQuestResourceManager::cQuestResource::DTI;
-}
-
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::cQuestResource::getRewardName() const {
-    DDON_STUB("cQuestResourceManager::cQuestResource::getRewardName")
-    return {};
-}
-
-__attribute__((weak)) MT_CTSTR cQuestResourceManager::cQuestResource::getOrderMsg() const {
-    DDON_STUB("cQuestResourceManager::cQuestResource::getOrderMsg")
-    return {};
-}
-
-__attribute__((weak)) u32 cQuestResourceManager::cQuestResource::getPriority() const {
-    DDON_STUB("cQuestResourceManager::cQuestResource::getPriority")
-    return {};
-}
-
-void cQuestResourceManager::cQuestResource::init(nQuest::QUEST_ID questId) {
-    mQuestId = questId;
+void cQuestResourceManager::cQuestResource::loadResource() {
     MtString archiveName;
     archiveName.format("q%08d", mQuestId.toU32());
-    mArcTicket = sArchiveManager::getInstance()->IssueTicket();
-    sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(archiveName));
-    sArchiveManager::getInstance()->attestationTicket(mArcTicket);
-}
-
-__attribute__((weak)) void cQuestResourceManager::cQuestResource::loadResource() {
-    DDON_STUB("cQuestResourceManager::cQuestResource::loadResource")
-    /* stub */
+    MtString resourceName;
+    resourceName.format("RES_ID_INFO_TEXT_00");
+    if (mpQuestText != nullptr) {
+        mpQuestText->release();
+        mpQuestText = nullptr;
+    }
+    mpQuestText = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(archiveName.ptr(), resourceName.ptr(), 128, false));
+    resourceName.format("RES_ID_INFO_DETAIL_00");
+    if (mpQuestTextDetail != nullptr) {
+        mpQuestTextDetail->release();
+        mpQuestTextDetail = nullptr;
+    }
+    mpQuestTextDetail = static_cast<rQuestTextData*>(sArchiveManager::getInstance()->createRes(archiveName.ptr(), resourceName.ptr(), 128, false));
+    resourceName.format("RES_ID_PAWN_QUEST_TALK");
+    if (mpPawnQuestTalk != nullptr) {
+        mpPawnQuestTalk->release();
+        mpPawnQuestTalk = nullptr;
+    }
+    mpPawnQuestTalk = static_cast<rPawnQuestTalk*>(sArchiveManager::getInstance()->createRes(archiveName.ptr(), resourceName.ptr(), 128, false));
+    loadMessageData();
+    loadExmineData();
 }
 
 void cQuestResourceManager::cQuestResource::loadMessageData() {
@@ -1149,27 +1325,8 @@ cQuestResourceManager::cQuestResource::~cQuestResource() {
 void cQuestResourceManager::cQuestResource::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestResourceManager::cQuestResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestResourceManager::cQuestResource::MyDTI cQuestResourceManager::cQuestResource::DTI("cQuestResourceManager::cQuestResource", &::MtObject::DTI, 88ul, 0u, 0u);
-
-MtObject* cQuestResourceManager::cQuestResource::MyDTI::newInstance() const {
-    return new (16u) cQuestResourceManager::cQuestResource;
-}
-
-const MtDTI& cQuestResourceManager::cQuestContentResource::getDTI() const {
-    return cQuestResourceManager::cQuestContentResource::DTI;
-}
-
-void cQuestResourceManager::cQuestContentResource::initContentCategory(u32 ContentCategory, u32 ContentSubCategory) {
-    mContentCategory = ContentCategory;
-    mContentSubCategory = ContentSubCategory;
-    mIsContentRelease = false;
-    MtString archiveName;
-    archiveName.format("qci_%02d_%04d", ContentCategory, ContentSubCategory);
-    mArcTicket = sArchiveManager::getInstance()->IssueTicket();
-    sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(archiveName));
-    sArchiveManager::getInstance()->attestationTicket(mArcTicket);
+MtObject* cQuestResourceManager::cQuestContentResource::MyDTI::newInstance() const {
+    return new (16u) cQuestResourceManager::cQuestContentResource;
 }
 
 void cQuestResourceManager::cQuestContentResource::loadResource() {
@@ -1200,12 +1357,16 @@ cQuestResourceManager::cQuestContentResource::~cQuestContentResource() {
 void cQuestResourceManager::cQuestContentResource::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestResourceManager::cQuestContentResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cQuestResourceManager::cQuestContentResource::getDTI() const {
+    return cQuestResourceManager::cQuestContentResource::DTI;
+}
 
-cQuestResourceManager::cQuestContentResource::MyDTI cQuestResourceManager::cQuestContentResource::DTI("cQuestResourceManager::cQuestContentResource", &::MtObject::DTI, 40ul, 0u, 0u);
+const MtDTI& cQuestResourceManager::cQuestResource::getDTI() const {
+    return cQuestResourceManager::cQuestResource::DTI;
+}
 
-MtObject* cQuestResourceManager::cQuestContentResource::MyDTI::newInstance() const {
-    return new (16u) cQuestResourceManager::cQuestContentResource;
+const MtDTI& cQuestResourceManager::getDTI() const {
+    return cQuestResourceManager::DTI;
 }
 
 template MtTypedArray<cQuestResourceManager::cQuestContentResource>::~MtTypedArray();

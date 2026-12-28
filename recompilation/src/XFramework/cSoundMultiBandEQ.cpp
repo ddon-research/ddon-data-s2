@@ -15,8 +15,56 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSoundMultiBandEQ::getDTI() const {
-    return cSoundMultiBandEQ::DTI;
+inline cSoundMultiBandEQ::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSoundMultiBandEQ::MyDTI cSoundMultiBandEQ::DTI("cSoundMultiBandEQ", &::MtObject::DTI, 688ul, 0u, 0u);
+
+s32 cSoundMultiBandEQ::mEnableUnitTable[16] = {-1, 0, 1, -1, 2, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1};
+
+MtObject* cSoundMultiBandEQ::MyDTI::newInstance() const {
+    return new (16u) cSoundMultiBandEQ;
+}
+
+cSoundMultiBandEQ::cSoundMultiBandEQ() {
+    mBypass = false;
+    mEnable = false;
+    memset(mPastData, 0, sizeof(mPastData));
+    mUnitEnable = 0;
+    mLowType = EQFT_PEQ;
+    mHighType = EQFT_PEQ;
+    mFreq = MtVector4(100.0f, 400.0f, 1000.0f, 4000.0f);
+    mGain = MtVector4::Zero;
+    mQ = MtVector4(0.707106769f, 0.707106769f, 0.707106769f, 0.707106769f);
+    setBypassCoefficient(LOW);
+    setBypassCoefficient(MIDLOW);
+    setBypassCoefficient(MIDHIGH);
+    setBypassCoefficient(HIGH);
+}
+
+void cSoundMultiBandEQ::setEnable(bool b) {
+    mEnable = b;
+    if (b) {
+        if (mUnitEnable == 0) {
+            memset(mPastData, 0, 512ul);
+        }
+    } else {
+        memset(mPastData, 0, 512ul);
+    }
+}
+
+cSoundMultiBandEQ::~cSoundMultiBandEQ() {
+}
+
+void cSoundMultiBandEQ::setBypass(bool b) {
+    mBypass = b;
+    if (b) {
+        return;
+    }
+    memset(mPastData, 0, 512ul);
+}
+
+bool cSoundMultiBandEQ::getBypass() const {
+    return mBypass;
 }
 
 void cSoundMultiBandEQ::setEQParam(u32 unit) {
@@ -53,102 +101,6 @@ void cSoundMultiBandEQ::setEQParam(u32 unit) {
                 break;
         }
     }
-}
-
-void cSoundMultiBandEQ::computeAllUnit(f32* * ppSampleBuffer, u32 sampleNum) {
-    for (u32 ch = 0; ch < mChannelNum; ch++) {
-        f32* pSampleBuffer = ppSampleBuffer[ch];
-        for (u32 i = 0; i < sampleNum; i++) {
-            MtVector4 r = mCoefficient[1] * mPastData[ch][0];
-            r += mCoefficient[2] * mPastData[ch][1];
-            r += mCoefficient[3] * mPastData[ch][2];
-            r += mCoefficient[4] * mPastData[ch][3];
-            mPastData[ch][1] = mPastData[ch][0];
-            mPastData[ch][3] = mPastData[ch][2];
-            f32 dst = *pSampleBuffer;
-            for (u32 j = 0; j < 4; j++) {
-                mPastData[ch][0][j] = dst;
-                dst *= mCoefficient[0][j];
-                dst += r[j];
-                if (fabsf(dst) < 0.000001f) {
-                    dst = 0.0f;
-                }
-                mPastData[ch][2][j] = dst;
-            }
-            *pSampleBuffer = dst;
-            pSampleBuffer++;
-        }
-    }
-}
-
-void cSoundMultiBandEQ::computeSingleUnit(f32* * ppSampleBuffer, u32 sampleNum, u32 unit_num) {
-    const MtVector4 coef1((&mCoefficient[1].x)[unit_num], (&mCoefficient[2].x)[unit_num], (&mCoefficient[3].x)[unit_num], (&mCoefficient[4].x)[unit_num]);
-    for (u32 ch = 0; ch < mChannelNum; ch++) {
-        f32* pSampleBuffer = ppSampleBuffer[ch];
-        for (u32 i = 0; i < sampleNum; i++) {
-            const MtVector4& past = mPastData[ch][unit_num];
-            f32* pPast = &mPastData[ch][unit_num].x;
-            f32 r = coef1.x * past.x + coef1.y * past.y + coef1.z * past.z + coef1.w * past.w;
-            pPast[1] = pPast[0];
-            pPast[3] = pPast[2];
-            f32 dst = *pSampleBuffer;
-            pPast[0] = dst;
-            dst *= (&mCoefficient[0].x)[unit_num];
-            dst += r;
-            if (fabsf(dst) < 0.000001f) {
-                dst = 0.0f;
-            }
-            pPast[2] = dst;
-            *pSampleBuffer = dst;
-            pSampleBuffer++;
-        }
-    }
-}
-
-cSoundMultiBandEQ::cSoundMultiBandEQ() {
-    mBypass = false;
-    mEnable = false;
-    memset(mPastData, 0, sizeof(mPastData));
-    mUnitEnable = 0;
-    mLowType = EQFT_PEQ;
-    mHighType = EQFT_PEQ;
-    mFreq = MtVector4(100.0f, 400.0f, 1000.0f, 4000.0f);
-    mGain = MtVector4::Zero;
-    mQ = MtVector4(0.707106769f, 0.707106769f, 0.707106769f, 0.707106769f);
-    setBypassCoefficient(LOW);
-    setBypassCoefficient(MIDLOW);
-    setBypassCoefficient(MIDHIGH);
-    setBypassCoefficient(HIGH);
-}
-
-cSoundMultiBandEQ::~cSoundMultiBandEQ() {
-}
-
-void cSoundMultiBandEQ::setChannelNum(u32 num) {
-    mChannelNum = num;
-}
-
-void cSoundMultiBandEQ::setBypass(bool b) {
-    mBypass = b;
-    if (b) {
-        return;
-    }
-    memset(mPastData, 0, 512ul);
-}
-
-void cSoundMultiBandEQ::setEnable(bool b) {
-    mEnable = b;
-    if (b) {
-        if (mUnitEnable == 0) {
-            memset(mPastData, 0, 512ul);
-        }
-    } else {
-        memset(mPastData, 0, 512ul);
-    }
-}
-
-bool cSoundMultiBandEQ::getBypass() const {
-    return mBypass;
 }
 
 bool cSoundMultiBandEQ::getEnable() const {
@@ -325,14 +277,20 @@ void cSoundMultiBandEQ::setLowUnit(bool enable, cSoundMultiBandEQ::EQ_FILTER_TYP
     setEQParam(LOW);
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidLowUnit(bool enable, f32 freq, f32 gain, f32 q) {
-    DDON_STUB("cSoundMultiBandEQ::setMidLowUnit")
-    /* stub */
+void cSoundMultiBandEQ::setMidLowUnit(bool enable, f32 freq, f32 gain, f32 q) {
+    setUnitEnable(MIDLOW, enable);
+    mFreq.y = freq;
+    mGain.y = gain;
+    mQ.y = q;
+    setEQParam(MIDLOW);
 }
 
-__attribute__((weak)) void cSoundMultiBandEQ::setMidHighUnit(bool enable, f32 freq, f32 gain, f32 q) {
-    DDON_STUB("cSoundMultiBandEQ::setMidHighUnit")
-    /* stub */
+void cSoundMultiBandEQ::setMidHighUnit(bool enable, f32 freq, f32 gain, f32 q) {
+    setUnitEnable(MIDHIGH, enable);
+    mFreq.z = freq;
+    mGain.z = gain;
+    mQ.z = q;
+    setEQParam(MIDHIGH);
 }
 
 void cSoundMultiBandEQ::setHighUnit(bool enable, cSoundMultiBandEQ::EQ_FILTER_TYPE type, f32 freq, f32 gain, f32 q) {
@@ -342,6 +300,60 @@ void cSoundMultiBandEQ::setHighUnit(bool enable, cSoundMultiBandEQ::EQ_FILTER_TY
     mGain.w = gain;
     mQ.w = q;
     setEQParam(HIGH);
+}
+
+void cSoundMultiBandEQ::setChannelNum(u32 num) {
+    mChannelNum = num;
+}
+
+void cSoundMultiBandEQ::computeAllUnit(f32* * ppSampleBuffer, u32 sampleNum) {
+    for (u32 ch = 0; ch < mChannelNum; ch++) {
+        f32* pSampleBuffer = ppSampleBuffer[ch];
+        for (u32 i = 0; i < sampleNum; i++) {
+            MtVector4 r = mCoefficient[1] * mPastData[ch][0];
+            r += mCoefficient[2] * mPastData[ch][1];
+            r += mCoefficient[3] * mPastData[ch][2];
+            r += mCoefficient[4] * mPastData[ch][3];
+            mPastData[ch][1] = mPastData[ch][0];
+            mPastData[ch][3] = mPastData[ch][2];
+            f32 dst = *pSampleBuffer;
+            for (u32 j = 0; j < 4; j++) {
+                mPastData[ch][0][j] = dst;
+                dst *= mCoefficient[0][j];
+                dst += r[j];
+                if (fabsf(dst) < 0.000001f) {
+                    dst = 0.0f;
+                }
+                mPastData[ch][2][j] = dst;
+            }
+            *pSampleBuffer = dst;
+            pSampleBuffer++;
+        }
+    }
+}
+
+void cSoundMultiBandEQ::computeSingleUnit(f32* * ppSampleBuffer, u32 sampleNum, u32 unit_num) {
+    const MtVector4 coef1((&mCoefficient[1].x)[unit_num], (&mCoefficient[2].x)[unit_num], (&mCoefficient[3].x)[unit_num], (&mCoefficient[4].x)[unit_num]);
+    for (u32 ch = 0; ch < mChannelNum; ch++) {
+        f32* pSampleBuffer = ppSampleBuffer[ch];
+        for (u32 i = 0; i < sampleNum; i++) {
+            const MtVector4& past = mPastData[ch][unit_num];
+            f32* pPast = &mPastData[ch][unit_num].x;
+            f32 r = coef1.x * past.x + coef1.y * past.y + coef1.z * past.z + coef1.w * past.w;
+            pPast[1] = pPast[0];
+            pPast[3] = pPast[2];
+            f32 dst = *pSampleBuffer;
+            pPast[0] = dst;
+            dst *= (&mCoefficient[0].x)[unit_num];
+            dst += r;
+            if (fabsf(dst) < 0.000001f) {
+                dst = 0.0f;
+            }
+            pPast[2] = dst;
+            *pSampleBuffer = dst;
+            pSampleBuffer++;
+        }
+    }
 }
 
 void cSoundMultiBandEQ::createProperty(MtPropertyList& s) {
@@ -371,14 +383,8 @@ MtUI* cSoundMultiBandEQ::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cSoundMultiBandEQ::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSoundMultiBandEQ::MyDTI cSoundMultiBandEQ::DTI("cSoundMultiBandEQ", &::MtObject::DTI, 688ul, 0u, 0u);
-
-s32 cSoundMultiBandEQ::mEnableUnitTable[16] = {-1, 0, 1, -1, 2, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1};
-
-MtObject* cSoundMultiBandEQ::MyDTI::newInstance() const {
-    return new (16u) cSoundMultiBandEQ;
+const MtDTI& cSoundMultiBandEQ::getDTI() const {
+    return cSoundMultiBandEQ::DTI;
 }
 
 inline bool cSoundMultiBandEQ::getUnitEnable(u32 unit) const {

@@ -237,9 +237,37 @@ inline void* uGUIBaseExtWindow::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIBaseExt::isHide() const {
+    return isAttachedResource() && mUpdateMode == UPDATE_MODE_HIDE;
+}
+
+inline void uGUIBaseExt::setUpdateMode(uGUIBaseExt::UPDATE_MODE updateMode) {
+    if (mUpdateMode == updateMode) {
+        return;
+    }
+    mUpdateMode = updateMode;
+    switch (updateMode) {
+    case UPDATE_MODE_HIDE:
+        onHide();
+        break;
+    case UPDATE_MODE_SHOW:
+        onShow();
+        break;
+    default:
+        break;
+    }
+}
+
 inline uGUIBaseExt::uGUIBaseExt(u32 initFlags, bool isChatSubMenu) : uGUIBase(initFlags, isChatSubMenu), mpGUIRes(nullptr), mUpdateMode(UPDATE_MODE_NONE) {
     mFlags.All = 0;
     mFlags.IsFirstSetup = true;
+}
+
+inline void uGUIBaseExtHud::setVisibleState(bool isVisible) {
+    cGUIInstNull* const inst_null = getInstNull();
+    cGUIUtility::setVisible(inst_null, isVisible);
+    cGUIUtility::setExecute(inst_null, isVisible);
+    mIsDrawable = isVisible;
 }
 
 inline void uGUIBaseExt::operator delete(void* p_addr) {

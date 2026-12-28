@@ -620,8 +620,19 @@ inline bool uGUIRimStone::Show(uGUIBase* base) {
     return result;
 }
 
+inline void uGUIRimStone::evTabMove() {
+    const s32 tab_id = mControlMgr.getCurrentPos(CONTROL_TAB);
+    mTab.setFocus(tab_id, true, true);
+    updateMode();
+    updateControls();
+}
+
 inline MtAllocator* uGUIRimStone::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIRimStone::DTI);
+}
+
+inline s32 uGUIRimStone::getTabId() const {
+    return mControlMgr.getCurrentPos(CONTROL_TAB);
 }
 
 inline void* uGUIRimStone::operator new(size_t sz, u32 align) {
@@ -636,6 +647,16 @@ inline const cPawnListVec& uGUIRimStone::refMainPawnList() const {
     return sMenu::getInstance()->mPawnManager.isMove() ? static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef() : mDummyPawnList;
 }
 
+inline const cPawnListVec& uGUIRimStone::refPawnList(s32 tabId) const {
+    switch (tabId) {
+    case TAB_SEARCH: return refSearchPawnList();
+    case TAB_MAIN: return refMainPawnList();
+    case TAB_SUPPORT: return refSupportPawnList();
+    case TAB_LOST: return refLostPawnList();
+    default: return mEmptyPawnList;
+    }
+}
+
 inline const cPawnListVec& uGUIRimStone::refSearchPawnList() const {
     return sMenu::getInstance()->mPawnManager.isMove() ? static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRegisterdPawnListRef() : mDummyPawnList;
 }
@@ -644,11 +665,68 @@ inline const cPawnListVec& uGUIRimStone::refSupportPawnList() const {
     return sMenu::getInstance()->mPawnManager.isMove() ? static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentalPawnListRef() : mDummyPawnList;
 }
 
+inline void uGUIRimStone::setFlow(uGUIRimStone::MODE mode) {
+    u32 flow_id = 5;
+    switch (mode) {
+        case MODE_SELECT_CATEGORY:
+        case MODE_SEARCH_WAIT_LIST:
+        case MODE_SEARCH_DISP_LIST_NO_CONFIG:
+        case MODE_SEARCH_NO_LIST_NO_CONFIG:
+            flow_id = 15;
+            break;
+        case MODE_SEARCH_DISP_LIST_WITH_CONFIG:
+        case MODE_SEARCH_NO_LIST_WITH_CONFIG:
+            flow_id = 11;
+            break;
+        case MODE_MAIN_WAIT_LIST:
+        case MODE_MAIN_DISP_LIST:
+        case MODE_MAIN_NO_LIST:
+            flow_id = 5;
+            break;
+        case MODE_SUPPORT_WAIT_LIST:
+        case MODE_SUPPORT_DISP_LIST:
+        case MODE_SUPPORT_NO_LIST:
+            flow_id = 14;
+            break;
+        case MODE_LOST_WAIT_LIST:
+        case MODE_LOST_DISP_LIST:
+        case MODE_LOST_NO_LIST:
+            flow_id = 18;
+            break;
+        default:
+            break;
+    }
+    setFlowAndInit(flow_id, false);
+}
+
 inline uGUIRimStone::DispPawn::DispPawn() : mpOwner(nullptr), mIndex(-1), mpINST_msg_list00(nullptr), mpINST_fix_job(nullptr), mpINST_fix_craftlv(nullptr), mpINST_favorite(nullptr), mpINST_fix_icon_online(nullptr), mpINST_comment(nullptr), mpINST_msg_charges(nullptr), mpOBJ_msg_list_m_name(nullptr), mpOBJ_msg_list_m_job(nullptr), mpOBJ_msg_list_m_craft(nullptr), mpOBJ_msg_list_m_point(nullptr), mpOBJ_msg_list_m_cost(nullptr), mpOBJ_msg_list_m_r(nullptr), mpOBJ_msg_list_m_limit_battle(nullptr), mpOBJ_msg_list_m_limit_craft(nullptr), mpOBJ_msg_list_m_num(nullptr), mpOBJ_msg_list_m_share(nullptr), mpOBJ_msg_list_looks(nullptr), mpOBJ_msg_list_battle(nullptr), mpOBJ_msg_list_craft(nullptr), mpOBJ_msg_list_list(nullptr), mpOBJ_msg_list_Null_legend(nullptr), mpOBJ_msg_list_m_nocost(nullptr), mpOBJ_msg_list_mouseover(nullptr), mNameColor(sGUIExt::FONT_COLOR_DEFAULT) {
+}
+
+inline void uGUIRimStone::DispPawn::setIconPosition(cGUIInstNull* pINST_fix_job, cGUIInstNull* pINST_fix_craftlv) {
+    if (pINST_fix_job != nullptr && mpINST_fix_job != nullptr) {
+        mpINST_fix_job->setPositionX(pINST_fix_job->getPositionX());
+    }
+    if (pINST_fix_craftlv != nullptr && mpINST_fix_craftlv != nullptr) {
+        mpINST_fix_craftlv->setPositionX(pINST_fix_craftlv->getPositionX());
+    }
+}
+
+inline void uGUIRimStone::DispPawn::setNameColor() {
+    if (mpOBJ_msg_list_m_name != nullptr) {
+        mpOBJ_msg_list_m_name->setColor(mNameColor);
+    }
+}
+
+inline uGUIRimStone::DispPawn::~DispPawn() {
+    // unproven
 }
 
 inline uGUIRimStone::cGUIPageListCommon::~cGUIPageListCommon() {
     // unproven
+}
+
+inline void uGUIRimStone::cGUIPageListSearchPawn::setCategory(s32 category) {
+    mCategory = category;
 }
 
 inline void uGUIRimStone::operator delete(void* p_addr) {

@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsTinyChain::getDTI() const {
-    return rCnsTinyChain::DTI;
+inline rCnsTinyChain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsTinyChain::MyDTI rCnsTinyChain::DTI("rCnsTinyChain", &::rConstraint::DTI, 192ul, 0u, 0u);
+
+MtObject* rCnsTinyChain::MyDTI::newInstance() const {
+    return new(16u) rCnsTinyChain();
 }
 
 rCnsTinyChain::~rCnsTinyChain() {
@@ -29,16 +33,15 @@ rCnsTinyChain::~rCnsTinyChain() {
     MtMemoryAllocator::getAllocator(rCnsTinyChain::DTI)->memFree(static_cast<void*>(mpChainNode));
 }
 
-MT_CTSTR rCnsTinyChain::getExt() const {
-    return "ctc";
-}
-
 MtUI* rCnsTinyChain::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
 void rCnsTinyChain::createProperty(MtPropertyList& s) {
     this->rConstraint::createProperty(s);
+}
+
+void rCnsTinyChain::copyUnitProperty(uConstraint* pSrcUnit) {
 }
 
 bool rCnsTinyChain::load(MtStream& in) {
@@ -102,14 +105,11 @@ void rCnsTinyChain::clear() {
     mpChainNode = nullptr;
 }
 
-void rCnsTinyChain::copyUnitProperty(uConstraint* pSrcUnit) {
+const MtDTI& rCnsTinyChain::getDTI() const {
+    return rCnsTinyChain::DTI;
 }
 
-inline rCnsTinyChain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCnsTinyChain::MyDTI rCnsTinyChain::DTI("rCnsTinyChain", &::rConstraint::DTI, 192ul, 0u, 0u);
-
-MtObject* rCnsTinyChain::MyDTI::newInstance() const {
-    return new(16u) rCnsTinyChain();
+MT_CTSTR rCnsTinyChain::getExt() const {
+    return "ctc";
 }
 

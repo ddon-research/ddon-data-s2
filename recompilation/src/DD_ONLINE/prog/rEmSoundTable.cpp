@@ -13,8 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmSoundTable::getDTI() const {
-    return cEmSoundTable::DTI;
+inline cEmSoundTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmSoundTable::MyDTI cEmSoundTable::DTI("cEmSoundTable", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rEmSoundTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmSoundTable::MyDTI rEmSoundTable::DTI("rEmSoundTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEmSoundTable::MyDTI::newInstance() const {
+    return new (16u) cEmSoundTable;
 }
 
 void cEmSoundTable::createProperty(MtPropertyList& s) {
@@ -26,18 +34,6 @@ void cEmSoundTable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mRequestType", &mRequestType, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mBoneNo", &mBoneNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mOffsetPos", &mOffsetPos, 0u, 0u);
-}
-
-inline cEmSoundTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEmSoundTable::MyDTI cEmSoundTable::DTI("cEmSoundTable", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* cEmSoundTable::MyDTI::newInstance() const {
-    return new (16u) cEmSoundTable;
-}
-
-const MtDTI& rEmSoundTable::getDTI() const {
-    return rEmSoundTable::DTI;
 }
 
 bool rEmSoundTable::loadData(MtDataReader& in, cEmSoundTable* pData) {
@@ -52,20 +48,24 @@ bool rEmSoundTable::loadData(MtDataReader& in, cEmSoundTable* pData) {
     return true;
 }
 
+MtObject* rEmSoundTable::MyDTI::newInstance() const {
+    return new (16u) rEmSoundTable;
+}
+
+const MtDTI& cEmSoundTable::getDTI() const {
+    return cEmSoundTable::DTI;
+}
+
+const MtDTI& rEmSoundTable::getDTI() const {
+    return rEmSoundTable::DTI;
+}
+
 MT_CTSTR rEmSoundTable::getExt() const {
     return "esn";
 }
 
 u32 rEmSoundTable::getDataVersion() const {
     return 261;
-}
-
-inline rEmSoundTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmSoundTable::MyDTI rEmSoundTable::DTI("rEmSoundTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmSoundTable::MyDTI::newInstance() const {
-    return new (16u) rEmSoundTable;
 }
 
 template cEmSoundTable* rTbl2<cEmSoundTable>::getData(unsigned int);

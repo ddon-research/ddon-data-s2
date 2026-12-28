@@ -16,12 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rAreaInfo::getDTI() const {
-    return rAreaInfo::DTI;
-}
+inline rAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rAreaInfo::getExt() const {
-    return "ari";
+rAreaInfo::MyDTI rAreaInfo::DTI("rAreaInfo", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rAreaInfo::cAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAreaInfo::cAreaInfo::MyDTI rAreaInfo::cAreaInfo::DTI("rAreaInfo::cAreaInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* rAreaInfo::MyDTI::newInstance() const {
+    return new (16u) rAreaInfo;
 }
 
 rAreaInfo::~rAreaInfo() {
@@ -88,16 +92,8 @@ bool rAreaInfo::load(MtStream& in) {
     return false;
 }
 
-inline rAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAreaInfo::MyDTI rAreaInfo::DTI("rAreaInfo", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rAreaInfo::MyDTI::newInstance() const {
-    return new (16u) rAreaInfo;
-}
-
-const MtDTI& rAreaInfo::cAreaInfo::getDTI() const {
-    return rAreaInfo::cAreaInfo::DTI;
+MtObject* rAreaInfo::cAreaInfo::MyDTI::newInstance() const {
+    return new (16u) rAreaInfo::cAreaInfo;
 }
 
 rAreaInfo::cAreaInfo::~cAreaInfo() {
@@ -109,12 +105,16 @@ void rAreaInfo::cAreaInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPosY", &mPosY, 0u, 0u);
 }
 
-inline rAreaInfo::cAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rAreaInfo::getDTI() const {
+    return rAreaInfo::DTI;
+}
 
-rAreaInfo::cAreaInfo::MyDTI rAreaInfo::cAreaInfo::DTI("rAreaInfo::cAreaInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+MT_CTSTR rAreaInfo::getExt() const {
+    return "ari";
+}
 
-MtObject* rAreaInfo::cAreaInfo::MyDTI::newInstance() const {
-    return new (16u) rAreaInfo::cAreaInfo;
+const MtDTI& rAreaInfo::cAreaInfo::getDTI() const {
+    return rAreaInfo::cAreaInfo::DTI;
 }
 
 template MtTypedArray<rAreaInfo::cAreaInfo>::~MtTypedArray();

@@ -148,8 +148,16 @@ inline cEmResTable::cEmResTable() {
     }
 }
 
+inline MtAllocator* cEmResTable::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cEmResTable::DTI);
+}
+
 inline void cEmResTable::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cEmResTable::DTI)->memFree(p_addr);
+}
+
+inline void* cEmResTable::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cEmResTable::DTI.::MtDTI::getID());
 }
 
 inline void* cEmResTable::operator new[](size_t sz, u32 align) {

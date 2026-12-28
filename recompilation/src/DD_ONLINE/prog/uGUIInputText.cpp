@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIInputText::getDTI() const {
-    return uGUIInputText::DTI;
+inline uGUIInputText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIInputText::MyDTI uGUIInputText::DTI("uGUIInputText", &::uGUIBase::DTI, 39344ul, 0u, 0u);
+
+MtObject* uGUIInputText::MyDTI::newInstance() const {
+    return new (16u) uGUIInputText;
 }
 
 void* uGUIInputText::operator new(size_t sz, u32 align) {
@@ -239,6 +243,10 @@ void uGUIInputText::setup() {
     }
 }
 
+void uGUIInputText::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIInputText::updateIdle);
+}
+
 void uGUIInputText::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -272,9 +280,35 @@ __attribute__((weak)) void uGUIInputText::setPosScale(const cGUIObjMessage* objM
     /* stub */
 }
 
-__attribute__((weak)) void uGUIInputText::setProperty(const MtFloat2& pos, const MtSize& fontSize, const MtFloat2& messageSize, u32 autoWrap, u32 layout, u32 controlPoint, f32 instNullScale, f32 inputModeIconWidth, bool isWallpaper, const MtFloat2* maskSize) {
-    DDON_STUB("uGUIInputText::setProperty")
-    /* stub */
+void uGUIInputText::setProperty(const MtFloat2& pos, const MtSize& fontSize, const MtFloat2& messageSize, u32 autoWrap, u32 layout, u32 controlPoint, f32 instNullScale, f32 inputModeIconWidth, bool isWallpaper, const MtFloat2* maskSize) {
+    if (mpOBJ_msg_text_caret != nullptr) {
+        MtFloat2 caret_size = mpOBJ_msg_text_caret->getSize();
+        caret_size.y = static_cast<f32>(fontSize.h) + 4.0f;
+        mpOBJ_msg_text_caret->setSize(caret_size);
+    }
+    for (u32 i = 0; i < 4; ++i) {
+        cGUIObjMessage* const obj_msg_text = mpOBJ_msg_texts[i];
+        if (obj_msg_text != nullptr) {
+            obj_msg_text->setFontSize(fontSize);
+            obj_msg_text->setSize(messageSize);
+            obj_msg_text->setAutoWrap(autoWrap);
+            obj_msg_text->setLayout(layout);
+            obj_msg_text->setControlPoint(controlPoint);
+        }
+    }
+    const MtFloat2 mask_size = maskSize != nullptr ? *maskSize : messageSize;
+    cGUIUtility::setSize(mpOBJ_msg_text_wallpaper, mask_size);
+    cGUIUtility::setSize(mpOBJ_msg_text_mask_center, mask_size);
+    mMaskSize = mask_size;
+    if (mpOBJ_msg_text_wallpaper != nullptr) {
+        mpOBJ_msg_text_wallpaper->setControlPoint(controlPoint);
+    }
+    if (mpOBJ_msg_text_mask_center != nullptr) {
+        mpOBJ_msg_text_mask_center->setControlPoint(controlPoint);
+    }
+    mIsVisibleWallpaper = isWallpaper;
+    mInputModeIconWidth = inputModeIconWidth;
+    setPosScale(pos, instNullScale);
 }
 
 void uGUIInputText::setProperty(const cGUIObjMessage* objMessage, const MtVector3& unitPos, f32 instNullScale, f32 inputModeIconWidth, const cGUIObjPolygon* objMask) {
@@ -417,27 +451,6 @@ const MtRectF& uGUIInputText::applyInputTextContext(const nInputText::Context& i
     return mCompositionRect;
 }
 
-bool uGUIInputText::isTextVisible() const {
-    if (!mIsVisible) {
-        if (mpINST_Null_all != nullptr) {
-            return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpINST_Null_all) + 88)) & 1);
-        } else {
-            return false;
-        }
-    } else {
-        return true;
-    }
-}
-
-void uGUIInputText::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIInputText::updateIdle);
-}
-
-__attribute__((weak)) void uGUIInputText::updateIdle() {
-    DDON_STUB("uGUIInputText::updateIdle")
-    /* stub */
-}
-
 void uGUIInputText::updateCaretPosition(u32 characterIndex, u32 characterCount, const cGUIObjMessage* objMessage) {
     if (objMessage == nullptr) {
         return;
@@ -481,16 +494,53 @@ void uGUIInputText::updateCaretPosition(u32 characterIndex, u32 characterCount, 
     }
 }
 
-__attribute__((weak)) MtPointF uGUIInputText::updateTextPosition() {
-    DDON_STUB("uGUIInputText::updateTextPosition")
-    __builtin_unreachable();
+MtPointF uGUIInputText::updateTextPosition() {
+    f32 offset_x = 0.0f;
+    f32 offset_y = 0.0f;
+    MtSizeF mask_size = cGUIUtility::getSize(mpOBJ_msg_text_mask_center);
+    cGUIObjMessage* const obj_message = mpOBJ_msg_texts[0];
+    if (obj_message != nullptr) {
+        const f32 caret_x = cGUIUtility::getPosX(mpOBJ_msg_text_caret);
+        const f32 caret_y = cGUIUtility::getPosY(mpOBJ_msg_text_caret);
+        MtRectF caret_rect(MtSizeF(cGUIUtility::getSize(mpOBJ_msg_text_caret)));
+        caret_rect.move(MtPointF(caret_x, caret_y));
+        if (obj_message->isAutoWrap()) {
+            if (caret_rect.t < 0.0f) {
+                offset_y = -caret_rect.t;
+            } else if (caret_rect.b > mask_size.h) {
+                offset_y = mask_size.h - caret_rect.b;
+            }
+        } else {
+            if (caret_rect.l < 0.0f) {
+                offset_x = -caret_rect.l;
+            } else if (caret_rect.r > mask_size.w) {
+                offset_x = mask_size.w - caret_rect.r;
+            }
+        }
+    }
+    cGUIUtility::setPosX(mpOBJ_msg_text_Null_txt, offset_x);
+    cGUIUtility::setPosY(mpOBJ_msg_text_Null_txt, offset_y);
+    return MtPointF(offset_x, offset_y);
 }
 
-inline uGUIInputText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool uGUIInputText::isTextVisible() const {
+    if (!mIsVisible) {
+        if (mpINST_Null_all != nullptr) {
+            return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpINST_Null_all) + 88)) & 1);
+        } else {
+            return false;
+        }
+    } else {
+        return true;
+    }
+}
 
-uGUIInputText::MyDTI uGUIInputText::DTI("uGUIInputText", &::uGUIBase::DTI, 39344ul, 0u, 0u);
+__attribute__((weak)) void uGUIInputText::updateIdle() {
+    DDON_STUB("uGUIInputText::updateIdle")
+    /* stub */
+}
 
-MtObject* uGUIInputText::MyDTI::newInstance() const {
-    return new (16u) uGUIInputText;
+const MtDTI& uGUIInputText::getDTI() const {
+    return uGUIInputText::DTI;
 }
 

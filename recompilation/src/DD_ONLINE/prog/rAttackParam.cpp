@@ -20,8 +20,16 @@
 extern template __attribute__((noinline)) void rTbl2<cAttackParam>::allocData(unsigned int);
 #endif
 
-const MtDTI& cAttackParam::getDTI() const {
-    return cAttackParam::DTI;
+inline cAttackParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAttackParam::MyDTI cAttackParam::DTI("cAttackParam", &::MtObject::DTI, 288ul, 0u, 0u);
+
+inline rAttackParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAttackParam::MyDTI rAttackParam::DTI("rAttackParam", &::rTbl2Base::DTI, 160ul, 0u, 0u);
+
+MtObject* cAttackParam::MyDTI::newInstance() const {
+    return new (16u) cAttackParam;
 }
 
 void* cAttackParam::operator new(size_t sz, u32 align) {
@@ -224,22 +232,6 @@ void cAttackParam::copy(const cAttackParam& src) {
     mDamageMin2 = src.mDamageMin2;
 }
 
-inline cAttackParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAttackParam::MyDTI cAttackParam::DTI("cAttackParam", &::MtObject::DTI, 288ul, 0u, 0u);
-
-MtObject* cAttackParam::MyDTI::newInstance() const {
-    return new (16u) cAttackParam;
-}
-
-const MtDTI& rAttackParam::getDTI() const {
-    return rAttackParam::DTI;
-}
-
-void* rAttackParam::operator new(size_t sz, u32 align) {
-    return rAttackParam::getAllocator()->memAlloc(sz, align, rAttackParam::DTI.getID());
-}
-
 bool rAttackParam::loadData(MtDataReader& in, cAttackParam* pData) {
     nDDOIO::readData(in, pData->mIndex);
     nDDOIO::readData(in, pData->mPhysAttack2);
@@ -338,12 +330,12 @@ bool rAttackParam::loadData(MtDataReader& in, cAttackParam* pData) {
     return true;
 }
 
-MT_CTSTR rAttackParam::getExt() const {
-    return "atk";
+MtObject* rAttackParam::MyDTI::newInstance() const {
+    return new (16u) rAttackParam;
 }
 
-u32 rAttackParam::getDataVersion() const {
-    return 110;
+void* rAttackParam::operator new(size_t sz, u32 align) {
+    return rAttackParam::getAllocator()->memAlloc(sz, align, rAttackParam::DTI.getID());
 }
 
 bool rAttackParam::loadCore(MtDataReader& r) {
@@ -372,12 +364,20 @@ bool rAttackParam::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rAttackParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rAttackParam::getDTI() const {
+    return rAttackParam::DTI;
+}
 
-rAttackParam::MyDTI rAttackParam::DTI("rAttackParam", &::rTbl2Base::DTI, 160ul, 0u, 0u);
+MT_CTSTR rAttackParam::getExt() const {
+    return "atk";
+}
 
-MtObject* rAttackParam::MyDTI::newInstance() const {
-    return new (16u) rAttackParam;
+u32 rAttackParam::getDataVersion() const {
+    return 110;
+}
+
+const MtDTI& cAttackParam::getDTI() const {
+    return cAttackParam::DTI;
 }
 
 template cAttackParam* rTbl2<cAttackParam>::getData(unsigned int);

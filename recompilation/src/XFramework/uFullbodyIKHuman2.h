@@ -239,6 +239,7 @@ public:
 public:
     class uCnsFBIKMatrix : public uConstraint
     {
+        friend class uFullbodyIKHuman2;
     public:
         class MyDTI;
     public:
@@ -500,6 +501,10 @@ inline u32 uFullbodyIKHuman2::uCnsFBIKMatrix::getJoint() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline bool uFullbodyIKHuman2::Node::isActive() {
+    return this->mActive;
+}
 
 inline void uFullbodyIKHuman2::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uFullbodyIKHuman2::DTI)->memFree(p_addr);

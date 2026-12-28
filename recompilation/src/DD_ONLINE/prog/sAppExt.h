@@ -67,6 +67,19 @@ inline void* sAppExt::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* sAppExt::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::sAppExt::DTI);
+}
+
+inline void* sAppExt::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::sAppExt::DTI.::MtDTI::getID());
+}
+
+inline sAppExt::sAppExt() : sApp(nullptr) {
+    // unproven
+    mpInstance = this;
+}
+
 inline void sAppExt::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sAppExt::DTI)->memFree(p_addr);
 }

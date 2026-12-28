@@ -176,9 +176,33 @@ inline f32 sEnemyManager::cEnemyDistanceInfo::getNearestDistanceSuperErosion() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 #include "rEmBaseInfoSv.h"
+#include "uCharacter.h"
+#include "uEnemy.h"
+#include "uPlayer.h"
+
+inline sEnemyManager::cEnemyDistanceInfo* sEnemyManager::getEnemyDistanceInfo() {
+    return &mEnemyDistanceInfo;
+}
 
 inline f32 sEnemyManager::cEnemyDistanceInfo::getNearestDistance() {
     return mNearestDistance;
+}
+
+inline void sEnemyManager::cEnemyDistanceInfo::updateNearestDistance(f32* pUpdate, uCharacter* pEnemy, uPlayer* pPlayer) {
+    MtVector3 lVector = pEnemy->mPos - pPlayer->mPos;
+    f32 lDistance = lVector.length();
+    if (*pUpdate > lDistance) {
+        *pUpdate = lDistance;
+    }
+}
+
+inline void sEnemyManager::cEnemyDistanceInfo::updateNearestDistanceSuperErosion(f32* pUpdate, uCharacter* pChara, uPlayer* pPlayer) {
+    if (pChara->isEnemy()) {
+        uEnemy* pEnemy = static_cast<uEnemy*>(pChara);
+        if (pEnemy->isErosionSuperEnemy()) {
+            updateNearestDistance(pUpdate, pEnemy, pPlayer);
+        }
+    }
 }
 
 inline MtAllocator* sEnemyManager::getAllocator() {

@@ -247,12 +247,49 @@ void cGUIControlMgr::setEvent(u32 MgrId, u32(T::*ptr)(cControl::Message*), nGUIE
     setEvent(MgrId, ptr, mr, nullptr, SeId);
 }
 
+#include <string.h>
 inline u32 cGUIControlMgr::addControl(cGUIControlMgr::CONTROL_KIND Kind, u32 MgrId, u32 CategoryId, u32 ItemNum, u32 InitPos) {
     return addControl(Kind, MgrId, CategoryId, ItemNum, InitPos, MOVE_PRIO_DEFAULT);
 }
 
 inline u32 cGUIControlMgr::addControl(uGUIBase::cScrollList* pScrollList, u32 MgrId, u32 CategoryId) {
     return addControl(pScrollList, MgrId, CategoryId, MOVE_PRIO_DEFAULT);
+}
+
+inline void cGUIControlMgr::afterChildExecute(cGUIControlMgr::stControl& Control) {
+    if (!Control.mIsChildActive) {
+        return;
+    }
+    if (Control.mType != mControl[Control.mParentMgrId].mType) {
+        return;
+    }
+    cControl* pctrl = getControl(Control);
+    switch (Control.mType) {
+    case TYPE_V:
+        if (pctrl->isSetKeyInfo(nGUIExt::TRG_UP)) {
+            if (pctrl->getOldPos() > 0) {
+                mControl[Control.mParentMgrId].mIsTmpStop = true;
+            }
+        } else if (pctrl->isSetKeyInfo(nGUIExt::TRG_DOWN)) {
+            if (pctrl->getOldPos() < pctrl->getItemNum() - 1) {
+                mControl[Control.mParentMgrId].mIsTmpStop = true;
+            }
+        }
+        break;
+    case TYPE_H:
+        if (pctrl->isSetKeyInfo(nGUIExt::TRG_LEFT)) {
+            if (pctrl->getOldPos() > 0) {
+                mControl[Control.mParentMgrId].mIsTmpStop = true;
+            }
+        } else if (pctrl->isSetKeyInfo(nGUIExt::TRG_RIGHT)) {
+            if (pctrl->getOldPos() < pctrl->getItemNum() - 1) {
+                mControl[Control.mParentMgrId].mIsTmpStop = true;
+            }
+        }
+        break;
+    default:
+        break;
+    }
 }
 
 inline MtAllocator* cGUIControlMgr::getAllocator() {
@@ -267,9 +304,52 @@ inline cControl* cGUIControlMgr::getControl(u32 MgrId) const {
     return MgrId < 16u ? this->getControl(this->mControl[MgrId]) : nullptr;
 }
 
+inline u32 cGUIControlMgr::getEmptyControl() {
+    for (u32 idx = 0; idx < 16; idx++) {
+        if (getControl(idx) == nullptr) { return idx; }
+    }
+    return 0xff;
+}
+
 inline u32 cGUIControlMgr::getItemNum(u32 MgrId) {
     // unproven
     return MgrId < 16u ? mControl[MgrId].mItemNum : 0;
+}
+
+inline u32 cGUIControlMgr::getPreMoveChild(const cGUIControlMgr::stControl& Control) {
+    for (u32 idx = 0; idx < MGR_MAX; idx++) {
+        if (mControl[idx].mParentMgrId == Control.mParentMgrId && &mControl[idx] != &Control) {
+            if (mControl[idx].mIsChildActive) {
+                return idx;
+            }
+        }
+    }
+    return MGR_NO_EMPTY;
+}
+
+inline bool cGUIControlMgr::isControlMove(const cGUIControlMgr::stControl& Control) {
+    if (Control.mItemNum == 0) {
+        return false;
+    }
+    if (mIsPrioritizeEarlyEvent) {
+        if (mpParent->getInputEvent() != 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline bool cGUIControlMgr::isMove(const cGUIControlMgr::stControl& Control) {
+    if (getControl(Control) == nullptr) {
+        return false;
+    }
+    if (Control.mParentMgrId != MGR_NO_EMPTY) {
+        return mControl[Control.mParentMgrId].mIsActive;
+    }
+    if (Control.mIsTmpStop) {
+        return false;
+    }
+    return Control.mIsActive;
 }
 
 inline void cGUIControlMgr::offChildPosTransfar() {
@@ -278,6 +358,33 @@ inline void cGUIControlMgr::offChildPosTransfar() {
 
 inline void* cGUIControlMgr::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline void cGUIControlMgr::registOrder(u32 MgrId) {
+    MOVE_PRIO prio = mControl[MgrId].mPrio;
+    u32 idx = 0;
+    for (; idx < mControlNum; idx++) {
+        if (mControl[mControlOrder[idx]].mPrio > prio) { break; }
+    }
+    if (idx >= 16) { return; }
+    if (idx < 15) { memmove(&mControlOrder[idx + 1], &mControlOrder[idx], 15 - idx); }
+    mControlOrder[idx] = MgrId;
+    mControlNum++;
+    mControl[MgrId].mIsRegist = true;
+}
+
+inline void cGUIControlMgr::releaseOrder(u32 MgrId) {
+    if (!mControl[MgrId].mIsRegist) { return; }
+    mControl[MgrId].mIsRegist = false;
+    u32 max = mControlNum <= 16 ? mControlNum : 16;
+    for (u32 idx = 0; idx < max; idx++) {
+        if (mControlOrder[idx] == MgrId) {
+            if (idx < 15) { memmove(&mControlOrder[idx], &mControlOrder[idx + 1], 15 - idx); }
+            mControlOrder[15] = 0xff;
+            mControlNum--;
+            break;
+        }
+    }
 }
 
 inline void cGUIControlMgr::operator delete(void* p_addr) {

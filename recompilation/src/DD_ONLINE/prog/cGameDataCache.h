@@ -118,6 +118,21 @@ inline nLayout::cGameDataCache::stFlagData::stFlagData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void nLayout::cGameDataCache::clear() {
+    for (u32 i = 0; i < MAX_CACHE_SIZE; i++) {
+        mBuff[i] = 0;
+    }
+    mNum = 0;
+}
+
+inline u32 nLayout::cGameDataCache::getNum() const {
+    return mNum;
+}
+
+inline u32 nLayout::cGameDataCache::getU32Data(u32 index) const {
+    return mBuff[index];
+}
+
 inline void* nLayout::cGameDataCache::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nLayout::cGameDataCache::DTI)->memAlloc(sz, align, ::nLayout::cGameDataCache::DTI.::MtDTI::getID());
 }

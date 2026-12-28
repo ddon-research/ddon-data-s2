@@ -10,6 +10,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
+#include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
@@ -21,6 +22,7 @@
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nGUIExt.constants.h"
 #include "../../generated/shared/nGUIItem.constants.h"
+#include "nNet.h"
 #include "nQuest.h"
 #include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
@@ -42,8 +44,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIAnnounce::getDTI() const {
-    return uGUIAnnounce::DTI;
+inline uGUIAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAnnounce::MyDTI uGUIAnnounce::DTI("uGUIAnnounce", &::uGUIBase::DTI, 2736ul, 0u, 0u);
+
+MtObject* uGUIAnnounce::MyDTI::newInstance() const {
+    return new (16u) uGUIAnnounce;
 }
 
 void* uGUIAnnounce::operator new(size_t sz, u32 align) {
@@ -98,6 +104,253 @@ void uGUIAnnounce::setup() {
     setPlayingFlow(getFlow(3), false);
     play(0.0f);
     setNextFunc(&uGUIAnnounce::updateInit);
+}
+
+void uGUIAnnounce::updateInit() {
+    if (!mIsStart) {
+        return;
+    }
+    cGUIUtility::setAnalyzeTag(mpObjMsg, mIsAnalyze);
+    setObjectMessage(mpObjMsg, mText.ptr(), 0, false);
+    setSequenceId(mpInstAnim, 2, true);
+    adjustWindowSize();
+    adjustWindowColor();
+    setDraw(true);
+    switch (mType) {
+    case TYPE_NO_LEADER:
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && static_cast<aStage*>(sArea::getInstance()->getArea(2)) != nullptr && static_cast<aStage*>(sArea::getInstance()->getArea(2))->mPlDeadFlow.isMovePlDeadFlow()) {
+            setDraw(false);
+        }
+    case TYPE_ENTRYBOARD_READY:
+    case TYPE_ENTRYBOARD_DEPART:
+    case TYPE_ENTRYBOARD_REENTRY:
+    case TYPE_DISABLE_CONTENTS:
+    case TYPE_NO_SITUATION:
+        if (mpINST_Null_all != nullptr) {
+            const f32 y = mpINST_Null_all->getPositionY() - 64.0f;
+            mpINST_Null_all->setPositionY(y);
+            replacePriority(sGUIExt::PRIOGRP_VARIABLE);
+        }
+        break;
+    case TYPE_RETRY:
+        if (mpINST_Null_all != nullptr) {
+            const f32 y = mpINST_Null_all->getPositionY() + 108.0f;
+            mpINST_Null_all->setPositionY(y);
+        }
+        break;
+    }
+    setNextFunc(&uGUIAnnounce::updateWait);
+}
+
+void uGUIAnnounce::updateWait() {
+    mFrame -= sWorkRate::getInstance()->getGameDeltaTime();
+    if (0.0f >= mFrame) {
+        switch (mType) {
+        default:
+            setSequenceId(mpInstAnim, 3, true);
+            adjustWindowSize();
+            adjustWindowColor();
+            setNextFunc<uGUIAnnounce>(&uGUIAnnounce::updateEndWait);
+            break;
+        case TYPE_ANY_KEY:
+            setNextFunc<uGUIAnnounce>(&uGUIAnnounce::updateKeyWait);
+            break;
+        case TYPE_INFINIT:
+        case TYPE_RETRY:
+            setNextFunc<uGUIAnnounce>(&uGUIAnnounce::updateInfinit);
+            break;
+        case TYPE_NO_LEADER:
+            setNextFunc<uGUIAnnounce>(&uGUIAnnounce::updateNoLeader);
+            break;
+        case TYPE_ENTRYBOARD_READY:
+            setNextFunc<uGUIAnnounce>(&uGUIAnnounce::updateEntryBoardReady);
+            break;
+        case TYPE_ENTRYBOARD_DEPART:
+            setNextFunc<uGUIAnnounce>(&uGUIAnnounce::updateEntryBoardDepart);
+            break;
+        case TYPE_ENTRYBOARD_REENTRY:
+            setNextFunc<uGUIAnnounce>(&uGUIAnnounce::updateEntryBoardReentry);
+            break;
+        case TYPE_DISABLE_CONTENTS:
+            setNextFunc<uGUIAnnounce>(&uGUIAnnounce::updateDisableContents);
+            break;
+        case TYPE_NO_SITUATION:
+            setNextFunc<uGUIAnnounce>(&uGUIAnnounce::updateNoSituation);
+            break;
+        }
+    }
+}
+
+void uGUIAnnounce::updateEndWait() {
+    if (mpInstAnim != nullptr) {
+        if (mpInstAnim->isAnimationEnd()) {
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateExit);
+        }
+    } else {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateExit);
+    }
+}
+
+void uGUIAnnounce::updateKeyWait() {
+    if (static_cast<sPadExt*>(sPad::getInstance())->getGamePad(0)->getBtnInfoOn()) {
+        mType = 0;
+        mFrame = 90.0f;
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIAnnounce::updateWait);
+    }
+}
+
+void uGUIAnnounce::updateInfinit() {
+}
+
+void uGUIAnnounce::updateNoLeader() {
+    u32 changeSeq = 0;
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && static_cast<aStage*>(sArea::getInstance()->getArea(2)) != nullptr && static_cast<aStage*>(sArea::getInstance()->getArea(2))->mPlDeadFlow.isMovePlDeadFlow()) {
+        if (mpInstAnim != nullptr && mpInstAnim->getSequenceId() == 2) {
+            changeSeq = mpInstAnim->isAnimationEnd() ? 3 : 0;
+        }
+    } else if (isDraw()) {
+        if (mpInstAnim != nullptr && mpInstAnim->getSequenceId() == 3) {
+            changeSeq = mpInstAnim->isAnimationEnd() ? 2 : 0;
+        }
+    } else {
+        setDraw(true);
+        changeSeq = 2;
+    }
+    if (mpInstAnim != nullptr && changeSeq != 0) {
+        setSequenceId(mpInstAnim, changeSeq, true);
+        adjustWindowSize();
+        adjustWindowColor();
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderMemberIndex() != -1 || !sGame::getInstance()->isParty() || (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true) && (!sQuestManagerExt::getInstance()->isEnableEntryBoard() || !sQuestManagerExt::getInstance()->isDistributionSituation(nQuest::SCHEDULE_ID(sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID()))))) {
+        mType = 0;
+        mFrame = 0.0f;
+        setNextFunc(&uGUIAnnounce::updateWait);
+    }
+}
+
+void uGUIAnnounce::updateEntryBoardReady() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isEntryBoardReadyWait()) {
+        if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->mEntryBoardReady) {
+            if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+                mType = 0;
+                mFrame = 0.0f;
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+            }
+        } else {
+            mType = 0;
+            mFrame = 0.0f;
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+        }
+    } else {
+        mType = 0;
+        mFrame = 0.0f;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+    }
+}
+
+void uGUIAnnounce::updateEntryBoardDepart() {
+    nNet::stEntryBoardItemInfo& info = static_cast<sNetworkExt*>(sNetwork::getInstance())->mMyBoardInfo;
+    s32 minMember = info.memberNumMin;
+    s32 joinMember = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionMemberNum(true);
+    nQuest::SCHEDULE_ID scid(sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID());
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true) && !(minMember == 0 || joinMember < minMember || joinMember == 0)) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderMemberIndex() != -1) {
+            if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->mGuardData.mJmpStatus == 0) {
+                if (!static_cast<sGUIExt*>(sGUI::getInstance())->mIsEntryDepart) {
+                    if (sQuestManagerExt::getInstance()->isEnableEntryBoard()) {
+                        if (sQuestManagerExt::getInstance()->isDistributionSituation(scid) && !sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    mType = TYPE_AUTO_END;
+    mFrame = 0.0f;
+    setNextFunc(&uGUIAnnounce::updateWait);
+}
+
+void uGUIAnnounce::updateEntryBoardReentry() {
+    s32 minMember = static_cast<sNetworkExt*>(sNetwork::getInstance())->mMyBoardInfo.memberNumMin;
+    s32 joinMember = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionMemberNum(true);
+    nQuest::SCHEDULE_ID scid(sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID());
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
+        if (joinMember < minMember) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isEntryLeader()) {
+                if (sQuestManagerExt::getInstance()->isEnableEntryBoard()) {
+                    bool t0 = sQuestManagerExt::getInstance()->isDistributionSituation(scid);
+                    if (!t0) {
+                        mType = 0;
+                        mFrame = 0.0f;
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+                    }
+                } else {
+                    mType = 0;
+                    mFrame = 0.0f;
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+                }
+            } else {
+                mType = 0;
+                mFrame = 0.0f;
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+            }
+        } else {
+            mType = 0;
+            mFrame = 0.0f;
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+        }
+    } else {
+        mType = 0;
+        mFrame = 0.0f;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+    }
+}
+
+void uGUIAnnounce::updateDisableContents() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+            if (sQuestManagerExt::getInstance()->isEnableEntryBoard()) {
+                mType = 0;
+                mFrame = 0.0f;
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+            }
+        } else {
+            mType = 0;
+            mFrame = 0.0f;
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+        }
+    } else {
+        mType = 0;
+        mFrame = 0.0f;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+    }
+}
+
+void uGUIAnnounce::updateNoSituation() {
+    nQuest::SCHEDULE_ID scid(sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID());
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+            bool t0 = sQuestManagerExt::getInstance()->isDistributionSituation(scid);
+            if (t0) {
+                mType = 0;
+                mFrame = 0.0f;
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+            }
+        } else {
+            mType = 0;
+            mFrame = 0.0f;
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+        }
+    } else {
+        mType = 0;
+        mFrame = 0.0f;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
+    }
+}
+
+void uGUIAnnounce::updateExit() {
+    end();
 }
 
 void uGUIAnnounce::callbackAnimationEvent(u32 instanceID, u32 animationID, u32 eventNo) {
@@ -288,211 +541,7 @@ bool uGUIAnnounce::checkSameMsg(MT_CTSTR pMsg, MT_CTSTR pAnalyze0, MT_CTSTR pAna
     return false;
 }
 
-__attribute__((weak)) void uGUIAnnounce::updateInit() {
-    DDON_STUB("uGUIAnnounce::updateInit")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIAnnounce::updateWait() {
-    DDON_STUB("uGUIAnnounce::updateWait")
-    /* stub */
-}
-
-void uGUIAnnounce::updateKeyWait() {
-    if (static_cast<sPadExt*>(sPad::getInstance())->getGamePad(0)->getBtnInfoOn()) {
-        mType = 0;
-        mFrame = 90.0f;
-        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIAnnounce::updateWait);
-    }
-}
-
-void uGUIAnnounce::updateInfinit() {
-}
-
-__attribute__((weak)) void uGUIAnnounce::updateNoLeader() {
-    DDON_STUB("uGUIAnnounce::updateNoLeader")
-    /* stub */
-}
-
-void uGUIAnnounce::updateEntryBoardReady() {
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isEntryBoardReadyWait()) {
-        if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->mEntryBoardReady) {
-            if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
-                mType = 0;
-                mFrame = 0.0f;
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-            }
-        } else {
-            mType = 0;
-            mFrame = 0.0f;
-            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-        }
-    } else {
-        mType = 0;
-        mFrame = 0.0f;
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-    }
-}
-
-void uGUIAnnounce::updateEntryBoardDepart() {
-    // Approximate from the ELF
-    u32 t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->mMyBoardInfo.memberNumMin;
-    s32 t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionMemberNum(true);
-    nQuest::SCHEDULE_ID scid(sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID());
-    bool t2 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true);
-    if (t0 != 0) {
-        if (!!t2) {
-            if (t1 >= static_cast<int>(t0)) {
-                if (t1 != 0) {
-                    s32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderMemberIndex();
-                    if (v0_0 != 0) {
-                        u32 v0_1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.mLength;
-                        if (v0_1 != 0) {
-                            MtObject* * v0_2 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.mpArray;
-                            unsigned int i0_4 = 0;
-                            MtObject* v1_3;
-                            for (;;) {
-                                v1_3 = v0_2[static_cast<int>(i0_4)];
-                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_3) + 24)) == static_cast<unsigned int>(v0_0)) {
-                                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v1_3) + 120)) > 3) {
-                                        break;
-                                    } else {
-                                        if (((12ul >> static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v1_3) + 120)) & 15)) & 1ul) == 0) {
-                                            break;
-                                        }
-                                    }
-                                }
-                                if ((i0_4 + 1u) < v0_1) {
-                                    i0_4 += 1u;
-                                } else {
-                                    mType = 0;
-                                    mFrame = 0.0f;
-                                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-                                    return;
-                                }
-                            }
-                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_3) + 116)) != 0xFFFFFFFFu) {
-                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 320)) == 0) {
-                                    if (!static_cast<sGUIExt*>(sGUI::getInstance())->mIsEntryDepart) {
-                                        if (sQuestManagerExt::getInstance()->isEnableEntryBoard()) {
-                                            if (sQuestManagerExt::getInstance()->isDistributionSituation(scid)) {
-                                                bool t3 = sQuestManagerExt::getInstance()->isCycleContentsPlayNow();
-                                                if (!t3) {
-                                                    return;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    mType = 0;
-    mFrame = 0.0f;
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-}
-
-void uGUIAnnounce::updateEntryBoardReentry() {
-    s32 minMember = static_cast<sNetworkExt*>(sNetwork::getInstance())->mMyBoardInfo.memberNumMin;
-    s32 joinMember = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionMemberNum(true);
-    nQuest::SCHEDULE_ID scid(sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID());
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
-        if (joinMember < minMember) {
-            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isEntryLeader()) {
-                if (sQuestManagerExt::getInstance()->isEnableEntryBoard()) {
-                    bool t0 = sQuestManagerExt::getInstance()->isDistributionSituation(scid);
-                    if (!t0) {
-                        mType = 0;
-                        mFrame = 0.0f;
-                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-                    }
-                } else {
-                    mType = 0;
-                    mFrame = 0.0f;
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-                }
-            } else {
-                mType = 0;
-                mFrame = 0.0f;
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-            }
-        } else {
-            mType = 0;
-            mFrame = 0.0f;
-            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-        }
-    } else {
-        mType = 0;
-        mFrame = 0.0f;
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-    }
-}
-
-void uGUIAnnounce::updateDisableContents() {
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
-        if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
-            if (sQuestManagerExt::getInstance()->isEnableEntryBoard()) {
-                mType = 0;
-                mFrame = 0.0f;
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-            }
-        } else {
-            mType = 0;
-            mFrame = 0.0f;
-            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-        }
-    } else {
-        mType = 0;
-        mFrame = 0.0f;
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-    }
-}
-
-void uGUIAnnounce::updateNoSituation() {
-    nQuest::SCHEDULE_ID scid(sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID());
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
-        if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
-            bool t0 = sQuestManagerExt::getInstance()->isDistributionSituation(scid);
-            if (t0) {
-                mType = 0;
-                mFrame = 0.0f;
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-            }
-        } else {
-            mType = 0;
-            mFrame = 0.0f;
-            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-        }
-    } else {
-        mType = 0;
-        mFrame = 0.0f;
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateWait);
-    }
-}
-
-void uGUIAnnounce::updateEndWait() {
-    if (mpInstAnim != nullptr) {
-        if (mpInstAnim->isAnimationEnd()) {
-            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateExit);
-        }
-    } else {
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAnnounce::updateExit);
-    }
-}
-
-void uGUIAnnounce::updateExit() {
-    end();
-}
-
-inline uGUIAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAnnounce::MyDTI uGUIAnnounce::DTI("uGUIAnnounce", &::uGUIBase::DTI, 2736ul, 0u, 0u);
-
-MtObject* uGUIAnnounce::MyDTI::newInstance() const {
-    return new (16u) uGUIAnnounce;
+const MtDTI& uGUIAnnounce::getDTI() const {
+    return uGUIAnnounce::DTI;
 }
 

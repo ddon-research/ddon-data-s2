@@ -214,6 +214,14 @@ inline uGUICaplinkMenuBase::cCmdVal::cCmdVal() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+template <unsigned int NUM>
+void uGUICaplinkMenuBase::initSubMenu(uGUICaplinkMenuBase::stSubMenuInfo(&info_list)[NUM]) {
+    createSubMenu();
+    for (u32 i = 0; i < NUM; i++) {
+        addSubMenu(info_list[i].msg, info_list[i].enable, info_list[i].ret);
+    }
+}
+
 inline void uGUICaplinkMenuBase::clearString() {
     mUniqueId = nullptr;
     mName = nullptr;
@@ -225,8 +233,20 @@ inline MtAllocator* uGUICaplinkMenuBase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkMenuBase::DTI);
 }
 
+inline uGUICaplinkTopMenu* uGUICaplinkMenuBase::getOwner() {
+    return mpOwner;
+}
+
+inline u32 uGUICaplinkMenuBase::getSubMenuSelect() {
+    return mCmdSelect;
+}
+
 inline void* uGUICaplinkMenuBase::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uGUICaplinkMenuBase::DTI.getID());
+}
+
+inline void uGUICaplinkMenuBase::setOwner(uGUICaplinkTopMenu* pOwner) {
+    mpOwner = pOwner;
 }
 
 inline uGUICaplinkMenuBase::cCmdVal::cCmdVal(u32 val) : mVal(val) {

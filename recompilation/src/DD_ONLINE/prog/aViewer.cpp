@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& aViewer::getDTI() const {
-    return aViewer::DTI;
+inline aViewer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+aViewer::MyDTI aViewer::DTI("aViewer", &::cArea::DTI, 48ul, 0u, 0u);
+
+MtObject* aViewer::MyDTI::newInstance() const {
+    return new (16u) aViewer;
 }
 
 aViewer::~aViewer() {
@@ -28,9 +32,17 @@ bool aViewer::load() {
     return true;
 }
 
-__attribute__((weak)) void aViewer::init() {
-    DDON_STUB("aViewer::init")
-    /* stub */
+void aViewer::init() {
+    ::sceSystemServiceHideSplashScreen();
+    uFreeCamera* pcam = new (16u) uFreeCamera;
+    uHemiSphereLight* plight = new (16u) uHemiSphereLight;
+    sUnit::getInstance()->addBottom(LINE_1, pcam, u64(0));
+    sUnit::getInstance()->addBottom(LINE_2, plight, u64(0));
+    if (sCamera::getInstance() != nullptr) {
+        sCamera::getInstance()->reset();
+        sCamera::getInstance()->setCamera(sCamera::VIEWPORT_0, pcam);
+        sCamera::getInstance()->setBGColor(0xff404040);
+    }
 }
 
 void aViewer::final() {
@@ -38,11 +50,7 @@ void aViewer::final() {
     sUnit::getInstance()->killAll();
 }
 
-inline aViewer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-aViewer::MyDTI aViewer::DTI("aViewer", &::cArea::DTI, 48ul, 0u, 0u);
-
-MtObject* aViewer::MyDTI::newInstance() const {
-    return new (16u) aViewer;
+const MtDTI& aViewer::getDTI() const {
+    return aViewer::DTI;
 }
 

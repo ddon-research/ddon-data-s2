@@ -264,7 +264,48 @@ inline void* uSynchroModel::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uSynchroAdhesion::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uSynchroAdhesion::DTI);
+}
+
 inline uSynchroGrassWindDirection::uSynchroGrassWindDirection() : uGrassWindDirection(MtFloat3(0.0f, 0.0f, 1.0f)) {
+}
+
+inline uSynchroGrassWindDirection::uSynchroGrassWindDirection(cUnit* pParent) : uGrassWindDirection(MtFloat3(0.0f, 0.0f, 1.0f)) {
+    // unproven
+    mSynchronization.init(pParent);
+}
+
+inline MtAllocator* uSynchroGrassWindLine::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uSynchroGrassWindLine::DTI);
+}
+
+inline uSynchroGrassWindLine::uSynchroGrassWindLine() : uGrassWindLine(MtFloat3(0.0f, 0.0f, 0.0f), MtFloat3(0.0f, 0.0f, 0.0f), 100.0f) {
+}
+
+inline uSynchroGrassWindLine::uSynchroGrassWindLine(cUnit* pParent) : uGrassWindLine(MtFloat3(0.0f, 0.0f, 0.0f), MtFloat3(0.0f, 0.0f, 0.0f), 100.0f) {
+    // unproven
+    mSynchronization.init(pParent);
+}
+
+inline MtAllocator* uSynchroGrassWindPoint::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uSynchroGrassWindPoint::DTI);
+}
+
+inline uSynchroGrassWindPoint::uSynchroGrassWindPoint() : uGrassWindPoint(MtFloat3(0.0f, 0.0f, 0.0f), 100.0f) {
+}
+
+inline uSynchroGrassWindPoint::uSynchroGrassWindPoint(cUnit* pParent) : uGrassWindPoint(MtFloat3(0.0f, 0.0f, 0.0f), 100.0f) {
+    // unproven
+    mSynchronization.init(pParent);
+}
+
+inline MtAllocator* uSynchroModel::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uSynchroModel::DTI);
 }
 
 inline void uSynchroModel::setSymmetryFlag(bool Flag) {

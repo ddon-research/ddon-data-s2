@@ -29,231 +29,542 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rItemList::getDTI() const {
-    return rItemList::DTI;
+MtObject* rItemList::rEquipParamS32::MyDTI::newInstance() const {
+    return new (16u) rItemList::rEquipParamS32;
 }
 
-rItemList::~rItemList() {
-    releaseWork();
-    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpIndexTbl));
-    mpIndexTbl = nullptr;
+void rItemList::rEquipParamS32::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mKindType", &mKindType, 0, 0);
+    s << MtProperty(this, "mForm", &mForm, 0, 0);
+    s << MtProperty(this, "mValueS32", &mValue.mValueS32, 0, 0);
+    s << MtProperty(this, "mValueU32", &mValue.mValueU32, 0, 0);
 }
 
-bool rItemList::load(MtStream& in) {
-    MtDataReader r(in, 4096u);
-    if (r.readU32() != 0x617069u) {
-        return false;
-    }
-    if (r.readU32() != DATA_VERSION) {
-        return false;
-    }
-    const u32 nArrayNum = r.readU32();
-    void* pListData = nullptr;
-    if (nArrayNum != 0) {
-        pListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rItemParam) * nArrayNum, 16u);
-    }
-    const u32 nArrayParamNum = r.readU32();
-    void* pParamListData = nullptr;
-    if (nArrayParamNum != 0) {
-        pParamListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rParam) * nArrayParamNum, 16u);
-    }
-    const u32 nArrayVsNum = r.readU32();
-    void* pVsListData = nullptr;
-    if (nArrayVsNum != 0) {
-        pVsListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rVsEnemyParam) * nArrayVsNum, 16u);
-    }
-    const u32 nArrayWeaponNum = r.readU32();
-    void* pWeaponListData = nullptr;
-    if (nArrayWeaponNum != 0) {
-        pWeaponListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rWeaponParam) * nArrayWeaponNum, 16u);
-    }
-    const u32 nArrayProtectNum = r.readU32();
-    void* pProtectorListData = nullptr;
-    if (nArrayProtectNum != 0) {
-        pProtectorListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rProtectorParam) * nArrayProtectNum, 16u);
-    }
-    const u32 nArrayKindParamNum = r.readU32();
-    void* pEquipParamS8List = nullptr;
-    if (nArrayKindParamNum != 0) {
-        pEquipParamS8List = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rEquipParamS8) * nArrayKindParamNum, 16u);
-    }
-    u32 weaponNowNum = 0;
-    u32 protectorNowNum = 0;
-    u32 vsParamNowNum = 0;
-    u32 kindParamNowNum = 0;
-    u32 paramNowNum = 0;
-    for (u32 i = 0; i < nArrayNum; ++i) {
-        rItemParam* pData = new (&static_cast<rItemParam*>(pListData)[i]) rItemParam();
-        pData->load(r, pWeaponListData, &weaponNowNum, pProtectorListData, &protectorNowNum, pVsListData, &vsParamNowNum, pParamListData, &paramNowNum, pEquipParamS8List, &kindParamNowNum);
-    }
-    mpItemList = static_cast<rItemParam*>(pListData);
-    mArrayDataNum = nArrayNum;
-    mpParamList = static_cast<rParam*>(pParamListData);
-    mArrayParamDataNum = nArrayParamNum;
-    mpVsParamList = static_cast<rVsEnemyParam*>(pVsListData);
-    mArrayVsParamDataNum = nArrayVsNum;
-    mpWeaponParamList = static_cast<rWeaponParam*>(pWeaponListData);
-    mArrayWeaponParamDataNum = nArrayWeaponNum;
-    mpProtectParamList = static_cast<rProtectorParam*>(pProtectorListData);
-    mArrayProtectParamDataNum = nArrayProtectNum;
-    mpEquipParamS8List = static_cast<rEquipParamS8*>(pEquipParamS8List);
-    mArrayEquipParamS8DataNum = nArrayKindParamNum;
-    return true;
+MtUI* rItemList::rEquipParamS32::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
-bool rItemList::save(MtStream& out) {
-    MtDataWriter w(out, 4096u, 4096u);
-    w.MtDataWriter::writeU32(0x617069u);
-    w.MtDataWriter::writeU32(58u);
-    w.MtDataWriter::writeU32(mArrayDataNum);
-    w.MtDataWriter::writeU32(mArrayParamDataNum);
-    w.MtDataWriter::writeU32(mArrayVsParamDataNum);
-    w.MtDataWriter::writeU32(mArrayWeaponParamDataNum);
-    w.MtDataWriter::writeU32(mArrayProtectParamDataNum);
-    w.MtDataWriter::writeU32(mArrayEquipParamS8DataNum);
-    u32 i = 0;
-    if (mArrayDataNum != 0) {
-        do {
-            mpItemList[i].save(w);
-            i += 1u;
-        } while (i < mArrayDataNum);
+bool rItemList::rEquipParamS32::load(MtDataReader& in) {
+    nDDOIO::readData(in, mKindType);
+    nDDOIO::readData(in, mForm);
+    switch (mForm) {
+        case FORM_TYPE_S32:
+            nDDOIO::readData(in, mValue.mValueS32);
+            break;
+        case FORM_TYPE_U32:
+            nDDOIO::readData(in, mValue.mValueU32);
+            break;
     }
     return true;
 }
 
-void rItemList::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpItemList", reinterpret_cast<MtObject* *>(&mpItemList), 0u, 0u);
-}
-
-MT_CTSTR rItemList::getExt() const {
-    return "ipa";
-}
-
-u32 rItemList::getListNum() const {
-    return mArrayDataNum;
-}
-
-void rItemList::releaseWork() {
-    u32 i = 0;
-    if (mArrayDataNum != 0) {
-        do {
-            mpItemList[i].~rItemParam();
-            i += 1u;
-        } while (i < mArrayDataNum);
+bool rItemList::rEquipParamS32::save(MtDataWriter& out) {
+    out.writeU8(mKindType);
+    out.writeU8(mForm);
+    switch (mForm) {
+    case FORM_TYPE_S32:
+        out.writeS32(mValue.mValueS32);
+        break;
+    case FORM_TYPE_U32:
+        out.writeU32(mValue.mValueU32);
+        break;
     }
-    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpItemList));
-    mpItemList = nullptr;
-    mArrayDataNum = 0;
-    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpParamList));
-    mpParamList = nullptr;
-    mArrayParamDataNum = 0;
-    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpVsParamList));
-    mpVsParamList = nullptr;
-    mArrayVsParamDataNum = 0;
-    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpWeaponParamList));
-    mpWeaponParamList = nullptr;
-    mArrayWeaponParamDataNum = 0;
-    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpProtectParamList));
-    mpProtectParamList = nullptr;
-    mArrayProtectParamDataNum = 0;
-    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpEquipParamS8List));
-    mpEquipParamS8List = nullptr;
-    mArrayEquipParamS8DataNum = 0;
+    return true;
 }
 
-rItemList::rItemParam* rItemList::getItemList(u32 no) const {
-    if (mpIndexTbl != nullptr) {
-        if (mMaxId >= no) {
-            u16 t0 = mpIndexTbl[no];
-            if (t0 < getListNum()) {
-                return &mpItemList[t0];
-            } else {
-                return nullptr;
-            }
-        } else {
-            return nullptr;
+MtObject* rItemList::rEquipParamS8::MyDTI::newInstance() const {
+    return new (16u) rItemList::rEquipParamS8;
+}
+
+void rItemList::rEquipParamS8::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mKindType", &mKindType, 0, 0);
+    s << MtProperty(this, "mForm", &mForm, 0, 0);
+    s << MtProperty(this, "mValueS8", &mValue.mValueS8, 0, 0);
+    s << MtProperty(this, "mValueU8", &mValue.mValueU8, 0, 0);
+    s << MtProperty(this, "mValueS16", &mValue.mValueS16, 0, 0);
+    s << MtProperty(this, "mValueU16", &mValue.mValueU16, 0, 0);
+}
+
+MtUI* rItemList::rEquipParamS8::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool rItemList::rEquipParamS8::load(MtDataReader& in) {
+    nDDOIO::readData(in, mKindType);
+    nDDOIO::readData(in, mForm);
+    switch (mForm) {
+    case FORM_TYPE_S8:
+        nDDOIO::readData(in, mValue.mValueS8);
+        break;
+    case FORM_TYPE_U8:
+        nDDOIO::readData(in, mValue.mValueU8);
+        break;
+    case FORM_TYPE_S16:
+        nDDOIO::readData(in, mValue.mValueS16);
+        break;
+    case FORM_TYPE_U16:
+        nDDOIO::readData(in, mValue.mValueU16);
+        break;
+    }
+    return true;
+}
+
+bool rItemList::rEquipParamS8::save(MtDataWriter& out) {
+    out.writeU8(mKindType);
+    out.writeU8(mForm);
+    switch (mForm) {
+    case FORM_TYPE_S8:
+        out.writeS8(mValue.mValueS8);
+        break;
+    case FORM_TYPE_U8:
+        out.writeU8(mValue.mValueU8);
+        break;
+    case FORM_TYPE_S16:
+        out.writeS16(mValue.mValueS16);
+        break;
+    case FORM_TYPE_U16:
+        out.writeU16(mValue.mValueU16);
+        break;
+    }
+    return true;
+}
+
+MtObject* rItemList::rWeaponParam::MyDTI::newInstance() const {
+    return new (16u) rItemList::rWeaponParam;
+}
+
+rItemList::rWeaponParam::~rWeaponParam() {
+    if (mpEquipParamS8List != nullptr) {
+        for (u8 i = 0; i < mEquipParamS8Num; ++i) {
+            mpEquipParamS8List[i].~rEquipParamS8();
         }
-    } else {
-        return nullptr;
     }
+    mpEquipParamS8List = nullptr;
+    mEquipParamS8Num = 0;
 }
 
-rItemList::rItemParam* rItemList::getItemListByIndex(u32 index) const {
-    if (index < getListNum()) {
-        return &mpItemList[index];
-    } else {
-        return nullptr;
-    }
+void rItemList::rWeaponParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mModelTagId", &mModelTagId, 0, 0);
+    s << MtProperty(this, "mPowerRev", &mPowerRev, 0, 0);
+    s << MtProperty(this, "mChance", &mChance, 0, 0);
+    s << MtProperty(this, "mDefense", &mDefense, 0, 0);
+    s << MtProperty(this, "mMagicDefense", &mMagicDefense, 0, 0);
+    s << MtProperty(this, "mDurability", &mDurability, 0, 0);
+    s << MtProperty(this, "mAttack", &mAttack, 0, 0);
+    s << MtProperty(this, "mMagicAttack", &mMagicAttack, 0, 0);
+    s << MtProperty(this, "mWeight", &mWeight, 0, 0);
+    s << MtProperty(this, "mMaxHpRev", &mMaxHpRev, 0, 0);
+    s << MtProperty(this, "mMaxStRev", &mMaxStRev, 0, 0);
+    s << MtProperty(this, "mColorNo", &mColorNo, 0, 0);
+    s << MtProperty(this, "mSex", &mSex, 0, 0);
+    s << MtProperty(this, "mModelParts", &mModelParts, 0, 0);
+    s << MtProperty(this, "mEleSlot", &mEleSlot, 0, 0);
+    s << MtProperty(this, "mWepCategory", reinterpret_cast<s32*>(&mWepCategory), 0, 0);
+    s << MtProperty(this, "mShieldStagger", &mShieldStagger, 0, 0);
+    s << MtProperty(this, "mPhysicalType", &mPhysicalType, 0, 0);
+    s << MtProperty(this, "mElementType", &mElementType, 0, 0);
+    s << MtProperty(this, "mEquipParamS8Num", &mEquipParamS8Num, 0, 0);
 }
 
-rItemList::rItemParam* rItemList::getItemListByArcTagNo(u32 arcTagNo) const {
-    rItemParam* v2_0;
-    if (getListNum() == 0) {
-        v2_0 = nullptr;
+MtUI* rItemList::rWeaponParam::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool rItemList::rWeaponParam::load(MtDataReader& in, rItemList::rEquipParamS8* pArray, u32* pUseNum) {
+    mModelTagId = in.readU32();
+    mPowerRev = in.readU32();
+    mChance = in.readU32();
+    mDefense = in.readU32();
+    mMagicDefense = in.readU32();
+    mDurability = in.readU32();
+    mWepCategory = in.readU8();
+    mAttack = in.readU32();
+    mMagicAttack = in.readU32();
+    mShieldStagger = in.readU32();
+    mWeight = in.readU16();
+    mMaxHpRev = in.readU16();
+    mMaxStRev = in.readU16();
+    mColorNo = in.readU8();
+    mSex = in.readU8();
+    mModelParts = in.readU8();
+    mEleSlot = in.readU8();
+    mPhysicalType = in.readU8();
+    mElementType = in.readU8();
+    mEquipParamS8Num = in.readU8();
+    *pUseNum = mEquipParamS8Num;
+    for (u32 i = 0; i < mEquipParamS8Num; ++i) {
+        rEquipParamS8* pData = new (&pArray[i]) rEquipParamS8();
+        pData->load(in);
+    }
+    return true;
+}
+
+bool rItemList::rWeaponParam::save(MtDataWriter& out) {
+    out.writeU32(mModelTagId);
+    out.writeU32(mPowerRev);
+    out.writeU32(mChance);
+    out.writeU32(mDefense);
+    out.writeU32(mMagicDefense);
+    out.writeU32(mDurability);
+    out.writeU8(mWepCategory);
+    out.writeU32(mAttack);
+    out.writeU32(mMagicAttack);
+    out.writeU32(mShieldStagger);
+    out.writeU16(mWeight);
+    out.writeU16(mMaxHpRev);
+    out.writeU16(mMaxStRev);
+    out.writeU8(mColorNo);
+    out.writeU8(mSex);
+    out.writeU8(mModelParts);
+    out.writeU8(mEleSlot);
+    out.writeU8(mPhysicalType);
+    out.writeU8(mElementType);
+    out.writeU8(mEquipParamS8Num);
+    for (u32 i = 0; i < mEquipParamS8Num; ++i) {
+        rEquipParamS8* pEquipParamS8 = &mpEquipParamS8List[i];
+        pEquipParamS8->save(out);
+    }
+    return true;
+}
+
+MtObject* rItemList::rProtectorParam::MyDTI::newInstance() const {
+    return new (16u) rItemList::rProtectorParam;
+}
+
+rItemList::rProtectorParam::~rProtectorParam() {
+    if (mpEquipParamS8List != nullptr) {
+        for (u8 i = 0; i < mEquipParamS8Num; ++i) {
+            mpEquipParamS8List[i].~rEquipParamS8();
+        }
+    }
+    mpEquipParamS8List = nullptr;
+    mEquipParamS8Num = 0;
+}
+
+void rItemList::rProtectorParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mModelTagId", &mModelTagId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPowerRev", &mPowerRev, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mChance", &mChance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDefense", &mDefense, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMagicDefense", &mMagicDefense, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDurability", &mDurability, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAttack", &mAttack, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMagicAttack", &mMagicAttack, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWeight", &mWeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxHpRev", &mMaxHpRev, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxStRev", &mMaxStRev, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColorNo", &mColorNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSex", &mSex, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mModelParts", &mModelParts, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEleSlot", &mEleSlot, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEquipParamS8Num", &mEquipParamS8Num, 0u, 0u);
+}
+
+MtUI* rItemList::rProtectorParam::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool rItemList::rProtectorParam::load(MtDataReader& in, rItemList::rEquipParamS8* pArray, u32* pUseNum) {
+    nDDOIO::readData(in, mModelTagId);
+    nDDOIO::readData(in, mPowerRev);
+    nDDOIO::readData(in, mChance);
+    nDDOIO::readData(in, mDefense);
+    nDDOIO::readData(in, mMagicDefense);
+    nDDOIO::readData(in, mDurability);
+    nDDOIO::readData(in, mAttack);
+    nDDOIO::readData(in, mMagicAttack);
+    
+    nDDOIO::readData(in, mWeight);
+    nDDOIO::readData(in, mMaxHpRev);
+    nDDOIO::readData(in, mMaxStRev);
+    
+    nDDOIO::readData(in, mColorNo);
+    nDDOIO::readData(in, mSex);
+    nDDOIO::readData(in, mModelParts);
+    nDDOIO::readData(in, mEleSlot);
+    
+    nDDOIO::readData(in, mEquipParamS8Num);
+    *pUseNum = mEquipParamS8Num;
+    for (u32 i = 0; i < mEquipParamS8Num; i++) {
+        rEquipParamS8* pData = &pArray[i];
+        new (pData) rEquipParamS8();
+        pData->load(in);
+    }
+    
+    return true;
+}
+
+bool rItemList::rProtectorParam::save(MtDataWriter& out) {
+    out.writeU32(mModelTagId);
+    out.writeU32(mPowerRev);
+    out.writeU32(mChance);
+    out.writeU32(mDefense);
+    out.writeU32(mMagicDefense);
+    out.writeU32(mDurability);
+    out.writeU32(mAttack);
+    out.writeU32(mMagicAttack);
+    out.writeU16(mWeight);
+    out.writeU16(mMaxHpRev);
+    out.writeU16(mMaxStRev);
+    u8 t1 = mColorNo;
+    if (out.mSeekPt >= out.mBufsiz) {
+        out.flush();
+    }
+    out.mBuffer[out.mSeekPt] = t1;
+    u32 t2 = out.mSeekPt;
+    out.mSeekPt = t2 + 1u;
+    u8 t3 = mSex;
+    if (out.mSeekPt >= out.mBufsiz) {
+        out.flush();
+        out.mBuffer[out.mSeekPt] = t3;
     } else {
-        for (unsigned int i0_2 = 0;;) {
-            if ((&mpItemList[i0_2]) != nullptr) {
-                if (mpItemList[i0_2].mpWeaponParam != nullptr) {
-                    if (mpItemList[i0_2].mpWeaponParam->mModelTagId == arcTagNo) {
-                        v2_0 = &mpItemList[i0_2];
-                        break;
-                    }
-                } else {
-                    if (mpItemList[i0_2].mpProtectorParam != nullptr) {
-                        if (mpItemList[i0_2].mpProtectorParam->mModelTagId == arcTagNo) {
-                            v2_0 = &mpItemList[i0_2];
-                            break;
-                        }
-                    } else {
-                        if (arcTagNo == 0) {
-                            v2_0 = &mpItemList[i0_2];
-                            break;
-                        }
-                    }
-                }
-            }
-            if ((i0_2 + 1u) < getListNum()) {
-                i0_2 += 1u;
+        out.mBuffer[t2 + 1u] = t3;
+    }
+    u32 t4 = out.mSeekPt;
+    out.mSeekPt = t4 + 1u;
+    u8 t5 = mModelParts;
+    if (out.mSeekPt >= out.mBufsiz) {
+        out.flush();
+        out.mBuffer[out.mSeekPt] = t5;
+    } else {
+        out.mBuffer[t4 + 1u] = t5;
+    }
+    u32 t6 = out.mSeekPt;
+    out.mSeekPt = t6 + 1u;
+    u8 t7 = mEleSlot;
+    if (out.mSeekPt >= out.mBufsiz) {
+        out.flush();
+        out.mBuffer[out.mSeekPt] = t7;
+    } else {
+        out.mBuffer[t6 + 1u] = t7;
+    }
+    u32 t8 = out.mSeekPt;
+    out.mSeekPt = t8 + 1u;
+    u8 t9 = mEquipParamS8Num;
+    if (out.mSeekPt >= out.mBufsiz) {
+        out.flush();
+        out.mBuffer[out.mSeekPt] = t9;
+    } else {
+        out.mBuffer[t8 + 1u] = t9;
+    }
+    out.mSeekPt = out.mSeekPt + 1u;
+    if (mEquipParamS8Num != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            mpEquipParamS8List[i0_3].save(out);
+            if ((i0_3 + 1u) < mEquipParamS8Num) {
+                i0_3 += 1u;
             } else {
-                v2_0 = nullptr;
                 break;
             }
         }
     }
-    return v2_0;
+    return true;
 }
 
-void rItemList::createIndexTable() {
-    u32 listNum = getListNum();
-    u32 maxId = 0;
-    for (u32 i = 0; i < listNum; ++i) {
-        rItemParam* pParam = &mpItemList[i];
-        if (pParam != nullptr) {
-            u32 itemId = pParam->getItemId();
-            if (maxId < itemId) {
-                maxId = itemId;
-            }
-        }
+MtObject* rItemList::rItemParamXml::MyDTI::newInstance() const {
+    return new (16u) rItemList::rItemParamXml;
+}
+
+void rItemList::rItemParamXml::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mItemId", &mItemId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNameId", &mNameId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStackMax", &mStackMax, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIconNo", &mIconNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIconColNo", &mIconColNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCategory", reinterpret_cast<s32*>(&mCategory), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaterialCategory", reinterpret_cast<s32*>(&mMaterialCategory), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPrice", &mPrice, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsSell", &mIsSell, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsBazaar", &mIsBazaar, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRank", &mRank, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGrade", &mGrade, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSortNo", &mSortNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNameSortNo", &mNameSortNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseType", reinterpret_cast<s32*>(&mUseType), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAttackStatus", &mAttackStatus, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsUnUseLobby", &mIsUnUseLobby, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWepCategory", reinterpret_cast<s32*>(&mWepCategory), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEquip", &mEquip, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPhysicalType", &mPhysicalType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mElementType", &mElementType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob01", &mIsJob01, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob02", &mIsJob02, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob03", &mIsJob03, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob04", &mIsJob04, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob05", &mIsJob05, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob06", &mIsJob06, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob07", &mIsJob07, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob08", &mIsJob08, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob09", &mIsJob09, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsJob10", &mIsJob10, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsUseLv", &mIsUseLv, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWeight", &mWeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsUseNpc", &mIsUseNpc, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEleSlot", &mEleSlot, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColorNo", &mColorNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSex", &mSex, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mModelTagId", &mModelTagId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mModelParts", &mModelParts, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAttack", &mAttack, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMagicAttack", &mMagicAttack, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPowerRev", &mPowerRev, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShieldStagger", &mShieldStagger, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShieldStamina", &mShieldStamina, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTShieldStorage", &mTShieldStorage, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mArrowNum", &mArrowNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm00", &mVsEm00, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm01", &mVsEm01, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm02", &mVsEm02, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm03", &mVsEm03, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm04", &mVsEm04, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm05", &mVsEm05, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm06", &mVsEm06, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm07", &mVsEm07, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm08", &mVsEm08, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm09", &mVsEm09, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0a", &mVsEm0a, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0b", &mVsEm0b, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0c", &mVsEm0c, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0d", &mVsEm0d, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0e", &mVsEm0e, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0f", &mVsEm0f, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPoisonSav", &mPoisonSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSlowSav", &mSlowSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOilSav", &mOilSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlindSav", &mBlindSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSleepSav", &mSleepSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWaterSav", &mWaterSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSealSav", &mSealSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSoftBodySav", &mSoftBodySav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStoneSav", &mStoneSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGoldSav", &mGoldSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpredSav", &mSpredSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFreezeSav", &mFreezeSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShockSav", &mShockSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCrossSav", &mCrossSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStanSav", &mStanSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallFireSav", &mFallFireSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallIceSav", &mFallIceSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallThunderSav", &mFallThunderSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallSaintSav", &mFallSaintSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallBlindSav", &mFallBlindSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallAttackSav", &mFallAttackSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallDefSav", &mFallDefSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallMagicSav", &mFallMagicSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallMagicDefSav", &mFallMagicDefSav, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mChance", &mChance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDefense", &mDefense, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMagicDefense", &mMagicDefense, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDurability", &mDurability, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpirit", &mSpirit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxHpRev", &mMaxHpRev, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxStRev", &mMaxStRev, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFireEleDef", &mFireEleDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIceEleDef", &mIceEleDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mThunderEleDef", &mThunderEleDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSaintEleDef", &mSaintEleDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDarkEleDef", &mDarkEleDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPoisonDef", &mPoisonDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSlowDef", &mSlowDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOilDef", &mOilDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlindDef", &mBlindDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSleepDef", &mSleepDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWaterDef", &mWaterDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSealDef", &mSealDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSoftBodyDef", &mSoftBodyDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStoneDef", &mStoneDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGoldDef", &mGoldDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpredDef", &mSpredDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFreezeDef", &mFreezeDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShockDef", &mShockDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCrossDef", &mCrossDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStanDef", &mStanDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCurseDef", &mCurseDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallFireDef", &mFallFireDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallIceDef", &mFallIceDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallThunderDef", &mFallThunderDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallSaintDef", &mFallSaintDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallBlindDef", &mFallBlindDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallAttackDef", &mFallAttackDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallDefenceDef", &mFallDefenceDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallMagicAttackDef", &mFallMagicAttackDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallMagicDefenceDef", &mFallMagicDefenceDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mErosionDef", &mErosionDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mItemSealDef", &mItemSealDef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEquipSubCategory", &mEquipSubCategory, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParamNum", &mParamNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mItemParamList", static_cast<MtObject*>(&mItemParamList), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEmNum", &mVsEmNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVsEmList", static_cast<MtObject*>(&mVsEmList), 0u, 0u);
+}
+
+MtUI* rItemList::rItemParamXml::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* rItemList::rParam::MyDTI::newInstance() const {
+    return new (16u) rParam(0, 0u, 0u, 0u);
+}
+
+void rItemList::rParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mKindType", &mKindType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParam1", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 10)), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParam2", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 12)), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParam3", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 14)), 0u, 0u);
+}
+
+MtUI* rItemList::rParam::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool rItemList::rParam::load(MtDataReader& in) {
+    mKindType = static_cast<s16>(in.readU16());
+    mParam.mParam1 = in.readU16();
+    mParam.mParam2 = in.readU16();
+    mParam.mParam3 = in.readU16();
+    return true;
+}
+
+bool rItemList::rParam::save(MtDataWriter& out) {
+    out.writeU16(static_cast<u16>(mKindType));
+    out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 10));
+    out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 12));
+    out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 14));
+    return true;
+}
+
+MtObject* rItemList::rVsEnemyParam::MyDTI::newInstance() const {
+    return new (16u) rItemList::rVsEnemyParam(rItemList::rVsEnemyParam::EM_PHYLOGENY_KIND_NONE, static_cast<u16>(0));
+}
+
+void rItemList::rVsEnemyParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mKindType", &mKindType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParam", &mParam, 0u, 0u);
+}
+
+MtUI* rItemList::rVsEnemyParam::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool rItemList::rVsEnemyParam::load(MtDataReader& in) {
+    nDDOIO::readData(in, mKindType);
+    nDDOIO::readData(in, mParam);
+    return true;
+}
+
+bool rItemList::rVsEnemyParam::save(MtDataWriter& out) {
+    u8 t0 = mKindType;
+    if (out.mSeekPt >= out.mBufsiz) {
+        out.flush();
     }
-    mMaxId = maxId;
-    mpIndexTbl = static_cast<u16*>(MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(u16) * (maxId + 1u), 16u));
-    memset(mpIndexTbl, 0xff, sizeof(u16) * (maxId + 1u));
-    for (u32 i = 0; i < listNum; ++i) {
-        rItemParam* pParam = &mpItemList[i];
-        if (pParam != nullptr) {
-            u32 index = pParam->getItemId();
-            mpIndexTbl[index] = static_cast<u16>(i);
-        }
-    }
+    out.mBuffer[out.mSeekPt] = t0;
+    out.mSeekPt = out.mSeekPt + 1u;
+    out.writeU16(mParam);
+    return true;
 }
 
-MtObject* rItemList::MyDTI::newInstance() const {
-    return new (16u) rItemList;
-}
-
-const MtDTI& rItemList::rItemParam::getDTI() const {
-    return rItemList::rItemParam::DTI;
+MtObject* rItemList::rItemParam::MyDTI::newInstance() const {
+    return new (16u) rItemList::rItemParam;
 }
 
 rItemList::rItemParam::~rItemParam() {
@@ -334,38 +645,48 @@ bool rItemList::rItemParam::load(MtDataReader& in, void* pWeaponListData, u32* p
 }
 
 bool rItemList::rItemParam::save(MtDataWriter& out) {
-    out.writeU32(mItemId);
-    out.writeU32(mNameId);
-    out.writeU32(mCategory2.mCategory);
-    out.writeU32(mPrice);
-    out.writeU32(mSortNo);
-    out.writeU32(mNameSortNo);
-    out.writeU32(mAttackStatus);
-    out.writeU32(mIsUseJob);
-    out.writeU16(mFlag);
-    out.writeU16(mIconNo);
-    out.writeU16(mIsUseLv);
-    out.writeU8(mCategory);
-    out.writeU8(mStackMax);
-    out.writeU8(mRank);
-    out.writeU8(mGrade);
-    out.writeU8(mIconColNo);
-    out.writeU32(mParamNum);
-    for (u32 i = 0; i < mParamNum; ++i) {
-        rParam* pParam = &mpItemParamList[i];
+    nDDOIO::writeData(out, mItemId);
+    nDDOIO::writeData(out, mNameId);
+    
+    nDDOIO::writeData(out, mCategory2.mCategory);
+    
+    nDDOIO::writeData(out, mPrice);
+    
+    nDDOIO::writeData(out, mSortNo);
+    nDDOIO::writeData(out, mNameSortNo);
+    nDDOIO::writeData(out, mAttackStatus);
+    nDDOIO::writeData(out, mIsUseJob);
+    
+    nDDOIO::writeData(out, mFlag);
+    nDDOIO::writeData(out, mIconNo);
+    nDDOIO::writeData(out, mIsUseLv);
+    
+    nDDOIO::writeData(out, mCategory);
+    nDDOIO::writeData(out, mStackMax);
+    nDDOIO::writeData(out, mRank);
+    nDDOIO::writeData(out, mGrade);
+    nDDOIO::writeData(out, mIconColNo);
+    
+    nDDOIO::writeData(out, mParamNum);
+    for (u32 i = 0; i < mParamNum; i++) {
+        rParam* pParam = mpItemParamList + i;
         pParam->save(out);
     }
-    out.writeU32(mVsEmNum);
-    for (u32 i = 0; i < mVsEmNum; ++i) {
-        rVsEnemyParam* pParam = &mpVsEmList[i];
+    
+    nDDOIO::writeData(out, mVsEmNum);
+    for (u32 i = 0; i < mVsEmNum; i++) {
+        rVsEnemyParam* pParam = mpVsEmList + i;
         pParam->save(out);
     }
+    
     if (mpWeaponParam != nullptr) {
         mpWeaponParam->save(out);
     }
+    
     if (mpProtectorParam != nullptr) {
         mpProtectorParam->save(out);
     }
+    
     return true;
 }
 
@@ -428,9 +749,20 @@ void rItemList::rItemParam::getItemInfo(MtString& retStr) const {
     }
 }
 
-__attribute__((weak)) u32 rItemList::rItemParam::getStackMax(nCharacterData::ITEM_BAG_TYPE bagType) const {
-    DDON_STUB("rItemList::rItemParam::getStackMax")
-    return {};
+u32 rItemList::rItemParam::getStackMax(nCharacterData::ITEM_BAG_TYPE bagType) const {
+    u32 stackMax = mStackMax;
+    switch (getItemCategory()) {
+    case CATEGORY_USE_ITEM:
+    case CATEGORY_MATERIAL_ITEM:
+    case CATEGORY_JOB_ITEM:
+        if (bagType != nCharacterData::ITEM_BAG_TYPE_PL) {
+            stackMax = 999;
+        }
+        break;
+    default:
+        break;
+    }
+    return stackMax;
 }
 
 bool rItemList::rItemParam::getUseJob(u32 jobType) const {
@@ -442,14 +774,6 @@ rItemList::USE_CATEGORY rItemList::rItemParam::getUseType() const {
         return mCategory2.mUseCategory;
     }
     return USE_CATEGORY_DUMMY;
-}
-
-u32 rItemList::rItemParam::getWepCategory() const {
-    if (mpWeaponParam != nullptr) {
-        return mpWeaponParam->mWepCategory;
-    } else {
-        return 15;
-    }
 }
 
 u32 rItemList::rItemParam::getEquipCategory() const {
@@ -610,30 +934,6 @@ u8 rItemList::rItemParam::getModelParts() const {
     }
 }
 
-u32 rItemList::rItemParam::getAttack() const {
-    if (mpWeaponParam != nullptr) {
-        return mpWeaponParam->mAttack;
-    } else {
-        if (mpProtectorParam != nullptr) {
-            return mpProtectorParam->mAttack;
-        } else {
-            return 0;
-        }
-    }
-}
-
-u32 rItemList::rItemParam::getMagicAttack() const {
-    if (mpWeaponParam != nullptr) {
-        return mpWeaponParam->mMagicAttack;
-    } else {
-        if (mpProtectorParam != nullptr) {
-            return mpProtectorParam->mMagicAttack;
-        } else {
-            return 0;
-        }
-    }
-}
-
 u32 rItemList::rItemParam::getPowerRev() const {
     if (mpWeaponParam != nullptr) {
         return mpWeaponParam->mPowerRev;
@@ -646,11 +946,15 @@ u32 rItemList::rItemParam::getPowerRev() const {
     }
 }
 
-u32 rItemList::rItemParam::getShieldStagger() const {
+u32 rItemList::rItemParam::getChanceNum() const {
     if (mpWeaponParam != nullptr) {
-        return mpWeaponParam->mShieldStagger;
+        return mpWeaponParam->mChance;
     } else {
-        return 0;
+        if (mpProtectorParam != nullptr) {
+            return mpProtectorParam->mChance;
+        } else {
+            return 0;
+        }
     }
 }
 
@@ -823,15 +1127,43 @@ void rItemList::rItemParam::getKindParamList(MtTypedArray<rItemList::rEquipParam
     }
 }
 
-u32 rItemList::rItemParam::getChanceNum() const {
+u32 rItemList::rItemParam::getAttack() const {
     if (mpWeaponParam != nullptr) {
-        return mpWeaponParam->mChance;
+        return mpWeaponParam->mAttack;
     } else {
         if (mpProtectorParam != nullptr) {
-            return mpProtectorParam->mChance;
+            return mpProtectorParam->mAttack;
         } else {
             return 0;
         }
+    }
+}
+
+u32 rItemList::rItemParam::getMagicAttack() const {
+    if (mpWeaponParam != nullptr) {
+        return mpWeaponParam->mMagicAttack;
+    } else {
+        if (mpProtectorParam != nullptr) {
+            return mpProtectorParam->mMagicAttack;
+        } else {
+            return 0;
+        }
+    }
+}
+
+u32 rItemList::rItemParam::getShieldStagger() const {
+    if (mpWeaponParam != nullptr) {
+        return mpWeaponParam->mShieldStagger;
+    } else {
+        return 0;
+    }
+}
+
+u32 rItemList::rItemParam::getWepCategory() const {
+    if (mpWeaponParam != nullptr) {
+        return mpWeaponParam->mWepCategory;
+    } else {
+        return 15;
     }
 }
 
@@ -852,595 +1184,272 @@ rItemList::rParam* rItemList::rItemParam::getItemParam(u32 no) {
 }
 
 rItemList::rParam* rItemList::rItemParam::getItemParam(rItemList::rParam::PARAM_KIND kind) {
-    // Approximate from the ELF
-    rParam* v0_3 = mpItemParamList;
-    rParam* v2_0;
-    if (v0_3 == nullptr) {
+    rParam* result_param = nullptr;
+    if (mpItemParamList != nullptr) {
+        for (u32 i = 0; i < mParamNum; i++) {
+            rParam* const param = &mpItemParamList[i];
+            if (param->getKindType() == kind) {
+                result_param = param;
+                break;
+            }
+        }
+    }
+    return result_param;
+}
+
+MtObject* rItemList::MyDTI::newInstance() const {
+    return new (16u) rItemList;
+}
+
+rItemList::~rItemList() {
+    releaseWork();
+    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpIndexTbl));
+    mpIndexTbl = nullptr;
+}
+
+void rItemList::releaseWork() {
+    u32 i = 0;
+    if (mArrayDataNum != 0) {
+        do {
+            mpItemList[i].~rItemParam();
+            i += 1u;
+        } while (i < mArrayDataNum);
+    }
+    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpItemList));
+    mpItemList = nullptr;
+    mArrayDataNum = 0;
+    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpParamList));
+    mpParamList = nullptr;
+    mArrayParamDataNum = 0;
+    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpVsParamList));
+    mpVsParamList = nullptr;
+    mArrayVsParamDataNum = 0;
+    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpWeaponParamList));
+    mpWeaponParamList = nullptr;
+    mArrayWeaponParamDataNum = 0;
+    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpProtectParamList));
+    mpProtectParamList = nullptr;
+    mArrayProtectParamDataNum = 0;
+    MtMemoryAllocator::getAllocator(rItemList::DTI)->memFree(static_cast<void*>(mpEquipParamS8List));
+    mpEquipParamS8List = nullptr;
+    mArrayEquipParamS8DataNum = 0;
+}
+
+bool rItemList::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    if (r.readU32() != 0x617069u) {
+        return false;
+    }
+    if (r.readU32() != DATA_VERSION) {
+        return false;
+    }
+    const u32 nArrayNum = r.readU32();
+    void* pListData = nullptr;
+    if (nArrayNum != 0) {
+        pListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rItemParam) * nArrayNum, 16u);
+    }
+    const u32 nArrayParamNum = r.readU32();
+    void* pParamListData = nullptr;
+    if (nArrayParamNum != 0) {
+        pParamListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rParam) * nArrayParamNum, 16u);
+    }
+    const u32 nArrayVsNum = r.readU32();
+    void* pVsListData = nullptr;
+    if (nArrayVsNum != 0) {
+        pVsListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rVsEnemyParam) * nArrayVsNum, 16u);
+    }
+    const u32 nArrayWeaponNum = r.readU32();
+    void* pWeaponListData = nullptr;
+    if (nArrayWeaponNum != 0) {
+        pWeaponListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rWeaponParam) * nArrayWeaponNum, 16u);
+    }
+    const u32 nArrayProtectNum = r.readU32();
+    void* pProtectorListData = nullptr;
+    if (nArrayProtectNum != 0) {
+        pProtectorListData = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rProtectorParam) * nArrayProtectNum, 16u);
+    }
+    const u32 nArrayKindParamNum = r.readU32();
+    void* pEquipParamS8List = nullptr;
+    if (nArrayKindParamNum != 0) {
+        pEquipParamS8List = MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(rEquipParamS8) * nArrayKindParamNum, 16u);
+    }
+    u32 weaponNowNum = 0;
+    u32 protectorNowNum = 0;
+    u32 vsParamNowNum = 0;
+    u32 kindParamNowNum = 0;
+    u32 paramNowNum = 0;
+    for (u32 i = 0; i < nArrayNum; ++i) {
+        rItemParam* pData = new (&static_cast<rItemParam*>(pListData)[i]) rItemParam();
+        pData->load(r, pWeaponListData, &weaponNowNum, pProtectorListData, &protectorNowNum, pVsListData, &vsParamNowNum, pParamListData, &paramNowNum, pEquipParamS8List, &kindParamNowNum);
+    }
+    mpItemList = static_cast<rItemParam*>(pListData);
+    mArrayDataNum = nArrayNum;
+    mpParamList = static_cast<rParam*>(pParamListData);
+    mArrayParamDataNum = nArrayParamNum;
+    mpVsParamList = static_cast<rVsEnemyParam*>(pVsListData);
+    mArrayVsParamDataNum = nArrayVsNum;
+    mpWeaponParamList = static_cast<rWeaponParam*>(pWeaponListData);
+    mArrayWeaponParamDataNum = nArrayWeaponNum;
+    mpProtectParamList = static_cast<rProtectorParam*>(pProtectorListData);
+    mArrayProtectParamDataNum = nArrayProtectNum;
+    mpEquipParamS8List = static_cast<rEquipParamS8*>(pEquipParamS8List);
+    mArrayEquipParamS8DataNum = nArrayKindParamNum;
+    return true;
+}
+
+bool rItemList::save(MtStream& out) {
+    MtDataWriter w(out, 4096u, 4096u);
+    w.MtDataWriter::writeU32(0x617069u);
+    w.MtDataWriter::writeU32(58u);
+    w.MtDataWriter::writeU32(mArrayDataNum);
+    w.MtDataWriter::writeU32(mArrayParamDataNum);
+    w.MtDataWriter::writeU32(mArrayVsParamDataNum);
+    w.MtDataWriter::writeU32(mArrayWeaponParamDataNum);
+    w.MtDataWriter::writeU32(mArrayProtectParamDataNum);
+    w.MtDataWriter::writeU32(mArrayEquipParamS8DataNum);
+    u32 i = 0;
+    if (mArrayDataNum != 0) {
+        do {
+            mpItemList[i].save(w);
+            i += 1u;
+        } while (i < mArrayDataNum);
+    }
+    return true;
+}
+
+void rItemList::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpItemList", reinterpret_cast<MtObject* *>(&mpItemList), 0u, 0u);
+}
+
+rItemList::rItemParam* rItemList::getItemList(u32 no) const {
+    if (mpIndexTbl != nullptr) {
+        if (mMaxId >= no) {
+            u16 t0 = mpIndexTbl[no];
+            if (t0 < getListNum()) {
+                return &mpItemList[t0];
+            } else {
+                return nullptr;
+            }
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
+}
+
+rItemList::rItemParam* rItemList::getItemListByIndex(u32 index) const {
+    if (index < getListNum()) {
+        return &mpItemList[index];
+    } else {
+        return nullptr;
+    }
+}
+
+rItemList::rItemParam* rItemList::getItemListByArcTagNo(u32 arcTagNo) const {
+    rItemParam* v2_0;
+    if (getListNum() == 0) {
         v2_0 = nullptr;
     } else {
-        u32 v0_4 = mParamNum;
-        if (v0_4 == 0) {
-            v2_0 = nullptr;
-        } else {
-            rParam* p0_0 = v0_3;
-            for (unsigned int i0_2 = 0;;) {
-                if (static_cast<unsigned int>(kind) != static_cast<unsigned int>(p0_0->mKindType)) {
-                    if ((i0_2 + 1u) < v0_4) {
-                        p0_0 += 1;
-                        i0_2 = i0_2 + 1u;
-                    } else {
+        for (unsigned int i0_2 = 0;;) {
+            if ((&mpItemList[i0_2]) != nullptr) {
+                if (mpItemList[i0_2].mpWeaponParam != nullptr) {
+                    if (mpItemList[i0_2].mpWeaponParam->mModelTagId == arcTagNo) {
+                        v2_0 = &mpItemList[i0_2];
                         break;
                     }
                 } else {
-                    v2_0 = &v0_3[i0_2];
-                    return v2_0;
+                    if (mpItemList[i0_2].mpProtectorParam != nullptr) {
+                        if (mpItemList[i0_2].mpProtectorParam->mModelTagId == arcTagNo) {
+                            v2_0 = &mpItemList[i0_2];
+                            break;
+                        }
+                    } else {
+                        if (arcTagNo == 0) {
+                            v2_0 = &mpItemList[i0_2];
+                            break;
+                        }
+                    }
                 }
             }
-            v2_0 = nullptr;
+            if ((i0_2 + 1u) < getListNum()) {
+                i0_2 += 1u;
+            } else {
+                v2_0 = nullptr;
+                break;
+            }
         }
     }
     return v2_0;
 }
 
-MtObject* rItemList::rItemParam::MyDTI::newInstance() const {
-    return new (16u) rItemList::rItemParam;
+void rItemList::createIndexTable() {
+    u32 listNum = getListNum();
+    u32 maxId = 0;
+    for (u32 i = 0; i < listNum; ++i) {
+        rItemParam* pParam = &mpItemList[i];
+        if (pParam != nullptr) {
+            u32 itemId = pParam->getItemId();
+            if (maxId < itemId) {
+                maxId = itemId;
+            }
+        }
+    }
+    mMaxId = maxId;
+    mpIndexTbl = static_cast<u16*>(MtMemoryAllocator::getAllocator(rItemList::DTI)->memAlloc(sizeof(u16) * (maxId + 1u), 16u));
+    memset(mpIndexTbl, 0xff, sizeof(u16) * (maxId + 1u));
+    for (u32 i = 0; i < listNum; ++i) {
+        rItemParam* pParam = &mpItemList[i];
+        if (pParam != nullptr) {
+            u32 index = pParam->getItemId();
+            mpIndexTbl[index] = static_cast<u16>(i);
+        }
+    }
 }
 
 const MtDTI& rItemList::rParam::getDTI() const {
     return rItemList::rParam::DTI;
 }
 
-void rItemList::rParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mKindType", &mKindType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParam1", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 10)), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParam2", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 12)), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParam3", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 14)), 0u, 0u);
-}
-
-MtUI* rItemList::rParam::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-bool rItemList::rParam::load(MtDataReader& in) {
-    mKindType = static_cast<s16>(in.readU16());
-    mParam.mParam1 = in.readU16();
-    mParam.mParam2 = in.readU16();
-    mParam.mParam3 = in.readU16();
-    return true;
-}
-
-bool rItemList::rParam::save(MtDataWriter& out) {
-    out.writeU16(static_cast<u16>(mKindType));
-    out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 10));
-    out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 12));
-    out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 14));
-    return true;
-}
-
-MtObject* rItemList::rParam::MyDTI::newInstance() const {
-    return new (16u) rParam(0, 0u, 0u, 0u);
-}
-
 const MtDTI& rItemList::rVsEnemyParam::getDTI() const {
     return rItemList::rVsEnemyParam::DTI;
-}
-
-void rItemList::rVsEnemyParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mKindType", &mKindType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParam", &mParam, 0u, 0u);
-}
-
-MtUI* rItemList::rVsEnemyParam::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-bool rItemList::rVsEnemyParam::load(MtDataReader& in) {
-    nDDOIO::readData(in, mKindType);
-    nDDOIO::readData(in, mParam);
-    return true;
-}
-
-bool rItemList::rVsEnemyParam::save(MtDataWriter& out) {
-    u8 t0 = mKindType;
-    if (out.mSeekPt >= out.mBufsiz) {
-        out.flush();
-    }
-    out.mBuffer[out.mSeekPt] = t0;
-    out.mSeekPt = out.mSeekPt + 1u;
-    out.writeU16(mParam);
-    return true;
-}
-
-MtObject* rItemList::rVsEnemyParam::MyDTI::newInstance() const {
-    return new (16u) rItemList::rVsEnemyParam(rItemList::rVsEnemyParam::EM_PHYLOGENY_KIND_NONE, static_cast<u16>(0));
-}
-
-const MtDTI& rItemList::rWeaponParam::getDTI() const {
-    return rItemList::rWeaponParam::DTI;
-}
-
-rItemList::rWeaponParam::~rWeaponParam() {
-    if (mpEquipParamS8List != nullptr) {
-        for (u8 i = 0; i < mEquipParamS8Num; ++i) {
-            mpEquipParamS8List[i].~rEquipParamS8();
-        }
-    }
-    mpEquipParamS8List = nullptr;
-    mEquipParamS8Num = 0;
-}
-
-void rItemList::rWeaponParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(this, "mModelTagId", &mModelTagId, 0, 0);
-    s << MtProperty(this, "mPowerRev", &mPowerRev, 0, 0);
-    s << MtProperty(this, "mChance", &mChance, 0, 0);
-    s << MtProperty(this, "mDefense", &mDefense, 0, 0);
-    s << MtProperty(this, "mMagicDefense", &mMagicDefense, 0, 0);
-    s << MtProperty(this, "mDurability", &mDurability, 0, 0);
-    s << MtProperty(this, "mAttack", &mAttack, 0, 0);
-    s << MtProperty(this, "mMagicAttack", &mMagicAttack, 0, 0);
-    s << MtProperty(this, "mWeight", &mWeight, 0, 0);
-    s << MtProperty(this, "mMaxHpRev", &mMaxHpRev, 0, 0);
-    s << MtProperty(this, "mMaxStRev", &mMaxStRev, 0, 0);
-    s << MtProperty(this, "mColorNo", &mColorNo, 0, 0);
-    s << MtProperty(this, "mSex", &mSex, 0, 0);
-    s << MtProperty(this, "mModelParts", &mModelParts, 0, 0);
-    s << MtProperty(this, "mEleSlot", &mEleSlot, 0, 0);
-    s << MtProperty(this, "mWepCategory", reinterpret_cast<s32*>(&mWepCategory), 0, 0);
-    s << MtProperty(this, "mShieldStagger", &mShieldStagger, 0, 0);
-    s << MtProperty(this, "mPhysicalType", &mPhysicalType, 0, 0);
-    s << MtProperty(this, "mElementType", &mElementType, 0, 0);
-    s << MtProperty(this, "mEquipParamS8Num", &mEquipParamS8Num, 0, 0);
-}
-
-MtUI* rItemList::rWeaponParam::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-bool rItemList::rWeaponParam::load(MtDataReader& in, rItemList::rEquipParamS8* pArray, u32* pUseNum) {
-    mModelTagId = in.readU32();
-    mPowerRev = in.readU32();
-    mChance = in.readU32();
-    mDefense = in.readU32();
-    mMagicDefense = in.readU32();
-    mDurability = in.readU32();
-    mWepCategory = in.readU8();
-    mAttack = in.readU32();
-    mMagicAttack = in.readU32();
-    mShieldStagger = in.readU32();
-    mWeight = in.readU16();
-    mMaxHpRev = in.readU16();
-    mMaxStRev = in.readU16();
-    mColorNo = in.readU8();
-    mSex = in.readU8();
-    mModelParts = in.readU8();
-    mEleSlot = in.readU8();
-    mPhysicalType = in.readU8();
-    mElementType = in.readU8();
-    mEquipParamS8Num = in.readU8();
-    *pUseNum = mEquipParamS8Num;
-    for (u32 i = 0; i < mEquipParamS8Num; ++i) {
-        rEquipParamS8* pData = new (&pArray[i]) rEquipParamS8();
-        pData->load(in);
-    }
-    return true;
-}
-
-bool rItemList::rWeaponParam::save(MtDataWriter& out) {
-    out.writeU32(mModelTagId);
-    out.writeU32(mPowerRev);
-    out.writeU32(mChance);
-    out.writeU32(mDefense);
-    out.writeU32(mMagicDefense);
-    out.writeU32(mDurability);
-    out.writeU8(mWepCategory);
-    out.writeU32(mAttack);
-    out.writeU32(mMagicAttack);
-    out.writeU32(mShieldStagger);
-    out.writeU16(mWeight);
-    out.writeU16(mMaxHpRev);
-    out.writeU16(mMaxStRev);
-    out.writeU8(mColorNo);
-    out.writeU8(mSex);
-    out.writeU8(mModelParts);
-    out.writeU8(mEleSlot);
-    out.writeU8(mPhysicalType);
-    out.writeU8(mElementType);
-    out.writeU8(mEquipParamS8Num);
-    for (u32 i = 0; i < mEquipParamS8Num; ++i) {
-        rEquipParamS8* pEquipParamS8 = &mpEquipParamS8List[i];
-        pEquipParamS8->save(out);
-    }
-    return true;
-}
-
-MtObject* rItemList::rWeaponParam::MyDTI::newInstance() const {
-    return new (16u) rItemList::rWeaponParam;
-}
-
-const MtDTI& rItemList::rEquipParamS8::getDTI() const {
-    return rItemList::rEquipParamS8::DTI;
-}
-
-void rItemList::rEquipParamS8::createProperty(MtPropertyList& s) {
-    s << MtProperty(this, "mKindType", &mKindType, 0, 0);
-    s << MtProperty(this, "mForm", &mForm, 0, 0);
-    s << MtProperty(this, "mValueS8", &mValue.mValueS8, 0, 0);
-    s << MtProperty(this, "mValueU8", &mValue.mValueU8, 0, 0);
-    s << MtProperty(this, "mValueS16", &mValue.mValueS16, 0, 0);
-    s << MtProperty(this, "mValueU16", &mValue.mValueU16, 0, 0);
-}
-
-MtUI* rItemList::rEquipParamS8::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-bool rItemList::rEquipParamS8::load(MtDataReader& in) {
-    mKindType = in.readU8();
-    mForm = in.readU8();
-    switch (mForm) {
-    case FORM_TYPE_S8:
-        mValue.mValueS8 = in.readS8();
-        break;
-    case FORM_TYPE_U8:
-        mValue.mValueU8 = in.readU8();
-        break;
-    case FORM_TYPE_S16:
-        mValue.mValueS16 = in.readS16();
-        break;
-    case FORM_TYPE_U16:
-        mValue.mValueU16 = in.readU16();
-        break;
-    }
-    return true;
-}
-
-bool rItemList::rEquipParamS8::save(MtDataWriter& out) {
-    out.writeU8(mKindType);
-    out.writeU8(mForm);
-    switch (mForm) {
-    case FORM_TYPE_S8:
-        out.writeS8(mValue.mValueS8);
-        break;
-    case FORM_TYPE_U8:
-        out.writeU8(mValue.mValueU8);
-        break;
-    case FORM_TYPE_S16:
-        out.writeS16(mValue.mValueS16);
-        break;
-    case FORM_TYPE_U16:
-        out.writeU16(mValue.mValueU16);
-        break;
-    }
-    return true;
-}
-
-MtObject* rItemList::rEquipParamS8::MyDTI::newInstance() const {
-    return new (16u) rItemList::rEquipParamS8;
-}
-
-const MtDTI& rItemList::rItemParamXml::getDTI() const {
-    return rItemList::rItemParamXml::DTI;
-}
-
-void rItemList::rItemParamXml::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mItemId", &mItemId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNameId", &mNameId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStackMax", &mStackMax, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIconNo", &mIconNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIconColNo", &mIconColNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCategory", reinterpret_cast<s32*>(&mCategory), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaterialCategory", reinterpret_cast<s32*>(&mMaterialCategory), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPrice", &mPrice, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsSell", &mIsSell, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsBazaar", &mIsBazaar, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRank", &mRank, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGrade", &mGrade, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSortNo", &mSortNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNameSortNo", &mNameSortNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUseType", reinterpret_cast<s32*>(&mUseType), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAttackStatus", &mAttackStatus, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsUnUseLobby", &mIsUnUseLobby, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWepCategory", reinterpret_cast<s32*>(&mWepCategory), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEquip", &mEquip, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPhysicalType", &mPhysicalType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mElementType", &mElementType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob01", &mIsJob01, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob02", &mIsJob02, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob03", &mIsJob03, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob04", &mIsJob04, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob05", &mIsJob05, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob06", &mIsJob06, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob07", &mIsJob07, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob08", &mIsJob08, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob09", &mIsJob09, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsJob10", &mIsJob10, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsUseLv", &mIsUseLv, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWeight", &mWeight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsUseNpc", &mIsUseNpc, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEleSlot", &mEleSlot, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mColorNo", &mColorNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSex", &mSex, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mModelTagId", &mModelTagId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mModelParts", &mModelParts, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAttack", &mAttack, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMagicAttack", &mMagicAttack, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPowerRev", &mPowerRev, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShieldStagger", &mShieldStagger, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShieldStamina", &mShieldStamina, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTShieldStorage", &mTShieldStorage, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mArrowNum", &mArrowNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm00", &mVsEm00, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm01", &mVsEm01, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm02", &mVsEm02, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm03", &mVsEm03, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm04", &mVsEm04, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm05", &mVsEm05, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm06", &mVsEm06, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm07", &mVsEm07, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm08", &mVsEm08, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm09", &mVsEm09, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0a", &mVsEm0a, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0b", &mVsEm0b, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0c", &mVsEm0c, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0d", &mVsEm0d, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0e", &mVsEm0e, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEm0f", &mVsEm0f, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPoisonSav", &mPoisonSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSlowSav", &mSlowSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOilSav", &mOilSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlindSav", &mBlindSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSleepSav", &mSleepSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWaterSav", &mWaterSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSealSav", &mSealSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSoftBodySav", &mSoftBodySav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStoneSav", &mStoneSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGoldSav", &mGoldSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpredSav", &mSpredSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFreezeSav", &mFreezeSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShockSav", &mShockSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCrossSav", &mCrossSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStanSav", &mStanSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallFireSav", &mFallFireSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallIceSav", &mFallIceSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallThunderSav", &mFallThunderSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallSaintSav", &mFallSaintSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallBlindSav", &mFallBlindSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallAttackSav", &mFallAttackSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallDefSav", &mFallDefSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallMagicSav", &mFallMagicSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallMagicDefSav", &mFallMagicDefSav, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mChance", &mChance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDefense", &mDefense, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMagicDefense", &mMagicDefense, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDurability", &mDurability, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpirit", &mSpirit, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxHpRev", &mMaxHpRev, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxStRev", &mMaxStRev, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFireEleDef", &mFireEleDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIceEleDef", &mIceEleDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mThunderEleDef", &mThunderEleDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSaintEleDef", &mSaintEleDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDarkEleDef", &mDarkEleDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPoisonDef", &mPoisonDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSlowDef", &mSlowDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOilDef", &mOilDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlindDef", &mBlindDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSleepDef", &mSleepDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWaterDef", &mWaterDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSealDef", &mSealDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSoftBodyDef", &mSoftBodyDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStoneDef", &mStoneDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGoldDef", &mGoldDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpredDef", &mSpredDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFreezeDef", &mFreezeDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShockDef", &mShockDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCrossDef", &mCrossDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStanDef", &mStanDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCurseDef", &mCurseDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallFireDef", &mFallFireDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallIceDef", &mFallIceDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallThunderDef", &mFallThunderDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallSaintDef", &mFallSaintDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallBlindDef", &mFallBlindDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallAttackDef", &mFallAttackDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallDefenceDef", &mFallDefenceDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallMagicAttackDef", &mFallMagicAttackDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallMagicDefenceDef", &mFallMagicDefenceDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mErosionDef", &mErosionDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mItemSealDef", &mItemSealDef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEquipSubCategory", &mEquipSubCategory, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParamNum", &mParamNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mItemParamList", static_cast<MtObject*>(&mItemParamList), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEmNum", &mVsEmNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVsEmList", static_cast<MtObject*>(&mVsEmList), 0u, 0u);
-}
-
-MtUI* rItemList::rItemParamXml::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* rItemList::rItemParamXml::MyDTI::newInstance() const {
-    return new (16u) rItemList::rItemParamXml;
-}
-
-const MtDTI& rItemList::rProtectorParam::getDTI() const {
-    return rItemList::rProtectorParam::DTI;
-}
-
-rItemList::rProtectorParam::~rProtectorParam() {
-    if (mpEquipParamS8List != nullptr) {
-        for (u8 i = 0; i < mEquipParamS8Num; ++i) {
-            mpEquipParamS8List[i].~rEquipParamS8();
-        }
-    }
-    mpEquipParamS8List = nullptr;
-    mEquipParamS8Num = 0;
-}
-
-void rItemList::rProtectorParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mModelTagId", &mModelTagId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPowerRev", &mPowerRev, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mChance", &mChance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDefense", &mDefense, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMagicDefense", &mMagicDefense, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDurability", &mDurability, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAttack", &mAttack, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMagicAttack", &mMagicAttack, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWeight", &mWeight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxHpRev", &mMaxHpRev, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxStRev", &mMaxStRev, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mColorNo", &mColorNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSex", &mSex, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mModelParts", &mModelParts, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEleSlot", &mEleSlot, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEquipParamS8Num", &mEquipParamS8Num, 0u, 0u);
-}
-
-MtUI* rItemList::rProtectorParam::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-bool rItemList::rProtectorParam::load(MtDataReader& in, rItemList::rEquipParamS8* pArray, u32* pUseNum) {
-    mModelTagId = in.readU32();
-    mPowerRev = in.readU32();
-    mChance = in.readU32();
-    mDefense = in.readU32();
-    mMagicDefense = in.readU32();
-    mDurability = in.readU32();
-    mAttack = in.readU32();
-    mMagicAttack = in.readU32();
-    mWeight = in.readU16();
-    mMaxHpRev = in.readU16();
-    mMaxStRev = in.readU16();
-    mColorNo = in.readU8();
-    mSex = in.readU8();
-    mModelParts = in.readU8();
-    mEleSlot = in.readU8();
-    mEquipParamS8Num = in.readU8();
-    *pUseNum = mEquipParamS8Num;
-    for (u32 i = 0; i < mEquipParamS8Num; ++i) {
-        rEquipParamS8* pData = new (&pArray[i]) rEquipParamS8();
-        pData->load(in);
-    }
-    return true;
-}
-
-bool rItemList::rProtectorParam::save(MtDataWriter& out) {
-    out.writeU32(mModelTagId);
-    out.writeU32(mPowerRev);
-    out.writeU32(mChance);
-    out.writeU32(mDefense);
-    out.writeU32(mMagicDefense);
-    out.writeU32(mDurability);
-    out.writeU32(mAttack);
-    out.writeU32(mMagicAttack);
-    out.writeU16(mWeight);
-    out.writeU16(mMaxHpRev);
-    out.writeU16(mMaxStRev);
-    u8 t1 = mColorNo;
-    if (out.mSeekPt >= out.mBufsiz) {
-        out.flush();
-    }
-    out.mBuffer[out.mSeekPt] = t1;
-    u32 t2 = out.mSeekPt;
-    out.mSeekPt = t2 + 1u;
-    u8 t3 = mSex;
-    if (out.mSeekPt >= out.mBufsiz) {
-        out.flush();
-        out.mBuffer[out.mSeekPt] = t3;
-    } else {
-        out.mBuffer[t2 + 1u] = t3;
-    }
-    u32 t4 = out.mSeekPt;
-    out.mSeekPt = t4 + 1u;
-    u8 t5 = mModelParts;
-    if (out.mSeekPt >= out.mBufsiz) {
-        out.flush();
-        out.mBuffer[out.mSeekPt] = t5;
-    } else {
-        out.mBuffer[t4 + 1u] = t5;
-    }
-    u32 t6 = out.mSeekPt;
-    out.mSeekPt = t6 + 1u;
-    u8 t7 = mEleSlot;
-    if (out.mSeekPt >= out.mBufsiz) {
-        out.flush();
-        out.mBuffer[out.mSeekPt] = t7;
-    } else {
-        out.mBuffer[t6 + 1u] = t7;
-    }
-    u32 t8 = out.mSeekPt;
-    out.mSeekPt = t8 + 1u;
-    u8 t9 = mEquipParamS8Num;
-    if (out.mSeekPt >= out.mBufsiz) {
-        out.flush();
-        out.mBuffer[out.mSeekPt] = t9;
-    } else {
-        out.mBuffer[t8 + 1u] = t9;
-    }
-    out.mSeekPt = out.mSeekPt + 1u;
-    if (mEquipParamS8Num != 0) {
-        for (unsigned int i0_3 = 0;;) {
-            mpEquipParamS8List[i0_3].save(out);
-            if ((i0_3 + 1u) < mEquipParamS8Num) {
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return true;
-}
-
-MtObject* rItemList::rProtectorParam::MyDTI::newInstance() const {
-    return new (16u) rItemList::rProtectorParam;
 }
 
 const MtDTI& rItemList::rEquipParamS32::getDTI() const {
     return rItemList::rEquipParamS32::DTI;
 }
 
-void rItemList::rEquipParamS32::createProperty(MtPropertyList& s) {
-    s << MtProperty(this, "mKindType", &mKindType, 0, 0);
-    s << MtProperty(this, "mForm", &mForm, 0, 0);
-    s << MtProperty(this, "mValueS32", &mValue.mValueS32, 0, 0);
-    s << MtProperty(this, "mValueU32", &mValue.mValueU32, 0, 0);
+const MtDTI& rItemList::rEquipParamS8::getDTI() const {
+    return rItemList::rEquipParamS8::DTI;
 }
 
-MtUI* rItemList::rEquipParamS32::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+const MtDTI& rItemList::rWeaponParam::getDTI() const {
+    return rItemList::rWeaponParam::DTI;
 }
 
-bool rItemList::rEquipParamS32::load(MtDataReader& in) {
-    nDDOIO::readData(in, mKindType);
-    nDDOIO::readData(in, mForm);
-    switch (mForm) {
-        case FORM_TYPE_S32:
-            nDDOIO::readData(in, mValue.mValueS32);
-            break;
-        case FORM_TYPE_U32:
-            nDDOIO::readData(in, mValue.mValueU32);
-            break;
-    }
-    return true;
+const MtDTI& rItemList::rProtectorParam::getDTI() const {
+    return rItemList::rProtectorParam::DTI;
 }
 
-bool rItemList::rEquipParamS32::save(MtDataWriter& out) {
-    out.writeU8(mKindType);
-    out.writeU8(mForm);
-    switch (mForm) {
-    case FORM_TYPE_S32:
-        out.writeS32(mValue.mValueS32);
-        break;
-    case FORM_TYPE_U32:
-        out.writeU32(mValue.mValueU32);
-        break;
-    }
-    return true;
+const MtDTI& rItemList::rItemParamXml::getDTI() const {
+    return rItemList::rItemParamXml::DTI;
 }
 
-MtObject* rItemList::rEquipParamS32::MyDTI::newInstance() const {
-    return new (16u) rItemList::rEquipParamS32;
+const MtDTI& rItemList::rItemParam::getDTI() const {
+    return rItemList::rItemParam::DTI;
+}
+
+const MtDTI& rItemList::getDTI() const {
+    return rItemList::DTI;
+}
+
+MT_CTSTR rItemList::getExt() const {
+    return "ipa";
+}
+
+u32 rItemList::getListNum() const {
+    return mArrayDataNum;
 }
 
 inline rItemList::rEquipParamS32::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1479,7 +1488,7 @@ inline rItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 rItemList::MyDTI rItemList::DTI("rItemList", &::cResource::DTI, 224ul, 0u, 0u);
 
-template MtTypedArray<rItemList::rParam>::~MtTypedArray();
-
 template MtTypedArray<rItemList::rVsEnemyParam>::~MtTypedArray();
+
+template MtTypedArray<rItemList::rParam>::~MtTypedArray();
 

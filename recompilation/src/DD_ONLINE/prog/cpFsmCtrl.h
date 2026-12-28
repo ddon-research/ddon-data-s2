@@ -166,19 +166,127 @@ inline void cpFsmCtrl::notifyEndSetEyeBall() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpEnemyThink.h"
 #include "../../XFramework/uCnsJointOffset.h"
+#include "uEnemy.h"
+
+inline const MtVector3& cpFsmCtrl::getAcceleration() const {
+    return mAcceleration;
+}
+
+inline const MtVector3& cpFsmCtrl::getVelocity() const {
+    return mVelocity;
+}
+
+inline bool cpFsmCtrl::isEnableNoFall() const {
+    return mEnableNoFall;
+}
+
+inline bool cpFsmCtrl::isEndEyeBallMove() const {
+    return mIsEndEyeBallMove;
+}
 
 inline bool cpFsmCtrl::isEndSetMotion() const {
     return this->mIsEndSetMotion;
+}
+
+inline bool cpFsmCtrl::isSetVelocity() const {
+    return mIsSetVelocity;
+}
+
+inline void cpFsmCtrl::notifyEndSetMotion() {
+    mIsEndSetMotion = true;
+    resetFingerMotion();
+}
+
+inline void cpFsmCtrl::notifySetMotion() {
+    mIsEndSetMotion = false;
+}
+
+inline void cpFsmCtrl::resetFingerMotion() {
+    mIsFingerMotion = false;
+    mFingerMotNo = 0;
+    mFingerHokan = 0.0f;
+    mFingerSpeed = 0.0f;
 }
 
 inline void cpFsmCtrl::setEnableNoFall(bool isEnable) {
     mEnableNoFall = isEnable;
 }
 
+inline void cpFsmCtrl::setEyeBallRotTarget(const MtVector3& rot) {
+    mEyeBallRotTarget = rot;
+}
+
+inline void cpFsmCtrl::setFingerHokan(f32 frame) {
+    mFingerHokan = frame;
+}
+
+inline void cpFsmCtrl::setFingerMotionNo(u32 motNo) {
+    mIsFingerMotion = true;
+    mFingerMotNo = motNo;
+}
+
+inline void cpFsmCtrl::setFingerSpeed(f32 speed) {
+    mFingerSpeed = speed;
+}
+
+inline void cpFsmCtrl::setIsHover(bool isHover) {
+    mIsHover = isHover;
+}
+
+inline void cpFsmCtrl::setVelocity(const MtVector3& velocity, const MtVector3& acceleration) {
+    
+    mIsSetVelocity = true;
+    mVelocity = velocity;
+    mAcceleration = acceleration;
+}
+
+inline void cpFsmCtrl::stopEnemyThink(uEnemy* pEnemy) const {
+    if (pEnemy == nullptr) {
+        return;
+    }
+    cpComponent* pRootCp = pEnemy->getRootComponent();
+    if (pRootCp == nullptr) {
+        return;
+    }
+    cpEnemyThink* pThink = static_cast<cpEnemyThink*>(pRootCp->find(cpEnemyThink::DTI, true, true));
+    if (pThink == nullptr) {
+        return;
+    }
+    pThink->setThinkStop(true);
+}
+
+inline void cpFsmCtrl::updateEyeBallRot() {
+    mCnsEyeBallCtrl.setRot(mEyeBallRotStart);
+    mEyeBallRotNow = mEyeBallRotStart;
+}
+
 inline cpFsmCtrl::_stCnsEyeBall::_stCnsEyeBall() {
     mL = nullptr;
     mR = nullptr;
+}
+
+inline bool cpFsmCtrl::_stCnsEyeBall::create() {
+    if (mL == nullptr) {
+        mL = new (16u) uCnsJointOffset;
+    }
+    if (mR == nullptr) {
+        mR = new (16u) uCnsJointOffset;
+    }
+    if (mL != nullptr && mR != nullptr) {
+        return true;
+    }
+    return false;
+}
+
+inline void cpFsmCtrl::_stCnsEyeBall::set(uModel* pModel, u32 jointL, u32 jointR, u32 pri) {
+    if (mL != nullptr && mL->getModel() != pModel && mL->getJoint() != jointL) {
+        mL->set(pModel, jointL, pri);
+    }
+    if (mR != nullptr && mR->getModel() != pModel && mR->getJoint() != jointR) {
+        mR->set(pModel, jointR, pri);
+    }
 }
 
 inline void cpFsmCtrl::_stCnsEyeBall::setRot(const MtVector3& rot) {

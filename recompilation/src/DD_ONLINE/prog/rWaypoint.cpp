@@ -18,12 +18,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rWaypoint::getDTI() const {
-    return rWaypoint::DTI;
-}
+inline rWaypoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rWaypoint::getExt() const {
-    return "wpt";
+rWaypoint::MyDTI rWaypoint::DTI("rWaypoint", &::cResource::DTI, 176ul, 0u, 0u);
+
+inline rWaypoint::cPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWaypoint::cPoint::MyDTI rWaypoint::cPoint::DTI("rWaypoint::cPoint", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rWaypoint::cRoute::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWaypoint::cRoute::MyDTI rWaypoint::cRoute::DTI("rWaypoint::cRoute", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* rWaypoint::MyDTI::newInstance() const {
+    return new (16u) rWaypoint;
 }
 
 rWaypoint::rWaypoint() {
@@ -128,16 +136,8 @@ bool rWaypoint::save(MtStream& out) {
         return true;
 }
 
-inline rWaypoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWaypoint::MyDTI rWaypoint::DTI("rWaypoint", &::cResource::DTI, 176ul, 0u, 0u);
-
-MtObject* rWaypoint::MyDTI::newInstance() const {
-    return new (16u) rWaypoint;
-}
-
-const MtDTI& rWaypoint::cPoint::getDTI() const {
-    return rWaypoint::cPoint::DTI;
+MtObject* rWaypoint::cPoint::MyDTI::newInstance() const {
+    return new (16u) rWaypoint::cPoint;
 }
 
 rWaypoint::cPoint::~cPoint() {
@@ -162,16 +162,8 @@ bool rWaypoint::cPoint::save(MtDataWriter& w) {
     return true;
 }
 
-inline rWaypoint::cPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWaypoint::cPoint::MyDTI rWaypoint::cPoint::DTI("rWaypoint::cPoint", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* rWaypoint::cPoint::MyDTI::newInstance() const {
-    return new (16u) rWaypoint::cPoint;
-}
-
-const MtDTI& rWaypoint::cRoute::getDTI() const {
-    return rWaypoint::cRoute::DTI;
+MtObject* rWaypoint::cRoute::MyDTI::newInstance() const {
+    return new (16u) rWaypoint::cRoute;
 }
 
 rWaypoint::cRoute::~cRoute() {
@@ -186,17 +178,25 @@ MtUI* rWaypoint::cRoute::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline rWaypoint::cRoute::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWaypoint::cRoute::MyDTI rWaypoint::cRoute::DTI("rWaypoint::cRoute", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* rWaypoint::cRoute::MyDTI::newInstance() const {
-    return new (16u) rWaypoint::cRoute;
+const MtDTI& rWaypoint::getDTI() const {
+    return rWaypoint::DTI;
 }
 
-template MtTypedArray<rWaypoint::cPoint>::~MtTypedArray();
+MT_CTSTR rWaypoint::getExt() const {
+    return "wpt";
+}
+
+const MtDTI& rWaypoint::cPoint::getDTI() const {
+    return rWaypoint::cPoint::DTI;
+}
+
+const MtDTI& rWaypoint::cRoute::getDTI() const {
+    return rWaypoint::cRoute::DTI;
+}
 
 template MtTypedArray<rWaypoint::cRoute>::~MtTypedArray();
+
+template MtTypedArray<rWaypoint::cPoint>::~MtTypedArray();
 
 template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<rWaypoint::cPoint>&);
 

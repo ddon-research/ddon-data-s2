@@ -225,6 +225,24 @@ inline void* aTitle::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rSoundStreamRequest.h"
+#include "../../XFramework/uScheduler.h"
+
+inline void aTitle::loadSoundResource() {
+    mprTitleBGM = static_cast<rSoundStreamRequest*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("bgm_system"), rArchiveListArray::convSearchId("RES_ID_BGM_SYSTEM_STQR"), 1, false));
+}
+
+inline void aTitle::rndBackSchuduler() {
+    uScheduler* p_schr = mpBackScheduler;
+    if (p_schr) {
+        u32 num = mBackSchedulerNum;
+        if (num) {
+            u32 cur = MtRandom::getInstance().randomU32() % num;
+            rScheduler* p_res = mBackSchedulerRes[cur].getResPtr();
+            p_schr->setData(p_res);
+            p_schr->setFrame(0);
+        }
+    }
+}
 
 inline void* aTitle::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::aTitle::DTI)->memAlloc(sz, align, ::aTitle::DTI.::MtDTI::getID());

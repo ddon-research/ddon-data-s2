@@ -22,8 +22,12 @@ inline void nHumanBow::cShootCtrlParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nHumanBow::cShootCtrlParam::DTI)->memFree(p_addr);
 }
 
-const MtDTI& nHumanBow::cBowActParam::getDTI() const {
-    return nHumanBow::cBowActParam::DTI;
+MtObject* nHumanBow::cShootCtrlParam::MyDTI::newInstance() const {
+    return new (16u) ::nHumanBow::cShootCtrlParam;
+}
+
+MtObject* nHumanBow::cBowActParam::MyDTI::newInstance() const {
+    return new (16u) ::nHumanBow::cBowActParam;
 }
 
 nHumanBow::cBowActParam::cBowActParam() {
@@ -385,12 +389,8 @@ void nHumanBow::cBowActParam::createPropertyEffect(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "seOption", &seOption, 0u, 0u);
 }
 
-MtObject* nHumanBow::cBowActParam::MyDTI::newInstance() const {
-    return new (16u) ::nHumanBow::cBowActParam;
-}
-
-const MtDTI& nHumanBow::cShootCtrlParam::getDTI() const {
-    return nHumanBow::cShootCtrlParam::DTI;
+const MtDTI& nHumanBow::cBowActParam::getDTI() const {
+    return nHumanBow::cBowActParam::DTI;
 }
 
 void nHumanBow::cShootCtrlParam::createProperty(MtPropertyList& s) {
@@ -413,8 +413,8 @@ void nHumanBow::cShootCtrlParam::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "recoilFrameY", &recoilFrameY, 0u, 0u);
 }
 
-MtObject* nHumanBow::cShootCtrlParam::MyDTI::newInstance() const {
-    return new (16u) ::nHumanBow::cShootCtrlParam;
+const MtDTI& nHumanBow::cShootCtrlParam::getDTI() const {
+    return nHumanBow::cShootCtrlParam::DTI;
 }
 
 inline nHumanBow::cShootCtrlParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

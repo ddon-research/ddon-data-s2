@@ -43,11 +43,6 @@ using TTabbedMenuHandler = iTTabbedMenuHandler* *;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static void BrowserMenu_HandleActionProc(TTabbedMenuHandler in_handler, slim_int in_action_id, slim_opaque in_user_data) __asm__("BrowserMenu_HandleActionProc");
-static __attribute__((used)) void BrowserMenu_HandleActionProc(TTabbedMenuHandler in_handler, slim_int in_action_id, slim_opaque in_user_data) {
-    DDON_STUB("BrowserMenu_HandleActionProc")
-    /* stub */
-}
-
 using iTTabbedMenuHandler = iTTabbedMenuHandler_;
 using TTabbedMenuHandler = iTTabbedMenuHandler* *;
 using slim_object = void*;
@@ -55,30 +50,15 @@ using TWnd = slim_object;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static void BrowserMenu_SetupItemProc(TTabbedMenuHandler in_handler, TWnd in_list, slim_int in_nth, slim_opaque in_user_data) __asm__("BrowserMenu_SetupItemProc");
-static __attribute__((used)) void BrowserMenu_SetupItemProc(TTabbedMenuHandler in_handler, TWnd in_list, slim_int in_nth, slim_opaque in_user_data) {
-    DDON_STUB("BrowserMenu_SetupItemProc")
-    /* stub */
-}
-
 using iTTabbedMenuHandler = iTTabbedMenuHandler_;
 using TTabbedMenuHandler = iTTabbedMenuHandler* *;
 using slim_opaque = slim_opaque_*;
 static void BrowserMenu_CloseDialogProc(TTabbedMenuHandler in_handler, slim_opaque in_user_data) __asm__("BrowserMenu_CloseDialogProc");
-static __attribute__((used)) void BrowserMenu_CloseDialogProc(TTabbedMenuHandler in_handler, slim_opaque in_user_data) {
-    DDON_STUB("BrowserMenu_CloseDialogProc")
-    /* stub */
-}
-
 using iTTabbedMenuHandler = iTTabbedMenuHandler_;
 using TTabbedMenuHandler = iTTabbedMenuHandler* *;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static void BrowserMenu_GetHelpStringRscIDProc(TTabbedMenuHandler in_handler, slim_int in_nth, slim_int in_idx, slim_opaque in_user_data, slim_int* inout_id) __asm__("BrowserMenu_GetHelpStringRscIDProc");
-static __attribute__((used)) void BrowserMenu_GetHelpStringRscIDProc(TTabbedMenuHandler in_handler, slim_int in_nth, slim_int in_idx, slim_opaque in_user_data, slim_int* inout_id) {
-    DDON_STUB("BrowserMenu_GetHelpStringRscIDProc")
-    /* stub */
-}
-
 __attribute__((weak)) TBrowserMenu BrowserMenu_New(TStandardBrowser in_browser) {
     DDON_STUB("BrowserMenu_New")
     return {};
@@ -111,6 +91,26 @@ __attribute__((weak)) void TBrowserMenu_EndDialog(TBrowserMenu self) {
 
 __attribute__((weak)) void TBrowserMenu_Update(TBrowserMenu self) {
     DDON_STUB("TBrowserMenu_Update")
+    /* stub */
+}
+
+static __attribute__((used)) void BrowserMenu_HandleActionProc(TTabbedMenuHandler in_handler, slim_int in_action_id, slim_opaque in_user_data) {
+    DDON_STUB("BrowserMenu_HandleActionProc")
+    /* stub */
+}
+
+static __attribute__((used)) void BrowserMenu_SetupItemProc(TTabbedMenuHandler in_handler, TWnd in_list, slim_int in_nth, slim_opaque in_user_data) {
+    DDON_STUB("BrowserMenu_SetupItemProc")
+    /* stub */
+}
+
+static __attribute__((used)) void BrowserMenu_CloseDialogProc(TTabbedMenuHandler in_handler, slim_opaque in_user_data) {
+    DDON_STUB("BrowserMenu_CloseDialogProc")
+    /* stub */
+}
+
+static __attribute__((used)) void BrowserMenu_GetHelpStringRscIDProc(TTabbedMenuHandler in_handler, slim_int in_nth, slim_int in_idx, slim_opaque in_user_data, slim_int* inout_id) {
+    DDON_STUB("BrowserMenu_GetHelpStringRscIDProc")
     /* stub */
 }
 

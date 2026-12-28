@@ -7,6 +7,7 @@
 #include "../MT/MtCollision.h"
 #include "../MT/MtGeomAABB.h"
 #include "../MT/MtGeomCapsule.h"
+#include "../MT/MtGeomOBB.h"
 #include "../MT/MtGeomSphere.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtMemory.h"
@@ -103,6 +104,92 @@ void cpChain::update() {
     }
 }
 
+void cpChain::getCollisionGeom() {
+    u32 size = mpCP->mColInfoNum * sizeof(MtGeomConvex*);
+    if (size != 0) {
+        mpGeomConvex = static_cast<MtGeomConvex**>(MtMemory::mpAllocatorType[1]->memAlloc(size, 16));
+        for (u32 col_no = 0; col_no < mpCP->mColInfoNum; col_no++) {
+            switch (mpCollisionWork[col_no].mShape) {
+            case nChain::ColInfo::SHAPE_SPHERE:
+                size = sizeof(MtGeomSphere);
+                break;
+            case nChain::ColInfo::SHAPE_CAPSULE:
+                size = sizeof(MtGeomCapsule);
+                break;
+            case nChain::ColInfo::SHAPE_AABB:
+                size = sizeof(MtGeomAABB);
+                break;
+            case nChain::ColInfo::SHAPE_OBB:
+                size = sizeof(MtGeomOBB);
+                break;
+            }
+            mpGeomConvex[col_no] = static_cast<MtGeomConvex*>(MtMemory::mpAllocatorType[1]->memAlloc(size, 16));
+            cDma::alignedGetClass(mpGeomConvex[col_no], mpCollisionWork[col_no].mpGeomConvex, size, cDma::TAG_02, "", 185);
+        }
+        cDma::wait(cDma::TAG_02, "", 188);
+    }
+}
+
+__attribute__((weak)) void cpChain::applyChainCollision() {
+    DDON_STUB("cpChain::applyChainCollision")
+    /* stub */
+}
+
+__attribute__((weak)) void cpChain::restrictAngle() {
+    DDON_STUB("cpChain::restrictAngle")
+    /* stub */
+}
+
+__attribute__((weak)) void cpChain::updateWorldMatrix() {
+    DDON_STUB("cpChain::updateWorldMatrix")
+    /* stub */
+}
+
+void cpChain::allUpdate() {
+    nChain::ChainInfo* chain_info = mpChainInfo;
+    nChain::JointInfo* jnt_info = reinterpret_cast<nChain::JointInfo*>(reinterpret_cast<u8*>(chain_info) + chain_info->joint_info_offset);
+    nChain::JointWork* jw = mpJointWork;
+    f32 delta = mpCP->mBaseDelta * chain_info->time_scaler;
+    for (u32 solve = 0; solve < mpCP->mSolve; solve++) {
+        updateCollision();
+        for (u32 itr = 0; itr < chain_info->joint_info_num; itr++) {
+            switch (mpChainInfo->chain_type) {
+                case 1:
+                    applySpringChainType();
+                    break;
+                case 2:
+                    applySpringShakeType();
+                    break;
+            }
+            applyChainCollision();
+            restrictAngle();
+            f32 solve_dt = delta / static_cast<f32>(chain_info->joint_info_num * mpCP->mSolve);
+            for (u32 jnt_no = 0; jnt_no < chain_info->joint_info_num; jnt_no++) {
+                if ((jnt_info[jnt_no].attr & nChain::JointInfo::JOINT_ATTR_CONSTRAINT) != 0) {
+                    continue;
+                }
+                if (jnt_info[jnt_no].mass > 0.0f) {
+                    jw[jnt_no].mSpeed += jw[jnt_no].mForce * (solve_dt * (1.0f / jnt_info[jnt_no].mass));
+                } else {
+                    jw[jnt_no].mSpeed += jw[jnt_no].mForce * solve_dt;
+                }
+                jw[jnt_no].mPos += jw[jnt_no].mSpeed * solve_dt;
+            }
+        }
+    }
+    for (u32 jnt_no = 0; jnt_no < chain_info->joint_info_num; jnt_no++) {
+        jw[jnt_no].mSpeed *= (1.0f - jnt_info[jnt_no].air_regist * delta);
+        f32 spd_dump = mpCP->mSpeedDump * chain_info->dump_scaler;
+        if (mpCP->mRandomDumpingFlag) {
+            f32 dump = (spd_dump * static_cast<f32>(MtRandom::getInstance().nrand() & 0xffff)) * (-1.0f / 65536.0f);
+            jw[jnt_no].mSpeed *= (1.0f + dump * delta);
+        } else {
+            jw[jnt_no].mSpeed *= (1.0f - spd_dump * delta);
+        }
+    }
+    updateWorldMatrix();
+}
+
 void cpChain::finalize() {
     switch (mPhase) {
     case 1:
@@ -130,8 +217,8 @@ void cpChain::finalize() {
     }
 }
 
-__attribute__((weak)) void cpChain::allUpdate() {
-    DDON_STUB("cpChain::allUpdate")
+__attribute__((weak)) void cpChain::updateCollision() {
+    DDON_STUB("cpChain::updateCollision")
     /* stub */
 }
 
@@ -226,30 +313,5 @@ void cpChain::applySpringShakeType() {
         force += base_force + gravity;
         jw[jnt_no].mForce = force + jw[jnt_no].mExForce;
     }
-}
-
-__attribute__((weak)) void cpChain::restrictAngle() {
-    DDON_STUB("cpChain::restrictAngle")
-    /* stub */
-}
-
-__attribute__((weak)) void cpChain::updateCollision() {
-    DDON_STUB("cpChain::updateCollision")
-    /* stub */
-}
-
-__attribute__((weak)) void cpChain::applyChainCollision() {
-    DDON_STUB("cpChain::applyChainCollision")
-    /* stub */
-}
-
-__attribute__((weak)) void cpChain::updateWorldMatrix() {
-    DDON_STUB("cpChain::updateWorldMatrix")
-    /* stub */
-}
-
-__attribute__((weak)) void cpChain::getCollisionGeom() {
-    DDON_STUB("cpChain::getCollisionGeom")
-    /* stub */
 }
 

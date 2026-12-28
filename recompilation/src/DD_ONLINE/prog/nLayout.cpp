@@ -67,9 +67,21 @@ u32 nLayout::createUniqueIDQuestProcess(u32 q_no, u32 blockNo, s32 stageNo, u8 p
     return (((((blockNo & 63u) * 0x100000u) + ((q_no * 4096u) & 0xFF000u)) | static_cast<int>(static_cast<unsigned int>(processNo) * 0x4000000)) | (static_cast<s32>(static_cast<unsigned int>(static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(stageNo)) * 8) & 0xFF8)) | 0x80000007u;
 }
 
-__attribute__((weak)) u32 nLayout::createUniqueIDQuestSet(u32 QuestNo, s32 StageNo, u32 LayoutGroup, u32 LayoutId) {
-    DDON_STUB("nLayout::createUniqueIDQuestSet")
-    return {};
+u32 nLayout::createUniqueIDQuestSet(u32 QuestNo, s32 StageNo, u32 LayoutGroup, u32 LayoutId) {
+    struct Source {
+        static u32 createUniqueIDQuestSetSeq(u32 QuestSeq, s32 StageNo, u32 LayoutGroup, u32 LayoutId) {
+            const s32 stageId = static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(StageNo);
+            stUniqueID uniqueid(0);
+            uniqueid.mQstKind = U_QUEST;
+            uniqueid.mQstStageId = stageId;
+            uniqueid.mQstSeq = QuestSeq;
+            uniqueid.mQstLayoutGroup = LayoutGroup;
+            uniqueid.mQstLayoutId = LayoutId;
+            uniqueid.mQstRsrv = 1;
+            return uniqueid.mUniqueId;
+        }
+    };
+    return Source::createUniqueIDQuestSetSeq(sQuestManagerExt::getInstance()->getQuestSeq(nQuest::QUEST_ID(QuestNo)), StageNo, LayoutGroup, LayoutId);
 }
 
 u32 nLayout::createUniqueIDQuestSetSeq(u32 QuestSeq, s32 StageNo, u32 LayoutGroup, u32 LayoutId) {

@@ -90,6 +90,21 @@ inline cBitCtrl* cpPartsCtrl::getBitCtrl() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rPartsCtrlTable.h"
+
+inline cPartsCtrlTable* cpPartsCtrl::findPartsDataFromKey(s32 key) const {
+    if (mpPartsCrtlTableRes == nullptr) {
+        return nullptr;
+    }
+    u32 num = mpPartsCrtlTableRes->getDataNum();
+    for (u32 i = 0; i < num; i++) {
+        cPartsCtrlTable* pTable = mpPartsCrtlTableRes->getData(i);
+        if (pTable != nullptr && pTable->mPartsKeyNo == key) {
+            return pTable;
+        }
+    }
+    return nullptr;
+}
 
 inline MtAllocator* cpPartsCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpPartsCtrl::DTI);

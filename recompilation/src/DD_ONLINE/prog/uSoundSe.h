@@ -140,6 +140,47 @@ inline void* uSoundSe::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uSoundSe::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uSoundSe::DTI);
+}
+
+inline u32 uSoundSe::getThisID() {
+    u32 thisID = -1;
+    if (mIsUseThisID) {
+        thisID = mThisID;
+    }
+    return thisID;
+}
+
+inline void* uSoundSe::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uSoundSe::DTI.::MtDTI::getID());
+}
+
+inline void uSoundSe::setThisID(u32 id) {
+    mThisID = id;
+}
+
+inline uSoundSe::uSoundSe() {
+    mpTgtModel = nullptr;
+    mpSe = nullptr;
+    mSeId = 0;
+    mSePos = MtVector3::Zero;
+    mSeVolume = 0.0f;
+    mSeCallMode = USE_MODE_NORMAL;
+    mSeState = SE_STATE_NONE;
+    mJointId = 0;
+    mSePitch = 0.0f;
+    mSeCallFlag = false;
+    mOldSeCallFlag = false;
+    mConditionalNo = -1;
+    mConditionalFlag = false;
+    mIsUseThisID = true;
+    setThisID(static_cast<u32>(reinterpret_cast<uintptr_t>(this)));
+    mEndReqMode = END_REQ_CHECK_ALREADY_PLAY;
+    mpEndRequest = nullptr;
+    mEndRequestId = 0;
+}
+
 inline void uSoundSe::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uSoundSe::DTI)->memFree(p_addr);
 }

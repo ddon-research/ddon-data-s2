@@ -251,6 +251,7 @@ inline void* uGUIPhotoUpload::cCate::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
 #include "sScreenShot.h"
 
 inline void uGUIPhotoUpload::preUpload() {
@@ -273,6 +274,37 @@ inline void uGUIPhotoUpload::preUpload() {
 
 inline void uGUIPhotoUpload::setupInput() {
     mReference.mComment.wakeupKeyboard();
+}
+
+inline void uGUIPhotoUpload::updateGetAuthAddrWait() {
+    if (sScreenShot::getInstance()->isAuthAddrReqSucces()) {
+        setProc(PR_UPLOAD_PRE_WAIT);
+    }
+}
+
+inline void uGUIPhotoUpload::updateGetCategoryWait() {
+    switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_SCREEN_SHOT_CATEGORY)) {
+    case sNetworkExt::NET_STAT_ERROR:
+        setNextFunc(&uGUIPhotoUpload::updateExit);
+        break;
+    case sNetworkExt::NET_STAT_SUCCESS: {
+        const bool isSetupCategory = setupCategory();
+        if (isSetupCategory) {
+            setProc(PR_INIT);
+        } else {
+            setNextFunc(&uGUIPhotoUpload::updateExit);
+        }
+        break;
+    }
+    default:
+        break;
+    }
+}
+
+inline void uGUIPhotoUpload::updatePulldown() {
+    if (mReference.mPulldown.getState() == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
+        setProc(PR_EDIT);
+    }
 }
 
 inline uGUIPhotoUpload::cCate::cCate(u32 in) : id(in) {

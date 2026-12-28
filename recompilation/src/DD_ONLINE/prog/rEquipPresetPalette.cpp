@@ -14,24 +14,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEquipPresetPalette::getDTI() const {
-    return cEquipPresetPalette::DTI;
-}
-
-bool cEquipPresetPalette::isActive(nCharacterEdit::EQUIP_PRESET_OPOTION option) const {
-    return (option & mPresetOption) != 0;
-}
-
 inline cEquipPresetPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEquipPresetPalette::MyDTI cEquipPresetPalette::DTI("cEquipPresetPalette", &::cCharacterEditPaletteBase::DTI, 32ul, 0u, 0u);
+
+inline rEquipPresetPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEquipPresetPalette::MyDTI rEquipPresetPalette::DTI("rEquipPresetPalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEquipPresetPalette::MyDTI::newInstance() const {
     return new (16u) cEquipPresetPalette;
 }
 
-const MtDTI& rEquipPresetPalette::getDTI() const {
-    return rEquipPresetPalette::DTI;
+MtObject* rEquipPresetPalette::MyDTI::newInstance() const {
+    return new (16u) rEquipPresetPalette;
+}
+
+bool cEquipPresetPalette::isActive(nCharacterEdit::EQUIP_PRESET_OPOTION option) const {
+    return (option & mPresetOption) != 0;
 }
 
 bool rEquipPresetPalette::loadData(MtDataReader& r, cEquipPresetPalette* pData) {
@@ -42,6 +42,10 @@ bool rEquipPresetPalette::loadData(MtDataReader& r, cEquipPresetPalette* pData) 
     return true;
 }
 
+const MtDTI& rEquipPresetPalette::getDTI() const {
+    return rEquipPresetPalette::DTI;
+}
+
 MT_CTSTR rEquipPresetPalette::getExt() const {
     return "epp";
 }
@@ -50,12 +54,8 @@ u32 rEquipPresetPalette::getDataVersion() const {
     return 34;
 }
 
-inline rEquipPresetPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEquipPresetPalette::MyDTI rEquipPresetPalette::DTI("rEquipPresetPalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEquipPresetPalette::MyDTI::newInstance() const {
-    return new (16u) rEquipPresetPalette;
+const MtDTI& cEquipPresetPalette::getDTI() const {
+    return cEquipPresetPalette::DTI;
 }
 
 template cEquipPresetPalette* rTbl2<cEquipPresetPalette>::getData(unsigned int);

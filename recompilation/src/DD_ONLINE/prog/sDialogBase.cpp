@@ -33,8 +33,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sDialogBase::getDTI() const {
-    return sDialogBase::DTI;
+inline sDialogBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sDialogBase::MyDTI sDialogBase::DTI("sDialogBase", &::cSystem::DTI, 2960ul, 0u, 0u);
+
+sDialogBase* sDialogBase::mpInstance;
+
+alignas(4) unsigned char sDialogBase_convReturnMsgNoTbl_bytes[56] __asm__("_ZN11sDialogBase18convReturnMsgNoTblE") = {0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+
+MtObject* sDialogBase::MyDTI::newInstance() const {
+    return new (16u) sDialogBase;
 }
 
 void* sDialogBase::operator new(size_t sz, u32 align) {
@@ -53,11 +61,6 @@ sDialogBase::sDialogBase() {
 sDialogBase::~sDialogBase() {
 }
 
-__attribute__((weak)) void sDialogBase::move() {
-    DDON_STUB("sDialogBase::move")
-    /* stub */
-}
-
 void sDialogBase::createProperty(MtPropertyList& s) {
     this->cSystem::createProperty(s);
 }
@@ -66,13 +69,118 @@ MtUI* sDialogBase::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
+bool sDialogBase::isActiveInfo(const nDialog::stInfo& info) {
+    return (info.state != nDialog::STATE_NONE) && (info.state != nDialog::STATE_END);
+}
+
+nDialog::stInfo* sDialogBase::pullInfo() {
+    lock();
+    for (s32 i = 0; i < 8; i++) {
+        nDialog::stInfo* pInfo = &mInfo[i];
+        if (pInfo->state == nDialog::STATE_NONE) {
+            pInfo->state = nDialog::STATE_WAIT;
+            unlock();
+            return pInfo;
+        }
+    }
+    for (s32 i = 7; i >= 0; i--) {
+        if (mInfoOrderTbl[i] >= 0) {
+            nDialog::stInfo* pInfo = &mInfo[mInfoOrderTbl[i]];
+            if (pInfo->state == nDialog::STATE_END) {
+                clearStInfo(*pInfo);
+                pInfo->state = nDialog::STATE_WAIT;
+                unlock();
+                return pInfo;
+            }
+        }
+    }
+    unlock();
+    return nullptr;
+}
+
+void sDialogBase::setOrderInfo(nDialog::stInfo& info) {
+    lock();
+    for (s32 i = 0; i < 8; ++i) {
+        if (mInfoOrderTbl[i] < 0) {
+            mInfoOrderTbl[i] = info.id;
+            break;
+        }
+        nDialog::stInfo* pInfo = &mInfo[mInfoOrderTbl[i]];
+        if (pInfo->prio < info.prio) {
+            if (!isActiveInfo(*pInfo)) {
+                if (pInfo->prio == nDialog::DLOG_PRIO_LOW) {
+                    if (pInfo->function == nDialog::FUNC_REQ) {
+                        setFunction(*pInfo, nDialog::FUNC_END);
+                    }
+                } else {
+                    insertOrder(i, info.id);
+                    break;
+                }
+            }
+        }
+    }
+    unlock();
+}
+
+nDialog::stInfo* sDialogBase::getInfo(u32 handle) {
+    s32 i = 0;
+    nDialog::stInfo* p2 = &mInfo[0];
+    do {
+        if (p2->state != nDialog::STATE_NONE) {
+            if (p2->handle == handle) {
+                return p2;
+            }
+        }
+        i += 1;
+        p2 += static_cast<int>(1);
+    } while ((i + 0) <= 7);
+    return nullptr;
+}
+
 bool sDialogBase::isDialogExecute() {
     return (mInfoOrderTbl[0] > -1) && ((mInfo[mInfoOrderTbl[0]].state != nDialog::STATE_NONE) && (mInfo[mInfoOrderTbl[0]].state != nDialog::STATE_END));
 }
 
-__attribute__((weak)) u32 sDialogBase::request(nDialog::MSG_NO msgNo, nDialog::DLOG_TYPE type, nDialog::DLOG_ATTR attr, nDialog::DLOG_PRIO prio, const MtNetError* pNetError, void(*pFuncYes)(), void(*pFuncNo)(), void(*pFuncOk)(), void(*pFuncSel0)(), void(*pFuncSel1)(), void(*pFuncSel2)()) {
-    DDON_STUB("sDialogBase::request")
-    return {};
+__attribute__((weak)) void sDialogBase::move() {
+    DDON_STUB("sDialogBase::move")
+    /* stub */
+}
+
+u32 sDialogBase::request(nDialog::MSG_NO msgNo, nDialog::DLOG_TYPE type, nDialog::DLOG_ATTR attr, nDialog::DLOG_PRIO prio, const MtNetError* pNetError, void(*pFuncYes)(), void(*pFuncNo)(), void(*pFuncOk)(), void(*pFuncSel0)(), void(*pFuncSel1)(), void(*pFuncSel2)()) {
+    lock();
+    if (mHandleNo == 0xffffffff) {
+        mHandleNo = 0;
+    }
+    u32 handle = mHandleNo++;
+    nDialog::stInfo* pInfo = pullInfo();
+    if (pInfo == nullptr) {
+        unlock();
+        return 0xffffffff;
+    }
+    setResult(*pInfo, nDialog::RLT_NONE);
+    setFunction(*pInfo, nDialog::FUNC_REQ);
+    pInfo->handle = handle;
+    pInfo->type = type;
+    pInfo->attr = attr;
+    pInfo->prio = prio;
+    pInfo->state = nDialog::STATE_INIT;
+    pInfo->msgNo = msgNo;
+    if (pNetError != nullptr) {
+        pInfo->netError = *pNetError;
+    } else {
+        pInfo->netError.mCause = 0;
+        pInfo->netError.mNative = 0;
+        pInfo->netError.mNo = 0;
+    }
+    pInfo->pFuncYes = pFuncYes;
+    pInfo->pFuncNo = pFuncNo;
+    pInfo->pFuncOk = pFuncOk;
+    pInfo->pFuncSel0 = pFuncSel0;
+    pInfo->pFuncSel1 = pFuncSel1;
+    pInfo->pFuncSel2 = pFuncSel2;
+    setOrderInfo(*pInfo);
+    unlock();
+    return pInfo->handle;
 }
 
 void sDialogBase::setFreeMessage(u32 handle, MT_CTSTR str) {
@@ -97,50 +205,6 @@ void sDialogBase::closeDialog(u32 handle) {
             }
         }
     }
-}
-
-__attribute__((weak)) void sDialogBase::callbackNativeMsgDialog(s32 buttonType, void* data) {
-    DDON_STUB("sDialogBase::callbackNativeMsgDialog")
-    /* stub */
-}
-
-__attribute__((weak)) s32 sDialogBase::reqNativeMsgDialog(nDialog::MSG_NO msgNo) {
-    DDON_STUB("sDialogBase::reqNativeMsgDialog")
-    return {};
-}
-
-__attribute__((weak)) void sDialogBase::callbackCommonDialog(s32 result) {
-    DDON_STUB("sDialogBase::callbackCommonDialog")
-    /* stub */
-}
-
-nDialog::stInfo* sDialogBase::getInfo(u32 handle) {
-    s32 i = 0;
-    nDialog::stInfo* p2 = &mInfo[0];
-    do {
-        if (p2->state != nDialog::STATE_NONE) {
-            if (p2->handle == handle) {
-                return p2;
-            }
-        }
-        i += 1;
-        p2 += static_cast<int>(1);
-    } while ((i + 0) <= 7);
-    return nullptr;
-}
-
-bool sDialogBase::isActiveInfo(const nDialog::stInfo& info) {
-    return (info.state != nDialog::STATE_NONE) && (info.state != nDialog::STATE_END);
-}
-
-__attribute__((weak)) nDialog::stInfo* sDialogBase::pullInfo() {
-    DDON_STUB("sDialogBase::pullInfo")
-    return nullptr;
-}
-
-__attribute__((weak)) void sDialogBase::setOrderInfo(nDialog::stInfo& info) {
-    DDON_STUB("sDialogBase::setOrderInfo")
-    /* stub */
 }
 
 void sDialogBase::callbackReturnTitle() {
@@ -177,6 +241,38 @@ void sDialogBase::callbackOffline() {
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getListener(1)->onDrop(&error);
 }
 
+void sDialogBase::callbackNativeMsgDialog(s32 buttonType, void* data) {
+    if (sMain::getInstance() == nullptr || sMain::getInstance()->mExit) {
+        return;
+    }
+    if (sGame::getInstance() == nullptr) {
+        return;
+    }
+    if (sGame::getInstance()->isPlayerEditNow()) {
+        callbackOffline();
+    } else {
+        callbackReturnLauncher();
+    }
+}
+
+void sDialogBase::callbackCommonDialog(s32 result) {
+    callbackNativeMsgDialog(result, nullptr);
+}
+
+s32 sDialogBase::reqNativeMsgDialog(nDialog::MSG_NO msgNo) {
+    if (msgNo >= nDialog::MSG_NO_MAX) {
+        return -1;
+    }
+    s32 ret = 0;
+    if (sGame::getInstance()->isPlayerEditNow()) {
+        msgNo = static_cast<nDialog::MSG_NO>(convReturnMsgNo(msgNo));
+    }
+    if (!sCommonDialog::getInstance()->createUserMsgDialog(getMsg(msgNo), sCommonDialog::BUTTON_TYPE_OK, this, static_cast<sCommonDialog::MSG_DIALOG_CALLBACK>(&sDialogBase::callbackCommonDialog), 0)) {
+        ret = -1;
+    }
+    return ret;
+}
+
 s32 sDialogBase::convReturnMsgNo(s32 msgNo) {
     u32 i = 0;
     do {
@@ -192,15 +288,7 @@ s32 sDialogBase::convReturnMsgNo(s32 msgNo) {
     return msgNo;
 }
 
-inline sDialogBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sDialogBase::MyDTI sDialogBase::DTI("sDialogBase", &::cSystem::DTI, 2960ul, 0u, 0u);
-
-sDialogBase* sDialogBase::mpInstance;
-
-alignas(4) unsigned char sDialogBase_convReturnMsgNoTbl_bytes[56] __asm__("_ZN11sDialogBase18convReturnMsgNoTblE") = {0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
-
-MtObject* sDialogBase::MyDTI::newInstance() const {
-    return new (16u) sDialogBase;
+const MtDTI& sDialogBase::getDTI() const {
+    return sDialogBase::DTI;
 }
 

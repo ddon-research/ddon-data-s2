@@ -1262,13 +1262,38 @@ inline uGUIGPShop::cScrollCOGItemList::cScrollCOGItemList() : uGUIBase::cScrollL
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
+#include "cNetGameServer.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
+#include "sSoundManager.h"
 
 inline void uGUIGPShop::clearAllShopMenuRequest() {
     for (u32 idx = 0; idx < 8; idx++) {
         mIsShopMenuRequest[idx] = false;
     }
+}
+
+inline u32 uGUIGPShop::getCAPChargeState() {
+    if (mIsNGCAPCharge) {
+        return CAPCHARGE_ST_NOCHARGE;
+    }
+    if (sSoundManager::getInstance()->getBattleState() == sBattleState::SYS_STATE_BATTLE) {
+        return CAPCHARGE_ST_BATTLE;
+    }
+    return CAPCHARGE_ST_NORMAL;
+}
+
+inline s32 uGUIGPShop::getChargeCursorInstNo() {
+    if (mShopControl.getCurrentPos(MGR_ID_GP) == GP_LIST_CAP) {
+        return -1;
+    }
+    s32 itemno = mShopControl.getCurrentPos(MGR_ID_GP_ITEM);
+    for (s32 idx = 0; idx < CHARGE_ITEM_MAX; idx++) {
+        if (mChargeItem[idx].mIndex == itemno) {
+            return idx;
+        }
+    }
+    return -1;
 }
 
 inline const CDataGPShopDisplayLineup* uGUIGPShop::getItemInfo() {
@@ -1288,11 +1313,58 @@ inline s32 uGUIGPShop::getNoUseListInstNo() {
     return -1;
 }
 
+inline s32 uGUIGPShop::getShopCursorInstNo() {
+    s32 itemno = mShopControl.getCurrentPos(4);
+    for (s32 idx = 0; idx < 9; idx++) {
+        if (mShopItem[idx].mIndex == itemno) {
+            return idx;
+        }
+    }
+    return -1;
+}
+
+inline MT_CTSTR uGUIGPShop::getShopMenuName(u32 ArrayId) {
+    nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES* pmenu = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGPShopMenuListPacket();
+    if (ArrayId >= pmenu->m_Items.length()) {
+        return "";
+    }
+    return pmenu->m_Items[ArrayId]->m_wstrName.ptr();
+}
+
+inline s32 uGUIGPShop::getUsedListInstNo() {
+    if (mStatusControl.getCurrentPos(MGR_ID_USED) <= 0) {
+        return -1;
+    }
+    for (u32 idx = 0; idx < USED_LIST_MAX; idx++) {
+        if (mUsedList[idx].mIndex == mStatusControl.getCurrentPos(MGR_ID_USED)) {
+            return idx;
+        }
+    }
+    return -1;
+}
+
+inline void uGUIGPShop::initShopMenuCursorPos() {
+    mShopControl.setCurrentPos(MGR_ID_MENU, SHOPMENU_LIST_MENU);
+    mShopControl.setCurrentPos(MGR_ID_MENU_MENU, 0);
+}
+
+inline bool uGUIGPShop::isBuySelectedChargeItem() {
+    s32 idx = getChargeCursorInstNo();
+    if (idx < 0) {
+        return false;
+    }
+    return mChargeItem[idx].mInst.isEnable;
+}
+
 inline bool uGUIGPShop::isEnableDetailDisp() {
     if (mType != SHOPTYPE_SHOP) {
         return false;
     }
     return getItemInfo() != nullptr;
+}
+
+inline bool uGUIGPShop::isPossibleCAPCharge() {
+    return getCAPChargeState() == CAPCHARGE_ST_NORMAL;
 }
 
 inline void uGUIGPShop::manageBrowser() {
@@ -1304,14 +1376,75 @@ inline void uGUIGPShop::manageBrowser() {
     }
 }
 
+inline void uGUIGPShop::resetChargeCursor() {
+    mShopControl.setCurrentPos(MGR_ID_GP, 1);
+    mShopControl.setCurrentPos(MGR_ID_GP_ITEM, 0);
+}
+
+inline void uGUIGPShop::setBottomWindowPos(cGUIObjTexture* pObj, f32 Height) {
+    if (pObj != nullptr) {
+        pObj->setPositionY(Height - getVariableInitParamS32FromId(21) / 2);
+    }
+}
+
+inline void uGUIGPShop::setButtonSequence(bool IsOperate, uGUIGPShop::_ShopList& Item, u32 ButtonId) {
+    setButtonSequenceCore(Item.pBuyButton, IsOperate, ButtonId == 0, Item.isEnable);
+    setButtonSequenceCore(Item.pDetailButton, IsOperate, ButtonId != 0, true);
+}
+
+inline void uGUIGPShop::setCenterWindowSize(cGUIObjTexture* pObj, f32 Height) {
+    if (pObj != nullptr) {
+        MtFloat2 size = pObj->getSize();
+        size.y = Height;
+        pObj->setSize(size);
+        pObj->setPositionY(Height * 0.5f - getVariableInitParamS32FromId(21) / 2);
+    }
+}
+
+inline void uGUIGPShop::setItemIcon(uGUIGPShop::_ItemIcon& Icon, u32 ItemIconId, u32 AttrIconId) {
+    if (Icon.pItem != nullptr) {
+        Icon.pItem->setCurrentFrame(static_cast<f32>(ItemIconId), true);
+    }
+    if (Icon.pAttr != nullptr) {
+        Icon.pAttr->setCurrentFrame(static_cast<f32>(AttrIconId), true);
+    }
+}
+
 inline void uGUIGPShop::setMyWindowStatusForBrowserExec(bool IsBrowserActive) {
     mIsBrowserExec = IsBrowserActive;
     mGuide.setVisible(!IsBrowserActive);
 }
 
+inline void uGUIGPShop::shiftShopMenu() {
+    setKeyStatus(0);
+    updateShopCursor(false);
+    updateChargeCursor(false);
+    mIsBrowserLowPriority = false;
+}
+
 inline void uGUIGPShop::updateCommon() {
     mClose.update();
     updateGP();
+}
+
+inline void uGUIGPShop::updateHistoryCursor(bool IsOperate) {
+    for (u32 idx = 0; idx < HISTORY_LIST_MAX; ++idx) {
+        if (mHistoryList[idx].mIndex == mStatusControl.getCurrentPos(MGR_ID_HISTORY)) {
+            if (mHistoryList[idx].mInst.pInst != nullptr) {
+                mHistoryScrollbar.setFocusCursor(true);
+            }
+            break;
+        }
+    }
+}
+
+inline void uGUIGPShop::updateLineupForBuy() {
+    mShopScrollbar.setupAllItem();
+    mShopControl.getCurrentPos(2);
+    u32 menuId;
+    updateShopPage(menuId);
+    shiftShopMenu();
+    updateShopMenuCursor();
 }
 
 inline void uGUIGPShop::_ItemIcon::clear() {
@@ -1348,6 +1481,17 @@ inline void* uGUIGPShop::cScrollChargeDispList::operator new(size_t sz, u32 alig
     return getAllocator()->memAlloc(sz, align, ::uGUIGPShop::cScrollChargeDispList::DTI.getID());
 }
 
+inline uGUIGPShop::cScrollChargeItemList::cScrollChargeItemList(f32 Top, f32 Bottom) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+}
+
+inline MtAllocator* uGUIGPShop::cScrollChargeItemList::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollChargeItemList::DTI);
+}
+
+inline uGUIGPShop::cScrollHistoryItemList::cScrollHistoryItemList(f32 Top, f32 Bottom) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+}
+
 inline uGUIGPShop::cScrollShopDispList::cScrollShopDispList() : mIndex(-1), mInstId(-1) {
     mInst.clear();
 }
@@ -1360,6 +1504,14 @@ inline void* uGUIGPShop::cScrollShopDispList::operator new(size_t sz, u32 align)
     return getAllocator()->memAlloc(sz, align, ::uGUIGPShop::cScrollShopDispList::DTI.getID());
 }
 
+inline uGUIGPShop::cScrollShopItemList::cScrollShopItemList(f32 Top, f32 Bottom) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+}
+
+inline MtAllocator* uGUIGPShop::cScrollShopItemList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollShopItemList::DTI);
+}
+
 inline uGUIGPShop::cScrollStatusDispList::cScrollStatusDispList() : mpMouseInst2(nullptr), mpMouseObj2(nullptr) {
     mInst.clear();
 }
@@ -1370,6 +1522,10 @@ inline MtAllocator* uGUIGPShop::cScrollStatusDispList::getAllocator() {
 
 inline void* uGUIGPShop::cScrollStatusDispList::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uGUIGPShop::cScrollStatusDispList::DTI.getID());
+}
+
+inline uGUIGPShop::cScrollStatusItemList::cScrollStatusItemList(f32 Top, f32 Bottom, u32 Idx) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+    mLegendIndex = Idx;
 }
 
 inline MtAllocator* uGUIGPShop::getAllocator() {

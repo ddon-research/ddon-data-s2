@@ -29,18 +29,46 @@ void sClanKyoten::finalPawn() {
 void sClanKyoten::movePawn() {
 }
 
-__attribute__((weak)) void sClanKyoten::initPawnExpeditionTalkMsgDataCore(cTalkMsgData* pTalkData, u32 Personality) {
-    DDON_STUB("sClanKyoten::initPawnExpeditionTalkMsgDataCore")
-    /* stub */
+void sClanKyoten::initPawnExpeditionTalkMsgDataCore(cTalkMsgData* pTalkData, u32 Personality) {
+    if (pTalkData == nullptr) {
+        return;
+    }
+    pTalkData->reset();
+    MtString strGmd, strMss;
+    strGmd.format("RES_ID_PAWN_EXPEDITION_TALK_GMD_%02d", Personality);
+    strMss.format("RES_ID_PAWN_EXPEDITION_TALK_MSS_%02d", Personality);
+    rGUIMessage* pMsgData = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes("clankyoten", strGmd.ptr(), 1, false));
+    rMsgSet* pMsgSetData = static_cast<rMsgSet*>(sArchiveManager::getInstance()->createRes("clankyoten", strMss.ptr(), 1, false));
+    pTalkData->initData(pMsgData, pMsgSetData);
+    if (pMsgData != nullptr) {
+        pMsgData->release();
+    }
+    if (pMsgSetData != nullptr) {
+        pMsgSetData->release();
+    }
 }
 
 cTalkMsgData* sClanKyoten::getPawnExpeditionTalkMsgData(u32 Personality) {
     return &mPawnExpeditionTalkData[Personality];
 }
 
-__attribute__((weak)) void sClanKyoten::initPawnClanBaseTalkMsgDataCore(cTalkMsgData* pTalkData, u32 Personality) {
-    DDON_STUB("sClanKyoten::initPawnClanBaseTalkMsgDataCore")
-    /* stub */
+void sClanKyoten::initPawnClanBaseTalkMsgDataCore(cTalkMsgData* pTalkData, u32 Personality) {
+    if (pTalkData == nullptr) {
+        return;
+    }
+    pTalkData->reset();
+    MtString strGmd, strMss;
+    strGmd.format("RES_ID_PAWN_CLAN_BASE_TALK_GMD_%02d", Personality);
+    strMss.format("RES_ID_PAWN_CLAN_BASE_TALK_MSS_%02d", Personality);
+    rGUIMessage* pMsgData = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes("clankyoten", strGmd.ptr(), 1, false));
+    rMsgSet* pMsgSetData = static_cast<rMsgSet*>(sArchiveManager::getInstance()->createRes("clankyoten", strMss.ptr(), 1, false));
+    pTalkData->initData(pMsgData, pMsgSetData);
+    if (pMsgData != nullptr) {
+        pMsgData->release();
+    }
+    if (pMsgSetData != nullptr) {
+        pMsgSetData->release();
+    }
 }
 
 cTalkMsgData* sClanKyoten::getPawnClanBaseTalkMsgData(u32 Personality) {

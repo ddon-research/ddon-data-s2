@@ -24,11 +24,13 @@ namespace nNetwork { class Connect; }
 namespace nNetwork { class Match; }
 namespace nNetwork { class Member; }
 namespace nNetwork { class Protocol; }
+namespace nNetwork { class ProtocolBroadcast; }
 namespace nNetwork { class Route; }
 namespace nNetwork { class SearchResultListPtr; }
 namespace nNetwork { class Session; }
 namespace nNetwork { class SessionDriver; }
 namespace nNetwork { class SessionInfoPtr; }
+namespace nNetwork { class TagChecker; }
 namespace nNetwork { class Transport; }
 namespace nNetwork { class VoiceChat; }
 
@@ -51,8 +53,10 @@ namespace nNetwork {
         friend class nNetwork::Connect;
         friend class nNetwork::Match;
         friend class nNetwork::Protocol;
+        friend class nNetwork::ProtocolBroadcast;
         friend class nNetwork::Session;
         friend class nNetwork::SessionDriver;
+        friend class nNetwork::TagChecker;
         friend class nNetwork::Transport;
         friend class nNetwork::VoiceChat;
     public:
@@ -246,6 +250,10 @@ inline s32 nNetwork::SessionDatabase::getSelfIndex() const {
 
 inline u32 nNetwork::SessionDatabase::getSelfKey() const {
     return mSelfKey;
+}
+
+inline const MtNetSessionInfo& nNetwork::SessionDatabase::getSessionInfo() const {
+    return mSessionInfo;
 }
 
 inline bool nNetwork::SessionDatabase::isEntry(s32 member_index) const {

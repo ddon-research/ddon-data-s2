@@ -31,8 +31,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpTalkPartnerPawn::getDTI() const {
-    return cpTalkPartnerPawn::DTI;
+inline cpTalkPartnerPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpTalkPartnerPawn::MyDTI cpTalkPartnerPawn::DTI("cpTalkPartnerPawn", &::cpTalkPawn::DTI, 1048ul, 0u, 0u);
+
+MtObject* cpTalkPartnerPawn::MyDTI::newInstance() const {
+    return new (16u) cpTalkPartnerPawn;
 }
 
 void* cpTalkPartnerPawn::operator new(size_t sz, u32 align) {
@@ -61,6 +65,46 @@ void cpTalkPartnerPawn::loadMsgData() {
     }
     if (p_mss != nullptr) {
         p_mss->release();
+    }
+}
+
+cpTalkPartnerPawn::cpTalkPartnerPawn() {
+    mVoiceHandle = 0;
+}
+
+cpTalkPartnerPawn::~cpTalkPartnerPawn() {
+}
+
+void cpTalkPartnerPawn::move() {
+    this->cpTalkPawn::move();
+    if (mVoiceHandle == 0) {
+        return;
+    }
+    if (static_cast<sSoundExt*>(sSound::getInstance())->getVoiceStatus(mVoiceHandle) == 1) {
+        return;
+    }
+    mVoiceHandle = 0;
+}
+
+void cpTalkPartnerPawn::setTouch(uDDOModel* pUnit) {
+    if (sTalkManager::getInstance()->getStatus() != 0) {
+        return;
+    }
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isTelopFSMEnd()) {
+        return;
+    }
+    MtObject* t0 = getOwner();
+    if (t0 == nullptr) {
+        return;
+    }
+    if (static_cast<uDDOModel*>(t0)->isHuman()) {
+        if (!static_cast<uDDOModel*>(t0)->isDead()) {
+            sTalkManager::getInstance()->notifyTalkStart(static_cast<uDDOModel*>(t0));
+            mpTalkUnit = pUnit;
+        }
+    } else {
+        sTalkManager::getInstance()->notifyTalkStart(static_cast<uDDOModel*>(t0));
+        mpTalkUnit = pUnit;
     }
 }
 
@@ -116,51 +160,7 @@ bool cpTalkPartnerPawn::isPlayVoice() {
 void cpTalkPartnerPawn::callGreetingVoice() {
 }
 
-cpTalkPartnerPawn::cpTalkPartnerPawn() {
-    mVoiceHandle = 0;
-}
-
-cpTalkPartnerPawn::~cpTalkPartnerPawn() {
-}
-
-void cpTalkPartnerPawn::move() {
-    this->cpTalkPawn::move();
-    if (mVoiceHandle == 0) {
-        return;
-    }
-    if (static_cast<sSoundExt*>(sSound::getInstance())->getVoiceStatus(mVoiceHandle) == 1) {
-        return;
-    }
-    mVoiceHandle = 0;
-}
-
-void cpTalkPartnerPawn::setTouch(uDDOModel* pUnit) {
-    if (sTalkManager::getInstance()->getStatus() != 0) {
-        return;
-    }
-    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isTelopFSMEnd()) {
-        return;
-    }
-    MtObject* t0 = getOwner();
-    if (t0 == nullptr) {
-        return;
-    }
-    if (static_cast<uDDOModel*>(t0)->isHuman()) {
-        if (!static_cast<uDDOModel*>(t0)->isDead()) {
-            sTalkManager::getInstance()->notifyTalkStart(static_cast<uDDOModel*>(t0));
-            mpTalkUnit = pUnit;
-        }
-    } else {
-        sTalkManager::getInstance()->notifyTalkStart(static_cast<uDDOModel*>(t0));
-        mpTalkUnit = pUnit;
-    }
-}
-
-inline cpTalkPartnerPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpTalkPartnerPawn::MyDTI cpTalkPartnerPawn::DTI("cpTalkPartnerPawn", &::cpTalkPawn::DTI, 1048ul, 0u, 0u);
-
-MtObject* cpTalkPartnerPawn::MyDTI::newInstance() const {
-    return new (16u) cpTalkPartnerPawn;
+const MtDTI& cpTalkPartnerPawn::getDTI() const {
+    return cpTalkPartnerPawn::DTI;
 }
 

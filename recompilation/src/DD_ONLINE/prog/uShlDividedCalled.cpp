@@ -19,12 +19,54 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamDividedCalled::getDTI() const {
-    return cShlParamDividedCalled::DTI;
+MtObject* uShlDividedCalled::MyDTI::newInstance() const {
+    return new (16u) uShlDividedCalled;
 }
 
-MtDTI& cShlParamDividedCalled::getShlDTI() const {
-    return uShlDividedCalled::DTI;
+MtObject* cShlParamDividedCalled::MyDTI::newInstance() const {
+    return new (16u) cShlParamDividedCalled;
+}
+
+MtObject* cShlParamDividedCalled::cDividedCalledParam::MyDTI::newInstance() const {
+    return new (16u) cShlParamDividedCalled::cDividedCalledParam;
+}
+
+uShlDividedCalled::~uShlDividedCalled() {
+}
+
+void uShlDividedCalled::setup() {
+    this->uShlBase::setup();
+}
+
+void uShlDividedCalled::updateSub() {
+    if (!isEnable()) {
+        return;
+    }
+    if ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 360)) != 0) {
+        const cShlParamBase* v1_0 = getShlParamBase();
+        unsigned int i1_3 = 0;
+        const cShlParamBase* v2_0;
+        for (;;) {
+            cShlParamDividedCalled::cDividedCalledParam* pData = reinterpret_cast<cShlParamDividedCalled::cDividedCalledParam*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(v1_0) + 376)) + (static_cast<unsigned long>(i1_3) * 8)) + 0));
+            if (pData == nullptr) {
+                v2_0 = v1_0;
+            } else {
+                if (pData->value != mDivideValue) {
+                    v2_0 = v1_0;
+                } else {
+                    createNextShl(static_cast<u32>(pData->shlNo), 0u, false);
+                    v2_0 = getShlParamBase();
+                }
+            }
+            if ((i1_3 + 1u) < (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(v2_0) + 360))) {
+                v1_0 = v2_0;
+                i1_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    requestKill();
 }
 
 void cShlParamDividedCalled::createProperty(MtPropertyList& s) {
@@ -42,6 +84,14 @@ cShlParamDividedCalled::~cShlParamDividedCalled() {
     shlList.mpArray = nullptr;
     shlList.mBufsiz = 0;
     shlList.mLength = 0;
+}
+
+const MtDTI& cShlParamDividedCalled::getDTI() const {
+    return cShlParamDividedCalled::DTI;
+}
+
+MtDTI& cShlParamDividedCalled::getShlDTI() const {
+    return uShlDividedCalled::DTI;
 }
 
 void cShlParamDividedCalled::copy(const cShlParamBase* pParamBase) {
@@ -83,12 +133,8 @@ void cShlParamDividedCalled::addShlList(const cShlParamDividedCalled* pParam) {
     }
 }
 
-MtObject* cShlParamDividedCalled::MyDTI::newInstance() const {
-    return new (16u) cShlParamDividedCalled;
-}
-
-const MtDTI& cShlParamDividedCalled::cDividedCalledParam::getDTI() const {
-    return cShlParamDividedCalled::cDividedCalledParam::DTI;
+const MtDTI& uShlDividedCalled::getDTI() const {
+    return uShlDividedCalled::DTI;
 }
 
 void cShlParamDividedCalled::cDividedCalledParam::createProperty(MtPropertyList& s) {
@@ -96,59 +142,13 @@ void cShlParamDividedCalled::cDividedCalledParam::createProperty(MtPropertyList&
     s << MtProperty(static_cast<MtObject*>(this), "shlNo", &shlNo, 0u, 0u);
 }
 
+const MtDTI& cShlParamDividedCalled::cDividedCalledParam::getDTI() const {
+    return cShlParamDividedCalled::cDividedCalledParam::DTI;
+}
+
 void cShlParamDividedCalled::cDividedCalledParam::createPropertyTool(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "value", &value, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "shlNo", &shlNo, 0u, 0u);
-}
-
-MtObject* cShlParamDividedCalled::cDividedCalledParam::MyDTI::newInstance() const {
-    return new (16u) cShlParamDividedCalled::cDividedCalledParam;
-}
-
-const MtDTI& uShlDividedCalled::getDTI() const {
-    return uShlDividedCalled::DTI;
-}
-
-uShlDividedCalled::~uShlDividedCalled() {
-}
-
-void uShlDividedCalled::setup() {
-    this->uShlBase::setup();
-}
-
-void uShlDividedCalled::updateSub() {
-    if (!isEnable()) {
-        return;
-    }
-    if ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 360)) != 0) {
-        const cShlParamBase* v1_0 = getShlParamBase();
-        unsigned int i1_3 = 0;
-        const cShlParamBase* v2_0;
-        for (;;) {
-            cShlParamDividedCalled::cDividedCalledParam* pData = reinterpret_cast<cShlParamDividedCalled::cDividedCalledParam*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(v1_0) + 376)) + (static_cast<unsigned long>(i1_3) * 8)) + 0));
-            if (pData == nullptr) {
-                v2_0 = v1_0;
-            } else {
-                if (pData->value != mDivideValue) {
-                    v2_0 = v1_0;
-                } else {
-                    createNextShl(static_cast<u32>(pData->shlNo), 0u, false);
-                    v2_0 = getShlParamBase();
-                }
-            }
-            if ((i1_3 + 1u) < (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(v2_0) + 360))) {
-                v1_0 = v2_0;
-                i1_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    requestKill();
-}
-
-MtObject* uShlDividedCalled::MyDTI::newInstance() const {
-    return new (16u) uShlDividedCalled;
 }
 
 inline uShlDividedCalled::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

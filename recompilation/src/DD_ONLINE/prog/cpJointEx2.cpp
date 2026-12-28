@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpJointEx2::getDTI() const {
-    return cpJointEx2::DTI;
+inline cpJointEx2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJointEx2::MyDTI cpJointEx2::DTI("cpJointEx2", &::cpComponent::DTI, 96ul, 0u, 0u);
+
+MtObject* cpJointEx2::MyDTI::newInstance() const {
+    return new (16u) cpJointEx2;
 }
 
 void* cpJointEx2::operator new(size_t sz, u32 align) {
@@ -36,6 +40,9 @@ cpJointEx2::~cpJointEx2() {
     mpResource = nullptr;
 }
 
+void cpJointEx2::setupComponentPtr() {
+}
+
 void cpJointEx2::setup() {
     this->cpComponent::setup();
 }
@@ -43,14 +50,6 @@ void cpJointEx2::setup() {
 void cpJointEx2::setOwner(MtObject* pOwner) {
     mpOwner = pOwner;
     mpModel = static_cast<uModel*>(pOwner);
-}
-
-void cpJointEx2::setupComponentPtr() {
-}
-
-__attribute__((weak)) void cpJointEx2::update() {
-    DDON_STUB("cpJointEx2::update")
-    /* stub */
 }
 
 void cpJointEx2::setResource(rJointEx2* pRes) {
@@ -65,11 +64,12 @@ void cpJointEx2::setResource(rJointEx2* pRes) {
     pRes->addRef();
 }
 
-inline cpJointEx2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) void cpJointEx2::update() {
+    DDON_STUB("cpJointEx2::update")
+    /* stub */
+}
 
-cpJointEx2::MyDTI cpJointEx2::DTI("cpJointEx2", &::cpComponent::DTI, 96ul, 0u, 0u);
-
-MtObject* cpJointEx2::MyDTI::newInstance() const {
-    return new (16u) cpJointEx2;
+const MtDTI& cpJointEx2::getDTI() const {
+    return cpJointEx2::DTI;
 }
 

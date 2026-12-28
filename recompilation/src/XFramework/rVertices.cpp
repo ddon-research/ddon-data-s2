@@ -19,72 +19,19 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rNulls::getDTI() const {
-    return rNulls::DTI;
-}
-
-rNulls::~rNulls() {
-    MtMemoryAllocator::getAllocator(rNulls::DTI)->memFree(static_cast<void*>(mpNulls));
-    mpNulls = nullptr;
-}
-
-MT_CTSTR rNulls::getExt() const {
-    return "nls";
-}
-
-__attribute__((weak)) bool rNulls::load(MtStream& in) {
-    DDON_STUB("rNulls::load")
-    return {};
-}
-
-bool rNulls::save(MtStream& out) {
-    HEADER hdr;
-    hdr.magic = 0x534C4E;
-    hdr.version = 5;
-    hdr.num = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 120);
-    hdr.type = mType;
-    out.write(static_cast<const void*>(&hdr), 12u);
-    out.write(static_cast<const void*>(mpNulls), mCount * 240u);
-    return true;
-}
-
-void rNulls::clear() {
-    MtMemoryAllocator::getAllocator(rNulls::DTI)->memFree(static_cast<void*>(mpNulls));
-    mpNulls = nullptr;
-}
-
-void rNulls::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "NullsCount", &mCount, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 1u, 0u);
-}
-
-MtUI* rNulls::createUI(MtProperty& prop) {
-    return this->cResource::createUI(prop);
-}
-
-u32 rNulls::getNullCount() const {
-    return mCount;
-}
-
-__attribute__((weak)) const MtMatrix rNulls::getMatrix(u32 i) {
-    DDON_STUB("rNulls::getMatrix")
-    __builtin_unreachable();
-}
-
-MtObject* rNulls::MyDTI::newInstance() const {
-    return new (16u) rNulls;
+MtObject* rVertices::MyDTI::newInstance() const {
+    return new (16u) rVertices;
 }
 
 void rVertices::usage() {
 }
 
-const MtDTI& rVertices::getDTI() const {
-    return rVertices::DTI;
-}
-
-MT_CTSTR rVertices::getExt() const {
-    return "vts";
+rVertices::~rVertices() {
+    if (mpParamBuff != nullptr) {
+        MtMemoryAllocator::getAllocator(rVertices::DTI)->memFree(static_cast<void*>(mpParamBuff));
+        mpParamBuff = nullptr;
+    }
+    mParamBuffSize = 0;
 }
 
 bool rVertices::load(MtStream& in) {
@@ -192,27 +139,91 @@ void rVertices::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mVertexNum", reinterpret_cast<MT_MFUNC>(&::rVertices::getVertexNum), reinterpret_cast<MT_MFUNC>(&::rVertices::setDummyU32), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-MtUI* rVertices::createUI(MtProperty& prop) {
-    return this->cResource::createUI(prop);
-}
-
-static auto ddon_emit_0x01b95760 __attribute__((used)) = &rVertices::getVertexNum;
-
 static auto ddon_emit_0x01b95740 __attribute__((used)) = &rVertices::getResourceSize;
 
 void rVertices::setDummyU32(u32) {
 }
 
-rVertices::~rVertices() {
-    if (mpParamBuff != nullptr) {
-        MtMemoryAllocator::getAllocator(rVertices::DTI)->memFree(static_cast<void*>(mpParamBuff));
-        mpParamBuff = nullptr;
-    }
-    mParamBuffSize = 0;
+static auto ddon_emit_0x01b95760 __attribute__((used)) = &rVertices::getVertexNum;
+
+MtUI* rVertices::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
 }
 
-MtObject* rVertices::MyDTI::newInstance() const {
-    return new (16u) rVertices;
+MtObject* rNulls::MyDTI::newInstance() const {
+    return new (16u) rNulls;
+}
+
+MtUI* rNulls::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
+}
+
+void rNulls::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "NullsCount", &mCount, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 1u, 0u);
+}
+
+bool rNulls::load(MtStream& in) {
+    HEADER hdr;
+    in.read(&hdr, sizeof(hdr));
+    if (hdr.magic != 0x534c4e) {
+        return false;
+    }
+    if (hdr.version != DATA_VERSION) {
+        return false;
+    }
+    mCount = hdr.num;
+    mType = hdr.type;
+    mpNulls = static_cast<Null*>(::MtMemoryAllocator::getAllocator(::rNulls::DTI)->memAlloc(sizeof(Null) * mCount, 16u));
+    in.read(mpNulls, sizeof(Null) * mCount);
+    return true;
+}
+
+bool rNulls::save(MtStream& out) {
+    HEADER hdr;
+    hdr.magic = 0x534C4E;
+    hdr.version = 5;
+    hdr.num = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 120);
+    hdr.type = mType;
+    out.write(static_cast<const void*>(&hdr), 12u);
+    out.write(static_cast<const void*>(mpNulls), mCount * 240u);
+    return true;
+}
+
+void rNulls::clear() {
+    MtMemoryAllocator::getAllocator(rNulls::DTI)->memFree(static_cast<void*>(mpNulls));
+    mpNulls = nullptr;
+}
+
+u32 rNulls::getNullCount() const {
+    return mCount;
+}
+
+__attribute__((weak)) const MtMatrix rNulls::getMatrix(u32 i) {
+    DDON_STUB("rNulls::getMatrix")
+    __builtin_unreachable();
+}
+
+rNulls::~rNulls() {
+    MtMemoryAllocator::getAllocator(rNulls::DTI)->memFree(static_cast<void*>(mpNulls));
+    mpNulls = nullptr;
+}
+
+const MtDTI& rNulls::getDTI() const {
+    return rNulls::DTI;
+}
+
+MT_CTSTR rNulls::getExt() const {
+    return "nls";
+}
+
+const MtDTI& rVertices::getDTI() const {
+    return rVertices::DTI;
+}
+
+MT_CTSTR rVertices::getExt() const {
+    return "vts";
 }
 
 inline rVertices::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

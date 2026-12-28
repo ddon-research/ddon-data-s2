@@ -114,6 +114,7 @@ public:
 public:
     class RageShrinkIcon
     {
+        friend class uGUIGaugeEnemy;
     public:
         enum STATE
         {
@@ -256,6 +257,31 @@ inline void* uGUIGaugeEnemy::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpOcdCtrl.h"
+#include "uCharacter.h"
+#include "uEnemy.h"
+
+inline void uGUIGaugeEnemy::SetStatusIcon(uGUIBase::cReferenceUIIconStatus& statusIcon, u32 ocdId, nGUIExt::OCD_ICON_ANIM iconAnim, f32 animFrame, uCharacter& character) {
+    switch (iconAnim) {
+        case nGUIExt::OCD_ICON_ANIM_ACCUMULATING: {
+            cpOcdCtrl* const ocd_ctrl = character.getOcdCtrlPtr();
+            if (ocd_ctrl != nullptr) {
+                const f32 ocd_accumulation = ocd_ctrl->getOcdAccumulation(ocdId);
+                const f32 ocd_endurance_max = ocd_ctrl->getOcdEnduranceMax(ocdId);
+                statusIcon.set(ocdId, ocd_accumulation, ocd_endurance_max);
+            }
+            break;
+        }
+        case nGUIExt::OCD_ICON_ANIM_OCCURRED: {
+            statusIcon.setOccurred(ocdId, animFrame);
+            break;
+        }
+        default: {
+            statusIcon.set(ocdId);
+            break;
+        }
+    }
+}
 
 inline bool uGUIGaugeEnemy::calcBoundingBox(MtRectF& boundingBox) {
     bool result = false;
@@ -267,6 +293,57 @@ inline bool uGUIGaugeEnemy::calcBoundingBox(MtRectF& boundingBox) {
         result = true;
     }
     return result;
+}
+
+inline MtVector3 uGUIGaugeEnemy::calcUiPos() const {
+    MtVector3 pos(0.0f, 0.0f, 0.0f);
+    if (mpCharacter != nullptr && mpCharacter->isEnable()) {
+        uModel::Joint* joint = mpCharacter->getJointFromNo(mpCharacter->getTargetUIJointNo());
+        if (joint != nullptr) {
+            pos = joint->getWorldPos();
+        } else {
+            pos = mpCharacter->getWorldPos();
+        }
+        pos += mpCharacter->getTargetUIOffset();
+    }
+    return pos;
+}
+
+inline bool uGUIGaugeEnemy::isInvisibleEnemy() const {
+    bool is_invisible = false;
+    if (mpCharacter != nullptr && mpCharacter->isEnable()) {
+        if (mpCharacter->isEnemy()) {
+            is_invisible = static_cast<uEnemy*>(mpCharacter)->getEnemyWaitting();
+        }
+    }
+    return is_invisible;
+}
+
+inline void uGUIGaugeEnemy::updatePosition() {
+    mPrioPos = calcUiPos();
+}
+
+inline uGUIGaugeEnemy::StatusInfo::StatusInfo() {
+    mParam.init();
+}
+
+inline void uGUIGaugeEnemy::TargetIcon::set(uGUIGaugeEnemy::TargetIcon::TYPE targetIconType) {
+    if (mType == targetIconType) {
+        return;
+    }
+    mType = targetIconType;
+    u32 seq_id = 0;
+    if (targetIconType == TYPE_TANKER) {
+        seq_id = 1;
+    } else if (targetIconType == TYPE_PAWN) {
+        seq_id = mPawnIconSeqId;
+    }
+    if (seq_id != 0 && mpINST_fix_target != nullptr) {
+        mpINST_fix_target->setSequenceId(seq_id);
+        mpINST_fix_target->gotoAndPlay(0.0f, false);
+    }
+    cGUIUtility::setVisible(mpINST_fix_target, seq_id != 0);
+    cGUIUtility::setExecute(mpINST_fix_target, seq_id != 0);
 }
 
 inline MtAllocator* uGUIGaugeEnemy::getAllocator() {

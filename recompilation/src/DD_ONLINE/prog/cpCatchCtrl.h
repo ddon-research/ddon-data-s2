@@ -342,6 +342,7 @@ inline u32 stCatchParam::getActNoTgtDead() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "rCatchInfoParam.h"
+#include "rCaughtInfoParam.h"
 
 inline void cCatchInfo::reset() {
     mCatchType = 0;
@@ -351,8 +352,52 @@ inline void cCatchInfo::reset() {
     mHitPos = MtVector3::Zero;
 }
 
+inline void cCatchInfo::setCatchJointNo(u8 no) {
+    mJointNo = no;
+}
+
+inline void cCatchInfo::setCatchType(u8 type) {
+    mCatchType = type;
+}
+
+inline void cCatchInfo::setCatchUid(u32 uid) {
+    mCatchUid = uid;
+}
+
 inline void cCatchInfo::setReleaseType(nCatch::RELEASE_TYPE type) {
     mReleaseType = type;
+}
+
+inline u8 cCaughtInfo::getCatchJointNo() {
+    return mJointNo;
+}
+
+inline u8 cCaughtInfo::getCatchType() {
+    return mCatchType;
+}
+
+inline u8 cCaughtInfo::getEscapeType() {
+    return this->mEscapeType;
+}
+
+inline void cCaughtInfo::reset() {
+    this->mCatchType = 0;
+    this->mEscapeType = 0;
+    this->mCatchUid = 0;
+    this->mJointNo = 0xFF;
+    this->mHitPos = ::MtVector3::Zero;
+}
+
+inline void cCaughtInfo::setCatchJointNo(u8 no) {
+    this->mJointNo = no;
+}
+
+inline void cCaughtInfo::setCatchType(u8 type) {
+    this->mCatchType = type;
+}
+
+inline void cCaughtInfo::setCatchUid(u32 uid) {
+    this->mCatchUid = uid;
 }
 
 inline cCatchInfoParam* cpCatchCtrl::getCatchInfoParam(u8 catchType) {
@@ -366,6 +411,39 @@ inline cCatchInfoParam* cpCatchCtrl::getCatchInfoParam(u8 catchType) {
         }
     }
     return nullptr;
+}
+
+inline cCaughtInfoParam* cpCatchCtrl::getCaughtInfoParam(u8 catchType) {
+    if (mpCaughtInfoParam != nullptr) {
+        u32 num = mpCaughtInfoParam->getDataNum();
+        for (u32 i = 0; i < num; i++) {
+            cCaughtInfoParam* pCaip = mpCaughtInfoParam->getData(i);
+            if (pCaip != nullptr && pCaip->mCatchType == catchType) {
+                return pCaip;
+            }
+        }
+    }
+    return nullptr;
+}
+
+inline u32 stCatchParam::getActNoSuccess() const {
+    return mActNoSuccess;
+}
+
+inline u32 stCaughtParam::getActNoCancel() const {
+    return this->mActNoCancel;
+}
+
+inline u32 stCaughtParam::getActNoEscape() const {
+    return this->mActNoEscape;
+}
+
+inline u32 stCaughtParam::getActNoStart() const {
+    return this->mActNoStart;
+}
+
+inline u32 stCaughtParam::getActNoSuccess() const {
+    return mActNoSuccess;
 }
 
 inline void* cCatchInfo::operator new(size_t sz, u32 align) {

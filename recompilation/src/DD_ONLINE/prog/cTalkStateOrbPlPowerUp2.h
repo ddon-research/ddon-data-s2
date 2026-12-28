@@ -123,6 +123,12 @@ inline void* cTalkStateOrbPlPowerUp2::operator new(size_t sz, void* p_addr) {
 #include "sTalkManager.h"
 #include "uGUIJobOrbTree.h"
 
+inline void cTalkStateOrbPlPowerUp2::requestPowerUpCamera() {
+    if (sArea::getInstance()->getArea(2) != nullptr) {
+        static_cast<aStage*>(sArea::getInstance()->getArea(2))->requestCameraEvt(28, nullptr);
+    }
+}
+
 inline MtAllocator* cTalkStateOrbPlPowerUp2::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStateOrbPlPowerUp2::DTI);
 }

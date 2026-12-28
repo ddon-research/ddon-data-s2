@@ -398,6 +398,11 @@ inline uGUIGiveAndTake::cItemGiveList* uGUIGiveAndTake::getGiveItemFromUIDPtr(MT
     return nullptr;
 }
 
+inline const MtTypedArray<uGUIGiveAndTake::cItemGiveList>& uGUIGiveAndTake::getItemGiveList() const {
+    // unproven
+    return mItemGiveList;
+}
+
 inline uGUIGiveAndTake::cItemInfoList* uGUIGiveAndTake::getItemInfoFromItemId(u32 uItemId) {
     for (u32 i = 0; i < mItemInfoList.length(); i++) {
         cItemInfoList* pInfo = mItemInfoList[i];

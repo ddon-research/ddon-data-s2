@@ -261,14 +261,36 @@ inline uEffect2DExtNoPause::uEffect2DExtNoPause() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sCamera.h"
+#include "sCameraExt.h"
+#include "../../XFramework/uCamera.h"
+
+inline bool uEffect2DExt::getZoneCheckPos(MtVector3& ckPos) {
+    if (sCamera::getInstance() != nullptr) {
+        uCamera* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getMainCamera();
+        if (pCamera != nullptr) {
+            ckPos = pCamera->getCameraPos();
+            return true;
+        }
+    }
+    return false;
+}
 
 inline void uEffect2DExt::setCameraEventOffFlag(bool flag) {
     // unproven
     mCameraEventOff = flag;
 }
 
+inline void uEffect2DExt::setCreateCost(u32 Cost) {
+    mCreateCost = Cost;
+}
+
 inline void uEffect2DExt::setGroupNo(u8 no) {
     mGroupNo = no;
+}
+
+inline void uEffect2DExt::setHitStopMode(bool Flg) {
+    mHitStopMode = Flg;
 }
 
 inline void uEffect2DExt::setParentActor(uDDOModel* pParent, bool Flg0, bool Flg1) {
@@ -286,6 +308,31 @@ inline void uEffect2DExt::setUnitEndType(u32 type) {
 inline void uEffect2DExt::setWorkRateMode(bool Flg) {
     // unproven
     mWorkRateMode = Flg;
+}
+
+inline uEffect2DExt::CORRECT_COLOR_PARAM::ZONE_PARAM::ZONE_PARAM() {
+    mCorrectType = 0;
+    mFlag = 0;
+    mUseSkyColor = 0;
+    mUseMixColor = 0;
+    mColorR = 256;
+    mColorG = 256;
+    mColorB = 256;
+    mColorA = 256;
+    mIntensity = 256;
+    mColorBlend = 256;
+    mIntensityBlend = 256;
+    mMixColorR = 256;
+    mMixColorG = 256;
+    mMixColorB = 256;
+    mMixColorA = 256;
+    mMixIntensity = 256;
+    mMixColorBlend = 256;
+    mMixIntensityBlend = 256;
+}
+
+inline void* uEffect2DExt::CORRECT_COLOR_PARAM::ZONE_PARAM::operator new[](size_t s) {
+    return getAllocator()->memAlloc(s, 16);
 }
 
 inline MtAllocator* uEffect2DExt::getAllocator() {

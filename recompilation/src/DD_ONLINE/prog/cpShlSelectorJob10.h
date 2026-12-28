@@ -111,6 +111,11 @@ inline void* cpShlSelectorJob10Cs08::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline cShlParamCompSelectorJob10Cs08::~cShlParamCompSelectorJob10Cs08() {
+    // unproven
+     mShlList.deleteAll(true);
+}
+
 inline void* cShlParamCompSelectorJob10Cs08::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamCompSelectorJob10Cs08::DTI)->memAlloc(sz, align, ::cShlParamCompSelectorJob10Cs08::DTI.::MtDTI::getID());
 }

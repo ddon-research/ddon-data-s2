@@ -39,8 +39,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUILoading::getDTI() const {
-    return uGUILoading::DTI;
+inline uGUILoading::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUILoading::MyDTI uGUILoading::DTI("uGUILoading", &::uGUIBase::DTI, 2352ul, 0u, 0u);
+
+MtObject* uGUILoading::MyDTI::newInstance() const {
+    return new (16u) uGUILoading;
 }
 
 void* uGUILoading::operator new(size_t sz, u32 align) {
@@ -105,9 +109,25 @@ bool uGUILoading::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUILoading::setup() {
-    DDON_STUB("uGUILoading::setup")
-    /* stub */
+void uGUILoading::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(14), true);
+    setPlay(true);
+    setInstNull(static_cast<cGUIInstNull*>(getInstance(2, false)), true);
+    getCastInstance(mpInstMsg, 5);
+    mpObjMsgText = getObjectFromId(mpInstMsg, 2);
+    mPos2InstMsgInit = MtVector2(mpInstMsg->getPositionX(), mpInstMsg->getPositionY());
+    mpObjTexRefBack = static_cast<cGUIObjTextureRef*>(getObjectFromId(4, 3));
+    changeUVSize();
+    updateDisp();
+    setNextFunc(&uGUILoading::updateInit);
+}
+
+void uGUILoading::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUILoading::updateWait);
 }
 
 void uGUILoading::kill() {
@@ -194,10 +214,6 @@ void uGUILoading::move() {
             }
         }
     }
-}
-
-void uGUILoading::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUILoading::updateWait);
 }
 
 void uGUILoading::updateWait() {
@@ -295,11 +311,7 @@ void uGUILoading::adjustScale() {
     }
 }
 
-inline uGUILoading::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUILoading::MyDTI uGUILoading::DTI("uGUILoading", &::uGUIBase::DTI, 2352ul, 0u, 0u);
-
-MtObject* uGUILoading::MyDTI::newInstance() const {
-    return new (16u) uGUILoading;
+const MtDTI& uGUILoading::getDTI() const {
+    return uGUILoading::DTI;
 }
 

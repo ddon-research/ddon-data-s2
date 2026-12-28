@@ -36,8 +36,16 @@ u32 VsGroupAttr[12] = {
     2048,
 };
 
-const MtDTI& cHitNode::getDTI() const {
-    return cHitNode::DTI;
+inline cHitNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHitNode::MyDTI cHitNode::DTI("cHitNode", &::MtObject::DTI, 192ul, 0u, 0u);
+
+inline cHitNodeIterator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHitNodeIterator::MyDTI cHitNodeIterator::DTI("cHitNodeIterator", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cHitNode::MyDTI::newInstance() const {
+    return new (16u) cHitNode;
 }
 
 void* cHitNode::operator new(size_t sz, u32 align) {
@@ -105,6 +113,39 @@ cHitNode::~cHitNode() {
     mGeomArray.mLength = 0;
 }
 
+void cHitNode::updateNode() {
+    if (mpObjCollision->getModel() != nullptr) {
+        if (mpCollNode != nullptr) {
+            setSCollisionNodeAttr(mpObjCollision->getModel()->replaceCollisionAttr(mpCollNode->getAttr(), mpCollNode));
+            u32 v0_10 = mGeomArray.mLength;
+            if (v0_10 != 0) {
+                for (u32 i = 0;;) {
+                    if (mGeomArray.mpArray[i] != nullptr) {
+                        static_cast<cHitGeom*>(mGeomArray.mpArray[i])->updateGeom();
+                    }
+                    if (v0_10 != (i + 1u)) {
+                        i = i + 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void cHitNode::setSCollisionNodeAttr(u32 attr) {
+    if (mpNode != nullptr) {
+        u32 Attr = 0;
+        for (u32 i = 0; i < 12; i++) {
+            if (attr & (1 << i)) {
+                Attr |= VsGroupAttr[i];
+            }
+        }
+        mpNode->setAttribute(Attr);
+    }
+}
+
 void cHitNode::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsActive", &mIsActive, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mGeomArray", static_cast<MtObject*>(&mGeomArray), 0u, 0u);
@@ -114,6 +155,36 @@ void cHitNode::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMotionSync", &mMotionSync, 0u, 0u);
 }
 
+const MtSphere* cHitNode::getSphere(u32 index) const {
+    if (mGeomArray.mpArray[index] != nullptr) {
+        return static_cast<cHitGeom*>(mGeomArray.mpArray[index])->getSphere();
+    } else {
+        return nullptr;
+    }
+}
+
+void cHitNode::setSphere(u32 index, const MtSphere& sphere) {
+    if (mGeomArray.mpArray[index] == nullptr) {
+        return;
+    }
+    static_cast<cHitGeom*>(mGeomArray.mpArray[index])->setSphere(sphere);
+}
+
+const MtCapsule* cHitNode::getCapsule(u32 index) const {
+    if (mGeomArray.mpArray[index] != nullptr) {
+        return static_cast<cHitGeom*>(mGeomArray.mpArray[index])->getCapsule();
+    } else {
+        return nullptr;
+    }
+}
+
+void cHitNode::setCapsule(u32 index, const MtCapsule& capsule) {
+    if (mGeomArray.mpArray[index] == nullptr) {
+        return;
+    }
+    static_cast<cHitGeom*>(mGeomArray.mpArray[index])->setCapsule(capsule);
+}
+
 cAttackParam* cHitNode::getAttackParamFromAttackNo(u32 no) const {
     if (mpAttackParamRes != nullptr) {
         if (no < mpAttackParamRes->getDataNum()) {
@@ -121,11 +192,6 @@ cAttackParam* cHitNode::getAttackParamFromAttackNo(u32 no) const {
         }
     }
     return nullptr;
-}
-
-__attribute__((weak)) void cHitNode::setSCollisionNodeAttr(u32 attr) {
-    DDON_STUB("cHitNode::setSCollisionNodeAttr")
-    /* stub */
 }
 
 void cHitNode::setAttackParam(const cAttackParam* pAttackParam) {
@@ -165,57 +231,6 @@ void cHitNode::setAttackParamRes(rAttackParam* mpr) {
     mpr->addRef();
 }
 
-const MtSphere* cHitNode::getSphere(u32 index) const {
-    if (mGeomArray.mpArray[index] != nullptr) {
-        return static_cast<cHitGeom*>(mGeomArray.mpArray[index])->getSphere();
-    } else {
-        return nullptr;
-    }
-}
-
-void cHitNode::setSphere(u32 index, const MtSphere& sphere) {
-    if (mGeomArray.mpArray[index] == nullptr) {
-        return;
-    }
-    static_cast<cHitGeom*>(mGeomArray.mpArray[index])->setSphere(sphere);
-}
-
-const MtCapsule* cHitNode::getCapsule(u32 index) const {
-    if (mGeomArray.mpArray[index] != nullptr) {
-        return static_cast<cHitGeom*>(mGeomArray.mpArray[index])->getCapsule();
-    } else {
-        return nullptr;
-    }
-}
-
-void cHitNode::setCapsule(u32 index, const MtCapsule& capsule) {
-    if (mGeomArray.mpArray[index] == nullptr) {
-        return;
-    }
-    static_cast<cHitGeom*>(mGeomArray.mpArray[index])->setCapsule(capsule);
-}
-
-void cHitNode::updateNode() {
-    if (mpObjCollision->getModel() != nullptr) {
-        if (mpCollNode != nullptr) {
-            setSCollisionNodeAttr(mpObjCollision->getModel()->replaceCollisionAttr(mpCollNode->getAttr(), mpCollNode));
-            u32 v0_10 = mGeomArray.mLength;
-            if (v0_10 != 0) {
-                for (u32 i = 0;;) {
-                    if (mGeomArray.mpArray[i] != nullptr) {
-                        static_cast<cHitGeom*>(mGeomArray.mpArray[i])->updateGeom();
-                    }
-                    if (v0_10 != (i + 1u)) {
-                        i = i + 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-    }
-}
-
 void cHitNode::resetHitNode() {
     if (mpAttackParam == nullptr) {
         return;
@@ -234,23 +249,15 @@ uDDOModel* cHitNode::getOwnerUnit() const {
     }
 }
 
-inline cHitNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtObject* cHitNodeIterator::MyDTI::newInstance() const {
+    return new (16u) cHitNodeIterator;
+}
 
-cHitNode::MyDTI cHitNode::DTI("cHitNode", &::MtObject::DTI, 192ul, 0u, 0u);
-
-MtObject* cHitNode::MyDTI::newInstance() const {
-    return new (16u) cHitNode;
+const MtDTI& cHitNode::getDTI() const {
+    return cHitNode::DTI;
 }
 
 const MtDTI& cHitNodeIterator::getDTI() const {
     return cHitNodeIterator::DTI;
-}
-
-inline cHitNodeIterator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cHitNodeIterator::MyDTI cHitNodeIterator::DTI("cHitNodeIterator", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cHitNodeIterator::MyDTI::newInstance() const {
-    return new (16u) cHitNodeIterator;
 }
 

@@ -24,6 +24,7 @@
 #include "../../XFramework/cSystem.h"
 #include "cTalkMsgData.h"
 #include "../../XFramework/cUnit.h"
+#include "../../generated/shared/nFlag.h"
 #include "../../generated/shared/nGUIExt.constants.h"
 #include "../../generated/shared/nGUIItem.constants.h"
 #include "../../generated/shared/nSound.constants.h"
@@ -41,40 +42,18 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& SCE_AH_LIST::getDTI() const {
-    return SCE_AH_LIST::DTI;
-}
+sScenario* sScenario::mpInstance;
 
-SCE_AH_LIST::~SCE_AH_LIST() {
-}
-
-void SCE_AH_LIST::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mArray", static_cast<MtObject*>(&mArray), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFileName", &mFileName, 1u, 0u);
-}
-
-MtUI* SCE_AH_LIST::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-cScenario* SCE_AH_LIST::getScenario(u32 no) {
-    if (no < mArray.mLength) {
-        return static_cast<cScenario*>(mArray.mpArray[no]);
-    } else {
-        return nullptr;
-    }
-}
-
-MtObject* SCE_AH_LIST::MyDTI::newInstance() const {
-    return new (16u) SCE_AH_LIST;
-}
-
-const MtDTI& sScenario::getDTI() const {
-    return sScenario::DTI;
+MtObject* sScenario::MyDTI::newInstance() const {
+    return new (16u) sScenario;
 }
 
 void* sScenario::operator new(size_t sz, u32 align) {
     return sScenario::getAllocator()->memAlloc(sz, align, sScenario::DTI.getID());
+}
+
+MtObject* SCE_AH_LIST::MyDTI::newInstance() const {
+    return new (16u) SCE_AH_LIST;
 }
 
 sScenario::sScenario() {
@@ -91,54 +70,6 @@ sScenario::sScenario() {
 sScenario::~sScenario() {
     final();
     sScenario::mpInstance = nullptr;
-}
-
-void sScenario::init() {
-    for (u32 i = 0;;) {
-        if (mArray[i].mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArray[i].mpArray));
-        }
-        mArray[i].mpArray = nullptr;
-        mArray[i].mLength = 0;
-        mArray[i].mBufsiz = 0;
-        if (i != 8) {
-            i = i + 1u;
-        } else {
-            break;
-        }
-    }
-    mpGUISystemMsg = nullptr;
-    mAccessList[3] = nullptr;
-    mAccessList[2] = nullptr;
-    mAccessList[1] = nullptr;
-    mAccessList[0] = nullptr;
-}
-
-void sScenario::reset() {
-    final();
-    for (unsigned int i0_3 = 0;;) {
-        if (mArray[i0_3].mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArray[i0_3].mpArray));
-        }
-        mArray[i0_3].mpArray = nullptr;
-        mArray[i0_3].mLength = 0;
-        mArray[i0_3].mBufsiz = 0;
-        if (i0_3 != 8) {
-            i0_3 = i0_3 + 1u;
-        } else {
-            break;
-        }
-    }
-    mpGUISystemMsg = nullptr;
-    mAccessList[3] = nullptr;
-    mAccessList[2] = nullptr;
-    mAccessList[1] = nullptr;
-    mAccessList[0] = nullptr;
-}
-
-__attribute__((weak)) void sScenario::move() {
-    DDON_STUB("sScenario::move")
-    /* stub */
 }
 
 void sScenario::final() {
@@ -203,6 +134,129 @@ void sScenario::final() {
     }
 }
 
+void sScenario::init() {
+    for (u32 i = 0;;) {
+        if (mArray[i].mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArray[i].mpArray));
+        }
+        mArray[i].mpArray = nullptr;
+        mArray[i].mLength = 0;
+        mArray[i].mBufsiz = 0;
+        if (i != 8) {
+            i = i + 1u;
+        } else {
+            break;
+        }
+    }
+    mpGUISystemMsg = nullptr;
+    mAccessList[3] = nullptr;
+    mAccessList[2] = nullptr;
+    mAccessList[1] = nullptr;
+    mAccessList[0] = nullptr;
+}
+
+void sScenario::reset() {
+    final();
+    for (unsigned int i0_3 = 0;;) {
+        if (mArray[i0_3].mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArray[i0_3].mpArray));
+        }
+        mArray[i0_3].mpArray = nullptr;
+        mArray[i0_3].mLength = 0;
+        mArray[i0_3].mBufsiz = 0;
+        if (i0_3 != 8) {
+            i0_3 = i0_3 + 1u;
+        } else {
+            break;
+        }
+    }
+    mpGUISystemMsg = nullptr;
+    mAccessList[3] = nullptr;
+    mAccessList[2] = nullptr;
+    mAccessList[1] = nullptr;
+    mAccessList[0] = nullptr;
+}
+
+void sScenario::move() {
+    for (u32 prio = 0; prio < SCENARIO_PRIO_NUM; prio++) {
+        for (u32 i = 0; i < mArray[prio].length(); i++) {
+            cScenario* p = static_cast<cScenario*>(mArray[prio][i]->cast(cScenario::DTI));
+            if (p == nullptr) {
+                continue;
+            }
+            if (p->isDead()) {
+                if (p->checkStatus(0x20)) {
+                    release(p);
+                    i--;
+                } else if (p->checkStatus(0x2)) {
+                    p->setStatus(0x20, true);
+                    p->reqActionEnd();
+                }
+                continue;
+            }
+            if (sFlag::getInstance()->chkFlag_SystemFix(nFlag::SYSTEM_FIX_EVENT) || sFlag::getInstance()->chkFlag_SystemFix(nFlag::SYSTEM_FIX_EVENT_FSM)) {
+                continue;
+            }
+            if (sScreenShot::getInstance()->mIsSShotReq) {
+                continue;
+            }
+            if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isRequestJump()) {
+                continue;
+            }
+            if (p->getTaskType() == SCENARIO_TASK_DOOR) {
+                if (sFlag::getInstance()->chkFlag_Status(0)
+                    || sFlag::getInstance()->chkFlag_SystemFix(nFlag::SYSTEM_FIX_WARP)
+                    || sGame::getInstance()->isFadeIn()) {
+                    continue;
+                }
+            }
+            p->move();
+        }
+    }
+    nDDOUtility::updateUnitPtr(&mpGUISystemMsg);
+    if (mpGUISystemMsg != nullptr) {
+        bool isEnd = false;
+        if (mpGUISystemMsg != static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu()) {
+            isEnd = true;
+        }
+        if (mpGUISystemMsg->getResult() == uGUIBase::RESULT_EXIT || isEnd) {
+            deleteSystemMsg();
+        }
+    }
+}
+
+void sScenario::release(cScenario* p) {
+    if (p == nullptr) {
+        return;
+    }
+    lock();
+    bool find = false;
+    for (u32 i = 0; i < SCENARIO_PRIO_NUM; i++) {
+        if (mArray[i].find(p) != -1) {
+            mArray[i].erase(p);
+            find = true;
+            break;
+        }
+    }
+    unlock();
+    if (find) {
+        releaseAccess(p);
+        delete p;
+    }
+}
+
+void sScenario::deleteSystemMsg() {
+    if (mpGUISystemMsg == nullptr) {
+        return;
+    }
+    if (mpGUISystemMsg != static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+        mpGUISystemMsg->kill();
+    } else {
+        static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+    }
+    mpGUISystemMsg = nullptr;
+}
+
 cScenario* sScenario::create(SCENARIO_PRIO_ENUM prio) {
     cScenario* pSce = new (16u) cScenario(prio);
     lock();
@@ -211,19 +265,44 @@ cScenario* sScenario::create(SCENARIO_PRIO_ENUM prio) {
     return pSce;
 }
 
-__attribute__((weak)) SCE_AH_LIST* sScenario::addResource(rScenario* pr) {
-    DDON_STUB("sScenario::addResource")
-    return nullptr;
+SCE_AH_LIST* sScenario::addResource(rScenario* pr) {
+    if (pr == nullptr) {
+        return nullptr;
+    }
+    u32 task = SCENARIO_TASK_ERROR;
+    MT_CTSTR fname = pr->getPath();
+    for (u32 t = 0; t < SCENARIO_TASK_MAX; t++) {
+        if (MtString::strstr(fname, rScenario::mSubExt[t]) != nullptr) {
+            task = t;
+            break;
+        }
+    }
+    if (task == SCENARIO_TASK_ERROR) {
+        return nullptr;
+    }
+    if (mAccessList[task] != nullptr) {
+        return nullptr;
+    }
+    lock();
+    SCE_AH_LIST* pResList = new (16u) SCE_AH_LIST();
+    for (u32 i = 0; i < pr->mArray.length(); i++) {
+        cScenario* pNew = nullptr;
+        if (pr->mArray[i] != nullptr) {
+            cScenarioData* pDat = static_cast<cScenarioData*>(pr->mArray[i]->cast(cScenarioData::DTI));
+            if (pDat != nullptr) {
+                pNew = addData(pDat);
+            }
+        }
+        pResList->add(pNew);
+    }
+    mAccessList[task] = pResList;
+    unlock();
+    return pResList;
 }
 
 __attribute__((weak)) SCE_AH_LIST* sScenario::addResourceField(rScenario* pr, MtArray& ar) {
     DDON_STUB("sScenario::addResourceField")
     return nullptr;
-}
-
-__attribute__((weak)) void sScenario::release(cScenario* p) {
-    DDON_STUB("sScenario::release")
-    /* stub */
 }
 
 SCE_AH_LIST* sScenario::getAreaHitList(SCENARIO_TASK_ENUM tasktype) {
@@ -297,6 +376,14 @@ cScenario* sScenario::getScenario(u32 type, u32 no) {
     return nullptr;
 }
 
+cScenario* SCE_AH_LIST::getScenario(u32 no) {
+    if (no < mArray.mLength) {
+        return static_cast<cScenario*>(mArray.mpArray[no]);
+    } else {
+        return nullptr;
+    }
+}
+
 void sScenario::createSystemMsg(u32 textNo) {
     if (mpGUISystemMsg != nullptr) {
         if (mpGUISystemMsg != static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
@@ -336,22 +423,24 @@ void sScenario::createSystemMsg(u32 textNo) {
     }
 }
 
-void sScenario::deleteSystemMsg() {
-    if (mpGUISystemMsg == nullptr) {
-        return;
-    }
-    if (mpGUISystemMsg != static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
-        mpGUISystemMsg->kill();
-    } else {
-        static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
-    }
-    mpGUISystemMsg = nullptr;
+SCE_AH_LIST::~SCE_AH_LIST() {
 }
 
-sScenario* sScenario::mpInstance;
+void SCE_AH_LIST::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mArray", static_cast<MtObject*>(&mArray), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFileName", &mFileName, 1u, 0u);
+}
 
-MtObject* sScenario::MyDTI::newInstance() const {
-    return new (16u) sScenario;
+MtUI* SCE_AH_LIST::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+const MtDTI& sScenario::getDTI() const {
+    return sScenario::DTI;
+}
+
+const MtDTI& SCE_AH_LIST::getDTI() const {
+    return SCE_AH_LIST::DTI;
 }
 
 inline sScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

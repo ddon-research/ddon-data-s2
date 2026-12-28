@@ -90,6 +90,7 @@ public:
 public:
     class cShlShotReqInfo : public MtObject
     {
+        friend class cpShlShotCtrl;
     public:
         class MyDTI;
     public:
@@ -280,6 +281,12 @@ inline s32 cpShlShotCtrl::cShlShotReqInfo::getShotStsPrivate() const {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cpObjCollision.h"
 
+inline void cpShlShotCtrl::clearShellRequestArray() {
+    for (u32 i = 0; i < 8; ++i) {
+        mShlReqArray[i].clear();
+    }
+}
+
 inline void cpShlShotCtrl::updateTargetFromPawnTarget() {
     mTargetUId = mPawnTargetUId;
     mLockOnIndex = mPawnLockOnIndex;
@@ -289,12 +296,40 @@ inline void cpShlShotCtrl::cShlShotReqInfo::addShotSts(cpShlShotCtrl::SHL_NET_ST
     setShotStsPrivate(getShotStsPrivate() | sts);
 }
 
+inline MtAllocator* cpShlShotCtrl::cShlShotReqInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cpShlShotCtrl::cShlShotReqInfo::DTI);
+}
+
+inline s32 cpShlShotCtrl::cShlShotReqInfo::getWork() {
+    return this->mWork;
+}
+
+inline bool cpShlShotCtrl::cShlShotReqInfo::isNotifyDelete() {
+    return this->mIsNotifyDelete;
+}
+
+inline bool cpShlShotCtrl::cShlShotReqInfo::isShotSts(cpShlShotCtrl::SHL_NET_STS sts) {
+    s32 shotSts = getShotStsPrivate();
+    return (shotSts & sts) != 0;
+}
+
+inline void cpShlShotCtrl::cShlShotReqInfo::setNotifyDelete(bool isNotify, s32 work) {
+    mIsNotifyDelete = isNotify;
+    mWork = work;
+}
+
 inline void cpShlShotCtrl::cShlShotReqInfo::setShotSts(cpShlShotCtrl::SHL_NET_STS sts) {
+    // unproven
     setShotStsPrivate(sts);
 }
 
 inline void cpShlShotCtrl::cShlShotReqInfo::setShotStsPrivate(s32 NewValue) {
     mShotSts_Guard = NewValue;
+}
+
+inline void cpShlShotCtrl::cShlShotReqInfo::subShotSts(cpShlShotCtrl::SHL_NET_STS sts) {
+    setShotStsPrivate(getShotStsPrivate() & ~sts);
 }
 
 inline MtAllocator* cpShlShotCtrl::getAllocator() {

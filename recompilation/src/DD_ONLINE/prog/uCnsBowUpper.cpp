@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCnsBowUpper::getDTI() const {
-    return uCnsBowUpper::DTI;
+inline uCnsBowUpper::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsBowUpper::MyDTI uCnsBowUpper::DTI("uCnsBowUpper", &::uConstraint::DTI, 240ul, 0u, 0u);
+
+MtObject* uCnsBowUpper::MyDTI::newInstance() const {
+    return new (16u) uCnsBowUpper;
 }
 
 uCnsBowUpper::uCnsBowUpper() {
@@ -37,34 +41,6 @@ uCnsBowUpper::~uCnsBowUpper() {
     removeConstraint();
 }
 
-cResource* uCnsBowUpper::getResource() {
-    return nullptr;
-}
-
-__attribute__((weak)) void uCnsBowUpper::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsBowUpper::adjust")
-    /* stub */
-}
-
-void uCnsBowUpper::remove() {
-    removeConstraint();
-}
-
-void uCnsBowUpper::update() {
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-void uCnsBowUpper::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    if (Num == 0) {
-        return;
-    }
-    mJoint = (*pJnts)->mNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
 void uCnsBowUpper::createProperty(MtPropertyList& s) {
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpCnsBowUpperRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsBowUpper::getResource), reinterpret_cast<MT_MFUNC>(&::uConstraint::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -78,9 +54,6 @@ MtUI* uCnsBowUpper::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-void uCnsBowUpper::draw(cDraw* pDraw) {
-}
-
 void uCnsBowUpper::set(uModel* pModel, u32 JntNo, u32 Pri) {
     setModel(pModel);
     setPri(Pri);
@@ -91,11 +64,38 @@ void uCnsBowUpper::set(uModel* pModel, u32 JntNo, u32 Pri) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
-inline uCnsBowUpper::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uCnsBowUpper::update() {
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
 
-uCnsBowUpper::MyDTI uCnsBowUpper::DTI("uCnsBowUpper", &::uConstraint::DTI, 240ul, 0u, 0u);
+void uCnsBowUpper::remove() {
+    removeConstraint();
+}
 
-MtObject* uCnsBowUpper::MyDTI::newInstance() const {
-    return new (16u) uCnsBowUpper;
+void uCnsBowUpper::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    if (Num == 0) {
+        return;
+    }
+    mJoint = (*pJnts)->mNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+__attribute__((weak)) void uCnsBowUpper::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    DDON_STUB("uCnsBowUpper::adjust")
+    /* stub */
+}
+
+void uCnsBowUpper::draw(cDraw* pDraw) {
+}
+
+const MtDTI& uCnsBowUpper::getDTI() const {
+    return uCnsBowUpper::DTI;
+}
+
+cResource* uCnsBowUpper::getResource() {
+    return nullptr;
 }
 

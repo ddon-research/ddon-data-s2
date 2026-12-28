@@ -175,6 +175,31 @@ inline void cMethodConstantTimeName::cMethodConstantBase::init() {
     mKeepSync = 0;
 }
 
+inline bool cMethodConstantTimeName::cMethodConstantBase::isUse() {
+    return mUse;
+}
+
+inline void cMethodConstantTimeName::cMethodConstantBase::setRepeatMethd(u32 index, cMethodConstantTimeName::cMethodConstantBase::REPEAT_CALLBACK_PARAM_STATUS repMethodRunParamStatus, u32 repCount, f32 repTimer, bool fastmethdRun, u32 syncKeepbit) {
+    mpCallbackRepeatParamStatus = repMethodRunParamStatus;
+    mpCallbackRepeatParam = nullptr;
+    mpCallbackRepeat = nullptr;
+    mpCallbackUnUse = nullptr;
+    mIndex = index;
+    mParamVec = MtVector3(0.0f, 0.0f, 0.0f);
+    setRepeatMethodInit(repCount, repTimer, fastmethdRun, syncKeepbit);
+}
+
+inline void cMethodConstantTimeName::cMethodConstantBase::setRepeatMethodInit(u32 repCount, f32 repTimer, bool fastmethdRun, u32 syncKeepbit) {
+    mRepCountMax = repCount;
+    mTimerMax = repTimer;
+    mFirstMethoRun = fastmethdRun;
+    mTimer = 0.0f;
+    mRepCount = 0;
+    mUse = true;
+    mSyncCheck = syncKeepbit;
+    mKeepSync = syncKeepbit;
+}
+
 inline void cMethodConstantTimeName::cMethodConstantBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cMethodConstantTimeName::cMethodConstantBase::DTI)->memFree(p_addr);
 }

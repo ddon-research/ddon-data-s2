@@ -29,8 +29,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateAppraise::getDTI() const {
-    return cTalkStateAppraise::DTI;
+inline cTalkStateAppraise::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateAppraise::MyDTI cTalkStateAppraise::DTI("cTalkStateAppraise", &::cTalkState::DTI, 24ul, 0u, 0u);
+
+MtObject* cTalkStateAppraise::MyDTI::newInstance() const {
+    return new (16u) cTalkStateAppraise;
 }
 
 void* cTalkStateAppraise::operator new(size_t sz, u32 align) {
@@ -64,6 +68,22 @@ void cTalkStateAppraise::finalize() {
     this->cTalkState::finalize();
 }
 
+void cTalkStateAppraise::routineFirstTalkInit() {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp != nullptr) {
+        cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+        MsgData.setDispGrpNoFromGrpType(67u, false, true);
+        sTalkManager::getInstance()->clearSelectData();
+        static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+        sGUI* t0 = sGUI::getInstance();
+        MtString::STRING* t1 = pTalkCp->mName.value;
+        static_cast<sGUIExt*>(t0)->setNpcWindowInfo(pTalkCp->mName.ptr(), sTalkManager::getInstance()->getNpcSex(), 0u, false);
+        sTalkManager::getInstance()->setNpcWindowText(MsgData);
+    } else {
+        talkEnd();
+    }
+}
+
 void cTalkStateAppraise::update() {
     this->cTalkState::update();
     switch (getRno0()) {
@@ -94,17 +114,6 @@ void cTalkStateAppraise::update() {
     }
 }
 
-void cTalkStateAppraise::updateUnitPtr() {
-    this->cTalkState::updateUnitPtr();
-    if (mpGUIItemAppraise == nullptr) {
-        return;
-    }
-    if (mpGUIItemAppraise->isEnable()) {
-        return;
-    }
-    mpGUIItemAppraise = nullptr;
-}
-
 void cTalkStateAppraise::routineInit() {
     if (sGame::getInstance()->mCharData.isAppraiseTalked()) {
         setRno0(static_cast<u8>(2), static_cast<u8>(0));
@@ -128,22 +137,6 @@ void cTalkStateAppraise::routineInit() {
                 routineFirstTalkInit();
             }
         }
-    }
-}
-
-void cTalkStateAppraise::routineFirstTalkInit() {
-    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
-    if (pTalkCp != nullptr) {
-        cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
-        MsgData.setDispGrpNoFromGrpType(67u, false, true);
-        sTalkManager::getInstance()->clearSelectData();
-        static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
-        sGUI* t0 = sGUI::getInstance();
-        MtString::STRING* t1 = pTalkCp->mName.value;
-        static_cast<sGUIExt*>(t0)->setNpcWindowInfo(pTalkCp->mName.ptr(), sTalkManager::getInstance()->getNpcSex(), 0u, false);
-        sTalkManager::getInstance()->setNpcWindowText(MsgData);
-    } else {
-        talkEnd();
     }
 }
 
@@ -211,6 +204,17 @@ void cTalkStateAppraise::routineAppraiseMenu() {
     }
 }
 
+void cTalkStateAppraise::updateUnitPtr() {
+    this->cTalkState::updateUnitPtr();
+    if (mpGUIItemAppraise == nullptr) {
+        return;
+    }
+    if (mpGUIItemAppraise->isEnable()) {
+        return;
+    }
+    mpGUIItemAppraise = nullptr;
+}
+
 cTalkStateAppraise::cTalkStateAppraise() {
     mpGUIItemAppraise = nullptr;
 }
@@ -230,11 +234,7 @@ cTalkStateAppraise::~cTalkStateAppraise() {
 void cTalkStateAppraise::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateAppraise::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateAppraise::MyDTI cTalkStateAppraise::DTI("cTalkStateAppraise", &::cTalkState::DTI, 24ul, 0u, 0u);
-
-MtObject* cTalkStateAppraise::MyDTI::newInstance() const {
-    return new (16u) cTalkStateAppraise;
+const MtDTI& cTalkStateAppraise::getDTI() const {
+    return cTalkStateAppraise::DTI;
 }
 

@@ -30,8 +30,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopBuffBonus::getDTI() const {
-    return uGUIPopBuffBonus::DTI;
+inline uGUIPopBuffBonus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopBuffBonus::MyDTI uGUIPopBuffBonus::DTI("uGUIPopBuffBonus", &::uGUIBase::DTI, 2544ul, 0u, 0u);
+
+MtObject* uGUIPopBuffBonus::MyDTI::newInstance() const {
+    return new (16u) uGUIPopBuffBonus;
 }
 
 void* uGUIPopBuffBonus::operator new(size_t sz, u32 align) {
@@ -60,23 +64,44 @@ bool uGUIPopBuffBonus::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIPopBuffBonus::setup() {
-    DDON_STUB("uGUIPopBuffBonus::setup")
-    /* stub */
-}
-
-void uGUIPopBuffBonus::kill() {
-    this->uGUIBase::kill();
-}
-
-void uGUIPopBuffBonus::updateWait() {
-    if (!mMain.mIsChangePage) {
+void uGUIPopBuffBonus::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
         return;
     }
-    mMain.mTimer = mMain.mTimer - mDeltaTime;
-    if (0.0f >= mMain.mTimer) {
-        setupItem();
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(10), true);
+    setPlay(true);
+    setPlayingFlow(getFlow(3), true);
+    play(0.0f);
+    applyCast(mMain.mpInstNull, getInstance(3, false));
+    setInstNull(mMain.mpInstNull, true);
+    cGUIUtility::setVisible(mMain.mpInstNull, false);
+    mVar.mBaseSize = getVariableInitParamS32FromId(5);
+    mVar.mOneLineOffset = getVariableInitParamS32FromId(6);
+    setObjectMessageFromId(0x110, 0xb, "Special Bonus Buff", 0, false);
+    for (u32 i = 0; i < stMain::item_num; i++) {
+        stBonusItem& bonus = mMain.mItem[i];
+        if (i == 0) {
+            applyCast(bonus.mpInstNull, getInstance(0x135, false));
+            applyCast(bonus.mpInstAnim, getInstance(0x130, false));
+            cGUIUtility::setVisible(getInstance(0x138, false), false);
+        } else {
+            applyCast(bonus.mpInstNull, ManageDuplicateAuto(mMain.mItem[0].mpInstNull));
+            if (bonus.mpInstNull != nullptr) {
+                setInstanceExecuteTree(bonus.mpInstNull, true);
+                applyCast(bonus.mpInstAnim, bonus.mpInstNull->getDuplicateInstanceFromId(0x130));
+                cGUIUtility::setVisible(bonus.mpInstNull->getDuplicateInstanceFromId(0x138), false);
+            }
+        }
+        applyCast(bonus.mpObjMsgBonus, getObjectFromId(bonus.mpInstAnim, 4));
+        applyCast(bonus.mpObjMsgExp, getObjectFromId(bonus.mpInstAnim, 7));
+        applyCast(bonus.mpObjPolyLine, getObjectFromId(bonus.mpInstAnim, 2));
     }
+    mMain.mLineBasePos = cGUIUtility::getPosY(mMain.mItem[0].mpObjPolyLine);
+    cGUIObjPolygon* pObjPolyMask = static_cast<cGUIObjPolygon*>(getObjectFromId(0x133, 3));
+    mMain.mHeightMax = static_cast<s32>(cGUIUtility::getSize(pObjPolyMask).y);
+    setupItem();
+    setNextFunc(&uGUIPopBuffBonus::updateWait);
 }
 
 void uGUIPopBuffBonus::setupItem() {
@@ -174,16 +199,37 @@ void uGUIPopBuffBonus::setupItem() {
     }
 }
 
-__attribute__((weak)) bool uGUIPopBuffBonus::setupBonusPos(uGUIPopBuffBonus::stBonusItem& bonus) {
-    DDON_STUB("uGUIPopBuffBonus::setupBonusPos")
-    return {};
+void uGUIPopBuffBonus::updateWait() {
+    if (!mMain.mIsChangePage) {
+        return;
+    }
+    mMain.mTimer = mMain.mTimer - mDeltaTime;
+    if (0.0f >= mMain.mTimer) {
+        setupItem();
+    }
 }
 
-inline uGUIPopBuffBonus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIPopBuffBonus::kill() {
+    this->uGUIBase::kill();
+}
 
-uGUIPopBuffBonus::MyDTI uGUIPopBuffBonus::DTI("uGUIPopBuffBonus", &::uGUIBase::DTI, 2544ul, 0u, 0u);
+bool uGUIPopBuffBonus::setupBonusPos(uGUIPopBuffBonus::stBonusItem& bonus) {
+    const u32 line_num = cGUIUtility::getMsgLineNum(bonus.mpObjMsgExp);
+    const s32 line_height = line_num * mVar.mOneLineOffset;
+    const s32 height = mVar.mBaseSize + line_height;
+    if (mMain.mHeight + height < mMain.mHeightMax) {
+        cGUIUtility::setVisible(bonus.mpInstNull, true);
+        cGUIUtility::setPosY(bonus.mpInstNull, mMain.mHeight);
+        cGUIUtility::setPosY(bonus.mpObjPolyLine, mMain.mLineBasePos + line_height);
+        mMain.mHeight += height;
+        return true;
+    }
+    setObjectMessage(bonus.mpObjMsgBonus, "", 0, false);
+    setObjectMessage(bonus.mpObjMsgExp, "", 0, false);
+    return false;
+}
 
-MtObject* uGUIPopBuffBonus::MyDTI::newInstance() const {
-    return new (16u) uGUIPopBuffBonus;
+const MtDTI& uGUIPopBuffBonus::getDTI() const {
+    return uGUIPopBuffBonus::DTI;
 }
 

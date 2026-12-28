@@ -13,8 +13,37 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rEmoteGroup::getDTI() const {
-    return rEmoteGroup::DTI;
+MtObject* rEmoteGroup::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
+    return new (16u) rEmoteGroup::InfoBinary::MotDataBinary;
+}
+
+MtObject* rEmoteGroup::InfoBinary::MyDTI::newInstance() const {
+    return new (16u) rEmoteGroup::InfoBinary;
+}
+
+rEmoteGroup::InfoBinary::~InfoBinary() {
+    for (u32 i = 0; i < mMotListNum; ++i) {
+        mpMotList[i].~MotDataBinary();
+    }
+    mpMotList = nullptr;
+    mMotListNum = 0;
+}
+
+s16 rEmoteGroup::InfoBinary::getEmotionNo(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mEmo;
+        } else {
+            return -1;
+        }
+    } else {
+        return -1;
+    }
+}
+
+MtObject* rEmoteGroup::MyDTI::newInstance() const {
+    return new (16u) rEmoteGroup;
 }
 
 rEmoteGroup::~rEmoteGroup() {
@@ -90,10 +119,6 @@ bool rEmoteGroup::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rEmoteGroup::getExt() const {
-    return "peg";
-}
-
 u32 rEmoteGroup::getInfoNum() const {
     return mArrayNum;
 }
@@ -106,33 +131,8 @@ rEmoteGroup::InfoBinary* rEmoteGroup::getInfo(u32 index) const {
     }
 }
 
-MtObject* rEmoteGroup::MyDTI::newInstance() const {
-    return new (16u) rEmoteGroup;
-}
-
 const MtDTI& rEmoteGroup::InfoBinary::getDTI() const {
     return rEmoteGroup::InfoBinary::DTI;
-}
-
-rEmoteGroup::InfoBinary::~InfoBinary() {
-    for (u32 i = 0; i < mMotListNum; ++i) {
-        mpMotList[i].~MotDataBinary();
-    }
-    mpMotList = nullptr;
-    mMotListNum = 0;
-}
-
-s16 rEmoteGroup::InfoBinary::getEmotionNo(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mEmo;
-        } else {
-            return -1;
-        }
-    } else {
-        return -1;
-    }
 }
 
 rEmoteGroup::InfoBinary::MotDataBinary* rEmoteGroup::InfoBinary::getMotList(u32 index) {
@@ -143,16 +143,16 @@ u32 rEmoteGroup::InfoBinary::getMotListNum() {
     return mMotListNum;
 }
 
-MtObject* rEmoteGroup::InfoBinary::MyDTI::newInstance() const {
-    return new (16u) rEmoteGroup::InfoBinary;
+const MtDTI& rEmoteGroup::getDTI() const {
+    return rEmoteGroup::DTI;
+}
+
+MT_CTSTR rEmoteGroup::getExt() const {
+    return "peg";
 }
 
 const MtDTI& rEmoteGroup::InfoBinary::MotDataBinary::getDTI() const {
     return rEmoteGroup::InfoBinary::MotDataBinary::DTI;
-}
-
-MtObject* rEmoteGroup::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
-    return new (16u) rEmoteGroup::InfoBinary::MotDataBinary;
 }
 
 inline rEmoteGroup::InfoBinary::MotDataBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -293,6 +293,13 @@ inline void* uGUIFreeGroupChat::operator new(size_t sz, u32 align) {
     return uGUIFreeGroupChat::getAllocator()->memAlloc(sz, align, uGUIFreeGroupChat::DTI.getID());
 }
 
+inline void uGUIFreeGroupChat::updateDisp() {
+    if (this->mGUIFreeGrpChatInst.Null == nullptr || this->mGUIFreeGrpChatInst.Null->getDTI() != cGUIInstNull::DTI) {
+        return;
+    }
+    this->mGUIFreeGrpChatInst.Null->setVisible(true);
+}
+
 inline void uGUIFreeGroupChat::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIFreeGroupChat::DTI)->memFree(p_addr);
 }

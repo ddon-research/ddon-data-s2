@@ -19,17 +19,25 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundEQ::getDTI() const {
-    return rSoundEQ::DTI;
+inline rSoundEQ::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundEQ::MyDTI rSoundEQ::DTI("rSoundEQ", &::cResource::DTI, 176ul, 0u, 0u);
+
+inline rSoundEQ::cEQData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundEQ::cEQData::MyDTI rSoundEQ::cEQData::DTI("rSoundEQ::cEQData", &::MtObject::DTI, 80ul, 0u, 0u);
+
+MtObject* rSoundEQ::MyDTI::newInstance() const {
+    return new(16) rSoundEQ();
+}
+
+MtObject* rSoundEQ::cEQData::MyDTI::newInstance() const {
+    return new(16) cEQData();
 }
 
 rSoundEQ::~rSoundEQ() {
     deleteAllData();
     memFree(mpIdToIndexTbl);
-}
-
-MT_CTSTR rSoundEQ::getExt() const {
-    return "equr";
 }
 
 void rSoundEQ::createProperty(MtPropertyList& s) {
@@ -72,35 +80,6 @@ bool rSoundEQ::load(MtStream& in) {
     return true;
 }
 
-rSoundEQ::cEQData* rSoundEQ::getEQDataFromId(s32 id) {
-    if (mpIdToIndexTbl != nullptr) {
-        if (id < static_cast<int>(mIdToIndexTblNum)) {
-            if (mpIdToIndexTbl[id] != 0xFFFF) {
-                if (mpIdToIndexTbl[id] < mSoundEQ.mLength) {
-                    return static_cast<cEQData*>(mSoundEQ.mpArray[mpIdToIndexTbl[id]]);
-                }
-            }
-        }
-        return nullptr;
-    }
-    if (mSoundEQ.mLength == 0) {
-        return nullptr;
-    }
-    u32 i = 0;
-    do {
-        if (i < mSoundEQ.mLength) {
-            cEQData* pEQData = static_cast<cEQData*>(mSoundEQ.mpArray[static_cast<int>(i)]);
-            if (pEQData != nullptr) {
-                if (pEQData->mId == static_cast<unsigned int>(id)) {
-                    return pEQData;
-                }
-            }
-        }
-        i += 1u;
-    } while (i < mSoundEQ.mLength);
-    return nullptr;
-}
-
 void rSoundEQ::createIdToIndexTbl() {
     u32 eqNum = getEQDataNum();
     u32 maxId = 0;
@@ -130,16 +109,33 @@ void rSoundEQ::createIdToIndexTbl() {
     }
 }
 
-inline rSoundEQ::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundEQ::MyDTI rSoundEQ::DTI("rSoundEQ", &::cResource::DTI, 176ul, 0u, 0u);
-
-MtObject* rSoundEQ::MyDTI::newInstance() const {
-    return new(16) rSoundEQ();
-}
-
-const MtDTI& rSoundEQ::cEQData::getDTI() const {
-    return rSoundEQ::cEQData::DTI;
+rSoundEQ::cEQData* rSoundEQ::getEQDataFromId(s32 id) {
+    if (mpIdToIndexTbl != nullptr) {
+        if (id < static_cast<int>(mIdToIndexTblNum)) {
+            if (mpIdToIndexTbl[id] != 0xFFFF) {
+                if (mpIdToIndexTbl[id] < mSoundEQ.mLength) {
+                    return static_cast<cEQData*>(mSoundEQ.mpArray[mpIdToIndexTbl[id]]);
+                }
+            }
+        }
+        return nullptr;
+    }
+    if (mSoundEQ.mLength == 0) {
+        return nullptr;
+    }
+    u32 i = 0;
+    do {
+        if (i < mSoundEQ.mLength) {
+            cEQData* pEQData = static_cast<cEQData*>(mSoundEQ.mpArray[static_cast<int>(i)]);
+            if (pEQData != nullptr) {
+                if (pEQData->mId == static_cast<unsigned int>(id)) {
+                    return pEQData;
+                }
+            }
+        }
+        i += 1u;
+    } while (i < mSoundEQ.mLength);
+    return nullptr;
 }
 
 rSoundEQ::cEQData::~cEQData() {
@@ -178,12 +174,16 @@ void rSoundEQ::cEQData::copy(sSound::EQParameter* p_src, u32 id, u32 category, c
     mEQData = *p_src;
 }
 
-inline rSoundEQ::cEQData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSoundEQ::getDTI() const {
+    return rSoundEQ::DTI;
+}
 
-rSoundEQ::cEQData::MyDTI rSoundEQ::cEQData::DTI("rSoundEQ::cEQData", &::MtObject::DTI, 80ul, 0u, 0u);
+MT_CTSTR rSoundEQ::getExt() const {
+    return "equr";
+}
 
-MtObject* rSoundEQ::cEQData::MyDTI::newInstance() const {
-    return new(16) cEQData();
+const MtDTI& rSoundEQ::cEQData::getDTI() const {
+    return rSoundEQ::cEQData::DTI;
 }
 
 template MtTypedArray<rSoundEQ::cEQData>::~MtTypedArray();

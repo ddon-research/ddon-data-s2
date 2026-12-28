@@ -265,6 +265,19 @@ inline void* rEventParam::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline MT_CTSTR cEventParam::getFileName() const {
+    return mFname;
+}
+
+inline bool cEventParam::isFlag(u16 flag) const {
+    // unproven
+    return (mFlag & flag) != 0;
+}
+
+inline bool cEventParam::isFsm() {
+    return mType == TYPE_FSM;
+}
+
 inline bool cEventParam::isMovie() {
     return mType == TYPE_MOVIE;
 }

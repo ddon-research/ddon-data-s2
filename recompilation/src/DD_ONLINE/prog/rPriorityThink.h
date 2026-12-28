@@ -3782,6 +3782,7 @@ inline rPriorityThink::~rPriorityThink() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpJob04.h"
 #include "uCharacter.h"
 
 inline void cPrioThkCmd::createFollowAreaTargetDefalt(cPrioThkIO& io, uDDOModel& owner) {
@@ -3812,6 +3813,31 @@ inline cPawnAIAction* cPrioThkCmd::findActInterfaceFromIDEnable(cPrioThkIO& io, 
     return nullptr;
 }
 
+inline void cPrioThkCmd::findEnableActID(cPrioThkIO& io, uDDOModel& owner, cPrioThkCmd::cTmpResultIO& dst, MtTypedArray<cPawnAIAction>& actTbl, cGeneralPoint* pTarget) {
+    u32 act_num = actTbl.length();
+    for (u32 act_idx = 0; act_idx < act_num; ++act_idx) {
+        cPawnAIAction* p_act = actTbl[act_idx];
+        if (p_act == nullptr) {
+            continue;
+        }
+        addEnableActID(io, owner, dst, p_act, pTarget, 0, nullptr);
+    }
+}
+
+inline uDDOModel* cPrioThkCmd::getGeneralPointOwner(cGeneralPoint* pGp) {
+    if (pGp == nullptr) {
+        return nullptr;
+    }
+    MtObject* p_owner = pGp->mpOwner;
+    if (p_owner == nullptr) {
+        return nullptr;
+    }
+    if (!p_owner->isKindOf(uDDOModel::DTI)) {
+        return nullptr;
+    }
+    return static_cast<uDDOModel*>(p_owner);
+}
+
 inline uCharacter* cPrioThkCmd::getGeneralPointOwnerCharacter(cGeneralPoint* pGp) {
     if (pGp == nullptr) {
         return nullptr;
@@ -3827,6 +3853,154 @@ inline uCharacter* cPrioThkCmd::getGeneralPointOwnerCharacter(cGeneralPoint* pGp
     return p_ret;
 }
 
+inline uEnemy* cPrioThkCmd::getGeneralPointOwnerEnemy(cGeneralPoint* pGp) {
+    if (pGp == nullptr) {
+        return nullptr;
+    }
+    MtObject* p_owner = pGp->mpOwner;
+    if (p_owner == nullptr) {
+        return nullptr;
+    }
+    uEnemy* p_ret = nullptr;
+    if (p_owner->isKindOf(uEnemy::DTI)) {
+        p_ret = static_cast<uEnemy*>(p_owner);
+    }
+    return p_ret;
+}
+
+inline bool cPrioThkCmd::isEnableActInterSupportMeGuardBits(cPrioThkIO& io, uCharacter& owner, cPawnAIAction* pPwAct) const {
+    if (!owner.isHuman()) { return false; }
+    cpJob04* p_job04 = static_cast<uHuman&>(owner).mpJob04;
+    if (!p_job04) { return false; }
+    if (!p_job04->isActive()) { return false; }
+    u32 guardbits_num = p_job04->getGuardBitNum();
+    return guardbits_num <= 1;
+}
+
+inline bool cPrioThkCmd::isEnableActInterSupportOrderNoAttackOff(cPrioThkIO& io, uCharacter& owner, cPawnAIAction* pPwAct) const {
+    if (!owner.isHuman()) { return false; }
+    cAIPawnOrderParam* p_order = sAIPawnSys::getInstance()->getPawnOrderFormId(io.mActiveOrderId);
+    if (!p_order) { return false; }
+    return !p_order->isOrderFlag(0x2000);
+}
+
+inline bool cPrioThkCmd::isEnableStageWarp(cPrioThkIO& io, uDDOModel& owner) {
+    uCharacter* p_char = io.mpMasterCharacter;
+    if (p_char == nullptr) {
+        return false;
+    }
+    return p_char->isObjStatus(1);
+}
+
+inline bool cPrioThkCmd::isLanternEquip(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    cContextInterface& context = owner.getContextInterface();
+    cEquipData equipData = context.getContextEquip();
+    return equipData.isLanternEquip();
+}
+
+inline bool cPrioThkCmd::isLanternOn(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    if (!owner.isCharacter()) {
+        return false;
+    }
+    cpOcdCtrl* p_ocd_ctrl = owner.getOcdCtrlPtr();
+    if (p_ocd_ctrl == nullptr) {
+        return false;
+    }
+    return p_ocd_ctrl->isOcdActive(0x3003);
+}
+
+inline bool cPrioThkCmd::isLanternOnMaster(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    uCharacter* p_mst = io.mpMasterCharacter;
+    if (p_mst == nullptr) {
+        return false;
+    }
+    cpOcdCtrl* p_ocd_ctrl = p_mst->getOcdCtrlPtr();
+    if (p_ocd_ctrl == nullptr) {
+        return false;
+    }
+    return p_ocd_ctrl->isOcdActive(0x3003);
+}
+
+inline bool cPrioThkCmd::isOcdAlmostOilOwner(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    if (!owner.isCharacter()) {
+        return false;
+    }
+    uCharacter* pc_owner = static_cast<uCharacter*>(&owner);
+    cpOcdCtrl* p_ocd_ctrl = pc_owner->getOcdCtrlPtr();
+    if (p_ocd_ctrl == nullptr) {
+        return false;
+    }
+    if (p_ocd_ctrl->isOcdActive(0x1006)) {
+        return true;
+    }
+    cOcdBase* pOcd = p_ocd_ctrl->getObjCondition(0x1006);
+    if (pOcd != nullptr) {
+        cOcdStatusParam* pParam = pOcd->getOcdStatusParam();
+        s32 endureMax = static_cast<s32>(pParam->getEnduranceMax());
+        s32 endure = static_cast<s32>(pParam->getEndurance());
+        if (endure <= endureMax * 0.3) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool cPrioThkCmd::isOcdOilAndSpreadTimer(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    if (io.mAIPawnStateCounter[10] > 0.0f || io.mAIPawnStateCounter[11] > 0.0f) {
+        return true;
+    }
+    return false;
+}
+
+inline bool cPrioThkCmd::isOcdWepTimer(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    if (!owner.isCharacter()) {
+        return true;
+    }
+    cpOcdCtrl* p_ocd_ctrl = owner.getOcdCtrlPtr();
+    if (p_ocd_ctrl == nullptr) {
+        return true;
+    }
+    if (!p_ocd_ctrl->isOcdActive(0x1005)) {
+        return false;
+    }
+    cOcdStatusParam* p_ocd_prm = p_ocd_ctrl->getStatusParam(0x1005);
+    if (p_ocd_prm == nullptr) {
+        return true;
+    }
+    f32 act_tm = p_ocd_prm->getActiveTime();
+    f32 act_tm_max = p_ocd_prm->getActiveTimeMax();
+    f32 sub_tm = act_tm_max - act_tm;
+    if (sub_tm < 300.0f) {
+        return true;
+    }
+    return false;
+}
+
+inline cPrioThkCmd::cTmpResult* cPrioThkCmd::lotEnableActID(cPrioThkCmd::cTmpResultIO& src) {
+    u32 num = src.mResult.length();
+    if (num == 0) {
+        return nullptr;
+    }
+    s32 total_rate = 0;
+    for (u32 i = 0; i < num; ++i) {
+        cTmpResult* p_ret = src.mResult[i];
+        total_rate += p_ret->mRate;
+    }
+    s32 val = MtRandom::getInstance().randomU32() % total_rate;
+    s32 idx = 0;
+    for (; idx < static_cast<s32>(num); ++idx) {
+        cTmpResult* p_ret = src.mResult[idx];
+        if (val < p_ret->mRate) {
+            break;
+        }
+        val -= p_ret->mRate;
+    }
+    if (idx >= static_cast<s32>(num)) {
+        idx = 0;
+    }
+    return src.mResult[idx];
+}
+
 inline cPrioThkCmd::cTmpResult::cTmpResult() {
     this->mRate = 100;
     this->mpPawnAct = nullptr;
@@ -3840,6 +4014,63 @@ inline MtAllocator* cPrioThkCmd::cTmpResult::getAllocator() {
 
 inline void* cPrioThkCmd::cTmpResult::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(DTI)->memAlloc(sz, align, DTI.getID());
+}
+
+inline cPrioThkCmd::cTmpResultIO::cTmpResultIO() {
+    mResult.setAutoDelete(true);
+    mPrio = 0;
+}
+
+inline bool cPrioThkCmdAddEvaluation::isEvaTarget(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code, uCharacter* pChar) {
+    extern f32 getTargetEvaPoint(uDDOModel*, uCharacter*, u32);
+    extern uDDOModel* getTargetEvaUnit(uCharacter*);
+    cEvaluationName::cEvaluation* p_eva = pChar->getEvaluation();
+    if (p_eva == nullptr) {
+        return false;
+    }
+    f32 em_pook = getTargetEvaPoint(&owner, pChar, 5);
+    if (em_pook < mEveValueMin) {
+        return false;
+    }
+    if (em_pook > mEveValueMax) {
+        return false;
+    }
+    uDDOModel* p_chr_target = getTargetEvaUnit(pChar);
+    if (p_chr_target == nullptr) {
+        return false;
+    }
+    switch (mTargetType) {
+    case TARGET_TYPE_MINE:
+        if (p_chr_target != &owner) {
+            return false;
+        }
+        break;
+    case TARGET_TYPE_OTHER:
+        if (p_chr_target == &owner) {
+            return false;
+        }
+        break;
+    }
+    return true;
+}
+
+inline bool cPrioThkCmdAddParty::isTargetParty(uCharacter* pChar, cPrioThkIO& io, uDDOModel& owner) {
+    if (!pChar) {
+        return false;
+    }
+    if (pChar == &owner) {
+        return (mTargetPartyFlag & TARGET_PARTY_MINE) != 0;
+    }
+    if (pChar == io.mpMasterCharacter) {
+        return (mTargetPartyFlag & TARGET_PARTY_MASTER) != 0;
+    }
+    if (pChar->isPlayer() || pChar->isPawn()) {
+        return (mTargetPartyFlag & TARGET_PARTY_OTHER_PARTY) != 0;
+    }
+    if (pChar->isNpc()) {
+        return (mTargetPartyFlag & TARGET_PARTY_PARTY_NPC) == 0;
+    }
+    return (mTargetPartyFlag & TARGET_PARTY_OTHER_NPC) == 0;
 }
 
 inline cPrioThkCmdAddPartyStatus::cPrioThkCmdAddPartyStatus() {
@@ -3924,12 +4155,137 @@ inline void* cPrioThkCmdRetActInterTarget::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(DTI)->memAlloc(sz, align, DTI.getID());
 }
 
+inline void cPrioThkCmdRetCureAct::checkResultOrderCure(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    cAIPawnOrderParam* p_order = sAIPawnSys::getInstance()->getPawnOrderFormId(io.mActiveOrderId);
+    if (p_order != nullptr) {
+        if (p_order->isOrderFlag(0x400) && !p_order->isOrderFlag(0x40)) {
+            if (p_order->mOrderAttrActGroup.check(39)) {
+                io.mResultOrderAction = true;
+                io.mResultActEndOrderClear = p_order->isOrderFlag(2);
+            }
+        }
+    }
+}
+
 inline cPrioThkCmdRetHealAct::cPrioThkCmdRetHealAct() {
     // unproven
 }
 
+inline u32 cPrioThkCmdRetHealAct::checkHealing(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    extern bool isAIPawnOnActiveCircleHealing(uCharacter& target);
+    if (!owner.isCharacter()) { return 0; }
+    uCharacter* p_char = static_cast<uCharacter*>(&owner);
+    if (isAIPawnOnActiveCircleHealing(*p_char)) { return 0; }
+    u32 act_id = cPawnAIAction::convPawnActID("ATK_04_HEAL_CIRCLE");
+    cPawnAIAction* p_act = findActInterfaceFromIDEnable(io, owner, act_id);
+    if (p_act == nullptr) { return 0; }
+    io.mResultActInterID = act_id;
+    io.mResultType = cPrioThkIO::RESULT_TYPE_TARGET_POINT;
+    return 1;
+}
+
+inline u32 cPrioThkCmdRetHealAct::checkHealingPointHigh(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    extern bool isAIPawnOnActiveNormalSupport(uCharacter& target);
+    extern bool isAIPawnOnActiveNormalSupportBoost(uCharacter& target);
+    if (!owner.isCharacter()) { return 0; }
+    uCharacter* p_char = static_cast<uCharacter*>(&owner);
+    if (isAIPawnOnActiveNormalSupport(*p_char) || isAIPawnOnActiveNormalSupportBoost(*p_char)) { return 0; }
+    u32 act_id = cPawnAIAction::convPawnActID("ATK_10_SUP_HEAL");
+    cPawnAIAction* p_act = findActInterfaceFromIDEnable(io, owner, act_id);
+    if (p_act == nullptr || io.mActionSpiritStoneHealWaitTimer > 0.0f) { return 0; }
+    io.mResultActInterID = act_id;
+    io.mResultType = cPrioThkIO::RESULT_TYPE_TARGET_POINT;
+    return 1;
+}
+
+inline u32 cPrioThkCmdRetHealAct::checkHealingSpiritAreaHigh(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    extern bool isAIPawnHaveShlCreateBySelf(uCharacter& owner, const u32 shl_id);
+    if (!owner.isCharacter()) { return 0; }
+    uCharacter* p_char = static_cast<uCharacter*>(&owner);
+    if (isAIPawnHaveShlCreateBySelf(*p_char, 79) || isAIPawnHaveShlCreateBySelf(*p_char, 80)) { return 0; }
+    u32 act_id = cPawnAIAction::convPawnActID("ATK_10_CT_08");
+    cPawnAIAction* p_act = findActInterfaceFromIDEnable(io, owner, act_id);
+    if (p_act == nullptr || io.mActionSpiritStoneHealWaitTimer > 0.0f) { return 0; }
+    io.mResultActInterID = act_id;
+    io.mResultType = cPrioThkIO::RESULT_TYPE_TARGET_POINT;
+    return 1;
+}
+
+inline u32 cPrioThkCmdRetHealAct::checkHealingSpiritBitHigh(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    extern bool isAIPawnHaveShlCreateBySelf(uCharacter& owner, const u32 shl_id);
+    if (!owner.isCharacter()) { return 0; }
+    uCharacter* p_char = static_cast<uCharacter*>(&owner);
+    if (isAIPawnHaveShlCreateBySelf(*p_char, 63) || isAIPawnHaveShlCreateBySelf(*p_char, 81)) { return 0; }
+    u32 act_id = cPawnAIAction::convPawnActID("ATK_10_CT_07");
+    cPawnAIAction* p_act = findActInterfaceFromIDEnable(io, owner, act_id);
+    if (p_act == nullptr || io.mActionSpiritStoneHealWaitTimer > 0.0f) { return 0; }
+    io.mResultActInterID = act_id;
+    io.mResultType = cPrioThkIO::RESULT_TYPE_TARGET_POINT;
+    return 1;
+}
+
+inline u32 cPrioThkCmdRetHealAct::checkHealingSpot(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    extern bool isAIPawnOnActiveSpot(uCharacter& target);
+    if (!owner.isCharacter()) { return 0; }
+    uCharacter* p_char = static_cast<uCharacter*>(&owner);
+    if (isAIPawnOnActiveSpot(*p_char)) { return 0; }
+    u32 act_id = cPawnAIAction::convPawnActID("ATK_04_CT_03");
+    cPawnAIAction* p_act = findActInterfaceFromIDEnable(io, owner, act_id);
+    if (p_act == nullptr) { return 0; }
+    io.mResultActInterID = act_id;
+    io.mResultType = cPrioThkIO::RESULT_TYPE_TARGET_POINT;
+    return 1;
+}
+
+inline void cPrioThkCmdRetHealAct::checkResultOrderHeal(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    cAIPawnOrderParam* p_order = sAIPawnSys::getInstance()->getPawnOrderFormId(io.mActiveOrderId);
+    if (p_order != nullptr && p_order->isOrderFlag(1024) && !p_order->isOrderFlag(64) && p_order->mOrderAttrActGroup.check(38)) {
+        io.mResultOrderAction = true;
+        io.mResultActEndOrderClear = p_order->isOrderFlag(2);
+    }
+}
+
 inline void* cPrioThkCmdRetHealAct::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(DTI)->memAlloc(sz, align, DTI.getID());
+}
+
+inline u32 cPrioThkCmdRetStaminaHealAct::checkHealHuruwaseArrow(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code, cGeneralPoint* pTarget) {
+    extern bool isAIPawnStateCheckHuruwaseArrow(uCharacter& target);
+    if (!owner.isCharacter()) {
+        return 0;
+    }
+    u32 act_id = cPawnAIAction::convPawnActID("ATK_08_CT_09");
+    cPawnAIAction* p_act = findActInterfaceFromIDEnable(io, owner, act_id);
+    if (p_act == nullptr) {
+        return 0;
+    }
+    uDDOModel* p_dd_model = pTarget->getDDOModelOwner();
+    if (p_dd_model == nullptr) {
+        return 0;
+    }
+    if (!p_dd_model->isCharacter()) {
+        return 0;
+    }
+    uCharacter* p_chr = static_cast<uCharacter*>(p_dd_model);
+    if (isAIPawnStateCheckHuruwaseArrow(*p_chr)) {
+        return 0;
+    }
+    io.mResultActInterID = act_id;
+    io.mResultType = 1u;
+    return 1;
+}
+
+inline void cPrioThkCmdRetStaminaHealAct::checkResultOrderHeal(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    cAIPawnOrderParam* p_order = sAIPawnSys::getInstance()->getPawnOrderFormId(io.mActiveOrderId);
+    if (p_order == nullptr) {
+        return;
+    }
+    if (!p_order->isOrderFlag(0x40) && p_order->isOrderFlag(0x400)) {
+        if (p_order->mOrderAttrActGroup.check(38)) {
+            io.mResultOrderAction = true;
+            io.mResultActEndOrderClear = p_order->isOrderFlag(0x2);
+        }
+    }
 }
 
 inline cPrioThkCode::cPrioThkCode() {
@@ -3937,6 +4293,10 @@ inline cPrioThkCode::cPrioThkCode() {
     mPrio = 0;
     mID = 0;
     mCodeFlag = FLAG_NONE;
+}
+
+inline bool cPrioThkCode::getDisablePlDead() const {
+    return (mCodeFlag & FLAG_DISABLE_PL_DEAD) != 0;
 }
 
 inline void cPrioThkCode::operator delete[](void* p_addr) {
@@ -3954,6 +4314,11 @@ inline void* cPrioThkCode::operator new[](size_t sz, u32 align) {
 inline void cPrioThkIO::clearResultAll() {
     clearResultCode();
     clearResultExec();
+}
+
+inline void cPrioThkIO::resetResultNowThink() {
+    this->mCtrlPrioThinkPrio = 0;
+    this->mResultNowThinkID = 0;
 }
 
 inline void* cPrioThkCmd::operator new(size_t sz, u32 align) {

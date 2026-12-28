@@ -235,6 +235,10 @@ inline void* uGUIMailDetail::operator new(size_t sz, u32 align) {
     return uGUIMailDetail::getAllocator()->memAlloc(sz, align, uGUIMailDetail::DTI.getID());
 }
 
+inline void uGUIMailDetail::setDispPosition(const MtVector4& pos) {
+    mDispPosition = pos;
+}
+
 inline void uGUIMailDetail::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMailDetail::DTI)->memFree(p_addr);
 }

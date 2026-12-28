@@ -90,6 +90,10 @@ inline u32 cEmWorkRateCtrl::getEmWorkRateStatusNo() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cEmWorkRateCtrl::getStatusPriority(nStatusEnemy::WORKRATE_STATUS_TYPE type) const {
+    return mRegionStatusPrio[type];
+}
+
 inline void* cEmWorkRateCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cEmWorkRateCtrl::DTI)->memAlloc(sz, align, ::cEmWorkRateCtrl::DTI.::MtDTI::getID());
 }

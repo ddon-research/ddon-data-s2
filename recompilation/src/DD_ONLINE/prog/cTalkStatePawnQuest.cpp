@@ -34,8 +34,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStatePawnQuest::getDTI() const {
-    return cTalkStatePawnQuest::DTI;
+inline cTalkStatePawnQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStatePawnQuest::MyDTI cTalkStatePawnQuest::DTI("cTalkStatePawnQuest", &::cTalkState::DTI, 40ul, 0u, 0u);
+
+MtObject* cTalkStatePawnQuest::MyDTI::newInstance() const {
+    return new (16u) cTalkStatePawnQuest;
 }
 
 void* cTalkStatePawnQuest::operator new(size_t sz, u32 align) {
@@ -46,9 +50,43 @@ nTalk::TALK_STATE cTalkStatePawnQuest::getState() const {
     return nTalk::TALK_STATE_PAWN_QUEST;
 }
 
-__attribute__((weak)) void cTalkStatePawnQuest::initialize() {
-    DDON_STUB("cTalkStatePawnQuest::initialize")
-    /* stub */
+void cTalkStatePawnQuest::initialize() {
+    cTalkState::initialize();
+    mpMessage = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("MyRoom"), rArchiveListArray::convSearchId("RES_ID_MYROOM_GMD"), 0x81, false));
+    mpPawnQuestTalk = static_cast<rPawnQuestTalk*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("MyRoom"), rArchiveListArray::convSearchId("RES_ID_PAWNQUESTTALK_PQT"), 0x81, false));
+    if (!mpPawnQuestTalk) {
+        talkEnd();
+        return;
+    }
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN)->getQuestTask(0);
+    if (!pTask) {
+        talkEnd();
+        return;
+    }
+    if (sQuestManagerExt::getInstance()->canProgress(pTask->getScheduleId())) {
+        sTalkManager::getInstance()->setScheduleId(pTask->getScheduleId());
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowAutoClear(false);
+    static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowAutoColor(false);
+    static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowScheduleId(pTask->getScheduleId());
+    if (!pTask->isMyOrder()) {
+        setRno0(R0_SELECT_INIT, 0);
+    } else if (pTask->isWaitDeliver()) {
+        if (sQuestManagerExt::getInstance()->setDeliverUI(pTask->getScheduleId(), sTalkManager::getInstance()->getNpcCtrl())) {
+            setRno0(R0_DELIVER_UI, 0);
+        }
+    } else {
+        const bool canProgress = sQuestManagerExt::getInstance()->canProgress(pTask->getScheduleId());
+        if (!canProgress) {
+            const nQuest::QUEST_ID questId = pTask->getQuestId();
+            if (questId != nQuest::INVALID_QUEST_ID) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 0x170), 1, sQuestManagerExt::getInstance()->getQuestName(questId), nullptr, 0, 0, true);
+            } else {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 0x1bb), 1, nullptr, nullptr, 0, 0, true);
+            }
+        }
+        setRno0(R0_TALK_INIT, 0);
+    }
 }
 
 void cTalkStatePawnQuest::finalize() {
@@ -135,127 +173,42 @@ void cTalkStatePawnQuest::update() {
 }
 
 void cTalkStatePawnQuest::routineSelectInit() {
-    // Approximate from the ELF
     cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN)->getQuestTask(0u);
-    if (pTask != nullptr) {
-        cQuestManagerBase* t0 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN);
-        cPawnQuestManager::cPawnQuestInfo* pInfo = static_cast<cPawnQuestManager*>(t0)->getPawnQuestInfo(pTask->getScheduleId());
-        if (pInfo != nullptr) {
-            u8 t1 = pInfo->getType();
-            if (t1 != 3) {
-                if (t1 == 2) {
-                    setTalkMsg(4u);
-                    sTalkManager::getInstance()->clearSelectData();
-                    u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
-                    sQuestManagerExt* t3 = sQuestManagerExt::getInstance();
-                    bool t4 = t3->isEnableOrder(pTask->getScheduleId());
-                    if (t4) {
-                        MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 11u);
-                        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t5, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                        sTalkManager::getInstance()->addSelectData(3u, 0u, 0u);
-                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 12u);
-                        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t6, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                        sTalkManager::getInstance()->addSelectData(3u, 1u, 0u);
-                        MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 13u);
-                        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t7, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                        sTalkManager::getInstance()->addSelectData(3u, 2u, 0u);
-                        setRno0(static_cast<u8>(1), static_cast<u8>(0));
-                    } else {
-                        MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 12u);
-                        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t6, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                        sTalkManager::getInstance()->addSelectData(3u, 1u, 0u);
-                        MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 13u);
-                        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t7, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                        sTalkManager::getInstance()->addSelectData(3u, 2u, 0u);
-                        setRno0(static_cast<u8>(1), static_cast<u8>(0));
-                    }
-                } else {
-                    if (t1 == 1) {
-                        setTalkMsg(0u);
-                        sTalkManager::getInstance()->clearSelectData();
-                        u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
-                        sQuestManagerExt* t3 = sQuestManagerExt::getInstance();
-                        bool t4 = t3->isEnableOrder(pTask->getScheduleId());
-                        if (t4) {
-                            MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 11u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t5, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 0u, 0u);
-                            MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 12u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t6, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 1u, 0u);
-                            MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 13u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t7, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 2u, 0u);
-                            setRno0(static_cast<u8>(1), static_cast<u8>(0));
-                        } else {
-                            MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 12u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t6, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 1u, 0u);
-                            MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 13u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t7, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 2u, 0u);
-                            setRno0(static_cast<u8>(1), static_cast<u8>(0));
-                        }
-                    } else {
-                        sTalkManager::getInstance()->clearSelectData();
-                        u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
-                        sQuestManagerExt* t3 = sQuestManagerExt::getInstance();
-                        bool t4 = t3->isEnableOrder(pTask->getScheduleId());
-                        if (t4) {
-                            MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 11u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t5, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 0u, 0u);
-                            MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 12u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t6, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 1u, 0u);
-                            MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 13u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t7, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 2u, 0u);
-                            setRno0(static_cast<u8>(1), static_cast<u8>(0));
-                        } else {
-                            MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 12u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t6, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 1u, 0u);
-                            MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 13u);
-                            static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t7, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                            sTalkManager::getInstance()->addSelectData(3u, 2u, 0u);
-                            setRno0(static_cast<u8>(1), static_cast<u8>(0));
-                        }
-                    }
-                }
-            } else {
-                setTalkMsg(9u);
-                sTalkManager::getInstance()->clearSelectData();
-                u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
-                sQuestManagerExt* t3 = sQuestManagerExt::getInstance();
-                bool t4 = t3->isEnableOrder(pTask->getScheduleId());
-                if (t4) {
-                    MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 11u);
-                    static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t5, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                    sTalkManager::getInstance()->addSelectData(3u, 0u, 0u);
-                    MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 12u);
-                    static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t6, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                    sTalkManager::getInstance()->addSelectData(3u, 1u, 0u);
-                    MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 13u);
-                    static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t7, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                    sTalkManager::getInstance()->addSelectData(3u, 2u, 0u);
-                    setRno0(static_cast<u8>(1), static_cast<u8>(0));
-                } else {
-                    MT_CTSTR t6 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 12u);
-                    static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t6, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                    sTalkManager::getInstance()->addSelectData(3u, 1u, 0u);
-                    MT_CTSTR t7 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 13u);
-                    static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(t7, 0u, nHuman::JOB_ID_NONE, static_cast<s32>(uFinalPageIdx), true);
-                    sTalkManager::getInstance()->addSelectData(3u, 2u, 0u);
-                    setRno0(static_cast<u8>(1), static_cast<u8>(0));
-                }
-            }
-        } else {
-            talkEnd();
-        }
-    } else {
+    if (pTask == nullptr) {
         talkEnd();
+        return;
     }
+    cPawnQuestManager::cPawnQuestInfo* pInfo = static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->getPawnQuestInfo(pTask->getScheduleId());
+    if (pInfo == nullptr) {
+        talkEnd();
+        return;
+    }
+    switch (pInfo->getType()) {
+    case 1:
+        setTalkMsg(0u);
+        break;
+    case 2:
+        setTalkMsg(4u);
+        break;
+    case 3:
+        setTalkMsg(9u);
+        break;
+    }
+    MT_CTSTR msg;
+    sTalkManager::getInstance()->clearSelectData();
+    u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
+    if (sQuestManagerExt::getInstance()->isEnableOrder(pTask->getScheduleId())) {
+        msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 11u);
+        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(msg, 0u, nHuman::JOB_ID_NONE, uFinalPageIdx, true);
+        sTalkManager::getInstance()->addSelectData(3u, SELECT_GO, 0u);
+    }
+    msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 12u);
+    static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(msg, 0u, nHuman::JOB_ID_NONE, uFinalPageIdx, true);
+    sTalkManager::getInstance()->addSelectData(3u, SELECT_ORDER, 0u);
+    msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpMessage, 13u);
+    static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(msg, 0u, nHuman::JOB_ID_NONE, uFinalPageIdx, true);
+    sTalkManager::getInstance()->addSelectData(3u, SELECT_NO, 0u);
+    setRno0(R0_SELECT, 0);
 }
 
 void cTalkStatePawnQuest::routineSelect() {
@@ -336,40 +289,72 @@ void cTalkStatePawnQuest::routineNoOrder() {
     }
 }
 
-__attribute__((weak)) void cTalkStatePawnQuest::routineTalkInit() {
-    DDON_STUB("cTalkStatePawnQuest::routineTalkInit")
-    /* stub */
-}
-
-__attribute__((weak)) void cTalkStatePawnQuest::routineTalk() {
-    DDON_STUB("cTalkStatePawnQuest::routineTalk")
-    /* stub */
-}
-
-__attribute__((weak)) void cTalkStatePawnQuest::routineDeliverUI() {
-    DDON_STUB("cTalkStatePawnQuest::routineDeliverUI")
-    /* stub */
-}
-
-__attribute__((weak)) void cTalkStatePawnQuest::routineDeliver() {
-    DDON_STUB("cTalkStatePawnQuest::routineDeliver")
-    /* stub */
-}
-
-void cTalkStatePawnQuest::requestOrderQuest() {
+void cTalkStatePawnQuest::routineTalkInit() {
     cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN)->getQuestTask(0u);
-    if (pTask != nullptr) {
-        cQuestManagerBase* t0 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN);
-        static_cast<cPawnQuestManager*>(t0)->requestOrderQuest(pTask->getScheduleId());
-        setRno0(static_cast<u8>(3), static_cast<u8>(0));
-    } else {
+    if (pTask == nullptr) {
         talkEnd();
+        return;
     }
+    cPawnQuestManager::cPawnQuestInfo* pInfo = static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->getPawnQuestInfo(pTask->getScheduleId());
+    if (pInfo == nullptr) {
+        talkEnd();
+        return;
+    }
+    switch (pInfo->getType()) {
+    case cPawnQuestManager::TYPE_BATTLE:
+        setTalkMsg(rPawnQuestTalk::MSGTYPE_BATTLE_TALK);
+        break;
+    case cPawnQuestManager::TYPE_PHOTO:
+        switch (static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->getSwitchTalkType()) {
+        case -1:
+            setTalkMsg(rPawnQuestTalk::MSGTYPE_PHOTO_TALK);
+            break;
+        case 0:
+            setTalkMsg(rPawnQuestTalk::MSGTYPE_PHOTO_CLEAR);
+            break;
+        }
+        break;
+    }
+    setRno0(R0_TALK, 0);
 }
 
-__attribute__((weak)) void cTalkStatePawnQuest::dispOrderUI() {
-    DDON_STUB("cTalkStatePawnQuest::dispOrderUI")
-    /* stub */
+void cTalkStatePawnQuest::routineTalk() {
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        return;
+    }
+    if (mHasDeliver) {
+        cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN)->getQuestTask(0u);
+        if (sQuestManagerExt::getInstance()->fulfillDeliver(pTask->getScheduleId())) {
+            sQuestManagerExt::getInstance()->decideDeliverItem(pTask->getScheduleId());
+        }
+    }
+    talkEnd();
+}
+
+void cTalkStatePawnQuest::routineDeliverUI() {
+    bool isExecute = static_cast<sGUIExt*>(sGUI::getInstance())->isExecuteDeliveryItem();
+    if (isExecute) {
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteDeliveryItem();
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN)->getQuestTask(0u);
+    if (sQuestManagerExt::getInstance()->fulfillDeliver(pTask->getScheduleId())) {
+        setRno0(R0_DELIVER, 0);
+    } else {
+        setRno0(R0_NO_DELIVER, 0);
+    }
+    mHasDeliver = true;
+}
+
+void cTalkStatePawnQuest::routineDeliver() {
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN)->getQuestTask(0u);
+    if (mHasDeliver && pTask != nullptr) {
+        if (sQuestManagerExt::getInstance()->fulfillDeliver(pTask->getScheduleId())) {
+            pTask->notifyFulfillDeliverItem(sTalkManager::getInstance()->getNpcId());
+        }
+    }
+    setTalkMsg(rPawnQuestTalk::MSGTYPE_DELIVER_DELIVER);
+    setRno0(R0_TALK, 0);
 }
 
 void cTalkStatePawnQuest::setTalkMsg(u32 msgType) {
@@ -416,6 +401,52 @@ void cTalkStatePawnQuest::setTalkMsg(u32 msgType) {
     talkEnd();
 }
 
+void cTalkStatePawnQuest::requestOrderQuest() {
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN)->getQuestTask(0u);
+    if (pTask != nullptr) {
+        cQuestManagerBase* t0 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN);
+        static_cast<cPawnQuestManager*>(t0)->requestOrderQuest(pTask->getScheduleId());
+        setRno0(static_cast<u8>(3), static_cast<u8>(0));
+    } else {
+        talkEnd();
+    }
+}
+
+void cTalkStatePawnQuest::dispOrderUI() {
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN)->getQuestTask(0u);
+    if (pTask == nullptr) {
+        talkEnd();
+        return;
+    }
+    if (sQuestManagerExt::getInstance()->setOrderUI(pTask->getScheduleId(), sTalkManager::getInstance()->getNpcId())) {
+        setRno0(R0_ORDER_UI, 0);
+    } else {
+        talkEnd();
+    }
+}
+
+bool cTalkStatePawnQuest::getTalkData(u32 msgType, u32& groupSerial, u32& resType) const {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        return false;
+    }
+    cpTalkPartnerPawn* pTalkPartnerPawnCp = static_cast<cpTalkPartnerPawn*>(pTalkCp->cast(cpTalkPartnerPawn::DTI));
+    if (pTalkPartnerPawnCp == nullptr) {
+        return false;
+    }
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN)->getQuestTask(0u);
+    if (pTask == nullptr) {
+        return false;
+    }
+    rPawnQuestTalk* pPawnQuestTalk = sQuestManagerExt::getInstance()->getQuestResourceMgr()->getPawnQuestTalk(pTask->getQuestId());
+    if (pPawnQuestTalk != nullptr) {
+        if (pPawnQuestTalk->getTalkData(static_cast<rPawnQuestTalk::MSGTYPE>(msgType), pTalkPartnerPawnCp->getPersonality(), groupSerial, reinterpret_cast<rPawnQuestTalk::RESTYPE&>(resType))) {
+            return true;
+        }
+    }
+    return mpPawnQuestTalk->getTalkData(static_cast<rPawnQuestTalk::MSGTYPE>(msgType), pTalkPartnerPawnCp->getPersonality(), groupSerial, reinterpret_cast<rPawnQuestTalk::RESTYPE&>(resType));
+}
+
 void cTalkStatePawnQuest::setNpcWindow(cTalkMsgData* pMsgData) {
     if (pMsgData != nullptr) {
         cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
@@ -439,11 +470,6 @@ void cTalkStatePawnQuest::setNpcWindow(cTalkMsgData* pMsgData) {
     }
 }
 
-__attribute__((weak)) bool cTalkStatePawnQuest::getTalkData(u32 msgType, u32& groupSerial, u32& resType) const {
-    DDON_STUB("cTalkStatePawnQuest::getTalkData")
-    return {};
-}
-
 cTalkStatePawnQuest::cTalkStatePawnQuest() {
     mHasDeliver = false;
     mpPawnQuestTalk = nullptr;
@@ -456,11 +482,7 @@ cTalkStatePawnQuest::~cTalkStatePawnQuest() {
 void cTalkStatePawnQuest::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStatePawnQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStatePawnQuest::MyDTI cTalkStatePawnQuest::DTI("cTalkStatePawnQuest", &::cTalkState::DTI, 40ul, 0u, 0u);
-
-MtObject* cTalkStatePawnQuest::MyDTI::newInstance() const {
-    return new (16u) cTalkStatePawnQuest;
+const MtDTI& cTalkStatePawnQuest::getDTI() const {
+    return cTalkStatePawnQuest::DTI;
 }
 

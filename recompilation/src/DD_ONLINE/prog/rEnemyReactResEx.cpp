@@ -21,20 +21,20 @@
 extern template __attribute__((noinline)) void rTbl2<cEnemyReactRes>::allocData(unsigned int);
 #endif
 
-const MtDTI& cEnemyReactRes::getDTI() const {
-    return cEnemyReactRes::DTI;
-}
-
 inline cEnemyReactRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEnemyReactRes::MyDTI cEnemyReactRes::DTI("cEnemyReactRes", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rEnemyReactResEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEnemyReactResEx::MyDTI rEnemyReactResEx::DTI("rEnemyReactResEx", &::rTbl2Base::DTI, 328ul, 0u, 0u);
 
 MtObject* cEnemyReactRes::MyDTI::newInstance() const {
     return new (16u) cEnemyReactRes;
 }
 
-const MtDTI& rEnemyReactResEx::getDTI() const {
-    return rEnemyReactResEx::DTI;
+MtObject* rEnemyReactResEx::MyDTI::newInstance() const {
+    return new (16u) rEnemyReactResEx;
 }
 
 bool rEnemyReactResEx::loadData(MtDataReader& r, cEnemyReactRes* pData) {
@@ -44,14 +44,6 @@ bool rEnemyReactResEx::loadData(MtDataReader& r, cEnemyReactRes* pData) {
     nDDOIO::readData(r, pData->mParam0);
     nDDOIO::readData(r, pData->mParam1);
     return true;
-}
-
-MT_CTSTR rEnemyReactResEx::getExt() const {
-    return "era";
-}
-
-u32 rEnemyReactResEx::getDataVersion() const {
-    return 6;
 }
 
 bool rEnemyReactResEx::loadCore(MtDataReader& r) {
@@ -99,12 +91,20 @@ bool rEnemyReactResEx::loadCore(MtDataReader& r) {
     return this->rTbl2<cEnemyReactRes>::loadCore(r);
 }
 
-inline rEnemyReactResEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rEnemyReactResEx::getDTI() const {
+    return rEnemyReactResEx::DTI;
+}
 
-rEnemyReactResEx::MyDTI rEnemyReactResEx::DTI("rEnemyReactResEx", &::rTbl2Base::DTI, 328ul, 0u, 0u);
+MT_CTSTR rEnemyReactResEx::getExt() const {
+    return "era";
+}
 
-MtObject* rEnemyReactResEx::MyDTI::newInstance() const {
-    return new (16u) rEnemyReactResEx;
+u32 rEnemyReactResEx::getDataVersion() const {
+    return 6;
+}
+
+const MtDTI& cEnemyReactRes::getDTI() const {
+    return cEnemyReactRes::DTI;
 }
 
 template cEnemyReactRes* rTbl2<cEnemyReactRes>::getData(unsigned int);

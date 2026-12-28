@@ -227,12 +227,35 @@ inline bool cpChargeCtrl::getIsGoingNextLevel() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cpChargeCtrl::chargeReset() {
+    mNowChargeLevel = 0;
+    for (u32 i = 0; i < 5; i++) {
+        setCharge_Gi(0.0f, i);
+    }
+}
+
 inline bool cpChargeCtrl::isChargeComplete() const {
     bool result = false;
     if (mNowChargeLevel == mMaxChargeLevel) {
         result = true;
     }
     return result;
+}
+
+inline void cpChargeCtrl::setChargeSpeed(f32 chargeSpeed, u8 level) {
+    setChargeSpeed_Gi(chargeSpeed, level);
+}
+
+inline void cpChargeCtrl::setChargeSpeed_Gi(f32 NewValue, u32 index) {
+    mChargeSpeed_Gi[index] = NewValue;
+}
+
+inline void cpChargeCtrl::setCharge_Gi(f32 NewValue, u32 index) {
+    mCharge_Gi[index] = NewValue;
+}
+
+inline void cpChargeCtrl::setIsJust(bool flg) {
+    mIsJust = flg;
 }
 
 inline MtAllocator* cpChargeCtrl::getAllocator() {

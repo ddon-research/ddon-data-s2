@@ -20,6 +20,7 @@ struct SceImeParamExtended;
 class cInputTextKeyboardHook;
 class cMenuEditClanMessage;
 class sBrowser;
+class uGUICaplinkChat;
 
 // Declarations
 class sKeyboardInterface;
@@ -41,6 +42,7 @@ class sKeyboardInterface : public cSystem
 {
     friend class cMenuEditClanMessage;
     friend class sBrowser;
+    friend class uGUICaplinkChat;
 public:
     enum MODE
     {

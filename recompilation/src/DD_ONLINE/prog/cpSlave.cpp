@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpSlave::getDTI() const {
-    return cpSlave::DTI;
+inline cpSlave::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpSlave::MyDTI cpSlave::DTI("cpSlave", &::cpThinkBase::DTI, 320ul, 0u, 0u);
+
+MtObject* cpSlave::MyDTI::newInstance() const {
+    return new (16u) cpSlave;
 }
 
 void* cpSlave::operator new(size_t sz, u32 align) {
@@ -67,34 +71,32 @@ cpSlave::cpSlave() {
 cpSlave::~cpSlave() {
 }
 
-void cpSlave::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
+void cpSlave::setup() {
+    cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpModel != nullptr && mpModel->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(getOwner());
+        if (pModel != nullptr && pModel->getActionSelectPtr() != nullptr) {
+            pModel->getActionSelectPtr()->callbackGetAction.add(this, &cpSlave::callbackGetAction, "");
+        }
+    }
+    mMoveTargetPos = mpModel->mPos;
+    mBeginMyPos = mpModel->mPos;
+    mRotTargetAngle = mpModel->getFinalAngleY();
+    mMoveAngle = mpModel->getFinalAngleY();
 }
 
-void cpSlave::setup() {
-    // Approximate from the ELF
-    this->cpComponent::setup();
-    mpModel = static_cast<uDDOModel*>(getOwner());
-    if (mpModel != nullptr) {
-        if (getOwner()->isKindOf(uDDOModel::DTI)) {
-            if (mpOwner != nullptr) {
-                if (static_cast<uDDOModel*>(mpOwner)->getActionSelectPtr() != nullptr) {
-                    static_cast<uDDOModel*>(mpOwner)->getActionSelectPtr()->callbackGetAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpSlave::callbackGetAction, "");
-                }
+u32 cpSlave::callbackGetAction() {
+    u32 ActNo = checkCommand();
+    if (ActNo == 0xffffffff) {
+        if (mpModel->isHuman()) {
+            if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+                ActNo = getMoveAction();
             }
         }
     }
-    mMoveTargetPos.x = mpModel->mPos.x;
-    mMoveTargetPos.y = mpModel->mPos.y;
-    mMoveTargetPos.z = mpModel->mPos.z;
-    mMoveTargetPos.pad_ = 0.0f;
-    mBeginMyPos.x = mpModel->mPos.x;
-    mBeginMyPos.y = mpModel->mPos.y;
-    mBeginMyPos.z = mpModel->mPos.z;
-    mBeginMyPos.pad_ = 0.0f;
-    mRotTargetAngle = mpModel->getFinalAngleY();
-    mMoveAngle = mpModel->getFinalAngleY();
+    ActNo = checkCsChange(ActNo);
+    return ActNo;
 }
 
 void cpSlave::updatePtr() {
@@ -106,94 +108,6 @@ void cpSlave::updatePtr() {
         return;
     }
     mpModel = nullptr;
-}
-
-void cpSlave::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mMoveTargetPos.x = offset.x + mMoveTargetPos.x;
-    mMoveTargetPos.y = offset.y + mMoveTargetPos.y;
-    mMoveTargetPos.z = offset.z + mMoveTargetPos.z;
-    mBeginMyPos.x = offset.x + mBeginMyPos.x;
-    mBeginMyPos.y = offset.y + mBeginMyPos.y;
-    mBeginMyPos.z = offset.z + mBeginMyPos.z;
-    mTargetPos.x = offset.x + mTargetPos.x;
-    mTargetPos.y = offset.y + mTargetPos.y;
-    mTargetPos.z = offset.z + mTargetPos.z;
-}
-
-__attribute__((weak)) u32 cpSlave::callbackGetAction() {
-    DDON_STUB("cpSlave::callbackGetAction")
-    return {};
-}
-
-void cpSlave::setInterpolateType(u32 interpolate) {
-    mInterpolateType = interpolate;
-    if (mInterpolateType == 0 || mInterpolateType == 6) {
-        mInterpolateType = 1;
-        if (mpModel == nullptr) {
-            return;
-        }
-        if (mpModel->getActMgrPtr() != nullptr) {
-            const cActNetParam* pParam = mpModel->getActMgrPtr()->getActNetParam();
-            if (pParam != nullptr && pParam->mMsg == 128) {
-                if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
-                    mInterpolateType = 4;
-                    return;
-                }
-                mInterpolateType = interpolate;
-            }
-        }
-    }
-    if (mInterpolateType == 5) {
-        mForceSetPos = true;
-        mForceSetAngle = true;
-    } else if (mInterpolateType == 3) {
-        mForceSetPos = true;
-    } else if (mInterpolateType == 2) {
-        mForceSetAngle = true;
-    }
-}
-
-void cpSlave::moveInterpolate() {
-    if (!isActive()) {
-        return;
-    }
-    interpolate();
-}
-
-__attribute__((weak)) void cpSlave::updateInterpolatePos(const MtVector3& pos, bool forceSet) {
-    DDON_STUB("cpSlave::updateInterpolatePos")
-    /* stub */
-}
-
-void cpSlave::updateInterpolateAngle(f32 angle) {
-    mInterpolateAngle = mpModel->getFinalAngleY() - angle;
-    mInterpolateAngleTimer = mDefInterpolateAngleTimer;
-    mRotTargetAngle = angle;
-    if (!mFirstReceiveAngle) {
-        return;
-    }
-    mForceSetAngle = true;
-    mFirstReceiveAngle = false;
-}
-
-void cpSlave::setForceSet(u32 interpolate) {
-    if (interpolate != 5) {
-        if (interpolate == 3) {
-            mForceSetPos = true;
-        } else {
-            if (interpolate == 2) {
-                mForceSetAngle = true;
-            }
-        }
-    } else {
-        mForceSetPos = true;
-        mForceSetAngle = true;
-    }
-}
-
-__attribute__((weak)) void cpSlave::interpolate() {
-    DDON_STUB("cpSlave::interpolate")
-    /* stub */
 }
 
 u32 cpSlave::getMoveAction() {
@@ -309,48 +223,182 @@ u32 cpSlave::getMoveAction() {
     return ActNo;
 }
 
-void cpSlave::interpolatePos() {
-    // Approximate from the ELF
-    if (mForceSetPos) {
-        mpModel->resetPos(mMoveTargetPos);
-        mForceSetPos = false;
-        mInterpolatePosTimer = 0.0f;
-    } else {
-        f32 t0 = mInterpolatePosTimer;
-        if (0.0f >= t0) {
-        } else {
-            f32 deltaTime = sMain::getInstance()->mDeltaTime;
-            if (0.2f >= (t0 - deltaTime)) {
-                if (mpModel != nullptr) {
-                    f32 t4 = mInterpolateVec.y;
-                    f32 t5 = mInterpolateVec.z;
-                    mpModel->mPos.x = mpModel->mPos.x + mInterpolateVec.x;
-                    mpModel->mPos.y = mpModel->mPos.y + t4;
-                    mpModel->mPos.z = mpModel->mPos.z + t5;
-                    mpModel->mPos.pad_ = 0.0f;
-                    mInterpolatePosTimer = 0.0f;
-                } else {
-                    mInterpolatePosTimer = 0.0f;
+f32 cpSlave::getMoveTargetAngle() {
+    return mRotTargetAngle;
+}
+
+void cpSlave::setInterpolateType(u32 interpolate) {
+    mInterpolateType = interpolate;
+    if (mInterpolateType == 0 || mInterpolateType == 6) {
+        mInterpolateType = 1;
+        if (mpModel == nullptr) {
+            return;
+        }
+        if (mpModel->getActMgrPtr() != nullptr) {
+            const cActNetParam* pParam = mpModel->getActMgrPtr()->getActNetParam();
+            if (pParam != nullptr && pParam->mMsg == 128) {
+                if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+                    mInterpolateType = 4;
+                    return;
                 }
-            } else {
-                f32 t1 = mInterpolateVec.x;
-                f32 t2 = mInterpolateVec.y;
-                f32 t3 = mInterpolateVec.z;
-                if (mpModel != nullptr) {
-                    mpModel->mPos.x = mpModel->mPos.x + (t1 * (deltaTime / t0));
-                    mpModel->mPos.y = mpModel->mPos.y + (t2 * (deltaTime / t0));
-                    mpModel->mPos.z = mpModel->mPos.z + (t3 * (deltaTime / t0));
-                    mpModel->mPos.pad_ = 0.0f;
-                    mInterpolateVec.x = mInterpolateVec.x - (t1 * (deltaTime / t0));
-                    mInterpolateVec.y = mInterpolateVec.y - (t2 * (deltaTime / t0));
-                    mInterpolateVec.z = mInterpolateVec.z - (t3 * (deltaTime / t0));
-                } else {
-                    mInterpolateVec.x = t1 - (t1 * (deltaTime / t0));
-                    mInterpolateVec.y = t2 - (t2 * (deltaTime / t0));
-                    mInterpolateVec.z = t3 - (t3 * (deltaTime / t0));
-                }
-                mInterpolatePosTimer = t0 - deltaTime;
+                mInterpolateType = interpolate;
             }
+        }
+    }
+    if (mInterpolateType == 5) {
+        mForceSetPos = true;
+        mForceSetAngle = true;
+    } else if (mInterpolateType == 3) {
+        mForceSetPos = true;
+    } else if (mInterpolateType == 2) {
+        mForceSetAngle = true;
+    }
+}
+
+void cpSlave::setForceSet(u32 interpolate) {
+    if (interpolate != 5) {
+        if (interpolate == 3) {
+            mForceSetPos = true;
+        } else {
+            if (interpolate == 2) {
+                mForceSetAngle = true;
+            }
+        }
+    } else {
+        mForceSetPos = true;
+        mForceSetAngle = true;
+    }
+}
+
+void cpSlave::moveInterpolate() {
+    if (!isActive()) {
+        return;
+    }
+    interpolate();
+}
+
+void cpSlave::interpolate() {
+    u32 type = getInterpolateType();
+    switch (type) {
+    case 1:
+        interpolatePos();
+        if (mForceSetAngle) {
+            setAngle();
+        } else {
+            interpolateAngle();
+        }
+        break;
+    case 2:
+        interpolatePos();
+        setAngle();
+        break;
+    case 3:
+        if (mForceSetPos) {
+            setPos();
+        }
+        interpolateAngle();
+        break;
+    case 5:
+        if (mForceSetPos) {
+            setPos();
+        }
+        setAngle();
+        break;
+    case 6:
+        if (mpModel->isHuman()) {
+            uHuman* pHu = static_cast<uHuman*>(mpModel);
+            if (pHu->checkZoneState(nHuman::HUMAN_ZONE_STATE_RASEN_KAIDAN)) {
+                interpolatePos();
+                interpolateAngle();
+                break;
+            }
+        }
+        if (interpolatePosForMove()) {
+            interpolateAngleForMove();
+        }
+        break;
+    case 7:
+        interpolatePosForSpecialMove();
+        break;
+    default:
+        break;
+    }
+}
+
+void cpSlave::updateInterpolatePos(const MtVector3& pos, bool forceSet) {
+    mInterpolateVec = pos - mpModel->getPos();
+    mInterpolatePosTimer = mDefInterpolatePosTimer;
+    setMoveTragetPos(pos);
+    mMoveLength = (mpModel->getWorldPos() - pos).length();
+    mOldMoveLength = mMoveLength;
+    mTargetLength = mMoveLength * 0.4f;
+    mBeginMyPos = mpModel->getPos();
+    mBeginMyDir = mpModel->getQuat().getDirection();
+    cContextInterface& pInterface = mpModel->mContextInterface;
+    mPositionInterValRate = 1.0f;
+    if (pInterface.getPosReceiveInterval() > 0) {
+        mPositionInterValRate = static_cast<f32>(pInterface.getPosReceiveInterval()) / 1000.0f;
+    }
+    if (forceSet || mFirstReceivePos) {
+        mForceSetPos = true;
+        mFirstReceivePos = false;
+    } else {
+        f32 warpLength = 1000000.0f;
+        f32 warpHeight = 150.0f;
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
+            warpLength = 4000000.0f;
+            warpHeight = 600.0f;
+        }
+        if (mInterpolateVec.lengthSq() > warpLength) {
+            mForceSetPos = true;
+        } else {
+            if (fabsf(mInterpolateVec.y) > warpHeight) {
+                mForceSetPos = true;
+            }
+            mInterpolateVec.y = 0.0f;
+        }
+    }
+    if (mpModel->isHuman()) {
+        if (mpModel->getActMgrPtr() != nullptr) {
+            u32 actNo = mpModel->getActMgrPtr()->getActionNo();
+            if (actNo == 3 || actNo == 4) {
+                mIsFirstMove = false;
+            }
+        }
+    }
+}
+
+void cpSlave::updateInterpolateAngle(f32 angle) {
+    mInterpolateAngle = mpModel->getFinalAngleY() - angle;
+    mInterpolateAngleTimer = mDefInterpolateAngleTimer;
+    mRotTargetAngle = angle;
+    if (!mFirstReceiveAngle) {
+        return;
+    }
+    mForceSetAngle = true;
+    mFirstReceiveAngle = false;
+}
+
+void cpSlave::interpolatePos() {
+    if (mForceSetPos) {
+        setPos();
+    } else if (0.0f >= mInterpolatePosTimer) {
+    } else {
+        f32 deltaTime = sMain::getInstance()->getDeltaTime();
+        if (mInterpolatePosTimer - deltaTime <= 0.2f) {
+            if (mpModel != nullptr) {
+                MtVector3 pos(mpModel->getPos());
+                mpModel->setPos(pos + mInterpolateVec);
+            }
+            mInterpolatePosTimer = 0.0f;
+        } else {
+            MtVector3 add = mInterpolateVec * (deltaTime / mInterpolatePosTimer);
+            if (mpModel != nullptr) {
+                MtVector3 pos(mpModel->getPos());
+                mpModel->setPos(pos + add);
+            }
+            mInterpolateVec -= add;
+            mInterpolatePosTimer -= deltaTime;
         }
     }
 }
@@ -419,17 +467,47 @@ bool cpSlave::interpolatePosForMove() {
     return true;
 }
 
-__attribute__((weak)) void cpSlave::interpolatePosForSpecialMove() {
-    DDON_STUB("cpSlave::interpolatePosForSpecialMove")
-    /* stub */
-}
-
-f32 cpSlave::getMoveTargetAngle() {
-    return mRotTargetAngle;
-}
-
-f32 cpSlave::getMoveAngle() {
-    return mMoveAngle;
+void cpSlave::interpolatePosForSpecialMove() {
+    if (mForceSetPos) {
+        setPos();
+        return;
+    }
+    if (mInterpolatePosTimer <= 0.0f) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->getActMgrPtr() == nullptr || !mpModel->isHuman()) {
+        return;
+    }
+    f32 deltaTime = sMain::getInstance()->getDeltaTime();
+    MtVector3 targetPos = getMoveTargetPos();
+    MtVector3 myPos = mpModel->getWorldPos();
+    f32 targetAngle;
+    f32 nowAngle = mpModel->getAngle().y;
+    MtVector3 distanceVec = targetPos - mBeginMyPos;
+    f32 distance = distanceVec.length();
+    mIsMove = true;
+    minterpolateForMoveTime -= deltaTime;
+    if (minterpolateForMoveTime <= 0.0f) {
+        minterpolateForMoveTime = 0.0f;
+    }
+    if (distance < 20.0f || (targetPos - myPos).length() < 5.0f) {
+        targetPos += nDDOMath::calcVelocityXZ(22.0f * 30.0f, getRotTargetAngle());
+        mpModel->mVelocity = MtVector3::Zero;
+        targetAngle = getRotTargetAngle();
+        mIsMove = false;
+    } else {
+        targetPos += distanceVec.normalize() * 22.0f * 30.0f;
+        targetAngle = nDDOMath::getTargetRadianY(targetPos, myPos);
+    }
+    f32 rad = nDDOMath::getRadianDifference(nowAngle, targetAngle);
+    f32 speed = getMyMoveSpeed(distance);
+    if (mIsMove) {
+        mpModel->mVelocity = nDDOMath::calcVelocityXZ(speed, targetAngle);
+    }
+    mMoveAngle = targetAngle;
 }
 
 const MtVector3& cpSlave::getTargetPos() {
@@ -453,11 +531,28 @@ u32 cpSlave::getTargetUID() {
     }
 }
 
-inline cpSlave::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpSlave::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mMoveTargetPos.x = offset.x + mMoveTargetPos.x;
+    mMoveTargetPos.y = offset.y + mMoveTargetPos.y;
+    mMoveTargetPos.z = offset.z + mMoveTargetPos.z;
+    mBeginMyPos.x = offset.x + mBeginMyPos.x;
+    mBeginMyPos.y = offset.y + mBeginMyPos.y;
+    mBeginMyPos.z = offset.z + mBeginMyPos.z;
+    mTargetPos.x = offset.x + mTargetPos.x;
+    mTargetPos.y = offset.y + mTargetPos.y;
+    mTargetPos.z = offset.z + mTargetPos.z;
+}
 
-cpSlave::MyDTI cpSlave::DTI("cpSlave", &::cpThinkBase::DTI, 320ul, 0u, 0u);
+f32 cpSlave::getMoveAngle() {
+    return mMoveAngle;
+}
 
-MtObject* cpSlave::MyDTI::newInstance() const {
-    return new (16u) cpSlave;
+const MtDTI& cpSlave::getDTI() const {
+    return cpSlave::DTI;
+}
+
+void cpSlave::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

@@ -22,7 +22,11 @@ class rGUI;
 class rGUIFont;
 class rMaterial;
 class sScene;
+class uDPEnvMap;
+class uEnvMap;
 class uFog;
+class uProjectionEffect;
+class uReflectionMap;
 class uScreenSpace;
 class uSky;
 class uVtxDisplacementCtrl;
@@ -55,7 +59,11 @@ class rTexture : public cResource
     friend class rTextureMemory;
     friend class rTexturePNG;
     friend class sScene;
+    friend class uDPEnvMap;
+    friend class uEnvMap;
     friend class uFog;
+    friend class uProjectionEffect;
+    friend class uReflectionMap;
     friend class uScreenSpace;
     friend class uSky;
     friend class uVtxDisplacementCtrl;
@@ -255,6 +263,10 @@ inline void* rTexturePNG::operator new(size_t sz, void* p_addr) {
 inline u32 rTexture::getHeight() const {
     // unproven
     return this->mOrgHeight;
+}
+
+inline const rTexture::SHFACTOR& rTexture::getSHFactor() const {
+    return mSHFactor;
 }
 
 inline u32 rTexture::getWidth() const {

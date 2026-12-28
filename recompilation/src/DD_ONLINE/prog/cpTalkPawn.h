@@ -126,6 +126,34 @@ inline u32 cpTalkPawn::getSex() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cpTalkPawn::getPersonality() {
+    return mPersonality;
+}
+
+inline bool cpTalkPawn::loadMsgArc(TICKET& ticket, MT_CTSTR name) {
+    
+    bool ret = false;
+    if (ticket != sArchiveManager::INVALID_TICKET) {
+        if (sArchiveManager::getInstance()->isEnableArcTag(rArchiveListArray::convTagId(name))) {
+            sArchiveManager::getInstance()->addTagEx(ticket, rArchiveListArray::convTagId(name));
+            ret = true;
+        }
+        if (ret) {
+            sArchiveManager::getInstance()->attestationTicket(ticket);
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void cpTalkPawn::setPersonality(s32 per) {
+    mPersonality = per;
+}
+
+inline void cpTalkPawn::setSex(s32 sex) {
+    mSex = sex;
+}
+
 inline MtAllocator* cpTalkPawn::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpTalkPawn::DTI);
 }

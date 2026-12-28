@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPrimBuffer::getDTI() const {
-    return cPrimBuffer::DTI;
+inline cPrimBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPrimBuffer::MyDTI cPrimBuffer::DTI("cPrimBuffer", &::cPrimObj::DTI, 40ul, 0u, 0u);
+
+MtObject* cPrimBuffer::MyDTI::newInstance() const {
+    return new (16u) cPrimBuffer;
 }
 
 void* cPrimBuffer::operator new(size_t sz, u32 align) {
@@ -31,18 +35,18 @@ cPrimBuffer::cPrimBuffer() {
 cPrimBuffer::~cPrimBuffer() {
 }
 
-MtUI* cPrimBuffer::createUI(MtProperty& prop) {
-    return nullptr;
-}
-
-void cPrimBuffer::createProperty(MtPropertyList& prop_list) {
-}
-
 void cPrimBuffer::resetBuffer() {
     mVBSize = 0;
     mUsedVBSize = 0;
     mpCurrentVB = nullptr;
     mpAllocVB = nullptr;
+}
+
+MtUI* cPrimBuffer::createUI(MtProperty& prop) {
+    return nullptr;
+}
+
+void cPrimBuffer::createProperty(MtPropertyList& prop_list) {
 }
 
 void cPrimBuffer::reserveBuffer(u32 size) {
@@ -54,11 +58,7 @@ void cPrimBuffer::reserveBuffer(u32 size) {
     mUsedVBSize = 0;
 }
 
-inline cPrimBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPrimBuffer::MyDTI cPrimBuffer::DTI("cPrimBuffer", &::cPrimObj::DTI, 40ul, 0u, 0u);
-
-MtObject* cPrimBuffer::MyDTI::newInstance() const {
-    return new (16u) cPrimBuffer;
+const MtDTI& cPrimBuffer::getDTI() const {
+    return cPrimBuffer::DTI;
 }
 

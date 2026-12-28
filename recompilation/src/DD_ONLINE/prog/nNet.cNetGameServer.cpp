@@ -15,15 +15,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataClientPartyListInfo::getDTI() const {
-    return CDataClientPartyListInfo::DTI;
-}
-
 inline CDataClientPartyListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataClientPartyListInfo::MyDTI CDataClientPartyListInfo::DTI("CDataClientPartyListInfo", &::CDataPartyListInfo::DTI, 112ul, 0u, 0u);
 
 MtObject* CDataClientPartyListInfo::MyDTI::newInstance() const {
     return new (16u) CDataClientPartyListInfo;
+}
+
+const MtDTI& CDataClientPartyListInfo::getDTI() const {
+    return CDataClientPartyListInfo::DTI;
 }
 

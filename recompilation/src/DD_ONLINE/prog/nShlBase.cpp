@@ -11,7 +11,24 @@
 #define DDON_STUB(name)
 #endif
 
-nShlBase::cShlFuwaMove::~cShlFuwaMove() {
+inline nShlBase::cShlStickContextInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nShlBase::cShlStickContextInfo::MyDTI nShlBase::cShlStickContextInfo::DTI("nShlBase::cShlStickContextInfo", &::MtObject::DTI, 64ul, 0u, 0u);
+
+MtObject* nShlBase::cShlStickContextInfo::MyDTI::newInstance() const {
+    return new (16u) nShlBase::cShlStickContextInfo;
+}
+
+void* nShlBase::cShlStickContextInfo::operator new(size_t sz, u32 align) {
+    return ::nShlBase::cShlStickContextInfo::getAllocator()->memAlloc(sz, align, ::nShlBase::cShlStickContextInfo::DTI.getID());
+}
+
+void nShlBase::cShlStickContextInfo::operator delete(void* p_addr) {
+    ::nShlBase::cShlStickContextInfo::getAllocator()->memFree(p_addr);
+}
+
+const MtDTI& nShlBase::cShlStickContextInfo::getDTI() const {
+    return nShlBase::cShlStickContextInfo::DTI;
 }
 
 void nShlBase::cShlFuwaMove::update(f32 deltaTime) {
@@ -176,26 +193,5 @@ void nShlBase::cShlFuwaMove::update(f32 deltaTime) {
         }
     }
     mPos.pad_ = 0.0f;
-}
-
-const MtDTI& nShlBase::cShlStickContextInfo::getDTI() const {
-    return nShlBase::cShlStickContextInfo::DTI;
-}
-
-void* nShlBase::cShlStickContextInfo::operator new(size_t sz, u32 align) {
-    return ::nShlBase::cShlStickContextInfo::getAllocator()->memAlloc(sz, align, ::nShlBase::cShlStickContextInfo::DTI.getID());
-}
-
-void nShlBase::cShlStickContextInfo::operator delete(void* p_addr) {
-    ::nShlBase::cShlStickContextInfo::getAllocator()->memFree(p_addr);
-}
-
-inline nShlBase::cShlStickContextInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nShlBase::cShlStickContextInfo::MyDTI nShlBase::cShlStickContextInfo::DTI("nShlBase::cShlStickContextInfo", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* nShlBase::cShlStickContextInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) ::nShlBase::cShlStickContextInfo;
 }
 

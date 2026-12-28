@@ -177,6 +177,26 @@ inline cPrimTagList::ObjState* cPrimTagList::getCurrentState() {
     return &mStack[mCurrentStack - 1];
 }
 
+inline cPrimTagList::IndexTag* cPrimTagList::getIndexTags(u32 tag_no) const {
+    // unproven
+    if (tag_no >= mStack[mCurrentStack - 1].tag_num) {
+        return nullptr;
+    }
+    return &mStack[mCurrentStack - 1].index_ptr[tag_no];
+}
+
+inline u32 cPrimTagList::getNumOfTags() const {
+    // unproven
+    return mStack[mCurrentStack - 1].tag_num;
+}
+
+inline cPrimTagList::IndexTag& cPrimTagList::IndexTag::operator=(const cPrimTagList::IndexTag& tag) {
+    // unproven
+    prim_addr = tag.prim_addr;
+    depth = tag.depth;
+    return *this;
+}
+
 inline cPrimTagList::PrimTag::PrimTag(const nPrim::Material& mat, const nPrim::DepthOrder& dp, cPrimBuffer* pp, void* pm, void* va, void* ia, u32 v_cnt, u32 i_cnt) : material(mat), depth(dp), p_primbuffer(pp), p_metadata(pm), v_addr(va), i_addr(ia), vtx_cnt(v_cnt), idx_cnt(i_cnt) {
 }
 

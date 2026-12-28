@@ -187,6 +187,15 @@ inline void uShlArrowRainCtrl::setUseArrowNum(u32 num) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
 
+inline MtAllocator* cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI);
+}
+
+inline s32 cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::getExplodeShlNo() const {
+    return this->explodeShlNo;
+}
+
 inline void* cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI)->memAlloc(sz, align, ::cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI.::MtDTI::getID());
 }

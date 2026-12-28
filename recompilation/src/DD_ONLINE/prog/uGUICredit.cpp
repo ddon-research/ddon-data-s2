@@ -867,12 +867,24 @@ static CREDIT_WORK credit_tbl[810] = {
     {0, -1, 5, 0, 0, -1, 0},
 };
 
-const MtDTI& uGUICredit::getDTI() const {
-    return uGUICredit::DTI;
+inline uGUICredit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICredit::MyDTI uGUICredit::DTI("uGUICredit", &::uGUIBase::DTI, 6224ul, 0u, 0u);
+
+inline uGUICredit::cElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICredit::cElement::MyDTI uGUICredit::cElement::DTI("uGUICredit::cElement", &::MtObject::DTI, 96ul, 0u, 0u);
+
+MtObject* uGUICredit::MyDTI::newInstance() const {
+    return new (16u) uGUICredit;
 }
 
 void* uGUICredit::operator new(size_t sz, u32 align) {
     return uGUICredit::getAllocator()->memAlloc(sz, align, uGUICredit::DTI.getID());
+}
+
+MtObject* uGUICredit::cElement::MyDTI::newInstance() const {
+    return new (16u) cElement;
 }
 
 uGUICredit::uGUICredit() : uGUIBase(0u, false) {
@@ -936,14 +948,56 @@ uGUICredit::~uGUICredit() {
     }
 }
 
-__attribute__((weak)) bool uGUICredit::loadResource() {
-    DDON_STUB("uGUICredit::loadResource")
-    return {};
+bool uGUICredit::loadResource() {
+    if (mpGUIRes == nullptr) {
+        mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId("RES_ID_CREDIT00_GUI"), 0x81, 0x54bf5a86));
+        if (mpGUIRes == nullptr) {
+            return false;
+        }
+    }
+    if (mCreditType == TYPE_FROMENDING) {
+        if (mpSoundRes == nullptr) {
+            mpSoundRes = static_cast<rSoundStreamRequest*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId("RES_ID_BGM_SYSTEM_STQR"), 0x81, 0));
+            if (mpSoundRes == nullptr) {
+                return false;
+            }
+        }
+    }
+    if (mpGUIMsg == nullptr) {
+        mpGUIMsg = static_cast<rGUIMessage*>(uiCreateResource(getArcTag(0), rArchiveListArray::convSearchId("RES_ID_UGUI_CREDITS_GMD"), 0x81, 0));
+        if (mpGUIMsg == nullptr) {
+            return false;
+        }
+    }
+    for (u32 i = 0; i < LOGO_MAX; i++) {
+        MtString resId;
+        resId.format("RES_ID_LOGO%02d_TEX", i);
+        if (mpTexLogo[i] == nullptr) {
+            mpTexLogo[i] = static_cast<rTexture*>(uiCreateResource(getArcTag(1), rArchiveListArray::convSearchId(resId.ptr()), 0x81, 0));
+            if (mpTexLogo[i] == nullptr) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) void uGUICredit::setup() {
     DDON_STUB("uGUICredit::setup")
     /* stub */
+}
+
+u32 uGUICredit::evCtrlSkip(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 1;
+}
+
+void uGUICredit::updateInit() {
+    if (mCreditType == 1) {
+        sGame::getInstance()->fadeIn(30.0f, 0u);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mpSoundRes, 34u, reinterpret_cast<const uintptr>(this), static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICredit::updateWait);
 }
 
 void uGUICredit::kill() {
@@ -963,25 +1017,6 @@ void uGUICredit::moveInput() {
         return;
     }
     mpCtrl->execute();
-}
-
-void uGUICredit::moveEvent() {
-    if (mInputEventId != 66) {
-        return;
-    }
-    if (mCreditType == 1) {
-        sGame::getInstance()->fadeOut(30.0f, 0u);
-        static_cast<sSoundExt*>(sSound::getInstance())->fadeOutStream(mpSoundRes, 31u, 0xFFFFFFFFFFFFFFFFul, 1000u, sSoundExt::STREAM_SEARCH_KEY_RESOURCE_REQNO);
-    }
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICredit::updateFadeOut);
-}
-
-void uGUICredit::updateInit() {
-    if (mCreditType == 1) {
-        sGame::getInstance()->fadeIn(30.0f, 0u);
-        static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mpSoundRes, 34u, reinterpret_cast<const uintptr>(this), static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-    }
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICredit::updateWait);
 }
 
 void uGUICredit::updateWait() {
@@ -1008,6 +1043,17 @@ void uGUICredit::updateWait() {
     updateDisp();
 }
 
+void uGUICredit::moveEvent() {
+    if (mInputEventId != 66) {
+        return;
+    }
+    if (mCreditType == 1) {
+        sGame::getInstance()->fadeOut(30.0f, 0u);
+        static_cast<sSoundExt*>(sSound::getInstance())->fadeOutStream(mpSoundRes, 31u, 0xFFFFFFFFFFFFFFFFul, 1000u, sSoundExt::STREAM_SEARCH_KEY_RESOURCE_REQNO);
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICredit::updateFadeOut);
+}
+
 void uGUICredit::updateFadeOut() {
     mSpdRate = 1.0f;
     if (mCreditType == 1) {
@@ -1019,11 +1065,6 @@ void uGUICredit::updateFadeOut() {
     } else {
         mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICredit::updateExit);
     }
-}
-
-void uGUICredit::updateExit() {
-    setPS4ShareNG(false);
-    end();
 }
 
 void uGUICredit::updateDisp() {
@@ -1089,29 +1130,17 @@ void uGUICredit::updateDisp() {
     }
 }
 
-u32 uGUICredit::evCtrlSkip(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 1;
+void uGUICredit::updateExit() {
+    setPS4ShareNG(false);
+    end();
 }
 
-inline uGUICredit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICredit::MyDTI uGUICredit::DTI("uGUICredit", &::uGUIBase::DTI, 6224ul, 0u, 0u);
-
-MtObject* uGUICredit::MyDTI::newInstance() const {
-    return new (16u) uGUICredit;
+const MtDTI& uGUICredit::getDTI() const {
+    return uGUICredit::DTI;
 }
 
 const MtDTI& uGUICredit::cElement::getDTI() const {
     return uGUICredit::cElement::DTI;
-}
-
-inline uGUICredit::cElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICredit::cElement::MyDTI uGUICredit::cElement::DTI("uGUICredit::cElement", &::MtObject::DTI, 96ul, 0u, 0u);
-
-MtObject* uGUICredit::cElement::MyDTI::newInstance() const {
-    return new (16u) cElement;
 }
 
 template MtTypedArray<uGUICredit::cElement>::~MtTypedArray();

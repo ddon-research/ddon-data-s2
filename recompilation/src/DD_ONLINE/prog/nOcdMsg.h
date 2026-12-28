@@ -277,9 +277,14 @@ inline bool nObjCondition::stHolyAbsorpReqInfo::isSeted() const {
     return this->mIsSeted;
 }
 
+#include <string.h>
 inline void nObjCondition::stHolyAbsorpReqInfo::clear() {
     mReqMsg.clear();
     mIsSeted = false;
+}
+
+inline const nObjCondition::stHolyAbsorpReqMsg& nObjCondition::stHolyAbsorpReqInfo::getReqMsg() const {
+    return mReqMsg;
 }
 
 inline void nObjCondition::stHolyAbsorpReqInfo::setReqMsg(const nObjCondition::stHolyAbsorpReqMsg& msg) {
@@ -303,8 +308,41 @@ inline void nObjCondition::stHolyAbsorpReqMsg::copy(const nObjCondition::stHolyA
     mHealVal = msg.mHealVal;
 }
 
+inline u32 nObjCondition::stHolyAbsorpReqMsg::getAtkUID() const {
+    return mAtkUID;
+}
+
+inline u16 nObjCondition::stHolyAbsorpReqMsg::getHealVal() const {
+    return mHealVal;
+}
+
+inline void nObjCondition::stHolyAbsorpReqMsg::setAtkUID(u32 atkUID) {
+    mAtkUID = atkUID;
+}
+
+inline void nObjCondition::stHolyAbsorpReqMsg::setDfdUID(u32 dfdUID) {
+    mDfdUID = dfdUID;
+}
+
+inline void nObjCondition::stHolyAbsorpReqMsg::setHealVal(u16 heal) {
+    mHealVal = heal;
+}
+
 inline nObjCondition::stHolyAbsorpReqMsg::stHolyAbsorpReqMsg() {
     clear();
+}
+
+inline void nObjCondition::stOcdActiveInfo::reset() {
+    memset(this, 0, sizeof(*this));
+}
+
+inline nObjCondition::stOcdActiveInfo::stOcdActiveInfo() {
+    reset();
+}
+
+inline void nObjCondition::stOcdActiveMsg::copy(const nObjCondition::stOcdActiveMsg& src) {
+    mOcdUIDMsg = src.mOcdUIDMsg;
+    mOcdActiveLvMsg = src.mOcdActiveLvMsg;
 }
 
 inline void nObjCondition::stOcdActiveMsg::reset() {
@@ -312,6 +350,11 @@ inline void nObjCondition::stOcdActiveMsg::reset() {
     mOcdUIDMsg = 0u;
     mOcdActiveLvMsg = 0u;
     mIsStandby = false;
+}
+
+inline void nObjCondition::stOcdActiveMsg::setOcdActiveMsg(const nObjCondition::stOcdActiveMsg& src) {
+    copy(src);
+    mIsStandby = true;
 }
 
 inline nObjCondition::stOcdActiveMsg::stOcdActiveMsg() : mOcdUIDMsg(0), mOcdActiveLvMsg(0), mIsStandby(false) {

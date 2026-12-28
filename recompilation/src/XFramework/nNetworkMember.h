@@ -16,6 +16,7 @@ class MtProperty;
 class MtPropertyList;
 class MtUI;
 namespace nNetwork { class Match; }
+namespace nNetwork { class Session; }
 namespace nNetwork { class SessionDatabase; }
 namespace nNetwork { class SessionDriver; }
 namespace nNetwork { class VoiceChat; }
@@ -38,6 +39,7 @@ namespace nNetwork {
     class Member : public ::MtObject
     {
         friend class nNetwork::Match;
+        friend class nNetwork::Session;
         friend class nNetwork::SessionDatabase;
         friend class nNetwork::SessionDriver;
         friend class nNetwork::VoiceChat;
@@ -190,8 +192,16 @@ inline u32 nNetwork::Member::getGroup() const {
 #include "../MT/MtMemoryAllocator.h"
 
 #include <string.h>
+inline const u8* nNetwork::Member::getConfig() const {
+    return mConfig;
+}
+
 inline s32 nNetwork::Member::getRouteIndex() const {
     return this->mRouteIndex;
+}
+
+inline u32 nNetwork::Member::getTag() const {
+    return mTag;
 }
 
 inline void nNetwork::Member::setConfig(const void* bin) {

@@ -1336,6 +1336,17 @@ inline uGUINewspaper::cScrollRewardSummaryInfoList::cScrollRewardSummaryInfoList
 #include "../../MT/MtMemoryAllocator.h"
 #include "uGUIPopDetail01.h"
 
+inline void uGUINewspaper::clearRankingFocus() {
+    // unproven
+    mRankingScrollbar.setEnableKey(false);
+    mRankingScrollbar.setAutoDispPointer(false);
+    mRankingScrollbar.mCursor.setIsPosPointerReqAuto(false);
+    mRankingScrollbar.mCursor.setVisible(false);
+    if (mRankingScrollbar.mInfoArray.length() != 0) {
+        mRankingScrollbar.clearCursorFocus();
+    }
+}
+
 inline void uGUINewspaper::clearRewardDetailDisp() {
     mRewardDetailScrollbar.clearInfo();
     mRewardDetailListNum = 0;
@@ -1344,6 +1355,41 @@ inline void uGUINewspaper::clearRewardDetailDisp() {
             mRewardDetailList[idx].mpNull->setVisible(false);
         }
     }
+}
+
+inline void uGUINewspaper::clearRewardDisp() {
+    mRewardSummaryScrollbar.clearInfo();
+    mRewardSummaryListNum = 0;
+    for (u32 idx = 0; idx < REWARD_SUMMARY_MAX; idx++) {
+        if (mRewardSummaryList[idx].mpNull != nullptr) {
+            mRewardSummaryList[idx].mpNull->setVisible(false);
+        }
+    }
+}
+
+inline s32 uGUINewspaper::getLandID(s32 areaId) {
+    s32 landId = -1;
+    if (areaId >= 0) {
+        landId = 0;
+        if (areaId != 0) {
+            landId = sGame::getInstance()->getLandId(areaId);
+        }
+    }
+    return landId;
+}
+
+inline s32 uGUINewspaper::getListIndex() {
+    s32 index = -1;
+    if (mRewardType == EVENTRWD_CATE_BORDER) {
+        index = mRewardSummaryScrollbar.length() - 1 - mRewardSummaryScrollbar.getCurrentPos();
+    } else if (mRewardType == EVENTRWD_CATE_RANKING) {
+        index = mRewardSummaryScrollbar.getCurrentPos();
+    }
+    return index;
+}
+
+inline MtVector2 uGUINewspaper::getMapPos(u32 areaId) {
+    return sGame::getInstance()->getNewsMapPoint(areaId);
 }
 
 inline MT_CTSTR uGUINewspaper::getQuestName(u32 ArrayIndex, u32 AreaNo) {
@@ -1372,6 +1418,14 @@ inline u32 uGUINewspaper::getQuestSId(u32 ArrayIndex, u32 AreaNo) {
     return t1->getScheduleId();
 }
 
+inline u32 uGUINewspaper::getRankingCategoryNum() {
+    u32 num = 0;
+    if (mIsCreateRanking) {
+        num++;
+    }
+    return num;
+}
+
 inline u32 uGUINewspaper::getRewardCategoryNum() {
     u32 num = 0;
     if (mHasBorderReward) {
@@ -1381,6 +1435,35 @@ inline u32 uGUINewspaper::getRewardCategoryNum() {
         num++;
     }
     return num;
+}
+
+inline u32 uGUINewspaper::getRewardItemNumNorm(const nQuest::cGUINewspaperSetQuestInfo* pQuest) {
+    u32 ret = 0;
+    if (!pQuest->isCleared()) {
+        for (; ret <= 4; ret++) {
+            if (pQuest->getSelectReward(ret) == 0) {
+                break;
+            }
+        }
+    }
+    return ret;
+}
+
+inline u32 uGUINewspaper::getRewardItemNumRand(const nQuest::cGUINewspaperSetQuestInfo* pQuest) {
+    u32 randNum = pQuest->getRandomRewardNum();
+    if (randNum > 3) {
+        randNum = 0;
+    }
+    return randNum;
+}
+
+inline s32 uGUINewspaper::getSelectAreaID() {
+    s32 areaId = -1;
+    cScrollAreaItemList* pInfo = static_cast<cScrollAreaItemList*>(mAreaScrollbar.getInfo(mAreaScrollbar.getCurrentPos()));
+    if (pInfo != nullptr) {
+        areaId = pInfo->mAreaId;
+    }
+    return areaId;
 }
 
 inline void uGUINewspaper::hideDetail() {
@@ -1396,8 +1479,69 @@ inline void uGUINewspaper::hideQuestInfoPopup() {
     }
 }
 
+inline void uGUINewspaper::initEventInfoActiveControl() {
+    mControls.setCategoryFocus(CONTROL_CATEGORY_EVENTINFO, true);
+    mControls.enablePadControl(MGR_ID_EVENTINFO);
+    mControls.enablePadControl(MGR_ID_EVENTCMN);
+    mControls.setCurrentPos(MGR_ID_EVENTINFO, 0);
+}
+
+inline void uGUINewspaper::initEventPage() {
+    updateEvent();
+    updateEventCommon();
+    updateEventMyInfo();
+}
+
+inline bool uGUINewspaper::isBonusQuest(const nQuest::cGUINewspaperSetQuestInfo* pQuest) {
+    if (pQuest == nullptr) {
+        return false;
+    }
+    return pQuest->isPartyBonus();
+}
+
+inline bool uGUINewspaper::isDispCurrencyType(u32 itemId) {
+    bool isDispCurrency = false;
+    nCharacter::E_WALLET_POINT_TYPE walletType = sItemManager::getInstance()->isCurrency(itemId);
+    if (walletType == nCharacter::WALLET_POINT_TYPE_GOLD || walletType == nCharacter::WALLET_POINT_TYPE_RIM || walletType == nCharacter::WALLET_POINT_TYPE_ORB) {
+        isDispCurrency = true;
+    }
+    return isDispCurrency;
+}
+
 inline bool uGUINewspaper::isEnableRewardCmdButton() {
     return getRewardCategoryNum() >= 2;
+}
+
+inline bool uGUINewspaper::isEndQuest(const nQuest::cGUINewspaperSetQuestInfo* pQuest) {
+    if (pQuest == nullptr) {
+        return false;
+    }
+    const MtTime time = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
+    return (pQuest->getEndDistributionDate().getTime() - time.getTime()) <= 43200;
+}
+
+inline bool uGUINewspaper::isExistItem(u32 itemID) {
+    bool ret = false;
+    if (sItemManager::getInstance()->getItemParam(itemID) != nullptr) {
+        ret = true;
+    }
+    return ret;
+}
+
+inline bool uGUINewspaper::isHoldingCycleContent() {
+    const nQuest::cCycleContentsInfo* pinfo = sQuestManagerExt::getInstance()->getHoldingCycleContentsInfo(mNowEventNo);
+    if (pinfo == nullptr) {
+        return false;
+    }
+    return pinfo->getCycleContentsPeriodRealTime() != nQuest::CYCLE_CONTENTS_PERIOD_NONE;
+}
+
+inline bool uGUINewspaper::isPartyQuest(const nQuest::cGUINewspaperSetQuestInfo* pQuest) {
+    if (pQuest == nullptr) {
+        return false;
+    }
+    const nQuest::cGUINewspaperSetQuestInfoList& list = sQuestManagerExt::getInstance()->getSetQuestInfoListRef();
+    return list.isPartyRecommanded(pQuest);
 }
 
 inline bool uGUINewspaper::isVisibleDetail() {
@@ -1408,9 +1552,107 @@ inline bool uGUINewspaper::isVisibleQuestInfoPopup() {
     return mQuestInfoList.mpListNull != nullptr && mQuestInfoList.mpListNull->isVisible();
 }
 
+inline void uGUINewspaper::nodispRewardIcon() {
+    for (u32 idx = 0; idx < EVENT_REWARD_MAX; ++idx) {
+        mEventReward[idx].setVisible(false);
+    }
+}
+
+inline void uGUINewspaper::onStatus(u32 Status) {
+    mStatus |= Status;
+}
+
+inline void uGUINewspaper::setContentsMiniImage(u32 CategoryId, u32 SubCategoryId, u32 SituationId) {
+    MtString str;
+    str.format("news_event_sub_%02d_%04d_%02d_ID", CategoryId, SubCategoryId, SituationId);
+    mContentsMiniImage.request(str.ptr(), "RES_ID_TEX", 0.0f);
+}
+
+inline void uGUINewspaper::setCycleContentsPeriodPlate(const nQuest::cCycleContentsInfo* pinfo) {
+    setCycleContentsPeriodPlate(pinfo->getCycleContentsPeriod(), pinfo->isPlayContents());
+}
+
+inline void uGUINewspaper::setDiscoverQuestInfo(const nQuest::cGUINewspaperSetQuestInfo* pQuest, uGUINewspaper::_QuestInfo& QuestInfo, s32 AreaNo, bool isLoadImage) {
+    setAreaQuestInfo(pQuest, QuestInfo, AreaNo, isLoadImage);
+}
+
+inline void uGUINewspaper::setRankingTabMode(s32 mode) {
+    mRankingMode = mode;
+    if (mode == MODE_RANKING_CMD) {
+        mControls.enablePadControl(MGR_ID_RANKING_LIST);
+        mControls.setCurrentPos(MGR_ID_RANKING_LIST, 0);
+        clearRankingFocus();
+    } else {
+        mControls.disablePadControl(MGR_ID_RANKING_LIST);
+        mControls.setCurrentPos(MGR_ID_RANKING_LIST, 1);
+        mRankingScrollbar.setEnableKey(true);
+        mRankingScrollbar.setAutoDispPointer(mRankingListNum != 0);
+        mRankingScrollbar.mCursor.setVisible(true);
+        mRankingScrollbar.setFocus(true);
+    }
+}
+
+inline void uGUINewspaper::setSelectList(s32 Type, bool isReest) {
+    if (mListType == Type && !isReest) {
+        return;
+    }
+    if (Type == 0) {
+        setAreaSelectList();
+        updateAreaList();
+    } else if (Type == 1) {
+        setContentSelectList();
+    }
+    mListType = Type;
+    updateAreaCursor();
+}
+
 inline void uGUINewspaper::setVisibleNoQuestMessage(bool visible) {
     if (mpQuestNoList != nullptr) {
         mpQuestNoList->setVisible(visible);
+    }
+}
+
+inline void uGUINewspaper::setVisiblePopularIcon(bool isVisible) {
+    if (mpInstAnimPopular != nullptr) {
+        mpInstAnimPopular->setVisible(isVisible);
+    }
+}
+
+inline void uGUINewspaper::setVisibleQuestInfo(bool visible) {
+    if (mpQuestAreaInstNull != nullptr) {
+        mpQuestAreaInstNull->setVisible(visible);
+    }
+}
+
+inline void uGUINewspaper::setVisibleQuestMap(bool visible) {
+    if (mpMapNull != nullptr) {
+        mpMapNull->setVisible(visible);
+    }
+}
+
+inline void uGUINewspaper::setVisibleRecommendFlash(bool isVisible) {
+    if (mpInstAnimFlashRecommend != nullptr) {
+        if (!mpInstAnimFlashRecommend->isVisible() && isVisible) {
+            mpInstAnimFlashRecommend->gotoAndPlay(0.0f, false);
+        }
+        mpInstAnimFlashRecommend->setVisible(isVisible);
+    }
+}
+
+inline void uGUINewspaper::setVisibleRewardIconBase(uGUINewspaper::_QuestInfo& QuestInfo, bool visible) {
+    if (QuestInfo.mpRewardIconBaseNorm != nullptr) {
+        if (QuestInfo.mRewardIconNumNorm != 0) {
+            QuestInfo.mpRewardIconBaseNorm->setVisible(visible);
+        } else {
+            QuestInfo.mpRewardIconBaseNorm->setVisible(false);
+        }
+    }
+    if (QuestInfo.mpRewardIconBaseRand != nullptr) {
+        if (QuestInfo.mRewardIconNumRand != 0) {
+            QuestInfo.mpRewardIconBaseRand->setVisible(visible);
+        } else {
+            QuestInfo.mpRewardIconBaseRand->setVisible(false);
+        }
     }
 }
 
@@ -1421,6 +1663,48 @@ inline void uGUINewspaper::showQuestInfoPopup() {
         }
     } else if (isVisibleQuestInfoPopup()) {
         mQuestInfoList.mpListNull->setVisible(false);
+    }
+}
+
+inline void uGUINewspaper::unFocusRewardIcons() {
+    for (u32 iconIdx = 0; iconIdx < REWARD_ICON_MAXNUM; ++iconIdx) {
+        mQuestList.mRewardIcon[iconIdx].setFocus(false);
+    }
+}
+
+inline void uGUINewspaper::updateAreaList() {
+    mNowAreaID = getSelectAreaID();
+    requestAreaChange();
+    updateAreaCursor();
+}
+
+inline void uGUINewspaper::updateAreaQuestCursor() {
+    if (mAreaQuestListScrollbar.getCtrl() != nullptr) {
+        mAreaQuestListCursor.setPosTargetY(mAreaQuestListBaseY + mAreaQuestListOfsY * mAreaQuestListScrollbar.getCtrl()->getCurrentPos(), false);
+    }
+}
+
+inline void uGUINewspaper::updateEventCommon() {
+    if (mEventNum > 0) {
+        const nQuest::cCycleContentsInfo* pinfo = sQuestManagerExt::getInstance()->getHoldingCycleContentsInfo(mNowEventNo);
+        if (pinfo != nullptr) {
+            mIsCreateRanking = pinfo->isCreateRanking();
+        }
+    }
+}
+
+inline void uGUINewspaper::updateQuestSelectButton() {
+    if (mControls.isEnablePadControl(MGR_ID_NEWSBUTTON)) {
+        updateJumpButton();
+        updateQuickMatchButton();
+    } else {
+        unFocusButton();
+    }
+}
+
+inline void uGUINewspaper::updateRewardIcons(uGUINewspaper::_QuestInfo& QuestInfo) {
+    for (u32 idx = 0; idx < REWARD_ICON_MAXNUM; ++idx) {
+        QuestInfo.mRewardIcon[idx].update();
     }
 }
 
@@ -1450,6 +1734,35 @@ inline void uGUINewspaper::updateRewardTabList() {
             }
         }
     }
+}
+
+inline MtAllocator* uGUINewspaper::cScrollAreaItemList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uGUINewspaper::cScrollRankingItemList::cScrollRankingItemList(f32 Top, f32 Bottom) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+}
+
+inline MtAllocator* uGUINewspaper::cScrollRankingItemList::getAllocator() {
+    
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollRankingItemList::DTI);
+}
+
+inline uGUINewspaper::cScrollRewardDetailInfoList::cScrollRewardDetailInfoList(f32 Top, f32 Bottom) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+    mItemId = 0;
+    mpRewardInfo = nullptr;
+}
+
+inline MtAllocator* uGUINewspaper::cScrollRewardDetailInfoList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline MtAllocator* uGUINewspaper::cScrollRewardSummaryInfoList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline MtAllocator* uGUINewspaper::getAllocator() {

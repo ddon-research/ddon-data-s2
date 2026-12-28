@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetBase::cNetSet::getDTI() const {
-    return nNetBase::cNetSet::DTI;
+inline nNetBase::cNetSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetBase::cNetSet::MyDTI nNetBase::cNetSet::DTI("cNetSet", &::nNetBase::cNetBase::DTI, 128ul, 0x33000000u, 0u);
+
+MtObject* nNetBase::cNetSet::MyDTI::newInstance() const {
+    return new (16u) ::nNetBase::cNetSet;
 }
 
 nNetBase::cNetSet::~cNetSet() {
@@ -57,11 +61,6 @@ void nNetBase::cNetSet::sendNetMessage(u32 netMsgId) {
     }
 }
 
-__attribute__((weak)) void nNetBase::cNetSet::receiveNetMessage(nNetMsg::cNetMsgBase& call, s32 characterId) {
-    DDON_STUB("nNetBase::cNetSet::receiveNetMessage")
-    /* stub */
-}
-
 void nNetBase::cNetSet::sendNetSet(nNetMsgData::nSetMgr::NET_MSG_ID_SET msgId, nNetMsg::MSG_PRIO prio, nNetMsg::MSG_ADR adr, u32 characterId) {
     u32 netMsgId = (67u << 24) + static_cast<u8>(msgId);
     setGITK(netMsgId);
@@ -71,11 +70,19 @@ void nNetBase::cNetSet::sendNetSet(nNetMsgData::nSetMgr::NET_MSG_ID_SET msgId, n
     sendNetMessage(netMsgId);
 }
 
-inline nNetBase::cNetSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void nNetBase::cNetSet::receiveNetMessage(nNetMsg::cNetMsgBase& call, s32 characterId) {
+    sSetManager* pSet = sSetManager::getInstance();
+    if (pSet != nullptr) {
+        nNetMsg::cNetMsgSetBase* pMsg = static_cast<nNetMsg::cNetMsgSetBase*>(&call);
+        if (pMsg != nullptr) {
+            if (pMsg->setCharacterId(characterId)) {
+                pMsg->receiveMessage(*pSet);
+            }
+        }
+    }
+}
 
-nNetBase::cNetSet::MyDTI nNetBase::cNetSet::DTI("cNetSet", &::nNetBase::cNetBase::DTI, 128ul, 0x33000000u, 0u);
-
-MtObject* nNetBase::cNetSet::MyDTI::newInstance() const {
-    return new (16u) ::nNetBase::cNetSet;
+const MtDTI& nNetBase::cNetSet::getDTI() const {
+    return nNetBase::cNetSet::DTI;
 }
 

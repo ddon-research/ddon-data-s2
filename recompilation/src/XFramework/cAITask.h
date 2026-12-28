@@ -14,6 +14,7 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cAIWayGraphTrace;
 namespace nAI { class TaskPerformanceInfo; }
 class sAI;
 
@@ -124,6 +125,7 @@ public:
 
 class cAITask : public cAIObject
 {
+    friend class cAIWayGraphTrace;
     friend class sAI;
 public:
     enum TASK_STATUS
@@ -245,6 +247,11 @@ inline void cAITask::setTaskDone() {
 }
 
 inline cAITaskJobPrim::cAITaskJobPrim(u32 type, u32 id, cAITask* po, cAITaskJobPrim::JOB_FUNC func) : mType(type), mJobId(id), mpOwner(po), mJobFunc(func), mpNext(nullptr) {
+}
+
+inline cAITaskJobPrim* cAITaskJobPrimList::getList() {
+    // unproven
+    return mpList;
 }
 
 inline void cAITaskJobPrimList::operator<<(cAITaskJobPrim* pPrim) {

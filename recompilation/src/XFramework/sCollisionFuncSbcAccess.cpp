@@ -312,27 +312,6 @@ bool sCollision::reserveMatrixAll(sCollision::SBC_HANDLE SbcHandle, const MtMatr
     return reserveMatrixAllByIndex(SbcHandle, MoveMat, reset);
 }
 
-bool sCollision::reserveMatrixAllRotTransQt(sCollision::SBC_HANDLE SbcHandle, const MtVector3& trans, const MtQuaternion& qt, bool reset) {
-    MtMatrix SetMat;
-    SetMat.m[0].x = 1.0f - ((qt.y * (qt.y + qt.y)) + (qt.z * (qt.z + qt.z)));
-    SetMat.m[0].y = (qt.x * (qt.y + qt.y)) + (qt.w * (qt.z + qt.z));
-    SetMat.m[0].z = (qt.x * (qt.z + qt.z)) - (qt.w * (qt.y + qt.y));
-    SetMat.m[0].w = 0.0f;
-    SetMat.m[1].x = (qt.x * (qt.y + qt.y)) - (qt.w * (qt.z + qt.z));
-    SetMat.m[1].y = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.z * (qt.z + qt.z)));
-    SetMat.m[1].z = (qt.y * (qt.z + qt.z)) + (qt.w * (qt.x + qt.x));
-    SetMat.m[1].w = 0.0f;
-    SetMat.m[2].x = (qt.x * (qt.z + qt.z)) + (qt.w * (qt.y + qt.y));
-    SetMat.m[2].y = (qt.y * (qt.z + qt.z)) - (qt.w * (qt.x + qt.x));
-    SetMat.m[2].z = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.y * (qt.y + qt.y)));
-    SetMat.m[2].w = 0.0f;
-    SetMat.m[3].x = trans.x;
-    SetMat.m[3].y = trans.y;
-    SetMat.m[3].z = trans.z;
-    SetMat.m[3].w = 1.0f;
-    return reserveMatrixAllByIndex(SbcHandle, SetMat, reset);
-}
-
 bool sCollision::reserveMatrixAllByIndex(u32 SbcIndex, const MtMatrix& MoveMat, bool reset) {
     Sbc* pSbc = SbcIndex < mSbcArray.size() ? static_cast<Sbc*>(mSbcArray[SbcIndex]) : nullptr;
     if (pSbc == nullptr) {
@@ -365,27 +344,116 @@ bool sCollision::reserveMatrixAllByIndex(u32 SbcIndex, const MtMatrix& MoveMat, 
     return true;
 }
 
+bool sCollision::reserveMatrixAllRotTransQt(sCollision::SBC_HANDLE SbcHandle, const MtVector3& trans, const MtQuaternion& qt, bool reset) {
+    MtMatrix SetMat;
+    SetMat.m[0].x = 1.0f - ((qt.y * (qt.y + qt.y)) + (qt.z * (qt.z + qt.z)));
+    SetMat.m[0].y = (qt.x * (qt.y + qt.y)) + (qt.w * (qt.z + qt.z));
+    SetMat.m[0].z = (qt.x * (qt.z + qt.z)) - (qt.w * (qt.y + qt.y));
+    SetMat.m[0].w = 0.0f;
+    SetMat.m[1].x = (qt.x * (qt.y + qt.y)) - (qt.w * (qt.z + qt.z));
+    SetMat.m[1].y = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.z * (qt.z + qt.z)));
+    SetMat.m[1].z = (qt.y * (qt.z + qt.z)) + (qt.w * (qt.x + qt.x));
+    SetMat.m[1].w = 0.0f;
+    SetMat.m[2].x = (qt.x * (qt.z + qt.z)) + (qt.w * (qt.y + qt.y));
+    SetMat.m[2].y = (qt.y * (qt.z + qt.z)) - (qt.w * (qt.x + qt.x));
+    SetMat.m[2].z = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.y * (qt.y + qt.y)));
+    SetMat.m[2].w = 0.0f;
+    SetMat.m[3].x = trans.x;
+    SetMat.m[3].y = trans.y;
+    SetMat.m[3].z = trans.z;
+    SetMat.m[3].w = 1.0f;
+    return reserveMatrixAllByIndex(SbcHandle, SetMat, reset);
+}
+
 bool sCollision::reserveResetMatrixById(sCollision::SBC_HANDLE handle, u32 PartsID) {
     return reserveResetMatrixByIdWithIndex(handle, PartsID);
 }
 
-__attribute__((weak)) bool sCollision::reserveResetMatrixByIdWithIndex(u32 SbcIndex, u32 PartsID) {
-    DDON_STUB("sCollision::reserveResetMatrixByIdWithIndex")
-    return {};
+bool sCollision::reserveResetMatrixByIdWithIndex(u32 SbcIndex, u32 PartsID) {
+    Sbc* pSbc = getSbc(SbcIndex);
+    if (pSbc == nullptr) {
+        return false;
+    }
+    const rCollision* pRSbc = pSbc->getResourceSbc();
+    if (pRSbc == nullptr) {
+        return false;
+    }
+    u32 ThreadIndex = sMain::getInstance()->getJobThreadIndex();
+    if (ThreadIndex == 0xffffffff) {
+        ThreadIndex = sMain::getInstance()->getDelayJobThreadIndex();
+        if (ThreadIndex != 0xffffffff) {
+            ThreadIndex += 6;
+        } else {
+            ThreadIndex = nPhysics::Thread::getIndex(reinterpret_cast<uintptr>(scePthreadSelf()));
+            ThreadIndex = ThreadIndex != 0xffffffff ? ThreadIndex + 12 : 18;
+        }
+    }
+    cSbcMoveResetReserveInfoAll ReserveInfo;
+    ReserveInfo.registReserveInfo(*pSbc);
+    mSbcMoveResetAllReserveArray[ThreadIndex].add(ReserveInfo);
+    sceAtomicIncrement32(&mSbcMoveResetAllReserveArrayNowFrameRegistCount);
+    return true;
 }
 
-__attribute__((weak)) bool sCollision::reserveResetMatrixByIndexWithIndex(u32 SbcIndex, u32 PartsIndex) {
-    DDON_STUB("sCollision::reserveResetMatrixByIndexWithIndex")
-    return {};
+bool sCollision::reserveResetMatrixByIndexWithIndex(u32 SbcIndex, u32 PartsIndex) {
+    Sbc* pSbc = getSbc(SbcIndex);
+    if (pSbc == nullptr) {
+        return false;
+    }
+    Sbc::Parts* pSbcParts = pSbc->getParts(PartsIndex);
+    if (pSbcParts == nullptr) {
+        return false;
+    }
+    u32 ThreadIndex = sMain::getInstance()->getJobThreadIndex();
+    if (ThreadIndex == 0xffffffff) {
+        ThreadIndex = sMain::getInstance()->getDelayJobThreadIndex();
+        if (ThreadIndex != 0xffffffff) {
+            ThreadIndex += 6;
+        } else {
+            ThreadIndex = nPhysics::Thread::getIndex(reinterpret_cast<uintptr>(scePthreadSelf()));
+            ThreadIndex = ThreadIndex != 0xffffffff ? ThreadIndex + 12 : 18;
+        }
+    }
+    cSbcMoveResetReserveInfo ReserveInfo;
+    if (!ReserveInfo.registReserveInfo(*pSbc, *pSbcParts)) {
+        return false;
+    }
+    mSbcMoveResetReserveArray[ThreadIndex].add(ReserveInfo);
+    sceAtomicIncrement32(&mSbcMoveResetReserveArrayNowFrameRegistCount);
+    return true;
 }
 
 bool sCollision::reserveResetMatrixAll(sCollision::SBC_HANDLE SbcHandle) {
     return reserveResetMatrixAllByIndex(SbcHandle);
 }
 
-__attribute__((weak)) bool sCollision::reserveResetMatrixAllByIndex(u32 SbcIndex) {
-    DDON_STUB("sCollision::reserveResetMatrixAllByIndex")
-    return {};
+bool sCollision::reserveResetMatrixAllByIndex(u32 SbcIndex) {
+    Sbc* pSbc = getSbc(SbcIndex);
+    if (pSbc == nullptr) {
+        return false;
+    }
+    if (pSbc->getResourceSbc() == nullptr) {
+        return false;
+    }
+    u32 ThreadIndex = sMain::getInstance()->getJobThreadIndex();
+    if (ThreadIndex == 0xffffffff) {
+        ThreadIndex = sMain::getInstance()->getDelayJobThreadIndex();
+        if (ThreadIndex != 0xffffffff) {
+            ThreadIndex += 6;
+        } else {
+            ThreadIndex = nPhysics::Thread::getIndex(reinterpret_cast<uintptr>(scePthreadSelf()));
+            ThreadIndex = ThreadIndex != 0xffffffff ? ThreadIndex + 12 : 18;
+        }
+    }
+    cSbcMoveResetReserveInfoAll ReserveInfo;
+    ReserveInfo.registReserveInfo(*pSbc);
+    mSbcMoveResetAllReserveArray[ThreadIndex].add(ReserveInfo);
+    sceAtomicIncrement32(&mSbcMoveResetAllReserveArrayNowFrameRegistCount);
+    return true;
+}
+
+u32 sCollision::getSbcSize() {
+    return mSbcArray.mLength;
 }
 
 bool sCollision::getMatrixById(sCollision::SBC_HANDLE SbcHandle, u32 id, MtMatrix* pOutputMatrix) {
@@ -408,10 +476,6 @@ bool sCollision::getMatrixById(sCollision::SBC_HANDLE SbcHandle, u32 id, MtMatri
         }
     }
     return false;
-}
-
-u32 sCollision::getSbcSize() {
-    return mSbcArray.mLength;
 }
 
 void sCollision::setSbcOwnerFromHandle(MtObject* pOwnerObj, sCollision::SBC_HANDLE handle) {
@@ -571,5 +635,19 @@ inline bool sCollision::setMatrixByIndex(sCollision::SBC_HANDLE SbcHandle, u32 P
         return false;
     }
     return setMatrixCore(*pSbc, PartsIndex, pSetMatrix, reset);
+}
+
+inline sCollision::Sbc::Parts::Parts(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    initialize(pSbc, PartsIndex);
+}
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
 }
 

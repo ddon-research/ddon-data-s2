@@ -16,23 +16,23 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShotReqInfo2::getDTI() const {
-    return cShotReqInfo2::DTI;
-}
-
-void cShotReqInfo2::createProperty(MtPropertyList& s) {
-}
-
 inline cShotReqInfo2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShotReqInfo2::MyDTI cShotReqInfo2::DTI("cShotReqInfo2", &::MtObject::DTI, 304ul, 0u, 0u);
+
+inline rShotReqInfo2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rShotReqInfo2::MyDTI rShotReqInfo2::DTI("rShotReqInfo2", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cShotReqInfo2::MyDTI::newInstance() const {
     return new (16u) cShotReqInfo2;
 }
 
-const MtDTI& rShotReqInfo2::getDTI() const {
-    return rShotReqInfo2::DTI;
+MtObject* rShotReqInfo2::MyDTI::newInstance() const {
+    return new (16u) rShotReqInfo2;
+}
+
+void cShotReqInfo2::createProperty(MtPropertyList& s) {
 }
 
 bool rShotReqInfo2::loadData(MtDataReader& in, cShotReqInfo2* pData) {
@@ -56,24 +56,24 @@ bool rShotReqInfo2::loadData(MtDataReader& in, cShotReqInfo2* pData) {
     return true;
 }
 
+void rShotReqInfo2::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+}
+
+const MtDTI& cShotReqInfo2::getDTI() const {
+    return cShotReqInfo2::DTI;
+}
+
+const MtDTI& rShotReqInfo2::getDTI() const {
+    return rShotReqInfo2::DTI;
+}
+
 MT_CTSTR rShotReqInfo2::getExt() const {
     return "sri2";
 }
 
 u32 rShotReqInfo2::getDataVersion() const {
     return 9;
-}
-
-void rShotReqInfo2::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-}
-
-inline rShotReqInfo2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rShotReqInfo2::MyDTI rShotReqInfo2::DTI("rShotReqInfo2", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rShotReqInfo2::MyDTI::newInstance() const {
-    return new (16u) rShotReqInfo2;
 }
 
 template cShotReqInfo2* rTbl2<cShotReqInfo2>::getData(unsigned int);

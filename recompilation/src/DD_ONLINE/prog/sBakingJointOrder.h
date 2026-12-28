@@ -238,6 +238,10 @@ inline bool BakedQueue::lock() {
     return sceAtomicCompareAndSwap32(&this->mLock, LOCK_FLAG::UNLOCK, LOCK_FLAG::LOCK) == LOCK_FLAG::UNLOCK;
 }
 
+inline void sBakingJointOrder::setBusy(bool isBusy) {
+    mIsBusy = isBusy;
+}
+
 inline sBakingJointOrder::BakeJointThread::BakeJointThread(sBakingJointOrder* p) : MtThread(65536, nullptr, nullptr) {
     // unproven
     this->mpBJSystem = p;

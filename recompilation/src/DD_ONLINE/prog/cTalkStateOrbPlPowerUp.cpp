@@ -57,8 +57,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateOrbPlPowerUp::getDTI() const {
-    return cTalkStateOrbPlPowerUp::DTI;
+inline cTalkStateOrbPlPowerUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateOrbPlPowerUp::MyDTI cTalkStateOrbPlPowerUp::DTI("cTalkStateOrbPlPowerUp", &::cTalkState::DTI, 72ul, 0u, 0u);
+
+MtObject* cTalkStateOrbPlPowerUp::MyDTI::newInstance() const {
+    return new (16u) cTalkStateOrbPlPowerUp;
 }
 
 void* cTalkStateOrbPlPowerUp::operator new(size_t sz, u32 align) {
@@ -216,20 +220,48 @@ void cTalkStateOrbPlPowerUp::update() {
     }
 }
 
-void cTalkStateOrbPlPowerUp::updateUnitPtr() {
-    if (mpPowerUpEfcHandle[2] == nullptr) {
+void cTalkStateOrbPlPowerUp::routineSelectInit() {
+    sTalkManager::getInstance()->clearSelectMember();
+    
+    sTalkManager::getInstance()->addSelectMember(0, cContextInterface::getName(sContextManager::getInstance()->getContextMyPlayer()), 0);
+    
+    u32 cur = 0;
+    cContextInstHm* p_pw_context = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 1);
+    cPawnListVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList;
+    while (p_pw_context != nullptr) {
+        for (u32 i = 0; i < list.length(); i++) {
+            if (cContextInterface::getPawnId(p_pw_context) == list.at(i)->m_nPawnId) {
+                sTalkManager::getInstance()->addSelectMember(list.at(i)->m_unSlotNo, cContextInterface::getName(p_pw_context), list.at(i)->m_nPawnId);
+                p_pw_context = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 1);
+                break;
+            }
+        }
+    }
+    
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
         return;
     }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpPowerUpEfcHandle[2])) {
-        return;
+    
+    cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+    MsgData.setDispGrpNoFromGrpType(nTalk::TALK_STATE_UNLOCK_JOB, false, true);
+    static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowInfo(pTalkCp->getName(), sTalkManager::getInstance()->getNpcSex(), 0, false);
+    sTalkManager::getInstance()->setNpcWindowText(MsgData);
+    u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
+    
+    MT_CHAR str[512];
+    MT_CTSTR name;
+    for (u32 i = 0; i < sTalkManager::getInstance()->getSelectMemberNum(); i++) {
+        const nTalk::cSelectMember* pMember = sTalkManager::getInstance()->getSelectMember(i);
+        snprintf(str, sizeof(str), "%s %s", pMember->getName().mFirstName, pMember->getName().getLastName());
+        name = str;
+        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(name, 0, nHuman::JOB_ID_NONE, uFinalPageIdx, true);
+        sTalkManager::getInstance()->addSelectData(i, i, nTalk::TALK_STATE_JOB_CHANGE);
     }
-    mpPowerUpEfcHandle[2]->mpOwner = nullptr;
-    mpPowerUpEfcHandle[2] = nullptr;
-}
-
-__attribute__((weak)) void cTalkStateOrbPlPowerUp::routineSelectInit() {
-    DDON_STUB("cTalkStateOrbPlPowerUp::routineSelectInit")
-    /* stub */
+    
+    setRno0(R0_SELECT, 0);
 }
 
 void cTalkStateOrbPlPowerUp::routineSelect() {
@@ -252,29 +284,55 @@ void cTalkStateOrbPlPowerUp::routineSelect() {
     }
 }
 
-__attribute__((weak)) void cTalkStateOrbPlPowerUp::routineEffectStart() {
-    DDON_STUB("cTalkStateOrbPlPowerUp::routineEffectStart")
-    /* stub */
+void cTalkStateOrbPlPowerUp::routineEffectStart() {
+    if (mpPowerUpEfcPvd != nullptr) {
+        mpPowerUpEfcPvd->release();
+        mpPowerUpEfcPvd = nullptr;
+    }
+    rEffectProvider* pRes = static_cast<rEffectProvider*>(sResource::getInstance()->create(rEffectProvider::DTI, "effect\\epv\\ui\\p_ui002", 1));
+    if (pRes == nullptr) {
+        setRno0(R0_INIT, 0);
+        return;
+    }
+    mpPowerUpEfcPvd = pRes;
+    pRes->addRef();
+    pRes->release();
+    for (u32 i = 0; i < POWER_UP_EFC_NUM; ++i) {
+        mpPowerUpEfcHandle[i] = nullptr;
+    }
+    sEffectExt::EfcParam efcParam;
+    mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_AURA] = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mpPowerUpEfcPvd, 0, 1, efcParam, sTalkManager::getInstance()->getTalkTarget());
+    mPowerUpEfcTimer = 0.0f;
+    if (mpSoundRes != nullptr) {
+        mpSoundRes->release();
+        mpSoundRes = nullptr;
+    }
+    rSoundRequest* pSnd = static_cast<rSoundRequest*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("uGUIDogmaOrb"), rArchiveListArray::convSearchId("RES_ID_ID_ORB_SRQR"), 1, false));
+    if (pSnd != nullptr) {
+        mpSoundRes = pSnd;
+        pSnd->addRef();
+        pSnd->release();
+    }
+    if (mpSoundRes != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSoundRes, 30, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+    }
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp != nullptr) {
+        pTalkCp->callVoice(100 + (MtRandom::getInstance().randomU32() % 2));
+    }
+    requestPowerUpCamera();
+    setRno0(R0_EFFECT_MOVE, 0);
 }
 
 void cTalkStateOrbPlPowerUp::routineEffectMove() {
-    // Approximate from the ELF
-    mPowerUpEfcTimer = sMain::getInstance()->mDeltaTime + mPowerUpEfcTimer;
-    if (mPowerUpEfcTimer > sMain::getInstance()->mFps) {
+    mPowerUpEfcTimer += sMain::getInstance()->getDeltaTime();
+    if (mPowerUpEfcTimer > sMain::getInstance()->getFps()) {
         sEffectExt::EfcParam efcParam;
-        sEffect* t0 = sEffect::getInstance();
-        rEffectProvider* t1 = mpPowerUpEfcPvd;
-        mpPowerUpEfcHandle[0] = static_cast<sEffectExt*>(t0)->setEffect(t1, 0, 0, efcParam, sTalkManager::getInstance()->getTalkTarget());
+        mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_BACK] = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mpPowerUpEfcPvd, 0, 0, efcParam, sTalkManager::getInstance()->getTalkTarget());
         mPowerUpEfcTimer = 0.0f;
-        setRno0(static_cast<u8>(6), static_cast<u8>(0));
-        if ((sArea::mpInstance)->mpArea[2] != nullptr) {
-            static_cast<aStage*>((sArea::mpInstance)->mpArea[2])->requestCameraEvt(28u, static_cast<const uDDOModel*>(nullptr));
-        }
-    } else {
-        if ((sArea::mpInstance)->mpArea[2] != nullptr) {
-            static_cast<aStage*>((sArea::mpInstance)->mpArea[2])->requestCameraEvt(28u, static_cast<const uDDOModel*>(nullptr));
-        }
+        setRno0(R0_EFFECT_WAIT, 0);
     }
+    requestPowerUpCamera();
 }
 
 void cTalkStateOrbPlPowerUp::routineInit() {
@@ -310,19 +368,86 @@ void cTalkStateOrbPlPowerUp::routineInit() {
     }
 }
 
-__attribute__((weak)) void cTalkStateOrbPlPowerUp::routineMain() {
-    DDON_STUB("cTalkStateOrbPlPowerUp::routineMain")
-    /* stub */
+void cTalkStateOrbPlPowerUp::routineMain() {
+    bool end = sTalkManager::getInstance()->isEndGUISingleton();
+    if (end) {
+        mpWhiteFilter = new (16u) uImagePlaneFilter;
+        if (mpWhiteFilter != nullptr) {
+            mpWhiteFilter->setBlendType(uImagePlaneFilter::BLEND_ALPHA);
+            mpWhiteFilter->setColor(MtVector4(1.0f, 1.0f, 1.0f, 0.0f));
+            mpWhiteFilter->setPass(uFilter::PASS_SCREEN);
+            mpWhiteFilter->setPriority(1048574);
+            mpWhiteFilter->setScreenLayer(127);
+            sUnit::getInstance()->addBottom(LINE_3, mpWhiteFilter, static_cast<u64>(0));
+            rTexture* pTex = static_cast<rTexture*>(sResource::getInstance()->create(rTexture::DTI, "fade\\NullWhite", 1));
+            if (pTex != nullptr) {
+                mpWhiteFilter->setTexture(pTex);
+                pTex->release();
+            }
+        }
+        mFadeTimer = 0.0f;
+        if (mpSoundRes != nullptr) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSoundRes, 35, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+        }
+        setRno0(R0_FADE, 0);
+    }
+    requestPowerUpCamera();
 }
 
-__attribute__((weak)) void cTalkStateOrbPlPowerUp::routineFade() {
-    DDON_STUB("cTalkStateOrbPlPowerUp::routineFade")
-    /* stub */
+void cTalkStateOrbPlPowerUp::routineFade() {
+    mFadeTimer += sMain::getInstance()->getDeltaTime();
+    bool isFadeEnd = false;
+    f32 rate = mFadeTimer / sMain::getInstance()->getFps();
+    if (rate > 1.0f) {
+        rate = 1.0f;
+        isFadeEnd = true;
+    }
+    if (mpWhiteFilter != nullptr) {
+        mpWhiteFilter->setColor(MtVector4(1.0f, 1.0f, 1.0f, rate));
+    }
+    if (isFadeEnd) {
+        if (mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_BACK] != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_BACK], sEffectExt::EFC_END_TYPE_KILL);
+            mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_BACK] = nullptr;
+        }
+        if (mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_AURA] != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_AURA], sEffectExt::EFC_END_TYPE_KILL);
+            mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_AURA] = nullptr;
+        }
+        mFadeTimer = sMain::getInstance()->getFps();
+        sTalkManager::getInstance()->deleteGUISingleton();
+        if (sQuestManagerExt::getInstance()->isDogmaOrb()) {
+            setRno0(R0_FADE_WAIT_EFF, 0);
+        } else {
+            setRno0(R0_FADE_WAIT, 0);
+        }
+    }
 }
 
-__attribute__((weak)) void cTalkStateOrbPlPowerUp::routineFadeWait() {
-    DDON_STUB("cTalkStateOrbPlPowerUp::routineFadeWait")
-    /* stub */
+void cTalkStateOrbPlPowerUp::routineFadeWait() {
+    mFadeTimer -= sMain::getInstance()->getDeltaTime();
+    bool isFadeEnd = false;
+    f32 rate = mFadeTimer / sMain::getInstance()->getFps();
+    if (rate < 0.0f) {
+        rate = 0.0f;
+        isFadeEnd = true;
+    }
+    if (mpWhiteFilter != nullptr) {
+        mpWhiteFilter->setColor(MtVector4(1.0f, 1.0f, 1.0f, rate));
+    }
+    if (isFadeEnd) {
+        if (getRno0() == R0_FADE_WAIT_EFF) {
+            sEffectExt::EfcParam efcParam;
+            efcParam.setParent(sPlayerManager::getInstance()->getMyPlayer(), -1);
+            mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_LIGHT] = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mpPowerUpEfcPvd, 0, 2, efcParam, sTalkManager::getInstance()->getTalkTarget());
+            if (mpSoundRes != nullptr) {
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSoundRes, 50, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+            }
+            setRno0(R0_FINISH, 0);
+        } else {
+            setRno0(R0_EXIT, 0);
+        }
+    }
 }
 
 void cTalkStateOrbPlPowerUp::routineExit() {
@@ -347,6 +472,17 @@ void cTalkStateOrbPlPowerUp::routineExit() {
         mpSoundRes = nullptr;
     }
     talkEnd();
+}
+
+void cTalkStateOrbPlPowerUp::updateUnitPtr() {
+    if (mpPowerUpEfcHandle[2] == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpPowerUpEfcHandle[2])) {
+        return;
+    }
+    mpPowerUpEfcHandle[2]->mpOwner = nullptr;
+    mpPowerUpEfcHandle[2] = nullptr;
 }
 
 cTalkStateOrbPlPowerUp::cTalkStateOrbPlPowerUp() {
@@ -391,11 +527,7 @@ cTalkStateOrbPlPowerUp::~cTalkStateOrbPlPowerUp() {
 void cTalkStateOrbPlPowerUp::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateOrbPlPowerUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateOrbPlPowerUp::MyDTI cTalkStateOrbPlPowerUp::DTI("cTalkStateOrbPlPowerUp", &::cTalkState::DTI, 72ul, 0u, 0u);
-
-MtObject* cTalkStateOrbPlPowerUp::MyDTI::newInstance() const {
-    return new (16u) cTalkStateOrbPlPowerUp;
+const MtDTI& cTalkStateOrbPlPowerUp::getDTI() const {
+    return cTalkStateOrbPlPowerUp::DTI;
 }
 

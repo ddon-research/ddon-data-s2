@@ -437,6 +437,57 @@ inline void* uGUISystemMsg::cChoiceInfo::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 
 #include <string.h>
+inline void uGUISystemMsg::evListCancel() {
+    if (mCurrentPage < mArrayPageInfo.length()) {
+        cPageInfo* pPage = mArrayPageInfo.at(mCurrentPage);
+        if (pPage != nullptr) {
+            if (pPage->mCancelChoicePos >= 0) {
+                switch (mMode) {
+                    case MODE_LIST:
+                        mScrollList.setListPos(pPage->mCancelChoicePos, false);
+                        break;
+                    case MODE_YON:
+                        mpCtrlYoN->setCurrentPos(pPage->mCancelChoicePos, false);
+                        break;
+                }
+            }
+            pPage->mChoicePos = pPage->mCancelChoicePos;
+        }
+    }
+    mCurrentPage++;
+    if (mCurrentPage >= mArrayPageInfo.length()) {
+        mCurrentPage = mArrayPageInfo.length() - 1;
+        if (mpExitFunc != nullptr) {
+            setNextFunc(mpExitFunc);
+        }
+    } else {
+        updateDisp(true);
+    }
+}
+
+inline void uGUISystemMsg::evListDecide() {
+    if (mCurrentPage < mArrayPageInfo.length()) {
+        cPageInfo* const pPage = mArrayPageInfo.at(mCurrentPage);
+        if (pPage != nullptr) {
+            const s32 choicePos = getListCtrl() != nullptr ? getListCtrl()->getCurrentPos() : 0;
+            pPage->mChoicePos = choicePos;
+        }
+    }
+    mCurrentPage++;
+    if (mCurrentPage >= mArrayPageInfo.length()) {
+        mCurrentPage = mArrayPageInfo.length() - 1;
+        if (mpExitFunc != nullptr) {
+            setNextFunc(mpExitFunc);
+        }
+    } else {
+        updateDisp(true);
+    }
+}
+
+inline void uGUISystemMsg::evListMove() {
+    updateDisp(false);
+}
+
 inline s32 uGUISystemMsg::getEnablePage(s32 sPage) {
     if (sPage < 0) {
         sPage = mCurrentPage;
@@ -447,6 +498,10 @@ inline s32 uGUISystemMsg::getEnablePage(s32 sPage) {
         return -1;
     }
     return sPage;
+}
+
+inline u32 uGUISystemMsg::getErrType() {
+    return mErrType;
 }
 
 inline cControl* uGUISystemMsg::getListCtrl() {
@@ -463,6 +518,18 @@ inline cControl* uGUISystemMsg::getListCtrl() {
         break;
     }
     return control;
+}
+
+inline void uGUISystemMsg::setAnalyzeMsg(bool isAnalyze) {
+    mIsAnalyzeMsg = isAnalyze;
+}
+
+inline void uGUISystemMsg::setCntSkipChk(f32 fCnt) {
+    mCntSkipChk = fCnt;
+}
+
+inline void uGUISystemMsg::setCntSkipRevChk(f32 fCnt) {
+    mCntSkipRevChk = fCnt;
 }
 
 inline void uGUISystemMsg::setMode(u32 uMode) {
@@ -493,6 +560,16 @@ inline MT_CTSTR uGUISystemMsg::cChoiceInfo::getErrorMsg() {
     return mErrorMsg;
 }
 
+inline MT_CTSTR uGUISystemMsg::cChoiceInfo::getMsg() {
+    // unproven
+    return mMsg;
+}
+
+inline void uGUISystemMsg::cChoiceInfo::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::uGUISystemMsg::cChoiceInfo::DTI)->memFree(p_addr);
+}
+
 inline void* uGUISystemMsg::cChoiceInfo::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uGUISystemMsg::cChoiceInfo::DTI.getID());
 }
@@ -513,6 +590,11 @@ inline void uGUISystemMsg::cChoiceInfo::setErrorMsg(MT_CTSTR msg) {
             str[0] = 0;
         }
     }
+}
+
+inline void uGUISystemMsg::cChoiceInfo::setMsg(MT_CTSTR msg) {
+    memset(mMsg, 0, sizeof(mMsg));
+    snprintf(mMsg, sizeof(mMsg) - 1, msg);
 }
 
 inline uGUISystemMsg::cPageInfo::cPageInfo() {

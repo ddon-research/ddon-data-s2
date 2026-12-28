@@ -26,8 +26,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetBase::cNetBase::getDTI() const {
-    return nNetBase::cNetBase::DTI;
+inline nNetBase::cNetBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetBase::cNetBase::MyDTI nNetBase::cNetBase::DTI("cNetBase", &::cRemoteProcedure::DTI, 128ul, 0u, 1u);
+
+MtObject* nNetBase::cNetBase::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 nNetBase::cNetBase::cNetBase() {
@@ -53,6 +57,78 @@ void nNetBase::cNetBase::createProperty(MtPropertyList& s) {
 
 MtUI* nNetBase::cNetBase::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
+}
+
+bool nNetBase::cNetBase::sendLocal(RPC_ID receiver_id, nNetMsg::cNetMsgBase& call) {
+    // workaround
+    extern void elf_deserializeCore(nNetMsgData::Head::stMsgHead* pHead, nNetwork::Decoder& dec) __asm__("_ZN11nNetMsgData4Head15deserializeCoreEPNS0_9stMsgHeadERN8nNetwork7DecoderE");
+    if (!mValid || receiver_id == 0) {
+        return false;
+    }
+    cRemoteProcedure* pUnit = sRemoteProcedure::getInstance()->getObject(receiver_id);
+    if (pUnit == nullptr) {
+        return false;
+    }
+    s32 id = 0;
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isSessionOnline(call.getSessionInstanceIndex())) {
+        id = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId();
+    }
+    u8 buffer[1024];
+    u8* pBuf = buffer;
+    if (call.getStream() != nullptr && call.getStream()->getBuffer() != nullptr) {
+        pBuf = static_cast<u8*>(call.getStream()->getBuffer());
+    }
+    MtMemoryStream stream(pBuf, 1024, MtMemoryStream::MODE_READ);
+    nNetwork::Decoder dec(stream);
+    nNetMsgData::Head::stMsgHead head;
+    elf_deserializeCore(&head, dec);
+    call.setSessionInstanceIndex(head.mSessionId);
+    call.setMsgHead(&head);
+    call.setStream(stream);
+    return pUnit->processRemoteCallBoth(call, id);
+}
+
+bool nNetBase::cNetBase::processRemoteCall(cRemoteCall& rpc, bool isParallel, s32 member_id) {
+    if (isParallel) {
+        receiveNetMessage(static_cast<nNetMsg::cNetMsgBase&>(rpc), member_id);
+        return true;
+    }
+    if (cRemoteProcedure::processRemoteCall(rpc, false, member_id)) {
+        return true;
+    }
+    return processRemoteCallDefault(rpc, false, member_id);
+}
+
+nNetBase::cNetBase* nNetBase::cNetBase::createNetRpc(u32 rpcType) {
+    const MtDTI* t0 = ::MtDTI::from(rpcType * 0x1000000u);
+    MtObject* v2_0;
+    if (t0 == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        MtObject* v0_2 = t0->newInstance();
+        if (v0_2 == nullptr) {
+            v2_0 = nullptr;
+        } else {
+            const MtDTI& t2 = v0_2->getDTI();
+            MT_CTSTR v0_1 = ::nNetBase::cNetBase::DTI.mName;
+            if (v0_1 != t2.mName) {
+                for (const MtDTI* v0_0 = &t2;;) {
+                    if (v0_0->mpParent == nullptr) {
+                        v2_0 = nullptr;
+                        return static_cast<nNetBase::cNetBase*>(v2_0);
+                    } else {
+                        if (v0_1 != v0_0->mpParent->mName) {
+                            v0_0 = v0_0->mpParent;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+            v2_0 = v0_2;
+        }
+    }
+    return static_cast<nNetBase::cNetBase*>(v2_0);
 }
 
 void nNetBase::cNetBase::castMsgAddress(nNetMsg::cNetMsgBase* pMsg) {
@@ -114,69 +190,17 @@ void nNetBase::cNetBase::castMsgAddress(nNetMsg::cNetMsgBase* pMsg) {
     }
 }
 
-__attribute__((weak)) bool nNetBase::cNetBase::sendLocal(RPC_ID receiver_id, nNetMsg::cNetMsgBase& call) {
-    DDON_STUB("nNetBase::cNetBase::sendLocal")
-    return {};
-}
-
-nNetBase::cNetBase* nNetBase::cNetBase::createNetRpc(u32 rpcType) {
-    const MtDTI* t0 = ::MtDTI::from(rpcType * 0x1000000u);
-    MtObject* v2_0;
-    if (t0 == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        MtObject* v0_2 = t0->newInstance();
-        if (v0_2 == nullptr) {
-            v2_0 = nullptr;
-        } else {
-            const MtDTI& t2 = v0_2->getDTI();
-            MT_CTSTR v0_1 = ::nNetBase::cNetBase::DTI.mName;
-            if (v0_1 != t2.mName) {
-                for (const MtDTI* v0_0 = &t2;;) {
-                    if (v0_0->mpParent == nullptr) {
-                        v2_0 = nullptr;
-                        return static_cast<nNetBase::cNetBase*>(v2_0);
-                    } else {
-                        if (v0_1 != v0_0->mpParent->mName) {
-                            v0_0 = v0_0->mpParent;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-            v2_0 = v0_2;
-        }
-    }
-    return static_cast<nNetBase::cNetBase*>(v2_0);
-}
-
-uControl* nNetBase::cNetBase::getOwner() const {
-    return nullptr;
-}
-
 void nNetBase::cNetBase::sendNetMessage(u32 netMsgId) {
 }
 
 void nNetBase::cNetBase::receiveNetMessage(nNetMsg::cNetMsgBase& call, s32 member_index) {
 }
 
-bool nNetBase::cNetBase::processRemoteCall(cRemoteCall& rpc, bool isParallel, s32 member_id) {
-    if (isParallel) {
-        receiveNetMessage(static_cast<nNetMsg::cNetMsgBase&>(rpc), member_id);
-        return true;
-    }
-    if (cRemoteProcedure::processRemoteCall(rpc, false, member_id)) {
-        return true;
-    }
-    return processRemoteCallDefault(rpc, false, member_id);
+const MtDTI& nNetBase::cNetBase::getDTI() const {
+    return nNetBase::cNetBase::DTI;
 }
 
-inline nNetBase::cNetBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetBase::cNetBase::MyDTI nNetBase::cNetBase::DTI("cNetBase", &::cRemoteProcedure::DTI, 128ul, 0u, 1u);
-
-MtObject* nNetBase::cNetBase::MyDTI::newInstance() const {
+uControl* nNetBase::cNetBase::getOwner() const {
     return nullptr;
 }
 

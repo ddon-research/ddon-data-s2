@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomLineSegment4::getDTI() const {
-    return MtGeomLineSegment4::DTI;
+inline MtGeomLineSegment4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomLineSegment4::MyDTI MtGeomLineSegment4::DTI("MtGeomLineSegment4", &::MtGeomConvex::DTI, 112ul, 0u, 0u);
+
+MtObject* MtGeomLineSegment4::MyDTI::newInstance() const {
+    return new (16) MtGeomLineSegment4;
 }
 
 void* MtGeomLineSegment4::operator new(size_t sz, u32 align) {
@@ -52,23 +56,24 @@ void MtGeomLineSegment4::load(MtDataReader& fin) {
 }
 
 void MtGeomLineSegment4::save(MtDataWriter& fout) {
-    // Approximate from the ELF
-    unsigned int i7 = 3;
-    do {
-        fout.writeF32(mLineSegment4.p0_4.x.v.x);
-        fout.writeF32(mLineSegment4.p1_4.x.v.x);
-        fout.writeF32(mLineSegment4.p0_4.x.v.y);
-        fout.writeF32(mLineSegment4.p1_4.x.v.y);
-        fout.writeF32(mLineSegment4.p0_4.x.v.z);
-        fout.writeF32(mLineSegment4.p1_4.x.v.z);
-        fout.writeF32(mLineSegment4.p0_4.x.v.w);
-        fout.writeF32(mLineSegment4.p1_4.x.v.w);
-        i7 += 0xFFFFFFFFu;
-    } while (i7 != 0);
+    for (u32 i = 0; i < 3; i++) {
+        MtCollisionUtil::MtSoaVector1& p0 = mLineSegment4.p0_4.x;
+        MtCollisionUtil::MtSoaVector1& p1 = mLineSegment4.p1_4.x;
+        f32* f0 = p0;
+        f32* f1 = p1;
+        for (u32 j = 0; j < 4; j++) {
+            fout.writeF32(f0[j]);
+            fout.writeF32(f1[j]);
+        }
+    }
 }
 
 void MtGeomLineSegment4::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mLineSegment4", &mLineSegment4, 0u, 0u);
+}
+
+const MtDTI& MtGeomLineSegment4::getDTI() const {
+    return MtGeomLineSegment4::DTI;
 }
 
 void MtGeomLineSegment4::getBoundingAABB(MtAABB& aabb) const {
@@ -172,13 +177,5 @@ void MtGeomLineSegment4::copy(const MtGeometry& input) {
     mLineSegment4.p1_4.z.v.y = static_cast<const MtGeomLineSegment4&>(input).mLineSegment4.p1_4.z.v.y;
     mLineSegment4.p1_4.z.v.z = static_cast<const MtGeomLineSegment4&>(input).mLineSegment4.p1_4.z.v.z;
     mLineSegment4.p1_4.z.v.w = static_cast<const MtGeomLineSegment4&>(input).mLineSegment4.p1_4.z.v.w;
-}
-
-inline MtGeomLineSegment4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomLineSegment4::MyDTI MtGeomLineSegment4::DTI("MtGeomLineSegment4", &::MtGeomConvex::DTI, 112ul, 0u, 0u);
-
-MtObject* MtGeomLineSegment4::MyDTI::newInstance() const {
-    return new (16) MtGeomLineSegment4;
 }
 

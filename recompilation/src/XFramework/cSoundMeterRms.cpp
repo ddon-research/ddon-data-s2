@@ -79,9 +79,55 @@ void cSoundMeterRms::measure() {
     mMutex.unlock();
 }
 
-__attribute__((weak)) void cSoundMeterRms::update(f32* data_ptr, const size_t frames, const u8 channels) {
-    DDON_STUB("cSoundMeterRms::update")
-    /* stub */
+void cSoundMeterRms::VolumeSurround51::floattodB() {
+    l = calcFloat2Decibel(l);
+    r = calcFloat2Decibel(r);
+    c = calcFloat2Decibel(c);
+    lf = calcFloat2Decibel(lf);
+    ls = calcFloat2Decibel(ls);
+    rs = calcFloat2Decibel(rs);
+}
+
+void cSoundMeterRms::update(f32* data_ptr, const size_t frames, const u8 channels) {
+    mMutex.lock();
+    if (mChannels != channels) {
+        initialize(channels);
+    }
+    f32* pointer = data_ptr;
+    if (mFramesResidual != 0) {
+        const size_t offset = mIndexUpdating * mChannels;
+        for (size_t flame = 0; flame < mFramesResidual; flame++) {
+            for (size_t ch = 0; ch < mChannels; ch++) {
+                mBlocks[offset + ch] += (*pointer) * (*pointer);
+                pointer++;
+            }
+        }
+        incrementIndexUpdating();
+    }
+    const size_t frames_wo_residue_prev = frames - mFramesResidual;
+    const size_t counts = frames_wo_residue_prev / SamplesRMS_10;
+    for (size_t count = 0; count < counts; count++) {
+        const size_t offset = mIndexUpdating * mChannels;
+        for (size_t flame = 0; flame < SamplesRMS_10; flame++) {
+            for (size_t ch = 0; ch < mChannels; ch++) {
+                mBlocks[offset + ch] += (*pointer) * (*pointer);
+                pointer++;
+            }
+        }
+        incrementIndexUpdating();
+    }
+    const size_t frames_residue = frames - mFramesResidual - counts * SamplesRMS_10;
+    if (frames_residue != 0) {
+        const size_t offset = mIndexUpdating * mChannels;
+        for (size_t flame = 0; flame < frames_residue; flame++) {
+            for (size_t ch = 0; ch < mChannels; ch++) {
+                mBlocks[offset + ch] += (*pointer) * (*pointer);
+                pointer++;
+            }
+        }
+    }
+    mFramesResidual = (frames_residue != 0) ? (SamplesRMS_10 - frames_residue) : 0;
+    mMutex.unlock();
 }
 
 const cSoundMeterRms::Volume& cSoundMeterRms::getRmsMono() const {
@@ -96,13 +142,21 @@ const cSoundMeterRms::VolumeSurround51& cSoundMeterRms::getRmsSurround51() const
     return mRmsSurround51;
 }
 
-void cSoundMeterRms::VolumeSurround51::floattodB() {
-    l = calcFloat2Decibel(l);
-    r = calcFloat2Decibel(r);
-    c = calcFloat2Decibel(c);
-    lf = calcFloat2Decibel(lf);
-    ls = calcFloat2Decibel(ls);
-    rs = calcFloat2Decibel(rs);
+inline void cSoundMeterRms::incrementIndexUpdating() {
+    // unproven
+    const size_t offset_prev = mIndexUpdating * mChannels;
+    for (size_t ch = 0; ch < mChannels; ch++) {
+        mSummation[ch] += mBlocks[offset_prev + ch];
+    }
+    mIndexUpdating++;
+    if (mIndexUpdating >= BlocksRms_300) {
+        mIndexUpdating = 0;
+    }
+    const size_t offset_next = mIndexUpdating * mChannels;
+    for (size_t ch = 0; ch < mChannels; ch++) {
+        mSummation[ch] -= mBlocks[offset_next + ch];
+        mBlocks[offset_next + ch] = 0.0f;
+    }
 }
 
 inline void cSoundMeterRms::Volume::floattodB() {

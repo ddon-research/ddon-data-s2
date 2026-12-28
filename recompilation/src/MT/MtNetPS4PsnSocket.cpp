@@ -10,6 +10,82 @@
 #define DDON_STUB(name)
 #endif
 
+MtNet::PS4Psn::Socket::Socket(s32 type, u32 option) {
+    mAddressPeer.mIpAddress.mData[2] = 0;
+    mAddressPeer.mIpAddress.mData[3] = 0;
+    mAddressPeer.mPort.mData = 0;
+    mAddressSelf.mIpAddress.mData[0] = 0;
+    mAddressSelf.mIpAddress.mData[1] = 0;
+    mAddressSelf.mIpAddress.mData[2] = 0;
+    mAddressSelf.mIpAddress.mData[3] = 0;
+    mAddressSelf.mPort.mData = 0;
+    mAddressPeer.mIpAddress.mData[0] = 0;
+    mAddressPeer.mIpAddress.mData[1] = 0;
+    mSocket = -1;
+    mType = type;
+    mOption = option;
+    ::memset(static_cast<void*>(&mTempRecvBuffer[0]), 0, 1537ul);
+    if (mFatal.mNo == 0) {
+        SceNetId t0 = ::sceNetSocket("PS4PsnSocket", 2, (type == 2) ? 2 : 1, 0);
+        if (t0 > -1) {
+            mSocket = t0;
+        } else {
+            setFatal(-2147418063, *::sceNetErrnoLoc(), t0);
+        }
+        setOption();
+    } else {
+        setOption();
+    }
+}
+
+void MtNet::PS4Psn::Socket::setOption() {
+    if (isFatal() || mSocket < 0) {
+        return;
+    }
+    int ival = 1;
+    s32 ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_NBIO, &ival, sizeof(ival));
+    if (ret < 0) {
+        setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
+        return;
+    }
+    ival = 1;
+    ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_REUSEADDR, &ival, sizeof(ival));
+    if (ret < 0) {
+        setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
+        return;
+    }
+    if (mType == TYPE_TCP) {
+        if ((mOption & OPTION_TCP_NO_DELAY) != 0) {
+            ival = 1;
+            ret = sceNetSetsockopt(mSocket, SCE_NET_IPPROTO_TCP, SCE_NET_TCP_NODELAY, &ival, sizeof(ival));
+            if (ret < 0) {
+                setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
+                return;
+            }
+        }
+        ival = 0x8000;
+        ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_SNDBUF, &ival, sizeof(ival));
+        if (ret < 0) {
+            setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
+            return;
+        }
+        ival = 0x8000;
+        ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_RCVBUF, &ival, sizeof(ival));
+        if (ret < 0) {
+            setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
+            return;
+        }
+    }
+    if (mType == TYPE_UDP) {
+        ival = 1;
+        ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_BROADCAST, &ival, sizeof(ival));
+        if (ret < 0) {
+            setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
+            return;
+        }
+    }
+}
+
 MtNet::PS4Psn::Socket::~Socket() {
     if (mSocket > -1) {
         ::sceNetSocketClose(mSocket);
@@ -197,9 +273,55 @@ s32 MtNet::PS4Psn::Socket::listen(MtNetAddress* self) {
     return 1;
 }
 
-__attribute__((weak)) s32 MtNet::PS4Psn::Socket::accept(MtNetSocket* * accept_socket) {
-    DDON_STUB("MtNet::PS4Psn::Socket::accept")
-    return {};
+s32 MtNet::PS4Psn::Socket::accept(MtNetSocket* * accept_socket) {
+    s32 ret;
+    SceNetSockaddrIn inet_addr;
+    SceNetSockInfo info;
+    SceNetSocklen_t len;
+    MtNet::PS4Psn::Socket* newsock;
+    MtNetError err;
+    if (isFatal()) {
+        getFatal(&err);
+        return err.mNo;
+    }
+    if (mType == TYPE_UDP) {
+        setFatal(MtNetError::SOCKET_NOT_PROVIDED, MtNetError::ECAUSE_NONE, MtNetError::GENERAL);
+        return MtNetError::SOCKET_NOT_PROVIDED;
+    }
+    if (accept_socket == nullptr) {
+        setFatal(MtNetError::SOCKET_INVALID_ARGUMENT, MtNetError::ECAUSE_NONE, MtNetError::GENERAL);
+        return MtNetError::SOCKET_INVALID_ARGUMENT;
+    }
+    len = sizeof(inet_addr);
+    ret = ::sceNetAccept(mSocket, reinterpret_cast<SceNetSockaddr*>(&inet_addr), &len);
+    if (ret < 0) {
+        if (*::sceNetErrnoLoc() == SCE_NET_EWOULDBLOCK) {
+            return 0;
+        }
+        setFatal(MtNetError::SOCKET_ACCEPT, *::sceNetErrnoLoc(), ret);
+        return MtNetError::SOCKET_ACCEPT;
+    }
+    newsock = new (16u) MtNet::PS4Psn::Socket();
+    if (newsock == nullptr) {
+        setFatal(MtNetError::SOCKET_CREATE_DESCRIPTOR, MtNetError::ECAUSE_NONE, MtNetError::GENERAL);
+        return MtNetError::SOCKET_CREATE_DESCRIPTOR;
+    }
+    newsock->commonConstructor(mType, mOption);
+    newsock->mSocket = ret;
+    newsock->setOption();
+    newsock->mIsEnable = true;
+    ret = ::sceNetGetSockInfo(newsock->mSocket, &info, 1, 0);
+    if (ret < 0) {
+        delete newsock;
+        setFatal(MtNetError::SOCKET_GET_OPTION, *::sceNetErrnoLoc(), ret);
+        return MtNetError::SOCKET_GET_OPTION;
+    }
+    memcpy(newsock->mAddressSelf.mIpAddress.mData, &info.local_adr, sizeof(info.local_adr));
+    newsock->mAddressSelf.mPort.mData = info.local_port;
+    memcpy(newsock->mAddressPeer.mIpAddress.mData, &info.local_adr + 1, sizeof(info.local_adr));
+    newsock->mAddressPeer.mPort.mData = *(&info.local_port + 1);
+    *accept_socket = newsock;
+    return 1;
 }
 
 s32 MtNet::PS4Psn::Socket::receive(MtNetAddress* peer, void* buf_ptr, s32 buf_size) {
@@ -302,10 +424,12 @@ s32 MtNet::PS4Psn::Socket::send(const MtNetAddress* peer, const void* data_ptr, 
     return ret;
 }
 
-MtNet::PS4Psn::Socket::Socket(s32 type, u32 option) {
-    mAddressPeer.mIpAddress.mData[2] = 0;
-    mAddressPeer.mIpAddress.mData[3] = 0;
-    mAddressPeer.mPort.mData = 0;
+inline MtNet::PS4Psn::Socket::Socket() {
+    // unproven
+}
+
+inline void MtNet::PS4Psn::Socket::commonConstructor(s32 type, u32 option) {
+    // unproven
     mAddressSelf.mIpAddress.mData[0] = 0;
     mAddressSelf.mIpAddress.mData[1] = 0;
     mAddressSelf.mIpAddress.mData[2] = 0;
@@ -313,68 +437,12 @@ MtNet::PS4Psn::Socket::Socket(s32 type, u32 option) {
     mAddressSelf.mPort.mData = 0;
     mAddressPeer.mIpAddress.mData[0] = 0;
     mAddressPeer.mIpAddress.mData[1] = 0;
+    mAddressPeer.mIpAddress.mData[2] = 0;
+    mAddressPeer.mIpAddress.mData[3] = 0;
+    mAddressPeer.mPort.mData = 0;
     mSocket = -1;
     mType = type;
     mOption = option;
-    ::memset(static_cast<void*>(&mTempRecvBuffer[0]), 0, 1537ul);
-    if (mFatal.mNo == 0) {
-        SceNetId t0 = ::sceNetSocket("PS4PsnSocket", 2, (type == 2) ? 2 : 1, 0);
-        if (t0 > -1) {
-            mSocket = t0;
-        } else {
-            setFatal(-2147418063, *::sceNetErrnoLoc(), t0);
-        }
-        setOption();
-    } else {
-        setOption();
-    }
-}
-
-void MtNet::PS4Psn::Socket::setOption() {
-    if (isFatal() || mSocket < 0) {
-        return;
-    }
-    int ival = 1;
-    s32 ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_NBIO, &ival, sizeof(ival));
-    if (ret < 0) {
-        setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
-        return;
-    }
-    ival = 1;
-    ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_REUSEADDR, &ival, sizeof(ival));
-    if (ret < 0) {
-        setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
-        return;
-    }
-    if (mType == TYPE_TCP) {
-        if ((mOption & OPTION_TCP_NO_DELAY) != 0) {
-            ival = 1;
-            ret = sceNetSetsockopt(mSocket, SCE_NET_IPPROTO_TCP, SCE_NET_TCP_NODELAY, &ival, sizeof(ival));
-            if (ret < 0) {
-                setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
-                return;
-            }
-        }
-        ival = 0x8000;
-        ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_SNDBUF, &ival, sizeof(ival));
-        if (ret < 0) {
-            setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
-            return;
-        }
-        ival = 0x8000;
-        ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_RCVBUF, &ival, sizeof(ival));
-        if (ret < 0) {
-            setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
-            return;
-        }
-    }
-    if (mType == TYPE_UDP) {
-        ival = 1;
-        ret = sceNetSetsockopt(mSocket, SCE_NET_SOL_SOCKET, SCE_NET_SO_BROADCAST, &ival, sizeof(ival));
-        if (ret < 0) {
-            setFatal(MtNetError::SOCKET_SET_OPTION, sce_net_errno, ret);
-            return;
-        }
-    }
+    ::memset(static_cast<void*>(&mTempRecvBuffer[0]), 0, sizeof(mTempRecvBuffer) + sizeof(mIsEnable));
 }
 

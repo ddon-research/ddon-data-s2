@@ -145,6 +145,52 @@ inline cQuestResourceLoadManager::cLoadTask::cLoadTask() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sQuestManagerExt.h"
+
+inline void cQuestResourceLoadManager::cLoadTask::executeCallback(u32 arg) {
+    if (mpClass == nullptr) {
+        return;
+    }
+    if (mpCallbackFunc != nullptr) {
+        (mpClass->*mpCallbackFunc)(arg);
+    }
+    if (mpCallbackFuncWithList != nullptr) {
+        (mpClass->*mpCallbackFuncWithList)(arg, mQuestIds);
+    }
+}
+
+inline bool cQuestResourceLoadManager::cLoadTask::hasStarted() const {
+    return mHasStarted;
+}
+
+inline bool cQuestResourceLoadManager::cLoadTask::isFinishedLoading() const {
+    const u32 idNum = mQuestIds.length();
+    for (u32 i = 0; i < idNum; i++) {
+        const nQuest::QUEST_ID* pQuestId = mQuestIds[i];
+        if (pQuestId == nullptr) {
+            continue;
+        }
+        if (!sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(*pQuestId)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline void cQuestResourceLoadManager::cLoadTask::startLoading() {
+    if (mHasStarted) {
+        return;
+    }
+    const u32 idNum = mQuestIds.length();
+    for (u32 i = 0; i < idNum; i++) {
+        const nQuest::QUEST_ID* pQuestId = mQuestIds[i];
+        if (pQuestId == nullptr) {
+            continue;
+        }
+        sQuestManagerExt::getInstance()->loadQuestResource(*pQuestId);
+    }
+    mHasStarted = true;
+}
 
 inline MtAllocator* cQuestResourceLoadManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestResourceLoadManager::DTI);

@@ -37,29 +37,68 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdBlindEnemy::getDTI() const {
-    return cOcdBlindEnemy::DTI;
+MtObject* cOcdGoldEnemy::MyDTI::newInstance() const {
+    return new (16u) cOcdGoldEnemy;
 }
 
-void cOcdBlindEnemy::init(bool initFlag) {
-    this->cOcdBlind::init(initFlag);
-    if (sPlayerManager::getInstance()->isEnableNewBattleFlow()) {
-        if (initFlag) {
-            if (mpModel->mIsEnemy) {
-                if (static_cast<uEnemy*>(mpModel)->isRageNow()) {
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(static_cast<sGUIExt*>(sGUI::getInstance())->getSndReqCmn(), 513u, reinterpret_cast<uintptr>(mpModel), static_cast<const uCoord*>(mpModel), -1, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                }
-            }
-        }
+void cOcdGoldEnemy::init(bool initFlag) {
+    this->cOcdGold::init(initFlag);
+}
+
+void cOcdGoldEnemy::final() {
+    this->cOcdGold::final();
+    if (mpModel == nullptr) {
+        return;
     }
+    if (mpModel->getWorkRatePtr() == nullptr) {
+        return;
+    }
+    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_STOP);
+    mpModel->getWorkRatePtr()->reUpdateRate();
 }
 
-MtObject* cOcdBlindEnemy::MyDTI::newInstance() const {
-    return new (16u) cOcdBlindEnemy;
+MtObject* cOcdStoneEnemy::MyDTI::newInstance() const {
+    return new (16u) cOcdStoneEnemy;
 }
 
-const MtDTI& cOcdElectricEnemy::getDTI() const {
-    return cOcdElectricEnemy::DTI;
+void cOcdStoneEnemy::init(bool initFlag) {
+    this->cOcdStone::init(initFlag);
+}
+
+void cOcdStoneEnemy::final() {
+    this->cOcdStone::final();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->getWorkRatePtr() == nullptr) {
+        return;
+    }
+    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_STOP);
+    mpModel->getWorkRatePtr()->reUpdateRate();
+}
+
+MtObject* cOcdFreezeEnemy::MyDTI::newInstance() const {
+    return new (16u) cOcdFreezeEnemy;
+}
+
+void cOcdFreezeEnemy::init(bool initFlag) {
+    this->cOcdFreeze::init(initFlag);
+}
+
+void cOcdFreezeEnemy::final() {
+    this->cOcdFreeze::final();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->getWorkRatePtr() == nullptr) {
+        return;
+    }
+    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_STOP);
+    mpModel->getWorkRatePtr()->reUpdateRate();
+}
+
+MtObject* cOcdElectricEnemy::MyDTI::newInstance() const {
+    return new (16u) cOcdElectricEnemy;
 }
 
 void cOcdElectricEnemy::init(bool initFlag) {
@@ -99,60 +138,59 @@ void cOcdElectricEnemy::shotElectricShl() {
     this->cOcdElectric::shotElectricShl();
 }
 
-MtObject* cOcdElectricEnemy::MyDTI::newInstance() const {
-    return new (16u) cOcdElectricEnemy;
+MtObject* cOcdStunEnemy::MyDTI::newInstance() const {
+    return new (16u) cOcdStunEnemy;
 }
 
-const MtDTI& cOcdFreezeEnemy::getDTI() const {
-    return cOcdFreezeEnemy::DTI;
-}
-
-void cOcdFreezeEnemy::init(bool initFlag) {
-    this->cOcdFreeze::init(initFlag);
-}
-
-void cOcdFreezeEnemy::final() {
-    this->cOcdFreeze::final();
-    if (mpModel == nullptr) {
+void cOcdStunEnemy::setup() {
+    this->cOcdStun::setup();
+    uEnemy* pEm = static_cast<uEnemy*>(mpModel);
+    if (!pEm->uDDOModel::mIsEnemy) {
         return;
     }
-    if (mpModel->getWorkRatePtr() == nullptr) {
+    if (!pEm->isBigEnemy()) {
         return;
     }
-    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_STOP);
-    mpModel->getWorkRatePtr()->reUpdateRate();
-}
-
-MtObject* cOcdFreezeEnemy::MyDTI::newInstance() const {
-    return new (16u) cOcdFreezeEnemy;
-}
-
-const MtDTI& cOcdGoldEnemy::getDTI() const {
-    return cOcdGoldEnemy::DTI;
-}
-
-void cOcdGoldEnemy::init(bool initFlag) {
-    this->cOcdGold::init(initFlag);
-}
-
-void cOcdGoldEnemy::final() {
-    this->cOcdGold::final();
-    if (mpModel == nullptr) {
+    if (pEm->isFlyEnemy()) {
         return;
     }
-    if (mpModel->getWorkRatePtr() == nullptr) {
+    mNonInitOST = mNonInitOST | 2ul;
+}
+
+void cOcdStunEnemy::init(bool initFlag) {
+    this->cOcdStun::init(initFlag);
+    if (sPlayerManager::getInstance()->isEnableNewBattleFlow()) {
+        if (initFlag) {
+            if (mpModel->mIsEnemy) {
+                if (static_cast<uEnemy*>(mpModel)->isRageNow()) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(static_cast<sGUIExt*>(sGUI::getInstance())->getSndReqCmn(), 513u, reinterpret_cast<uintptr>(mpModel), static_cast<const uCoord*>(mpModel), -1, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+                }
+            }
+        }
+    }
+}
+
+MtObject* cOcdSleepEnemy::MyDTI::newInstance() const {
+    return new (16u) cOcdSleepEnemy;
+}
+
+void cOcdSleepEnemy::setup() {
+    this->cOcdBase::setup();
+    uEnemy* pEm = static_cast<uEnemy*>(mpModel);
+    if (!pEm->uDDOModel::mIsEnemy) {
         return;
     }
-    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_STOP);
-    mpModel->getWorkRatePtr()->reUpdateRate();
+    if (!pEm->isBigEnemy()) {
+        return;
+    }
+    if (pEm->isFlyEnemy()) {
+        return;
+    }
+    mNonInitOST = mNonInitOST | 2ul;
 }
 
-MtObject* cOcdGoldEnemy::MyDTI::newInstance() const {
-    return new (16u) cOcdGoldEnemy;
-}
-
-const MtDTI& cOcdParamChangeSoftEnemy::getDTI() const {
-    return cOcdParamChangeSoftEnemy::DTI;
+MtObject* cOcdParamChangeSoftEnemy::MyDTI::newInstance() const {
+    return new (16u) cOcdParamChangeSoftEnemy;
 }
 
 void cOcdParamChangeSoftEnemy::init(bool initFlag) {
@@ -168,17 +206,56 @@ void cOcdParamChangeSoftEnemy::init(bool initFlag) {
     }
 }
 
-MtObject* cOcdParamChangeSoftEnemy::MyDTI::newInstance() const {
-    return new (16u) cOcdParamChangeSoftEnemy;
+MtObject* cOcdBlindEnemy::MyDTI::newInstance() const {
+    return new (16u) cOcdBlindEnemy;
 }
 
-const MtDTI& cOcdRageShrinkAfterChance::getDTI() const {
-    return cOcdRageShrinkAfterChance::DTI;
+void cOcdBlindEnemy::init(bool initFlag) {
+    this->cOcdBlind::init(initFlag);
+    if (sPlayerManager::getInstance()->isEnableNewBattleFlow()) {
+        if (initFlag) {
+            if (mpModel->mIsEnemy) {
+                if (static_cast<uEnemy*>(mpModel)->isRageNow()) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(static_cast<sGUIExt*>(sGUI::getInstance())->getSndReqCmn(), 513u, reinterpret_cast<uintptr>(mpModel), static_cast<const uCoord*>(mpModel), -1, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+                }
+            }
+        }
+    }
+}
+
+MtObject* cOcdRageShrinkAfterChance::MyDTI::newInstance() const {
+    return new (16u) cOcdRageShrinkAfterChance;
 }
 
 void cOcdRageShrinkAfterChance::init(bool initFlag) {
     this->cOcdBase::init(initFlag);
     initCommon(initFlag);
+}
+
+void cOcdRageShrinkAfterChance::initCommon(bool initFlag) {
+    if (initFlag) {
+        mpModel->requestOutline(36);
+        rSoundRequest* pRes = static_cast<sGUIExt*>(sGUI::getInstance())->getSndReqCmn();
+        s32 jointNo = getCenterJointNo();
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, 505, mpModel, mpModel, jointNo);
+        mRno = ROUTINE_OUTLINE_INIT;
+        mSlowRateMin = sEnemyManager::getInstance()->getEmAdjustParam(nEnemy::EM_ADJUST_SHRINK_RAGE_SLOWRATE);
+        mOutlineFlame = sEnemyManager::getInstance()->getEmAdjustParam(nEnemy::EM_ADJUST_SHRINK_RAGE_SLOWTIME);
+        mInterFrame = sEnemyManager::getInstance()->getEmAdjustParam(nEnemy::EM_ADJUST_SHRINK_RAGE_INTERFRAME);
+        f32 diffRate = 1.0f - mSlowRateMin;
+        if (mInterFrame > 1.1920929e-07f && diffRate > 1.1920929e-07f) {
+            mInterSpeed = diffRate / mInterFrame;
+        }
+        if (isUseCameraQuake()) {
+            static_cast<sCameraExt*>(sCamera::getInstance())->setQuake(CAMERA_RES_NO, 6);
+            rEffectProvider* pEPV = mpModel->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_COMMON);
+            sEffectExt::EfcParam param;
+            param.setParent(mpModel, 0);
+            static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEPV, 1, 1, param, mpModel);
+        }
+    } else {
+        mRno = ROUTINE_NONE;
+    }
 }
 
 void cOcdRageShrinkAfterChance::multiInit(bool initFlag) {
@@ -252,96 +329,40 @@ void cOcdRageShrinkAfterChance::final() {
     mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_RAGE_SHRINK);
 }
 
-__attribute__((weak)) void cOcdRageShrinkAfterChance::initCommon(bool initFlag) {
-    DDON_STUB("cOcdRageShrinkAfterChance::initCommon")
-    /* stub */
-}
-
-MtObject* cOcdRageShrinkAfterChance::MyDTI::newInstance() const {
-    return new (16u) cOcdRageShrinkAfterChance;
-}
-
-const MtDTI& cOcdSleepEnemy::getDTI() const {
-    return cOcdSleepEnemy::DTI;
-}
-
-void cOcdSleepEnemy::setup() {
-    this->cOcdBase::setup();
-    uEnemy* pEm = static_cast<uEnemy*>(mpModel);
-    if (!pEm->uDDOModel::mIsEnemy) {
-        return;
-    }
-    if (!pEm->isBigEnemy()) {
-        return;
-    }
-    if (pEm->isFlyEnemy()) {
-        return;
-    }
-    mNonInitOST = mNonInitOST | 2ul;
-}
-
-MtObject* cOcdSleepEnemy::MyDTI::newInstance() const {
-    return new (16u) cOcdSleepEnemy;
+const MtDTI& cOcdGoldEnemy::getDTI() const {
+    return cOcdGoldEnemy::DTI;
 }
 
 const MtDTI& cOcdStoneEnemy::getDTI() const {
     return cOcdStoneEnemy::DTI;
 }
 
-void cOcdStoneEnemy::init(bool initFlag) {
-    this->cOcdStone::init(initFlag);
+const MtDTI& cOcdFreezeEnemy::getDTI() const {
+    return cOcdFreezeEnemy::DTI;
 }
 
-void cOcdStoneEnemy::final() {
-    this->cOcdStone::final();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->getWorkRatePtr() == nullptr) {
-        return;
-    }
-    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_STOP);
-    mpModel->getWorkRatePtr()->reUpdateRate();
-}
-
-MtObject* cOcdStoneEnemy::MyDTI::newInstance() const {
-    return new (16u) cOcdStoneEnemy;
+const MtDTI& cOcdElectricEnemy::getDTI() const {
+    return cOcdElectricEnemy::DTI;
 }
 
 const MtDTI& cOcdStunEnemy::getDTI() const {
     return cOcdStunEnemy::DTI;
 }
 
-void cOcdStunEnemy::setup() {
-    this->cOcdStun::setup();
-    uEnemy* pEm = static_cast<uEnemy*>(mpModel);
-    if (!pEm->uDDOModel::mIsEnemy) {
-        return;
-    }
-    if (!pEm->isBigEnemy()) {
-        return;
-    }
-    if (pEm->isFlyEnemy()) {
-        return;
-    }
-    mNonInitOST = mNonInitOST | 2ul;
+const MtDTI& cOcdSleepEnemy::getDTI() const {
+    return cOcdSleepEnemy::DTI;
 }
 
-void cOcdStunEnemy::init(bool initFlag) {
-    this->cOcdStun::init(initFlag);
-    if (sPlayerManager::getInstance()->isEnableNewBattleFlow()) {
-        if (initFlag) {
-            if (mpModel->mIsEnemy) {
-                if (static_cast<uEnemy*>(mpModel)->isRageNow()) {
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(static_cast<sGUIExt*>(sGUI::getInstance())->getSndReqCmn(), 513u, reinterpret_cast<uintptr>(mpModel), static_cast<const uCoord*>(mpModel), -1, 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                }
-            }
-        }
-    }
+const MtDTI& cOcdParamChangeSoftEnemy::getDTI() const {
+    return cOcdParamChangeSoftEnemy::DTI;
 }
 
-MtObject* cOcdStunEnemy::MyDTI::newInstance() const {
-    return new (16u) cOcdStunEnemy;
+const MtDTI& cOcdBlindEnemy::getDTI() const {
+    return cOcdBlindEnemy::DTI;
+}
+
+const MtDTI& cOcdRageShrinkAfterChance::getDTI() const {
+    return cOcdRageShrinkAfterChance::DTI;
 }
 
 inline cOcdGoldEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

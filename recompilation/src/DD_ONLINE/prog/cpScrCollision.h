@@ -294,6 +294,35 @@ inline void cpScrCollision::offNoAngleCapsule() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cGroundAttrInfo::isEnable() {
+    // unproven
+    return mEnable;
+}
+
+inline MtVector3 cpScrCollision::getAdustPos() {
+    return this->mAdjustPos;
+}
+
+inline u32 cpScrCollision::getResultHit() const {
+    return mScrtHitAttr;
+}
+
+inline u32 cpScrCollision::getScrHitInfoHit() const {
+    return mScrHitInfoHit;
+}
+
+inline bool cpScrCollision::isAdjustSlopeHit() const {
+    return mIsAdjustSlopeHit;
+}
+
+inline bool cpScrCollision::isHitLandOld() const {
+    return this->mIsHitLandOld;
+}
+
+inline bool cpScrCollision::isSleep() {
+    return this->mIsSleep;
+}
+
 inline void cpScrCollision::offFlag(u32 flag) {
     mFlag &= ~flag;
 }
@@ -308,7 +337,11 @@ inline void cpScrCollision::setCapsule(const MtCapsule& capsule) {
 
 inline void cpScrCollision::setEnableFall(bool IsFall) {
     mIsEnableFall = IsFall;
-    mIsSleep = false;
+    mIsSleep = !IsFall;
+}
+
+inline void cpScrCollision::setFilter(u32 filter) {
+    mFilter = filter;
 }
 
 inline void cpScrCollision::setSleep(bool slp) {

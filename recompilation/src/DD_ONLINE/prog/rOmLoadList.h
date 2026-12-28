@@ -183,6 +183,11 @@ inline void* cOmLoadList::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cOmLoadList::DTI)->memAlloc(sz, align, ::cOmLoadList::DTI.::MtDTI::getID());
 }
 
+inline MtAllocator* cOmLoadList::cOmList::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cOmLoadList::cOmList::DTI);
+}
+
 inline bool cOmLoadList::cOmList::load(MtDataReader& r) {
     mOmId = r.readU32();
     return true;

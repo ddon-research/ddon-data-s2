@@ -13,8 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCollIndex::getDTI() const {
-    return cCollIndex::DTI;
+inline cCollIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCollIndex::MyDTI cCollIndex::DTI("cCollIndex", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rCollIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCollIndex::MyDTI rCollIndex::DTI("rCollIndex", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCollIndex::MyDTI::newInstance() const {
+    return new (16u) cCollIndex;
 }
 
 void cCollIndex::createProperty(MtPropertyList& s) {
@@ -22,22 +30,6 @@ void cCollIndex::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAttack", &mAttack, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mLinkTop", &mLinkTop, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mLinkID", &mLinkID, 0u, 0u);
-}
-
-inline cCollIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCollIndex::MyDTI cCollIndex::DTI("cCollIndex", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cCollIndex::MyDTI::newInstance() const {
-    return new (16u) cCollIndex;
-}
-
-const MtDTI& rCollIndex::getDTI() const {
-    return rCollIndex::DTI;
-}
-
-void* rCollIndex::operator new(size_t sz, u32 align) {
-    return rCollIndex::getAllocator()->memAlloc(sz, align, rCollIndex::DTI.getID());
 }
 
 bool rCollIndex::loadData(MtDataReader& in, cCollIndex* pData) {
@@ -48,20 +40,28 @@ bool rCollIndex::loadData(MtDataReader& in, cCollIndex* pData) {
     return true;
 }
 
+MtObject* rCollIndex::MyDTI::newInstance() const {
+    return new (16u) rCollIndex;
+}
+
+void* rCollIndex::operator new(size_t sz, u32 align) {
+    return rCollIndex::getAllocator()->memAlloc(sz, align, rCollIndex::DTI.getID());
+}
+
+const MtDTI& cCollIndex::getDTI() const {
+    return cCollIndex::DTI;
+}
+
+const MtDTI& rCollIndex::getDTI() const {
+    return rCollIndex::DTI;
+}
+
 MT_CTSTR rCollIndex::getExt() const {
     return "coll_idx";
 }
 
 u32 rCollIndex::getDataVersion() const {
     return 110;
-}
-
-inline rCollIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCollIndex::MyDTI rCollIndex::DTI("rCollIndex", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCollIndex::MyDTI::newInstance() const {
-    return new (16u) rCollIndex;
 }
 
 template cCollIndex* rTbl2<cCollIndex>::getData(unsigned int);

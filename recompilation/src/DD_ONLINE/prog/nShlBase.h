@@ -304,23 +304,13 @@ inline void nShlBase::cShlFuwaMove::init(const MtVector3& period, const MtVector
     update(1.0f);
 }
 
-inline MtAllocator* nShlBase::cShlStickContextInfo::getAllocator() {
-    return ::MtMemoryAllocator::getAllocator(::nShlBase::cShlStickContextInfo::DTI);
+__attribute__((used)) inline nShlBase::cShlFuwaMove::~cShlFuwaMove() {
+    // unproven
 }
 
-inline nShlBase::cShlStickContextInfo::cShlStickContextInfo() {
-    this->mIsStickCreateControl = false;
-    this->mStickShlIndex = 0;
-    this->mStickJointNo = 0;
-    this->mStickShlGroup = 0;
-    this->mStickShlUniqueId = 0;
-    this->mStickUniqueId = 0;
-    this->mStickJointOffset.x = ::MtVector3::Zero.x;
-    this->mStickJointOffset.y = ::MtVector3::Zero.y;
-    this->mStickJointOffset.z = ::MtVector3::Zero.z;
-    this->mStickDirection.pad_ = 0.0f;
-    this->mStickDirection.y = 0.0f;
-    this->mStickDirection.z = 0.0f;
-    this->mStickJointOffset.pad_ = 0.0f;
-    this->mStickDirection.x = 0.0f;
+inline nShlBase::cShlStickContextInfo::cShlStickContextInfo() : mIsStickCreateControl(false), mStickShlUniqueId(0), mStickUniqueId(0), mStickJointNo(0), mStickShlGroup(0), mStickShlIndex(0), mStickJointOffset(MtVector3::Zero), mStickDirection(0.0f) {
+}
+
+inline MtAllocator* nShlBase::cShlStickContextInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nShlBase::cShlStickContextInfo::DTI);
 }

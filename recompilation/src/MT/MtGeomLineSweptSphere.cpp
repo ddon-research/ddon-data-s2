@@ -14,8 +14,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomLineSweptSphere::getDTI() const {
-    return MtGeomLineSweptSphere::DTI;
+inline MtGeomLineSweptSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomLineSweptSphere::MyDTI MtGeomLineSweptSphere::DTI("MtGeomLineSweptSphere", &::MtGeomCapsule::DTI, 64ul, 0u, 0u);
+
+MtObject* MtGeomLineSweptSphere::MyDTI::newInstance() const {
+    return new (16) MtGeomLineSweptSphere;
 }
 
 void* MtGeomLineSweptSphere::operator new(size_t sz, u32 align) {
@@ -83,11 +87,7 @@ bool MtGeomLineSweptSphere::isContact(const MtCapsule& capsule, const MtVector3&
     return MtCollision::contact(s0, capsule, v0, v1, nullptr, pContact0, pContact1);
 }
 
-inline MtGeomLineSweptSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomLineSweptSphere::MyDTI MtGeomLineSweptSphere::DTI("MtGeomLineSweptSphere", &::MtGeomCapsule::DTI, 64ul, 0u, 0u);
-
-MtObject* MtGeomLineSweptSphere::MyDTI::newInstance() const {
-    return new (16) MtGeomLineSweptSphere;
+const MtDTI& MtGeomLineSweptSphere::getDTI() const {
+    return MtGeomLineSweptSphere::DTI;
 }
 

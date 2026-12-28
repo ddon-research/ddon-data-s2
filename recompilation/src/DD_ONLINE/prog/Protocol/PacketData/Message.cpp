@@ -12,8 +12,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataErrorMessage::getDTI() const {
-    return CDataErrorMessage::DTI;
+inline CDataErrorMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataErrorMessage::MyDTI CDataErrorMessage::DTI("CDataErrorMessage", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline CDataNGWordInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataNGWordInfo::MyDTI CDataNGWordInfo::DTI("CDataNGWordInfo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+inline CDataSameLetterInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataSameLetterInfo::MyDTI CDataSameLetterInfo::DTI("CDataSameLetterInfo", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+MtObject* CDataErrorMessage::MyDTI::newInstance() const {
+    return new (16u) CDataErrorMessage;
 }
 
 void* CDataErrorMessage::operator new(size_t sz, u32 align) {
@@ -24,16 +36,8 @@ void CDataErrorMessage::operator delete(void* p_addr) {
     CDataErrorMessage::getAllocator()->memFree(p_addr);
 }
 
-inline CDataErrorMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataErrorMessage::MyDTI CDataErrorMessage::DTI("CDataErrorMessage", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
-
-MtObject* CDataErrorMessage::MyDTI::newInstance() const {
-    return new (16u) CDataErrorMessage;
-}
-
-const MtDTI& CDataNGWordInfo::getDTI() const {
-    return CDataNGWordInfo::DTI;
+MtObject* CDataNGWordInfo::MyDTI::newInstance() const {
+    return new (16u) CDataNGWordInfo;
 }
 
 void* CDataNGWordInfo::operator new(size_t sz, u32 align) {
@@ -44,16 +48,8 @@ void CDataNGWordInfo::operator delete(void* p_addr) {
     CDataNGWordInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataNGWordInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataNGWordInfo::MyDTI CDataNGWordInfo::DTI("CDataNGWordInfo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
-
-MtObject* CDataNGWordInfo::MyDTI::newInstance() const {
-    return new (16u) CDataNGWordInfo;
-}
-
-const MtDTI& CDataSameLetterInfo::getDTI() const {
-    return CDataSameLetterInfo::DTI;
+MtObject* CDataSameLetterInfo::MyDTI::newInstance() const {
+    return new (16u) CDataSameLetterInfo;
 }
 
 void* CDataSameLetterInfo::operator new(size_t sz, u32 align) {
@@ -64,11 +60,15 @@ void CDataSameLetterInfo::operator delete(void* p_addr) {
     CDataSameLetterInfo::getAllocator()->memFree(p_addr);
 }
 
-inline CDataSameLetterInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& CDataSameLetterInfo::getDTI() const {
+    return CDataSameLetterInfo::DTI;
+}
 
-CDataSameLetterInfo::MyDTI CDataSameLetterInfo::DTI("CDataSameLetterInfo", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+const MtDTI& CDataNGWordInfo::getDTI() const {
+    return CDataNGWordInfo::DTI;
+}
 
-MtObject* CDataSameLetterInfo::MyDTI::newInstance() const {
-    return new (16u) CDataSameLetterInfo;
+const MtDTI& CDataErrorMessage::getDTI() const {
+    return CDataErrorMessage::DTI;
 }
 

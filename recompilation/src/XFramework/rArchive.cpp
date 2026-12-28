@@ -18,11 +18,308 @@
 #define DDON_STUB(name)
 #endif
 
+MtObject* rArchive::mpPathFilterOwner;
+
+rArchive::PATH_FILTER rArchive::mpPathFilter;
+
+rArchive::cipher_cb rArchive::mpGetCipherKey;
+
+MtObject* rArchive::DecompressStream::MyDTI::newInstance() const {
+    return new (16u) rArchive::DecompressStream(nullptr, nullptr);
+}
+
+rArchive::DecompressStream::~DecompressStream() {
+    mpIn->readWait();
+    MtMemory::mpAllocatorType[7]->memFree(mpInBuf[0]);
+    MtMemory::mpAllocatorType[7]->memFree(mpInBuf[1]);
+}
+
+void rArchive::DecompressStream::close() {
+    inflateEnd(&mZStream);
+    mpIn->flush();
+}
+
+u32 rArchive::DecompressStream::read(void* pbuf, u32 bufsize) {
+    if (bufsize == 0) {
+        return 0;
+    }
+    z_stream& z = mZStream;
+    z.next_out = static_cast<Bytef*>(pbuf);
+    z.avail_out = bufsize;
+    if (mCurOut >= mOrgSize) {
+        return 0;
+    }
+    if (mCurOut == 0) {
+        u32 offset = mInOffset;
+        s32 targetbuf = static_cast<s32>(offset) / MAX_INBUF;
+        s32 currentbuf = static_cast<s32>(mCurRead) / MAX_INBUF - 1;
+        s32 nextbuf = static_cast<s32>(mCurIn) / MAX_INBUF - 1;
+        if (targetbuf == currentbuf && mInBufsize[mWbFlag ^ 1u] != 0) {
+            mWbFlag ^= 1u;
+            offset &= static_cast<u32>(MAX_INBUF - 1);
+            z.next_in = static_cast<Bytef*>(mpInBuf[mWbFlag]) + offset;
+            z.avail_in = mInBufsize[mWbFlag] - offset;
+            mWbFlag ^= 1u;
+        } else {
+            if (targetbuf == nextbuf && mInBufsize[mWbFlag] != 0) {
+                mpIn->readWait();
+            } else {
+                mCurIn = offset & ~static_cast<u32>(MAX_INBUF - 1);
+                mpIn->seek(static_cast<s32>(mCurIn), MtStream::ORG_BEGIN);
+                u32 insize = MAX_INBUF;
+                mCurIn += MAX_INBUF;
+                if (mCurIn > mMaxLength) {
+                    u32 over = mCurIn - mMaxLength;
+                    insize = (over > static_cast<u32>(MAX_INBUF)) ? 0u : (static_cast<u32>(MAX_INBUF) - over);
+                }
+                mpIn->read(mpInBuf[mWbFlag], insize);
+                mInBufsize[mWbFlag] = insize;
+            }
+            offset &= static_cast<u32>(MAX_INBUF - 1);
+            z.next_in = static_cast<Bytef*>(mpInBuf[mWbFlag]) + offset;
+            z.avail_in = mInBufsize[mWbFlag] - offset;
+            mWbFlag ^= 1u;
+            mCurRead = mCurIn;
+            if (mCurIn < mMaxLength) {
+                u32 insize = MAX_INBUF;
+                mCurIn += MAX_INBUF;
+                if (mCurIn > mMaxLength) {
+                    u32 over = mCurIn - mMaxLength;
+                    insize = (over > static_cast<u32>(MAX_INBUF)) ? 0u : (static_cast<u32>(MAX_INBUF) - over);
+                }
+                mpIn->readAsync(mpInBuf[mWbFlag], insize);
+                mInBufsize[mWbFlag] = insize;
+            } else {
+                mpIn->readWait();
+                mInBufsize[mWbFlag] = 0;
+            }
+        }
+    }
+    mCurOut += bufsize;
+    if (mCurOut > mOrgSize) {
+        bufsize -= (mCurOut - mOrgSize);
+        mCurOut = mOrgSize;
+    }
+    bool isBailedOut = false;
+    do {
+        if (z.avail_in == 0) {
+            z.next_in = static_cast<Bytef*>(mpInBuf[mWbFlag]);
+            z.avail_in = mInBufsize[mWbFlag];
+            mWbFlag ^= 1u;
+            mCurRead = mCurIn;
+            if (mCurIn < mMaxLength) {
+                u32 insize = MAX_INBUF;
+                mCurIn += MAX_INBUF;
+                if (mCurIn > mMaxLength) {
+                    u32 over = mCurIn - mMaxLength;
+                    insize = (over > static_cast<u32>(MAX_INBUF)) ? 0u : (static_cast<u32>(MAX_INBUF) - over);
+                }
+                mInBufsize[mWbFlag] = insize;
+                mpIn->readAsync(mpInBuf[mWbFlag], insize);
+            } else {
+                mInBufsize[mWbFlag] = 0;
+                mpIn->readWait();
+            }
+        }
+        s32 status = inflate(&z, 0);
+        if (status == 1) {
+            break;
+        }
+        if (status != 0) {
+            isBailedOut = true;
+            break;
+        }
+    } while (z.avail_out != 0);
+    return isBailedOut ? 0u : bufsize;
+}
+
+rArchive::CipherStream::~CipherStream() {
+}
+
+bool rArchive::CipherStream::isReadable() {
+    if (mpSt != nullptr) {
+        return mpSt->isReadable();
+    } else {
+        return false;
+    }
+}
+
+bool rArchive::CipherStream::isWritable() {
+    if (mpSt != nullptr) {
+        return mpSt->isWritable();
+    } else {
+        return false;
+    }
+}
+
+bool rArchive::CipherStream::isSeekable() {
+    return false;
+}
+
+bool rArchive::CipherStream::isAsyncReadable() {
+    return false;
+}
+
+u32 rArchive::CipherStream::getPosition() {
+    if (mpSt != nullptr) {
+        return mpSt->getPosition();
+    } else {
+        return 0;
+    }
+}
+
+void rArchive::CipherStream::close() {
+    if (mpSt == nullptr) {
+        return;
+    }
+    mpSt->close();
+}
+
+void rArchive::CipherStream::flush() {
+    if (mpSt != nullptr) {
+        mpSt->flush();
+    }
+    mCi.initializeBF();
+}
+
+u32 rArchive::CipherStream::read(void* buf, u32 bufsiz) {
+    if (mpSt == nullptr) {
+        return 0;
+    }
+    u32 res = mpSt->read(buf, bufsiz);
+    if (res != 0) {
+        mCi.decryptBF(static_cast<u8*>(buf), static_cast<u8*>(buf), bufsiz);
+        return res;
+    }
+    return 0;
+}
+
+u32 rArchive::CipherStream::readAsync(void* buf, u32 bufsize) {
+    return read(buf, bufsize);
+}
+
+void rArchive::CipherStream::readWait() {
+}
+
+u32 rArchive::CipherStream::write(const void* buf, u32 bufsiz) {
+    return 0;
+}
+
+void rArchive::CipherStream::setLength(u32 len) {
+    if (mpSt == nullptr) {
+        return;
+    }
+    mpSt->setLength(len);
+}
+
+u32 rArchive::CipherStream::getLength() {
+    if (mpSt != nullptr) {
+        return mpSt->getLength();
+    } else {
+        return 0;
+    }
+}
+
+u32 rArchive::CipherStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
+    if (mpSt != nullptr) {
+        return mpSt->seek(offset, origin);
+    } else {
+        return 0;
+    }
+}
+
+void rArchive::CipherStream::skip(u32 size) {
+    if (mpSt == nullptr) {
+        return;
+    }
+    mpSt->skip(size);
+}
+
+MtObject* rArchive::MyDTI::newInstance() const {
+    return new (16u) rArchive;
+}
+
 void rArchive::usage() {
 }
 
-const MtDTI& rArchive::getDTI() const {
-    return rArchive::DTI;
+rArchive::~rArchive() {
+    unsigned int i3 = 0;
+    if (mResourceNum != 0) {
+        do {
+            if (mpResource[i3] != nullptr) {
+                mpResource[i3]->cResource::release();
+                mpResource[i3] = nullptr;
+            }
+            i3 += 1u;
+        } while (i3 < mResourceNum);
+    }
+    MtMemoryAllocator::getAllocator(rArchive::DTI)->memFree(static_cast<void*>(mpResource));
+    mpResource = nullptr;
+    mResourceNum = 0;
+    mTotalSize = 0;
+    mCurrentSize = 0;
+    mbCrypted = 0;
+}
+
+void rArchive::clear() {
+    u32 i = 0;
+    if (mResourceNum != 0) {
+        do {
+            if (mpResource[i] != nullptr) {
+                mpResource[i]->cResource::release();
+                mpResource[i] = nullptr;
+            }
+            i += 1u;
+        } while (i < mResourceNum);
+    }
+    MtMemoryAllocator::getAllocator(rArchive::DTI)->memFree(static_cast<void*>(mpResource));
+    mpResource = nullptr;
+    mResourceNum = 0;
+    mTotalSize = 0;
+    mCurrentSize = 0;
+    mbCrypted = 0;
+}
+
+MtUI* rArchive::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
+}
+
+void rArchive::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ResourceNum", reinterpret_cast<MT_MFUNC>(&::rArchive::getResourceNum), reinterpret_cast<MT_MFUNC>(&::rArchive::setResourceNum), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "TotalSize", reinterpret_cast<MT_MFUNC>(&::rArchive::getResourceTotalSize), reinterpret_cast<MT_MFUNC>(&::rArchive::setResourceTotalSize), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mElapsedTime", &mElapsedTime, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "Resources", reinterpret_cast<MT_MFUNC>(&::rArchive::getResource), reinterpret_cast<MT_MFUNC>(&::rArchive::setResource), 163u, reinterpret_cast<MT_MFUNC>(&::rArchive::getResourceNum), reinterpret_cast<MT_MFUNC>(&::rArchive::setResourceNum));
+}
+
+static auto ddon_emit_0x01b91630 __attribute__((used)) = &rArchive::getResourceNum;
+
+void rArchive::setResourceNum(u32) {
+}
+
+u32 rArchive::getResourceTotalSize() {
+    u32 size = 0;
+    u32 n = getResourceNum();
+    for (u32 i = 0; i < n; ++i) {
+        cResource* pr = mpResource[i];
+        if (pr != nullptr) {
+            if (pr->isKindOf(rArchive::DTI)) {
+                rArchive* parc = static_cast<rArchive*>(pr);
+                size += parc->getResourceNum() * 8u + 8u;
+            } else {
+                size += pr->getSize();
+            }
+        }
+    }
+    return size;
+}
+
+void rArchive::setResourceTotalSize(u32) {
+}
+
+static auto ddon_emit_0x01b91660 __attribute__((used)) = &rArchive::getResource;
+
+void rArchive::setResource(cResource*, u32) {
 }
 
 bool rArchive::load(MtStream& in) {
@@ -204,206 +501,12 @@ bool rArchive::load(MtStream& in) {
     }
 }
 
-void rArchive::clear() {
-    u32 i = 0;
-    if (mResourceNum != 0) {
-        do {
-            if (mpResource[i] != nullptr) {
-                mpResource[i]->cResource::release();
-                mpResource[i] = nullptr;
-            }
-            i += 1u;
-        } while (i < mResourceNum);
-    }
-    MtMemoryAllocator::getAllocator(rArchive::DTI)->memFree(static_cast<void*>(mpResource));
-    mpResource = nullptr;
-    mResourceNum = 0;
-    mTotalSize = 0;
-    mCurrentSize = 0;
-    mbCrypted = 0;
-}
-
-MT_CTSTR rArchive::getExt() const {
-    return "arc";
-}
-
-void rArchive::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ResourceNum", reinterpret_cast<MT_MFUNC>(&::rArchive::getResourceNum), reinterpret_cast<MT_MFUNC>(&::rArchive::setResourceNum), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "TotalSize", reinterpret_cast<MT_MFUNC>(&::rArchive::getResourceTotalSize), reinterpret_cast<MT_MFUNC>(&::rArchive::setResourceTotalSize), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mElapsedTime", &mElapsedTime, 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "Resources", reinterpret_cast<MT_MFUNC>(&::rArchive::getResource), reinterpret_cast<MT_MFUNC>(&::rArchive::setResource), 163u, reinterpret_cast<MT_MFUNC>(&::rArchive::getResourceNum), reinterpret_cast<MT_MFUNC>(&::rArchive::setResourceNum));
-}
-
-MtUI* rArchive::createUI(MtProperty& prop) {
-    return this->cResource::createUI(prop);
-}
-
-static auto ddon_emit_0x01b91630 __attribute__((used)) = &rArchive::getResourceNum;
-
-static auto ddon_emit_0x01b91660 __attribute__((used)) = &rArchive::getResource;
-
-rArchive::~rArchive() {
-    unsigned int i3 = 0;
-    if (mResourceNum != 0) {
-        do {
-            if (mpResource[i3] != nullptr) {
-                mpResource[i3]->cResource::release();
-                mpResource[i3] = nullptr;
-            }
-            i3 += 1u;
-        } while (i3 < mResourceNum);
-    }
-    MtMemoryAllocator::getAllocator(rArchive::DTI)->memFree(static_cast<void*>(mpResource));
-    mpResource = nullptr;
-    mResourceNum = 0;
-    mTotalSize = 0;
-    mCurrentSize = 0;
-    mbCrypted = 0;
-}
-
-void rArchive::setResource(cResource*, u32) {
-}
-
-void rArchive::setResourceNum(u32) {
-}
-
-void rArchive::setResourceTotalSize(u32) {
-}
-
-u32 rArchive::getResourceTotalSize() {
-    u32 size = 0;
-    u32 n = getResourceNum();
-    for (u32 i = 0; i < n; ++i) {
-        cResource* pr = mpResource[i];
-        if (pr != nullptr) {
-            if (pr->isKindOf(rArchive::DTI)) {
-                rArchive* parc = static_cast<rArchive*>(pr);
-                size += parc->getResourceNum() * 8u + 8u;
-            } else {
-                size += pr->getSize();
-            }
-        }
-    }
-    return size;
-}
-
-MtObject* rArchive::mpPathFilterOwner;
-
-rArchive::PATH_FILTER rArchive::mpPathFilter;
-
-rArchive::cipher_cb rArchive::mpGetCipherKey;
-
-MtObject* rArchive::MyDTI::newInstance() const {
-    return new (16u) rArchive;
-}
-
 const MtDTI& rArchive::DecompressStream::getDTI() const {
     return rArchive::DecompressStream::DTI;
 }
 
-rArchive::DecompressStream::~DecompressStream() {
-    mpIn->readWait();
-    MtMemory::mpAllocatorType[7]->memFree(mpInBuf[0]);
-    MtMemory::mpAllocatorType[7]->memFree(mpInBuf[1]);
-}
-
 bool rArchive::DecompressStream::isReadable() {
     return true;
-}
-
-u32 rArchive::DecompressStream::read(void* pbuf, u32 bufsize) {
-    if (bufsize == 0) {
-        return 0;
-    }
-    z_stream& z = mZStream;
-    z.next_out = static_cast<Bytef*>(pbuf);
-    z.avail_out = bufsize;
-    if (mCurOut >= mOrgSize) {
-        return 0;
-    }
-    if (mCurOut == 0) {
-        u32 offset = mInOffset;
-        s32 targetbuf = static_cast<s32>(offset) / MAX_INBUF;
-        s32 currentbuf = static_cast<s32>(mCurRead) / MAX_INBUF - 1;
-        s32 nextbuf = static_cast<s32>(mCurIn) / MAX_INBUF - 1;
-        if (targetbuf == currentbuf && mInBufsize[mWbFlag ^ 1u] != 0) {
-            mWbFlag ^= 1u;
-            offset &= static_cast<u32>(MAX_INBUF - 1);
-            z.next_in = static_cast<Bytef*>(mpInBuf[mWbFlag]) + offset;
-            z.avail_in = mInBufsize[mWbFlag] - offset;
-            mWbFlag ^= 1u;
-        } else {
-            if (targetbuf == nextbuf && mInBufsize[mWbFlag] != 0) {
-                mpIn->readWait();
-            } else {
-                mCurIn = offset & ~static_cast<u32>(MAX_INBUF - 1);
-                mpIn->seek(static_cast<s32>(mCurIn), MtStream::ORG_BEGIN);
-                u32 insize = MAX_INBUF;
-                mCurIn += MAX_INBUF;
-                if (mCurIn > mMaxLength) {
-                    u32 over = mCurIn - mMaxLength;
-                    insize = (over > static_cast<u32>(MAX_INBUF)) ? 0u : (static_cast<u32>(MAX_INBUF) - over);
-                }
-                mpIn->read(mpInBuf[mWbFlag], insize);
-                mInBufsize[mWbFlag] = insize;
-            }
-            offset &= static_cast<u32>(MAX_INBUF - 1);
-            z.next_in = static_cast<Bytef*>(mpInBuf[mWbFlag]) + offset;
-            z.avail_in = mInBufsize[mWbFlag] - offset;
-            mWbFlag ^= 1u;
-            mCurRead = mCurIn;
-            if (mCurIn < mMaxLength) {
-                u32 insize = MAX_INBUF;
-                mCurIn += MAX_INBUF;
-                if (mCurIn > mMaxLength) {
-                    u32 over = mCurIn - mMaxLength;
-                    insize = (over > static_cast<u32>(MAX_INBUF)) ? 0u : (static_cast<u32>(MAX_INBUF) - over);
-                }
-                mpIn->readAsync(mpInBuf[mWbFlag], insize);
-                mInBufsize[mWbFlag] = insize;
-            } else {
-                mpIn->readWait();
-                mInBufsize[mWbFlag] = 0;
-            }
-        }
-    }
-    mCurOut += bufsize;
-    if (mCurOut > mOrgSize) {
-        bufsize -= (mCurOut - mOrgSize);
-        mCurOut = mOrgSize;
-    }
-    bool isBailedOut = false;
-    do {
-        if (z.avail_in == 0) {
-            z.next_in = static_cast<Bytef*>(mpInBuf[mWbFlag]);
-            z.avail_in = mInBufsize[mWbFlag];
-            mWbFlag ^= 1u;
-            mCurRead = mCurIn;
-            if (mCurIn < mMaxLength) {
-                u32 insize = MAX_INBUF;
-                mCurIn += MAX_INBUF;
-                if (mCurIn > mMaxLength) {
-                    u32 over = mCurIn - mMaxLength;
-                    insize = (over > static_cast<u32>(MAX_INBUF)) ? 0u : (static_cast<u32>(MAX_INBUF) - over);
-                }
-                mInBufsize[mWbFlag] = insize;
-                mpIn->readAsync(mpInBuf[mWbFlag], insize);
-            } else {
-                mInBufsize[mWbFlag] = 0;
-                mpIn->readWait();
-            }
-        }
-        s32 status = inflate(&z, 0);
-        if (status == 1) {
-            break;
-        }
-        if (status != 0) {
-            isBailedOut = true;
-            break;
-        }
-    } while (z.avail_out != 0);
-    return isBailedOut ? 0u : bufsize;
 }
 
 u32 rArchive::DecompressStream::getPosition() {
@@ -414,115 +517,12 @@ u32 rArchive::DecompressStream::getLength() {
     return mOrgSize;
 }
 
-void rArchive::DecompressStream::close() {
-    inflateEnd(&mZStream);
-    mpIn->flush();
+const MtDTI& rArchive::getDTI() const {
+    return rArchive::DTI;
 }
 
-MtObject* rArchive::DecompressStream::MyDTI::newInstance() const {
-    return new (16u) rArchive::DecompressStream(nullptr, nullptr);
-}
-
-rArchive::CipherStream::~CipherStream() {
-}
-
-bool rArchive::CipherStream::isReadable() {
-    if (mpSt != nullptr) {
-        return mpSt->isReadable();
-    } else {
-        return false;
-    }
-}
-
-bool rArchive::CipherStream::isWritable() {
-    if (mpSt != nullptr) {
-        return mpSt->isWritable();
-    } else {
-        return false;
-    }
-}
-
-bool rArchive::CipherStream::isSeekable() {
-    return false;
-}
-
-bool rArchive::CipherStream::isAsyncReadable() {
-    return false;
-}
-
-u32 rArchive::CipherStream::getPosition() {
-    if (mpSt != nullptr) {
-        return mpSt->getPosition();
-    } else {
-        return 0;
-    }
-}
-
-void rArchive::CipherStream::close() {
-    if (mpSt == nullptr) {
-        return;
-    }
-    mpSt->close();
-}
-
-void rArchive::CipherStream::flush() {
-    if (mpSt != nullptr) {
-        mpSt->flush();
-    }
-    mCi.initializeBF();
-}
-
-u32 rArchive::CipherStream::read(void* buf, u32 bufsiz) {
-    if (mpSt == nullptr) {
-        return 0;
-    }
-    u32 res = mpSt->read(buf, bufsiz);
-    if (res != 0) {
-        mCi.decryptBF(static_cast<u8*>(buf), static_cast<u8*>(buf), bufsiz);
-        return res;
-    }
-    return 0;
-}
-
-u32 rArchive::CipherStream::readAsync(void* buf, u32 bufsize) {
-    return read(buf, bufsize);
-}
-
-void rArchive::CipherStream::readWait() {
-}
-
-u32 rArchive::CipherStream::write(const void* buf, u32 bufsiz) {
-    return 0;
-}
-
-void rArchive::CipherStream::setLength(u32 len) {
-    if (mpSt == nullptr) {
-        return;
-    }
-    mpSt->setLength(len);
-}
-
-u32 rArchive::CipherStream::getLength() {
-    if (mpSt != nullptr) {
-        return mpSt->getLength();
-    } else {
-        return 0;
-    }
-}
-
-u32 rArchive::CipherStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
-    if (mpSt != nullptr) {
-        return mpSt->seek(offset, origin);
-    } else {
-        return 0;
-    }
-}
-
-void rArchive::CipherStream::skip(u32 size) {
-    if (mpSt == nullptr) {
-        return;
-    }
-    mpSt->skip(size);
+MT_CTSTR rArchive::getExt() const {
+    return "arc";
 }
 
 inline rArchive::DecompressStream::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

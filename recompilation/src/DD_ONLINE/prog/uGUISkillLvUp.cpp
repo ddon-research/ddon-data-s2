@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUISkillLvUp::getDTI() const {
-    return uGUISkillLvUp::DTI;
+inline uGUISkillLvUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUISkillLvUp::MyDTI uGUISkillLvUp::DTI("uGUISkillLvUp", &::uGUIBase::DTI, 2624ul, 0u, 0u);
+
+__attribute__((flatten)) MtObject* uGUISkillLvUp::MyDTI::newInstance() const {
+    return new (16u) uGUISkillLvUp;
 }
 
 void* uGUISkillLvUp::operator new(size_t sz, u32 align) {
@@ -57,6 +61,14 @@ bool uGUISkillLvUp::loadResource() {
     return true;
 }
 
+void uGUISkillLvUp::kill() {
+    this->uGUIBase::kill();
+}
+
+void uGUISkillLvUp::draw(cDraw* pDraw) {
+    this->uGUIBase::draw(pDraw);
+}
+
 void uGUISkillLvUp::setup() {
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
@@ -81,12 +93,26 @@ void uGUISkillLvUp::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUISkillLvUp::updateMove);
 }
 
-void uGUISkillLvUp::kill() {
-    this->uGUIBase::kill();
-}
-
-void uGUISkillLvUp::draw(cDraw* pDraw) {
-    this->uGUIBase::draw(pDraw);
+void uGUISkillLvUp::updateMove() {
+    const nGUI::FLOW* pFlow = getPlayingFlow();
+    if (pFlow != nullptr) {
+        if (pFlow->id == 2) {
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUISkillLvUp::updateExit);
+        } else {
+            if (pFlow->id == 31) {
+                mTimer = mTimer - mDeltaTime;
+                if (0.0f >= mTimer) {
+                    mTimer = 0.0f;
+                    setPlayingFlow(getFlow(32u), true);
+                }
+            }
+        }
+    }
+    if (mType != 0) {
+        mSkill.uGUIBase::cReferenceUIIconSkill::update();
+    } else {
+        (&mJob)->update();
+    }
 }
 
 void uGUISkillLvUp::setLvUpInfo(u32 type, u32 job_id, u32 id, u32 icon_id, u32 lv) {
@@ -107,28 +133,6 @@ void uGUISkillLvUp::setLvUpInfo(u32 type, u32 job_id, u32 id, u32 icon_id, u32 l
         } else {
             mType = 4;
         }
-    }
-}
-
-void uGUISkillLvUp::updateMove() {
-    const nGUI::FLOW* pFlow = getPlayingFlow();
-    if (pFlow != nullptr) {
-        if (pFlow->id == 2) {
-            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUISkillLvUp::updateExit);
-        } else {
-            if (pFlow->id == 31) {
-                mTimer = mTimer - mDeltaTime;
-                if (0.0f >= mTimer) {
-                    mTimer = 0.0f;
-                    setPlayingFlow(getFlow(32u), true);
-                }
-            }
-        }
-    }
-    if (mType != 0) {
-        mSkill.uGUIBase::cReferenceUIIconSkill::update();
-    } else {
-        (&mJob)->update();
     }
 }
 
@@ -275,11 +279,7 @@ void uGUISkillLvUp::evChangeFlow(const nGUI::FLOW* pNewFlow, const nGUI::FLOW* p
     }
 }
 
-inline uGUISkillLvUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUISkillLvUp::MyDTI uGUISkillLvUp::DTI("uGUISkillLvUp", &::uGUIBase::DTI, 2624ul, 0u, 0u);
-
-__attribute__((flatten)) MtObject* uGUISkillLvUp::MyDTI::newInstance() const {
-    return new (16u) uGUISkillLvUp;
+const MtDTI& uGUISkillLvUp::getDTI() const {
+    return uGUISkillLvUp::DTI;
 }
 

@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::ResourcePresetListGetReqCtx::getDTI() const {
-    return nCaplink::ResourcePresetListGetReqCtx::DTI;
+inline nCaplink::ResourcePresetListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::ResourcePresetListGetReqCtx::MyDTI nCaplink::ResourcePresetListGetReqCtx::DTI("ResourcePresetListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
+
+MtObject* nCaplink::ResourcePresetListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ResourcePresetListGetReqCtx;
 }
 
 void* nCaplink::ResourcePresetListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -120,14 +124,6 @@ void nCaplink::ResourcePresetListGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::ResourcePresetListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ResourcePresetListGetReqCtx::MyDTI nCaplink::ResourcePresetListGetReqCtx::DTI("ResourcePresetListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
-
-MtObject* nCaplink::ResourcePresetListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ResourcePresetListGetReqCtx;
 }
 
 void nCaplink::ResourcePresetListGetReqCtx::JsonParser::beginArray() {
@@ -303,5 +299,9 @@ void nCaplink::ResourcePresetListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ResourcePresetListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ResourcePresetListGetReqCtx::getDTI() const {
+    return nCaplink::ResourcePresetListGetReqCtx::DTI;
 }
 

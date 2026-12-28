@@ -292,6 +292,12 @@ inline uGUIClanList::cList::cList() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
 
+inline void uGUIClanList::evTabMove() {
+    const s32 tab_index = mControlMgr.getCurrentPos(CONTROL_TAB);
+    mTab.setFocus(tab_index, true, true);
+    updateMode(true);
+}
+
 inline uGUIClanList::cListDelegateApply::cListDelegateApply() {
     // unproven
 }
@@ -313,6 +319,35 @@ inline uGUIClanList::cListDelegateJoinReq::cListDelegateJoinReq() {
 }
 
 inline uGUIClanList::cListItem::cListItem() : mOwner(nullptr), mpINST_Null_list(nullptr), mpINST_msg_list(nullptr), mpOBJ_msg_list_m_name(nullptr), mpOBJ_msg_list_m_clan(nullptr), mpOBJ_msg_list_m_day(nullptr), mpOBJ_msg_list_mouseover(nullptr) {
+}
+
+inline void uGUIClanList::cListItem::init() {
+    if (mOwner == nullptr) {
+        return;
+    }
+    const u32 seq_id = cGUIUtility::getSequenceId(mOwner->mpINST_msg_list);
+    cGUIUtility::setSequenceId(mpINST_msg_list, seq_id, false);
+}
+
+inline void uGUIClanList::cListItem::setCharacterInfo(const CDataCharacterName& characterName, u64 date) {
+    setCharacterName(characterName);
+    setDate(date);
+}
+
+inline void uGUIClanList::cListItem::setClanName(MT_CTSTR clanName) {
+    if (mOwner != nullptr) {
+        mOwner->setObjectMessage(mpOBJ_msg_list_m_clan, clanName, 0, false);
+    }
+}
+
+inline void uGUIClanList::cListItem::setDate(u64 date) {
+    if (mOwner != nullptr) {
+        MtString date_str;
+        if (date != 0) {
+            cGUIUtility::makeDateString(date, date_str);
+        }
+        mOwner->setObjectMessage(mpOBJ_msg_list_m_day, date_str.ptr(), 0, false);
+    }
 }
 
 inline MtAllocator* uGUIClanList::getAllocator() {

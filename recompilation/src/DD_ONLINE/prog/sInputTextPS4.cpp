@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sInputTextPS4::getDTI() const {
-    return sInputTextPS4::DTI;
+inline sInputTextPS4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sInputTextPS4::MyDTI sInputTextPS4::DTI("sInputTextPS4", &::sInputText::DTI, 65200ul, 0u, 0u);
+
+MtObject* sInputTextPS4::MyDTI::newInstance() const {
+    return new (16u) sInputTextPS4;
 }
 
 void* sInputTextPS4::operator new(size_t sz, u32 align) {
@@ -34,17 +38,67 @@ sInputTextPS4::sInputTextPS4() {
 sInputTextPS4::~sInputTextPS4() {
 }
 
-__attribute__((weak)) void sInputTextPS4::move() {
-    DDON_STUB("sInputTextPS4::move")
-    /* stub */
-}
-
 void sInputTextPS4::createProperty(MtPropertyList& s) {
     this->sInputText::createProperty(s);
 }
 
 MtUI* sInputTextPS4::createUI(MtProperty& prop) {
     return this->sInputText::createUI(prop);
+}
+
+void sInputTextPS4::move() {
+    if (mContext.mState != STATE_NONE) {
+        if (sIME::getInstance()->isActive()) {
+            updateImeInput();
+        }
+        updateCaret();
+        mContextBackup.copy(mContext);
+        MtRectF rect = static_cast<sGUIExt*>(sGUI::getInstance())->applyInputTextContext(mContextBackup);
+        if (isCandidateEnable()) {
+            const bool is_char_input = static_cast<sGUIExt*>(sGUI::getInstance())->isChatInput();
+            if (is_char_input) {
+                rect = static_cast<sGUIExt*>(sGUI::getInstance())->getChatFormSize();
+            }
+            static_cast<sGUIExt*>(sGUI::getInstance())->applyCandidateList(mContextBackup.mCandidateList, rect, is_char_input);
+        }
+    }
+}
+
+void sInputTextPS4::updateImeInput() {
+    const nIME::InputEvent& input_event = sIME::getInstance()->getInputEvent();
+    const nIME::INPUT_EVENT_ID input_event_id = input_event.getId();
+    if (input_event_id == nIME::INPUT_EVENT_ID_CONFIRMED) {
+        mContext.mInputString.insert(sIME::getInstance()->getConfirmString());
+        mContext.mInputString.cut(mCharCountMax);
+        sIME::getInstance()->clearConfirmString();
+        mContext.clearComp();
+        processKeyEnter();
+    } else if (input_event_id == nIME::INPUT_EVENT_ID_PUSHED_ESCAPE) {
+        processKeyEscape();
+    } else {
+        if (input_event_id == nIME::INPUT_EVENT_ID_PUSHED_IME_OFF) {
+            mContext.mIsImeOn = false;
+            setState(STATE_COMPOSITION, false);
+        } else if (input_event_id == nIME::INPUT_EVENT_ID_PUSHED_IME_ON) {
+            mContext.mIsImeOn = true;
+            setState(STATE_COMPOSITION, true);
+        }
+        if (input_event.isMoveCaret()) {
+            resetCaret();
+        }
+        mContext.mConvertInfo.mString.copy(sIME::getInstance()->getInputString());
+        mContext.mConvertInfo.mInputInfo = static_cast<const nIMEPS4::InputInfo&>(sIME::getInstance()->refInputInfo());
+    }
+    nIMEPS4::CandidateDispInfo& candidate_disp_info_ps4 = mContext.mCandidateList.mCandidateDispInfo;
+    const nIME::CandidateDispInfo& candidate_disp_info = sIME::getInstance()->refCandidateDispInfo();
+    const u32 candidate_list_num = candidate_disp_info.getListNum();
+    const bool is_disp_candidate = candidate_list_num != 0;
+    if (is_disp_candidate) {
+        candidate_disp_info_ps4 = static_cast<const nIMEPS4::CandidateDispInfo&>(candidate_disp_info);
+    } else {
+        candidate_disp_info_ps4.clear();
+    }
+    setState(STATE_CANDIDATE, is_disp_candidate);
 }
 
 bool sInputTextPS4::startInput(MT_CWSTR initText, u32 maxCharacterCount, sInputText::MODE mode, bool isImeOn, bool isPassword, cInputTextKeyboardHook* keyboardHook) {
@@ -86,16 +140,7 @@ void sInputTextPS4::cancelComposition() {
     mContext.mState = (mContext.mState & 0xFFFFFFF3u) | 4u;
 }
 
-__attribute__((weak)) void sInputTextPS4::updateImeInput() {
-    DDON_STUB("sInputTextPS4::updateImeInput")
-    /* stub */
-}
-
-inline sInputTextPS4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sInputTextPS4::MyDTI sInputTextPS4::DTI("sInputTextPS4", &::sInputText::DTI, 65200ul, 0u, 0u);
-
-MtObject* sInputTextPS4::MyDTI::newInstance() const {
-    return new (16u) sInputTextPS4;
+const MtDTI& sInputTextPS4::getDTI() const {
+    return sInputTextPS4::DTI;
 }
 

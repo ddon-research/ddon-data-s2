@@ -194,8 +194,37 @@ inline void uGUIRetrySelect::eventDecide() {
 #include "../../MT/MtMemoryAllocator.h"
 
 #include <string.h>
+inline MT_CTSTR uGUIRetrySelect::getMsg(u32 index) {
+    // unproven
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline s32 uGUIRetrySelect::getSelectPos() {
+    return mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+}
+
 inline void uGUIRetrySelect::restart() {
     setFlowId(FLOW_SELECT);
+}
+
+inline void uGUIRetrySelect::setDecide() {
+    static const s32 seq_id[3] = {1000019, 1000018, 1000020};
+    const u32 select = mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+    if (select < 3) {
+        setObjSeq(seq_id[select]);
+    }
+}
+
+inline void uGUIRetrySelect::setObjSeq(u32 seq_id) {
+    setSequenceId(mObj.mpInstAnimImage, seq_id, true);
+    setSequenceId(mObj.mpInstAnimText, seq_id, true);
+}
+
+inline void uGUIRetrySelect::setupFinish() {
+    setPlayingFlow(getFlow(7), true);
+    setDecide();
+    updateText();
+    setNextFunc<uGUIRetrySelect>(&uGUIRetrySelect::updateFinish);
 }
 
 inline uGUIRetrySelect::stObjects::stObjects() {

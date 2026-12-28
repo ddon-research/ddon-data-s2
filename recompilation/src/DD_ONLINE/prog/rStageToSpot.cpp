@@ -12,26 +12,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStageToSpot::getDTI() const {
-    return cStageToSpot::DTI;
+inline cStageToSpot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStageToSpot::MyDTI cStageToSpot::DTI("cStageToSpot", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rStageToSpot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageToSpot::MyDTI rStageToSpot::DTI("rStageToSpot", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cStageToSpot::MyDTI::newInstance() const {
+    return new (16u) cStageToSpot;
 }
 
 void cStageToSpot::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mSpotId", &mSpotId, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mRecommendLevel", &mRecommendLevel, 0u, 0u);
-}
-
-inline cStageToSpot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStageToSpot::MyDTI cStageToSpot::DTI("cStageToSpot", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cStageToSpot::MyDTI::newInstance() const {
-    return new (16u) cStageToSpot;
-}
-
-const MtDTI& rStageToSpot::getDTI() const {
-    return rStageToSpot::DTI;
 }
 
 bool rStageToSpot::loadData(MtDataReader& in, cStageToSpot* pData) {
@@ -45,20 +41,24 @@ bool rStageToSpot::loadData(MtDataReader& in, cStageToSpot* pData) {
     }
 }
 
+MtObject* rStageToSpot::MyDTI::newInstance() const {
+    return new (16u) rStageToSpot;
+}
+
+const MtDTI& cStageToSpot::getDTI() const {
+    return cStageToSpot::DTI;
+}
+
+const MtDTI& rStageToSpot::getDTI() const {
+    return rStageToSpot::DTI;
+}
+
 MT_CTSTR rStageToSpot::getExt() const {
     return "sts";
 }
 
 u32 rStageToSpot::getDataVersion() const {
     return 0;
-}
-
-inline rStageToSpot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageToSpot::MyDTI rStageToSpot::DTI("rStageToSpot", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rStageToSpot::MyDTI::newInstance() const {
-    return new (16u) rStageToSpot;
 }
 
 template cStageToSpot* rTbl2<cStageToSpot>::getData(unsigned int);

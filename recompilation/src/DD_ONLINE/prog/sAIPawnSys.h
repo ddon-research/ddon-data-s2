@@ -170,6 +170,10 @@ inline void sAIPawnSys::clearPawnOrder() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool sAIPawnSys::getIsDispPawnTargetUi() {
+    return mIsDispPawnTargetUi;
+}
+
 inline MtAllocator* sAIPawnSys::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sAIPawnSys::DTI);
 }

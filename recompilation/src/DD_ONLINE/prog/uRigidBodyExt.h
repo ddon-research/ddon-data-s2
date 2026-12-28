@@ -96,6 +96,19 @@ inline void* uRigidBodyExt::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 uRigidBodyExt::getState() {
+    // unproven
+    return mState;
+}
+
+inline void uRigidBodyExt::offState(u32 State) {
+    mState &= ~State;
+}
+
+inline void uRigidBodyExt::onState(u32 State) {
+    mState |= State;
+}
+
 inline MtAllocator* uRigidBodyExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uRigidBodyExt::DTI);
 }

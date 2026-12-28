@@ -73,6 +73,9 @@ inline uGUIStorageEx::uGUIStorageEx() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline uGUIStorageEx::uGUIStorageEx(nItem::E_STORAGE_TYPE type) : uGUIItemBaggageEx(type) {
+}
+
 inline MtAllocator* uGUIStorageEx::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIStorageEx::DTI);
 }

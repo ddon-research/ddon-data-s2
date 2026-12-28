@@ -29,64 +29,127 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamDamageSync::getDTI() const {
-    return cShlParamDamageSync::DTI;
-}
-
 inline void cShlParamDamageSync::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamDamageSync::DTI)->memFree(p_addr);
-}
-
-MtDTI& cShlParamDamageSync::getShlDTI() const {
-    return uShlDamageSync::DTI;
-}
-
-void cShlParamDamageSync::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-}
-
-void cShlParamDamageSync::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-}
-
-MtObject* cShlParamDamageSync::MyDTI::newInstance() const {
-    return new (16u) cShlParamDamageSync;
-}
-
-const MtDTI& cShlParamDamageSyncBreak::getDTI() const {
-    return cShlParamDamageSyncBreak::DTI;
 }
 
 inline void cShlParamDamageSyncBreak::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamDamageSyncBreak::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamDamageSyncBreak::getShlDTI() const {
-    return uShlDamageSyncBreak::DTI;
-}
-
-void cShlParamDamageSyncBreak::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-}
-
-void cShlParamDamageSyncBreak::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-}
-
-MtObject* cShlParamDamageSyncBreak::MyDTI::newInstance() const {
-    return new (16u) cShlParamDamageSyncBreak;
-}
-
-const MtDTI& cShlParamDamageSyncCtrl::getDTI() const {
-    return cShlParamDamageSyncCtrl::DTI;
-}
-
 inline void cShlParamDamageSyncCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamDamageSyncCtrl::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamDamageSyncCtrl::getShlDTI() const {
-    return uShlDamageSyncCtrl::DTI;
+MtObject* uShlDamageSyncCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlDamageSyncCtrl;
+}
+
+MtObject* cShlParamDamageSyncCtrl::MyDTI::newInstance() const {
+    return new (16u) cShlParamDamageSyncCtrl;
+}
+
+void uShlDamageSyncCtrl::setup() {
+    uShlBase::setup();
+    const cShlParamDamageSyncCtrl* pParam = getShlParam();
+    if (pParam != nullptr) {
+        mShlSetFrame = pParam->mFirstIntervalTime;
+        s32 add_collision = pParam->mPushCollisionNo;
+        setAddCollision(add_collision);
+        if ((pParam->mSyncOption & cShlParamDamageSyncCtrl::SYNC_OPTION_LOCKED_MAGIC) != 0 && getLockOnPtr() != nullptr) {
+            getLockOnPtr()->setActive(true);
+            cpLockOn::cLockOnTarget* pLockOnTarget = sGeneralPoint::getInstance()->createPoint<cpLockOn::cLockOnTarget>();
+            if (pLockOnTarget != nullptr) {
+                pLockOnTarget->mObjectID = 0;
+                pLockOnTarget->mpOwner = this;
+                pLockOnTarget->mAttr = 1;
+                getLockOnPtr()->mArray.add(pLockOnTarget);
+                setGpCategory(2);
+            }
+        }
+        if ((pParam->mSyncOption & cShlParamDamageSyncCtrl::SYNC_OPTION_PUSH_IGNORE_OWNER) != 0) {
+            getObjCollisionPtr()->mIgnorePush.add(getOwner());
+        }
+    }
+}
+
+void uShlDamageSyncCtrl::updateSub() {
+    uShlBase::updateSub();
+    if (!isMaster()) {
+        return;
+    }
+    const cShlParamDamageSyncCtrl* pParam = getShlParam();
+    if (mSyncAttack && (pParam->mSyncOption & cShlParamDamageSyncCtrl::SYNC_OPTION_KILL_WHEN_SYNC_ATTAK) != 0) {
+        requestKill();
+        return;
+    }
+    if (mpShlChild != nullptr) {
+        return;
+    }
+    if (mCurrentNum >= pParam->mShlNum) {
+        uShlBase* pShl = createNextShl(pParam->mShlNoBreak, 64, true);
+        if (pShl != nullptr && pShl->isKindOf(uShlDamageSyncCtrl::DTI) && mpShlChildBreak != nullptr) {
+            uShlDamageSyncCtrl* pTmp = static_cast<uShlDamageSyncCtrl*>(pShl);
+            mpShlChildBreak->setSyncParent(pTmp);
+        }
+        requestKill();
+        return;
+    }
+    mShlSetFrame -= getDeltaTime();
+    bool createShl = true;
+    if (createShl && mShlSetFrame < 0.0f) {
+        mShlSetFrame = pParam->mIntervalTime;
+        createSyncShl();
+        mCurrentNum++;
+    }
+}
+
+void uShlDamageSyncCtrl::createSyncShl() {
+    if (mpOwner == nullptr || !mpOwner->isEnable()) {
+        return;
+    }
+    if (!mpOwner->isMaster()) {
+        return;
+    }
+    const cShlParamDamageSyncCtrl* pParam = getShlParam();
+    s32 shlNo = pParam->mShlNo;
+    if (shlNo < 0) {
+        return;
+    }
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.copyParam(mShotReqInfo);
+    info.mShotGroup = getShlParamGroup();
+    info.mShotIndex = shlNo;
+    info.mIsUseShotCoordMatrix = false;
+    info.mPos = getWorldPos();
+    info.mDirection = mQuat.getDirection();
+    info.addShotSts(cpShlShotCtrl::SHL_NET_STS_CONTROLER);
+    info.mIsInherit = false;
+    info.mShlUId = sShlManager::getInstance()->getShlUniqueId();
+    info.addShotSts(cpShlShotCtrl::SHL_NET_STS_NO_ACTION);
+    mpShlChild = mpOwner->getShlShotCtrlPtr()->requestShotShell(info, true);
+    if (mpShlChild != nullptr && mpShlChild->isKindOf(uShlDamageSync::DTI)) {
+        uShlDamageSync* pShl = static_cast<uShlDamageSync*>(mpShlChild);
+        if (pShl != nullptr) {
+            pShl->setSyncParent(this);
+        }
+    }
+}
+
+void uShlDamageSyncCtrl::updatePtr() {
+    this->uShlBase::updatePtr();
+    if (mpShlChild != nullptr) {
+        if (!mpShlChild->isEnable()) {
+            mpShlChild = nullptr;
+        }
+    }
+    if (mpShlChildBreak == nullptr) {
+        return;
+    }
+    if (mpShlChildBreak->isEnable()) {
+        return;
+    }
+    mpShlChildBreak = nullptr;
 }
 
 void cShlParamDamageSyncCtrl::createProperty(MtPropertyList& s) {
@@ -101,25 +164,12 @@ void cShlParamDamageSyncCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPushGroup", &mPushGroup, 0u, 0u);
 }
 
-void cShlParamDamageSyncCtrl::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamDamageSyncCtrl* pParam = static_cast<const cShlParamDamageSyncCtrl*>(pParamBase);
-    mShlNum = pParam->mShlNum;
-    mShlNo = pParam->mShlNo;
-    mIntervalTime = pParam->mIntervalTime;
-    mSyncOption = pParam->mSyncOption;
-    mShlNoBreak = pParam->mShlNoBreak;
-    mFirstIntervalTime = pParam->mFirstIntervalTime;
-    mPushCollisionNo = pParam->mPushCollisionNo;
-    mPushGroup = pParam->mPushGroup;
+MtObject* uShlDamageSync::MyDTI::newInstance() const {
+    return new (16u) uShlDamageSync;
 }
 
-MtObject* cShlParamDamageSyncCtrl::MyDTI::newInstance() const {
-    return new (16u) cShlParamDamageSyncCtrl;
-}
-
-const MtDTI& uShlDamageSync::getDTI() const {
-    return uShlDamageSync::DTI;
+MtObject* cShlParamDamageSync::MyDTI::newInstance() const {
+    return new (16u) cShlParamDamageSync;
 }
 
 void uShlDamageSync::updateSub() {
@@ -163,12 +213,16 @@ void uShlDamageSync::eventCreatedBreakShl(uShlBase& shl) {
     }
 }
 
-MtObject* uShlDamageSync::MyDTI::newInstance() const {
-    return new (16u) uShlDamageSync;
+void cShlParamDamageSync::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
 }
 
-const MtDTI& uShlDamageSyncBreak::getDTI() const {
-    return uShlDamageSyncBreak::DTI;
+MtObject* uShlDamageSyncBreak::MyDTI::newInstance() const {
+    return new (16u) uShlDamageSyncBreak;
+}
+
+MtObject* cShlParamDamageSyncBreak::MyDTI::newInstance() const {
+    return new (16u) cShlParamDamageSyncBreak;
 }
 
 void uShlDamageSyncBreak::updateSub() {
@@ -194,73 +248,65 @@ void uShlDamageSyncBreak::callbackAttack(cHitInfo* pHitInfo) {
     mpShlParent->mSyncAttack = true;
 }
 
-MtObject* uShlDamageSyncBreak::MyDTI::newInstance() const {
-    return new (16u) uShlDamageSyncBreak;
+void cShlParamDamageSyncBreak::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+}
+
+const MtDTI& cShlParamDamageSyncCtrl::getDTI() const {
+    return cShlParamDamageSyncCtrl::DTI;
+}
+
+MtDTI& cShlParamDamageSyncCtrl::getShlDTI() const {
+    return uShlDamageSyncCtrl::DTI;
+}
+
+void cShlParamDamageSyncCtrl::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamDamageSyncCtrl* pParam = static_cast<const cShlParamDamageSyncCtrl*>(pParamBase);
+    mShlNum = pParam->mShlNum;
+    mShlNo = pParam->mShlNo;
+    mIntervalTime = pParam->mIntervalTime;
+    mSyncOption = pParam->mSyncOption;
+    mShlNoBreak = pParam->mShlNoBreak;
+    mFirstIntervalTime = pParam->mFirstIntervalTime;
+    mPushCollisionNo = pParam->mPushCollisionNo;
+    mPushGroup = pParam->mPushGroup;
+}
+
+const MtDTI& cShlParamDamageSync::getDTI() const {
+    return cShlParamDamageSync::DTI;
+}
+
+MtDTI& cShlParamDamageSync::getShlDTI() const {
+    return uShlDamageSync::DTI;
+}
+
+void cShlParamDamageSync::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+}
+
+const MtDTI& cShlParamDamageSyncBreak::getDTI() const {
+    return cShlParamDamageSyncBreak::DTI;
+}
+
+MtDTI& cShlParamDamageSyncBreak::getShlDTI() const {
+    return uShlDamageSyncBreak::DTI;
+}
+
+void cShlParamDamageSyncBreak::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
 }
 
 const MtDTI& uShlDamageSyncCtrl::getDTI() const {
     return uShlDamageSyncCtrl::DTI;
 }
 
-__attribute__((weak)) void uShlDamageSyncCtrl::setup() {
-    DDON_STUB("uShlDamageSyncCtrl::setup")
-    /* stub */
+const MtDTI& uShlDamageSync::getDTI() const {
+    return uShlDamageSync::DTI;
 }
 
-void uShlDamageSyncCtrl::updateSub() {
-    uShlBase::updateSub();
-    if (!isMaster()) {
-        return;
-    }
-    const cShlParamDamageSyncCtrl* pParam = getShlParam();
-    if (mSyncAttack && (pParam->mSyncOption & cShlParamDamageSyncCtrl::SYNC_OPTION_KILL_WHEN_SYNC_ATTAK) != 0) {
-        requestKill();
-        return;
-    }
-    if (mpShlChild != nullptr) {
-        return;
-    }
-    if (mCurrentNum >= pParam->mShlNum) {
-        uShlBase* pShl = createNextShl(pParam->mShlNoBreak, 64, true);
-        if (pShl != nullptr && pShl->isKindOf(uShlDamageSyncCtrl::DTI) && mpShlChildBreak != nullptr) {
-            uShlDamageSyncCtrl* pTmp = static_cast<uShlDamageSyncCtrl*>(pShl);
-            mpShlChildBreak->setSyncParent(pTmp);
-        }
-        requestKill();
-        return;
-    }
-    mShlSetFrame -= getDeltaTime();
-    bool createShl = true;
-    if (createShl && mShlSetFrame < 0.0f) {
-        mShlSetFrame = pParam->mIntervalTime;
-        createSyncShl();
-        mCurrentNum++;
-    }
-}
-
-void uShlDamageSyncCtrl::updatePtr() {
-    this->uShlBase::updatePtr();
-    if (mpShlChild != nullptr) {
-        if (!mpShlChild->isEnable()) {
-            mpShlChild = nullptr;
-        }
-    }
-    if (mpShlChildBreak == nullptr) {
-        return;
-    }
-    if (mpShlChildBreak->isEnable()) {
-        return;
-    }
-    mpShlChildBreak = nullptr;
-}
-
-__attribute__((weak)) void uShlDamageSyncCtrl::createSyncShl() {
-    DDON_STUB("uShlDamageSyncCtrl::createSyncShl")
-    /* stub */
-}
-
-MtObject* uShlDamageSyncCtrl::MyDTI::newInstance() const {
-    return new (16u) uShlDamageSyncCtrl;
+const MtDTI& uShlDamageSyncBreak::getDTI() const {
+    return uShlDamageSyncBreak::DTI;
 }
 
 inline uShlDamageSyncCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

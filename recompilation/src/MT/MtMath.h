@@ -35,10 +35,10 @@ class cAIQuadTree;
 class cAISvDynamicPathFinding;
 class cAISvOpenField;
 class cAISvPathFinding;
+class cAIWayGraphTrace;
 class cAnimalData;
 class cAreaHit;
 class cBVHCollision;
-class cCamExParam;
 class cCamImpMot;
 class cCamImpPhoto;
 class cCamImpTarget;
@@ -58,6 +58,7 @@ class cDayNightColorFogParam;
 class cDayNightLightParam;
 class cEffectClothPolygon;
 class cEffectCulling;
+class cEffectJoint;
 class cEmActAirAtkJumpStart;
 class cEmActAirShrinkBlow;
 class cEmActAirSwayed;
@@ -203,6 +204,7 @@ class cMenuEntryBoardItemList;
 class cPRTManager;
 class cParabolicMoveCtrl;
 class cParticleGenerator;
+class cParticleGeneratorClothPolygon;
 class cParticleGeneratorLitePolygon;
 class cPawnActInterStandOff;
 class cPawnActInterWarp;
@@ -252,7 +254,6 @@ class cpJob10;
 class cpObjCollisionBase;
 class cpOmMelgoda;
 class cpOmShip;
-class cpPartnerPawn;
 class cpReturnTerritory;
 class cpShakeCtrl;
 class cpShlShotCtrl;
@@ -261,6 +262,7 @@ class cpWallExitCtrl;
 class cpWallMaria;
 class cpWaypoint;
 namespace nCollision { class cCollisionNodeGroup; }
+namespace nCollision { class cCollisionNodeObject; }
 namespace nCollision { class cGeometry; }
 namespace nCollision { class cGeometryExpansion; }
 namespace nCollision { class cGeometryJoint; }
@@ -343,6 +345,7 @@ class uDPEnvMap;
 class uEfCam;
 class uEffect;
 class uEffectExt;
+class uEnvMap;
 class uFreeCamera;
 class uFullbodyIKHuman2;
 class uGUIAim;
@@ -913,10 +916,10 @@ class alignas(16) MtVector3
     friend class cAISvDynamicPathFinding;
     friend class cAISvOpenField;
     friend class cAISvPathFinding;
+    friend class cAIWayGraphTrace;
     friend class cAnimalData;
     friend class cAreaHit;
     friend class cBVHCollision;
-    friend class cCamExParam;
     friend class cCamImpMot;
     friend class cCamImpPhoto;
     friend class cCamImpTarget;
@@ -936,6 +939,7 @@ class alignas(16) MtVector3
     friend class cDayNightLightParam;
     friend class cEffectClothPolygon;
     friend class cEffectCulling;
+    friend class cEffectJoint;
     friend class cEmActAirAtkJumpStart;
     friend class cEmActAirShrinkBlow;
     friend class cEmActAirSwayed;
@@ -1080,6 +1084,7 @@ class alignas(16) MtVector3
     friend class cPRTManager;
     friend class cParabolicMoveCtrl;
     friend class cParticleGenerator;
+    friend class cParticleGeneratorClothPolygon;
     friend class cPawnActInterStandOff;
     friend class cPawnActInterWarp;
     friend class cPlActWpnBow;
@@ -1127,7 +1132,6 @@ class alignas(16) MtVector3
     friend class cpObjCollisionBase;
     friend class cpOmMelgoda;
     friend class cpOmShip;
-    friend class cpPartnerPawn;
     friend class cpReturnTerritory;
     friend class cpShakeCtrl;
     friend class cpShlShotCtrl;
@@ -1136,6 +1140,7 @@ class alignas(16) MtVector3
     friend class cpWallMaria;
     friend class cpWaypoint;
     friend class nCollision::cCollisionNodeGroup;
+    friend class nCollision::cCollisionNodeObject;
     friend class nCollision::cGeometry;
     friend class nCollision::cGeometryExpansion;
     friend class nCollision::cGeometryJoint;
@@ -1220,6 +1225,7 @@ class alignas(16) MtVector3
     friend class uEfCam;
     friend class uEffect;
     friend class uEffectExt;
+    friend class uEnvMap;
     friend class uFreeCamera;
     friend class uFullbodyIKHuman2;
     friend class uGUIAim;
@@ -1783,6 +1789,7 @@ inline MtVector4::MtVector4(const MtVector4& v) {
     this->w = v.w;
 }
 
+#include <emmintrin.h>
 #include <math.h>
 #include <string.h>
 #include <xmmintrin.h>
@@ -1809,6 +1816,12 @@ inline MtFloat2::operator float *() {
 inline bool MtFloat2::operator!=(const MtFloat2& s) const {
     // unproven
     return x != s.x || y != s.y;
+}
+
+inline const MtFloat2& MtFloat2::operator=(const MtVector4& v) {
+    x = v.x;
+    y = v.y;
+    return *this;
 }
 
 inline bool MtFloat2::operator==(const MtFloat2& s) const {
@@ -1881,6 +1894,17 @@ inline MtFloat3x4::MtFloat3x4(const MtMatrix& v) {
     }
 }
 
+inline const MtFloat3x4& MtFloat3x4::operator=(const MtMatrix& v) {
+    // unproven
+    for (u32 i = 0; i < 3; i++) {
+        m[i][0] = (&v.m[0].x)[i];
+        m[i][1] = (&v.m[1].x)[i];
+        m[i][2] = (&v.m[2].x)[i];
+        m[i][3] = (&v.m[3].x)[i];
+    }
+    return *this;
+}
+
 inline MtFloat4::MtFloat4(const MtVector4& v) {
     x = v.x;
     y = v.y;
@@ -1898,6 +1922,10 @@ inline MtFloat4::MtFloat4(const MtQuaternion& v) {
 inline MtFloat4::operator float *() {
     // unproven
     return &x;
+}
+
+inline MtFloat4::operator float *() const {
+    return const_cast<float*>(&x);
 }
 
 inline const MtFloat4x4& MtFloat4x4::operator=(const MtMatrix& v) {
@@ -2073,6 +2101,10 @@ inline MtMatrix MtMatrix::inverseFast() const {
     return r;
 }
 
+inline void MtMatrix::mulMatrix(const MtMatrix& s) {
+    *this *= s;
+}
+
 inline void MtMatrix::mulRotateX(f32 a) {
     MtMatrix m;
     m.setRotateX(a);
@@ -2184,6 +2216,24 @@ inline MtMatrix MtMatrix::operator+(const MtMatrix& s) const {
     r.m[2] = m[2] + s.m[2];
     r.m[3] = m[3] + s.m[3];
     return r;
+}
+
+inline void MtMatrix::operator+=(const MtMatrix& s) {
+    // unproven
+    _mm_storeu_ps(&m[0].x, _mm_add_ps(_mm_loadu_ps(&m[0].x), _mm_loadu_ps(&s.m[0].x)));
+    _mm_storeu_ps(&m[1].x, _mm_add_ps(_mm_loadu_ps(&m[1].x), _mm_loadu_ps(&s.m[1].x)));
+    _mm_storeu_ps(&m[2].x, _mm_add_ps(_mm_loadu_ps(&m[2].x), _mm_loadu_ps(&s.m[2].x)));
+    _mm_storeu_ps(&m[3].x, _mm_add_ps(_mm_loadu_ps(&m[3].x), _mm_loadu_ps(&s.m[3].x)));
+}
+
+inline bool MtMatrix::operator==(const MtMatrix& s) const {
+    // unproven
+    const __m128 c0 = _mm_cmpeq_ps(_mm_loadu_ps(&m[0].x), _mm_loadu_ps(&s.m[0].x));
+    const __m128 c1 = _mm_cmpeq_ps(_mm_loadu_ps(&m[1].x), _mm_loadu_ps(&s.m[1].x));
+    const __m128 c2 = _mm_cmpeq_ps(_mm_loadu_ps(&m[2].x), _mm_loadu_ps(&s.m[2].x));
+    const __m128 c3 = _mm_cmpeq_ps(_mm_loadu_ps(&m[3].x), _mm_loadu_ps(&s.m[3].x));
+    const __v4si r = reinterpret_cast<__v4si>(_mm_and_si128(_mm_castps_si128(_mm_and_ps(_mm_and_ps(c3, c2), _mm_and_ps(c1, c0))), _mm_set1_epi32(1)));
+    return r[0] && r[1] && r[2] && r[3];
 }
 
 inline MtVector3 MtMatrix::pos() const {
@@ -2642,12 +2692,13 @@ inline MtVector3 MtQuaternion::getDirection() const {
 }
 
 inline void MtQuaternion::getRotationAxis(MtVector3& axis, f32& angle) const {
-    axis = MtVector3(this->x, this->y, this->z);
-    if (fabsf(this->w) < 0.999999f && axis.lengthSq() > 1.0e-3f * 1.0e-3f) {
+    if (fabsf(this->w) < 0.999999f && MtVector3(this->x, this->y, this->z).lengthSq() > 1.0e-3f * 1.0e-3f) {
         const f32 angle_half = acosf(this->w);
         const f32 sin_angle_half = sinf(angle_half);
         if (fabsf(sin_angle_half) > 1.0e-10f) {
-            axis = axis * (1.0f / sin_angle_half);
+            axis = MtVector3(this->x, this->y, this->z) * (1.0f / sin_angle_half);
+        } else {
+            axis = MtVector3(this->x, this->y, this->z);
         }
         angle = angle_half * 2.0f;
     } else {
@@ -2744,6 +2795,10 @@ inline const MtQuaternion& MtQuaternion::operator=(const MtFloat4& v) {
     return *this;
 }
 
+inline bool MtQuaternion::operator==(const MtQuaternion& q) const {
+    return fabsf(w - q.w) < 1.0e-5f && fabsf(x - q.x) < 1.0e-5f && fabsf(y - q.y) < 1.0e-5f && fabsf(z - q.z) < 1.0e-5f;
+}
+
 inline void MtQuaternion::setRotationAxis(const MtVector3& v, f32 angle) {
     // unproven
     f32 half = angle * 0.5f;
@@ -2752,6 +2807,39 @@ inline void MtQuaternion::setRotationAxis(const MtVector3& v, f32 angle) {
     x = v.x * s;
     y = v.y * s;
     z = v.z * s;
+}
+
+inline void MtQuaternion::setRotationRollPitchYaw(f32 pitch, f32 yaw, f32 roll) {
+    MtQuaternion q0, q1, q2;
+    q0.setRotationAxis(MtVector3::AxisZ, roll);
+    q1.setRotationAxis(MtVector3::AxisX, pitch);
+    q2.setRotationAxis(MtVector3::AxisY, yaw);
+    *this = q2 * (q1 * q0);
+}
+
+inline const MtQuaternion MtQuaternion::slerp(const MtQuaternion& q0, const MtQuaternion& q1, f32 t) {
+    // unproven
+    f32 d = q0.dot(q1);
+    f32 sign = 1.0f;
+    if (d < 0.0f) {
+        d = -d;
+        sign = -1.0f;
+    }
+    f32 b;
+    f32 a;
+    if (d < 0.999999881f) {
+        f32 angle = acosf(d);
+        f32 inv = 1.0f / sinf(angle);
+        a = inv * sinf((1.0f - t) * angle);
+        b = inv * sinf(t * angle);
+    } else {
+        a = 1.0f - t;
+        b = t;
+    }
+    a = sign * a;
+    MtQuaternion r0 = q0 * a;
+    MtQuaternion r1 = q1 * b;
+    return MtQuaternion(r1.x + r0.x, r1.y + r0.y, r1.z + r0.z, r1.w + r0.w);
 }
 
 inline const MtQuaternion MtQuaternion::slerpFast(const MtQuaternion& q0, const MtQuaternion& q1, f32 t) {
@@ -2777,14 +2865,41 @@ inline MtVector2::MtVector2(f32 _x, f32 _y) {
     this->y = _y;
 }
 
+inline MtVector2::MtVector2(const MtVector4& v) {
+    x = v.x;
+    y = v.y;
+}
+
 inline MtVector2::MtVector2(const MtVector3& v) {
     this->x = v.x;
     this->y = v.y;
 }
 
+inline MtVector2::MtVector2(const MtFloat2& v) {
+    this->x = v.x;
+    this->y = v.y;
+}
+
+inline f32 MtVector2::innerProduct(const MtVector2& s) const {
+    // unproven
+    return x * s.x + y * s.y;
+}
+
 inline f32 MtVector2::length() const {
     // unproven
     return __builtin_sqrtf(this->x * this->x + this->y * this->y);
+}
+
+inline f32 MtVector2::lengthSq() const {
+    // unproven
+    return x * x + y * y;
+}
+
+inline const MtVector2 MtVector2::lerp(const MtVector2& a, const MtVector2& b, f32 t) {
+    MtVector2 ret;
+    ret.x = a.x + (b.x - a.x) * t;
+    ret.y = a.y + (b.y - a.y) * t;
+    return ret;
 }
 
 inline const MtVector2 MtVector2::normalize() const {
@@ -2831,6 +2946,25 @@ inline MtVector2 MtVector2::operator-(const MtVector2& s) const {
     return MtVector2(x - s.x, y - s.y);
 }
 
+inline MtVector2& MtVector2::operator-=(const MtVector2& s) {
+    x -= s.x;
+    y -= s.y;
+    return *this;
+}
+
+inline const MtVector2& MtVector2::operator=(const MtVector4& v) {
+    x = v.x;
+    y = v.y;
+    return *this;
+}
+
+inline const MtVector2& MtVector2::operator=(const MtFloat2& v) {
+    // unproven
+    x = v.x;
+    y = v.y;
+    return *this;
+}
+
 inline bool MtVector2::operator==(const MtVector2& s) const {
     if (x == s.x && y == s.y) {
         return true;
@@ -2853,6 +2987,13 @@ inline MtVector3::MtVector3(const MtVector3& v) {
     this->x = v.x;
     this->y = v.y;
     this->z = v.z;
+    this->pad_ = 0.0f;
+}
+
+inline MtVector3::MtVector3(const MtVector2& v, f32 _z) {
+    this->x = v.x;
+    this->y = v.y;
+    this->z = _z;
     this->pad_ = 0.0f;
 }
 
@@ -2879,6 +3020,11 @@ inline MtVector3::MtVector3(const MtFloat3A& v) {
     x = v.x;
     y = v.y;
     z = v.z;
+    pad_ = 0.0f;
+}
+
+inline MtVector3::MtVector3(f32 v) {
+    x = y = z = v;
     pad_ = 0.0f;
 }
 
@@ -2963,6 +3109,11 @@ inline MtVector3& MtVector3::operator*=(f32 s) {
     this->x = this->x * s;
     this->y = this->y * s;
     this->z = this->z * s;
+    return *this;
+}
+
+inline MtVector3 MtVector3::operator+() const {
+    // unproven
     return *this;
 }
 
@@ -3063,13 +3214,6 @@ inline MtVector3::MtVector3(f32 _x, f32 _y, f32 _z) {
     this->x = _x;
     this->y = _y;
     this->z = _z;
-    this->pad_ = 0.0f;
-}
-
-inline MtVector3::MtVector3(f32 v) {
-    this->x = v;
-    this->y = v;
-    this->z = v;
     this->pad_ = 0.0f;
 }
 
@@ -3182,6 +3326,13 @@ inline MtVector3 MtVector3::transformNormal(const MtMatrix& m) const {
                      pm[2] * x + pm[6] * y + pm[10] * z);
 }
 
+inline MtVector4::MtVector4(const f32* f) {
+    this->x = f[0];
+    this->y = f[1];
+    this->z = f[2];
+    this->w = f[3];
+}
+
 inline MtVector4::MtVector4(f32 _x, f32 _y, f32 _z, f32 _w) {
     this->x = _x;
     this->y = _y;
@@ -3205,6 +3356,14 @@ inline MtVector4::MtVector4(const MtQuaternion& v) {
     w = v.w;
 }
 
+inline MtVector4::MtVector4(const MtVector2& v, f32 _z, f32 _w) {
+    // unproven
+    x = v.x;
+    y = v.y;
+    z = _z;
+    w = _w;
+}
+
 inline MtVector4::MtVector4(const MtFloat4& v) {
     this->x = v.x;
     this->y = v.y;
@@ -3213,6 +3372,7 @@ inline MtVector4::MtVector4(const MtFloat4& v) {
 }
 
 inline MtVector4::MtVector4(const MtFloat3& v, f32 _w) {
+    // unproven
     this->x = v.x;
     this->y = v.y;
     this->z = v.z;
@@ -3348,9 +3508,22 @@ inline MtVector4& MtVector4::operator-=(const MtVector4& s) {
     return *this;
 }
 
+inline const MtVector4& MtVector4::operator=(f32 v) {
+    // unproven
+    x = v;
+    y = v;
+    z = v;
+    w = v;
+    return *this;
+}
+
 inline bool MtVector4::operator==(const MtVector4& s) const {
     // unproven
     return x == s.x && y == s.y && z == s.z && w == s.w;
+}
+
+inline MtVector3 MtVector4::outerProduct(const MtVector3& t) const {
+    return MtVector3(y * t.z - z * t.y, z * t.x - x * t.z, x * t.y - y * t.x);
 }
 
 inline void MtVector4::setLength(f32 len) {

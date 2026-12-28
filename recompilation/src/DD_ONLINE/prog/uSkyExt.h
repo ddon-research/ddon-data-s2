@@ -133,6 +133,29 @@ inline void* uSkyReflection::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uSkyExt::onMoon() {
+    setMoonEnable(true);
+}
+
+inline void uSkyExt::setBaseSunColor(const MtVector3& color) {
+    mBaseSunColor = color;
+}
+
+inline void uSkyExt::setMoonEnable(bool b) {
+    uSky::setMoonEnable(b);
+}
+
+inline MtAllocator* uSkyReflection::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uSkyReflection::DTI);
+}
+
+inline void* uSkyReflection::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uSkyReflection::DTI.::MtDTI::getID());
+}
+
+inline uSkyReflection::uSkyReflection() : uSkyExt(128, 128) {
+}
+
 inline MtAllocator* uSkyExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uSkyExt::DTI);
 }

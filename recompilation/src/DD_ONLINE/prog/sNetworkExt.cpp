@@ -63,8 +63,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sNetworkExt::getDTI() const {
-    return sNetworkExt::DTI;
+inline sNetworkExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sNetworkExt::MyDTI sNetworkExt::DTI("sNetworkExt", &::sNetwork::DTI, 6256ul, 0u, 0u);
+
+MtObject* sNetworkExt::MyDTI::newInstance() const {
+    return new (16u) sNetworkExt(static_cast<MtNetCore::InitParam*>(nullptr));
 }
 
 void* sNetworkExt::operator new(size_t sz, u32 align) {
@@ -152,63 +156,10 @@ __attribute__((noinline)) sNetworkExt::~sNetworkExt() {
     /* stub */
 }
 
-void sNetworkExt::reset() {
-    this->sNetwork::reset();
-}
-
-__attribute__((weak)) void sNetworkExt::moveBefore() {
-    DDON_STUB("sNetworkExt::moveBefore")
-    /* stub */
-}
-
-void sNetworkExt::move() {
-    moveBefore();
-    getContext(static_cast<u32>(mUserIndex), 0);
-    getLoginServer()->move();
-    getGameServer()->move();
-    mpSessionManager->move();
-    mpNetStorageWorldInfo->move();
-    mpNetStorageCharInfo->move();
-    updateWorldServerTime();
-    updateEntryBoardAliveTimer();
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isLeaveOnTheWayBusy()) {
-        if (mLeaveOnTheWayTimer > 0.0f) {
-            mLeaveOnTheWayTimer = mLeaveOnTheWayTimer - sMain::getInstance()->mDeltaTime;
-        }
-    }
-    this->sNetwork::move();
-    u64 v0_0 = mAchievementFlag;
-    if (v0_0 != 0) {
-        if (mAchievementStatus != nNet::STATE_WAIT) {
-            for (s32 i = 0; i <= 12; i = i + 1) {
-                if (((v0_0 >> (i & 63)) & 1ul) != 0) {
-                    getAchievement()->award(mUserIndex, i);
-                    mAchievementStatus = nNet::STATE_WAIT;
-                    return;
-                }
-            }
-        }
-    }
-}
-
-void sNetworkExt::createProperty(MtPropertyList& s) {
-    this->sNetwork::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mUpdateTime", &mUpdateTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBasePeriodicTime", &mBasePeriodicTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpLoginServer", reinterpret_cast<MtObject* *>(&mpLoginServer), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpGameServer", reinterpret_cast<MtObject* *>(&mpGameServer), 0u, 0u);
-}
-
-void sNetworkExt::createMenu(MtPropertyList& s) {
-}
-
-MtUI* sNetworkExt::createUI(MtProperty& prop) {
-    return this->sNetwork::createUI(prop);
-}
-
 void sNetworkExt::init() {
-    if (mpSession[0] != nullptr) {
-        mpSession[0]->mAttr = mpSession[0]->mAttr | 1u;
+    nNetwork::Session* pSession = mpSession[0];
+    if (pSession != nullptr) {
+        pSession->mAttr |= 1u;
     }
     getSessionManager()->setup();
     mEntryBoardId = 0;
@@ -221,11 +172,9 @@ void sNetworkExt::init() {
     nNet::resetEntryBoardInfo(mMyBoardInfo);
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearEntryBoardItemListPacket();
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearEntryBoardItemInfoPacket();
-    clearEntryInviteInfo(mEntryInvitedList[0]);
-    clearEntryInviteInfo(mEntryInvitedList[1]);
-    clearEntryInviteInfo(mEntryInvitedList[2]);
-    clearEntryInviteInfo(mEntryInvitedList[3]);
-    clearEntryInviteInfo(mEntryInvitedList[4]);
+    for (u32 i = 0; i < 5; i++) {
+        clearEntryInviteInfo(mEntryInvitedList[i]);
+    }
     mEntryInviteAnnounce = false;
     clearEntryInviteInfo(mSaveEntryInvitedInfo);
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearMyClanParam();
@@ -243,61 +192,159 @@ void sNetworkExt::init() {
     mPartyMatchType = MATCH_TYPE_UNKNOWN;
 }
 
+void sNetworkExt::clearAllEntryBoardInfo() {
+    mEntryBoardId = 0;
+    mEntryBoardPartyReserve = false;
+    mIsEntryBoardItem = false;
+    mIsEntryItemLeader = false;
+    mEntryBoardReadyWait = false;
+    mEntryBoardReadyWaitAnnounce = false;
+    mEntryBoardReady = false;
+    nNet::resetEntryBoardInfo(mMyBoardInfo);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearEntryBoardItemListPacket();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearEntryBoardItemInfoPacket();
+    for (u32 i = 0; i < 5; i++) {
+        clearEntryInviteInfo(mEntryInvitedList[i]);
+    }
+    mEntryInviteAnnounce = false;
+    clearEntryInviteInfo(mSaveEntryInvitedInfo);
+}
+
+void sNetworkExt::clearMyClanInfo() {
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearMyClanParam();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanDirectInvitedInfo();
+    mIsApplyClan = false;
+    mIsClanScoutEntry = false;
+    mIsClanUpdate = false;
+    mClanInvitedNum = 0;
+    mClanApprovedNum = 0;
+    mIsClanEnable = true;
+    mIsClanBaseRelease = false;
+    mLastClanLeaveTime = 0;
+}
+
+void sNetworkExt::clearFriendInfo() {
+    mIsAppliedFriend = false;
+    cNetGameServer* v0_8 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    if (v0_8->mFriendList.mLength != 0) {
+        u32 v0_0 = v0_8->mFriendList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (v0_8->mFriendList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete v0_8->mFriendList.mpArray[i0_3];
+                v1_0 = v0_8->mFriendList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    v0_8->mFriendList.mLength = 0;
+    if (v0_8->mApplyingFriendList.mLength != 0) {
+        u32 v3_0 = v0_8->mApplyingFriendList.mLength;
+        unsigned int i3_3 = 0;
+        u32 v4_0;
+        for (;;) {
+            if (v0_8->mApplyingFriendList.mpArray[i3_3] == nullptr) {
+                v4_0 = v3_0;
+            } else {
+                delete v0_8->mApplyingFriendList.mpArray[i3_3];
+                v4_0 = v0_8->mApplyingFriendList.mLength;
+            }
+            if ((i3_3 + 1u) < v4_0) {
+                v3_0 = v4_0;
+                i3_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (v0_8->mApplyingFriendList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v0_8->mApplyingFriendList.mpArray));
+    }
+    v0_8->mApplyingFriendList.mpArray = nullptr;
+    v0_8->mApplyingFriendList.mBufsiz = 0;
+    v0_8->mApplyingFriendList.mLength = 0;
+    if (v0_8->mApprovingFriendList.mLength != 0) {
+        u32 v6_0 = v0_8->mApprovingFriendList.mLength;
+        unsigned int i6_3 = 0;
+        u32 v7_0;
+        for (;;) {
+            if (v0_8->mApprovingFriendList.mpArray[i6_3] == nullptr) {
+                v7_0 = v6_0;
+            } else {
+                delete v0_8->mApprovingFriendList.mpArray[i6_3];
+                v7_0 = v0_8->mApprovingFriendList.mLength;
+            }
+            if ((i6_3 + 1u) < v7_0) {
+                v6_0 = v7_0;
+                i6_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (v0_8->mApprovingFriendList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v0_8->mApprovingFriendList.mpArray));
+    }
+    v0_8->mApprovingFriendList.mpArray = nullptr;
+    v0_8->mApprovingFriendList.mBufsiz = 0;
+    v0_8->mApprovingFriendList.mLength = 0;
+}
+
 void sNetworkExt::final() {
     getSessionManager()->remove();
     shutdownSession();
 }
 
-void sNetworkExt::requestAward(s32 id) {
-    if (mAchievementReady) {
-        if (id <= 63) {
-            mAchievementFlag = static_cast<u64>(static_cast<unsigned long>(mAchievementFlag) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(id) & 63)));
+void sNetworkExt::reset() {
+    this->sNetwork::reset();
+}
+
+void sNetworkExt::moveBefore() {
+    const u32 AUTO_BOOTUP_CONTEXT_NUM = 4;
+    for (u32 i = 0; i < AUTO_BOOTUP_CONTEXT_NUM; ++i) {
+        const s32 service = sNetwork::getInstance()->getServiceState(i, 0);
+        if (service == SERVICE_STATE_NULL) {
+            sNetwork::getInstance()->bootupContext(i, 0, 0, 0);
         }
     }
-}
-
-void sNetworkExt::startTrophy() {
-    getAchievement()->start();
-}
-
-bool sNetworkExt::setTrophyVolume(f32 vol) {
-    nNetwork::nAchievement::Object* t0 = getAchievement();
-    s32 t2 = t0->mState;
-    if (t2 == 1) {
-        nNetwork::nAchievement::Object* t3 = getAchievement();
-        bool t4 = t3->setVolume(vol);
-        return true;
+    if (mReqShutdownContext) {
+        if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->checkSessionCommandRequest(-1, 0)) {
+            cNetGameServer* pGameServer = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+            if (pGameServer != nullptr) {
+                pGameServer->logout();
+            }
+            shutdownCore();
+            setReqShutdownContext(false);
+        }
+    }
+    if (signOutCheck()) {
+        if (errorCheck()) {
+            mStateErrorDialog = true;
+        }
     } else {
-        return false;
+        if (mReserveErrComId >= 0) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reqErrorDialog(static_cast<u32>(mReserveErrComId), nError::ERROR_CODE_CLIENT_REQ_ERROR);
+            mReserveErrComId = -1;
+        }
     }
-}
-
-void sNetworkExt::clrNotifySync(u32& flag, s32 memberIndex) {
-    flag &= ~(1 << memberIndex);
-}
-
-void sNetworkExt::clrNotifySyncAll(u32& flag) {
-    flag = 0;
-}
-
-void sNetworkExt::setNotifySync(u32& flag, s32 memberIndex) {
-    // Approximate from the ELF
-    if (memberIndex <= 31) {
-        flag = static_cast<unsigned int>(static_cast<unsigned long>(flag) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(memberIndex) & 31)));
+    if (mStateErrorDialog) {
+        if (!isDispErrorDialog()) {
+            mStateErrorDialog = false;
+        }
+    } else {
+        if (errorCheck()) {
+            mStateErrorDialog = true;
+        }
     }
-}
-
-bool sNetworkExt::isNotifySync(u32& flag, s32 memberIndex) {
-    if (!sGame::getInstance()->isParty(memberIndex)) {
-        return true;
-    }
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPawn(memberIndex)) {
-        return true;
-    }
-    return (flag & (1u << memberIndex)) != 0;
-}
-
-void sNetworkExt::clrNotifySyncJoinMember(s32 memberIndex) {
+    moveErrorDispManager();
 }
 
 bool sNetworkExt::signOutCheck() {
@@ -334,9 +381,224 @@ bool sNetworkExt::signOutCheck() {
     }
 }
 
-__attribute__((weak)) bool sNetworkExt::errorCheck() {
-    DDON_STUB("sNetworkExt::errorCheck")
-    return {};
+bool sNetworkExt::errorCheck() {
+    const u32 user_index = getUserIndex();
+    switch (sNetwork::getInstance()->getServiceState(user_index, 0)) {
+        case SERVICE_STATE_AUTH:
+            return false;
+        case SERVICE_STATE_ERROR: {
+            MtNetError err;
+            sNetwork::getInstance()->getServiceError(user_index, &err, 0);
+            return true;
+        }
+        default: {
+            if (isSignOut()) {
+                s32 ret = sDialogBase::getInstance()->reqNativeMsgDialog(nDialog::MSG_NO_NET_ERR_CONTEXT_LOST);
+                if (ret == 0) {
+                    setIsSignOut(false);
+                    setIsToLauncher(true);
+                }
+                return true;
+            }
+            if (isUnlink()) {
+                return false;
+            }
+            MtNetError err;
+            if (isAvailableDialog() && !getContext(getUserIndex(), 0)->isPhysicalLink()) {
+                err.mNo = MtNetError::GENERAL | MtNetError::CAUSE_CONTEXT_LINK_STATE_INACTIVE;
+                err.mCause = MtNetError::ECAUSE_NONE;
+                err.mNative = MtNetError::GENERAL;
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->disconnect(true);
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->disconnect(true);
+                setIsUnlink(true);
+                s32 msgNo = nDialog::MSG_NO_NET_ERR_LINK_STATE_INACTIVE;
+                void (*pFunc)() = sDialogBase::callbackReturnLauncher;
+                if (sGame::getInstance()->isPlayerEditNow()) {
+                    msgNo = sDialogBase::getInstance()->convReturnMsgNo(msgNo);
+                    pFunc = sDialogBase::callbackOffline;
+                }
+                sDialogBase::getInstance()->request(static_cast<nDialog::MSG_NO>(msgNo), nDialog::DLOG_TYPE_OK, nDialog::DLOG_ATTR_NETWORK_ERROR, nDialog::DLOG_PRIO_HIGH, &err, nullptr, nullptr, pFunc, nullptr, nullptr, nullptr);
+                setIsToLauncher(true);
+                return true;
+            }
+            return false;
+        }
+        case SERVICE_STATE_FATAL: {
+            MtNetError err;
+            sNetwork::getInstance()->getServiceError(user_index, &err, 0);
+            return true;
+        }
+    }
+}
+
+bool sNetworkExt::isDispErrorDialog() {
+    if (MtNetServiceError::getInstance()->isExist() || sDialogBase::getInstance()->getResult(mErrorDialogHandle, false) == nDialog::RLT_CONTINUE) {
+        return true;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->isDispErrorDialog()) {
+        return true;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isDispErrorDialog()) {
+        return true;
+    }
+    if (sCaplinkManager::getInstance()->isDispErrorDialog()) {
+        return true;
+    }
+    const nDialog::stInfo& info = sDialogBase::getInstance()->getCurrentInfo();
+    if (sDialogBase::getInstance()->isActiveInfo(info) && (info.attr & nDialog::DLOG_ATTR_NETWORK_ERROR) != 0) {
+        return true;
+    }
+    return false;
+}
+
+void sNetworkExt::move() {
+    moveBefore();
+    getContext(static_cast<u32>(mUserIndex), 0);
+    getLoginServer()->move();
+    getGameServer()->move();
+    mpSessionManager->move();
+    mpNetStorageWorldInfo->move();
+    mpNetStorageCharInfo->move();
+    updateWorldServerTime();
+    updateEntryBoardAliveTimer();
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isLeaveOnTheWayBusy()) {
+        if (mLeaveOnTheWayTimer > 0.0f) {
+            mLeaveOnTheWayTimer = mLeaveOnTheWayTimer - sMain::getInstance()->mDeltaTime;
+        }
+    }
+    this->sNetwork::move();
+    u64 v0_0 = mAchievementFlag;
+    if (v0_0 != 0) {
+        if (mAchievementStatus != nNet::STATE_WAIT) {
+            for (s32 i = 0; i <= 12; i = i + 1) {
+                if (((v0_0 >> (i & 63)) & 1ul) != 0) {
+                    getAchievement()->award(mUserIndex, i);
+                    mAchievementStatus = nNet::STATE_WAIT;
+                    return;
+                }
+            }
+        }
+    }
+}
+
+void sNetworkExt::updateWorldServerTime() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+        MtNetTime::Total total_time = MtNetTime::mInstance.getTotalTime() + 3600000;
+        if (total_time > mUpdateTime + 3600000) {
+            requestGetServerRealTime();
+        }
+    }
+    t64 nowTime = sceKernelGetProcessTime() / 1000;
+    s32 deltaTime;
+    if (mLocalSystemTime <= 0) {
+        mLocalSystemTime = nowTime;
+    }
+    deltaTime = static_cast<s32>(nowTime - mLocalSystemTime);
+    mTotalDeltaTime += deltaTime;
+    mLocalSystemTime = nowTime;
+    if (mTotalDeltaTime >= 1000) {
+        mWorldServerTime.mTime += mTotalDeltaTime / 1000;
+        mTotalDeltaTime %= 1000;
+    }
+}
+
+void sNetworkExt::updateEntryBoardAliveTimer() {
+    if (isEntryBoardItem()) {
+        f32 oldTimer = mEntryBoardAliveTimer;
+        mEntryBoardAliveTimer -= sMain::getInstance()->getDeltaTime();
+        if (mEntryBoardAliveTimer < 0.0f) {
+            mEntryBoardAliveTimer = 0.0f;
+        }
+        u32 minute = 30;
+        f32 checkTime = 54000.0f;
+        if (oldTimer > checkTime && mEntryBoardAliveTimer <= checkTime) {
+            if (isEntryLeader()) {
+                MT_CHAR tmpMsg[10];
+                snprintf(tmpMsg, sizeof(tmpMsg), "%d", minute);
+                sGUIExt* pGui = static_cast<sGUIExt*>(sGUI::getInstance());
+                pGui->requestInfomation(sGUIExt::INFO_FLAG_ENTRY_BOARD_TIMEOUT, pGui->getMsgFromIdxInfo(pGui->getMsgCommonDialog(), 102), tmpMsg, nullptr, true);
+            }
+        }
+    }
+    if (isEntryBoardReadyWait()) {
+        mEntryBoardReadyWaitTimer -= sMain::getInstance()->getDeltaTime();
+        if (mEntryBoardReadyWaitTimer < 0.0f) {
+            mEntryBoardReadyWaitTimer = 0.0f;
+        }
+    }
+}
+
+void sNetworkExt::createProperty(MtPropertyList& s) {
+    this->sNetwork::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mUpdateTime", &mUpdateTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBasePeriodicTime", &mBasePeriodicTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpLoginServer", reinterpret_cast<MtObject* *>(&mpLoginServer), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpGameServer", reinterpret_cast<MtObject* *>(&mpGameServer), 0u, 0u);
+}
+
+void sNetworkExt::createMenu(MtPropertyList& s) {
+}
+
+MtUI* sNetworkExt::createUI(MtProperty& prop) {
+    return this->sNetwork::createUI(prop);
+}
+
+void sNetworkExt::requestAward(s32 id) {
+    if (mAchievementReady) {
+        if (id <= 63) {
+            mAchievementFlag = static_cast<u64>(static_cast<unsigned long>(mAchievementFlag) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(id) & 63)));
+        }
+    }
+}
+
+void sNetworkExt::startTrophy() {
+    getAchievement()->start();
+}
+
+bool sNetworkExt::setTrophyVolume(f32 vol) {
+    nNetwork::nAchievement::Object* t0 = getAchievement();
+    s32 t2 = t0->mState;
+    if (t2 == 1) {
+        nNetwork::nAchievement::Object* t3 = getAchievement();
+        bool t4 = t3->setVolume(vol);
+        return true;
+    } else {
+        return false;
+    }
+}
+
+void sNetworkExt::cAchievementListener::onInitComplete(u64 option, MtNetError* err) {
+    if (err != nullptr) {
+        return;
+    }
+    mpParent->mAchievementBootup = true;
+    mpParent->mTrophySize = option;
+}
+
+void sNetworkExt::cAchievementListener::onStartComplete(MtNetError* err) {
+    if (err != nullptr) {
+        return;
+    }
+    mpParent->mAchievementReady = true;
+}
+
+void sNetworkExt::cAchievementListener::onGetInfoComplete(s32 user_index, s32 id, bool is_award, MtNetError* err) {
+    if (err != nullptr) {
+        mpParent->mAchievementIsAward = nNet::STATE_ERROR;
+    } else {
+        if (is_award) {
+            mpParent->mAchievementIsAward = nNet::STATE_SUCCESS;
+        } else {
+            mpParent->mAchievementIsAward = nNet::STATE_END;
+        }
+    }
+}
+
+void sNetworkExt::cAchievementListener::onAwardComplete(s32 user_index, s32 id, MtNetError* err) {
+    mpParent->mAchievementStatus = err == nullptr ? nNet::STATE_SUCCESS : nNet::STATE_ERROR;
+    if (id < 64) {
+        mpParent->mAchievementFlag &= ~(1ul << id);
+    }
 }
 
 void sNetworkExt::requestNetworkErrorDialog(s32 errNo) {
@@ -431,11 +693,6 @@ bool sNetworkExt::setNetworkErrorDialog(s32 level, const MtNetError& err, s32 in
     return false;
 }
 
-__attribute__((weak)) bool sNetworkExt::isDispErrorDialog() {
-    DDON_STUB("sNetworkExt::isDispErrorDialog")
-    return {};
-}
-
 void sNetworkExt::closeErrorDisp() {
     MtNetServiceError::getInstance()->clear();
     mErrorDispPhase = 0;
@@ -461,11 +718,6 @@ void sNetworkExt::setWorldServerTime(MtTime time, u16 msec) {
 void sNetworkExt::requestGetServerRealTime() {
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendGetRealTime();
     mUpdateTime = MtNetTime::mInstance.getTotalTime() + 0x36EE80ul;
-}
-
-__attribute__((weak)) void sNetworkExt::updateWorldServerTime() {
-    DDON_STUB("sNetworkExt::updateWorldServerTime")
-    /* stub */
 }
 
 s32 sNetworkExt::getCharacterIdFromSlotNo(s32 slotNo) {
@@ -505,17 +757,36 @@ u32 sNetworkExt::calcPeriodicTime(f32 rate) {
     return static_cast<unsigned int>(static_cast<long>(rate * static_cast<float>(mBasePeriodicTime)));
 }
 
-void sNetworkExt::clearMyClanInfo() {
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearMyClanParam();
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearClanDirectInvitedInfo();
-    mIsApplyClan = false;
-    mIsClanScoutEntry = false;
-    mIsClanUpdate = false;
-    mClanInvitedNum = 0;
-    mClanApprovedNum = 0;
-    mIsClanEnable = true;
-    mIsClanBaseRelease = false;
-    mLastClanLeaveTime = 0;
+void sNetworkExt::clrNotifySync(u32& flag, s32 memberIndex) {
+    flag &= ~(1 << memberIndex);
+}
+
+void sNetworkExt::clrNotifySyncAll(u32& flag) {
+    flag = 0;
+}
+
+void sNetworkExt::setNotifySync(u32& flag, s32 memberIndex) {
+    if (memberIndex > 31) {
+        return;
+    }
+    flag |= 1 << memberIndex;
+}
+
+bool sNetworkExt::isNotifySync(u32& flag, s32 memberIndex) {
+    if (!sGame::getInstance()->isParty(memberIndex)) {
+        return true;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPawn(memberIndex)) {
+        return true;
+    }
+    return (flag & (1u << memberIndex)) != 0;
+}
+
+void sNetworkExt::clrNotifySyncJoinMember(s32 memberIndex) {
+}
+
+void sNetworkExt::setClanBaseRelease(bool flag) {
+    mIsClanBaseRelease = flag;
 }
 
 bool sNetworkExt::isBelongClan() const {
@@ -555,25 +826,48 @@ bool sNetworkExt::isClanIntervalMember(const CClanMemberInfo& info) {
 }
 
 u64 sNetworkExt::getClanIntervalRemainTime() {
-    // Approximate from the ELF
     if (mLastClanLeaveTime != 0) {
-        if (((mLastClanLeaveTime + mClanIntervalTime) - mWorldServerTime.mTime) <= 0) {
-            return 0;
-        } else {
-            return static_cast<u64>((mLastClanLeaveTime + mClanIntervalTime) - mWorldServerTime.mTime);
+        t64 remainTime = mClanIntervalTime - (mWorldServerTime.mTime - mLastClanLeaveTime);
+        if (remainTime > 0) {
+            return remainTime;
         }
-    } else {
-        return 0;
     }
+    return 0;
 }
 
-void sNetworkExt::setClanBaseRelease(bool flag) {
-    mIsClanBaseRelease = flag;
+bool sNetworkExt::isClanPermission(nClan::E_CLAN_PERMISSION permission, const CClanMemberInfo* pInfo) {
+    if (pInfo == nullptr) {
+        pInfo = getMyClanMemberInfoFromCharId(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId());
+        if (pInfo == nullptr) {
+            return false;
+        }
+    }
+    u32 checkPermission = pInfo->m_unPermission;
+    return (checkPermission & (1 << permission)) != 0;
 }
 
-__attribute__((weak)) bool sNetworkExt::isClanPermission(nClan::E_CLAN_PERMISSION permission, const CClanMemberInfo* pInfo) {
-    DDON_STUB("sNetworkExt::isClanPermission")
-    return {};
+CClanMemberInfo* sNetworkExt::getMyClanMemberInfoFromCharId(u32 characterId) {
+    u32 v0_3 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanMemberList.mLength;
+    MtObject* v2_0;
+    if (v0_3 == 0) {
+        v2_0 = nullptr;
+    } else {
+        MtObject* * v0_1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanMemberList.mpArray;
+        for (u32 i = 0;;) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i]) + 64)) != characterId) {
+                if ((i + 1u) < v0_3) {
+                    i = i + 1u;
+                } else {
+                    break;
+                }
+            } else {
+                v2_0 = v0_1[i];
+                return static_cast<CClanMemberInfo*>(v2_0);
+            }
+        }
+        v2_0 = nullptr;
+    }
+    return static_cast<CClanMemberInfo*>(v2_0);
 }
 
 u32 sNetworkExt::getMyClanId() {
@@ -611,30 +905,6 @@ bool sNetworkExt::isClanMember(u32 characterId) {
 
 const ClanMemberInfoVec& sNetworkExt::getMyClanMemberListRef() {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->mMyClanMemberList;
-}
-
-CClanMemberInfo* sNetworkExt::getMyClanMemberInfoFromCharId(u32 characterId) {
-    u32 v0_3 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanMemberList.mLength;
-    MtObject* v2_0;
-    if (v0_3 == 0) {
-        v2_0 = nullptr;
-    } else {
-        MtObject* * v0_1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanMemberList.mpArray;
-        for (u32 i = 0;;) {
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i]) + 64)) != characterId) {
-                if ((i + 1u) < v0_3) {
-                    i = i + 1u;
-                } else {
-                    break;
-                }
-            } else {
-                v2_0 = v0_1[i];
-                return static_cast<CClanMemberInfo*>(v2_0);
-            }
-        }
-        v2_0 = nullptr;
-    }
-    return static_cast<CClanMemberInfo*>(v2_0);
 }
 
 bool sNetworkExt::isClanInvited() {
@@ -720,6 +990,19 @@ u32 sNetworkExt::getClanDirectInvitedNum() {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mLength;
 }
 
+void sNetworkExt::setClanMemberMax(u32 num) {
+    mClanMemberMax = num;
+    cNetGameServer* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    if (t0->mMyClanMemberList.mBufsiz < num) {
+        void* t1 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
+        memset(t1, 0, static_cast<size_t>(num) * 8);
+        memcpy(t1, static_cast<const void*>(t0->mMyClanMemberList.mpArray), static_cast<size_t>(t0->mMyClanMemberList.mLength) * 8);
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(t0->mMyClanMemberList.mpArray));
+        t0->mMyClanMemberList.mpArray = static_cast<MtObject* *>(t1);
+        t0->mMyClanMemberList.mBufsiz = num;
+    }
+}
+
 bool sNetworkExt::isClanBaseInfoValid() const {
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanParam.m_ClanServerParam.m_unID != 0) {
         return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanBaseGetInfoResPacket()->isReceived();
@@ -746,94 +1029,6 @@ const MtTypedArray<CDataCommonU32>& sNetworkExt::getClanMyPawnList() const {
 
 const MtTypedArray<CDataCommonU32>& sNetworkExt::getClanMemberPawnList() const {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanBaseGetInfoResPacket()->m_PartnerPawnInfo.m_MemberPartnerPawnList;
-}
-
-void sNetworkExt::setClanMemberMax(u32 num) {
-    mClanMemberMax = num;
-    cNetGameServer* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
-    if (t0->mMyClanMemberList.mBufsiz < num) {
-        void* t1 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(num) * 8, 16u);
-        memset(t1, 0, static_cast<size_t>(num) * 8);
-        memcpy(t1, static_cast<const void*>(t0->mMyClanMemberList.mpArray), static_cast<size_t>(t0->mMyClanMemberList.mLength) * 8);
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(t0->mMyClanMemberList.mpArray));
-        t0->mMyClanMemberList.mpArray = static_cast<MtObject* *>(t1);
-        t0->mMyClanMemberList.mBufsiz = num;
-    }
-}
-
-void sNetworkExt::clearFriendInfo() {
-    mIsAppliedFriend = false;
-    cNetGameServer* v0_8 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
-    if (v0_8->mFriendList.mLength != 0) {
-        u32 v0_0 = v0_8->mFriendList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (v0_8->mFriendList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete v0_8->mFriendList.mpArray[i0_3];
-                v1_0 = v0_8->mFriendList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    v0_8->mFriendList.mLength = 0;
-    if (v0_8->mApplyingFriendList.mLength != 0) {
-        u32 v3_0 = v0_8->mApplyingFriendList.mLength;
-        unsigned int i3_3 = 0;
-        u32 v4_0;
-        for (;;) {
-            if (v0_8->mApplyingFriendList.mpArray[i3_3] == nullptr) {
-                v4_0 = v3_0;
-            } else {
-                delete v0_8->mApplyingFriendList.mpArray[i3_3];
-                v4_0 = v0_8->mApplyingFriendList.mLength;
-            }
-            if ((i3_3 + 1u) < v4_0) {
-                v3_0 = v4_0;
-                i3_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (v0_8->mApplyingFriendList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v0_8->mApplyingFriendList.mpArray));
-    }
-    v0_8->mApplyingFriendList.mpArray = nullptr;
-    v0_8->mApplyingFriendList.mBufsiz = 0;
-    v0_8->mApplyingFriendList.mLength = 0;
-    if (v0_8->mApprovingFriendList.mLength != 0) {
-        u32 v6_0 = v0_8->mApprovingFriendList.mLength;
-        unsigned int i6_3 = 0;
-        u32 v7_0;
-        for (;;) {
-            if (v0_8->mApprovingFriendList.mpArray[i6_3] == nullptr) {
-                v7_0 = v6_0;
-            } else {
-                delete v0_8->mApprovingFriendList.mpArray[i6_3];
-                v7_0 = v0_8->mApprovingFriendList.mLength;
-            }
-            if ((i6_3 + 1u) < v7_0) {
-                v6_0 = v7_0;
-                i6_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (v0_8->mApprovingFriendList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v0_8->mApprovingFriendList.mpArray));
-    }
-    v0_8->mApprovingFriendList.mpArray = nullptr;
-    v0_8->mApprovingFriendList.mBufsiz = 0;
-    v0_8->mApprovingFriendList.mLength = 0;
 }
 
 bool sNetworkExt::isFriend(u32 characterId) {
@@ -886,24 +1081,41 @@ void sNetworkExt::setGroupChatMemberMax(u32 num) {
 void sNetworkExt::updateCommunityMyInfo() {
 }
 
-void sNetworkExt::clearAllEntryBoardInfo() {
-    mEntryBoardId = 0;
-    mEntryBoardPartyReserve = false;
-    mIsEntryBoardItem = false;
-    mIsEntryItemLeader = false;
-    mEntryBoardReadyWait = false;
-    mEntryBoardReadyWaitAnnounce = false;
-    mEntryBoardReady = false;
-    nNet::resetEntryBoardInfo(mMyBoardInfo);
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearEntryBoardItemListPacket();
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearEntryBoardItemInfoPacket();
-    clearEntryInviteInfo(mEntryInvitedList[0]);
-    clearEntryInviteInfo(mEntryInvitedList[1]);
-    clearEntryInviteInfo(mEntryInvitedList[2]);
-    clearEntryInviteInfo(mEntryInvitedList[3]);
-    clearEntryInviteInfo(mEntryInvitedList[4]);
+void sNetworkExt::clearEntryInviteInfoAll() {
+    for (u32 i = 0; i < 5; i++) {
+        clearEntryInviteInfo(mEntryInvitedList[i]);
+    }
     mEntryInviteAnnounce = false;
-    clearEntryInviteInfo(mSaveEntryInvitedInfo);
+}
+
+void sNetworkExt::clearEntryInviteInfo(sNetworkExt::stEntryInvitedInfo& info) {
+    info.mHostInfo.m_unCharacterID = 0;
+    if (info.mHostInfo.m_CharacterName.m_wstrFirstName.value != nullptr) {
+        if ("" != info.mHostInfo.m_CharacterName.m_wstrFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&info.mHostInfo.m_CharacterName.m_wstrFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(info.mHostInfo.m_CharacterName.m_wstrFirstName.value));
+            }
+            info.mHostInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
+        }
+    }
+    if (info.mHostInfo.m_CharacterName.m_wstrLastName.value != nullptr) {
+        if ("" != info.mHostInfo.m_CharacterName.m_wstrLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&info.mHostInfo.m_CharacterName.m_wstrLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(info.mHostInfo.m_CharacterName.m_wstrLastName.value));
+            }
+            info.mHostInfo.m_CharacterName.m_wstrLastName.value = nullptr;
+        }
+    }
+    if (info.mHostInfo.m_wstrClanName.value != nullptr) {
+        if ("" != info.mHostInfo.m_wstrClanName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&info.mHostInfo.m_wstrClanName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(info.mHostInfo.m_wstrClanName.value));
+            }
+            info.mHostInfo.m_wstrClanName.value = nullptr;
+        }
+    }
+    info.mEntryBoardId = 0;
+    info.mEntryId = 0;
 }
 
 bool sNetworkExt::isEntryBoardItem() {
@@ -954,18 +1166,15 @@ void sNetworkExt::setEntryBoardReadyWait(bool wait) {
     mEntryBoardReady = false;
 }
 
-__attribute__((weak)) void sNetworkExt::clearEntryInviteInfoBoardId(u64 boardId, u32 entryId) {
-    DDON_STUB("sNetworkExt::clearEntryInviteInfoBoardId")
-    /* stub */
-}
-
-void sNetworkExt::clearEntryInviteInfoAll() {
-    clearEntryInviteInfo(mEntryInvitedList[0]);
-    clearEntryInviteInfo(mEntryInvitedList[1]);
-    clearEntryInviteInfo(mEntryInvitedList[2]);
-    clearEntryInviteInfo(mEntryInvitedList[3]);
-    clearEntryInviteInfo(mEntryInvitedList[4]);
-    mEntryInviteAnnounce = false;
+void sNetworkExt::clearEntryInviteInfoBoardId(u64 boardId, u32 entryId) {
+    for (u32 i = 0; i < 5; i++) {
+        if (!isEmptyEntryInviteInfo(mEntryInvitedList[i])) {
+            if (mEntryInvitedList[i].mEntryBoardId == boardId && mEntryInvitedList[i].mEntryId == entryId) {
+                clearEntryInviteInfo(mEntryInvitedList[i]);
+            }
+        }
+    }
+    compactEntryInviteList();
 }
 
 const sNetworkExt::stEntryInvitedInfo& sNetworkExt::getEntryInviteInfo(u32 index) const {
@@ -973,93 +1182,83 @@ const sNetworkExt::stEntryInvitedInfo& sNetworkExt::getEntryInviteInfo(u32 index
 }
 
 const sNetworkExt::stEntryInvitedInfo* sNetworkExt::getEntryInviteInfoRecent() const {
-    // Approximate from the ELF
-    int i0_1 = 5;
-    const stEntryInvitedInfo* v0_2 = &mEntryInvitedList[4];
-    const stEntryInvitedInfo* v1_0;
-    for (;;) {
-        if (v0_2->mHostInfo.m_unCharacterID != 0) {
-            v1_0 = v0_2;
-            break;
-        } else {
-            if ((i0_1 - 1) > 0) {
-                i0_1 += -1;
-                v0_2 += -1;
-            } else {
-                v1_0 = nullptr;
-                break;
-            }
+    for (s32 i = 4; i >= 0; i--) {
+        if (!isEmptyEntryInviteInfo(mEntryInvitedList[i])) {
+            return &mEntryInvitedList[i];
         }
     }
-    return v1_0;
+    return nullptr;
 }
 
 u32 sNetworkExt::getEntryInviteNum() {
-    // Approximate from the ELF
-    return static_cast<u32>((((((mEntryInvitedList[0].mHostInfo.m_unCharacterID != 0) - (mEntryInvitedList[1].mHostInfo.m_unCharacterID <= 0u)) - (mEntryInvitedList[2].mHostInfo.m_unCharacterID <= 0u)) - (mEntryInvitedList[3].mHostInfo.m_unCharacterID <= 0u)) - (mEntryInvitedList[4].mHostInfo.m_unCharacterID <= 0u)) + 4);
+    u32 num = 0;
+    for (u32 i = 0; i < 5; i++) {
+        if (mEntryInvitedList[i].mHostInfo.m_unCharacterID > 0) {
+            num++;
+        }
+    }
+    return num;
 }
 
 s32 sNetworkExt::getEntryInviteIdRecent() const {
-    // Approximate from the ELF
-    int i0_1 = 5;
-    for (const u32* v0_2 = &mEntryInvitedList[4].mHostInfo.m_unCharacterID;;) {
-        if ((*v0_2) != 0) {
-            return i0_1 - 1;
-        } else {
-            if ((i0_1 - 1) > 0) {
-                i0_1 += -1;
-                v0_2 += -16;
-            } else {
-                break;
-            }
+    for (s32 i = 4; i >= 0; i--) {
+        if (!isEmptyEntryInviteInfo(mEntryInvitedList[i])) {
+            return i;
         }
     }
     return -1;
 }
 
-__attribute__((weak)) void sNetworkExt::saveEntryInviteInfo(u32 index) {
-    DDON_STUB("sNetworkExt::saveEntryInviteInfo")
-    /* stub */
+void sNetworkExt::saveEntryInviteInfo(u32 index) {
+    const stEntryInvitedInfo& info = static_cast<sNetworkExt*>(sNetwork::getInstance())->getEntryInviteInfo(index);
+    copyEntryInviteInfo(mSaveEntryInvitedInfo, info);
 }
 
-__attribute__((weak)) bool sNetworkExt::setEntryInvite(CCommunityCharacterBaseInfo& hostInfo, u64 boardId, u32 entryId) {
-    DDON_STUB("sNetworkExt::setEntryInvite")
-    return {};
-}
-
-void sNetworkExt::clearEntryInviteInfo(sNetworkExt::stEntryInvitedInfo& info) {
-    info.mHostInfo.m_unCharacterID = 0;
-    if (info.mHostInfo.m_CharacterName.m_wstrFirstName.value != nullptr) {
-        if ("" != info.mHostInfo.m_CharacterName.m_wstrFirstName.ptr()) {
-            if (sceAtomicAdd32Relaxed(&info.mHostInfo.m_CharacterName.m_wstrFirstName.value->ref, -1) == 1) {
-                (MtString::mpAllocator)->memFree(static_cast<void*>(info.mHostInfo.m_CharacterName.m_wstrFirstName.value));
-            }
-            info.mHostInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
+bool sNetworkExt::setEntryInvite(CCommunityCharacterBaseInfo& hostInfo, u64 boardId, u32 entryId) {
+    if (mIsEntryBoardItem) {
+        return false;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
+        return false;
+    }
+    if ((boardId >> 32) == 3) {
+        if (!sQuestManagerExt::getInstance()->isEnableCycleQuest()) {
+            return false;
         }
     }
-    if (info.mHostInfo.m_CharacterName.m_wstrLastName.value != nullptr) {
-        if ("" != info.mHostInfo.m_CharacterName.m_wstrLastName.ptr()) {
-            if (sceAtomicAdd32Relaxed(&info.mHostInfo.m_CharacterName.m_wstrLastName.value->ref, -1) == 1) {
-                (MtString::mpAllocator)->memFree(static_cast<void*>(info.mHostInfo.m_CharacterName.m_wstrLastName.value));
+    stEntryInvitedInfo* pInfo = getEntryInviteInfo(hostInfo);
+    if (pInfo == nullptr) {
+        pInfo = getEmptyEntryInviteInfo();
+        if (pInfo == nullptr) {
+            clearEntryInviteInfoOld();
+            pInfo = getEmptyEntryInviteInfo();
+            if (pInfo == nullptr) {
+                return false;
             }
-            info.mHostInfo.m_CharacterName.m_wstrLastName.value = nullptr;
         }
     }
-    if (info.mHostInfo.m_wstrClanName.value != nullptr) {
-        if ("" != info.mHostInfo.m_wstrClanName.ptr()) {
-            if (sceAtomicAdd32Relaxed(&info.mHostInfo.m_wstrClanName.value->ref, -1) == 1) {
-                (MtString::mpAllocator)->memFree(static_cast<void*>(info.mHostInfo.m_wstrClanName.value));
-            }
-            info.mHostInfo.m_wstrClanName.value = nullptr;
-        }
-    }
-    info.mEntryBoardId = 0;
-    info.mEntryId = 0;
-}
-
-__attribute__((weak)) void sNetworkExt::updateEntryBoardAliveTimer() {
-    DDON_STUB("sNetworkExt::updateEntryBoardAliveTimer")
-    /* stub */
+    pInfo->mHostInfo = hostInfo;
+    pInfo->mEntryBoardId = boardId;
+    pInfo->mEntryId = entryId;
+    MtString charName;
+    cGUIUtility::makeCharName(
+        charName,
+        nGUIExt::NAME_TYPE_FULL_FULL,
+        pInfo->mHostInfo.m_CharacterName.m_wstrFirstName.ptr(),
+        pInfo->mHostInfo.m_CharacterName.m_wstrLastName.ptr(),
+        nullptr
+    );
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestInfomation(
+        sGUIExt::INFO_FLAG_INVITE_ENTRY,
+        charName.ptr(),
+        nullptr
+    );
+    static_cast<sGUIExt*>(sGUI::getInstance())->setReqTutorialAnnounce(
+        sGUIExt::ANNOUNCE_TYPE_INVITE_ENTRY,
+        false
+    );
+    setEntryInviteAnnounce(true);
+    return true;
 }
 
 bool sNetworkExt::reqTitleUpdateCheck() {
@@ -1075,46 +1274,8 @@ __attribute__((weak)) bool sNetworkExt::moveTitleUpdateCheck() {
     return {};
 }
 
-inline sNetworkExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sNetworkExt::MyDTI sNetworkExt::DTI("sNetworkExt", &::sNetwork::DTI, 6256ul, 0u, 0u);
-
-MtObject* sNetworkExt::MyDTI::newInstance() const {
-    return new (16u) sNetworkExt(static_cast<MtNetCore::InitParam*>(nullptr));
-}
-
-void sNetworkExt::cAchievementListener::onInitComplete(u64 option, MtNetError* err) {
-    if (err != nullptr) {
-        return;
-    }
-    mpParent->mAchievementBootup = true;
-    mpParent->mTrophySize = option;
-}
-
-void sNetworkExt::cAchievementListener::onStartComplete(MtNetError* err) {
-    if (err != nullptr) {
-        return;
-    }
-    mpParent->mAchievementReady = true;
-}
-
-void sNetworkExt::cAchievementListener::onGetInfoComplete(s32 user_index, s32 id, bool is_award, MtNetError* err) {
-    if (err != nullptr) {
-        mpParent->mAchievementIsAward = nNet::STATE_ERROR;
-    } else {
-        if (is_award) {
-            mpParent->mAchievementIsAward = nNet::STATE_SUCCESS;
-        } else {
-            mpParent->mAchievementIsAward = nNet::STATE_END;
-        }
-    }
-}
-
-void sNetworkExt::cAchievementListener::onAwardComplete(s32 user_index, s32 id, MtNetError* err) {
-    mpParent->mAchievementStatus = err == nullptr ? nNet::STATE_SUCCESS : nNet::STATE_ERROR;
-    if (id < 64) {
-        mpParent->mAchievementFlag &= ~(1ul << id);
-    }
+const MtDTI& sNetworkExt::getDTI() const {
+    return sNetworkExt::DTI;
 }
 
 template void nNetwork::Receiver<MtObject>::receive(int, const void*, unsigned int);

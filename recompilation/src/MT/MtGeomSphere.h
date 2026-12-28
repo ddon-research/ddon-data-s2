@@ -30,6 +30,7 @@ class MtRay;
 class MtSphere;
 class MtTriangle;
 class MtVector3;
+class sCollision;
 
 // Declarations
 class MtGeomSphere;
@@ -44,6 +45,7 @@ using u32 = unsigned int;
 
 class MtGeomSphere : public MtGeomConvex
 {
+    friend class sCollision;
 public:
     class MyDTI;
 public:

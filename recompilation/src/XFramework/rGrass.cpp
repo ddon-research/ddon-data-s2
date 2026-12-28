@@ -27,8 +27,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rGrass::getDTI() const {
-    return rGrass::DTI;
+MtObject* rGrass::MyDTI::newInstance() const {
+    return new (16) rGrass;
+}
+
+MtObject* rGrass::cCluster::MyDTI::newInstance() const {
+    return new (16) rGrass::cCluster;
+}
+
+MtObject* rGrass::cChainGrass::MyDTI::newInstance() const {
+    return new (16) rGrass::cChainGrass;
+}
+
+MtObject* rGrass::cSetting::MyDTI::newInstance() const {
+    return new (16) rGrass::cSetting;
 }
 
 rGrass::rGrass() {
@@ -55,6 +67,34 @@ void rGrass::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mClusters", static_cast<MtObject*>(&mClusters), 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mUseComp", &mUseComp, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMaxLength", &mMaxLength, 1u, 0u);
+}
+
+bool rGrass::save(MtStream& out) {
+    out.write(&mHeader, sizeof(HEADER));
+    u32 cluster_num = 0;
+    for (u32 i = 0; i < mClusters.length(); i++) {
+        cluster_num += static_cast<cCluster*>(mClusters.getBuffer()[i])->mVertexCount != 0 ? 1 : 0;
+    }
+    out.write(&mUseComp, sizeof(bool));
+    out.write(&mGrassType, sizeof(u32));
+    out.write(&mVertexCount, sizeof(u32));
+    out.write(&mVertexStride, sizeof(u32));
+    out.write(&mMaxLength, sizeof(f32));
+    u8* pvf = static_cast<u8*>(mpVertexBuffer->map(nDraw::MAP_READ));
+    out.write(pvf, mVertexCount * mVertexStride);
+    mpVertexBuffer->unmap();
+    out.write(&cluster_num, sizeof(u32));
+    for (u32 i = 0; i < mClusters.length(); i++) {
+        if (static_cast<cCluster*>(mClusters.getBuffer()[i])->mVertexCount != 0) {
+            static_cast<cCluster*>(mClusters.getBuffer()[i])->save(out);
+        }
+    }
+    u32 max_setting = MAX_SETTING;
+    out.write(&max_setting, sizeof(u32));
+    for (u32 i = 0; i < MAX_SETTING; i++) {
+        mSettingList[i].save(out);
+    }
+    return true;
 }
 
 bool rGrass::load(MtStream& stream) {
@@ -111,30 +151,57 @@ bool rGrass::load(MtStream& stream) {
     return ret;
 }
 
-bool rGrass::save(MtStream& out) {
-    out.write(&mHeader, sizeof(HEADER));
-    u32 cluster_num = 0;
-    for (u32 i = 0; i < mClusters.length(); i++) {
-        cluster_num += static_cast<cCluster*>(mClusters.getBuffer()[i])->mVertexCount != 0 ? 1 : 0;
-    }
-    out.write(&mUseComp, sizeof(bool));
-    out.write(&mGrassType, sizeof(u32));
-    out.write(&mVertexCount, sizeof(u32));
-    out.write(&mVertexStride, sizeof(u32));
-    out.write(&mMaxLength, sizeof(f32));
-    u8* pvf = static_cast<u8*>(mpVertexBuffer->map(nDraw::MAP_READ));
-    out.write(pvf, mVertexCount * mVertexStride);
-    mpVertexBuffer->unmap();
-    out.write(&cluster_num, sizeof(u32));
-    for (u32 i = 0; i < mClusters.length(); i++) {
-        if (static_cast<cCluster*>(mClusters.getBuffer()[i])->mVertexCount != 0) {
-            static_cast<cCluster*>(mClusters.getBuffer()[i])->save(out);
+bool rGrass::cSetting::load(MtDataReader& in) {
+    in.read(&mCurveBeginValue, sizeof(f32));
+    in.read(&mCurveEndValue, sizeof(f32));
+    in.read(&mRatio, sizeof(f32));
+    in.read(mChain.chain, sizeof(mChain.chain));
+    in.read(mChain.normal, sizeof(mChain.normal));
+    in.read(mChain.tangent, sizeof(mChain.tangent));
+    in.read(&mScale, sizeof(f32));
+    in.read(&mAspect, sizeof(f32));
+    in.read(&mBegin, sizeof(f32));
+    in.read(&mWidth, sizeof(f32));
+    in.read(&mGlobalWindParam, sizeof(MtVector4));
+    in.read(&mColorOffset, sizeof(MtVector4));
+    in.read(&mColorScale, sizeof(MtVector4));
+    in.read(&mSpecularPower, sizeof(f32));
+    u32 path_length;
+    in.read(&path_length, sizeof(u32));
+    if (path_length != 0) {
+        MT_CHAR path[1024];
+        u32 dti_id;
+        in.read(&dti_id, sizeof(u32));
+        in.read(path, path_length);
+        rTexture* pTexture = static_cast<rTexture*>(sResource::getInstance()->create(*MtDTI::from(dti_id), path, sResource::MODE_BLOCKING));
+        setAlbedoTexture(pTexture);
+        if (pTexture != nullptr) {
+            pTexture->release();
         }
     }
-    u32 max_setting = MAX_SETTING;
-    out.write(&max_setting, sizeof(u32));
-    for (u32 i = 0; i < MAX_SETTING; i++) {
-        mSettingList[i].save(out);
+    in.read(&path_length, sizeof(u32));
+    if (path_length != 0) {
+        MT_CHAR path[1024];
+        u32 dti_id;
+        in.read(&dti_id, sizeof(u32));
+        in.read(path, path_length);
+        rTexture* pTexture = static_cast<rTexture*>(sResource::getInstance()->create(*MtDTI::from(dti_id), path, sResource::MODE_BLOCKING));
+        setMaskTexture(pTexture);
+        if (pTexture != nullptr) {
+            pTexture->release();
+        }
+    }
+    in.read(&path_length, sizeof(u32));
+    if (path_length != 0) {
+        MT_CHAR path[1024];
+        u32 dti_id;
+        in.read(&dti_id, sizeof(u32));
+        in.read(path, path_length);
+        rTexture* pTexture = static_cast<rTexture*>(sResource::getInstance()->create(*MtDTI::from(dti_id), path, sResource::MODE_BLOCKING));
+        setNormalTexture(pTexture);
+        if (pTexture != nullptr) {
+            pTexture->release();
+        }
     }
     return true;
 }
@@ -155,22 +222,6 @@ void rGrass::clear() {
         mpVertexBuffer->release();
         mpVertexBuffer = nullptr;
     }
-}
-
-MT_CTSTR rGrass::getExt() const {
-    return "grs";
-}
-
-MtArray* rGrass::getParams() {
-    return &mParams;
-}
-
-MtObject* rGrass::MyDTI::newInstance() const {
-    return new (16) rGrass;
-}
-
-const MtDTI& rGrass::cCluster::getDTI() const {
-    return rGrass::cCluster::DTI;
 }
 
 rGrass::cCluster::~cCluster() {
@@ -216,12 +267,14 @@ void rGrass::cCluster::draw(cDraw* pdraw, u32 index, const u32 max_index, const 
     }
 }
 
-MtObject* rGrass::cCluster::MyDTI::newInstance() const {
-    return new (16) rGrass::cCluster;
+void rGrass::cChainGrass::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mDirection", &mDirection, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPower", &mPower, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTheta", &mTheta, 0u, 0u);
 }
 
-const MtDTI& rGrass::cSetting::getDTI() const {
-    return rGrass::cSetting::DTI;
+MtUI* rGrass::cChainGrass::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 rGrass::cSetting::cSetting() {
@@ -304,63 +357,73 @@ void rGrass::cSetting::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFrequency", &mGlobalWindParam.y, 0u, 0u);
 }
 
-MtUI* rGrass::cSetting::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+static auto ddon_emit_0x01b91a90 __attribute__((used)) = &rGrass::cSetting::getAlbedoTexture;
+
+void rGrass::cSetting::setAlbedoTexture(rTexture* ptex) {
+    if (mpAlbedoMap != nullptr) {
+        mpAlbedoMap->release();
+        mpAlbedoMap = nullptr;
+    }
+    if (ptex != nullptr) {
+        if ((ptex->mAttr & 8u) != 0) {
+            mpAlbedoMap = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, &ptex->mPath[0], 1u));
+        } else {
+            mpAlbedoMap = ptex;
+            ptex->addRef();
+        }
+    } else {
+        mpAlbedoMap = nullptr;
+    }
 }
 
-bool rGrass::cSetting::load(MtDataReader& in) {
-    in.read(&mCurveBeginValue, sizeof(f32));
-    in.read(&mCurveEndValue, sizeof(f32));
-    in.read(&mRatio, sizeof(f32));
-    in.read(mChain.chain, sizeof(mChain.chain));
-    in.read(mChain.normal, sizeof(mChain.normal));
-    in.read(mChain.tangent, sizeof(mChain.tangent));
-    in.read(&mScale, sizeof(f32));
-    in.read(&mAspect, sizeof(f32));
-    in.read(&mBegin, sizeof(f32));
-    in.read(&mWidth, sizeof(f32));
-    in.read(&mGlobalWindParam, sizeof(MtVector4));
-    in.read(&mColorOffset, sizeof(MtVector4));
-    in.read(&mColorScale, sizeof(MtVector4));
-    in.read(&mSpecularPower, sizeof(f32));
-    u32 path_length;
-    in.read(&path_length, sizeof(u32));
-    if (path_length != 0) {
-        MT_CHAR path[1024];
-        u32 dti_id;
-        in.read(&dti_id, sizeof(u32));
-        in.read(path, path_length);
-        rTexture* pTexture = static_cast<rTexture*>(sResource::getInstance()->create(*MtDTI::from(dti_id), path, sResource::MODE_BLOCKING));
-        setAlbedoTexture(pTexture);
-        if (pTexture != nullptr) {
-            pTexture->release();
-        }
+static auto ddon_emit_0x01b91aa0 __attribute__((used)) = &rGrass::cSetting::getMaskTexture;
+
+void rGrass::cSetting::setMaskTexture(rTexture* ptex) {
+    if (mpMaskMap != nullptr) {
+        mpMaskMap->release();
+        mpMaskMap = nullptr;
     }
-    in.read(&path_length, sizeof(u32));
-    if (path_length != 0) {
-        MT_CHAR path[1024];
-        u32 dti_id;
-        in.read(&dti_id, sizeof(u32));
-        in.read(path, path_length);
-        rTexture* pTexture = static_cast<rTexture*>(sResource::getInstance()->create(*MtDTI::from(dti_id), path, sResource::MODE_BLOCKING));
-        setMaskTexture(pTexture);
-        if (pTexture != nullptr) {
-            pTexture->release();
+    if (ptex != nullptr) {
+        if ((ptex->mAttr & 8u) != 0) {
+            mpMaskMap = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, &ptex->mPath[0], 1u));
+        } else {
+            mpMaskMap = ptex;
+            ptex->addRef();
         }
+    } else {
+        mpMaskMap = nullptr;
     }
-    in.read(&path_length, sizeof(u32));
-    if (path_length != 0) {
-        MT_CHAR path[1024];
-        u32 dti_id;
-        in.read(&dti_id, sizeof(u32));
-        in.read(path, path_length);
-        rTexture* pTexture = static_cast<rTexture*>(sResource::getInstance()->create(*MtDTI::from(dti_id), path, sResource::MODE_BLOCKING));
-        setNormalTexture(pTexture);
-        if (pTexture != nullptr) {
-            pTexture->release();
+}
+
+static auto ddon_emit_0x01b91ab0 __attribute__((used)) = &rGrass::cSetting::getNormalTexture;
+
+void rGrass::cSetting::setNormalTexture(rTexture* ptex) {
+    if (mpNormalMap != nullptr) {
+        mpNormalMap->release();
+        mpNormalMap = nullptr;
+    }
+    if (ptex != nullptr) {
+        if ((ptex->mAttr & 8u) != 0) {
+            mpNormalMap = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, &ptex->mPath[0], 1u));
+        } else {
+            mpNormalMap = ptex;
+            ptex->addRef();
         }
+    } else {
+        mpNormalMap = nullptr;
     }
-    return true;
+}
+
+static auto ddon_emit_0x01b91ac0 __attribute__((used)) = &rGrass::cSetting::getScale;
+
+static auto ddon_emit_0x01b91ad0 __attribute__((used)) = &rGrass::cSetting::setScale;
+
+static auto ddon_emit_0x01b91ae0 __attribute__((used)) = &rGrass::cSetting::getAspect;
+
+static auto ddon_emit_0x01b91af0 __attribute__((used)) = &rGrass::cSetting::setAspect;
+
+MtUI* rGrass::cSetting::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 bool rGrass::cSetting::load(MtStream& in) {
@@ -544,91 +607,28 @@ void rGrass::cSetting::update() {
     mColorScale.z = c2f.b - c1f.b;
 }
 
-static auto ddon_emit_0x01b91a90 __attribute__((used)) = &rGrass::cSetting::getAlbedoTexture;
-
-void rGrass::cSetting::setAlbedoTexture(rTexture* ptex) {
-    if (mpAlbedoMap != nullptr) {
-        mpAlbedoMap->release();
-        mpAlbedoMap = nullptr;
-    }
-    if (ptex != nullptr) {
-        if ((ptex->mAttr & 8u) != 0) {
-            mpAlbedoMap = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, &ptex->mPath[0], 1u));
-        } else {
-            mpAlbedoMap = ptex;
-            ptex->addRef();
-        }
-    } else {
-        mpAlbedoMap = nullptr;
-    }
+const MtDTI& rGrass::cSetting::getDTI() const {
+    return rGrass::cSetting::DTI;
 }
 
-static auto ddon_emit_0x01b91aa0 __attribute__((used)) = &rGrass::cSetting::getMaskTexture;
-
-void rGrass::cSetting::setMaskTexture(rTexture* ptex) {
-    if (mpMaskMap != nullptr) {
-        mpMaskMap->release();
-        mpMaskMap = nullptr;
-    }
-    if (ptex != nullptr) {
-        if ((ptex->mAttr & 8u) != 0) {
-            mpMaskMap = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, &ptex->mPath[0], 1u));
-        } else {
-            mpMaskMap = ptex;
-            ptex->addRef();
-        }
-    } else {
-        mpMaskMap = nullptr;
-    }
+const MtDTI& rGrass::getDTI() const {
+    return rGrass::DTI;
 }
 
-static auto ddon_emit_0x01b91ab0 __attribute__((used)) = &rGrass::cSetting::getNormalTexture;
-
-void rGrass::cSetting::setNormalTexture(rTexture* ptex) {
-    if (mpNormalMap != nullptr) {
-        mpNormalMap->release();
-        mpNormalMap = nullptr;
-    }
-    if (ptex != nullptr) {
-        if ((ptex->mAttr & 8u) != 0) {
-            mpNormalMap = static_cast<rTexture*>((sResource::mpInstance)->create(rTexture::DTI, &ptex->mPath[0], 1u));
-        } else {
-            mpNormalMap = ptex;
-            ptex->addRef();
-        }
-    } else {
-        mpNormalMap = nullptr;
-    }
+MT_CTSTR rGrass::getExt() const {
+    return "grs";
 }
 
-static auto ddon_emit_0x01b91ad0 __attribute__((used)) = &rGrass::cSetting::setScale;
+MtArray* rGrass::getParams() {
+    return &mParams;
+}
 
-static auto ddon_emit_0x01b91ac0 __attribute__((used)) = &rGrass::cSetting::getScale;
-
-static auto ddon_emit_0x01b91af0 __attribute__((used)) = &rGrass::cSetting::setAspect;
-
-static auto ddon_emit_0x01b91ae0 __attribute__((used)) = &rGrass::cSetting::getAspect;
-
-MtObject* rGrass::cSetting::MyDTI::newInstance() const {
-    return new (16) rGrass::cSetting;
+const MtDTI& rGrass::cCluster::getDTI() const {
+    return rGrass::cCluster::DTI;
 }
 
 const MtDTI& rGrass::cChainGrass::getDTI() const {
     return rGrass::cChainGrass::DTI;
-}
-
-void rGrass::cChainGrass::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mDirection", &mDirection, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPower", &mPower, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTheta", &mTheta, 0u, 0u);
-}
-
-MtUI* rGrass::cChainGrass::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* rGrass::cChainGrass::MyDTI::newInstance() const {
-    return new (16) rGrass::cChainGrass;
 }
 
 inline rGrass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

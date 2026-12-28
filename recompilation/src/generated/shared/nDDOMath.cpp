@@ -7,6 +7,18 @@
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtRandom.h"
 #include "../../XFramework/uCoord.h"
+
+static bool calcOuterProduct(MtVector4& out, const MtVector3& dir, const MtVector3& dir2, const MtVector3& up, const MtVector3& up2) {
+    MtVector3 vec = dir.outerProduct(up);
+    if (vec.lengthSq() < 1.1920929e-07f) {
+        vec = dir2.outerProduct(up2);
+        if (vec.lengthSq() < 1.1920929e-07f) {
+            return false;
+        }
+    }
+    out = MtVector4(vec.normalize(), 0.0f);
+    return true;
+}
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -16,16 +28,6 @@ bool nDDOMath::checkFloat(f32 value) {
         return false;
     }
     return !isnan(value);
-}
-
-f32 nDDOMath::getLength(const MtVector3& v0, const MtVector3& v1) {
-    MtVector3 vec = v1 - v0;
-    return vec.length();
-}
-
-f32 nDDOMath::getLengthXZ(const MtVector3& v0, const MtVector3& v1) {
-    MtVector3 vec(v1.x - v0.x, 0.0f, v1.z - v0.z);
-    return vec.length();
 }
 
 f32 nDDOMath::clampRadian(f32 rad) {
@@ -42,6 +44,16 @@ f32 nDDOMath::clampRadian(f32 rad) {
             return 6.2831855f + (rad - (6.2831855f * static_cast<float>(static_cast<int>(rad / 6.2831855f))));
         }
     }
+}
+
+f32 nDDOMath::getLength(const MtVector3& v0, const MtVector3& v1) {
+    MtVector3 vec = v1 - v0;
+    return vec.length();
+}
+
+f32 nDDOMath::getLengthXZ(const MtVector3& v0, const MtVector3& v1) {
+    MtVector3 vec(v1.x - v0.x, 0.0f, v1.z - v0.z);
+    return vec.length();
 }
 
 f32 nDDOMath::getTargetRadianY(const MtVector3& v0, const MtVector3& v1) {
@@ -73,9 +85,13 @@ f32 nDDOMath::getRadianDifference(f32 rad1, f32 rad2) {
     return dist;
 }
 
-__attribute__((weak)) MtVector3 nDDOMath::calcVelocityXZ(f32 speed, f32 rotY) {
-    DDON_STUB("nDDOMath::calcVelocityXZ")
-    __builtin_unreachable();
+MtVector3 nDDOMath::calcVelocityXZ(f32 speed, f32 rotY) {
+    MtVector3 v0(MtVector3::Zero);
+    MtMatrix mtrx;
+    v0.z = speed;
+    mtrx.m[3] = MtVector4(v0, 1.0f);
+    mtrx.mulRotateY(rotY);
+    return MtVector3(mtrx.m[3]);
 }
 
 f32 nDDOMath::calcAngLimit(f32 ang) {
@@ -275,9 +291,18 @@ f32 nDDOMath::calcAngle(const MtVector3& v0, const MtVector3& v1) {
     return acosf(cos);
 }
 
-__attribute__((weak)) f32 nDDOMath::calcAngleSign(const MtVector3& v0, const MtVector3& v1, const MtVector3& Axis) {
-    DDON_STUB("nDDOMath::calcAngleSign")
-    return {};
+f32 nDDOMath::calcAngleSign(const MtVector3& v0, const MtVector3& v1, const MtVector3& Axis) {
+    f32 angle = calcAngle(v0, v1);
+    MtVector3 out = v0.outerProduct(v1);
+    s32 sign = out.innerProduct(Axis) > 0.0f ? 1 : -1;
+    return angle * sign;
+}
+
+bool nDDOMath::isFront(const MtVector3& Pos0, const MtVector3& Pos1, f32 myAngY, f32 rangeAngY) {
+    MtMatrix Mat;
+    Mat.setRotateY(myAngY);
+    bool res = isFront(Pos0, Pos1, Mat, rangeAngY);
+    return res;
 }
 
 bool nDDOMath::isFront(const MtVector3& Pos0, const MtVector3& Pos1, const MtMatrix& MyWorldMatrix, f32 rangeAngY) {
@@ -291,13 +316,6 @@ bool nDDOMath::isFront(const MtVector3& Pos0, const MtVector3& Pos1, const MtMat
         }
     }
     return false;
-}
-
-bool nDDOMath::isFront(const MtVector3& Pos0, const MtVector3& Pos1, f32 myAngY, f32 rangeAngY) {
-    MtMatrix Mat;
-    Mat.setRotateY(myAngY);
-    bool res = isFront(Pos0, Pos1, Mat, rangeAngY);
-    return res;
 }
 
 bool nDDOMath::isRange(const MtVector3& Pos0, const MtVector3& Pos1, f32 myAngY, f32 rangeAngY0, f32 rangeAngY1) {
@@ -354,6 +372,10 @@ bool nDDOMath::isInSideXZ(const MtVector3& Pos0, const MtVector3& Pos1, f32 rang
         }
     }
     return (range * range) >= (((Pos1.x - Pos0.x) * (Pos1.x - Pos0.x)) + ((Pos1.z - Pos0.z) * (Pos1.z - Pos0.z)));
+}
+
+f32 nDDOMath::lerp(f32 a, f32 b, f32 rate) {
+    return (a * (1.0f - rate)) + (b * rate);
 }
 
 const MtQuaternion nDDOMath::lerpConstant(const MtQuaternion& q0, const MtQuaternion& q1, f32 rad) {
@@ -422,6 +444,19 @@ const MtVector3 nDDOMath::lerpConstant(const MtVector3& v0, const MtVector3& v1,
     return ret;
 }
 
+f32 nDDOMath::lerpAngleConstant(f32 CurrentAngle, f32 TargetAngle, f32 max) {
+    f32 ang = TargetAngle;
+    f32 dist;
+    dist = getDifference(TargetAngle, CurrentAngle);
+    if (!(fabsf(dist) < max)) {
+        if (dist < 0.0f) {
+            max = -max;
+        }
+        ang = clampRadian(CurrentAngle + max);
+    }
+    return ang;
+}
+
 f32 nDDOMath::getDifference(f32 ang1, f32 ang2) {
     f32 dist;
     if (ang1 * ang2 < 0.0f) {
@@ -446,17 +481,8 @@ f32 nDDOMath::getDifference(f32 ang1, f32 ang2) {
     return dist;
 }
 
-__attribute__((weak)) f32 nDDOMath::lerpAngleConstant(f32 CurrentAngle, f32 TargetAngle, f32 max) {
-    DDON_STUB("nDDOMath::lerpAngleConstant")
-    return {};
-}
-
 u32 nDDOMath::lerp(u32 a, u32 b, f32 rate) {
     return static_cast<unsigned int>(static_cast<long>(((1.0 - static_cast<double>(rate)) * static_cast<double>(a)) + (static_cast<double>(b) * static_cast<double>(rate))));
-}
-
-f32 nDDOMath::lerp(f32 a, f32 b, f32 rate) {
-    return (a * (1.0f - rate)) + (b * rate);
 }
 
 MtVector3 nDDOMath::lerp(MtVector3& v0, MtVector3& v2, f32 rate) {
@@ -466,6 +492,14 @@ MtVector3 nDDOMath::lerp(MtVector3& v0, MtVector3& v2, f32 rate) {
     ReturnVal.y = (v0.y * (1.0f - rate)) + (v2.y * rate);
     ReturnVal.z = (v0.z * (1.0f - rate)) + (v2.z * rate);
     return ReturnVal;
+}
+
+const MtQuaternion nDDOMath::calcQuaternionFromRotationXYZ(f32 rotx, f32 roty, f32 rotz) {
+    const MtQuaternion qx = calcQuaternionFromRotationX(rotx);
+    const MtQuaternion qy = calcQuaternionFromRotationY(roty);
+    const MtQuaternion qz = calcQuaternionFromRotationZ(rotz);
+    const MtQuaternion q = qz * (qy * qx);
+    return q;
 }
 
 const MtQuaternion nDDOMath::calcQuaternionFromRotationX(f32 AngleX) {
@@ -495,14 +529,6 @@ const MtQuaternion nDDOMath::calcQuaternionFromRotationZ(f32 AngleZ) {
     return q;
 }
 
-const MtQuaternion nDDOMath::calcQuaternionFromRotationXYZ(f32 rotx, f32 roty, f32 rotz) {
-    const MtQuaternion qx = calcQuaternionFromRotationX(rotx);
-    const MtQuaternion qy = calcQuaternionFromRotationY(roty);
-    const MtQuaternion qz = calcQuaternionFromRotationZ(rotz);
-    const MtQuaternion q = qz * (qy * qx);
-    return q;
-}
-
 f32 nDDOMath::accelerate(f32 speed, f32 acc) {
     return !(0.0f > (speed + acc)) ? (speed + acc) : 0.0f;
 }
@@ -527,34 +553,64 @@ f32 nDDOMath::random(f32 min, f32 max) {
     return min + ((max - min) * (2.3283064e-10f * static_cast<float>(MtRandom::instance.nrand())));
 }
 
-__attribute__((weak)) bool nDDOMath::calcRotateVectorXY(MtMatrix& mat, const MtVector3& DirX, const MtVector3& UpY, const MtVector3& UpY2, const MtVector3& Pos) {
-    DDON_STUB("nDDOMath::calcRotateVectorXY")
-    return {};
+bool nDDOMath::calcRotateVectorXY(MtMatrix& mat, const MtVector3& DirX, const MtVector3& UpY, const MtVector3& UpY2, const MtVector3& Pos) {
+    if (!calcOuterProduct(mat.m[2], DirX, DirX, UpY, UpY2)) {
+        return false;
+    }
+    mat.m[1] = MtVector4(mat.m[2].outerProduct(DirX).normalize(), 0.0f);
+    mat.m[0] = MtVector4(DirX.normalize(), 0.0f);
+    mat.m[3] = MtVector4(Pos, 1.0f);
+    return true;
 }
 
-__attribute__((weak)) bool nDDOMath::calcRotateVectorXZ(MtMatrix& mat, const MtVector3& DirX, const MtVector3& UpZ, const MtVector3& UpZ2, const MtVector3& Pos) {
-    DDON_STUB("nDDOMath::calcRotateVectorXZ")
-    return {};
+bool nDDOMath::calcRotateVectorXZ(MtMatrix& mat, const MtVector3& DirX, const MtVector3& UpZ, const MtVector3& UpZ2, const MtVector3& Pos) {
+    if (!calcOuterProduct(mat.m[1], UpZ, UpZ2, DirX, DirX)) {
+        return false;
+    }
+    mat.m[2] = MtVector4(DirX.outerProduct(mat.m[1]).normalize(), 0.0f);
+    mat.m[0] = MtVector4(DirX.normalize(), 0.0f);
+    mat.m[3] = MtVector4(Pos, 1.0f);
+    return true;
 }
 
-__attribute__((weak)) bool nDDOMath::calcRotateVectorYX(MtMatrix& mat, const MtVector3& DirY, const MtVector3& UpX, const MtVector3& UpX2, const MtVector3& Pos) {
-    DDON_STUB("nDDOMath::calcRotateVectorYX")
-    return {};
+bool nDDOMath::calcRotateVectorYX(MtMatrix& mat, const MtVector3& DirY, const MtVector3& UpX, const MtVector3& UpX2, const MtVector3& Pos) {
+    if (!calcOuterProduct(mat.m[2], UpX, UpX2, DirY, DirY)) {
+        return false;
+    }
+    mat.m[0] = MtVector4(DirY.outerProduct(mat.m[2]).normalize(), 0.0f);
+    mat.m[1] = MtVector4(DirY.normalize(), 0.0f);
+    mat.m[3] = MtVector4(Pos, 1.0f);
+    return true;
 }
 
-__attribute__((weak)) bool nDDOMath::calcRotateVectorYZ(MtMatrix& mat, const MtVector3& DirY, const MtVector3& UpZ, const MtVector3& UpZ2, const MtVector3& Pos) {
-    DDON_STUB("nDDOMath::calcRotateVectorYZ")
-    return {};
+bool nDDOMath::calcRotateVectorYZ(MtMatrix& mat, const MtVector3& DirY, const MtVector3& UpZ, const MtVector3& UpZ2, const MtVector3& Pos) {
+    if (!calcOuterProduct(mat.m[0], DirY, DirY, UpZ, UpZ2)) {
+        return false;
+    }
+    mat.m[2] = MtVector4(mat.m[0].outerProduct(DirY).normalize(), 0.0f);
+    mat.m[1] = MtVector4(DirY.normalize(), 0.0f);
+    mat.m[3] = MtVector4(Pos, 1.0f);
+    return true;
 }
 
-__attribute__((weak)) bool nDDOMath::calcRotateVectorZX(MtMatrix& mat, const MtVector3& DirZ, const MtVector3& UpX, const MtVector3& UpX2, const MtVector3& Pos) {
-    DDON_STUB("nDDOMath::calcRotateVectorZX")
-    return {};
+bool nDDOMath::calcRotateVectorZX(MtMatrix& mat, const MtVector3& DirZ, const MtVector3& UpX, const MtVector3& UpX2, const MtVector3& Pos) {
+    if (!calcOuterProduct(mat.m[1], DirZ, DirZ, UpX, UpX2)) {
+        return false;
+    }
+    mat.m[0] = MtVector4(mat.m[1].outerProduct(DirZ).normalize(), 0.0f);
+    mat.m[2] = MtVector4(DirZ.normalize(), 0.0f);
+    mat.m[3] = MtVector4(Pos, 1.0f);
+    return true;
 }
 
-__attribute__((weak)) bool nDDOMath::calcRotateVectorZY(MtMatrix& mat, const MtVector3& DirZ, const MtVector3& UpY, const MtVector3& UpY2, const MtVector3& Pos) {
-    DDON_STUB("nDDOMath::calcRotateVectorZY")
-    return {};
+bool nDDOMath::calcRotateVectorZY(MtMatrix& mat, const MtVector3& DirZ, const MtVector3& UpY, const MtVector3& UpY2, const MtVector3& Pos) {
+    if (!calcOuterProduct(mat.m[0], UpY, UpY2, DirZ, DirZ)) {
+        return false;
+    }
+    mat.m[1] = MtVector4(DirZ.outerProduct(mat.m[0]).normalize(), 0.0f);
+    mat.m[2] = MtVector4(DirZ.normalize(), 0.0f);
+    mat.m[3] = MtVector4(Pos, 1.0f);
+    return true;
 }
 
 bool nDDOMath::calcRotateVectorYZ(MtQuaternion& q, const MtVector3& DirY, const MtVector3& UpZ) {
@@ -687,37 +743,55 @@ f32 nDDOMath::dd_acos(f32 cs) {
 }
 
 void nDDOMath::closest(const MtVector3& pos, const MtSphere& sphere, MtVector3& ResultHitPos, MtVector3& ResultHitNormal) {
-    const f32 t0 = sphere.pos.x;
-    const f32 t1 = sphere.pos.y;
-    const f32 t2 = sphere.pos.z;
-    const f32 t3 = pos.x;
-    const f32 t4 = pos.y;
-    const f32 t5 = pos.z;
-    if (__builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2))) > 0.0f) {
-        const f32 t6 = sphere.r;
-        ResultHitPos.x = t0 + ((t3 - t0) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2))))));
-        ResultHitPos.y = t1 + ((t4 - t1) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2))))));
-        ResultHitPos.z = t2 + ((t5 - t2) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2))))));
-        ResultHitPos.pad_ = 0.0f;
-        ResultHitNormal.x = ((t3 - t0) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * (1.0f / __builtin_sqrtf(((((t3 - t0) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * ((t3 - t0) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2))))))) + (((t4 - t1) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * ((t4 - t1) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))))) + (((t5 - t2) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * ((t5 - t2) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))))));
-        ResultHitNormal.y = ((t4 - t1) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * (1.0f / __builtin_sqrtf(((((t3 - t0) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * ((t3 - t0) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2))))))) + (((t4 - t1) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * ((t4 - t1) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))))) + (((t5 - t2) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * ((t5 - t2) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))))));
-        ResultHitNormal.z = ((t5 - t2) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * (1.0f / __builtin_sqrtf(((((t3 - t0) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * ((t3 - t0) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2))))))) + (((t4 - t1) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * ((t4 - t1) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))))) + (((t5 - t2) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))) * ((t5 - t2) * (t6 * (1.0f / __builtin_sqrtf((((t3 - t0) * (t3 - t0)) + ((t4 - t1) * (t4 - t1))) + ((t5 - t2) * (t5 - t2)))))))));
-        ResultHitNormal.pad_ = 0.0f;
+    MtVector3 dir = pos - sphere.pos;
+    const f32 dist = dir.length();
+    if (dist > 0.0f) {
+        dir.setLength(sphere.r);
+        ResultHitPos = MtVector3(sphere.pos) + dir;
+        ResultHitNormal = dir.normalizeFast();
     } else {
-        ResultHitPos.x = t3;
-        ResultHitPos.y = t4;
-        ResultHitPos.z = t5;
-        ResultHitPos.pad_ = 0.0f;
-        ResultHitNormal.x = MtVector3::AxisY.x;
-        ResultHitNormal.y = MtVector3::AxisY.y;
-        ResultHitNormal.z = MtVector3::AxisY.z;
-        ResultHitNormal.pad_ = 0.0f;
+        ResultHitPos = pos;
+        ResultHitNormal = MtVector3::AxisY;
     }
 }
 
-__attribute__((weak)) void nDDOMath::closest(const MtVector3& pos, const MtCapsule& capsule, MtVector3& ResultHitPos, MtVector3& ResultHitNormal) {
-    DDON_STUB("nDDOMath::closest")
-    /* stub */
+void nDDOMath::closest(const MtVector3& pos, const MtCapsule& capsule, MtVector3& ResultHitPos, MtVector3& ResultHitNormal) {
+    bool change_sphere = false;
+    MtSphere sphere;
+    MtVector3 normal = capsule.p1 - capsule.p0;
+    const f32 len = normal.length();
+    if (len < 1.1920929e-07f) {
+        sphere.pos = capsule.p0;
+        sphere.r = capsule.r;
+        change_sphere = true;
+    } else {
+        normal = normal.normalizeFast();
+        const MtVector3 r = pos - capsule.p0;
+        const f32 ip = normal.innerProduct(r);
+        if (ip < 0.0f) {
+            sphere.pos = capsule.p0;
+            sphere.r = capsule.r;
+            change_sphere = true;
+        } else if (ip > len) {
+            sphere.pos = capsule.p1;
+            sphere.r = capsule.r;
+            change_sphere = true;
+        } else {
+            const MtVector3 p = capsule.p0 + normal * ip;
+            MtVector3 n = pos - p;
+            if (n.lengthSq() > 1.1920929e-07f) {
+                n.setLength(capsule.r);
+                ResultHitPos = p + n;
+                ResultHitNormal = n.normalizeFast();
+            } else {
+                ResultHitPos = p;
+                ResultHitNormal = MtVector3::AxisY;
+            }
+        }
+    }
+    if (change_sphere) {
+        closest(pos, sphere, ResultHitPos, ResultHitNormal);
+    }
 }
 
 MtVector2 nDDOMath::calcRotateVec2(const MtVector2& v2Dir, f32 fRot) {

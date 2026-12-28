@@ -10,8 +10,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataGameServerListInfo::getDTI() const {
-    return CDataGameServerListInfo::DTI;
+MtObject* CDataGameServerListInfo::MyDTI::newInstance() const {
+    return new (16u) CDataGameServerListInfo;
 }
 
 void* CDataGameServerListInfo::operator new(size_t sz, u32 align) {
@@ -22,24 +22,8 @@ void CDataGameServerListInfo::operator delete(void* p_addr) {
     CDataGameServerListInfo::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataGameServerListInfo::MyDTI::newInstance() const {
-    return new (16u) CDataGameServerListInfo;
-}
-
-const MtDTI& CDataGameTime::getDTI() const {
-    return CDataGameTime::DTI;
-}
-
-void CDataGameTime::operator delete(void* p_addr) {
-    CDataGameTime::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataGameTime::MyDTI::newInstance() const {
-    return new (16u) CDataGameTime;
-}
-
-const MtDTI& CDataURLInfo::getDTI() const {
-    return CDataURLInfo::DTI;
+MtObject* CDataURLInfo::MyDTI::newInstance() const {
+    return new (16u) CDataURLInfo;
 }
 
 void* CDataURLInfo::operator new(size_t sz, u32 align) {
@@ -50,12 +34,24 @@ void CDataURLInfo::operator delete(void* p_addr) {
     CDataURLInfo::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataURLInfo::MyDTI::newInstance() const {
-    return new (16u) CDataURLInfo;
+MtObject* CDataWorldInfo::MyDTI::newInstance() const {
+    return new (16u) CDataWorldInfo;
 }
 
-const MtDTI& CDataWeatherForecast::getDTI() const {
-    return CDataWeatherForecast::DTI;
+void CDataWorldInfo::operator delete(void* p_addr) {
+    CDataWorldInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataGameTime::MyDTI::newInstance() const {
+    return new (16u) CDataGameTime;
+}
+
+void CDataGameTime::operator delete(void* p_addr) {
+    CDataGameTime::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataWeatherForecast::MyDTI::newInstance() const {
+    return new (16u) CDataWeatherForecast;
 }
 
 void* CDataWeatherForecast::operator new(size_t sz, u32 align) {
@@ -66,20 +62,24 @@ void CDataWeatherForecast::operator delete(void* p_addr) {
     CDataWeatherForecast::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataWeatherForecast::MyDTI::newInstance() const {
-    return new (16u) CDataWeatherForecast;
-}
-
 const MtDTI& CDataWorldInfo::getDTI() const {
     return CDataWorldInfo::DTI;
 }
 
-void CDataWorldInfo::operator delete(void* p_addr) {
-    CDataWorldInfo::getAllocator()->memFree(p_addr);
+const MtDTI& CDataGameServerListInfo::getDTI() const {
+    return CDataGameServerListInfo::DTI;
 }
 
-MtObject* CDataWorldInfo::MyDTI::newInstance() const {
-    return new (16u) CDataWorldInfo;
+const MtDTI& CDataWeatherForecast::getDTI() const {
+    return CDataWeatherForecast::DTI;
+}
+
+const MtDTI& CDataGameTime::getDTI() const {
+    return CDataGameTime::DTI;
+}
+
+const MtDTI& CDataURLInfo::getDTI() const {
+    return CDataURLInfo::DTI;
 }
 
 inline CDataGameServerListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

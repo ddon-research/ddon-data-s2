@@ -33,15 +33,161 @@
 #define DDON_STUB(name)
 #endif
 
-void uScrollCollisionGeometry::usage() {
+MtObject* uScrollCollisionGeometry::cGeometryInfo::MyDTI::newInstance() const {
+    return new (16u) uScrollCollisionGeometry::cGeometryInfo(nullptr, 0);
 }
 
-const MtDTI& uScrollCollisionGeometry::getDTI() const {
-    return uScrollCollisionGeometry::DTI;
+uScrollCollisionGeometry::cGeometryInfo::~cGeometryInfo() {
+    if (mpGeomConvex == nullptr) {
+        return;
+    }
+    delete mpGeomConvex;
+    mpGeomConvex = nullptr;
+}
+
+void uScrollCollisionGeometry::cGeometryInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mpOwner", reinterpret_cast<MtObject* *>(&mpOwner), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mElementIndex", &mElementIndex, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Type", reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::getGeomConvexType), reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::setGeomConvexType), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "Active", reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::isActive), reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::setActive), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "Geometry", reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::getGeomConvex), reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::setGeomConvex), 132u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "Attribute", &mGeomMaterialInfo.attribute, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "UserAttr0", &mGeomMaterialInfo.attr[0], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "UserAttr1", &mGeomMaterialInfo.attr[1], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "UserAttr2", &mGeomMaterialInfo.attr[2], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "UserAttr3", &mGeomMaterialInfo.attr[3], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Attribute(List)", &mGeomMaterialInfo.attribute, 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "UserAttr0(List)", &mGeomMaterialInfo.attr[0], 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "UserAttr1(List)", &mGeomMaterialInfo.attr[1], 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "UserAttr2(List)", &mGeomMaterialInfo.attr[2], 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "UserAttr3(List)", &mGeomMaterialInfo.attr[3], 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpOwner", reinterpret_cast<MtObject* *>(&mpOwner), 0u, 0u);
+}
+
+u32 uScrollCollisionGeometry::cGeometryInfo::getGeomConvexType() const {
+    return mpGeomConvex->mType;
+}
+
+void uScrollCollisionGeometry::cGeometryInfo::setGeomConvexType(u32 GeometryType) {
+    const u32 OldType = mpGeomConvex->getType();
+    const bool FlgEqualType = OldType == GeometryType;
+    if (FlgEqualType) {
+        return;
+    }
+    MtSphere s;
+    mpGeomConvex->getBoundingSphere(s);
+    if (mpGeomConvex != nullptr) {
+        delete mpGeomConvex;
+        mpGeomConvex = nullptr;
+    }
+    switch (GeometryType) {
+    case MtGeometry::TYPE_AABB: {
+        const MtVector3 minpos = s.getPosFast() - s.r;
+        const MtVector3 maxpos = s.getPosFast() + s.r;
+        mpGeomConvex = new (16) MtGeomAABB(minpos, maxpos);
+        break;
+    }
+    case MtGeometry::TYPE_OBB: {
+        const MtVector3 r4(s.r);
+        MtMatrix mat;
+        mat.setTranslate(s.getPosFast());
+        MtOBB obb(r4, mat);
+        mpGeomConvex = new (16) MtGeomOBB(obb);
+        break;
+    }
+    case MtGeometry::TYPE_SPHERE:
+        mpGeomConvex = new (16) MtGeomSphere(s);
+        break;
+    case MtGeometry::TYPE_CAPSULE: {
+        const MtVector3 p0 = s.getPosFast() - MtVector3(0.0f, s.r * 0.5f, 0.0f);
+        const MtVector3 p1 = s.getPosFast() + MtVector3(0.0f, s.r * 0.5f, 0.0f);
+        mpGeomConvex = new (16) MtGeomCapsule(p0, p1, s.r);
+        break;
+    }
+    case MtGeometry::TYPE_TRIANGLE: {
+        const MtVector3 p0 = s.getPosFast() + MtVector3(s.r, 0.0f, 0.0f);
+        const MtVector3 p1 = s.getPosFast() + MtVector3(0.0f, s.r, 0.0f);
+        const MtVector3 p2 = s.getPosFast() + MtVector3(0.0f, 0.0f, s.r);
+        mpGeomConvex = new (16) MtGeomTriangle(p0, p1, p2);
+        break;
+    }
+    }
+}
+
+bool uScrollCollisionGeometry::cGeometryInfo::isActive() const {
+    return mFlgActive;
+}
+
+void uScrollCollisionGeometry::cGeometryInfo::setActive(bool FlgActive) {
+    mFlgActive = FlgActive;
+}
+
+MtGeomConvex* uScrollCollisionGeometry::cGeometryInfo::getGeomConvex() {
+    return mpGeomConvex;
+}
+
+void uScrollCollisionGeometry::cGeometryInfo::setGeomConvex(MtGeomConvex* pNewGeomConvex) {
+    if (pNewGeomConvex == mpGeomConvex) {
+        return;
+    }
+    if (mpGeomConvex != nullptr) {
+        delete mpGeomConvex;
+        mpGeomConvex = nullptr;
+    }
+    mpGeomConvex = pNewGeomConvex;
+}
+
+void uScrollCollisionGeometry::cGeometryInfo::copyGeomConvex(MtGeomConvex& NewGeomConvex) {
+    setGeomConvexType(NewGeomConvex.mType);
+    mpGeomConvex->copy(NewGeomConvex);
+}
+
+rCollision::MaterialInfo& uScrollCollisionGeometry::cGeometryInfo::getGeomConvexMaterial() {
+    return mGeomMaterialInfo;
+}
+
+const rCollision::MaterialInfo& uScrollCollisionGeometry::cGeometryInfo::getGeomConvexMaterialConst() const {
+    return mGeomMaterialInfo;
+}
+
+void uScrollCollisionGeometry::cGeometryInfo::setGeomConvexMaterial(const rCollision::MaterialInfo& Material) {
+    mGeomMaterialInfo = Material;
+}
+
+MtObject* uScrollCollisionGeometry::MyDTI::newInstance() const {
+    return new (16u) uScrollCollisionGeometry;
 }
 
 void* uScrollCollisionGeometry::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uScrollCollisionGeometry::DTI)->memAlloc(sz, align, uScrollCollisionGeometry::DTI.mID);
+}
+
+void uScrollCollisionGeometry::usage() {
+}
+
+uScrollCollisionGeometry::uScrollCollisionGeometry() {
+    mpPlusData = nullptr;
+    mpOwner = nullptr;
+    mColliderGeometryArray.setAutoDelete(true);
+    mColliderGeometryArray.add(new (16u) cGeometryInfo(this, 0));
+    mpScrollRegisterInfo = nullptr;
+    mpImportResource = nullptr;
+    mGeometry3UseGroupIndex = 0;
+    mReserveMatrix = MtMatrix::Identity;
+    mFlgReserveResetSet = true;
+    mFlgReserveMatrixSet = false;
+    mFlgAutoSync = false;
+    mFlgAutoSyncEnableMove = false;
+    mFlgUpdateOnce = false;
+    mFlgAlwayUpdate = false;
+    mpAutoSyncBeforeParentQt = nullptr;
+    mpAutoSyncBeforeParentPos = nullptr;
+    mFlgStopSet = true;
+    mFlgStopSetControl = false;
+    mFlgOwnerUnit = false;
+    mFlgOwnerUCoord = false;
+    mFlgEnableOwner = false;
+    setDraw(false);
 }
 
 uScrollCollisionGeometry::~uScrollCollisionGeometry() {
@@ -98,7 +244,7 @@ void uScrollCollisionGeometry::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mColliderGeometryArray", static_cast<MtObject*>(&mColliderGeometryArray), 0u, 0u);
     mScrFilter.createPropertySupport(s, static_cast<MtObject*>(this), "ScrollType", "ScrollGroup", "ScrollGroupIndex");
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ScrollType(Bit)", reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::getScrType), reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::setScrType), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "MatrixReset", static_cast<MT_MFUNC>(&::uScrollCollisionGeometry::resetScrMoveMatrix), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "MatrixReset", static_cast<MT_MFUNC>(&::uScrollCollisionGeometry::resetScrMoveMatrix), 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mFlgAutoSync", reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::isEnableAutoSync), reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::setEnableAutoSync), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mFlgAutoSyncEnableMove", &mFlgAutoSyncEnableMove, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mFlgReserveMatrixSet", &mFlgReserveMatrixSet, 0u, 0u);
@@ -108,9 +254,71 @@ void uScrollCollisionGeometry::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mScrMatrix", static_cast<MtObject*>(&mScrMatrix), 0u, 0u);
 }
 
+u32 uScrollCollisionGeometry::getScrType() {
+    return mScrFilter.mScrType;
+}
+
+void uScrollCollisionGeometry::setScrType(u32 type) {
+    mScrFilter.mScrType = type;
+}
+
+void uScrollCollisionGeometry::resetScrMoveMatrix() {
+    mScrMatrix.setMatrixForGame(static_cast<const MtMatrix*>(nullptr), true, true);
+}
+
+bool uScrollCollisionGeometry::isEnableAutoSync() {
+    return mFlgAutoSync;
+}
+
+void uScrollCollisionGeometry::setEnableAutoSync(bool FlgEnableSet) {
+    mFlgAutoSync = FlgEnableSet;
+    if (!FlgEnableSet) {
+        return;
+    }
+    if (mpAutoSyncBeforeParentPos == nullptr) {
+        mpAutoSyncBeforeParentPos = static_cast<MtVector3*>(memAlloc(sizeof(MtVector3)));
+        *mpAutoSyncBeforeParentPos = MtVector3::Zero;
+    }
+    if (mpAutoSyncBeforeParentQt == nullptr) {
+        mpAutoSyncBeforeParentQt = static_cast<MtQuaternion*>(memAlloc(sizeof(MtQuaternion)));
+        *mpAutoSyncBeforeParentQt = MtQuaternion::Identity;
+    }
+}
+
+MtMatrix uScrollCollisionGeometry::getMatrixForUI() {
+    return mScrMatrix.getMatrix();
+}
+
+void uScrollCollisionGeometry::setScrMoveMatrixForUI(const MtMatrix& MoveMatrix) {
+    if (MtCollisionUtil::isMatrixNearEQ(MoveMatrix, MtMatrix::Identity, 1.1920929e-07f)) {
+        mReserveMatrix = MoveMatrix;
+    } else {
+        setScrMoveMatrix(MoveMatrix, mFlgStopSet);
+    }
+}
+
 void uScrollCollisionGeometry::setup() {
     mpScrollRegisterInfo = (sCollision::mpInstance)->sCollision::registerScrollCollisionNode(*this);
     updateBoundingAABB();
+}
+
+void uScrollCollisionGeometry::updateBoundingAABB() {
+    mBoundingAABB.setEmpty();
+    const u32 GeometryNum = mColliderGeometryArray.length();
+    for (u32 i = 0; i < GeometryNum; i++) {
+        cGeometryInfo& NowGeometryInfo = *mColliderGeometryArray[i];
+        if (!NowGeometryInfo.isActive()) {
+            continue;
+        }
+        NowGeometryInfo.updateBoundingAABB();
+        mBoundingAABB.inflate(NowGeometryInfo.getBoundingAABB());
+    }
+    if (mScrMatrix.isMove()) {
+        MtOBB obb;
+        mBoundingAABB.convertOBB(obb);
+        obb = obb.transformFast(mScrMatrix.getMatrix());
+        obb.getBoundingAABB(mBoundingAABB);
+    }
 }
 
 void uScrollCollisionGeometry::draw(cDraw* pdraw) {
@@ -136,9 +344,80 @@ void uScrollCollisionGeometry::kill() {
     }
 }
 
-__attribute__((weak)) void uScrollCollisionGeometry::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uScrollCollisionGeometry::applyWorldOffset")
-    /* stub */
+void uScrollCollisionGeometry::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    if (mFlgEnableOwner) {
+        return;
+    }
+    if (mpImportResource != nullptr && absolute_offset.x == MtVector3::Zero.x && absolute_offset.y == MtVector3::Zero.y && absolute_offset.z == MtVector3::Zero.z && absolute_offset.pad_ == MtVector3::Zero.pad_) {
+        const u32 ImportResourceID = mpImportResource->getDTI().getID();
+        if (ImportResourceID == rGeometry3::DTI.getID()) {
+            applyWorldOffsetByAbsoluteWithGeometry3(absolute_offset);
+        } else if (ImportResourceID == rGeometry2::DTI.getID()) {
+            applyWorldOffsetByAbsoluteWithGeometry2(absolute_offset);
+        } else if (ImportResourceID == rCollisionObj::DTI.getID()) {
+            applyWorldOffsetByAbsoluteWithCollisionObj(absolute_offset);
+        }
+    } else {
+        applyWorldOffsetByDifference(offset);
+    }
+}
+
+void uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry3(const MtVector3& absolute_offset) {
+    rGeometry3& src = *static_cast<rGeometry3*>(mpImportResource);
+    const u32 ResourceGroupNum = src.getGeometryGroupNum();
+    if (ResourceGroupNum <= mGeometry3UseGroupIndex) {
+        return;
+    }
+    nCollision::cGeometryJointGroup* pResourceGroup = src.getGeometryGroupFromIndex(mGeometry3UseGroupIndex);
+    if (pResourceGroup == nullptr) {
+        return;
+    }
+    const u32 MyGeometryInfoNum = mColliderGeometryArray.length();
+    const u32 ResourceGeometryInfoNum = pResourceGroup->mGeometryArray.length();
+    const u32 LoopNum = (ResourceGeometryInfoNum < MyGeometryInfoNum) ? ResourceGeometryInfoNum : MyGeometryInfoNum;
+    for (u32 i = 0; i < LoopNum; i++) {
+        cGeometryInfo& NowGeometryInfo = *mColliderGeometryArray[i];
+        MtGeomConvex* pMyConvex = NowGeometryInfo.mpGeomConvex;
+        if (pMyConvex == nullptr) {
+            continue;
+        }
+        const MtGeomConvex* pSrcConvex = pResourceGroup->getGeometryConst(i);
+        if (pSrcConvex == nullptr) {
+            continue;
+        }
+        if (pMyConvex->mType != pSrcConvex->mType) {
+            continue;
+        }
+        pMyConvex->copy(*pSrcConvex);
+        pMyConvex->addPos(absolute_offset);
+    }
+}
+
+void uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry2(const MtVector3& absolute_offset) {
+    rGeometry2& src = *static_cast<rGeometry2*>(mpImportResource);
+    const u32 MyGeometryInfoNum = mColliderGeometryArray.size();
+    const u32 ResourceGeometryInfoNum = src.getGeometryNum();
+    const rGeometry2::cGeometryArray* pRGeometryArray = src.getGeometryArray();
+    if (pRGeometryArray == nullptr) {
+        return;
+    }
+    const u32 LoopNum = (ResourceGeometryInfoNum < MyGeometryInfoNum) ? ResourceGeometryInfoNum : MyGeometryInfoNum;
+    for (u32 i = 0; i < LoopNum; i++) {
+        cGeometryInfo& NowGeometryInfo = getGeometryInfoCore(i);
+        MtGeomConvex* pMyConvex = NowGeometryInfo.getGeomConvex();
+        if (pMyConvex == nullptr) {
+            continue;
+        }
+        const MtGeomConvex* pSrcConvex = pRGeometryArray->getGeometryConst(i);
+        if (pSrcConvex == nullptr) {
+            continue;
+        }
+        if (pMyConvex->getType() != pSrcConvex->getType()) {
+            continue;
+        }
+        pMyConvex->copy(*pSrcConvex);
+        pMyConvex->addPos(absolute_offset);
+    }
 }
 
 MtGeomConvex* uScrollCollisionGeometry::getGeometry(u32 GeometryIndex) {
@@ -147,6 +426,15 @@ MtGeomConvex* uScrollCollisionGeometry::getGeometry(u32 GeometryIndex) {
     }
     mFlgUpdateOnce = true;
     return mColliderGeometryArray[GeometryIndex]->mpGeomConvex;
+}
+
+u32 uScrollCollisionGeometry::getGeometryInfoNum() const {
+    return mColliderGeometryArray.mLength;
+}
+
+uScrollCollisionGeometry::cGeometryInfo& uScrollCollisionGeometry::getGeometryInfo(u32 GeometryIndex) {
+    mFlgUpdateOnce = true;
+    return *static_cast<uScrollCollisionGeometry::cGeometryInfo*>(mColliderGeometryArray[GeometryIndex]);
 }
 
 const MtGeomConvex* uScrollCollisionGeometry::getGeometryConst(u32 GeometryIndex) const {
@@ -166,11 +454,6 @@ const MtAABB* uScrollCollisionGeometry::getGeometryBoundingAABBConst(u32 Geometr
     return nullptr;
 }
 
-uScrollCollisionGeometry::cGeometryInfo& uScrollCollisionGeometry::getGeometryInfo(u32 GeometryIndex) {
-    mFlgUpdateOnce = true;
-    return *static_cast<uScrollCollisionGeometry::cGeometryInfo*>(mColliderGeometryArray[GeometryIndex]);
-}
-
 const uScrollCollisionGeometry::cGeometryInfo& uScrollCollisionGeometry::getGeometryInfoConst(u32 GeometryIndex) const {
     return *static_cast<const uScrollCollisionGeometry::cGeometryInfo*>(mColliderGeometryArray[GeometryIndex]);
 }
@@ -184,13 +467,21 @@ bool uScrollCollisionGeometry::isGeometryActive(u32 GeometryIndex) const {
     }
 }
 
-u32 uScrollCollisionGeometry::getGeometryInfoNum() const {
-    return mColliderGeometryArray.mLength;
-}
-
-__attribute__((weak)) void uScrollCollisionGeometry::setGeometryInfoNum(u32 NewGeometryNum) {
-    DDON_STUB("uScrollCollisionGeometry::setGeometryInfoNum")
-    /* stub */
+void uScrollCollisionGeometry::setGeometryInfoNum(u32 NewGeometryNum) {
+    mFlgUpdateOnce = true;
+    const u32 NowGeometryNum = mColliderGeometryArray.length();
+    if (NowGeometryNum > NewGeometryNum) {
+        const u32 AvailLength = NowGeometryNum - NewGeometryNum;
+        for (u32 i = 0; i < AvailLength; i++) {
+            const u32 TargetIndex = NowGeometryNum - i - 1;
+            mColliderGeometryArray.erase(TargetIndex);
+        }
+    } else if (NowGeometryNum < NewGeometryNum) {
+        const u32 AvailLength = NewGeometryNum - NowGeometryNum;
+        for (u32 i = 0; i < AvailLength; i++) {
+            mColliderGeometryArray.add(new (16u) cGeometryInfo(this, mColliderGeometryArray.length()));
+        }
+    }
 }
 
 rCollision::MaterialInfo* uScrollCollisionGeometry::getGeometryMaterial(u32 GeometryIndex) {
@@ -226,32 +517,8 @@ void uScrollCollisionGeometry::setScrMoveMatrix(const MtMatrix& MoveMatrix, bool
     mFlgReserveResetSet = FlgStopSet;
 }
 
-void uScrollCollisionGeometry::setScrMoveMatrixForUI(const MtMatrix& MoveMatrix) {
-    if (MtCollisionUtil::isMatrixNearEQ(MoveMatrix, MtMatrix::Identity, 1.1920929e-07f)) {
-        mReserveMatrix = MoveMatrix;
-    } else {
-        setScrMoveMatrix(MoveMatrix, mFlgStopSet);
-    }
-}
-
-MtMatrix uScrollCollisionGeometry::getMatrixForUI() {
-    return mScrMatrix.getMatrix();
-}
-
-void uScrollCollisionGeometry::resetScrMoveMatrix() {
-    mScrMatrix.setMatrixForGame(static_cast<const MtMatrix*>(nullptr), true, true);
-}
-
 void uScrollCollisionGeometry::setScrFilter(const nCollision::cScrCommonFilter& ScrFilter) {
     mScrFilter = ScrFilter;
-}
-
-u32 uScrollCollisionGeometry::getScrType() {
-    return mScrFilter.mScrType;
-}
-
-void uScrollCollisionGeometry::setScrType(u32 type) {
-    mScrFilter.mScrType = type;
 }
 
 u8 uScrollCollisionGeometry::getScrGroupIndex() {
@@ -277,40 +544,16 @@ void uScrollCollisionGeometry::registOwner(MtObject* pOwner) {
     mFlgOwnerUnit = mpOwner->isKindOf(cUnit::DTI);
 }
 
-void uScrollCollisionGeometry::unregistOwner() {
-    mpOwner = nullptr;
-}
-
 MtObject* uScrollCollisionGeometry::getOwner() {
     return mpOwner;
 }
 
+void uScrollCollisionGeometry::unregistOwner() {
+    mpOwner = nullptr;
+}
+
 const MtAABB& uScrollCollisionGeometry::getBoundingAABB() {
     return mBoundingAABB;
-}
-
-__attribute__((weak)) void uScrollCollisionGeometry::updateBoundingAABB() {
-    DDON_STUB("uScrollCollisionGeometry::updateBoundingAABB")
-    /* stub */
-}
-
-bool uScrollCollisionGeometry::isEnableAutoSync() {
-    return mFlgAutoSync;
-}
-
-void uScrollCollisionGeometry::setEnableAutoSync(bool FlgEnableSet) {
-    mFlgAutoSync = FlgEnableSet;
-    if (!FlgEnableSet) {
-        return;
-    }
-    if (mpAutoSyncBeforeParentPos == nullptr) {
-        mpAutoSyncBeforeParentPos = static_cast<MtVector3*>(memAlloc(sizeof(MtVector3)));
-        *mpAutoSyncBeforeParentPos = MtVector3::Zero;
-    }
-    if (mpAutoSyncBeforeParentQt == nullptr) {
-        mpAutoSyncBeforeParentQt = static_cast<MtQuaternion*>(memAlloc(sizeof(MtQuaternion)));
-        *mpAutoSyncBeforeParentQt = MtQuaternion::Identity;
-    }
 }
 
 void uScrollCollisionGeometry::setEnableAutoSyncMove(bool FlgEnableSet) {
@@ -426,194 +669,12 @@ __attribute__((weak)) void uScrollCollisionGeometry::syncOwner() {
     /* stub */
 }
 
-void uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry2(const MtVector3& absolute_offset) {
-    cResource* t0 = mpImportResource;
-    u32 t1 = mColliderGeometryArray.mLength;
-    u32 t2 = static_cast<rGeometry2*>(t0)->getGeometryNum();
-    const rGeometry2::cGeometryArray* pRGeometryArray = static_cast<rGeometry2*>(t0)->getGeometryArray();
-    if (pRGeometryArray != nullptr) {
-        if (((t2 < t1) ? t2 : t1) != 0) {
-            unsigned int i0_3 = 0;
-            for (u32 v0_12 = ~(((~t1) < (~t2)) ? (~t2) : (~t1));;) {
-                cGeometryInfo& NowGeometryInfo = static_cast<cGeometryInfo&>(*mColliderGeometryArray.mpArray[static_cast<int>(i0_3)]);
-                MtGeomConvex* t3 = NowGeometryInfo.mpGeomConvex;
-                if (t3 != nullptr) {
-                    MtGeomConvex* t4 = pRGeometryArray->getGeometryConst(i0_3);
-                    if (t4 != nullptr) {
-                        if (t3->mType == t4->mType) {
-                            t3->copy(*t4);
-                            t3->addPos(absolute_offset);
-                        }
-                    }
-                }
-                if (v0_12 != (i0_3 + 1u)) {
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithGeometry3(const MtVector3& absolute_offset) {
-    rGeometry3& src = *static_cast<rGeometry3*>(mpImportResource);
-    const u32 ResourceGroupNum = src.getGeometryGroupNum();
-    if (ResourceGroupNum <= mGeometry3UseGroupIndex) {
-        return;
-    }
-    nCollision::cGeometryJointGroup* pResourceGroup = src.getGeometryGroupFromIndex(mGeometry3UseGroupIndex);
-    if (pResourceGroup == nullptr) {
-        return;
-    }
-    const u32 MyGeometryInfoNum = mColliderGeometryArray.length();
-    const u32 ResourceGeometryInfoNum = pResourceGroup->mGeometryArray.length();
-    const u32 LoopNum = (ResourceGeometryInfoNum < MyGeometryInfoNum) ? ResourceGeometryInfoNum : MyGeometryInfoNum;
-    for (u32 i = 0; i < LoopNum; i++) {
-        cGeometryInfo& NowGeometryInfo = *mColliderGeometryArray[i];
-        MtGeomConvex* pMyConvex = NowGeometryInfo.mpGeomConvex;
-        if (pMyConvex == nullptr) {
-            continue;
-        }
-        const MtGeomConvex* pSrcConvex = pResourceGroup->getGeometryConst(i);
-        if (pSrcConvex == nullptr) {
-            continue;
-        }
-        if (pMyConvex->mType != pSrcConvex->mType) {
-            continue;
-        }
-        pMyConvex->copy(*pSrcConvex);
-        pMyConvex->addPos(absolute_offset);
-    }
-}
-
-MtObject* uScrollCollisionGeometry::MyDTI::newInstance() const {
-    return new (16u) uScrollCollisionGeometry;
-}
-
 const MtDTI& uScrollCollisionGeometry::cGeometryInfo::getDTI() const {
     return uScrollCollisionGeometry::cGeometryInfo::DTI;
 }
 
-uScrollCollisionGeometry::cGeometryInfo::~cGeometryInfo() {
-    if (mpGeomConvex == nullptr) {
-        return;
-    }
-    delete mpGeomConvex;
-    mpGeomConvex = nullptr;
-}
-
-void uScrollCollisionGeometry::cGeometryInfo::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mpOwner", reinterpret_cast<MtObject* *>(&mpOwner), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mElementIndex", &mElementIndex, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Type", reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::getGeomConvexType), reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::setGeomConvexType), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "Active", reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::isActive), reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::setActive), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "Geometry", reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::getGeomConvex), reinterpret_cast<MT_MFUNC>(&::uScrollCollisionGeometry::cGeometryInfo::setGeomConvex), 132u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "Attribute", &mGeomMaterialInfo.attribute, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "UserAttr0", &mGeomMaterialInfo.attr[0], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "UserAttr1", &mGeomMaterialInfo.attr[1], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "UserAttr2", &mGeomMaterialInfo.attr[2], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "UserAttr3", &mGeomMaterialInfo.attr[3], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Attribute(List)", &mGeomMaterialInfo.attribute, 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "UserAttr0(List)", &mGeomMaterialInfo.attr[0], 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "UserAttr1(List)", &mGeomMaterialInfo.attr[1], 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "UserAttr2(List)", &mGeomMaterialInfo.attr[2], 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "UserAttr3(List)", &mGeomMaterialInfo.attr[3], 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpOwner", reinterpret_cast<MtObject* *>(&mpOwner), 0u, 0u);
-}
-
-void uScrollCollisionGeometry::cGeometryInfo::setGeomConvexType(u32 GeometryType) {
-    const u32 OldType = mpGeomConvex->getType();
-    const bool FlgEqualType = OldType == GeometryType;
-    if (FlgEqualType) {
-        return;
-    }
-    MtSphere s;
-    mpGeomConvex->getBoundingSphere(s);
-    if (mpGeomConvex != nullptr) {
-        delete mpGeomConvex;
-        mpGeomConvex = nullptr;
-    }
-    switch (GeometryType) {
-    case MtGeometry::TYPE_AABB: {
-        const MtVector3 minpos = s.getPosFast() - s.r;
-        const MtVector3 maxpos = s.getPosFast() + s.r;
-        mpGeomConvex = new (16) MtGeomAABB(minpos, maxpos);
-        break;
-    }
-    case MtGeometry::TYPE_OBB: {
-        const MtVector3 r4(s.r);
-        MtMatrix mat;
-        mat.setTranslate(s.getPosFast());
-        MtOBB obb(r4, mat);
-        mpGeomConvex = new (16) MtGeomOBB(obb);
-        break;
-    }
-    case MtGeometry::TYPE_SPHERE:
-        mpGeomConvex = new (16) MtGeomSphere(s);
-        break;
-    case MtGeometry::TYPE_CAPSULE: {
-        const MtVector3 p0 = s.getPosFast() - MtVector3(0.0f, s.r * 0.5f, 0.0f);
-        const MtVector3 p1 = s.getPosFast() + MtVector3(0.0f, s.r * 0.5f, 0.0f);
-        mpGeomConvex = new (16) MtGeomCapsule(p0, p1, s.r);
-        break;
-    }
-    case MtGeometry::TYPE_TRIANGLE: {
-        const MtVector3 p0 = s.getPosFast() + MtVector3(s.r, 0.0f, 0.0f);
-        const MtVector3 p1 = s.getPosFast() + MtVector3(0.0f, s.r, 0.0f);
-        const MtVector3 p2 = s.getPosFast() + MtVector3(0.0f, 0.0f, s.r);
-        mpGeomConvex = new (16) MtGeomTriangle(p0, p1, p2);
-        break;
-    }
-    }
-}
-
-u32 uScrollCollisionGeometry::cGeometryInfo::getGeomConvexType() const {
-    return mpGeomConvex->mType;
-}
-
-MtGeomConvex* uScrollCollisionGeometry::cGeometryInfo::getGeomConvex() {
-    return mpGeomConvex;
-}
-
-void uScrollCollisionGeometry::cGeometryInfo::setGeomConvex(MtGeomConvex* pNewGeomConvex) {
-    if (pNewGeomConvex == mpGeomConvex) {
-        return;
-    }
-    if (mpGeomConvex != nullptr) {
-        delete mpGeomConvex;
-        mpGeomConvex = nullptr;
-    }
-    mpGeomConvex = pNewGeomConvex;
-}
-
-void uScrollCollisionGeometry::cGeometryInfo::copyGeomConvex(MtGeomConvex& NewGeomConvex) {
-    setGeomConvexType(NewGeomConvex.mType);
-    mpGeomConvex->copy(NewGeomConvex);
-}
-
-rCollision::MaterialInfo& uScrollCollisionGeometry::cGeometryInfo::getGeomConvexMaterial() {
-    return mGeomMaterialInfo;
-}
-
-const rCollision::MaterialInfo& uScrollCollisionGeometry::cGeometryInfo::getGeomConvexMaterialConst() const {
-    return mGeomMaterialInfo;
-}
-
-void uScrollCollisionGeometry::cGeometryInfo::setGeomConvexMaterial(const rCollision::MaterialInfo& Material) {
-    mGeomMaterialInfo = Material;
-}
-
-bool uScrollCollisionGeometry::cGeometryInfo::isActive() const {
-    return mFlgActive;
-}
-
-void uScrollCollisionGeometry::cGeometryInfo::setActive(bool FlgActive) {
-    mFlgActive = FlgActive;
-}
-
-MtObject* uScrollCollisionGeometry::cGeometryInfo::MyDTI::newInstance() const {
-    return new (16u) uScrollCollisionGeometry::cGeometryInfo(nullptr, 0);
+const MtDTI& uScrollCollisionGeometry::getDTI() const {
+    return uScrollCollisionGeometry::DTI;
 }
 
 inline uScrollCollisionGeometry::cGeometryInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -623,6 +684,44 @@ uScrollCollisionGeometry::cGeometryInfo::MyDTI uScrollCollisionGeometry::cGeomet
 inline uScrollCollisionGeometry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uScrollCollisionGeometry::MyDTI uScrollCollisionGeometry::DTI("uScrollCollisionGeometry", &::uScrollCollision::DTI, 368ul, 0u, 0u);
+
+inline void uScrollCollisionGeometry::applyWorldOffsetByAbsoluteWithCollisionObj(const MtVector3& absolute_offset) {
+    // unproven
+    rCollisionObj& src = *static_cast<rCollisionObj*>(mpImportResource);
+    const u32 MyGeometryInfoNum = mColliderGeometryArray.size();
+    const u32 ResourceGeometryInfoNum = src.getPartsConvexNum(0);
+    const u32 LoopNum = (ResourceGeometryInfoNum < MyGeometryInfoNum) ? ResourceGeometryInfoNum : MyGeometryInfoNum;
+    for (u32 i = 0; i < LoopNum; i++) {
+        const MtGeomConvex& SrcConvex = src.getPartsConvex(0, i);
+        cGeometryInfo& NowGeometryInfo = getGeometryInfoCore(i);
+        MtGeomConvex* pMyConvex = NowGeometryInfo.getGeomConvex();
+        if (pMyConvex == nullptr) {
+            continue;
+        }
+        if (pMyConvex->getType() != SrcConvex.getType()) {
+            continue;
+        }
+        pMyConvex->copy(SrcConvex);
+        pMyConvex->addPos(absolute_offset);
+    }
+}
+
+inline void uScrollCollisionGeometry::applyWorldOffsetByDifference(const MtVector3& offset) {
+    // unproven
+    const u32 MyGeometryInfoNum = mColliderGeometryArray.size();
+    for (u32 i = 0; i < MyGeometryInfoNum; i++) {
+        cGeometryInfo& NowGeometryInfo = getGeometryInfoCore(i);
+        MtGeomConvex* pMyConvex = NowGeometryInfo.getGeomConvex();
+        if (pMyConvex != nullptr) {
+            pMyConvex->addPos(offset);
+        }
+    }
+}
+
+inline uScrollCollisionGeometry::cGeometryInfo& uScrollCollisionGeometry::getGeometryInfoCore(u32 GeometryIndex) {
+    // unproven
+    return *mColliderGeometryArray[GeometryIndex];
+}
 
 inline uScrollCollisionGeometry::cGeometryInfo::cGeometryInfo(uScrollCollisionGeometry* pOwner, u32 ElementID) {
     const MtSphere t0(MtVector3::Zero, 100.0f);
@@ -637,9 +736,21 @@ inline uScrollCollisionGeometry::cGeometryInfo::cGeometryInfo(uScrollCollisionGe
     mpOwner = pOwner;
 }
 
+inline const MtAABB& uScrollCollisionGeometry::cGeometryInfo::getBoundingAABB() const {
+    // unproven
+    return mBoundingAABB;
+}
+
 inline void* uScrollCollisionGeometry::cGeometryInfo::operator new(size_t sz, u32 align) {
     // unproven
     return ::MtMemoryAllocator::getAllocator(DTI)->memAlloc(sz, align, DTI.getID());
+}
+
+inline void uScrollCollisionGeometry::cGeometryInfo::updateBoundingAABB() {
+    // unproven
+    if (mpGeomConvex != nullptr) {
+        mpGeomConvex->getBoundingAABB(mBoundingAABB);
+    }
 }
 
 template MtTypedArray<uScrollCollisionGeometry::cGeometryInfo>::~MtTypedArray();

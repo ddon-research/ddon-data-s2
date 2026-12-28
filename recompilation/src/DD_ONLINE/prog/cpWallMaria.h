@@ -99,6 +99,10 @@ inline void cpWallMaria::onWallMaria() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cpWallMaria::setSphereScale(const f32 scale) {
+    mSphere.r *= scale;
+}
+
 inline MtAllocator* cpWallMaria::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpWallMaria::DTI);
 }

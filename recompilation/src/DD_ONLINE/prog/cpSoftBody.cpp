@@ -26,8 +26,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpSoftBody::getDTI() const {
-    return cpSoftBody::DTI;
+inline cpSoftBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpSoftBody::MyDTI cpSoftBody::DTI("cpSoftBody", &::cpComponent::DTI, 168ul, 0u, 0u);
+
+MtObject* cpSoftBody::MyDTI::newInstance() const {
+    return new (16u) cpSoftBody;
 }
 
 void* cpSoftBody::operator new(size_t sz, u32 align) {
@@ -85,11 +89,100 @@ cpSoftBody::~cpSoftBody() {
     mprDeformWeightMap = nullptr;
 }
 
+void cpSoftBody::release() {
+    if (mpSimSoftBody != nullptr) {
+        mpSimSoftBody->kill();
+        mpSimSoftBody = nullptr;
+    }
+    if (mprSoundPhysicsSoftBody != nullptr) {
+        mprSoundPhysicsSoftBody->release();
+        mprSoundPhysicsSoftBody = nullptr;
+    }
+    if (mprDeformWeightMap == nullptr) {
+        return;
+    }
+    mprDeformWeightMap->release();
+    mprDeformWeightMap = nullptr;
+}
+
 void cpSoftBody::move() {
     if (!mActive) {
         return;
     }
     update();
+}
+
+void cpSoftBody::update() {
+    mIsFirstUpdate = true;
+    if (!mpSimSoftBody) {
+        if (mprDeformWeightMap) {
+            if (mprDeformWeightMap->isUsage()) {
+                mpSimSoftBody = new (16u) uSimSoftBody;
+                if (mpSimSoftBody) {
+                    u64 u_group = mpOwnerModel->getUnitGroup();
+                    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(mpOwnerModel->getMoveLine())), mpSimSoftBody, u_group);
+                    mpSimSoftBody->setDeformWeightMap(mprDeformWeightMap);
+                    mpSimSoftBody->setTargetUnit(mpOwnerModel);
+                    mpSimSoftBody->setColliderType(4);
+                    mpSimSoftBody->enableColliderCollision();
+                    mIsCreateSoftBodyResource = true;
+                    mpSimSoftBody->setSbcType();
+                    mpSimSoftBody->setSbcFilter();
+                    mpSimSoftBody->setSPS(mprSoundPhysicsSoftBody);
+                    mpSimSoftBody->restartSimulation(-1);
+                } else if (mprDeformWeightMap) {
+                    mprDeformWeightMap->release();
+                    mprDeformWeightMap = nullptr;
+                }
+            } else if (mprDeformWeightMap->isFailed()) {
+                mprDeformWeightMap->release();
+                mprDeformWeightMap = nullptr;
+            }
+        }
+    }
+    if (mpSimSoftBody) {
+        if (mpSimSoftBody->getBeFlag() == cUnit::BEFLAG_DELETE) {
+            if (mIsCreateSoftBodyResource) {
+                if (mprDeformWeightMap) {
+                    mprDeformWeightMap->release();
+                    mprDeformWeightMap = nullptr;
+                }
+                mIsCreateSoftBodyResource = false;
+            } else {
+                mprDeformWeightMap = nullptr;
+            }
+            mpSimSoftBody = nullptr;
+            mIsActive = false;
+            mIsCollisionActive = false;
+            mIsStop = false;
+        } else {
+            mpSimSoftBody->mMaxIterate = mMaxIterate;
+            bool disableGrassWind = false;
+            if (mprDeformWeightMap) {
+                mpSimSoftBody->setGrassWindScaleDirection(mprDeformWeightMap->mWindScaleDirection);
+            } else {
+                mpSimSoftBody->setGrassWindScaleDirection(0.0f);
+            }
+            mpSimSoftBody->setColliderType(mColliderType);
+            if (mIsObjCollision) {
+                mpSimSoftBody->enableColliderCollision();
+            } else {
+                mpSimSoftBody->disableColliderCollision();
+            }
+            if (mIsScrCollision) { mpSimSoftBody->mScrCollision = true; } else { mpSimSoftBody->disableScrCollision(); }
+            if (mIsResetRestart) { mpSimSoftBody->enableResetRestart(); } else { mpSimSoftBody->disableResetRestart(); }
+            if (mIsNCollision) { mpSimSoftBody->mNCollision = true; } else { mpSimSoftBody->disableNCollision(); }
+            if (mIsISCollision) { mpSimSoftBody->mImageSpaceCollision = true; } else { mpSimSoftBody->disableISCollision(); }
+            mpSimSoftBody->setNCGlobalWeight(mNCGlobalWeight);
+            mpSimSoftBody->setWorldCoeffTrans(mWorldCoeffTrans);
+            mpSimSoftBody->setWorldCoeffRot(mWorldCoeffRot);
+            mpSimSoftBody->setBaseJointNo(mBaseJointNo);
+            if (mIsApproxScrCollision) { mpSimSoftBody->enableApproxScrCollision(); } else { mpSimSoftBody->disableApproxScrCollision(); }
+            if (mIsSimCulling) { mpSimSoftBody->mSimCulling = true; } else { mpSimSoftBody->disableSimCulling(); }
+            if (mIsGrassWind && !disableGrassWind) { mpSimSoftBody->mGrassWind = true; } else { mpSimSoftBody->disableGrassWind(); }
+            if (mIsUse8Weight) { mpSimSoftBody->enable8Weight(); } else { mpSimSoftBody->disable8Weight(); }
+        }
+    }
 }
 
 void cpSoftBody::updatePtr() {
@@ -132,29 +225,58 @@ void cpSoftBody::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mWorldCoeffRot", &mWorldCoeffRot, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mBaseJointNo", &mBaseJointNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mprDeformWeightMap", "resource", reinterpret_cast<MT_MFUNC>(&::cpSoftBody::getSoftBodyResource), reinterpret_cast<MT_MFUNC>(&::cpSoftBody::setSoftBodyResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "Release", static_cast<MT_MFUNC>(&::cpSoftBody::release), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "Release", static_cast<MT_MFUNC>(&::cpSoftBody::release), 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Reset Simulation", static_cast<MT_MFUNC32>(&::cpSoftBody::restartSimulation), 0u, 10u);
 }
 
-__attribute__((weak)) void cpSoftBody::update() {
-    DDON_STUB("cpSoftBody::update")
-    /* stub */
+static auto ddon_emit_0x01a5fad0 __attribute__((used)) = &cpSoftBody::getSimSoftBody;
+
+void cpSoftBody::setSimSoftBody(uSimSoftBody* pUnit) {
+    if (pUnit != nullptr) {
+        if (mpSimSoftBody == nullptr) {
+            if (pUnit != mpSimSoftBody) {
+                mpSimSoftBody = pUnit;
+                pUnit->setTargetUnit(mpOwnerModel);
+                pUnit->enableColliderCollision();
+                pUnit->mColliderType = 4;
+                if (mprDeformWeightMap != nullptr) {
+                    mpSimSoftBody->setDeformWeightMap(mprDeformWeightMap);
+                }
+            }
+        }
+    }
 }
 
-void cpSoftBody::release() {
-    if (mpSimSoftBody != nullptr) {
-        mpSimSoftBody->kill();
-        mpSimSoftBody = nullptr;
-    }
-    if (mprSoundPhysicsSoftBody != nullptr) {
-        mprSoundPhysicsSoftBody->release();
-        mprSoundPhysicsSoftBody = nullptr;
-    }
-    if (mprDeformWeightMap == nullptr) {
+rDeformWeightMap* cpSoftBody::getSoftBodyResource() {
+    return mprDeformWeightMap;
+}
+
+void cpSoftBody::setSoftBodyResource(rDeformWeightMap* pRes) {
+    if (mpOwnerModel == nullptr) {
         return;
     }
-    mprDeformWeightMap->release();
-    mprDeformWeightMap = nullptr;
+    if (pRes == mprDeformWeightMap) {
+        return;
+    }
+    if (mprDeformWeightMap != nullptr) {
+        mprDeformWeightMap->release();
+        mprDeformWeightMap = nullptr;
+    }
+    mprDeformWeightMap = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+}
+
+void cpSoftBody::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    if (pOwner->isKindOf(uModel::DTI)) {
+        mpOwnerModel = static_cast<uModel*>(pOwner);
+    }
+    if (pOwner->isKindOf(uDDOModel::DTI)) {
+        mpOwnerDDOModel = static_cast<uDDOModel*>(pOwner->cast(uDDOModel::DTI));
+    }
 }
 
 bool cpSoftBody::setSoftBody(uModel* pOwner, rDeformWeightMap* pDWM, u32 Mode) {
@@ -254,118 +376,11 @@ void cpSoftBody::draw(cDraw* pDraw) {
     mpSimSoftBody->callDraw(pDraw);
 }
 
-rDeformWeightMap* cpSoftBody::getSoftBodyResource() {
-    return mprDeformWeightMap;
-}
-
-void cpSoftBody::setSimSoftBody(uSimSoftBody* pUnit) {
-    if (pUnit != nullptr) {
-        if (mpSimSoftBody == nullptr) {
-            if (pUnit != mpSimSoftBody) {
-                mpSimSoftBody = pUnit;
-                pUnit->setTargetUnit(mpOwnerModel);
-                pUnit->enableColliderCollision();
-                pUnit->mColliderType = 4;
-                if (mprDeformWeightMap != nullptr) {
-                    mpSimSoftBody->setDeformWeightMap(mprDeformWeightMap);
-                }
-            }
-        }
-    }
-}
-
-void cpSoftBody::setSoftBodyResource(rDeformWeightMap* pRes) {
-    if (mpOwnerModel == nullptr) {
-        return;
-    }
-    if (pRes == mprDeformWeightMap) {
-        return;
-    }
-    if (mprDeformWeightMap != nullptr) {
-        mprDeformWeightMap->release();
-        mprDeformWeightMap = nullptr;
-    }
-    mprDeformWeightMap = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
+const MtDTI& cpSoftBody::getDTI() const {
+    return cpSoftBody::DTI;
 }
 
 void cpSoftBody::setActive(bool isFlag) {
     mIsActive = isFlag;
-}
-
-void cpSoftBody::setOwner(MtObject* pOwner) {
-    // Approximate from the ELF
-    mpOwner = pOwner;
-    const MtDTI& t0 = pOwner->getDTI();
-    MT_CTSTR v0_1 = uModel::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 != v0_0->mName) {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        } else {
-            mpOwnerModel = static_cast<uModel*>(pOwner);
-            break;
-        }
-    }
-    const MtDTI& t1 = pOwner->getDTI();
-    MT_CTSTR v2_1 = uDDOModel::DTI.mName;
-    const MtDTI* v2_0 = &t1;
-    const MtDTI* v4_0;
-    MT_CTSTR v4_1;
-    for (;;) {
-        if (v2_1 != v2_0->mName) {
-            if (v2_0->mpParent != nullptr) {
-                v2_0 = v2_0->mpParent;
-            } else {
-                return;
-            }
-        } else {
-            const MtDTI& t2 = pOwner->getDTI();
-            v4_1 = uDDOModel::DTI.mName;
-            if (v4_1 == t2.mName) {
-                mpOwnerDDOModel = static_cast<uDDOModel*>(pOwner);
-                return;
-            } else {
-                v4_0 = &t2;
-                break;
-            }
-        }
-    }
-    for (;;) {
-        if (v4_0->mpParent == nullptr) {
-            mpOwnerDDOModel = nullptr;
-            return;
-        } else {
-            if (v4_1 != v4_0->mpParent->mName) {
-                v4_0 = v4_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-    mpOwnerDDOModel = static_cast<uDDOModel*>(pOwner);
-}
-
-static auto ddon_emit_0x01a5fad0 __attribute__((used)) = &cpSoftBody::getSimSoftBody;
-
-void cpSoftBody::restartSimulation(u32 LoopNum) {
-    if (mpSimSoftBody == nullptr) {
-        return;
-    }
-    mpSimSoftBody->restartSimulation(LoopNum);
-}
-
-inline cpSoftBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpSoftBody::MyDTI cpSoftBody::DTI("cpSoftBody", &::cpComponent::DTI, 168ul, 0u, 0u);
-
-MtObject* cpSoftBody::MyDTI::newInstance() const {
-    return new (16u) cpSoftBody;
 }
 

@@ -1228,6 +1228,9 @@ inline CDataStorageItemUIDList::CDataStorageItemUIDList() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataC2SChangeCharacterEquipInfo::CDataC2SChangeCharacterEquipInfo(const char* in_strEquipItemUID, u8 in_EquipCategory, u8 in_EquipType) : m_wstrEquipItemUID(in_strEquipItemUID), m_ucEquipCategory(in_EquipCategory), m_ucEquipType(in_EquipType) {
+}
+
 inline CDataEquipElementParam::CDataEquipElementParam(u8 in_SlotNo, u32 in_ItemID) {
     m_ucSlotNo = in_SlotNo;
     m_unItemID = in_ItemID;
@@ -1240,10 +1243,19 @@ inline CDataGameItemStorage::CDataGameItemStorage(u8 in_StorageType) {
 inline CDataItemList::CDataItemList() : m_ucStorageType(0), m_usSlotNo(0), m_unItemID(0), m_unItemNum(0), m_unEquipCharacterID(0), m_unEquipPawnID(0), m_unEquipPoint(0), m_ucColor(0), m_ucPlusValue(0), m_bBind(false) {
 }
 
+inline CDataItemUIDList::CDataItemUIDList(const char* in_strUID, u32 in_Num) : m_wstrUID(in_strUID), m_unNum(in_Num) {
+}
+
 inline CDataItemUpdateResult::CDataItemUpdateResult() : m_nUpdateItemNum(0) {
 }
 
 inline CDataPresetEquipInfo::CDataPresetEquipInfo() : m_unItemID(0), m_ucEquipSlotNo(0), m_ucColor(0), m_ucPlusValue(0) {
+}
+
+inline CDataStorageItemUIDList::CDataStorageItemUIDList(const char* in_strUID, u32 in_Num, u8 in_StorageType, u16 in_SlotNo) : m_wstrUID(in_strUID) {
+    m_unNum = in_Num;
+    m_ucStorageType = in_StorageType;
+    m_usSlotNo = in_SlotNo;
 }
 
 inline MtAllocator* CDataC2SChangeCharacterEquipInfo::getAllocator() {
@@ -1642,6 +1654,16 @@ template <> inline int nPacket::Read<CDataGameItemStorageInfo>(CPacket& packet, 
     return 0;
 }
 
+template <> inline int nPacket::Write<CDataFurnitureLayoutData>(CPacket& packet, const CDataFurnitureLayoutData& d) {
+    if (::nPacket::Write(packet, d.m_unItemID) != 0) {
+        if (::nPacket::Write(packet, d.m_ucLayoutID) != 0) {
+            packet.Update();
+            return 1;
+        }
+    }
+    return 0;
+}
+
 template <> inline int nPacket::Read<CDataFurnitureLayout>(CPacket& packet, CDataFurnitureLayout& d) {
     if (::nPacket::Read(packet, d.m_unItemID) != 0) {
         if (::nPacket::Read(packet, d.m_unOmID) != 0) {
@@ -1684,6 +1706,20 @@ template <> inline int nPacket::Write<CDataChangeEquipJobItem>(CPacket& packet, 
         }
     }
     return ret;
+}
+
+template <> inline int nPacket::Write<CDataFurnitureLayoutData>(CPacket& packet, const MtTypedArray<CDataFurnitureLayoutData>& mtar) {
+    u32 num = mtar.mLength;
+    if (num > mtar.mBufsiz) {
+        return 0;
+    }
+    int nRet = ::nPacket::Write(packet, num);
+    if (nRet > 0) {
+        for (u32 i = 0; i < num; i++) {
+            ::nPacket::Write(packet, *mtar.at(i));
+        }
+    }
+    return nRet;
 }
 
 template <> inline int nPacket::Write<CDataEquipJobItem>(CPacket& packet, const MtTypedArray<CDataEquipJobItem>& mtar) {

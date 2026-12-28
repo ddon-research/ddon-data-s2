@@ -585,6 +585,70 @@ inline uCnsDDOIK::uCnsJoint::uCnsJoint() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uCnsDDOIK::setCollisionEnable(bool Enable) {
+    mCollisionEnable = Enable;
+}
+
+inline void uCnsDDOIK::setCollisionMode(uCnsDDOIK::COLLISION_MODE CollisionMode) {
+    mCollisionMode = CollisionMode;
+}
+
+inline void uCnsDDOIK::setDir(uConstraint::DIRECTION Dir) {
+    mDir = Dir;
+}
+
+inline void uCnsDDOIK::setEffLimitMode(uCnsDDOIK::LIMIT_MODE EffLimitMode) {
+    mEffLimitMode = EffLimitMode;
+}
+
+inline void uCnsDDOIK::setEffectorBehavior(uCnsDDOIK::EFFECTOR_BEHAVIOR EffectorBehavior) {
+    mEffectorBehavior = EffectorBehavior;
+}
+
+inline void uCnsDDOIK::setEffectorLimitEnable(bool Enable) {
+    mEffectorLimitEnable = Enable;
+}
+
+inline void uCnsDDOIK::setEnableScale(bool flg) {
+    mUseScale = flg;
+}
+
+inline void uCnsDDOIK::setFit(bool Fit) {
+    mFit = Fit;
+}
+
+inline void uCnsDDOIK::setGroundDistAdapt(bool flg) {
+    mGroundDistAdapt = flg; mLastGroundHit = false;
+}
+
+inline void uCnsDDOIK::setHeelHeight(f32 HeelHeight) {
+    mHeelHeight = 0.0f < HeelHeight ? HeelHeight : 0.0f;
+}
+
+inline void uCnsDDOIK::setJointLimitEnable(bool Enable) {
+    mJointLimitEnable = Enable;
+}
+
+inline void uCnsDDOIK::setJointLimitMode(uCnsDDOIK::LIMIT_MODE JointLimitMode) {
+    mJointLimitMode = JointLimitMode;
+}
+
+inline void uCnsDDOIK::setJointRotMax(s32 Idx, f32 JointRotMax) {
+    mJointInfo[Idx].mRotMax = JointRotMax;
+}
+
+inline void uCnsDDOIK::setJointRotMin(s32 Idx, f32 JointRotMin) {
+    mJointInfo[Idx].mRotMin = JointRotMin;
+}
+
+inline void uCnsDDOIK::setMotionFitDisable(bool disable) {
+    mMotionFitDisable = disable;
+}
+
+inline void uCnsDDOIK::setUp(uConstraint::DIRECTION Up) {
+    mUp = Up;
+}
+
 inline f32 uCnsDDOIK::solve2BoneIK(f32 LenA, f32 LenB, f32 LenC) {
     f32 CsA = (LenA * LenA + LenB * LenB - LenC * LenC) / (2.0f * LenA * LenB);
     if (CsA > 1.0f) CsA = 1.0f;
@@ -627,6 +691,11 @@ inline uCnsDDOIK::JointInfo::JointInfo() {
     mCnsJoint.mpJointInfo = this;
     mIdx = 0;
     mReverse = false;
+}
+
+inline MtAllocator* uCnsDDOIK::JointInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsDDOIK::JointInfo::DTI);
 }
 
 inline bool uCnsDDOIK::JointInfo::setJntNo(s32 JntNo) {

@@ -124,6 +124,17 @@ inline nCaplink::FriendTagFreeReqCtx::FriendTagFreeReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::FriendTagFreeAns::FriendTagFreeAns() {
+    // unproven
+}
+
+__attribute__((used)) inline void nCaplink::FriendTagFreeAns::init() {
+    // unproven
+    ContextListener::init();
+    mTotal = 0;
+    mLimmit = 0;
+}
+
 inline void nCaplink::FriendTagFreeAns::setLimmit(s32 limmit) {
     mLimmit = limmit;
 }

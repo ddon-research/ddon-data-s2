@@ -29,8 +29,12 @@ namespace nEffect { f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX* pIndex, u32 Fra
 using u32 = unsigned int;
 namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
 
-const MtDTI& cParticleGeneratorPolygonStrip::getDTI() const {
-    return cParticleGeneratorPolygonStrip::DTI;
+inline cParticleGeneratorPolygonStrip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorPolygonStrip::MyDTI cParticleGeneratorPolygonStrip::DTI("cParticleGeneratorPolygonStrip", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorPolygonStrip::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorPolygonStrip;
 }
 
 void* cParticleGeneratorPolygonStrip::operator new(size_t sz, u32 align) {
@@ -71,23 +75,33 @@ void cParticleGeneratorPolygonStrip::initParam() {
 }
 
 bool cParticleGeneratorPolygonStrip::allocMemory() {
-    // Approximate from the ELF
     rEffectList::EFL_PARTICLE_POLYGON_STRIP* pPolygonStripParam = static_cast<rEffectList::EFL_PARTICLE_POLYGON_STRIP*>(mpParticleParam);
+    u32 drawBuffSize = ((pPolygonStripParam->SplineDivideNum + 1) * 2u * sizeof(MtVector4) + pPolygonStripParam->LineOfsNum * 40 + 15) & ~15u;
     if (pPolygonStripParam->LayerDivideNum != 0) {
-        if (mpOwner->updateDrawBuffSize((((((((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pPolygonStripParam) + 368)) >> 19) & 0x1FE0u) + 32u) & 0x3FE0u) + (pPolygonStripParam->LineOfsNum * 40u)) + 15u) & 0xFFFFFFF0u) + (pPolygonStripParam->LayerDivideNum * 128u)) + 512u)) {
-            return initParticleMoveParam(0u);
-        }
-    } else {
-        if (mpOwner->updateDrawBuffSize((((((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pPolygonStripParam) + 368)) >> 19) & 0x1FE0u) + 32u) & 0x3FE0u) + (pPolygonStripParam->LineOfsNum * 40u)) + 15u) & 0xFFFFFFF0u)) {
-            return initParticleMoveParam(0u);
-        }
+        drawBuffSize += (pPolygonStripParam->LayerDivideNum + 4) * 128;
     }
-    return false;
+    if (!mpOwner->updateDrawBuffSize(drawBuffSize)) {
+        return false;
+    }
+    return initParticleMoveParam(0);
 }
 
-__attribute__((weak)) void cParticleGeneratorPolygonStrip::applyWorldOffset(const MtVector3& Offset) {
-    DDON_STUB("cParticleGeneratorPolygonStrip::applyWorldOffset")
-    /* stub */
+void cParticleGeneratorPolygonStrip::applyWorldOffset(const MtVector3& Offset) {
+    cParticleGenerator::applyWorldOffset(Offset);
+    cPolygonStrip* pPolygonStrip = static_cast<cPolygonStrip*>(mpMoveTopParticle);
+    if (pPolygonStrip != nullptr) {
+        u32 ofsNum = pPolygonStrip->getLineOfsNum();
+        while (pPolygonStrip != nullptr) {
+            pPolygonStrip->applyWorldOffset(Offset);
+            pPolygonStrip->applyWorldOffsetStripPos(Offset);
+            MtVector3* pPosArray = reinterpret_cast<MtVector3*>(getParticlePosBuff(pPolygonStrip));
+            for (u32 ctr = 0; ctr < ofsNum; ctr++) {
+                pPosArray[ctr] += Offset;
+                pPosArray[ofsNum + ctr] += Offset;
+            }
+            pPolygonStrip = static_cast<cPolygonStrip*>(pPolygonStrip->getNext());
+        }
+    }
 }
 
 void cParticleGeneratorPolygonStrip::updateConst() {
@@ -113,9 +127,103 @@ void cParticleGeneratorPolygonStrip::updateConst() {
     }
 }
 
-__attribute__((weak)) void cParticleGeneratorPolygonStrip::update() {
-    DDON_STUB("cParticleGeneratorPolygonStrip::update")
-    /* stub */
+void cParticleGeneratorPolygonStrip::calcPolygonStripOldPos(cPolygonStrip* pPolygonStrip) {
+    MtMatrix mat = calcParticleMatrix(pPolygonStrip->getFlag(), pPolygonStrip->mRot[pPolygonStrip->getOldDataIndex()], getParticleMoveCommon(pPolygonStrip)->mCurDir.normalize(), pPolygonStrip->getOldScale());
+    MtVector3 vec;
+    switch (mParticleRotAxisType) {
+    case 0:
+        vec = MtVector3::AxisX;
+        break;
+    case 1:
+        vec = MtVector3(-1.0f, 0.0f, 0.0f);
+        break;
+    case 2:
+        vec = MtVector3::AxisY;
+        break;
+    case 3:
+        vec = MtVector3(0.0f, -1.0f, 0.0f);
+        break;
+    case 4:
+    case 6:
+        vec = MtVector3::AxisZ;
+        break;
+    case 5:
+        vec = MtVector3(0.0f, 0.0f, -1.0f);
+        break;
+    default:
+        vec = MtVector3::Zero;
+        break;
+    }
+    vec = vec.transformNormal(mat);
+    pPolygonStrip->mStripPos[pPolygonStrip->getOldDataIndex()][0] = pPolygonStrip->getOldPos() + vec * ((1.0f - pPolygonStrip->mWidthPlaceRate) * pPolygonStrip->mWidth[pPolygonStrip->getOldDataIndex()]);
+    pPolygonStrip->mStripPos[pPolygonStrip->getOldDataIndex()][1] = pPolygonStrip->getOldPos() - vec * (pPolygonStrip->mWidthPlaceRate * pPolygonStrip->mWidth[pPolygonStrip->getOldDataIndex()]);
+}
+
+void cParticleGeneratorPolygonStrip::calcPolygonStripCurPos(cPolygonStrip* pPolygonStrip) {
+    MtMatrix mat = calcParticleMatrix(pPolygonStrip->getFlag(), pPolygonStrip->mRot[pPolygonStrip->getCurDataIndex()], getParticleMoveCommon(pPolygonStrip)->mCurDir.normalize(), pPolygonStrip->getCurScale());
+    MtVector3 vec;
+    switch (mParticleRotAxisType) {
+    case 4:
+    case 6:
+        vec = MtVector3::AxisZ;
+        break;
+    case 0:
+        vec = MtVector3::AxisX;
+        break;
+    case 2:
+        vec = MtVector3::AxisY;
+        break;
+    case 1:
+        vec = MtVector3(-1.0f, 0.0f, 0.0f);
+        break;
+    case 3:
+        vec = MtVector3(0.0f, -1.0f, 0.0f);
+        break;
+    case 5:
+        vec = MtVector3(0.0f, 0.0f, -1.0f);
+        break;
+    default:
+        vec = MtVector3::Zero;
+        break;
+    }
+    vec = vec.transformNormal(mat);
+    pPolygonStrip->mStripPos[pPolygonStrip->getCurDataIndex()][0] = pPolygonStrip->getCurPos() + vec * ((1.0f - pPolygonStrip->mWidthPlaceRate) * pPolygonStrip->mWidth[pPolygonStrip->getCurDataIndex()]);
+    pPolygonStrip->mStripPos[pPolygonStrip->getCurDataIndex()][1] = pPolygonStrip->getCurPos() - vec * (pPolygonStrip->mWidthPlaceRate * pPolygonStrip->mWidth[pPolygonStrip->getCurDataIndex()]);
+}
+
+void cParticleGeneratorPolygonStrip::update() {
+    cPolygonStrip* pPolygonStrip = static_cast<cPolygonStrip*>(mpMoveTopParticle);
+    if (pPolygonStrip == nullptr) {
+        return;
+    }
+    f32 inpRate = mTimeInterpolationRate;
+    bool correctFlag = (mpJoint->mConstUpdateFlag || mConstUpdateFlag) && mpOwner->getDeltaTimeRate() > 1.0f;
+    u32 ofsNum = pPolygonStrip->getLineOfsNum();
+    u32 loopNum = mpOwner->getLoopNum();
+    if (loopNum > ofsNum) {
+        loopNum = ofsNum;
+    }
+    while (pPolygonStrip != nullptr) {
+        pPolygonStrip->prefetch4();
+        MtVector3* pPosArray = reinterpret_cast<MtVector3*>(getParticlePosBuff(pPolygonStrip));
+        MtVector3 correctOfs0;
+        MtVector3 correctOfs1;
+        if (correctFlag) {
+            correctOfs0 = pPosArray[0];
+            correctOfs1 = pPosArray[ofsNum];
+        }
+        pPosArray[0] = MtVector3::lerp(pPolygonStrip->mStripPos[pPolygonStrip->mOldDataIndex][0], pPolygonStrip->mStripPos[pPolygonStrip->mCurDataIndex][0], inpRate);
+        pPosArray[ofsNum] = MtVector3::lerp(pPolygonStrip->mStripPos[pPolygonStrip->mOldDataIndex][1], pPolygonStrip->mStripPos[pPolygonStrip->mCurDataIndex][1], inpRate);
+        if (correctFlag) {
+            correctOfs0 = pPosArray[0] - correctOfs0;
+            correctOfs1 = pPosArray[ofsNum] - correctOfs1;
+            for (u32 ctr = 1; ctr < loopNum; ctr++) {
+                pPosArray[ctr] += correctOfs0;
+                pPosArray[ofsNum + ctr] += correctOfs1;
+            }
+        }
+        pPolygonStrip = static_cast<cPolygonStrip*>(pPolygonStrip->getNext());
+    }
 }
 
 void cParticleGeneratorPolygonStrip::draw(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
@@ -128,9 +236,33 @@ void cParticleGeneratorPolygonStrip::draw(cDraw* pDraw, s32 Transparency, u8* pD
     }
 }
 
+__attribute__((weak)) void cParticleGeneratorPolygonStrip::drawParticlePolygonStripLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPolygonStrip::drawParticlePolygonStripLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorPolygonStrip::drawParticleCullingPolygonStripLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorPolygonStrip::drawParticleCullingPolygonStripLoop")
+    /* stub */
+}
+
 __attribute__((weak)) bool cParticleGeneratorPolygonStrip::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
     DDON_STUB("cParticleGeneratorPolygonStrip::initParticle")
     return {};
+}
+
+void cParticleGeneratorPolygonStrip::initPolygonStripPos(cPolygonStrip* pPolygonStrip) {
+    calcPolygonStripCurPos(pPolygonStrip);
+    pPolygonStrip->initOldStripPos();
+    u32 ofsNum = pPolygonStrip->getLineOfsNum();
+    MtVector3* pPosArray = reinterpret_cast<MtVector3*>(getParticlePosBuff(pPolygonStrip));
+    MtVector3 pos0 = pPolygonStrip->getCurStripPos(0);
+    MtVector3 pos1 = pPolygonStrip->getCurStripPos(1);
+    for (u32 ctr = 0; ctr < ofsNum; ctr++) {
+        pPosArray[ctr] = pos0;
+        pPosArray[ofsNum + ctr] = pos1;
+    }
+    pPolygonStrip->initTimer(0, static_cast<rEffectList::EFL_PARTICLE_POLYGON_STRIP*>(mpParticleParam)->FollowFrame.calcRange(getParticleRand()));
 }
 
 bool cParticleGeneratorPolygonStrip::moveParticleLoop() {
@@ -219,42 +351,40 @@ bool cParticleGeneratorPolygonStrip::moveParticlePolygonStrip(cParticle* pPartic
     return true;
 }
 
-void cParticleGeneratorPolygonStrip::initPolygonStripPos(cPolygonStrip* pPolygonStrip) {
-    calcPolygonStripCurPos(pPolygonStrip);
-    pPolygonStrip->initOldStripPos();
-    u32 ofsNum = pPolygonStrip->getLineOfsNum();
-    MtVector3* pPosArray = reinterpret_cast<MtVector3*>(getParticlePosBuff(pPolygonStrip));
-    MtVector3 pos0 = pPolygonStrip->getCurStripPos(0);
-    MtVector3 pos1 = pPolygonStrip->getCurStripPos(1);
-    for (u32 ctr = 0; ctr < ofsNum; ctr++) {
-        pPosArray[ctr] = pos0;
-        pPosArray[ofsNum + ctr] = pos1;
+void cParticleGeneratorPolygonStrip::movePolygonStripPos(cPolygonStrip* pPolygonStrip) {
+    if (pPolygonStrip->getStatus() & cParticle::PTCL_STATUS_FOLLOW_CANCEL) {
+        return;
     }
-    pPolygonStrip->initTimer(0, static_cast<rEffectList::EFL_PARTICLE_POLYGON_STRIP*>(mpParticleParam)->FollowFrame.calcRange(getParticleRand()));
+    if (mpOwner->getStatus() & uEffect::STATUS_CHAIN_RESET) {
+        initPolygonStripPos(pPolygonStrip);
+    }
+    calcPolygonStripCurPos(pPolygonStrip);
+    if (mpJoint->mConstUpdateFlag || mConstUpdateFlag) {
+        calcPolygonStripOldPos(pPolygonStrip);
+    }
+    MtVector3* pPosArray = reinterpret_cast<MtVector3*>(getParticlePosBuff(pPolygonStrip));
+    u32 ofsNum = pPolygonStrip->getLineOfsNum();
+    for (u32 ctr = ofsNum - 1; ctr > 0; --ctr) {
+        pPosArray[ctr] = pPosArray[ctr - 1];
+        pPosArray[ofsNum + ctr] = pPosArray[ofsNum + ctr - 1];
+    }
+    pPosArray[0] = pPolygonStrip->getCurStripPos(0);
+    pPosArray[ofsNum] = pPolygonStrip->getCurStripPos(1);
+    if (pPolygonStrip->mStripTimer < pPolygonStrip->getLineOfsNum()) {
+        ++pPolygonStrip->mStripTimer;
+    }
+    if (pPolygonStrip->mFollowTimer != 0) {
+        --pPolygonStrip->mFollowTimer;
+        if (pPolygonStrip->mFollowTimer == 0) {
+            pPolygonStrip->initOldStripPos();
+            pPolygonStrip->enableStatus(cParticle::PTCL_STATUS_FOLLOW_CANCEL);
+            getParticleMoveCommon(pPolygonStrip)->mMoveRno = cParticle::PTCL_MOVE_RNO_STOP;
+        }
+    }
 }
 
-__attribute__((weak)) void cParticleGeneratorPolygonStrip::movePolygonStripPos(cPolygonStrip* pPolygonStrip) {
-    DDON_STUB("cParticleGeneratorPolygonStrip::movePolygonStripPos")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPolygonStrip::calcPolygonStripOldPos(cPolygonStrip* pPolygonStrip) {
-    DDON_STUB("cParticleGeneratorPolygonStrip::calcPolygonStripOldPos")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPolygonStrip::calcPolygonStripCurPos(cPolygonStrip* pPolygonStrip) {
-    DDON_STUB("cParticleGeneratorPolygonStrip::calcPolygonStripCurPos")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPolygonStrip::drawParticlePolygonStripLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPolygonStrip::drawParticlePolygonStripLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorPolygonStrip::drawParticleCullingPolygonStripLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorPolygonStrip::drawParticleCullingPolygonStripLoop")
+__attribute__((weak)) void cParticleGeneratorPolygonStrip::drawDividePolygonStrip(cPrim* pPrim, cPolygonStrip* pPolygonStrip, u8* pDrawBuff, const cPrimDrawParam& DrawParam) {
+    DDON_STUB("cParticleGeneratorPolygonStrip::drawDividePolygonStrip")
     /* stub */
 }
 
@@ -263,19 +393,9 @@ __attribute__((weak)) void cParticleGeneratorPolygonStrip::drawPolygonStrip(cPri
     /* stub */
 }
 
-__attribute__((weak)) void cParticleGeneratorPolygonStrip::drawDividePolygonStrip(cPrim* pPrim, cPolygonStrip* pPolygonStrip, u8* pDrawBuff, const cPrimDrawParam& DrawParam) {
-    DDON_STUB("cParticleGeneratorPolygonStrip::drawDividePolygonStrip")
-    /* stub */
-}
-
 __attribute__((weak)) u32 cParticleGeneratorPolygonStrip::calcPolygonStripPos(cPolygonStrip* pPolygonStrip, u8* pDrawBuff, const cPrimDrawParam& DrawParam) {
     DDON_STUB("cParticleGeneratorPolygonStrip::calcPolygonStripPos")
     return {};
-}
-
-__attribute__((weak)) void cParticleGeneratorPolygonStrip::drawDividePolygonStripPrim(cPrim* pPrim, nPrim::Vertex* pVertexBuff, const nPrim::Material& Material, s32 Zofs, s32 Depth, s32 Volume, bool NormalFlag, u32 LayerDivideNum) {
-    DDON_STUB("cParticleGeneratorPolygonStrip::drawDividePolygonStripPrim")
-    /* stub */
 }
 
 bool cParticleGeneratorPolygonStrip::setPolygonStripVertexPattern(cPolygonStrip* pPolygonStrip, nPrim::TexCoord* pCoord) {
@@ -317,11 +437,12 @@ bool cParticleGeneratorPolygonStrip::setPolygonStripVertexPattern(cPolygonStrip*
     return false;
 }
 
-inline cParticleGeneratorPolygonStrip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) void cParticleGeneratorPolygonStrip::drawDividePolygonStripPrim(cPrim* pPrim, nPrim::Vertex* pVertexBuff, const nPrim::Material& Material, s32 Zofs, s32 Depth, s32 Volume, bool NormalFlag, u32 LayerDivideNum) {
+    DDON_STUB("cParticleGeneratorPolygonStrip::drawDividePolygonStripPrim")
+    /* stub */
+}
 
-cParticleGeneratorPolygonStrip::MyDTI cParticleGeneratorPolygonStrip::DTI("cParticleGeneratorPolygonStrip", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorPolygonStrip::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorPolygonStrip;
+const MtDTI& cParticleGeneratorPolygonStrip::getDTI() const {
+    return cParticleGeneratorPolygonStrip::DTI;
 }
 

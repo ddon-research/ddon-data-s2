@@ -40,112 +40,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uOmSwingInstancing::getDTI() const {
-    return uOmSwingInstancing::DTI;
-}
-
-void* uOmSwingInstancing::operator new(size_t sz, u32 align) {
-    return uOmSwingInstancing::getAllocator()->memAlloc(sz, align, uOmSwingInstancing::DTI.getID());
-}
-
-uOmSwingInstancing::uOmSwingInstancing() {
-    mWorldOffset = MtVector3::Zero;
-    mHoldNum = 0;
-    for (u32 i = 0; i < HOLD_MAX; i++) {
-        mResID[i] = 0;
-        mHoldID[i] = 0;
-    }
-}
-
-uOmSwingInstancing::~uOmSwingInstancing() {
-    DDON_STUB("uOmSwingInstancing::~uOmSwingInstancing")
-    /* stub */
-}
-
-void uOmSwingInstancing::createProperty(MtPropertyList& s) {
-    uParentuOmSwingModel::createProperty(s);
-}
-
-bool uOmSwingInstancing::delInstance(u64 resID) {
-    if (scePthreadMutexLock(&mCS.mCSection) == 0) {
-        if (mHoldNum != 0) {
-            u32 v0_0 = mHoldNum;
-            u32 j = 0;
-            u32 v1_2;
-            u32 v2_0;
-            u32 v3_0;
-            for (;;) {
-                if (resID == mResID[j]) {
-                    mInstance.delInstance(mHoldID[j]);
-                    if ((j + 1u) >= mHoldNum) {
-                        v2_0 = mHoldNum;
-                    } else {
-                        v1_2 = j;
-                        for (;;) {
-                            mHoldID[v1_2] = mHoldID[v1_2 + 1u];
-                            mResID[v1_2] = mResID[v1_2 + 1u];
-                            if ((v1_2 + 2u) < mHoldNum) {
-                                v1_2 += 1u;
-                            } else {
-                                v2_0 = mHoldNum;
-                                break;
-                            }
-                        }
-                    }
-                    mHoldNum = v2_0 - 1u;
-                    v3_0 = v2_0 - 1u;
-                } else {
-                    v3_0 = v0_0;
-                }
-                if ((j + 1u) < v3_0) {
-                    v0_0 = v3_0;
-                    j += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-        if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
-            return mHoldNum != 0;
-        }
-    }
-    abort();
-}
-
-__attribute__((weak)) void uOmSwingInstancing::addInstance(MtMatrix* pMat, u32 MatNum, u64 resID, bool isFade) {
-    DDON_STUB("uOmSwingInstancing::addInstance")
-    /* stub */
-}
-
-void uOmSwingInstancing::init(s32 omNumber) {
-}
-
-void uOmSwingInstancing::setup() {
-    this->uOmSwingModel::setup();
-    (&mInstance)->setup();
-}
-
-__attribute__((weak)) void uOmSwingInstancing::move() {
-    DDON_STUB("uOmSwingInstancing::move")
-    /* stub */
-}
-
-void uOmSwingInstancing::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mWmat.m[3] += MtVector4(offset, 0.0f);
-    if (mpParent == nullptr) {
-        mPos += offset;
-    }
-    mWorldOffset = offset;
-    mWorldAbsOffset = absolute_offset;
-}
-
-__attribute__((weak)) MtObject* uOmSwingInstancing::MyDTI::newInstance() const {
-    DDON_STUB("uOmSwingInstancing::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& uOmSwingModelInstancing::getDTI() const {
-    return uOmSwingModelInstancing::DTI;
+MtObject* uOmSwingModelInstancing::MyDTI::newInstance() const {
+    return new (16u) uOmSwingModelInstancing;
 }
 
 void uOmSwingModelInstancing::move() {
@@ -158,6 +54,66 @@ void uOmSwingModelInstancing::move() {
         }
         mInstance.updateLODParam(&ModelInfo);
         mInstance.move();
+    }
+}
+
+void uOmSwingModelInstancing::drawModelNonSkinInstance(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
+    if (isPossibleDrawFromDrawBuffer() == false) {
+        return;
+    }
+    if (pdraw->getDrawMode() & nDraw::MODE_MOTIONBLUR) {
+        return;
+    }
+    
+    const rModel::PRIMITIVE_INFO* pprim = pmod->getPrimitives();
+    u32 prim_num = pmod->getPrimitiveNum();
+    nDraw::VertexBuffer* pvbuf = pmod->getVertexBuffer();
+    if (prim_num == 0) {
+        return;
+    }
+    
+    s32 material = -1;
+    pdraw->setIndexBuffer(pmod->getIndexBuffer(), 0);
+    
+    bool light_cull = false;
+    if ((mLightAttr & LIGHT_PARTS_CULLING) && (pdraw->getDrawMode() & (nDraw::MODE_DEFAULT | nDraw::MODE_REFLECTION | nDraw::MODE_ENV | nDraw::MODE_REFRACTION))) {
+        light_cull = true;
+    }
+    bool is_cached = mCacheMode != CACHE_NONE;
+    
+    for (u32 i = 0; i < prim_num; i++) {
+        const rModel::PRIMITIVE_INFO* pp = &pprim[i];
+    
+        if (isPartsDisp(pp->parts_no) == false || pp->disp == 0) {
+            continue;
+        }
+        if ((pp->draw_mode & pdraw->getDrawMode()) == 0) {
+            continue;
+        }
+    
+        if (material != pp->material_no) {
+            if (material >= 0) {
+                pdraw->endMaterial();
+            }
+            material = pp->material_no;
+            pdraw->beginMaterial(pmaterials[material]);
+        }
+    
+        setPrimState(pdraw, pp);
+        pdraw->setVertexBuffer(0, pvbuf, pp->vertex_stride, pp->vertex_base);
+    
+        if (light_cull && !is_cached) {
+            MtSphere bs = pp->boundary->sphere.transform(mWmat);
+            sScene::getInstance()->setLightState(pdraw, mLightGroup, mMaxLightNum, bs);
+        }
+    
+        pdraw->beginDraw();
+        drawInstance(pdraw, pp, pmaterials[pp->material_no]);
+        pdraw->endDraw();
+    }
+    
+    if (material >= 0) {
+        pdraw->endMaterial();
     }
 }
 
@@ -240,68 +196,150 @@ void uOmSwingModelInstancing::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Mater
     pdraw->setFunction(0xc270e61cu, 0xc270e61cu);
 }
 
-void uOmSwingModelInstancing::drawModelNonSkinInstance(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
-    if (isPossibleDrawFromDrawBuffer() == false) {
-        return;
-    }
-    if (pdraw->getDrawMode() & nDraw::MODE_MOTIONBLUR) {
-        return;
-    }
-    
-    const rModel::PRIMITIVE_INFO* pprim = pmod->getPrimitives();
-    u32 prim_num = pmod->getPrimitiveNum();
-    nDraw::VertexBuffer* pvbuf = pmod->getVertexBuffer();
-    if (prim_num == 0) {
-        return;
-    }
-    
-    s32 material = -1;
-    pdraw->setIndexBuffer(pmod->getIndexBuffer(), 0);
-    
-    bool light_cull = false;
-    if ((mLightAttr & LIGHT_PARTS_CULLING) && (pdraw->getDrawMode() & (nDraw::MODE_DEFAULT | nDraw::MODE_REFLECTION | nDraw::MODE_ENV | nDraw::MODE_REFRACTION))) {
-        light_cull = true;
-    }
-    bool is_cached = mCacheMode != CACHE_NONE;
-    
-    for (u32 i = 0; i < prim_num; i++) {
-        const rModel::PRIMITIVE_INFO* pp = &pprim[i];
-    
-        if (isPartsDisp(pp->parts_no) == false || pp->disp == 0) {
-            continue;
-        }
-        if ((pp->draw_mode & pdraw->getDrawMode()) == 0) {
-            continue;
-        }
-    
-        if (material != pp->material_no) {
-            if (material >= 0) {
-                pdraw->endMaterial();
-            }
-            material = pp->material_no;
-            pdraw->beginMaterial(pmaterials[material]);
-        }
-    
-        setPrimState(pdraw, pp);
-        pdraw->setVertexBuffer(0, pvbuf, pp->vertex_stride, pp->vertex_base);
-    
-        if (light_cull && !is_cached) {
-            MtSphere bs = pp->boundary->sphere.transform(mWmat);
-            sScene::getInstance()->setLightState(pdraw, mLightGroup, mMaxLightNum, bs);
-        }
-    
-        pdraw->beginDraw();
-        drawInstance(pdraw, pp, pmaterials[pp->material_no]);
-        pdraw->endDraw();
-    }
-    
-    if (material >= 0) {
-        pdraw->endMaterial();
+MtObject* uOmSwingInstancing::MyDTI::newInstance() const {
+    return new (16u) uOmSwingInstancing;
+}
+
+void* uOmSwingInstancing::operator new(size_t sz, u32 align) {
+    return uOmSwingInstancing::getAllocator()->memAlloc(sz, align, uOmSwingInstancing::DTI.getID());
+}
+
+uOmSwingInstancing::uOmSwingInstancing() {
+    mWorldOffset = MtVector3::Zero;
+    mHoldNum = 0;
+    for (u32 i = 0; i < HOLD_MAX; i++) {
+        mResID[i] = 0;
+        mHoldID[i] = 0;
     }
 }
 
-MtObject* uOmSwingModelInstancing::MyDTI::newInstance() const {
-    return new (16u) uOmSwingModelInstancing;
+uOmSwingInstancing::~uOmSwingInstancing() {
+}
+
+void uOmSwingInstancing::createProperty(MtPropertyList& s) {
+    uParentuOmSwingModel::createProperty(s);
+}
+
+void uOmSwingInstancing::setup() {
+    this->uOmSwingModel::setup();
+    (&mInstance)->setup();
+}
+
+void uOmSwingInstancing::init(s32 omNumber) {
+}
+
+void uOmSwingInstancing::move() {
+    uOmSwingModelInstancing::move();
+    if (getSwing() != nullptr) {
+        if (sFlag::getInstance()->chkFlag_SystemFix(5)) {
+            if (sGame::getInstance()->isEventTreeHIGH()) {
+                setLODType(LOD_HIGH);
+            } else {
+                setLODType(LOD_AUTO);
+            }
+        } else {
+            setLODType(LOD_AUTO);
+        }
+    }
+}
+
+bool uOmSwingInstancing::delInstance(u64 resID) {
+    if (scePthreadMutexLock(&mCS.mCSection) == 0) {
+        if (mHoldNum != 0) {
+            u32 v0_0 = mHoldNum;
+            u32 j = 0;
+            u32 v1_2;
+            u32 v2_0;
+            u32 v3_0;
+            for (;;) {
+                if (resID == mResID[j]) {
+                    mInstance.delInstance(mHoldID[j]);
+                    if ((j + 1u) >= mHoldNum) {
+                        v2_0 = mHoldNum;
+                    } else {
+                        v1_2 = j;
+                        for (;;) {
+                            mHoldID[v1_2] = mHoldID[v1_2 + 1u];
+                            mResID[v1_2] = mResID[v1_2 + 1u];
+                            if ((v1_2 + 2u) < mHoldNum) {
+                                v1_2 += 1u;
+                            } else {
+                                v2_0 = mHoldNum;
+                                break;
+                            }
+                        }
+                    }
+                    mHoldNum = v2_0 - 1u;
+                    v3_0 = v2_0 - 1u;
+                } else {
+                    v3_0 = v0_0;
+                }
+                if ((j + 1u) < v3_0) {
+                    v0_0 = v3_0;
+                    j += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
+            return mHoldNum != 0;
+        }
+    }
+    abort();
+}
+
+void uOmSwingInstancing::addInstance(MtMatrix* pMat, u32 MatNum, u64 resID, bool isFade) {
+    if (mHoldNum + 1 >= HOLD_MAX) {
+        return;
+    }
+    mCS.lock();
+    s32 id = mInstance.getId();
+    if (id >= 0) {
+        mHoldID[mHoldNum] = id;
+        mResID[mHoldNum] = resID;
+        mHoldNum++;
+        const cOmParam* pparam = nullptr;
+        if (mpControl != nullptr) {
+            pparam = mpControl->getOmParam();
+        }
+        if (pparam == nullptr && mpTree != nullptr) {
+            pparam = mpTree->mpOmParam;
+        }
+        if (pparam != nullptr) {
+            if ((pparam->mDetailBehavior & 0x20000) != 0) {
+                mInstance.setCamFadeEnable(false);
+            } else {
+                mInstance.setCamFadeEnable(true);
+            }
+        }
+        if (isFade) {
+            mInstance.setFadeInFrame(8.0f);
+            mInstance.setFadeOutFrame(8.0f);
+        } else {
+            mInstance.setFadeInFrame(0.0f);
+            mInstance.setFadeOutFrame(0.0f);
+        }
+        mInstance.addInstance(id, pMat, MatNum, isFade);
+    }
+    mCS.unlock();
+}
+
+void uOmSwingInstancing::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mWmat.m[3] += MtVector4(offset, 0.0f);
+    if (mpParent == nullptr) {
+        mPos += offset;
+    }
+    mWorldOffset = offset;
+    mWorldAbsOffset = absolute_offset;
+}
+
+const MtDTI& uOmSwingModelInstancing::getDTI() const {
+    return uOmSwingModelInstancing::DTI;
+}
+
+const MtDTI& uOmSwingInstancing::getDTI() const {
+    return uOmSwingInstancing::DTI;
 }
 
 inline uOmSwingModelInstancing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -321,4 +359,6 @@ template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::move();
 template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::setup();
 
 template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::sync();
+
+template uInstancing<uOmSwingModel, cInstancingFromMatrices>::~uInstancing();
 

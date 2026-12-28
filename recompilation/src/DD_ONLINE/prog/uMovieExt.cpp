@@ -22,16 +22,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uMovieExt::getDTI() const {
-    return uMovieExt::DTI;
-}
-
 inline uMovieExt::uMovieExt() {
     mpIPF = nullptr;
     snprintf(&mFileName[0], 64ul, "");
     mAudioEnable = true;
     mIsLoop = false;
     mResult = RESULT_NONE;
+}
+
+inline uMovieExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uMovieExt::MyDTI uMovieExt::DTI("uMovieExt", &::uMovie::DTI, 792ul, 0u, 0u);
+
+MtObject* uMovieExt::MyDTI::newInstance() const {
+    return new (16u) uMovieExt;
 }
 
 uMovieExt::~uMovieExt() {
@@ -127,11 +131,7 @@ void uMovieExt::move() {
     }
 }
 
-inline uMovieExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uMovieExt::MyDTI uMovieExt::DTI("uMovieExt", &::uMovie::DTI, 792ul, 0u, 0u);
-
-MtObject* uMovieExt::MyDTI::newInstance() const {
-    return new (16u) uMovieExt;
+const MtDTI& uMovieExt::getDTI() const {
+    return uMovieExt::DTI;
 }
 

@@ -34,8 +34,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEmParamCtrl::getDTI() const {
-    return cpEmParamCtrl::DTI;
+inline cpEmParamCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEmParamCtrl::MyDTI cpEmParamCtrl::DTI("cpEmParamCtrl", &::cpComponent::DTI, 88ul, 0u, 0u);
+
+MtObject* cpEmParamCtrl::MyDTI::newInstance() const {
+    return new (16u) cpEmParamCtrl;
 }
 
 void* cpEmParamCtrl::operator new(size_t sz, u32 align) {
@@ -60,6 +64,11 @@ void cpEmParamCtrl::setup() {
             pModel->update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpEmParamCtrl::update, "");
         }
     }
+}
+
+void cpEmParamCtrl::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpEnemy = static_cast<uEnemy*>(pOwner);
 }
 
 void cpEmParamCtrl::update() {
@@ -89,11 +98,6 @@ void cpEmParamCtrl::update() {
     mpEnemy->mGuardComponent.mpHpDamageCtrl->mShakeInfo.reCalcCureSpeedRate();
 }
 
-void cpEmParamCtrl::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpEnemy = static_cast<uEnemy*>(pOwner);
-}
-
 void cpEmParamCtrl::updatePtr() {
     this->cpComponent::updatePtr();
     if (mpEnemy == nullptr) {
@@ -107,6 +111,11 @@ void cpEmParamCtrl::updatePtr() {
 
 __attribute__((weak)) void cpEmParamCtrl::calcSetStatus(cpEmParamCtrl::PARAM_TYPE type, nEnemy::PARAM_RESET_TYPE resetType) {
     DDON_STUB("cpEmParamCtrl::calcSetStatus")
+    /* stub */
+}
+
+__attribute__((weak)) void cpEmParamCtrl::callCalcFunc(cpEmParamCtrl::PARAM_TYPE type, cpEmParamCtrl::stTempInfoSet tempInfo, nEnemy::PARAM_RESET_TYPE resetType) {
+    DDON_STUB("cpEmParamCtrl::callCalcFunc")
     /* stub */
 }
 
@@ -142,14 +151,72 @@ void cpEmParamCtrl::calcOcdEnduranceMax(u32 OcdUID, nEnemy::PARAM_RESET_TYPE res
     calcOcdEnduranceMax(OcdUID, tempInfo, isReset);
 }
 
-__attribute__((weak)) void cpEmParamCtrl::callCalcFunc(cpEmParamCtrl::PARAM_TYPE type, cpEmParamCtrl::stTempInfoSet tempInfo, nEnemy::PARAM_RESET_TYPE resetType) {
-    DDON_STUB("cpEmParamCtrl::callCalcFunc")
-    /* stub */
+void cpEmParamCtrl::calcOcdEnduranceMax(u32 OcdUID, cpEmParamCtrl::stTempInfoSet& info, bool reset) {
+    const cOcdStatusParamRes* pStatusResData = info.mpOcdCtrl->getOcdStatusParamResData(OcdUID);
+    cOcdStatusParam* pStatusParam = info.mpOcdCtrl->getStatusParam(OcdUID);
+    cOcdImmuneParam* pImmuneParam = info.mpOcdCtrl->getImmuneParam(OcdUID);
+    if (pImmuneParam && pStatusParam && pStatusResData) {
+        f32 enduranceMax = pStatusResData->getEndurance() * info.mpLvUpParam->mOcd_Cor;
+        f32 namedAdj = 1.0f;
+        const cNamedParam* pNamedParam = mpEnemy->getNamedParam();
+        if (pNamedParam) {
+            namedAdj = static_cast<f32>(pNamedParam->getOcdEndurance()) / 100.0f;
+        }
+        enduranceMax *= namedAdj;
+        u32 immuneNum = pImmuneParam->getImmuneLv();
+        f32 rate = 1.0f;
+        for (u32 i = 0; i < immuneNum; ++i) {
+            rate *= pImmuneParam->getImmuneRate();
+        }
+        enduranceMax *= rate;
+        pStatusParam->setEnduranceMax(enduranceMax);
+        if (reset) {
+            pStatusParam->setEndurance(enduranceMax);
+        }
+        if (pStatusParam->getEndurance() > enduranceMax) {
+            pStatusParam->setEndurance(enduranceMax);
+        }
+    }
 }
 
-__attribute__((weak)) void cpEmParamCtrl::calcHpMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
-    DDON_STUB("cpEmParamCtrl::calcHpMax")
-    /* stub */
+void cpEmParamCtrl::calcHpMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
+    cContextInterface& context = mpEnemy->getContextInterface();
+    rParentRegionStatusParam* pParam = mpEnemy->getHpDamageCtrlPtr()->getResParentRegion();
+    if (pParam != nullptr) {
+        for (u32 i = 0; i < pParam->getDataNum(); i++) {
+            const cParentRegionStatusParam* pData = pParam->getData(i);
+            if (pData == nullptr) {
+                continue;
+            }
+            u32 regionNo = pData->mNo;
+            if (!mpEnemy->isUsedPRegion(regionNo)) {
+                continue;
+            }
+            f64 HpMax = static_cast<f64>(pData->mHpMax) * info.mpLvUpParam->mHp_Cor[0];
+            f32 namedAdj = 1.0f;
+            const cNamedParam* pNamedParam = mpEnemy->getNamedParam();
+            if (pNamedParam != nullptr) {
+                if (regionNo == 0) {
+                    namedAdj = pNamedParam->getHpRate() / 100.0f;
+                } else {
+                    namedAdj = pNamedParam->getHpSub() / 100.0f;
+                }
+            }
+            HpMax *= namedAdj;
+            const cDamageSpecialAdj* pSpAdj = sObjCollision::getInstance()->getDamageSpecialAdj(static_cast<nObjCollision::DAMAGE_SPECIAL_ADJ>(info.mpEnemyParam->mDamageSpecialAdjType));
+            if (pSpAdj != nullptr) {
+                HpMax *= pSpAdj->mDamageRate;
+            }
+            context.setHpMax(static_cast<HP_DATATYPE>(HpMax), regionNo);
+            if (reset) {
+                context.setHp(context.getHpMax(regionNo), regionNo);
+            }
+            if (context.getHp(regionNo) > HpMax) {
+                context.setHp(static_cast<HP_DATATYPE>(HpMax), regionNo);
+            }
+        }
+    }
+    context.setHpMax_calc(true);
 }
 
 void cpEmParamCtrl::calcShpMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
@@ -179,24 +246,131 @@ void cpEmParamCtrl::calcShpMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
     }
 }
 
-__attribute__((weak)) void cpEmParamCtrl::calcBlpMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
-    DDON_STUB("cpEmParamCtrl::calcBlpMax")
-    /* stub */
+void cpEmParamCtrl::calcBlpMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
+    rParentRegionStatusParam* pParam = mpEnemy->getHpDamageCtrlPtr()->getResParentRegion();
+    if (pParam == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < pParam->getDataNum(); i++) {
+        const cParentRegionStatusParam* pData = pParam->getData(i);
+        if (pData == nullptr) {
+            continue;
+        }
+        u32 regionNo = pData->mNo;
+        if (!mpEnemy->isUsedPRegion(regionNo)) {
+            continue;
+        }
+        f32 blPMax = pData->mBlPMax * info.mpLvUpParam->mBlP_Cor[0];
+        f32 adj = calcShrinkBlowAdj(TYPE_BLOW, regionNo, info);
+        blPMax *= adj;
+        mpEnemy->getHpDamageCtrlPtr()->setBlPMax(blPMax, regionNo);
+        if (reset) {
+            mpEnemy->getHpDamageCtrlPtr()->setBlP(blPMax, regionNo);
+        }
+        if (mpEnemy->getHpDamageCtrlPtr()->getBlP(regionNo) > blPMax) {
+            mpEnemy->getHpDamageCtrlPtr()->setBlP(blPMax, regionNo);
+        }
+    }
 }
 
-__attribute__((weak)) void cpEmParamCtrl::calcDownMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
-    DDON_STUB("cpEmParamCtrl::calcDownMax")
-    /* stub */
+void cpEmParamCtrl::calcDownMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
+    rParentRegionStatusParam* pParamRes = mpEnemy->getHpDamageCtrlPtr()->getResParentRegion();
+    if (pParamRes == nullptr) {
+        return;
+    }
+    
+    const cParentRegionStatusParam* pData = nullptr;
+    for (u32 i = 0; i < pParamRes->getDataNum(); i++) {
+        const cParentRegionStatusParam* pTempData = pParamRes->getData(i);
+        if (pTempData == nullptr) {
+            continue;
+        }
+        u32 regionNo = pTempData->mNo;
+        if (!mpEnemy->isUsedPRegion(regionNo)) {
+            continue;
+        }
+        if (pTempData->mNo == 0) {
+            pData = pParamRes->getData(i);
+            break;
+        }
+    }
+    if (pData == nullptr) {
+        return;
+    }
+    
+    cBlowShrinkInfo* pInfo = &mpEnemy->getHpDamageCtrlPtr()->mDownInfo;
+    f32 down = pData->mDownPMax * info.mpLvUpParam->mDownP_Cor;
+    pInfo->mEnduranceBaseMax = pData->mDownPMax;
+    
+    f32 namedAdj = 1.0f;
+    const cNamedParam* pNamedParam = mpEnemy->getNamedParam();
+    if (pNamedParam != nullptr) {
+        namedAdj = static_cast<f32>(pNamedParam->getDownEnduranceMain()) / 100.0f;
+    }
+    down *= namedAdj;
+    pInfo->mEnduranceMax = down;
+    
+    if (!reset && mpEnemy->isSwitchShakeToDown()) {
+        cContextInterface& context = mpEnemy->mContextInterface;
+        pInfo->mEndurance = context.getShakeEndurance();
+        if (pInfo->mEndurance < 0.0f) {
+            pInfo->mEndurance = pInfo->mEnduranceMax;
+        }
+    } else {
+        pInfo->mEndurance = down;
+    }
+    if (pInfo->mEndurance > pInfo->mEnduranceMax) {
+        pInfo->mEndurance = pInfo->mEnduranceMax;
+    }
 }
 
-__attribute__((weak)) void cpEmParamCtrl::calcShakeMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
-    DDON_STUB("cpEmParamCtrl::calcShakeMax")
-    /* stub */
-}
-
-__attribute__((weak)) void cpEmParamCtrl::calcOcdEnduranceMax(u32 OcdUID, cpEmParamCtrl::stTempInfoSet& info, bool reset) {
-    DDON_STUB("cpEmParamCtrl::calcOcdEnduranceMax")
-    /* stub */
+void cpEmParamCtrl::calcShakeMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
+    rParentRegionStatusParam* pParamRes = mpEnemy->getHpDamageCtrlPtr()->getResParentRegion();
+    if (pParamRes == nullptr) {
+        return;
+    }
+    const cParentRegionStatusParam* pData = nullptr;
+    for (u32 i = 0; i < pParamRes->getDataNum(); i++) {
+        const cParentRegionStatusParam* pTempData = pParamRes->getData(i);
+        if (pTempData == nullptr) {
+            continue;
+        }
+        u32 regionNo = pTempData->mNo;
+        if (!mpEnemy->isUsedPRegion(regionNo)) {
+            continue;
+        }
+        if (pTempData->mNo == 0) {
+            pData = pParamRes->getData(i);
+            break;
+        }
+    }
+    if (pData == nullptr) {
+        return;
+    }
+    cBlowShrinkInfo* pInfo = &mpEnemy->getHpDamageCtrlPtr()->mShakeInfo;
+    f32 shake = pData->mShakePMax * info.mpLvUpParam->mShakeP_Cor;
+    pInfo->mEnduranceBaseMax = pData->mShakePMax;
+    f32 namedAdj = 1.0f;
+    const cNamedParam* pNamedParam = mpEnemy->getNamedParam();
+    if (pNamedParam != nullptr) {
+        namedAdj = static_cast<f32>(pNamedParam->getShakeEnduranceMain()) / 100.0f;
+    }
+    shake *= namedAdj;
+    pInfo->mEnduranceMax = shake;
+    if (reset) {
+        pInfo->mEndurance = shake;
+    } else if (mpEnemy->isSwitchShakeToDown()) {
+        pInfo->mEndurance = shake;
+    } else {
+        cContextInterface& context = mpEnemy->getContextInterface();
+        pInfo->mEndurance = context.getShakeEndurance();
+        if (pInfo->mEndurance < 0.0f) {
+            pInfo->mEndurance = pInfo->mEnduranceMax;
+        }
+    }
+    if (pInfo->mEndurance > pInfo->mEnduranceMax) {
+        pInfo->mEndurance = pInfo->mEnduranceMax;
+    }
 }
 
 void cpEmParamCtrl::calcRageShrinkMax(cpEmParamCtrl::stTempInfoSet& info, bool reset) {
@@ -240,11 +414,7 @@ void cpEmParamCtrl::calcRageShrinkMax(cpEmParamCtrl::stTempInfoSet& info, bool r
     }
 }
 
-inline cpEmParamCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEmParamCtrl::MyDTI cpEmParamCtrl::DTI("cpEmParamCtrl", &::cpComponent::DTI, 88ul, 0u, 0u);
-
-MtObject* cpEmParamCtrl::MyDTI::newInstance() const {
-    return new (16u) cpEmParamCtrl;
+const MtDTI& cpEmParamCtrl::getDTI() const {
+    return cpEmParamCtrl::DTI;
 }
 

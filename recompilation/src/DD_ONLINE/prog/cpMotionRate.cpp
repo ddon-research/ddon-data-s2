@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpMotionRate::getDTI() const {
-    return cpMotionRate::DTI;
+inline cpMotionRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpMotionRate::MyDTI cpMotionRate::DTI("cpMotionRate", &::cpComponent::DTI, 176ul, 0u, 0u);
+
+MtObject* cpMotionRate::MyDTI::newInstance() const {
+    return new (16u) cpMotionRate;
 }
 
 void* cpMotionRate::operator new(size_t sz, u32 align) {
@@ -68,16 +72,30 @@ void cpMotionRate::loadMotionSpeed(uDDOModel* pModel) {
     pModel->mMotion[7].mSpeed = mSaveMotSpeed[7];
 }
 
-__attribute__((weak)) void cpMotionRate::setMotionSpeed(uDDOModel* pModel) {
-    DDON_STUB("cpMotionRate::setMotionSpeed")
-    /* stub */
+void cpMotionRate::setMotionSpeed(uDDOModel* pModel) {
+    if (mActive && pModel) {
+        for (u32 i = 0; i < MOT_TYPE_NUM; ++i) {
+            uModel::Motion* pMot = pModel->getMotion(static_cast<MOT_TYPE>(i));
+            mSpeed[i] = mSaveMotSpeed[i];
+            bool isReflect = false;
+            u32 seq = pMot->getSequence(mSeqPage);
+            if (seq & (1u << mSeqNo)) {
+                isReflect = true;
+                if (mSeqCheckCallback) {
+                    isReflect = !(pModel->*mSeqCheckCallback)(pMot);
+                }
+            }
+            if (pMot->hasKeyFrame(DEFAULT_MKF_NO) && !isReflect) {
+                f32 mkf_spd = pMot->getKeyFrameF32(DEFAULT_MKF_NO);
+                f32 spd = pMot->getSpeed() * mkf_spd;
+                pMot->setSpeed(spd);
+                mSpeed[i] = spd;
+            }
+        }
+    }
 }
 
-inline cpMotionRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpMotionRate::MyDTI cpMotionRate::DTI("cpMotionRate", &::cpComponent::DTI, 176ul, 0u, 0u);
-
-MtObject* cpMotionRate::MyDTI::newInstance() const {
-    return new (16u) cpMotionRate;
+const MtDTI& cpMotionRate::getDTI() const {
+    return cpMotionRate::DTI;
 }
 

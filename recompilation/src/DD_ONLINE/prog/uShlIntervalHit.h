@@ -187,6 +187,16 @@ uShlIntervalHit<ParentClass>::~uShlIntervalHit() {
 }
 
 template <typename ParentClass>
+inline MtAllocator* uShlIntervalHit<ParentClass>::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+template <typename ParentClass>
+inline void uShlIntervalHit<ParentClass>::operator delete(void* p_addr) {
+    getAllocator()->memFree(p_addr);
+}
+
+template <typename ParentClass>
 inline void* uShlIntervalHit<ParentClass>::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlIntervalHit<ParentClass>::DTI)->memAlloc(sz, align, ::uShlIntervalHit<ParentClass>::DTI.MtDTI::getID());
 }

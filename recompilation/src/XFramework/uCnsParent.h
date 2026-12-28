@@ -127,6 +127,11 @@ inline u32 uCnsParent::getAttr() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uCnsParent::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsParent::DTI);
+}
+
 inline void uCnsParent::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsParent::DTI)->memFree(p_addr);
 }

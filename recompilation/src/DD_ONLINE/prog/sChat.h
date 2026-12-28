@@ -321,6 +321,45 @@ inline void sChat::setChatView() {
 #include "../../MT/MtMemoryAllocator.h"
 
 #include <string.h>
+inline void sChat::addMsgFilterGroup(sChat::stMsgQueue& msg) {
+    s32 filterGroup = msg.filterGroup;
+    if (filterGroup != CHAT_FILTER_GROUP_ALL) {
+        if (!mpFilterGroupTop[filterGroup]) {
+            mpFilterGroupTop[filterGroup] = &msg;
+        }
+        if (mpFilterGroupBottom[filterGroup]) {
+            mpFilterGroupBottom[filterGroup]->pFilterGroupNext = &msg;
+            msg.pFilterGroupPrev = mpFilterGroupBottom[filterGroup];
+            msg.pFilterGroupNext = nullptr;
+        }
+        mpFilterGroupBottom[filterGroup] = &msg;
+        mFilterGroupMsgNum[filterGroup]++;
+    }
+}
+
+inline MT_CHAR* sChat::getOutputText_utf8() {
+    return mOutputText_utf8;
+}
+
+inline void sChat::removeMsgFilterGroup(sChat::stMsgQueue& msg) {
+    s32 filterGroup = msg.filterGroup;
+    if (filterGroup != CHAT_FILTER_GROUP_ALL && filterGroup != CHAT_FILTER_GROUP_NONE && mFilterGroupMsgNum[filterGroup] > 0) {
+        if (msg.pFilterGroupPrev) {
+            msg.pFilterGroupPrev->pFilterGroupNext = msg.pFilterGroupNext;
+            msg.pFilterGroupPrev = nullptr;
+        } else {
+            mpFilterGroupTop[filterGroup] = msg.pFilterGroupNext;
+        }
+        if (msg.pFilterGroupNext) {
+            msg.pFilterGroupNext->pFilterGroupPrev = msg.pFilterGroupPrev;
+            msg.pFilterGroupNext = nullptr;
+        } else {
+            mpFilterGroupBottom[filterGroup] = msg.pFilterGroupPrev;
+        }
+        mFilterGroupMsgNum[filterGroup]--;
+    }
+}
+
 inline void sChat::resetLog() {
     mQueueIndex = 0;
     mQueueHead = 0;

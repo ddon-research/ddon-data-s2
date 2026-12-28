@@ -21,8 +21,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlLogNode::getDTI() const {
-    return cShlLogNode::DTI;
+MtObject* cShlLogNode::MyDTI::newInstance() const {
+    return new (16u) cShlLogNode;
 }
 
 cShlLogNode::cShlLogNode() {
@@ -53,17 +53,8 @@ void cShlLogNode::updatePtr() {
     mpOwnerShl = nullptr;
 }
 
-void cShlLogNode::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mPos.x = offset.x + mPos.x;
-    mPos.y = offset.y + mPos.y;
-    mPos.z = offset.z + mPos.z;
-}
-
 void cShlLogNode::init() {
     keepLog();
-}
-
-void cShlLogNode::final() {
 }
 
 void cShlLogNode::keepLog() {
@@ -81,57 +72,17 @@ void cShlLogNode::keepLog() {
     mDir.pad_ = 0.0f;
 }
 
-MtObject* cShlLogNode::MyDTI::newInstance() const {
-    return new (16u) cShlLogNode;
+void cShlLogNode::final() {
 }
 
-const MtDTI& cShlParamKeepLog::getDTI() const {
-    return cShlParamKeepLog::DTI;
+void cShlLogNode::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mPos.x = offset.x + mPos.x;
+    mPos.y = offset.y + mPos.y;
+    mPos.z = offset.z + mPos.z;
 }
 
-MtDTI& cShlParamKeepLog::getShlDTI() const {
-    return uShlKeepOwnerLog::DTI;
-}
-
-cShlParamKeepLog::cShlParamKeepLog() {
-    mWaitObjStatus = 0;
-    mExeLogDistance = 0.0f;
-    mWaitAttrFlag = 0;
-    mExecuteAttrFlag = 0;
-    mExeLogTime = 0.0f;
-    mLogOptionFlag = 0;
-    mLogNodeNumMax = 0;
-}
-
-void cShlParamKeepLog::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mLogOptionFlag", &mLogOptionFlag, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLogNodeNumMax", &mLogNodeNumMax, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mExecuteAttrFlag", &mExecuteAttrFlag, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mExeLogTime", &mExeLogTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mExeLogDistance", &mExeLogDistance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWaitAttrFlag", &mWaitAttrFlag, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWaitObjStatus", &mWaitObjStatus, 0u, 0u);
-}
-
-void cShlParamKeepLog::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamKeepLog* pParam = static_cast<const cShlParamKeepLog*>(pParamBase);
-    mLogOptionFlag = pParam->mLogOptionFlag;
-    mLogNodeNumMax = pParam->mLogNodeNumMax;
-    mExecuteAttrFlag = pParam->mExecuteAttrFlag;
-    mExeLogTime = pParam->mExeLogTime;
-    mExeLogDistance = pParam->mExeLogDistance;
-    mWaitAttrFlag = pParam->mWaitAttrFlag;
-    mWaitObjStatus = pParam->mWaitObjStatus;
-}
-
-MtObject* cShlParamKeepLog::MyDTI::newInstance() const {
-    return new (16u) cShlParamKeepLog;
-}
-
-const MtDTI& uShlKeepOwnerLog::getDTI() const {
-    return uShlKeepOwnerLog::DTI;
+MtObject* uShlKeepOwnerLog::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 uShlKeepOwnerLog::uShlKeepOwnerLog() {
@@ -148,6 +99,12 @@ uShlKeepOwnerLog::~uShlKeepOwnerLog() {
 
 void uShlKeepOwnerLog::setup() {
     this->uShlBase::setup();
+}
+
+void uShlKeepOwnerLog::createProperty(MtPropertyList& s) {
+    this->uDDOModel::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mKeepLogTimer", &mKeepLogTimer, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mKeepLogPosLast", &mKeepLogPosLast, 0u, 0u);
 }
 
 void uShlKeepOwnerLog::kill() {
@@ -201,12 +158,6 @@ void uShlKeepOwnerLog::updateEfcHandle() {
     }
 }
 
-void uShlKeepOwnerLog::createProperty(MtPropertyList& s) {
-    this->uDDOModel::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mKeepLogTimer", &mKeepLogTimer, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mKeepLogPosLast", &mKeepLogPosLast, 0u, 0u);
-}
-
 void uShlKeepOwnerLog::draw(cDraw* pDraw) {
     this->uDDOModel::draw(pDraw);
 }
@@ -228,14 +179,42 @@ void uShlKeepOwnerLog::initSub() {
     mLogPhase = nShlKeepLog::MODE_KEEP_LOG;
 }
 
-__attribute__((weak)) void uShlKeepOwnerLog::updateSub() {
-    DDON_STUB("uShlKeepOwnerLog::updateSub")
-    /* stub */
+void uShlKeepOwnerLog::updateSub() {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    uShlBase::updateSub();
+    switch (mLogPhase) {
+        case nShlKeepLog::MODE_KEEP_LOG:
+            updateLog();
+            checkLogExecute();
+            break;
+        case nShlKeepLog::MODE_END:
+            requestKill();
+            break;
+        default:
+            break;
+    }
 }
 
-__attribute__((weak)) void uShlKeepOwnerLog::addLogNode() {
-    DDON_STUB("uShlKeepOwnerLog::addLogNode")
-    /* stub */
+void uShlKeepOwnerLog::addLogNode() {
+    if (getLogNodeDTI() == nullptr) {
+        return;
+    }
+    cShlLogNode* pNode = static_cast<cShlLogNode*>(getLogNodeDTI()->newInstance());
+    if (pNode == nullptr) {
+        return;
+    }
+    mLogNodeArray.add(pNode);
+    pNode->setOwnerUnit(mpOwner, this);
+    pNode->init();
+    if (isLogOptionOn(1)) {
+        u32 curNodeNum = mLogNodeArray.length();
+        u32 maxNodeNum = getShlParam()->mLogNodeNumMax;
+        if (curNodeNum > maxNodeNum) {
+            eraseTopNode();
+        }
+    }
 }
 
 cShlLogNode* uShlKeepOwnerLog::findLastNode() {
@@ -247,60 +226,63 @@ cShlLogNode* uShlKeepOwnerLog::findLastNode() {
 }
 
 void uShlKeepOwnerLog::eraseLastNode() {
-    // Approximate from the ELF
-    u32 t0 = mLogNodeArray.mLength;
-    if (static_cast<int>(t0 - 1u) > -1) {
-        int v0_1;
-        u32 v0_2;
-        u32 v0_5;
-        u32 v1_5;
-        if (mLogNodeArray.mAutoDelete) {
-            if (mLogNodeArray.mpArray[static_cast<int>(t0 - 1u)] != nullptr) {
-                delete mLogNodeArray.mpArray[static_cast<int>(t0 - 1u)];
-                if (static_cast<int>(t0) >= static_cast<int>(mLogNodeArray.mLength)) {
-                    v1_5 = mLogNodeArray.mLength;
-                    goto region_cef26b;
-                } else {
-                    v0_1 = static_cast<int>(t0);
-                    v0_2 = mLogNodeArray.mLength;
-                    v0_5 = mLogNodeArray.mLength;
-                }
-            } else {
-                if (static_cast<int>(t0) >= static_cast<int>(t0)) {
-                    v1_5 = t0;
-                    goto region_cef26b;
-                } else {
-                    v0_1 = static_cast<int>(t0);
-                    v0_2 = t0;
-                    v0_5 = t0;
-                }
-            }
-        } else {
-            if (static_cast<int>(t0) >= static_cast<int>(t0)) {
-                v1_5 = t0;
-                goto region_cef26b;
-            } else {
-                v0_1 = static_cast<int>(t0);
-                v0_2 = t0;
-                v0_5 = t0;
-            }
-        }
-        for (;;) {
-            mLogNodeArray.mpArray[v0_1 - 1] = mLogNodeArray.mpArray[v0_1];
-            if (v0_2 != static_cast<unsigned int>(v0_1 + 1)) {
-                v0_1 = v0_1 + 1;
-            } else {
-                v1_5 = v0_5;
-                break;
-            }
-        }
-        region_cef26b:;
-        mLogNodeArray.mLength = v1_5 - 1u;
+    s32 index = mLogNodeArray.length() - 1;
+    if (index >= 0) {
+        mLogNodeArray.erase(index);
     }
 }
 
-MtObject* uShlKeepOwnerLog::MyDTI::newInstance() const {
-    return nullptr;
+MtObject* cShlParamKeepLog::MyDTI::newInstance() const {
+    return new (16u) cShlParamKeepLog;
+}
+
+cShlParamKeepLog::cShlParamKeepLog() {
+    mWaitObjStatus = 0;
+    mExeLogDistance = 0.0f;
+    mWaitAttrFlag = 0;
+    mExecuteAttrFlag = 0;
+    mExeLogTime = 0.0f;
+    mLogOptionFlag = 0;
+    mLogNodeNumMax = 0;
+}
+
+void cShlParamKeepLog::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mLogOptionFlag", &mLogOptionFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLogNodeNumMax", &mLogNodeNumMax, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mExecuteAttrFlag", &mExecuteAttrFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mExeLogTime", &mExeLogTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mExeLogDistance", &mExeLogDistance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWaitAttrFlag", &mWaitAttrFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWaitObjStatus", &mWaitObjStatus, 0u, 0u);
+}
+
+const MtDTI& cShlParamKeepLog::getDTI() const {
+    return cShlParamKeepLog::DTI;
+}
+
+MtDTI& cShlParamKeepLog::getShlDTI() const {
+    return uShlKeepOwnerLog::DTI;
+}
+
+void cShlParamKeepLog::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamKeepLog* pParam = static_cast<const cShlParamKeepLog*>(pParamBase);
+    mLogOptionFlag = pParam->mLogOptionFlag;
+    mLogNodeNumMax = pParam->mLogNodeNumMax;
+    mExecuteAttrFlag = pParam->mExecuteAttrFlag;
+    mExeLogTime = pParam->mExeLogTime;
+    mExeLogDistance = pParam->mExeLogDistance;
+    mWaitAttrFlag = pParam->mWaitAttrFlag;
+    mWaitObjStatus = pParam->mWaitObjStatus;
+}
+
+const MtDTI& cShlLogNode::getDTI() const {
+    return cShlLogNode::DTI;
+}
+
+const MtDTI& uShlKeepOwnerLog::getDTI() const {
+    return uShlKeepOwnerLog::DTI;
 }
 
 inline cShlLogNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

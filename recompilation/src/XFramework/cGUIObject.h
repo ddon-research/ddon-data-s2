@@ -59,6 +59,7 @@ class uGUIChat;
 class uGUIClanEditBase;
 class uGUIClanStatus;
 class uGUIClanStatusBase;
+class uGUIEntryBoardInfo;
 class uGUIExHint;
 class uGUIGameMenu;
 class uGUIGauge;
@@ -265,6 +266,7 @@ class cGUIObj2D : public cGUIObject
 {
     friend class uGUIBase;
     friend class uGUIBrowserBG;
+    friend class uGUIEntryBoardInfo;
     friend class uGUIGaugeArts;
 public:
     class MyDTI;
@@ -406,6 +408,7 @@ public:
 
 class cGUIObjMessage : public cGUIObj2D
 {
+    friend class uGUIAnnounce;
     friend class uGUIBase;
     friend class uGUICharacterEdit;
     friend class uGUIChat;
@@ -416,6 +419,7 @@ class cGUIObjMessage : public cGUIObj2D
     friend class uGUIGameMenu;
     friend class uGUIInputText;
     friend class uGUIKeyConfig;
+    friend class uGUIMap;
     friend class uGUIMyRoomPopup;
     friend class uGUIQuestActive;
     friend class uGUIQuestList;
@@ -645,6 +649,7 @@ public:
 class cGUIObjPolygon : public cGUIObj2D
 {
     friend class uGUIBase;
+    friend class uGUIClanStatus;
     friend class uGUIInputText;
     friend class uGUIItem01;
     friend class uGUIMap;
@@ -1419,10 +1424,6 @@ inline u32 cGUIObject::getLoopStartFrame() const {
     return this->mLoopStartFrame;
 }
 
-inline f32 cGUIObject::getCurrentFrame() const {
-    return this->mCurrentFrame;
-}
-
 inline cGUIObject* cGUIObject::getNext() const {
     return this->mpNext;
 }
@@ -1433,6 +1434,14 @@ inline cGUIObject* cGUIObject::getNext() const {
 #include "nGUIDraw.h"
 
 #include <string.h>
+inline u32 cGUIObj2D::getControlPointH() const {
+    return mControlPoint & CTRLPNT_H_MASK;
+}
+
+inline u32 cGUIObj2D::getControlPointV() const {
+    return mControlPoint & CTRLPNT_V_MASK;
+}
+
 inline const MtVector4& cGUIObj2D::getPosition() const {
     // unproven
     return mPosition;
@@ -1475,6 +1484,10 @@ __attribute__((used)) inline bool cGUIObjMessage::isAutoScale() const {
     return (mMsgAttr & ATTR_AUTO_SCALE_W) != 0;
 }
 
+inline bool cGUIObjMessage::isAutoWrap() const {
+    return mAutoWrap != 0;
+}
+
 inline void cGUIObjMessage::setAnalyzeTag(bool e) {
     if (e) {
         mMsgAttr |= ATTR_ANALYZE_TAG;
@@ -1495,6 +1508,10 @@ inline void cGUIObjPolygon::applyMask(nGUI::Draw& drawObj) {
     drawObj.applyMask(mMaskType);
 }
 
+inline nGUI::PARAM_WORK* cGUIObjRoot::getParamWorkTop() const {
+    return mpParamWorkTop;
+}
+
 inline bool cGUIObjRoot::isRequestCreateDrawList() const {
     return (mRootAttr & ATTR_CREATE_DRAW_LIST) != 0;
 }
@@ -1505,6 +1522,10 @@ inline bool cGUIObjRoot::isUpdateRootMatrix() const {
 
 inline void cGUIObjRoot::requestCreateDrawList() {
     mRootAttr |= ATTR_CREATE_DRAW_LIST;
+}
+
+inline void cGUIObjRoot::setAnimationId(u32 animationId) {
+    mAnimationId = animationId;
 }
 
 inline void cGUIObjRoot::setRequestCreateDrawList(bool v) {
@@ -1544,6 +1565,27 @@ inline MtAllocator* cGUIObjTextureSet::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGUIObjTextureSet::DTI);
 }
 
+inline cGUIObject* cGUIObject::getChild() const {
+    return mpChild;
+}
+
+inline f32 cGUIObject::getCurrentFrame() const {
+    // unproven
+    return mCurrentFrame;
+}
+
+inline u32 cGUIObject::getFrameCount() const {
+    return mFrameCount;
+}
+
+inline const MtMatrix& cGUIObject::getMatrix() const {
+    return mMat;
+}
+
+inline nGUI::OBJECT* cGUIObject::getObjectInfo() const {
+    return mpObjectInfo;
+}
+
 inline u32 cGUIObject::getParentResolutionAdjust() const {
     return mParentResolutionAdjust;
 }
@@ -1555,6 +1597,11 @@ inline uGUI* cGUIObject::getUnit() {
 inline bool cGUIObject::is3D() const {
     // unproven
     return (mAttr & ATTR_3D) != 0;
+}
+
+inline bool cGUIObject::isAnimate() const {
+    // unproven
+    return (mAttr & 0x800000u) != 0;
 }
 
 inline bool cGUIObject::isDeleteChild() const {
@@ -1569,6 +1616,11 @@ inline bool cGUIObject::isExecuteMsg() const {
     return (mAttr & ATTR_EXECUTE_MSG) != 0;
 }
 
+__attribute__((used)) inline bool cGUIObject::isFixFrame() const {
+    // unproven
+    return (mAttr & 8u) != 0;
+}
+
 inline bool cGUIObject::isUpdateMatrix() const {
     return (mAttr & ATTR_UPDATE_MATRIX) != 0;
 }
@@ -1579,6 +1631,14 @@ inline bool cGUIObject::isUpdateParentMatrix() const {
 
 __attribute__((used)) inline bool cGUIObject::isVisible() const {
     return (mAttr & 1u) != 0;
+}
+
+inline void cGUIObject::set3D(bool v) {
+    if (v) {
+        mAttr |= ATTR_3D;
+    } else {
+        mAttr &= ~ATTR_3D;
+    }
 }
 
 inline void cGUIObject::setAutoClear(bool e) {
@@ -1597,6 +1657,10 @@ inline void cGUIObject::setExecuteMsg(bool v) {
     }
 }
 
+inline void cGUIObject::setId(const u32 id) {
+    mId = id;
+}
+
 inline void cGUIObject::setPlayable(bool v) {
     // unproven
     if (v) {
@@ -1604,6 +1668,14 @@ inline void cGUIObject::setPlayable(bool v) {
     } else {
         mAttr &= ~ATTR_PLAYABLE;
     }
+}
+
+inline void cGUIObject::setResource(rGUI* pResource) {
+    mpResource = pResource;
+}
+
+inline void cGUIObject::setUnit(uGUI* pUnit) {
+    mpUnit = pUnit;
 }
 
 inline void cGUIObject::setUpdateMatrix(bool v) {

@@ -26,6 +26,7 @@ class cFSMEvent;
 class cFSMOrder;
 class cFSMUnit;
 class cQuestTask;
+class cpTransparencyCtrl;
 namespace nStage { struct stEventParam; }
 class rCameraParamList;
 class rEffectProvider;
@@ -61,6 +62,7 @@ class sEventManager : public cSystem
     friend class cFSMOrder;
     friend class cFSMUnit;
     friend class cQuestTask;
+    friend class cpTransparencyCtrl;
     friend class sQuestManagerExt;
 public:
     enum SYNC_FLAG
@@ -401,20 +403,65 @@ inline sEventManager::cNpcId::cNpcId() {
 #include "sNetworkExt.h"
 #include "../../XFramework/uMovie.h"
 
+inline void sEventManager::clearFsmNpcList() {
+    mFsmNpcList.deleteAll(true);
+}
+
 inline rEffectProvider* sEventManager::getEfcPvdEx(u32 index) {
     return mprEfcPvdEx[index];
+}
+
+inline bool sEventManager::isCancelBit(u32 index) const {
+    return (mCancelBit & (1U << index)) != 0;
 }
 
 inline bool sEventManager::isEventPlay() {
     return mEventPlay;
 }
 
+inline bool sEventManager::isFinishBit(u32 index) const {
+    return (mFinishBit & (1U << index)) != 0;
+}
+
 inline bool sEventManager::isPlaying() {
     return mprEventParam != nullptr && mRno0 != 0;
 }
 
+inline bool sEventManager::isPlayingNow() {
+    return mRno0 == R0_PLAY || mRno0 == R0_PLAY_FSM;
+}
+
+inline bool sEventManager::isReadyBit(u32 index) const {
+    return (mReadyBit & (1U << index)) != 0;
+}
+
+inline bool sEventManager::isRequestEvent() {
+    return mReqEventNo >= 0;
+}
+
 inline bool sEventManager::isReserveEvent() {
     return mReserveEventParam.mEventId >= 0;
+}
+
+inline bool sEventManager::isSyncEvent(sEventManager::SYNC_FLAG type, u32 index) {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+        return true;
+    }
+    bool ret = true;
+    switch (type) {
+    case SYNC_FLAG_READY:
+        ret = static_cast<sNetworkExt*>(sNetwork::getInstance())->isNotifySync(mReadyBit, index);
+        break;
+    case SYNC_FLAG_CANCEL:
+        ret = static_cast<sNetworkExt*>(sNetwork::getInstance())->isNotifySync(mCancelBit, index);
+        break;
+    case SYNC_FLAG_FINISH:
+        ret = static_cast<sNetworkExt*>(sNetwork::getInstance())->isNotifySync(mFinishBit, index);
+        break;
+    default:
+        return false;
+    }
+    return ret;
 }
 
 inline bool sEventManager::movieSync() {
@@ -440,6 +487,10 @@ inline void sEventManager::resetEfcOm() {
         mEvtEPVOM[i].mOmId = 0;
         mEvtEPVOM[i].mprEfcPvd = nullptr;
     }
+}
+
+inline void sEventManager::setContinuation(bool flag) {
+    mIsContinuation = flag;
 }
 
 inline void sEventManager::setSyncEvent(sEventManager::SYNC_FLAG type, u32 index, bool isSend) {

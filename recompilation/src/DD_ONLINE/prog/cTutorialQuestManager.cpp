@@ -22,16 +22,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTutorialQuestManager::getDTI() const {
-    return cTutorialQuestManager::DTI;
+inline cTutorialQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTutorialQuestManager::MyDTI cTutorialQuestManager::DTI("cTutorialQuestManager", &::cQuestManagerBase::DTI, 48ul, 0u, 0u);
+
+MtObject* cTutorialQuestManager::MyDTI::newInstance() const {
+    return new (16u) cTutorialQuestManager;
 }
 
 void* cTutorialQuestManager::operator new(size_t sz, u32 align) {
     return cTutorialQuestManager::getAllocator()->memAlloc(sz, align, cTutorialQuestManager::DTI.getID());
-}
-
-u32 cTutorialQuestManager::getQuestManagerType() const {
-    return 3;
 }
 
 void cTutorialQuestManager::getQuestList(u32 stageNo) {
@@ -52,9 +52,20 @@ void cTutorialQuestManager::getQuestList(u32 stageNo) {
     pGetTutorialQuestList->mStageNo = mStageNo;
 }
 
-__attribute__((weak)) void cTutorialQuestManager::registQuestList() {
-    DDON_STUB("cTutorialQuestManager::registQuestList")
-    /* stub */
+void cTutorialQuestManager::registQuestList() {
+    const u32 questNum = getQuestNum();
+    for (u32 i = 0; i < questNum; i++) {
+        cQuestTask* pTask = getQuestTask(i);
+        if (pTask == nullptr) {
+            continue;
+        }
+        if (pTask->isMyOrder()) {
+            continue;
+        }
+        pTask->forceDelete();
+    }
+    registTask(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getTutorialQuestListRef());
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getTutorialQuestListRef().deleteAll(true);
 }
 
 void cTutorialQuestManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isParty) {
@@ -85,11 +96,11 @@ cTutorialQuestManager::cTutorialQuestManager() : cQuestManagerBase("Tutorual que
     mStageNo = 0;
 }
 
-inline cTutorialQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cTutorialQuestManager::getDTI() const {
+    return cTutorialQuestManager::DTI;
+}
 
-cTutorialQuestManager::MyDTI cTutorialQuestManager::DTI("cTutorialQuestManager", &::cQuestManagerBase::DTI, 48ul, 0u, 0u);
-
-MtObject* cTutorialQuestManager::MyDTI::newInstance() const {
-    return new (16u) cTutorialQuestManager;
+u32 cTutorialQuestManager::getQuestManagerType() const {
+    return 3;
 }
 

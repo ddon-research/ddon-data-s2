@@ -121,6 +121,11 @@ inline const nCollision::cScrCommonFilter& nCollision::cScrGeometryGroupParam::g
     return mScrCommonFilter;
 }
 
+inline MtAllocator* nCollision::cScrGeometryParam::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nCollision::cScrGeometryParam::DTI);
+}
+
 inline const rCollision::MaterialInfo& nCollision::cScrGeometryParam::getScrMaterial() const {
     return mScrMaterialInfo;
 }

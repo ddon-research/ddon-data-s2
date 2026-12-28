@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpChargeCtrl::getDTI() const {
-    return cpChargeCtrl::DTI;
+inline cpChargeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpChargeCtrl::MyDTI cpChargeCtrl::DTI("cpChargeCtrl", &::cpComponent::DTI, 200ul, 0u, 0u);
+
+MtObject* cpChargeCtrl::MyDTI::newInstance() const {
+    return new (16u) cpChargeCtrl;
 }
 
 void* cpChargeCtrl::operator new(size_t sz, u32 align) {
@@ -99,8 +103,15 @@ void cpChargeCtrl::update(f32 deltaTime) {
     }
 }
 
-void cpChargeCtrl::endCharge() {
-    init();
+f32 cpChargeCtrl::getChargeSpeedHosei() {
+    uHuman* pHm = static_cast<uHuman*>(mpModel);
+    if (pHm->isHuman() && (pHm->getJob() == 6 || mIsEnableGage) && pHm->isHittingShortCharge()) {
+        if (mChargeType == 1) {
+            return mMgcShortChargeHosei;
+        }
+        return mPysShortChargeHosei;
+    }
+    return 1.0f;
 }
 
 void cpChargeCtrl::setupChargeStart(u8 maxLevel, bool flg, u8 uChgType) {
@@ -179,15 +190,8 @@ void cpChargeCtrl::requestChargeMaxSoon() {
     mCharge_Gi[mNowChargeLevel] = mChargeMax_Gi[mNowChargeLevel];
 }
 
-f32 cpChargeCtrl::getChargeSpeedHosei() {
-    uHuman* pHm = static_cast<uHuman*>(mpModel);
-    if (pHm->isHuman() && (pHm->getJob() == 6 || mIsEnableGage) && pHm->isHittingShortCharge()) {
-        if (mChargeType == 1) {
-            return mMgcShortChargeHosei;
-        }
-        return mPysShortChargeHosei;
-    }
-    return 1.0f;
+void cpChargeCtrl::endCharge() {
+    init();
 }
 
 bool cpChargeCtrl::cheackJust() {
@@ -228,11 +232,7 @@ void cpChargeCtrl::chargeCut(f32 bairitu) {
     }
 }
 
-inline cpChargeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpChargeCtrl::MyDTI cpChargeCtrl::DTI("cpChargeCtrl", &::cpComponent::DTI, 200ul, 0u, 0u);
-
-MtObject* cpChargeCtrl::MyDTI::newInstance() const {
-    return new (16u) cpChargeCtrl;
+const MtDTI& cpChargeCtrl::getDTI() const {
+    return cpChargeCtrl::DTI;
 }
 

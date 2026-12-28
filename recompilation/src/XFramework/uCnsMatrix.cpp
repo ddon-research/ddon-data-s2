@@ -17,11 +17,16 @@
 #define DDON_STUB(name)
 #endif
 
-void uCnsMatrix::usage() {
+inline uCnsMatrix::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsMatrix::MyDTI uCnsMatrix::DTI("uCnsMatrix", &::uConstraint::DTI, 240ul, 0u, 0u);
+
+MtObject* uCnsMatrix::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(uCnsMatrix::DTI)->memAlloc(sizeof(uCnsMatrix), 16u, uCnsMatrix::DTI.getID())) uCnsMatrix;
 }
 
-const MtDTI& uCnsMatrix::getDTI() const {
-    return uCnsMatrix::DTI;
+void uCnsMatrix::usage() {
 }
 
 uCnsMatrix::uCnsMatrix() {
@@ -47,15 +52,86 @@ void uCnsMatrix::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMat", &mMat, 0u, 0u);
 }
 
+static auto ddon_emit_0x01b67730 __attribute__((used)) = &uCnsMatrix::getJoint;
+
+void uCnsMatrix::setJointForProperty(u32 JntNo) {
+    mJoint = static_cast<s32>(JntNo);
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), mJoint);
+}
+
 MtUI* uCnsMatrix::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-void uCnsMatrix::draw(cDraw* pDraw) {
+void uCnsMatrix::set(uModel* pModel, u32 JntNo, u32 Pri) {
+    setModel(pModel);
+    setPri(Pri);
+    mJoint = static_cast<s32>(JntNo);
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), mJoint);
 }
 
-void uCnsMatrix::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mMat.m[3] += MtVector4(offset, 0.0f);
+void uCnsMatrix::update() {
+    setConstraint(getModel(), mJoint);
+}
+
+void uCnsMatrix::remove() {
+    removeConstraint();
+}
+
+void uCnsMatrix::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    if (Num == 0) {
+        return;
+    }
+    mJoint = static_cast<s32>((*pJnts)->mNo);
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), mJoint);
+}
+
+void uCnsMatrix::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    if (mEnable) {
+        MtMatrix OrgMat = pJnt->mWmat;
+        if (mBlendWeight < 1.0f) {
+            MtMatrix LMatC;
+            MtMatrix LMatJ;
+            MtMatrix LMat;
+            MtMatrix PMat;
+            MtMatrix IPMat;
+            s32 ParentIdx = pJnt->getParentIndex();
+            if (ParentIdx != 0xff) {
+                uModel::Joint* pParent = &pModel->mJoint[ParentIdx];
+                PMat = pParent->mWmat;
+            } else {
+                PMat = pModel->getWorldMatrix(-1);
+            }
+            IPMat = PMat.inverse();
+            LMatC = mMat * IPMat;
+            LMatJ = pJnt->mWmat * IPMat;
+            f32 w = mBlendWeight;
+            LMat.setInterpolationXY(LMatC, LMatJ, w);
+            pJnt->mWmat = LMat * PMat;
+        } else {
+            pJnt->mWmat = mMat;
+        }
+        if (!mPos) {
+            pJnt->mWmat.m[3] = OrgMat.m[3];
+        }
+        if (!mRot) {
+            pJnt->mWmat.m[0] = OrgMat.m[0];
+            pJnt->mWmat.m[1] = OrgMat.m[1];
+            pJnt->mWmat.m[2] = OrgMat.m[2];
+        }
+    }
+}
+
+void uCnsMatrix::draw(cDraw* pDraw) {
 }
 
 void uCnsMatrix::setResource(cResource* pRes) {
@@ -102,56 +178,11 @@ cResource* uCnsMatrix::getResource() {
     return mpCnsMatrixRes;
 }
 
-__attribute__((weak)) void uCnsMatrix::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsMatrix::adjust")
-    /* stub */
+const MtDTI& uCnsMatrix::getDTI() const {
+    return uCnsMatrix::DTI;
 }
 
-void uCnsMatrix::remove() {
-    removeConstraint();
-}
-
-void uCnsMatrix::update() {
-    setConstraint(getModel(), mJoint);
-}
-
-void uCnsMatrix::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    if (Num == 0) {
-        return;
-    }
-    mJoint = static_cast<s32>((*pJnts)->mNo);
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), mJoint);
-}
-
-void uCnsMatrix::set(uModel* pModel, u32 JntNo, u32 Pri) {
-    setModel(pModel);
-    setPri(Pri);
-    mJoint = static_cast<s32>(JntNo);
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), mJoint);
-}
-
-static auto ddon_emit_0x01b67730 __attribute__((used)) = &uCnsMatrix::getJoint;
-
-void uCnsMatrix::setJointForProperty(u32 JntNo) {
-    mJoint = static_cast<s32>(JntNo);
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), mJoint);
-}
-
-inline uCnsMatrix::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsMatrix::MyDTI uCnsMatrix::DTI("uCnsMatrix", &::uConstraint::DTI, 240ul, 0u, 0u);
-
-MtObject* uCnsMatrix::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(uCnsMatrix::DTI)->memAlloc(sizeof(uCnsMatrix), 16u, uCnsMatrix::DTI.getID())) uCnsMatrix;
+void uCnsMatrix::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mMat.m[3] += MtVector4(offset, 0.0f);
 }
 

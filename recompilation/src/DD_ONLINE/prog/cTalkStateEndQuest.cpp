@@ -34,8 +34,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateEndQuest::getDTI() const {
-    return cTalkStateEndQuest::DTI;
+inline cTalkStateEndQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateEndQuest::MyDTI cTalkStateEndQuest::DTI("cTalkStateEndQuest", &::cTalkState::DTI, 24ul, 0u, 0u);
+
+MtObject* cTalkStateEndQuest::MyDTI::newInstance() const {
+    return new (16u) cTalkStateEndQuest;
 }
 
 void* cTalkStateEndQuest::operator new(size_t sz, u32 align) {
@@ -430,13 +434,6 @@ void cTalkStateEndQuest::update() {
     }
 }
 
-void cTalkStateEndQuest::updateUnitPtr() {
-    if (mpGUIContentsExecutor == nullptr) {
-        return;
-    }
-    mpGUIContentsExecutor->updateUnitPtr();
-}
-
 void cTalkStateEndQuest::routineGetInfo() {
     cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
     if (pTalkCp != nullptr) {
@@ -452,14 +449,31 @@ void cTalkStateEndQuest::routineGetInfo() {
     }
 }
 
-__attribute__((weak)) void cTalkStateEndQuest::routineLoadWait() {
-    DDON_STUB("cTalkStateEndQuest::routineLoadWait")
-    /* stub */
+void cTalkStateEndQuest::routineLoadWait() {
+    const CEndContentsGroup& group = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket()->EndContentsGroup();
+    for (u32 i = 0; i < group.m_TimeGainQuestList.length(); i++) {
+        if (!sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(nQuest::QUEST_ID(group.m_TimeGainQuestList.at(i)->m_Param.m_unQuestId))) {
+            return;
+        }
+    }
+    setRno0(R0_CREATE, 0);
 }
 
-__attribute__((weak)) void cTalkStateEndQuest::routineCreate() {
-    DDON_STUB("cTalkStateEndQuest::routineCreate")
-    /* stub */
+void cTalkStateEndQuest::routineCreate() {
+    const CEndContentsGroup& group = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket()->EndContentsGroup();
+    if (group.m_TimeGainQuestList.length() == 0) {
+        setRno0(R0_END, 0);
+        return;
+    }
+    if (mpGUIContentsExecutor == nullptr) {
+        mpGUIContentsExecutor = new (16u) cGUIContentsExecutor(static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader());
+    }
+    if (mpGUIContentsExecutor != nullptr) {
+        mpGUIContentsExecutor->start(0);
+        mpGUIContentsExecutor->setNpcId(sTalkManager::getInstance()->getNpcId());
+    }
+    sQuestManagerExt::getInstance()->setNowCallEntryBoardContentsType(nNetSv::CONTENT_TYPE_END);
+    setRno0(R0_DISP, 0);
 }
 
 void cTalkStateEndQuest::routineDisp() {
@@ -516,109 +530,51 @@ void cTalkStateEndQuest::routineWaitEntry() {
 }
 
 void cTalkStateEndQuest::routineSynchroLeader() {
-    // Approximate from the ELF
     if (mpGUIContentsExecutor != nullptr) {
         mpGUIContentsExecutor->update();
     }
-    s32 minMember = static_cast<sNetworkExt*>(sNetwork::getInstance())->mMyBoardInfo.memberNumMin;
+    nNet::stEntryBoardItemInfo& info = static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyBoardInfo();
+    s32 minMember = info.memberNumMin;
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
-        sNetwork* v0_6 = sNetwork::getInstance();
-        cNetGameServer* v0_2 = static_cast<sNetworkExt*>(v0_6)->getGameServer();
-        u32 v0_1 = v0_2->mPartyMemberInfoVec.mLength;
-        unsigned int v2_4;
-        if (v0_1 == 0) {
-            v2_4 = 0;
-        } else {
-            MtObject* * v0_5 = v0_2->mPartyMemberInfoVec.mpArray;
-            unsigned int i0_0 = 0;
-            unsigned int i0_4 = 0;
-            unsigned int v1_1;
-            for (;;) {
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_5[static_cast<int>(i0_0)]) + 125)) == 0) {
-                    if (v0_5[static_cast<int>(i0_0)] == nullptr) {
-                        v1_1 = i0_4;
-                    } else {
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_5[static_cast<int>(i0_0)]) + 120)) > 3) {
-                            v1_1 = i0_4;
-                        } else {
-                            if (((12ul >> static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_5[static_cast<int>(i0_0)]) + 120)) & 15)) & 1ul) == 0) {
-                                v1_1 = i0_4;
-                            } else {
-                                v1_1 = i0_4 + 1u;
-                            }
-                        }
-                    }
-                } else {
-                    v1_1 = i0_4 + 1u;
-                }
-                if (v0_1 != (i0_0 + 1u)) {
-                    i0_0 += 1u;
-                    i0_4 = v1_1;
-                } else {
-                    v2_4 = v1_1;
-                    break;
-                }
-            }
-        }
-        if (static_cast<int>(v2_4) >= minMember) {
-            unsigned int v5_3;
-            if (v0_1 == 0) {
-                v5_3 = 0;
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPlayEntryNum() >= minMember &&
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPlayEntryNum() == static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionMemberNum(true)) {
+            u32 scheduleId = static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->getScheduleId();
+            if (scheduleId != 0) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setPlayStartQuestScheduleId(scheduleId);
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->startGameSessionRequest(0);
+                setRno0(R0_SYNCHRO_LEADER_WAIT, 0);
             } else {
-                MtObject* * v3_2 = v0_2->mPartyMemberInfoVec.mpArray;
-                unsigned int i3_0 = 0;
-                unsigned int i3_3 = 0;
-                unsigned int v4_0;
-                for (;;) {
-                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_2[static_cast<int>(i3_0)]) + 125)) == 0) {
-                        if (v3_2[static_cast<int>(i3_0)] == nullptr) {
-                            v4_0 = i3_3;
-                        } else {
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_2[static_cast<int>(i3_0)]) + 120)) > 3) {
-                                v4_0 = i3_3;
-                            } else {
-                                if (((12ul >> static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_2[static_cast<int>(i3_0)]) + 120)) & 15)) & 1ul) == 0) {
-                                    v4_0 = i3_3;
-                                } else {
-                                    v4_0 = i3_3 + 1u;
-                                }
-                            }
-                        }
-                    } else {
-                        v4_0 = i3_3 + 1u;
-                    }
-                    if (v0_1 != (i3_0 + 1u)) {
-                        i3_0 += 1u;
-                        i3_3 = v4_0;
-                    } else {
-                        v5_3 = v4_0;
-                        break;
-                    }
-                }
+                setRno0(R0_END, 0);
             }
-            if (v5_3 == static_cast<unsigned int>(static_cast<sNetworkExt*>(v0_6)->getSessionManager()->getGameSessionMemberNum(true))) {
-                cQuestManagerBase* t0 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS);
-                if (static_cast<cEndContentsManager*>(t0)->getScheduleId() != 0) {
-                    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPlayStartQuestScheduleId = static_cast<cEndContentsManager*>(t0)->getScheduleId();
-                    static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->startGameSessionRequest(0u);
-                    setRno0(static_cast<u8>(8), static_cast<u8>(0));
-                } else {
-                    setRno0(static_cast<u8>(13), static_cast<u8>(0));
-                }
-                return;
-            }
+            return;
         }
     }
     if (mpGUIContentsExecutor != nullptr) {
         if (mpGUIContentsExecutor->mProc == cGUIContentsExecutor::PR_EXIT_CANCEL) {
-            setRno0(static_cast<u8>(10), static_cast<u8>(0));
+            setRno0(R0_CANCEL, 0);
         }
     }
 }
 
-__attribute__((weak)) void cTalkStateEndQuest::routineSynchroLeaderWait() {
-    DDON_STUB("cTalkStateEndQuest::routineSynchroLeaderWait")
-    /* stub */
+void cTalkStateEndQuest::routineSynchroLeaderWait() {
+    if (mpGUIContentsExecutor != nullptr) {
+        mpGUIContentsExecutor->update();
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
+        nNet::cResult ret;
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->waitSessionManager(nNet::cProgress::CTRL_IDX_START_SESSION, ret);
+        if (ret.isSuccess()) {
+            setRno0(R0_END, 0);
+            return;
+        }
+        if (ret.isError()) {
+            setRno0(R0_CANCEL, 0);
+            return;
+        }
+    }
+    if (mpGUIContentsExecutor != nullptr && mpGUIContentsExecutor->getProc() == cGUIContentsExecutor::PR_EXIT_CANCEL) {
+        setRno0(R0_CANCEL, 0);
+    }
 }
 
 void cTalkStateEndQuest::routineSynchro() {
@@ -659,6 +615,13 @@ void cTalkStateEndQuest::routineDisableInit() {
     }
 }
 
+void cTalkStateEndQuest::updateUnitPtr() {
+    if (mpGUIContentsExecutor == nullptr) {
+        return;
+    }
+    mpGUIContentsExecutor->updateUnitPtr();
+}
+
 cTalkStateEndQuest::cTalkStateEndQuest() {
     mpGUIContentsExecutor = nullptr;
 }
@@ -674,11 +637,7 @@ cTalkStateEndQuest::~cTalkStateEndQuest() {
 void cTalkStateEndQuest::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateEndQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateEndQuest::MyDTI cTalkStateEndQuest::DTI("cTalkStateEndQuest", &::cTalkState::DTI, 24ul, 0u, 0u);
-
-MtObject* cTalkStateEndQuest::MyDTI::newInstance() const {
-    return new (16u) cTalkStateEndQuest;
+const MtDTI& cTalkStateEndQuest::getDTI() const {
+    return cTalkStateEndQuest::DTI;
 }
 

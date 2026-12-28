@@ -264,6 +264,21 @@ inline nLayout::stLayoutID::stLayoutID(u32 area, u32 group) {
     this->mGroup = group;
 }
 
+inline nLayout::stReserveID& nLayout::stReserveID::operator=(const nLayout::stReserveID& r) {
+    this->mReserveID = r.mReserveID;
+    return *this;
+}
+
+inline nLayout::stReserveID::stReserveID(const nLayout::stReserveID& layoutID) {
+    // unproven
+    this->mReserveID = layoutID.mReserveID;
+}
+
+inline nLayout::stReserveID::stReserveID(u32 group, u32 id) {
+    this->mGroup = group;
+    this->mID = id;
+}
+
 inline nLayout::stSplitID& nLayout::stSplitID::operator=(const nLayout::stSplitID& r) {
     this->mSplitID = r.mSplitID;
     return *this;
@@ -279,6 +294,7 @@ inline nLayout::stSplitID::stSplitID(const nLayout::stSplitID& layoutID) {
 }
 
 inline nLayout::stSplitID::stSplitID(u32 x, u32 z) {
+    // unproven
     this->mSplitX = x;
     this->mSplitZ = z;
 }
@@ -290,6 +306,14 @@ inline nLayout::stUniqueID::stUniqueID(nLayout::U_KIND kind, u32 layoutGroup, u3
     mLayoutId = layoutId;
     mInnerId = 0;
     mReserve = 1;
+}
+
+inline nLayout::stUniqueID::stUniqueID(nLayout::U_KIND kind, u32 memberIndex, bool lobby) {
+    mType = kind;
+    mLobby = lobby;
+    mMemberIndex = memberIndex;
+    mFree = 0;
+    mReserved = 1;
 }
 
 inline nLayout::stUniqueID::stUniqueID(u32 id) {

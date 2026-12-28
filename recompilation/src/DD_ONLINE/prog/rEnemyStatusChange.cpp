@@ -6,26 +6,37 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "cEmWorkRateCtrl.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "rTbl2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEnemyStatusChange::getDTI() const {
-    return cEnemyStatusChange::DTI;
+inline cEnemyStatusChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEnemyStatusChange::MyDTI cEnemyStatusChange::DTI("cEnemyStatusChange", &::MtObject::DTI, 72ul, 0u, 0u);
+
+inline rEnemyStatusChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEnemyStatusChange::MyDTI rEnemyStatusChange::DTI("rEnemyStatusChange", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEnemyStatusChange::MyDTI::newInstance() const {
+    return new (16u) cEnemyStatusChange;
 }
 
 bool cEnemyStatusChange::IsTypeCheckMaster(u32 type, u32 changeStatus) {
-    // Approximate from the ELF
-    if (type == 13) {
+    if (type == nStatusEnemy::TYPE_SETUP) {
         return false;
-    } else {
-        if ((changeStatus - 1u) <= 8u) {
-            return static_cast<bool>((94u >> (static_cast<unsigned char>(changeStatus + 255u) & 31)) & 1u);
-        } else {
-            return true;
-        }
+    }
+    switch (changeStatus) {
+    case 1:
+    case 6:
+    case 8:
+    case 9:
+        return false;
+    default:
+        return true;
     }
 }
 
@@ -48,18 +59,6 @@ void cEnemyStatusChange::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSystemParamWait", &mSystemParamWait, 0u, 0u);
 }
 
-inline cEnemyStatusChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEnemyStatusChange::MyDTI cEnemyStatusChange::DTI("cEnemyStatusChange", &::MtObject::DTI, 72ul, 0u, 0u);
-
-MtObject* cEnemyStatusChange::MyDTI::newInstance() const {
-    return new (16u) cEnemyStatusChange;
-}
-
-const MtDTI& rEnemyStatusChange::getDTI() const {
-    return rEnemyStatusChange::DTI;
-}
-
 bool rEnemyStatusChange::loadData(MtDataReader& in, cEnemyStatusChange* pData) {
     nDDOIO::readData(in, pData->mGroupNo);
     nDDOIO::readData(in, pData->mGroupSubNo);
@@ -80,20 +79,24 @@ bool rEnemyStatusChange::loadData(MtDataReader& in, cEnemyStatusChange* pData) {
     return true;
 }
 
+MtObject* rEnemyStatusChange::MyDTI::newInstance() const {
+    return new (16u) rEnemyStatusChange;
+}
+
+const MtDTI& cEnemyStatusChange::getDTI() const {
+    return cEnemyStatusChange::DTI;
+}
+
+const MtDTI& rEnemyStatusChange::getDTI() const {
+    return rEnemyStatusChange::DTI;
+}
+
 MT_CTSTR rEnemyStatusChange::getExt() const {
     return "est";
 }
 
 u32 rEnemyStatusChange::getDataVersion() const {
     return 9;
-}
-
-inline rEnemyStatusChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEnemyStatusChange::MyDTI rEnemyStatusChange::DTI("rEnemyStatusChange", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEnemyStatusChange::MyDTI::newInstance() const {
-    return new (16u) rEnemyStatusChange;
 }
 
 template cEnemyStatusChange* rTbl2<cEnemyStatusChange>::getData(unsigned int);

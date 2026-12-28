@@ -140,8 +140,10 @@ inline rMotionFilter* cpMotionFilter::getResource() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uCnsMotFilter.h"
 
 inline f32 cpMotionFilter::cond(bool flag, f32 true_val, f32 false_val) {
+    // unproven
     return flag ? true_val : false_val;
 }
 
@@ -152,6 +154,14 @@ inline MtVector3 cpMotionFilter::getLocalRot(uModel::Joint* pJnt) {
     rot.y *= 57.2957764f;
     rot.z *= 57.2957764f;
     return rot;
+}
+
+inline void cpMotionFilter::setBlend(f32 Blend, f32 Speed) {
+    for (s32 i = 0; i < 10; i++) {
+        if (mpMotFilter[i] != nullptr) {
+            mpMotFilter[i]->setBlend(Blend, Speed);
+        }
+    }
 }
 
 inline MtAllocator* cpMotionFilter::getAllocator() {

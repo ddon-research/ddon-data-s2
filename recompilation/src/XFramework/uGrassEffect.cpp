@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGrassEffect::getDTI() const {
-    return uGrassEffect::DTI;
+inline uGrassEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGrassEffect::MyDTI uGrassEffect::DTI("uGrassEffect", &::cUnit::DTI, 3968ul, 0u, 1u);
+
+MtObject* uGrassEffect::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 uGrassEffect::uGrassEffect(u32 Priority) : mPriority(Priority) {
@@ -36,23 +40,8 @@ void uGrassEffect::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Priority", reinterpret_cast<MT_MFUNC>(&::uGrassEffect::getPriority), reinterpret_cast<MT_MFUNC>(&::uGrassEffect::setPriority), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-MtUI* uGrassEffect::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-void uGrassEffect::setup() {
-    if (mpResource == nullptr) {
-        return;
-    }
-    mSync.synchronization(static_cast<cUnit*>(this), mpResource);
-}
-
-u32 uGrassEffect::getPriority() const {
-    return mPriority;
-}
-
-void uGrassEffect::setPriority(u32 priority) {
-    mPriority = priority;
+rGrassWind* uGrassEffect::getResource() {
+    return mpResource;
 }
 
 void uGrassEffect::setResource(rGrassWind* p_resource) {
@@ -69,8 +58,23 @@ void uGrassEffect::setResource(rGrassWind* p_resource) {
     mPriority = mpResource->mPriority;
 }
 
-rGrassWind* uGrassEffect::getResource() {
-    return mpResource;
+u32 uGrassEffect::getPriority() const {
+    return mPriority;
+}
+
+void uGrassEffect::setPriority(u32 priority) {
+    mPriority = priority;
+}
+
+MtUI* uGrassEffect::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uGrassEffect::setup() {
+    if (mpResource == nullptr) {
+        return;
+    }
+    mSync.synchronization(static_cast<cUnit*>(this), mpResource);
 }
 
 void uGrassEffect::play() {
@@ -80,11 +84,7 @@ void uGrassEffect::play() {
     mSync.play((sMain::mpInstance)->mDeltaTime * mSpeed);
 }
 
-inline uGrassEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGrassEffect::MyDTI uGrassEffect::DTI("uGrassEffect", &::cUnit::DTI, 3968ul, 0u, 1u);
-
-MtObject* uGrassEffect::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& uGrassEffect::getDTI() const {
+    return uGrassEffect::DTI;
 }
 

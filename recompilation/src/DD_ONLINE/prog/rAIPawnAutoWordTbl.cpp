@@ -19,8 +19,8 @@
 extern template __attribute__((noinline)) void rTbl2<cAIPawnAutoWordNode>::allocData(unsigned int);
 #endif
 
-const MtDTI& cAIPawnAutoMotionNode::getDTI() const {
-    return cAIPawnAutoMotionNode::DTI;
+MtObject* cAIPawnAutoMotionNode::MyDTI::newInstance() const {
+    return new (16u) cAIPawnAutoMotionNode;
 }
 
 cAIPawnAutoMotionNode::~cAIPawnAutoMotionNode() {
@@ -30,23 +30,8 @@ u32 cAIPawnAutoMotionNode::getEMotActionNo() {
     return mEMotActionNo;
 }
 
-MtObject* cAIPawnAutoMotionNode::MyDTI::newInstance() const {
-    return new (16u) cAIPawnAutoMotionNode;
-}
-
-const MtDTI& cAIPawnAutoWordNode::getDTI() const {
-    return cAIPawnAutoWordNode::DTI;
-}
-
-cAIPawnAutoWordNode::~cAIPawnAutoWordNode() {
-}
-
-MtObject* cAIPawnAutoWordNode::MyDTI::newInstance() const {
-    return new (16u) cAIPawnAutoWordNode;
-}
-
-const MtDTI& rAIPawnAutoMotionTbl::getDTI() const {
-    return rAIPawnAutoMotionTbl::DTI;
+MtObject* rAIPawnAutoMotionTbl::MyDTI::newInstance() const {
+    return new (16u) rAIPawnAutoMotionTbl;
 }
 
 rAIPawnAutoMotionTbl::~rAIPawnAutoMotionTbl() {
@@ -82,10 +67,6 @@ u32 rAIPawnAutoMotionTbl::getDataNum() const {
     return mArray.mLength;
 }
 
-MT_CTSTR rAIPawnAutoMotionTbl::getExt() const {
-    return "pam";
-}
-
 bool rAIPawnAutoMotionTbl::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     (&r)->readU32();
@@ -94,12 +75,15 @@ bool rAIPawnAutoMotionTbl::load(MtStream& in) {
     return true;
 }
 
-MtObject* rAIPawnAutoMotionTbl::MyDTI::newInstance() const {
-    return new (16u) rAIPawnAutoMotionTbl;
+MtObject* cAIPawnAutoWordNode::MyDTI::newInstance() const {
+    return new (16u) cAIPawnAutoWordNode;
 }
 
-const MtDTI& rAIPawnAutoWordTbl::getDTI() const {
-    return rAIPawnAutoWordTbl::DTI;
+cAIPawnAutoWordNode::~cAIPawnAutoWordNode() {
+}
+
+MtObject* rAIPawnAutoWordTbl::MyDTI::newInstance() const {
+    return new (16u) rAIPawnAutoWordTbl;
 }
 
 bool rAIPawnAutoWordTbl::loadData(MtDataReader& r, cAIPawnAutoWordNode* pData) {
@@ -127,16 +111,32 @@ bool rAIPawnAutoWordTbl::loadData(MtDataReader& r, cAIPawnAutoWordNode* pData) {
     return true;
 }
 
+const MtDTI& cAIPawnAutoMotionNode::getDTI() const {
+    return cAIPawnAutoMotionNode::DTI;
+}
+
+const MtDTI& rAIPawnAutoMotionTbl::getDTI() const {
+    return rAIPawnAutoMotionTbl::DTI;
+}
+
+MT_CTSTR rAIPawnAutoMotionTbl::getExt() const {
+    return "pam";
+}
+
+const MtDTI& cAIPawnAutoWordNode::getDTI() const {
+    return cAIPawnAutoWordNode::DTI;
+}
+
+const MtDTI& rAIPawnAutoWordTbl::getDTI() const {
+    return rAIPawnAutoWordTbl::DTI;
+}
+
 MT_CTSTR rAIPawnAutoWordTbl::getExt() const {
     return "paw";
 }
 
 u32 rAIPawnAutoWordTbl::getDataVersion() const {
     return 4;
-}
-
-MtObject* rAIPawnAutoWordTbl::MyDTI::newInstance() const {
-    return new (16u) rAIPawnAutoWordTbl;
 }
 
 inline cAIPawnAutoMotionNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

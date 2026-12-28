@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomCylinder::getDTI() const {
-    return MtGeomCylinder::DTI;
+inline MtGeomCylinder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomCylinder::MyDTI MtGeomCylinder::DTI("MtGeomCylinder", &::MtGeomConvex::DTI, 64ul, 0u, 0u);
+
+MtObject* MtGeomCylinder::MyDTI::newInstance() const {
+    return new (16) MtGeomCylinder;
 }
 
 void* MtGeomCylinder::operator new(size_t sz, u32 align) {
@@ -52,6 +56,27 @@ void MtGeomCylinder::save(MtDataWriter& fout) {
 void MtGeomCylinder::createProperty(MtPropertyList& s) {
     this->MtGeomConvex::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mCylinder", &mCylinder, 0u, 0u);
+}
+
+const MtDTI& MtGeomCylinder::getDTI() const {
+    return MtGeomCylinder::DTI;
+}
+
+void MtGeomCylinder::getBoundingAABB(MtAABB& aabb) const {
+    static_cast<const MtCylinder&>(mCylinder).getBoundingAABB(aabb);
+}
+
+void MtGeomCylinder::getBoundingSphere(MtSphere& sphere) const {
+    mCylinder.getBoundingSphere(sphere);
+}
+
+__attribute__((weak)) void MtGeomCylinder::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
+    DDON_STUB("MtGeomCylinder::transform")
+    /* stub */
+}
+
+void MtGeomCylinder::copy(const MtGeometry& input) {
+    this->mCylinder = static_cast<const MtGeomCylinder&>(input).mCylinder;
 }
 
 bool MtGeomCylinder::isIntersect(const MtVector3& pos) const {
@@ -159,23 +184,6 @@ bool MtGeomCylinder::getClosest(const MtTriangle& tri, MtContact* pContact) cons
     return false;
 }
 
-void MtGeomCylinder::getBoundingAABB(MtAABB& aabb) const {
-    static_cast<const MtCylinder&>(mCylinder).getBoundingAABB(aabb);
-}
-
-void MtGeomCylinder::getBoundingSphere(MtSphere& sphere) const {
-    mCylinder.getBoundingSphere(sphere);
-}
-
-__attribute__((weak)) void MtGeomCylinder::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
-    DDON_STUB("MtGeomCylinder::transform")
-    /* stub */
-}
-
-void MtGeomCylinder::copy(const MtGeometry& input) {
-    this->mCylinder = static_cast<const MtGeomCylinder&>(input).mCylinder;
-}
-
 MtVector3 MtGeomCylinder::getSupportConst(const MtVector3& v) const {
     const f32 distance0 = v.innerProduct(mCylinder.p0);
     const f32 distance1 = v.innerProduct(mCylinder.p1);
@@ -218,13 +226,5 @@ void MtGeomCylinder::addPos(const MtVector3& pos) {
     mCylinder.p1.y = t2 + mCylinder.p1.y;
     mCylinder.p1.z = t3 + mCylinder.p1.z;
     mCylinder.p1.pad_ = 0.0f;
-}
-
-inline MtGeomCylinder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomCylinder::MyDTI MtGeomCylinder::DTI("MtGeomCylinder", &::MtGeomConvex::DTI, 64ul, 0u, 0u);
-
-MtObject* MtGeomCylinder::MyDTI::newInstance() const {
-    return new (16) MtGeomCylinder;
 }
 

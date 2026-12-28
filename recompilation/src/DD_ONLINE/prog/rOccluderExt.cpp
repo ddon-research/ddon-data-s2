@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rOccluderEx::getDTI() const {
-    return rOccluderEx::DTI;
+inline rOccluderEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rOccluderEx::MyDTI rOccluderEx::DTI("rOccluderEx", &::cResource::DTI, 144ul, 0u, 0u);
+
+MtObject* rOccluderEx::MyDTI::newInstance() const {
+    return new (16u) rOccluderEx;
 }
 
 rOccluderEx::~rOccluderEx() {
@@ -45,10 +49,6 @@ rOccluderEx::~rOccluderEx() {
     mAreaList.mpArray = nullptr;
     mAreaList.mBufsiz = 0;
     mAreaList.mLength = 0;
-}
-
-MT_CTSTR rOccluderEx::getExt() const {
-    return "oce";
 }
 
 void rOccluderEx::createProperty(MtPropertyList& s) {
@@ -100,11 +100,11 @@ u32 rOccluderEx::getAreaShapeNum(u32 areaIdx) {
     return 0;
 }
 
-inline rOccluderEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rOccluderEx::getDTI() const {
+    return rOccluderEx::DTI;
+}
 
-rOccluderEx::MyDTI rOccluderEx::DTI("rOccluderEx", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rOccluderEx::MyDTI::newInstance() const {
-    return new (16u) rOccluderEx;
+MT_CTSTR rOccluderEx::getExt() const {
+    return "oce";
 }
 

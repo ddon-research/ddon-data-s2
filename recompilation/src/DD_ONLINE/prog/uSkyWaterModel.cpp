@@ -33,8 +33,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uSkyWaterModel::getDTI() const {
-    return uSkyWaterModel::DTI;
+inline uSkyWaterModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSkyWaterModel::MyDTI uSkyWaterModel::DTI("uSkyWaterModel", &::uScrBaseModel::DTI, 4752ul, 0u, 0u);
+
+MtObject* uSkyWaterModel::MyDTI::newInstance() const {
+    return new (16u) uSkyWaterModel;
 }
 
 uSkyWaterModel::~uSkyWaterModel() {
@@ -65,6 +69,18 @@ void uSkyWaterModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAmbColorScale", &mAmbColorScale, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mDiffuseScale", &mDiffuseScale, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mDiffuseScaleMin", &mDiffuseScaleMin, 0u, 0u);
+}
+
+void uSkyWaterModel::setup() {
+    this->uScrBaseModel::setup();
+    sUnit::getInstance()->setUnitGroupBit(static_cast<cUnit*>(this), sUnitExt::GPT_SCR);
+    cDDMaterialCtrl* t0 = mpDDMaterialCtrl;
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->mpOwner = static_cast<uBaseModel*>(this);
+    t0->init();
+    mpDDMaterialCtrl->setMaterialMode(8u);
 }
 
 void uSkyWaterModel::move() {
@@ -125,49 +141,85 @@ void uSkyWaterModel::moveAfter() {
 }
 
 bool uSkyWaterModel::isPrioAttrTransparency(cDraw* pDraw) {
-    // Approximate from the ELF
-    bool t0 = this->uBaseModel::isPrioAttrTransparency(pDraw);
-    unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pDraw) + 560);
-    bool t2 = static_cast<sRenderExt*>(sRender::getInstance())->isEnablePrioAttrExpand();
-    if (t2) {
-        return t0 || (!t0 && ((pDraw->mContext.pass ^ 16u) == 0));
-    } else {
-        return t0;
+    bool ret = uBaseModel::isPrioAttrTransparency(pDraw);
+    nDraw::PASS_TYPE pt = pDraw->getDrawPass();
+    if (static_cast<sRenderExt*>(sRender::getInstance())->isEnablePrioAttrExpand()) {
+        ret |= !ret & (pt == nDraw::PASS_WATER);
     }
+    return ret;
 }
 
-__attribute__((weak)) void uSkyWaterModel::draw(cDraw* pdraw) {
-    DDON_STUB("uSkyWaterModel::draw")
-    /* stub */
-}
-
-void uSkyWaterModel::setup() {
-    this->uScrBaseModel::setup();
-    sUnit::getInstance()->setUnitGroupBit(static_cast<cUnit*>(this), sUnitExt::GPT_SCR);
-    cDDMaterialCtrl* t0 = mpDDMaterialCtrl;
-    if (t0 == nullptr) {
+void uSkyWaterModel::draw(cDraw* pdraw) {
+    if (!isPossibleDrawFromDrawBuffer()) {
         return;
     }
-    t0->mpOwner = static_cast<uBaseModel*>(this);
-    t0->init();
-    mpDDMaterialCtrl->setMaterialMode(8u);
+    nDraw::Scene* pscene = pdraw->getScene();
+    if (!pscene) {
+        return;
+    }
+    if (pdraw->getDrawMode() & 1) {
+        pdraw->pushContext(false);
+        uBaseModel::draw(pdraw);
+        pdraw->setDrawPass(nDraw::PASS_WATER, false);
+        pdraw->setDrawPriority(-1);
+        MtRect rgn = pdraw->getViewport();
+        pdraw->resolve(rgn, rgn.lt(), pdraw->getScene()->getDepthTexture(), 4, 0);
+        pdraw->popContext(false);
+    } else {
+        uBaseModel::draw(pdraw);
+    }
 }
 
-__attribute__((weak)) void uSkyWaterModel::setCommonState(cDraw* pdraw) {
-    DDON_STUB("uSkyWaterModel::setCommonState")
-    /* stub */
+void uSkyWaterModel::setCommonState(cDraw* pdraw) {
+    uScrBaseModel::setCommonState(pdraw);
+    if (!mUseOriginalColor) {
+        for (u32 i = 0; i < mMaterialNum; i++) {
+            nDraw::Material* pm = getMaterial(i);
+            if (pm) {
+                pm->setVectorF(0x5b801801, mAlbedoColor);
+                pm->setVectorF(0x5b828801, mSpecularColor);
+                if (mpOrgDiffuseColor) {
+                    nDraw::ConstantTable* pct = pm->getConstantBuffer(0x6c80120e);
+                    if (pct) {
+                        if (mUseSkyColor) {
+                            pct->setVectorF(0x83800801, mpOrgDiffuseColor[i] * mDiffuseScale);
+                        } else {
+                            pct->setVectorF(0x83800801, mpOrgDiffuseColor[i]);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uSkyWaterModel::setModel(rModel* pmod) {
-    DDON_STUB("uSkyWaterModel::setModel")
-    /* stub */
+void uSkyWaterModel::setModel(rModel* pmod) {
+    if (mpModel == pmod) {
+        return;
+    }
+    uBaseModel::setModel(pmod);
+    if (mpOrgDiffuseColor != nullptr) {
+        getAllocator()->memFree(mpOrgDiffuseColor);
+        mpOrgDiffuseColor = nullptr;
+    }
+    u32 num = getMaterialNum();
+    if (num != 0) {
+        mpOrgDiffuseColor = static_cast<MtVector3*>(getAllocator()->memAlloc(sizeof(MtVector3) * num, 16));
+        if (mpOrgDiffuseColor != nullptr) {
+            for (u32 i = 0; i < num; i++) {
+                nDraw::Material* pm = getMaterial(i);
+                if (pm != nullptr) {
+                    nDraw::ConstantTable* pct = pm->getConstantBuffer(0x6c80120e);
+                    if (pct != nullptr) {
+                        mpOrgDiffuseColor[i] = *static_cast<MtVector3*>(static_cast<void*>(pct));
+                    }
+                }
+            }
+        }
+    }
 }
 
-inline uSkyWaterModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSkyWaterModel::MyDTI uSkyWaterModel::DTI("uSkyWaterModel", &::uScrBaseModel::DTI, 4752ul, 0u, 0u);
-
-MtObject* uSkyWaterModel::MyDTI::newInstance() const {
-    return new (16u) uSkyWaterModel;
+const MtDTI& uSkyWaterModel::getDTI() const {
+    return uSkyWaterModel::DTI;
 }
 

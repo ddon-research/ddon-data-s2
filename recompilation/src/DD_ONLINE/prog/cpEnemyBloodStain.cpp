@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEnemyBloodStain::getDTI() const {
-    return cpEnemyBloodStain::DTI;
+inline cpEnemyBloodStain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEnemyBloodStain::MyDTI cpEnemyBloodStain::DTI("cpEnemyBloodStain", &::cpComponent::DTI, 128ul, 0u, 1u);
+
+MtObject* cpEnemyBloodStain::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 void* cpEnemyBloodStain::operator new(size_t sz, u32 align) {
@@ -64,6 +68,22 @@ void cpEnemyBloodStain::setup() {
     }
 }
 
+void cpEnemyBloodStain::update() {
+    switch (mBloodStainType) {
+    case nEnemy::ENEMY_BLOOD_STAIN_TYPE_HP:
+        updateHpRate();
+        break;
+    case nEnemy::ENEMY_BLOOD_STAIN_TYPE_REGION:
+        updateRegionNo();
+        break;
+    case nEnemy::ENEMY_BLOOD_STAIN_TYPE_NONE:
+        updateNone();
+        break;
+    default:
+        break;
+    }
+}
+
 void cpEnemyBloodStain::kill() {
     if (mpBloodStainRes == nullptr) {
         return;
@@ -75,66 +95,6 @@ void cpEnemyBloodStain::kill() {
 void cpEnemyBloodStain::setOwner(MtObject* pOwner) {
     mpOwner = pOwner;
     mpEnemy = static_cast<uEnemy*>(pOwner);
-}
-
-void cpEnemyBloodStain::update() {
-    // Approximate from the ELF
-    nEnemy::ENEMY_BLOOD_STAIN_TYPE t0 = mBloodStainType;
-    if (t0 != nEnemy::ENEMY_BLOOD_STAIN_TYPE_NONE) {
-        if (t0 == nEnemy::ENEMY_BLOOD_STAIN_TYPE_REGION) {
-            uEnemy* t1 = mpEnemy;
-            cpDDMrlMgr* t2 = t1->mpDDMrlMgr;
-            if (t2 != nullptr) {
-                cpHpDamageCtrl* t3 = t1->getHpDamageCtrlPtr();
-                nEnemy::ENEMY_BLOOD_STAIN_LV t4 = mCurrentLevel;
-                if (t4 != nEnemy::ENEMY_BLOOD_STAIN_LV_2) {
-                    if (t4 == nEnemy::ENEMY_BLOOD_STAIN_LV_1) {
-                        nRegionStatus::P_REGION_TYPE t5 = mRegionNoLv2;
-                        if (t3->isDead(static_cast<u32>(t5))) {
-                            mCurrentLevel = nEnemy::ENEMY_BLOOD_STAIN_LV_2;
-                            t2->requestBloodStainPhase(2u);
-                        } else {
-                            nEnemy::ENEMY_BLOOD_STAIN_LV t13 = mCurrentLevel;
-                            t2->requestBloodStainPhase(static_cast<u32>(t13));
-                        }
-                    } else {
-                        if (t4 == nEnemy::ENEMY_BLOOD_STAIN_LV_0) {
-                            nRegionStatus::P_REGION_TYPE t11 = mRegionNoLv1;
-                            if (t3->isDead(static_cast<u32>(t11))) {
-                                mCurrentLevel = nEnemy::ENEMY_BLOOD_STAIN_LV_1;
-                                t2->requestBloodStainPhase(1u);
-                            } else {
-                                nEnemy::ENEMY_BLOOD_STAIN_LV t13 = mCurrentLevel;
-                                t2->requestBloodStainPhase(static_cast<u32>(t13));
-                            }
-                        } else {
-                            nEnemy::ENEMY_BLOOD_STAIN_LV t13 = mCurrentLevel;
-                            t2->requestBloodStainPhase(static_cast<u32>(t13));
-                        }
-                    }
-                } else {
-                    nRegionStatus::P_REGION_TYPE t9 = mRegionNoLv3;
-                    if (t3->isDead(static_cast<u32>(t9))) {
-                        mCurrentLevel = nEnemy::ENEMY_BLOOD_STAIN_LV_3;
-                        t2->requestBloodStainPhase(3u);
-                    } else {
-                        nEnemy::ENEMY_BLOOD_STAIN_LV t13 = mCurrentLevel;
-                        t2->requestBloodStainPhase(static_cast<u32>(t13));
-                    }
-                }
-            }
-        } else {
-            if (t0 == nEnemy::ENEMY_BLOOD_STAIN_TYPE_HP) {
-                updateHpRate();
-            }
-        }
-    } else {
-        uEnemy* t7 = mpEnemy;
-        cpDDMrlMgr* t8 = t7->mpDDMrlMgr;
-        if (t8 != nullptr) {
-            t8->requestBloodStainPhase(0u);
-        }
-    }
 }
 
 void cpEnemyBloodStain::updateHpRate() {
@@ -218,11 +178,7 @@ void cpEnemyBloodStain::setUpResourceAfter() {
     mBloodStainType = nEnemy::ENEMY_BLOOD_STAIN_TYPE_NONE;
 }
 
-inline cpEnemyBloodStain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEnemyBloodStain::MyDTI cpEnemyBloodStain::DTI("cpEnemyBloodStain", &::cpComponent::DTI, 128ul, 0u, 1u);
-
-MtObject* cpEnemyBloodStain::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& cpEnemyBloodStain::getDTI() const {
+    return cpEnemyBloodStain::DTI;
 }
 

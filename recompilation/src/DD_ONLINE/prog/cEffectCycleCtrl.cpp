@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCyclePartInfo::getDTI() const {
-    return cCyclePartInfo::DTI;
+MtObject* cCyclePartReqInfo::MyDTI::newInstance() const {
+    return new (16u) cCyclePartReqInfo;
+}
+
+MtObject* cCyclePartInfo::MyDTI::newInstance() const {
+    return new (16u) cCyclePartInfo;
 }
 
 cCyclePartInfo::~cCyclePartInfo() {
@@ -71,20 +75,8 @@ void cCyclePartInfo::partEnd() {
         : nEffectCycle::PART_PAHSE_WAIT;
 }
 
-MtObject* cCyclePartInfo::MyDTI::newInstance() const {
-    return new (16u) cCyclePartInfo;
-}
-
-const MtDTI& cCyclePartReqInfo::getDTI() const {
-    return cCyclePartReqInfo::DTI;
-}
-
-MtObject* cCyclePartReqInfo::MyDTI::newInstance() const {
-    return new (16u) cCyclePartReqInfo;
-}
-
-const MtDTI& cEffectCycleCtrl::getDTI() const {
-    return cEffectCycleCtrl::DTI;
+MtObject* cEffectCycleCtrl::MyDTI::newInstance() const {
+    return new (16u) cEffectCycleCtrl;
 }
 
 cEffectCycleCtrl::cEffectCycleCtrl() {
@@ -133,9 +125,40 @@ void cEffectCycleCtrl::updateEfcHandle() {
     }
 }
 
-__attribute__((weak)) void cEffectCycleCtrl::update() {
-    DDON_STUB("cEffectCycleCtrl::update")
-    /* stub */
+void cEffectCycleCtrl::update() {
+    checkKillReqest();
+    updateEffectCycle();
+}
+
+void cEffectCycleCtrl::updateEffectCycle() {
+    s32 length = mEffectPartArray.length();
+    if (length == 0) {
+        return;
+    }
+    if (mCurrentPartIndex < 0 || mCurrentPartIndex >= length) {
+        mCurrentPartIndex = 0;
+    }
+    cCyclePartInfo* pInfo = mEffectPartArray[mCurrentPartIndex];
+    if (pInfo == nullptr) {
+        return;
+    }
+    if (pInfo->mPartPhase == nEffectCycle::PART_PAHSE_END) {
+        pInfo->partEnd();
+        mCurrentPartIndex++;
+        if (mCurrentPartIndex >= length) {
+            mCurrentPartIndex = 0;
+        }
+        pInfo = mEffectPartArray[mCurrentPartIndex];
+        if (pInfo == nullptr) {
+            return;
+        }
+    }
+    if (pInfo->mPartPhase == nEffectCycle::PART_PAHSE_WAIT) {
+        pInfo->partInit();
+    }
+    if (pInfo->mPartPhase == nEffectCycle::PART_PAHSE_LOOP) {
+        pInfo->partMove();
+    }
 }
 
 void cEffectCycleCtrl::kill() {
@@ -191,6 +214,33 @@ void cEffectCycleCtrl::requestInsertCyclePart(cCyclePartReqInfo& reqInfo, s32 Or
     }
 }
 
+void cEffectCycleCtrl::registCyclePart(cCyclePartInfo* pInfo) {
+    bool isInsert = false;
+    s32 index;
+    for (s32 i = 0; i < static_cast<s32>(mEffectPartArray.length()); i++) {
+        if (mEffectPartArray[i] != nullptr && mEffectPartArray[i]->mCycleOrder < pInfo->mCycleOrder) {
+            mEffectPartArray.insert(pInfo, i);
+            isInsert = true;
+            break;
+        }
+    }
+    if (isInsert) {
+        index = 1;
+    } else {
+        mEffectPartArray.add(pInfo);
+        index = mEffectPartArray.length() - 1;
+    }
+    s32 length = mEffectPartArray.length();
+    if (mCurrentPartIndex < 0 || mCurrentPartIndex >= length) {
+        mCurrentPartIndex = index;
+    } else if (mCurrentPartIndex >= index) {
+        mCurrentPartIndex++;
+        if (mCurrentPartIndex >= length) {
+            mCurrentPartIndex = 0;
+        }
+    }
+}
+
 void cEffectCycleCtrl::reqestKillCyclePart(s32 Order) {
     s32 index = findCyclePartIndex(Order);
     if (index >= 0) {
@@ -235,6 +285,27 @@ bool cEffectCycleCtrl::isOrderExist(s32 Order) const {
     return false;
 }
 
+bool cEffectCycleCtrl::erasetCyclePartFromIndex(s32 index) {
+    if (index < 0) {
+        return false;
+    }
+    if (mEffectPartArray[index] == nullptr) {
+        return false;
+    }
+    mEffectPartArray[index]->kill();
+    mEffectPartArray.erase(index);
+    if (mCurrentPartIndex >= index) {
+        mCurrentPartIndex--;
+        if (mCurrentPartIndex < 0) {
+            mCurrentPartIndex = 0;
+        }
+    }
+    if (mCurrentPartIndex > static_cast<s32>(mEffectPartArray.length())) {
+        mCurrentPartIndex = 0;
+    }
+    return true;
+}
+
 void cEffectCycleCtrl::setEffectFlag(bool flag) {
     for (u32 i = 0; i < mEffectPartArray.length(); i++) {
         if (mEffectPartArray[i] == nullptr) {
@@ -262,181 +333,16 @@ void cEffectCycleCtrl::setOutLineFlag(bool flag) {
     }
 }
 
-__attribute__((weak)) void cEffectCycleCtrl::updateEffectCycle() {
-    DDON_STUB("cEffectCycleCtrl::updateEffectCycle")
-    /* stub */
+const MtDTI& cCyclePartInfo::getDTI() const {
+    return cCyclePartInfo::DTI;
 }
 
-void cEffectCycleCtrl::registCyclePart(cCyclePartInfo* pInfo) {
-    // Approximate from the ELF
-    u32 v0_2 = mEffectPartArray.mLength;
-    MtObject* * v0_1;
-    s32 i;
-    u32 v5_0;
-    u32 v5_1;
-    if (static_cast<int>(v0_2) > 0) {
-        v0_1 = mEffectPartArray.getBuffer();
-        i = 0;
-    } else {
-        u32 t0 = mEffectPartArray.mBufsiz;
-        if (v0_2 < t0) {
-            mEffectPartArray.mLength = v0_2 + 1u;
-            mEffectPartArray.mpArray[v0_2] = static_cast<MtObject*>(pInfo);
-            v5_0 = v0_2 + 1u;
-            v5_1 = v0_2 + 0u;
-        } else {
-            void* t1 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t0 + 32u) * 8, 16u);
-            memset(t1, 0, static_cast<size_t>(t0 + 32u) * 8);
-            memcpy(t1, static_cast<const void*>(mEffectPartArray.mpArray), static_cast<size_t>(mEffectPartArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEffectPartArray.mpArray));
-            mEffectPartArray.mpArray = static_cast<MtObject* *>(t1);
-            mEffectPartArray.mBufsiz = t0 + 32u;
-            u32 t2 = mEffectPartArray.mLength;
-            mEffectPartArray.mLength = t2 + 1u;
-            mEffectPartArray.mpArray[t2] = static_cast<MtObject*>(pInfo);
-            v5_0 = t2 + 1u;
-            v5_1 = t2 + 0u;
-        }
-        if (mCurrentPartIndex > -1) {
-            if (mCurrentPartIndex < static_cast<int>(v5_0)) {
-                if (mCurrentPartIndex >= static_cast<int>(v5_1)) {
-                    mCurrentPartIndex = static_cast<s32>(((mCurrentPartIndex + 1) < static_cast<int>(v5_0)) ? static_cast<unsigned int>(mCurrentPartIndex + 1) : 0u);
-                }
-            } else {
-                mCurrentPartIndex = static_cast<s32>(v5_1);
-            }
-        } else {
-            mCurrentPartIndex = static_cast<s32>(v5_1);
-        }
-        return;
-    }
-    for (;;) {
-        if (v0_1[i] != nullptr) {
-            if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i]) + 84)) < pInfo->mCycleOrder) {
-                break;
-            }
-        }
-        if ((i + 1) < static_cast<int>(v0_2)) {
-            i = i + 1;
-        } else {
-            u32 t0 = mEffectPartArray.mBufsiz;
-            if (v0_2 < t0) {
-                mEffectPartArray.mLength = v0_2 + 1u;
-                mEffectPartArray.mpArray[v0_2] = static_cast<MtObject*>(pInfo);
-                v5_0 = v0_2 + 1u;
-                v5_1 = v0_2 + 0u;
-            } else {
-                void* t1 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t0 + 32u) * 8, 16u);
-                memset(t1, 0, static_cast<size_t>(t0 + 32u) * 8);
-                memcpy(t1, static_cast<const void*>(mEffectPartArray.mpArray), static_cast<size_t>(mEffectPartArray.mLength) * 8);
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEffectPartArray.mpArray));
-                mEffectPartArray.mpArray = static_cast<MtObject* *>(t1);
-                mEffectPartArray.mBufsiz = t0 + 32u;
-                u32 t2 = mEffectPartArray.mLength;
-                mEffectPartArray.mLength = t2 + 1u;
-                mEffectPartArray.mpArray[t2] = static_cast<MtObject*>(pInfo);
-                v5_0 = t2 + 1u;
-                v5_1 = t2 + 0u;
-            }
-            if (mCurrentPartIndex > -1) {
-                if (mCurrentPartIndex < static_cast<int>(v5_0)) {
-                    if (mCurrentPartIndex >= static_cast<int>(v5_1)) {
-                        mCurrentPartIndex = static_cast<s32>(((mCurrentPartIndex + 1) < static_cast<int>(v5_0)) ? static_cast<unsigned int>(mCurrentPartIndex + 1) : 0u);
-                    }
-                } else {
-                    mCurrentPartIndex = static_cast<s32>(v5_1);
-                }
-            } else {
-                mCurrentPartIndex = static_cast<s32>(v5_1);
-            }
-            return;
-        }
-    }
-    if ((static_cast<unsigned int>(i) < v0_2) && (v0_1[i & -1] == nullptr)) {
-        v0_1[i & -1] = static_cast<MtObject*>(pInfo);
-        v5_0 = v0_2;
-        v5_1 = 1;
-        if (mCurrentPartIndex > -1) {
-            if (mCurrentPartIndex < static_cast<int>(v5_0)) {
-                if (mCurrentPartIndex >= static_cast<int>(v5_1)) {
-                    mCurrentPartIndex = static_cast<s32>(((mCurrentPartIndex + 1) < static_cast<int>(v5_0)) ? static_cast<unsigned int>(mCurrentPartIndex + 1) : 0u);
-                }
-            } else {
-                mCurrentPartIndex = static_cast<s32>(v5_1);
-            }
-        } else {
-            mCurrentPartIndex = static_cast<s32>(v5_1);
-        }
-        return;
-    }
-    u32 t3 = mEffectPartArray.mBufsiz;
-    u32 v2_0;
-    MtObject* * v2_1;
-    u32 v2_6;
-    u32 v3_0;
-    if (v0_2 < t3) {
-        mEffectPartArray.mLength = v0_2 + 1u;
-        v0_1[v0_2] = nullptr;
-        v2_1 = mEffectPartArray.getBuffer();
-        if (v0_2 == static_cast<unsigned int>(i)) {
-            v3_0 = v0_2 + 1u;
-            goto region_a0ce8;
-        } else {
-            v2_0 = v0_2 + 1u;
-            v2_6 = v0_2;
-        }
-    } else {
-        void* t4 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
-        memset(t4, 0, static_cast<size_t>(t3 + 32u) * 8);
-        memcpy(t4, static_cast<const void*>(mEffectPartArray.mpArray), static_cast<size_t>(mEffectPartArray.mLength) * 8);
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEffectPartArray.mpArray));
-        mEffectPartArray.mpArray = static_cast<MtObject* *>(t4);
-        mEffectPartArray.mBufsiz = t3 + 32u;
-        u32 t5 = mEffectPartArray.mLength;
-        mEffectPartArray.mLength = t5 + 1u;
-        mEffectPartArray.mpArray[t5] = nullptr;
-        v2_1 = mEffectPartArray.getBuffer();
-        if (v0_2 == static_cast<unsigned int>(i)) {
-            v3_0 = t5 + 1u;
-            goto region_a0ce8;
-        } else {
-            v2_0 = t5 + 1u;
-            v2_6 = v0_2;
-        }
-    }
-    for (;;) {
-        v2_1[v2_6] = v2_1[v2_6 - 1u];
-        if (i != static_cast<int>(v2_6 - 1u)) {
-            v2_6 += 0xFFFFFFFFu;
-        } else {
-            v3_0 = v2_0;
-            break;
-        }
-    }
-    region_a0ce8:;
-    v2_1[i & -1] = static_cast<MtObject*>(pInfo);
-    v5_0 = v3_0;
-    v5_1 = 1;
-    if (mCurrentPartIndex > -1) {
-        if (mCurrentPartIndex < static_cast<int>(v5_0)) {
-            if (mCurrentPartIndex >= static_cast<int>(v5_1)) {
-                mCurrentPartIndex = static_cast<s32>(((mCurrentPartIndex + 1) < static_cast<int>(v5_0)) ? static_cast<unsigned int>(mCurrentPartIndex + 1) : 0u);
-            }
-        } else {
-            mCurrentPartIndex = static_cast<s32>(v5_1);
-        }
-    } else {
-        mCurrentPartIndex = static_cast<s32>(v5_1);
-    }
+const MtDTI& cEffectCycleCtrl::getDTI() const {
+    return cEffectCycleCtrl::DTI;
 }
 
-__attribute__((weak)) bool cEffectCycleCtrl::erasetCyclePartFromIndex(s32 index) {
-    DDON_STUB("cEffectCycleCtrl::erasetCyclePartFromIndex")
-    return {};
-}
-
-MtObject* cEffectCycleCtrl::MyDTI::newInstance() const {
-    return new (16u) cEffectCycleCtrl;
+const MtDTI& cCyclePartReqInfo::getDTI() const {
+    return cCyclePartReqInfo::DTI;
 }
 
 inline cCyclePartReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

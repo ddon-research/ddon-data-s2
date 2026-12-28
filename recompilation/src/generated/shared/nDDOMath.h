@@ -122,6 +122,10 @@ T nDDOMath::clampValue(T src, T min, T max) {
     return (max < src) ? max : src;
 }
 
+inline const MtQuaternion nDDOMath::calcQuaternionFromRotationXYZ(const MtVector3& rot) {
+    return calcQuaternionFromRotationXYZ(rot.x, rot.y, rot.z);
+}
+
 inline bool nDDOMath::calcRotateVectorYX(MtMatrix& mat, const MtVector3& DirY, const MtVector3& UpX) {
     return calcRotateVectorYX(mat, DirY, UpX, MtVector3::Zero, MtVector3::Zero);
 }
@@ -140,6 +144,14 @@ inline bool nDDOMath::calcRotateVectorYZPos(MtMatrix& mat, const MtVector3& DirY
 
 inline bool nDDOMath::calcRotateVectorZY(MtMatrix& mat, const MtVector3& DirZ, const MtVector3& UpY) {
     return calcRotateVectorZY(mat, DirZ, UpY, MtVector3::Zero, MtVector3::Zero);
+}
+
+inline bool nDDOMath::calcRotateVectorZYPos(MtMatrix& mat, const MtVector3& DirZ, const MtVector3& UpY, const MtVector3& Pos) {
+    return calcRotateVectorZY(mat, DirZ, UpY, MtVector3::Zero, Pos);
+}
+
+inline MtVector3 nDDOMath::deg2rad(const MtVector3& deg_vector) {
+    return deg_vector * 0.0174532942f;
 }
 
 inline const MtQuaternion nDDOMath::getQuatAngleY(f32 AngleY) {

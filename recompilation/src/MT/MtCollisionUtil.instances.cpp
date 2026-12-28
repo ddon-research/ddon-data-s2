@@ -17,11 +17,15 @@
 #define DDON_STUB(name)
 #endif
 
+template void MtCollisionUtil::MtArrayTemplate<via::module::http_patch::ParallelsFileData, true, 1>::clear();
+
 template void MtCollisionUtil::MtArrayTemplate<via::module::http_patch::HttpPatchManager::RequestProcParam, true, 1>::clear();
 
-template void MtCollisionUtil::MtArrayTemplate<via::module::http_patch::ParallelsFileData, true, 1>::clear();
+template MtCollisionUtil::MtArrayTemplate<via::module::http_patch::ParallelsFileData, true, 1>::~MtArrayTemplate();
 
 template MtCollisionUtil::MtArrayTemplate<via::module::http_patch::HttpPatchManager::RequestProcParam, true, 1>::~MtArrayTemplate();
 
-template MtCollisionUtil::MtArrayTemplate<via::module::http_patch::ParallelsFileData, true, 1>::~MtArrayTemplate();
+template void MtCollisionUtil::MtArrayTemplate<MtString, true, 1>::extendBuffer(unsigned int);
+
+template void MtCollisionUtil::MtArrayTemplate<via::module::http_patch::HttpPatchManager::RequestProcParam, true, 1>::extendBuffer(unsigned int);
 

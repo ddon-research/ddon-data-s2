@@ -13,6 +13,7 @@
 #include "../../XFramework/cCaplinkContext.h"
 #include "../../XFramework/cCaplinkDataDef.h"
 #include "../../XFramework/cCaplinkUserProfileContentListGet.h"
+#include "../../XFramework/cCaplinkUserProfileGet.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "cGUIObjTextureRef.h"
@@ -34,6 +35,53 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+inline uGUICaplinkProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkProfile::MyDTI uGUICaplinkProfile::DTI("uGUICaplinkProfile", &::uGUIBase::DTI, 7632ul, 0u, 0u);
+
+inline uGUICaplinkProfile::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkProfile::cListItem::MyDTI uGUICaplinkProfile::cListItem::DTI("uGUICaplinkProfile::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 184ul, 0u, 0u);
+
+inline uGUICaplinkProfile::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkProfile::cListInfo::MyDTI uGUICaplinkProfile::cListInfo::DTI("uGUICaplinkProfile::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 832ul, 0u, 0u);
+
+MtObject* uGUICaplinkProfile::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkProfile(0u);
+}
+
+void* uGUICaplinkProfile::operator new(size_t sz, u32 align) {
+    return uGUICaplinkProfile::getAllocator()->memAlloc(sz, align, uGUICaplinkProfile::DTI.getID());
+}
+
+MtObject* uGUICaplinkProfile::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkProfile::cListItem;
+}
+
+MtObject* uGUICaplinkProfile::cListInfo::MyDTI::newInstance() const {
+    uGUICaplinkProfile::cListInfo* t1 = static_cast<uGUICaplinkProfile::cListInfo*>(MtMemoryAllocator::getAllocator(uGUICaplinkProfile::cListInfo::DTI)->memAlloc(sizeof(uGUICaplinkProfile::cListInfo), 16u, uGUICaplinkProfile::cListInfo::DTI.getID()));
+    t1->mpItem = nullptr;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mIsMouseCheck = false;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    // workaround
+    new (static_cast<void*>(t1)) uGUICaplinkProfile::cListInfo(*t1);
+    t1->mContentName.mStr[0] = 0;
+    t1->mContentName.mLength = 0;
+    t1->mCharacterName.mStr[0] = 0;
+    t1->mCharacterName.mLength = 0;
+    t1->mIsOnline = false;
+    t1->mItemType = 1;
+    return t1;
+}
 
 void cCaplinkProfIconLoader::setup(cGUIObject* pObjTex) {
     if (pObjTex == nullptr) {
@@ -73,14 +121,13 @@ void cCaplinkProfIconLoader::request(u32 icon_index) {
     }
 }
 
-void cCaplinkProfIconLoader::request(MT_CTSTR url) {
-    if (url == nullptr) {
-        return;
+void cCaplinkProfIconLoader::clear() {
+    if (mpObjTex != nullptr) {
+        mpObjTex->setReferenceTexture(nullptr);
     }
-    if ((*url) == 0) {
-        return;
-    }
-    request(sCaplinkManager::getInstance()->getIconIndex(url));
+    setVisible(false);
+    mIconIndex = 0xff;
+    mIsUpdate = false;
 }
 
 void cCaplinkProfIconLoader::update() {
@@ -107,21 +154,20 @@ void cCaplinkProfIconLoader::update() {
     }
 }
 
-void cCaplinkProfIconLoader::clear() {
-    if (mpObjTex != nullptr) {
-        mpObjTex->setReferenceTexture(nullptr);
+void cCaplinkProfIconLoader::request(MT_CTSTR url) {
+    if (url == nullptr) {
+        return;
     }
-    setVisible(false);
-    mIconIndex = 0xff;
-    mIsUpdate = false;
+    if ((*url) == 0) {
+        return;
+    }
+    request(sCaplinkManager::getInstance()->getIconIndex(url));
 }
 
-const MtDTI& uGUICaplinkProfile::getDTI() const {
-    return uGUICaplinkProfile::DTI;
-}
-
-void* uGUICaplinkProfile::operator new(size_t sz, u32 align) {
-    return uGUICaplinkProfile::getAllocator()->memAlloc(sz, align, uGUICaplinkProfile::DTI.getID());
+uGUICaplinkProfile::uGUICaplinkProfile(u32 mode) : uGUIBase((mode == 0) ? 5u : 1u, false), mpGUIRes(nullptr), mFlowId(FLOW_NONE), mFriendIndex(1000u), mMode(mode), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpPageCtrl(nullptr), mpParent(nullptr) {
+    setEndType(ENDTYPE_EXIT);
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setArcTag(rArchiveListArray::convTagId("uGUICaplinkProfile"), 0u, false);
 }
 
 uGUICaplinkProfile::~uGUICaplinkProfile() {
@@ -140,11 +186,6 @@ bool uGUICaplinkProfile::loadResource() {
         return false;
     }
     return loadGMDarc(getArcTag(0u), "RES_ID_CAPLINK_RES_GMD", 0u);
-}
-
-__attribute__((weak)) void uGUICaplinkProfile::setup() {
-    DDON_STUB("uGUICaplinkProfile::setup")
-    /* stub */
 }
 
 void uGUICaplinkProfile::kill() {
@@ -179,6 +220,74 @@ void uGUICaplinkProfile::setUniqueId(uGUIBase* pParent, MT_CTSTR unique_id) {
         mUniqueId.mStr[0] = 0;
         mUniqueId.mLength = 0;
     }
+}
+
+__attribute__((weak)) void uGUICaplinkProfile::setup() {
+    DDON_STUB("uGUICaplinkProfile::setup")
+    /* stub */
+}
+
+u32 uGUICaplinkProfile::evCtrlClose(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 1;
+}
+
+void uGUICaplinkProfile::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    if (pInfoBase == nullptr) {
+        return;
+    }
+    if (pInfoBase->mItemType != 1) {
+        return;
+    }
+    if (pItemBase->mpInstBase != nullptr) {
+        pItemBase->mpInstBase->setPositionY(static_cast<float>(index * mVar.mParam_list_y));
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
+    setObjectMessageFit(pItem->mpObjMsgTitle, &pInfo->mContentName.mStr[0], 257ul);
+    setObjectMessageFit(pItem->mpObjMsgCharacter, &pInfo->mCharacterName.mStr[0], 513ul);
+    if (pItem->mIcon.mpInstance == nullptr) {
+        return;
+    }
+    pItem->mIcon.mpInstance->setCurrentFrame(static_cast<float>(static_cast<int>(pInfo->mIsOnline)), true);
+}
+
+void uGUICaplinkProfile::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgTitle), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgCharacter), "", 0u, false);
+}
+
+u32 uGUICaplinkProfile::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 4;
+    }
+    setInputEvent(66u);
+    return 1;
+}
+
+u32 uGUICaplinkProfile::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 4;
+    }
+    setInputEvent(66u);
+    return 1;
+}
+
+u32 uGUICaplinkProfile::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 1;
+}
+
+u32 uGUICaplinkProfile::evCtrlPage(cControl::Message* msg) {
+    setInputEvent(76u);
+    return 1;
 }
 
 void uGUICaplinkProfile::setFlowId(u32 flow_id) {
@@ -317,130 +426,62 @@ void uGUICaplinkProfile::setFlowId(u32 flow_id) {
     }
 }
 
-void uGUICaplinkProfile::moveInput() {
-    if (mFlowId != 5) {
-        if ((mFlowId - 3u) <= 1u) {
-            if (mpPageCtrl != nullptr) {
-                mpPageCtrl->execute();
-            }
-        }
-    } else {
-        mGame.mListCtrl.executeCtrl();
-        if (mpDecideCtrl != nullptr) {
-            mpDecideCtrl->execute();
-        }
-        if (mpCancelCtrl != nullptr) {
-            mpCancelCtrl->execute();
-        }
-        mMain.mClose.execute();
-    }
-}
-
-void uGUICaplinkProfile::moveEvent() {
-    if (static_cast<int>(getInputEvent()) <= 65) {
-        if (getInputEvent() <= 15u) {
-            if (((40448u >> (getInputEvent() & 31u)) & 1u) != 0) {
-                if (mGame.mListCtrl.getCtrl() != nullptr) {
-                    mGame.mListCtrl.setListPos(static_cast<u32>(mGame.mListCtrl.getCtrl()->getCurrentPos()), false);
-                } else {
-                    mGame.mListCtrl.setListPos(0u, false);
-                }
-            }
-        }
-    } else {
-        if (getInputEvent() != 67) {
-            if (getInputEvent() == 66) {
-                setFlowId(6u);
-            }
-        } else {
-            setFlowId(6u);
-        }
-    }
-    if (mpParent == nullptr) {
-        return;
-    }
-    if (mpParent->mInputEventId != 76) {
-        return;
-    }
-    if (mpPageCtrl == nullptr) {
-        return;
-    }
-    s32 t0 = mpPageCtrl->getCurrentPos();
-    s32 t1 = mpPageCtrl->mItemNum;
-    mpPageCtrl->setCurrentPos((t0 + 1) % t1, false);
-    if (((t0 + 1) % t1) != 0) {
-        setFlowId(4u);
-    } else {
-        setFlowId(3u);
-    }
-}
-
 void uGUICaplinkProfile::updateMove() {
-    // Approximate from the ELF
-    switch (mFlowId - 1u) {
-        case 0:
-        {
-            if (sCaplinkManager::getInstance()->mUserProfileGetAns.getStatus() != 0) {
-                if (sCaplinkManager::getInstance()->mUserProfileGetAns.getStatus() != 3) {
-                    if (sCaplinkManager::getInstance()->mUserProfileGetAns.getStatus() == 2) {
-                        mFriendIndex = sCaplinkManager::getInstance()->getFriendIndex(&mUniqueId.mStr[0]);
-                        setFlowId(2u);
-                    }
-                } else {
-                    setFlowId(6u);
-                }
-            } else {
-                setFlowId(6u);
-            }
+    switch (mFlowId) {
+    case 1: {
+        const nCaplink::UserProfileGetAns& listener = sCaplinkManager::getInstance()->mUserProfileGetAns;
+        switch (listener.getStatus()) {
+        case nCaplink::ContextListener::STATUS_NONE:
+        case nCaplink::ContextListener::STATUS_ERROR:
+            setFlowId(6);
             break;
-        }
-        case 1:
-        {
-            if (sCaplinkManager::getInstance()->mUserProfileContentListGetAns.getStatus() != 0) {
-                if (sCaplinkManager::getInstance()->mUserProfileContentListGetAns.getStatus() == 3) {
-                    setFlowId(6u);
-                } else {
-                    if (sCaplinkManager::getInstance()->mUserProfileContentListGetAns.getStatus() == 2) {
-                        setupList();
-                        if (mMode != 0) {
-                            setFlowId(5u);
-                        } else {
-                            setFlowId(3u);
-                        }
-                    }
-                }
-            } else {
-                setFlowId(6u);
-            }
+        case nCaplink::ContextListener::STATUS_FINISH:
+            mFriendIndex = sCaplinkManager::getInstance()->getFriendIndex(mUniqueId);
+            setFlowId(2);
             break;
-        }
-        case 2:
-        {
-            mMain.mGuide.uGUIBase::cReferenceUIBtnGuide::update();
-            mGame.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-            mInfo.mProfIcon.update();
-            break;
-        }
-        case 3:
-        {
-            mMain.mGuide.uGUIBase::cReferenceUIBtnGuide::update();
-            mGame.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-            mInfo.mProfIcon.update();
-            break;
-        }
-        case 4:
-        {
-            mMain.mClose.uGUIBase::cReferenceUICloseBtn::update();
-            mMain.mGuide.uGUIBase::cReferenceUIBtnGuide::update();
-            (&mMain.mButton)->update();
-            mGame.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-            mInfo.mProfIcon.update();
-            break;
-        }
         default:
-        {
             break;
         }
+        break;
+    }
+    case 2: {
+        const nCaplink::UserProfileContentListGetAns& listener = sCaplinkManager::getInstance()->mUserProfileContentListGetAns;
+        switch (listener.getStatus()) {
+        case nCaplink::ContextListener::STATUS_NONE:
+        case nCaplink::ContextListener::STATUS_ERROR:
+            setFlowId(6);
+            break;
+        case nCaplink::ContextListener::STATUS_FINISH:
+            setupList();
+            if (mMode != 0) {
+                setFlowId(5);
+            } else {
+                setFlowId(3);
+            }
+            break;
+        default:
+            break;
+        }
+        break;
+    }
+    case 3:
+    case 4: {
+        mMain.mGuide.uGUIBase::cReferenceUIBtnGuide::update();
+        mGame.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+        mInfo.mProfIcon.update();
+        break;
+    }
+    case 5: {
+        mMain.mClose.uGUIBase::cReferenceUICloseBtn::update();
+        mMain.mGuide.uGUIBase::cReferenceUIBtnGuide::update();
+        mMain.mButton.update();
+        mGame.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+        mInfo.mProfIcon.update();
+        break;
+    }
+    default: {
+        break;
+    }
     }
 }
 
@@ -513,117 +554,73 @@ void uGUICaplinkProfile::setupGame() {
     }
 }
 
-void uGUICaplinkProfile::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    if (pItemBase == nullptr) {
+void uGUICaplinkProfile::moveInput() {
+    if (mFlowId != 5) {
+        if ((mFlowId - 3u) <= 1u) {
+            if (mpPageCtrl != nullptr) {
+                mpPageCtrl->execute();
+            }
+        }
+    } else {
+        mGame.mListCtrl.executeCtrl();
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->execute();
+        }
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->execute();
+        }
+        mMain.mClose.execute();
+    }
+}
+
+void uGUICaplinkProfile::moveEvent() {
+    if (static_cast<int>(getInputEvent()) <= 65) {
+        if (getInputEvent() <= 15u) {
+            if (((40448u >> (getInputEvent() & 31u)) & 1u) != 0) {
+                if (mGame.mListCtrl.getCtrl() != nullptr) {
+                    mGame.mListCtrl.setListPos(static_cast<u32>(mGame.mListCtrl.getCtrl()->getCurrentPos()), false);
+                } else {
+                    mGame.mListCtrl.setListPos(0u, false);
+                }
+            }
+        }
+    } else {
+        if (getInputEvent() != 67) {
+            if (getInputEvent() == 66) {
+                setFlowId(6u);
+            }
+        } else {
+            setFlowId(6u);
+        }
+    }
+    if (mpParent == nullptr) {
         return;
     }
-    if (pInfoBase == nullptr) {
+    if (mpParent->mInputEventId != 76) {
         return;
     }
-    if (pInfoBase->mItemType != 1) {
+    if (mpPageCtrl == nullptr) {
         return;
     }
-    if (pItemBase->mpInstBase != nullptr) {
-        pItemBase->mpInstBase->setPositionY(static_cast<float>(index * mVar.mParam_list_y));
+    s32 t0 = mpPageCtrl->getCurrentPos();
+    s32 t1 = mpPageCtrl->mItemNum;
+    mpPageCtrl->setCurrentPos((t0 + 1) % t1, false);
+    if (((t0 + 1) % t1) != 0) {
+        setFlowId(4u);
+    } else {
+        setFlowId(3u);
     }
-    cListItem* pItem = static_cast<cListItem*>(pItemBase);
-    cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
-    setObjectMessageFit(pItem->mpObjMsgTitle, &pInfo->mContentName.mStr[0], 257ul);
-    setObjectMessageFit(pItem->mpObjMsgCharacter, &pInfo->mCharacterName.mStr[0], 513ul);
-    if (pItem->mIcon.mpInstance == nullptr) {
-        return;
-    }
-    pItem->mIcon.mpInstance->setCurrentFrame(static_cast<float>(static_cast<int>(pInfo->mIsOnline)), true);
 }
 
-void uGUICaplinkProfile::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    if (pItemBase == nullptr) {
-        return;
-    }
-    cListItem* pItem = static_cast<cListItem*>(pItemBase);
-    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgTitle), "", 0u, false);
-    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgCharacter), "", 0u, false);
-}
-
-u32 uGUICaplinkProfile::evCtrlDecide(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 4;
-    }
-    setInputEvent(66u);
-    return 1;
-}
-
-u32 uGUICaplinkProfile::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 1;
-}
-
-u32 uGUICaplinkProfile::evCtrlClose(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 1;
-}
-
-u32 uGUICaplinkProfile::evCtrlPage(cControl::Message* msg) {
-    setInputEvent(76u);
-    return 1;
-}
-
-u32 uGUICaplinkProfile::evCtrlMouseClick(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 4;
-    }
-    setInputEvent(66u);
-    return 1;
-}
-
-inline uGUICaplinkProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkProfile::MyDTI uGUICaplinkProfile::DTI("uGUICaplinkProfile", &::uGUIBase::DTI, 7632ul, 0u, 0u);
-
-MtObject* uGUICaplinkProfile::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkProfile(0u);
-}
-
-const MtDTI& uGUICaplinkProfile::cListItem::getDTI() const {
-    return uGUICaplinkProfile::cListItem::DTI;
-}
-
-inline uGUICaplinkProfile::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkProfile::cListItem::MyDTI uGUICaplinkProfile::cListItem::DTI("uGUICaplinkProfile::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 184ul, 0u, 0u);
-
-MtObject* uGUICaplinkProfile::cListItem::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkProfile::cListItem;
+const MtDTI& uGUICaplinkProfile::getDTI() const {
+    return uGUICaplinkProfile::DTI;
 }
 
 const MtDTI& uGUICaplinkProfile::cListInfo::getDTI() const {
     return uGUICaplinkProfile::cListInfo::DTI;
 }
 
-inline uGUICaplinkProfile::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkProfile::cListInfo::MyDTI uGUICaplinkProfile::cListInfo::DTI("uGUICaplinkProfile::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 832ul, 0u, 0u);
-
-MtObject* uGUICaplinkProfile::cListInfo::MyDTI::newInstance() const {
-    uGUICaplinkProfile::cListInfo* t1 = static_cast<uGUICaplinkProfile::cListInfo*>(MtMemoryAllocator::getAllocator(uGUICaplinkProfile::cListInfo::DTI)->memAlloc(sizeof(uGUICaplinkProfile::cListInfo), 16u, uGUICaplinkProfile::cListInfo::DTI.getID()));
-    t1->mpItem = nullptr;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mIsMouseCheck = false;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    // workaround
-    new (static_cast<void*>(t1)) uGUICaplinkProfile::cListInfo(*t1);
-    t1->mContentName.mStr[0] = 0;
-    t1->mContentName.mLength = 0;
-    t1->mCharacterName.mStr[0] = 0;
-    t1->mCharacterName.mLength = 0;
-    t1->mIsOnline = false;
-    t1->mItemType = 1;
-    return t1;
+const MtDTI& uGUICaplinkProfile::cListItem::getDTI() const {
+    return uGUICaplinkProfile::cListItem::DTI;
 }
 

@@ -238,6 +238,10 @@ template <typename _NODE_>
 uGrass::cRenderOperatorCDRAW<_NODE_>::~cRenderOperatorCDRAW() {
 }
 
+inline bool uGrass::usePointMap() const {
+    return mUsePointMap;
+}
+
 inline void* uGrass::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGrass::DTI)->memAlloc(sz, align, ::uGrass::DTI.::MtDTI::mID);
 }

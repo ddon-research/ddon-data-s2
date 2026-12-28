@@ -12,30 +12,29 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nAI::EnumObject::getDTI() const {
-    return nAI::EnumObject::DTI;
-}
-
-const MT_ENUM* nAI::EnumObject::getTable(s32& count) {
-    count = 0;
-    return nullptr;
+MtObject* nAI::LocalPropertyList::MyDTI::newInstance() const {
+    return new (16u) ::nAI::LocalPropertyList;
 }
 
 MtObject* nAI::EnumObject::MyDTI::newInstance() const {
     return new (16u) ::nAI::EnumObject;
 }
 
-const MtDTI& nAI::EnumProp::getDTI() const {
-    return nAI::EnumProp::DTI;
-}
-
-nAI::EnumProp::~EnumProp() {
+MtObject* nAI::EnumProp::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(::nAI::EnumProp::DTI)->memAlloc(sizeof(::nAI::EnumProp), 16u, ::nAI::EnumProp::DTI.getID())) ::nAI::EnumProp;
 }
 
 void nAI::EnumProp::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mValue", &mValue, 2u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mName", &mName, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mEnumName", &mEnumName, 0u, 0u);
+}
+
+nAI::EnumProp& nAI::EnumProp::operator=(nAI::EnumProp& p) {
+    mValue = p.mValue;
+    mName = p.mName.ptr();
+    mEnumName = p.mEnumName.ptr();
+    return *this;
 }
 
 void nAI::EnumProp::open() {
@@ -66,23 +65,24 @@ void nAI::EnumProp::open() {
     }
 }
 
-nAI::EnumProp& nAI::EnumProp::operator=(nAI::EnumProp& p) {
-    mValue = p.mValue;
-    mName = p.mName.ptr();
-    mEnumName = p.mEnumName.ptr();
-    return *this;
+nAI::EnumProp::~EnumProp() {
 }
 
-MtObject* nAI::EnumProp::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(::nAI::EnumProp::DTI)->memAlloc(sizeof(::nAI::EnumProp), 16u, ::nAI::EnumProp::DTI.getID())) ::nAI::EnumProp;
+const MtDTI& nAI::EnumProp::getDTI() const {
+    return nAI::EnumProp::DTI;
+}
+
+const MtDTI& nAI::EnumObject::getDTI() const {
+    return nAI::EnumObject::DTI;
+}
+
+const MT_ENUM* nAI::EnumObject::getTable(s32& count) {
+    count = 0;
+    return nullptr;
 }
 
 const MtDTI& nAI::LocalPropertyList::getDTI() const {
     return nAI::LocalPropertyList::DTI;
-}
-
-MtObject* nAI::LocalPropertyList::MyDTI::newInstance() const {
-    return new (16u) ::nAI::LocalPropertyList;
 }
 
 inline nAI::LocalPropertyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

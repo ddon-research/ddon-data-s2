@@ -8,8 +8,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAIObject::getDTI() const {
-    return cAIObject::DTI;
+inline cAIObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIObject::MyDTI cAIObject::DTI("cAIObject", &::MtObject::DTI, 8ul, 0u, 0u);
+
+inline cAIResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIResource::MyDTI cAIResource::DTI("cAIResource", &::MtObject::DTI, 8ul, 0u, 0u);
+
+MtObject* cAIObject::MyDTI::newInstance() const {
+    return new (16u) cAIObject;
 }
 
 cAIObject::cAIObject() {
@@ -25,16 +33,8 @@ MtUI* cAIObject::createUI(MtProperty& prop) {
 void cAIObject::createProperty(MtPropertyList& s) {
 }
 
-inline cAIObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIObject::MyDTI cAIObject::DTI("cAIObject", &::MtObject::DTI, 8ul, 0u, 0u);
-
-MtObject* cAIObject::MyDTI::newInstance() const {
-    return new (16u) cAIObject;
-}
-
-const MtDTI& cAIResource::getDTI() const {
-    return cAIResource::DTI;
+MtObject* cAIResource::MyDTI::newInstance() const {
+    return new (16u) cAIResource;
 }
 
 cAIResource::cAIResource() {
@@ -50,11 +50,11 @@ MtUI* cAIResource::createUI(MtProperty& prop) {
 void cAIResource::createProperty(MtPropertyList& s) {
 }
 
-inline cAIResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cAIObject::getDTI() const {
+    return cAIObject::DTI;
+}
 
-cAIResource::MyDTI cAIResource::DTI("cAIResource", &::MtObject::DTI, 8ul, 0u, 0u);
-
-MtObject* cAIResource::MyDTI::newInstance() const {
-    return new (16u) cAIResource;
+const MtDTI& cAIResource::getDTI() const {
+    return cAIResource::DTI;
 }
 

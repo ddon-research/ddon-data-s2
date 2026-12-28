@@ -26,8 +26,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIShopTitle::getDTI() const {
-    return uGUIShopTitle::DTI;
+inline uGUIShopTitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIShopTitle::MyDTI uGUIShopTitle::DTI("uGUIShopTitle", &::uGUIBase::DTI, 2896ul, 0u, 0u);
+
+MtObject* uGUIShopTitle::MyDTI::newInstance() const {
+    return new (16u) uGUIShopTitle;
 }
 
 void* uGUIShopTitle::operator new(size_t sz, u32 align) {
@@ -105,13 +109,23 @@ void uGUIShopTitle::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShopTitle::updateInit);
 }
 
-void uGUIShopTitle::kill() {
-    this->uGUIBase::kill();
+void uGUIShopTitle::updateInit() {
+    if (mTitleText.mLength == 0) {
+        return;
+    }
+    setPlay(false);
+    setPlay(true);
+    changeMoneyType();
+    setObjectMessage(static_cast<cGUIObject*>(mpObjMsgTitle), &mTitleText.mStr[0], 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mpObjMsgTitleSub), &mTitleTextSub.mStr[0], 0u, false);
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 181u);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShopTitle::updateWait);
+    updateMoney();
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstAnimMoney), mType != sGUIExt::SHOPTITLE_TYPE::NODISP);
 }
 
-__attribute__((weak)) void uGUIShopTitle::updateMoney() {
-    DDON_STUB("uGUIShopTitle::updateMoney")
-    /* stub */
+void uGUIShopTitle::kill() {
+    this->uGUIBase::kill();
 }
 
 void uGUIShopTitle::changeMoneyType() {
@@ -198,31 +212,110 @@ void uGUIShopTitle::changeMoneyType() {
     }
 }
 
-void uGUIShopTitle::updateInit() {
-    if (mTitleText.mLength == 0) {
-        return;
-    }
-    setPlay(false);
-    setPlay(true);
-    changeMoneyType();
-    setObjectMessage(static_cast<cGUIObject*>(mpObjMsgTitle), &mTitleText.mStr[0], 0u, false);
-    setObjectMessage(static_cast<cGUIObject*>(mpObjMsgTitleSub), &mTitleTextSub.mStr[0], 0u, false);
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 181u);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShopTitle::updateWait);
-    updateMoney();
-    setInstanceVisible(static_cast<cGUIInstance*>(mpInstAnimMoney), mType != sGUIExt::SHOPTITLE_TYPE::NODISP);
-}
-
 void uGUIShopTitle::updateWait() {
     updateMoney();
     mChargesInfo.uGUIBase::cReferenceUIChargesInfo::update();
 }
 
-inline uGUIShopTitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIShopTitle::updateMoney() {
+    MtString str;
+    switch (mType) {
+    case sGUIExt::SHOPTITLE_TYPE::GOLD: {
+        const u64 gold = sItemManager::getInstance()->getGold();
+        if (mVal != gold) {
+            cGUIUtility::makeNumberString(str, gold, false);
+            setObjectMessage(mpObjMsgMoneyValue, str, 0, false);
+            setObjectMessage(mpObjMsgMoney, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 10), 0, false);
+            cGUIUtility::setCurrentFrame(mpInstAnimMoney, 0.0f, true);
+            mVal = gold;
+        }
+        break;
+    }
+    case sGUIExt::SHOPTITLE_TYPE::RIM: {
+        const u64 rim = sItemManager::getInstance()->getRim();
+        if (mVal != rim) {
+            cGUIUtility::makeNumberString(str, rim, false);
+            setObjectMessage(mpObjMsgMoneyValue, str, 0, false);
+            setObjectMessage(mpObjMsgMoney, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 11), 0, false);
+            cGUIUtility::setCurrentFrame(mpInstAnimMoney, 1.0f, true);
+            mVal = rim;
+        }
+        break;
+    }
+    case sGUIExt::SHOPTITLE_TYPE::DOGMAORB: {
+        const u64 dogma = sItemManager::getInstance()->getDogma();
+        if (mVal != dogma) {
+            cGUIUtility::makeNumberString(str, dogma, false);
+            setObjectMessage(mpObjMsgMoneyValue, str, 0, false);
+            setObjectMessage(mpObjMsgMoney, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 12), 0, false);
+            cGUIUtility::setCurrentFrame(mpInstAnimMoney, 2.0f, true);
+            mVal = dogma;
+        }
+        break;
+    }
+    case sGUIExt::SHOPTITLE_TYPE::GP_CT: {
+        const u64 gp = sItemManager::getInstance()->getGp();
+        if (mVal != gp) {
+            cGUIUtility::makeNumberString(str, gp, false);
+            setObjectMessage(mpObjMsgGpValue, str, 0, false);
+            mVal = gp;
+        }
+        const u64 ct = sItemManager::getInstance()->getTicket();
+        if (mValTicket != ct) {
+            cGUIUtility::makeNumberString(str, ct, false);
+            setObjectMessage(mpObjMsgCtValue, str, 0, false);
+            mValTicket = ct;
+        }
+        break;
+    }
+    case sGUIExt::SHOPTITLE_TYPE::RIM_SP: {
+        const u64 rim = sItemManager::getInstance()->getRim();
+        if (mVal != rim) {
+            cGUIUtility::makeNumberString(str, rim, false);
+            setObjectMessage(mpObjMsgMoneyValue, str, 0, false);
+            setObjectMessage(mpObjMsgMoney, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 11), 0, false);
+            cGUIUtility::setCurrentFrame(mpInstAnimMoney, 1.0f, true);
+            mVal = rim;
+        }
+        const u64 sp = sItemManager::getInstance()->getSupportPt();
+        if (mPointVal != sp) {
+            cGUIUtility::makeNumberString(str, sp, false);
+            setObjectMessage(mpObjMsgPointValue, str, 0, false);
+            setObjectMessage(mpObjMsgPoint, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 102), 0, false);
+            cGUIUtility::setCurrentFrame(mpInstAnimMoney, 1.0f, true);
+            mPointVal = sp;
+        }
+        break;
+    }
+    case sGUIExt::SHOPTITLE_TYPE::PP: {
+        const u64 pp = 1000;
+        if (mVal != pp) {
+            cGUIUtility::makeNumberString(str, pp, false);
+            setObjectMessage(mpObjMsgMoneyValue, str, 0, false);
+            setObjectMessage(mpObjMsgMoney, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 118), 0, false);
+            cGUIUtility::setCurrentFrame(mpInstAnimMoney, 4.0f, true);
+            mVal = pp;
+        }
+        break;
+    }
+    case sGUIExt::SHOPTITLE_TYPE::CLAN_POINT: {
+        const u32 cp = sGame::getInstance()->getClanPoint();
+        if (mVal != cp) {
+            cGUIUtility::makeNumberString(str, cp, false);
+            setObjectMessage(mpObjMsgMoneyValue, str, 0, false);
+            setObjectMessage(mpObjMsgMoney, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 19), 0, false);
+            cGUIUtility::setCurrentFrame(mpInstAnimMoney, 3.0f, true);
+            mVal = cp;
+        }
+        break;
+    }
+    default: {
+        break;
+    }
+    }
+}
 
-uGUIShopTitle::MyDTI uGUIShopTitle::DTI("uGUIShopTitle", &::uGUIBase::DTI, 2896ul, 0u, 0u);
-
-MtObject* uGUIShopTitle::MyDTI::newInstance() const {
-    return new (16u) uGUIShopTitle;
+const MtDTI& uGUIShopTitle::getDTI() const {
+    return uGUIShopTitle::DTI;
 }
 

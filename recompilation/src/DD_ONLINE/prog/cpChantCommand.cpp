@@ -49,8 +49,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpChantCommand::getDTI() const {
-    return cpChantCommand::DTI;
+inline cpChantCommand::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpChantCommand::MyDTI cpChantCommand::DTI("cpChantCommand", &::cpComponent::DTI, 504ul, 0u, 0u);
+
+MtObject* cpChantCommand::MyDTI::newInstance() const {
+    return new (16u) cpChantCommand;
 }
 
 void* cpChantCommand::operator new(size_t sz, u32 align) {
@@ -109,11 +113,110 @@ cpChantCommand::cpChantCommand() {
 cpChantCommand::~cpChantCommand() {
 }
 
+void cpChantCommand::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
+}
+
 void cpChantCommand::setup() {
     this->cpComponent::setup();
     mpModel = static_cast<uDDOModel*>(getOwner());
     mpInput = static_cast<uDDOModel*>(getOwner())->getInputPtr();
     mpChargeCtrl = static_cast<uDDOModel*>(getOwner())->getChargeCtrlPtr();
+}
+
+void cpChantCommand::kill() {
+    if (mprMagicWords != nullptr) {
+        mprMagicWords->release();
+        mprMagicWords = nullptr;
+    }
+    if (mprMagicCommandList == nullptr) {
+        return;
+    }
+    mprMagicCommandList->release();
+    mprMagicCommandList = nullptr;
+}
+
+void cpChantCommand::updateEfcHandle() {
+    if (mpChantFilterEfcHandle != nullptr) {
+        if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpChantFilterEfcHandle)) {
+            mpChantFilterEfcHandle->mpOwner = nullptr;
+            mpChantFilterEfcHandle = nullptr;
+        }
+    }
+    if (mpChantBeginEfcHandle == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpChantBeginEfcHandle)) {
+        return;
+    }
+    mpChantBeginEfcHandle->mpOwner = nullptr;
+    mpChantBeginEfcHandle = nullptr;
+}
+
+bool cpChantCommand::checkBegin() {
+    if (!mpModel->isMaster()) {
+        return false;
+    }
+    if (mIsBeginCommand) {
+        return false;
+    }
+    bool isbegin = false;
+    bool isUi = true;
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        isUi = pHm->checkEnableMenuUIAct();
+    }
+    if (isUi) {
+        if (sInputManager::getInstance()->getInputMode() != 0) {
+            if (mpInput->mBtnInfo.trg.chgMode) {
+                setIsBeginCommand(true);
+                isbegin = true;
+            }
+        } else if (sInputManager::getInstance()->getInputMode() == 0) {
+            if (mpModel->getInputPtr()->mBtnInfo.trg.camReset) {
+                setIsBeginCommand(true);
+                isbegin = true;
+            }
+        }
+    }
+    if (isbegin) {
+        if (mpModel->isHuman()) {
+            uHuman* pHu = static_cast<uHuman*>(mpModel);
+            if (pHu->getJob() == nHuman::JOB_ID_06) {
+                if (pHu->isMyPlayer()) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpModel->mpMotionSe->getRequest(3), 104, mpModel, mpModel, -1);
+                    if (mpChantBeginEfcHandle == nullptr) {
+                        rEffectProvider* pResource = mpModel->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+                        mpChantBeginEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setE2DEffect(pResource, 4, 1, mpModel);
+                        setBeginCommandEffectPos(mpChantBeginEfcHandle);
+                    }
+                    if (mpChantFilterEfcHandle == nullptr) {
+                        rEffectProvider* pResource2 = mpModel->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+                        mpChantFilterEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setE2DEffect(pResource2, 4, 2, mpModel);
+                    }
+                }
+            }
+        }
+    }
+    return isbegin;
+}
+
+void cpChantCommand::setBeginCommandEffectPos(cEfcHandle* phand) {
+    MtTypedArray<uEffect2DExt> tempArray;
+    static_cast<sEffectExt*>(sEffect::getInstance())->getEffect2D(phand, &tempArray);
+    if (tempArray.size() != 0) {
+        f32 scaleRate = cGUIUtility::getScaleForDefaultResolution(1.0f);
+        const MtSizeF screen_size = MtSizeF(sRender::getInstance()->getScreenSize());
+        const MtSizeF default_size(1280.0f, 720.0f);
+        f32 xsabun = default_size.w / screen_size.w;
+        f32 ysabun = default_size.h / screen_size.h;
+        const MtFloat2 screen_middle(screen_size.w * 0.5f, scaleRate * 140.0f + screen_size.h * 0.5f);
+        for (u32 i = 0; i < tempArray.size(); i++) {
+            tempArray.at(i)->setScreenPos(MtFloat2(xsabun * (screen_middle.x / scaleRate / ysabun), screen_middle.y / scaleRate));
+            tempArray.at(i)->setEffectScale(scaleRate * ysabun);
+        }
+    }
 }
 
 void cpChantCommand::move() {
@@ -278,32 +381,126 @@ void cpChantCommand::move() {
     }
 }
 
-void cpChantCommand::kill() {
-    if (mprMagicWords != nullptr) {
-        mprMagicWords->release();
-        mprMagicWords = nullptr;
-    }
-    if (mprMagicCommandList == nullptr) {
+void cpChantCommand::pawnMove() {
+    // Approximate from the ELF
+    uDDOModel* t0 = mpModel;
+    if (!t0->mIsPawn) {
         return;
     }
-    mprMagicCommandList->release();
-    mprMagicCommandList = nullptr;
-}
-
-void cpChantCommand::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
-        return;
+    if (mIsEnd) {
+        if (mpChantFilterEfcHandle != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpChantFilterEfcHandle, 1u);
+            mpChantFilterEfcHandle = nullptr;
+        }
+        if (mpChantBeginEfcHandle != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpChantBeginEfcHandle, 2u);
+            mpChantBeginEfcHandle = nullptr;
+        }
+        mOldChantSuccessCnt_Gi = getChantSuccessCnt();
+        mChantSuccessCnt_Gi = 0;
+        mIsCheckCommand = false;
+        mIsBeginCommand = false;
+        mReqCommandPoseFlg = false;
+        mNowWord = 0;
+        mCommandPointNum = 0;
+        mMagicWordsNum = 0;
+        mWordsLoopNum = 0;
+        mCommandNowPos = 0;
+        mChantType = 0;
+        mCommandNum = 0;
+        mOldInputAngle = -1.0f;
+        mVeryOldInputAngle = -1.0f;
+        mCraftyCount = 0.0f;
+        mCommandPointList[4] = -1.0f;
+        mCommandPointList[5] = -1.0f;
+        mCommandPointList[6] = -1.0f;
+        mCommandPointList[7] = -1.0f;
+        mCommandPointList[0] = -1.0f;
+        mCommandPointList[1] = -1.0f;
+        mCommandPointList[2] = -1.0f;
+        mCommandPointList[3] = -1.0f;
+        mCommandPointList[12] = -1.0f;
+        mCommandPointList[13] = -1.0f;
+        mCommandPointList[14] = -1.0f;
+        mCommandPointList[15] = -1.0f;
+        mCommandPointList[8] = -1.0f;
+        mCommandPointList[9] = -1.0f;
+        mCommandPointList[10] = -1.0f;
+        mCommandPointList[11] = -1.0f;
+        mCommandPointList[20] = -1.0f;
+        mCommandPointList[21] = -1.0f;
+        mCommandPointList[22] = -1.0f;
+        mCommandPointList[23] = -1.0f;
+        mCommandPointList[16] = -1.0f;
+        mCommandPointList[17] = -1.0f;
+        mCommandPointList[18] = -1.0f;
+        mCommandPointList[19] = -1.0f;
+        mCommandPointList[28] = -1.0f;
+        mCommandPointList[29] = -1.0f;
+        mCommandPointList[30] = -1.0f;
+        mCommandPointList[31] = -1.0f;
+        mCommandPointList[24] = -1.0f;
+        mCommandPointList[25] = -1.0f;
+        mCommandPointList[26] = -1.0f;
+        mCommandPointList[27] = -1.0f;
+        mMagicWordList[30] = -1;
+        mMagicWordList[31] = -1;
+        mMagicWordList[28] = -1;
+        mMagicWordList[29] = -1;
+        mMagicWordList[26] = -1;
+        mMagicWordList[27] = -1;
+        mMagicWordList[24] = -1;
+        mMagicWordList[25] = -1;
+        mMagicWordList[22] = -1;
+        mMagicWordList[23] = -1;
+        mMagicWordList[20] = -1;
+        mMagicWordList[21] = -1;
+        mMagicWordList[18] = -1;
+        mMagicWordList[19] = -1;
+        mMagicWordList[16] = -1;
+        mMagicWordList[17] = -1;
+        mMagicWordList[14] = -1;
+        mMagicWordList[15] = -1;
+        mMagicWordList[12] = -1;
+        mMagicWordList[13] = -1;
+        mMagicWordList[10] = -1;
+        mMagicWordList[11] = -1;
+        mMagicWordList[8] = -1;
+        mMagicWordList[9] = -1;
+        mMagicWordList[6] = -1;
+        mMagicWordList[7] = -1;
+        mMagicWordList[4] = -1;
+        mMagicWordList[5] = -1;
+        mMagicWordList[2] = -1;
+        mMagicWordList[3] = -1;
+        mMagicWordList[0] = -1;
+        mMagicWordList[1] = -1;
+    } else {
+        mPawnChantCmdTime = t0->getDeltaTime() + mPawnChantCmdTime;
+        if (mPawnChantCmdTime >= mPawnChantInterval) {
+            mPawnChantCmdTime = 0.0f;
+            mChantSuccessCnt_Gi = mChantSuccessCnt_Gi + 1u;
+            if (t0->mIsHuman) {
+                uHuman* pHu = static_cast<uHuman*>(t0);
+                if (pHu->getContextPlayerInfo() != nullptr) {
+                    s32 level;
+                    s32 param;
+                    if (pHu->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0127, level, param, 0u)) {
+                        pHu->requestStaminaUpdate(nHuman::STMN_BANK_CMN, 18u, static_cast<u32>(level), false);
+                    }
+                }
+            }
+            mNowWord = mNowWord + 1;
+            if (mNowWord >= mMagicWordsNum) {
+                mIsEnd = true;
+                if (mpChargeCtrl != nullptr) {
+                    mpChargeCtrl->requestChargeMaxSoon();
+                }
+            }
+            pawnChantDifficultySelect();
+            calcPawnChantInterval();
+        }
     }
-    if (mpModel->isEnable()) {
-        return;
-    }
-    mpModel = nullptr;
-}
-
-void cpChantCommand::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
 bool cpChantCommand::checkPointJudge(f32 degree) {
@@ -445,142 +642,80 @@ bool cpChantCommand::checkPointJudge(f32 degree) {
     return false;
 }
 
-void cpChantCommand::pawnMove() {
-    // Approximate from the ELF
-    uDDOModel* t0 = mpModel;
-    if (!t0->mIsPawn) {
-        return;
+f32 cpChantCommand::getPoint(s32 wordIndex, s32 pos) {
+    s16 leng = 0;
+    mCommandPointNum = 0;
+    const cMagicCommandList* comlis = mprMagicCommandList->getMagicCommandList(mMagicWordList[wordIndex]);
+    switch (getNowDifficult()) {
+    case CHANT_COMMAND_EASY:
+        if (comlis->getParamEasy(pos) != nullptr) {
+            return comlis->getParamEasy(pos)->getDegree();
+        }
+        break;
+    case CHANT_COMMAND_NORMAL:
+        if (comlis->getParamNormal(pos) != nullptr) {
+            return comlis->getParamNormal(pos)->getDegree();
+        }
+        break;
+    case CHANT_COMMAND_HARD:
+        if (comlis->getParamHard(pos) != nullptr) {
+            return comlis->getParamHard(pos)->getDegree();
+        }
+        break;
     }
-    if (mIsEnd) {
-        if (mpChantFilterEfcHandle != nullptr) {
-            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpChantFilterEfcHandle, 1u);
-            mpChantFilterEfcHandle = nullptr;
-        }
-        if (mpChantBeginEfcHandle != nullptr) {
-            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpChantBeginEfcHandle, 2u);
-            mpChantBeginEfcHandle = nullptr;
-        }
-        mOldChantSuccessCnt_Gi = getChantSuccessCnt();
-        mChantSuccessCnt_Gi = 0;
-        mIsCheckCommand = false;
-        mIsBeginCommand = false;
-        mReqCommandPoseFlg = false;
-        mNowWord = 0;
-        mCommandPointNum = 0;
-        mMagicWordsNum = 0;
-        mWordsLoopNum = 0;
-        mCommandNowPos = 0;
-        mChantType = 0;
-        mCommandNum = 0;
-        mOldInputAngle = -1.0f;
-        mVeryOldInputAngle = -1.0f;
-        mCraftyCount = 0.0f;
-        mCommandPointList[4] = -1.0f;
-        mCommandPointList[5] = -1.0f;
-        mCommandPointList[6] = -1.0f;
-        mCommandPointList[7] = -1.0f;
-        mCommandPointList[0] = -1.0f;
-        mCommandPointList[1] = -1.0f;
-        mCommandPointList[2] = -1.0f;
-        mCommandPointList[3] = -1.0f;
-        mCommandPointList[12] = -1.0f;
-        mCommandPointList[13] = -1.0f;
-        mCommandPointList[14] = -1.0f;
-        mCommandPointList[15] = -1.0f;
-        mCommandPointList[8] = -1.0f;
-        mCommandPointList[9] = -1.0f;
-        mCommandPointList[10] = -1.0f;
-        mCommandPointList[11] = -1.0f;
-        mCommandPointList[20] = -1.0f;
-        mCommandPointList[21] = -1.0f;
-        mCommandPointList[22] = -1.0f;
-        mCommandPointList[23] = -1.0f;
-        mCommandPointList[16] = -1.0f;
-        mCommandPointList[17] = -1.0f;
-        mCommandPointList[18] = -1.0f;
-        mCommandPointList[19] = -1.0f;
-        mCommandPointList[28] = -1.0f;
-        mCommandPointList[29] = -1.0f;
-        mCommandPointList[30] = -1.0f;
-        mCommandPointList[31] = -1.0f;
-        mCommandPointList[24] = -1.0f;
-        mCommandPointList[25] = -1.0f;
-        mCommandPointList[26] = -1.0f;
-        mCommandPointList[27] = -1.0f;
-        mMagicWordList[30] = -1;
-        mMagicWordList[31] = -1;
-        mMagicWordList[28] = -1;
-        mMagicWordList[29] = -1;
-        mMagicWordList[26] = -1;
-        mMagicWordList[27] = -1;
-        mMagicWordList[24] = -1;
-        mMagicWordList[25] = -1;
-        mMagicWordList[22] = -1;
-        mMagicWordList[23] = -1;
-        mMagicWordList[20] = -1;
-        mMagicWordList[21] = -1;
-        mMagicWordList[18] = -1;
-        mMagicWordList[19] = -1;
-        mMagicWordList[16] = -1;
-        mMagicWordList[17] = -1;
-        mMagicWordList[14] = -1;
-        mMagicWordList[15] = -1;
-        mMagicWordList[12] = -1;
-        mMagicWordList[13] = -1;
-        mMagicWordList[10] = -1;
-        mMagicWordList[11] = -1;
-        mMagicWordList[8] = -1;
-        mMagicWordList[9] = -1;
-        mMagicWordList[6] = -1;
-        mMagicWordList[7] = -1;
-        mMagicWordList[4] = -1;
-        mMagicWordList[5] = -1;
-        mMagicWordList[2] = -1;
-        mMagicWordList[3] = -1;
-        mMagicWordList[0] = -1;
-        mMagicWordList[1] = -1;
-    } else {
-        mPawnChantCmdTime = t0->getDeltaTime() + mPawnChantCmdTime;
-        if (mPawnChantCmdTime >= mPawnChantInterval) {
-            mPawnChantCmdTime = 0.0f;
-            mChantSuccessCnt_Gi = mChantSuccessCnt_Gi + 1u;
-            if (t0->mIsHuman) {
-                uHuman* pHu = static_cast<uHuman*>(t0);
-                if (pHu->getContextPlayerInfo() != nullptr) {
-                    s32 level;
-                    s32 param;
-                    if (pHu->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0127, level, param, 0u)) {
-                        pHu->requestStaminaUpdate(nHuman::STMN_BANK_CMN, 18u, static_cast<u32>(level), false);
-                    }
-                }
-            }
-            mNowWord = mNowWord + 1;
-            if (mNowWord >= mMagicWordsNum) {
-                mIsEnd = true;
-                if (mpChargeCtrl != nullptr) {
-                    mpChargeCtrl->requestChargeMaxSoon();
-                }
-            }
-            pawnChantDifficultySelect();
-            calcPawnChantInterval();
-        }
-    }
+    return 0.0f;
 }
 
-void cpChantCommand::setBeginCommandEffectPos(cEfcHandle* phand) {
-    MtTypedArray<uEffect2DExt> tempArray;
-    static_cast<sEffectExt*>(sEffect::getInstance())->getEffect2D(phand, &tempArray);
-    if (tempArray.size() != 0) {
-        f32 scaleRate = cGUIUtility::getScaleForDefaultResolution(1.0f);
-        const MtSizeF screen_size = MtSizeF(sRender::getInstance()->getScreenSize());
-        const MtSizeF default_size(1280.0f, 720.0f);
-        f32 xsabun = default_size.w / screen_size.w;
-        f32 ysabun = default_size.h / screen_size.h;
-        const MtFloat2 screen_middle(screen_size.w * 0.5f, scaleRate * 140.0f + screen_size.h * 0.5f);
-        for (u32 i = 0; i < tempArray.size(); i++) {
-            tempArray.at(i)->setScreenPos(MtFloat2(xsabun * (screen_middle.x / scaleRate / ysabun), screen_middle.y / scaleRate));
-            tempArray.at(i)->setEffectScale(scaleRate * ysabun);
+s32 cpChantCommand::getPointNum() {
+    u32 cnt = 0;
+    const cMagicCommandList* comlis = mprMagicCommandList->getMagicCommandList(mMagicWordList[mNowWord]);
+    if (comlis != nullptr) {
+        switch (getNowDifficult()) {
+        case 0:
+            cnt = comlis->mMagicCommandListEasy.size();
+            break;
+        case 1:
+            cnt = comlis->mMagicCommandListNormal.size();
+            break;
+        case 2:
+            cnt = comlis->mMagicCommandListHard.size();
+            break;
+        default:
+            break;
         }
+    }
+    return cnt;
+}
+
+void cpChantCommand::endCheckCommand() {
+    if (mpChantFilterEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpChantFilterEfcHandle, 1);
+        mpChantFilterEfcHandle = nullptr;
+    }
+    if (mpChantBeginEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpChantBeginEfcHandle, 2);
+        mpChantBeginEfcHandle = nullptr;
+    }
+    setOldChantSuccessCnt(getChantSuccessCnt());
+    setChantSuccessCnt(0);
+    mCommandNowPos = 0;
+    mChantType = 0;
+    mCommandNum = 0;
+    mIsCheckCommand = false;
+    mIsBeginCommand = false;
+    mReqCommandPoseFlg = false;
+    mNowWord = 0;
+    mCommandPointNum = 0;
+    mMagicWordsNum = 0;
+    mWordsLoopNum = 0;
+    mOldInputAngle = -1.0f;
+    mVeryOldInputAngle = -1.0f;
+    mCraftyCount = 0.0f;
+    for (u32 i = 0; i < CHANT_POINT_MAX; i++) {
+        mCommandPointList[i] = -1.0f;
+    }
+    for (u32 i = 0; i < CHANT_STEP_MAX; i++) {
+        mMagicWordList[i] = -1;
     }
 }
 
@@ -625,173 +760,165 @@ void cpChantCommand::pawnChantDifficultySelect() {
     }
 }
 
-__attribute__((weak)) void cpChantCommand::calcPawnChantInterval() {
-    DDON_STUB("cpChantCommand::calcPawnChantInterval")
-    /* stub */
-}
-
-__attribute__((weak)) void cpChantCommand::requestChantCommand(const u32 difficulty, u32 MagicNo) {
-    DDON_STUB("cpChantCommand::requestChantCommand")
-    /* stub */
-}
-
-void cpChantCommand::endCheckCommand() {
-    // Approximate from the ELF
-    if (mpChantFilterEfcHandle != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpChantFilterEfcHandle, 1u);
-        mpChantFilterEfcHandle = nullptr;
-    }
-    if (mpChantBeginEfcHandle != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpChantBeginEfcHandle, 2u);
-        mpChantBeginEfcHandle = nullptr;
-    }
-    mOldChantSuccessCnt_Gi = getChantSuccessCnt();
-    mChantSuccessCnt_Gi = 0;
-    mIsCheckCommand = false;
-    mIsBeginCommand = false;
-    mReqCommandPoseFlg = false;
-    mNowWord = 0;
-    mCommandPointNum = 0;
-    mMagicWordsNum = 0;
-    mWordsLoopNum = 0;
-    mCommandNowPos = 0;
-    mChantType = 0;
-    mCommandNum = 0;
-    mOldInputAngle = -1.0f;
-    mVeryOldInputAngle = -1.0f;
-    mCraftyCount = 0.0f;
-    mCommandPointList[4] = -1.0f;
-    mCommandPointList[5] = -1.0f;
-    mCommandPointList[6] = -1.0f;
-    mCommandPointList[7] = -1.0f;
-    mCommandPointList[0] = -1.0f;
-    mCommandPointList[1] = -1.0f;
-    mCommandPointList[2] = -1.0f;
-    mCommandPointList[3] = -1.0f;
-    mCommandPointList[12] = -1.0f;
-    mCommandPointList[13] = -1.0f;
-    mCommandPointList[14] = -1.0f;
-    mCommandPointList[15] = -1.0f;
-    mCommandPointList[8] = -1.0f;
-    mCommandPointList[9] = -1.0f;
-    mCommandPointList[10] = -1.0f;
-    mCommandPointList[11] = -1.0f;
-    mCommandPointList[20] = -1.0f;
-    mCommandPointList[21] = -1.0f;
-    mCommandPointList[22] = -1.0f;
-    mCommandPointList[23] = -1.0f;
-    mCommandPointList[16] = -1.0f;
-    mCommandPointList[17] = -1.0f;
-    mCommandPointList[18] = -1.0f;
-    mCommandPointList[19] = -1.0f;
-    mCommandPointList[28] = -1.0f;
-    mCommandPointList[29] = -1.0f;
-    mCommandPointList[30] = -1.0f;
-    mCommandPointList[31] = -1.0f;
-    mCommandPointList[24] = -1.0f;
-    mCommandPointList[25] = -1.0f;
-    mCommandPointList[26] = -1.0f;
-    mCommandPointList[27] = -1.0f;
-    mMagicWordList[30] = -1;
-    mMagicWordList[31] = -1;
-    mMagicWordList[28] = -1;
-    mMagicWordList[29] = -1;
-    mMagicWordList[26] = -1;
-    mMagicWordList[27] = -1;
-    mMagicWordList[24] = -1;
-    mMagicWordList[25] = -1;
-    mMagicWordList[22] = -1;
-    mMagicWordList[23] = -1;
-    mMagicWordList[20] = -1;
-    mMagicWordList[21] = -1;
-    mMagicWordList[18] = -1;
-    mMagicWordList[19] = -1;
-    mMagicWordList[16] = -1;
-    mMagicWordList[17] = -1;
-    mMagicWordList[14] = -1;
-    mMagicWordList[15] = -1;
-    mMagicWordList[12] = -1;
-    mMagicWordList[13] = -1;
-    mMagicWordList[10] = -1;
-    mMagicWordList[11] = -1;
-    mMagicWordList[8] = -1;
-    mMagicWordList[9] = -1;
-    mMagicWordList[6] = -1;
-    mMagicWordList[7] = -1;
-    mMagicWordList[4] = -1;
-    mMagicWordList[5] = -1;
-    mMagicWordList[2] = -1;
-    mMagicWordList[3] = -1;
-    mMagicWordList[0] = -1;
-    mMagicWordList[1] = -1;
-}
-
-bool cpChantCommand::checkBegin() {
-    if (!mpModel->isMaster()) {
-        return false;
-    }
-    if (mIsBeginCommand) {
-        return false;
-    }
-    bool isbegin = false;
-    bool isUi = true;
-    if (mpModel->isHuman()) {
-        uHuman* pHm = static_cast<uHuman*>(mpModel);
-        isUi = pHm->checkEnableMenuUIAct();
-    }
-    if (isUi) {
-        if (sInputManager::getInstance()->getInputMode() != 0) {
-            if (mpInput->mBtnInfo.trg.chgMode) {
-                setIsBeginCommand(true);
-                isbegin = true;
-            }
-        } else if (sInputManager::getInstance()->getInputMode() == 0) {
-            if (mpModel->getInputPtr()->mBtnInfo.trg.camReset) {
-                setIsBeginCommand(true);
-                isbegin = true;
-            }
+void cpChantCommand::calcPawnChantInterval() {
+    switch (mPawnChantSpeed) {
+    case 0:
+        switch (getNowDifficult()) {
+        case 0:
+            mPawnChantInterval = sAIPawnSys::getInstance()->getPawnPrmF32("CHANT_CMD_EASY_FAST", 0.0f);
+            break;
+        case 1:
+            mPawnChantInterval = sAIPawnSys::getInstance()->getPawnPrmF32("CAHNT_CMD_NORMAL_FAST", 0.0f);
+            break;
+        case 2:
+            mPawnChantInterval = sAIPawnSys::getInstance()->getPawnPrmF32("CHANT_CMD_HARD_FAST", 0.0f);
+            break;
         }
-    }
-    if (isbegin) {
-        if (mpModel->isHuman()) {
-            uHuman* pHu = static_cast<uHuman*>(mpModel);
-            if (pHu->getJob() == nHuman::JOB_ID_06) {
-                if (pHu->isMyPlayer()) {
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpModel->mpMotionSe->getRequest(3), 104, mpModel, mpModel, -1);
-                    if (mpChantBeginEfcHandle == nullptr) {
-                        rEffectProvider* pResource = mpModel->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
-                        mpChantBeginEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setE2DEffect(pResource, 4, 1, mpModel);
-                        setBeginCommandEffectPos(mpChantBeginEfcHandle);
-                    }
-                    if (mpChantFilterEfcHandle == nullptr) {
-                        rEffectProvider* pResource2 = mpModel->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
-                        mpChantFilterEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setE2DEffect(pResource2, 4, 2, mpModel);
-                    }
-                }
-            }
+        break;
+    case 1:
+        switch (getNowDifficult()) {
+        case 0:
+            mPawnChantInterval = sAIPawnSys::getInstance()->getPawnPrmF32("CHANT_CMD_EASY_USUALLY", 0.0f);
+            break;
+        case 1:
+            mPawnChantInterval = sAIPawnSys::getInstance()->getPawnPrmF32("CAHNT_CMD_NORMAL_USUALLY", 0.0f);
+            break;
+        case 2:
+            mPawnChantInterval = sAIPawnSys::getInstance()->getPawnPrmF32("CHANT_CMD_HARD_USUALLY", 0.0f);
+            break;
         }
+        break;
+    case 2:
+        switch (getNowDifficult()) {
+        case 0:
+            mPawnChantInterval = sAIPawnSys::getInstance()->getPawnPrmF32("CHANT_CMD_EASY_SLOW", 0.0f);
+            break;
+        case 1:
+            mPawnChantInterval = sAIPawnSys::getInstance()->getPawnPrmF32("CAHNT_CMD_NORMAL_SLOW", 0.0f);
+            break;
+        case 2:
+            mPawnChantInterval = sAIPawnSys::getInstance()->getPawnPrmF32("CHANT_CMD_HARD_SLOW", 0.0f);
+            break;
+        }
+        break;
     }
-    return isbegin;
 }
 
-void cpChantCommand::clearReqReset() {
-    mSpelingLockTiemr = sMain::getInstance()->mDeltaTime + mSpelingLockTiemr;
+void cpChantCommand::updatePtr() {
+    this->cpComponent::updatePtr();
     if (mpModel == nullptr) {
         return;
     }
-    if (!mpModel->mIsHuman) {
+    if (mpModel->isEnable()) {
         return;
     }
-    const f32 Limit = static_cast<uHuman*>(mpModel)->getJobAdjustParam(40u);
-    if (0.0f >= Limit) {
-        mIsReqReset = false;
-        mSpelingLockTiemr = 0.0f;
+    mpModel = nullptr;
+}
+
+void cpChantCommand::requestChantCommand(const u32 difficulty, u32 MagicNo) {
+    mIsCheckCommand = true;
+    mIsEnd = false;
+    mReqCommandPoseFlg = false;
+    mIsBeginCommand = false;
+    mIsEndAfterCanMoveCamera = true;
+    mChantType = difficulty;
+    setChantSuccessCnt(0);
+    mStartWait = 5.0f;
+    if (!mpModel->isPawn()) {
+        mWordsLoopNum = 0;
+        const cMagicCommandWord* magicWords = getWords(MagicNo);
+        u16 count = 0;
+        for (s16 i = 0; i < 32; i++) {
+            count++;
+            if (magicWords->mWord[i] == 0) {
+                break;
+            }
+        }
+        mMagicWordsNum = count - 1;
+        for (s16 i = 0; i < 32; i++) {
+            mMagicWordList[i] = magicWords->mWord[i];
+        }
+        mCommandNowPos = 0;
+        mNowWord = 0;
     } else {
-        if (mSpelingLockTiemr > Limit) {
-            mIsReqReset = false;
-            mSpelingLockTiemr = 0.0f;
+        const cMagicCommandWord* magicWords = getWords(MagicNo);
+        u16 count = 0;
+        for (s16 i = 0; i < 32; i++) {
+            count++;
+            if (magicWords->mWord[i] == 0) {
+                break;
+            }
+        }
+        mMagicWordsNum = count - 1;
+        pawnChantDifficultySelect();
+        calcPawnChantInterval();
+    }
+    if (mpModel->isMyPlayer()) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpModel->mpMotionSe->getRequest(3), 100, mpModel, mpModel, -1);
+    }
+}
+
+f32 cpChantCommand::getBounusAtkRate() {
+    f32 rate = 0.0f;
+    u32 successCntOld = getOldChantSuccessCnt();
+    if (successCntOld != 0) {
+        f32 lv5 = 0.0f;
+        f32 lv10 = 0.0f;
+        f32 lv20 = 0.0f;
+        f32 afterUp = 0.0f;
+        if (mpModel->isHuman()) {
+            uHuman* pHu = static_cast<uHuman*>(mpModel);
+            lv5 = pHu->getJobAdjustParam(13);
+            lv10 = pHu->getJobAdjustParam(14);
+            lv20 = pHu->getJobAdjustParam(15);
+            afterUp = pHu->getJobAdjustParam(16);
+            lv20 = lv20 - lv10;
+            lv10 = lv10 - lv5;
+            lv5 = lv5 - 1.0f;
+        }
+        if (successCntOld <= 5) {
+            rate = static_cast<f32>(successCntOld) * (lv5 / 5.0f);
+        } else if (successCntOld <= 10) {
+            rate = lv5 + static_cast<f32>(successCntOld - 5) * (lv10 / 5.0f);
+        } else if (successCntOld <= 20) {
+            rate = lv5 + (lv10 + static_cast<f32>(successCntOld - 10) * (lv20 / 5.0f));
+        } else {
+            rate = lv5 + (lv10 + (lv20 + static_cast<f32>(successCntOld - 10) * afterUp));
         }
     }
+    return rate;
+}
+
+f32 cpChantCommand::getBounusAtkRateForGui() {
+    u32 successCnt = this->mChantSuccessCnt_Gi;
+    f32 rate = 0.0f;
+    if (successCnt == 0) {
+        return rate;
+    }
+    uHuman* pHu = static_cast<uHuman*>(this->mpModel);
+    f32 lv5 = 0.0f;
+    f32 lv10 = 0.0f;
+    f32 lv20 = 0.0f;
+    f32 afterUp = 0.0f;
+    if (this->mpModel->isHuman()) {
+        lv5 = pHu->getJobAdjustParam(13);
+        lv10 = pHu->getJobAdjustParam(14);
+        lv20 = pHu->getJobAdjustParam(15);
+        afterUp = pHu->getJobAdjustParam(16);
+        lv20 -= lv10;
+        lv10 -= lv5;
+        lv5 -= 1;
+    }
+    if (successCnt <= 5) {
+        rate = (lv5 / 5.0f) * successCnt;
+    } else if (successCnt <= 10) {
+        rate = (lv10 / 5.0f) * (successCnt - 5) + lv5;
+    } else if (successCnt <= 15) {
+        rate = (lv20 / 5.0f) * (successCnt - 10) + lv10 + lv5;
+    } else {
+        rate = afterUp * (successCnt - 15) + lv20 + lv10 + lv5;
+    }
+    return rate;
 }
 
 void cpChantCommand::setChantData() {
@@ -844,54 +971,6 @@ void cpChantCommand::setChantData() {
     }
 }
 
-f32 cpChantCommand::getBounusAtkRate() {
-    f32 rate = 0.0f;
-    u32 successCntOld = getOldChantSuccessCnt();
-    if (successCntOld != 0) {
-        f32 lv5 = 0.0f;
-        f32 lv10 = 0.0f;
-        f32 lv20 = 0.0f;
-        f32 afterUp = 0.0f;
-        if (mpModel->isHuman()) {
-            uHuman* pHu = static_cast<uHuman*>(mpModel);
-            lv5 = pHu->getJobAdjustParam(13);
-            lv10 = pHu->getJobAdjustParam(14);
-            lv20 = pHu->getJobAdjustParam(15);
-            afterUp = pHu->getJobAdjustParam(16);
-            lv20 = lv20 - lv10;
-            lv10 = lv10 - lv5;
-            lv5 = lv5 - 1.0f;
-        }
-        if (successCntOld <= 5) {
-            rate = static_cast<f32>(successCntOld) * (lv5 / 5.0f);
-        } else if (successCntOld <= 10) {
-            rate = lv5 + static_cast<f32>(successCntOld - 5) * (lv10 / 5.0f);
-        } else if (successCntOld <= 20) {
-            rate = lv5 + (lv10 + static_cast<f32>(successCntOld - 10) * (lv20 / 5.0f));
-        } else {
-            rate = lv5 + (lv10 + (lv20 + static_cast<f32>(successCntOld - 10) * afterUp));
-        }
-    }
-    return rate;
-}
-
-void cpChantCommand::updateEfcHandle() {
-    if (mpChantFilterEfcHandle != nullptr) {
-        if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpChantFilterEfcHandle)) {
-            mpChantFilterEfcHandle->mpOwner = nullptr;
-            mpChantFilterEfcHandle = nullptr;
-        }
-    }
-    if (mpChantBeginEfcHandle == nullptr) {
-        return;
-    }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpChantBeginEfcHandle)) {
-        return;
-    }
-    mpChantBeginEfcHandle->mpOwner = nullptr;
-    mpChantBeginEfcHandle = nullptr;
-}
-
 void cpChantCommand::successCut(f32 bairitu) {
     if (mpModel == nullptr) {
         return;
@@ -917,32 +996,6 @@ void cpChantCommand::successCut(f32 bairitu) {
     }
 }
 
-__attribute__((weak)) f32 cpChantCommand::getPoint(s32 wordIndex, s32 pos) {
-    DDON_STUB("cpChantCommand::getPoint")
-    return {};
-}
-
-s32 cpChantCommand::getPointNum() {
-    u32 cnt = 0;
-    const cMagicCommandList* comlis = mprMagicCommandList->getMagicCommandList(mMagicWordList[mNowWord]);
-    if (comlis != nullptr) {
-        switch (getNowDifficult()) {
-        case 0:
-            cnt = comlis->mMagicCommandListEasy.size();
-            break;
-        case 1:
-            cnt = comlis->mMagicCommandListNormal.size();
-            break;
-        case 2:
-            cnt = comlis->mMagicCommandListHard.size();
-            break;
-        default:
-            break;
-        }
-    }
-    return cnt;
-}
-
 s32 cpChantCommand::getNowWord() {
     if (mprMagicWords != nullptr) {
         return mMagicWordList[mNowWord];
@@ -951,44 +1004,28 @@ s32 cpChantCommand::getNowWord() {
     }
 }
 
-f32 cpChantCommand::getBounusAtkRateForGui() {
-    u32 successCnt = this->mChantSuccessCnt_Gi;
-    f32 rate = 0.0f;
-    if (successCnt == 0) {
-        return rate;
+void cpChantCommand::clearReqReset() {
+    mSpelingLockTiemr = sMain::getInstance()->mDeltaTime + mSpelingLockTiemr;
+    if (mpModel == nullptr) {
+        return;
     }
-    uHuman* pHu = static_cast<uHuman*>(this->mpModel);
-    f32 lv5 = 0.0f;
-    f32 lv10 = 0.0f;
-    f32 lv20 = 0.0f;
-    f32 afterUp = 0.0f;
-    if (this->mpModel->isHuman()) {
-        lv5 = pHu->getJobAdjustParam(13);
-        lv10 = pHu->getJobAdjustParam(14);
-        lv20 = pHu->getJobAdjustParam(15);
-        afterUp = pHu->getJobAdjustParam(16);
-        lv20 -= lv10;
-        lv10 -= lv5;
-        lv5 -= 1;
+    if (!mpModel->mIsHuman) {
+        return;
     }
-    if (successCnt <= 5) {
-        rate = (lv5 / 5.0f) * successCnt;
-    } else if (successCnt <= 10) {
-        rate = (lv10 / 5.0f) * (successCnt - 5) + lv5;
-    } else if (successCnt <= 15) {
-        rate = (lv20 / 5.0f) * (successCnt - 10) + lv10 + lv5;
+    const f32 Limit = static_cast<uHuman*>(mpModel)->getJobAdjustParam(40u);
+    if (0.0f >= Limit) {
+        mIsReqReset = false;
+        mSpelingLockTiemr = 0.0f;
     } else {
-        rate = afterUp * (successCnt - 15) + lv20 + lv10 + lv5;
+        if (mSpelingLockTiemr > Limit) {
+            mIsReqReset = false;
+            mSpelingLockTiemr = 0.0f;
+        }
     }
-    return rate;
 }
 
-inline cpChantCommand::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpChantCommand::MyDTI cpChantCommand::DTI("cpChantCommand", &::cpComponent::DTI, 504ul, 0u, 0u);
-
-MtObject* cpChantCommand::MyDTI::newInstance() const {
-    return new (16u) cpChantCommand;
+const MtDTI& cpChantCommand::getDTI() const {
+    return cpChantCommand::DTI;
 }
 
 template MtTypedArray<uEffect2DExt>::~MtTypedArray();

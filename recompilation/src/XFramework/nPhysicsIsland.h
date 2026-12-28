@@ -3,6 +3,9 @@
 #include <cstdint>
 #include <cstddef>
 
+// Forward declarations
+namespace nPhysics { class System; }
+
 // Declarations
 namespace nPhysics { class ISLAND; }
 
@@ -12,6 +15,7 @@ using u32 = unsigned int;
 namespace nPhysics {
     class ISLAND
     {
+        friend class nPhysics::System;
     public:
         enum STATE
         {

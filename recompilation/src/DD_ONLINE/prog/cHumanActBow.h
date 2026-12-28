@@ -656,11 +656,17 @@ inline cPlActWpnMagicBow::cPlActWpnMagicBow() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cpChargeCtrl.h"
+#include "sCameraExt.h"
 #include "sEffectExt.h"
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
+#include "uCameraGame.h"
 #include "../../XFramework/uCoord.h"
 #include "uHuman.h"
+
+inline bool cPlActWpnBow::canCharge() {
+    return mUpActNo != UP_ACT_SHOT && mUpActNo != UP_ACT_END;
+}
 
 inline bool cPlActWpnBow::canMove() {
     if (mUpActNo == UP_ACT_SHOT) {
@@ -700,6 +706,29 @@ inline void cPlActWpnBow::endCharge() {
     }
 }
 
+inline f32 cPlActWpnBow::getAccurate() {
+    return mInterAccurate.getNow() + getAccurateAdd();
+}
+
+inline u32 cPlActWpnBow::getBowCameraNo() {
+    switch (getCameraPresetNo()) {
+    case 2:
+        return getActParam()->cameraNoA;
+    case 3:
+        return getActParam()->cameraNoB;
+    default:
+        return getActParam()->cameraNoA;
+    }
+}
+
+inline u32 cPlActWpnBow::getCameraPresetNo() {
+    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+    if (pCam != nullptr) {
+        return pCam->getPresetNo();
+    }
+    return 0;
+}
+
 inline nHuman::CUSTOM_SKILL_ENUM cPlActWpnBow::getCustomSkillId(cPlActWpnBow::SKILL_TYPE skillType) {
     nHuman::CUSTOM_SKILL_ENUM csId = nHuman::CUSTOM_SKILL_ID_NONE;
     switch (skillType) {
@@ -737,12 +766,78 @@ inline u32 cPlActWpnBow::getElementMaterialFlag() {
     }
 }
 
+inline cPlActWpnBow::LOW_ACT_NO cPlActWpnBow::getLowActNo() const {
+    return mLowActNo;
+}
+
+inline f32 cPlActWpnBow::getMoveMotionSpeed() {
+    f32 spd = 1.0f;
+    if (mpHuman->getInputPtr()->mMoveInfo.type == 1) {
+        spd = mpHuman->getInputPtr()->mMoveInfo.speed;
+    } else if (mpHuman->getInputPtr()->mMoveInfo.type == 2) {
+        spd = mpHuman->getInputPtr()->mMoveInfo.speed;
+    }
+    return spd;
+}
+
+inline cPlActWpnBow::SKILL_TYPE cPlActWpnBow::getSelectedSkillType() const {
+    // unproven
+    return mSelectedSkillType;
+}
+
+inline bool cPlActWpnBow::isChargeComp() const {
+    if (mpHuman->isMaster()) {
+        return mChargeLv >= getActParam()->maxChargeLv;
+    }
+    return mShlSetLv >= getActParam()->maxChargeLv;
+}
+
 inline bool cPlActWpnBow::isLowActEnd() const {
     return mIsLowActEnd;
 }
 
 inline bool cPlActWpnBow::isOnMotSeq(MOT_TYPE type, u32 seq) {
     return (mpHuman->getSequence(1, type) & (1u << seq)) != 0;
+}
+
+inline bool cPlActWpnBow::isTriShootButton() {
+    switch (mSelectedSkillType) {
+    case SKILL_TYPE_0:
+        if (mpHuman->getInputPtr()->mBtnInfo.trg.customSkill0) {
+            return true;
+        }
+        break;
+    case SKILL_TYPE_1:
+        if (mpHuman->getInputPtr()->mBtnInfo.trg.customSkill1) {
+            return true;
+        }
+        break;
+    case SKILL_TYPE_2:
+        if (mpHuman->getInputPtr()->mBtnInfo.trg.customSkill2) {
+            return true;
+        }
+        break;
+    case SKILL_TYPE_3:
+        if (mpHuman->getInputPtr()->mBtnInfo.trg.customSkill3) {
+            return true;
+        }
+        break;
+    case SKILL_TYPE_NORMAL_2:
+        if (mpHuman->getInputPtr()->mBtnInfo.trg.shootUp) {
+            return true;
+        }
+        break;
+    default:
+        break;
+    }
+    if (mpHuman->getInputPtr()->mBtnInfo.trg.shoot || mpHuman->getInputPtr()->mBtnInfo.trg.shootUp) {
+        return true;
+    }
+    return false;
+}
+
+inline bool cPlActWpnBow::isUpActUpdate() const {
+    return mIsUpUpdate;
 }
 
 inline void cPlActWpnBow::requestCmnSE(s32 no, const MtVector3& pos) {
@@ -759,6 +854,40 @@ inline void cPlActWpnBow::requestCmnSE(s32 no, uCoord* pCoord, s32 joint) {
     }
 }
 
+inline void cPlActWpnBow::requestKamaeEffect() {
+    if (mpEfcKamaeHandle == nullptr) {
+        rEffectProvider* pEpv = getEpvCmn();
+        if (pEpv != nullptr) {
+            if (getActParam()->customId == 0) {
+                mpEfcKamaeHandle = setEffect(pEpv, 4, 1, mpHuman);
+            } else {
+                u32 element = 0;
+                switch (getActParam()->castType) {
+                    case nDDOGame::ELEMENT_TYPE_NONE:
+                        element = 0;
+                        break;
+                    case nDDOGame::ELEMENT_TYPE_FIRE:
+                        element = 1;
+                        break;
+                    case nDDOGame::ELEMENT_TYPE_ICE:
+                        element = 2;
+                        break;
+                    case nDDOGame::ELEMENT_TYPE_THUNDER:
+                        element = 3;
+                        break;
+                    case nDDOGame::ELEMENT_TYPE_HOLY:
+                        element = 5;
+                        break;
+                    case nDDOGame::ELEMENT_TYPE_DARK:
+                        element = 4;
+                        break;
+                }
+                mpEfcKamaeHandle = setEffect(pEpv, 5, element, mpHuman);
+            }
+        }
+    }
+}
+
 inline void cPlActWpnBow::requestSkillSE(s32 no, const MtVector3& pos) {
     if (no >= 0) {
         rSoundRequest* pRes = mpHuman->getCstmShlSe(static_cast<nHuman::CUSTOM_SKILL_ENUM>(mpActParam->customId));
@@ -771,6 +900,49 @@ inline void cPlActWpnBow::requestSkillSE(s32 no, uCoord* pCoord, s32 joint) {
         rSoundRequest* pRes = mpHuman->getCstmShlSe(static_cast<nHuman::CUSTOM_SKILL_ENUM>(mpActParam->customId));
         static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pRes, no, mpHuman, mpHuman, joint);
     }
+}
+
+inline void cPlActWpnBow::setShlLevel() {
+    if (mpHuman->isMaster()) {
+        mShlSetLv = mChargeLv;
+    } else {
+        mShlSetLv = 0;
+        mChargeLv = 0;
+        if (mpHuman->getJob() == nHuman::JOB_ID_03) {
+            if (mBowNetBit & 1) {
+                mShlSetLv = 0;
+            } else if (mBowNetBit & 2) {
+                mShlSetLv = 1;
+            } else if (mBowNetBit & 4) {
+                mShlSetLv = 2;
+            }
+            if (mBowNetBit & 8) {
+                mSlaveShotJust = true;
+            }
+        } else if (mpHuman->getJob() == nHuman::JOB_ID_08) {
+            if (mBowNetBit & 0x20) {
+                mShlSetLv = 1;
+            }
+        }
+        mChargeLv = mShlSetLv;
+    }
+}
+
+inline void cPlActWpnBow::setUpAction(cPlActWpnBow::UP_ACT_NO actNo) {
+    if (upActTbl[mUpActNo].pFinalFunc != nullptr) {
+        (this->*upActTbl[mUpActNo].pFinalFunc)();
+    }
+    mUpActNoOld = mUpActNo;
+    mUpActNo = actNo;
+    mIsUpActEnd = false;
+    mIsUpUpdate = true;
+}
+
+inline void cPlActWpnBow::setUpperMotion(u32 center, u32 up, u32 down, f32 hokan, bool forcible, f32 frame, f32 speed, bool isNoFinish) {
+    if (!isNoFinish && mIsFinishShot) {
+        center = getActParam()->motFinishShot_Up;
+    }
+    setMotion(MOT_BLEND1, center, forcible, 0, hokan, frame, speed);
 }
 
 inline void cPlActWpnBow::shlSetEnd() {

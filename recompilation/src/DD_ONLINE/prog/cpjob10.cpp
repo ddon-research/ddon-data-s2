@@ -184,8 +184,8 @@ nKeyCommand::stKeyCommandForFunction Job10FuncCommandTbl[6] = {
     {-1, 0, 0, static_cast<nKeyCommand::KEY_CMD_FUNC_SP>(4294967295), 255},
 };
 
-const MtDTI& cpJob10::getDTI() const {
-    return cpJob10::DTI;
+MtObject* cpJob10::MyDTI::newInstance() const {
+    return new (16u) cpJob10;
 }
 
 void* cpJob10::operator new(size_t sz, u32 align) {
@@ -255,19 +255,6 @@ cpJob10::~cpJob10() {
     }
 }
 
-void cpJob10::init() {
-    mpSpiritMgr->readContext();
-}
-
-void cpJob10::setup() {
-    this->cpJobBase::setup();
-    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
-    if (pRootComponent == nullptr) {
-        return;
-    }
-    pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJob10::compMoveAfter, "");
-}
-
 void cpJob10::setupJobData() {
     this->cpJobBase::setupJobData();
     if (mpHuman == nullptr) {
@@ -331,6 +318,22 @@ void cpJob10::setupJobDataSafeArea() {
     }
     static_cast<sGUIExt*>(sGUI::getInstance())->createHudJob10Gauge();
     static_cast<sGUIExt*>(sGUI::getInstance())->HudJob10Gauge_updateState(nGUIHudJob10::GAUGE_MODE_NORMAL, 0.0f, 1.0f);
+}
+
+void cpJob10::init() {
+    mpSpiritMgr->readContext();
+}
+
+void cpJob10::setup() {
+    this->cpJobBase::setup();
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent == nullptr) {
+        return;
+    }
+    pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJob10::compMoveAfter, "");
+}
+
+void cpJob10::compMoveAfter() {
 }
 
 void cpJob10::before() {
@@ -402,6 +405,21 @@ void cpJob10::updateEfcHandle() {
             mpCs08EfcHndSphere = nullptr;
         }
     }
+}
+
+void cpJob10::reset() {
+    this->cpJobBase::reset();
+    uHuman* t0 = mpHuman;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (!t0->isMaster()) {
+        return;
+    }
+    if (!t0->uDDOModel::mIsPlayer) {
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteHudJob10Gauge();
 }
 
 void cpJob10::update() {
@@ -588,22 +606,242 @@ void cpJob10::update() {
     }
 }
 
-void cpJob10::compMoveAfter() {
+void cpJob10::BoostBoostProc() {
+    if (mIsCanClimbEndure) {
+        if (mpHuman->getInputPtr() != nullptr && !mpHuman->getInputPtr()->mBtnInfo.on.touch) {
+            mIsCanClimbEndure = false;
+        }
+    }
+    if (mCanClimbEndureTimer > 0.0f) {
+        mCanClimbEndureTimer -= sMain::getInstance()->mDeltaTime;
+    }
+    if (nHumanActUtility::cheakSequence(*mpHuman, 18, 1, MOT_BASE)) {
+        if (mpSpiritMgr->getBoostMode() == BOOST_MODE_NUKE && !isDispBoostEft) {
+            MtTypedArray<uShlBase> shl_array;
+            sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_ATTACK_BOOST, &shl_array, mpHuman);
+            if (shl_array.length() == 0) {
+                isDispBoostEft = true;
+                cpShlShotCtrl::cShlShotReqInfo info;
+                info.mPos = mpHuman->getWorldPos();
+                info.mDirection = mpHuman->mQuat.getDirection();
+                info.mShotGroup = 1;
+                info.mShotIndex = 0;
+                info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+                mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+            }
+        }
+    } else {
+        MtTypedArray<uShlBase> shl_array;
+        sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_ATTACK_BOOST, &shl_array, mpHuman);
+        if (shl_array.length() != 0) {
+            mpHuman->addShlDeleteBit(1);
+        }
+        isDispBoostEft = false;
+    }
 }
 
-void cpJob10::reset() {
-    this->cpJobBase::reset();
-    uHuman* t0 = mpHuman;
-    if (t0 == nullptr) {
-        return;
+__attribute__((weak)) void cpJob10::EffectProc() {
+    DDON_STUB("cpJob10::EffectProc")
+    /* stub */
+}
+
+void cpJob10::updateJob10UI() {
+    if (mpHuman != nullptr && mpHuman->isMyPlayer()) {
+        nGUIHudJob10::GAUGE_MODE mode = nGUIHudJob10::GAUGE_MODE_NORMAL;
+        if (getBoostMode() == BOOST_MODE_NUKE) {
+            mode = nGUIHudJob10::GAUGE_MODE_BOOST_ATTACK;
+        } else if (getBoostMode() == BOOST_MODE_SUPPORT) {
+            mode = nGUIHudJob10::GAUGE_MODE_BOOST_SUPPORT;
+        }
+        static_cast<sGUIExt*>(sGUI::getInstance())->HudJob10Gauge_updateState(mode, mpSpiritMgr->getSpiritRate(), 1.0f);
     }
+    if (mCantDispNoSpiritUiTimer > 0.0f) {
+        mCantDispNoSpiritUiTimer -= sMain::getInstance()->getDeltaTime();
+        if (mCantDispNoSpiritUiTimer < 0.0f) {
+            mCantDispNoSpiritUiTimer = 0.0f;
+        }
+    }
+    if (mCantDispNoSpiritSeTimer > 0.0f) {
+        mCantDispNoSpiritSeTimer -= sMain::getInstance()->getDeltaTime();
+        if (mCantDispNoSpiritSeTimer < 0.0f) {
+            mCantDispNoSpiritSeTimer = 0.0f;
+        }
+    }
+    if (mIsDispNoSpiritUi) {
+        if (mDispNoSpiritUiTimer <= 0.0f) {
+            if (mpHuman->isMyPlayer()) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->endTextHud();
+            }
+            mIsDispNoSpiritUi = false;
+        } else {
+            mDispNoSpiritUiTimer -= sMain::getInstance()->getDeltaTime();
+        }
+    } else if (mDispNoSpiritUiTimer > 0.0f) {
+        mIsDispNoSpiritUi = true;
+    }
+}
+
+bool cpJob10::isBoosting() {
+    return mpSpiritMgr->mpStateNow->getSpiritState() == cpJob10::cSpiritManager::SPIRIT_STATE_BOOST;
+}
+
+void cpJob10::rgeEndBoostMode() {
+    mCantDispNoSpiritUiTimer = 15.0f;
+    mpSpiritMgr->reqEndBoost();
+}
+
+void cpJob10::updateCS04() {
+    uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;
     }
     if (!t0->uDDOModel::mIsPlayer) {
         return;
     }
-    static_cast<sGUIExt*>(sGUI::getInstance())->deleteHudJob10Gauge();
+    f32 t1 = mpHuman->getJobAdjustParam(35u);
+    uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+    f32 t2 = pCamera->mTargetPos.x;
+    f32 t3 = pCamera->mTargetPos.y;
+    f32 t4 = pCamera->mCameraPos.x;
+    f32 t5 = pCamera->mCameraPos.y;
+    f32 t6 = pCamera->mTargetPos.z;
+    f32 t7 = pCamera->mCameraPos.z;
+    mCS04AimPos.x = t2 + ((t2 - t4) * (t1 * (1.0f / __builtin_sqrtf((((t2 - t4) * (t2 - t4)) + ((t3 - t5) * (t3 - t5))) + ((t6 - t7) * (t6 - t7))))));
+    mCS04AimPos.y = t3 + ((t3 - t5) * (t1 * (1.0f / __builtin_sqrtf((((t2 - t4) * (t2 - t4)) + ((t3 - t5) * (t3 - t5))) + ((t6 - t7) * (t6 - t7))))));
+    mCS04AimPos.z = t6 + ((t6 - t7) * (t1 * (1.0f / __builtin_sqrtf((((t2 - t4) * (t2 - t4)) + ((t3 - t5) * (t3 - t5))) + ((t6 - t7) * (t6 - t7))))));
+    mCS04AimPos.pad_ = 0.0f;
+}
+
+void cpJob10::updateCS05() {
+    if (isExistImpactForce()) {
+        mCS05Timer += sMain::getInstance()->getDeltaTime();
+        MtVector3 pos = MtVector3::Zero;
+        MtVector3 mypos = mpHuman->getPos();
+        if (isExistImpactForce()) {
+            pos = getImpactForcePos(true);
+            if (pos == MtVector3::Zero) {
+                pos = getImpactForcePos(false);
+            }
+        }
+        if (pos != MtVector3::Zero) {
+            if ((pos - mypos).length() > 2500.0f) {
+                mpHuman->addShlDeleteBit(8);
+            }
+        }
+        if (mIsReqDeleteCS05) {
+            if (mCS05DleteTimer <= 0.0f) {
+                mIsReqDeleteCS05 = false;
+                mpHuman->addShlDeleteBit(8);
+            }
+            mCS05DleteTimer -= sMain::getInstance()->getDeltaTime();
+        }
+    }
+}
+
+void cpJob10::updateCs06() {
+    if (mpHuman == nullptr) {
+        return;
+    }
+    if (!mIsActiveSpritBarrier && mpHuman->isMaster()) {
+        MtTypedArray<uShlBase> shl_array;
+        sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_CS06_AULA, &shl_array, mpHuman);
+        if (shl_array.length() != 0) {
+            mpHuman->addShlDeleteBit(64);
+        }
+    }
+    if (mIsActiveSpritBarrier) {
+        if (mSpritBarrierCount == 1) {
+            MtTypedArray<uShlBase> shl_array;
+            sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_CS06_LV2, &shl_array, mpHuman);
+            if (shl_array.length() != 0) {
+                for (u32 i = 0; i < shl_array.length(); i++) {
+                    if (shl_array.at(i)->isShlBase() && shl_array.at(i)->getOwner() != nullptr && mpHuman->getUnitParam() == shl_array.at(i)->getOwner()->getUnitParam()) {
+                        uShlBase* pSb = shl_array.at(i);
+                        pSb->requestKill();
+                    }
+                }
+            }
+        }
+        if (mIsActiveSpritBarrier) {
+            if (mBarrierBreakImuneTimer > 0.0f) {
+                mBarrierBreakImuneTimer -= sMain::getInstance()->mDeltaTime;
+            }
+            if (!nHumanActUtility::searchMyShlFromShlID(*mpHuman, nShlBase::SHL_ID_JOB10_CS06)) {
+                u32 nowAct = nHumanActUtility::getActionNo(*mpHuman);
+                if (nowAct != 4121 && nowAct != 4122 && nowAct != 4123) {
+                    if (mpHuman->getActMgrPtr() != nullptr) {
+                        u32 oldAct = mpHuman->getActMgrPtr()->getActionNoOld();
+                        if (oldAct != 4122 && oldAct != 4123) {
+                            mIsActiveSpritBarrier = false;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (mIsActiveSpritBarrier) {
+        mpHuman->addInvType(nObjCollision::INV_TYPE_NO_REACTION_ACTIVE_HITSTOP);
+        mpHuman->setDamageProtectPercent(100.0f);
+        mpHuman->onUsingDamageProtect();
+    } else {
+        mpHuman->offUsingDamageProtect();
+        u32 nowAct = nHumanActUtility::getActionNo(*mpHuman);
+        if (nowAct != 4122 && nowAct != 4123) {
+            if (nHumanActUtility::searchMyShlFromShlID(*mpHuman, nShlBase::SHL_ID_JOB10_CS06) && mpHuman->isMaster()) {
+                mpHuman->addShlDeleteBit(16);
+            }
+        }
+    }
+}
+
+void cpJob10::updateCs08() {
+    updateCs08Effect();
+    MtTypedArray<uShlBase> shl_array;
+    sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_CS08_ITEM_SPHERE, &shl_array, mpHuman);
+    if (shl_array.length() == 0) {
+        if (mpCs08EfcHndSphere != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpCs08EfcHndSphere, 1);
+            mpCs08EfcHndSphere = nullptr;
+        }
+    }
+    if (mHsCs08Shl) {
+        if (mpCs08EfcHndSphere == nullptr && shl_array.length() != 0) {
+            uDDOModel* pModel = shl_array[0];
+            sEffectExt::EfcParam param;
+            param.setParent(pModel, -1);
+            rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(static_cast<cpEffectProvider::EPV_TYPE>(mpHuman->getCustomEffectEpvIndex(nHuman::CUSTOM_SKILL_ID_08)));
+            if (getBoostMode() == BOOST_MODE_SUPPORT) {
+                mpCs08EfcHndSphere = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 0, 3, param, mpCs08EfcUnit);
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(2), 104, mpHuman, mCs08ShlPos);
+            } else {
+                mpCs08EfcHndSphere = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 0, 1, param, mpCs08EfcUnit);
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(2), 103, mpHuman, mCs08ShlPos);
+            }
+            static const f32 SHL_SIZE_TIMER[6] = {50.0f, 100.0f, 150.0f, 200.0f, 250.0f, 300.0f};
+            mCs08ShlKeyFrame.keyNum = 2;
+            mCs08ShlKeyFrame.value[0].key = 0.0f;
+            mCs08ShlKeyFrame.value[0].value = 0.0f;
+            mCs08ShlKeyFrame.value[1].key = 5.0f;
+            mCs08ShlKeyFrame.value[1].value = SHL_SIZE_TIMER[mCs08ShlSizeCache];
+            mCs08ShlEfcEpvCenterTimer = 0.0f;
+        }
+        mCs08ContinueFrame += mpHuman->getDeltaTime();
+        mCs08ShlEfcEpvCenterTimer += mpHuman->getDeltaTime();
+        static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mpCs08EfcHndSphere, static_cast<u32>(mCs08ShlKeyFrame.getValue(mCs08ShlEfcEpvCenterTimer)));
+        if (mCs08ContinueFrame > mCs08ContinueFrameMax) {
+            if (mpCs08EfcHndSphere != nullptr) {
+                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpCs08EfcHndSphere, 1);
+                mpCs08EfcHndSphere = nullptr;
+            }
+            mpHuman->addShlDeleteBit(4);
+            mHsCs08Shl = false;
+            mCs08ShlEfcEpvCenterTimer = 0.0f;
+        }
+    }
+}
+
+u32 cpJob10::getBoostMode() const {
+    return static_cast<u32>(mpSpiritMgr->mpStateNow->getBoostMode());
 }
 
 void cpJob10::callbackAttack(cHitInfo* pHitInfo) {
@@ -663,6 +901,34 @@ void cpJob10::callbackAttack(cHitInfo* pHitInfo) {
     }
 }
 
+void cpJob10::reqAttackChargeSpirit(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr || mpHuman == nullptr || mpHuman->getActMgrPtr() == nullptr) {
+        return;
+    }
+    u32 nowActNo = nHumanActUtility::getActionNo(*mpHuman);
+    f32 addval = pHitInfo->mpAttackParam != nullptr ? static_cast<f32>(pHitInfo->mpAttackParam->mWork2) : 0.0f;
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() == 550) {
+        addval *= 5.0f;
+    }
+    if (mChargeCoolDown <= 0.0f) {
+        if (pHitInfo->mpDfdModel != nullptr && pHitInfo->mpDfdModel->isCharacter() && !pHitInfo->mpDfdModel->isShlBase() && !pHitInfo->mpDfdModel->isOmModel()) {
+            uCharacter* pDfdChar = static_cast<uCharacter*>(pHitInfo->mpDfdModel);
+            if (!pDfdChar->isReturnTerritoryFlag()) {
+                mpSpiritMgr->attack(addval);
+                if (mIsActiveSpritBarrier) {
+                    spritBarrierAttackNotice(addval);
+                }
+                mChargeCoolDown = mpHuman->getJobAdjustParam(59);
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void cpJob10::spritBarrierAttackNotice(f32 attackval) {
+    DDON_STUB("cpJob10::spritBarrierAttackNotice")
+    /* stub */
+}
+
 void cpJob10::callbackDamage(cHitInfo* pHitLocalInfo) {
     bool isSBCancel = false;
     if (pHitLocalInfo != nullptr) {
@@ -680,6 +946,90 @@ void cpJob10::callbackDamage(cHitInfo* pHitLocalInfo) {
         return;
     }
     spritBarrierDamageNotice(pHitLocalInfo);
+}
+
+void cpJob10::spritBarrierDamageNotice(cHitInfo* pHitLocalInfo) {
+    if (!mIsActiveSpritBarrier || pHitLocalInfo == nullptr) {
+        return;
+    }
+    if (mSpritBarrierCount == 0) {
+        return;
+    }
+    u32 nowAct = nHumanActUtility::getActionNo(*mpHuman);
+    if (nowAct == 0x101a || nowAct == 0x101b) {
+        return;
+    }
+    if (mBarrierBreakImuneTimer <= 0.0f) {
+        mSpritBarrierCount--;
+        if (mpHuman->isMaster()) {
+            mpHuman->addShlDeleteBit(0x80);
+        }
+        if (mSpritBarrierCount != 0) {
+            mBarrierBreakImuneTimer = mpHuman->getJobAdjustParam(0x3a);
+        }
+        if (isSpritBarrier()) {
+            MtVector3 pos(pHitLocalInfo->mHitPos.x, 0.0f, pHitLocalInfo->mHitPos.z);
+            MtVector3 mypos = mpHuman->getWorldPos();
+            mypos.y = 0.0f;
+            if ((mypos - pos).length() < 40.0f) {
+                pos = mypos + pHitLocalInfo->mHitNormal * 45.0f;
+            }
+            pos.y = mpHuman->getWorldPos().y + 130.0f;
+            cpShlShotCtrl::cShlShotReqInfo info;
+            info.mPos = pos;
+            info.mDirection = pHitLocalInfo->mHitNormal;
+            info.mShotGroup = 7;
+            info.mShotIndex = 2;
+            if (isSpritBarrierCharged()) {
+                info.mShotIndex = 3;
+            }
+            info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
+            mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
+        }
+    }
+    if (mSpritBarrierCount == 0) {
+        mIsActiveSpritBarrier = false;
+    }
+}
+
+void cpJob10::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
+    if (mpHuman->isMaster() && pHitInfo != nullptr && pHitInfo->mCommonInfo.mpAttackParam != nullptr) {
+        if (pHitInfo->mCommonInfo.mpAttackParam->mAttackID != 67) {
+            return;
+        }
+        uDDOModel* pDm = pHitInfo->mCommonInfo.mpDfdModel;
+        if (pDm == nullptr || !pDm->isEnemy()) {
+            return;
+        }
+        uEnemy* pEm = static_cast<uEnemy*>(pDm);
+        f32 times = mpHuman->getJobAdjustParam(56);
+        if (pEm->mpCorePointCtrl == nullptr) {
+            return;
+        }
+        if (pEm->isRageNow()) {
+            s32 level;
+            s32 param;
+            if (mpHuman->getContextPlayerInfo() != nullptr
+                && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0054, level, param, 0)
+                && static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+                times *= static_cast<f32>(param) / 100.0f;
+            }
+            pEm->mpCorePointCtrl->reqCorePointAllActive(times, nRegionStatus::CORE_POINT_TYPE_CORE_POINT);
+            if (mpHuman->isMyPlayer()) {
+                nDDOUtility::requestOnTutorialFlg(105);
+            }
+        } else if (pEm->isErosionSuperEnemy()) {
+            times *= sEnemyManager::getInstance()->getEmAdjustParam(nEnemy::EM_ADJUST_SUPER_EROSION_COREPOINT_ADJ);
+            s32 level;
+            s32 param;
+            if (mpHuman->getContextPlayerInfo() != nullptr
+                && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0412, level, param, 0)
+                && static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+                times *= static_cast<f32>(param) / 100.0f;
+            }
+            pEm->mpCorePointCtrl->reqCorePointAllActive(times, nRegionStatus::CORE_POINT_TYPE_EROSION_TENTACLE_ALL);
+        }
+    }
 }
 
 void cpJob10::callbackDamageTest(cHitInfo* pHitInfo) {
@@ -752,11 +1102,6 @@ void cpJob10::callbackCaughtTest(cHitInfo* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void cpJob10::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpJob10::makeShlDamageAttackInfo")
-    /* stub */
-}
-
 void cpJob10::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
     mCS04AimPos.x = offset.x + mCS04AimPos.x;
     mCS04AimPos.y = offset.y + mCS04AimPos.y;
@@ -769,331 +1114,6 @@ void cpJob10::applyWorldOffset(const MtVector3& offset, const MtVector3& absolut
 __attribute__((weak)) void cpJob10::callbackReqEnchant() {
     DDON_STUB("cpJob10::callbackReqEnchant")
     /* stub */
-}
-
-__attribute__((weak)) void cpJob10::EffectProc() {
-    DDON_STUB("cpJob10::EffectProc")
-    /* stub */
-}
-
-void cpJob10::BoostBoostProc() {
-    if (mIsCanClimbEndure) {
-        if (mpHuman->getInputPtr() != nullptr && !mpHuman->getInputPtr()->mBtnInfo.on.touch) {
-            mIsCanClimbEndure = false;
-        }
-    }
-    if (mCanClimbEndureTimer > 0.0f) {
-        mCanClimbEndureTimer -= sMain::getInstance()->mDeltaTime;
-    }
-    if (nHumanActUtility::cheakSequence(*mpHuman, 18, 1, MOT_BASE)) {
-        if (mpSpiritMgr->getBoostMode() == BOOST_MODE_NUKE && !isDispBoostEft) {
-            MtTypedArray<uShlBase> shl_array;
-            sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_ATTACK_BOOST, &shl_array, mpHuman);
-            if (shl_array.length() == 0) {
-                isDispBoostEft = true;
-                cpShlShotCtrl::cShlShotReqInfo info;
-                info.mPos = mpHuman->getWorldPos();
-                info.mDirection = mpHuman->mQuat.getDirection();
-                info.mShotGroup = 1;
-                info.mShotIndex = 0;
-                info.addShotSts(cpShlShotCtrl::SHL_NET_FILTER_DIR);
-                mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
-            }
-        }
-    } else {
-        MtTypedArray<uShlBase> shl_array;
-        sShlManager::getInstance()->searchShlFromShlId(nShlBase::SHL_ID_JOB10_ATTACK_BOOST, &shl_array, mpHuman);
-        if (shl_array.length() != 0) {
-            mpHuman->addShlDeleteBit(1);
-        }
-        isDispBoostEft = false;
-    }
-}
-
-void cpJob10::reqBoostMode(cpJob10::BOOST_MODE mode) {
-    cSpiritManager* t0 = mpSpiritMgr;
-    if (static_cast<unsigned int>(mode - 1) <= 1) {
-        if (t0->mpStateNow->getSpiritState() != cpJob10::cSpiritManager::SPIRIT_STATE_BOOST) {
-            t0->mpStateNow = static_cast<cSpiritManager::cSpiritState*>(&t0->mStateBoost);
-            (&t0->mStateBoost)->init();
-            t0->mpStateNow->setBoostMode(mode);
-        }
-    } else {
-        if (mode == BOOST_MODE_NORMAL) {
-            if (t0->mpStateNow->getSpiritState() != cpJob10::cSpiritManager::SPIRIT_STATE_NORMAL) {
-                t0->mpStateNow = static_cast<cSpiritManager::cSpiritState*>(&t0->mStateNormal);
-                (&t0->mStateNormal)->init();
-            }
-        }
-    }
-}
-
-bool cpJob10::isBoosting() {
-    return mpSpiritMgr->mpStateNow->getSpiritState() == cpJob10::cSpiritManager::SPIRIT_STATE_BOOST;
-}
-
-u32 cpJob10::getBoostMode() const {
-    return static_cast<u32>(mpSpiritMgr->mpStateNow->getBoostMode());
-}
-
-bool cpJob10::canReqBoost() const {
-    f32 t0 = mpSpiritMgr->mSpirit_Gi;
-    if (t0 >= mpSpiritMgr->mpParent->mpHuman->getJobAdjustParam(73u)) {
-        cSpiritManager::SPIRIT_STATE t1 = mpSpiritMgr->mpStateNow->getSpiritState();
-        return t1 == cpJob10::cSpiritManager::SPIRIT_STATE_NORMAL;
-    } else {
-        return false;
-    }
-}
-
-void cpJob10::addSpirit(f32 addval) {
-    mpSpiritMgr->addSpirit(addval, 1.0f);
-}
-
-f32 cpJob10::getSpiritRate() const {
-    f32 t0 = mpSpiritMgr->mSpirit_Gi;
-    return t0 / mpSpiritMgr->mpParent->mpHuman->getJobAdjustParam(73u);
-}
-
-void cpJob10::reqAttackChargeSpirit(cHitInfo* pHitInfo) {
-    if (pHitInfo == nullptr || mpHuman == nullptr || mpHuman->getActMgrPtr() == nullptr) {
-        return;
-    }
-    u32 nowActNo = nHumanActUtility::getActionNo(*mpHuman);
-    f32 addval = pHitInfo->mpAttackParam != nullptr ? static_cast<f32>(pHitInfo->mpAttackParam->mWork2) : 0.0f;
-    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() == 550) {
-        addval *= 5.0f;
-    }
-    if (mChargeCoolDown <= 0.0f) {
-        if (pHitInfo->mpDfdModel != nullptr && pHitInfo->mpDfdModel->isCharacter() && !pHitInfo->mpDfdModel->isShlBase() && !pHitInfo->mpDfdModel->isOmModel()) {
-            uCharacter* pDfdChar = static_cast<uCharacter*>(pHitInfo->mpDfdModel);
-            if (!pDfdChar->isReturnTerritoryFlag()) {
-                mpSpiritMgr->attack(addval);
-                if (mIsActiveSpritBarrier) {
-                    spritBarrierAttackNotice(addval);
-                }
-                mChargeCoolDown = mpHuman->getJobAdjustParam(59);
-            }
-        }
-    }
-}
-
-u32 cpJob10::convertBoostMotNo(u32 motNo) {
-    if (mpSpiritMgr->mpStateNow->getSpiritState() == cpJob10::cSpiritManager::SPIRIT_STATE_BOOST) {
-        return (mpSpiritMgr->mpStateNow->getBoostMode() == BOOST_MODE_NUKE) ? (motNo | 3584u) : motNo;
-    } else {
-        return motNo;
-    }
-}
-
-__attribute__((weak)) void cpJob10::setJob10Motion(u32 motNo, bool forcible, u32 attr, f32 hokan, f32 frame, f32 speed) {
-    DDON_STUB("cpJob10::setJob10Motion")
-    /* stub */
-}
-
-u16 cpJob10::getActFreeWork() const {
-    return static_cast<unsigned short>(cContextInterface::getActFreeWork(mpHuman->mContextInterface.mpContextInstance, mpHuman->mContextInterface.mpContextCharacter));
-}
-
-void cpJob10::setActFreeWork(u16 work) {
-    cContextInterface::setActFreeWork(mpHuman->mContextInterface.mpContextInstance, mpHuman->mContextInterface.mpContextCharacter, static_cast<u32>(work));
-}
-
-void cpJob10::reqDispNoSpirit() {
-    mIsDispNoSpiritUi = true;
-    if (0.0f >= mCantDispNoSpiritUiTimer) {
-        uHuman* t0 = mpHuman;
-        if (t0->isMaster()) {
-            if (t0->uDDOModel::mIsPlayer) {
-                mDispNoSpiritUiTimer = mpHuman->getJobAdjustParam(65u);
-                static_cast<sGUIExt*>(sGUI::getInstance())->startTextHud(69u, 0xFFFFFFFFu);
-                if (0.0f >= mCantDispNoSpiritSeTimer) {
-                    mCantDispNoSpiritSeTimer = mpHuman->getJobAdjustParam(68u);
-                    sSound* t1 = sSound::getInstance();
-                    rSoundRequest* t2 = mpHuman->mpMotionSe->getRequest(3u);
-                    static_cast<sSoundExt*>(t1)->requestSeEx(t2, 161u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), 8);
-                }
-            }
-        }
-    }
-}
-
-bool cpJob10::canEndureInClimb() {
-    if (mIsCanClimbEndure) {
-        if (mCanClimbEndureTimer > 0.0f) {
-            return false;
-        }
-    }
-    if (mpSpiritMgr->mpStateNow->getSpiritState() == cpJob10::cSpiritManager::SPIRIT_STATE_BOOST) {
-        if ((mpHuman->getInputPtr()->mBtnInfo.on.raw & 4ul) != 0) {
-            return false;
-        } else {
-            return (mpHuman->getInputPtr()->mBtnInfo.on.raw & 8ul) == 0;
-        }
-    } else {
-        return true;
-    }
-}
-
-bool cpJob10::checkCndEnableDelayCombo() const {
-    if (mpHuman != nullptr) {
-        unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
-        if (t0 != 0) {
-            if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)) + 255) > 9) {
-                return false;
-            } else {
-                u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)));
-                u32 t2 = nHuman::getNormalSkillIdArrayIndex(nHuman::GROW_NORMAL_SKILL_ID_TOP);
-                return static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t0 + (static_cast<unsigned long>(t1) * 40)) + (static_cast<unsigned long>(t2) * 4)) + 3176)) > 0;
-            }
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
-}
-
-void cpJob10::callbackFantasticBoost() {
-    s32 level = 0;
-    s32 param = 0;
-    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0413, level, param, 0)) {
-        mpHuman->catchAbnormalCondition(2, param, nObjCondition::OCD_REASON_NONE, -1.0f, false, nObjCondition::IMMUNE_BOOST_LV_INVALID);
-        mpHuman->catchAbnormalCondition(4, param, nObjCondition::OCD_REASON_NONE, -1.0f, false, nObjCondition::IMMUNE_BOOST_LV_INVALID);
-    }
-    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0408, level, param, 0)) {
-        mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_JOB, 11, level, false);
-    }
-    if (nHumanActUtility::getActionNo(*mpHuman) != nHuman::ACT_JOB_10_NUKE_BOOST_MODE) {
-        mpHuman->mpJob10->reqHealPartyHealAll();
-    }
-}
-
-void cpJob10::rgeEndBoostMode() {
-    mCantDispNoSpiritUiTimer = 15.0f;
-    mpSpiritMgr->reqEndBoost();
-}
-
-bool cpJob10::checkCanEndBoost() {
-    // Approximate from the ELF
-    u32 nowAct = nHumanActUtility::getActionNo(*mpHuman);
-    if (mpSpiritMgr->mpStateNow->getBoostMode() != BOOST_MODE_NORMAL) {
-        if (!nHumanActUtility::cheakSequence(*mpHuman, 0u, 1u, MOT_BASE)) {
-            if (!nHumanActUtility::cheakSequence(*mpHuman, 1u, 1u, MOT_BASE)) {
-                if (!nHumanActUtility::cheakSequence(*mpHuman, 5u, 1u, MOT_BASE)) {
-                    if ((mpHuman->mObjStatus & 8192ul) != 0) {
-                        if (mpHuman->mpKeyCommand != nullptr) {
-                            if (!mpHuman->mpKeyCommand->mIsCanceled) {
-                                if (mpHuman->mpJob10->isJob10ActionEnd) {
-                                    if (nowAct != 4105) {
-                                        if (nowAct == 4110) {
-                                        }
-                                    }
-                                    return true;
-                                } else {
-                                    if (nowAct != 4105) {
-                                        if (nowAct == 4110) {
-                                            return true;
-                                        } else {
-                                            return false;
-                                        }
-                                    } else {
-                                        return true;
-                                    }
-                                }
-                            } else {
-                                if (nowAct != 4105) {
-                                    if (nowAct == 4110) {
-                                    }
-                                }
-                                return true;
-                            }
-                        } else {
-                            if (mpHuman->mpJob10->isJob10ActionEnd) {
-                                if (nowAct != 4105) {
-                                    if (nowAct == 4110) {
-                                    }
-                                }
-                                return true;
-                            } else {
-                                if (nowAct != 4105) {
-                                    if (nowAct == 4110) {
-                                        return true;
-                                    } else {
-                                        return false;
-                                    }
-                                } else {
-                                    return true;
-                                }
-                            }
-                        }
-                    } else {
-                        if (nowAct != 4105) {
-                            if (nowAct == 4110) {
-                            }
-                        }
-                        return true;
-                    }
-                } else {
-                    if (nowAct != 4105) {
-                        if (nowAct == 4110) {
-                        }
-                    }
-                    return true;
-                }
-            } else {
-                if (nowAct != 4105) {
-                    if (nowAct == 4110) {
-                    }
-                }
-                return true;
-            }
-        } else {
-            if (nowAct != 4105) {
-                if (nowAct == 4110) {
-                }
-            }
-            return true;
-        }
-    } else {
-        return false;
-    }
-}
-
-void cpJob10::updateJob10UI() {
-    if (mpHuman != nullptr && mpHuman->isMyPlayer()) {
-        nGUIHudJob10::GAUGE_MODE mode = nGUIHudJob10::GAUGE_MODE_NORMAL;
-        if (getBoostMode() == BOOST_MODE_NUKE) {
-            mode = nGUIHudJob10::GAUGE_MODE_BOOST_ATTACK;
-        } else if (getBoostMode() == BOOST_MODE_SUPPORT) {
-            mode = nGUIHudJob10::GAUGE_MODE_BOOST_SUPPORT;
-        }
-        static_cast<sGUIExt*>(sGUI::getInstance())->HudJob10Gauge_updateState(mode, mpSpiritMgr->getSpiritRate(), 1.0f);
-    }
-    if (mCantDispNoSpiritUiTimer > 0.0f) {
-        mCantDispNoSpiritUiTimer -= sMain::getInstance()->getDeltaTime();
-        if (mCantDispNoSpiritUiTimer < 0.0f) {
-            mCantDispNoSpiritUiTimer = 0.0f;
-        }
-    }
-    if (mCantDispNoSpiritSeTimer > 0.0f) {
-        mCantDispNoSpiritSeTimer -= sMain::getInstance()->getDeltaTime();
-        if (mCantDispNoSpiritSeTimer < 0.0f) {
-            mCantDispNoSpiritSeTimer = 0.0f;
-        }
-    }
-    if (mIsDispNoSpiritUi) {
-        if (mDispNoSpiritUiTimer <= 0.0f) {
-            if (mpHuman->isMyPlayer()) {
-                static_cast<sGUIExt*>(sGUI::getInstance())->endTextHud();
-            }
-            mIsDispNoSpiritUi = false;
-        } else {
-            mDispNoSpiritUiTimer -= sMain::getInstance()->getDeltaTime();
-        }
-    } else if (mDispNoSpiritUiTimer > 0.0f) {
-        mIsDispNoSpiritUi = true;
-    }
 }
 
 void cpJob10::SetNSTimer() {
@@ -1183,6 +1203,210 @@ void cpJob10::reqHealPartyHealAll() {
             mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
         }
     }
+}
+
+void cpJob10::reqBoostMode(cpJob10::BOOST_MODE mode) {
+    cSpiritManager* t0 = mpSpiritMgr;
+    if (static_cast<unsigned int>(mode - 1) <= 1) {
+        if (t0->mpStateNow->getSpiritState() != cpJob10::cSpiritManager::SPIRIT_STATE_BOOST) {
+            t0->mpStateNow = static_cast<cSpiritManager::cSpiritState*>(&t0->mStateBoost);
+            (&t0->mStateBoost)->init();
+            t0->mpStateNow->setBoostMode(mode);
+        }
+    } else {
+        if (mode == BOOST_MODE_NORMAL) {
+            if (t0->mpStateNow->getSpiritState() != cpJob10::cSpiritManager::SPIRIT_STATE_NORMAL) {
+                t0->mpStateNow = static_cast<cSpiritManager::cSpiritState*>(&t0->mStateNormal);
+                (&t0->mStateNormal)->init();
+            }
+        }
+    }
+}
+
+bool cpJob10::canReqBoost() const {
+    f32 t0 = mpSpiritMgr->mSpirit_Gi;
+    if (t0 >= mpSpiritMgr->mpParent->mpHuman->getJobAdjustParam(73u)) {
+        cSpiritManager::SPIRIT_STATE t1 = mpSpiritMgr->mpStateNow->getSpiritState();
+        return t1 == cpJob10::cSpiritManager::SPIRIT_STATE_NORMAL;
+    } else {
+        return false;
+    }
+}
+
+void cpJob10::addSpirit(f32 addval) {
+    mpSpiritMgr->addSpirit(addval, 1.0f);
+}
+
+void cpJob10::cSpiritManager::addSpirit(f32 addval, f32 rate) {
+    f32 maxspirit = getHuman()->getJobAdjustParam(73);
+    bool haveSeCallChance = false;
+    if (getSpirit() < maxspirit) {
+        haveSeCallChance = true;
+    }
+    f32 spirit = getSpirit() + addval * rate;
+    if (spirit >= maxspirit) {
+        spirit = maxspirit;
+        if (haveSeCallChance && getHuman() != nullptr && getHuman()->isMyPlayer()) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getHuman()->mpMotionSe->getRequest(3), 151, getHuman(), getHuman(), -1);
+        }
+    }
+    if (spirit < 0.0f) {
+        spirit = 0.0f;
+    }
+    setSpirit(spirit);
+}
+
+f32 cpJob10::getSpiritRate() const {
+    f32 t0 = mpSpiritMgr->mSpirit_Gi;
+    return t0 / mpSpiritMgr->mpParent->mpHuman->getJobAdjustParam(73u);
+}
+
+u32 cpJob10::convertBoostMotNo(u32 motNo) {
+    if (mpSpiritMgr->mpStateNow->getSpiritState() == cpJob10::cSpiritManager::SPIRIT_STATE_BOOST) {
+        return (mpSpiritMgr->mpStateNow->getBoostMode() == BOOST_MODE_NUKE) ? (motNo | 3584u) : motNo;
+    } else {
+        return motNo;
+    }
+}
+
+void cpJob10::setJob10Motion(u32 motNo, bool forcible, u32 attr, f32 hokan, f32 frame, f32 speed) {
+    for (u32 i = 0; boostMotTbl[i] != 0xffffffff; i++) {
+        if (boostMotTbl[i] == motNo) {
+            motNo = mpHuman->mpJob10->convertBoostMotNo(motNo);
+            break;
+        }
+    }
+    mpHuman->setDDOMotion(MOT_BASE, motNo, forcible, attr, hokan, frame, speed);
+}
+
+u16 cpJob10::getActFreeWork() const {
+    return static_cast<unsigned short>(cContextInterface::getActFreeWork(mpHuman->mContextInterface.mpContextInstance, mpHuman->mContextInterface.mpContextCharacter));
+}
+
+void cpJob10::setActFreeWork(u16 work) {
+    cContextInterface::setActFreeWork(mpHuman->mContextInterface.mpContextInstance, mpHuman->mContextInterface.mpContextCharacter, static_cast<u32>(work));
+}
+
+void cpJob10::reqDispNoSpirit() {
+    mIsDispNoSpiritUi = true;
+    if (0.0f >= mCantDispNoSpiritUiTimer) {
+        uHuman* t0 = mpHuman;
+        if (t0->isMaster()) {
+            if (t0->uDDOModel::mIsPlayer) {
+                mDispNoSpiritUiTimer = mpHuman->getJobAdjustParam(65u);
+                static_cast<sGUIExt*>(sGUI::getInstance())->startTextHud(69u, 0xFFFFFFFFu);
+                if (0.0f >= mCantDispNoSpiritSeTimer) {
+                    mCantDispNoSpiritSeTimer = mpHuman->getJobAdjustParam(68u);
+                    sSound* t1 = sSound::getInstance();
+                    rSoundRequest* t2 = mpHuman->mpMotionSe->getRequest(3u);
+                    static_cast<sSoundExt*>(t1)->requestSeEx(t2, 161u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), 8);
+                }
+            }
+        }
+    }
+}
+
+bool cpJob10::canEndureInClimb() {
+    if (mIsCanClimbEndure) {
+        if (mCanClimbEndureTimer > 0.0f) {
+            return false;
+        }
+    }
+    if (mpSpiritMgr->mpStateNow->getSpiritState() == cpJob10::cSpiritManager::SPIRIT_STATE_BOOST) {
+        if ((mpHuman->getInputPtr()->mBtnInfo.on.raw & 4ul) != 0) {
+            return false;
+        } else {
+            return (mpHuman->getInputPtr()->mBtnInfo.on.raw & 8ul) == 0;
+        }
+    } else {
+        return true;
+    }
+}
+
+bool cpJob10::checkCndEnableDelayCombo() const {
+    if (mpHuman != nullptr) {
+        unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
+        if (t0 != 0) {
+            if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)) + 255) > 9) {
+                return false;
+            } else {
+                u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 40)));
+                u32 t2 = nHuman::getNormalSkillIdArrayIndex(nHuman::GROW_NORMAL_SKILL_ID_TOP);
+                return static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t0 + (static_cast<unsigned long>(t1) * 40)) + (static_cast<unsigned long>(t2) * 4)) + 3176)) > 0;
+            }
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+void cpJob10::callbackFantasticBoost() {
+    s32 level = 0;
+    s32 param = 0;
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0413, level, param, 0)) {
+        mpHuman->catchAbnormalCondition(2, param, nObjCondition::OCD_REASON_NONE, -1.0f, false, nObjCondition::IMMUNE_BOOST_LV_INVALID);
+        mpHuman->catchAbnormalCondition(4, param, nObjCondition::OCD_REASON_NONE, -1.0f, false, nObjCondition::IMMUNE_BOOST_LV_INVALID);
+    }
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0408, level, param, 0)) {
+        mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_JOB, 11, level, false);
+    }
+    if (nHumanActUtility::getActionNo(*mpHuman) != nHuman::ACT_JOB_10_NUKE_BOOST_MODE) {
+        mpHuman->mpJob10->reqHealPartyHealAll();
+    }
+}
+
+void cpJob10::cSpiritManager::reqEndBoost() {
+    u32 nowAct = nHumanActUtility::getActionNo(*getHuman());
+    bool ret = false;
+    if (getHuman()->mpJob10 != nullptr) {
+        ret = getHuman()->mpJob10->checkCanEndBoost();
+    }
+    if (!ret) {
+        return;
+    }
+    if (nowAct == 0x2010 || nowAct == 0x2011 || nowAct == 0x101c) {
+        return;
+    }
+    if (getHuman()->isMyPlayer()) {
+        static_cast<sCameraExt*>(sCamera::getInstance())->setQuakePos(0xb4, 0x6, getHuman()->getWorldPos());
+        getHuman()->mpVibration->reqVibration(0, 2, 0xff);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getHuman()->mpMotionSe->getRequest(3), 0x6b, getHuman(), getHuman(), -1);
+    }
+    if (getHuman()->isObjStatus(0x20) && sInputManager::getInstance()->getInputMode() == 0) {
+        getHuman()->mpJob10->mCanClimbEndureTimer = getHuman()->getJobAdjustParam(0x43);
+        getHuman()->mpJob10->mIsCanClimbEndure = true;
+    }
+    reqChangeBoostMode(BOOST_MODE_NORMAL);
+    getHuman()->addShlDeleteBit(0x100);
+    f32 spirit = getSpirit();
+    f32 decval = getHuman()->getJobAdjustParam(0x42);
+    if (spirit <= decval) {
+        spirit = 0.0f;
+    } else {
+        spirit -= decval;
+    }
+    mpStateNow->setSpiritTimer(getHuman()->getJobAdjustParam(0xc));
+    setSpirit(spirit);
+}
+
+bool cpJob10::checkCanEndBoost() {
+    u32 nowAct = nHumanActUtility::getActionNo(*mpHuman);
+    bool ret = false;
+    if (getBoostMode() != BOOST_MODE_NORMAL) {
+        if (nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_C_MOVE, nHuman::SEQ_PAGE_CANCEL_SEQ, MOT_BASE)
+            || nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_C_NORMAL_ATTACK, nHuman::SEQ_PAGE_CANCEL_SEQ, MOT_BASE)
+            || nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_C_SKILL, nHuman::SEQ_PAGE_CANCEL_SEQ, MOT_BASE)
+            || !mpHuman->isObjStatus(0x2000) || (mpHuman->mpKeyCommand != nullptr && mpHuman->mpKeyCommand->mIsCanceled)
+            || mpHuman->mpJob10->isJob10ActionEnd) {
+            ret = true;
+        }
+        if (nowAct == nHuman::ACT_JOB10_CUSTOM03 || nowAct == nHuman::ACT_JOB10_CUSTOM04) {
+            ret = true;
+        }
+    }
+    return ret;
 }
 
 bool cpJob10::canUseCs02Air() const {
@@ -1355,28 +1579,6 @@ f32 cpJob10::getCs04LockOnRange() const {
     return t0 + __builtin_sqrtf((((t1->mTargetPos.x - t1->mCameraPos.x) * (t1->mTargetPos.x - t1->mCameraPos.x)) + ((t1->mTargetPos.y - t1->mCameraPos.y) * (t1->mTargetPos.y - t1->mCameraPos.y))) + ((t1->mTargetPos.z - t1->mCameraPos.z) * (t1->mTargetPos.z - t1->mCameraPos.z)));
 }
 
-void cpJob10::updateCS04() {
-    uHuman* t0 = mpHuman;
-    if (!t0->isMaster()) {
-        return;
-    }
-    if (!t0->uDDOModel::mIsPlayer) {
-        return;
-    }
-    f32 t1 = mpHuman->getJobAdjustParam(35u);
-    uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
-    f32 t2 = pCamera->mTargetPos.x;
-    f32 t3 = pCamera->mTargetPos.y;
-    f32 t4 = pCamera->mCameraPos.x;
-    f32 t5 = pCamera->mCameraPos.y;
-    f32 t6 = pCamera->mTargetPos.z;
-    f32 t7 = pCamera->mCameraPos.z;
-    mCS04AimPos.x = t2 + ((t2 - t4) * (t1 * (1.0f / __builtin_sqrtf((((t2 - t4) * (t2 - t4)) + ((t3 - t5) * (t3 - t5))) + ((t6 - t7) * (t6 - t7))))));
-    mCS04AimPos.y = t3 + ((t3 - t5) * (t1 * (1.0f / __builtin_sqrtf((((t2 - t4) * (t2 - t4)) + ((t3 - t5) * (t3 - t5))) + ((t6 - t7) * (t6 - t7))))));
-    mCS04AimPos.z = t6 + ((t6 - t7) * (t1 * (1.0f / __builtin_sqrtf((((t2 - t4) * (t2 - t4)) + ((t3 - t5) * (t3 - t5))) + ((t6 - t7) * (t6 - t7))))));
-    mCS04AimPos.pad_ = 0.0f;
-}
-
 bool cpJob10::isExistImpactForce() {
     if (!nHumanActUtility::searchMyShlFromShlID(*mpHuman, nShlBase::SHL_ID_JOB10_CS05)) {
         return nHumanActUtility::searchMyShlFromShlID(*mpHuman, nShlBase::SHL_ID_JOB10_CS05_LV2);
@@ -1443,45 +1645,8 @@ void cpJob10::reqCS05Explosion(bool islv6) {
     mpHuman->getShlShotCtrlPtr()->requestShotShell(info, false);
 }
 
-void cpJob10::updateCS05() {
-    if (isExistImpactForce()) {
-        mCS05Timer += sMain::getInstance()->getDeltaTime();
-        MtVector3 pos = MtVector3::Zero;
-        MtVector3 mypos = mpHuman->getPos();
-        if (isExistImpactForce()) {
-            pos = getImpactForcePos(true);
-            if (pos == MtVector3::Zero) {
-                pos = getImpactForcePos(false);
-            }
-        }
-        if (pos != MtVector3::Zero) {
-            if ((pos - mypos).length() > 2500.0f) {
-                mpHuman->addShlDeleteBit(8);
-            }
-        }
-        if (mIsReqDeleteCS05) {
-            if (mCS05DleteTimer <= 0.0f) {
-                mIsReqDeleteCS05 = false;
-                mpHuman->addShlDeleteBit(8);
-            }
-            mCS05DleteTimer -= sMain::getInstance()->getDeltaTime();
-        }
-    }
-}
-
 bool cpJob10::isSpritBarrier() {
     return mIsActiveSpritBarrier;
-}
-
-__attribute__((weak)) void cpJob10::updateCs06() {
-    DDON_STUB("cpJob10::updateCs06")
-    /* stub */
-}
-
-void cpJob10::reqActiveSpritBarrier(bool isLv2) {
-    mIsActiveSpritBarrier = true;
-    mBarrierChargeForce = 0.0f;
-    mSpritBarrierCount = static_cast<u32>(isLv2 + 1);
 }
 
 void cpJob10::reqReleaseSpritBarrier() {
@@ -1506,14 +1671,10 @@ void cpJob10::setBarrierPoweruped(bool flg) {
     mIsBarrierPoweruped = flg;
 }
 
-__attribute__((weak)) void cpJob10::spritBarrierDamageNotice(cHitInfo* pHitLocalInfo) {
-    DDON_STUB("cpJob10::spritBarrierDamageNotice")
-    /* stub */
-}
-
-__attribute__((weak)) void cpJob10::spritBarrierAttackNotice(f32 attackval) {
-    DDON_STUB("cpJob10::spritBarrierAttackNotice")
-    /* stub */
+void cpJob10::reqActiveSpritBarrier(bool isLv2) {
+    mIsActiveSpritBarrier = true;
+    mBarrierChargeForce = 0.0f;
+    mSpritBarrierCount = static_cast<u32>(isLv2 + 1);
 }
 
 const MtVector3& cpJob10::getCs08Pos() const {
@@ -1614,9 +1775,34 @@ void cpJob10::generateShlCs08(u32 skillLv) {
     mHsCs08Shl = true;
 }
 
-__attribute__((weak)) void cpJob10::updateCs08() {
-    DDON_STUB("cpJob10::updateCs08")
-    /* stub */
+void cpJob10::updateCs08Effect() {
+    if (!canShotCs08PreShl()) {
+        return;
+    }
+    if (mpHuman->getActMgrPtr() == nullptr) {
+        return;
+    }
+    if (mpCs08EfcHnd == nullptr) {
+        return;
+    }
+    if (mpCs08EfcUnit == nullptr) {
+        return;
+    }
+    u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
+    if (nowAct != 4126u) {
+        killCs08Effect();
+        return;
+    }
+    updateChargeRateCache();
+    cpChargeCtrl* pChargeCtrl = mpHuman->getChargeCtrlPtr();
+    if (getBoostMode() == BOOST_MODE_SUPPORT) {
+        pChargeCtrl->setChargeSpeed(mpHuman->getJobAdjustParam(53) + 1.0f, 0);
+    } else {
+        pChargeCtrl->setChargeSpeed(1.0f, 0);
+    }
+    mpCs08EfcUnit->updateLocalMatrix();
+    mpCs08EfcUnit->updateWorldMatrix();
+    static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mpCs08EfcHnd, static_cast<u32>(getCs08PreShlEffectTimerMax() * getCs08ChargeRate()));
 }
 
 void cpJob10::requestCs08Effect() {
@@ -1638,9 +1824,14 @@ void cpJob10::requestCs08Effect() {
     }
 }
 
-__attribute__((weak)) void cpJob10::updateCs08Effect() {
-    DDON_STUB("cpJob10::updateCs08Effect")
-    /* stub */
+void cpJob10::updateChargeRateCache() {
+    const f32 chargeRate = getCs08ChargeRate();
+    if ((mCs08ChargeRateCache != 1.0f) && (chargeRate == 1.0f)) {
+        sSound* t0 = sSound::getInstance();
+        rSoundRequest* t1 = mpHuman->mpMotionSe->getRequest(3u);
+        static_cast<sSoundExt*>(t0)->requestSeEx(t1, 105u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
+    }
+    mCs08ChargeRateCache = chargeRate;
 }
 
 void cpJob10::updateCs08Pos() {
@@ -1653,153 +1844,12 @@ bool cpJob10::canShotCs08Shl() const {
     return pChargeCtrl->mCharge_Gi[0] > t1;
 }
 
-void cpJob10::updateChargeRateCache() {
-    const f32 chargeRate = getCs08ChargeRate();
-    if ((mCs08ChargeRateCache != 1.0f) && (chargeRate == 1.0f)) {
-        sSound* t0 = sSound::getInstance();
-        rSoundRequest* t1 = mpHuman->mpMotionSe->getRequest(3u);
-        static_cast<sSoundExt*>(t0)->requestSeEx(t1, 105u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
-    }
-    mCs08ChargeRateCache = chargeRate;
+MtObject* cpJob10::cSpiritManager::cSpiritState::MyDTI::newInstance() const {
+    return new (16u) cpJob10::cSpiritManager::cSpiritState;
 }
 
-MtObject* cpJob10::MyDTI::newInstance() const {
-    return new (16u) cpJob10;
-}
-
-const MtDTI& cpJob10::cSpiritManager::getDTI() const {
-    return cpJob10::cSpiritManager::DTI;
-}
-
-void cpJob10::cSpiritManager::addSpirit(f32 addval, f32 rate) {
-    f32 maxspirit = getHuman()->getJobAdjustParam(73);
-    bool haveSeCallChance = false;
-    if (getSpirit() < maxspirit) {
-        haveSeCallChance = true;
-    }
-    f32 spirit = getSpirit() + addval * rate;
-    if (spirit >= maxspirit) {
-        spirit = maxspirit;
-        if (haveSeCallChance && getHuman() != nullptr && getHuman()->isMyPlayer()) {
-            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getHuman()->mpMotionSe->getRequest(3), 151, getHuman(), getHuman(), -1);
-        }
-    }
-    if (spirit < 0.0f) {
-        spirit = 0.0f;
-    }
-    setSpirit(spirit);
-}
-
-__attribute__((weak)) void cpJob10::cSpiritManager::reqEndBoost() {
-    DDON_STUB("cpJob10::cSpiritManager::reqEndBoost")
-    /* stub */
-}
-
-void cpJob10::cSpiritManager::writeContext() {
-    // Approximate from the ELF
-    uHuman* t0 = getHuman();
-    u16 work = cContextInterface::getCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter);
-    BOOST_MODE t1 = mpStateNow->getBoostMode();
-    if (t1 == cpJob10::BOOST_MODE_NUKE) {
-        if (static_cast<unsigned int>(mpStateNow->getBoostMode()) <= 2) {
-            cContextInterface::setFJobWork0(t0->mContextInterface.mpContextInstance, getSpirit());
-            f32 t2 = mpStateNow->getSpiritTimer();
-            cContextInterface::setFJobWork1(t0->mContextInterface.mpContextInstance, t2);
-            cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, (work & 63999) | 1024);
-        } else {
-            cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, (work & 63999) | 1024);
-        }
-    } else {
-        if (t1 == cpJob10::BOOST_MODE_SUPPORT) {
-            if (static_cast<unsigned int>(mpStateNow->getBoostMode()) <= 2) {
-                cContextInterface::setFJobWork0(t0->mContextInterface.mpContextInstance, getSpirit());
-                f32 t2 = mpStateNow->getSpiritTimer();
-                cContextInterface::setFJobWork1(t0->mContextInterface.mpContextInstance, t2);
-                cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, (work & 63999) | 512);
-            } else {
-                cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, (work & 63999) | 512);
-            }
-        } else {
-            if (static_cast<unsigned int>(mpStateNow->getBoostMode()) <= 2) {
-                cContextInterface::setFJobWork0(t0->mContextInterface.mpContextInstance, getSpirit());
-                f32 t2 = mpStateNow->getSpiritTimer();
-                cContextInterface::setFJobWork1(t0->mContextInterface.mpContextInstance, t2);
-                cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, work & 63999);
-            } else {
-                cContextInterface::setCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, work & 63999);
-            }
-        }
-    }
-}
-
-void cpJob10::cSpiritManager::readContext() {
-    cContextInterface& contxt = getHuman()->mContextInterface;
-    u16 work = contxt.getCustomWork();
-    const u16 boostModeBit = work & 0x600;
-    if (boostModeBit == 0) {
-        reqChangeBoostMode(BOOST_MODE_NORMAL);
-    } else if (boostModeBit == 0x200) {
-        reqChangeBoostMode(BOOST_MODE_SUPPORT);
-    } else if (boostModeBit == 0x400) {
-        reqChangeBoostMode(BOOST_MODE_NUKE);
-    }
-    switch (getBoostMode()) {
-    case BOOST_MODE_NORMAL:
-    case BOOST_MODE_NUKE:
-    case BOOST_MODE_SUPPORT:
-        setSpirit(contxt.getFJobWork0());
-        mpStateNow->setSpiritTimer(contxt.getFJobWork1());
-        break;
-    default:
-        break;
-    }
-}
-
-__attribute__((weak)) void cpJob10::cSpiritManager::decreaseSpirit() {
-    DDON_STUB("cpJob10::cSpiritManager::decreaseSpirit")
-    /* stub */
-}
-
-bool cpJob10::cSpiritManager::boostEndCheck() {
-    u32 nowAct = nHumanActUtility::getActionNo(*getHuman());
-    bool ret = false;
-    
-    if (getSpirit() <= 0.0f && mpStateNow->getSpiritState() == SPIRIT_STATE_BOOST) {
-        if (nHumanActUtility::cheakSequence(*getHuman(), 0u, 1u, MOT_BASE) ||
-            nHumanActUtility::cheakSequence(*getHuman(), 1u, 1u, MOT_BASE) ||
-            nHumanActUtility::cheakSequence(*getHuman(), 5u, 1u, MOT_BASE) ||
-            (getHuman()->mObjStatus & 8192ul) == 0 ||
-            (getHuman()->mpKeyCommand && getHuman()->mpKeyCommand->mIsCanceled) ||
-            getHuman()->mpJob10->isJob10ActionEnd) {
-            ret = true;
-        }
-    }
-    
-    if (getSpirit() <= 0.0f && mpStateNow->getSpiritState() == SPIRIT_STATE_BOOST) {
-        switch (nowAct) {
-        case 4105:
-        case 4110:
-            ret = true;
-            break;
-        case 4124:
-            ret = false;
-            break;
-        case 8206:
-            if (nHumanActUtility::cheakSequence(*getHuman(), 16u, 1u, MOT_BASE)) {
-                ret = true;
-            }
-            break;
-        }
-    }
-    return ret;
-}
-
-MtObject* cpJob10::cSpiritManager::MyDTI::newInstance() const {
-    return new (16u) cpJob10::cSpiritManager;
-}
-
-const MtDTI& cpJob10::cSpiritManager::cSpiritStateNormal::getDTI() const {
-    return cpJob10::cSpiritManager::cSpiritStateNormal::DTI;
+MtObject* cpJob10::cSpiritManager::cSpiritStateNormal::MyDTI::newInstance() const {
+    return new (16u) cpJob10::cSpiritManager::cSpiritStateNormal;
 }
 
 void cpJob10::cSpiritManager::cSpiritStateNormal::attack(f32 addval) {
@@ -1858,44 +1908,8 @@ void cpJob10::cSpiritManager::cSpiritStateNormal::setSpiritTimer(f32 val) {
     mSpiritTimer = val;
 }
 
-MtObject* cpJob10::cSpiritManager::cSpiritStateNormal::MyDTI::newInstance() const {
-    return new (16u) cpJob10::cSpiritManager::cSpiritStateNormal;
-}
-
-const MtDTI& cpJob10::cSpiritManager::cSpiritState::getDTI() const {
-    return cpJob10::cSpiritManager::cSpiritState::DTI;
-}
-
-cpJob10::cSpiritManager::SPIRIT_STATE cpJob10::cSpiritManager::cSpiritState::getSpiritState() const {
-    return cpJob10::cSpiritManager::SPIRIT_STATE_NORMAL;
-}
-
-f32 cpJob10::cSpiritManager::cSpiritState::getDecreaseVal() {
-    return 0.0f;
-}
-
-f32 cpJob10::cSpiritManager::cSpiritState::getSpiritTimer() const {
-    return 0.0f;
-}
-
-f32 cpJob10::cSpiritManager::cSpiritState::getBreakTimer() const {
-    return 0.0f;
-}
-
-cpJob10::BOOST_MODE cpJob10::cSpiritManager::cSpiritState::getBoostMode() const {
-    return cpJob10::BOOST_MODE_NORMAL;
-}
-
-MtObject* cpJob10::cSpiritManager::cSpiritState::MyDTI::newInstance() const {
-    return new (16u) cpJob10::cSpiritManager::cSpiritState;
-}
-
-const MtDTI& cpJob10::cSpiritManager::cSpiritStateBoost::getDTI() const {
-    return cpJob10::cSpiritManager::cSpiritStateBoost::DTI;
-}
-
-cpJob10::cSpiritManager::SPIRIT_STATE cpJob10::cSpiritManager::cSpiritStateBoost::getSpiritState() const {
-    return cpJob10::cSpiritManager::SPIRIT_STATE_BOOST;
+MtObject* cpJob10::cSpiritManager::cSpiritStateBoost::MyDTI::newInstance() const {
+    return new (16u) cpJob10::cSpiritManager::cSpiritStateBoost;
 }
 
 f32 cpJob10::cSpiritManager::cSpiritStateBoost::getDecreaseVal() {
@@ -1917,8 +1931,157 @@ void cpJob10::cSpiritManager::cSpiritStateBoost::setBoostMode(cpJob10::BOOST_MOD
     mBoostMode = static_cast<u8>(boostMode);
 }
 
-MtObject* cpJob10::cSpiritManager::cSpiritStateBoost::MyDTI::newInstance() const {
-    return new (16u) cpJob10::cSpiritManager::cSpiritStateBoost;
+MtObject* cpJob10::cSpiritManager::MyDTI::newInstance() const {
+    return new (16u) cpJob10::cSpiritManager;
+}
+
+void cpJob10::cSpiritManager::readContext() {
+    cContextInterface& contxt = getHuman()->mContextInterface;
+    u16 work = contxt.getCustomWork();
+    const u16 boostModeBit = work & 0x600;
+    if (boostModeBit == 0) {
+        reqChangeBoostMode(BOOST_MODE_NORMAL);
+    } else if (boostModeBit == 0x200) {
+        reqChangeBoostMode(BOOST_MODE_SUPPORT);
+    } else if (boostModeBit == 0x400) {
+        reqChangeBoostMode(BOOST_MODE_NUKE);
+    }
+    switch (getBoostMode()) {
+    case BOOST_MODE_NORMAL:
+    case BOOST_MODE_NUKE:
+    case BOOST_MODE_SUPPORT:
+        setSpirit(contxt.getFJobWork0());
+        mpStateNow->setSpiritTimer(contxt.getFJobWork1());
+        break;
+    default:
+        break;
+    }
+}
+
+void cpJob10::cSpiritManager::decreaseSpirit() {
+    if (!getHuman()->isMaster()) {
+        return;
+    }
+    f32 decval = mpStateNow->getDecreaseVal() * sMain::getInstance()->getDeltaTime();
+    u32 nowAct = nHumanActUtility::getActionNo(*getHuman());
+    if (nowAct == nHuman::ACT_JOB_10_NUKE_BOOST_MODE || nowAct == nHuman::ACT_JOB_10_SUPPORT_BOOST_MODE) {
+        if (getHuman()->getActMgrPtr()->getAction() != nullptr && getHuman()->getActMgrPtr()->getAction()->getDTI() == cJob10ExecuteBoost::DTI) {
+            cJob10ExecuteBoost* pNowAct = static_cast<cJob10ExecuteBoost*>(getHuman()->getActMgrPtr()->getAction());
+            if (!pNowAct->getIsStartDecSpirit()) {
+                return;
+            }
+        }
+    }
+    f32 spirit = getSpirit() - decval;
+    if (spirit <= 0.0f) {
+        spirit = 0.0f;
+    }
+    setSpirit(spirit);
+    if (boostEndCheck()) {
+        reqChangeBoostMode(BOOST_MODE_NORMAL);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getHuman()->mpMotionSe->getRequest(3), 107, getHuman(), getHuman(), -1);
+    }
+}
+
+void cpJob10::cSpiritManager::writeContext() {
+    cContextInterface& contxt = getHuman()->getContextInterface();
+    u16 work = contxt.getCustomWork();
+    work &= ~0x600;
+    switch (getBoostMode()) {
+        case BOOST_MODE_SUPPORT:
+        work |= 0x200;
+        break;
+    case BOOST_MODE_NUKE:
+        work |= 0x400;
+        break;
+    }
+    switch (getBoostMode()) {
+    case BOOST_MODE_NORMAL:
+    case BOOST_MODE_NUKE:
+    case BOOST_MODE_SUPPORT:
+        contxt.setFJobWork0(getSpirit());
+        contxt.setFJobWork1(mpStateNow->getSpiritTimer());
+        break;
+    }
+    contxt.setCustomWork(work);
+}
+
+bool cpJob10::cSpiritManager::boostEndCheck() {
+    u32 nowAct = nHumanActUtility::getActionNo(*getHuman());
+    bool ret = false;
+    
+    if (getSpirit() <= 0.0f && mpStateNow->getSpiritState() == SPIRIT_STATE_BOOST) {
+        if (nHumanActUtility::cheakSequence(*getHuman(), 0u, 1u, MOT_BASE) ||
+            nHumanActUtility::cheakSequence(*getHuman(), 1u, 1u, MOT_BASE) ||
+            nHumanActUtility::cheakSequence(*getHuman(), 5u, 1u, MOT_BASE) ||
+            (getHuman()->mObjStatus & 8192ul) == 0 ||
+            (getHuman()->mpKeyCommand && getHuman()->mpKeyCommand->mIsCanceled) ||
+            getHuman()->mpJob10->isJob10ActionEnd) {
+            ret = true;
+        }
+    }
+    
+    if (getSpirit() <= 0.0f && mpStateNow->getSpiritState() == SPIRIT_STATE_BOOST) {
+        switch (nowAct) {
+        case 4105:
+        case 4110:
+            ret = true;
+            break;
+        case 4124:
+            ret = false;
+            break;
+        case 8206:
+            if (nHumanActUtility::cheakSequence(*getHuman(), 16u, 1u, MOT_BASE)) {
+                ret = true;
+            }
+            break;
+        }
+    }
+    return ret;
+}
+
+const MtDTI& cpJob10::getDTI() const {
+    return cpJob10::DTI;
+}
+
+const MtDTI& cpJob10::cSpiritManager::cSpiritStateNormal::getDTI() const {
+    return cpJob10::cSpiritManager::cSpiritStateNormal::DTI;
+}
+
+cpJob10::cSpiritManager::SPIRIT_STATE cpJob10::cSpiritManager::cSpiritState::getSpiritState() const {
+    return cpJob10::cSpiritManager::SPIRIT_STATE_NORMAL;
+}
+
+f32 cpJob10::cSpiritManager::cSpiritState::getBreakTimer() const {
+    return 0.0f;
+}
+
+cpJob10::BOOST_MODE cpJob10::cSpiritManager::cSpiritState::getBoostMode() const {
+    return cpJob10::BOOST_MODE_NORMAL;
+}
+
+const MtDTI& cpJob10::cSpiritManager::cSpiritStateBoost::getDTI() const {
+    return cpJob10::cSpiritManager::cSpiritStateBoost::DTI;
+}
+
+cpJob10::cSpiritManager::SPIRIT_STATE cpJob10::cSpiritManager::cSpiritStateBoost::getSpiritState() const {
+    return cpJob10::cSpiritManager::SPIRIT_STATE_BOOST;
+}
+
+f32 cpJob10::cSpiritManager::cSpiritState::getSpiritTimer() const {
+    return 0.0f;
+}
+
+const MtDTI& cpJob10::cSpiritManager::getDTI() const {
+    return cpJob10::cSpiritManager::DTI;
+}
+
+const MtDTI& cpJob10::cSpiritManager::cSpiritState::getDTI() const {
+    return cpJob10::cSpiritManager::cSpiritState::DTI;
+}
+
+f32 cpJob10::cSpiritManager::cSpiritState::getDecreaseVal() {
+    return 0.0f;
 }
 
 inline cpJob10::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

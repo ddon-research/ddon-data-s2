@@ -245,16 +245,161 @@ inline u32 cCraftRecipe::cCraftRecipeList::getType() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cCraftRecipe::createUpGradeListAll(bool isEffect) {
+    for (u32 category = nCraft::CRAFT_RECIPE_CATEGORY_TYPE_TOP; category < nCraft::CRAFT_RECIPE_CATEGORY_TYPE_MAX; category++) {
+        createUpGradeListCategory(static_cast<nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE>(category), isEffect);
+    }
+}
+
 inline void cCraftRecipe::init() {
     // unproven
     clearRecipeList();
 }
 
+inline bool cCraftRecipe::sortByGold(const cCraftRecipe::cCraftRecipeList* src, const cCraftRecipe::cCraftRecipeList* dst, u32 param) {
+    u32 priSrc = src->getGoldKey();
+    u32 priDst = dst->getGoldKey();
+    if (param == INC_DIR) {
+        if (priSrc > priDst) {
+            return true;
+        }
+    } else {
+        if (priSrc < priDst) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool cCraftRecipe::sortByGrade(const cCraftRecipe::cCraftRecipeList* src, const cCraftRecipe::cCraftRecipeList* dst, u32 param) {
+    u32 priSrc = src->getRankNo();
+    u32 priDst = dst->getRankNo();
+    if (param == INC_DIR) {
+        if (priSrc > priDst) {
+            return true;
+        } else if (priSrc == priDst) {
+            if (sortByGold(src, dst, param)) {
+                return true;
+            }
+        }
+    } else {
+        if (priSrc < priDst) {
+            return true;
+        } else if (priSrc == priDst) {
+            if (sortByGold(src, dst, param)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+inline bool cCraftRecipe::sortByPrio(const cCraftRecipe::cCraftRecipeList* src, const cCraftRecipe::cCraftRecipeList* dst, u32 param) {
+    u32 priSrc = src->getSortNo();
+    u32 priDst = dst->getSortNo();
+    if (param == INC_DIR) {
+        if (priSrc > priDst) {
+            return true;
+        } else if (priSrc == priDst) {
+            if (sortByGrade(src, dst, param)) {
+                return true;
+            }
+        }
+    } else {
+        if (priSrc < priDst) {
+            return true;
+        } else if (priSrc == priDst) {
+            if (sortByGrade(src, dst, param)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 inline cCraftRecipe::cCraftRecipeList::cCraftRecipeList() : mRecipeId(0), mCategoryNo(0), mSortNo(0), mRank(0), mBagType(0), mType(0), mSubKey(), mElementNum(0), mEquipPoint(0), mColorSortNo(0) {
+}
+
+inline MtAllocator* cCraftRecipe::cCraftRecipeList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline u32 cCraftRecipe::cCraftRecipeList::getCategoryNo() const {
+    return mCategoryNo;
+}
+
+inline u32 cCraftRecipe::cCraftRecipeList::getColorSortNo() const {
+    // unproven
+    return mColorSortNo;
+}
+
+inline u32 cCraftRecipe::cCraftRecipeList::getElementNum() const {
+    // unproven
+    return mElementNum;
+}
+
+inline u32 cCraftRecipe::cCraftRecipeList::getEquipPoint() const {
+    // unproven
+    return mEquipPoint;
+}
+
+inline u32 cCraftRecipe::cCraftRecipeList::getGoldKey() const {
+    return mSubKey.mGold;
+}
+
+inline u32 cCraftRecipe::cCraftRecipeList::getQuality() const {
+    // unproven
+    return mSubKey.mQuality;
+}
+
+inline u32 cCraftRecipe::cCraftRecipeList::getSortNo() const {
+    return mSortNo;
+}
+
+inline MT_CTSTR cCraftRecipe::cCraftRecipeList::getUID() const {
+    // unproven
+    return mUID;
 }
 
 inline void* cCraftRecipe::cCraftRecipeList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCraftRecipe::cCraftRecipeList::DTI)->memAlloc(sz, align, ::cCraftRecipe::cCraftRecipeList::DTI.::MtDTI::getID());
+}
+
+inline void cCraftRecipe::cCraftRecipeList::setBagType(u32 type) {
+    mBagType = type;
+}
+
+inline void cCraftRecipe::cCraftRecipeList::setCategoryNo(u32 categoryNo) {
+    mCategoryNo = categoryNo;
+}
+
+inline void cCraftRecipe::cCraftRecipeList::setColorSortNo(u8 no) {
+    mColorSortNo = no;
+}
+
+inline void cCraftRecipe::cCraftRecipeList::setElementNum(u32 num) {
+    mElementNum = num;
+}
+
+inline void cCraftRecipe::cCraftRecipeList::setEquipPoint(u32 point) {
+    mEquipPoint = point;
+}
+
+inline void cCraftRecipe::cCraftRecipeList::setQuality(u32 quality) {
+    mSubKey.mQuality = quality;
+}
+
+inline void cCraftRecipe::cCraftRecipeList::setRecipeId(u32 recipeId) {
+    mRecipeId = recipeId;
+}
+
+inline void cCraftRecipe::cCraftRecipeList::setSortNo(u32 sortNo) {
+    mSortNo = sortNo;
+}
+
+inline void cCraftRecipe::cCraftRecipeList::setUID(MT_CTSTR UID) {
+    mUID = UID;
 }
 
 inline void* cCraftRecipe::operator new(size_t sz, u32 align) {

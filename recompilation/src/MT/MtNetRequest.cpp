@@ -14,6 +14,8 @@
 #define DDON_STUB(name)
 #endif
 
+u32 MtNetRequest::mSequenceValue = 1;
+
 MtNetRequest::~MtNetRequest() {
     if (mpPointer[0] != nullptr) {
         mpPointer[0] = nullptr;
@@ -97,8 +99,6 @@ void MtNetRequest::setFatal(s32 no, s32 cause, s32 native) {
     getFatal(&e);
 }
 
-u32 MtNetRequest::mSequenceValue = 1;
-
 MtNetRequestController::MtNetRequestController() {
     mIsNeedFinalize = false;
     mpReqQueue[7] = nullptr;
@@ -125,6 +125,62 @@ MtNetRequestController::~MtNetRequestController() {
         }
     }
     unlock();
+}
+
+void MtNetRequestController::end(MtNetRequest* req) {
+    if (mIsThreadSafe) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            ::abort();
+        }
+        s32 t0 = mLockCount;
+        mLockCount = t0 + 1;
+        if (req != nullptr) {
+            req->mStatus = 3;
+            if (mpListener != nullptr) {
+                mpListener->endRequest(req);
+            }
+            if (req->mIsMove) {
+                if (req->mIsFinalize) {
+                    mIsNeedFinalize = false;
+                } else {
+                    mIsNeedFinalize = true;
+                }
+            }
+            if (mIsThreadSafe) {
+                mLockCount = mLockCount - 1;
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    ::abort();
+                }
+            }
+        } else {
+            if (mIsThreadSafe) {
+                mLockCount = t0;
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    ::abort();
+                }
+            }
+        }
+    } else {
+        if (req != nullptr) {
+            req->mStatus = 3;
+            if (mpListener != nullptr) {
+                mpListener->endRequest(req);
+            }
+            if (req->mIsMove) {
+                if (req->mIsFinalize) {
+                    mIsNeedFinalize = false;
+                } else {
+                    mIsNeedFinalize = true;
+                }
+            }
+        }
+        if (mIsThreadSafe) {
+            mLockCount = mLockCount - 1;
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                ::abort();
+            }
+        }
+    }
 }
 
 void MtNetRequestController::createProperty(MtPropertyList& s) {
@@ -247,6 +303,40 @@ void MtNetRequestController::add(u32* req_seq, s32 req_id, u32 attribute, s32 ar
     unlock();
 }
 
+bool MtNetRequestController::isExist() {
+    if (mIsThreadSafe) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            ::abort();
+        }
+        mLockCount = mLockCount + 1;
+    }
+    s32 i = 0;
+    s32 v1_0;
+    bool b1_3;
+    for (;;) {
+        if (mpReqQueue[i] != nullptr) {
+            v1_0 = i;
+            b1_3 = true;
+            break;
+        } else {
+            if ((i + 1) <= 7) {
+                i = i + 1;
+            } else {
+                v1_0 = i + 1;
+                b1_3 = false;
+                break;
+            }
+        }
+    }
+    if (mIsThreadSafe) {
+        mLockCount = mLockCount - 1;
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            ::abort();
+        }
+    }
+    return b1_3;
+}
+
 bool MtNetRequestController::isMove(s32 req_id) {
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -282,96 +372,6 @@ bool MtNetRequestController::isMove(s32 req_id) {
         }
     }
     return b2_3;
-}
-
-void MtNetRequestController::end(MtNetRequest* req) {
-    if (mIsThreadSafe) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            ::abort();
-        }
-        s32 t0 = mLockCount;
-        mLockCount = t0 + 1;
-        if (req != nullptr) {
-            req->mStatus = 3;
-            if (mpListener != nullptr) {
-                mpListener->endRequest(req);
-            }
-            if (req->mIsMove) {
-                if (req->mIsFinalize) {
-                    mIsNeedFinalize = false;
-                } else {
-                    mIsNeedFinalize = true;
-                }
-            }
-            if (mIsThreadSafe) {
-                mLockCount = mLockCount - 1;
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    ::abort();
-                }
-            }
-        } else {
-            if (mIsThreadSafe) {
-                mLockCount = t0;
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    ::abort();
-                }
-            }
-        }
-    } else {
-        if (req != nullptr) {
-            req->mStatus = 3;
-            if (mpListener != nullptr) {
-                mpListener->endRequest(req);
-            }
-            if (req->mIsMove) {
-                if (req->mIsFinalize) {
-                    mIsNeedFinalize = false;
-                } else {
-                    mIsNeedFinalize = true;
-                }
-            }
-        }
-        if (mIsThreadSafe) {
-            mLockCount = mLockCount - 1;
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                ::abort();
-            }
-        }
-    }
-}
-
-bool MtNetRequestController::isExist() {
-    if (mIsThreadSafe) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            ::abort();
-        }
-        mLockCount = mLockCount + 1;
-    }
-    s32 i = 0;
-    s32 v1_0;
-    bool b1_3;
-    for (;;) {
-        if (mpReqQueue[i] != nullptr) {
-            v1_0 = i;
-            b1_3 = true;
-            break;
-        } else {
-            if ((i + 1) <= 7) {
-                i = i + 1;
-            } else {
-                v1_0 = i + 1;
-                b1_3 = false;
-                break;
-            }
-        }
-    }
-    if (mIsThreadSafe) {
-        mLockCount = mLockCount - 1;
-        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-            ::abort();
-        }
-    }
-    return b1_3;
 }
 
 void MtNetRequestController::abort(u32 req_seq) {

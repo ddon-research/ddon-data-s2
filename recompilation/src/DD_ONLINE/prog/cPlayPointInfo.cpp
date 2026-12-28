@@ -18,12 +18,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPlayPointInfo::getDTI() const {
-    return cPlayPointInfo::DTI;
+inline cPlayPointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPlayPointInfo::MyDTI cPlayPointInfo::DTI("cPlayPointInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline cPlayPointInfo::cPlayPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPlayPointInfo::cPlayPoint::MyDTI cPlayPointInfo::cPlayPoint::DTI("cPlayPointInfo::cPlayPoint", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* cPlayPointInfo::MyDTI::newInstance() const {
+    return new (16u) cPlayPointInfo;
 }
 
 void* cPlayPointInfo::operator new(size_t sz, u32 align) {
     return cPlayPointInfo::getAllocator()->memAlloc(sz, align, cPlayPointInfo::DTI.getID());
+}
+
+MtObject* cPlayPointInfo::cPlayPoint::MyDTI::newInstance() const {
+    return new (16u) cPlayPointInfo::cPlayPoint;
 }
 
 cPlayPointInfo::cPlayPointInfo() : mPlayPointLimit(0), mPlayPointJobLevel(0) {
@@ -111,24 +123,12 @@ void cPlayPointInfo::updaptePlayPointValue(u8 jobId, u32 playpoint) {
     }
 }
 
-inline cPlayPointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPlayPointInfo::MyDTI cPlayPointInfo::DTI("cPlayPointInfo", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cPlayPointInfo::MyDTI::newInstance() const {
-    return new (16u) cPlayPointInfo;
+const MtDTI& cPlayPointInfo::getDTI() const {
+    return cPlayPointInfo::DTI;
 }
 
 const MtDTI& cPlayPointInfo::cPlayPoint::getDTI() const {
     return cPlayPointInfo::cPlayPoint::DTI;
-}
-
-inline cPlayPointInfo::cPlayPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPlayPointInfo::cPlayPoint::MyDTI cPlayPointInfo::cPlayPoint::DTI("cPlayPointInfo::cPlayPoint", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cPlayPointInfo::cPlayPoint::MyDTI::newInstance() const {
-    return new (16u) cPlayPointInfo::cPlayPoint;
 }
 
 template MtTypedArray<cPlayPointInfo::cPlayPoint>::~MtTypedArray();

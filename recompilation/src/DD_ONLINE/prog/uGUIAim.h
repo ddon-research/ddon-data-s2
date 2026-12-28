@@ -185,8 +185,130 @@ inline void* uGUIAim::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpJob02.h"
+#include "cpJob06.h"
+#include "cpJob08.h"
+#include "cpLockOnTargetManager.h"
+#include "sPlayerManager.h"
+#include "uPlayer.h"
+
+template <typename T>
+void uGUIAim::setCurrentFrame(T* pObj, f32 frame, bool fix) {
+    if (pObj != nullptr) { pObj->setCurrentFrame(frame, fix); }
+}
+
+inline uGUIAim::MODE uGUIAim::CheckMode(uPlayer* player) {
+    MODE mode = MODE_NONE;
+    if (player != nullptr) {
+        switch (player->getJob()) {
+        case nHuman::JOB_ID_02: {
+            cpJob02* const job = player->mpJob02;
+            if (job != nullptr && job->isLockOnMode()) {
+                mode = MODE_JOB02;
+            }
+            break;
+        }
+        case nHuman::JOB_ID_03:
+            if (player->isDispAimSight()) {
+                mode = MODE_JOB03;
+            }
+            break;
+        case nHuman::JOB_ID_08:
+            if (player->isDispAimSight()) {
+                mode = MODE_JOB08;
+            }
+            break;
+        case nHuman::JOB_ID_10:
+            if (player->isDispAimSight()) {
+                mode = MODE_JOB10;
+            }
+            break;
+        case nHuman::JOB_ID_06: {
+            cpJob06* const job = player->mpJob06;
+            if (job != nullptr && job->isExistIceBarrett() && job->isCanDispTargetMark()) {
+                mode = MODE_JOB06_CS13_MANUAL;
+                break;
+            }
+        }
+        default: {
+            cpLockOnTargetManager* const lock_on_target_manager = player->getLockOnTargetMgrPtr();
+            if (lock_on_target_manager != nullptr && lock_on_target_manager->isInit()) {
+                mode = MODE_LOCK_ON_MARKER;
+            }
+            break;
+        }
+        }
+    }
+    return mode;
+}
+
+inline u32 uGUIAim::cTargetMarker::GetSequenceId(uGUIAim::cTargetMarker::STATE state, nGUIAim::TARGET_MARKER_TYPE targetMarkerType, uPlayer* player) {
+    // workaround
+    extern const u32 elf_SeekerMarkerSeqIds_1f3f0d4[3] __asm__("_ZL18SeekerMarkerSeqIds");
+    // workaround
+    extern const u32 elf_ElementArcherMarkerSeqIds_1bf6060[3][3] __asm__("_ZL25ElementArcherMarkerSeqIds");
+    // workaround
+    extern const u32 elf_MagicMarkerSeqIds_1bf6084[3] __asm__("_ZL17MagicMarkerSeqIds");
+    u32 seq_id = 0;
+    if (static_cast<u32>(state) < STATE_NUM && player != nullptr) {
+        switch (targetMarkerType) {
+        case nGUIAim::TARGET_MARKER_TYPE_WIRE:
+            seq_id = elf_SeekerMarkerSeqIds_1f3f0d4[state];
+            break;
+        case nGUIAim::TARGET_MARKER_TYPE_MAGIC_BOW: {
+            cpJob08* const job = player->mpJob08;
+            if (job != nullptr) {
+                const u32 range = job->getLockOnRange();
+                if (range < LOCK_ON_RANGE_NUM) {
+                    seq_id = elf_ElementArcherMarkerSeqIds_1bf6060[range][state];
+                }
+            }
+            break;
+        }
+        default:
+            seq_id = elf_MagicMarkerSeqIds_1bf6084[state];
+            break;
+        }
+    }
+    return seq_id;
+}
+
+inline bool uGUIAim::cTargetMarker::applyTargetPos() {
+    bool is_visible = false;
+    cGUIInstAnimation* const current = mpINST_current;
+    if (current != nullptr) {
+        MtVector4 screen_pos = nGUI::getScreenPos(mTargetPos, sCamera::VIEWPORT_0, nullptr);
+        if (screen_pos.z >= 0.0f) {
+            screen_pos.z = 0.0f;
+            current->setPosition(screen_pos);
+            is_visible = true;
+        }
+        current->setVisible(is_visible);
+    }
+    return is_visible;
+}
 
 inline uGUIAim::cTargetMarker::cTargetMarker() : mpINST_maker(nullptr), mpINST_seaker_maker(nullptr), mpINST_earcher_maker(nullptr), mpINST_current(nullptr), mState(static_cast<uGUIAim::cTargetMarker::STATE>(3)), mTargetMarkerType(static_cast<nGUIAim::TARGET_MARKER_TYPE>(0)), mLockOnTargetType(static_cast<nDDOModel::LOCKON_TARGET_TYPE>(0)) {
+}
+
+inline void uGUIAim::cTargetMarker::end() {
+    cGUIInstAnimation* const current = mpINST_current;
+    if (current != nullptr) {
+        const u32 seq_id = GetSequenceId(STATE_FADE_OUT, mTargetMarkerType, sPlayerManager::getInstance()->getMyPlayer());
+        if (seq_id != 0) {
+            current->setSequenceId(seq_id);
+            mState = STATE_FADE_OUT;
+        } else {
+            current->setVisible(false);
+            current->setExecute(false);
+            mpINST_current = nullptr;
+            mState = STATE_INVALID;
+        }
+    }
+}
+
+inline bool uGUIAim::cTargetMarker::isUsed() const {
+    return mpINST_current != nullptr && mState != STATE_INVALID;
 }
 
 inline MtAllocator* uGUIAim::getAllocator() {

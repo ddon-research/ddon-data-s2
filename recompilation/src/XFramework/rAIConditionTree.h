@@ -868,7 +868,57 @@ inline u32 rAIConditionTreeNode::getChildNum() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline const cAIDEnum& cAIDEnum::operator=(const cAIDEnum& id) {
+    // unproven
+    mElementName = id.mElementName;
+    mId = id.mId;
+    return *this;
+}
+
+inline MtAllocator* rAIConditionTree::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline rAIConditionTree::ConstEnumNode::ConstEnumNode() : mIsBitNo(false) {
+}
+
+inline MtAllocator* rAIConditionTree::ConstEnumNode::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAIConditionTree::ConstEnumNode::DTI);
+}
+
+inline rAIConditionTree::ConstF64Node::ConstF64Node() {
+    mValue = 0.0;
+}
+
+inline MtAllocator* rAIConditionTree::ConstF64Node::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAIConditionTree::ConstF64Node::DTI);
+}
+
+inline rAIConditionTree::ConstS32Node::ConstS32Node() : mValue(0), mIsBitNo(false) {
+}
+
+inline MtAllocator* rAIConditionTree::ConstS32Node::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAIConditionTree::ConstS32Node::DTI);
+}
+
+inline rAIConditionTree::ConstS64Node::ConstS64Node() : mValue(0), mIsBitNo(false) {
+}
+
+inline MtAllocator* rAIConditionTree::ConstS64Node::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAIConditionTree::ConstS64Node::DTI);
+}
+
+inline rAIConditionTree::ConstStringNode::ConstStringNode() {
+    // unproven
+}
+
+inline MtAllocator* rAIConditionTree::ConstStringNode::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAIConditionTree::ConstStringNode::DTI);
 }
 
 inline u32 rAIConditionTree::OperationNode::getOperator() {
@@ -885,6 +935,10 @@ inline const rAIConditionTree::VariableNode::VariableInfo& rAIConditionTree::Var
     mOwnerName = v.mOwnerName;
     mIsSingletonOwner = v.mIsSingletonOwner;
     return *this;
+}
+
+inline MtAllocator* rAIConditionTreeNode::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline void* cAIDEnum::operator new(size_t sz, u32 align) {

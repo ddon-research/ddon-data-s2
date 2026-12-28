@@ -16,8 +16,16 @@
 extern template __attribute__((noinline)) void rTbl2<cJumpParam>::allocData(unsigned int);
 #endif
 
-const MtDTI& cJumpParam::getDTI() const {
-    return cJumpParam::DTI;
+inline cJumpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cJumpParam::MyDTI cJumpParam::DTI("cJumpParam", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rJumpParamTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rJumpParamTbl::MyDTI rJumpParamTbl::DTI("rJumpParamTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cJumpParam::MyDTI::newInstance() const {
+    return new (16u) cJumpParam;
 }
 
 cJumpParam::cJumpParam() {
@@ -39,18 +47,6 @@ void cJumpParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsAwakening", &mIsAwakening, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mAwakeJumpAdd", &mAwakeJumpAdd, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 256u, 0u);
-}
-
-inline cJumpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cJumpParam::MyDTI cJumpParam::DTI("cJumpParam", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cJumpParam::MyDTI::newInstance() const {
-    return new (16u) cJumpParam;
-}
-
-const MtDTI& rJumpParamTbl::getDTI() const {
-    return rJumpParamTbl::DTI;
 }
 
 bool rJumpParamTbl::loadData(MtDataReader& in, cJumpParam* pData) {
@@ -97,20 +93,24 @@ bool rJumpParamTbl::loadData(MtDataReader& in, cJumpParam* pData) {
     }
 }
 
+MtObject* rJumpParamTbl::MyDTI::newInstance() const {
+    return new (16u) rJumpParamTbl;
+}
+
+const MtDTI& cJumpParam::getDTI() const {
+    return cJumpParam::DTI;
+}
+
+const MtDTI& rJumpParamTbl::getDTI() const {
+    return rJumpParamTbl::DTI;
+}
+
 MT_CTSTR rJumpParamTbl::getExt() const {
     return "jmp";
 }
 
 u32 rJumpParamTbl::getDataVersion() const {
     return 3;
-}
-
-inline rJumpParamTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rJumpParamTbl::MyDTI rJumpParamTbl::DTI("rJumpParamTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rJumpParamTbl::MyDTI::newInstance() const {
-    return new (16u) rJumpParamTbl;
 }
 
 template cJumpParam* rTbl2<cJumpParam>::getData(unsigned int);

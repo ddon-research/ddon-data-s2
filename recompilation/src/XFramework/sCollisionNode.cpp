@@ -29,8 +29,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCollision::Node::getDTI() const {
-    return sCollision::Node::DTI;
+inline sCollision::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCollision::Node::MyDTI sCollision::Node::DTI("sCollision::Node", &::nCollision::cCollisionNodeObject::DTI, 224ul, 0u, 0u);
+
+MtObject* sCollision::Node::MyDTI::newInstance() const {
+    return new (16u) sCollision::Node(nullptr, 0u, 0u, nullptr);
 }
 
 void* sCollision::Node::operator new(size_t sz, u32 align) {
@@ -43,6 +47,9 @@ sCollision::Node::Node(MtGeomConvex* pGeometry, u32 GeometryAttribute, u32 Geome
     }
     mGroup = static_cast<u32>(reinterpret_cast<uintptr>(this));
     mpCallbackFromRequest = nullptr;
+}
+
+sCollision::Node::~Node() {
 }
 
 void sCollision::Node::createProperty(MtPropertyList& s) {
@@ -68,6 +75,11 @@ void sCollision::Node::copy(const nCollision::cObjectBase& src) {
     }
 }
 
+void sCollision::Node::registOwner(MtObject* pOwner, sCollision::OBJ_FUNC pCallbackFunc) {
+    mpOwner = pOwner;
+    mpCallbackFromRequest = pCallbackFunc;
+}
+
 void sCollision::Node::startCallback(sCollision::CALLBACK_MODE mode, sCollision::Node* pActiveNode, u32 param, MtContact* pContact, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
     if (mpOwner == nullptr) {
         return;
@@ -78,19 +90,7 @@ void sCollision::Node::startCallback(sCollision::CALLBACK_MODE mode, sCollision:
     (mpOwner->*mpCallbackFromRequest)(mode, this, pActiveNode, pContact, param, pTriInfo, HitGeomThisID, HitGeomID, Hited);
 }
 
-sCollision::Node::~Node() {
-}
-
-void sCollision::Node::registOwner(MtObject* pOwner, sCollision::OBJ_FUNC pCallbackFunc) {
-    mpOwner = pOwner;
-    mpCallbackFromRequest = pCallbackFunc;
-}
-
-inline sCollision::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCollision::Node::MyDTI sCollision::Node::DTI("sCollision::Node", &::nCollision::cCollisionNodeObject::DTI, 224ul, 0u, 0u);
-
-MtObject* sCollision::Node::MyDTI::newInstance() const {
-    return new (16u) sCollision::Node(nullptr, 0u, 0u, nullptr);
+const MtDTI& sCollision::Node::getDTI() const {
+    return sCollision::Node::DTI;
 }
 

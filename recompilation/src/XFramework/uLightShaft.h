@@ -138,6 +138,11 @@ inline void* uLightShaft::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtMemoryAllocator.h"
 #include "rTexture.h"
 
+inline MtAllocator* uLightShaft::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uLightShaft::DTI);
+}
+
 inline void uLightShaft::setTexture(rTexture* t) {
     if (mpCookieTexture != nullptr) {
         mpCookieTexture->release();

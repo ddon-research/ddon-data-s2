@@ -12,8 +12,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cNamedParam::getDTI() const {
-    return cNamedParam::DTI;
+inline cNamedParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cNamedParam::MyDTI cNamedParam::DTI("cNamedParam", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rNamedParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNamedParam::MyDTI rNamedParam::DTI("rNamedParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cNamedParam::MyDTI::newInstance() const {
+    return new (16u) cNamedParam;
 }
 
 void* cNamedParam::operator new(size_t sz, u32 align) {
@@ -47,6 +55,54 @@ cNamedParam::cNamedParam() {
     this->mAilmentDamage = 100;
 }
 
+static auto ddon_emit_0x01a9db20 __attribute__((used)) = &cNamedParam::setID;
+
+static auto ddon_emit_0x01a9db30 __attribute__((used)) = &cNamedParam::setType;
+
+static auto ddon_emit_0x01a9db40 __attribute__((used)) = &cNamedParam::setHpRate;
+
+static auto ddon_emit_0x01a9db50 __attribute__((used)) = &cNamedParam::setExperience;
+
+static auto ddon_emit_0x01a9db60 __attribute__((used)) = &cNamedParam::setAttackBasePhys;
+
+static auto ddon_emit_0x01a9db70 __attribute__((used)) = &cNamedParam::setAttackWepPhys;
+
+static auto ddon_emit_0x01a9db80 __attribute__((used)) = &cNamedParam::setDefenceBasePhys;
+
+static auto ddon_emit_0x01a9db90 __attribute__((used)) = &cNamedParam::setDefenceWepPhys;
+
+static auto ddon_emit_0x01a9dba0 __attribute__((used)) = &cNamedParam::setAttackBaseMagic;
+
+static auto ddon_emit_0x01a9dbb0 __attribute__((used)) = &cNamedParam::setAttackWepMagic;
+
+static auto ddon_emit_0x01a9dbc0 __attribute__((used)) = &cNamedParam::setDefenceBaseMagic;
+
+static auto ddon_emit_0x01a9dbd0 __attribute__((used)) = &cNamedParam::setDefenceWepMagic;
+
+static auto ddon_emit_0x01a9dbe0 __attribute__((used)) = &cNamedParam::setPower;
+
+static auto ddon_emit_0x01a9dbf0 __attribute__((used)) = &cNamedParam::setGuardDefenceBase;
+
+static auto ddon_emit_0x01a9dc00 __attribute__((used)) = &cNamedParam::setGuardDefenceWep;
+
+static auto ddon_emit_0x01a9dc10 __attribute__((used)) = &cNamedParam::setShrinkEnduranceMain;
+
+static auto ddon_emit_0x01a9dc20 __attribute__((used)) = &cNamedParam::setBlowEnduranceMain;
+
+static auto ddon_emit_0x01a9dc30 __attribute__((used)) = &cNamedParam::setDownEnduranceMain;
+
+static auto ddon_emit_0x01a9dc40 __attribute__((used)) = &cNamedParam::setHpSub;
+
+static auto ddon_emit_0x01a9dc50 __attribute__((used)) = &cNamedParam::setShrinkEnduranceSub;
+
+static auto ddon_emit_0x01a9dc60 __attribute__((used)) = &cNamedParam::setBlowEnduranceSub;
+
+static auto ddon_emit_0x01a9dc70 __attribute__((used)) = &cNamedParam::setShakeEnduranceMain;
+
+static auto ddon_emit_0x01a9dc80 __attribute__((used)) = &cNamedParam::setOcdEndurance;
+
+static auto ddon_emit_0x01a9dc90 __attribute__((used)) = &cNamedParam::setAilmentDamage;
+
 void cNamedParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mID", reinterpret_cast<MT_MFUNC>(&::cNamedParam::getID), reinterpret_cast<MT_MFUNC>(&::cNamedParam::setID), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mType", reinterpret_cast<MT_MFUNC>(&::cNamedParam::getType), reinterpret_cast<MT_MFUNC>(&::cNamedParam::setType), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -76,111 +132,51 @@ void cNamedParam::createProperty(MtPropertyList& s) {
 
 static auto ddon_emit_0x01a9dca0 __attribute__((used)) = &cNamedParam::getID;
 
-static auto ddon_emit_0x01a9db20 __attribute__((used)) = &cNamedParam::setID;
-
 static auto ddon_emit_0x01a9dcb0 __attribute__((used)) = &cNamedParam::getType;
-
-static auto ddon_emit_0x01a9db30 __attribute__((used)) = &cNamedParam::setType;
 
 static auto ddon_emit_0x01a9dcc0 __attribute__((used)) = &cNamedParam::getHpRate;
 
-static auto ddon_emit_0x01a9db40 __attribute__((used)) = &cNamedParam::setHpRate;
-
 static auto ddon_emit_0x01a9dcd0 __attribute__((used)) = &cNamedParam::getExperience;
-
-static auto ddon_emit_0x01a9db50 __attribute__((used)) = &cNamedParam::setExperience;
 
 static auto ddon_emit_0x01a9dce0 __attribute__((used)) = &cNamedParam::getAttackBasePhys;
 
-static auto ddon_emit_0x01a9db60 __attribute__((used)) = &cNamedParam::setAttackBasePhys;
-
 static auto ddon_emit_0x01a9dcf0 __attribute__((used)) = &cNamedParam::getAttackWepPhys;
-
-static auto ddon_emit_0x01a9db70 __attribute__((used)) = &cNamedParam::setAttackWepPhys;
 
 static auto ddon_emit_0x01a9dd00 __attribute__((used)) = &cNamedParam::getDefenceBasePhys;
 
-static auto ddon_emit_0x01a9db80 __attribute__((used)) = &cNamedParam::setDefenceBasePhys;
-
 static auto ddon_emit_0x01a9dd10 __attribute__((used)) = &cNamedParam::getDefenceWepPhys;
-
-static auto ddon_emit_0x01a9db90 __attribute__((used)) = &cNamedParam::setDefenceWepPhys;
 
 static auto ddon_emit_0x01a9dd20 __attribute__((used)) = &cNamedParam::getAttackBaseMagic;
 
-static auto ddon_emit_0x01a9dba0 __attribute__((used)) = &cNamedParam::setAttackBaseMagic;
-
 static auto ddon_emit_0x01a9dd30 __attribute__((used)) = &cNamedParam::getAttackWepMagic;
-
-static auto ddon_emit_0x01a9dbb0 __attribute__((used)) = &cNamedParam::setAttackWepMagic;
 
 static auto ddon_emit_0x01a9dd40 __attribute__((used)) = &cNamedParam::getDefenceBaseMagic;
 
-static auto ddon_emit_0x01a9dbc0 __attribute__((used)) = &cNamedParam::setDefenceBaseMagic;
-
 static auto ddon_emit_0x01a9dd50 __attribute__((used)) = &cNamedParam::getDefenceWepMagic;
-
-static auto ddon_emit_0x01a9dbd0 __attribute__((used)) = &cNamedParam::setDefenceWepMagic;
 
 static auto ddon_emit_0x01a9dd60 __attribute__((used)) = &cNamedParam::getPower;
 
-static auto ddon_emit_0x01a9dbe0 __attribute__((used)) = &cNamedParam::setPower;
-
 static auto ddon_emit_0x01a9dd70 __attribute__((used)) = &cNamedParam::getGuardDefenceBase;
-
-static auto ddon_emit_0x01a9dbf0 __attribute__((used)) = &cNamedParam::setGuardDefenceBase;
 
 static auto ddon_emit_0x01a9dd80 __attribute__((used)) = &cNamedParam::getGuardDefenceWep;
 
-static auto ddon_emit_0x01a9dc00 __attribute__((used)) = &cNamedParam::setGuardDefenceWep;
-
 static auto ddon_emit_0x01a9dd90 __attribute__((used)) = &cNamedParam::getShrinkEnduranceMain;
-
-static auto ddon_emit_0x01a9dc10 __attribute__((used)) = &cNamedParam::setShrinkEnduranceMain;
 
 static auto ddon_emit_0x01a9dda0 __attribute__((used)) = &cNamedParam::getBlowEnduranceMain;
 
-static auto ddon_emit_0x01a9dc20 __attribute__((used)) = &cNamedParam::setBlowEnduranceMain;
-
 static auto ddon_emit_0x01a9ddb0 __attribute__((used)) = &cNamedParam::getDownEnduranceMain;
-
-static auto ddon_emit_0x01a9dc30 __attribute__((used)) = &cNamedParam::setDownEnduranceMain;
 
 static auto ddon_emit_0x01a9ddc0 __attribute__((used)) = &cNamedParam::getShakeEnduranceMain;
 
-static auto ddon_emit_0x01a9dc70 __attribute__((used)) = &cNamedParam::setShakeEnduranceMain;
-
 static auto ddon_emit_0x01a9ddd0 __attribute__((used)) = &cNamedParam::getHpSub;
-
-static auto ddon_emit_0x01a9dc40 __attribute__((used)) = &cNamedParam::setHpSub;
 
 static auto ddon_emit_0x01a9dde0 __attribute__((used)) = &cNamedParam::getShrinkEnduranceSub;
 
-static auto ddon_emit_0x01a9dc50 __attribute__((used)) = &cNamedParam::setShrinkEnduranceSub;
-
 static auto ddon_emit_0x01a9ddf0 __attribute__((used)) = &cNamedParam::getBlowEnduranceSub;
-
-static auto ddon_emit_0x01a9dc60 __attribute__((used)) = &cNamedParam::setBlowEnduranceSub;
 
 static auto ddon_emit_0x01a9de00 __attribute__((used)) = &cNamedParam::getOcdEndurance;
 
-static auto ddon_emit_0x01a9dc80 __attribute__((used)) = &cNamedParam::setOcdEndurance;
-
 static auto ddon_emit_0x01a9de10 __attribute__((used)) = &cNamedParam::getAilmentDamage;
-
-static auto ddon_emit_0x01a9dc90 __attribute__((used)) = &cNamedParam::setAilmentDamage;
-
-inline cNamedParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cNamedParam::MyDTI cNamedParam::DTI("cNamedParam", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* cNamedParam::MyDTI::newInstance() const {
-    return new (16u) cNamedParam;
-}
-
-const MtDTI& rNamedParam::getDTI() const {
-    return rNamedParam::DTI;
-}
 
 bool rNamedParam::loadData(MtDataReader& in, cNamedParam* pData) {
     if (pData != nullptr) {
@@ -217,20 +213,24 @@ bool rNamedParam::loadData(MtDataReader& in, cNamedParam* pData) {
     }
 }
 
+MtObject* rNamedParam::MyDTI::newInstance() const {
+    return new (16u) rNamedParam;
+}
+
+const MtDTI& cNamedParam::getDTI() const {
+    return cNamedParam::DTI;
+}
+
+const MtDTI& rNamedParam::getDTI() const {
+    return rNamedParam::DTI;
+}
+
 MT_CTSTR rNamedParam::getExt() const {
     return "ndp";
 }
 
 u32 rNamedParam::getDataVersion() const {
     return 5;
-}
-
-inline rNamedParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNamedParam::MyDTI rNamedParam::DTI("rNamedParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rNamedParam::MyDTI::newInstance() const {
-    return new (16u) rNamedParam;
 }
 
 template cNamedParam* rTbl2<cNamedParam>::getData(unsigned int);

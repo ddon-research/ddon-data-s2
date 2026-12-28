@@ -172,6 +172,10 @@ inline void cpComponent::addChild(cpComponent* pNewComp) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void cpComponent::setActive(bool active) {
+    mActive = active;
+}
+
 __attribute__((used)) inline void cpComponent::setName(const MtString& name) {
     mName = name;
 }

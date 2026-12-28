@@ -41,8 +41,143 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uArmor::getDTI() const {
-    return uArmor::DTI;
+inline uArmor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uArmor::MyDTI uArmor::DTI("uArmor", &::uDDOModel::DTI, 9424ul, 0u, 0u);
+
+MtObject* uArmor::MyDTI::newInstance() const {
+    return new (16u) uArmor;
+}
+
+uArmor* uArmor::createArmorModel(cWeaponResTable* pWepResData, uModel* pParent, u8 partsPatern, s8 colorPatern) {
+    if (pParent != nullptr && pParent->getMoveLine() == NOT_CHAINED) {
+        return nullptr;
+    }
+    if (pWepResData == nullptr) {
+        return nullptr;
+    }
+    uArmor* pArmor = nullptr;
+    ARC_TAGID ArcTagId = rArchiveListArray::convTagId(pWepResData->getArcTag());
+    if (sArchiveManager::getInstance()->getTagLoadState(ArcTagId) != 0) {
+        return nullptr;
+    }
+    rModel* pModelRes = static_cast<rModel*>(sArchiveManager::getInstance()->createRes(pWepResData->getModelResId(), 1u, false));
+    rDeformWeightMap* pDwmRes = static_cast<rDeformWeightMap*>(sArchiveManager::getInstance()->createRes(pWepResData->mpDeformWeightMapRes.getResId(), 1u, false));
+    if (pModelRes == nullptr) {
+        return nullptr;
+    }
+    pArmor = createArmorModel(pParent, pModelRes, pDwmRes);
+    if (pArmor != nullptr) {
+        pArmor->setArchiveInfo(pWepResData);
+        pArmor->mPartsPatern = partsPatern;
+        pArmor->mColorPatern = colorPatern;
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
+        bool result = sArchiveManager::getInstance()->isEnableArcRes(ArcTagId, SearchId);
+        if (result) {
+            rDDOModelMontage* pMontage = static_cast<rDDOModelMontage*>(sArchiveManager::getInstance()->createRes(ArcTagId, SearchId, 1u, false));
+            if (pMontage != nullptr) {
+                pArmor->mpMontage = pMontage;
+                pMontage->addRef();
+                pArmor->mHideInfo = pMontage->getHideInfo(partsPatern);
+                pArmor->mModelType = pMontage->getModelType();
+                if (pMontage->isModelTypeNP(partsPatern)) {
+                    pArmor->mMontageType = 1u;
+                }
+                pArmor->mOtherInfo = 0;
+                if (!pMontage->isPlayExpression(partsPatern)) {
+                    pArmor->mOtherInfo |= 1 << OTHER_INFO_NOT_PLAY_EXPRESSION;
+                }
+                if (pMontage->isBodyShakeBust(partsPatern)) {
+                    pArmor->mOtherInfo |= 1 << OTHER_INFO_SHAKE_BUST;
+                }
+                pMontage->release();
+            }
+        }
+    }
+    pModelRes->release();
+    if (pDwmRes != nullptr) {
+        pDwmRes->release();
+    }
+    return pArmor;
+}
+
+uArmor* uArmor::createArmorModel(uModel* pParent, rModel* pModelRes, rDeformWeightMap* pDwm) {
+    if (pParent == nullptr) {
+        return nullptr;
+    }
+    if (pParent->getMoveLine() == NOT_CHAINED || pModelRes == nullptr) {
+        return nullptr;
+    }
+    // workaround
+    uArmor* pArmor = static_cast<uArmor*>(sUnitManager::newDDOModel(uArmor::DTI, nullptr).mpUnit);
+    if (pArmor == nullptr) {
+        return nullptr;
+    }
+    pArmor->mpModelRes = pModelRes;
+    pModelRes->addRef();
+    if (pDwm != nullptr) {
+        pArmor->mpDwmRes = pDwm;
+        pDwm->addRef();
+    }
+    pArmor->mpOwner = pParent;
+    sUnit* t0 = sUnit::getInstance();
+    t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(pParent->getMoveLine())), pArmor, sUnitExt::GPT_PLAYER_SUB1);
+    return pArmor;
+}
+
+uArmor* uArmor::createArmorModelHumanEnemy(cWeaponResTable* pWepResData, uModel* pParent) {
+    if (pParent == nullptr || pParent->getMoveLine() == NOT_CHAINED || pWepResData == nullptr) {
+        return nullptr;
+    }
+    uHumanEnemy* pHmEm = static_cast<uHumanEnemy*>(pParent->cast(uHumanEnemy::DTI));
+    if (pHmEm == nullptr) {
+        return nullptr;
+    }
+    rModel* pModelRes = static_cast<rModel*>(sArchiveManager::getInstance()->createRes(pWepResData->getModelResId(), 1u, false));
+    rDeformWeightMap* pDwmRes = static_cast<rDeformWeightMap*>(sArchiveManager::getInstance()->createRes(pWepResData->mpDeformWeightMapRes.getResId(), 1u, false));
+    if (pModelRes == nullptr) {
+        return nullptr;
+    }
+    uArmor* pArmor = createArmorModel(pParent, pModelRes, pDwmRes);
+    if (pArmor != nullptr) {
+        pArmor->setArchiveInfo(pWepResData);
+        pArmor->mUseHumanEnemyMontage = true;
+        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(pWepResData->getArcTag());
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
+        bool result = sArchiveManager::getInstance()->isEnableArcRes(ArcTagId, SearchId);
+        if (result) {
+            rDDOModelMontage* pMontage = static_cast<rDDOModelMontage*>(sArchiveManager::getInstance()->createRes(ArcTagId, SearchId, 1u, false));
+            if (pMontage != nullptr) {
+                uDDOModel* pHm = static_cast<uDDOModel*>(pParent);
+                u32 type = 0;
+                u32 monNum = pMontage->getMontageNum();
+                if (monNum >= 2) {
+                    u32 monRandom = pHm->getContextInterface().getMontageRandom();
+                    type = monRandom % monNum;
+                }
+                pArmor->mPartsPatern = static_cast<u8>(type);
+                pArmor->mColorPatern = -1;
+                pArmor->mpMontage = pMontage;
+                pMontage->addRef();
+                pArmor->mMontageType = 1;
+                pArmor->mHideInfo = pMontage->getHideInfo(type);
+                pArmor->mModelType = static_cast<u8>(pMontage->getModelType());
+                pArmor->mOtherInfo = 0;
+                if (!pMontage->isPlayExpression(type)) {
+                    pArmor->mOtherInfo |= (1 << OTHER_INFO_NOT_PLAY_EXPRESSION);
+                }
+                if (pMontage->isBodyShakeBust(type)) {
+                    pArmor->mOtherInfo |= (1 << OTHER_INFO_SHAKE_BUST);
+                }
+                pMontage->release();
+            }
+        }
+    }
+    pModelRes->release();
+    if (pDwmRes != nullptr) {
+        pDwmRes->release();
+    }
+    return pArmor;
 }
 
 uArmor::~uArmor() {
@@ -88,86 +223,67 @@ void uArmor::setup() {
     }
 }
 
+void uArmor::setParts(u8 partsPatern) {
+    if (mpWepResData != nullptr) {
+        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
+        setParts(ArcTagId, SearchId, partsPatern);
+    }
+}
+
+void uArmor::setColor(s8 colorPatern) {
+    if (mpWepResData != nullptr) {
+        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
+        setColor(ArcTagId, SearchId, colorPatern);
+    }
+}
+
 void uArmor::createProperty(MtPropertyList& s) {
     this->uDDOModel::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpOwner", reinterpret_cast<MtObject* *>(&mpOwner), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpSimSoftBody", reinterpret_cast<MtObject* *>(&mpSimSoftBody), 0u, 0u);
 }
 
+void uArmor::createComponent() {
+    this->uDDOModel::createComponent();
+    cpSoftBody* t0 = new (16u) cpSoftBody;
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->setParent(mComponentMgr.getRootComponent());
+    t0->setOwner(static_cast<MtObject*>(this));
+}
+
 void uArmor::move() {
-    // Approximate from the ELF
     if (mpOwner == nullptr) {
-        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-        if ((t0 & 18439u) == 18434) {
-            callbackChangeVisibleTrueToFalse();
-            return;
+        setDraw(false);
+        return;
+    }
+    setDrawView(mpOwner->getDrawView());
+    uDDOModel::move();
+    switch (mRno0) {
+    case 0:
+        mRno0++;
+        break;
+    case 1:
+        mRno0++;
+        if (mpSoftBody != nullptr) {
+            mpSoftBody->setActive(true);
         }
-    } else {
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpOwner) + 16)) & 0x3FF0000u) | ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFC00FFFFu);
-        this->uDDOModel::move();
-        if (static_cast<unsigned char>(this->cUnit::mRno) == 1) {
-            this->cUnit::mRno = (this->cUnit::mRno & 0xFFFFFF00u) | static_cast<unsigned char>(this->cUnit::mRno + 1u);
-            if (mpSoftBody != nullptr) {
-                mpSoftBody->setActive(true);
-            }
-        } else {
-            if (static_cast<unsigned char>(this->cUnit::mRno) == 0) {
-                this->cUnit::mRno = (this->cUnit::mRno & 0xFFFFFF00u) | static_cast<unsigned char>(this->cUnit::mRno + 1u);
-            }
-        }
-        if (mChangeColor) {
-            u32 MatNum = mMaterialNum;
-            if (MatNum != 0) {
-                for (unsigned int i0_3 = 0;;) {
-                    nDraw::Material* t1 = getMaterial(i0_3);
-                    if (t1 != nullptr) {
-                        if (t1->mID == 5) {
-                            t1->setVectorF(0x5B801801u, &mColor.x);
-                        }
-                    }
-                    if (MatNum != (i0_3 + 1u)) {
-                        i0_3 += 1u;
-                    } else {
-                        break;
-                    }
+        break;
+    }
+    if (mChangeColor) {
+        u32 MatNum = getMaterialNum();
+        for (u32 i = 0; i < MatNum; i++) {
+            nDraw::Material* pMrl = getMaterial(i);
+            if (pMrl != nullptr) {
+                if (pMrl->mID == 5) {
+                    pMrl->setVectorF(0x5B801801u, mColor);
                 }
             }
         }
     }
-}
-
-void uArmor::moveAfter() {
-    this->uDDOModel::moveAfter();
-    if (isEnable()) {
-        callbackUpdateMatrix();
-        if (mpOwner != nullptr) {
-            mTransparency = mpOwner->getTransparency();
-            mDrawMode = mpOwner->mDrawMode;
-            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpOwner) + 16);
-            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((t0 & 18439u) == 18434) ? (t1 | 2048u) : (t1 & 0xFFFFF7FFu);
-            if ((t1 & 18439u) == 18434) {
-                if (((((t0 & 18439u) == 18434) ? (t1 | 2048u) : (t1 & 0xFFFFF7FFu)) & 18439u) != 18434) {
-                    callbackChangeVisibleTrueToFalse();
-                }
-            }
-        }
-    }
-}
-
-void uArmor::draw(cDraw* pDraw) {
-    this->uDDOModel::draw(pDraw);
-}
-
-void uArmor::kill() {
-    setModel(static_cast<rModel*>(nullptr));
-    mpOwner = nullptr;
-    if (mpSimSoftBody != nullptr) {
-        mpSimSoftBody->kill();
-        mpSimSoftBody = nullptr;
-    }
-    this->uDDOModel::kill();
 }
 
 void uArmor::updatePtr() {
@@ -186,14 +302,14 @@ void uArmor::updatePtr() {
     mpSimSoftBody = nullptr;
 }
 
-void uArmor::createComponent() {
-    this->uDDOModel::createComponent();
-    cpSoftBody* t0 = new (16u) cpSoftBody;
-    if (t0 == nullptr) {
-        return;
+void uArmor::kill() {
+    setModel(static_cast<rModel*>(nullptr));
+    mpOwner = nullptr;
+    if (mpSimSoftBody != nullptr) {
+        mpSimSoftBody->kill();
+        mpSimSoftBody = nullptr;
     }
-    t0->setParent(mComponentMgr.getRootComponent());
-    t0->setOwner(static_cast<MtObject*>(this));
+    this->uDDOModel::kill();
 }
 
 void uArmor::callbackUpdateMatrix() {
@@ -247,38 +363,27 @@ void uArmor::callbackUpdateMatrix() {
     updateBoundary();
 }
 
-__attribute__((weak)) uArmor* uArmor::createArmorModel(cWeaponResTable* pWepResData, uModel* pParent, u8 partsPatern, s8 colorPatern) {
-    DDON_STUB("uArmor::createArmorModel")
-    return nullptr;
+void uArmor::moveAfter() {
+    this->uDDOModel::moveAfter();
+    if (isEnable()) {
+        callbackUpdateMatrix();
+        if (mpOwner != nullptr) {
+            mTransparency = mpOwner->getTransparency();
+            mDrawMode = mpOwner->mDrawMode;
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpOwner) + 16);
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((t0 & 18439u) == 18434) ? (t1 | 2048u) : (t1 & 0xFFFFF7FFu);
+            if ((t1 & 18439u) == 18434) {
+                if (((((t0 & 18439u) == 18434) ? (t1 | 2048u) : (t1 & 0xFFFFF7FFu)) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        }
+    }
 }
 
-uArmor* uArmor::createArmorModel(uModel* pParent, rModel* pModelRes, rDeformWeightMap* pDwm) {
-    if (pParent == nullptr) {
-        return nullptr;
-    }
-    if (pParent->getMoveLine() == NOT_CHAINED || pModelRes == nullptr) {
-        return nullptr;
-    }
-    // workaround
-    uArmor* pArmor = static_cast<uArmor*>(sUnitManager::newDDOModel(uArmor::DTI, nullptr).mpUnit);
-    if (pArmor == nullptr) {
-        return nullptr;
-    }
-    pArmor->mpModelRes = pModelRes;
-    pModelRes->addRef();
-    if (pDwm != nullptr) {
-        pArmor->mpDwmRes = pDwm;
-        pDwm->addRef();
-    }
-    pArmor->mpOwner = pParent;
-    sUnit* t0 = sUnit::getInstance();
-    t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(pParent->getMoveLine())), pArmor, sUnitExt::GPT_PLAYER_SUB1);
-    return pArmor;
-}
-
-__attribute__((weak)) uArmor* uArmor::createArmorModelHumanEnemy(cWeaponResTable* pWepResData, uModel* pParent) {
-    DDON_STUB("uArmor::createArmorModelHumanEnemy")
-    return nullptr;
+void uArmor::draw(cDraw* pDraw) {
+    this->uDDOModel::draw(pDraw);
 }
 
 void uArmor::setParts() {
@@ -289,27 +394,7 @@ void uArmor::setParts() {
     }
 }
 
-void uArmor::setParts(u8 partsPatern) {
-    if (mpWepResData != nullptr) {
-        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
-        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
-        setParts(ArcTagId, SearchId, partsPatern);
-    }
-}
-
-void uArmor::setColor(s8 colorPatern) {
-    if (mpWepResData != nullptr) {
-        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
-        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
-        setColor(ArcTagId, SearchId, colorPatern);
-    }
-}
-
-inline uArmor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uArmor::MyDTI uArmor::DTI("uArmor", &::uDDOModel::DTI, 9424ul, 0u, 0u);
-
-MtObject* uArmor::MyDTI::newInstance() const {
-    return new (16u) uArmor;
+const MtDTI& uArmor::getDTI() const {
+    return uArmor::DTI;
 }
 

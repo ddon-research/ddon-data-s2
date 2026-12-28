@@ -13,27 +13,48 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestPhaseEvent::getDTI() const {
-    return cQuestPhaseEvent::DTI;
+inline cQuestPhaseEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestPhaseEvent::MyDTI cQuestPhaseEvent::DTI("cQuestPhaseEvent", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline cQuestPhaseEvent::cParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestPhaseEvent::cParam::MyDTI cQuestPhaseEvent::cParam::DTI("cQuestPhaseEvent::cParam", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cQuestPhaseEvent::MyDTI::newInstance() const {
+    return new (16u) cQuestPhaseEvent;
 }
 
 void* cQuestPhaseEvent::operator new(size_t sz, u32 align) {
     return cQuestPhaseEvent::getAllocator()->memAlloc(sz, align, cQuestPhaseEvent::DTI.getID());
 }
 
-__attribute__((weak)) bool cQuestPhaseEvent::callPhaseEvent(cQuestPhaseState* pState, cQuestPhaseEvent* pEvent, const cQuestPhaseEvent::ParamArray& paramList) {
-    DDON_STUB("cQuestPhaseEvent::callPhaseEvent")
-    return {};
-}
-
-void cQuestPhaseEvent::callPhaseEventCancel(cQuestPhaseState* pState, cQuestPhaseEvent* pEvent, const cQuestPhaseEvent::ParamArray& paramList) {
-    if (pEvent->getEventId() == 5) {
-        cQuestPhaseState::resetReturnPlayerId(pState);
-    } else {
-        if (pEvent->getEventId() == 2) {
-            cQuestPhaseState::resetWarpPlayerId(pState);
-        }
+bool cQuestPhaseEvent::callPhaseEvent(cQuestPhaseState* pState, cQuestPhaseEvent* pEvent, const cQuestPhaseEvent::ParamArray& paramList) {
+    bool isComplete = false;
+    switch (pEvent->getEventId()) {
+    case 1:
+        isComplete = phaseEventSetupDividePlayer(pState, paramList);
+        break;
+    case 2:
+        isComplete = phaseEventDicideDividePlayer(pState, paramList);
+        break;
+    case 3:
+        isComplete = phaseEventEnemyAddGoodOcd(pState, paramList);
+        break;
+    case 4:
+        isComplete = phaseEventEnemyResetGoodOcd(pState, paramList);
+        break;
+    case 5:
+        isComplete = phaseEventReturnPlayer(pState, paramList);
+        break;
+    case 6:
+        isComplete = phaseEventExistDividePlayer(pState, paramList);
+        break;
+    case 7:
+        isComplete = phaseEventDicideDividePlayerEx(pState, paramList);
+        break;
     }
+    return isComplete;
 }
 
 bool cQuestPhaseEvent::phaseEventDicideDividePlayer(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
@@ -64,6 +85,21 @@ bool cQuestPhaseEvent::phaseEventDicideDividePlayer(cQuestPhaseState* pState, co
     }
     cQuestPhaseState::setDivideSuccess(pState, 0u, false);
     return false;
+}
+
+bool cQuestPhaseEvent::phaseEventReturnPlayer(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
+    bool isComplete = true;
+    cQuestPhaseState::resetDivideSetup(pState);
+    u8 listIdx = 0;
+    u32 plList[3] = {0, 0, 0};
+    for (u32 idx = 0; idx < 3; idx++) {
+        if (isValidParam(paramList, 1, idx)) {
+            plList[listIdx] = getParamValue(paramList, 1, idx);
+            listIdx++;
+        }
+    }
+    cQuestPhaseState::setReturnPlayerId(pState, plList[0], plList[1], plList[2]);
+    return isComplete;
 }
 
 bool cQuestPhaseEvent::phaseEventDicideDividePlayerEx(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
@@ -121,9 +157,14 @@ bool cQuestPhaseEvent::phaseEventDicideDividePlayerEx(cQuestPhaseState* pState, 
     return true;
 }
 
-__attribute__((weak)) bool cQuestPhaseEvent::phaseEventReturnPlayer(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
-    DDON_STUB("cQuestPhaseEvent::phaseEventReturnPlayer")
-    return {};
+void cQuestPhaseEvent::callPhaseEventCancel(cQuestPhaseState* pState, cQuestPhaseEvent* pEvent, const cQuestPhaseEvent::ParamArray& paramList) {
+    if (pEvent->getEventId() == 5) {
+        cQuestPhaseState::resetReturnPlayerId(pState);
+    } else {
+        if (pEvent->getEventId() == 2) {
+            cQuestPhaseState::resetWarpPlayerId(pState);
+        }
+    }
 }
 
 const cQuestPhaseEvent::ParamArray& cQuestPhaseEvent::getParamList() const {
@@ -172,16 +213,8 @@ cQuestPhaseEvent::~cQuestPhaseEvent() {
 void cQuestPhaseEvent::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestPhaseEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestPhaseEvent::MyDTI cQuestPhaseEvent::DTI("cQuestPhaseEvent", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cQuestPhaseEvent::MyDTI::newInstance() const {
-    return new (16u) cQuestPhaseEvent;
-}
-
-const MtDTI& cQuestPhaseEvent::cParam::getDTI() const {
-    return cQuestPhaseEvent::cParam::DTI;
+MtObject* cQuestPhaseEvent::cParam::MyDTI::newInstance() const {
+    return new (16u) cQuestPhaseEvent::cParam;
 }
 
 cQuestPhaseEvent::cParam::~cParam() {
@@ -190,12 +223,22 @@ cQuestPhaseEvent::cParam::~cParam() {
 void cQuestPhaseEvent::cParam::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestPhaseEvent::cParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cQuestPhaseEvent::getDTI() const {
+    return cQuestPhaseEvent::DTI;
+}
 
-cQuestPhaseEvent::cParam::MyDTI cQuestPhaseEvent::cParam::DTI("cQuestPhaseEvent::cParam", &::MtObject::DTI, 24ul, 0u, 0u);
+const MtDTI& cQuestPhaseEvent::cParam::getDTI() const {
+    return cQuestPhaseEvent::cParam::DTI;
+}
 
-MtObject* cQuestPhaseEvent::cParam::MyDTI::newInstance() const {
-    return new (16u) cQuestPhaseEvent::cParam;
+inline u32 cQuestPhaseEvent::cParam::getIndex() const {
+    // unproven
+    return mIdx;
+}
+
+inline u32 cQuestPhaseEvent::cParam::getType() const {
+    // unproven
+    return mType;
 }
 
 template MtTypedArray<cQuestPhaseEvent::cParam>::~MtTypedArray();

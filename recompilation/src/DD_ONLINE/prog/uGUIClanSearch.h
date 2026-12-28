@@ -427,6 +427,15 @@ inline uGUIClanSearchBase::uGUIClanSearchBase() : uGUIBase(1, false) {
     setArcTag(rArchiveListArray::convTagId("uGUIClanSearch"), 0, false);
 }
 
+inline uGUIClanSearchFilter::EDITBUTTON_ID uGUIClanSearchFilter::getEditButtonId(uGUIClanSearchFilter::POS_V posV) {
+    return static_cast<EDITBUTTON_ID>(posV - POS_V_MOTTO);
+}
+
+inline void uGUIClanSearchFilter::updateKeyword() {
+    cCharacterData::stSearchFilterSetting& search_setting = sMenu::getInstance()->mMenuClanList.mSearchSetting;
+    mClanPolicyMessages.applyPolicy(search_setting.mClanMotto, search_setting.mClanDay, search_setting.mClanHour, search_setting.mClanFeature);
+}
+
 inline void uGUIClanSearch::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIClanSearch::DTI)->memFree(p_addr);
 }

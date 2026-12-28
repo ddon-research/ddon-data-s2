@@ -16,16 +16,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rStageList::getDTI() const {
-    return rStageList::DTI;
+MtObject* rStageList::Info::MyDTI::newInstance() const {
+    return new (16u) rStageList::Info;
+}
+
+void rStageList::Info::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRecommendLevel", &mRecommendLevel, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMessageId", &mMessageId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVersion", &mVersion, 0u, 0u);
+}
+
+MtUI* rStageList::Info::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* rStageList::MyDTI::newInstance() const {
+    return new (16u) rStageList;
 }
 
 rStageList::~rStageList() {
     destruct();
-}
-
-MT_CTSTR rStageList::getExt() const {
-    return "slt";
 }
 
 bool rStageList::load(MtStream& in) {
@@ -63,16 +75,63 @@ bool rStageList::save(MtStream& out) {
     return true;
 }
 
-rStageList::Info* rStageList::getInfo(u32 index) const {
-    if (index < getNum()) {
-        return &mpArrayInfo[index];
-    } else {
-        return nullptr;
+bool rStageList::isLobby(s32 stgNo) const {
+    u32 t0 = getNum();
+    unsigned int i3 = 0;
+    if (t0 != 0) {
+        do {
+            const Info* pInfo = getInfo(i3);
+            if (pInfo != nullptr) {
+                if (pInfo->mStageNo == static_cast<unsigned int>(stgNo)) {
+                    return pInfo->mType == 1;
+                }
+            }
+            i3 += 1u;
+        } while (i3 < t0);
     }
+    return false;
 }
 
-u32 rStageList::getNum() const {
-    return mArrayInfoNum;
+rStageList::Info* rStageList::searchInfo(s32 stgNo) const {
+    const u32 numOfStages = getNum();
+    Info* v2_0;
+    if (numOfStages == 0) {
+        v2_0 = nullptr;
+    } else {
+        for (unsigned int i0_2 = 0;;) {
+            Info* t0 = getInfo(i0_2);
+            if (t0 != nullptr) {
+                if (t0->mStageNo == static_cast<unsigned int>(stgNo)) {
+                    v2_0 = t0;
+                    break;
+                }
+            }
+            if ((i0_2 + 1u) < numOfStages) {
+                i0_2 += 1u;
+            } else {
+                v2_0 = nullptr;
+                break;
+            }
+        }
+    }
+    return v2_0;
+}
+
+bool rStageList::isField(s32 stgNo) const {
+    u32 t0 = getNum();
+    unsigned int i3 = 0;
+    if (t0 != 0) {
+        do {
+            const Info* pInfo = getInfo(i3);
+            if (pInfo != nullptr) {
+                if (pInfo->mStageNo == static_cast<unsigned int>(stgNo)) {
+                    return pInfo->mType == 2;
+                }
+            }
+            i3 += 1u;
+        } while (i3 < t0);
+    }
+    return false;
 }
 
 u32 rStageList::getStageType(s32 stgNo) const {
@@ -150,87 +209,28 @@ u32 rStageList::getVersion(s32 stgNo) const {
     return v3_11;
 }
 
-bool rStageList::isLobby(s32 stgNo) const {
-    u32 t0 = getNum();
-    unsigned int i3 = 0;
-    if (t0 != 0) {
-        do {
-            const Info* pInfo = getInfo(i3);
-            if (pInfo != nullptr) {
-                if (pInfo->mStageNo == static_cast<unsigned int>(stgNo)) {
-                    return pInfo->mType == 1;
-                }
-            }
-            i3 += 1u;
-        } while (i3 < t0);
-    }
-    return false;
+const MtDTI& rStageList::getDTI() const {
+    return rStageList::DTI;
 }
 
-bool rStageList::isField(s32 stgNo) const {
-    u32 t0 = getNum();
-    unsigned int i3 = 0;
-    if (t0 != 0) {
-        do {
-            const Info* pInfo = getInfo(i3);
-            if (pInfo != nullptr) {
-                if (pInfo->mStageNo == static_cast<unsigned int>(stgNo)) {
-                    return pInfo->mType == 2;
-                }
-            }
-            i3 += 1u;
-        } while (i3 < t0);
-    }
-    return false;
+MT_CTSTR rStageList::getExt() const {
+    return "slt";
 }
 
-rStageList::Info* rStageList::searchInfo(s32 stgNo) const {
-    const u32 numOfStages = getNum();
-    Info* v2_0;
-    if (numOfStages == 0) {
-        v2_0 = nullptr;
+rStageList::Info* rStageList::getInfo(u32 index) const {
+    if (index < getNum()) {
+        return &mpArrayInfo[index];
     } else {
-        for (unsigned int i0_2 = 0;;) {
-            Info* t0 = getInfo(i0_2);
-            if (t0 != nullptr) {
-                if (t0->mStageNo == static_cast<unsigned int>(stgNo)) {
-                    v2_0 = t0;
-                    break;
-                }
-            }
-            if ((i0_2 + 1u) < numOfStages) {
-                i0_2 += 1u;
-            } else {
-                v2_0 = nullptr;
-                break;
-            }
-        }
+        return nullptr;
     }
-    return v2_0;
 }
 
-MtObject* rStageList::MyDTI::newInstance() const {
-    return new (16u) rStageList;
+u32 rStageList::getNum() const {
+    return mArrayInfoNum;
 }
 
 const MtDTI& rStageList::Info::getDTI() const {
     return rStageList::Info::DTI;
-}
-
-void rStageList::Info::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRecommendLevel", &mRecommendLevel, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMessageId", &mMessageId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVersion", &mVersion, 0u, 0u);
-}
-
-MtUI* rStageList::Info::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* rStageList::Info::MyDTI::newInstance() const {
-    return new (16u) rStageList::Info;
 }
 
 inline rStageList::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -15,8 +15,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdErosionCancel::getDTI() const {
-    return cOcdErosionCancel::DTI;
+MtObject* cOcdPhysMagicChange::MyDTI::newInstance() const {
+    return new (16u) cOcdPhysMagicChange;
+}
+
+void cOcdPhysMagicChange::init(bool initFlag) {
+    this->cOcdBase::init(initFlag);
+}
+
+void cOcdPhysMagicChange::final() {
+    this->cOcdBase::final();
+}
+
+void cOcdPhysMagicChange::updateEfcHandle() {
+    this->cOcdBase::updateEfcHandle();
+}
+
+MtObject* cOcdErosionCancel::MyDTI::newInstance() const {
+    return new (16u) cOcdErosionCancel;
 }
 
 void cOcdErosionCancel::init(bool initFlag) {
@@ -43,28 +59,12 @@ void cOcdErosionCancel::multiInit(bool initFlag) {
     mStatusParam.setActiveTime(t0->getErosionCancelTime());
 }
 
-MtObject* cOcdErosionCancel::MyDTI::newInstance() const {
-    return new (16u) cOcdErosionCancel;
+const MtDTI& cOcdErosionCancel::getDTI() const {
+    return cOcdErosionCancel::DTI;
 }
 
 const MtDTI& cOcdPhysMagicChange::getDTI() const {
     return cOcdPhysMagicChange::DTI;
-}
-
-void cOcdPhysMagicChange::init(bool initFlag) {
-    this->cOcdBase::init(initFlag);
-}
-
-void cOcdPhysMagicChange::final() {
-    this->cOcdBase::final();
-}
-
-void cOcdPhysMagicChange::updateEfcHandle() {
-    this->cOcdBase::updateEfcHandle();
-}
-
-MtObject* cOcdPhysMagicChange::MyDTI::newInstance() const {
-    return new (16u) cOcdPhysMagicChange;
 }
 
 inline cOcdPhysMagicChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

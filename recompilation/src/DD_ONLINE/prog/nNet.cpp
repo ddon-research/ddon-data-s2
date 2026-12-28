@@ -41,6 +41,25 @@
 using CCharacterListElement = CDataCharacterListElement;
 namespace nNet { namespace CharElement { bool isOnline(const CCharacterListElement& elem); } }
 
+void nNet::cResult::init() {
+    mError.mCause = 0;
+    mError.mNative = 0;
+    mState = ::nNet::STATE_INIT;
+    mError.mNo = 0;
+}
+
+void nNet::cResult::success() {
+    mState = ::nNet::STATE_SUCCESS;
+}
+
+void nNet::cResult::error() {
+    mState = ::nNet::STATE_ERROR;
+}
+
+void nNet::cResult::abort() {
+    mState = ::nNet::STATE_ABORT;
+}
+
 void nNet::clearBaseInfo(CCommunityCharacterBaseInfo& info) {
     info.m_unCharacterID = 0;
     if (info.m_CharacterName.m_wstrFirstName.value != nullptr) {
@@ -66,6 +85,14 @@ void nNet::clearBaseInfo(CCommunityCharacterBaseInfo& info) {
             }
             info.m_wstrClanName.value = nullptr;
         }
+    }
+}
+
+bool nNet::CharElement::isOnline(const CCharacterListElement& elem) {
+    if (elem.m_ucOnlineStatus <= 12) {
+        return static_cast<bool>((2042u >> (elem.m_ucOnlineStatus & 31)) & 1u);
+    } else {
+        return true;
     }
 }
 
@@ -127,8 +154,8 @@ void nNet::resetClanScoutEntryParam(CClanScoutEntryParam& param) {
     param.m_wstrComment.value = nullptr;
 }
 
-void nNet::setRollBit(u32& itemRankCheckRoleType, nJob::E_ROLE_TYPE rollType) {
-    itemRankCheckRoleType |= getRollBit(rollType);
+nNet::stEntryBoardItemInfo::stEntryBoardItemInfo() {
+    ::nNet::resetEntryBoardInfo(*this);
 }
 
 void nNet::resetEntryBoardInfo(nNet::stEntryBoardItemInfo& info) {
@@ -154,6 +181,10 @@ void nNet::resetEntryBoardInfo(nNet::stEntryBoardItemInfo& info) {
     info.RecruitList.setAutoDelete(true);
     info.RecruitList.deleteAll(true);
     info.isRecruitSetting = true;
+}
+
+void nNet::setRollBit(u32& itemRankCheckRoleType, nJob::E_ROLE_TYPE rollType) {
+    itemRankCheckRoleType |= getRollBit(rollType);
 }
 
 void nNet::setEntryBoardMemberNum(nNet::stEntryBoardItemInfo& info, u32 num, u32 numMin) {
@@ -323,6 +354,51 @@ void nNet::setupRecommendEntryBoardMember(nNet::stEntryBoardItemInfo& info, u32 
     info.memberNumMin = numMin;
 }
 
+void nNet::convBoardItemInfo(nNet::stEntryBoardItemInfo& info, const CEntryItem& item, MT_CTSTR password) {
+    resetEntryBoardInfo(info);
+    info.entryId = item.m_unID;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->copyEntryMemberList(info.MemberList, item.m_EntryMemberList);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->copyEntryRecruitList(info.RecruitList, item.m_Param.m_EntryRecruitList);
+    info.memberNum = info.RecruitList.length();
+    u32 numMin = item.m_Param.m_usMinEntryNum;
+    if (info.memberNum < numMin) {
+        numMin = info.memberNum;
+    }
+    info.memberNumMin = numMin;
+    memset(info.comment, 0, sizeof(info.comment));
+    snprintf(info.comment, sizeof(info.comment), "%s", item.m_Param.m_wstrComment.ptr());
+    snprintf(info.password, sizeof(info.password), "%s", password);
+    info.pawn = item.m_Param.m_bPawnOn;
+    info.isPassword = item.m_Param.m_bPasswordOn;
+    info.jobLevelMin = item.m_Param.m_nBottomEntryJobLevel;
+    info.jobLevelMax = item.m_Param.m_nTopEntryJobLevel;
+    if (info.jobLevelMin == 0 || info.jobLevelMax == 0) {
+        info.isJobLevelSetting = false;
+    }
+    info.isRecruitSetting = false;
+    for (u32 i = 0; i < info.RecruitList.length(); i++) {
+        u32 jobListSize = info.RecruitList[i]->m_EnableJobList.length();
+        if (jobListSize == cGUIUtility::GetValidJobNum()) {
+            break;
+        }
+        u32 jobBit = getRecruitJobBit(info.RecruitList, i);
+        for (u32 j = 1; j <= 10; j++) {
+            if ((jobBit & (1 << j)) == 0) {
+                info.isRecruitSetting = true;
+                break;
+            }
+        }
+        if (info.isRecruitSetting) {
+            break;
+        }
+    }
+    info.itemRankMin = item.m_usBoardRequiredAvgItemRank;
+    info.requiredItemRank = item.m_Param.m_usRequiredItemRank;
+    info.itemRankType = item.m_Param.m_ucItemRankType;
+    info.isItemRankSetting = info.itemRankType != 0;
+    info.itemRankCheckRoleType = item.m_Param.m_unItemRankCheckRoleType;
+}
+
 u32 nNet::getRecruitJobBit(MtTypedArray<CDataEntryRecruitData>& RecruitList, u32 no) {
     u32 retJob = 0;
     for (u32 i = 0; i < RecruitList.length(); i++) {
@@ -337,11 +413,6 @@ u32 nNet::getRecruitJobBit(MtTypedArray<CDataEntryRecruitData>& RecruitList, u32
         }
     }
     return retJob;
-}
-
-__attribute__((weak)) void nNet::convBoardItemInfo(nNet::stEntryBoardItemInfo& info, const CEntryItem& item, MT_CTSTR password) {
-    DDON_STUB("nNet::convBoardItemInfo")
-    /* stub */
 }
 
 u32 nNet::getAllJobbit() {
@@ -485,9 +556,47 @@ void nNet::setBoardItemInfoRecommend(nNet::stEntryBoardItemInfo& info) {
     nNet::setupRecommendEntryBoardMember(info, info.memberNum, info.memberNumMin);
 }
 
-__attribute__((weak)) void nNet::copyEntryBoardItemInfo(nNet::stEntryBoardItemInfo& to, const nNet::stEntryBoardItemInfo& from) {
-    DDON_STUB("nNet::copyEntryBoardItemInfo")
-    /* stub */
+void nNet::copyEntryBoardItemInfo(nNet::stEntryBoardItemInfo& to, const nNet::stEntryBoardItemInfo& from) {
+    resetEntryBoardInfo(to);
+    to.memberNum = from.memberNum;
+    to.memberNumMin = from.memberNumMin;
+    to.entryId = from.entryId;
+    strcpy(to.password, from.password);
+    strcpy(to.comment, from.comment);
+    to.pawn = from.pawn;
+    to.isPassword = from.isPassword;
+    to.jobLevelMin = from.jobLevelMin;
+    to.jobLevelMax = from.jobLevelMax;
+    to.isJobLevelSetting = from.isJobLevelSetting;
+    to.MemberList.setAutoDelete(true);
+    to.MemberList.deleteAll(true);
+    for (u32 i = 0; i < from.MemberList.length(); i++) {
+        CDataEntryMemberData* pData = new (16u) CDataEntryMemberData;
+        to.MemberList.add(pData);
+        pData->m_bIsReady = from.MemberList.at(i)->m_bIsReady;
+        pData->m_usID = from.MemberList.at(i)->m_usID;
+        pData->m_CharacterListElement = from.MemberList.at(i)->m_CharacterListElement;
+    }
+    to.RecruitList.setAutoDelete(true);
+    to.RecruitList.deleteAll(true);
+    for (u32 i = 0; i < from.RecruitList.length(); i++) {
+        CDataEntryRecruitData* pData = new (16u) CDataEntryRecruitData;
+        to.RecruitList.add(pData);
+        pData->m_usID = from.RecruitList.at(i)->m_usID;
+        pData->m_EnableJobList.setAutoDelete(true);
+        pData->m_EnableJobList.deleteAll(true);
+        for (u32 j = 0; j < from.RecruitList.at(i)->m_EnableJobList.length(); j++) {
+            CDataEntryRecruitJob* pJob = new (16u) CDataEntryRecruitJob;
+            pData->m_EnableJobList.add(pJob);
+            pJob->m_ucjob = from.RecruitList.at(i)->m_EnableJobList.at(j)->m_ucjob;
+        }
+    }
+    to.isRecruitSetting = from.isRecruitSetting;
+    to.itemRankMin = from.itemRankMin;
+    to.isItemRankSetting = from.isItemRankSetting;
+    to.requiredItemRank = from.requiredItemRank;
+    to.itemRankType = from.itemRankType;
+    to.itemRankCheckRoleType = from.itemRankCheckRoleType;
 }
 
 void nNet::clearRollBit(u32& itemRankCheckRoleType, nJob::E_ROLE_TYPE rollType) {
@@ -515,39 +624,5 @@ u32 nNet::getClientVersion() {
 }
 
 nNet::cProgress::~cProgress() {
-}
-
-nNet::cResult::~cResult() {
-}
-
-void nNet::cResult::init() {
-    mError.mCause = 0;
-    mError.mNative = 0;
-    mState = ::nNet::STATE_INIT;
-    mError.mNo = 0;
-}
-
-void nNet::cResult::success() {
-    mState = ::nNet::STATE_SUCCESS;
-}
-
-void nNet::cResult::error() {
-    mState = ::nNet::STATE_ERROR;
-}
-
-void nNet::cResult::abort() {
-    mState = ::nNet::STATE_ABORT;
-}
-
-nNet::stEntryBoardItemInfo::stEntryBoardItemInfo() {
-    ::nNet::resetEntryBoardInfo(*this);
-}
-
-bool nNet::CharElement::isOnline(const CCharacterListElement& elem) {
-    if (elem.m_ucOnlineStatus <= 12) {
-        return static_cast<bool>((2042u >> (elem.m_ucOnlineStatus & 31)) & 1u);
-    } else {
-        return true;
-    }
 }
 

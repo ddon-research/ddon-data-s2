@@ -3801,7 +3801,15 @@ inline void* cJob02WireWaitAir::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cAction.h"
+#include "cStateHuman.h"
+#include "cpKeyCommand.h"
+#include "cpMotionSe.h"
 #include "cpObjCollision.h"
+#include "../../XFramework/sEffect.h"
+#include "sEffectExt.h"
+#include "sLockOnManager.h"
+#include "../../XFramework/sSound.h"
+#include "sSoundExt.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
 #include "../../XFramework/uModel.h"
@@ -3833,8 +3841,23 @@ inline void cJob02WireTemplate<ParentClass>::getHandJointPos(MtVector3& handPos)
 }
 
 template <typename ParentClass>
+const MtDTI& cJob02WireThrowTemplate<ParentClass>::getDTI() const {
+    return DTI;
+}
+
+template <typename ParentClass>
 inline bool cJob02WireThrowTemplate<ParentClass>::isCreateWireNode() const {
     return (mIsThrowMove && !mIsReverse && !mIsCatch) || mIsWireScrHitNow;
+}
+
+template <typename ParentClass>
+inline MtAllocator* cJob02WireThrowTemplate<ParentClass>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(DTI);
+}
+
+template <typename ParentClass>
+inline void* cJob02WireThrowTemplate<ParentClass>::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
 }
 
 inline void cJob02Custom01::updateMoveAndPos() {
@@ -3844,7 +3867,239 @@ inline void cJob02Custom01::updateMoveAndPos() {
     mpHuman->mVelocity.z = vel.z;
 }
 
+inline cStateJob02_CS01* cJob02Custom01Base::getCurrentStateCS01() const {
+    return static_cast<cStateJob02_CS01*>(mpHuman->getActionState());
+}
+
+inline cGeneralPoint* cJob02Custom01_attack01::getAttackTargetPtr() {
+    cGeneralPoint* pGp = const_cast<cGeneralPoint*>(mpHuman->mpKeyCommand->getAttackLockOnTarget().get());
+    if (pGp == nullptr) {
+        f32 dist = mpHuman->getJobAdjustParam(30);
+        cpLockOn::cLockOnTarget* pLock = sLockOnManager::getInstance()->searchLockOnTarget(mpHuman, cpLockOn::MODE_NEAREST, dist, -1.0f, 0, 0.0f, nullptr);
+        pGp = pLock;
+    }
+    return pGp;
+}
+
+inline void cJob02Custom06::ReduceStamina(u32 index, u32 number) {
+    if (mpHuman->isMaster()) {
+        mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_JOB, index, number, false);
+    }
+}
+
+inline cJob02Custom12::cJob02Custom12() : mIsForce(false), mReceptionTimer(0.0f) {
+}
+
+inline MtAllocator* cJob02Custom12::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom12::DTI);
+}
+
+inline void* cJob02Custom12::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom12::DTI.::MtDTI::getID());
+}
+
 inline cJob02Custom12SuccessBase::cJob02Custom12SuccessBase() : mOrgQuat(MtQuaternion::Identity), mOrgPos(MtVector3::Zero), mTimer(0.0f), mConstJointNo(-1), mShotIndex(-1), mJumpIndex(0xFFFFFFFFu) {
+}
+
+inline cJob02Custom14::cJob02Custom14() {
+    // unproven
+}
+
+inline MtAllocator* cJob02Custom14::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14::DTI);
+}
+
+inline void* cJob02Custom14::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_Air::cJob02Custom14_Air() {
+    // unproven
+}
+
+inline MtAllocator* cJob02Custom14_Air::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_Air::DTI);
+}
+
+inline void* cJob02Custom14_Air::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_Air::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_ZentyuAir_Down::cJob02Custom14_ZentyuAir_Down() {
+    mIsLand = false;
+    mJumpParamNo = 90;
+    mPreOst = 2;
+}
+
+inline MtAllocator* cJob02Custom14_ZentyuAir_Down::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_ZentyuAir_Down::DTI);
+}
+
+inline void* cJob02Custom14_ZentyuAir_Down::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_ZentyuAir_Down::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_ZentyuAir_DownDown::cJob02Custom14_ZentyuAir_DownDown() {
+    mIsLand = false;
+    mJumpParamNo = 91;
+    mPreOst = 2;
+}
+
+inline MtAllocator* cJob02Custom14_ZentyuAir_DownDown::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_ZentyuAir_DownDown::DTI);
+}
+
+inline void* cJob02Custom14_ZentyuAir_DownDown::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_ZentyuAir_DownDown::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_ZentyuAir_Mid::cJob02Custom14_ZentyuAir_Mid() {
+    mIsLand = false;
+    mJumpParamNo = 89;
+    mPreOst = 2;
+}
+
+inline MtAllocator* cJob02Custom14_ZentyuAir_Mid::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_ZentyuAir_Mid::DTI);
+}
+
+inline void* cJob02Custom14_ZentyuAir_Mid::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_ZentyuAir_Mid::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_ZentyuAir_UP::cJob02Custom14_ZentyuAir_UP() {
+    mIsLand = false;
+    mJumpParamNo = 88;
+    mPreOst = 2;
+}
+
+inline MtAllocator* cJob02Custom14_ZentyuAir_UP::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_ZentyuAir_UP::DTI);
+}
+
+inline void* cJob02Custom14_ZentyuAir_UP::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_ZentyuAir_UP::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_ZentyuAir_UPUP::cJob02Custom14_ZentyuAir_UPUP() {
+    mIsLand = false;
+    mJumpParamNo = 87;
+    mPreOst = 2;
+}
+
+inline MtAllocator* cJob02Custom14_ZentyuAir_UPUP::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_ZentyuAir_UPUP::DTI);
+}
+
+inline void* cJob02Custom14_ZentyuAir_UPUP::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_ZentyuAir_UPUP::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_ZentyuBase::cJob02Custom14_ZentyuBase() {
+    mJumpParamNo = 88;
+    mPreOst = 1;
+    mSpeed = 0.0f;
+    mIsLand = true;
+}
+
+inline MtAllocator* cJob02Custom14_ZentyuBase::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_ZentyuBase::DTI);
+}
+
+inline void* cJob02Custom14_ZentyuBase::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_ZentyuBase::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_ZentyuLoop::cJob02Custom14_ZentyuLoop() {
+    // unproven
+}
+
+inline MtAllocator* cJob02Custom14_ZentyuLoop::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_ZentyuLoop::DTI);
+}
+
+inline void* cJob02Custom14_ZentyuLoop::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_ZentyuLoop::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_Zentyu_Down::cJob02Custom14_Zentyu_Down() {
+    mIsLand = true;
+    mJumpParamNo = 85;
+    mPreOst = 1;
+}
+
+inline MtAllocator* cJob02Custom14_Zentyu_Down::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_Zentyu_Down::DTI);
+}
+
+inline void* cJob02Custom14_Zentyu_Down::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_Zentyu_Down::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_Zentyu_DownDown::cJob02Custom14_Zentyu_DownDown() {
+    mIsLand = true;
+    mJumpParamNo = 86;
+    mPreOst = 1;
+}
+
+inline MtAllocator* cJob02Custom14_Zentyu_DownDown::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_Zentyu_DownDown::DTI);
+}
+
+inline void* cJob02Custom14_Zentyu_DownDown::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_Zentyu_DownDown::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_Zentyu_Mid::cJob02Custom14_Zentyu_Mid() {
+    mIsLand = true;
+    mJumpParamNo = 84;
+    mPreOst = 1;
+}
+
+inline MtAllocator* cJob02Custom14_Zentyu_Mid::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_Zentyu_Mid::DTI);
+}
+
+inline void* cJob02Custom14_Zentyu_Mid::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_Zentyu_Mid::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_Zentyu_UP::cJob02Custom14_Zentyu_UP() {
+    mIsLand = true;
+    mJumpParamNo = 83;
+    mPreOst = 1;
+}
+
+inline MtAllocator* cJob02Custom14_Zentyu_UP::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_Zentyu_UP::DTI);
+}
+
+inline void* cJob02Custom14_Zentyu_UP::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_Zentyu_UP::DTI.::MtDTI::getID());
+}
+
+inline cJob02Custom14_Zentyu_UPUP::cJob02Custom14_Zentyu_UPUP() {
+    mIsLand = true;
+    mJumpParamNo = 82;
+    mPreOst = 1;
+}
+
+inline MtAllocator* cJob02Custom14_Zentyu_UPUP::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob02Custom14_Zentyu_UPUP::DTI);
+}
+
+inline void* cJob02Custom14_Zentyu_UPUP::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob02Custom14_Zentyu_UPUP::DTI.::MtDTI::getID());
+}
+
+inline f32 cJob02Evasion00::getRotSpeed() {
+    f32 rot = mpHuman->getJobAdjustParam(15);
+    s32 level;
+    s32 param;
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0103, level, param, 0)) {
+        rot += static_cast<f32>(param);
+    }
+    return rot;
 }
 
 inline void* cJob02AttackAirL00::operator new(size_t sz, u32 align) {

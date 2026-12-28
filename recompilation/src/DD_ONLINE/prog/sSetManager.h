@@ -98,6 +98,7 @@ class sSetManager : public cSystem
     friend class cHmActBringOMSuccess;
     friend class cJob04AttackS;
     friend class cLayoutSetEnemy;
+    friend class cLayoutSetOm;
     friend class cMainQuestManager;
     friend class cTalkStatePawnExpeditionReward;
     friend class cpCatchCtrl;
@@ -299,6 +300,7 @@ public:
     class cEnemyDie : public MtObject
     {
         friend class nNetMsg::cNetMsgGameNormal;
+        friend class sSetManager;
     public:
         class MyDTI;
     public:
@@ -382,6 +384,14 @@ public:
         u32 mRspnProb;  // offset: 0x8
         u32 mRspnProbAdd;  // offset: 0xc
         u32 mLotFlag;  // offset: 0x10
+    };
+public:
+    template <typename Mgr>
+    struct DataPackageObject
+    {
+    public:
+        Mgr* mgr;  // offset: 0x0
+        s32 interlock;  // offset: 0x8
     };
 public:
     template <typename Type>
@@ -804,11 +814,16 @@ inline sSetManager::CreateContextParam::CreateContextParam() {
     this->UniqueId = 0;
 }
 
+#include <sce_atomic.h>
+#include <stdlib.h>
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../XFramework/sArea.h"
+#include "sAreaExt.h"
 #include "sNpcManager.h"
 #include "sOmManager.h"
 
@@ -844,6 +859,100 @@ inline MtTypedArray<cGroupParam>& sSetManager::cLotMgr<Type>::getGroupList() {
     return mGroupList;
 }
 
+template <typename Type>
+inline Type* sSetManager::cLotMgr<Type>::getLot(const nLayout::stLayoutID& layoutID) const {
+    for (u32 i = 0; i < mArray.length(); i++) {
+        cLayoutSet* pLot = mArray[i];
+        if (!pLot->isFailed() && pLot->mLayoutID == layoutID) {
+            return static_cast<Type*>(pLot);
+        }
+    }
+    return nullptr;
+}
+
+template <typename Type>
+inline Type* sSetManager::cLotMgr<Type>::getLot(u32 stageNo, u32 group) const {
+    nLayout::stLayoutID layoutID(stageNo, group);
+    return getLot(layoutID);
+}
+
+template <typename Type>
+inline Type* sSetManager::cLotMgr<Type>::getLotFromIndex(u32 index) {
+    return static_cast<Type*>(mArray[index]);
+}
+
+template <typename Type>
+inline bool sSetManager::cLotMgr<Type>::isSetupGroup() const {
+    return mIsSetupGroup;
+}
+
+template <typename Type>
+inline bool sSetManager::cLotMgr<Type>::isUseGroupList() const {
+    return mGroupList.length() != 0;
+}
+
+template <typename Type>
+inline sSetManager::cLotMgr<Type>::cLotMgr() {
+    mprGroupParamList = nullptr;
+    mArray.setAutoDelete(true);
+    mArray.reserve(16);
+    mIsSetupGroup = false;
+}
+
+template <typename Type>
+inline MtAllocator* sSetManager::cLotMgr<Type>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(DTI);
+}
+
+template <typename Type>
+inline void sSetManager::cLotMgr<Type>::operator delete(void* p_addr) {
+    getAllocator()->memFree(p_addr);
+}
+
+template <typename Type>
+inline void* sSetManager::cLotMgr<Type>::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+template <typename Type>
+inline u32 sSetManager::cLotMgr<Type>::getLength() const {
+    return mArray.length();
+}
+
+template <typename Type>
+inline void sSetManager::cLotMgr<Type>::addGroupList(rLayoutGroupParamList* prGroupParamList, rLayout::TYPE lotType) {
+    if (prGroupParamList != nullptr) {
+        mGroupList.reserve(mGroupList.length() + prGroupParamList->getGroupParamNum());
+        for (u32 i = 0; i < prGroupParamList->getGroupParamNum(); i++) {
+            cGroupParam* pParam = prGroupParamList->getGroupParam(i);
+            if (pParam != nullptr) {
+                pParam->mLotType = lotType;
+            }
+            mGroupList.add(pParam);
+        }
+    }
+}
+
+template <typename Type>
+inline void sSetManager::cLotMgr<Type>::clearGroupList() {
+    mGroupList.clear(true);
+}
+
+template <typename Type>
+inline void sSetManager::cLotMgr<Type>::eraseLot(const nLayout::stLayoutID& layoutID) {
+    Type* pLot;
+    u32 i = 0;
+    while (i < mArray.length()) {
+        pLot = static_cast<Type*>(mArray[i]);
+        if (pLot->getLayoutID() == layoutID) {
+            pLot->kill();
+            mArray.erase(i);
+            continue;
+        }
+        i++;
+    }
+}
+
 template <typename Mgr>
 cGroupParam* sSetManager::getGroupParam(Mgr& mgr, u32 group) {
     // workaround
@@ -859,6 +968,32 @@ cGroupParam* sSetManager::getGroupParam(Mgr& mgr, u32 group) {
 
 inline void sSetManager::callbackEmKilled(nLayout::stLayoutID layoutID, s32 setNo, u32 enemyId) {
     sPlayerManager::getInstance()->callbackDeadEnemy();
+}
+
+inline void sSetManager::clearMgrData(sSetManager::ManageDataArrayCur& arCur) {
+    for (u32 i = 0; i < arCur.size(); i++) {
+        if (!arCur[i].isEmpty()) {
+            arCur[i].setEmpty();
+        }
+    }
+}
+
+inline uDDOModel* sSetManager::createEmUnit(u32 uid, u32 enemyId) {
+    return createUnit(32, uid, enemyId);
+}
+
+inline void sSetManager::csLock() {
+    lock();
+}
+
+inline void sSetManager::csUnlock() {
+    unlock();
+}
+
+inline void sSetManager::emptyUnitData(sSetManager::cUnitData* pUnitData, u32 num) {
+    for (u32 i = 0; i < num; i++) {
+        pUnitData[i].empty();
+    }
 }
 
 inline MtArray& sSetManager::getGroupList(rLayout::TYPE lotType) {
@@ -880,12 +1015,36 @@ inline MtArray& sSetManager::getGroupList(rLayout::TYPE lotType) {
     }
 }
 
+inline u32 sSetManager::getGroupUnitIdFromPawnExpeditionBoxId(const u32 boxId) const {
+    for (u32 groupUnitId = 0; groupUnitId < mPawnExpeditionNoOfBoxes; groupUnitId++) {
+        if (mPawnExpeditionUnitIdToBoxIdAry[groupUnitId] == boxId) {
+            return groupUnitId;
+        }
+    }
+    return 99999;
+}
+
 inline uBaseModel* sSetManager::getLayoutUnitQuest(u32 uniqueId) {
     uBaseModel* punit = sNpcManager::getInstance()->getLayoutUnit(uniqueId);
     if (punit != nullptr) {
         return punit;
     }
     return sOmManager::getInstance()->getLayoutUnit(uniqueId);
+}
+
+inline bool sSetManager::isLayoutBurst() const {
+    return mEnableLayoutBurst;
+}
+
+inline bool sSetManager::isLoadAreaUse(rLayout::TYPE lotType) {
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isField() && lotType == rLayout::TYPE_ENEMY) {
+        return false;
+    }
+    return true;
+}
+
+inline bool sSetManager::isSetPersistentEvenIfNoSbc() const {
+    return mIsSetPersistentEvenIfNoSbc;
 }
 
 inline void sSetManager::parallelUpdateGroup(rLayout::TYPE lotType, uintptr interlock, bool isCheckKillArea) {
@@ -904,12 +1063,38 @@ inline void sSetManager::parallelUpdateGroup(rLayout::TYPE lotType, uintptr inte
     }
 }
 
+inline void sSetManager::releaseEmSetData() {
+    mEmLotMgr.kill();
+}
+
+inline void sSetManager::releaseGpSetData() {
+    mGpLotMgr.kill();
+}
+
+inline void sSetManager::releaseNpcSetData() {
+    mNpcLotMgr.kill();
+}
+
 inline void sSetManager::releaseOmSetData() {
     mQOmLotMgr.kill();
 }
 
 inline void sSetManager::releaseScrSetData() {
     mScrLotMgr.kill();
+}
+
+inline void sSetManager::reserveCancelUnitDataEnemy(u32 unitID, const nLayout::stLayoutID& layoutID, u32 id) {
+    if (unitID < 20) {
+        mUnitDataEnemy[unitID].reserveCancel(layoutID, id);
+    }
+}
+
+inline void sSetManager::setSetPersistentEvenIfNoSbc(bool setPersistent) {
+    mIsSetPersistentEvenIfNoSbc = setPersistent;
+}
+
+inline void sSetManager::setUnitDataEnemy(u32 unitID, cUnit* pUnit, u32 prio) {
+    if (unitID < 20) { mUnitDataEnemy[unitID].set(pUnit, prio); }
 }
 
 inline void sSetManager::updateGroup(rLayout::TYPE lotType, bool isCheckKillArea) {
@@ -920,6 +1105,82 @@ inline void sSetManager::updateGroup(rLayout::TYPE lotType, bool isCheckKillArea
             pGP->update(isCheckKillArea);
         }
     }
+}
+
+inline bool sSetManager::updateTopPrioGroup(cGroupParam* pGP, u32 index, nLayout::GROUP_CLASS gc) {
+    cGroupParam*& pTopGroup = mpTopPrioGroup[index];
+    if (pTopGroup != pGP) {
+        pTopGroup = pGP;
+        return pGP != nullptr;
+    }
+    return false;
+}
+
+inline MtAllocator* sSetManager::cEnemyDie::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void sSetManager::cEnemyDie::setLayoutId(nLayout::stLayoutID NewValue) {
+    // unproven
+    mLayoutId = NewValue;
+}
+
+inline void sSetManager::cEnemyDie::setSetNo(s32 NewValue) {
+    mSetNo = NewValue;
+}
+
+inline void sSetManager::cOmGroupData::clear() {
+    mGroupData = 0;
+}
+
+inline void sSetManager::cOmGroupData::setEmpty() {
+    mStageSeq = INVALID_STAGE_SEQ;
+}
+
+inline void sSetManager::cOmGroupData::setGroup(u32 group) {
+    mGroup = group;
+}
+
+inline void sSetManager::cOmGroupData::setLotFlag(u32 flag) {
+    this->mData = flag;
+}
+
+inline void sSetManager::cOmGroupData::setPrio(u32 prio) {
+    this->mPrio = prio;
+}
+
+inline void sSetManager::cOmGroupData::setStageSeq(u32 stage) {
+    mStageSeq = stage;
+}
+
+inline void sSetManager::cOmGroupData::setType(u32 type) {
+    this->mType = type;
+}
+
+inline void sSetManager::cUnitData::empty() {
+    mpUnit = nullptr;
+    mpGroupParam = nullptr;
+    mState = UNIT_STATE_EMPTY;
+}
+
+inline bool sSetManager::cUnitData::isDelete() const {
+    return this->mState == UNIT_STATE_PRE_DELETE || this->mState == UNIT_STATE_DELETE;
+}
+
+inline nLayout::stReserveID sSetManager::cUnitData::reserve(u32 prio, const nLayout::stLayoutID& layoutID, u32 id, const cGroupParam* pGroupParam) {
+    if (this->mpUnit != nullptr) {
+        this->mpUnit->kill();
+        this->mpUnit = nullptr;
+    }
+    this->mState = UNIT_STATE_RESERVE;
+    this->mPrio = prio;
+    this->mpGroupParam = pGroupParam;
+    this->mReserveID = nLayout::stReserveID(layoutID.mGroup, id);
+    return this->mReserveID;
+}
+
+inline sSetManager::stEmRegisterData::stEmRegisterData() : mType(0), mRspnDay(0), mRspnProb(0), mRspnProbAdd(0), mLotFlag(0) {
 }
 
 inline MtAllocator* sSetManager::getAllocator() {

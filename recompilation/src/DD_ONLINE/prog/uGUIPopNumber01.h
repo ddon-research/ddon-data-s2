@@ -189,6 +189,12 @@ inline void uGUIPopNumber01::setUnit(uGUIBase* pUnit) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+template <typename T>
+void uGUIPopNumber01::setFunc(uGUIBase* pUnit, T pFunc, MtObject* pParam) {
+    setEndType(0);
+    _setFunc(pUnit, static_cast<uGUIPopBase::DATA_FUNC>(pFunc), pParam);
+}
+
 inline bool uGUIPopNumber01::isDecideEnd() {
     return mFlowEndType == END_DECIDE;
 }

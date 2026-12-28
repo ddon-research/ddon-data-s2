@@ -16,10 +16,6 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rDynamicSbc::getDTI() const {
-    return rDynamicSbc::DTI;
-}
-
 inline rDynamicSbc::rDynamicSbc() {
     mAttr = 18;
     mpMaterialInfo = nullptr;
@@ -36,12 +32,16 @@ inline rDynamicSbc::rDynamicSbc() {
     memset(static_cast<void*>(&mJointTable[0]), 255, 256ul);
 }
 
-rDynamicSbc::~rDynamicSbc() {
-    this->rDynamicSbc::clear();
+inline rDynamicSbc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDynamicSbc::MyDTI rDynamicSbc::DTI("rDynamicSbc", &::cResource::DTI, 456ul, 0u, 0u);
+
+MtObject* rDynamicSbc::MyDTI::newInstance() const {
+    return new (16u) rDynamicSbc;
 }
 
-MT_CTSTR rDynamicSbc::getExt() const {
-    return "dsc";
+rDynamicSbc::~rDynamicSbc() {
+    this->rDynamicSbc::clear();
 }
 
 bool rDynamicSbc::load(MtStream& in) {
@@ -180,12 +180,12 @@ void rDynamicSbc::clear() {
     }
 }
 
-inline rDynamicSbc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rDynamicSbc::getDTI() const {
+    return rDynamicSbc::DTI;
+}
 
-rDynamicSbc::MyDTI rDynamicSbc::DTI("rDynamicSbc", &::cResource::DTI, 456ul, 0u, 0u);
-
-MtObject* rDynamicSbc::MyDTI::newInstance() const {
-    return new (16u) rDynamicSbc;
+MT_CTSTR rDynamicSbc::getExt() const {
+    return "dsc";
 }
 
 inline void* rDynamicSbc::operator new[](size_t sz, u32 align) {

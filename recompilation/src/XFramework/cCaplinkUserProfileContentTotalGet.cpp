@@ -15,26 +15,84 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::UserProfileContentTotalGetReqCtx::getDTI() const {
-    return nCaplink::UserProfileContentTotalGetReqCtx::DTI;
-}
-
-__attribute__((weak)) void nCaplink::UserProfileContentTotalGetReqCtx::update() {
-    DDON_STUB("nCaplink::UserProfileContentTotalGetReqCtx::update")
-    /* stub */
-}
-
-__attribute__((weak)) void nCaplink::UserProfileContentTotalGetReqCtx::request() {
-    DDON_STUB("nCaplink::UserProfileContentTotalGetReqCtx::request")
-    /* stub */
-}
-
 inline nCaplink::UserProfileContentTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nCaplink::UserProfileContentTotalGetReqCtx::MyDTI nCaplink::UserProfileContentTotalGetReqCtx::DTI("UserProfileContentTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
 
 MtObject* nCaplink::UserProfileContentTotalGetReqCtx::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::UserProfileContentTotalGetReqCtx;
+}
+
+void nCaplink::UserProfileContentTotalGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::UserProfileContentTotalGetAns* pListener = static_cast<nCaplink::UserProfileContentTotalGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::UserProfileContentTotalGetAns* pListener = static_cast<nCaplink::UserProfileContentTotalGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setUserProfileContentTotal(mTotal);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::UserProfileContentTotalGetAns* pListener = static_cast<nCaplink::UserProfileContentTotalGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::UserProfileContentTotalGetAns* pListener = static_cast<nCaplink::UserProfileContentTotalGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
+}
+
+void nCaplink::UserProfileContentTotalGetReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        if (mUniqueId.length() != 0) {
+            data.format("unique_id=%s", mUniqueId.ptr());
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/profile/content/total", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::UserProfileContentTotalGetAns* pListener = static_cast<nCaplink::UserProfileContentTotalGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 void nCaplink::UserProfileContentTotalGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -80,5 +138,9 @@ void nCaplink::UserProfileContentTotalGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::UserProfileContentTotalGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::UserProfileContentTotalGetReqCtx::getDTI() const {
+    return nCaplink::UserProfileContentTotalGetReqCtx::DTI;
 }
 

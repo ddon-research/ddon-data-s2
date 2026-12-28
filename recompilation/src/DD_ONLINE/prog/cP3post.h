@@ -117,6 +117,14 @@ inline u32 cP3post::getState() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cP3post::getAllocator() {
+    return MtMemoryAllocator::getAllocator(cP3post::DTI);
+}
+
+inline void* cP3post::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cP3post::DTI.::MtDTI::getID());
+}
+
 inline void cP3post::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cP3post::DTI)->memFree(p_addr);
 }

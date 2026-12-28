@@ -21,8 +21,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rPlantTree::getDTI() const {
-    return rPlantTree::DTI;
+MtObject* rPlantTree::Tree::Point::MyDTI::newInstance() const {
+    return new (16u) rPlantTree::Tree::Point;
+}
+
+void rPlantTree::Tree::Point::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mPosition", &mPosition, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAngle", &mAngle, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScale", &mScale, 0u, 0u);
+}
+
+MtObject* rPlantTree::Tree::MyDTI::newInstance() const {
+    return new (16u) rPlantTree::Tree;
+}
+
+rPlantTree::Tree::~Tree() {
+    for (u32 i = 0; i < mPointListNum; ++i) {
+        mpPointList[i].~Point();
+    }
+    mpPointList = nullptr;
+    mPointListNum = 0;
+}
+
+MtObject* rPlantTree::MyDTI::newInstance() const {
+    return new (16u) rPlantTree;
 }
 
 rPlantTree::~rPlantTree() {
@@ -105,10 +127,6 @@ bool rPlantTree::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rPlantTree::getExt() const {
-    return "plt";
-}
-
 u32 rPlantTree::getTreeNum() {
     return mArrayNum;
 }
@@ -117,20 +135,12 @@ rPlantTree::Tree* rPlantTree::getTree(u32 idx) {
     return &mpArray[idx];
 }
 
-MtObject* rPlantTree::MyDTI::newInstance() const {
-    return new (16u) rPlantTree;
+const MtDTI& rPlantTree::Tree::Point::getDTI() const {
+    return rPlantTree::Tree::Point::DTI;
 }
 
 const MtDTI& rPlantTree::Tree::getDTI() const {
     return rPlantTree::Tree::DTI;
-}
-
-rPlantTree::Tree::~Tree() {
-    for (u32 i = 0; i < mPointListNum; ++i) {
-        mpPointList[i].~Point();
-    }
-    mpPointList = nullptr;
-    mPointListNum = 0;
 }
 
 rPlantTree::Tree::Point* rPlantTree::Tree::getPointList(u32 index) {
@@ -141,22 +151,12 @@ u32 rPlantTree::Tree::getPointListNum() {
     return mPointListNum;
 }
 
-MtObject* rPlantTree::Tree::MyDTI::newInstance() const {
-    return new (16u) rPlantTree::Tree;
+const MtDTI& rPlantTree::getDTI() const {
+    return rPlantTree::DTI;
 }
 
-const MtDTI& rPlantTree::Tree::Point::getDTI() const {
-    return rPlantTree::Tree::Point::DTI;
-}
-
-void rPlantTree::Tree::Point::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mPosition", &mPosition, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAngle", &mAngle, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mScale", &mScale, 0u, 0u);
-}
-
-MtObject* rPlantTree::Tree::Point::MyDTI::newInstance() const {
-    return new (16u) rPlantTree::Tree::Point;
+MT_CTSTR rPlantTree::getExt() const {
+    return "plt";
 }
 
 inline rPlantTree::Tree::Point::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

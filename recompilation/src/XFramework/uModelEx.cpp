@@ -27,11 +27,46 @@
 #define DDON_STUB(name)
 #endif
 
-void uActorModel::usage() {
+MtObject* uActorModel::Constraint::MyDTI::newInstance() const {
+    return new (16u) uActorModel::Constraint;
 }
 
-const MtDTI& uActorModel::getDTI() const {
-    return uActorModel::DTI;
+void uActorModel::Constraint::adjust(uModel::Joint* pjnt, uModel* pmod) {
+    uCoord* pcoord = pmod->mpParent;
+    if (pcoord != nullptr) {
+        pjnt->mWmat = pcoord->getWorldMatrix(mParentJntNo);
+    }
+}
+
+void uActorModel::Constraint::setJointNo(u32 no) {
+    if (mpModel->mJointTable[*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 20)] != 0xFF) {
+        mpModel->mJoint[mpModel->mJointTable[*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 20)]].setConstraint(static_cast<uModel::Constraint*>(nullptr));
+    }
+    uModel* v0_0 = mpModel;
+    const u8* v0_1 = mpModel->mJointTable;
+    mJntNo = no;
+    if (v0_1[static_cast<unsigned char>(no)] != 0xFF) {
+        v0_0->mJoint[v0_1[static_cast<unsigned char>(no)]].setConstraint(static_cast<uModel::Constraint*>(this));
+        return;
+    }
+}
+
+void uActorModel::Constraint::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mParentJntNo", &mParentJntNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mJntNo", reinterpret_cast<MT_MFUNC>(&::uActorModel::Constraint::getJointNo), reinterpret_cast<MT_MFUNC>(&::uActorModel::Constraint::setJointNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+static auto ddon_emit_0x01b633a0 __attribute__((used)) = &uActorModel::Constraint::getJointNo;
+
+MtUI* uActorModel::Constraint::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* uActorModel::MyDTI::newInstance() const {
+    return new (16u) uActorModel;
+}
+
+void uActorModel::usage() {
 }
 
 uActorModel::uActorModel() {
@@ -55,6 +90,20 @@ uActorModel::~uActorModel() {
     mpMontage = nullptr;
 }
 
+void uActorModel::move() {
+    uModel::moveMotion();
+    mPos += mOffsetPos;
+    MtVector3 angle = getAngle();
+    setAngle(angle + mOffsetAngle);
+    updateLocalMatrix();
+    updateWorldMatrix();
+    mPos -= mOffsetPos;
+    setAngle(angle);
+    if (mpMontage != nullptr) {
+        mpMontage->apply(this, mMontageNo);
+    }
+}
+
 void uActorModel::createProperty(MtPropertyList& s) {
     this->uModel::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mOffsetPos", &mOffsetPos, 0u, 0u);
@@ -62,10 +111,6 @@ void uActorModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpMontage", "resource", static_cast<void*>(&mpMontage), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMontageNo", &mMontageNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mConstraint", static_cast<MtObject*>(&mConstraint[0]), 32u, 64u);
-}
-
-MtUI* uActorModel::createUI(MtProperty& prop) {
-    return this->uModel::createUI(prop);
 }
 
 void uActorModel::kill() {
@@ -77,103 +122,12 @@ void uActorModel::kill() {
     }
 }
 
-__attribute__((weak)) void uActorModel::move() {
-    DDON_STUB("uActorModel::move")
-    /* stub */
-}
-
-MtObject* uActorModel::MyDTI::newInstance() const {
-    return new (16u) uActorModel;
-}
-
-const MtDTI& uActorModel::Constraint::getDTI() const {
-    return uActorModel::Constraint::DTI;
-}
-
-void uActorModel::Constraint::adjust(uModel::Joint* pjnt, uModel* pmod) {
-    uCoord* pcoord = pmod->mpParent;
-    if (pcoord != nullptr) {
-        pjnt->mWmat = pcoord->getWorldMatrix(mParentJntNo);
-    }
-}
-
-void uActorModel::Constraint::setJointNo(u32 no) {
-    if (mpModel->mJointTable[*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 20)] != 0xFF) {
-        mpModel->mJoint[mpModel->mJointTable[*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 20)]].setConstraint(static_cast<uModel::Constraint*>(nullptr));
-    }
-    uModel* v0_0 = mpModel;
-    const u8* v0_1 = mpModel->mJointTable;
-    mJntNo = no;
-    if (v0_1[static_cast<unsigned char>(no)] != 0xFF) {
-        v0_0->mJoint[v0_1[static_cast<unsigned char>(no)]].setConstraint(static_cast<uModel::Constraint*>(this));
-        return;
-    }
-}
-
-static auto ddon_emit_0x01b633a0 __attribute__((used)) = &uActorModel::Constraint::getJointNo;
-
-void uActorModel::Constraint::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mParentJntNo", &mParentJntNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mJntNo", reinterpret_cast<MT_MFUNC>(&::uActorModel::Constraint::getJointNo), reinterpret_cast<MT_MFUNC>(&::uActorModel::Constraint::setJointNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* uActorModel::Constraint::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* uActorModel::Constraint::MyDTI::newInstance() const {
-    return new (16u) uActorModel::Constraint;
-}
-
-const MtDTI& uModelPlaneClip::getDTI() const {
-    return uModelPlaneClip::DTI;
-}
-
-uModelPlaneClip::~uModelPlaneClip() {
-}
-
-MtUI* uModelPlaneClip::createUI(MtProperty& prop) {
+MtUI* uActorModel::createUI(MtProperty& prop) {
     return this->uModel::createUI(prop);
 }
 
-void uModelPlaneClip::createProperty(MtPropertyList& s) {
-    this->uModel::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnableClip", &mEnableClip, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "mPlaneNormal", reinterpret_cast<MT_MFUNC>(&::uModelPlaneClip::getPlaneNormal), reinterpret_cast<MT_MFUNC>(&::uModelPlaneClip::setPlaneNormal), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "mPlaneOffset", reinterpret_cast<MT_MFUNC>(&::uModelPlaneClip::getPlaneOffset), reinterpret_cast<MT_MFUNC>(&::uModelPlaneClip::setPlaneOffset), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-__attribute__((weak)) void uModelPlaneClip::move() {
-    DDON_STUB("uModelPlaneClip::move")
-    /* stub */
-}
-
-__attribute__((weak)) MtVector3 uModelPlaneClip::getPlaneNormal() {
-    DDON_STUB("uModelPlaneClip::getPlaneNormal")
-    __builtin_unreachable();
-}
-
-__attribute__((weak)) void uModelPlaneClip::setPlaneNormal(MtVector3& v) {
-    DDON_STUB("uModelPlaneClip::setPlaneNormal")
-    /* stub */
-}
-
-MtVector3 uModelPlaneClip::getPlaneOffset() {
-    return mPlaneOffset;
-}
-
-__attribute__((weak)) void uModelPlaneClip::setPlaneOffset(MtVector3& v) {
-    DDON_STUB("uModelPlaneClip::setPlaneOffset")
-    /* stub */
-}
-
-__attribute__((weak)) MtObject* uModelPlaneClip::MyDTI::newInstance() const {
-    DDON_STUB("uModelPlaneClip::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& uModelSky::getDTI() const {
-    return uModelSky::DTI;
+MtObject* uModelSky::MyDTI::newInstance() const {
+    return new (16u) uModelSky;
 }
 
 uModelSky::~uModelSky() {
@@ -188,9 +142,17 @@ uModelSky::~uModelSky() {
     mpBaseMap[1] = nullptr;
 }
 
-__attribute__((weak)) void uModelSky::draw(cDraw* pdraw) {
-    DDON_STUB("uModelSky::draw")
-    /* stub */
+void uModelSky::draw(cDraw* pdraw) {
+    SO_HANDLE fog = pdraw->getFunction(0xb37ad4dbu);
+    pdraw->setFunction(0xb37ad4dbu, 0x4ea8b4ddu);
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x214u, false);
+    if (pct) {
+        pct->setScalarF(0u, mFogMulRate);
+        pct->setScalarF(0x1000u, mFogAddRate);
+    }
+    pdraw->endConstantBuffer(0x214u);
+    uBaseModel::draw(pdraw);
+    pdraw->setFunction(0xb37ad4dbu, fog);
 }
 
 MtUI* uModelSky::createUI(MtProperty& prop) {
@@ -209,15 +171,60 @@ void uModelSky::updateWorldMatrix() {
     this->uBaseModel::updateWorldMatrix();
 }
 
-MtObject* uModelSky::MyDTI::newInstance() const {
-    return new (16u) uModelSky;
+MtObject* uModelPlaneClip::MyDTI::newInstance() const {
+    return new (16u) uModelPlaneClip;
+}
+
+uModelPlaneClip::~uModelPlaneClip() {
+}
+
+MtUI* uModelPlaneClip::createUI(MtProperty& prop) {
+    return this->uModel::createUI(prop);
+}
+
+MtVector3 uModelPlaneClip::getPlaneNormal() {
+    MtPlane plane = mPlaneVector;
+    return plane.getNormal();
+}
+
+void uModelPlaneClip::setPlaneNormal(MtVector3& v) {
+    MtPlane plane = mPlaneVector;
+    plane.normal = v.normalize();
+    mPlaneVector = plane;
+}
+
+MtVector3 uModelPlaneClip::getPlaneOffset() {
+    return mPlaneOffset;
+}
+
+void uModelPlaneClip::setPlaneOffset(MtVector3& v) {
+    mPlaneOffset = v;
+    MtPlane plane = mPlaneVector;
+    plane.initialize(plane.getNormal(), getWorldPos() + mPlaneOffset);
+    mPlaneVector = plane;
+}
+
+void uModelPlaneClip::createProperty(MtPropertyList& s) {
+    this->uModel::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnableClip", &mEnableClip, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "mPlaneNormal", reinterpret_cast<MT_MFUNC>(&::uModelPlaneClip::getPlaneNormal), reinterpret_cast<MT_MFUNC>(&::uModelPlaneClip::setPlaneNormal), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "mPlaneOffset", reinterpret_cast<MT_MFUNC>(&::uModelPlaneClip::getPlaneOffset), reinterpret_cast<MT_MFUNC>(&::uModelPlaneClip::setPlaneOffset), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+void uModelPlaneClip::move() {
+    uModel::move();
+    if (mEnableClip) {
+        MtPlane plane = mPlaneVector;
+        plane.initialize(plane.getNormal(), getWorldPos() + mPlaneOffset);
+        mPlaneVector = plane;
+    }
+}
+
+MtObject* uModelSymmetry::MyDTI::newInstance() const {
+    return new (16u) uModelSymmetry;
 }
 
 void uModelSymmetry::usage() {
-}
-
-const MtDTI& uModelSymmetry::getDTI() const {
-    return uModelSymmetry::DTI;
 }
 
 __attribute__((weak)) void uModelSymmetry::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
@@ -225,8 +232,24 @@ __attribute__((weak)) void uModelSymmetry::drawModel(cDraw* pdraw, rModel* pmod,
     /* stub */
 }
 
-MtObject* uModelSymmetry::MyDTI::newInstance() const {
-    return new (16u) uModelSymmetry;
+const MtDTI& uModelSymmetry::getDTI() const {
+    return uModelSymmetry::DTI;
+}
+
+const MtDTI& uActorModel::Constraint::getDTI() const {
+    return uActorModel::Constraint::DTI;
+}
+
+const MtDTI& uActorModel::getDTI() const {
+    return uActorModel::DTI;
+}
+
+const MtDTI& uModelSky::getDTI() const {
+    return uModelSky::DTI;
+}
+
+const MtDTI& uModelPlaneClip::getDTI() const {
+    return uModelPlaneClip::DTI;
 }
 
 inline uActorModel::Constraint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -252,5 +275,16 @@ uModelSymmetry::MyDTI uModelSymmetry::DTI("uModelSymmetry", &::uBaseModel::DTI, 
 inline void* uActorModel::operator new(size_t sz, u32 align) {
     // unproven
     return ::MtMemoryAllocator::getAllocator(::uActorModel::DTI)->memAlloc(sz, align, ::uActorModel::DTI.getID());
+}
+
+inline void* uModelPlaneClip::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uModelPlaneClip::DTI.::MtDTI::getID());
+}
+
+inline uModelPlaneClip::uModelPlaneClip() {
+    mEnableClip = false;
+    mPlaneOffset = MtVector3::Zero;
+    mPlaneVector = MtPlane(MtVector3::AxisY, MtVector3::Zero);
 }
 

@@ -23,12 +23,33 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rGUIFont::getDTI() const {
-    return rGUIFont::DTI;
-}
-
 inline void* rGUIFont::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(rGUIFont::DTI)->memAlloc(sz, align, rGUIFont::DTI.getID());
+}
+
+inline rGUIFont::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGUIFont::MyDTI rGUIFont::DTI("rGUIFont", &::cResource::DTI, 256ul, 0u, 0u);
+
+const MtSize rGUIFont::TEXTURE_SIZE[14] = {
+    MtSize(256, 256),
+    MtSize(512, 256),
+    MtSize(512, 512),
+    MtSize(1024, 512),
+    MtSize(1024, 1024),
+    MtSize(2048, 1024),
+    MtSize(2048, 2048),
+    MtSize(64, 64),
+    MtSize(128, 64),
+    MtSize(128, 128),
+    MtSize(256, 128),
+    MtSize(4096, 1024),
+    MtSize(4096, 2048),
+    MtSize(4096, 4096),
+};
+
+MtObject* rGUIFont::MyDTI::newInstance() const {
+    return new (16u) rGUIFont;
 }
 
 rGUIFont::~rGUIFont() {
@@ -119,6 +140,12 @@ bool rGUIFont::load(MtStream& in) {
     }
     return true;
 }
+
+static auto ddon_emit_0x01b9e1d0 __attribute__((used)) = &rGUIFont::getMaxAscent;
+
+static auto ddon_emit_0x01b9e1e0 __attribute__((used)) = &rGUIFont::getMaxDescent;
+
+static auto ddon_emit_0x01b9e1f0 __attribute__((used)) = &rGUIFont::getSuffix;
 
 bool rGUIFont::save(MtStream& out) {
     MtDataWriter w(out, 4096u, 4096u);
@@ -216,38 +243,59 @@ void rGUIFont::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "DynamicTextureSize", reinterpret_cast<MT_MFUNC>(&::rGUIFont::getDynamicTextureSize), reinterpret_cast<MT_MFUNC>(&::rGUIFont::setDynamicTextureSize), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-MT_CTSTR rGUIFont::getExt() const {
-    return "gfd";
+void rGUIFont::setDynamic(bool e) {
+    mAttr = !e ? (mAttr & 0xFFFFFFFEu) : (mAttr | 1u);
 }
-
-static auto ddon_emit_0x01b9e1f0 __attribute__((used)) = &rGUIFont::getSuffix;
 
 bool rGUIFont::isLayoutEvenIntervals() const {
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 244)) & 2) >> 1);
 }
 
+void rGUIFont::setLayoutEvenIntervals(bool e) {
+    mAttr = !e ? (mAttr & 0xFFFFFFFDu) : (mAttr | 2u);
+}
+
+void rGUIFont::setSuffix(u32 type) {
+    mSuffix = type;
+}
+
 static auto ddon_emit_0x01b9e260 __attribute__((used)) = &rGUIFont::getFontType;
+
+void rGUIFont::setFontType(u32 type) {
+    mFontType = type;
+}
 
 static auto ddon_emit_0x01b9e280 __attribute__((used)) = &rGUIFont::getFontSize;
 
-static auto ddon_emit_0x01b9e2b0 __attribute__((used)) = &rGUIFont::getTextureNum;
-
-nDraw::Texture* rGUIFont::getTexture(u32 index) const {
-    if ((mAttr & 1u) != 0) {
-        if (index < mDynamicTextureNum) {
-            return mpDynamicTexture[index];
-        }
-    } else {
-        if (index < mTextureNum) {
-            return mpTexture[index]->mpTexture;
-        }
-    }
-    return nullptr;
+void rGUIFont::setFontSize(u32 size) {
+    mFontSize = size;
 }
 
-static auto ddon_emit_0x01b9e1d0 __attribute__((used)) = &rGUIFont::getMaxAscent;
+static auto ddon_emit_0x01b9e2b0 __attribute__((used)) = &rGUIFont::getTextureNum;
 
-static auto ddon_emit_0x01b9e1e0 __attribute__((used)) = &rGUIFont::getMaxDescent;
+void rGUIFont::setTextureNum(u32 size) {
+    mTextureNum = size;
+}
+
+void rGUIFont::setMaxAscent(f32 v) {
+    mMaxAscent = v;
+}
+
+void rGUIFont::setMaxDescent(f32 v) {
+    mMaxDescent = v;
+}
+
+static auto ddon_emit_0x01b9e2f0 __attribute__((used)) = &rGUIFont::getDynamicTextureNum;
+
+void rGUIFont::setDynamicTextureNum(u32 num) {
+    mDynamicTextureNum = num;
+}
+
+static auto ddon_emit_0x01b9e320 __attribute__((used)) = &rGUIFont::getDynamicTextureSize;
+
+void rGUIFont::setDynamicTextureSize(u32 type) {
+    mDynamicTextureSize = type;
+}
 
 const rGUIFont::CHAR* rGUIFont::searchChar(u32 code) const {
     if (mpChar[0].code > code || mpChar[mCharNum - 1].code < code) {
@@ -272,85 +320,37 @@ const rGUIFont::CHAR* rGUIFont::searchChar(u32 code) const {
     return nullptr;
 }
 
+__attribute__((weak)) bool rGUIFont::executeLayoutChar() {
+    DDON_STUB("rGUIFont::executeLayoutChar")
+    return {};
+}
+
+const MtDTI& rGUIFont::getDTI() const {
+    return rGUIFont::DTI;
+}
+
+MT_CTSTR rGUIFont::getExt() const {
+    return "gfd";
+}
+
+nDraw::Texture* rGUIFont::getTexture(u32 index) const {
+    if ((mAttr & 1u) != 0) {
+        if (index < mDynamicTextureNum) {
+            return mpDynamicTexture[index];
+        }
+    } else {
+        if (index < mTextureNum) {
+            return mpTexture[index]->mpTexture;
+        }
+    }
+    return nullptr;
+}
+
 void* rGUIFont::memAlloc(u32 size) {
     return MtMemoryAllocator::getAllocator(rGUIFont::DTI)->memAlloc(size, 16u);
 }
 
 void rGUIFont::memFree(void* p_addr) {
     MtMemoryAllocator::getAllocator(rGUIFont::DTI)->memFree(p_addr);
-}
-
-void rGUIFont::setSuffix(u32 type) {
-    mSuffix = type;
-}
-
-void rGUIFont::setDynamic(bool e) {
-    mAttr = !e ? (mAttr & 0xFFFFFFFEu) : (mAttr | 1u);
-}
-
-void rGUIFont::setLayoutEvenIntervals(bool e) {
-    mAttr = !e ? (mAttr & 0xFFFFFFFDu) : (mAttr | 2u);
-}
-
-void rGUIFont::setFontType(u32 type) {
-    mFontType = type;
-}
-
-void rGUIFont::setFontSize(u32 size) {
-    mFontSize = size;
-}
-
-void rGUIFont::setTextureNum(u32 size) {
-    mTextureNum = size;
-}
-
-void rGUIFont::setMaxAscent(f32 v) {
-    mMaxAscent = v;
-}
-
-void rGUIFont::setMaxDescent(f32 v) {
-    mMaxDescent = v;
-}
-
-static auto ddon_emit_0x01b9e2f0 __attribute__((used)) = &rGUIFont::getDynamicTextureNum;
-
-static auto ddon_emit_0x01b9e320 __attribute__((used)) = &rGUIFont::getDynamicTextureSize;
-
-__attribute__((weak)) bool rGUIFont::executeLayoutChar() {
-    DDON_STUB("rGUIFont::executeLayoutChar")
-    return {};
-}
-
-void rGUIFont::setDynamicTextureNum(u32 num) {
-    mDynamicTextureNum = num;
-}
-
-void rGUIFont::setDynamicTextureSize(u32 type) {
-    mDynamicTextureSize = type;
-}
-
-inline rGUIFont::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGUIFont::MyDTI rGUIFont::DTI("rGUIFont", &::cResource::DTI, 256ul, 0u, 0u);
-
-const MtSize rGUIFont::TEXTURE_SIZE[14] = {
-    MtSize(256, 256),
-    MtSize(512, 256),
-    MtSize(512, 512),
-    MtSize(1024, 512),
-    MtSize(1024, 1024),
-    MtSize(2048, 1024),
-    MtSize(2048, 2048),
-    MtSize(64, 64),
-    MtSize(128, 64),
-    MtSize(128, 128),
-    MtSize(256, 128),
-    MtSize(4096, 1024),
-    MtSize(4096, 2048),
-    MtSize(4096, 4096),
-};
-
-MtObject* rGUIFont::MyDTI::newInstance() const {
-    return new (16u) rGUIFont;
 }
 

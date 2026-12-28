@@ -44,17 +44,42 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPhoto::getDTI() const {
-    return uGUIPhoto::DTI;
+inline uGUIPhoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPhoto::MyDTI uGUIPhoto::DTI("uGUIPhoto", &::uGUIBase::DTI, 4432ul, 0u, 0u);
+
+__attribute__((flatten)) MtObject* uGUIPhoto::MyDTI::newInstance() const {
+    return new (16u) uGUIPhoto;
 }
 
 void* uGUIPhoto::operator new(size_t sz, u32 align) {
     return uGUIPhoto::getAllocator()->memAlloc(sz, align, uGUIPhoto::DTI.getID());
 }
 
-__attribute__((weak)) bool uGUIPhoto::isNoStartPhoto() {
-    DDON_STUB("uGUIPhoto::isNoStartPhoto")
-    return {};
+bool uGUIPhoto::isExitMyPhoto() {
+    return isExitPhoto();
+}
+
+bool uGUIPhoto::isNoStartPhoto() {
+    if (!static_cast<sCameraExt*>(sCamera::getInstance())->isUseblePhotoMode()) {
+        return true;
+    }
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isCraftStage()) {
+        return true;
+    }
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() == 213) {
+        return true;
+    }
+    uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayer != nullptr) {
+        if (pPlayer->mAutoRunInfo.mIsActive) {
+            return true;
+        }
+        if (pPlayer->isTouchNow()) {
+            return true;
+        }
+    }
+    return isExitPhoto();
 }
 
 uGUIPhoto::uGUIPhoto() : uGUIBase(1u, false), mpFrameGMDRes(static_cast<rGUIMessage*>(nullptr)), mpGMDRes(static_cast<rGUIMessage*>(nullptr)), mpGUIRes(static_cast<rGUI*>(nullptr)), mMode(0u), mOldFrame(0u), mFrameNum(0u) {
@@ -129,6 +154,28 @@ void uGUIPhoto::setup() {
     sRender::getInstance()->setRenderDetailControl(false);
 }
 
+__attribute__((weak)) void uGUIPhoto::initCommon() {
+    DDON_STUB("uGUIPhoto::initCommon")
+    /* stub */
+}
+
+void uGUIPhoto::initPhoto() {
+    mMode = 0;
+    setPlayingFlow(getFlow(7u), true);
+    play(0.0f);
+    mControls.setCategoryFocus(0u, true);
+    mControls.setCategoryFocus(1u, false);
+    if (mCursor.mpInstance != nullptr) {
+        mCursor.mpInstance->setVisible(false);
+    }
+    mClose.mEnable = false;
+    mCounter = 0.0f;
+    mControls.setCategoryFocus(0u, true);
+    mIsStopCameraOperation = false;
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPhoto::updateWait);
+    mRoutine = 0;
+}
+
 void uGUIPhoto::kill() {
     uGUIBase::kill();
     static_cast<sCameraExt*>(sCamera::getInstance())->gcfOff(sCameraExt::GCF_NO_CTRL_UI);
@@ -160,9 +207,64 @@ void uGUIPhoto::moveInput() {
     }
 }
 
-__attribute__((weak)) void uGUIPhoto::moveEvent() {
-    DDON_STUB("uGUIPhoto::moveEvent")
-    /* stub */
+void uGUIPhoto::moveEvent() {
+    switch (getInputEvent()) {
+    case INPUTEVENT_END:
+        setExit();
+        break;
+    case INPUTEVENT_SHOT:
+        initShot();
+        break;
+    case INPUTEVENT_FRAME:
+        initFrame();
+        static_cast<sCameraExt*>(sCamera::getInstance())->setPhotoModeException();
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 9);
+        break;
+    case INPUTEVENT_OVERWRITE:
+        initOverwrite();
+        break;
+    case INPUTEVENT_CHANGEFRAME:
+        updateCursor();
+        break;
+    case INPUTEVENT_RETURNFRAME:
+        reCover(mSelectFrame);
+        static_cast<sCameraExt*>(sCamera::getInstance())->resetPhotoModeException();
+        initPhoto();
+        break;
+    case INPUTEVENT_ENDFRAME:
+        if (mControls.getControl(MGR_ID_FRAME) && mControls.getControl(MGR_ID_FRAME)->getCurrentPos() != mControls.getControl(MGR_ID_FRAME)->getOldPos()) {
+            updateCursor();
+        }
+        static_cast<sCameraExt*>(sCamera::getInstance())->resetPhotoModeException();
+        initPhoto();
+        break;
+    }
+}
+
+void uGUIPhoto::initFrame() {
+    mMode = 2;
+    mOldFrame = static_cast<u32>(mControls.getCurrentPos(1u));
+    setPlayingFlow(getFlow(3u), true);
+    play(0.0f);
+    if (mpScrbar != nullptr) {
+        mpScrbar->setVisible(false);
+    }
+    mControls.setCategoryFocus(0u, false);
+    mControls.setCategoryFocus(1u, true);
+    updateCursor();
+    if (mCursor.mpInstance != nullptr) {
+        mCursor.mpInstance->setVisible(true);
+    }
+    mClose.mEnable = true;
+}
+
+void uGUIPhoto::updateCursor() {
+    if (mpList[mControls.getCurrentPos(MGR_ID_FRAME)] == nullptr) {
+        return;
+    }
+    const u32 framePos = mControls.getCurrentPos(MGR_ID_FRAME);
+    mCursor.setPosTarget(mpList[framePos]->getPosition(), false);
+    reCover(framePos);
 }
 
 void uGUIPhoto::updateWait() {
@@ -186,6 +288,12 @@ __attribute__((weak)) void uGUIPhoto::updateShot() {
     /* stub */
 }
 
+u32 uGUIPhoto::evCtrlCancelFrame(cControl::Message* pMsg) {
+    mControls.setCurrentPos(1u, static_cast<s32>(mOldFrame));
+    setInputEvent(72u);
+    return 1;
+}
+
 u32 uGUIPhoto::evCtrlCancel(cControl::Message* pMsg) {
     setInputEvent(66u);
     return 1;
@@ -201,27 +309,9 @@ u32 uGUIPhoto::evCtrlStart(cControl::Message* pMsg) {
     return 1;
 }
 
-u32 uGUIPhoto::evCtrlStartBGChange(cControl::Message* pMsg) {
-    if (mMode == 0) {
-        setInputEvent(69u);
-    }
-    return 1;
-}
-
-u32 uGUIPhoto::evCtrlCancelFrame(cControl::Message* pMsg) {
-    mControls.setCurrentPos(1u, static_cast<s32>(mOldFrame));
-    setInputEvent(72u);
-    return 1;
-}
-
 u32 uGUIPhoto::evCtrlDecideFrame(cControl::Message* pMsg) {
     setInputEvent(73u);
     mSelectFrame = static_cast<u32>(mControls.getCurrentPos(1u));
-    return 1;
-}
-
-u32 uGUIPhoto::evCtrlMoveUDFrame(cControl::Message* pMsg) {
-    setInputEvent(71u);
     return 1;
 }
 
@@ -238,43 +328,16 @@ u32 uGUIPhoto::evCtrlMouseSelectFrame(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) void uGUIPhoto::initCommon() {
-    DDON_STUB("uGUIPhoto::initCommon")
-    /* stub */
+u32 uGUIPhoto::evCtrlMoveUDFrame(cControl::Message* pMsg) {
+    setInputEvent(71u);
+    return 1;
 }
 
-void uGUIPhoto::initPhoto() {
-    mMode = 0;
-    setPlayingFlow(getFlow(7u), true);
-    play(0.0f);
-    mControls.setCategoryFocus(0u, true);
-    mControls.setCategoryFocus(1u, false);
-    if (mCursor.mpInstance != nullptr) {
-        mCursor.mpInstance->setVisible(false);
+u32 uGUIPhoto::evCtrlStartBGChange(cControl::Message* pMsg) {
+    if (mMode == 0) {
+        setInputEvent(69u);
     }
-    mClose.mEnable = false;
-    mCounter = 0.0f;
-    mControls.setCategoryFocus(0u, true);
-    mIsStopCameraOperation = false;
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPhoto::updateWait);
-    mRoutine = 0;
-}
-
-void uGUIPhoto::initFrame() {
-    mMode = 2;
-    mOldFrame = static_cast<u32>(mControls.getCurrentPos(1u));
-    setPlayingFlow(getFlow(3u), true);
-    play(0.0f);
-    if (mpScrbar != nullptr) {
-        mpScrbar->setVisible(false);
-    }
-    mControls.setCategoryFocus(0u, false);
-    mControls.setCategoryFocus(1u, true);
-    updateCursor();
-    if (mCursor.mpInstance != nullptr) {
-        mCursor.mpInstance->setVisible(true);
-    }
-    mClose.mEnable = true;
+    return 1;
 }
 
 void uGUIPhoto::initList(u32 Index, cGUIInstAnimation* pInst) {
@@ -297,16 +360,6 @@ void uGUIPhoto::initList(u32 Index, cGUIInstAnimation* pInst) {
         pInst->setPositionY(t1 + (static_cast<float>(getVariableParamS32FromId(4u)) * static_cast<float>(Index)));
         mControls.addMouseTouchList(1u, static_cast<cGUIInstance*>(pInst), getObjectFromId(static_cast<cGUIInstance*>(pInst), 3u), static_cast<s32>(Index), static_cast<cGUIObject*>(nullptr), 1u, 1u, -1);
     }
-}
-
-__attribute__((weak)) void uGUIPhoto::updateCursor() {
-    DDON_STUB("uGUIPhoto::updateCursor")
-    /* stub */
-}
-
-__attribute__((weak)) bool uGUIPhoto::isExitMyPhoto() {
-    DDON_STUB("uGUIPhoto::isExitMyPhoto")
-    return {};
 }
 
 void uGUIPhoto::adjustScale() {
@@ -753,11 +806,7 @@ bool uGUIPhoto::isForceSamplerLinear(cGUIObject* pObj) const {
     }
 }
 
-inline uGUIPhoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPhoto::MyDTI uGUIPhoto::DTI("uGUIPhoto", &::uGUIBase::DTI, 4432ul, 0u, 0u);
-
-__attribute__((flatten)) MtObject* uGUIPhoto::MyDTI::newInstance() const {
-    return new (16u) uGUIPhoto;
+const MtDTI& uGUIPhoto::getDTI() const {
+    return uGUIPhoto::DTI;
 }
 

@@ -31,6 +31,7 @@ namespace cEvaluationName { class cEvaluation; }
 class cNetGameServer;
 class cSoundLimitter;
 class cSoundMeterRms;
+class cSoundPanner;
 class cUnitPtrHolder;
 class cZoneMultiStack;
 namespace nNetwork { class BlockPool; }
@@ -185,6 +186,7 @@ class MtCriticalSection
     friend class cNetGameServer;
     friend class cSoundLimitter;
     friend class cSoundMeterRms;
+    friend class cSoundPanner;
     friend class cUnitPtrHolder;
     friend class cZoneMultiStack;
     friend class nNetwork::BlockPool;
@@ -318,6 +320,10 @@ inline MtSemaphore::MtSemaphore(const u32 initial_count, const u32 maximum_count
 
 inline void MtSemaphore::release(const u32 count) {
     sceKernelSignalSema(mHandle, count);
+}
+
+inline void MtSemaphore::wait(const u32 time_out) {
+    sceKernelWaitSema(mHandle, 1, nullptr);
 }
 
 inline MtSemaphore::~MtSemaphore() {

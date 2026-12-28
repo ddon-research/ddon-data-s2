@@ -245,8 +245,60 @@ inline void cPRTManager::resetReady() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetBase.h"
+#include "cNetGameServer.h"
+#include "sGame.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
+
+inline bool cPRTManager::checkReadyBit(u32 index) {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->isNotifySync(mReadyBit, index);
+}
+
+inline bool cPRTManager::checkReadyOKBit(u32 index) {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->isNotifySync(mReadyOKBit, index);
+}
+
+inline u8 cPRTManager::getAdvancePRTOMType() {
+    return mAdvancePRTOMType;
+}
+
+inline u8 cPRTManager::getSendPRTNum() const {
+    return mSendPRTNum;
+}
+
+inline cPRTManager::PRTWork* cPRTManager::searchPRTWork(u16 stageNo, u16 questNo, u8 blockNo, u8 processNo) {
+    if (stageNo == 0xFFFF) {
+        for (u32 i = 0; i < PRT_MAX; i++) {
+            if (mPRTWork[i].status == PRT_ST_IDLE) {
+                return &mPRTWork[i];
+            }
+        }
+    } else {
+        for (u32 i = 0; i < PRT_MAX; i++) {
+            if (mPRTWork[i].status != PRT_ST_IDLE) {
+                if (mPRTWork[i].data.stageNo == stageNo && mPRTWork[i].data.questNo == questNo && mPRTWork[i].data.blockNo == blockNo && mPRTWork[i].data.processNo == processNo) {
+                    return &mPRTWork[i];
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+
+inline void cPRTManager::sendRequestPRTAll(s32 index) {
+    mSendPRTNum = 0;
+    for (u32 i = 0; i < PRT_MAX; i++) {
+        if (mPRTWork[i].status == PRT_ST_MOVE) {
+            mSendPRT[mSendPRTNum] = i;
+            mSendPRTNum++;
+        }
+    }
+    if (mSendPRTNum != 0) {
+        nNetBase::cNetBase* pNetRpc = sGame::getInstance()->getNetBase();
+        pNetRpc->sendNetGameEasy(nNetMsgData::nGame::NET_MSG_ID_GAME_EASY_PRT_SET, static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyMemberCharacterId(index, false));
+    }
+}
 
 inline MtAllocator* cPRTManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cPRTManager::DTI);

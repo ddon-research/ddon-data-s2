@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpTinyChain::getDTI() const {
-    return cpTinyChain::DTI;
+inline cpTinyChain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpTinyChain::MyDTI cpTinyChain::DTI("cpTinyChain", &::cpComponent::DTI, 120ul, 0u, 0u);
+
+MtObject* cpTinyChain::MyDTI::newInstance() const {
+    return new (16u) cpTinyChain;
 }
 
 void* cpTinyChain::operator new(size_t sz, u32 align) {
@@ -46,6 +50,18 @@ void cpTinyChain::setup() {
 void cpTinyChain::move() {
 }
 
+void cpTinyChain::kill() {
+    if (mprCnsTinyChain != nullptr) {
+        mprCnsTinyChain->release();
+        mprCnsTinyChain = nullptr;
+    }
+    if (mpCnsTinyChain == nullptr) {
+        return;
+    }
+    mpCnsTinyChain->kill();
+    mpCnsTinyChain = nullptr;
+}
+
 void cpTinyChain::updatePtr() {
     this->cpComponent::updatePtr();
     if (mpCnsTinyChain == nullptr) {
@@ -57,16 +73,16 @@ void cpTinyChain::updatePtr() {
     mpCnsTinyChain = nullptr;
 }
 
-void cpTinyChain::kill() {
-    if (mprCnsTinyChain != nullptr) {
-        mprCnsTinyChain->release();
-        mprCnsTinyChain = nullptr;
-    }
+void cpTinyChain::setActive(bool isActive) {
     if (mpCnsTinyChain == nullptr) {
         return;
     }
-    mpCnsTinyChain->kill();
-    mpCnsTinyChain = nullptr;
+    if (isActive) {
+        mpCnsTinyChain->update();
+        mpCnsTinyChain->setPri(800u);
+    } else {
+        mpCnsTinyChain->remove();
+    }
 }
 
 void cpTinyChain::setCnsTinyChain(uModel* pModel, rCnsTinyChain* pResource) {
@@ -92,18 +108,6 @@ void cpTinyChain::setCnsTinyChain(uModel* pModel, rCnsTinyChain* pResource) {
     if (mpCnsTinyChain != nullptr) {
         mpCnsTinyChain->setModel(pModel);
         mpCnsTinyChain->setCnsTinyChainRes(pResource);
-        mpCnsTinyChain->remove();
-    }
-}
-
-void cpTinyChain::setActive(bool isActive) {
-    if (mpCnsTinyChain == nullptr) {
-        return;
-    }
-    if (isActive) {
-        mpCnsTinyChain->update();
-        mpCnsTinyChain->setPri(800u);
-    } else {
         mpCnsTinyChain->remove();
     }
 }
@@ -151,11 +155,7 @@ void cpTinyChain::updateActiveSequence() {
     mpCnsTinyChain->mBlendSpeed = t0;
 }
 
-inline cpTinyChain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpTinyChain::MyDTI cpTinyChain::DTI("cpTinyChain", &::cpComponent::DTI, 120ul, 0u, 0u);
-
-MtObject* cpTinyChain::MyDTI::newInstance() const {
-    return new (16u) cpTinyChain;
+const MtDTI& cpTinyChain::getDTI() const {
+    return cpTinyChain::DTI;
 }
 

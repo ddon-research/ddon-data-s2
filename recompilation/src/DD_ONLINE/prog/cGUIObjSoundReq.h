@@ -101,6 +101,25 @@ inline u32 cGUIObjSoundReq::getResourceId() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cGUIObjSoundReq::cGUIObjSoundReq() {
+    mReqType = -1;
+    mReqNo = -1;
+    mReqTypeOld = -1;
+    mReqNoOld = -1;
+    mpSndReq = nullptr;
+    mResourceId = 0xffffffff;
+    setPlayable(true);
+    setDrawable(true);
+}
+
+inline MtAllocator* cGUIObjSoundReq::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjSoundReq::DTI);
+}
+
+inline void* cGUIObjSoundReq::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cGUIObjSoundReq::DTI.::MtDTI::getID());
+}
+
 inline void cGUIObjSoundReq::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIObjSoundReq::DTI)->memFree(p_addr);
 }

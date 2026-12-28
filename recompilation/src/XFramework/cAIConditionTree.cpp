@@ -18,8 +18,57 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAIConditionTree::getDTI() const {
-    return cAIConditionTree::DTI;
+MtObject* cAIConditionTreeNode::MyDTI::newInstance() const {
+    return new (16u) cAIConditionTreeNode;
+}
+
+cAIConditionTree::OperationWorkNode::~OperationWorkNode() {
+    DDON_STUB("cAIConditionTree::OperationWorkNode::~OperationWorkNode")
+    /* stub */
+}
+
+cAIConditionTree::ConstWorkNode::~ConstWorkNode() {
+    DDON_STUB("cAIConditionTree::ConstWorkNode::~ConstWorkNode")
+    /* stub */
+}
+
+cAIConditionTree::ConstEnumWorkNode::~ConstEnumWorkNode() {
+    DDON_STUB("cAIConditionTree::ConstEnumWorkNode::~ConstEnumWorkNode")
+    /* stub */
+}
+
+__attribute__((noinline)) cAIConditionTree::VariableWorkNode::~VariableWorkNode() {
+    DDON_STUB("cAIConditionTree::VariableWorkNode::~VariableWorkNode")
+    /* stub */
+}
+
+cAIConditionTreeNode::~cAIConditionTreeNode() {
+    destroyChildList();
+}
+
+bool cAIConditionTreeNode::operate(cAIConditionTree* pOwner) {
+    return operateChild(pOwner);
+}
+
+bool cAIConditionTreeNode::createChildList(u32 num) {
+    destroyChildList();
+    if (num != 0) {
+        mpChildList = static_cast<cAIConditionTreeNode**>(getAllocator()->memAlloc(sizeof(cAIConditionTreeNode*) * num, 16u));
+        if (mpChildList == nullptr) {
+            return false;
+        }
+        mChildNum = num;
+        memset(mpChildList, 0, sizeof(cAIConditionTreeNode*) * num);
+    }
+    return true;
+}
+
+MtObject* cAIConditionTree::MyDTI::newInstance() const {
+    return new (16u) cAIConditionTree;
+}
+
+MtObject* cAIConditionTree::TreeInfo::MyDTI::newInstance() const {
+    return new (16u) cAIConditionTree::TreeInfo;
 }
 
 cAIConditionTree::cAIConditionTree() {
@@ -41,6 +90,17 @@ cAIConditionTree::~cAIConditionTree() {
     destroyTreeList();
 }
 
+void cAIConditionTree::destroyTreeList() {
+    if (mTreeList != nullptr) {
+        for (u32 i = 0; i < mTreeNum; i++) {
+            delete mTreeList[i].mpRootNode;
+        }
+        delete[] mTreeList;
+    }
+    mTreeNum = 0;
+    mTreeList = nullptr;
+}
+
 void cAIConditionTree::setReferenceObject(MtObject* pObj) {
     mReferenceObjectProperty.clear();
     mpReferenceObject = pObj;
@@ -53,82 +113,6 @@ void cAIConditionTree::setReferenceObject(MtObject* pObj) {
 __attribute__((weak)) bool cAIConditionTree::setResource(rAIConditionTree* pResource) {
     DDON_STUB("cAIConditionTree::setResource")
     return {};
-}
-
-bool cAIConditionTree::getResultByBool() {
-    switch (mResultType - 1u) {
-        case 0:
-        {
-            return mResultBool;
-        }
-        case 1:
-        {
-            return mResultS32 != 0;
-        }
-        case 3:
-        {
-            return mResultS32 != 0;
-        }
-        case 5:
-        {
-            return mResultS32 == 1;
-        }
-        case 6:
-        {
-            return mResultS64 != 0;
-        }
-        default:
-        {
-            return false;
-        }
-    }
-}
-
-bool cAIConditionTree::operate(u32 id) {
-    // Approximate from the ELF
-    u32 v0_1 = mTreeNum;
-    bool v2_0;
-    if (v0_1 != 0) {
-        TreeInfo* v0_3 = mTreeList;
-        TreeInfo* p0_0 = v0_3;
-        for (unsigned int i0_2 = 0;;) {
-            if (p0_0->mName.mId != id) {
-                if ((i0_2 + 1u) < v0_1) {
-                    p0_0 += 1;
-                    i0_2 = i0_2 + 1u;
-                } else {
-                    break;
-                }
-            } else {
-                if ((&v0_3[i0_2]) != nullptr) {
-                    v2_0 = operate(&v0_3[i0_2]);
-                } else {
-                    v2_0 = false;
-                }
-                return v2_0;
-            }
-        }
-        v2_0 = false;
-    } else {
-        v2_0 = false;
-    }
-    return v2_0;
-}
-
-__attribute__((weak)) bool cAIConditionTree::operate(cAIConditionTree::TreeInfo* pTree) {
-    DDON_STUB("cAIConditionTree::operate")
-    return {};
-}
-
-void cAIConditionTree::destroyTreeList() {
-    if (mTreeList != nullptr) {
-        for (u32 i = 0; i < mTreeNum; i++) {
-            delete mTreeList[i].mpRootNode;
-        }
-        delete[] mTreeList;
-    }
-    mTreeNum = 0;
-    mTreeList = nullptr;
 }
 
 cAIConditionTreeNode* cAIConditionTree::createWorkNode(rAIConditionTreeNode* pResNode) {
@@ -160,26 +144,95 @@ cAIConditionTreeNode* cAIConditionTree::createWorkNode(rAIConditionTreeNode* pRe
     return pWorkNode;
 }
 
-MtObject* cAIConditionTree::MyDTI::newInstance() const {
-    return new (16u) cAIConditionTree;
+bool cAIConditionTree::operate(cAIConditionTree::TreeInfo* pTree) {
+    cAIConditionTreeNode* pRootNode = pTree->mpRootNode;
+    if (pRootNode == nullptr) {
+        return false;
+    }
+    if (!pRootNode->operate(this)) {
+        return false;
+    }
+    mResultType = pRootNode->getValueType();
+    switch (mResultType) {
+    case rAIConditionTreeNode::VTYPE_BOOL:
+        mResultBool = pRootNode->getBool();
+        return true;
+    case rAIConditionTreeNode::VTYPE_S32:
+        mResultS32 = pRootNode->getS32();
+        return true;
+    case rAIConditionTreeNode::VTYPE_S64:
+        mResultS64 = pRootNode->getS64();
+        return true;
+    case rAIConditionTreeNode::VTYPE_F32:
+        mResultF32 = pRootNode->getF32();
+        return true;
+    case rAIConditionTreeNode::VTYPE_F64:
+        mResultF64 = pRootNode->getF64();
+        return true;
+    case rAIConditionTreeNode::VTYPE_BITNO:
+        mResultS32 = pRootNode->getBitNo();
+        return true;
+    case rAIConditionTreeNode::VTYPE_STRING:
+    {
+        MT_CTSTR str = pRootNode->getString();
+        if (mResultString.ptr() != str) {
+            mResultString.release();
+            if (str == nullptr) {
+                mResultString.value = nullptr;
+            } else {
+                mResultString.create(str);
+            }
+        }
+        return true;
+    }
+    case rAIConditionTreeNode::VTYPE_STATE:
+        mResultS32 = pRootNode->getState();
+        return true;
+    default:
+        mResultType = rAIConditionTreeNode::VTYPE_UNDEFINED;
+        return false;
+    }
 }
 
-const MtDTI& cAIConditionTree::TreeInfo::getDTI() const {
-    return cAIConditionTree::TreeInfo::DTI;
+bool cAIConditionTree::operate(u32 id) {
+    TreeInfo* pInfo = searchTree(id);
+    if (pInfo == nullptr) {
+        return false;
+    }
+    return operate(pInfo);
 }
 
-__attribute__((weak)) MtObject* cAIConditionTree::TreeInfo::MyDTI::newInstance() const {
-    DDON_STUB("cAIConditionTree::TreeInfo::MyDTI::newInstance")
-    return nullptr;
+bool cAIConditionTree::getResultByBool() {
+    switch (mResultType - 1u) {
+        case 0:
+        {
+            return mResultBool;
+        }
+        case 1:
+        {
+            return mResultS32 != 0;
+        }
+        case 3:
+        {
+            return mResultS32 != 0;
+        }
+        case 5:
+        {
+            return mResultS32 == 1;
+        }
+        case 6:
+        {
+            return mResultS64 != 0;
+        }
+        default:
+        {
+            return false;
+        }
+    }
 }
 
-const MtDTI& cAIConditionTree::OperationWorkNode::getDTI() const {
-    return cAIConditionTree::OperationWorkNode::DTI;
-}
-
-cAIConditionTree::OperationWorkNode::~OperationWorkNode() {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::~OperationWorkNode")
-    /* stub */
+MtObject* cAIConditionTree::OperationWorkNode::MyDTI::newInstance() const {
+    return new (16u) cAIConditionTree::OperationWorkNode;
 }
 
 bool cAIConditionTree::OperationWorkNode::operate(cAIConditionTree* pOwner) {
@@ -205,14 +258,6 @@ bool cAIConditionTree::OperationWorkNode::operate(cAIConditionTree* pOwner) {
     }
     mResult = result;
     return true;
-}
-
-rAIConditionTreeNode::VALUE_TYPE cAIConditionTree::OperationWorkNode::getValueType() {
-    return rAIConditionTreeNode::VTYPE_STATE;
-}
-
-s32 cAIConditionTree::OperationWorkNode::getState() {
-    return static_cast<s32>(mResult);
 }
 
 rAIConditionTreeNode::STATE_TYPE cAIConditionTree::OperationWorkNode::compare(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR, u32 ope) {
@@ -354,19 +399,350 @@ rAIConditionTreeNode::STATE_TYPE cAIConditionTree::OperationWorkNode::compare(cA
     }
 }
 
-__attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareEqual(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::compareEqual")
-    return {};
+bool cAIConditionTree::OperationWorkNode::compareEqual(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
+    if (pNodeL == nullptr || pNodeR == nullptr) {
+        return false;
+    }
+    switch (pNodeL->getValueType()) {
+    case rAIConditionTreeNode::VTYPE_BOOL: {
+        bool lparam = pNodeL->getBool();
+        bool rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL: rparam = pNodeR->getBool(); break;
+        case rAIConditionTreeNode::VTYPE_S32: rparam = pNodeR->getS32(); break;
+        case rAIConditionTreeNode::VTYPE_S64: rparam = pNodeR->getS64(); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = pNodeR->getBitNo(); break;
+        case rAIConditionTreeNode::VTYPE_STATE: rparam = pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE; break;
+        default: return false;
+        }
+        if (lparam == rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_S32: {
+        s32 lparam = pNodeL->getS32();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL: rparam = -static_cast<s32>(pNodeR->getBool()); break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64: rparam = pNodeR->getS32(); break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64: rparam = static_cast<s32>(pNodeR->getF32()); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = pNodeR->getBitNo(); break;
+        case rAIConditionTreeNode::VTYPE_STATE: rparam = -(pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE); break;
+        default: return false;
+        }
+        if (lparam == rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_S64: {
+        s64 lparam = pNodeL->getS64();
+        s64 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL: rparam = -static_cast<s64>(pNodeR->getBool()); break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64: rparam = pNodeR->getS64(); break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64: rparam = static_cast<s64>(pNodeR->getF64()); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = pNodeR->getBitNo(); break;
+        case rAIConditionTreeNode::VTYPE_STATE: rparam = -static_cast<s64>(pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE); break;
+        default: return false;
+        }
+        if (lparam == rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_F32: {
+        f32 lparam = pNodeL->getF32();
+        f32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32: rparam = static_cast<f32>(pNodeR->getS32()); break;
+        case rAIConditionTreeNode::VTYPE_S64: rparam = static_cast<f32>(pNodeR->getS64()); break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64: rparam = pNodeR->getF32(); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = static_cast<f32>(pNodeR->getBitNo()); break;
+        default: return false;
+        }
+        if (lparam == rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_F64: {
+        f64 lparam = pNodeL->getF64();
+        f64 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32: rparam = static_cast<f64>(pNodeR->getS32()); break;
+        case rAIConditionTreeNode::VTYPE_S64: rparam = static_cast<f64>(pNodeR->getS64()); break;
+        case rAIConditionTreeNode::VTYPE_F32: rparam = pNodeR->getF32(); break;
+        case rAIConditionTreeNode::VTYPE_F64: rparam = pNodeR->getF64(); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = static_cast<f64>(pNodeR->getBitNo()); break;
+        default: return false;
+        }
+        if (lparam == rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_STRING: {
+        MtString lparam = pNodeL->getString();
+        if (pNodeR->getValueType() != rAIConditionTreeNode::VTYPE_STRING) { return false; }
+        if (lparam.compare(pNodeR->getString()) == 0) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_BITNO: {
+        s32 lparam = pNodeL->getBitNo();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL: rparam = -static_cast<s32>(pNodeR->getBool()); break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64: rparam = pNodeR->getS32(); break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64: rparam = static_cast<s32>(pNodeR->getF32()); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = pNodeR->getBitNo(); break;
+        case rAIConditionTreeNode::VTYPE_STATE: rparam = -(pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE); break;
+        default: return false;
+        }
+        if (lparam == rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_STATE: {
+        s32 lparam = pNodeL->getState();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL: rparam = pNodeR->getBool(); break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64: rparam = pNodeR->getS32() != 0; break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = pNodeR->getBitNo() != 0; break;
+        case rAIConditionTreeNode::VTYPE_STATE: rparam = pNodeR->getState(); break;
+        default: return false;
+        }
+        if (lparam == rparam) { return true; }
+        break;
+    }
+    default: break;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareLess(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::compareLess")
-    return {};
+bool cAIConditionTree::OperationWorkNode::compareLess(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
+    if (pNodeL == nullptr || pNodeR == nullptr) {
+        return false;
+    }
+    switch (pNodeL->getValueType()) {
+    case rAIConditionTreeNode::VTYPE_S32: {
+        s32 lparam = pNodeL->getS32();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS32();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s32>(pNodeR->getF32());
+            break;
+        case rAIConditionTreeNode::VTYPE_BITNO:
+            rparam = pNodeR->getBitNo();
+            break;
+        default:
+            return false;
+        }
+        if (lparam < rparam) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_S64: {
+        s64 lparam = pNodeL->getS64();
+        s64 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS64();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s64>(pNodeR->getF64());
+            break;
+        case rAIConditionTreeNode::VTYPE_BITNO:
+            rparam = pNodeR->getBitNo();
+            break;
+        default:
+            return false;
+        }
+        if (lparam < rparam) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_F32: {
+        f32 lparam = pNodeL->getF32();
+        f32 rparam = 0.0f;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = static_cast<f32>(pNodeR->getS32());
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = pNodeR->getF32();
+            break;
+        case rAIConditionTreeNode::VTYPE_BITNO:
+            rparam = static_cast<f32>(pNodeR->getBitNo());
+            break;
+        default:
+            return false;
+        }
+        if (lparam < rparam) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_F64: {
+        f64 lparam = pNodeL->getF64();
+        f64 rparam = 0.0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = static_cast<f64>(pNodeR->getS64());
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = pNodeR->getF64();
+            break;
+        case rAIConditionTreeNode::VTYPE_BITNO:
+            rparam = static_cast<f64>(pNodeR->getBitNo());
+            break;
+        default:
+            return false;
+        }
+        if (lparam < rparam) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_STRING: {
+        MtString lparam(pNodeL->getString());
+        if (pNodeR->getValueType() != rAIConditionTreeNode::VTYPE_STRING) {
+            return false;
+        }
+        MtString rparam(pNodeL->getString());
+        if (lparam < rparam) {
+            return true;
+        }
+    }
+    break;
+    case rAIConditionTreeNode::VTYPE_BITNO: {
+        s32 lparam = pNodeL->getBitNo();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS32();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s32>(pNodeR->getF32());
+            break;
+        case rAIConditionTreeNode::VTYPE_BITNO:
+            rparam = pNodeR->getBitNo();
+            break;
+        default:
+            return false;
+        }
+        if (lparam < rparam) {
+            return true;
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareGreater(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::compareGreater")
-    return {};
+bool cAIConditionTree::OperationWorkNode::compareGreater(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
+    if (!pNodeL || !pNodeR) {
+        return false;
+    }
+    switch (pNodeL->getValueType()) {
+    case rAIConditionTreeNode::VTYPE_S32: {
+        s32 lparam = pNodeL->getS32();
+        s32 rparam;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64: rparam = pNodeR->getS32(); break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64: rparam = static_cast<s32>(pNodeR->getF32()); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = pNodeR->getBitNo(); break;
+        default: return false;
+        }
+        if (lparam > rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_S64: {
+        s64 lparam = pNodeL->getS64();
+        s64 rparam;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64: rparam = pNodeR->getS64(); break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64: rparam = static_cast<s64>(pNodeR->getF64()); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = pNodeR->getBitNo(); break;
+        default: return false;
+        }
+        if (lparam > rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_F32: {
+        f32 lparam = pNodeL->getF32();
+        f32 rparam;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64: rparam = static_cast<f32>(pNodeR->getS32()); break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64: rparam = pNodeR->getF32(); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = static_cast<f32>(pNodeR->getBitNo()); break;
+        default: return false;
+        }
+        if (lparam > rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_F64: {
+        f64 lparam = pNodeL->getF64();
+        f64 rparam;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64: rparam = static_cast<f64>(pNodeR->getS64()); break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64: rparam = pNodeR->getF64(); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = static_cast<f64>(pNodeR->getBitNo()); break;
+        default: return false;
+        }
+        if (lparam > rparam) { return true; }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_STRING: {
+        MtString lparam = pNodeL->getString();
+        MtString rparam = pNodeR->getString();
+        if (pNodeR->getValueType() == rAIConditionTreeNode::VTYPE_STRING) {
+            if (lparam.compare(rparam) <= 0) { break; }
+            return true;
+        }
+        return false;
+    }
+    case rAIConditionTreeNode::VTYPE_BITNO: {
+        s32 lparam = pNodeL->getBitNo();
+        s32 rparam;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64: rparam = pNodeR->getS32(); break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64: rparam = static_cast<s32>(pNodeR->getF32()); break;
+        case rAIConditionTreeNode::VTYPE_BITNO: rparam = pNodeR->getBitNo(); break;
+        default: return false;
+        }
+        if (lparam > rparam) { return true; }
+        break;
+    }
+    default: break;
+    }
+    return false;
 }
 
 bool cAIConditionTree::OperationWorkNode::compareBitOnAnd(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
@@ -501,28 +877,518 @@ bool cAIConditionTree::OperationWorkNode::compareBitOnOr(cAIConditionTreeNode* p
     return false;
 }
 
-__attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareAnd(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::compareAnd")
-    return {};
+bool cAIConditionTree::OperationWorkNode::compareAnd(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
+    if (pNodeL == nullptr || pNodeR == nullptr) {
+        return false;
+    }
+    switch (pNodeL->getValueType()) {
+    case rAIConditionTreeNode::VTYPE_BOOL: {
+        bool lparam = pNodeL->getBool();
+        bool rparam = false;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool();
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = (pNodeR->getS32() != 0);
+            break;
+        case rAIConditionTreeNode::VTYPE_BITNO:
+            rparam = (pNodeR->getBitNo() != 0);
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE);
+            break;
+        default:
+            return false;
+        }
+        if (rparam && lparam) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_S32:
+    case rAIConditionTreeNode::VTYPE_BITNO: {
+        s32 lparam = pNodeL->getS32();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? -1 : 0;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_BITNO:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS32();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s32>(pNodeR->getF32());
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE) ? -1 : 0;
+            break;
+        default:
+            return false;
+        }
+        if (lparam & rparam) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_S64: {
+        s64 lparam = pNodeL->getS64();
+        s64 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? -1 : 0;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_BITNO:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS64();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s64>(pNodeR->getF64());
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE) ? -1 : 0;
+            break;
+        default:
+            return false;
+        }
+        if (lparam & rparam) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_STATE: {
+        s32 lparam = pNodeL->getState();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? rAIConditionTreeNode::STATE_TRUE : rAIConditionTreeNode::STATE_FALSE;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = (pNodeR->getS32() != 0) ? rAIConditionTreeNode::STATE_TRUE : rAIConditionTreeNode::STATE_FALSE;
+            break;
+        case rAIConditionTreeNode::VTYPE_BITNO:
+            rparam = (pNodeR->getBitNo() != 0) ? rAIConditionTreeNode::STATE_TRUE : rAIConditionTreeNode::STATE_FALSE;
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = pNodeR->getState();
+            break;
+        default:
+            return false;
+        }
+        if (lparam == rAIConditionTreeNode::STATE_TRUE && rparam == rAIConditionTreeNode::STATE_TRUE) {
+            return true;
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cAIConditionTree::OperationWorkNode::compareOr(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::compareOr")
-    return {};
+bool cAIConditionTree::OperationWorkNode::compareOr(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR) {
+    if (pNodeL == nullptr || pNodeR == nullptr) {
+        return false;
+    }
+    switch (pNodeL->getValueType()) {
+    case rAIConditionTreeNode::VTYPE_S32:
+    case rAIConditionTreeNode::VTYPE_BITNO: {
+        s32 lparam = pNodeL->getS32();
+        s32 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? -1 : 0;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_BITNO:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS32();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s32>(pNodeR->getF32());
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE) ? -1 : 0;
+            break;
+        default:
+            return false;
+        }
+        if (lparam | rparam) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_BOOL: {
+        bool lparam = pNodeL->getBool();
+        bool rparam = false;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool();
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = (pNodeR->getS32() != 0);
+            break;
+        case rAIConditionTreeNode::VTYPE_BITNO:
+            rparam = (pNodeR->getBitNo() != 0);
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE);
+            break;
+        default:
+            return false;
+        }
+        if (!lparam) {
+            if (!rparam) {
+                break;
+            }
+        }
+        return true;
+    }
+    case rAIConditionTreeNode::VTYPE_STATE: {
+        s32 lparam = pNodeL->getState();
+        s32 rparam = rAIConditionTreeNode::STATE_FALSE;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? rAIConditionTreeNode::STATE_TRUE : rAIConditionTreeNode::STATE_FALSE;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+            rparam = (pNodeR->getS32() != 0) ? rAIConditionTreeNode::STATE_TRUE : rAIConditionTreeNode::STATE_FALSE;
+            break;
+        case rAIConditionTreeNode::VTYPE_BITNO:
+            rparam = (pNodeR->getBitNo() != 0) ? rAIConditionTreeNode::STATE_TRUE : rAIConditionTreeNode::STATE_FALSE;
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = pNodeR->getState();
+            break;
+        default:
+            return false;
+        }
+        if (lparam == rAIConditionTreeNode::STATE_TRUE || rparam == rAIConditionTreeNode::STATE_TRUE) {
+            return true;
+        }
+        break;
+    }
+    case rAIConditionTreeNode::VTYPE_S64: {
+        s64 lparam = pNodeL->getS64();
+        s64 rparam = 0;
+        switch (pNodeR->getValueType()) {
+        case rAIConditionTreeNode::VTYPE_BOOL:
+            rparam = pNodeR->getBool() ? -1 : 0;
+            break;
+        case rAIConditionTreeNode::VTYPE_S32:
+        case rAIConditionTreeNode::VTYPE_BITNO:
+        case rAIConditionTreeNode::VTYPE_S64:
+            rparam = pNodeR->getS64();
+            break;
+        case rAIConditionTreeNode::VTYPE_F32:
+        case rAIConditionTreeNode::VTYPE_F64:
+            rparam = static_cast<s64>(pNodeR->getF64());
+            break;
+        case rAIConditionTreeNode::VTYPE_STATE:
+            rparam = (pNodeR->getState() == rAIConditionTreeNode::STATE_TRUE) ? -1 : 0;
+            break;
+        default:
+            return false;
+        }
+        if (lparam | rparam) {
+            return true;
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    return false;
 }
 
-__attribute__((weak)) MtObject* cAIConditionTree::OperationWorkNode::MyDTI::newInstance() const {
-    DDON_STUB("cAIConditionTree::OperationWorkNode::MyDTI::newInstance")
+MtObject* cAIConditionTree::ConstWorkNode::MyDTI::newInstance() const {
+    return new (16u) cAIConditionTree::ConstWorkNode;
+}
+
+MtObject* cAIConditionTree::ConstEnumWorkNode::MyDTI::newInstance() const {
+    return new (16u) cAIConditionTree::ConstEnumWorkNode;
+}
+
+void cAIConditionTree::ConstEnumWorkNode::setup() {
+    rAIConditionTree::ConstEnumNode* pRes = static_cast<rAIConditionTree::ConstEnumNode*>(mpResource);
+    if (pRes != nullptr) {
+        alignas(nAI::EnumProp) unsigned char t1[sizeof(nAI::EnumProp)];
+        // workaround
+        nAI::EnumProp* prop = new (t1) nAI::EnumProp(pRes->mValue);
+        prop->open();
+        mValue = prop->mValue;
+        alignas(nAI::EnumProp) unsigned char t2[sizeof(nAI::EnumProp)];
+        // workaround
+        *reinterpret_cast<void**>(t1) = *reinterpret_cast<void**>(new (t2) nAI::EnumProp());
+        reinterpret_cast<MtString*>(t1 + 0x18)->~MtString();
+        reinterpret_cast<MtString*>(t1 + 0x10)->~MtString();
+    }
+}
+
+MtObject* cAIConditionTree::VariableWorkNode::MyDTI::newInstance() const {
+    return new (16u) VariableWorkNode;
+}
+
+void cAIConditionTree::VariableWorkNode::setup() {
+    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
+    if (pRes != nullptr) {
+        if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(pRes) + 0x88)) {
+            alignas(nAI::EnumProp) unsigned char t1[sizeof(nAI::EnumProp)];
+            // workaround
+            nAI::EnumProp* prop = new (t1) nAI::EnumProp(*reinterpret_cast<nAI::EnumProp*>(reinterpret_cast<char*>(pRes) + 0x90));
+            prop->open();
+            mIndexFromEnum = prop->mValue;
+            alignas(nAI::EnumProp) unsigned char t2[sizeof(nAI::EnumProp)];
+            // workaround
+            *reinterpret_cast<void**>(t1) = *reinterpret_cast<void**>(new (t2) nAI::EnumProp());
+            reinterpret_cast<MtString*>(t1 + 0x18)->~MtString();
+            reinterpret_cast<MtString*>(t1 + 0x10)->~MtString();
+        }
+    }
+}
+
+bool cAIConditionTree::VariableWorkNode::operate(cAIConditionTree* pOwner) {
+    if (mpChildList) {
+        for (u32 i = 0; i < mChildNum; i++) {
+            if (mpChildList[i] && !mpChildList[i]->operate(pOwner)) {
+                return false;
+            }
+        }
+    }
+    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
+    if (!mHasProperty) {
+        if (!getVariableProperty(mProperty, pRes->mVariable, pOwner)) {
+            return false;
+        }
+        mHasProperty = true;
+    }
+    if (mProperty.isArray()) {
+        u32 index = pRes->mIndex;
+        if (pRes->mUseEnumIndex) {
+            index = mIndexFromEnum;
+        }
+        if (pRes->mIsDynamicIndex) {
+            MtProperty indexProp;
+            indexProp.setName("");
+            if (!getVariableProperty(indexProp, pRes->mIndexVariable, pOwner)) {
+                return false;
+            }
+            switch (indexProp.getType()) {
+            case MtProperty::TYPE_U8: case MtProperty::TYPE_U16: case MtProperty::TYPE_U32:
+            case MtProperty::TYPE_S8: case MtProperty::TYPE_S16: case MtProperty::TYPE_S32:
+                index = indexProp.getInteger();
+                break;
+            case MtProperty::TYPE_U64: case MtProperty::TYPE_S64:
+                index = indexProp.getS64();
+                break;
+            case MtProperty::TYPE_F32:
+                index = static_cast<s32>(indexProp.getFloat());
+                break;
+            case MtProperty::TYPE_F64:
+                index = static_cast<s32>(indexProp.getF64());
+                break;
+            default:
+                return false;
+            }
+        }
+        if (index >= mProperty.getCount()) {
+            return false;
+        }
+        mProperty.setIndex(index);
+    } else {
+        mProperty.setIndex(0);
+    }
+    switch (mProperty.getType()) {
+    case MtProperty::TYPE_BOOL:
+        mValueType = rAIConditionTreeNode::VTYPE_BOOL;
+        mBoolean = mProperty.getBool();
+        break;
+    case MtProperty::TYPE_U8: case MtProperty::TYPE_U16: case MtProperty::TYPE_U32:
+    case MtProperty::TYPE_S8: case MtProperty::TYPE_S16: case MtProperty::TYPE_S32:
+        mValueType = rAIConditionTreeNode::VTYPE_S32;
+        mS32 = mProperty.getInteger();
+        break;
+    case MtProperty::TYPE_U64: case MtProperty::TYPE_S64:
+        mValueType = rAIConditionTreeNode::VTYPE_S64;
+        mS64 = mProperty.getS64();
+        break;
+    case MtProperty::TYPE_F32:
+        mValueType = rAIConditionTreeNode::VTYPE_F32;
+        mF32 = mProperty.getFloat();
+        break;
+    case MtProperty::TYPE_F64:
+        mValueType = rAIConditionTreeNode::VTYPE_F64;
+        mF64 = mProperty.getF64();
+        break;
+    case MtProperty::TYPE_STRING:
+        mValueType = rAIConditionTreeNode::VTYPE_STRING;
+        mString = mProperty.getString();
+        break;
+    default:
+        mValueType = rAIConditionTreeNode::VTYPE_UNDEFINED;
+        break;
+    }
+    return true;
+}
+
+bool cAIConditionTree::VariableWorkNode::getVariableProperty(MtProperty& prop, const rAIConditionTree::VariableNode::VariableInfo& val, cAIConditionTree* pOwner) {
+    if (val.mIsSingletonOwner) {
+        if (cAISvUserProcess::getInstance(nullptr) == nullptr) {
+            return false;
+        }
+        cAISvUserProcess::UserObjectInfo* pInfo = cAISvUserProcess::getInstance(nullptr)->searchUserObjectInfo(val.mOwnerName.ptr());
+        if (pInfo == nullptr) {
+            return false;
+        }
+        if (!pInfo->isSingleton()) {
+            return false;
+        }
+        MtProperty* pp = pInfo->getObjectProperty().find(val.mPropertyName.ptr());
+        if (pp != nullptr) {
+            prop = *pp;
+        }
+    } else {
+        MtProperty* pp = pOwner->getReferenceObjectProperty().find(val.mPropertyName.ptr());
+        if (pp != nullptr) {
+            prop = *pp;
+        }
+    }
+    return true;
+}
+
+s32 cAIConditionTree::VariableWorkNode::getS32() {
+    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
+    return pRes->mIsBitNo ? 1 << mS32 : mS32;
+}
+
+s64 cAIConditionTree::VariableWorkNode::getS64() {
+    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
+    if (!pRes->mIsBitNo) {
+        return mS64;
+    } else {
+        return static_cast<s64>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mS64) & 63));
+    }
+}
+
+const MtDTI& cAIConditionTreeNode::getDTI() const {
+    return cAIConditionTreeNode::DTI;
+}
+
+rAIConditionTreeNode::VALUE_TYPE cAIConditionTreeNode::getValueType() {
+    return rAIConditionTreeNode::VTYPE_UNDEFINED;
+}
+
+bool cAIConditionTreeNode::getBool() {
+    return false;
+}
+
+s32 cAIConditionTreeNode::getS32() {
+    return 0;
+}
+
+s64 cAIConditionTreeNode::getS64() {
+    return 0;
+}
+
+f32 cAIConditionTreeNode::getF32() {
+    return 0.0f;
+}
+
+f64 cAIConditionTreeNode::getF64() {
+    return 0.0;
+}
+
+s32 cAIConditionTreeNode::getBitNo() {
+    return 0;
+}
+
+MT_CTSTR cAIConditionTreeNode::getString() {
     return nullptr;
+}
+
+s32 cAIConditionTreeNode::getState() {
+    return 0;
+}
+
+const MtDTI& cAIConditionTree::OperationWorkNode::getDTI() const {
+    return cAIConditionTree::OperationWorkNode::DTI;
+}
+
+rAIConditionTreeNode::VALUE_TYPE cAIConditionTree::OperationWorkNode::getValueType() {
+    return rAIConditionTreeNode::VTYPE_STATE;
+}
+
+s32 cAIConditionTree::OperationWorkNode::getState() {
+    return static_cast<s32>(mResult);
+}
+
+const MtDTI& cAIConditionTree::ConstEnumWorkNode::getDTI() const {
+    return cAIConditionTree::ConstEnumWorkNode::DTI;
+}
+
+bool cAIConditionTree::ConstEnumWorkNode::operate(cAIConditionTree* pOwner) {
+    return true;
+}
+
+rAIConditionTreeNode::VALUE_TYPE cAIConditionTree::ConstEnumWorkNode::getValueType() {
+    if (mpResource != nullptr) {
+        return mpResource->getValueType();
+    } else {
+        return rAIConditionTreeNode::VTYPE_UNDEFINED;
+    }
+}
+
+s32 cAIConditionTree::ConstEnumWorkNode::getS32() {
+    return mValue;
+}
+
+const MtDTI& cAIConditionTree::VariableWorkNode::getDTI() const {
+    return cAIConditionTree::VariableWorkNode::DTI;
+}
+
+rAIConditionTreeNode::VALUE_TYPE cAIConditionTree::VariableWorkNode::getValueType() {
+    return mValueType;
+}
+
+bool cAIConditionTree::VariableWorkNode::getBool() {
+    return mBoolean;
+}
+
+f32 cAIConditionTree::VariableWorkNode::getF32() {
+    return mF32;
+}
+
+f64 cAIConditionTree::VariableWorkNode::getF64() {
+    return mF64;
+}
+
+s32 cAIConditionTree::VariableWorkNode::getBitNo() {
+    return mS32;
+}
+
+MT_CTSTR cAIConditionTree::VariableWorkNode::getString() {
+    return mString.ptr();
+}
+
+s32 cAIConditionTree::VariableWorkNode::getState() {
+    return mS32;
+}
+
+const MtDTI& cAIConditionTree::getDTI() const {
+    return cAIConditionTree::DTI;
 }
 
 const MtDTI& cAIConditionTree::ConstWorkNode::getDTI() const {
     return cAIConditionTree::ConstWorkNode::DTI;
-}
-
-cAIConditionTree::ConstWorkNode::~ConstWorkNode() {
-    DDON_STUB("cAIConditionTree::ConstWorkNode::~ConstWorkNode")
-    /* stub */
 }
 
 bool cAIConditionTree::ConstWorkNode::operate(cAIConditionTree* pOwner) {
@@ -601,229 +1467,8 @@ s32 cAIConditionTree::ConstWorkNode::getState() {
     }
 }
 
-__attribute__((weak)) MtObject* cAIConditionTree::ConstWorkNode::MyDTI::newInstance() const {
-    DDON_STUB("cAIConditionTree::ConstWorkNode::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cAIConditionTree::ConstEnumWorkNode::getDTI() const {
-    return cAIConditionTree::ConstEnumWorkNode::DTI;
-}
-
-cAIConditionTree::ConstEnumWorkNode::~ConstEnumWorkNode() {
-    DDON_STUB("cAIConditionTree::ConstEnumWorkNode::~ConstEnumWorkNode")
-    /* stub */
-}
-
-void cAIConditionTree::ConstEnumWorkNode::setup() {
-    rAIConditionTree::ConstEnumNode* pRes = static_cast<rAIConditionTree::ConstEnumNode*>(mpResource);
-    if (pRes != nullptr) {
-        alignas(nAI::EnumProp) unsigned char t1[sizeof(nAI::EnumProp)];
-        // workaround
-        nAI::EnumProp* prop = new (t1) nAI::EnumProp(pRes->mValue);
-        prop->open();
-        mValue = prop->mValue;
-        alignas(nAI::EnumProp) unsigned char t2[sizeof(nAI::EnumProp)];
-        // workaround
-        *reinterpret_cast<void**>(t1) = *reinterpret_cast<void**>(new (t2) nAI::EnumProp());
-        reinterpret_cast<MtString*>(t1 + 0x18)->~MtString();
-        reinterpret_cast<MtString*>(t1 + 0x10)->~MtString();
-    }
-}
-
-bool cAIConditionTree::ConstEnumWorkNode::operate(cAIConditionTree* pOwner) {
-    return true;
-}
-
-rAIConditionTreeNode::VALUE_TYPE cAIConditionTree::ConstEnumWorkNode::getValueType() {
-    if (mpResource != nullptr) {
-        return mpResource->getValueType();
-    } else {
-        return rAIConditionTreeNode::VTYPE_UNDEFINED;
-    }
-}
-
-s32 cAIConditionTree::ConstEnumWorkNode::getS32() {
-    return mValue;
-}
-
-__attribute__((weak)) MtObject* cAIConditionTree::ConstEnumWorkNode::MyDTI::newInstance() const {
-    DDON_STUB("cAIConditionTree::ConstEnumWorkNode::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cAIConditionTree::VariableWorkNode::getDTI() const {
-    return cAIConditionTree::VariableWorkNode::DTI;
-}
-
-__attribute__((noinline)) cAIConditionTree::VariableWorkNode::~VariableWorkNode() {
-    DDON_STUB("cAIConditionTree::VariableWorkNode::~VariableWorkNode")
-    /* stub */
-}
-
-void cAIConditionTree::VariableWorkNode::setup() {
-    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
-    if (pRes != nullptr) {
-        if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(pRes) + 0x88)) {
-            alignas(nAI::EnumProp) unsigned char t1[sizeof(nAI::EnumProp)];
-            // workaround
-            nAI::EnumProp* prop = new (t1) nAI::EnumProp(*reinterpret_cast<nAI::EnumProp*>(reinterpret_cast<char*>(pRes) + 0x90));
-            prop->open();
-            mIndexFromEnum = prop->mValue;
-            alignas(nAI::EnumProp) unsigned char t2[sizeof(nAI::EnumProp)];
-            // workaround
-            *reinterpret_cast<void**>(t1) = *reinterpret_cast<void**>(new (t2) nAI::EnumProp());
-            reinterpret_cast<MtString*>(t1 + 0x18)->~MtString();
-            reinterpret_cast<MtString*>(t1 + 0x10)->~MtString();
-        }
-    }
-}
-
-__attribute__((weak)) bool cAIConditionTree::VariableWorkNode::operate(cAIConditionTree* pOwner) {
-    DDON_STUB("cAIConditionTree::VariableWorkNode::operate")
-    return {};
-}
-
-rAIConditionTreeNode::VALUE_TYPE cAIConditionTree::VariableWorkNode::getValueType() {
-    return mValueType;
-}
-
-bool cAIConditionTree::VariableWorkNode::getBool() {
-    return mBoolean;
-}
-
-s32 cAIConditionTree::VariableWorkNode::getS32() {
-    // Approximate from the ELF
-    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
-    if (!pRes->mIsBitNo) {
-        return mS32;
-    } else {
-        return static_cast<s32>(static_cast<unsigned int>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mS32) & 31)));
-    }
-}
-
-s64 cAIConditionTree::VariableWorkNode::getS64() {
-    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
-    if (!pRes->mIsBitNo) {
-        return mS64;
-    } else {
-        return static_cast<s64>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mS64) & 63));
-    }
-}
-
-f32 cAIConditionTree::VariableWorkNode::getF32() {
-    return mF32;
-}
-
-f64 cAIConditionTree::VariableWorkNode::getF64() {
-    return mF64;
-}
-
-s32 cAIConditionTree::VariableWorkNode::getBitNo() {
-    return mS32;
-}
-
-MT_CTSTR cAIConditionTree::VariableWorkNode::getString() {
-    return mString.ptr();
-}
-
-s32 cAIConditionTree::VariableWorkNode::getState() {
-    return mS32;
-}
-
-bool cAIConditionTree::VariableWorkNode::getVariableProperty(MtProperty& prop, const rAIConditionTree::VariableNode::VariableInfo& val, cAIConditionTree* pOwner) {
-    if (val.mIsSingletonOwner) {
-        if (cAISvUserProcess::getInstance(nullptr) == nullptr) {
-            return false;
-        }
-        cAISvUserProcess::UserObjectInfo* pInfo = cAISvUserProcess::getInstance(nullptr)->searchUserObjectInfo(val.mOwnerName.ptr());
-        if (pInfo == nullptr) {
-            return false;
-        }
-        if (!pInfo->isSingleton()) {
-            return false;
-        }
-        MtProperty* pp = pInfo->getObjectProperty().find(val.mPropertyName.ptr());
-        if (pp != nullptr) {
-            prop = *pp;
-        }
-    } else {
-        MtProperty* pp = pOwner->getReferenceObjectProperty().find(val.mPropertyName.ptr());
-        if (pp != nullptr) {
-            prop = *pp;
-        }
-    }
-    return true;
-}
-
-__attribute__((weak)) MtObject* cAIConditionTree::VariableWorkNode::MyDTI::newInstance() const {
-    DDON_STUB("cAIConditionTree::VariableWorkNode::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cAIConditionTreeNode::getDTI() const {
-    return cAIConditionTreeNode::DTI;
-}
-
-cAIConditionTreeNode::~cAIConditionTreeNode() {
-    destroyChildList();
-}
-
-bool cAIConditionTreeNode::createChildList(u32 num) {
-    destroyChildList();
-    if (num != 0) {
-        mpChildList = static_cast<cAIConditionTreeNode**>(getAllocator()->memAlloc(sizeof(cAIConditionTreeNode*) * num, 16u));
-        if (mpChildList == nullptr) {
-            return false;
-        }
-        mChildNum = num;
-        memset(mpChildList, 0, sizeof(cAIConditionTreeNode*) * num);
-    }
-    return true;
-}
-
-bool cAIConditionTreeNode::operate(cAIConditionTree* pOwner) {
-    return operateChild(pOwner);
-}
-
-rAIConditionTreeNode::VALUE_TYPE cAIConditionTreeNode::getValueType() {
-    return rAIConditionTreeNode::VTYPE_UNDEFINED;
-}
-
-bool cAIConditionTreeNode::getBool() {
-    return false;
-}
-
-s32 cAIConditionTreeNode::getS32() {
-    return 0;
-}
-
-s64 cAIConditionTreeNode::getS64() {
-    return 0;
-}
-
-f32 cAIConditionTreeNode::getF32() {
-    return 0.0f;
-}
-
-f64 cAIConditionTreeNode::getF64() {
-    return 0.0;
-}
-
-s32 cAIConditionTreeNode::getBitNo() {
-    return 0;
-}
-
-MT_CTSTR cAIConditionTreeNode::getString() {
-    return nullptr;
-}
-
-s32 cAIConditionTreeNode::getState() {
-    return 0;
-}
-
-MtObject* cAIConditionTreeNode::MyDTI::newInstance() const {
-    return new (16u) cAIConditionTreeNode;
+const MtDTI& cAIConditionTree::TreeInfo::getDTI() const {
+    return cAIConditionTree::TreeInfo::DTI;
 }
 
 inline cAIConditionTreeNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -859,9 +1504,43 @@ inline void* cAIConditionTree::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAIConditionTree::DTI)->memAlloc(sz, align, ::cAIConditionTree::DTI.getID());
 }
 
+inline cAIConditionTree::TreeInfo* cAIConditionTree::searchTree(u32 id) {
+    for (u32 i = 0; i < mTreeNum; i++) {
+        if (mTreeList[i].mName.mId == id) {
+            return &mTreeList[i];
+        }
+    }
+    return nullptr;
+}
+
+inline void* cAIConditionTree::ConstEnumWorkNode::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::cAIConditionTree::ConstEnumWorkNode::DTI.::MtDTI::getID());
+}
+
+inline void* cAIConditionTree::ConstWorkNode::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::cAIConditionTree::ConstWorkNode::DTI.::MtDTI::getID());
+}
+
+inline void* cAIConditionTree::OperationWorkNode::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::cAIConditionTree::OperationWorkNode::DTI.::MtDTI::getID());
+}
+
 inline void cAIConditionTree::TreeInfo::operator delete[](void* p_addr) {
     // unproven
     ::MtMemoryAllocator::getAllocator(::cAIConditionTree::TreeInfo::DTI)->memFree(p_addr);
+}
+
+inline void* cAIConditionTree::TreeInfo::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::cAIConditionTree::TreeInfo::DTI.::MtDTI::getID());
+}
+
+inline void* cAIConditionTree::VariableWorkNode::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::cAIConditionTree::VariableWorkNode::DTI.getID());
 }
 
 inline void cAIConditionTreeNode::destroyChildList() {

@@ -38,8 +38,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIMapMini::getDTI() const {
-    return uGUIMapMini::DTI;
+inline uGUIMapMini::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMapMini::MyDTI uGUIMapMini::DTI("uGUIMapMini", &::uGUIMap::DTI, 15008ul, 0u, 0u);
+
+MtObject* uGUIMapMini::MyDTI::newInstance() const {
+    return new (16u) uGUIMapMini;
 }
 
 void* uGUIMapMini::operator new(size_t sz, u32 align) {
@@ -79,115 +83,6 @@ __attribute__((weak)) void uGUIMapMini::setup() {
     /* stub */
 }
 
-void uGUIMapMini::kill() {
-    this->uGUIMap::kill();
-}
-
-void uGUIMapMini::draw(cDraw* pDraw) {
-    mIsDrawMap = false;
-    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isPhotoMode()) {
-        if (static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu() != nullptr) {
-            if (mCtrlType == CTRLTYPE_MINI) {
-                return;
-            }
-        }
-    }
-    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSpecialUIF & sGUIExt::SPUIF_DOGMAORB) {
-        return;
-    }
-    uGUIMap::draw(pDraw);
-}
-
-void uGUIMapMini::updateInit() {
-    if (mpCtrlSize != nullptr) {
-        mpCtrlSize->setFocus(true);
-    }
-    if (mpCtrlZoom != nullptr) {
-        mpCtrlZoom->setFocus(true);
-    }
-    if (mpCtrlMarkerIdx != nullptr) {
-        mpCtrlMarkerIdx->setFocus(true);
-    }
-    if (mpCtrlMarker != nullptr) {
-        mpCtrlMarker->setFocus(true);
-    }
-    if (mpCtrlStart != nullptr) {
-        mpCtrlStart->setFocus(true);
-    }
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMapMini::updateWait);
-}
-
-void uGUIMapMini::updateWait() {
-    cStorageData& t0 = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData();
-    if (mpCtrlSize != nullptr) {
-        mpCtrlSize->setFocus(t0.mOptionSys.mActPltType == 0);
-    }
-    moveUpdate();
-    updateDisp();
-    updateBtnGuide();
-}
-
-__attribute__((weak)) void uGUIMapMini::moveInput() {
-    DDON_STUB("uGUIMapMini::moveInput")
-    /* stub */
-}
-
-void uGUIMapMini::moveEvent() {
-    // Approximate from the ELF
-    switch (getInputEvent() - 66u) {
-        case 0:
-        {
-            evSetFreeMarker();
-            break;
-        }
-        case 1:
-        {
-            evChangeFreeMarker();
-            break;
-        }
-        case 2:
-        {
-            evDirectLink();
-            break;
-        }
-        case 3:
-        {
-            if (sGame::getInstance()->mCharData.mCharData.mOption.mIsMiniMapAutoScale) {
-                if (mScaleLock) {
-                    mScaleLock = false;
-                } else {
-                    mScaleLock = true;
-                }
-            } else {
-                if (static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini() == 1) {
-                    static_cast<sGUIExt*>(sGUI::getInstance())->setMapModeMini(0u);
-                    clearUpdFrm();
-                } else {
-                    static_cast<sGUIExt*>(sGUI::getInstance())->setMapModeMini(1u);
-                    clearUpdFrm();
-                }
-                mSkipUpdateDisp = true;
-            }
-            break;
-        }
-        case 5:
-        {
-            bool t0 = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.isStayPlPos();
-            static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mIsStayPlPos = !t0;
-            if (t0 == true) {
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 16u);
-            } else {
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 15u);
-            }
-            break;
-        }
-        default:
-        {
-            break;
-        }
-    }
-}
-
 u32 uGUIMapMini::evCtrlSizeMove(cControl::Message* msg) {
     setInputEvent(69u);
     return 0;
@@ -210,14 +105,313 @@ u32 uGUIMapMini::evCtrlStart(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) void uGUIMapMini::updateBtnGuide() {
-    DDON_STUB("uGUIMapMini::updateBtnGuide")
-    /* stub */
+void uGUIMapMini::updateInit() {
+    if (mpCtrlSize != nullptr) {
+        mpCtrlSize->setFocus(true);
+    }
+    if (mpCtrlZoom != nullptr) {
+        mpCtrlZoom->setFocus(true);
+    }
+    if (mpCtrlMarkerIdx != nullptr) {
+        mpCtrlMarkerIdx->setFocus(true);
+    }
+    if (mpCtrlMarker != nullptr) {
+        mpCtrlMarker->setFocus(true);
+    }
+    if (mpCtrlStart != nullptr) {
+        mpCtrlStart->setFocus(true);
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMapMini::updateWait);
 }
 
-__attribute__((weak)) void uGUIMapMini::updateDisp() {
-    DDON_STUB("uGUIMapMini::updateDisp")
-    /* stub */
+void uGUIMapMini::kill() {
+    this->uGUIMap::kill();
+}
+
+void uGUIMapMini::draw(cDraw* pDraw) {
+    mIsDrawMap = false;
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isPhotoMode()) {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu() != nullptr) {
+            if (mCtrlType == CTRLTYPE_MINI) {
+                return;
+            }
+        }
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSpecialUIF & sGUIExt::SPUIF_DOGMAORB) {
+        return;
+    }
+    uGUIMap::draw(pDraw);
+}
+
+void uGUIMapMini::updateWait() {
+    cStorageData& t0 = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData();
+    if (mpCtrlSize != nullptr) {
+        mpCtrlSize->setFocus(t0.mOptionSys.mActPltType == 0);
+    }
+    moveUpdate();
+    updateDisp();
+    updateBtnGuide();
+}
+
+void uGUIMapMini::updateBtnGuide() {
+    bool isChangeLargeSize = false;
+    u32 topDispBit = 0;
+    u32 bottomDispBit = 0;
+    if (mCtrlType != 2) {
+        if (static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType == 1) {
+            switch (static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini()) {
+                case 0:
+                {
+                    if (mIsOnTab) {
+                        mGuideType = GUIDE_KBD_S_ON;
+                        topDispBit = TOP_PTS_LOCK | TOP_PTS_SCAL;
+                    } else {
+                        mGuideType = GUIDE_KBD_S_OFF;
+                        bottomDispBit = BOTTOM_PTS_CTRL;
+                    }
+                    break;
+                }
+                case 1:
+                {
+                    if (mIsOnTab) {
+                        if (mPointerCursor.mFocusMarkerId != 0xFFFFFFFFu && mPointerCursor.mFocusMarkerId < mMarker.mLength) {
+                            mGuideType = GUIDE_KBD_L_NO_LOCK;
+                            topDispBit = TOP_PTS_SCAL | TOP_PTS_FREE | TOP_PTS_ZOOM;
+                        } else {
+                            mGuideType = GUIDE_KBD_L_LOCK;
+                            topDispBit = TOP_PTS_LOCK | TOP_PTS_SCAL | TOP_PTS_FREE | TOP_PTS_ZOOM;
+                        }
+                    } else {
+                        mGuideType = GUIDE_KBD_L;
+                        bottomDispBit = BOTTOM_PTS_CTRL;
+                        isChangeLargeSize = true;
+                    }
+                    break;
+                }
+                default:
+                {
+                    break;
+                }
+            }
+        } else {
+            switch (static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini()) {
+                case 0:
+                {
+                    if (mIsOnSCM) {
+                        mGuideType = GUIDE_PAD_S_ON;
+                        topDispBit = TOP_PTS_LOCK | TOP_PTS_SCAL;
+                    } else {
+                        mGuideType = GUIDE_PAD_S_OFF;
+                        bottomDispBit = BOTTOM_PTS_CTRL;
+                    }
+                    break;
+                }
+                case 1:
+                {
+                    if (mIsOnSCM) {
+                        if (mPointerCursor.mFocusMarkerId != 0xFFFFFFFFu && mPointerCursor.mFocusMarkerId < mMarker.mLength) {
+                            mGuideType = GUIDE_PAD_L_ON_NO_LOCK;
+                            topDispBit = TOP_PTS_SCAL | TOP_PTS_FREE | TOP_PTS_MOVE;
+                        } else {
+                            mGuideType = GUIDE_PAD_L_ON_LOCK;
+                            topDispBit = TOP_PTS_LOCK | TOP_PTS_SCAL | TOP_PTS_FREE | TOP_PTS_MOVE;
+                        }
+                    } else {
+                        mGuideType = GUIDE_PAD_L;
+                        bottomDispBit = BOTTOM_PTS_CTRL;
+                        isChangeLargeSize = true;
+                    }
+                    break;
+                }
+                default:
+                {
+                    break;
+                }
+            }
+        }
+    }
+    if (isChangeLargeSize) {
+        cGUIUtility::setPos(mpInstBtnGuideBottom, mBtnGuideBottomLargePos);
+    } else {
+        cGUIUtility::setPos(mpInstBtnGuideBottom, mBtnGuideBottomSmallPos);
+    }
+    if (topDispBit & TOP_PTS_SCAL) {
+        cCharacterData* pData = &sGame::getInstance()->mCharData;
+        if (pData->mCharData.mOption.mIsMiniMapAutoScale) {
+            if (mScaleLock != 1) {
+                topDispBit &= ~(TOP_PTS_SCAL | TOP_PTS_S_LOCK);
+                topDispBit |= TOP_PTS_S_LOCK;
+            }
+        }
+    }
+    if (mGuideType != mGuideTypeOld) {
+        mGuideTypeOld = mGuideType;
+    } else {
+        mBtnGuideTop.setDispBit(topDispBit);
+        mBtnGuideBottom.setDispBit(bottomDispBit);
+    }
+    mBtnGuideTop.update();
+    mBtnGuideBottom.update();
+}
+
+void uGUIMapMini::updateDisp() {
+    if (mpInstMask == nullptr) {
+        return;
+    }
+    
+    setVisible(true);
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini() == sGUIExt::cMap::MODEMINI_NDISP) {
+        setVisible(false);
+    }
+    
+    if (mSkipUpdateDisp) {
+        mSkipUpdateDisp = false;
+        return;
+    }
+    
+    switch (mCtrlType) {
+    case CTRLTYPE_MINI:
+        if (!static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mIsStayPlPos) {
+            mRot = 0.0f;
+            cCharacterData* pData = &sGame::getInstance()->mCharData;
+            if (pData->mCharData.mOption.mIsRotMiniMap) {
+                sCamera::Viewport* pViewport = sCamera::getInstance()->getViewport(sCamera::VIEWPORT_0);
+                uCamera* pCam = pViewport->getCamera();
+                if (pCam != nullptr) {
+                    mRot = -nDDOMath::getTargetRadianY(pCam->getCameraPos(), pCam->getTargetPos());
+                }
+            }
+        }
+    
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini() == sGUIExt::cMap::MODEMINI_S) {
+            mpInstMask->setSize(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getSizeS());
+            mpInstMask->setPositionX(static_cast<f32>(-static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mSizeS.w));
+            cGUIUtility::setVisible(mpInstMsgMarker, false);
+        } else if (static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini() == sGUIExt::cMap::MODEMINI_L) {
+            mpInstMask->setSize(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getSizeL());
+            mpInstMask->setPositionX(static_cast<f32>(-static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mSizeL.w));
+            if (mCtrlType != CTRLTYPE_AREAMASTER) {
+                cGUIUtility::setVisible(mpInstMsgMarker, true);
+            }
+        }
+        break;
+    case CTRLTYPE_AREAMASTER:
+        mRot = 0.0f;
+        mpInstMask->setSize(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getSizeS());
+        mpInstMask->setPositionX(static_cast<f32>(-static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mSizeS.w));
+        break;
+    }
+    
+    cCharacterData* pData = &sGame::getInstance()->mCharData;
+    if (mpInstNull_map != nullptr && mpInstNull_map->getDTI() == cGUIInstNull::DTI) {
+        static_cast<cGUIInstNull*>(mpInstNull_map)->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, static_cast<f32>(pData->mCharData.mOption.mAlphaMiniMap) / 100.0f));
+    }
+    
+    uGUIMap::updateDisp();
+    
+    MtSize sizeBack = mpInstMask->getSize();
+    MtSize sizeFrm(sizeBack.w - 58, sizeBack.h - 58);
+    MtFloat2 posOfsFrame(static_cast<f32>(sizeBack.w) * -0.5f + 1.0f, static_cast<f32>(sizeBack.h) * 0.5f - 1.0f);
+    mWndwFrame.setWindowSize(uGUIBase::cAdjustableWindow::CELL_CC, sizeFrm, posOfsFrame, uGUIBase::cAdjustableWindow::CELL_CC);
+}
+
+void uGUIMapMini::moveInput() {
+    mIsOnSCM = false;
+    mIsOnTab = false;
+    if (mCtrlType != CTRLTYPE_MINI) {
+        return;
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isChatMenuUI()) {
+        return;
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode() == sGUIExt::cSCM::MODE_SCC) {
+        return;
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu() != nullptr) {
+        return;
+    }
+    if (!(static_cast<sGUIExt*>(sGUI::getInstance())->mMenuUIF & sGUIExt::MENUIF_DEAD)) {
+        if (!static_cast<sGUIExt*>(sGUI::getInstance())->isGameMenuOpenEnable(false)) {
+            return;
+        }
+        const u32 check_flags = ~(sGUIExt::MENUIF_SCM | sGUIExt::MENUIF_MAP_L);
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->mMenuUIF & check_flags) {
+            return;
+        }
+    }
+    if (static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType == 0) {
+        mIsOnSCM = sInputManager::getInstance()->getCustomKeyOn(nKeyCustom::KEY_CUSTOM_UI_MINIMAP, 0u) != 0;
+    } else {
+        if (sInputManager::getInstance()->getCustomKeyOn(nKeyCustom::KEY_CUSTOM_UI_MINIMAP, 0u)) {
+            mIsOnTab = true;
+            if (sInputManager::getInstance()->getCustomKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_MINIMAP_SCALING, 0u)) {
+                evSizeMove();
+            }
+        }
+    }
+    cCharacterData* pData = &sGame::getInstance()->mCharData;
+    bool autoscale = pData->mCharData.mOption.mIsMiniMapAutoScale;
+    if (autoscale) {
+        mTblGuideTop[1].mpMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgHud(), 0x48u);
+    } else {
+        mTblGuideTop[1].mpMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgHud(), 0x31u);
+    }
+    if (mIsOnSCM || mIsOnTab) {
+        if (mpCtrlSize != nullptr) {
+            mpCtrlSize->execute();
+        }
+        if (mpCtrlZoom != nullptr) {
+            mpCtrlZoom->execute();
+        }
+        if (mpCtrlStart != nullptr) {
+            mpCtrlStart->execute();
+        }
+        zoomInput();
+        lockInput();
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->mMap.isCtrlMap()) {
+            if (mpCtrlMarkerIdx != nullptr) {
+                mpCtrlMarkerIdx->execute();
+            }
+            if (mpCtrlMarker != nullptr) {
+                mpCtrlMarker->execute();
+            }
+            markerInput();
+        }
+        if (!autoscale) {
+            return;
+        }
+    } else {
+        if (!autoscale) {
+            return;
+        }
+        autoscale = mScaleLock;
+    }
+    u32 mapsize = static_cast<u32>(autoscale);
+    if (mapsize != static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->setMapModeMini(mapsize);
+    }
+}
+
+void uGUIMapMini::moveEvent() {
+    switch (getInputEvent()) {
+    case INPUTEVENT_SET_FREEMARKER:
+        evSetFreeMarker();
+        break;
+    case INPUTEVENT_CHANGE_FREEMARKER:
+        evChangeFreeMarker();
+        break;
+    case INPUTEVENT_DIRECT_LINK:
+        evDirectLink();
+        break;
+    case INPUTEVENT_SIZE_MOVE:
+        evSizeMove();
+        break;
+    case INPUTEVENT_LOCK:
+        evLock();
+        break;
+    default:
+        break;
+    }
 }
 
 void uGUIMapMini::execPosition() {
@@ -231,16 +425,64 @@ void uGUIMapMini::execPosition() {
     mpInstPosition->setPositionY(-6.0f + static_cast<float>(mpInstMask->mSize.h));
 }
 
-__attribute__((weak)) void uGUIMapMini::execFooter() {
-    DDON_STUB("uGUIMapMini::execFooter")
-    /* stub */
+void uGUIMapMini::execFooter() {
+    mDispFooter = false;
+    if (mpInstMask == nullptr) {
+        return;
+    }
+    if (mpInstFooter == nullptr || mpInstFooter->getDTI() != cGUIInstAnimation::DTI) {
+        return;
+    }
+    if (mpObjFooterMask == nullptr) {
+        return;
+    }
+    if (mpObjFooterBackL == nullptr) {
+        return;
+    }
+    if (mpObjFooterBackC == nullptr) {
+        return;
+    }
+    if (mpObjFooterBackR == nullptr) {
+        return;
+    }
+    
+    MtVector2 vPosBase(mpInstMask->getPosition().x, mpInstMask->getPosition().y);
+    vPosBase += MtVector2(-4.0f, -4.0f);
+    MtSize sizeMask = mpInstMask->getSize();
+    mpObjFooterMask->setSize(MtFloat2(static_cast<f32>(sizeMask.w) + 32.0f, mpObjFooterMask->getSize().y));
+    f32 fOfsY = static_cast<f32>(mpInstMask->getSize().h);
+    vPosBase.y += fOfsY;
+    static_cast<cGUIInstAnimation*>(mpInstFooter)->setPositionX(vPosBase.x);
+    static_cast<cGUIInstAnimation*>(mpInstFooter)->setPositionY(vPosBase.y);
+    mpInstFooter->setVisible(true);
+    
+    updateDispMapPos(false);
+    
+    switch (mCtrlType) {
+    case CTRLTYPE_MINI:
+        if (mIsOnSCM || mIsOnTab) {
+            if (static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType != 1) {
+                mDispFooter = true;
+            }
+            if (static_cast<cGUIInstAnimation*>(mpInstFooter)->getSequenceId() == 1) {
+                static_cast<cGUIInstAnimation*>(mpInstFooter)->setSequenceId(2);
+            } else if (static_cast<cGUIInstAnimation*>(mpInstFooter)->getSequenceId() != 2) {
+                static_cast<cGUIInstAnimation*>(mpInstFooter)->setSequenceId(4);
+            }
+            mpObjFooterBackC->setSize(MtFloat2(static_cast<f32>(sizeMask.w) - 110.0f, mpObjFooterBackC->getSize().y));
+            mpObjFooterBackR->setPositionX(mpObjFooterBackL->getSize().x + mpObjFooterBackC->getSize().x);
+            updateDispAreaName();
+        } else {
+            static_cast<cGUIInstAnimation*>(mpInstFooter)->setSequenceId(1);
+        }
+        break;
+    case CTRLTYPE_AREAMASTER:
+        static_cast<cGUIInstAnimation*>(mpInstFooter)->setSequenceId(1);
+        break;
+    }
 }
 
-inline uGUIMapMini::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMapMini::MyDTI uGUIMapMini::DTI("uGUIMapMini", &::uGUIMap::DTI, 15008ul, 0u, 0u);
-
-MtObject* uGUIMapMini::MyDTI::newInstance() const {
-    return new (16u) uGUIMapMini;
+const MtDTI& uGUIMapMini::getDTI() const {
+    return uGUIMapMini::DTI;
 }
 

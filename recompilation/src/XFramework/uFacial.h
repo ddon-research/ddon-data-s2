@@ -155,6 +155,11 @@ inline f32 uFacial::getFrame() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void uFacial::memFree(void* p_addr) {
+    // unproven
+    MtMemoryAllocator::getAllocator(DTI)->memFree(p_addr);
+}
+
 inline void* uFacial::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uFacial::DTI)->memAlloc(sz, align, ::uFacial::DTI.::MtDTI::mID);
 }

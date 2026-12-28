@@ -27,12 +27,47 @@ inline void* rSoundAreaInfo::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(rSoundAreaInfo::DTI)->memAlloc(sz, align, rSoundAreaInfo::DTI.mID);
 }
 
-const MtDTI& rSoundAreaInfo::getDTI() const {
-    return rSoundAreaInfo::DTI;
+inline rSoundAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundAreaInfo::MyDTI rSoundAreaInfo::DTI("rSoundAreaInfo", &::cResource::DTI, 528ul, 0u, 0u);
+
+MtObject* rSoundAreaInfo::MyDTI::newInstance() const {
+    return new (16u) rSoundAreaInfo;
 }
 
 rSoundAreaInfo::~rSoundAreaInfo() {
     clear();
+}
+
+void rSoundAreaInfo::clear() {
+    f32 EQTable[4] = {1200.0f, 2000.0f, 2800.0f, 4000.0f};
+    mStageNo = -1;
+    mAreaNo = -1;
+    mIsAmb = false;
+    mBgmNo = 0xffffffff;
+    mDayBgmNo = 0xffffffff;
+    mNightBgmNo = 0xffffffff;
+    mIsSecond = false;
+    mIsAmb2 = false;
+    mBgmNo2 = 0xffffffff;
+    mDayBgmNo2 = 0xffffffff;
+    mNightBgmNo2 = 0xffffffff;
+    mIsCycle = false;
+    mCycleBgmNo = 0xffffffff;
+    mBtlBgmNo = 0xffffffff;
+    mBtlBgmOutroNo = 0xffffffff;
+    for (u32 i = 0; i < 4; i++) {
+        mEqLength[i] = EQTable[i];
+    }
+    for (u32 i = 0; i < 3; i++) {
+        mpSndZoneRes[i].releasePtr();
+    }
+    for (u32 i = 0; i < ATTRIBUTE_NUM_MAX; i++) {
+        mIsAttribute[i] = false;
+        mpAttributeSTQRes[i].releasePtr();
+    }
+    mpBgmSTQRes.releasePtr();
+    mpCycleBgmSTQRes.releasePtr();
 }
 
 void rSoundAreaInfo::createProperty(MtPropertyList& s) {
@@ -123,10 +158,6 @@ void rSoundAreaInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "IsExtra06", &mIsAttribute[31], 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Extra06Res", "resource", static_cast<void*>(&mpAttributeSTQRes[31]), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "AmbientRes", "resource", static_cast<void*>(&mpAmbientRes), 0u, 0u);
-}
-
-MT_CTSTR rSoundAreaInfo::getExt() const {
-    return "sar";
 }
 
 bool rSoundAreaInfo::load(MtStream& in) {
@@ -275,37 +306,6 @@ bool rSoundAreaInfo::save(MtStream& out) {
     return true;
 }
 
-void rSoundAreaInfo::clear() {
-    f32 EQTable[4] = {1200.0f, 2000.0f, 2800.0f, 4000.0f};
-    mStageNo = -1;
-    mAreaNo = -1;
-    mIsAmb = false;
-    mBgmNo = 0xFFFFFFFFu;
-    mDayBgmNo = 0xFFFFFFFFu;
-    mNightBgmNo = 0xFFFFFFFFu;
-    mIsSecond = false;
-    mIsAmb2 = false;
-    mBgmNo2 = 0xFFFFFFFFu;
-    mDayBgmNo2 = 0xFFFFFFFFu;
-    mNightBgmNo2 = 0xFFFFFFFFu;
-    mCycleBgmNo = 0xFFFFFFFFu;
-    mBtlBgmNo = 0xFFFFFFFFu;
-    mBtlBgmOutroNo = 0xFFFFFFFFu;
-    mIsCycle = false;
-    for (u32 i = 0; i < 4u; i++) {
-        mEqLength[i] = EQTable[i];
-    }
-    for (u32 i = 0; i < 3u; i++) {
-        mpSndZoneRes[i].releasePtr();
-    }
-    for (u32 i = 0; i < ATTRIBUTE_NUM_MAX; i++) {
-        mIsAttribute[i] = false;
-        mpAttributeSTQRes[i].releasePtr();
-    }
-    mpBgmSTQRes.releasePtr();
-    mpCycleBgmSTQRes.releasePtr();
-}
-
 rSoundRequest* rSoundAreaInfo::getAttributeRes(u32 index) {
     if (index <= 31u) {
         return mpAttributeSTQRes[index].mpPtr;
@@ -314,16 +314,80 @@ rSoundRequest* rSoundAreaInfo::getAttributeRes(u32 index) {
     }
 }
 
-__attribute__((weak)) rSoundRequest* rSoundAreaInfo::getAttributeResToScrAttr(u32 scrAttr) {
-    DDON_STUB("rSoundAreaInfo::getAttributeResToScrAttr")
-    return nullptr;
+rSoundRequest* rSoundAreaInfo::getAttributeResToScrAttr(u32 scrAttr) {
+    u32 resIndx = 0;
+    switch (static_cast<s32>(scrAttr)) {
+    case 2:
+        resIndx = 1;
+        break;
+    case 4:
+        resIndx = 3;
+        break;
+    case 8:
+        resIndx = 4;
+        break;
+    case 16:
+        resIndx = 5;
+        break;
+    case 32:
+        resIndx = 6;
+        break;
+    case 64:
+        resIndx = 9;
+        break;
+    case 128:
+        resIndx = 10;
+        break;
+    case 256:
+        resIndx = 13;
+        break;
+    case 512:
+        resIndx = 7;
+        break;
+    case 1024:
+        resIndx = 8;
+        break;
+    case 2048:
+        resIndx = 11;
+        break;
+    case 4096:
+        resIndx = 12;
+        break;
+    case 8192:
+        resIndx = 14;
+        break;
+    case 16384:
+        resIndx = 16;
+        break;
+    case 32768:
+        resIndx = 17;
+        break;
+    case 65536:
+        resIndx = 15;
+        break;
+    case 131072:
+        resIndx = 18;
+        break;
+    case 262144:
+        resIndx = 2;
+        break;
+    case 524288:
+        resIndx = 19;
+        break;
+    case 1048576:
+        resIndx = 20;
+        break;
+    default:
+        break;
+    }
+    return getAttributeRes(resIndx);
 }
 
-inline rSoundAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSoundAreaInfo::getDTI() const {
+    return rSoundAreaInfo::DTI;
+}
 
-rSoundAreaInfo::MyDTI rSoundAreaInfo::DTI("rSoundAreaInfo", &::cResource::DTI, 528ul, 0u, 0u);
-
-MtObject* rSoundAreaInfo::MyDTI::newInstance() const {
-    return new (16u) rSoundAreaInfo;
+MT_CTSTR rSoundAreaInfo::getExt() const {
+    return "sar";
 }
 

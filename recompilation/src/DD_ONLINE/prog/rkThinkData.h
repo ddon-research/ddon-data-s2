@@ -163,6 +163,44 @@ inline rkThinkData::rkThinkData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline kTHINKDATA::kTHINKDATA(u32 ltbltype, u64 lflg, u64 luserflg, f32 llengA, f32 llengB, f32 langleA, f32 langleB, f32 lheightA, f32 lheightB, s32 lactionNo, s32 lthintblListIdx, u32 lfunctype, u32 lfuncno, u32 lvalue, u32 lexectype, u32 lexecfuncno, u32 lexevalue, u32 lfunctype2, u32 lfuncno2, u32 lvalue2, u32 lfunctype3, u32 lfuncno3, u32 lvalue3, u64 lbitOnce, u64 lbit, u64 lfreework, f32 lfsys_param0, f32 lfsys_param1, f32 lfsys_param2, f32 lfusr_param0, f32 lfusr_param1, f32 lfusr_param2, f32 lfusr_param3, f32 lfusr_param4) {
+    // unproven
+    tbltype = ltbltype;
+    flg = lflg;
+    userflg = luserflg;
+    lengA = llengA;
+    lengB = llengB;
+    angleA = langleA;
+    angleB = langleB;
+    heightA = lheightA;
+    heightB = lheightB;
+    actionNo = lactionNo;
+    thintblListIdx = lthintblListIdx;
+    functype = lfunctype;
+    funcno = lfuncno;
+    value = lvalue;
+    exectype = lexectype;
+    execfuncno = lexecfuncno;
+    exevalue = lexevalue;
+    functype2 = lfunctype2;
+    funcno2 = lfuncno2;
+    value2 = lvalue2;
+    functype3 = lfunctype3;
+    funcno3 = lfuncno3;
+    value3 = lvalue3;
+    bitOnce = lbitOnce;
+    bit = lbit;
+    freework = lfreework;
+    fsys_param[0] = lfsys_param0;
+    fsys_param[1] = lfsys_param1;
+    fsys_param[2] = lfsys_param2;
+    fusr_param[0] = lfusr_param0;
+    fusr_param[1] = lfusr_param1;
+    fusr_param[2] = lfusr_param2;
+    fusr_param[3] = lfusr_param3;
+    fusr_param[4] = lfusr_param4;
+}
+
 inline void rkThinkData::destruct() {
     for (u32 i = 0; i < 128; ++i) {
         for (u32 j = 0; j < mArrayNum[i]; ++j) {

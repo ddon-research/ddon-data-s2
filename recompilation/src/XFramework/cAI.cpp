@@ -56,154 +56,32 @@ inline void cAITreeBase::Node::removeAll() {
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAIAStar::getDTI() const {
-    return cAIAStar::DTI;
+MtObject* cAIPacket::MyDTI::newInstance() const {
+    return new (16u) cAIPacket;
 }
 
-cAIAStar::cAIAStar() {
-    mpResult = nullptr;
-    mNumberOfAStar = 0;
-    mpHeuristicFunction = nullptr;
-    mpHOwner = nullptr;
-    mpLinkFunction = nullptr;
-    mpLOwner = nullptr;
-    mpCostFunction = nullptr;
-    mpCOwner = nullptr;
-    mpLSOwner = nullptr;
-    mpSizeFunction = nullptr;
-    mSecurityCost = 200.0f;
-    mIndex = 0;
-    mpStateFlag = nullptr;
-    mpHashTable = nullptr;
+void cAIPacket::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mName", &mName, 0, 0);
+    s << mProp;
+    s << MtProperty(this, "mpNextPacket", reinterpret_cast<MtObject**>(&mpNextPacket), MtProperty::ATTR_NOSERIALIZE, 0);
+    s << MtProperty(this, "mpPrevPacket", reinterpret_cast<MtObject**>(&mpPrevPacket), MtProperty::ATTR_NOSERIALIZE, 0);
 }
 
-cAIAStar::~cAIAStar() {
-    delete[] mpResult;
-    if (mpHashTable != nullptr) {
-        MtMemoryAllocator::getAllocator(DTI)->memFree(mpHashTable);
-        mpHashTable = nullptr;
-    }
-    if (mpStateFlag != nullptr) {
-        MtMemoryAllocator::getAllocator(DTI)->memFree(mpStateFlag);
-    }
+MtObject* cAIPacketList::MyDTI::newInstance() const {
+    return new (16u) cAIPacketList;
 }
 
-void cAIAStar::createProperty(MtPropertyList& s) {
-    this->cAITask::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mSecurityCost", &mSecurityCost, 0u, 0u);
+void cAIPacketList::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mNumberOfPacket", &mNumberOfPacket, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpList", reinterpret_cast<MtObject* *>(&mpList[0]), 32u, 32u);
 }
 
-MtUI* cAIAStar::createUI(MtProperty& prop) {
-    return this->cAITask::createUI(prop);
+MtObject* cAIPacketQueue::MyDTI::newInstance() const {
+    return new (16u) cAIPacketQueue;
 }
 
-void cAIAStar::createJobList(cAITaskJobPrimList& list) {
-    list.add(new (16u) cAITaskJobPrim(0u, 0u, this, static_cast<cAITaskJobPrim::JOB_FUNC>(&cAIAStar::searchJob)));
-}
-
-MtObject* cAIAStar::getResult(u32 index, bool f) {
-    if (index < mNumberOfAStar) {
-        if (mpResult[index].mpNode != nullptr) {
-            if (f) {
-                return mpResult[index].mpNode->mpCurrent;
-            } else {
-                return mpResult[index].mpNode;
-            }
-        } else {
-            return nullptr;
-        }
-    } else {
-        return nullptr;
-    }
-}
-
-cAIAStar::AStarResult* cAIAStar::getResult_Address() {
-    return mpResult;
-}
-
-__attribute__((weak)) bool cAIAStar::areaInitialize(cAIGraph::Node* startNode, cAIGraph::Node* endNode, cAIGraph::Area* root) {
-    DDON_STUB("cAIAStar::areaInitialize")
-    return {};
-}
-
-__attribute__((weak)) bool cAIAStar::nodeInitialize(cAIGraph::Node* startNode, cAIGraph::Node* endNode, u32 state, bool callback) {
-    DDON_STUB("cAIAStar::nodeInitialize")
-    return {};
-}
-
-__attribute__((weak)) u32 cAIAStar::search() {
-    DDON_STUB("cAIAStar::search")
-    return {};
-}
-
-void cAIAStar::searchJob() {
-    u32 state = search();
-    if (state != 16) {
-        if (state == 2) {
-            doneTask();
-        }
-    } else {
-        doneTask();
-    }
-}
-
-bool cAIAStar::AreaDecision(cAIGraph::Node* startNode, cAIGraph::Node* endNode) {
-    cAIGraph::Area* pArea = mpRoot;
-    cAIGraph::Area* startArea = nullptr;
-    cAIGraph::Area* endArea = nullptr;
-    while (pArea != nullptr) {
-        bool share = false;
-        startArea = nullptr;
-        endArea = nullptr;
-        for (cAIGraph::Link* pChild = pArea->mpChild; pChild != nullptr; pChild = pChild->mpNext) {
-            bool start = false;
-            bool end = false;
-            if ((mpAOwner->*mpAreaFunction)(startNode->mpCurrent, endNode->mpCurrent, start, end, pChild->mpCurrent->mpCurrent)) {
-                pArea = static_cast<cAIGraph::Area*>(pChild->mpCurrent);
-                share = true;
-                break;
-            }
-            if (start) {
-                startArea = static_cast<cAIGraph::Area*>(pChild->mpCurrent);
-            }
-            if (end) {
-                endArea = static_cast<cAIGraph::Area*>(pChild->mpCurrent);
-            }
-        }
-        if (!share) {
-            break;
-        }
-    }
-    if ((startArea == nullptr || endArea == nullptr) && pArea != nullptr) {
-        startArea = pArea;
-        endArea = pArea;
-    }
-    mCost = 0.0f;
-    mpENode = startArea;
-    mpHashTable[endArea->mID].mpAStar = endArea;
-    mOpenList.add(&mpHashTable[endArea->mID]);
-    mpStateFlag[endArea->mID] = STATE_OPEN;
-    return true;
-}
-
-MtObject* cAIAStar::MyDTI::newInstance() const {
-    return new (16u) cAIAStar;
-}
-
-cAIAStar::AStarResult::~AStarResult() {
-}
-
-cAIAStar::OpenList::~OpenList() {
-    if (mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memFree(static_cast<void*>(mpArray));
-    }
-    mBufsiz = 0;
-    mLength = 0;
-    mpArray = nullptr;
-}
-
-const MtDTI& cAIGraph::getDTI() const {
-    return cAIGraph::DTI;
+MtObject* cAIGraph::MyDTI::newInstance() const {
+    return new (16u) cAIGraph;
 }
 
 void* cAIGraph::operator new(size_t sz, u32 align) {
@@ -226,18 +104,65 @@ cAIGraph::cAIGraph() {
     mpLink = nullptr;
 }
 
-__attribute__((noinline)) cAIGraph::~cAIGraph() {
-    DDON_STUB("cAIGraph::~cAIGraph")
-    /* stub */
+cAIGraph::~cAIGraph() {
+    if (mpNode) {
+        if (mDeleteNode) {
+            for (u32 i = 0; i < mNumberOfNode; i++) {
+                delete mpNode[i].mpCurrent;
+            }
+        }
+        delete[] mpNode;
+    }
+    if (mpArea) {
+        if (mDeleteArea) {
+            for (u32 i = 0; i < mNumberOfArea; i++) {
+                delete mpArea[i].mpCurrent;
+            }
+        }
+        delete[] mpArea;
+    }
+    if (mpLink) {
+        delete[] mpLink;
+    }
+    if (mNumberOfAreaChild > 0) {
+        delete[] mpAreaChild;
+    }
+    if (mNumberOfAreaLink > 0) {
+        delete[] mpAreaLink;
+    }
 }
 
-void cAIGraph::createProperty(MtPropertyList& s) {
-    this->cAITask::createProperty(s);
-}
-
-__attribute__((weak)) void cAIGraph::createGraph(cAIGraph::NODE_LINK_FUNC func, MtObject* obj) {
-    DDON_STUB("cAIGraph::createGraph")
-    /* stub */
+void cAIGraph::createGraph(cAIGraph::NODE_LINK_FUNC func, MtObject* obj) {
+    u32 NumberOfLink = 0;
+    for (u32 i = 0; i < mNumberOfNode; i++) {
+        MtObject* adr1 = mpNode[i].mpCurrent;
+        f32 cost = 0.0f;
+        u32 param = 0;
+        u32 num = 0;
+        u32 index = 0;
+        Link* link = nullptr;
+        while ((obj->*func)(adr1, num, index, cost, param)) {
+            if (mpNode[i].mpLink == nullptr) {
+                if (mNumberOfLink == 0) {
+                    mpNode[i].mpLink = new Link;
+                } else {
+                    mpNode[i].mpLink = &mpLink[NumberOfLink++];
+                }
+                link = mpNode[i].mpLink;
+            } else {
+                if (mNumberOfLink == 0) {
+                    link->mpNext = new Link;
+                } else {
+                    link->mpNext = &mpLink[NumberOfLink++];
+                }
+                link = link->mpNext;
+            }
+            link->mpCurrent = &mpNode[index];
+            link->mCost = cost;
+            link->mData = param;
+        }
+        mpNode[i].mNumberOfLink = static_cast<u8>(num);
+    }
 }
 
 __attribute__((weak)) void cAIGraph::createGraph(cAIGraph::NODE_LINK_FUNC func, cAIGraph::NODE_AREA_FUNC afunc, MtObject* obj, MtObject* aobj) {
@@ -254,26 +179,14 @@ void cAIGraph::setSize(u32 num) {
 }
 
 void cAIGraph::setData(MtObject* obj, u32 index) {
-    // Approximate from the ELF
     if (mDeleteNode) {
         if (mpNode[index].mpCurrent != nullptr) {
             delete mpNode[index].mpCurrent;
-            Node* t0 = mpNode;
-            t0[index].mpCurrent = obj;
-            t0[index].mID = static_cast<unsigned short>(index);
-            t0[index].mpParent = this;
-        } else {
-            Node* t0 = mpNode;
-            t0[index].mpCurrent = obj;
-            t0[index].mID = static_cast<unsigned short>(index);
-            t0[index].mpParent = this;
         }
-    } else {
-        Node* t0 = mpNode;
-        t0[index].mpCurrent = obj;
-        t0[index].mID = static_cast<unsigned short>(index);
-        t0[index].mpParent = this;
     }
+    mpNode[index].mpCurrent = obj;
+    mpNode[index].mID = index;
+    mpNode[index].mpParent = this;
 }
 
 void cAIGraph::setLinkSize(u32 num) {
@@ -292,29 +205,6 @@ void cAIGraph::setAreaSize(u32 num) {
         mpArea = new (16u) Area[num];
     }
     mNumberOfArea = num;
-}
-
-void cAIGraph::setAreaData(MtObject* obj, u32 index) {
-    // Approximate from the ELF
-    if (mDeleteArea) {
-        if (mpArea[index].mpCurrent != nullptr) {
-            delete mpArea[index].mpCurrent;
-            Area* t0 = mpArea;
-            t0[index].mpCurrent = obj;
-            t0[index].mID = static_cast<unsigned short>(index);
-            t0[index].mpParent = this;
-        } else {
-            Area* t0 = mpArea;
-            t0[index].mpCurrent = obj;
-            t0[index].mID = static_cast<unsigned short>(index);
-            t0[index].mpParent = this;
-        }
-    } else {
-        Area* t0 = mpArea;
-        t0[index].mpCurrent = obj;
-        t0[index].mID = static_cast<unsigned short>(index);
-        t0[index].mpParent = this;
-    }
 }
 
 void cAIGraph::setAreaChildSize(u32 size) {
@@ -349,6 +239,17 @@ void cAIGraph::setAreaLinkSize(u32 size) {
         mpAreaLink = t1;
     }
     mNumberOfAreaLink = static_cast<u16>(size);
+}
+
+void cAIGraph::setAreaData(MtObject* obj, u32 index) {
+    if (mDeleteArea) {
+        if (mpArea[index].mpCurrent != nullptr) {
+            delete mpArea[index].mpCurrent;
+        }
+    }
+    mpArea[index].mpCurrent = obj;
+    mpArea[index].mID = index;
+    mpArea[index].mpParent = this;
 }
 
 void cAIGraph::insert(cAIGraph::Node* pNode, cAIGraph::Link* addLink) {
@@ -393,12 +294,8 @@ void cAIGraph::remove(cAIGraph::Node* pNode, cAIGraph::Link* removeLink) {
     pNode->mNumberOfLink = static_cast<unsigned char>(pNode->mNumberOfLink + 255);
 }
 
-MtObject* cAIGraph::MyDTI::newInstance() const {
-    return new (16u) cAIGraph;
-}
-
-const MtDTI& cAIGraph::Node::getDTI() const {
-    return cAIGraph::Node::DTI;
+MtObject* cAIGraph::Node::MyDTI::newInstance() const {
+    return new (16u) cAIGraph::Node;
 }
 
 cAIGraph::Node::~Node() {
@@ -423,12 +320,8 @@ void cAIGraph::Node::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mNumberOfLink", &mNumberOfLink, 1u, 0u);
 }
 
-MtObject* cAIGraph::Node::MyDTI::newInstance() const {
-    return new (16u) cAIGraph::Node;
-}
-
-const MtDTI& cAIGraph::Area::getDTI() const {
-    return cAIGraph::Area::DTI;
+MtObject* cAIGraph::Area::MyDTI::newInstance() const {
+    return new (16) cAIGraph::Area;
 }
 
 cAIGraph::Area::~Area() {
@@ -440,69 +333,421 @@ cAIGraph::Area::~Area() {
     }
 }
 
-MtObject* cAIGraph::Area::MyDTI::newInstance() const {
-    return new (16) cAIGraph::Area;
+MtObject* cAIAStar::MyDTI::newInstance() const {
+    return new (16u) cAIAStar;
 }
 
-const MtDTI& cAIPacket::getDTI() const {
-    return cAIPacket::DTI;
+cAIAStar::cAIAStar() {
+    mpResult = nullptr;
+    mNumberOfAStar = 0;
+    mpHeuristicFunction = nullptr;
+    mpHOwner = nullptr;
+    mpLinkFunction = nullptr;
+    mpLOwner = nullptr;
+    mpCostFunction = nullptr;
+    mpCOwner = nullptr;
+    mpLSOwner = nullptr;
+    mpSizeFunction = nullptr;
+    mSecurityCost = 200.0f;
+    mIndex = 0;
+    mpStateFlag = nullptr;
+    mpHashTable = nullptr;
 }
 
-void cAIPacket::createProperty(MtPropertyList& s) {
-    s << MtProperty(this, "mName", &mName, 0, 0);
-    s << mProp;
-    s << MtProperty(this, "mpNextPacket", reinterpret_cast<MtObject**>(&mpNextPacket), MtProperty::ATTR_NOSERIALIZE, 0);
-    s << MtProperty(this, "mpPrevPacket", reinterpret_cast<MtObject**>(&mpPrevPacket), MtProperty::ATTR_NOSERIALIZE, 0);
+cAIAStar::~cAIAStar() {
+    delete[] mpResult;
+    if (mpHashTable != nullptr) {
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mpHashTable);
+        mpHashTable = nullptr;
+    }
+    if (mpStateFlag != nullptr) {
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mpStateFlag);
+    }
 }
 
-MtObject* cAIPacket::MyDTI::newInstance() const {
-    return new (16u) cAIPacket;
+cAIAStar::AStarResult::~AStarResult() {
 }
 
-const MtDTI& cAIPacketList::getDTI() const {
-    return cAIPacketList::DTI;
+cAIAStar::OpenList::~OpenList() {
+    if (mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memFree(static_cast<void*>(mpArray));
+    }
+    mBufsiz = 0;
+    mLength = 0;
+    mpArray = nullptr;
 }
 
-void cAIPacketList::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mNumberOfPacket", &mNumberOfPacket, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpList", reinterpret_cast<MtObject* *>(&mpList[0]), 32u, 32u);
+void cAIAStar::createProperty(MtPropertyList& s) {
+    this->cAITask::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mSecurityCost", &mSecurityCost, 0u, 0u);
 }
 
-MtObject* cAIPacketList::MyDTI::newInstance() const {
-    return new (16u) cAIPacketList;
+void cAIGraph::createProperty(MtPropertyList& s) {
+    this->cAITask::createProperty(s);
 }
 
-const MtDTI& cAIPacketQueue::getDTI() const {
-    return cAIPacketQueue::DTI;
+MtUI* cAIAStar::createUI(MtProperty& prop) {
+    return this->cAITask::createUI(prop);
 }
 
-cAIPacketQueue::~cAIPacketQueue() {
-    if (mpTop != nullptr) {
-        for (cAIPacket* v0_5 = mpTop;;) {
-            cAIPacket* v1_3 = v0_5->mpNextPacket;
-            if (mAutoDelete) {
-                delete v0_5;
+void cAIAStar::createJobList(cAITaskJobPrimList& list) {
+    list.add(new (16u) cAITaskJobPrim(0u, 0u, this, static_cast<cAITaskJobPrim::JOB_FUNC>(&cAIAStar::searchJob)));
+}
+
+void cAIAStar::searchJob() {
+    u32 state = search();
+    if (state != 16) {
+        if (state == 2) {
+            doneTask();
+        }
+    } else {
+        doneTask();
+    }
+}
+
+MtObject* cAIAStar::getResult(u32 index, bool f) {
+    if (index < mNumberOfAStar) {
+        if (mpResult[index].mpNode != nullptr) {
+            if (f) {
+                return mpResult[index].mpNode->mpCurrent;
             } else {
-                v0_5->mpPrevPacket = nullptr;
-                v0_5->mpNextPacket = nullptr;
+                return mpResult[index].mpNode;
             }
-            if (v1_3 != nullptr) {
-                v0_5 = v1_3;
-            } else {
-                break;
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
+}
+
+cAIAStar::AStarResult* cAIAStar::getResult_Address() {
+    return mpResult;
+}
+
+bool cAIAStar::areaInitialize(cAIGraph::Node* startNode, cAIGraph::Node* endNode, cAIGraph::Area* root) {
+    if (startNode == nullptr || endNode == nullptr) {
+        return false;
+    }
+    if (mpHashTable != nullptr) {
+        MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpHashTable);
+        mpHashTable = nullptr;
+    }
+    if (mpStateFlag != nullptr) {
+        MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpStateFlag);
+        mpStateFlag = nullptr;
+    }
+    if (mOpenList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memFree(mOpenList.mpArray);
+    }
+    mOpenList.mBufsiz = 0;
+    mOpenList.mLength = 0;
+    mOpenList.mpArray = nullptr;
+    if (mpResult != nullptr) {
+        delete[] mpResult;
+        mpResult = nullptr;
+        mNumberOfAStar = 0;
+    }
+    mpHashTable = static_cast<AStarNode*>(MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memAlloc(sizeof(AStarNode) * mNumberOfArea, 16u));
+    bool isOpenList = false;
+    {
+        u32 siz = mNumberOfArea;
+        AStarNode** pBuf = static_cast<AStarNode**>(MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memAlloc(static_cast<size_t>(siz) * 4u, 16u));
+        if (pBuf != nullptr) {
+            memset(pBuf, 0, static_cast<size_t>(siz) * 4u);
+            memcpy(pBuf, mOpenList.mpArray, mOpenList.mLength * 4u);
+            if (mOpenList.mpArray != nullptr) {
+                MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mOpenList.mpArray);
             }
+            mOpenList.mpArray = pBuf;
+            mOpenList.mBufsiz = siz;
+            isOpenList = true;
         }
     }
-    mpBottom = nullptr;
-    mpTop = nullptr;
+    mpStateFlag = static_cast<u8*>(MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memAlloc(mNumberOfArea, 16u));
+    if (mpHashTable == nullptr || mpStateFlag == nullptr || !isOpenList) {
+        if (mpHashTable != nullptr) {
+            MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpHashTable);
+            mpHashTable = nullptr;
+        }
+        if (mOpenList.mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memFree(mOpenList.mpArray);
+        }
+        mOpenList.mBufsiz = 0;
+        mOpenList.mLength = 0;
+        mOpenList.mpArray = nullptr;
+        if (mpStateFlag != nullptr) {
+            MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpStateFlag);
+            mpStateFlag = nullptr;
+        }
+        return false;
+    }
+    memset(mpHashTable, 0, sizeof(AStarNode) * mNumberOfArea);
+    memset(mpStateFlag, 0, mNumberOfArea);
+    mpRoot = root;
+    AreaDecision(startNode, endNode);
+    return true;
 }
 
-MtObject* cAIPacketQueue::MyDTI::newInstance() const {
-    return new (16u) cAIPacketQueue;
+bool cAIAStar::AreaDecision(cAIGraph::Node* startNode, cAIGraph::Node* endNode) {
+    cAIGraph::Area* pArea = mpRoot;
+    cAIGraph::Area* startArea = nullptr;
+    cAIGraph::Area* endArea = nullptr;
+    while (pArea != nullptr) {
+        bool share = false;
+        startArea = nullptr;
+        endArea = nullptr;
+        for (cAIGraph::Link* pChild = pArea->mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+            bool start = false;
+            bool end = false;
+            if ((mpAOwner->*mpAreaFunction)(startNode->mpCurrent, endNode->mpCurrent, start, end, pChild->mpCurrent->mpCurrent)) {
+                pArea = static_cast<cAIGraph::Area*>(pChild->mpCurrent);
+                share = true;
+                break;
+            }
+            if (start) {
+                startArea = static_cast<cAIGraph::Area*>(pChild->mpCurrent);
+            }
+            if (end) {
+                endArea = static_cast<cAIGraph::Area*>(pChild->mpCurrent);
+            }
+        }
+        if (!share) {
+            break;
+        }
+    }
+    if ((startArea == nullptr || endArea == nullptr) && pArea != nullptr) {
+        startArea = pArea;
+        endArea = pArea;
+    }
+    mCost = 0.0f;
+    mpENode = startArea;
+    mpHashTable[endArea->mID].mpAStar = endArea;
+    mOpenList.add(&mpHashTable[endArea->mID]);
+    mpStateFlag[endArea->mID] = STATE_OPEN;
+    return true;
 }
 
-const MtDTI& cAIQuadTree::getDTI() const {
-    return cAIQuadTree::DTI;
+bool cAIAStar::nodeInitialize(cAIGraph::Node* startNode, cAIGraph::Node* endNode, u32 state, bool callback) {
+    if (callback) {
+        if (!startNode) {
+            return false;
+        }
+    } else {
+        if (!startNode || !endNode) {
+            return false;
+        }
+    }
+    if (mpHashTable) {
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mpHashTable);
+        mpHashTable = nullptr;
+    }
+    if (mpStateFlag) {
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mpStateFlag);
+        mpStateFlag = nullptr;
+    }
+    if (mOpenList.mpArray) {
+        MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memFree(mOpenList.mpArray);
+    }
+    mOpenList.mBufsiz = 0;
+    mOpenList.mLength = 0;
+    mOpenList.mpArray = nullptr;
+    mpHashTable = static_cast<AStarNode*>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(AStarNode) * mNumberOfNode, 16));
+    s32 size = static_cast<s32>(mNumberOfNode);
+    AStarNode** array = static_cast<AStarNode**>(MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memAlloc(sizeof(u32) * size, 16));
+    bool isOpenList = false;
+    if (array) {
+        memset(array, 0, sizeof(u32) * size);
+        memcpy(array, mOpenList.mpArray, static_cast<u32>(sizeof(u32) * mOpenList.mLength));
+        if (mOpenList.mpArray) {
+            MtMemoryAllocator::getAllocator(DTI)->memFree(mOpenList.mpArray);
+        }
+        mOpenList.mpArray = array;
+        mOpenList.mBufsiz = size;
+        isOpenList = true;
+    }
+    mpStateFlag = static_cast<u8*>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(mNumberOfNode, 16));
+    if (!mpHashTable || !mpStateFlag || !isOpenList) {
+        if (mpHashTable) {
+            MtMemoryAllocator::getAllocator(DTI)->memFree(mpHashTable);
+            mpHashTable = nullptr;
+        }
+        if (mOpenList.mpArray) {
+            MtMemoryAllocator::getAllocator(cAIGraph::DTI)->memFree(mOpenList.mpArray);
+        }
+        mOpenList.mBufsiz = 0;
+        mOpenList.mLength = 0;
+        mOpenList.mpArray = nullptr;
+        if (mpStateFlag) {
+            MtMemoryAllocator::getAllocator(DTI)->memFree(mpStateFlag);
+            mpStateFlag = nullptr;
+        }
+        return false;
+    }
+    memset(mpHashTable, 0, sizeof(AStarNode) * mNumberOfNode);
+    if (state == 1) {
+        memset(mpStateFlag, 0, mNumberOfNode);
+    } else if (state == 4) {
+        memset(mpStateFlag, 2, mNumberOfNode);
+        if (mpSOwner && mpStatusFunction) {
+            (mpSOwner->*mpStatusFunction)(mpStateFlag, mpResult, mNumberOfAStar);
+        }
+    }
+    if (mpResult) {
+        delete[] mpResult;
+        mpResult = nullptr;
+        mNumberOfAStar = 0;
+    }
+    mCost = 0.0f;
+    if (!callback) {
+        u32 endID = endNode->mID + endNode->mpParent->mAddID;
+        mpENode = startNode;
+        mpHashTable[endID].mpAStar = endNode;
+        mOpenList.add(&mpHashTable[endID]);
+        mpStateFlag[endID] = 1;
+    } else {
+        u32 startID = startNode->mID + startNode->mpParent->mAddID;
+        mpENode = endNode;
+        mpHashTable[startID].mpAStar = startNode;
+        mOpenList.add(&mpHashTable[startID]);
+        mpStateFlag[startID] = 1;
+    }
+    return true;
+}
+
+u32 cAIAStar::search() {
+    if (mOpenList.length() == 0) {
+        mOpenList.clear();
+        if (mpHashTable) {
+            MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpHashTable);
+            mpHashTable = nullptr;
+        }
+        if (mpStateFlag) {
+            MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpStateFlag);
+        }
+        mpStateFlag = nullptr;
+        return mTaskResult = STATE_FAILED;
+    }
+    
+    mIndex = static_cast<u16>(mOpenList.length() - 1);
+    AStarNode* node = mOpenList.at(mIndex);
+    if (node->mpAStar == mpENode) {
+        if (mpResult) {
+            delete[] mpResult;
+        }
+        mNumberOfAStar = 0;
+        AStarNode* pResult = node;
+        while (pResult) {
+            pResult = pResult->mpNextNode;
+            ++mNumberOfAStar;
+        }
+        mpResult = new AStarResult[mNumberOfAStar];
+        pResult = node;
+        for (u32 i = 0; i < mNumberOfAStar; ++i) {
+            mpResult[i].mpNode = pResult->mpAStar;
+            mpResult[i].mpData = pResult->mpData;
+            pResult = pResult->mpNextNode;
+        }
+        mCost = node->mTotalCost;
+        mOpenList.clear();
+        MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpHashTable);
+        mpHashTable = nullptr;
+        MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpStateFlag);
+        mpStateFlag = nullptr;
+        return mTaskResult = STATE_SUCCSES;
+    }
+    if (node->mHeuristic > mSecurityCost) {
+        mOpenList.clear();
+        MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpHashTable);
+        mpHashTable = nullptr;
+        MtMemoryAllocator::getAllocator(cAIAStar::DTI)->memFree(mpStateFlag);
+        mpStateFlag = nullptr;
+        return mTaskResult = STATE_FAILED_HEURISTIC;
+    }
+    
+    mOpenList.erase(mIndex);
+    mpStateFlag[node->mpAStar->mID + node->mpAStar->mpParent->getAddID()] = STATE_CLOSE;
+    
+    cAIGraph::Link* nextNode = node->mpAStar->mpLink;
+    cAIGraph::Node* linkNode;
+    u32 linkID = 0;
+    u32 stateFlag;
+    for (u32 i = 0; i < node->mpAStar->mNumberOfLink; ++i) {
+        f32 h = 0.0f;
+        linkNode = nextNode->mpCurrent;
+        linkID = linkNode->mID + linkNode->mpParent->getAddID();
+        stateFlag = mpStateFlag[linkID];
+        if (stateFlag & STATE_CLOSE) {
+            nextNode = nextNode->mpNext;
+            continue;
+        }
+        if (!nextNode->mEnable) {
+            nextNode = nextNode->mpNext;
+            continue;
+        }
+        if (mpLOwner && mpLinkFunction) {
+            if (!(mpLOwner->*mpLinkFunction)(linkNode->mpCurrent, node->mpAStar->mpCurrent)) {
+                nextNode = nextNode->mpNext;
+                continue;
+            }
+        }
+        if (mpLSOwner && mpSizeFunction) {
+            if (!(mpLSOwner->*mpSizeFunction)(node->mpAStar->mpCurrent, i)) {
+                nextNode = nextNode->mpNext;
+                continue;
+            }
+        }
+        if (mpHOwner) {
+            h = (mpHOwner->*mpHeuristicFunction)(mpENode->mpCurrent, linkNode->mpCurrent);
+        }
+        f32 cost = nextNode->mCost + node->mTotalCost;
+        if (mpCostFunction && mpCOwner) {
+            (mpCOwner->*mpCostFunction)(linkNode->mpCurrent, cost);
+        }
+        if (stateFlag & STATE_OPEN) {
+            AStarNode* rNode = &mpHashTable[linkID];
+            nextNode = nextNode->mpNext;
+            if (rNode->mTotalCost + rNode->mHeuristic > h + cost) {
+                rNode->mpNextNode = node;
+                rNode->mTotalCost = cost;
+                rNode->mHeuristic = h;
+                rNode->mUTotal = static_cast<u32>((h + cost) * 100.0f);
+            }
+            continue;
+        }
+        AStarNode* pNode = &mpHashTable[linkID];
+        pNode->mpNextNode = node;
+        pNode->mpData = &nextNode->mData;
+        pNode->mpAStar = linkNode;
+        pNode->mTotalCost = cost;
+        pNode->mHeuristic = h;
+        pNode->mUTotal = static_cast<u32>((h + cost) * 100.0f);
+        nextNode = nextNode->mpNext;
+        mpStateFlag[linkID] = STATE_OPEN;
+        mOpenList.addSort(pNode);
+    }
+    return mTaskResult = STATE_CONTINUE;
+}
+
+MtObject* cAITreeBase::MyDTI::newInstance() const {
+    return new (16u) cAITreeBase;
+}
+
+cAITreeBase::~cAITreeBase() {
+    if (mpNode) delete[] mpNode;
+}
+
+MtObject* cAITreeBase::Node::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cAITreeBase::Node::DTI)->memAlloc(sizeof(cAITreeBase::Node), 16u, cAITreeBase::Node::DTI.getID())) cAITreeBase::Node;
+}
+
+cAITreeBase::Node::~Node() {
+    removeAll();
+}
+
+MtObject* cAIQuadTree::MyDTI::newInstance() const {
+    return new (16u) cAIQuadTree;
 }
 
 void* cAIQuadTree::operator new(size_t sz, u32 align) {
@@ -531,9 +776,21 @@ cAIQuadTree::~cAIQuadTree() {
     deleteTempRegion();
 }
 
-__attribute__((weak)) void cAIQuadTree::createNode(const MtAABB& aabb, u32 nest, bool multiple) {
-    DDON_STUB("cAIQuadTree::createNode")
-    /* stub */
+void cAIQuadTree::createNode(const MtAABB& aabb, u32 nest, bool multiple) {
+    u32 n = 0;
+    for (u32 i = 0; i < nest; i++) {
+        n += static_cast<u32>(pow(4.0, static_cast<int>(i)));
+    }
+    mpNode = new (16u) cAITreeBase::Node[n];
+    mNumberOfNode = n;
+    mNest = static_cast<u8>(nest);
+    mAxisPartition = static_cast<u8>(ldexp(1.0, nest - 1));
+    mPos.x = aabb.minpos.x;
+    mPos.y = aabb.minpos.y;
+    mPos.z = aabb.minpos.z;
+    mPos.pad_ = 0.0f;
+    mXZ = aabb.maxpos - aabb.minpos;
+    mMultiple = multiple;
 }
 
 void cAIQuadTree::createNode(const MtAABB& aabb, u32 nest, u32 num, bool multiple) {
@@ -574,33 +831,72 @@ MtAABB cAIQuadTree::getRegion() {
     return aabb;
 }
 
-MtObject* cAIQuadTree::MyDTI::newInstance() const {
-    return new (16u) cAIQuadTree;
+const MtDTI& cAIPacket::getDTI() const {
+    return cAIPacket::DTI;
+}
+
+const MtDTI& cAIPacketList::getDTI() const {
+    return cAIPacketList::DTI;
+}
+
+const MtDTI& cAIGraph::getDTI() const {
+    return cAIGraph::DTI;
+}
+
+const MtDTI& cAIGraph::Node::getDTI() const {
+    return cAIGraph::Node::DTI;
+}
+
+const MtDTI& cAIGraph::Area::getDTI() const {
+    return cAIGraph::Area::DTI;
+}
+
+const MtDTI& cAIAStar::getDTI() const {
+    return cAIAStar::DTI;
 }
 
 const MtDTI& cAITreeBase::getDTI() const {
     return cAITreeBase::DTI;
 }
 
-cAITreeBase::~cAITreeBase() {
-    if (mpNode) delete[] mpNode;
-}
-
-MtObject* cAITreeBase::MyDTI::newInstance() const {
-    return new (16u) cAITreeBase;
-}
-
 const MtDTI& cAITreeBase::Node::getDTI() const {
     return cAITreeBase::Node::DTI;
 }
 
-cAITreeBase::Node::~Node() {
-    removeAll();
+const MtDTI& cAIQuadTree::getDTI() const {
+    return cAIQuadTree::DTI;
 }
 
-MtObject* cAITreeBase::Node::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cAITreeBase::Node::DTI)->memAlloc(sizeof(cAITreeBase::Node), 16u, cAITreeBase::Node::DTI.getID())) cAITreeBase::Node;
+cAIPacketQueue::~cAIPacketQueue() {
+    if (mpTop != nullptr) {
+        for (cAIPacket* v0_5 = mpTop;;) {
+            cAIPacket* v1_3 = v0_5->mpNextPacket;
+            if (mAutoDelete) {
+                delete v0_5;
+            } else {
+                v0_5->mpPrevPacket = nullptr;
+                v0_5->mpNextPacket = nullptr;
+            }
+            if (v1_3 != nullptr) {
+                v0_5 = v1_3;
+            } else {
+                break;
+            }
+        }
+    }
+    mpBottom = nullptr;
+    mpTop = nullptr;
+}
+
+const MtDTI& cAIPacketQueue::getDTI() const {
+    return cAIPacketQueue::DTI;
+}
+
+cAIPacket::cAIPacket() {
+    mProp = MtProperty::Null;
+    mName = MtString("none");
+    mpPrevPacket = nullptr;
+    mpNextPacket = nullptr;
 }
 
 inline cAIPacket::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

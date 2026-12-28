@@ -16,34 +16,26 @@
 extern template __attribute__((noinline)) void rTbl2<cBakeJoint>::allocData(unsigned int);
 #endif
 
-const MtDTI& cBakeJoint::getDTI() const {
-    return cBakeJoint::DTI;
-}
-
 inline cBakeJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cBakeJoint::MyDTI cBakeJoint::DTI("cBakeJoint", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rBakeJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rBakeJoint::MyDTI rBakeJoint::DTI("rBakeJoint", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cBakeJoint::MyDTI::newInstance() const {
     return new (16u) cBakeJoint;
 }
 
-const MtDTI& rBakeJoint::getDTI() const {
-    return rBakeJoint::DTI;
+MtObject* rBakeJoint::MyDTI::newInstance() const {
+    return new (16u) rBakeJoint;
 }
 
 bool rBakeJoint::loadData(MtDataReader& r, cBakeJoint* pData) {
     nDDOIO::readData(r, pData->mBake);
     pData->mRefJnt = r.readU8();
     return true;
-}
-
-MT_CTSTR rBakeJoint::getExt() const {
-    return "bjt";
-}
-
-u32 rBakeJoint::getDataVersion() const {
-    return 3;
 }
 
 bool rBakeJoint::loadCore(MtDataReader& r) {
@@ -72,12 +64,20 @@ bool rBakeJoint::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rBakeJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rBakeJoint::getDTI() const {
+    return rBakeJoint::DTI;
+}
 
-rBakeJoint::MyDTI rBakeJoint::DTI("rBakeJoint", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+MT_CTSTR rBakeJoint::getExt() const {
+    return "bjt";
+}
 
-MtObject* rBakeJoint::MyDTI::newInstance() const {
-    return new (16u) rBakeJoint;
+u32 rBakeJoint::getDataVersion() const {
+    return 3;
+}
+
+const MtDTI& cBakeJoint::getDTI() const {
+    return cBakeJoint::DTI;
 }
 
 template cBakeJoint* rTbl2<cBakeJoint>::getData(unsigned int);

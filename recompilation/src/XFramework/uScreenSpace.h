@@ -220,6 +220,7 @@ inline bool uScreenSpace::isDistortionEnabled() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "rRenderTargetTexture.h"
 
 inline void uScreenSpace::setCameraPos(const MtVector3& pos) {
     mCameraPos = pos;
@@ -233,8 +234,33 @@ inline void uScreenSpace::setCameraUp(const MtVector3& up) {
     mCameraUp = up;
 }
 
+inline void uScreenSpace::setDepthToAlpha(bool enable) {
+    mDepthToAlpha = enable;
+}
+
+inline void uScreenSpace::setDraw2D(const bool& enable) {
+    mDraw2D = enable;
+}
+
+inline void uScreenSpace::setPriority(u32 prio) {
+    mPriority = prio;
+    mLayer = 1;
+}
+
+inline void uScreenSpace::setSceneView(u32 draw_view) {
+    mSceneView = draw_view;
+}
+
 inline void uScreenSpace::setVertices(u32 idx, const nPrim::PrimVertex& vv) {
     mVertices[idx] = vv;
+}
+
+__attribute__((used)) inline uScreenSpace::~uScreenSpace() {
+    if (mpRenderTarget != nullptr) {
+        mpRenderTarget->release();
+        mpRenderTarget = nullptr;
+    }
+    releaseTexture();
 }
 
 inline void uScreenSpace::operator delete(void* p_addr) {

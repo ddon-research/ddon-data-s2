@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEffectProvider::getDTI() const {
-    return cpEffectProvider::DTI;
+inline cpEffectProvider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEffectProvider::MyDTI cpEffectProvider::DTI("cpEffectProvider", &::cpComponent::DTI, 336ul, 0u, 0u);
+
+MtObject* cpEffectProvider::MyDTI::newInstance() const {
+    return new (16u) cpEffectProvider;
 }
 
 void* cpEffectProvider::operator new(size_t sz, u32 align) {
@@ -33,6 +37,23 @@ cpEffectProvider::~cpEffectProvider() {
     for (u32 i = 0; i < EPV_TYPE_MAX; i++) {
         releaseResource(static_cast<EPV_TYPE>(i));
     }
+}
+
+void cpEffectProvider::releaseResource(cpEffectProvider::EPV_TYPE Type) {
+    if (mprResource[Type] != nullptr) {
+        mprResource[Type]->cResource::release();
+        mprResource[Type] = nullptr;
+    }
+    if (mpMotSync[Type] == nullptr) {
+        return;
+    }
+    delete mpMotSync[Type];
+    mpMotSync[Type] = nullptr;
+}
+
+void cpEffectProvider::createProperty(MtPropertyList& s) {
+    this->cpComponent::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mprResource", "resource", static_cast<void*>(&mprResource[0]), 32u, 16u);
 }
 
 void cpEffectProvider::setup() {
@@ -60,11 +81,6 @@ void cpEffectProvider::after() {
 
 void cpEffectProvider::updatePtr() {
     this->cpComponent::updatePtr();
-}
-
-void cpEffectProvider::createProperty(MtPropertyList& s) {
-    this->cpComponent::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mprResource", "resource", static_cast<void*>(&mprResource[0]), 32u, 16u);
 }
 
 void cpEffectProvider::setResource(rEffectProvider* pRes, cpEffectProvider::EPV_TYPE Type) {
@@ -107,27 +123,11 @@ void cpEffectProvider::setResource(rEffectProvider* pRes, cpEffectProvider::EPV_
     }
 }
 
-void cpEffectProvider::releaseResource(cpEffectProvider::EPV_TYPE Type) {
-    if (mprResource[Type] != nullptr) {
-        mprResource[Type]->cResource::release();
-        mprResource[Type] = nullptr;
-    }
-    if (mpMotSync[Type] == nullptr) {
-        return;
-    }
-    delete mpMotSync[Type];
-    mpMotSync[Type] = nullptr;
-}
-
 rEffectProvider* cpEffectProvider::getResource(cpEffectProvider::EPV_TYPE type) {
     return mprResource[type];
 }
 
-inline cpEffectProvider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEffectProvider::MyDTI cpEffectProvider::DTI("cpEffectProvider", &::cpComponent::DTI, 336ul, 0u, 0u);
-
-MtObject* cpEffectProvider::MyDTI::newInstance() const {
-    return new (16u) cpEffectProvider;
+const MtDTI& cpEffectProvider::getDTI() const {
+    return cpEffectProvider::DTI;
 }
 

@@ -79,6 +79,19 @@ inline void* cTutorialQuestManager::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline void cTutorialQuestManager::registTask(const TutorialQuestListVec& list) {
+    const u32 num = list.length();
+    for (u32 i = 0; i < num; i++) {
+        const CDataTutorialQuestList* pItem = list[i];
+        cQuestTask* pTask = nullptr;
+        cQuestManagerBase::registTask(pItem->m_Param, pItem->m_Param.m_QuestProcessStateList, &pTask);
+        if (pTask != nullptr) {
+            pTask->setEnableCancel(pItem->m_ucEnableCancel != 0);
+        }
+    }
+}
+
 inline MtAllocator* cTutorialQuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTutorialQuestManager::DTI);
 }

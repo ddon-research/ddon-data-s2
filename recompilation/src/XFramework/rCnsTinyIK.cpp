@@ -14,12 +14,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsTinyIK::getDTI() const {
-    return rCnsTinyIK::DTI;
-}
+inline rCnsTinyIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rCnsTinyIK::getExt() const {
-    return "tik";
+rCnsTinyIK::MyDTI rCnsTinyIK::DTI("rCnsTinyIK", &::cResource::DTI, 496ul, 0u, 0u);
+
+MtObject* rCnsTinyIK::MyDTI::newInstance() const {
+    return new (16u) rCnsTinyIK;
 }
 
 void rCnsTinyIK::createProperty(MtPropertyList& s) {
@@ -58,12 +58,43 @@ bool rCnsTinyIK::load(MtStream& in) {
     return sz.deserializeBinary(in, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
 }
 
-inline rCnsTinyIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCnsTinyIK::getDTI() const {
+    return rCnsTinyIK::DTI;
+}
 
-rCnsTinyIK::MyDTI rCnsTinyIK::DTI("rCnsTinyIK", &::cResource::DTI, 496ul, 0u, 0u);
+MT_CTSTR rCnsTinyIK::getExt() const {
+    return "tik";
+}
 
-__attribute__((weak)) MtObject* rCnsTinyIK::MyDTI::newInstance() const {
-    DDON_STUB("rCnsTinyIK::MyDTI::newInstance")
-    return nullptr;
+inline void* rCnsTinyIK::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::rCnsTinyIK::DTI.::MtDTI::getID());
+}
+
+inline rCnsTinyIK::rCnsTinyIK() : mCollisionParam(sCollision::TYPE_ALL, sCollision::FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, 0, true) {
+    // unproven
+    setAttribute(ATTR_NATIVE);
+    mAttr = 0;
+    for (u32 i = 0; i < 4; i++) {
+        mJointNo[i] = 0xff;
+    }
+    mIKDir = 6;
+    mIKUp = 3;
+    mFitDir = 2;
+    mFitUp = 7;
+    mBlendMode = 1;
+    mJntRotMode = 1;
+    mEffRotMode = 1;
+    mFitMode = 1;
+    mFitBlendMode = 0;
+    mGroundOffset = 10.0f;
+    mGroundBlendDist = 10.0f;
+    mCheckGroundLengthUpper = 100.0f;
+    mCheckGroundLengthLower = 100.0f;
+    mCollisionMode = 0;
+    mCashTargetJntNo = -1;
+    mCashRange = 100.0f;
+    m3BonePushResist = 1.0f;
+    m3BonePullResist = 1.0f;
 }
 

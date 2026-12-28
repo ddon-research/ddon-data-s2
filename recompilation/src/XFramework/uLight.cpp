@@ -31,399 +31,256 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uAmbientLight::getDTI() const {
-    return uAmbientLight::DTI;
+MtObject* uLight::MyDTI::newInstance() const {
+    return nullptr;
 }
 
-__attribute__((noinline)) uAmbientLight::~uAmbientLight() {
-    DDON_STUB("uAmbientLight::~uAmbientLight")
-    /* stub */
+uLight::~uLight() {
+    (sScene::mpInstance)->sScene::detach(static_cast<cUnit*>(this));
+    (sScene::mpInstance)->sScene::detachNode(mNode);
+    if (mpProjectionTexture != nullptr) {
+        mpProjectionTexture->release();
+        mpProjectionTexture = nullptr;
+    }
+    if (mplightVolume == nullptr) {
+        return;
+    }
+    delete mplightVolume;
+    mplightVolume = nullptr;
 }
 
-void uAmbientLight::moveAfter() {
+void uLight::move() {
+    mWbFlag = mWbFlag ^ 1u;
 }
 
-void uAmbientLight::createProperty(MtPropertyList& s) {
-    this->uLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpEnvCubeTexture", "resource", static_cast<void*>(&mpEnvCubeTexture), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLightMapAtten", &mLightMapAtten, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnvMapAtten", &mEnvMapAtten, 0u, 0u);
-}
-
-MtUI* uAmbientLight::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-bool uAmbientLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    return true;
-}
-
-void uAmbientLight::getDrawUnitState(u32& type, u32& priority) const {
-    type = 3;
-    priority = (~mPriority) & 255u;
-}
-
-MtObject* uAmbientLight::MyDTI::newInstance() const {
-    return new (16u) uAmbientLight;
-}
-
-const MtDTI& uBackLight::getDTI() const {
-    return uBackLight::DTI;
-}
-
-void uBackLight::move() {
-}
-
-void uBackLight::createProperty(MtPropertyList& s) {
-    this->uLight::createProperty(s);
-}
-
-MtUI* uBackLight::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-__attribute__((weak)) bool uBackLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    DDON_STUB("uBackLight::getSHFactor")
-    return {};
-}
-
-MtObject* uBackLight::MyDTI::newInstance() const {
-    return new (16u) uBackLight;
-}
-
-const MtDTI& uCapsuleCubeMapLight::getDTI() const {
-    return uCapsuleCubeMapLight::DTI;
-}
-
-void uCapsuleCubeMapLight::moveAfter() {
-    mBoundingBox.minpos.x = (!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd;
-    mBoundingBox.minpos.y = (!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd;
-    mBoundingBox.minpos.z = (!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd;
-    mBoundingBox.minpos.pad_ = 0.0f;
-    mBoundingBox.maxpos.x = mEnd + (!(mPosA.x > mPosB.x) ? mPosB.x : mPosA.x);
-    mBoundingBox.maxpos.y = mEnd + (!(mPosA.y > mPosB.y) ? mPosB.y : mPosA.y);
-    mBoundingBox.maxpos.z = mEnd + (!(mPosA.z > mPosB.z) ? mPosB.z : mPosA.z);
-    mBoundingBox.maxpos.pad_ = 0.0f;
-    mBoundingSphere.pos.x = 0.5f * ((mEnd + (!(mPosA.x > mPosB.x) ? mPosB.x : mPosA.x)) + ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd));
-    mBoundingSphere.pos.y = 0.5f * ((mEnd + (!(mPosA.y > mPosB.y) ? mPosB.y : mPosA.y)) + ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd));
-    mBoundingSphere.pos.z = 0.5f * ((mEnd + (!(mPosA.z > mPosB.z) ? mPosB.z : mPosA.z)) + ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd));
-    mBoundingSphere.r = __builtin_sqrtf(((((0.5f * ((mEnd + (!(mPosA.x > mPosB.x) ? mPosB.x : mPosA.x)) + ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd))) - ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd)) * ((0.5f * ((mEnd + (!(mPosA.x > mPosB.x) ? mPosB.x : mPosA.x)) + ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd))) - ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd))) + (((0.5f * ((mEnd + (!(mPosA.y > mPosB.y) ? mPosB.y : mPosA.y)) + ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd))) - ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd)) * ((0.5f * ((mEnd + (!(mPosA.y > mPosB.y) ? mPosB.y : mPosA.y)) + ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd))) - ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd)))) + (((0.5f * ((mEnd + (!(mPosA.z > mPosB.z) ? mPosB.z : mPosA.z)) + ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd))) - ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd)) * ((0.5f * ((mEnd + (!(mPosA.z > mPosB.z) ? mPosB.z : mPosA.z)) + ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd))) - ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd))));
-    this->uLight::moveAfter();
-}
-
-void uCapsuleCubeMapLight::createProperty(MtPropertyList& s) {
-    this->uCubeMapLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mPosA", &mPosA, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPosB", &mPosB, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
-}
-
-MtUI* uCapsuleCubeMapLight::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-void uCapsuleCubeMapLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    uLight::applyWorldOffset(offset, absolute_offset);
-    mPosA += offset;
-    mPosB += offset;
-}
-
-__attribute__((weak)) bool uCapsuleCubeMapLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    DDON_STUB("uCapsuleCubeMapLight::getSHFactor")
-    return {};
-}
-
-MtObject* uCapsuleCubeMapLight::MyDTI::newInstance() const {
-    return new (16u) uCapsuleCubeMapLight;
-}
-
-const MtDTI& uCapsuleLight::getDTI() const {
-    return uCapsuleLight::DTI;
-}
-
-uCapsuleLight::uCapsuleLight() {
-    mPos0 = MtVector3::Zero;
-    mPos1 = MtVector3::One;
-    mWPos0 = MtVector3::Zero;
-    mWPos1 = MtVector3::One;
-    mStart = 100.0f;
-    mEnd = 3000.0f;
-    mType = TYPE_CAPSULE;
-    mAttr = ATTR_PERPIXEL | ATTR_RANGE;
-    mBound = true;
-    mpParent = nullptr;
-    mParentNo = -1;
-}
-
-__attribute__((weak)) void uCapsuleLight::moveAfter() {
-    DDON_STUB("uCapsuleLight::moveAfter")
-    /* stub */
-}
-
-void uCapsuleLight::createProperty(MtPropertyList& s) {
-    this->uLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos0", &mPos0, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos1", &mPos1, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
-}
-
-MtUI* uCapsuleLight::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-__attribute__((weak)) void uCapsuleLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uCapsuleLight::applyWorldOffset")
-    /* stub */
-}
-
-bool uCapsuleLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    return false;
-}
-
-MtObject* uCapsuleLight::MyDTI::newInstance() const {
-    return new (16u) uCapsuleLight;
-}
-
-void uCubeMapLight::usage() {
-}
-
-const MtDTI& uCubeMapLight::getDTI() const {
-    return uCubeMapLight::DTI;
-}
-
-__attribute__((noinline)) uCubeMapLight::~uCubeMapLight() {
-    DDON_STUB("uCubeMapLight::~uCubeMapLight")
-    /* stub */
-}
-
-void uCubeMapLight::move() {
-}
-
-void uCubeMapLight::sync() {
-}
-
-void uCubeMapLight::createProperty(MtPropertyList& s) {
-    this->uLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpCubeMap", "resource", reinterpret_cast<MT_MFUNC>(&::uCubeMapLight::getCubeMap), reinterpret_cast<MT_MFUNC>(&::uCubeMapLight::setCubeMap), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "FactorR", &mFactor.r[0], 33u, 3u);
-    s << MtProperty(static_cast<MtObject*>(this), "FactorG", &mFactor.g[0], 33u, 3u);
-    s << MtProperty(static_cast<MtObject*>(this), "FactorB", &mFactor.b[0], 33u, 3u);
-}
-
-MtUI* uCubeMapLight::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-__attribute__((weak)) bool uCubeMapLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    DDON_STUB("uCubeMapLight::getSHFactor")
-    return {};
-}
-
-__attribute__((weak)) void uCubeMapLight::setCubeMap(rTexture* ptex) {
-    DDON_STUB("uCubeMapLight::setCubeMap")
-    /* stub */
-}
-
-rTexture* uCubeMapLight::getCubeMap() {
-    return mpCubeMap;
-}
-
-MtObject* uCubeMapLight::MyDTI::newInstance() const {
-    return new (16u) uCubeMapLight;
-}
-
-uCapsuleCubeMapLight::~uCapsuleCubeMapLight() {
-    // Approximate from the ELF
-}
-
-const MtDTI& uCuboidCubeMapLight::getDTI() const {
-    return uCuboidCubeMapLight::DTI;
-}
-
-uCuboidCubeMapLight::~uCuboidCubeMapLight() {
-    // Approximate from the ELF
-}
-
-__attribute__((weak)) void uCuboidCubeMapLight::moveAfter() {
-    DDON_STUB("uCuboidCubeMapLight::moveAfter")
-    /* stub */
-}
-
-void uCuboidCubeMapLight::createProperty(MtPropertyList& s) {
-    this->uCubeMapLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mCenter", &mCenter, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "mAngle", reinterpret_cast<MT_MFUNC>(&::uCuboidCubeMapLight::getAngle), reinterpret_cast<MT_MFUNC>(&::uCuboidCubeMapLight::setAngle), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mQuat", &mQuat, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTopFace", &mTopFace, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBottomFace", &mBottomFace, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFrontFace", &mFrontFace, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBackFace", &mBackFace, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLeftFace", &mLeftFace, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRightFace", &mRightFace, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Adjust center", static_cast<MT_MFUNC>(&::uCuboidCubeMapLight::adjustCenter), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDecayStart", &mDecayStart, 0u, 0u);
-}
-
-MtUI* uCuboidCubeMapLight::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-void uCuboidCubeMapLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    uLight::applyWorldOffset(offset, absolute_offset);
-    mCenter += offset;
-}
-
-__attribute__((weak)) bool uCuboidCubeMapLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    DDON_STUB("uCuboidCubeMapLight::getSHFactor")
-    return {};
-}
-
-__attribute__((weak)) void uCuboidCubeMapLight::adjustCenter() {
-    DDON_STUB("uCuboidCubeMapLight::adjustCenter")
-    /* stub */
-}
-
-__attribute__((weak)) MtVector3 uCuboidCubeMapLight::getAngle() const {
-    DDON_STUB("uCuboidCubeMapLight::getAngle")
-    __builtin_unreachable();
-}
-
-void uCuboidCubeMapLight::setAngle(const MtVector3& ang) {
-    MtMatrix mat;
-    mat.setRotateZXY(ang);
-    mQuat.setRotationMatrix(mat);
-    if (mQuat.w < 0.0f) {
-        mQuat *= -1.0f;
+void uLight::setState(cDraw* pdraw, u32 slot, bool approx_enable) {
+    static const SO_HANDLE FDynamicLight[8] = {0xe251b531u, 0x9158d532u, 0x04437533u, 0x774a1534u, 0x3e102535u, 0x4d194536u, 0xd802e537u, 0xab0b8538u};
+    static const SO_HANDLE sSpotProjectionTexture[8] = {0x0e2e4358u, 0x7d272359u, 0xe83c835au, 0x9b35e35bu, 0xd26fd35cu, 0xa166b35du, 0x347d135eu, 0x4774735fu};
+    static const SO_HANDLE sPointProjectionTexture[8] = {0x60f5a360u, 0x13fcc361u, 0x86e76362u, 0xf5ee0363u, 0xbcb43364u, 0xcfbd5365u, 0x5aa6f366u, 0x29af9367u};
+    static const SO_HANDLE FDynamicLightDL[8] = {0xf394a539u, 0x809dc53au, 0x1586653bu, 0x668f053cu, 0x2fd5353du, 0x5cdc553eu, 0xc9c7f53fu, 0xbace9540u};
+    if (mLightFunction != 0) {
+        if (approx_enable && mApproxLightFunction != 0 && !mApproximateDisable) {
+            pdraw->setFunction(FDynamicLight[slot], mApproxLightFunction);
+            pdraw->setConstantBuffer(0x21du, reinterpret_cast<const nDraw::ConstantTable*>(&mApproxLightParam[mWbFlag]), slot);
+        } else {
+            pdraw->setFunction(FDynamicLight[slot], mLightFunction);
+            pdraw->setConstantBuffer(0x21du, reinterpret_cast<const nDraw::ConstantTable*>(&mLightParam[mWbFlag]), slot);
+        }
+        rTexture* ptex = mpProjectionTexture;
+        nDraw::Texture* pSpotTex = nullptr;
+        nDraw::Texture* pPointTex = nullptr;
+        if (ptex != nullptr) {
+            if (ptex->getHandle()->getType() == nDraw::TT_2D) {
+                pSpotTex = ptex->getHandle();
+            } else if (ptex->getHandle()->getType() == nDraw::TT_CUBE) {
+                pPointTex = ptex->getHandle();
+            }
+        }
+        pdraw->setTexture(sSpotProjectionTexture[slot], pSpotTex);
+        pdraw->setTexture(sPointProjectionTexture[slot], pPointTex);
+    } else {
+        pdraw->setFunction(FDynamicLight[slot], FDynamicLight[slot]);
+    }
+    if (mLightFunction != 0 && !mBound && sRender::getInstance()->isDeferredLightingHybridLighting()) {
+        pdraw->setFunction(FDynamicLightDL[slot], mLightFunction);
+        pdraw->setConstantBuffer(0x21eu, reinterpret_cast<const nDraw::ConstantTable*>(&mLightParam[mWbFlag]), slot);
+    } else {
+        pdraw->setFunction(FDynamicLightDL[slot], FDynamicLightDL[slot]);
     }
 }
 
-MtObject* uCuboidCubeMapLight::MyDTI::newInstance() const {
-    return new (16u) uCuboidCubeMapLight;
+void uLight::setAttr(u32 attr) {
+    if (mType == TYPE_NONE) {
+        attr &= ~ATTR_PERPIXEL;
+    }
+    mAttr = attr;
 }
 
-const MtDTI& uCuboidLight::getDTI() const {
-    return uCuboidLight::DTI;
+void uLight::createProperty(MtPropertyList& s) {
+    this->cUnit::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroup", &mGroup, 2048u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAttr", reinterpret_cast<MT_MFUNC>(&::uLight::getAttr), reinterpret_cast<MT_MFUNC>(&::uLight::setAttr), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mPriority", reinterpret_cast<MT_MFUNC>(&::uLight::getPriority), reinterpret_cast<MT_MFUNC>(&::uLight::setPriority), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "mColor", reinterpret_cast<MT_MFUNC>(&::uLight::getColor), reinterpret_cast<MT_MFUNC>(&::uLight::setColor), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mApproximateDisable", reinterpret_cast<MT_MFUNC>(&::uLight::getApproximateDisable), reinterpret_cast<MT_MFUNC>(&::uLight::setApproximateDisable), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mMode", reinterpret_cast<s32*>(&mMode), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBalance", &mBalance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mIsPS3Disable", reinterpret_cast<MT_MFUNC>(&::uLight::getPS3DisableMode), reinterpret_cast<MT_MFUNC>(&::uLight::setPS3DisableMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mIsPS4Disable", reinterpret_cast<MT_MFUNC>(&::uLight::getPS4DisableMode), reinterpret_cast<MT_MFUNC>(&::uLight::setPS4DisableMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mIsPCDisable", reinterpret_cast<MT_MFUNC>(&::uLight::getPCDisableMode), reinterpret_cast<MT_MFUNC>(&::uLight::setPCDisableMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-uCuboidLight::uCuboidLight() {
-    mPos = MtVector3(0.0f, 1000.0f, 0.0f);
-    mDir = MtVector3::AxisZ;
-    mUpDir = MtVector3::AxisY;
-    mIncreaseStart = 50.0f;
-    mIncreaseEnd = 100.0f;
-    mDecreaseStart = 2000.0f;
-    mDecreaseEnd = 3000.0f;
-    mWidth = 1000.0f;
-    mHeight = 1000.0f;
-    mSpread = 0.2f;
-    mType = TYPE_CUBOID;
-    mAttr = ATTR_RANGE;
-    mWmat = MtMatrix::Identity;
-    mProjectionWrap = 1.0f;
-    mBound = true;
+static auto ddon_emit_0x01b62ae0 __attribute__((used)) = &uLight::getAttr;
+
+static auto ddon_emit_0x01b62af0 __attribute__((used)) = &uLight::getPriority;
+
+static auto ddon_emit_0x01b62b00 __attribute__((used)) = &uLight::setPriority;
+
+static auto ddon_emit_0x01b62b20 __attribute__((used)) = &uLight::getColor;
+
+static auto ddon_emit_0x01b62b80 __attribute__((used)) = &uLight::getApproximateDisable;
+
+static auto ddon_emit_0x01b62b90 __attribute__((used)) = &uLight::setApproximateDisable;
+
+static auto ddon_emit_0x01b62bb0 __attribute__((used)) = &uLight::getPS3DisableMode;
+
+void uLight::setPS3DisableMode(bool set) {
+    mIsPS3Disable = set;
+    if (mpHardwareDispCtrl == nullptr) {
+        return;
+    }
+    if (set) {
+        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag | 1u;
+    } else {
+        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag & 0xFFFFFFFEu;
+    }
 }
 
-__attribute__((weak)) void uCuboidLight::moveAfter() {
-    DDON_STUB("uCuboidLight::moveAfter")
-    /* stub */
+static auto ddon_emit_0x01b62bc0 __attribute__((used)) = &uLight::getPS4DisableMode;
+
+void uLight::setPS4DisableMode(bool set) {
+    mIsPS4Disable = set;
+    if (mpHardwareDispCtrl == nullptr) {
+        return;
+    }
+    if (set) {
+        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag | 2u;
+    } else {
+        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag & 0xFFFFFFFDu;
+    }
 }
 
-void uCuboidLight::createProperty(MtPropertyList& s) {
-    this->uLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUpDir", &mUpDir, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWidth", &mWidth, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeight", &mHeight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIncreaseStart", &mIncreaseStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIncreaseEnd", &mIncreaseEnd, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDecreaseStart", &mDecreaseStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDecreaseEnd", &mDecreaseEnd, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpread", &mSpread, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpProjectionTexture", "resource", static_cast<void*>(&mpProjectionTexture), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mProjectionWrap", &mProjectionWrap, 0u, 0u);
+static auto ddon_emit_0x01b62bd0 __attribute__((used)) = &uLight::getPCDisableMode;
+
+void uLight::setPCDisableMode(bool set) {
+    mIsPCDisable = set;
+    if (mpHardwareDispCtrl == nullptr) {
+        return;
+    }
+    if (set) {
+        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag | 4u;
+    } else {
+        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag & 0xFFFFFFFBu;
+    }
 }
 
-MtUI* uCuboidLight::createUI(MtProperty& prop) {
+MtUI* uLight::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-void uCuboidLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    uLight::applyWorldOffset(offset, absolute_offset);
-    mPos += offset;
+u64 uLight::getSystemUnitGroup() const {
+    return 4;
 }
 
-bool uCuboidLight::calcSHFactor(const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    return false;
+void uLight::moveAfter() {
+    if (mLightFunction != 0 && (mAttr & 0x80) != 0) {
+        MtOBB obb;
+        if (getLimitRangeOBB(&obb)) {
+            MtMatrix mat = obb.coord.inverseFast();
+            mat.mulScale(MtVector3(1.0f / obb.extent.x, 1.0f / obb.extent.y, 1.0f / obb.extent.z));
+            mLightParam[mWbFlag].RangeMat = mat;
+        }
+    }
+    if (mApproxLightFunction != 0 && (mAttr & 0x80) != 0) {
+        mApproxLightParam[mWbFlag].RangeMat = mLightParam[mWbFlag].RangeMat;
+    } else {
+        const MtMatrix mat(1e-9f, 0.0f, 0.0f, 0.0f, 0.0f, 1e-9f, 0.0f, 0.0f, 0.0f, 0.0f, 1e-9f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+        mApproxLightParam[mWbFlag].RangeMat = mat;
+    }
+    if (mplightVolume != nullptr) {
+        mplightVolume->update(this);
+    } else if (mLightFunction != 0) {
+        mplightVolume = cLightVolume::CreateLightVolume(this);
+        if (mplightVolume != nullptr) {
+            mplightVolume->update(this);
+        }
+    }
+    mDefault.shader_index = mLightFunction & 0xFFF;
+    mApproximate.shader_index = mApproxLightFunction & 0xFFF;
+    if (mpProjectionTexture != nullptr && mpProjectionTexture->getHandle() != nullptr) {
+        mApproximate.decode_type = mDefault.decode_type = mpProjectionTexture->getHandle()->getMiscFlags() >> 12;
+        mApproximate.texture_type = mDefault.texture_type = mpProjectionTexture->getHandle()->getType();
+    } else {
+        mApproximate.texture_type = mDefault.texture_type = 0;
+        mApproximate.decode_type = mDefault.decode_type = 0;
+    }
 }
 
-MtObject* uCuboidLight::MyDTI::newInstance() const {
-    return new (16u) uCuboidLight;
+bool uLight::isLimitRangeEnable() const {
+    return static_cast<bool>(mAttr >> 7);
 }
 
-void uHemiSphereLight::usage() {
+void uLight::draw(cDraw* pdraw) {
+    if ((mUnitAttr & 16u) == 0) {
+        return;
+    }
+    if (mplightVolume == nullptr) {
+        return;
+    }
+    mplightVolume->draw(pdraw, this);
 }
 
-const MtDTI& uHemiSphereLight::getDTI() const {
-    return uHemiSphereLight::DTI;
+void uLight::getDrawUnitState(u32& type, u32& priority) const {
+    type = (~mBound) & 1u;
+    priority = (~mPriority) & 255u;
 }
 
-void* uHemiSphereLight::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(uHemiSphereLight::DTI)->memAlloc(sz, align, uHemiSphereLight::DTI.mID);
+void uLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+        MtOBB obb;
+        if (this->getLimitRangeOBB(&obb)) {
+    // workaround
+            obb.coord.m[3] = MtVector4(obb.coord.m[3].x + offset.x, obb.coord.m[3].y + offset.y, obb.coord.m[3].z + offset.z, obb.coord.m[3].w + 0.0f);
+        }
 }
 
-uHemiSphereLight::uHemiSphereLight() {
-    mColor = MtVector4::One;
-    mRevColor = MtVector3::Zero;
-    mDir = MtVector3::AxisY;
-    mAttr = ATTR_SH;
+MtObject* uLight::cHardwareDispCtrlLight::MyDTI::newInstance() const {
+    return new (16u) uLight::cHardwareDispCtrlLight;
 }
 
-void uHemiSphereLight::move() {
+void* uLight::cHardwareDispCtrlLight::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uLight::cHardwareDispCtrlLight::DTI)->memAlloc(sz, align, uLight::cHardwareDispCtrlLight::DTI.mID);
 }
 
-void uHemiSphereLight::createProperty(MtPropertyList& s) {
-    this->uLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mRevColor", &mRevColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
+void uLight::cHardwareDispCtrlLight::update() {
+    bool t0 = (sScene::mpInstance)->mLightRestrictPS4;
+    bool t1 = (sScene::mpInstance)->mLightRestrictPC;
+    if ((sScene::mpInstance)->mLightRestrictPS3) {
+        mHard = 0;
+    }
+    if (t0) {
+        mHard = 1;
+    }
+    if (t1) {
+        mHard = 2;
+    }
+    this->cUnit::cHardwareDispCtrl::update();
 }
 
-MtUI* uHemiSphereLight::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-__attribute__((weak)) bool uHemiSphereLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    DDON_STUB("uHemiSphereLight::getSHFactor")
-    return {};
-}
-
-MtObject* uHemiSphereLight::MyDTI::newInstance() const {
-    return new (16u) uHemiSphereLight;
-}
-
-void uInfiniteLight::usage() {
-}
-
-const MtDTI& uInfiniteLight::getDTI() const {
-    return uInfiniteLight::DTI;
+MtObject* uInfiniteLight::MyDTI::newInstance() const {
+    return new (16u) uInfiniteLight;
 }
 
 void* uInfiniteLight::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uInfiniteLight::DTI)->memAlloc(sz, align, uInfiniteLight::DTI.mID);
 }
 
+void uInfiniteLight::usage() {
+}
+
 uInfiniteLight::uInfiniteLight() {
     mDir = MtVector3::AxisZ;
     mType = TYPE_INFINITE;
     mAttr = ATTR_PERPIXEL;
+}
+
+uInfiniteLight::~uInfiniteLight() {
+}
+
+void uInfiniteLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
 }
 
 void uInfiniteLight::moveAfter() {
@@ -493,13 +350,6 @@ void uInfiniteLight::moveAfter() {
     uLight::moveAfter();
 }
 
-void uInfiniteLight::createProperty(MtPropertyList& s) {
-    this->uLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
-}
-
 MtUI* uInfiniteLight::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
@@ -515,138 +365,6 @@ void uInfiniteLight::setState(cDraw* pdraw, u32 slot, bool approx_enable) {
     }
 }
 
-MtObject* uInfiniteLight::MyDTI::newInstance() const {
-    return new (16u) uInfiniteLight;
-}
-
-const MtDTI& uLight::getDTI() const {
-    return uLight::DTI;
-}
-
-uLight::~uLight() {
-    (sScene::mpInstance)->sScene::detach(static_cast<cUnit*>(this));
-    (sScene::mpInstance)->sScene::detachNode(mNode);
-    if (mpProjectionTexture != nullptr) {
-        mpProjectionTexture->release();
-        mpProjectionTexture = nullptr;
-    }
-    if (mplightVolume == nullptr) {
-        return;
-    }
-    delete mplightVolume;
-    mplightVolume = nullptr;
-}
-
-void uLight::createProperty(MtPropertyList& s) {
-    this->cUnit::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroup", &mGroup, 2048u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAttr", reinterpret_cast<MT_MFUNC>(&::uLight::getAttr), reinterpret_cast<MT_MFUNC>(&::uLight::setAttr), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mPriority", reinterpret_cast<MT_MFUNC>(&::uLight::getPriority), reinterpret_cast<MT_MFUNC>(&::uLight::setPriority), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "mColor", reinterpret_cast<MT_MFUNC>(&::uLight::getColor), reinterpret_cast<MT_MFUNC>(&::uLight::setColor), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mApproximateDisable", reinterpret_cast<MT_MFUNC>(&::uLight::getApproximateDisable), reinterpret_cast<MT_MFUNC>(&::uLight::setApproximateDisable), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mMode", reinterpret_cast<s32*>(&mMode), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBalance", &mBalance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mIsPS3Disable", reinterpret_cast<MT_MFUNC>(&::uLight::getPS3DisableMode), reinterpret_cast<MT_MFUNC>(&::uLight::setPS3DisableMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mIsPS4Disable", reinterpret_cast<MT_MFUNC>(&::uLight::getPS4DisableMode), reinterpret_cast<MT_MFUNC>(&::uLight::setPS4DisableMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mIsPCDisable", reinterpret_cast<MT_MFUNC>(&::uLight::getPCDisableMode), reinterpret_cast<MT_MFUNC>(&::uLight::setPCDisableMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* uLight::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-u64 uLight::getSystemUnitGroup() const {
-    return 4;
-}
-
-void uLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-        MtOBB obb;
-        if (this->getLimitRangeOBB(&obb)) {
-    // workaround
-            obb.coord.m[3] = MtVector4(obb.coord.m[3].x + offset.x, obb.coord.m[3].y + offset.y, obb.coord.m[3].z + offset.z, obb.coord.m[3].w + 0.0f);
-        }
-}
-
-void uLight::move() {
-    mWbFlag = mWbFlag ^ 1u;
-}
-
-__attribute__((weak)) void uLight::moveAfter() {
-    DDON_STUB("uLight::moveAfter")
-    /* stub */
-}
-
-void uLight::draw(cDraw* pdraw) {
-    if ((mUnitAttr & 16u) == 0) {
-        return;
-    }
-    if (mplightVolume == nullptr) {
-        return;
-    }
-    mplightVolume->draw(pdraw, this);
-}
-
-static auto ddon_emit_0x01b62b20 __attribute__((used)) = &uLight::getColor;
-
-bool uLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    return false;
-}
-
-void uLight::setState(cDraw* pdraw, u32 slot, bool approx_enable) {
-    static const SO_HANDLE FDynamicLight[8] = {0xe251b531u, 0x9158d532u, 0x04437533u, 0x774a1534u, 0x3e102535u, 0x4d194536u, 0xd802e537u, 0xab0b8538u};
-    static const SO_HANDLE sSpotProjectionTexture[8] = {0x0e2e4358u, 0x7d272359u, 0xe83c835au, 0x9b35e35bu, 0xd26fd35cu, 0xa166b35du, 0x347d135eu, 0x4774735fu};
-    static const SO_HANDLE sPointProjectionTexture[8] = {0x60f5a360u, 0x13fcc361u, 0x86e76362u, 0xf5ee0363u, 0xbcb43364u, 0xcfbd5365u, 0x5aa6f366u, 0x29af9367u};
-    static const SO_HANDLE FDynamicLightDL[8] = {0xf394a539u, 0x809dc53au, 0x1586653bu, 0x668f053cu, 0x2fd5353du, 0x5cdc553eu, 0xc9c7f53fu, 0xbace9540u};
-    if (mLightFunction != 0) {
-        if (approx_enable && mApproxLightFunction != 0 && !mApproximateDisable) {
-            pdraw->setFunction(FDynamicLight[slot], mApproxLightFunction);
-            pdraw->setConstantBuffer(0x21du, reinterpret_cast<const nDraw::ConstantTable*>(&mApproxLightParam[mWbFlag]), slot);
-        } else {
-            pdraw->setFunction(FDynamicLight[slot], mLightFunction);
-            pdraw->setConstantBuffer(0x21du, reinterpret_cast<const nDraw::ConstantTable*>(&mLightParam[mWbFlag]), slot);
-        }
-        rTexture* ptex = mpProjectionTexture;
-        nDraw::Texture* pSpotTex = nullptr;
-        nDraw::Texture* pPointTex = nullptr;
-        if (ptex != nullptr) {
-            if (ptex->getHandle()->getType() == nDraw::TT_2D) {
-                pSpotTex = ptex->getHandle();
-            } else if (ptex->getHandle()->getType() == nDraw::TT_CUBE) {
-                pPointTex = ptex->getHandle();
-            }
-        }
-        pdraw->setTexture(sSpotProjectionTexture[slot], pSpotTex);
-        pdraw->setTexture(sPointProjectionTexture[slot], pPointTex);
-    } else {
-        pdraw->setFunction(FDynamicLight[slot], FDynamicLight[slot]);
-    }
-    if (mLightFunction != 0 && !mBound && sRender::getInstance()->isDeferredLightingHybridLighting()) {
-        pdraw->setFunction(FDynamicLightDL[slot], mLightFunction);
-        pdraw->setConstantBuffer(0x21eu, reinterpret_cast<const nDraw::ConstantTable*>(&mLightParam[mWbFlag]), slot);
-    } else {
-        pdraw->setFunction(FDynamicLightDL[slot], FDynamicLightDL[slot]);
-    }
-}
-
-static auto ddon_emit_0x01b62b80 __attribute__((used)) = &uLight::getApproximateDisable;
-
-static auto ddon_emit_0x01b62b90 __attribute__((used)) = &uLight::setApproximateDisable;
-
-static auto ddon_emit_0x01b62ae0 __attribute__((used)) = &uLight::getAttr;
-
-void uLight::setAttr(u32 attr) {
-    // Approximate from the ELF
-    if (mType == 0) {
-        mAttr = attr & 247u;
-    } else {
-        mAttr = attr;
-    }
-}
-
-static auto ddon_emit_0x01b62af0 __attribute__((used)) = &uLight::getPriority;
-
-static auto ddon_emit_0x01b62b00 __attribute__((used)) = &uLight::setPriority;
-
 bool uLight::getBoundary(MtSphere* pdst) {
     if ((mBound & 1u) != 0) {
         pdst->pos.x = mBoundingSphere.pos.x;
@@ -659,169 +377,45 @@ bool uLight::getBoundary(MtSphere* pdst) {
     }
 }
 
-bool uLight::isLimitRangeEnable() const {
-    return static_cast<bool>(mAttr >> 7);
+MtObject* uAmbientLight::MyDTI::newInstance() const {
+    return new (16u) uAmbientLight;
 }
 
-void uLight::setLimitRangeEnable(bool enable) {
-    mAttr = !enable ? ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 72)) & 127u) : (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 72)) & 127u) + 128u);
-}
-
-bool uLight::getLimitRangeOBB(MtOBB* obb) const {
-    return false;
-}
-
-void uLight::getDrawUnitState(u32& type, u32& priority) const {
-    type = (~mBound) & 1u;
-    priority = (~mPriority) & 255u;
-}
-
-cUnit::cHardwareDispCtrl* uLight::createHardwareDispCtrl() {
-    return new (16u) cHardwareDispCtrlLight(this);
-}
-
-void uLight::setPS3DisableMode(bool set) {
-    mIsPS3Disable = set;
-    if (mpHardwareDispCtrl == nullptr) {
-        return;
-    }
-    if (set) {
-        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag | 1u;
-    } else {
-        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag & 0xFFFFFFFEu;
+uAmbientLight::~uAmbientLight() {
+    if (mpEnvCubeTexture != nullptr) {
+        mpEnvCubeTexture->release();
+        mpEnvCubeTexture = nullptr;
     }
 }
 
-void uLight::setPS4DisableMode(bool set) {
-    mIsPS4Disable = set;
-    if (mpHardwareDispCtrl == nullptr) {
-        return;
-    }
-    if (set) {
-        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag | 2u;
-    } else {
-        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag & 0xFFFFFFFDu;
-    }
+void uAmbientLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpEnvCubeTexture", "resource", static_cast<void*>(&mpEnvCubeTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightMapAtten", &mLightMapAtten, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnvMapAtten", &mEnvMapAtten, 0u, 0u);
 }
 
-void uLight::setPCDisableMode(bool set) {
-    mIsPCDisable = set;
-    if (mpHardwareDispCtrl == nullptr) {
-        return;
-    }
-    if (set) {
-        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag | 4u;
-    } else {
-        mpHardwareDispCtrl->mFlag = mpHardwareDispCtrl->mFlag & 0xFFFFFFFBu;
-    }
+void uAmbientLight::moveAfter() {
 }
 
-static auto ddon_emit_0x01b62bb0 __attribute__((used)) = &uLight::getPS3DisableMode;
-
-static auto ddon_emit_0x01b62bc0 __attribute__((used)) = &uLight::getPS4DisableMode;
-
-static auto ddon_emit_0x01b62bd0 __attribute__((used)) = &uLight::getPCDisableMode;
-
-MtObject* uLight::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-const MtDTI& uLight::cHardwareDispCtrlLight::getDTI() const {
-    return uLight::cHardwareDispCtrlLight::DTI;
-}
-
-void* uLight::cHardwareDispCtrlLight::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(uLight::cHardwareDispCtrlLight::DTI)->memAlloc(sz, align, uLight::cHardwareDispCtrlLight::DTI.mID);
-}
-
-void uLight::cHardwareDispCtrlLight::update() {
-    bool t0 = (sScene::mpInstance)->mLightRestrictPS4;
-    bool t1 = (sScene::mpInstance)->mLightRestrictPC;
-    if ((sScene::mpInstance)->mLightRestrictPS3) {
-        mHard = 0;
-    }
-    if (t0) {
-        mHard = 1;
-    }
-    if (t1) {
-        mHard = 2;
-    }
-    this->cUnit::cHardwareDispCtrl::update();
-}
-
-MtObject* uLight::cHardwareDispCtrlLight::MyDTI::newInstance() const {
-    return new (16u) uLight::cHardwareDispCtrlLight;
-}
-
-uBackLight::~uBackLight() {
-}
-
-uCapsuleLight::~uCapsuleLight() {
-}
-
-uCuboidLight::~uCuboidLight() {
-}
-
-uHemiSphereLight::~uHemiSphereLight() {
-}
-
-uInfiniteLight::~uInfiniteLight() {
-}
-
-const MtDTI& uPointCubeMapLight::getDTI() const {
-    return uPointCubeMapLight::DTI;
-}
-
-uPointCubeMapLight::~uPointCubeMapLight() {
-    // Approximate from the ELF
-}
-
-void uPointCubeMapLight::moveAfter() {
-    mBoundingBox.minpos.x = mPos.x - mEnd;
-    mBoundingBox.minpos.y = mPos.y - mEnd;
-    mBoundingBox.minpos.z = mPos.z - mEnd;
-    mBoundingBox.minpos.pad_ = 0.0f;
-    mBoundingBox.maxpos.x = mEnd + mPos.x;
-    mBoundingBox.maxpos.y = mEnd + mPos.y;
-    mBoundingBox.maxpos.z = mEnd + mPos.z;
-    mBoundingBox.maxpos.pad_ = 0.0f;
-    mBoundingSphere.pos.x = mPos.x;
-    mBoundingSphere.pos.y = mPos.y;
-    mBoundingSphere.pos.z = mPos.z;
-    mBoundingSphere.r = mEnd;
-    this->uLight::moveAfter();
-}
-
-void uPointCubeMapLight::createProperty(MtPropertyList& s) {
-    this->uCubeMapLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
-}
-
-MtUI* uPointCubeMapLight::createUI(MtProperty& prop) {
+MtUI* uAmbientLight::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-void uPointCubeMapLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    uLight::applyWorldOffset(offset, absolute_offset);
-    mPos += offset;
+void uAmbientLight::getDrawUnitState(u32& type, u32& priority) const {
+    type = 3;
+    priority = (~mPriority) & 255u;
 }
 
-__attribute__((weak)) bool uPointCubeMapLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    DDON_STUB("uPointCubeMapLight::getSHFactor")
-    return {};
+bool uAmbientLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    return true;
 }
 
-MtObject* uPointCubeMapLight::MyDTI::newInstance() const {
-    return new (16u) uPointCubeMapLight;
+MtObject* uPointLight::MyDTI::newInstance() const {
+    return new (16u) uPointLight;
 }
 
 void uPointLight::usage() {
-}
-
-const MtDTI& uPointLight::getDTI() const {
-    return uPointLight::DTI;
 }
 
 uPointLight::uPointLight() {
@@ -839,6 +433,27 @@ uPointLight::uPointLight() {
 }
 
 uPointLight::~uPointLight() {
+}
+
+void uPointLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpProjectionTexture", "resource", static_cast<void*>(&mpProjectionTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mProjectionAngle", &mProjectionAngle, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "LimitRangeEnable", reinterpret_cast<MT_MFUNC>(&::uLight::isLimitRangeEnable), reinterpret_cast<MT_MFUNC>(&::uLight::setLimitRangeEnable), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB", &mRangeOBB, 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.extent", &mRangeOBB.extent, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.coord", &mRangeOBB.coord, 0u, 0u);
+}
+
+void uLight::setLimitRangeEnable(bool enable) {
+    mAttr = !enable ? ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 72)) & 127u) : (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 72)) & 127u) + 128u);
 }
 
 void uPointLight::moveAfter() {
@@ -906,23 +521,6 @@ void uPointLight::moveAfter() {
     uLight::moveAfter();
 }
 
-void uPointLight::createProperty(MtPropertyList& s) {
-    this->uLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpProjectionTexture", "resource", static_cast<void*>(&mpProjectionTexture), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mProjectionAngle", &mProjectionAngle, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "LimitRangeEnable", reinterpret_cast<MT_MFUNC>(&::uLight::isLimitRangeEnable), reinterpret_cast<MT_MFUNC>(&::uLight::setLimitRangeEnable), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB", &mRangeOBB, 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.extent", &mRangeOBB.extent, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.coord", &mRangeOBB.coord, 0u, 0u);
-}
-
 MtUI* uPointLight::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
@@ -983,29 +581,69 @@ bool uPointLight::getLimitRangeOBB(MtOBB* obb) const {
     return false;
 }
 
-void uPointLight::setLimitRangeOBB(const MtOBB& obb) {
-    mRangeOBB.extent.x = obb.extent.x;
-    mRangeOBB.extent.y = obb.extent.y;
-    mRangeOBB.extent.z = obb.extent.z;
-    mRangeOBB.extent.pad_ = 0.0f;
-    mRangeOBB.coord.m[0].x = obb.coord.m[0].x;
-    mRangeOBB.coord.m[0].y = obb.coord.m[0].y;
-    mRangeOBB.coord.m[0].z = obb.coord.m[0].z;
-    mRangeOBB.coord.m[0].w = obb.coord.m[0].w;
-    mRangeOBB.coord.m[1] = obb.coord.m[1];
-    mRangeOBB.coord.m[2] = obb.coord.m[2];
-    mRangeOBB.coord.m[3] = obb.coord.m[3];
+MtObject* uCapsuleLight::MyDTI::newInstance() const {
+    return new (16u) uCapsuleLight;
 }
 
-MtObject* uPointLight::MyDTI::newInstance() const {
-    return new (16u) uPointLight;
+uCapsuleLight::uCapsuleLight() {
+    mPos0 = MtVector3::Zero;
+    mPos1 = MtVector3::One;
+    mWPos0 = MtVector3::Zero;
+    mWPos1 = MtVector3::One;
+    mStart = 100.0f;
+    mEnd = 3000.0f;
+    mType = TYPE_CAPSULE;
+    mAttr = ATTR_PERPIXEL | ATTR_RANGE;
+    mBound = true;
+    mpParent = nullptr;
+    mParentNo = -1;
+}
+
+uCapsuleLight::~uCapsuleLight() {
+}
+
+void uCapsuleLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos0", &mPos0, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos1", &mPos1, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
+}
+
+__attribute__((weak)) void uCapsuleLight::moveAfter() {
+    DDON_STUB("uCapsuleLight::moveAfter")
+    /* stub */
+}
+
+MtUI* uCapsuleLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uCapsuleLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uLight::applyWorldOffset(offset, absolute_offset);
+    if (mpParent == nullptr) {
+        mPos0.x += offset.x;
+        mPos0.y += offset.y;
+        mPos0.z += offset.z;
+        mPos1.x += offset.x;
+        mPos1.y += offset.y;
+        mPos1.z += offset.z;
+    }
+}
+
+bool uCapsuleLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    return false;
+}
+
+MtObject* uSpotLight::MyDTI::newInstance() const {
+    return new (16u) uSpotLight;
 }
 
 void uSpotLight::usage() {
-}
-
-const MtDTI& uSpotLight::getDTI() const {
-    return uSpotLight::DTI;
 }
 
 uSpotLight::uSpotLight() {
@@ -1032,6 +670,31 @@ uSpotLight::uSpotLight() {
 }
 
 uSpotLight::~uSpotLight() {
+}
+
+void uSpotLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetPos", &mTargetPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetMode", &mTargetMode, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTarget", reinterpret_cast<MtObject* *>(&mpTarget), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetNo", &mTargetNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCone", &mCone, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpread", &mSpread, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFalloff", &mFalloff, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpProjectionTexture", "resource", static_cast<void*>(&mpProjectionTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mProjectionWrap", &mProjectionWrap, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "LimitRangeEnable", reinterpret_cast<MT_MFUNC>(&::uLight::isLimitRangeEnable), reinterpret_cast<MT_MFUNC>(&::uLight::setLimitRangeEnable), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB", &mRangeOBB, 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.extent", &mRangeOBB.extent, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.coord", &mRangeOBB.coord, 0u, 0u);
 }
 
 void uSpotLight::moveAfter() {
@@ -1124,43 +787,44 @@ void uSpotLight::moveAfter() {
     uLight::moveAfter();
 }
 
-void uSpotLight::createProperty(MtPropertyList& s) {
-    this->uLight::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetPos", &mTargetPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetMode", &mTargetMode, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpTarget", reinterpret_cast<MtObject* *>(&mpTarget), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetNo", &mTargetNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCone", &mCone, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpread", &mSpread, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFalloff", &mFalloff, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpProjectionTexture", "resource", static_cast<void*>(&mpProjectionTexture), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mProjectionWrap", &mProjectionWrap, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "LimitRangeEnable", reinterpret_cast<MT_MFUNC>(&::uLight::isLimitRangeEnable), reinterpret_cast<MT_MFUNC>(&::uLight::setLimitRangeEnable), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB", &mRangeOBB, 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.extent", &mRangeOBB.extent, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.coord", &mRangeOBB.coord, 0u, 0u);
-}
-
 MtUI* uSpotLight::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-__attribute__((weak)) void uSpotLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uSpotLight::applyWorldOffset")
-    /* stub */
+void uSpotLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uLight::applyWorldOffset(offset, absolute_offset);
+    if (mpParent == nullptr) {
+        mPos.x += offset.x;
+        mPos.y += offset.y;
+        mPos.z += offset.z;
+    }
+    mTargetPos.x += offset.x;
+    mTargetPos.y += offset.y;
+    mTargetPos.z += offset.z;
 }
 
-__attribute__((weak)) bool uSpotLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
-    DDON_STUB("uSpotLight::getSHFactor")
-    return {};
+bool uSpotLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    MtVector3 dir = sphere.getPosFast() - mWPos;
+    f32 dist = dir.length();
+    dir = dir.normalize();
+    dist -= sphere.r;
+    if (dist > mEnd) {
+        return false;
+    }
+    f32 a = dir.innerProduct(mWDir);
+    f32 astart = cosf((mCone - mSpread) / 180.0f * 3.14159274f * 0.5f);
+    f32 aend = cosf(mCone / 180.0f * 3.14159274f * 0.5f);
+    if (a < aend) {
+        return false;
+    }
+    f32 atn = (dist < mStart) ? 1.0f : 1.0f - (dist - mStart) / (mEnd - mStart);
+    if (a < astart) {
+        atn *= 1.0f - (a - astart) / (aend - astart);
+    }
+    dir = -dir;
+    MtVector3 intensity = mColor * atn;
+    MtSH::setDirectionalLight(dir, intensity, pfactor->r[0], pfactor->g[0], pfactor->b[0]);
+    return true;
 }
 
 bool uSpotLight::getLimitRangeOBB(MtOBB* obb) const {
@@ -1183,6 +847,472 @@ bool uSpotLight::getLimitRangeOBB(MtOBB* obb) const {
     return false;
 }
 
+MtObject* uCuboidLight::MyDTI::newInstance() const {
+    return new (16u) uCuboidLight;
+}
+
+uCuboidLight::uCuboidLight() {
+    mPos = MtVector3(0.0f, 1000.0f, 0.0f);
+    mDir = MtVector3::AxisZ;
+    mUpDir = MtVector3::AxisY;
+    mIncreaseStart = 50.0f;
+    mIncreaseEnd = 100.0f;
+    mDecreaseStart = 2000.0f;
+    mDecreaseEnd = 3000.0f;
+    mWidth = 1000.0f;
+    mHeight = 1000.0f;
+    mSpread = 0.2f;
+    mType = TYPE_CUBOID;
+    mAttr = ATTR_RANGE;
+    mWmat = MtMatrix::Identity;
+    mProjectionWrap = 1.0f;
+    mBound = true;
+}
+
+uCuboidLight::~uCuboidLight() {
+}
+
+void uCuboidLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUpDir", &mUpDir, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWidth", &mWidth, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeight", &mHeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIncreaseStart", &mIncreaseStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIncreaseEnd", &mIncreaseEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDecreaseStart", &mDecreaseStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDecreaseEnd", &mDecreaseEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpread", &mSpread, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpProjectionTexture", "resource", static_cast<void*>(&mpProjectionTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mProjectionWrap", &mProjectionWrap, 0u, 0u);
+}
+
+MtUI* uCuboidLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+bool uCuboidLight::calcSHFactor(const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    return false;
+}
+
+__attribute__((weak)) void uCuboidLight::moveAfter() {
+    DDON_STUB("uCuboidLight::moveAfter")
+    /* stub */
+}
+
+void uCuboidLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uLight::applyWorldOffset(offset, absolute_offset);
+    mPos += offset;
+}
+
+MtObject* uHemiSphereLight::MyDTI::newInstance() const {
+    return new (16u) uHemiSphereLight;
+}
+
+void* uHemiSphereLight::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uHemiSphereLight::DTI)->memAlloc(sz, align, uHemiSphereLight::DTI.mID);
+}
+
+void uHemiSphereLight::usage() {
+}
+
+uHemiSphereLight::uHemiSphereLight() {
+    mColor = MtVector4::One;
+    mRevColor = MtVector3::Zero;
+    mDir = MtVector3::AxisY;
+    mAttr = ATTR_SH;
+}
+
+uHemiSphereLight::~uHemiSphereLight() {
+}
+
+void uHemiSphereLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mRevColor", &mRevColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
+}
+
+void uHemiSphereLight::move() {
+}
+
+MtUI* uHemiSphereLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+bool uHemiSphereLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    MtSH::setHemisphereLight(mDir, mColor, MtVector4(mRevColor, 0.0f), &pfactor->r[0].x, &pfactor->g[0].x, &pfactor->b[0].x);
+    return true;
+}
+
+MtObject* uCubeMapLight::MyDTI::newInstance() const {
+    return new (16u) uCubeMapLight;
+}
+
+void uCubeMapLight::usage() {
+}
+
+uCubeMapLight::~uCubeMapLight() {
+    if (mpCubeMap != nullptr) {
+        mpCubeMap->release();
+        mpCubeMap = nullptr;
+    }
+}
+
+void uCubeMapLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpCubeMap", "resource", reinterpret_cast<MT_MFUNC>(&::uCubeMapLight::getCubeMap), reinterpret_cast<MT_MFUNC>(&::uCubeMapLight::setCubeMap), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "FactorR", &mFactor.r[0], 33u, 3u);
+    s << MtProperty(static_cast<MtObject*>(this), "FactorG", &mFactor.g[0], 33u, 3u);
+    s << MtProperty(static_cast<MtObject*>(this), "FactorB", &mFactor.b[0], 33u, 3u);
+}
+
+rTexture* uCubeMapLight::getCubeMap() {
+    return mpCubeMap;
+}
+
+void uCubeMapLight::setCubeMap(rTexture* ptex) {
+    if (mpCubeMap == ptex) {
+        return;
+    }
+    if (mpCubeMap != nullptr) {
+        mpCubeMap->release();
+        mpCubeMap = nullptr;
+    }
+    mpCubeMap = ptex;
+    if (mpCubeMap != nullptr) {
+        mpCubeMap->addRef();
+        memcpy(mFactor.r, mpCubeMap->getSHFactor().r, sizeof(mpCubeMap->getSHFactor().r));
+        memcpy(mFactor.g, mpCubeMap->getSHFactor().g, sizeof(mpCubeMap->getSHFactor().g));
+        memcpy(mFactor.b, mpCubeMap->getSHFactor().b, sizeof(mpCubeMap->getSHFactor().b));
+    }
+}
+
+void uCubeMapLight::move() {
+}
+
+void uCubeMapLight::sync() {
+}
+
+MtUI* uCubeMapLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+bool uCubeMapLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    if (mpCubeMap == nullptr) {
+        return false;
+    }
+    memcpy(pfactor, &mFactor, sizeof(uLight::SHFACTOR));
+    for (u32 i = 0; i < 3; i++) {
+        pfactor->r[i] *= mColor.x;
+        pfactor->g[i] *= mColor.y;
+        pfactor->b[i] *= mColor.z;
+    }
+    return true;
+}
+
+MtObject* uPointCubeMapLight::MyDTI::newInstance() const {
+    return new (16u) uPointCubeMapLight;
+}
+
+uPointCubeMapLight::~uPointCubeMapLight() {
+}
+
+void uPointCubeMapLight::createProperty(MtPropertyList& s) {
+    this->uCubeMapLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
+}
+
+void uPointCubeMapLight::moveAfter() {
+    mBoundingBox.minpos.x = mPos.x - mEnd;
+    mBoundingBox.minpos.y = mPos.y - mEnd;
+    mBoundingBox.minpos.z = mPos.z - mEnd;
+    mBoundingBox.minpos.pad_ = 0.0f;
+    mBoundingBox.maxpos.x = mEnd + mPos.x;
+    mBoundingBox.maxpos.y = mEnd + mPos.y;
+    mBoundingBox.maxpos.z = mEnd + mPos.z;
+    mBoundingBox.maxpos.pad_ = 0.0f;
+    mBoundingSphere.pos.x = mPos.x;
+    mBoundingSphere.pos.y = mPos.y;
+    mBoundingSphere.pos.z = mPos.z;
+    mBoundingSphere.r = mEnd;
+    this->uLight::moveAfter();
+}
+
+MtUI* uPointCubeMapLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uPointCubeMapLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uLight::applyWorldOffset(offset, absolute_offset);
+    mPos += offset;
+}
+
+bool uPointCubeMapLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    if (mpCubeMap) {
+        memcpy(pfactor, &mFactor, sizeof(mFactor));
+        for (u32 i = 0; i < 3; ++i) {
+            pfactor->r[i] *= mColor.x;
+            pfactor->g[i] *= mColor.y;
+            pfactor->b[i] *= mColor.z;
+        }
+        MtVector3 dir = mPos - sphere.getPosFast();
+        f32 dist = dir.length();
+        dist -= sphere.r;
+        if (dist > mEnd) {
+            return false;
+        }
+        f32 atn = (dist < mStart) ? 1.0f : 1.0f - (dist - mStart) / (mEnd - mStart);
+        if (atn < 0.0f) {
+            atn = 0.0f;
+        }
+        if (atn > 1.0f) {
+            atn = 1.0f;
+        }
+        for (u32 i = 0; i < 3; ++i) {
+            pfactor->r[i] *= atn;
+            pfactor->g[i] *= atn;
+            pfactor->b[i] *= atn;
+        }
+        return true;
+    }
+    return false;
+}
+
+MtObject* uCapsuleCubeMapLight::MyDTI::newInstance() const {
+    return new (16u) uCapsuleCubeMapLight;
+}
+
+uCapsuleCubeMapLight::~uCapsuleCubeMapLight() {
+}
+
+void uCapsuleCubeMapLight::createProperty(MtPropertyList& s) {
+    this->uCubeMapLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mPosA", &mPosA, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPosB", &mPosB, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
+}
+
+void uCapsuleCubeMapLight::moveAfter() {
+    mBoundingBox.minpos.x = (!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd;
+    mBoundingBox.minpos.y = (!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd;
+    mBoundingBox.minpos.z = (!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd;
+    mBoundingBox.minpos.pad_ = 0.0f;
+    mBoundingBox.maxpos.x = mEnd + (!(mPosA.x > mPosB.x) ? mPosB.x : mPosA.x);
+    mBoundingBox.maxpos.y = mEnd + (!(mPosA.y > mPosB.y) ? mPosB.y : mPosA.y);
+    mBoundingBox.maxpos.z = mEnd + (!(mPosA.z > mPosB.z) ? mPosB.z : mPosA.z);
+    mBoundingBox.maxpos.pad_ = 0.0f;
+    mBoundingSphere.pos.x = 0.5f * ((mEnd + (!(mPosA.x > mPosB.x) ? mPosB.x : mPosA.x)) + ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd));
+    mBoundingSphere.pos.y = 0.5f * ((mEnd + (!(mPosA.y > mPosB.y) ? mPosB.y : mPosA.y)) + ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd));
+    mBoundingSphere.pos.z = 0.5f * ((mEnd + (!(mPosA.z > mPosB.z) ? mPosB.z : mPosA.z)) + ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd));
+    mBoundingSphere.r = __builtin_sqrtf(((((0.5f * ((mEnd + (!(mPosA.x > mPosB.x) ? mPosB.x : mPosA.x)) + ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd))) - ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd)) * ((0.5f * ((mEnd + (!(mPosA.x > mPosB.x) ? mPosB.x : mPosA.x)) + ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd))) - ((!(mPosB.x > mPosA.x) ? mPosB.x : mPosA.x) - mEnd))) + (((0.5f * ((mEnd + (!(mPosA.y > mPosB.y) ? mPosB.y : mPosA.y)) + ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd))) - ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd)) * ((0.5f * ((mEnd + (!(mPosA.y > mPosB.y) ? mPosB.y : mPosA.y)) + ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd))) - ((!(mPosB.y > mPosA.y) ? mPosB.y : mPosA.y) - mEnd)))) + (((0.5f * ((mEnd + (!(mPosA.z > mPosB.z) ? mPosB.z : mPosA.z)) + ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd))) - ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd)) * ((0.5f * ((mEnd + (!(mPosA.z > mPosB.z) ? mPosB.z : mPosA.z)) + ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd))) - ((!(mPosB.z > mPosA.z) ? mPosB.z : mPosA.z) - mEnd))));
+    this->uLight::moveAfter();
+}
+
+MtUI* uCapsuleCubeMapLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uCapsuleCubeMapLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uLight::applyWorldOffset(offset, absolute_offset);
+    mPosA += offset;
+    mPosB += offset;
+}
+
+bool uCapsuleCubeMapLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    if (!uCubeMapLight::getSHFactor(pdraw, sphere, pfactor)) {
+        return false;
+    }
+    MtLineSegment line_seg(mPosA, mPosB);
+    f32 dist = sqrtf(MtCollision::sqrDistance(line_seg, sphere.pos, nullptr));
+    dist -= sphere.r;
+    if (dist > mEnd) {
+        return false;
+    }
+    f32 atn = (dist < mStart) ? 1.0f : (1.0f - (dist - mStart) / (mEnd - mStart));
+    if (atn < 0.0f) {
+        atn = 0.0f;
+    }
+    if (atn > 1.0f) {
+        atn = 1.0f;
+    }
+    for (u32 i = 0; i < 3; ++i) {
+        pfactor->r[i] *= atn;
+        pfactor->g[i] *= atn;
+        pfactor->b[i] *= atn;
+    }
+    return true;
+}
+
+MtObject* uCuboidCubeMapLight::MyDTI::newInstance() const {
+    return new (16u) uCuboidCubeMapLight;
+}
+
+uCuboidCubeMapLight::~uCuboidCubeMapLight() {
+}
+
+void uCuboidCubeMapLight::createProperty(MtPropertyList& s) {
+    this->uCubeMapLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCenter", &mCenter, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "mAngle", reinterpret_cast<MT_MFUNC>(&::uCuboidCubeMapLight::getAngle), reinterpret_cast<MT_MFUNC>(&::uCuboidCubeMapLight::setAngle), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mQuat", &mQuat, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTopFace", &mTopFace, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBottomFace", &mBottomFace, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFrontFace", &mFrontFace, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBackFace", &mBackFace, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLeftFace", &mLeftFace, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRightFace", &mRightFace, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Adjust center", static_cast<MT_MFUNC>(&::uCuboidCubeMapLight::adjustCenter), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDecayStart", &mDecayStart, 0u, 0u);
+}
+
+MtVector3 uCuboidCubeMapLight::getAngle() const {
+    MtMatrix mat;
+    mat.setRotateQuaternion(mQuat);
+    return mat.eulerAngleZXY();
+}
+
+void uCuboidCubeMapLight::setAngle(const MtVector3& ang) {
+    MtMatrix mat;
+    mat.setRotateZXY(ang);
+    mQuat.setRotationMatrix(mat);
+    if (mQuat.w < 0.0f) {
+        mQuat *= -1.0f;
+    }
+}
+
+void uCuboidCubeMapLight::adjustCenter() {
+    MtVector3 scale = MtVector3(mLeftFace + mRightFace, mTopFace + mBottomFace, mFrontFace + mBackFace) * 0.5f;
+    MtMatrix rotation(mQuat);
+    MtVector3 shift = MtVector3(mRightFace - mLeftFace, mTopFace - mBottomFace, mBackFace - mFrontFace) * 0.5f;
+    mCenter = mCenter + MtVector3(rotation.m[0] * shift.x) + MtVector3(rotation.m[1] * shift.y) + MtVector3(rotation.m[2] * shift.z);
+    mTopFace = mBottomFace = scale.y;
+    mFrontFace = mBackFace = scale.z;
+    mRightFace = mLeftFace = scale.x;
+}
+
+MtUI* uCuboidCubeMapLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+__attribute__((weak)) void uCuboidCubeMapLight::moveAfter() {
+    DDON_STUB("uCuboidCubeMapLight::moveAfter")
+    /* stub */
+}
+
+void uCuboidCubeMapLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uLight::applyWorldOffset(offset, absolute_offset);
+    mCenter += offset;
+}
+
+bool uCuboidCubeMapLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    if (mpCubeMap) {
+        memcpy(pfactor, &mFactor, sizeof(mFactor));
+        for (u32 i = 0; i < 3; ++i) {
+            pfactor->r[i] *= mColor.x;
+            pfactor->g[i] *= mColor.y;
+            pfactor->b[i] *= mColor.z;
+        }
+        MtVector3 pos = sphere.getPosFast().transform(mIWmat);
+        pos = pos.abs();
+        pos = pos.minimize(MtVector3::One);
+        MtVector3 atn_v = pos - mDecayStart;
+        atn_v = MtVector3::One - atn_v.maximize(MtVector3::Zero) * mInvDecay;
+        f32 atn = atn_v.x * atn_v.y * atn_v.z;
+        for (u32 i = 0; i < 3; ++i) {
+            pfactor->r[i] *= atn;
+            pfactor->g[i] *= atn;
+            pfactor->b[i] *= atn;
+        }
+        return true;
+    }
+    return false;
+}
+
+MtObject* uBackLight::MyDTI::newInstance() const {
+    return new (16u) uBackLight;
+}
+
+uBackLight::~uBackLight() {
+}
+
+void uBackLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+}
+
+void uBackLight::move() {
+}
+
+MtUI* uBackLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+bool uBackLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    const MtMatrix& matView = pdraw->getViewMat();
+    MtVector3 dir(-matView.m[0].z, -matView.m[1].z, -matView.m[2].z);
+    MtSH::setDirectionalLight(dir, mColor, pfactor->r[0], pfactor->g[0], pfactor->b[0]);
+    return true;
+}
+
+const MtDTI& uLight::cHardwareDispCtrlLight::getDTI() const {
+    return uLight::cHardwareDispCtrlLight::DTI;
+}
+
+const MtDTI& uLight::getDTI() const {
+    return uLight::DTI;
+}
+
+cUnit::cHardwareDispCtrl* uLight::createHardwareDispCtrl() {
+    return new (16u) cHardwareDispCtrlLight(this);
+}
+
+void uPointLight::setLimitRangeOBB(const MtOBB& obb) {
+    mRangeOBB.extent.x = obb.extent.x;
+    mRangeOBB.extent.y = obb.extent.y;
+    mRangeOBB.extent.z = obb.extent.z;
+    mRangeOBB.extent.pad_ = 0.0f;
+    mRangeOBB.coord.m[0].x = obb.coord.m[0].x;
+    mRangeOBB.coord.m[0].y = obb.coord.m[0].y;
+    mRangeOBB.coord.m[0].z = obb.coord.m[0].z;
+    mRangeOBB.coord.m[0].w = obb.coord.m[0].w;
+    mRangeOBB.coord.m[1] = obb.coord.m[1];
+    mRangeOBB.coord.m[2] = obb.coord.m[2];
+    mRangeOBB.coord.m[3] = obb.coord.m[3];
+}
+
+bool uLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    return false;
+}
+
+bool uLight::getLimitRangeOBB(MtOBB* obb) const {
+    return false;
+}
+
+const MtDTI& uInfiniteLight::getDTI() const {
+    return uInfiniteLight::DTI;
+}
+
+const MtDTI& uAmbientLight::getDTI() const {
+    return uAmbientLight::DTI;
+}
+
+const MtDTI& uPointLight::getDTI() const {
+    return uPointLight::DTI;
+}
+
+const MtDTI& uCapsuleLight::getDTI() const {
+    return uCapsuleLight::DTI;
+}
+
+const MtDTI& uSpotLight::getDTI() const {
+    return uSpotLight::DTI;
+}
+
 void uSpotLight::setLimitRangeOBB(const MtOBB& obb) {
     mRangeOBB.extent.x = obb.extent.x;
     mRangeOBB.extent.y = obb.extent.y;
@@ -1197,8 +1327,32 @@ void uSpotLight::setLimitRangeOBB(const MtOBB& obb) {
     mRangeOBB.coord.m[3] = obb.coord.m[3];
 }
 
-MtObject* uSpotLight::MyDTI::newInstance() const {
-    return new (16u) uSpotLight;
+const MtDTI& uCuboidLight::getDTI() const {
+    return uCuboidLight::DTI;
+}
+
+const MtDTI& uHemiSphereLight::getDTI() const {
+    return uHemiSphereLight::DTI;
+}
+
+const MtDTI& uCubeMapLight::getDTI() const {
+    return uCubeMapLight::DTI;
+}
+
+const MtDTI& uPointCubeMapLight::getDTI() const {
+    return uPointCubeMapLight::DTI;
+}
+
+const MtDTI& uCapsuleCubeMapLight::getDTI() const {
+    return uCapsuleCubeMapLight::DTI;
+}
+
+const MtDTI& uCuboidCubeMapLight::getDTI() const {
+    return uCuboidCubeMapLight::DTI;
+}
+
+const MtDTI& uBackLight::getDTI() const {
+    return uBackLight::DTI;
 }
 
 inline uLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

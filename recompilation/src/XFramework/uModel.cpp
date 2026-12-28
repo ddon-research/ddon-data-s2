@@ -25,6 +25,7 @@
 #include "nDrawVertexBuffer.h"
 #include "nMotion.h"
 #include "rModel.h"
+#include "rMotionList.h"
 #include "sRender.h"
 #include "sScene.h"
 #include "uBaseModel.h"
@@ -33,8 +34,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uModel::getDTI() const {
-    return uModel::DTI;
+inline uModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uModel::MyDTI uModel::DTI("uModel", &::uBaseModel::DTI, 8032ul, 0u, 0u);
+
+MtObject* uModel::MyDTI::newInstance() const {
+    return new (16u) uModel;
 }
 
 void* uModel::operator new(size_t sz, u32 align) {
@@ -89,9 +94,52 @@ uModel::uModel() {
     mpInterpolationJoint = nullptr;
 }
 
-__attribute__((noinline)) uModel::~uModel() {
-    DDON_STUB("uModel::~uModel")
-    /* stub */
+uModel::~uModel() {
+    if (mpPositionMap) {
+        mpPositionMap->release();
+        mpPositionMap = nullptr;
+    }
+    if (mpTangentMap) {
+        mpTangentMap->release();
+        mpTangentMap = nullptr;
+    }
+    if (mpNormalMap) {
+        mpNormalMap->release();
+        mpNormalMap = nullptr;
+    }
+    if (mpNormalSubMap) {
+        mpNormalSubMap->release();
+        mpNormalSubMap = nullptr;
+    }
+    if (mpShaderAttributes[0]) {
+        mpShaderAttributes[0]->release();
+        mpShaderAttributes[0] = nullptr;
+    }
+    if (mpShaderAttributes[1]) {
+        mpShaderAttributes[1]->release();
+        mpShaderAttributes[1] = nullptr;
+    }
+    if (mJoint) {
+        delete[] mJoint;
+        mJoint = nullptr;
+    }
+    getAllocator()->memFree(mJointDepthTable);
+    sScene::getInstance()->releaseEnvelope(mEnvelopeHandle);
+    for (u32 i = 0; i < 16; i++) {
+        if (mpMotionList[i]) {
+            mpMotionList[i]->release();
+            mpMotionList[i] = nullptr;
+        }
+    }
+    getAllocator()->memFree(mMotion[0].mpKeyFrameData);
+    getAllocator()->memFree(mpInterpolationJoint);
+}
+
+void uModel::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    uCoord::applyWorldOffset(offset, absolute_offset);
+    for (u32 i = 0; i < mJointNum; i++) {
+        mJoint[i].mWmat.m[3] += MtVector4(offset, 0.0f);
+    }
 }
 
 MT_CTSTR uModel::getName() {
@@ -107,57 +155,6 @@ MT_CTSTR uModel::getName() {
         return &path[p];
     }
     return cUnit::getName();
-}
-
-void uModel::move() {
-    updateViewDraw();
-    updateShaderAttributes();
-    moveMotion();
-    updateLocalMatrix();
-    updateWorldMatrix();
-}
-
-void uModel::draw(cDraw* pdraw) {
-    // Approximate from the ELF
-    if ((((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 560)) & 0xFF00000000ul) ^ 0x900000000ul) == 0) {
-        if (mpModel != nullptr) {
-            if (mpModel->mRCNInfo.map_vertex_base != nullptr) {
-                if (mIsRCNEnable) {
-                    updatePosition(pdraw);
-                    updateNormal(pdraw);
-                }
-            }
-        }
-    } else {
-        pdraw->pushContext(false);
-        this->uBaseModel::draw(pdraw);
-        pdraw->popContext(false);
-    }
-}
-
-void uModel::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    uCoord::applyWorldOffset(offset, absolute_offset);
-    for (u32 i = 0; i < mJointNum; i++) {
-        mJoint[i].mWmat.m[3] += MtVector4(offset, 0.0f);
-    }
-}
-
-const MtMatrix& uModel::getWorldMatrix(s32 parent_no) const {
-    if (parent_no > -1) {
-        if (mJointTable[static_cast<unsigned char>(parent_no)] != 0xFF) {
-            return mJoint[mJointTable[static_cast<unsigned char>(parent_no)]].mWmat;
-        }
-    }
-    return mWmat;
-}
-
-__attribute__((weak)) void uModel::createProperty(MtPropertyList& s) {
-    DDON_STUB("uModel::createProperty")
-    /* stub */
-}
-
-MtUI* uModel::createUI(MtProperty& prop) {
-    return this->uBaseModel::createUI(prop);
 }
 
 void uModel::setModel(rModel* pmod) {
@@ -280,31 +277,161 @@ void uModel::setModel(rModel* pmod) {
     initRCN();
 }
 
-static auto ddon_emit_0x01b63360 __attribute__((used)) = &uModel::getJointNum;
-
-bool uModel::setMotion(u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
-    return setMotionEx(0u, mot_no, hokan, frame, speed, attr);
+void uModel::initRCN() {
+    if (mpPositionMap) {
+        mpPositionMap->release();
+        mpPositionMap = nullptr;
+    }
+    if (mpTangentMap) {
+        mpTangentMap->release();
+        mpTangentMap = nullptr;
+    }
+    if (mpNormalMap) {
+        mpNormalMap->release();
+        mpNormalMap = nullptr;
+    }
+    if (mpNormalSubMap) {
+        mpNormalSubMap->release();
+        mpNormalSubMap = nullptr;
+    }
+    if (mpModel && mpModel->mRCNInfo.map_vertex_base) {
+        mDrawView |= 1 << nDraw::VIEW_COMMON;
+        u32 WIDTH = mpModel->getRCNWidth();
+        u32 HEIGHT = mpModel->getRCNHeight();
+        mpPositionMap = new (16u) nDraw::Texture(WIDTH, HEIGHT, 1, 1, nDraw::FORMAT_R32G32B32A32_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+        mpNormalSubMap = new (16u) nDraw::Texture(DTI.getName(), "tt1", WIDTH, HEIGHT, 1, 1, nDraw::FORMAT_R16G16B16A16_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nDraw::TEXMEMORY_VRAM);
+        mpNormalMap = new (16u) nDraw::Texture(WIDTH, HEIGHT, 1, 1, nDraw::FORMAT_R32G32B32A32_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+        mpTangentMap = new (16u) nDraw::Texture(WIDTH, HEIGHT, 1, 1, nDraw::FORMAT_R32G32B32A32_FLOAT, nDraw::USAGE_RENDERTARGET, 0, nullptr, 0, nullptr, nDraw::TEXMEMORY_VRAM);
+    }
 }
 
-static auto ddon_emit_0x01b63320 __attribute__((used)) = &uModel::getBlendNum;
+__attribute__((weak)) void uModel::updateBoundary() {
+    DDON_STUB("uModel::updateBoundary")
+    /* stub */
+}
 
-static auto ddon_emit_0x01b63330 __attribute__((used)) = &uModel::updateJointDependency;
-
-static auto ddon_emit_0x01b63310 __attribute__((used)) = &uModel::getKeyFrameNum;
+void uModel::move() {
+    updateViewDraw();
+    updateShaderAttributes();
+    moveMotion();
+    updateLocalMatrix();
+    updateWorldMatrix();
+}
 
 __attribute__((weak)) void uModel::updateShaderAttributes() {
     DDON_STUB("uModel::updateShaderAttributes")
     /* stub */
 }
 
-__attribute__((weak)) void uModel::setCommonState(cDraw* pdraw) {
-    DDON_STUB("uModel::setCommonState")
-    /* stub */
+void uModel::draw(cDraw* pdraw) {
+    if (pdraw->getDrawView() == nDraw::VIEW_COMMON) {
+        if (mpModel != nullptr && mpModel->mRCNInfo.map_vertex_base != nullptr && mIsRCNEnable) {
+            updatePosition(pdraw);
+            updateNormal(pdraw);
+        }
+    } else {
+        pdraw->pushContext(false);
+        uBaseModel::draw(pdraw);
+        pdraw->popContext(false);
+    }
 }
 
-__attribute__((weak)) void uModel::updateBoundary() {
-    DDON_STUB("uModel::updateBoundary")
-    /* stub */
+MtUI* uModel::createUI(MtProperty& prop) {
+    return this->uBaseModel::createUI(prop);
+}
+
+void uModel::createProperty(MtPropertyList& s) {
+    uBaseModel::createProperty(s);
+    
+    s << MtProperty(this, "mModelStatus", &mModelStatus, MtProperty::ATTR_READONLY | MtProperty::ATTR_NOSERIALIZE, 0);
+    
+    s << MtProperty(this, "mIsRCNEnable", &mIsRCNEnable, 0, 0);
+    s << MtProperty(this, "mIsFromTextureCalcTangent", &mIsFromTextureCalcTangent, 0, 0);
+    
+    {
+        MtPropertyList ss;
+        ss << MtProperty(this, "mMotionBlurDist", &mMotionBlurDist, 0, 0);
+        ss << MtProperty(this, "mMotionBlurLimite", &mMotionBlurLimite, 0, 0);
+        ss << MtProperty(this, "mUpdateNormal", &mUpdateNormal, 0, 0);
+        s.insert(ss, nullptr);
+    }
+    
+    {
+        MtPropertyList ss;
+        ss << MtProperty(this, "mpMotionList", "resource", reinterpret_cast<MT_MFUNC>(&uModel::getMotionListProp), reinterpret_cast<MT_MFUNC>(&uModel::setMotionList), MtProperty::ATTR_ARRAY, reinterpret_cast<MT_MFUNC>(&uModel::getMotionListNum), reinterpret_cast<MT_MFUNC>(&uModel::setMotionListNum));
+        s.insert(ss, nullptr);
+    }
+    
+    s << MtProperty(this, "mMotion", static_cast<MtObject*>(mMotion), MtProperty::ATTR_ARRAY, 8);
+    
+    s << MtProperty(this, MtProperty::TYPE_U32, "KeyFrameNum", reinterpret_cast<MT_MFUNC>(&uModel::getKeyFrameNum), nullptr, MtProperty::ATTR_READONLY | MtProperty::ATTR_NOSERIALIZE | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    
+    s << MtProperty(this, "mNullTransScale", &mNullTransScale, 0, 0);
+    s << MtProperty(this, "mDeltaPos", &mDeltaPos, 0, 0);
+    s << MtProperty(this, "mDeltaQuat", &mDeltaQuat, 0, 0);
+    
+    s << MtProperty(this, MtProperty::TYPE_U32, "mBlendNum", reinterpret_cast<MT_MFUNC>(&uModel::getBlendNum), reinterpret_cast<MT_MFUNC>(&uModel::setBlendNum), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, "mMotionCalcFlag", &mMotionCalcFlag, 0, 0);
+    
+    s << MtProperty(this, "mWaistOffset", &mWaistOffset, 0, 0);
+    s << MtProperty(this, "mWaistAdjustCurve", &mWaistAdjustCurve, 0, 0);
+    s << MtProperty(this, "mWaistAdjustFactor", &mWaistAdjustFactor, 0, 0);
+    s << MtProperty(this, "mWaistAdjustSpeed", &mWaistAdjustSpeed, 0, 0);
+    s << MtProperty(this, "mWaistAdjust", &mWaistAdjust, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "mHeelHeight", &mHeelHeight, 0, 0);
+    s << MtProperty(this, "mAnkleAdjust", &mAnkleAdjust, 0, 0);
+    s << MtProperty(this, "mFootAdjust", &mFootAdjust, 0, 0);
+    s << MtProperty(this, "mRotInverseWeight", &mRotInverseWeight, 0, 0);
+    s << MtProperty(this, "mBasePlane", &mBasePlane, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "mFootAdjustType", &mFootAdjustType, 0, 0);
+    s << MtProperty(this, "mFootAdjustFilter", &mFootAdjustFilter, 0, 0);
+    s << MtProperty(this, "mFootAdjustGroupBit", &mFootAdjustGroupBit, 0, 0);
+    
+    s << MtProperty(this, "mMorphWeight", mMorphWeight, MtProperty::ATTR_ARRAY, 4);
+    
+    s << MtProperty(this, "Update Joint Dependency", static_cast<MT_MFUNC>(&uModel::updateJointDependency), 0);
+    
+    s << MtProperty(this, "mShowJointNo", &mShowJointNo, 0, 0);
+    
+    s << MtProperty(this, MtProperty::TYPE_CLASS, "mJoint", reinterpret_cast<MT_MFUNC>(&uModel::getJointFromIndexForProp), nullptr, MtProperty::ATTR_READONLY | MtProperty::ATTR_NOSERIALIZE | MtProperty::ATTR_ARRAY | MtProperty::ATTR_DYNAMIC, reinterpret_cast<MT_MFUNC>(&uModel::getJointNum), nullptr);
+}
+
+rMotionList* uModel::getMotionListProp(u32 bank) {
+    return mpMotionList[bank];
+}
+
+u32 uModel::getMotionListNum() const {
+    return 16;
+}
+
+void uModel::setMotionListNum(u32) {
+}
+
+static auto ddon_emit_0x01b63310 __attribute__((used)) = &uModel::getKeyFrameNum;
+
+static auto ddon_emit_0x01b63320 __attribute__((used)) = &uModel::getBlendNum;
+
+static auto ddon_emit_0x01b63330 __attribute__((used)) = &uModel::updateJointDependency;
+
+uModel::Joint* uModel::getJointFromIndexForProp(u32 index) {
+    return &mJoint[index];
+}
+
+static auto ddon_emit_0x01b63360 __attribute__((used)) = &uModel::getJointNum;
+
+const MtMatrix& uModel::getWorldMatrix(s32 parent_no) const {
+    if (parent_no > -1) {
+        if (mJointTable[static_cast<unsigned char>(parent_no)] != 0xFF) {
+            return mJoint[mJointTable[static_cast<unsigned char>(parent_no)]].mWmat;
+        }
+    }
+    return mWmat;
+}
+
+void uModel::cullingCommandCache(cDraw* pdraw, nDraw::CommandCache* pcache, rModel* pmod, s32 basecullmask, u32 lod) {
+    if (mJointNum == 0) {
+        this->uBaseModel::cullingCommandCache(pdraw, pcache, pmod, basecullmask, lod);
+    }
 }
 
 void uModel::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
@@ -411,39 +538,50 @@ void uModel::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials
     }
 }
 
-void uModel::cullingCommandCache(cDraw* pdraw, nDraw::CommandCache* pcache, rModel* pmod, s32 basecullmask, u32 lod) {
-    if (mJointNum == 0) {
-        this->uBaseModel::cullingCommandCache(pdraw, pcache, pmod, basecullmask, lod);
+__attribute__((weak)) void uModel::setCommonState(cDraw* pdraw) {
+    DDON_STUB("uModel::setCommonState")
+    /* stub */
+}
+
+void uModel::updatePosition(cDraw* pdraw) {
+    pdraw->setDrawPriority(1);
+    pdraw->setDrawPass(nDraw::PASS_SUBSCENE, false);
+    pdraw->beginBranch(nDraw::MODE_DEFAULT, "uModel-updatePosition");
+    pdraw->setDrawPass(nDraw::PASS_SUBSCENE, false);
+    pdraw->setDrawPriority(1);
+    pdraw->setupScene(MtMatrix::Identity, MtMatrix::Identity, MtRect(0, 0, mpPositionMap->getWidth(), mpPositionMap->getHeight()), 100.0f);
+    nDraw::RenderTargetView* prtv[2] = {mpPositionMap->getRenderTargetView(0), mpTangentMap->getRenderTargetView(0)};
+    pdraw->setRenderTargets(2, prtv, nullptr, 0, 0);
+    pdraw->clear(15, MtColorF::Black, 1.0f, 0);
+    setCommonState(pdraw);
+    const rModel::PRIMITIVE_INFO* pprim = mpModel->getPrimitives();
+    u32 prim_num = mpModel->getPrimitiveNum();
+    nDraw::VertexBuffer* pvbuf = mpModel->getVertexBuffer();
+    pdraw->setIndexBuffer(mpModel->getIndexBuffer(), 0);
+    pdraw->setTechnique(0xf1ccab4d, 0, 0);
+    pdraw->setAlphaTest(false, static_cast<nDraw::COMPARISON_FUNC>(7), 0, true);
+    pdraw->setBlendState(0x185, MtColor::White);
+    pdraw->setDepthStencilState(0x1b8, 0);
+    pdraw->setRasterizerState(0x1d1);
+    pdraw->setInputLayout(0xc25bb072, 3);
+    nDraw::VertexBuffer* p_vivb = mpModel->getRCNInfo().vertex_to_index;
+    const u32* p_vibase = mpModel->getRCNInfo().map_vertex_base;
+    for (u32 i = 0; i < prim_num; i++) {
+        const rModel::PRIMITIVE_INFO* pbase = &pprim[i];
+        if (pbase->bridge || !isPartsDisp(pbase->parts_no) || !pbase->disp) {
+            continue;
+        }
+        setPrimState(pdraw, pbase);
+        pdraw->setPrimitiveTopology(static_cast<nDraw::PRIMITIVE_TOPOLOGY>(0));
+        pdraw->setVertexBuffer(0, pvbuf, pbase->vertex_stride, pbase->vertex_base);
+        pdraw->setVertexBuffer(3, p_vivb, 4, p_vibase[i]);
+        pdraw->beginDraw();
+        pdraw->drawIndexed(pbase->index_num, pbase->index_ofs, pbase->index_base);
+        pdraw->endDraw();
     }
-}
-
-bool uModel::adjustHand(uModel::Joint* pjnt, const MtVector3& world_rootpos) {
-    return false;
-}
-
-uModel::Joint* uModel::getJointFromIndexForProp(u32 index) {
-    return &mJoint[index];
-}
-
-rMotionList* uModel::getMotionListProp(u32 bank) {
-    return mpMotionList[bank];
-}
-
-u32 uModel::getMotionListNum() const {
-    return 16;
-}
-
-void uModel::setMotionListNum(u32) {
-}
-
-__attribute__((weak)) void uModel::initRCN() {
-    DDON_STUB("uModel::initRCN")
-    /* stub */
-}
-
-__attribute__((weak)) void uModel::updatePosition(cDraw* pdraw) {
-    DDON_STUB("uModel::updatePosition")
-    /* stub */
+    pdraw->setInputLayout(0, 3);
+    pdraw->setVertexBuffer(3, nullptr, 0, 0);
+    pdraw->endBranch();
 }
 
 __attribute__((weak)) void uModel::updateNormal(cDraw* pdraw) {
@@ -451,12 +589,16 @@ __attribute__((weak)) void uModel::updateNormal(cDraw* pdraw) {
     /* stub */
 }
 
-inline uModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uModel::getDTI() const {
+    return uModel::DTI;
+}
 
-uModel::MyDTI uModel::DTI("uModel", &::uBaseModel::DTI, 8032ul, 0u, 0u);
+bool uModel::setMotion(u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
+    return setMotionEx(0u, mot_no, hokan, frame, speed, attr);
+}
 
-MtObject* uModel::MyDTI::newInstance() const {
-    return new (16u) uModel;
+bool uModel::adjustHand(uModel::Joint* pjnt, const MtVector3& world_rootpos) {
+    return false;
 }
 
 u32 uModel::Constraint::getDependentJointNum() {

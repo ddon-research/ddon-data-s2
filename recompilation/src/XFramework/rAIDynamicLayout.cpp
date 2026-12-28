@@ -17,17 +17,18 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rAIDynamicLayout::getDTI() const {
-    return rAIDynamicLayout::DTI;
+MtObject* rAIDynamicLayout::ObjPath::MyDTI::newInstance() const {
+    return new (16u) rAIDynamicLayout::ObjPath;
+}
+
+MtObject* rAIDynamicLayout::MyDTI::newInstance() const {
+    return new (16u) rAIDynamicLayout;
 }
 
 rAIDynamicLayout::~rAIDynamicLayout() {
-    DDON_STUB("rAIDynamicLayout::~rAIDynamicLayout")
-    /* stub */
-}
-
-MT_CTSTR rAIDynamicLayout::getExt() const {
-    return "dpth";
+    if (mpObjPath != nullptr) {
+        delete[] mpObjPath;
+    }
 }
 
 bool rAIDynamicLayout::save(MtStream& out) {
@@ -52,9 +53,31 @@ bool rAIDynamicLayout::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) bool rAIDynamicLayout::load(MtStream& in) {
-    DDON_STUB("rAIDynamicLayout::load")
-    return {};
+bool rAIDynamicLayout::load(MtStream& in) {
+    MtDataReader r(in, 4096);
+    u32 magic = r.readU32();
+    if (magic != 0x485044) {
+        return false;
+    }
+    u32 version = r.readU32();
+    if (version != DATA_VERSION) {
+        return false;
+    }
+    mNumberOfPath = r.readU32();
+    if (mpObjPath) {
+        delete[] mpObjPath;
+    }
+    if (mNumberOfPath) {
+        mpObjPath = new (16u) ObjPath[mNumberOfPath];
+        for (u32 i = 0; i < mNumberOfPath; i++) {
+            r.read(&mpObjPath[i].mOBB, sizeof(MtOBB));
+            u32 l = r.readU32();
+            MT_CHAR str[256];
+            r.readString(str, l + 1);
+            mpObjPath[i].mName.format(str);
+        }
+    }
+    return true;
 }
 
 void rAIDynamicLayout::createProperty(MtPropertyList& s) {
@@ -63,11 +86,12 @@ void rAIDynamicLayout::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASS, "mpObjPath", reinterpret_cast<MT_MFUNC>(&::rAIDynamicLayout::getObjPath), reinterpret_cast<MT_MFUNC>(&::rAIDynamicLayout::setObjPath), 160u, reinterpret_cast<MT_MFUNC>(&::rAIDynamicLayout::getNumberOfPath), reinterpret_cast<MT_MFUNC>(&::rAIDynamicLayout::setNumberOfPath));
 }
 
-static auto ddon_emit_0x01b93410 __attribute__((used)) = &rAIDynamicLayout::getNumberOfPath;
-
-__attribute__((weak)) void rAIDynamicLayout::setNumberOfPath(u32 num) {
-    DDON_STUB("rAIDynamicLayout::setNumberOfPath")
-    /* stub */
+rAIDynamicLayout::ObjPath* rAIDynamicLayout::getObjPath(u32 index) {
+    if (index < mNumberOfPath) {
+        return &mpObjPath[index];
+    } else {
+        return nullptr;
+    }
 }
 
 void rAIDynamicLayout::setObjPath(rAIDynamicLayout::ObjPath* pObj, u32 index) {
@@ -88,20 +112,26 @@ void rAIDynamicLayout::setObjPath(rAIDynamicLayout::ObjPath* pObj, u32 index) {
     }
 }
 
-rAIDynamicLayout::ObjPath* rAIDynamicLayout::getObjPath(u32 index) {
-    if (index < mNumberOfPath) {
-        return &mpObjPath[index];
-    } else {
-        return nullptr;
+static auto ddon_emit_0x01b93410 __attribute__((used)) = &rAIDynamicLayout::getNumberOfPath;
+
+void rAIDynamicLayout::setNumberOfPath(u32 num) {
+    if (mpObjPath != nullptr) {
+        delete[] mpObjPath;
     }
+    mNumberOfPath = num;
+    if (num == 0) {
+        mpObjPath = nullptr;
+        return;
+    }
+    mpObjPath = new (16u) ObjPath[num];
 }
 
-MtObject* rAIDynamicLayout::MyDTI::newInstance() const {
-    return new (16u) rAIDynamicLayout;
+const MtDTI& rAIDynamicLayout::getDTI() const {
+    return rAIDynamicLayout::DTI;
 }
 
-const MtDTI& rAIDynamicLayout::ObjPath::getDTI() const {
-    return rAIDynamicLayout::ObjPath::DTI;
+MT_CTSTR rAIDynamicLayout::getExt() const {
+    return "dpth";
 }
 
 void rAIDynamicLayout::ObjPath::createProperty(MtPropertyList& s) {
@@ -109,8 +139,8 @@ void rAIDynamicLayout::ObjPath::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOBB", &mOBB, 0u, 0u);
 }
 
-MtObject* rAIDynamicLayout::ObjPath::MyDTI::newInstance() const {
-    return new (16u) rAIDynamicLayout::ObjPath;
+const MtDTI& rAIDynamicLayout::ObjPath::getDTI() const {
+    return rAIDynamicLayout::ObjPath::DTI;
 }
 
 inline rAIDynamicLayout::ObjPath::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -120,4 +150,19 @@ rAIDynamicLayout::ObjPath::MyDTI rAIDynamicLayout::ObjPath::DTI("rAIDynamicLayou
 inline rAIDynamicLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rAIDynamicLayout::MyDTI rAIDynamicLayout::DTI("rAIDynamicLayout", &::cResource::DTI, 128ul, 0u, 0u);
+
+inline void rAIDynamicLayout::operator delete(void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::rAIDynamicLayout::DTI)->memFree(p_addr);
+}
+
+inline void rAIDynamicLayout::ObjPath::operator delete[](void* p_addr) {
+    // unproven
+    ::MtMemoryAllocator::getAllocator(::rAIDynamicLayout::ObjPath::DTI)->memFree(p_addr);
+}
+
+inline void* rAIDynamicLayout::ObjPath::operator new[](size_t sz, u32 align) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAIDynamicLayout::ObjPath::DTI)->memAlloc(sz, align, ::rAIDynamicLayout::ObjPath::DTI.getID());
+}
 

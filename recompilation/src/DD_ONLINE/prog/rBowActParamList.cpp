@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rBowActParamList::getDTI() const {
-    return rBowActParamList::DTI;
+inline rBowActParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rBowActParamList::MyDTI rBowActParamList::DTI("rBowActParamList", &::cResource::DTI, 144ul, 0u, 0u);
+
+MtObject* rBowActParamList::MyDTI::newInstance() const {
+    return new (16u) rBowActParamList;
 }
 
 rBowActParamList::~rBowActParamList() {
@@ -65,10 +69,6 @@ bool rBowActParamList::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(20), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rBowActParamList::DTI));
 }
 
-MT_CTSTR rBowActParamList::getExt() const {
-    return "bap";
-}
-
 const nHumanBow::cBowActParam* rBowActParamList::getParam(u32 index) {
     if (index < mParamList.mLength) {
         return static_cast<const nHumanBow::cBowActParam*>(mParamList.mpArray[index]);
@@ -77,11 +77,11 @@ const nHumanBow::cBowActParam* rBowActParamList::getParam(u32 index) {
     }
 }
 
-inline rBowActParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rBowActParamList::getDTI() const {
+    return rBowActParamList::DTI;
+}
 
-rBowActParamList::MyDTI rBowActParamList::DTI("rBowActParamList", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rBowActParamList::MyDTI::newInstance() const {
-    return new (16u) rBowActParamList;
+MT_CTSTR rBowActParamList::getExt() const {
+    return "bap";
 }
 

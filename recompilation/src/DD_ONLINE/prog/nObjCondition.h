@@ -144,13 +144,28 @@ namespace nObjCondition {
     };
 }  // namespace nObjCondition
 
+// Included after the classes: the generic bodies below need these complete.
+#include "nOcdMsg.h"
+
 #include <string.h>
+inline void nObjCondition::stOcdActiveData::copy(const nObjCondition::stOcdActiveData& src, bool isImuneCopy) {
+    mActiveLv = src.mActiveLv;
+    if (isImuneCopy) {
+        mImmuneLv = src.mImmuneLv;
+    }
+}
+
 inline void nObjCondition::stOcdActiveData::reset(bool isImuneReset) {
     if (isImuneReset) {
         memset(this, 0, sizeof(*this));
     } else {
         mActiveLv = 0;
     }
+}
+
+inline void nObjCondition::stOcdActiveData::setInfo(const nObjCondition::stOcdActiveInfo& info, bool isImmuneCopy) {
+    mActiveLv = info.mActiveLv;
+    if (isImmuneCopy) { mImmuneLv = info.mImmuneLv; }
 }
 
 inline nObjCondition::stOcdActiveData::stOcdActiveData() : mActiveLv(0), mImmuneLv(0) {

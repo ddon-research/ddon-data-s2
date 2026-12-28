@@ -29,7 +29,6 @@ class MtSphere;
 class MtUI;
 class MtVector3;
 class cAIGraph;
-class cAINavMultiPathTrace;
 class cAISvPathFinding;
 class rAINavigationMeshList;
 class uCoord;
@@ -53,7 +52,6 @@ using uintptr = __uintptr_t;
 
 class cAISvPathManager : public cAIService
 {
-    friend class cAINavMultiPathTrace;
 public:
     enum TREE_TRAVERSE_PARAMETER
     {
@@ -81,6 +79,7 @@ public:
 public:
     class ServiceInfo : public MtObject
     {
+        friend class cAISvPathManager;
     public:
         class MyDTI;
     public:
@@ -120,7 +119,7 @@ public:
 public:
     class PartsInfo : public MtObject
     {
-        friend class cAINavMultiPathTrace;
+        friend class cAISvPathManager;
     public:
         class MyDTI;
         struct Node;
@@ -356,6 +355,56 @@ inline void* cAISvPathManager::PartsInfo::operator new(size_t sz, void* p_addr) 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* cAISvNavPathManager::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAISvNavPathManager::DTI);
+}
+
+inline MtAllocator* cAISvPathManager::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAISvPathManager::DTI);
+}
+
+inline u32 cAISvPathManager::getNumberOfNode() {
+    return mNumberOfNode;
+}
+
+inline cAISvPathManager::PartsInfo* cAISvPathManager::getParts(u32 index) {
+    return index < mParts.length() ? static_cast<PartsInfo*>(mParts[index]) : nullptr;
+}
+
+inline cAISvPathFinding* cAISvPathManager::getService(u32 index) {
+    return mpService[index].getPathFinding();
+}
+
+inline MtAllocator* cAISvPathManager::PartsInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAISvPathManager::PartsInfo::DTI);
+}
+
+inline u32 cAISvPathManager::PartsInfo::getMatrixID() {
+    return mMatrixID;
+}
+
+inline cAISvPathManager::PartsInfo::Node* cAISvPathManager::PartsInfo::getNode(u32 index) {
+    return index < mNumberOfNode ? &mpNode[index] : nullptr;
+}
+
+inline u32 cAISvPathManager::PartsInfo::getService() {
+    return mServiceID;
+}
+
+inline void cAISvPathManager::PartsInfo::Link::remove() {
+    if (mpLinkAttribute != nullptr) {
+        MtMemoryAllocator::getAllocator(cAISvPathManager::DTI)->memFree(mpLinkAttribute);
+    }
+}
+
+inline cAISvPathFinding* cAISvPathManager::ServiceInfo::getPathFinding() {
+    // unproven
+    return mpPath;
+}
 
 inline void cAISvNavPathManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAISvNavPathManager::DTI)->memFree(p_addr);

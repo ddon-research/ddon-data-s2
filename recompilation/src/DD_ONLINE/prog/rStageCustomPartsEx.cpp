@@ -22,64 +22,253 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rStageCustomPartsEx::getDTI() const {
-    return rStageCustomPartsEx::DTI;
+MtObject* rStageCustomPartsEx::AreaParam::MyDTI::newInstance() const {
+    return new (16u) rStageCustomPartsEx::AreaParam;
+}
+
+MtObject* rStageCustomPartsEx::InfoEx::MyDTI::newInstance() const {
+    return new (16u) rStageCustomPartsEx::InfoEx;
+}
+
+MtObject* rStageCustomPartsEx::FilterEx::MyDTI::newInstance() const {
+    return new (16u) rStageCustomPartsEx::FilterEx;
+}
+
+MtObject* rStageCustomPartsEx::ColorFog::MyDTI::newInstance() const {
+    return new (16u) ColorFog;
+}
+
+MtObject* rStageCustomPartsEx::HemiSphLight::MyDTI::newInstance() const {
+    return new (16u) rStageCustomPartsEx::HemiSphLight;
+}
+
+MtObject* rStageCustomPartsEx::InfiLight::MyDTI::newInstance() const {
+    return new (16u) rStageCustomPartsEx::InfiLight;
+}
+
+MtObject* rStageCustomPartsEx::Pattern::MyDTI::newInstance() const {
+    return new (16u) rStageCustomPartsEx::Pattern;
+}
+
+rStageCustomPartsEx::AreaParam::~AreaParam() {
+    clear();
+}
+
+void rStageCustomPartsEx::AreaParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mUseAllFilter", &mUseAllFilter, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFilterNo", &mFilterNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPatternNo", &mPatternNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAreaHitShapeList", static_cast<MtObject*>(&mAreaHitShapeList), 0u, 0u);
+}
+
+rStageCustomPartsEx::InfoEx::~InfoEx() {
+    clear();
+}
+
+void rStageCustomPartsEx::InfoEx::createProperty(MtPropertyList& s) {
+    this->rStageCustomParts::Info::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mAddVersion", &mAddVersion, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAreaParamList", static_cast<MtObject*>(&mAreaParamList), 0u, 0u);
+}
+
+rStageCustomPartsEx::AreaParam* rStageCustomPartsEx::InfoEx::getAreaParam(const MtVector3& pos, s32 filterNo) {
+    for (u32 i = 0; i < mAreaParamList.length(); i++) {
+        AreaParam* ap = mAreaParamList[i];
+        if (ap != nullptr && !ap->mUseAllFilter && ap->mFilterNo == filterNo) {
+            if (ap->hitCheck(pos)) {
+                return ap;
+            }
+        }
+    }
+    for (u32 i = 0; i < mAreaParamList.length(); i++) {
+        AreaParam* ap = mAreaParamList[i];
+        if (ap != nullptr && ap->mUseAllFilter) {
+            if (ap->hitCheck(pos)) {
+                return ap;
+            }
+        }
+    }
+    return nullptr;
+}
+
+void rStageCustomPartsEx::FilterEx::createProperty(MtPropertyList& s) {
+    this->rStageCustomParts::Filter::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mAddVersion", &mAddVersion, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+}
+
+void rStageCustomPartsEx::ColorFog::clear() {
+    mBase.mHeightStart = 100.0f;
+    mBase.mHeightEnd = 0.0f;
+    mBase.mHeightDensity = 1.0f;
+    mBase.mHeightColor.x = MtVector3::One.x;
+    mBase.mHeightColor.y = MtVector3::One.y;
+    mBase.mHeightColor.z = MtVector3::One.z;
+    mBase.mHeightColor.pad_ = 0.0f;
+    mBase.mStart = 1000.0f;
+    mBase.mEnd = 30000.0f;
+    mBase.mDensity = 1.0f;
+    mBase.mColor.x = MtVector3::One.x;
+    mBase.mColor.y = MtVector3::One.y;
+    mBase.mColor.z = MtVector3::One.z;
+    mBase.mColor.pad_ = 0.0f;
+    mBase.mDiffuseBlendFactor = 1.0f;
+    mNight.mHeightStart = 100.0f;
+    mNight.mHeightEnd = 0.0f;
+    mNight.mHeightDensity = 1.0f;
+    mNight.mHeightColor.x = MtVector3::One.x;
+    mNight.mHeightColor.y = MtVector3::One.y;
+    mNight.mHeightColor.z = MtVector3::One.z;
+    mNight.mHeightColor.pad_ = 0.0f;
+    mNight.mStart = 1000.0f;
+    mNight.mEnd = 30000.0f;
+    mNight.mDensity = 1.0f;
+    mNight.mColor.x = MtVector3::One.x;
+    mNight.mColor.y = MtVector3::One.y;
+    mNight.mColor.z = MtVector3::One.z;
+    mNight.mColor.pad_ = 0.0f;
+    mNight.mDiffuseBlendFactor = 1.0f;
+    if (mComment.value == nullptr) {
+        return;
+    }
+    if ("" == mComment.ptr()) {
+        return;
+    }
+    if (sceAtomicAdd32Relaxed(&mComment.value->ref, -1) == 1) {
+        (MtString::mpAllocator)->memFree(static_cast<void*>(mComment.value));
+    }
+    mComment.value = nullptr;
+}
+
+void rStageCustomPartsEx::ColorFog::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mBase", static_cast<MtObject*>(&mBase), 4u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNight", static_cast<MtObject*>(&mNight), 4u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+}
+
+bool rStageCustomPartsEx::ColorFog::load(MtDataReader& r) {
+    mBase.mHeightStart = r.readF32();
+    mBase.mHeightEnd = r.readF32();
+    mBase.mHeightDensity = r.readF32();
+    mBase.mHeightColor = r.readV3();
+    mBase.mStart = r.readF32();
+    mBase.mEnd = r.readF32();
+    mBase.mDensity = r.readF32();
+    mBase.mColor = r.readV3();
+    mBase.mDiffuseBlendFactor = r.readF32();
+    mNight.mHeightStart = r.readF32();
+    mNight.mHeightEnd = r.readF32();
+    mNight.mHeightDensity = r.readF32();
+    mNight.mHeightColor = r.readV3();
+    mNight.mStart = r.readF32();
+    mNight.mEnd = r.readF32();
+    mNight.mDensity = r.readF32();
+    mNight.mColor = r.readV3();
+    nDDOIO::readData(r, mNight.mDiffuseBlendFactor);
+    return true;
+}
+
+bool rStageCustomPartsEx::ColorFog::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mBase.mHeightStart);
+    nDDOIO::writeData(w, mBase.mHeightEnd);
+    nDDOIO::writeData(w, mBase.mHeightDensity);
+    nDDOIO::writeData(w, mBase.mHeightColor);
+    nDDOIO::writeData(w, mBase.mStart);
+    nDDOIO::writeData(w, mBase.mEnd);
+    nDDOIO::writeData(w, mBase.mDensity);
+    nDDOIO::writeData(w, mBase.mColor);
+    nDDOIO::writeData(w, mBase.mDiffuseBlendFactor);
+    nDDOIO::writeData(w, mNight.mHeightStart);
+    nDDOIO::writeData(w, mNight.mHeightEnd);
+    nDDOIO::writeData(w, mNight.mHeightDensity);
+    nDDOIO::writeData(w, mNight.mHeightColor);
+    nDDOIO::writeData(w, mNight.mStart);
+    nDDOIO::writeData(w, mNight.mEnd);
+    nDDOIO::writeData(w, mNight.mDensity);
+    nDDOIO::writeData(w, mNight.mColor);
+    nDDOIO::writeData(w, mNight.mDiffuseBlendFactor);
+    return true;
+}
+
+void rStageCustomPartsEx::HemiSphLight::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mLightColor", &mLightColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRevColor", &mRevColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNightColor", &mNightColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNightRevColor", &mNightRevColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+}
+
+void rStageCustomPartsEx::InfiLight::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mLightColor", &mLightColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNightColor", &mNightColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+}
+
+void rStageCustomPartsEx::Pattern::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mColorFogNo", &mColorFogNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHemiSphLightNo", &mHemiSphLightNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInfiLightNo", &mInfiLightNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+}
+
+MtObject* rStageCustomPartsEx::MyDTI::newInstance() const {
+    return new (16u) rStageCustomPartsEx;
 }
 
 rStageCustomPartsEx::~rStageCustomPartsEx() {
     destruct();
 }
 
-MT_CTSTR rStageCustomPartsEx::getExt() const {
-    return "scpx";
-}
-
 void rStageCustomPartsEx::destruct() {
-    InfoEx* pArrayInfoEx = static_cast<InfoEx*>(this->mpArrayInfo);
-    for (u32 i = 0; i < this->mArrayInfoNum; i++) {
+    InfoEx* pArrayInfoEx = static_cast<InfoEx*>(mpArrayInfo);
+    for (u32 i = 0; i < mArrayInfoNum; i++) {
         InfoEx* p = &pArrayInfoEx[i];
-        p->~InfoEx();
+        if (p != nullptr) {
+            p->~InfoEx();
+        }
     }
-    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(this->mpArrayInfo));
-    this->mpArrayInfo = nullptr;
-    this->mArrayInfoNum = 0;
+    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(mpArrayInfo));
+    mpArrayInfo = nullptr;
+    mArrayInfoNum = 0;
     
-    FilterEx* pArrayFilterEx = static_cast<FilterEx*>(this->mpArrayFilter);
-    for (u32 i = 0; i < this->mArrayFilterNum; i++) {
+    FilterEx* pArrayFilterEx = static_cast<FilterEx*>(mpArrayFilter);
+    for (u32 i = 0; i < mArrayFilterNum; i++) {
         FilterEx* p = &pArrayFilterEx[i];
-        p->~FilterEx();
+        if (p != nullptr) {
+            p->~FilterEx();
+        }
     }
-    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(this->mpArrayFilter));
-    this->mpArrayFilter = nullptr;
-    this->mArrayFilterNum = 0;
+    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(mpArrayFilter));
+    mpArrayFilter = nullptr;
+    mArrayFilterNum = 0;
     
-    for (u32 i = 0; i < this->mArrayColorFogNum; i++) {
-        this->mpArrayColorFog[i].~ColorFog();
+    for (u32 i = 0; i < mArrayColorFogNum; i++) {
+        mpArrayColorFog[i].~ColorFog();
     }
-    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(this->mpArrayColorFog));
-    this->mpArrayColorFog = nullptr;
-    this->mArrayColorFogNum = 0;
+    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(mpArrayColorFog));
+    mpArrayColorFog = nullptr;
+    mArrayColorFogNum = 0;
     
-    for (u32 i = 0; i < this->mArrayHemiSphLightNum; i++) {
-        this->mpArrayHemiSphLight[i].~HemiSphLight();
+    for (u32 i = 0; i < mArrayHemiSphLightNum; i++) {
+        mpArrayHemiSphLight[i].~HemiSphLight();
     }
-    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(this->mpArrayHemiSphLight));
-    this->mpArrayHemiSphLight = nullptr;
-    this->mArrayHemiSphLightNum = 0;
+    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(mpArrayHemiSphLight));
+    mpArrayHemiSphLight = nullptr;
+    mArrayHemiSphLightNum = 0;
     
-    for (u32 i = 0; i < this->mArrayInfiLightNum; i++) {
-        this->mpArrayInfiLight[i].~InfiLight();
+    for (u32 i = 0; i < mArrayInfiLightNum; i++) {
+        mpArrayInfiLight[i].~InfiLight();
     }
-    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(this->mpArrayInfiLight));
-    this->mpArrayInfiLight = nullptr;
-    this->mArrayInfiLightNum = 0;
+    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(mpArrayInfiLight));
+    mpArrayInfiLight = nullptr;
+    mArrayInfiLightNum = 0;
     
-    for (u32 i = 0; i < this->mArrayPatternNum; i++) {
-        this->mpArrayPattern[i].~Pattern();
+    for (u32 i = 0; i < mArrayPatternNum; i++) {
+        mpArrayPattern[i].~Pattern();
     }
-    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(this->mpArrayPattern));
-    this->mpArrayPattern = nullptr;
-    this->mArrayPatternNum = 0;
+    MtMemoryAllocator::getAllocator(rStageCustomPartsEx::DTI)->memFree(static_cast<void*>(mpArrayPattern));
+    mpArrayPattern = nullptr;
+    mArrayPatternNum = 0;
 }
 
 bool rStageCustomPartsEx::load(MtStream& in) {
@@ -234,6 +423,31 @@ bool rStageCustomPartsEx::save(MtStream& out) {
     return true;
 }
 
+rStageCustomParts::Info* rStageCustomPartsEx::searchInfo(u32 areaNo) const {
+    if (getInfoNum() != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (getInfo(i0_3)->mAreaNo == areaNo) {
+                return getInfo(i0_3);
+            } else {
+                if ((i0_3 + 1u) < getInfoNum()) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+
+const MtDTI& rStageCustomPartsEx::getDTI() const {
+    return rStageCustomPartsEx::DTI;
+}
+
+MT_CTSTR rStageCustomPartsEx::getExt() const {
+    return "scpx";
+}
+
 rStageCustomParts::Info* rStageCustomPartsEx::getInfo(u32 index) const {
     if (getInfoNum() > index) {
         return &static_cast<rStageCustomPartsEx::InfoEx*>(mpArrayInfo)[index];
@@ -306,244 +520,32 @@ u32 rStageCustomPartsEx::getInfiLightNum() const {
     return mArrayInfiLightNum;
 }
 
-rStageCustomParts::Info* rStageCustomPartsEx::searchInfo(u32 areaNo) const {
-    if (getInfoNum() != 0) {
-        for (unsigned int i0_3 = 0;;) {
-            if (getInfo(i0_3)->mAreaNo == areaNo) {
-                return getInfo(i0_3);
-            } else {
-                if ((i0_3 + 1u) < getInfoNum()) {
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    return nullptr;
-}
-
-MtObject* rStageCustomPartsEx::MyDTI::newInstance() const {
-    return new (16u) rStageCustomPartsEx;
-}
-
-const MtDTI& rStageCustomPartsEx::Pattern::getDTI() const {
-    return rStageCustomPartsEx::Pattern::DTI;
-}
-
-void rStageCustomPartsEx::Pattern::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mColorFogNo", &mColorFogNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHemiSphLightNo", &mHemiSphLightNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mInfiLightNo", &mInfiLightNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
-}
-
-MtObject* rStageCustomPartsEx::Pattern::MyDTI::newInstance() const {
-    return new (16u) rStageCustomPartsEx::Pattern;
-}
-
-const MtDTI& rStageCustomPartsEx::ColorFog::getDTI() const {
-    return rStageCustomPartsEx::ColorFog::DTI;
-}
-
-void rStageCustomPartsEx::ColorFog::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mBase", static_cast<MtObject*>(&mBase), 4u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNight", static_cast<MtObject*>(&mNight), 4u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
-}
-
-bool rStageCustomPartsEx::ColorFog::load(MtDataReader& r) {
-    mBase.mHeightStart = r.readF32();
-    mBase.mHeightEnd = r.readF32();
-    mBase.mHeightDensity = r.readF32();
-    mBase.mHeightColor = r.readV3();
-    mBase.mStart = r.readF32();
-    mBase.mEnd = r.readF32();
-    mBase.mDensity = r.readF32();
-    mBase.mColor = r.readV3();
-    mBase.mDiffuseBlendFactor = r.readF32();
-    mNight.mHeightStart = r.readF32();
-    mNight.mHeightEnd = r.readF32();
-    mNight.mHeightDensity = r.readF32();
-    mNight.mHeightColor = r.readV3();
-    mNight.mStart = r.readF32();
-    mNight.mEnd = r.readF32();
-    mNight.mDensity = r.readF32();
-    mNight.mColor = r.readV3();
-    nDDOIO::readData(r, mNight.mDiffuseBlendFactor);
-    return true;
-}
-
-bool rStageCustomPartsEx::ColorFog::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mBase.mHeightStart);
-    nDDOIO::writeData(w, mBase.mHeightEnd);
-    nDDOIO::writeData(w, mBase.mHeightDensity);
-    nDDOIO::writeData(w, mBase.mHeightColor);
-    nDDOIO::writeData(w, mBase.mStart);
-    nDDOIO::writeData(w, mBase.mEnd);
-    nDDOIO::writeData(w, mBase.mDensity);
-    nDDOIO::writeData(w, mBase.mColor);
-    nDDOIO::writeData(w, mBase.mDiffuseBlendFactor);
-    nDDOIO::writeData(w, mNight.mHeightStart);
-    nDDOIO::writeData(w, mNight.mHeightEnd);
-    nDDOIO::writeData(w, mNight.mHeightDensity);
-    nDDOIO::writeData(w, mNight.mHeightColor);
-    nDDOIO::writeData(w, mNight.mStart);
-    nDDOIO::writeData(w, mNight.mEnd);
-    nDDOIO::writeData(w, mNight.mDensity);
-    nDDOIO::writeData(w, mNight.mColor);
-    nDDOIO::writeData(w, mNight.mDiffuseBlendFactor);
-    return true;
-}
-
-void rStageCustomPartsEx::ColorFog::clear() {
-    mBase.mHeightStart = 100.0f;
-    mBase.mHeightEnd = 0.0f;
-    mBase.mHeightDensity = 1.0f;
-    mBase.mHeightColor.x = MtVector3::One.x;
-    mBase.mHeightColor.y = MtVector3::One.y;
-    mBase.mHeightColor.z = MtVector3::One.z;
-    mBase.mHeightColor.pad_ = 0.0f;
-    mBase.mStart = 1000.0f;
-    mBase.mEnd = 30000.0f;
-    mBase.mDensity = 1.0f;
-    mBase.mColor.x = MtVector3::One.x;
-    mBase.mColor.y = MtVector3::One.y;
-    mBase.mColor.z = MtVector3::One.z;
-    mBase.mColor.pad_ = 0.0f;
-    mBase.mDiffuseBlendFactor = 1.0f;
-    mNight.mHeightStart = 100.0f;
-    mNight.mHeightEnd = 0.0f;
-    mNight.mHeightDensity = 1.0f;
-    mNight.mHeightColor.x = MtVector3::One.x;
-    mNight.mHeightColor.y = MtVector3::One.y;
-    mNight.mHeightColor.z = MtVector3::One.z;
-    mNight.mHeightColor.pad_ = 0.0f;
-    mNight.mStart = 1000.0f;
-    mNight.mEnd = 30000.0f;
-    mNight.mDensity = 1.0f;
-    mNight.mColor.x = MtVector3::One.x;
-    mNight.mColor.y = MtVector3::One.y;
-    mNight.mColor.z = MtVector3::One.z;
-    mNight.mColor.pad_ = 0.0f;
-    mNight.mDiffuseBlendFactor = 1.0f;
-    if (mComment.value == nullptr) {
-        return;
-    }
-    if ("" == mComment.ptr()) {
-        return;
-    }
-    if (sceAtomicAdd32Relaxed(&mComment.value->ref, -1) == 1) {
-        (MtString::mpAllocator)->memFree(static_cast<void*>(mComment.value));
-    }
-    mComment.value = nullptr;
-}
-
-MtObject* rStageCustomPartsEx::ColorFog::MyDTI::newInstance() const {
-    return new (16u) ColorFog;
-}
-
-const MtDTI& rStageCustomPartsEx::HemiSphLight::getDTI() const {
-    return rStageCustomPartsEx::HemiSphLight::DTI;
-}
-
-void rStageCustomPartsEx::HemiSphLight::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mLightColor", &mLightColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRevColor", &mRevColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNightColor", &mNightColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNightRevColor", &mNightRevColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
-}
-
-MtObject* rStageCustomPartsEx::HemiSphLight::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) rStageCustomPartsEx::HemiSphLight;
-}
-
-const MtDTI& rStageCustomPartsEx::InfiLight::getDTI() const {
-    return rStageCustomPartsEx::InfiLight::DTI;
-}
-
-void rStageCustomPartsEx::InfiLight::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mLightColor", &mLightColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNightColor", &mNightColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
-}
-
-MtObject* rStageCustomPartsEx::InfiLight::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) rStageCustomPartsEx::InfiLight;
-}
-
 const MtDTI& rStageCustomPartsEx::AreaParam::getDTI() const {
     return rStageCustomPartsEx::AreaParam::DTI;
-}
-
-rStageCustomPartsEx::AreaParam::~AreaParam() {
-    clear();
-}
-
-void rStageCustomPartsEx::AreaParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mUseAllFilter", &mUseAllFilter, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFilterNo", &mFilterNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPatternNo", &mPatternNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAreaHitShapeList", static_cast<MtObject*>(&mAreaHitShapeList), 0u, 0u);
-}
-
-MtObject* rStageCustomPartsEx::AreaParam::MyDTI::newInstance() const {
-    return new (16u) rStageCustomPartsEx::AreaParam;
 }
 
 const MtDTI& rStageCustomPartsEx::InfoEx::getDTI() const {
     return rStageCustomPartsEx::InfoEx::DTI;
 }
 
-rStageCustomPartsEx::InfoEx::~InfoEx() {
-    clear();
-}
-
-void rStageCustomPartsEx::InfoEx::createProperty(MtPropertyList& s) {
-    this->rStageCustomParts::Info::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mAddVersion", &mAddVersion, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAreaParamList", static_cast<MtObject*>(&mAreaParamList), 0u, 0u);
-}
-
-rStageCustomPartsEx::AreaParam* rStageCustomPartsEx::InfoEx::getAreaParam(const MtVector3& pos, s32 filterNo) {
-    for (u32 i = 0; i < mAreaParamList.length(); i++) {
-        AreaParam* ap = mAreaParamList[i];
-        if (ap != nullptr && !ap->mUseAllFilter && ap->mFilterNo == filterNo) {
-            if (ap->hitCheck(pos)) {
-                return ap;
-            }
-        }
-    }
-    for (u32 i = 0; i < mAreaParamList.length(); i++) {
-        AreaParam* ap = mAreaParamList[i];
-        if (ap != nullptr && ap->mUseAllFilter) {
-            if (ap->hitCheck(pos)) {
-                return ap;
-            }
-        }
-    }
-    return nullptr;
-}
-
-MtObject* rStageCustomPartsEx::InfoEx::MyDTI::newInstance() const {
-    return new (16u) rStageCustomPartsEx::InfoEx;
-}
-
 const MtDTI& rStageCustomPartsEx::FilterEx::getDTI() const {
     return rStageCustomPartsEx::FilterEx::DTI;
 }
 
-void rStageCustomPartsEx::FilterEx::createProperty(MtPropertyList& s) {
-    this->rStageCustomParts::Filter::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mAddVersion", &mAddVersion, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+const MtDTI& rStageCustomPartsEx::ColorFog::getDTI() const {
+    return rStageCustomPartsEx::ColorFog::DTI;
 }
 
-MtObject* rStageCustomPartsEx::FilterEx::MyDTI::newInstance() const {
-    return new (16u) rStageCustomPartsEx::FilterEx;
+const MtDTI& rStageCustomPartsEx::HemiSphLight::getDTI() const {
+    return rStageCustomPartsEx::HemiSphLight::DTI;
+}
+
+const MtDTI& rStageCustomPartsEx::InfiLight::getDTI() const {
+    return rStageCustomPartsEx::InfiLight::DTI;
+}
+
+const MtDTI& rStageCustomPartsEx::Pattern::getDTI() const {
+    return rStageCustomPartsEx::Pattern::DTI;
 }
 
 inline rStageCustomPartsEx::AreaParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

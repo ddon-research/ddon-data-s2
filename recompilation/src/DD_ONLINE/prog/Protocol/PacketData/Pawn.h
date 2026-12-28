@@ -1007,6 +1007,11 @@ inline CDataPawnCraftSkill::CDataPawnCraftSkill(u8 in_Type, u32 in_Level) {
 inline CDataPawnFeedback::CDataPawnFeedback(u8 in_Type, u8 in_Value, u8 in_CommentNo) : m_ucType(in_Type), m_ucValue(in_Value), m_ucCommentNo(in_CommentNo) {
 }
 
+inline CDataPawnHp::CDataPawnHp(u32 in_PawnId, u32 in_Hp) {
+    m_unPawnId = in_PawnId;
+    m_unHp = in_Hp;
+}
+
 inline CDataPawnInfo::CDataPawnInfo() : m_unVersion(0), m_ucState(0), m_unMaxHp(0), m_unMaxStamina(0), m_ucJob(0), m_ucJewelrySlotNum(0), m_bHideEquipHead(false), m_bHideEquipLantern(false), m_ucAdventureCount(0), m_ucCraftCount(0), m_ucMaxAdventureCount(0), m_ucMaxCraftCount(0), m_unAbilityCostMax(0), m_ucPawnType(0), m_ucShareRange(0), m_unLikability(0) {
 }
 

@@ -30,11 +30,12 @@
 #define DDON_STUB(name)
 #endif
 
-cEnemyReactIndividual::~cEnemyReactIndividual() {
-}
+inline cpEnemyReact::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& cpEnemyReact::getDTI() const {
-    return cpEnemyReact::DTI;
+cpEnemyReact::MyDTI cpEnemyReact::DTI("cpEnemyReact", &::cpComponent::DTI, 720ul, 0u, 0u);
+
+MtObject* cpEnemyReact::MyDTI::newInstance() const {
+    return new (16u) cpEnemyReact;
 }
 
 void* cpEnemyReact::operator new(size_t sz, u32 align) {
@@ -57,26 +58,11 @@ cpEnemyReact::~cpEnemyReact() {
     }
 }
 
-void cpEnemyReact::setup() {
-    this->cpComponent::setup();
+cEnemyReactIndividual::~cEnemyReactIndividual() {
 }
 
-void cpEnemyReact::move() {
-    if (!mActive) {
-        return;
-    }
-    if (getOwner() == nullptr) {
-        return;
-    }
-    addTimer(static_cast<cUnit*>(getOwner())->getDeltaTime());
-    mEnemyReactManager[0].mResetTiming = false;
-    mEnemyReactManager[1].mResetTiming = false;
-    mEnemyReactManager[2].mResetTiming = false;
-    mEnemyReactManager[3].mResetTiming = false;
-    mEnemyReactManager[4].mResetTiming = false;
-    mEnemyReactManager[5].mResetTiming = false;
-    mEnemyReactManager[6].mResetTiming = false;
-    mEnemyReactManager[7].mResetTiming = false;
+void cpEnemyReact::setup() {
+    this->cpComponent::setup();
 }
 
 void cpEnemyReact::updatePtr() {
@@ -251,9 +237,75 @@ bool cpEnemyReact::resetCheck(u32 idx, u32 reactCheckType) {
     }
 }
 
-__attribute__((weak)) void cpEnemyReact::addTimer(f32 ftimer) {
-    DDON_STUB("cpEnemyReact::addTimer")
-    /* stub */
+bool cpEnemyReact::checkPlayType(u32 reactCheckType, rEnemyReactResEx* pRes, uDDOModel* pDdoModel, cHitInfoAfter* pHitInfoAfter, cHitInfo* pHitInfo) {
+    bool result = false;
+    if (pRes == nullptr || pDdoModel == nullptr) {
+        return false;
+    }
+    if (!checkNonTesNo(pRes->mPlayTypeGuard, reactCheckType == 5)) {
+        return false;
+    }
+    if (pDdoModel->isCharacter()) {
+        if (!checkNonTesNo(pRes->mPlayTypeNamed, static_cast<uCharacter*>(pDdoModel)->isNamed())) {
+            return false;
+        }
+        if (!checkNonTesNo(pRes->mPlayTypeNanteki, static_cast<uCharacter*>(pDdoModel)->isBloodEnemy())) {
+            return false;
+        }
+    }
+    if (pDdoModel->isEnemy()) {
+        uEnemy* pEnemy = static_cast<uEnemy*>(pDdoModel);
+        if (!checkNonTesNo(pRes->mPlayTypeAnger, pEnemy->isStatusRage())) {
+            return false;
+        }
+        if (pRes->mPlayTypeUseSeq != 1) {
+            if (pDdoModel->getSequenceCtrlPtr() != nullptr) {
+                u32 seqTrg = pDdoModel->getSequenceCtrlPtr()->getSequenceTrg(1, MOT_BASE);
+                u32 shift = pRes->mPlayTypeSeqNo;
+                if (shift > 30) {
+                    return false;
+                }
+                if (!checkNonTesNo(pRes->mPlayTypeUseSeq, (seqTrg & (1u << shift)) != 0)) {
+                    return false;
+                }
+                u32 seqWorkNo = pDdoModel->mMotion[MOT_BASE].getSequenceWork(1, pRes->mPlayTypeSeqNo);
+                if (!checkNonTesNo(pRes->mPlayTypeUseSeqWorkNo, seqWorkNo == pRes->mPlayTypeSeqWorkNo)) {
+                    return false;
+                }
+            }
+        }
+    }
+    const cAttackParam* pAttack = nullptr;
+    if (pHitInfoAfter != nullptr) {
+        pAttack = pHitInfoAfter->mCommonInfo.mpAttackParam;
+    }
+    if (pHitInfo != nullptr) {
+        pAttack = pHitInfo->getAttackParam();
+    }
+    if (pAttack != nullptr) {
+        if (!checkNonTesNo(pRes->mPlayTypeYojinoboriAttack, (pAttack->mClimbAttackFlag2 & 1) != 0)) {
+            return false;
+        }
+    }
+    if (pRes->mPlayTypeHP) {
+        bool reverse = pRes->mPlayTypeHPParamReverse;
+        result = !reverse;
+        f32 hprate = pDdoModel->getHpRate(0) * 100.0f;
+        if (pRes->mPlayTypeHPParam[1] > pRes->mPlayTypeHPParam[0]) {
+            if (!(hprate >= pRes->mPlayTypeHPParam[0])) {
+                result = reverse;
+            } else if (!(pRes->mPlayTypeHPParam[1] > hprate)) {
+                result = reverse;
+            }
+        } else {
+            if (!(hprate >= pRes->mPlayTypeHPParam[1])) {
+                result = reverse;
+            } else if (!(pRes->mPlayTypeHPParam[0] > hprate)) {
+                result = reverse;
+            }
+        }
+    }
+    return !result;
 }
 
 bool cpEnemyReact::checkCountConditions(u32 reactCheckType, rEnemyReactResEx* pRes, uDDOModel* pDdoModel, cHitInfoAfter* pHitInfoAfter, cHitInfo* pHitInfo) {
@@ -354,9 +406,33 @@ bool cpEnemyReact::checkCountConditions(u32 reactCheckType, rEnemyReactResEx* pR
     return b14_0;
 }
 
-__attribute__((weak)) bool cpEnemyReact::checkPlayType(u32 reactCheckType, rEnemyReactResEx* pRes, uDDOModel* pDdoModel, cHitInfoAfter* pHitInfoAfter, cHitInfo* pHitInfo) {
-    DDON_STUB("cpEnemyReact::checkPlayType")
-    return {};
+void cpEnemyReact::move() {
+    if (!mActive) {
+        return;
+    }
+    if (getOwner() == nullptr) {
+        return;
+    }
+    addTimer(static_cast<cUnit*>(getOwner())->getDeltaTime());
+    mEnemyReactManager[0].mResetTiming = false;
+    mEnemyReactManager[1].mResetTiming = false;
+    mEnemyReactManager[2].mResetTiming = false;
+    mEnemyReactManager[3].mResetTiming = false;
+    mEnemyReactManager[4].mResetTiming = false;
+    mEnemyReactManager[5].mResetTiming = false;
+    mEnemyReactManager[6].mResetTiming = false;
+    mEnemyReactManager[7].mResetTiming = false;
+}
+
+void cpEnemyReact::addTimer(f32 ftimer) {
+    for (u32 i = 0; i < ENEMY_RECT_RES_NUM; ++i) {
+        if (mEnemyReactManager[i].mEnable) {
+            mEnemyReactManager[i].mResetTimer += ftimer;
+        } else {
+            mEnemyReactManager[i].mResetTimer = 0.0f;
+        }
+    }
+    resetCheck(0);
 }
 
 void cpEnemyReact::setResource(u32 index, rEnemyReactResEx* pRes) {
@@ -389,11 +465,7 @@ void cpEnemyReact::setResource(u32 index, rEnemyReactResEx* pRes) {
     }
 }
 
-inline cpEnemyReact::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEnemyReact::MyDTI cpEnemyReact::DTI("cpEnemyReact", &::cpComponent::DTI, 720ul, 0u, 0u);
-
-MtObject* cpEnemyReact::MyDTI::newInstance() const {
-    return new (16u) cpEnemyReact;
+const MtDTI& cpEnemyReact::getDTI() const {
+    return cpEnemyReact::DTI;
 }
 

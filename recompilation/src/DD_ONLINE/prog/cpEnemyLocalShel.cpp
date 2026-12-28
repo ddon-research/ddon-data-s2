@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEnemyLocalShel::getDTI() const {
-    return cpEnemyLocalShel::DTI;
+inline cpEnemyLocalShel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEnemyLocalShel::MyDTI cpEnemyLocalShel::DTI("cpEnemyLocalShel", &::cpComponent::DTI, 96ul, 0u, 0u);
+
+MtObject* cpEnemyLocalShel::MyDTI::newInstance() const {
+    return new (16u) cpEnemyLocalShel;
 }
 
 void* cpEnemyLocalShel::operator new(size_t sz, u32 align) {
@@ -37,8 +41,10 @@ cpEnemyLocalShel::cpEnemyLocalShel() {
 }
 
 cpEnemyLocalShel::~cpEnemyLocalShel() {
-    DDON_STUB("cpEnemyLocalShel::~cpEnemyLocalShel")
-    /* stub */
+    if (mpEnemyLocalShelTableRes != nullptr) {
+        mpEnemyLocalShelTableRes->release();
+        mpEnemyLocalShelTableRes = nullptr;
+    }
 }
 
 void cpEnemyLocalShel::setup() {
@@ -50,10 +56,6 @@ void cpEnemyLocalShel::setup() {
     pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpEnemyLocalShel::compMoveAfter, "");
 }
 
-void cpEnemyLocalShel::updatePtr() {
-    this->cpComponent::updatePtr();
-}
-
 void cpEnemyLocalShel::compMoveAfter() {
     if (!mActive) {
         return;
@@ -62,16 +64,8 @@ void cpEnemyLocalShel::compMoveAfter() {
     mcSyncFlag.mSyncFlag = 0;
 }
 
-void cpEnemyLocalShel::setResource(rEnemyLocalShelTable* pRes) {
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpEnemyLocalShelTableRes != nullptr) {
-        mpEnemyLocalShelTableRes->release();
-        mpEnemyLocalShelTableRes = nullptr;
-    }
-    mpEnemyLocalShelTableRes = pRes;
-    pRes->addRef();
+void cpEnemyLocalShel::updatePtr() {
+    this->cpComponent::updatePtr();
 }
 
 void cpEnemyLocalShel::playResTableIdx(u32 idx) {
@@ -94,16 +88,77 @@ void cpEnemyLocalShel::playResTableIdx(u32 idx) {
     }
 }
 
-__attribute__((weak)) bool cpEnemyLocalShel::play(const cEnemyLocalShelTable* pEmShelTable) {
-    DDON_STUB("cpEnemyLocalShel::play")
-    return {};
+bool cpEnemyLocalShel::play(const cEnemyLocalShelTable* pEmShelTable) {
+    if (!pEmShelTable) {
+        return false;
+    }
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (!p_owner) {
+        return false;
+    }
+    if (p_owner->isDead() && pEmShelTable->mDieIsNoCall) {
+        return false;
+    }
+    bool bShellShotReq = false;
+    bool bUuseSyncBit = false;
+    u32 syncBit = 0;
+    if (pEmShelTable->mSyncFlagMax32 > 0 && pEmShelTable->mSyncFlagMax32 <= 32) {
+        syncBit = 1 << (pEmShelTable->mSyncFlagMax32 - 1);
+        if (mcSyncFlag.checkOnSyncFlagOld(syncBit)) {
+            mcSyncFlag.onSyncFlag(syncBit);
+            return false;
+        }
+        bUuseSyncBit = true;
+    }
+    u32 shellType = pEmShelTable->mShellNo;
+    if (shellType >= 1001) {
+        cpStatusCheck* pStatusCheck = static_cast<cpStatusCheck*>(p_owner->getRootComponent()->find(cpStatusCheck::DTI, true, true));
+        if (!pStatusCheck) {
+            return false;
+        }
+        shellType -= 1000;
+        if (pStatusCheck->checkSelectGroupType(shellType)) {
+            for (u32 h = 0; h < pStatusCheck->getResultCount(); h++) {
+                s32 idx = pStatusCheck->getResult(h);
+                if (idx > 0) {
+                    cpShlShotCtrl* pShlShotCtrl = p_owner->getShlShotCtrlPtr();
+                    if (pShlShotCtrl) {
+                        pShlShotCtrl->requestShotShellFromResource(idx);
+                        bShellShotReq = true;
+                        break;
+                    }
+                }
+            }
+        }
+    } else {
+        cpShlShotCtrl* pShlShotCtrl = p_owner->getShlShotCtrlPtr();
+        if (pShlShotCtrl) {
+            pShlShotCtrl->requestShotShellFromResource(shellType);
+            bShellShotReq = true;
+        }
+    }
+    if (bShellShotReq) {
+        if (bUuseSyncBit) {
+            mcSyncFlag.onSyncFlag(syncBit);
+        }
+        return true;
+    }
+    return false;
 }
 
-inline cpEnemyLocalShel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpEnemyLocalShel::setResource(rEnemyLocalShelTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEnemyLocalShelTableRes != nullptr) {
+        mpEnemyLocalShelTableRes->release();
+        mpEnemyLocalShelTableRes = nullptr;
+    }
+    mpEnemyLocalShelTableRes = pRes;
+    pRes->addRef();
+}
 
-cpEnemyLocalShel::MyDTI cpEnemyLocalShel::DTI("cpEnemyLocalShel", &::cpComponent::DTI, 96ul, 0u, 0u);
-
-MtObject* cpEnemyLocalShel::MyDTI::newInstance() const {
-    return new (16u) cpEnemyLocalShel;
+const MtDTI& cpEnemyLocalShel::getDTI() const {
+    return cpEnemyLocalShel::DTI;
 }
 

@@ -248,6 +248,65 @@ inline void* uGUIQuestActive::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cEndContentsManager.h"
+
+inline void uGUIQuestActive::contentCheckAnimationAddPoint(uGUIQuestActive::Content& content) {
+    
+    if (cGUIUtility::getSequenceId(content.mpINST_msg_point) == 0xF4243u) {
+        if (isEndAnimation(content.mpINST_msg_point)) {
+            setSequenceId(content.mpINST_msg_point, 1u, true);
+        }
+    }
+}
+
+inline void uGUIQuestActive::contentSetTimeSeqId(uGUIQuestActive::Content& content, u32 seqId) {
+    const u32 child_seq = cGUIUtility::getSequenceId(content.mpOBJ_msg_time_msg_childtime);
+    const f32 child_frame = cGUIUtility::getCurrentFrame(content.mpOBJ_msg_time_msg_childtime);
+    setSequenceId(content.mpINST_msg_time, seqId, true);
+    cGUIUtility::setSequenceId(content.mpOBJ_msg_time_msg_childtime, child_seq, false);
+    cGUIUtility::setCurrentFrame(content.mpOBJ_msg_time_msg_childtime, child_frame);
+}
+
+inline MT_CTSTR uGUIQuestActive::getContentName() const {
+    
+    MT_CTSTR name = nullptr;
+    if (mMode == MODE_CYCLE_CONTENT) {
+        name = sQuestManagerExt::getInstance()->getCycleContentsNamePlayNow();
+    } else {
+        name = sQuestManagerExt::getInstance()->getEndContentsName();
+    }
+    return name;
+}
+
+inline u32 uGUIQuestActive::getContentPoint() const {
+    return sQuestManagerExt::getInstance()->getCycleContentsPoint();
+}
+
+inline MT_CTSTR uGUIQuestActive::getContentPurpose(u32 idx) const {
+    
+    MT_CTSTR purpose = nullptr;
+    if (mMode == MODE_CYCLE_CONTENT) {
+        purpose = sQuestManagerExt::getInstance()->getCycleContentsPurpose(idx);
+    } else {
+        purpose = sQuestManagerExt::getInstance()->getEndContentsPurpose(idx);
+    }
+    return purpose;
+}
+
+inline u32 uGUIQuestActive::getContentPurposeNum() const {
+    
+    u32 purpose_num = 0;
+    if (mMode == MODE_CYCLE_CONTENT) {
+        purpose_num = sQuestManagerExt::getInstance()->getCycleContentsPurposeNum();
+    } else {
+        purpose_num = sQuestManagerExt::getInstance()->getEndContentsPurposeNum();
+    }
+    return purpose_num;
+}
+
+inline f32 uGUIQuestActive::getContentTime() const {
+    return sQuestManagerExt::getInstance()->getCycleContentsTimer();
+}
 
 inline void uGUIQuestActive::instTitleSetMessage(uGUIQuestActive::InstTitle& instTitle, MT_CTSTR msg) {
     cGUIObjMessage* const obj_msg = instTitle.mpOBJ_msg;
@@ -264,8 +323,107 @@ inline void uGUIQuestActive::instTitleSetMessage(uGUIQuestActive::InstTitle& ins
     }
 }
 
+inline bool uGUIQuestActive::isCycleContentsPlayNow() const {
+    return sQuestManagerExt::getInstance()->isCycleContentsPlayNow();
+}
+
+inline bool uGUIQuestActive::isDispContentInfo() const {
+    
+    bool is_disp_time = false;
+    if (isCycleContentsPlayNow()) {
+        is_disp_time = true;
+    } else if (static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->isDispPurpose()) {
+        is_disp_time = true;
+    }
+    return is_disp_time;
+}
+
+inline bool uGUIQuestActive::isDispContentPoint() const {
+    
+    bool is_disp_time = false;
+    if (isCycleContentsPlayNow()) {
+        is_disp_time = true;
+    }
+    return is_disp_time;
+}
+
+inline bool uGUIQuestActive::isDispContentTimer() const {
+    
+    bool is_disp_time = false;
+    if (isCycleContentsPlayNow() || isEndContentsPlayNow()) {
+        is_disp_time = sQuestManagerExt::getInstance()->isDispCycleContentsTimer();
+    }
+    return is_disp_time;
+}
+
+inline bool uGUIQuestActive::isEndContentsPlayNow() const {
+    
+    bool is_play_now = false;
+    cEndContentsManager* const end_contents_manager = static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS));
+    if (end_contents_manager != nullptr) {
+        is_play_now = end_contents_manager->isPlayNow();
+    }
+    return is_play_now;
+}
+
+inline bool uGUIQuestActive::isReceiveContentTimer() const {
+    return sQuestManagerExt::getInstance()->hasStartedCycleContentsTimer();
+}
+
+inline void uGUIQuestActive::requestMissionSe(u32 reqNo) {
+    if (mpSeRes != nullptr) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, reqNo);
+    }
+}
+
+inline void uGUIQuestActive::setMode(uGUIQuestActive::MODE mode) {
+    // unproven
+    if (mMode == mode) {
+        return;
+    }
+    mMode = mode;
+    const u32 flow = (mode == MODE_QUEST) ? 3u : 5u;
+    setPlayingFlow(getFlow(flow), true);
+    switch (mode) {
+    case MODE_QUEST:
+        mActiveQuestNum = 0;
+        mStep = STEP_DEFAULT;
+        mCnt = 0.0f;
+        updateDisp(mActiveQuestInfos, 0);
+        break;
+    case MODE_CYCLE_CONTENT:
+    case MODE_END_CONTENT:
+        mContent.mAddTime = 0.0f;
+        mContent.mAddPoint = 0;
+        mContent.mLastTime = 0.0f;
+        {
+            uGUIBase::cReferenceUIIconQuest::TYPE icon_quest_type = uGUIBase::cReferenceUIIconQuest::TYPE_CYCLE_CONTENTS;
+            if (mode == MODE_END_CONTENT) {
+                icon_quest_type = uGUIBase::cReferenceUIIconQuest::TYPE_END_CONTENTS;
+            }
+            mContent.mIconQuest.setDisp(icon_quest_type, uGUIBase::cReferenceUIIconQuest::STATE_CURRENT);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
 inline void uGUIQuestActive::setObjectMessage(cGUIObject* object, MT_CTSTR msg) {
     uGUIBase::setObjectMessage(object, msg, 0, false);
+}
+
+inline void uGUIQuestActive::ActiveQuestInfo::reset() {
+    mScheduleId = nQuest::INVALID_SCHEDULE_ID;
+    mActiveQuestIndex = 0;
+    mDispIndex = 0;
+}
+
+inline void uGUIQuestActive::ActiveQuestInfo::set(u32 scheduleId, u32 activeQuestIndex, u32 dispIndex) {
+    // unproven
+    mScheduleId = scheduleId;
+    mActiveQuestIndex = activeQuestIndex;
+    mDispIndex = dispIndex;
 }
 
 inline uGUIQuestActive::Content::Content() : mpINST_Null_quest00(nullptr), mpINST_partyquest00(nullptr), mpOBJ_partyquest00_questtext00(nullptr), mpINST_msg_time(nullptr), mpOBJ_msg_time_m_ctgry(nullptr), mpOBJ_msg_time_m_time01(nullptr), mpOBJ_msg_time_m_time02(nullptr), mpOBJ_msg_time_msg_childtime(nullptr), mpOBJ_msg_time_msg_childtime01(nullptr), mpOBJ_msg_childtime_m_time(nullptr), mpOBJ_msg_childtime_m_time00(nullptr), mpOBJ_msg_childtime01_m_time(nullptr), mpOBJ_msg_childtime01_m_time00(nullptr), mpINST_msg_point(nullptr), mpOBJ_msg_point_m_ctgry(nullptr), mpOBJ_msg_point_m_point(nullptr), mpOBJ_msg_point_m_point01(nullptr), mpOBJ_msg_point_m_unit(nullptr), mpOBJ_msg_point_m_point00(nullptr), mpOBJ_msg_point_m_unit00(nullptr), mpINST_fix_icon_quest(nullptr), mAddTime(0.0f), mAddPoint(0u), mLastTime(0.0f) {

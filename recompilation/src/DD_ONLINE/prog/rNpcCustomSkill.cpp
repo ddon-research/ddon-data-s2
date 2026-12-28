@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cNpcCustomSkill::getDTI() const {
-    return cNpcCustomSkill::DTI;
+inline cNpcCustomSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cNpcCustomSkill::MyDTI cNpcCustomSkill::DTI("cNpcCustomSkill", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rNpcCustomSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNpcCustomSkill::MyDTI rNpcCustomSkill::DTI("rNpcCustomSkill", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cNpcCustomSkill::MyDTI::newInstance() const {
+    return new (16u) cNpcCustomSkill;
 }
 
 void cNpcCustomSkill::createProperty(MtPropertyList& s) {
@@ -28,16 +36,8 @@ void cNpcCustomSkill::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "NormalSkill", &mNormalSkillBit, 0u, 0u);
 }
 
-inline cNpcCustomSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cNpcCustomSkill::MyDTI cNpcCustomSkill::DTI("cNpcCustomSkill", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cNpcCustomSkill::MyDTI::newInstance() const {
-    return new (16u) cNpcCustomSkill;
-}
-
-const MtDTI& rNpcCustomSkill::getDTI() const {
-    return rNpcCustomSkill::DTI;
+MtObject* rNpcCustomSkill::MyDTI::newInstance() const {
+    return new (16u) rNpcCustomSkill;
 }
 
 bool rNpcCustomSkill::loadData(MtDataReader& in, cNpcCustomSkill* pData) {
@@ -54,20 +54,20 @@ bool rNpcCustomSkill::loadData(MtDataReader& in, cNpcCustomSkill* pData) {
     return true;
 }
 
+const MtDTI& cNpcCustomSkill::getDTI() const {
+    return cNpcCustomSkill::DTI;
+}
+
+const MtDTI& rNpcCustomSkill::getDTI() const {
+    return rNpcCustomSkill::DTI;
+}
+
 MT_CTSTR rNpcCustomSkill::getExt() const {
     return "ncs";
 }
 
 u32 rNpcCustomSkill::getDataVersion() const {
     return 5;
-}
-
-inline rNpcCustomSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNpcCustomSkill::MyDTI rNpcCustomSkill::DTI("rNpcCustomSkill", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rNpcCustomSkill::MyDTI::newInstance() const {
-    return new (16u) rNpcCustomSkill;
 }
 
 template cNpcCustomSkill* rTbl2<cNpcCustomSkill>::getData(unsigned int);

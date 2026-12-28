@@ -21,8 +21,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rGUIMapSetting::getDTI() const {
-    return rGUIMapSetting::DTI;
+inline rGUIMapSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGUIMapSetting::MyDTI rGUIMapSetting::DTI("rGUIMapSetting", &::cResource::DTI, 200ul, 0u, 0u);
+
+inline rGUIMapSetting::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGUIMapSetting::cData::MyDTI rGUIMapSetting::cData::DTI("rGUIMapSetting::cData", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* rGUIMapSetting::MyDTI::newInstance() const {
+    return new (16u) rGUIMapSetting; // alignment 16u from disassembly at 0x0067bf82
 }
 
 rGUIMapSetting::~rGUIMapSetting() {
@@ -51,14 +59,6 @@ rGUIMapSetting::~rGUIMapSetting() {
     mArray.mpArray = nullptr;
     mArray.mBufsiz = 0;
     mArray.mLength = 0;
-}
-
-MT_CTSTR rGUIMapSetting::getExt() const {
-    return "gmp";
-}
-
-MT_CTSTR rGUIMapSetting::getName() const {
-    return "rGUIMapSetting";
 }
 
 void rGUIMapSetting::createProperty(MtPropertyList& s) {
@@ -172,16 +172,8 @@ u32 rGUIMapSetting::getHouseTopNum() {
     return num + 1;
 }
 
-inline rGUIMapSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGUIMapSetting::MyDTI rGUIMapSetting::DTI("rGUIMapSetting", &::cResource::DTI, 200ul, 0u, 0u);
-
-MtObject* rGUIMapSetting::MyDTI::newInstance() const {
-    return new (16u) rGUIMapSetting; // alignment 16u from disassembly at 0x0067bf82
-}
-
-const MtDTI& rGUIMapSetting::cData::getDTI() const {
-    return rGUIMapSetting::cData::DTI;
+MtObject* rGUIMapSetting::cData::MyDTI::newInstance() const {
+    return new (16u) rGUIMapSetting::cData;
 }
 
 rGUIMapSetting::cData::~cData() {
@@ -200,9 +192,7 @@ void rGUIMapSetting::cData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpShape", reinterpret_cast<MtObject* *>(&mpShape), 0u, 0u);
 }
 
-MtUI* rGUIMapSetting::cData::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
+static auto ddon_emit_0x01a93250 __attribute__((used)) = &rGUIMapSetting::cData::getShapeType;
 
 void rGUIMapSetting::cData::setShapeType(s32 n) {
     if (mpShape != nullptr) {
@@ -218,8 +208,6 @@ void rGUIMapSetting::cData::setShapeType(s32 n) {
         mShapeType = n;
     }
 }
-
-static auto ddon_emit_0x01a93250 __attribute__((used)) = &rGUIMapSetting::cData::getShapeType;
 
 bool rGUIMapSetting::cData::load(MtDataReader& r) {
     if (r.readU32() != 0) {
@@ -248,12 +236,24 @@ bool rGUIMapSetting::cData::save(MtDataWriter& w) {
     return true;
 }
 
-inline rGUIMapSetting::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtUI* rGUIMapSetting::cData::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
 
-rGUIMapSetting::cData::MyDTI rGUIMapSetting::cData::DTI("rGUIMapSetting::cData", &::MtObject::DTI, 32ul, 0u, 0u);
+const MtDTI& rGUIMapSetting::getDTI() const {
+    return rGUIMapSetting::DTI;
+}
 
-MtObject* rGUIMapSetting::cData::MyDTI::newInstance() const {
-    return new (16u) rGUIMapSetting::cData;
+MT_CTSTR rGUIMapSetting::getExt() const {
+    return "gmp";
+}
+
+MT_CTSTR rGUIMapSetting::getName() const {
+    return "rGUIMapSetting";
+}
+
+const MtDTI& rGUIMapSetting::cData::getDTI() const {
+    return rGUIMapSetting::cData::DTI;
 }
 
 template MtTypedArray<rGUIMapSetting::cData>::~MtTypedArray();

@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSetInfoGeneralPoint::getDTI() const {
-    return cSetInfoGeneralPoint::DTI;
+inline cSetInfoGeneralPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoGeneralPoint::MyDTI cSetInfoGeneralPoint::DTI("cSetInfoGeneralPoint", &::cSetInfoCoord::DTI, 80ul, 0u, 0u);
+
+MtObject* cSetInfoGeneralPoint::MyDTI::newInstance() const {
+    return new (16u) cSetInfoGeneralPoint;
 }
 
 void* cSetInfoGeneralPoint::operator new(size_t sz, void* p_addr) {
@@ -61,11 +65,7 @@ void cSetInfoGeneralPoint::copy(cSetInfo* pScr) {
     mGroup = p_scr->mGroup;
 }
 
-inline cSetInfoGeneralPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoGeneralPoint::MyDTI cSetInfoGeneralPoint::DTI("cSetInfoGeneralPoint", &::cSetInfoCoord::DTI, 80ul, 0u, 0u);
-
-MtObject* cSetInfoGeneralPoint::MyDTI::newInstance() const {
-    return new (16u) cSetInfoGeneralPoint;
+const MtDTI& cSetInfoGeneralPoint::getDTI() const {
+    return cSetInfoGeneralPoint::DTI;
 }
 

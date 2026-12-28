@@ -457,10 +457,17 @@ inline sObjCollision* sObjCollision::getInstance() {
 #include "rCollNode.h"
 #include "rDmVecWeightParam.h"
 #include "rEmDamageDirInfo.h"
+#include "rObjCollision.h"
+#include "../../XFramework/sResource.h"
 
 template <typename T>
 const MtDTI& sObjCollision::cParamInfo<T>::getDTI() const {
     return sObjCollision::cParamInfo<T>::DTI;
+}
+
+template <typename T>
+inline T* sObjCollision::cParamInfo<T>::getParamPtr() const {
+    return this->mpParam;
 }
 
 template <typename T>
@@ -471,8 +478,47 @@ inline sObjCollision::cParamInfo<T>::cParamInfo() {
 }
 
 template <typename T>
+inline sObjCollision::cParamInfo<T>::cParamInfo(T* pParam, u64 uID) {
+    mpParam = pParam;
+    mpParam->addRef();
+    mUID = uID;
+    registNum = 0;
+}
+
+template <typename T>
+inline MtAllocator* sObjCollision::cParamInfo<T>::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+template <typename T>
+inline void sObjCollision::cParamInfo<T>::operator delete(void* p_addr) {
+    getAllocator()->memFree(p_addr);
+}
+
+template <typename T>
 inline void* sObjCollision::cParamInfo<T>::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sObjCollision::cParamInfo<T>::DTI)->memAlloc(sz, align, ::sObjCollision::cParamInfo<T>::DTI.MtDTI::getID());
+}
+
+template <typename T>
+inline u32 sObjCollision::cParamInfo<T>::getCount() const {
+    // unproven
+    return registNum;
+}
+
+template <typename T>
+inline u64 sObjCollision::cParamInfo<T>::getUID() const {
+    return this->mUID;
+}
+
+template <typename T>
+inline void sObjCollision::cParamInfo<T>::addCount() {
+    registNum++;
+}
+
+template <typename T>
+inline void sObjCollision::cParamInfo<T>::subCount() {
+    registNum--;
 }
 
 template <typename rParamType>
@@ -488,13 +534,70 @@ inline sObjCollision::cParamInfoManager<rParamType>::cParamInfoManager() {
 }
 
 template <typename rParamType>
+inline rParamType* sObjCollision::cParamInfoManager<rParamType>::findParam(u64 id) const {
+    s32 index = findParamStoredIndex(id);
+    if (index == INVALID_INDEX) {
+        return nullptr;
+    }
+    if (mTableInfoArray.at(index) == nullptr) {
+        return nullptr;
+    }
+    return mTableInfoArray.at(index)->getParamPtr();
+}
+
+template <typename rParamType>
+inline s32 sObjCollision::cParamInfoManager<rParamType>::findParamStoredIndex(u64 id) const {
+    s32 length = mTableInfoArray.length();
+    for (s32 i = 0; i < length; ++i) {
+        if (mTableInfoArray.at(i) != nullptr && mTableInfoArray.at(i)->getUID() == id) {
+            return i;
+        }
+    }
+    return INVALID_INDEX;
+}
+
+template <typename rParamType>
 inline MtAllocator* sObjCollision::cParamInfoManager<rParamType>::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(DTI);
 }
 
 template <typename rParamType>
+inline void sObjCollision::cParamInfoManager<rParamType>::operator delete(void* p_addr) {
+    getAllocator()->memFree(p_addr);
+}
+
+template <typename rParamType>
 inline void* sObjCollision::cParamInfoManager<rParamType>::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline u32 sObjCollision::getCntCheatDamageBig() const {
+    return mCntCheatDamageBig;
+}
+
+inline u32 sObjCollision::getCntCheatDead_EM() const {
+    // unproven
+    return mCntCheatDead_EM;
+}
+
+inline u32 sObjCollision::getCntCheatHpAlter_EM() const {
+    // unproven
+    return mCntCheatHpAlter_EM;
+}
+
+inline u32 sObjCollision::getCntCheatHpAlter_Other() const {
+    // unproven
+    return mCntCheatHpAlter_Other;
+}
+
+inline u32 sObjCollision::getCntCheatHpAlter_PL() const {
+    // unproven
+    return mCntCheatHpAlter_PL;
+}
+
+inline u32 sObjCollision::getCntCheatHpZero_EM() const {
+    // unproven
+    return mCntCheatHpZero_EM;
 }
 
 inline u32 sObjCollision::getCntCheatInvFlagGold_PL() const {
@@ -540,6 +643,11 @@ inline const cEmDamageDirInfo* sObjCollision::getEmDamageDirInfo(nEnemy::EM_CLAS
 
 inline u32 sObjCollision::getPathID(const cResource* pRes) const {
     return static_cast<u32>(pRes->getID() & 0xFFFFFFFF);
+}
+
+inline u32 sObjCollision::makePathID(MT_CTSTR objColPath) const {
+    u64 resID = sResource::getInstance()->makeID(rObjCollision::DTI, objColPath);
+    return static_cast<u32>(resID);
 }
 
 inline void sObjCollision::registCollNodeTable(rCollNode* pTable, bool isUseResID) {

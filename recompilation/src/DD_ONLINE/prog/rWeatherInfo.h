@@ -604,6 +604,46 @@ inline void* cWeatherCloudModel::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(cWeatherCloudModel::DTI)->memAlloc(sz, align, cWeatherCloudModel::DTI.getID());
 }
 
+inline void cWeatherFogInfo::blend(cWeatherFogInfo* pDst, const cWeatherFogInfo& a, const cWeatherFogInfo& b, f32 rate, u32 mode) {
+    if (pDst == nullptr) {
+        return;
+    }
+    f32 blend;
+    switch (mode) {
+    case CHG_MODE_SMOOTH:
+        blend = MtEaseCurve::Smooth.easeIn(rate);
+        break;
+    case CHG_MODE_EXPONENT:
+        blend = MtEaseCurve::Exponent.easeIn(rate);
+        break;
+    default:
+        blend = MtEaseCurve::Linear.easeIn(rate);
+        break;
+    }
+    lerp(pDst, a, b, blend);
+}
+
+inline void cWeatherFogInfo::blendModeA(const cWeatherFogInfo& a, const cWeatherFogInfo& b, f32 rate) {
+    blend(this, a, b, rate, a.mChgMode);
+}
+
+inline void cWeatherFogInfo::copy(cWeatherFogInfo* pDst, const cWeatherFogInfo& src) {
+    pDst->mTime = src.mTime;
+    pDst->mStart = src.mStart;
+    pDst->mEnd = src.mEnd;
+    pDst->mExponentDensity = src.mExponentDensity;
+    pDst->mChgMode = src.mChgMode;
+    pDst->mColor = src.mColor;
+}
+
+inline void cWeatherFogInfo::copy(const cWeatherFogInfo& src) {
+    copy(this, src);
+}
+
+inline void cWeatherFogInfo::lerp(const cWeatherFogInfo& a, const cWeatherFogInfo& b, f32 rate) {
+    lerp(this, a, b, rate);
+}
+
 inline void cWeatherFogInfo::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cWeatherFogInfo::DTI)->memFree(p_addr);
 }
@@ -628,6 +668,21 @@ inline void cWeatherInfo::operator delete[](void* p_addr) {
 
 inline void* cWeatherInfo::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cWeatherInfo::DTI)->memAlloc(sz, align, ::cWeatherInfo::DTI.::MtDTI::getID());
+}
+
+inline void cWeatherParam::copy(cWeatherParam* pDst, const cWeatherParam& src) {
+    pDst->mSunColor = src.mSunColor;
+    pDst->mMieScattering = src.mMieScattering;
+    pDst->mMieDensity = src.mMieDensity;
+    pDst->mCloudHeight = src.mCloudHeight;
+    pDst->mCloudiness = src.mCloudiness;
+    pDst->mCloudThickness = src.mCloudThickness;
+    pDst->mEnvMapBaseScale = src.mEnvMapBaseScale;
+    pDst->mFogDensity = src.mFogDensity;
+    pDst->mCloudScattering = src.mCloudScattering;
+    pDst->mCloudEccentricity = src.mCloudEccentricity;
+    pDst->mMoonLRate = src.mMoonLRate;
+    pDst->mSunIntensityRate = src.mSunIntensityRate;
 }
 
 inline void cWeatherParam::lerp(const cWeatherParam& a, const cWeatherParam& b, f32 rate) {
@@ -704,6 +759,22 @@ inline void* cWeatherParamInfo::operator new(size_t sz, u32 align) {
 
 inline void* cWeatherParamInfo::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cWeatherParamInfo::DTI)->memAlloc(sz, align, ::cWeatherParamInfo::DTI.::MtDTI::getID());
+}
+
+inline rScheduler* rWeatherStageInfo::getModelScheduler() {
+    return mpModelScheduler.getResPtr();
+}
+
+inline rSky* rWeatherStageInfo::getRefSkyRes() {
+    return mpRefSkyRes.getResPtr();
+}
+
+inline rSky* rWeatherStageInfo::getSkyRes() {
+    return mpSkyRes.getResPtr();
+}
+
+inline rModel* rWeatherStageInfo::getStarModel() {
+    return mpStarModel.getResPtr();
 }
 
 inline void* rWeatherStageInfo::operator new(size_t sz, u32 align) {

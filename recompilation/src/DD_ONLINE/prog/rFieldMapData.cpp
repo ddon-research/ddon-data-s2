@@ -24,87 +24,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rFieldMapData::getDTI() const {
-    return rFieldMapData::DTI;
-}
-
-rFieldMapData::~rFieldMapData() {
-    unsigned int i3 = 0;
-    if (mArrayDataNum != 0) {
-        do {
-            mpArrayData[i3].~Data();
-            i3 += 1u;
-        } while (i3 < mArrayDataNum);
-    }
-    MtMemoryAllocator::getAllocator(rFieldMapData::DTI)->memFree(static_cast<void*>(mpArrayData));
-    mpArrayData = nullptr;
-    mArrayDataNum = 0;
-}
-
-MT_CTSTR rFieldMapData::getExt() const {
-    return "fmd";
-}
-
-bool rFieldMapData::load(MtStream& in) {
-    MtDataReader r(in, 0x1000u);
-    if (r.readU32() != 0x646d66u) {
-        return false;
-    }
-    u32 ver = r.readU32();
-    if (ver != DATA_VERSION) {
-        return false;
-    }
-    const u32 nArrayData = r.readU32();
-    void* pArrayData = nullptr;
-    if (nArrayData != 0) {
-        pArrayData = getAllocator()->memAlloc(sizeof(Data) * nArrayData, 16u);
-        for (u32 i = 0; i < nArrayData; ++i) {
-            Data* pData = new (static_cast<Data*>(pArrayData) + i) Data;
-            pData->load(r);
-        }
-    }
-    mpArrayData = static_cast<Data*>(pArrayData);
-    mArrayDataNum = nArrayData;
-    return true;
-}
-
-rFieldMapData::Data* rFieldMapData::getData(u32 index) const {
-    if (index < getDataNum()) {
-        return &mpArrayData[index];
-    } else {
-        return nullptr;
-    }
-}
-
-u32 rFieldMapData::getDataNum() const {
-    return mArrayDataNum;
-}
-
-void rFieldMapData::setupSpotMsgId() {
-    for (u32 i = 0; i < mArrayDataNum; i++) {
-        Data* pData = &mpArrayData[i];
-        if (pData != nullptr) {
-            if (pData->mMessId >= 0) {
-                rGUIMessage* const r_msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSpotName();
-                if (r_msg != nullptr) {
-                    MtStringEx<64> spot_msg_name;
-                    spot_msg_name.format("SPOT_NAME_%d", pData->mMessId);
-                    const rGUIMessage::INDEX* const r_msg_index = r_msg->getIndex(spot_msg_name);
-                    if (r_msg_index != nullptr) {
-                        pData->mSpotMessId = r_msg_index->index;
-                    }
-                }
-            }
-        }
-    }
-}
-
-MtObject* rFieldMapData::MyDTI::newInstance() const {
-    return new (16u) rFieldMapData;
-}
-
-const MtDTI& rFieldMapData::Data::getDTI() const {
-    return rFieldMapData::Data::DTI;
+MtObject* rFieldMapData::Data::MyDTI::newInstance() const {
+    return new (16u) rFieldMapData::Data;
 }
 
 void rFieldMapData::Data::createProperty(MtPropertyList& s) {
@@ -133,8 +54,87 @@ bool rFieldMapData::Data::load(MtDataReader& r) {
     return true;
 }
 
-MtObject* rFieldMapData::Data::MyDTI::newInstance() const {
-    return new (16u) rFieldMapData::Data;
+MtObject* rFieldMapData::MyDTI::newInstance() const {
+    return new (16u) rFieldMapData;
+}
+
+rFieldMapData::~rFieldMapData() {
+    unsigned int i3 = 0;
+    if (mArrayDataNum != 0) {
+        do {
+            mpArrayData[i3].~Data();
+            i3 += 1u;
+        } while (i3 < mArrayDataNum);
+    }
+    MtMemoryAllocator::getAllocator(rFieldMapData::DTI)->memFree(static_cast<void*>(mpArrayData));
+    mpArrayData = nullptr;
+    mArrayDataNum = 0;
+}
+
+bool rFieldMapData::load(MtStream& in) {
+    MtDataReader r(in, 0x1000u);
+    if (r.readU32() != 0x646d66u) {
+        return false;
+    }
+    u32 ver = r.readU32();
+    if (ver != DATA_VERSION) {
+        return false;
+    }
+    const u32 nArrayData = r.readU32();
+    void* pArrayData = nullptr;
+    if (nArrayData != 0) {
+        pArrayData = getAllocator()->memAlloc(sizeof(Data) * nArrayData, 16u);
+        for (u32 i = 0; i < nArrayData; ++i) {
+            Data* pData = new (static_cast<Data*>(pArrayData) + i) Data;
+            pData->load(r);
+        }
+    }
+    mpArrayData = static_cast<Data*>(pArrayData);
+    mArrayDataNum = nArrayData;
+    return true;
+}
+
+void rFieldMapData::setupSpotMsgId() {
+    for (u32 i = 0; i < mArrayDataNum; i++) {
+        Data* pData = &mpArrayData[i];
+        if (pData != nullptr) {
+            if (pData->mMessId >= 0) {
+                rGUIMessage* const r_msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSpotName();
+                if (r_msg != nullptr) {
+                    MtStringEx<64> spot_msg_name;
+                    spot_msg_name.format("SPOT_NAME_%d", pData->mMessId);
+                    const rGUIMessage::INDEX* const r_msg_index = r_msg->getIndex(spot_msg_name);
+                    if (r_msg_index != nullptr) {
+                        pData->mSpotMessId = r_msg_index->index;
+                    }
+                }
+            }
+        }
+    }
+}
+
+const MtDTI& rFieldMapData::getDTI() const {
+    return rFieldMapData::DTI;
+}
+
+MT_CTSTR rFieldMapData::getExt() const {
+    return "fmd";
+}
+
+rFieldMapData::Data* rFieldMapData::getData(u32 index) const {
+    if (index < getDataNum()) {
+        return &mpArrayData[index];
+    } else {
+        return nullptr;
+    }
+}
+
+u32 rFieldMapData::getDataNum() const {
+    return mArrayDataNum;
+}
+
+const MtDTI& rFieldMapData::Data::getDTI() const {
+    return rFieldMapData::Data::DTI;
 }
 
 inline rFieldMapData::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

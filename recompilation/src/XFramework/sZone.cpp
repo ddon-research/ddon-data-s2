@@ -39,8 +39,14 @@ namespace nZone { bool compareLayoutElementLayoutGroupID(const nZone::cLayoutEle
 using u32 = unsigned int;
 namespace nZone { bool compareLayoutElementPriorityEqualLayoutGroup(const nZone::cLayoutElement* le, const nZone::cLayoutElement* re, u32 param); }
 
-const MtDTI& sZone::getDTI() const {
-    return sZone::DTI;
+inline sZone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sZone::MyDTI sZone::DTI("sZone", &::cSystem::DTI, 752ul, 0u, 0u);
+
+sZone* sZone::mpInstance;
+
+MtObject* sZone::MyDTI::newInstance() const {
+    return new (16u) sZone;
 }
 
 void* sZone::operator new(size_t sz, u32 align) {
@@ -103,43 +109,21 @@ void sZone::reset() {
 }
 
 void sZone::move() {
-    // Approximate from the ELF
-    if (mZoneLayoutArray.mLength != 0) {
-        u32 v0_0 = mZoneLayoutArray.mLength;
-        u32 i = 0;
-        for (u32 v0_8 = mZoneLayoutArray.mLength - 1u;;) {
-            if (i < v0_0) {
-                if (mZoneLayoutArray.mpArray[i] != nullptr) {
-                    static_cast<cZoneLayout*>(mZoneLayoutArray.mpArray[i])->move();
-                }
-            }
-            if (i == v0_8) {
-                break;
-            } else {
-                v0_0 = mZoneLayoutArray.mLength;
-                i = i + 1u;
-            }
+    const u32 ZoneLayoutNum = getZoneLayoutNum();
+    for (u32 i = 0; i < ZoneLayoutNum; i++) {
+        cZoneLayout* pNowZoneLayout = getZoneLayout(i);
+        if (pNowZoneLayout != nullptr) {
+            pNowZoneLayout->move();
         }
     }
 }
 
 void sZone::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    // Approximate from the ELF
-    if (mZoneLayoutArray.mLength != 0) {
-        u32 v0_0 = mZoneLayoutArray.mLength;
-        u32 i = 0;
-        for (u32 v0_8 = mZoneLayoutArray.mLength - 1u;;) {
-            if (i < v0_0) {
-                if (mZoneLayoutArray.mpArray[i] != nullptr) {
-                    static_cast<cZoneLayout*>(mZoneLayoutArray.mpArray[i])->applyWorldOffset(offset, absolute_offset);
-                }
-            }
-            if (i == v0_8) {
-                break;
-            } else {
-                v0_0 = mZoneLayoutArray.mLength;
-                i = i + 1u;
-            }
+    const u32 ZoneLayoutNum = getZoneLayoutNum();
+    for (u32 i = 0; i < ZoneLayoutNum; i++) {
+        cZoneLayout* pZoneLayout = getZoneLayout(i);
+        if (pZoneLayout != nullptr) {
+            pZoneLayout->applyWorldOffset(offset, absolute_offset);
         }
     }
 }
@@ -235,6 +219,26 @@ u32 sZone::addZoneLayout(rZone* pSourceResource, const MtDTI* pGroupManagerDTI) 
     }
 }
 
+cZoneLayout* sZone::createZoneLayout(rZone* pSourceResource, const MtDTI* pGroupManagerDTI) {
+    cZoneLayout* pNewZoneLayout = new (16u) cZoneLayout(pGroupManagerDTI);
+    if (pNewZoneLayout == nullptr) {
+        return nullptr;
+    }
+    if (pSourceResource != nullptr) {
+        pNewZoneLayout->setValueFromResource(pSourceResource);
+    }
+    const s32 SpaceIndex = mZoneLayoutArray.MtArray::find(nullptr);
+    if (SpaceIndex < 0) {
+        pNewZoneLayout->mIndex = mZoneLayoutArray.length();
+        mZoneLayoutArray.add(pNewZoneLayout);
+    } else {
+        pNewZoneLayout->mIndex = SpaceIndex;
+        mZoneLayoutArray[SpaceIndex] = pNewZoneLayout;
+    }
+    mZoneLayoutNum++;
+    return pNewZoneLayout;
+}
+
 bool sZone::deleteZoneHandle(u32 handle) {
     return deleteZoneHandleByIndex(handle);
 }
@@ -311,6 +315,40 @@ __attribute__((weak)) bool sZone::moveListener(cZoneListener& Listener) {
     return {};
 }
 
+bool sZone::moveListenerMainForRuntime(sZone::SearchParam& param, cZoneListener& TargetListener, cZoneLayout& TargetZoneLayout, u32 CollisionType) {
+    bool ret;
+    const u32 BroadPhaseMode = TargetZoneLayout.getBroadPhaseMode();
+    bool FlgCheckAll = false;
+    if (BroadPhaseMode == 1) {
+        cZoneLayout::cInGameGroupManager* pTargetGroupManager = TargetListener.getZoneLayoutInGameGroupManager();
+        if (pTargetGroupManager != nullptr && pTargetGroupManager->getSystemOwner() == &TargetZoneLayout) {
+            param.updateGroupManager(*pTargetGroupManager);
+            return moveListenerMainForRuntimeGroup(param, *pTargetGroupManager, TargetListener, TargetZoneLayout, CollisionType);
+        }
+        ret = false;
+        const u32 GroupManagerNum = TargetZoneLayout.getGroupManagerNum();
+        for (u32 i = 0; i < GroupManagerNum; i++) {
+            cZoneLayout::cInGameGroupManager* pNowGroupManager = TargetZoneLayout.getGroupManagerFromIndex(i);
+            if (pNowGroupManager == nullptr) {
+                continue;
+            }
+            param.updateGroupManager(*pNowGroupManager);
+            ret |= moveListenerMainForRuntimeGroup(param, *pNowGroupManager, TargetListener, TargetZoneLayout, CollisionType);
+        }
+    } else if (BroadPhaseMode == 2) {
+        // workaround
+        moveListenerMainForRuntimeAll(param, TargetListener, TargetZoneLayout, CollisionType);
+        ret = false;
+        FlgCheckAll = true;
+    } else {
+        return moveListenerMainForNonBroadPhase(param, TargetListener, TargetZoneLayout, CollisionType);
+    }
+    if (FlgCheckAll || TargetListener.getPriorityRuleType() != cZoneListener::PRIORITY_RULE_GROUP_ENABLE) {
+        ret |= runHitLayoutCallback(param, TargetListener, TargetZoneLayout);
+    }
+    return ret;
+}
+
 bool sZone::moveListenerLineSegment(cZoneListener* pListener) {
     if (pListener != nullptr) {
         return moveListenerLineSegment(*pListener);
@@ -327,38 +365,6 @@ __attribute__((weak)) bool sZone::moveListenerLineSegment(cZoneListener& Listene
 u32 sZone::callbackHitFoundDynamicShapeByDBVT(MtGeometry& TraverseConvex, MtObject* pLeaf, void* pUserPtr) {
     SearchParam& param = *static_cast<SearchParam*>(pUserPtr);
     nZone::cLayoutElement* pTargetElement = static_cast<nZone::cLayoutElement*>(pLeaf);
-    return callbackHitFoundBroadPhaseMain(param, *pTargetElement);
-}
-
-u32 sZone::callbackHitFoundStaticShapeByGrid(uintptr UserParam, u32 TargetIndex, uintptr SystemParam) {
-    SearchParam& param = *reinterpret_cast<SearchParam*>(UserParam);
-    cGridCollision::TraverseSystemParam& GridSystemParam = *reinterpret_cast<cGridCollision::TraverseSystemParam*>(SystemParam);
-    cZoneLayout* pTargetZoneLayout = param.getTargetZoneLayout();
-    cZoneLayout::cInGameGroupManager* pTargetGroupManager = param.getGroupManager();
-    nZone::cLayoutElement* pTargetElement;
-    if (pTargetZoneLayout == nullptr) {
-        return 0;
-    }
-    if (pTargetGroupManager != nullptr) {
-        pTargetElement = pTargetGroupManager->getGroupLayoutElementFromIndex(TargetIndex);
-    } else {
-        pTargetElement = pTargetZoneLayout->getLayoutElement(TargetIndex);
-    }
-    if (pTargetElement == nullptr) {
-        return 0;
-    }
-    cGridCollisionRegistInfo* pGridRegisterInfo;
-    if (pTargetGroupManager != nullptr) {
-        pGridRegisterInfo = pTargetGroupManager->getGridRegisterInfoFromResource(*pTargetElement);
-    } else {
-        pGridRegisterInfo = pTargetZoneLayout->getGridRegisterInfoFromResource(*pTargetElement);
-    }
-    if (pGridRegisterInfo != nullptr) {
-        if (pGridRegisterInfo->isEqualRefCount(GridSystemParam)) {
-            return 0;
-        }
-        pGridRegisterInfo->updateRefCount(GridSystemParam);
-    }
     return callbackHitFoundBroadPhaseMain(param, *pTargetElement);
 }
 
@@ -422,117 +428,40 @@ u32 sZone::callbackHitFoundBroadPhaseMain(sZone::SearchParam& param, nZone::cLay
     return 1;
 }
 
-cZoneLayout* sZone::createZoneLayout(rZone* pSourceResource, const MtDTI* pGroupManagerDTI) {
-    cZoneLayout* pNewZoneLayout = new (16u) cZoneLayout(pGroupManagerDTI);
-    if (pNewZoneLayout == nullptr) {
-        return nullptr;
+u32 sZone::callbackHitFoundStaticShapeByGrid(uintptr UserParam, u32 TargetIndex, uintptr SystemParam) {
+    SearchParam& param = *reinterpret_cast<SearchParam*>(UserParam);
+    cGridCollision::TraverseSystemParam& GridSystemParam = *reinterpret_cast<cGridCollision::TraverseSystemParam*>(SystemParam);
+    cZoneLayout* pTargetZoneLayout = param.getTargetZoneLayout();
+    cZoneLayout::cInGameGroupManager* pTargetGroupManager = param.getGroupManager();
+    nZone::cLayoutElement* pTargetElement;
+    if (pTargetZoneLayout == nullptr) {
+        return 0;
     }
-    if (pSourceResource != nullptr) {
-        pNewZoneLayout->setValueFromResource(pSourceResource);
-    }
-    const s32 SpaceIndex = mZoneLayoutArray.MtArray::find(nullptr);
-    if (SpaceIndex < 0) {
-        pNewZoneLayout->mIndex = mZoneLayoutArray.length();
-        mZoneLayoutArray.add(pNewZoneLayout);
+    if (pTargetGroupManager != nullptr) {
+        pTargetElement = pTargetGroupManager->getGroupLayoutElementFromIndex(TargetIndex);
     } else {
-        pNewZoneLayout->mIndex = SpaceIndex;
-        mZoneLayoutArray[SpaceIndex] = pNewZoneLayout;
+        pTargetElement = pTargetZoneLayout->getLayoutElement(TargetIndex);
     }
-    mZoneLayoutNum++;
-    return pNewZoneLayout;
+    if (pTargetElement == nullptr) {
+        return 0;
+    }
+    cGridCollisionRegistInfo* pGridRegisterInfo;
+    if (pTargetGroupManager != nullptr) {
+        pGridRegisterInfo = pTargetGroupManager->getGridRegisterInfoFromResource(*pTargetElement);
+    } else {
+        pGridRegisterInfo = pTargetZoneLayout->getGridRegisterInfoFromResource(*pTargetElement);
+    }
+    if (pGridRegisterInfo != nullptr) {
+        if (pGridRegisterInfo->isEqualRefCount(GridSystemParam)) {
+            return 0;
+        }
+        pGridRegisterInfo->updateRefCount(GridSystemParam);
+    }
+    return callbackHitFoundBroadPhaseMain(param, *pTargetElement);
 }
 
-bool sZone::moveListenerMainForRuntime(sZone::SearchParam& param, cZoneListener& TargetListener, cZoneLayout& TargetZoneLayout, u32 CollisionType) {
-    bool ret;
-    const u32 BroadPhaseMode = TargetZoneLayout.getBroadPhaseMode();
-    bool FlgCheckAll = false;
-    if (BroadPhaseMode == 1) {
-        cZoneLayout::cInGameGroupManager* pTargetGroupManager = TargetListener.getZoneLayoutInGameGroupManager();
-        if (pTargetGroupManager != nullptr && pTargetGroupManager->getSystemOwner() == &TargetZoneLayout) {
-            param.updateGroupManager(*pTargetGroupManager);
-            return moveListenerMainForRuntimeGroup(param, *pTargetGroupManager, TargetListener, TargetZoneLayout, CollisionType);
-        }
-        ret = false;
-        const u32 GroupManagerNum = TargetZoneLayout.getGroupManagerNum();
-        for (u32 i = 0; i < GroupManagerNum; i++) {
-            cZoneLayout::cInGameGroupManager* pNowGroupManager = TargetZoneLayout.getGroupManagerFromIndex(i);
-            if (pNowGroupManager == nullptr) {
-                continue;
-            }
-            param.updateGroupManager(*pNowGroupManager);
-            ret |= moveListenerMainForRuntimeGroup(param, *pNowGroupManager, TargetListener, TargetZoneLayout, CollisionType);
-        }
-    } else if (BroadPhaseMode == 2) {
-        // workaround
-        moveListenerMainForRuntimeAll(param, TargetListener, TargetZoneLayout, CollisionType);
-        ret = false;
-        FlgCheckAll = true;
-    } else {
-        return moveListenerMainForNonBroadPhase(param, TargetListener, TargetZoneLayout, CollisionType);
-    }
-    if (FlgCheckAll || TargetListener.getPriorityRuleType() != cZoneListener::PRIORITY_RULE_GROUP_ENABLE) {
-        ret |= runHitLayoutCallback(param, TargetListener, TargetZoneLayout);
-    }
-    return ret;
-}
-
-bool sZone::moveListenerMainForRuntimeGrid(sZone::SearchParam& param, cGridCollision& TargetGrid, cZoneListener& TargetListener, cZoneLayout& TargetZoneLayout, cZoneLayout::cInGameGroupManager* pTargetGroupManager, u32 CollisionType) {
-    const u32 ThreadIndex = param.getThreadIndex();
-    MtGeomAABB& SearchAABB = param.getBroadPhaseAABB();
-    bool FlgCheckGlobal = true;
-    if (CollisionType == COLLISION_TYPE_POINT) {
-        const u32* pTargetCellIndexArray;
-        u32 TargetCellRegisterNum;
-        const MtVector3 ListenerPos = param.getListenerPos();
-        const MtAABB& GridAABB = TargetGrid.getBoundingAABBConst();
-        if (MtCollision::intersect(ListenerPos, GridAABB) && TargetGrid.getCellDataStaticU32(ListenerPos, pTargetCellIndexArray, TargetCellRegisterNum)) {
-            for (u32 i = 0; i < TargetCellRegisterNum; i++) {
-                nZone::cLayoutElement* pTargetElement;
-                if (pTargetGroupManager != nullptr) {
-                    const u32 TargetLayoutIndex = pTargetGroupManager->getGroupLayoutIndex(pTargetCellIndexArray[i]);
-                    pTargetElement = TargetZoneLayout.getLayoutElement(TargetLayoutIndex);
-                } else {
-                    pTargetElement = TargetZoneLayout.getLayoutElement(pTargetCellIndexArray[i]);
-                }
-                if (pTargetElement == nullptr) {
-                    continue;
-                }
-                callbackHitFoundBroadPhaseMain(param, *pTargetElement);
-            }
-            FlgCheckGlobal = false;
-        }
-    } else {
-        FlgCheckGlobal = TargetGrid.traverse(SearchAABB, this, static_cast<nCollision::TRAVERSE_CALLBACK>(&sZone::callbackHitFoundStaticShapeByGrid), reinterpret_cast<uintptr>(&param), ThreadIndex) == 0;
-    }
-    return FlgCheckGlobal;
-}
-
-bool sZone::moveListenerMainForGlobal(sZone::SearchParam& param, cZoneListener& TargetListener, cZoneLayout& TargetZoneLayout, cZoneLayout::cInGameGroupManager* pTargetGroupManager, u32 CollisionType) {
-    if (TargetListener.getTargetShapeType() != cZoneListener::FILTERING_DISABLE_SHAPE && TargetListener.getTargetShapeType() != nZone::ShapeInfoBase::SHAPE_TYPE_GLOBAL) {
-        return false;
-    }
-    bool ReturnCode = false;
-    const u32 GlobalElementNum = pTargetGroupManager != nullptr ? TargetZoneLayout.getGlobalLayoutElementNum(*pTargetGroupManager) : TargetZoneLayout.getGlobalLayoutElementNum();
-    for (u32 i = 0; i < GlobalElementNum; i++) {
-        nZone::cLayoutElement* pGlobalElement = pTargetGroupManager != nullptr ? TargetZoneLayout.getGlobalLayoutElement(*pTargetGroupManager, i) : TargetZoneLayout.getGlobalLayoutElement(i);
-        if (pGlobalElement == nullptr || !pGlobalElement->isEnable()) {
-            continue;
-        }
-        MtTypedArray<nZone::cLayoutElement>& hitLayoutArray = *param.getHitArray();
-        const u32 ThreadIndex = param.getThreadIndex();
-        const u32 PriorityCheckType = checkPriority(TargetListener, *pGlobalElement, hitLayoutArray);
-        switch (PriorityCheckType) {
-        case CHECK_PRIORITY_ARRAY_CLEAR:
-            clearJobThreadHitMovementArray(*pGlobalElement, TargetListener, ThreadIndex);
-            hitLayoutArray.add(pGlobalElement);
-            break;
-        case CHECK_PRIORITY_NONE:
-            hitLayoutArray.add(pGlobalElement);
-            break;
-        }
-        ReturnCode = true;
-    }
-    return ReturnCode;
+const MtDTI& sZone::getDTI() const {
+    return sZone::DTI;
 }
 
 bool sZone::moveListenerMainForRuntimeGroup(sZone::SearchParam& param, cZoneLayout::cInGameGroupManager& TargetGroupManager, cZoneListener& TargetListener, cZoneLayout& TargetZoneLayout, u32 CollisionType) {
@@ -609,14 +538,63 @@ __attribute__((weak)) bool sZone::moveListenerMainForNonBroadPhase(sZone::Search
     return {};
 }
 
-inline sZone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool sZone::moveListenerMainForRuntimeGrid(sZone::SearchParam& param, cGridCollision& TargetGrid, cZoneListener& TargetListener, cZoneLayout& TargetZoneLayout, cZoneLayout::cInGameGroupManager* pTargetGroupManager, u32 CollisionType) {
+    const u32 ThreadIndex = param.getThreadIndex();
+    MtGeomAABB& SearchAABB = param.getBroadPhaseAABB();
+    bool FlgCheckGlobal = true;
+    if (CollisionType == COLLISION_TYPE_POINT) {
+        const u32* pTargetCellIndexArray;
+        u32 TargetCellRegisterNum;
+        const MtVector3 ListenerPos = param.getListenerPos();
+        const MtAABB& GridAABB = TargetGrid.getBoundingAABBConst();
+        if (MtCollision::intersect(ListenerPos, GridAABB) && TargetGrid.getCellDataStaticU32(ListenerPos, pTargetCellIndexArray, TargetCellRegisterNum)) {
+            for (u32 i = 0; i < TargetCellRegisterNum; i++) {
+                nZone::cLayoutElement* pTargetElement;
+                if (pTargetGroupManager != nullptr) {
+                    const u32 TargetLayoutIndex = pTargetGroupManager->getGroupLayoutIndex(pTargetCellIndexArray[i]);
+                    pTargetElement = TargetZoneLayout.getLayoutElement(TargetLayoutIndex);
+                } else {
+                    pTargetElement = TargetZoneLayout.getLayoutElement(pTargetCellIndexArray[i]);
+                }
+                if (pTargetElement == nullptr) {
+                    continue;
+                }
+                callbackHitFoundBroadPhaseMain(param, *pTargetElement);
+            }
+            FlgCheckGlobal = false;
+        }
+    } else {
+        FlgCheckGlobal = TargetGrid.traverse(SearchAABB, this, static_cast<nCollision::TRAVERSE_CALLBACK>(&sZone::callbackHitFoundStaticShapeByGrid), reinterpret_cast<uintptr>(&param), ThreadIndex) == 0;
+    }
+    return FlgCheckGlobal;
+}
 
-sZone::MyDTI sZone::DTI("sZone", &::cSystem::DTI, 752ul, 0u, 0u);
-
-sZone* sZone::mpInstance;
-
-MtObject* sZone::MyDTI::newInstance() const {
-    return new (16u) sZone;
+bool sZone::moveListenerMainForGlobal(sZone::SearchParam& param, cZoneListener& TargetListener, cZoneLayout& TargetZoneLayout, cZoneLayout::cInGameGroupManager* pTargetGroupManager, u32 CollisionType) {
+    if (TargetListener.getTargetShapeType() != cZoneListener::FILTERING_DISABLE_SHAPE && TargetListener.getTargetShapeType() != nZone::ShapeInfoBase::SHAPE_TYPE_GLOBAL) {
+        return false;
+    }
+    bool ReturnCode = false;
+    const u32 GlobalElementNum = pTargetGroupManager != nullptr ? TargetZoneLayout.getGlobalLayoutElementNum(*pTargetGroupManager) : TargetZoneLayout.getGlobalLayoutElementNum();
+    for (u32 i = 0; i < GlobalElementNum; i++) {
+        nZone::cLayoutElement* pGlobalElement = pTargetGroupManager != nullptr ? TargetZoneLayout.getGlobalLayoutElement(*pTargetGroupManager, i) : TargetZoneLayout.getGlobalLayoutElement(i);
+        if (pGlobalElement == nullptr || !pGlobalElement->isEnable()) {
+            continue;
+        }
+        MtTypedArray<nZone::cLayoutElement>& hitLayoutArray = *param.getHitArray();
+        const u32 ThreadIndex = param.getThreadIndex();
+        const u32 PriorityCheckType = checkPriority(TargetListener, *pGlobalElement, hitLayoutArray);
+        switch (PriorityCheckType) {
+        case CHECK_PRIORITY_ARRAY_CLEAR:
+            clearJobThreadHitMovementArray(*pGlobalElement, TargetListener, ThreadIndex);
+            hitLayoutArray.add(pGlobalElement);
+            break;
+        case CHECK_PRIORITY_NONE:
+            hitLayoutArray.add(pGlobalElement);
+            break;
+        }
+        ReturnCode = true;
+    }
+    return ReturnCode;
 }
 
 sZone::SearchParam::SearchParam(cZoneListener& Listener, MtTypedArray<nZone::cLayoutElement>& HitLayoutArray, u32 _ThreadIndex, u32 UseCollisionType) {

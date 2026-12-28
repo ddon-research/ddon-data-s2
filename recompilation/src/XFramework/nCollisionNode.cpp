@@ -43,746 +43,94 @@ namespace nCollision { MtObject* copyObject(MtObject* pSrcObj, MtObject* pDestOb
 using u32 = unsigned int;
 namespace nCollision { MtObject* createCloneObject(MtObject* pSrcObj, bool FlgFastDtiCheck, u32 SkipPropertyAttribute); }
 
-nCollision::cCollisionNodeObject::~cCollisionNodeObject() {
-    if (mFlgAutoDeleteUserDataPtr) {
-        if (mpUserDataPtr != nullptr) {
-            delete mpUserDataPtr;
-            mpUserDataPtr = nullptr;
-        }
-    } else {
-        mpUserDataPtr = nullptr;
-    }
+MtObject* nCollision::cMotionSequenceSupport::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cMotionSequenceSupport;
 }
 
-nCollision::cGeometryJointGroup::~cGeometryJointGroup() {
-    if (mpFreeObject != nullptr) {
-        delete mpFreeObject;
-    }
-    u32* t0 = mpUniqueIDTable;
-    if (t0 != nullptr) {
-        MtMemoryAllocator::getAllocator(DTI)->memFree(t0);
-    }
-    if (mpMotionSequenceSupport != nullptr) {
-        delete mpMotionSequenceSupport;
-    }
+nCollision::cMotionSequenceSupport::~cMotionSequenceSupport() {
 }
 
-const MtDTI& nCollision::cCollisionNode::getDTI() const {
-    return nCollision::cCollisionNode::DTI;
+void nCollision::cMotionSequenceSupport::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mFlgActive", &mFlgActive, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Rule", &mBitCheckRule, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "MotionListNo", &mTargetMotionListIndex, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "SequencePageNo", &mTargetMotionSequencePageNo, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mTargetSequenceBit[Hex]", &mTargetSequenceBit, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mTargetSequenceBit[Bit]", &mTargetSequenceBit, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mNowSequenceBit", &mNowSequenceBit, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mTargetBeforeMotionNo", &mTargetBeforeMotionNo, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mTargetBeforeMotionFrame", &mTargetBeforeMotionFrame, 2u, 0u);
 }
 
-nCollision::cCollisionNode::cCollisionNode(const MtDTI* pEditGeometryDTI) {
-    if (pEditGeometryDTI != nullptr && *pEditGeometryDTI == nCollision::cGeometry::DTI) {
-        mpEditDTI = pEditGeometryDTI;
-    } else {
-        mpEditDTI = nullptr;
-    }
-    mGeometryArray.setAutoDelete(true);
-    mBoundingAABB.minpos = MtVector3::Zero;
-    mBoundingAABB.maxpos = MtVector3::One;
-    mDispColor = MtColor::Pink;
+MtObject* nCollision::cObjectBase::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cObjectBase;
 }
 
-nCollision::cCollisionNode::~cCollisionNode() {
-    if (mGeometryArray.mLength != 0) {
-        u32 v0_0 = mGeometryArray.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mGeometryArray.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mGeometryArray.mpArray[i0_3];
-                v1_0 = mGeometryArray.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mGeometryArray.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGeometryArray.mpArray));
-    }
-    mGeometryArray.mpArray = nullptr;
-    mGeometryArray.mBufsiz = 0;
-    mGeometryArray.mLength = 0;
+nCollision::cObjectBase::~cObjectBase() {
 }
 
-void nCollision::cCollisionNode::createProperty(MtPropertyList& s) {
+void nCollision::cObjectBase::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "Active", &mFlgActive, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_STRING, "EditDTI", reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNode::getEditDTIName), reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNode::setDummyString), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), "GeometryArray", static_cast<MtObject*>(&mGeometryArray), 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "BoundingAABB", &mBoundingAABB, 8192u, 0u);
 }
 
-__attribute__((weak)) bool nCollision::cCollisionNode::load(MtDataReader& r, MtStream& in) {
-    DDON_STUB("nCollision::cCollisionNode::load")
-    return {};
+bool nCollision::cObjectBase::load(MtDataReader& r, MtStream& in) {
+    u32 t0 = r.mSeekPt;
+    u32 t1 = r.mBufsiz;
+    if (t0 >= t1) {
+        if (r.refill()) {
+            u32 t3 = r.mSeekPt;
+            u8* t4 = r.mBuffer;
+            u8 t5 = t4[r.mSeekPt];
+            r.mSeekPt = t3 + 1u;
+            mFlgActive = t5 != 0;
+            return true;
+        } else {
+            mFlgActive = false;
+            return true;
+        }
+    } else {
+        u8* t4 = r.mBuffer;
+        u8 t5 = t4[r.mSeekPt];
+        r.mSeekPt = t0 + 1u;
+        mFlgActive = t5 != 0;
+        return true;
+    }
 }
 
-bool nCollision::cCollisionNode::save(MtDataWriter& w, MtStream& out) {
+bool nCollision::cObjectBase::save(MtDataWriter& w, MtStream& out) {
     bool t0 = mFlgActive;
     if (w.mSeekPt >= w.mBufsiz) {
         w.flush();
     }
     w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
     w.mSeekPt = w.mSeekPt + 1u;
-    u32 v3_0;
-    if (mpEditDTI != nullptr) {
-        u32 v0_10 = mGeometryArray.mLength;
-        w.writeU32(v0_10);
-        if (v0_10 != 0) {
-            for (u32 i = 0;;) {
-                nCollision::cGeometry* pNowGeometry = static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[i]);
-                if (pNowGeometry != nullptr) {
-                    if (w.mSeekPt >= w.mBufsiz) {
-                        w.flush();
-                    }
-                    u8* t2 = w.mBuffer;
-                    t2[w.mSeekPt] = 1;
-                    w.mSeekPt = w.mSeekPt + 1u;
-                    pNowGeometry->save(w, out);
-                } else {
-                    if (w.mSeekPt >= w.mBufsiz) {
-                        w.flush();
-                    }
-                    w.mBuffer[w.mSeekPt] = 0;
-                    w.mSeekPt = w.mSeekPt + 1u;
-                }
-                if (v0_10 != (i + 1u)) {
-                    i = i + 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-        updateBoundingAABB();
-        v3_0 = (w.write(static_cast<const void*>(&mBoundingAABB), 32u) & 0xFFFFFF00u) | 1u;
-    } else {
-        v3_0 = 0;
-    }
-    return static_cast<bool>(static_cast<unsigned char>(v3_0));
-}
-
-void nCollision::cCollisionNode::move() {
-    if (!isActive()) {
-        return;
-    }
-    const u32 GeometryNum = mGeometryArray.length();
-    mBoundingAABB.setEmpty();
-    for (u32 i = 0; i < GeometryNum; i++) {
-        nCollision::cGeometry* pNowGeometry = static_cast<nCollision::cGeometry*>(mGeometryArray[i]);
-        if (pNowGeometry == nullptr) {
-            continue;
-        }
-        pNowGeometry->move();
-        const MtAABB& NowGeometryAABB = pNowGeometry->getBoundingAABB();
-        mBoundingAABB.inflate(NowGeometryAABB);
-    }
-}
-
-void nCollision::cCollisionNode::copy(const nCollision::cObjectBase& src) {
-    copyEx(static_cast<const nCollision::cCollisionNode&>(src), false, true);
-}
-
-__attribute__((weak)) void nCollision::cCollisionNode::copyEx(const nCollision::cCollisionNode& src, bool FlgSkipEditDTI, bool FlgGeometryInsideDataCopy) {
-    DDON_STUB("nCollision::cCollisionNode::copyEx")
-    /* stub */
-}
-
-void nCollision::cCollisionNode::initialize() {
-    mFlgSetup = false;
-}
-
-void nCollision::cCollisionNode::setup() {
-}
-
-void nCollision::cCollisionNode::updateBoundingAABB() {
-    const u32 GeometryNum = mGeometryArray.length();
-    mBoundingAABB.setEmpty();
-    for (u32 i = 0; i < GeometryNum; i++) {
-        nCollision::cGeometry* pNowGeometry = static_cast<nCollision::cGeometry*>(mGeometryArray[i]);
-        if (pNowGeometry == nullptr) {
-            continue;
-        }
-        pNowGeometry->updateBoundingAABB();
-        const MtAABB& NowGeometryAABB = pNowGeometry->getBoundingAABB();
-        mBoundingAABB.inflate(NowGeometryAABB);
-    }
-}
-
-u32 nCollision::cCollisionNode::addGeometry(MtGeomConvex* pGeomConvex, bool FlgEnableDeepCopy) {
-    // Approximate from the ELF
-    unsigned int v2_3;
-    if (mpEditDTI == nullptr) {
-        v2_3 = 0xFFFFFFFF;
-    } else {
-        nCollision::cGeometry* pNewGeometry = static_cast<nCollision::cGeometry*>(mpEditDTI->newInstance());
-        if (pNewGeometry == nullptr) {
-            v2_3 = 0xFFFFFFFF;
-        } else {
-            pNewGeometry->registGeometry(pGeomConvex, FlgEnableDeepCopy);
-            u32 v0_0 = mGeometryArray.mLength;
-            unsigned int v1_3;
-            if (v0_0 == 0) {
-                v1_3 = 0;
-            } else {
-                MtObject* * p0_1 = mGeometryArray.mpArray;
-                for (unsigned int i0_3 = 0;;) {
-                    if ((*p0_1) != nullptr) {
-                        if ((i0_3 + 1u) < v0_0) {
-                            p0_1 += 1;
-                            i0_3 += 1u;
-                        } else {
-                            v1_3 = i0_3 + 1u;
-                            break;
-                        }
-                    } else {
-                        *p0_1 = static_cast<MtObject*>(pNewGeometry);
-                        v2_3 = i0_3;
-                        return v2_3;
-                    }
-                }
-            }
-            u32 t0 = mGeometryArray.mBufsiz;
-            if (v0_0 < t0) {
-                mGeometryArray.mLength = v0_0 + 1u;
-                mGeometryArray.mpArray[v0_0] = static_cast<MtObject*>(pNewGeometry);
-            } else {
-                void* t1 = ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memAlloc(static_cast<size_t>(t0 + 32u) * 8, 16u);
-                ::memset(t1, 0, static_cast<size_t>(t0 + 32u) * 8);
-                ::memcpy(t1, static_cast<const void*>(mGeometryArray.mpArray), static_cast<size_t>(mGeometryArray.mLength) * 8);
-                ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGeometryArray.mpArray));
-                mGeometryArray.mpArray = static_cast<MtObject* *>(t1);
-                mGeometryArray.mBufsiz = t0 + 32u;
-                u32 t2 = mGeometryArray.mLength;
-                mGeometryArray.mLength = t2 + 1u;
-                mGeometryArray.mpArray[t2] = static_cast<MtObject*>(pNewGeometry);
-            }
-            v2_3 = v1_3;
-        }
-    }
-    return v2_3;
-}
-
-u32 nCollision::cCollisionNode::setGeometry(MtGeomConvex* pGeomConvex, u32 RegistArrayIndex, bool FlgEnableDeepCopy) {
-    if (mpEditDTI != nullptr) {
-        if (RegistArrayIndex < mGeometryArray.mLength) {
-            if (mGeometryArray.mpArray[RegistArrayIndex] != nullptr) {
-                static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[RegistArrayIndex])->registGeometry(pGeomConvex, FlgEnableDeepCopy);
-            } else {
-                addGeometry(pGeomConvex, FlgEnableDeepCopy);
-            }
-        } else {
-            addGeometry(pGeomConvex, FlgEnableDeepCopy);
-        }
-        return RegistArrayIndex;
-    } else {
-        return 0xFFFFFFFF;
-    }
-}
-
-u32 nCollision::cCollisionNode::insertGeometry(MtGeomConvex* pGeomConvex, u32 RegistArrayIndex, bool FlgEnableDeepCopy) {
-    if (mpEditDTI != nullptr) {
-        if (RegistArrayIndex < mGeometryArray.mLength) {
-            nCollision::cGeometry* pTargetIndexGeometry = static_cast<nCollision::cGeometry*>(mpEditDTI->newInstance());
-            if (pTargetIndexGeometry != nullptr) {
-                pTargetIndexGeometry->registGeometry(pGeomConvex, FlgEnableDeepCopy);
-                mGeometryArray.insert(static_cast<MtObject*>(pTargetIndexGeometry), RegistArrayIndex);
-                return RegistArrayIndex;
-            } else {
-                return 0xFFFFFFFF;
-            }
-        } else {
-            return setGeometry(pGeomConvex, RegistArrayIndex, FlgEnableDeepCopy);
-        }
-    } else {
-        return 0xFFFFFFFF;
-    }
-}
-
-MtGeomConvex* nCollision::cCollisionNode::getGeometry(u32 TargetGeometryIndex) {
-    if (TargetGeometryIndex < mGeometryArray.mLength) {
-        nCollision::cGeometry* pTargetGeometry = static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[TargetGeometryIndex]);
-        if (pTargetGeometry != nullptr) {
-            return pTargetGeometry->mpGeometry;
-        } else {
-            return nullptr;
-        }
-    } else {
-        return nullptr;
-    }
-}
-
-MtGeomConvex* nCollision::cCollisionNode::getGeometryConst(u32 TargetGeometryIndex) const {
-    if (TargetGeometryIndex < mGeometryArray.mLength) {
-        const nCollision::cGeometry* pTargetGeometry = static_cast<const nCollision::cGeometry*>(mGeometryArray.mpArray[TargetGeometryIndex]);
-        if (pTargetGeometry != nullptr) {
-            return pTargetGeometry->mpGeometry;
-        } else {
-            return nullptr;
-        }
-    } else {
-        return nullptr;
-    }
-}
-
-bool nCollision::cCollisionNode::eraseGeometry(u32 TargetGeometryIndex, bool FlgResize) {
-    const u32 GeometryNum = mGeometryArray.length();
-    if (GeometryNum <= TargetGeometryIndex) {
-        return false;
-    }
-    if (!FlgResize) {
-        MtObject** ppArrayBuffer = mGeometryArray.getBuffer();
-        if (ppArrayBuffer[TargetGeometryIndex] == nullptr) {
-            return false;
-        }
-        delete ppArrayBuffer[TargetGeometryIndex];
-        ppArrayBuffer[TargetGeometryIndex] = nullptr;
-    } else {
-        mGeometryArray.erase(TargetGeometryIndex);
-    }
     return true;
 }
 
-void nCollision::cCollisionNode::eraseGeometryAll() {
-    if (mGeometryArray.mLength != 0) {
-        u32 v0_0 = mGeometryArray.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mGeometryArray.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mGeometryArray.mpArray[i0_3];
-                v1_0 = mGeometryArray.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mGeometryArray.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGeometryArray.mpArray));
-    }
-    mGeometryArray.mpArray = nullptr;
-    mGeometryArray.mBufsiz = 0;
-    mGeometryArray.mLength = 0;
+void nCollision::cObjectBase::move() {
 }
 
-const MtAABB& nCollision::cCollisionNode::getBoundingAABB() const {
-    return mBoundingAABB;
+void nCollision::cObjectBase::copy(const nCollision::cObjectBase& src) {
+    mFlgActive = src.mFlgActive;
 }
 
-MT_CTSTR nCollision::cCollisionNode::getEditDTIName() const {
-    if (mpEditDTI != nullptr) {
-        return mpEditDTI->mName;
-    } else {
-        return "NoRegist";
-    }
+bool nCollision::cObjectBase::isActive() const {
+    return mFlgActive;
 }
 
-nCollision::cGeometry* nCollision::cCollisionNode::getGeometryClass(u32 TargetIndex) {
-    if (TargetIndex < mGeometryArray.mLength) {
-        return static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[TargetIndex]);
-    } else {
-        return nullptr;
-    }
+void nCollision::cObjectBase::setActive(bool FlgSetActive) {
+    mFlgActive = FlgSetActive;
 }
 
-const nCollision::cGeometry* nCollision::cCollisionNode::getGeometryClassConst(u32 TargetIndex) const {
-    if (TargetIndex < mGeometryArray.mLength) {
-        return static_cast<const nCollision::cGeometry*>(mGeometryArray.mpArray[TargetIndex]);
-    } else {
-        return nullptr;
-    }
+bool nCollision::cObjectBase::isDisp() const {
+    return false;
 }
 
-void nCollision::cCollisionNode::callbackGeometryListMove(MtObject* pTool, u32 ElementIndex) {
+void nCollision::cObjectBase::setDisp(bool FlgDisp) {
 }
 
-void nCollision::cCollisionNode::callbackGeometryAdd(u32 ElementIndex) {
-}
-
-void nCollision::cCollisionNode::callbackGeometryDelete(u32 ElementIndex) {
-}
-
-bool nCollision::cCollisionNode::isSetupMove(bool FlgSetupUpdate) {
-    if (!mFlgSetup) {
-        if (!!FlgSetupUpdate) {
-            mFlgSetup = true;
-            return true;
-        }
-    }
-    return !mFlgSetup;
-}
-
-MtObject* nCollision::cCollisionNode::MyDTI::newInstance() const {
-    return new (16u) nCollision::cCollisionNode(&nCollision::cGeometry::DTI);
-}
-
-const MtDTI& nCollision::cCollisionNodeGroup::getDTI() const {
-    return nCollision::cCollisionNodeGroup::DTI;
-}
-
-void* nCollision::cCollisionNodeGroup::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::nCollision::cCollisionNodeGroup::DTI)->memAlloc(sz, align, ::nCollision::cCollisionNodeGroup::DTI.mID);
-}
-
-nCollision::cCollisionNodeGroup::cCollisionNodeGroup() {
-    mAreaAABB.minpos = MtVector3::Max;
-    mAreaAABB.maxpos = MtVector3::Min;
-    mGroupNodeArray.setAutoDelete(false);
-    mpDynamicBVHNode = nullptr;
-}
-
-nCollision::cCollisionNodeGroup::~cCollisionNodeGroup() {
-    if (mGroupNodeArray.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGroupNodeArray.mpArray));
-    }
-    mGroupNodeArray.mpArray = nullptr;
-    mGroupNodeArray.mLength = 0;
-    mGroupNodeArray.mBufsiz = 0;
-}
-
-void nCollision::cCollisionNodeGroup::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "mAreaAABB", &mAreaAABB, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mGroupNodeArray", static_cast<MtObject*>(&mGroupNodeArray), 0u, 0u);
-}
-
-void nCollision::cCollisionNodeGroup::clearGroup() {
-    mAreaAABB.minpos.x = ::MtVector3::Max.x;
-    mAreaAABB.minpos.y = ::MtVector3::Max.y;
-    mAreaAABB.minpos.z = ::MtVector3::Max.z;
-    mAreaAABB.minpos.pad_ = 0.0f;
-    mAreaAABB.maxpos.x = ::MtVector3::Min.x;
-    mAreaAABB.maxpos.y = ::MtVector3::Min.y;
-    mAreaAABB.maxpos.z = ::MtVector3::Min.z;
-    mAreaAABB.maxpos.pad_ = 0.0f;
-    mGroupNodeArray.mLength = 0;
-}
-
-bool nCollision::cCollisionNodeGroup::registNode(nCollision::cCollisionNode& node) {
-    // Approximate from the ELF
-    u32 t0 = mGroupNodeArray.mLength;
-    if (t0 != 0) {
-        if (node.mBoundingAABB.minpos.x > mAreaAABB.maxpos.x) {
-            return false;
-        } else {
-            f32 t2 = node.mBoundingAABB.maxpos.x;
-            if (mAreaAABB.minpos.x > t2) {
-                return false;
-            } else {
-                f32 t3 = node.mBoundingAABB.minpos.z;
-                if (t3 > mAreaAABB.maxpos.z) {
-                    return false;
-                } else {
-                    f32 t4 = node.mBoundingAABB.maxpos.z;
-                    if (mAreaAABB.minpos.z > t4) {
-                        return false;
-                    } else {
-                        f32 t5 = node.mBoundingAABB.minpos.y;
-                        if (t5 > mAreaAABB.maxpos.y) {
-                            return false;
-                        } else {
-                            f32 t6 = node.mBoundingAABB.maxpos.y;
-                            if (mAreaAABB.minpos.y > t6) {
-                                return false;
-                            } else {
-                                mAreaAABB.minpos.x = !(node.mBoundingAABB.minpos.x > mAreaAABB.minpos.x) ? node.mBoundingAABB.minpos.x : mAreaAABB.minpos.x;
-                                mAreaAABB.minpos.y = !(t5 > mAreaAABB.minpos.y) ? t5 : mAreaAABB.minpos.y;
-                                mAreaAABB.minpos.z = !(t3 > mAreaAABB.minpos.z) ? t3 : mAreaAABB.minpos.z;
-                                mAreaAABB.minpos.pad_ = 0.0f;
-                                mAreaAABB.maxpos.x = !(mAreaAABB.maxpos.x > t2) ? t2 : mAreaAABB.maxpos.x;
-                                mAreaAABB.maxpos.y = !(mAreaAABB.maxpos.y > t6) ? t6 : mAreaAABB.maxpos.y;
-                                mAreaAABB.maxpos.z = !(mAreaAABB.maxpos.z > t4) ? t4 : mAreaAABB.maxpos.z;
-                                mAreaAABB.maxpos.pad_ = 0.0f;
-                                u32 t7 = mGroupNodeArray.mBufsiz;
-                                if (t0 < t7) {
-                                    mGroupNodeArray.mLength = t0 + 1u;
-                                    mGroupNodeArray.mpArray[t0] = static_cast<MtObject*>(&node);
-                                    return true;
-                                } else {
-                                    void* t8 = ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memAlloc(static_cast<size_t>(t7 + 32u) * 8, 16u);
-                                    ::memset(t8, 0, static_cast<size_t>(t7 + 32u) * 8);
-                                    ::memcpy(t8, static_cast<const void*>(mGroupNodeArray.mpArray), static_cast<size_t>(mGroupNodeArray.mLength) * 8);
-                                    ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGroupNodeArray.mpArray));
-                                    mGroupNodeArray.mpArray = static_cast<MtObject* *>(t8);
-                                    mGroupNodeArray.mBufsiz = t7 + 32u;
-                                    u32 t9 = mGroupNodeArray.mLength;
-                                    mGroupNodeArray.mLength = t9 + 1u;
-                                    mGroupNodeArray.mpArray[t9] = static_cast<MtObject*>(&node);
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    } else {
-        mAreaAABB.minpos.x = node.mBoundingAABB.minpos.x;
-        mAreaAABB.minpos.y = node.mBoundingAABB.minpos.y;
-        mAreaAABB.minpos.z = node.mBoundingAABB.minpos.z;
-        mAreaAABB.minpos.pad_ = 0.0f;
-        mAreaAABB.maxpos.x = node.mBoundingAABB.maxpos.x;
-        mAreaAABB.maxpos.y = node.mBoundingAABB.maxpos.y;
-        mAreaAABB.maxpos.z = node.mBoundingAABB.maxpos.z;
-        mAreaAABB.maxpos.pad_ = 0.0f;
-        u32 t1 = mGroupNodeArray.mBufsiz;
-        if (t1 != 0) {
-            mGroupNodeArray.mLength = 1;
-            *mGroupNodeArray.mpArray = static_cast<MtObject*>(&node);
-            return true;
-        } else {
-            void* t8 = ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-            ::memset(t8, 0, static_cast<size_t>(t1 + 32u) * 8);
-            ::memcpy(t8, static_cast<const void*>(mGroupNodeArray.mpArray), static_cast<size_t>(mGroupNodeArray.mLength) * 8);
-            ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGroupNodeArray.mpArray));
-            mGroupNodeArray.mpArray = static_cast<MtObject* *>(t8);
-            mGroupNodeArray.mBufsiz = t1 + 32u;
-            u32 t9 = mGroupNodeArray.mLength;
-            mGroupNodeArray.mLength = t9 + 1u;
-            mGroupNodeArray.mpArray[t9] = static_cast<MtObject*>(&node);
-            return true;
-        }
-    }
-}
-
-const MtAABB& nCollision::cCollisionNodeGroup::getBoundingAABB() const {
-    return mAreaAABB;
-}
-
-nCollision::cCollisionNode& nCollision::cCollisionNodeGroup::getNode(u32 NodeIndex) const {
-    return *static_cast<nCollision::cCollisionNode*>(mGroupNodeArray[NodeIndex]);
-}
-
-u32 nCollision::cCollisionNodeGroup::getNodeNum() const {
-    return mGroupNodeArray.mLength;
-}
-
-void nCollision::cCollisionNodeGroup::registDynamicBVHNode(cDynamicBVHCollision::Node* pDynamicBVHNode) {
-    mpDynamicBVHNode = pDynamicBVHNode;
-}
-
-MtObject* nCollision::cCollisionNodeGroup::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::cCollisionNodeGroup;
-}
-
-const MtDTI& nCollision::cCollisionNodeObject::getDTI() const {
-    return nCollision::cCollisionNodeObject::DTI;
-}
-
-nCollision::cCollisionNodeObject::cCollisionNodeObject() : nCollision::cCollisionNode(&nCollision::cGeometryExpansion::DTI) {
-    mpCallbackFuncSetup = nullptr;
-    mpOwner = nullptr;
-    mGroup = 0xffffffffu;
-    mAttribute = 0xffffffffu;
-    mMoveVector = MtVector3::Zero;
-    mUserDataU32 = 0;
-    mpUserDataPtr = nullptr;
-    mFlgAutoDeleteUserDataPtr = false;
-}
-
-void nCollision::cCollisionNodeObject::createProperty(MtPropertyList& s) {
-    this->::nCollision::cCollisionNode::createProperty(s);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Owner", &mpOwner, 16u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_BOOL, "setup", reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNodeObject::isRegistCallbackSetup), reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNodeObject::setDummyBool), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    addPropertyCallbackGroup(s);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Group", &mGroup, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Group(Bit)", &mGroup, 2u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Attribute", &mAttribute, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Attribute(Bit)", &mAttribute, 2u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "MtObject* ", reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNodeObject::getUserDataPtr), reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNodeObject::setDummyU32), 146u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), "mpUserDataPtr", &mpUserDataPtr, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "u32 ", &mUserDataU32, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "AutoDelete", &mFlgAutoDeleteUserDataPtr, 0u, 0u);
-}
-
-bool nCollision::cCollisionNodeObject::load(MtDataReader& r, MtStream& in) {
-    if (!nCollision::cCollisionNode::load(r, in)) {
-        return false;
-    }
-    if (mFlgAutoDeleteUserDataPtr) {
-        if (mpUserDataPtr != nullptr) {
-            delete mpUserDataPtr;
-            mpUserDataPtr = nullptr;
-        }
-    }
-    mpUserDataPtr = nullptr;
-    mAttribute = r.readU32();
-    mUserDataU32 = r.readU32();
-    mFlgAutoDeleteUserDataPtr = (r.readU8() != 0);
-    const u8 FlagSaveUsrPtr = r.readU8();
-    if (FlagSaveUsrPtr != 0) {
-        const MtDTI* pUserPtrDti = MtCollisionUtil::loadDTI(r);
-        if (pUserPtrDti == nullptr) {
-            return false;
-        }
-        mpUserDataPtr = pUserPtrDti->newInstance();
-        r.flush();
-        MtSerializer sz(0x10000);
-        return sz.deserializeBinary(in, VERSION, mpUserDataPtr, MtSerializer::MODE_STATE) != nullptr;
-    }
-    return true;
-}
-
-bool nCollision::cCollisionNodeObject::save(MtDataWriter& w, MtStream& out) {
-    cCollisionNode::save(w, out);
-    w.writeU32(mAttribute);
-    w.writeU32(mUserDataU32);
-    w.writeU8(static_cast<u8>(mFlgAutoDeleteUserDataPtr));
-    if (mpUserDataPtr != nullptr) {
-        MtCollisionUtil::saveDTI(w, &mpUserDataPtr->getDTI());
-        w.flush();
-        MtSerializer sz(0x10000);
-        return sz.serializeBinary(out, VERSION, mpUserDataPtr, MtSerializer::MODE_STATE, nullptr);
-    } else {
-        MtCollisionUtil::saveDTI(w, nullptr);
-        return true;
-    }
-}
-
-void nCollision::cCollisionNodeObject::move() {
-    this->::nCollision::cCollisionNode::move();
-}
-
-__attribute__((weak)) void nCollision::cCollisionNodeObject::copy(const nCollision::cObjectBase& src) {
-    DDON_STUB("nCollision::cCollisionNodeObject::copy")
-    /* stub */
-}
-
-u32 nCollision::cCollisionNodeObject::addGeometry(MtGeomConvex* pGeomConvex, bool FlgEnableDeepCopy) {
-    return this->::nCollision::cCollisionNode::addGeometry(pGeomConvex, FlgEnableDeepCopy);
-}
-
-u32 nCollision::cCollisionNodeObject::setGeometry(MtGeomConvex* pGeomConvex, u32 RegistArrayIndex, bool FlgEnableDeepCopy) {
-    if (mpEditDTI != nullptr) {
-        if (RegistArrayIndex < mGeometryArray.mLength) {
-            if (mGeometryArray.mpArray[RegistArrayIndex] != nullptr) {
-                static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[RegistArrayIndex])->registGeometry(pGeomConvex, FlgEnableDeepCopy);
-            } else {
-                addGeometry(pGeomConvex, FlgEnableDeepCopy);
-            }
-        } else {
-            addGeometry(pGeomConvex, FlgEnableDeepCopy);
-        }
-        return RegistArrayIndex;
-    } else {
-        return 0xFFFFFFFF;
-    }
-}
-
-void nCollision::cCollisionNodeObject::initialize() {
-    mFlgSetup = false;
-}
-
-void nCollision::cCollisionNodeObject::setup() {
-    if (!mFlgSetup) {
-        mFlgSetup = true;
-        if (mpOwner != nullptr && *reinterpret_cast<void**>(&mpCallbackFuncSetup) != nullptr) {
-            (mpOwner->*mpCallbackFuncSetup)();
-        }
-    }
-}
-
-void nCollision::cCollisionNodeObject::addPropertyCallbackGroup(MtPropertyList& s) {
-}
-
-__attribute__((weak)) nCollision::cCollisionNodeObject::HitCheckResult nCollision::cCollisionNodeObject::hitCheck(nCollision::cCollisionNodeObject& PassiveNode, nCollision::COLLISION_TYPE CollisionType, MtObject* pCallbackOwnerObj, nCollision::OBJ_HIT_FUNC pCallbackFunc, nCollision::OBJ_HIT_FUNC_FILTERING_NODE pCallbackFuncFilteringNode, nCollision::OBJ_HIT_FUNC_FILTERING_GEOMETRY pCallbackFuncFilteringGeometry, void* pUserSendParam) {
-    DDON_STUB("nCollision::cCollisionNodeObject::hitCheck")
-    __builtin_unreachable();
-}
-
-u32 nCollision::cCollisionNodeObject::addGeometry(MtGeomConvex* pGeomConvex, u32 GeometryAttribute, u32 GeometryUserID, MtObject* pGeometryUserPtr, bool FlgGeometryLocalAlloc, bool FlgAutoDeleteUserPtr) {
-    u32 AddGeometryIndex = nCollision::cCollisionNode::addGeometry(pGeomConvex, FlgGeometryLocalAlloc);
-    if (AddGeometryIndex == 0xffffffffu) {
-        return 0xffffffffu;
-    }
-    nCollision::cGeometryExpansion* pGeomtryExpansion = getEditGeometryClass(AddGeometryIndex);
-    pGeomtryExpansion->setAttribute(GeometryAttribute);
-    pGeomtryExpansion->setUserID(GeometryUserID);
-    pGeomtryExpansion->setUserPtr(pGeometryUserPtr);
-    pGeomtryExpansion->setAutoDeleteUserPtr(FlgAutoDeleteUserPtr);
-    return AddGeometryIndex;
-}
-
-u32 nCollision::cCollisionNodeObject::setGeometry(MtGeomConvex* pGeomConvex, u32 RegistGeometryArrayIndex, u32 GeometryAttribute, u32 GeometryUserID, MtObject* pGeometryUserPtr, bool FlgGeometryLocalAlloc, bool FlgAutoDeleteUserPtr) {
-    u32 AddGeometryIndex = nCollision::cCollisionNode::setGeometry(pGeomConvex, RegistGeometryArrayIndex, FlgGeometryLocalAlloc);
-    if (AddGeometryIndex == 0xffffffffu) {
-        return 0xffffffffu;
-    }
-    nCollision::cGeometryExpansion* pGeomtryExpansion = getEditGeometryClass(AddGeometryIndex);
-    pGeomtryExpansion->setAttribute(GeometryAttribute);
-    pGeomtryExpansion->setUserID(GeometryUserID);
-    pGeomtryExpansion->setUserPtr(pGeometryUserPtr);
-    pGeomtryExpansion->setAutoDeleteUserPtr(FlgAutoDeleteUserPtr);
-    return AddGeometryIndex;
-}
-
-MtObject* nCollision::cCollisionNodeObject::getGeometryUserPtr(u32 TargetGeometryIndex) const {
-    if (TargetGeometryIndex < mGeometryArray.mLength) {
-        const nCollision::cGeometryExpansion* pGeomtryExpansion = static_cast<const nCollision::cGeometryExpansion*>(mGeometryArray.mpArray[TargetGeometryIndex]);
-        if (pGeomtryExpansion != nullptr) {
-            return pGeomtryExpansion->mpUserPtr;
-        } else {
-            return nullptr;
-        }
-    } else {
-        return nullptr;
-    }
-}
-
-static auto ddon_emit_0x01b85730 __attribute__((used)) = &nCollision::cCollisionNodeObject::isRegistCallbackSetup;
-
-static auto ddon_emit_0x01b85750 __attribute__((used)) = &nCollision::cCollisionNodeObject::getUserDataPtr;
-
-void nCollision::cCollisionNodeObject::setUserDataPtr(MtObject* ptr) {
-    if (mFlgAutoDeleteUserDataPtr) {
-        if (mpUserDataPtr != nullptr) {
-            delete mpUserDataPtr;
-            mpUserDataPtr = nullptr;
-        }
-    } else {
-        mpUserDataPtr = nullptr;
-    }
-    mpUserDataPtr = ptr;
-}
-
-MtObject* nCollision::cCollisionNodeObject::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::cCollisionNodeObject;
-}
-
-nCollision::cGeometryExpansion::~cGeometryExpansion() {
-    if (mFlgAutoDeleteUserPtr) {
-        if (mpUserPtr != nullptr) {
-            delete mpUserPtr;
-            mpUserPtr = nullptr;
-        }
-    } else {
-        mpUserPtr = nullptr;
-    }
-}
-
-nCollision::cGeometryJoint::~cGeometryJoint() {
-    if (mpAttachGeometry != nullptr) {
-        delete mpAttachGeometry;
-        mpAttachGeometry = nullptr;
-    }
-    if (mpFreeObject != nullptr) {
-        delete mpFreeObject;
-        mpFreeObject = nullptr;
-    }
-}
-
-const MtDTI& nCollision::cGeometry::getDTI() const {
-    return nCollision::cGeometry::DTI;
+MtObject* nCollision::cGeometry::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cGeometry;
 }
 
 nCollision::cGeometry::cGeometry() {
@@ -803,12 +151,45 @@ nCollision::cGeometry::~cGeometry() {
     mFlgAllocateGeometry = false;
 }
 
+void nCollision::cGeometry::unregistGeometry() {
+    if (mFlgAllocateGeometry) {
+        if (mpGeometry != nullptr) {
+            delete mpGeometry;
+            mpGeometry = nullptr;
+        }
+    } else {
+        mpGeometry = nullptr;
+    }
+    mFlgAllocateGeometry = false;
+}
+
 void nCollision::cGeometry::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Type", reinterpret_cast<MT_MFUNC>(&::nCollision::cGeometry::getGeometryType), reinterpret_cast<MT_MFUNC>(&::nCollision::cGeometry::registGeometryByType), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << ::MtProperty(static_cast<MtObject*>(this), "Active", &mFlgActive, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "LocalAllocate", &mFlgAllocateGeometry, 1u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "GeometryAABB", &mGeometryBoundingAABB, 8192u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_CLASSREF, "Geometry", reinterpret_cast<MT_MFUNC>(&::nCollision::cGeometry::getRegistGeometry), reinterpret_cast<MT_MFUNC>(&::nCollision::cGeometry::registGeometryForUI), 132u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+u32 nCollision::cGeometry::getGeometryType() const {
+    if (mpGeometry != nullptr) {
+        return mpGeometry->mType;
+    } else {
+        return 0;
+    }
+}
+
+MtGeomConvex* nCollision::cGeometry::getRegistGeometry() {
+    return mpGeometry;
+}
+
+void nCollision::cGeometry::registGeometryForUI(MtGeomConvex* pRegistGeomConvex) {
+    if (mFlgAllocateGeometry) {
+        if (pRegistGeomConvex != nullptr) {
+            mpGeometry = pRegistGeomConvex;
+            mFlgAllocateGeometry = true;
+        }
+    }
 }
 
 bool nCollision::cGeometry::load(MtDataReader& r, MtStream& in) {
@@ -879,25 +260,6 @@ void nCollision::cGeometry::copy(const nCollision::cObjectBase& src) {
     }
 }
 
-void nCollision::cGeometry::updateBoundingAABB() {
-    if (mpGeometry == nullptr) {
-        return;
-    }
-    mpGeometry->getBoundingAABB(mGeometryBoundingAABB);
-    mGeometryBoundingAABB -= MtVector3::One;
-    mGeometryBoundingAABB += MtVector3::One;
-    mGeometryBoundingAABB.minpos = MtCollisionUtil::getVec3Select(mGeometryBoundingAABB.minpos, MtVector3::Zero, MtCollisionUtil::MtVectorU4::SELECT_PATTERN_LLLR);
-    mGeometryBoundingAABB.maxpos = MtCollisionUtil::getVec3Select(mGeometryBoundingAABB.maxpos, MtVector3::Zero, MtCollisionUtil::MtVectorU4::SELECT_PATTERN_LLLR);
-}
-
-void nCollision::cGeometry::evGeometryTypeChange() {
-}
-
-__attribute__((weak)) void nCollision::cGeometry::registGeometryByType(u32 GeometryType) {
-    DDON_STUB("nCollision::cGeometry::registGeometryByType")
-    /* stub */
-}
-
 void nCollision::cGeometry::registGeometry(MtGeomConvex* pRegistGeomConvex, bool FlgAllocateLocal) {
     if (pRegistGeomConvex == nullptr) {
         unregistGeometry();
@@ -920,53 +282,46 @@ void nCollision::cGeometry::registGeometry(MtGeomConvex* pRegistGeomConvex, bool
     mFlgAllocateGeometry = true;
 }
 
-void nCollision::cGeometry::unregistGeometry() {
-    if (mFlgAllocateGeometry) {
-        if (mpGeometry != nullptr) {
-            delete mpGeometry;
-            mpGeometry = nullptr;
-        }
-    } else {
-        mpGeometry = nullptr;
-    }
-    mFlgAllocateGeometry = false;
-}
-
-u32 nCollision::cGeometry::getGeometryType() const {
-    if (mpGeometry != nullptr) {
-        return mpGeometry->mType;
-    } else {
-        return 0;
-    }
-}
-
-MtGeomConvex* nCollision::cGeometry::getRegistGeometry() {
-    return mpGeometry;
-}
-
 MtGeomConvex* nCollision::cGeometry::getRegistGeometryConst() const {
     return mpGeometry;
 }
 
-void nCollision::cGeometry::registGeometryForUI(MtGeomConvex* pRegistGeomConvex) {
-    if (mFlgAllocateGeometry) {
-        if (pRegistGeomConvex != nullptr) {
-            mpGeometry = pRegistGeomConvex;
-            mFlgAllocateGeometry = true;
-        }
+__attribute__((weak)) void nCollision::cGeometry::registGeometryByType(u32 GeometryType) {
+    DDON_STUB("nCollision::cGeometry::registGeometryByType")
+    /* stub */
+}
+
+void nCollision::cGeometry::updateBoundingAABB() {
+    if (mpGeometry == nullptr) {
+        return;
     }
+    mpGeometry->getBoundingAABB(mGeometryBoundingAABB);
+    mGeometryBoundingAABB -= MtVector3::One;
+    mGeometryBoundingAABB += MtVector3::One;
+    mGeometryBoundingAABB.minpos = MtCollisionUtil::getVec3Select(mGeometryBoundingAABB.minpos, MtVector3::Zero, MtCollisionUtil::MtVectorU4::SELECT_PATTERN_LLLR);
+    mGeometryBoundingAABB.maxpos = MtCollisionUtil::getVec3Select(mGeometryBoundingAABB.maxpos, MtVector3::Zero, MtCollisionUtil::MtVectorU4::SELECT_PATTERN_LLLR);
+}
+
+void nCollision::cGeometry::evGeometryTypeChange() {
 }
 
 void nCollision::cGeometry::registGeometryByTypeInterface(u32 GeometryType) {
     registGeometryByType(GeometryType);
 }
 
-MtObject* nCollision::cGeometry::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::cGeometry;
+MtObject* nCollision::cGeometryExpansion::MyDTI::newInstance() const {
+    return new (16) nCollision::cGeometryExpansion;
 }
 
-const MtDTI& nCollision::cGeometryExpansion::getDTI() const {
-    return nCollision::cGeometryExpansion::DTI;
+nCollision::cGeometryExpansion::~cGeometryExpansion() {
+    if (mFlgAutoDeleteUserPtr) {
+        if (mpUserPtr != nullptr) {
+            delete mpUserPtr;
+            mpUserPtr = nullptr;
+        }
+    } else {
+        mpUserPtr = nullptr;
+    }
 }
 
 void nCollision::cGeometryExpansion::createProperty(MtPropertyList& s) {
@@ -979,6 +334,13 @@ void nCollision::cGeometryExpansion::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "AutoDelete", &mFlgAutoDeleteUserPtr, 0u, 0u);
 }
 
+uintptr nCollision::cGeometryExpansion::getUserPtrAddr() {
+    return mpUserPtr != nullptr ? reinterpret_cast<uintptr>(mpUserPtr) : 0;
+}
+
+void nCollision::cObjectBase::setDummyU32(u32 num) {
+}
+
 bool nCollision::cGeometryExpansion::load(MtDataReader& r, MtStream& in) {
     unregistUserPtr();
     mpUserPtr = nullptr;
@@ -987,6 +349,24 @@ bool nCollision::cGeometryExpansion::load(MtDataReader& r, MtStream& in) {
     mUserID = r.readU32();
     mFlgAutoDeleteUserPtr = r.readU8() != 0;
     return loadUserPtr(r, in);
+}
+
+bool nCollision::cGeometryExpansion::loadUserPtr(MtDataReader& r, MtStream& in) {
+    const u32 UserPtrDtiID = r.readU32();
+    if (UserPtrDtiID != 0) {
+        const MtDTI* pUserPtrDti = ::MtDTI::from(UserPtrDtiID);
+        if (pUserPtrDti != nullptr) {
+            if ((mpUserPtr = pUserPtrDti->newInstance()) != nullptr) {
+                r.flush();
+                MtSerializer sz(65536);
+                MtObject* t0 = sz.deserializeBinary(in, static_cast<u16>(1), mpUserPtr, ::MtSerializer::MODE_STATE);
+                return t0 != nullptr;
+            }
+        }
+        return false;
+    } else {
+        return true;
+    }
 }
 
 bool nCollision::cGeometryExpansion::save(MtDataWriter& w, MtStream& out) {
@@ -1075,34 +455,19 @@ void nCollision::cGeometryExpansion::setUserPtr(MtObject* pNewUserPtr) {
     mpUserPtr = pNewUserPtr;
 }
 
-bool nCollision::cGeometryExpansion::loadUserPtr(MtDataReader& r, MtStream& in) {
-    const u32 UserPtrDtiID = r.readU32();
-    if (UserPtrDtiID != 0) {
-        const MtDTI* pUserPtrDti = ::MtDTI::from(UserPtrDtiID);
-        if (pUserPtrDti != nullptr) {
-            if ((mpUserPtr = pUserPtrDti->newInstance()) != nullptr) {
-                r.flush();
-                MtSerializer sz(65536);
-                MtObject* t0 = sz.deserializeBinary(in, static_cast<u16>(1), mpUserPtr, ::MtSerializer::MODE_STATE);
-                return t0 != nullptr;
-            }
-        }
-        return false;
-    } else {
-        return true;
+MtObject* nCollision::cGeometryJoint::MyDTI::newInstance() const {
+    return new (16) nCollision::cGeometryJoint;
+}
+
+nCollision::cGeometryJoint::~cGeometryJoint() {
+    if (mpAttachGeometry != nullptr) {
+        delete mpAttachGeometry;
+        mpAttachGeometry = nullptr;
     }
-}
-
-uintptr nCollision::cGeometryExpansion::getUserPtrAddr() {
-    return mpUserPtr != nullptr ? reinterpret_cast<uintptr>(mpUserPtr) : 0;
-}
-
-MtObject* nCollision::cGeometryExpansion::MyDTI::newInstance() const {
-    return new (16) nCollision::cGeometryExpansion;
-}
-
-const MtDTI& nCollision::cGeometryJoint::getDTI() const {
-    return nCollision::cGeometryJoint::DTI;
+    if (mpFreeObject != nullptr) {
+        delete mpFreeObject;
+        mpFreeObject = nullptr;
+    }
 }
 
 void nCollision::cGeometryJoint::createProperty(MtPropertyList& s) {
@@ -1168,106 +533,6 @@ void nCollision::cGeometryJoint::createProperty(MtPropertyList& s) {
             s << *pProp;
         }
     }
-}
-
-void nCollision::cGeometryJoint::move() {
-    // Approximate from the ELF
-    if (!(!mFlgActive || (mpGeometry == nullptr))) {
-        updateAttachGeometry();
-        updateBoundingAABB();
-    }
-}
-
-bool nCollision::cGeometryJoint::isActive() const {
-    return mFlgActive;
-}
-
-void nCollision::cGeometryJoint::setActive(bool FlgSetActive) {
-    if (!isActive()) {
-        if (!!FlgSetActive) {
-            updateAttachGeometry();
-        }
-    }
-    mFlgActive = FlgSetActive;
-}
-
-__attribute__((weak)) void nCollision::cGeometryJoint::updateBoundingAABB() {
-    DDON_STUB("nCollision::cGeometryJoint::updateBoundingAABB")
-    /* stub */
-}
-
-void nCollision::cGeometryJoint::evGeometryTypeChange() {
-    if (mpAttachGeometry != nullptr) {
-        delete mpAttachGeometry;
-        mpAttachGeometry = nullptr;
-    }
-    MtGeomConvex* pParentGeometry = mpGeometry;
-    if (pParentGeometry != nullptr) {
-        mpAttachGeometry = static_cast<MtGeomConvex*>(pParentGeometry->getDTI().newInstance());
-        mpAttachGeometry->copy(*pParentGeometry);
-    }
-}
-
-__attribute__((weak)) void nCollision::cGeometryJoint::copy(const nCollision::cObjectBase& src) {
-    DDON_STUB("nCollision::cGeometryJoint::copy")
-    /* stub */
-}
-
-void nCollision::cGeometryJoint::registGeometryByType(u32 GeometryType) {
-    // Approximate from the ELF
-    if (mFlgAllocateGeometry) {
-        if (mpGeometry->mType == GeometryType) {
-            mFlgAllocateGeometry = true;
-        } else {
-            if (mpGeometry != nullptr) {
-                delete mpGeometry;
-                mpGeometry = nullptr;
-            }
-            mFlgAllocateGeometry = false;
-            mpGeometry = static_cast<MtGeomConvex*>(::MtCollisionUtil::allocateGeometryFromGeometryType(GeometryType));
-            mFlgAllocateGeometry = true;
-            evGeometryTypeChange();
-        }
-    } else {
-        mpGeometry = nullptr;
-        mFlgAllocateGeometry = false;
-        mpGeometry = static_cast<MtGeomConvex*>(::MtCollisionUtil::allocateGeometryFromGeometryType(GeometryType));
-        mFlgAllocateGeometry = true;
-        evGeometryTypeChange();
-    }
-}
-
-void nCollision::cGeometryJoint::copyEx(const nCollision::cGeometryJoint& src, bool FlgCopyFreeFlag, bool FlgCopyFreeSpace) {
-    copy(src);
-    if (FlgCopyFreeFlag) {
-        memcpy(mFreeParam, src.mFreeParam, sizeof(mFreeParam));
-    }
-    if (FlgCopyFreeSpace) {
-        if (mpFreeObject != nullptr) {
-            if (src.mpFreeObject != nullptr) {
-                if (mpFreeObject->getDTI().getID() == src.mpFreeObject->getDTI().getID()) {
-                    ::nCollision::copyObject(src.mpFreeObject, mpFreeObject, false, 3);
-                } else {
-                    if (mpFreeObject != nullptr) {
-                        delete mpFreeObject;
-                        mpFreeObject = nullptr;
-                    }
-                    mpFreeObject = ::nCollision::createCloneObject(src.mpFreeObject, false, 3);
-                }
-            } else {
-                delete mpFreeObject;
-                mpFreeObject = nullptr;
-            }
-        } else if (src.mpFreeObject != nullptr) {
-            mpFreeObject = ::nCollision::createCloneObject(src.mpFreeObject, false, 3);
-        }
-    }
-    mpAttachModel = src.mpAttachModel;
-}
-
-__attribute__((weak)) void nCollision::cGeometryJoint::updateAttachGeometry() {
-    DDON_STUB("nCollision::cGeometryJoint::updateAttachGeometry")
-    /* stub */
 }
 
 u8 nCollision::cGeometryJoint::getAttachMode() const {
@@ -1429,14 +694,67 @@ void nCollision::cGeometryJoint::setAttachGeometryByCapsule(const MtCapsule& cap
     ConvexOrg.r = mFlgEnableScale ? capsule.r / AttachScale : capsule.r;
 }
 
-__attribute__((weak)) MtOBB nCollision::cGeometryJoint::getAttachGeometryByOBB() {
-    DDON_STUB("nCollision::cGeometryJoint::getAttachGeometryByOBB")
-    __builtin_unreachable();
+MtOBB nCollision::cGeometryJoint::getAttachGeometryByOBB() {
+    MtOBB ret;
+    if (mpGeometry == nullptr) {
+        ret = MtOBB(MtVector3(0.1f), MtMatrix::Identity);
+        return ret;
+    }
+    if (mpGeometry->mType != MtGeometry::TYPE_OBB) {
+        ret = MtOBB(MtVector3::One, MtMatrix::Identity);
+        return ret;
+    }
+    const MtOBB& ConvexOrg = static_cast<MtGeomOBB*>(mpGeometry)->mOBB;
+    if (mpAttachModel == nullptr) {
+        return ConvexOrg;
+    }
+    ret = ConvexOrg;
+    const MtMatrix AttachMatrix = getAttachMatrixByAttachJointNo(JOINT_0);
+    const MtVector3 AttachScale = mpAttachModel && mFlgEnableScale ? mpAttachModel->mScale : MtVector3::One;
+    switch (mAttachMode) {
+        case ATTACH_TYPE_NULL:
+        case ATTACH_TYPE_JOINT_LOCAL:
+            ret.coord = ConvexOrg.coord * AttachMatrix;
+            break;
+        case ATTACH_TYPE_JOINT_POS:
+            ret.coord = ConvexOrg.coord;
+            ret.coord.m[3] = ConvexOrg.coord.m[3] + AttachMatrix.m[3];
+            ret.coord.m[3].w = 1.0f;
+            break;
+        case ATTACH_TYPE_JOINT_FIX:
+            ret.coord.m[3] = AttachMatrix.m[3];
+            break;
+    }
+    ret.extent = mFlgEnableScale ? AttachScale * ConvexOrg.extent : ConvexOrg.extent;
+    return ret;
 }
 
-__attribute__((weak)) void nCollision::cGeometryJoint::setAttachGeometryByOBB(const MtOBB& obb) {
-    DDON_STUB("nCollision::cGeometryJoint::setAttachGeometryByOBB")
-    /* stub */
+void nCollision::cGeometryJoint::setAttachGeometryByOBB(const MtOBB& obb) {
+    if (mpGeometry->mType != MtGeometry::TYPE_OBB) {
+        return;
+    }
+    MtOBB& ConvexOrg = static_cast<MtGeomOBB*>(mpGeometry)->mOBB;
+    if (mpAttachModel == nullptr) {
+        ConvexOrg = obb;
+    } else {
+    const MtMatrix AttachMatrix = getAttachMatrix(mJointNo[0]);
+    const MtVector3 AttachScale = mpAttachModel != nullptr && mFlgEnableScale ? MtVector3(mpAttachModel->getScale()) : MtVector3(MtVector3::One);
+    switch (mAttachMode) {
+    case ATTACH_TYPE_NULL:
+    case ATTACH_TYPE_JOINT_LOCAL:
+        ConvexOrg.coord = obb.coord * AttachMatrix.inverse();
+        break;
+    case ATTACH_TYPE_JOINT_POS:
+        ConvexOrg.coord = obb.coord;
+        ConvexOrg.coord.m[3] = obb.coord.m[3] - AttachMatrix.m[3];
+        ConvexOrg.coord.m[3].w = 1.0f;
+        break;
+    case ATTACH_TYPE_JOINT_FIX:
+        ConvexOrg.coord.m[3] = MtMatrix::Identity.m[3];
+        break;
+    }
+    ConvexOrg.extent = mFlgEnableScale ? obb.extent * AttachScale : obb.extent;
+    }
 }
 
 MtCylinder nCollision::cGeometryJoint::getAttachGeometryByCylinder() {
@@ -1503,75 +821,6 @@ void nCollision::cGeometryJoint::setAttachGeometryByCylinder(const MtCylinder& c
             break;
     }
     ConvexOrg.r = mFlgEnableScale ? cylinder.r / AttachScale : cylinder.r;
-}
-
-MtCapsule nCollision::cGeometryJoint::getAttachGeometryByLineSweptSphere() {
-    MtCapsule ret;
-    if (mpGeometry == nullptr) {
-        ret = MtCapsule(MtVector3::Zero, MtVector3::One, 0.1f);
-        return ret;
-    }
-    if (mpGeometry->mType != MtGeometry::TYPE_LINESWEPTSPHERE) {
-        ret = MtCapsule(MtVector3::Zero, MtVector3::One, 1.0f);
-        return ret;
-    }
-    const MtCapsule& ConvexOrg = static_cast<MtGeomLineSweptSphere*>(mpGeometry)->mCapsule;
-    if (mpAttachModel == nullptr) {
-        return ConvexOrg;
-    }
-    ret = ConvexOrg;
-    const MtMatrix AttachMatrix0 = getAttachMatrixByAttachJointNo(JOINT_0);
-    const f32 AttachScale = getAttachScaleMaxElement();
-    switch (mAttachMode) {
-        case ATTACH_TYPE_NULL:
-        case ATTACH_TYPE_JOINT_LOCAL:
-            ret.p0 = mBeforeAttachPos0;
-            ret.p1 = ConvexOrg.p1.transform(AttachMatrix0);
-            break;
-        case ATTACH_TYPE_JOINT_POS:
-            ret.p0 = mBeforeAttachPos0;
-            ret.p1 = ConvexOrg.p1 + MtVector3(AttachMatrix0.m[3]);
-            break;
-        case ATTACH_TYPE_JOINT_FIX:
-            ret.p0 = mBeforeAttachPos0;
-            ret.p1 = AttachMatrix0.m[3];
-            break;
-    }
-    ret.r = mFlgEnableScale ? AttachScale * ConvexOrg.r : ConvexOrg.r;
-    return ret;
-}
-
-void nCollision::cGeometryJoint::setAttachGeometryByLineSweptSphere(const MtCapsule& capsule) {
-    if (mpGeometry->mType != MtGeometry::TYPE_LINESWEPTSPHERE) {
-        return;
-    }
-    MtCapsule& ConvexOrg = static_cast<MtGeomLineSweptSphere*>(mpGeometry)->mCapsule;
-    if (mpAttachModel == nullptr) {
-        ConvexOrg = capsule;
-        return;
-    }
-    const MtMatrix AttachMatrix0 = getAttachMatrixByAttachJointNo(JOINT_0);
-    const MtMatrix AttachMatrix1 = getAttachMatrixByAttachJointNo(JOINT_1);
-    const f32 AttachScale = getAttachScaleMaxElement();
-    switch (mAttachMode) {
-        case ATTACH_TYPE_NULL:
-        case ATTACH_TYPE_JOINT_LOCAL:
-            mBeforeAttachPos0 =
-                ConvexOrg.p0 =
-                ConvexOrg.p1 = capsule.p1.transform(AttachMatrix0.inverse());
-            break;
-        case ATTACH_TYPE_JOINT_POS:
-            mBeforeAttachPos0 =
-                ConvexOrg.p0 =
-                ConvexOrg.p1 = capsule.p1 - MtVector3(AttachMatrix0.m[3]);
-            break;
-        case ATTACH_TYPE_JOINT_FIX:
-            mBeforeAttachPos0 =
-                ConvexOrg.p0 =
-                ConvexOrg.p1 = MtVector3::Zero;
-            break;
-    }
-    ConvexOrg.r = mFlgEnableScale ? capsule.r / AttachScale : capsule.r;
 }
 
 MtSphere nCollision::cGeometryJoint::getAttachGeometryByLineSweptSpherePos1Sphere() {
@@ -1641,6 +890,267 @@ void nCollision::cGeometryJoint::setWorldCenter(const MtVector3& pos) {
     }
 }
 
+void nCollision::cGeometryJoint::move() {
+    if (!mFlgActive | (mpGeometry == nullptr)) {
+        return;
+    }
+    updateAttachGeometry();
+    updateBoundingAABB();
+}
+
+void nCollision::cGeometryJoint::updateAttachGeometry() {
+    if (mpGeometry == nullptr) {
+        return;
+    }
+    if (!isActive()) {
+        return;
+    }
+    switch (static_cast<s32>(mpGeometry->mType)) {
+    case MtGeometry::TYPE_SPHERE: {
+        MtGeomSphere* pWork = static_cast<MtGeomSphere*>(mpAttachGeometry);
+        pWork->mSphere = getAttachGeometryBySphere();
+        break;
+    }
+    case MtGeometry::TYPE_CAPSULE: {
+        MtGeomCapsule* pWork = static_cast<MtGeomCapsule*>(mpAttachGeometry);
+        pWork->mCapsule = getAttachGeometryByCapsule();
+        break;
+    }
+    case MtGeometry::TYPE_OBB: {
+        MtGeomOBB* pWork = static_cast<MtGeomOBB*>(mpAttachGeometry);
+        pWork->mOBB = getAttachGeometryByOBB();
+        break;
+    }
+    case MtGeometry::TYPE_CYLINDER: {
+        MtGeomCylinder* pWork = static_cast<MtGeomCylinder*>(mpAttachGeometry);
+        pWork->mCylinder = getAttachGeometryByCylinder();
+        break;
+    }
+    case MtGeometry::TYPE_LINESWEPTSPHERE: {
+        MtGeomLineSweptSphere* pWork = static_cast<MtGeomLineSweptSphere*>(mpAttachGeometry);
+        mBeforeAttachPos0 = pWork->mCapsule.p1;
+        pWork->mCapsule = getAttachGeometryByLineSweptSphere();
+        break;
+    }
+    default:
+        mpAttachGeometry->copy(*mpGeometry);
+        cGeometry::updateBoundingAABB();
+        break;
+    }
+}
+
+bool nCollision::cGeometryJoint::isActive() const {
+    return mFlgActive;
+}
+
+void nCollision::cGeometryJoint::setActive(bool FlgSetActive) {
+    if (!isActive()) {
+        if (!!FlgSetActive) {
+            updateAttachGeometry();
+        }
+    }
+    mFlgActive = FlgSetActive;
+}
+
+void nCollision::cGeometryJoint::updateBoundingAABB() {
+    switch (static_cast<s32>(mpGeometry->getType())) {
+    case MtGeometry::TYPE_SPHERE:
+        getAttachGeometryBySphere().getBoundingAABB(mGeometryBoundingAABB);
+        break;
+    case MtGeometry::TYPE_CAPSULE:
+        getAttachGeometryByCapsule().getBoundingAABB(mGeometryBoundingAABB);
+        break;
+    case MtGeometry::TYPE_OBB:
+        getAttachGeometryByOBB().getBoundingAABB(mGeometryBoundingAABB);
+        break;
+    case MtGeometry::TYPE_CYLINDER:
+        getAttachGeometryByCylinder().getBoundingAABB(mGeometryBoundingAABB);
+        break;
+    case MtGeometry::TYPE_LINESWEPTSPHERE:
+        getAttachGeometryByLineSweptSphere().getBoundingAABB(mGeometryBoundingAABB);
+        break;
+    default:
+        cGeometry::updateBoundingAABB();
+        break;
+    }
+}
+
+MtCapsule nCollision::cGeometryJoint::getAttachGeometryByLineSweptSphere() {
+    MtCapsule ret;
+    if (mpGeometry == nullptr) {
+        ret = MtCapsule(MtVector3::Zero, MtVector3::One, 0.1f);
+        return ret;
+    }
+    if (mpGeometry->mType != MtGeometry::TYPE_LINESWEPTSPHERE) {
+        ret = MtCapsule(MtVector3::Zero, MtVector3::One, 1.0f);
+        return ret;
+    }
+    const MtCapsule& ConvexOrg = static_cast<MtGeomLineSweptSphere*>(mpGeometry)->mCapsule;
+    if (mpAttachModel == nullptr) {
+        return ConvexOrg;
+    }
+    ret = ConvexOrg;
+    const MtMatrix AttachMatrix0 = getAttachMatrixByAttachJointNo(JOINT_0);
+    const f32 AttachScale = getAttachScaleMaxElement();
+    switch (mAttachMode) {
+        case ATTACH_TYPE_NULL:
+        case ATTACH_TYPE_JOINT_LOCAL:
+            ret.p0 = mBeforeAttachPos0;
+            ret.p1 = ConvexOrg.p1.transform(AttachMatrix0);
+            break;
+        case ATTACH_TYPE_JOINT_POS:
+            ret.p0 = mBeforeAttachPos0;
+            ret.p1 = ConvexOrg.p1 + MtVector3(AttachMatrix0.m[3]);
+            break;
+        case ATTACH_TYPE_JOINT_FIX:
+            ret.p0 = mBeforeAttachPos0;
+            ret.p1 = AttachMatrix0.m[3];
+            break;
+    }
+    ret.r = mFlgEnableScale ? AttachScale * ConvexOrg.r : ConvexOrg.r;
+    return ret;
+}
+
+void nCollision::cGeometryJoint::evGeometryTypeChange() {
+    if (mpAttachGeometry != nullptr) {
+        delete mpAttachGeometry;
+        mpAttachGeometry = nullptr;
+    }
+    MtGeomConvex* pParentGeometry = mpGeometry;
+    if (pParentGeometry != nullptr) {
+        mpAttachGeometry = static_cast<MtGeomConvex*>(pParentGeometry->getDTI().newInstance());
+        mpAttachGeometry->copy(*pParentGeometry);
+    }
+}
+
+void nCollision::cGeometryJoint::copy(const nCollision::cObjectBase& src) {
+    if (!src.isKindOf(cGeometryJoint::DTI)) {
+        return;
+    }
+    const cGeometryJoint& MySrc = static_cast<const cGeometryJoint&>(src);
+    cGeometry::copy(src);
+    if (MySrc.mpGeometry != nullptr) {
+        if (mpAttachGeometry == nullptr || mpAttachGeometry->getDTI().getID() != MySrc.mpGeometry->getDTI().getID()) {
+            if (mpAttachGeometry != nullptr) {
+                delete mpAttachGeometry;
+                mpAttachGeometry = nullptr;
+            }
+            mpAttachGeometry = static_cast<MtGeomConvex*>(MySrc.mpGeometry->getDTI().newInstance());
+        }
+        if (MySrc.mpAttachGeometry != nullptr) {
+            mpAttachGeometry->copy(*MySrc.mpAttachGeometry);
+        } else {
+            mpAttachGeometry->copy(*MySrc.mpGeometry);
+        }
+    } else if (mpAttachGeometry != nullptr) {
+        delete mpAttachGeometry;
+        mpAttachGeometry = nullptr;
+    }
+    mAttachMode = MySrc.mAttachMode;
+    for (u32 i = 0; i < JOINT_NUM; ++i) {
+        mJointNo[i] = MySrc.mJointNo[i];
+    }
+    mFlgEnableScale = MySrc.mFlgEnableScale;
+    if (mpFreeObject != nullptr) {
+        if (MySrc.mpFreeObject != nullptr && mpFreeObject->getDTI().getID() == MySrc.mpFreeObject->getDTI().getID()) {
+            MtPropertyList s_dest;
+            MtPropertyList s_src;
+            mpFreeObject->createProperty(s_dest);
+            MySrc.mpFreeObject->createProperty(s_src);
+            MtProperty* pPropDest = s_dest.begin();
+            MtProperty* pPropSrc = s_src.begin();
+            while (pPropDest != nullptr && pPropSrc != nullptr) {
+                pPropDest->copy(*pPropSrc);
+                pPropDest = pPropDest->getNext();
+                pPropSrc = pPropSrc->getNext();
+            }
+        } else {
+            if (mpFreeObject != nullptr) {
+                delete mpFreeObject;
+                mpFreeObject = nullptr;
+            }
+            if (MySrc.mpFreeObject != nullptr) {
+                mpFreeObject = ::nCollision::createCloneObject(MySrc.mpFreeObject, false, 3);
+            }
+        }
+    } else if (MySrc.mpFreeObject != nullptr) {
+        mpFreeObject = ::nCollision::createCloneObject(MySrc.mpFreeObject, false, 3);
+    }
+    mpAttachModel = MySrc.mpAttachModel;
+}
+
+void nCollision::cGeometryJoint::registGeometryByType(u32 GeometryType) {
+    if (!mFlgAllocateGeometry || mpGeometry->getType() != GeometryType) {
+        unregistGeometry();
+        mpGeometry = static_cast<MtGeomConvex*>(MtCollisionUtil::allocateGeometryFromGeometryType(GeometryType));
+        mFlgAllocateGeometry = true;
+        evGeometryTypeChange();
+    } else {
+        mFlgAllocateGeometry = true;
+    }
+}
+
+void nCollision::cGeometryJoint::copyEx(const nCollision::cGeometryJoint& src, bool FlgCopyFreeFlag, bool FlgCopyFreeSpace) {
+    copy(src);
+    if (FlgCopyFreeFlag) {
+        memcpy(mFreeParam, src.mFreeParam, sizeof(mFreeParam));
+    }
+    if (FlgCopyFreeSpace) {
+        if (mpFreeObject != nullptr) {
+            if (src.mpFreeObject != nullptr) {
+                if (mpFreeObject->getDTI().getID() == src.mpFreeObject->getDTI().getID()) {
+                    ::nCollision::copyObject(src.mpFreeObject, mpFreeObject, false, 3);
+                } else {
+                    if (mpFreeObject != nullptr) {
+                        delete mpFreeObject;
+                        mpFreeObject = nullptr;
+                    }
+                    mpFreeObject = ::nCollision::createCloneObject(src.mpFreeObject, false, 3);
+                }
+            } else {
+                delete mpFreeObject;
+                mpFreeObject = nullptr;
+            }
+        } else if (src.mpFreeObject != nullptr) {
+            mpFreeObject = ::nCollision::createCloneObject(src.mpFreeObject, false, 3);
+        }
+    }
+    mpAttachModel = src.mpAttachModel;
+}
+
+void nCollision::cGeometryJoint::setAttachGeometryByLineSweptSphere(const MtCapsule& capsule) {
+    if (mpGeometry->mType != MtGeometry::TYPE_LINESWEPTSPHERE) {
+        return;
+    }
+    MtCapsule& ConvexOrg = static_cast<MtGeomLineSweptSphere*>(mpGeometry)->mCapsule;
+    if (mpAttachModel == nullptr) {
+        ConvexOrg = capsule;
+        return;
+    }
+    const MtMatrix AttachMatrix0 = getAttachMatrixByAttachJointNo(JOINT_0);
+    const MtMatrix AttachMatrix1 = getAttachMatrixByAttachJointNo(JOINT_1);
+    const f32 AttachScale = getAttachScaleMaxElement();
+    switch (mAttachMode) {
+        case ATTACH_TYPE_NULL:
+        case ATTACH_TYPE_JOINT_LOCAL:
+            mBeforeAttachPos0 =
+                ConvexOrg.p0 =
+                ConvexOrg.p1 = capsule.p1.transform(AttachMatrix0.inverse());
+            break;
+        case ATTACH_TYPE_JOINT_POS:
+            mBeforeAttachPos0 =
+                ConvexOrg.p0 =
+                ConvexOrg.p1 = capsule.p1 - MtVector3(AttachMatrix0.m[3]);
+            break;
+        case ATTACH_TYPE_JOINT_FIX:
+            mBeforeAttachPos0 =
+                ConvexOrg.p0 =
+                ConvexOrg.p1 = MtVector3::Zero;
+            break;
+    }
+    ConvexOrg.r = mFlgEnableScale ? capsule.r / AttachScale : capsule.r;
+}
+
 MtMatrix nCollision::cGeometryJoint::getAttachMatrix(s32 JointIndex) const {
     if (mpAttachModel == nullptr) {
         return MtMatrix::Identity;
@@ -1665,12 +1175,693 @@ MtMatrix nCollision::cGeometryJoint::getAttachMatrix(s32 JointIndex) const {
     return MtMatrix::Identity;
 }
 
-MtObject* nCollision::cGeometryJoint::MyDTI::newInstance() const {
-    return new (16) nCollision::cGeometryJoint;
+MtObject* nCollision::cCollisionNode::MyDTI::newInstance() const {
+    return new (16u) nCollision::cCollisionNode(&nCollision::cGeometry::DTI);
 }
 
-const MtDTI& nCollision::cGeometryJointGroup::getDTI() const {
-    return nCollision::cGeometryJointGroup::DTI;
+nCollision::cCollisionNode::cCollisionNode(const MtDTI* pEditGeometryDTI) {
+    if (pEditGeometryDTI != nullptr && *pEditGeometryDTI == nCollision::cGeometry::DTI) {
+        mpEditDTI = pEditGeometryDTI;
+    } else {
+        mpEditDTI = nullptr;
+    }
+    mGeometryArray.setAutoDelete(true);
+    mBoundingAABB.minpos = MtVector3::Zero;
+    mBoundingAABB.maxpos = MtVector3::One;
+    mDispColor = MtColor::Pink;
+}
+
+nCollision::cCollisionNode::~cCollisionNode() {
+    if (mGeometryArray.mLength != 0) {
+        u32 v0_0 = mGeometryArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mGeometryArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mGeometryArray.mpArray[i0_3];
+                v1_0 = mGeometryArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mGeometryArray.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGeometryArray.mpArray));
+    }
+    mGeometryArray.mpArray = nullptr;
+    mGeometryArray.mBufsiz = 0;
+    mGeometryArray.mLength = 0;
+}
+
+void nCollision::cCollisionNode::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "Active", &mFlgActive, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_STRING, "EditDTI", reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNode::getEditDTIName), reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNode::setDummyString), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), "GeometryArray", static_cast<MtObject*>(&mGeometryArray), 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "BoundingAABB", &mBoundingAABB, 8192u, 0u);
+}
+
+MT_CTSTR nCollision::cCollisionNode::getEditDTIName() const {
+    if (mpEditDTI != nullptr) {
+        return mpEditDTI->mName;
+    } else {
+        return "NoRegist";
+    }
+}
+
+void nCollision::cObjectBase::setDummyString(const MtString& str) {
+}
+
+bool nCollision::cCollisionNode::load(MtDataReader& r, MtStream& in) {
+    mFlgActive = r.readU8() != 0;
+    if (mpEditDTI == nullptr) {
+        return false;
+    }
+    mGeometryArray.deleteAll(true);
+    const u32 GeometryNum = r.readU32();
+    for (u32 i = 0; i < GeometryNum; i++) {
+        nCollision::cGeometry* pNowGeometry = static_cast<nCollision::cGeometry*>(mpEditDTI->newInstance());
+        mGeometryArray.add(pNowGeometry);
+        const u8 FlagParam = r.readU8();
+        if (FlagParam != 0) {
+            pNowGeometry->load(r, in);
+        }
+    }
+    r.read(&mBoundingAABB, sizeof(mBoundingAABB));
+    return true;
+}
+
+bool nCollision::cCollisionNode::save(MtDataWriter& w, MtStream& out) {
+    bool t0 = mFlgActive;
+    if (w.mSeekPt >= w.mBufsiz) {
+        w.flush();
+    }
+    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
+    w.mSeekPt = w.mSeekPt + 1u;
+    u32 v3_0;
+    if (mpEditDTI != nullptr) {
+        u32 v0_10 = mGeometryArray.mLength;
+        w.writeU32(v0_10);
+        if (v0_10 != 0) {
+            for (u32 i = 0;;) {
+                nCollision::cGeometry* pNowGeometry = static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[i]);
+                if (pNowGeometry != nullptr) {
+                    if (w.mSeekPt >= w.mBufsiz) {
+                        w.flush();
+                    }
+                    u8* t2 = w.mBuffer;
+                    t2[w.mSeekPt] = 1;
+                    w.mSeekPt = w.mSeekPt + 1u;
+                    pNowGeometry->save(w, out);
+                } else {
+                    if (w.mSeekPt >= w.mBufsiz) {
+                        w.flush();
+                    }
+                    w.mBuffer[w.mSeekPt] = 0;
+                    w.mSeekPt = w.mSeekPt + 1u;
+                }
+                if (v0_10 != (i + 1u)) {
+                    i = i + 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        updateBoundingAABB();
+        v3_0 = (w.write(static_cast<const void*>(&mBoundingAABB), 32u) & 0xFFFFFF00u) | 1u;
+    } else {
+        v3_0 = 0;
+    }
+    return static_cast<bool>(static_cast<unsigned char>(v3_0));
+}
+
+void nCollision::cCollisionNode::updateBoundingAABB() {
+    const u32 GeometryNum = mGeometryArray.length();
+    mBoundingAABB.setEmpty();
+    for (u32 i = 0; i < GeometryNum; i++) {
+        nCollision::cGeometry* pNowGeometry = static_cast<nCollision::cGeometry*>(mGeometryArray[i]);
+        if (pNowGeometry == nullptr) {
+            continue;
+        }
+        pNowGeometry->updateBoundingAABB();
+        const MtAABB& NowGeometryAABB = pNowGeometry->getBoundingAABB();
+        mBoundingAABB.inflate(NowGeometryAABB);
+    }
+}
+
+void nCollision::cCollisionNode::move() {
+    if (!isActive()) {
+        return;
+    }
+    const u32 GeometryNum = mGeometryArray.length();
+    mBoundingAABB.setEmpty();
+    for (u32 i = 0; i < GeometryNum; i++) {
+        nCollision::cGeometry* pNowGeometry = static_cast<nCollision::cGeometry*>(mGeometryArray[i]);
+        if (pNowGeometry == nullptr) {
+            continue;
+        }
+        pNowGeometry->move();
+        const MtAABB& NowGeometryAABB = pNowGeometry->getBoundingAABB();
+        mBoundingAABB.inflate(NowGeometryAABB);
+    }
+}
+
+void nCollision::cCollisionNode::copy(const nCollision::cObjectBase& src) {
+    copyEx(static_cast<const nCollision::cCollisionNode&>(src), false, true);
+}
+
+void nCollision::cCollisionNode::copyEx(const nCollision::cCollisionNode& src, bool FlgSkipEditDTI, bool FlgGeometryInsideDataCopy) {
+    if (!src.isKindOf(DTI)) {
+        return;
+    }
+    if (this == &src) {
+        return;
+    }
+    const nCollision::cCollisionNode& MySrc = src;
+    mFlgActive = MySrc.mFlgActive;
+    if (!FlgSkipEditDTI) {
+        mpEditDTI = MySrc.mpEditDTI;
+    }
+    const u32 MyGeometryNum = mGeometryArray.length();
+    const u32 SrcGeometryNum = MySrc.mGeometryArray.length();
+    if (MyGeometryNum < SrcGeometryNum) {
+        const u32 AddNum = SrcGeometryNum - MyGeometryNum;
+        for (u32 i = 0; i < AddNum; i++) {
+            const nCollision::cGeometry* pSrcGeometry = MySrc.mGeometryArray.length() > MyGeometryNum + i ? static_cast<const nCollision::cGeometry*>(MySrc.mGeometryArray[MyGeometryNum + i]) : nullptr;
+            if (pSrcGeometry) {
+                nCollision::cGeometry* pDestGeometry = static_cast<nCollision::cGeometry*>(mpEditDTI->newInstance());
+                mGeometryArray.add(pDestGeometry);
+            }
+        }
+    } else if (MyGeometryNum > SrcGeometryNum) {
+        const u32 EraseNum = MyGeometryNum - SrcGeometryNum;
+        for (u32 i = 0; i < EraseNum; i++) {
+            mGeometryArray.erase(mGeometryArray.length() - 1);
+        }
+    }
+    if (FlgGeometryInsideDataCopy) {
+        for (u32 i = 0; i < SrcGeometryNum; i++) {
+            const nCollision::cGeometry* pSrcGeometry = MySrc.mGeometryArray.length() > i ? static_cast<const nCollision::cGeometry*>(MySrc.mGeometryArray[i]) : nullptr;
+            nCollision::cGeometry* pDestGeometry = mGeometryArray.length() > i ? static_cast<nCollision::cGeometry*>(mGeometryArray[i]) : nullptr;
+            if (pSrcGeometry) {
+                if (!pDestGeometry || pSrcGeometry->getDTI() != *mpEditDTI) {
+                    delete pDestGeometry;
+                    pDestGeometry = static_cast<nCollision::cGeometry*>(mpEditDTI->newInstance());
+                }
+                pDestGeometry->copy(*pSrcGeometry);
+            }
+        }
+    }
+    mBoundingAABB = MySrc.mBoundingAABB;
+    mDispColor = MySrc.mDispColor;
+    mFlgSetup = MySrc.mFlgSetup;
+}
+
+const nCollision::cGeometry* nCollision::cCollisionNode::getGeometryClassConst(u32 TargetIndex) const {
+    if (TargetIndex < mGeometryArray.mLength) {
+        return static_cast<const nCollision::cGeometry*>(mGeometryArray.mpArray[TargetIndex]);
+    } else {
+        return nullptr;
+    }
+}
+
+nCollision::cGeometry* nCollision::cCollisionNode::getGeometryClass(u32 TargetIndex) {
+    if (TargetIndex < mGeometryArray.mLength) {
+        return static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[TargetIndex]);
+    } else {
+        return nullptr;
+    }
+}
+
+const MtAABB& nCollision::cCollisionNode::getBoundingAABB() const {
+    return mBoundingAABB;
+}
+
+void nCollision::cCollisionNode::initialize() {
+    mFlgSetup = false;
+}
+
+void nCollision::cCollisionNode::setup() {
+}
+
+u32 nCollision::cCollisionNode::addGeometry(MtGeomConvex* pGeomConvex, bool FlgEnableDeepCopy) {
+    if (mpEditDTI == nullptr) {
+        return static_cast<u32>(-1);
+    }
+    nCollision::cGeometry* pNewGeometry = static_cast<nCollision::cGeometry*>(mpEditDTI->newInstance());
+    if (pNewGeometry == nullptr) {
+        return static_cast<u32>(-1);
+    }
+    pNewGeometry->registGeometry(pGeomConvex, FlgEnableDeepCopy);
+    u32 i = 0;
+    const u32 NowGeometryNum = mGeometryArray.size();
+    for (i = 0; i < NowGeometryNum; i++) {
+        if (mGeometryArray[i] == nullptr) {
+            MtObject** ppArrayBuffer = mGeometryArray.getBuffer();
+            ppArrayBuffer[i] = pNewGeometry;
+            return i;
+        }
+    }
+    mGeometryArray.add(pNewGeometry);
+    return i;
+}
+
+u32 nCollision::cCollisionNode::setGeometry(MtGeomConvex* pGeomConvex, u32 RegistArrayIndex, bool FlgEnableDeepCopy) {
+    if (mpEditDTI != nullptr) {
+        if (RegistArrayIndex < mGeometryArray.mLength) {
+            if (mGeometryArray.mpArray[RegistArrayIndex] != nullptr) {
+                static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[RegistArrayIndex])->registGeometry(pGeomConvex, FlgEnableDeepCopy);
+            } else {
+                addGeometry(pGeomConvex, FlgEnableDeepCopy);
+            }
+        } else {
+            addGeometry(pGeomConvex, FlgEnableDeepCopy);
+        }
+        return RegistArrayIndex;
+    } else {
+        return 0xFFFFFFFF;
+    }
+}
+
+u32 nCollision::cCollisionNode::insertGeometry(MtGeomConvex* pGeomConvex, u32 RegistArrayIndex, bool FlgEnableDeepCopy) {
+    if (mpEditDTI != nullptr) {
+        if (RegistArrayIndex < mGeometryArray.mLength) {
+            nCollision::cGeometry* pTargetIndexGeometry = static_cast<nCollision::cGeometry*>(mpEditDTI->newInstance());
+            if (pTargetIndexGeometry != nullptr) {
+                pTargetIndexGeometry->registGeometry(pGeomConvex, FlgEnableDeepCopy);
+                mGeometryArray.insert(static_cast<MtObject*>(pTargetIndexGeometry), RegistArrayIndex);
+                return RegistArrayIndex;
+            } else {
+                return 0xFFFFFFFF;
+            }
+        } else {
+            return setGeometry(pGeomConvex, RegistArrayIndex, FlgEnableDeepCopy);
+        }
+    } else {
+        return 0xFFFFFFFF;
+    }
+}
+
+MtGeomConvex* nCollision::cCollisionNode::getGeometry(u32 TargetGeometryIndex) {
+    if (TargetGeometryIndex < mGeometryArray.mLength) {
+        nCollision::cGeometry* pTargetGeometry = static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[TargetGeometryIndex]);
+        if (pTargetGeometry != nullptr) {
+            return pTargetGeometry->mpGeometry;
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
+}
+
+MtGeomConvex* nCollision::cCollisionNode::getGeometryConst(u32 TargetGeometryIndex) const {
+    if (TargetGeometryIndex < mGeometryArray.mLength) {
+        const nCollision::cGeometry* pTargetGeometry = static_cast<const nCollision::cGeometry*>(mGeometryArray.mpArray[TargetGeometryIndex]);
+        if (pTargetGeometry != nullptr) {
+            return pTargetGeometry->mpGeometry;
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
+}
+
+bool nCollision::cCollisionNode::eraseGeometry(u32 TargetGeometryIndex, bool FlgResize) {
+    const u32 GeometryNum = mGeometryArray.length();
+    if (GeometryNum <= TargetGeometryIndex) {
+        return false;
+    }
+    if (!FlgResize) {
+        MtObject** ppArrayBuffer = mGeometryArray.getBuffer();
+        if (ppArrayBuffer[TargetGeometryIndex] == nullptr) {
+            return false;
+        }
+        delete ppArrayBuffer[TargetGeometryIndex];
+        ppArrayBuffer[TargetGeometryIndex] = nullptr;
+    } else {
+        mGeometryArray.erase(TargetGeometryIndex);
+    }
+    return true;
+}
+
+void nCollision::cCollisionNode::eraseGeometryAll() {
+    if (mGeometryArray.mLength != 0) {
+        u32 v0_0 = mGeometryArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mGeometryArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mGeometryArray.mpArray[i0_3];
+                v1_0 = mGeometryArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mGeometryArray.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGeometryArray.mpArray));
+    }
+    mGeometryArray.mpArray = nullptr;
+    mGeometryArray.mBufsiz = 0;
+    mGeometryArray.mLength = 0;
+}
+
+bool nCollision::cCollisionNode::isSetupMove(bool FlgSetupUpdate) {
+    if (!mFlgSetup) {
+        if (!!FlgSetupUpdate) {
+            mFlgSetup = true;
+            return true;
+        }
+    }
+    return !mFlgSetup;
+}
+
+void nCollision::cCollisionNode::callbackGeometryListMove(MtObject* pTool, u32 ElementIndex) {
+}
+
+void nCollision::cCollisionNode::callbackGeometryAdd(u32 ElementIndex) {
+}
+
+void nCollision::cCollisionNode::callbackGeometryDelete(u32 ElementIndex) {
+}
+
+MtObject* nCollision::cCollisionNodeObject::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cCollisionNodeObject;
+}
+
+nCollision::cCollisionNodeObject::cCollisionNodeObject() : nCollision::cCollisionNode(&nCollision::cGeometryExpansion::DTI) {
+    mpCallbackFuncSetup = nullptr;
+    mpOwner = nullptr;
+    mGroup = 0xffffffffu;
+    mAttribute = 0xffffffffu;
+    mMoveVector = MtVector3::Zero;
+    mUserDataU32 = 0;
+    mpUserDataPtr = nullptr;
+    mFlgAutoDeleteUserDataPtr = false;
+}
+
+nCollision::cCollisionNodeObject::~cCollisionNodeObject() {
+    if (mFlgAutoDeleteUserDataPtr) {
+        if (mpUserDataPtr != nullptr) {
+            delete mpUserDataPtr;
+            mpUserDataPtr = nullptr;
+        }
+    } else {
+        mpUserDataPtr = nullptr;
+    }
+}
+
+void nCollision::cCollisionNodeObject::createProperty(MtPropertyList& s) {
+    this->::nCollision::cCollisionNode::createProperty(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Owner", &mpOwner, 16u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_BOOL, "setup", reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNodeObject::isRegistCallbackSetup), reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNodeObject::setDummyBool), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    addPropertyCallbackGroup(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Group", &mGroup, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Group(Bit)", &mGroup, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Attribute", &mAttribute, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Attribute(Bit)", &mAttribute, 2u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "MtObject* ", reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNodeObject::getUserDataPtr), reinterpret_cast<MT_MFUNC>(&::nCollision::cCollisionNodeObject::setDummyU32), 146u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), "mpUserDataPtr", &mpUserDataPtr, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "u32 ", &mUserDataU32, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "AutoDelete", &mFlgAutoDeleteUserDataPtr, 0u, 0u);
+}
+
+static auto ddon_emit_0x01b85730 __attribute__((used)) = &nCollision::cCollisionNodeObject::isRegistCallbackSetup;
+
+void nCollision::cObjectBase::setDummyBool(bool flg) {
+}
+
+static auto ddon_emit_0x01b85750 __attribute__((used)) = &nCollision::cCollisionNodeObject::getUserDataPtr;
+
+bool nCollision::cCollisionNodeObject::load(MtDataReader& r, MtStream& in) {
+    if (!nCollision::cCollisionNode::load(r, in)) {
+        return false;
+    }
+    if (mFlgAutoDeleteUserDataPtr) {
+        if (mpUserDataPtr != nullptr) {
+            delete mpUserDataPtr;
+            mpUserDataPtr = nullptr;
+        }
+    }
+    mpUserDataPtr = nullptr;
+    mAttribute = r.readU32();
+    mUserDataU32 = r.readU32();
+    mFlgAutoDeleteUserDataPtr = (r.readU8() != 0);
+    const u8 FlagSaveUsrPtr = r.readU8();
+    if (FlagSaveUsrPtr != 0) {
+        const MtDTI* pUserPtrDti = MtCollisionUtil::loadDTI(r);
+        if (pUserPtrDti == nullptr) {
+            return false;
+        }
+        mpUserDataPtr = pUserPtrDti->newInstance();
+        r.flush();
+        MtSerializer sz(0x10000);
+        return sz.deserializeBinary(in, VERSION, mpUserDataPtr, MtSerializer::MODE_STATE) != nullptr;
+    }
+    return true;
+}
+
+bool nCollision::cCollisionNodeObject::save(MtDataWriter& w, MtStream& out) {
+    cCollisionNode::save(w, out);
+    w.writeU32(mAttribute);
+    w.writeU32(mUserDataU32);
+    w.writeU8(static_cast<u8>(mFlgAutoDeleteUserDataPtr));
+    if (mpUserDataPtr != nullptr) {
+        MtCollisionUtil::saveDTI(w, &mpUserDataPtr->getDTI());
+        w.flush();
+        MtSerializer sz(0x10000);
+        return sz.serializeBinary(out, VERSION, mpUserDataPtr, MtSerializer::MODE_STATE, nullptr);
+    } else {
+        MtCollisionUtil::saveDTI(w, nullptr);
+        return true;
+    }
+}
+
+void nCollision::cCollisionNodeObject::move() {
+    this->::nCollision::cCollisionNode::move();
+}
+
+void nCollision::cCollisionNodeObject::copy(const nCollision::cObjectBase& src) {
+    if (!src.isKindOf(nCollision::cCollisionNodeObject::DTI)) {
+        return;
+    }
+    const nCollision::cCollisionNodeObject& MySrc = static_cast<const nCollision::cCollisionNodeObject&>(src);
+    copyEx(MySrc, false, true);
+    const u32 GeometryNum = MySrc.getGeometryNum();
+    for (u32 i = 0; i < GeometryNum; i++) {
+        u32 attribute = MySrc.mGeometryArray.length() && MySrc.mGeometryArray[0] ? static_cast<const nCollision::cGeometryExpansion*>(MySrc.mGeometryArray[0])->mAttribute : 0;
+        if (mGeometryArray.length() > i && mGeometryArray[i]) {
+            static_cast<nCollision::cGeometryExpansion*>(mGeometryArray[i])->mAttribute = attribute;
+        }
+        u32 userID = MySrc.mGeometryArray.length() && MySrc.mGeometryArray[0] ? static_cast<const nCollision::cGeometryExpansion*>(MySrc.mGeometryArray[0])->mUserID : 0;
+        if (i < mGeometryArray.length() && mGeometryArray[i]) {
+            static_cast<nCollision::cGeometryExpansion*>(mGeometryArray[i])->mUserID = userID;
+        }
+        u32 attribute2 = MySrc.mGeometryArray.length() && MySrc.mGeometryArray[0] ? static_cast<const nCollision::cGeometryExpansion*>(MySrc.mGeometryArray[0])->mAttribute : 0;
+        if (i < mGeometryArray.length() && mGeometryArray[i]) {
+            static_cast<nCollision::cGeometryExpansion*>(mGeometryArray[i])->mAttribute = attribute2;
+        }
+        MtObject* ptr = MySrc.mGeometryArray.length() && MySrc.mGeometryArray[0] ? static_cast<const nCollision::cGeometryExpansion*>(MySrc.mGeometryArray[0])->mpUserPtr : nullptr;
+        if (i < mGeometryArray.length() && mGeometryArray[i]) {
+            nCollision::cGeometryExpansion* geom = static_cast<nCollision::cGeometryExpansion*>(mGeometryArray[i]);
+            if (geom->mpUserPtr != ptr) {
+                if (geom->mFlgAutoDeleteUserPtr) {
+                    if (geom->mpUserPtr != nullptr) {
+                        delete geom->mpUserPtr;
+                        geom->mpUserPtr = nullptr;
+                    }
+                } else {
+                    geom->mpUserPtr = nullptr;
+                }
+                geom->mpUserPtr = ptr;
+            }
+        }
+        bool autoDelete = MySrc.mGeometryArray.length() && MySrc.mGeometryArray[0] ? *reinterpret_cast<const unsigned char*>(&static_cast<const nCollision::cGeometryExpansion*>(MySrc.mGeometryArray[0])->mFlgAutoDeleteUserPtr) != 0 : false;
+        if (mGeometryArray.length() > i && mGeometryArray[i]) {
+            static_cast<nCollision::cGeometryExpansion*>(mGeometryArray[i])->mFlgAutoDeleteUserPtr = autoDelete;
+        }
+    }
+    mpOwner = MySrc.mpOwner;
+    mpCallbackFuncSetup = MySrc.mpCallbackFuncSetup;
+    mGroup = MySrc.mGroup;
+    mAttribute = MySrc.mAttribute;
+    mMoveVector.x = MySrc.mMoveVector.x;
+    mMoveVector.y = MySrc.mMoveVector.y;
+    mMoveVector.z = MySrc.mMoveVector.z;
+    mMoveVector.pad_ = 0.0f;
+    mUserDataU32 = MySrc.mUserDataU32;
+    mpUserDataPtr = MySrc.mpUserDataPtr;
+    mFlgAutoDeleteUserDataPtr = MySrc.mFlgAutoDeleteUserDataPtr;
+}
+
+MtObject* nCollision::cCollisionNodeObject::getGeometryUserPtr(u32 TargetGeometryIndex) const {
+    if (TargetGeometryIndex < mGeometryArray.mLength) {
+        const nCollision::cGeometryExpansion* pGeomtryExpansion = static_cast<const nCollision::cGeometryExpansion*>(mGeometryArray.mpArray[TargetGeometryIndex]);
+        if (pGeomtryExpansion != nullptr) {
+            return pGeomtryExpansion->mpUserPtr;
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
+}
+
+void nCollision::cCollisionNodeObject::initialize() {
+    mFlgSetup = false;
+}
+
+void nCollision::cCollisionNodeObject::setup() {
+    if (!mFlgSetup) {
+        mFlgSetup = true;
+        if (mpOwner != nullptr && *reinterpret_cast<void**>(&mpCallbackFuncSetup) != nullptr) {
+            (mpOwner->*mpCallbackFuncSetup)();
+        }
+    }
+}
+
+__attribute__((weak)) nCollision::cCollisionNodeObject::HitCheckResult nCollision::cCollisionNodeObject::hitCheck(nCollision::cCollisionNodeObject& PassiveNode, nCollision::COLLISION_TYPE CollisionType, MtObject* pCallbackOwnerObj, nCollision::OBJ_HIT_FUNC pCallbackFunc, nCollision::OBJ_HIT_FUNC_FILTERING_NODE pCallbackFuncFilteringNode, nCollision::OBJ_HIT_FUNC_FILTERING_GEOMETRY pCallbackFuncFilteringGeometry, void* pUserSendParam) {
+    DDON_STUB("nCollision::cCollisionNodeObject::hitCheck")
+    __builtin_unreachable();
+}
+
+void nCollision::cCollisionNodeObject::addPropertyCallbackGroup(MtPropertyList& s) {
+}
+
+u32 nCollision::cCollisionNodeObject::addGeometry(MtGeomConvex* pGeomConvex, u32 GeometryAttribute, u32 GeometryUserID, MtObject* pGeometryUserPtr, bool FlgGeometryLocalAlloc, bool FlgAutoDeleteUserPtr) {
+    u32 AddGeometryIndex = nCollision::cCollisionNode::addGeometry(pGeomConvex, FlgGeometryLocalAlloc);
+    if (AddGeometryIndex == 0xffffffffu) {
+        return 0xffffffffu;
+    }
+    nCollision::cGeometryExpansion* pGeomtryExpansion = getEditGeometryClass(AddGeometryIndex);
+    pGeomtryExpansion->setAttribute(GeometryAttribute);
+    pGeomtryExpansion->setUserID(GeometryUserID);
+    pGeomtryExpansion->setUserPtr(pGeometryUserPtr);
+    pGeomtryExpansion->setAutoDeleteUserPtr(FlgAutoDeleteUserPtr);
+    return AddGeometryIndex;
+}
+
+u32 nCollision::cCollisionNodeObject::setGeometry(MtGeomConvex* pGeomConvex, u32 RegistGeometryArrayIndex, u32 GeometryAttribute, u32 GeometryUserID, MtObject* pGeometryUserPtr, bool FlgGeometryLocalAlloc, bool FlgAutoDeleteUserPtr) {
+    u32 AddGeometryIndex = nCollision::cCollisionNode::setGeometry(pGeomConvex, RegistGeometryArrayIndex, FlgGeometryLocalAlloc);
+    if (AddGeometryIndex == 0xffffffffu) {
+        return 0xffffffffu;
+    }
+    nCollision::cGeometryExpansion* pGeomtryExpansion = getEditGeometryClass(AddGeometryIndex);
+    pGeomtryExpansion->setAttribute(GeometryAttribute);
+    pGeomtryExpansion->setUserID(GeometryUserID);
+    pGeomtryExpansion->setUserPtr(pGeometryUserPtr);
+    pGeomtryExpansion->setAutoDeleteUserPtr(FlgAutoDeleteUserPtr);
+    return AddGeometryIndex;
+}
+
+void nCollision::cCollisionNodeObject::setUserDataPtr(MtObject* ptr) {
+    if (mFlgAutoDeleteUserDataPtr) {
+        if (mpUserDataPtr != nullptr) {
+            delete mpUserDataPtr;
+            mpUserDataPtr = nullptr;
+        }
+    } else {
+        mpUserDataPtr = nullptr;
+    }
+    mpUserDataPtr = ptr;
+}
+
+MtObject* nCollision::cCollisionNodeGroup::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cCollisionNodeGroup;
+}
+
+void* nCollision::cCollisionNodeGroup::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCollision::cCollisionNodeGroup::DTI)->memAlloc(sz, align, ::nCollision::cCollisionNodeGroup::DTI.mID);
+}
+
+nCollision::cCollisionNodeGroup::cCollisionNodeGroup() {
+    mAreaAABB.minpos = MtVector3::Max;
+    mAreaAABB.maxpos = MtVector3::Min;
+    mGroupNodeArray.setAutoDelete(false);
+    mpDynamicBVHNode = nullptr;
+}
+
+nCollision::cCollisionNodeGroup::~cCollisionNodeGroup() {
+    if (mGroupNodeArray.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGroupNodeArray.mpArray));
+    }
+    mGroupNodeArray.mpArray = nullptr;
+    mGroupNodeArray.mLength = 0;
+    mGroupNodeArray.mBufsiz = 0;
+}
+
+void nCollision::cCollisionNodeGroup::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mAreaAABB", &mAreaAABB, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mGroupNodeArray", static_cast<MtObject*>(&mGroupNodeArray), 0u, 0u);
+}
+
+void nCollision::cCollisionNodeGroup::clearGroup() {
+    mAreaAABB.minpos.x = ::MtVector3::Max.x;
+    mAreaAABB.minpos.y = ::MtVector3::Max.y;
+    mAreaAABB.minpos.z = ::MtVector3::Max.z;
+    mAreaAABB.minpos.pad_ = 0.0f;
+    mAreaAABB.maxpos.x = ::MtVector3::Min.x;
+    mAreaAABB.maxpos.y = ::MtVector3::Min.y;
+    mAreaAABB.maxpos.z = ::MtVector3::Min.z;
+    mAreaAABB.maxpos.pad_ = 0.0f;
+    mGroupNodeArray.mLength = 0;
+}
+
+bool nCollision::cCollisionNodeGroup::registNode(nCollision::cCollisionNode& node) {
+    const MtAABB& NodeAABB = node.getBoundingAABB();
+    const u32 NowRegistNum = mGroupNodeArray.length();
+    if (NowRegistNum == 0) {
+        mAreaAABB = NodeAABB;
+        mGroupNodeArray.add(&node);
+        return true;
+    }
+    if (NodeAABB.minpos.x > mAreaAABB.maxpos.x ||
+        NodeAABB.maxpos.x < mAreaAABB.minpos.x ||
+        NodeAABB.minpos.z > mAreaAABB.maxpos.z ||
+        NodeAABB.maxpos.z < mAreaAABB.minpos.z ||
+        NodeAABB.minpos.y > mAreaAABB.maxpos.y) {
+        return false;
+    }
+    if (NodeAABB.maxpos.y < mAreaAABB.minpos.y) {
+        return false;
+    } else {
+        mAreaAABB = mAreaAABB.getInflateAABB(NodeAABB);
+        mGroupNodeArray.add(&node);
+        return true;
+    }
+}
+
+const MtAABB& nCollision::cCollisionNodeGroup::getBoundingAABB() const {
+    return mAreaAABB;
+}
+
+nCollision::cCollisionNode& nCollision::cCollisionNodeGroup::getNode(u32 NodeIndex) const {
+    return *static_cast<nCollision::cCollisionNode*>(mGroupNodeArray[NodeIndex]);
+}
+
+u32 nCollision::cCollisionNodeGroup::getNodeNum() const {
+    return mGroupNodeArray.mLength;
+}
+
+void nCollision::cCollisionNodeGroup::registDynamicBVHNode(cDynamicBVHCollision::Node* pDynamicBVHNode) {
+    mpDynamicBVHNode = pDynamicBVHNode;
+}
+
+MtObject* nCollision::cGeometryJointGroup::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cGeometryJointGroup(static_cast<const MtDTI*>(&::nCollision::cGeometryJoint::DTI));
 }
 
 nCollision::cGeometryJointGroup::cGeometryJointGroup(const MtDTI* pEditGeometryDTI) : nCollision::cCollisionNode(pEditGeometryDTI), mGeometryFreeObjectDTI(nullptr) {
@@ -1683,6 +1874,19 @@ nCollision::cGeometryJointGroup::cGeometryJointGroup(const MtDTI* pEditGeometryD
     mUniqueIDTableNum = 0;
     mpUniqueIDTable = nullptr;
     mpMotionSequenceSupport = nullptr;
+}
+
+nCollision::cGeometryJointGroup::~cGeometryJointGroup() {
+    if (mpFreeObject != nullptr) {
+        delete mpFreeObject;
+    }
+    u32* t0 = mpUniqueIDTable;
+    if (t0 != nullptr) {
+        MtMemoryAllocator::getAllocator(DTI)->memFree(t0);
+    }
+    if (mpMotionSequenceSupport != nullptr) {
+        delete mpMotionSequenceSupport;
+    }
 }
 
 void nCollision::cGeometryJointGroup::createProperty(MtPropertyList& s) {
@@ -1706,8 +1910,141 @@ void nCollision::cGeometryJointGroup::createProperty(MtPropertyList& s) {
     }
 }
 
+u32 nCollision::cGeometryJointGroup::getUniqueIDTableForInside(u32 TargetIndex) {
+    return mpUniqueIDTable[TargetIndex];
+}
+
+void nCollision::cGeometryJointGroup::setUniqueIDTableForInside(u32 UniqueID, u32 TargetIndex) {
+    if (TargetIndex < mUniqueIDTableNum) {
+        mpUniqueIDTable[TargetIndex] = UniqueID;
+    }
+}
+
+u32 nCollision::cGeometryJointGroup::getUniqueIDTableNumForInside() {
+    return mUniqueIDTableNum;
+}
+
+void nCollision::cGeometryJointGroup::setUniqueIDTableNumForInside(u32 num) {
+    if (mUniqueIDTableNum == num) {
+        return;
+    }
+    u32* t0 = mpUniqueIDTable;
+    if (t0 != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::nCollision::cGeometryJointGroup::DTI)->memFree(static_cast<void*>(t0));
+        mpUniqueIDTable = nullptr;
+    }
+    mpUniqueIDTable = static_cast<u32*>(::MtMemoryAllocator::getAllocator(::nCollision::cGeometryJointGroup::DTI)->memAlloc(static_cast<size_t>(num) * 4, 16u));
+    mUniqueIDTableNum = num;
+}
+
 void nCollision::cGeometryJointGroup::copy(const nCollision::cObjectBase& src) {
     copyEx(static_cast<const nCollision::cGeometryJointGroup&>(src), false, true, true);
+}
+
+void nCollision::cGeometryJointGroup::copyEx(const nCollision::cCollisionNode& src, bool FlgSkipEditDTI, bool FlgGeometryInsideDataCopy) {
+    copyEx(static_cast<const nCollision::cGeometryJointGroup&>(src), FlgSkipEditDTI, true, true);
+}
+
+void nCollision::cGeometryJointGroup::callbackGeometryAdd(u32 ElementIndex) {
+    nCollision::cGeometryJoint* pAddGeometry = static_cast<nCollision::cGeometryJoint*>(getGeometryClass(ElementIndex));
+    if (pAddGeometry == nullptr) {
+        return;
+    }
+    pAddGeometry->setAttachModel(mpAttachModel);
+    pAddGeometry->setFreeObjectByDTI(mGeometryFreeObjectDTI.getRegistDTI());
+}
+
+void nCollision::cGeometryJointGroup::copyEx(const nCollision::cGeometryJointGroup& src, bool FlgGeometryInsideDataCopy, bool FlgCopyFreeFlag, bool FlgCopyFreeSpace) {
+    if (!src.isKindOf(DTI)) {
+        return;
+    }
+    cCollisionNode::copyEx(src, true, false);
+    mpAttachModel = src.mpAttachModel;
+    if (FlgCopyFreeSpace) {
+        if (mpFreeObject) {
+            if (src.mpFreeObject) {
+                if (mpFreeObject->getDTI().getID() == src.mpFreeObject->getDTI().getID()) {
+                    ::nCollision::copyObject(src.mpFreeObject, mpFreeObject, false, 3);
+                } else {
+                    if (mpFreeObject) {
+                        delete mpFreeObject;
+                        mpFreeObject = nullptr;
+                    }
+                    mpFreeObject = ::nCollision::createCloneObject(src.mpFreeObject, false, 3);
+                }
+            } else {
+                delete mpFreeObject;
+                mpFreeObject = nullptr;
+            }
+        } else if (src.mpFreeObject) {
+            mpFreeObject = ::nCollision::createCloneObject(src.mpFreeObject, false, 3);
+        }
+    }
+    if (FlgGeometryInsideDataCopy) {
+        const u32 GeometryNum = getGeometryNum();
+        for (u32 i = 0; i < GeometryNum; i++) {
+            const nCollision::cGeometryJoint* pSrcGeometry;
+            if (src.mGeometryArray.size() <= i) {
+                pSrcGeometry = nullptr;
+            } else {
+                pSrcGeometry = static_cast<const nCollision::cGeometryJoint*>(src.mGeometryArray[i]);
+            }
+            nCollision::cGeometryJoint* pDestGeometry;
+            if (mGeometryArray.size() <= i) {
+                pDestGeometry = nullptr;
+            } else {
+                pDestGeometry = static_cast<nCollision::cGeometryJoint*>(mGeometryArray[i]);
+            }
+            if (pSrcGeometry) {
+                if (!pDestGeometry) {
+                    pDestGeometry = static_cast<nCollision::cGeometryJoint*>(mpEditDTI->newInstance());
+                }
+                pDestGeometry->copyEx(*pSrcGeometry, FlgCopyFreeFlag, FlgCopyFreeSpace);
+            }
+        }
+    }
+    const u32 count = src.mUniqueIDTableNum;
+    if (mUniqueIDTableNum != count) {
+        u32* oldTable = mpUniqueIDTable;
+        if (oldTable) {
+            MtMemoryAllocator::getAllocator(DTI)->memFree(oldTable);
+            mpUniqueIDTable = nullptr;
+        }
+        size_t bytes = count * sizeof(u32);
+        mpUniqueIDTable = static_cast<u32*>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(bytes, 16));
+        mUniqueIDTableNum = count;
+    }
+    for (u32 i = 0; i < mUniqueIDTableNum; i++) {
+        u32 value;
+        if (src.mUniqueIDTableNum <= i) {
+            value = INVALID_ID;
+        } else {
+            value = src.mpUniqueIDTable[i];
+        }
+        if (mUniqueIDTableNum <= i) {
+        } else {
+            mpUniqueIDTable[i] = value;
+        }
+    }
+    nCollision::cMotionSequenceSupport* sourceSupport = src.mpMotionSequenceSupport;
+    if (sourceSupport) {
+        if (!mpMotionSequenceSupport) {
+            mpMotionSequenceSupport = new (16u) nCollision::cMotionSequenceSupport;
+            sourceSupport = src.mpMotionSequenceSupport;
+        }
+        if (mpMotionSequenceSupport) {
+            mpMotionSequenceSupport->mFlgActive = sourceSupport->mFlgActive;
+            mpMotionSequenceSupport->mNowSequenceBit = 0;
+            mpMotionSequenceSupport->mTargetBeforeMotionNo = 0;
+            mpMotionSequenceSupport->mTargetBeforeMotionFrame = 0.0f;
+            mpMotionSequenceSupport->mBitCheckRule = sourceSupport->mBitCheckRule;
+            mpMotionSequenceSupport->mTargetMotionListIndex = sourceSupport->mTargetMotionListIndex;
+            mpMotionSequenceSupport->mTargetMotionSequencePageNo = sourceSupport->mTargetMotionSequencePageNo;
+            mpMotionSequenceSupport->mTargetSequenceBit = sourceSupport->mTargetSequenceBit;
+        }
+    } else if (mpMotionSequenceSupport) {
+        mpMotionSequenceSupport->mFlgActive = false;
+    }
 }
 
 void nCollision::cGeometryJointGroup::move() {
@@ -1721,6 +2058,34 @@ void nCollision::cGeometryJointGroup::move() {
         setActive(FlgActive);
     }
     nCollision::cCollisionNode::move();
+}
+
+void nCollision::cGeometryJointGroup::setAttachModel(uModel* pAttachModel) {
+    if (mpAttachModel == pAttachModel) {
+        return;
+    }
+    mpAttachModel = pAttachModel;
+    const u32 GeometryNum = mGeometryArray.length();
+    for (u32 i = 0; i < GeometryNum; i++) {
+        nCollision::cGeometryJoint* pNowGeometry = static_cast<nCollision::cGeometryJoint*>(getGeometryClass(i));
+        if (pNowGeometry == nullptr) {
+            continue;
+        }
+        pNowGeometry->setAttachModel(pAttachModel);
+        pNowGeometry->updateAttachGeometry();
+    }
+    const u32 SweptGeometryNum = mGeometryArray.length();
+    for (u32 i = 0; i < SweptGeometryNum; i++) {
+        nCollision::cGeometryJoint* pNowGeometry = static_cast<nCollision::cGeometryJoint*>(getGeometryClass(i));
+        if (pNowGeometry == nullptr) {
+            continue;
+        }
+        pNowGeometry->restoreSweptSphere();
+    }
+}
+
+uModel* nCollision::cGeometryJointGroup::getAttachModel() const {
+    return mpAttachModel;
 }
 
 bool nCollision::cGeometryJointGroup::isActive() const {
@@ -1743,24 +2108,6 @@ void nCollision::cGeometryJointGroup::setActive(bool FlgSetActive) {
         }
     }
     mFlgActive = FlgSetActive;
-}
-
-void nCollision::cGeometryJointGroup::copyEx(const nCollision::cCollisionNode& src, bool FlgSkipEditDTI, bool FlgGeometryInsideDataCopy) {
-    copyEx(static_cast<const nCollision::cGeometryJointGroup&>(src), FlgSkipEditDTI, true, true);
-}
-
-void nCollision::cGeometryJointGroup::callbackGeometryAdd(u32 ElementIndex) {
-    nCollision::cGeometryJoint* pAddGeometry = static_cast<nCollision::cGeometryJoint*>(getGeometryClass(ElementIndex));
-    if (pAddGeometry == nullptr) {
-        return;
-    }
-    pAddGeometry->setAttachModel(mpAttachModel);
-    pAddGeometry->setFreeObjectByDTI(mGeometryFreeObjectDTI.getRegistDTI());
-}
-
-__attribute__((weak)) void nCollision::cGeometryJointGroup::copyEx(const nCollision::cGeometryJointGroup& src, bool FlgGeometryInsideDataCopy, bool FlgCopyFreeFlag, bool FlgCopyFreeSpace) {
-    DDON_STUB("nCollision::cGeometryJointGroup::copyEx")
-    /* stub */
 }
 
 MtObject* nCollision::cGeometryJointGroup::getFreeObject() const {
@@ -1793,166 +2140,61 @@ MtGeomConvex* nCollision::cGeometryJointGroup::getAttachGeometryFromIndex(u32 Ta
     }
 }
 
-void nCollision::cGeometryJointGroup::setAttachModel(uModel* pAttachModel) {
-    if (mpAttachModel == pAttachModel) {
-        return;
-    }
-    mpAttachModel = pAttachModel;
-    const u32 GeometryNum = mGeometryArray.length();
-    for (u32 i = 0; i < GeometryNum; i++) {
-        nCollision::cGeometryJoint* pNowGeometry = static_cast<nCollision::cGeometryJoint*>(getGeometryClass(i));
-        if (pNowGeometry == nullptr) {
-            continue;
+const MtDTI& nCollision::cObjectBase::getDTI() const {
+    return nCollision::cObjectBase::DTI;
+}
+
+const MtDTI& nCollision::cGeometry::getDTI() const {
+    return nCollision::cGeometry::DTI;
+}
+
+const MtDTI& nCollision::cGeometryExpansion::getDTI() const {
+    return nCollision::cGeometryExpansion::DTI;
+}
+
+const MtDTI& nCollision::cCollisionNode::getDTI() const {
+    return nCollision::cCollisionNode::DTI;
+}
+
+const MtDTI& nCollision::cCollisionNodeObject::getDTI() const {
+    return nCollision::cCollisionNodeObject::DTI;
+}
+
+u32 nCollision::cCollisionNodeObject::addGeometry(MtGeomConvex* pGeomConvex, bool FlgEnableDeepCopy) {
+    return this->::nCollision::cCollisionNode::addGeometry(pGeomConvex, FlgEnableDeepCopy);
+}
+
+u32 nCollision::cCollisionNodeObject::setGeometry(MtGeomConvex* pGeomConvex, u32 RegistArrayIndex, bool FlgEnableDeepCopy) {
+    if (mpEditDTI != nullptr) {
+        if (RegistArrayIndex < mGeometryArray.mLength) {
+            if (mGeometryArray.mpArray[RegistArrayIndex] != nullptr) {
+                static_cast<nCollision::cGeometry*>(mGeometryArray.mpArray[RegistArrayIndex])->registGeometry(pGeomConvex, FlgEnableDeepCopy);
+            } else {
+                addGeometry(pGeomConvex, FlgEnableDeepCopy);
+            }
+        } else {
+            addGeometry(pGeomConvex, FlgEnableDeepCopy);
         }
-        pNowGeometry->setAttachModel(pAttachModel);
-        pNowGeometry->updateAttachGeometry();
+        return RegistArrayIndex;
+    } else {
+        return 0xFFFFFFFF;
     }
-    const u32 SweptGeometryNum = mGeometryArray.length();
-    for (u32 i = 0; i < SweptGeometryNum; i++) {
-        nCollision::cGeometryJoint* pNowGeometry = static_cast<nCollision::cGeometryJoint*>(getGeometryClass(i));
-        if (pNowGeometry == nullptr) {
-            continue;
-        }
-        pNowGeometry->restoreSweptSphere();
-    }
-}
-
-uModel* nCollision::cGeometryJointGroup::getAttachModel() const {
-    return mpAttachModel;
-}
-
-void nCollision::cGeometryJointGroup::setUniqueIDTableNumForInside(u32 num) {
-    if (mUniqueIDTableNum == num) {
-        return;
-    }
-    u32* t0 = mpUniqueIDTable;
-    if (t0 != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::nCollision::cGeometryJointGroup::DTI)->memFree(static_cast<void*>(t0));
-        mpUniqueIDTable = nullptr;
-    }
-    mpUniqueIDTable = static_cast<u32*>(::MtMemoryAllocator::getAllocator(::nCollision::cGeometryJointGroup::DTI)->memAlloc(static_cast<size_t>(num) * 4, 16u));
-    mUniqueIDTableNum = num;
-}
-
-u32 nCollision::cGeometryJointGroup::getUniqueIDTableNumForInside() {
-    return mUniqueIDTableNum;
-}
-
-void nCollision::cGeometryJointGroup::setUniqueIDTableForInside(u32 UniqueID, u32 TargetIndex) {
-    if (TargetIndex < mUniqueIDTableNum) {
-        mpUniqueIDTable[TargetIndex] = UniqueID;
-    }
-}
-
-u32 nCollision::cGeometryJointGroup::getUniqueIDTableForInside(u32 TargetIndex) {
-    return mpUniqueIDTable[TargetIndex];
-}
-
-MtObject* nCollision::cGeometryJointGroup::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::cGeometryJointGroup(static_cast<const MtDTI*>(&::nCollision::cGeometryJoint::DTI));
 }
 
 const MtDTI& nCollision::cMotionSequenceSupport::getDTI() const {
     return nCollision::cMotionSequenceSupport::DTI;
 }
 
-nCollision::cMotionSequenceSupport::~cMotionSequenceSupport() {
+const MtDTI& nCollision::cGeometryJoint::getDTI() const {
+    return nCollision::cGeometryJoint::DTI;
 }
 
-void nCollision::cMotionSequenceSupport::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "mFlgActive", &mFlgActive, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Rule", &mBitCheckRule, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "MotionListNo", &mTargetMotionListIndex, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "SequencePageNo", &mTargetMotionSequencePageNo, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mTargetSequenceBit[Hex]", &mTargetSequenceBit, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mTargetSequenceBit[Bit]", &mTargetSequenceBit, 2u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mNowSequenceBit", &mNowSequenceBit, 2u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mTargetBeforeMotionNo", &mTargetBeforeMotionNo, 2u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mTargetBeforeMotionFrame", &mTargetBeforeMotionFrame, 2u, 0u);
+const MtDTI& nCollision::cCollisionNodeGroup::getDTI() const {
+    return nCollision::cCollisionNodeGroup::DTI;
 }
 
-MtObject* nCollision::cMotionSequenceSupport::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::cMotionSequenceSupport;
-}
-
-const MtDTI& nCollision::cObjectBase::getDTI() const {
-    return nCollision::cObjectBase::DTI;
-}
-
-nCollision::cObjectBase::~cObjectBase() {
-}
-
-void nCollision::cObjectBase::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "Active", &mFlgActive, 0u, 0u);
-}
-
-bool nCollision::cObjectBase::load(MtDataReader& r, MtStream& in) {
-    u32 t0 = r.mSeekPt;
-    u32 t1 = r.mBufsiz;
-    if (t0 >= t1) {
-        if (r.refill()) {
-            u32 t3 = r.mSeekPt;
-            u8* t4 = r.mBuffer;
-            u8 t5 = t4[r.mSeekPt];
-            r.mSeekPt = t3 + 1u;
-            mFlgActive = t5 != 0;
-            return true;
-        } else {
-            mFlgActive = false;
-            return true;
-        }
-    } else {
-        u8* t4 = r.mBuffer;
-        u8 t5 = t4[r.mSeekPt];
-        r.mSeekPt = t0 + 1u;
-        mFlgActive = t5 != 0;
-        return true;
-    }
-}
-
-bool nCollision::cObjectBase::save(MtDataWriter& w, MtStream& out) {
-    bool t0 = mFlgActive;
-    if (w.mSeekPt >= w.mBufsiz) {
-        w.flush();
-    }
-    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
-    w.mSeekPt = w.mSeekPt + 1u;
-    return true;
-}
-
-void nCollision::cObjectBase::move() {
-}
-
-void nCollision::cObjectBase::copy(const nCollision::cObjectBase& src) {
-    mFlgActive = src.mFlgActive;
-}
-
-bool nCollision::cObjectBase::isActive() const {
-    return mFlgActive;
-}
-
-void nCollision::cObjectBase::setActive(bool FlgSetActive) {
-    mFlgActive = FlgSetActive;
-}
-
-bool nCollision::cObjectBase::isDisp() const {
-    return false;
-}
-
-void nCollision::cObjectBase::setDisp(bool FlgDisp) {
-}
-
-void nCollision::cObjectBase::setDummyU32(u32 num) {
-}
-
-void nCollision::cObjectBase::setDummyBool(bool flg) {
-}
-
-void nCollision::cObjectBase::setDummyString(const MtString& str) {
-}
-
-MtObject* nCollision::cObjectBase::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::cObjectBase;
+const MtDTI& nCollision::cGeometryJointGroup::getDTI() const {
+    return nCollision::cGeometryJointGroup::DTI;
 }
 
 inline nCollision::cMotionSequenceSupport::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

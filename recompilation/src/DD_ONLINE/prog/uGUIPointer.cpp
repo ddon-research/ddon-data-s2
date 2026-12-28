@@ -33,8 +33,14 @@
 
 extern const MtVector2 elf_pick_offset_25b1458 __asm__("_ZL11pick_offset") __attribute__((visibility("hidden")));
 
-const MtDTI& uGUIPointer::getDTI() const {
-    return uGUIPointer::DTI;
+static const MtVector2 pick_offset(-4.0f, -4.0f);
+
+inline uGUIPointer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPointer::MyDTI uGUIPointer::DTI("uGUIPointer", &::uGUIBase::DTI, 3200ul, 0u, 0u);
+
+MtObject* uGUIPointer::MyDTI::newInstance() const {
+    return new (16u) uGUIPointer;
 }
 
 void* uGUIPointer::operator new(size_t sz, u32 align) {
@@ -60,6 +66,18 @@ bool uGUIPointer::loadResource() {
         return false;
     }
     return true;
+}
+
+void uGUIPointer::kill() {
+    this->uGUIBase::kill();
+}
+
+void uGUIPointer::move() {
+    this->uGUIBase::move();
+}
+
+void uGUIPointer::draw(cDraw* pDraw) {
+    this->uGUIBase::draw(pDraw);
 }
 
 void uGUIPointer::setup() {
@@ -107,21 +125,69 @@ void uGUIPointer::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPointer::updateInit);
 }
 
-void uGUIPointer::kill() {
-    this->uGUIBase::kill();
+void uGUIPointer::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPointer::updateWait);
 }
 
-void uGUIPointer::move() {
-    this->uGUIBase::move();
+void uGUIPointer::updateWait() {
+    if (!isDraw()) {
+        return;
+    }
+    const f32 delta_time = getDeltaTime();
+    if (mPos.update(delta_time)) {
+        const MtVector2& pos = mPos.getPosVec2();
+        cGUIUtility::setPos(mpInstNullPointer, MtVector4(pos.x, pos.y, 0.0f, 0.0f));
+    }
+    if (mHideTimer != 0.0f) {
+        mHideTimer -= delta_time;
+        if (mHideTimer <= 0.0f) {
+            mHideTimer = 0.0f;
+            setDraw(false);
+            mBasePos = MtVector2::Zero;
+            if (!mIsCatch) {
+                mOffset = MtVector2::Zero;
+            }
+            mPos.setPos(MtVector2::Zero);
+        }
+    }
+    if (cGUIUtility::isVisible(mpInstNullItemIcon)) {
+        mIcon.update();
+    }
+    if (cGUIUtility::isVisible(mpInstNullSkillIcon)) {
+        mSkillIcon.update();
+    }
 }
 
-void uGUIPointer::draw(cDraw* pDraw) {
-    this->uGUIBase::draw(pDraw);
-}
-
-__attribute__((weak)) void uGUIPointer::setPointerPos(const MtVector2& pos, s32 frame) {
-    DDON_STUB("uGUIPointer::setPointerPos")
-    /* stub */
+void uGUIPointer::setPointerPos(const MtVector2& pos, s32 frame) {
+    if (pos == MtVector2::Zero) {
+        return;
+    }
+    mBasePos = pos;
+    const MtVector2 move_pos = mBasePos + mOffset;
+    if (frame == 0 || !isDraw()) {
+        mPos.setPos(move_pos);
+        cGUIUtility::setPos(mpInstNullPointer, MtVector4(move_pos, 0.0f, 0.0f));
+    } else {
+        const MtVector2 target = mPos.getTargetPosVec2();
+        const f32 length_sq = (move_pos - target).lengthSq();
+        if (length_sq > 0.0f) {
+            if (length_sq > 90000.0f) {
+                mPos.start(move_pos, 4.0f);
+            } else {
+                if (static_cast<f32>(frame) > 0.0f) {
+                    mPos.start(move_pos, static_cast<f32>(frame));
+                } else {
+                    mPos.mPos = move_pos;
+                    mPos.mTimer = 0.0f;
+                }
+            }
+        }
+    }
+    if (mIsDrawGuide) {
+        cGUIUtility::setPos(mpInstNullGuide, MtVector4(move_pos, 0.0f, 0.0f));
+    }
+    mHideTimer = 0.0f;
+    setDraw(true);
 }
 
 void uGUIPointer::hideReq(u32 uPrio) {
@@ -163,9 +229,31 @@ void uGUIPointer::pickSkill(u32 skill_id, u32 type, u32 lv, u32 uPrio) {
     mDrawIconFlag = 2;
 }
 
-__attribute__((weak)) void uGUIPointer::setGuide(MT_CTSTR msg, u32 uPrio, nKeyCustom::KB_CUSTOM keyCustom) {
-    DDON_STUB("uGUIPointer::setGuide")
-    /* stub */
+void uGUIPointer::setGuide(MT_CTSTR msg, u32 uPrio, nKeyCustom::KB_CUSTOM keyCustom) {
+    mGuideMsg = msg;
+    mGuideKeyCustom = keyCustom;
+    setObjectMessage(mpObjMsgGuide, msg, 0, false);
+    const f32 base_size = mpObjMsgGuide ? mpObjMsgGuide->getMessageWidth() : 0.0f;
+    if (keyCustom != nKeyCustom::KEY_CUSTOM_NOTHING) {
+        const f32 icon_size = 16.0f;
+        const f32 size = base_size + icon_size;
+        setGuideSize(size);
+        cGUIUtility::setPosX(mpObjMsgGuide, icon_size * 0.5f);
+        nGUIExt::StringKeyCustomIconTag icon_tag;
+        cGUIUtility::getKeyIconTag(icon_tag, keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE_ALL, cGUIUtility::ICON_TAG_JOINT_TYPE_PLUS, 0);
+        setObjectMessage(mpObjMsgGuideButton, icon_tag.ptr(), 0, false);
+        cGUIUtility::setPosX(mpObjMsgGuideButton, (icon_size - base_size) * 0.5f);
+    } else {
+        setGuideSize(base_size);
+        cGUIUtility::setPosX(mpObjMsgGuide, 0.0f);
+        setObjectMessage(mpObjMsgGuideButton, "", 0, false);
+    }
+    const MtVector2 pos = mBasePos + mOffset;
+    cGUIUtility::setPos(mpInstNullGuide, MtVector4(pos.x, pos.y, 0.0f, 0.0f));
+    cGUIUtility::setPosY(mpInstAnimGuide, mGuideMsgHeight);
+    setInstanceVisible(mpInstAnimGuide, true);
+    mRequestGuidePrio = uPrio;
+    mIsDrawGuide = true;
 }
 
 void uGUIPointer::setGuideMsg(MT_CTSTR msg, u32 height_type, nKeyCustom::KB_CUSTOM keyCustom, bool isForceDraw) {
@@ -324,20 +412,7 @@ bool uGUIPointer::isForceSamplerLinear(cGUIObject* pObj) const {
     }
 }
 
-void uGUIPointer::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPointer::updateWait);
-}
-
-__attribute__((weak)) void uGUIPointer::updateWait() {
-    DDON_STUB("uGUIPointer::updateWait")
-    /* stub */
-}
-
-inline uGUIPointer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPointer::MyDTI uGUIPointer::DTI("uGUIPointer", &::uGUIBase::DTI, 3200ul, 0u, 0u);
-
-MtObject* uGUIPointer::MyDTI::newInstance() const {
-    return new (16u) uGUIPointer;
+const MtDTI& uGUIPointer::getDTI() const {
+    return uGUIPointer::DTI;
 }
 

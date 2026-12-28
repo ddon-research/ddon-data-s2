@@ -236,6 +236,38 @@ inline uGUIEntryBoard::cData::cData() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sMenu.h"
+#include "uGUIEntryBoardInfo.h"
+
+inline void uGUIEntryBoard::evChangeWindow() {
+    uGUIEntryBoardInfo* pUnitEntryBoardInfo = static_cast<uGUIEntryBoardInfo*>(sMenu::getInstance()->getMenuEntryBoardItem()->getGUI());
+    if (pUnitEntryBoardInfo != nullptr) {
+        pUnitEntryBoardInfo->reqCancel();
+    }
+}
+
+inline void uGUIEntryBoard::evPageMove() {
+    if (eventCheckWindow()) {
+        evChangeWindow();
+    }
+    sMenu::getInstance()->getMenuEntryBoardItemList()->setPage(mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() : 0);
+}
+
+inline bool uGUIEntryBoard::eventCheckWindow() {
+    uGUIEntryBoardInfo* pUnitEntryBoardInfo = static_cast<uGUIEntryBoardInfo*>(sMenu::getInstance()->getMenuEntryBoardItem()->getGUI());
+    if (pUnitEntryBoardInfo != nullptr) {
+        switch (pUnitEntryBoardInfo->getProc()) {
+        case uGUIEntryBoardInfo::PR_SELECT:
+            setInputEvent(INPUTEVENT_CHANGE_WINDOW);
+            return true;
+        case uGUIEntryBoardInfo::PR_POPUP:
+            return true;
+        default:
+            break;
+        }
+    }
+    return false;
+}
 
 inline MtAllocator* uGUIEntryBoard::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIEntryBoard::DTI);

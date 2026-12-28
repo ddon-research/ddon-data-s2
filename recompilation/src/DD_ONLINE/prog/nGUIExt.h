@@ -391,13 +391,35 @@ inline void nGUIExt::OcdIconParam::init() {
     mIconAnim = OCD_ICON_ANIM_NONE;
 }
 
+inline void nGUIExt::stLearnNormalSkill::clear() {
+    mSkillNo = 0xffffffff;
+    mNextSkillNo = 0xffffffff;
+    mSkillLv = nHuman::HM_SKILL_LV_NONE;
+    mType = nGUIExt::LNSKILL_TYPE_DEFAULT;
+}
+
+inline void nGUIExt::stNormalSkill::clear() {
+    // unproven
+    mSkillNo = static_cast<u32>(-1);
+    mSkillLv = nHuman::HM_SKILL_LV_NONE;
+}
+
 inline void nGUIExt::stWindowActive::clear() {
     mMgrNo = -1;
     mPrio = 0u;
 }
 
+inline nGUIExt::WINDOWACTIVE_PRIO nGUIExt::stWindowActive::getPrio() const {
+    return static_cast<nGUIExt::WINDOWACTIVE_PRIO>(mPrio);
+}
+
 inline bool nGUIExt::stWindowActive::isInvalid() const {
     return this->mMgrNo < 0;
+}
+
+inline void nGUIExt::stWindowActive::set(const nGUIExt::stWindowActive& Window) {
+    mMgrNo = Window.mMgrNo;
+    mPrio = Window.mPrio;
 }
 
 inline void nGUIExt::stWindowActive::setMgrNo(s32 MgrNo) {

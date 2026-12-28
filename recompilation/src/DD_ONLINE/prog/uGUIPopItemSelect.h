@@ -303,8 +303,42 @@ inline uGUIPopItemSelect::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIPopItemSelect::addBlank() {
+    addInfo(new (16u) cListInfo());
+}
+
+inline sItemManager::cItemBag::ITEM_CATEGORY uGUIPopItemSelect::getItemCategory(nCharacterData::ITEM_BAG_TYPE bag_type) {
+    return bag_type == nCharacterData::ITEM_BAG_TYPE_PL ? sItemManager::cItemBag::ITEM_CATEGORY_ARMS_ITEM : sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
+}
+
+inline sItemManager::cItemBag::ITEM_CATEGORY uGUIPopItemSelect::getJobItemCategory(nCharacterData::ITEM_BAG_TYPE bag_type) {
+    return bag_type == nCharacterData::ITEM_BAG_TYPE_PL ? sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM : sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
+}
+
 inline uGUIPopItemSelect::cListInfo* uGUIPopItemSelect::getListInfo(u32 index) {
     return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline uGUIPopItemSelect::cListInfo* uGUIPopItemSelect::getListInfo() {
+    return getListInfo(mList.mListCtrl.getListPos());
+}
+
+inline MT_CTSTR uGUIPopItemSelect::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline uGUIPopItemSelect::cListInfo::cListInfo(cItemParam* pParam, nCharacterData::ITEM_BAG_TYPE bag_type, bool isEnable) : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    mpParam = pParam;
+    mBagType = bag_type;
+    mIsEnable = isEnable;
+}
+
+inline MtAllocator* uGUIPopItemSelect::cListInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uGUIPopItemSelect::stList::stList() : mpInstAnimMask(nullptr), mOffset(0) {
 }
 
 inline MtAllocator* uGUIPopItemSelect::getAllocator() {

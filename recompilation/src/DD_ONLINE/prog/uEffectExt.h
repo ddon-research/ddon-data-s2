@@ -738,6 +738,68 @@ inline void* uEffectExtWorldOffset::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cParticleGenerator.h"
+#include "../../XFramework/cParticleManager.h"
+
+inline void uEffectExt::forceStartLimitedRestart() {
+    for (cParticleManager* pManager = mpManager; pManager != nullptr; pManager = pManager->getNext()) {
+        if (pManager->isLimitedRestart()) {
+            pManager->releaseLimitedRestart();
+        }
+    }
+}
+
+inline u32 uEffectExt::getLimitedRestartNum() {
+    u32 LimitedRestartNum = 0;
+    for (cParticleManager* pManager = mpManager; pManager != nullptr; pManager = pManager->getNext()) {
+        if (pManager->isLimitedRestart()) {
+            LimitedRestartNum++;
+        }
+    }
+    return LimitedRestartNum;
+}
+
+inline f32 uEffectExt::getProcessReduceCoef() {
+    return mProcessTransparencyCoef;
+}
+
+inline bool uEffectExt::getZoneCheckPosFromGenerator(MtVector3& ckPos, cParticleManager* pManager) const {
+    if (pManager != nullptr) {
+        cParticleGenerator* pGenerator = static_cast<cParticleGenerator*>(pManager->cast(cParticleGenerator::DTI));
+        if (pGenerator != nullptr) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool uEffectExt::getZoneCheckPosFromUnit(MtVector3& ckPos) const {
+    if (mpParent != nullptr && mpParent->isEnable()) {
+        if (isParentModel()) {
+            uModel* pParent = static_cast<uModel*>(mpParent);
+            uModel::Joint* pJnt = pParent->getJointFromNo(mParentNo);
+            if (pJnt != nullptr) {
+                ckPos = pJnt->getWorldPos();
+                return true;
+            }
+        }
+        ckPos = mpParent->getWorldPos();
+        return true;
+    }
+    ckPos = mPos;
+    return true;
+}
+
+inline bool uEffectExt::isForceStartLimitedRestart(u32 LimitedRestartNum) {
+    return mGeneratorMoveNum == LimitedRestartNum;
+}
+
+inline void uEffectExt::moveLimitedRestart() {
+    u32 LimitedRestartNum = getLimitedRestartNum();
+    if (isForceStartLimitedRestart(LimitedRestartNum)) {
+        forceStartLimitedRestart();
+    }
+}
 
 inline void uEffectExt::setCameraEventOffFlag(bool flag) {
     mCameraEventOff = flag;
@@ -771,6 +833,14 @@ inline void uEffectExt::setParentDrawModeDefault(bool flag) {
     mParentDrawModeDefault = flag;
 }
 
+inline void uEffectExt::setProcessReduceEnd() {
+    mProcessReduceFlag = PRT_UP;
+}
+
+inline void uEffectExt::setProcessReduceStart() {
+    mProcessReduceFlag = PRT_DOWN;
+}
+
 inline void uEffectExt::setQuakeCancel(bool flag) {
     mQuakeCancel = flag;
 }
@@ -779,6 +849,19 @@ inline void uEffectExt::setSucceedParam(uEffectExt* pUnit) {
     if (pUnit != nullptr) {
         setOthersTransparencyPercentage(pUnit->getOthersTransparencyPercentage());
     }
+}
+
+inline void uEffectExt::setupBlendColor(uEffectExt::stColor16& dstColor, uEffectExt::stColorAttr& dstAttr, f32 colorBlend, f32 intensity, f32 intensityBlend, const MtColor& color) {
+    dstAttr.ColorBlend = static_cast<u32>(colorBlend * 256.0f);
+    dstAttr.IntensityBlend = static_cast<u32>(intensityBlend * 256.0f);
+    dstAttr.Intensity = static_cast<u32>(intensity * 256.0f) * dstAttr.IntensityBlend;
+    dstColor.mulRGB(color, dstAttr.ColorBlend);
+    dstColor.A = static_cast<u32>(color.a * 256.0f) / 255;
+}
+
+inline void uEffectExt::storeWindParamFromZone(u32 no, const MtVector3& ckPos) {
+    CORRECT_WIND_PARAM::ZONE_WIND_PARAM* pZoneParam = &mCorrectWindParam.mpZoneWindParam[no];
+    pZoneParam->mFlag = 0;
 }
 
 inline uEffectExt::CORRECT_COLOR_PARAM::CORRECT_COLOR_PARAM() {
@@ -794,9 +877,31 @@ inline uEffectExt::CORRECT_COLOR_PARAM::CORRECT_COLOR_PARAM() {
     mTransparency = 0x100;
 }
 
+inline void uEffectExt::CORRECT_COLOR_PARAM::setGeneralColor(const MtColor& color, f32 rate, f32 alpha_rate, u32 mode) {
+    mGeneralParam.mRate = static_cast<u32>(rate * 256.0f);
+    mGeneralParam.mColor.R = color.r * mGeneralParam.mRate;
+    mGeneralParam.mColor.G = color.g * mGeneralParam.mRate;
+    mGeneralParam.mColor.B = color.b * mGeneralParam.mRate;
+    mGeneralParam.mColor.A = static_cast<u32>(alpha_rate * 256.0f);
+    mGeneralParam.mMode = mode;
+}
+
+inline f32 uEffectExt::CORRECT_COLOR_PARAM::ZONE_PARAM::getShadowRate() {
+    return mShadowRate;
+}
+
 inline uEffectExt::CORRECT_WIND_PARAM::CORRECT_WIND_PARAM() {
     mpZoneWindParam = nullptr;
     mZoneWindParamNum = 0;
+}
+
+inline uEffectExt::CORRECT_WIND_PARAM::ZONE_WIND_PARAM::ZONE_WIND_PARAM() {
+    mFlag = 0;
+    mDirection = MtVector3::Zero;
+}
+
+inline void* uEffectExt::CORRECT_WIND_PARAM::ZONE_WIND_PARAM::operator new[](size_t s) {
+    return uEffectExt::getAllocator()->memAlloc(s, 16);
 }
 
 inline uEffectExt::cRequestDispCtrlFlagCtrl::cRequestDispCtrlFlagCtrl() {
@@ -816,6 +921,65 @@ inline void uEffectExt::cRequestDispCtrlFlagCtrl::init(uEffectExt* pOwner) {
 
 inline void uEffectExt::cRequestDispCtrlFlagCtrl::setDispCtrlFlag(u32 set) {
     mDispCtrlFlag = set;
+}
+
+inline void uEffectExt::stColor16::eqRGB(const MtColor& val) {
+    R = val.r;
+    G = val.g;
+    B = val.b;
+}
+
+inline void uEffectExt::stColor16::mulRGB(u32 rate) {
+    R = R * rate;
+    G = G * rate;
+    B = B * rate;
+}
+
+inline void uEffectExt::stColor16::mulRGB(const MtColor& val, u32 rate) {
+    R = val.r * rate;
+    G = val.g * rate;
+    B = val.b * rate;
+}
+
+inline uEffectExt::stColor16& uEffectExt::stColor16::operator=(u32 val) {
+    // unproven
+    R = val;
+    G = val;
+    B = val;
+    A = val;
+    return *this;
+}
+
+inline uEffectExt::stColorAttr& uEffectExt::stColorAttr::operator=(u16 val) {
+    // unproven
+    Intensity = val;
+    ColorBlend = val;
+    IntensityBlend = val;
+    return *this;
+}
+
+inline MtAllocator* uEffectExtNoPause::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uEffectExtNoPause::DTI);
+}
+
+inline void* uEffectExtNoPause::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uEffectExtNoPause::DTI.::MtDTI::getID());
+}
+
+inline uEffectExtNoPause::uEffectExtNoPause() {
+    // unproven
+}
+
+inline MtAllocator* uEffectExtWorldOffset::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uEffectExtWorldOffset::DTI);
+}
+
+inline void* uEffectExtWorldOffset::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uEffectExtWorldOffset::DTI.::MtDTI::getID());
+}
+
+inline uEffectExtWorldOffset::uEffectExtWorldOffset() {
+    // unproven
 }
 
 inline MtAllocator* uEffectExt::getAllocator() {

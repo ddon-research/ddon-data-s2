@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::UserProfileContentModifyAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::UserProfileContentModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::UserProfileContentModifyReqCtx::getDTI() const {
-    return nCaplink::UserProfileContentModifyReqCtx::DTI;
+nCaplink::UserProfileContentModifyReqCtx::MyDTI nCaplink::UserProfileContentModifyReqCtx::DTI("UserProfileContentModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
+
+MtObject* nCaplink::UserProfileContentModifyReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserProfileContentModifyReqCtx;
 }
 
 void* nCaplink::UserProfileContentModifyReqCtx::operator new(size_t sz, u32 align) {
@@ -119,14 +119,6 @@ void nCaplink::UserProfileContentModifyReqCtx::request() {
     }
 }
 
-inline nCaplink::UserProfileContentModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::UserProfileContentModifyReqCtx::MyDTI nCaplink::UserProfileContentModifyReqCtx::DTI("UserProfileContentModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
-
-MtObject* nCaplink::UserProfileContentModifyReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::UserProfileContentModifyReqCtx;
-}
-
 void nCaplink::UserProfileContentModifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -162,5 +154,13 @@ void nCaplink::UserProfileContentModifyReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::UserProfileContentModifyReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::UserProfileContentModifyReqCtx::getDTI() const {
+    return nCaplink::UserProfileContentModifyReqCtx::DTI;
+}
+
+void nCaplink::UserProfileContentModifyAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

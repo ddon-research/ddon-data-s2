@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateClanMake::getDTI() const {
-    return cTalkStateClanMake::DTI;
+inline cTalkStateClanMake::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateClanMake::MyDTI cTalkStateClanMake::DTI("cTalkStateClanMake", &::cTalkState::DTI, 24ul, 0u, 0u);
+
+MtObject* cTalkStateClanMake::MyDTI::newInstance() const {
+    return new (16u) cTalkStateClanMake;
 }
 
 void* cTalkStateClanMake::operator new(size_t sz, u32 align) {
@@ -107,11 +111,7 @@ cTalkStateClanMake::~cTalkStateClanMake() {
 void cTalkStateClanMake::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateClanMake::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateClanMake::MyDTI cTalkStateClanMake::DTI("cTalkStateClanMake", &::cTalkState::DTI, 24ul, 0u, 0u);
-
-MtObject* cTalkStateClanMake::MyDTI::newInstance() const {
-    return new (16u) cTalkStateClanMake;
+const MtDTI& cTalkStateClanMake::getDTI() const {
+    return cTalkStateClanMake::DTI;
 }
 

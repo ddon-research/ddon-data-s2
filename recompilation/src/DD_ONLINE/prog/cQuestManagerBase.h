@@ -112,6 +112,11 @@ inline void* cQuestManagerBase::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cQuestManagerBase::isUpdateIndexList() const {
+    // unproven
+    return mIsReqGetQuestList;
+}
+
 inline void cQuestManagerBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cQuestManagerBase::DTI)->memFree(p_addr);
 }

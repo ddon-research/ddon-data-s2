@@ -214,10 +214,106 @@ namespace nPhysics {
     };
 }  // namespace nPhysics
 
+__attribute__((used)) inline nPhysics::List<nPhysics::Constraint::Object, 0>::~List() {
+    // unproven
+}
+
+inline void nPhysics::List<nPhysics::Constraint::Object, 0>::clear() {
+    // unproven
+    mNum = 0;
+    mBottom = nullptr;
+    mTop = nullptr;
+}
+
+__attribute__((used)) inline nPhysics::List<nPhysics::Constraint::Object, 3>::~List() {
+    // unproven
+}
+
+inline void nPhysics::List<nPhysics::Constraint::Object, 3>::clear() {
+    // unproven
+    mNum = 0;
+    mBottom = nullptr;
+    mTop = nullptr;
+}
+
+__attribute__((used)) inline nPhysics::List<nPhysics::Phantom, 0>::~List() {
+    // unproven
+}
+
+inline void nPhysics::List<nPhysics::Phantom, 0>::clear() {
+    // unproven
+    mNum = 0;
+    mBottom = nullptr;
+    mTop = nullptr;
+}
+
+__attribute__((used)) inline nPhysics::List<nPhysics::Phantom, 1>::~List() {
+    // unproven
+}
+
+inline void nPhysics::List<nPhysics::Phantom, 1>::clear() {
+    // unproven
+    mNum = 0;
+    mBottom = nullptr;
+    mTop = nullptr;
+}
+
+__attribute__((used)) inline nPhysics::List<nPhysics::RigidBody, 0>::~List() {
+    // unproven
+}
+
+inline void nPhysics::List<nPhysics::RigidBody, 0>::clear() {
+    // unproven
+    mNum = 0;
+    mBottom = nullptr;
+    mTop = nullptr;
+}
+
+__attribute__((used)) inline nPhysics::List<nPhysics::RigidBody, 1>::~List() {
+    // unproven
+}
+
+inline void nPhysics::List<nPhysics::RigidBody, 1>::clear() {
+    // unproven
+    mNum = 0;
+    mBottom = nullptr;
+    mTop = nullptr;
+}
+
+__attribute__((used)) inline nPhysics::List<nPhysics::RigidBody, 2>::~List() {
+    // unproven
+}
+
+inline void nPhysics::List<nPhysics::RigidBody, 2>::clear() {
+    // unproven
+    mNum = 0;
+    mBottom = nullptr;
+    mTop = nullptr;
+}
+
+__attribute__((used)) inline nPhysics::List<nPhysics::RigidBody, 3>::~List() {
+    // unproven
+}
+
+inline void nPhysics::List<nPhysics::RigidBody, 3>::clear() {
+    // unproven
+    mNum = 0;
+    mBottom = nullptr;
+    mTop = nullptr;
+}
+
 inline nPhysics::ListComponent<nPhysics::Constraint::Object, 4>::ListComponent() {
     // unproven
 }
 
+__attribute__((used)) inline nPhysics::ListComponent<nPhysics::Constraint::Object, 4>::~ListComponent() {
+    // unproven
+}
+
 inline nPhysics::ListComponent<nPhysics::RigidBody, 4>::ListComponent() {
+    // unproven
+}
+
+__attribute__((used)) inline nPhysics::ListComponent<nPhysics::RigidBody, 4>::~ListComponent() {
     // unproven
 }

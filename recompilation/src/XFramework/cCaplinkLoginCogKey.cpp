@@ -1,7 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
-#include <sce_atomic.h>
 #include <stdlib.h>
 #include <string.h>
 #include "cCaplinkLoginCogKey.h"
@@ -21,24 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::LoginCogKeyAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mIsLogin = false;
-    ::memset(static_cast<void*>(&mMyInfo), 0, 640ul);
-    if (mMessage.value == nullptr) {
-        return;
-    }
-    if ("" == mMessage.ptr()) {
-        return;
-    }
-    if (::sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) == 1) {
-        (::MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-    }
-    mMessage.value = nullptr;
-}
+inline nCaplink::LoginCogKeyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::LoginCogKeyReqCtx::getDTI() const {
-    return nCaplink::LoginCogKeyReqCtx::DTI;
+nCaplink::LoginCogKeyReqCtx::MyDTI nCaplink::LoginCogKeyReqCtx::DTI("LoginCogKeyReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
+
+MtObject* nCaplink::LoginCogKeyReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::LoginCogKeyReqCtx;
 }
 
 void* nCaplink::LoginCogKeyReqCtx::operator new(size_t sz, u32 align) {
@@ -95,14 +82,6 @@ void nCaplink::LoginCogKeyReqCtx::reqReauth() {
         }
         mPhase = 5;
     }
-}
-
-inline nCaplink::LoginCogKeyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::LoginCogKeyReqCtx::MyDTI nCaplink::LoginCogKeyReqCtx::DTI("LoginCogKeyReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
-
-MtObject* nCaplink::LoginCogKeyReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::LoginCogKeyReqCtx;
 }
 
 void nCaplink::LoginCogKeyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -232,5 +211,9 @@ void nCaplink::LoginCogKeyReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::LoginCogKeyReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::LoginCogKeyReqCtx::getDTI() const {
+    return nCaplink::LoginCogKeyReqCtx::DTI;
 }
 

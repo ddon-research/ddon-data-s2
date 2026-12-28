@@ -154,6 +154,76 @@ inline rSoundSequenceSe* uSoundSequenceSe::getSequenceSe() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/uModel.h"
+
+inline void uSoundSequenceSe::UpdatePtr(uModel* * ppUnit) {
+    if (*ppUnit != nullptr && !(*ppUnit)->isEnable()) {
+        *ppUnit = nullptr;
+    }
+}
+
+inline void uSoundSequenceSe::controlSePos() {
+    if (!mIsSetCallPos) {
+        return;
+    }
+    if (mpSequenceSe == nullptr) {
+        return;
+    }
+    rSoundRequest* pSrq = mpSequenceSe->getSoundRequest();
+    if (pSrq == nullptr) {
+        return;
+    }
+    setSePosition(pSrq, 0xffffffffu, static_cast<u32>(reinterpret_cast<size_t>(this)), mCallPos);
+}
+
+inline void uSoundSequenceSe::createSequenceSeWork(rSoundSequenceSe* pRes) {
+    if (mpSeqSeWork) {
+        delete[] mpSeqSeWork;
+    }
+    mpSeqSeWork = new SoundSeqWork[pRes->getDataNum()];
+    resetSequenceSeWork();
+}
+
+inline void uSoundSequenceSe::resetSequenceSeWork() {
+    if (mpSequenceSe) {
+        u32 dataNum = mpSequenceSe->getDataNum();
+        for (u32 i = 0; i < dataNum; ++i) {
+            mpSeqSeWork[i].reset();
+        }
+    }
+}
+
+inline void uSoundSequenceSe::setIsSetCallPos(bool flag) {
+    mIsSetCallPos = flag;
+}
+
+inline void uSoundSequenceSe::setJointNo(u32 jntNo) {
+    mJointNo = jntNo;
+}
+
+inline void uSoundSequenceSe::setRequestMode(s8 mode) {
+    mRequestMode = mode;
+}
+
+inline void uSoundSequenceSe::setSeqState(s8 state) {
+    mSeqState = state;
+}
+
+inline void uSoundSequenceSe::setTgtModel(uModel* pUnit) {
+    mpTgtModel = pUnit;
+}
+
+inline void uSoundSequenceSe::SoundSeqWork::reset() {
+    IsEnd = false;
+    CommandIndexNow = 0;
+    Timer = 0.0f;
+    NowVolume = 0.0f;
+    LoopIndex = 0;
+    for (u32 i = 0; i < 4; ++i) {
+        LoopStartIndex[i] = 0;
+        LoopCount[i] = 0;
+    }
+}
 
 inline MtAllocator* uSoundSequenceSe::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uSoundSequenceSe::DTI);

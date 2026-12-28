@@ -19,20 +19,20 @@
 extern template __attribute__((noinline)) void rTbl2<cCharacterEditTexturePalette>::allocData(unsigned int);
 #endif
 
-const MtDTI& cCharacterEditTexturePalette::getDTI() const {
-    return cCharacterEditTexturePalette::DTI;
-}
-
 inline cCharacterEditTexturePalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCharacterEditTexturePalette::MyDTI cCharacterEditTexturePalette::DTI("cCharacterEditTexturePalette", &::cCharacterEditPaletteBase::DTI, 40ul, 0u, 0u);
+
+inline rCharacterEditTexturePalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCharacterEditTexturePalette::MyDTI rCharacterEditTexturePalette::DTI("rCharacterEditTexturePalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cCharacterEditTexturePalette::MyDTI::newInstance() const {
     return new (16u) cCharacterEditTexturePalette;
 }
 
-const MtDTI& rCharacterEditTexturePalette::getDTI() const {
-    return rCharacterEditTexturePalette::DTI;
+MtObject* rCharacterEditTexturePalette::MyDTI::newInstance() const {
+    return new (16u) rCharacterEditTexturePalette;
 }
 
 bool rCharacterEditTexturePalette::loadData(MtDataReader& r, cCharacterEditTexturePalette* pData) {
@@ -41,14 +41,6 @@ bool rCharacterEditTexturePalette::loadData(MtDataReader& r, cCharacterEditTextu
     nDDOIO::readData(r, pData->mPath);
     nDDOIO::readData(r, pData->mRandom);
     return true;
-}
-
-MT_CTSTR rCharacterEditTexturePalette::getExt() const {
-    return "edt_tex_pal";
-}
-
-u32 rCharacterEditTexturePalette::getDataVersion() const {
-    return 34;
 }
 
 bool rCharacterEditTexturePalette::loadCore(MtDataReader& r) {
@@ -80,12 +72,20 @@ bool rCharacterEditTexturePalette::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rCharacterEditTexturePalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCharacterEditTexturePalette::getDTI() const {
+    return rCharacterEditTexturePalette::DTI;
+}
 
-rCharacterEditTexturePalette::MyDTI rCharacterEditTexturePalette::DTI("rCharacterEditTexturePalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+MT_CTSTR rCharacterEditTexturePalette::getExt() const {
+    return "edt_tex_pal";
+}
 
-MtObject* rCharacterEditTexturePalette::MyDTI::newInstance() const {
-    return new (16u) rCharacterEditTexturePalette;
+u32 rCharacterEditTexturePalette::getDataVersion() const {
+    return 34;
+}
+
+const MtDTI& cCharacterEditTexturePalette::getDTI() const {
+    return cCharacterEditTexturePalette::DTI;
 }
 
 template cCharacterEditTexturePalette* rTbl2<cCharacterEditTexturePalette>::getData(unsigned int);

@@ -323,6 +323,16 @@ inline nMarker::cWarpMarkerInfoStage::cTargetInfo::cTargetInfo() {
 inline nMarker::cMarkerInfo::cCtrlFlag::cCtrlFlag(u32 questId, u32 flagNo) : mQuestId(questId), mFlagNo(flagNo) {
 }
 
+inline MtAllocator* nMarker::cMarkerInfo::cCtrlFlag::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nMarker::cMarkerInfo::cCtrlFlag::DTI);
+}
+
+inline MtAllocator* nMarker::cMarkerInfo::cVector3::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nMarker::cMarkerInfo::cVector3::DTI);
+}
+
 inline const MtVector3& nMarker::cMarkerInfo::cVector3::getVector3() const {
     return mRealPos;
 }

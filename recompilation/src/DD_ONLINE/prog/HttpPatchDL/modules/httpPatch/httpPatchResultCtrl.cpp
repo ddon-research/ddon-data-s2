@@ -12,19 +12,13 @@
 #define DDON_STUB(name)
 #endif
 
-via::module::http_patch::ExeVersionResult::ExeVersionResult() : via::module::http_patch::ResultBase(nullptr), mServerVersionLauncher(0), mServerVersionGameApp(0), mDefineVersionLauncher(0), mDefineVersionGameApp(0) {
-}
-
-f64 via::module::http_patch::ExeVersionResult::getProgress() const {
-    return 0.0;
-}
-
-bool via::module::http_patch::ExeVersionResult::isMatchLauncher() const {
-    return getServerVersionLauncher() == mDefineVersionLauncher;
-}
-
-bool via::module::http_patch::ExeVersionResult::isMatchGameApp() const {
-    return getServerVersionGameApp() == mDefineVersionGameApp;
+void via::module::http_patch::ResultBase::startTotalPerfCounter() {
+    mTotalPC.mPerfTime.last_ticks = static_cast<unsigned int>(::sceKernelGetProcessTime() / 1000ul);
+    mTotalPC.mPerfTime.app_ticks = mTotalPC.mPerfTime.last_ticks;
+    mTotalPC.mPerfTime.app_d_ticks = 0;
+    mTotalPC.mStartTicks = 0;
+    mTotalPC.mEndTicks = 0;
+    mTotalPC.start();
 }
 
 void via::module::http_patch::ResultBase::setDLRetryParams(HTTPDL_RETRY_PARAMS* buff) {
@@ -32,10 +26,7 @@ void via::module::http_patch::ResultBase::setDLRetryParams(HTTPDL_RETRY_PARAMS* 
 }
 
 void via::module::http_patch::ResultBase::getDLRetryParams(HTTPDL_RETRY_PARAMS* buff) {
-    // Approximate from the ELF
-    unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 40);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(buff) + 8) = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 48);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(buff) + 0) = t0;
+    *buff = mRetryInfo.param;
 }
 
 void via::module::http_patch::ResultBase::storeDLRetryStatus(HTTPDL_RETRY_STATUS* buff) {
@@ -48,6 +39,19 @@ void via::module::http_patch::ResultBase::getDLRetryStatus(HTTPDL_RETRY_STATUS* 
 
 f32 via::module::http_patch::ResultBase::getDLSpeedMbps() {
     return mDLSpeedUR;
+}
+
+void via::module::http_patch::ResultBase::setErrFilePath(MT_CHAR* fn) {
+    setFilePath(fn, &mErrFPath);
+    int i;
+    for (i = 0; mErrFPath.fnPath[mErrFPath.toName + i] != '\0'; i++) {
+        if (mErrF_URL.toName + i >= 123) {
+            i = 123 - mErrF_URL.toName;
+            break;
+        }
+        mErrF_URL.fnPath[mErrF_URL.toName + i] = mErrFPath.fnPath[mErrFPath.toName + i];
+    }
+    mErrF_URL.fnPath[mErrF_URL.toName + i] = '\0';
 }
 
 void via::module::http_patch::ResultBase::setDLFilePath(MT_CHAR* fn) {
@@ -65,26 +69,15 @@ void via::module::http_patch::ResultBase::setInsFilePath(MT_CHAR* fn) {
     setFilePath(fn, &mInsFPath);
 }
 
-void via::module::http_patch::ResultBase::setErrFilePath(MT_CHAR* fn) {
-    setFilePath(fn, &mErrFPath);
-    int i;
-    for (i = 0; mErrFPath.fnPath[mErrFPath.toName + i] != '\0'; i++) {
-        if (mErrF_URL.toName + i >= 123) {
-            i = 123 - mErrF_URL.toName;
-            break;
-        }
-        mErrF_URL.fnPath[mErrF_URL.toName + i] = mErrFPath.fnPath[mErrFPath.toName + i];
-    }
-    mErrF_URL.fnPath[mErrF_URL.toName + i] = '\0';
+via::module::http_patch::ExeVersionResult::ExeVersionResult() : via::module::http_patch::ResultBase(nullptr), mServerVersionLauncher(0), mServerVersionGameApp(0), mDefineVersionLauncher(0), mDefineVersionGameApp(0) {
 }
 
-void via::module::http_patch::ResultBase::startTotalPerfCounter() {
-    mTotalPC.mPerfTime.last_ticks = static_cast<unsigned int>(::sceKernelGetProcessTime() / 1000ul);
-    mTotalPC.mPerfTime.app_ticks = mTotalPC.mPerfTime.last_ticks;
-    mTotalPC.mPerfTime.app_d_ticks = 0;
-    mTotalPC.mStartTicks = 0;
-    mTotalPC.mEndTicks = 0;
-    mTotalPC.start();
+bool via::module::http_patch::ExeVersionResult::isMatchLauncher() const {
+    return getServerVersionLauncher() == mDefineVersionLauncher;
+}
+
+bool via::module::http_patch::ExeVersionResult::isMatchGameApp() const {
+    return getServerVersionGameApp() == mDefineVersionGameApp;
 }
 
 via::module::http_patch::VersionResult::VersionResult() : via::module::http_patch::ResultBase(nullptr), mCheckLength(0), mCheckCount(0) {
@@ -98,6 +91,10 @@ bool via::module::http_patch::VersionResult::isUpdate() const {
     } else {
         return mAppVersion.normal_version <= -1;
     }
+}
+
+f64 via::module::http_patch::ExeVersionResult::getProgress() const {
+    return 0.0;
 }
 
 f64 via::module::http_patch::VersionResult::getProgress() const {

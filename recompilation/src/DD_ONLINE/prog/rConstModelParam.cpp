@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rConstModelParam::getDTI() const {
-    return rConstModelParam::DTI;
+inline rConstModelParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rConstModelParam::MyDTI rConstModelParam::DTI("rConstModelParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* rConstModelParam::MyDTI::newInstance() const {
+    return new (16u) rConstModelParam;
 }
 
 bool rConstModelParam::loadData(MtDataReader& r, cConstModelParam* pData) {
@@ -21,20 +25,16 @@ bool rConstModelParam::loadData(MtDataReader& r, cConstModelParam* pData) {
     return true;
 }
 
+const MtDTI& rConstModelParam::getDTI() const {
+    return rConstModelParam::DTI;
+}
+
 MT_CTSTR rConstModelParam::getExt() const {
     return "cmp";
 }
 
 u32 rConstModelParam::getDataVersion() const {
     return 1;
-}
-
-inline rConstModelParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rConstModelParam::MyDTI rConstModelParam::DTI("rConstModelParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rConstModelParam::MyDTI::newInstance() const {
-    return new (16u) rConstModelParam;
 }
 
 template cConstModelParam* rTbl2<cConstModelParam>::getData(unsigned int);

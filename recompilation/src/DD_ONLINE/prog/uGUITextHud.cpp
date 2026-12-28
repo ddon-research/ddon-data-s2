@@ -27,8 +27,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUITextHud::getDTI() const {
-    return uGUITextHud::DTI;
+inline uGUITextHud::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUITextHud::MyDTI uGUITextHud::DTI("uGUITextHud", &::uGUIBase::DTI, 2384ul, 0u, 0u);
+
+MtObject* uGUITextHud::MyDTI::newInstance() const {
+    return new (16u) uGUITextHud;
 }
 
 void* uGUITextHud::operator new(size_t sz, u32 align) {
@@ -87,36 +91,6 @@ void uGUITextHud::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITextHud::updateMain);
 }
 
-void uGUITextHud::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
-void uGUITextHud::setMessage(u32 hudMsgId, u32 optionHudMsgId) {
-    mRequestHudMsgId = hudMsgId;
-    mRequestOptionHudMsgId = optionHudMsgId;
-    mRequestOptionKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
-    mRequestOptionIsIgnoreModifier = false;
-}
-
-void uGUITextHud::setMessage(u32 hudMsgId, nKeyCustom::KB_CUSTOM keyCustom, bool isIgnoreModifier) {
-    mRequestHudMsgId = hudMsgId;
-    mRequestOptionHudMsgId = 0xFFFFFFFF;
-    mRequestOptionKeyCustom = keyCustom;
-    mRequestOptionIsIgnoreModifier = isIgnoreModifier;
-}
-
-void uGUITextHud::erase() {
-    mRequestHudMsgId = 0xFFFFFFFF;
-    mRequestOptionHudMsgId = 0xFFFFFFFF;
-    mRequestOptionKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
-    mRequestOptionIsIgnoreModifier = false;
-}
-
 void uGUITextHud::updateMain() {
     bool t0 = updateMessage();
     if (mpINST_msg_text != nullptr) {
@@ -150,16 +124,42 @@ void uGUITextHud::updateMain() {
     }
 }
 
+void uGUITextHud::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
+}
+
+void uGUITextHud::setMessage(u32 hudMsgId, u32 optionHudMsgId) {
+    mRequestHudMsgId = hudMsgId;
+    mRequestOptionHudMsgId = optionHudMsgId;
+    mRequestOptionKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
+    mRequestOptionIsIgnoreModifier = false;
+}
+
+void uGUITextHud::setMessage(u32 hudMsgId, nKeyCustom::KB_CUSTOM keyCustom, bool isIgnoreModifier) {
+    mRequestHudMsgId = hudMsgId;
+    mRequestOptionHudMsgId = 0xFFFFFFFF;
+    mRequestOptionKeyCustom = keyCustom;
+    mRequestOptionIsIgnoreModifier = isIgnoreModifier;
+}
+
+void uGUITextHud::erase() {
+    mRequestHudMsgId = 0xFFFFFFFF;
+    mRequestOptionHudMsgId = 0xFFFFFFFF;
+    mRequestOptionKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
+    mRequestOptionIsIgnoreModifier = false;
+}
+
 __attribute__((weak)) bool uGUITextHud::updateMessage() {
     DDON_STUB("uGUITextHud::updateMessage")
     return {};
 }
 
-inline uGUITextHud::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUITextHud::MyDTI uGUITextHud::DTI("uGUITextHud", &::uGUIBase::DTI, 2384ul, 0u, 0u);
-
-MtObject* uGUITextHud::MyDTI::newInstance() const {
-    return new (16u) uGUITextHud;
+const MtDTI& uGUITextHud::getDTI() const {
+    return uGUITextHud::DTI;
 }
 

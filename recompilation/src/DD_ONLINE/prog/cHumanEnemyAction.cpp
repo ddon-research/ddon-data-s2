@@ -11,6 +11,7 @@
 #include "cHumanAction.h"
 #include "../../XFramework/cUnit.h"
 #include "cpInput.h"
+#include "cpReturnTerritory.h"
 #include "cpRotateCtrl.h"
 #include "cpShlShotCtrl.h"
 #include "cpStateManager.h"
@@ -28,13 +29,36 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cHumanActAtkHerald::getDTI() const {
-    return cHumanActAtkHerald::DTI;
+MtObject* cHumanActAtkHerald::MyDTI::newInstance() const {
+    return new (16u) cHumanActAtkHerald;
 }
 
-__attribute__((weak)) void cHumanActAtkHerald::init() {
-    DDON_STUB("cHumanActAtkHerald::init")
-    /* stub */
+void cHumanActAtkHerald::init() {
+    cHumanActBase::init();
+    u32 mot_no;
+    u32 type = mpParam->getUParam0();
+    switch (type) {
+        case 0:
+        mot_no = getMotCm();
+        break;
+    case 1:
+        mot_no = getMotAt();
+        break;
+    case 2:
+        mot_no = nHuman::MOT_HUMAN_ENEMY_JOB02_ATK_HERALD_WIRE;
+        break;
+    case 3:
+        mot_no = nHuman::MOT_HUMAN_ENEMY_JOB03_ATK_HERALD_IRIS00;
+        break;
+    case 4:
+        mot_no = nHuman::MOT_HUMAN_ENEMY_JOB03_ATK_HERALD_IRIS01;
+        break;
+        default:
+        mot_no = getMotCm();
+        break;
+    }
+    mpModel->setDDOMotion(mot_no, false, 0, 10.0f, 0.0f, 1.0f);
+    mpHuman->mpRotateCtrl->setFinalAngleY(mpHuman->getInputPtr()->mMoveInfo.angle, -1.0f);
 }
 
 void cHumanActAtkHerald::move() {
@@ -46,12 +70,50 @@ void cHumanActAtkHerald::move() {
     endAction();
 }
 
-MtObject* cHumanActAtkHerald::MyDTI::newInstance() const {
-    return new (16u) cHumanActAtkHerald;
+MtObject* cHumanActReturnTerritoryWarp::MyDTI::newInstance() const {
+    return new (16u) cHumanActReturnTerritoryWarp;
 }
 
-const MtDTI& cHumanActEm011040Kick::getDTI() const {
-    return cHumanActEm011040Kick::DTI;
+void cHumanActReturnTerritoryWarp::preInit() {
+    cAction::preInit();
+    if (mpModel != nullptr && mpModel->isEnable() && mpModel->isCharacter()) {
+        uCharacter* pChar = static_cast<uCharacter*>(mpModel);
+        if (pChar != nullptr) {
+            MtVector3 HomePos(MtVector3::Zero);
+            if (pChar->mpReturnTerritory != nullptr) {
+                HomePos = pChar->mpReturnTerritory->getHomePoint();
+            } else {
+                HomePos = pChar->getWorldPos();
+            }
+            pChar->resetPos(HomePos);
+        }
+    }
+}
+
+void cHumanActReturnTerritoryWarp::init() {
+    this->cHumanActBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    mpHuman->setDDOMotion(MOT_BASE, mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cHumanActReturnTerritoryWarp::move() {
+    this->cHumanActBase::move();
+    if (mpHuman->getStateLivePtr() == nullptr) {
+        return;
+    }
+    if (mpHuman->getStateLivePtr()->getStateNo() != 516) {
+        endAction();
+    }
+}
+
+void cHumanActReturnTerritoryWarp::final() {
+    this->cHumanActBase::final();
+}
+
+MtObject* cHumanActEm011040Kick::MyDTI::newInstance() const {
+    return new (16u) cHumanActEm011040Kick;
 }
 
 void cHumanActEm011040Kick::init() {
@@ -68,12 +130,8 @@ void cHumanActEm011040Kick::move() {
     endAction();
 }
 
-MtObject* cHumanActEm011040Kick::MyDTI::newInstance() const {
-    return new (16u) cHumanActEm011040Kick;
-}
-
-const MtDTI& cHumanActEm011040Summon::getDTI() const {
-    return cHumanActEm011040Summon::DTI;
+MtObject* cHumanActEm011040Summon::MyDTI::newInstance() const {
+    return new (16u) cHumanActEm011040Summon;
 }
 
 void cHumanActEm011040Summon::init() {
@@ -98,12 +156,8 @@ void cHumanActEm011040Summon::move() {
     }
 }
 
-MtObject* cHumanActEm011040Summon::MyDTI::newInstance() const {
-    return new (16u) cHumanActEm011040Summon;
-}
-
-const MtDTI& cHumanActEm011041Magic::getDTI() const {
-    return cHumanActEm011041Magic::DTI;
+MtObject* cHumanActEm011041Magic::MyDTI::newInstance() const {
+    return new (16u) cHumanActEm011041Magic;
 }
 
 void cHumanActEm011041Magic::init() {
@@ -158,34 +212,8 @@ void cHumanActEm011041Magic::move() {
     }
 }
 
-MtObject* cHumanActEm011041Magic::MyDTI::newInstance() const {
-    return new (16u) cHumanActEm011041Magic;
-}
-
-const MtDTI& cHumanActEm011041Summon::getDTI() const {
-    return cHumanActEm011041Summon::DTI;
-}
-
-void cHumanActEm011041Summon::init() {
-    this->cHumanActBase::init();
-    mpHuman->setDDOMotion(MOT_BASE, 1094u, false, 0u, -1.0f, 22.0f, 1.0f);
-}
-
-void cHumanActEm011041Summon::move() {
-    this->cHumanActBase::move();
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endActionNoSend();
-}
-
-MtObject* cHumanActEm011041Summon::MyDTI::newInstance() const {
-    return new (16u) cHumanActEm011041Summon;
-}
-
-const MtDTI& cHumanActEm011041SummonPre::getDTI() const {
-    return cHumanActEm011041SummonPre::DTI;
+MtObject* cHumanActEm011041SummonPre::MyDTI::newInstance() const {
+    return new (16u) cHumanActEm011041SummonPre;
 }
 
 void cHumanActEm011041SummonPre::init() {
@@ -205,43 +233,50 @@ void cHumanActEm011041SummonPre::move() {
     }
 }
 
-MtObject* cHumanActEm011041SummonPre::MyDTI::newInstance() const {
-    return new (16u) cHumanActEm011041SummonPre;
+MtObject* cHumanActEm011041Summon::MyDTI::newInstance() const {
+    return new (16u) cHumanActEm011041Summon;
+}
+
+void cHumanActEm011041Summon::init() {
+    this->cHumanActBase::init();
+    mpHuman->setDDOMotion(MOT_BASE, 1094u, false, 0u, -1.0f, 22.0f, 1.0f);
+}
+
+void cHumanActEm011041Summon::move() {
+    this->cHumanActBase::move();
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 1ul;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endActionNoSend();
+}
+
+const MtDTI& cHumanActAtkHerald::getDTI() const {
+    return cHumanActAtkHerald::DTI;
 }
 
 const MtDTI& cHumanActReturnTerritoryWarp::getDTI() const {
     return cHumanActReturnTerritoryWarp::DTI;
 }
 
-__attribute__((weak)) void cHumanActReturnTerritoryWarp::preInit() {
-    DDON_STUB("cHumanActReturnTerritoryWarp::preInit")
-    /* stub */
+const MtDTI& cHumanActEm011040Kick::getDTI() const {
+    return cHumanActEm011040Kick::DTI;
 }
 
-void cHumanActReturnTerritoryWarp::init() {
-    this->cHumanActBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    mpHuman->setDDOMotion(MOT_BASE, mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+const MtDTI& cHumanActEm011040Summon::getDTI() const {
+    return cHumanActEm011040Summon::DTI;
 }
 
-void cHumanActReturnTerritoryWarp::move() {
-    this->cHumanActBase::move();
-    if (mpHuman->getStateLivePtr() == nullptr) {
-        return;
-    }
-    if (mpHuman->getStateLivePtr()->getStateNo() != 516) {
-        endAction();
-    }
+const MtDTI& cHumanActEm011041Magic::getDTI() const {
+    return cHumanActEm011041Magic::DTI;
 }
 
-void cHumanActReturnTerritoryWarp::final() {
-    this->cHumanActBase::final();
+const MtDTI& cHumanActEm011041SummonPre::getDTI() const {
+    return cHumanActEm011041SummonPre::DTI;
 }
 
-MtObject* cHumanActReturnTerritoryWarp::MyDTI::newInstance() const {
-    return new (16u) cHumanActReturnTerritoryWarp;
+const MtDTI& cHumanActEm011041Summon::getDTI() const {
+    return cHumanActEm011041Summon::DTI;
 }
 
 inline cHumanActAtkHerald::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

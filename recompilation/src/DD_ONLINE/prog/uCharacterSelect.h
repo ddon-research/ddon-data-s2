@@ -154,6 +154,21 @@ inline uCharacterSelectCamera::uCharacterSelectCamera() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUICharacterSelect.h"
+
+inline u32 uCharacterSelect::getSelectCharaIndex() {
+    if (mpGUI != nullptr) {
+        return mpGUI->getSelectCharaIndex();
+    }
+    return 0;
+}
+
+inline bool uCharacterSelect::isSafeCharacterData() {
+    if (mpGUI == nullptr) {
+        return false;
+    }
+    return mpGUI->isSafeCharacterData();
+}
 
 inline MtAllocator* uCharacterSelect::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uCharacterSelect::DTI);

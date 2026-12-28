@@ -15,8 +15,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEnemyMaterialTable::getDTI() const {
-    return cEnemyMaterialTable::DTI;
+inline cEnemyMaterialTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEnemyMaterialTable::MyDTI cEnemyMaterialTable::DTI("cEnemyMaterialTable", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rEnemyMaterialTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEnemyMaterialTable::MyDTI rEnemyMaterialTable::DTI("rEnemyMaterialTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEnemyMaterialTable::MyDTI::newInstance() const {
+    return new (16u) cEnemyMaterialTable;
 }
 
 void cEnemyMaterialTable::createProperty(MtPropertyList& s) {
@@ -26,18 +34,6 @@ void cEnemyMaterialTable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMaterialNo", &mMaterialNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMaterialWeakPointNo", &mMaterialWeakPointNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMaterialAnimationType", &mMaterialAnimationType, 0u, 0u);
-}
-
-inline cEnemyMaterialTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEnemyMaterialTable::MyDTI cEnemyMaterialTable::DTI("cEnemyMaterialTable", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cEnemyMaterialTable::MyDTI::newInstance() const {
-    return new (16u) cEnemyMaterialTable;
-}
-
-const MtDTI& rEnemyMaterialTable::getDTI() const {
-    return rEnemyMaterialTable::DTI;
 }
 
 bool rEnemyMaterialTable::loadData(MtDataReader& in, cEnemyMaterialTable* pData) {
@@ -50,20 +46,24 @@ bool rEnemyMaterialTable::loadData(MtDataReader& in, cEnemyMaterialTable* pData)
     return true;
 }
 
+MtObject* rEnemyMaterialTable::MyDTI::newInstance() const {
+    return new (16u) rEnemyMaterialTable;
+}
+
+const MtDTI& cEnemyMaterialTable::getDTI() const {
+    return cEnemyMaterialTable::DTI;
+}
+
+const MtDTI& rEnemyMaterialTable::getDTI() const {
+    return rEnemyMaterialTable::DTI;
+}
+
 MT_CTSTR rEnemyMaterialTable::getExt() const {
     return "ema";
 }
 
 u32 rEnemyMaterialTable::getDataVersion() const {
     return 260;
-}
-
-inline rEnemyMaterialTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEnemyMaterialTable::MyDTI rEnemyMaterialTable::DTI("rEnemyMaterialTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEnemyMaterialTable::MyDTI::newInstance() const {
-    return new (16u) rEnemyMaterialTable;
 }
 
 template cEnemyMaterialTable* rTbl2<cEnemyMaterialTable>::getData(unsigned int);

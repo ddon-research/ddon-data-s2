@@ -117,9 +117,76 @@ void nPhysics::System::detect_pair_function(const u32 index) {
     }
 }
 
-__attribute__((weak)) void nPhysics::System::detect_collision_with_scroll_function(const u32 index) {
-    DDON_STUB("nPhysics::System::detect_collision_with_scroll_function")
-    /* stub */
+void nPhysics::System::detect_collision_with_scroll_function(const u32 index) {
+    nPhysics::IoSPU::DETECT_COLLISION_WITH_SCROLL& io = mDetectCollisionWithScroll[index];
+    nPhysics::AABB* __restrict aabb_top = io.AddressRigidBodyAABB;
+    nPhysics::SORTED_PAIR* __restrict pair_top = io.OutputNewPair;
+    u32* __restrict ground_layer_rigid_body_id_top = io.OutputGroundLayerRigidBodyID;
+    nPhysics::CONTACT_INFO* __restrict scroll_contact_info_top = io.AddressRigidBodyScrollContactInfo;
+    nPhysics::SHAPES* __restrict rigid_body_shapes_top = io.AddressRigidBodyShapes;
+    u32 num_scroll_pair = 0;
+    for (u32 i = 0; i < io.NumBatch; i++) {
+        const nPhysics::AABB& aabb = aabb_top[i];
+        const u32 rigid_body_id = aabb.get_id();
+        volatile nPhysics::CONTACT_INFO* __restrict scroll_contact_info = &scroll_contact_info_top[rigid_body_id * 4];
+        for (u32 j = 0; j < 4; j++) {
+            scroll_contact_info[j].Distance = 10000.0f;
+        }
+        if ((aabb.get_status() & (nPhysics::RIGID_BODY_STATUS::STATE_OUTSIDE_AREA | nPhysics::RIGID_BODY_STATUS::STATE_FIXED | nPhysics::RIGID_BODY_STATUS::STATE_KEY_FRAME | nPhysics::RIGID_BODY_STATUS::STATE_DISABLE)) != 0) {
+            continue;
+        }
+        if ((aabb.get_status() & nPhysics::RIGID_BODY_STATUS::STATE_SLEEP) != 0) {
+            if ((aabb.get_status() & nPhysics::RIGID_BODY_STATUS::STATE_SCROLL) != 0) {
+                const u32 scroll_id = io.MaxRigidBody;
+                nPhysics::SORTED_PAIR& pair = pair_top[num_scroll_pair];
+                u32& ground_layer_rigid_body_id = ground_layer_rigid_body_id_top[num_scroll_pair];
+                pair.set_contact_pair(0xFFFFFFFFu);
+                pair.set_num_contact(0);
+                pair.setSearchKey((rigid_body_id << 16) | scroll_id);
+                pair.set_rigid_body_id1(rigid_body_id);
+                pair.set_rigid_body_id2(scroll_id);
+                pair.set_rigid_body_status1(aabb.get_status());
+                pair.set_rigid_body_status2(nPhysics::RIGID_BODY_STATUS::STATE_FIXED | nPhysics::RIGID_BODY_STATUS::STATE_SLEEP);
+                ground_layer_rigid_body_id = rigid_body_id;
+                num_scroll_pair++;
+            }
+        } else if ((aabb.get_status() & nPhysics::RIGID_BODY_STATUS::STATE_AGGRESSIVE_SLEEP) != 0) {
+            if ((aabb.get_status() & nPhysics::RIGID_BODY_STATUS::STATE_SCROLL) != 0) {
+                const u32 scroll_id = io.MaxRigidBody;
+                nPhysics::SORTED_PAIR& pair = pair_top[num_scroll_pair];
+                u32& ground_layer_rigid_body_id = ground_layer_rigid_body_id_top[num_scroll_pair];
+                pair.set_contact_pair(0xFFFFFFFFu);
+                pair.set_num_contact(0);
+                pair.setSearchKey((rigid_body_id << 16) | scroll_id);
+                pair.set_rigid_body_id1(rigid_body_id);
+                pair.set_rigid_body_id2(scroll_id);
+                pair.set_rigid_body_status1(aabb.get_status());
+                pair.set_rigid_body_status2(nPhysics::RIGID_BODY_STATUS::STATE_FIXED | nPhysics::RIGID_BODY_STATUS::STATE_AGGRESSIVE_SLEEP);
+                ground_layer_rigid_body_id = rigid_body_id;
+                num_scroll_pair++;
+            }
+        } else {
+            const u32 scroll_type = rigid_body_shapes_top[rigid_body_id].get_scroll_type();
+            const u32 scroll_filter = rigid_body_shapes_top[rigid_body_id].get_scroll_filter();
+            sCollision::Param parameter(scroll_type, scroll_filter, nullptr, 0, 10, nullptr, true, 1, sCollision::MODE_AUTO, true);
+            sCollision::getInstance()->originalScrCollision(MtGeomAABB(aabb), parameter, this, static_cast<sCollision::CONTACT_CALLBACK_ORGFUNC>(&nPhysics::System::collide_vs_scroll), rigid_body_id);
+            if (scroll_contact_info[0].Distance <= 0.0f) {
+                const u32 scroll_id = io.MaxRigidBody;
+                nPhysics::SORTED_PAIR& pair = pair_top[num_scroll_pair];
+                u32& ground_layer_rigid_body_id = ground_layer_rigid_body_id_top[num_scroll_pair];
+                pair.set_contact_pair(0xFFFFFFFFu);
+                pair.set_num_contact(0);
+                pair.setSearchKey((rigid_body_id << 16) | scroll_id);
+                pair.set_rigid_body_id1(rigid_body_id);
+                pair.set_rigid_body_id2(scroll_id);
+                pair.set_rigid_body_status1(aabb.get_status());
+                pair.set_rigid_body_status2(nPhysics::RIGID_BODY_STATUS::STATE_FIXED);
+                ground_layer_rigid_body_id = rigid_body_id;
+                num_scroll_pair++;
+            }
+        }
+    }
+    io.OutputNumNewPair = num_scroll_pair;
 }
 
 void nPhysics::System::merge_pair_function(const u32 index) {
@@ -299,9 +366,65 @@ __attribute__((weak)) void nPhysics::System::split_constraint_function(const u32
     /* stub */
 }
 
-__attribute__((weak)) void nPhysics::System::calculate_island_function(const u32) {
-    DDON_STUB("nPhysics::System::calculate_island_function")
-    /* stub */
+void nPhysics::System::calculate_island_function(const u32) {
+    nPhysics::IoSPU::CALCULATE_ISLAND& io = mCalculateIsland;
+    nPhysics::ISLAND_FACTORY island_factory(io.AddressIslandIndexOfRigidBody, io.MaxRigidBody, io.MaxMaterial);
+    for (u32 i = 0; i < io.NumConstraint; i++) {
+        const nPhysics::CONSTRAINT_HEADER& constraint = io.AddressConstraintHeader[i];
+        const u32 id1 = constraint.RigidBodyID1;
+        const u32 id2 = constraint.RigidBodyID2;
+        island_factory.assign(id1, id2);
+    }
+    for (u32 i = 0; i < io.NumPair; i++) {
+        const nPhysics::SORTED_PAIR& pair = io.AddressPair[i];
+        const u32 id1 = pair.get_rigid_body_id1();
+        const u32 id2 = pair.get_rigid_body_id2();
+        island_factory.assign(id1, id2);
+    }
+    u32 num_island = 0;
+    memset(mCurrentIslandHash, 0, 256 * sizeof(u32));
+    memset(mIslandIndexTable, 0xff, 256 * sizeof(u32));
+    for (u32 i = 0; i < io.NumRigidBody; i++) {
+        const u32 id = io.AddressRigidBodyID[i];
+        u32& island_index = io.AddressIslandIndexOfRigidBody[id];
+        if (island_index == 0xffffffff) {
+            island_index = 255;
+        } else {
+            const u32 island_id = island_factory.mForwardIslandLink[island_index];
+            if (mIslandIndexTable[island_id] == 0xffffffff) {
+                mIslandIndexTable[island_id] = num_island++;
+            }
+            island_index = mIslandIndexTable[island_id];
+            u32& island_hash = mCurrentIslandHash[island_index];
+            island_hash += (id + 1) * 0xab5;
+        }
+    }
+    memset(mMergeIslandTable, 0xff, (num_island * 4 + 12) & ~15);
+    u32 start = 0;
+    for (u32 i = 0; i < num_island; i++) {
+        bool first_flag = true;
+        for (u32 j = start; j < io.NumIsland; j++) {
+            if (mCurrentIslandHash[i] == mTemporaryIsland[j].mHash) {
+                if (first_flag) {
+                    start++;
+                }
+                mMergeIslandTable[i] = j;
+                break;
+            }
+            first_flag = false;
+        }
+    }
+    nPhysics::ISLAND* island = io.AddressIsland;
+    for (u32 i = 0; i < num_island; i++) {
+        if (mMergeIslandTable[i] == 0xffffffff) {
+            island[i].clear();
+            island[i].mHash = mCurrentIslandHash[i];
+        } else {
+            *static_cast<__m128*>(static_cast<void*>(&island[i])) = *static_cast<const __m128*>(static_cast<const void*>(&mTemporaryIsland[mMergeIslandTable[i]]));
+            island[i].increment_stationary_count();
+        }
+    }
+    io.OutputNumIsland = num_island;
 }
 
 __attribute__((weak)) void nPhysics::System::solve_constraint_function(const u32 index) {

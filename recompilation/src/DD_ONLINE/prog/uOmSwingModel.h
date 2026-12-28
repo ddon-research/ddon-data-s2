@@ -33,6 +33,7 @@ using u32 = unsigned int;
 
 class uOmSwingModel : public uSwingModel
 {
+    friend class cOmControl;
 public:
     class MyDTI;
 public:

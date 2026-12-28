@@ -65,8 +65,10 @@ class cGUIObjTextureSet;
 class cMetaSetPropertyData;
 class cZoneListenerEx;
 class sApp;
+class sArea;
 class sGUI;
 class uCharacterEdit;
+class uScheduler;
 
 // Declarations
 class MtProperty;
@@ -101,8 +103,10 @@ class MtProperty
     friend class cMetaSetPropertyData;
     friend class cZoneListenerEx;
     friend class sApp;
+    friend class sArea;
     friend class sGUI;
     friend class uCharacterEdit;
+    friend class uScheduler;
 public:
     enum TYPE
     {
@@ -501,12 +505,6 @@ private:
     static Custom* mpCustom[16];
 };
 
-inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_MFUNC pevent, u32 attr)
-    : mName(name), mType(TYPE_EVENT), mAttr(attr), mpOwner(pthis), mpGetter(pevent), mCount(0), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
-
-inline MtProperty::MtProperty()
-    : mName(nullptr), mType(0), mAttr(0), mpOwner(nullptr), mpAdr(nullptr), mCount(0), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
-
 inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtObject* padr, u32 attr, u32 count)
     : mName(name), mType(TYPE_CLASS), mAttr(attr), mpOwner(pthis), mpAdr(padr), mCount(count), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {}
 
@@ -633,6 +631,10 @@ inline MtProperty* MtProperty::getNext() const {
 inline MtProperty::~MtProperty() {
 }
 
+inline MtProperty::MtProperty() : mName(""), mType(0), mAttr(0), mpOwner(nullptr), mpAdr(nullptr), mCount(0), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {
+    // unproven
+}
+
 inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, f64* padr, u32 attr, u32 count) {
     mName = name;
     mType = TYPE_F64;
@@ -731,6 +733,21 @@ inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtFloat2* padr, u3
     mpPrev = nullptr;
 }
 
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtFloat3A* padr, u32 attr, u32 count) {
+    // unproven
+    mName = name;
+    mType = TYPE_FLOAT3;
+    mAttr = attr;
+    mpOwner = pthis;
+    mpAdr = padr;
+    mCount = count;
+    mpSetter = nullptr;
+    mpSetCount = nullptr;
+    mIndex = 0;
+    mpNext = nullptr;
+    mpPrev = nullptr;
+}
+
 inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtQuaternion* padr, u32 attr, u32 count) {
     mName = name;
     mType = TYPE_QUATERNION;
@@ -773,6 +790,9 @@ inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtAABB* padr, u32 
     mpPrev = nullptr;
 }
 
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_MFUNC pevent, u32 attr) : mName(name), mType(TYPE_EVENT), mAttr(attr | ATTR_EVENT | ATTR_NOSERIALIZE), mpOwner(pthis), mpGetter(pevent), mCount(0), mpSetter(nullptr), mpSetCount(nullptr), mIndex(0), mpNext(nullptr), mpPrev(nullptr) {
+}
+
 inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_MFUNC32 pevent, u32 attr, u32 id) {
     mName = name;
     mType = TYPE_EVENT32;
@@ -780,6 +800,34 @@ inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_MFUNC32 pevent,
     mpOwner = pthis;
     mpGetter32 = pevent;
     mCount = id;
+    mpSetter = nullptr;
+    mpSetCount = nullptr;
+    mIndex = 0;
+    mpNext = nullptr;
+    mpPrev = nullptr;
+}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_MFUNC64 pevent, u32 attr, u64 id) {
+    mName = name;
+    mType = TYPE_EVENT64;
+    mAttr = attr | ATTR_EVENT | ATTR_NOSERIALIZE;
+    mpOwner = pthis;
+    mpGetter64 = pevent;
+    mCount64 = id;
+    mpSetter = nullptr;
+    mpSetCount = nullptr;
+    mIndex = 0;
+    mpNext = nullptr;
+    mpPrev = nullptr;
+}
+
+inline MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MtProperty::TYPE type, u32 attr) {
+    // unproven
+    mName = name;
+    mType = type;
+    mAttr = attr;
+    mpOwner = pthis;
+    mpAdr = nullptr;
     mpSetter = nullptr;
     mpSetCount = nullptr;
     mIndex = 0;
@@ -832,4 +880,9 @@ inline void MtProperty::setAttr(u32 attr) {
 inline void MtProperty::setIndex(u32 i) {
     // unproven
     mIndex = i;
+}
+
+inline void MtProperty::setName(MT_CTSTR name) {
+    // unproven
+    mName = name;
 }

@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpOmBlink::getDTI() const {
-    return cpOmBlink::DTI;
+inline cpOmBlink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmBlink::MyDTI cpOmBlink::DTI("cpOmBlink", &::cpComponent::DTI, 112ul, 0u, 0u);
+
+MtObject* cpOmBlink::MyDTI::newInstance() const {
+    return new (16u) cpOmBlink;
 }
 
 void* cpOmBlink::operator new(size_t sz, u32 align) {
@@ -117,11 +121,7 @@ void cpOmBlink::setBlinkOff() {
     mpModel->mpDDMrlMgr->resetMaterialMode();
 }
 
-inline cpOmBlink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpOmBlink::MyDTI cpOmBlink::DTI("cpOmBlink", &::cpComponent::DTI, 112ul, 0u, 0u);
-
-MtObject* cpOmBlink::MyDTI::newInstance() const {
-    return new (16u) cpOmBlink;
+const MtDTI& cpOmBlink::getDTI() const {
+    return cpOmBlink::DTI;
 }
 

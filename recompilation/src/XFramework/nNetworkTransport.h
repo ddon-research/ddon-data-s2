@@ -43,6 +43,7 @@ namespace nNetwork {
     class Transport : public ::MtObject
     {
         friend class nNetwork::Connect;
+        friend class nNetwork::Session;
     public:
         class MyDTI;
         class ForwardQueue;
@@ -99,6 +100,7 @@ namespace nNetwork {
     public:
         struct FrameHeader
         {
+            friend class nNetwork::Transport;
         public:
             void clear();
             u32 size() const;
@@ -265,6 +267,16 @@ inline void* nNetwork::Transport::ForwardQueue::operator new(size_t sz, void* p_
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 nNetwork::Transport::getBandwidthStart() const {
+    // unproven
+    return mBandwidthStart;
+}
+
+inline MtAllocator* nNetwork::Transport::ForwardQueue::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::Transport::ForwardQueue::DTI);
+}
 
 inline u32 nNetwork::Transport::FrameHeader::getDst() const {
     return mDstKey;

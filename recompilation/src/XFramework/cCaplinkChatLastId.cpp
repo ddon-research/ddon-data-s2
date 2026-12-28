@@ -17,13 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ChatLastIdAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mLastChatId = 0;
-}
+inline nCaplink::ChatLastIdReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ChatLastIdReqCtx::getDTI() const {
-    return nCaplink::ChatLastIdReqCtx::DTI;
+nCaplink::ChatLastIdReqCtx::MyDTI nCaplink::ChatLastIdReqCtx::DTI("ChatLastIdReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
+
+MtObject* nCaplink::ChatLastIdReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatLastIdReqCtx;
 }
 
 void* nCaplink::ChatLastIdReqCtx::operator new(size_t sz, u32 align) {
@@ -105,17 +104,21 @@ void nCaplink::ChatLastIdReqCtx::update() {
     }
 }
 
-__attribute__((weak)) void nCaplink::ChatLastIdReqCtx::request() {
-    DDON_STUB("nCaplink::ChatLastIdReqCtx::request")
-    /* stub */
-}
-
-inline nCaplink::ChatLastIdReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ChatLastIdReqCtx::MyDTI nCaplink::ChatLastIdReqCtx::DTI("ChatLastIdReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
-
-MtObject* nCaplink::ChatLastIdReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ChatLastIdReqCtx;
+void nCaplink::ChatLastIdReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        data.format("id_type=%d&id=%s", mIdType, mId.ptr());
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/chat/last_id", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ChatLastIdAns* pListener = static_cast<nCaplink::ChatLastIdAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 void nCaplink::ChatLastIdReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -164,5 +167,14 @@ void nCaplink::ChatLastIdReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ChatLastIdReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ChatLastIdReqCtx::getDTI() const {
+    return nCaplink::ChatLastIdReqCtx::DTI;
+}
+
+void nCaplink::ChatLastIdAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mLastChatId = 0;
 }
 

@@ -255,8 +255,22 @@ T* uOmModel::getComponent() {
     return static_cast<T*>(t1->find(T::DTI, true, true));
 }
 
+template <typename T>
+T* uOmSimple::getComponent() {
+    cpComponent* p = getRootComponent();
+    if (p == nullptr) {
+        return nullptr;
+    }
+    return static_cast<T*>(p->find(T::DTI, true, true));
+}
+
 inline cpOmLadder* uOmModel::getOmLadder() {
     return mpCpOmLadder;
+}
+
+inline MtAllocator* uOmShell::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uOmShell::DTI);
 }
 
 inline void* uOmShell::operator new(size_t sz, u32 align) {

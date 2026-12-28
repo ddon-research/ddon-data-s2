@@ -10,6 +10,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
+#include "Protocol/PacketData/ServerSetting.h"
 #include "aBase.h"
 #include "aMenu.h"
 #include "../../XFramework/cArea.h"
@@ -62,8 +63,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& aTitle::getDTI() const {
-    return aTitle::DTI;
+inline aTitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+aTitle::MyDTI aTitle::DTI("aTitle", &::cAreaExt::DTI, 528ul, 0u, 0u);
+
+MtObject* aTitle::MyDTI::newInstance() const {
+    return new (16u) aTitle;
 }
 
 aTitle::aTitle() : mpGUITitle(nullptr), mprTitleBGM(nullptr), mpGUIServerSelect(nullptr) {
@@ -87,6 +92,14 @@ aTitle::aTitle() : mpGUITitle(nullptr), mprTitleBGM(nullptr), mpGUIServerSelect(
 }
 
 aTitle::~aTitle() {
+}
+
+const MtDTI& aTitle::getParentType() {
+    return aBase::DTI;
+}
+
+MT_CTSTR aTitle::getShaderSegment() {
+    return "root";
 }
 
 bool aTitle::load() {
@@ -125,9 +138,110 @@ bool aTitle::load() {
     return false;
 }
 
-__attribute__((weak)) void aTitle::init() {
-    DDON_STUB("aTitle::init")
-    /* stub */
+void aTitle::init() {
+    sDialogBase::getInstance()->setReqReturnTitle(false);
+    if (sCamera::getInstance()) {
+        sCamera::getInstance()->setBGColor(MtColor(0xff000000));
+    }
+    loadSoundResource();
+    loadResTitleWeather();
+    rEffectProvider* p_epv = static_cast<rEffectProvider*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_EPV", 1, false));
+    mStageEpvCtrl.setEffectProvider(p_epv);
+    mStageEpvCtrl.setEffectProviderIndex(0, 1, 2);
+    mStageEpvCtrl.setOfsPos(MtVector3::Zero);
+    if (p_epv) {
+        p_epv->release();
+    }
+    uScheduler* p_schr = new (16u) uScheduler;
+    mpBackScheduler = p_schr;
+    if (p_schr) {
+        MT_CHAR res_id_name[32];
+        mBackSchedulerNum = 0;
+        for (u32 i = 0; i < 10; i++) {
+            snprintf(res_id_name, sizeof(res_id_name), "RES_ID_SCHR_%02d", i);
+            rScheduler* p_res = static_cast<rScheduler*>(sArchiveManager::getInstance()->createRes("title", res_id_name, 0x81, false));
+            if (p_res) {
+                mBackSchedulerRes[mBackSchedulerNum] = p_res;
+                mBackSchedulerNum++;
+                p_res->release();
+            }
+        }
+        rndBackSchuduler();
+        u32 max_frm = p_schr->getFrameMax();
+        if (max_frm > 100) {
+            u32 frm = MtRandom::getInstance().randomU32() % (max_frm * 9 / 10);
+            p_schr->setFrame(frm);
+        }
+        p_schr->setLoop(false);
+        sUnit::getInstance()->addBottom(LINE_1, p_schr, static_cast<u64>(0));
+    }
+    if (sGame::getInstance()->isFadeOut()) {
+        sGame::getInstance()->fadeIn(0.0f, 0);
+    }
+    static_cast<sUnitExt*>(sUnit::getInstance())->setCommandCacheFlag(false);
+    mpSysGMDRes = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("systemFlow"), rArchiveListArray::convSearchId("RES_ID_SYSTEM_MESSASGE_GMD"), 1, false));
+    sFlag::getInstance()->setFlagOn_SystemFix(10);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->setIsAvailableDialog(true);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->clearAll();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearAll();
+    sPlayerManager::getInstance()->setIsCheckHpMaxOver(false);
+}
+
+void aTitle::loadResTitleWeather() {
+    if ((sWeatherManager::mpInstance) == nullptr) {
+        return;
+    }
+    releaseTitleWeather();
+    rWeatherParamInfoTbl* p_weather_param = static_cast<rWeatherParamInfoTbl*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_PRM", 1u, false));
+    sWeatherManager::getInstance()->setWeatherParamInfoTbl(p_weather_param);
+    if (p_weather_param != nullptr) {
+        p_weather_param->release();
+        rWeatherStageInfo* p_weather_stage = static_cast<rWeatherStageInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_STAGE", 1u, false));
+        sWeatherManager::getInstance()->setWeatherStageInfo(p_weather_stage);
+        if (p_weather_stage != nullptr) {
+            p_weather_stage->release();
+            rWeatherParamEfcInfo* p_efc_info = static_cast<rWeatherParamEfcInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_EFC_INF", 1u, false));
+            sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_efc_info);
+            if (p_efc_info != nullptr) {
+                p_efc_info->release();
+            }
+            sWeatherManager::getInstance()->setSyncGame(false);
+            sWeatherManager::getInstance()->clearEventParams();
+            sWeatherManager::getInstance()->clearQuestWeatherParams();
+        } else {
+            rWeatherParamEfcInfo* p_efc_info = static_cast<rWeatherParamEfcInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_EFC_INF", 1u, false));
+            sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_efc_info);
+            if (p_efc_info != nullptr) {
+                p_efc_info->release();
+            }
+            sWeatherManager::getInstance()->setSyncGame(false);
+            sWeatherManager::getInstance()->clearEventParams();
+            sWeatherManager::getInstance()->clearQuestWeatherParams();
+        }
+    } else {
+        rWeatherStageInfo* p_weather_stage = static_cast<rWeatherStageInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_STAGE", 1u, false));
+        sWeatherManager::getInstance()->setWeatherStageInfo(p_weather_stage);
+        if (p_weather_stage != nullptr) {
+            p_weather_stage->release();
+            rWeatherParamEfcInfo* p_efc_info = static_cast<rWeatherParamEfcInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_EFC_INF", 1u, false));
+            sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_efc_info);
+            if (p_efc_info != nullptr) {
+                p_efc_info->release();
+            }
+            sWeatherManager::getInstance()->setSyncGame(false);
+            sWeatherManager::getInstance()->clearEventParams();
+            sWeatherManager::getInstance()->clearQuestWeatherParams();
+        } else {
+            rWeatherParamEfcInfo* p_efc_info = static_cast<rWeatherParamEfcInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_EFC_INF", 1u, false));
+            sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_efc_info);
+            if (p_efc_info != nullptr) {
+                p_efc_info->release();
+            }
+            sWeatherManager::getInstance()->setSyncGame(false);
+            sWeatherManager::getInstance()->clearEventParams();
+            sWeatherManager::getInstance()->clearQuestWeatherParams();
+        }
+    }
 }
 
 __attribute__((weak)) void aTitle::move() {
@@ -135,66 +249,32 @@ __attribute__((weak)) void aTitle::move() {
     /* stub */
 }
 
-void aTitle::final() {
-    static_cast<sSoundExt*>(sSound::getInstance())->stopAllStreamEx();
-    static_cast<sSoundExt*>(sSound::getInstance())->stopAllSe();
-    if (mpBackScheduler != nullptr) {
-        mpBackScheduler->kill();
-        mpBackScheduler = nullptr;
+void aTitle::updateTitleWeatherReturnMovie() {
+    if (mpGUITitle == nullptr) {
+        return;
     }
-    mBackSchedulerRes[0].releasePtr();
-    mBackSchedulerRes[1].releasePtr();
-    mBackSchedulerRes[2].releasePtr();
-    mBackSchedulerRes[3].releasePtr();
-    mBackSchedulerRes[4].releasePtr();
-    mBackSchedulerRes[5].releasePtr();
-    mBackSchedulerRes[6].releasePtr();
-    mBackSchedulerRes[7].releasePtr();
-    mBackSchedulerRes[8].releasePtr();
-    mBackSchedulerRes[9].releasePtr();
-    mStageEpvCtrl.releaseEpvCtrl();
-    releaseTitleWeather();
-    if (mprTitleBGM != nullptr) {
-        mprTitleBGM->release();
-        mprTitleBGM = nullptr;
+    bool t0 = mpGUITitle->mIsEffectOff;
+    if (t0 == mIsEffectOffOld) {
+        return;
     }
-    sBrowser::getInstance()->close();
-    this->cAreaExt::final();
-    if (mpGUITitle != nullptr) {
-        mpGUITitle->kill();
-        mpGUITitle = nullptr;
-    }
-    if (mpGUIServerSelect != nullptr) {
-        mpGUIServerSelect->kill();
-        mpGUIServerSelect = nullptr;
-    }
-    if (mpSysGMDRes != nullptr) {
-        mpSysGMDRes->release();
-        mpSysGMDRes = nullptr;
-        cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
-        if (mArcTicket != t0) {
-            sArchiveManager::getInstance()->returnTicket(mArcTicket);
-            mArcTicket = t0;
+    uScheduler* p_schr = mpBackScheduler;
+    if (t0) {
+        sWeatherManager::getInstance()->clearWeatherStageUnit();
+        sWeatherManager::getInstance()->resetEffectColorUpdateTime();
+        mStageEpvCtrl.deleteEffect();
+        if (p_schr != nullptr) {
+            p_schr->setPause(true);
         }
-        static_cast<sUnitExt*>(sUnit::getInstance())->mIsUseCommandCache = true;
-        sUnit::getInstance()->mbDrawCommandCacheEnableUpdate = true;
     } else {
-        cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
-        if (mArcTicket != t0) {
-            sArchiveManager::getInstance()->returnTicket(mArcTicket);
-            mArcTicket = t0;
+        sWeatherManager::getInstance()->setEffectColorUpdateTime(2.0f);
+        sWeatherManager::getInstance()->setupWeatherStageUnit();
+        sWeatherManager::getInstance()->setWeatherMoonEnable(false);
+        sWeatherManager::getInstance()->resetWeather();
+        if (p_schr != nullptr) {
+            p_schr->setPause(false);
         }
-        static_cast<sUnitExt*>(sUnit::getInstance())->mIsUseCommandCache = true;
-        sUnit::getInstance()->mbDrawCommandCacheEnableUpdate = true;
     }
-}
-
-const MtDTI& aTitle::getParentType() {
-    return aBase::DTI;
-}
-
-MT_CTSTR aTitle::getShaderSegment() {
-    return "root";
+    mIsEffectOffOld = t0;
 }
 
 s32 aTitle::moveVerCheck() {
@@ -372,107 +452,95 @@ s32 aTitle::moveConnectLoginServer() {
 }
 
 s32 aTitle::moveGetGameSetting() {
-    // Approximate from the ELF
-    switch ((this->cArea::mRno >> 8) & 255u) {
-        case 0:
-        {
-            mDialogHandle = 0xFFFFFFFF;
-            this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 256u;
-            return 0;
-        }
-        case 1:
-        {
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getGameSetting();
-            this->cArea::mRno1 = 2;
-            return 0;
-        }
-        case 2:
-        {
-            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->mStatus[10] != sNetworkExt::NET_STAT_REQ) {
-                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->mStatus[10] == sNetworkExt::NET_STAT_ERROR) {
-                    this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 25344u;
-                    static_cast<sGUIExt*>(sGUI::getInstance())->deleteSystemMsg();
-                    return 0;
-                } else {
-                    this->cArea::mRno = (this->cArea::mRno & 0xFFFF00FFu) | 768u;
-                    nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getGetGameSettingPacket();
-                    static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->mLobbyMemberMaxNum = 100;
-                    static_cast<sNetworkExt*>(sNetwork::getInstance())->mCharacterMaxNum = t0->m_LoginSetting.m_ucCharacterNumMax;
-                    static_cast<sNetworkExt*>(sNetwork::getInstance())->setClanMemberMax(t0->m_LoginSetting.m_unClanMemberMax);
-                    static_cast<sNetworkExt*>(sNetwork::getInstance())->setFriendListMax(t0->m_LoginSetting.m_unFriendListMax);
-                    static_cast<sNetworkExt*>(sNetwork::getInstance())->mAFKLogoutTime = t0->m_LoginSetting.m_unNoOperationTimeOutTime;
-                    return 0;
-                }
+    s32 ans = 0;
+    switch (mRno1) {
+    case GET_GAME_SETTING_R1_INIT:
+        mDialogHandle = 0xFFFFFFFF;
+        mRno1 = GET_GAME_SETTING_R1_REQ;
+        break;
+    case GET_GAME_SETTING_R1_REQ:
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getGameSetting();
+        mRno1 = GET_GAME_SETTING_R1_WAIT;
+        break;
+    case GET_GAME_SETTING_R1_WAIT:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getStatus(cNetLoginServer::COM_GET_GAME_SETTING) != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getStatus(cNetLoginServer::COM_GET_GAME_SETTING) == sNetworkExt::NET_STAT_ERROR) {
+                mRno1 = GET_GAME_SETTING_R1_EXIT_FAILED;
+                static_cast<sGUIExt*>(sGUI::getInstance())->deleteSystemMsg();
             } else {
-                return 0;
+                mRno1 = GET_GAME_SETTING_R1_EXIT_SUCCESS;
+                const CLoginSetting& setting = static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getGetGameSettingPacket()->m_LoginSetting;
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->setLobbyMemberMaxNum(100);
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->setCharacterMaxNum(setting.m_ucCharacterNumMax);
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->setClanMemberMax(setting.m_unClanMemberMax);
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->setFriendListMax(setting.m_unFriendListMax);
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->setAFKLogoutTime(setting.m_unNoOperationTimeOutTime);
             }
-            break;
         }
-        case 3:
-        {
-            return 2;
+        break;
+    case GET_GAME_SETTING_R1_EXIT_SUCCESS:
+        ans = 2;
+        break;
+    default:
+        if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+            ans = 4;
         }
-        default:
-        {
-            return !static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog() * 4;
-        }
+        break;
     }
+    return ans;
 }
 
-void aTitle::loadResTitleWeather() {
-    if ((sWeatherManager::mpInstance) == nullptr) {
-        return;
+void aTitle::final() {
+    static_cast<sSoundExt*>(sSound::getInstance())->stopAllStreamEx();
+    static_cast<sSoundExt*>(sSound::getInstance())->stopAllSe();
+    if (mpBackScheduler != nullptr) {
+        mpBackScheduler->kill();
+        mpBackScheduler = nullptr;
     }
+    mBackSchedulerRes[0].releasePtr();
+    mBackSchedulerRes[1].releasePtr();
+    mBackSchedulerRes[2].releasePtr();
+    mBackSchedulerRes[3].releasePtr();
+    mBackSchedulerRes[4].releasePtr();
+    mBackSchedulerRes[5].releasePtr();
+    mBackSchedulerRes[6].releasePtr();
+    mBackSchedulerRes[7].releasePtr();
+    mBackSchedulerRes[8].releasePtr();
+    mBackSchedulerRes[9].releasePtr();
+    mStageEpvCtrl.releaseEpvCtrl();
     releaseTitleWeather();
-    rWeatherParamInfoTbl* p_weather_param = static_cast<rWeatherParamInfoTbl*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_PRM", 1u, false));
-    sWeatherManager::getInstance()->setWeatherParamInfoTbl(p_weather_param);
-    if (p_weather_param != nullptr) {
-        p_weather_param->release();
-        rWeatherStageInfo* p_weather_stage = static_cast<rWeatherStageInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_STAGE", 1u, false));
-        sWeatherManager::getInstance()->setWeatherStageInfo(p_weather_stage);
-        if (p_weather_stage != nullptr) {
-            p_weather_stage->release();
-            rWeatherParamEfcInfo* p_efc_info = static_cast<rWeatherParamEfcInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_EFC_INF", 1u, false));
-            sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_efc_info);
-            if (p_efc_info != nullptr) {
-                p_efc_info->release();
-            }
-            sWeatherManager::getInstance()->setSyncGame(false);
-            sWeatherManager::getInstance()->clearEventParams();
-            sWeatherManager::getInstance()->clearQuestWeatherParams();
-        } else {
-            rWeatherParamEfcInfo* p_efc_info = static_cast<rWeatherParamEfcInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_EFC_INF", 1u, false));
-            sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_efc_info);
-            if (p_efc_info != nullptr) {
-                p_efc_info->release();
-            }
-            sWeatherManager::getInstance()->setSyncGame(false);
-            sWeatherManager::getInstance()->clearEventParams();
-            sWeatherManager::getInstance()->clearQuestWeatherParams();
+    if (mprTitleBGM != nullptr) {
+        mprTitleBGM->release();
+        mprTitleBGM = nullptr;
+    }
+    sBrowser::getInstance()->close();
+    this->cAreaExt::final();
+    if (mpGUITitle != nullptr) {
+        mpGUITitle->kill();
+        mpGUITitle = nullptr;
+    }
+    if (mpGUIServerSelect != nullptr) {
+        mpGUIServerSelect->kill();
+        mpGUIServerSelect = nullptr;
+    }
+    if (mpSysGMDRes != nullptr) {
+        mpSysGMDRes->release();
+        mpSysGMDRes = nullptr;
+        cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
+        if (mArcTicket != t0) {
+            sArchiveManager::getInstance()->returnTicket(mArcTicket);
+            mArcTicket = t0;
         }
+        static_cast<sUnitExt*>(sUnit::getInstance())->mIsUseCommandCache = true;
+        sUnit::getInstance()->mbDrawCommandCacheEnableUpdate = true;
     } else {
-        rWeatherStageInfo* p_weather_stage = static_cast<rWeatherStageInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_STAGE", 1u, false));
-        sWeatherManager::getInstance()->setWeatherStageInfo(p_weather_stage);
-        if (p_weather_stage != nullptr) {
-            p_weather_stage->release();
-            rWeatherParamEfcInfo* p_efc_info = static_cast<rWeatherParamEfcInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_EFC_INF", 1u, false));
-            sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_efc_info);
-            if (p_efc_info != nullptr) {
-                p_efc_info->release();
-            }
-            sWeatherManager::getInstance()->setSyncGame(false);
-            sWeatherManager::getInstance()->clearEventParams();
-            sWeatherManager::getInstance()->clearQuestWeatherParams();
-        } else {
-            rWeatherParamEfcInfo* p_efc_info = static_cast<rWeatherParamEfcInfo*>(sArchiveManager::getInstance()->createRes("title", "RES_ID_WEATHER_EFC_INF", 1u, false));
-            sWeatherManager::getInstance()->setWeatherParamEfcInfo(p_efc_info);
-            if (p_efc_info != nullptr) {
-                p_efc_info->release();
-            }
-            sWeatherManager::getInstance()->setSyncGame(false);
-            sWeatherManager::getInstance()->clearEventParams();
-            sWeatherManager::getInstance()->clearQuestWeatherParams();
+        cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
+        if (mArcTicket != t0) {
+            sArchiveManager::getInstance()->returnTicket(mArcTicket);
+            mArcTicket = t0;
         }
+        static_cast<sUnitExt*>(sUnit::getInstance())->mIsUseCommandCache = true;
+        sUnit::getInstance()->mbDrawCommandCacheEnableUpdate = true;
     }
 }
 
@@ -490,39 +558,7 @@ void aTitle::releaseTitleWeather() {
     sWeatherManager::getInstance()->clearQuestWeatherParams();
 }
 
-void aTitle::updateTitleWeatherReturnMovie() {
-    if (mpGUITitle == nullptr) {
-        return;
-    }
-    bool t0 = mpGUITitle->mIsEffectOff;
-    if (t0 == mIsEffectOffOld) {
-        return;
-    }
-    uScheduler* p_schr = mpBackScheduler;
-    if (t0) {
-        sWeatherManager::getInstance()->clearWeatherStageUnit();
-        sWeatherManager::getInstance()->resetEffectColorUpdateTime();
-        mStageEpvCtrl.deleteEffect();
-        if (p_schr != nullptr) {
-            p_schr->setPause(true);
-        }
-    } else {
-        sWeatherManager::getInstance()->setEffectColorUpdateTime(2.0f);
-        sWeatherManager::getInstance()->setupWeatherStageUnit();
-        sWeatherManager::getInstance()->setWeatherMoonEnable(false);
-        sWeatherManager::getInstance()->resetWeather();
-        if (p_schr != nullptr) {
-            p_schr->setPause(false);
-        }
-    }
-    mIsEffectOffOld = t0;
-}
-
-inline aTitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-aTitle::MyDTI aTitle::DTI("aTitle", &::cAreaExt::DTI, 528ul, 0u, 0u);
-
-MtObject* aTitle::MyDTI::newInstance() const {
-    return new (16u) aTitle;
+const MtDTI& aTitle::getDTI() const {
+    return aTitle::DTI;
 }
 

@@ -26,16 +26,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cMainQuestManager::getDTI() const {
-    return cMainQuestManager::DTI;
+inline cMainQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMainQuestManager::MyDTI cMainQuestManager::DTI("cMainQuestManager", &::cQuestManagerBase::DTI, 112ul, 0u, 0u);
+
+MtObject* cMainQuestManager::MyDTI::newInstance() const {
+    return new (16u) cMainQuestManager;
 }
 
 void* cMainQuestManager::operator new(size_t sz, u32 align) {
     return cMainQuestManager::getAllocator()->memAlloc(sz, align, cMainQuestManager::DTI.getID());
-}
-
-u32 cMainQuestManager::getQuestManagerType() const {
-    return 0;
 }
 
 void cMainQuestManager::move() {
@@ -96,17 +96,6 @@ void cMainQuestManager::registQuestList() {
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMainQuestListRef().deleteAll(true);
 }
 
-void cMainQuestManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isParty) {
-    if (getQuestTask(scheduleId) != nullptr && !isParty) {
-        cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqGetMainQuestList::DTI);
-        if (pReq != nullptr) {
-            pReq->setFromClass(this).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&cMainQuestManager::callbackGetQuestList));
-        }
-        sQuestManagerExt::getInstance()->requestGetQuestCompleteList(nQuest::SV_QUEST_TYPE_MAIN);
-    }
-    cQuestManagerBase::callbackClear(scheduleId, isParty);
-}
-
 void cMainQuestManager::registTask(const MainQuestListVec& list) {
     const u32 taskNum = list.length();
     for (u32 i = 0; i < taskNum; i++) {
@@ -131,23 +120,27 @@ void cMainQuestManager::registTask(const MainQuestListVec& list) {
     sQuestManagerExt::getInstance()->reqSendLeaderQuestOrderConditionInfo();
 }
 
+void cMainQuestManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isParty) {
+    if (getQuestTask(scheduleId) != nullptr && !isParty) {
+        cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqGetMainQuestList::DTI);
+        if (pReq != nullptr) {
+            pReq->setFromClass(this).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&cMainQuestManager::callbackGetQuestList));
+        }
+        sQuestManagerExt::getInstance()->requestGetQuestCompleteList(nQuest::SV_QUEST_TYPE_MAIN);
+    }
+    cQuestManagerBase::callbackClear(scheduleId, isParty);
+}
+
 void cMainQuestManager::registTask(const MainQuestOrderListVec& list) {
-    // Approximate from the ELF
-    u32 v0_3 = list.mLength;
-    if (v0_3 != 0) {
-        for (u32 i = 0;;) {
-            cQuestTask* pTask = nullptr;
-            this->cQuestManagerBase::registTask(static_cast<CDataMainQuestOrderList*>(list.mpArray[i])->m_Param, &pTask);
-            if (pTask != nullptr) {
-                pTask->myMainQuest();
-                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
-                    pTask->setLeaderQuest(true);
-                }
-            }
-            if (v0_3 != (i + 1u)) {
-                i = i + 1u;
-            } else {
-                break;
+    const u32 taskNum = list.length();
+    for (u32 i = 0; i < taskNum; i++) {
+        CDataMainQuestOrderList* pOrder = list[i];
+        cQuestTask* pTask = nullptr;
+        cQuestManagerBase::registTask(pOrder->m_Param, &pTask);
+        if (pTask != nullptr) {
+            pTask->myMainQuest();
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+                pTask->setLeaderQuest(true);
             }
         }
     }
@@ -222,11 +215,11 @@ cMainQuestManager::cMainQuestManager() : cQuestManagerBase("Main quest") {
     mSyncDataMgr.clear(false);
 }
 
-inline cMainQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cMainQuestManager::getDTI() const {
+    return cMainQuestManager::DTI;
+}
 
-cMainQuestManager::MyDTI cMainQuestManager::DTI("cMainQuestManager", &::cQuestManagerBase::DTI, 112ul, 0u, 0u);
-
-MtObject* cMainQuestManager::MyDTI::newInstance() const {
-    return new (16u) cMainQuestManager;
+u32 cMainQuestManager::getQuestManagerType() const {
+    return 0;
 }
 

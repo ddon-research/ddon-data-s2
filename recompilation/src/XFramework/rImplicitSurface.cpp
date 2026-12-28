@@ -18,11 +18,15 @@
 #define DDON_STUB(name)
 #endif
 
-void rImplicitSurface::usage() {
+inline rImplicitSurface::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rImplicitSurface::MyDTI rImplicitSurface::DTI("rImplicitSurface", &::cResource::DTI, 144ul, 0u, 0u);
+
+MtObject* rImplicitSurface::MyDTI::newInstance() const {
+    return new (16u) rImplicitSurface;
 }
 
-const MtDTI& rImplicitSurface::getDTI() const {
-    return rImplicitSurface::DTI;
+void rImplicitSurface::usage() {
 }
 
 rImplicitSurface::~rImplicitSurface() {
@@ -50,20 +54,45 @@ MtUI* rImplicitSurface::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) bool rImplicitSurface::load(MtStream& in) {
-    DDON_STUB("rImplicitSurface::load")
-    return {};
+bool rImplicitSurface::load(MtStream& in) {
+    MtDataReader r(in, 4096);
+    MtDataReader* pr = &r;
+    HEADER head;
+    head.magic = pr->readU32();
+    head.version = pr->readU32();
+    if (head.magic != MAGIC || head.version != VERSION) {
+        return false;
+    }
+    mPrimitiveInfoNum = pr->readU32();
+    mpPrimitiveInfo = static_cast<PRIMITIVE_INFO*>(MtMemoryAllocator::getAllocator(rImplicitSurface::DTI)->memAlloc(sizeof(PRIMITIVE_INFO) * mPrimitiveInfoNum, 16));
+    SO_HANDLE inputlayout = 0;
+    for (u32 i = 0; i < mPrimitiveInfoNum; i++) {
+        PRIMITIVE_INFO& info = mpPrimitiveInfo[i];
+        info.aabb.maxpos = pr->readV3();
+        info.aabb.minpos = pr->readV3();
+        info.index_base = pr->readU32();
+        info.index_count = pr->readU32();
+        info.vertex_base = pr->readU32();
+        info.vertex_stride = pr->readU32();
+        inputlayout = sShader2::getInstance()->remapObjectHandle(pr->readU32());
+        info.inputlayout = inputlayout;
+    }
+    u32 vertex_buffer_size = pr->readU32();
+    mpVB = new (16u) nDraw::VertexBuffer(vertex_buffer_size, nDraw::USAGE_DEFAULT, nullptr);
+    pr->read(mpVB->map(nDraw::MAP_WRITE_DISCARD), mpVB->mBufSize);
+    mpVB->unmap();
+    u32 index_buffer_size = pr->readU32();
+    mpIB = new (16u) nDraw::IndexBuffer(index_buffer_size, nDraw::USAGE_DEFAULT, nullptr);
+    pr->read(mpIB->map(nDraw::MAP_WRITE_DISCARD), mpIB->mBufSize);
+    mpIB->unmap();
+    return true;
+}
+
+const MtDTI& rImplicitSurface::getDTI() const {
+    return rImplicitSurface::DTI;
 }
 
 MT_CTSTR rImplicitSurface::getExt() const {
     return "is";
-}
-
-inline rImplicitSurface::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rImplicitSurface::MyDTI rImplicitSurface::DTI("rImplicitSurface", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rImplicitSurface::MyDTI::newInstance() const {
-    return new (16u) rImplicitSurface;
 }
 

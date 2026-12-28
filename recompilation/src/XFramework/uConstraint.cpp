@@ -16,9 +16,82 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uConstraint::getDTI() const {
-    return uConstraint::DTI;
+MtObject* uConstraint::cConstraint::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cConstraint::DTI)->memAlloc(sizeof(cConstraint), 16u, cConstraint::DTI.getID())) cConstraint;
 }
+
+void uConstraint::cConstraint::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 2u, 0u);
+}
+
+void uConstraint::cConstraint::adjust(uModel::Joint* pjnt, uModel* pmod) {
+    for (uConstraint* v0_3 = mpParent;;) {
+        if (v0_3 == nullptr) {
+            break;
+        } else {
+            v0_3->adjust(pjnt, pmod);
+            v0_3 = v0_3->mpNextCns;
+        }
+    }
+}
+
+u32 uConstraint::cConstraint::getDependentJointNum() {
+    if (mpParent != nullptr) {
+        return mpParent->getDependentJointNum();
+    } else {
+        return 0;
+    }
+}
+
+uModel::Joint* uConstraint::cConstraint::getDependentJoint(u32 idx) {
+    if (mpParent != nullptr) {
+        return mpParent->getDependentJoint(idx);
+    } else {
+        return nullptr;
+    }
+}
+
+uModel::Constraint* uConstraint::cConstraint::getNextConstraint() {
+    if (mpParent != nullptr) {
+        return (mpParent->mpNextCns == nullptr) ? static_cast<uConstraint::cConstraint*>(nullptr) : (&mpParent->mpNextCns->mConstraint);
+    } else {
+        return nullptr;
+    }
+}
+
+uModel::Constraint* uConstraint::cConstraint::getPrevConstraint() {
+    if (mpParent != nullptr) {
+        return (mpParent->mpPrevCns == nullptr) ? static_cast<uConstraint::cConstraint*>(nullptr) : (&mpParent->mpPrevCns->mConstraint);
+    } else {
+        return nullptr;
+    }
+}
+
+MtObject* uConstraint::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+MtUI* uConstraint::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uConstraint::createProperty(MtPropertyList& s) {
+    this->cUnit::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Pri", reinterpret_cast<MT_MFUNC>(&::uConstraint::getPri), reinterpret_cast<MT_MFUNC>(&::uConstraint::setPri), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mID", &mID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpPrevCns", reinterpret_cast<MtObject* *>(&mpPrevCns), 19u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpNextCns", reinterpret_cast<MtObject* *>(&mpNextCns), 19u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpParentJnt", reinterpret_cast<MtObject* *>(&mpParentJnt), 19u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "update", static_cast<MT_MFUNC>(&::uConstraint::update), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "remove", static_cast<MT_MFUNC>(&::uConstraint::remove), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnable", &mEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlend", &mBlend, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendSpeed", &mBlendSpeed, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendWeight", &mBlendWeight, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpModel", reinterpret_cast<MT_MFUNC>(&::uConstraint::getModel), reinterpret_cast<MT_MFUNC>(&::uConstraint::setModelUpdate), 144u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+static auto ddon_emit_0x01b68d90 __attribute__((used)) = &uConstraint::getPri;
 
 void uConstraint::initMember() {
     mpParentJnt = nullptr;
@@ -36,41 +109,16 @@ void uConstraint::initMember() {
     mOrder = -1;
 }
 
-MtUI* uConstraint::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
+void uConstraint::setModel(uModel* pModel) {
+    if (mpModel != nullptr) {
+        remove();
+    }
+    mpModel = pModel;
 }
 
-void uConstraint::createProperty(MtPropertyList& s) {
-    this->cUnit::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Pri", reinterpret_cast<MT_MFUNC>(&::uConstraint::getPri), reinterpret_cast<MT_MFUNC>(&::uConstraint::setPri), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mID", &mID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpPrevCns", reinterpret_cast<MtObject* *>(&mpPrevCns), 19u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpNextCns", reinterpret_cast<MtObject* *>(&mpNextCns), 19u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpParentJnt", reinterpret_cast<MtObject* *>(&mpParentJnt), 19u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "update", static_cast<MT_MFUNC>(&::uConstraint::update), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "remove", static_cast<MT_MFUNC>(&::uConstraint::remove), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnable", &mEnable, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlend", &mBlend, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlendSpeed", &mBlendSpeed, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlendWeight", &mBlendWeight, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpModel", reinterpret_cast<MT_MFUNC>(&::uConstraint::getModel), reinterpret_cast<MT_MFUNC>(&::uConstraint::setModelUpdate), 144u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-void uConstraint::setConstraintEnable(bool flg) {
-    mEnable = flg;
-}
-
-u32 uConstraint::getDependentJointNum() {
-    return 0;
-}
-
-uModel::Joint* uConstraint::getDependentJoint(u32 idx) {
-    return nullptr;
-}
-
-__attribute__((weak)) MtMatrix uConstraint::getBaseWorldMatrix(uModel* pModel, u32 jnt_no) {
-    DDON_STUB("uConstraint::getBaseWorldMatrix")
-    __builtin_unreachable();
+void uConstraint::setModelUpdate(uModel* pModel) {
+    setModel(pModel);
+    update();
 }
 
 bool uConstraint::setConstraint(uModel::Joint* pJnt) {
@@ -102,6 +150,32 @@ bool uConstraint::setConstraint(uModel::Joint* pJnt) {
         mOrder = 0;
     }
     return true;
+}
+
+bool uConstraint::removeConstraint() {
+    if (mpParentJnt != nullptr) {
+        if (mpPrevCns != nullptr) {
+            mpPrevCns->mpNextCns = nullptr;
+            if (mpNextCns != nullptr) {
+                mpPrevCns->mpNextCns = mpNextCns;
+                mpNextCns->mpPrevCns = mpPrevCns;
+            }
+        } else {
+            if (mpNextCns != nullptr) {
+                mpNextCns->mpPrevCns = nullptr;
+                mpParentJnt->setConstraint(static_cast<uModel::Constraint*>(&mpNextCns->mConstraint));
+            } else {
+                mpParentJnt->setConstraint(static_cast<uModel::Constraint*>(nullptr));
+            }
+        }
+        mpParentJnt = nullptr;
+        mpNextCns = nullptr;
+        mpPrevCns = nullptr;
+        mOrder = -1;
+        return true;
+    } else {
+        return false;
+    }
 }
 
 bool uConstraint::setConstraint(uModel* pModel, s32 JntNo) {
@@ -138,29 +212,15 @@ bool uConstraint::setConstraint(uModel* pModel, s32 JntNo) {
     return false;
 }
 
-bool uConstraint::removeConstraint() {
-    if (mpParentJnt != nullptr) {
-        if (mpPrevCns != nullptr) {
-            mpPrevCns->mpNextCns = nullptr;
-            if (mpNextCns != nullptr) {
-                mpPrevCns->mpNextCns = mpNextCns;
-                mpNextCns->mpPrevCns = mpPrevCns;
-            }
-        } else {
-            if (mpNextCns != nullptr) {
-                mpNextCns->mpPrevCns = nullptr;
-                mpParentJnt->setConstraint(static_cast<uModel::Constraint*>(&mpNextCns->mConstraint));
-            } else {
-                mpParentJnt->setConstraint(static_cast<uModel::Constraint*>(nullptr));
-            }
-        }
-        mpParentJnt = nullptr;
-        mpNextCns = nullptr;
-        mpPrevCns = nullptr;
-        mOrder = -1;
-        return true;
-    } else {
+bool uConstraint::checkJointNo(uModel* pModel, s32 JntNo) {
+    if (static_cast<unsigned int>(JntNo) > 255) {
         return false;
+    } else {
+        if (pModel != nullptr) {
+            return pModel->mJointTable[static_cast<unsigned char>(JntNo)] < pModel->mJointNum;
+        } else {
+            return true;
+        }
     }
 }
 
@@ -188,6 +248,31 @@ bool uConstraint::removeConstraint(uModel* pModel, s32 JntNo) {
     } else {
         return false;
     }
+}
+
+void uConstraint::setResource(cResource* pRes) {
+    if (pRes != nullptr) {
+        const MtDTI& t0 = pRes->getDTI();
+        MT_CTSTR v0_1 = rConstraint::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                mPri = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pRes) + 116);
+                mID = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pRes) + 112);
+                return;
+            }
+        }
+    }
+}
+
+void uConstraint::setPri(u32 Pri) {
+    mPri = Pri;
+    sortByPri();
 }
 
 void uConstraint::sortByPri() {
@@ -244,25 +329,6 @@ void uConstraint::sortByPri() {
     pParentJnt->setConstraint(&CnsList[0]->mConstraint);
 }
 
-void uConstraint::setPri(u32 Pri) {
-    mPri = Pri;
-    sortByPri();
-}
-
-static auto ddon_emit_0x01b68d90 __attribute__((used)) = &uConstraint::getPri;
-
-bool uConstraint::checkJointNo(uModel* pModel, s32 JntNo) {
-    if (static_cast<unsigned int>(JntNo) > 255) {
-        return false;
-    } else {
-        if (pModel != nullptr) {
-            return pModel->mJointTable[static_cast<unsigned char>(JntNo)] < pModel->mJointNum;
-        } else {
-            return true;
-        }
-    }
-}
-
 void uConstraint::setup() {
     mDrawMode = 1;
 }
@@ -304,72 +370,23 @@ void uConstraint::kill() {
     }
 }
 
-void uConstraint::setResource(cResource* pRes) {
-    if (pRes != nullptr) {
-        const MtDTI& t0 = pRes->getDTI();
-        MT_CTSTR v0_1 = rConstraint::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                mPri = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pRes) + 116);
-                mID = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pRes) + 112);
-                return;
-            }
-        }
-    }
+__attribute__((weak)) MtMatrix uConstraint::getBaseWorldMatrix(uModel* pModel, u32 jnt_no) {
+    DDON_STUB("uConstraint::getBaseWorldMatrix")
+    __builtin_unreachable();
 }
 
-uModel* uConstraint::getModel() {
-    return mpModel;
-}
-
-void uConstraint::setModel(uModel* pModel) {
-    if (mpModel != nullptr) {
-        remove();
-    }
-    mpModel = pModel;
-}
-
-void uConstraint::setModelUpdate(uModel* pModel) {
-    setModel(pModel);
-    update();
-}
-
-void uConstraint::setRotateVectorXY(MtMatrix& mtx, const MtVector3& DirX, const MtVector3& UpY, const MtVector4& Pos) {
+void uConstraint::setRotateVectorZX(MtMatrix& mtx, const MtVector3& DirZ, const MtVector3& UpX, const MtVector4& Pos) {
     MtVector3 Tx;
     MtVector3 Ty;
     MtVector3 Tz;
-    Tz = DirX.outerProduct(UpY);
-    if (Tz.lengthSq() < 1.1920929e-07f) {
-        mtx.m[3] = Pos;
-        return;
-    }
-    Tz = Tz.normalize();
-    Tx = DirX.normalize();
-    Ty = Tz.outerProduct(Tx);
-    mtx.m[0] = MtVector4(Tx, 0.0f);
-    mtx.m[1] = MtVector4(Ty, 0.0f);
-    mtx.m[2] = MtVector4(Tz, 0.0f);
-    mtx.m[3] = Pos;
-}
-
-void uConstraint::setRotateVectorXZ(MtMatrix& mtx, const MtVector3& DirX, const MtVector3& UpZ, const MtVector4& Pos) {
-    MtVector3 Tx;
-    MtVector3 Ty;
-    MtVector3 Tz;
-    Ty = UpZ.outerProduct(DirX);
+    Ty = DirZ.outerProduct(UpX);
     if (Ty.lengthSq() < 1.1920929e-07f) {
         mtx.m[3] = Pos;
         return;
     }
     Ty = Ty.normalize();
-    Tx = DirX.normalize();
-    Tz = Tx.outerProduct(Ty);
+    Tz = DirZ.normalize();
+    Tx = Ty.outerProduct(Tz);
     mtx.m[0] = MtVector4(Tx, 0.0f);
     mtx.m[1] = MtVector4(Ty, 0.0f);
     mtx.m[2] = MtVector4(Tz, 0.0f);
@@ -395,6 +412,42 @@ void uConstraint::setRotateVectorYX(MtMatrix& mtx, const MtVector3& DirY, const 
     mtx.m[3] = Pos;
 }
 
+void uConstraint::setRotateVectorXZ(MtMatrix& mtx, const MtVector3& DirX, const MtVector3& UpZ, const MtVector4& Pos) {
+    MtVector3 Tx;
+    MtVector3 Ty;
+    MtVector3 Tz;
+    Ty = UpZ.outerProduct(DirX);
+    if (Ty.lengthSq() < 1.1920929e-07f) {
+        mtx.m[3] = Pos;
+        return;
+    }
+    Ty = Ty.normalize();
+    Tx = DirX.normalize();
+    Tz = Tx.outerProduct(Ty);
+    mtx.m[0] = MtVector4(Tx, 0.0f);
+    mtx.m[1] = MtVector4(Ty, 0.0f);
+    mtx.m[2] = MtVector4(Tz, 0.0f);
+    mtx.m[3] = Pos;
+}
+
+void uConstraint::setRotateVectorXY(MtMatrix& mtx, const MtVector3& DirX, const MtVector3& UpY, const MtVector4& Pos) {
+    MtVector3 Tx;
+    MtVector3 Ty;
+    MtVector3 Tz;
+    Tz = DirX.outerProduct(UpY);
+    if (Tz.lengthSq() < 1.1920929e-07f) {
+        mtx.m[3] = Pos;
+        return;
+    }
+    Tz = Tz.normalize();
+    Tx = DirX.normalize();
+    Ty = Tz.outerProduct(Tx);
+    mtx.m[0] = MtVector4(Tx, 0.0f);
+    mtx.m[1] = MtVector4(Ty, 0.0f);
+    mtx.m[2] = MtVector4(Tz, 0.0f);
+    mtx.m[3] = Pos;
+}
+
 void uConstraint::setRotateVectorYZ(MtMatrix& mtx, const MtVector3& DirY, const MtVector3& UpZ, const MtVector4& Pos) {
     MtVector3 Tx;
     MtVector3 Ty;
@@ -408,24 +461,6 @@ void uConstraint::setRotateVectorYZ(MtMatrix& mtx, const MtVector3& DirY, const 
     Ty = DirY;
     Ty.setLength(1.0f);
     Tz = Tx.outerProduct(Ty);
-    mtx.m[0] = MtVector4(Tx, 0.0f);
-    mtx.m[1] = MtVector4(Ty, 0.0f);
-    mtx.m[2] = MtVector4(Tz, 0.0f);
-    mtx.m[3] = Pos;
-}
-
-void uConstraint::setRotateVectorZX(MtMatrix& mtx, const MtVector3& DirZ, const MtVector3& UpX, const MtVector4& Pos) {
-    MtVector3 Tx;
-    MtVector3 Ty;
-    MtVector3 Tz;
-    Ty = DirZ.outerProduct(UpX);
-    if (Ty.lengthSq() < 1.1920929e-07f) {
-        mtx.m[3] = Pos;
-        return;
-    }
-    Ty = Ty.normalize();
-    Tz = DirZ.normalize();
-    Tx = Ty.outerProduct(Tz);
     mtx.m[0] = MtVector4(Tx, 0.0f);
     mtx.m[1] = MtVector4(Ty, 0.0f);
     mtx.m[2] = MtVector4(Tz, 0.0f);
@@ -466,67 +501,32 @@ void uConstraint::setRotateVector(MtMatrix& mtx, const u32 dir, const u32 up, co
     }
 }
 
-MtObject* uConstraint::MyDTI::newInstance() const {
-    return nullptr;
-}
-
 const MtDTI& uConstraint::cConstraint::getDTI() const {
     return uConstraint::cConstraint::DTI;
-}
-
-void uConstraint::cConstraint::adjust(uModel::Joint* pjnt, uModel* pmod) {
-    for (uConstraint* v0_3 = mpParent;;) {
-        if (v0_3 == nullptr) {
-            break;
-        } else {
-            v0_3->adjust(pjnt, pmod);
-            v0_3 = v0_3->mpNextCns;
-        }
-    }
-}
-
-void uConstraint::cConstraint::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 2u, 0u);
-}
-
-u32 uConstraint::cConstraint::getDependentJointNum() {
-    if (mpParent != nullptr) {
-        return mpParent->getDependentJointNum();
-    } else {
-        return 0;
-    }
-}
-
-uModel::Joint* uConstraint::cConstraint::getDependentJoint(u32 idx) {
-    if (mpParent != nullptr) {
-        return mpParent->getDependentJoint(idx);
-    } else {
-        return nullptr;
-    }
 }
 
 uConstraint* uConstraint::cConstraint::getUConstraint() {
     return mpParent;
 }
 
-uModel::Constraint* uConstraint::cConstraint::getNextConstraint() {
-    if (mpParent != nullptr) {
-        return (mpParent->mpNextCns == nullptr) ? static_cast<uConstraint::cConstraint*>(nullptr) : (&mpParent->mpNextCns->mConstraint);
-    } else {
-        return nullptr;
-    }
+const MtDTI& uConstraint::getDTI() const {
+    return uConstraint::DTI;
 }
 
-uModel::Constraint* uConstraint::cConstraint::getPrevConstraint() {
-    if (mpParent != nullptr) {
-        return (mpParent->mpPrevCns == nullptr) ? static_cast<uConstraint::cConstraint*>(nullptr) : (&mpParent->mpPrevCns->mConstraint);
-    } else {
-        return nullptr;
-    }
+void uConstraint::setConstraintEnable(bool flg) {
+    mEnable = flg;
 }
 
-MtObject* uConstraint::cConstraint::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cConstraint::DTI)->memAlloc(sizeof(cConstraint), 16u, cConstraint::DTI.getID())) cConstraint;
+u32 uConstraint::getDependentJointNum() {
+    return 0;
+}
+
+uModel::Joint* uConstraint::getDependentJoint(u32 idx) {
+    return nullptr;
+}
+
+uModel* uConstraint::getModel() {
+    return mpModel;
 }
 
 inline uConstraint::cConstraint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

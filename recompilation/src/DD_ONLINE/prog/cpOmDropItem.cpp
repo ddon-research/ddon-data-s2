@@ -37,8 +37,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpOmDropItem::getDTI() const {
-    return cpOmDropItem::DTI;
+inline cpOmDropItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmDropItem::MyDTI cpOmDropItem::DTI("cpOmDropItem", &::cpOmBase::DTI, 560ul, 0u, 0u);
+
+MtObject* cpOmDropItem::MyDTI::newInstance() const {
+    return new (16u) cpOmDropItem;
 }
 
 void* cpOmDropItem::operator new(size_t sz, u32 align) {
@@ -85,9 +89,107 @@ void cpOmDropItem::setup() {
     }
 }
 
-__attribute__((weak)) void cpOmDropItem::move() {
-    DDON_STUB("cpOmDropItem::move")
-    /* stub */
+void cpOmDropItem::move() {
+    cpOmBase::move();
+    if (mpModel == nullptr) {
+        return;
+    }
+    uHuman* puh = static_cast<uHuman*>(mpTouchUnit);
+    uOmModel* puom = mpModel;
+    switch (mRno) {
+    case OM_GATHER_WAIT:
+        if (mGroundChkTimer > 0.0f) {
+            mGroundChkTimer -= sMain::getInstance()->getDeltaTime();
+        } else {
+            mGroundChkTimer = sMain::getInstance()->getFps() + sMain::getInstance()->getFps();
+            MtLineSegment sg;
+            sCollision::TriangleInfo tri;
+            sCollision::Param param(sCollision::TYPE_ALL, sCollision::FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, sCollision::MODE_AUTO, true);
+            sg.p0 = mpModel->getWorldPos();
+            sg.p1 = sg.p0;
+            sg.p0.y += 30.0f;
+            sg.p1.y += -5000.0f;
+            param.setCollisionTarget(1, 0x20070000, 1, true);
+            u32 hit = sCollision::getInstance()->findIntersection(sg, false, &tri, param);
+            if (hit & 0x3) {
+                mpModel->resetPos(tri.hit_pos);
+            }
+        }
+        break;
+    case OM_GATHER_LIST_WAIT:
+        mGatherItem.move();
+        if (mGatherItem.isError()) {
+            mRno = OM_GATHER_END;
+        } else if (mGatherItem.isItemGetListComplete()) {
+            if (mpModel != nullptr) {
+                if (mGatherItem.getItemGetInfoNum() == 0) {
+                    setDropStatus(255);
+                    mRno = OM_GATHER_END;
+                } else {
+                    setDropStatus(2);
+                    mRno = OM_GATHER_GUI_SETUP;
+                }
+            }
+        }
+        break;
+    case OM_GATHER_GUI_SETUP:
+        createGUISingleton("uGUIPick01");
+        mpGUIPick = static_cast<uGUIPick01*>(mpGUISingleton);
+        if (mpGUIPick != nullptr) {
+            mpGUIPick->setOM(puom->getOmCtrl(), 1);
+        }
+        mRno = OM_GATHER_GUI_WAIT;
+        break;
+    case OM_GATHER_GUI_WAIT:
+        if (!nDDOMath::isInSide(puom->getWorldPos(), puh->getWorldPos(), 400.0f, -1.0f)) {
+            deleteGUISingleton();
+            mRno = OM_GATHER_LEAVE;
+        } else {
+            if (mpGUIPick == nullptr) {
+                mRno = OM_GATHER_END;
+            } else if (mpGUIPick->getResult() == uGUIBase::RESULT_EXIT) {
+                if (mpGUIPick->isGetAllItem()) {
+                    setDropStatus(255);
+                    mRno = OM_GATHER_END;
+                } else {
+                    if (mpGUIPick->isGetItem()) {
+                        setDropStatus(2);
+                    }
+                    mRno = OM_GATHER_END;
+                }
+            }
+        }
+        break;
+    case OM_GATHER_END:
+        deleteGUISingleton();
+        mpModel->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_NONE);
+        if (getDropStatus() == 255) {
+            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+        } else {
+            cancelTouch();
+        }
+        mRno = OM_GATHER_WAIT;
+        break;
+    case OM_GATHER_LEAVE:
+        mGatherItem.reqGatherAgain();
+        mRno = OM_GATHER_LEAVE_WAIT;
+    case OM_GATHER_LEAVE_WAIT:
+        mGatherItem.move();
+        if (mGatherItem.isError()) {
+            mRno = OM_GATHER_END;
+        } else if (mGatherItem.isItemGetListComplete()) {
+            if (mGatherItem.getItemGetInfoNum() == 0) {
+                setDropStatus(255);
+            }
+            mRno = OM_GATHER_END;
+        }
+        break;
+    default:
+        break;
+    }
+    if (mRno != OM_GATHER_WAIT) {
+        sFlag::getInstance()->setFlagOn_Status(10);
+    }
 }
 
 void cpOmDropItem::updatePtr() {
@@ -148,11 +250,7 @@ void cpOmDropItem::cancelTouch() {
     mpTouchUnit = nullptr;
 }
 
-inline cpOmDropItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpOmDropItem::MyDTI cpOmDropItem::DTI("cpOmDropItem", &::cpOmBase::DTI, 560ul, 0u, 0u);
-
-MtObject* cpOmDropItem::MyDTI::newInstance() const {
-    return new (16u) cpOmDropItem;
+const MtDTI& cpOmDropItem::getDTI() const {
+    return cpOmDropItem::DTI;
 }
 

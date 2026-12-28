@@ -96,6 +96,11 @@ inline void* rSceneTexture::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rSceneTexture::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rSceneTexture::DTI);
+}
+
 inline void rSceneTexture::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSceneTexture::DTI)->memFree(p_addr);
 }

@@ -26,44 +26,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamGeneAlongGround::getDTI() const {
-    return cShlParamGeneAlongGround::DTI;
-}
-
-MtDTI& cShlParamGeneAlongGround::getShlDTI() const {
-    return uShlGeneAlongGround::DTI;
-}
-
-cShlParamGeneAlongGround::~cShlParamGeneAlongGround() {
-}
-
-void cShlParamGeneAlongGround::createProperty(MtPropertyList& s) {
-    this->cShlParamGenerator::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroundCheckYMax", &mGroundCheckYMax, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroundCheckYMin", &mGroundCheckYMin, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWallCheck", &mWallCheck, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWallCheckHeight", &mWallCheckHeight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWallCheckCreateForOnce", &mWallCheckCreateForOnce, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCliffSafeOffset", &mCliffSafeOffset, 0u, 0u);
-}
-
-void cShlParamGeneAlongGround::copy(const cShlParamBase* pParamBase) {
-    cShlParamGenerator::copy(pParamBase);
-    const cShlParamGeneAlongGround* pParam = static_cast<const cShlParamGeneAlongGround*>(pParamBase);
-    mGroundCheckYMax = pParam->mGroundCheckYMax;
-    mGroundCheckYMin = pParam->mGroundCheckYMin;
-    mWallCheck = pParam->mWallCheck;
-    mWallCheckHeight = pParam->mWallCheckHeight;
-    mWallCheckCreateForOnce = pParam->mWallCheckCreateForOnce;
-    mCliffSafeOffset = pParam->mCliffSafeOffset;
+MtObject* uShlGeneAlongGround::MyDTI::newInstance() const {
+    return new (16u) uShlGeneAlongGround;
 }
 
 MtObject* cShlParamGeneAlongGround::MyDTI::newInstance() const {
     return new (16u) cShlParamGeneAlongGround;
-}
-
-const MtDTI& uShlGeneAlongGround::getDTI() const {
-    return uShlGeneAlongGround::DTI;
 }
 
 uShlGeneAlongGround::~uShlGeneAlongGround() {
@@ -72,13 +40,6 @@ uShlGeneAlongGround::~uShlGeneAlongGround() {
 void uShlGeneAlongGround::setup() {
     this->uShlGenerator::setup();
     mLastGeneratPos = mPos;
-}
-
-void uShlGeneAlongGround::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    this->uShlBase::applyWorldOffset(offset, absolute_offset);
-    mLastGeneratPos.x = offset.x + mLastGeneratPos.x;
-    mLastGeneratPos.y = offset.y + mLastGeneratPos.y;
-    mLastGeneratPos.z = offset.z + mLastGeneratPos.z;
 }
 
 void uShlGeneAlongGround::setShl(u32 shlNo, const MtVector3& offset, f32 degX, f32 degY) {
@@ -133,13 +94,100 @@ void uShlGeneAlongGround::setShl(u32 shlNo, const MtVector3& offset, f32 degX, f
     }
 }
 
-__attribute__((weak)) bool uShlGeneAlongGround::enableCreateShell(MtVector3& pos, const MtVector3& cliff_safe_pos) {
-    DDON_STUB("uShlGeneAlongGround::enableCreateShell")
-    return {};
+bool uShlGeneAlongGround::enableCreateShell(MtVector3& pos, const MtVector3& cliff_safe_pos) {
+    const cShlParamGeneAlongGround* pParam = getShlParam();
+    if (!pParam) {
+        return false;
+    }
+    
+    const f32 max = pParam->mGroundCheckYMax;
+    const f32 min = pParam->mGroundCheckYMin;
+    
+    MtLineSegment seg;
+    sCollision::Param param(sCollision::TYPE_ALL, sCollision::FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, sCollision::MODE_AUTO, true);
+    sCollision::TriangleInfo info;
+    
+    seg.p0 = pos + MtVector3(0.0f, 100.0f, 0.0f);
+    seg.p1 = pos + MtVector3(0.0f, max, 0.0f);
+    param.setCollisionTarget(1, 0x20020000, 1, true);
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(seg, false, &info, param)) {
+        seg.p0.y = info.hit_pos.y;
+    } else {
+        seg.p0.y = max + pos.y;
+    }
+    
+    param.setCollisionTarget(1, 0x20070000, 1, true);
+    seg.p1 = pos + MtVector3(0.0f, min, 0.0f);
+    
+    if (!static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(seg, false, &info, param)) {
+        requestKill();
+        if (mShlSetNum == 0) {
+            pos = cliff_safe_pos;
+            return true;
+        }
+        return false;
+    }
+    
+    if (pParam->mWallCheck) {
+        seg.p0 = mLastGeneratPos;
+        seg.p1 = pos;
+        seg.p0.y += pParam->mWallCheckHeight;
+        seg.p1.y += pParam->mWallCheckHeight;
+        param.setCollisionTarget(1, 0x20070000, 1, true);
+        if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(seg, false, &info, param)) {
+            pos = info.hit_pos;
+            requestKill();
+            if (mShlSetNum != 0) {
+                return false;
+            }
+        }
+    }
+    
+    pos.y = info.hit_pos.y + pParam->groundOfs;
+    return true;
 }
 
-MtObject* uShlGeneAlongGround::MyDTI::newInstance() const {
-    return new (16u) uShlGeneAlongGround;
+void uShlGeneAlongGround::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    this->uShlBase::applyWorldOffset(offset, absolute_offset);
+    mLastGeneratPos.x = offset.x + mLastGeneratPos.x;
+    mLastGeneratPos.y = offset.y + mLastGeneratPos.y;
+    mLastGeneratPos.z = offset.z + mLastGeneratPos.z;
+}
+
+cShlParamGeneAlongGround::~cShlParamGeneAlongGround() {
+}
+
+void cShlParamGeneAlongGround::createProperty(MtPropertyList& s) {
+    this->cShlParamGenerator::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroundCheckYMax", &mGroundCheckYMax, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroundCheckYMin", &mGroundCheckYMin, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWallCheck", &mWallCheck, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWallCheckHeight", &mWallCheckHeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWallCheckCreateForOnce", &mWallCheckCreateForOnce, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCliffSafeOffset", &mCliffSafeOffset, 0u, 0u);
+}
+
+const MtDTI& cShlParamGeneAlongGround::getDTI() const {
+    return cShlParamGeneAlongGround::DTI;
+}
+
+MtDTI& cShlParamGeneAlongGround::getShlDTI() const {
+    return uShlGeneAlongGround::DTI;
+}
+
+void cShlParamGeneAlongGround::copy(const cShlParamBase* pParamBase) {
+    cShlParamGenerator::copy(pParamBase);
+    const cShlParamGeneAlongGround* pParam = static_cast<const cShlParamGeneAlongGround*>(pParamBase);
+    mGroundCheckYMax = pParam->mGroundCheckYMax;
+    mGroundCheckYMin = pParam->mGroundCheckYMin;
+    mWallCheck = pParam->mWallCheck;
+    mWallCheckHeight = pParam->mWallCheckHeight;
+    mWallCheckCreateForOnce = pParam->mWallCheckCreateForOnce;
+    mCliffSafeOffset = pParam->mCliffSafeOffset;
+}
+
+const MtDTI& uShlGeneAlongGround::getDTI() const {
+    return uShlGeneAlongGround::DTI;
 }
 
 inline uShlGeneAlongGround::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -28,8 +28,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sZoneUnitCtrl::getDTI() const {
-    return sZoneUnitCtrl::DTI;
+inline sZoneUnitCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sZoneUnitCtrl::MyDTI sZoneUnitCtrl::DTI("sZoneUnitCtrl", &::cSystem::DTI, 272ul, 0u, 0u);
+
+sZoneUnitCtrl* sZoneUnitCtrl::mpInstance;
+
+MtObject* sZoneUnitCtrl::MyDTI::newInstance() const {
+    return new (16u) sZoneUnitCtrl;
 }
 
 void* sZoneUnitCtrl::operator new(size_t sz, u32 align) {
@@ -67,36 +73,17 @@ void sZoneUnitCtrl::move() {
     }
 }
 
-void sZoneUnitCtrl::reset() {
-    releaseZoneUnitCtrlAll();
-}
-
-u32 sZoneUnitCtrl::addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type, rZone* pZone, const MtVector3& pos) {
-    cSystem::cAutoCriticalSection cs(this);
-    cZoneMultiStack* p_stack = getZoneStack(type);
-    if (p_stack == nullptr) {
-        return cZoneLayout::INVALID_HANDLE;
-    }
-    return p_stack->addZone(pZone, pos);
-}
-
-void sZoneUnitCtrl::eraseZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type, u32 handle) {
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-        }
-    }
+cZoneUnitCtrl* sZoneUnitCtrl::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) {
     if (static_cast<int>(type) > -1) {
         if (static_cast<unsigned int>(type) <= 2) {
-            mZoneStack.elems[type].releaseZone(handle);
+            return &mUnitCtrl.elems[type];
         }
     }
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-        abort();
-    }
+    return nullptr;
+}
+
+void sZoneUnitCtrl::reset() {
+    releaseZoneUnitCtrlAll();
 }
 
 void sZoneUnitCtrl::releaseZoneUnitCtrlAll() {
@@ -119,6 +106,15 @@ void sZoneUnitCtrl::releaseZoneUnitCtrlAll() {
     }
 }
 
+u32 sZoneUnitCtrl::addZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type, rZone* pZone, const MtVector3& pos) {
+    cSystem::cAutoCriticalSection cs(this);
+    cZoneMultiStack* p_stack = getZoneStack(type);
+    if (p_stack == nullptr) {
+        return cZoneLayout::INVALID_HANDLE;
+    }
+    return p_stack->addZone(pZone, pos);
+}
+
 cZoneMultiStack* sZoneUnitCtrl::getZoneStack(ZONE_UNIT_CTRL_TYPE type) {
     if (static_cast<int>(type) > -1) {
         if (static_cast<unsigned int>(type) <= 2) {
@@ -128,13 +124,23 @@ cZoneMultiStack* sZoneUnitCtrl::getZoneStack(ZONE_UNIT_CTRL_TYPE type) {
     return nullptr;
 }
 
-cZoneUnitCtrl* sZoneUnitCtrl::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) {
-    if (static_cast<int>(type) > -1) {
-        if (static_cast<unsigned int>(type) <= 2) {
-            return &mUnitCtrl.elems[type];
+void sZoneUnitCtrl::eraseZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type, u32 handle) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
         }
     }
-    return nullptr;
+    if (static_cast<int>(type) > -1) {
+        if (static_cast<unsigned int>(type) <= 2) {
+            mZoneStack.elems[type].releaseZone(handle);
+        }
+    }
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
 }
 
 bool sZoneUnitCtrl::checkZone(cZoneMultiListener& dst, ZONE_UNIT_CTRL_TYPE type) {
@@ -187,13 +193,7 @@ void sZoneUnitCtrl::updateZoneContactHandle() {
     }
 }
 
-inline sZoneUnitCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sZoneUnitCtrl::MyDTI sZoneUnitCtrl::DTI("sZoneUnitCtrl", &::cSystem::DTI, 272ul, 0u, 0u);
-
-sZoneUnitCtrl* sZoneUnitCtrl::mpInstance;
-
-MtObject* sZoneUnitCtrl::MyDTI::newInstance() const {
-    return new (16u) sZoneUnitCtrl;
+const MtDTI& sZoneUnitCtrl::getDTI() const {
+    return sZoneUnitCtrl::DTI;
 }
 

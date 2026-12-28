@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopBase::getDTI() const {
-    return uGUIPopBase::DTI;
+inline uGUIPopBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopBase::MyDTI uGUIPopBase::DTI("uGUIPopBase", &::uGUIsMenuBase::DTI, 2448ul, 0u, 1u);
+
+MtObject* uGUIPopBase::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 uGUIPopBase::uGUIPopBase(u32 initFlags, bool isChatSubMenu) : uGUIsMenuBase(initFlags, isChatSubMenu) {
@@ -39,6 +43,32 @@ uGUIPopBase::~uGUIPopBase() {
     mOutsidePriorty = 12;
     mpGUIParent = nullptr;
     mIsParentKillMode = false;
+}
+
+void uGUIPopBase::end() {
+    this->uGUIBase::end();
+    if (mpSleepUnit != nullptr) {
+        mpSleepUnit->setStopAllContol(false);
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    } else {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+}
+
+void uGUIPopBase::setSleepUnit(uGUIBase* p) {
+    mpSleepUnit = p;
+    if (p == nullptr) {
+        return;
+    }
+    p->setStopAllContol(true);
 }
 
 void uGUIPopBase::move() {
@@ -77,48 +107,18 @@ void uGUIPopBase::updatePtr() {
     mpGUIParent = nullptr;
 }
 
+const MtDTI& uGUIPopBase::getDTI() const {
+    return uGUIPopBase::DTI;
+}
+
 void uGUIPopBase::kill() {
     this->uGUIBase::kill();
     updatePtr();
-}
-
-void uGUIPopBase::end() {
-    this->uGUIBase::end();
-    if (mpSleepUnit != nullptr) {
-        mpSleepUnit->setStopAllContol(false);
-        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
-        if ((t0 & 18439u) == 18434) {
-            callbackChangeVisibleTrueToFalse();
-        }
-    } else {
-        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
-        if ((t0 & 18439u) == 18434) {
-            callbackChangeVisibleTrueToFalse();
-        }
-    }
-}
-
-void uGUIPopBase::setSleepUnit(uGUIBase* p) {
-    mpSleepUnit = p;
-    if (p == nullptr) {
-        return;
-    }
-    p->setStopAllContol(true);
 }
 
 MtSize uGUIPopBase::getWindowSize() {
     MtSize result;
     result.wh = MtSize::Zero.wh;
     return result;
-}
-
-inline uGUIPopBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPopBase::MyDTI uGUIPopBase::DTI("uGUIPopBase", &::uGUIsMenuBase::DTI, 2448ul, 0u, 1u);
-
-MtObject* uGUIPopBase::MyDTI::newInstance() const {
-    return nullptr;
 }
 

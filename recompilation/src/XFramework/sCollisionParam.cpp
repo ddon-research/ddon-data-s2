@@ -28,6 +28,15 @@
 #define DDON_STUB(name)
 #endif
 
+inline sCollision::Param::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCollision::Param::MyDTI sCollision::Param::DTI("sCollision::Param", &::MtObject::DTI, 288ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* sCollision::Param::MyDTI::newInstance() const {
+    DDON_STUB("sCollision::Param::MyDTI::newInstance")
+    return nullptr;
+}
+
 void sCollision::Param::operator delete(void* p_addr) {
     MtMemoryAllocator::getAllocator(sCollision::Param::DTI)->memFree(p_addr);
 }
@@ -76,10 +85,6 @@ sCollision::Param::Param(const u32 _type, const u32 _filter, const sCollision::C
 sCollision::Param::~Param() {
 }
 
-void sCollision::Param::setOwnerModelPtr(MtObject* _pOwnerModel) {
-    mpOwnerModel = _pOwnerModel;
-}
-
 void sCollision::Param::startCallback(const sCollision::ScrCollisionInfo& NowScrCollisionInfo, const sCollision::SbcInfo& sbc) const {
     if (pObject == nullptr) {
         return;
@@ -91,6 +96,23 @@ void sCollision::Param::startCallback(const sCollision::ScrCollisionInfo& NowScr
             (pObject->*pCallbackFunctionEx)(NowScrCollisionInfo, sbc, param);
         }
     }
+}
+
+void sCollision::Param::setCollisionTarget(u32 _type, u32 _filter, u32 _checkGroupBit, bool _FlgObjHitEnable) {
+    type = _type;
+    filter = _filter;
+    checkGroupBit = _checkGroupBit;
+    FlgObjHitEnable = true;
+}
+
+void sCollision::Param::setOwnerModelPtr(MtObject* _pOwnerModel) {
+    mpOwnerModel = _pOwnerModel;
+}
+
+void sCollision::Param::setCallbackEx(MtObject* pCallbackFunctionOwner, const sCollision::CONTACT_CALLBACK_EX pCallbackFuncEx, const uintptr FunctionParam) {
+    pObject = pCallbackFunctionOwner;
+    pCallbackFunctionEx = pCallbackFuncEx;
+    param = FunctionParam;
 }
 
 void sCollision::Param::setAdjustPositionContactMode(u32 icontact_mode, bool FlgContinuationCharaMode) {
@@ -135,20 +157,15 @@ bool sCollision::Param::isRegistAdjPosAxisSphereCheck() const {
 }
 
 sCollision::Param& sCollision::Param::operator=(const sCollision::Param& src) {
-    // Approximate from the ELF
     type = src.type;
     filter = src.filter;
     checkGroupBit = src.checkGroupBit;
     hitTarget = src.hitTarget;
     pObject = src.pObject;
-    const unsigned long t0 = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(&src) + 48);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 56) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(&src) + 56);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 48) = t0;
+    pFunc = src.pFunc;
     param = src.param;
     mpScrFilteringCallbackOwnerObject = src.mpScrFilteringCallbackOwnerObject;
-    const unsigned long t1 = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(&src) + 96);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 104) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(&src) + 104);
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 96) = t1;
+    mpScrFilteringCallbackFunction = src.mpScrFilteringCallbackFunction;
     mpScrFilteringCallbackFunctionParam = src.mpScrFilteringCallbackFunctionParam;
     mSkipTarget = src.mSkipTarget;
     mpSkipTargetPhase0 = src.mpSkipTargetPhase0;
@@ -166,19 +183,9 @@ sCollision::Param& sCollision::Param::operator=(const sCollision::Param& src) {
     adjPosVibrationStopCheckMoveLenSq = src.adjPosVibrationStopCheckMoveLenSq;
     adjPosCharaVibrationStopDotArea = src.adjPosCharaVibrationStopDotArea;
     AdjPosRegistAxisCollisionCheckMode = src.AdjPosRegistAxisCollisionCheckMode;
-    AdjPosAxisCheckLS.p0.x = src.AdjPosAxisCheckLS.p0.x;
-    AdjPosAxisCheckLS.p0.y = src.AdjPosAxisCheckLS.p0.y;
-    AdjPosAxisCheckLS.p0.z = src.AdjPosAxisCheckLS.p0.z;
-    AdjPosAxisCheckLS.p0.pad_ = 0.0f;
-    AdjPosAxisCheckLS.p1.x = src.AdjPosAxisCheckLS.p1.x;
-    AdjPosAxisCheckLS.p1.y = src.AdjPosAxisCheckLS.p1.y;
-    AdjPosAxisCheckLS.p1.z = src.AdjPosAxisCheckLS.p1.z;
-    AdjPosAxisCheckLS.p1.pad_ = 0.0f;
+    AdjPosAxisCheckLS = src.AdjPosAxisCheckLS;
     AdjPosAxisCheckSphere = src.AdjPosAxisCheckSphere;
-    AdjPosAxisCheckConvexMoveVec.x = src.AdjPosAxisCheckConvexMoveVec.x;
-    AdjPosAxisCheckConvexMoveVec.y = src.AdjPosAxisCheckConvexMoveVec.y;
-    AdjPosAxisCheckConvexMoveVec.z = src.AdjPosAxisCheckConvexMoveVec.z;
-    AdjPosAxisCheckConvexMoveVec.pad_ = 0.0f;
+    AdjPosAxisCheckConvexMoveVec = src.AdjPosAxisCheckConvexMoveVec;
     FlgAdjPosWallEdgeStop = src.FlgAdjPosWallEdgeStop;
     FlgAdjPosLsNoHitFallFlickEnable = src.FlgAdjPosLsNoHitFallFlickEnable;
     FlgAdjPosForceWallFlick = src.FlgAdjPosForceWallFlick;
@@ -191,27 +198,5 @@ sCollision::Param& sCollision::Param::operator=(const sCollision::Param& src) {
     adjPosMvMode = src.adjPosMvMode;
     FlgInsideAdjustPositionOK = src.FlgInsideAdjustPositionOK;
     return *this;
-}
-
-void sCollision::Param::setCollisionTarget(u32 _type, u32 _filter, u32 _checkGroupBit, bool _FlgObjHitEnable) {
-    type = _type;
-    filter = _filter;
-    checkGroupBit = _checkGroupBit;
-    FlgObjHitEnable = true;
-}
-
-void sCollision::Param::setCallbackEx(MtObject* pCallbackFunctionOwner, const sCollision::CONTACT_CALLBACK_EX pCallbackFuncEx, const uintptr FunctionParam) {
-    pObject = pCallbackFunctionOwner;
-    pCallbackFunctionEx = pCallbackFuncEx;
-    param = FunctionParam;
-}
-
-inline sCollision::Param::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCollision::Param::MyDTI sCollision::Param::DTI("sCollision::Param", &::MtObject::DTI, 288ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* sCollision::Param::MyDTI::newInstance() const {
-    DDON_STUB("sCollision::Param::MyDTI::newInstance")
-    return nullptr;
 }
 

@@ -332,6 +332,14 @@ inline void* nNetwork::Route::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtMemoryAllocator.h"
 
 #include <string.h>
+inline u32 nNetwork::Route::getBroadcastSequence() const {
+    return mBroadcastSequence;
+}
+
+inline const u8* nNetwork::Route::getInitConfig() const {
+    return mInitConfig;
+}
+
 inline s32 nNetwork::Route::getMemberIndex() const {
     return mMemberIndex;
 }
@@ -389,8 +397,16 @@ inline void nNetwork::Route::resetPeerAckElapse() {
     mPeerAckElapse = 0;
 }
 
+inline void nNetwork::Route::resetPeerRecvElapse() {
+    mPeerRecvElapse = 0;
+}
+
 inline void nNetwork::Route::setBandwidth(u32 width) {
     mBandwidth = width;
+}
+
+inline void nNetwork::Route::setBroadcastSequence(u32 seq) {
+    mBroadcastSequence = seq;
 }
 
 inline void nNetwork::Route::setConnectTime(MtNetTime::Total time) {

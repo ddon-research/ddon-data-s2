@@ -10,32 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataCommonString::getDTI() const {
-    return CDataCommonString::DTI;
+MtObject* CDataCommonU64::MyDTI::newInstance() const {
+    return new (16u) CDataCommonU64;
 }
 
-void* CDataCommonString::operator new(size_t sz, u32 align) {
-    return CDataCommonString::getAllocator()->memAlloc(sz, align, CDataCommonString::DTI.getID());
-}
-
-void CDataCommonString::operator delete(void* p_addr) {
-    CDataCommonString::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataCommonString::MyDTI::newInstance() const {
-    return new (16u) CDataCommonString;
-}
-
-const MtDTI& CDataCommonU16::getDTI() const {
-    return CDataCommonU16::DTI;
-}
-
-MtObject* CDataCommonU16::MyDTI::newInstance() const {
-    return new (16u) CDataCommonU16;
-}
-
-const MtDTI& CDataCommonU32::getDTI() const {
-    return CDataCommonU32::DTI;
+MtObject* CDataCommonU32::MyDTI::newInstance() const {
+    return new (16u) CDataCommonU32;
 }
 
 void* CDataCommonU32::operator new(size_t sz, u32 align) {
@@ -46,20 +26,12 @@ void CDataCommonU32::operator delete(void* p_addr) {
     CDataCommonU32::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataCommonU32::MyDTI::newInstance() const {
-    return new (16u) CDataCommonU32;
+MtObject* CDataCommonU16::MyDTI::newInstance() const {
+    return new (16u) CDataCommonU16;
 }
 
-const MtDTI& CDataCommonU64::getDTI() const {
-    return CDataCommonU64::DTI;
-}
-
-MtObject* CDataCommonU64::MyDTI::newInstance() const {
-    return new (16u) CDataCommonU64;
-}
-
-const MtDTI& CDataCommonU8::getDTI() const {
-    return CDataCommonU8::DTI;
+MtObject* CDataCommonU8::MyDTI::newInstance() const {
+    return new (16u) CDataCommonU8;
 }
 
 void* CDataCommonU8::operator new(size_t sz, u32 align) {
@@ -70,12 +42,20 @@ void CDataCommonU8::operator delete(void* p_addr) {
     CDataCommonU8::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataCommonU8::MyDTI::newInstance() const {
-    return new (16u) CDataCommonU8;
+MtObject* CDataCommonString::MyDTI::newInstance() const {
+    return new (16u) CDataCommonString;
 }
 
-const MtDTI& CDataQuestId::getDTI() const {
-    return CDataQuestId::DTI;
+void* CDataCommonString::operator new(size_t sz, u32 align) {
+    return CDataCommonString::getAllocator()->memAlloc(sz, align, CDataCommonString::DTI.getID());
+}
+
+void CDataCommonString::operator delete(void* p_addr) {
+    CDataCommonString::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataQuestId::MyDTI::newInstance() const {
+    return new (16u) CDataQuestId;
 }
 
 void* CDataQuestId::operator new(size_t sz, u32 align) {
@@ -86,8 +66,28 @@ void CDataQuestId::operator delete(void* p_addr) {
     CDataQuestId::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataQuestId::MyDTI::newInstance() const {
-    return new (16u) CDataQuestId;
+const MtDTI& CDataQuestId::getDTI() const {
+    return CDataQuestId::DTI;
+}
+
+const MtDTI& CDataCommonString::getDTI() const {
+    return CDataCommonString::DTI;
+}
+
+const MtDTI& CDataCommonU8::getDTI() const {
+    return CDataCommonU8::DTI;
+}
+
+const MtDTI& CDataCommonU16::getDTI() const {
+    return CDataCommonU16::DTI;
+}
+
+const MtDTI& CDataCommonU32::getDTI() const {
+    return CDataCommonU32::DTI;
+}
+
+const MtDTI& CDataCommonU64::getDTI() const {
+    return CDataCommonU64::DTI;
 }
 
 inline CDataCommonU64::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -117,6 +117,19 @@ inline void* uGUIServerUIBase::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIServerUIBase::requestCommand(u32 serverUICommand, u32 argNum1, u32 argNum2) {
+    CDataUIListCommand* pCommand = getCommnadInfo(serverUICommand);
+    if (pCommand == nullptr) {
+        return false;
+    }
+    mCommandInfo.mCommandId = pCommand->m_unCommand;
+    mCommandInfo.mEndType = pCommand->m_unCommandResult;
+    mCommandInfo.mArgNum1 = argNum1;
+    mCommandInfo.mArgNum2 = argNum2;
+    mCommandInfo.mpCallbackCommndFunc = nullptr;
+    return startRequest(serverUICommand);
+}
+
 inline uGUIServerUIBase::CommandInfo::CommandInfo() {
     // unproven
     mCommandId = 0;

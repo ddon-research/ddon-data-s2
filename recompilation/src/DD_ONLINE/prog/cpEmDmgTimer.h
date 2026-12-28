@@ -100,6 +100,10 @@ inline void* cpEmDmgTimer::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "rEmDmgTimerTbl.h"
 
+inline bool cpEmDmgTimer::isEndActiveDownTimer() {
+    return mDownTimer <= 0.0f;
+}
+
 inline bool cpEmDmgTimer::isEndActiveSwayTimer() {
     return mSwayTimer <= 0.0f;
 }

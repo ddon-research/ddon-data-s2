@@ -13,15 +13,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsRotateLimit::getDTI() const {
-    return rCnsRotateLimit::DTI;
+inline rCnsRotateLimit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsRotateLimit::MyDTI rCnsRotateLimit::DTI("rCnsRotateLimit", &::rConstraint::DTI, 152ul, 0u, 0u);
+
+MtObject* rCnsRotateLimit::MyDTI::newInstance() const {
+    return new (16u) rCnsRotateLimit;
 }
 
 rCnsRotateLimit::~rCnsRotateLimit() {
-}
-
-MT_CTSTR rCnsRotateLimit::getExt() const {
-    return "lim";
 }
 
 MtUI* rCnsRotateLimit::createUI(MtProperty& prop) {
@@ -56,11 +56,11 @@ bool rCnsRotateLimit::save(MtStream& out) {
     return false;
 }
 
-inline rCnsRotateLimit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCnsRotateLimit::getDTI() const {
+    return rCnsRotateLimit::DTI;
+}
 
-rCnsRotateLimit::MyDTI rCnsRotateLimit::DTI("rCnsRotateLimit", &::rConstraint::DTI, 152ul, 0u, 0u);
-
-MtObject* rCnsRotateLimit::MyDTI::newInstance() const {
-    return new (16u) rCnsRotateLimit;
+MT_CTSTR rCnsRotateLimit::getExt() const {
+    return "lim";
 }
 

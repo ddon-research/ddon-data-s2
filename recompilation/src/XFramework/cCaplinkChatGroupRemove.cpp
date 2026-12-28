@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ChatGroupRemoveAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::ChatGroupRemoveReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ChatGroupRemoveReqCtx::getDTI() const {
-    return nCaplink::ChatGroupRemoveReqCtx::DTI;
+nCaplink::ChatGroupRemoveReqCtx::MyDTI nCaplink::ChatGroupRemoveReqCtx::DTI("ChatGroupRemoveReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
+
+MtObject* nCaplink::ChatGroupRemoveReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatGroupRemoveReqCtx;
 }
 
 void* nCaplink::ChatGroupRemoveReqCtx::operator new(size_t sz, u32 align) {
@@ -120,14 +120,6 @@ void nCaplink::ChatGroupRemoveReqCtx::request() {
     }
 }
 
-inline nCaplink::ChatGroupRemoveReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ChatGroupRemoveReqCtx::MyDTI nCaplink::ChatGroupRemoveReqCtx::DTI("ChatGroupRemoveReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
-
-MtObject* nCaplink::ChatGroupRemoveReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ChatGroupRemoveReqCtx;
-}
-
 void nCaplink::ChatGroupRemoveReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -163,5 +155,13 @@ void nCaplink::ChatGroupRemoveReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ChatGroupRemoveReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ChatGroupRemoveReqCtx::getDTI() const {
+    return nCaplink::ChatGroupRemoveReqCtx::DTI;
+}
+
+void nCaplink::ChatGroupRemoveAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

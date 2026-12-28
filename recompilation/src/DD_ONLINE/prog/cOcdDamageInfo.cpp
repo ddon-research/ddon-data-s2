@@ -18,17 +18,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdDamageInfo::getDTI() const {
-    return cOcdDamageInfo::DTI;
+inline cOcdDamageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOcdDamageInfo::MyDTI cOcdDamageInfo::DTI("cOcdDamageInfo", &::MtObject::DTI, 1648ul, 0u, 0u);
+
+MtObject* cOcdDamageInfo::MyDTI::newInstance() const {
+    return new (16u) cOcdDamageInfo;
 }
 
 cOcdDamageInfo::cOcdDamageInfo() {
     clear();
 }
 
-__attribute__((weak)) cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataFromUID(u32 OcdUID) {
-    DDON_STUB("cOcdDamageInfo::getOcdDataFromUID")
-    return nullptr;
+void cOcdDamageInfo::getInfoFromCM(const cHitInfoAfterCommon& info) {
+}
+
+cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataFromUID(u32 OcdUID) {
+    u32 bank = OcdUID & 0xf000;
+    if (bank != 0x1000) {
+        MT_CHAR str[256];
+        sprintf(str, " %s : 状態異常へのダメージはバットステータスのみ想定しています。", __FUNCTION__);
+        return nullptr;
+    }
+    u32 index = (OcdUID & 0xffff0fff) - 1;
+    return getOcdDataFromIndex(index);
 }
 
 cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataFromIndex(u32 index) {
@@ -64,14 +77,7 @@ cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataEnchantTarget(nDDOGame::
     }
 }
 
-void cOcdDamageInfo::getInfoFromCM(const cHitInfoAfterCommon& info) {
-}
-
-inline cOcdDamageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOcdDamageInfo::MyDTI cOcdDamageInfo::DTI("cOcdDamageInfo", &::MtObject::DTI, 1648ul, 0u, 0u);
-
-MtObject* cOcdDamageInfo::MyDTI::newInstance() const {
-    return new (16u) cOcdDamageInfo;
+const MtDTI& cOcdDamageInfo::getDTI() const {
+    return cOcdDamageInfo::DTI;
 }
 

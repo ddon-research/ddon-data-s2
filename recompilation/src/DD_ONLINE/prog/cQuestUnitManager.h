@@ -140,6 +140,20 @@ inline void* cQuestUnitManager::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cQuestUnitGroup::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void cQuestUnitGroup::init(cQuestGroup* pGroup, u32 QuestId) {
+    mQuestId = QuestId;
+    mpGroup = pGroup;
+    release();
+    if (mpGroup) {
+        move();
+    }
+}
+
 inline void* cQuestUnitGroup::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cQuestUnitGroup::DTI)->memAlloc(sz, align, ::cQuestUnitGroup::DTI.::MtDTI::getID());
 }

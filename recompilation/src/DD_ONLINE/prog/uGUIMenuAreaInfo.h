@@ -407,6 +407,40 @@ inline void uGUIMenuAreaInfo::clearRequest(u32 flag) {
     mRequestFlag &= ~(1u << flag);
 }
 
+inline void uGUIMenuAreaInfo::evAdjustCursor(bool isImmediate) {
+    cListInfo* pInfo = getListInfo();
+    if (pInfo != nullptr) {
+        mScrollList.mCursor.setPosTargetY(pInfo->mBottomPos - mVar.mParam_list_y + mCursorOffset, isImmediate);
+    }
+}
+
+inline void uGUIMenuAreaInfo::evCancel() {
+    if (mFlowId != FLOW_LIST) {
+        return;
+    }
+    setFlowId(FLOW_END);
+}
+
+inline void uGUIMenuAreaInfo::evChangeList() {
+    if (mFlowId != FLOW_LIST) {
+        return;
+    }
+    mListMode = mListMode == LIST_NORMAL ? LIST_CLAN : LIST_NORMAL;
+    setupSectionMessage();
+    mScrollList.setupAllItem();
+}
+
+inline void uGUIMenuAreaInfo::evDecide() {
+    if (mFlowId != FLOW_LIST) {
+        return;
+    }
+    if (mMode == MODE_QUICKPARTY) {
+        setFlowId(FLOW_SPOT);
+    } else if (mMode == MODE_GAMEMENU) {
+        setFlowId(FLOW_SUBMENU);
+    }
+}
+
 inline uGUIMenuAreaInfo::cListInfo* uGUIMenuAreaInfo::getListInfo(u32 index) {
     return static_cast<cListInfo*>(mScrollList.getInfo(index));
 }
@@ -441,6 +475,24 @@ inline void uGUIMenuAreaInfo::requestServer(u32 next_flow_id) {
     } else {
         setFlowId(mFlowIdNext);
     }
+}
+
+inline void uGUIMenuAreaInfo::setMode(u32 mode) {
+    // unproven
+    mMode = mode;
+}
+
+inline MtAllocator* uGUIMenuAreaInfo::cHeaderInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIMenuAreaInfo::cHeaderInfo::DTI);
+}
+
+inline MtAllocator* uGUIMenuAreaInfo::cListInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIMenuAreaInfo::cListInfo::DTI);
+}
+
+inline uGUIMenuAreaInfo::stVariable::stVariable() : mParam_list_y(0), mParam_cr_list00_y(0), mParam_cr_list00_x(0) {
 }
 
 inline MtAllocator* uGUIMenuAreaInfo::getAllocator() {

@@ -16,33 +16,25 @@
 extern template __attribute__((noinline)) void rTbl2<cLegCtrl>::allocData(unsigned int);
 #endif
 
-const MtDTI& cLegCtrl::getDTI() const {
-    return cLegCtrl::DTI;
-}
-
 inline cLegCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cLegCtrl::MyDTI cLegCtrl::DTI("cLegCtrl", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rLegCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLegCtrl::MyDTI rLegCtrl::DTI("rLegCtrl", &::rTbl2Base::DTI, 208ul, 0u, 0u);
 
 MtObject* cLegCtrl::MyDTI::newInstance() const {
     return new (16u) cLegCtrl;
 }
 
-const MtDTI& rLegCtrl::getDTI() const {
-    return rLegCtrl::DTI;
+MtObject* rLegCtrl::MyDTI::newInstance() const {
+    return new (16u) rLegCtrl;
 }
 
 bool rLegCtrl::loadData(MtDataReader& r, cLegCtrl* pData) {
     nDDOIO::readData(r, pData->mValue);
     return true;
-}
-
-MT_CTSTR rLegCtrl::getExt() const {
-    return "leg_ctrl";
-}
-
-u32 rLegCtrl::getDataVersion() const {
-    return 12;
 }
 
 bool rLegCtrl::loadCore(MtDataReader& r) {
@@ -103,12 +95,20 @@ bool rLegCtrl::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rLegCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rLegCtrl::getDTI() const {
+    return rLegCtrl::DTI;
+}
 
-rLegCtrl::MyDTI rLegCtrl::DTI("rLegCtrl", &::rTbl2Base::DTI, 208ul, 0u, 0u);
+MT_CTSTR rLegCtrl::getExt() const {
+    return "leg_ctrl";
+}
 
-MtObject* rLegCtrl::MyDTI::newInstance() const {
-    return new (16u) rLegCtrl;
+u32 rLegCtrl::getDataVersion() const {
+    return 12;
+}
+
+const MtDTI& cLegCtrl::getDTI() const {
+    return cLegCtrl::DTI;
 }
 
 template cLegCtrl* rTbl2<cLegCtrl>::getData(unsigned int);

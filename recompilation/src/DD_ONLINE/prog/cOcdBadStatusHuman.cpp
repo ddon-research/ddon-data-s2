@@ -63,256 +63,269 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdBadDarkDefHuman::getDTI() const {
-    return cOcdBadDarkDefHuman::DTI;
-}
-
-void cOcdBadDarkDefHuman::init(bool initFlag) {
-    this->cOcdBadDarkDef::init(initFlag);
-}
-
-void cOcdBadDarkDefHuman::final() {
-    this->cOcdBase::final();
-}
-
-MtObject* cOcdBadDarkDefHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadDarkDefHuman;
-}
-
-const MtDTI& cOcdBadElectricDefHuman::getDTI() const {
-    return cOcdBadElectricDefHuman::DTI;
-}
-
-void cOcdBadElectricDefHuman::init(bool initFlag) {
-    this->cOcdBadElectricDef::init(initFlag);
-}
-
-void cOcdBadElectricDefHuman::final() {
-    this->cOcdBase::final();
-}
-
-MtObject* cOcdBadElectricDefHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadElectricDefHuman;
-}
-
-const MtDTI& cOcdBadErosionBase::getDTI() const {
-    return cOcdBadErosionBase::DTI;
-}
-
-__attribute__((weak)) void cOcdBadErosionBase::init(bool initFlag) {
-    DDON_STUB("cOcdBadErosionBase::init")
-    /* stub */
-}
-
-void cOcdBadErosionBase::move() {
-    this->cOcdSlipDamage::move();
-    if (mpModel == nullptr) {
+void nOcdHumanUtil::cLeverGachaChecker::startupLeverGacha(s32 count, uDDOModel& Owner) {
+    if (!Owner.isMaster()) {
         return;
     }
-    if (mpModel->mGuardComponent.mpWorkRate == nullptr) {
-        return;
-    }
-    mStatusParam.getFreeParam0();
-    mpModel->isDamageAttrActive(0x10000u);
-    mpModel->getWorkRatePtr()->setSpeed(mSlowRate, cpWorkRate::RATE_OCD_EROSION);
-    mpModel->getWorkRatePtr()->reUpdateRate();
-    uDDOModel* t0 = mpModel;
-    t0->mpEffectStatusManager->mSyncFlag = t0->mpEffectStatusManager->mSyncFlag | 16384ul;
-    if (!t0->isMaster()) {
-        return;
-    }
-    if (!t0->mIsPlayer) {
-        return;
-    }
-    mpModel->mpEffectStatusManager->mSyncFlag = mpModel->mpEffectStatusManager->mSyncFlag | 32768ul;
+    Owner.getInputPtr()->initLeverGacha(count);
 }
 
-__attribute__((weak)) void cOcdBadErosionBase::final() {
-    DDON_STUB("cOcdBadErosionBase::final")
-    /* stub */
-}
-
-__attribute__((weak)) void cOcdBadErosionBase::callSlipDamageEffect() {
-    DDON_STUB("cOcdBadErosionBase::callSlipDamageEffect")
-    /* stub */
-}
-
-f32 cOcdBadErosionBase::getSlowRate() {
-    return 1.0f;
-}
-
-MtObject* cOcdBadErosionBase::MyDTI::newInstance() const {
-    return new (16u) cOcdBadErosionBase;
-}
-
-const MtDTI& cOcdBadErosionLv1::getDTI() const {
-    return cOcdBadErosionLv1::DTI;
-}
-
-void cOcdBadErosionLv1::init(bool initFlag) {
-    this->cOcdBadErosionBase::init(initFlag);
-    if (!mpModel->mIsHuman) {
-        return;
-    }
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpModel) + 14144) = 0;
-}
-
-f32 cOcdBadErosionLv1::getSlowRate() {
-    if (mpModel != nullptr) {
-        if (mpModel->mIsHuman) {
-            return static_cast<uHuman*>(mpModel)->getComAdjustParam(146u);
+bool nOcdHumanUtil::cLeverGachaChecker::checkSuccess(uDDOModel& Owner) {
+    if (Owner.isMaster()) {
+        if (Owner.getInputPtr()->checkLeverGacha()) {
+            if (mpCallbackOwner != nullptr) {
+                if (mpCallback != static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(0)) {
+                    (mpCallbackOwner->*mpCallback)();
+                }
+            }
         }
-    }
-    return 1.0f;
-}
-
-__attribute__((weak)) MtObject* cOcdBadErosionLv1::MyDTI::newInstance() const {
-    DDON_STUB("cOcdBadErosionLv1::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cOcdBadErosionLv2::getDTI() const {
-    return cOcdBadErosionLv2::DTI;
-}
-
-f32 cOcdBadErosionLv2::getSlowRate() {
-    if (mpModel != nullptr) {
-        if (mpModel->mIsHuman) {
-            return static_cast<uHuman*>(mpModel)->getComAdjustParam(147u);
-        }
-    }
-    return 1.0f;
-}
-
-MtObject* cOcdBadErosionLv2::MyDTI::newInstance() const {
-    return new (16u) cOcdBadErosionLv2;
-}
-
-const MtDTI& cOcdBadErosionLv3::getDTI() const {
-    return cOcdBadErosionLv3::DTI;
-}
-
-void cOcdBadErosionLv3::move() {
-    this->cOcdBadErosionBase::move();
-    if (!mpModel->isMaster()) {
-        return;
-    }
-    if (mpModel->getActMgrPtr() == nullptr) {
-        return;
-    }
-    if (mpModel->getActMgrPtr()->getActionNo() == 392) {
-        mActiveTimerRate = 0.0f;
-        IsTimerStoped = true;
+        return Owner.getInputPtr()->isLeverGachaSuccess();
     } else {
-        if (IsTimerStoped) {
-            IsTimerStoped = false;
-            mActiveTimerRate = 1.0f;
+        return false;
+    }
+}
+
+MtObject* cOcdStunHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdStunHuman;
+}
+
+void cOcdStunHuman::init(bool initFlag) {
+    cOcdStun::init(initFlag);
+    if (!mpModel->isHumanEnemy()) {
+        mpModel->setTouchType(nDDOModel::TOUCH_OCD_RESCUE_STUN);
+    }
+    if (mpModel->isMaster()) {
+        s32 gachaNum = 1;
+        if (mpModel->isHuman()) {
+            uHuman* pHm = static_cast<uHuman*>(mpModel);
+            pHm->cancelAutoRun();
+            gachaNum = static_cast<s32>(pHm->getComAdjustParam(69));
+            if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+                pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+            }
+        }
+        mLeverGachaChecker.startupLeverGacha(gachaNum, *mpModel);
+        mLeverGachaChecker.setLeverGachaNoticeCallback(this, &cOcdStunHuman::callLeverGacha);
+    }
+    mRno = 0;
+    mMotSpeedCtrl.reset(*mpModel);
+    mIsFirstEnd = false;
+}
+
+void cOcdStunHuman::callLeverGacha() {
+    uDDOModel* t0 = mpModel;
+    if (!t0->mIsHuman) {
+        return;
+    }
+    cpActionManager* t2 = t0->getActMgrPtr();
+    u32 actNo = t2->getActionNo();
+    if (actNo != 155) {
+        return;
+    }
+    uDDOModel* t4 = mpModel;
+    s32 t5 = mMotSpeedCtrl.mGachaCount;
+    mMotSpeedCtrl.mGachaCount = t5 + 1;
+    if (t5 > 1) {
+        mMotSpeedCtrl.mIsSpeedUp = true;
+        mMotSpeedCtrl.mSpeedUpTimer = 30.0f;
+        f32 t6 = mMotSpeedCtrl.mMotSpeed;
+        float t7 = 0.1f;
+        mMotSpeedCtrl.mMotSpeed = t6 + t7;
+        if (t4->mIsHuman) {
+            f32 t10 = static_cast<uHuman*>(t4)->getComAdjustParam(94u);
+            f32 t11 = mMotSpeedCtrl.mMotSpeed;
+            if (t11 >= t10) {
+                mMotSpeedCtrl.mMotSpeed = t10;
+            }
+        } else {
+            float t12 = 5.0f;
+            if (mMotSpeedCtrl.mMotSpeed >= t12) {
+                mMotSpeedCtrl.mMotSpeed = t12;
+            }
         }
     }
 }
 
-f32 cOcdBadErosionLv3::getSlowRate() {
+void cOcdStunHuman::move() {
+    cOcdStun::move();
+    if (mpModel != nullptr && mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    switch (mRno) {
+    case 0:
+        if (mpModel == nullptr || !mLeverGachaChecker.checkSuccess(*mpModel)) {
+            break;
+        }
+        mRno++;
+    case 1:
+        if (mpModel != nullptr) {
+            cpOcdCtrl* pOcdCtrl = mpModel->getOcdCtrl();
+            if (pOcdCtrl != nullptr) {
+                pOcdCtrl->reqOcdCure(nObjCondition::OCD_BAD_FAINT);
+            }
+        }
+        break;
+    }
+    if (mIsFirstEnd) {
+        if (mpModel != nullptr && mpModel->isHuman()) {
+            uHuman* pHm = static_cast<uHuman*>(mpModel);
+            pHm->checkOcdActConsistency(nObjCondition::OCD_BAD_FAINT);
+        }
+    }
+    mIsFirstEnd = true;
     if (mpModel != nullptr) {
-        if (mpModel->mIsHuman) {
-            return static_cast<uHuman*>(mpModel)->getComAdjustParam(148u);
+        if (mpModel->getActMgrPtr()->getActionNo() == nHuman::ACT_STUN) {
+            mMotSpeedCtrl.update(*mpModel);
+        } else {
+            mMotSpeedCtrl.reset(*mpModel);
         }
     }
-    return 1.0f;
 }
 
-MtObject* cOcdBadErosionLv3::MyDTI::newInstance() const {
-    return new (16u) cOcdBadErosionLv3;
+void cOcdStunHuman::final() {
+    cOcdStun::final();
+    mMotSpeedCtrl.reset(*mpModel);
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(true, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    mpModel->clearTouchType(nDDOModel::TOUCH_OCD_RESCUE_STUN);
 }
 
-const MtDTI& cOcdBadErosionLvMAX::getDTI() const {
-    return cOcdBadErosionLvMAX::DTI;
+MtObject* cOcdSlowHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdSlowHuman;
 }
 
-__attribute__((weak)) void cOcdBadErosionLvMAX::init(bool initFlag) {
-    DDON_STUB("cOcdBadErosionLvMAX::init")
-    /* stub */
+void cOcdSlowHuman::init(bool initFlag) {
+    this->cOcdSlow::init(initFlag);
 }
 
-__attribute__((weak)) void cOcdBadErosionLvMAX::move() {
-    DDON_STUB("cOcdBadErosionLvMAX::move")
-    /* stub */
+void cOcdSlowHuman::move() {
+    this->cOcdSlow::move();
 }
 
-__attribute__((weak)) void cOcdBadErosionLvMAX::final() {
-    DDON_STUB("cOcdBadErosionLvMAX::final")
-    /* stub */
+void cOcdSlowHuman::final() {
+    this->cOcdSlow::final();
 }
 
-u32 cOcdBadErosionLvMAX::getBeforeUpMot() {
-    return mBeforeUpMot;
+MtObject* cOcdSleepHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdSleepHuman;
 }
 
-f32 cOcdBadErosionLvMAX::getBeforeUpMotFrame() {
-    return mBeforeUpMotFrame;
+void cOcdSleepHuman::init(bool initFlag) {
+    this->cOcdSleep::init(initFlag);
+    mpNode = nullptr;
+    if (((static_cast<unsigned long>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(mpModel) + 8040)) >> 8) & 4ul) == 0) {
+        mpNode = mpModel->getObjCollisionPtr()->createNodeFromIndex(15u, 9, false, 0xFFFFFFFFu);
+    }
+    unsigned short v0_0 = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(mpModel) + 8040);
+    uDDOModel* v0_3 = mpModel;
+    if ((v0_0 & 16) != 0) {
+        static_cast<uHuman*>(v0_3)->cancelAutoRun();
+        uHuman* pHm = static_cast<uHuman*>(v0_3);
+        if (pHm->mpKeyCommand != nullptr) {
+            if (pHm->mpKeyCommand->isActive()) {
+                pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+            }
+        }
+    }
+    if (!mpModel->mIsHumanEnemy) {
+        mpModel->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SLEEP;
+    }
+    mIsFirstEnd = false;
 }
 
-nHuman::CUSTOM_SKILL_ENUM cOcdBadErosionLvMAX::getBeforeActCustomId() {
-    return mBeforeActCustomId;
+void cOcdSleepHuman::move() {
+    mpModel->mObjStatus |= nDDOModel::SEQ_OST_FREE04;
+    cOcdSleep::move();
+    if (mpModel != nullptr && mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    if (mIsFirstEnd) {
+        if (mpModel->isHuman()) {
+            uHuman* pHm = static_cast<uHuman*>(mpModel);
+            pHm->checkOcdActConsistency(nObjCondition::OCD_BAD_SLEEP);
+        }
+    }
+    mIsFirstEnd = true;
 }
 
-MtObject* cOcdBadErosionLvMAX::MyDTI::newInstance() const {
-    return new (16u) cOcdBadErosionLvMAX;
+void cOcdSleepHuman::final() {
+    cOcdSleep::final();
+    mpModel->clearTouchType(nDDOModel::TOUCH_OCD_RESCUE_SLEEP);
+    if (mpNode != nullptr) {
+        mpModel->getObjCollisionPtr()->killNode(mpNode);
+    }
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(true, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
 }
 
-const MtDTI& cOcdBadFireDefHuman::getDTI() const {
-    return cOcdBadFireDefHuman::DTI;
+MtObject* cOcdWetHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdWetHuman;
 }
 
-void cOcdBadFireDefHuman::init(bool initFlag) {
-    this->cOcdBadFireDef::init(initFlag);
+void cOcdWetHuman::multiInit(bool initFlag) {
+    this->cOcdBase::multiInit(initFlag);
+    if (!initFlag) {
+        return;
+    }
+    uDDOModel* t0 = mpModel;
+    if (t0->isMaster()) {
+        if (t0->mIsPlayer) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendBadStatusNotice(4101u);
+            mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
+        } else {
+            if (mpModel->isMaster()) {
+                mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
+            }
+        }
+    } else {
+        if (mpModel->isMaster()) {
+            mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
+        }
+    }
 }
 
-void cOcdBadFireDefHuman::final() {
-    this->cOcdBase::final();
+void cOcdWetHuman::init(bool initFlag) {
+    this->cOcdWet::init(initFlag);
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 != nullptr) {
+        t0->calcStatus(255u);
+    }
+    if (!initFlag) {
+        return;
+    }
+    uDDOModel* t1 = mpModel;
+    if (t1->isMaster()) {
+        if (t1->mIsPlayer) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendBadStatusNotice(4101u);
+            mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
+        } else {
+            if (mpModel->isMaster()) {
+                mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
+            }
+        }
+    } else {
+        if (mpModel->isMaster()) {
+            mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
+        }
+    }
 }
 
-MtObject* cOcdBadFireDefHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadFireDefHuman;
-}
-
-const MtDTI& cOcdBadHolyDefHuman::getDTI() const {
-    return cOcdBadHolyDefHuman::DTI;
-}
-
-void cOcdBadHolyDefHuman::init(bool initFlag) {
-    this->cOcdBadHolyDef::init(initFlag);
-}
-
-void cOcdBadHolyDefHuman::final() {
-    this->cOcdBase::final();
-}
-
-MtObject* cOcdBadHolyDefHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadHolyDefHuman;
-}
-
-const MtDTI& cOcdBadIceDefHuman::getDTI() const {
-    return cOcdBadIceDefHuman::DTI;
-}
-
-void cOcdBadIceDefHuman::init(bool initFlag) {
-    this->cOcdBadIceDef::init(initFlag);
-}
-
-void cOcdBadIceDefHuman::final() {
-    this->cOcdBase::final();
-}
-
-MtObject* cOcdBadIceDefHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadIceDefHuman;
-}
-
-const MtDTI& cOcdBadMgcAtkHuman::getDTI() const {
-    return cOcdBadMgcAtkHuman::DTI;
-}
-
-void cOcdBadMgcAtkHuman::init(bool initFlag) {
-    this->cOcdBadMgcAtk::init(initFlag);
+void cOcdWetHuman::final() {
+    this->cOcdWet::final();
     cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
     if (t0 == nullptr) {
         return;
@@ -320,47 +333,8 @@ void cOcdBadMgcAtkHuman::init(bool initFlag) {
     t0->calcStatus(255u);
 }
 
-void cOcdBadMgcAtkHuman::final() {
-    this->cOcdBase::final();
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
-}
-
-MtObject* cOcdBadMgcAtkHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadMgcAtkHuman;
-}
-
-const MtDTI& cOcdBadMgcDefHuman::getDTI() const {
-    return cOcdBadMgcDefHuman::DTI;
-}
-
-void cOcdBadMgcDefHuman::init(bool initFlag) {
-    this->cOcdBadMgcDef::init(initFlag);
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
-}
-
-void cOcdBadMgcDefHuman::final() {
-    this->cOcdBase::final();
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
-}
-
-MtObject* cOcdBadMgcDefHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadMgcDefHuman;
-}
-
-const MtDTI& cOcdBadOilHuman::getDTI() const {
-    return cOcdBadOilHuman::DTI;
+MtObject* cOcdBadOilHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadOilHuman;
 }
 
 void cOcdBadOilHuman::multiInit(bool initFlag) {
@@ -442,132 +416,28 @@ void cOcdBadOilHuman::final() {
     t0->calcStatus(255u);
 }
 
-MtObject* cOcdBadOilHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadOilHuman;
+MtObject* cOcdSealHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdSealHuman;
 }
 
-const MtDTI& cOcdBadPhysAtkHuman::getDTI() const {
-    return cOcdBadPhysAtkHuman::DTI;
-}
-
-void cOcdBadPhysAtkHuman::init(bool initFlag) {
-    this->cOcdBadPhysAtk::init(initFlag);
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
+void cOcdSealHuman::init(bool initFlag) {
+    this->cOcdSeal::init(initFlag);
+    if (!mpModel->mIsHuman) {
         return;
     }
-    t0->calcStatus(255u);
+    static_cast<uHuman*>(mpModel)->callbackOcdSeal();
 }
 
-void cOcdBadPhysAtkHuman::final() {
-    this->cOcdBase::final();
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
+void cOcdSealHuman::move() {
+    this->cOcdSeal::move();
 }
 
-MtObject* cOcdBadPhysAtkHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadPhysAtkHuman;
+void cOcdSealHuman::final() {
+    this->cOcdSeal::final();
 }
 
-const MtDTI& cOcdBadPhysDefHuman::getDTI() const {
-    return cOcdBadPhysDefHuman::DTI;
-}
-
-void cOcdBadPhysDefHuman::init(bool initFlag) {
-    this->cOcdBadPhysDef::init(initFlag);
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
-}
-
-void cOcdBadPhysDefHuman::final() {
-    this->cOcdBase::final();
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
-}
-
-MtObject* cOcdBadPhysDefHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBadPhysDefHuman;
-}
-
-const MtDTI& cOcdBadWeakening::getDTI() const {
-    return cOcdBadWeakening::DTI;
-}
-
-void cOcdBadWeakening::init(bool initFlag) {
-    this->cOcdBase::init(initFlag);
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
-}
-
-void cOcdBadWeakening::move() {
-    mpModel->requestOutline(32u);
-}
-
-void cOcdBadWeakening::final() {
-    this->cOcdBase::final();
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
-}
-
-MtObject* cOcdBadWeakening::MyDTI::newInstance() const {
-    return new (16u) cOcdBadWeakening;
-}
-
-const MtDTI& cOcdBlindHuman::getDTI() const {
-    return cOcdBlindHuman::DTI;
-}
-
-void cOcdBlindHuman::init(bool initFlag) {
-    this->cOcdBlind::init(initFlag);
-    uDDOModel* t0 = mpModel;
-    if (!t0->isMaster()) {
-        return;
-    }
-    if (!t0->mIsPlayer) {
-        return;
-    }
-    rEffectProvider* pEpv = reinterpret_cast<rEffectProvider*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sEffect::getInstance()) + 1032));
-    sEffectExt::EfcParam param;
-    mpModel->mpEffectStatusManager->setSynchronizeEffect(1024ul, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1, 14, param, mpModel);
-}
-
-void cOcdBlindHuman::move() {
-    this->cOcdBlind::move();
-    uDDOModel* t0 = mpModel;
-    if (!t0->isMaster()) {
-        return;
-    }
-    if (!t0->mIsPlayer) {
-        return;
-    }
-    mpModel->mpEffectStatusManager->mSyncFlag = mpModel->mpEffectStatusManager->mSyncFlag | 1024ul;
-}
-
-void cOcdBlindHuman::final() {
-    this->cOcdBlind::final();
-}
-
-MtObject* cOcdBlindHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdBlindHuman;
-}
-
-const MtDTI& cOcdCurseHuman::getDTI() const {
-    return cOcdCurseHuman::DTI;
+MtObject* cOcdCurseHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdCurseHuman;
 }
 
 void cOcdCurseHuman::init(bool initFlag) {
@@ -588,116 +458,30 @@ void cOcdCurseHuman::final() {
     t0->calcStatus(255u);
 }
 
-MtObject* cOcdCurseHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdCurseHuman;
+MtObject* cOcdSoftBodyHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdSoftBodyHuman;
 }
 
-const MtDTI& cOcdElectricHuman::getDTI() const {
-    return cOcdElectricHuman::DTI;
-}
-
-void cOcdElectricHuman::init(bool initFlag) {
-    this->cOcdElectric::init(initFlag);
-    mShlJointNo = 0;
-    mShlGroupNo = 1;
-    mShlIndexNo = 0;
-    if (mpModel->mIsHumanEnemy) {
-        mShlGroupNo = 14;
-        mShlIndexNo = 0;
+void cOcdSoftBodyHuman::init(bool initFlag) {
+    this->cOcdSoftBody::init(initFlag);
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
     }
-    static_cast<uHuman*>(mpModel)->cancelAutoRun();
-    mDamageRate = mStatusParam.getFreeParam0();
+    t0->calcStatus(255u);
 }
 
-void cOcdElectricHuman::final() {
-    this->cOcdElectric::final();
-    if (!mpModel->mIsHumanEnemy) {
-        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), 297u, static_cast<MtObject*>(mpModel), static_cast<const uCoord*>(mpModel), -1);
+void cOcdSoftBodyHuman::final() {
+    this->cOcdSoftBody::final();
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
     }
+    t0->calcStatus(255u);
 }
 
-void cOcdElectricHuman::shotElectricShl() {
-    if (mpModel->mIsHumanEnemy) {
-        damageToShrinkEndurance();
-    }
-    this->cOcdElectric::shotElectricShl();
-}
-
-__attribute__((weak)) void cOcdElectricHuman::damageToShrinkEndurance() {
-    DDON_STUB("cOcdElectricHuman::damageToShrinkEndurance")
-    /* stub */
-}
-
-MtObject* cOcdElectricHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdElectricHuman;
-}
-
-const MtDTI& cOcdFreezeHuman::getDTI() const {
-    return cOcdFreezeHuman::DTI;
-}
-
-__attribute__((weak)) void cOcdFreezeHuman::init(bool initFlag) {
-    DDON_STUB("cOcdFreezeHuman::init")
-    /* stub */
-}
-
-__attribute__((weak)) void cOcdFreezeHuman::move() {
-    DDON_STUB("cOcdFreezeHuman::move")
-    /* stub */
-}
-
-__attribute__((weak)) void cOcdFreezeHuman::final() {
-    DDON_STUB("cOcdFreezeHuman::final")
-    /* stub */
-}
-
-__attribute__((weak)) void cOcdFreezeHuman::callReleaseEffect() {
-    DDON_STUB("cOcdFreezeHuman::callReleaseEffect")
-    /* stub */
-}
-
-u32 cOcdFreezeHuman::getBeforeUpMot() {
-    return mBeforeUpMot;
-}
-
-f32 cOcdFreezeHuman::getBeforeUpMotFrame() {
-    return mBeforeUpMotFrame;
-}
-
-nHuman::CUSTOM_SKILL_ENUM cOcdFreezeHuman::getBeforeActCustomId() {
-    return mBeforeActCustomId;
-}
-
-MtObject* cOcdFreezeHuman::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cOcdFreezeHuman;
-}
-
-const MtDTI& cOcdGoldHuman::getDTI() const {
-    return cOcdGoldHuman::DTI;
-}
-
-__attribute__((weak)) void cOcdGoldHuman::init(bool initFlag) {
-    DDON_STUB("cOcdGoldHuman::init")
-    /* stub */
-}
-
-__attribute__((weak)) void cOcdGoldHuman::move() {
-    DDON_STUB("cOcdGoldHuman::move")
-    /* stub */
-}
-
-__attribute__((weak)) void cOcdGoldHuman::final() {
-    DDON_STUB("cOcdGoldHuman::final")
-    /* stub */
-}
-
-MtObject* cOcdGoldHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdGoldHuman;
-}
-
-const MtDTI& cOcdPoisonHuman::getDTI() const {
-    return cOcdPoisonHuman::DTI;
+MtObject* cOcdPoisonHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdPoisonHuman;
 }
 
 void cOcdPoisonHuman::init(bool initFlag) {
@@ -726,303 +510,48 @@ void cOcdPoisonHuman::move() {
     mpModel->mpEffectStatusManager->mSyncFlag = mpModel->mpEffectStatusManager->mSyncFlag | 4ul;
 }
 
-__attribute__((weak)) void cOcdPoisonHuman::callSlipDamageEffect() {
-    DDON_STUB("cOcdPoisonHuman::callSlipDamageEffect")
-    /* stub */
-}
-
-MtObject* cOcdPoisonHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdPoisonHuman;
-}
-
-const MtDTI& cOcdSealHuman::getDTI() const {
-    return cOcdSealHuman::DTI;
-}
-
-void cOcdSealHuman::init(bool initFlag) {
-    this->cOcdSeal::init(initFlag);
-    if (!mpModel->mIsHuman) {
-        return;
-    }
-    static_cast<uHuman*>(mpModel)->callbackOcdSeal();
-}
-
-void cOcdSealHuman::move() {
-    this->cOcdSeal::move();
-}
-
-void cOcdSealHuman::final() {
-    this->cOcdSeal::final();
-}
-
-MtObject* cOcdSealHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdSealHuman;
-}
-
-const MtDTI& cOcdSleepHuman::getDTI() const {
-    return cOcdSleepHuman::DTI;
-}
-
-void cOcdSleepHuman::init(bool initFlag) {
-    this->cOcdSleep::init(initFlag);
-    mpNode = nullptr;
-    if (((static_cast<unsigned long>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(mpModel) + 8040)) >> 8) & 4ul) == 0) {
-        mpNode = mpModel->getObjCollisionPtr()->createNodeFromIndex(15u, 9, false, 0xFFFFFFFFu);
-    }
-    unsigned short v0_0 = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(mpModel) + 8040);
-    uDDOModel* v0_3 = mpModel;
-    if ((v0_0 & 16) != 0) {
-        static_cast<uHuman*>(v0_3)->cancelAutoRun();
-        uHuman* pHm = static_cast<uHuman*>(v0_3);
-        if (pHm->mpKeyCommand != nullptr) {
-            if (pHm->mpKeyCommand->isActive()) {
-                pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+void cOcdPoisonHuman::callSlipDamageEffect() {
+    cOcdPoison::callSlipDamageEffect();
+    if (mpModel->isMyPlayer() && mpModel->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(mpModel);
+        if (pHuman != nullptr) {
+            if (pHuman->mpVibration != nullptr) {
+                pHuman->mpVibration->reqVibration(0, 1, 255);
+            }
+            if (pHuman->mpShakeCtrl != nullptr) {
+                MtVector3 dir = pHuman->getWorldMatrix(-1).m[2];
+                dir.setLength(1.0f);
+                pHuman->mpShakeCtrl->shake(2, dir, 1);
             }
         }
     }
-    if (!mpModel->mIsHumanEnemy) {
-        mpModel->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SLEEP;
-    }
-    mIsFirstEnd = false;
 }
 
-__attribute__((weak)) void cOcdSleepHuman::move() {
-    DDON_STUB("cOcdSleepHuman::move")
-    /* stub */
-}
-
-__attribute__((weak)) void cOcdSleepHuman::final() {
-    DDON_STUB("cOcdSleepHuman::final")
-    /* stub */
-}
-
-MtObject* cOcdSleepHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdSleepHuman;
-}
-
-const MtDTI& cOcdSlowHuman::getDTI() const {
-    return cOcdSlowHuman::DTI;
-}
-
-void cOcdSlowHuman::init(bool initFlag) {
-    this->cOcdSlow::init(initFlag);
-}
-
-void cOcdSlowHuman::move() {
-    this->cOcdSlow::move();
-}
-
-void cOcdSlowHuman::final() {
-    this->cOcdSlow::final();
-}
-
-MtObject* cOcdSlowHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdSlowHuman;
-}
-
-const MtDTI& cOcdSoftBodyHuman::getDTI() const {
-    return cOcdSoftBodyHuman::DTI;
-}
-
-void cOcdSoftBodyHuman::init(bool initFlag) {
-    this->cOcdSoftBody::init(initFlag);
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
-}
-
-void cOcdSoftBodyHuman::final() {
-    this->cOcdSoftBody::final();
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->calcStatus(255u);
-}
-
-MtObject* cOcdSoftBodyHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdSoftBodyHuman;
-}
-
-const MtDTI& cOcdSpreadHuman::getDTI() const {
-    return cOcdSpreadHuman::DTI;
+MtObject* cOcdSpreadHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdSpreadHuman;
 }
 
 void cOcdSpreadHuman::init(bool initFlag) {
-    // Approximate from the ELF
-    this->cOcdSpread::init(initFlag);
+    cOcdSpread::init(initFlag);
     if (mpModel->isMaster()) {
-        uHuman* pHm = static_cast<uHuman*>(mpModel);
-        if (pHm->uDDOModel::mIsHuman) {
+        s32 gachaNum = 1;
+        if (mpModel->isHuman()) {
+            uHuman* pHm = static_cast<uHuman*>(mpModel);
             pHm->cancelAutoRun();
-            f32 t0 = pHm->getComAdjustParam(70u);
-            if (pHm->mpKeyCommand != nullptr) {
-                if (pHm->mpKeyCommand->isActive()) {
-                    pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
-                    uDDOModel* t1 = mpModel;
-                    if (t1->isMaster()) {
-                        t1->getInputPtr()->initLeverGacha(static_cast<int>(t0));
-                        mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                        mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdSpreadHuman::callLeverGacha);
-                        mRno = 0;
-                        uDDOModel* t2 = mpModel;
-                        if (!t2->mIsHumanEnemy) {
-                            t2->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SPREAD;
-                        }
-                        mIsFirstEnd = false;
-                        mMotSpeedCtrl.mIsSpeedUp = false;
-                        mMotSpeedCtrl.mGachaCount = 0;
-                        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                        mMotSpeedCtrl.mMotSpeed = 1.0f;
-                        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                        t2->getWorkRatePtr()->reUpdateRate();
-                    } else {
-                        mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                        mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdSpreadHuman::callLeverGacha);
-                        mRno = 0;
-                        uDDOModel* t2 = mpModel;
-                        if (!t2->mIsHumanEnemy) {
-                            t2->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SPREAD;
-                        }
-                        mIsFirstEnd = false;
-                        mMotSpeedCtrl.mIsSpeedUp = false;
-                        mMotSpeedCtrl.mGachaCount = 0;
-                        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                        mMotSpeedCtrl.mMotSpeed = 1.0f;
-                        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                        t2->getWorkRatePtr()->reUpdateRate();
-                    }
-                } else {
-                    uDDOModel* t1 = mpModel;
-                    if (t1->isMaster()) {
-                        t1->getInputPtr()->initLeverGacha(static_cast<int>(t0));
-                        mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                        mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdSpreadHuman::callLeverGacha);
-                        mRno = 0;
-                        uDDOModel* t2 = mpModel;
-                        if (!t2->mIsHumanEnemy) {
-                            t2->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SPREAD;
-                        }
-                        mIsFirstEnd = false;
-                        mMotSpeedCtrl.mIsSpeedUp = false;
-                        mMotSpeedCtrl.mGachaCount = 0;
-                        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                        mMotSpeedCtrl.mMotSpeed = 1.0f;
-                        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                        t2->getWorkRatePtr()->reUpdateRate();
-                    } else {
-                        mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                        mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdSpreadHuman::callLeverGacha);
-                        mRno = 0;
-                        uDDOModel* t2 = mpModel;
-                        if (!t2->mIsHumanEnemy) {
-                            t2->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SPREAD;
-                        }
-                        mIsFirstEnd = false;
-                        mMotSpeedCtrl.mIsSpeedUp = false;
-                        mMotSpeedCtrl.mGachaCount = 0;
-                        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                        mMotSpeedCtrl.mMotSpeed = 1.0f;
-                        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                        t2->getWorkRatePtr()->reUpdateRate();
-                    }
-                }
-            } else {
-                uDDOModel* t1 = mpModel;
-                if (t1->isMaster()) {
-                    t1->getInputPtr()->initLeverGacha(static_cast<int>(t0));
-                    mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                    mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdSpreadHuman::callLeverGacha);
-                    mRno = 0;
-                    uDDOModel* t2 = mpModel;
-                    if (!t2->mIsHumanEnemy) {
-                        t2->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SPREAD;
-                    }
-                    mIsFirstEnd = false;
-                    mMotSpeedCtrl.mIsSpeedUp = false;
-                    mMotSpeedCtrl.mGachaCount = 0;
-                    mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                    mMotSpeedCtrl.mMotSpeed = 1.0f;
-                    t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                    t2->getWorkRatePtr()->reUpdateRate();
-                } else {
-                    mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                    mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdSpreadHuman::callLeverGacha);
-                    mRno = 0;
-                    uDDOModel* t2 = mpModel;
-                    if (!t2->mIsHumanEnemy) {
-                        t2->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SPREAD;
-                    }
-                    mIsFirstEnd = false;
-                    mMotSpeedCtrl.mIsSpeedUp = false;
-                    mMotSpeedCtrl.mGachaCount = 0;
-                    mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                    mMotSpeedCtrl.mMotSpeed = 1.0f;
-                    t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                    t2->getWorkRatePtr()->reUpdateRate();
-                }
-            }
-        } else {
-            uDDOModel* t1 = mpModel;
-            if (t1->isMaster()) {
-                t1->getInputPtr()->initLeverGacha(1);
-                mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdSpreadHuman::callLeverGacha);
-                mRno = 0;
-                uDDOModel* t2 = mpModel;
-                if (!t2->mIsHumanEnemy) {
-                    t2->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SPREAD;
-                }
-                mIsFirstEnd = false;
-                mMotSpeedCtrl.mIsSpeedUp = false;
-                mMotSpeedCtrl.mGachaCount = 0;
-                mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                mMotSpeedCtrl.mMotSpeed = 1.0f;
-                t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                t2->getWorkRatePtr()->reUpdateRate();
-            } else {
-                mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdSpreadHuman::callLeverGacha);
-                mRno = 0;
-                uDDOModel* t2 = mpModel;
-                if (!t2->mIsHumanEnemy) {
-                    t2->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SPREAD;
-                }
-                mIsFirstEnd = false;
-                mMotSpeedCtrl.mIsSpeedUp = false;
-                mMotSpeedCtrl.mGachaCount = 0;
-                mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                mMotSpeedCtrl.mMotSpeed = 1.0f;
-                t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                t2->getWorkRatePtr()->reUpdateRate();
+            gachaNum = static_cast<s32>(pHm->getComAdjustParam(70));
+            if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+                pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
             }
         }
-    } else {
-        mRno = 0;
-        uDDOModel* t2 = mpModel;
-        if (!t2->mIsHumanEnemy) {
-            t2->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_SPREAD;
-        }
-        mIsFirstEnd = false;
-        mMotSpeedCtrl.mIsSpeedUp = false;
-        mMotSpeedCtrl.mGachaCount = 0;
-        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-        mMotSpeedCtrl.mMotSpeed = 1.0f;
-        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-        t2->getWorkRatePtr()->reUpdateRate();
+        mLeverGachaChecker.startupLeverGacha(gachaNum, *mpModel);
+        mLeverGachaChecker.setLeverGachaNoticeCallback(this, &cOcdSpreadHuman::callLeverGacha);
     }
-}
-
-__attribute__((weak)) void cOcdSpreadHuman::move() {
-    DDON_STUB("cOcdSpreadHuman::move")
-    /* stub */
-}
-
-__attribute__((weak)) void cOcdSpreadHuman::final() {
-    DDON_STUB("cOcdSpreadHuman::final")
-    /* stub */
+    mRno = 0;
+    if (!mpModel->isHumanEnemy()) {
+        mpModel->setTouchType(nDDOModel::TOUCH_OCD_RESCUE_SPREAD);
+    }
+    mIsFirstEnd = false;
+    mMotSpeedCtrl.reset(*mpModel);
 }
 
 void cOcdSpreadHuman::callLeverGacha() {
@@ -1059,18 +588,90 @@ void cOcdSpreadHuman::callLeverGacha() {
     }
 }
 
-__attribute__((weak)) MtObject* cOcdSpreadHuman::MyDTI::newInstance() const {
-    DDON_STUB("cOcdSpreadHuman::MyDTI::newInstance")
-    return nullptr;
+void cOcdSpreadHuman::move() {
+    cOcdSpread::move();
+    if (mpModel != nullptr && mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    switch (mRno) {
+    case 0:
+        if (mpModel == nullptr || !mLeverGachaChecker.checkSuccess(*mpModel)) {
+            break;
+        }
+        mRno++;
+    case 1:
+        if (mpModel != nullptr) {
+            cpOcdCtrl* pOcdCtrl = mpModel->getOcdCtrl();
+            if (pOcdCtrl != nullptr) {
+                pOcdCtrl->reqOcdCure(nObjCondition::OCD_BAD_SPREAD);
+            }
+        }
+        break;
+    }
+    if (mIsFirstEnd) {
+        if (mpModel != nullptr && mpModel->isHuman()) {
+            uHuman* pHm = static_cast<uHuman*>(mpModel);
+            pHm->checkOcdActConsistency(nObjCondition::OCD_BAD_SPREAD);
+        }
+    }
+    mIsFirstEnd = true;
+    if (mpModel != nullptr) {
+        if (mpModel->getActMgrPtr()->getActionNo() == nHuman::ACT_SPREAD) {
+            mMotSpeedCtrl.update(*mpModel);
+        } else {
+            mMotSpeedCtrl.reset(*mpModel);
+        }
+    }
 }
 
-const MtDTI& cOcdStoneHuman::getDTI() const {
-    return cOcdStoneHuman::DTI;
+void cOcdSpreadHuman::final() {
+    cOcdSpread::final();
+    mMotSpeedCtrl.reset(*mpModel);
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(true, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    mpModel->clearTouchType(nDDOModel::TOUCH_OCD_RESCUE_SPREAD);
 }
 
-__attribute__((weak)) void cOcdStoneHuman::init(bool initFlag) {
-    DDON_STUB("cOcdStoneHuman::init")
-    /* stub */
+MtObject* cOcdStoneHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdStoneHuman;
+}
+
+void cOcdStoneHuman::init(bool initFlag) {
+    cOcdStone::init(initFlag);
+    if (mpModel->isMyPlayer()) {
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+        sEffectExt::EfcParam param;
+        mpModel->mpEffectStatusManager->setSynchronizeEffect(0x200, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1, 12, param, mpModel);
+    }
+    mStoneTime = 0.0f;
+    mTimer = 0.0f;
+    mRno = 0;
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        pHm->cancelAutoRun();
+        f32 extendFrame = 0.0f;
+        s32 level, param;
+        if (pHm->getContextPlayerInfo() && pHm->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0271, level, param, 0)) {
+            extendFrame = static_cast<f32>(param);
+        }
+        mStoneTime = extendFrame + pHm->getComAdjustParam(105) * 30.0f;
+        if (mpModel->isHumanEnemy()) {
+            mStoneTime = static_cast<f32>(MtRandom::getInstance().randomU32() % 60) + 45.0f;
+        }
+        mTimer = mStoneTime;
+        if (pHm->mpKeyCommand && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    mDeadStoneTimer = 0.0f;
+    mIsFirstFrame = true;
 }
 
 __attribute__((weak)) void cOcdStoneHuman::move() {
@@ -1078,255 +679,371 @@ __attribute__((weak)) void cOcdStoneHuman::move() {
     /* stub */
 }
 
-__attribute__((weak)) void cOcdStoneHuman::final() {
-    DDON_STUB("cOcdStoneHuman::final")
+void cOcdStoneHuman::final() {
+    cOcdStone::final();
+    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
+    mpModel->getWorkRatePtr()->reUpdateRate();
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(true, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+}
+
+MtObject* cOcdGoldHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdGoldHuman;
+}
+
+void cOcdGoldHuman::init(bool initFlag) {
+    cOcdGold::init(initFlag);
+    mGoldTime = 0.0f;
+    mTimer = 0.0f;
+    mRno = 0;
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        pHm->cancelAutoRun();
+        f32 extendFrame = 0.0f;
+        s32 level;
+        s32 param;
+        if (pHm->getContextPlayerInfo() != nullptr && pHm->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0272, level, param, 0)) {
+            extendFrame = static_cast<f32>(param);
+        }
+        extendFrame += pHm->getComAdjustParam(106) * 30.0f;
+        mGoldTime = extendFrame;
+        if (mpModel->isHumanEnemy()) {
+            mGoldTime = static_cast<f32>(MtRandom::instance.randomU32() % 60) + 45.0f;
+        }
+        mTimer = mGoldTime;
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    if (mpModel->isMyPlayer()) {
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+        sEffectExt::EfcParam param;
+        mpModel->mpEffectStatusManager->setSynchronizeEffect(8192, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1, 28, param, mpModel);
+    }
+    mDeadGoldTimer = 0.0f;
+    mIsFirstFrame = true;
+}
+
+__attribute__((weak)) void cOcdGoldHuman::move() {
+    DDON_STUB("cOcdGoldHuman::move")
     /* stub */
 }
 
-MtObject* cOcdStoneHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdStoneHuman;
+void cOcdGoldHuman::final() {
+    cOcdGold::final();
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(true, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
+    mpModel->getWorkRatePtr()->reUpdateRate();
 }
 
-const MtDTI& cOcdStunHuman::getDTI() const {
-    return cOcdStunHuman::DTI;
+MtObject* cOcdFreezeHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdFreezeHuman;
 }
 
-void cOcdStunHuman::init(bool initFlag) {
-    // Approximate from the ELF
-    this->cOcdStun::init(initFlag);
-    if (!mpModel->mIsHumanEnemy) {
-        mpModel->mTouchType = nDDOModel::TOUCH_OCD_RESCUE_STUN;
+void cOcdFreezeHuman::init(bool initFlag) {
+    cOcdFreeze::init(initFlag);
+    if (mpModel->isHuman()) {
+        s32 gachaNum;
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        gachaNum = static_cast<s32>(pHm->getComAdjustParam(71));
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+        pHm->cancelAutoRun();
+        if (pHm->getJob() == nHuman::JOB_ID_04) {
+            pHm->mpJob04->clearAllCircle();
+        }
+        mLeverGachaChecker.startupLeverGacha(gachaNum, *mpModel);
+        mLeverGachaChecker.setLeverGachaNoticeCallback(this, &cOcdFreezeHuman::callReleaseEffect);
+    }
+    mRno = 0;
+    mReleaseEffectInterval = 30.0f;
+    mEffectTimer = 0.0f;
+    mBeforeUpMot = mpModel->getMotion(MOT_BLEND1)->getMotionNo();
+    mBeforeUpMotFrame = mpModel->getMotion(MOT_BLEND1)->getFrame();
+    if (mpModel->getActMgrPtr() != nullptr && mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        cAction* pTAct = pHm->getActMgrPtr()->getAction();
+        if (pTAct != nullptr) {
+            mBeforeActCustomId = static_cast<cHumanActBase*>(pTAct)->getActCustomSkillId();
+        }
+    }
+    if (!mpModel->isHumanEnemy()) {
+        mpModel->setTouchType(nDDOModel::TOUCH_OCD_RESCUE_FREEZE);
+    }
+}
+
+void cOcdFreezeHuman::callReleaseEffect() {
+    rEffectProvider * pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+    sEffectExt::EfcParam param;
+    param.setParent(mpModel, -1);
+    static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 1, 19, param, mpModel);
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), 293, mpModel, mpModel, 2);
+    if (mpModel->isHuman()) {
+        uHuman * pHm = static_cast<uHuman *>(mpModel);
+        MtVector3 dir(mpModel->getWorldMatrix(-1).m[2]);
+        dir.setLength(1.0f);
+        pHm->mpShakeCtrl->shake(2, dir, 1);
+    }
+}
+
+void cOcdFreezeHuman::move() {
+    cOcdFreeze::move();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    if (mpModel->isMyPlayer()) {
+        static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraCmnActResource(75, mpModel, false);
+    }
+    if (mpModel->mpHugeble == nullptr || mpModel->mpHugeble->isHugeble()) {
+        mpModel->setMotionSpeed(0, 1.0f);
+    } else {
+        mpModel->setMotionSpeed(0, 0.0f);
+    }
+    mpModel->mObjStatus |= nDDOModel::SEQ_OST_FREE01;
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        pHm->mpHmHeadCtrl->requestThrough();
+    }
+    if (mpModel != nullptr && mpModel->isDamageAttrActive(0x20000)) {
+        return;
     }
     if (mpModel->isMaster()) {
+        switch (mRno) {
+        case 0:
+            if (mpModel->mpHugeble != nullptr && !mpModel->mpHugeble->isHugeble() && mLeverGachaChecker.checkSuccess(*mpModel)) {
+                ++mRno;
+                uHuman* pHm = static_cast<uHuman*>(mpModel);
+                if (pHm != nullptr) {
+                    cpOcdCtrl* pOcdCtrl = pHm->getOcdCtrl();
+                    if (pOcdCtrl != nullptr) {
+                        pOcdCtrl->reqOcdCure(0x100d);
+                    }
+                }
+            }
+            break;
+        case 1: {
+            cpOcdCtrl* pOcdCtrl = mpModel->getOcdCtrl();
+            if (pOcdCtrl != nullptr) {
+                pOcdCtrl->reqOcdCure(0x100d);
+            }
+            break;
+        }
+        }
+    } else {
+        if (mEffectTimer >= mReleaseEffectInterval) {
+            callReleaseEffect();
+            mEffectTimer = 0.0f;
+            mReleaseEffectInterval = nDDOMath::random(10.0f, 60.0f);
+        }
+        mEffectTimer += mpModel->getDeltaTime();
+    }
+}
+
+void cOcdFreezeHuman::final() {
+    cOcdFreeze::final();
+    if (mpModel->isHuman()) {
         uHuman* pHm = static_cast<uHuman*>(mpModel);
-        if (pHm->uDDOModel::mIsHuman) {
-            pHm->cancelAutoRun();
-            f32 t0 = pHm->getComAdjustParam(69u);
-            if (pHm->mpKeyCommand != nullptr) {
-                if (pHm->mpKeyCommand->isActive()) {
-                    pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
-                    uDDOModel* t1 = mpModel;
-                    if (t1->isMaster()) {
-                        t1->getInputPtr()->initLeverGacha(static_cast<int>(t0));
-                        mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                        mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdStunHuman::callLeverGacha);
-                        mRno = 0;
-                        uDDOModel* t2 = mpModel;
-                        mMotSpeedCtrl.mIsSpeedUp = false;
-                        mMotSpeedCtrl.mGachaCount = 0;
-                        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                        mMotSpeedCtrl.mMotSpeed = 1.0f;
-                        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                        t2->getWorkRatePtr()->reUpdateRate();
-                    } else {
-                        mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                        mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdStunHuman::callLeverGacha);
-                        mRno = 0;
-                        uDDOModel* t2 = mpModel;
-                        mMotSpeedCtrl.mIsSpeedUp = false;
-                        mMotSpeedCtrl.mGachaCount = 0;
-                        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                        mMotSpeedCtrl.mMotSpeed = 1.0f;
-                        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                        t2->getWorkRatePtr()->reUpdateRate();
-                    }
-                } else {
-                    uDDOModel* t1 = mpModel;
-                    if (t1->isMaster()) {
-                        t1->getInputPtr()->initLeverGacha(static_cast<int>(t0));
-                        mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                        mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdStunHuman::callLeverGacha);
-                        mRno = 0;
-                        uDDOModel* t2 = mpModel;
-                        mMotSpeedCtrl.mIsSpeedUp = false;
-                        mMotSpeedCtrl.mGachaCount = 0;
-                        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                        mMotSpeedCtrl.mMotSpeed = 1.0f;
-                        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                        t2->getWorkRatePtr()->reUpdateRate();
-                    } else {
-                        mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                        mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdStunHuman::callLeverGacha);
-                        mRno = 0;
-                        uDDOModel* t2 = mpModel;
-                        mMotSpeedCtrl.mIsSpeedUp = false;
-                        mMotSpeedCtrl.mGachaCount = 0;
-                        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                        mMotSpeedCtrl.mMotSpeed = 1.0f;
-                        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                        t2->getWorkRatePtr()->reUpdateRate();
-                    }
-                }
-            } else {
-                uDDOModel* t1 = mpModel;
-                if (t1->isMaster()) {
-                    t1->getInputPtr()->initLeverGacha(static_cast<int>(t0));
-                    mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                    mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdStunHuman::callLeverGacha);
-                    mRno = 0;
-                    uDDOModel* t2 = mpModel;
-                    mMotSpeedCtrl.mIsSpeedUp = false;
-                    mMotSpeedCtrl.mGachaCount = 0;
-                    mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                    mMotSpeedCtrl.mMotSpeed = 1.0f;
-                    t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                    t2->getWorkRatePtr()->reUpdateRate();
-                } else {
-                    mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                    mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdStunHuman::callLeverGacha);
-                    mRno = 0;
-                    uDDOModel* t2 = mpModel;
-                    mMotSpeedCtrl.mIsSpeedUp = false;
-                    mMotSpeedCtrl.mGachaCount = 0;
-                    mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                    mMotSpeedCtrl.mMotSpeed = 1.0f;
-                    t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                    t2->getWorkRatePtr()->reUpdateRate();
-                }
-            }
-        } else {
-            uDDOModel* t1 = mpModel;
-            if (t1->isMaster()) {
-                t1->getInputPtr()->initLeverGacha(1);
-                mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdStunHuman::callLeverGacha);
-                mRno = 0;
-                uDDOModel* t2 = mpModel;
-                mMotSpeedCtrl.mIsSpeedUp = false;
-                mMotSpeedCtrl.mGachaCount = 0;
-                mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                mMotSpeedCtrl.mMotSpeed = 1.0f;
-                t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                t2->getWorkRatePtr()->reUpdateRate();
-            } else {
-                mLeverGachaChecker.mpCallbackOwner = static_cast<MtObject*>(this);
-                mLeverGachaChecker.mpCallback = static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(&::cOcdStunHuman::callLeverGacha);
-                mRno = 0;
-                uDDOModel* t2 = mpModel;
-                mMotSpeedCtrl.mIsSpeedUp = false;
-                mMotSpeedCtrl.mGachaCount = 0;
-                mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-                mMotSpeedCtrl.mMotSpeed = 1.0f;
-                t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-                t2->getWorkRatePtr()->reUpdateRate();
-            }
+        if (pHm->mpKeyCommand != nullptr && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(true, cpKeyCommand::CHECK_CMD_PRI_OCD);
         }
-    } else {
-        mRno = 0;
-        uDDOModel* t2 = mpModel;
-        mMotSpeedCtrl.mIsSpeedUp = false;
-        mMotSpeedCtrl.mGachaCount = 0;
-        mMotSpeedCtrl.mSpeedUpTimer = 0.0f;
-        mMotSpeedCtrl.mMotSpeed = 1.0f;
-        t2->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_SLOW);
-        t2->getWorkRatePtr()->reUpdateRate();
     }
-    mIsFirstEnd = false;
+    mpModel->clearTouchType(nDDOModel::TOUCH_OCD_RESCUE_FREEZE);
+    mpModel->mObjStatus &= ~u64(nDDOModel::SEQ_OST_FREE01);
 }
 
-__attribute__((weak)) void cOcdStunHuman::move() {
-    DDON_STUB("cOcdStunHuman::move")
-    /* stub */
+u32 cOcdFreezeHuman::getBeforeUpMot() {
+    return mBeforeUpMot;
 }
 
-__attribute__((weak)) void cOcdStunHuman::final() {
-    DDON_STUB("cOcdStunHuman::final")
-    /* stub */
+f32 cOcdFreezeHuman::getBeforeUpMotFrame() {
+    return mBeforeUpMotFrame;
 }
 
-void cOcdStunHuman::callLeverGacha() {
+nHuman::CUSTOM_SKILL_ENUM cOcdFreezeHuman::getBeforeActCustomId() {
+    return mBeforeActCustomId;
+}
+
+MtObject* cOcdElectricHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdElectricHuman;
+}
+
+void cOcdElectricHuman::init(bool initFlag) {
+    this->cOcdElectric::init(initFlag);
+    mShlJointNo = 0;
+    mShlGroupNo = 1;
+    mShlIndexNo = 0;
+    if (mpModel->mIsHumanEnemy) {
+        mShlGroupNo = 14;
+        mShlIndexNo = 0;
+    }
+    static_cast<uHuman*>(mpModel)->cancelAutoRun();
+    mDamageRate = mStatusParam.getFreeParam0();
+}
+
+void cOcdElectricHuman::final() {
+    this->cOcdElectric::final();
+    if (!mpModel->mIsHumanEnemy) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), 297u, static_cast<MtObject*>(mpModel), static_cast<const uCoord*>(mpModel), -1);
+    }
+}
+
+void cOcdElectricHuman::shotElectricShl() {
+    if (mpModel->mIsHumanEnemy) {
+        damageToShrinkEndurance();
+    }
+    this->cOcdElectric::shotElectricShl();
+}
+
+void cOcdElectricHuman::damageToShrinkEndurance() {
+    if (mpModel->getHpDamageCtrlPtr() == nullptr) {
+        return;
+    }
+    u32 shlIndex = 0;
+    cpHpDamageCtrl* pHpDamageCtrl = mpModel->getHpDamageCtrlPtr();
+    u32 regionNum = pHpDamageCtrl->getChildRegionNum();
+    for (u32 i = 0; i < regionNum; i++) {
+        cChildRegionStatus* pRegionC = pHpDamageCtrl->getChildRegion(i);
+        if (pRegionC == nullptr) {
+            continue;
+        }
+        if (pRegionC->mShrinkAdj < FLT_EPSILON) {
+            continue;
+        }
+        u32 regionNo = pRegionC->mParentNo[nRegionStatus::PARENT_SHRINK_BLOW];
+        if (regionNo != 0) {
+            continue;
+        }
+        cParentRegionStatus* pRegionP = pHpDamageCtrl->findParentRegionFromNo(regionNo);
+        if (pRegionP == nullptr) {
+            continue;
+        }
+        cBlowShrinkInfo* pShrinkInfo = pRegionP->getShrinkInfo();
+        pShrinkInfo->addRateDamage(mDamageRate, true);
+        if (pShrinkInfo->mIsActive) {
+            pShrinkInfo->holdOneEndurance();
+            shlIndex = 1;
+        }
+        break;
+    }
+    mShlIndexNo = shlIndex;
+}
+
+MtObject* cOcdBlindHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBlindHuman;
+}
+
+void cOcdBlindHuman::init(bool initFlag) {
+    this->cOcdBlind::init(initFlag);
     uDDOModel* t0 = mpModel;
-    if (!t0->mIsHuman) {
+    if (!t0->isMaster()) {
         return;
     }
-    cpActionManager* t2 = t0->getActMgrPtr();
-    u32 actNo = t2->getActionNo();
-    if (actNo != 155) {
+    if (!t0->mIsPlayer) {
         return;
     }
-    uDDOModel* t4 = mpModel;
-    s32 t5 = mMotSpeedCtrl.mGachaCount;
-    mMotSpeedCtrl.mGachaCount = t5 + 1;
-    if (t5 > 1) {
-        mMotSpeedCtrl.mIsSpeedUp = true;
-        mMotSpeedCtrl.mSpeedUpTimer = 30.0f;
-        f32 t6 = mMotSpeedCtrl.mMotSpeed;
-        float t7 = 0.1f;
-        mMotSpeedCtrl.mMotSpeed = t6 + t7;
-        if (t4->mIsHuman) {
-            f32 t10 = static_cast<uHuman*>(t4)->getComAdjustParam(94u);
-            f32 t11 = mMotSpeedCtrl.mMotSpeed;
-            if (t11 >= t10) {
-                mMotSpeedCtrl.mMotSpeed = t10;
-            }
-        } else {
-            float t12 = 5.0f;
-            if (mMotSpeedCtrl.mMotSpeed >= t12) {
-                mMotSpeedCtrl.mMotSpeed = t12;
-            }
-        }
-    }
+    rEffectProvider* pEpv = reinterpret_cast<rEffectProvider*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sEffect::getInstance()) + 1032));
+    sEffectExt::EfcParam param;
+    mpModel->mpEffectStatusManager->setSynchronizeEffect(1024ul, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1, 14, param, mpModel);
 }
 
-MtObject* cOcdStunHuman::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cOcdStunHuman;
-}
-
-const MtDTI& cOcdWetHuman::getDTI() const {
-    return cOcdWetHuman::DTI;
-}
-
-void cOcdWetHuman::multiInit(bool initFlag) {
-    this->cOcdBase::multiInit(initFlag);
-    if (!initFlag) {
-        return;
-    }
+void cOcdBlindHuman::move() {
+    this->cOcdBlind::move();
     uDDOModel* t0 = mpModel;
-    if (t0->isMaster()) {
-        if (t0->mIsPlayer) {
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendBadStatusNotice(4101u);
-            mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
-        } else {
-            if (mpModel->isMaster()) {
-                mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
-            }
-        }
-    } else {
-        if (mpModel->isMaster()) {
-            mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
-        }
-    }
-}
-
-void cOcdWetHuman::init(bool initFlag) {
-    this->cOcdWet::init(initFlag);
-    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
-    if (t0 != nullptr) {
-        t0->calcStatus(255u);
-    }
-    if (!initFlag) {
+    if (!t0->isMaster()) {
         return;
     }
-    uDDOModel* t1 = mpModel;
-    if (t1->isMaster()) {
-        if (t1->mIsPlayer) {
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendBadStatusNotice(4101u);
-            mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
-        } else {
-            if (mpModel->isMaster()) {
-                mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
-            }
-        }
-    } else {
-        if (mpModel->isMaster()) {
-            mpModel->getOcdCtrlPtr()->reqOcdCure(12291u);
-        }
+    if (!t0->mIsPlayer) {
+        return;
     }
+    mpModel->mpEffectStatusManager->mSyncFlag = mpModel->mpEffectStatusManager->mSyncFlag | 1024ul;
 }
 
-void cOcdWetHuman::final() {
-    this->cOcdWet::final();
+void cOcdBlindHuman::final() {
+    this->cOcdBlind::final();
+}
+
+MtObject* cOcdBadFireDefHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadFireDefHuman;
+}
+
+void cOcdBadFireDefHuman::init(bool initFlag) {
+    this->cOcdBadFireDef::init(initFlag);
+}
+
+void cOcdBadFireDefHuman::final() {
+    this->cOcdBase::final();
+}
+
+MtObject* cOcdBadIceDefHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadIceDefHuman;
+}
+
+void cOcdBadIceDefHuman::init(bool initFlag) {
+    this->cOcdBadIceDef::init(initFlag);
+}
+
+void cOcdBadIceDefHuman::final() {
+    this->cOcdBase::final();
+}
+
+MtObject* cOcdBadElectricDefHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadElectricDefHuman;
+}
+
+void cOcdBadElectricDefHuman::init(bool initFlag) {
+    this->cOcdBadElectricDef::init(initFlag);
+}
+
+void cOcdBadElectricDefHuman::final() {
+    this->cOcdBase::final();
+}
+
+MtObject* cOcdBadHolyDefHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadHolyDefHuman;
+}
+
+void cOcdBadHolyDefHuman::init(bool initFlag) {
+    this->cOcdBadHolyDef::init(initFlag);
+}
+
+void cOcdBadHolyDefHuman::final() {
+    this->cOcdBase::final();
+}
+
+MtObject* cOcdBadDarkDefHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadDarkDefHuman;
+}
+
+void cOcdBadDarkDefHuman::init(bool initFlag) {
+    this->cOcdBadDarkDef::init(initFlag);
+}
+
+void cOcdBadDarkDefHuman::final() {
+    this->cOcdBase::final();
+}
+
+MtObject* cOcdBadPhysAtkHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadPhysAtkHuman;
+}
+
+void cOcdBadPhysAtkHuman::init(bool initFlag) {
+    this->cOcdBadPhysAtk::init(initFlag);
     cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
     if (t0 == nullptr) {
         return;
@@ -1334,30 +1051,507 @@ void cOcdWetHuman::final() {
     t0->calcStatus(255u);
 }
 
-MtObject* cOcdWetHuman::MyDTI::newInstance() const {
-    return new (16u) cOcdWetHuman;
-}
-
-void nOcdHumanUtil::cLeverGachaChecker::startupLeverGacha(s32 count, uDDOModel& Owner) {
-    if (!Owner.isMaster()) {
+void cOcdBadPhysAtkHuman::final() {
+    this->cOcdBase::final();
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
         return;
     }
-    Owner.getInputPtr()->initLeverGacha(count);
+    t0->calcStatus(255u);
 }
 
-bool nOcdHumanUtil::cLeverGachaChecker::checkSuccess(uDDOModel& Owner) {
-    if (Owner.isMaster()) {
-        if (Owner.getInputPtr()->checkLeverGacha()) {
-            if (mpCallbackOwner != nullptr) {
-                if (mpCallback != static_cast<nOcdHumanUtil::cLeverGachaChecker::LEVER_GACHA_NOTICE>(0)) {
-                    (mpCallbackOwner->*mpCallback)();
-                }
+MtObject* cOcdBadPhysDefHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadPhysDefHuman;
+}
+
+void cOcdBadPhysDefHuman::init(bool initFlag) {
+    this->cOcdBadPhysDef::init(initFlag);
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->calcStatus(255u);
+}
+
+void cOcdBadPhysDefHuman::final() {
+    this->cOcdBase::final();
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->calcStatus(255u);
+}
+
+MtObject* cOcdBadMgcAtkHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadMgcAtkHuman;
+}
+
+void cOcdBadMgcAtkHuman::init(bool initFlag) {
+    this->cOcdBadMgcAtk::init(initFlag);
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->calcStatus(255u);
+}
+
+void cOcdBadMgcAtkHuman::final() {
+    this->cOcdBase::final();
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->calcStatus(255u);
+}
+
+MtObject* cOcdBadMgcDefHuman::MyDTI::newInstance() const {
+    return new (16u) cOcdBadMgcDefHuman;
+}
+
+void cOcdBadMgcDefHuman::init(bool initFlag) {
+    this->cOcdBadMgcDef::init(initFlag);
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->calcStatus(255u);
+}
+
+void cOcdBadMgcDefHuman::final() {
+    this->cOcdBase::final();
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->calcStatus(255u);
+}
+
+MtObject* cOcdBadWeakening::MyDTI::newInstance() const {
+    return new (16u) cOcdBadWeakening;
+}
+
+void cOcdBadWeakening::init(bool initFlag) {
+    this->cOcdBase::init(initFlag);
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->calcStatus(255u);
+}
+
+void cOcdBadWeakening::move() {
+    mpModel->requestOutline(32u);
+}
+
+void cOcdBadWeakening::final() {
+    this->cOcdBase::final();
+    cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(mpModel->mContextInterface.mpContextInstance);
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->calcStatus(255u);
+}
+
+MtObject* cOcdBadErosionBase::MyDTI::newInstance() const {
+    return new (16u) cOcdBadErosionBase;
+}
+
+void cOcdBadErosionBase::init(bool initFlag) {
+    cOcdSlipDamage::init(initFlag);
+    if (mpModel == nullptr || mpModel->getWorkRatePtr() == nullptr) {
+        return;
+    }
+    mSlowRate = getSlowRate();
+    mpModel->getWorkRatePtr()->setSpeed(mSlowRate, cpWorkRate::RATE_OCD_EROSION);
+    mpModel->getWorkRatePtr()->reUpdateRate();
+    if (mpModel->isMaster()) {
+        mpModel->getCtrl()->setForcePeriodic(nNetMsgData::nCtrl::NET_MSG_ID_PERIODIC_CONDITION);
+    }
+    if (mErosionEffectNo >= 0) {
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+        sEffectExt::EfcParam param;
+        param.setParent(mpModel, -1);
+        mpModel->mpEffectStatusManager->setSynchronizeEffect(0x4000ul, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1, mErosionEffectNo, param, mpModel);
+    }
+    if (mpModel->isMyPlayer()) {
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+        sEffectExt::EfcParam param;
+        mpModel->mpEffectStatusManager->setSynchronizeEffect(0x4000ul, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1, 39, param, mpModel);
+    }
+    if (!mpModel->isHumanEnemy() && mpModel->getObjCollisionPtr() != nullptr) {
+        mpModel->getObjCollisionPtr()->createNodeFromIndex(15u, 15, false, 0xffffffffu);
+    }
+}
+
+void cOcdBadErosionBase::move() {
+    this->cOcdSlipDamage::move();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->mGuardComponent.mpWorkRate == nullptr) {
+        return;
+    }
+    mStatusParam.getFreeParam0();
+    mpModel->isDamageAttrActive(0x10000u);
+    mpModel->getWorkRatePtr()->setSpeed(mSlowRate, cpWorkRate::RATE_OCD_EROSION);
+    mpModel->getWorkRatePtr()->reUpdateRate();
+    uDDOModel* t0 = mpModel;
+    t0->mpEffectStatusManager->mSyncFlag = t0->mpEffectStatusManager->mSyncFlag | 16384ul;
+    if (!t0->isMaster()) {
+        return;
+    }
+    if (!t0->mIsPlayer) {
+        return;
+    }
+    mpModel->mpEffectStatusManager->mSyncFlag = mpModel->mpEffectStatusManager->mSyncFlag | 32768ul;
+}
+
+void cOcdBadErosionBase::final() {
+    cOcdSlipDamage::final();
+    if (mpModel == nullptr || mpModel->getWorkRatePtr() == nullptr || mpOwner == nullptr) {
+        return;
+    }
+    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_EROSION);
+    mpModel->getWorkRatePtr()->reUpdateRate();
+    if (mpModel->isMaster()) {
+        mpModel->getCtrl()->setForcePeriodic(nNetMsgData::nCtrl::NET_MSG_ID_PERIODIC_CONDITION);
+    }
+    bool requestEffSe = false;
+    if (mpModel->isMaster()) {
+        if (mpOwner->getOcdReqResult() == nObjCondition::OCD_RESULT_END || mpOwner->getOcdReqResult() == nObjCondition::OCD_RESULT_END_AND_ACTION) {
+            requestEffSe = true;
+        }
+    } else {
+        cpOcdCtrl* pOcdCtrl = mpModel->getOcdCtrl();
+        if (pOcdCtrl != nullptr) {
+            if (mOcdUID == 0x101b) {
+                requestEffSe = !pOcdCtrl->isOcdActive(0x101c);
+            } else if (mOcdUID == 0x101c) {
+                requestEffSe = !pOcdCtrl->isOcdActive(0x101d);
+            } else if (mOcdUID == 0x101d) {
+                requestEffSe = !pOcdCtrl->isOcdActive(0x101e);
             }
         }
-        return Owner.getInputPtr()->isLeverGachaSuccess();
-    } else {
-        return false;
     }
+    if (requestEffSe) {
+        if (mErosionCureEffectNo > 0) {
+            rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+            sEffectExt::EfcParam param;
+            param.setParent(mpModel, -1);
+            if (pEpv != nullptr) {
+                static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 1, mErosionCureEffectNo, param, mpModel);
+            }
+        }
+        if (mErosionCureSeNo > 0) {
+            s32 reqNo = mErosionCureSeNo;
+            s32 offset = getOcdSeOffset();
+            s32 jointNo = getCenterJointNo();
+            reqNo += offset;
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), reqNo, mpModel, mpModel, jointNo);
+        }
+    }
+    if (!mpModel->isHumanEnemy()) {
+        if (mpModel->getObjCollisionPtr() != nullptr) {
+            mpModel->getObjCollisionPtr()->killNode(15, 15);
+        }
+    }
+}
+
+void cOcdBadErosionBase::callSlipDamageEffect() {
+    s32 reqNo = 355;
+    s32 offset = getOcdSeOffset();
+    s32 jointNo = getCenterJointNo();
+    reqNo += offset;
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(
+        static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), reqNo, mpModel, mpModel, jointNo);
+    if (mpModel->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(mpModel);
+        if (pHuman != nullptr) {
+            if (pHuman->isMyPlayer()) {
+                if (pHuman->mpVibration != nullptr) {
+                    pHuman->mpVibration->reqVibration(0, 1, 255);
+                }
+            }
+            if (pHuman->mpShakeCtrl != nullptr) {
+                MtVector3 dir = pHuman->getWorldMatrix(-1).m[2];
+                dir.setLength(1.0f);
+                pHuman->mpShakeCtrl->shake(2, dir, 1);
+            }
+        }
+    }
+}
+
+MtObject* cOcdBadErosionLv1::MyDTI::newInstance() const {
+    return new (16u) cOcdBadErosionLv1;
+}
+
+void cOcdBadErosionLv1::init(bool initFlag) {
+    this->cOcdBadErosionBase::init(initFlag);
+    if (!mpModel->mIsHuman) {
+        return;
+    }
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpModel) + 14144) = 0;
+}
+
+f32 cOcdBadErosionLv1::getSlowRate() {
+    if (mpModel != nullptr) {
+        if (mpModel->mIsHuman) {
+            return static_cast<uHuman*>(mpModel)->getComAdjustParam(146u);
+        }
+    }
+    return 1.0f;
+}
+
+f32 cOcdBadErosionBase::getSlowRate() {
+    return 1.0f;
+}
+
+MtObject* cOcdBadErosionLv2::MyDTI::newInstance() const {
+    return new (16u) cOcdBadErosionLv2;
+}
+
+f32 cOcdBadErosionLv2::getSlowRate() {
+    if (mpModel != nullptr) {
+        if (mpModel->mIsHuman) {
+            return static_cast<uHuman*>(mpModel)->getComAdjustParam(147u);
+        }
+    }
+    return 1.0f;
+}
+
+MtObject* cOcdBadErosionLv3::MyDTI::newInstance() const {
+    return new (16u) cOcdBadErosionLv3;
+}
+
+f32 cOcdBadErosionLv3::getSlowRate() {
+    if (mpModel != nullptr) {
+        if (mpModel->mIsHuman) {
+            return static_cast<uHuman*>(mpModel)->getComAdjustParam(148u);
+        }
+    }
+    return 1.0f;
+}
+
+void cOcdBadErosionLv3::move() {
+    this->cOcdBadErosionBase::move();
+    if (!mpModel->isMaster()) {
+        return;
+    }
+    if (mpModel->getActMgrPtr() == nullptr) {
+        return;
+    }
+    if (mpModel->getActMgrPtr()->getActionNo() == 392) {
+        mActiveTimerRate = 0.0f;
+        IsTimerStoped = true;
+    } else {
+        if (IsTimerStoped) {
+            IsTimerStoped = false;
+            mActiveTimerRate = 1.0f;
+        }
+    }
+}
+
+MtObject* cOcdBadErosionLvMAX::MyDTI::newInstance() const {
+    return new (16u) cOcdBadErosionLvMAX;
+}
+
+void cOcdBadErosionLvMAX::init(bool initFlag) {
+    cOcdBase::init(initFlag);
+    mRno = 0;
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(false, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    {
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+        sEffectExt::EfcParam param;
+        param.setParent(mpModel, -1);
+        mpModel->mpEffectStatusManager->setSynchronizeEffect  (0x4000, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1, 35, param, mpModel);
+    }
+    if (mpModel->isMyPlayer()) {
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+        sEffectExt::EfcParam param;
+        mpModel->mpEffectStatusManager->setSynchronizeEffect(0x4000, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 1, 39, param, mpModel);
+    }
+    mSlowRate = getInitSlowRate();
+    mMaxTimer = mStatusParam.getFreeParam0();
+    if (mMaxTimer < 1.1920929e-07f) {
+        mMaxTimer = 90.0f;
+    }
+    mTimer = mMaxTimer;
+    mFlgAir = !mpModel->isObjStatus(1);
+    mBeforeUpMot = mpModel->getMotion(MOT_BLEND1)->getMotionNo();
+    mBeforeUpMotFrame = mpModel->getMotion(MOT_BLEND1)->getFrame();
+    if (mpModel->getActMgrPtr() && mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        cAction* pTAct = pHm->getActMgrPtr()->getAction();
+        if (pTAct) {
+            mBeforeActCustomId = static_cast<cHumanActBase*>(pTAct)->getActCustomSkillId();
+        }
+    }
+}
+
+__attribute__((weak)) void cOcdBadErosionLvMAX::move() {
+    DDON_STUB("cOcdBadErosionLvMAX::move")
+    /* stub */
+}
+
+void cOcdBadErosionLvMAX::final() {
+    cOcdBase::final();
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm->mpKeyCommand && pHm->mpKeyCommand->isActive()) {
+            pHm->mpKeyCommand->setActiveCheckCommand(true, cpKeyCommand::CHECK_CMD_PRI_OCD);
+        }
+    }
+    if (mpOwner) {
+        rEffectProvider* pEpv = static_cast<sEffectExt*>(sEffect::getInstance())->getCommonEPV(0);
+        sEffectExt::EfcParam param;
+        param.setParent(mpModel, -1);
+        if (pEpv) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 1, 38, param, mpModel);
+        }
+    }
+    s32 offset = getOcdSeOffset();
+    s32 jointNo = getCenterJointNo();
+    s32 reqNo = 361 + offset;
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(static_cast<sSoundExt*>(sSound::getInstance())->getGameBuffResource(), reqNo, mpModel, mpModel, jointNo);
+    mpModel->getWorkRatePtr()->setSpeed(1.0f, cpWorkRate::RATE_OCD_EROSION);
+    mpModel->getWorkRatePtr()->reUpdateRate();
+}
+
+u32 cOcdBadErosionLvMAX::getBeforeUpMot() {
+    return mBeforeUpMot;
+}
+
+f32 cOcdBadErosionLvMAX::getBeforeUpMotFrame() {
+    return mBeforeUpMotFrame;
+}
+
+nHuman::CUSTOM_SKILL_ENUM cOcdBadErosionLvMAX::getBeforeActCustomId() {
+    return mBeforeActCustomId;
+}
+
+const MtDTI& cOcdStunHuman::getDTI() const {
+    return cOcdStunHuman::DTI;
+}
+
+const MtDTI& cOcdSlowHuman::getDTI() const {
+    return cOcdSlowHuman::DTI;
+}
+
+const MtDTI& cOcdSleepHuman::getDTI() const {
+    return cOcdSleepHuman::DTI;
+}
+
+const MtDTI& cOcdWetHuman::getDTI() const {
+    return cOcdWetHuman::DTI;
+}
+
+const MtDTI& cOcdBadOilHuman::getDTI() const {
+    return cOcdBadOilHuman::DTI;
+}
+
+const MtDTI& cOcdSealHuman::getDTI() const {
+    return cOcdSealHuman::DTI;
+}
+
+const MtDTI& cOcdCurseHuman::getDTI() const {
+    return cOcdCurseHuman::DTI;
+}
+
+const MtDTI& cOcdSoftBodyHuman::getDTI() const {
+    return cOcdSoftBodyHuman::DTI;
+}
+
+const MtDTI& cOcdPoisonHuman::getDTI() const {
+    return cOcdPoisonHuman::DTI;
+}
+
+const MtDTI& cOcdSpreadHuman::getDTI() const {
+    return cOcdSpreadHuman::DTI;
+}
+
+const MtDTI& cOcdGoldHuman::getDTI() const {
+    return cOcdGoldHuman::DTI;
+}
+
+const MtDTI& cOcdFreezeHuman::getDTI() const {
+    return cOcdFreezeHuman::DTI;
+}
+
+const MtDTI& cOcdElectricHuman::getDTI() const {
+    return cOcdElectricHuman::DTI;
+}
+
+const MtDTI& cOcdBlindHuman::getDTI() const {
+    return cOcdBlindHuman::DTI;
+}
+
+const MtDTI& cOcdBadFireDefHuman::getDTI() const {
+    return cOcdBadFireDefHuman::DTI;
+}
+
+const MtDTI& cOcdBadIceDefHuman::getDTI() const {
+    return cOcdBadIceDefHuman::DTI;
+}
+
+const MtDTI& cOcdBadElectricDefHuman::getDTI() const {
+    return cOcdBadElectricDefHuman::DTI;
+}
+
+const MtDTI& cOcdBadHolyDefHuman::getDTI() const {
+    return cOcdBadHolyDefHuman::DTI;
+}
+
+const MtDTI& cOcdBadDarkDefHuman::getDTI() const {
+    return cOcdBadDarkDefHuman::DTI;
+}
+
+const MtDTI& cOcdBadPhysAtkHuman::getDTI() const {
+    return cOcdBadPhysAtkHuman::DTI;
+}
+
+const MtDTI& cOcdBadPhysDefHuman::getDTI() const {
+    return cOcdBadPhysDefHuman::DTI;
+}
+
+const MtDTI& cOcdBadMgcAtkHuman::getDTI() const {
+    return cOcdBadMgcAtkHuman::DTI;
+}
+
+const MtDTI& cOcdBadMgcDefHuman::getDTI() const {
+    return cOcdBadMgcDefHuman::DTI;
+}
+
+const MtDTI& cOcdBadWeakening::getDTI() const {
+    return cOcdBadWeakening::DTI;
+}
+
+const MtDTI& cOcdBadErosionBase::getDTI() const {
+    return cOcdBadErosionBase::DTI;
+}
+
+const MtDTI& cOcdStoneHuman::getDTI() const {
+    return cOcdStoneHuman::DTI;
+}
+
+const MtDTI& cOcdBadErosionLv1::getDTI() const {
+    return cOcdBadErosionLv1::DTI;
+}
+
+const MtDTI& cOcdBadErosionLv2::getDTI() const {
+    return cOcdBadErosionLv2::DTI;
+}
+
+const MtDTI& cOcdBadErosionLv3::getDTI() const {
+    return cOcdBadErosionLv3::DTI;
+}
+
+const MtDTI& cOcdBadErosionLvMAX::getDTI() const {
+    return cOcdBadErosionLvMAX::DTI;
 }
 
 inline cOcdStunHuman::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

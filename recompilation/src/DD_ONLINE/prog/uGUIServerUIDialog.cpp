@@ -23,30 +23,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIServerUIDialog::getDTI() const {
-    return uGUIServerUIDialog::DTI;
+inline uGUIServerUIDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIServerUIDialog::MyDTI uGUIServerUIDialog::DTI("uGUIServerUIDialog", &::uGUIServerUIBase::DTI, 2416ul, 0u, 0u);
+
+MtObject* uGUIServerUIDialog::MyDTI::newInstance() const {
+    return new(16) uGUIServerUIDialog(0);
 }
 
 void* uGUIServerUIDialog::operator new(size_t sz, u32 align) {
     return uGUIServerUIDialog::getAllocator()->memAlloc(sz, align, uGUIServerUIDialog::DTI.getID());
-}
-
-bool uGUIServerUIDialog::loadResource() {
-    return true;
-}
-
-void uGUIServerUIDialog::setup() {
-    if (!setupBase()) {
-        return;
-    }
-    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(12u), true);
-    setPlay(true);
-    initDialog();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerUIDialog::updateInit);
-}
-
-void uGUIServerUIDialog::kill() {
-    this->uGUIBase::kill();
 }
 
 uGUIServerUIDialog::uGUIServerUIDialog(u32 mode) : uGUIServerUIBase(0u, false) {
@@ -65,57 +51,131 @@ uGUIServerUIDialog::~uGUIServerUIDialog() {
     mpDialog = nullptr;
 }
 
-__attribute__((weak)) void uGUIServerUIDialog::initDialog() {
-    DDON_STUB("uGUIServerUIDialog::initDialog")
-    /* stub */
+bool uGUIServerUIDialog::loadResource() {
+    return true;
+}
+
+void uGUIServerUIDialog::setup() {
+    if (!setupBase()) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(12u), true);
+    setPlay(true);
+    initDialog();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerUIDialog::updateInit);
+}
+
+void uGUIServerUIDialog::initDialog() {
+    u32 errType = uGUISystemMsg::ERRTYPE_NONE;
+    switch (mArgNum1) {
+    case 1:
+        errType = uGUISystemMsg::ERRTYPE_WARNING;
+        break;
+    case 2:
+        errType = uGUISystemMsg::ERRTYPE_ERROR;
+        break;
+    default:
+        break;
+    }
+    
+    mpDialog = new (16u) uGUISystemMsg(errType, 0, false);
+    if (mpDialog == nullptr) {
+        end();
+        setNextFunc(&uGUIServerUIDialog::updateExit);
+        return;
+    }
+    
+    mpDialog->setExitFunc(uGUISystemMsg::EXIT_FUNC_STOP);
+    
+    s32 def = 0;
+    s32 can = -1;
+    switch (mMode) {
+    case MODE_DEFAULT:
+        mpDialog->setMode(uGUISystemMsg::MODE_DEFAULT);
+        mpDialog->setText(mTitleJP, -1);
+        for (u32 i = 0; i < mElementList.length(); i++) {
+            mpDialog->addPageInfo(mElementList[i]->m_wstrText1);
+        }
+        break;
+    case MODE_SELECT:
+        mpDialog->setMode(uGUISystemMsg::MODE_YON);
+        if (mElementList.length() < 2) {
+            end();
+            setNextFunc(&uGUIServerUIDialog::updateExit);
+            return;
+        }
+        mpDialog->setText(mTitleJP, -1);
+        for (u32 i = 0; i < 2; i++) {
+            mpDialog->addChoiceInfo(mElementList[i]->m_wstrText1, 0, nHuman::JOB_ID_NONE, -1, true);
+            if (mElementList[i]->m_unArgNum1 != 0) {
+                def = i;
+            }
+            if (mElementList[i]->m_unArgNum2 != 0) {
+                can = i;
+            }
+        }
+        mpDialog->setDefaultChoicePos(def, -1);
+        mpDialog->setCancelChoicePos(can, -1);
+        break;
+    case MODE_LIST:
+        mpDialog->setMode(uGUISystemMsg::MODE_LIST);
+        if (mElementList.length() == 0) {
+            end();
+            setNextFunc(&uGUIServerUIDialog::updateExit);
+            return;
+        }
+        mpDialog->setText(mTitleJP, -1);
+        for (u32 i = 0; i < mElementList.length(); i++) {
+            mpDialog->addChoiceInfo(mElementList[i]->m_wstrText1, 0, nHuman::JOB_ID_NONE, -1, true);
+            if (mElementList[i]->m_unArgNum1 != 0) {
+                def = i;
+            }
+            if (mElementList[i]->m_unArgNum2 != 0) {
+                can = i;
+            }
+        }
+        mpDialog->setDefaultChoicePos(def, -1);
+        mpDialog->setCancelChoicePos(can, -1);
+        break;
+    default:
+        break;
+    }
+    
+    mCancelPos = can;
+    sUnit::getInstance()->addBottom(
+        static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())),
+        mpDialog,
+        getUnitGroup());
+    mpDialog->setBasePointerPriority(getNextBasePointerPriority(), 0);
 }
 
 void uGUIServerUIDialog::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerUIDialog::updateWait);
 }
 
+void uGUIServerUIDialog::kill() {
+    this->uGUIBase::kill();
+}
+
 void uGUIServerUIDialog::updateWait() {
-    // Approximate from the ELF
-    if (mpDialog != nullptr) {
-        if (mpDialog->isStop()) {
-            s32 t0 = mpDialog->getChoicePos(-1);
-            if (mCancelPos == t0) {
-                CDataUIListCommand* t1 = getCommnadInfo(3u);
-                if (t1 != nullptr) {
-                    mCommandInfo.mCommandId = t1->m_unCommand;
-                    mCommandInfo.mEndType = t1->m_unCommandResult;
-                    mCommandInfo.mpCallbackCommndFunc = static_cast<uGUIServerUIBase::CallbackCommnad>(0);
-                    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2368) = 0;
-                    if (!startRequest(3u)) {
-                        end();
-                    }
-                } else {
-                    end();
-                }
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerUIDialog::updateExit);
-            } else {
-                s32 t2 = mpDialog->getChoicePos(-1);
-                CDataUIListCommand* t3 = getCommnadInfo(2u);
-                if (t3 != nullptr) {
-                    mCommandInfo.mCommandId = t3->m_unCommand;
-                    mCommandInfo.mEndType = t3->m_unCommandResult;
-                    mCommandInfo.mArgNum1 = static_cast<u32>(t2);
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 2388) = 0;
-                    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2380) = 0;
-                    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2372) = 0;
-                    if (!startRequest(2u)) {
-                        end();
-                    }
-                } else {
-                    end();
-                }
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerUIDialog::updateExit);
-            }
-        }
-    } else {
+    if (mpDialog == nullptr) {
         end();
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerUIDialog::updateExit);
+        setNextFunc(&uGUIServerUIDialog::updateExit);
+        return;
     }
+    if (!mpDialog->isStop()) {
+        return;
+    }
+    bool result = false;
+    if (mpDialog->getChoicePos(-1) == mCancelPos) {
+        result = requestCommand(3, 0, 0);
+    } else {
+        result = requestCommand(2, mpDialog->getChoicePos(-1), 0);
+    }
+    if (!result) {
+        end();
+    }
+    setNextFunc(&uGUIServerUIDialog::updateExit);
 }
 
 void uGUIServerUIDialog::updateExit() {
@@ -126,11 +186,7 @@ void uGUIServerUIDialog::updateExit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerUIDialog::updateWait);
 }
 
-inline uGUIServerUIDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIServerUIDialog::MyDTI uGUIServerUIDialog::DTI("uGUIServerUIDialog", &::uGUIServerUIBase::DTI, 2416ul, 0u, 0u);
-
-MtObject* uGUIServerUIDialog::MyDTI::newInstance() const {
-    return new(16) uGUIServerUIDialog(0);
+const MtDTI& uGUIServerUIDialog::getDTI() const {
+    return uGUIServerUIDialog::DTI;
 }
 

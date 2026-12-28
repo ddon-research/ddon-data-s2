@@ -40,52 +40,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFSMCamEv::getDTI() const {
-    return cFSMCamEv::DTI;
+inline cFSMCamEv::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMCamEv::MyDTI cFSMCamEv::DTI("cFSMCamEv", &::cFSMCore::DTI, 160ul, 0u, 0u);
+
+MtObject* cFSMCamEv::MyDTI::newInstance() const {
+    return new (16u) cFSMCamEv;
 }
 
 void* cFSMCamEv::operator new(size_t sz, u32 align) {
     return cFSMCamEv::getAllocator()->memAlloc(sz, align, cFSMCamEv::DTI.getID());
-}
-
-bool cFSMCamEv::isCameraAnimationEnded() const {
-    if (mpCamCtrl != nullptr) {
-        if (!mpCamCtrl->isCameraEnded()) {
-            uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::mpInstance)->getGameCamera();
-            if (pCam != nullptr) {
-                if (pCam->isInitial() && pCam->isAnmEnd()) {
-                    return true;
-                }
-            }
-            return false;
-        }
-    }
-    return true;
-}
-
-bool cFSMCamEv::isCameraEnded() const {
-    if (mpCamCtrl != nullptr) {
-        return mpCamCtrl->isCameraEnded();
-    } else {
-        return true;
-    }
-}
-
-bool cFSMCamEv::isCancelCamEv() const {
-    return mIsCancel;
-}
-
-bool cFSMCamEv::isNpcUnit(u32 npcId) const {
-    uNpc* pNpc = sNpcManager::getInstance()->getNpcUnit(npcId);
-    if (pNpc != nullptr) {
-        return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pNpc) + 16)) & 2) >> 1);
-    } else {
-        return false;
-    }
-}
-
-u32 cFSMCamEv::getNpcNum() const {
-    return 10000;
 }
 
 u32 cFSMCamEv::stateUpdateCamera(MtObject* pParam, MtObject* pCaller) {
@@ -185,14 +149,69 @@ u32 cFSMCamEv::stateCamera(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMCamEv::stateUpdateStartQuake(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMCamEv::stateUpdateStartQuake")
-    return {};
+u32 cFSMCamEv::stateUpdateStartQuake(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamStartQuake* pParamStartQuake = static_cast<cFSMOrderParamStartQuake*>(pParam->cast(cFSMOrderParamStartQuake::DTI));
+    if (pParamStartQuake == nullptr) {
+        return 0;
+    }
+    uCamera* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getMainCamera();
+    if (pCam == nullptr) {
+        return 0;
+    }
+    uCameraGame* pCamGame = static_cast<uCameraGame*>(pCam->cast(uCameraGame::DTI));
+    if (pCamGame == nullptr) {
+        return 0;
+    }
+    MtVector3 seismicCenterPos(MtVector3::Zero);
+    switch (pParamStartQuake->mTargetType) {
+    case cFSMOrderParamStartQuake::TARGET_PLAYER: {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer == nullptr) {
+            return 0;
+        }
+        seismicCenterPos = pPlayer->getWorldPos();
+        break;
+    }
+    case cFSMOrderParamStartQuake::TARGET_WORLD: {
+        seismicCenterPos = pParamStartQuake->mPos;
+        break;
+    }
+    case cFSMOrderParamStartQuake::TARGET_NPC:
+    case cFSMOrderParamStartQuake::TARGET_EM:
+    case cFSMOrderParamStartQuake::TARGET_OM: {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+            uCoord* pTarget = nullptr;
+            const nLayout::stLayoutID lotId(static_cast<aStage*>(sArea::getInstance()->getArea(sAreaExt::LV_STAGE))->getStageNo(), pParamStartQuake->mTargetGroup);
+            if (pParamStartQuake->mTargetType == cFSMOrderParamStartQuake::TARGET_NPC) {
+                pTarget = sNpcManager::getInstance()->getLayoutUnit(lotId, pParamStartQuake->mTargetId);
+            } else if (pParamStartQuake->mTargetType == cFSMOrderParamStartQuake::TARGET_EM) {
+                pTarget = sEnemyManager::getInstance()->getLayoutUnit(lotId, pParamStartQuake->mTargetId);
+            }
+            if (pTarget == nullptr) {
+                return 0;
+            }
+            seismicCenterPos = pTarget->getWorldPos();
+        }
+        break;
+    }
+    }
+    pCamGame->setQuake(1, pParamStartQuake->mHeadTime, pParamStartQuake->mMainTime, pParamStartQuake->mTailTime, pParamStartQuake->mMagnitude, seismicCenterPos, pParamStartQuake->mRadius, pParamStartQuake->mSpread, pParamStartQuake->mDamping, pParamStartQuake->mPeriod, pParamStartQuake->mRoll, pParamStartQuake->mBalance, pParamStartQuake->mIsAsync, pParamStartQuake->mCamera1QuakeTime, pParamStartQuake->mTarget1QuakeTime, pParamStartQuake->mRoll1QuakeTime, pParamStartQuake->mRandDrop, static_cast<cCameraQuake::EASE_TYPE>(pParamStartQuake->mHeadCurve), static_cast<cCameraQuake::EASE_TYPE>(pParamStartQuake->mTailCurve));
+    return 0;
 }
 
-__attribute__((weak)) u32 cFSMCamEv::stateUpdateStopQuake(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMCamEv::stateUpdateStopQuake")
-    return {};
+u32 cFSMCamEv::stateUpdateStopQuake(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamStopQuake* pParamStopQuake = static_cast<cFSMOrderParamStopQuake*>(pParam->cast(cFSMOrderParamStopQuake::DTI));
+    if (pParamStopQuake == nullptr) {
+        return 0;
+    }
+    uCamera* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getMainCamera();
+    if (pCam != nullptr) {
+        uCameraGame* pCamGame = static_cast<uCameraGame*>(pCam->cast(uCameraGame::DTI));
+        if (pCamGame != nullptr) {
+            pCamGame->delQuake(1, pParamStopQuake->mIsForceStop);
+        }
+    }
+    return 0;
 }
 
 u32 cFSMCamEv::stateUpdateSetLocationName(MtObject* pParam, MtObject* pCaller) {
@@ -266,6 +285,42 @@ u32 cFSMCamEv::stateUpdateStopBGM(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
+bool cFSMCamEv::isCameraAnimationEnded() const {
+    if (mpCamCtrl != nullptr) {
+        if (!mpCamCtrl->isCameraEnded()) {
+            uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::mpInstance)->getGameCamera();
+            if (pCam != nullptr) {
+                if (pCam->isInitial() && pCam->isAnmEnd()) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+    return true;
+}
+
+bool cFSMCamEv::isCameraEnded() const {
+    if (mpCamCtrl != nullptr) {
+        return mpCamCtrl->isCameraEnded();
+    } else {
+        return true;
+    }
+}
+
+bool cFSMCamEv::isNpcUnit(u32 npcId) const {
+    uNpc* pNpc = sNpcManager::getInstance()->getNpcUnit(npcId);
+    if (pNpc != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pNpc) + 16)) & 2) >> 1);
+    } else {
+        return false;
+    }
+}
+
+u32 cFSMCamEv::getNpcNum() const {
+    return 10000;
+}
+
 cFSMCamEv::cFSMCamEv() {
     mpCamCtrl = nullptr;
     mCamRno = 0;
@@ -317,11 +372,11 @@ void cFSMCamEv::createPropertyFSM(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mIsNpcUnit", reinterpret_cast<MT_MFUNC>(&::cFSMCamEv::isNpcUnit), static_cast<MT_MFUNC>(0), 163u, reinterpret_cast<MT_MFUNC>(&::cFSMCamEv::getNpcNum), static_cast<MT_MFUNC>(0));
 }
 
-inline cFSMCamEv::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool cFSMCamEv::isCancelCamEv() const {
+    return mIsCancel;
+}
 
-cFSMCamEv::MyDTI cFSMCamEv::DTI("cFSMCamEv", &::cFSMCore::DTI, 160ul, 0u, 0u);
-
-MtObject* cFSMCamEv::MyDTI::newInstance() const {
-    return new (16u) cFSMCamEv;
+const MtDTI& cFSMCamEv::getDTI() const {
+    return cFSMCamEv::DTI;
 }
 

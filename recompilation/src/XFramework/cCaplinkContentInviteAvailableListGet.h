@@ -17,6 +17,7 @@ class MtDTI;
 class MtObject;
 class MtString;
 namespace nCaplink { class cContentInviteAvailableUserInfo; }
+class sCaplinkManager;
 
 // Declarations
 namespace nCaplink { class ContentInviteAvailableListGetAns; }
@@ -38,6 +39,7 @@ using u64 = __uint64_t;
 namespace nCaplink {
     class ContentInviteAvailableListGetAns : public nCaplink::ContextListener
     {
+        friend class ::sCaplinkManager;
     public:
         ContentInviteAvailableListGetAns();
         virtual void init();  // vtable slot 6
@@ -133,11 +135,42 @@ inline nCaplink::ContentInviteAvailableListGetReqCtx::ContentInviteAvailableList
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+inline u32 nCaplink::ContentInviteAvailableListGetAns::getContentInviteAvailableUserCount() const {
+    return mContentInviteInfoTbl.length();
+}
+
+inline nCaplink::cContentInviteAvailableUserInfo* nCaplink::ContentInviteAvailableListGetAns::getContentInviteAvailableUserInfo(s32 index) const {
+    return static_cast<nCaplink::cContentInviteAvailableUserInfo*>(mContentInviteInfoTbl.at(index));
+}
 
 __attribute__((used)) inline void nCaplink::ContentInviteAvailableListGetAns::init() {
     nCaplink::ContextListener::init();
     mContentInviteInfoTbl.setAutoDelete(true);
     mContentInviteInfoTbl.deleteAll(true);
+}
+
+inline void nCaplink::ContentInviteAvailableListGetAns::setContentInviteInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cContentInviteAvailableUserInfo* info = new (16u) nCaplink::cContentInviteAvailableUserInfo(*static_cast<nCaplink::cContentInviteAvailableUserInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mContentInviteInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::ContentInviteAvailableListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ContentInviteAvailableListGetReqCtx::JsonParser::setParent(nCaplink::ContentInviteAvailableListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
 }
 
 inline void nCaplink::ContentInviteAvailableListGetReqCtx::operator delete(void* p_addr) {

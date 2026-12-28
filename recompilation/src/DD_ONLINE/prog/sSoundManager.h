@@ -555,10 +555,15 @@ inline sSoundManager::cEmSetState::cEmSetState() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "aStage.h"
 #include "../../XFramework/cResource.h"
 #include "rSoundAreaInfo.h"
 #include "../../XFramework/rSoundStreamRequest.h"
+#include "../../XFramework/sArea.h"
+#include "sPlayerManager.h"
 #include "sQuestManagerExt.h"
+#include "uPlayer.h"
+#include "uSoundTrigger.h"
 
 inline void sSoundManager::clrBtl() {
     mprBtl = nullptr;
@@ -590,6 +595,46 @@ inline void sSoundManager::clrBtl() {
     mbBtlPauseNoBgm = false;
 }
 
+inline void sSoundManager::clrStg() {
+    mprStg = nullptr;
+    for (u32 i = 0; i < 4; i++) {
+        mStgState[i] = 0;
+    }
+    mStgReqNo = 0xFFFFFFFF;
+    mStgBGMType = 0;
+    mprStgTemp = nullptr;
+    mStgReqNoTemp = 0xFFFFFFFF;
+    mStgBGMTypeTemp = 0;
+    mIsNPC_222 = false;
+    mIsSecond = false;
+    mIsBar_222 = false;
+    mIsBase_222 = false;
+    mIsJukeBox_222 = false;
+    mIsJukeBoxChg = false;
+    mprBar = nullptr;
+    mBarPos = MtVector3::Zero;
+    mprBase = nullptr;
+    mBaseReqNo = 0xFFFFFFFF;
+    mprStgPause = nullptr;
+    mStgReqNoPause = 0xFFFFFFFF;
+    mbStgPause = false;
+    mbStgPauseNoBgm = false;
+    mStgPausePos = 0;
+    mprCyclePause = nullptr;
+    mCycleReqNoPause = 0xFFFFFFFF;
+    mbCyclePause = false;
+    mbCyclePauseNoBgm = false;
+    mCyclePausePos = 0;
+    mbFade = false;
+    mprStgFade = nullptr;
+    mStgReqNoFade = 0xFFFFFFFF;
+    mbReq = false;
+    mReqTimer = 0;
+    mprStgArea = nullptr;
+    mStgReqNoArea = 0xFFFFFFFF;
+    mbAreaChg = false;
+}
+
 inline void sSoundManager::flushBtl() {
     if (mprBtlPause != nullptr && mBtlReqNoPause != 0xFFFFFFFFu) {
         mbBtlPause = false;
@@ -599,6 +644,21 @@ inline void sSoundManager::flushBtl() {
         mBtlReqNoPause = 0xFFFFFFFFu;
         mBtlPausePos = 0;
     }
+}
+
+inline void sSoundManager::flushQuest() {
+    if (mprQuestPause == nullptr) {
+        return;
+    }
+    if (mQuestReqNoPause == 0xFFFFFFFF) {
+        return;
+    }
+    mbQuestPause = false;
+    mbQuestPauseNoBgm = false;
+    mprQuestPause->release();
+    mprQuestPause = nullptr;
+    mQuestReqNoPause = 0xFFFFFFFF;
+    mQuestPausePos = 0;
 }
 
 inline void sSoundManager::flushStg() {
@@ -626,6 +686,61 @@ inline s32 sSoundManager::getAbilityBgmReqNo(u32 ability) {
         return 84;
     }
     return -1;
+}
+
+inline u32 sSoundManager::getFsmState() {
+    switch (mFsmBgmType) {
+    case 0:
+        return FSM_STATE_NO_BTL;
+    case 2:
+        return FSM_STATE_EVENT;
+    case 4:
+        return FSM_STATE_STOP;
+    case 6:
+        return FSM_STATE_RES;
+    default:
+        return FSM_STATE_NONE;
+    }
+}
+
+inline u32 sSoundManager::getNoramlBattleOutroBgmReqNo() {
+    rSoundAreaInfo* prsar = getSAR();
+    if (prsar == nullptr) {
+        return 0xffffffff;
+    }
+    return prsar->getBtlBgmOutroNo();
+}
+
+inline u32 sSoundManager::getNormalBattleBgmReqNo() {
+    rSoundAreaInfo* prsar = getSAR();
+    if (prsar == nullptr) {
+        return 0xffffffff;
+    }
+    return prsar->getBtlBgmNo();
+}
+
+inline u32 sSoundManager::getQuestState(bool dying) {
+    if (mbRebirth) {
+        mbDeath = false;
+        mbRebirth = false;
+        return QST_STATE_BTL_REBORN;
+    }
+    if (mbHelp) {
+        mbDeath = false;
+        mbHelp = false;
+        return QST_STATE_BTL_REBORN_TO_PL;
+    }
+    if (mbDeath || dying) {
+        return QST_STATE_BTL_LOSE;
+    }
+    if (mbAdvQuest) {
+        return QST_STATE_ADV;
+    }
+    bool isAdv = (mQuestBgmType == QST_BGM_TYPE_ADV);
+    if (isAdv && mbEmAdv) {
+        return QST_STATE_ADV;
+    }
+    return QST_STATE_BTL;
 }
 
 inline rSoundStreamRequest* sSoundManager::getStageBgmResource() {
@@ -665,6 +780,32 @@ inline bool sSoundManager::isStageBgmUseBattle() {
     return prsar != nullptr && prsar->mBtlBgmNo == 0xFFFFFFFF;
 }
 
+inline bool sSoundManager::isStageOK() {
+    uHuman* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayer == nullptr) {
+        return false;
+    }
+    return static_cast<aStage*>(sArea::getInstance()->getArea(2))->isSplitSbc(pPlayer->getPos());
+}
+
+inline void sSoundManager::pauseQuest() {
+    if (mprQuest == nullptr) {
+        return;
+    }
+    if (mQuestReqNo == 0xFFFFFFFF) {
+        return;
+    }
+    mbQuestPause = true;
+    if (!static_cast<sSoundExt*>(sSound::getInstance())->checkStreamVoice(mprQuest, mQuestReqNo)) {
+        mbQuestPauseNoBgm = true;
+        return;
+    }
+    mprQuestPause = mprQuest;
+    mprQuestPause->addRef();
+    mQuestReqNoPause = mQuestReqNo;
+    mQuestPausePos = static_cast<sSoundExt*>(sSound::getInstance())->getPlayPos(mprQuest, mQuestReqNo, reinterpret_cast<uintptr>(this));
+}
+
 inline void sSoundManager::releaseBtl() {
     if (mprBtl != nullptr) {
         mprBtl->release();
@@ -681,6 +822,55 @@ inline void sSoundManager::setBase(bool v) {
     lock();
     this->mIsBase_222 = v;
     unlock();
+}
+
+inline void sSoundManager::setFsmStqr(rSoundStreamRequest* pr) {
+    if (pr == this->mprFsm) {
+        return;
+    }
+    if (this->mprFsm != nullptr) {
+        this->mprFsm->::cResource::release();
+        this->mprFsm = nullptr;
+    }
+    if (pr != nullptr) {
+        pr->::cResource::addRef();
+    }
+    this->mprFsm = pr;
+}
+
+inline void sSoundManager::startStg() {
+    if (mIsStage_222) {
+        return;
+    }
+    mIsStage_222 = true;
+    clrStg();
+    if (sArea::getInstance()->getArea(2) != nullptr) {
+        uSoundTrigger* pust = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getSoundTrigger();
+        if (pust != nullptr) {
+            pust->clearZoneHit();
+        }
+    }
+}
+
+inline void sSoundManager::stopStg() {
+    if (!mIsStage_222) {
+        return;
+    }
+    mIsStage_222 = false;
+    static_cast<sSoundExt*>(sSound::getInstance())->fadeOutStream(mprStg, mStgReqNo, reinterpret_cast<uintptr>(this), STREAM_STOP_FADE_TIME, sSoundExt::STREAM_SEARCH_KEY_RESOURCE_REQNO);
+    releaseStg();
+}
+
+inline void sSoundManager::updateEm() {
+    if (isStageOK()) {
+        u32 emState = getEmState();
+        if (mEmState[0] != emState) {
+            mEmState[3] = mEmState[2];
+            mEmState[2] = mEmState[1];
+            mEmState[1] = mEmState[0];
+            mEmState[0] = emState;
+        }
+    }
 }
 
 inline void sSoundManager::setBtlStqr(rSoundStreamRequest* pr) {

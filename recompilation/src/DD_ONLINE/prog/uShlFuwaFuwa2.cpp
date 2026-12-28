@@ -23,44 +23,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamFuwaFuwa2::getDTI() const {
-    return cShlParamFuwaFuwa2::DTI;
-}
-
-MtDTI& cShlParamFuwaFuwa2::getShlDTI() const {
-    return uShlFuwaFuwa2::DTI;
-}
-
-cShlParamFuwaFuwa2::cShlParamFuwaFuwa2() {
-    mSeqNoMax = 0u;
-}
-
-void cShlParamFuwaFuwa2::createProperty(MtPropertyList& s) {
-    this->cShlParamSpeed::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mSeqNoMax", &mSeqNoMax, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFuwaFuwaInfoArray.elems", &mFuwaFuwaInfoArray.elems[0], 32u, 8u);
-}
-
-void cShlParamFuwaFuwa2::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamSpeed::copy(pParamBase);
-    const cShlParamFuwaFuwa2* pParam = static_cast<const cShlParamFuwaFuwa2*>(pParamBase);
-    mFuwaFuwaInfoArray.elems[0].copy(pParam->mFuwaFuwaInfoArray.elems[0]);
-    mFuwaFuwaInfoArray.elems[1].copy(pParam->mFuwaFuwaInfoArray.elems[1]);
-    mFuwaFuwaInfoArray.elems[2].copy(pParam->mFuwaFuwaInfoArray.elems[2]);
-    mFuwaFuwaInfoArray.elems[3].copy(pParam->mFuwaFuwaInfoArray.elems[3]);
-    mFuwaFuwaInfoArray.elems[4].copy(pParam->mFuwaFuwaInfoArray.elems[4]);
-    mFuwaFuwaInfoArray.elems[5].copy(pParam->mFuwaFuwaInfoArray.elems[5]);
-    mFuwaFuwaInfoArray.elems[6].copy(pParam->mFuwaFuwaInfoArray.elems[6]);
-    mFuwaFuwaInfoArray.elems[7].copy(pParam->mFuwaFuwaInfoArray.elems[7]);
-    mSeqNoMax = pParam->mSeqNoMax;
-}
-
-MtObject* cShlParamFuwaFuwa2::MyDTI::newInstance() const {
-    return new (16u) cShlParamFuwaFuwa2;
-}
-
-const MtDTI& uShlFuwaFuwa2::getDTI() const {
-    return uShlFuwaFuwa2::DTI;
+MtObject* uShlFuwaFuwa2::MyDTI::newInstance() const {
+    return new (16u) uShlFuwaFuwa2;
 }
 
 uShlFuwaFuwa2::~uShlFuwaFuwa2() {
@@ -70,12 +34,12 @@ void uShlFuwaFuwa2::setup() {
     this->uShlSpeed::setup();
 }
 
-void uShlFuwaFuwa2::kill() {
-    this->uShlSpeed::kill();
-}
-
 void uShlFuwaFuwa2::createProperty(MtPropertyList& s) {
     this->uDDOModel::createProperty(s);
+}
+
+void uShlFuwaFuwa2::kill() {
+    this->uShlSpeed::kill();
 }
 
 void uShlFuwaFuwa2::draw(cDraw* pDraw) {
@@ -101,13 +65,58 @@ void uShlFuwaFuwa2::initSub() {
     mFuwaCtrl2.init(this, getShlParam()->mFuwaFuwaInfoArray.elems[0]);
 }
 
-__attribute__((weak)) void uShlFuwaFuwa2::updateSub() {
-    DDON_STUB("uShlFuwaFuwa2::updateSub")
-    /* stub */
+void uShlFuwaFuwa2::updateSub() {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    uShlSpeed::updateSub();
+    if (mFuwaCtrl2.isEnd()) {
+        if (mFuwaFuwaSeqNo < getShlParam()->mSeqNoMax) {
+            mFuwaFuwaSeqNo++;
+            mFuwaCtrl2.init(this, getShlParam()->mFuwaFuwaInfoArray[mFuwaFuwaSeqNo]);
+        }
+    }
+    mFuwaCtrl2.updateFuwa(this, getShlSpeedDeltaTime());
 }
 
-MtObject* uShlFuwaFuwa2::MyDTI::newInstance() const {
-    return new (16u) uShlFuwaFuwa2;
+MtObject* cShlParamFuwaFuwa2::MyDTI::newInstance() const {
+    return new (16u) cShlParamFuwaFuwa2;
+}
+
+cShlParamFuwaFuwa2::cShlParamFuwaFuwa2() {
+    mSeqNoMax = 0u;
+}
+
+void cShlParamFuwaFuwa2::createProperty(MtPropertyList& s) {
+    this->cShlParamSpeed::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mSeqNoMax", &mSeqNoMax, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFuwaFuwaInfoArray.elems", &mFuwaFuwaInfoArray.elems[0], 32u, 8u);
+}
+
+const MtDTI& cShlParamFuwaFuwa2::getDTI() const {
+    return cShlParamFuwaFuwa2::DTI;
+}
+
+MtDTI& cShlParamFuwaFuwa2::getShlDTI() const {
+    return uShlFuwaFuwa2::DTI;
+}
+
+void cShlParamFuwaFuwa2::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamSpeed::copy(pParamBase);
+    const cShlParamFuwaFuwa2* pParam = static_cast<const cShlParamFuwaFuwa2*>(pParamBase);
+    mFuwaFuwaInfoArray.elems[0].copy(pParam->mFuwaFuwaInfoArray.elems[0]);
+    mFuwaFuwaInfoArray.elems[1].copy(pParam->mFuwaFuwaInfoArray.elems[1]);
+    mFuwaFuwaInfoArray.elems[2].copy(pParam->mFuwaFuwaInfoArray.elems[2]);
+    mFuwaFuwaInfoArray.elems[3].copy(pParam->mFuwaFuwaInfoArray.elems[3]);
+    mFuwaFuwaInfoArray.elems[4].copy(pParam->mFuwaFuwaInfoArray.elems[4]);
+    mFuwaFuwaInfoArray.elems[5].copy(pParam->mFuwaFuwaInfoArray.elems[5]);
+    mFuwaFuwaInfoArray.elems[6].copy(pParam->mFuwaFuwaInfoArray.elems[6]);
+    mFuwaFuwaInfoArray.elems[7].copy(pParam->mFuwaFuwaInfoArray.elems[7]);
+    mSeqNoMax = pParam->mSeqNoMax;
+}
+
+const MtDTI& uShlFuwaFuwa2::getDTI() const {
+    return uShlFuwaFuwa2::DTI;
 }
 
 inline uShlFuwaFuwa2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

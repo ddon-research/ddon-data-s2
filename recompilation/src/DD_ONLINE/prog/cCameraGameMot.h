@@ -215,6 +215,20 @@ inline cCamImpMotTar::cCamImpMotTar() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpCharacterEdit.h"
+#include "uHuman.h"
+
+inline void cCamImpMot::calcHumanEditAdjustVec(uHuman* pPlayerBase, MtVector3& vec) {
+    f32 scale = 0.0f;
+    cpCharacterEdit* pEdit = pPlayerBase->mpCharacterEdit;
+    if (pEdit != nullptr) {
+        scale = pEdit->getHeightScale();
+        scale = scale * 180.0f - 180.0f;
+    }
+    f32 addHeight = scale;
+    vec = pPlayerBase->getWorldMatrix(0).m[1];
+    vec.setLength(adjustAddPlayerHeight(addHeight));
+}
 
 inline MtAllocator* cCamExParamMot::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamExParamMot::DTI);

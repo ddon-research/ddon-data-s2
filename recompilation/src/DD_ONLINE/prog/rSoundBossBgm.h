@@ -144,6 +144,10 @@ inline bool rSoundBossBgm::cSoundBossBgm::load(MtDataReader& in) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rSoundBossBgm::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::rSoundBossBgm::DTI);
+}
+
 inline void* rSoundBossBgm::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rSoundBossBgm::DTI)->memAlloc(sz, align, ::rSoundBossBgm::DTI.::MtDTI::getID());
 }

@@ -314,14 +314,60 @@ inline uGUIBazaarDealSheet::cListData::cListData() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sBazaarManager.h"
 #include "sGUIExt.h"
+
+inline void uGUIBazaarDealSheet::eventListCursor() {
+    if (mpMenuCtrl->getCurrentTag() == MENU_TAG_SALE) {
+        (&mSaleBtn)->setFocus(true);
+    } else {
+        sBazaarManager::getInstance()->getBazaarCharListCtrl()->setSelectNo(mpMenuCtrl->getCurrentTag());
+        (&mSaleBtn)->setFocus(false);
+    }
+    mFlag.onoff(FLAG_TYPE_UPDATE_LIST, true);
+}
 
 inline MT_CTSTR uGUIBazaarDealSheet::getCmnMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
 }
 
+inline u8 uGUIBazaarDealSheet::getGmdToCategory(rItemList::rItemParam* prItemParam) {
+    u8 category = 0;
+    u8 gmdIdx = 37;
+    if (prItemParam != nullptr) { category = prItemParam->getMaterialCategory(); }
+    for (u32 i = 0; i < 25; i++) {
+        if (mCategoryMsg[i].mTag == category) { gmdIdx = mCategoryMsg[i].mGmdIdx; break; }
+    }
+    return gmdIdx;
+}
+
 inline MT_CTSTR uGUIBazaarDealSheet::getMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline bool uGUIBazaarDealSheet::isCancel() const {
+    return mIsCancel;
+}
+
+inline bool uGUIBazaarDealSheet::isDecide() const {
+    return mIsDecide;
+}
+
+inline bool uGUIBazaarDealSheet::isSMenuShortCut() const {
+    return mIsShortCut;
+}
+
+inline void uGUIBazaarDealSheet::setDateColor(cGUIObjMessage* pObj, u8 color) {
+    switch (color) {
+    default: pObj->setColor(mBaseTimeColor); break;
+    case sBazaarManager::cBazaarCharListData::COLOR_TYPE_NEAR_TIME: pObj->setColor(MtColor::Yellow); break;
+    case sBazaarManager::cBazaarCharListData::COLOR_TYPE_TIMEOVER: pObj->setColor(MtColor::Red); break;
+    }
+}
+
+inline MtAllocator* uGUIBazaarDealSheet::cListData::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline MtAllocator* uGUIBazaarDealSheet::getAllocator() {

@@ -50,8 +50,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uControl::getDTI() const {
-    return uControl::DTI;
+inline uControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uControl::MyDTI uControl::DTI("uControl", &::cUnit::DTI, 648ul, 0u, 0u);
+
+MtObject* uControl::MyDTI::newInstance() const {
+    return new (16u) uControl;
 }
 
 uControl::uControl() {
@@ -109,156 +113,6 @@ uControl::~uControl() {
     mpContext = nullptr;
 }
 
-void uControl::createProperty(MtPropertyList& s) {
-    this->cUnit::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "RPC", reinterpret_cast<MtObject* *>(&mpNetRpc), 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "管理モデル", reinterpret_cast<MtObject* *>(&mpModel), 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "キャラ情報コンテキスト", reinterpret_cast<MtObject* *>(&mpContext), 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "インスタンス情報コンテキスト", reinterpret_cast<MtObject* *>(&mpContextInst), 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "uControl::isMaster", reinterpret_cast<MT_MFUNC>(&::uControl::isMaster), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "通信するか？", &mIsCommunicate, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsUpdateAction", &mIsUpdateAction, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsSaveSendAct", &mIsSaveSendAct, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSendActIntervalTimer", &mSendActIntervalTimer, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mForcePeriodic", reinterpret_cast<s32*>(&mForcePeriodic), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBossCondSendInterval", &mBossCondSendInterval, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "座標", reinterpret_cast<MT_MFUNC>(&::uControl::getNetPos), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "レイアウト情報", static_cast<MtObject*>(&mLayout), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCorePointSendInterval", &mCorePointSendInterval, 0u, 0u);
-}
-
-__attribute__((weak)) uControl* uControl::createControl(u8 ctrlType, u32 gitk, u32 uniqId) {
-    DDON_STUB("uControl::createControl")
-    return nullptr;
-}
-
-void uControl::sendMasterParam() {
-    if (!mIsCommunicate) {
-        return;
-    }
-    if (!cContextInterface::getMasterChangeFlag(mContextInterface.mpContextInstance)) {
-        return;
-    }
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        if (cContextInterface::getMasterChangeFlag(mContextInterface.mpContextInstance)) {
-            sGame* t0 = sGame::getInstance();
-            if (t0->isMySelfPartyMemberIndex(cContextInterface::getMasterIndex(mContextInterface.mpContextInstance))) {
-                mpNetRpc->sendNetAction(nNetMsgData::nCtrl::NET_MSG_ID_MASTER_PARAM, nNetMsg::MSG_PRIO_MAX, nNetMsg::MSG_ADR_OTHER, 0u);
-            }
-        } else {
-            if (getObjModel() != nullptr) {
-                if (getObjModel()->isMaster()) {
-                    mpNetRpc->sendNetAction(nNetMsgData::nCtrl::NET_MSG_ID_MASTER_PARAM, nNetMsg::MSG_PRIO_MAX, nNetMsg::MSG_ADR_OTHER, 0u);
-                }
-            }
-        }
-    }
-}
-
-bool uControl::initialize(u32 gitk, u32 uniqId) {
-    mpNetRpc = nNetBase::cNetBase::createNetRpc(0x30u);
-    if (mpNetRpc == nullptr) {
-        return false;
-    }
-    mpNetRpc->setOwner(this);
-    
-    cContextInterface& context = mContextInterface;
-    u32 rpcID = cContextInterface::getRPCID(context.mpContextInstance);
-    rpcID = rpcID != 0u ? rpcID : uniqId + 0xbb8u;
-    if (sRemoteProcedure::getInstance()->getObject(rpcID) != nullptr) {
-        return false;
-    }
-    
-    *reinterpret_cast<RPC_ID*>(reinterpret_cast<char*>(mpNetRpc) + 0x64) = rpcID;
-    mpNetRpc->cRemoteProcedure::setup(rpcID, MtString());
-    
-    mpContext = static_cast<cContextCharacter*>(sContextManager::getInstance()->createContext(0u));
-    if (mpContext == nullptr) {
-        return false;
-    }
-    context.mpContextCharacter = mpContext;
-    return true;
-}
-
-void uControl::setup() {
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-    if ((t0 & 18439u) != 18434) {
-        return;
-    }
-    callbackChangeVisibleTrueToFalse();
-}
-
-void uControl::move() {
-    // Approximate from the ELF
-    if (mpModel != nullptr) {
-        if (mpModel->isEnable()) {
-            if (cContextInterface::getMasterChangeFlag(mContextInterface.mpContextInstance)) {
-                bool t0 = mpModel->isMaster();
-                sGame* t1 = sGame::getInstance();
-                bool t2 = t1->isMySelfPartyMemberIndex(cContextInterface::getMasterIndex(mContextInterface.mpContextInstance));
-                if (t0) {
-                    if (!t2) {
-                        mpModel->setMaster(false);
-                    }
-                } else {
-                    if (t2) {
-                        mpModel->setMaster(true);
-                        mIsSaveSendAct = false;
-                        mSendActIntervalTimer = 0.0f;
-                        mBossCondSendInterval = 0.0f;
-                    }
-                }
-            }
-            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isFsmEventPlay()) {
-                uDDOModel* v1_0 = mpModel;
-                unsigned int v1_1;
-                if (mUnitMove) {
-                    v1_1 = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_0) + 16)) | 1024u;
-                } else {
-                    v1_1 = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_0) + 16)) & 0xFFFFFBFFu;
-                }
-                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_0) + 16) = v1_1;
-                uDDOModel* v2_0 = mpModel;
-                u32 v2_1;
-                if (mUnitDraw) {
-                    v2_1 = v2_0->mDDOModelFlag | 1u;
-                } else {
-                    v2_1 = v2_0->mDDOModelFlag & 0xFFFFFFFEu;
-                }
-                v2_0->mDDOModelFlag = v2_1;
-            }
-        } else {
-            mpModel = nullptr;
-        }
-    }
-    mIsArcLoadEnd = false;
-    if (mIsArcLoadRequest) {
-        if (mArcLoadMgr.moveArcTag()) {
-            mIsArcLoadEnd = true;
-        }
-    }
-    if (mDisableDispTimer > 0.0f) {
-        mDisableDispTimer = mDisableDispTimer - sMain::getInstance()->mDeltaTime;
-    }
-    if (mForceDispTimer > 0.0f) {
-        mForceDispTimer = mForceDispTimer - sMain::getInstance()->mDeltaTime;
-    }
-}
-
-void uControl::moveAfter() {
-    if (!mIsCommunicate) {
-        return;
-    }
-    sendNetMessage();
-}
-
-void uControl::sync() {
-}
-
 void uControl::kill() {
     uDDOModel* t1 = mpModel;
     if (t1 != nullptr) {
@@ -303,49 +157,6 @@ void uControl::kill() {
     }
 }
 
-void uControl::updatePtr() {
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        return;
-    }
-    mpModel = nullptr;
-}
-
-void uControl::connectModel(uDDOModel* pModel) {
-    // Approximate from the ELF
-    if (pModel != nullptr) {
-        for (;;) {
-            if (!pModel->isEnable()) {
-                break;
-            } else {
-                uDDOModel* t0 = mpModel;
-                if (t0 != nullptr) {
-                    if (!t0->isEnable()) {
-                        mpModel = pModel;
-                        pModel->mpCtrl = this;
-                        pModel->mContextInterface.mpContextInstance = pModel->getContextInst();
-                        pModel->mContextInterface.mpContextCharacter = pModel->getContext();
-                        break;
-                    } else {
-                        t0->mpCtrl = nullptr;
-                        t0->mContextInterface.mpContextInstance = t0->getContextInst();
-                        t0->mContextInterface.mpContextCharacter = t0->getContext();
-                        mpModel = nullptr;
-                    }
-                } else {
-                    mpModel = pModel;
-                    pModel->mpCtrl = this;
-                    pModel->mContextInterface.mpContextInstance = pModel->getContextInst();
-                    pModel->mContextInterface.mpContextCharacter = pModel->getContext();
-                    break;
-                }
-            }
-        }
-    }
-}
-
 void uControl::disconnectModel(bool IsKillModel) {
     uDDOModel* t0 = mpModel;
     if (t0 != nullptr) {
@@ -370,42 +181,214 @@ void uControl::disconnectModel(bool IsKillModel) {
     mpModel = nullptr;
 }
 
-bool uControl::isMaster() {
-    // Approximate from the ELF
-    if (cContextInterface::getMasterChangeFlag(mContextInterface.mpContextInstance)) {
-        sGame* t0 = sGame::getInstance();
-        if (!t0->isMySelfPartyMemberIndex(cContextInterface::getMasterIndex(mContextInterface.mpContextInstance))) {
-            return false;
-        } else {
-            return true;
-        }
-    } else {
-        if (getObjModel() != nullptr) {
-            return getObjModel()->isMaster();
-        } else {
-            return false;
+void uControl::releaseArchive() {
+    mArcLoadMgr.releaseArc();
+    mIsArcLoadEnd = false;
+    mIsArcLoadRequest = false;
+}
+
+uControl* uControl::createControl(u8 ctrlType, u32 gitk, u32 uniqId) {
+    const MtDTI* pDti;
+    uControl* pCtrl = nullptr;
+    switch (ctrlType) {
+    case 16:
+        pDti = MtDTI::from(uControlNpc::DTI, MtDTI::mDTI);
+        break;
+    case 32:
+        pDti = MtDTI::from(uControlEnemy::DTI, MtDTI::mDTI);
+        break;
+    default:
+        pDti = MtDTI::from(uControl::DTI, MtDTI::mDTI);
+        break;
+    }
+    if (pDti != nullptr) {
+        MtObject* pMtObject = pDti->newInstance();
+        if (pMtObject != nullptr) {
+            pCtrl = static_cast<uControl*>(pMtObject->cast(uControl::DTI));
+            if (pCtrl != nullptr) {
+                pCtrl->setCtrlType(ctrlType);
+                pCtrl->setUnitParam(uniqId);
+                if (!pCtrl->initialize(gitk, uniqId)) {
+                    delete pCtrl;
+                    pCtrl = nullptr;
+                }
+            }
         }
     }
+    return pCtrl;
 }
 
-void uControl::resetContextInterface() {
-    mContextInterface.mpContextCharacter = nullptr;
-    mContextInterface.mpContextInstance = nullptr;
+bool uControl::initialize(u32 gitk, u32 uniqId) {
+    mpNetRpc = nNetBase::cNetBase::createNetRpc(0x30u);
+    if (mpNetRpc == nullptr) {
+        return false;
+    }
+    mpNetRpc->setOwner(this);
+    
+    cContextInterface& context = mContextInterface;
+    u32 rpcID = cContextInterface::getRPCID(context.mpContextInstance);
+    rpcID = rpcID != 0u ? rpcID : uniqId + 0xbb8u;
+    if (sRemoteProcedure::getInstance()->getObject(rpcID) != nullptr) {
+        return false;
+    }
+    
+    *reinterpret_cast<RPC_ID*>(reinterpret_cast<char*>(mpNetRpc) + 0x64) = rpcID;
+    mpNetRpc->cRemoteProcedure::setup(rpcID, MtString());
+    
+    mpContext = static_cast<cContextCharacter*>(sContextManager::getInstance()->createContext(0u));
+    if (mpContext == nullptr) {
+        return false;
+    }
+    context.mpContextCharacter = mpContext;
+    return true;
 }
 
-void uControl::releaseContextInst() {
-    mpContextInst = nullptr;
-    mContextInterface.mpContextInstance = nullptr;
+void uControl::sendMasterParam() {
+    if (!mIsCommunicate) {
+        return;
+    }
+    if (!cContextInterface::getMasterChangeFlag(mContextInterface.mpContextInstance)) {
+        return;
+    }
     if (mpModel == nullptr) {
         return;
     }
     if (mpModel->isEnable()) {
-        mpModel->mContextInterface.mpContextInstance = nullptr;
+        if (cContextInterface::getMasterChangeFlag(mContextInterface.mpContextInstance)) {
+            sGame* t0 = sGame::getInstance();
+            if (t0->isMySelfPartyMemberIndex(cContextInterface::getMasterIndex(mContextInterface.mpContextInstance))) {
+                mpNetRpc->sendNetAction(nNetMsgData::nCtrl::NET_MSG_ID_MASTER_PARAM, nNetMsg::MSG_PRIO_MAX, nNetMsg::MSG_ADR_OTHER, 0u);
+            }
+        } else {
+            if (getObjModel() != nullptr) {
+                if (getObjModel()->isMaster()) {
+                    mpNetRpc->sendNetAction(nNetMsgData::nCtrl::NET_MSG_ID_MASTER_PARAM, nNetMsg::MSG_PRIO_MAX, nNetMsg::MSG_ADR_OTHER, 0u);
+                }
+            }
+        }
     }
 }
 
-void uControl::updateBossCondSendInterval() {
-    mBossCondSendInterval = 90.0f;
+bool uControl::isMaster() {
+    cContextInterface& context = mContextInterface;
+    if (!context.getMasterChangeFlag()) {
+        if (getObjModel() != nullptr) {
+            return getObjModel()->isMaster();
+        }
+    } else {
+        if (sGame::getInstance()->isMySelfPartyMemberIndex(context.getMasterIndex())) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void uControl::connectModel(uDDOModel* pModel) {
+    if (pModel != nullptr && pModel->isEnable()) {
+        if (mpModel != nullptr && mpModel->isEnable()) {
+            reconnectModel(pModel);
+        } else {
+            mpModel = pModel;
+            pModel->setCtrl(this);
+        }
+    }
+}
+
+void uControl::setup() {
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    callbackChangeVisibleTrueToFalse();
+}
+
+void uControl::createProperty(MtPropertyList& s) {
+    this->cUnit::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "RPC", reinterpret_cast<MtObject* *>(&mpNetRpc), 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "管理モデル", reinterpret_cast<MtObject* *>(&mpModel), 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "キャラ情報コンテキスト", reinterpret_cast<MtObject* *>(&mpContext), 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "インスタンス情報コンテキスト", reinterpret_cast<MtObject* *>(&mpContextInst), 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "uControl::isMaster", reinterpret_cast<MT_MFUNC>(&::uControl::isMaster), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "通信するか？", &mIsCommunicate, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsUpdateAction", &mIsUpdateAction, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsSaveSendAct", &mIsSaveSendAct, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSendActIntervalTimer", &mSendActIntervalTimer, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mForcePeriodic", reinterpret_cast<s32*>(&mForcePeriodic), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBossCondSendInterval", &mBossCondSendInterval, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "座標", reinterpret_cast<MT_MFUNC>(&::uControl::getNetPos), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "レイアウト情報", static_cast<MtObject*>(&mLayout), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCorePointSendInterval", &mCorePointSendInterval, 0u, 0u);
+}
+
+MtVector3 uControl::getNetPos() {
+    return cContextInterface::getNetPos(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter);
+}
+
+void uControl::updatePtr() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
+}
+
+void uControl::move() {
+    nDDOUtility::updateUnitPtr(&mpModel);
+    if (mpModel != nullptr) {
+        if (mContextInterface.getMasterChangeFlag()) {
+            if (!mpModel->isMaster()) {
+                if (sGame::getInstance()->isMySelfPartyMemberIndex(mContextInterface.getMasterIndex())) {
+                    mpModel->setMaster(true);
+                    releaseSaveNetMessage();
+                    mSendActIntervalTimer = 0.0f;
+                    mBossCondSendInterval = 0.0f;
+                }
+            } else {
+                if (!sGame::getInstance()->isMySelfPartyMemberIndex(mContextInterface.getMasterIndex())) {
+                    mpModel->setMaster(false);
+                }
+            }
+        }
+        if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isFsmEventPlay()) {
+            mpModel->setMove(mUnitMove);
+            if (mUnitDraw) {
+                mpModel->onDDOModelFlag(1);
+            } else {
+                mpModel->offDDOModelFlag(1);
+            }
+        }
+    }
+    updateArcLoad();
+    if (mDisableDispTimer > 0.0f) {
+        mDisableDispTimer -= sMain::getInstance()->mDeltaTime;
+    }
+    if (mForceDispTimer > 0.0f) {
+        mForceDispTimer -= sMain::getInstance()->mDeltaTime;
+    }
+}
+
+void uControl::updateArcLoad() {
+    mIsArcLoadEnd = false;
+    if (!mIsArcLoadRequest) {
+        return;
+    }
+    if (!mArcLoadMgr.moveArcTag()) {
+        return;
+    }
+    mIsArcLoadEnd = true;
+}
+
+void uControl::sync() {
+}
+
+void uControl::moveAfter() {
+    if (!mIsCommunicate) {
+        return;
+    }
+    sendNetMessage();
 }
 
 __attribute__((weak)) void uControl::sendNetMessage() {
@@ -413,12 +396,8 @@ __attribute__((weak)) void uControl::sendNetMessage() {
     /* stub */
 }
 
-s32 uControl::getNpcId() {
-    return mNpcId;
-}
-
-MtVector3 uControl::getNetPos() {
-    return cContextInterface::getNetPos(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter);
+void uControl::updateBossCondSendInterval() {
+    mBossCondSendInterval = 90.0f;
 }
 
 void uControl::setNetPos(MtVector3& Pos) {
@@ -431,6 +410,32 @@ f32 uControl::getNetDir() {
 
 void uControl::setNetDir(f32 Dir) {
     cContextInterface::setNetDir(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter, Dir);
+}
+
+bool uControl::startArcLoad(u32 AddTag) {
+    mArcLoadMgr.setupArcLoad();
+    mArcLoadMgr.setArcTagEx(AddTag);
+    mArcLoadMgr.startArcLoad();
+    mIsArcLoadRequest = true;
+    return true;
+}
+
+void uControl::setupArcLoad() {
+    mArcLoadMgr.setupArcLoad();
+}
+
+bool uControl::startArcLoad() {
+    mArcLoadMgr.startArcLoad();
+    mIsArcLoadRequest = true;
+    return true;
+}
+
+void uControl::addArcTag(u32 AddTag) {
+    mArcLoadMgr.setArcTagEx(AddTag);
+}
+
+bool uControl::isArcLoadFinish() {
+    return mIsArcLoadEnd;
 }
 
 MtVector3 uControl::getSetPos() const {
@@ -478,54 +483,23 @@ void uControl::setFadeOut() {
     mIsFadeOut = true;
 }
 
-void uControl::updateArcLoad() {
-    mIsArcLoadEnd = false;
-    if (!mIsArcLoadRequest) {
+void uControl::resetContextInterface() {
+    mContextInterface.mpContextCharacter = nullptr;
+    mContextInterface.mpContextInstance = nullptr;
+}
+
+void uControl::releaseContextInst() {
+    mpContextInst = nullptr;
+    mContextInterface.mpContextInstance = nullptr;
+    if (mpModel == nullptr) {
         return;
     }
-    if (!mArcLoadMgr.moveArcTag()) {
-        return;
+    if (mpModel->isEnable()) {
+        mpModel->mContextInterface.mpContextInstance = nullptr;
     }
-    mIsArcLoadEnd = true;
 }
 
-bool uControl::startArcLoad(u32 AddTag) {
-    mArcLoadMgr.setupArcLoad();
-    mArcLoadMgr.setArcTagEx(AddTag);
-    mArcLoadMgr.startArcLoad();
-    mIsArcLoadRequest = true;
-    return true;
-}
-
-void uControl::setupArcLoad() {
-    mArcLoadMgr.setupArcLoad();
-}
-
-bool uControl::startArcLoad() {
-    mArcLoadMgr.startArcLoad();
-    mIsArcLoadRequest = true;
-    return true;
-}
-
-void uControl::addArcTag(u32 AddTag) {
-    mArcLoadMgr.setArcTagEx(AddTag);
-}
-
-bool uControl::isArcLoadFinish() {
-    return mIsArcLoadEnd;
-}
-
-void uControl::releaseArchive() {
-    mArcLoadMgr.releaseArc();
-    mIsArcLoadEnd = false;
-    mIsArcLoadRequest = false;
-}
-
-inline uControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uControl::MyDTI uControl::DTI("uControl", &::cUnit::DTI, 648ul, 0u, 0u);
-
-MtObject* uControl::MyDTI::newInstance() const {
-    return new (16u) uControl;
+const MtDTI& uControl::getDTI() const {
+    return uControl::DTI;
 }
 

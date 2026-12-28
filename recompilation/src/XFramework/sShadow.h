@@ -709,6 +709,11 @@ inline f32 sShadow::getAttenuationDelta() const {
     return mAttenuationDelta;
 }
 
+inline f32 sShadow::getCommonPointShadowDistanceBias() {
+    // unproven
+    return mCommonPointShadowDistanceBias;
+}
+
 inline sShadow* sShadow::getInstance() {
     // unproven
     return mpInstance;
@@ -719,9 +724,20 @@ inline u32 sShadow::getQueryFrameLatencyTolerance() const {
     return mQueryFrameLatencyTolerance;
 }
 
+inline bool sShadow::isCommonPointShadowDistanceBias() {
+    // unproven
+    return mCommonPointShadowDistanceBiasEnable;
+}
+
 inline bool sShadow::isQueryEnable() const {
     // unproven
     return mQueryEnable;
+}
+
+inline void sShadow::Bundle::Initialize() {
+    mPriority = 0.0f;
+    mpNode = nullptr;
+    mResourceIndex = sShadow::RESOURCE_INDEX_NULL;
 }
 
 inline sShadow::Node* sShadow::Bundle::getNode() const {

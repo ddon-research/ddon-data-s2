@@ -127,6 +127,10 @@ inline nCaplink::ContentAchievementGetReqCtx::ContentAchievementGetReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MT_CTSTR nCaplink::ContentAchievementGetAns::getAchievement() const {
+    return mAchievement;
+}
+
 __attribute__((used)) inline void nCaplink::ContentAchievementGetAns::init() {
     nCaplink::ContextListener::init();
     MtMemory::set(mAchievement, 0, sizeof(mAchievement));

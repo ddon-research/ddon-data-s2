@@ -41,12 +41,27 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIClanShop::getDTI() const {
-    return uGUIClanShop::DTI;
+MtObject* uGUIClanShop::MyDTI::newInstance() const {
+    return new (16u) uGUIClanShop;
 }
 
 void* uGUIClanShop::operator new(size_t sz, u32 align) {
     return uGUIClanShop::getAllocator()->memAlloc(sz, align, uGUIClanShop::DTI.getID());
+}
+
+MtObject* uGUIClanShop::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIClanShop::cListInfo;
+}
+
+MtObject* uGUIClanShop::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUIClanShop::cListItem;
+}
+
+uGUIClanShop::uGUIClanShop() : uGUIBase(0u, false), mpGUIRes(nullptr), mMode(MODE_FUNCTION), mFlowId(FLOW_NONE), mNextFlowId(FLOW_NONE), mRequestFlag(0u), mIsChangeConcierge(false), mpDecideCtrl(nullptr), mpCancelCtrl(nullptr), mpGUISystemMsg(nullptr) {
+    setEndType(ENDTYPE_EXIT);
+    orBaseF(BASEF_WINDOW);
+    setArcTag(rArchiveListArray::convTagId("uGUIClanShop"), 0, false);
+    setOpenSE(31);
 }
 
 uGUIClanShop::~uGUIClanShop() {
@@ -68,11 +83,6 @@ bool uGUIClanShop::loadResource() {
     loadGMD("RES_ID_CLAN_KYOTEN_GMD", 0u);
     loadGMD("RES_ID_CLAN_SHOP_LINEUPS_GMD", 1u);
     return true;
-}
-
-__attribute__((weak)) void uGUIClanShop::setup() {
-    DDON_STUB("uGUIClanShop::setup")
-    /* stub */
 }
 
 void uGUIClanShop::kill() {
@@ -98,29 +108,109 @@ void uGUIClanShop::updatePtr() {
     mpGUISystemMsg = nullptr;
 }
 
-__attribute__((weak)) void uGUIClanShop::setFlowId(u32 flow_id, bool is_init) {
-    DDON_STUB("uGUIClanShop::setFlowId")
+__attribute__((weak)) void uGUIClanShop::setup() {
+    DDON_STUB("uGUIClanShop::setup")
     /* stub */
 }
 
-void uGUIClanShop::moveInput() {
-    if (mFlowId != 2) {
-        return;
+u32 uGUIClanShop::evCtrlClose(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 5;
     }
-    mMain.mClose.execute();
-    if (mpCancelCtrl != nullptr) {
-        mpCancelCtrl->execute();
-    }
-    mList.mListCtrl.executeCtrl();
-    if (mpDecideCtrl == nullptr) {
-        return;
-    }
-    mpDecideCtrl->execute();
+    setInputEvent(68u);
+    return 0;
 }
 
-__attribute__((weak)) void uGUIClanShop::moveEvent() {
-    DDON_STUB("uGUIClanShop::moveEvent")
-    /* stub */
+void uGUIClanShop::setupListItem(uGUIBase::cScrollListItemBase* pItem, uGUIBase::cScrollListInfoBase* pInfo, u32 index) {
+    if (pItem == nullptr || pInfo == nullptr) {
+        return;
+    }
+    cListItem* pListItem = static_cast<cListItem*>(pItem);
+    cListInfo* pListInfo = static_cast<cListInfo*>(pInfo);
+    cGUIUtility::setExecuteTree(pItem->mpInstBase, true);
+    cGUIUtility::setPosY(pItem->mpInstBase, pInfo->mTopPos);
+    cGUIUtility::setCurrentFrame(pListItem->mpInstAnimIcon, getIconFrame(pListInfo), true);
+    cGUIUtility::setVisible(pListItem->mpInstAnimIcon, true);
+    setObjectMessage(pListItem->mpObjMsgName, pListInfo->mpName, 0, false);
+    f32 frame = 0.0f;
+    switch (mMode) {
+    case MODE_FUNCTION:
+        frame = 0.0f;
+        break;
+    case MODE_BUFF:
+        frame = 1.0f;
+        break;
+    case MODE_CHANGE_MANAGER:
+        frame = 2.0f;
+        break;
+    }
+    cGUIUtility::setCurrentFrame(pItem->mpInstFocus, frame, true);
+    if (pListInfo->mIsBought) {
+        u32 msg_index = 4;
+        switch (mMode) {
+        case MODE_FUNCTION:
+            msg_index = 4;
+            break;
+        case MODE_BUFF:
+            msg_index = 13;
+            break;
+        case MODE_CHANGE_MANAGER:
+            msg_index = 31;
+            break;
+        }
+        setObjectMessage(pListItem->mpObjMsgCaution, getGMDMsg(msg_index, 0), 0, false);
+    }
+    mTempStr.format("%d", pListInfo->mPrice);
+    setObjectMessage(pListItem->mpObjMsgCpVal, mTempStr.ptr(), 0, false);
+    setObjectMessage(pListItem->mpObjMsgCpUnit, "<UNIT CP>", 0, false);
+}
+
+void uGUIClanShop::hideListItem(uGUIBase::cScrollListItemBase* pItem) {
+    if (pItem == nullptr) {
+        return;
+    }
+    cListItem* pListItem = static_cast<cListItem*>(pItem);
+    setObjectMessage(static_cast<cGUIObject*>(pListItem->mpObjMsgName), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(pListItem->mpObjMsgCaution), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(pListItem->mpObjMsgCpVal), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(pListItem->mpObjMsgCpUnit), "", 0u, false);
+    cGUIUtility::setExecuteTree(static_cast<cGUIInstance*>(pItem->mpInstBase), false);
+}
+
+u32 uGUIClanShop::evCtrlDecide(cControl::Message* msg) {
+    cListInfo* pInfo = getListInfo();
+    if (pInfo != nullptr && (pInfo->mIsBought || !pInfo->mIsPermission || !pInfo->mIsEnoughCondition || !pInfo->mIsEnoughCP)) {
+        if (pInfo->mIsBought) {
+            if (mMode == MODE_FUNCTION) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(16, 0), 1, nullptr, nullptr, 0, 0, true);
+            } else if (mMode == MODE_BUFF) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(20, 0), 1, nullptr, nullptr, 0, 0, true);
+            } else if (mMode == MODE_CHANGE_MANAGER) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(27, 0), 1, nullptr, nullptr, 0, 0, true);
+            }
+        } else if (!pInfo->mIsPermission) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(mMode == MODE_CHANGE_MANAGER ? 26 : 17, 0), 1, nullptr, nullptr, 0, 0, true);
+        } else if (!pInfo->mIsEnoughCondition) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(18, 0), 1, nullptr, nullptr, 0, 0, true);
+        } else if (!pInfo->mIsEnoughCP) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(19, 0), 1, nullptr, nullptr, 0, 0, true);
+        }
+        if (msg != nullptr) {
+            msg->changeSE = 20;
+        }
+        setInputEvent(INPUTEVENT_NOT_SELECT);
+        return false;
+    }
+    if (msg != nullptr) {
+        msg->changeSE = 4;
+    }
+    setInputEvent(INPUTEVENT_DECIDE);
+    return true;
+}
+
+u32 uGUIClanShop::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
 }
 
 void uGUIClanShop::updateMove() {
@@ -169,127 +259,190 @@ void uGUIClanShop::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIClanShop::setupList() {
-    DDON_STUB("uGUIClanShop::setupList")
-    /* stub */
-}
-
-__attribute__((weak)) bool uGUIClanShop::isEnoughCondition(const uGUIClanShop::cListInfo* pInfo) {
-    DDON_STUB("uGUIClanShop::isEnoughCondition")
-    return {};
-}
-
 __attribute__((weak)) void uGUIClanShop::updateDetail() {
     DDON_STUB("uGUIClanShop::updateDetail")
     /* stub */
 }
 
-__attribute__((weak)) void uGUIClanShop::setupListItem(uGUIBase::cScrollListItemBase* pItem, uGUIBase::cScrollListInfoBase* pInfo, u32 index) {
-    DDON_STUB("uGUIClanShop::setupListItem")
-    /* stub */
-}
-
-void uGUIClanShop::hideListItem(uGUIBase::cScrollListItemBase* pItem) {
-    if (pItem == nullptr) {
+void uGUIClanShop::updateConfirm() {
+    if (mpGUISystemMsg && mpGUISystemMsg->getResult() != RESULT_EXIT) {
         return;
     }
-    cListItem* pListItem = static_cast<cListItem*>(pItem);
-    setObjectMessage(static_cast<cGUIObject*>(pListItem->mpObjMsgName), "", 0u, false);
-    setObjectMessage(static_cast<cGUIObject*>(pListItem->mpObjMsgCaution), "", 0u, false);
-    setObjectMessage(static_cast<cGUIObject*>(pListItem->mpObjMsgCpVal), "", 0u, false);
-    setObjectMessage(static_cast<cGUIObject*>(pListItem->mpObjMsgCpUnit), "", 0u, false);
-    cGUIUtility::setExecuteTree(static_cast<cGUIInstance*>(pItem->mpInstBase), false);
+    const s32 select = mpGUISystemMsg ? mpGUISystemMsg->getChoicePos(-1) : -1;
+    if (mpGUISystemMsg) {
+        mpGUISystemMsg->exitGUI();
+    }
+    mpGUISystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    if (select == 0) {
+        if (mMode == 0) {
+            setRequest(2);
+        } else if (mMode == 1) {
+            setRequest(3);
+        } else if (mMode == 2) {
+            setRequest(5);
+        }
+        requestServer(4);
+    } else {
+        setFlowId(2, false);
+    }
+}
+
+void uGUIClanShop::setFlowId(u32 flow_id, bool is_init) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+    }
+    mList.mListCtrl.setEnableKey(false);
+    mList.mListCtrl.setAutoDispPointer(false);
+    switch (mFlowId) {
+    case FLOW_LIST:
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        mList.mListCtrl.setEnableKey(true);
+        mList.mListCtrl.setAutoDispPointer(true);
+        if (is_init) {
+            setupList();
+        }
+        adjustListCursor(is_init);
+        break;
+    case FLOW_CONFIRM:
+        setupConfirm();
+        break;
+    case FLOW_NOTICE:
+        setupNotice();
+        break;
+    case FLOW_END:
+        setDraw(false);
+        setNextFunc(&uGUIClanShop::updateExit);
+        break;
+    }
+}
+
+__attribute__((weak)) void uGUIClanShop::setupList() {
+    DDON_STUB("uGUIClanShop::setupList")
+    /* stub */
 }
 
 void uGUIClanShop::setupConfirm() {
-    // Approximate from the ELF
-    s32 v0_0;
-    if (mList.mListCtrl.getCtrl() == nullptr) {
-        v0_0 = 0;
-    } else {
-        v0_0 = mList.mListCtrl.getCtrl()->getCurrentPos();
+    cListInfo* pInfo = getListInfo();
+    mpGUISystemMsg = new (16u) uGUISystemMsg(0, 0, false);
+    mpGUISystemMsg->setMode(uGUISystemMsg::MODE_YON);
+    mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1), 0, nHuman::JOB_ID_NONE, -1, true);
+    mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2), 0, nHuman::JOB_ID_NONE, -1, true);
+    mpGUISystemMsg->setDefaultChoicePos(uGUISystemMsg::INSTYON_NO, -1);
+    mpGUISystemMsg->setCancelChoicePos(uGUISystemMsg::INSTYON_NO, -1);
+    mpGUISystemMsg->setMsgAnalyzerAutoClear(false);
+    mpGUISystemMsg->setMsgAnalyzerWork(0, pInfo->mpName);
+    mpGUISystemMsg->setMsgAnalyzerWork(1, static_cast<s32>(pInfo->mPrice));
+    switch (pInfo != nullptr ? getIconFrame(pInfo) : 0) {
+    case 0:
+    case 20:
+        mpGUISystemMsg->setText(getGMDMsg(10, 0), -1);
+        break;
+    case 40:
+        mpGUISystemMsg->setText(getGMDMsg(14, 0), -1);
+        break;
+    case 1:
+        mpGUISystemMsg->setText(getGMDMsg(32, 0), -1);
+        break;
     }
-    MtObject* v1_2;
-    if (static_cast<unsigned int>(v0_0) >= mList.mListCtrl.mInfoArray.mLength) {
-        v1_2 = nullptr;
-    } else {
-        v1_2 = mList.mListCtrl.mInfoArray.getBuffer()[v0_0];
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUISystemMsg, getUnitGroup());
+    mpGUISystemMsg->setBasePointerPriority(getNextBasePointerPriority(), 0);
+}
+
+void uGUIClanShop::setupNotice() {
+    cListInfo* pInfo = getListInfo();
+    mpGUISystemMsg = new (16u) uGUISystemMsg(0, 0, false);
+    mpGUISystemMsg->setMsgAnalyzerAutoClear(false);
+    mpGUISystemMsg->setMsgAnalyzerWork(0, pInfo->mpName);
+    switch (pInfo ? getIconFrame(pInfo) : 0) {
+    case 0:
+        mpGUISystemMsg->setText(getGMDMsg(8, 0), -1);
+        break;
+    case 20:
+        mpGUISystemMsg->setText(getGMDMsg(9, 0), -1);
+        break;
+    case 40:
+        mpGUISystemMsg->setText(getGMDMsg(15, 0), -1);
+        break;
+    case 1:
+        mpGUISystemMsg->setText(getGMDMsg(33, 0), -1);
+        break;
     }
-    uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
-    mpGUISystemMsg = t0;
-    t0->mMode = 2;
-    t0->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
-    uGUISystemMsg* t1 = mpGUISystemMsg;
-    t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
-    mpGUISystemMsg->setDefaultChoicePos(1, -1);
-    mpGUISystemMsg->setCancelChoicePos(1, -1);
-    mpGUISystemMsg->mMsgAnalyzeAutoClear = false;
-    mpGUISystemMsg->setMsgAnalyzerWork(0u, reinterpret_cast<MT_CTSTR>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v1_2) + 48)));
-    mpGUISystemMsg->setMsgAnalyzerWork(1u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_2) + 64)));
-    if (v1_2 != nullptr) {
-        cListInfo* pInfo = static_cast<cListInfo*>(v1_2);
-        if ((pInfo->mIconId - 1u) <= 3u) {
-            unsigned int v2_0 = [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 0; case 1u: return 20; case 2u: return 40; case 3u: return 1; default: return 0; } }(pInfo->mIconId - 1u);
-            if (static_cast<int>(v2_0) > 39) {
-                if (v2_0 == 40) {
-                    uGUISystemMsg* t3 = mpGUISystemMsg;
-                    t3->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 14u), -1);
-                }
-                sUnit* t5 = sUnit::getInstance();
-                t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
-                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-                return;
-            } else {
-                if (v2_0 != 0) {
-                    if (v2_0 == 1) {
-                        uGUISystemMsg* t2 = mpGUISystemMsg;
-                        t2->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 32u), -1);
-                        sUnit* t5 = sUnit::getInstance();
-                        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
-                        mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-                        return;
-                    } else {
-                        if (v2_0 != 20) {
-                            sUnit* t5 = sUnit::getInstance();
-                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
-                            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-                            return;
-                        }
-                    }
-                }
-                uGUISystemMsg* t4 = mpGUISystemMsg;
-                t4->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 10u), -1);
-                sUnit* t5 = sUnit::getInstance();
-                t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
-                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-                return;
-            }
-        } else {
-            uGUISystemMsg* t4 = mpGUISystemMsg;
-            t4->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 10u), -1);
-            sUnit* t5 = sUnit::getInstance();
-            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
-            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-            return;
-        }
-    } else {
-        uGUISystemMsg* t4 = mpGUISystemMsg;
-        t4->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 10u), -1);
-        sUnit* t5 = sUnit::getInstance();
-        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
-        mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUISystemMsg, getUnitGroup());
+    mpGUISystemMsg->setBasePointerPriority(getNextBasePointerPriority(), 0);
+}
+
+void uGUIClanShop::moveInput() {
+    if (mFlowId != 2) {
         return;
     }
+    mMain.mClose.execute();
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->execute();
+    }
+    mList.mListCtrl.executeCtrl();
+    if (mpDecideCtrl == nullptr) {
+        return;
+    }
+    mpDecideCtrl->execute();
 }
 
-__attribute__((weak)) void uGUIClanShop::updateConfirm() {
-    DDON_STUB("uGUIClanShop::updateConfirm")
-    /* stub */
+void uGUIClanShop::moveEvent() {
+    if (mList.mListCtrl.moveEvent()) {
+        adjustListCursor(false);
+        return;
+    }
+    switch (getInputEvent()) {
+    case INPUTEVENT_DECIDE:
+        eventDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        eventCancel();
+        break;
+    case INPUTEVENT_CLOSE:
+        eventClose();
+        break;
+    case INPUTEVENT_ADJUST_CURSOR:
+        eventAdjustCursor();
+        break;
+    }
 }
 
-__attribute__((weak)) void uGUIClanShop::setupNotice() {
-    DDON_STUB("uGUIClanShop::setupNotice")
-    /* stub */
+bool uGUIClanShop::evCtrlScrl(cControl::Message* msg) {
+    if (msg == nullptr || msg->reason != nGUIExt::MOUSE_DECIDE) {
+        return true;
+    }
+    adjustListCursor(false);
+    evCtrlDecide(msg);
+    return false;
+}
+
+bool uGUIClanShop::isEnoughCondition(const uGUIClanShop::cListInfo* pInfo) {
+    if (!pInfo) {
+        return true;
+    }
+    if (getClanLevel() < pInfo->mNeedLevel) {
+        return false;
+    }
+    const CommonU32Vec* pRequireLineupId = pInfo->mpRequireLineupId;
+    if (pRequireLineupId) {
+        for (u32 i = 0; i < pRequireLineupId->length(); i++) {
+            const CDataCommonU32* pLineupId = pRequireLineupId->at(i);
+            if (pLineupId && !isHaveLineup(pLineupId->m_unvalue)) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 void uGUIClanShop::requestNext() {
@@ -449,47 +602,16 @@ void uGUIClanShop::callbackChangeConcierge() {
     requestNext();
 }
 
-__attribute__((weak)) u32 uGUIClanShop::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIClanShop::evCtrlDecide")
-    return {};
-}
-
-u32 uGUIClanShop::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIClanShop::evCtrlClose(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 5;
-    }
-    setInputEvent(68u);
-    return 0;
-}
-
-__attribute__((weak)) bool uGUIClanShop::evCtrlScrl(cControl::Message* msg) {
-    DDON_STUB("uGUIClanShop::evCtrlScrl")
-    return {};
-}
-
-MtObject* uGUIClanShop::MyDTI::newInstance() const {
-    return new (16u) uGUIClanShop;
+const MtDTI& uGUIClanShop::getDTI() const {
+    return uGUIClanShop::DTI;
 }
 
 const MtDTI& uGUIClanShop::cListItem::getDTI() const {
     return uGUIClanShop::cListItem::DTI;
 }
 
-MtObject* uGUIClanShop::cListItem::MyDTI::newInstance() const {
-    return new (16u) uGUIClanShop::cListItem;
-}
-
 const MtDTI& uGUIClanShop::cListInfo::getDTI() const {
     return uGUIClanShop::cListInfo::DTI;
-}
-
-MtObject* uGUIClanShop::cListInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIClanShop::cListInfo;
 }
 
 inline uGUIClanShop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -503,4 +625,12 @@ uGUIClanShop::cListInfo::MyDTI uGUIClanShop::cListInfo::DTI("uGUIClanShop::cList
 inline uGUIClanShop::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIClanShop::cListItem::MyDTI uGUIClanShop::cListItem::DTI("uGUIClanShop::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
+
+inline void uGUIClanShop::eventCancel() {
+    setFlowId(FLOW_END, true);
+}
+
+inline void uGUIClanShop::eventClose() {
+    setFlowId(FLOW_END, true);
+}
 

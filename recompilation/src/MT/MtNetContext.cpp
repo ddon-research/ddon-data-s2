@@ -113,15 +113,6 @@ void MtNetContext::addListener(MtNetContext::Listener* listener) {
     }
 }
 
-void MtNetContext::reqStart(u32* req_seq, s32 sign_in_level) {
-    mRequestController.add(req_seq, 257, 1u, 1, static_cast<unsigned int>(sign_in_level));
-}
-
-void MtNetContext::reqFinalize(u32* req_seq) {
-    (MtNetServiceError::mpInstance)->MtNetServiceError::removeTarget(static_cast<const void*>(this));
-    mRequestController.add(req_seq, 258, 3u, 0);
-}
-
 void MtNetContext::beginDestruct() {
     mIsDestructor = true;
     if (mRequestController.isExist()) {
@@ -171,6 +162,15 @@ void MtNetContext::beginMove() {
 }
 
 void MtNetContext::endMove() {
+}
+
+void MtNetContext::reqStart(u32* req_seq, s32 sign_in_level) {
+    mRequestController.add(req_seq, 257, 1u, 1, static_cast<unsigned int>(sign_in_level));
+}
+
+void MtNetContext::reqFinalize(u32* req_seq) {
+    (MtNetServiceError::mpInstance)->MtNetServiceError::removeTarget(static_cast<const void*>(this));
+    mRequestController.add(req_seq, 258, 3u, 0);
 }
 
 void MtNetContext::cbNtcSignInChange(s32 sign_in_level, MtNetError* net_err) {
@@ -342,44 +342,12 @@ void MtNetContext::cbAnsStartFail(MtNetRequest* req, MtNetError* net_err) {
 }
 
 void MtNetContext::cbAnsFinalize(MtNetRequest* req) {
-    // Approximate from the ELF
-    if (!req->isNeedAnswer()) {
-        return;
-    }
-    if (mIsThreadSafe) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            mpListener->onAnsFinalize(req->getSequence());
         }
-        s32 t0 = mLockCount;
-        mLockCount = t0 + 1;
-        Listener* t1 = mpListener;
-        if (t1 != nullptr) {
-            t1->onAnsFinalize(req->getSequence());
-            if (mIsThreadSafe) {
-                mLockCount = mLockCount - 1;
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        } else {
-            if (mIsThreadSafe) {
-                mLockCount = t0;
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        }
-    } else {
-        Listener* t1 = mpListener;
-        if (t1 != nullptr) {
-            t1->onAnsFinalize(req->getSequence());
-        }
-        if (mIsThreadSafe) {
-            mLockCount = mLockCount - 1;
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
-            }
-        }
+        unlock();
     }
 }
 

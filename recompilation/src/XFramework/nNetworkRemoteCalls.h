@@ -642,7 +642,7 @@ inline nNetwork::RpcNetSystem_TryConnect::~RpcNetSystem_TryConnect() {
 
 inline nNetwork::RpcNetSystem_Entry::RpcNetSystem_Entry(bool entry) {
     this->mEntry = entry;
-    this->setAttribute();
+    this->setAttribute(cRemoteCall::ATTR_NONE);
 }
 
 inline void* nNetwork::RpcNetSystem_AnsDetour::operator new(size_t sz, u32 align) {

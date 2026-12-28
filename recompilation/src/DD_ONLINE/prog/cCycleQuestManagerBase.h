@@ -136,6 +136,7 @@ public:
 public:
     class cExtraPoint : public MtObject
     {
+        friend class cCycleQuestManagerBase;
     public:
         cExtraPoint(u32 exPtNo);
         virtual ~cExtraPoint();
@@ -350,8 +351,30 @@ inline void* cCycleQuestManagerBase::cDieEmInfo::operator new(size_t sz, void* p
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "Protocol/PacketData/Quest.h"
+#include "cNetGameServer.h"
 #include "sFlag.h"
+#include "sNetworkExt.h"
 #include "sQuestManagerExt.h"
+
+inline u32 cCycleQuestManagerBase::getExtraPoint() const {
+    if (!mHasPointList) {
+        return 0;
+    }
+    u32 resultPoint = 0;
+    const u32 listNum = getExtraPointListNum();
+    for (u32 i = 0; i < listNum; i++) {
+        cExtraPoint* pExPt = mExtraPointList[i];
+        const u32 ptNodeNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCycleContentsPointListRef().m_QuestPointList.length();
+        for (u32 j = 0; j < ptNodeNum; j++) {
+            CDataQuestPointDetailRecord* pNode = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCycleContentsPointListRef().m_QuestPointList[j];
+            if (pNode->m_unQuestPointRecordId == pExPt->mExtraPointNo) {
+                resultPoint += pNode->m_unPoint;
+            }
+        }
+    }
+    return resultPoint;
+}
 
 inline bool cCycleQuestManagerBase::hasExtraPoint(u32 exPtNo) const {
     const u32 listNum = getExtraPointListNum();
@@ -367,12 +390,29 @@ inline bool cCycleQuestManagerBase::isFinish() const {
     return mIsClear || mIsInterrupt || mIsFailed;
 }
 
+inline void cCycleQuestManagerBase::setJumpStartPos(u32 StartPos) {
+    this->mStartPos = StartPos;
+}
+
 inline void cCycleQuestManagerBase::setRno0(u8 r0) {
     mR0 = r0;
     mR1 = 0;
 }
 
+inline void cCycleQuestManagerBase::setRno0(u8 r0, u8 r1) {
+    mR0 = r0;
+    mR1 = r1;
+}
+
+inline void cCycleQuestManagerBase::setRno1(u8 r1) {
+    mR1 = r1;
+}
+
 inline cCycleQuestManagerBase::cDieEmInfo::cDieEmInfo(u32 emId) : mEmId(emId), mDieNum(1) {
+}
+
+inline u32 cCycleQuestManagerBase::cDieEmInfo::getEmId() const {
+    return mEmId;
 }
 
 inline void* cCycleQuestManagerBase::cDieEmInfo::operator new(size_t sz, u32 align) {

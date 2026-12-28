@@ -25,8 +25,10 @@ namespace nCollision { MtObject* createCloneObject(MtObject* pSrcObj, bool FlgFa
 using u16 = unsigned short;
 namespace nCollision { u16 getAddonObjectVersion(MtObject* pObj); }
 
-const MtDTI& nCollision::cAllocaterIntermediate::getDTI() const {
-    return nCollision::cAllocaterIntermediate::DTI;
+alignas(16) unsigned char nCollision_cScrCollisionMoveMatrix_msMatIdentity_bytes[64] __asm__("_ZN10nCollision23cScrCollisionMoveMatrix13msMatIdentityE") = {0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f};
+
+MtObject* nCollision::cAllocaterIntermediate::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 nCollision::cAllocaterIntermediate::cAllocaterIntermediate() {
@@ -35,12 +37,63 @@ nCollision::cAllocaterIntermediate::cAllocaterIntermediate() {
 nCollision::cAllocaterIntermediate::~cAllocaterIntermediate() {
 }
 
-MtObject* nCollision::cAllocaterIntermediate::MyDTI::newInstance() const {
-    return nullptr;
+MtObject* nCollision::cScrCommonFilter::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cScrCommonFilter;
 }
 
-const MtDTI& nCollision::cScrCollisionMoveMatrix::getDTI() const {
-    return nCollision::cScrCollisionMoveMatrix::DTI;
+nCollision::cScrCommonFilter::cScrCommonFilter() {
+    mScrType = 0xFFFFFFFF;
+    mScrGroup = 1;
+    mScrGroupIndex = 0;
+}
+
+void nCollision::cScrCommonFilter::setScrGroup(u8 NewGroupIndex) {
+    if (NewGroupIndex <= 32) {
+        mScrGroup = static_cast<unsigned int>(1ul << static_cast<unsigned long>(NewGroupIndex & 63));
+    } else {
+        mScrGroup = 1;
+    }
+    mScrGroupIndex = NewGroupIndex;
+}
+
+nCollision::cScrCommonFilter::~cScrCommonFilter() {
+}
+
+void nCollision::cScrCommonFilter::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mScrType", &mScrType, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "ScrGroup", reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::getScrGroup), reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::setScrGroupByBit), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "ScrGroup(Index)", reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::getScrGroupIndex), reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::setScrGroup), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+static auto ddon_emit_0x01b85450 __attribute__((used)) = &nCollision::cScrCommonFilter::getScrGroup;
+
+void nCollision::cScrCommonFilter::setScrGroupByBit(u32 GroupBit) {
+    u8 i;
+    for (i = 0; i < 32; i++) {
+        if (GroupBit & (1ul << i)) {
+            break;
+        }
+    }
+    mScrGroup = 1ul << i;
+    mScrGroupIndex = (i == 32) ? 0 : i;
+}
+
+static auto ddon_emit_0x01b85460 __attribute__((used)) = &nCollision::cScrCommonFilter::getScrGroupIndex;
+
+void nCollision::cScrCommonFilter::createPropertySupport(MtPropertyList& s, MtObject* pOwner, MT_CTSTR TypeName, MT_CTSTR GroupName, MT_CTSTR GroupNameIndex) {
+    s << ::MtProperty(static_cast<MtObject*>(this), TypeName, &mScrType, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, GroupName, reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::getScrGroup), reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::setScrGroupByBit), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U8, GroupNameIndex, reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::getScrGroupIndex), reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::setScrGroup), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+nCollision::cScrCommonFilter& nCollision::cScrCommonFilter::operator=(const nCollision::cScrCommonFilter& src) {
+    mScrType = src.mScrType;
+    mScrGroup = src.mScrGroup;
+    return *this;
+}
+
+MtObject* nCollision::cScrCollisionMoveMatrix::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cScrCollisionMoveMatrix;
 }
 
 nCollision::cScrCollisionMoveMatrix::cScrCollisionMoveMatrix() {
@@ -56,50 +109,11 @@ nCollision::cScrCollisionMoveMatrix::cScrCollisionMoveMatrix() {
 }
 
 nCollision::cScrCollisionMoveMatrix::~cScrCollisionMoveMatrix() {
-    // Approximate from the ELF
-    if (maFlgAllocateMatrix[0]) {
-        MtMatrix* t0 = mpaMatrix[0];
-        ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t0));
-        mpaMatrix[0] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-        mpaMatrixInverse[0] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-        if (maFlgAllocateMatrix[1]) {
-            MtMatrix* t1 = mpaMatrix[1];
-            ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t1));
-            mpaMatrix[1] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-            mpaMatrixInverse[1] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-            if (maFlgAllocateMatrix[2]) {
-                MtMatrix* t2 = mpaMatrix[2];
-                ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t2));
-                mpaMatrix[2] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-                mpaMatrixInverse[2] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-            }
-        } else {
-            if (maFlgAllocateMatrix[2]) {
-                MtMatrix* t2 = mpaMatrix[2];
-                ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t2));
-                mpaMatrix[2] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-                mpaMatrixInverse[2] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-            }
-        }
-    } else {
-        if (maFlgAllocateMatrix[1]) {
-            MtMatrix* t1 = mpaMatrix[1];
-            ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t1));
-            mpaMatrix[1] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-            mpaMatrixInverse[1] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-            if (maFlgAllocateMatrix[2]) {
-                MtMatrix* t2 = mpaMatrix[2];
-                ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t2));
-                mpaMatrix[2] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-                mpaMatrixInverse[2] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-            }
-        } else {
-            if (maFlgAllocateMatrix[2]) {
-                MtMatrix* t2 = mpaMatrix[2];
-                ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t2));
-                mpaMatrix[2] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-                mpaMatrixInverse[2] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-            }
+    for (u32 i = 0; i < 3; i++) {
+        if (maFlgAllocateMatrix[i]) {
+            memFree(mpaMatrix[i]);
+            mpaMatrix[i] = &msMatIdentity;
+            mpaMatrixInverse[i] = &msMatIdentity;
         }
     }
 }
@@ -187,24 +201,6 @@ u32 nCollision::cScrCollisionMoveMatrix::setMatrixForGame(const MtMatrix* pIntpu
     return ReturnCode;
 }
 
-__attribute__((weak)) void nCollision::cScrCollisionMoveMatrix::setMatrixByID(const MtMatrix& InputMatrix, u32 id) {
-    DDON_STUB("nCollision::cScrCollisionMoveMatrix::setMatrixByID")
-    /* stub */
-}
-
-void nCollision::cScrCollisionMoveMatrix::freeMatrixByID(u32 id) {
-    if (maFlgAllocateMatrix[id]) {
-        MtMatrix* t0 = mpaMatrix[id];
-        ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t0));
-        maFlgAllocateMatrix[id] = false;
-        mpaMatrix[id] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-        mpaMatrixInverse[id] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-    } else {
-        mpaMatrix[id] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-        mpaMatrixInverse[id] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
-    }
-}
-
 void nCollision::cScrCollisionMoveMatrix::initMatrixAll() {
     mFlgMoveEnable = false;
     mFlgMatResetSet = true;
@@ -280,87 +276,37 @@ void nCollision::cScrCollisionMoveMatrix::initMatrixAll() {
     }
 }
 
-alignas(16) unsigned char nCollision_cScrCollisionMoveMatrix_msMatIdentity_bytes[64] __asm__("_ZN10nCollision23cScrCollisionMoveMatrix13msMatIdentityE") = {0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f};
-
-MtObject* nCollision::cScrCollisionMoveMatrix::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::cScrCollisionMoveMatrix;
-}
-
-const MtDTI& nCollision::cScrCommonFilter::getDTI() const {
-    return nCollision::cScrCommonFilter::DTI;
-}
-
-nCollision::cScrCommonFilter::cScrCommonFilter() {
-    mScrType = 0xFFFFFFFF;
-    mScrGroup = 1;
-    mScrGroupIndex = 0;
-}
-
-nCollision::cScrCommonFilter::~cScrCommonFilter() {
-}
-
-void nCollision::cScrCommonFilter::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "mScrType", &mScrType, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "ScrGroup", reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::getScrGroup), reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::setScrGroupByBit), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "ScrGroup(Index)", reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::getScrGroupIndex), reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::setScrGroup), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-void nCollision::cScrCommonFilter::createPropertySupport(MtPropertyList& s, MtObject* pOwner, MT_CTSTR TypeName, MT_CTSTR GroupName, MT_CTSTR GroupNameIndex) {
-    s << ::MtProperty(static_cast<MtObject*>(this), TypeName, &mScrType, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, GroupName, reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::getScrGroup), reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::setScrGroupByBit), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U8, GroupNameIndex, reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::getScrGroupIndex), reinterpret_cast<MT_MFUNC>(&::nCollision::cScrCommonFilter::setScrGroup), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-static auto ddon_emit_0x01b85450 __attribute__((used)) = &nCollision::cScrCommonFilter::getScrGroup;
-
-static auto ddon_emit_0x01b85460 __attribute__((used)) = &nCollision::cScrCommonFilter::getScrGroupIndex;
-
-void nCollision::cScrCommonFilter::setScrGroup(u8 NewGroupIndex) {
-    if (NewGroupIndex <= 32) {
-        mScrGroup = static_cast<unsigned int>(1ul << static_cast<unsigned long>(NewGroupIndex & 63));
+void nCollision::cScrCollisionMoveMatrix::setMatrixByID(const MtMatrix& InputMatrix, u32 id) {
+    if (!maFlgAllocateMatrix[id]) {
+        maFlgAllocateMatrix[id] = true;
+        mpaMatrix[id] = static_cast<MtMatrix*>(::MtMemoryAllocator::getAllocator(DTI)->memAlloc(sizeof(MtMatrix) * 2, 16));
+        mpaMatrixInverse[id] = mpaMatrix[id] + 1;
+        *mpaMatrix[id] = msMatIdentity;
+        *mpaMatrixInverse[id] = msMatIdentity;
+    }
+    *mpaMatrix[id] = InputMatrix;
+    if (mFlgScaleSupport) {
+        *mpaMatrixInverse[id] = InputMatrix.inverse();
     } else {
-        mScrGroup = 1;
+        *mpaMatrixInverse[id] = InputMatrix.inverseFast();
     }
-    mScrGroupIndex = NewGroupIndex;
 }
 
-void nCollision::cScrCommonFilter::setScrGroupByBit(u32 GroupBit) {
-    // Approximate from the ELF
-    unsigned int i0_0 = 0;
-    unsigned int v1_0;
-    for (;;) {
-        if (((static_cast<unsigned long>(GroupBit) >> static_cast<unsigned long>(i0_0 & 63u)) & 1ul) != 0) {
-            v1_0 = i0_0;
-            break;
-        } else {
-            if (static_cast<unsigned char>(i0_0 + 1u) <= 31) {
-                i0_0 = i0_0 + 1u;
-            } else {
-                v1_0 = i0_0 + 1u;
-                break;
-            }
-        }
-    }
-    mScrGroup = static_cast<unsigned int>(1ul << static_cast<unsigned long>(v1_0 & 63u));
-    if (static_cast<unsigned char>(v1_0) == 32) {
-        mScrGroupIndex = 0;
+void nCollision::cScrCollisionMoveMatrix::freeMatrixByID(u32 id) {
+    if (maFlgAllocateMatrix[id]) {
+        MtMatrix* t0 = mpaMatrix[id];
+        ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t0));
+        maFlgAllocateMatrix[id] = false;
+        mpaMatrix[id] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
+        mpaMatrixInverse[id] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
     } else {
-        mScrGroupIndex = static_cast<unsigned char>(v1_0);
+        mpaMatrix[id] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
+        mpaMatrixInverse[id] = &::nCollision::cScrCollisionMoveMatrix::msMatIdentity;
     }
 }
 
-nCollision::cScrCommonFilter& nCollision::cScrCommonFilter::operator=(const nCollision::cScrCommonFilter& src) {
-    mScrType = src.mScrType;
-    mScrGroup = src.mScrGroup;
-    return *this;
-}
-
-MtObject* nCollision::cScrCommonFilter::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::cScrCommonFilter;
-}
-
-const MtDTI& nCollision::uPreviewModel::getDTI() const {
-    return nCollision::uPreviewModel::DTI;
+MtObject* nCollision::uPreviewModel::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::uPreviewModel;
 }
 
 void nCollision::uPreviewModel::move() {
@@ -377,12 +323,45 @@ void nCollision::uPreviewModel::move() {
     }
 }
 
-MtObject* nCollision::uPreviewModel::MyDTI::newInstance() const {
-    return new (16u) ::nCollision::uPreviewModel;
+MtObject* nCollision::createCloneObject(MtObject* pSrcObj, bool FlgFastDtiCheck, u32 SkipPropertyAttribute) {
+    if (pSrcObj != nullptr) {
+        const MtDTI& t0 = pSrcObj->getDTI();
+        MtObject* pDestObj = t0.newInstance();
+        if (pDestObj != nullptr) {
+            nCollision::copyObject(pSrcObj, pDestObj, FlgFastDtiCheck, SkipPropertyAttribute);
+            return pDestObj;
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
 }
 
-const MtDTI& nCollisionUtil::cOwnerSystem::getDTI() const {
-    return nCollisionUtil::cOwnerSystem::DTI;
+__attribute__((weak)) MtObject* nCollision::copyObject(MtObject* pSrcObj, MtObject* pDestObj, bool FlgFastDtiCheck, u32 SkipPropertyAttribute) {
+    DDON_STUB("nCollision::copyObject")
+    return nullptr;
+}
+
+u16 nCollision::getAddonObjectVersion(MtObject* pObj) {
+    if (pObj != nullptr) {
+        MtPropertyList s;
+        pObj->createProperty(s);
+        MtProperty* pProp = s.begin();
+        if (pProp != nullptr) {
+            if (((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pProp) + 8)) == 5) && (strcmp(reinterpret_cast<const char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pProp) + 0)), "ver") == 0)) {
+                u16 t0 = pProp->getU16();
+                return t0;
+            }
+        }
+        return 0;
+    } else {
+        return 0;
+    }
+}
+
+MtObject* nCollisionUtil::cOwnerSystem::MyDTI::newInstance() const {
+    return new (16u) ::nCollisionUtil::cOwnerSystem;
 }
 
 nCollisionUtil::cOwnerSystem::cOwnerSystem() {
@@ -430,45 +409,24 @@ MtObject* nCollisionUtil::cOwnerSystem::getRegistOwner() const {
     return mpOwner;
 }
 
-MtObject* nCollisionUtil::cOwnerSystem::MyDTI::newInstance() const {
-    return new (16u) ::nCollisionUtil::cOwnerSystem;
+const MtDTI& nCollision::uPreviewModel::getDTI() const {
+    return nCollision::uPreviewModel::DTI;
 }
 
-MtObject* nCollision::createCloneObject(MtObject* pSrcObj, bool FlgFastDtiCheck, u32 SkipPropertyAttribute) {
-    if (pSrcObj != nullptr) {
-        const MtDTI& t0 = pSrcObj->getDTI();
-        MtObject* pDestObj = t0.newInstance();
-        if (pDestObj != nullptr) {
-            nCollision::copyObject(pSrcObj, pDestObj, FlgFastDtiCheck, SkipPropertyAttribute);
-            return pDestObj;
-        } else {
-            return nullptr;
-        }
-    } else {
-        return nullptr;
-    }
+const MtDTI& nCollision::cAllocaterIntermediate::getDTI() const {
+    return nCollision::cAllocaterIntermediate::DTI;
 }
 
-__attribute__((weak)) MtObject* nCollision::copyObject(MtObject* pSrcObj, MtObject* pDestObj, bool FlgFastDtiCheck, u32 SkipPropertyAttribute) {
-    DDON_STUB("nCollision::copyObject")
-    return nullptr;
+const MtDTI& nCollision::cScrCommonFilter::getDTI() const {
+    return nCollision::cScrCommonFilter::DTI;
 }
 
-u16 nCollision::getAddonObjectVersion(MtObject* pObj) {
-    if (pObj != nullptr) {
-        MtPropertyList s;
-        pObj->createProperty(s);
-        MtProperty* pProp = s.begin();
-        if (pProp != nullptr) {
-            if (((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pProp) + 8)) == 5) && (strcmp(reinterpret_cast<const char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pProp) + 0)), "ver") == 0)) {
-                u16 t0 = pProp->getU16();
-                return t0;
-            }
-        }
-        return 0;
-    } else {
-        return 0;
-    }
+const MtDTI& nCollision::cScrCollisionMoveMatrix::getDTI() const {
+    return nCollision::cScrCollisionMoveMatrix::DTI;
+}
+
+const MtDTI& nCollisionUtil::cOwnerSystem::getDTI() const {
+    return nCollisionUtil::cOwnerSystem::DTI;
 }
 
 inline nCollision::cAllocaterIntermediate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

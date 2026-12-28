@@ -35,16 +35,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cLightQuestManager::getDTI() const {
-    return cLightQuestManager::DTI;
+inline cLightQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cLightQuestManager::MyDTI cLightQuestManager::DTI("cLightQuestManager", &::cQuestManagerBase::DTI, 104ul, 0u, 0u);
+
+inline cLightQuestManager::cLightQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cLightQuestManager::cLightQuestInfo::MyDTI cLightQuestManager::cLightQuestInfo::DTI("cLightQuestManager::cLightQuestInfo", &::MtObject::DTI, 72ul, 0u, 0u);
+
+MtObject* cLightQuestManager::MyDTI::newInstance() const {
+    return new (16u) cLightQuestManager;
 }
 
 void* cLightQuestManager::operator new(size_t sz, u32 align) {
     return cLightQuestManager::getAllocator()->memAlloc(sz, align, cLightQuestManager::DTI.getID());
-}
-
-u32 cLightQuestManager::getQuestManagerType() const {
-    return 2;
 }
 
 cLightQuestManager::cLightQuestInfo* cLightQuestManager::getLightQuestInfo(nQuest::SCHEDULE_ID scheduleId) const {
@@ -71,9 +75,37 @@ cLightQuestManager::cLightQuestInfo* cLightQuestManager::getLightQuestInfo(nQues
     return nullptr;
 }
 
-__attribute__((weak)) u32 cLightQuestManager::getLightQuestTargetNumNow(nQuest::SCHEDULE_ID scheduleId) const {
-    DDON_STUB("cLightQuestManager::getLightQuestTargetNumNow")
-    return {};
+u32 cLightQuestManager::getLightQuestTargetNumNow(nQuest::SCHEDULE_ID scheduleId) const {
+    cLightQuestInfo* pInfo = getLightQuestInfo(scheduleId);
+    if (pInfo == nullptr) {
+        return 0;
+    }
+    
+    if (pInfo->mEnemyGroupId != 0) {
+        cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(scheduleId);
+        if (pTask != nullptr) {
+            return pTask->getEnemyDieNumForLight();
+        }
+        return 0;
+    }
+    
+    u32 destNum = 0;
+    CommonU32Vec storageList;
+    storageList.setAutoDelete(true);
+    sItemManager::getInstance()->getFillterStorageList(sItemManager::STORAGE_FILLTER_TYPE_DELIVER, storageList);
+    for (u32 i = 0; i < storageList.length(); i++) {
+        nCharacterData::ITEM_BAG_TYPE storageType = static_cast<nCharacterData::ITEM_BAG_TYPE>(storageList.at(i)->m_unvalue);
+        if (sItemManager::getInstance()->isInGameLimitBagType(storageType, sItemManager::LIMIT_TYPE_OUT)) {
+            sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(storageType);
+            if (pBag != nullptr) {
+                destNum += pBag->getItemTotalNum(pInfo->mItemId);
+            }
+        }
+    }
+    if (destNum > pInfo->mNum) {
+        destNum = pInfo->mNum;
+    }
+    return destNum;
 }
 
 bool cLightQuestManager::isFinishedQuesetOrder() const {
@@ -113,6 +145,32 @@ void cLightQuestManager::getQuestList() {
     }
 }
 
+void cLightQuestManager::callbackGetLightQuestList(u32 errorCode) {
+    const bool isSucceeded = (errorCode == nError::ERROR_CODE_SUCCESS);
+    mIsReqGetQuestList = false;
+    if (!isSucceeded) {
+        return;
+    }
+    nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES* packet = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLightQuestListPacket();
+    if (packet != nullptr) {
+        mIsGpComplete = packet->GpCompleteEnable();
+        mCompleteGp = packet->m_ucGpCompletePriceGp;
+        mNotCompleteQuestNum = packet->m_ucNotCompleteQuestNum;
+    }
+    const u32 questNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLightQuestListRef().length();
+    for (u32 i = 0; i < questNum; i++) {
+        CLightQuestList* pNode = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLightQuestListRef().at(i);
+        nQuest::QUEST_ID questId(pNode->m_Param.m_unQuestId);
+        sQuestManagerExt::getInstance()->loadQuestResource(questId);
+        addLightQuestInfo(nQuest::SCHEDULE_ID(pNode->m_Param.m_unQuestScheduleId), questId, pNode);
+        cQuestTask* pTask = nullptr;
+        cQuestManagerBase::registTask(pNode->m_Param, MtTypedArray<CDataQuestProcessState>(), &pTask);
+        if (pTask != nullptr) {
+            pTask->setLightQuestDetail(pNode->m_Detail);
+        }
+    }
+}
+
 void cLightQuestManager::registTask(const LightQuestOrderListVec& list) {
     const u32 taskNum = list.length();
     for (u32 i = 0; i < taskNum; i++) {
@@ -125,6 +183,18 @@ void cLightQuestManager::registTask(const LightQuestOrderListVec& list) {
             pTask->setLightQuestDetail(pOrder->m_Detail);
         }
     }
+}
+
+void cLightQuestManager::addLightQuestInfo(nQuest::SCHEDULE_ID scheduleId, nQuest::QUEST_ID questId, CLightQuestOrderList* pNode) {
+    if (hasLightQuestInfo(scheduleId)) {
+        return;
+    }
+    cLightQuestInfo* pInfo = new (16) cLightQuestInfo(nQuest::SCHEDULE_ID(pNode->m_Param.m_unQuestScheduleId), questId);
+    if (pInfo == nullptr) {
+        return;
+    }
+    mLightQuestInfo.add(pInfo);
+    pInfo->mOrderMsg = "";
 }
 
 void cLightQuestManager::requestOrderQuest(nQuest::SCHEDULE_ID scheduleId) {
@@ -178,14 +248,41 @@ void cLightQuestManager::requestGpComplete() {
     }
 }
 
-__attribute__((weak)) void cLightQuestManager::callbackGpComplete(u32 errorCode) {
-    DDON_STUB("cLightQuestManager::callbackGpComplete")
-    /* stub */
-}
-
-__attribute__((weak)) void cLightQuestManager::callbackGetLightQuestList(u32 errorCode) {
-    DDON_STUB("cLightQuestManager::callbackGetLightQuestList")
-    /* stub */
+void cLightQuestManager::callbackGpComplete(u32 errorCode) {
+    mGpCompleteErrorCode = errorCode;
+    mIsReqGpComplete = false;
+    
+    const bool isSucceeded = (errorCode == 0);
+    if (!isSucceeded) {
+        return;
+    }
+    
+    nUserSession::CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES* packet = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLightQuestGpCompletePacket();
+    if (packet == nullptr) {
+        return;
+    }
+    
+    MtTypedArray<CDataQuestIdScheduleId>& list = packet->m_CompleteQuestList;
+    for (u32 i = 0; i < list.length(); i++) {
+        MT_CTSTR questName = sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(list[i]->m_unQuestId));
+    
+        sGUIExt::stQueueAnnounce announce;
+        announce.mName = questName;
+        announce.mScheduleId = list[i]->m_unQuestScheduleId;
+        announce.mType = 2;
+        announce.mState = 7;
+        static_cast<sGUIExt*>(sGUI::getInstance())->addQueueAnnounceMulti(&announce);
+    
+        cQuestTask* pTask = getQuestTask(nQuest::SCHEDULE_ID(list[i]->m_unQuestScheduleId));
+        if (pTask != nullptr) {
+            pTask->forceDelete();
+        }
+    }
+    
+    sQuestManagerExt::getInstance()->notifyClearLightQuest();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestAward(sNetworkExt::AWARD_CLEAR_BOARD_QUEST);
+    mNotCompleteQuestNum = 0;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clerLightQuestGpComplete();
 }
 
 void cLightQuestManager::addLightQuestInfo(nQuest::SCHEDULE_ID scheduleId, nQuest::QUEST_ID questId, CLightQuestList* pNode) {
@@ -228,14 +325,20 @@ void cLightQuestManager::addLightQuestInfo(nQuest::SCHEDULE_ID scheduleId, nQues
     }
 }
 
-__attribute__((weak)) void cLightQuestManager::addLightQuestInfo(nQuest::SCHEDULE_ID scheduleId, nQuest::QUEST_ID questId, CLightQuestOrderList* pNode) {
-    DDON_STUB("cLightQuestManager::addLightQuestInfo")
-    /* stub */
-}
-
-__attribute__((weak)) void cLightQuestManager::forceDeleteNotOrder() {
-    DDON_STUB("cLightQuestManager::forceDeleteNotOrder")
-    /* stub */
+void cLightQuestManager::forceDeleteNotOrder() {
+    const u32 questNum = getQuestNum();
+    for (u32 i = 0; i < questNum; i++) {
+        cQuestTask* pTask = getQuestTask(i);
+        if (pTask->isOrder()) {
+            continue;
+        }
+        cLightQuestInfo* pInfo = getLightQuestInfo(pTask->getQuestId());
+        if (pInfo) {
+            mLightQuestInfo.erase(pInfo);
+            delete pInfo;
+        }
+        pTask->forceDelete();
+    }
 }
 
 cLightQuestManager::cLightQuestManager() : cQuestManagerBase("Board quest") {
@@ -276,27 +379,23 @@ cLightQuestManager::~cLightQuestManager() {
     mLightQuestInfo.mLength = 0;
 }
 
-inline cLightQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cLightQuestManager::MyDTI cLightQuestManager::DTI("cLightQuestManager", &::cQuestManagerBase::DTI, 104ul, 0u, 0u);
-
-MtObject* cLightQuestManager::MyDTI::newInstance() const {
-    return new (16u) cLightQuestManager;
-}
-
-const MtDTI& cLightQuestManager::cLightQuestInfo::getDTI() const {
-    return cLightQuestManager::cLightQuestInfo::DTI;
+MtObject* cLightQuestManager::cLightQuestInfo::MyDTI::newInstance() const {
+    return new (16u) cLightQuestManager::cLightQuestInfo;
 }
 
 cLightQuestManager::cLightQuestInfo::~cLightQuestInfo() {
 }
 
-inline cLightQuestManager::cLightQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cLightQuestManager::getDTI() const {
+    return cLightQuestManager::DTI;
+}
 
-cLightQuestManager::cLightQuestInfo::MyDTI cLightQuestManager::cLightQuestInfo::DTI("cLightQuestManager::cLightQuestInfo", &::MtObject::DTI, 72ul, 0u, 0u);
+u32 cLightQuestManager::getQuestManagerType() const {
+    return 2;
+}
 
-MtObject* cLightQuestManager::cLightQuestInfo::MyDTI::newInstance() const {
-    return new (16u) cLightQuestManager::cLightQuestInfo;
+const MtDTI& cLightQuestManager::cLightQuestInfo::getDTI() const {
+    return cLightQuestManager::cLightQuestInfo::DTI;
 }
 
 template MtTypedArray<CDataQuestProcessState>::~MtTypedArray();

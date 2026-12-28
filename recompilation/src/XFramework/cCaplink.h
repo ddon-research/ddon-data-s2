@@ -26,6 +26,7 @@ namespace nCaplink { class ChatGroupMemberRejectReqCtx; }
 namespace nCaplink { class ChatGroupModifyReqCtx; }
 namespace nCaplink { class ChatGroupRemoveReqCtx; }
 namespace nCaplink { class ChatGroupResignReqCtx; }
+namespace nCaplink { class ChatLastIdReqCtx; }
 namespace nCaplink { class ChatListGetReqCtx; }
 namespace nCaplink { class ChatReadReqCtx; }
 namespace nCaplink { class ChatSendReqCtx; }
@@ -51,6 +52,7 @@ namespace nCaplink { class FriendModifyReqCtx; }
 namespace nCaplink { class FriendReleaseReqCtx; }
 namespace nCaplink { class FriendTagContentListGetReqCtx; }
 namespace nCaplink { class FriendTagContentTotalGetReqCtx; }
+namespace nCaplink { class FriendTagFreeListGetReqCtx; }
 namespace nCaplink { class FriendTagFreeReqCtx; }
 namespace nCaplink { class FriendTagFreeTotalGetReqCtx; }
 namespace nCaplink { class HttpRequestContext; }
@@ -60,12 +62,15 @@ namespace nCaplink { class NotifyAppListGetReqCtx; }
 namespace nCaplink { class NotifyAppReadReqCtx; }
 namespace nCaplink { class NotifyDeviceSettingModifyReqCtx; }
 namespace nCaplink { class NotifyDeviceSettingReqCtx; }
+namespace nCaplink { class NotifyReqCtx; }
 namespace nCaplink { class NotifyTimeGetReqCtx; }
 namespace nCaplink { class NotifyTimeModifyReqCtx; }
 namespace nCaplink { class ReauthReqCtx; }
 namespace nCaplink { class ReportReqCtx; }
 namespace nCaplink { class ResourcePresetListGetReqCtx; }
 namespace nCaplink { class ResourcePresetTotalGetReqCtx; }
+namespace nCaplink { class ResourceUserIconUploadReqCtx; }
+namespace nCaplink { class ResourceUserUploadReqCtx; }
 namespace nCaplink { class TagListGetReqCtx; }
 namespace nCaplink { class TagModifyReqCtx; }
 namespace nCaplink { class TagTotalGetReqCtx; }
@@ -76,7 +81,9 @@ namespace nCaplink { class UserIgnoreRemoveReqCtx; }
 namespace nCaplink { class UserIgnoreTotalGetReqCtx; }
 namespace nCaplink { class UserProfileContentListGetReqCtx; }
 namespace nCaplink { class UserProfileContentModifyReqCtx; }
+namespace nCaplink { class UserProfileContentTotalGetReqCtx; }
 namespace nCaplink { class UserProfileGetReqCtx; }
+namespace nCaplink { class UserProfileModifyReqCtx; }
 namespace nCaplink { class UserSearchReqCtx; }
 namespace nCaplink { class WebsocketServerListGetReqCtx; }
 class sCaplinkManager;
@@ -153,6 +160,7 @@ namespace nCaplink {
         friend class nCaplink::ChatGroupModifyReqCtx;
         friend class nCaplink::ChatGroupRemoveReqCtx;
         friend class nCaplink::ChatGroupResignReqCtx;
+        friend class nCaplink::ChatLastIdReqCtx;
         friend class nCaplink::ChatListGetReqCtx;
         friend class nCaplink::ChatReadReqCtx;
         friend class nCaplink::ChatSendReqCtx;
@@ -177,6 +185,7 @@ namespace nCaplink {
         friend class nCaplink::FriendReleaseReqCtx;
         friend class nCaplink::FriendTagContentListGetReqCtx;
         friend class nCaplink::FriendTagContentTotalGetReqCtx;
+        friend class nCaplink::FriendTagFreeListGetReqCtx;
         friend class nCaplink::FriendTagFreeReqCtx;
         friend class nCaplink::FriendTagFreeTotalGetReqCtx;
         friend class nCaplink::HttpRequestContext;
@@ -186,12 +195,15 @@ namespace nCaplink {
         friend class nCaplink::NotifyAppReadReqCtx;
         friend class nCaplink::NotifyDeviceSettingModifyReqCtx;
         friend class nCaplink::NotifyDeviceSettingReqCtx;
+        friend class nCaplink::NotifyReqCtx;
         friend class nCaplink::NotifyTimeGetReqCtx;
         friend class nCaplink::NotifyTimeModifyReqCtx;
         friend class nCaplink::ReauthReqCtx;
         friend class nCaplink::ReportReqCtx;
         friend class nCaplink::ResourcePresetListGetReqCtx;
         friend class nCaplink::ResourcePresetTotalGetReqCtx;
+        friend class nCaplink::ResourceUserIconUploadReqCtx;
+        friend class nCaplink::ResourceUserUploadReqCtx;
         friend class nCaplink::TagListGetReqCtx;
         friend class nCaplink::TagModifyReqCtx;
         friend class nCaplink::TagTotalGetReqCtx;
@@ -202,7 +214,9 @@ namespace nCaplink {
         friend class nCaplink::UserIgnoreTotalGetReqCtx;
         friend class nCaplink::UserProfileContentListGetReqCtx;
         friend class nCaplink::UserProfileContentModifyReqCtx;
+        friend class nCaplink::UserProfileContentTotalGetReqCtx;
         friend class nCaplink::UserProfileGetReqCtx;
+        friend class nCaplink::UserProfileModifyReqCtx;
         friend class nCaplink::UserSearchReqCtx;
         friend class nCaplink::WebsocketServerListGetReqCtx;
         friend class ::sCaplinkManager;
@@ -470,6 +484,11 @@ inline void nCaplink::Object::setPlatformId(s32 platform_id) {
     mCs.lock();
     sPlatformId = platform_id;
     mCs.unlock();
+}
+
+inline cWebsocketClient::wsState nCaplink::Object::wsGetState() {
+    if (mpWsClient != nullptr) { return mpWsClient->getState(); }
+    return cWebsocketClient::WS_STATE_NONE;
 }
 
 inline nCaplink::Object::cWebsocketClientListener::cWebsocketClientListener() {

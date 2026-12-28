@@ -14,8 +14,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtArray::getDTI() const {
-    return MtArray::DTI;
+MtObject* MtArray::MyDTI::newInstance() const {
+    return new (16u) MtArray;
 }
 
 void* MtArray::operator new(size_t sz, u32 align) {
@@ -26,15 +26,26 @@ void MtArray::operator delete(void* p_addr) {
     MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(p_addr);
 }
 
-void MtArray::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mAutoDelete", &mAutoDelete, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLength", &mLength, 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpArray", reinterpret_cast<MT_MFUNC>(&::MtArray::getClass), reinterpret_cast<MT_MFUNC>(&::MtArray::setClass), 160u, reinterpret_cast<MT_MFUNC>(&::MtArray::length), reinterpret_cast<MT_MFUNC>(&::MtArray::setCount));
+void MtArray::setClass(MtObject* pobj, u32 i) {
+    if (i < mLength) {
+        mpArray[i] = pobj;
+    }
 }
 
-static auto ddon_emit_0x01be71d0 __attribute__((used)) = &MtArray::setAutoDelete;
+MtObject* MtArray::getClass(u32 i) {
+    if (i < mLength) {
+        return mpArray[i];
+    } else {
+        return nullptr;
+    }
+}
 
-static auto ddon_emit_0x01be71c0 __attribute__((used)) = &MtArray::isAutoDelete;
+void MtArray::setCount(u32 c) {
+    if (mAutoDelete) {
+        deleteAll(true);
+    }
+    resize(c);
+}
 
 void MtArray::resize(u32 siz) {
     if (mBufsiz < siz) {
@@ -60,9 +71,10 @@ void MtArray::resize(u32 siz) {
     }
 }
 
-__attribute__((weak)) void MtArray::insert(MtObject* pobj, u32 index) {
-    DDON_STUB("MtArray::insert")
-    /* stub */
+void MtArray::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mAutoDelete", &mAutoDelete, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLength", &mLength, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpArray", reinterpret_cast<MT_MFUNC>(&::MtArray::getClass), reinterpret_cast<MT_MFUNC>(&::MtArray::setClass), 160u, reinterpret_cast<MT_MFUNC>(&::MtArray::length), reinterpret_cast<MT_MFUNC>(&::MtArray::setCount));
 }
 
 static auto ddon_emit_0x01b31a50 __attribute__((used)) = &MtArray::length;
@@ -116,42 +128,52 @@ s32 MtArray::find(bool(*pfunc)(const MtObject*, u32), const u32 param) {
     return -1;
 }
 
-void MtArray::setCount(u32 c) {
-    if (mAutoDelete) {
-        deleteAll(true);
-    }
-    resize(c);
+MtObject* MtHeapArray::MyDTI::newInstance() const {
+    return new (16u) MtHeapArray;
 }
 
-void MtArray::setClass(MtObject* pobj, u32 i) {
-    if (i < mLength) {
-        mpArray[i] = pobj;
-    }
+MtObject* MtMap::MyDTI::newInstance() const {
+    return new (16u) MtMap;
 }
 
-MtObject* MtArray::getClass(u32 i) {
-    if (i < mLength) {
-        return mpArray[i];
+bool MtMap::hash_add(MtObject* pobj, u32 _crc) {
+    u32 bucket = _crc & 0xff;
+    if (mpHashTable[bucket] == nullptr) {
+        Cell* add = static_cast<Cell*>(MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(sizeof(Cell), 16));
+        mRefCount++;
+        add->mCrc = _crc;
+        add->mpObj = pobj;
+        add->mpNext = nullptr;
+        mpHashTable[bucket] = add;
     } else {
-        return nullptr;
+        Cell* at = mpHashTable[bucket];
+        while (at->mpNext != nullptr) {
+            if (at->mCrc == _crc) {
+                return false;
+            }
+            at = at->mpNext;
+        }
+        Cell* add = static_cast<Cell*>(MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(sizeof(Cell), 16));
+        mRefCount++;
+        add->mCrc = _crc;
+        add->mpObj = pobj;
+        add->mpNext = nullptr;
+        at->mpNext = add;
     }
-}
-
-MtObject* MtArray::MyDTI::newInstance() const {
-    return new (16u) MtArray;
-}
-
-const MtDTI& MtHeapArray::getDTI() const {
-    return MtHeapArray::DTI;
-}
-
-__attribute__((weak)) MtObject* MtHeapArray::MyDTI::newInstance() const {
-    DDON_STUB("MtHeapArray::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& MtMap::getDTI() const {
-    return MtMap::DTI;
+    mList[mListNum] = _crc;
+    mListNum++;
+    if (mAutoSort) {
+        for (u32 i = 0; i < mListNum - 1; i++) {
+            for (u32 j = mListNum - 1; j > i; j--) {
+                if (mList[j] < mList[j - 1]) {
+                    u32 t = mList[j];
+                    mList[j] = mList[j - 1];
+                    mList[j - 1] = t;
+                }
+            }
+        }
+    }
+    return true;
 }
 
 MtObject* MtMap::pop(MtString _key) {
@@ -229,84 +251,8 @@ void MtMap::del(u32 pos) {
     }
 }
 
-bool MtMap::hash_add(MtObject* pobj, u32 _crc) {
-    u32 bucket = _crc & 0xff;
-    if (mpHashTable[bucket] == nullptr) {
-        Cell* add = static_cast<Cell*>(MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(sizeof(Cell), 16));
-        mRefCount++;
-        add->mCrc = _crc;
-        add->mpObj = pobj;
-        add->mpNext = nullptr;
-        mpHashTable[bucket] = add;
-    } else {
-        Cell* at = mpHashTable[bucket];
-        while (at->mpNext != nullptr) {
-            if (at->mCrc == _crc) {
-                return false;
-            }
-            at = at->mpNext;
-        }
-        Cell* add = static_cast<Cell*>(MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(sizeof(Cell), 16));
-        mRefCount++;
-        add->mCrc = _crc;
-        add->mpObj = pobj;
-        add->mpNext = nullptr;
-        at->mpNext = add;
-    }
-    mList[mListNum] = _crc;
-    mListNum++;
-    if (mAutoSort) {
-        for (u32 i = 0; i < mListNum - 1; i++) {
-            for (u32 j = mListNum - 1; j > i; j--) {
-                if (mList[j] < mList[j - 1]) {
-                    u32 t = mList[j];
-                    mList[j] = mList[j - 1];
-                    mList[j - 1] = t;
-                }
-            }
-        }
-    }
-    return true;
-}
-
-MtObject* MtMap::MyDTI::newInstance() const {
-    return new (16u) MtMap;
-}
-
-const MtDTI& MtTree::getDTI() const {
-    return MtTree::DTI;
-}
-
-MtTree::MtTree() {
-    mpRoot = nullptr;
-    mFlgAutoDelete = true;
-}
-
-MtTree::~MtTree() {
-    if (!mFlgAutoDelete) {
-        return;
-    }
-    if (mpRoot == nullptr) {
-        return;
-    }
-    delete mpRoot;
-    mpRoot = nullptr;
-}
-
-MtUI* MtTree::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void MtTree::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mpRoot", reinterpret_cast<MtObject* *>(&mpRoot), 0u, 0u);
-}
-
-MtObject* MtTree::MyDTI::newInstance() const {
-    return new (16u) MtTree;
-}
-
-const MtDTI& MtTree::Node::getDTI() const {
-    return MtTree::Node::DTI;
+MtObject* MtTree::Node::MyDTI::newInstance() const {
+    return new (16u) Node(nullptr);
 }
 
 MtTree::Node::~Node() {
@@ -344,9 +290,71 @@ void MtTree::Node::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpNext", reinterpret_cast<MtObject* *>(&mpNext), 0u, 0u);
 }
 
-MtObject* MtTree::Node::MyDTI::newInstance() const {
-    return new (16u) Node(nullptr);
+MtObject* MtTree::MyDTI::newInstance() const {
+    return new (16u) MtTree;
 }
+
+MtTree::MtTree() {
+    mpRoot = nullptr;
+    mFlgAutoDelete = true;
+}
+
+MtTree::~MtTree() {
+    if (!mFlgAutoDelete) {
+        return;
+    }
+    if (mpRoot == nullptr) {
+        return;
+    }
+    delete mpRoot;
+    mpRoot = nullptr;
+}
+
+MtUI* MtTree::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void MtTree::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mpRoot", reinterpret_cast<MtObject* *>(&mpRoot), 0u, 0u);
+}
+
+const MtDTI& MtArray::getDTI() const {
+    return MtArray::DTI;
+}
+
+const MtDTI& MtTree::Node::getDTI() const {
+    return MtTree::Node::DTI;
+}
+
+const MtDTI& MtTree::getDTI() const {
+    return MtTree::DTI;
+}
+
+const MtDTI& MtMap::getDTI() const {
+    return MtMap::DTI;
+}
+
+const MtDTI& MtHeapArray::getDTI() const {
+    return MtHeapArray::DTI;
+}
+
+void MtArray::insert(MtObject* pobj, u32 index) {
+    const u32 t0 = mLength;
+    if (index < t0 && mpArray[index] == nullptr) {
+        mpArray[index] = pobj;
+        return;
+    }
+    add(nullptr);
+    MtObject** t1 = mpArray;
+    for (u32 i = t0; i != index; i--) {
+        t1[i] = t1[i - 1];
+    }
+    t1[index] = pobj;
+}
+
+static auto ddon_emit_0x01be71c0 __attribute__((used)) = &MtArray::isAutoDelete;
+
+static auto ddon_emit_0x01be71d0 __attribute__((used)) = &MtArray::setAutoDelete;
 
 inline MtArray::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
@@ -368,6 +376,11 @@ inline MtTree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 
 MtTree::MyDTI MtTree::DTI("MtTree", &::MtObject::DTI, 24ul, 0u, 0u);
 
+inline void* MtHeapArray::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::MtHeapArray::DTI.::MtDTI::getID());
+}
+
 inline MtTree::Node::Node(MtObject* pRegistObject) {
     mpObject = pRegistObject;
     mpNext = nullptr;
@@ -383,4 +396,27 @@ inline void* MtTree::Node::operator new(size_t sz, u32 align) {
     // unproven
     return ::MtMemoryAllocator::getAllocator(::MtTree::Node::DTI)->memAlloc(sz, align, ::MtTree::Node::DTI.getID());
 }
+
+template <typename Key>
+bool MtMap::add(const Key* _key, MtObject* pobj) {
+    return hash_add(pobj, MtCRC::getCRC(_key, sizeof(Key), 0xffffffff));
+}
+
+template bool MtMap::add<int>(const int*, MtObject*);
+
+template bool MtMap::add<unsigned int>(const unsigned int*, MtObject*);
+
+template <typename Key>
+MtObject* MtMap::pop(const Key* _key) {
+    u32 crc = MtCRC::getCRC(_key, sizeof(Key), 0xffffffff);
+    MtMap::Cell* pcell = hash_get(crc);
+    if (pcell == nullptr) {
+        return nullptr;
+    }
+    return pcell->mpObj;
+}
+
+template MtObject* MtMap::pop<int>(const int*);
+
+template MtObject* MtMap::pop<unsigned int>(const unsigned int*);
 

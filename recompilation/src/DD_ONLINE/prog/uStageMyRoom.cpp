@@ -61,8 +61,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uStageMyRoom::getDTI() const {
-    return uStageMyRoom::DTI;
+inline uStageMyRoom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uStageMyRoom::MyDTI uStageMyRoom::DTI("uStageMyRoom", &::cUnit::DTI, 2400ul, 0u, 0u);
+
+MtObject* uStageMyRoom::MyDTI::newInstance() const {
+    return new (16u) uStageMyRoom;
 }
 
 void* uStageMyRoom::operator new(size_t sz, u32 align) {
@@ -120,56 +124,6 @@ void uStageMyRoom::move() {
     }
 }
 
-void uStageMyRoom::kill() {
-    releaseFurniture();
-    if (mpAnimalData != nullptr) {
-        mpAnimalData->release();
-        mpAnimalData = nullptr;
-    }
-    clearAnimal();
-    if (mBgmAcquirementNoList.mLength != 0) {
-        u32 v0_0 = mBgmAcquirementNoList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mBgmAcquirementNoList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mBgmAcquirementNoList.mpArray[i0_3];
-                v1_0 = mBgmAcquirementNoList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mBgmAcquirementNoList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mBgmAcquirementNoList.mpArray));
-    }
-    mBgmAcquirementNoList.mpArray = nullptr;
-    mBgmAcquirementNoList.mBufsiz = 0;
-    mBgmAcquirementNoList.mLength = 0;
-    sOmManager::getInstance()->mOmCtrlFreq = 30;
-    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
-        if ((mBeFlag - 1u) <= 1u) {
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
-        }
-    }
-}
-
-void uStageMyRoom::updatePtr() {
-    mFurnitureMenuFlow.updatePtr();
-    for (u32 i = 0; i < mAnimalList.length(); i++) {
-        uAnimal* anml = mAnimalList[i];
-        if (anml != nullptr && !anml->isEnable()) {
-            mAnimalList[i] = nullptr;
-        }
-    }
-}
-
 void uStageMyRoom::moveMain() {
     if (!sArea::getInstance()->mpArea[2]->cArea::isInit()) {
         return;
@@ -210,102 +164,16 @@ void uStageMyRoom::moveMain() {
     }
 }
 
-void uStageMyRoom::copyItemParam(cContextInstHm* pContext, bool isInit, u32 pawnId) {
-    if (pawnId != 0 && pawnId != mPartnerPawnId) {
-        return;
-    }
-    for (u32 i = 0; i < 7; i++) {
-        cItemParam* pItemParam = const_cast<cItemParam*>(cContextInterface::getContextEquip(pContext).getEquipParam(i + 3, 1, true));
-        if (pItemParam != nullptr) {
-            if (isInit || i != 0) {
-                mItemParam[1][i].copyParam(pItemParam);
-            }
-            if (i == 0) {
-                mItemParamHead[1].copyParam(pItemParam);
-            }
-        }
-        pItemParam = const_cast<cItemParam*>(cContextInterface::getContextEquip(pContext).getEquipParam(i + 3, 1, true));
-        if (pItemParam != nullptr) {
-            if (isInit || i != 0) {
-                mItemParam[0][i].copyParam(pItemParam);
-            }
-            if (i == 0) {
-                mItemParamHead[0].copyParam(pItemParam);
-            }
-        }
-    }
-}
-
-void uStageMyRoom::setItemParam(u32 index, cItemParam* pItemParam, u32 type) {
-    mItemParam[type][index].copyParam(pItemParam);
-}
-
-void uStageMyRoom::setItemParamHead(cItemParam* pItemParam, u32 type) {
-    mItemParamHead[type].copyParam(pItemParam);
-}
-
-__attribute__((weak)) void uStageMyRoom::setFadeOutUnit(bool isFade) {
-    DDON_STUB("uStageMyRoom::setFadeOutUnit")
-    /* stub */
+void uStageMyRoom::initAnimal() {
+    MT_CHAR path[1024];
+    snprintf(path, 1024, "scr\\st%04d\\etc\\st%04d", sGame::getInstance()->getStageNo(), sGame::getInstance()->getStageNo());
+    mpAnimalData = static_cast<rAnimalData*>(sArchiveManager::getInstance()->createRes(rAnimalData::DTI, path, 1, false));
+    createAnimal();
 }
 
 __attribute__((weak)) void uStageMyRoom::movePartnerPawn() {
     DDON_STUB("uStageMyRoom::movePartnerPawn")
     /* stub */
-}
-
-void uStageMyRoom::loadFurniture() {
-    initFurniture();
-    if (mpFurniture == nullptr) {
-        return;
-    }
-    mpFurniture->init();
-}
-
-bool uStageMyRoom::isSetOm(u32 om_id) {
-    if (mpFurniture != nullptr) {
-        return mpFurniture->isSetOm(om_id);
-    } else {
-        return false;
-    }
-}
-
-void uStageMyRoom::checkRoomWear() {
-    if (mpFurniture == nullptr) {
-        return;
-    }
-    mpFurniture->setRoomWear();
-}
-
-void uStageMyRoom::checkRoomWearTrial() {
-    if (mpFurniture == nullptr) {
-        return;
-    }
-    mpFurniture->setRoomWearTrial();
-}
-
-__attribute__((weak)) void uStageMyRoom::bootFurnitureMenu() {
-    DDON_STUB("uStageMyRoom::bootFurnitureMenu")
-    /* stub */
-}
-
-bool uStageMyRoom::isBootFurnitureMenu() const {
-    return static_cast<const cFurnitureMenuFlow&>(mFurnitureMenuFlow).isMove();
-}
-
-bool uStageMyRoom::isRoomWearCamera() const {
-    return static_cast<const cFurnitureMenuFlow&>(mFurnitureMenuFlow).isRoomWearCamera();
-}
-
-bool uStageMyRoom::setMyRoomOption(const CMyRoomOption& opt) {
-    mPlayBgmAcquirementNo = opt.m_unBgmAcquirementNo;
-    u32 len = opt.m_BgmAcquirementNoList.length();
-    for (u32 i = 0; i < len; i++) {
-        CDataCommonU32* pdata = new (16u) CDataCommonU32();
-        pdata->m_unvalue = opt.m_BgmAcquirementNoList.at(i)->m_unvalue;
-        mBgmAcquirementNoList.add(pdata);
-    }
-    return true;
 }
 
 u32 uStageMyRoom::getMyRoomBgmListByIndex(u32 index) {
@@ -324,20 +192,55 @@ u32 uStageMyRoom::getMyRoomBgmNowPlayAbilityNumber() {
     return mPlayBgmAcquirementNo;
 }
 
-void uStageMyRoom::initFurniture() {
-    MT_CHAR path[1024];
-    snprintf(path, 1024ul, "scr\\st%04d\\etc\\st%04d", sGame::getInstance()->getStageNo(), sGame::getInstance()->getStageNo());
-    mpFurnitureData = static_cast<rFurnitureData*>(sArchiveManager::getInstance()->createRes(rFurnitureData::DTI, path, 1u, false));
-    mpFurnitureGroup = static_cast<rFurnitureGroup*>(sArchiveManager::getInstance()->createRes(rFurnitureGroup::DTI, "param\\furniture_group", 1u, false));
-    mpFurnitureLayout = static_cast<rFurnitureLayout*>(sArchiveManager::getInstance()->createRes(rFurnitureLayout::DTI, "param\\furniture_layout", 1u, false));
-    mpFurnitureItem = static_cast<rFurnitureItem*>(sArchiveManager::getInstance()->createRes(rFurnitureItem::DTI, "param\\furniture_item", 1u, false));
-    mpFurnitureGroupName = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rGUIMessage::DTI, "ui\\00_message\\common\\furniture_group_name", 1u, false));
-    mpFurnitureLayoutName = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rGUIMessage::DTI, "ui\\00_message\\common\\furniture_layout_name", 1u, false));
-    if (mpFurniture != nullptr) {
-        delete mpFurniture;
-        mpFurniture = nullptr;
+bool uStageMyRoom::setMyRoomOption(const CMyRoomOption& opt) {
+    mPlayBgmAcquirementNo = opt.m_unBgmAcquirementNo;
+    u32 len = opt.m_BgmAcquirementNoList.length();
+    for (u32 i = 0; i < len; i++) {
+        CDataCommonU32* pdata = new (16u) CDataCommonU32();
+        pdata->m_unvalue = opt.m_BgmAcquirementNoList.at(i)->m_unvalue;
+        mBgmAcquirementNoList.add(pdata);
     }
-    mpFurniture = new (16u) cFurniture;
+    return true;
+}
+
+void uStageMyRoom::kill() {
+    releaseFurniture();
+    if (mpAnimalData != nullptr) {
+        mpAnimalData->release();
+        mpAnimalData = nullptr;
+    }
+    clearAnimal();
+    if (mBgmAcquirementNoList.mLength != 0) {
+        u32 v0_0 = mBgmAcquirementNoList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mBgmAcquirementNoList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mBgmAcquirementNoList.mpArray[i0_3];
+                v1_0 = mBgmAcquirementNoList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mBgmAcquirementNoList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mBgmAcquirementNoList.mpArray));
+    }
+    mBgmAcquirementNoList.mpArray = nullptr;
+    mBgmAcquirementNoList.mBufsiz = 0;
+    mBgmAcquirementNoList.mLength = 0;
+    sOmManager::getInstance()->mOmCtrlFreq = 30;
+    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
+        if ((mBeFlag - 1u) <= 1u) {
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
+        }
+    }
 }
 
 void uStageMyRoom::releaseFurniture() {
@@ -372,23 +275,83 @@ void uStageMyRoom::releaseFurniture() {
     }
 }
 
-void uStageMyRoom::initAnimal() {
-    // Approximate from the ELF
-    MT_CHAR path[1024];
-    snprintf(path, 1024ul, "scr\\st%04d\\etc\\st%04d", sGame::getInstance()->getStageNo(), sGame::getInstance()->getStageNo());
-    if ((mpAnimalData = static_cast<rAnimalData*>(sArchiveManager::getInstance()->createRes(rAnimalData::DTI, path, 1u, false))) != nullptr) {
-        clearAnimal();
-        u32 v0_0 = MtRandom::instance.nrand() % 100u;
-        const ANIMAL_PATTERN* p0_1 = uStageMyRoom::mAnimalPatternTbl;
-        for (int i0_3 = 0; i0_3 <= 5; v0_0 = v0_0 - p0_1->rate, p0_1 += 1, i0_3 = i0_3 + 1) {
-            if (static_cast<int>(v0_0) < static_cast<int>(p0_1->rate)) {
-                if (i0_3 > -1) {
-                    createAnimalPtn(static_cast<u32>(i0_3));
-                }
-                break;
-            }
+void uStageMyRoom::updatePtr() {
+    mFurnitureMenuFlow.updatePtr();
+    for (u32 i = 0; i < mAnimalList.length(); i++) {
+        uAnimal* anml = mAnimalList[i];
+        if (anml != nullptr && !anml->isEnable()) {
+            mAnimalList[i] = nullptr;
         }
     }
+}
+
+void uStageMyRoom::bootFurnitureMenu() {
+    if (mpFurniture) {
+        const u32 partner_pawn_id = getPartnerPawnId();
+        const cPawnListParam *const pawn_list_param = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnListParamMyPawn(partner_pawn_id);
+        if (pawn_list_param) {
+            const CPawnListData &pawn_list_data = pawn_list_param->m_PawnListData;
+            const MT_CTSTR pawn_name = pawn_list_param->m_wstrName;
+            const u32 pawn_job_id = pawn_list_data.m_ucJob;
+            const u32 pawn_job_level = pawn_list_data.m_unLevel;
+            const u32 pawn_craft_level = pawn_list_data.m_unCraftRank;
+            mFurnitureMenuFlow.start(*mpFurniture, mpFurnitureGroup, mpFurnitureGroupName, mpFurnitureLayout, mpFurnitureLayoutName, pawn_name, pawn_job_id, pawn_job_level, pawn_craft_level);
+        }
+    }
+}
+
+bool uStageMyRoom::isBootFurnitureMenu() const {
+    return static_cast<const cFurnitureMenuFlow&>(mFurnitureMenuFlow).isMove();
+}
+
+bool uStageMyRoom::isRoomWearCamera() const {
+    return static_cast<const cFurnitureMenuFlow&>(mFurnitureMenuFlow).isRoomWearCamera();
+}
+
+void uStageMyRoom::loadFurniture() {
+    initFurniture();
+    if (mpFurniture == nullptr) {
+        return;
+    }
+    mpFurniture->init();
+}
+
+void uStageMyRoom::initFurniture() {
+    MT_CHAR path[1024];
+    snprintf(path, 1024ul, "scr\\st%04d\\etc\\st%04d", sGame::getInstance()->getStageNo(), sGame::getInstance()->getStageNo());
+    mpFurnitureData = static_cast<rFurnitureData*>(sArchiveManager::getInstance()->createRes(rFurnitureData::DTI, path, 1u, false));
+    mpFurnitureGroup = static_cast<rFurnitureGroup*>(sArchiveManager::getInstance()->createRes(rFurnitureGroup::DTI, "param\\furniture_group", 1u, false));
+    mpFurnitureLayout = static_cast<rFurnitureLayout*>(sArchiveManager::getInstance()->createRes(rFurnitureLayout::DTI, "param\\furniture_layout", 1u, false));
+    mpFurnitureItem = static_cast<rFurnitureItem*>(sArchiveManager::getInstance()->createRes(rFurnitureItem::DTI, "param\\furniture_item", 1u, false));
+    mpFurnitureGroupName = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rGUIMessage::DTI, "ui\\00_message\\common\\furniture_group_name", 1u, false));
+    mpFurnitureLayoutName = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(rGUIMessage::DTI, "ui\\00_message\\common\\furniture_layout_name", 1u, false));
+    if (mpFurniture != nullptr) {
+        delete mpFurniture;
+        mpFurniture = nullptr;
+    }
+    mpFurniture = new (16u) cFurniture;
+}
+
+bool uStageMyRoom::isSetOm(u32 om_id) {
+    if (mpFurniture != nullptr) {
+        return mpFurniture->isSetOm(om_id);
+    } else {
+        return false;
+    }
+}
+
+void uStageMyRoom::checkRoomWear() {
+    if (mpFurniture == nullptr) {
+        return;
+    }
+    mpFurniture->setRoomWear();
+}
+
+void uStageMyRoom::checkRoomWearTrial() {
+    if (mpFurniture == nullptr) {
+        return;
+    }
+    mpFurniture->setRoomWearTrial();
 }
 
 void uStageMyRoom::clearAnimal() {
@@ -408,12 +371,66 @@ __attribute__((weak)) void uStageMyRoom::createAnimalPtn(u32 pattern_id) {
     /* stub */
 }
 
-inline uStageMyRoom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uStageMyRoom::copyItemParam(cContextInstHm* pContext, bool isInit, u32 pawnId) {
+    if (pawnId != 0 && pawnId != mPartnerPawnId) {
+        return;
+    }
+    for (u32 i = 0; i < 7; i++) {
+        cItemParam* pItemParam = const_cast<cItemParam*>(cContextInterface::getContextEquip(pContext).getEquipParam(i + 3, 1, true));
+        if (pItemParam != nullptr) {
+            if (isInit || i != 0) {
+                mItemParam[1][i].copyParam(pItemParam);
+            }
+            if (i == 0) {
+                mItemParamHead[1].copyParam(pItemParam);
+            }
+        }
+        pItemParam = const_cast<cItemParam*>(cContextInterface::getContextEquip(pContext).getEquipParam(i + 3, 1, true));
+        if (pItemParam != nullptr) {
+            if (isInit || i != 0) {
+                mItemParam[0][i].copyParam(pItemParam);
+            }
+            if (i == 0) {
+                mItemParamHead[0].copyParam(pItemParam);
+            }
+        }
+    }
+}
 
-uStageMyRoom::MyDTI uStageMyRoom::DTI("uStageMyRoom", &::cUnit::DTI, 2400ul, 0u, 0u);
+void uStageMyRoom::setItemParam(u32 index, cItemParam* pItemParam, u32 type) {
+    mItemParam[type][index].copyParam(pItemParam);
+}
 
-MtObject* uStageMyRoom::MyDTI::newInstance() const {
-    return new (16u) uStageMyRoom;
+void uStageMyRoom::setItemParamHead(cItemParam* pItemParam, u32 type) {
+    mItemParamHead[type].copyParam(pItemParam);
+}
+
+void uStageMyRoom::setFadeOutUnit(bool isFade) {
+    if (mIsUnitFade == isFade) {
+        return;
+    }
+    mIsUnitFade = isFade;
+    uControlNpc* pCtrlNpc = getCtrlPartner();
+    if (!pCtrlNpc) {
+        return;
+    }
+    uNpc* pNpc = static_cast<uNpc*>(pCtrlNpc->getObjModel());
+    if (!pNpc) {
+        return;
+    }
+    f32 rate = 0.0f;
+    bool dispGauge = false;
+    if (!isFade) {
+        rate = 1.0f;
+        dispGauge = true;
+    }
+    pNpc->startChangeTrp(rate, 30.0f);
+    pNpc->setDispGauge(dispGauge);
+    sPlayerManager::getInstance()->getMyPlayer()->startChangeTrp(rate, 30.0f);
+}
+
+const MtDTI& uStageMyRoom::getDTI() const {
+    return uStageMyRoom::DTI;
 }
 
 template MtTypedArray<uAnimal>::~MtTypedArray();

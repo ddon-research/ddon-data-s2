@@ -21,6 +21,7 @@ class cShlParamComponent;
 class cpShlBase;
 class cpShlList;
 class cpShlSelector;
+class cpShlSelectorJob10Cs08;
 
 // Declarations
 class cShlParamComponentCtrl;
@@ -75,6 +76,7 @@ class uShlComponentCtrl : public uShlBase
 {
     friend class cpShlList;
     friend class cpShlSelector;
+    friend class cpShlSelectorJob10Cs08;
 public:
     class MyDTI;
 public:

@@ -61,6 +61,9 @@ namespace nNetwork {
         class Object : public ::MtNetObject, public ::TStateMachine<nNetwork::nRanking::Object>
         {
             friend class nNetwork::Context;
+            friend class nNetwork::nRanking::StateDead;
+            friend class nNetwork::nRanking::StateGetByFriendList;
+            friend class nNetwork::nRanking::StateWait;
         public:
             enum
             {
@@ -351,6 +354,14 @@ inline void nNetwork::nRanking::Object::onFinalize() {
     for (s32 i = 0; i < MAX_NUM_LISTENER; i++) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onFinalize();
+        }
+    }
+}
+
+inline void nNetwork::nRanking::Object::onGetScoreComplete(MtNetRanking::ScoreList* plist, MtNetError* err) {
+    for (s32 i = 0; i < MAX_NUM_LISTENER; i++) {
+        if (mpListener[i] != nullptr) {
+            mpListener[i]->onGetScoreComplete(plist, err);
         }
     }
 }

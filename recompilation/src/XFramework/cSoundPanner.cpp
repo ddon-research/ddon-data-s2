@@ -39,6 +39,23 @@ bool cSoundPanner::getGains(const size_t index, const MtVector3& position, const
     return true;
 }
 
+__attribute__((weak)) void cSoundPanner::localize(const MtVector3& position, const MtMatrix& matrix, MtVector3& local_position, f32& angle, const f32 angle_offset) const {
+    const MtVector3 local_position_law = position.transform(matrix);
+    local_position = (local_position_law.x != 0.0f || local_position_law.z != 0.0f) ? local_position_law : MtVector3(0.0f, 0.0f, 100.0f);
+    const f32 positive_angle_offset = angle_offset < 0.0f ? -angle_offset : angle_offset;
+    if (positive_angle_offset > 0.0f) {
+        MtMatrix rotate_angle_offset;
+        rotate_angle_offset.setRotateY(angle_offset);
+        local_position = local_position.transform(rotate_angle_offset);
+    }
+    angle = atanf(local_position.x / local_position.z);
+    if (local_position.x >= 0.0f && local_position.z < 0.0f) {
+        angle += 3.14159265f;
+    } else if (local_position.x < 0.0f && local_position.z < 0.0f) {
+        angle = -(3.14159265f - angle);
+    }
+}
+
 bool cSoundPanner::getGainsWithoutRotation(const size_t index, const MtVector3& position, const size_t channels, f32& angle, f32* gain_ptr, const f32 angle_offset) {
     if (gain_ptr == nullptr || index >= 4) {
         return false;
@@ -108,26 +125,31 @@ void cSoundPanner::setSpeakerAngleRe(const f32 angle) {
     }
 }
 
-__attribute__((weak)) bool cSoundPanner::updateListenerMatrix(const size_t index, const MtMatrix& matrix) {
-    DDON_STUB("cSoundPanner::updateListenerMatrix")
-    return {};
-}
-
-__attribute__((weak)) void cSoundPanner::localize(const MtVector3& position, const MtMatrix& matrix, MtVector3& local_position, f32& angle, const f32 angle_offset) const {
-    const MtVector3 local_position_law = position.transform(matrix);
-    local_position = (local_position_law.x != 0.0f || local_position_law.z != 0.0f) ? local_position_law : MtVector3(0.0f, 0.0f, 100.0f);
-    const f32 positive_angle_offset = angle_offset < 0.0f ? -angle_offset : angle_offset;
-    if (positive_angle_offset > 0.0f) {
-        MtMatrix rotate_angle_offset;
-        rotate_angle_offset.setRotateY(angle_offset);
-        local_position = local_position.transform(rotate_angle_offset);
+bool cSoundPanner::updateListenerMatrix(const size_t index, const MtMatrix& matrix) {
+    if (index >= 4) {
+        return false;
     }
-    angle = atanf(local_position.x / local_position.z);
-    if (local_position.x >= 0.0f && local_position.z < 0.0f) {
-        angle += 3.14159265f;
-    } else if (local_position.x < 0.0f && local_position.z < 0.0f) {
-        angle = -(3.14159265f - angle);
+    MtAutoCriticalSection acs(&mCriticalSection);
+    if (mListenerMatrix[index].m[0].x != matrix.m[0].x ||
+        mListenerMatrix[index].m[0].y != matrix.m[0].y ||
+        mListenerMatrix[index].m[0].z != matrix.m[0].z ||
+        mListenerMatrix[index].m[0].w != matrix.m[0].w ||
+        mListenerMatrix[index].m[1].x != matrix.m[1].x ||
+        mListenerMatrix[index].m[1].y != matrix.m[1].y ||
+        mListenerMatrix[index].m[1].z != matrix.m[1].z ||
+        mListenerMatrix[index].m[1].w != matrix.m[1].w ||
+        mListenerMatrix[index].m[2].x != matrix.m[2].x ||
+        mListenerMatrix[index].m[2].y != matrix.m[2].y ||
+        mListenerMatrix[index].m[2].z != matrix.m[2].z ||
+        mListenerMatrix[index].m[2].w != matrix.m[2].w ||
+        mListenerMatrix[index].m[3].x != matrix.m[3].x ||
+        mListenerMatrix[index].m[3].y != matrix.m[3].y ||
+        mListenerMatrix[index].m[3].z != matrix.m[3].z ||
+        mListenerMatrix[index].m[3].w != matrix.m[3].w) {
+        mListenerMatrix[index] = matrix;
+        mListenerMatrixInverse[index] = matrix.inverse();
     }
+    return true;
 }
 
 void cSoundPanner::pan4ch(const MtVector3& local_position, const f32 angle, const f32(&speaker_angle)[7], const MtVector3(&speaker_local_position)[7], f32* gain_ptr) const {

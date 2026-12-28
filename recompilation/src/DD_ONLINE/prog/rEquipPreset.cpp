@@ -20,33 +20,25 @@
 extern template __attribute__((noinline)) void rTbl2<cEquipPreset>::allocData(unsigned int);
 #endif
 
-const MtDTI& cEquipPreset::getDTI() const {
-    return cEquipPreset::DTI;
-}
-
 inline cEquipPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEquipPreset::MyDTI cEquipPreset::DTI("cEquipPreset", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rEquipPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEquipPreset::MyDTI rEquipPreset::DTI("rEquipPreset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEquipPreset::MyDTI::newInstance() const {
     return new (16u) cEquipPreset;
 }
 
-const MtDTI& rEquipPreset::getDTI() const {
-    return rEquipPreset::DTI;
+MtObject* rEquipPreset::MyDTI::newInstance() const {
+    return new (16u) rEquipPreset;
 }
 
 bool rEquipPreset::loadData(MtDataReader& r, cEquipPreset* pData) {
     nDDOIO::readData(r, pData->mItemId);
     return true;
-}
-
-MT_CTSTR rEquipPreset::getExt() const {
-    return "equip_preset";
-}
-
-u32 rEquipPreset::getDataVersion() const {
-    return 7;
 }
 
 bool rEquipPreset::loadCore(MtDataReader& r) {
@@ -78,12 +70,20 @@ bool rEquipPreset::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rEquipPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rEquipPreset::getDTI() const {
+    return rEquipPreset::DTI;
+}
 
-rEquipPreset::MyDTI rEquipPreset::DTI("rEquipPreset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+MT_CTSTR rEquipPreset::getExt() const {
+    return "equip_preset";
+}
 
-MtObject* rEquipPreset::MyDTI::newInstance() const {
-    return new (16u) rEquipPreset;
+u32 rEquipPreset::getDataVersion() const {
+    return 7;
+}
+
+const MtDTI& cEquipPreset::getDTI() const {
+    return cEquipPreset::DTI;
 }
 
 template cEquipPreset* rTbl2<cEquipPreset>::getData(unsigned int);

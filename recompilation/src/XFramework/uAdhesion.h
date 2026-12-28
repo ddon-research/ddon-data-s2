@@ -203,6 +203,16 @@ inline void* uAdhesion::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* uAdhesion::memAlloc(u32 sz) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uAdhesion::DTI)->memAlloc(sz, 16);
+}
+
+inline void uAdhesion::memFree(void* p_addr) {
+    // unproven
+    MtMemoryAllocator::getAllocator(uAdhesion::DTI)->memFree(p_addr);
+}
+
 inline void* uAdhesion::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uAdhesion::DTI)->memAlloc(sz, align, ::uAdhesion::DTI.::MtDTI::mID);
 }

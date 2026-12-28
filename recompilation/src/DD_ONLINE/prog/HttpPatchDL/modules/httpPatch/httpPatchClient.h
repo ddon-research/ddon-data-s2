@@ -10,6 +10,7 @@
 
 // Forward declarations
 class MtString;
+class sHttpPatch;
 namespace via { namespace module { namespace http_patch { class ParallelsListenerManager; } } }
 
 namespace via {
@@ -115,6 +116,7 @@ namespace via {
         namespace http_patch {
             class RequestParam
             {
+                friend class ::sHttpPatch;
             protected:
                 const MtString& getParamUriAuthorityStr() const;
                 const MtString& getParamURLDirectoryStr() const;
@@ -198,6 +200,10 @@ inline const via::module::http_patch::RequestParamCore& via::module::http_patch:
     return this->mParam;
 }
 
+inline MT_CTSTR via::module::http_patch::ClientManager::getmSaveDirectoryName() const {
+    return mSaveDirectoryName.ptr();
+}
+
 inline void via::module::http_patch::RequestParam::setParamDownloadFileListNameStr(const MtString& str) {
     mParam.mFileListName = str;
 }
@@ -220,6 +226,14 @@ inline void via::module::http_patch::RequestParam::setParamRetryCount(const u32 
 
 inline void via::module::http_patch::RequestParam::setParamSaveDirectoryNameStr(const MtString& str) {
     mParam.mSaveDirectoryName = str;
+}
+
+inline void via::module::http_patch::RequestParam::setParamURLDirectoryStr(const MtString& str) {
+    mParam.mURLDirectory = str;
+}
+
+inline void via::module::http_patch::RequestParam::setParamUriAuthorityStr(const MtString& str) {
+    mParam.mAuthorityURL = str;
 }
 
 inline via::module::http_patch::RequestParamCore::RequestParamCore() {

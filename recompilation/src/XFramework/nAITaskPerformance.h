@@ -163,10 +163,40 @@ inline void* nAI::TaskPerformanceInfo::LOD::operator new(size_t sz, void* p_addr
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline f32 nAI::TaskPerformanceInfo::getAllowTime() {
+    // unproven
+    return mAllowTime;
+}
+
+inline u32 nAI::TaskPerformanceInfo::getOverloadManageType() {
+    // unproven
+    return mOverloadManageType;
+}
+
+inline f32 nAI::TaskPerformanceInfo::getPerformanceIndicator() {
+    // unproven
+    return mPerformanceIndicator;
+}
+
 inline nAI::TaskPerformanceInfo::LOD::LOD(bool pm, f32 pi, u32 olmt) {
     mEnablePerformanceManage = pm;
     mPerformanceIndicator = pi;
     mOverloadManageType = olmt;
+}
+
+inline bool nAI::TaskPerformanceInfo::LOD::enablePerformanceManage() {
+    // unproven
+    return mEnablePerformanceManage;
+}
+
+inline u32 nAI::TaskPerformanceInfo::LOD::getOverloadManageType() {
+    // unproven
+    return mOverloadManageType;
+}
+
+inline f32 nAI::TaskPerformanceInfo::LOD::getPerformanceIndicator() {
+    // unproven
+    return mPerformanceIndicator;
 }
 
 inline void* nAI::TaskPerformanceInfo::operator new(size_t sz, u32 align) {

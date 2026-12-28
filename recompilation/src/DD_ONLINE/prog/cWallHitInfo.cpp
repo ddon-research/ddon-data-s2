@@ -7,8 +7,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cWallHitInfo::getDTI() const {
-    return cWallHitInfo::DTI;
+inline cWallHitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWallHitInfo::MyDTI cWallHitInfo::DTI("cWallHitInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* cWallHitInfo::MyDTI::newInstance() const {
+    return new (16u) cWallHitInfo;
 }
 
 cWallHitInfo::cWallHitInfo() {
@@ -19,11 +23,7 @@ cWallHitInfo::cWallHitInfo() {
 cWallHitInfo::~cWallHitInfo() {
 }
 
-inline cWallHitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWallHitInfo::MyDTI cWallHitInfo::DTI("cWallHitInfo", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cWallHitInfo::MyDTI::newInstance() const {
-    return new (16u) cWallHitInfo;
+const MtDTI& cWallHitInfo::getDTI() const {
+    return cWallHitInfo::DTI;
 }
 

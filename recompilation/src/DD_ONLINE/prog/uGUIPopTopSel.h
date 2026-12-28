@@ -24,6 +24,7 @@ class cGUIObjMessage;
 class cGUIObjNull;
 class cGUIObjPolygon;
 class cGUIObjTexture;
+class cMenuBaggageMenu;
 class cMenuPawnManageMenu;
 class cTalkStateClanBaseManage;
 class cTalkStatePartyMake;
@@ -46,6 +47,7 @@ using u8 = unsigned char;
 
 class uGUIPopTopSel : public uGUIPopBase
 {
+    friend class cMenuBaggageMenu;
     friend class cMenuPawnManageMenu;
     friend class cTalkStateClanBaseManage;
     friend class cTalkStatePartyMake;
@@ -551,8 +553,20 @@ inline void uGUIPopTopSel::eventTopbtn() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MT_CTSTR uGUIPopTopSel::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline MT_CTSTR uGUIPopTopSel::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
 inline u32 uGUIPopTopSel::getSelectPos() const {
     return mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
+}
+
+inline u32 uGUIPopTopSel::getSelectResult() {
+    return mSelectResult;
 }
 
 inline bool uGUIPopTopSel::isCancel() {
@@ -569,6 +583,12 @@ inline bool uGUIPopTopSel::isEnable(u32 index) {
         return mEnable[index].mIsEnable;
     }
     return false;
+}
+
+inline void uGUIPopTopSel::requestAnnounce(u32 select) {
+    if (select < 6 && mEnable[select].mpMsg != nullptr) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(mEnable[select].mpMsg, 1, mEnable[select].mAnalize0.ptr(), mEnable[select].mAnalize1.ptr(), 0, 0, true);
+    }
 }
 
 inline void uGUIPopTopSel::restart() {
@@ -597,13 +617,45 @@ inline void uGUIPopTopSel::setFocus(u32 index, bool isFocus) {
     cGUIUtility::setCurrentFrame(inst_anim, frame, true);
 }
 
+inline void uGUIPopTopSel::setFromGameMenu(bool flg) {
+    mIsFromGameMenu = flg;
+}
+
+inline void uGUIPopTopSel::setGuidebtn() {
+    u32 dispBit = 0;
+    if (mMode >= MODE_ENTRY_BOARD_START && mMode <= MODE_ENTRY_BOARD_END) {
+        if (isWindowActive()) {
+            dispBit |= PTS_MEMBER;
+            if (!mIsFromNewsPaper && sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() != nNetSv::CONTENT_TYPE_END) {
+                dispBit |= PTS_NEWSP;
+            }
+            mBtnGuide.setVisible(true);
+        }
+    }
+    mBtnGuide.setDispBit(dispBit);
+}
+
 inline void uGUIPopTopSel::setMode(u32 mode) {
     // unproven
     mMode = mode;
 }
 
+inline void uGUIPopTopSel::setNumberIcon(u32 index, bool isVisible, u32 value) {
+    stNumberIcon& number_icon = mNumberIcons[index];
+    number_icon.set(isVisible, value);
+}
+
 inline void uGUIPopTopSel::setSelectorMessage(u32 idx, MT_CTSTR msg) {
     mSelector.setMessage(idx, msg);
+}
+
+inline void uGUIPopTopSel::updateNumberIcon() {
+    if (cGUIUtility::isExecute(mpInstAnimNumberIcon)) {
+        for (u32 i = 0; i < NUMBER_ICON_NUM_MAX; ++i) {
+            stNumberIcon& number_icon = mNumberIcons[i];
+            number_icon.update();
+        }
+    }
 }
 
 inline uGUIPopTopSel::ClanMenuIds::ClanMenuIds() {
@@ -611,10 +663,64 @@ inline uGUIPopTopSel::ClanMenuIds::ClanMenuIds() {
     fill(CLAN_MENU_ID_INVALID);
 }
 
+inline s32 uGUIPopTopSel::ClanMenuIds::add(uGUIPopTopSel::CLAN_MENU_ID clanMenuId) {
+    s32 add_index = INVALID_INDEX;
+    const s32 id_num = mIdNum;
+    if (static_cast<u32>(id_num) < size()) {
+        (*this)[id_num] = clanMenuId;
+        add_index = id_num;
+        mIdNum = id_num + 1;
+    }
+    return add_index;
+}
+
+inline void uGUIPopTopSel::ClanMenuIds::clear() {
+    fill(CLAN_MENU_ID_INVALID);
+    mIdNum = 0;
+}
+
+inline s32 uGUIPopTopSel::ClanMenuIds::getIdNum() const {
+    return mIdNum;
+}
+
+inline s32 uGUIPopTopSel::ClanMenuIds::getIndex(uGUIPopTopSel::CLAN_MENU_ID clanMenuId) const {
+    s32 result_index = INVALID_INDEX;
+    const s32 id_num = mIdNum;
+    for (s32 i = 0; i < id_num; ++i) {
+        const CLAN_MENU_ID clan_menu_id = (*this)[i];
+        if (clan_menu_id == clanMenuId) {
+            result_index = i;
+            break;
+        }
+    }
+    return result_index;
+}
+
+inline bool uGUIPopTopSel::ClanMenuIds::operator!=(const uGUIPopTopSel::ClanMenuIds& other) const {
+    bool is_difference = false;
+    const s32 id_num = mIdNum;
+    if (id_num != other.mIdNum) {
+        is_difference = true;
+    } else {
+        for (s32 i = 0; i < id_num; ++i) {
+            if ((*this)[i] != other[i]) {
+                is_difference = true;
+                break;
+            }
+        }
+    }
+    return is_difference;
+}
+
 inline uGUIPopTopSel::stButton::stButton() : mpInstAnim(nullptr), mpObjMsg(nullptr), mpObjNullPointer(nullptr), mpObjMouseOver(nullptr) {
 }
 
 inline uGUIPopTopSel::stEnable::stEnable() : mIsEnable(true), mpMsg(nullptr) {
+}
+
+inline void uGUIPopTopSel::stNumberIcon::set(bool isVisible, u32 value) {
+    mIsVisible = isVisible;
+    mValue = value;
 }
 
 inline uGUIPopTopSel::stNumberIcon::stNumberIcon() : mpInstAnim(nullptr), mpObjMsg(nullptr), mValue(0u), mIsVisible(false) {

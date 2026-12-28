@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSndPitchLimitData::getDTI() const {
-    return cSndPitchLimitData::DTI;
+inline cSndPitchLimitData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSndPitchLimitData::MyDTI cSndPitchLimitData::DTI("cSndPitchLimitData", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rSndPitchLimit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSndPitchLimit::MyDTI rSndPitchLimit::DTI("rSndPitchLimit", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cSndPitchLimitData::MyDTI::newInstance() const {
+    return new (16u) cSndPitchLimitData;
 }
 
 void cSndPitchLimitData::createProperty(MtPropertyList& s) {
@@ -22,16 +30,8 @@ void cSndPitchLimitData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "下限", &mLimitDowner, 0u, 0u);
 }
 
-inline cSndPitchLimitData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSndPitchLimitData::MyDTI cSndPitchLimitData::DTI("cSndPitchLimitData", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cSndPitchLimitData::MyDTI::newInstance() const {
-    return new (16u) cSndPitchLimitData;
-}
-
-const MtDTI& rSndPitchLimit::getDTI() const {
-    return rSndPitchLimit::DTI;
+MtObject* rSndPitchLimit::MyDTI::newInstance() const {
+    return new (16u) rSndPitchLimit;
 }
 
 bool rSndPitchLimit::loadData(MtDataReader& in, cSndPitchLimitData* pData) {
@@ -42,20 +42,20 @@ bool rSndPitchLimit::loadData(MtDataReader& in, cSndPitchLimitData* pData) {
     return true;
 }
 
+const MtDTI& cSndPitchLimitData::getDTI() const {
+    return cSndPitchLimitData::DTI;
+}
+
+const MtDTI& rSndPitchLimit::getDTI() const {
+    return rSndPitchLimit::DTI;
+}
+
 MT_CTSTR rSndPitchLimit::getExt() const {
     return "spl";
 }
 
 u32 rSndPitchLimit::getDataVersion() const {
     return 1;
-}
-
-inline rSndPitchLimit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSndPitchLimit::MyDTI rSndPitchLimit::DTI("rSndPitchLimit", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rSndPitchLimit::MyDTI::newInstance() const {
-    return new (16u) rSndPitchLimit;
 }
 
 template cSndPitchLimitData* rTbl2<cSndPitchLimitData>::getData(unsigned int);

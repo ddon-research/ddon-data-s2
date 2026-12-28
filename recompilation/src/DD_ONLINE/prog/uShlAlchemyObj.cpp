@@ -39,79 +39,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamAlchemyObj::getDTI() const {
-    return cShlParamAlchemyObj::DTI;
-}
-
 inline void cShlParamAlchemyObj::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamAlchemyObj::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamAlchemyObj::getShlDTI() const {
-    return uShlAlchemyObj::DTI;
-}
-
-void cShlParamAlchemyObj::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mHp", &mHp, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPushCollisionNo", &mPushCollisionNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPushGroup", &mPushGroup, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDamageActive", &mDamageActive, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "isFuwaMove", &isFuwaMove, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "fuwaPeriod", &fuwaPeriod, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "fuwaScale", &fuwaScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "fuwaRandom", &fuwaRandom, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsWaitForKill", &mIsWaitForKill, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWaitForKillFrame", &mWaitForKillFrame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mKillDistance", &mKillDistance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDamageCameraShake", &mDamageCameraShake, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDamageCameraShake2", &mDamageCameraShake2, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLimitHeight", &mLimitHeight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLimitHeightSpeed", &mLimitHeightSpeed, 0u, 0u);
-}
-
-void cShlParamAlchemyObj::createPropertyEffect(MtPropertyList& s) {
-    this->cShlParamBase::createPropertyEffect(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mActiveEffect", &mActiveEffect, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFlgUseAreaEffect", &mFlgUseAreaEffect, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAreaEffectTime", &mAreaEffectTime, 0u, 0u);
-}
-
-void cShlParamAlchemyObj::createPropertySE(MtPropertyList& s) {
-    this->cShlParamBase::createPropertySE(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mActiveSe", &mActiveSe, 0u, 0u);
-}
-
-void cShlParamAlchemyObj::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamAlchemyObj* pParam = static_cast<const cShlParamAlchemyObj*>(pParamBase);
-    mHp = pParam->mHp;
-    mPushCollisionNo = pParam->mPushCollisionNo;
-    mPushGroup = pParam->mPushGroup;
-    mActiveEffect = pParam->mActiveEffect;
-    mActiveSe = pParam->mActiveSe;
-    mDamageActive = pParam->mDamageActive;
-    isFuwaMove = pParam->isFuwaMove;
-    fuwaPeriod = pParam->fuwaPeriod;
-    fuwaScale = pParam->fuwaScale;
-    fuwaRandom = pParam->fuwaRandom;
-    mIsWaitForKill = pParam->mIsWaitForKill;
-    mWaitForKillFrame = pParam->mWaitForKillFrame;
-    mKillDistance = pParam->mKillDistance;
-    mFlgUseAreaEffect = pParam->mFlgUseAreaEffect;
-    mAreaEffectTime = pParam->mAreaEffectTime;
-    mDamageCameraShake = pParam->mDamageCameraShake;
-    mDamageCameraShake2 = pParam->mDamageCameraShake2;
-    mLimitHeight = pParam->mLimitHeight;
-    mLimitHeightSpeed = pParam->mLimitHeightSpeed;
+MtObject* uShlAlchemyObj::MyDTI::newInstance() const {
+    return new (16u) uShlAlchemyObj;
 }
 
 MtObject* cShlParamAlchemyObj::MyDTI::newInstance() const {
     return new (16u) cShlParamAlchemyObj;
-}
-
-const MtDTI& uShlAlchemyObj::getDTI() const {
-    return uShlAlchemyObj::DTI;
 }
 
 uShlAlchemyObj::uShlAlchemyObj() {
@@ -129,8 +66,6 @@ uShlAlchemyObj::uShlAlchemyObj() {
 }
 
 uShlAlchemyObj::~uShlAlchemyObj() {
-    DDON_STUB("uShlAlchemyObj::~uShlAlchemyObj")
-    /* stub */
 }
 
 void uShlAlchemyObj::setup() {
@@ -228,6 +163,59 @@ void uShlAlchemyObj::updateSub() {
     }
 }
 
+void uShlAlchemyObj::updateLandHoming() {
+    const cShlParamAlchemyObj* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return;
+    }
+    
+    f32 check_length = pParam->mLimitHeight;
+    if (check_length <= 0.0f) {
+        return;
+    }
+    
+    switch (mLandHomingRno) {
+    case 0:
+    {
+        MtLineSegment ls;
+        ls.p0 = getWorldPos();
+        ls.p1 = ls.p0 - MtVector3(0.0f, check_length, 0.0f);
+        sCollision::Param param(sCollision::TYPE_ALL, sCollision::FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, sCollision::MODE_AUTO, true);
+        sCollision::TriangleInfo info;
+        param.setCollisionTarget(1, 0x20070000, 1, true);
+        if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &info, param) != 0) {
+            mLandHomingPosY = check_length + info.hit_pos.y;
+            mLandHomingRno = 1;
+        } else {
+            mLandHomingRno = 100;
+            break;
+        }
+    }
+    case 1:
+    {
+        f32 delta = mLandHomingPosY - getWorldPos().y;
+        if (delta <= 0.0f) {
+            mLandHomingRno = 100;
+            break;
+        }
+        if (delta <= pParam->mLimitHeightSpeed) {
+            mPos.y = mLandHomingPosY;
+            mLandHomingRno = 100;
+            break;
+        }
+        mPos.y += pParam->mLimitHeightSpeed;
+        break;
+    }
+    }
+}
+
+void uShlAlchemyObj::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    this->uShlBase::applyWorldOffset(offset, absolute_offset);
+    mFuwaMove.mPos.x = offset.x + mFuwaMove.mPos.x;
+    mFuwaMove.mPos.y = offset.y + mFuwaMove.mPos.y;
+    mFuwaMove.mPos.z = offset.z + mFuwaMove.mPos.z;
+}
+
 void uShlAlchemyObj::callbackDamage(cHitInfo* pInfo) {
     this->uShlBase::callbackDamage(pInfo);
     const cShlParamAlchemyObj* t0 = static_cast<const cShlParamAlchemyObj*>(mpShlParam2);
@@ -313,10 +301,6 @@ void uShlAlchemyObj::callbackDamage(cHitInfo* pInfo) {
     }
 }
 
-void uShlAlchemyObj::requestAngle(const MtQuaternion& quat) {
-    mQuat = quat;
-}
-
 void uShlAlchemyObj::progKillRequest() {
     if (static_cast<const cShlParamAlchemyObj*>(mpShlParam2) == nullptr) {
         return;
@@ -328,25 +312,6 @@ void uShlAlchemyObj::progKillRequest() {
     } else {
         requestKill();
     }
-}
-
-void uShlAlchemyObj::updateEfcHandle() {
-    this->uShlBase::updateEfcHandle();
-    if (mpEfcAreaHandle == nullptr) {
-        return;
-    }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcAreaHandle)) {
-        return;
-    }
-    mpEfcAreaHandle->mpOwner = nullptr;
-    mpEfcAreaHandle = nullptr;
-}
-
-void uShlAlchemyObj::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    this->uShlBase::applyWorldOffset(offset, absolute_offset);
-    mFuwaMove.mPos.x = offset.x + mFuwaMove.mPos.x;
-    mFuwaMove.mPos.y = offset.y + mFuwaMove.mPos.y;
-    mFuwaMove.mPos.z = offset.z + mFuwaMove.mPos.z;
 }
 
 void uShlAlchemyObj::requestActiveEffectCore() {
@@ -419,13 +384,87 @@ __attribute__((weak)) void uShlAlchemyObj::requestActiveSeCore() {
     static_cast<sSoundExt*>(v1_3)->requestSeEx(v0_2, v1_1, static_cast<MtObject*>(v0_0), mPos);
 }
 
-__attribute__((weak)) void uShlAlchemyObj::updateLandHoming() {
-    DDON_STUB("uShlAlchemyObj::updateLandHoming")
-    /* stub */
+void uShlAlchemyObj::updateEfcHandle() {
+    this->uShlBase::updateEfcHandle();
+    if (mpEfcAreaHandle == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcAreaHandle)) {
+        return;
+    }
+    mpEfcAreaHandle->mpOwner = nullptr;
+    mpEfcAreaHandle = nullptr;
 }
 
-MtObject* uShlAlchemyObj::MyDTI::newInstance() const {
-    return new (16u) uShlAlchemyObj;
+void uShlAlchemyObj::requestAngle(const MtQuaternion& quat) {
+    mQuat = quat;
+}
+
+void cShlParamAlchemyObj::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mHp", &mHp, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPushCollisionNo", &mPushCollisionNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPushGroup", &mPushGroup, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDamageActive", &mDamageActive, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "isFuwaMove", &isFuwaMove, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "fuwaPeriod", &fuwaPeriod, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "fuwaScale", &fuwaScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "fuwaRandom", &fuwaRandom, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsWaitForKill", &mIsWaitForKill, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWaitForKillFrame", &mWaitForKillFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mKillDistance", &mKillDistance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDamageCameraShake", &mDamageCameraShake, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDamageCameraShake2", &mDamageCameraShake2, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLimitHeight", &mLimitHeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLimitHeightSpeed", &mLimitHeightSpeed, 0u, 0u);
+}
+
+void cShlParamAlchemyObj::createPropertyEffect(MtPropertyList& s) {
+    this->cShlParamBase::createPropertyEffect(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mActiveEffect", &mActiveEffect, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFlgUseAreaEffect", &mFlgUseAreaEffect, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAreaEffectTime", &mAreaEffectTime, 0u, 0u);
+}
+
+void cShlParamAlchemyObj::createPropertySE(MtPropertyList& s) {
+    this->cShlParamBase::createPropertySE(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mActiveSe", &mActiveSe, 0u, 0u);
+}
+
+const MtDTI& cShlParamAlchemyObj::getDTI() const {
+    return cShlParamAlchemyObj::DTI;
+}
+
+MtDTI& cShlParamAlchemyObj::getShlDTI() const {
+    return uShlAlchemyObj::DTI;
+}
+
+void cShlParamAlchemyObj::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamAlchemyObj* pParam = static_cast<const cShlParamAlchemyObj*>(pParamBase);
+    mHp = pParam->mHp;
+    mPushCollisionNo = pParam->mPushCollisionNo;
+    mPushGroup = pParam->mPushGroup;
+    mActiveEffect = pParam->mActiveEffect;
+    mActiveSe = pParam->mActiveSe;
+    mDamageActive = pParam->mDamageActive;
+    isFuwaMove = pParam->isFuwaMove;
+    fuwaPeriod = pParam->fuwaPeriod;
+    fuwaScale = pParam->fuwaScale;
+    fuwaRandom = pParam->fuwaRandom;
+    mIsWaitForKill = pParam->mIsWaitForKill;
+    mWaitForKillFrame = pParam->mWaitForKillFrame;
+    mKillDistance = pParam->mKillDistance;
+    mFlgUseAreaEffect = pParam->mFlgUseAreaEffect;
+    mAreaEffectTime = pParam->mAreaEffectTime;
+    mDamageCameraShake = pParam->mDamageCameraShake;
+    mDamageCameraShake2 = pParam->mDamageCameraShake2;
+    mLimitHeight = pParam->mLimitHeight;
+    mLimitHeightSpeed = pParam->mLimitHeightSpeed;
+}
+
+const MtDTI& uShlAlchemyObj::getDTI() const {
+    return uShlAlchemyObj::DTI;
 }
 
 inline uShlAlchemyObj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

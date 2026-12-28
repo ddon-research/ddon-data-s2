@@ -164,7 +164,45 @@ inline void* rCollisionObj::cPartsData::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtGeometry3D.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* rCollisionObj::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline MtGeomConvex& rCollisionObj::getPartsConvex(u32 PartsIndex, u32 ConvexID) {
+    // unproven
+    return mpPartsData[PartsIndex].getConvex(ConvexID);
+}
+
+inline u32 rCollisionObj::getPartsConvexNum(u32 PartsIndex) {
+    // unproven
+    return mpPartsData[PartsIndex].getConvexNum();
+}
+
+inline void* rCollisionObj::memAlloc(u32 s) {
+    return getAllocator()->memAlloc(s, 16u);
+}
+
+inline void rCollisionObj::memFree(void* padr) {
+    getAllocator()->memFree(padr);
+}
+
+inline MtGeomConvex& rCollisionObj::cPartsData::getConvex(u32 id) {
+    // unproven
+    return *static_cast<MtGeomConvex*>(mConvexArray.at(id));
+}
+
+inline u32 rCollisionObj::cPartsData::getConvexNum() {
+    // unproven
+    return mConvexArray.size();
+}
+
+inline void* rCollisionObj::cPartsData::memAlloc(size_t s) {
+    return MtMemoryAllocator::getAllocator(DTI)->memAlloc(s, 16u);
+}
 
 inline void* rCollisionObj::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rCollisionObj::DTI)->memAlloc(sz, align, ::rCollisionObj::DTI.::MtDTI::mID);

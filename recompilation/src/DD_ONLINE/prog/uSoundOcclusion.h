@@ -562,6 +562,14 @@ inline uSoundOcclusion::cOcclusionGroupManager::cOcclusionGroupManager() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cZoneContents.h"
 
+inline void cSoundOcclusionLayoutInfo::setBoundingBoxIndex(u16 index) {
+    mBoundingBoxIndex = index;
+}
+
+inline void cSoundOcclusionLayoutInfo::setUseType(cSoundOcclusionLayoutInfo::USE_TYPE type) {
+    mUseType = type;
+}
+
 inline nSoundOcclusion::cFreeWorkContents::cFreeWorkContents() {
     cZoneContents::setContentsName("FreeWork");
     for (u32 i = 0; i < 4; ++i) {
@@ -571,6 +579,50 @@ inline nSoundOcclusion::cFreeWorkContents::cFreeWorkContents() {
 
 inline void* nSoundOcclusion::cFreeWorkContents::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nSoundOcclusion::cFreeWorkContents::DTI)->memAlloc(sz, align, ::nSoundOcclusion::cFreeWorkContents::DTI.::MtDTI::getID());
+}
+
+inline MtVector3 uSoundOcclusion::cBoundingBox::checkGetMax(const MtVector3& a, const MtVector3& b, const MtVector3& c, const MtVector3& d) const {
+    const MtVector3 maxAB = a.maximize(b);
+    const MtVector3 maxCD = c.maximize(d);
+    return maxAB.maximize(maxCD);
+}
+
+inline MtVector3 uSoundOcclusion::cBoundingBox::checkGetMin(const MtVector3& a, const MtVector3& b, const MtVector3& c, const MtVector3& d) const {
+    const MtVector3 minAB = a.minimize(b);
+    const MtVector3 minCD = c.minimize(d);
+    return minAB.minimize(minCD);
+}
+
+inline void uSoundOcclusion::cBoundingBox::createDynamicBoundingBox(cZoneLayout* pZone) {
+    if (!pZone) {
+        return;
+    }
+    u32 pairWorkNum;
+    PairWork* pairWork = createPairWork(pZone, true, &pairWorkNum);
+    if (mpDynamicBoundingArray) {
+        delete[] mpDynamicBoundingArray;
+        mpDynamicBoundingArray = nullptr;
+    }
+    mpDynamicBoundingArray = createBoundingBox(pZone, pairWork, pairWorkNum, &mDynamicBoundingNum);
+    delete[] pairWork;
+}
+
+inline uSoundOcclusion::cBoundingBox::BoundingWork* uSoundOcclusion::cBoundingBox::getDynamicBounding() {
+    return mpDynamicBoundingArray;
+}
+
+inline u16 uSoundOcclusion::cBoundingBox::getDynamicBoundingNum() {
+    return mDynamicBoundingNum;
+}
+
+inline uSoundOcclusion::cBoundingBox::BoundingWork::BoundingWork() {
+    for (u32 i = 0; i < 2; ++i) {
+        PairIndex[i] = 0xFFFFFFFF;
+    }
+}
+
+inline void* uSoundOcclusion::cBoundingBox::BoundingWork::operator new[](size_t sz) {
+    return MtMemory::getAllocator(14)->memAlloc(sz, 16);
 }
 
 inline uSoundOcclusion::cBoundingBox::PairWork::PairWork() {
@@ -583,6 +635,27 @@ inline uSoundOcclusion::cBoundingBox::PairWork::PairWork() {
 
 inline void* uSoundOcclusion::cBoundingBox::PairWork::operator new[](size_t sz) {
     return MtMemory::getAllocator(14)->memAlloc(sz, 16);
+}
+
+inline MtAllocator* uSoundOcclusion::cHollowManager::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline u32 uSoundOcclusion::cHollowManager::getZoneLayoutIndex(u32 ArrayIndex) const {
+    return mpIndexArray[ArrayIndex];
+}
+
+inline u32 uSoundOcclusion::cHollowManager::getZoneLayoutIndexNum() const {
+    return mIndexArrayNum;
+}
+
+inline void uSoundOcclusion::cHollowManager::operator delete[](void* p_addr) {
+    getAllocator()->memFree(p_addr);
+}
+
+inline void uSoundOcclusion::cHollowManager::setMaxVolumeRate(s32 rate) {
+    mMaxVolumeRate = rate;
 }
 
 inline void cSoundOcclusionLayoutInfo::operator delete(void* p_addr) {

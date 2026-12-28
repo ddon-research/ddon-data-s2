@@ -322,9 +322,58 @@ inline void* uGUIEmblemEdit::cColor::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
 
+inline void uGUIEmblemEdit::setMode(uGUIEmblemEdit::MODE mode) {
+    if (mMode == mode) {
+        return;
+    }
+    const bool is_mode_menu = mode == MODE_MENU;
+    if (is_mode_menu) {
+        for (u32 i = CONTROL_POS_V; i < CONTROL_TAB; i++) {
+            mControlMgr.enablePadControl(i);
+        }
+    } else {
+        for (u32 i = CONTROL_POS_V; i < CONTROL_TAB; i++) {
+            mControlMgr.disablePadControl(i);
+        }
+    }
+    if (is_mode_menu) {
+        mTab.setCtrlable(false);
+        mControlMgr.disablePadControl(CONTROL_TAB);
+        if (mpMatrixCtrl != nullptr) {
+            mpMatrixCtrl->setCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    } else {
+        mTab.setCtrlable(true);
+        mControlMgr.enablePadControl(CONTROL_TAB);
+        if (mpMatrixCtrl != nullptr) {
+            mpMatrixCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    }
+    mMode = mode;
+}
+
+inline uGUIEmblemEdit::cColor::cColor() : mpINST_fix_color(nullptr), mpOBJ_fix_color_f_color(nullptr), mColor(MtColor::White) {
+}
+
+inline MtAllocator* uGUIEmblemEdit::cColor::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIEmblemEdit::cColor::DTI);
+}
+
+inline void* uGUIEmblemEdit::cColor::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIEmblemEdit::cColor::DTI.::MtDTI::getID());
+}
+
 inline uGUIEmblemEdit::cGUIPageListPartsType::cGUIPageListPartsType() {
     PartsParam parts_param_init = {};
     mPartsParams.fill(parts_param_init);
+}
+
+inline MtAllocator* uGUIEmblemEdit::cGUIPageListPartsType::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIEmblemEdit::cGUIPageListPartsType::DTI);
+}
+
+inline void* uGUIEmblemEdit::cGUIPageListPartsType::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIEmblemEdit::cGUIPageListPartsType::DTI.::MtDTI::getID());
 }
 
 inline void* uGUIEmblemEdit::operator new(size_t sz, u32 align) {

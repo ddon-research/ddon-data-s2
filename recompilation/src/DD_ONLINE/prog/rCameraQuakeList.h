@@ -161,35 +161,16 @@ inline void cQuakeParam::operator delete(void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
-inline void* cQuakeParam::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::cQuakeParam::DTI)->memAlloc(sz, align, ::cQuakeParam::DTI.::MtDTI::getID());
+inline cQuakeParam::cQuakeParam() : mHeadTime(0.0f), mMainTime(0.0f), mTailTime(0.0f), mMagnitude(MtVector3::Zero), mPos(MtVector3::Zero), mRadius(0.0f), mSpread(0.0f), mDamping(0.0f), mPeriod(0.0f), mRoll(0.0f), mBalance(0.0f), mbAsync(false), mCamera1QuakeTime(0.1f), mTarget1QuakeTime(0.1f), mRoll1QuakeTime(0.1f), mRandDrop(0.5f), mHeadCurve(1), mTailCurve(1) {
 }
 
-inline cQuakeParam::cQuakeParam() {
-    this->mTailTime = 0.0f;
-    this->mHeadTime = 0.0f;
-    this->mMainTime = 0.0f;
-    this->mMagnitude.x = ::MtVector3::Zero.x;
-    this->mMagnitude.y = ::MtVector3::Zero.y;
-    this->mMagnitude.z = ::MtVector3::Zero.z;
-    this->mMagnitude.pad_ = 0.0f;
-    this->mPos.x = ::MtVector3::Zero.x;
-    this->mPos.y = ::MtVector3::Zero.y;
-    this->mPos.z = ::MtVector3::Zero.z;
-    this->mbAsync = false;
-    this->mBalance = 0.0f;
-    this->mPeriod = 0.0f;
-    this->mRoll = 0.0f;
-    this->mSpread = 0.0f;
-    this->mDamping = 0.0f;
-    this->mPos.pad_ = 0.0f;
-    this->mRadius = 0.0f;
-    this->mCamera1QuakeTime = 0.1f;
-    this->mTarget1QuakeTime = 0.1f;
-    this->mRoll1QuakeTime = 0.1f;
-    this->mRandDrop = 0.5f;
-    this->mHeadCurve = 1;
-    this->mTailCurve = 1;
+inline MtAllocator* cQuakeParam::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cQuakeParam::DTI);
+}
+
+inline void* cQuakeParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cQuakeParam::DTI)->memAlloc(sz, align, ::cQuakeParam::DTI.::MtDTI::getID());
 }
 
 inline void* rCameraQuakeList::operator new(size_t sz, u32 align) {

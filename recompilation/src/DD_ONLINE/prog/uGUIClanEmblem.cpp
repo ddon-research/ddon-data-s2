@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIClanEmblem::getDTI() const {
-    return uGUIClanEmblem::DTI;
+inline uGUIClanEmblem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClanEmblem::MyDTI uGUIClanEmblem::DTI("uGUIClanEmblem", &::uGUIBase::DTI, 2528ul, 0u, 0u);
+
+MtObject* uGUIClanEmblem::MyDTI::newInstance() const {
+    return new (16u) uGUIClanEmblem;
 }
 
 void* uGUIClanEmblem::operator new(size_t sz, u32 align) {
@@ -61,13 +65,31 @@ bool uGUIClanEmblem::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIClanEmblem::setup() {
-    DDON_STUB("uGUIClanEmblem::setup")
-    /* stub */
-}
-
 void uGUIClanEmblem::kill() {
     this->uGUIBase::kill();
+}
+
+void uGUIClanEmblem::setup() {
+    uGUIBase::setup();
+    if (!isEndLoadResource()) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(sGUIExt::PRIOGRP_MENU), true);
+    setPlay(true);
+    setDrawView(sOmManager::cClanEmblemTextureCtrl::CLAN_EMBLEM_RENDER_TARGET_VIEW);
+    cGUIInstNull* pInstNull = static_cast<cGUIInstNull*>(getInstance(10, false));
+    if (pInstNull != nullptr) {
+        pInstNull->setScaleX(1.0f);
+        pInstNull->setScaleY(1.0f);
+        pInstNull->setScaleZ(1.0f);
+    }
+    cGUIInstAnimation* pInstAnim = static_cast<cGUIInstAnimation*>(getInstance(4, false));
+    if (pInstAnim != nullptr) {
+        MtRect rc = pInstAnim->getBoundingBox2D();
+        setPos(MtVector3(rc.w() * 0.5f, rc.h() * 0.5f, 0.0f));
+    }
+    mEmblem.setup(this, getInstance(4, false), getInstance(5, false), getInstance(6, false), getInstance(9, false));
+    setNextFunc(&uGUIClanEmblem::updateMove);
 }
 
 void uGUIClanEmblem::updateMove() {
@@ -75,11 +97,7 @@ void uGUIClanEmblem::updateMove() {
     mEmblem.updateArcLoader(getDeltaTime());
 }
 
-inline uGUIClanEmblem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIClanEmblem::MyDTI uGUIClanEmblem::DTI("uGUIClanEmblem", &::uGUIBase::DTI, 2528ul, 0u, 0u);
-
-MtObject* uGUIClanEmblem::MyDTI::newInstance() const {
-    return new (16u) uGUIClanEmblem;
+const MtDTI& uGUIClanEmblem::getDTI() const {
+    return uGUIClanEmblem::DTI;
 }
 

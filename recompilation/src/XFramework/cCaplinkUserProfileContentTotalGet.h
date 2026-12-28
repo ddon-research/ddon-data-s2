@@ -116,6 +116,18 @@ inline nCaplink::UserProfileContentTotalGetReqCtx::UserProfileContentTotalGetReq
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::UserProfileContentTotalGetAns::setUserProfileContentTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::UserProfileContentTotalGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::UserProfileContentTotalGetReqCtx::JsonParser::setParent(nCaplink::UserProfileContentTotalGetReqCtx* parent) {
+    mpParent = parent;
+}
+
 inline void* nCaplink::UserProfileContentTotalGetReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::UserProfileContentTotalGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::UserProfileContentTotalGetReqCtx::DTI.::MtDTI::mID);
 }

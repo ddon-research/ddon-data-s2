@@ -21,6 +21,7 @@ class MtVector4;
 class cDraw;
 class rRenderTargetTexture;
 class rTexture;
+class sWeatherManager;
 
 // Declarations
 class sEnvMapManager;
@@ -35,6 +36,7 @@ using u32 = unsigned int;
 
 class sEnvMapManager : public cSystem
 {
+    friend class sWeatherManager;
 public:
     enum MANAGE_ENVMAP
     {
@@ -135,6 +137,7 @@ public:
 public:
     class cManageEnvMapField : public sEnvMapManager::cManageEnvMapBase
     {
+        friend class sWeatherManager;
     public:
         class MyDTI;
     public:
@@ -235,6 +238,10 @@ inline sEnvMapManager::cManageEnvMapField::~cManageEnvMapField() {
 #include "sUnitExt.h"
 #include "uResidingCallDraw.h"
 
+inline sEnvMapManager* sEnvMapManager::getInstance() {
+    return mpInstance;
+}
+
 inline void sEnvMapManager::cManageEnvMapBase::raiseUnit() {
     uResidingCallDraw* pr = new (16u) uResidingCallDraw;
     pr->setLivingAdr(&mLive);
@@ -242,6 +249,24 @@ inline void sEnvMapManager::cManageEnvMapBase::raiseUnit() {
     pr->setFix(true);
     mLive = 0xceed;
     sUnit::getInstance()->addBottom(LINE_0, pr, sUnitExt::GPT_PREPROCESS);
+}
+
+inline void sEnvMapManager::cManageEnvMapBase::update() {
+    if (bCompulsory) {
+        mUpdateState = UPDATE_COMPULSORY;
+        isDraw = true;
+    } else {
+        if (bUpdate) {
+            ++mUpdateState;
+            if (mUpdateState > UPDATE_END) {
+                mUpdateState = UPDATE_BEGIN;
+            }
+            isDraw = true;
+        }
+        isDraw = false;
+    }
+    bCompulsory = false;
+    bUpdate = false;
 }
 
 inline sEnvMapManager::cManageEnvMapField::cManageEnvMapField() {

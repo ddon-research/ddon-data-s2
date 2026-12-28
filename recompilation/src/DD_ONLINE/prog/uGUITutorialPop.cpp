@@ -32,8 +32,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUITutorialPop::getDTI() const {
-    return uGUITutorialPop::DTI;
+inline uGUITutorialPop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUITutorialPop::MyDTI uGUITutorialPop::DTI("uGUITutorialPop", &::uGUIBase::DTI, 3152ul, 0u, 0u);
+
+MtObject* uGUITutorialPop::MyDTI::newInstance() const {
+    return new (16u) uGUITutorialPop;
 }
 
 void* uGUITutorialPop::operator new(size_t sz, u32 align) {
@@ -203,9 +207,72 @@ bool uGUITutorialPop::loadResource() {
     }
 }
 
-__attribute__((weak)) void uGUITutorialPop::setup() {
-    DDON_STUB("uGUITutorialPop::setup")
-    /* stub */
+void uGUITutorialPop::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11), true);
+    setPlay(true);
+    setInstNull(static_cast<cGUIInstNull*>(getInstance(2, false)), true);
+    u32 uPageNum = sTutorialGuide::getInstance()->getGuidePageNum();
+    setObjectMessage(getObjectFromId(5, 2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 1), 0, false);
+    setObjectMessage(getObjectFromId(5, 3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 2), 0, false);
+    setObjectMessage(getObjectFromId(13, 2), sTutorialGuide::getInstance()->getGuideName(mGuideNo), 0, false);
+    mpInstLoading = getInstance(18, false);
+    if (mpInstLoading != nullptr) {
+        mpInstLoading->setVisible(true);
+    }
+    mpObjMsg = getObjectFromId(14, 2);
+    setObjectMessage(mpObjMsg, sTutorialGuide::getInstance()->getGuideMsg(mPageNo), 0, false);
+    mpObjTexImg = static_cast<cGUIObjTextureRef*>(getObjectFromId(11, 14));
+    if (mpObjTexImg != nullptr) {
+        mpObjTexImg->setVisible(false);
+    }
+    mPager.setup(this, getInstance(6, false), mPageNo, uPageNum, 0);
+    mPager.addMouseWheelTouchListInstScissorMask(22);
+    if (uPageNum <= 1) {
+        mPager.setVisible(false);
+    }
+    mCloseBtn.setup(this, getInstance(8, false), static_cast<cReferenceUICloseBtn::CloseFunc>(&uGUITutorialPop::evHLPageExit));
+    mBtnGuide.setup(this, getInstance(21, false), 0.0f);
+    mBtnGuide.addGuide(cReferenceUIBtnGuide::GUIDE_TYPE_END);
+    if (uPageNum == 0) {
+        uPageNum = 1;
+    }
+    deleteControl(mpHLPage);
+    mpHLPage = nullptr;
+    mpHLPage = createControl<cHorizontalList>(uPageNum, nullptr, uPageNum);
+    if (mpHLPage != nullptr) {
+        mpHLPage->setMessageEvent(&uGUITutorialPop::evHLPageExit, nGUIExt::TRG_CANCEL, nullptr);
+        mpHLPage->setMessageEvent(&uGUITutorialPop::evHLPageMove, nGUIExt::TRG_LEFT, nullptr);
+        mpHLPage->setMessageEvent(&uGUITutorialPop::evHLPageMove, nGUIExt::TRG_RIGHT, nullptr);
+        mpHLPage->setFocus(true);
+        mpHLPage->setLoop(false);
+        mpHLPage->setTrgLoop(false);
+        mpHLPage->setUsePresetSE(true);
+        mPager.setOwnerCtrl(mpHLPage);
+    }
+    updateDisp();
+    if (mGuideNo == sTutorialGuide::getInstance()->getDispGuideNo()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->setReqTutorialAnnounce(sGUIExt::ANNOUNCE_TYPE_TUTORIAL, false);
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSECmn(9);
+    setNextFunc(&uGUITutorialPop::updateInit);
+}
+
+u32 uGUITutorialPop::evHLPageExit(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
+}
+
+u32 uGUITutorialPop::evHLPageMove(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+void uGUITutorialPop::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITutorialPop::updateWait);
 }
 
 void uGUITutorialPop::kill() {
@@ -252,13 +319,28 @@ void uGUITutorialPop::kill() {
     }
 }
 
-__attribute__((weak)) void uGUITutorialPop::move() {
-    DDON_STUB("uGUITutorialPop::move")
-    /* stub */
-}
-
-void uGUITutorialPop::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITutorialPop::updateWait);
+void uGUITutorialPop::move() {
+    uGUIBase::move();
+    if (mImgArcTicket != sArchiveManager::INVALID_TICKET && sArchiveManager::getInstance()->isTicketLoadFinish(mImgArcTicket)) {
+        MtString tagId;
+        tagId.format("tu%06d_ID", mImgNo);
+        if (mpTexImg != nullptr) {
+            mpTexImg->release();
+            mpTexImg = nullptr;
+        }
+        mpTexImg = static_cast<rTexture*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId(tagId), rArchiveListArray::convSearchId("RES_ID_TEX"), 1, false));
+        if (mImgArcTicket != sArchiveManager::INVALID_TICKET) {
+            sArchiveManager::getInstance()->returnTicket(mImgArcTicket);
+            mImgArcTicket = sArchiveManager::INVALID_TICKET;
+        }
+        if (mpObjTexImg != nullptr) {
+            mpObjTexImg->setReferenceTexture(mpTexImg);
+            mpObjTexImg->setVisible(true);
+        }
+    }
+    if (mpObjTexImg != nullptr && mpInstLoading != nullptr) {
+        mpInstLoading->setVisible(!mpObjTexImg->isVisible());
+    }
 }
 
 void uGUITutorialPop::updateWait() {
@@ -281,40 +363,45 @@ void uGUITutorialPop::moveInput() {
 }
 
 void uGUITutorialPop::moveEvent() {
-    // Approximate from the ELF
-    if ((getInputEvent() - 52u) > 1u) {
-        if (getInputEvent() == 67) {
-            evPageMove();
-        } else {
-            if (getInputEvent() == 66) {
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITutorialPop::updateExit);
-            }
-        }
-    } else {
+    if (getInputEvent() == INPUTEVENT_NUMPAGER_CLICK_L || getInputEvent() == INPUTEVENT_NUMPAGER_CLICK_R || getInputEvent() == INPUTEVENT_MOVE) {
         evPageMove();
+    } else if (getInputEvent() == INPUTEVENT_EXIT) {
+        evPageExit();
     }
 }
 
-__attribute__((weak)) void uGUITutorialPop::evPageMove() {
-    DDON_STUB("uGUITutorialPop::evPageMove")
-    /* stub */
+void uGUITutorialPop::evPageMove() {
+    mPageNo = mpHLPage != nullptr ? mpHLPage->getCurrentPos() : 0;
+    u32 uImgNo = 0;
+    sTutorialGuide::cOpenGuideNo* pOpenGude = sTutorialGuide::getInstance()->getOpenGuideData(mGuideNo);
+    if (pOpenGude != nullptr) {
+        uImgNo = pOpenGude->getImageId(mPageNo);
+    }
+    if (mImgNo != uImgNo) {
+        mImgNo = uImgNo;
+        if (mpObjTexImg != nullptr) {
+            mpObjTexImg->setReferenceTexture(nullptr);
+            mpObjTexImg->setVisible(false);
+        }
+        if (mImgArcTicket == sArchiveManager::INVALID_TICKET && sArchiveManager::getInstance()->isTicketLoadFinish(mImgArcTicket)) {
+            if (mpTexImg != nullptr) {
+                mpTexImg->release();
+                mpTexImg = nullptr;
+            }
+        } else if (mImgArcTicket != sArchiveManager::INVALID_TICKET) {
+            sArchiveManager::getInstance()->returnTicket(mImgArcTicket);
+            mImgArcTicket = sArchiveManager::INVALID_TICKET;
+        }
+        MtString tagId;
+        tagId.format("tu%06d_ID", mImgNo);
+        mImgArcTicket = sArchiveManager::getInstance()->IssueTicket();
+        sArchiveManager::getInstance()->addTagEx(mImgArcTicket, rArchiveListArray::convTagId(tagId));
+        sArchiveManager::getInstance()->attestationTicket(mImgArcTicket);
+    }
+    updateDisp();
 }
 
-u32 uGUITutorialPop::evHLPageExit(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
-}
-
-u32 uGUITutorialPop::evHLPageMove(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-inline uGUITutorialPop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUITutorialPop::MyDTI uGUITutorialPop::DTI("uGUITutorialPop", &::uGUIBase::DTI, 3152ul, 0u, 0u);
-
-MtObject* uGUITutorialPop::MyDTI::newInstance() const {
-    return new (16u) uGUITutorialPop;
+const MtDTI& uGUITutorialPop::getDTI() const {
+    return uGUITutorialPop::DTI;
 }
 

@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::NotifyAppListGetReqCtx::getDTI() const {
-    return nCaplink::NotifyAppListGetReqCtx::DTI;
+inline nCaplink::NotifyAppListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::NotifyAppListGetReqCtx::MyDTI nCaplink::NotifyAppListGetReqCtx::DTI("NotifyAppListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
+
+MtObject* nCaplink::NotifyAppListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::NotifyAppListGetReqCtx;
 }
 
 void* nCaplink::NotifyAppListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -113,14 +117,6 @@ void nCaplink::NotifyAppListGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::NotifyAppListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::NotifyAppListGetReqCtx::MyDTI nCaplink::NotifyAppListGetReqCtx::DTI("NotifyAppListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
-
-MtObject* nCaplink::NotifyAppListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::NotifyAppListGetReqCtx;
 }
 
 void nCaplink::NotifyAppListGetReqCtx::JsonParser::beginArray() {
@@ -387,5 +383,9 @@ void nCaplink::NotifyAppListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::NotifyAppListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::NotifyAppListGetReqCtx::getDTI() const {
+    return nCaplink::NotifyAppListGetReqCtx::DTI;
 }
 

@@ -27,10 +27,17 @@
 #define DDON_STUB(name)
 #endif
 
+extern "C" int sceImeDialogInit(const SceImeDialogParam*, const SceImeParamExtended*);
 extern "C" int sceImeDialogTerm();
 
-const MtDTI& sKeyboardInterface::getDTI() const {
-    return sKeyboardInterface::DTI;
+inline sKeyboardInterface::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sKeyboardInterface::MyDTI sKeyboardInterface::DTI("sKeyboardInterface", &::cSystem::DTI, 18744ul, 0u, 0u);
+
+sKeyboardInterface* sKeyboardInterface::mpInstance;
+
+MtObject* sKeyboardInterface::MyDTI::newInstance() const {
+    return new (16u) sKeyboardInterface;
 }
 
 void* sKeyboardInterface::operator new(size_t sz, u32 align) {
@@ -112,81 +119,70 @@ __attribute__((weak)) void sKeyboardInterface::init() {
     mOption = 0;
 }
 
-__attribute__((weak)) void sKeyboardInterface::move() {
-    DDON_STUB("sKeyboardInterface::move")
-    /* stub */
+int sKeyboardInterface::KeyboardFilter(const SceImeKeycode* srcKeycode, uint16_t* outKeycode, uint32_t* outStatus, void* reserved) {
+    int result;
+    sKeyboardInterface *const instance = sKeyboardInterface::getInstance();
+    if (instance) {
+        result = cInputTextKeyboardHook::OnKeyEvent(instance->mKeyboardHook, srcKeycode, outKeycode, outStatus) ? 0 : -1;
+    } else {
+        result = -1;
+    }
+    return result;
 }
 
 void sKeyboardInterface::reset() {
 }
 
-bool sKeyboardInterface::requestOpen(u32 option, cInputTextKeyboardHook* keyboardHook) {
-    if (mMode != MODE_IDLE) {
-        return false;
-    } else {
-        mRequest = REQ_OPEN_TO_KEYBOARD;
-        mOptionReq = option;
-        mKeyboardHookReq = keyboardHook;
-        return true;
-    }
+__attribute__((weak)) void sKeyboardInterface::move() {
+    DDON_STUB("sKeyboardInterface::move")
+    /* stub */
 }
 
-bool sKeyboardInterface::requestOpenPad(u32 option, cInputTextKeyboardHook* keyboardHook) {
-    if (mMode != MODE_IDLE) {
-        return false;
+bool sKeyboardInterface::open() {
+    bool is_open = false;
+    sKeyboard::getInstance()->clearKeyState();
+    if (mIsOpenByPad) {
+        static const SceImeType sce_ime_types[] = {
+            SCE_IME_TYPE_NUMBER,
+            SCE_IME_TYPE_BASIC_LATIN,
+            SCE_IME_TYPE_DEFAULT,
+        };
+        SceImeType sce_ime_type = (mKeyboardType >= 0 && mKeyboardType < sizeof(sce_ime_types) / sizeof(sce_ime_types[0])) ? sce_ime_types[mKeyboardType] : SCE_IME_TYPE_NUMBER;
+        uint32_t sce_ime_option = 0x00000002 | 0x00000040;
+        if ((mOption & OPTION_PASSWORD) && sce_ime_type == SCE_IME_TYPE_DEFAULT) {
+            sce_ime_option |= 0x00000004;
+            sce_ime_type = SCE_IME_TYPE_BASIC_LATIN;
+        }
+        nUnicode::Copy(mResultText, mDefaultText, 0x3ff);
+        mDialogParam.type = sce_ime_type;
+        mDialogParam.option = sce_ime_option;
+        mDialogParam.maxTextLength = mMaxCharacterCount;
+        s32 res = ::sceImeDialogInit(&mDialogParam, &mParamExtended);
+        is_open = res == 0;
     } else {
-        mRequest = REQ_OPEN_TO_PAD;
-        mOptionReq = option;
-        mKeyboardHookReq = keyboardHook;
-        return true;
-    }
-}
-
-bool sKeyboardInterface::requestClose(bool isCancel) {
-    // Approximate from the ELF
-    if (static_cast<unsigned int>(mMode - 2) <= 1) {
-        return false;
-    } else {
-        if (mMode == MODE_IDLE) {
-            if (static_cast<unsigned int>(mRequest - 1) <= 1) {
-                mRequest = REQ_NONE;
-            }
-            return false;
-        } else {
-            if (static_cast<unsigned int>(mRequest - 3) > 1) {
-                mRequest = static_cast<REQUEST>(isCancel + 3);
-            }
-            return true;
+        if (sInputText::GetInstance() != nullptr) {
+            static const sInputText::MODE input_text_modes[] = {
+                sInputText::MODE_NUMBER,
+                sInputText::MODE_ASCII,
+                sInputText::MODE_JAPANESE,
+            };
+            const sInputText::MODE input_text_mode = (mKeyboardType >= 0 && mKeyboardType < sizeof(input_text_modes) / sizeof(input_text_modes[0])) ? input_text_modes[mKeyboardType] : sInputText::MODE_NUMBER;
+            const bool is_ime_on = input_text_mode == sInputText::MODE_JAPANESE;
+            const bool is_password = (mOption & OPTION_PASSWORD) != 0;
+            is_open = sInputText::GetInstance()->startInput(mDefaultText, mMaxCharacterCount, input_text_mode, is_ime_on, is_password, mKeyboardHook);
         }
     }
-}
-
-void sKeyboardInterface::setKeyboardSetting(sKeyboardInterface::KEYBOARD_TYPE keyboardType, MT_CTSTR titleText, MT_CTSTR defaultText, s32 maxCharacterCount) {
-    mKeyboardType = keyboardType;
-    nUnicode::ConvertUtf8toUcs16(&mTitleText[0], titleText, (static_cast<unsigned int>(maxCharacterCount) <= 1023) ? static_cast<unsigned int>(maxCharacterCount) : 1023u);
-    nUnicode::ConvertUtf8toUcs16(&mDefaultText[0], defaultText, (static_cast<unsigned int>(maxCharacterCount) <= 1023) ? static_cast<unsigned int>(maxCharacterCount) : 1023u);
-    mMaxCharacterCount = (static_cast<unsigned int>(maxCharacterCount) <= 1023) ? static_cast<unsigned int>(maxCharacterCount) : 1023u;
-}
-
-bool sKeyboardInterface::isBusy() const {
-    return (mMode != MODE_IDLE) || (mRequest != REQ_NONE);
-}
-
-bool sKeyboardInterface::isRunning() const {
-    return mMode == MODE_RUNNING;
-}
-
-bool sKeyboardInterface::isClosing() const {
-    return ((static_cast<unsigned int>(mMode) & 0xFFFFFFFEu) == 2) || (static_cast<unsigned int>(mRequest - 3) <= 1);
-}
-
-bool sKeyboardInterface::isSoftwareKeyboard() const {
-    return mIsOpenByPad;
-}
-
-__attribute__((weak)) bool sKeyboardInterface::open() {
-    DDON_STUB("sKeyboardInterface::open")
-    return {};
+    if (is_open) {
+        if (sGUI::getInstance() != nullptr) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setInputState(true);
+        }
+        sKeyboard::getInstance()->setActive(false);
+        sKeyboard::getInstance()->clearKeyState();
+        mResult = RESULT_NONE;
+        return true;
+    }
+    mResult = RESULT_CANCEL;
+    return false;
 }
 
 void sKeyboardInterface::close(bool isCancel) {
@@ -213,18 +209,85 @@ void sKeyboardInterface::close(bool isCancel) {
     mKeyboardHook = nullptr;
 }
 
-__attribute__((weak)) int sKeyboardInterface::KeyboardFilter(const SceImeKeycode* srcKeycode, uint16_t* outKeycode, uint32_t* outStatus, void* reserved) {
-    DDON_STUB("sKeyboardInterface::KeyboardFilter")
-    return {};
+bool sKeyboardInterface::requestOpen(u32 option, cInputTextKeyboardHook* keyboardHook) {
+    if (mMode != MODE_IDLE) {
+        return false;
+    } else {
+        mRequest = REQ_OPEN_TO_KEYBOARD;
+        mOptionReq = option;
+        mKeyboardHookReq = keyboardHook;
+        return true;
+    }
 }
 
-inline sKeyboardInterface::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool sKeyboardInterface::requestOpenPad(u32 option, cInputTextKeyboardHook* keyboardHook) {
+    if (mMode != MODE_IDLE) {
+        return false;
+    } else {
+        mRequest = REQ_OPEN_TO_PAD;
+        mOptionReq = option;
+        mKeyboardHookReq = keyboardHook;
+        return true;
+    }
+}
 
-sKeyboardInterface::MyDTI sKeyboardInterface::DTI("sKeyboardInterface", &::cSystem::DTI, 18744ul, 0u, 0u);
+bool sKeyboardInterface::requestClose(bool isCancel) {
+    bool is_close = false;
+    const MODE mode = mMode;
+    const REQUEST request = mRequest;
+    switch (mode) {
+    case MODE_CLOSE:
+    case MODE_CANCELED:
+        break;
+    case MODE_IDLE:
+        switch (request) {
+        case REQ_OPEN_TO_KEYBOARD:
+        case REQ_OPEN_TO_PAD:
+            mRequest = REQ_NONE;
+            break;
+        default:
+            break;
+        }
+        break;
+    default:
+        switch (request) {
+        case REQ_FORCE_CLOSE:
+        case REQ_FORCE_CANCEL:
+            break;
+        default:
+            mRequest = isCancel ? REQ_FORCE_CANCEL : REQ_FORCE_CLOSE;
+            break;
+        }
+        is_close = true;
+        break;
+    }
+    return is_close;
+}
 
-sKeyboardInterface* sKeyboardInterface::mpInstance;
+void sKeyboardInterface::setKeyboardSetting(sKeyboardInterface::KEYBOARD_TYPE keyboardType, MT_CTSTR titleText, MT_CTSTR defaultText, s32 maxCharacterCount) {
+    mKeyboardType = keyboardType;
+    nUnicode::ConvertUtf8toUcs16(&mTitleText[0], titleText, (static_cast<unsigned int>(maxCharacterCount) <= 1023) ? static_cast<unsigned int>(maxCharacterCount) : 1023u);
+    nUnicode::ConvertUtf8toUcs16(&mDefaultText[0], defaultText, (static_cast<unsigned int>(maxCharacterCount) <= 1023) ? static_cast<unsigned int>(maxCharacterCount) : 1023u);
+    mMaxCharacterCount = (static_cast<unsigned int>(maxCharacterCount) <= 1023) ? static_cast<unsigned int>(maxCharacterCount) : 1023u;
+}
 
-MtObject* sKeyboardInterface::MyDTI::newInstance() const {
-    return new (16u) sKeyboardInterface;
+bool sKeyboardInterface::isBusy() const {
+    return (mMode != MODE_IDLE) || (mRequest != REQ_NONE);
+}
+
+bool sKeyboardInterface::isRunning() const {
+    return mMode == MODE_RUNNING;
+}
+
+bool sKeyboardInterface::isClosing() const {
+    return ((static_cast<unsigned int>(mMode) & 0xFFFFFFFEu) == 2) || (static_cast<unsigned int>(mRequest - 3) <= 1);
+}
+
+bool sKeyboardInterface::isSoftwareKeyboard() const {
+    return mIsOpenByPad;
+}
+
+const MtDTI& sKeyboardInterface::getDTI() const {
+    return sKeyboardInterface::DTI;
 }
 

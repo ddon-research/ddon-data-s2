@@ -35,90 +35,74 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sPrimitive::getDTI() const {
-    return sPrimitive::DTI;
+inline sPrimitive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sPrimitive::MyDTI sPrimitive::DTI("sPrimitive", &::cSystem::DTI, 528ul, 0u, 0u);
+
+sPrimitive* sPrimitive::mpInstance;
+
+MtObject* sPrimitive::MyDTI::newInstance() const {
+    return new (16u) sPrimitive;
 }
 
 void* sPrimitive::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sPrimitive::DTI)->memAlloc(sz, align, sPrimitive::DTI.mID);
 }
 
-cPrim* sPrimitive::getCPrim(cDraw* p_draw, sPrimitive::ePrimType type, cUnit* p_unit) {
-    cPrim* t0 = mpPrim[p_draw->mJobThreadIndex];
-    t0->setCDraw(p_draw);
-    t0->mDispLevel = (type == TYPE_SCREEN) ? 23u : 17u;
-    t0->mSubPriority = static_cast<unsigned int>(reinterpret_cast<unsigned long>(p_unit) >> 8);
-    return t0;
+sPrimitive::sPrimitive(u32 vb_size, u32 tag_size) : mState(0), mScreenLayout(0), mVirtualScrW(1280), mVirtualScrH(720), mNumOfPrim(0), mpTexHandleMgr(nullptr), mpBufferMgr(nullptr), mpTagManager(nullptr), mpDistortionTex(nullptr), mReductionDist(100), mNearStart(0.0f), mNearEnd(0.0f), mFarStart(0.0f), mFarEnd(0.0f), mVolumeScale(0.0f), mIntensityScale(1.0f), mParallaxFadeStart(800.0f), mParallaxFadeEnd(1000.0f), mParallaxMinLoop(4), mParallaxMaxLoop(64), mPrimModelLtNum(8), mPrimAlphaClip(0.001f), mDepthCmpLimit(1.0f), mPrimStencilFunc(STENCIL_FUNC_EQ), mPrimStencilRef(0), mUseMTDraw(true), mParallaxEnable(true), mVolumeEnable(true), mAutoReduction(false), mDrawPrimitive(true), mDepthDiv(4), mRefractZBlur(1.0f), mRefractZThreshold(0.0f), mScreenPassLayer(0), mSceneClampRange(0.05f), mSceneClampType(1) {
+    mOcclusionVTF = true;
+    mNearStart = 256.0f;
+    mNearEnd = 512.0f;
+    mFarStart = 1024.0f;
+    mFarEnd = 2048.0f;
+    mVolumeScale = 10.0f;
+    mParallaxScale = 1.0f;
+    for (u32 ui = 0; ui < 6; ui++) {
+        mpPrim[ui] = nullptr;
+    }
+    memset(mDivTag, 0, sizeof(mDivTag));
+    initPrimitiveSys(vb_size, tag_size);
 }
 
-cPrim* sPrimitive::getCPrim(cDraw* p_draw, nDraw::PASS_TYPE pass, cUnit* p_unit) {
-    cPrim* p_prim = mpPrim[p_draw->mJobThreadIndex];
-    p_prim->setCDraw(p_draw);
-    p_prim->mDispLevel = static_cast<u32>(pass & 31);
-    p_prim->mSubPriority = static_cast<unsigned int>(reinterpret_cast<unsigned long>(p_unit) >> 8);
-    return p_prim;
+sPrimitive::~sPrimitive() {
+    lock();
+    for (u32 ui = 0; ui < 6; ui++) {
+        if (mpPrim[ui] != nullptr) {
+            delete mpPrim[ui];
+            mpPrim[ui] = nullptr;
+        }
+    }
+    if (mpTexHandleMgr != nullptr) {
+        delete mpTexHandleMgr;
+        mpTexHandleMgr = nullptr;
+    }
+    if (mpBufferMgr != nullptr) {
+        delete mpBufferMgr;
+        mpBufferMgr = nullptr;
+    }
+    if (mpTagManager != nullptr) {
+        delete mpTagManager;
+        mpTagManager = nullptr;
+    }
+    mState = STATE_TERMINATED;
+    unlock();
 }
 
 void sPrimitive::begin() {
-    // Approximate from the ELF
-    u32 job_num = (sMain::mpInstance)->mJobThreadNum;
-    mpTagManager->assignTags(&mpPrim[0], job_num);
-    u32 ui;
-    if (job_num == 0) {
-        ui = job_num;
-    } else {
-        u32 v0_3 = job_num;
-        for (cPrim* * p0_10 = &mpPrim[0];;) {
-            (*p0_10)->cPrim::clear();
-            if ((v0_3 - 1u) != 0) {
-                v0_3 += 0xFFFFFFFFu;
-                p0_10 += 1;
-            } else {
-                break;
-            }
-        }
-        ui = job_num;
+    u32 job_num = sMain::getInstance()->getJobThreadNum();
+    mpTagManager->assignTags(mpPrim, job_num);
+    for (u32 ui = 0; ui < job_num; ui++) {
+        mpPrim[ui]->clear();
     }
-    for (;;) {
-        if (ui >= mNumOfPrim) {
-            break;
-        } else {
-            cPrimTagList* t0 = mpPrim[ui]->mpPrimTagList;
-            t0->mTagSize = 0;
-            t0->mpSorted = nullptr;
-            t0->mpTags = nullptr;
-            t0->clearTag();
-            mpPrim[ui]->cPrim::clear();
-            ui += 1u;
-        }
+    for (u32 ui = job_num; ui < mNumOfPrim; ui++) {
+        mpPrim[ui]->setTagMemory(0, nullptr, nullptr);
+        mpPrim[ui]->clear();
     }
-    mpTexHandleMgr->mUsedTex = 1;
-    cPrimBufferManager* t1 = mpBufferMgr;
-    t1->mpCurrentPtr = t1->mpBuffer;
-    t1->mCurrentSize = 0;
+    mpTexHandleMgr->clear();
+    mpBufferMgr->clear();
 }
 
 void sPrimitive::end() {
-}
-
-s32 sPrimitive::beginBranch(cDraw* p_draw, cDraw* sub_draw, u32 nsub_draw, bool use_vscr) {
-    if (nsub_draw == 0) {
-        const u32 thread_idx = p_draw->getJobThreadIndex();
-        s32 ret = 0;
-        ret = mpPrim[thread_idx]->push(use_vscr);
-        return ret;
-    }
-    bool ret = true;
-    for (u32 ui = 0; ui < mNumOfPrim; ui++) {
-        const s32 stat = mpPrim[ui]->push(use_vscr);
-        ret &= stat == 0;
-    }
-    return ret ? 0 : 1;
-}
-
-__attribute__((weak)) s32 sPrimitive::endBranch(cDraw* p_draw, cDraw* sub_draw, u32 nsub_draw) {
-    DDON_STUB("sPrimitive::endBranch")
-    return {};
 }
 
 void sPrimitive::initPrimitiveSys(u32 vb_size, u32 tag_size) {
@@ -218,6 +202,45 @@ void sPrimitive::termPrimitiveSys() {
     abort();
 }
 
+cPrim* sPrimitive::getCPrim(cDraw* p_draw, sPrimitive::ePrimType type, cUnit* p_unit) {
+    cPrim* t0 = mpPrim[p_draw->mJobThreadIndex];
+    t0->setCDraw(p_draw);
+    t0->mDispLevel = (type == TYPE_SCREEN) ? 23u : 17u;
+    t0->mSubPriority = static_cast<unsigned int>(reinterpret_cast<unsigned long>(p_unit) >> 8);
+    return t0;
+}
+
+cPrim* sPrimitive::getCPrim(cDraw* p_draw, nDraw::PASS_TYPE pass, cUnit* p_unit) {
+    cPrim* p_prim = mpPrim[p_draw->mJobThreadIndex];
+    p_prim->setCDraw(p_draw);
+    p_prim->mDispLevel = static_cast<u32>(pass & 31);
+    p_prim->mSubPriority = static_cast<unsigned int>(reinterpret_cast<unsigned long>(p_unit) >> 8);
+    return p_prim;
+}
+
+__attribute__((weak)) void sPrimitive::drawJob(cDraw* p_draw, sPrimitive::DrawInfo* p_info) {
+    DDON_STUB("sPrimitive::drawJob")
+    /* stub */
+}
+
+__attribute__((weak)) u32 sPrimitive::drawTags(cDraw* p_draw, u32 disp_lv, const nPrim::Material& mat, cPrimTagList::IndexTag* p_tag, u32 num, u32 vnum, u32 inum, u32 base_priority, nPrim::MetaDataHeader* old_header, nPrim::MetaDataHeader* curr_header, bool reduction, u32 r_dist) {
+    DDON_STUB("sPrimitive::drawTags")
+    return {};
+}
+
+void sPrimitive::clearTag() {
+    mpPrim[0]->cPrim::clear();
+    mpPrim[1]->cPrim::clear();
+    mpPrim[2]->cPrim::clear();
+    mpPrim[3]->cPrim::clear();
+    mpPrim[4]->cPrim::clear();
+    mpPrim[5]->cPrim::clear();
+}
+
+MtUI* sPrimitive::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
+}
+
 void sPrimitive::createProperty(MtPropertyList& prop_list) {
     this->cSystem::createProperty(prop_list);
     prop_list << MtProperty(static_cast<MtObject*>(this), "mOcclusionVTF", &mOcclusionVTF, 3u, 0u);
@@ -253,127 +276,43 @@ void sPrimitive::createProperty(MtPropertyList& prop_list) {
     prop_list << MtProperty(static_cast<MtObject*>(this), "mVirtualScrH", &mVirtualScrH, 0u, 0u);
 }
 
-MtUI* sPrimitive::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
-}
-
-u32 sPrimitive::reserveTex(nPrim::Texture* * p_tex, u32* idx, u32 num_tex) {
-    // Approximate from the ELF
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-        }
-        cPrimTexHandleManager* t0 = mpTexHandleMgr;
-        u32 t1 = t0->mTextureMax;
-        u32 t2 = t0->mUsedTex;
-        if (t2 < t1) {
-            *p_tex = &t0->mpTexture[t2];
-            *idx = t2;
-            t0->mUsedTex = num_tex + t0->mUsedTex;
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return (t1 < (num_tex + t2)) ? (t1 - t2) : num_tex;
-        } else {
-            *p_tex = nullptr;
-            *idx = 0;
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return 0;
-        }
-    } else {
-        cPrimTexHandleManager* t0 = mpTexHandleMgr;
-        u32 t1 = t0->mTextureMax;
-        u32 t2 = t0->mUsedTex;
-        if (t2 < t1) {
-            *p_tex = &t0->mpTexture[t2];
-            *idx = t2;
-            t0->mUsedTex = num_tex + t0->mUsedTex;
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return (t1 < (num_tex + t2)) ? (t1 - t2) : num_tex;
-        } else {
-            *p_tex = nullptr;
-            *idx = 0;
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return 0;
-        }
+s32 sPrimitive::beginBranch(cDraw* p_draw, cDraw* sub_draw, u32 nsub_draw, bool use_vscr) {
+    if (nsub_draw == 0) {
+        const u32 thread_idx = p_draw->getJobThreadIndex();
+        s32 ret = 0;
+        ret = mpPrim[thread_idx]->push(use_vscr);
+        return ret;
     }
-}
-
-u32 sPrimitive::reserveBuffer(void* * ptr, u32 size) {
-    // Approximate from the ELF
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-        }
-        cPrimBufferManager* t0 = mpBufferMgr;
-        *ptr = nullptr;
-        if (t0->mpBuffer != nullptr) {
-            u32 t1 = t0->mCurrentSize;
-            u32 t2 = t0->mTotalSize;
-            *ptr = t0->mpCurrentPtr;
-            t0->mpCurrentPtr = static_cast<void*>(static_cast<char*>(t0->mpCurrentPtr) + ((t2 < (size + t1)) ? (t2 - t1) : size));
-            t0->mCurrentSize = t1 + ((t2 < (size + t1)) ? (t2 - t1) : size);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return (t2 < (size + t1)) ? (t2 - t1) : size;
-        } else {
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return 0;
-        }
-    } else {
-        cPrimBufferManager* t0 = mpBufferMgr;
-        *ptr = nullptr;
-        if (t0->mpBuffer != nullptr) {
-            u32 t1 = t0->mCurrentSize;
-            u32 t2 = t0->mTotalSize;
-            *ptr = t0->mpCurrentPtr;
-            t0->mpCurrentPtr = static_cast<void*>(static_cast<char*>(t0->mpCurrentPtr) + ((t2 < (size + t1)) ? (t2 - t1) : size));
-            t0->mCurrentSize = t1 + ((t2 < (size + t1)) ? (t2 - t1) : size);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return (t2 < (size + t1)) ? (t2 - t1) : size;
-        } else {
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return 0;
-        }
+    bool ret = true;
+    for (u32 ui = 0; ui < mNumOfPrim; ui++) {
+        const s32 stat = mpPrim[ui]->push(use_vscr);
+        ret &= stat == 0;
     }
+    return ret ? 0 : 1;
 }
 
-__attribute__((weak)) void sPrimitive::drawJob(cDraw* p_draw, sPrimitive::DrawInfo* p_info) {
-    DDON_STUB("sPrimitive::drawJob")
-    /* stub */
+__attribute__((weak)) s32 sPrimitive::endBranch(cDraw* p_draw, cDraw* sub_draw, u32 nsub_draw) {
+    DDON_STUB("sPrimitive::endBranch")
+    return {};
 }
 
 __attribute__((weak)) u32 sPrimitive::changeMaterial(cDraw* p_draw, const nPrim::Material& new_mat, nPrim::MetaDataHeader* old_header, nPrim::MetaDataHeader* new_header) {
     DDON_STUB("sPrimitive::changeMaterial")
+    return {};
+}
+
+__attribute__((weak)) u32 sPrimitive::setPrimitiveExtFunc(cDraw* p_draw, const nPrim::Material& mat) {
+    DDON_STUB("sPrimitive::setPrimitiveExtFunc")
+    return {};
+}
+
+__attribute__((weak)) u32 sPrimitive::setPrimitiveFogFunc(cDraw* p_draw, const nPrim::Material& mat, u32 ex) {
+    DDON_STUB("sPrimitive::setPrimitiveFogFunc")
+    return {};
+}
+
+__attribute__((weak)) u32 sPrimitive::setPrimitiveTexFunc(cDraw* p_draw, const nPrim::Material& mat, u32 ex) {
+    DDON_STUB("sPrimitive::setPrimitiveTexFunc")
     return {};
 }
 
@@ -504,81 +443,21 @@ __attribute__((weak)) void sPrimitive::setMetaData(cDraw* p_draw, const nPrim::M
     /* stub */
 }
 
-void sPrimitive::clearTag() {
-    mpPrim[0]->cPrim::clear();
-    mpPrim[1]->cPrim::clear();
-    mpPrim[2]->cPrim::clear();
-    mpPrim[3]->cPrim::clear();
-    mpPrim[4]->cPrim::clear();
-    mpPrim[5]->cPrim::clear();
+const MtDTI& sPrimitive::getDTI() const {
+    return sPrimitive::DTI;
 }
 
-__attribute__((weak)) u32 sPrimitive::drawTags(cDraw* p_draw, u32 disp_lv, const nPrim::Material& mat, cPrimTagList::IndexTag* p_tag, u32 num, u32 vnum, u32 inum, u32 base_priority, nPrim::MetaDataHeader* old_header, nPrim::MetaDataHeader* curr_header, bool reduction, u32 r_dist) {
-    DDON_STUB("sPrimitive::drawTags")
-    return {};
-}
-
-__attribute__((weak)) u32 sPrimitive::setPrimitiveExtFunc(cDraw* p_draw, const nPrim::Material& mat) {
-    DDON_STUB("sPrimitive::setPrimitiveExtFunc")
-    return {};
-}
-
-__attribute__((weak)) u32 sPrimitive::setPrimitiveFogFunc(cDraw* p_draw, const nPrim::Material& mat, u32 ex) {
-    DDON_STUB("sPrimitive::setPrimitiveFogFunc")
-    return {};
-}
-
-__attribute__((weak)) u32 sPrimitive::setPrimitiveTexFunc(cDraw* p_draw, const nPrim::Material& mat, u32 ex) {
-    DDON_STUB("sPrimitive::setPrimitiveTexFunc")
-    return {};
-}
-
-sPrimitive::sPrimitive(u32 vb_size, u32 tag_size) : mState(0), mScreenLayout(0), mVirtualScrW(1280), mVirtualScrH(720), mNumOfPrim(0), mpTexHandleMgr(nullptr), mpBufferMgr(nullptr), mpTagManager(nullptr), mpDistortionTex(nullptr), mReductionDist(100), mNearStart(0.0f), mNearEnd(0.0f), mFarStart(0.0f), mFarEnd(0.0f), mVolumeScale(0.0f), mIntensityScale(1.0f), mParallaxFadeStart(800.0f), mParallaxFadeEnd(1000.0f), mParallaxMinLoop(4), mParallaxMaxLoop(64), mPrimModelLtNum(8), mPrimAlphaClip(0.001f), mDepthCmpLimit(1.0f), mPrimStencilFunc(STENCIL_FUNC_EQ), mPrimStencilRef(0), mUseMTDraw(true), mParallaxEnable(true), mVolumeEnable(true), mAutoReduction(false), mDrawPrimitive(true), mDepthDiv(4), mRefractZBlur(1.0f), mRefractZThreshold(0.0f), mScreenPassLayer(0), mSceneClampRange(0.05f), mSceneClampType(1) {
-    mOcclusionVTF = true;
-    mNearStart = 256.0f;
-    mNearEnd = 512.0f;
-    mFarStart = 1024.0f;
-    mFarEnd = 2048.0f;
-    mVolumeScale = 10.0f;
-    mParallaxScale = 1.0f;
-    for (u32 ui = 0; ui < 6; ui++) {
-        mpPrim[ui] = nullptr;
-    }
-    memset(mDivTag, 0, sizeof(mDivTag));
-    initPrimitiveSys(vb_size, tag_size);
-}
-
-sPrimitive::~sPrimitive() {
+u32 sPrimitive::reserveBuffer(void* * ptr, u32 size) {
     lock();
-    for (u32 ui = 0; ui < 6; ui++) {
-        if (mpPrim[ui] != nullptr) {
-            delete mpPrim[ui];
-            mpPrim[ui] = nullptr;
-        }
-    }
-    if (mpTexHandleMgr != nullptr) {
-        delete mpTexHandleMgr;
-        mpTexHandleMgr = nullptr;
-    }
-    if (mpBufferMgr != nullptr) {
-        delete mpBufferMgr;
-        mpBufferMgr = nullptr;
-    }
-    if (mpTagManager != nullptr) {
-        delete mpTagManager;
-        mpTagManager = nullptr;
-    }
-    mState = STATE_TERMINATED;
+    u32 ret = mpBufferMgr->reserveBuffer(ptr, size);
     unlock();
+    return ret;
 }
 
-inline sPrimitive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sPrimitive::MyDTI sPrimitive::DTI("sPrimitive", &::cSystem::DTI, 528ul, 0u, 0u);
-
-sPrimitive* sPrimitive::mpInstance;
-
-MtObject* sPrimitive::MyDTI::newInstance() const {
-    return new (16u) sPrimitive;
+u32 sPrimitive::reserveTex(nPrim::Texture* * p_tex, u32* idx, u32 num_tex) {
+    lock();
+    s32 ret = mpTexHandleMgr->reserveTex(p_tex, idx, num_tex);
+    unlock();
+    return ret;
 }
 

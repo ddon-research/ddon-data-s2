@@ -511,6 +511,25 @@ inline void* AHShapeBoxRotate::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::AHShapeBoxRotate::DTI.getID());
 }
 
+inline MtVector3 AHShapePolygon::getPos(u32 posNo) const {
+    if (posNo < mPosList.length()) {
+        PosUnit* pUnit = static_cast<PosUnit*>(mPosList[posNo]);
+        if (pUnit != nullptr) {
+            return pUnit->getPos();
+        }
+    }
+    return MtVector3::Zero;
+}
+
+inline void AHShapePolygon::setPos(u32 posNo, MtVector3& pos) {
+    if (posNo < mPosList.length()) {
+        PosUnit* pUnit = static_cast<PosUnit*>(mPosList[posNo]);
+        if (pUnit != nullptr) {
+            pUnit->setPos(pos);
+        }
+    }
+}
+
 inline AHShapePolygon::PosUnit::PosUnit(const MtVector3& pos, u32 index0, u32 index1) {
     mpOwner = nullptr;
     mPos = pos;
@@ -522,6 +541,10 @@ inline MtAllocator* AHShapePolygon::PosUnit::getAllocator() {
     return MtMemoryAllocator::getAllocator(DTI);
 }
 
+inline MtVector3 AHShapePolygon::PosUnit::getPos() {
+    return mPos;
+}
+
 inline MtVector3* AHShapePolygon::PosUnit::getPosPtr() {
     // unproven
     return &mPos;
@@ -529,6 +552,10 @@ inline MtVector3* AHShapePolygon::PosUnit::getPosPtr() {
 
 inline void* AHShapePolygon::PosUnit::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline void AHShapePolygon::PosUnit::setPos(const MtVector3& pos) {
+    mPos = pos;
 }
 
 inline void AHShapeTriangle::setCorePos(MtVector3* pos, u32 index) {

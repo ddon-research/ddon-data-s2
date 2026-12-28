@@ -56,6 +56,7 @@ public:
 public:
     class cZoneListenerEffectGodRaysControl : public cZoneListener
     {
+        friend class uSkyGodRaysFilter;
     public:
         class MyDTI;
     public:

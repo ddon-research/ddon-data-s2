@@ -24,8 +24,12 @@
 using u32 = unsigned int;
 namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
 
-const MtDTI& cParticleGeneratorTrail::getDTI() const {
-    return cParticleGeneratorTrail::DTI;
+inline cParticleGeneratorTrail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorTrail::MyDTI cParticleGeneratorTrail::DTI("cParticleGeneratorTrail", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorTrail::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorTrail;
 }
 
 void* cParticleGeneratorTrail::operator new(size_t sz, u32 align) {
@@ -59,18 +63,20 @@ void cParticleGeneratorTrail::initParam() {
 }
 
 bool cParticleGeneratorTrail::allocMemory() {
-    // Approximate from the ELF
     rEffectList::EFL_PARTICLE_TRAIL* pTrailParam = static_cast<rEffectList::EFL_PARTICLE_TRAIL*>(mpParticleParam);
-    if (((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pTrailParam) + 368)) >> 16) & 15u) != 0) {
-        if (mpOwner->updateDrawBuffSize(((((pTrailParam->TrailMaxOfsNum - 1u) * ((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pTrailParam) + 368)) >> 16) & 15u)) * 64u) + (((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pTrailParam) + 368)) >> 20) & 15u) * 64u)) + (pTrailParam->TrailMaxOfsNum * 80u))) {
-            return initParticleMoveParam(0u);
-        }
-    } else {
-        if (mpOwner->updateDrawBuffSize((((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pTrailParam) + 368)) >> 20) & 15u) * 64u) + (pTrailParam->TrailMaxOfsNum * 64u))) {
-            return initParticleMoveParam(0u);
-        }
+    u32 lineMaxOfsNum = pTrailParam->TrailMaxOfsNum;
+    u32 vertexNum = lineMaxOfsNum;
+    u32 drawBuffSize = 0;
+    if (pTrailParam->TrailDivideNum != 0) {
+        drawBuffSize = lineMaxOfsNum * 16;
+        vertexNum = lineMaxOfsNum + (lineMaxOfsNum - 1) * pTrailParam->TrailDivideNum;
     }
-    return false;
+    vertexNum += pTrailParam->TrailExtensionNum;
+    drawBuffSize += vertexNum * 64;
+    if (!mpOwner->updateDrawBuffSize(drawBuffSize)) {
+        return false;
+    }
+    return initParticleMoveParam(0);
 }
 
 void cParticleGeneratorTrail::applyWorldOffset(const MtVector3& Offset) {
@@ -106,6 +112,32 @@ void cParticleGeneratorTrail::updateConst() {
                     break;
                 }
             }
+        }
+    }
+}
+
+void cParticleGeneratorTrail::calcParticleTrailOfs(cTrail* pTrail, bool UpdateOldFlag) {
+    u32 ofsNum = pTrail->getTrailOfsNum();
+    MtVector3* pOfsArray = reinterpret_cast<MtVector3*>(getParticlePosBuff(pTrail));
+    MtVector3* pPosArray = pOfsArray + ofsNum * 2;
+    MtVector3 pos = pTrail->getCurPos();
+    u32 samplingNum = pTrail->getCurrentSamplingNum();
+    pPosArray[samplingNum - 1] = pos;
+    if (pTrail->getCurDataIndex() != 0) {
+        pOfsArray += ofsNum;
+    }
+    for (u32 ctr = 0; ctr < samplingNum; ctr++) {
+        pOfsArray[ctr] = pPosArray[ctr] - pos;
+    }
+    if (UpdateOldFlag) {
+        pos = pTrail->getOldPos();
+        if (pTrail->getCurDataIndex() != 0) {
+            pOfsArray -= ofsNum;
+        } else {
+            pOfsArray += ofsNum;
+        }
+        for (u32 ctr = 0; ctr < samplingNum; ctr++) {
+            pOfsArray[ctr] = pPosArray[ctr] - pos;
         }
     }
 }
@@ -214,14 +246,51 @@ bool cParticleGeneratorTrail::moveParticleTrail(cParticle* pParticle) {
     return moveParticleTrailPos(pTrail);
 }
 
-__attribute__((weak)) bool cParticleGeneratorTrail::moveParticleTrailPos(cTrail* pTrail) {
-    DDON_STUB("cParticleGeneratorTrail::moveParticleTrailPos")
-    return {};
-}
-
-__attribute__((weak)) void cParticleGeneratorTrail::calcParticleTrailOfs(cTrail* pTrail, bool UpdateOldFlag) {
-    DDON_STUB("cParticleGeneratorTrail::calcParticleTrailOfs")
-    /* stub */
+bool cParticleGeneratorTrail::moveParticleTrailPos(cTrail* pTrail) {
+    u32 timer = pTrail->mTimer;
+    if (!mKeepHoldFlag || (pTrail->mFlag & 2)) {
+        pTrail->mTrailKeepHold = 0;
+    }
+    if (pTrail->mTrailSamplingUpdate) {
+        u32 ofsNum = pTrail->mTrailMaxOfsNum;
+        MtVector3* pPosArray = reinterpret_cast<MtVector3*>(getParticlePosBuff(pTrail));
+        u32 interval = pTrail->mSamplingInterval;
+        u32 samplingNum = timer / interval + 2;
+        u32 mod = timer % interval;
+        bool isSampling = mod == 0;
+        if (samplingNum > ofsNum) {
+            MtVector3 prevPos = pPosArray[static_cast<uintptr>(ofsNum * 2)];
+            if (isSampling) {
+                for (u32 ctr = 0; ctr < ofsNum - 1; ctr++) {
+                    pPosArray[static_cast<uintptr>(ofsNum * 2) + ctr] = pPosArray[static_cast<uintptr>(ofsNum * 2) + ctr + 1];
+                }
+            } else {
+                f32 inpRate = 1.0f / (interval - mod + 1);
+                pPosArray[static_cast<uintptr>(ofsNum * 2)] = MtVector3::lerp(pPosArray[static_cast<uintptr>(ofsNum * 2)], pPosArray[static_cast<uintptr>(ofsNum * 2) + 1], inpRate);
+            }
+            pTrail->mVanishLength += (pPosArray[static_cast<uintptr>(ofsNum * 2)] - prevPos).length();
+            samplingNum = ofsNum;
+        }
+        pPosArray[static_cast<uintptr>(ofsNum * 2) + (samplingNum - 2)] += pTrail->mZigzagVector;
+        if (isSampling) {
+            MtVector3 dir = (pTrail->getCurPos() - pPosArray[static_cast<uintptr>(ofsNum * 2) + (samplingNum - 2)]).normalize();
+            f32 scale = MtMath::randomTF(pTrail->mParticleNo + (mStartRandCtr + pTrail->mTimer)) * pTrail->mZigzagScale;
+            f32 x = MtMath::randomTF(pTrail->mParticleNo + (mStartRandCtr + pTrail->mTimer) + 1) * 2.0f - 1.0f;
+            f32 y = sqrtf(1.0f - x * x);
+            pTrail->mZigzagVector = MtVector3(y, x, 0.0f).outerProduct(dir) * scale;
+        }
+        pTrail->mSamplingTimer = timer;
+        pTrail->mTrailSamplingUpdate = pTrail->mTrailKeepHold || timer < pTrail->mAppearFrame;
+    } else {
+        u32 frameVanish = pTrail->mVanishFrame - pTrail->mAppearFrame;
+        u32 frameStop = timer - pTrail->mSamplingTimer;
+        if (frameVanish < frameStop) {
+            pTrail->mFlag |= 1;
+            return false;
+        }
+    }
+    calcParticleTrailOfs(pTrail, mpJoint->mConstUpdateFlag || mConstUpdateFlag);
+    return true;
 }
 
 void cParticleGeneratorTrail::setTrailVertexColor(cTrail* pTrail, nPrim::Vertex* pVertex, const MtColor& Color, const MtRangeU16& FrameRange, u32 VertexNum, u32 DivNum) {
@@ -383,9 +452,48 @@ void cParticleGeneratorTrail::setTrailVertexTexCoord(cTrail* pTrail, nPrim::Vert
     }
 }
 
-__attribute__((weak)) u32 cParticleGeneratorTrail::extendTrailVertexTexCoordRepeat(nPrim::Vertex* pVertex, u32 VertexNum, u32 ExtNum) {
-    DDON_STUB("cParticleGeneratorTrail::extendTrailVertexTexCoordRepeat")
-    return {};
+u32 cParticleGeneratorTrail::extendTrailVertexTexCoordRepeat(nPrim::Vertex* pVertex, u32 VertexNum, u32 ExtNum) {
+    u32 vertexNum = VertexNum;
+    if (pVertex[vertexNum - 1].tex_coord.u > 255.0f) {
+        f32 texcoordMax = 255.0f;
+        f32 texcoordSub = 0.0f;
+        u32 ctr = 0;
+        u32 vertexMax = VertexNum + ExtNum;
+        do {
+            for (; ctr < vertexNum; ctr++) {
+                if (pVertex[ctr].tex_coord.u > texcoordMax) {
+                    f32 texcoordDelta = pVertex[ctr].tex_coord.u - (texcoordSub + pVertex[ctr - 1].tex_coord.u);
+                    if (texcoordDelta <= 255.0f) {
+                        break;
+                    }
+                    while (texcoordDelta > 255.0f) {
+                        texcoordDelta -= 255.0f;
+                        texcoordSub += 255.0f;
+                    }
+                    texcoordMax = texcoordSub + 255.0f;
+                }
+                pVertex[ctr].tex_coord.u -= texcoordSub;
+            }
+            if (ctr < vertexNum) {
+                if (vertexNum < vertexMax) {
+                    size_t displaceSize = sizeof(nPrim::Vertex) * (vertexNum - ctr);
+                    memmove(&pVertex[ctr] + 1, &pVertex[ctr], displaceSize);
+                    pVertex[ctr] = pVertex[ctr - 1];
+                    pVertex[ctr].tex_coord.u = pVertex[ctr - 1].tex_coord.u - static_cast<s32>(pVertex[ctr - 1].tex_coord.u);
+                    texcoordSub += pVertex[ctr - 1].tex_coord.u - pVertex[ctr].tex_coord.u;
+                    texcoordMax = texcoordSub + 255.0f;
+                    vertexNum++;
+                    ctr++;
+                } else {
+                    while (ctr < vertexNum) {
+                        pVertex[ctr].tex_coord.u = 255.0f;
+                        ctr++;
+                    }
+                }
+            }
+        } while (ctr < vertexNum);
+    }
+    return vertexNum;
 }
 
 MtVector3* cParticleGeneratorTrail::getTrailVertexBasePosition(cTrail* pTrail, nPrim::Vertex* pVertex, u32 DivNum) {
@@ -408,11 +516,7 @@ MtVector3* cParticleGeneratorTrail::getTrailVertexBasePosition(cTrail* pTrail, n
     return pBasePos;
 }
 
-inline cParticleGeneratorTrail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorTrail::MyDTI cParticleGeneratorTrail::DTI("cParticleGeneratorTrail", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorTrail::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorTrail;
+const MtDTI& cParticleGeneratorTrail::getDTI() const {
+    return cParticleGeneratorTrail::DTI;
 }
 

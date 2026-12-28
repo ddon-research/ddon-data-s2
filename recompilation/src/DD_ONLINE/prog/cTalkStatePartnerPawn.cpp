@@ -67,8 +67,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStatePartnerPawn::getDTI() const {
-    return cTalkStatePartnerPawn::DTI;
+inline cTalkStatePartnerPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStatePartnerPawn::MyDTI cTalkStatePartnerPawn::DTI("cTalkStatePartnerPawn", &::cTalkState::DTI, 48ul, 0u, 0u);
+
+MtObject* cTalkStatePartnerPawn::MyDTI::newInstance() const {
+    return new (16u) cTalkStatePartnerPawn;
 }
 
 void* cTalkStatePartnerPawn::operator new(size_t sz, u32 align) {
@@ -196,9 +200,59 @@ __attribute__((weak)) void cTalkStatePartnerPawn::routineMenu() {
     /* stub */
 }
 
-__attribute__((weak)) void cTalkStatePartnerPawn::routineSelect() {
-    DDON_STUB("cTalkStatePartnerPawn::routineSelect")
-    /* stub */
+void cTalkStatePartnerPawn::routineSelect() {
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        return;
+    }
+    s32 select = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowChoiceSelectedPos(-1);
+    const nTalk::cSelectData* pData = sTalkManager::getInstance()->getSelectData(select);
+    if (pData == nullptr) {
+        talkEnd();
+        return;
+    }
+    switch (pData->getType()) {
+    case nTalk::cSelectData::SELECT_TYPE_QUEST_SELECT:
+        setRno0(2, 0);
+        break;
+    case nTalk::cSelectData::SELECT_TYPE_QUEST:
+        static_cast<sGUIExt*>(sGUI::getInstance())->finishNpcWindow();
+        setRno0(3, 0);
+        break;
+    case nTalk::cSelectData::SELECT_TYPE_FUNCTION:
+        static_cast<sGUIExt*>(sGUI::getInstance())->finishNpcWindow();
+        setRno0(4, 0);
+        break;
+    case nTalk::cSelectData::SELECT_TYPE_TALK:
+        setRno0(5, 0);
+        break;
+    case nTalk::cSelectData::SELECT_TYPE_YESNO:
+        if (!sQuestManagerExt::getInstance()->isClearedTutorialQuest(nQuest::QUEST_ID(0x3969440))) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 0xe3), 1, nullptr, nullptr, 0, 0, true);
+            talkEnd();
+        } else if (sQuestManagerExt::getInstance()->isOrderPawnQuest()) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 0x1e1), 1, nullptr, nullptr, 0, 0, true);
+            talkEnd();
+        } else {
+            cPawnListParam* pPartnerPawnParam = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnListParamMyPawn(sGame::getInstance()->getPartnerPawnId());
+            if (pPartnerPawnParam != nullptr && (pPartnerPawnParam->getState() == cPawnListParam::PAWN_STATE_EXPEDITION_SALLY || pPartnerPawnParam->getState() == cPawnListParam::PAWN_STATE_EXPEDITION_RETURN)) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 0x1ed), 1, nullptr, nullptr, 0, 0, true);
+                talkEnd();
+            } else if (sReward::getInstance()->isAvailableReward()) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 0x1c3), 1, nullptr, nullptr, 0, 0, true);
+                talkEnd();
+            } else {
+                static_cast<sGUIExt*>(sGUI::getInstance())->finishNpcWindow();
+                setRno0(6, 0);
+            }
+        }
+        break;
+    case nTalk::cSelectData::SELECT_TYPE_COMMON:
+        setNextState(nTalk::TALK_STATE_PAWN_QUEST);
+        break;
+    default:
+        talkEnd();
+        break;
+    }
 }
 
 void cTalkStatePartnerPawn::routinePawn() {
@@ -245,9 +299,72 @@ void cTalkStatePartnerPawn::routinePawn() {
     }
 }
 
-__attribute__((weak)) void cTalkStatePartnerPawn::routineRoom() {
-    DDON_STUB("cTalkStatePartnerPawn::routineRoom")
-    /* stub */
+void cTalkStatePartnerPawn::routineRoom() {
+    uStageMyRoom* pStage = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageMyRoom();
+    if (!pStage) {
+        talkEnd();
+        return;
+    }
+    switch (getRno1()) {
+    case 0:
+        pStage->bootFurnitureMenu();
+        pStage->setFadeOutUnit(true);
+        setRno1(1);
+    case 1:
+        if (!pStage->isBootFurnitureMenu()) {
+            if (sPlayerManager::getInstance()->getMyPlayer()) {
+                sCollision::Param param(sCollision::TYPE_ALL, sCollision::FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, sCollision::MODE_AUTO, true);
+                param.setCollisionTarget(1, 0x20872020, 1, true);
+                MtSphere sph(MtVector3::Zero, 100.0f);
+                sCollision::TriangleInfo CollisionResult;
+                MtVector3 pos = sPlayerManager::getInstance()->getMyPlayer()->getWorldPos();
+                pos.y += 150.0f;
+                if (sCollision::getInstance()->castConvex(pos, pos, sph, &CollisionResult, param)) {
+                    rWaypoint* pPoint = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getWaypoint();
+                    if (pPoint) {
+                        f32 minLength = -1.0f;
+                        f32 minLengthCol = -1.0f;
+                        u32 idx = 0;
+                        u32 idxCol = 0;
+                        for (u32 i = 0; i < pPoint->mPointList.length(); i++) {
+                            rWaypoint::cPoint* pPt = pPoint->mPointList[i];
+                            f32 length = (pPt->mPos - sPlayerManager::getInstance()->getMyPlayer()->getWorldPos()).length();
+                            if (minLength < 0.0f || length < minLength) {
+                                minLength = length;
+                                idx = i;
+                            }
+                            if (minLengthCol < 0.0f || length < minLengthCol) {
+                                sCollision::Param param(sCollision::TYPE_ALL, sCollision::FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, sCollision::MODE_AUTO, true);
+                                param.setCollisionTarget(1, 0x20070101, 1, true);
+                                MtLineSegment sg;
+                                sg.p0 = sPlayerManager::getInstance()->getMyPlayer()->getPos();
+                                sg.p0.y += 100.0f;
+                                sg.p1 = pPt->mPos;
+                                sg.p1.y += 100.0f;
+                                if (!sCollision::getInstance()->isIntersect(sg, param)) {
+                                    minLengthCol = length;
+                                    idxCol = i;
+                                }
+                            }
+                        }
+                        u32 newIdx = minLengthCol >= 0.0f ? idxCol : idx;
+                        sPlayerManager::getInstance()->getMyPlayer()->setPos(pPoint->mPointList[newIdx]->mPos);
+                    }
+                }
+            }
+            pStage->checkRoomWear();
+            pStage->setFadeOutUnit(false);
+            setRno0(0, 0);
+        } else {
+            if (pStage->isRoomWearCamera()) {
+                pStage->setFadeOutUnit(false);
+            } else {
+                pStage->setFadeOutUnit(true);
+            }
+            pStage->checkRoomWearTrial();
+        }
+        break;
+    }
 }
 
 __attribute__((weak)) void cTalkStatePartnerPawn::routinePresent() {
@@ -551,12 +668,8 @@ cTalkStatePartnerPawn::~cTalkStatePartnerPawn() {
 void cTalkStatePartnerPawn::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStatePartnerPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStatePartnerPawn::MyDTI cTalkStatePartnerPawn::DTI("cTalkStatePartnerPawn", &::cTalkState::DTI, 48ul, 0u, 0u);
-
-MtObject* cTalkStatePartnerPawn::MyDTI::newInstance() const {
-    return new (16u) cTalkStatePartnerPawn;
+const MtDTI& cTalkStatePartnerPawn::getDTI() const {
+    return cTalkStatePartnerPawn::DTI;
 }
 
 template MtTypedArray<CDataItemUIDList>::~MtTypedArray();

@@ -18,13 +18,14 @@
 #define DDON_STUB(name)
 #endif
 
-static __attribute__((used)) bool IsEndObjectAnimation(cGUIObject* object) {
-    DDON_STUB("IsEndObjectAnimation")
-    return {};
-}
+static bool IsEndObjectAnimation(cGUIObject* object);
 
-const MtDTI& uGUIHudJob10Gauge::getDTI() const {
-    return uGUIHudJob10Gauge::DTI;
+inline uGUIHudJob10Gauge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIHudJob10Gauge::MyDTI uGUIHudJob10Gauge::DTI("uGUIHudJob10Gauge", &::uGUIBaseExtHud::DTI, 2400ul, 0u, 0u);
+
+MtObject* uGUIHudJob10Gauge::MyDTI::newInstance() const {
+    return new (16u) uGUIHudJob10Gauge;
 }
 
 void* uGUIHudJob10Gauge::operator new(size_t sz, u32 align) {
@@ -68,16 +69,6 @@ void uGUIHudJob10Gauge::onSetupAfterLoad() {
     setupObjects();
 }
 
-__attribute__((weak)) void uGUIHudJob10Gauge::onShow() {
-    DDON_STUB("uGUIHudJob10Gauge::onShow")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIHudJob10Gauge::onUpdateShow() {
-    DDON_STUB("uGUIHudJob10Gauge::onUpdateShow")
-    /* stub */
-}
-
 void uGUIHudJob10Gauge::setupObjects() {
     mpINST_fix_job10 = static_cast<cGUIInstAnimation*>(getInstance(0xd2, false));
     mpOBJ_fix_job10_fix_icon01 = static_cast<cGUIObjChildAnimationRoot*>(getObjectFromId(0xd2, 0x3f));
@@ -91,11 +82,38 @@ void uGUIHudJob10Gauge::setupObjects() {
     }
 }
 
-inline uGUIHudJob10Gauge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) void uGUIHudJob10Gauge::onShow() {
+    DDON_STUB("uGUIHudJob10Gauge::onShow")
+    /* stub */
+}
 
-uGUIHudJob10Gauge::MyDTI uGUIHudJob10Gauge::DTI("uGUIHudJob10Gauge", &::uGUIBaseExtHud::DTI, 2400ul, 0u, 0u);
+__attribute__((weak)) void uGUIHudJob10Gauge::onUpdateShow() {
+    DDON_STUB("uGUIHudJob10Gauge::onUpdateShow")
+    /* stub */
+}
 
-MtObject* uGUIHudJob10Gauge::MyDTI::newInstance() const {
-    return new (16u) uGUIHudJob10Gauge;
+const MtDTI& uGUIHudJob10Gauge::getDTI() const {
+    return uGUIHudJob10Gauge::DTI;
+}
+
+static __attribute__((used)) bool IsEndObjectAnimation(cGUIObject* object) {
+    bool is_end = true;
+    if (object != nullptr && object->isVisible()) {
+        if (object->isAnimate() && !object->isFixFrame()) {
+            const f32 frame_count = object->getFrameCount();
+            if (frame_count > 0.0f && object->getCurrentFrame() < frame_count) {
+                is_end = false;
+            }
+        }
+        if (is_end) {
+            for (cGUIObject* child = object->getChild(); child != nullptr; child = child->getNext()) {
+                if (!IsEndObjectAnimation(child)) {
+                    is_end = false;
+                    break;
+                }
+            }
+        }
+    }
+    return is_end;
 }
 

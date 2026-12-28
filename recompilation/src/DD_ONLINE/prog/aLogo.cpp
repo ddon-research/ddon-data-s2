@@ -24,11 +24,23 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& aLogo::getDTI() const {
-    return aLogo::DTI;
+inline aLogo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+aLogo::MyDTI aLogo::DTI("aLogo", &::cAreaExt::DTI, 64ul, 0u, 0u);
+
+MtObject* aLogo::MyDTI::newInstance() const {
+    return new (16u) aLogo;
 }
 
 aLogo::~aLogo() {
+}
+
+const MtDTI& aLogo::getParentType() {
+    return aBase::DTI;
+}
+
+MT_CTSTR aLogo::getShaderSegment() {
+    return "root";
 }
 
 bool aLogo::load() {
@@ -106,19 +118,7 @@ void aLogo::final() {
     }
 }
 
-const MtDTI& aLogo::getParentType() {
-    return aBase::DTI;
-}
-
-MT_CTSTR aLogo::getShaderSegment() {
-    return "root";
-}
-
-inline aLogo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-aLogo::MyDTI aLogo::DTI("aLogo", &::cAreaExt::DTI, 64ul, 0u, 0u);
-
-MtObject* aLogo::MyDTI::newInstance() const {
-    return new (16u) aLogo;
+const MtDTI& aLogo::getDTI() const {
+    return aLogo::DTI;
 }
 

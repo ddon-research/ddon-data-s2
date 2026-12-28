@@ -96,6 +96,25 @@ inline MtPlane MtCollisionUtil::MtRect3DC::getPlane() const {
     return plane;
 }
 
+inline MtVector3 MtCollisionUtil::MtRect3DC::getSupport(const MtVector3& v) const {
+    // unproven
+    MtVector3 ret = lt;
+    const f32 dotLR = v.innerProduct(DirLR_Normalize);
+    const f32 dotTB = v.innerProduct(DirTB_Normalize);
+    if (dotLR > 0.0f) {
+        ret += DirLR;
+    }
+    if (dotTB > 0.0f) {
+        ret += DirTB;
+    }
+    return ret;
+}
+
+inline MtVector3 MtCollisionUtil::MtRect3DC::getSupportConst(const MtVector3& v) const {
+    // unproven
+    return getSupport(v);
+}
+
 inline const MtVector3& MtCollisionUtil::MtRect3DC::getVertexLB() const {
     return lb;
 }

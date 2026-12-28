@@ -119,6 +119,16 @@ inline void cpJob01::setGuardModeNoCancelTimer(f32 time) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uHuman.h"
+
+inline bool cpJob01::cheakSequence(uHuman& human, u32 bit, u32 seqPage, u32& work) {
+    u32 seq = human.mMotion[0].getSequence(seqPage);
+    return (seq & (1 << bit)) != 0;
+}
+
+inline bool cpJob01::isGuardMode() const {
+    return mIsGuardMode;
+}
 
 inline bool cpJob01::isSuccessCounter() const {
     return mIsSuccessCounter;

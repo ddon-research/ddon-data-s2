@@ -11,20 +11,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataDebugEnemySetPresetReq::getDTI() const {
-    return CDataDebugEnemySetPresetReq::DTI;
-}
-
-MtObject* CDataDebugEnemySetPresetReq::MyDTI::newInstance() const {
-    return new (16u) CDataDebugEnemySetPresetReq;
-}
-
-const MtDTI& CDataInfectionParam::getDTI() const {
-    return CDataInfectionParam::DTI;
-}
-
-MtObject* CDataInfectionParam::MyDTI::newInstance() const {
-    return new (16u) CDataInfectionParam;
+MtObject* CDataNamedEnemyParamClient::MyDTI::newInstance() const {
+    return new (16u) CDataNamedEnemyParamClient;
 }
 
 void* CDataNamedEnemyParamClient::operator new(size_t sz, u32 align) {
@@ -35,16 +23,16 @@ void CDataNamedEnemyParamClient::operator delete(void* p_addr) {
     CDataNamedEnemyParamClient::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataNamedEnemyParamClient::MyDTI::newInstance() const {
-    return new (16u) CDataNamedEnemyParamClient;
-}
-
-const MtDTI& CDataSetEnemyData::getDTI() const {
-    return CDataSetEnemyData::DTI;
-}
-
 MtObject* CDataSetEnemyData::MyDTI::newInstance() const {
     return new (16u) CDataSetEnemyData;
+}
+
+MtObject* CDataInfectionParam::MyDTI::newInstance() const {
+    return new (16u) CDataInfectionParam;
+}
+
+MtObject* CDataTraningRoomEnemyHeader::MyDTI::newInstance() const {
+    return new (16u) CDataTraningRoomEnemyHeader;
 }
 
 void* CDataTraningRoomEnemyHeader::operator new(size_t sz, u32 align) {
@@ -55,8 +43,20 @@ void CDataTraningRoomEnemyHeader::operator delete(void* p_addr) {
     CDataTraningRoomEnemyHeader::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataTraningRoomEnemyHeader::MyDTI::newInstance() const {
-    return new (16u) CDataTraningRoomEnemyHeader;
+MtObject* CDataDebugEnemySetPresetReq::MyDTI::newInstance() const {
+    return new (16u) CDataDebugEnemySetPresetReq;
+}
+
+const MtDTI& CDataDebugEnemySetPresetReq::getDTI() const {
+    return CDataDebugEnemySetPresetReq::DTI;
+}
+
+const MtDTI& CDataInfectionParam::getDTI() const {
+    return CDataInfectionParam::DTI;
+}
+
+const MtDTI& CDataSetEnemyData::getDTI() const {
+    return CDataSetEnemyData::DTI;
 }
 
 inline CDataNamedEnemyParamClient::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

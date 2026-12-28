@@ -73,9 +73,10 @@ struct __allocator_traits_base::__rebind<
 // Their API is the one the reconstruction's units use and nothing else: the vector's
 // `reserve` and its release (rGUI::setData), its `size`, `empty`, `at`,
 // `push_back` and `pop_back` (rGUI::loadEnd's body) and its `operator[]`
-// (uGUIMyRoomPopup), the map's `find`, `begin`, `end` and `size`
-// (sRemoteProcedure) and the set's `insert` and `erase` (cRemoteProcedure,
-// sUserManager). A member function a unit comes to call is added here, its
+// (uGUIMyRoomPopup, const in uStageJointCtrl), its `resize` and its move
+// (sRemoteProcedure's groups), the map's `find`, `begin`, `end`, `size`, `insert`,
+// `erase` and `operator[]` (sRemoteProcedure) and the set's `insert`, `erase` and `clear`
+// (cRemoteProcedure, sUserManager). A member function a unit comes to call is added here, its
 // storage behind these members.
 //
 // The SDK's containers and `<memory>` reach `<cstdio>` (`<xutility>` →
@@ -87,7 +88,9 @@ struct __allocator_traits_base::__rebind<
 #include <cstdio>
 #include <functional>
 #include <map>
+#include <new>
 #include <set>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -136,11 +139,28 @@ public:
         _Mysize = _Elements().size();
         return _Put;
     }
+    // A pair that `make_pair` built moves in, as the SDK's `insert(_Valty&&)` has it
+    // (sRemoteProcedure::addGroup, whose value is a vector).
+    template <typename _Pair,
+              typename = typename enable_if<is_constructible<value_type, _Pair&&>::value>::type>
+    pair<iterator, bool> insert(_Pair&& _Val) {
+        const pair<iterator, bool> _Put = _Elements().insert(std::forward<_Pair>(_Val));
+        _Mysize = _Elements().size();
+        return _Put;
+    }
 
     size_type erase(const key_type& _Keyval) {
         const size_type _Num = _Elements().erase(_Keyval);
         _Mysize = _Elements().size();
         return _Num;
+    }
+
+    // The head node stays, as the SDK's does (sUserManager's destructor).
+    void clear() {
+        if (_Myhead != nullptr) {
+            _Elements().clear();
+        }
+        _Mysize = 0;
     }
 
     _Container_proxy* _Myproxy = nullptr;              // 0x00 (DIE 0x5d85)
@@ -186,11 +206,18 @@ public:
             _Mylast = _Myend;
         }
     }
+    // The storage changes hands (`_Assign_rv`), and the other is left empty: a map's value
+    // is a vector that `make_pair` built (sRemoteProcedure::addGroup).
+    vector(vector&& _Right) noexcept
+        : _Myfirst(_Right._Myfirst), _Mylast(_Right._Mylast), _Myend(_Right._Myend) {
+        _Right._Myfirst = _Right._Mylast = _Right._Myend = nullptr;
+    }
     vector& operator=(const vector&) = delete;
 
-    // `_Tidy`: the storage goes back to the game's allocator.
+    // `_Tidy`: the elements end, and the storage goes back to the game's allocator.
     ~vector() {
         if (_Myfirst != nullptr) {
+            _Truncate(0);
             MtStlAllocator<_Ty>().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
         }
     }
@@ -209,6 +236,19 @@ public:
         }
     }
 
+    // The SDK's makes room, then value-initializes the new elements at the end
+    // (sRemoteProcedure's groups grow an empty one). `reserve` refuses to move
+    // elements.
+    void resize(size_type _Newsize) {
+        _Truncate(_Newsize);
+        if (size() < _Newsize) {
+            reserve(_Newsize);
+            for (; _Mylast != _Myend; ++_Mylast) {
+                ::new (static_cast<void*>(_Mylast)) _Ty();
+            }
+        }
+    }
+
     // rGUI::loadEnd's work lists: a stack of
     // trivially copyable records, `at(size() - 1)` then `pop_back`.
     size_type size() const { return static_cast<size_type>(_Mylast - _Myfirst); }
@@ -222,9 +262,16 @@ public:
         }
         return _Myfirst[_Pos];
     }
+    const_reference at(size_type _Pos) const {
+        if (_Pos >= size()) {
+            __builtin_trap();
+        }
+        return _Myfirst[_Pos];
+    }
 
     // The SDK's checks nothing; past the end is undefined, so the host traps.
     reference operator[](size_type _Pos) { return at(_Pos); }
+    const_reference operator[](size_type _Pos) const { return at(_Pos); }
 
     // Grows as the SDK's `_Grow_to` does: by half the capacity, at least to
     // the count asked. The elements are trivially copyable (asserted), so
@@ -262,6 +309,15 @@ public:
     pointer _Myfirst = nullptr;            // 0x08 (DIE 0x7593)
     pointer _Mylast = nullptr;             // 0x10 (DIE 0x75af)
     pointer _Myend = nullptr;              // 0x18 (DIE 0x75be)
+
+private:
+    // The elements past `_Newsize` end, the last first.
+    void _Truncate(size_type _Newsize) {
+        while (size() > _Newsize) {
+            --_Mylast;
+            _Mylast->~_Ty();
+        }
+    }
 };
 
 // DIE 0x1763ec5 (`map<unsigned int, unsigned int, less<unsigned int>,
@@ -276,6 +332,15 @@ public:
     using mapped_type = _Ty;
     using key_compare = _Pr;
     using allocator_type = MtStlAllocator<pair<const _Kty, _Ty>>;
+
+    // The value of the key, a new one where the map has none (sRemoteProcedure).
+    mapped_type& operator[](const _Kty& _Keyval) {
+        auto _Where = this->find(_Keyval);
+        if (_Where == this->end()) {
+            _Where = this->insert(pair<const _Kty, _Ty>(_Keyval, _Ty())).first;
+        }
+        return _Where->second;
+    }
 };
 
 // DIE 0x697b (`set<MtString, less<MtString>, MtStlAllocator<MtString>>`,

@@ -34,8 +34,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpPathFinding::getDTI() const {
-    return cpPathFinding::DTI;
+inline cpPathFinding::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpPathFinding::MyDTI cpPathFinding::DTI("cpPathFinding", &::cpComponent::DTI, 256ul, 0u, 0u);
+
+MtObject* cpPathFinding::MyDTI::newInstance() const {
+    return new (16u) cpPathFinding;
 }
 
 void* cpPathFinding::operator new(size_t sz, u32 align) {
@@ -67,11 +71,6 @@ cpPathFinding::~cpPathFinding() {
     }
     delete mpNavTrace;
     mpNavTrace = nullptr;
-}
-
-void cpPathFinding::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
 void cpPathFinding::setup() {
@@ -150,6 +149,26 @@ __attribute__((weak)) u32 cpPathFinding::traceCore(const MtVector3& TargetPos, M
     return {};
 }
 
+bool cpPathFinding::isTraceLink(const MtVector3& pos) {
+    uDDOModel* p_owner = mpModel;
+    if (!p_owner) {
+        return false;
+    }
+    cAISvNavPathFinding* p_nav_path = static_cast<sAIExt*>(sAI::getInstance())->getNavigationMeshService(p_owner->getWorldPos());
+    if (!p_nav_path) {
+        return false;
+    }
+    cAIGraph::Node* p_node = p_nav_path->getNode(true, pos, false);
+    if (!p_node) {
+        return false;
+    }
+    cAIGraph::Link* p_link = p_node->mpLink;
+    if (!p_link) {
+        return false;
+    }
+    return p_link->mEnable;
+}
+
 u32 cpPathFinding::getRouteInfo(MtVector3* pDstOfsPos, f32* pDstDir, f32 dis) const {
     if (mpModel != nullptr) {
         return mRouteInfo.getRouteInfoTiming(pDstOfsPos, pDstDir, mpModel->getWorldPos(), dis, mClimbHeight);
@@ -174,16 +193,12 @@ bool cpPathFinding::isRouteInfo() const {
     return mRouteInfo.mPartsInfo.mLength != 0;
 }
 
-__attribute__((weak)) bool cpPathFinding::isTraceLink(const MtVector3& pos) {
-    DDON_STUB("cpPathFinding::isTraceLink")
-    return {};
+const MtDTI& cpPathFinding::getDTI() const {
+    return cpPathFinding::DTI;
 }
 
-inline cpPathFinding::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpPathFinding::MyDTI cpPathFinding::DTI("cpPathFinding", &::cpComponent::DTI, 256ul, 0u, 0u);
-
-MtObject* cpPathFinding::MyDTI::newInstance() const {
-    return new (16u) cpPathFinding;
+void cpPathFinding::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

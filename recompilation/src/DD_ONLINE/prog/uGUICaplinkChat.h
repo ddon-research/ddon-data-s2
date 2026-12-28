@@ -549,6 +549,51 @@ inline void uGUICaplinkChat::eventRequest(bool isUp) {
     }
 }
 
+inline void uGUICaplinkChat::setupTimeMessage(cGUIObjMessage* pObj, const uGUICaplinkChat::cDate& date) {
+    MtStringEx<16> str;
+    str.format("[%02d:%02d]", date.mHour, date.mMin);
+    setObjectMessage(pObj, str.ptr(), 0, false);
+}
+
+inline void uGUICaplinkChat::updateChatSubMenu() {
+    if (!isEndSubMenu()) {
+        return;
+    }
+    switch (getSubMenuSelect()) {
+        case FLOW_MEMBER_LIST:
+        case FLOW_LEAVE:
+        case FLOW_RENAME:
+        case FLOW_RESIGN:
+        case FLOW_DELETE:
+            setFlowId(getSubMenuSelect(), true);
+            break;
+        default:
+            setFlowId(FLOW_LIST, false);
+            break;
+    }
+}
+
+inline void uGUICaplinkChat::updateList() {
+    if (mTopChatId == 0 || mBottomChatId == 0) {
+        return;
+    }
+    const sCaplinkManager::cChatList& chat = sCaplinkManager::getInstance()->mChatList;
+    for (u32 i = 0; i < chat.mChat.length(); i++) {
+        const sCaplinkManager::cChatInfo* pChatInfo = chat.mChat[i];
+        if (pChatInfo == nullptr) {
+            continue;
+        }
+        if (pChatInfo->mChatId < mTopChatId) {
+            setupList(false);
+            return;
+        }
+        if (pChatInfo->mChatId > mBottomChatId) {
+            setupList(true);
+            return;
+        }
+    }
+}
+
 inline uGUICaplinkChat::cDateInfo::cDateInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
     mItemType = 0;
 }

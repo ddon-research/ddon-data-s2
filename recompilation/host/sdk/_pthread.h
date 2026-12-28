@@ -40,6 +40,7 @@ typedef struct sched_param SceKernelSchedParam;
 
 extern "C" {
 int scePthreadMutexLock(pthread_mutex** mutex);
+int scePthreadMutexTrylock(pthread_mutex** mutex);
 int scePthreadMutexUnlock(pthread_mutex** mutex);
 int scePthreadMutexInit(pthread_mutex** mutex, const ScePthreadMutexattr* attr, const char* name);
 int scePthreadMutexDestroy(pthread_mutex** mutex);
@@ -55,6 +56,7 @@ int scePthreadAttrSetschedparam(ScePthreadAttr* attr, const SceKernelSchedParam*
 int scePthreadAttrSetaffinity(ScePthreadAttr* attr, const SceKernelCpumask mask);
 int scePthreadCreate(pthread** thread, const ScePthreadAttr* attr, void* (*entry)(void*), void* arg,
                      const char* name);
+int scePthreadCancel(pthread* thread);
 int scePthreadSetprio(pthread* thread, int prio);
 int scePthreadSetaffinity(pthread* thread, const SceKernelCpumask mask);
 int scePthreadJoin(pthread* thread, void** value);

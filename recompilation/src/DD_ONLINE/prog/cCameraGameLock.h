@@ -260,6 +260,11 @@ inline cCamImpLock::cCamImpLock() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cCamImpLock::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cCamImpLock::DTI);
+}
+
 inline MtAllocator* cCamExParamLock::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamExParamLock::DTI);
 }

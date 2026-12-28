@@ -300,6 +300,16 @@ inline cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemy
     this->mAttackShlNo = -1;
 }
 
+inline MtAllocator* uShlAlchemCol<uShlAlchemyTrapAttack>::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void uShlAlchemCol<uShlAlchemyTrapAttack>::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
+}
+
 inline uShlAlchemCol<uShlAlchemyTrapAttack>::uShlAlchemCol() {
     this->mpEfcAreaHandle = nullptr;
 }
@@ -307,11 +317,31 @@ inline uShlAlchemCol<uShlAlchemyTrapAttack>::uShlAlchemCol() {
 inline uShlAlchemCol<uShlAlchemyTrapAttack>::~uShlAlchemCol() {
 }
 
+inline MtAllocator* uShlAlchemCol<uShlBase>::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void uShlAlchemCol<uShlBase>::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
+}
+
 inline uShlAlchemCol<uShlBase>::uShlAlchemCol() {
     this->mpEfcAreaHandle = nullptr;
 }
 
 inline uShlAlchemCol<uShlBase>::~uShlAlchemCol() {
+}
+
+inline MtAllocator* uShlAlchemCol<uShlEnchant>::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void uShlAlchemCol<uShlEnchant>::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
 }
 
 inline uShlAlchemCol<uShlEnchant>::uShlAlchemCol() {

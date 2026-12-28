@@ -27,6 +27,11 @@ via::module::ModuleError_Type via::HttpPatchModule::initialize() {
     return ::via::module::ModuleError_None;
 }
 
+void via::HttpPatchModule::update() {
+    ::via::module::http_patch::HttpPatchManager::instance()->update();
+    ::via::module::network::utility::HttpDownloadManager::instance()->update();
+}
+
 via::module::ModuleError_Type via::HttpPatchModule::terminate() {
     if ((::via::module::network::utility::HttpDownloadManager::mpInstance) != nullptr) {
         delete (::via::module::network::utility::HttpDownloadManager::mpInstance);
@@ -40,10 +45,5 @@ via::module::ModuleError_Type via::HttpPatchModule::terminate() {
         }
     }
     return ::via::module::ModuleError_None;
-}
-
-void via::HttpPatchModule::update() {
-    ::via::module::http_patch::HttpPatchManager::instance()->update();
-    ::via::module::network::utility::HttpDownloadManager::instance()->update();
 }
 

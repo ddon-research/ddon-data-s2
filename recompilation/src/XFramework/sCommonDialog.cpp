@@ -22,8 +22,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCommonDialog::getDTI() const {
-    return sCommonDialog::DTI;
+inline sCommonDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCommonDialog::MyDTI sCommonDialog::DTI("sCommonDialog", &::cSystem::DTI, 4200ul, 0u, 0u);
+
+sCommonDialog* sCommonDialog::mpInstance;
+
+MtObject* sCommonDialog::MyDTI::newInstance() const {
+    return new (16u) sCommonDialog;
 }
 
 void* sCommonDialog::operator new(size_t sz, u32 align) {
@@ -64,6 +70,15 @@ sCommonDialog::~sCommonDialog() {
     }
 }
 
+MtUI* sCommonDialog::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
+}
+
+void sCommonDialog::createProperty(MtPropertyList& s) {
+    this->cSystem::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mState", reinterpret_cast<s32*>(&mState), 1u, 0u);
+}
+
 void sCommonDialog::move() {
     if (mState == STATE_NONE) {
         createMessageDialog();
@@ -72,13 +87,42 @@ void sCommonDialog::move() {
     updateImeDialog();
 }
 
-MtUI* sCommonDialog::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
+__attribute__((weak)) s32 sCommonDialog::updateMessageDialog() {
+    DDON_STUB("sCommonDialog::updateMessageDialog")
+    return {};
 }
 
-void sCommonDialog::createProperty(MtPropertyList& s) {
-    this->cSystem::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mState", reinterpret_cast<s32*>(&mState), 1u, 0u);
+s32 sCommonDialog::updateImeDialog() {
+    extern s32 imeDialogGetStatus() __asm__("sceImeDialogGetStatus");
+    extern s32 imeDialogGetResult(SceImeDialogResult*) __asm__("sceImeDialogGetResult");
+    extern s32 imeDialogTerm() __asm__("sceImeDialogTerm");
+    s32 result = 0;
+    if (mState != STATE_IME_DIALOG) {
+        return result;
+    }
+    s32 CdStatus = imeDialogGetStatus();
+    switch (CdStatus) {
+    case 0:
+    case 2:
+        break;
+    case 3: {
+        SceImeDialogResult ImeResult;
+        memset(&ImeResult, 0, sizeof(ImeResult));
+        imeDialogGetResult(&ImeResult);
+        if (mpImeOwner != nullptr && mImeCallback != nullptr) {
+            MT_CHAR str[2048];
+            MtCharset::convertUTF16toUTF8(mImeStr, sizeof(str), str, sizeof(str), false);
+            (mpImeOwner->*mImeCallback)(IME_CALLBACK_TYPE_ERROR, str);
+        }
+        result = imeDialogTerm();
+        finishCommonDialog();
+        break;
+    }
+    default:
+        result = -1;
+        break;
+    }
+    return result;
 }
 
 sCommonDialog::STATE sCommonDialog::getState() const {
@@ -120,53 +164,6 @@ bool sCommonDialog::createUserMsgDialog(MT_CTSTR message, sCommonDialog::BUTTON_
     return addMsgDialogList(pUserMsg);
 }
 
-bool sCommonDialog::createErrorMsgDialog(s32 errorcode) {
-    bool res = initErrorMessageDialog(errorcode);
-    if (res) {
-        mMsgCallback = nullptr;
-        mpMsgOwner = nullptr;
-    }
-    return res;
-}
-
-__attribute__((weak)) s32 sCommonDialog::updateMessageDialog() {
-    DDON_STUB("sCommonDialog::updateMessageDialog")
-    return {};
-}
-
-s32 sCommonDialog::updateImeDialog() {
-    extern s32 imeDialogGetStatus() __asm__("sceImeDialogGetStatus");
-    extern s32 imeDialogGetResult(SceImeDialogResult*) __asm__("sceImeDialogGetResult");
-    extern s32 imeDialogTerm() __asm__("sceImeDialogTerm");
-    s32 result = 0;
-    if (mState != STATE_IME_DIALOG) {
-        return result;
-    }
-    s32 CdStatus = imeDialogGetStatus();
-    switch (CdStatus) {
-    case 0:
-    case 2:
-        break;
-    case 3: {
-        SceImeDialogResult ImeResult;
-        memset(&ImeResult, 0, sizeof(ImeResult));
-        imeDialogGetResult(&ImeResult);
-        if (mpImeOwner != nullptr && mImeCallback != nullptr) {
-            MT_CHAR str[2048];
-            MtCharset::convertUTF16toUTF8(mImeStr, sizeof(str), str, sizeof(str), false);
-            (mpImeOwner->*mImeCallback)(IME_CALLBACK_TYPE_ERROR, str);
-        }
-        result = imeDialogTerm();
-        finishCommonDialog();
-        break;
-    }
-    default:
-        result = -1;
-        break;
-    }
-    return result;
-}
-
 bool sCommonDialog::addMsgDialogList(sCommonDialog::CommonDialogData* data) {
     bool result = false;
     CommonDialogData* pData = mpMsgDialogList;
@@ -196,19 +193,22 @@ bool sCommonDialog::addMsgDialogList(sCommonDialog::CommonDialogData* data) {
     return result;
 }
 
+bool sCommonDialog::createErrorMsgDialog(s32 errorcode) {
+    bool res = initErrorMessageDialog(errorcode);
+    if (res) {
+        mMsgCallback = nullptr;
+        mpMsgOwner = nullptr;
+    }
+    return res;
+}
+
 __attribute__((weak)) bool sCommonDialog::createMessageDialog() {
     DDON_STUB("sCommonDialog::createMessageDialog")
     return {};
 }
 
-inline sCommonDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCommonDialog::MyDTI sCommonDialog::DTI("sCommonDialog", &::cSystem::DTI, 4200ul, 0u, 0u);
-
-sCommonDialog* sCommonDialog::mpInstance;
-
-MtObject* sCommonDialog::MyDTI::newInstance() const {
-    return new (16u) sCommonDialog;
+const MtDTI& sCommonDialog::getDTI() const {
+    return sCommonDialog::DTI;
 }
 
 inline void sCommonDialog::clearMsgDialogList() {

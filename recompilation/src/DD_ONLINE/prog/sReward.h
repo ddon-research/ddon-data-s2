@@ -19,6 +19,7 @@ class MtPropertyList;
 class MtUI;
 class cSeedGameSvConnection;
 class cTalkStatePartnerPawn;
+class sGUIExt;
 
 // Declarations
 class sReward;
@@ -35,6 +36,7 @@ class sReward : public cSystem
 {
     friend class cSeedGameSvConnection;
     friend class cTalkStatePartnerPawn;
+    friend class sGUIExt;
 public:
     enum
     {
@@ -281,12 +283,28 @@ inline sReward::cReleaseRewardEdit::cReleaseRewardEdit() {
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 
+inline MtTypedArray<sReward::cReleaseRewardEdit>& sReward::getReleaseEdit() {
+    return mReleaseEdit;
+}
+
 inline void sReward::resetAvailableReward() {
     mAvailableReward.deleteAll(true);
 }
 
 inline void sReward::setAvailableAchieve(bool isAvailableAchieve) {
     mIsAvailableAchieve = isAvailableAchieve;
+}
+
+inline MtAllocator* sReward::cReleaseReward::getAllocator() {
+    
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sReward::cReleaseReward::DTI);
+}
+
+inline MtAllocator* sReward::cReleaseRewardEdit::getAllocator() {
+    
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sReward::cReleaseRewardEdit::DTI);
 }
 
 inline MtAllocator* sReward::getAllocator() {

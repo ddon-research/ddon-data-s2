@@ -16,12 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rTutorialDialogMessage::getDTI() const {
-    return rTutorialDialogMessage::DTI;
-}
+inline rTutorialDialogMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rTutorialDialogMessage::getExt() const {
-    return "tdm";
+rTutorialDialogMessage::MyDTI rTutorialDialogMessage::DTI("rTutorialDialogMessage", &::cResource::DTI, 152ul, 0u, 0u);
+
+inline rTutorialDialogMessage::cDialogPage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTutorialDialogMessage::cDialogPage::MyDTI rTutorialDialogMessage::cDialogPage::DTI("rTutorialDialogMessage::cDialogPage", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* rTutorialDialogMessage::MyDTI::newInstance() const {
+    return new (16u) rTutorialDialogMessage;
 }
 
 rTutorialDialogMessage::~rTutorialDialogMessage() {
@@ -93,16 +97,8 @@ bool rTutorialDialogMessage::load(MtStream& in) {
     return false;
 }
 
-inline rTutorialDialogMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTutorialDialogMessage::MyDTI rTutorialDialogMessage::DTI("rTutorialDialogMessage", &::cResource::DTI, 152ul, 0u, 0u);
-
-MtObject* rTutorialDialogMessage::MyDTI::newInstance() const {
-    return new (16u) rTutorialDialogMessage;
-}
-
-const MtDTI& rTutorialDialogMessage::cDialogPage::getDTI() const {
-    return rTutorialDialogMessage::cDialogPage::DTI;
+MtObject* rTutorialDialogMessage::cDialogPage::MyDTI::newInstance() const {
+    return new (16u) rTutorialDialogMessage::cDialogPage;
 }
 
 rTutorialDialogMessage::cDialogPage::~cDialogPage() {
@@ -113,12 +109,16 @@ void rTutorialDialogMessage::cDialogPage::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mImageId", &mImageId, 0u, 0u);
 }
 
-inline rTutorialDialogMessage::cDialogPage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rTutorialDialogMessage::getDTI() const {
+    return rTutorialDialogMessage::DTI;
+}
 
-rTutorialDialogMessage::cDialogPage::MyDTI rTutorialDialogMessage::cDialogPage::DTI("rTutorialDialogMessage::cDialogPage", &::MtObject::DTI, 16ul, 0u, 0u);
+MT_CTSTR rTutorialDialogMessage::getExt() const {
+    return "tdm";
+}
 
-MtObject* rTutorialDialogMessage::cDialogPage::MyDTI::newInstance() const {
-    return new (16u) rTutorialDialogMessage::cDialogPage;
+const MtDTI& rTutorialDialogMessage::cDialogPage::getDTI() const {
+    return rTutorialDialogMessage::cDialogPage::DTI;
 }
 
 template MtTypedArray<rTutorialDialogMessage::cDialogPage>::~MtTypedArray();

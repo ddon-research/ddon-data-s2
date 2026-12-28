@@ -32,139 +32,8 @@ inline u32 cAbilityData::getAllocateSize() const {
     return size;
 }
 
-const MtDTI& cAbilityData::getDTI() const {
-    return cAbilityData::DTI;
-}
-
-cAbilityData::~cAbilityData() {
-    if (mParamArray.mAutoDelete) {
-        if (mParamArray.mLength != 0) {
-            u32 v0_0 = mParamArray.mLength;
-            unsigned int i0_3 = 0;
-            u32 v1_0;
-            for (;;) {
-                if (mParamArray.mpArray[i0_3] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    delete mParamArray.mpArray[i0_3];
-                    v1_0 = mParamArray.mLength;
-                }
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    } else {
-        if (mParamArray.mLength != 0) {
-            u32 v3_0 = mParamArray.mLength;
-            unsigned int i3_3 = 0;
-            u32 v4_0;
-            for (;;) {
-                if (mParamArray.mpArray[i3_3] == nullptr) {
-                    v4_0 = v3_0;
-                } else {
-                    mParamArray.mpArray[i3_3]->~MtObject();
-                    v4_0 = mParamArray.mLength;
-                }
-                if ((i3_3 + 1u) < v4_0) {
-                    v3_0 = v4_0;
-                    i3_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (mParamArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mParamArray.mpArray));
-    }
-    mParamArray.mpArray = nullptr;
-    mParamArray.mBufsiz = 0;
-    mParamArray.mLength = 0;
-}
-
-void cAbilityData::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mParamArray", static_cast<MtObject*>(&mParamArray), 0u, 0u);
-}
-
-bool cAbilityData::save(MtDataWriter& w) {
-    w.writeU32(mParamArray.mLength);
-    if (mParamArray.mLength != 0) {
-        unsigned int i0_11 = 0;
-        unsigned int i1_3;
-        for (;;) {
-            MtObject* v1_10 = mParamArray.mpArray[i0_11];
-            w.writeS32(static_cast<cAbilityParam*>(v1_10)->mParamType);
-            w.writeS32(static_cast<cAbilityParam*>(v1_10)->mCorrectType);
-            w.writeU32(static_cast<cAbilityParam*>(v1_10)->mParamDataArray.mLength);
-            if (static_cast<cAbilityParam*>(v1_10)->mParamDataArray.mLength != 0) {
-                i1_3 = 0;
-                for (;;) {
-                    unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v1_10) + 40)) + (static_cast<unsigned long>(i1_3) * 8)) + 0);
-                    w.writeS32(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8)));
-                    w.writeS32(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 12)));
-                    if ((i1_3 + 1u) < (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_10) + 24))) {
-                        i1_3 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-            if ((i0_11 + 1u) < mParamArray.mLength) {
-                i0_11 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return true;
-}
-
-bool cAbilityData::load(MtDataReader& r, nCollisionUtil::LoadBuffer& buffer) {
-    if (mParamArray.isAutoDelete()) {
-        mParamArray.deleteAll(true);
-    } else {
-        for (u32 i = 0; i < mParamArray.length(); i++) {
-            MtObject* p = mParamArray.getBuffer()[i];
-            if (p != nullptr) {
-                p->~MtObject();
-            }
-        }
-        mParamArray.clear(true);
-    }
-    const u32 AbilityParamNum = r.readU32();
-    if (AbilityParamNum == 0) {
-        return true;
-    }
-    cAbilityParam* pAbilityArray = buffer.allocateNewBy<cAbilityParam>(AbilityParamNum);
-    mParamArray.setAutoDelete(false);
-    mParamArray.reserve(AbilityParamNum);
-    for (u32 i = 0; i < AbilityParamNum; i++) {
-        if (!pAbilityArray[i].load(r, buffer)) {
-            return false;
-        }
-        mParamArray.add(&pAbilityArray[i]);
-    }
-    return true;
-}
-
-const cAbilityParam* cAbilityData::getAbilityParam(s32 index) const {
-    if (static_cast<unsigned int>(index) < mParamArray.mLength) {
-        return static_cast<const cAbilityParam*>(mParamArray.mpArray[static_cast<unsigned int>(index)]);
-    } else {
-        return nullptr;
-    }
-}
-
-MtObject* cAbilityData::MyDTI::newInstance() const {
-    return new (16u) cAbilityData;
-}
-
-const MtDTI& cAbilityParam::getDTI() const {
-    return cAbilityParam::DTI;
+MtObject* cAbilityParam::MyDTI::newInstance() const {
+    return new (16u) cAbilityParam;
 }
 
 cAbilityParam::~cAbilityParam() {
@@ -277,12 +146,8 @@ bool cAbilityParam::getParam(s32 Lv, s32& param) const {
     return false;
 }
 
-MtObject* cAbilityParam::MyDTI::newInstance() const {
-    return new (16u) cAbilityParam;
-}
-
-const MtDTI& cAbilityParam::cParamData::getDTI() const {
-    return cAbilityParam::cParamData::DTI;
+MtObject* cAbilityParam::cParamData::MyDTI::newInstance() const {
+    return new (16u) cAbilityParam::cParamData;
 }
 
 cAbilityParam::cParamData::~cParamData() {
@@ -293,27 +158,22 @@ void cAbilityParam::cParamData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mParam", &mParam, 0u, 0u);
 }
 
-MtObject* cAbilityParam::cParamData::MyDTI::newInstance() const {
-    return new (16u) cAbilityParam::cParamData;
+MtObject* cAbilityData::MyDTI::newInstance() const {
+    return new (16u) cAbilityData;
 }
 
-const MtDTI& rAbilityList::getDTI() const {
-    return rAbilityList::DTI;
-}
-
-rAbilityList::~rAbilityList() {
-    // Approximate from the ELF
-    if (mDataList.mAutoDelete) {
-        if (mDataList.mLength != 0) {
-            u32 v0_0 = mDataList.mLength;
+cAbilityData::~cAbilityData() {
+    if (mParamArray.mAutoDelete) {
+        if (mParamArray.mLength != 0) {
+            u32 v0_0 = mParamArray.mLength;
             unsigned int i0_3 = 0;
             u32 v1_0;
             for (;;) {
-                if (mDataList.mpArray[i0_3] == nullptr) {
+                if (mParamArray.mpArray[i0_3] == nullptr) {
                     v1_0 = v0_0;
                 } else {
-                    delete mDataList.mpArray[i0_3];
-                    v1_0 = mDataList.mLength;
+                    delete mParamArray.mpArray[i0_3];
+                    v1_0 = mParamArray.mLength;
                 }
                 if ((i0_3 + 1u) < v1_0) {
                     v0_0 = v1_0;
@@ -323,25 +183,17 @@ rAbilityList::~rAbilityList() {
                 }
             }
         }
-        if (mDataList.mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDataList.mpArray));
-        }
-        mDataList.mpArray = nullptr;
-        mDataList.mBufsiz = 0;
-        mDataList.mLength = 0;
     } else {
-        MtObject* v6_8;
-        if (mDataList.mLength != 0) {
-            MtObject* v3_8 = *mDataList.mpArray;
-            u32 v3_0 = mDataList.mLength;
+        if (mParamArray.mLength != 0) {
+            u32 v3_0 = mParamArray.mLength;
             unsigned int i3_3 = 0;
             u32 v4_0;
             for (;;) {
-                if (mDataList.mpArray[i3_3] == nullptr) {
+                if (mParamArray.mpArray[i3_3] == nullptr) {
                     v4_0 = v3_0;
                 } else {
-                    mDataList.mpArray[i3_3]->~MtObject();
-                    v4_0 = mDataList.mLength;
+                    mParamArray.mpArray[i3_3]->~MtObject();
+                    v4_0 = mParamArray.mLength;
                 }
                 if ((i3_3 + 1u) < v4_0) {
                     v3_0 = v4_0;
@@ -350,19 +202,111 @@ rAbilityList::~rAbilityList() {
                     break;
                 }
             }
-            v6_8 = v3_8;
-        } else {
-            v6_8 = nullptr;
         }
-        if (mDataList.mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDataList.mpArray));
+    }
+    if (mParamArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mParamArray.mpArray));
+    }
+    mParamArray.mpArray = nullptr;
+    mParamArray.mBufsiz = 0;
+    mParamArray.mLength = 0;
+}
+
+void cAbilityData::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mParamArray", static_cast<MtObject*>(&mParamArray), 0u, 0u);
+}
+
+const cAbilityParam* cAbilityData::getAbilityParam(s32 index) const {
+    if (static_cast<unsigned int>(index) < mParamArray.mLength) {
+        return static_cast<const cAbilityParam*>(mParamArray.mpArray[static_cast<unsigned int>(index)]);
+    } else {
+        return nullptr;
+    }
+}
+
+bool cAbilityData::save(MtDataWriter& w) {
+    w.writeU32(mParamArray.mLength);
+    if (mParamArray.mLength != 0) {
+        unsigned int i0_11 = 0;
+        unsigned int i1_3;
+        for (;;) {
+            MtObject* v1_10 = mParamArray.mpArray[i0_11];
+            w.writeS32(static_cast<cAbilityParam*>(v1_10)->mParamType);
+            w.writeS32(static_cast<cAbilityParam*>(v1_10)->mCorrectType);
+            w.writeU32(static_cast<cAbilityParam*>(v1_10)->mParamDataArray.mLength);
+            if (static_cast<cAbilityParam*>(v1_10)->mParamDataArray.mLength != 0) {
+                i1_3 = 0;
+                for (;;) {
+                    unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v1_10) + 40)) + (static_cast<unsigned long>(i1_3) * 8)) + 0);
+                    w.writeS32(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8)));
+                    w.writeS32(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 12)));
+                    if ((i1_3 + 1u) < (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_10) + 24))) {
+                        i1_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if ((i0_11 + 1u) < mParamArray.mLength) {
+                i0_11 += 1u;
+            } else {
+                break;
+            }
         }
-        mDataList.mpArray = nullptr;
-        mDataList.mBufsiz = 0;
-        mDataList.mLength = 0;
-        if (v6_8 != nullptr) {
-            MtMemoryAllocator::getAllocator(rAbilityList::DTI)->memFree(static_cast<void*>(v6_8));
+    }
+    return true;
+}
+
+bool cAbilityData::load(MtDataReader& r, nCollisionUtil::LoadBuffer& buffer) {
+    if (mParamArray.isAutoDelete()) {
+        mParamArray.deleteAll(true);
+    } else {
+        for (u32 i = 0; i < mParamArray.length(); i++) {
+            MtObject* p = mParamArray.getBuffer()[i];
+            if (p != nullptr) {
+                p->~MtObject();
+            }
         }
+        mParamArray.clear(true);
+    }
+    const u32 AbilityParamNum = r.readU32();
+    if (AbilityParamNum == 0) {
+        return true;
+    }
+    cAbilityParam* pAbilityArray = buffer.allocateNewBy<cAbilityParam>(AbilityParamNum);
+    mParamArray.setAutoDelete(false);
+    mParamArray.reserve(AbilityParamNum);
+    for (u32 i = 0; i < AbilityParamNum; i++) {
+        if (!pAbilityArray[i].load(r, buffer)) {
+            return false;
+        }
+        mParamArray.add(&pAbilityArray[i]);
+    }
+    return true;
+}
+
+MtObject* rAbilityList::MyDTI::newInstance() const {
+    return new (16u) rAbilityList;
+}
+
+rAbilityList::~rAbilityList() {
+    void* pPlacementNewAllocateBuffer = nullptr;
+    if (!mDataList.isAutoDelete() && mDataList.length() != 0) {
+        pPlacementNewAllocateBuffer = mDataList.at(0);
+    }
+    if (mDataList.isAutoDelete()) {
+        mDataList.deleteAll(true);
+    } else {
+        for (u32 i = 0; i < mDataList.length(); i++) {
+            cAbilityData* p = mDataList.at(i);
+            if (p != nullptr) {
+                p->~cAbilityData();
+            }
+        }
+        mDataList.clear(true);
+    }
+    if (pPlacementNewAllocateBuffer != nullptr) {
+        getAllocator()->memFree(pPlacementNewAllocateBuffer);
     }
 }
 
@@ -441,10 +385,6 @@ bool rAbilityList::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rAbilityList::getExt() const {
-    return "abl";
-}
-
 const cAbilityData* rAbilityList::getData(s32 index) {
     if (static_cast<unsigned int>(index) < mDataList.mLength) {
         return static_cast<const cAbilityData*>(mDataList.getBuffer()[index]);
@@ -453,8 +393,24 @@ const cAbilityData* rAbilityList::getData(s32 index) {
     }
 }
 
-MtObject* rAbilityList::MyDTI::newInstance() const {
-    return new (16u) rAbilityList;
+const MtDTI& cAbilityParam::getDTI() const {
+    return cAbilityParam::DTI;
+}
+
+const MtDTI& cAbilityParam::cParamData::getDTI() const {
+    return cAbilityParam::cParamData::DTI;
+}
+
+const MtDTI& cAbilityData::getDTI() const {
+    return cAbilityData::DTI;
+}
+
+const MtDTI& rAbilityList::getDTI() const {
+    return rAbilityList::DTI;
+}
+
+MT_CTSTR rAbilityList::getExt() const {
+    return "abl";
 }
 
 inline cAbilityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -473,9 +429,9 @@ inline rAbilityList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 rAbilityList::MyDTI rAbilityList::DTI("rAbilityList", &::cResource::DTI, 144ul, 0u, 0u);
 
-template MtTypedArray<cAbilityData>::~MtTypedArray();
-
 template MtTypedArray<cAbilityParam::cParamData>::~MtTypedArray();
 
 template MtTypedArray<cAbilityParam>::~MtTypedArray();
+
+template MtTypedArray<cAbilityData>::~MtTypedArray();
 

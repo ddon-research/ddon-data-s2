@@ -115,6 +115,17 @@ inline void* sSceneExt::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+#include <string.h>
+inline void sSceneExt::TexDetail::setDetail(MT_CTSTR str, u32 form, s8 type, bool ignore_limit) {
+    if (strlen(str) >= sizeof(mPath)) {
+        memset(this, 0, sizeof(TexDetail));
+    }
+    strncpy(mPath, str, sizeof(mPath) - 1);
+    mForm = form;
+    mType = type;
+    mIgnoreLimit = ignore_limit;
+}
+
 inline MtAllocator* sSceneExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sSceneExt::DTI);
 }

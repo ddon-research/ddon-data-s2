@@ -27,48 +27,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamGenerator::getDTI() const {
-    return cShlParamGenerator::DTI;
-}
-
-MtDTI& cShlParamGenerator::getShlDTI() const {
-    return uShlGenerator::DTI;
-}
-
-void cShlParamGenerator::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "isOwnerScaleOffset", &isOwnerScaleOffset, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "generatorOption", &generatorOption, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "shlList", static_cast<MtObject*>(&shlList), 0u, 0u);
-}
-
-void cShlParamGenerator::createPropertyEffect(MtPropertyList& s) {
-    this->cShlParamBase::createPropertyEffect(s);
-}
-
-cShlParamGenerator::~cShlParamGenerator() {
-    for (u32 i = 0; i < shlList.mLength; i++) {
-        delete shlList.mpArray[i];
-    }
-    if (shlList.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(shlList.mpArray));
-    }
-    shlList.mpArray = nullptr;
-    shlList.mBufsiz = 0;
-    shlList.mLength = 0;
-}
-
-__attribute__((weak)) void cShlParamGenerator::addShlList(const cShlParamGenerator* pParam) {
-    DDON_STUB("cShlParamGenerator::addShlList")
-    /* stub */
+MtObject* uShlGenerator::MyDTI::newInstance() const {
+    return new (16u) uShlGenerator;
 }
 
 MtObject* cShlParamGenerator::MyDTI::newInstance() const {
     return new (16u) cShlParamGenerator;
 }
 
-const MtDTI& cShlParamGenerator::cShootCtrlParam::getDTI() const {
-    return cShlParamGenerator::cShootCtrlParam::DTI;
+MtObject* cShlParamGenerator::cShootCtrlParam::MyDTI::newInstance() const {
+    return new (16u) cShlParamGenerator::cShootCtrlParam;
 }
 
 void* cShlParamGenerator::cShootCtrlParam::operator new(size_t sz, u32 align) {
@@ -77,26 +45,6 @@ void* cShlParamGenerator::cShootCtrlParam::operator new(size_t sz, u32 align) {
 
 void cShlParamGenerator::cShootCtrlParam::operator delete(void* p_addr) {
     cShlParamGenerator::cShootCtrlParam::getAllocator()->memFree(p_addr);
-}
-
-void cShlParamGenerator::cShootCtrlParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "waitFrame", &waitFrame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "shlNo", &shlNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "offset", &offset, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "offsetRnd", &offsetRnd, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "degX", &degX, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "degY", &degY, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "degRndX", &degRndX, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "degRndY", &degRndY, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "joint", &joint, 0u, 0u);
-}
-
-MtObject* cShlParamGenerator::cShootCtrlParam::MyDTI::newInstance() const {
-    return new (16u) cShlParamGenerator::cShootCtrlParam;
-}
-
-const MtDTI& uShlGenerator::getDTI() const {
-    return uShlGenerator::DTI;
 }
 
 uShlGenerator::uShlGenerator() {
@@ -146,9 +94,46 @@ void uShlGenerator::initSub() {
     }
 }
 
-__attribute__((weak)) void uShlGenerator::updateSub() {
-    DDON_STUB("uShlGenerator::updateSub")
-    /* stub */
+void uShlGenerator::updateSub() {
+    if (mShlSetLimit > 0 && mShlSetNum >= mShlSetLimit) {
+        requestKill();
+        return;
+    }
+    if (mShlSetNum >= getShlParam()->shlList.length()) {
+        requestKill();
+        return;
+    }
+    while (true) {
+        const cShlParamGenerator::cShootCtrlParam* pParam = static_cast<const cShlParamGenerator::cShootCtrlParam*>(getShlParam()->shlList[mShlSetNum]);
+        if (mShlSetFrame >= pParam->waitFrame) {
+            MtVector3 realOffset = pParam->offset;
+            if (getShlParam()->isOwnerScaleOffset) {
+                if (getOwner() != nullptr) {
+                    realOffset *= getOwner()->mScale.x;
+                }
+            }
+            MtVector3 pos = realOffset;
+            pos.x += nDDOMath::random(-pParam->offsetRnd.x, pParam->offsetRnd.x);
+            pos.y += nDDOMath::random(-pParam->offsetRnd.y, pParam->offsetRnd.y);
+            pos.z += nDDOMath::random(-pParam->offsetRnd.z, pParam->offsetRnd.z);
+            setShl(pParam->shlNo, pos,
+                pParam->degX + nDDOMath::random(-pParam->degRndX, pParam->degRndX),
+                pParam->degY + nDDOMath::random(-pParam->degRndY, pParam->degRndY));
+            mShlSetNum++;
+            if (mShlSetNum >= getShlParam()->shlList.length()) {
+                requestKill();
+                mIsKillReq = true;
+                break;
+            }
+        } else {
+            if ((getShlParam()->generatorOption & cShlParamGenerator::CO_ACTIVE_OWNER_DELTA_TIME) != 0 && mpOwner != nullptr) {
+                mShlSetFrame += mpOwner->getDeltaTime();
+            } else {
+                mShlSetFrame += getDeltaTime();
+            }
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void uShlGenerator::setShl(u32 shlNo, const MtVector3& offset, f32 degX, f32 degY) {
@@ -156,8 +141,60 @@ __attribute__((weak)) void uShlGenerator::setShl(u32 shlNo, const MtVector3& off
     /* stub */
 }
 
-MtObject* uShlGenerator::MyDTI::newInstance() const {
-    return new (16u) uShlGenerator;
+void cShlParamGenerator::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "isOwnerScaleOffset", &isOwnerScaleOffset, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "generatorOption", &generatorOption, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "shlList", static_cast<MtObject*>(&shlList), 0u, 0u);
+}
+
+void cShlParamGenerator::createPropertyEffect(MtPropertyList& s) {
+    this->cShlParamBase::createPropertyEffect(s);
+}
+
+cShlParamGenerator::~cShlParamGenerator() {
+    for (u32 i = 0; i < shlList.mLength; i++) {
+        delete shlList.mpArray[i];
+    }
+    if (shlList.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(shlList.mpArray));
+    }
+    shlList.mpArray = nullptr;
+    shlList.mBufsiz = 0;
+    shlList.mLength = 0;
+}
+
+const MtDTI& cShlParamGenerator::getDTI() const {
+    return cShlParamGenerator::DTI;
+}
+
+MtDTI& cShlParamGenerator::getShlDTI() const {
+    return uShlGenerator::DTI;
+}
+
+__attribute__((weak)) void cShlParamGenerator::addShlList(const cShlParamGenerator* pParam) {
+    DDON_STUB("cShlParamGenerator::addShlList")
+    /* stub */
+}
+
+const MtDTI& uShlGenerator::getDTI() const {
+    return uShlGenerator::DTI;
+}
+
+const MtDTI& cShlParamGenerator::cShootCtrlParam::getDTI() const {
+    return cShlParamGenerator::cShootCtrlParam::DTI;
+}
+
+void cShlParamGenerator::cShootCtrlParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "waitFrame", &waitFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "shlNo", &shlNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "offset", &offset, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "offsetRnd", &offsetRnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "degX", &degX, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "degY", &degY, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "degRndX", &degRndX, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "degRndY", &degRndY, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "joint", &joint, 0u, 0u);
 }
 
 inline uShlGenerator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

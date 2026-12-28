@@ -22,15 +22,44 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamCompKeyFrame::getDTI() const {
-    return cShlParamCompKeyFrame::DTI;
-}
-
 inline void cShlParamCompKeyFrame::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamCompKeyFrame::DTI)->memFree(p_addr);
 }
 
-const MtDTI& cShlParamCompKeyFrame::getComponentDTI() const {
+MtObject* cpShlKeyFrame::MyDTI::newInstance() const {
+    return new (16u) cpShlKeyFrame;
+}
+
+void cpShlKeyFrame::initSub() {
+    cpShlBase::initSub();
+    cShlParamCompKeyFrame* pParam = static_cast<cShlParamCompKeyFrame*>(mpParam);
+    if (pParam->curve == cShlParamCompKeyFrame::CURVE_SPLINE) {
+        u32 max = pParam->keyFrame.keyNum;
+        mTimeMax = pParam->keyFrame.value[max - 1].key;
+        for (u32 i = 0; i < max && i < MtHermiteCurve::MAX_COUNT; i++) {
+            mCurve.x[i] = pParam->keyFrame.value[i].key / mTimeMax;
+            mCurve.y[i] = pParam->keyFrame.value[i].value;
+        }
+    }
+}
+
+void cpShlKeyFrame::updateSub() {
+    cpShlBase::updateSub();
+    uShlComponentCtrl* pShl = static_cast<uShlComponentCtrl*>(getOwner());
+    cShlParamCompKeyFrame* pParam = static_cast<cShlParamCompKeyFrame*>(mpParam);
+    if (pParam->curve == cShlParamCompKeyFrame::CURVE_LINEAR) {
+        updateKeyFrame(pParam->keyFrame.getValue(pShl->getTimer()) * pParam->valueScale);
+    } else {
+        f32 rate = pShl->getTimer() / mTimeMax;
+        updateKeyFrame(mCurve.getValue(rate) * pParam->valueScale);
+    }
+}
+
+MtObject* cShlParamCompKeyFrame::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cShlParamCompKeyFrame::DTI)->memAlloc(sizeof(cShlParamCompKeyFrame), 16u, cShlParamCompKeyFrame::DTI.getID())) cShlParamCompKeyFrame;
+}
+
+const MtDTI& cpShlKeyFrame::getDTI() const {
     return cpShlKeyFrame::DTI;
 }
 
@@ -39,6 +68,14 @@ void cShlParamCompKeyFrame::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "curve", reinterpret_cast<s32*>(&curve), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "valueScale", &valueScale, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "keyFrame", &keyFrame, 0u, 0u);
+}
+
+const MtDTI& cShlParamCompKeyFrame::getDTI() const {
+    return cShlParamCompKeyFrame::DTI;
+}
+
+const MtDTI& cShlParamCompKeyFrame::getComponentDTI() const {
+    return cpShlKeyFrame::DTI;
 }
 
 void cShlParamCompKeyFrame::copy(const cShlParamComponent* pParamBase) {
@@ -57,36 +94,6 @@ void cShlParamCompKeyFrame::copy(const cShlParamComponent* pParamBase) {
     keyFrame.value[6] = pParam->keyFrame.value[6];
     keyFrame.value[7] = pParam->keyFrame.value[7];
     effectTimer = pParam->effectTimer;
-}
-
-MtObject* cShlParamCompKeyFrame::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamCompKeyFrame::DTI)->memAlloc(sizeof(cShlParamCompKeyFrame), 16u, cShlParamCompKeyFrame::DTI.getID())) cShlParamCompKeyFrame;
-}
-
-const MtDTI& cpShlKeyFrame::getDTI() const {
-    return cpShlKeyFrame::DTI;
-}
-
-void cpShlKeyFrame::initSub() {
-    cpShlBase::initSub();
-    cShlParamCompKeyFrame* pParam = static_cast<cShlParamCompKeyFrame*>(mpParam);
-    if (pParam->curve == cShlParamCompKeyFrame::CURVE_SPLINE) {
-        u32 max = pParam->keyFrame.keyNum;
-        mTimeMax = pParam->keyFrame.value[max - 1].key;
-        for (u32 i = 0; i < max && i < MtHermiteCurve::MAX_COUNT; i++) {
-            mCurve.x[i] = pParam->keyFrame.value[i].key / mTimeMax;
-            mCurve.y[i] = pParam->keyFrame.value[i].value;
-        }
-    }
-}
-
-__attribute__((weak)) void cpShlKeyFrame::updateSub() {
-    DDON_STUB("cpShlKeyFrame::updateSub")
-    /* stub */
-}
-
-MtObject* cpShlKeyFrame::MyDTI::newInstance() const {
-    return new (16u) cpShlKeyFrame;
 }
 
 inline cpShlKeyFrame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

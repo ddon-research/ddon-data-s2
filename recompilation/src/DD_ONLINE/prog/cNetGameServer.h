@@ -183,6 +183,7 @@ class MtObject;
 class MtString;
 class aStage;
 class cActiveQuestManager;
+class cAreaReleaseManager;
 class cCharacterData;
 class cContextInstHm;
 class cContextInstance;
@@ -193,6 +194,7 @@ class cFSMUnit;
 class cFurniture;
 class cItemParam;
 class cLayoutSetEnemy;
+class cLayoutSetOm;
 class cMainQuestManager;
 class cMenuBlackList;
 class cMenuCancelClanScoutEntry;
@@ -204,6 +206,8 @@ class cMenuClanInvitedList;
 class cMenuClanJoinReqList;
 class cMenuClanMemberList;
 class cMenuClanScoutEntryList;
+class cMenuCraftMyPawnList;
+class cMenuCustomize;
 class cMenuDispStatus;
 class cMenuExtendEntryBoardItem;
 class cMenuFriendList;
@@ -546,13 +550,16 @@ class sReward;
 class uCharacterEdit;
 class uGUIAnnounce;
 class uGUICharacter;
+class uGUICharacterSelect;
 class uGUIClanEmblem;
 class uGUIClanList;
 class uGUIClanStatus;
 class uGUICraft;
 class uGUIEntryBoardInfo;
+class uGUIInfo;
 class uGUILoginBonus;
 class uGUIPartyList;
+class uGUIPopPawnPoint;
 class uGUIQuestDelivery;
 class uGUIRimWarp;
 class uGUIShop;
@@ -2552,12 +2559,14 @@ class cNetGameServer : public MtObject
 {
     friend class aStage;
     friend class cActiveQuestManager;
+    friend class cAreaReleaseManager;
     friend class cContextInterface;
     friend class cEditChargeInfoUpdator;
     friend class cFSMUnit;
     friend class cFurniture;
     friend class cItemParam;
     friend class cLayoutSetEnemy;
+    friend class cLayoutSetOm;
     friend class cMainQuestManager;
     friend class cMenuBlackList;
     friend class cMenuCancelClanScoutEntry;
@@ -2569,6 +2578,8 @@ class cNetGameServer : public MtObject
     friend class cMenuClanJoinReqList;
     friend class cMenuClanMemberList;
     friend class cMenuClanScoutEntryList;
+    friend class cMenuCraftMyPawnList;
+    friend class cMenuCustomize;
     friend class cMenuDispStatus;
     friend class cMenuExtendEntryBoardItem;
     friend class cMenuFriendList;
@@ -2633,13 +2644,16 @@ class cNetGameServer : public MtObject
     friend class uCharacterEdit;
     friend class uGUIAnnounce;
     friend class uGUICharacter;
+    friend class uGUICharacterSelect;
     friend class uGUIClanEmblem;
     friend class uGUIClanList;
     friend class uGUIClanStatus;
     friend class uGUICraft;
     friend class uGUIEntryBoardInfo;
+    friend class uGUIInfo;
     friend class uGUILoginBonus;
     friend class uGUIPartyList;
+    friend class uGUIPopPawnPoint;
     friend class uGUIQuestDelivery;
     friend class uGUIRimWarp;
     friend class uGUIShop;
@@ -5636,7 +5650,9 @@ inline void cSeedGameSvConnection::setLoginWithSessionKeyPrivate(bool NewValue) 
 #include "cGUIUtility.h"
 #include "cPacket.h"
 #include "../../XFramework/sArea.h"
+#include "sAreaExt.h"
 #include "sCraftManager.h"
+#include "sGUIExt.h"
 #include "../../XFramework/sMain.h"
 #include "../../XFramework/sNetwork.h"
 #include "sQuestManagerExt.h"
@@ -5644,6 +5660,17 @@ inline void cSeedGameSvConnection::setLoginWithSessionKeyPrivate(bool NewValue) 
 
 #include <stdio.h>
 #include <string.h>
+inline void cNetGameServer::OnPacket_S2C_AREA_CHANGE_RES(nUserSession::CPacket_S2C_AREA_CHANGE_RES& packet) {
+    if (packet.Result() == 0) {
+        mRecvAreaChangeStageNo = convertIdToStageNo(packet.StageNo());
+        if (sArea::getInstance() && static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+            aStage* pStage = static_cast<aStage*>(sArea::getInstance()->getArea(sAreaExt::LV_STAGE));
+            pStage->setIsBase(packet.IsBase());
+            pStage->setStageFeature(packet.StageFeatureList());
+        }
+    }
+}
+
 inline void cNetGameServer::OnPacket_S2C_CHANGE_PAWN_EQUIP_RES(nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES& packet) {
     if (packet.Result() == 0) {
         if (static_cast<s32>(packet.CharacterEquipList().size()) > 0) {
@@ -5743,6 +5770,18 @@ inline void cNetGameServer::OnPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES(nUserSe
     }
 }
 
+inline void cNetGameServer::OnPacket_S2C_MAIL_SEND_NTC(nUserSession::CPacket_S2C_MAIL_SEND_NTC& packet) {
+    cNetGameServer* pServer = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    if (pServer->mStatus[COM_GET_MAIL_LIST_HEAD] == sNetworkExt::NET_STAT_REQ
+        || pServer->mStatus[COM_GET_MAIL_LIST_DATA] == sNetworkExt::NET_STAT_REQ
+        || pServer->mStatus[COM_GET_MAIL_LIST_FOOT] == sNetworkExt::NET_STAT_REQ) {
+        mIsReceiveMail = true;
+    } else {
+        addMailInfo(mAddMailList, packet.m_MailInfo);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestInfomation(sGUIExt::INFO_FLAG_MAIL, nullptr, nullptr);
+    }
+}
+
 inline void cNetGameServer::OnPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES(nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES& packet) {
     aStage* pStage = static_cast<aStage*>(sArea::getInstance()->getArea(2));
     if (pStage != nullptr && pStage->isMyRoomStage()) {
@@ -5762,13 +5801,74 @@ inline void cNetGameServer::OnPacket_S2C_PARTY_INVITE_ENTRY_NTC(nUserSession::CP
     setIsInviteEntry(packet.CharacterID(), true);
 }
 
+inline void cNetGameServer::OnPacket_S2C_SYSTEM_MAIL_SEND_NTC(nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC& packet) {
+    cNetGameServer* pServer = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    if (pServer->mStatus[COM_GET_MAIL_LIST_HEAD] == sNetworkExt::NET_STAT_REQ
+        || pServer->mStatus[COM_GET_MAIL_LIST_DATA] == sNetworkExt::NET_STAT_REQ
+        || pServer->mStatus[COM_GET_MAIL_LIST_FOOT] == sNetworkExt::NET_STAT_REQ) {
+        mIsReceiveMail = true;
+    } else {
+        addMailInfo(mAddSysMailList, packet.m_MailInfo);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestInfomation(sGUIExt::INFO_FLAG_MAIL, nullptr, nullptr);
+    }
+}
+
+inline void cNetGameServer::addUserListFromPartyMemberList(PartyMemberVec& vec) {
+    for (u32 i = 0; i < vec.size(); i++) {
+        addUserListFromPartyMember(*vec[i]);
+    }
+}
+
+inline bool cNetGameServer::changeEntryBoardItemInfo(MtString& Password, const CEntryItemParam& Param) {
+    setEntryPassword(Password.ptr());
+    if (sendStart(COM_ENTRY_BOARD_INFO_CHANGE)) {
+        if (mpConnection->Send_C2S_ENTRY_BOARD_ITEM_INFO_CHANGE_REQ(Password.ptr(), Param)) {
+            bool ret = sendEnd(COM_ENTRY_BOARD_INFO_CHANGE);
+            return ret;
+        }
+    }
+    return false;
+}
+
+inline void cNetGameServer::clear() {
+    // unproven
+    mAverageRTT = 0;
+}
+
 inline void cNetGameServer::clearBlackList() {
     mBlackList.deleteAll(true);
+}
+
+inline void cNetGameServer::clearClanBaseInfo() {
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->setClanBaseRelease(false);
+    clearClanBaseGetInfoResPacket();
+}
+
+inline void cNetGameServer::clearClanInvitedList() {
+    clearClanInvitedListPacket();
+}
+
+inline void cNetGameServer::clearClanJoinRequestList() {
+    clearClanJoinRequestedListPacket();
+}
+
+inline void cNetGameServer::clearClanParam() {
+    clearClanParam(mClanParam);
+}
+
+inline void cNetGameServer::clearFlow(s32 flowId, bool isCallback) {
+    mFlow[flowId].clear(isCallback);
 }
 
 inline void cNetGameServer::clearGroupChatMemberList() {
     mGroupChatMemberList.deleteAll(false);
     setGroupChatUpdate(true);
+}
+
+inline void cNetGameServer::clearLobbyMemberList() {
+    if (mLobbyMembers.size() != 0) {
+        mLobbyMembers.deleteAll(true);
+    }
 }
 
 inline void cNetGameServer::clearMailGetTextPacket() {
@@ -5779,8 +5879,22 @@ inline void cNetGameServer::clearMailGetTextPacket() {
     mpConnection->mpMailGetTextPacket = new (16u) nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES();
 }
 
+inline void cNetGameServer::clearMyClanMemberInfoList() {
+    mMyClanMemberList.deleteAll(false);
+}
+
+inline void cNetGameServer::clearPartyMemberInfoList() {
+    if (mPartyMemberInfoVec.size() != 0) {
+        mPartyMemberInfoVec.deleteAll(true);
+    }
+}
+
 inline void cNetGameServer::clearRecentList() {
     mRecentList.deleteAll(true);
+}
+
+inline void cNetGameServer::clearRegisterdPawnList() {
+    mRegisterdPawnList.deleteAll(true);
 }
 
 inline void cNetGameServer::clearReportCheatQueue() {
@@ -5874,6 +5988,22 @@ inline void cNetGameServer::copyCharacterListElement(CCharacterListElement& dstI
     dstInfo.m_wstrMatchingPlofile = srcInfo.m_wstrMatchingPlofile;
 }
 
+inline void cNetGameServer::copyClanMemberList(const ClanMemberInfoVec& src, ClanMemberInfoVec& dst) {
+    dst.setAutoDelete(true);
+    dst.deleteAll(true);
+    for (u32 i = 0; i < src.size(); i++) {
+        addClanMemberInfo(*src[i], dst);
+    }
+}
+
+inline void cNetGameServer::copyEditInfo(cEditParam* pDst, const CEditInfo& src, bool isPlayer) {
+    cCharacterData::stCharacterEdit tmp_edit;
+    tmp_edit.init();
+    copyRecvEditData(&tmp_edit, src);
+    tmp_edit.mFlag = isPlayer ? cEditParam::FLAG_ARISEN_SCAR : cEditParam::FLAG_PAWN_SCAR;
+    copyEditInfo(pDst, tmp_edit, isPlayer);
+}
+
 __attribute__((used)) inline void cNetGameServer::copyEntryRecruitList(EntryRecruitDataVec& dstList, const EntryRecruitDataVec& srcList) {
     // unproven
     dstList.setAutoDelete(true);
@@ -5943,6 +6073,22 @@ inline void cNetGameServer::copyRecentList(CharacterListElementVec& dstList, con
     }
 }
 
+inline void cNetGameServer::deleteAllPartyInviteJoinMember() {
+    MtTypedArray<CDataPartyMemberMinimum>& list = getPartyInviteJoinMemberPacket()->m_MemberMinimum;
+    list.deleteAll(true);
+    list.setAutoDelete(true);
+}
+
+inline void cNetGameServer::deletePartyInviteJoinMember(s32 memberIndex) {
+    nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC* pPacket = getPartyInviteJoinMemberPacket();
+    for (u32 i = 0; i < pPacket->m_MemberMinimum.size(); i++) {
+        if (pPacket->m_MemberMinimum[i]->m_nMemberIndex == memberIndex) {
+            pPacket->m_MemberMinimum.erase(i);
+            break;
+        }
+    }
+}
+
 inline CharacterListElementVec& cNetGameServer::getApplyingFriendListRef() {
     // unproven
     return mApplyingFriendList;
@@ -5953,6 +6099,10 @@ inline CharacterListElementVec& cNetGameServer::getApprovingFriendListRef() {
     return mApprovingFriendList;
 }
 
+inline s32 cNetGameServer::getAverageRTT() {
+    return static_cast<s32>(mAverageRTT);
+}
+
 inline CommunityCharacterBaseInfoVec& cNetGameServer::getBlackListRef() {
     return mBlackList;
 }
@@ -5961,8 +6111,56 @@ inline u32 cNetGameServer::getCancelFriendCharId() {
     return mCancelFriendCharacterId;
 }
 
+inline S2CCharacterEquipInfoVec& cNetGameServer::getChangeEquipListRef() {
+    return mRecvChangeEquipList;
+}
+
 inline S2CCharacterEquipInfoVec& cNetGameServer::getChangePawnEquipListRef() {
     return mRecvChangePawnEquipList;
+}
+
+inline CharacterListElementVec& cNetGameServer::getCharacterSearchListRef() {
+    return getCharacterSearchPacket()->m_CharacterList;
+}
+
+inline const ClanJoinRequestVec& cNetGameServer::getClanApplyListRef() {
+    return getClanApplyListPacket()->m_JoinReqList;
+}
+
+inline const nUserSession::CPacket_S2C_CLAN_BASE_GET_INFO_RES& cNetGameServer::getClanBaseInfoRef() {
+    return *this->getClanBaseGetInfoResPacket();
+}
+
+inline const ClanScoutEntryInviteInfoVec& cNetGameServer::getClanDirectInvitedListRef() {
+    return mClanDirectInvitedList;
+}
+
+inline const ClanHistoryElementVec& cNetGameServer::getClanHistoryListRef() {
+    return getClanGetHistoryPacket()->ClanHistoryList();
+}
+
+inline const ClanScoutEntryInviteInfoVec& cNetGameServer::getClanInviteListRef() {
+    return getClanInviteListPacket()->m_InviteInfo;
+}
+
+inline const ClanScoutEntryInviteInfoVec& cNetGameServer::getClanInvitedListRef() {
+    return getClanInvitedListPacket()->m_InviteInfo;
+}
+
+inline const ClanJoinRequestVec& cNetGameServer::getClanJoinRequestListRef() {
+    return getClanJoinRequestedListPacket()->m_JoinReqList;
+}
+
+inline const ClanMemberInfoVec& cNetGameServer::getClanMemberInfoListRef() {
+    return getClanMemberListPacket()->MemberList();
+}
+
+inline const ClanScoutEntrySearchResultVec& cNetGameServer::getClanScoutEntryListRef() {
+    return getClanScoutEntryListPacket()->m_SearchResult;
+}
+
+inline const ClanSearchResultVec& cNetGameServer::getClanSearchResultListRef() {
+    return getClanSearchListPacket()->m_ClanList;
 }
 
 inline void cNetGameServer::getCommonKey(char* output) {
@@ -5982,6 +6180,18 @@ inline FriendInfoVec& cNetGameServer::getFriendListRef() {
     return mFriendList;
 }
 
+inline u32 cNetGameServer::getGachaSettlementId() const {
+    return mGachaSettlementId;
+}
+
+inline void cNetGameServer::getGameSvAddr(MT_CHAR* output) const {
+    getGameSvAddrPrivate(output);
+}
+
+inline void cNetGameServer::getGameSvAddrPrivate(MT_CHAR* output) const {
+    memcpy(output, mLoginData.mGameSvAddr, sizeof(mLoginData.mGameSvAddr));
+}
+
 inline GatheringItemElementVec& cNetGameServer::getGatheringItemListRef() {
     // unproven
     return mRecvGatheringItemList;
@@ -5990,6 +6200,17 @@ inline GatheringItemElementVec& cNetGameServer::getGatheringItemListRef() {
 inline GatheringItemGetRequestVec& cNetGameServer::getGatheringItemRef() {
     // unproven
     return mRecvGatheringItem;
+}
+
+inline CCharacterListElement* cNetGameServer::getGroupChatMemberInfo(u32 characterId) {
+    CharacterListElementVec& list = mGroupChatMemberList;
+    for (u32 i = 0; i < list.length(); i++) {
+        CCharacterListElement* pInfo = list[i];
+        if (pInfo != nullptr && pInfo->m_BaseInfo.m_unCharacterID == characterId) {
+            return pInfo;
+        }
+    }
+    return nullptr;
 }
 
 inline CCommunityCharacterBaseInfo* cNetGameServer::getLeaderBaseInfo(const CPartyListInfo* ptr) {
@@ -6036,8 +6257,16 @@ inline u8 cNetGameServer::getLobbyMemberSessionStatus(u32 characterId, u32 pawnI
     return 0;
 }
 
+inline sNetworkExt::NET_STAT cNetGameServer::getLoginStatus() {
+    return getStatus(COM_LOGIN);
+}
+
 inline cPawnListVec& cNetGameServer::getLostPawnListRef() {
     return mLostPawnList;
+}
+
+inline ClanMemberInfoVec& cNetGameServer::getMyClanMemberInfoList() {
+    return mMyClanMemberList;
 }
 
 inline CClanParam& cNetGameServer::getMyClanParamRef() {
@@ -6061,6 +6290,17 @@ inline s32 cNetGameServer::getPartyInviteJoinMemberNum() {
     return getPartyInviteJoinMemberPacket()->m_MemberMinimum.length();
 }
 
+inline s32 cNetGameServer::getPartyInviteJoinPawnMemberNum() {
+    MtTypedArray<CDataPartyMemberMinimum>& memberMinimum = getPartyInviteJoinMemberPacket()->m_MemberMinimum;
+    s32 num = 0;
+    for (u32 i = 0; i < memberMinimum.size(); i++) {
+        if (memberMinimum[i]->m_bIsPawn) {
+            num++;
+        }
+    }
+    return num;
+}
+
 inline s32 cNetGameServer::getPartyInviteJoinPlayerMemberNum() {
     MtTypedArray<CDataPartyMemberMinimum>& list = getPartyInviteJoinMemberPacket()->m_MemberMinimum;
     s32 num = 0;
@@ -6079,6 +6319,17 @@ inline CClientPartyListInfo* cNetGameServer::getPartyListInfo(s32 partyId) {
         }
     }
     return nullptr;
+}
+
+inline u32 cNetGameServer::getPartyMemberCharacterId(u32 memberIndex, bool pawnOK) {
+    cPartyMemberInfo* pInfo = getPartyMemberInfo(memberIndex);
+    if (pInfo == nullptr) {
+        return 0;
+    }
+    if (!pawnOK && isPawn(pInfo)) {
+        return 0;
+    }
+    return pInfo->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
 }
 
 inline cPartyMemberInfo* cNetGameServer::getPartyMemberInfo(s32 memberIndex) {
@@ -6100,6 +6351,11 @@ inline cPartyMemberInfo* cNetGameServer::getPartyMemberInfoFromCharacterId(u32 c
     return nullptr;
 }
 
+inline cPartyMemberInfoVec& cNetGameServer::getPartyMemberInfoListRef() {
+    // unproven
+    return mPartyMemberInfoVec;
+}
+
 inline u8 cNetGameServer::getPartyMemberSessionStatus(s32 memberIndex) {
     if (memberIndex < 0) {
         return 0;
@@ -6109,6 +6365,40 @@ inline u8 cNetGameServer::getPartyMemberSessionStatus(s32 memberIndex) {
         return 0;
     }
     return pInfo->m_ucSessionStatus;
+}
+
+inline u32 cNetGameServer::getPartyOnPawnMemberNum() {
+    return getPartyPawnMemberNum(nParty::JOIN_STATE_ON);
+}
+
+inline u32 cNetGameServer::getPartyOnPlayerMemberNum() {
+    return getPartyPlayerMemberNum(nParty::JOIN_STATE_ON);
+}
+
+inline u32 cNetGameServer::getPartyPawnMemberNum(nParty::E_JOIN_STATE state) {
+    u32 num = 0;
+    for (u32 i = 0; i < mPartyMemberInfoVec.size(); i++) {
+        if (isPawn(mPartyMemberInfoVec[i])) {
+            switch (state) {
+            case nParty::JOIN_STATE_NONE:
+                num++;
+                break;
+            case nParty::JOIN_STATE_PREPARE:
+                if (mPartyMemberInfoVec[i]->m_ucJoinState == nParty::JOIN_STATE_PREPARE) {
+                    num++;
+                }
+                break;
+            case nParty::JOIN_STATE_ON:
+                if (mPartyMemberInfoVec[i]->m_ucJoinState == nParty::JOIN_STATE_ON) {
+                    num++;
+                }
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    return num;
 }
 
 inline u32 cNetGameServer::getPartyPlayerMemberNum(nParty::E_JOIN_STATE state) {
@@ -6127,6 +6417,20 @@ inline u32 cNetGameServer::getPartyPlayerMemberNum(nParty::E_JOIN_STATE state) {
     return num;
 }
 
+inline u32 cNetGameServer::getPartyPreparePawnMemberNum() {
+    return getPartyPawnMemberNum(nParty::JOIN_STATE_PREPARE);
+}
+
+inline s32 cNetGameServer::getPartySyncNum(nNetSv::PARTY_SYNC_FLAG id) {
+    s32 num = 0;
+    for (u32 i = 0; i < mPartyMemberInfoVec.size(); i++) {
+        if (mPartyMemberInfoVec[i]->mIsSync[id] || isPawn(mPartyMemberInfoVec[i])) {
+            num++;
+        }
+    }
+    return num;
+}
+
 inline cPawnListParam* cNetGameServer::getPawnListParamMyPawn(u32 pawnId) {
     for (u32 i = 0; i < mMyPawnList.length(); i++) {
         if (mMyPawnList[i]->m_nPawnId == pawnId) {
@@ -6136,12 +6440,56 @@ inline cPawnListParam* cNetGameServer::getPawnListParamMyPawn(u32 pawnId) {
     return nullptr;
 }
 
+inline cPawnListParam* cNetGameServer::getPawnListParamRentalPawn(u32 pawnId) {
+    cPawnListVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mRentedPawnList;
+    for (u32 i = 0; i < list.length(); i++) {
+        if (list[i]->m_nPawnId == pawnId) {
+            return list[i];
+        }
+    }
+    return nullptr;
+}
+
+inline s32 cNetGameServer::getPlayEntryNum() {
+    s32 num = 0;
+    for (u32 i = 0; i < mPartyMemberInfoVec.size(); i++) {
+        if (mPartyMemberInfoVec[i]->m_bIsPlayEntry || isPawn(mPartyMemberInfoVec[i])) {
+            num++;
+        }
+    }
+    return num;
+}
+
+inline MT_CTSTR cNetGameServer::getPrologueServerAddr() const {
+    return mPrologueServerAddr.ptr();
+}
+
+inline u16 cNetGameServer::getPrologueServerPort() const {
+    return mProloguePortNo;
+}
+
 inline QuestContentsSituationInfoVec& cNetGameServer::getQuestCOntentsSituationInfoRef() {
     return mQuestContentsSituationInfo;
 }
 
 inline CharacterListElementVec& cNetGameServer::getRecentListRef() {
     return mRecentList;
+}
+
+inline CCharacterListElement* cNetGameServer::getRecentMemberInfo(u32 characterId) {
+    CharacterListElementVec& list = mRecentList;
+    for (u32 i = 0; i < list.length(); i++) {
+        CCharacterListElement* pInfo = list[i];
+        if (pInfo != nullptr && pInfo->m_BaseInfo.m_unCharacterID == characterId) {
+            return pInfo;
+        }
+    }
+    return nullptr;
+}
+
+inline cCharacterData::stPawnData& cNetGameServer::getRecvPawnDataRef() {
+    // unproven
+    return mRecvPawnData;
 }
 
 inline nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES* cNetGameServer::getRegisterdPawnCacheData(u32 pawnId) {
@@ -6170,8 +6518,65 @@ inline nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES* cNetGameServer::getRe
     return nullptr;
 }
 
+inline u32 cNetGameServer::getSelectServerNo() {
+    return getSelectServerNoPrivate();
+}
+
+inline u32 cNetGameServer::getSelectServerNoPrivate() const {
+    return mLoginData.mSelectServerNo;
+}
+
+inline CGameServerListInfo* cNetGameServer::getServerListInfo(u32 serverNo) {
+    for (u32 i = 0; i < getGetServerListPacket()->m_ServerList.size(); i++) {
+        if (getGetServerListPacket()->m_ServerList[i]->m_usId == serverNo) {
+            return getGetServerListPacket()->m_ServerList[i];
+        }
+    }
+    return nullptr;
+}
+
+inline CGameServerListInfo* cNetGameServer::getServerListInfo() {
+    return getServerListInfo(getSelectServerNo());
+}
+
+inline void cNetGameServer::getSessionKey(MT_CHAR* output) const {
+    getSessionKeyPrivate(output);
+}
+
+inline void cNetGameServer::getSessionKeyPrivate(MT_CHAR* output) const {
+    memcpy(output, mLoginData.mSessionKey, sizeof(mLoginData.mSessionKey));
+}
+
 inline sNetworkExt::NET_STAT cNetGameServer::getStatus(u32 comId) {
     return this->mStatus[comId];
+}
+
+inline const CMailAttachmentList& cNetGameServer::getSysMailAttachment() {
+    return getSystemMailPacket()->m_MailTextInfo.m_MailAttachmentList;
+}
+
+inline MT_CTSTR cNetGameServer::getSysMailText() {
+    return getSystemMailPacket()->m_MailTextInfo.m_wstrText.ptr();
+}
+
+inline MT_CTSTR cNetGameServer::getUserMailText() {
+    return getUserMailPacket()->MailText();
+}
+
+inline void cNetGameServer::initPrologueServerInfo() {
+    setPrologueServerInfo("", 0);
+}
+
+inline bool cNetGameServer::isEmptyPrologueServerInfo() {
+    return mPrologueServerAddr.compare("") == 0 && mProloguePortNo == 0;
+}
+
+inline bool cNetGameServer::isFriendUpdate() {
+    return mFriendUpdate;
+}
+
+inline bool cNetGameServer::isInviteAcceptNotice() {
+    return mIsInviteAcceptNotice;
 }
 
 inline bool cNetGameServer::isLeader(u32 characterId) {
@@ -6191,8 +6596,17 @@ inline bool cNetGameServer::isLobbyMemberSessionLost(u32 characterId) {
     return getLobbyMemberSessionStatus(characterId, 0) == 1;
 }
 
+inline bool cNetGameServer::isOnceNgErrorDialog(u32 comId) {
+    // unproven
+    return mIsOnceNgErrorDialog[comId];
+}
+
 inline bool cNetGameServer::isPartyMemberSessionLost(s32 memberIndex) {
     return getPartyMemberSessionStatus(memberIndex) == 1;
+}
+
+inline bool cNetGameServer::isPartyMemberSessionNormal(s32 memberIndex) {
+    return getPartyMemberSessionStatus(memberIndex) == 0;
 }
 
 inline bool cNetGameServer::isPartySync(nNetSv::PARTY_SYNC_FLAG id, s32 memberIndex) {
@@ -6210,6 +6624,10 @@ inline bool cNetGameServer::isPartySync(nNetSv::PARTY_SYNC_FLAG id, s32 memberIn
         return true;
     }
     return pInfo->mIsSync[id];
+}
+
+inline bool cNetGameServer::isPartySyncAll(nNetSv::PARTY_SYNC_FLAG id) {
+    return getPartySyncNum(id) >= static_cast<s32>(mPartyMemberInfoVec.size());
 }
 
 inline bool cNetGameServer::isPawn(const cPartyMemberInfo* pInfo) {
@@ -6230,6 +6648,33 @@ inline bool cNetGameServer::isPawn(const cPartyMemberInfo* pInfo) {
 
 inline bool cNetGameServer::isPawn(s32 memberIndex) {
     return isPawn(getPartyMemberInfo(memberIndex));
+}
+
+inline bool cNetGameServer::isReceiveMail() {
+    // unproven
+    return mIsReceiveMail;
+}
+
+inline bool cNetGameServer::isReceivedOpenKey() {
+    return isReceivedOpenKeyPrivate();
+}
+
+inline bool cNetGameServer::isReceivedOpenKeyPrivate() const {
+    return mLoginData.mIsReceivedOpenKey;
+}
+
+inline bool cNetGameServer::isRecentListStatusUpdate() {
+    return mRecentListStatusUpdate;
+}
+
+inline bool cNetGameServer::isReturnPreparePrivate() const {
+    // unproven
+    return mLoginData.mIsReturnPrepare;
+}
+
+inline void cNetGameServer::onRecvLobbyJoinNotice(CLobbyMemberInfo& info, bool isPushBack) {
+    addLobbyMember(info);
+    sGame::getInstance()->callbackEntryLobby(info.m_CommunityCharacterBaseInfo.m_unCharacterID, info.m_unPawnId);
 }
 
 inline void cNetGameServer::recvResult(u32 commandId, MT_CTSTR funcStr, MT_CTSTR logStr, s32 error, bool isSuccessLog) {
@@ -6255,6 +6700,14 @@ inline bool cNetGameServer::reportCheat(u32 dataType, u8 id, u32 param1, u32 par
     info.param2 = param2;
     info.param3 = param3;
     return addReportCheatQueue(info);
+}
+
+inline bool cNetGameServer::reqClientTimeoutNotice(u32 comId) {
+    if (isLogin()) {
+        reportCheat(99, comId);
+        return ping();
+    }
+    return false;
 }
 
 inline bool cNetGameServer::reqQuickPartyRegisterQuest(u32 scheduleId, CQuickPartyMatching& matching) {
@@ -6293,6 +6746,10 @@ inline bool cNetGameServer::sendStartBeforeLogin(u32 commandId) {
     return isConnectServer();
 }
 
+inline void cNetGameServer::setActiveListUpdate(bool flag) {
+    mActiveListUpdate = flag;
+}
+
 inline void cNetGameServer::setCardClanParam(const CClanParam& clanParam, cCharacterData::stCardClan& clanCard) {
     clanCard.mIsJoin = clanParam.m_ClanServerParam.m_unID != 0;
     nNet::copyClanParam2Emblem(clanParam, clanCard.mEmblem);
@@ -6303,6 +6760,20 @@ inline void cNetGameServer::setCardClanParam(const CClanParam& clanParam, cChara
 
 inline void cNetGameServer::setClanMemberUpdate(bool flag) {
     mClanMemberUpdate = flag;
+}
+
+inline void cNetGameServer::setClanParam(const CClanParam& param) {
+    copyClanParam(param, mClanParam);
+}
+
+inline void cNetGameServer::setCommnadStatusReqToError() {
+    // unproven
+    for (u32 i = 0; i < COM_NUM; i++) {
+        if (mStatus[i] == sNetworkExt::NET_STAT_REQ) {
+            mStatus[i] = sNetworkExt::NET_STAT_ERROR;
+            mErrorCode[i] = nError::ERROR_CODE_NET_NOT_CONNECT_GAME_SERVER;
+        }
+    }
 }
 
 inline void cNetGameServer::setDeathPenaltyWait(bool flag) {
@@ -6317,6 +6788,22 @@ inline void cNetGameServer::setFriendUpdate(bool flag) {
     mFriendUpdate = flag;
 }
 
+inline void cNetGameServer::setGameSvAddr(MT_CTSTR strAddr) {
+    setGameSvAddrPrivate(strAddr);
+}
+
+inline void cNetGameServer::setGameSvAddrPrivate(const MT_CHAR* NewValue) {
+    memcpy(mLoginData.mGameSvAddr, NewValue, sizeof(mLoginData.mGameSvAddr));
+}
+
+inline void cNetGameServer::setGameSvPort(u32 port) {
+    setGameSvPortPrivate(port);
+}
+
+inline void cNetGameServer::setGameSvPortPrivate(u32 NewValue) {
+    mLoginData.mGameSvPort = NewValue;
+}
+
 inline void cNetGameServer::setGroupChatUpdate(bool flag) {
     mGroupChatUpdate = flag;
 }
@@ -6324,6 +6811,18 @@ inline void cNetGameServer::setGroupChatUpdate(bool flag) {
 inline void cNetGameServer::setInviteTargetLeaderName(s32 partyId) {
     CCommunityCharacterBaseInfo* pInfo = getLeaderBaseInfo(getPartyListInfo(partyId));
     cGUIUtility::makeCharName(mInviteTargetLeaderName, nGUIExt::NAME_TYPE_FULL_FULL, pInfo->m_CharacterName.m_wstrFirstName.ptr(), pInfo->m_CharacterName.m_wstrLastName.ptr(), nullptr);
+}
+
+inline void cNetGameServer::setInvitedPosNo(u32 posNo) {
+    mInvitedPosNo = posNo;
+}
+
+inline void cNetGameServer::setInvitedPosOffset(u32 offset) {
+    mInvitedPosOffset = offset;
+}
+
+inline void cNetGameServer::setInvitedStageNo(u32 stageNo) {
+    mInvitedStageNo = stageNo;
 }
 
 inline void cNetGameServer::setIsInviteAcceptNotice(bool flag) {
@@ -6335,6 +6834,10 @@ inline void cNetGameServer::setIsInviteEntry(u32 characterId, bool flag) {
     if (pInfo != nullptr) {
         pInfo->m_bIsInviteEntry = flag;
     }
+}
+
+inline void cNetGameServer::setIsJoinParty(bool flag) {
+    mIsJoinParty = flag;
 }
 
 inline void cNetGameServer::setIsOnceNgErrorDialog(u32 comId, bool flag) {
@@ -6350,6 +6853,14 @@ inline void cNetGameServer::setIsPartySync(nNetSv::PARTY_SYNC_FLAG id, u32 chara
     if (isSend) {
         reqPartyMemberSetValue(id, flag);
     }
+}
+
+inline void cNetGameServer::setIsReceivedOpenKey(bool flag) {
+    setReceivedOpenKeyPrivate(flag);
+}
+
+inline void cNetGameServer::setIsReturnPrepare(bool flag) {
+    setReturnPreparePrivate(flag);
 }
 
 inline void cNetGameServer::setLeader(u32 characterId) {
@@ -6374,8 +6885,37 @@ inline void cNetGameServer::setMyClanLevel(u32 clanLevel, u32 nextPoint) {
     setCardClanParam(mMyClanParam, sGame::getInstance()->mCharData.mCharData.mCardClan);
 }
 
+inline void cNetGameServer::setPartyMemberSessionStatusFromCharacterId(u32 characterId, u8 status, bool isWithPawn) {
+    cPartyMemberInfo* pInfo = getPartyMemberInfoFromCharacterId(characterId);
+    if (pInfo == nullptr) {
+        return;
+    }
+    setPartyMemberSessionStatus(pInfo, status, isWithPawn);
+}
+
+inline void cNetGameServer::setPlayStartCycleContentsScheduleId(u32 scheduleId) {
+    mCycleContentsScheduleId = scheduleId;
+}
+
+inline void cNetGameServer::setPrologueServerInfo(MT_CTSTR addr, u32 port) {
+    mPrologueServerAddr = addr;
+    mProloguePortNo = port;
+}
+
 inline void cNetGameServer::setQuestProcessStateList(QuestProcessStateVec* ptr) {
     mpQuestProcessStateList = ptr;
+}
+
+inline void cNetGameServer::setQuickQuestName(MT_CTSTR name) {
+    mQuickQuestName = name;
+}
+
+inline void cNetGameServer::setReceivedOpenKeyPrivate(bool NewValue) {
+    mLoginData.mIsReceivedOpenKey = NewValue;
+}
+
+inline void cNetGameServer::setRecentListStatusUpdate(bool flag) {
+    mRecentListStatusUpdate = flag;
 }
 
 inline bool cNetGameServer::setRegisterdPawnCacheData(u32 pawnId, nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES* pData) {
@@ -6392,6 +6932,10 @@ inline bool cNetGameServer::setRegisterdPawnCacheData(u32 pawnId, nUserSession::
     return false;
 }
 
+inline void cNetGameServer::setReturnPreparePrivate(bool NewValue) {
+    mLoginData.mIsReturnPrepare = NewValue;
+}
+
 inline void cNetGameServer::startComTimer(u32 comId) {
     mComTimer[comId] = 0.0f;
 }
@@ -6400,6 +6944,41 @@ inline void cNetGameServer::updateMyClanMemberNum() {
     // unproven
     mMyClanParam.m_ClanServerParam.m_usMemberNum = mMyClanMemberList.length();
     setCardClanParam(mMyClanParam, sGame::getInstance()->mCharData.mCharData.mCardClan);
+}
+
+inline bool cNetGameServer::useBagItem() {
+    if (!sendStart(COM_USE_BAG_ITEM)) {
+        return false;
+    }
+    if (mpConnection->Send_C2S_USE_BAG_ITEM_REQ(mItemUID.ptr(), mItemNum) == 0) {
+        return false;
+    }
+    bool ret = sendEnd(COM_USE_BAG_ITEM);
+    return ret;
+}
+
+inline void cNetGameServer::cCtrlFlow::clear(bool isCallback) {
+    mRno0 = 0;
+    mRno1 = 0;
+    mCommand = 0;
+    mError.mNo = 0;
+    mError.mCause = 0;
+    mError.mNative = 0;
+    mIsCallback = isCallback;
+}
+
+inline bool cNetGameServer::cCtrlFlow::isError() {
+    // unproven
+    return mError.mNo != 0;
+}
+
+inline bool cNetGameServer::cCtrlFlow::isSuccess() {
+    // unproven
+    return !isError();
+}
+
+inline void cNetGameServer::cCtrlFlow::setCommand(s32 comId) {
+    mCommand = comId;
 }
 
 inline void cNetGameServer::cCtrlFlow::setErrCode(s32 code) {
@@ -6420,6 +6999,12 @@ inline cNetGameServer::stCheatInfo::stCheatInfo() {
 }
 
 inline cPartyMemberInfo::cPartyMemberInfo() : m_unPawnId(0), m_nMemberIndex(0), m_ucMemberType(0), m_ucSessionStatus(0), m_ucJoinState(0), m_bIsLeader(false), m_bIsPawn(false), m_bIsPlayEntry(false), m_bIsInviteEntry(false), mIsConnect(false), mIsSync() {
+}
+
+inline MtAllocator* cPartyMemberInfo::getAllocator() {
+    
+    // unproven
+    return MtMemoryAllocator::getAllocator(cPartyMemberInfo::DTI);
 }
 
 inline bool cPartyMemberInfo::isConnect() {
@@ -7097,6 +7682,14 @@ inline s32 cSeedGameSvConnection::Send_C2S_UPDATE_PAWN_REACTION_LIST_REQ(u32 in_
     return 0;
 }
 
+inline cSeedGameSvConnection::cSeedGameSvConnection() : mpManager(nullptr) {
+    MT_CHAR InitKey[64];
+    memset(InitKey, 0, sizeof(InitKey));
+    setSessionKeyPrivate(InitKey);
+    setLoginWithSessionKeyPrivate(false);
+    init();
+}
+
 inline cSeedGameSvConnection::cSeedGameSvConnection(cNetGameServer* psvt) {
     mpManager = psvt;
     MT_CHAR InitString[64];
@@ -7106,8 +7699,26 @@ inline cSeedGameSvConnection::cSeedGameSvConnection(cNetGameServer* psvt) {
     init();
 }
 
+inline MtAllocator* cSeedGameSvConnection::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cSeedGameSvConnection::DTI);
+}
+
+inline MtString cSeedGameSvConnection::getCogSessionKey() const {
+    return mCogSessionKey;
+}
+
+inline bool cSeedGameSvConnection::isLoginSuccessPrivate() const {
+    // unproven
+    return mGuardData.mIsLoginSuccess;
+}
+
 inline void* cSeedGameSvConnection::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSeedGameSvConnection::DTI)->memAlloc(sz, align, ::cSeedGameSvConnection::DTI.getID());
+}
+
+inline void cSeedGameSvConnection::setSessionKeyPrivate(const MT_CHAR* NewValue) {
+    memcpy(mGuardData.mSessionKey, NewValue, sizeof(mGuardData.mSessionKey));
 }
 
 inline void* cCompleteQuest::operator new(size_t sz, u32 align) {

@@ -8,6 +8,8 @@
 #define DDON_STUB(name)
 #endif
 
+t64 MtTime::mTmTime;
+
 MtTime::MtTime(s32 year, s32 month, s32 day, s32 hour, s32 minute, s32 sec) {
     tm t;
     memset(&t, 0, sizeof(t));
@@ -34,6 +36,4 @@ void MtTime::updateDate(t64 utc_time) {
         mTmTime = utc_time;
     }
 }
-
-t64 MtTime::mTmTime;
 

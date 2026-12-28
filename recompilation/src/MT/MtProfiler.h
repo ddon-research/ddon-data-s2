@@ -28,3 +28,7 @@ public:
     static void begin(MT_CTSTR name, u32 color, bool important);
     static void end(MT_CTSTR name);
 };
+
+inline MtProfiler::Profile::Profile(MT_CTSTR name, u32 color, bool important) {
+    // unproven
+}

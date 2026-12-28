@@ -114,6 +114,16 @@ inline u16 rShader2::getMajorVersion() {
     return 0x4035;
 }
 
+inline u32 rShader2::getObjectNum() const {
+    // unproven
+    return mObjectNum;
+}
+
+inline const nDraw::OBJECT* * rShader2::getObjects() const {
+    // unproven
+    return const_cast<const nDraw::OBJECT**>(mpObjects);
+}
+
 inline void* rShader2::memAlloc(u32 size) {
     return MtMemoryAllocator::getAllocator(DTI)->memAlloc(size, 16);
 }

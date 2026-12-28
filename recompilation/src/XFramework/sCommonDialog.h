@@ -269,6 +269,10 @@ inline sCommonDialog::ErrorMessageDialogData::ErrorMessageDialogData() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline sCommonDialog* sCommonDialog::getInstance() {
+    return ::sCommonDialog::mpInstance;
+}
+
 inline void sCommonDialog::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCommonDialog::DTI)->memFree(p_addr);
 }

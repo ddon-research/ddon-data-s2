@@ -29,8 +29,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCapture::getDTI() const {
-    return sCapture::DTI;
+inline sCapture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCapture::MyDTI sCapture::DTI("sCapture", &::cSystem::DTI, 216ul, 0u, 0u);
+
+sCapture* sCapture::mpInstance;
+
+MtObject* sCapture::MyDTI::newInstance() const {
+    return new (16u) sCapture;
 }
 
 void* sCapture::operator new(size_t sz, u32 align) {
@@ -94,82 +100,106 @@ sCapture::~sCapture() {
     mpInstance = nullptr;
 }
 
+MtUI* sCapture::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
+}
+
+__attribute__((weak)) void sCapture::accumulation(void* pbuf, u32 pitch, u32 format) {
+    DDON_STUB("sCapture::accumulation")
+    /* stub */
+}
+
 __attribute__((weak)) void sCapture::move() {
     DDON_STUB("sCapture::move")
     /* stub */
 }
 
-MtUI* sCapture::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
-}
-
-void sCapture::createProperty(MtPropertyList& s) {
-    this->cSystem::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mFilePath", reinterpret_cast<MT_MFUNC>(&::sCapture::getFilePath), reinterpret_cast<MT_MFUNC>(&::sCapture::setFilePath), 384u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mFileName", &mFileName, 256u, 0u);
-    createPropertyDesc(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mBGColor", &mBGColor, 256u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mCurrentFrame", reinterpret_cast<MT_MFUNC>(&::sCapture::getCurrentFrame), reinterpret_cast<MT_MFUNC>(&::sCapture::setCurrentFrame), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mCaptureFrame", &mCaptureFrame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Start Capture", static_cast<MT_MFUNC>(&::sCapture::startCap), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFileOverWrite", &mFileOverWrite, 0u, 0u);
-}
-
-void sCapture::createPropertyDesc(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mTarget", &mTarget, 256u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFormat", &mFormat, 256u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mScaling", &mScaling, 256u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAntiAliasing", &mAntiAliasing, 256u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAlpha", reinterpret_cast<MT_MFUNC>(&::sCapture::getAlphaType), reinterpret_cast<MT_MFUNC>(&::sCapture::setAlphaType), 384u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mMotionBlur", &mMotionBlur, 256u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mViewBlurPower", &mViewBlurPower, 256u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWorldBlurPower", &mWorldBlurPower, 256u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFps", &mFps, 256u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUseTempFile", &mUseTempFile, 256u, 0u);
-}
-
-void sCapture::setFolderPath(MT_CTSTR dir) {
-    MT_CHAR szDir[1024] = { 0 };
-    strncpy(szDir, dir, sizeof(szDir) - 1);
-    const size_t slen = strlen(szDir);
-    if (szDir[slen - 1] == '/' || szDir[slen - 1] == '\\') {
-        szDir[slen - 1] = '\0';
+bool sCapture::end() {
+    mCapture = false;
+    sMain::getInstance()->setFrameWait(mFrameWait);
+    
+    MT_CHAR* t1 = reinterpret_cast<MT_CHAR*>(sCamera::getInstance());
+    // workaround
+    *reinterpret_cast<f32*>(t1 + 0x1c) = 0.0f;
+    *reinterpret_cast<f32*>(t1 + 0x20) = 0.0f;
+    *reinterpret_cast<f32*>(t1 + 0x14) = 0.0f;
+    *reinterpret_cast<f32*>(t1 + 0x18) = 0.0f;
+    *reinterpret_cast<MtColor*>(t1 + 0xd54) = mMemBGColor;
+    
+    sMain* t2 = sMain::getInstance();
+    // workaround
+    *reinterpret_cast<bool*>(reinterpret_cast<MT_CHAR*>(t2) + 0x5c) = mFramePause;
+    sRender* t3 = sRender::getInstance();
+    t3->mMipLODBias = mMipLODBias;
+    
+    if (mpAccBuf)
+        MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpAccBuf);
+    if (mpTempBuf)
+        MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpTempBuf);
+    if (mpScanLine)
+        MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpScanLine);
+    mpScanLine = nullptr;
+    mpAccBuf = nullptr;
+    mpTempBuf = nullptr;
+    
+    if (mpAccStream) {
+        delete mpAccStream;
+        mpAccStream = nullptr;
     }
-    MtString path = szDir;
-    path.concat("\\d.tmp");
-    MtFile::createDirectoryEx(path.ptr());
-    mFilePath = szDir;
+    if (mpFile) {
+        MT_CHAR path[1024];
+        // workaround
+        strcpy(path, reinterpret_cast<const MT_CHAR*>(mpFile) + 0x18);
+        delete mpFile;
+        MtFile::remove(path);
+        mpFile = nullptr;
+    }
+    return true;
 }
 
-static auto ddon_emit_0x01b9e9f0 __attribute__((used)) = &sCapture::setCurrentFrame;
-
-void sCapture::setFilePath(const MtString& path) {
-    setFolderPath(path.ptr());
-}
-
-MT_CTSTR sCapture::getFilePath() const {
-    return mFilePath.ptr();
-}
-
-static auto ddon_emit_0x01b9e9e0 __attribute__((used)) = &sCapture::getCurrentFrame;
-
-void sCapture::setAlphaType(u32 type) {
-    mAlpha = type;
-    if (type != 0) {
-        if (((sRender::mpInstance)->mSceneAttribute & 2048u) == 0) {
-            (sRender::mpInstance)->sRender::setSceneAttribute((sRender::mpInstance)->mSceneAttribute | 2048u);
+void sCapture::outputBMP(MtStream& in, s32 w, s32 h, s32 ct) {
+    MT_CHAR path[1024];
+    getOutputPath(path);
+    MtFile file(path, MtFile::MODE_WRITE);
+    MtFileStream out(file);
+    MtDataWriter o(out, 0x1000, 0x1000);
+    const u32 pitch = ((w + 3) & ~3) * 3;
+    o.writeU16(0x4d42);
+    o.writeU32(pitch * h + 54);
+    o.writeU16(0);
+    o.writeU16(0);
+    o.writeU32(54);
+    o.writeU32(40);
+    o.writeS32(w);
+    o.writeS32(h);
+    o.writeU16(1);
+    o.writeU16(24);
+    o.writeU32(0);
+    o.writeU32(0);
+    o.writeU32(0);
+    o.writeU32(0);
+    o.writeU32(0);
+    o.writeU32(0);
+    u8* pbuf = static_cast<u8*>(MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memAlloc(pitch, 16));
+    for (s32 y = 0; y < h; ++y) {
+        in.seek((h - 1 - y) * (w * 8), MtStream::ORG_BEGIN);
+        in.read(mpTempBuf, w * 8);
+        const u16* psrc = mpTempBuf;
+        u8* pdst = pbuf;
+        for (s32 x = 0; x < w; ++x) {
+            pdst[0] = psrc[x * 4 + 2] / ct;
+            pdst[1] = psrc[x * 4 + 1] / ct;
+            pdst[2] = psrc[x * 4 + 0] / ct;
+            pdst += 3;
         }
-    } else {
-        if (((sRender::mpInstance)->mSceneAttribute & 2048u) != 0) {
-            (sRender::mpInstance)->sRender::setSceneAttribute((sRender::mpInstance)->mSceneAttribute & 0xFFFFF7FFu);
-        }
+        o.write(pbuf, pitch);
     }
+    MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(pbuf);
 }
 
-void sCapture::startCap() {
-    if (!begin()) {
-        end();
-    }
+__attribute__((weak)) void sCapture::outputTGA(MtStream& in, s32 w, s32 h, s32 ct) {
+    DDON_STUB("sCapture::outputTGA")
+    /* stub */
 }
 
 void sCapture::getOutputPath(MT_STR path) {
@@ -221,54 +251,17 @@ void sCapture::getOutputPath(MT_STR path) {
     }
 }
 
-void sCapture::outputBMP(MtStream& in, s32 w, s32 h, s32 ct) {
-    MT_CHAR path[1024];
-    getOutputPath(path);
-    MtFile file(path, MtFile::MODE_WRITE);
-    MtFileStream out(file);
-    MtDataWriter o(out, 0x1000, 0x1000);
-    const u32 pitch = ((w + 3) & ~3) * 3;
-    o.writeU16(0x4d42);
-    o.writeU32(pitch * h + 54);
-    o.writeU16(0);
-    o.writeU16(0);
-    o.writeU32(54);
-    o.writeU32(40);
-    o.writeS32(w);
-    o.writeS32(h);
-    o.writeU16(1);
-    o.writeU16(24);
-    o.writeU32(0);
-    o.writeU32(0);
-    o.writeU32(0);
-    o.writeU32(0);
-    o.writeU32(0);
-    o.writeU32(0);
-    u8* pbuf = static_cast<u8*>(MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memAlloc(pitch, 16));
-    for (s32 y = 0; y < h; ++y) {
-        in.seek((h - 1 - y) * (w * 8), MtStream::ORG_BEGIN);
-        in.read(mpTempBuf, w * 8);
-        const u16* psrc = mpTempBuf;
-        u8* pdst = pbuf;
-        for (s32 x = 0; x < w; ++x) {
-            pdst[0] = psrc[x * 4 + 2] / ct;
-            pdst[1] = psrc[x * 4 + 1] / ct;
-            pdst[2] = psrc[x * 4 + 0] / ct;
-            pdst += 3;
-        }
-        o.write(pbuf, pitch);
+void sCapture::setFolderPath(MT_CTSTR dir) {
+    MT_CHAR szDir[1024] = { 0 };
+    strncpy(szDir, dir, sizeof(szDir) - 1);
+    const size_t slen = strlen(szDir);
+    if (szDir[slen - 1] == '/' || szDir[slen - 1] == '\\') {
+        szDir[slen - 1] = '\0';
     }
-    MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(pbuf);
-}
-
-__attribute__((weak)) void sCapture::outputTGA(MtStream& in, s32 w, s32 h, s32 ct) {
-    DDON_STUB("sCapture::outputTGA")
-    /* stub */
-}
-
-__attribute__((weak)) void sCapture::accumulation(void* pbuf, u32 pitch, u32 format) {
-    DDON_STUB("sCapture::accumulation")
-    /* stub */
+    MtString path = szDir;
+    path.concat("\\d.tmp");
+    MtFile::createDirectoryEx(path.ptr());
+    mFilePath = szDir;
 }
 
 bool sCapture::begin() {
@@ -421,60 +414,67 @@ bool sCapture::begin() {
         return true;
 }
 
-bool sCapture::end() {
-    mCapture = false;
-    sMain::getInstance()->setFrameWait(mFrameWait);
-    
-    MT_CHAR* t1 = reinterpret_cast<MT_CHAR*>(sCamera::getInstance());
-    // workaround
-    *reinterpret_cast<f32*>(t1 + 0x1c) = 0.0f;
-    *reinterpret_cast<f32*>(t1 + 0x20) = 0.0f;
-    *reinterpret_cast<f32*>(t1 + 0x14) = 0.0f;
-    *reinterpret_cast<f32*>(t1 + 0x18) = 0.0f;
-    *reinterpret_cast<MtColor*>(t1 + 0xd54) = mMemBGColor;
-    
-    sMain* t2 = sMain::getInstance();
-    // workaround
-    *reinterpret_cast<bool*>(reinterpret_cast<MT_CHAR*>(t2) + 0x5c) = mFramePause;
-    sRender* t3 = sRender::getInstance();
-    t3->mMipLODBias = mMipLODBias;
-    
-    if (mpAccBuf)
-        MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpAccBuf);
-    if (mpTempBuf)
-        MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpTempBuf);
-    if (mpScanLine)
-        MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpScanLine);
-    mpScanLine = nullptr;
-    mpAccBuf = nullptr;
-    mpTempBuf = nullptr;
-    
-    if (mpAccStream) {
-        delete mpAccStream;
-        mpAccStream = nullptr;
+void sCapture::startCap() {
+    if (!begin()) {
+        end();
     }
-    if (mpFile) {
-        MT_CHAR path[1024];
-        // workaround
-        strcpy(path, reinterpret_cast<const MT_CHAR*>(mpFile) + 0x18);
-        delete mpFile;
-        MtFile::remove(path);
-        mpFile = nullptr;
-    }
-    return true;
 }
+
+MT_CTSTR sCapture::getFilePath() const {
+    return mFilePath.ptr();
+}
+
+void sCapture::setAlphaType(u32 type) {
+    mAlpha = type;
+    if (type != 0) {
+        if (((sRender::mpInstance)->mSceneAttribute & 2048u) == 0) {
+            (sRender::mpInstance)->sRender::setSceneAttribute((sRender::mpInstance)->mSceneAttribute | 2048u);
+        }
+    } else {
+        if (((sRender::mpInstance)->mSceneAttribute & 2048u) != 0) {
+            (sRender::mpInstance)->sRender::setSceneAttribute((sRender::mpInstance)->mSceneAttribute & 0xFFFFF7FFu);
+        }
+    }
+}
+
+void sCapture::createProperty(MtPropertyList& s) {
+    this->cSystem::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mFilePath", reinterpret_cast<MT_MFUNC>(&::sCapture::getFilePath), reinterpret_cast<MT_MFUNC>(&::sCapture::setFilePath), 384u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mFileName", &mFileName, 256u, 0u);
+    createPropertyDesc(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBGColor", &mBGColor, 256u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mCurrentFrame", reinterpret_cast<MT_MFUNC>(&::sCapture::getCurrentFrame), reinterpret_cast<MT_MFUNC>(&::sCapture::setCurrentFrame), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mCaptureFrame", &mCaptureFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Start Capture", static_cast<MT_MFUNC>(&::sCapture::startCap), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFileOverWrite", &mFileOverWrite, 0u, 0u);
+}
+
+void sCapture::setFilePath(const MtString& path) {
+    setFolderPath(path.ptr());
+}
+
+void sCapture::createPropertyDesc(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mTarget", &mTarget, 256u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFormat", &mFormat, 256u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScaling", &mScaling, 256u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAntiAliasing", &mAntiAliasing, 256u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAlpha", reinterpret_cast<MT_MFUNC>(&::sCapture::getAlphaType), reinterpret_cast<MT_MFUNC>(&::sCapture::setAlphaType), 384u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mMotionBlur", &mMotionBlur, 256u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mViewBlurPower", &mViewBlurPower, 256u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWorldBlurPower", &mWorldBlurPower, 256u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFps", &mFps, 256u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseTempFile", &mUseTempFile, 256u, 0u);
+}
+
+static auto ddon_emit_0x01b9e9e0 __attribute__((used)) = &sCapture::getCurrentFrame;
+
+static auto ddon_emit_0x01b9e9f0 __attribute__((used)) = &sCapture::setCurrentFrame;
 
 u32 sCapture::getAlphaType() {
     return mAlpha;
 }
 
-inline sCapture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCapture::MyDTI sCapture::DTI("sCapture", &::cSystem::DTI, 216ul, 0u, 0u);
-
-sCapture* sCapture::mpInstance;
-
-MtObject* sCapture::MyDTI::newInstance() const {
-    return new (16u) sCapture;
+const MtDTI& sCapture::getDTI() const {
+    return sCapture::DTI;
 }
 

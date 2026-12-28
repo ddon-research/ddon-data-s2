@@ -34,8 +34,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCycle01QuestManager::getDTI() const {
-    return cCycle01QuestManager::DTI;
+inline cCycle01QuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCycle01QuestManager::MyDTI cCycle01QuestManager::DTI("cCycle01QuestManager", &::cCycleQuestManagerBase::DTI, 240ul, 0u, 0u);
+
+MtObject* cCycle01QuestManager::MyDTI::newInstance() const {
+    return new (16u) cCycle01QuestManager;
 }
 
 void* cCycle01QuestManager::operator new(size_t sz, u32 align) {
@@ -71,10 +75,6 @@ u32 cCycle01QuestManager::getMainStageNo(nQuest::SCHEDULE_ID cycleContentsSchedu
     } else {
         return 0;
     }
-}
-
-u32 cCycle01QuestManager::getQuestManagerType() const {
-    return 6;
 }
 
 nQuest::CYCLE_CONTENTS_CATEGORY cCycle01QuestManager::getCycleContentsCategory() const {
@@ -135,9 +135,55 @@ u32 cCycle01QuestManager::getStartDemoNo() const {
     }
 }
 
-__attribute__((weak)) void cCycle01QuestManager::callbackPhase(void* pPacket) {
-    DDON_STUB("cCycle01QuestManager::callbackPhase")
-    /* stub */
+void cCycle01QuestManager::callbackPhase(void* pPacket) {
+    nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE* pNoticePacket = static_cast<nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE*>(pPacket);
+    nQuest::CYCLE_CONTENTS_PERIOD oldPeriod = nQuest::CYCLE_CONTENTS_PERIOD_NONE;
+    nQuest::SCHEDULE_ID cycleContentsScheduleId = nQuest::INVALID_SCHEDULE_ID;
+    if (pNoticePacket->FortDefenseNoticeDataList().length() > 0) {
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory = static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(pNoticePacket->FortDefenseNoticeDataList()[0]->m_Common.m_unCategoryType);
+        cycleContentsScheduleId = nQuest::SCHEDULE_ID(pNoticePacket->FortDefenseNoticeDataList()[0]->m_Common.m_unCycleContentsScheduleId);
+        oldPeriod = getCycleContentsPeriodFromSubCategory(subCategory);
+        setCycleContentsPeriod(subCategory, nQuest::CYCLE_CONTENTS_PERIOD_NONE);
+        cCycleQuestSubCategoryManager* pSubCategory = getSubCategoryMgr(subCategory);
+        if (pSubCategory == nullptr) {
+            pSubCategory = new (16u) cCycleQuestSubCategoryManager;
+            if (pSubCategory != nullptr) {
+                pSubCategory->setParent(this);
+                pSubCategory->setSubCategoryType(subCategory);
+                pSubCategory->setCycleContentsScheduleId(cycleContentsScheduleId);
+                mSubCategory.add(pSubCategory);
+            }
+        }
+        if (pSubCategory != nullptr) {
+            pSubCategory->registTask(pNoticePacket->FortDefenseNoticeDataList());
+        }
+    }
+    setRewardNothing(false);
+    const u32 listNum = pNoticePacket->FortDefenseNoticeDataList().length();
+    for (u32 i = 0; i < listNum; i++) {
+        CDataFortDefenseNoticeData* pFortDef = pNoticePacket->FortDefenseNoticeDataList()[i];
+        nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory = static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(pFortDef->m_Common.m_unCategoryType);
+        setCycleContentsScheduleId(subCategory, nQuest::SCHEDULE_ID(pFortDef->m_Common.m_unCycleContentsScheduleId));
+        if (pFortDef->m_Common.m_ucNoticeType != nQuest::CYCLE_CONTENTS_NOTICE_TYPE_THROUGHOUT) {
+            if (oldPeriod != nQuest::CYCLE_CONTENTS_PERIOD_NONE && oldPeriod != pFortDef->m_Common.m_ucNoticeType) {
+                sQuestManagerExt::getInstance()->releaseEntryBoardChangePhase(nQuest::SCHEDULE_ID(pFortDef->m_Common.m_unCycleContentsScheduleId));
+            }
+            setCycleContentsPeriod(subCategory, static_cast<nQuest::CYCLE_CONTENTS_PERIOD>(pFortDef->m_Common.m_ucNoticeType));
+            setAcceptReward(pFortDef->m_Common.m_bIsGetReward);
+        }
+    }
+    registSituationInfo(cycleContentsScheduleId, pNoticePacket->QuestContentsSituationInfoDetailList());
+}
+
+cCycle01QuestManager::cCycle01QuestManager() : cCycleQuestManagerBase("Grand Mission:Fort Defense") {
+    mWarLevel = 0;
+    mAttendHPRateOld = 100.0f;
+    cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotCycle01Phase::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cCycle01QuestManager::callbackPhase));
+    cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotCycle01SituationLevel::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cCycleQuestManagerBase::setDistributSituation));
+}
+
+cCycle01QuestManager::~cCycle01QuestManager() {
+    this->cCycleQuestManagerBase::release();
 }
 
 void cCycle01QuestManager::mainMove() {
@@ -175,22 +221,11 @@ void cCycle01QuestManager::mainMove() {
     cCycleQuestManagerBase::mainMove();
 }
 
-cCycle01QuestManager::cCycle01QuestManager() : cCycleQuestManagerBase("Grand Mission:Fort Defense") {
-    mWarLevel = 0;
-    mAttendHPRateOld = 100.0f;
-    cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotCycle01Phase::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cCycle01QuestManager::callbackPhase));
-    cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotCycle01SituationLevel::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cCycleQuestManagerBase::setDistributSituation));
+const MtDTI& cCycle01QuestManager::getDTI() const {
+    return cCycle01QuestManager::DTI;
 }
 
-cCycle01QuestManager::~cCycle01QuestManager() {
-    this->cCycleQuestManagerBase::release();
-}
-
-inline cCycle01QuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCycle01QuestManager::MyDTI cCycle01QuestManager::DTI("cCycle01QuestManager", &::cCycleQuestManagerBase::DTI, 240ul, 0u, 0u);
-
-MtObject* cCycle01QuestManager::MyDTI::newInstance() const {
-    return new (16u) cCycle01QuestManager;
+u32 cCycle01QuestManager::getQuestManagerType() const {
+    return 6;
 }
 

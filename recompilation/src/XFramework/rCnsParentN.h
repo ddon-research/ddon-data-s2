@@ -92,6 +92,10 @@ inline rCnsParentN::rCnsParentN() : mData() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rCnsParentN::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline void* rCnsParentN::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rCnsParentN::DTI)->memAlloc(sz, align, ::rCnsParentN::DTI.::MtDTI::mID);
 }

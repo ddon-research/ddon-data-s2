@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIDbgRect::getDTI() const {
-    return uGUIDbgRect::DTI;
+inline uGUIDbgRect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIDbgRect::MyDTI uGUIDbgRect::DTI("uGUIDbgRect", &::uGUIBase::DTI, 0x228E0ul, 0u, 0u);
+
+MtObject* uGUIDbgRect::MyDTI::newInstance() const {
+    return new (16u) uGUIDbgRect;
 }
 
 uGUIDbgRect::~uGUIDbgRect() {
@@ -82,6 +86,14 @@ void uGUIDbgRect::setup() {
     }
 }
 
+void uGUIDbgRect::updateExit() {
+    end();
+}
+
+void uGUIDbgRect::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIDbgRect::updateWait);
+}
+
 void uGUIDbgRect::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -91,23 +103,10 @@ void uGUIDbgRect::kill() {
     mpGUIRes = nullptr;
 }
 
-void uGUIDbgRect::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIDbgRect::updateWait);
-}
-
 void uGUIDbgRect::updateWait() {
 }
 
-void uGUIDbgRect::updateExit() {
-    end();
-}
-
-inline uGUIDbgRect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIDbgRect::MyDTI uGUIDbgRect::DTI("uGUIDbgRect", &::uGUIBase::DTI, 0x228E0ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uGUIDbgRect::MyDTI::newInstance() const {
-    DDON_STUB("uGUIDbgRect::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uGUIDbgRect::getDTI() const {
+    return uGUIDbgRect::DTI;
 }
 

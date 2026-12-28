@@ -18,8 +18,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rFieldAreaMarkerInfo::getDTI() const {
-    return rFieldAreaMarkerInfo::DTI;
+inline rFieldAreaMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFieldAreaMarkerInfo::MyDTI rFieldAreaMarkerInfo::DTI("rFieldAreaMarkerInfo", &::cResource::DTI, 152ul, 0u, 0u);
+
+inline rFieldAreaMarkerInfo::cMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFieldAreaMarkerInfo::cMarkerInfo::MyDTI rFieldAreaMarkerInfo::cMarkerInfo::DTI("rFieldAreaMarkerInfo::cMarkerInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+
+MtObject* rFieldAreaMarkerInfo::MyDTI::newInstance() const {
+    return new (16u) rFieldAreaMarkerInfo;
 }
 
 MT_CTSTR rFieldAreaMarkerInfo::getFileResId(u32 type) {
@@ -38,10 +46,6 @@ MT_CTSTR rFieldAreaMarkerInfo::getFileResId(u32 type) {
 
 const rFieldAreaMarkerInfo::MarkerInfoArray& rFieldAreaMarkerInfo::getMarkerInfoList() const {
     return mMarkerInfoList;
-}
-
-MT_CTSTR rFieldAreaMarkerInfo::getExt() const {
-    return "fmi";
 }
 
 rFieldAreaMarkerInfo::~rFieldAreaMarkerInfo() {
@@ -96,16 +100,8 @@ bool rFieldAreaMarkerInfo::save(MtStream& out) {
     return true;
 }
 
-inline rFieldAreaMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFieldAreaMarkerInfo::MyDTI rFieldAreaMarkerInfo::DTI("rFieldAreaMarkerInfo", &::cResource::DTI, 152ul, 0u, 0u);
-
-MtObject* rFieldAreaMarkerInfo::MyDTI::newInstance() const {
-    return new (16u) rFieldAreaMarkerInfo;
-}
-
-const MtDTI& rFieldAreaMarkerInfo::cMarkerInfo::getDTI() const {
-    return rFieldAreaMarkerInfo::cMarkerInfo::DTI;
+MtObject* rFieldAreaMarkerInfo::cMarkerInfo::MyDTI::newInstance() const {
+    return new (16u) rFieldAreaMarkerInfo::cMarkerInfo;
 }
 
 rFieldAreaMarkerInfo::cMarkerInfo::~cMarkerInfo() {
@@ -136,12 +132,16 @@ void rFieldAreaMarkerInfo::cMarkerInfo::save(MtDataWriter& w) {
     w.writeU32(mUniqueId);
 }
 
-inline rFieldAreaMarkerInfo::cMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rFieldAreaMarkerInfo::getDTI() const {
+    return rFieldAreaMarkerInfo::DTI;
+}
 
-rFieldAreaMarkerInfo::cMarkerInfo::MyDTI rFieldAreaMarkerInfo::cMarkerInfo::DTI("rFieldAreaMarkerInfo::cMarkerInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+MT_CTSTR rFieldAreaMarkerInfo::getExt() const {
+    return "fmi";
+}
 
-MtObject* rFieldAreaMarkerInfo::cMarkerInfo::MyDTI::newInstance() const {
-    return new (16u) rFieldAreaMarkerInfo::cMarkerInfo;
+const MtDTI& rFieldAreaMarkerInfo::cMarkerInfo::getDTI() const {
+    return rFieldAreaMarkerInfo::cMarkerInfo::DTI;
 }
 
 template MtTypedArray<rFieldAreaMarkerInfo::cMarkerInfo>::~MtTypedArray();

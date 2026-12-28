@@ -16,67 +16,8 @@
 #define DDON_STUB(name)
 #endif
 
-void uMaterialControl::usage() {
-}
-
-const MtDTI& uMaterialControl::getDTI() const {
-    return uMaterialControl::DTI;
-}
-
-uMaterialControl::~uMaterialControl() {
-    DDON_STUB("uMaterialControl::~uMaterialControl")
-    /* stub */
-}
-
-void uMaterialControl::createProperty(MtPropertyList& s) {
-    this->cUnit::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpTarget", reinterpret_cast<MtObject* *>(&mpTarget), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mControlAllSlot", reinterpret_cast<MT_MFUNC>(&::uMaterialControl::isControlAllSlot), reinterpret_cast<MT_MFUNC>(&::uMaterialControl::setControlAllSlot), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mController", static_cast<MtObject*>(&mController[0]), 32u, 32u);
-}
-
-MtUI* uMaterialControl::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-__attribute__((weak)) void uMaterialControl::move() {
-    DDON_STUB("uMaterialControl::move")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b63120 __attribute__((used)) = &uMaterialControl::isControlAllSlot;
-
-void uMaterialControl::setControlAllSlot(bool v) {
-    // Approximate from the ELF
-    if (mControlAllSlot != v) {
-        mControlAllSlot = v;
-        if (!v) {
-            if (mpTarget != nullptr) {
-                if (mpTarget->mMaterialNum != 0) {
-                    unsigned int i0_3 = 0;
-                    uBaseModel* v0_5 = mpTarget;
-                    for (u32 v0_8 = mpTarget->mMaterialNum - 1u;;) {
-                        v0_5->getMaterial(i0_3)->resetAllAnimation();
-                        if (i0_3 == v0_8) {
-                            break;
-                        } else {
-                            i0_3 += 1u;
-                            v0_5 = mpTarget;
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) MtObject* uMaterialControl::MyDTI::newInstance() const {
-    DDON_STUB("uMaterialControl::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& uMaterialControl::Controller::getDTI() const {
-    return uMaterialControl::Controller::DTI;
+MtObject* uMaterialControl::Controller::MyDTI::newInstance() const {
+    return new (16u) uMaterialControl::Controller;
 }
 
 uMaterialControl::Controller::~Controller() {
@@ -127,9 +68,18 @@ void uMaterialControl::Controller::update() {
     }
 }
 
-__attribute__((weak)) MtVector4 uMaterialControl::Controller::getBaseMapFactor() {
-    DDON_STUB("uMaterialControl::Controller::getBaseMapFactor")
-    __builtin_unreachable();
+MtVector4 uMaterialControl::Controller::getBaseMapFactor() {
+    if (mpParent == nullptr || mpParent->getTarget() == nullptr) {
+        return MtVector4::One;
+    }
+    u32 n = mpParent->getTarget()->getMaterialNum();
+    for (u32 i = 0; i < n; i++) {
+        nDraw::Material* pmat = mpParent->getTarget()->getMaterial(i);
+        if (mControlID < 0 || pmat->getID() == static_cast<u32>(mControlID)) {
+            return pmat->getBaseColor();
+        }
+    }
+    return MtVector4::One;
 }
 
 void uMaterialControl::Controller::setBaseMapFactor(const MtVector4& factor) {
@@ -186,9 +136,21 @@ void uMaterialControl::Controller::setBaseUVOffset(const MtVector2& v) {
     }
 }
 
-__attribute__((weak)) MtVector2 uMaterialControl::Controller::getBaseUVOffset() {
-    DDON_STUB("uMaterialControl::Controller::getBaseUVOffset")
-    __builtin_unreachable();
+MtVector2 uMaterialControl::Controller::getBaseUVOffset() {
+    if (mpParent == nullptr || mpParent->getTarget() == nullptr) {
+        MtVector2 zero;
+        zero.x = MtFloat2::Zero.x;
+        zero.y = MtFloat2::Zero.y;
+        return zero;
+    }
+    u32 n = mpParent->getTarget()->getMaterialNum();
+    for (u32 i = 0; i < n; i++) {
+        nDraw::Material* pmat = mpParent->getTarget()->getMaterial(i);
+        if (mControlID < 0 || pmat->getID() == static_cast<u32>(mControlID)) {
+            return pmat->getBaseUVOffset();
+        }
+    }
+    return MtVector2::Zero;
 }
 
 void uMaterialControl::Controller::setBaseUVScale(const MtVector2& v) {
@@ -218,18 +180,22 @@ void uMaterialControl::Controller::setBaseUVScale(const MtVector2& v) {
     }
 }
 
-__attribute__((weak)) MtVector2 uMaterialControl::Controller::getBaseUVScale() {
-    DDON_STUB("uMaterialControl::Controller::getBaseUVScale")
-    __builtin_unreachable();
+MtVector2 uMaterialControl::Controller::getBaseUVScale() {
+    if (mpParent == nullptr || mpParent->getTarget() == nullptr) {
+        MtVector2 zero;
+        zero.x = MtFloat2::Zero.x;
+        zero.y = MtFloat2::Zero.y;
+        return zero;
+    }
+    u32 n = mpParent->getTarget()->getMaterialNum();
+    for (u32 i = 0; i < n; i++) {
+        nDraw::Material* pmat = mpParent->getTarget()->getMaterial(i);
+        if (mControlID < 0 || pmat->getID() == static_cast<u32>(mControlID)) {
+            return pmat->getBaseUVScale();
+        }
+    }
+    return MtVector2::One;
 }
-
-static auto ddon_emit_0x01b62f60 __attribute__((used)) = &uMaterialControl::Controller::setFrame;
-
-static auto ddon_emit_0x01b62f50 __attribute__((used)) = &uMaterialControl::Controller::getFrame;
-
-static auto ddon_emit_0x01b62f30 __attribute__((used)) = &uMaterialControl::Controller::getSlot;
-
-static auto ddon_emit_0x01b62f40 __attribute__((used)) = &uMaterialControl::Controller::setSlot;
 
 void uMaterialControl::Controller::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mControlID", &mControlID, 0u, 0u);
@@ -244,42 +210,160 @@ void uMaterialControl::Controller::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_FLOAT2, "UVOffset2", reinterpret_cast<MT_MFUNC>(&::uMaterialControl::Controller::getUVOffset2), reinterpret_cast<MT_MFUNC>(&::uMaterialControl::Controller::setUVOffset2), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
+static auto ddon_emit_0x01b62f30 __attribute__((used)) = &uMaterialControl::Controller::getSlot;
+
+static auto ddon_emit_0x01b62f40 __attribute__((used)) = &uMaterialControl::Controller::setSlot;
+
+static auto ddon_emit_0x01b62f50 __attribute__((used)) = &uMaterialControl::Controller::getFrame;
+
+static auto ddon_emit_0x01b62f60 __attribute__((used)) = &uMaterialControl::Controller::setFrame;
+
+MtFloat2 uMaterialControl::Controller::getUVOffset0() {
+    MtVector2 v = getBaseUVOffset();
+    return MtFloat2(v.x, v.y);
+}
+
+void uMaterialControl::Controller::setUVOffset0(const MtFloat2& v) {
+    MtVector2 uv;
+    uv.x = v.x;
+    uv.y = v.y;
+    setBaseUVOffset(uv);
+}
+
+MtFloat2 uMaterialControl::Controller::getUVOffset1() {
+    if (mpParent != nullptr && mpParent->getTarget() != nullptr) {
+        u32 n = mpParent->getTarget()->getMaterialNum();
+        for (u32 i = 0; i < n; i++) {
+            nDraw::Material* pmat = mpParent->getTarget()->getMaterial(i);
+            if (mControlID < 0 || pmat->getID() == static_cast<u32>(mControlID)) {
+                f32* pcbuf = reinterpret_cast<f32*>(pmat->getConstantBuffer(0x6c80120e));
+                if (pcbuf != nullptr) {
+                    return MtFloat2(pcbuf[19], pcbuf[23]);
+                }
+            }
+        }
+    }
+    return MtFloat2::Zero;
+}
+
+void uMaterialControl::Controller::setUVOffset1(const MtFloat2& v) {
+    if (mpParent != nullptr && mpParent->getTarget() != nullptr) {
+        u32 n = mpParent->getTarget()->getMaterialNum();
+        for (u32 i = 0; i < n; i++) {
+            nDraw::Material* pmat = mpParent->getTarget()->getMaterial(i);
+            if (mControlID < 0 || pmat->getID() == static_cast<u32>(mControlID)) {
+                f32* pcbuf = reinterpret_cast<f32*>(pmat->getConstantBuffer(0x6c80120e));
+                if (pcbuf != nullptr) {
+                    pcbuf[19] = v.x;
+                    pcbuf[23] = v.y;
+                }
+            }
+        }
+    }
+}
+
+MtFloat2 uMaterialControl::Controller::getUVOffset2() {
+    if (mpParent != nullptr && mpParent->getTarget() != nullptr) {
+        u32 n = mpParent->getTarget()->getMaterialNum();
+        for (u32 i = 0; i < n; i++) {
+            nDraw::Material* pmat = mpParent->getTarget()->getMaterial(i);
+            if (mControlID < 0 || pmat->getID() == static_cast<u32>(mControlID)) {
+                f32* pcbuf = reinterpret_cast<f32*>(pmat->getConstantBuffer(0x6c80120e));
+                if (pcbuf != nullptr) {
+                    return MtFloat2(pcbuf[27], pcbuf[31]);
+                }
+            }
+        }
+    }
+    return MtFloat2::Zero;
+}
+
+void uMaterialControl::Controller::setUVOffset2(const MtFloat2& v) {
+    if (mpParent != nullptr && mpParent->getTarget() != nullptr) {
+        u32 n = mpParent->getTarget()->getMaterialNum();
+        for (u32 i = 0; i < n; i++) {
+            nDraw::Material* pmat = mpParent->getTarget()->getMaterial(i);
+            if (mControlID < 0 || pmat->getID() == static_cast<u32>(mControlID)) {
+                f32* pcbuf = reinterpret_cast<f32*>(pmat->getConstantBuffer(0x6c80120e));
+                if (pcbuf != nullptr) {
+                    pcbuf[27] = v.x;
+                    pcbuf[31] = v.y;
+                }
+            }
+        }
+    }
+}
+
 MtUI* uMaterialControl::Controller::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void uMaterialControl::Controller::setUVOffset0(const MtFloat2& v) {
-    DDON_STUB("uMaterialControl::Controller::setUVOffset0")
+MtObject* uMaterialControl::MyDTI::newInstance() const {
+    return new (16u) uMaterialControl;
+}
+
+void uMaterialControl::usage() {
+}
+
+uMaterialControl::~uMaterialControl() {
+    DDON_STUB("uMaterialControl::~uMaterialControl")
     /* stub */
 }
 
-__attribute__((weak)) void uMaterialControl::Controller::setUVOffset1(const MtFloat2& v) {
-    DDON_STUB("uMaterialControl::Controller::setUVOffset1")
-    /* stub */
+void uMaterialControl::setControlAllSlot(bool v) {
+    if (mControlAllSlot != v) {
+        mControlAllSlot = v;
+        if (!v && mpTarget != nullptr) {
+            u32 n = mpTarget->getMaterialNum();
+            for (u32 i = 0; i < n; i++) {
+                nDraw::Material* pmat = mpTarget->getMaterial(i);
+                pmat->resetAllAnimation();
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uMaterialControl::Controller::setUVOffset2(const MtFloat2& v) {
-    DDON_STUB("uMaterialControl::Controller::setUVOffset2")
-    /* stub */
+MtUI* uMaterialControl::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
 }
 
-__attribute__((weak)) MtFloat2 uMaterialControl::Controller::getUVOffset0() {
-    DDON_STUB("uMaterialControl::Controller::getUVOffset0")
-    __builtin_unreachable();
+void uMaterialControl::createProperty(MtPropertyList& s) {
+    this->cUnit::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTarget", reinterpret_cast<MtObject* *>(&mpTarget), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mControlAllSlot", reinterpret_cast<MT_MFUNC>(&::uMaterialControl::isControlAllSlot), reinterpret_cast<MT_MFUNC>(&::uMaterialControl::setControlAllSlot), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mController", static_cast<MtObject*>(&mController[0]), 32u, 32u);
 }
 
-__attribute__((weak)) MtFloat2 uMaterialControl::Controller::getUVOffset1() {
-    DDON_STUB("uMaterialControl::Controller::getUVOffset1")
-    __builtin_unreachable();
+static auto ddon_emit_0x01b63120 __attribute__((used)) = &uMaterialControl::isControlAllSlot;
+
+void uMaterialControl::move() {
+    if (mpTarget != nullptr) {
+        if (!mpTarget->isEnable()) {
+            mpTarget = nullptr;
+        } else if (mControlAllSlot) {
+            u32 n = mpTarget->getMaterialNum();
+            for (u32 i = 0; i < n; i++) {
+                nDraw::Material* pmat = mpTarget->getMaterial(i);
+                if (pmat->getAnimationData() != nullptr) {
+                    pmat->setAnimation(nDraw::Material::SLOT_0, -1);
+                    pmat->setAnimation(nDraw::Material::SLOT_1, -1);
+                    pmat->setAnimation(nDraw::Material::SLOT_2, -1);
+                    pmat->setAnimation(nDraw::Material::SLOT_3, -1);
+                }
+            }
+        }
+    }
+    for (u32 i = 0; i < MAX_CONTROLLER; i++) {
+        mController[i].update();
+    }
 }
 
-__attribute__((weak)) MtFloat2 uMaterialControl::Controller::getUVOffset2() {
-    DDON_STUB("uMaterialControl::Controller::getUVOffset2")
-    __builtin_unreachable();
+const MtDTI& uMaterialControl::Controller::getDTI() const {
+    return uMaterialControl::Controller::DTI;
 }
 
-MtObject* uMaterialControl::Controller::MyDTI::newInstance() const {
-    return new (16u) uMaterialControl::Controller;
+const MtDTI& uMaterialControl::getDTI() const {
+    return uMaterialControl::DTI;
 }
 
 inline uMaterialControl::Controller::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -289,4 +373,17 @@ uMaterialControl::Controller::MyDTI uMaterialControl::Controller::DTI("uMaterial
 inline uMaterialControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uMaterialControl::MyDTI uMaterialControl::DTI("uMaterialControl", &::cUnit::DTI, 1368ul, 0u, 0u);
+
+inline void* uMaterialControl::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uMaterialControl::DTI.::MtDTI::getID());
+}
+
+inline uMaterialControl::uMaterialControl() {
+    mpTarget = nullptr;
+    mControlAllSlot = true;
+    for (u32 i = 0; i < 32; i++) {
+        mController[i].mpParent = this;
+    }
+}
 

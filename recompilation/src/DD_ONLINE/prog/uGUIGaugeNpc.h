@@ -341,12 +341,71 @@ inline void* uGUITouchTargetSelector::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
+#include "cpOmComponent.h"
 #include "rArchiveListArray.h"
+#include "sOmManager.h"
 #include "sPlayerManager.h"
+#include "uOmModel.h"
 #include "uPlayer.h"
+
+inline bool uGUIGaugeNpc::checkClosedByOmCtrl(cOmControl* omCtrl) {
+    return sOmManager::getInstance()->isClosedByCtrl(omCtrl);
+}
+
+inline cpOmWarp* uGUIGaugeNpc::getOmWarpComponent() {
+    cpOmWarp* om_warp = nullptr;
+    if (mpUnit != nullptr && mpUnit->isEnable() && mpUnit->isOmModel()) {
+        uOmModel* const om_model = static_cast<uOmModel*>(mpUnit);
+        cOmComponent& om_comp = om_model->mOmComp;
+        if (om_comp.isOnFlag(0x400)) {
+            om_warp = om_model->getComponent<cpOmWarp>();
+            if (om_warp != nullptr) {
+                uOmModel* puom = static_cast<uOmModel*>(om_warp->getOwner());
+                if (puom != nullptr) {
+                    cOmControl* pctrl = puom->getOmCtrl();
+                    if (pctrl != nullptr && pctrl->mPacket.getGimmick()) {
+                        om_warp = nullptr;
+                    }
+                }
+            }
+        }
+    }
+    return om_warp;
+}
+
+inline void uGUIGaugeNpc::setStatusIconPositionX(cGUIInstAnimation* instIcon, s32 index) {
+    const f32 message_width = (mData.mpOBJ_fix_gaugepc_m_name != nullptr) ? mData.mpOBJ_fix_gaugepc_m_name->getMessageWidth() : 0.0f;
+    const f32 x = (message_width + static_cast<f32>(mOffsetIconStatus)) * 0.5f + static_cast<f32>(index * mOffsetIconStatus) + static_cast<f32>(mMarginIconStatus);
+    instIcon->setPositionX(x);
+}
 
 inline uGUIGaugeNpc::StatusInfo::StatusInfo() {
     mParam.init();
+}
+
+inline MtVector3 uGUIGaugeNpcBase::CalcUiPos(const uDDOModel* unit) {
+    MtVector3 pos;
+    if (!unit->isOmModel()) {
+        pos = unit->getWorldPos();
+        const s32 jointNo = unit->getTargetUIJointNo();
+        const uModel::Joint* const joint = unit->getJointFromNo(jointNo);
+        if (joint != nullptr) {
+            pos.y = joint->getWorldPos().y;
+        }
+        const s32 subJointNo = 16;
+        const uModel::Joint* const sub_joint = unit->getJointFromNo(subJointNo);
+        if (sub_joint != nullptr) {
+            const f32 pos_y = sub_joint->getWorldPos().y;
+            if (pos_y > pos.y) {
+                pos.y = pos_y;
+            }
+        }
+        pos += unit->getTargetUIOffset();
+    } else {
+        const MtMatrix& jointMat = unit->getWorldMatrix(unit->getTargetUIJointNo());
+        pos = unit->getTargetUIOffset().transform(jointMat);
+    }
+    return pos;
 }
 
 inline void* uGUIGaugeNpcBase::operator new(size_t sz, u32 align) {

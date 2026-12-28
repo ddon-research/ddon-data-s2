@@ -1077,6 +1077,11 @@ inline bool sSoundExt::searchOptionChannel(u32& category, u32& item, s32 channel
     return false;
 }
 
+inline const MtDTI* sSoundExt::cNonStopStream::getDTI() {
+    // unproven
+    return mpNoStopStreamDTI;
+}
+
 inline void sSoundExt::cNonStopStream::setStreamRequest(rSoundStreamRequest* pRequest, const MtDTI* pdti) {
     // unproven
     mpNoStopStream = pRequest;

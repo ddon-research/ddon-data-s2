@@ -178,6 +178,40 @@ inline uShlStateSurveillance::cStateSurveillanceInfo::cStateSurveillanceInfo() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
 
+inline bool uShlStateSurveillance::checkData(uShlStateSurveillance::cStateSurveillanceInfo& info) {
+    if (mStickObjCtrl.mpStickModel == nullptr) {
+        return true;
+    }
+    switch (info.mCheckType) {
+        case cStateSurveillanceInfo::CHECK_TYPE_ON:
+            if (!mStickObjCtrl.mpStickModel->isObjStatus(info.mCheckObjStatus)) {
+                return false;
+            }
+            break;
+        case cStateSurveillanceInfo::CHECK_TYPE_TRG_ON:
+            if (!(mStickObjCtrl.mpStickModel->isObjStatus(info.mCheckObjStatus) && !mStickObjCtrl.mpStickModel->isObjStatusOld(info.mCheckObjStatus))) {
+                return false;
+            }
+            break;
+        case cStateSurveillanceInfo::CHECK_TYPE_OFF:
+            if (mStickObjCtrl.mpStickModel->isObjStatus(info.mCheckObjStatus)) {
+                return false;
+            }
+            break;
+        case cStateSurveillanceInfo::CHECK_TYPE_TRG_OFF:
+            if (!(!mStickObjCtrl.mpStickModel->isObjStatus(info.mCheckObjStatus) && mStickObjCtrl.mpStickModel->isObjStatusOld(info.mCheckObjStatus))) {
+                return false;
+            }
+            break;
+        default:
+            return true;
+    }
+    if (info.mResultCallSeNo >= 0) {
+        requestSE(info.mResultCallSeNo, mStickObjCtrl.mpStickModel);
+    }
+    return true;
+}
+
 inline void* uShlStateSurveillance::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlStateSurveillance::DTI)->memAlloc(sz, align, ::uShlStateSurveillance::DTI.::MtDTI::getID());
 }
@@ -191,6 +225,11 @@ inline void uShlStateSurveillance::cStateSurveillanceInfo::copyData(const uShlSt
     mCheckType = data.mCheckType;
     mCheckObjStatus = data.mCheckObjStatus;
     mResultCallSeNo = data.mResultCallSeNo;
+}
+
+inline MtAllocator* uShlStateSurveillance::cStateSurveillanceInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uShlStateSurveillance::cStateSurveillanceInfo::DTI);
 }
 
 inline void cShlParamStateSurveillance::operator delete(void* p_addr) {

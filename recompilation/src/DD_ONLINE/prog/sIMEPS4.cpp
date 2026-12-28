@@ -18,44 +18,9 @@
 
 extern "C" int sceImeClose();
 
-nIMEPS4::CandidateDispInfo::CandidateDispInfo() {
-    ::memset(static_cast<void*>(&mDispList[0][0]), 0, 1120ul);
-}
+inline sIMEPS4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-nIMEPS4::CandidateDispInfo::~CandidateDispInfo() {
-}
-
-nIMEPS4::CandidateDispInfo& nIMEPS4::CandidateDispInfo::operator=(const nIMEPS4::CandidateDispInfo& other) {
-    mListNum = other.getListNum();
-    mListSelectIndex = other.getListSelectIndex();
-    ::memcpy(static_cast<void*>(&mDispList[0][0]), static_cast<const void*>(&other.mDispList[0][0]), 1120ul);
-    return *this;
-}
-
-void nIMEPS4::CandidateDispInfo::clear() {
-    this->::nIME::CandidateDispInfo::clear();
-    ::memset(static_cast<void*>(&mDispList[0][0]), 0, 1120ul);
-}
-
-void nIMEPS4::CandidateDispInfo::setDispString(u32 dispIndex, MT_CWSTR str) {
-    if (dispIndex <= 9u) {
-        if (str != nullptr) {
-            ::nUnicode::Copy(&mDispList[dispIndex][0], str, 55u);
-        }
-    }
-}
-
-MT_CWSTR nIMEPS4::CandidateDispInfo::getDispString(u32 dispIndex) const {
-    if (dispIndex < getDispNum()) {
-        return &mDispList[dispIndex][0];
-    } else {
-        return nullptr;
-    }
-}
-
-u32 nIMEPS4::CandidateDispInfo::getDispNumMax() const {
-    return 10;
-}
+sIMEPS4::MyDTI sIMEPS4::DTI("sIMEPS4", &::sIME::DTI, 45288ul, 0u, 0u);
 
 nIMEPS4::InputInfo::InputInfo() {
     mEditAreaPropertys[3].index = 0;
@@ -147,8 +112,47 @@ nIME::CHARACTER_ATTRIBUTE nIMEPS4::InputInfo::getCharacterAttribute(u32 characte
     return b3_0;
 }
 
-const MtDTI& sIMEPS4::getDTI() const {
-    return sIMEPS4::DTI;
+nIMEPS4::CandidateDispInfo::CandidateDispInfo() {
+    ::memset(static_cast<void*>(&mDispList[0][0]), 0, 1120ul);
+}
+
+nIMEPS4::CandidateDispInfo::~CandidateDispInfo() {
+}
+
+nIMEPS4::CandidateDispInfo& nIMEPS4::CandidateDispInfo::operator=(const nIMEPS4::CandidateDispInfo& other) {
+    mListNum = other.getListNum();
+    mListSelectIndex = other.getListSelectIndex();
+    ::memcpy(static_cast<void*>(&mDispList[0][0]), static_cast<const void*>(&other.mDispList[0][0]), 1120ul);
+    return *this;
+}
+
+void nIMEPS4::CandidateDispInfo::clear() {
+    this->::nIME::CandidateDispInfo::clear();
+    ::memset(static_cast<void*>(&mDispList[0][0]), 0, 1120ul);
+}
+
+void nIMEPS4::CandidateDispInfo::setDispString(u32 dispIndex, MT_CWSTR str) {
+    if (dispIndex <= 9u) {
+        if (str != nullptr) {
+            ::nUnicode::Copy(&mDispList[dispIndex][0], str, 55u);
+        }
+    }
+}
+
+MT_CWSTR nIMEPS4::CandidateDispInfo::getDispString(u32 dispIndex) const {
+    if (dispIndex < getDispNum()) {
+        return &mDispList[dispIndex][0];
+    } else {
+        return nullptr;
+    }
+}
+
+u32 nIMEPS4::CandidateDispInfo::getDispNumMax() const {
+    return 10;
+}
+
+__attribute__((flatten)) MtObject* sIMEPS4::MyDTI::newInstance() const {
+    return new (16u) sIMEPS4;
 }
 
 void* sIMEPS4::operator new(size_t sz, u32 align) {
@@ -168,9 +172,26 @@ __attribute__((weak)) void sIMEPS4::move() {
     /* stub */
 }
 
+void sIMEPS4::EventHandler(void* arg, const SceImeEvent* e) {
+    if (arg != nullptr) {
+        static_cast<sIMEPS4*>(arg)->eventHandler(e);
+    }
+}
+
 __attribute__((weak)) bool sIMEPS4::start(MT_CWSTR initialString, cInputTextKeyboardHook* keyboardHook) {
     DDON_STUB("sIMEPS4::start")
     return {};
+}
+
+int sIMEPS4::KeyboardFilter(const SceImeKeycode* srcKeycode, uint16_t* outKeycode, uint32_t* outStatus, void* reserved) {
+    int result;
+    sIMEPS4* const instance = static_cast<sIMEPS4*>(sIME::getInstance());
+    if (instance != nullptr) {
+        result = static_cast<int>(cInputTextKeyboardHook::OnKeyEvent(instance->mKeyboardHook, srcKeycode, outKeycode, outStatus)) - 1;
+    } else {
+        result = -1;
+    }
+    return result;
 }
 
 void sIMEPS4::end() {
@@ -220,26 +241,12 @@ const nIME::CandidateDispInfo& sIMEPS4::refCandidateDispInfo() const {
     return mCandidateDispInfo;
 }
 
-__attribute__((weak)) void sIMEPS4::EventHandler(void* arg, const SceImeEvent* e) {
-    DDON_STUB("sIMEPS4::EventHandler")
-    /* stub */
-}
-
 __attribute__((weak)) void sIMEPS4::eventHandler(const SceImeEvent* e) {
     DDON_STUB("sIMEPS4::eventHandler")
     /* stub */
 }
 
-__attribute__((weak)) int sIMEPS4::KeyboardFilter(const SceImeKeycode* srcKeycode, uint16_t* outKeycode, uint32_t* outStatus, void* reserved) {
-    DDON_STUB("sIMEPS4::KeyboardFilter")
-    return {};
-}
-
-inline sIMEPS4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sIMEPS4::MyDTI sIMEPS4::DTI("sIMEPS4", &::sIME::DTI, 45288ul, 0u, 0u);
-
-__attribute__((flatten)) MtObject* sIMEPS4::MyDTI::newInstance() const {
-    return new (16u) sIMEPS4;
+const MtDTI& sIMEPS4::getDTI() const {
+    return sIMEPS4::DTI;
 }
 

@@ -157,6 +157,10 @@ inline u32 nNetwork::Decoder::read(void* data_ptr, u32 data_size) {
     return size;
 }
 
+inline s32 nNetwork::Decoder::readS32() {
+    return static_cast<s32>(readU32());
+}
+
 inline s8 nNetwork::Decoder::readS8() {
     s8 val = 0;
     if (mStream.read(&val, sizeof(val)) != sizeof(val)) {

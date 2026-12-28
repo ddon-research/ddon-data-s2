@@ -6,31 +6,9 @@
 #define DDON_STUB(name)
 #endif
 
-u32 MtCharset::convertUTF8toSJIS(MT_CTSTR pUtf8Str, s32 nUtf8Len, char* pSjisBuffer, s32 nSjisLen) {
-    return MtCharset::fromUTF8toSJIS(reinterpret_cast<const u8*>(pUtf8Str), nUtf8Len, pSjisBuffer, nSjisLen);
-}
-
-u32 MtCharset::convertSJIStoUTF8(const char* pSjisStr, s32 nSjisLen, MT_STR pUtf8Buffer, s32 nUtf8Len) {
-    return MtCharset::fromSJIStoUTF8(pSjisStr, nSjisLen, reinterpret_cast<u8*>(pUtf8Buffer), nUtf8Len);
-}
-
-__attribute__((weak)) MtCharset::eEncodingType MtCharset::estimateCharEncoding(const void* pStringIn, s32 nLength) {
-    DDON_STUB("MtCharset::estimateCharEncoding")
+__attribute__((weak)) u32 MtCharset::fromUTF8toSJIS(const u8* pUTF8, const s32 nUTF8, char* pSJIS, const s32 nSJIS) {
+    DDON_STUB("MtCharset::fromUTF8toSJIS")
     return {};
-}
-
-bool MtCharset::isAsciiString(MT_CTSTR pString, s32 nLength) {
-    bool isConsistOfAscii = true;
-    const u8* pCheck = reinterpret_cast<const u8*>(pString);
-    const u8* pTail = pCheck + (nLength < 0 ? strlen(pString) : nLength);
-    while (pCheck != pTail && *pCheck != 0) {
-        if ((*pCheck & 0x80) != 0) {
-            isConsistOfAscii = false;
-            break;
-        }
-        ++pCheck;
-    }
-    return isConsistOfAscii;
 }
 
 u32 MtCharset::getCharLengthUTF8(const u8 c) {
@@ -50,6 +28,11 @@ u32 MtCharset::getCharLengthUTF8(const u8 c) {
         nLegnth = 6;
     }
     return nLegnth;
+}
+
+__attribute__((weak)) u32 MtCharset::fromSJIStoUTF8(const char* pSJIS, const s32 nSJIS, u8* pUTF8, const s32 nUTF8) {
+    DDON_STUB("MtCharset::fromSJIStoUTF8")
+    return {};
 }
 
 u32 MtCharset::getCharLengthSJIS(const u8 c, const u8 c2, MtCharset::eElementType* pType) {
@@ -72,6 +55,196 @@ u32 MtCharset::getCharLengthSJIS(const u8 c, const u8 c2, MtCharset::eElementTyp
         *pType = type;
     }
     return nLegnth;
+}
+
+u32 MtCharset::fromUTF16toUTF8(const u16* pUTF16, const s32 nUTF16, u8* pUTF8, const s32 nUTF8, bool isBEIfNonBOM) {
+    if (pUTF8 != nullptr && nUTF8 <= 0) {
+        return -1;
+    }
+    s32 tmpUTF16 = nUTF16;
+    if (nUTF16 < 0) {
+        tmpUTF16 = 0;
+        for (const u16* p = pUTF16; *p != 0; ++p) {
+            ++tmpUTF16;
+        }
+    }
+    s32 tmpUTF8 = pUTF8 != nullptr ? nUTF8 : 0;
+    if (pUTF8 != nullptr) {
+        --tmpUTF8;
+    }
+    bool isBE = *pUTF16 == 0xfffe;
+    bool isLE = *pUTF16 == 0xfeff;
+    const bool hasBOM = isLE || isBE;
+    if (hasBOM) {
+        ++pUTF16;
+        --tmpUTF16;
+    } else {
+        isBE = isBEIfNonBOM;
+    }
+    for (; *pUTF16 != 0 && tmpUTF16 != 0 && (pUTF8 == nullptr || tmpUTF8 != 0); ++pUTF16, --tmpUTF16) {
+        const u16 c = isBE ? static_cast<u16>((*pUTF16 << 8) | (*pUTF16 >> 8)) : *pUTF16;
+        const u32 byte = getCharLengthUTF16(c, nullptr);
+        switch (byte) {
+        case 1:
+            if (pUTF8 != nullptr) {
+                *pUTF8 = c & 0x7f;
+                ++pUTF8;
+                --tmpUTF8;
+            } else {
+                ++tmpUTF8;
+            }
+            break;
+        case 2:
+            if (pUTF8 != nullptr) {
+                pUTF8[0] = 0xc0 | ((c >> 6) & 0x1f);
+                pUTF8[1] = 0x80 | (c & 0x3f);
+                pUTF8 += 2;
+                tmpUTF8 -= 2;
+            } else {
+                tmpUTF8 += 2;
+            }
+            break;
+        case 3:
+            if (pUTF8 != nullptr) {
+                pUTF8[0] = 0xe0 | (c >> 12);
+                pUTF8[1] = 0x80 | ((c >> 6) & 0x3f);
+                pUTF8[2] = 0x80 | (c & 0x3f);
+                pUTF8 += 3;
+                tmpUTF8 -= 3;
+            } else {
+                tmpUTF8 += 3;
+            }
+            break;
+        default:
+            if (pUTF8 != nullptr) {
+                *pUTF8 = ' ';
+                ++pUTF8;
+                --tmpUTF8;
+            } else {
+                ++tmpUTF8;
+            }
+            break;
+        }
+    }
+    if (pUTF8 != nullptr) {
+        *pUTF8 = 0;
+        return nUTF8 - tmpUTF8;
+    }
+    return tmpUTF8 + 1;
+}
+
+u32 MtCharset::convertUTF8toSJIS(MT_CTSTR pUtf8Str, s32 nUtf8Len, char* pSjisBuffer, s32 nSjisLen) {
+    return MtCharset::fromUTF8toSJIS(reinterpret_cast<const u8*>(pUtf8Str), nUtf8Len, pSjisBuffer, nSjisLen);
+}
+
+u32 MtCharset::convertSJIStoUTF8(const char* pSjisStr, s32 nSjisLen, MT_STR pUtf8Buffer, s32 nUtf8Len) {
+    return MtCharset::fromSJIStoUTF8(pSjisStr, nSjisLen, reinterpret_cast<u8*>(pUtf8Buffer), nUtf8Len);
+}
+
+MtCharset::eEncodingType MtCharset::estimateCharEncoding(const void* pStringIn, s32 nLength) {
+    const u8* pString = static_cast<const u8*>(pStringIn);
+    eEncodingType ret = ET_UNKNOWN;
+    enum eSearchState {
+        SS_FIND_SIZE,
+        SS_CHECK_RANGE,
+        SS_FATAL,
+    };
+    if (isAsciiString(reinterpret_cast<MT_CTSTR>(pString), nLength)) {
+        ret = ET_ASCII;
+    }
+    u32 sjis_byte = 0;
+    if (ret == ET_UNKNOWN) {
+        eSearchState state = SS_FIND_SIZE;
+        u32 sizeByte = 0;
+        eElementType typeElement = TYPE_UNKNOWN;
+        for (s32 i = 0; i < nLength && state != SS_FATAL; i++) {
+            const u8 c = pString[i];
+            const u8 c2 = (i == nLength - 1) ? 0 : pString[i + 1];
+            switch (state) {
+            case SS_FIND_SIZE:
+                sizeByte = getCharLengthSJIS(c, c2, &typeElement);
+                if (sizeByte == 0) {
+                    sjis_byte = 0;
+                    state = SS_FATAL;
+                    break;
+                }
+                if (typeElement == TYPE_KANJI) {
+                    sjis_byte += 2;
+                }
+                state = SS_CHECK_RANGE;
+            case SS_CHECK_RANGE:
+                sizeByte--;
+                if (sizeByte == 0) {
+                    state = SS_FIND_SIZE;
+                    if (typeElement == TYPE_KANJI && !((0x40 <= c && c <= 0x7e) || (0x80 <= c && c <= 0xfc))) {
+                        sjis_byte = 0;
+                        state = SS_FATAL;
+                    }
+                }
+                break;
+            }
+        }
+        if (state != SS_FATAL) {
+            ret = ET_SJIS;
+        }
+    }
+    u32 utf8_byte = 0;
+    if (ret != ET_ASCII) {
+        static const u8 bom[3] = {0xef, 0xbb, 0xbf};
+        const bool isFoundBom = memcmp(pString, bom, 3) == 0;
+        eSearchState state = SS_FIND_SIZE;
+        u32 sizeByte = 0;
+        u32 sizeByteOrigin = 0;
+        for (s32 i = isFoundBom ? 3 : 0; i < nLength && state != SS_FATAL; i++) {
+            const u8 c = pString[i];
+            switch (state) {
+            case SS_FIND_SIZE:
+                sizeByte = getCharLengthUTF8(c);
+                if (sizeByte == 0) {
+                    utf8_byte = 0;
+                    state = SS_FATAL;
+                } else {
+                    state = SS_CHECK_RANGE;
+                }
+                utf8_byte += sizeByte;
+                sizeByteOrigin = sizeByte;
+            case SS_CHECK_RANGE:
+                if (sizeByteOrigin > sizeByte) {
+                    if (!(0x80 <= c && c <= 0xbf)) {
+                        utf8_byte = 0;
+                        state = SS_FATAL;
+                        break;
+                    }
+                }
+                sizeByte--;
+                if (sizeByte == 0) {
+                    state = SS_FIND_SIZE;
+                }
+                break;
+            }
+        }
+        if (state != SS_FATAL) {
+            ret = isFoundBom ? ET_UTF8 : ET_UTF8N;
+        }
+    }
+    if ((ret == ET_UTF8 || ret == ET_UTF8N) && sjis_byte > utf8_byte) {
+        ret = ET_SJIS;
+    }
+    return ret;
+}
+
+bool MtCharset::isAsciiString(MT_CTSTR pString, s32 nLength) {
+    bool isConsistOfAscii = true;
+    const u8* pCheck = reinterpret_cast<const u8*>(pString);
+    const u8* pTail = pCheck + (nLength < 0 ? strlen(pString) : nLength);
+    while (pCheck != pTail && *pCheck != 0) {
+        if ((*pCheck & 0x80) != 0) {
+            isConsistOfAscii = false;
+            break;
+        }
+        ++pCheck;
+    }
+    return isConsistOfAscii;
 }
 
 u32 MtCharset::lengthUTF8(MT_CTSTR pUtf8Str, s32 nUtf8Len) {
@@ -158,92 +331,6 @@ u32 MtCharset::convertUTF16toUTF8(const void* pUtf16Str, s32 nUtf16Len, void* pU
     return fromUTF16toUTF8(static_cast<const u16*>(pUtf16Str), nUtf16Len, static_cast<u8*>(pUtf8Buffer), nUtf8Len, isBEIfNonBOM);
 }
 
-__attribute__((weak)) u32 MtCharset::fromUTF8toSJIS(const u8* pUTF8, const s32 nUTF8, char* pSJIS, const s32 nSJIS) {
-    DDON_STUB("MtCharset::fromUTF8toSJIS")
-    return {};
-}
-
-__attribute__((weak)) u32 MtCharset::fromSJIStoUTF8(const char* pSJIS, const s32 nSJIS, u8* pUTF8, const s32 nUTF8) {
-    DDON_STUB("MtCharset::fromSJIStoUTF8")
-    return {};
-}
-
-u32 MtCharset::fromUTF16toUTF8(const u16* pUTF16, const s32 nUTF16, u8* pUTF8, const s32 nUTF8, bool isBEIfNonBOM) {
-    if (pUTF8 != nullptr && nUTF8 <= 0) {
-        return -1;
-    }
-    s32 tmpUTF16 = nUTF16;
-    if (nUTF16 < 0) {
-        tmpUTF16 = 0;
-        for (const u16* p = pUTF16; *p != 0; ++p) {
-            ++tmpUTF16;
-        }
-    }
-    s32 tmpUTF8 = pUTF8 != nullptr ? nUTF8 : 0;
-    if (pUTF8 != nullptr) {
-        --tmpUTF8;
-    }
-    bool isBE = *pUTF16 == 0xfffe;
-    bool isLE = *pUTF16 == 0xfeff;
-    const bool hasBOM = isLE || isBE;
-    if (hasBOM) {
-        ++pUTF16;
-        --tmpUTF16;
-    } else {
-        isBE = isBEIfNonBOM;
-    }
-    for (; *pUTF16 != 0 && tmpUTF16 != 0 && (pUTF8 == nullptr || tmpUTF8 != 0); ++pUTF16, --tmpUTF16) {
-        const u16 c = isBE ? static_cast<u16>((*pUTF16 << 8) | (*pUTF16 >> 8)) : *pUTF16;
-        const u32 byte = getCharLengthUTF16(c, nullptr);
-        switch (byte) {
-        case 1:
-            if (pUTF8 != nullptr) {
-                *pUTF8 = c & 0x7f;
-                ++pUTF8;
-                --tmpUTF8;
-            } else {
-                ++tmpUTF8;
-            }
-            break;
-        case 2:
-            if (pUTF8 != nullptr) {
-                pUTF8[0] = 0xc0 | ((c >> 6) & 0x1f);
-                pUTF8[1] = 0x80 | (c & 0x3f);
-                pUTF8 += 2;
-                tmpUTF8 -= 2;
-            } else {
-                tmpUTF8 += 2;
-            }
-            break;
-        case 3:
-            if (pUTF8 != nullptr) {
-                pUTF8[0] = 0xe0 | (c >> 12);
-                pUTF8[1] = 0x80 | ((c >> 6) & 0x3f);
-                pUTF8[2] = 0x80 | (c & 0x3f);
-                pUTF8 += 3;
-                tmpUTF8 -= 3;
-            } else {
-                tmpUTF8 += 3;
-            }
-            break;
-        default:
-            if (pUTF8 != nullptr) {
-                *pUTF8 = ' ';
-                ++pUTF8;
-                --tmpUTF8;
-            } else {
-                ++tmpUTF8;
-            }
-            break;
-        }
-    }
-    if (pUTF8 != nullptr) {
-        *pUTF8 = 0;
-        return nUTF8 - tmpUTF8;
-    }
-    return tmpUTF8 + 1;
-}
-
 MtCharset::cMultiByteSolver::cMultiByteSolver() {
     mLeadByte = 0;
     mCurrentByte = 0;
@@ -251,11 +338,11 @@ MtCharset::cMultiByteSolver::cMultiByteSolver() {
     mEndIndex = 0;
 }
 
-MtCharset::cMultiByteSolver::~cMultiByteSolver() {
-}
-
 void MtCharset::cMultiByteSolver::init(MT_CTSTR str) {
     mEncoding = MtCharset::estimateCharEncoding(static_cast<const void*>(str), static_cast<s32>(static_cast<unsigned int>(strlen(str))));
+}
+
+MtCharset::cMultiByteSolver::~cMultiByteSolver() {
 }
 
 void MtCharset::cMultiByteSolver::solve(MT_CTSTR str, u32 at, u32 len) {

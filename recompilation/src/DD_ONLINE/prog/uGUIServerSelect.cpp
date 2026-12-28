@@ -42,21 +42,68 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIServerSelect::getDTI() const {
-    return uGUIServerSelect::DTI;
+using CCharacterListElement = CDataCharacterListElement;
+namespace nNet { namespace CharElement { bool isOnline(const CCharacterListElement& elem); } }
+
+MtObject* uGUIServerSelectBase::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelectBase;
 }
 
-void uGUIServerSelect::updateWait() {
-    mIsUpdate = true;
-    this->uGUIServerSelectBase::updateWait();
+MtObject* uGUIServerSelectBase::cScrollDistList::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelectBase::cScrollDistList;
 }
 
-MtObject* uGUIServerSelect::MyDTI::newInstance() const {
-    return new (16u) uGUIServerSelect;
+MtObject* uGUIServerSelectBase::cScrollInfoList::MyDTI::newInstance() const {
+    void* t1 = MtMemoryAllocator::getAllocator(uGUIServerSelectBase::cScrollInfoList::DTI)->memAlloc(sizeof(uGUIServerSelectBase::cScrollInfoList), 16u, uGUIServerSelectBase::cScrollInfoList::DTI.getID());
+    uGUIServerSelectBase::cScrollInfoList* t2 = static_cast<uGUIServerSelectBase::cScrollInfoList*>(t1);
+    // workaround
+    t2->mpItem = nullptr;
+    t2->mTopPos = 0.0f;
+    t2->mBottomPos = 0.0f;
+    t2->mMouseTopPos = 0.0f;
+    t2->mMouseBottomPos = 0.0f;
+    t2->mItemType = 0;
+    t2->mIsVisible = false;
+    t2->mIsMouseCheck = false;
+    t2->mIsCheckScroll = true;
+    t2->mIsDisable = false;
+    new (&t2->mNames.elems[0]) MtString();
+    new (&t2->mNames.elems[1]) MtString();
+    new (&t2->mNames.elems[2]) MtString();
+    return new (t1) uGUIServerSelectBase::cScrollInfoList(*t2);
 }
 
-const MtDTI& uGUIServerSelectBase::getDTI() const {
-    return uGUIServerSelectBase::DTI;
+MtObject* uGUIServerSelectBase::cGUIMember::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelectBase::cGUIMember;
+}
+
+MtObject* uGUIServerSelectBase::cName::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelectBase::cName;
+}
+
+uGUIServerSelectBase::uGUIServerSelectBase() : uGUIsMenuBase(0u, false) {
+    mpGUIRes = nullptr;
+    mpINST_Null = nullptr;
+    mpINST_Null_info = nullptr;
+    mpSE = nullptr;
+    mSwitch = SW_sleep;
+    mSelectServerNo = 0;
+    memset(&mData, 0, sizeof(mData));
+    mNameArray.setAutoDelete(true);
+    mGUIMemberArray.setAutoDelete(true);
+    mpCtrl = nullptr;
+    mSleep = true;
+    mIsUpdate = false;
+    mIsDecide = mIsCancel = false;
+    mVAR_sw = 3;
+    mVAR_change_flow = 4;
+    mTimer = 0.0f;
+    mServerResult = RESULT_SERVER_NONE;
+    mListPos = 0;
+    mIsChangeWait = false;
+    orBaseF(BASEF_AAM | BASEF_WINDOW);
+    setEndType(ENDTYPE_KILL);
+    setArcTag(rArchiveListArray::convTagId("uGUIServerSelect"), 0, false);
 }
 
 uGUIServerSelectBase::~uGUIServerSelectBase() {
@@ -90,148 +137,41 @@ __attribute__((weak)) void uGUIServerSelectBase::setup() {
     /* stub */
 }
 
-void uGUIServerSelectBase::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
+u32 uGUIServerSelectBase::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(5u);
+    mRefNumPager.mNum = 0;
+    mRefNumPager.changeString();
+    return 0;
 }
 
-bool uGUIServerSelectBase::changeFlow(u32 sw, bool force) {
-    bool t0 = this->uGUIsMenuBase::changeFlow(sw, force);
-    if (mSwitch == 2) {
-        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
-        if ((t1 & 18439u) == 18434) {
-            callbackChangeVisibleTrueToFalse();
-        }
-        mSleep = true;
+u32 uGUIServerSelectBase::evCtrlDecide(cControl::Message* msg) {
+    if (mNameArray.mLength != 0) {
+        setInputEvent(4u);
         mRefNumPager.mNum = 0;
         mRefNumPager.changeString();
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateSleep);
-        mIsDecide = false;
-        mIsCancel = false;
-        return t0;
-    } else {
-        mIsDecide = false;
-        mIsCancel = false;
-        return t0;
     }
+    return 0;
 }
 
-__attribute__((weak)) uGUIServerSelectBase::cName* uGUIServerSelectBase::addListName(MT_CTSTR str, MT_CTSTR info, u32 index, u32 nowNum, u32 maxNum) {
-    DDON_STUB("uGUIServerSelectBase::addListName")
-    return nullptr;
+u32 uGUIServerSelectBase::evCtrlTop(cControl::Message* msg) {
+    if (mSwitch == 0) {
+        if (!sMenu::getInstance()->mMenuServerList.isGetCommunityList()) {
+            setInputEvent(7u);
+        } else {
+            setInputEvent(66u);
+        }
+    } else {
+        if (mSwitch == 1) {
+            setInputEvent(7u);
+        } else {
+            setInputEvent(66u);
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) void uGUIServerSelectBase::setupArray() {
     DDON_STUB("uGUIServerSelectBase::setupArray")
-    /* stub */
-}
-
-void uGUIServerSelectBase::setSleep(bool b) {
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = !b ? (t0 | 2048u) : (t0 & 0xFFFFF7FFu);
-    if ((t0 & 18439u) == 18434) {
-        if (((!b ? (t0 | 2048u) : (t0 & 0xFFFFF7FFu)) & 18439u) != 18434) {
-            callbackChangeVisibleTrueToFalse();
-        }
-    }
-    mSleep = b;
-    if (b) {
-        mRefNumPager.mNum = 0;
-        mRefNumPager.changeString();
-    }
-    mpCurrentFunc = !b ? static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateInit) : static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateSleep);
-}
-
-void uGUIServerSelectBase::playLobbySE() {
-    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSE, 103u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-}
-
-void uGUIServerSelectBase::setServerResult(uGUIBase* pBase, uGUIServerSelectBase::RESULT_SERVER result) {
-    if (pBase == nullptr) {
-        return;
-    }
-    uGUIServerSelectBase* pUnit = static_cast<uGUIServerSelectBase*>(pBase);
-    pUnit->mServerResult = result;
-}
-
-void uGUIServerSelectBase::setListInfo() {
-    s32 oldPos = mList.getCurrentPos();
-    mList.clearInfo();
-    f32 top = 0.0f;
-    f32 bottom = 0.0f;
-    for (u32 i = 0; i < mNameArray.length(); i++) {
-        bottom = top + mData.mVAR_param_spacing;
-        cName* pName = mNameArray[i];
-        cScrollInfoList* pInfo = new (16u) cScrollInfoList(top, bottom, pName->mNames.elems[STR_DATA_NAME], pName->mNames.elems[STR_DATA_INFO], pName->mNames.elems[STR_DATA_NUM], i);
-        mList.addInfo(pInfo);
-        top = bottom;
-    }
-    cGUIInstNull* pMaskInst = static_cast<cGUIInstNull*>(getInstance(15, false));
-    mList.setupList(pMaskInst, 4, 2, 3, oldPos, 0.0f, true);
-}
-
-__attribute__((weak)) void uGUIServerSelectBase::updateInit() {
-    DDON_STUB("uGUIServerSelectBase::updateInit")
-    /* stub */
-}
-
-void uGUIServerSelectBase::updateWait() {
-    // Approximate from the ELF
-    if (mpCtrl == nullptr) {
-        return;
-    }
-    if (mSwitch != 0) {
-        if (mpINST_Null_info != nullptr) {
-            mpINST_Null_info->setVisible(false);
-        }
-        mRefBtnGuideMain.setVisible(true);
-        mRefBtnGuideMain.uGUIBase::cReferenceUIBtnGuide::update();
-        mRefBtnGuideSub.uGUIBase::cReferenceUIBtnGuide::update();
-    } else {
-        bool t0 = sMenu::getInstance()->mMenuServerList.isGetCommunityList();
-        if (mpINST_Null_info != nullptr) {
-            mpINST_Null_info->setVisible(t0);
-        }
-        mRefBtnGuideMain.setVisible(!t0);
-        mRefBtnGuideMain.uGUIBase::cReferenceUIBtnGuide::update();
-        mRefBtnGuideSub.uGUIBase::cReferenceUIBtnGuide::update();
-    }
-    mList.uGUIBase::cScrollList::update(getDeltaTime());
-    mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-    mIsUpdate = false;
-    managedMember();
-}
-
-void uGUIServerSelectBase::updateExit() {
-    if (!mIsFlowEnd) {
-        return;
-    }
-    end();
-}
-
-void uGUIServerSelectBase::updateSleep() {
-}
-
-void uGUIServerSelectBase::updateWaitServer() {
-    updateWait();
-    if (mServerResult != RESULT_SERVER_ERROR) {
-        return;
-    }
-    if (mpCtrl != nullptr) {
-        mpCtrl->setFocus(true);
-    }
-    mList.setFocus(true);
-    mServerResult = RESULT_SERVER_NONE;
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateWait);
-}
-
-__attribute__((weak)) void uGUIServerSelectBase::managedMember() {
-    DDON_STUB("uGUIServerSelectBase::managedMember")
     /* stub */
 }
 
@@ -264,6 +204,240 @@ void uGUIServerSelectBase::updateScrollListHide(uGUIBase::cScrollListItemBase* p
     setObjectMessage(static_cast<cGUIObject*>(pDisp->mpMsgTitle), "", 0u, false);
     setObjectMessage(static_cast<cGUIObject*>(pDisp->mpMsgNum), "", 0u, false);
     setObjectMessage(static_cast<cGUIObject*>(pDisp->mpMsgInfo), "", 0u, false);
+}
+
+void uGUIServerSelectBase::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
+}
+
+bool uGUIServerSelectBase::changeFlow(u32 sw, bool force) {
+    bool t0 = this->uGUIsMenuBase::changeFlow(sw, force);
+    if (mSwitch == 2) {
+        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+        if ((t1 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mSleep = true;
+        mRefNumPager.mNum = 0;
+        mRefNumPager.changeString();
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateSleep);
+        mIsDecide = false;
+        mIsCancel = false;
+        return t0;
+    } else {
+        mIsDecide = false;
+        mIsCancel = false;
+        return t0;
+    }
+}
+
+void uGUIServerSelectBase::setSleep(bool b) {
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = !b ? (t0 | 2048u) : (t0 & 0xFFFFF7FFu);
+    if ((t0 & 18439u) == 18434) {
+        if (((!b ? (t0 | 2048u) : (t0 & 0xFFFFF7FFu)) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mSleep = b;
+    if (b) {
+        mRefNumPager.mNum = 0;
+        mRefNumPager.changeString();
+    }
+    mpCurrentFunc = !b ? static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateInit) : static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateSleep);
+}
+
+uGUIServerSelectBase::cName* uGUIServerSelectBase::addListName(MT_CTSTR str, MT_CTSTR info, u32 index, u32 nowNum, u32 maxNum) {
+    cName* pName = new (16u) cName();
+    mNameArray.add(pName);
+    pName->mNames.elems[STR_DATA_NAME] = str;
+    pName->mNames.elems[STR_DATA_INFO] = info;
+    pName->mIndex = index;
+    if (nowNum == 0 || maxNum == 0) {
+        pName->mNames.elems[STR_DATA_NUM] = "";
+    } else {
+        f32 par = static_cast<f32>(nowNum) / static_cast<f32>(maxNum);
+        if (par >= 0.6f) {
+            pName->mNames.elems[STR_DATA_NUM] = getGMDMsg(6, 0);
+        }
+    }
+    return pName;
+}
+
+void uGUIServerSelectBase::setListInfo() {
+    s32 oldPos = mList.getCurrentPos();
+    mList.clearInfo();
+    f32 top = 0.0f;
+    f32 bottom = 0.0f;
+    for (u32 i = 0; i < mNameArray.length(); i++) {
+        bottom = top + mData.mVAR_param_spacing;
+        cName* pName = mNameArray[i];
+        cScrollInfoList* pInfo = new (16u) cScrollInfoList(top, bottom, pName->mNames.elems[STR_DATA_NAME], pName->mNames.elems[STR_DATA_INFO], pName->mNames.elems[STR_DATA_NUM], i);
+        mList.addInfo(pInfo);
+        top = bottom;
+    }
+    cGUIInstNull* pMaskInst = static_cast<cGUIInstNull*>(getInstance(15, false));
+    mList.setupList(pMaskInst, 4, 2, 3, oldPos, 0.0f, true);
+}
+
+void uGUIServerSelectBase::updateSleep() {
+}
+
+void uGUIServerSelectBase::playLobbySE() {
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSE, 103u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
+}
+
+void uGUIServerSelectBase::setServerResult(uGUIBase* pBase, uGUIServerSelectBase::RESULT_SERVER result) {
+    if (pBase == nullptr) {
+        return;
+    }
+    uGUIServerSelectBase* pUnit = static_cast<uGUIServerSelectBase*>(pBase);
+    pUnit->mServerResult = result;
+}
+
+void uGUIServerSelectBase::updateInit() {
+    mIsUpdate = true;
+    switch (mSwitch) {
+    case SW_server_select:
+        setObjectMessage(mData.mpOBJ_msg_top_m_top00, getGMDMsg(2, 0), 0, false);
+        setObjectMessage(mData.mpOBJ_msg_top_m_top01, getGMDMsg(3, 0), 0, false);
+        break;
+    case SW_roby_select:
+    {
+        cGUIObjMessage* pMes;
+        getCastObjectMessage(pMes, 210, 2, mServerName);
+        CGameServerListInfo* pInfo = sMenu::getInstance()->getMenuServerList()->getSelectServerInfo();
+        if (pInfo != nullptr) {
+            getCastObjectMessage(pMes, 210, 6, pInfo->m_wstrBrief);
+        }
+        setObjectMessage(mData.mpOBJ_msg_top_m_top00, getGMDMsg(4, 0), 0, false);
+        setObjectMessage(mData.mpOBJ_msg_top_m_top01, getGMDMsg(5, 0), 0, false);
+        break;
+    }
+    default:
+        break;
+    }
+    cStr tmpStr;
+    tmpStr.format("%d", mNameArray.size());
+    setListInfo();
+    updateWait();
+    setNextFunc(&uGUIServerSelectBase::updateWait);
+}
+
+void uGUIServerSelectBase::updateWait() {
+    if (mpCtrl == nullptr) {
+        return;
+    }
+    bool isGet = mSwitch == SW_server_select && sMenu::getInstance()->mMenuServerList.isGetCommunityList();
+    cGUIUtility::setVisible(mpINST_Null_info, isGet);
+    mRefBtnGuideMain.setVisible(!isGet);
+    mRefBtnGuideMain.update();
+    mRefBtnGuideSub.update();
+    mList.update(getDeltaTime());
+    mCloseButton.update();
+    mIsUpdate = false;
+    managedMember();
+}
+
+void uGUIServerSelectBase::managedMember() {
+    MtStringEx<128> tmp;
+    if (mNameArray.size() == 0) {
+        for (u32 i = 0; i < mGUIMemberArray.size(); i++) {
+            mGUIMemberArray[i]->mInst.setVisible(false);
+        }
+        setObjectMessage(mData.mpOBJ_msg_login_m_num[0], "00", 0, false);
+        setObjectMessage(mData.mpOBJ_msg_login_m_num[1], "00", 0, false);
+        mRefNumPager.setNum(0);
+        mRefNumPager.setMax(1);
+        return;
+    }
+    nDDOUtility::cArray<s32, 2> counts = {};
+    s32 guiIndex = 0;
+    s32 dispIndex = 0;
+    const u32 serverId = getServerId();
+    const u32 friendSize = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getFriendListRef().size();
+    const u32 clanNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyClanMemberListRef().size();
+    if (mIsChangeWait) {
+        mIsChangeWait = false;
+        mRefNumPager.setNum(0);
+    }
+    if (mListPos != mList.getCurrentPos()) {
+        mIsChangeWait = true;
+    }
+    mListPos = mList.getCurrentPos();
+    const s32 nowPage = mRefNumPager.getNum();
+    const s32 startIdx = nowPage * mGUIMemberArray.size();
+    const s32 endIdx = startIdx + mGUIMemberArray.size();
+    for (u32 i = 0; i < mGUIMemberArray.size(); i++) {
+        mGUIMemberArray[i]->mInst.setVisible(false);
+    }
+    for (u32 i = 0; i < clanNum; i++) {
+        CClanMemberInfo* pMember = static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyClanMemberListRef()[i];
+        if (pMember == nullptr) { continue; }
+        u32 charId = pMember->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId() == charId) { continue; }
+        if (!::nNet::CharElement::isOnline(pMember->m_CharacterListElement)) { continue; }
+        if (pMember->m_CharacterListElement.m_usServerID != serverId) { continue; }
+        counts[PTN_CLAN]++;
+        if (guiIndex >= static_cast<s32>(mGUIMemberArray.size())) { continue; }
+        cGUIMember* pGUI = mGUIMemberArray[guiIndex];
+        if (pGUI == nullptr) { continue; }
+        if (dispIndex++ < startIdx) { continue; }
+        pGUI->mInst.setVisible(true);
+        pGUI->setPatern(PTN_CLAN);
+        setObjectMessage(pGUI->mpMesTitle, cGUIUtility::makeCharName(tmp, pMember->m_CharacterListElement.m_BaseInfo.m_CharacterName), 0, false);
+        guiIndex++;
+    }
+    for (u32 i = 0; i < friendSize; i++) {
+        CFriendInfo* pMember = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getFriendListRef()[i];
+        if (pMember == nullptr) { continue; }
+        if (!::nNet::CharElement::isOnline(pMember->m_CharacterListElement)) { continue; }
+        if (pMember->m_CharacterListElement.m_usServerID != serverId) { continue; }
+        counts[PTN_FRIEND]++;
+        if (guiIndex >= static_cast<s32>(mGUIMemberArray.size())) { continue; }
+        cGUIMember* pGUI = mGUIMemberArray[guiIndex];
+        if (pGUI == nullptr) { continue; }
+        if (dispIndex++ < startIdx) { continue; }
+        pGUI->mInst.setVisible(true);
+        pGUI->setPatern(PTN_FRIEND);
+        setObjectMessage(pGUI->mpMesTitle, cGUIUtility::makeCharName(tmp, pMember->m_CharacterListElement.m_BaseInfo.m_CharacterName), 0, false);
+        guiIndex++;
+    }
+    tmp.format("%02d", counts[PTN_CLAN]);
+    setObjectMessage(mData.mpOBJ_msg_login_m_num[0], tmp, 0, false);
+    tmp.format("%02d", counts[PTN_FRIEND]);
+    setObjectMessage(mData.mpOBJ_msg_login_m_num[1], tmp, 0, false);
+    s32 pageNum = counts[PTN_CLAN] + counts[PTN_FRIEND];
+    if (pageNum == 0) { pageNum = 1; }
+    s32 pageMax = static_cast<u32>(pageNum) / mGUIMemberArray.size();
+    if (static_cast<u32>(pageNum) % mGUIMemberArray.size() != 0) { pageMax++; }
+    mRefNumPager.setMax(pageMax);
+}
+
+void uGUIServerSelectBase::updateExit() {
+    if (!mIsFlowEnd) {
+        return;
+    }
+    end();
+}
+
+void uGUIServerSelectBase::updateWaitServer() {
+    updateWait();
+    if (mServerResult != RESULT_SERVER_ERROR) {
+        return;
+    }
+    if (mpCtrl != nullptr) {
+        mpCtrl->setFocus(true);
+    }
+    mList.setFocus(true);
+    mServerResult = RESULT_SERVER_NONE;
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateWait);
 }
 
 void uGUIServerSelectBase::moveInput() {
@@ -324,100 +498,17 @@ void uGUIServerSelectBase::moveEvent() {
     }
 }
 
-u32 uGUIServerSelectBase::evCtrlDecide(cControl::Message* msg) {
-    if (mNameArray.mLength != 0) {
-        setInputEvent(4u);
-        mRefNumPager.mNum = 0;
-        mRefNumPager.changeString();
-    }
-    return 0;
+MtObject* uGUIServerSelect::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelect;
 }
 
-u32 uGUIServerSelectBase::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(5u);
-    mRefNumPager.mNum = 0;
-    mRefNumPager.changeString();
-    return 0;
+void uGUIServerSelect::updateWait() {
+    mIsUpdate = true;
+    this->uGUIServerSelectBase::updateWait();
 }
 
-u32 uGUIServerSelectBase::evCtrlTop(cControl::Message* msg) {
-    if (mSwitch == 0) {
-        if (!sMenu::getInstance()->mMenuServerList.isGetCommunityList()) {
-            setInputEvent(7u);
-        } else {
-            setInputEvent(66u);
-        }
-    } else {
-        if (mSwitch == 1) {
-            setInputEvent(7u);
-        } else {
-            setInputEvent(66u);
-        }
-    }
-    return 0;
-}
-
-MtObject* uGUIServerSelectBase::MyDTI::newInstance() const {
-    return new (16u) uGUIServerSelectBase;
-}
-
-const MtDTI& uGUIServerSelectBase::cScrollDistList::getDTI() const {
-    return uGUIServerSelectBase::cScrollDistList::DTI;
-}
-
-MtObject* uGUIServerSelectBase::cScrollDistList::MyDTI::newInstance() const {
-    return new (16u) uGUIServerSelectBase::cScrollDistList;
-}
-
-const MtDTI& uGUIServerSelectBase::cGUIMember::getDTI() const {
-    return uGUIServerSelectBase::cGUIMember::DTI;
-}
-
-MtObject* uGUIServerSelectBase::cGUIMember::MyDTI::newInstance() const {
-    return new (16u) uGUIServerSelectBase::cGUIMember;
-}
-
-const MtDTI& uGUIServerSelectBase::cName::getDTI() const {
-    return uGUIServerSelectBase::cName::DTI;
-}
-
-MtObject* uGUIServerSelectBase::cName::MyDTI::newInstance() const {
-    return new (16u) uGUIServerSelectBase::cName;
-}
-
-const MtDTI& uGUIServerSelectBase::cScrollInfoList::getDTI() const {
-    return uGUIServerSelectBase::cScrollInfoList::DTI;
-}
-
-uGUIServerSelectBase::cScrollInfoList::cScrollInfoList(f32 Top, f32 Bottom, MT_CTSTR Name, MT_CTSTR Info, MT_CTSTR Num, u32 Index) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
-    mIndex = Index;
-    mNames[STR_DATA_NAME] = Name;
-    mNames[STR_DATA_INFO] = Info;
-    mNames[STR_DATA_NUM] = Num;
-}
-
-MtObject* uGUIServerSelectBase::cScrollInfoList::MyDTI::newInstance() const {
-    void* t1 = MtMemoryAllocator::getAllocator(uGUIServerSelectBase::cScrollInfoList::DTI)->memAlloc(sizeof(uGUIServerSelectBase::cScrollInfoList), 16u, uGUIServerSelectBase::cScrollInfoList::DTI.getID());
-    uGUIServerSelectBase::cScrollInfoList* t2 = static_cast<uGUIServerSelectBase::cScrollInfoList*>(t1);
-    // workaround
-    t2->mpItem = nullptr;
-    t2->mTopPos = 0.0f;
-    t2->mBottomPos = 0.0f;
-    t2->mMouseTopPos = 0.0f;
-    t2->mMouseBottomPos = 0.0f;
-    t2->mItemType = 0;
-    t2->mIsVisible = false;
-    t2->mIsMouseCheck = false;
-    t2->mIsCheckScroll = true;
-    t2->mIsDisable = false;
-    new (&t2->mNames.elems[0]) MtString();
-    new (&t2->mNames.elems[1]) MtString();
-    new (&t2->mNames.elems[2]) MtString();
-    return new (t1) uGUIServerSelectBase::cScrollInfoList(*t2);
-}
-
-const MtDTI& uGUIServerSelectSMENU::getDTI() const {
-    return uGUIServerSelectSMENU::DTI;
+MtObject* uGUIServerSelectSMENU::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelectSMENU;
 }
 
 void uGUIServerSelectSMENU::setup() {
@@ -442,25 +533,75 @@ s32 uGUIServerSelectSMENU::getSMenuCursorY() {
     }
 }
 
-MtObject* uGUIServerSelectSMENU::MyDTI::newInstance() const {
-    return new (16u) uGUIServerSelectSMENU;
-}
-
-const MtDTI& uGUIServerSelectSMENUserver::getDTI() const {
-    return uGUIServerSelectSMENUserver::DTI;
+MtObject* uGUIServerSelectSMENUserver::MyDTI::newInstance() const {
+    return new (16u) uGUIServerSelectSMENUserver;
 }
 
 void uGUIServerSelectSMENUserver::updateInit() {
     this->uGUIServerSelectBase::updateInit();
 }
 
-__attribute__((weak)) void uGUIServerSelectSMENUserver::updateWait() {
-    DDON_STUB("uGUIServerSelectSMENUserver::updateWait")
-    /* stub */
+void uGUIServerSelectSMENUserver::updateWait() {
+    setDraw(true);
+    if (mNameArray.size() != sMenu::getInstance()->getMenuServerList()->getMenuNum() && sMenu::getInstance()->getMenuServerList()->isListRefresh()) {
+        mIsUpdate = true;
+        clearArray();
+        for (u32 i = 0; i < sMenu::getInstance()->getMenuServerList()->getMenuNum(); i++) {
+            s32 serverIndex = sMenu::getInstance()->getMenuServerList()->getServerIndex(i);
+            if (serverIndex == -1) {
+                continue;
+            }
+            CGameServerListInfo* pServerInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetServerListPacket()->m_ServerList[serverIndex];
+            if (pServerInfo->m_wstrName.length() == 0) {
+                continue;
+            }
+            cName* pName = addListName(pServerInfo->m_wstrName, pServerInfo->m_wstrBrief, pServerInfo->m_usId, 0, 0);
+            if (pName != nullptr) {
+                pName->mNames[2] = pServerInfo->m_wstrTrafficName;
+            }
+        }
+        setListInfo();
+    }
+    uGUIServerSelectBase::updateWait();
 }
 
-MtObject* uGUIServerSelectSMENUserver::MyDTI::newInstance() const {
-    return new (16u) uGUIServerSelectSMENUserver;
+const MtDTI& uGUIServerSelectBase::getDTI() const {
+    return uGUIServerSelectBase::DTI;
+}
+
+const MtDTI& uGUIServerSelect::getDTI() const {
+    return uGUIServerSelect::DTI;
+}
+
+const MtDTI& uGUIServerSelectSMENU::getDTI() const {
+    return uGUIServerSelectSMENU::DTI;
+}
+
+const MtDTI& uGUIServerSelectSMENUserver::getDTI() const {
+    return uGUIServerSelectSMENUserver::DTI;
+}
+
+uGUIServerSelectBase::cScrollInfoList::cScrollInfoList(f32 Top, f32 Bottom, MT_CTSTR Name, MT_CTSTR Info, MT_CTSTR Num, u32 Index) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+    mIndex = Index;
+    mNames[STR_DATA_NAME] = Name;
+    mNames[STR_DATA_INFO] = Info;
+    mNames[STR_DATA_NUM] = Num;
+}
+
+const MtDTI& uGUIServerSelectBase::cScrollInfoList::getDTI() const {
+    return uGUIServerSelectBase::cScrollInfoList::DTI;
+}
+
+const MtDTI& uGUIServerSelectBase::cName::getDTI() const {
+    return uGUIServerSelectBase::cName::DTI;
+}
+
+const MtDTI& uGUIServerSelectBase::cGUIMember::getDTI() const {
+    return uGUIServerSelectBase::cGUIMember::DTI;
+}
+
+const MtDTI& uGUIServerSelectBase::cScrollDistList::getDTI() const {
+    return uGUIServerSelectBase::cScrollDistList::DTI;
 }
 
 inline uGUIServerSelectBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -495,7 +636,7 @@ inline uGUIServerSelectSMENUserver::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 
 uGUIServerSelectSMENUserver::MyDTI uGUIServerSelectSMENUserver::DTI("uGUIServerSelectSMENUserver", &::uGUIServerSelectSMENU::DTI, 5552ul, 0u, 0u);
 
-template MtTypedArray<uGUIServerSelectBase::cGUIMember>::~MtTypedArray();
-
 template MtTypedArray<uGUIServerSelectBase::cName>::~MtTypedArray();
+
+template MtTypedArray<uGUIServerSelectBase::cGUIMember>::~MtTypedArray();
 

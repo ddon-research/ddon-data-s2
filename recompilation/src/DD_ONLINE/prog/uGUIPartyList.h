@@ -229,6 +229,7 @@ public:
 public:
     class cPlayerInfo
     {
+        friend class uGUIPartyList;
     public:
         using cStrB = uGUIBase::cExGUIMessageObj<64>;
         using cStrS = uGUIBase::cExGUIMessageObj<16>;
@@ -661,6 +662,27 @@ inline uGUIPartyList::cGUIPageListPlayerSearch::cGUIPageListPlayerSearch() {
 #include "cMenuSupport.h"
 #include "sMenu.h"
 
+inline s32 uGUIPartyList::GetPartyListLength() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPartyListInfoVec.length();
+}
+
+inline s32 uGUIPartyList::GetPartyManagerRno(s32 tabId) {
+    s32 rno = 0;
+    if (tabId >= 0 && tabId < cMenuPartyManager::PARTY_MANAGER_TAB_MAX) {
+        const s32 rno_index = tabId + 1;
+        rno = sMenu::getInstance()->mPartyManager.getMenuRno(rno_index);
+    }
+    return rno;
+}
+
+inline s32 uGUIPartyList::GetPlayerListLength() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterSearchListRef().length();
+}
+
+inline bool uGUIPartyList::IsInitPartyManagerTab(s32 tabId) {
+    const s32 rno = GetPartyManagerRno(tabId); return rno <= 0;
+}
+
 inline void uGUIPartyList::evDispChange() {
     mDispMode = (mDispMode + 1) % DISP_MODE_NUM;
     mIsDispUpdate = true;
@@ -687,6 +709,27 @@ inline void uGUIPartyList::cGUIPageListCommon::callbackShowItem(s32 dispItemInde
 
 inline uGUIPartyList::cGUIPageListCommon::~cGUIPageListCommon() {
     // unproven
+}
+
+inline bool uGUIPartyList::cGUIPageListPartyMember::isInviteCursorPos(s32 dispItemIndex) const {
+    bool is_invite_cursor_pos = false;
+    if (sMenu::getInstance()->getMenuPartyMemberList()->getInviteMemberNum() > 0) {
+        const s32 invite_cursor_pos = sMenu::getInstance()->getMenuPartyMemberList()->getPartyMemberNum() + sMenu::getInstance()->getMenuPartyMemberList()->getReqMemberNum();
+        if (invite_cursor_pos <= dispItemIndex) {
+            is_invite_cursor_pos = true;
+        }
+    }
+    return is_invite_cursor_pos;
+}
+
+inline void uGUIPartyList::cPlayerInfo::setJob(u32 jobId) {
+    bool is_visible = jobId != nHuman::JOB_ID_NONE;
+    cGUIUtility::setVisible(mpINST_fix_job, is_visible);
+}
+
+inline void uGUIPartyList::cPlayerInfo::setPawnIcon() {
+    mOnlineStatus.setCurrentFrame(20);
+    mOnlineStatus.setVisible(true);
 }
 
 inline void uGUIPartyList::operator delete(void* p_addr) {

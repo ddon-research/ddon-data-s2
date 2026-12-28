@@ -10,9 +10,9 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sTool::getDTI() const {
-    return sTool::DTI;
-}
+inline sTool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sTool::MyDTI sTool::DTI("sTool", &::sToolBase::DTI, 24ul, 0u, 0u);
 
 void sTool::load(MT_CTSTR path, MtPoint spt) {
 }
@@ -25,12 +25,12 @@ MT_CTSTR sTool::getPageName(u32 page) {
     return "";
 }
 
-inline sTool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sTool::MyDTI sTool::DTI("sTool", &::sToolBase::DTI, 24ul, 0u, 0u);
-
 MtObject* sTool::MyDTI::newInstance() const {
     return new (16u) sTool(0x10000u);
+}
+
+const MtDTI& sTool::getDTI() const {
+    return sTool::DTI;
 }
 
 inline void* sTool::operator new(size_t sz, u32 align) {

@@ -220,3 +220,18 @@ inline bool cHttpClient::isDone() {
 
 inline cHttpClient::Listener::Listener() {
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* cHttpClient::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void cHttpClient::setAllowInsecure(bool flag) {
+    setSecurityFlags(flag ? SECURITY_IGNORE_UNKNOWN_CA | SECURITY_IGNORE_CERT_CN_INVALID | SECURITY_IGNORE_CERT_DATE_INVALID | SECURITY_IGNORE_CERT_WRONG_USAGE : 0);
+}
+
+inline void cHttpClient::setSecurityFlags(u32 flags) {
+    mSecurityFlags = flags;
+}

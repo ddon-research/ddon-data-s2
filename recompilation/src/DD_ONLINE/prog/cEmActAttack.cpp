@@ -29,11 +29,11 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmActAirAtkBreath::getDTI() const {
-    return cEmActAirAtkBreath::DTI;
+MtObject* cEmActAtkNear::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkNear;
 }
 
-void cEmActAirAtkBreath::init() {
+void cEmActAtkNear::init() {
     this->cEmActAttackBase::init();
     if (mpParam == nullptr) {
         return;
@@ -41,7 +41,7 @@ void cEmActAirAtkBreath::init() {
     setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cEmActAirAtkBreath::move() {
+void cEmActAtkNear::move() {
     this->cEmActAttackBase::move();
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
@@ -49,19 +49,15 @@ void cEmActAirAtkBreath::move() {
     endAction();
 }
 
-void cEmActAirAtkBreath::final() {
+void cEmActAtkNear::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAirAtkBreath::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkBreath;
+MtObject* cEmActAtkTurn::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkTurn;
 }
 
-const MtDTI& cEmActAirAtkExtra::getDTI() const {
-    return cEmActAirAtkExtra::DTI;
-}
-
-void cEmActAirAtkExtra::init() {
+void cEmActAtkTurn::init() {
     this->cEmActAttackBase::init();
     if (mpParam == nullptr) {
         return;
@@ -69,7 +65,7 @@ void cEmActAirAtkExtra::init() {
     setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cEmActAirAtkExtra::move() {
+void cEmActAtkTurn::move() {
     this->cEmActAttackBase::move();
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
@@ -77,379 +73,12 @@ void cEmActAirAtkExtra::move() {
     endAction();
 }
 
-void cEmActAirAtkExtra::final() {
+void cEmActAtkTurn::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAirAtkExtra::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkExtra;
-}
-
-const MtDTI& cEmActAirAtkJumpEnd::getDTI() const {
-    return cEmActAirAtkJumpEnd::DTI;
-}
-
-void cEmActAirAtkJumpEnd::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
-    }
-    setEndAction(mpParam->getNextAction());
-}
-
-void cEmActAirAtkJumpEnd::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkJumpEnd::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkJumpEnd::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkJumpEnd;
-}
-
-const MtDTI& cEmActAirAtkJumpStart::getDTI() const {
-    return cEmActAirAtkJumpStart::DTI;
-}
-
-void cEmActAirAtkJumpStart::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
-        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    } else {
-        this->cAction::mRno = 1;
-        setMotion(mpParam->getMotNo1(), true, 0u, -1.0f, 0.0f, 1.0f);
-    }
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
-    }
-    setLandAction(mpParam->getNextAction());
-}
-
-void cEmActAirAtkJumpStart::move() {
-    cEmActAttackBase::move();
-    if (mRno == 0) {
-        if (isActionMotionEnd(MOT_BASE)) {
-            mRno = 1;
-            setMotion(mpParam->getMotNo1(), true, 0, -1.0f, 0.0f, 1.0f);
-            mpEnemy->mVelocity = nDDOMath::calcVelocityXZ(mpParam->getFParam0(), mpEnemy->getAngle().y);
-            mpEnemy->mVelocity.y = mpParam->getFParam1();
-            mpEnemy->mAcceleration = MtVector3(0.0f, mpParam->getFParam2(), 0.0f);
-        }
-    }
-}
-
-void cEmActAirAtkJumpStart::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkJumpStart::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkJumpStart;
-}
-
-const MtDTI& cEmActAirAtkMiddle::getDTI() const {
-    return cEmActAirAtkMiddle::DTI;
-}
-
-void cEmActAirAtkMiddle::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAirAtkMiddle::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkMiddle::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkMiddle::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkMiddle;
-}
-
-const MtDTI& cEmActAirAtkMiddleStart::getDTI() const {
-    return cEmActAirAtkMiddleStart::DTI;
-}
-
-void cEmActAirAtkMiddleStart::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAirAtkMiddleStart::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkMiddleStart::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkMiddleStart::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkMiddleStart;
-}
-
-const MtDTI& cEmActAirAtkNear::getDTI() const {
-    return cEmActAirAtkNear::DTI;
-}
-
-void cEmActAirAtkNear::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAirAtkNear::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkNear::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkNear::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkNear;
-}
-
-const MtDTI& cEmActAirAtkReset::getDTI() const {
-    return cEmActAirAtkReset::DTI;
-}
-
-void cEmActAirAtkReset::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAirAtkReset::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkReset::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkReset::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkReset;
-}
-
-const MtDTI& cEmActAirAtkShakeoff::getDTI() const {
-    return cEmActAirAtkShakeoff::DTI;
-}
-
-void cEmActAirAtkShakeoff::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAirAtkShakeoff::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkShakeoff::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkShakeoff::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkShakeoff;
-}
-
-const MtDTI& cEmActAirAtkShell::getDTI() const {
-    return cEmActAirAtkShell::DTI;
-}
-
-void cEmActAirAtkShell::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAirAtkShell::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkShell::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkShell::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkShell;
-}
-
-const MtDTI& cEmActAirAtkSpellSet::getDTI() const {
-    return cEmActAirAtkSpellSet::DTI;
-}
-
-void cEmActAirAtkSpellSet::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAirAtkSpellSet::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkSpellSet::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkSpellSet::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkSpellSet;
-}
-
-const MtDTI& cEmActAirAtkSpellShoot::getDTI() const {
-    return cEmActAirAtkSpellShoot::DTI;
-}
-
-void cEmActAirAtkSpellShoot::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
-    }
-    setEndAction(mpParam->getNextAction());
-}
-
-void cEmActAirAtkSpellShoot::move() {
-    this->cEmActAttackBase::move();
-    if (!mpEnemy->isMaster()) {
-        return;
-    }
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkSpellShoot::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkSpellShoot::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkSpellShoot;
-}
-
-const MtDTI& cEmActAirAtkSpellStart::getDTI() const {
-    return cEmActAirAtkSpellStart::DTI;
-}
-
-void cEmActAirAtkSpellStart::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAirAtkSpellStart::move() {
-    this->cEmActAttackBase::move();
-    endAction();
-}
-
-void cEmActAirAtkSpellStart::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkSpellStart::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkSpellStart;
-}
-
-const MtDTI& cEmActAirAtkSummonSet::getDTI() const {
-    return cEmActAirAtkSummonSet::DTI;
-}
-
-void cEmActAirAtkSummonSet::init() {
-    cEmActAttackBase::init();
-    if (mpParam != nullptr) {
-        setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
-    }
-    for (u32 i = 0; i < sEnemyManager::getInstance()->getUnitNum(); i++) {
-        uDDOModel* pEm = sEnemyManager::getInstance()->getUnit<uDDOModel>(i);
-        if (pEm != nullptr && pEm->isEnable() && pEm->isEnemy() && pEm->isMaster()) {
-            static_cast<uEnemy*>(pEm)->setEnemyWaitting(false, true);
-        }
-    }
-}
-
-void cEmActAirAtkSummonSet::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAirAtkSummonSet::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAirAtkSummonSet::MyDTI::newInstance() const {
-    return new (16u) cEmActAirAtkSummonSet;
-}
-
-const MtDTI& cEmActAtkBehind::getDTI() const {
-    return cEmActAtkBehind::DTI;
+MtObject* cEmActAtkBehind::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkBehind;
 }
 
 void cEmActAtkBehind::init() {
@@ -472,15 +101,11 @@ void cEmActAtkBehind::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkBehind::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkBehind;
+MtObject* cEmActAtkMiddle::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkMiddle;
 }
 
-const MtDTI& cEmActAtkBreath::getDTI() const {
-    return cEmActAtkBreath::DTI;
-}
-
-void cEmActAtkBreath::init() {
+void cEmActAtkMiddle::init() {
     this->cEmActAttackBase::init();
     if (mpParam == nullptr) {
         return;
@@ -488,32 +113,80 @@ void cEmActAtkBreath::init() {
     setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cEmActAtkBreath::move() {
+void cEmActAtkMiddle::move() {
     this->cEmActAttackBase::move();
-    if (this->cAction::mRno == 0) {
-        if (mpEnemy->mMotion[0].getFrame() >= 30.0f) {
-            this->cAction::mRno = 1;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAtkMiddle::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAtkJump::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkJump;
+}
+
+void cEmActAtkJump::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
+        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    } else {
+        setMotion(mpParam->getMotNo1(), true, 0u, -1.0f, 0.0f, 1.0f);
+        setSpeedParam();
+    }
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setLandAction(mpParam->getNextAction());
+}
+
+void cEmActAtkJump::setSpeedParam() {
+    f32 spdZ = mpParam->getFParam0();
+    f32 spdY = mpParam->getFParam1();
+    f32 gravity = mpParam->getFParam2();
+    u32 aryIdx = mpParam->getUParam2();
+    rCharParamEnemy* pCharParam = mpEnemy->getCharaParamEnemy();
+    if (pCharParam != nullptr) {
+        cCharParamEnemy* pEnemyParam = pCharParam->getCharParamEnemy();
+        if (pEnemyParam != nullptr && pEnemyParam->mJumpAttackSpeed[aryIdx].mIsValid) {
+            spdZ = pEnemyParam->mJumpAttackSpeed[aryIdx].mSpeedZ;
+            spdY = pEnemyParam->mJumpAttackSpeed[aryIdx].mSpeedY;
+            gravity = pEnemyParam->mJumpAttackSpeed[aryIdx].mGravity;
         }
     }
+    mpEnemy->mVelocity = nDDOMath::calcVelocityXZ(spdZ, mpEnemy->getAngle().y);
+    mpEnemy->mVelocity.y = spdY;
+    mpEnemy->mAcceleration = MtVector3(0.0f, gravity, 0.0f);
+}
+
+void cEmActAtkJump::move() {
+    this->cEmActAttackBase::move();
+    if (this->cAction::mRno != 0) {
+        return;
+    }
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
     }
-    endAction();
+    this->cAction::mRno = 1;
+    setMotion(mpParam->getMotNo1(), true, 0u, -1.0f, 0.0f, 1.0f);
+    setSpeedParam();
 }
 
-void cEmActAtkBreath::final() {
+void cEmActAtkJump::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkBreath::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkBreath;
+MtObject* cEmActAtkJumpLanding::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkJumpLanding;
 }
 
-const MtDTI& cEmActAtkBreathWait::getDTI() const {
-    return cEmActAtkBreathWait::DTI;
-}
-
-void cEmActAtkBreathWait::init() {
+void cEmActAtkJumpLanding::init() {
     this->cEmActAttackBase::init();
     if (mpParam == nullptr) {
         return;
@@ -521,40 +194,7 @@ void cEmActAtkBreathWait::init() {
     setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cEmActAtkBreathWait::move() {
-    this->cEmActAttackBase::move();
-    if (this->cAction::mRno == 0) {
-        if (mpEnemy->mMotion[0].getFrame() >= 30.0f) {
-            this->cAction::mRno = 1;
-        }
-    }
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAtkBreathWait::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkBreathWait::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkBreathWait;
-}
-
-const MtDTI& cEmActAtkChargeEnd::getDTI() const {
-    return cEmActAtkChargeEnd::DTI;
-}
-
-void cEmActAtkChargeEnd::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAtkChargeEnd::move() {
+void cEmActAtkJumpLanding::move() {
     this->cEmActAttackBase::move();
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
@@ -562,131 +202,12 @@ void cEmActAtkChargeEnd::move() {
     endAction();
 }
 
-void cEmActAtkChargeEnd::final() {
+void cEmActAtkJumpLanding::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkChargeEnd::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkChargeEnd;
-}
-
-const MtDTI& cEmActAtkChargeLoop::getDTI() const {
-    return cEmActAtkChargeLoop::DTI;
-}
-
-void cEmActAtkChargeLoop::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAtkChargeLoop::move() {
-    this->cEmActAttackBase::move();
-    endAction();
-}
-
-void cEmActAtkChargeLoop::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkChargeLoop::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkChargeLoop;
-}
-
-const MtDTI& cEmActAtkChargeStart::getDTI() const {
-    return cEmActAtkChargeStart::DTI;
-}
-
-void cEmActAtkChargeStart::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAtkChargeStart::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAtkChargeStart::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkChargeStart::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkChargeStart;
-}
-
-const MtDTI& cEmActAtkDashEnd::getDTI() const {
-    return cEmActAtkDashEnd::DTI;
-}
-
-void cEmActAtkDashEnd::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam != nullptr) {
-        setMotion(mpParam->getMotNo0(), true, 0u, 30.0f, 0.0f, 1.0f);
-    }
-    if (mpEnemy->mpRotateCtrl == nullptr) {
-        return;
-    }
-    mpEnemy->mpRotateCtrl->mIsBusy = false;
-}
-
-void cEmActAtkDashEnd::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAtkDashEnd::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkDashEnd::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkDashEnd;
-}
-
-const MtDTI& cEmActAtkDashFinish::getDTI() const {
-    return cEmActAtkDashFinish::DTI;
-}
-
-void cEmActAtkDashFinish::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam != nullptr) {
-        setMotion(mpParam->getMotNo0(), true, 0u, 30.0f, 0.0f, 1.0f);
-    }
-    if (mpEnemy->mpRotateCtrl == nullptr) {
-        return;
-    }
-    mpEnemy->mpRotateCtrl->mIsBusy = false;
-}
-
-void cEmActAtkDashFinish::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAtkDashFinish::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkDashFinish::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkDashFinish;
-}
-
-const MtDTI& cEmActAtkDashMove::getDTI() const {
-    return cEmActAtkDashMove::DTI;
+MtObject* cEmActAtkDashMove::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkDashMove;
 }
 
 void cEmActAtkDashMove::init() {
@@ -729,23 +250,22 @@ void cEmActAtkDashMove::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkDashMove::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkDashMove;
+MtObject* cEmActAtkDashEnd::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkDashEnd;
 }
 
-const MtDTI& cEmActAtkHerald::getDTI() const {
-    return cEmActAtkHerald::DTI;
-}
-
-void cEmActAtkHerald::init() {
+void cEmActAtkDashEnd::init() {
     this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
+    if (mpParam != nullptr) {
+        setMotion(mpParam->getMotNo0(), true, 0u, 30.0f, 0.0f, 1.0f);
+    }
+    if (mpEnemy->mpRotateCtrl == nullptr) {
         return;
     }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    mpEnemy->mpRotateCtrl->mIsBusy = false;
 }
 
-void cEmActAtkHerald::move() {
+void cEmActAtkDashEnd::move() {
     this->cEmActAttackBase::move();
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
@@ -753,74 +273,26 @@ void cEmActAtkHerald::move() {
     endAction();
 }
 
-void cEmActAtkHerald::final() {
+void cEmActAtkDashEnd::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkHerald::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkHerald;
+MtObject* cEmActAtkDashFinish::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkDashFinish;
 }
 
-const MtDTI& cEmActAtkJump::getDTI() const {
-    return cEmActAtkJump::DTI;
-}
-
-void cEmActAtkJump::init() {
+void cEmActAtkDashFinish::init() {
     this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
+    if (mpParam != nullptr) {
+        setMotion(mpParam->getMotNo0(), true, 0u, 30.0f, 0.0f, 1.0f);
+    }
+    if (mpEnemy->mpRotateCtrl == nullptr) {
         return;
     }
-    if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
-        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    } else {
-        setMotion(mpParam->getMotNo1(), true, 0u, -1.0f, 0.0f, 1.0f);
-        setSpeedParam();
-    }
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
-    }
-    setLandAction(mpParam->getNextAction());
+    mpEnemy->mpRotateCtrl->mIsBusy = false;
 }
 
-void cEmActAtkJump::move() {
-    this->cEmActAttackBase::move();
-    if (this->cAction::mRno != 0) {
-        return;
-    }
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    this->cAction::mRno = 1;
-    setMotion(mpParam->getMotNo1(), true, 0u, -1.0f, 0.0f, 1.0f);
-    setSpeedParam();
-}
-
-void cEmActAtkJump::final() {
-    this->cEmActAttackBase::final();
-}
-
-__attribute__((weak)) void cEmActAtkJump::setSpeedParam() {
-    DDON_STUB("cEmActAtkJump::setSpeedParam")
-    /* stub */
-}
-
-MtObject* cEmActAtkJump::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkJump;
-}
-
-const MtDTI& cEmActAtkJumpLanding::getDTI() const {
-    return cEmActAtkJumpLanding::DTI;
-}
-
-void cEmActAtkJumpLanding::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAtkJumpLanding::move() {
+void cEmActAtkDashFinish::move() {
     this->cEmActAttackBase::move();
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
@@ -828,19 +300,15 @@ void cEmActAtkJumpLanding::move() {
     endAction();
 }
 
-void cEmActAtkJumpLanding::final() {
+void cEmActAtkDashFinish::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkJumpLanding::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkJumpLanding;
+MtObject* cEmActAtkSpellStart::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkSpellStart;
 }
 
-const MtDTI& cEmActAtkMiddle::getDTI() const {
-    return cEmActAtkMiddle::DTI;
-}
-
-void cEmActAtkMiddle::init() {
+void cEmActAtkSpellStart::init() {
     this->cEmActAttackBase::init();
     if (mpParam == nullptr) {
         return;
@@ -848,164 +316,17 @@ void cEmActAtkMiddle::init() {
     setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cEmActAtkMiddle::move() {
+void cEmActAtkSpellStart::move() {
     this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
     endAction();
 }
 
-void cEmActAtkMiddle::final() {
+void cEmActAtkSpellStart::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkMiddle::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkMiddle;
-}
-
-const MtDTI& cEmActAtkNear::getDTI() const {
-    return cEmActAtkNear::DTI;
-}
-
-void cEmActAtkNear::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAtkNear::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAtkNear::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkNear::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkNear;
-}
-
-const MtDTI& cEmActAtkReset::getDTI() const {
-    return cEmActAtkReset::DTI;
-}
-
-void cEmActAtkReset::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAtkReset::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAtkReset::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkReset::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkReset;
-}
-
-const MtDTI& cEmActAtkShakeoff::getDTI() const {
-    return cEmActAtkShakeoff::DTI;
-}
-
-void cEmActAtkShakeoff::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAtkShakeoff::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAtkShakeoff::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkShakeoff::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkShakeoff;
-}
-
-const MtDTI& cEmActAtkShell::getDTI() const {
-    return cEmActAtkShell::DTI;
-}
-
-void cEmActAtkShell::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAtkShell::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAtkShell::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkShell::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkShell;
-}
-
-const MtDTI& cEmActAtkSpellSet::getDTI() const {
-    return cEmActAtkSpellSet::DTI;
-}
-
-void cEmActAtkSpellSet::init() {
-    this->cEmActAttackBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAtkSpellSet::move() {
-    this->cEmActAttackBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAtkSpellSet::final() {
-    this->cEmActAttackBase::final();
-}
-
-MtObject* cEmActAtkSpellSet::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkSpellSet;
-}
-
-const MtDTI& cEmActAtkSpellShoot::getDTI() const {
-    return cEmActAtkSpellShoot::DTI;
+MtObject* cEmActAtkSpellShoot::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkSpellShoot;
 }
 
 void cEmActAtkSpellShoot::init() {
@@ -1035,15 +356,11 @@ void cEmActAtkSpellShoot::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkSpellShoot::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkSpellShoot;
+MtObject* cEmActAtkSpellSet::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkSpellSet;
 }
 
-const MtDTI& cEmActAtkSpellStart::getDTI() const {
-    return cEmActAtkSpellStart::DTI;
-}
-
-void cEmActAtkSpellStart::init() {
+void cEmActAtkSpellSet::init() {
     this->cEmActAttackBase::init();
     if (mpParam == nullptr) {
         return;
@@ -1051,21 +368,20 @@ void cEmActAtkSpellStart::init() {
     setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cEmActAtkSpellStart::move() {
+void cEmActAtkSpellSet::move() {
     this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
     endAction();
 }
 
-void cEmActAtkSpellStart::final() {
+void cEmActAtkSpellSet::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkSpellStart::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkSpellStart;
-}
-
-const MtDTI& cEmActAtkSummonSet::getDTI() const {
-    return cEmActAtkSummonSet::DTI;
+MtObject* cEmActAtkSummonSet::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkSummonSet;
 }
 
 void cEmActAtkSummonSet::preInit() {
@@ -1098,15 +414,11 @@ void cEmActAtkSummonSet::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkSummonSet::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkSummonSet;
+MtObject* cEmActAtkShell::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkShell;
 }
 
-const MtDTI& cEmActAtkTurn::getDTI() const {
-    return cEmActAtkTurn::DTI;
-}
-
-void cEmActAtkTurn::init() {
+void cEmActAtkShell::init() {
     this->cEmActAttackBase::init();
     if (mpParam == nullptr) {
         return;
@@ -1114,7 +426,7 @@ void cEmActAtkTurn::init() {
     setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cEmActAtkTurn::move() {
+void cEmActAtkShell::move() {
     this->cEmActAttackBase::move();
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
@@ -1122,16 +434,118 @@ void cEmActAtkTurn::move() {
     endAction();
 }
 
-void cEmActAtkTurn::final() {
+void cEmActAtkShell::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActAtkTurn::MyDTI::newInstance() const {
-    return new (16u) cEmActAtkTurn;
+MtObject* cEmActAtkBreathWait::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkBreathWait;
 }
 
-const MtDTI& cEmActGuardCounter::getDTI() const {
-    return cEmActGuardCounter::DTI;
+void cEmActAtkBreathWait::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAtkBreathWait::move() {
+    this->cEmActAttackBase::move();
+    if (this->cAction::mRno == 0) {
+        if (mpEnemy->mMotion[0].getFrame() >= 30.0f) {
+            this->cAction::mRno = 1;
+        }
+    }
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAtkBreathWait::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAtkBreath::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkBreath;
+}
+
+void cEmActAtkBreath::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAtkBreath::move() {
+    this->cEmActAttackBase::move();
+    if (this->cAction::mRno == 0) {
+        if (mpEnemy->mMotion[0].getFrame() >= 30.0f) {
+            this->cAction::mRno = 1;
+        }
+    }
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAtkBreath::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAtkShakeoff::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkShakeoff;
+}
+
+void cEmActAtkShakeoff::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAtkShakeoff::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAtkShakeoff::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAtkReset::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkReset;
+}
+
+void cEmActAtkReset::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAtkReset::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAtkReset::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActGuardCounter::MyDTI::newInstance() const {
+    return new (16u) cEmActGuardCounter;
 }
 
 void cEmActGuardCounter::init() {
@@ -1155,8 +569,608 @@ void cEmActGuardCounter::final() {
     this->cEmActAttackBase::final();
 }
 
-MtObject* cEmActGuardCounter::MyDTI::newInstance() const {
-    return new (16u) cEmActGuardCounter;
+MtObject* cEmActAirAtkNear::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkNear;
+}
+
+void cEmActAirAtkNear::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkNear::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkNear::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkMiddleStart::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkMiddleStart;
+}
+
+void cEmActAirAtkMiddleStart::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkMiddleStart::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkMiddleStart::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkMiddle::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkMiddle;
+}
+
+void cEmActAirAtkMiddle::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkMiddle::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkMiddle::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkJumpStart::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkJumpStart;
+}
+
+void cEmActAirAtkJumpStart::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
+        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    } else {
+        this->cAction::mRno = 1;
+        setMotion(mpParam->getMotNo1(), true, 0u, -1.0f, 0.0f, 1.0f);
+    }
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setLandAction(mpParam->getNextAction());
+}
+
+void cEmActAirAtkJumpStart::move() {
+    cEmActAttackBase::move();
+    if (mRno == 0) {
+        if (isActionMotionEnd(MOT_BASE)) {
+            mRno = 1;
+            setMotion(mpParam->getMotNo1(), true, 0, -1.0f, 0.0f, 1.0f);
+            mpEnemy->mVelocity = nDDOMath::calcVelocityXZ(mpParam->getFParam0(), mpEnemy->getAngle().y);
+            mpEnemy->mVelocity.y = mpParam->getFParam1();
+            mpEnemy->mAcceleration = MtVector3(0.0f, mpParam->getFParam2(), 0.0f);
+        }
+    }
+}
+
+void cEmActAirAtkJumpStart::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkJumpEnd::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkJumpEnd;
+}
+
+void cEmActAirAtkJumpEnd::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setEndAction(mpParam->getNextAction());
+}
+
+void cEmActAirAtkJumpEnd::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkJumpEnd::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkSpellStart::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkSpellStart;
+}
+
+void cEmActAirAtkSpellStart::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkSpellStart::move() {
+    this->cEmActAttackBase::move();
+    endAction();
+}
+
+void cEmActAirAtkSpellStart::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkSpellShoot::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkSpellShoot;
+}
+
+void cEmActAirAtkSpellShoot::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setEndAction(mpParam->getNextAction());
+}
+
+void cEmActAirAtkSpellShoot::move() {
+    this->cEmActAttackBase::move();
+    if (!mpEnemy->isMaster()) {
+        return;
+    }
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkSpellShoot::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkSpellSet::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkSpellSet;
+}
+
+void cEmActAirAtkSpellSet::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkSpellSet::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkSpellSet::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkSummonSet::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkSummonSet;
+}
+
+void cEmActAirAtkSummonSet::init() {
+    cEmActAttackBase::init();
+    if (mpParam != nullptr) {
+        setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
+    }
+    for (u32 i = 0; i < sEnemyManager::getInstance()->getUnitNum(); i++) {
+        uDDOModel* pEm = sEnemyManager::getInstance()->getUnit<uDDOModel>(i);
+        if (pEm != nullptr && pEm->isEnable() && pEm->isEnemy() && pEm->isMaster()) {
+            static_cast<uEnemy*>(pEm)->setEnemyWaitting(false, true);
+        }
+    }
+}
+
+void cEmActAirAtkSummonSet::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkSummonSet::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkShakeoff::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkShakeoff;
+}
+
+void cEmActAirAtkShakeoff::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkShakeoff::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkShakeoff::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkReset::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkReset;
+}
+
+void cEmActAirAtkReset::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkReset::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkReset::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkShell::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkShell;
+}
+
+void cEmActAirAtkShell::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkShell::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkShell::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkBreath::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkBreath;
+}
+
+void cEmActAirAtkBreath::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkBreath::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkBreath::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAtkHerald::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkHerald;
+}
+
+void cEmActAtkHerald::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAtkHerald::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAtkHerald::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAirAtkExtra::MyDTI::newInstance() const {
+    return new (16u) cEmActAirAtkExtra;
+}
+
+void cEmActAirAtkExtra::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAirAtkExtra::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAirAtkExtra::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAtkChargeStart::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkChargeStart;
+}
+
+void cEmActAtkChargeStart::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAtkChargeStart::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAtkChargeStart::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAtkChargeLoop::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkChargeLoop;
+}
+
+void cEmActAtkChargeLoop::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAtkChargeLoop::move() {
+    this->cEmActAttackBase::move();
+    endAction();
+}
+
+void cEmActAtkChargeLoop::final() {
+    this->cEmActAttackBase::final();
+}
+
+MtObject* cEmActAtkChargeEnd::MyDTI::newInstance() const {
+    return new (16u) cEmActAtkChargeEnd;
+}
+
+void cEmActAtkChargeEnd::init() {
+    this->cEmActAttackBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAtkChargeEnd::move() {
+    this->cEmActAttackBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAtkChargeEnd::final() {
+    this->cEmActAttackBase::final();
+}
+
+const MtDTI& cEmActAtkNear::getDTI() const {
+    return cEmActAtkNear::DTI;
+}
+
+const MtDTI& cEmActAtkTurn::getDTI() const {
+    return cEmActAtkTurn::DTI;
+}
+
+const MtDTI& cEmActAtkBehind::getDTI() const {
+    return cEmActAtkBehind::DTI;
+}
+
+const MtDTI& cEmActAtkMiddle::getDTI() const {
+    return cEmActAtkMiddle::DTI;
+}
+
+const MtDTI& cEmActAtkJump::getDTI() const {
+    return cEmActAtkJump::DTI;
+}
+
+const MtDTI& cEmActAtkJumpLanding::getDTI() const {
+    return cEmActAtkJumpLanding::DTI;
+}
+
+const MtDTI& cEmActAtkDashMove::getDTI() const {
+    return cEmActAtkDashMove::DTI;
+}
+
+const MtDTI& cEmActAtkDashEnd::getDTI() const {
+    return cEmActAtkDashEnd::DTI;
+}
+
+const MtDTI& cEmActAtkDashFinish::getDTI() const {
+    return cEmActAtkDashFinish::DTI;
+}
+
+const MtDTI& cEmActAtkSpellStart::getDTI() const {
+    return cEmActAtkSpellStart::DTI;
+}
+
+const MtDTI& cEmActAtkSpellShoot::getDTI() const {
+    return cEmActAtkSpellShoot::DTI;
+}
+
+const MtDTI& cEmActAtkSpellSet::getDTI() const {
+    return cEmActAtkSpellSet::DTI;
+}
+
+const MtDTI& cEmActAtkSummonSet::getDTI() const {
+    return cEmActAtkSummonSet::DTI;
+}
+
+const MtDTI& cEmActAtkShell::getDTI() const {
+    return cEmActAtkShell::DTI;
+}
+
+const MtDTI& cEmActAtkBreathWait::getDTI() const {
+    return cEmActAtkBreathWait::DTI;
+}
+
+const MtDTI& cEmActAtkBreath::getDTI() const {
+    return cEmActAtkBreath::DTI;
+}
+
+const MtDTI& cEmActAtkShakeoff::getDTI() const {
+    return cEmActAtkShakeoff::DTI;
+}
+
+const MtDTI& cEmActAtkReset::getDTI() const {
+    return cEmActAtkReset::DTI;
+}
+
+const MtDTI& cEmActGuardCounter::getDTI() const {
+    return cEmActGuardCounter::DTI;
+}
+
+const MtDTI& cEmActAirAtkNear::getDTI() const {
+    return cEmActAirAtkNear::DTI;
+}
+
+const MtDTI& cEmActAirAtkMiddleStart::getDTI() const {
+    return cEmActAirAtkMiddleStart::DTI;
+}
+
+const MtDTI& cEmActAirAtkMiddle::getDTI() const {
+    return cEmActAirAtkMiddle::DTI;
+}
+
+const MtDTI& cEmActAirAtkJumpStart::getDTI() const {
+    return cEmActAirAtkJumpStart::DTI;
+}
+
+const MtDTI& cEmActAirAtkJumpEnd::getDTI() const {
+    return cEmActAirAtkJumpEnd::DTI;
+}
+
+const MtDTI& cEmActAirAtkSpellStart::getDTI() const {
+    return cEmActAirAtkSpellStart::DTI;
+}
+
+const MtDTI& cEmActAirAtkSpellShoot::getDTI() const {
+    return cEmActAirAtkSpellShoot::DTI;
+}
+
+const MtDTI& cEmActAirAtkSpellSet::getDTI() const {
+    return cEmActAirAtkSpellSet::DTI;
+}
+
+const MtDTI& cEmActAirAtkSummonSet::getDTI() const {
+    return cEmActAirAtkSummonSet::DTI;
+}
+
+const MtDTI& cEmActAirAtkShakeoff::getDTI() const {
+    return cEmActAirAtkShakeoff::DTI;
+}
+
+const MtDTI& cEmActAirAtkReset::getDTI() const {
+    return cEmActAirAtkReset::DTI;
+}
+
+const MtDTI& cEmActAirAtkShell::getDTI() const {
+    return cEmActAirAtkShell::DTI;
+}
+
+const MtDTI& cEmActAirAtkBreath::getDTI() const {
+    return cEmActAirAtkBreath::DTI;
+}
+
+const MtDTI& cEmActAtkHerald::getDTI() const {
+    return cEmActAtkHerald::DTI;
+}
+
+const MtDTI& cEmActAirAtkExtra::getDTI() const {
+    return cEmActAirAtkExtra::DTI;
+}
+
+const MtDTI& cEmActAtkChargeStart::getDTI() const {
+    return cEmActAtkChargeStart::DTI;
+}
+
+const MtDTI& cEmActAtkChargeLoop::getDTI() const {
+    return cEmActAtkChargeLoop::DTI;
+}
+
+const MtDTI& cEmActAtkChargeEnd::getDTI() const {
+    return cEmActAtkChargeEnd::DTI;
 }
 
 inline cEmActAtkNear::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

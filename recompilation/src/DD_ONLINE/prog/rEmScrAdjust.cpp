@@ -9,20 +9,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmScrAdjust::getDTI() const {
-    return cEmScrAdjust::DTI;
-}
-
 inline cEmScrAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEmScrAdjust::MyDTI cEmScrAdjust::DTI("cEmScrAdjust", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rEmScrAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmScrAdjust::MyDTI rEmScrAdjust::DTI("rEmScrAdjust", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEmScrAdjust::MyDTI::newInstance() const {
     return new (16u) cEmScrAdjust;
 }
 
-const MtDTI& rEmScrAdjust::getDTI() const {
-    return rEmScrAdjust::DTI;
+MtObject* rEmScrAdjust::MyDTI::newInstance() const {
+    return new (16u) rEmScrAdjust;
 }
 
 bool rEmScrAdjust::loadData(MtDataReader& r, cEmScrAdjust* pData) {
@@ -33,6 +33,10 @@ bool rEmScrAdjust::loadData(MtDataReader& r, cEmScrAdjust* pData) {
     return true;
 }
 
+const MtDTI& rEmScrAdjust::getDTI() const {
+    return rEmScrAdjust::DTI;
+}
+
 MT_CTSTR rEmScrAdjust::getExt() const {
     return "em_scr_adj";
 }
@@ -41,12 +45,8 @@ u32 rEmScrAdjust::getDataVersion() const {
     return 4;
 }
 
-inline rEmScrAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmScrAdjust::MyDTI rEmScrAdjust::DTI("rEmScrAdjust", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmScrAdjust::MyDTI::newInstance() const {
-    return new (16u) rEmScrAdjust;
+const MtDTI& cEmScrAdjust::getDTI() const {
+    return cEmScrAdjust::DTI;
 }
 
 template cEmScrAdjust* rTbl2<cEmScrAdjust>::getData(unsigned int);

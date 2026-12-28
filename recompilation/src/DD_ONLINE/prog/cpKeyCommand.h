@@ -260,6 +260,25 @@ inline void cpKeyCommand::clearAttackLockOnTarget() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../generated/shared/nDDOMath.h"
+
+#include <math.h>
+inline void cpKeyCommand::checkLimitAngle(MtVector3& targetDir, const MtVector3& curDir, f32 limitAngle) {
+    if (limitAngle < 0.0f) {
+        return;
+    }
+    f32 diff = nDDOMath::calcAngleSign(curDir, targetDir, MtVector3::AxisY);
+    limitAngle *= 0.0174532942f;
+    if (fabsf(diff) < limitAngle) {
+        return;
+    }
+    if (!(diff > 0.0f)) {
+        limitAngle = -limitAngle;
+    }
+    MtMatrix mat;
+    mat.setRotateY(limitAngle);
+    targetDir = curDir.transformNormal(mat);
+}
 
 inline const cGeneralPointPtr& cpKeyCommand::getAttackLockOnTarget() const {
     return mAttackLockOnTarget;

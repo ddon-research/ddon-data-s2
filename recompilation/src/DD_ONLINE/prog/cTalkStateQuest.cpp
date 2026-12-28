@@ -25,8 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateQuest::getDTI() const {
-    return cTalkStateQuest::DTI;
+inline cTalkStateQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateQuest::MyDTI cTalkStateQuest::DTI("cTalkStateQuest", &::cTalkState::DTI, 40ul, 0u, 0u);
+
+MtObject* cTalkStateQuest::MyDTI::newInstance() const {
+    return new (16u) cTalkStateQuest;
 }
 
 void* cTalkStateQuest::operator new(size_t sz, u32 align) {
@@ -96,9 +100,41 @@ void cTalkStateQuest::update() {
     }
 }
 
-__attribute__((weak)) void cTalkStateQuest::routineTalkCreate() {
-    DDON_STUB("cTalkStateQuest::routineTalkCreate")
-    /* stub */
+void cTalkStateQuest::routineTalkCreate() {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
+        return;
+    }
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(mScheduleId);
+    if (mHasDeliver && pTask != nullptr) {
+        if (sQuestManagerExt::getInstance()->fulfillDeliver(mScheduleId)) {
+            pTask->notifyFulfillDeliverItem(sTalkManager::getInstance()->getNpcId());
+        }
+    }
+    u32 dispGrpNo = 0;
+    cTalkMsgData* pMsgData = nullptr;
+    if (pTask != nullptr) {
+        nQuest::cTalkData* pTalkData = pTask->getTalkData(pTalkCp->getNpcId());
+        if (pTalkData != nullptr) {
+            dispGrpNo = pTalkData->mGroupSerial;
+        }
+        pMsgData = sQuestManagerExt::getInstance()->getQuestMessageData(pTask->getQuestId());
+    }
+    if (pMsgData == nullptr || dispGrpNo == 0) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 443), 1, nullptr, nullptr, 0, 0, true);
+        talkEnd();
+        return;
+    }
+    pMsgData->setDispGrpSerialNo(dispGrpNo);
+    static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+    if (pMsgData->isDispNpcName()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowInfo(pTalkCp->getName(), sTalkManager::getInstance()->getNpcSex(), 0, false);
+    } else {
+        static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowInfo("", sTalkManager::getInstance()->getNpcSex(), 0, false);
+    }
+    sTalkManager::getInstance()->setNpcWindowText(*pMsgData);
+    setRno0(R0_DISP, 0);
 }
 
 void cTalkStateQuest::routineOrderUI() {
@@ -126,56 +162,72 @@ void cTalkStateQuest::routineOrderUI() {
     }
 }
 
-__attribute__((weak)) void cTalkStateQuest::routineNoOrderTalk() {
-    DDON_STUB("cTalkStateQuest::routineNoOrderTalk")
-    /* stub */
+void cTalkStateQuest::routineNoOrderTalk() {
+    switch (getRno1()) {
+    case R1_NO_ORDER_TALK_CREATE: {
+        cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+        if (pTalkCp == nullptr) {
+            setRno1(R1_NO_ORDER_TALK_END);
+            return;
+        }
+        cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(mScheduleId);
+        if (pTask == nullptr) {
+            talkEnd();
+            return;
+        }
+        u32 dispGrpSerial = 0;
+        nQuest::cTalkData* pTalkData = pTask->getTalkData(pTalkCp->getNpcId());
+        if (pTalkData != nullptr) {
+            dispGrpSerial = pTalkData->mNoOrderGroupSerial;
+        }
+        if (dispGrpSerial == 0) {
+            setRno1(R1_NO_ORDER_TALK_END);
+            return;
+        }
+        cTalkMsgData* pMsgData = sQuestManagerExt::getInstance()->getQuestMessageData(pTask->getQuestId());
+        if (pMsgData != nullptr) {
+            pMsgData->setDispGrpSerialNo(dispGrpSerial);
+            static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+            static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowInfo(pTalkCp->getName(), sTalkManager::getInstance()->getNpcSex(), 0, false);
+            sTalkManager::getInstance()->setNpcWindowText(*pMsgData);
+            setRno1(R1_NO_ORDER_TALK_DISP);
+        } else {
+            setRno1(R1_NO_ORDER_TALK_END);
+        }
+        break;
+    }
+    case R1_NO_ORDER_TALK_DISP:
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+            setRno1(R1_NO_ORDER_TALK_END);
+        }
+        break;
+    case R1_NO_ORDER_TALK_END:
+        setRno0(R0_END, 0);
+        break;
+    }
 }
 
 void cTalkStateQuest::routineEnd() {
-    // Approximate from the ELF
     talkEnd();
     if (mHasDeliver) {
         if (sQuestManagerExt::getInstance()->fulfillDeliver(mScheduleId)) {
             sQuestManagerExt::getInstance()->decideDeliverItem(mScheduleId);
-            cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
-            if (pTalkCp != nullptr) {
-                cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(mScheduleId);
-                if (pTask != nullptr) {
-                    nQuest::cTalkData* pTalkData = pTask->getTalkData(static_cast<u32>(pTalkCp->getNpcId()));
-                    if (pTalkData != nullptr) {
-                        if (pTalkData->mIsOneOnly) {
-                            pTask->removeTalkData(static_cast<u32>(pTalkCp->getNpcId()));
-                        }
-                    }
-                }
-            }
-        } else {
-            cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
-            if (pTalkCp != nullptr) {
-                cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(mScheduleId);
-                if (pTask != nullptr) {
-                    nQuest::cTalkData* pTalkData = pTask->getTalkData(static_cast<u32>(pTalkCp->getNpcId()));
-                    if (pTalkData != nullptr) {
-                        if (pTalkData->mIsOneOnly) {
-                            pTask->removeTalkData(static_cast<u32>(pTalkCp->getNpcId()));
-                        }
-                    }
-                }
-            }
         }
-    } else {
-        cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
-        if (pTalkCp != nullptr) {
-            cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(mScheduleId);
-            if (pTask != nullptr) {
-                nQuest::cTalkData* pTalkData = pTask->getTalkData(static_cast<u32>(pTalkCp->getNpcId()));
-                if (pTalkData != nullptr) {
-                    if (pTalkData->mIsOneOnly) {
-                        pTask->removeTalkData(static_cast<u32>(pTalkCp->getNpcId()));
-                    }
-                }
-            }
-        }
+    }
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        return;
+    }
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(mScheduleId);
+    if (pTask == nullptr) {
+        return;
+    }
+    nQuest::cTalkData* pTalkData = pTask->getTalkData(pTalkCp->getNpcId());
+    if (pTalkData == nullptr) {
+        return;
+    }
+    if (pTalkData->mIsOneOnly) {
+        pTask->removeTalkData(pTalkCp->getNpcId());
     }
 }
 
@@ -189,11 +241,7 @@ cTalkStateQuest::~cTalkStateQuest() {
 void cTalkStateQuest::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateQuest::MyDTI cTalkStateQuest::DTI("cTalkStateQuest", &::cTalkState::DTI, 40ul, 0u, 0u);
-
-MtObject* cTalkStateQuest::MyDTI::newInstance() const {
-    return new (16u) cTalkStateQuest;
+const MtDTI& cTalkStateQuest::getDTI() const {
+    return cTalkStateQuest::DTI;
 }
 

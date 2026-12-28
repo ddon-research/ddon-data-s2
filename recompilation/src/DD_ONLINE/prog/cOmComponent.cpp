@@ -98,115 +98,101 @@ cOmComponent::~cOmComponent() {
     }
 }
 
-__attribute__((weak)) void cOmComponent::setup(uBaseModel* pum) {
-    DDON_STUB("cOmComponent::setup")
-    /* stub */
-}
-
-void cOmComponent::move(uBaseModel* pum) {
-    if (pum == nullptr) {
-        return;
-    }
-    loopSeControl(pum);
-    if (!mbReqKill) {
-        return;
-    }
-    cpTransparencyCtrl* pCtrl = static_cast<cpTransparencyCtrl*>(mpOmModel->mComponentMgr.getRootComponent()->find(cpTransparencyCtrl::DTI, true, true));
-    if (pCtrl != nullptr) {
-        if (!pCtrl->mIsActive) {
-            mpOmModel->kill();
-        }
-    } else {
-        mpOmModel->kill();
-    }
-}
-
-void cOmComponent::kill(uBaseModel* pum) {
-    if (mpOmModel != nullptr) {
-        static_cast<sSoundExt*>(sSound::getInstance())->keyOffSe(
-            mpSoundRequest, 1u, reinterpret_cast<const uintptr>(mpOmModel), sSoundExt::SE_SEARCH_KEY_ALL);
-    }
-    if (mpSoundRequest != nullptr) {
-        mpSoundRequest->release();
-        mpSoundRequest = nullptr;
-    }
-    
-    if (mOmType != 1u) {
-        return;
-    }
-    uOmModel* puom = static_cast<uOmModel*>(pum);
+void cOmComponent::finishFx(s32 index, uOmModel* puom) {
     if (puom == nullptr) {
         return;
     }
-    puom->setMotionList(nullptr, 0u);
-    cpObjCollisionBase* t1 = static_cast<cpObjCollisionBase*>(
-        puom->mComponentMgr.getRootComponent()->find(cpObjCollisionBase::DTI, true, true));
-    if (t1 != nullptr) {
-        t1->setResource(static_cast<rObjCollision*>(nullptr), 0u);
-        t1->killNodeAll();
-    }
-    if (puom->mOmComp.mphEfc[1] != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(puom->mOmComp.mphEfc[1], 1u);
-        puom->mOmComp.mphEfc[1] = nullptr;
-    }
-}
-
-void cOmComponent::reqKill() {
-    mbReqKill = true;
-    if (mpOmModel == nullptr) {
-        return;
-    }
-    cpTransparencyCtrl* pCtrl = static_cast<cpTransparencyCtrl*>(mpOmModel->mComponentMgr.getRootComponent()->find(cpTransparencyCtrl::DTI, true, true));
-    if (pCtrl == nullptr) {
-        return;
-    }
-    pCtrl->startChangeTrp(1.0f, 0.0f, 15.0f);
-}
-
-void cOmComponent::updatePtr() {
-    if (mpuCatchOld != nullptr) {
-        if (!mpuCatchOld->isEnable()) {
-            mpuCatchOld = nullptr;
+    if (index > -1) {
+        if (static_cast<unsigned int>(index) <= 15) {
+            if (puom->mOmComp.mphEfc[index] != nullptr) {
+                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(puom->mOmComp.mphEfc[index], 1u);
+                puom->mOmComp.mphEfc[index] = nullptr;
+            }
         }
     }
-    if (mpOmControl != nullptr) {
-        if (mpOmControl->mRnoState != cOmControl::RNO_STATE_ENABLE) {
-            mpOmControl = nullptr;
+}
+
+void cOmComponent::setEffect(s32 index, uOmModel* puom) {
+    if (puom == nullptr || index < 0 || static_cast<u32>(index) > 15u) {
+        return;
+    }
+    cpEffectProvider* pe = static_cast<cpEffectProvider*>(puom->getRootComponent()->find(cpEffectProvider::DTI, true, true));
+    if (pe == nullptr) {
+        return;
+    }
+    
+    sEffectExt::EfcParam param;
+    param.setParent(puom, -1);
+    rEffectProvider* pr = pe->getResource(cpEffectProvider::EPV_TYPE_COMMON);
+    if (puom->mOmComp.mphEfc[index] != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(puom->mOmComp.mphEfc[index], 1u);
+        puom->mOmComp.mphEfc[index] = nullptr;
+    }
+    puom->mOmComp.mphEfc[index] = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pr, index, 0, param, puom);
+    if (puom->mOmComp.mpOmControl != nullptr && puom->mOmComp.mpOmControl->mpOmParam != nullptr) {
+        const cOmParam* pParam = puom->mOmComp.mpOmControl->mpOmParam;
+        for (u32 fcnt = 0u; fcnt < 4u; ++fcnt) {
+            if (pParam->mFxIndex[fcnt] == index) {
+                s32 seIndex = pParam->mSeIndex[fcnt];
+                if (seIndex >= 0) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(
+                        puom->mOmComp.mpSoundRequest, seIndex, reinterpret_cast<uintptr>(puom), puom->getWorldPos(), 0u, nullptr, nullptr);
+                }
+                break;
+            }
+        }
+    }
+}
+
+void cOmComponent::initEffectProvider(uOmModel* puom, rEffectProvider* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    cpEffectProvider* p_epv = static_cast<cpEffectProvider*>(puom->getRootComponent()->find(cpEffectProvider::DTI, true, true));
+    if (p_epv == nullptr) {
+        return;
+    }
+    p_epv->setResource(pRes, cpEffectProvider::EPV_TYPE_COMMON);
+    if (mpOmControl == nullptr) {
+        return;
+    }
+    if (mpOmControl->mpOmParam == nullptr) {
+        return;
+    }
+    if (mpOmControl->mLot.mbEnableSyncLight) {
+        finishFx(4, puom);
+        setEffect(4, puom);
+    } else {
+        finishFx(1, puom);
+        if (mpOmControl->mLot.mbOffAutoEFF) {
             return;
         }
-        uBaseModel*& t1 = mpOmControl->mpuModel;
-        if (t1 != nullptr) {
-            if (!t1->isEnable()) {
-                t1 = nullptr;
+        if (!mpOmControl->mLot.mbOffOnlyAutoEFF) {
+            u32 gimmick = 0;
+            switch (mpOmControl->getOmID()) {
+                case 510441:
+                case 510442:
+                case 510443:
+                case 510444:
+                case 510445:
+                case 510446:
+                case 510447:
+                case 510448:
+                case 510470:
+                case 510471:
+                    gimmick = mpOmControl->mPacket.getGimmick();
+                    break;
             }
-        }
-        uOmSimple*& t2 = mpOmControl->mpuModel2;
-        if (t2 != nullptr) {
-            if (!t2->isEnable()) {
-                t2 = nullptr;
+            if (gimmick == 0) {
+                setEffect(1, puom);
             }
-        }
-        uSoundGenerator*& t3 = mpOmControl->mpuSndGen;
-        if (t3 != nullptr) {
-            if (!t3->isEnable()) {
-                t3 = nullptr;
-            }
+            return;
         }
     }
-}
-
-__attribute__((weak)) void cOmComponent::createComponent(cpComponent* pRootCP, MtObject* pOwner, u32 questNo) {
-    DDON_STUB("cOmComponent::createComponent")
-    /* stub */
-}
-
-bool cOmComponent::isOnFlag(u32 flag) {
-    if (((flag >> 8) & 4u) != 0) {
-        if ((mpOmControl != nullptr) && (mpOmControl->mOmID == 522157)) {
-            return true;
-        }
+    if (mpOmControl->mpOmParam->isReqSeFlag(1)) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(puom->mOmComp.mpSoundRequest, 1, reinterpret_cast<uintptr>(puom), puom->getPos(), 0, nullptr, nullptr);
+        mIsCallSe = true;
     }
-    return (flag & mUseComponent) != 0;
 }
 
 void cOmComponent::initObjCollision(uOmModel* puom, rObjCollision* pRes) {
@@ -376,6 +362,15 @@ void cOmComponent::eraseObjCollision(uOmModel* puom) {
     static_cast<cpObjCollisionBase*>(t0)->killNodeAll();
 }
 
+bool cOmComponent::isOnFlag(u32 flag) {
+    if (((flag >> 8) & 4u) != 0) {
+        if ((mpOmControl != nullptr) && (mpOmControl->mOmID == 522157)) {
+            return true;
+        }
+    }
+    return (flag & mUseComponent) != 0;
+}
+
 void cOmComponent::killNodeAll(uOmModel* puom) {
     if (puom == nullptr) {
         return;
@@ -385,13 +380,6 @@ void cOmComponent::killNodeAll(uOmModel* puom) {
         return;
     }
     p_comp->killNodeAll();
-}
-
-void cOmComponent::keyOffSe() {
-    if (mpOmModel == nullptr) {
-        return;
-    }
-    static_cast<sSoundExt*>(sSound::getInstance())->keyOffSe(mpSoundRequest, 1u, reinterpret_cast<const uintptr>(mpOmModel), sSoundExt::SE_SEARCH_KEY_ALL);
 }
 
 void cOmComponent::initMotionSe(uOmModel* puom, const cOmParam* pParam) {
@@ -418,6 +406,24 @@ void cOmComponent::initMotionSe(uOmModel* puom, const cOmParam* pParam) {
             t2->release();
         }
     }
+}
+
+void cOmComponent::updateEfcHandle() {
+    for (u32 fcnt = 0; fcnt != 16; fcnt = fcnt + 1u) {
+        if (mphEfc[fcnt] != nullptr) {
+            if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mphEfc[fcnt])) {
+                mphEfc[fcnt]->mpOwner = nullptr;
+                mphEfc[fcnt] = nullptr;
+            }
+        }
+    }
+}
+
+void cOmComponent::keyOffSe() {
+    if (mpOmModel == nullptr) {
+        return;
+    }
+    static_cast<sSoundExt*>(sSound::getInstance())->keyOffSe(mpSoundRequest, 1u, reinterpret_cast<const uintptr>(mpOmModel), sSoundExt::SE_SEARCH_KEY_ALL);
 }
 
 void cOmComponent::loopSeControl(uBaseModel* pum) {
@@ -454,65 +460,105 @@ void cOmComponent::loopSeControl(uBaseModel* pum) {
     }
 }
 
-__attribute__((weak)) void cOmComponent::initEffectProvider(uOmModel* puom, rEffectProvider* pRes) {
-    DDON_STUB("cOmComponent::initEffectProvider")
+__attribute__((weak)) void cOmComponent::setup(uBaseModel* pum) {
+    DDON_STUB("cOmComponent::setup")
     /* stub */
 }
 
-void cOmComponent::updateEfcHandle() {
-    for (u32 fcnt = 0; fcnt != 16; fcnt = fcnt + 1u) {
-        if (mphEfc[fcnt] != nullptr) {
-            if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mphEfc[fcnt])) {
-                mphEfc[fcnt]->mpOwner = nullptr;
-                mphEfc[fcnt] = nullptr;
+void cOmComponent::reqKill() {
+    mbReqKill = true;
+    if (mpOmModel == nullptr) {
+        return;
+    }
+    cpTransparencyCtrl* pCtrl = static_cast<cpTransparencyCtrl*>(mpOmModel->mComponentMgr.getRootComponent()->find(cpTransparencyCtrl::DTI, true, true));
+    if (pCtrl == nullptr) {
+        return;
+    }
+    pCtrl->startChangeTrp(1.0f, 0.0f, 15.0f);
+}
+
+void cOmComponent::updatePtr() {
+    if (mpuCatchOld != nullptr) {
+        if (!mpuCatchOld->isEnable()) {
+            mpuCatchOld = nullptr;
+        }
+    }
+    if (mpOmControl != nullptr) {
+        if (mpOmControl->mRnoState != cOmControl::RNO_STATE_ENABLE) {
+            mpOmControl = nullptr;
+            return;
+        }
+        uBaseModel*& t1 = mpOmControl->mpuModel;
+        if (t1 != nullptr) {
+            if (!t1->isEnable()) {
+                t1 = nullptr;
+            }
+        }
+        uOmSimple*& t2 = mpOmControl->mpuModel2;
+        if (t2 != nullptr) {
+            if (!t2->isEnable()) {
+                t2 = nullptr;
+            }
+        }
+        uSoundGenerator*& t3 = mpOmControl->mpuSndGen;
+        if (t3 != nullptr) {
+            if (!t3->isEnable()) {
+                t3 = nullptr;
             }
         }
     }
 }
 
-void cOmComponent::setEffect(s32 index, uOmModel* puom) {
-    if (puom == nullptr || index < 0 || static_cast<u32>(index) > 15u) {
+void cOmComponent::move(uBaseModel* pum) {
+    if (pum == nullptr) {
         return;
     }
-    cpEffectProvider* pe = static_cast<cpEffectProvider*>(puom->getRootComponent()->find(cpEffectProvider::DTI, true, true));
-    if (pe == nullptr) {
+    loopSeControl(pum);
+    if (!mbReqKill) {
         return;
+    }
+    cpTransparencyCtrl* pCtrl = static_cast<cpTransparencyCtrl*>(mpOmModel->mComponentMgr.getRootComponent()->find(cpTransparencyCtrl::DTI, true, true));
+    if (pCtrl != nullptr) {
+        if (!pCtrl->mIsActive) {
+            mpOmModel->kill();
+        }
+    } else {
+        mpOmModel->kill();
+    }
+}
+
+void cOmComponent::kill(uBaseModel* pum) {
+    if (mpOmModel != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->keyOffSe(
+            mpSoundRequest, 1u, reinterpret_cast<const uintptr>(mpOmModel), sSoundExt::SE_SEARCH_KEY_ALL);
+    }
+    if (mpSoundRequest != nullptr) {
+        mpSoundRequest->release();
+        mpSoundRequest = nullptr;
     }
     
-    sEffectExt::EfcParam param;
-    param.setParent(puom, -1);
-    rEffectProvider* pr = pe->getResource(cpEffectProvider::EPV_TYPE_COMMON);
-    if (puom->mOmComp.mphEfc[index] != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(puom->mOmComp.mphEfc[index], 1u);
-        puom->mOmComp.mphEfc[index] = nullptr;
+    if (mOmType != 1u) {
+        return;
     }
-    puom->mOmComp.mphEfc[index] = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pr, index, 0, param, puom);
-    if (puom->mOmComp.mpOmControl != nullptr && puom->mOmComp.mpOmControl->mpOmParam != nullptr) {
-        const cOmParam* pParam = puom->mOmComp.mpOmControl->mpOmParam;
-        for (u32 fcnt = 0u; fcnt < 4u; ++fcnt) {
-            if (pParam->mFxIndex[fcnt] == index) {
-                s32 seIndex = pParam->mSeIndex[fcnt];
-                if (seIndex >= 0) {
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(
-                        puom->mOmComp.mpSoundRequest, seIndex, reinterpret_cast<uintptr>(puom), puom->getWorldPos(), 0u, nullptr, nullptr);
-                }
-                break;
-            }
-        }
-    }
-}
-
-void cOmComponent::finishFx(s32 index, uOmModel* puom) {
+    uOmModel* puom = static_cast<uOmModel*>(pum);
     if (puom == nullptr) {
         return;
     }
-    if (index > -1) {
-        if (static_cast<unsigned int>(index) <= 15) {
-            if (puom->mOmComp.mphEfc[index] != nullptr) {
-                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(puom->mOmComp.mphEfc[index], 1u);
-                puom->mOmComp.mphEfc[index] = nullptr;
-            }
-        }
+    puom->setMotionList(nullptr, 0u);
+    cpObjCollisionBase* t1 = static_cast<cpObjCollisionBase*>(
+        puom->mComponentMgr.getRootComponent()->find(cpObjCollisionBase::DTI, true, true));
+    if (t1 != nullptr) {
+        t1->setResource(static_cast<rObjCollision*>(nullptr), 0u);
+        t1->killNodeAll();
     }
+    if (puom->mOmComp.mphEfc[1] != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(puom->mOmComp.mphEfc[1], 1u);
+        puom->mOmComp.mphEfc[1] = nullptr;
+    }
+}
+
+__attribute__((weak)) void cOmComponent::createComponent(cpComponent* pRootCP, MtObject* pOwner, u32 questNo) {
+    DDON_STUB("cOmComponent::createComponent")
+    /* stub */
 }
 

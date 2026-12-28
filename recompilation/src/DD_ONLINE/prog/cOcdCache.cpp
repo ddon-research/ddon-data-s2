@@ -9,8 +9,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdCache::getDTI() const {
-    return cOcdCache::DTI;
+inline cOcdCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOcdCache::MyDTI cOcdCache::DTI("cOcdCache", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cOcdCache::MyDTI::newInstance() const {
+    return new (16u) cOcdCache;
 }
 
 cOcdCache::cOcdCache() {
@@ -19,16 +23,19 @@ cOcdCache::cOcdCache() {
     mTimer = 0.0f;
 }
 
-cOcdCache::~cOcdCache() {
-}
-
-void cOcdCache::createProperty(MtPropertyList& s) {
-}
-
 void cOcdCache::clear() {
     mIsActive = false;
     mReason = nObjCondition::OCD_REASON_NONE;
     mTimer = 0.0f;
+}
+
+cOcdCache::~cOcdCache() {
+}
+
+void cOcdCache::copy(const cOcdCache& src) {
+    mIsActive = src.mIsActive;
+    mReason = src.mReason;
+    mTimer = src.mTimer;
 }
 
 void cOcdCache::update(f32 deltaTime) {
@@ -40,17 +47,10 @@ void cOcdCache::update(f32 deltaTime) {
     }
 }
 
-void cOcdCache::copy(const cOcdCache& src) {
-    mIsActive = src.mIsActive;
-    mReason = src.mReason;
-    mTimer = src.mTimer;
+void cOcdCache::createProperty(MtPropertyList& s) {
 }
 
-inline cOcdCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOcdCache::MyDTI cOcdCache::DTI("cOcdCache", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cOcdCache::MyDTI::newInstance() const {
-    return new (16u) cOcdCache;
+const MtDTI& cOcdCache::getDTI() const {
+    return cOcdCache::DTI;
 }
 

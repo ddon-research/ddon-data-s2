@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <float.h>
 #include "MtCollision.h"
 #include "MtCollisionDefine.h"
 #include "MtMath.h"
@@ -45,6 +46,26 @@ bool MtCollision::closestXZ(const MtSphere& s0, const MtSphere& s1, MtContact* p
         pSphere1Contact->initialize(contact10.pos - normalDN * normalDLen, -normalDN, -normalDLen, 0.0f, true);
     }
     return true;
+}
+
+MtVector3 MtCollision::closestXZCapsule_CreateRepairNormalXZ(const MtLineSegment& capsuleAxis, const MtVector3& capsuleAxisVec, const MtVector3& BasePos) {
+    const f32 LsRatio = getLineRatio(capsuleAxis, BasePos);
+    const MtVector3 nposLS = capsuleAxisVec * LsRatio + capsuleAxis.p0;
+    const MtVector3 dir = nposLS - BasePos;
+    MtVector3 normalXZ;
+    if (dir.lengthSq() < FLT_EPSILON) {
+        const f32 dot = capsuleAxisVec.innerProduct(MtVector3::AxisX);
+        const f32 dotA = fabsf(dot);
+        const MtVector3& UseBaseVector = dotA > 0.999f ? MtVector3::AxisY : MtVector3::AxisX;
+        const MtVector3 crossAxis_Base = capsuleAxisVec.outerProduct(UseBaseVector);
+        const MtVector3 normalNew = crossAxis_Base.outerProduct(capsuleAxisVec);
+        normalXZ = MtVector3(normalNew.x, 0.0f, normalNew.z);
+    } else {
+        const MtVector3 normalNew = capsuleAxisVec.outerProduct(dir);
+        normalXZ = MtVector3(normalNew.x, 0.0f, normalNew.z);
+    }
+    normalXZ = normalXZ.normalize();
+    return normalXZ;
 }
 
 bool MtCollision::closestXZ(const MtCapsule& capsule, const MtSphere& sphere, MtContact* pCapsuleContact, MtContact* pSphereContact) {
@@ -239,11 +260,6 @@ bool MtCollision::closestXZ(const MtCapsule& capsule, const MtOBB& obb, MtContac
     return true;
 }
 
-__attribute__((weak)) MtVector3 MtCollision::closestXZCapsule_CreateRepairNormalXZ(const MtLineSegment& capsuleAxis, const MtVector3& capsuleAxisVec, const MtVector3& BasePos) {
-    DDON_STUB("MtCollision::closestXZCapsule_CreateRepairNormalXZ")
-    __builtin_unreachable();
-}
-
 bool MtCollision::closestXZ(const MtAABB& aabb, const MtVector3& pos, MtContact* pAABBContact) {
     if (!closestCommon(aabb, pos, pAABBContact)) {
         return false;
@@ -265,9 +281,44 @@ bool MtCollision::closestXZ(const MtAABB& aabb, const MtVector3& pos, MtContact*
     return true;
 }
 
-__attribute__((weak)) bool MtCollision::closestXZ(const MtAABB& aabb, const MtSphere& sphere, MtContact* pAABBContact, MtContact* pSphereContact) {
-    DDON_STUB("MtCollision::closestXZ")
-    return {};
+bool MtCollision::closestXZ(const MtAABB& aabb, const MtSphere& sphere, MtContact* pAABBContact, MtContact* pSphereContact) {
+    const MtVector3& spos = sphere.getPosFast();
+    const f32 r = sphere.r;
+    MtContact contact;
+    if (!intersect(aabb, sphere)) {
+        return closest(sphere, aabb, pSphereContact, pAABBContact);
+    }
+    const MtAABB aabbR(aabb.minpos - r, aabb.maxpos + r);
+    closestXZ(aabbR, spos, &contact);
+    const MtVector3 NearPosS = spos - contact.normal * r;
+    const MtVector3 PushDirection = MtVector3(contact.normal.x, 0.0f, contact.normal.z);
+    const MtVector3 PushVector = PushDirection * ((r + aabb.getExtent().length()) * 2.0f);
+    MtVector3 PushVectorM = PushVector * -2.0f;
+    const MtSphere PushedSphere(spos + PushVector, r);
+    f32 t;
+    find(PushedSphere, aabb, PushVectorM, &t, nullptr, nullptr);
+    const MtVector3 PushVectorT = PushVectorM.normalize() * t;
+    const MtVector3 normal = PushedSphere.getPosFast() + PushVectorT - spos;
+    const f32 normalLen = normal.length();
+    const MtVector3 normalN = normal.normalize();
+    if (!intersect(spos, aabb)) {
+        MtVector3 npos;
+        sqrDistance(aabb, spos, npos);
+        if (pAABBContact != nullptr) {
+            pAABBContact->initialize(npos, normalN, -normalLen, 0.0f, true);
+        }
+        if (pSphereContact != nullptr) {
+            pSphereContact->initialize(npos - normal, -normalN, -normalLen, 0.0f, true);
+        }
+    } else {
+        if (pAABBContact != nullptr) {
+            pAABBContact->initialize(NearPosS + normal, normalN, -normalLen, 0.0f, true);
+        }
+        if (pSphereContact != nullptr) {
+            pSphereContact->initialize(NearPosS, -normalN, -normalLen, 0.0f, true);
+        }
+    }
+    return true;
 }
 
 bool MtCollision::closestXZ(const MtOBB& obb, const MtSphere& sphere, MtContact* pOBBContact, MtContact* pSphereContact) {
@@ -330,5 +381,17 @@ inline bool MtCollision::closest(const MtPlaneXZ& planeXZ, const MtVector3& pos,
         }
     }
     return hit;
+}
+
+inline f32 MtCollision::sqrDistance(const MtLineSegment& ls, const MtVector3& pos, f32& LS_t) {
+    // unproven
+    const MtVector3 t1 = ls.p1 - ls.p0;
+    const MtVector3 t2 = pos - ls.p0;
+    const MtVector3 t3 = t1.normalizeFast();
+    const f32 t4 = t1.innerProduct(t3);
+    const f32 t5 = t2.innerProduct(t3);
+    LS_t = t4 < t5 ? t4 : t5;
+    LS_t = LS_t > 0.0f ? LS_t : 0.0f;
+    return (t2 - t3 * LS_t).lengthSq();
 }
 

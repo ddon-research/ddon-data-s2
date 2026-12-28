@@ -40,8 +40,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFSMEvent::getDTI() const {
-    return cFSMEvent::DTI;
+inline cFSMEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMEvent::MyDTI cFSMEvent::DTI("cFSMEvent", &::cFSMOrder::DTI, 296ul, 0u, 0u);
+
+MtObject* cFSMEvent::MyDTI::newInstance() const {
+    return new (16u) cFSMEvent;
 }
 
 void* cFSMEvent::operator new(size_t sz, u32 align) {
@@ -119,9 +123,68 @@ u32 cFSMEvent::stateUpdateFinishFsmEv(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMEvent::stateUpdateSetDispUnit(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMEvent::stateUpdateSetDispUnit")
-    return {};
+u32 cFSMEvent::stateUpdateSetDispUnit(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamSetDispUnit* pParamSetDispUnit = static_cast<cFSMOrderParamSetDispUnit*>(pParam->cast(cFSMOrderParamSetDispUnit::DTI));
+    if (pParamSetDispUnit == nullptr) {
+        return 0;
+    }
+    uDDOModel* pModel = nullptr;
+    uHuman* pHuman = nullptr;
+    u32 uniqueId = 0;
+    switch (pParamSetDispUnit->mTarget) {
+    case cFSMOrderParamSetDispUnit::TARGET_NPC:
+        uniqueId = nLayout::createUniqueID(nLayout::U_NPC, pParamSetDispUnit->mGroupNo, pParamSetDispUnit->mSetId, sGame::getInstance()->getStageNo());
+        pHuman = static_cast<uHuman*>(sNpcManager::getInstance()->getLayoutUnit(uniqueId));
+        break;
+    case cFSMOrderParamSetDispUnit::TARGET_EM:
+        uniqueId = nLayout::createUniqueID(nLayout::U_ENEMY, pParamSetDispUnit->mGroupNo, pParamSetDispUnit->mSetId, 31, sGame::getInstance()->getStageNo());
+        break;
+    case cFSMOrderParamSetDispUnit::TARGET_OM:
+        uniqueId = nLayout::createUniqueID(nLayout::U_OM, pParamSetDispUnit->mGroupNo, pParamSetDispUnit->mSetId, sGame::getInstance()->getStageNo());
+        pModel = static_cast<uDDOModel*>(sOmManager::getInstance()->getLayoutUnit(uniqueId));
+        break;
+    case cFSMOrderParamSetDispUnit::TARGET_QST:
+        uniqueId = nLayout::createUniqueIDQuestSet(pParamSetDispUnit->mQstId, sGame::getInstance()->getStageNo(), pParamSetDispUnit->mGroupNo, pParamSetDispUnit->mSetId);
+        pModel = static_cast<uDDOModel*>(sOmManager::getInstance()->getLayoutUnit(uniqueId));
+        break;
+    }
+    uControl* pCtrl = sControlManager::getInstance()->getUnitFromUniqueId(uniqueId);
+    if (pCtrl != nullptr) {
+        const bool isShow = pParamSetDispUnit->mAct == cFSMOrderParamSetDispUnit::ACT_SHOW;
+        if (isShow) {
+            pCtrl->setUnitMove(true);
+            pCtrl->mUnitDraw = true;
+        } else {
+            pCtrl->setUnitMove(!pParamSetDispUnit->mIsStopMove);
+            pCtrl->setUnitDraw(false);
+        }
+    }
+    if (pModel != nullptr) {
+        if (pParamSetDispUnit->mAct == cFSMOrderParamSetDispUnit::ACT_SHOW) {
+            pModel->onDDOModelFlag(1);
+        } else {
+            pModel->offDDOModelFlag(1);
+        }
+    } else if (pParamSetDispUnit->mTarget == cFSMOrderParamSetDispUnit::TARGET_OM || pParamSetDispUnit->mTarget == cFSMOrderParamSetDispUnit::TARGET_QST) {
+        cFSMOrderParamSetDispUnit* pOrderParam = new (16u) cFSMOrderParamSetDispUnit;
+        if (pOrderParam != nullptr) {
+            pOrderParam->mAct = pParamSetDispUnit->mAct;
+            pOrderParam->mTarget = pParamSetDispUnit->mTarget;
+            pOrderParam->mGroupNo = pParamSetDispUnit->mGroupNo;
+            pOrderParam->mSetId = pParamSetDispUnit->mSetId;
+            pOrderParam->mQstId = pParamSetDispUnit->mQstId;
+            pOrderParam->mIsStopMove = pParamSetDispUnit->mIsStopMove;
+            mSetDispUnitOM.add(pOrderParam);
+        }
+    }
+    if (pHuman != nullptr) {
+        if (pParamSetDispUnit->mAct == cFSMOrderParamSetDispUnit::ACT_SHOW) {
+            pHuman->setDrawMode(pHuman->getDrawMode() | 1);
+        } else {
+            pHuman->setDrawMode(pHuman->getDrawMode() & ~1);
+        }
+    }
+    return 0;
 }
 
 u32 cFSMEvent::stateUpdateSetCallSe(MtObject* pParam, MtObject* pCaller) {
@@ -148,9 +211,38 @@ u32 cFSMEvent::stateUpdateSetCallSe(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMEvent::stateSetCallSe(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMEvent::stateSetCallSe")
-    return {};
+u32 cFSMEvent::stateSetCallSe(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamSetCallSe* pParamSetCallSe = static_cast<cFSMOrderParamSetCallSe*>(pParam->cast(cFSMOrderParamSetCallSe::DTI));
+    if (pParamSetCallSe == nullptr) {
+        return 0;
+    }
+    if (mRnoSE == 0) {
+        u32 diffFrame = sMain::getInstance()->getFrameTimer() - mStartFrame;
+        if (diffFrame >= pParamSetCallSe->mDelayFrame) {
+            MtVector3 pos = sWorldOffset::getInstance()->getOffsetPos(pParamSetCallSe->mPos);
+            if (pParamSetCallSe->mTarget == cFSMOrderParamSetCallSe::TARGET_POS) {
+                sEventManager::getInstance()->callEventSe(pParamSetCallSe->mSeId, pos);
+            } else {
+                uDDOModel* pModel = nullptr;
+                switch (pParamSetCallSe->mTarget) {
+                case cFSMOrderParamSetCallSe::TARGET_NPC:
+                    pModel = sControlManager::getInstance()->getUnitFSMDemo(1, pParamSetCallSe->mGroup, pParamSetCallSe->mId);
+                    break;
+                case cFSMOrderParamSetCallSe::TARGET_EM:
+                    pModel = sControlManager::getInstance()->getUnitFSMDemo(2, pParamSetCallSe->mGroup, pParamSetCallSe->mId);
+                    break;
+                case cFSMOrderParamSetCallSe::TARGET_OM:
+                    pModel = sControlManager::getInstance()->getUnitFSMDemo(3, pParamSetCallSe->mGroup, pParamSetCallSe->mId);
+                    break;
+                }
+                if (pModel != nullptr) {
+                    sEventManager::getInstance()->callEventSe(pParamSetCallSe->mSeId, pModel, pParamSetCallSe->mJointNo);
+                }
+            }
+            mRnoSE++;
+        }
+    }
+    return 0;
 }
 
 u32 cFSMEvent::stateUpdateSetCallStreamSe(MtObject* pParam, MtObject* pCaller) {
@@ -177,9 +269,38 @@ u32 cFSMEvent::stateUpdateSetCallStreamSe(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMEvent::stateSetCallStreamSe(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMEvent::stateSetCallStreamSe")
-    return {};
+u32 cFSMEvent::stateSetCallStreamSe(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamSetCallSe* pParamSetCallSe = static_cast<cFSMOrderParamSetCallSe*>(pParam->cast(cFSMOrderParamSetCallSe::DTI));
+    if (pParamSetCallSe == nullptr) {
+        return 0;
+    }
+    if (mRnoStreamSE == 0) {
+        u32 diffFrame = sMain::getInstance()->getFrameTimer() - mStartFrameStreamSE;
+        if (diffFrame >= pParamSetCallSe->mDelayFrame) {
+            MtVector3 pos = sWorldOffset::getInstance()->getOffsetPos(pParamSetCallSe->mPos);
+            if (pParamSetCallSe->mTarget == cFSMOrderParamSetCallSe::TARGET_POS) {
+                static_cast<sSoundExt*>(sSound::getInstance())->requestStream(static_cast<aStage*>(sArea::getInstance()->getArea(2))->getFSMEventStreamSeData(), pParamSetCallSe->mSeId, 0, nullptr, nullptr);
+            } else {
+                uDDOModel* pModel = nullptr;
+                switch (pParamSetCallSe->mTarget) {
+                case cFSMOrderParamSetCallSe::TARGET_NPC:
+                    pModel = sControlManager::getInstance()->getUnitFSMDemo(1, pParamSetCallSe->mGroup, pParamSetCallSe->mId);
+                    break;
+                case cFSMOrderParamSetCallSe::TARGET_EM:
+                    pModel = sControlManager::getInstance()->getUnitFSMDemo(2, pParamSetCallSe->mGroup, pParamSetCallSe->mId);
+                    break;
+                case cFSMOrderParamSetCallSe::TARGET_OM:
+                    pModel = sControlManager::getInstance()->getUnitFSMDemo(3, pParamSetCallSe->mGroup, pParamSetCallSe->mId);
+                    break;
+                }
+                if (pModel != nullptr) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestStream(static_cast<aStage*>(sArea::getInstance()->getArea(2))->getFSMEventStreamSeData(), pParamSetCallSe->mSeId, reinterpret_cast<uintptr>(pModel), nullptr, nullptr);
+                }
+            }
+            mRnoStreamSE++;
+        }
+    }
+    return 0;
 }
 
 u32 cFSMEvent::stateUpdateSetVib(MtObject* pParam, MtObject* pCaller) {
@@ -278,6 +399,37 @@ void cFSMEvent::move() {
     checkDispUnitOM();
 }
 
+void cFSMEvent::checkDispUnitOM() {
+    for (u32 i = 0; i < mSetDispUnitOM.length(); i++) {
+        cFSMOrderParamSetDispUnit* pParam = mSetDispUnitOM.at(i);
+        if (pParam == nullptr) {
+            continue;
+        }
+        uDDOModel* pModel = nullptr;
+        u32 uniqueId = 0;
+        switch (pParam->mTarget) {
+        case cFSMOrderParamSetDispUnit::TARGET_OM:
+            uniqueId = nLayout::createUniqueID(nLayout::U_OM, pParam->mGroupNo, pParam->mSetId, sGame::getInstance()->getStageNo());
+            pModel = static_cast<uDDOModel*>(sOmManager::getInstance()->getLayoutUnit(uniqueId));
+            break;
+        case cFSMOrderParamSetDispUnit::TARGET_QST:
+            uniqueId = nLayout::createUniqueIDQuestSet(pParam->mQstId, sGame::getInstance()->getStageNo(), pParam->mGroupNo, pParam->mSetId);
+            pModel = static_cast<uDDOModel*>(sOmManager::getInstance()->getLayoutUnit(uniqueId));
+            break;
+        default:
+            continue;
+        }
+        if (pModel != nullptr) {
+            if (pParam->mAct == cFSMOrderParamSetDispUnit::ACT_SHOW) {
+                pModel->onDDOModelFlag(1);
+            } else {
+                pModel->offDDOModelFlag(1);
+            }
+            mSetDispUnitOM.erase(pParam);
+        }
+    }
+}
+
 bool cFSMEvent::isEventStarted() const {
     if (sArea::getInstance()->mpArea[2] != nullptr) {
         if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isEventBusy()) {
@@ -290,8 +442,6 @@ bool cFSMEvent::isEventStarted() const {
 bool cFSMEvent::isCancelFsmEvent() const {
     return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isFsmCancel();
 }
-
-static auto ddon_emit_0x019889a0 __attribute__((used)) = &cFSMEvent::isEndVib;
 
 cFSMEvent::cFSMEvent() : mIsEndVib(false), mWaitTimer(0.0f), mCounter(0u), mStartFrame(0u), mRnoSE(0u), mStartFrameStreamSE(0u), mRnoStreamSE(0u) {
     addFSMAction("StartEvt", &cFSMEvent::DTI, &cAICopiableParameter::DTI, static_cast<cFSMCore::PROCESS_FUNC>(&::cFSMEvent::stateUpdateStartFsmEv), static_cast<cFSMCore::PROCESS_FUNC>(&::cFSMEvent::stateStartFsmEv));
@@ -315,17 +465,10 @@ void cFSMEvent::createPropertyFSM(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "IsEndVib", reinterpret_cast<MT_MFUNC>(&::cFSMEvent::isEndVib), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) void cFSMEvent::checkDispUnitOM() {
-    DDON_STUB("cFSMEvent::checkDispUnitOM")
-    /* stub */
-}
+static auto ddon_emit_0x019889a0 __attribute__((used)) = &cFSMEvent::isEndVib;
 
-inline cFSMEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFSMEvent::MyDTI cFSMEvent::DTI("cFSMEvent", &::cFSMOrder::DTI, 296ul, 0u, 0u);
-
-MtObject* cFSMEvent::MyDTI::newInstance() const {
-    return new (16u) cFSMEvent;
+const MtDTI& cFSMEvent::getDTI() const {
+    return cFSMEvent::DTI;
 }
 
 template MtTypedArray<cFSMOrderParamSetDispUnit>::~MtTypedArray();

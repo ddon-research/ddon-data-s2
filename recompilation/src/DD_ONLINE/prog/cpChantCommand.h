@@ -207,6 +207,7 @@ inline s32 cpChantCommand::getNowWordNo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rMagicCommandWord.h"
 
 inline u32 cpChantCommand::getNowDifficult() {
     const short leng = static_cast<short>(mMagicWordsNum * mWordsLoopNum + mNowWord);
@@ -237,12 +238,20 @@ inline u32 cpChantCommand::getOldChantSuccessCnt() const {
     return mOldChantSuccessCnt_Gi;
 }
 
+inline cMagicCommandWord* cpChantCommand::getWords(u32 No) {
+    return mprMagicWords->getData(No);
+}
+
 inline bool cpChantCommand::isChantMode() {
     return mIsChantMode;
 }
 
 inline void cpChantCommand::setChantSuccessCnt(u32 NewValue) {
     mChantSuccessCnt_Gi = NewValue;
+}
+
+inline void cpChantCommand::setCommandPose(bool flg) {
+    mReqCommandPoseFlg = flg;
 }
 
 inline void cpChantCommand::setIsBeginCommand(bool flg) {

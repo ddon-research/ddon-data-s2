@@ -18,8 +18,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rStageAdjoinList::getDTI() const {
-    return rStageAdjoinList::DTI;
+inline rStageAdjoinList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageAdjoinList::MyDTI rStageAdjoinList::DTI("rStageAdjoinList", &::cResource::DTI, 184ul, 0u, 0u);
+
+inline rStageAdjoinList::cAdjoinInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageAdjoinList::cAdjoinInfo::MyDTI rStageAdjoinList::cAdjoinInfo::DTI("rStageAdjoinList::cAdjoinInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI rStageAdjoinList::cAdjoinInfo::cIndex::DTI("rStageAdjoinList::cAdjoinInfo::cIndex", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rStageAdjoinList::cJumpPosition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStageAdjoinList::cJumpPosition::MyDTI rStageAdjoinList::cJumpPosition::DTI("rStageAdjoinList::cJumpPosition", &::MtObject::DTI, 48ul, 0u, 0u);
+
+MtObject* rStageAdjoinList::MyDTI::newInstance() const {
+    return new (16u) rStageAdjoinList;
 }
 
 rStageAdjoinList::cAdjoinInfo* rStageAdjoinList::getNextStageAdjoinInfo(s32 destinationStageNo) const {
@@ -43,10 +59,6 @@ rStageAdjoinList::cJumpPosition* rStageAdjoinList::getJumpPosition(u32 index) co
     } else {
         return nullptr;
     }
-}
-
-MT_CTSTR rStageAdjoinList::getExt() const {
-    return "sal";
 }
 
 rStageAdjoinList::~rStageAdjoinList() {
@@ -141,16 +153,16 @@ bool rStageAdjoinList::save(MtStream& out) {
     return true;
 }
 
-inline rStageAdjoinList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageAdjoinList::MyDTI rStageAdjoinList::DTI("rStageAdjoinList", &::cResource::DTI, 184ul, 0u, 0u);
-
-MtObject* rStageAdjoinList::MyDTI::newInstance() const {
-    return new (16u) rStageAdjoinList;
+MtObject* rStageAdjoinList::cAdjoinInfo::MyDTI::newInstance() const {
+    return new (16u) rStageAdjoinList::cAdjoinInfo;
 }
 
-const MtDTI& rStageAdjoinList::cAdjoinInfo::getDTI() const {
-    return rStageAdjoinList::cAdjoinInfo::DTI;
+MtObject* rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI::newInstance() const {
+    return new (16u) rStageAdjoinList::cAdjoinInfo::cIndex;
+}
+
+void rStageAdjoinList::cAdjoinInfo::cIndex::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 0u, 0u);
 }
 
 rStageAdjoinList::cAdjoinInfo::~cAdjoinInfo() {
@@ -188,32 +200,8 @@ void rStageAdjoinList::cAdjoinInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPriority", &mPriority, 0u, 0u);
 }
 
-inline rStageAdjoinList::cAdjoinInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageAdjoinList::cAdjoinInfo::MyDTI rStageAdjoinList::cAdjoinInfo::DTI("rStageAdjoinList::cAdjoinInfo", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* rStageAdjoinList::cAdjoinInfo::MyDTI::newInstance() const {
-    return new (16u) rStageAdjoinList::cAdjoinInfo;
-}
-
-const MtDTI& rStageAdjoinList::cAdjoinInfo::cIndex::getDTI() const {
-    return rStageAdjoinList::cAdjoinInfo::cIndex::DTI;
-}
-
-void rStageAdjoinList::cAdjoinInfo::cIndex::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 0u, 0u);
-}
-
-inline rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI rStageAdjoinList::cAdjoinInfo::cIndex::DTI("rStageAdjoinList::cAdjoinInfo::cIndex", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI::newInstance() const {
-    return new (16u) rStageAdjoinList::cAdjoinInfo::cIndex;
-}
-
-const MtDTI& rStageAdjoinList::cJumpPosition::getDTI() const {
-    return rStageAdjoinList::cJumpPosition::DTI;
+MtObject* rStageAdjoinList::cJumpPosition::MyDTI::newInstance() const {
+    return new (16u) rStageAdjoinList::cJumpPosition;
 }
 
 rStageAdjoinList::cJumpPosition::~cJumpPosition() {
@@ -225,19 +213,31 @@ void rStageAdjoinList::cJumpPosition::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFlagId", &mFlagId, 0u, 0u);
 }
 
-inline rStageAdjoinList::cJumpPosition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStageAdjoinList::cJumpPosition::MyDTI rStageAdjoinList::cJumpPosition::DTI("rStageAdjoinList::cJumpPosition", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* rStageAdjoinList::cJumpPosition::MyDTI::newInstance() const {
-    return new (16u) rStageAdjoinList::cJumpPosition;
+const MtDTI& rStageAdjoinList::getDTI() const {
+    return rStageAdjoinList::DTI;
 }
 
-template MtTypedArray<rStageAdjoinList::cAdjoinInfo::cIndex>::~MtTypedArray();
+MT_CTSTR rStageAdjoinList::getExt() const {
+    return "sal";
+}
+
+const MtDTI& rStageAdjoinList::cAdjoinInfo::cIndex::getDTI() const {
+    return rStageAdjoinList::cAdjoinInfo::cIndex::DTI;
+}
+
+const MtDTI& rStageAdjoinList::cAdjoinInfo::getDTI() const {
+    return rStageAdjoinList::cAdjoinInfo::DTI;
+}
+
+const MtDTI& rStageAdjoinList::cJumpPosition::getDTI() const {
+    return rStageAdjoinList::cJumpPosition::DTI;
+}
+
+template MtTypedArray<rStageAdjoinList::cJumpPosition>::~MtTypedArray();
 
 template MtTypedArray<rStageAdjoinList::cAdjoinInfo>::~MtTypedArray();
 
-template MtTypedArray<rStageAdjoinList::cJumpPosition>::~MtTypedArray();
+template MtTypedArray<rStageAdjoinList::cAdjoinInfo::cIndex>::~MtTypedArray();
 
 template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<rStageAdjoinList::cAdjoinInfo>&);
 

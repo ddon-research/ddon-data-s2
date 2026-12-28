@@ -35,8 +35,10 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShadowPriorityState::getDTI() const {
-    return cShadowPriorityState::DTI;
+sShadow* sShadow::mpInstance;
+
+MtObject* cShadowPriorityState::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cShadowPriorityState::~cShadowPriorityState() {
@@ -67,89 +69,9 @@ __attribute__((weak)) void cShadowPriorityState::updatePriority(const sShadow& s
     /* stub */
 }
 
-void cShadowPriorityState::updateState(const sShadow& system, uShadow* unit) {
-    if (unit != nullptr) {
-        f32 deltaTime = unit->getDeltaTime();
-        f32 deltaCoeff = deltaTime * system.getAttenuationDelta();
-        switch (mState) {
-        case STATE_NO_ALLOC:
-            if (mNotificationAlloc) {
-                if (isVisibleTriggerCurrentFrame(system)) {
-                    mAttenuationFade = 1.0f;
-                    mState = STATE_VISIBLE_ALLOC;
-                } else {
-                    mAttenuationFade += deltaCoeff;
-                    if (mAttenuationFade >= 1.0f) {
-                        mAttenuationFade = 1.0f;
-                        mState = STATE_VISIBLE_ALLOC;
-                    } else {
-                        mState = STATE_FADEIN;
-                    }
-                }
-            }
-            break;
-        case STATE_VISIBLE_ALLOC:
-            if (!isVisibleCurrentFrame() || !isVisibleOcclusion()) {
-                mAttenuationFade = 0.0f;
-                mState = STATE_NO_ALLOC;
-            } else if (mRequestFadeout) {
-                mAttenuationFade -= deltaCoeff;
-                if (mAttenuationFade <= 0.0f) {
-                    mAttenuationFade = 0.0f;
-                    mState = STATE_NO_ALLOC;
-                } else {
-                    mState = STATE_FADEOUT;
-                }
-            }
-            break;
-        case STATE_FADEIN:
-            if (!isVisibleCurrentFrame() || !isVisibleOcclusion()) {
-                mAttenuationFade = 0.0f;
-                mState = STATE_NO_ALLOC;
-            } else if (mRequestFadeout) {
-                mAttenuationFade -= deltaCoeff;
-                if (mAttenuationFade <= 0.0f) {
-                    mAttenuationFade = 0.0f;
-                    mState = STATE_NO_ALLOC;
-                } else {
-                    mState = STATE_FADEOUT;
-                }
-            } else {
-                mAttenuationFade += deltaCoeff;
-                if (mAttenuationFade >= 1.0f) {
-                    mAttenuationFade = 1.0f;
-                    mState = STATE_VISIBLE_ALLOC;
-                }
-            }
-            break;
-        case STATE_FADEOUT:
-            if (!isVisibleCurrentFrame() || !isVisibleOcclusion()) {
-                mAttenuationFade = 0.0f;
-                mState = STATE_NO_ALLOC;
-            } else if (mNotificationAlloc) {
-                mAttenuationFade += deltaCoeff;
-                if (mAttenuationFade >= 1.0f) {
-                    mAttenuationFade = 1.0f;
-                    mState = STATE_VISIBLE_ALLOC;
-                }
-            } else {
-                mAttenuationFade -= deltaCoeff;
-                if (mAttenuationFade <= 0.0f) {
-                    mAttenuationFade = 0.0f;
-                    mState = STATE_NO_ALLOC;
-                }
-            }
-            break;
-        }
-    }
-    mNotificationAlloc = false;
-    mRequestFadeout = false;
-}
+static auto ddon_emit_0x01ba7400 __attribute__((used)) = &sShadow::getFadeDistance;
 
-__attribute__((weak)) void cShadowPriorityState::issueOcclusionQuery(const sShadow& system, cDraw* pdraw, const uShadow* unit) {
-    DDON_STUB("cShadowPriorityState::issueOcclusionQuery")
-    /* stub */
-}
+static auto ddon_emit_0x01ba7410 __attribute__((used)) = &sShadow::getVisibleDistance;
 
 f32 cShadowPriorityState::getPriorityProjectionArea(const sShadow::Context& context, const MtAABB& aabb) const {
     const MtRect& region = context.mRegion;
@@ -253,16 +175,465 @@ f32 cShadowPriorityState::getPriorityProjectionArea(const sShadow::Context& cont
     return a;
 }
 
-MtObject* cShadowPriorityState::MyDTI::newInstance() const {
+void cShadowPriorityState::updateState(const sShadow& system, uShadow* unit) {
+    if (unit != nullptr) {
+        f32 deltaTime = unit->getDeltaTime();
+        f32 deltaCoeff = deltaTime * system.getAttenuationDelta();
+        switch (mState) {
+        case STATE_NO_ALLOC:
+            if (mNotificationAlloc) {
+                if (isVisibleTriggerCurrentFrame(system)) {
+                    mAttenuationFade = 1.0f;
+                    mState = STATE_VISIBLE_ALLOC;
+                } else {
+                    mAttenuationFade += deltaCoeff;
+                    if (mAttenuationFade >= 1.0f) {
+                        mAttenuationFade = 1.0f;
+                        mState = STATE_VISIBLE_ALLOC;
+                    } else {
+                        mState = STATE_FADEIN;
+                    }
+                }
+            }
+            break;
+        case STATE_VISIBLE_ALLOC:
+            if (!isVisibleCurrentFrame() || !isVisibleOcclusion()) {
+                mAttenuationFade = 0.0f;
+                mState = STATE_NO_ALLOC;
+            } else if (mRequestFadeout) {
+                mAttenuationFade -= deltaCoeff;
+                if (mAttenuationFade <= 0.0f) {
+                    mAttenuationFade = 0.0f;
+                    mState = STATE_NO_ALLOC;
+                } else {
+                    mState = STATE_FADEOUT;
+                }
+            }
+            break;
+        case STATE_FADEIN:
+            if (!isVisibleCurrentFrame() || !isVisibleOcclusion()) {
+                mAttenuationFade = 0.0f;
+                mState = STATE_NO_ALLOC;
+            } else if (mRequestFadeout) {
+                mAttenuationFade -= deltaCoeff;
+                if (mAttenuationFade <= 0.0f) {
+                    mAttenuationFade = 0.0f;
+                    mState = STATE_NO_ALLOC;
+                } else {
+                    mState = STATE_FADEOUT;
+                }
+            } else {
+                mAttenuationFade += deltaCoeff;
+                if (mAttenuationFade >= 1.0f) {
+                    mAttenuationFade = 1.0f;
+                    mState = STATE_VISIBLE_ALLOC;
+                }
+            }
+            break;
+        case STATE_FADEOUT:
+            if (!isVisibleCurrentFrame() || !isVisibleOcclusion()) {
+                mAttenuationFade = 0.0f;
+                mState = STATE_NO_ALLOC;
+            } else if (mNotificationAlloc) {
+                mAttenuationFade += deltaCoeff;
+                if (mAttenuationFade >= 1.0f) {
+                    mAttenuationFade = 1.0f;
+                    mState = STATE_VISIBLE_ALLOC;
+                }
+            } else {
+                mAttenuationFade -= deltaCoeff;
+                if (mAttenuationFade <= 0.0f) {
+                    mAttenuationFade = 0.0f;
+                    mState = STATE_NO_ALLOC;
+                }
+            }
+            break;
+        }
+    }
+    mNotificationAlloc = false;
+    mRequestFadeout = false;
+}
+
+__attribute__((weak)) void cShadowPriorityState::issueOcclusionQuery(const sShadow& system, cDraw* pdraw, const uShadow* unit) {
+    DDON_STUB("cShadowPriorityState::issueOcclusionQuery")
+    /* stub */
+}
+
+u32 sShadow::Parameter::getShadowMapSize() const {
+    if (mpResource != nullptr) {
+        return mpResource->mShadowMapSize;
+    } else {
+        return 128;
+    }
+}
+
+u32 sShadow::Parameter::getShadowMapType() const {
+    if (mpResource != nullptr) {
+        return mpResource->mShadowMapType;
+    } else {
+        return 0;
+    }
+}
+
+nDraw::Texture* sShadow::Parameter::getDepthMap() const {
+    if (mpResource != nullptr) {
+        return mpResource->mDepthMap;
+    } else {
+        return nullptr;
+    }
+}
+
+nDraw::Texture* sShadow::Parameter::getTempMap() const {
+    if (mpResource != nullptr) {
+        return mpResource->mTempMap;
+    } else {
+        return nullptr;
+    }
+}
+
+nDraw::Texture* sShadow::Parameter::getDepthStencilMap() const {
+    if (mpResource != nullptr) {
+        return mpResource->mDepthStencilMap;
+    } else {
+        return nullptr;
+    }
+}
+
+nDraw::Texture* sShadow::Parameter::getDepthMapCache() const {
+    if (mpNode != nullptr) {
+        if (mpNode->mpVCResource != nullptr) {
+            return mpNode->mpVCResource->mDepthMapCache;
+        }
+    }
     return nullptr;
 }
 
-const MtDTI& sShadow::getDTI() const {
-    return sShadow::DTI;
+nDraw::Texture* sShadow::Parameter::getDepthStencilMapCache() const {
+    if (mpNode != nullptr) {
+        if (mpNode->mpVCResource != nullptr) {
+            return mpNode->mpVCResource->mDepthStencilMapCache;
+        }
+    }
+    return nullptr;
+}
+
+f32 sShadow::Parameter::getAttenuation() const {
+    if (mpNode != nullptr) {
+        if (mViewNum <= 7u) {
+            if (mpNode->mpState[mViewNum] != nullptr) {
+                if (mpNode->mpShadow != nullptr) {
+                    if (mpNode->mpShadow->mManagedType != 1) {
+                        return mpNode->mpState[mViewNum]->mAttenuationDistance * mpNode->mpState[mViewNum]->mAttenuationFade;
+                    } else {
+                        return mpNode->mpState[mViewNum]->mAttenuationDistance;
+                    }
+                } else {
+                    return 0.0f;
+                }
+            } else {
+                return 0.0f;
+            }
+        } else {
+            return 0.0f;
+        }
+    } else {
+        return 0.0f;
+    }
+}
+
+bool sShadow::Parameter::isExecution() const {
+    if (mpNode != nullptr) {
+        if (mViewNum <= 7u) {
+            if (mpNode->mpState[mViewNum] != nullptr) {
+                if ((mpNode->mpState[mViewNum]->mVisibleHistory & 1u) != 0) {
+                    return (mpNode->mpState[mViewNum]->mOcclusionVisibleHistory & 31u) != 0;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+MtObject* sShadow::Resource::MyDTI::newInstance() const {
+    return new (16u) sShadow::Resource;
+}
+
+void sShadow::Resource::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthMap", reinterpret_cast<MtObject* *>(&mDepthMap), 3u, 0u);
+}
+
+MtUI* sShadow::Resource::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* sShadow::ViewConsistentResource::MyDTI::newInstance() const {
+    return new (16u) sShadow::ViewConsistentResource;
+}
+
+void sShadow::ViewConsistentResource::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthMapCache", reinterpret_cast<MtObject* *>(&mDepthMapCache), 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDepthStencilMapCache", reinterpret_cast<MtObject* *>(&mDepthStencilMapCache), 3u, 0u);
+}
+
+MtUI* sShadow::ViewConsistentResource::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* sShadow::ResourceGroup::MyDTI::newInstance() const {
+    return new (16u) sShadow::ResourceGroup;
+}
+
+sShadow::ResourceGroup::~ResourceGroup() {
+    releaseResources();
+}
+
+void sShadow::ResourceGroup::releaseResources() {
+    if (mInitialized) {
+        for (u32 i = 0; i < 16; i++) {
+            if (mResources[i] != nullptr) {
+                mResources[i]->release();
+                delete mResources[i];
+                mResources[i] = nullptr;
+            }
+        }
+        mSystem->releaseAllNodeVCResource();
+        for (u32 i = 0; i < 32; i++) {
+            if (mResViewConsistent[i] != nullptr) {
+                mResViewConsistent[i]->release();
+                delete mResViewConsistent[i];
+                mResViewConsistent[i] = nullptr;
+            }
+            mAllocTable[i] = 0xFFFFFFFFu;
+        }
+        mVcrIndex = 0;
+        if (mSharedTexture.mRenderTarget != nullptr) {
+            mSharedTexture.mRenderTarget->release();
+            mSharedTexture.mRenderTarget = nullptr;
+        }
+        if (mSharedTexture.mDepthStencil != nullptr) {
+            mSharedTexture.mDepthStencil->release();
+            mSharedTexture.mDepthStencil = nullptr;
+        }
+        mInitialized = false;
+    }
+}
+
+void sShadow::ResourceGroup::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mResourceType", &mResourceType, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "resource", reinterpret_cast<MT_MFUNC>(&::sShadow::ResourceGroup::getResource), reinterpret_cast<MT_MFUNC>(&::sShadow::ResourceGroup::setResource), 163u, reinterpret_cast<MT_MFUNC>(&::sShadow::ResourceGroup::getResourceNumber), reinterpret_cast<MT_MFUNC>(&::sShadow::ResourceGroup::setResourceNumber));
+}
+
+const sShadow::Resource* sShadow::ResourceGroup::getResource(u32 index) const {
+    if (index < mResourceNum) {
+        return mResources[index];
+    } else {
+        return nullptr;
+    }
+}
+
+void sShadow::ResourceGroup::setResource(sShadow::Resource*, u32 index) {
+}
+
+u32 sShadow::ResourceGroup::getResourceNumber() const {
+    return mResourceNum;
+}
+
+void sShadow::ResourceGroup::setResourceNumber(u32 num) {
+    if (mResourceNum != ((num <= 16u) ? num : 16u)) {
+        releaseResources();
+        mResourceNum = (num <= 16u) ? num : 16u;
+        acquireResources();
+    }
+}
+
+MtUI* sShadow::ResourceGroup::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void sShadow::ResourceGroup::acquireResources() {
+    if (mInitialized) {
+        return;
+    }
+    mInitialized = true;
+    u32 rt_offset = 0;
+    u32 ds_offset = 0;
+    u32 index = 0;
+    for (u32 i = 0; i < mResourceNum; i++) {
+        u32 rtScratch = 0;
+        u32 dsScratch = 0;
+        if (!mResources[i]) {
+            sShadow::Resource* res = new (16u) sShadow::Resource();
+            if (res) {
+                res->mShadowMapType = mShadowMapType;
+                res->mShadowMapSize = mShadowMapSize;
+                if (mResourceType == RESOURCE_TYPE_SPOT) {
+                    uSpotShadow::allocateShadowMap(mShadowMapType, mShadowMapSize, &res->mDepthMap, &res->mTempMap, &res->mDepthStencilMap, false, mSharedTexture, rt_offset, ds_offset, true, rtScratch, dsScratch);
+                } else if (mResourceType == RESOURCE_TYPE_POINT) {
+                    uPointShadow::allocateShadowMap(mShadowMapType, mShadowMapSize, &res->mDepthMap, &res->mTempMap, &res->mDepthStencilMap, false, mSharedTexture, rt_offset, ds_offset, true, rtScratch, dsScratch);
+                } else {
+                    delete res;
+                    res = nullptr;
+                }
+                mResources[i] = res;
+            }
+        }
+        if (mShadowMapCacheEnable) {
+            for (u32 v = 0; v < mCachedViewNum; v++) {
+                if (index < mCachedViewNum * mResourceNum && !mResViewConsistent[index]) {
+                    sShadow::ViewConsistentResource* res = new (16u) sShadow::ViewConsistentResource();
+                    if (res) {
+                        res->mShadowMapType = mShadowMapType;
+                        res->mShadowMapSize = mShadowMapSize;
+                        res->mResourceType = mResourceType;
+                        res->mUsed = false;
+                        res->mIndex = index;
+                        if (mResourceType == RESOURCE_TYPE_SPOT) {
+                            uSpotShadow::allocateShadowMap(mShadowMapType, mShadowMapSize, &res->mDepthMapCache, nullptr, &res->mDepthStencilMapCache, true, mSharedTexture, rt_offset, ds_offset, false, rtScratch, dsScratch);
+                        } else if (mResourceType == RESOURCE_TYPE_POINT) {
+                            uPointShadow::allocateShadowMap(mShadowMapType, mShadowMapSize, &res->mDepthMapCache, nullptr, &res->mDepthStencilMapCache, true, mSharedTexture, rt_offset, ds_offset, false, rtScratch, dsScratch);
+                        } else {
+                            delete res;
+                            res = nullptr;
+                        }
+                        mResViewConsistent[index] = res;
+                        mAllocTable[index] = index;
+                        if (res) {
+                            index++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    mVcrIndex = index;
+    if (mShadowMapCacheEnable && mSystem) {
+        sShadow* system = mSystem;
+        for (u32 i = 0; i < system->mNodes.length(); i++) {
+            sShadow::Node* node = static_cast<sShadow::Node*>(system->mNodes[i]);
+            if (node && node->getShadowUnit()) {
+                node->getShadowUnit()->invalidateShadowMapCache(0);
+            }
+        }
+    }
+}
+
+f32 sShadow::getShadowSizeMulValue() const {
+    if (mIsActiveShadowMulValue) {
+        return mShadowSizeMulValue;
+    } else {
+        return 1.0f;
+    }
+}
+
+void sShadow::invalidateAllShadowMapCache() {
+    u32 n = 0;
+    if (mNodes.mLength != 0) {
+        do {
+            Node* node = static_cast<Node*>(mNodes.mpArray[n]);
+            if (node != nullptr) {
+                if (node->mpShadow != nullptr) {
+                    node->mpShadow->invalidateShadowMapCache(0u);
+                }
+            }
+            n += 1u;
+        } while (n < mNodes.mLength);
+    }
+}
+
+MtObject* sShadow::Node::MyDTI::newInstance() const {
+    return new (16u) sShadow::Node;
+}
+
+sShadow::Node::~Node() {
+    for (u32 i = 0; i < 8; i++) {
+        if (mpState[i] != nullptr) {
+            delete mpState[i];
+            mpState[i] = nullptr;
+        }
+    }
+    releaseVCRes();
+}
+
+void sShadow::Node::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mpShadow", reinterpret_cast<MtObject* *>(&mpShadow), 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpState", reinterpret_cast<MtObject* *>(&mpState[0]), 34u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpVCResource", reinterpret_cast<MtObject* *>(&mpVCResource), 3u, 0u);
+}
+
+MtUI* sShadow::Node::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void sShadow::Node::updatePriority(const sShadow& system, const sShadow::Context& context, u32 viewNum) {
+    if (viewNum < 8) {
+        if (mpState[viewNum] == nullptr) {
+            cShadowPriorityState* state = nullptr;
+            uShadow* unit = mpShadow;
+            if (unit != nullptr) {
+                switch (unit->getShadowType()) {
+                case uShadow::SHADOW_TYPE_SPOT:
+                case uShadow::SHADOW_TYPE_POINT:
+                    state = new (16u) cShadowPriorityState();
+                }
+            }
+            mpState[viewNum] = state;
+        }
+        if (mpState[viewNum] != nullptr) {
+            mpState[viewNum]->updatePriority(system, context, mpShadow, viewNum);
+        }
+    }
+}
+
+void sShadow::Context::updateView(u32 viewNum) {
+    mViewNum = viewNum;
+    if (viewNum >= 8) {
+        mValid = false;
+        return;
+    }
+    sCamera::Viewport* vp = sCamera::getInstance()->getViewport(static_cast<sCamera::VIEWPORT_NO>(viewNum));
+    mValid = true;
+    mRegion = vp->getRegion();
+    mView = vp->getViewMat();
+    mProj = vp->getProjMat();
+    mViewProj = mView * mProj;
+    MtMatrix ip = mProj.inverse();
+    MtVector4 np = MtVector4(0.0f, 0.0f, 0.0f, 1.0f).transform(ip);
+    mNearClip = np.z / np.w;
+    MtMatrix iv = mView.inverseFast();
+    mCameraPos = MtVector3(iv.m[3].x, iv.m[3].y, iv.m[3].z);
+    const MtVector4* frustumVec = vp->getFrustum();
+    MtPlane plane[6];
+    for (u32 i = 0; i < 6; i++) {
+        plane[i].normal.x = frustumVec[i].x;
+        plane[i].normal.y = frustumVec[i].y;
+        plane[i].normal.z = frustumVec[i].z;
+        plane[i].dist = frustumVec[i].w;
+    }
+    mFrustum = MtFrustum(plane);
+    MtVector4 v(1.0f, 1.0f, 0.0f, 1.0f);
+    MtVector4 dv = v.transform(ip);
+    if (dv.w > 0.0f) {
+        dv *= 1.0f / dv.w;
+    }
+    MtVector3 e(fabsf(dv.x), fabsf(dv.y), fabsf(dv.z));
+    mProjectionScreenObb = MtOBB(e, iv);
+}
+
+MtObject* sShadow::MyDTI::newInstance() const {
+    return new (16u) sShadow(64u);
 }
 
 void* sShadow::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sShadow::DTI)->memAlloc(sz, align, sShadow::DTI.mID);
+}
+
+sShadow::~sShadow() {
+    if (mpShadowCacheIDList != nullptr) {
+        getAllocator()->memFree(mpShadowCacheIDList);
+        mpShadowCacheIDList = nullptr;
+    }
+    mNodes.deleteAll(true);
+    releaseResources();
 }
 
 void sShadow::reset() {
@@ -316,13 +687,53 @@ __attribute__((weak)) void sShadow::move() {
     /* stub */
 }
 
+void sShadow::updateShadowMapCache(u32 viewNum) {
+    if (viewNum != 0) {
+        return;
+    }
+    u32 crc0 = 0xFFFFFFFFu;
+    u32 crc1 = 0xFFFFFFFFu;
+    if (mContinuousShadowMapCacheValidation) {
+        const u32 mode0 = nDraw::MODE_STATIC_SHADOW | nDraw::MODE_SHADOW0_CAST;
+        const u32 mode1 = nDraw::MODE_STATIC_SHADOW | nDraw::MODE_SHADOW1_CAST;
+        const u32 view = cUnit::VIEW_0;
+        for (u32 i = 0; i < sUnit::getInstance()->getLineNum(); i++) {
+            u32 moveLineId = sUnit::getInstance()->getMoveLineId(i);
+            if (sUnit::getInstance()->getMoveLine(static_cast<MOVE_LINE>(moveLineId))->isDraw()) {
+                cUnit* punit = sUnit::getInstance()->getTopUnit(static_cast<MOVE_LINE>(moveLineId));
+                while (punit != nullptr) {
+                    cUnit* pnext = punit->getNextUnit();
+                    _mm_prefetch(reinterpret_cast<const char*>(pnext), _MM_HINT_T0);
+                    u32 um = punit->getDrawMode();
+                    // workaround
+                    const u32 flags = *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(punit) + 0x10);
+                    if ((flags & 0x14807u) == 0x14802u && sUnit::getInstance()->isGroupDraw(punit)) {
+                        u32 p = static_cast<u32>(reinterpret_cast<unsigned long>(punit));
+                        if ((um & mode0) == mode0) {
+                            crc0 = MtCRC::getHashBlock32(&p, sizeof(p), crc0);
+                        }
+                        if ((um & mode1) == mode1) {
+                            crc1 = MtCRC::getHashBlock32(&p, sizeof(p), crc1);
+                        }
+                    }
+                    punit = pnext;
+                }
+            }
+        }
+    }
+    mShadowMapCacheSceneHash[viewNum][0] = crc0;
+    mShadowMapCacheSceneHash[viewNum][1] = crc1;
+}
+
+static auto ddon_emit_0x01ba7480 __attribute__((used)) = &sShadow::isShadowMapCacheEnable;
+
 void sShadow::createProperty(MtPropertyList& s) {
     this->cSystem::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mManagementEnable", &mManagementEnable, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "ShadowMapCacheEnable", reinterpret_cast<MT_MFUNC>(&::sShadow::isShadowMapCacheEnable), reinterpret_cast<MT_MFUNC>(&::sShadow::setShadowMapCacheEnable), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mContinuousShadowMapCacheValidation", &mContinuousShadowMapCacheValidation, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mToleranceFrameLengthUpdateShadowMapCache", &mToleranceFrameLengthUpdateShadowMapCache, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "InvalidateAllShadowMapCache", static_cast<MT_MFUNC>(&::sShadow::invalidateAllShadowMapCache), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "InvalidateAllShadowMapCache", static_cast<MT_MFUNC>(&::sShadow::invalidateAllShadowMapCache), 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mCacheEnabledViewNum", reinterpret_cast<MT_MFUNC>(&::sShadow::getCacheEnabledViewNumber), reinterpret_cast<MT_MFUNC>(&::sShadow::setCacheEnabledViewNumber), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "SpotShadowMapSize", reinterpret_cast<MT_MFUNC>(&::sShadow::getSpotShadowMapSize), reinterpret_cast<MT_MFUNC>(&::sShadow::setSpotShadowMapSize), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "SpotShadowMapType", reinterpret_cast<MT_MFUNC>(&::sShadow::getSpotShadowMapType), reinterpret_cast<MT_MFUNC>(&::sShadow::setSpotShadowMapType), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -348,6 +759,353 @@ void sShadow::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mRestoreShadowMapCacheEnable", &mRestoreShadowMapCacheEnable, 0u, 0u);
 }
 
+void sShadow::setShadowMapCacheEnable(bool enable) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
+    if (mShadowMapCacheEnable != enable) {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mResourceGroup[0].releaseResources();
+        mResourceGroup[1].releaseResources();
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mShadowMapCacheEnable = enable;
+        if (mResourceGroup[0].mShadowMapCacheEnable != enable) {
+            mResourceGroup[0].releaseResources();
+            mResourceGroup[0].mShadowMapCacheEnable = enable;
+            mResourceGroup[0].acquireResources();
+        }
+        if (mResourceGroup[1].mShadowMapCacheEnable != enable) {
+            mResourceGroup[1].releaseResources();
+            mResourceGroup[1].mShadowMapCacheEnable = enable;
+            mResourceGroup[1].acquireResources();
+        }
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mResourceGroup[0].acquireResources();
+        mResourceGroup[1].acquireResources();
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+    }
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
+    return;
+    abort();
+}
+
+u32 sShadow::getCacheEnabledViewNumber() const {
+    return mCacheEnabledViewNumber;
+}
+
+void sShadow::setCacheEnabledViewNumber(u32 num) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
+    u32 v1_7;
+    if (num > 2u) {
+        v1_7 = 2;
+    } else {
+        v1_7 = (num == 0) ? 1u : num;
+    }
+    if (mCacheEnabledViewNumber != v1_7) {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mResourceGroup[0].releaseResources();
+        mResourceGroup[1].releaseResources();
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mCacheEnabledViewNumber = v1_7;
+        if (mResourceGroup[0].mCachedViewNum != ((v1_7 <= 2u) ? v1_7 : 2u)) {
+            mResourceGroup[0].releaseResources();
+            mResourceGroup[0].mCachedViewNum = (v1_7 <= 2u) ? v1_7 : 2u;
+            mResourceGroup[0].acquireResources();
+        }
+        u32 v4_9 = (v1_7 <= 2u) ? v1_7 : 2u;
+        if (mResourceGroup[1].mCachedViewNum != v4_9) {
+            mResourceGroup[1].releaseResources();
+            mResourceGroup[1].mCachedViewNum = v4_9;
+            mResourceGroup[1].acquireResources();
+        }
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mResourceGroup[0].acquireResources();
+        mResourceGroup[1].acquireResources();
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+    }
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
+    return;
+    abort();
+}
+
+u32 sShadow::getSpotShadowMapSize() const {
+    return mResourceGroup[0].mShadowMapSize;
+}
+
+void sShadow::setSpotShadowMapSize(u32 size) {
+    mResourceGroup[RESOURCE_TYPE_SPOT].setShadowMapSize(size);
+}
+
+u32 sShadow::getSpotShadowMapType() const {
+    return mResourceGroup[0].mShadowMapType;
+}
+
+void sShadow::setSpotShadowMapType(u32 type) {
+    if (mResourceGroup[0].mShadowMapType != type) {
+        mResourceGroup[0].mShadowMapType = type;
+        mResourceGroup[0].releaseResources();
+        mResourceGroup[0].acquireResources();
+    }
+}
+
+u32 sShadow::getPointShadowMapSize() const {
+    return mResourceGroup[1].mShadowMapSize;
+}
+
+void sShadow::setPointShadowMapSize(u32 size) {
+    mResourceGroup[RESOURCE_TYPE_POINT].setShadowMapSize(size);
+}
+
+u32 sShadow::getPointShadowMapType() const {
+    return mResourceGroup[1].mShadowMapType;
+}
+
+void sShadow::setPointShadowMapType(u32 type) {
+    if (mResourceGroup[1].mShadowMapType != type) {
+        mResourceGroup[1].mShadowMapType = type;
+        mResourceGroup[1].releaseResources();
+        mResourceGroup[1].acquireResources();
+    }
+}
+
+void sShadow::setFadeDistance(f32 distance) {
+    if (distance >= mVisibleDistance) {
+        mFadeDistance = mVisibleDistance + -1.0f;
+    } else {
+        mFadeDistance = distance;
+    }
+}
+
+void sShadow::setVisibleDistance(f32 distance) {
+    if (mFadeDistance >= distance) {
+        mVisibleDistance = mFadeDistance + 1.0f;
+    } else {
+        mVisibleDistance = distance;
+    }
+}
+
+u32 sShadow::getResourceNumber() const {
+    return mResourceNum;
+}
+
+void sShadow::setResourceNumber(u32 num) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
+    if (mResourceNum != ((num <= 16u) ? num : 16u)) {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mResourceGroup[0].releaseResources();
+        mResourceGroup[1].releaseResources();
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mResourceNum = (num <= 16u) ? num : 16u;
+        if (mResourceGroup[0].mResourceNum != ((num <= 16u) ? num : 16u)) {
+            mResourceGroup[0].releaseResources();
+            mResourceGroup[0].mResourceNum = (num <= 16u) ? num : 16u;
+            mResourceGroup[0].acquireResources();
+        }
+        if (mResourceGroup[1].mResourceNum != ((num <= 16u) ? num : 16u)) {
+            mResourceGroup[1].releaseResources();
+            mResourceGroup[1].mResourceNum = (num <= 16u) ? num : 16u;
+            mResourceGroup[1].acquireResources();
+        }
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mResourceGroup[0].acquireResources();
+        mResourceGroup[1].acquireResources();
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+    }
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
+    return;
+    abort();
+}
+
+sShadow::Node* sShadow::getNode(u32 index) {
+    if (index < mNodes.mLength) {
+        return static_cast<Node*>(mNodes.mpArray[index]);
+    } else {
+        return nullptr;
+    }
+}
+
+void sShadow::setNode(sShadow::Node* unit, u32 index) {
+}
+
+u32 sShadow::getNodeNum() {
+    return mNodes.mLength;
+}
+
+void sShadow::setNodeNum(u32 num) {
+    if (num < mNodes.mLength) {
+        u32 v0_0 = mNodes.mLength;
+        u32 v0_3 = num;
+        u32 v1_0;
+        for (;;) {
+            if (mNodes.mpArray[v0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mNodes.mpArray[v0_3];
+                v1_0 = mNodes.mLength;
+            }
+            if ((v0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                v0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    mNodes.resize(num);
+}
+
+bool sShadow::isActiveShadowMulValue() const {
+    return mIsActiveShadowMulValue;
+}
+
+void sShadow::setActiveShadowMulValue(bool NewIsActiveShadowMulValue) {
+    if (mIsActiveShadowMulValue == NewIsActiveShadowMulValue) {
+        return;
+    }
+    cSystem::cAutoCriticalSection CriticalSectionStart(this);
+    mIsActiveShadowMulValue = NewIsActiveShadowMulValue;
+    for (u32 t0 = 0, t1 = sUnit::getInstance()->getLineNum(); t0 < t1; t0++) {
+        for (cUnit* t2 = sUnit::getInstance()->getTopUnit(static_cast<MOVE_LINE>(sUnit::getInstance()->getMoveLineId(t0))); t2 != nullptr; t2 = t2->getNextUnit()) {
+            if (t2->isKindOf(uShadow::DTI)) {
+                static_cast<uShadow*>(t2)->reflectSystemValueUpdateMapSize();
+                static_cast<uShadow*>(t2)->reflectSystemValueUpdateShadowViewDistance();
+            }
+        }
+    }
+}
+
+void sShadow::setShadowSizeMulValue(f32 NewShadowSizeMulValue) {
+    if (mShadowSizeMulValue == NewShadowSizeMulValue) {
+        return;
+    }
+    cSystem::cAutoCriticalSection CriticalSectionStart(this);
+    mShadowSizeMulValue = NewShadowSizeMulValue;
+    if (!mIsActiveShadowMulValue) {
+        return;
+    }
+    for (u32 t0 = 0, t1 = sUnit::getInstance()->getLineNum(); t0 < t1; t0++) {
+        for (cUnit* t2 = sUnit::getInstance()->getTopUnit(static_cast<MOVE_LINE>(sUnit::getInstance()->getMoveLineId(t0))); t2 != nullptr; t2 = t2->getNextUnit()) {
+            if (t2->isKindOf(uShadow::DTI)) {
+                static_cast<uShadow*>(t2)->reflectSystemValueUpdateMapSize();
+            }
+        }
+    }
+}
+
+f32 sShadow::getShadowViewDistanceMulValue() const {
+    if (mIsActiveShadowMulValue) {
+        return mShadowDistanceMulValue;
+    } else {
+        return 1.0f;
+    }
+}
+
+void sShadow::setShadowViewDistanceMulValue(f32 NewShadowDistanceMulValue) {
+    if (mShadowDistanceMulValue == NewShadowDistanceMulValue) {
+        return;
+    }
+    cSystem::cAutoCriticalSection CriticalSectionStart(this);
+    mShadowDistanceMulValue = NewShadowDistanceMulValue;
+    if (!mIsActiveShadowMulValue) {
+        return;
+    }
+    for (u32 t0 = 0, t1 = sUnit::getInstance()->getLineNum(); t0 < t1; t0++) {
+        for (cUnit* t2 = sUnit::getInstance()->getTopUnit(static_cast<MOVE_LINE>(sUnit::getInstance()->getMoveLineId(t0))); t2 != nullptr; t2 = t2->getNextUnit()) {
+            if (t2->isKindOf(uShadow::DTI)) {
+                static_cast<uShadow*>(t2)->reflectSystemValueUpdateShadowViewDistance();
+            }
+        }
+    }
+}
+
 MtUI* sShadow::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
@@ -363,9 +1121,33 @@ void sShadow::attach(uShadow* unit) {
     unlock();
 }
 
-__attribute__((weak)) void sShadow::detach(uShadow* unit) {
-    DDON_STUB("sShadow::detach")
-    /* stub */
+void sShadow::detach(uShadow* unit) {
+    if (unit == nullptr) {
+        return;
+    }
+    lock();
+    sShadow::Node* node = nullptr;
+    for (u32 i = 0; i < mNodes.length(); i++) {
+        node = static_cast<sShadow::Node*>(mNodes[i]);
+        if (node != nullptr && node->getShadowUnit() == unit) {
+            delete node;
+            mNodes.erase(i);
+            break;
+        }
+    }
+    if (node != nullptr) {
+        for (u32 f = 0; f < MAX_FRAME_NUM; f++) {
+            for (u32 v = 0; v < 8; v++) {
+                for (u32 r = 0; r < MAX_RESOURCE_NUM; r++) {
+                    if (node == mBundleLists[f][v][r].getNode()) {
+                        mBundleLists[f][v][r].Initialize();
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    unlock();
 }
 
 bool sShadow::requestResource(u32 viewNum, const uShadow* unit, sShadow::Parameter& param) {
@@ -527,232 +1309,6 @@ void sShadow::setupManagedShadow(cDraw* pdraw) {
     }
 }
 
-void sShadow::setResourceNumber(u32 num) {
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-            return;
-        }
-    }
-    if (mResourceNum != ((num <= 16u) ? num : 16u)) {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        mResourceGroup[0].releaseResources();
-        mResourceGroup[1].releaseResources();
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        mResourceNum = (num <= 16u) ? num : 16u;
-        if (mResourceGroup[0].mResourceNum != ((num <= 16u) ? num : 16u)) {
-            mResourceGroup[0].releaseResources();
-            mResourceGroup[0].mResourceNum = (num <= 16u) ? num : 16u;
-            mResourceGroup[0].acquireResources();
-        }
-        if (mResourceGroup[1].mResourceNum != ((num <= 16u) ? num : 16u)) {
-            mResourceGroup[1].releaseResources();
-            mResourceGroup[1].mResourceNum = (num <= 16u) ? num : 16u;
-            mResourceGroup[1].acquireResources();
-        }
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        mResourceGroup[0].acquireResources();
-        mResourceGroup[1].acquireResources();
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-    }
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-        abort();
-    }
-    return;
-    abort();
-}
-
-u32 sShadow::getResourceNumber() const {
-    return mResourceNum;
-}
-
-void sShadow::setCacheEnabledViewNumber(u32 num) {
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-            return;
-        }
-    }
-    u32 v1_7;
-    if (num > 2u) {
-        v1_7 = 2;
-    } else {
-        v1_7 = (num == 0) ? 1u : num;
-    }
-    if (mCacheEnabledViewNumber != v1_7) {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        mResourceGroup[0].releaseResources();
-        mResourceGroup[1].releaseResources();
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        mCacheEnabledViewNumber = v1_7;
-        if (mResourceGroup[0].mCachedViewNum != ((v1_7 <= 2u) ? v1_7 : 2u)) {
-            mResourceGroup[0].releaseResources();
-            mResourceGroup[0].mCachedViewNum = (v1_7 <= 2u) ? v1_7 : 2u;
-            mResourceGroup[0].acquireResources();
-        }
-        u32 v4_9 = (v1_7 <= 2u) ? v1_7 : 2u;
-        if (mResourceGroup[1].mCachedViewNum != v4_9) {
-            mResourceGroup[1].releaseResources();
-            mResourceGroup[1].mCachedViewNum = v4_9;
-            mResourceGroup[1].acquireResources();
-        }
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        mResourceGroup[0].acquireResources();
-        mResourceGroup[1].acquireResources();
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-    }
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-        abort();
-    }
-    return;
-    abort();
-}
-
-u32 sShadow::getCacheEnabledViewNumber() const {
-    return mCacheEnabledViewNumber;
-}
-
-void sShadow::setFadeDistance(f32 distance) {
-    if (distance >= mVisibleDistance) {
-        mFadeDistance = mVisibleDistance + -1.0f;
-    } else {
-        mFadeDistance = distance;
-    }
-}
-
-static auto ddon_emit_0x01ba7400 __attribute__((used)) = &sShadow::getFadeDistance;
-
-void sShadow::setVisibleDistance(f32 distance) {
-    if (mFadeDistance >= distance) {
-        mVisibleDistance = mFadeDistance + 1.0f;
-    } else {
-        mVisibleDistance = distance;
-    }
-}
-
-static auto ddon_emit_0x01ba7410 __attribute__((used)) = &sShadow::getVisibleDistance;
-
-void sShadow::invalidateAllShadowMapCache() {
-    u32 n = 0;
-    if (mNodes.mLength != 0) {
-        do {
-            Node* node = static_cast<Node*>(mNodes.mpArray[n]);
-            if (node != nullptr) {
-                if (node->mpShadow != nullptr) {
-                    node->mpShadow->invalidateShadowMapCache(0u);
-                }
-            }
-            n += 1u;
-        } while (n < mNodes.mLength);
-    }
-}
-
-void sShadow::setShadowMapCacheEnable(bool enable) {
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-            return;
-        }
-    }
-    if (mShadowMapCacheEnable != enable) {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        mResourceGroup[0].releaseResources();
-        mResourceGroup[1].releaseResources();
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        mShadowMapCacheEnable = enable;
-        if (mResourceGroup[0].mShadowMapCacheEnable != enable) {
-            mResourceGroup[0].releaseResources();
-            mResourceGroup[0].mShadowMapCacheEnable = enable;
-            mResourceGroup[0].acquireResources();
-        }
-        if (mResourceGroup[1].mShadowMapCacheEnable != enable) {
-            mResourceGroup[1].releaseResources();
-            mResourceGroup[1].mShadowMapCacheEnable = enable;
-            mResourceGroup[1].acquireResources();
-        }
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        mResourceGroup[0].acquireResources();
-        mResourceGroup[1].acquireResources();
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-    }
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-        abort();
-    }
-    return;
-    abort();
-}
-
-static auto ddon_emit_0x01ba7480 __attribute__((used)) = &sShadow::isShadowMapCacheEnable;
-
 u32 sShadow::getShadowMapCacheSceneHash(u32 viewNum, u32 shadowGroup) {
     if (viewNum > 7 || shadowGroup > 1) {
         return 0xffffffff;
@@ -768,500 +1324,46 @@ uintptr sShadow::allocShadowCacheID(const uintptr req_cache_id) {
 }
 
 void sShadow::freeShadowCacheID(const uintptr cache_id) {
-    // Approximate from the ELF
-    if (mThreadSafe || (cSystem::mJobSafe)) {
+    if (mThreadSafe || cSystem::mJobSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
-            return;
         }
     }
-    u32 v0_0 = (sShadow::mpInstance)->mShadowCacheIDListMax;
-    if (v0_0 != 0) {
-        uintptr* p0_1 = (sShadow::mpInstance)->mpShadowCacheIDList;
-        for (unsigned int i0_2 = 0;;) {
-            if (cache_id != (*p0_1)) {
-                if ((i0_2 + 1u) < v0_0) {
-                    p0_1 += 1;
-                    i0_2 += 1u;
-                } else {
-                    break;
-                }
-            } else {
-                *p0_1 = 0;
-                break;
-            }
+    for (u32 i = 0; i < getInstance()->mShadowCacheIDListMax; i++) {
+        if (getInstance()->mpShadowCacheIDList[i] == cache_id) {
+            getInstance()->mpShadowCacheIDList[i] = 0;
+            break;
         }
     }
-    if (mThreadSafe || (cSystem::mJobSafe)) {
+    if (mThreadSafe || cSystem::mJobSafe) {
         if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
             abort();
-            return;
         }
     }
 }
 
-bool sShadow::isActiveShadowMulValue() const {
-    return mIsActiveShadowMulValue;
+const MtDTI& sShadow::getDTI() const {
+    return sShadow::DTI;
 }
 
-void sShadow::setActiveShadowMulValue(bool NewIsActiveShadowMulValue) {
-    if (mIsActiveShadowMulValue == NewIsActiveShadowMulValue) {
-        return;
-    }
-    cSystem::cAutoCriticalSection CriticalSectionStart(this);
-    mIsActiveShadowMulValue = NewIsActiveShadowMulValue;
-    for (u32 t0 = 0, t1 = sUnit::getInstance()->getLineNum(); t0 < t1; t0++) {
-        for (cUnit* t2 = sUnit::getInstance()->getTopUnit(static_cast<MOVE_LINE>(sUnit::getInstance()->getMoveLineId(t0))); t2 != nullptr; t2 = t2->getNextUnit()) {
-            if (t2->isKindOf(uShadow::DTI)) {
-                static_cast<uShadow*>(t2)->reflectSystemValueUpdateMapSize();
-                static_cast<uShadow*>(t2)->reflectSystemValueUpdateShadowViewDistance();
-            }
-        }
-    }
-}
-
-f32 sShadow::getShadowSizeMulValue() const {
-    if (mIsActiveShadowMulValue) {
-        return mShadowSizeMulValue;
-    } else {
-        return 1.0f;
-    }
-}
-
-void sShadow::setShadowSizeMulValue(f32 NewShadowSizeMulValue) {
-    if (mShadowSizeMulValue == NewShadowSizeMulValue) {
-        return;
-    }
-    cSystem::cAutoCriticalSection CriticalSectionStart(this);
-    mShadowSizeMulValue = NewShadowSizeMulValue;
-    if (!mIsActiveShadowMulValue) {
-        return;
-    }
-    for (u32 t0 = 0, t1 = sUnit::getInstance()->getLineNum(); t0 < t1; t0++) {
-        for (cUnit* t2 = sUnit::getInstance()->getTopUnit(static_cast<MOVE_LINE>(sUnit::getInstance()->getMoveLineId(t0))); t2 != nullptr; t2 = t2->getNextUnit()) {
-            if (t2->isKindOf(uShadow::DTI)) {
-                static_cast<uShadow*>(t2)->reflectSystemValueUpdateMapSize();
-            }
-        }
-    }
-}
-
-f32 sShadow::getShadowViewDistanceMulValue() const {
-    if (mIsActiveShadowMulValue) {
-        return mShadowDistanceMulValue;
-    } else {
-        return 1.0f;
-    }
-}
-
-void sShadow::setShadowViewDistanceMulValue(f32 NewShadowDistanceMulValue) {
-    if (mShadowDistanceMulValue == NewShadowDistanceMulValue) {
-        return;
-    }
-    cSystem::cAutoCriticalSection CriticalSectionStart(this);
-    mShadowDistanceMulValue = NewShadowDistanceMulValue;
-    if (!mIsActiveShadowMulValue) {
-        return;
-    }
-    for (u32 t0 = 0, t1 = sUnit::getInstance()->getLineNum(); t0 < t1; t0++) {
-        for (cUnit* t2 = sUnit::getInstance()->getTopUnit(static_cast<MOVE_LINE>(sUnit::getInstance()->getMoveLineId(t0))); t2 != nullptr; t2 = t2->getNextUnit()) {
-            if (t2->isKindOf(uShadow::DTI)) {
-                static_cast<uShadow*>(t2)->reflectSystemValueUpdateShadowViewDistance();
-            }
-        }
-    }
-}
-
-sShadow::~sShadow() {
-    if (mpShadowCacheIDList != nullptr) {
-        getAllocator()->memFree(mpShadowCacheIDList);
-        mpShadowCacheIDList = nullptr;
-    }
-    mNodes.deleteAll(true);
-    releaseResources();
-}
-
-void sShadow::updateShadowMapCache(u32 viewNum) {
-    if (viewNum != 0) {
-        return;
-    }
-    u32 crc0 = 0xFFFFFFFFu;
-    u32 crc1 = 0xFFFFFFFFu;
-    if (mContinuousShadowMapCacheValidation) {
-        const u32 mode0 = nDraw::MODE_STATIC_SHADOW | nDraw::MODE_SHADOW0_CAST;
-        const u32 mode1 = nDraw::MODE_STATIC_SHADOW | nDraw::MODE_SHADOW1_CAST;
-        const u32 view = cUnit::VIEW_0;
-        for (u32 i = 0; i < sUnit::getInstance()->getLineNum(); i++) {
-            u32 moveLineId = sUnit::getInstance()->getMoveLineId(i);
-            if (sUnit::getInstance()->getMoveLine(static_cast<MOVE_LINE>(moveLineId))->isDraw()) {
-                cUnit* punit = sUnit::getInstance()->getTopUnit(static_cast<MOVE_LINE>(moveLineId));
-                while (punit != nullptr) {
-                    cUnit* pnext = punit->getNextUnit();
-                    _mm_prefetch(reinterpret_cast<const char*>(pnext), _MM_HINT_T0);
-                    u32 um = punit->getDrawMode();
-                    // workaround
-                    const u32 flags = *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(punit) + 0x10);
-                    if ((flags & 0x14807u) == 0x14802u && sUnit::getInstance()->isGroupDraw(punit)) {
-                        u32 p = static_cast<u32>(reinterpret_cast<unsigned long>(punit));
-                        if ((um & mode0) == mode0) {
-                            crc0 = MtCRC::getHashBlock32(&p, sizeof(p), crc0);
-                        }
-                        if ((um & mode1) == mode1) {
-                            crc1 = MtCRC::getHashBlock32(&p, sizeof(p), crc1);
-                        }
-                    }
-                    punit = pnext;
-                }
-            }
-        }
-    }
-    mShadowMapCacheSceneHash[viewNum][0] = crc0;
-    mShadowMapCacheSceneHash[viewNum][1] = crc1;
-}
-
-sShadow::Node* sShadow::getNode(u32 index) {
-    if (index < mNodes.mLength) {
-        return static_cast<Node*>(mNodes.mpArray[index]);
-    } else {
-        return nullptr;
-    }
-}
-
-void sShadow::setNode(sShadow::Node* unit, u32 index) {
-}
-
-u32 sShadow::getNodeNum() {
-    return mNodes.mLength;
-}
-
-void sShadow::setNodeNum(u32 num) {
-    if (num < mNodes.mLength) {
-        u32 v0_0 = mNodes.mLength;
-        u32 v0_3 = num;
-        u32 v1_0;
-        for (;;) {
-            if (mNodes.mpArray[v0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mNodes.mpArray[v0_3];
-                v1_0 = mNodes.mLength;
-            }
-            if ((v0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                v0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    mNodes.resize(num);
-}
-
-void sShadow::setSpotShadowMapSize(u32 size) {
-    mResourceGroup[RESOURCE_TYPE_SPOT].setShadowMapSize(size);
-}
-
-u32 sShadow::getSpotShadowMapSize() const {
-    return mResourceGroup[0].mShadowMapSize;
-}
-
-void sShadow::setSpotShadowMapType(u32 type) {
-    if (mResourceGroup[0].mShadowMapType != type) {
-        mResourceGroup[0].mShadowMapType = type;
-        mResourceGroup[0].releaseResources();
-        mResourceGroup[0].acquireResources();
-    }
-}
-
-u32 sShadow::getSpotShadowMapType() const {
-    return mResourceGroup[0].mShadowMapType;
-}
-
-void sShadow::setPointShadowMapSize(u32 size) {
-    mResourceGroup[RESOURCE_TYPE_POINT].setShadowMapSize(size);
-}
-
-u32 sShadow::getPointShadowMapSize() const {
-    return mResourceGroup[1].mShadowMapSize;
-}
-
-void sShadow::setPointShadowMapType(u32 type) {
-    if (mResourceGroup[1].mShadowMapType != type) {
-        mResourceGroup[1].mShadowMapType = type;
-        mResourceGroup[1].releaseResources();
-        mResourceGroup[1].acquireResources();
-    }
-}
-
-u32 sShadow::getPointShadowMapType() const {
-    return mResourceGroup[1].mShadowMapType;
-}
-
-sShadow* sShadow::mpInstance;
-
-MtObject* sShadow::MyDTI::newInstance() const {
-    return new (16u) sShadow(64u);
-}
-
-const MtDTI& sShadow::ResourceGroup::getDTI() const {
-    return sShadow::ResourceGroup::DTI;
-}
-
-sShadow::ResourceGroup::~ResourceGroup() {
-    releaseResources();
-}
-
-void sShadow::ResourceGroup::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mResourceType", &mResourceType, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "resource", reinterpret_cast<MT_MFUNC>(&::sShadow::ResourceGroup::getResource), reinterpret_cast<MT_MFUNC>(&::sShadow::ResourceGroup::setResource), 163u, reinterpret_cast<MT_MFUNC>(&::sShadow::ResourceGroup::getResourceNumber), reinterpret_cast<MT_MFUNC>(&::sShadow::ResourceGroup::setResourceNumber));
-}
-
-MtUI* sShadow::ResourceGroup::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void sShadow::ResourceGroup::setResourceNumber(u32 num) {
-    if (mResourceNum != ((num <= 16u) ? num : 16u)) {
-        releaseResources();
-        mResourceNum = (num <= 16u) ? num : 16u;
-        acquireResources();
-    }
-}
-
-u32 sShadow::ResourceGroup::getResourceNumber() const {
-    return mResourceNum;
-}
-
-__attribute__((weak)) void sShadow::ResourceGroup::acquireResources() {
-    DDON_STUB("sShadow::ResourceGroup::acquireResources")
-    /* stub */
-}
-
-void sShadow::ResourceGroup::releaseResources() {
-    if (mInitialized) {
-        for (u32 i = 0; i < 16; i++) {
-            if (mResources[i] != nullptr) {
-                mResources[i]->release();
-                delete mResources[i];
-                mResources[i] = nullptr;
-            }
-        }
-        mSystem->releaseAllNodeVCResource();
-        for (u32 i = 0; i < 32; i++) {
-            if (mResViewConsistent[i] != nullptr) {
-                mResViewConsistent[i]->release();
-                delete mResViewConsistent[i];
-                mResViewConsistent[i] = nullptr;
-            }
-            mAllocTable[i] = 0xFFFFFFFFu;
-        }
-        mVcrIndex = 0;
-        if (mSharedTexture.mRenderTarget != nullptr) {
-            mSharedTexture.mRenderTarget->release();
-            mSharedTexture.mRenderTarget = nullptr;
-        }
-        if (mSharedTexture.mDepthStencil != nullptr) {
-            mSharedTexture.mDepthStencil->release();
-            mSharedTexture.mDepthStencil = nullptr;
-        }
-        mInitialized = false;
-    }
-}
-
-const sShadow::Resource* sShadow::ResourceGroup::getResource(u32 index) const {
-    if (index < mResourceNum) {
-        return mResources[index];
-    } else {
-        return nullptr;
-    }
-}
-
-void sShadow::ResourceGroup::setResource(sShadow::Resource*, u32 index) {
-}
-
-MtObject* sShadow::ResourceGroup::MyDTI::newInstance() const {
-    return new (16u) sShadow::ResourceGroup;
+const MtDTI& cShadowPriorityState::getDTI() const {
+    return cShadowPriorityState::DTI;
 }
 
 const MtDTI& sShadow::Resource::getDTI() const {
     return sShadow::Resource::DTI;
 }
 
-void sShadow::Resource::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mDepthMap", reinterpret_cast<MtObject* *>(&mDepthMap), 3u, 0u);
-}
-
-MtUI* sShadow::Resource::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* sShadow::Resource::MyDTI::newInstance() const {
-    return new (16u) sShadow::Resource;
-}
-
 const MtDTI& sShadow::ViewConsistentResource::getDTI() const {
     return sShadow::ViewConsistentResource::DTI;
 }
 
-void sShadow::ViewConsistentResource::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mDepthMapCache", reinterpret_cast<MtObject* *>(&mDepthMapCache), 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDepthStencilMapCache", reinterpret_cast<MtObject* *>(&mDepthStencilMapCache), 3u, 0u);
-}
-
-MtUI* sShadow::ViewConsistentResource::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* sShadow::ViewConsistentResource::MyDTI::newInstance() const {
-    return new (16u) sShadow::ViewConsistentResource;
+const MtDTI& sShadow::ResourceGroup::getDTI() const {
+    return sShadow::ResourceGroup::DTI;
 }
 
 const MtDTI& sShadow::Node::getDTI() const {
     return sShadow::Node::DTI;
-}
-
-sShadow::Node::~Node() {
-    for (u32 i = 0; i < 8; i++) {
-        if (mpState[i] != nullptr) {
-            delete mpState[i];
-            mpState[i] = nullptr;
-        }
-    }
-    releaseVCRes();
-}
-
-void sShadow::Node::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mpShadow", reinterpret_cast<MtObject* *>(&mpShadow), 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpState", reinterpret_cast<MtObject* *>(&mpState[0]), 34u, 8u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpVCResource", reinterpret_cast<MtObject* *>(&mpVCResource), 3u, 0u);
-}
-
-MtUI* sShadow::Node::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void sShadow::Node::updatePriority(const sShadow& system, const sShadow::Context& context, u32 viewNum) {
-    if (viewNum < 8) {
-        if (mpState[viewNum] == nullptr) {
-            cShadowPriorityState* state = nullptr;
-            uShadow* unit = mpShadow;
-            if (unit != nullptr) {
-                switch (unit->getShadowType()) {
-                case uShadow::SHADOW_TYPE_SPOT:
-                case uShadow::SHADOW_TYPE_POINT:
-                    state = new (16u) cShadowPriorityState();
-                }
-            }
-            mpState[viewNum] = state;
-        }
-        if (mpState[viewNum] != nullptr) {
-            mpState[viewNum]->updatePriority(system, context, mpShadow, viewNum);
-        }
-    }
-}
-
-MtObject* sShadow::Node::MyDTI::newInstance() const {
-    return new (16u) sShadow::Node;
-}
-
-__attribute__((weak)) void sShadow::Context::updateView(u32 viewNum) {
-    DDON_STUB("sShadow::Context::updateView")
-    /* stub */
-}
-
-u32 sShadow::Parameter::getShadowMapSize() const {
-    if (mpResource != nullptr) {
-        return mpResource->mShadowMapSize;
-    } else {
-        return 128;
-    }
-}
-
-u32 sShadow::Parameter::getShadowMapType() const {
-    if (mpResource != nullptr) {
-        return mpResource->mShadowMapType;
-    } else {
-        return 0;
-    }
-}
-
-nDraw::Texture* sShadow::Parameter::getDepthMap() const {
-    if (mpResource != nullptr) {
-        return mpResource->mDepthMap;
-    } else {
-        return nullptr;
-    }
-}
-
-nDraw::Texture* sShadow::Parameter::getTempMap() const {
-    if (mpResource != nullptr) {
-        return mpResource->mTempMap;
-    } else {
-        return nullptr;
-    }
-}
-
-nDraw::Texture* sShadow::Parameter::getDepthStencilMap() const {
-    if (mpResource != nullptr) {
-        return mpResource->mDepthStencilMap;
-    } else {
-        return nullptr;
-    }
-}
-
-nDraw::Texture* sShadow::Parameter::getDepthMapCache() const {
-    if (mpNode != nullptr) {
-        if (mpNode->mpVCResource != nullptr) {
-            return mpNode->mpVCResource->mDepthMapCache;
-        }
-    }
-    return nullptr;
-}
-
-nDraw::Texture* sShadow::Parameter::getDepthStencilMapCache() const {
-    if (mpNode != nullptr) {
-        if (mpNode->mpVCResource != nullptr) {
-            return mpNode->mpVCResource->mDepthStencilMapCache;
-        }
-    }
-    return nullptr;
-}
-
-f32 sShadow::Parameter::getAttenuation() const {
-    if (mpNode != nullptr) {
-        if (mViewNum <= 7u) {
-            if (mpNode->mpState[mViewNum] != nullptr) {
-                if (mpNode->mpShadow != nullptr) {
-                    if (mpNode->mpShadow->mManagedType != 1) {
-                        return mpNode->mpState[mViewNum]->mAttenuationDistance * mpNode->mpState[mViewNum]->mAttenuationFade;
-                    } else {
-                        return mpNode->mpState[mViewNum]->mAttenuationDistance;
-                    }
-                } else {
-                    return 0.0f;
-                }
-            } else {
-                return 0.0f;
-            }
-        } else {
-            return 0.0f;
-        }
-    } else {
-        return 0.0f;
-    }
-}
-
-bool sShadow::Parameter::isExecution() const {
-    if (mpNode != nullptr) {
-        if (mViewNum <= 7u) {
-            if (mpNode->mpState[mViewNum] != nullptr) {
-                if ((mpNode->mpState[mViewNum]->mVisibleHistory & 1u) != 0) {
-                    return (mpNode->mpState[mViewNum]->mOcclusionVisibleHistory & 31u) != 0;
-                }
-            }
-        }
-    }
-    return false;
 }
 
 inline cShadowPriorityState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1358,6 +1460,27 @@ inline uintptr sShadow::AllocShadowCacheID(const uintptr req_cache_id) {
         mpInstance->mpShadowCacheIDList[entryNo] = cache_id;
     }
     return cache_id;
+}
+
+inline const sShadow::Resource* sShadow::getResource(const sShadow::Bundle& bundle) {
+    // unproven
+    u32 t = 0;
+    uShadow* shadow = bundle.getShadowUnit();
+    if (shadow == nullptr) {
+        return nullptr;
+    }
+    switch (shadow->getShadowType()) {
+    case uShadow::SHADOW_TYPE_SPOT:
+        t = 0;
+        break;
+    case uShadow::SHADOW_TYPE_POINT:
+        t = 1;
+        break;
+    default:
+        return nullptr;
+    }
+    const sShadow::Resource* res = mResourceGroup[t].getResource(bundle.getResourceIndex());
+    return res;
 }
 
 inline void sShadow::releaseAllNodeVCResource() {

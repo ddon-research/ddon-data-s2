@@ -11,8 +11,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sInputText::getDTI() const {
-    return sInputText::DTI;
+inline sInputText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sInputText::MyDTI sInputText::DTI("sInputText", &::cSystem::DTI, 65200ul, 0u, 0u);
+
+sInputText* sInputText::mpInstance;
+
+__attribute__((flatten)) MtObject* sInputText::MyDTI::newInstance() const {
+    return new (16u) sInputText;
 }
 
 sInputText::sInputText() : mMode(static_cast<sInputText::MODE>(0)), mCharCountMax(1u), mKeyboardHook(static_cast<cInputTextKeyboardHook*>(nullptr)), mCaretReset(false), mIsPassword(false), mCaretTimer(0u), mDeltaTime(0u), mCaretBlinkTime(0u), mPrevTimer(0ul) {
@@ -22,15 +28,15 @@ sInputText::~sInputText() {
     sInputText::mpInstance = nullptr;
 }
 
-void sInputText::move() {
-}
-
 void sInputText::createProperty(MtPropertyList& s) {
     this->cSystem::createProperty(s);
 }
 
 MtUI* sInputText::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
+}
+
+void sInputText::move() {
 }
 
 bool sInputText::startInput(MT_CWSTR initText, u32 maxCharacterCount, sInputText::MODE mode, bool isImeOn, bool isPassword, cInputTextKeyboardHook* keyboardHook) {
@@ -72,9 +78,25 @@ u32 sInputText::getCaretBlinkTime() const {
     return 1000;
 }
 
-__attribute__((weak)) void sInputText::updateCaret() {
-    DDON_STUB("sInputText::updateCaret")
-    /* stub */
+void sInputText::updateCaret() {
+    if (isState(STATE_INPUT)) {
+        if (mCaretReset) {
+            mPrevTimer = 0;
+            mCaretBlinkTime = getCaretBlinkTime();
+            mCaretTimer = mCaretBlinkTime;
+            mCaretReset = false;
+            mContext.mCaretDisp = true;
+        } else {
+            updateDeltaTime();
+            if (mCaretTimer <= mDeltaTime) {
+                mCaretTimer = getCaretBlinkTime();
+                mCaretBlinkTime = mCaretTimer;
+                mContext.mCaretDisp = !mContext.mCaretDisp;
+            } else {
+                mCaretTimer -= mDeltaTime;
+            }
+        }
+    }
 }
 
 bool sInputText::processKeyEscape() {
@@ -87,13 +109,7 @@ bool sInputText::processKeyEnter() {
     return true;
 }
 
-inline sInputText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sInputText::MyDTI sInputText::DTI("sInputText", &::cSystem::DTI, 65200ul, 0u, 0u);
-
-sInputText* sInputText::mpInstance;
-
-__attribute__((flatten)) MtObject* sInputText::MyDTI::newInstance() const {
-    return new (16u) sInputText;
+const MtDTI& sInputText::getDTI() const {
+    return sInputText::DTI;
 }
 

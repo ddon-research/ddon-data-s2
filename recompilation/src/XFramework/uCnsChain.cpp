@@ -35,11 +35,23 @@
 #define DDON_STUB(name)
 #endif
 
+inline uCnsChain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsChain::MyDTI uCnsChain::DTI("uCnsChain", &::uConstraint::DTI, 5248ul, 0u, 0u);
+
+inline uCnsChain::cCnsChild::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsChain::cCnsChild::MyDTI uCnsChain::cCnsChild::DTI("uCnsChain::cCnsChild", &::uConstraint::DTI, 168ul, 0u, 2u);
+
+MtObject* uCnsChain::MyDTI::newInstance() const {
+    return new (16u) uCnsChain;
+}
+
 void uCnsChain::usage() {
 }
 
-const MtDTI& uCnsChain::getDTI() const {
-    return uCnsChain::DTI;
+MtObject* uCnsChain::cCnsChild::MyDTI::newInstance() const {
+    return new (16u) uCnsChain::cCnsChild;
 }
 
 uCnsChain::uCnsChain() {
@@ -100,9 +112,94 @@ uCnsChain::uCnsChain() {
     mpDependJoints = nullptr;
 }
 
-__attribute__((noinline)) uCnsChain::~uCnsChain() {
-    DDON_STUB("uCnsChain::~uCnsChain")
-    /* stub */
+uCnsChain::~uCnsChain() {
+    setChainResource(nullptr);
+    setColResource(nullptr);
+    if (mpColliderNode != nullptr) {
+        delete mpColliderNode;
+        mpColliderNode = nullptr;
+    }
+    releaseBuffer();
+}
+
+void uCnsChain::setChainResource(rChain* pResource) {
+    if (mpChain != nullptr) {
+        mpChain->release();
+        mpChain = nullptr;
+        for (u32 i = 0; i < mCP.mChainInfoNum; i++) {
+            if (mpJointWork[i] != nullptr) {
+                delete[] mpJointWork[i];
+                mpJointWork[i] = nullptr;
+            }
+        }
+        uCnsChain::getAllocator()->memFree(mpJointWork);
+        mpJointWork = nullptr;
+        mCP.mChainInfoNum = 0;
+    }
+    mpChain = pResource;
+    if (mpChain != nullptr) {
+        mpChain->addRef();
+        mCP.mChainInfoNum = mpChain->getChainInfoNum();
+        mpJointWork = static_cast<nChain::JointWork**>(uCnsChain::getAllocator()->memAlloc(sizeof(nChain::JointWork*) * mCP.mChainInfoNum, 16));
+        if (mpJointWork == nullptr) {
+            mForcedInvalid = true;
+            return;
+        }
+        for (u32 i = 0; i < mCP.mChainInfoNum; i++) {
+            nChain::ChainInfo* chain_info = &mpChain->getChainInfo(0)[i];
+            mpJointWork[i] = new nChain::JointWork[chain_info->joint_info_num];
+            if (mpJointWork[i] == nullptr) {
+                mForcedInvalid = true;
+                return;
+            }
+        }
+        mChainTimeStamp = mpChain->getTimeStamp();
+        reset();
+    }
+}
+
+void uCnsChain::setColResource(rChainCol* pResource) {
+    if (mpCollision != nullptr) {
+        mpCollision->release();
+        mpCollision = nullptr;
+        delete[] mpCollisionWork;
+        mpCollisionWork = nullptr;
+        mCP.mColInfoNum = 0;
+    }
+    mpCollision = pResource;
+    if (mpCollision != nullptr) {
+        mpCollision->addRef();
+        mCP.mColInfoNum = mpCollision->getColInfoNum();
+        mColTimeStamp = mpCollision->getTimeStamp();
+        if (mCP.mColInfoNum != 0) {
+            mpCollisionWork = new nChain::CollisionWork[mCP.mColInfoNum];
+            setupCollisionWork();
+        }
+    }
+}
+
+void uCnsChain::releaseBuffer() {
+    if (mpCloneBuff != nullptr) {
+        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpCloneBuff));
+        mpCloneBuff = nullptr;
+    }
+    if (mpWBBuff != nullptr) {
+        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpWBBuff));
+        mpWBBuff = nullptr;
+    }
+    if (mpJointBaseMatrix != nullptr) {
+        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpJointBaseMatrix));
+        mpJointBaseMatrix = nullptr;
+    }
+    if (mpJointInvBaseMatrix != nullptr) {
+        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpJointInvBaseMatrix));
+        mpJointInvBaseMatrix = nullptr;
+    }
+    if (mpJointNoTag == nullptr) {
+        return;
+    }
+    MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpJointNoTag));
+    mpJointNoTag = nullptr;
 }
 
 void uCnsChain::kill() {
@@ -110,120 +207,42 @@ void uCnsChain::kill() {
     this->uConstraint::kill();
 }
 
-void uCnsChain::move() {
-    if (!mForcedInvalid) {
-        rChain* v0_1 = mpChain;
-        if (v0_1 == nullptr) {
-            goto region_fe56f5;
-        } else {
-            if (v0_1->mTimeStamp == mChainTimeStamp) {
-                if ((v0_1->mState & 34u) == 0) {
-                    goto region_fe56f5;
-                }
-            }
+void uCnsChain::deleteConstraint() {
+    if (mppCnsChildlen == nullptr) {
+        if (mpDependJoints != nullptr) {
+            MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpDependJoints));
+            mpDependJoints = nullptr;
+            mDependJointNum = 0;
         }
-        setChainResource(v0_1);
-        region_fe56f5:;
-        rChainCol* v2_3 = mpCollision;
-        if (v2_3 != nullptr) {
-            if (v2_3->mTimeStamp == mColTimeStamp) {
-                if ((v2_3->mState & 34u) == 0) {
-                    goto region_fe571d;
-                }
-            }
-        } else {
-            goto region_fe571d;
-        }
-        setColResource(v2_3);
-        region_fe571d:;
-        uModel* v4_1;
-        if (mpModel == nullptr) {
-            v4_1 = nullptr;
-        } else {
-            if ((mpModel->mBeFlag - 1u) <= 1u) {
-                v4_1 = mpModel;
-            } else {
-                mpModel = nullptr;
-                v4_1 = nullptr;
-            }
-        }
-        if (v4_1 != mpModelOld) {
-            remove();
-            reset();
-            mpModelOld = mpModel;
-        }
-        if (mpCollision == nullptr) {
-            mStaticColEnable = false;
-        }
-        uModel* v7_1;
-        if (mpColModel == nullptr) {
-            v7_1 = nullptr;
-        } else {
-            if ((mpColModel->mBeFlag - 1u) <= 1u) {
-                v7_1 = mpColModel;
-            } else {
-                mpColModel = nullptr;
-                v7_1 = nullptr;
-            }
-        }
-        if (v7_1 != mpColModelOld) {
-            reset();
-            mpColModelOld = mpColModel;
-        }
-        updateBoundingAABB();
-        if (mColliderCollision) {
-            mIntersectedColliderNum = 0;
-            (sCollision::mpInstance)->mCollider.sCollision::Collider::entryNode(mpColliderNode, mColliderType);
-            (sCollision::mpInstance)->mCollider.sCollision::Collider::enumContact(mpColliderNode, mColliderType, static_cast<MtObject*>(this), reinterpret_cast<sCollision::OBJ_FUNC>(&::uCnsChain::colliderContactCallback), 0u, 0u);
-        }
-        mAdjustFirst = true;
+        return;
     }
-}
-
-void uCnsChain::moveAfter() {
-}
-
-void uCnsChain::draw(cDraw* pdraw) {
-}
-
-MtUI* uCnsChain::createUI(MtProperty& prop) {
-    return this->uConstraint::createUI(prop);
-}
-
-void uCnsChain::createProperty(MtPropertyList& s) {
-    this->uConstraint::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mForcedInvalid", &mForcedInvalid, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mGravity", &mCP.mGravity, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mSpeedDump", &mCP.mSpeedDump, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mChainInfoNum", &mCP.mChainInfoNum, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpChain", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsChain::getChainResource), reinterpret_cast<MT_MFUNC>(&::uCnsChain::setChainResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "Restart", static_cast<MT_MFUNC>(&::uCnsChain::reset), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Stabilize", static_cast<MT_MFUNC32>(&::uCnsChain::stabilize), 0u, 64u);
-    s << MtProperty(static_cast<MtObject*>(this), "StabilizeForDemo", static_cast<MT_MFUNC32>(&::uCnsChain::stabilizeForDemo), 0u, 16u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mTransApplyWorld", &mCP.mTransApplyWorld, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mExforceFlag", &mCP.mExforceFlag, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mExforceApplyWorld", &mCP.mExforceApplyWorld, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mRandomDumpingFlag", &mCP.mRandomDumpingFlag, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mSolve", &mCP.mSolve, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mMotionBlendRatio", &mCP.mMotionBlendRatio, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mTimeScale", &mCP.mTimeScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mLooseRange", &mCP.mLooseRange, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mBendRegistRatio", &mCP.mBendRegistRatio, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mRandomForceStep", &mCP.mRandomForceStep, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mRandomExforce", &mCP.mRandomExforce, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mConstantExforce", &mCP.mConstantExforce, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mScrCollision", &mScrCollision, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSbcType", &mSbcType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSbcFilter", &mSbcFilter, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStaticColEnable", &mStaticColEnable, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mColliderCollision", reinterpret_cast<MT_MFUNC>(&::uCnsChain::getColliderCollision), reinterpret_cast<MT_MFUNC>(&::uCnsChain::setColliderCollision), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mpColliderNode", reinterpret_cast<MtObject* *>(&mpColliderNode), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mColliderFilter", &mColliderFilter, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mColliderType", &mColliderType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpColModel", reinterpret_cast<MtObject* *>(&mpColModel), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpCollision", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsChain::getColResource), reinterpret_cast<MT_MFUNC>(&::uCnsChain::setColResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mCP.mColInfoNum", &mCP.mColInfoNum, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mChainJob", static_cast<MtObject*>(&mChainJob), 0u, 0u);
+    if (mCnsNum == 0) {
+        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mppCnsChildlen));
+        mppCnsChildlen = nullptr;
+        mCnsNum = 0;
+        if (mpDependJoints != nullptr) {
+            MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpDependJoints));
+            mpDependJoints = nullptr;
+            mDependJointNum = 0;
+        }
+        return;
+    }
+    unsigned int i3 = 0;
+    do {
+        mppCnsChildlen[i3]->uConstraint::removeConstraint();
+        if (mppCnsChildlen[i3] != nullptr) {
+            delete mppCnsChildlen[i3];
+        }
+        i3 += 1u;
+    } while (i3 < mCnsNum);
+    MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mppCnsChildlen));
+    mppCnsChildlen = nullptr;
+    mCnsNum = 0;
+    if (mpDependJoints != nullptr) {
+        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpDependJoints));
+        mpDependJoints = nullptr;
+        mDependJointNum = 0;
+    }
 }
 
 void uCnsChain::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -259,78 +278,44 @@ void uCnsChain::applyWorldOffset(const MtVector3& offset, const MtVector3& absol
     }
 }
 
-__attribute__((weak)) void uCnsChain::updateJoint() {
-    DDON_STUB("uCnsChain::updateJoint")
-    /* stub */
+MtUI* uCnsChain::createUI(MtProperty& prop) {
+    return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsChain::updateAllJoint() {
-    DDON_STUB("uCnsChain::updateAllJoint")
-    /* stub */
-}
-
-void uCnsChain::releaseBuffer() {
-    if (mpCloneBuff != nullptr) {
-        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpCloneBuff));
-        mpCloneBuff = nullptr;
-    }
-    if (mpWBBuff != nullptr) {
-        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpWBBuff));
-        mpWBBuff = nullptr;
-    }
-    if (mpJointBaseMatrix != nullptr) {
-        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpJointBaseMatrix));
-        mpJointBaseMatrix = nullptr;
-    }
-    if (mpJointInvBaseMatrix != nullptr) {
-        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpJointInvBaseMatrix));
-        mpJointInvBaseMatrix = nullptr;
-    }
-    if (mpJointNoTag == nullptr) {
-        return;
-    }
-    MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpJointNoTag));
-    mpJointNoTag = nullptr;
-}
-
-uModel* uCnsChain::getModel() {
-    return mpModel;
-}
-
-__attribute__((weak)) void uCnsChain::setupJointBuff(uModel* ref_model) {
-    DDON_STUB("uCnsChain::setupJointBuff")
-    /* stub */
-}
-
-__attribute__((weak)) void uCnsChain::blendRotationByWMat() {
-    DDON_STUB("uCnsChain::blendRotationByWMat")
-    /* stub */
-}
-
-__attribute__((weak)) void uCnsChain::blendRotationByQuat() {
-    DDON_STUB("uCnsChain::blendRotationByQuat")
-    /* stub */
-}
-
-void uCnsChain::setModel(uModel* pModel) {
-    if (pModel == mpModel) {
-        return;
-    }
-    mpModelOld = mpModel;
-    this->uConstraint::setModel(pModel);
-    if (pModel == nullptr) {
-        return;
-    }
-    if (mpModel == mpModelOld) {
-        return;
-    }
-    setupJointBuff(mpModel);
-    setupJointWork();
-}
-
-__attribute__((weak)) void uCnsChain::setChainResource(rChain* pResource) {
-    DDON_STUB("uCnsChain::setChainResource")
-    /* stub */
+void uCnsChain::createProperty(MtPropertyList& s) {
+    this->uConstraint::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mForcedInvalid", &mForcedInvalid, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mGravity", &mCP.mGravity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mSpeedDump", &mCP.mSpeedDump, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mChainInfoNum", &mCP.mChainInfoNum, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpChain", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsChain::getChainResource), reinterpret_cast<MT_MFUNC>(&::uCnsChain::setChainResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "Restart", static_cast<MT_MFUNC>(&::uCnsChain::reset), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Stabilize", static_cast<MT_MFUNC32>(&::uCnsChain::stabilize), 0u, 64u);
+    s << MtProperty(static_cast<MtObject*>(this), "StabilizeForDemo", static_cast<MT_MFUNC32>(&::uCnsChain::stabilizeForDemo), 0u, 16u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mTransApplyWorld", &mCP.mTransApplyWorld, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mExforceFlag", &mCP.mExforceFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mExforceApplyWorld", &mCP.mExforceApplyWorld, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mRandomDumpingFlag", &mCP.mRandomDumpingFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mSolve", &mCP.mSolve, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mMotionBlendRatio", &mCP.mMotionBlendRatio, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mTimeScale", &mCP.mTimeScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mLooseRange", &mCP.mLooseRange, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mBendRegistRatio", &mCP.mBendRegistRatio, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mRandomForceStep", &mCP.mRandomForceStep, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mRandomExforce", &mCP.mRandomExforce, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mConstantExforce", &mCP.mConstantExforce, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScrCollision", &mScrCollision, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSbcType", &mSbcType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSbcFilter", &mSbcFilter, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStaticColEnable", &mStaticColEnable, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mColliderCollision", reinterpret_cast<MT_MFUNC>(&::uCnsChain::getColliderCollision), reinterpret_cast<MT_MFUNC>(&::uCnsChain::setColliderCollision), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mpColliderNode", reinterpret_cast<MtObject* *>(&mpColliderNode), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColliderFilter", &mColliderFilter, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColliderType", &mColliderType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpColModel", reinterpret_cast<MtObject* *>(&mpColModel), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpCollision", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsChain::getColResource), reinterpret_cast<MT_MFUNC>(&::uCnsChain::setColResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mCP.mColInfoNum", &mCP.mColInfoNum, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mChainJob", static_cast<MtObject*>(&mChainJob), 0u, 0u);
 }
 
 static auto ddon_emit_0x01b66e00 __attribute__((used)) = &uCnsChain::getChainResource;
@@ -407,12 +392,7 @@ void uCnsChain::stabilizeForDemo(u32 wait_cnt) {
     mCP.mStabilizeCtr = wait_cnt;
 }
 
-__attribute__((weak)) void uCnsChain::setColResource(rChainCol* pResource) {
-    DDON_STUB("uCnsChain::setColResource")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b66f10 __attribute__((used)) = &uCnsChain::getColResource;
+static auto ddon_emit_0x01b66e10 __attribute__((used)) = &uCnsChain::getColliderCollision;
 
 void uCnsChain::setColliderCollision(bool flag) {
     if (flag) {
@@ -448,26 +428,62 @@ void uCnsChain::setColliderCollision(bool flag) {
     }
 }
 
-static auto ddon_emit_0x01b66e10 __attribute__((used)) = &uCnsChain::getColliderCollision;
+static auto ddon_emit_0x01b66f10 __attribute__((used)) = &uCnsChain::getColResource;
 
-__attribute__((weak)) void uCnsChain::setupJointWork() {
-    DDON_STUB("uCnsChain::setupJointWork")
-    /* stub */
+void uCnsChain::setupJointBuff(uModel* ref_model) {
+    mpModel = ref_model;
+    releaseBuffer();
+    if (!ref_model) {
+        mJointNum = 0;
+        return;
+    }
+    mJointNum = ref_model->mJointNum;
+    mpCloneBuff = static_cast<nJointAnimator::JA_JOINT_BUFF*>(MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memAlloc(sizeof(nJointAnimator::JA_JOINT_BUFF) * mJointNum, 16));
+    mpWBBuff = static_cast<nJointAnimator::JA_JOINT_BUFF*>(MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memAlloc(sizeof(nJointAnimator::JA_JOINT_BUFF) * mJointNum, 16));
+    mpJointBaseMatrix = static_cast<MtMatrix*>(MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memAlloc(sizeof(MtMatrix) * mJointNum, 16));
+    mpJointInvBaseMatrix = static_cast<MtMatrix*>(MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memAlloc(sizeof(MtMatrix) * mJointNum, 16));
+    mpJointNoTag = static_cast<u8*>(MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memAlloc(256, 16));
+    if (!mpCloneBuff || !mpWBBuff || !mpJointBaseMatrix || !mpJointInvBaseMatrix || !mpJointNoTag) {
+        mForcedInvalid = true;
+        return;
+    }
+    for (s32 i = 0; i < 256; i++) {
+        mpJointNoTag[i] = ref_model->mJointTable[i];
+    }
+    for (u32 i = 0; i < mJointNum; i++) {
+        mpJointBaseMatrix[i] = ref_model->getModel() ? ref_model->getModel()->mLmat[i] : MtMatrix::Identity;
+        mpJointInvBaseMatrix[i] = ref_model->getModel() ? ref_model->getModel()->mImat[i] : MtMatrix::Identity;
+    }
 }
 
-__attribute__((weak)) void uCnsChain::chainMove(u32 chain_no) {
-    DDON_STUB("uCnsChain::chainMove")
-    /* stub */
+void uCnsChain::blendRotationByWMat() {
+    if (!mAvailable) {
+        return;
+    }
+    MtMatrix rot;
+    for (u32 i = 0; i < mJointNum; i++) {
+        MtMatrix isc_mtx;
+        isc_mtx.setScale(mpCloneBuff[i].joint_scale);
+        rot = isc_mtx * mpJointInvBaseMatrix[i] * mpWBBuff[i].joint_wmat;
+        mpWBBuff[i].joint_quat.setRotationMatrix(rot);
+    }
+    blendRotationByQuat();
 }
 
-__attribute__((weak)) void uCnsChain::restrictAngle(u32 chain_no) {
-    DDON_STUB("uCnsChain::restrictAngle")
-    /* stub */
+void uCnsChain::blendRotationByQuat() {
+    if (mAvailable) {
+        MtQuaternion qt;
+        MtMatrix rot;
+        for (u32 i = 0; i < mJointNum; i++) {
+            qt = MtQuaternion::slerp(mpWBBuff[i].joint_quat, MtQuaternion::Identity, mBlendRatio);
+            mpWBBuff[i].joint_quat = qt * mpCloneBuff[i].joint_quat;
+            rot.setRotateQuaternion(qt);
+            mpWBBuff[i].joint_wmat = mpCloneBuff[i].joint_wmat * rot;
+        }
+    }
 }
 
-__attribute__((weak)) void uCnsChain::updateWorldMatrix(u32 chain_no) {
-    DDON_STUB("uCnsChain::updateWorldMatrix")
-    /* stub */
+void uCnsChain::writeBackWMat() {
 }
 
 __attribute__((weak)) void uCnsChain::setupCollisionWork() {
@@ -475,9 +491,52 @@ __attribute__((weak)) void uCnsChain::setupCollisionWork() {
     /* stub */
 }
 
-__attribute__((weak)) void uCnsChain::setCollisionDelta() {
-    DDON_STUB("uCnsChain::setCollisionDelta")
+__attribute__((weak)) void uCnsChain::setupJointWork() {
+    DDON_STUB("uCnsChain::setupJointWork")
     /* stub */
+}
+
+__attribute__((weak)) void uCnsChain::updateAllJoint() {
+    DDON_STUB("uCnsChain::updateAllJoint")
+    /* stub */
+}
+
+__attribute__((weak)) void uCnsChain::setupConstraint() {
+    DDON_STUB("uCnsChain::setupConstraint")
+    /* stub */
+}
+
+void uCnsChain::updateBoundingAABB() {
+    if (!mScrCollision && !mColliderCollision) {
+        return;
+    }
+    
+    MtVector3 max_v(-FLT_MAX, -FLT_MAX, -FLT_MAX);
+    MtVector3 min_v(FLT_MAX, FLT_MAX, FLT_MAX);
+    for (u32 chain_no = 0; chain_no < mCP.mChainInfoNum; chain_no++) {
+        nChain::ChainInfo* chain_info = mpChain->getChainInfo(chain_no);
+        nChain::JointInfo* jnt_info = reinterpret_cast<nChain::JointInfo*>(chain_info->joint_info_offset + reinterpret_cast<uintptr_t>(chain_info));
+        nChain::JointWork* jw = mpJointWork[chain_no];
+        for (u32 jnt_no = 0; jnt_no < chain_info->joint_info_num; jnt_no++) {
+            MtVector3 pos_max(jnt_info[jnt_no].col_radius + jw[jnt_no].mPos.x, jnt_info[jnt_no].col_radius + jw[jnt_no].mPos.y, jnt_info[jnt_no].col_radius + jw[jnt_no].mPos.z);
+            MtVector3 pos_min(jw[jnt_no].mPos.x - jnt_info[jnt_no].col_radius, jw[jnt_no].mPos.y - jnt_info[jnt_no].col_radius, jw[jnt_no].mPos.z - jnt_info[jnt_no].col_radius);
+            max_v.x = max_v.x > pos_max.x ? max_v.x : pos_max.x;
+            max_v.y = max_v.y > pos_max.y ? max_v.y : pos_max.y;
+            max_v.z = max_v.z > pos_max.z ? max_v.z : pos_max.z;
+            min_v.x = min_v.x < pos_min.x ? min_v.x : pos_min.x;
+            min_v.y = min_v.y < pos_min.y ? min_v.y : pos_min.y;
+            min_v.z = min_v.z < pos_min.z ? min_v.z : pos_min.z;
+        }
+    }
+    
+    mBoundingAABB.mAABB.minpos = min_v;
+    mBoundingAABB.mAABB.maxpos = max_v;
+    
+    if (mScrCollision) {
+        sCollision::Param param(0x7fffffff, 0x3fffffff, nullptr, 0, 10, nullptr, true, 1, 0, true);
+        param.setCollisionTarget(mSbcType, mSbcFilter, 1, true);
+        sCollision::getInstance()->correctTraverse(mBoundingAABB, mPreTraverseInfo, param);
+    }
 }
 
 void uCnsChain::update2FinalCollision() {
@@ -502,23 +561,131 @@ void uCnsChain::update2FinalCollision() {
     }
 }
 
+void uCnsChain::draw(cDraw* pdraw) {
+}
+
+__attribute__((weak)) void uCnsChain::updateJoint() {
+    DDON_STUB("uCnsChain::updateJoint")
+    /* stub */
+}
+
+__attribute__((weak)) void uCnsChain::setCollisionDelta() {
+    DDON_STUB("uCnsChain::setCollisionDelta")
+    /* stub */
+}
+
+void uCnsChain::move() {
+    if (!mForcedInvalid) {
+        rChain* v0_1 = mpChain;
+        if (v0_1 == nullptr) {
+            goto region_fe56f5;
+        } else {
+            if (v0_1->mTimeStamp == mChainTimeStamp) {
+                if ((v0_1->mState & 34u) == 0) {
+                    goto region_fe56f5;
+                }
+            }
+        }
+        setChainResource(v0_1);
+        region_fe56f5:;
+        rChainCol* v2_3 = mpCollision;
+        if (v2_3 != nullptr) {
+            if (v2_3->mTimeStamp == mColTimeStamp) {
+                if ((v2_3->mState & 34u) == 0) {
+                    goto region_fe571d;
+                }
+            }
+        } else {
+            goto region_fe571d;
+        }
+        setColResource(v2_3);
+        region_fe571d:;
+        uModel* v4_1;
+        if (mpModel == nullptr) {
+            v4_1 = nullptr;
+        } else {
+            if ((mpModel->mBeFlag - 1u) <= 1u) {
+                v4_1 = mpModel;
+            } else {
+                mpModel = nullptr;
+                v4_1 = nullptr;
+            }
+        }
+        if (v4_1 != mpModelOld) {
+            remove();
+            reset();
+            mpModelOld = mpModel;
+        }
+        if (mpCollision == nullptr) {
+            mStaticColEnable = false;
+        }
+        uModel* v7_1;
+        if (mpColModel == nullptr) {
+            v7_1 = nullptr;
+        } else {
+            if ((mpColModel->mBeFlag - 1u) <= 1u) {
+                v7_1 = mpColModel;
+            } else {
+                mpColModel = nullptr;
+                v7_1 = nullptr;
+            }
+        }
+        if (v7_1 != mpColModelOld) {
+            reset();
+            mpColModelOld = mpColModel;
+        }
+        updateBoundingAABB();
+        if (mColliderCollision) {
+            mIntersectedColliderNum = 0;
+            (sCollision::mpInstance)->mCollider.sCollision::Collider::entryNode(mpColliderNode, mColliderType);
+            (sCollision::mpInstance)->mCollider.sCollision::Collider::enumContact(mpColliderNode, mColliderType, static_cast<MtObject*>(this), reinterpret_cast<sCollision::OBJ_FUNC>(&::uCnsChain::colliderContactCallback), 0u, 0u);
+        }
+        mAdjustFirst = true;
+    }
+}
+
+void uCnsChain::colliderContactCallback(sCollision::CALLBACK_MODE mode, sCollision::Node* pThisNode, sCollision::Node* pNode, MtContact* pContact, u32 param, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
+    if (mForcedInvalid) {
+        return;
+    }
+    if (mode != sCollision::PHASE_ENUM) {
+        return;
+    }
+    MtGeomConvex* t0 = pNode->getGeometry(HitGeomID);
+    mpColliderGeoms[mIntersectedColliderNum] = t0;
+    mIntersectedColliderNum = ((mIntersectedColliderNum + 1u) <= 8u) ? (mIntersectedColliderNum + 1u) : 7u;
+}
+
+void uCnsChain::moveAfter() {
+}
+
+void uCnsChain::callChainMove() {
+    u32 chain_no = 0;
+    if (mCP.mChainInfoNum != 0) {
+        do {
+            chainMove(chain_no);
+            chain_no += 1u;
+        } while (chain_no < mCP.mChainInfoNum);
+    }
+}
+
+__attribute__((weak)) void uCnsChain::chainMove(u32 chain_no) {
+    DDON_STUB("uCnsChain::chainMove")
+    /* stub */
+}
+
 __attribute__((weak)) void uCnsChain::updateCollision() {
     DDON_STUB("uCnsChain::updateCollision")
     /* stub */
 }
 
-__attribute__((weak)) void uCnsChain::applyColliderCollision(u32 chain_no) {
-    DDON_STUB("uCnsChain::applyColliderCollision")
+__attribute__((weak)) void uCnsChain::restrictAngle(u32 chain_no) {
+    DDON_STUB("uCnsChain::restrictAngle")
     /* stub */
 }
 
-__attribute__((weak)) void uCnsChain::applyChainCollision(u32 chain_no) {
-    DDON_STUB("uCnsChain::applyChainCollision")
-    /* stub */
-}
-
-__attribute__((weak)) void uCnsChain::applyScrCollision(u32 chain_no) {
-    DDON_STUB("uCnsChain::applyScrCollision")
+__attribute__((weak)) void uCnsChain::updateWorldMatrix(u32 chain_no) {
+    DDON_STUB("uCnsChain::updateWorldMatrix")
     /* stub */
 }
 
@@ -615,34 +782,19 @@ void uCnsChain::applySpringShakeType(u32 chain_no) {
     }
 }
 
-__attribute__((weak)) void uCnsChain::updateBoundingAABB() {
-    DDON_STUB("uCnsChain::updateBoundingAABB")
+__attribute__((weak)) void uCnsChain::applyColliderCollision(u32 chain_no) {
+    DDON_STUB("uCnsChain::applyColliderCollision")
     /* stub */
 }
 
-void uCnsChain::colliderContactCallback(sCollision::CALLBACK_MODE mode, sCollision::Node* pThisNode, sCollision::Node* pNode, MtContact* pContact, u32 param, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
-    if (mForcedInvalid) {
-        return;
-    }
-    if (mode != sCollision::PHASE_ENUM) {
-        return;
-    }
-    MtGeomConvex* t0 = pNode->getGeometry(HitGeomID);
-    mpColliderGeoms[mIntersectedColliderNum] = t0;
-    mIntersectedColliderNum = ((mIntersectedColliderNum + 1u) <= 8u) ? (mIntersectedColliderNum + 1u) : 7u;
+__attribute__((weak)) void uCnsChain::applyChainCollision(u32 chain_no) {
+    DDON_STUB("uCnsChain::applyChainCollision")
+    /* stub */
 }
 
-void uCnsChain::callChainMove() {
-    u32 chain_no = 0;
-    if (mCP.mChainInfoNum != 0) {
-        do {
-            chainMove(chain_no);
-            chain_no += 1u;
-        } while (chain_no < mCP.mChainInfoNum);
-    }
-}
-
-void uCnsChain::writeBackWMat() {
+__attribute__((weak)) void uCnsChain::applyScrCollision(u32 chain_no) {
+    DDON_STUB("uCnsChain::applyScrCollision")
+    /* stub */
 }
 
 void uCnsChain::setPri(u32 pri) {
@@ -650,79 +802,20 @@ void uCnsChain::setPri(u32 pri) {
 }
 
 void uCnsChain::update() {
-    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
-    if (mCnsNum == 0) {
-        return;
+    for (u32 i = 0; i < mCnsNum; i++) {
+        mppCnsChildlen[i]->setConstraint(&mpModel->mJoint[mppCnsChildlen[i]->mIndex]);
     }
-    unsigned int i3 = 0;
-    do {
-        mppCnsChildlen[i3]->uConstraint::setConstraint(&mpModel->mJoint[mppCnsChildlen[i3]->mIndex]);
-        i3 += 1u;
-    } while (i3 < mCnsNum);
 }
 
 void uCnsChain::remove() {
-    // Approximate from the ELF
     if (mppCnsChildlen == nullptr) {
         return;
     }
-    if (mCnsNum == 0) {
-        return;
-    }
-    unsigned int i3 = 0;
-    do {
-        mppCnsChildlen[i3]->uConstraint::removeConstraint();
-        i3 += 1u;
-    } while (i3 < mCnsNum);
-}
-
-cResource* uCnsChain::getResource() {
-    return nullptr;
-}
-
-__attribute__((weak)) void uCnsChain::setupConstraint() {
-    DDON_STUB("uCnsChain::setupConstraint")
-    /* stub */
-}
-
-void uCnsChain::deleteConstraint() {
-    if (mppCnsChildlen == nullptr) {
-        if (mpDependJoints != nullptr) {
-            MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpDependJoints));
-            mpDependJoints = nullptr;
-            mDependJointNum = 0;
-        }
-        return;
-    }
-    if (mCnsNum == 0) {
-        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mppCnsChildlen));
-        mppCnsChildlen = nullptr;
-        mCnsNum = 0;
-        if (mpDependJoints != nullptr) {
-            MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpDependJoints));
-            mpDependJoints = nullptr;
-            mDependJointNum = 0;
-        }
-        return;
-    }
-    unsigned int i3 = 0;
-    do {
-        mppCnsChildlen[i3]->uConstraint::removeConstraint();
-        if (mppCnsChildlen[i3] != nullptr) {
-            delete mppCnsChildlen[i3];
-        }
-        i3 += 1u;
-    } while (i3 < mCnsNum);
-    MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mppCnsChildlen));
-    mppCnsChildlen = nullptr;
-    mCnsNum = 0;
-    if (mpDependJoints != nullptr) {
-        MtMemoryAllocator::getAllocator(uCnsChain::DTI)->memFree(static_cast<void*>(mpDependJoints));
-        mpDependJoints = nullptr;
-        mDependJointNum = 0;
+    for (u32 i = 0; i < mCnsNum; i++) {
+        mppCnsChildlen[i]->removeConstraint();
     }
 }
 
@@ -758,24 +851,36 @@ void uCnsChain::chain() {
     mCP.mOldWorldPos = mpModel->getWorldPos();
 }
 
-inline uCnsChain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uCnsChain::getDTI() const {
+    return uCnsChain::DTI;
+}
 
-uCnsChain::MyDTI uCnsChain::DTI("uCnsChain", &::uConstraint::DTI, 5248ul, 0u, 0u);
+cResource* uCnsChain::getResource() {
+    return nullptr;
+}
 
-MtObject* uCnsChain::MyDTI::newInstance() const {
-    return new (16u) uCnsChain;
+uModel* uCnsChain::getModel() {
+    return mpModel;
+}
+
+void uCnsChain::setModel(uModel* pModel) {
+    if (pModel == mpModel) {
+        return;
+    }
+    mpModelOld = mpModel;
+    this->uConstraint::setModel(pModel);
+    if (pModel == nullptr) {
+        return;
+    }
+    if (mpModel == mpModelOld) {
+        return;
+    }
+    setupJointBuff(mpModel);
+    setupJointWork();
 }
 
 const MtDTI& uCnsChain::cCnsChild::getDTI() const {
     return uCnsChain::cCnsChild::DTI;
-}
-
-void uCnsChain::cCnsChild::adjust(uModel::Joint* pjnt, uModel* pmod) {
-    mpChain->adjustCall(mIndex, mAttr);
-}
-
-cResource* uCnsChain::cCnsChild::getResource() {
-    return nullptr;
 }
 
 u32 uCnsChain::cCnsChild::getDependentJointNum() {
@@ -786,12 +891,16 @@ uModel::Joint* uCnsChain::cCnsChild::getDependentJoint(u32 idx) {
     return &mpChain->mpModel->mJoint[mpChain->mpDependJoints[idx]];
 }
 
-inline uCnsChain::cCnsChild::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uCnsChain::cCnsChild::adjust(uModel::Joint* pjnt, uModel* pmod) {
+    mpChain->adjustCall(mIndex, mAttr);
+}
 
-uCnsChain::cCnsChild::MyDTI uCnsChain::cCnsChild::DTI("uCnsChain::cCnsChild", &::uConstraint::DTI, 168ul, 0u, 2u);
-
-__attribute__((weak)) MtObject* uCnsChain::cCnsChild::MyDTI::newInstance() const {
-    DDON_STUB("uCnsChain::cCnsChild::MyDTI::newInstance")
+cResource* uCnsChain::cCnsChild::getResource() {
     return nullptr;
+}
+
+inline void* uCnsChain::cCnsChild::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uCnsChain::cCnsChild::DTI.::MtDTI::getID());
 }
 

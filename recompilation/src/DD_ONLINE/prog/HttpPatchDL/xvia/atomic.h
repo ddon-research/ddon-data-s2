@@ -36,3 +36,16 @@ public:
     bool mBool;  // offset: 0x8
     MtCriticalSection mCs;  // offset: 0x10
 };
+
+inline via_atomic_bool::operator bool() const {
+    return mBool;
+}
+
+inline const bool& via_atomic_bool::operator=(bool b) {
+    MtAutoCriticalSection cs(&mCs);
+    mBool = b;
+    return mBool;
+}
+
+inline via_atomic_bool::via_atomic_bool() : mBool(false) {
+}

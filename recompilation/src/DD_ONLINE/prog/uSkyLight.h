@@ -1051,6 +1051,7 @@ inline MtVector3 uSkySpotLight::getLightOffset() const {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtColor.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtRandom.h"
 
@@ -1113,6 +1114,155 @@ inline void* cLightParamCtrl::operator new(size_t sz, u32 align) {
 
 inline void cLightParamCtrl::update(f32 deltaTime) {
     mBlinkCtrl.updateBlinkTimer(deltaTime);
+}
+
+inline MtAllocator* cSTFInfLEnemyActionSpritDragon::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cSTFInfLEnemyActionSpritDragon::DTI);
+}
+
+inline MtVector3 cSTFInfLEnemyActionSpritDragon::getReflectColor() {
+    return mReflectColor_SP;
+}
+
+inline f32 cSTFInfLEnemyActionSpritDragon::getReflectRate() {
+    f32 RefInterpolationFrame = getPassageFrame();
+    if (RefInterpolationFrame > mWaitFrame_SP) {
+        RefInterpolationFrame -= mWaitFrame_SP;
+        if (mInterpolationFrame_SP > 0.0f) {
+            f32 ReflectRate = RefInterpolationFrame / mInterpolationFrame_SP;
+            return ReflectRate > 1.0f ? 1.0f : ReflectRate;
+        }
+    }
+    return 0.0f;
+}
+
+inline void* cSTFInfLEnemyActionSpritDragon::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cSTFInfLEnemyActionSpritDragon::DTI.::MtDTI::getID());
+}
+
+inline cSTFSpotLEnemyActionSpritDragon::Param::Param() : mStart(100.0f) {
+    // unproven
+    mEnd = 3000.0f;
+    mCone = 30.0f;
+    mSpread = 10.0f;
+    mFalloff = 1.0f;
+    mShadowGroup0 = 1.0f;
+}
+
+inline f32 cStateTransitionFromGameInfo::getPassageFrame() {
+    return mPassageFrame;
+}
+
+inline MtAllocator* uDNSpotLightStateTransSpritDragon::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uDNSpotLightStateTransSpritDragon::DTI);
+}
+
+inline void* uDNSpotLightStateTransSpritDragon::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uDNSpotLightStateTransSpritDragon::DTI.::MtDTI::getID());
+}
+
+inline uDNSpotLightStateTransSpritDragon::uDNSpotLightStateTransSpritDragon() {
+    mStateTransSpritDragon.setOwner(this);
+}
+
+inline MtAllocator* uDayNightHemiSphereLight::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uDayNightHemiSphereLight::DTI);
+}
+
+inline void* uDayNightHemiSphereLight::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uDayNightHemiSphereLight::DTI.::MtDTI::getID());
+}
+
+inline uDayNightHemiSphereLight::uDayNightHemiSphereLight() {
+    mBlendRate = 1.0f;
+    mOldCustomId = -1;
+    mOldHemiSphLight = 0;
+    mChgSpeed = 0.05f;
+}
+
+inline MtAllocator* uDayNightPointLight::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uDayNightPointLight::DTI);
+}
+
+inline void* uDayNightPointLight::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uDayNightPointLight::DTI.::MtDTI::getID());
+}
+
+inline uDayNightPointLight::uDayNightPointLight() {
+    // unproven
+}
+
+inline MtAllocator* uDayNightSpotLight::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uDayNightSpotLight::DTI);
+}
+
+inline void* uDayNightSpotLight::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uDayNightSpotLight::DTI.::MtDTI::getID());
+}
+
+inline uDayNightSpotLight::uDayNightSpotLight() {
+    // unproven
+}
+
+inline MtAllocator* uSkyInfiniteLight::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uSkyInfiniteLight::DTI);
+}
+
+inline void* uSkyInfiniteLight::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uSkyInfiniteLight::DTI.::MtDTI::getID());
+}
+
+inline void uSkyInfiniteLight::setShadowAttenEx(const MtFloat2& v) {
+    mShadowAttenEx = v;
+}
+
+inline uSkyInfiniteLight::uSkyInfiniteLight() {
+    mLightType = LIGHT_TYPE_MAIN;
+    mEnableNight = false;
+    mLightScale = 1.0f;
+    mLightColorNight = MtVector3::One;
+    mLightDir = MtVector3::AxisZ;
+    mShadowAttenEx = MtFloat2(1.0f, 0.0f);
+    mDayShadowAttenEx = MtFloat2(1.0f, 0.0f);
+    mNightShadowAttenEx = MtFloat2(0.5f, 0.0f);
+    mColorScale = 1.0f;
+}
+
+inline void uSkyInfiniteLight::updateShadowAtten(f32 scale) {
+    mShadowAtten.x = mShadowAttenEx.x;
+    mShadowAtten.y = mShadowAttenEx.y;
+}
+
+inline MtAllocator* uSkySpotLight::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uSkySpotLight::DTI);
+}
+
+inline void* uSkySpotLight::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uSkySpotLight::DTI.::MtDTI::getID());
+}
+
+inline void uSkySpotLight::setShadowAttenEx(const MtFloat2& v) {
+    mShadowAttenEx = v;
+}
+
+inline uSkySpotLight::uSkySpotLight() {
+    setGroup(GROUP_0 | GROUP_1 | GROUP_2 | GROUP_6);
+    MtColorHLS hls(3.61f, 0.14f, 0.56f);
+    MtColorF rgb = hls.toRGB();
+    setLightColor(MtVector3(rgb.r, rgb.g, rgb.b));
+    setLightOffset(MtVector3(0.0f, 10000.0f, 0.1f));
+    setShadowAttenEx(MtFloat2(0.5f, 0.0f));
+    setDir(-MtVector3::AxisY);
+    setAttenuation(10000.0f, 45000.0f, 120.0f, 3.0f, 1.0f);
+    setPriority(48);
+    mColorScale = 1.0f;
+    mMax = 0.55f;
+    mMin = 0.35f;
+}
+
+inline void uSkySpotLight::updateShadowAtten(f32 scale) {
+    mShadowAtten.x = mShadowAttenEx.x;
+    mShadowAtten.y = mShadowAttenEx.y;
 }
 
 inline void cDayNightLightParam::operator delete(void* p_addr) {

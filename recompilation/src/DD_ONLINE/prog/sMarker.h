@@ -219,6 +219,7 @@ inline sMarker::cLoadResource::cLoadResource() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "nQuest.h"
 #include "rStageConnect.h"
+#include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sPlayerManager.h"
 #include "uPlayer.h"
@@ -248,7 +249,48 @@ inline nMarker::cWarpMarkerInfoStage* sMarker::getWarpAdjoinMarkerinfoStageList(
     return nullptr;
 }
 
+inline bool sMarker::hasCachedFieldAreaAdjoinMarkerInfo(s32 stageNo) {
+    const u32 num = mFieldAreaAdjoinMarkerInfoList.length();
+    for (u32 i = 0; i < num; i++) {
+        nMarker::cMarkerInfo* pInfo = mFieldAreaAdjoinMarkerInfoList[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        if (pInfo->getStageNo() == stageNo) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool sMarker::isFinishedLoadingArchive(sMarker::DATA_TYPE dataType) const {
+    if (static_cast<s32>(dataType) >= DATA_TYPE_NUM) {
+        return false;
+    }
+    if (mTicket[dataType] == sArchiveManager::INVALID_TICKET) {
+        return false;
+    }
+    return sArchiveManager::getInstance()->isTicketLoadFinish(mTicket[dataType]);
+}
+
+inline bool sMarker::isFinishedLoadingResource(sMarker::DATA_TYPE dataType) const {
+    if (static_cast<s32>(dataType) >= DATA_TYPE_NUM) {
+        return false;
+    }
+    return mIsFinishLoad[dataType];
+}
+
 inline sMarker::cLoadResource::cLoadResource(sMarker::DATA_TYPE dataType) : mDataType(dataType) {
+}
+
+inline MtAllocator* sMarker::cLoadResource::getAllocator() {
+    
+    // unproven
+    return MtMemoryAllocator::getAllocator(sMarker::cLoadResource::DTI);
+}
+
+inline sMarker::DATA_TYPE sMarker::cLoadResource::getDataType() const {
+    return mDataType;
 }
 
 inline MtAllocator* sMarker::getAllocator() {

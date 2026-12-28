@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cWeatherScript::getDTI() const {
-    return cWeatherScript::DTI;
+MtObject* cWeatherScriptCmdCtrl::MyDTI::newInstance() const {
+    return new (16u) cWeatherScriptCmdCtrl;
+}
+
+MtObject* cWeatherScript::MyDTI::newInstance() const {
+    return new (16u) cWeatherScript;
 }
 
 cWeatherScript::cWeatherScript() {
@@ -48,18 +52,76 @@ void cWeatherScript::initScript() {
     mEffectAlphaRate = 1.0f;
 }
 
-__attribute__((weak)) void cWeatherScript::setupScript(cWeatherScriptCmdArray& resArray, u32 step) {
-    DDON_STUB("cWeatherScript::setupScript")
-    /* stub */
+void cWeatherScript::setupScript(cWeatherScriptCmdArray& resArray, u32 step) {
+    cWeatherScriptCmdCtrlArray& dst = mScripts[step];
+    u32 num = resArray.length();
+    for (u32 i = 0; i < num; i++) {
+        cWeatherScriptCmdCtrl* p_ctrl = new (16u) cWeatherScriptCmdCtrl;
+        if (p_ctrl != nullptr) {
+            p_ctrl->setupCtrl(resArray[i], mScriptIO);
+            dst.add(p_ctrl);
+        }
+    }
+    mScriptIO.mReqSoundVolumeAdd = 0.0f;
+    mScriptIO.mRetSoundVolumeSub = 0.0f;
 }
 
-__attribute__((weak)) void cWeatherScript::updateScript() {
-    DDON_STUB("cWeatherScript::updateScript")
-    /* stub */
+void cWeatherScript::updateScript() {
+    if (!mScriptMoveEnable) {
+        return;
+    }
+    if (mScriptStepReqOn) {
+        endScriptCore(mScripts[mScriptStepCur]);
+        beginScriptCore(mScripts[mScriptStepReq]);
+        mScriptIO.mMoveFrame = 0.0f;
+        mScriptStepCur = mScriptStepReq;
+        mScriptStepReqOn = false;
+    }
+    u32 step = mScriptStepCur;
+    if (step == cWeatherScriptCmds::STEP_STOP) {
+        return;
+    }
+    if (step < cWeatherScriptCmds::STEP_NUM) {
+        bool ret = updateScriptCore(mScripts[step]);
+        if (ret) {
+            switch (step) {
+            case cWeatherScriptCmds::STEP_BEGIN:
+                reqStepScript(cWeatherScriptCmds::STEP_MAIN);
+                break;
+            case cWeatherScriptCmds::STEP_END:
+                endScript();
+                break;
+            }
+        }
+    }
+    mScriptIO.mMoveFrame += sMain::getInstance()->getDeltaTime();
 }
 
-void cWeatherScript::updatePtr() {
-    mScriptIO.updatePtr();
+bool cWeatherScript::updateScriptCore(cWeatherScriptCmdCtrlArray& script) {
+    u32 num = script.length();
+    bool all_end = true;
+    for (u32 i = 0; i < num; i++) {
+        cWeatherScriptCmdCtrl* p_ctrl = script[i];
+        if (p_ctrl == nullptr) {
+            continue;
+        }
+        p_ctrl->updateCtrl(mScriptIO);
+        all_end = all_end && p_ctrl->isEnd();
+    }
+    u32 wsc_num = mScriptIO.mWSCParams.length();
+    f32 alpha_rate = mEffectAlphaRate;
+    for (u32 i = 0; i < wsc_num; i++) {
+        cWSCParam* p_param = mScriptIO.mWSCParams[i];
+        if (p_param == nullptr) {
+            continue;
+        }
+        cEfcHandle* p_handle = p_param->mpEfcHandle;
+        if (p_handle == nullptr) {
+            continue;
+        }
+        static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTransparencyAll(p_handle, alpha_rate);
+    }
+    return all_end;
 }
 
 void cWeatherScript::reqStepScript(u32 step) {
@@ -70,6 +132,10 @@ void cWeatherScript::reqStepScript(u32 step) {
 void cWeatherScript::endScript() {
     mScriptStepReq = 0;
     mScriptStepReqOn = true;
+}
+
+void cWeatherScript::updatePtr() {
+    mScriptIO.updatePtr();
 }
 
 void cWeatherScript::releaseScript() {
@@ -195,21 +261,12 @@ void cWeatherScript::setScriptSoundAddVolume(f32 add) {
     mScriptIO.mReqSoundVolumeAdd = add;
 }
 
-__attribute__((weak)) bool cWeatherScript::updateScriptCore(cWeatherScriptCmdCtrlArray& script) {
-    DDON_STUB("cWeatherScript::updateScriptCore")
-    return {};
-}
-
-MtObject* cWeatherScript::MyDTI::newInstance() const {
-    return new (16u) cWeatherScript;
+const MtDTI& cWeatherScript::getDTI() const {
+    return cWeatherScript::DTI;
 }
 
 const MtDTI& cWeatherScriptCmdCtrl::getDTI() const {
     return cWeatherScriptCmdCtrl::DTI;
-}
-
-MtObject* cWeatherScriptCmdCtrl::MyDTI::newInstance() const {
-    return new (16u) cWeatherScriptCmdCtrl;
 }
 
 inline cWeatherScriptCmdCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

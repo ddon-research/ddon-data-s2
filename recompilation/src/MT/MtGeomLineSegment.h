@@ -140,6 +140,10 @@ inline MtGeomLineSegment::MtGeomLineSegment() : MtGeomConvex(TYPE_LINESEGMENT) {
     mType = TYPE_LINESEGMENT;
 }
 
+inline MtGeomLineSegment::MtGeomLineSegment(const MtLineSegment& ls) : MtGeomConvex(TYPE_LINE_SEGMENT), mLineSegment(ls) {
+    // unproven
+}
+
 inline void MtGeomLineSegment::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtGeomLineSegment::DTI)->memFree(p_addr);
 }

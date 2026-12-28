@@ -14,6 +14,7 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class cHitInfo;
+class cJob08Custom12;
 class cShlParamBase;
 
 // Declarations
@@ -144,6 +145,7 @@ public:
 
 class uShlPadCtrl : public uShlSpeed
 {
+    friend class cJob08Custom12;
 public:
     class MyDTI;
 public:

@@ -229,6 +229,21 @@ inline u32 cAISvOpenField::getDivision() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline u32 cAISvOpenField::getNumberOfNode() {
+    return mNumberOfTotalNode;
+}
+
+inline cAISvWayPathFinding* cAISvOpenField::getPath(u32 index) {
+    return mpPlace[index].mpPath;
+}
+
+inline void cAISvOpenField::PLACEMENT::init() {
+    mPlace = 0;
+    mNumberOfLink = 0;
+    mpLink = nullptr;
+    mpPath = nullptr;
+}
+
 inline void* cAISvOpenField::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAISvOpenField::DTI)->memAlloc(sz, align, ::cAISvOpenField::DTI.::MtDTI::mID);
 }

@@ -19,29 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ChatGroupCreateAns::init() {
-    ContextListener::init();
-    mGroupId = "";
-    mGroupName = "";
-    mOwnerUniqueId = "";
-    mLastChatId = 0;
-    mMemberTotal = 0;
-    mMemberLimit = 0;
-    mUpdatedAt = "";
-}
+inline nCaplink::ChatGroupCreateReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-void nCaplink::ChatGroupCreateAns::setChatGroupInfo(MT_CTSTR id, MT_CTSTR name, MT_CTSTR owner_unique_id, s32 last_chat_id, s32 member_total, s32 member_limmit, MT_CTSTR update_at) {
-    mGroupId = id;
-    mGroupName = name;
-    mOwnerUniqueId = owner_unique_id;
-    mLastChatId = last_chat_id;
-    mMemberTotal = member_total;
-    mMemberLimit = member_limmit;
-    mUpdatedAt = update_at;
-}
+nCaplink::ChatGroupCreateReqCtx::MyDTI nCaplink::ChatGroupCreateReqCtx::DTI("ChatGroupCreateReqCtx", &::nCaplink::HttpRequestContext::DTI, 216ul, 0u, 0u);
 
-const MtDTI& nCaplink::ChatGroupCreateReqCtx::getDTI() const {
-    return nCaplink::ChatGroupCreateReqCtx::DTI;
+MtObject* nCaplink::ChatGroupCreateReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatGroupCreateReqCtx;
 }
 
 void* nCaplink::ChatGroupCreateReqCtx::operator new(size_t sz, u32 align) {
@@ -114,6 +97,16 @@ void nCaplink::ChatGroupCreateReqCtx::update() {
     }
 }
 
+void nCaplink::ChatGroupCreateAns::setChatGroupInfo(MT_CTSTR id, MT_CTSTR name, MT_CTSTR owner_unique_id, s32 last_chat_id, s32 member_total, s32 member_limmit, MT_CTSTR update_at) {
+    mGroupId = id;
+    mGroupName = name;
+    mOwnerUniqueId = owner_unique_id;
+    mLastChatId = last_chat_id;
+    mMemberTotal = member_total;
+    mMemberLimit = member_limmit;
+    mUpdatedAt = update_at;
+}
+
 void nCaplink::ChatGroupCreateReqCtx::request() {
     mResultCode = 0;
     if (mpHttpClient != nullptr) {
@@ -142,14 +135,6 @@ void nCaplink::ChatGroupCreateReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::ChatGroupCreateReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ChatGroupCreateReqCtx::MyDTI nCaplink::ChatGroupCreateReqCtx::DTI("ChatGroupCreateReqCtx", &::nCaplink::HttpRequestContext::DTI, 216ul, 0u, 0u);
-
-MtObject* nCaplink::ChatGroupCreateReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ChatGroupCreateReqCtx;
 }
 
 void nCaplink::ChatGroupCreateReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -300,5 +285,20 @@ void nCaplink::ChatGroupCreateReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ChatGroupCreateReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ChatGroupCreateReqCtx::getDTI() const {
+    return nCaplink::ChatGroupCreateReqCtx::DTI;
+}
+
+void nCaplink::ChatGroupCreateAns::init() {
+    ContextListener::init();
+    mGroupId = "";
+    mGroupName = "";
+    mOwnerUniqueId = "";
+    mLastChatId = 0;
+    mMemberTotal = 0;
+    mMemberLimit = 0;
+    mUpdatedAt = "";
 }
 

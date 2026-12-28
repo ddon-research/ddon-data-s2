@@ -385,6 +385,29 @@ inline MtCollisionUtil::MtSoaVector1::operator float *() {
     return &v.x;
 }
 
+inline MtVector3 MtCollisionUtil::MtSoaVector3::getColumn(u32 idx) const {
+    // unproven
+    return MtVector3((&x.v.x)[idx], (&y.v.x)[idx], (&z.v.x)[idx]);
+}
+
+inline MtCollisionUtil::MtVectorU4::MtVectorU4(const MtCollisionUtil::MtVectorU4& v) {
+    // unproven
+    u4[0] = v.u4[0];
+    u4[1] = v.u4[1];
+    u4[2] = v.u4[2];
+    u4[3] = v.u4[3];
+}
+
 inline u32 MtCollisionUtil::MtVectorU4::getElem(u32 index) const {
     return u4[index];
+}
+
+inline MtCollisionUtil::MtVectorU4& MtCollisionUtil::MtVectorU4::operator=(const MtCollisionUtil::MtVectorU4& src) {
+    // unproven
+    const u64* s = reinterpret_cast<const u64*>(&src);
+    u4[0] = static_cast<u32>(s[0]);
+    u4[1] = static_cast<u32>(s[0] >> 32);
+    u4[2] = static_cast<u32>(s[1]);
+    u4[3] = static_cast<u32>(s[1] >> 32);
+    return *this;
 }

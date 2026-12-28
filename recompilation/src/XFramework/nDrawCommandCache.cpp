@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::CommandCache::getDTI() const {
-    return nDraw::CommandCache::DTI;
-}
+inline nDraw::CommandCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-nDraw::CommandCache::~CommandCache() {
-    ::MtMemoryAllocator::getAllocator(::nDraw::CommandCache::DTI)->memFree(mpBuffer);
+nDraw::CommandCache::MyDTI nDraw::CommandCache::DTI("nDraw::CommandCache", &::nDraw::Resource::DTI, 712ul, 0u, 0u);
+
+MtObject* nDraw::CommandCache::MyDTI::newInstance() const {
+    return new (16u) CommandCache(nullptr, 0u, nullptr);
 }
 
 __attribute__((weak)) void nDraw::CommandCache::copyCommand(const cDraw::TAG* tags, u32 tag_num, const nDraw::SHADER_STATE* states) {
@@ -30,9 +30,8 @@ __attribute__((weak)) void nDraw::CommandCache::copyCommand(const cDraw::TAG* ta
     /* stub */
 }
 
-__attribute__((weak)) u32 nDraw::CommandCache::calcCommandSize(const cDraw::TAG* tags, u32 tag_num, u32& index_stack_count, nDraw::CommandCache::INDEX_STACK* index_stack, nDraw::CommandCache::LIST_STACK* list_stack) {
-    DDON_STUB("nDraw::CommandCache::calcCommandSize")
-    return {};
+nDraw::CommandCache::~CommandCache() {
+    ::MtMemoryAllocator::getAllocator(::nDraw::CommandCache::DTI)->memFree(mpBuffer);
 }
 
 void nDraw::CommandCache::addGlobalFunc(SO_HANDLE handle, const nDraw::SHADER_STATE* states) {
@@ -65,12 +64,13 @@ void nDraw::CommandCache::addGlobalFunc(SO_HANDLE handle, const nDraw::SHADER_ST
     }
 }
 
-inline nDraw::CommandCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) u32 nDraw::CommandCache::calcCommandSize(const cDraw::TAG* tags, u32 tag_num, u32& index_stack_count, nDraw::CommandCache::INDEX_STACK* index_stack, nDraw::CommandCache::LIST_STACK* list_stack) {
+    DDON_STUB("nDraw::CommandCache::calcCommandSize")
+    return {};
+}
 
-nDraw::CommandCache::MyDTI nDraw::CommandCache::DTI("nDraw::CommandCache", &::nDraw::Resource::DTI, 712ul, 0u, 0u);
-
-MtObject* nDraw::CommandCache::MyDTI::newInstance() const {
-    return new (16u) CommandCache(nullptr, 0u, nullptr);
+const MtDTI& nDraw::CommandCache::getDTI() const {
+    return nDraw::CommandCache::DTI;
 }
 
 inline nDraw::CommandCache::CommandCache(const cDraw::TAG* tags, u32 tag_num, const nDraw::SHADER_STATE* states) {

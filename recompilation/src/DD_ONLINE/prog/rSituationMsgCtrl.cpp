@@ -16,12 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSituationMsgCtrl::getDTI() const {
-    return rSituationMsgCtrl::DTI;
-}
+inline rSituationMsgCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rSituationMsgCtrl::getExt() const {
-    return "smc";
+rSituationMsgCtrl::MyDTI rSituationMsgCtrl::DTI("rSituationMsgCtrl", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rSituationMsgCtrl::cSituationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSituationMsgCtrl::cSituationData::MyDTI rSituationMsgCtrl::cSituationData::DTI("rSituationMsgCtrl::cSituationData", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* rSituationMsgCtrl::MyDTI::newInstance() const {
+    return new (16u) rSituationMsgCtrl;
 }
 
 rSituationMsgCtrl::~rSituationMsgCtrl() {
@@ -75,16 +79,8 @@ bool rSituationMsgCtrl::save(MtStream& out) {
     return true;
 }
 
-inline rSituationMsgCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSituationMsgCtrl::MyDTI rSituationMsgCtrl::DTI("rSituationMsgCtrl", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rSituationMsgCtrl::MyDTI::newInstance() const {
-    return new (16u) rSituationMsgCtrl;
-}
-
-const MtDTI& rSituationMsgCtrl::cSituationData::getDTI() const {
-    return rSituationMsgCtrl::cSituationData::DTI;
+MtObject* rSituationMsgCtrl::cSituationData::MyDTI::newInstance() const {
+    return new (16u) rSituationMsgCtrl::cSituationData(0u, 0u, false, 0u, false);
 }
 
 rSituationMsgCtrl::cSituationData::~cSituationData() {
@@ -107,12 +103,16 @@ bool rSituationMsgCtrl::cSituationData::load(MtDataReader& r) {
     return true;
 }
 
-inline rSituationMsgCtrl::cSituationData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSituationMsgCtrl::getDTI() const {
+    return rSituationMsgCtrl::DTI;
+}
 
-rSituationMsgCtrl::cSituationData::MyDTI rSituationMsgCtrl::cSituationData::DTI("rSituationMsgCtrl::cSituationData", &::MtObject::DTI, 32ul, 0u, 0u);
+MT_CTSTR rSituationMsgCtrl::getExt() const {
+    return "smc";
+}
 
-MtObject* rSituationMsgCtrl::cSituationData::MyDTI::newInstance() const {
-    return new (16u) rSituationMsgCtrl::cSituationData(0u, 0u, false, 0u, false);
+const MtDTI& rSituationMsgCtrl::cSituationData::getDTI() const {
+    return rSituationMsgCtrl::cSituationData::DTI;
 }
 
 template MtTypedArray<rSituationMsgCtrl::cSituationData>::~MtTypedArray();

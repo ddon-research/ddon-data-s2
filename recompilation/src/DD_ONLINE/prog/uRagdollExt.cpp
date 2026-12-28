@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uRagdollExt::getDTI() const {
-    return uRagdollExt::DTI;
+inline uRagdollExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uRagdollExt::MyDTI uRagdollExt::DTI("uRagdollExt", &::uRagdoll::DTI, 544ul, 0u, 0u);
+
+MtObject* uRagdollExt::MyDTI::newInstance() const {
+    return new (16u) uRagdollExt;
 }
 
 void* uRagdollExt::operator new(size_t sz, u32 align) {
@@ -33,8 +37,28 @@ uRagdollExt::~uRagdollExt() {
 
 void uRagdollExt::createProperty(MtPropertyList& s) {
     this->cUnit::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "All Enable", static_cast<MT_MFUNC>(&::uRagdollExt::enableRigidBodyAll), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "All Disable", static_cast<MT_MFUNC>(&::uRagdollExt::disableRigidBodyAll), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "All Enable", static_cast<MT_MFUNC>(&::uRagdollExt::enableRigidBodyAll), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "All Disable", static_cast<MT_MFUNC>(&::uRagdollExt::disableRigidBodyAll), 0u);
+}
+
+void uRagdollExt::enableRigidBodyAll() {
+    u32 i = 0;
+    if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+        do {
+            getRigidBody(i)->enable();
+            i += 1u;
+        } while (i < mRigidBodyResource->mHeader.NumRigidBody);
+    }
+}
+
+void uRagdollExt::disableRigidBodyAll() {
+    u32 i = 0;
+    if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
+        do {
+            getRigidBody(i)->disable();
+            i += 1u;
+        } while (i < mRigidBodyResource->mHeader.NumRigidBody);
+    }
 }
 
 MtUI* uRagdollExt::createUI(MtProperty& prop) {
@@ -50,26 +74,6 @@ void uRagdollExt::moveAfter() {
 
 void uRagdollExt::setConstrainPrio(u32 Prio, u32 JointNo) {
     setConstraintPriorityForModelJointUpdate(Prio);
-}
-
-void uRagdollExt::disableRigidBodyAll() {
-    u32 i = 0;
-    if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
-        do {
-            getRigidBody(i)->disable();
-            i += 1u;
-        } while (i < mRigidBodyResource->mHeader.NumRigidBody);
-    }
-}
-
-void uRagdollExt::enableRigidBodyAll() {
-    u32 i = 0;
-    if (mRigidBodyResource->mHeader.NumRigidBody > 0u) {
-        do {
-            getRigidBody(i)->enable();
-            i += 1u;
-        } while (i < mRigidBodyResource->mHeader.NumRigidBody);
-    }
 }
 
 void uRagdollExt::setForceExt(f32 Force, MtVector3& Pos, f32 ForceTime) {
@@ -162,11 +166,7 @@ void uRagdollExt::setListener(nPhysics::Listener::Collision* pListener) {
     }
 }
 
-inline uRagdollExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uRagdollExt::MyDTI uRagdollExt::DTI("uRagdollExt", &::uRagdoll::DTI, 544ul, 0u, 0u);
-
-MtObject* uRagdollExt::MyDTI::newInstance() const {
-    return new (16u) uRagdollExt;
+const MtDTI& uRagdollExt::getDTI() const {
+    return uRagdollExt::DTI;
 }
 

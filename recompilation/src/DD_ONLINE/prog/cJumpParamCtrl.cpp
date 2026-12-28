@@ -21,8 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cJumpParamCtrl::getDTI() const {
-    return cJumpParamCtrl::DTI;
+inline cJumpParamCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cJumpParamCtrl::MyDTI cJumpParamCtrl::DTI("cJumpParamCtrl", &::MtObject::DTI, 8ul, 0u, 0u);
+
+MtObject* cJumpParamCtrl::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cJumpParamCtrl::DTI)->memAlloc(sizeof(cJumpParamCtrl), 16u, cJumpParamCtrl::DTI.getID())) cJumpParamCtrl;
 }
 
 void cJumpParamCtrl::operator delete(void* p_addr) {
@@ -93,9 +97,25 @@ void cJumpParamCtrl::initializeG(uHuman* pHuman, u32 bank, u32 jpIndex) {
     pHuman->mAcceleration.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void cJumpParamCtrl::addInitialize(uHuman* pHuman, u32 bank, u32 jpIndex, bool isCheckLever) {
-    DDON_STUB("cJumpParamCtrl::addInitialize")
-    /* stub */
+void cJumpParamCtrl::addInitialize(uHuman* pHuman, u32 bank, u32 jpIndex, bool isCheckLever) {
+    if (pHuman == nullptr) {
+        return;
+    }
+    cpActionSelect* pActSelect = pHuman->getActionSelectPtr();
+    if (pActSelect == nullptr) {
+        return;
+    }
+    setupParam(pHuman, bank, jpIndex);
+    cJumpParam* pJumpParam = pHuman->getJumpParam();
+    MtVector3 v;
+    if (isCheckLever) {
+        v = nDDOMath::calcVelocityXZ(pJumpParam->mSpeedZ, pActSelect->getAngleY());
+    } else {
+        v = pHuman->getFinalQuat().getDirection() * pJumpParam->mSpeedZ;
+    }
+    v.y = pJumpParam->mSpeedY;
+    pHuman->mVelocity += v;
+    pHuman->mAcceleration = MtVector3::AxisY * pJumpParam->mGravity;
 }
 
 void cJumpParamCtrl::updateParam(uHuman* pHuman) {
@@ -142,11 +162,7 @@ void cJumpParamCtrl::updatePadAdjustPos(uHuman* pHuman) {
     pHuman->mPos.pad_ = 0.0f;
 }
 
-inline cJumpParamCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cJumpParamCtrl::MyDTI cJumpParamCtrl::DTI("cJumpParamCtrl", &::MtObject::DTI, 8ul, 0u, 0u);
-
-MtObject* cJumpParamCtrl::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cJumpParamCtrl::DTI)->memAlloc(sizeof(cJumpParamCtrl), 16u, cJumpParamCtrl::DTI.getID())) cJumpParamCtrl;
+const MtDTI& cJumpParamCtrl::getDTI() const {
+    return cJumpParamCtrl::DTI;
 }
 

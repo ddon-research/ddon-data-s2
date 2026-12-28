@@ -25,6 +25,7 @@ class MtVector3;
 class MtVector4;
 struct ScePadData;
 class cBrowserPS4;
+class sInputManager;
 class sPadExt;
 class sVibrationExt;
 class uGUIGameMenu;
@@ -50,6 +51,7 @@ using u8 = unsigned char;
 class sPad : public cSystem
 {
     friend class cBrowserPS4;
+    friend class sInputManager;
     friend class sVibrationExt;
     friend class uGUIGameMenu;
     friend class uGUIOption;
@@ -491,6 +493,60 @@ inline void* sPad::Pad::operator new(size_t sz, void* p_addr) {
 inline u32 sPad::getOn(u32 pad_no) const {
     // unproven
     return mPad[pad_no].Data.On;
+}
+
+inline sPad::Pad& sPad::getPad(u32 pad_no) {
+    return mPad[pad_no];
+}
+
+inline bool sPad::isPhysical(u32 padno) const {
+    return padno < 4 && mPad[padno].Info.Be_flag != 0;
+}
+
+inline void sPad::setRepeat(u32 no) {
+    // unproven
+    u32 st = mSysRepeadStDefault;
+    u32 nx = mSysRepeadNxDefault;
+    if (st < nx) {
+        nx = st;
+    }
+    mPad[no].Repeat.Start = static_cast<u16>(st);
+    mPad[no].Repeat.Next2 = static_cast<u16>(st - nx);
+    for (s32 i = 23; i >= 0; i--) {
+        mPad[no].Repeat.Timer[i] = 0;
+    }
+}
+
+inline void sPad::setVibOffAll() {
+    for (u32 ctr = 0; ctr < 4; ctr++) {
+        mPad[ctr].Info.Input_attr |= INPUT_ATTR_VIB_OFF;
+    }
+}
+
+inline void sPad::setVibOnAll() {
+    for (u32 ctr = 0; ctr < 4; ctr++) {
+        mPad[ctr].Info.Input_attr &= ~INPUT_ATTR_VIB_OFF;
+    }
+}
+
+inline u32 sPad::Pad::getOn() const {
+    return Data.On;
+}
+
+inline u32 sPad::Pad::getRelease() const {
+    return Data.Rel;
+}
+
+inline u32 sPad::Pad::getTrigger() const {
+    return Data.Trg;
+}
+
+inline s32 sPad::Pad::getTriggerL() const {
+    return Data.Lz;
+}
+
+inline s32 sPad::Pad::getTriggerR() const {
+    return Data.Rz;
 }
 
 inline void sPad::operator delete(void* p_addr) {

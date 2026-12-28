@@ -18,36 +18,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetwork::Route::getDTI() const {
-    return nNetwork::Route::DTI;
+inline nNetwork::Route::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::Route::MyDTI nNetwork::Route::DTI("nNetwork::Route", &::MtObject::DTI, 872ul, 0u, 0u);
+
+MtObject* nNetwork::Route::MyDTI::newInstance() const {
+    return new (16u) Route;
 }
 
 nNetwork::Route::Route() {
     clear();
-}
-
-nNetwork::Route::~Route() {
-}
-
-void nNetwork::Route::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "mPeerId", &mPeerId, 1u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mMemberIndex", &mMemberIndex, 1u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mSendSequence", &mSendSequence, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mSendElapse", &mSendElapse, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "SendInterval", &mSendRate.mIval, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "SendRate", &mSendRate.mRate, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mRecvSequence", &mRecvSequence, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mRecvElapse", &mRecvElapse, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "RecvInterval", &mRecvRate.mIval, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "RecvRate", &mRecvRate.mRate, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "RttQ3", &mRtt.mRttQ3, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Rtt", &mRtt.mRtt, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Iqr", &mRtt.mIqr, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "RecvLoss", &mRecvLoss.mLoss, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "SendLoss", &mSendLoss.mLoss, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "BaseLoss", &mSendLoss.mBase, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mQueueDelay", &mQueueDelay, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mBandwidth", &mBandwidth, 0u, 0u);
 }
 
 void nNetwork::Route::clear() {
@@ -103,10 +83,60 @@ void nNetwork::Route::clear() {
     mSendTotal = 0;
 }
 
+nNetwork::Route::~Route() {
+}
+
+void nNetwork::Route::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mPeerId", &mPeerId, 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mMemberIndex", &mMemberIndex, 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mSendSequence", &mSendSequence, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mSendElapse", &mSendElapse, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "SendInterval", &mSendRate.mIval, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "SendRate", &mSendRate.mRate, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mRecvSequence", &mRecvSequence, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mRecvElapse", &mRecvElapse, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "RecvInterval", &mRecvRate.mIval, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "RecvRate", &mRecvRate.mRate, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "RttQ3", &mRtt.mRttQ3, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Rtt", &mRtt.mRtt, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Iqr", &mRtt.mIqr, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "RecvLoss", &mRecvLoss.mLoss, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "SendLoss", &mSendLoss.mLoss, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "BaseLoss", &mSendLoss.mBase, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mQueueDelay", &mQueueDelay, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mBandwidth", &mBandwidth, 0u, 0u);
+}
+
 void nNetwork::Route::init(u32 req_seq, const MtNetUniqueId* uniq_id, const MtNetP2pConnectInfo* con_info) {
     mReqSession = req_seq;
     mUniqueId = *uniq_id;
     mConnectInfo = *con_info;
+}
+
+void nNetwork::Route::setFatal(const MtNetError& err) {
+    if (mFatal.mNo != 0) {
+        return;
+    }
+    mFatal = err;
+}
+
+void nNetwork::Route::registerPeerId(s32 peer_id) {
+    mPeerId = peer_id;
+    mReqPeer = 0;
+    mPeerEnable = true;
+    mAbort = false;
+    mPeerRecvElapse = 0;
+}
+
+void nNetwork::Route::clearPeerId() {
+    mPeerId = -1;
+    mReqPeer = 0;
+    mPeerEnable = false;
+    mAbort = false;
+}
+
+void nNetwork::Route::activate() {
+    mActive = true;
 }
 
 void nNetwork::Route::update(u32 delta) {
@@ -140,31 +170,6 @@ void nNetwork::Route::update(u32 delta) {
     }
 }
 
-void nNetwork::Route::registerPeerId(s32 peer_id) {
-    mPeerId = peer_id;
-    mReqPeer = 0;
-    mPeerEnable = true;
-    mAbort = false;
-    mPeerRecvElapse = 0;
-}
-
-void nNetwork::Route::clearPeerId() {
-    mPeerId = -1;
-    mReqPeer = 0;
-    mPeerEnable = false;
-    mAbort = false;
-}
-
-void nNetwork::Route::recQueueDelay(u32 delay) {
-    if (mQueueDelayNext < delay) {
-        mQueueDelayNext = delay;
-    }
-}
-
-void nNetwork::Route::activate() {
-    mActive = true;
-}
-
 void nNetwork::Route::recSend(u32 length) {
     mSendRate.mTotalLength = length + mSendRate.mTotalLength;
     mSendRate.mTotalCount = mSendRate.mTotalCount + 1u;
@@ -188,6 +193,12 @@ void nNetwork::Route::recRecv(u32 seq, u32 length, u32 hop) {
     mRecvCount++;
 }
 
+void nNetwork::Route::recQueueDelay(u32 delay) {
+    if (mQueueDelayNext < delay) {
+        mQueueDelayNext = delay;
+    }
+}
+
 void nNetwork::Route::ready() {
     if (mReady) {
         return;
@@ -209,19 +220,8 @@ void nNetwork::Route::recPeerSend(u32 length) {
     mPeerSendElapse = 0;
 }
 
-void nNetwork::Route::setFatal(const MtNetError& err) {
-    if (mFatal.mNo != 0) {
-        return;
-    }
-    mFatal = err;
-}
-
-inline nNetwork::Route::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::Route::MyDTI nNetwork::Route::DTI("nNetwork::Route", &::MtObject::DTI, 872ul, 0u, 0u);
-
-MtObject* nNetwork::Route::MyDTI::newInstance() const {
-    return new (16u) Route;
+const MtDTI& nNetwork::Route::getDTI() const {
+    return nNetwork::Route::DTI;
 }
 
 inline void* nNetwork::Route::operator new(size_t sz, u32 align) {

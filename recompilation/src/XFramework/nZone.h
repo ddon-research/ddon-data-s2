@@ -1441,6 +1441,20 @@ CONTENTS_TYPE* nZone::cLayoutElement::getContentsOf(u32 index) const {
     return nullptr;
 }
 
+inline MtVector3 nZone::ShapeInfoArea::getInternalPos() const {
+    // unproven
+            MtVector3 pos = MtVector3::Zero;
+            for (u32 i = 0; i < 4; i++) {
+                pos += mVertex[i];
+            }
+            return pos * 0.25f + MtVector3(0.0f, mHeight * 0.5f, 0.0f);
+}
+
+inline MtVector3 nZone::ShapeInfoArea::getSupportConst(const MtVector3& v) const {
+    // unproven
+            return getSupport(v);
+}
+
 inline bool nZone::ShapeInfoArea::isInnerXZ_Private(const MtVector3& pos) const {
     const auto intersect2D = [](const MtVector2& pos2D, const MtVector2* v) -> bool {
         const MtVector2 edge0 = v[1] - v[0], edge1 = v[2] - v[1], edge2 = v[0] - v[2];
@@ -1504,8 +1518,17 @@ inline s32 nZone::cLayoutElement::getGroupID() const {
     return mGroupID;
 }
 
+inline u32 nZone::cLayoutElement::getIndexOfLayoutGroup() const {
+    // unproven
+    return mIndexOfLayoutGroup;
+}
+
 inline u32 nZone::cLayoutElement::getLayoutGroupIndex() const {
     return mLayoutGroupIndex;
+}
+
+inline const nZone::ShapeInfoBase* nZone::cLayoutElement::getShapeInfoConst() const {
+    return mpShapeInfo;
 }
 
 inline nZone::cContentsPool::cContentsList* nZone::cLayoutElement::getUseContentsList() const {

@@ -30,6 +30,7 @@ using u32 = unsigned int;
 
 class cShlParamGeneAlongGround : public cShlParamGenerator
 {
+    friend class uShlGeneAlongGround;
 public:
     class MyDTI;
 public:

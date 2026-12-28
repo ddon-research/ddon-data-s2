@@ -20,6 +20,7 @@
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
 #include "cpPathFinding.h"
+#include "cpReturnTerritory.h"
 #include "cpRotateCtrl.h"
 #include "cpStateManager.h"
 #include "../../generated/shared/nDDOMath.h"
@@ -37,689 +38,34 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmActAngryStart::getDTI() const {
-    return cEmActAngryStart::DTI;
+MtObject* cEmActNmlWait::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlWait;
 }
 
-void cEmActAngryStart::init() {
+void cEmActNmlWait::init() {
     this->cEmActNormalBase::init();
     if (mpParam == nullptr) {
         return;
     }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-void cEmActAngryStart::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAngryStart::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActAngryStart::MyDTI::newInstance() const {
-    return new (16u) cEmActAngryStart;
-}
-
-const MtDTI& cEmActAppear::getDTI() const {
-    return cEmActAppear::DTI;
-}
-
-void cEmActAppear::init() {
-    this->cEmActNormalBase::init();
-    mPhase = 0;
-    if (mpParam == nullptr) {
-        return;
-    }
-    if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
-        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    } else {
-        endAction();
-    }
-}
-
-__attribute__((weak)) void cEmActAppear::move() {
-    DDON_STUB("cEmActAppear::move")
-    /* stub */
-}
-
-void cEmActAppear::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActAppear::MyDTI::newInstance() const {
-    return new (16u) cEmActAppear;
-}
-
-const MtDTI& cEmActAppearEnd::getDTI() const {
-    return cEmActAppearEnd::DTI;
-}
-
-void cEmActAppearEnd::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAppearEnd::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAppearEnd::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActAppearEnd::MyDTI::newInstance() const {
-    return new (16u) cEmActAppearEnd;
-}
-
-const MtDTI& cEmActAroundMove::getDTI() const {
-    return cEmActAroundMove::DTI;
-}
-
-void cEmActAroundMove::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
-        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    } else {
-        setMotion(mpParam->getMotNo1(), false, 0u, -1.0f, 0.0f, 1.0f);
-    }
-}
-
-void cEmActAroundMove::move() {
-    this->cEmActNormalBase::move();
-    if (this->cAction::mRno != 1) {
-        if (this->cAction::mRno == 0) {
-            if (!isActionMotionEnd(MOT_BASE)) {
-                if (!mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
-                    this->cAction::mRno = 1;
-                    if (mpEnemy->isExistMotionNo(mpParam->getMotNo1())) {
-                        setMotion(mpParam->getMotNo1(), false, 0u, -1.0f, 0.0f, 1.0f);
-                    }
-                }
-            } else {
-                this->cAction::mRno = 1;
-                if (mpEnemy->isExistMotionNo(mpParam->getMotNo1())) {
-                    setMotion(mpParam->getMotNo1(), false, 0u, -1.0f, 0.0f, 1.0f);
-                }
-            }
-            if (isActionMotionEnd(MOT_BASE)) {
-                endAction();
-            }
-        }
-    } else {
-        if (isActionMotionEnd(MOT_BASE)) {
-            endAction();
-        }
-    }
-}
-
-void cEmActAroundMove::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActAroundMove::MyDTI::newInstance() const {
-    return new (16u) cEmActAroundMove;
-}
-
-const MtDTI& cEmActAroundMoveStop::getDTI() const {
-    return cEmActAroundMoveStop::DTI;
-}
-
-void cEmActAroundMoveStop::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActAroundMoveStop::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActAroundMoveStop::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActAroundMoveStop::MyDTI::newInstance() const {
-    return new (16u) cEmActAroundMoveStop;
-}
-
-const MtDTI& cEmActBackMove::getDTI() const {
-    return cEmActBackMove::DTI;
-}
-
-void cEmActBackMove::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActBackMove::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActBackMove::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActBackMove::MyDTI::newInstance() const {
-    return new (16u) cEmActBackMove;
-}
-
-const MtDTI& cEmActBackTurn::getDTI() const {
-    return cEmActBackTurn::DTI;
-}
-
-void cEmActBackTurn::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActBackTurn::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActBackTurn::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActBackTurn::MyDTI::newInstance() const {
-    return new (16u) cEmActBackTurn;
-}
-
-const MtDTI& cEmActBaphoFoundationStart::getDTI() const {
-    return cEmActBaphoFoundationStart::DTI;
-}
-
-void cEmActBaphoFoundationStart::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam != nullptr) {
-        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    }
-    this->cAction::mRno = 0;
-}
-
-void cEmActBaphoFoundationStart::move() {
-    this->cEmActNormalBase::move();
-    if (mpEnemy->isMaster()) {
-        if (this->cAction::mRno == 0) {
-            if (180.0f >= mpModel->mMotion[0].mFrame) {
-            } else {
-                sQuestManagerExt::getInstance()->finishEnemyDivideAction();
-                this->cAction::mRno = this->cAction::mRno + 1u;
-            }
-        }
-    }
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActBaphoFoundationStart::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActBaphoFoundationStart::MyDTI::newInstance() const {
-    return new (16u) cEmActBaphoFoundationStart;
-}
-
-const MtDTI& cEmActErosionRegenerateAll::getDTI() const {
-    return cEmActErosionRegenerateAll::DTI;
-}
-
-void cEmActErosionRegenerateAll::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
-    }
-    setEndAction(mpParam->getNextAction());
-}
-
-void cEmActErosionRegenerateAll::move() {
+void cEmActNmlWait::move() {
     this->cEmActNormalBase::move();
     if (isActionMotionEnd(MOT_BASE)) {
-        endAction();
-    }
-    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
-        return;
-    }
-    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
-}
-
-void cEmActErosionRegenerateAll::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActErosionRegenerateAll::MyDTI::newInstance() const {
-    return new (16u) cEmActErosionRegenerateAll;
-}
-
-const MtDTI& cEmActErosionRegenerateInit::getDTI() const {
-    return cEmActErosionRegenerateInit::DTI;
-}
-
-void cEmActErosionRegenerateInit::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
-    }
-    setEndAction(mpParam->getNextAction());
-}
-
-void cEmActErosionRegenerateInit::move() {
-    this->cEmActNormalBase::move();
-    if (isActionMotionEnd(MOT_BASE)) {
-        endAction();
-    }
-    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
-        return;
-    }
-    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
-}
-
-void cEmActErosionRegenerateInit::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActErosionRegenerateInit::MyDTI::newInstance() const {
-    return new (16u) cEmActErosionRegenerateInit;
-}
-
-const MtDTI& cEmActErosionRegeneratePriority::getDTI() const {
-    return cEmActErosionRegeneratePriority::DTI;
-}
-
-void cEmActErosionRegeneratePriority::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
-    }
-    setEndAction(mpParam->getNextAction());
-}
-
-void cEmActErosionRegeneratePriority::move() {
-    this->cEmActNormalBase::move();
-    if (isActionMotionEnd(MOT_BASE)) {
-        endAction();
-    }
-    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
-        return;
-    }
-    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
-}
-
-void cEmActErosionRegeneratePriority::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActErosionRegeneratePriority::MyDTI::newInstance() const {
-    return new (16u) cEmActErosionRegeneratePriority;
-}
-
-const MtDTI& cEmActErosionRegenerateSetAll::getDTI() const {
-    return cEmActErosionRegenerateSetAll::DTI;
-}
-
-void cEmActErosionRegenerateSetAll::preInit() {
-    this->cAction::preInit();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        if (mpModel->mIsEnemy) {
-            mpModel->getHpDamageCtrlPtr()->regionErosionRegenerateCateAll();
+        if (mpParam != nullptr) {
+            setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
         }
-    }
-}
-
-void cEmActErosionRegenerateSetAll::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActErosionRegenerateSetAll::move() {
-    this->cEmActNormalBase::move();
-    if (isActionMotionEnd(MOT_BASE)) {
-        endAction();
-    }
-    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
-        return;
-    }
-    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
-}
-
-void cEmActErosionRegenerateSetAll::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActErosionRegenerateSetAll::MyDTI::newInstance() const {
-    return new (16u) cEmActErosionRegenerateSetAll;
-}
-
-const MtDTI& cEmActErosionRegenerateSetInit::getDTI() const {
-    return cEmActErosionRegenerateSetInit::DTI;
-}
-
-void cEmActErosionRegenerateSetInit::preInit() {
-    this->cAction::preInit();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        if (mpModel->mIsEnemy) {
-            mpModel->getHpDamageCtrlPtr()->regionErosionRegenerateCateInit();
-        }
-    }
-}
-
-void cEmActErosionRegenerateSetInit::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActErosionRegenerateSetInit::move() {
-    this->cEmActNormalBase::move();
-    if (isActionMotionEnd(MOT_BASE)) {
-        endAction();
-    }
-    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
-        return;
-    }
-    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
-}
-
-void cEmActErosionRegenerateSetInit::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActErosionRegenerateSetInit::MyDTI::newInstance() const {
-    return new (16u) cEmActErosionRegenerateSetInit;
-}
-
-const MtDTI& cEmActErosionRegenerateSetPriority::getDTI() const {
-    return cEmActErosionRegenerateSetPriority::DTI;
-}
-
-void cEmActErosionRegenerateSetPriority::preInit() {
-    this->cAction::preInit();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        if (mpModel->mIsEnemy) {
-            mpModel->getHpDamageCtrlPtr()->regionErosionRegeneratePriority();
-        }
-    }
-}
-
-void cEmActErosionRegenerateSetPriority::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActErosionRegenerateSetPriority::move() {
-    this->cEmActNormalBase::move();
-    if (isActionMotionEnd(MOT_BASE)) {
-        endAction();
-    }
-    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
-        return;
-    }
-    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
-}
-
-void cEmActErosionRegenerateSetPriority::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActErosionRegenerateSetPriority::MyDTI::newInstance() const {
-    return new (16u) cEmActErosionRegenerateSetPriority;
-}
-
-const MtDTI& cEmActGuardEnd::getDTI() const {
-    return cEmActGuardEnd::DTI;
-}
-
-void cEmActGuardEnd::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActGuardEnd::move() {
-    this->cEmActNormalBase::move();
-    mpModel->mObjStatus = mpModel->mObjStatus | 128ul;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
     }
     endAction();
 }
 
-void cEmActGuardEnd::final() {
+void cEmActNmlWait::final() {
     this->cEmActNormalBase::final();
 }
 
-MtObject* cEmActGuardEnd::MyDTI::newInstance() const {
-    return new (16u) cEmActGuardEnd;
-}
-
-const MtDTI& cEmActGuardStart::getDTI() const {
-    return cEmActGuardStart::DTI;
-}
-
-void cEmActGuardStart::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
-        return;
-    }
-    setEndAction(mpParam->getNextAction());
-}
-
-void cEmActGuardStart::move() {
-    this->cEmActNormalBase::move();
-    mpModel->mObjStatus = mpModel->mObjStatus | 128ul;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActGuardStart::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActGuardStart::MyDTI::newInstance() const {
-    return new (16u) cEmActGuardStart;
-}
-
-const MtDTI& cEmActGuardWait::getDTI() const {
-    return cEmActGuardWait::DTI;
-}
-
-void cEmActGuardWait::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActGuardWait::move() {
-    this->cEmActNormalBase::move();
-    mpModel->mObjStatus = mpModel->mObjStatus | 128ul;
-    endAction();
-}
-
-void cEmActGuardWait::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActGuardWait::MyDTI::newInstance() const {
-    return new (16u) cEmActGuardWait;
-}
-
-const MtDTI& cEmActNmlFall::getDTI() const {
-    return cEmActNmlFall::DTI;
-}
-
-void cEmActNmlFall::init() {
-    cEmActNormalBase::init();
-    if (mpParam != nullptr) {
-        setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
-        mpEnemy->mVelocity = nDDOMath::calcVelocityXZ(mpParam->getFParam0(), mpEnemy->getAngle().y);
-        mpEnemy->mVelocity.y = mpParam->getFParam1();
-        mpEnemy->mAcceleration = MtVector3(0.0f, mpParam->getFParam2(), 0.0f);
-        if (mpParam->getNextAction() != 0xFFFFFFFFu) {
-            setLandAction(mpParam->getNextAction());
-        }
-    }
-}
-
-void cEmActNmlFall::move() {
-    this->cEmActNormalBase::move();
-}
-
-void cEmActNmlFall::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActNmlFall::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlFall;
-}
-
-const MtDTI& cEmActNmlJump::getDTI() const {
-    return cEmActNmlJump::DTI;
-}
-
-void cEmActNmlJump::init() {
-    cEmActNormalBase::init();
-    if (mpParam != nullptr) {
-        if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
-            setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
-        } else {
-            mRno = 1;
-            setMotion(mpParam->getMotNo1(), true, 0, -1.0f, 0.0f, 1.0f);
-            mpEnemy->mVelocity = nDDOMath::calcVelocityXZ(mpParam->getFParam0(), mpEnemy->getAngle().y);
-            mpEnemy->mVelocity.y = mpParam->getFParam1();
-            mpEnemy->mAcceleration = MtVector3(0.0f, mpParam->getFParam2(), 0.0f);
-        }
-        if (mpParam->getNextAction() != 0xFFFFFFFFu) {
-            setLandAction(mpParam->getNextAction());
-        }
-    }
-}
-
-void cEmActNmlJump::move() {
-    cEmActNormalBase::move();
-    if (mRno == 0) {
-        if (isActionMotionEnd(MOT_BASE)) {
-            mRno = 1;
-            setMotion(mpParam->getMotNo1(), true, 0, -1.0f, 0.0f, 1.0f);
-            mpEnemy->mVelocity = nDDOMath::calcVelocityXZ(mpParam->getFParam0(), mpEnemy->getAngle().y);
-            mpEnemy->mVelocity.y = mpParam->getFParam1();
-            mpEnemy->mAcceleration = MtVector3(0.0f, mpParam->getFParam2(), 0.0f);
-        }
-    }
-}
-
-void cEmActNmlJump::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActNmlJump::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlJump;
-}
-
-const MtDTI& cEmActNmlLanding::getDTI() const {
-    return cEmActNmlLanding::DTI;
-}
-
-void cEmActNmlLanding::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActNmlLanding::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActNmlLanding::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActNmlLanding::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlLanding;
-}
-
-const MtDTI& cEmActNmlMove::getDTI() const {
-    return cEmActNmlMove::DTI;
+MtObject* cEmActNmlMove::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlMove;
 }
 
 void cEmActNmlMove::init() {
@@ -766,155 +112,41 @@ void cEmActNmlMove::final() {
     this->cEmActNormalBase::final();
 }
 
-MtObject* cEmActNmlMove::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlMove;
-}
-
-const MtDTI& cEmActNmlMoveStop::getDTI() const {
-    return cEmActNmlMoveStop::DTI;
-}
-
-void cEmActNmlMoveStop::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActNmlMoveStop::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActNmlMoveStop::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActNmlMoveStop::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlMoveStop;
-}
-
-const MtDTI& cEmActNmlOmWait::getDTI() const {
-    return cEmActNmlOmWait::DTI;
-}
-
-MtObject* cEmActNmlOmWait::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlOmWait;
-}
-
-const MtDTI& cEmActNmlSummonAppear::getDTI() const {
-    return cEmActNmlSummonAppear::DTI;
-}
-
-void cEmActNmlSummonAppear::preInit() {
-    this->cAction::preInit();
-}
-
-void cEmActNmlSummonAppear::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-MtObject* cEmActNmlSummonAppear::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlSummonAppear;
-}
-
-const MtDTI& cEmActNmlSummonWait::getDTI() const {
-    return cEmActNmlSummonWait::DTI;
-}
-
-void cEmActNmlSummonWait::preInit() {
-    this->cAction::preInit();
-}
-
-void cEmActNmlSummonWait::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActNmlSummonWait::move() {
-    this->cEmActNormalBase::move();
-    if (isActionMotionEnd(MOT_BASE)) {
-        if (mpParam != nullptr) {
-            setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-        }
-    }
-    endAction();
-    mpEnemy->lockOnTarget_off();
-    mpEnemy->requesutPartsAllOff();
-}
-
-void cEmActNmlSummonWait::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActNmlSummonWait::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlSummonWait;
-}
-
-const MtDTI& cEmActNmlTraceMove::getDTI() const {
-    return cEmActNmlTraceMove::DTI;
+MtObject* cEmActNmlTraceMove::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlTraceMove;
 }
 
 void cEmActNmlTraceMove::init() {
-    // Approximate from the ELF
-    this->cEmActNormalBase::init();
+    cEmActNormalBase::init();
     mRotateSpeed = 5.0f;
     mEndLength = 50.0f;
     mGoalPos = mpEnemy->getWorldPos();
     if (mpParam != nullptr) {
         if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
-            setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+            setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
         } else {
-            setMotion(mpParam->getMotNo1(), false, 0u, -1.0f, 0.0f, 1.0f);
+            setMotion(mpParam->getMotNo1(), false, 0, -1.0f, 0.0f, 1.0f);
         }
         mIntervalTime = 30.0f;
         if (mpEnemy->isMaster()) {
             if (mpEnemy->getPathFindingPtr() != nullptr) {
-                f32 t1 = mpEnemy->getPathFindingPtr()->getTraceRange();
-                mEndLength = t1;
-                cContextInterface::setActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter, static_cast<unsigned int>(static_cast<long>(t1)));
+                mEndLength = mpEnemy->getPathFindingPtr()->getTraceRange();
             } else {
-                f32 t3 = mpParam->getFParam1();
-                if (t3 != 0.0f) {
-                    mEndLength = t3;
-                    cContextInterface::setActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter, static_cast<unsigned int>(static_cast<long>(t3)));
-                } else {
-                    mEndLength = 50.0f;
-                    cContextInterface::setActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter, static_cast<unsigned int>(static_cast<long>(50.0f)));
-                }
+                mEndLength = (mpParam->getFParam1() != 0.0f) ? mpParam->getFParam1() : 50.0f;
             }
+            mpEnemy->getContextInterface().setActFreeWork(static_cast<u32>(mEndLength));
         } else {
-            u32 t2 = cContextInterface::getActFreeWork(mpEnemy->mContextInterface.mpContextInstance, mpEnemy->mContextInterface.mpContextCharacter);
-            mEndLength = static_cast<float>(t2);
+            mEndLength = static_cast<f32>(mpEnemy->getContextInterface().getActFreeWork());
             if (mpEnemy->getPathFindingPtr() != nullptr) {
-                mpEnemy->getPathFindingPtr()->setTraceRange(static_cast<float>(t2));
+                mpEnemy->getPathFindingPtr()->setTraceRange(mEndLength);
             }
         }
-        if (mpParam->getFParam0() == 0.0f) {
-            mRotateSpeed = 0.087266475f;
-        } else {
-            mRotateSpeed = mpParam->getFParam0() * 0.017453294f;
-        }
-        const MtVector3& t4 = mpEnemy->getTargetPos();
-        mGoalPos.x = t4.x;
-        mGoalPos.y = t4.y;
-        mGoalPos.z = t4.z;
-        mGoalPos.pad_ = 0.0f;
-        mpEnemy->setFinalAimPos(mpEnemy->mPos, mGoalPos, mRotateSpeed);
+        mRotateSpeed = (mpParam->getFParam0() != 0.0f) ? mpParam->getFParam0() * 0.017453294f : 5.0f * 0.017453294f;
+        mGoalPos = mpEnemy->getTargetPos();
+        mpEnemy->setFinalAimPos(mpEnemy->getPos(), mGoalPos, mRotateSpeed);
     }
     if (!mpEnemy->isMaster()) {
-        setFallAction(0xFFFFFFFFu);
+        setFallAction(0xFFFFFFFF);
     }
 }
 
@@ -1029,17 +261,68 @@ void cEmActNmlTraceMove::applyWorldOffset(const MtVector3& offset, const MtVecto
     mGoalPos.z = offset.z + mGoalPos.z;
 }
 
-MtObject* cEmActNmlTraceMove::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlTraceMove;
+MtObject* cEmActNmlMoveStop::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlMoveStop;
 }
 
-const MtDTI& cEmActNmlTurn::getDTI() const {
-    return cEmActNmlTurn::DTI;
+void cEmActNmlMoveStop::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
 }
 
-__attribute__((weak)) void cEmActNmlTurn::init() {
-    DDON_STUB("cEmActNmlTurn::init")
-    /* stub */
+void cEmActNmlMoveStop::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActNmlMoveStop::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActNmlTurn::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlTurn;
+}
+
+void cEmActNmlTurn::init() {
+    cEmActNormalBase::init();
+    if (mpParam != nullptr) {
+        mTurnType = mpParam->getTurnType();
+        mBasePos = mpEnemy->getWorldPos();
+        mTargetPos = mpEnemy->getTargetPos();
+        switch (mTurnType) {
+        case 2:
+            setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
+            return;
+        case 1:
+            mBasePos = mpEnemy->getTargetPos();
+            mTargetPos = mpEnemy->getWorldPos();
+        case 0: {
+            f32 angle = nDDOMath::calcXZAngle(mBasePos, mTargetPos);
+            angle -= mpEnemy->getAngle().y;
+            angle = nDDOMath::calcAngLimit(angle);
+            if (angle < 0.0f) {
+                if (abs(angle) < mpParam->getFParam1() * 0.017453294f) {
+                    setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
+                } else {
+                    setMotion(mpParam->getUParam2(), true, 0, -1.0f, 0.0f, 1.0f);
+                }
+            } else {
+                if (abs(angle) < mpParam->getFParam1() * 0.017453294f) {
+                    setMotion(mpParam->getMotNo1(), true, 0, -1.0f, 0.0f, 1.0f);
+                } else {
+                    setMotion(mpParam->getUParam3(), true, 0, -1.0f, 0.0f, 1.0f);
+                }
+            }
+            break;
+        }
+        }
+    }
 }
 
 void cEmActNmlTurn::move() {
@@ -1064,52 +347,92 @@ void cEmActNmlTurn::applyWorldOffset(const MtVector3& offset, const MtVector3& a
     mTargetPos.z = offset.z + mTargetPos.z;
 }
 
-MtObject* cEmActNmlTurn::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlTurn;
+MtObject* cEmActNmlJump::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlJump;
 }
 
-const MtDTI& cEmActNmlWait::getDTI() const {
-    return cEmActNmlWait::DTI;
-}
-
-void cEmActNmlWait::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActNmlWait::move() {
-    this->cEmActNormalBase::move();
-    if (isActionMotionEnd(MOT_BASE)) {
-        if (mpParam != nullptr) {
-            setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+void cEmActNmlJump::init() {
+    cEmActNormalBase::init();
+    if (mpParam != nullptr) {
+        if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
+            setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
+        } else {
+            mRno = 1;
+            setMotion(mpParam->getMotNo1(), true, 0, -1.0f, 0.0f, 1.0f);
+            mpEnemy->mVelocity = nDDOMath::calcVelocityXZ(mpParam->getFParam0(), mpEnemy->getAngle().y);
+            mpEnemy->mVelocity.y = mpParam->getFParam1();
+            mpEnemy->mAcceleration = MtVector3(0.0f, mpParam->getFParam2(), 0.0f);
+        }
+        if (mpParam->getNextAction() != 0xFFFFFFFFu) {
+            setLandAction(mpParam->getNextAction());
         }
     }
-    endAction();
 }
 
-void cEmActNmlWait::final() {
+void cEmActNmlJump::move() {
+    cEmActNormalBase::move();
+    if (mRno == 0) {
+        if (isActionMotionEnd(MOT_BASE)) {
+            mRno = 1;
+            setMotion(mpParam->getMotNo1(), true, 0, -1.0f, 0.0f, 1.0f);
+            mpEnemy->mVelocity = nDDOMath::calcVelocityXZ(mpParam->getFParam0(), mpEnemy->getAngle().y);
+            mpEnemy->mVelocity.y = mpParam->getFParam1();
+            mpEnemy->mAcceleration = MtVector3(0.0f, mpParam->getFParam2(), 0.0f);
+        }
+    }
+}
+
+void cEmActNmlJump::final() {
     this->cEmActNormalBase::final();
 }
 
-MtObject* cEmActNmlWait::MyDTI::newInstance() const {
-    return new (16u) cEmActNmlWait;
+MtObject* cEmActPointJump::MyDTI::newInstance() const {
+    return new (16u) cEmActPointJump;
 }
 
-const MtDTI& cEmActPointJump::getDTI() const {
-    return cEmActPointJump::DTI;
+void cEmActPointJump::init() {
+    cEmActNormalBase::init();
+    mpEnemy->mVelocity = mpEnemy->mAcceleration = MtVector3::Zero;
+    if (mpParam != nullptr) {
+        if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
+            setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
+        } else {
+            mRno = 1;
+            setMotion(mpParam->getMotNo1(), true, uModel::Motion::A_NULL_TRANS_OFF, -1.0f, 0.0f, 1.0f);
+            setJumpParam();
+        }
+        if (mpParam->getNextAction() != 0xFFFFFFFF) {
+            setLandAction(mpParam->getNextAction());
+            setEndAction(mpParam->getNextAction());
+        }
+    }
 }
 
-__attribute__((weak)) void cEmActPointJump::init() {
-    DDON_STUB("cEmActPointJump::init")
-    /* stub */
-}
-
-__attribute__((weak)) void cEmActPointJump::move() {
-    DDON_STUB("cEmActPointJump::move")
-    /* stub */
+void cEmActPointJump::move() {
+    cEmActNormalBase::move();
+    switch (mRno) {
+    case 0:
+        if (isActionMotionEnd(MOT_BASE)) {
+            mRno = 1;
+            setMotion(mpParam->getMotNo1(), true, uModel::Motion::A_NULL_TRANS_OFF, -1.0f, 0.0f, 1.0f);
+            setJumpParam();
+        }
+        break;
+    case 1: {
+        updateJumpParam();
+        uModel::Motion* pMot = mpEnemy->getMotion(MOT_BASE);
+        u32 seq = pMot->getSequence(1);
+        if ((seq & 0x40000000) != 0) {
+            seq &= ~0x60000000;
+            seq |= 0x20000000;
+            pMot->setSequence(1, seq);
+        }
+        if (mParabolicMoveCtrl.isEnd()) {
+            endAction();
+        }
+        break;
+    }
+    }
 }
 
 void cEmActPointJump::final() {
@@ -1126,12 +449,513 @@ void cEmActPointJump::applyWorldOffset(const MtVector3& offset, const MtVector3&
     mGoalPos.z = offset.z + mGoalPos.z;
 }
 
-MtObject* cEmActPointJump::MyDTI::newInstance() const {
-    return new (16u) cEmActPointJump;
+MtObject* cEmActNmlFall::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlFall;
 }
 
-const MtDTI& cEmActRegenerateSet::getDTI() const {
-    return cEmActRegenerateSet::DTI;
+void cEmActNmlFall::init() {
+    cEmActNormalBase::init();
+    if (mpParam != nullptr) {
+        setMotion(mpParam->getMotNo0(), true, 0, -1.0f, 0.0f, 1.0f);
+        mpEnemy->mVelocity = nDDOMath::calcVelocityXZ(mpParam->getFParam0(), mpEnemy->getAngle().y);
+        mpEnemy->mVelocity.y = mpParam->getFParam1();
+        mpEnemy->mAcceleration = MtVector3(0.0f, mpParam->getFParam2(), 0.0f);
+        if (mpParam->getNextAction() != 0xFFFFFFFFu) {
+            setLandAction(mpParam->getNextAction());
+        }
+    }
+}
+
+void cEmActNmlFall::move() {
+    this->cEmActNormalBase::move();
+}
+
+void cEmActNmlFall::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActNmlLanding::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlLanding;
+}
+
+void cEmActNmlLanding::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActNmlLanding::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActNmlLanding::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActReturnTerritoryWarp::MyDTI::newInstance() const {
+    return new (16u) cEmActReturnTerritoryWarp;
+}
+
+void cEmActReturnTerritoryWarp::preInit() {
+    cAction::preInit();
+    if (mpModel != nullptr && mpModel->isEnable() && mpModel->isCharacter()) {
+        if (mpModel->getObjCollisionPtr() != nullptr) {
+            mpModel->getObjCollisionPtr()->allHangedRemove();
+        }
+        uCharacter* pChar = static_cast<uCharacter*>(mpModel);
+        if (pChar != nullptr) {
+            MtVector3 HomePos(MtVector3::Zero);
+            if (pChar->mpReturnTerritory != nullptr) {
+                HomePos = pChar->mpReturnTerritory->getHomePoint();
+            } else {
+                HomePos = pChar->getWorldPos();
+            }
+            pChar->resetPos(HomePos);
+        }
+    }
+}
+
+void cEmActReturnTerritoryWarp::init() {
+    cEmActNormalBase::init();
+    if (mpParam != nullptr) {
+        bool keepHis = false;
+        cpMotionHistory* pMotHis = mpEnemy->mpMotionHistory;
+        if (pMotHis != nullptr) {
+            if (pMotHis->isSetHistory()) {
+                keepHis = true;
+                pMotHis->setIsSetHistory(false);
+            }
+        }
+        setMotion(mpParam->getMotNo0(), true, 0, 0.0f, 0.0f, 1.0f);
+        if (pMotHis != nullptr && keepHis) {
+            pMotHis->setIsSetHistory(true);
+        }
+    }
+}
+
+void cEmActReturnTerritoryWarp::move() {
+    this->cEmActNormalBase::move();
+    if (mpEnemy->getStateLivePtr() == nullptr) {
+        return;
+    }
+    if (mpEnemy->getStateLivePtr()->getStateNo() != 516) {
+        if (mpActMgr != nullptr) {
+            mpActMgr->mReqPrio = nAction::PRIO_DMG_LOWEST;
+            mpActMgr->mPrio = nAction::PRIO_DMG_LOWEST;
+        }
+        if (mpEnemy->getOcdCtrlPtr() != nullptr) {
+            mpEnemy->getOcdCtrlPtr()->mReactionStartTiming = 3;
+            mpEnemy->getOcdCtrlPtr()->mTimerStartTiming = 3;
+        }
+        endDamageAction();
+    }
+}
+
+void cEmActReturnTerritoryWarp::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActBackMove::MyDTI::newInstance() const {
+    return new (16u) cEmActBackMove;
+}
+
+void cEmActBackMove::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActBackMove::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActBackMove::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActStepMove::MyDTI::newInstance() const {
+    return new (16u) cEmActStepMove;
+}
+
+void cEmActStepMove::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActStepMove::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActStepMove::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActAroundMove::MyDTI::newInstance() const {
+    return new (16u) cEmActAroundMove;
+}
+
+void cEmActAroundMove::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
+        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    } else {
+        setMotion(mpParam->getMotNo1(), false, 0u, -1.0f, 0.0f, 1.0f);
+    }
+}
+
+void cEmActAroundMove::move() {
+    this->cEmActNormalBase::move();
+    if (this->cAction::mRno != 1) {
+        if (this->cAction::mRno == 0) {
+            if (!isActionMotionEnd(MOT_BASE)) {
+                if (!mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
+                    this->cAction::mRno = 1;
+                    if (mpEnemy->isExistMotionNo(mpParam->getMotNo1())) {
+                        setMotion(mpParam->getMotNo1(), false, 0u, -1.0f, 0.0f, 1.0f);
+                    }
+                }
+            } else {
+                this->cAction::mRno = 1;
+                if (mpEnemy->isExistMotionNo(mpParam->getMotNo1())) {
+                    setMotion(mpParam->getMotNo1(), false, 0u, -1.0f, 0.0f, 1.0f);
+                }
+            }
+            if (isActionMotionEnd(MOT_BASE)) {
+                endAction();
+            }
+        }
+    } else {
+        if (isActionMotionEnd(MOT_BASE)) {
+            endAction();
+        }
+    }
+}
+
+void cEmActAroundMove::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActAroundMoveStop::MyDTI::newInstance() const {
+    return new (16u) cEmActAroundMoveStop;
+}
+
+void cEmActAroundMoveStop::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAroundMoveStop::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAroundMoveStop::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActBackTurn::MyDTI::newInstance() const {
+    return new (16u) cEmActBackTurn;
+}
+
+void cEmActBackTurn::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActBackTurn::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActBackTurn::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActAngryStart::MyDTI::newInstance() const {
+    return new (16u) cEmActAngryStart;
+}
+
+void cEmActAngryStart::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAngryStart::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAngryStart::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActAppear::MyDTI::newInstance() const {
+    return new (16u) cEmActAppear;
+}
+
+void cEmActAppear::init() {
+    this->cEmActNormalBase::init();
+    mPhase = 0;
+    if (mpParam == nullptr) {
+        return;
+    }
+    if (mpEnemy->isExistMotionNo(mpParam->getMotNo0())) {
+        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    } else {
+        endAction();
+    }
+}
+
+void cEmActAppear::move() {
+    cEmActNormalBase::move();
+    if (isActionMotionEnd(MOT_BASE)) {
+        u32 setMotNo;
+        mPhase = (mPhase + 1) % 6;
+        switch ((mPhase + mpEnemy->getUnitParam()) % 6) {
+        case 1:
+            setMotNo = mpParam->getUParam1();
+            break;
+        case 3:
+            setMotNo = mpParam->getUParam2();
+            break;
+        case 5:
+            setMotNo = mpParam->getUParam3();
+            break;
+        default:
+            setMotNo = mpParam->getUParam0();
+            break;
+        }
+        if (mpEnemy->isExistMotionNo(setMotNo)) {
+            setMotion(setMotNo, true, 0u, -1.0f, 0.0f, 1.0f);
+        } else {
+            setMotion(mpParam->getUParam0(), true, 0u, -1.0f, 0.0f, 1.0f);
+        }
+        endAction();
+    }
+}
+
+void cEmActAppear::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActAppearEnd::MyDTI::newInstance() const {
+    return new (16u) cEmActAppearEnd;
+}
+
+void cEmActAppearEnd::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActAppearEnd::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActAppearEnd::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActGuardStart::MyDTI::newInstance() const {
+    return new (16u) cEmActGuardStart;
+}
+
+void cEmActGuardStart::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setEndAction(mpParam->getNextAction());
+}
+
+void cEmActGuardStart::move() {
+    this->cEmActNormalBase::move();
+    mpModel->mObjStatus = mpModel->mObjStatus | 128ul;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActGuardStart::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActGuardWait::MyDTI::newInstance() const {
+    return new (16u) cEmActGuardWait;
+}
+
+void cEmActGuardWait::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActGuardWait::move() {
+    this->cEmActNormalBase::move();
+    mpModel->mObjStatus = mpModel->mObjStatus | 128ul;
+    endAction();
+}
+
+void cEmActGuardWait::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActGuardEnd::MyDTI::newInstance() const {
+    return new (16u) cEmActGuardEnd;
+}
+
+void cEmActGuardEnd::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActGuardEnd::move() {
+    this->cEmActNormalBase::move();
+    mpModel->mObjStatus = mpModel->mObjStatus | 128ul;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActGuardEnd::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActNmlSummonWait::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlSummonWait;
+}
+
+void cEmActNmlSummonWait::preInit() {
+    this->cAction::preInit();
+}
+
+void cEmActNmlSummonWait::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActNmlSummonWait::move() {
+    this->cEmActNormalBase::move();
+    if (isActionMotionEnd(MOT_BASE)) {
+        if (mpParam != nullptr) {
+            setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+        }
+    }
+    endAction();
+    mpEnemy->lockOnTarget_off();
+    mpEnemy->requesutPartsAllOff();
+}
+
+void cEmActNmlSummonWait::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActNmlSummonAppear::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlSummonAppear;
+}
+
+void cEmActNmlSummonAppear::preInit() {
+    this->cAction::preInit();
+}
+
+void cEmActNmlSummonAppear::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), false, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+MtObject* cEmActNmlOmWait::MyDTI::newInstance() const {
+    return new (16u) cEmActNmlOmWait;
+}
+
+MtObject* cEmActRegenerateStart::MyDTI::newInstance() const {
+    return new (16u) cEmActRegenerateStart;
+}
+
+void cEmActRegenerateStart::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActRegenerateStart::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActRegenerateStart::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActRegenerateSet::MyDTI::newInstance() const {
+    return new (16u) cEmActRegenerateSet;
 }
 
 void cEmActRegenerateSet::preInit() {
@@ -1166,138 +990,8 @@ void cEmActRegenerateSet::final() {
     this->cEmActNormalBase::final();
 }
 
-MtObject* cEmActRegenerateSet::MyDTI::newInstance() const {
-    return new (16u) cEmActRegenerateSet;
-}
-
-const MtDTI& cEmActRegenerateStart::getDTI() const {
-    return cEmActRegenerateStart::DTI;
-}
-
-void cEmActRegenerateStart::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActRegenerateStart::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActRegenerateStart::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActRegenerateStart::MyDTI::newInstance() const {
-    return new (16u) cEmActRegenerateStart;
-}
-
-const MtDTI& cEmActReturnTerritoryWarp::getDTI() const {
-    return cEmActReturnTerritoryWarp::DTI;
-}
-
-__attribute__((weak)) void cEmActReturnTerritoryWarp::preInit() {
-    DDON_STUB("cEmActReturnTerritoryWarp::preInit")
-    /* stub */
-}
-
-__attribute__((weak)) void cEmActReturnTerritoryWarp::init() {
-    DDON_STUB("cEmActReturnTerritoryWarp::init")
-    /* stub */
-}
-
-void cEmActReturnTerritoryWarp::move() {
-    this->cEmActNormalBase::move();
-    if (mpEnemy->getStateLivePtr() == nullptr) {
-        return;
-    }
-    if (mpEnemy->getStateLivePtr()->getStateNo() != 516) {
-        if (mpActMgr != nullptr) {
-            mpActMgr->mReqPrio = nAction::PRIO_DMG_LOWEST;
-            mpActMgr->mPrio = nAction::PRIO_DMG_LOWEST;
-        }
-        if (mpEnemy->getOcdCtrlPtr() != nullptr) {
-            mpEnemy->getOcdCtrlPtr()->mReactionStartTiming = 3;
-            mpEnemy->getOcdCtrlPtr()->mTimerStartTiming = 3;
-        }
-        endDamageAction();
-    }
-}
-
-void cEmActReturnTerritoryWarp::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActReturnTerritoryWarp::MyDTI::newInstance() const {
-    return new (16u) cEmActReturnTerritoryWarp;
-}
-
-const MtDTI& cEmActStepMove::getDTI() const {
-    return cEmActStepMove::DTI;
-}
-
-void cEmActStepMove::init() {
-    this->cEmActNormalBase::init();
-    if (mpParam == nullptr) {
-        return;
-    }
-    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
-}
-
-void cEmActStepMove::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActStepMove::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActStepMove::MyDTI::newInstance() const {
-    return new (16u) cEmActStepMove;
-}
-
-const MtDTI& cEmActWarpEnd::getDTI() const {
-    return cEmActWarpEnd::DTI;
-}
-
-__attribute__((weak)) void cEmActWarpEnd::preInit() {
-    DDON_STUB("cEmActWarpEnd::preInit")
-    /* stub */
-}
-
-__attribute__((weak)) void cEmActWarpEnd::init() {
-    DDON_STUB("cEmActWarpEnd::init")
-    /* stub */
-}
-
-void cEmActWarpEnd::move() {
-    this->cEmActNormalBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cEmActWarpEnd::final() {
-    this->cEmActNormalBase::final();
-}
-
-MtObject* cEmActWarpEnd::MyDTI::newInstance() const {
-    return new (16u) cEmActWarpEnd;
-}
-
-const MtDTI& cEmActWarpStart::getDTI() const {
-    return cEmActWarpStart::DTI;
+MtObject* cEmActWarpStart::MyDTI::newInstance() const {
+    return new (16u) cEmActWarpStart;
 }
 
 void cEmActWarpStart::init() {
@@ -1329,8 +1023,448 @@ void cEmActWarpStart::final() {
     this->cEmActNormalBase::final();
 }
 
-MtObject* cEmActWarpStart::MyDTI::newInstance() const {
-    return new (16u) cEmActWarpStart;
+MtObject* cEmActWarpEnd::MyDTI::newInstance() const {
+    return new (16u) cEmActWarpEnd;
+}
+
+void cEmActWarpEnd::preInit() {
+    cAction::preInit();
+    if (mpModel != nullptr && mpModel->isEnable() && mpModel->isMaster()) {
+        if (mpModel->isEnemy()) {
+            uEnemy* pEm = static_cast<uEnemy*>(mpModel);
+            MtVector3 pos = pEm->getWorldPos();
+            if (pEm->mpEmWarpCtrl != nullptr) {
+                const cActParam* pActParam = pEm->getActMgrPtr()->getActParam_PreInit();
+                u32 range = (pActParam != nullptr) ? pActParam->getParam2() : 0;
+                pos = pEm->mpEmWarpCtrl->searchWarpPoint(0, range);
+            }
+            pEm->resetPos(pos);
+            MtVector3 vec = (pEm->getTarget() != nullptr) ? pEm->getTarget()->getWorldPos() : pEm->getTargetPos();
+            f32 angle = nDDOMath::getTargetRadianY(vec, pos);
+            pEm->mpRotateCtrl->setFinalAngleY(angle, 3.141593f);
+            cContextInterface& pInterface = pEm->getContextInterface();
+            pInterface.setNetPos(pos);
+            pInterface.setNetDir(pEm->getAngle().y);
+        }
+    }
+    if (mpModel != nullptr && mpModel->isEnable() && mpModel->isCharacter()) {
+        if (mpModel->getObjCollisionPtr() != nullptr) {
+            mpModel->getObjCollisionPtr()->allHangedRemove();
+        }
+    }
+}
+
+void cEmActWarpEnd::init() {
+    cEmActNormalBase::init();
+    if (mpParam != nullptr) {
+        bool keepHis = false;
+        cpMotionHistory* pMotHis = mpEnemy->mpMotionHistory;
+        if (pMotHis != nullptr) {
+            if (pMotHis->isSetHistory()) {
+                keepHis = true;
+                pMotHis->setIsSetHistory(false);
+            }
+        }
+        setMotion(mpParam->getMotNo0(), true, 0, 0.0f, 0.0f, 1.0f);
+        if (pMotHis != nullptr && keepHis) {
+            pMotHis->setIsSetHistory(true);
+        }
+    }
+}
+
+void cEmActWarpEnd::move() {
+    this->cEmActNormalBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActWarpEnd::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActErosionRegenerateAll::MyDTI::newInstance() const {
+    return new (16u) cEmActErosionRegenerateAll;
+}
+
+void cEmActErosionRegenerateAll::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setEndAction(mpParam->getNextAction());
+}
+
+void cEmActErosionRegenerateAll::move() {
+    this->cEmActNormalBase::move();
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
+        return;
+    }
+    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
+}
+
+void cEmActErosionRegenerateAll::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActErosionRegenerateInit::MyDTI::newInstance() const {
+    return new (16u) cEmActErosionRegenerateInit;
+}
+
+void cEmActErosionRegenerateInit::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setEndAction(mpParam->getNextAction());
+}
+
+void cEmActErosionRegenerateInit::move() {
+    this->cEmActNormalBase::move();
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
+        return;
+    }
+    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
+}
+
+void cEmActErosionRegenerateInit::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActErosionRegeneratePriority::MyDTI::newInstance() const {
+    return new (16u) cEmActErosionRegeneratePriority;
+}
+
+void cEmActErosionRegeneratePriority::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getNextAction() == 0xFFFFFFFFu) {
+        return;
+    }
+    setEndAction(mpParam->getNextAction());
+}
+
+void cEmActErosionRegeneratePriority::move() {
+    this->cEmActNormalBase::move();
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
+        return;
+    }
+    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
+}
+
+void cEmActErosionRegeneratePriority::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActErosionRegenerateSetAll::MyDTI::newInstance() const {
+    return new (16u) cEmActErosionRegenerateSetAll;
+}
+
+void cEmActErosionRegenerateSetAll::preInit() {
+    this->cAction::preInit();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        if (mpModel->mIsEnemy) {
+            mpModel->getHpDamageCtrlPtr()->regionErosionRegenerateCateAll();
+        }
+    }
+}
+
+void cEmActErosionRegenerateSetAll::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActErosionRegenerateSetAll::move() {
+    this->cEmActNormalBase::move();
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
+        return;
+    }
+    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
+}
+
+void cEmActErosionRegenerateSetAll::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActErosionRegenerateSetInit::MyDTI::newInstance() const {
+    return new (16u) cEmActErosionRegenerateSetInit;
+}
+
+void cEmActErosionRegenerateSetInit::preInit() {
+    this->cAction::preInit();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        if (mpModel->mIsEnemy) {
+            mpModel->getHpDamageCtrlPtr()->regionErosionRegenerateCateInit();
+        }
+    }
+}
+
+void cEmActErosionRegenerateSetInit::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActErosionRegenerateSetInit::move() {
+    this->cEmActNormalBase::move();
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
+        return;
+    }
+    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
+}
+
+void cEmActErosionRegenerateSetInit::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActErosionRegenerateSetPriority::MyDTI::newInstance() const {
+    return new (16u) cEmActErosionRegenerateSetPriority;
+}
+
+void cEmActErosionRegenerateSetPriority::preInit() {
+    this->cAction::preInit();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        if (mpModel->mIsEnemy) {
+            mpModel->getHpDamageCtrlPtr()->regionErosionRegeneratePriority();
+        }
+    }
+}
+
+void cEmActErosionRegenerateSetPriority::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam == nullptr) {
+        return;
+    }
+    setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+}
+
+void cEmActErosionRegenerateSetPriority::move() {
+    this->cEmActNormalBase::move();
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+    if (mpEnemy->getInvincibleCtrlPtr() == nullptr) {
+        return;
+    }
+    mpEnemy->getInvincibleCtrlPtr()->addInvType(nObjCollision::INV_TYPE_INIT);
+}
+
+void cEmActErosionRegenerateSetPriority::final() {
+    this->cEmActNormalBase::final();
+}
+
+MtObject* cEmActBaphoFoundationStart::MyDTI::newInstance() const {
+    return new (16u) cEmActBaphoFoundationStart;
+}
+
+void cEmActBaphoFoundationStart::init() {
+    this->cEmActNormalBase::init();
+    if (mpParam != nullptr) {
+        setMotion(mpParam->getMotNo0(), true, 0u, -1.0f, 0.0f, 1.0f);
+    }
+    this->cAction::mRno = 0;
+}
+
+void cEmActBaphoFoundationStart::move() {
+    this->cEmActNormalBase::move();
+    if (mpEnemy->isMaster()) {
+        if (this->cAction::mRno == 0) {
+            if (180.0f >= mpModel->mMotion[0].mFrame) {
+            } else {
+                sQuestManagerExt::getInstance()->finishEnemyDivideAction();
+                this->cAction::mRno = this->cAction::mRno + 1u;
+            }
+        }
+    }
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cEmActBaphoFoundationStart::final() {
+    this->cEmActNormalBase::final();
+}
+
+const MtDTI& cEmActNmlTurn::getDTI() const {
+    return cEmActNmlTurn::DTI;
+}
+
+const MtDTI& cEmActPointJump::getDTI() const {
+    return cEmActPointJump::DTI;
+}
+
+const MtDTI& cEmActAppear::getDTI() const {
+    return cEmActAppear::DTI;
+}
+
+const MtDTI& cEmActNmlWait::getDTI() const {
+    return cEmActNmlWait::DTI;
+}
+
+const MtDTI& cEmActNmlMove::getDTI() const {
+    return cEmActNmlMove::DTI;
+}
+
+const MtDTI& cEmActNmlTraceMove::getDTI() const {
+    return cEmActNmlTraceMove::DTI;
+}
+
+const MtDTI& cEmActNmlMoveStop::getDTI() const {
+    return cEmActNmlMoveStop::DTI;
+}
+
+const MtDTI& cEmActNmlJump::getDTI() const {
+    return cEmActNmlJump::DTI;
+}
+
+const MtDTI& cEmActNmlFall::getDTI() const {
+    return cEmActNmlFall::DTI;
+}
+
+const MtDTI& cEmActNmlLanding::getDTI() const {
+    return cEmActNmlLanding::DTI;
+}
+
+const MtDTI& cEmActReturnTerritoryWarp::getDTI() const {
+    return cEmActReturnTerritoryWarp::DTI;
+}
+
+const MtDTI& cEmActBackMove::getDTI() const {
+    return cEmActBackMove::DTI;
+}
+
+const MtDTI& cEmActStepMove::getDTI() const {
+    return cEmActStepMove::DTI;
+}
+
+const MtDTI& cEmActAroundMove::getDTI() const {
+    return cEmActAroundMove::DTI;
+}
+
+const MtDTI& cEmActAroundMoveStop::getDTI() const {
+    return cEmActAroundMoveStop::DTI;
+}
+
+const MtDTI& cEmActBackTurn::getDTI() const {
+    return cEmActBackTurn::DTI;
+}
+
+const MtDTI& cEmActAngryStart::getDTI() const {
+    return cEmActAngryStart::DTI;
+}
+
+const MtDTI& cEmActAppearEnd::getDTI() const {
+    return cEmActAppearEnd::DTI;
+}
+
+const MtDTI& cEmActGuardStart::getDTI() const {
+    return cEmActGuardStart::DTI;
+}
+
+const MtDTI& cEmActGuardWait::getDTI() const {
+    return cEmActGuardWait::DTI;
+}
+
+const MtDTI& cEmActGuardEnd::getDTI() const {
+    return cEmActGuardEnd::DTI;
+}
+
+const MtDTI& cEmActNmlSummonWait::getDTI() const {
+    return cEmActNmlSummonWait::DTI;
+}
+
+const MtDTI& cEmActNmlSummonAppear::getDTI() const {
+    return cEmActNmlSummonAppear::DTI;
+}
+
+const MtDTI& cEmActRegenerateStart::getDTI() const {
+    return cEmActRegenerateStart::DTI;
+}
+
+const MtDTI& cEmActRegenerateSet::getDTI() const {
+    return cEmActRegenerateSet::DTI;
+}
+
+const MtDTI& cEmActWarpStart::getDTI() const {
+    return cEmActWarpStart::DTI;
+}
+
+const MtDTI& cEmActWarpEnd::getDTI() const {
+    return cEmActWarpEnd::DTI;
+}
+
+const MtDTI& cEmActErosionRegenerateAll::getDTI() const {
+    return cEmActErosionRegenerateAll::DTI;
+}
+
+const MtDTI& cEmActErosionRegenerateInit::getDTI() const {
+    return cEmActErosionRegenerateInit::DTI;
+}
+
+const MtDTI& cEmActErosionRegeneratePriority::getDTI() const {
+    return cEmActErosionRegeneratePriority::DTI;
+}
+
+const MtDTI& cEmActErosionRegenerateSetAll::getDTI() const {
+    return cEmActErosionRegenerateSetAll::DTI;
+}
+
+const MtDTI& cEmActErosionRegenerateSetInit::getDTI() const {
+    return cEmActErosionRegenerateSetInit::DTI;
+}
+
+const MtDTI& cEmActErosionRegenerateSetPriority::getDTI() const {
+    return cEmActErosionRegenerateSetPriority::DTI;
+}
+
+const MtDTI& cEmActBaphoFoundationStart::getDTI() const {
+    return cEmActBaphoFoundationStart::DTI;
+}
+
+const MtDTI& cEmActNmlOmWait::getDTI() const {
+    return cEmActNmlOmWait::DTI;
 }
 
 inline cEmActNmlWait::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

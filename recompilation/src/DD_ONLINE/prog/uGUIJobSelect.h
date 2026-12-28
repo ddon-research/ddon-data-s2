@@ -297,6 +297,11 @@ inline s32 uGUIJobSelect::getJobLocalIdx(s32 idx) {
     return 0;
 }
 
+inline MtAllocator* uGUIJobSelect::cItem::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(::uGUIJobSelect::cItem::DTI);
+}
+
 inline MtAllocator* uGUIJobSelect::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIJobSelect::DTI);
 }

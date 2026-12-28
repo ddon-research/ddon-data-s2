@@ -7,13 +7,46 @@
 #define DDON_STUB(name)
 #endif
 
+u32 nUnicode::GetForward(MT_WSTR wstr, u32 wcharIndex) {
+    u32 result_index;
+    const u32 len = GetLength(wstr);
+    if (wcharIndex < len) {
+        const u32 char_length = GetCharForwardLength(wstr[wcharIndex]);
+        result_index = wcharIndex + char_length;
+        return result_index <= len ? result_index : static_cast<u32>(-1);
+    }
+    return static_cast<u32>(-1);
+}
+
 u32 nUnicode::GetLength(MT_CWSTR wstr) {
     return static_cast<unsigned int>(wcslen(wstr));
 }
 
-__attribute__((weak)) u32 nUnicode::GetForward(MT_WSTR wstr, u32 wcharIndex) {
-    DDON_STUB("nUnicode::GetForward")
-    return {};
+u32 nUnicode::GetIndexFromCount(MT_CWSTR wstr, u32 characterCount) {
+    u32 index = 0;
+    for (u32 i = 0; i < characterCount; ++i) {
+        const MT_WCHAR c = wstr[i];
+        if (c == 0) {
+            break;
+        }
+        const u32 char_length = GetCharForwardLength(c);
+        index += char_length;
+    }
+    return index;
+}
+
+u32 nUnicode::GetCharacterCount(MT_CWSTR wstr, u32 wcharCount) {
+    u32 character_count = 0;
+    u32 index = 0;
+    while (index < wcharCount) {
+        const MT_WCHAR c = wstr[index];
+        if (c == 0) {
+            break;
+        }
+        index += (c & 0xfc00) == 0xd800 ? 2 : 1;
+        character_count++;
+    }
+    return character_count;
 }
 
 u32 nUnicode::Copy(MT_WSTR dst, MT_CWSTR src, u32 maxCharacterCount) {
@@ -36,33 +69,6 @@ u32 nUnicode::Copy(MT_WSTR dst, MT_CWSTR src, u32 maxCharacterCount) {
         copy_character_count++;
     } while (copy_character_count < maxCharacterCount);
     return dst_index;
-}
-
-u32 nUnicode::GetCharacterCount(MT_CWSTR wstr, u32 wcharCount) {
-    u32 character_count = 0;
-    u32 index = 0;
-    while (index < wcharCount) {
-        const MT_WCHAR c = wstr[index];
-        if (c == 0) {
-            break;
-        }
-        index += (c & 0xfc00) == 0xd800 ? 2 : 1;
-        character_count++;
-    }
-    return character_count;
-}
-
-u32 nUnicode::GetIndexFromCount(MT_CWSTR wstr, u32 characterCount) {
-    u32 index = 0;
-    for (u32 i = 0; i < characterCount; ++i) {
-        const MT_WCHAR c = wstr[i];
-        if (c == 0) {
-            break;
-        }
-        const u32 char_length = GetCharForwardLength(c);
-        index += char_length;
-    }
-    return index;
 }
 
 u32 nUnicode::Insert(MT_WSTR dst, MT_CWSTR src, u32 wcharIndex, u32 maxCharacterCount) {
@@ -101,9 +107,71 @@ u32 nUnicode::Insert(MT_WSTR dst, MT_CWSTR src, u32 wcharIndex, u32 maxCharacter
     return src_len_copy;
 }
 
-__attribute__((weak)) u32 nUnicode::ConvertUcs16toUtf8(MT_STR dst, MT_CWSTR wsrc, u32 maxCharacterCount) {
-    DDON_STUB("nUnicode::ConvertUcs16toUtf8")
-    return {};
+u32 nUnicode::ConvertUcs16toUtf8(MT_STR dst, MT_CWSTR wsrc, u32 maxCharacterCount) {
+    u32 char_count = 0;
+    if (dst != nullptr) {
+        if (wsrc != nullptr) {
+            u32 wchar_index = 0;
+            for (u32 i = 0; i < maxCharacterCount; i++) {
+                const MT_WCHAR wc = wsrc[wchar_index++];
+                if (wc == 0) {
+                    break;
+                }
+                u32 code = wc;
+                const CHARACTER_TYPE char_type = GetCharType(wc);
+                if (char_type == CHARACTER_TYPE_SURROGATE_UPPER) {
+                    const MT_WCHAR wc_next = wsrc[wchar_index++];
+                    const CHARACTER_TYPE char_type_next = GetCharType(wc_next);
+                    if (char_type_next == CHARACTER_TYPE_SURROGATE_LOWER) {
+                        code = ((wc - 0xd800) << 10) + (wc_next - 0xdc00) + 0x10000;
+                    } else {
+                        code = 0x25a1;
+                    }
+                } else if (char_type == CHARACTER_TYPE_SURROGATE_LOWER) {
+                    code = 0x25a1;
+                }
+                MT_STR buffer = dst + char_count;
+                u32 count = 0;
+                if (code <= 0x7f) {
+                    buffer[0] = code;
+                    count = 1;
+                } else if (code <= 0x7ff) {
+                    buffer[0] = (code >> 6) | 0xc0;
+                    buffer[1] = (code & 0x3f) | 0x80;
+                    count = 2;
+                } else if (code <= 0xffff) {
+                    buffer[0] = (code >> 12) | 0xe0;
+                    buffer[1] = ((code >> 6) & 0x3f) | 0x80;
+                    buffer[2] = (code & 0x3f) | 0x80;
+                    count = 3;
+                } else if (code <= 0x1fffff) {
+                    buffer[0] = (code >> 18) | 0xf0;
+                    buffer[1] = ((code >> 12) & 0x3f) | 0x80;
+                    buffer[2] = ((code >> 6) & 0x3f) | 0x80;
+                    buffer[3] = (code & 0x3f) | 0x80;
+                    count = 4;
+                } else if (code <= 0x3ffffff) {
+                    buffer[0] = (code >> 24) | 0xf8;
+                    buffer[1] = ((code >> 18) & 0x3f) | 0x80;
+                    buffer[2] = ((code >> 12) & 0x3f) | 0x80;
+                    buffer[3] = ((code >> 6) & 0x3f) | 0x80;
+                    buffer[4] = (code & 0x3f) | 0x80;
+                    count = 5;
+                } else if (code <= 0x7fffffff) {
+                    buffer[0] = (code >> 30) | 0xfc;
+                    buffer[1] = ((code >> 24) & 0x3f) | 0x80;
+                    buffer[2] = ((code >> 18) & 0x3f) | 0x80;
+                    buffer[3] = ((code >> 12) & 0x3f) | 0x80;
+                    buffer[4] = ((code >> 6) & 0x3f) | 0x80;
+                    buffer[5] = (code & 0x3f) | 0x80;
+                    count = 6;
+                }
+                char_count += count;
+            }
+        }
+        dst[char_count] = 0;
+    }
+    return char_count;
 }
 
 u32 nUnicode::ConvertUtf8toUcs16(MT_WSTR wdst, MT_CTSTR src, u32 maxCharacterCount) {

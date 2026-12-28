@@ -39,12 +39,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpWaypoint::getDTI() const {
-    return cpWaypoint::DTI;
+inline cpWaypoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpWaypoint::MyDTI cpWaypoint::DTI("cpWaypoint", &::cpComponent::DTI, 176ul, 0u, 0u);
+
+inline cpWaypoint::cWork::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpWaypoint::cWork::MyDTI cpWaypoint::cWork::DTI("cpWaypoint::cWork", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cpWaypoint::MyDTI::newInstance() const {
+    return new (16u) cpWaypoint;
 }
 
 void* cpWaypoint::operator new(size_t sz, u32 align) {
     return cpWaypoint::getAllocator()->memAlloc(sz, align, cpWaypoint::DTI.getID());
+}
+
+MtObject* cpWaypoint::cWork::MyDTI::newInstance() const {
+    return new (16u) cpWaypoint::cWork;
 }
 
 void cpWaypoint::setActive(bool active) {
@@ -86,15 +98,168 @@ void cpWaypoint::setGoalPointNo(s32 pointNo0, s32 pointNo1, s32 pointNo2) {
     setActive(true);
 }
 
-MtVector3 cpWaypoint::getNextPoint() const {
-    if ((sArea::mpInstance)->mpArea[2] != nullptr) {
-        if (static_cast<sAreaExt*>(sArea::mpInstance)->isStage()) {
-            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getWaypoint() != nullptr) {
-                return static_cast<rWaypoint::cPoint*>(static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getWaypoint()->mPointList.getBuffer()[mNextPointNo])->mPos;
+void cpWaypoint::calcNextPoint() {
+    MtObject* pOwner = getOwner();
+    if (pOwner == nullptr) {
+        return;
+    }
+    uDDOModel* pModel = static_cast<uDDOModel*>(pOwner->cast(uDDOModel::DTI));
+    if (pModel == nullptr) {
+        return;
+    }
+    rWaypoint* pWaypoint = getWaypoint();
+    if (pWaypoint == nullptr || pWaypoint->mPointList.length() == 0) {
+        return;
+    }
+    f32 minLength = -1.0f;
+    u32 idx = 0;
+    for (u32 i = 0; i < pWaypoint->mPointList.length(); i++) {
+        if (pWaypoint->isKindOf(rWaypoint2::DTI)) {
+            rWaypoint2* pWaypoint2 = static_cast<rWaypoint2*>(pWaypoint);
+            rWaypoint2::cRoute2* pRt = pWaypoint2->mRouteList2[i];
+            if (pRt != nullptr) {
+                bool isFind = false;
+                for (u32 j = 0; j < rWaypoint2::ROUTE_PARAM_NUM2; j++) {
+                    if (pRt->mPointIdx[j] != -1) {
+                        isFind = true;
+                        break;
+                    }
+                }
+                if (!isFind) {
+                    continue;
+                }
+            }
+        } else {
+            rWaypoint::cRoute* pRt = pWaypoint->mRouteList[i];
+            if (pRt != nullptr) {
+                bool isFind = false;
+                for (u32 j = 0; j < rWaypoint::ROUTE_PARAM_NUM; j++) {
+                    if (pRt->mPointIdx[j] != -1) {
+                        isFind = true;
+                        break;
+                    }
+                }
+                if (!isFind) {
+                    continue;
+                }
+            }
+        }
+        rWaypoint::cPoint* pPt = pWaypoint->mPointList[i];
+        f32 length = (pPt->mPos - pModel->getWorldPos()).length();
+        if (minLength < 0.0f || minLength > length) {
+            minLength = length;
+            idx = i;
+        }
+    }
+    mNextPointNo = idx;
+    for (u32 i = 0; i < GOAL_POINT_NUM; i++) {
+        if (mGoalPointNo[i] == idx) {
+            mGotoPointNo = idx;
+            mGoalIndex = i;
+            break;
+        }
+    }
+}
+
+void cpWaypoint::calcGotoPoint() {
+    rWaypoint* pWaypoint = getWaypoint();
+    if (pWaypoint == nullptr || pWaypoint->mPointList.length() == 0) {
+        return;
+    }
+    
+    const u32 pointNum = pWaypoint->mPointList.length();
+    if (pointNum != mWork.length()) {
+        mWork.deleteAll(true);
+        for (u32 i = 0; i < pointNum; i++) {
+            cpWaypoint::cWork* pWork = new (16u) cpWaypoint::cWork();
+            mWork.add(pWork);
+        }
+    }
+    
+    for (u32 i = 0; i < pointNum; i++) {
+        cpWaypoint::cWork* pWork = mWork[i];
+        pWork->mPrevIdx = -1;
+        pWork->mTotalWeight = -1.0f;
+        pWork->mIsFix = false;
+    }
+    
+    bool isFinish = false;
+    mWork[mNextPointNo]->mTotalWeight = 0.0f;
+    while (!isFinish) {
+        cpWaypoint::cWork* pWorkFix = nullptr;
+        s32 nowIdx = -1;
+        for (u32 i = 0; i < pointNum; i++) {
+            cpWaypoint::cWork* pWork = mWork[i];
+            if (pWork->mIsFix) {
+                continue;
+            }
+            if (pWork->mTotalWeight < 0.0f) {
+                continue;
+            }
+            if (pWorkFix == nullptr || pWork->mTotalWeight < pWorkFix->mTotalWeight) {
+                nowIdx = i;
+                pWorkFix = pWork;
+            }
+        }
+        if (pWorkFix == nullptr) {
+            isFinish = true;
+            break;
+        }
+        pWorkFix->mIsFix = true;
+    
+        if (pWaypoint->isKindOf(rWaypoint2::DTI)) {
+            rWaypoint2* pWaypoint2 = static_cast<rWaypoint2*>(pWaypoint);
+            rWaypoint2::cRoute2* pRt = pWaypoint2->mRouteList2[nowIdx];
+            for (u32 i = 0; i < rWaypoint2::ROUTE_PARAM_NUM2; i++) {
+                if (pRt->mPointIdx[i] == -1) {
+                    continue;
+                }
+                f32 weight = pWorkFix->mTotalWeight + pRt->mWeight[i];
+                if (mWork[pRt->mPointIdx[i]]->mTotalWeight < 0.0f || weight < mWork[pRt->mPointIdx[i]]->mTotalWeight) {
+                    mWork[pRt->mPointIdx[i]]->mTotalWeight = weight;
+                    mWork[pRt->mPointIdx[i]]->mPrevIdx = nowIdx;
+                }
+            }
+        } else {
+            rWaypoint::cRoute* pRt = pWaypoint->mRouteList[nowIdx];
+            for (u32 i = 0; i < rWaypoint::ROUTE_PARAM_NUM; i++) {
+                if (pRt->mPointIdx[i] == -1) {
+                    continue;
+                }
+                f32 weight = pWorkFix->mTotalWeight + pRt->mWeight[i];
+                if (mWork[pRt->mPointIdx[i]]->mTotalWeight < 0.0f || weight < mWork[pRt->mPointIdx[i]]->mTotalWeight) {
+                    mWork[pRt->mPointIdx[i]]->mTotalWeight = weight;
+                    mWork[pRt->mPointIdx[i]]->mPrevIdx = nowIdx;
+                }
             }
         }
     }
-    return MtVector3::Zero;
+    
+    if (mIsCheckScr) {
+        u32 nextNextPointNo = 0;
+        u32 check = mGotoPointNo;
+        while (static_cast<s32>(check) != mNextPointNo) {
+            if (mWork[check]->mPrevIdx == mNextPointNo) {
+                nextNextPointNo = check;
+                break;
+            }
+            check = mWork[check]->mPrevIdx;
+        }
+        if (nextNextPointNo != 0) {
+            sCollision::Param param(0x7fffffff, 0x3fffffff, nullptr, 0, 10, nullptr, true, 1, 0, true);
+            param.setCollisionTarget(1, 0x20070101, 1, true);
+            MtLineSegment sg;
+            sg.p0 = sPlayerManager::getInstance()->getMyPlayer()->mPos;
+            sg.p0.y += 100.0f;
+            sg.p1 = pWaypoint->mPointList[nextNextPointNo]->mPos;
+            sg.p1.y += 100.0f;
+            if (!sCollision::getInstance()->isIntersect(sg, param)) {
+                mNextPointNo = nextNextPointNo;
+            }
+        }
+    }
+    
+    mTargetPos = getNextPoint();
 }
 
 void cpWaypoint::checkGoal() {
@@ -128,20 +293,15 @@ void cpWaypoint::checkGoal() {
     }
 }
 
-void cpWaypoint::setMoveType(s32 moveType) {
-    if (static_cast<unsigned int>(moveType - 1) <= 1) {
-        mMoveType = moveType;
+MtVector3 cpWaypoint::getNextPoint() const {
+    if ((sArea::mpInstance)->mpArea[2] != nullptr) {
+        if (static_cast<sAreaExt*>(sArea::mpInstance)->isStage()) {
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getWaypoint() != nullptr) {
+                return static_cast<rWaypoint::cPoint*>(static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getWaypoint()->mPointList.getBuffer()[mNextPointNo])->mPos;
+            }
+        }
     }
-}
-
-__attribute__((weak)) void cpWaypoint::calcNextPoint() {
-    DDON_STUB("cpWaypoint::calcNextPoint")
-    /* stub */
-}
-
-__attribute__((weak)) void cpWaypoint::calcGotoPoint() {
-    DDON_STUB("cpWaypoint::calcGotoPoint")
-    /* stub */
+    return MtVector3::Zero;
 }
 
 __attribute__((weak)) void cpWaypoint::updateNextPoint() {
@@ -218,6 +378,12 @@ void cpWaypoint::openDoor() {
     mOpenDoorUID = uid;
 }
 
+void cpWaypoint::setMoveType(s32 moveType) {
+    if (static_cast<unsigned int>(moveType - 1) <= 1) {
+        mMoveType = moveType;
+    }
+}
+
 cpWaypoint::cpWaypoint() {
     mNextPointNo = -1;
     mGotoPointNo = -1;
@@ -291,24 +457,12 @@ void cpWaypoint::move() {
     }
 }
 
-inline cpWaypoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpWaypoint::MyDTI cpWaypoint::DTI("cpWaypoint", &::cpComponent::DTI, 176ul, 0u, 0u);
-
-MtObject* cpWaypoint::MyDTI::newInstance() const {
-    return new (16u) cpWaypoint;
+const MtDTI& cpWaypoint::getDTI() const {
+    return cpWaypoint::DTI;
 }
 
 const MtDTI& cpWaypoint::cWork::getDTI() const {
     return cpWaypoint::cWork::DTI;
-}
-
-inline cpWaypoint::cWork::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpWaypoint::cWork::MyDTI cpWaypoint::cWork::DTI("cpWaypoint::cWork", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cpWaypoint::cWork::MyDTI::newInstance() const {
-    return new (16u) cpWaypoint::cWork;
 }
 
 template MtTypedArray<cpWaypoint::cWork>::~MtTypedArray();

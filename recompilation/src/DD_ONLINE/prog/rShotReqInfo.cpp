@@ -18,8 +18,20 @@
 extern template __attribute__((noinline)) void rTbl2<cShotReqInfo>::allocData(unsigned int);
 #endif
 
-const MtDTI& cShotReqInfo::getDTI() const {
-    return cShotReqInfo::DTI;
+inline cShotReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cShotReqInfo::MyDTI cShotReqInfo::DTI("cShotReqInfo", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline rShotReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rShotReqInfo::MyDTI rShotReqInfo::DTI("rShotReqInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cShotReqInfo::MyDTI::newInstance() const {
+    return new (16u) cShotReqInfo;
+}
+
+MtObject* rShotReqInfo::MyDTI::newInstance() const {
+    return new (16u) rShotReqInfo;
 }
 
 void cShotReqInfo::createProperty(MtPropertyList& s) {
@@ -31,18 +43,6 @@ void cShotReqInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOffsetPos", &mOffsetPos, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mOffsetDir", &mOffsetDir, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "ロックオンする", &mIsLockOnTarget, 0u, 0u);
-}
-
-inline cShotReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cShotReqInfo::MyDTI cShotReqInfo::DTI("cShotReqInfo", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* cShotReqInfo::MyDTI::newInstance() const {
-    return new (16u) cShotReqInfo;
-}
-
-const MtDTI& rShotReqInfo::getDTI() const {
-    return rShotReqInfo::DTI;
 }
 
 bool rShotReqInfo::loadData(MtDataReader& in, cShotReqInfo* pData) {
@@ -57,24 +57,24 @@ bool rShotReqInfo::loadData(MtDataReader& in, cShotReqInfo* pData) {
     return true;
 }
 
+void rShotReqInfo::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+}
+
+const MtDTI& cShotReqInfo::getDTI() const {
+    return cShotReqInfo::DTI;
+}
+
+const MtDTI& rShotReqInfo::getDTI() const {
+    return rShotReqInfo::DTI;
+}
+
 MT_CTSTR rShotReqInfo::getExt() const {
     return "sri";
 }
 
 u32 rShotReqInfo::getDataVersion() const {
     return 9;
-}
-
-void rShotReqInfo::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-}
-
-inline rShotReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rShotReqInfo::MyDTI rShotReqInfo::DTI("rShotReqInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rShotReqInfo::MyDTI::newInstance() const {
-    return new (16u) rShotReqInfo;
 }
 
 template cShotReqInfo* rTbl2<cShotReqInfo>::getData(unsigned int);

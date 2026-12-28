@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIDialogTextBox::getDTI() const {
-    return uGUIDialogTextBox::DTI;
+inline uGUIDialogTextBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIDialogTextBox::MyDTI uGUIDialogTextBox::DTI("uGUIDialogTextBox", &::uGUIBase::DTI, 3600ul, 0u, 0u);
+
+MtObject* uGUIDialogTextBox::MyDTI::newInstance() const {
+    return new (16u) uGUIDialogTextBox;
 }
 
 void* uGUIDialogTextBox::operator new(size_t sz, u32 align) {
@@ -67,6 +71,37 @@ bool uGUIDialogTextBox::loadResource() {
 __attribute__((weak)) void uGUIDialogTextBox::setup() {
     DDON_STUB("uGUIDialogTextBox::setup")
     /* stub */
+}
+
+u32 uGUIDialogTextBox::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIDialogTextBox::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+            if (msg->click_vol > -1) {
+                if (mpHL != nullptr) {
+                    mpHL->setCurrentPos(msg->click_vol, false);
+                }
+            }
+        }
+        if (msg->current == 1) {
+            msg->changeSE = 0;
+        }
+        setInputEvent(68u);
+    }
+    return 0;
+}
+
+u32 uGUIDialogTextBox::evCtrlMove(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
+}
+
+void uGUIDialogTextBox::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIDialogTextBox::updateWait);
 }
 
 void uGUIDialogTextBox::kill() {
@@ -151,8 +186,25 @@ void uGUIDialogTextBox::moveEvent() {
     }
 }
 
-void uGUIDialogTextBox::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIDialogTextBox::updateWait);
+void uGUIDialogTextBox::evDecide() {
+    updateDisp();
+    const s32 pos_v = mpVL != nullptr ? mpVL->getCurrentPos() : 0;
+    if (pos_v == 1) {
+        if (!mTextBox.isEndKeyboard()) {
+            endInput();
+        }
+        const s32 button_id = mpHL != nullptr ? mpHL->getCurrentPos() : 0;
+        if (button_id == 0) {
+            mMsg = mTextBox.getMessage();
+        } else {
+            mIsCancel = true;
+        }
+        setNextFunc<uGUIDialogTextBox>(&uGUIDialogTextBox::updateExit);
+    } else if (pos_v == 0) {
+        if (mTextBox.wakeupKeyboard(mKIType)) {
+            mRno0 = 1;
+        }
+    }
 }
 
 void uGUIDialogTextBox::updateWait() {
@@ -174,43 +226,7 @@ void uGUIDialogTextBox::updateExit() {
     end();
 }
 
-u32 uGUIDialogTextBox::evCtrlMove(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
-}
-
-u32 uGUIDialogTextBox::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIDialogTextBox::evCtrlDecide(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-            if (msg->click_vol > -1) {
-                if (mpHL != nullptr) {
-                    mpHL->setCurrentPos(msg->click_vol, false);
-                }
-            }
-        }
-        if (msg->current == 1) {
-            msg->changeSE = 0;
-        }
-        setInputEvent(68u);
-    }
-    return 0;
-}
-
-__attribute__((weak)) void uGUIDialogTextBox::evDecide() {
-    DDON_STUB("uGUIDialogTextBox::evDecide")
-    /* stub */
-}
-
-inline uGUIDialogTextBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIDialogTextBox::MyDTI uGUIDialogTextBox::DTI("uGUIDialogTextBox", &::uGUIBase::DTI, 3600ul, 0u, 0u);
-
-MtObject* uGUIDialogTextBox::MyDTI::newInstance() const {
-    return new (16u) uGUIDialogTextBox;
+const MtDTI& uGUIDialogTextBox::getDTI() const {
+    return uGUIDialogTextBox::DTI;
 }
 

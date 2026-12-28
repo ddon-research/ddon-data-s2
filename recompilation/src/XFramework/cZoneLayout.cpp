@@ -21,8 +21,147 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cZoneLayout::getDTI() const {
-    return cZoneLayout::DTI;
+alignas(8) unsigned char cZoneLayout_INVALID_PATH_bytes[8] __asm__("_ZN11cZoneLayout12INVALID_PATHE") = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+MtObject* cZoneLayout::cDynamicBVHMaster::MyDTI::newInstance() const {
+    return new (16) cZoneLayout::cDynamicBVHMaster;
+}
+
+cZoneLayout::cDynamicBVHMaster::~cDynamicBVHMaster() {
+}
+
+void cZoneLayout::cDynamicBVHMaster::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mDynamicBVH", static_cast<MtObject*>(&mDynamicBVH), 2u, 0u);
+}
+
+void cZoneLayout::cDynamicBVHMaster::update() {
+    if (mDynamicBVHRequestNum == 0) {
+        return;
+    }
+    for (u32 i = 0; i < 6; i++) {
+        const u32 RequestNum = mDBVTUpdateArray[i].length();
+        for (u32 j = 0; j < RequestNum; j++) {
+            nZone::cLayoutElement* pNowLayoutElement = mDBVTUpdateArray[i].at(j);
+            if (pNowLayoutElement->mIsDynamic) {
+                nZone::ShapeInfoBase* pShape = pNowLayoutElement->mpShapeInfo;
+                if (pShape != nullptr) {
+                    const MtAABB aabb = pShape->getAABB();
+                    cDynamicBVHCollision::Node* pRegisterNode = pNowLayoutElement->mpDynamicBVHNode;
+                    if (pRegisterNode != nullptr) {
+                        mDynamicBVH.updateLeaf(aabb, pRegisterNode, cDynamicBVHCollision::UPDATE_LV2);
+                    } else {
+                        pNowLayoutElement->mpDynamicBVHNode = mDynamicBVH.insertLeaf(aabb, pNowLayoutElement);
+                    }
+                }
+            } else {
+                cDynamicBVHCollision::Node* pUnregisterNode = pNowLayoutElement->mpDynamicBVHNode;
+                if (pUnregisterNode != nullptr) {
+                    mDynamicBVH.removeLeaf(pUnregisterNode);
+                    pNowLayoutElement->mpDynamicBVHNode = nullptr;
+                }
+                pNowLayoutElement->repairShapeByResource();
+            }
+        }
+        mDBVTUpdateArray[i].clear(false);
+    }
+    mDynamicBVHRequestNum = 0;
+}
+
+void cZoneLayout::cDynamicBVHMaster::requestUpdateDBVT(nZone::cLayoutElement& RequestData, u32 ThreadIndex) {
+    if (ThreadIndex == 0xffffffff) {
+        ThreadIndex = sMain::getInstance()->getJobThreadIndex();
+    }
+    mDBVTUpdateArray[ThreadIndex].add(&RequestData);
+    sceAtomicIncrement32(&mDynamicBVHRequestNum);
+}
+
+MtObject* cZoneLayout::cInGameGroupManager::MyDTI::newInstance() const {
+    return new (16u) cZoneLayout::cInGameGroupManager;
+}
+
+cZoneLayout::cInGameGroupManager::cInGameGroupManager() {
+    mIndex = 0x7FFFFFFF;
+    mpResourceGroupManager = nullptr;
+    mpSystemOwner = nullptr;
+    mpUserOwner = nullptr;
+    mFlgEnable = true;
+    mpDynamicBvhMaster = nullptr;
+}
+
+cZoneLayout::cInGameGroupManager::~cInGameGroupManager() {
+    if (mpDynamicBvhMaster == nullptr) {
+        return;
+    }
+    delete mpDynamicBvhMaster;
+}
+
+void cZoneLayout::cInGameGroupManager::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFlgEnable", &mFlgEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpUserOwner", &mpUserOwner, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpSystemOwner", reinterpret_cast<MtObject* *>(&mpSystemOwner), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpResourceGroupManager", reinterpret_cast<MtObject* *>(&mpResourceGroupManager), 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpDynamicBvhMaster", reinterpret_cast<MtObject* *>(&mpDynamicBvhMaster), 2u, 0u);
+}
+
+void cZoneLayout::cInGameGroupManager::move() {
+    if (mpDynamicBvhMaster == nullptr) {
+        return;
+    }
+    mpDynamicBvhMaster->update();
+}
+
+nZone::cLayoutElement* cZoneLayout::cInGameGroupManager::getGroupLayoutElementFromIndex(u32 index) const {
+    if (mpSystemOwner != nullptr) {
+        const u32 LayoutIndex = mpResourceGroupManager->getGroupLayoutIndex(index);
+        if (LayoutIndex < mpSystemOwner->mLayoutElementNum) {
+            return &mpSystemOwner->mpLayoutElementArray[LayoutIndex];
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
+}
+
+nZone::cLayoutElement* cZoneLayout::getLayoutElement(u32 index) {
+    if (index < mLayoutElementNum) {
+        return &mpLayoutElementArray[index];
+    } else {
+        return nullptr;
+    }
+}
+
+void cZoneLayout::cInGameGroupManager::setLayoutEnableAll(bool enable) {
+    if (mpSystemOwner == nullptr) {
+        return;
+    }
+    mpSystemOwner->setLayoutEnableByGroupManager(*this, enable);
+}
+
+bool cZoneLayout::cInGameGroupManager::isEnableStopShape() const {
+    if (mpDynamicBvhMaster != nullptr) {
+        if (mpResourceGroupManager != nullptr) {
+            u32 t0 = mpDynamicBvhMaster->mDynamicBVH.getInsertLeafNum();
+            u32 t1 = mpResourceGroupManager->getGroupLayoutIndexNum();
+            return t0 >= t1;
+        }
+    }
+    return true;
+}
+
+void cZoneLayout::cInGameGroupManager::requestUpdateDBVT(nZone::cLayoutElement& RequestData) {
+    if (mpDynamicBvhMaster == nullptr) {
+        mpDynamicBvhMaster = new (16u) cDynamicBVHMaster;
+        if (mpDynamicBvhMaster == nullptr) {
+            return;
+        }
+    }
+    mpDynamicBvhMaster->requestUpdateDBVT(RequestData, 0xFFFFFFFF);
+}
+
+MtObject* cZoneLayout::MyDTI::newInstance() const {
+    return new (16u) cZoneLayout(nullptr);
 }
 
 void* cZoneLayout::operator new(size_t sz, u32 align) {
@@ -83,6 +222,49 @@ void cZoneLayout::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFlgEnableQuaternion", &mFlgEnableQuaternion, 1u, 0u);
 }
 
+u32 cZoneLayout::getLayoutElementNum() const {
+    return mLayoutElementNum;
+}
+
+MtVector3 cZoneLayout::getWorldOffsetForPropDynamic() const {
+    return mWorldOffset;
+}
+
+void cZoneLayout::setWorldOffset(const MtVector3& NewWorldOffset) {
+    mFlgEnableApplyOffset = true;
+    mWorldOffset = NewWorldOffset;
+    mWorldMatrix.m[3] = MtVector4(mWorldOffset, 1.0f);
+    mWorldInverseMatrix = mWorldMatrix.inverseFast();
+}
+
+MtVector3 cZoneLayout::getAngleForUI() const {
+    MtMatrix RotateMatrix;
+    RotateMatrix.setRotateQuaternion(mQuaternion);
+    const MtVector3 RotateRadian = RotateMatrix.eulerAngleXYZ();
+    return MtVector3(RotateRadian.x * 57.295776f, RotateRadian.y * 57.295776f, RotateRadian.z * 57.295776f);
+}
+
+void cZoneLayout::setAngleForUI(const MtVector3& NewDegreeAngle) {
+    MtMatrix RotateMatrix;
+    const MtVector3 RotateRadian = NewDegreeAngle * 0.0174532942f;
+    RotateMatrix.setRotateXYZ(RotateRadian);
+    MtQuaternion NewQuaternion;
+    NewQuaternion.setRotationMatrix(RotateMatrix);
+    NewQuaternion.w = fabsf(NewQuaternion.w);
+    setQuaternion(NewQuaternion);
+}
+
+MtQuaternion cZoneLayout::getQuaternionForPropDynamic() const {
+    return mQuaternion;
+}
+
+void cZoneLayout::setQuaternion(const MtQuaternion& NewZoneQuaternion) {
+    mFlgEnableQuaternion = true;
+    mQuaternion = NewZoneQuaternion;
+    mWorldMatrix.setRotTransQuaternion(mQuaternion, mWorldOffset);
+    mWorldInverseMatrix = mWorldMatrix.inverseFast();
+}
+
 void cZoneLayout::move() {
     if (mpNativeResource == nullptr) {
         return;
@@ -103,6 +285,10 @@ void cZoneLayout::move() {
     }
 }
 
+u32 cZoneLayout::getGroupManagerNum() const {
+    return mGroupManagerArray.mLength;
+}
+
 void cZoneLayout::setValueFromResource(rZone* pSourceResource) {
     if (pSourceResource == nullptr) {
         return;
@@ -118,16 +304,48 @@ void cZoneLayout::setValueFromResource(rZone* pSourceResource) {
     repairValueFromResource();
 }
 
-__attribute__((weak)) void cZoneLayout::repairValueFromResource() {
-    DDON_STUB("cZoneLayout::repairValueFromResource")
-    /* stub */
-}
-
-nZone::cLayoutElement* cZoneLayout::getLayoutElement(u32 index) {
-    if (index < mLayoutElementNum) {
-        return &mpLayoutElementArray[index];
+void cZoneLayout::repairValueFromResource() {
+    if (mpNativeResource == nullptr) {
+        return;
+    }
+    const u32 NativeCategoryAttr = mpNativeResource->mCategoryAttribute;
+    if (NativeCategoryAttr & 0x10000) {
+        mpContentsPool = &mpNativeResource->mContentsPool;
     } else {
-        return nullptr;
+        if (mpContentsPool == nullptr) {
+            mpContentsPool = new (16u) nZone::cContentsPool;
+        }
+        *mpContentsPool = mpNativeResource->mContentsPool;
+    }
+    const u32 NativeLayoutNum = mpNativeResource->getLayoutElementNum();
+    if (mLayoutElementNum != NativeLayoutNum) {
+        if (mpLayoutElementArray != nullptr) {
+            delete[] mpLayoutElementArray;
+            mpLayoutElementArray = nullptr;
+        }
+        if (NativeLayoutNum != 0) {
+            mpLayoutElementArray = new (16u) nZone::cLayoutElement[NativeLayoutNum];
+        }
+        mLayoutElementNum = NativeLayoutNum;
+    }
+    for (u32 i = 0; i < NativeLayoutNum; i++) {
+        nZone::cLayoutElement* pNowNativeLayout = mpNativeResource->getLayoutElement(i);
+        if (pNowNativeLayout != nullptr) {
+            const bool FlgShallowCopyShape = (NativeCategoryAttr & 0x8000) != 0;
+            mpLayoutElementArray[i].mpOwner = this;
+            mpLayoutElementArray[i].copyFromSystem(this, *pNowNativeLayout, *mpContentsPool, i, FlgShallowCopyShape);
+        }
+    }
+    mGroupManagerArray.deleteAll(false);
+    const u32 GroupManagerNum = mpNativeResource->mGroupManagerArrayNum;
+    for (u32 i = 0; i < GroupManagerNum; i++) {
+        cInGameGroupManager* pNewGroupManager = static_cast<cInGameGroupManager*>(mpGroupManagerDTI->newInstance());
+        rZone::cGroupManager* pNativeGroupManager = i < mpNativeResource->mGroupManagerArrayNum ? &mpNativeResource->mpGroupManagerArray[i] : nullptr;
+        pNewGroupManager->mIndex = i;
+        pNewGroupManager->mpSystemOwner = this;
+        pNewGroupManager->mpResourceGroupManager = pNativeGroupManager;
+        pNewGroupManager->evRegisterResource();
+        mGroupManagerArray.add(pNewGroupManager);
     }
 }
 
@@ -142,10 +360,6 @@ nZone::cLayoutElement* cZoneLayout::getLayoutElementFromUniqueID(u32 UniqueID) {
     } else {
         return nullptr;
     }
-}
-
-u32 cZoneLayout::getLayoutElementNum() const {
-    return mLayoutElementNum;
 }
 
 nZone::cLayoutElement* cZoneLayout::getGlobalLayoutElement(u32 GlobalShapeIndex) {
@@ -195,11 +409,6 @@ cZoneLayout::cInGameGroupManager* cZoneLayout::getGroupManagerFromLayout(nZone::
     return getGroupManagerFromGroupID(GroupID);
 }
 
-const cZoneLayout::cInGameGroupManager* cZoneLayout::getGroupManagerFromLayoutConst(const nZone::cLayoutElement& src) const {
-    const s32 GroupID = src.getGroupID();
-    return getGroupManagerFromGroupIDConst(GroupID);
-}
-
 cZoneLayout::cInGameGroupManager* cZoneLayout::getGroupManagerFromGroupID(s32 GroupID) {
     const u32 GroupManagerNum = getGroupManagerNum();
     for (u32 i = 0; i < GroupManagerNum; i++) {
@@ -211,16 +420,17 @@ cZoneLayout::cInGameGroupManager* cZoneLayout::getGroupManagerFromGroupID(s32 Gr
     return nullptr;
 }
 
+const cZoneLayout::cInGameGroupManager* cZoneLayout::getGroupManagerFromLayoutConst(const nZone::cLayoutElement& src) const {
+    const s32 GroupID = src.getGroupID();
+    return getGroupManagerFromGroupIDConst(GroupID);
+}
+
 cZoneLayout::cInGameGroupManager* cZoneLayout::getGroupManagerFromIndex(s32 GroupIndex) {
     if (GroupIndex < static_cast<int>(mGroupManagerArray.mLength)) {
         return static_cast<cInGameGroupManager*>(mGroupManagerArray.mpArray[static_cast<unsigned int>(GroupIndex)]);
     } else {
         return nullptr;
     }
-}
-
-u32 cZoneLayout::getGroupManagerNum() const {
-    return mGroupManagerArray.mLength;
 }
 
 bool cZoneLayout::isEnableStopShapeAll() const {
@@ -263,45 +473,6 @@ void cZoneLayout::applyWorldOffset(const MtVector3& offset, const MtVector3& abs
     mWorldInverseMatrix = mWorldMatrix.inverseFast();
 }
 
-MtVector3 cZoneLayout::getWorldOffsetForPropDynamic() const {
-    return mWorldOffset;
-}
-
-MtQuaternion cZoneLayout::getQuaternionForPropDynamic() const {
-    return mQuaternion;
-}
-
-MtVector3 cZoneLayout::getAngleForUI() const {
-    MtMatrix RotateMatrix;
-    RotateMatrix.setRotateQuaternion(mQuaternion);
-    const MtVector3 RotateRadian = RotateMatrix.eulerAngleXYZ();
-    return MtVector3(RotateRadian.x * 57.295776f, RotateRadian.y * 57.295776f, RotateRadian.z * 57.295776f);
-}
-
-void cZoneLayout::setAngleForUI(const MtVector3& NewDegreeAngle) {
-    MtMatrix RotateMatrix;
-    const MtVector3 RotateRadian = NewDegreeAngle * 0.0174532942f;
-    RotateMatrix.setRotateXYZ(RotateRadian);
-    MtQuaternion NewQuaternion;
-    NewQuaternion.setRotationMatrix(RotateMatrix);
-    NewQuaternion.w = fabsf(NewQuaternion.w);
-    setQuaternion(NewQuaternion);
-}
-
-void cZoneLayout::setWorldOffset(const MtVector3& NewWorldOffset) {
-    mFlgEnableApplyOffset = true;
-    mWorldOffset = NewWorldOffset;
-    mWorldMatrix.m[3] = MtVector4(mWorldOffset, 1.0f);
-    mWorldInverseMatrix = mWorldMatrix.inverseFast();
-}
-
-void cZoneLayout::setQuaternion(const MtQuaternion& NewZoneQuaternion) {
-    mFlgEnableQuaternion = true;
-    mQuaternion = NewZoneQuaternion;
-    mWorldMatrix.setRotTransQuaternion(mQuaternion, mWorldOffset);
-    mWorldInverseMatrix = mWorldMatrix.inverseFast();
-}
-
 void cZoneLayout::requestUpdateDBVT(nZone::cLayoutElement& RequestData) {
     if (mpNativeResource == nullptr) {
         return;
@@ -327,147 +498,16 @@ void cZoneLayout::requestUpdateDBVT(nZone::cLayoutElement& RequestData) {
     }
 }
 
-alignas(8) unsigned char cZoneLayout_INVALID_PATH_bytes[8] __asm__("_ZN11cZoneLayout12INVALID_PATHE") = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-
-MtObject* cZoneLayout::MyDTI::newInstance() const {
-    return new (16u) cZoneLayout(nullptr);
+const MtDTI& cZoneLayout::cDynamicBVHMaster::getDTI() const {
+    return cZoneLayout::cDynamicBVHMaster::DTI;
 }
 
 const MtDTI& cZoneLayout::cInGameGroupManager::getDTI() const {
     return cZoneLayout::cInGameGroupManager::DTI;
 }
 
-cZoneLayout::cInGameGroupManager::cInGameGroupManager() {
-    mIndex = 0x7FFFFFFF;
-    mpResourceGroupManager = nullptr;
-    mpSystemOwner = nullptr;
-    mpUserOwner = nullptr;
-    mFlgEnable = true;
-    mpDynamicBvhMaster = nullptr;
-}
-
-cZoneLayout::cInGameGroupManager::~cInGameGroupManager() {
-    if (mpDynamicBvhMaster == nullptr) {
-        return;
-    }
-    delete mpDynamicBvhMaster;
-}
-
-void cZoneLayout::cInGameGroupManager::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFlgEnable", &mFlgEnable, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpUserOwner", &mpUserOwner, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpSystemOwner", reinterpret_cast<MtObject* *>(&mpSystemOwner), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpResourceGroupManager", reinterpret_cast<MtObject* *>(&mpResourceGroupManager), 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpDynamicBvhMaster", reinterpret_cast<MtObject* *>(&mpDynamicBvhMaster), 2u, 0u);
-}
-
-void cZoneLayout::cInGameGroupManager::move() {
-    if (mpDynamicBvhMaster == nullptr) {
-        return;
-    }
-    mpDynamicBvhMaster->update();
-}
-
-nZone::cLayoutElement* cZoneLayout::cInGameGroupManager::getGroupLayoutElementFromIndex(u32 index) const {
-    if (mpSystemOwner != nullptr) {
-        const u32 LayoutIndex = mpResourceGroupManager->getGroupLayoutIndex(index);
-        if (LayoutIndex < mpSystemOwner->mLayoutElementNum) {
-            return &mpSystemOwner->mpLayoutElementArray[LayoutIndex];
-        } else {
-            return nullptr;
-        }
-    } else {
-        return nullptr;
-    }
-}
-
-void cZoneLayout::cInGameGroupManager::setLayoutEnableAll(bool enable) {
-    if (mpSystemOwner == nullptr) {
-        return;
-    }
-    mpSystemOwner->setLayoutEnableByGroupManager(*this, enable);
-}
-
-bool cZoneLayout::cInGameGroupManager::isEnableStopShape() const {
-    if (mpDynamicBvhMaster != nullptr) {
-        if (mpResourceGroupManager != nullptr) {
-            u32 t0 = mpDynamicBvhMaster->mDynamicBVH.getInsertLeafNum();
-            u32 t1 = mpResourceGroupManager->getGroupLayoutIndexNum();
-            return t0 >= t1;
-        }
-    }
-    return true;
-}
-
-void cZoneLayout::cInGameGroupManager::requestUpdateDBVT(nZone::cLayoutElement& RequestData) {
-    if (mpDynamicBvhMaster == nullptr) {
-        mpDynamicBvhMaster = new (16u) cDynamicBVHMaster;
-        if (mpDynamicBvhMaster == nullptr) {
-            return;
-        }
-    }
-    mpDynamicBvhMaster->requestUpdateDBVT(RequestData, 0xFFFFFFFF);
-}
-
-MtObject* cZoneLayout::cInGameGroupManager::MyDTI::newInstance() const {
-    return new (16u) cZoneLayout::cInGameGroupManager;
-}
-
-const MtDTI& cZoneLayout::cDynamicBVHMaster::getDTI() const {
-    return cZoneLayout::cDynamicBVHMaster::DTI;
-}
-
-cZoneLayout::cDynamicBVHMaster::~cDynamicBVHMaster() {
-}
-
-void cZoneLayout::cDynamicBVHMaster::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mDynamicBVH", static_cast<MtObject*>(&mDynamicBVH), 2u, 0u);
-}
-
-void cZoneLayout::cDynamicBVHMaster::update() {
-    if (mDynamicBVHRequestNum == 0) {
-        return;
-    }
-    for (u32 i = 0; i < 6; i++) {
-        const u32 RequestNum = mDBVTUpdateArray[i].length();
-        for (u32 j = 0; j < RequestNum; j++) {
-            nZone::cLayoutElement* pNowLayoutElement = mDBVTUpdateArray[i].at(j);
-            if (pNowLayoutElement->mIsDynamic) {
-                nZone::ShapeInfoBase* pShape = pNowLayoutElement->mpShapeInfo;
-                if (pShape != nullptr) {
-                    const MtAABB aabb = pShape->getAABB();
-                    cDynamicBVHCollision::Node* pRegisterNode = pNowLayoutElement->mpDynamicBVHNode;
-                    if (pRegisterNode != nullptr) {
-                        mDynamicBVH.updateLeaf(aabb, pRegisterNode, cDynamicBVHCollision::UPDATE_LV2);
-                    } else {
-                        pNowLayoutElement->mpDynamicBVHNode = mDynamicBVH.insertLeaf(aabb, pNowLayoutElement);
-                    }
-                }
-            } else {
-                cDynamicBVHCollision::Node* pUnregisterNode = pNowLayoutElement->mpDynamicBVHNode;
-                if (pUnregisterNode != nullptr) {
-                    mDynamicBVH.removeLeaf(pUnregisterNode);
-                    pNowLayoutElement->mpDynamicBVHNode = nullptr;
-                }
-                pNowLayoutElement->repairShapeByResource();
-            }
-        }
-        mDBVTUpdateArray[i].clear(false);
-    }
-    mDynamicBVHRequestNum = 0;
-}
-
-void cZoneLayout::cDynamicBVHMaster::requestUpdateDBVT(nZone::cLayoutElement& RequestData, u32 ThreadIndex) {
-    if (ThreadIndex == 0xffffffff) {
-        ThreadIndex = sMain::getInstance()->getJobThreadIndex();
-    }
-    mDBVTUpdateArray[ThreadIndex].add(&RequestData);
-    sceAtomicIncrement32(&mDynamicBVHRequestNum);
-}
-
-MtObject* cZoneLayout::cDynamicBVHMaster::MyDTI::newInstance() const {
-    return new (16) cZoneLayout::cDynamicBVHMaster;
+const MtDTI& cZoneLayout::getDTI() const {
+    return cZoneLayout::DTI;
 }
 
 inline cZoneLayout::cDynamicBVHMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -533,7 +573,7 @@ inline void* cZoneLayout::cDynamicBVHMaster::operator new(size_t sz, u32 align) 
     return ::MtMemoryAllocator::getAllocator(::cZoneLayout::cDynamicBVHMaster::DTI)->memAlloc(sz, align, ::cZoneLayout::cDynamicBVHMaster::DTI.::MtDTI::getID());
 }
 
-template MtTypedArray<cZoneLayout::cInGameGroupManager>::~MtTypedArray();
-
 template MtTypedArray<nZone::cLayoutElement>::~MtTypedArray();
+
+template MtTypedArray<cZoneLayout::cInGameGroupManager>::~MtTypedArray();
 

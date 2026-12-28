@@ -112,6 +112,29 @@ inline void uGUIRankUp::setupWait() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sSoundExt.h"
+
+inline void uGUIRankUp::setFlowId(u32 flow_id) {
+    mFlowId = flow_id;
+    switch (flow_id) {
+        case FLOW_IN:
+            setupIn();
+            break;
+        case FLOW_WAIT:
+            setupWait();
+            break;
+        case FLOW_OUT:
+            setupOut();
+            break;
+    }
+}
+
+inline void uGUIRankUp::setupIn() {
+    setPlayingFlow(getFlow(3), true);
+    play(0.0f);
+    setSequenceId(mpInstAnim, 2, false);
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 10, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+}
 
 inline MtAllocator* uGUIRankUp::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIRankUp::DTI);

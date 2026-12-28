@@ -263,6 +263,40 @@ inline u32 uGUILoginBonus::convItemId(u32 idx) {
     return idx;
 }
 
+inline u32 uGUILoginBonus::getFlow(u32 stat) {
+    u32 retVal = 0;
+    switch (stat) {
+    case LOGINBONUS_CUMULATIVE:
+        retVal = 6;
+        break;
+    case LOGINBONUS_SEQUENCIAL:
+        retVal = 3;
+        break;
+    case LOGINBONUS_CUMULATIVE_MENU:
+        retVal = 7;
+        break;
+    case LOGINBONUS_SEQUENCIAL_MENU:
+        retVal = 4;
+        break;
+    }
+    return retVal;
+}
+
+inline u32 uGUILoginBonus::getHWidth(u32 stat) {
+    u32 retVal = 0;
+    switch (stat) {
+    case LOGINBONUS_CUMULATIVE:
+    case LOGINBONUS_CUMULATIVE_MENU:
+        retVal = CUM_H_MAX;
+        break;
+    case LOGINBONUS_SEQUENCIAL:
+    case LOGINBONUS_SEQUENCIAL_MENU:
+        retVal = SEQ_H_MAX;
+        break;
+    }
+    return retVal;
+}
+
 inline uGUILoginBonus::stIconInfo* uGUILoginBonus::getIcon(u32 idx) {
     stIconInfo* pInfo = nullptr;
     switch (mStat) {
@@ -293,12 +327,34 @@ inline u32 uGUILoginBonus::getSum(u32 stat) {
     return retVal;
 }
 
+inline MT_CTSTR uGUILoginBonus::getUnit(u32 idx) {
+    MT_CTSTR str = nullptr;
+    switch (idx) {
+    case 1:
+        str = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 62);
+        break;
+    case 3:
+        str = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 11);
+        break;
+    case 2:
+        str = getGMDMsg(7, 0);
+        break;
+    }
+    return str;
+}
+
 inline void uGUILoginBonus::hideItemDetail() {
     if (mpPopDetail != nullptr) {
         mpPopDetail->setDraw(false);
     }
     mDrawItemId = 0;
     mSelectItemId = 0;
+}
+
+inline bool uGUILoginBonus::initServerData() {
+    sNetworkExt::NET_STAT state = sNetworkExt::NET_STAT_REQ;
+    state = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[cNetGameServer::COM_STAMP_BONUS_GET_LIST];
+    return state == sNetworkExt::NET_STAT_SUCCESS;
 }
 
 inline void uGUILoginBonus::resetDispAndExecute(uGUILoginBonus::stIconInfo* pInfo, const u32 num, bool bDispAndExecute) {
@@ -309,6 +365,28 @@ inline void uGUILoginBonus::resetDispAndExecute(uGUILoginBonus::stIconInfo* pInf
             setInstanceExecuteTree(pInfo[cnt].mpInstNullEf, bDispAndExecute);
             setInstanceVisibleTree(pInfo[cnt].mpInstNullEf, bDispAndExecute);
         }
+    }
+}
+
+inline void uGUILoginBonus::setupItemDetail(u32 item_id) {
+    if (mpPopDetail != nullptr) {
+        mpPopDetail->setDraw(false);
+        rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(item_id);
+        if (pParam != nullptr) {
+            mpPopDetail->setItemParam(nullptr, pParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+            mpPopDetail->setDraw(true);
+            mDrawItemId = item_id;
+        }
+    }
+}
+
+inline void uGUILoginBonus::setupList() {
+    if (mStat == LOGINBONUS_CUMULATIVE_MENU || mStat == LOGINBONUS_SEQUENCIAL_MENU) {
+        setupListData(LOGINBONUS_SEQUENCIAL);
+        setFlowAndInit(7, false);
+        setupListData(LOGINBONUS_CUMULATIVE);
+    } else {
+        setupListData(mStat);
     }
 }
 

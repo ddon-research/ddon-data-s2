@@ -31,75 +31,63 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sArchiveManager::getDTI() const {
-    return sArchiveManager::DTI;
+inline sArchiveManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sArchiveManager::MyDTI sArchiveManager::DTI("sArchiveManager", &::cSystem::DTI, 0x7CE58ul, 0u, 0u);
+
+sArchiveManager* sArchiveManager::mpInstance;
+
+MtObject* sArchiveManager::MyDTI::newInstance() const {
+    return new (16u) sArchiveManager;
 }
 
 void* sArchiveManager::operator new(size_t sz, u32 align) {
     return sArchiveManager::getAllocator()->memAlloc(sz, align, sArchiveManager::DTI.getID());
 }
 
-TICKET sArchiveManager::IssueTicket() {
-    int32_t t0 = sceAtomicAdd32Relaxed(&mTicket3ReqIndex, 1);
-    if (static_cast<unsigned int>(t0) <= 2047) {
-        TICKET p_ticket = mTicket3Stack.elems[static_cast<unsigned int>(t0)];
-        p_ticket->clear();
-        p_ticket->mTicketEnable = 1;
-        return p_ticket;
-    } else {
-        return nullptr;
+sArchiveManager::sArchiveManager() {
+    setThreadSafe(true);
+    mpInstance = this;
+    mLastError = 0;
+    memset(mprPack, 0, sizeof(mprPack));
+    initTicket();
+    initArcLoader();
+    mArcLoaderMode = 0;
+    mpAla = static_cast<rArchive*>(sResource::getInstance()->create(rArchive::DTI, "ps4_rom\\ala", 1));
+    loadAlaFileAll();
+    if (mpAla != nullptr) {
+        mpAla->release();
+        mpAla = nullptr;
     }
 }
 
-void sArchiveManager::returnTicket(TICKET ticket) {
-    if (ticket == nullptr) {
+sArchiveManager::~sArchiveManager() {
+    destroyTicketArchive();
+    clearAlaFiles();
+    if (mpAla != nullptr) {
+        mpAla->release();
+        mpAla = nullptr;
+    }
+    mpInstance = nullptr;
+}
+
+void sArchiveManager::reset() {
+    clearAlaFiles();
+}
+
+void sArchiveManager::move() {
+    if (sResource::getInstance()->mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&sResource::getInstance()->mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    moveTicket();
+    moveArcLoader();
+    if (!(sResource::getInstance()->mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
-    ticket->clear();
-    mTicket3Release = true;
-}
-
-bool sArchiveManager::addTagEx(TICKET ticket, ARC_TAGID tag) {
-    if (ticket != nullptr) {
-        ticket->addTag(tag);
-        return true;
-    } else {
-        return false;
-    }
-}
-
-bool sArchiveManager::addTagEx(TICKET ticket, MT_CTSTR tagName) {
-    ARC_TAGID t0 = rArchiveListArray::convTagId(tagName);
-    if (ticket != nullptr) {
-        ticket->addTag(t0);
-        return true;
-    } else {
-        return false;
-    }
-}
-
-bool sArchiveManager::attestationTicket(TICKET ticket) {
-    if (ticket != nullptr) {
-        return ticket->loadReqTag();
-    } else {
-        return false;
-    }
-}
-
-bool sArchiveManager::isTicketLoadFinish(TICKET ticket) {
-    if (ticket != nullptr) {
-        return ticket->loadReqTag();
-    } else {
-        return true;
-    }
-}
-
-bool sArchiveManager::annulmentTicketArchive(TICKET ticket) {
-    if (ticket != nullptr) {
-        ticket->releaseArc();
-        return true;
-    } else {
-        return false;
+    if (scePthreadMutexUnlock(&sResource::getInstance()->mCS.mCSection) != 0) {
+        abort();
     }
 }
 
@@ -108,214 +96,111 @@ __attribute__((weak)) void sArchiveManager::moveTicket() {
     /* stub */
 }
 
-bool sArchiveManager::addArcLoader(cArcLoaderBase* pBase) {
-    if (pBase->mHandle == -1) {
-        int32_t t0 = sceAtomicAdd32Relaxed(&mArcLoaderReqIndex, 1);
-        if (static_cast<unsigned int>(t0) > 255) {
-            return false;
-        } else {
-            mArcLoaderStack.elems[static_cast<unsigned int>(t0)] = pBase;
-            pBase->setStateArcLoaderWaitLoad(static_cast<short>(t0));
-            return true;
+void sArchiveManager::moveArcLoader() {
+    u32 now_num = 256 < mArcLoaderReqIndex ? 256 : mArcLoaderReqIndex;
+    for (u32 i = mArcLoaderNum; i < now_num; i++) {
+        cArcLoaderBase* p_base = mArcLoaderStack[i];
+        if (p_base) {
+            p_base->updateLoadFilish();
+        }
+    }
+    mArcLoaderNum = now_num;
+    if (mArcLoaderRelease) {
+        moveArcLoaderErase();
+        mArcLoaderRelease = false;
+    }
+    if (mArcLoaderMode == 0) {
+        mpArcLoaderActive = nullptr;
+        pickArcLoaderInit();
+        cArcLoaderBase* p_loader = pickArcLoader(cLocalFunc::pickFuncAll);
+        while (moveArcLoaderLoadReq(p_loader)) {
+            p_loader = pickArcLoader(cLocalFunc::pickFuncAll);
         }
     } else {
-        return true;
+        if (!mpArcLoaderActive) {
+            mpArcLoaderActive = pickArcLoader(cLocalFunc::pickFuncOnce);
+        }
+        moveArcLoaderLoadReq(mpArcLoaderActive);
     }
-}
-
-void sArchiveManager::eraseArcLoader(cArcLoaderBase* pBase) {
-    if (mpArcLoaderActive == pBase) {
+    u32 arc_loader_num = mArcLoaderNum;
+    for (u32 i = 0; i < arc_loader_num; i++) {
+        cArcLoaderBase* p_tmp = mArcLoaderStack[i];
+        moveArcLoaderLoadFinish(p_tmp);
+    }
+    cArcLoaderBase* p_arc_loader = mpArcLoaderActive;
+    if (p_arc_loader && p_arc_loader->isLoadFinish()) {
         mpArcLoaderActive = nullptr;
     }
+    mArcLoaderReqIndex = mArcLoaderNum;
+}
+
+void sArchiveManager::loadAlaFile(u32 targetTagNo) {
+    MT_CHAR tmp[32];
     
-    pBase->setStateArcLoaderClear();
+    snprintf(tmp, sizeof(tmp), "ala\\%02x", targetTagNo);
     
-    if (pBase->mHandle != -1 && pBase != nullptr) {
-        mArcLoaderStack.elems[static_cast<unsigned short>(pBase->mHandle) <= 255U
-            ? static_cast<unsigned int>(pBase->mHandle)
-            : 0U] = nullptr;
-        mArcLoaderRelease = true;
-        pBase->mHandle = -1;
+    cSystem::cAutoCriticalSection cs(this);
+    if (mpArchiveListArray[targetTagNo].mpPtr == nullptr) {
+        rArchiveListArray* p_res = static_cast<rArchiveListArray*>(
+            sResource::getInstance()->create(rArchiveListArray::DTI, tmp, 1));
+        mpArchiveListArray[targetTagNo] = p_res;
+    
+        if (p_res != nullptr) {
+            p_res->release();
+        }
     }
 }
 
-__attribute__((weak)) void sArchiveManager::moveArcLoader() {
-    DDON_STUB("sArchiveManager::moveArcLoader")
-    /* stub */
-}
-
-void sArchiveManager::moveArcLoaderErase() {
-    // Approximate from the ELF
-    s32 v0_2 = mArcLoaderNum;
-    if (v0_2 > 0) {
-        int i0_0 = 0;
-        int v1_1;
-        unsigned int v1_3;
-        s32 v1_4;
-        unsigned int v2_2;
-        cArcLoaderBase* v3_0;
-        unsigned int v3_1;
-        unsigned int v4_1;
-        s32 enable_idx;
-        s32 v4_4;
-        s32 v6_5;
-        for (;;) {
-            if (mArcLoaderStack.elems[(static_cast<unsigned int>(i0_0) <= 255) ? i0_0 : 0] != nullptr) {
-                if ((i0_0 + 1) < v0_2) {
-                    i0_0 = i0_0 + 1;
-                } else {
-                    v6_5 = v0_2;
-                    break;
-                }
+ARC_TAGID sArchiveManager::getArchiveListNodeOnTag(ARC_TAGID tagId, ARC_SEARCHID searchId) {
+    if (tagId != 0) {
+        u32 t0 = rArchiveListArray::convTargetTagtNo(tagId);
+        loadAlaFile(t0);
+        if (mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr != nullptr) {
+            cArchiveListNode* p_node = mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr->searchListNode(tagId, searchId);
+            if (p_node != nullptr) {
+                return p_node->getTagId();
             } else {
-                if (i0_0 <= -1) {
-                    v6_5 = v0_2;
-                } else {
-                    v1_1 = i0_0;
-                    v1_3 = i0_0;
-                    v1_4 = v0_2;
-                    for (;;) {
-                        if (static_cast<int>(v1_3 + 1u) >= v1_4) {
-                            v6_5 = v1_4;
-                            goto loop_720fc0_end;
-                        } else {
-                            v2_2 = v1_3 + 1u;
-                        }
-                        for (;;) {
-                            v3_0 = mArcLoaderStack.elems[(v2_2 <= 255u) ? v2_2 : 0u];
-                            if (v3_0 != nullptr) {
-                                v3_1 = (v2_2 <= 255u) ? v2_2 : 0u;
-                                break;
-                            } else {
-                                if (static_cast<int>(v2_2 + 1u) < v1_4) {
-                                    v2_2 += 1u;
-                                } else {
-                                    v6_5 = v1_4;
-                                    goto loop_720fc0_end;
-                                }
-                            }
-                        }
-                        if (static_cast<int>(v2_2) <= -1) {
-                            v6_5 = v1_4;
-                            goto loop_720fc0_end;
-                        } else {
-                            cArcLoaderBase* t0 = mArcLoaderStack.elems[(static_cast<unsigned int>(v1_1) <= 255) ? static_cast<unsigned int>(v1_1) : 0u];
-                            mArcLoaderStack.elems[(static_cast<unsigned int>(v1_1) <= 255) ? static_cast<unsigned int>(v1_1) : 0u] = v3_0;
-                            mArcLoaderStack.elems[v3_1] = t0;
-                            v3_0->mHandle = static_cast<s16>(static_cast<unsigned short>(v1_1));
-                            v4_4 = mArcLoaderNum;
-                            if ((v1_1 + 1) >= v4_4) {
-                                v6_5 = v4_4;
-                                goto loop_720fc0_end;
-                            } else {
-                                v4_1 = v1_1 + 1;
-                                enable_idx = v2_2;
-                            }
-                        }
-                        for (;;) {
-                            if (mArcLoaderStack.elems[(v4_1 <= 255u) ? v4_1 : 0u] == nullptr) {
-                                break;
-                            } else {
-                                if (static_cast<int>(v4_1 + 1u) < v4_4) {
-                                    v4_1 += 1u;
-                                } else {
-                                    v6_5 = v4_4;
-                                    goto loop_720fc0_end;
-                                }
-                            }
-                        }
-                        if (static_cast<int>(v4_1) > -1) {
-                            v1_1 = v4_1;
-                            v1_3 = enable_idx;
-                            v1_4 = v4_4;
-                        } else {
-                            v6_5 = v4_4;
-                            goto loop_720fc0_end;
-                        }
-                    }
-                }
-                break;
+                return 0;
             }
-        }
-        loop_720fc0_end:;
-        if (v6_5 > 0) {
-            s32 i = 0;
-            for (s32 ref_num = v6_5;;) {
-                if (mArcLoaderStack.elems[(static_cast<unsigned int>(i) <= 255) ? i : 0] != nullptr) {
-                    if ((i + 1) < ref_num) {
-                        i = i + 1;
-                    } else {
-                        break;
-                    }
-                } else {
-                    mArcLoaderNum = i;
-                    return;
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) bool sArchiveManager::moveArcLoaderLoadReq(cArcLoaderBase* pLoader) {
-    DDON_STUB("sArchiveManager::moveArcLoaderLoadReq")
-    return {};
-}
-
-void sArchiveManager::moveArcLoaderLoadFinish(cArcLoaderBase* pLoader) {
-    // Approximate from the ELF
-    if (pLoader == nullptr) {
-        return;
-    } else {
-        if (pLoader->getStateArcLoader() <= 1) {
-            return;
         } else {
-            if (pLoader->mNum == 0) {
-                if (pLoader->mHandle != -1) {
-                    mArcLoaderStack.elems[(static_cast<unsigned short>(pLoader->mHandle) <= 255) ? static_cast<unsigned int>(pLoader->mHandle) : 0u] = nullptr;
-                    mArcLoaderRelease = true;
-                    pLoader->mHandle = -1;
-                }
-                pLoader->setStateArcLoader(static_cast<u8>(3));
-                return;
-            } else {
-                unsigned int i0_3 = 0;
-                u8 v2_0;
-                for (;;) {
-                    rArchive* t0 = pLoader->getArcPtr(i0_3);
-                    if (t0 != nullptr) {
-                        if ((t0->mState & 81u) == 0) {
-                            return;
-                        }
-                    }
-                    v2_0 = pLoader->mNum;
-                    if ((i0_3 + 1u) < v2_0) {
-                        i0_3 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-                if (v2_0 != 0) {
-                    for (unsigned int i3_3 = 0;;) {
-                        rArchive* t1 = pLoader->getArcPtr(i3_3);
-                        if (t1 != nullptr) {
-                            pLoader->setRetFlagArcLoader(static_cast<bool>(((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 84)) & 64u) >> 6), static_cast<bool>(((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 84)) & 16u) >> 4));
-                        }
-                        if ((i3_3 + 1u) < pLoader->mNum) {
-                            i3_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-                if (pLoader->mHandle != -1) {
-                    mArcLoaderStack.elems[(static_cast<unsigned short>(pLoader->mHandle) <= 255) ? static_cast<unsigned int>(pLoader->mHandle) : 0u] = nullptr;
-                    mArcLoaderRelease = true;
-                    pLoader->mHandle = -1;
-                }
-                pLoader->setStateArcLoader(static_cast<u8>(3));
-                return;
-            }
+            return 0;
         }
+    } else {
+        return 0;
+    }
+}
+
+bool sArchiveManager::isEnableArcTag(ARC_TAGID tagId) {
+    if (tagId != 0) {
+        u32 t0 = rArchiveListArray::convTargetTagtNo(tagId);
+        loadAlaFile(t0);
+        if (mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr != nullptr) {
+            cArchiveListTag* t1 = mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr->searchListTag(tagId);
+            return t1 != nullptr;
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+bool sArchiveManager::isEnableArcRes(ARC_TAGID tagId, ARC_SEARCHID searchId) {
+    if (tagId != 0) {
+        u32 t0 = rArchiveListArray::convTargetTagtNo(tagId);
+        loadAlaFile(t0);
+        if (mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr != nullptr) {
+            cArchiveListNode* p_node = mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr->searchListNode(tagId, searchId);
+            if (p_node != nullptr) {
+                return p_node->mResId != 0;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    } else {
+        return false;
     }
 }
 
@@ -411,6 +296,10 @@ cResource* sArchiveManager::createRes(MT_CTSTR tagName, MT_CTSTR searchName, u32
     }
 }
 
+void sArchiveManager::setArcLoadMode(u32 mode) {
+    mArcLoaderMode = mode;
+}
+
 u32 sArchiveManager::getTagLoadState(ARC_TAGID t) {
     if (t != 0) {
         u32 t0 = rArchiveListArray::convTargetTagtNo(t);
@@ -469,128 +358,198 @@ MT_CTSTR sArchiveManager::getArchivePath(ARC_TAGID tag) {
     }
 }
 
-bool sArchiveManager::isEnableArcTag(ARC_TAGID tagId) {
-    if (tagId != 0) {
-        u32 t0 = rArchiveListArray::convTargetTagtNo(tagId);
-        loadAlaFile(t0);
-        if (mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr != nullptr) {
-            cArchiveListTag* t1 = mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr->searchListTag(tagId);
-            return t1 != nullptr;
-        } else {
-            return false;
+void sArchiveManager::moveArcLoaderErase() {
+    s32 del_idx = findEnableArcLoaderStack(0, false);
+    s32 begin_idx = del_idx + 1;
+    while (del_idx >= 0) {
+        s32 enable_idx = findEnableArcLoaderStack(begin_idx, true);
+        if (enable_idx < 0) {
+            break;
         }
-    } else {
-        return false;
+        cArcLoaderBase* p_tmp_del = mArcLoaderStack[del_idx];
+        cArcLoaderBase* p_tmp_enable = mArcLoaderStack[enable_idx];
+        mArcLoaderStack[del_idx] = p_tmp_enable;
+        mArcLoaderStack[enable_idx] = p_tmp_del;
+        p_tmp_enable->mHandle = static_cast<s16>(del_idx);
+        begin_idx = enable_idx + 1;
+        del_idx = findEnableArcLoaderStack(del_idx + 1, false);
+    }
+    s32 ref_num = mArcLoaderNum;
+    for (s32 i = 0; i < ref_num; i++) {
+        cArcLoaderBase* p_tmp = mArcLoaderStack[i];
+        if (p_tmp == nullptr) {
+            mArcLoaderNum = i;
+            break;
+        }
     }
 }
 
-bool sArchiveManager::isEnableArcRes(ARC_TAGID tagId, ARC_SEARCHID searchId) {
-    if (tagId != 0) {
-        u32 t0 = rArchiveListArray::convTargetTagtNo(tagId);
-        loadAlaFile(t0);
-        if (mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr != nullptr) {
-            cArchiveListNode* p_node = mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr->searchListNode(tagId, searchId);
-            if (p_node != nullptr) {
-                return p_node->mResId != 0;
-            } else {
+bool sArchiveManager::moveArcLoaderLoadReq(cArcLoaderBase* pLoader) {
+    MtProfiler::Profile __profile("", 0, false);
+    if (pLoader == nullptr) {
+        return false;
+    }
+    switch (pLoader->getStateArcLoader()) {
+    case cArcLoaderBase::STATE_WAIT:
+        pLoader->setStateArcLoader(cArcLoaderBase::STATE_STACK);
+        break;
+    case cArcLoaderBase::STATE_STACK:
+        break;
+    default:
+        return true;
+    }
+    for (u32 req_idx = pLoader->mReqNum; req_idx < pLoader->mNum; ++req_idx, pLoader->mReqNum = req_idx) {
+        rArchive* p_arc = pLoader->getArcPtr(req_idx);
+        if (p_arc == nullptr) {
+            if (sResource::getInstance()->mLoadNum >= 512) {
                 return false;
             }
-        } else {
-            return false;
+            ARC_TAGID ptag = pLoader->mpTag[req_idx];
+            p_arc = loadArchiveTag(ptag, 2);
+            pLoader->setArcPtrIndex(p_arc, req_idx);
+            if (p_arc != nullptr) {
+                u32 num = mArcLoaderNum;
+                for (u32 i = 0; i < num; ++i) {
+                    cArcLoaderBase* p_base = mArcLoaderStack[i];
+                    if (p_base != pLoader) {
+                        p_base->updateLoadFilishRes(ptag, p_arc);
+                    }
+                }
+            }
         }
+    }
+    pLoader->setStateArcLoader(cArcLoaderBase::STATE_ACTIVE);
+    return true;
+}
+
+void sArchiveManager::moveArcLoaderLoadFinish(cArcLoaderBase* pLoader) {
+    if (pLoader == nullptr) {
+        return;
+    }
+    if (!isArcLoaderLoadFinish(pLoader)) {
+        return;
+    }
+    for (u32 req_idx = 0; req_idx < pLoader->mNum; req_idx++) {
+        rArchive* p_arc = pLoader->getArcPtr(req_idx);
+        if (p_arc != nullptr) {
+            pLoader->setRetFlagArcLoader(p_arc->isCancel(), p_arc->isFailed());
+        }
+    }
+    clearArcLoaderStack(pLoader);
+    pLoader->setStateArcLoader(cArcLoaderBase::STATE_LOADED);
+}
+
+bool sArchiveManager::addArcLoader(cArcLoaderBase* pBase) {
+    if (pBase->mHandle == -1) {
+        int32_t t0 = sceAtomicAdd32Relaxed(&mArcLoaderReqIndex, 1);
+        if (static_cast<unsigned int>(t0) > 255) {
+            return false;
+        } else {
+            mArcLoaderStack.elems[static_cast<unsigned int>(t0)] = pBase;
+            pBase->setStateArcLoaderWaitLoad(static_cast<short>(t0));
+            return true;
+        }
+    } else {
+        return true;
+    }
+}
+
+void sArchiveManager::eraseArcLoader(cArcLoaderBase* pBase) {
+    if (mpArcLoaderActive == pBase) {
+        mpArcLoaderActive = nullptr;
+    }
+    
+    pBase->setStateArcLoaderClear();
+    
+    if (pBase->mHandle != -1 && pBase != nullptr) {
+        mArcLoaderStack.elems[static_cast<unsigned short>(pBase->mHandle) <= 255U
+            ? static_cast<unsigned int>(pBase->mHandle)
+            : 0U] = nullptr;
+        mArcLoaderRelease = true;
+        pBase->mHandle = -1;
+    }
+}
+
+TICKET sArchiveManager::IssueTicket() {
+    int32_t t0 = sceAtomicAdd32Relaxed(&mTicket3ReqIndex, 1);
+    if (static_cast<unsigned int>(t0) <= 2047) {
+        TICKET p_ticket = mTicket3Stack.elems[static_cast<unsigned int>(t0)];
+        p_ticket->clear();
+        p_ticket->mTicketEnable = 1;
+        return p_ticket;
+    } else {
+        return nullptr;
+    }
+}
+
+void sArchiveManager::returnTicket(TICKET ticket) {
+    if (ticket == nullptr) {
+        return;
+    }
+    ticket->clear();
+    mTicket3Release = true;
+}
+
+bool sArchiveManager::annulmentTicketArchive(TICKET ticket) {
+    if (ticket != nullptr) {
+        ticket->releaseArc();
+        return true;
     } else {
         return false;
     }
 }
 
-void sArchiveManager::loadAlaFile(u32 targetTagNo) {
-    MT_CHAR tmp[32];
-    
-    snprintf(tmp, sizeof(tmp), "ala\\%02x", targetTagNo);
-    
-    cSystem::cAutoCriticalSection cs(this);
-    if (mpArchiveListArray[targetTagNo].mpPtr == nullptr) {
-        rArchiveListArray* p_res = static_cast<rArchiveListArray*>(
-            sResource::getInstance()->create(rArchiveListArray::DTI, tmp, 1));
-        mpArchiveListArray[targetTagNo] = p_res;
-    
-        if (p_res != nullptr) {
-            p_res->release();
-        }
-    }
-}
-
-ARC_TAGID sArchiveManager::getArchiveListNodeOnTag(ARC_TAGID tagId, ARC_SEARCHID searchId) {
-    if (tagId != 0) {
-        u32 t0 = rArchiveListArray::convTargetTagtNo(tagId);
-        loadAlaFile(t0);
-        if (mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr != nullptr) {
-            cArchiveListNode* p_node = mpArchiveListArray.elems[(t0 <= 127u) ? t0 : 0u].mpPtr->searchListNode(tagId, searchId);
-            if (p_node != nullptr) {
-                return p_node->getTagId();
-            } else {
-                return 0;
-            }
-        } else {
-            return 0;
-        }
+bool sArchiveManager::attestationTicket(TICKET ticket) {
+    if (ticket != nullptr) {
+        return ticket->loadReqTag();
     } else {
-        return 0;
+        return false;
     }
 }
 
-void sArchiveManager::setArcLoadMode(u32 mode) {
-    mArcLoaderMode = mode;
-}
-
-sArchiveManager::sArchiveManager() {
-    setThreadSafe(true);
-    mpInstance = this;
-    mLastError = 0;
-    memset(mprPack, 0, sizeof(mprPack));
-    initTicket();
-    initArcLoader();
-    mArcLoaderMode = 0;
-    mpAla = static_cast<rArchive*>(sResource::getInstance()->create(rArchive::DTI, "ps4_rom\\ala", 1));
-    loadAlaFileAll();
-    if (mpAla != nullptr) {
-        mpAla->release();
-        mpAla = nullptr;
+bool sArchiveManager::isTicketLoadFinish(TICKET ticket) {
+    if (ticket != nullptr) {
+        return ticket->loadReqTag();
+    } else {
+        return true;
     }
 }
 
-__attribute__((noinline)) sArchiveManager::~sArchiveManager() {
-    DDON_STUB("sArchiveManager::~sArchiveManager")
-    /* stub */
-}
-
-void sArchiveManager::move() {
-    if (sResource::getInstance()->mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&sResource::getInstance()->mCS.mCSection) != 0) {
-            abort();
-        }
-    }
-    moveTicket();
-    moveArcLoader();
-    if (!(sResource::getInstance()->mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&sResource::getInstance()->mCS.mCSection) != 0) {
-        abort();
+bool sArchiveManager::addTagEx(TICKET ticket, ARC_TAGID tag) {
+    if (ticket != nullptr) {
+        ticket->addTag(tag);
+        return true;
+    } else {
+        return false;
     }
 }
 
-void sArchiveManager::reset() {
-    clearAlaFiles();
+bool sArchiveManager::addTagEx(TICKET ticket, MT_CTSTR tagName) {
+    ARC_TAGID t0 = rArchiveListArray::convTagId(tagName);
+    if (ticket != nullptr) {
+        ticket->addTag(t0);
+        return true;
+    } else {
+        return false;
+    }
 }
 
 void sArchiveManager::createProperty(MtPropertyList& s) {
     this->cSystem::createProperty(s);
 }
 
-__attribute__((weak)) void sArchiveManager::initPack() {
-    DDON_STUB("sArchiveManager::initPack")
-    /* stub */
+void sArchiveManager::initPack() {
+    MtString fullpath;
+    MtString path;
+    MT_CTSTR rompath = "ps4_rom";
+    u32 pnum = 64;
+    for (u32 pcnt = 0; pcnt < pnum; pcnt++) {
+        fullpath.format("%s\\%s\\pack\\pack%d.arc", sResource::getInstance()->getNativePath(), rompath, pcnt);
+        if (MtFile::isExist(fullpath)) {
+            path.format("%s\\pack\\pack%d", rompath, pcnt);
+            mprPack[pcnt] = static_cast<rArchive*>(sResource::getInstance()->create(rArchive::DTI, path, sResource::MODE_ASYNC));
+        }
+    }
 }
 
 void sArchiveManager::finalPack() {
@@ -615,13 +574,7 @@ bool sArchiveManager::isPackOK() {
     return true;
 }
 
-inline sArchiveManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sArchiveManager::MyDTI sArchiveManager::DTI("sArchiveManager", &::cSystem::DTI, 0x7CE58ul, 0u, 0u);
-
-sArchiveManager* sArchiveManager::mpInstance;
-
-MtObject* sArchiveManager::MyDTI::newInstance() const {
-    return new (16u) sArchiveManager;
+const MtDTI& sArchiveManager::getDTI() const {
+    return sArchiveManager::DTI;
 }
 

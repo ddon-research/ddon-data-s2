@@ -35,6 +35,24 @@ void nPhysics::ID_ARRAY::initialize(const u32 num, void* buffer, const u32 buffe
     }
 }
 
+void nPhysics::ID_ARRAY::clear() {
+    mNumValidID = 0;
+    mNumMigratedID = 0;
+    mCreatePosition = 0;
+    mRemovePosition = 0;
+    if (mMaxID != 0) {
+        u32* v0_0 = mInvalidID;
+        for (unsigned int i0_1 = 0;;) {
+            v0_0[i0_1] = i0_1;
+            if ((i0_1 + 1u) < mMaxID) {
+                i0_1 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
 u32 nPhysics::ID_ARRAY::create() {
     if (mCreatePosition == mRemovePosition) {
         if (mNumValidID == 0) {
@@ -128,24 +146,6 @@ void nPhysics::ID_ARRAY::restore(const u32 id) {
         mValidID[mNumValidID] = id;
         t2[id] = mNumValidID;
         mNumValidID = mNumValidID + 1u;
-    }
-}
-
-void nPhysics::ID_ARRAY::clear() {
-    mNumValidID = 0;
-    mNumMigratedID = 0;
-    mCreatePosition = 0;
-    mRemovePosition = 0;
-    if (mMaxID != 0) {
-        u32* v0_0 = mInvalidID;
-        for (unsigned int i0_1 = 0;;) {
-            v0_0[i0_1] = i0_1;
-            if ((i0_1 + 1u) < mMaxID) {
-                i0_1 += 1u;
-            } else {
-                break;
-            }
-        }
     }
 }
 

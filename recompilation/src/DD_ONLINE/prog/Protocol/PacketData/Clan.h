@@ -1663,6 +1663,9 @@ inline CDataPawnExpeditionInformation::CDataPawnExpeditionInformation() {
 inline CDataClanHistoryElement::CDataClanHistoryElement() : m_llDate(0), m_ucType(0), m_unValue1(0), m_unValue2(0), m_unValue3(0) {
 }
 
+inline CDataClanHistoryElement::CDataClanHistoryElement(s64 in_Date, u8 in_Type, const CCharacterName& in_CharacterName, u32 in_Value1, u32 in_Value2, u32 in_Value3, const char* in_strFreeText) : m_llDate(in_Date), m_ucType(in_Type), m_CharacterName(in_CharacterName), m_unValue1(in_Value1), m_unValue2(in_Value2), m_unValue3(in_Value3), m_wstrFreeText(in_strFreeText) {
+}
+
 inline CDataClanMemberInfo::CDataClanMemberInfo() : m_unRank(0), m_llCreated(0), m_llLastLoginTime(0), m_llLeaveTime(0), m_unPermission(0) {
 }
 
@@ -1681,6 +1684,19 @@ inline void* CDataClanNoticePackage::operator new(size_t sz, u32 align) {
 __attribute__((used)) inline const MtDTI& CDataClanParam::getDTI() const {
     // unproven
     return CDataClanParam::DTI;
+}
+
+inline CDataClanPersonalReward::CDataClanPersonalReward() : m_Emotions(0) {
+    // unproven
+}
+
+inline MtAllocator* CDataClanPersonalReward::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::CDataClanPersonalReward::DTI);
+}
+
+inline void* CDataClanPersonalReward::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::CDataClanPersonalReward::DTI.::MtDTI::getID());
 }
 
 inline CDataClanServerParam::CDataClanServerParam() : m_unID(0), m_usLv(0), m_usMemberNum(0) {

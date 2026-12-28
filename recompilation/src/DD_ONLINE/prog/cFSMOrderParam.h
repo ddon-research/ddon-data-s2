@@ -1607,6 +1607,25 @@ inline cFSMOrderParamStopQuake::cFSMOrderParamStopQuake() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cFSMOrderParamSetEnemy::cSetEmInfo::cSetEmInfo(u32 id, u32 groupId, u32 layoutId) : mEnemyId(id), mMat(MtMatrix::Identity), mGroupId(groupId), mSetId(layoutId), mErosionLv(0) {
+}
+
+inline MtAllocator* cFSMOrderParamSetEnemy::cSetEmInfo::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void* cFSMOrderParamSetEnemy::cSetEmInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline cFSMOrderParamStartQuake::cFSMOrderParamStartQuake() : mTargetType(0), mTargetGroup(0), mTargetId(0), mHeadTime(0.0f), mMainTime(0.0f), mTailTime(0.0f), mMagnitude(MtVector3::Zero), mPos(MtVector3::Zero), mRadius(0.0f), mSpread(0.0f), mDamping(0.0f), mPeriod(0.0f), mRoll(0.0f), mBalance(0.0f), mIsAsync(false), mCamera1QuakeTime(0.1f), mTarget1QuakeTime(0.1f), mRoll1QuakeTime(0.1f), mRandDrop(0.5f), mHeadCurve(1), mTailCurve(1) {
+}
+
+inline MtAllocator* cFSMOrderParamStartQuake::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cFSMOrderParamStartQuake::DTI);
+}
+
 inline void* cFSMOrderParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cFSMOrderParam::DTI)->memAlloc(sz, align, ::cFSMOrderParam::DTI.::MtDTI::getID());
 }
@@ -1882,36 +1901,6 @@ inline void* cFSMOrderParamStartQuake::operator new(size_t sz, u32 align) {
 
 inline void cFSMOrderParamStartQuake::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cFSMOrderParamStartQuake::DTI)->memFree(p_addr);
-}
-
-inline cFSMOrderParamStartQuake::cFSMOrderParamStartQuake() {
-    this->mMainTime = 0.0f;
-    this->mTailTime = 0.0f;
-    this->mTargetId = 0;
-    this->mHeadTime = 0.0f;
-    this->mTargetType = 0;
-    this->mTargetGroup = 0;
-    this->mMagnitude.x = ::MtVector3::Zero.x;
-    this->mMagnitude.y = ::MtVector3::Zero.y;
-    this->mMagnitude.z = ::MtVector3::Zero.z;
-    this->mMagnitude.pad_ = 0.0f;
-    this->mPos.x = ::MtVector3::Zero.x;
-    this->mPos.y = ::MtVector3::Zero.y;
-    this->mPos.z = ::MtVector3::Zero.z;
-    this->mIsAsync = false;
-    this->mBalance = 0.0f;
-    this->mPeriod = 0.0f;
-    this->mRoll = 0.0f;
-    this->mSpread = 0.0f;
-    this->mDamping = 0.0f;
-    this->mPos.pad_ = 0.0f;
-    this->mRadius = 0.0f;
-    this->mCamera1QuakeTime = 0.1f;
-    this->mTarget1QuakeTime = 0.1f;
-    this->mRoll1QuakeTime = 0.1f;
-    this->mRandDrop = 0.5f;
-    this->mHeadCurve = 1;
-    this->mTailCurve = 1;
 }
 
 inline void* cFSMOrderParamStopQuake::operator new(size_t sz, u32 align) {

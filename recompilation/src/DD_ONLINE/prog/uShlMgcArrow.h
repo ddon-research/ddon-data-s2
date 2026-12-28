@@ -225,9 +225,6 @@ inline void* cShlParamJob08CS13::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cShlParamJob08CS13::cShlParamJob08CS13() : checkColForLockOnTarget(1065353216) {
-}
-
 inline cShlParamJob08CS13::~cShlParamJob08CS13() {
 }
 
@@ -265,6 +262,17 @@ inline uShlMgcArrow::uShlMgcArrow() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
+
+inline cShlParamJob08CS13::cShlParamJob08CS13() : checkColForLockOnTarget(-1) {
+}
+
+inline MtAllocator* cShlParamJob08CS13::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamJob08CS13::DTI);
+}
+
+inline void* cShlParamJob08CS13::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cShlParamJob08CS13::DTI.::MtDTI::getID());
+}
 
 inline s32 uShlMgcArrow::getCheckHitCoreShlIndex() {
     switch (mMgcChargeLv) {
@@ -324,6 +332,10 @@ inline s32 uShlMgcArrow::getScrHitShlIndex() {
     default:
         return -1;
     }
+}
+
+inline void uShlMgcArrow::setMgcChargeLv(nHumanBow::MGC_BOW_CHARGE_LV lv) {
+    mMgcChargeLv = lv;
 }
 
 inline void* cShlParamMgcArrow::operator new(size_t sz, u32 align) {

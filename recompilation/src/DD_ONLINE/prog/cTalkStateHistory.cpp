@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateHistory::getDTI() const {
-    return cTalkStateHistory::DTI;
+inline cTalkStateHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateHistory::MyDTI cTalkStateHistory::DTI("cTalkStateHistory", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateHistory::MyDTI::newInstance() const {
+    return new (16u) cTalkStateHistory;
 }
 
 void* cTalkStateHistory::operator new(size_t sz, u32 align) {
@@ -73,11 +77,7 @@ cTalkStateHistory::~cTalkStateHistory() {
 void cTalkStateHistory::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateHistory::MyDTI cTalkStateHistory::DTI("cTalkStateHistory", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateHistory::MyDTI::newInstance() const {
-    return new (16u) cTalkStateHistory;
+const MtDTI& cTalkStateHistory::getDTI() const {
+    return cTalkStateHistory::DTI;
 }
 

@@ -136,6 +136,20 @@ inline cpShlKeyFrame::cpShlKeyFrame() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uShlComponentCtrl.h"
+
+inline void cpShlKeyFrame::updateKeyFrame(f32 value) {
+    uShlComponentCtrl* pShl = static_cast<uShlComponentCtrl*>(getOwner());
+    cShlParamCompKeyFrame* pParam = static_cast<cShlParamCompKeyFrame*>(mpParam);
+    switch (pParam->type) {
+    case cShlParamCompKeyFrame::TYPE_SCALE:
+        pShl->setScale(MtVector3(value));
+        break;
+    case cShlParamCompKeyFrame::TYPE_TIME_EFFECT:
+        pShl->setEffectEpvTimer(value);
+        break;
+    }
+}
 
 inline void* cShlParamCompKeyFrame::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamCompKeyFrame::DTI)->memAlloc(sz, align, ::cShlParamCompKeyFrame::DTI.::MtDTI::getID());

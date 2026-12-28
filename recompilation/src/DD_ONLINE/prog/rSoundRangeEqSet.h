@@ -134,6 +134,20 @@ inline rSoundRangeEqSet::RangeEqData::RangeEqData() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../generated/shared/nDDOIO.h"
+
+inline MtAllocator* rSoundRangeEqSet::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::rSoundRangeEqSet::DTI);
+}
+
+inline bool rSoundRangeEqSet::RangeEqData::load(MtDataReader& in) {
+    nDDOIO::readData(in, mId);
+    nDDOIO::readData(in, mRange0);
+    nDDOIO::readData(in, mRange1);
+    nDDOIO::readData(in, mRange2);
+    nDDOIO::readData(in, mRange3);
+    return true;
+}
 
 inline void* rSoundRangeEqSet::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rSoundRangeEqSet::DTI)->memAlloc(sz, align, ::rSoundRangeEqSet::DTI.::MtDTI::getID());

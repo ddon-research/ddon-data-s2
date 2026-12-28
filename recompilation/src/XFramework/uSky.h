@@ -46,6 +46,7 @@ class uSky : public cUnit
 {
     friend class sWeatherManager;
     friend class uSkyExt;
+    friend class uSkyFog;
 public:
     enum NORTH_AXIS
     {
@@ -381,6 +382,14 @@ inline bool uSky::getMoonEnable() const {
 
 inline MtVector3 uSky::getSunDirection() const {
     return mSunDirection;
+}
+
+inline void uSky::setHeightOffset(f32 offset) {
+    mHeightOffset = offset;
+}
+
+inline void uSky::setMoonEnable(bool b) {
+    mMoonEnable = b;
 }
 
 inline void* uSky::operator new(size_t sz, u32 align) {

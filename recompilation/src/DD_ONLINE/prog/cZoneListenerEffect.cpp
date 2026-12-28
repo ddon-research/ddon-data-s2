@@ -20,24 +20,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cZoneListenerEffect::getDTI() const {
-    return cZoneListenerEffect::DTI;
-}
-
-MtVector3 cZoneListenerEffect::myPos() {
-    return mCheckPos;
-}
-
 inline cZoneListenerEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cZoneListenerEffect::MyDTI cZoneListenerEffect::DTI("cZoneListenerEffect", &::cZoneListener::DTI, 64ul, 0u, 0u);
+
+inline cZoneListenerEffectColor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneListenerEffectColor::MyDTI cZoneListenerEffectColor::DTI("cZoneListenerEffectColor", &::cZoneListenerEffect::DTI, 112ul, 0u, 0u);
+
+inline cZoneListenerEffectEFL::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cZoneListenerEffectEFL::MyDTI cZoneListenerEffectEFL::DTI("cZoneListenerEffectEFL", &::cZoneListener::DTI, 336ul, 0u, 0u);
 
 MtObject* cZoneListenerEffect::MyDTI::newInstance() const {
     return new (16u) cZoneListenerEffect;
 }
 
-const MtDTI& cZoneListenerEffectColor::getDTI() const {
-    return cZoneListenerEffectColor::DTI;
+MtObject* cZoneListenerEffectColor::MyDTI::newInstance() const {
+    return new (16u) cZoneListenerEffectColor;
 }
 
 cZoneListenerEffectColor::cZoneListenerEffectColor() {
@@ -57,9 +57,47 @@ cZoneListenerEffectColor::cZoneListenerEffectColor() {
     mUsePointLightSupplement = true;
 }
 
-__attribute__((weak)) void cZoneListenerEffectColor::notified(const nZone::cLayoutElement& e) {
-    DDON_STUB("cZoneListenerEffectColor::notified")
-    /* stub */
+void cZoneListenerEffectColor::notified(const nZone::cLayoutElement& e) {
+    cZCEffectColorControl* pContents = nullptr;
+    for (u32 i = 0; i < e.getContentsSize(); i++) {
+        switch (mCorrectType) {
+        case 1:
+            pContents = e.getContentsOf<cZCEffectColorControlBase>(i);
+            break;
+        case 2:
+            pContents = e.getContentsOf<cZCEffectColorControlWater>(i);
+            break;
+        case 3:
+            pContents = e.getContentsOf<cZCEffectColorControlDayOff>(i);
+            break;
+        case 4:
+            pContents = e.getContentsOf<cZCEffectColorControlNightOff>(i);
+            break;
+        case 5:
+            pContents = e.getContentsOf<cZCEffectColorControlDisregard>(i);
+            break;
+        case 6:
+            pContents = e.getContentsOf<cZCEffectColorControlColorOff>(i);
+            break;
+        }
+        if (pContents && mCorrectType == pContents->getCorrectType()) {
+            mbHited = true;
+            mColor = pContents->getColor();
+            mColorBlend = pContents->getColorBlend();
+            mIntensity = pContents->getIntensity();
+            mIntensityBlend = pContents->getIntensityBlend();
+            mShadowColor = pContents->getShadowColor();
+            mShadowColorBlend = pContents->getShadowColorBlend();
+            mShadowIntensity = pContents->getShadowIntensity();
+            mShadowIntensityBlend = pContents->getShadowIntensityBlend();
+            mEnvMapPowerScale = pContents->getEnvMapPowerScale();
+            mUseSkyColor = pContents->getUseSkyColor();
+            mUseShadowColor = pContents->getUseShadowColor();
+            mUseMixColor = pContents->getUseMixColor();
+            mUsePointLightSupplement = pContents->getUsePointLightSupplement();
+            break;
+        }
+    }
 }
 
 const MtColor& cZoneListenerEffectColor::getColor() const {
@@ -98,16 +136,8 @@ f32 cZoneListenerEffectColor::getEnvMapPowerScale() const {
     return mEnvMapPowerScale;
 }
 
-inline cZoneListenerEffectColor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cZoneListenerEffectColor::MyDTI cZoneListenerEffectColor::DTI("cZoneListenerEffectColor", &::cZoneListenerEffect::DTI, 112ul, 0u, 0u);
-
-MtObject* cZoneListenerEffectColor::MyDTI::newInstance() const {
-    return new (16u) cZoneListenerEffectColor;
-}
-
-const MtDTI& cZoneListenerEffectEFL::getDTI() const {
-    return cZoneListenerEffectEFL::DTI;
+MtObject* cZoneListenerEffectEFL::MyDTI::newInstance() const {
+    return new (16u) cZoneListenerEffectEFL;
 }
 
 cZoneListenerEffectEFL::cZoneListenerEffectEFL() {
@@ -167,10 +197,6 @@ void cZoneListenerEffectEFL::notified(const nZone::cLayoutElement& e) {
     }
 }
 
-MtVector3 cZoneListenerEffectEFL::myPos() {
-    return mCheckPos;
-}
-
 void cZoneListenerEffectEFL::resetParam() {
     mpElement = nullptr;
     mCheckPos.x = MtVector3::Zero.x;
@@ -197,11 +223,23 @@ const nZone::cLayoutElement* cZoneListenerEffectEFL::getLayoutElement() const {
     return mpElement;
 }
 
-inline cZoneListenerEffectEFL::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cZoneListenerEffectColor::getDTI() const {
+    return cZoneListenerEffectColor::DTI;
+}
 
-cZoneListenerEffectEFL::MyDTI cZoneListenerEffectEFL::DTI("cZoneListenerEffectEFL", &::cZoneListener::DTI, 336ul, 0u, 0u);
+MtVector3 cZoneListenerEffect::myPos() {
+    return mCheckPos;
+}
 
-MtObject* cZoneListenerEffectEFL::MyDTI::newInstance() const {
-    return new (16u) cZoneListenerEffectEFL;
+const MtDTI& cZoneListenerEffectEFL::getDTI() const {
+    return cZoneListenerEffectEFL::DTI;
+}
+
+MtVector3 cZoneListenerEffectEFL::myPos() {
+    return mCheckPos;
+}
+
+const MtDTI& cZoneListenerEffect::getDTI() const {
+    return cZoneListenerEffect::DTI;
 }
 

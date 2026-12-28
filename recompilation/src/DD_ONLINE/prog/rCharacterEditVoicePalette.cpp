@@ -17,20 +17,20 @@
 extern template __attribute__((noinline)) void rTbl2<cCharacterEditVoicePalette>::allocData(unsigned int);
 #endif
 
-const MtDTI& cCharacterEditVoicePalette::getDTI() const {
-    return cCharacterEditVoicePalette::DTI;
-}
-
 inline cCharacterEditVoicePalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCharacterEditVoicePalette::MyDTI cCharacterEditVoicePalette::DTI("cCharacterEditVoicePalette", &::cCharacterEditPaletteBase::DTI, 32ul, 0u, 0u);
+
+inline rCharacterEditVoicePalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCharacterEditVoicePalette::MyDTI rCharacterEditVoicePalette::DTI("rCharacterEditVoicePalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cCharacterEditVoicePalette::MyDTI::newInstance() const {
     return new (16u) cCharacterEditVoicePalette;
 }
 
-const MtDTI& rCharacterEditVoicePalette::getDTI() const {
-    return rCharacterEditVoicePalette::DTI;
+MtObject* rCharacterEditVoicePalette::MyDTI::newInstance() const {
+    return new (16u) rCharacterEditVoicePalette;
 }
 
 bool rCharacterEditVoicePalette::loadData(MtDataReader& r, cCharacterEditVoicePalette* pData) {
@@ -39,14 +39,6 @@ bool rCharacterEditVoicePalette::loadData(MtDataReader& r, cCharacterEditVoicePa
     nDDOIO::readData(r, pData->mVoiceFlag);
     nDDOIO::readData(r, pData->mNameIndex);
     return true;
-}
-
-MT_CTSTR rCharacterEditVoicePalette::getExt() const {
-    return "edt_voice_pal";
-}
-
-u32 rCharacterEditVoicePalette::getDataVersion() const {
-    return 34;
 }
 
 bool rCharacterEditVoicePalette::loadCore(MtDataReader& r) {
@@ -75,12 +67,20 @@ bool rCharacterEditVoicePalette::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rCharacterEditVoicePalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCharacterEditVoicePalette::getDTI() const {
+    return rCharacterEditVoicePalette::DTI;
+}
 
-rCharacterEditVoicePalette::MyDTI rCharacterEditVoicePalette::DTI("rCharacterEditVoicePalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+MT_CTSTR rCharacterEditVoicePalette::getExt() const {
+    return "edt_voice_pal";
+}
 
-MtObject* rCharacterEditVoicePalette::MyDTI::newInstance() const {
-    return new (16u) rCharacterEditVoicePalette;
+u32 rCharacterEditVoicePalette::getDataVersion() const {
+    return 34;
+}
+
+const MtDTI& cCharacterEditVoicePalette::getDTI() const {
+    return cCharacterEditVoicePalette::DTI;
 }
 
 template cCharacterEditVoicePalette* rTbl2<cCharacterEditVoicePalette>::getData(unsigned int);

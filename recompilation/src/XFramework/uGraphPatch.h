@@ -80,6 +80,10 @@ inline void* uGraphPatch::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nDraw::PASS_TYPE uGraphPatch::getPass() const {
+    return static_cast<nDraw::PASS_TYPE>(mPass);
+}
+
 inline void uGraphPatch::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGraphPatch::DTI)->memFree(p_addr);
 }

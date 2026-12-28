@@ -14,14 +14,26 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nPhysics::CONTACT::set_contact_info(const nPhysics::CONTACT_INFO& contact_info, const nPhysics::Math::Vector3& relative_velocity) {
-    DDON_STUB("nPhysics::CONTACT::set_contact_info")
+__attribute__((weak)) void nPhysics::RIGID_BODY_DATA::dampingVelocity(nPhysics::RIGID_BODY_INFORMATION& information, nPhysics::RIGID_BODY_STATUS& status, const nPhysics::UPDATE_RIGID_BODY_CONFIG& config) {
+    DDON_STUB("nPhysics::RIGID_BODY_DATA::dampingVelocity")
     /* stub */
 }
 
-__attribute__((weak)) void nPhysics::CONTACT::merge_contact_info(const nPhysics::CONTACT_INFO& contact_info, const nPhysics::Math::Vector3& relative_velocity) {
-    DDON_STUB("nPhysics::CONTACT::merge_contact_info")
-    /* stub */
+void nPhysics::RIGID_BODY_DATA::update(const nPhysics::DELTA_VELOCITY& delta_velocity, nPhysics::RIGID_BODY_INFORMATION& information, nPhysics::RIGID_BODY_STATUS& status, const nPhysics::UPDATE_RIGID_BODY_CONFIG& config) {
+    if (status.check_state(nPhysics::RIGID_BODY_STATUS::STATE_SLEEP | nPhysics::RIGID_BODY_STATUS::STATE_FIXED | nPhysics::RIGID_BODY_STATUS::STATE_KEY_FRAME | nPhysics::RIGID_BODY_STATUS::STATE_DISABLE)) {
+        return;
+    }
+    if (get_layer() != 127) {
+        status.add_state(nPhysics::RIGID_BODY_STATUS::STATE_GROUND);
+    } else {
+        status.remove_state(nPhysics::RIGID_BODY_STATUS::STATE_GROUND);
+    }
+    LinearVelocity += delta_velocity.Linear;
+    AngularVelocity += delta_velocity.Angular;
+    dampingVelocity(information, status, config);
+    if (!status.check_state(nPhysics::RIGID_BODY_STATUS::STATE_SLEEP)) {
+        update();
+    }
 }
 
 __attribute__((weak)) void nPhysics::CONTACT_PAIR::update(const nPhysics::RIGID_BODY_DATA& rigid_body1, const nPhysics::RIGID_BODY_DATA& rigid_body2, const nPhysics::CONTACT_UPDATE_PARAMETER& parameter) {
@@ -184,25 +196,13 @@ void nPhysics::CONTACT_PAIR::add_contact(const nPhysics::RIGID_BODY_DATA& rigid_
     output_contact->set_contact_info(contact_info, relative_velocity);
 }
 
-void nPhysics::RIGID_BODY_DATA::update(const nPhysics::DELTA_VELOCITY& delta_velocity, nPhysics::RIGID_BODY_INFORMATION& information, nPhysics::RIGID_BODY_STATUS& status, const nPhysics::UPDATE_RIGID_BODY_CONFIG& config) {
-    if (status.check_state(nPhysics::RIGID_BODY_STATUS::STATE_SLEEP | nPhysics::RIGID_BODY_STATUS::STATE_FIXED | nPhysics::RIGID_BODY_STATUS::STATE_KEY_FRAME | nPhysics::RIGID_BODY_STATUS::STATE_DISABLE)) {
-        return;
-    }
-    if (get_layer() != 127) {
-        status.add_state(nPhysics::RIGID_BODY_STATUS::STATE_GROUND);
-    } else {
-        status.remove_state(nPhysics::RIGID_BODY_STATUS::STATE_GROUND);
-    }
-    LinearVelocity += delta_velocity.Linear;
-    AngularVelocity += delta_velocity.Angular;
-    dampingVelocity(information, status, config);
-    if (!status.check_state(nPhysics::RIGID_BODY_STATUS::STATE_SLEEP)) {
-        update();
-    }
+__attribute__((weak)) void nPhysics::CONTACT::merge_contact_info(const nPhysics::CONTACT_INFO& contact_info, const nPhysics::Math::Vector3& relative_velocity) {
+    DDON_STUB("nPhysics::CONTACT::merge_contact_info")
+    /* stub */
 }
 
-__attribute__((weak)) void nPhysics::RIGID_BODY_DATA::dampingVelocity(nPhysics::RIGID_BODY_INFORMATION& information, nPhysics::RIGID_BODY_STATUS& status, const nPhysics::UPDATE_RIGID_BODY_CONFIG& config) {
-    DDON_STUB("nPhysics::RIGID_BODY_DATA::dampingVelocity")
+__attribute__((weak)) void nPhysics::CONTACT::set_contact_info(const nPhysics::CONTACT_INFO& contact_info, const nPhysics::Math::Vector3& relative_velocity) {
+    DDON_STUB("nPhysics::CONTACT::set_contact_info")
     /* stub */
 }
 

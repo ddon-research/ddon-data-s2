@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpJointOrder::getDTI() const {
-    return cpJointOrder::DTI;
+inline cpJointOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJointOrder::MyDTI cpJointOrder::DTI("cpJointOrder", &::cpComponent::DTI, 96ul, 0u, 0u);
+
+MtObject* cpJointOrder::MyDTI::newInstance() const {
+    return new (16u) cpJointOrder;
 }
 
 void* cpJointOrder::operator new(size_t sz, u32 align) {
@@ -33,6 +37,9 @@ cpJointOrder::~cpJointOrder() {
     mpResource = nullptr;
 }
 
+void cpJointOrder::setupComponentPtr() {
+}
+
 void cpJointOrder::setup() {
     this->cpComponent::setup();
 }
@@ -40,9 +47,6 @@ void cpJointOrder::setup() {
 void cpJointOrder::setOwner(MtObject* pOwner) {
     mpOwner = pOwner;
     mpModel = static_cast<uModel*>(pOwner);
-}
-
-void cpJointOrder::setupComponentPtr() {
 }
 
 void cpJointOrder::setResource(rJointOrder* pRes) {
@@ -57,11 +61,7 @@ void cpJointOrder::setResource(rJointOrder* pRes) {
     pRes->addRef();
 }
 
-inline cpJointOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpJointOrder::MyDTI cpJointOrder::DTI("cpJointOrder", &::cpComponent::DTI, 96ul, 0u, 0u);
-
-MtObject* cpJointOrder::MyDTI::newInstance() const {
-    return new (16u) cpJointOrder;
+const MtDTI& cpJointOrder::getDTI() const {
+    return cpJointOrder::DTI;
 }
 

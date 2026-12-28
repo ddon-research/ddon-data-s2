@@ -24,13 +24,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sUnitExt::getDTI() const {
-    return sUnitExt::DTI;
+inline sUnitExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sUnitExt::MyDTI sUnitExt::DTI("sUnitExt", &::sUnit::DTI, 0x372E40ul, 0u, 0u);
+
+alignas(4) unsigned char sUnitExt_mMoveLineOrderTbl_bytes[116] __asm__("_ZN8sUnitExt17mMoveLineOrderTblE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x1b, 0x00, 0x00, 0x00};
+
+__attribute__((weak)) MtObject* sUnitExt::MyDTI::newInstance() const {
+    DDON_STUB("sUnitExt::MyDTI::newInstance")
+    return nullptr;
 }
 
 void* sUnitExt::operator new(size_t sz, u32 align) {
     return sUnitExt::getAllocator()->memAlloc(sz, align, sUnitExt::DTI.getID());
 }
+
+static auto ddon_emit_0x01acfb20 __attribute__((used)) = &sUnitExt::setCommandCacheFlag;
 
 sUnitExt::~sUnitExt() {
 }
@@ -42,6 +51,70 @@ void sUnitExt::move() {
 
 void sUnitExt::move(MOVE_LINE n) {
     this->sUnit::move(n);
+}
+
+void sUnitExt::createProperty(MtPropertyList& s) {
+    this->sUnit::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "IsUseCommandCache", reinterpret_cast<MT_MFUNC>(&::sUnitExt::getCommandCacheFlag), reinterpret_cast<MT_MFUNC>(&::sUnitExt::setCommandCacheFlag), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mIsEffectHandleFastMode", &mIsEffectHandleFastMode, 0u, 0u);
+}
+
+static auto ddon_emit_0x01acfb30 __attribute__((used)) = &sUnitExt::getCommandCacheFlag;
+
+MtUI* sUnitExt::createUI(MtProperty& prop) {
+    return this->sUnit::createUI(prop);
+}
+
+void sUnitExt::unitAllUpdatePtrSingle() {
+    for (u32 i = 0; i < mDDOModelArray.length(); i++) {
+        mDDOModelArray[i]->updateEfcHandle();
+    }
+    const u32 nLine = getLineNum();
+    for (u32 i = 0; i < nLine; i++) {
+        cUnit* pUnit = getTopUnit(static_cast<MOVE_LINE>(i));
+        while (pUnit) {
+            pUnit->updatePtr();
+            pUnit = pUnit->getNextUnit();
+        }
+    }
+}
+
+void sUnitExt::evAddUnit(cUnit& unit) {
+    const MtDTI& t0 = unit.getDTI();
+    MT_CTSTR v0_1 = uDDOModel::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            u32 t1 = mDDOModelArray.mLength;
+            u32 t2 = mDDOModelArray.mBufsiz;
+            if (t1 < t2) {
+                mDDOModelArray.mLength = t1 + 1u;
+                mDDOModelArray.mpArray[t1] = static_cast<MtObject*>(&unit);
+            } else {
+                void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+                memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+                memcpy(t3, static_cast<const void*>(mDDOModelArray.mpArray), static_cast<size_t>(mDDOModelArray.mLength) * 8);
+                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDDOModelArray.mpArray));
+                mDDOModelArray.mpArray = static_cast<MtObject* *>(t3);
+                mDDOModelArray.mBufsiz = t2 + 32u;
+                u32 t4 = mDDOModelArray.mLength;
+                mDDOModelArray.mLength = t4 + 1u;
+                mDDOModelArray.mpArray[t4] = static_cast<MtObject*>(&unit);
+            }
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+void sUnitExt::evRemoveUnit(cUnit& unit) {
+    if (unit.isKindOf(::uDDOModel::DTI)) {
+        mDDOModelArray.erase(static_cast<uDDOModel*>(&unit));
+    }
 }
 
 MT_CTSTR sUnitExt::getLineName(MOVE_LINE n) {
@@ -158,79 +231,9 @@ MT_CTSTR sUnitExt::getGroupName(u32 group) {
     }
 }
 
-void sUnitExt::createProperty(MtPropertyList& s) {
-    this->sUnit::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "IsUseCommandCache", reinterpret_cast<MT_MFUNC>(&::sUnitExt::getCommandCacheFlag), reinterpret_cast<MT_MFUNC>(&::sUnitExt::setCommandCacheFlag), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mIsEffectHandleFastMode", &mIsEffectHandleFastMode, 0u, 0u);
-}
-
-MtUI* sUnitExt::createUI(MtProperty& prop) {
-    return this->sUnit::createUI(prop);
-}
-
-void sUnitExt::unitAllUpdatePtrSingle() {
-    for (u32 i = 0; i < mDDOModelArray.length(); i++) {
-        mDDOModelArray[i]->updateEfcHandle();
-    }
-    const u32 nLine = getLineNum();
-    for (u32 i = 0; i < nLine; i++) {
-        cUnit* pUnit = getTopUnit(static_cast<MOVE_LINE>(i));
-        while (pUnit) {
-            pUnit->updatePtr();
-            pUnit = pUnit->getNextUnit();
-        }
-    }
-}
-
-void sUnitExt::evAddUnit(cUnit& unit) {
-    const MtDTI& t0 = unit.getDTI();
-    MT_CTSTR v0_1 = uDDOModel::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            u32 t1 = mDDOModelArray.mLength;
-            u32 t2 = mDDOModelArray.mBufsiz;
-            if (t1 < t2) {
-                mDDOModelArray.mLength = t1 + 1u;
-                mDDOModelArray.mpArray[t1] = static_cast<MtObject*>(&unit);
-            } else {
-                void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
-                memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
-                memcpy(t3, static_cast<const void*>(mDDOModelArray.mpArray), static_cast<size_t>(mDDOModelArray.mLength) * 8);
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDDOModelArray.mpArray));
-                mDDOModelArray.mpArray = static_cast<MtObject* *>(t3);
-                mDDOModelArray.mBufsiz = t2 + 32u;
-                u32 t4 = mDDOModelArray.mLength;
-                mDDOModelArray.mLength = t4 + 1u;
-                mDDOModelArray.mpArray[t4] = static_cast<MtObject*>(&unit);
-            }
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-void sUnitExt::evRemoveUnit(cUnit& unit) {
-    if (unit.isKindOf(::uDDOModel::DTI)) {
-        mDDOModelArray.erase(static_cast<uDDOModel*>(&unit));
-    }
-}
-
-static auto ddon_emit_0x01acfb30 __attribute__((used)) = &sUnitExt::getCommandCacheFlag;
-
-static auto ddon_emit_0x01acfb20 __attribute__((used)) = &sUnitExt::setCommandCacheFlag;
-
 void sUnitExt::forceFlushDrawCommandCache() {
     this->sUnit::forceFlushDrawCommandCache();
     sBakingJointOrder::getInstance()->flushAllCache();
-}
-
-void sUnitExt::setForceFlushDrawCommandCacheCount(u32 set) {
-    mForceFlushDrawCommandCacheCountDown = static_cast<s32>(set);
 }
 
 u32 sUnitExt::getMoveLineId(u32 index) {
@@ -259,14 +262,11 @@ u32 sUnitExt::getMoveLineOrder(u32 lineId) {
     }
 }
 
-inline sUnitExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& sUnitExt::getDTI() const {
+    return sUnitExt::DTI;
+}
 
-sUnitExt::MyDTI sUnitExt::DTI("sUnitExt", &::sUnit::DTI, 0x372E40ul, 0u, 0u);
-
-alignas(4) unsigned char sUnitExt_mMoveLineOrderTbl_bytes[116] __asm__("_ZN8sUnitExt17mMoveLineOrderTblE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x1b, 0x00, 0x00, 0x00};
-
-__attribute__((weak)) MtObject* sUnitExt::MyDTI::newInstance() const {
-    DDON_STUB("sUnitExt::MyDTI::newInstance")
-    return nullptr;
+void sUnitExt::setForceFlushDrawCommandCacheCount(u32 set) {
+    mForceFlushDrawCommandCacheCountDown = static_cast<s32>(set);
 }
 

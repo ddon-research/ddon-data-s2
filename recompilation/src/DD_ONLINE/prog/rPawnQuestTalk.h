@@ -73,6 +73,7 @@ public:
 public:
     class cTalkData : public MtObject
     {
+        friend class rPawnQuestTalk;
     public:
         class MyDTI;
     public:
@@ -170,6 +171,14 @@ inline rPawnQuestTalk::cTalkData::cTalkData() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline u32 rPawnQuestTalk::cTalkData::getGroupSerial() const {
+    return mGroupSerial;
+}
+
+inline rPawnQuestTalk::RESTYPE rPawnQuestTalk::cTalkData::getResType() const {
+    return static_cast<rPawnQuestTalk::RESTYPE>(mResType);
+}
 
 inline void* rPawnQuestTalk::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rPawnQuestTalk::DTI)->memAlloc(sz, align, ::rPawnQuestTalk::DTI.::MtDTI::getID());

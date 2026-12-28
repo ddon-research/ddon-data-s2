@@ -17,11 +17,15 @@
 #define DDON_STUB(name)
 #endif
 
-void rSoundDirectionalSet::usage() {
+inline rSoundDirectionalSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundDirectionalSet::MyDTI rSoundDirectionalSet::DTI("rSoundDirectionalSet", &::cResource::DTI, 160ul, 0u, 0u);
+
+MtObject* rSoundDirectionalSet::MyDTI::newInstance() const {
+    return new (16u) rSoundDirectionalSet;
 }
 
-const MtDTI& rSoundDirectionalSet::getDTI() const {
-    return rSoundDirectionalSet::DTI;
+void rSoundDirectionalSet::usage() {
 }
 
 rSoundDirectionalSet::~rSoundDirectionalSet() {
@@ -71,6 +75,30 @@ bool rSoundDirectionalSet::load(MtStream& in) {
     return createIdToIndexTbl();
 }
 
+bool rSoundDirectionalSet::createIdToIndexTbl() {
+    u32 maxIdNo = 0;
+    for (u32 i = 0; i < mListNum; i++) {
+        if (mpLists[i].mID > maxIdNo) {
+            maxIdNo = mpLists[i].mID;
+        }
+    }
+    mIdToIndexTblNum = maxIdNo + 1;
+    void* pTbl = mpIdToIndexTbl;
+    MtMemoryAllocator::getAllocator(rSoundDirectionalSet::DTI)->memFree(pTbl);
+    size_t size = mIdToIndexTblNum * sizeof(u16);
+    mpIdToIndexTbl = static_cast<u16*>(MtMemoryAllocator::getAllocator(rSoundDirectionalSet::DTI)->memAlloc(size, 16, rSoundDirectionalSet::DTI.getID()));
+    if (mpIdToIndexTbl == nullptr) {
+        return false;
+    }
+    memset(mpIdToIndexTbl, 0xFF, mIdToIndexTblNum * sizeof(u16));
+    for (u32 i = 0; i < mListNum; i++) {
+        if (mpLists[i].mID != 0xFFFF) {
+            mpIdToIndexTbl[mpLists[i].mID] = i;
+        }
+    }
+    return true;
+}
+
 bool rSoundDirectionalSet::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     NATIVE_FILE_HEADER header;
@@ -109,10 +137,6 @@ bool rSoundDirectionalSet::save(MtStream& out) {
         }
     }
     return true;
-}
-
-MT_CTSTR rSoundDirectionalSet::getExt() const {
-    return "sdsr";
 }
 
 f32 rSoundDirectionalSet::getIntensity(u32 id, f32 ang) const {
@@ -162,35 +186,11 @@ f32 rSoundDirectionalSet::getIntensity(u32 id, f32 ang) const {
     return v0 + t * (v1 - v0);
 }
 
-bool rSoundDirectionalSet::createIdToIndexTbl() {
-    u32 maxIdNo = 0;
-    for (u32 i = 0; i < mListNum; i++) {
-        if (mpLists[i].mID > maxIdNo) {
-            maxIdNo = mpLists[i].mID;
-        }
-    }
-    mIdToIndexTblNum = maxIdNo + 1;
-    void* pTbl = mpIdToIndexTbl;
-    MtMemoryAllocator::getAllocator(rSoundDirectionalSet::DTI)->memFree(pTbl);
-    size_t size = mIdToIndexTblNum * sizeof(u16);
-    mpIdToIndexTbl = static_cast<u16*>(MtMemoryAllocator::getAllocator(rSoundDirectionalSet::DTI)->memAlloc(size, 16, rSoundDirectionalSet::DTI.getID()));
-    if (mpIdToIndexTbl == nullptr) {
-        return false;
-    }
-    memset(mpIdToIndexTbl, 0xFF, mIdToIndexTblNum * sizeof(u16));
-    for (u32 i = 0; i < mListNum; i++) {
-        if (mpLists[i].mID != 0xFFFF) {
-            mpIdToIndexTbl[mpLists[i].mID] = i;
-        }
-    }
-    return true;
+const MtDTI& rSoundDirectionalSet::getDTI() const {
+    return rSoundDirectionalSet::DTI;
 }
 
-inline rSoundDirectionalSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundDirectionalSet::MyDTI rSoundDirectionalSet::DTI("rSoundDirectionalSet", &::cResource::DTI, 160ul, 0u, 0u);
-
-MtObject* rSoundDirectionalSet::MyDTI::newInstance() const {
-    return new (16u) rSoundDirectionalSet;
+MT_CTSTR rSoundDirectionalSet::getExt() const {
+    return "sdsr";
 }
 

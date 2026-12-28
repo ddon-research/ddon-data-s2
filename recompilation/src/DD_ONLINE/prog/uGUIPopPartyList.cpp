@@ -38,12 +38,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopPartyList::getDTI() const {
-    return uGUIPopPartyList::DTI;
+inline uGUIPopPartyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopPartyList::MyDTI uGUIPopPartyList::DTI("uGUIPopPartyList", &::uGUIBase::DTI, 8880ul, 0u, 0u);
+
+inline uGUIPopPartyList::cJob::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopPartyList::cJob::MyDTI uGUIPopPartyList::cJob::DTI("uGUIPopPartyList::cJob", &::MtObject::DTI, 192ul, 0u, 0u);
+
+inline uGUIQuickPartyCancel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuickPartyCancel::MyDTI uGUIQuickPartyCancel::DTI("uGUIQuickPartyCancel", &::uGUIPopPartyList::DTI, 8880ul, 0u, 0u);
+
+MtObject* uGUIPopPartyList::MyDTI::newInstance() const {
+    return new (16u) uGUIPopPartyList(uGUIPopPartyList::PR_PLAYER_SEARCH);
 }
 
 void* uGUIPopPartyList::operator new(size_t sz, u32 align) {
     return uGUIPopPartyList::getAllocator()->memAlloc(sz, align, uGUIPopPartyList::DTI.getID());
+}
+
+MtObject* uGUIPopPartyList::cJob::MyDTI::newInstance() const {
+    return new (16u) uGUIPopPartyList::cJob;
 }
 
 uGUIPopPartyList::uGUIPopPartyList(uGUIPopPartyList::PR proc) : uGUIBase(1u, false) {
@@ -62,9 +78,11 @@ uGUIPopPartyList::uGUIPopPartyList(uGUIPopPartyList::PR proc) : uGUIBase(1u, fal
     setArcTag(rArchiveListArray::convTagId("uGUIPopPartyList"), 0u, false);
 }
 
-__attribute__((noinline)) uGUIPopPartyList::~uGUIPopPartyList() {
-    DDON_STUB("uGUIPopPartyList::~uGUIPopPartyList")
-    /* stub */
+uGUIPopPartyList::~uGUIPopPartyList() {
+    if (mpGUIRes) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 bool uGUIPopPartyList::loadResource() {
@@ -77,6 +95,166 @@ bool uGUIPopPartyList::loadResource() {
 __attribute__((weak)) void uGUIPopPartyList::setup() {
     DDON_STUB("uGUIPopPartyList::setup")
     /* stub */
+}
+
+u32 uGUIPopPartyList::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr && msg->reason == nGUIExt::MOUSE_LCLICK) {
+        const s32 click_vol = msg->click_vol;
+        if (mProc == PR_PLAYER_SEARCH && msg->pSender == mControlMgr.getControl(0)) {
+            const s32 pos_v = mControlMgr.getCurrentPos(0);
+            if (pos_v == 4 || pos_v == 5) {
+                switch (click_vol) {
+                case 0:
+                    msg->changeSE = 0;
+                    setInputEvent(INPUTEVENT_MOVE_NUMBOX_L);
+                    return 0;
+                case 1:
+                    msg->changeSE = 0;
+                    setInputEvent(INPUTEVENT_MOVE_NUMBOX_R);
+                    return 0;
+                case 2:
+                    setInputEvent(INPUTEVENT_DECIDE);
+                    return 0;
+                default:
+                    break;
+                }
+            }
+        } else if (click_vol >= 0) {
+            mControlMgr.setCurrentPos(0, click_vol);
+        }
+    }
+    const s32 pos_v = mControlMgr.getCurrentPos(0);
+    switch (mProc) {
+    case PR_PLAYER_SEARCH:
+        switch (pos_v) {
+        case 4:
+        case 5:
+            break;
+        default:
+            setInputEvent(uGUIBase::INPUTEVENT_SMENU_DECIDE);
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            setInputEvent(INPUTEVENT_DECIDE);
+            break;
+        }
+        break;
+    case PR_QUICK_PARTY_AREA:
+    case PR_QUICK_PARTY_MAIN:
+    case PR_QUICK_PARTY_NEWS:
+        setInputEvent(uGUIBase::INPUTEVENT_SMENU_DECIDE);
+        break;
+    default:
+        setInputEvent(uGUIBase::INPUTEVENT_SMENU_DECIDE);
+        break;
+    }
+    return 0;
+}
+
+u32 uGUIPopPartyList::evCtrlDecideStart(cControl::Message* msg) {
+    const s32 pos_v = mControlMgr.getCurrentPos(0u);
+    if (mProc == PR_PLAYER_SEARCH) {
+        if ((pos_v & -2) == 4) {
+            setInputEvent(69u);
+        }
+    } else {
+        setInputEvent(69u);
+    }
+    return 0;
+}
+
+u32 uGUIPopPartyList::evCtrlCancel(cControl::Message* msg) {
+    for (unsigned int i0_1 = 0; i0_1 <= 1u; i0_1 += 1u) {
+        if (mPulldowns.elems[i0_1].mPulldown.mState != uGUIBase::cReferenceUIPullDown::STATE_NONE) {
+            return 0;
+        }
+    }
+    setInputEvent(5u);
+    return 0;
+}
+
+void uGUIPopPartyList::setupControls() {
+    mControlMgr.setup(this);
+    mControlMgr.offChildPosTransfar();
+    u32 vlist_item_num = 1;
+    switch (mProc) {
+    case PR_PLAYER_SEARCH:
+        vlist_item_num = 7;
+        break;
+    case PR_QUICK_PARTY_AREA:
+    case PR_QUICK_PARTY_MAIN:
+    case PR_QUICK_PARTY_NEWS:
+        vlist_item_num = 4;
+        break;
+    default:
+        break;
+    }
+    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, 0, 0, vlist_item_num, 0);
+    mControlMgr.setEvent(0, &uGUIPopPartyList::evCtrlMove, nGUIExt::TRG_UP, nullptr);
+    mControlMgr.setEvent(0, &uGUIPopPartyList::evCtrlMove, nGUIExt::TRG_DOWN, nullptr);
+    mControlMgr.setEvent(0, &uGUIPopPartyList::evCtrlMoveNumBoxL, nGUIExt::TRG_LEFT, nullptr);
+    mControlMgr.setEvent(0, &uGUIPopPartyList::evCtrlMoveNumBoxR, nGUIExt::TRG_RIGHT, nullptr);
+    mControlMgr.setEvent(0, &uGUIPopPartyList::evCtrlDecide, nGUIExt::MOUSE_LCLICK, 4);
+    if (mProc == PR_PLAYER_SEARCH) {
+        mControlMgr.addChildControl(0, 3, 0, cGUIControlMgr::KIND_HLIST, 1, mJobArray.size(), 0);
+        mControlMgr.setEvent(1, &uGUIPopPartyList::evCtrlMove, nGUIExt::TRG_LEFT, nullptr);
+        mControlMgr.setEvent(1, &uGUIPopPartyList::evCtrlMove, nGUIExt::TRG_RIGHT, nullptr);
+        mControlMgr.setEvent(1, &uGUIPopPartyList::evCtrlDecide, nGUIExt::MOUSE_LCLICK, 4);
+    }
+    const s32 button_move_pos = vlist_item_num - 1;
+    mControlMgr.addChildControl(0, button_move_pos, 0, cGUIControlMgr::KIND_HLIST, 2, 2, 0);
+    mControlMgr.setEvent(2, &uGUIPopPartyList::evCtrlMove, nGUIExt::TRG_LEFT, nullptr);
+    mControlMgr.setEvent(2, &uGUIPopPartyList::evCtrlMove, nGUIExt::TRG_RIGHT, nullptr);
+    mControlMgr.setEvent(2, &uGUIPopPartyList::evCtrlDecide, nGUIExt::MOUSE_LCLICK, nullptr);
+    cControl *const control_v = mControlMgr.getControl(0);
+    if (control_v != nullptr) {
+        switch (mProc) {
+        case PR_PLAYER_SEARCH: {
+            cPulldown &pulldown_purpose_main = mPulldowns[0];
+            pulldown_purpose_main.mPulldown.addMouseTouchListDefault(control_v, 0, -1);
+            cPulldown &pulldown_play_style = mPulldowns[1];
+            pulldown_play_style.mPulldown.addMouseTouchListDefault(control_v, 1, -1);
+            uGUIBase::cReferenceUICheckbox &checkbox_job_all = mRefCheckBoxs[1];
+            checkbox_job_all.addMouseTouchListDefault(control_v, 2, -1);
+            cControl *const control_job = mControlMgr.getControl(1);
+            if (control_job != nullptr) {
+                for (u32 i = 0; i < mJobArray.size(); i++) {
+                    cJob *const job = mJobArray[i];
+                    if (job != nullptr) {
+                        job->mRefIconJob.addMouseTouchListDefault(control_job, i, 3);
+                    }
+                }
+            }
+            for (u32 i = 0; i < 2; i++) {
+                mRefNumBoxs[i].addMouseTouchList(control_v, i + 4);
+            }
+            break;
+        }
+        case PR_QUICK_PARTY_AREA:
+        case PR_QUICK_PARTY_MAIN:
+        case PR_QUICK_PARTY_NEWS: {
+            uGUIBase::cReferenceUICheckbox &checkbox_balance_job = mRefCheckBoxs[0];
+            checkbox_balance_job.addMouseTouchListDefault(control_v, 0, -1);
+            uGUIBase::cReferenceUICheckbox &checkbox_balance_level = mRefCheckBoxs[1];
+            checkbox_balance_level.addMouseTouchListDefault(control_v, 1, -1);
+            uGUIBase::cReferenceUICheckbox &checkbox_party_leader_ok = mRefCheckBoxs[2];
+            checkbox_party_leader_ok.addMouseTouchListDefault(control_v, 2, -1);
+            break;
+        }
+        default:
+            break;
+        }
+    }
+    cControl *const control_button = mControlMgr.getControl(2);
+    if (control_button != nullptr) {
+        for (u32 i = 0; i < 2; i++) {
+            uGUIBase::cReferenceUIButton &button = mRefButtons[i];
+            button.addMouseTouchList(control_button, i, button_move_pos, false);
+        }
+    }
+    mControlMgr.setCategoryFocus(0, true);
 }
 
 void uGUIPopPartyList::kill() {
@@ -92,86 +270,52 @@ void uGUIPopPartyList::move() {
     this->uGUIBase::move();
 }
 
-s32 uGUIPopPartyList::getSMenuCursorX() {
-    return uGUIBase::DISABLE_IDX;
-}
-
-s32 uGUIPopPartyList::getSMenuCursorY() {
-    const s32 pos_v = mControlMgr.getCurrentPos(0u);
-    const s32 pos_button = mControlMgr.getCurrentPos(2u);
-    if (static_cast<unsigned int>(mProc - 1) <= 2) {
-        switch (static_cast<unsigned int>(pos_v)) {
-            case 0:
-            {
-                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(1);
-            }
-            case 1:
-            {
-                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(2);
-            }
-            case 2:
-            {
-                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(3);
-            }
-            case 3:
-            {
-                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(static_cast<s32>(static_cast<unsigned long>(pos_button != 0) | 4));
-            }
-            default:
-            {
-                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(0);
-            }
-        }
-    } else {
-        if (mProc == PR_PLAYER_SEARCH) {
-            switch (static_cast<unsigned int>(pos_v)) {
-                case 0:
-                {
-                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(7);
-                }
-                case 1:
-                {
-                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(9);
-                }
-                case 2:
-                {
-                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(1);
-                }
-                case 3:
-                {
-                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(1);
-                }
-                case 4:
-                {
-                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(2);
-                }
-                case 5:
-                {
-                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(2);
-                }
-                case 6:
-                {
-                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(static_cast<s32>(static_cast<unsigned long>(pos_button != 0) | 42));
-                }
-                default:
-                {
-                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(0);
-                }
-            }
-        } else {
-            return 0;
-        }
-    }
-}
-
 __attribute__((weak)) void uGUIPopPartyList::updateInit() {
     DDON_STUB("uGUIPopPartyList::updateInit")
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPopPartyList::updateWait() {
-    DDON_STUB("uGUIPopPartyList::updateWait")
-    /* stub */
+void uGUIPopPartyList::updateWait() {
+    executeFocus();
+    for (u32 i = 0; i < NUMBOX_NUM; i++) {
+        uGUIBase::cReferenceUINumBox &numbox = mRefNumBoxs[i];
+        if (numbox.getMode() == uGUIBase::cReferenceUINumBox::MODE_EDIT && !numbox.isFocus()) {
+            numbox.setMode(uGUIBase::cReferenceUINumBox::MODE_DEFAULT);
+        }
+        const uGUIBase::cReferenceUINumBox::MODE numbox_mode = numbox.getMode();
+        if (numbox_mode != numbox.getModeOld() && numbox_mode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
+            onChangeNumBox(i);
+        }
+    }
+    bool is_pulldown_wakeup[2];
+    for (u32 i = 0; i < PULLDOWN_NUM; i++) {
+        is_pulldown_wakeup[i] = mPulldowns[i].mPulldown.isWakeup();
+    }
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->update();
+    }
+    MtStringEx<128> tmp;
+    if (mProc == PR_PLAYER_SEARCH) {
+        cCharacterData::stSearchFilterSetting &setting = refSetting();
+        for (u32 i = 0; i < PULLDOWN_NUM; i++) {
+            cPulldown &pulldown = mPulldowns[i];
+            const bool is_wakeup = pulldown.mPulldown.isWakeup();
+            const u32 priority = is_wakeup ? 1 : 0;
+            pulldown.mInst.setRefPriority(priority);
+            if (!is_wakeup && is_pulldown_wakeup[i]) {
+                const s32 index = pulldown.mPulldown.getIdx();
+                if (i == PULLDOWN_ID_PLAYER_SEARCH_PURPOSE_MAIN) {
+                    setting.mPlayPurpose1 = cMenuMatchingProfile::getPurposeMainList(index);
+                } else if (i == PULLDOWN_ID_PLAYER_SEARCH_PLAY_STYLE) {
+                    setting.mPlayStyle = cMenuMatchingProfile::getPlayStyleList(index);
+                }
+            }
+        }
+    } else if (mProc == PR_QUICK_PARTY_AREA || mProc == PR_QUICK_PARTY_MAIN || mProc == PR_QUICK_PARTY_NEWS) {
+        mRefCheckBoxs[CHECKBOX_ID_BALANCE_JOB].setCheck(sMenu::getInstance()->mQuickMatch.getJobBalance());
+        mRefCheckBoxs[CHECKBOX_ID_BALANCE_LEVEL].setCheck(sMenu::getInstance()->mQuickMatch.getLevelBalance());
+        mRefCheckBoxs[CHECKBOX_ID_LEADER_OK].setCheck(sMenu::getInstance()->mQuickMatch.getLeaderOK());
+    }
 }
 
 void uGUIPopPartyList::executeFocus() {
@@ -251,9 +395,27 @@ void uGUIPopPartyList::executeFocus() {
     mGuide.setDispBit(dispBit);
 }
 
-__attribute__((weak)) void uGUIPopPartyList::setupControls() {
-    DDON_STUB("uGUIPopPartyList::setupControls")
-    /* stub */
+u32 uGUIPopPartyList::evCtrlMove(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
+}
+
+u32 uGUIPopPartyList::evCtrlMoveNumBoxL(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if ((msg->current & -2) == 4) {
+            setInputEvent(67u);
+        }
+    }
+    return 0;
+}
+
+u32 uGUIPopPartyList::evCtrlMoveNumBoxR(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if ((msg->current & -2) == 4) {
+            setInputEvent(68u);
+        }
+    }
+    return 0;
 }
 
 void uGUIPopPartyList::moveInput() {
@@ -301,105 +463,33 @@ void uGUIPopPartyList::moveEvent() {
     }
 }
 
-u32 uGUIPopPartyList::evCtrlMove(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
-}
-
-u32 uGUIPopPartyList::evCtrlMoveNumBoxL(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if ((msg->current & -2) == 4) {
-            setInputEvent(67u);
+void uGUIPopPartyList::evMoveNumBoxL() {
+    const s32 pos_v = mControlMgr.getCurrentPos(CONTROL_V);
+    if (pos_v == VL_PR_PLAYER_SEARCH_LEVEL_LOW || pos_v == VL_PR_PLAYER_SEARCH_LEVEL_HIGH) {
+        const s32 numbox_index = pos_v - VL_PR_PLAYER_SEARCH_LEVEL_LOW;
+        uGUIBase::cReferenceUINumBox &numbox = mRefNumBoxs[numbox_index];
+        numbox.pushLArrow(-1);
+        if (numbox.getMode() == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
+            onChangeNumBox(numbox_index);
+        } else {
+            numbox.setMode(uGUIBase::cReferenceUINumBox::MODE_DEFAULT);
         }
     }
-    return 0;
 }
 
-__attribute__((weak)) void uGUIPopPartyList::evMoveNumBoxL() {
-    DDON_STUB("uGUIPopPartyList::evMoveNumBoxL")
-    /* stub */
-}
-
-u32 uGUIPopPartyList::evCtrlMoveNumBoxR(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if ((msg->current & -2) == 4) {
-            setInputEvent(68u);
-        }
+void uGUIPopPartyList::evMoveNumBoxR() {
+    const s32 pos_v = mControlMgr.getCurrentPos(CONTROL_V);
+    if (pos_v != VL_PR_PLAYER_SEARCH_LEVEL_LOW && pos_v != VL_PR_PLAYER_SEARCH_LEVEL_HIGH) {
+        return;
     }
-    return 0;
-}
-
-__attribute__((weak)) void uGUIPopPartyList::evMoveNumBoxR() {
-    DDON_STUB("uGUIPopPartyList::evMoveNumBoxR")
-    /* stub */
-}
-
-u32 uGUIPopPartyList::evCtrlDecideStart(cControl::Message* msg) {
-    const s32 pos_v = mControlMgr.getCurrentPos(0u);
-    if (mProc == PR_PLAYER_SEARCH) {
-        if ((pos_v & -2) == 4) {
-            setInputEvent(69u);
-        }
+    const s32 numbox_index = pos_v - VL_PR_PLAYER_SEARCH_LEVEL_LOW;
+    uGUIBase::cReferenceUINumBox &numbox = mRefNumBoxs[numbox_index];
+    numbox.pushRArrow(1);
+    if (numbox.getMode() == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
+        onChangeNumBox(numbox_index);
     } else {
-        setInputEvent(69u);
+        numbox.setMode(uGUIBase::cReferenceUINumBox::MODE_DEFAULT);
     }
-    return 0;
-}
-
-u32 uGUIPopPartyList::evCtrlDecide(cControl::Message* msg) {
-    if (msg != nullptr && msg->reason == nGUIExt::MOUSE_LCLICK) {
-        const s32 click_vol = msg->click_vol;
-        if (mProc == PR_PLAYER_SEARCH && msg->pSender == mControlMgr.getControl(0)) {
-            const s32 pos_v = mControlMgr.getCurrentPos(0);
-            if (pos_v == 4 || pos_v == 5) {
-                switch (click_vol) {
-                case 0:
-                    msg->changeSE = 0;
-                    setInputEvent(INPUTEVENT_MOVE_NUMBOX_L);
-                    return 0;
-                case 1:
-                    msg->changeSE = 0;
-                    setInputEvent(INPUTEVENT_MOVE_NUMBOX_R);
-                    return 0;
-                case 2:
-                    setInputEvent(INPUTEVENT_DECIDE);
-                    return 0;
-                default:
-                    break;
-                }
-            }
-        } else if (click_vol >= 0) {
-            mControlMgr.setCurrentPos(0, click_vol);
-        }
-    }
-    const s32 pos_v = mControlMgr.getCurrentPos(0);
-    switch (mProc) {
-    case PR_PLAYER_SEARCH:
-        switch (pos_v) {
-        case 4:
-        case 5:
-            break;
-        default:
-            setInputEvent(uGUIBase::INPUTEVENT_SMENU_DECIDE);
-            break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-            setInputEvent(INPUTEVENT_DECIDE);
-            break;
-        }
-        break;
-    case PR_QUICK_PARTY_AREA:
-    case PR_QUICK_PARTY_MAIN:
-    case PR_QUICK_PARTY_NEWS:
-        setInputEvent(uGUIBase::INPUTEVENT_SMENU_DECIDE);
-        break;
-    default:
-        setInputEvent(uGUIBase::INPUTEVENT_SMENU_DECIDE);
-        break;
-    }
-    return 0;
 }
 
 __attribute__((weak)) void uGUIPopPartyList::evDecide() {
@@ -407,38 +497,80 @@ __attribute__((weak)) void uGUIPopPartyList::evDecide() {
     /* stub */
 }
 
-u32 uGUIPopPartyList::evCtrlCancel(cControl::Message* msg) {
-    for (unsigned int i0_1 = 0; i0_1 <= 1u; i0_1 += 1u) {
-        if (mPulldowns.elems[i0_1].mPulldown.mState != uGUIBase::cReferenceUIPullDown::STATE_NONE) {
+s32 uGUIPopPartyList::getSMenuCursorX() {
+    return uGUIBase::DISABLE_IDX;
+}
+
+s32 uGUIPopPartyList::getSMenuCursorY() {
+    const s32 pos_v = mControlMgr.getCurrentPos(0u);
+    const s32 pos_button = mControlMgr.getCurrentPos(2u);
+    if (static_cast<unsigned int>(mProc - 1) <= 2) {
+        switch (static_cast<unsigned int>(pos_v)) {
+            case 0:
+            {
+                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(1);
+            }
+            case 1:
+            {
+                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(2);
+            }
+            case 2:
+            {
+                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(3);
+            }
+            case 3:
+            {
+                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(static_cast<s32>(static_cast<unsigned long>(pos_button != 0) | 4));
+            }
+            default:
+            {
+                return (sMenu::mpInstance)->mQuickMatch.cMenuBase::getMenuId(0);
+            }
+        }
+    } else {
+        if (mProc == PR_PLAYER_SEARCH) {
+            switch (static_cast<unsigned int>(pos_v)) {
+                case 0:
+                {
+                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(7);
+                }
+                case 1:
+                {
+                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(9);
+                }
+                case 2:
+                {
+                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(1);
+                }
+                case 3:
+                {
+                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(1);
+                }
+                case 4:
+                {
+                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(2);
+                }
+                case 5:
+                {
+                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(2);
+                }
+                case 6:
+                {
+                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(static_cast<s32>(static_cast<unsigned long>(pos_button != 0) | 42));
+                }
+                default:
+                {
+                    return (sMenu::mpInstance)->mSearchFilter.cMenuBase::getConvertCursorIdx(0);
+                }
+            }
+        } else {
             return 0;
         }
     }
-    setInputEvent(5u);
-    return 0;
 }
 
-inline uGUIPopPartyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPopPartyList::MyDTI uGUIPopPartyList::DTI("uGUIPopPartyList", &::uGUIBase::DTI, 8880ul, 0u, 0u);
-
-MtObject* uGUIPopPartyList::MyDTI::newInstance() const {
-    return new (16u) uGUIPopPartyList(uGUIPopPartyList::PR_PLAYER_SEARCH);
-}
-
-const MtDTI& uGUIPopPartyList::cJob::getDTI() const {
-    return uGUIPopPartyList::cJob::DTI;
-}
-
-inline uGUIPopPartyList::cJob::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPopPartyList::cJob::MyDTI uGUIPopPartyList::cJob::DTI("uGUIPopPartyList::cJob", &::MtObject::DTI, 192ul, 0u, 0u);
-
-MtObject* uGUIPopPartyList::cJob::MyDTI::newInstance() const {
-    return new (16u) uGUIPopPartyList::cJob;
-}
-
-const MtDTI& uGUIQuickPartyCancel::getDTI() const {
-    return uGUIQuickPartyCancel::DTI;
+MtObject* uGUIQuickPartyCancel::MyDTI::newInstance() const {
+    return new (16u) uGUIQuickPartyCancel;
 }
 
 uGUIQuickPartyCancel::~uGUIQuickPartyCancel() {
@@ -472,12 +604,16 @@ s32 uGUIQuickPartyCancel::getSMenuCursorY() {
     }
 }
 
-inline uGUIQuickPartyCancel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uGUIPopPartyList::getDTI() const {
+    return uGUIPopPartyList::DTI;
+}
 
-uGUIQuickPartyCancel::MyDTI uGUIQuickPartyCancel::DTI("uGUIQuickPartyCancel", &::uGUIPopPartyList::DTI, 8880ul, 0u, 0u);
+const MtDTI& uGUIQuickPartyCancel::getDTI() const {
+    return uGUIQuickPartyCancel::DTI;
+}
 
-MtObject* uGUIQuickPartyCancel::MyDTI::newInstance() const {
-    return new (16u) uGUIQuickPartyCancel;
+const MtDTI& uGUIPopPartyList::cJob::getDTI() const {
+    return uGUIPopPartyList::cJob::DTI;
 }
 
 template MtTypedArray<uGUIPopPartyList::cJob>::~MtTypedArray();

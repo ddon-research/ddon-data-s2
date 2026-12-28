@@ -24,8 +24,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rMapSpotData::getDTI() const {
-    return rMapSpotData::DTI;
+MtObject* rMapSpotData::Data::MyDTI::newInstance() const {
+    return new (16u) rMapSpotData::Data;
+}
+
+void rMapSpotData::Data::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMessId", &mMessId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFloorNo", &mFloorNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFloorCheck", &mFloorCheck, 0u, 0u);
+}
+
+MtUI* rMapSpotData::Data::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* rMapSpotData::MyDTI::newInstance() const {
+    return new (16u) rMapSpotData;
 }
 
 rMapSpotData::~rMapSpotData() {
@@ -39,14 +55,6 @@ rMapSpotData::~rMapSpotData() {
     MtMemoryAllocator::getAllocator(rMapSpotData::DTI)->memFree(static_cast<void*>(mpArray));
     mpArray = nullptr;
     mArrayNum = 0;
-}
-
-MT_CTSTR rMapSpotData::getExt() const {
-    return "msd";
-}
-
-MT_CTSTR rMapSpotData::getName() const {
-    return "rMapSpotData";
 }
 
 bool rMapSpotData::load(MtStream& in) {
@@ -69,41 +77,45 @@ bool rMapSpotData::load(MtStream& in) {
     return true;
 }
 
-rMapSpotData::Data* rMapSpotData::getData(u32 index) const {
-    return &mpArray[index];
-}
-
-u32 rMapSpotData::getDataNum() const {
-    return mArrayNum;
-}
-
-__attribute__((weak)) void rMapSpotData::setupSpotMsgId() {
-    DDON_STUB("rMapSpotData::setupSpotMsgId")
-    /* stub */
-}
-
-MtObject* rMapSpotData::MyDTI::newInstance() const {
-    return new (16u) rMapSpotData;
+void rMapSpotData::setupSpotMsgId() {
+    for (u32 i = 0; i < mArrayNum; i++) {
+        Data* pData = &mpArray[i];
+        if (pData != nullptr) {
+            rGUIMessage* const r_msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSpotName();
+            if (r_msg != nullptr) {
+                MtStringEx<64> spot_msg_name;
+                spot_msg_name.format("SPOT_NAME_%d", pData->mMessId);
+                const rGUIMessage::INDEX* const r_msg_index = r_msg->getIndex(spot_msg_name);
+                if (r_msg_index != nullptr) {
+                    pData->mMessId = r_msg_index->index;
+                }
+            }
+        }
+    }
 }
 
 const MtDTI& rMapSpotData::Data::getDTI() const {
     return rMapSpotData::Data::DTI;
 }
 
-void rMapSpotData::Data::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMessId", &mMessId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFloorNo", &mFloorNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFloorCheck", &mFloorCheck, 0u, 0u);
+const MtDTI& rMapSpotData::getDTI() const {
+    return rMapSpotData::DTI;
 }
 
-MtUI* rMapSpotData::Data::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+MT_CTSTR rMapSpotData::getExt() const {
+    return "msd";
 }
 
-MtObject* rMapSpotData::Data::MyDTI::newInstance() const {
-    return new (16u) rMapSpotData::Data;
+MT_CTSTR rMapSpotData::getName() const {
+    return "rMapSpotData";
+}
+
+rMapSpotData::Data* rMapSpotData::getData(u32 index) const {
+    return &mpArray[index];
+}
+
+u32 rMapSpotData::getDataNum() const {
+    return mArrayNum;
 }
 
 inline rMapSpotData::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

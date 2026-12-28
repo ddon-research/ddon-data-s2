@@ -33,8 +33,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpTransparencyCtrl::getDTI() const {
-    return cpTransparencyCtrl::DTI;
+inline cpTransparencyCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpTransparencyCtrl::MyDTI cpTransparencyCtrl::DTI("cpTransparencyCtrl", &::cpComponent::DTI, 128ul, 0u, 0u);
+
+MtObject* cpTransparencyCtrl::MyDTI::newInstance() const {
+    return new (16u) cpTransparencyCtrl;
 }
 
 void* cpTransparencyCtrl::operator new(size_t sz, u32 align) {
@@ -99,14 +103,6 @@ void cpTransparencyCtrl::setup() {
     }
 }
 
-void cpTransparencyCtrl::createProperty(MtPropertyList& s) {
-    this->cpComponent::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsActive", &mIsActive, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "初期値", &mStartTrp, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "最終値", &mEndTrp, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "変化速度", &mSpeed, 0u, 0u);
-}
-
 void cpTransparencyCtrl::before() {
 }
 
@@ -150,6 +146,19 @@ void cpTransparencyCtrl::update() {
     }
 }
 
+void cpTransparencyCtrl::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
+}
+
+void cpTransparencyCtrl::createProperty(MtPropertyList& s) {
+    this->cpComponent::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsActive", &mIsActive, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "初期値", &mStartTrp, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "最終値", &mEndTrp, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "変化速度", &mSpeed, 0u, 0u);
+}
+
 void cpTransparencyCtrl::updatePtr() {
     this->cpComponent::updatePtr();
     if (mpModel == nullptr) {
@@ -161,9 +170,176 @@ void cpTransparencyCtrl::updatePtr() {
     mpModel = nullptr;
 }
 
-void cpTransparencyCtrl::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
+bool cpTransparencyCtrl::checkFadeBellyVector() {
+    bool fade = false;
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl) {
+        uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+        if (pCamera) {
+            MtMatrix plMat = pPl->getWorldMatrix(0);
+            MtMatrix camMat = pCamera->getViewMat().inverseFast();
+            MtVector3 plAng = nDDOMath::getMatrixAngle(plMat, uCoord::ORDER_ZXY);
+            MtVector3 camAng = nDDOMath::getMatrixAngle(camMat, uCoord::ORDER_ZXY);
+            MtVector3 ang;
+            ang.x = nDDOMath::getDifference(plAng.x, camAng.x);
+            ang.y = nDDOMath::getDifference(plAng.y, camAng.y);
+            ang.z = nDDOMath::getDifference(plAng.z, camAng.z);
+            f32 radius = 75.0f;
+            if (fabs(ang.x) < 1.30899704f && fabs(ang.y) < 1.30899704f && fabs(ang.z) < 1.30899704f) {
+                return true;
+            }
+            uDDOModel* pTarget = pPl->getEnemyClimbInfo()->mpModel;
+            if (pTarget) {
+                for (u32 i = 0; i < pTarget->getJointNum(); i++) {
+                    uModel::Joint* pJnt = pTarget->getJointFromIndex(i);
+                    MtVector3 vec = pJnt->getWorldPos() - pCamera->getCameraPos();
+                    f32 dist = vec.length();
+                    if (dist < 250.0f) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return fade;
+}
+
+f32 cpTransparencyCtrl::getCameraRate() {
+    if (sEventManager::getInstance()->mRno0 != 0) {
+        return 1.0f;
+    }
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return 1.0f;
+    }
+    f32 cameraRate = 1.0f;
+    f32 rateMin = 0.0f;
+    f32 start = mCamFadeStart;
+    f32 end = mCamFadeEnd;
+    if (mpModel->isEnemy() || mpModel->isHumanEnemy()) {
+        if (mIsClimbEnemy && mCamFadeRno == RNO_CAM_FADE_NOTHING) {
+            mCamFadeRno = RNO_CAM_EM_FADE_START_WAIT;
+            mWaitTimer = 0.0f;
+        }
+    } else if (mpModel->isHuman() && pPl->isBowAim()) {
+        if (pPl == mpModel) {
+            rateMin = 0.14f;
+            start = 300.0f;
+            end = 290.0f;
+        } else {
+            uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+            MtVector3 camPos = pCamera->getCameraPos();
+            MtVector3 tarPos = pCamera->getTargetPos();
+            MtVector3 vec = camPos - MtVector3(mpModel->getWorldMatrix(1).m[3]);
+            f32 targetDist = vec.lengthSq();
+            if (targetDist < 1000000.0f) {
+                MtVector3 cameraVec = tarPos - camPos;
+                cameraVec.setLength(1000.0f);
+                MtVector3 checkPos = camPos + cameraVec;
+                vec = MtVector3(mpModel->getWorldMatrix(1).m[3]) - checkPos;
+                f32 lenSq = vec.lengthSq();
+                if (lenSq > 1.1920929e-07f) {
+                    cameraVec = camPos - checkPos;
+                    vec = vec.normalize();
+                    cameraVec = cameraVec.normalize();
+                    f32 dot = vec.innerProduct(cameraVec);
+                    f32 checkDot = cos(0.279252708f);
+                    if (dot > checkDot) {
+                        f32 rateMax = 1.0f - checkDot;
+                        f32 rate = 1.0f - dot;
+                        if (rateMax > 1.1920929e-07f) {
+                            rate /= rateMax;
+                            if (rate <= 0.06f) { rate = 0.14f; }
+                            else { rate = (rate - 0.06f) / 0.94f + 0.14f; }
+                        } else { rate = 1.0f; }
+                        f32 distRate = lenSq / 1000000.0f;
+                        cameraRate = MtMath::lerp(rate, 1.0f, distRate);
+                        f32 maxDist = 250000.0f;
+                        f32 minDist = 90000.0f;
+                        if (targetDist < minDist) { cameraRate = 0.0f; }
+                        else if (targetDist < maxDist) {
+                            f32 rate = (targetDist - minDist) / (maxDist - minDist);
+                            cameraRate *= rate;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    f32 fadeFrame = sMain::getInstance()->getFps() * 0.168f;
+    f32 emFadeFrame = sMain::getInstance()->getFps() * 0.333f;
+    switch (mCamFadeRno) {
+    case RNO_CAM_FADE_FADEOUT_WAIT: {
+        uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+        MtVector3 v0 = pCamera->getCameraPos();
+        MtVector3 v1 = mpModel->getWorldPos();
+        MtVector3 neck = mpModel->getWorldMatrix(4).m[3];
+        if (v0.y > v1.y && v0.y < neck.y + 60.0f) {
+            v0.y = 0.0f;
+            v1.y = 0.0f;
+            f32 dist0 = (v0 - v1).lengthSq();
+            if (dist0 < end * end) { mCamFadeRno = RNO_CAM_FADE_FADEOUT; mCamFadeTimer = 0.0f; }
+        }
+        break;
+    }
+    case RNO_CAM_FADE_FADEOUT:
+        mCamFadeTimer += sMain::getInstance()->getDeltaTime();
+        if (mCamFadeTimer >= fadeFrame) { mCamFadeTimer = fadeFrame; mCamFadeRno = RNO_CAM_FADE_FADEIN_WAIT; }
+        cameraRate *= 1.0f - mCamFadeTimer / fadeFrame;
+        break;
+    case RNO_CAM_FADE_FADEIN_WAIT: {
+        uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+        MtVector3 v0 = pCamera->getCameraPos();
+        MtVector3 v1 = mpModel->getWorldPos();
+        MtVector3 neck = mpModel->getWorldMatrix(4).m[3];
+        cameraRate = 0.0f;
+        if (v0.y < v1.y || v0.y > neck.y + 70.0f) { mCamFadeRno = RNO_CAM_FADE_FADEIN; mCamFadeTimer = 0.0f; }
+        else {
+            v0.y = 0.0f;
+            v1.y = 0.0f;
+            f32 dist0 = (v0 - v1).lengthSq();
+            if (dist0 > start * start) { mCamFadeRno = RNO_CAM_FADE_FADEIN; mCamFadeTimer = 0.0f; }
+        }
+        break;
+    }
+    case RNO_CAM_FADE_FADEIN:
+        mCamFadeTimer += sMain::getInstance()->getDeltaTime();
+        if (mCamFadeTimer >= fadeFrame) { mCamFadeTimer = fadeFrame; mCamFadeRno = RNO_CAM_FADE_FADEOUT_WAIT; }
+        cameraRate *= mCamFadeTimer / fadeFrame;
+        break;
+    case RNO_CAM_EM_FADE_START_WAIT:
+        if (mIsClimbEnemy) {
+            mWaitTimer += sMain::getInstance()->getDeltaTime();
+            f32 wait = 0.2f;
+            if (mWaitTimer > sMain::getInstance()->getFps() * wait) { mCamFadeRno = RNO_CAM_EM_FADE_FADEOUT; mCamFadeTimer = 0.0f; }
+        } else { mCamFadeRno = RNO_CAM_FADE_NOTHING; }
+        break;
+    case RNO_CAM_EM_FADE_FADEOUT: {
+        f32 rate = 0.6f;
+        mCamFadeTimer += sMain::getInstance()->getDeltaTime();
+        if (mCamFadeTimer >= emFadeFrame) { mCamFadeTimer = emFadeFrame; mWaitTimer = 0.0f; mCamFadeRno = RNO_CAM_EM_FADE_FADEIN_WAIT; }
+        cameraRate *= 1.0f - rate * (mCamFadeTimer / emFadeFrame);
+        break;
+    }
+    case RNO_CAM_EM_FADE_FADEIN_WAIT: {
+        f32 rate = 0.6f;
+        cameraRate *= 1.0f - rate * (mCamFadeTimer / emFadeFrame);
+        if (!mIsClimbEnemy) {
+            f32 wait = 0.1f;
+            mWaitTimer += sMain::getInstance()->getDeltaTime();
+            if (mWaitTimer > sMain::getInstance()->getFps() * wait) { mCamFadeRno = RNO_CAM_EM_FADE_FADEIN; }
+        } else { mWaitTimer = 0.0f; }
+        break;
+    }
+    case RNO_CAM_EM_FADE_FADEIN: {
+        f32 rate = 0.6f;
+        mCamFadeTimer -= sMain::getInstance()->getDeltaTime();
+        if (mCamFadeTimer < 0.0f) { mCamFadeTimer = 0.0f; mCamFadeRno = RNO_CAM_FADE_NOTHING; }
+        cameraRate *= 1.0f - rate * (mCamFadeTimer / emFadeFrame);
+        break;
+    }
+    }
+    return cameraRate < rateMin ? rateMin : cameraRate;
 }
 
 void cpTransparencyCtrl::startChangeTrp(f32 initTrp, f32 endTrp, f32 frame) {
@@ -206,21 +382,7 @@ void cpTransparencyCtrl::startChangeTrp(f32 endTrp, f32 frame) {
     startChangeTrp(tmpTrp, endTrp, frame);
 }
 
-__attribute__((weak)) f32 cpTransparencyCtrl::getCameraRate() {
-    DDON_STUB("cpTransparencyCtrl::getCameraRate")
-    return {};
-}
-
-__attribute__((weak)) bool cpTransparencyCtrl::checkFadeBellyVector() {
-    DDON_STUB("cpTransparencyCtrl::checkFadeBellyVector")
-    return {};
-}
-
-inline cpTransparencyCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpTransparencyCtrl::MyDTI cpTransparencyCtrl::DTI("cpTransparencyCtrl", &::cpComponent::DTI, 128ul, 0u, 0u);
-
-MtObject* cpTransparencyCtrl::MyDTI::newInstance() const {
-    return new (16u) cpTransparencyCtrl;
+const MtDTI& cpTransparencyCtrl::getDTI() const {
+    return cpTransparencyCtrl::DTI;
 }
 

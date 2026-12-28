@@ -502,7 +502,10 @@ inline uGUIGameMenu::cGameMenuUnitWatcher::cGameMenuUnitWatcher() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cArea.h"
+#include "../../XFramework/sArea.h"
 #include "sBrowser.h"
+#include "../../XFramework/sRender.h"
 #include "uGUIInfo.h"
 
 inline void uGUIGameMenu::checkMouseToPad() {
@@ -510,6 +513,10 @@ inline void uGUIGameMenu::checkMouseToPad() {
         mIsMouseMode = false;
         adjustContentsPos(getCategoryNo(), false);
     }
+}
+
+inline void uGUIGameMenu::drawBasic() {
+    updateMoney();
 }
 
 inline void uGUIGameMenu::endInfoWindow() {
@@ -521,6 +528,13 @@ inline void uGUIGameMenu::endInfoWindow() {
 
 inline MtAllocator* uGUIGameMenu::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGameMenu::DTI);
+}
+
+inline MtFloat2 uGUIGameMenu::getBrowserPos(f32 scale) {
+    scale = getScaleForDefaultResolution(scale);
+    const f32 offset_x = 97.0f;
+    const MtSize size = sRender::getInstance()->mScreenSize;
+    return MtFloat2(static_cast<f32>(size.w) - offset_x * scale, 114.0f * scale);
 }
 
 inline uGUIGameMenu::stCategoryItem& uGUIGameMenu::getCategory(u32 categoryNo) {
@@ -564,8 +578,54 @@ inline u32 uGUIGameMenu::getContentsNo() {
     return getContentsNo(getCategoryNo());
 }
 
+inline MT_CTSTR uGUIGameMenu::getDlgMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), index);
+}
+
 inline MT_CTSTR uGUIGameMenu::getGameMenuMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgGameMenu(), index);
+}
+
+inline void uGUIGameMenu::initInfoList() {
+    uGUIInfo* pGUIInfo = static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo();
+    if (pGUIInfo) {
+        pGUIInfo->beginListWindow();
+    }
+}
+
+inline void uGUIGameMenu::initInfoWindow() {
+    uGUIInfo* pInfo = static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo();
+    if (pInfo != nullptr) {
+        pInfo->beginInfoWindow();
+    }
+}
+
+inline bool uGUIGameMenu::isArea(const MtDTI& dti) {
+    for (u32 i = 0; i < 8; i++) {
+        cArea* pArea = sArea::getInstance()->getArea(i);
+        if (pArea != nullptr) {
+            if (pArea->getDTI().getID() == dti.getID()) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+inline bool uGUIGameMenu::isEnableAreaRank() {
+    return sQuestManagerExt::getInstance()->isEnableAreaMaster();
+}
+
+inline bool uGUIGameMenu::isEnableJobMaster() {
+    return sQuestManagerExt::getInstance()->isEnableMenu_Master();
+}
+
+inline bool uGUIGameMenu::isEndWith(uGUIBase* pChildUnit) {
+    bool is_end_with = false;
+    if (pChildUnit != nullptr) {
+        is_end_with = pChildUnit->isStartEnd();
+    }
+    return is_end_with;
 }
 
 inline bool uGUIGameMenu::isImmediateMenu() {
@@ -576,6 +636,12 @@ inline void* uGUIGameMenu::operator new(size_t sz, u32 align) {
     return uGUIGameMenu::getAllocator()->memAlloc(sz, align, uGUIGameMenu::DTI.getID());
 }
 
+inline void uGUIGameMenu::setObjFrame(cGUIObject* pObj, f32 frame) {
+    if (pObj != nullptr) {
+        pObj->setCurrentFrame(frame, true);
+    }
+}
+
 inline void uGUIGameMenu::sleepBanner() {
     if (mIsDispBanner) {
         if (!mIsBrowser) {
@@ -584,6 +650,12 @@ inline void uGUIGameMenu::sleepBanner() {
         mIsDispBanner = false;
     }
     sBrowser::getInstance()->resetJSCallback_jumpSetPosSize();
+}
+
+inline void uGUIGameMenu::updateMoney() {
+    setupMoney(mMoney[0], sItemManager::getInstance()->getGold());
+    setupMoney(mMoney[1], sItemManager::getInstance()->getRim());
+    setupMoney(mMoney[2], sItemManager::getInstance()->getDogma());
 }
 
 inline uGUIGameMenu::stContentsItem::stContentsItem() : mpInstAnim(nullptr) {

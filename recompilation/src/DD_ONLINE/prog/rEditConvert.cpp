@@ -16,8 +16,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rEditConvert::getDTI() const {
-    return rEditConvert::DTI;
+inline rEditConvert::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEditConvert::MyDTI rEditConvert::DTI("rEditConvert", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rEditConvert::Joint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEditConvert::Joint::MyDTI rEditConvert::Joint::DTI("rEditConvert::Joint", &::MtObject::DTI, 128ul, 0u, 0u);
+
+MtObject* rEditConvert::MyDTI::newInstance() const {
+    return new (16u) rEditConvert;
+}
+
+MtObject* rEditConvert::Joint::MyDTI::newInstance() const {
+    return new (16u) rEditConvert::Joint;
 }
 
 rEditConvert::~rEditConvert() {
@@ -95,20 +107,12 @@ bool rEditConvert::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rEditConvert::DTI));
 }
 
+const MtDTI& rEditConvert::getDTI() const {
+    return rEditConvert::DTI;
+}
+
 MT_CTSTR rEditConvert::getExt() const {
     return "edc";
-}
-
-inline rEditConvert::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEditConvert::MyDTI rEditConvert::DTI("rEditConvert", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rEditConvert::MyDTI::newInstance() const {
-    return new (16u) rEditConvert;
-}
-
-const MtDTI& rEditConvert::Joint::getDTI() const {
-    return rEditConvert::Joint::DTI;
 }
 
 void rEditConvert::Joint::createProperty(MtPropertyList& s) {
@@ -118,12 +122,7 @@ void rEditConvert::Joint::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mTrans", &mTrans, 0u, 0u);
 }
 
-inline rEditConvert::Joint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEditConvert::Joint::MyDTI rEditConvert::Joint::DTI("rEditConvert::Joint", &::MtObject::DTI, 128ul, 0u, 0u);
-
-MtObject* rEditConvert::Joint::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) rEditConvert::Joint;
+const MtDTI& rEditConvert::Joint::getDTI() const {
+    return rEditConvert::Joint::DTI;
 }
 

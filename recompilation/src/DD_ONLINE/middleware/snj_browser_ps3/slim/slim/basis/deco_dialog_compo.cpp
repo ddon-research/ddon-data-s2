@@ -27,24 +27,24 @@ using slim_bool = unsigned int;
 using slim_int = int;
 using slim_opaque = slim_opaque_*;
 static slim_bool TDecoDialogCompo_HandleAction(TWnd self, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) __asm__("TDecoDialogCompo_HandleAction");
-static __attribute__((used)) slim_bool TDecoDialogCompo_HandleAction(TWnd self, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) {
-    DDON_STUB("TDecoDialogCompo_HandleAction")
-    return {};
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 using slim_int = int;
 static slim_bool TDecoDialogCompo_HandleKeyPress(TWnd self, slim_int in_keycode, slim_int in_keychar, slim_int in_modifiers, TEvent* in_event) __asm__("TDecoDialogCompo_HandleKeyPress");
-static __attribute__((used)) slim_bool TDecoDialogCompo_HandleKeyPress(TWnd self, slim_int in_keycode, slim_int in_keychar, slim_int in_modifiers, TEvent* in_event) {
-    DDON_STUB("TDecoDialogCompo_HandleKeyPress")
+__attribute__((weak)) slim_bool TDecoDialogCompo_DefaultWBP(TWnd self, TEvent* in_event) {
+    DDON_STUB("TDecoDialogCompo_DefaultWBP")
     return {};
 }
 
-__attribute__((weak)) slim_bool TDecoDialogCompo_DefaultWBP(TWnd self, TEvent* in_event) {
-    DDON_STUB("TDecoDialogCompo_DefaultWBP")
+static __attribute__((used)) slim_bool TDecoDialogCompo_HandleAction(TWnd self, slim_int in_action, slim_int in_type, slim_opaque in_arg, TEvent* in_event) {
+    DDON_STUB("TDecoDialogCompo_HandleAction")
+    return {};
+}
+
+static __attribute__((used)) slim_bool TDecoDialogCompo_HandleKeyPress(TWnd self, slim_int in_keycode, slim_int in_keychar, slim_int in_modifiers, TEvent* in_event) {
+    DDON_STUB("TDecoDialogCompo_HandleKeyPress")
     return {};
 }
 

@@ -137,6 +137,10 @@ inline nNetMsg::cNetMsgSetNormal::cNetMsgSetNormal() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline nNetMsg::cNetMsgSetBase::~cNetMsgSetBase() {
+    // unproven
+}
+
 inline void* nNetMsg::cNetMsgSetNormal::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetMsg::cNetMsgSetNormal::DTI)->memAlloc(sz, align, ::nNetMsg::cNetMsgSetNormal::DTI.::MtDTI::getID());
 }

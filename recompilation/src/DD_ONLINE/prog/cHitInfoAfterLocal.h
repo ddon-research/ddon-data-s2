@@ -98,8 +98,53 @@ inline bool cHitInfoAfterLocal::isForceHitStop() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cHitInfoAfterLocal::clear() {
+    // unproven
+    setHitPos(MtVector3::Zero);
+    setShlAtkPtr(nullptr);
+    setHitStopTime(0.0f);
+    setHitStopFlag(0);
+    setIsForceHitStop(false);
+}
+
+inline void cHitInfoAfterLocal::copy(const cHitInfoAfterLocal param) {
+    setHitPos(param.mHitPos);
+    setShlAtkPtr(param.mpShlAtkPtr);
+    setHitStopTime(param.mHitStopTime);
+    setHitStopFlag(param.mHitStopFlag);
+    setIsForceHitStop(param.mIsForceHitStop);
+}
+
 inline const MtVector3& cHitInfoAfterLocal::getHitPos() const {
     return mHitPos;
+}
+
+inline uShlBase* cHitInfoAfterLocal::getShlAtkPtr() const {
+    return mpShlAtkPtr;
+}
+
+inline void cHitInfoAfterLocal::setHitPos(const MtVector3& NewValue) {
+    setHitPosPrivate(NewValue);
+}
+
+inline void cHitInfoAfterLocal::setHitPosPrivate(const MtVector3& NewValue) {
+    mHitPos = NewValue;
+}
+
+inline void cHitInfoAfterLocal::setHitStopFlag(u8 flag) {
+    mHitStopFlag = flag;
+}
+
+inline void cHitInfoAfterLocal::setHitStopTime(f32 time) {
+    mHitStopTime = time;
+}
+
+inline void cHitInfoAfterLocal::setIsForceHitStop(bool isForce) {
+    mIsForceHitStop = isForce;
+}
+
+inline void cHitInfoAfterLocal::setShlAtkPtr(uShlBase* pShlPtr) {
+    mpShlAtkPtr = pShlPtr;
 }
 
 inline MtAllocator* cHitInfoAfterLocal::getAllocator() {

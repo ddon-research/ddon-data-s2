@@ -77,6 +77,7 @@ public:
 namespace nDraw {
     class Animation : public nDraw::Resource
     {
+        friend class nDraw::CBufferSystem;
         friend class nDraw::Material;
         friend class ::uMaterialControl;
     public:
@@ -312,6 +313,7 @@ namespace nDraw {
 namespace nDraw {
     class CBuffer : public nDraw::Resource
     {
+        friend class nDraw::CBufferSystem;
         friend class nDraw::Material;
     public:
         class MyDTI;
@@ -674,6 +676,11 @@ inline const nDraw::Animation::ANIMATION* nDraw::Animation::getAnimation(u32 no)
     return mpList->animations[no];
 }
 
+inline MtAllocator* nDraw::CBuffer::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nDraw::CBuffer::DTI);
+}
+
 inline nDraw::PASS_TYPE nDraw::Material::getDrawPass() const {
     return static_cast<nDraw::PASS_TYPE>(mDrawPass);
 }
@@ -720,6 +727,11 @@ inline nDraw::Material::STATE* nDraw::Material::searchState(nDraw::Material::STA
 
 inline void nDraw::Material::setFrame(nDraw::Material::SLOT_TYPE slot, f32 frame) {
     mAnimationState[slot].frame = frame;
+}
+
+inline void nDraw::Material::setLegacyAnimation(bool enabe) {
+    // unproven
+    mLegacyAnimation = enabe;
 }
 
 inline void nDraw::Material::setTechnique(SO_HANDLE handle) {

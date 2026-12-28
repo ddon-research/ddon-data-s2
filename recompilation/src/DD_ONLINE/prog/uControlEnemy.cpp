@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uControlEnemy::getDTI() const {
-    return uControlEnemy::DTI;
+inline uControlEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uControlEnemy::MyDTI uControlEnemy::DTI("uControlEnemy", &::uControl::DTI, 776ul, 0u, 0u);
+
+MtObject* uControlEnemy::MyDTI::newInstance() const {
+    return new (16u) uControlEnemy;
 }
 
 uControlEnemy::~uControlEnemy() {
@@ -31,6 +35,14 @@ uControlEnemy::~uControlEnemy() {
 
 void uControlEnemy::createProperty(MtPropertyList& s) {
     this->uControl::createProperty(s);
+}
+
+void uControlEnemy::updatePtr() {
+    this->uControl::updatePtr();
+}
+
+void uControlEnemy::setup() {
+    this->uControl::setup();
 }
 
 void uControlEnemy::move() {
@@ -57,20 +69,8 @@ void uControlEnemy::move() {
     }
 }
 
-void uControlEnemy::updatePtr() {
-    this->uControl::updatePtr();
-}
-
-void uControlEnemy::setup() {
-    this->uControl::setup();
-}
-
 void uControlEnemy::setOwner(uDDOModel* pOwner) {
     mpModel = pOwner;
-}
-
-bool uControlEnemy::isHumanEnemy() {
-    return (mUnitId - 149u) <= 56u;
 }
 
 MT_CTSTR uControlEnemy::getName() {
@@ -85,11 +85,11 @@ MT_CTSTR uControlEnemy::getName() {
     return mUnitName;
 }
 
-inline uControlEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool uControlEnemy::isHumanEnemy() {
+    return (mUnitId - 149u) <= 56u;
+}
 
-uControlEnemy::MyDTI uControlEnemy::DTI("uControlEnemy", &::uControl::DTI, 776ul, 0u, 0u);
-
-MtObject* uControlEnemy::MyDTI::newInstance() const {
-    return new (16u) uControlEnemy;
+const MtDTI& uControlEnemy::getDTI() const {
+    return uControlEnemy::DTI;
 }
 

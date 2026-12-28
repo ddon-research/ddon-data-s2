@@ -130,22 +130,107 @@ static const sKeyboard::KB_TYPE available_keys[89] = {
     static_cast<const sKeyboard::KB_TYPE>(4),
 };
 
-const MtDTI& uGUIKeyConfig::getDTI() const {
-    return uGUIKeyConfig::DTI;
+MtObject* uGUIKeyConfig::MyDTI::newInstance() const {
+    return new (16u) uGUIKeyConfig;
+}
+
+uGUIKeyConfig::uGUIKeyConfig() : uGUIBaseExtWindow(1u, false), mMode(MODE_LEFT), mpINST_msg_txtguide(nullptr), mInputEventHandler(nullptr) {
+    memset(&mButtonGuideDatas, 0, sizeof(mButtonGuideDatas));
+    setEndType(ENDTYPE_KILL);
 }
 
 uGUIKeyConfig::~uGUIKeyConfig() {
     static_cast<sGUIExt*>(sGUI::getInstance())->mSpecialUIF = static_cast<sGUIExt*>(sGUI::getInstance())->mSpecialUIF & 0xFFFFFFF7u;
 }
 
-__attribute__((weak)) void uGUIKeyConfig::setCategoryListItems(const nGUIKeyConfig::cCategoryListItems& categoryListItems) {
-    DDON_STUB("uGUIKeyConfig::setCategoryListItems")
-    /* stub */
+void uGUIKeyConfig::setCategoryListItems(const nGUIKeyConfig::cCategoryListItems& categoryListItems) {
+    if (!isAttachedResource()) {
+        return;
+    }
+    u32 cursor_pos = mControlMgr.getCurrentPos(1);
+    uGUIBase::cScrollList& scroll_list = mCategoryList.refScrollList();
+    scroll_list.clearInfo();
+    const s32 item_spacing = mCategoryList.getItemSpacing();
+    const u32 item_num = categoryListItems.getItemNum();
+    for (u32 i = 0; i < item_num; i++) {
+        cCategoryInfo* const info = new (16u) cCategoryInfo();
+        if (info != nullptr) {
+            const f32 item_top = i * item_spacing;
+            const f32 item_bottom = item_top + item_spacing;
+            const MT_CTSTR name = categoryListItems.getName(i);
+            const nGUIKeyConfig::CATEGORY_STATE state = categoryListItems.getState(i);
+            info->mTopPos = item_top;
+            info->mBottomPos = item_bottom;
+            info->setName(name);
+            info->setState(state);
+            scroll_list.addInfo(info);
+        }
+    }
+    if (item_num == 0) {
+        cursor_pos = 0;
+    } else if (cursor_pos >= item_num) {
+        cursor_pos = item_num - 1;
+    }
+    mCategoryList.reset(cursor_pos);
+    mControlMgr.addControl(&scroll_list, 1, 0);
+    scroll_list.setMsgEventFunc(&uGUIKeyConfig::evCtrlScrollListCategory);
+}
+
+bool uGUIKeyConfig::evCtrlScrollListCategory(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (static_cast<unsigned int>(msg->reason - 37) <= 1) {
+            setMode(MODE_LEFT);
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) void uGUIKeyConfig::setKeyListItems(const nGUIKeyConfig::cKeyListItems& keyListItems) {
     DDON_STUB("uGUIKeyConfig::setKeyListItems")
     /* stub */
+}
+
+u32 uGUIKeyConfig::getCategoryListIndex() const {
+    if (mCategoryList.mScrollList.mpVCtrl != nullptr) {
+        return static_cast<u32>(mCategoryList.mScrollList.mpVCtrl->getCurrentPos());
+    } else {
+        return 0;
+    }
+}
+
+void uGUIKeyConfig::cKeyList::reset(s32 currentPos) {
+    applyFocusToScrollList(mIsFocus);
+    mScrollList.setupList(mMaskHeight, mMaskHeight, 0.0f, mMaskHeight, currentPos, 0.0f, true);
+    cVerticalList* t0 = mScrollList.getCtrl();
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->messageEvent[36] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIKeyConfig::evCtrlScrollListKeyMouseOver);
+    t0->mpMessageEventData[36] = static_cast<void*>(&mScrollList);
+    t0->mAutoDispatch = true;
+}
+
+bool uGUIKeyConfig::evCtrlScrollListKey(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (static_cast<unsigned int>(msg->reason - 37) <= 1) {
+            const s32 click_vol = msg->click_vol;
+            if (click_vol > -1) {
+                const s32 layout_index = mControlMgr.getCurrentPos(2u);
+                if (click_vol != layout_index) {
+                    mControlMgr.setCurrentPos(2u, click_vol);
+                }
+                setMode(MODE_RIGHT);
+                return true;
+            } else {
+                setMode(MODE_RIGHT);
+                return true;
+            }
+        } else {
+            return true;
+        }
+    } else {
+        return true;
+    }
 }
 
 void uGUIKeyConfig::setInputEventHandler(nGUIKeyConfig::cInputEventHandler* inputEventHandler) {
@@ -159,14 +244,54 @@ void uGUIKeyConfig::setCategoryName(u32 categoryListIndex, MT_CTSTR categoryName
     mCategoryList.setName(categoryListIndex, categoryName);
 }
 
-__attribute__((weak)) void uGUIKeyConfig::setCategoryState(u32 categoryListIndex, nGUIKeyConfig::CATEGORY_STATE categoryState) {
-    DDON_STUB("uGUIKeyConfig::setCategoryState")
-    /* stub */
+void uGUIKeyConfig::cCategoryList::setName(u32 itemIndex, MT_CTSTR name) {
+    cCategoryInfo* const info = static_cast<cCategoryInfo*>(itemIndex < mScrollList.mInfoArray.length() ? mScrollList.mInfoArray[itemIndex] : nullptr);
+    if (info == nullptr) {
+        return;
+    }
+    
+    // workaround
+    char* const t3 = const_cast<char*>(info->getName());
+    const size_t t4 = 0x28;
+    if (name != nullptr) {
+        if (name != t3) {
+            s32 t1 = static_cast<s32>(strlen(name));
+            t1 = t1 <= static_cast<s32>(sizeof(nGUIKeyConfig::CategoryName::mStr) - 1)
+                ? t1 : static_cast<s32>(sizeof(nGUIKeyConfig::CategoryName::mStr) - 1);
+            *reinterpret_cast<u32*>(reinterpret_cast<char*>(info) + t4) = t1;
+            if (t1 != 0) {
+                memcpy(t3, name, static_cast<u32>(t1));
+                reinterpret_cast<char*>(reinterpret_cast<size_t>(info) + static_cast<u32>(t1))[t4 + sizeof(u32)] = 0;
+            } else {
+                t3[0] = 0;
+            }
+        }
+    } else {
+        t3[0] = 0;
+        *reinterpret_cast<u32*>(reinterpret_cast<char*>(info) + t4) = 0;
+    }
+    
+    cCategoryItem* const item = static_cast<cCategoryItem*>(info->mpItem);
+    if (item != nullptr) {
+        // workaround
+        const size_t t5 = 0x60;
+        cGUIObjMessage* const t2 = *reinterpret_cast<cGUIObjMessage* const*>(reinterpret_cast<const char*>(item) + t5);
+        if (t2 != nullptr && name != nullptr && name[0] != 0) {
+            t2->setMessage(name, static_cast<u32>(strlen(name)));
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIKeyConfig::setKey(u32 keyListIndex, nGUIKeyConfig::Key key) {
-    DDON_STUB("uGUIKeyConfig::setKey")
-    /* stub */
+void uGUIKeyConfig::setCategoryState(u32 categoryListIndex, nGUIKeyConfig::CATEGORY_STATE categoryState) {
+    if (isAttachedResource()) {
+        mCategoryList.setState(categoryListIndex, categoryState);
+    }
+}
+
+void uGUIKeyConfig::setKey(u32 keyListIndex, nGUIKeyConfig::Key key) {
+    if (isAttachedResource()) {
+        mKeyList.setKey(keyListIndex, key);
+    }
 }
 
 void uGUIKeyConfig::setKeyListStates(const nGUIKeyConfig::cKeyListItems& keyListItems) {
@@ -183,23 +308,26 @@ void uGUIKeyConfig::setKeyListStates(const nGUIKeyConfig::cKeyListItems& keyList
     }
 }
 
-__attribute__((weak)) void uGUIKeyConfig::setKeyListKeysAndStates(const nGUIKeyConfig::cKeyListItems& keyListItems) {
-    DDON_STUB("uGUIKeyConfig::setKeyListKeysAndStates")
-    /* stub */
+void uGUIKeyConfig::setKeyListKeysAndStates(const nGUIKeyConfig::cKeyListItems& keyListItems) {
+    if (!isAttachedResource()) {
+        return;
+    }
+    const u32 category_list_index = getCategoryListIndex();
+    const u32 item_num = keyListItems.getItemNum(category_list_index);
+    for (u32 i = 0; i < item_num; ++i) {
+        const nGUIKeyConfig::Key key = keyListItems.getKey(i, category_list_index);
+        mKeyList.setKey(i, key);
+        const nGUIKeyConfig::KEY_STATE state = keyListItems.getState(i, category_list_index);
+        mKeyList.setState(i, state);
+        const s32 overlap_serial_number = keyListItems.getOverlapSerialNumber(i, category_list_index);
+        mKeyList.setOverlapSerialNumber(i, overlap_serial_number);
+    }
 }
 
 void uGUIKeyConfig::clearKeyHistory(u32 categoryListIndex) {
     if (mIsAttachedResource && categoryListIndex < 3) {
         uGUIKeyConfig::KeyHistory& key_history = mKeyHistorys[categoryListIndex];
         key_history.clear();
-    }
-}
-
-u32 uGUIKeyConfig::getCategoryListIndex() const {
-    if (mCategoryList.mScrollList.mpVCtrl != nullptr) {
-        return static_cast<u32>(mCategoryList.mScrollList.mpVCtrl->getCurrentPos());
-    } else {
-        return 0;
     }
 }
 
@@ -293,6 +421,165 @@ void uGUIKeyConfig::setupAfterLoad() {
     }
 }
 
+void uGUIKeyConfig::setDefaultTexts() {
+    setObjectMessageFromId(5u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 0u), 0u, false);
+    setObjectMessageFromId(5u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 1u), 0u, false);
+    setObjectMessageFromId(142u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 2u), 0u, false);
+    setObjectMessageFromId(147u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 4u), 0u, false);
+    setObjectMessageFromId(198u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 12u), 0u, false);
+}
+
+void uGUIKeyConfig::cCategoryList::setup(uGUIKeyConfig& owner, uGUIKeyConfig::CategoryItems& items) {
+    cGUIObjPolygon* obj_mask_center = nullptr;
+    owner.getCastObject(obj_mask_center, 9, 2);
+    cGUIInstAnimation* inst_scr_bar = nullptr;
+    owner.getCastInstance(inst_scr_bar, 14);
+    cGUIInstNull* inst_null_scroll = nullptr;
+    owner.getCastInstance(inst_null_scroll, 8);
+    if (obj_mask_center != nullptr && inst_scr_bar != nullptr && inst_null_scroll != nullptr) {
+        mScrollList.mpOwner = &owner;
+        mScrollList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIKeyConfig::showCategoryListItem);
+        mScrollList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIKeyConfig::hideCategoryListItem);
+        mScrollList.cScrollCtrl::setup(&owner, inst_scr_bar, inst_null_scroll, obj_mask_center);
+        if (inst_scr_bar != nullptr) {
+            inst_scr_bar->setVisible(false);
+        }
+        mScrollList.setSeqChangeCallSetupFunc(true);
+        mScrollList.setDirectPosSet(true);
+        mMaskHeight = obj_mask_center->getSize().y;
+    }
+    {
+        cGUIInstAnimation* inst_cursor = nullptr;
+        owner.getCastInstance(inst_cursor, 10);
+        const s32 cursor_w = owner.getVariableInitParamS32FromId(11);
+        const s32 cursor_h = owner.getVariableInitParamS32FromId(22);
+        MtFloat2 cursor_size(cursor_w, cursor_h);
+        mScrollList.setupCursor(inst_cursor, cursor_size, 0.0f);
+        mItemSpacing = owner.getVariableInitParamS32FromId(1);
+    }
+    {
+        cGUIInstNull* inst_null_list = nullptr;
+        owner.getCastInstance(inst_null_list, 11);
+        if (inst_null_list != nullptr) {
+            for (u32 i = 0; i < CATEGORY_ITEM_NUM_MAX; i++) {
+                cCategoryItem& item = items[i];
+                item.setup(owner, inst_null_list);
+                mScrollList.addItem(&item);
+            }
+            cGUIUtility::setVisible(inst_null_list, false);
+            cGUIUtility::setExecute(inst_null_list, false);
+        }
+    }
+    reset(0);
+}
+
+__attribute__((weak)) void uGUIKeyConfig::cKeyList::setup(uGUIKeyConfig& owner, uGUIKeyConfig::KeySettingItems& keySettingItems) {
+    DDON_STUB("uGUIKeyConfig::cKeyList::setup")
+    /* stub */
+}
+
+void uGUIKeyConfig::cButtons::setup(uGUIKeyConfig& owner) {
+    struct ButtonParam {
+        u32 mInstId;
+        MT_CTSTR mString;
+    };
+    const ButtonParam button_params[] = {
+        {86, owner.getGMDMsg(3, 0)},
+        {199, owner.getGMDMsg(14, 0)},
+        {200, owner.getGMDMsg(13, 0)},
+        {183, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 50)},
+    };
+    for (u32 i = 0; i < BUTTON_NUM; i++) {
+        const ButtonParam& button_param = button_params[i];
+        cGUIInstAnimation* inst_msg_btn;
+        inst_msg_btn = static_cast<cGUIInstAnimation*>(owner.getInstance(button_param.mInstId, false));
+        if (inst_msg_btn != nullptr) {
+            uGUIBase::cReferenceUIButton& button = mArray[i];
+            button.setup(&owner, inst_msg_btn, button_param.mString, -1.0f);
+        }
+    }
+    mArray[BUTTON_UNDO].setEnable(false);
+}
+
+void uGUIKeyConfig::setupRefrences() {
+    getCastInstance(mpINST_msg_txtguide, 198);
+    cGUIUtility::setVisible(mpINST_msg_txtguide, false);
+    mCloseButton.setup(this, getInstance(58, false), static_cast<uGUIBase::cReferenceUICloseBtn::CloseFunc>(&uGUIKeyConfig::evCtrlClose));
+    mButtonGuide.setup(this, getInstance(113, false), 0.0f);
+    const uGUIBase::cReferenceUIBtnGuide::stGuideBtnData button_guide_datas[1] = { uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_SUBMENU_RL) };
+    for (u32 i = 0; i < 1; ++i) {
+        mButtonGuideDatas[i] = button_guide_datas[i];
+    }
+    mButtonGuide.setGuideTable(mButtonGuideDatas.data());
+    cGUIInstAnimation* inst_msg_tip;
+    getCastInstance(inst_msg_tip, 195);
+    if (inst_msg_tip != nullptr) {
+        cGUIUtility::setSequenceId(inst_msg_tip, 1000000, false);
+        mToolTip.setup(this, inst_msg_tip, nullptr);
+        mToolTip.setVisible(false);
+    }
+    cGUIInstAnimation* inst_msg_pulldown;
+    getCastInstance(inst_msg_pulldown, 187);
+    cGUIInstAnimation* inst_mask_pulldown;
+    getCastInstance(inst_mask_pulldown, 191);
+    cGUIInstAnimation* inst_window00;
+    getCastInstance(inst_window00, 189);
+    cGUIInstAnimation* inst_cursor000;
+    getCastInstance(inst_cursor000, 178);
+    cGUIInstAnimation* inst_mask_pulldownlist;
+    getCastInstance(inst_mask_pulldownlist, 190);
+    cGUIInstAnimation* inst_msg_list;
+    getCastInstance(inst_msg_list, 188);
+    cGUIInstNull* inst_null_pull_scroll;
+    getCastInstance(inst_null_pull_scroll, 192);
+    cGUIInstNull* inst_null_scroll01;
+    getCastInstance(inst_null_scroll01, 193);
+    cGUIInstAnimation* inst_scr_bar;
+    getCastInstance(inst_scr_bar, 179);
+    if (inst_msg_pulldown && inst_mask_pulldown && inst_window00 && inst_cursor000 && inst_mask_pulldownlist && inst_msg_list && inst_null_pull_scroll && inst_null_scroll01 && inst_scr_bar) {
+        mPulldown.setup(this, inst_msg_pulldown, inst_mask_pulldown, inst_window00, inst_cursor000, inst_mask_pulldownlist, inst_msg_list, inst_null_pull_scroll, inst_null_scroll01, inst_scr_bar, 0.0f, 7);
+        for (u32 i = 0; i < 2; ++i) {
+            const u32 sort_type_msg_id = 7 + i * 2;
+            const MT_CTSTR sort_type_msg = getGMDMsg(sort_type_msg_id, 0);
+            mPulldown.addMessage(sort_type_msg, true);
+        }
+        mPulldown.setVisibleSize(2);
+    }
+}
+
+void uGUIKeyConfig::setupControls() {
+    mControlMgr.setup(this);
+    mControlMgr.offChildPosTransfar();
+    mControlMgr.addControl(cGUIControlMgr::KIND_HLIST, CONTROL_ID_BASE, CONTROL_CATEGORY_DEFAULT, 1, 0);
+    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIKeyConfig::evCtrlDecide, nGUIExt::TRG_DECIDE, this);
+    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIKeyConfig::evCtrlCancel, nGUIExt::TRG_CANCEL, this);
+    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIKeyConfig::evCtrlSubMenuKeyList, nGUIExt::TRG_CHKOUT, this);
+    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, CONTROL_ID_LAYOUT, CONTROL_CATEGORY_DEFAULT, LAYOUT_NUM, LAYOUT_PULLDOWN);
+    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIKeyConfig::evCtrlLayoutMove, nGUIExt::TRG_UP, this);
+    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIKeyConfig::evCtrlLayoutMove, nGUIExt::TRG_DOWN, this);
+    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIKeyConfig::evCtrlLayoutClick, nGUIExt::MOUSE_LCLICK, this);
+    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIKeyConfig::evCtrlLayoutClick, nGUIExt::MOUSE_MCLICK, this);
+    {
+        cControl* const control = mControlMgr.getControl(CONTROL_ID_LAYOUT);
+        if (control != nullptr) {
+            mPulldown.addMouseTouchList(control, LAYOUT_PULLDOWN, -1, true);
+        }
+    }
+    mControlMgr.addChildControl(CONTROL_ID_LAYOUT, LAYOUT_BUTTON, 0, cGUIControlMgr::KIND_HLIST, CONTROL_ID_BUTTON, BUTTON_NUM, BUTTON_CLOSE);
+    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIKeyConfig::evCtrlButtonMove, nGUIExt::TRG_LEFT, this);
+    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIKeyConfig::evCtrlButtonMove, nGUIExt::TRG_RIGHT, this);
+    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIKeyConfig::evCtrlButtonClick, nGUIExt::MOUSE_LCLICK, this);
+    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIKeyConfig::evCtrlButtonClick, nGUIExt::MOUSE_MCLICK, this);
+    {
+        cControl* const control = mControlMgr.getControl(CONTROL_ID_BUTTON);
+        if (control != nullptr) {
+            for (u32 button_id = 0; button_id < BUTTON_NUM; button_id++) {
+                mButtons.addMouseTouchList(button_id, control);
+            }
+        }
+    }
+}
+
 void uGUIKeyConfig::onMoveInput() {
     mControlMgr.offAllFocus();
     if (mPulldown.isWakeup()) {
@@ -331,9 +618,120 @@ void uGUIKeyConfig::onMoveInput() {
     mCloseButton.execute();
 }
 
-__attribute__((weak)) void uGUIKeyConfig::onMoveEvent() {
-    DDON_STUB("uGUIKeyConfig::onMoveEvent")
+__attribute__((weak)) void uGUIKeyConfig::moveInputKey() {
+    DDON_STUB("uGUIKeyConfig::moveInputKey")
     /* stub */
+}
+
+void uGUIKeyConfig::onMoveEvent() {
+    if (mPulldown.isWakeup()) {
+        mPulldown.moveEvent();
+        if (mPulldown.isDecide()) {
+            if (mInputEventHandler != nullptr) {
+                const nGUIKeyConfig::SORT_TYPE sort_type = getSortType();
+                mInputEventHandler->onChangeSortType(*this, sort_type);
+            }
+        }
+    } else {
+        mCategoryList.moveEvent();
+        mKeyList.moveEvent();
+        const u32 input_event_id = getInputEvent();
+        switch (input_event_id) {
+        case INPUTEVENT_CLOSE:
+            evClose();
+            break;
+        case INPUTEVENT_DECIDE:
+            evDecide();
+            break;
+        case INPUTEVENT_CANCEL:
+            evCancel();
+            break;
+        case INPUTEVENT_SUBMENU_KEY_LIST:
+            evSubMenuKeyList();
+            break;
+        case INPUTEVENT_LAYOUT_MOVE_TO_KEY_LIST_TOP:
+            evLayoutMoveToKeyListTop();
+            break;
+        case INPUTEVENT_LAYOUT_MOVE_TO_KEY_LIST_BOTTOM:
+            evLayoutMoveToKeyListBottom();
+            break;
+        case INPUTEVENT_SCROLLLIST_UP:
+        case INPUTEVENT_SCROLLLIST_DOWN:
+        case INPUTEVENT_SCROLLLIST_LEFT:
+        case INPUTEVENT_SCROLLLIST_RIGHT:
+        case INPUTEVENT_SCROLLLIST_MOUSE_SELECT:
+            evScrollListMoveCursor();
+            break;
+        case INPUTEVENT_SCROLLLIST_MOUSE_DECIDE:
+            evScrollListMoveCursor();
+            evDecide();
+            break;
+        }
+    }
+}
+
+void uGUIKeyConfig::evDecide() {
+    if (mMode == MODE_LEFT) {
+        setMode(MODE_RIGHT);
+        mControlMgr.setCurrentPos(CONTROL_ID_LAYOUT, LAYOUT_KEY_LIST);
+    } else if (mMode == MODE_RIGHT) {
+        const s32 layout_index = mControlMgr.getCurrentPos(CONTROL_ID_LAYOUT);
+        switch (layout_index) {
+        case LAYOUT_PULLDOWN:
+            mPulldown.wakeup();
+            break;
+        case LAYOUT_KEY_LIST: {
+            const nGUIKeyConfig::KEY_STATE key_state = mKeyList.getState();
+            if (key_state == nGUIKeyConfig::KEY_STATE_POSSIBLE_OK || key_state == nGUIKeyConfig::KEY_STATE_POSSIBLE_NG || key_state == nGUIKeyConfig::KEY_STATE_POSSIBLE_OK_DIFFERED_FROM_CURRENT || key_state == nGUIKeyConfig::KEY_STATE_POSSIBLE_OK_DIFFERED_FROM_DEFAULT) {
+                startInputKey();
+            } else {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(6, 0), 1, nullptr, nullptr, 0, 0, true);
+            }
+            break;
+        }
+        case LAYOUT_BUTTON: {
+            const s32 button_index = mControlMgr.getCurrentPos(CONTROL_ID_BUTTON);
+            switch (button_index) {
+            case BUTTON_INITIALIZE:
+                if (mInputEventHandler != nullptr) {
+                    const u32 category_list_index = getCategoryListIndex();
+                    mInputEventHandler->onInitialize(*this, category_list_index);
+                }
+                break;
+            case BUTTON_BLANK_ALL:
+                if (mInputEventHandler != nullptr) {
+                    const u32 category_list_index = getCategoryListIndex();
+                    mInputEventHandler->onBlankAll(*this, category_list_index);
+                }
+                break;
+            case BUTTON_UNDO: {
+                const u32 category_list_index = getCategoryListIndex();
+                KeyHistoryParam key_history_param;
+                KeyHistory& key_history = mKeyHistorys[category_list_index];
+                if (key_history.pop(key_history_param)) {
+                    const u32 key_list_index = key_history_param.mKeyListIndex;
+                    nGUIKeyConfig::Key key = key_history_param.mKey;
+                    mKeyList.setKey(key_list_index, key);
+                    if (mInputEventHandler != nullptr) {
+                        mInputEventHandler->onUndo(*this, category_list_index, key_list_index, key);
+                    }
+                }
+                break;
+            }
+            case BUTTON_CLOSE:
+                if (mInputEventHandler != nullptr) {
+                    mInputEventHandler->onClose(*this);
+                }
+                break;
+            default:
+                break;
+            }
+            break;
+        }
+        default:
+            break;
+        }
+    }
 }
 
 void uGUIKeyConfig::onShow() {
@@ -354,55 +752,99 @@ void uGUIKeyConfig::onHide() {
     inst_null_all->setExecute(false);
 }
 
-__attribute__((weak)) void uGUIKeyConfig::onUpdateShow() {
-    DDON_STUB("uGUIKeyConfig::onUpdateShow")
-    /* stub */
-}
-
-void uGUIKeyConfig::setDefaultTexts() {
-    setObjectMessageFromId(5u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 0u), 0u, false);
-    setObjectMessageFromId(5u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 1u), 0u, false);
-    setObjectMessageFromId(142u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 2u), 0u, false);
-    setObjectMessageFromId(147u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 4u), 0u, false);
-    setObjectMessageFromId(198u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 12u), 0u, false);
-}
-
-__attribute__((weak)) void uGUIKeyConfig::setupRefrences() {
-    DDON_STUB("uGUIKeyConfig::setupRefrences")
-    /* stub */
-}
-
-void uGUIKeyConfig::setupControls() {
-    mControlMgr.setup(this);
-    mControlMgr.offChildPosTransfar();
-    mControlMgr.addControl(cGUIControlMgr::KIND_HLIST, CONTROL_ID_BASE, CONTROL_CATEGORY_DEFAULT, 1, 0);
-    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIKeyConfig::evCtrlDecide, nGUIExt::TRG_DECIDE, this);
-    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIKeyConfig::evCtrlCancel, nGUIExt::TRG_CANCEL, this);
-    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIKeyConfig::evCtrlSubMenuKeyList, nGUIExt::TRG_CHKOUT, this);
-    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, CONTROL_ID_LAYOUT, CONTROL_CATEGORY_DEFAULT, LAYOUT_NUM, LAYOUT_PULLDOWN);
-    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIKeyConfig::evCtrlLayoutMove, nGUIExt::TRG_UP, this);
-    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIKeyConfig::evCtrlLayoutMove, nGUIExt::TRG_DOWN, this);
-    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIKeyConfig::evCtrlLayoutClick, nGUIExt::MOUSE_LCLICK, this);
-    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIKeyConfig::evCtrlLayoutClick, nGUIExt::MOUSE_MCLICK, this);
-    {
-        cControl* const control = mControlMgr.getControl(CONTROL_ID_LAYOUT);
-        if (control != nullptr) {
-            mPulldown.addMouseTouchList(control, LAYOUT_PULLDOWN, -1, true);
+void uGUIKeyConfig::onUpdateShow() {
+    if (mMode == MODE_INPUT) {
+        if (!mIsWindowActive) {
+            cancelInputKey();
         }
     }
-    mControlMgr.addChildControl(CONTROL_ID_LAYOUT, LAYOUT_BUTTON, 0, cGUIControlMgr::KIND_HLIST, CONTROL_ID_BUTTON, BUTTON_NUM, BUTTON_CLOSE);
-    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIKeyConfig::evCtrlButtonMove, nGUIExt::TRG_LEFT, this);
-    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIKeyConfig::evCtrlButtonMove, nGUIExt::TRG_RIGHT, this);
-    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIKeyConfig::evCtrlButtonClick, nGUIExt::MOUSE_LCLICK, this);
-    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIKeyConfig::evCtrlButtonClick, nGUIExt::MOUSE_MCLICK, this);
-    {
-        cControl* const control = mControlMgr.getControl(CONTROL_ID_BUTTON);
-        if (control != nullptr) {
-            for (u32 button_id = 0; button_id < BUTTON_NUM; button_id++) {
-                mButtons.addMouseTouchList(button_id, control);
+    
+    updateButtonGuide();
+    updateFocus();
+    updateRefrences();
+    
+    const f32 delta_time = getDeltaTime();
+    mCategoryList.update(delta_time);
+    mKeyList.update(delta_time);
+    
+    updateToolTip();
+}
+
+void uGUIKeyConfig::updateFocus() {
+    bool is_focus_category_list = false;
+    bool is_focus_key_list = false;
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    switch (mMode) {
+    case MODE_LEFT:
+        is_focus_category_list = true;
+        break;
+    case MODE_RIGHT: {
+        const LAYOUT_INDEX layout_index = static_cast<LAYOUT_INDEX>(mControlMgr.getCurrentPos(CONTROL_ID_LAYOUT));
+        switch (layout_index) {
+        case LAYOUT_PULLDOWN:
+            mPulldown.uGUIBase::cReferenceUIPullDown::setFocus(true);
+            break;
+        case LAYOUT_KEY_LIST:
+            is_focus_key_list = true;
+            break;
+        case LAYOUT_BUTTON: {
+            const u32 button_index = static_cast<u32>(mControlMgr.getCurrentPos(CONTROL_ID_BUTTON));
+            mButtons.setFocus(button_index, true);
+            break;
+        }
+        default:
+            break;
+        }
+        break;
+    }
+    case MODE_INPUT:
+    case MODE_WAIT:
+        is_focus_key_list = true;
+        break;
+    default:
+        break;
+    }
+    mCategoryList.setFocus(is_focus_category_list);
+    mKeyList.setFocus(is_focus_key_list);
+    const u32 category_list_index = getCategoryListIndex();
+    const KeyHistory& key_history = mKeyHistorys[category_list_index];
+    const bool is_enable_undo = key_history.getNum() != 0;
+    mButtons.setEnable(BUTTON_UNDO, is_enable_undo);
+}
+
+void uGUIKeyConfig::updateToolTip() {
+    bool is_visible_tool_tip = false;
+    if (mKeyList.isFocus()) {
+        MtVector2 tmp;
+        if (mKeyList.getToolTipPos(tmp)) {
+            if (mMode == MODE_RIGHT) {
+                const s32 overlap_serial_number = mKeyList.getOverlapSerialNumber();
+                if (overlap_serial_number != -1) {
+                    MtStringEx<16> tmp_num;
+                    tmp_num.format("%d", overlap_serial_number);
+                    MtStringEx<256> tmp_msg;
+                    tmp_msg.format(getGMDMsg(10, 0), tmp_num.ptr());
+                    mToolTip.setMessage(tmp_msg.ptr());
+                    is_visible_tool_tip = true;
+                }
+            } else if (mMode == MODE_INPUT) {
+                const u32 option = mKeyList.getOption();
+                if (option & 1) {
+                    mToolTip.setMessage(getGMDMsg(11, 0));
+                    is_visible_tool_tip = true;
+                }
+            }
+            if (is_visible_tool_tip) {
+                const f32 w = mToolTip.getMessageWidth();
+                const f32 h = mToolTip.getMessageHeight();
+                mToolTip.setPositionX(tmp.x - w * 0.5f);
+                mToolTip.setPositionY(tmp.y - h * 0.5f);
             }
         }
     }
+    mToolTip.setVisible(is_visible_tool_tip);
 }
 
 u32 uGUIKeyConfig::evCtrlClose(cControl::Message* msg) {
@@ -413,11 +855,6 @@ u32 uGUIKeyConfig::evCtrlClose(cControl::Message* msg) {
 u32 uGUIKeyConfig::evCtrlDecide(cControl::Message* msg) {
     setInputEvent(67u);
     return 0;
-}
-
-__attribute__((weak)) void uGUIKeyConfig::evDecide() {
-    DDON_STUB("uGUIKeyConfig::evDecide")
-    /* stub */
 }
 
 u32 uGUIKeyConfig::evCtrlCancel(cControl::Message* msg) {
@@ -516,35 +953,21 @@ u32 uGUIKeyConfig::evCtrlButtonClick(cControl::Message* msg) {
     }
 }
 
-bool uGUIKeyConfig::evCtrlScrollListCategory(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (static_cast<unsigned int>(msg->reason - 37) <= 1) {
-            setMode(MODE_LEFT);
+void uGUIKeyConfig::setMode(uGUIKeyConfig::MODE mode) {
+    if (mMode != mode) {
+        if (mMode == MODE_INPUT) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->clearSpUIF(sGUIExt::SPUIF_KEYCONFIG_INPUT);
+            mKeyList.setIsInput(false);
+            cGUIUtility::setVisible(mpINST_msg_txtguide, false);
         }
-    }
-    return true;
-}
-
-bool uGUIKeyConfig::evCtrlScrollListKey(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (static_cast<unsigned int>(msg->reason - 37) <= 1) {
-            const s32 click_vol = msg->click_vol;
-            if (click_vol > -1) {
-                const s32 layout_index = mControlMgr.getCurrentPos(2u);
-                if (click_vol != layout_index) {
-                    mControlMgr.setCurrentPos(2u, click_vol);
-                }
-                setMode(MODE_RIGHT);
-                return true;
-            } else {
-                setMode(MODE_RIGHT);
-                return true;
-            }
-        } else {
-            return true;
+        if (mode == MODE_INPUT) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setSpUIF(sGUIExt::SPUIF_KEYCONFIG_INPUT);
+            mKeyList.setIsInput(true);
+            cGUIUtility::setVisible(mpINST_msg_txtguide, true);
+            mBackupKey = mKeyList.getKey();
+            mTriggerKey.setBlank();
         }
-    } else {
-        return true;
+        mMode = mode;
     }
 }
 
@@ -563,112 +986,21 @@ u32 uGUIKeyConfig::evCtrlScrollListKeyMouseOver(cControl::Message* msg) {
     return 0;
 }
 
-void uGUIKeyConfig::updateFocus() {
-    // Approximate from the ELF
-    if (mRefrenceUIArray.mLength != 0) {
-        for (unsigned int i0_3 = 0;;) {
-            static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i0_3)])->setFocus(false);
-            if ((i0_3 + 1u) < mRefrenceUIArray.mLength) {
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    MODE v2_0 = mMode;
-    s32 v5_0;
-    if (static_cast<unsigned int>(v2_0 - 2) <= 1) {
-        mCategoryList.mIsFocus = false;
-        mKeyList.mIsFocus = true;
-        if (mCategoryList.mScrollList.mpVCtrl == nullptr) {
-            v5_0 = 0;
-        } else {
-            v5_0 = mCategoryList.mScrollList.mpVCtrl->getCurrentPos();
-        }
-        mButtons.mArray.elems[2].setEnable(mKeyHistorys.elems[(static_cast<unsigned int>(v5_0) <= 2) ? static_cast<unsigned int>(v5_0) : 0u].mNum != 0);
-        return;
-    }
-    if (v2_0 == MODE_RIGHT) {
-        s32 v3_0 = mControlMgr.getCurrentPos(2u);
-        if (v3_0 != 2) {
-            if (v3_0 != 1) {
-                if (v3_0 == 0) {
-                    mPulldown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                    mCategoryList.mIsFocus = false;
-                    mKeyList.mIsFocus = false;
-                    if (mCategoryList.mScrollList.mpVCtrl == nullptr) {
-                        v5_0 = 0;
-                    } else {
-                        v5_0 = mCategoryList.mScrollList.mpVCtrl->getCurrentPos();
-                    }
-                    mButtons.mArray.elems[2].setEnable(mKeyHistorys.elems[(static_cast<unsigned int>(v5_0) <= 2) ? static_cast<unsigned int>(v5_0) : 0u].mNum != 0);
-                    return;
-                }
-            } else {
-                mCategoryList.mIsFocus = false;
-                mKeyList.mIsFocus = true;
-                if (mCategoryList.mScrollList.mpVCtrl == nullptr) {
-                    v5_0 = 0;
-                } else {
-                    v5_0 = mCategoryList.mScrollList.mpVCtrl->getCurrentPos();
-                }
-                mButtons.mArray.elems[2].setEnable(mKeyHistorys.elems[(static_cast<unsigned int>(v5_0) <= 2) ? static_cast<unsigned int>(v5_0) : 0u].mNum != 0);
-                return;
-            }
-        } else {
-            s32 t0 = mControlMgr.getCurrentPos(5u);
-            if (static_cast<unsigned int>(t0) <= 3) {
-                mButtons.mArray.elems[static_cast<unsigned int>(t0)].setFocus(true);
-                mCategoryList.mIsFocus = false;
-                mKeyList.mIsFocus = false;
-                if (mCategoryList.mScrollList.mpVCtrl == nullptr) {
-                    v5_0 = 0;
-                } else {
-                    v5_0 = mCategoryList.mScrollList.mpVCtrl->getCurrentPos();
-                }
-                mButtons.mArray.elems[2].setEnable(mKeyHistorys.elems[(static_cast<unsigned int>(v5_0) <= 2) ? static_cast<unsigned int>(v5_0) : 0u].mNum != 0);
-                return;
-            }
-        }
-    } else {
-        if (v2_0 == MODE_LEFT) {
-            mCategoryList.mIsFocus = true;
-            mKeyList.mIsFocus = false;
-            if (mCategoryList.mScrollList.mpVCtrl == nullptr) {
-                v5_0 = 0;
-            } else {
-                v5_0 = mCategoryList.mScrollList.mpVCtrl->getCurrentPos();
-            }
-            mButtons.mArray.elems[2].setEnable(mKeyHistorys.elems[(static_cast<unsigned int>(v5_0) <= 2) ? static_cast<unsigned int>(v5_0) : 0u].mNum != 0);
-            return;
-        }
-    }
-    mCategoryList.mIsFocus = false;
-    mKeyList.mIsFocus = false;
-    if (mCategoryList.mScrollList.mpVCtrl == nullptr) {
-        v5_0 = 0;
-    } else {
-        v5_0 = mCategoryList.mScrollList.mpVCtrl->getCurrentPos();
-    }
-    mButtons.mArray.elems[2].setEnable(mKeyHistorys.elems[(static_cast<unsigned int>(v5_0) <= 2) ? static_cast<unsigned int>(v5_0) : 0u].mNum != 0);
-}
-
-__attribute__((weak)) void uGUIKeyConfig::updateToolTip() {
-    DDON_STUB("uGUIKeyConfig::updateToolTip")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIKeyConfig::moveInputKey() {
-    DDON_STUB("uGUIKeyConfig::moveInputKey")
-    /* stub */
-}
-
 void uGUIKeyConfig::showCategoryListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
     cCategoryItem* const item = static_cast<cCategoryItem*>(pItemBase);
     cCategoryInfo* const info = static_cast<cCategoryInfo*>(pInfoBase);
     if (item != nullptr && info != nullptr) {
         item->show(*info);
     }
+}
+
+void uGUIKeyConfig::cCategoryItem::show(uGUIKeyConfig::cCategoryInfo& info) {
+    const MT_CTSTR name = info.getName();
+    setName(name);
+    const nGUIKeyConfig::CATEGORY_STATE state = info.getState();
+    setState(state);
+    cGUIUtility::setPosY(mpINST_Null_list, info.mTopPos);
+    cGUIUtility::setVisible(mpINST_Null_list, true);
 }
 
 void uGUIKeyConfig::hideCategoryListItem(uGUIBase::cScrollListItemBase* pItemBase) {
@@ -699,53 +1031,30 @@ void uGUIKeyConfig::hideKeyListItem(uGUIBase::cScrollListItemBase* pItemBase) {
     }
 }
 
-void uGUIKeyConfig::setMode(uGUIKeyConfig::MODE mode) {
-    if (mMode != mode) {
-        if (mMode == MODE_INPUT) {
-            static_cast<sGUIExt*>(sGUI::getInstance())->clearSpUIF(sGUIExt::SPUIF_KEYCONFIG_INPUT);
-            mKeyList.setIsInput(false);
-            cGUIUtility::setVisible(mpINST_msg_txtguide, false);
-        }
-        if (mode == MODE_INPUT) {
-            static_cast<sGUIExt*>(sGUI::getInstance())->setSpUIF(sGUIExt::SPUIF_KEYCONFIG_INPUT);
-            mKeyList.setIsInput(true);
-            cGUIUtility::setVisible(mpINST_msg_txtguide, true);
-            mBackupKey = mKeyList.getKey();
-            mTriggerKey.setBlank();
-        }
-        mMode = mode;
+void uGUIKeyConfig::cList::reset(s32 currentPos) {
+    applyFocusToScrollList(mIsFocus);
+    mScrollList.setupList(mMaskHeight, mMaskHeight, 0.0f, mMaskHeight, currentPos, 0.0f, true);
+}
+
+void uGUIKeyConfig::cList::applyFocusToScrollList(bool isFocus) {
+    mScrollList.mIsDecide = !isFocus;
+    mScrollList.setListFocus(false);
+    if (mScrollList.mpOwner != nullptr) {
+        u32 t0 = mScrollList.mpOwner->getBasePointerPriority();
+        mScrollList.mIsAutoDispPointer = isFocus;
+        mScrollList.mPointerPrio = t0;
+    } else {
+        mScrollList.mIsAutoDispPointer = isFocus;
+        mScrollList.mPointerPrio = 10;
     }
 }
 
-MtObject* uGUIKeyConfig::MyDTI::newInstance() const {
-    return new (16u) uGUIKeyConfig;
+MtObject* uGUIKeyConfig::cCategoryInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIKeyConfig::cCategoryInfo;
 }
 
-void uGUIKeyConfig::cButtons::setup(uGUIKeyConfig& owner) {
-    struct ButtonParam {
-        u32 mInstId;
-        MT_CTSTR mString;
-    };
-    const ButtonParam button_params[] = {
-        {86, owner.getGMDMsg(3, 0)},
-        {199, owner.getGMDMsg(14, 0)},
-        {200, owner.getGMDMsg(13, 0)},
-        {183, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 50)},
-    };
-    for (u32 i = 0; i < BUTTON_NUM; i++) {
-        const ButtonParam& button_param = button_params[i];
-        cGUIInstAnimation* inst_msg_btn;
-        inst_msg_btn = static_cast<cGUIInstAnimation*>(owner.getInstance(button_param.mInstId, false));
-        if (inst_msg_btn != nullptr) {
-            uGUIBase::cReferenceUIButton& button = mArray[i];
-            button.setup(&owner, inst_msg_btn, button_param.mString, -1.0f);
-        }
-    }
-    mArray[BUTTON_UNDO].setEnable(false);
-}
-
-const MtDTI& uGUIKeyConfig::cCategoryItem::getDTI() const {
-    return uGUIKeyConfig::cCategoryItem::DTI;
+MtObject* uGUIKeyConfig::cCategoryItem::MyDTI::newInstance() const {
+    return new (16u) uGUIKeyConfig::cCategoryItem;
 }
 
 void uGUIKeyConfig::cCategoryItem::setup(uGUIKeyConfig& owner, cGUIInstNull* inst_null_list) {
@@ -800,513 +1109,6 @@ void uGUIKeyConfig::cCategoryItem::setup(uGUIKeyConfig& owner, cGUIInstNull* ins
     }
 }
 
-void uGUIKeyConfig::cCategoryItem::show(uGUIKeyConfig::cCategoryInfo& info) {
-    // Approximate from the ELF
-    cGUIObjMessage* t0 = mpOBJ_msg_list_m_txt;
-    if (t0 == nullptr) {
-        const nGUIKeyConfig::CATEGORY_STATE state = info.getState();
-        if (state != nGUIKeyConfig::CATEGORY_STATE_NO_OVERLAP) {
-            if (state != nGUIKeyConfig::CATEGORY_STATE_OVERLAPPED) {
-                cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                if (t8 == nullptr) {
-                    cGUIInstNull* t11 = mpINST_Null_list;
-                    if (t11 != nullptr) {
-                        f32 t12 = info.mTopPos;
-                        t11->setPositionY(t12);
-                        cGUIInstNull* t15 = mpINST_Null_list;
-                        if (t15 != nullptr) {
-                            t15->setVisible(true);
-                        }
-                    }
-                } else {
-                    t8->setVisible(false);
-                    cGUIInstNull* t11 = mpINST_Null_list;
-                    if (t11 != nullptr) {
-                        f32 t12 = info.mTopPos;
-                        t11->setPositionY(t12);
-                        cGUIInstNull* t15 = mpINST_Null_list;
-                        if (t15 != nullptr) {
-                            t15->setVisible(true);
-                        }
-                    }
-                }
-            } else {
-                float t4 = 1.0f;
-                cGUIObjTexture* t5 = mpOBJ_fix_check_f_check;
-                if (t5 == nullptr) {
-                    cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                    if (t8 == nullptr) {
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    } else {
-                        t8->setVisible(true);
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    }
-                } else {
-                    t5->setCurrentFrame(t4, true);
-                    cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                    if (t8 == nullptr) {
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    } else {
-                        t8->setVisible(true);
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            cGUIObjTexture* t5 = mpOBJ_fix_check_f_check;
-            if (t5 == nullptr) {
-                cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                if (t8 == nullptr) {
-                    cGUIInstNull* t11 = mpINST_Null_list;
-                    if (t11 != nullptr) {
-                        f32 t12 = info.mTopPos;
-                        t11->setPositionY(t12);
-                        cGUIInstNull* t15 = mpINST_Null_list;
-                        if (t15 != nullptr) {
-                            t15->setVisible(true);
-                        }
-                    }
-                } else {
-                    t8->setVisible(true);
-                    cGUIInstNull* t11 = mpINST_Null_list;
-                    if (t11 != nullptr) {
-                        f32 t12 = info.mTopPos;
-                        t11->setPositionY(t12);
-                        cGUIInstNull* t15 = mpINST_Null_list;
-                        if (t15 != nullptr) {
-                            t15->setVisible(true);
-                        }
-                    }
-                }
-            } else {
-                t5->setCurrentFrame(0.0f, true);
-                cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                if (t8 == nullptr) {
-                    cGUIInstNull* t11 = mpINST_Null_list;
-                    if (t11 != nullptr) {
-                        f32 t12 = info.mTopPos;
-                        t11->setPositionY(t12);
-                        cGUIInstNull* t15 = mpINST_Null_list;
-                        if (t15 != nullptr) {
-                            t15->setVisible(true);
-                        }
-                    }
-                } else {
-                    t8->setVisible(true);
-                    cGUIInstNull* t11 = mpINST_Null_list;
-                    if (t11 != nullptr) {
-                        f32 t12 = info.mTopPos;
-                        t11->setPositionY(t12);
-                        cGUIInstNull* t15 = mpINST_Null_list;
-                        if (t15 != nullptr) {
-                            t15->setVisible(true);
-                        }
-                    }
-                }
-            }
-        }
-    } else {
-        char t1 = info.mName.mStr[0];
-        if (t1 == 0) {
-            const nGUIKeyConfig::CATEGORY_STATE state = info.getState();
-            if (state != nGUIKeyConfig::CATEGORY_STATE_NO_OVERLAP) {
-                if (state != nGUIKeyConfig::CATEGORY_STATE_OVERLAPPED) {
-                    cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                    if (t8 == nullptr) {
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    } else {
-                        t8->setVisible(false);
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    }
-                } else {
-                    float t4 = 1.0f;
-                    cGUIObjTexture* t5 = mpOBJ_fix_check_f_check;
-                    if (t5 == nullptr) {
-                        cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                        if (t8 == nullptr) {
-                            cGUIInstNull* t11 = mpINST_Null_list;
-                            if (t11 != nullptr) {
-                                f32 t12 = info.mTopPos;
-                                t11->setPositionY(t12);
-                                cGUIInstNull* t15 = mpINST_Null_list;
-                                if (t15 != nullptr) {
-                                    t15->setVisible(true);
-                                }
-                            }
-                        } else {
-                            t8->setVisible(true);
-                            cGUIInstNull* t11 = mpINST_Null_list;
-                            if (t11 != nullptr) {
-                                f32 t12 = info.mTopPos;
-                                t11->setPositionY(t12);
-                                cGUIInstNull* t15 = mpINST_Null_list;
-                                if (t15 != nullptr) {
-                                    t15->setVisible(true);
-                                }
-                            }
-                        }
-                    } else {
-                        t5->setCurrentFrame(t4, true);
-                        cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                        if (t8 == nullptr) {
-                            cGUIInstNull* t11 = mpINST_Null_list;
-                            if (t11 != nullptr) {
-                                f32 t12 = info.mTopPos;
-                                t11->setPositionY(t12);
-                                cGUIInstNull* t15 = mpINST_Null_list;
-                                if (t15 != nullptr) {
-                                    t15->setVisible(true);
-                                }
-                            }
-                        } else {
-                            t8->setVisible(true);
-                            cGUIInstNull* t11 = mpINST_Null_list;
-                            if (t11 != nullptr) {
-                                f32 t12 = info.mTopPos;
-                                t11->setPositionY(t12);
-                                cGUIInstNull* t15 = mpINST_Null_list;
-                                if (t15 != nullptr) {
-                                    t15->setVisible(true);
-                                }
-                            }
-                        }
-                    }
-                }
-            } else {
-                cGUIObjTexture* t5 = mpOBJ_fix_check_f_check;
-                if (t5 == nullptr) {
-                    cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                    if (t8 == nullptr) {
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    } else {
-                        t8->setVisible(true);
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    }
-                } else {
-                    t5->setCurrentFrame(0.0f, true);
-                    cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                    if (t8 == nullptr) {
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    } else {
-                        t8->setVisible(true);
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            size_t t2 = strlen(&info.mName.mStr[0]);
-            t0->setMessage(&info.mName.mStr[0], static_cast<unsigned int>(t2));
-            const nGUIKeyConfig::CATEGORY_STATE state = info.getState();
-            if (state != nGUIKeyConfig::CATEGORY_STATE_NO_OVERLAP) {
-                if (state != nGUIKeyConfig::CATEGORY_STATE_OVERLAPPED) {
-                    cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                    if (t8 == nullptr) {
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    } else {
-                        t8->setVisible(false);
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    }
-                } else {
-                    float t4 = 1.0f;
-                    cGUIObjTexture* t5 = mpOBJ_fix_check_f_check;
-                    if (t5 == nullptr) {
-                        cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                        if (t8 == nullptr) {
-                            cGUIInstNull* t11 = mpINST_Null_list;
-                            if (t11 != nullptr) {
-                                f32 t12 = info.mTopPos;
-                                t11->setPositionY(t12);
-                                cGUIInstNull* t15 = mpINST_Null_list;
-                                if (t15 != nullptr) {
-                                    t15->setVisible(true);
-                                }
-                            }
-                        } else {
-                            t8->setVisible(true);
-                            cGUIInstNull* t11 = mpINST_Null_list;
-                            if (t11 != nullptr) {
-                                f32 t12 = info.mTopPos;
-                                t11->setPositionY(t12);
-                                cGUIInstNull* t15 = mpINST_Null_list;
-                                if (t15 != nullptr) {
-                                    t15->setVisible(true);
-                                }
-                            }
-                        }
-                    } else {
-                        t5->setCurrentFrame(t4, true);
-                        cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                        if (t8 == nullptr) {
-                            cGUIInstNull* t11 = mpINST_Null_list;
-                            if (t11 != nullptr) {
-                                f32 t12 = info.mTopPos;
-                                t11->setPositionY(t12);
-                                cGUIInstNull* t15 = mpINST_Null_list;
-                                if (t15 != nullptr) {
-                                    t15->setVisible(true);
-                                }
-                            }
-                        } else {
-                            t8->setVisible(true);
-                            cGUIInstNull* t11 = mpINST_Null_list;
-                            if (t11 != nullptr) {
-                                f32 t12 = info.mTopPos;
-                                t11->setPositionY(t12);
-                                cGUIInstNull* t15 = mpINST_Null_list;
-                                if (t15 != nullptr) {
-                                    t15->setVisible(true);
-                                }
-                            }
-                        }
-                    }
-                }
-            } else {
-                cGUIObjTexture* t5 = mpOBJ_fix_check_f_check;
-                if (t5 == nullptr) {
-                    cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                    if (t8 == nullptr) {
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    } else {
-                        t8->setVisible(true);
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    }
-                } else {
-                    t5->setCurrentFrame(0.0f, true);
-                    cGUIObjTexture* t8 = mpOBJ_fix_check_f_check;
-                    if (t8 == nullptr) {
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    } else {
-                        t8->setVisible(true);
-                        cGUIInstNull* t11 = mpINST_Null_list;
-                        if (t11 != nullptr) {
-                            f32 t12 = info.mTopPos;
-                            t11->setPositionY(t12);
-                            cGUIInstNull* t15 = mpINST_Null_list;
-                            if (t15 != nullptr) {
-                                t15->setVisible(true);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-MtObject* uGUIKeyConfig::cCategoryItem::MyDTI::newInstance() const {
-    return new (16u) uGUIKeyConfig::cCategoryItem;
-}
-
-const MtDTI& uGUIKeyConfig::cCategoryInfo::getDTI() const {
-    return uGUIKeyConfig::cCategoryInfo::DTI;
-}
-
-MtObject* uGUIKeyConfig::cCategoryInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIKeyConfig::cCategoryInfo;
-}
-
-void uGUIKeyConfig::cCategoryList::setup(uGUIKeyConfig& owner, uGUIKeyConfig::CategoryItems& items) {
-    cGUIObjPolygon* obj_mask_center = nullptr;
-    owner.getCastObject(obj_mask_center, 9, 2);
-    cGUIInstAnimation* inst_scr_bar = nullptr;
-    owner.getCastInstance(inst_scr_bar, 14);
-    cGUIInstNull* inst_null_scroll = nullptr;
-    owner.getCastInstance(inst_null_scroll, 8);
-    if (obj_mask_center != nullptr && inst_scr_bar != nullptr && inst_null_scroll != nullptr) {
-        mScrollList.mpOwner = &owner;
-        mScrollList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIKeyConfig::showCategoryListItem);
-        mScrollList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIKeyConfig::hideCategoryListItem);
-        mScrollList.cScrollCtrl::setup(&owner, inst_scr_bar, inst_null_scroll, obj_mask_center);
-        if (inst_scr_bar != nullptr) {
-            inst_scr_bar->setVisible(false);
-        }
-        mScrollList.setSeqChangeCallSetupFunc(true);
-        mScrollList.setDirectPosSet(true);
-        mMaskHeight = obj_mask_center->getSize().y;
-    }
-    {
-        cGUIInstAnimation* inst_cursor = nullptr;
-        owner.getCastInstance(inst_cursor, 10);
-        const s32 cursor_w = owner.getVariableInitParamS32FromId(11);
-        const s32 cursor_h = owner.getVariableInitParamS32FromId(22);
-        MtFloat2 cursor_size(cursor_w, cursor_h);
-        mScrollList.setupCursor(inst_cursor, cursor_size, 0.0f);
-        mItemSpacing = owner.getVariableInitParamS32FromId(1);
-    }
-    {
-        cGUIInstNull* inst_null_list = nullptr;
-        owner.getCastInstance(inst_null_list, 11);
-        if (inst_null_list != nullptr) {
-            for (u32 i = 0; i < CATEGORY_ITEM_NUM_MAX; i++) {
-                cCategoryItem& item = items[i];
-                item.setup(owner, inst_null_list);
-                mScrollList.addItem(&item);
-            }
-            cGUIUtility::setVisible(inst_null_list, false);
-            cGUIUtility::setExecute(inst_null_list, false);
-        }
-    }
-    reset(0);
-}
-
-void uGUIKeyConfig::cCategoryList::setName(u32 itemIndex, MT_CTSTR name) {
-    cCategoryInfo* const info = static_cast<cCategoryInfo*>(itemIndex < mScrollList.mInfoArray.length() ? mScrollList.mInfoArray[itemIndex] : nullptr);
-    if (info == nullptr) {
-        return;
-    }
-    
-    // workaround
-    char* const t3 = const_cast<char*>(info->getName());
-    const size_t t4 = 0x28;
-    if (name != nullptr) {
-        if (name != t3) {
-            s32 t1 = static_cast<s32>(strlen(name));
-            t1 = t1 <= static_cast<s32>(sizeof(nGUIKeyConfig::CategoryName::mStr) - 1)
-                ? t1 : static_cast<s32>(sizeof(nGUIKeyConfig::CategoryName::mStr) - 1);
-            *reinterpret_cast<u32*>(reinterpret_cast<char*>(info) + t4) = t1;
-            if (t1 != 0) {
-                memcpy(t3, name, static_cast<u32>(t1));
-                reinterpret_cast<char*>(reinterpret_cast<size_t>(info) + static_cast<u32>(t1))[t4 + sizeof(u32)] = 0;
-            } else {
-                t3[0] = 0;
-            }
-        }
-    } else {
-        t3[0] = 0;
-        *reinterpret_cast<u32*>(reinterpret_cast<char*>(info) + t4) = 0;
-    }
-    
-    cCategoryItem* const item = static_cast<cCategoryItem*>(info->mpItem);
-    if (item != nullptr) {
-        // workaround
-        const size_t t5 = 0x60;
-        cGUIObjMessage* const t2 = *reinterpret_cast<cGUIObjMessage* const*>(reinterpret_cast<const char*>(item) + t5);
-        if (t2 != nullptr && name != nullptr && name[0] != 0) {
-            t2->setMessage(name, static_cast<u32>(strlen(name)));
-        }
-    }
-}
-
 void uGUIKeyConfig::cCategoryList::applyFocusToScrollList(bool isFocus) {
     mScrollList.setFocusCursor(isFocus);
     mScrollList.mIsDecide = !isFocus;
@@ -1321,26 +1123,44 @@ void uGUIKeyConfig::cCategoryList::applyFocusToScrollList(bool isFocus) {
     }
 }
 
-void uGUIKeyConfig::cList::reset(s32 currentPos) {
-    applyFocusToScrollList(mIsFocus);
-    mScrollList.setupList(mMaskHeight, mMaskHeight, 0.0f, mMaskHeight, currentPos, 0.0f, true);
+MtObject* uGUIKeyConfig::cKeyInfo::MyDTI::newInstance() const {
+    uGUIKeyConfig::cKeyInfo* t1 = static_cast<uGUIKeyConfig::cKeyInfo*>(
+        MtMemoryAllocator::getAllocator(uGUIKeyConfig::cKeyInfo::DTI)->memAlloc(
+            sizeof(uGUIKeyConfig::cKeyInfo), 16u, uGUIKeyConfig::cKeyInfo::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUIKeyConfig::cKeyInfo(*t1);
+    return t1;
 }
 
-void uGUIKeyConfig::cList::applyFocusToScrollList(bool isFocus) {
-    mScrollList.mIsDecide = !isFocus;
-    mScrollList.setListFocus(false);
-    if (mScrollList.mpOwner != nullptr) {
-        u32 t0 = mScrollList.mpOwner->getBasePointerPriority();
-        mScrollList.mIsAutoDispPointer = isFocus;
-        mScrollList.mPointerPrio = t0;
-    } else {
-        mScrollList.mIsAutoDispPointer = isFocus;
-        mScrollList.mPointerPrio = 10;
+MtObject* uGUIKeyConfig::cKeyItem::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+MtObject* uGUIKeyConfig::cKeySettingInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIKeyConfig::cKeySettingInfo;
+}
+
+void uGUIKeyConfig::cKeySettingInfo::addMouseTouchList(cControl* control, s32 pos) {
+    if (mpItem == nullptr) {
+        return;
     }
+    if (control == nullptr) {
+        return;
+    }
+    control->addMouseTouchListLight(mpItem->mpInstMouseCollision, mpItem->mpObjMouseCollision, pos, 1);
 }
 
-const MtDTI& uGUIKeyConfig::cKeySettingItem::getDTI() const {
-    return uGUIKeyConfig::cKeySettingItem::DTI;
+MtObject* uGUIKeyConfig::cKeySettingItem::MyDTI::newInstance() const {
+    return new (16u) uGUIKeyConfig::cKeySettingItem;
 }
 
 void uGUIKeyConfig::cKeySettingItem::setup(uGUIKeyConfig& owner, cGUIInstNull* inst_null) {
@@ -1537,9 +1357,41 @@ void uGUIKeyConfig::cKeySettingItem::setup(uGUIKeyConfig& owner, cGUIInstNull* i
     }
 }
 
-__attribute__((weak)) void uGUIKeyConfig::cKeySettingItem::show(uGUIKeyConfig::cKeyInfo* info) {
-    DDON_STUB("uGUIKeyConfig::cKeySettingItem::show")
-    /* stub */
+void uGUIKeyConfig::cKeySettingItem::show(uGUIKeyConfig::cKeyInfo* info) {
+    uGUIKeyConfig::cKeySettingInfo* const setting_info = static_cast<uGUIKeyConfig::cKeySettingInfo*>(info);
+    if (setting_info != nullptr) {
+        const s32 serial_number = setting_info->getSerialNumber();
+        setSerialNumber(serial_number);
+        const nGUIKeyConfig::Key key = setting_info->getKey();
+        setKey(key);
+        const s32 group_id = setting_info->mGroupId;
+        const MT_CTSTR group_name = setting_info->getGroupName();
+        setGroup(group_id, group_name);
+        const MT_CTSTR detail = setting_info->getDetail();
+        setDetail(detail);
+        const nGUIKeyConfig::KEY_STATE state = setting_info->mState;
+        bool is_input = setting_info->mIsInput;
+        setState(state, is_input);
+        cGUIUtility::setPosY(mpINST_Null_keylist, info->mMouseTopPos);
+        cGUIUtility::setVisible(mpINST_Null_keylist, true);
+    }
+}
+
+void uGUIKeyConfig::cKeySettingItem::setKey(nGUIKeyConfig::Key key) {
+    MtStringEx<64> tag;
+    if (key.isValid()) {
+        if (key.isShift()) {
+            tag = "<ICON KB_SHIFT>";
+        } else if (key.isCtrl()) {
+            tag = "<ICON KB_CTRL>";
+        } else if (key.isAlt()) {
+            tag = "<ICON KB_ALT>";
+        }
+        tag += cGUIUtility::getRawKeyIconTag(key.mType);
+    } else {
+        tag = "<ICON KB_BLANK>";
+    }
+    cGUIUtility::setMessage(mpOBJ_msg_fix_key_icon_m_key, tag);
 }
 
 void uGUIKeyConfig::cKeySettingItem::hide() {
@@ -1561,86 +1413,28 @@ void uGUIKeyConfig::cKeySettingItem::hide() {
     mpINST_Null_keylist->setVisible(false);
 }
 
-void uGUIKeyConfig::cKeySettingItem::setKey(nGUIKeyConfig::Key key) {
-    MtStringEx<64> tag;
-    if (key.isValid()) {
-        if (key.isShift()) {
-            tag = "<ICON KB_SHIFT>";
-        } else if (key.isCtrl()) {
-            tag = "<ICON KB_CTRL>";
-        } else if (key.isAlt()) {
-            tag = "<ICON KB_ALT>";
-        }
-        tag += cGUIUtility::getRawKeyIconTag(key.mType);
-    } else {
-        tag = "<ICON KB_BLANK>";
-    }
-    cGUIUtility::setMessage(mpOBJ_msg_fix_key_icon_m_key, tag);
+const MtDTI& uGUIKeyConfig::cKeySettingItem::getDTI() const {
+    return uGUIKeyConfig::cKeySettingItem::DTI;
 }
 
-MtObject* uGUIKeyConfig::cKeySettingItem::MyDTI::newInstance() const {
-    return new (16u) uGUIKeyConfig::cKeySettingItem;
-}
-
-MtObject* uGUIKeyConfig::cKeyItem::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-const MtDTI& uGUIKeyConfig::cKeyInfo::getDTI() const {
-    return uGUIKeyConfig::cKeyInfo::DTI;
-}
-
-MtObject* uGUIKeyConfig::cKeyInfo::MyDTI::newInstance() const {
-    uGUIKeyConfig::cKeyInfo* t1 = static_cast<uGUIKeyConfig::cKeyInfo*>(
-        MtMemoryAllocator::getAllocator(uGUIKeyConfig::cKeyInfo::DTI)->memAlloc(
-            sizeof(uGUIKeyConfig::cKeyInfo), 16u, uGUIKeyConfig::cKeyInfo::DTI.getID()));
-    t1->mIsMouseCheck = false;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mpItem = nullptr;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    new (t1) uGUIKeyConfig::cKeyInfo(*t1);
-    return t1;
-}
-
-void uGUIKeyConfig::cKeyList::reset(s32 currentPos) {
-    applyFocusToScrollList(mIsFocus);
-    mScrollList.setupList(mMaskHeight, mMaskHeight, 0.0f, mMaskHeight, currentPos, 0.0f, true);
-    cVerticalList* t0 = mScrollList.getCtrl();
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->messageEvent[36] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIKeyConfig::evCtrlScrollListKeyMouseOver);
-    t0->mpMessageEventData[36] = static_cast<void*>(&mScrollList);
-    t0->mAutoDispatch = true;
-}
-
-__attribute__((weak)) void uGUIKeyConfig::cKeyList::setup(uGUIKeyConfig& owner, uGUIKeyConfig::KeySettingItems& keySettingItems) {
-    DDON_STUB("uGUIKeyConfig::cKeyList::setup")
-    /* stub */
+const MtDTI& uGUIKeyConfig::getDTI() const {
+    return uGUIKeyConfig::DTI;
 }
 
 const MtDTI& uGUIKeyConfig::cKeySettingInfo::getDTI() const {
     return uGUIKeyConfig::cKeySettingInfo::DTI;
 }
 
-void uGUIKeyConfig::cKeySettingInfo::addMouseTouchList(cControl* control, s32 pos) {
-    if (mpItem == nullptr) {
-        return;
-    }
-    if (control == nullptr) {
-        return;
-    }
-    control->addMouseTouchListLight(mpItem->mpInstMouseCollision, mpItem->mpObjMouseCollision, pos, 1);
+const MtDTI& uGUIKeyConfig::cCategoryInfo::getDTI() const {
+    return uGUIKeyConfig::cCategoryInfo::DTI;
 }
 
-MtObject* uGUIKeyConfig::cKeySettingInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIKeyConfig::cKeySettingInfo;
+const MtDTI& uGUIKeyConfig::cCategoryItem::getDTI() const {
+    return uGUIKeyConfig::cCategoryItem::DTI;
+}
+
+const MtDTI& uGUIKeyConfig::cKeyInfo::getDTI() const {
+    return uGUIKeyConfig::cKeyInfo::DTI;
 }
 
 inline uGUIKeyConfig::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1670,6 +1464,11 @@ uGUIKeyConfig::cKeySettingInfo::MyDTI uGUIKeyConfig::cKeySettingInfo::DTI("uGUIK
 inline uGUIKeyConfig::cKeySettingItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIKeyConfig::cKeySettingItem::MyDTI uGUIKeyConfig::cKeySettingItem::DTI("uGUIKeyConfig::cKeySettingItem", &::uGUIKeyConfig::cKeyItem::DTI, 168ul, 0u, 0u);
+
+inline u32 uGUIKeyConfig::cKeySettingInfo::getOption() const {
+    // unproven
+    return mOption;
+}
 
 inline bool uGUIKeyConfig::cKeySettingInfo::isInput() const {
     // unproven

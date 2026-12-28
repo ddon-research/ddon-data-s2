@@ -15,6 +15,7 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "cpJob03.h"
 #include "cpObjCollision.h"
 #include "cpWorkRate.h"
 #include "../../generated/shared/nDDOMath.h"
@@ -35,11 +36,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uAimCheck::getDTI() const {
-    return uAimCheck::DTI;
+inline uAimCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uAimCheck::MyDTI uAimCheck::DTI("uAimCheck", &::uDDOModel::DTI, 9472ul, 0u, 0u);
+
+MtObject* uAimCheck::MyDTI::newInstance() const {
+    return new (16u) uAimCheck;
 }
 
 uAimCheck::~uAimCheck() {
+}
+
+__attribute__((weak)) void uAimCheck::createComponent() {
+    DDON_STUB("uAimCheck::createComponent")
+    /* stub */
 }
 
 void uAimCheck::setup() {
@@ -59,9 +69,49 @@ void uAimCheck::kill() {
     mpOwner->getObjCollisionPtr()->killNode(mpNode);
 }
 
-__attribute__((weak)) void uAimCheck::createComponent() {
-    DDON_STUB("uAimCheck::createComponent")
+void uAimCheck::updatePtr() {
+    if (mpTarget == nullptr) {
+        return;
+    }
+    if (mpTarget->isEnable()) {
+        return;
+    }
+    mpTarget = nullptr;
+}
+
+__attribute__((weak)) void uAimCheck::update() {
+    DDON_STUB("uAimCheck::update")
     /* stub */
+}
+
+void uAimCheck::setCollision() {
+    if (mpNode != nullptr) {
+        if (mAimType == AIM_CAMERA) {
+            MtCapsule cap;
+            cap.p0 = mAimOfs0;
+            cap.p1 = mAimOfs1;
+            cap.r = mAimRad * mRadiusRate;
+            uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+            MtVector3 pos(mPos);
+            if (pCamera != nullptr) {
+                pos = pCamera->getCameraPos();
+            }
+            MtMatrix mat;
+            mat.setRotateQuaternion(mQuat);
+            mat.setPos(pos);
+            cap.p0 = cap.p0.transformCoord(mat);
+            cap.p1 = cap.p1.transformCoord(mat);
+            mpNode->setCapsule(0, cap);
+        } else if (mAimType == AIM_FALL_SHOT) {
+            MtCapsule cap;
+            cap.p0 = mpOwner->mpJob03->getShotUpShotPos();
+            cap.p1 = mpOwner->mpJob03->getShotUpTargetPos();
+            cap.r = mAimRad * mRadiusRate;
+            mpNode->setCapsule(0, cap);
+        }
+    }
+    mHitCnt = 0;
+    mPrioDot = -1.0f;
 }
 
 void uAimCheck::callbackAttackTest(cHitInfo* pHitInfo) {
@@ -141,31 +191,7 @@ void uAimCheck::initAim(uAimCheck::AIM_TYPE type, const MtVector3& ofs0, const M
     }
 }
 
-void uAimCheck::updatePtr() {
-    if (mpTarget == nullptr) {
-        return;
-    }
-    if (mpTarget->isEnable()) {
-        return;
-    }
-    mpTarget = nullptr;
-}
-
-__attribute__((weak)) void uAimCheck::update() {
-    DDON_STUB("uAimCheck::update")
-    /* stub */
-}
-
-__attribute__((weak)) void uAimCheck::setCollision() {
-    DDON_STUB("uAimCheck::setCollision")
-    /* stub */
-}
-
-inline uAimCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uAimCheck::MyDTI uAimCheck::DTI("uAimCheck", &::uDDOModel::DTI, 9472ul, 0u, 0u);
-
-MtObject* uAimCheck::MyDTI::newInstance() const {
-    return new (16u) uAimCheck;
+const MtDTI& uAimCheck::getDTI() const {
+    return uAimCheck::DTI;
 }
 

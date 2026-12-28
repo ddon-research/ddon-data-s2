@@ -40,8 +40,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpTalkPawn::getDTI() const {
-    return cpTalkPawn::DTI;
+inline cpTalkPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpTalkPawn::MyDTI cpTalkPawn::DTI("cpTalkPawn", &::cpTalk::DTI, 1048ul, 0u, 0u);
+
+__attribute__((flatten)) MtObject* cpTalkPawn::MyDTI::newInstance() const {
+    return new (16u) cpTalkPawn;
 }
 
 void* cpTalkPawn::operator new(size_t sz, u32 align) {
@@ -54,35 +58,6 @@ void cpTalkPawn::loadMsgData() {
     if (loadMsgData(mTalkMsgData, path.ptr(), true)) {
         mSetupMsgFlag |= 1u;
     }
-}
-
-__attribute__((weak)) void cpTalkPawn::chageMsgData() {
-    DDON_STUB("cpTalkPawn::chageMsgData")
-    /* stub */
-}
-
-bool cpTalkPawn::loadMsgArcStage(TICKET& ticket, u32 StageNo) {
-    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
-        return false;
-    }
-    bool ret = false;
-    for (u32 i = 0; i < mStageFeatureNum; ++i) {
-        MtString name;
-        name.format("pt_feature%04d_persona%02d", static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageFeature(i), mPersonality);
-        if (ticket != sArchiveManager::INVALID_TICKET && sArchiveManager::getInstance()->isEnableArcTag(rArchiveListArray::convTagId(name.ptr()))) {
-            sArchiveManager::getInstance()->addTagEx(ticket, rArchiveListArray::convTagId(name.ptr()));
-            ret = true;
-        }
-    }
-    if (ret) {
-        sArchiveManager::getInstance()->attestationTicket(ticket);
-        return true;
-    }
-    if (ticket != sArchiveManager::INVALID_TICKET) {
-        sArchiveManager::getInstance()->returnTicket(ticket);
-        ticket = sArchiveManager::INVALID_TICKET;
-    }
-    return false;
 }
 
 bool cpTalkPawn::loadMsgData(cTalkMsgData& msgData, MT_CTSTR path, bool isLoadMsg) {
@@ -116,9 +91,128 @@ bool cpTalkPawn::loadMsgData(cTalkMsgData& msgData, MT_CTSTR path, bool isLoadMs
     return ret;
 }
 
-__attribute__((weak)) cTalkMsgData& cpTalkPawn::setupMsgData() {
-    DDON_STUB("cpTalkPawn::setupMsgData")
-    __builtin_unreachable();
+void cpTalkPawn::chageMsgData() {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return;
+    }
+    switch (mRnoChange) {
+    case CHG_RNO_INIT:
+        if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageFeatureNum() == 0) {
+            mRnoChange = CHG_RNO_CHECK_AREA;
+        } else {
+            mStageFeatureNum = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageFeatureNum();
+            mRnoChange = CHG_RNO_LOAD_STAGE;
+        }
+        break;
+    case CHG_RNO_LOAD_STAGE:
+        mArcTicketStage = sArchiveManager::getInstance()->IssueTicket();
+        if (mArcTicketStage != sArchiveManager::INVALID_TICKET) {
+            if (loadMsgArcStage(mArcTicketStage, 0)) {
+                mRnoChange = CHG_RNO_WAIT_STAGE;
+            } else {
+                if (mArcTicketStage != sArchiveManager::INVALID_TICKET) {
+                    sArchiveManager::getInstance()->returnTicket(mArcTicketStage);
+                    mArcTicketStage = sArchiveManager::INVALID_TICKET;
+                }
+                mRnoChange = CHG_RNO_CHECK_AREA;
+            }
+        } else {
+            mRnoChange = CHG_RNO_FINISH;
+        }
+        break;
+    case CHG_RNO_WAIT_STAGE:
+        if (mArcTicketStage != sArchiveManager::INVALID_TICKET && !sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicketStage)) {
+            break;
+        }
+        for (u32 i = 0; i < mStageFeatureNum; ++i) {
+            MtString path;
+            path.format("pt_feature%04d_persona%02d", static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageFeature(i), mPersonality);
+            if (loadMsgData(mTalkMsgDataStage[i], path.ptr(), true)) {
+                mSetupMsgFlag |= 2;
+            }
+        }
+        if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isField()) {
+            mRnoChange = CHG_RNO_CHECK_AREA;
+        } else {
+            mRnoChange = CHG_RNO_FINISH;
+        }
+        break;
+    case CHG_RNO_FINISH:
+        break;
+    case CHG_RNO_CHECK_AREA:
+        if (!static_cast<aStage*>(sArea::getInstance()->getArea(2))->isLestaniaStage()) {
+            mRnoChange = CHG_RNO_FINISH;
+        } else if (mChkTimer <= 0.0f) {
+            mChkTimer = sMain::getInstance()->getFps();
+            u32 areaNo = sGame::getInstance()->getArea(nullptr);
+            if (areaNo != mAreaNo) {
+                mAreaNo = areaNo;
+                mRnoChange = CHG_RNO_LOAD_AREA;
+            }
+        } else {
+            mChkTimer -= sMain::getInstance()->getDeltaTime();
+        }
+        break;
+    case CHG_RNO_LOAD_AREA:
+        resetMsgData(MSG_TYPE_AREA);
+        mArcTicketArea = sArchiveManager::getInstance()->IssueTicket();
+        if (mArcTicketArea != sArchiveManager::INVALID_TICKET) {
+            MtString arcName;
+            arcName.format("pt_feature%04d_persona%02d", mAreaNo, mPersonality);
+            if (loadMsgArc(mArcTicketArea, arcName.ptr())) {
+                mRnoChange = CHG_RNO_WAIT_AREA;
+            } else {
+                if (mArcTicketArea != sArchiveManager::INVALID_TICKET) {
+                    sArchiveManager::getInstance()->returnTicket(mArcTicketArea);
+                    mArcTicketArea = sArchiveManager::INVALID_TICKET;
+                }
+                mRnoChange = CHG_RNO_END;
+            }
+        } else {
+            mRnoChange = CHG_RNO_END;
+        }
+        break;
+    case CHG_RNO_WAIT_AREA:
+        if (mArcTicketArea != sArchiveManager::INVALID_TICKET && !sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicketArea)) {
+            break;
+        }
+        {
+            MtString path;
+            path.format("pt_feature%04d_persona%02d", mAreaNo, mPersonality);
+            if (loadMsgData(mTalkMsgDataArea, path.ptr(), true)) {
+                mSetupMsgFlag |= 4;
+            }
+            mRnoChange = CHG_RNO_END;
+        }
+        break;
+    case CHG_RNO_END:
+        mRnoChange = CHG_RNO_CHECK_AREA;
+        break;
+    }
+}
+
+bool cpTalkPawn::loadMsgArcStage(TICKET& ticket, u32 StageNo) {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return false;
+    }
+    bool ret = false;
+    for (u32 i = 0; i < mStageFeatureNum; ++i) {
+        MtString name;
+        name.format("pt_feature%04d_persona%02d", static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageFeature(i), mPersonality);
+        if (ticket != sArchiveManager::INVALID_TICKET && sArchiveManager::getInstance()->isEnableArcTag(rArchiveListArray::convTagId(name.ptr()))) {
+            sArchiveManager::getInstance()->addTagEx(ticket, rArchiveListArray::convTagId(name.ptr()));
+            ret = true;
+        }
+    }
+    if (ret) {
+        sArchiveManager::getInstance()->attestationTicket(ticket);
+        return true;
+    }
+    if (ticket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(ticket);
+        ticket = sArchiveManager::INVALID_TICKET;
+    }
+    return false;
 }
 
 __attribute__((weak)) cTalkMsgData& cpTalkPawn::getTalkMsgData(u32 type) {
@@ -130,54 +224,6 @@ __attribute__((weak)) cTalkMsgData& cpTalkPawn::getTalkMsgData(u32 type) {
         }
     } else {
         return mTalkMsgDataArea;
-    }
-}
-
-cTalkMsgData& cpTalkPawn::getTalkMsgData() {
-    return this->cpTalkPawn::getTalkMsgData(mMsgType);
-}
-
-void cpTalkPawn::loadSoundData() {
-    if (mprPawnTalkSoundStreamResource != nullptr) {
-        mprPawnTalkSoundStreamResource->release();
-        mprPawnTalkSoundStreamResource = nullptr;
-    }
-    if (mpOwner != nullptr) {
-        const MtDTI& t0 = mpOwner->getDTI();
-        MT_CTSTR v0_1 = uHuman::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                if (mpOwner != nullptr) {
-                    cContextInstance* t1 = static_cast<uDDOModel*>(mpOwner)->getContextInst();
-                    u32 t2 = cContextInterface::getSex(static_cast<const cContextInstHm*>(t1));
-                    u8 t3 = cContextInterface::getVoice(static_cast<const cContextInstHm*>(t1));
-                    mVoicePitch = cContextInterface::getVoicePitch(static_cast<const cContextInstHm*>(t1));
-                    ARC_TAGID t4 = static_cast<sSoundExt*>(sSound::getInstance())->createPawnTalkVoiceArcTag(t2, t3);
-                    sArchiveManager* t5 = sArchiveManager::getInstance();
-                    cResource* t6 = t5->createRes(t4, rArchiveListArray::convSearchId("RES_ID_PW_TALK_VO"), 1u, false);
-                    if (t6 != nullptr) {
-                        t6->addRef();
-                        mprPawnTalkSoundStreamResource = static_cast<rSoundStreamRequest*>(t6);
-                        t6->release();
-                    }
-                }
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void cpTalkPawn::requestPawnTalkVoice() {
-    if (this->mprPawnTalkSoundStreamResource != nullptr) {
-        s32 pitch = this->mVoicePitch / 2;
-        u32 req_no = MtRandom::instance.randomU32() % 11u + 1u;
-        static_cast<sSoundExt*>(sSound::getInstance())->requestVoice(2u, this->mprPawnTalkSoundStreamResource, req_no, reinterpret_cast<uintptr>(this), pitch);
     }
 }
 
@@ -236,11 +282,60 @@ void cpTalkPawn::setTouch(uDDOModel* pUnit) {
     }
 }
 
-inline cpTalkPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) cTalkMsgData& cpTalkPawn::setupMsgData() {
+    DDON_STUB("cpTalkPawn::setupMsgData")
+    __builtin_unreachable();
+}
 
-cpTalkPawn::MyDTI cpTalkPawn::DTI("cpTalkPawn", &::cpTalk::DTI, 1048ul, 0u, 0u);
+void cpTalkPawn::loadSoundData() {
+    if (mprPawnTalkSoundStreamResource != nullptr) {
+        mprPawnTalkSoundStreamResource->release();
+        mprPawnTalkSoundStreamResource = nullptr;
+    }
+    if (mpOwner != nullptr) {
+        const MtDTI& t0 = mpOwner->getDTI();
+        MT_CTSTR v0_1 = uHuman::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                if (mpOwner != nullptr) {
+                    cContextInstance* t1 = static_cast<uDDOModel*>(mpOwner)->getContextInst();
+                    u32 t2 = cContextInterface::getSex(static_cast<const cContextInstHm*>(t1));
+                    u8 t3 = cContextInterface::getVoice(static_cast<const cContextInstHm*>(t1));
+                    mVoicePitch = cContextInterface::getVoicePitch(static_cast<const cContextInstHm*>(t1));
+                    ARC_TAGID t4 = static_cast<sSoundExt*>(sSound::getInstance())->createPawnTalkVoiceArcTag(t2, t3);
+                    sArchiveManager* t5 = sArchiveManager::getInstance();
+                    cResource* t6 = t5->createRes(t4, rArchiveListArray::convSearchId("RES_ID_PW_TALK_VO"), 1u, false);
+                    if (t6 != nullptr) {
+                        t6->addRef();
+                        mprPawnTalkSoundStreamResource = static_cast<rSoundStreamRequest*>(t6);
+                        t6->release();
+                    }
+                }
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+}
 
-__attribute__((flatten)) MtObject* cpTalkPawn::MyDTI::newInstance() const {
-    return new (16u) cpTalkPawn;
+void cpTalkPawn::requestPawnTalkVoice() {
+    if (this->mprPawnTalkSoundStreamResource != nullptr) {
+        s32 pitch = this->mVoicePitch / 2;
+        u32 req_no = MtRandom::instance.randomU32() % 11u + 1u;
+        static_cast<sSoundExt*>(sSound::getInstance())->requestVoice(2u, this->mprPawnTalkSoundStreamResource, req_no, reinterpret_cast<uintptr>(this), pitch);
+    }
+}
+
+const MtDTI& cpTalkPawn::getDTI() const {
+    return cpTalkPawn::DTI;
+}
+
+cTalkMsgData& cpTalkPawn::getTalkMsgData() {
+    return this->cpTalkPawn::getTalkMsgData(mMsgType);
 }
 

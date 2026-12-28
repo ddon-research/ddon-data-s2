@@ -31,8 +31,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpErosionEnemyBase::getDTI() const {
-    return cpErosionEnemyBase::DTI;
+inline cpErosionEnemyBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpErosionEnemyBase::MyDTI cpErosionEnemyBase::DTI("cpErosionEnemyBase", &::cpComponent::DTI, 168ul, 0u, 1u);
+
+MtObject* cpErosionEnemyBase::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cpErosionEnemyBase::cpErosionEnemyBase() {
@@ -112,9 +116,25 @@ void cpErosionEnemyBase::kill() {
     }
 }
 
+void cpErosionEnemyBase::killErosionLinpunNode() {
+    if (mpErosionLinpunNode != nullptr) {
+        mpEnemy->getObjCollisionPtr()->killNode(mpErosionLinpunNode);
+    }
+    mpErosionLinpunNode = nullptr;
+}
+
 void cpErosionEnemyBase::setOwner(MtObject* pOwner) {
     mpOwner = pOwner;
     mpEnemy = static_cast<uCharacter*>(pOwner);
+}
+
+void cpErosionEnemyBase::setupBeforeContext(bool initSet) {
+    sEffect* t0 = sEffect::getInstance();
+    if (mpEnemy->mpEffectProvider != nullptr) {
+        mLinpunEpvIndexNo = static_cast<sEffectExt*>(t0)->getErosionScalesEpvIndex(mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL));
+    } else {
+        mLinpunEpvIndexNo = static_cast<sEffectExt*>(t0)->getErosionScalesEpvIndex(static_cast<rEffectProvider*>(nullptr));
+    }
 }
 
 void cpErosionEnemyBase::update() {
@@ -133,6 +153,24 @@ void cpErosionEnemyBase::update() {
     }
 }
 
+bool cpErosionEnemyBase::reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet, bool isForce) {
+    if (!isForce) {
+        if (mErosionStatus == nErosionEnemyBase::EROSION_STATUS_CANCEL) {
+            return false;
+        }
+    }
+    callbackChangeErosionCurrentLevel(level, oldLevel, initSet);
+    return true;
+}
+
+nErosionEnemyBase::EROSION_LEVEL cpErosionEnemyBase::getErosionCurrentLevel() const {
+    return mErosionCurrentLevel;
+}
+
+nErosionEnemyBase::EROSION_LEVEL cpErosionEnemyBase::getErosionRealLevel() const {
+    return mErosionRealLevel;
+}
+
 void cpErosionEnemyBase::updatePtr() {
     this->cpComponent::updatePtr();
     if (mpEnemy == nullptr) {
@@ -145,15 +183,6 @@ void cpErosionEnemyBase::updatePtr() {
 }
 
 void cpErosionEnemyBase::updateEfcHandle() {
-}
-
-void cpErosionEnemyBase::setupBeforeContext(bool initSet) {
-    sEffect* t0 = sEffect::getInstance();
-    if (mpEnemy->mpEffectProvider != nullptr) {
-        mLinpunEpvIndexNo = static_cast<sEffectExt*>(t0)->getErosionScalesEpvIndex(mpEnemy->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_ORIGINAL));
-    } else {
-        mLinpunEpvIndexNo = static_cast<sEffectExt*>(t0)->getErosionScalesEpvIndex(static_cast<rEffectProvider*>(nullptr));
-    }
 }
 
 bool cpErosionEnemyBase::callbackErosionCancel(cHitInfoAfter* pHitInfo) {
@@ -203,36 +232,6 @@ void cpErosionEnemyBase::setErosionAttackParam(rAttackParam* pRes, nErosionEnemy
     }
 }
 
-nErosionEnemyBase::EROSION_LEVEL cpErosionEnemyBase::getErosionCurrentLevel() const {
-    return mErosionCurrentLevel;
-}
-
-nErosionEnemyBase::EROSION_LEVEL cpErosionEnemyBase::getErosionRealLevel() const {
-    return mErosionRealLevel;
-}
-
-bool cpErosionEnemyBase::isEnableErosionRegenerate() const {
-    return false;
-}
-
-bool cpErosionEnemyBase::isErosionRegionActive(nRegionStatus::P_REGION_CATEGORY category) const {
-    return false;
-}
-
-bool cpErosionEnemyBase::isErosionRegionActiveAll() const {
-    return false;
-}
-
-bool cpErosionEnemyBase::reqChangeErosionCurrentLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet, bool isForce) {
-    if (!isForce) {
-        if (mErosionStatus == nErosionEnemyBase::EROSION_STATUS_CANCEL) {
-            return false;
-        }
-    }
-    callbackChangeErosionCurrentLevel(level, oldLevel, initSet);
-    return true;
-}
-
 bool cpErosionEnemyBase::reqChangeErosionRealLevel(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet, bool isForce) {
     callbackChangeErosionRealLevel(level, oldLevel, initSet);
     return true;
@@ -260,18 +259,18 @@ void cpErosionEnemyBase::reqSetSynchronizeEffect(u64 syncFlag, u32 endType, s32 
     mpEnemy->mpEffectStatusManager->onSyncFlag(syncFlag);
 }
 
-void cpErosionEnemyBase::reqEndSynchronizeEffect(s32 indexNo, s32 elementNo) {
-    if (mpEnemy->mpEffectStatusManager == nullptr) {
-        return;
-    }
-    mpEnemy->mpEffectStatusManager->endEffect(indexNo, elementNo);
-}
-
 void cpErosionEnemyBase::reqOnSyncFlag(u64 syncFlag) {
     if (mpEnemy->mpEffectStatusManager == nullptr) {
         return;
     }
     mpEnemy->mpEffectStatusManager->mSyncFlag = syncFlag | mpEnemy->mpEffectStatusManager->mSyncFlag;
+}
+
+void cpErosionEnemyBase::reqEndSynchronizeEffect(s32 indexNo, s32 elementNo) {
+    if (mpEnemy->mpEffectStatusManager == nullptr) {
+        return;
+    }
+    mpEnemy->mpEffectStatusManager->endEffect(indexNo, elementNo);
 }
 
 bool cpErosionEnemyBase::isErosionCancelStatus(bool isCheckOcdCnacel) const {
@@ -290,18 +289,19 @@ bool cpErosionEnemyBase::isErosionCancelStatus(bool isCheckOcdCnacel) const {
     }
 }
 
-void cpErosionEnemyBase::killErosionLinpunNode() {
-    if (mpErosionLinpunNode != nullptr) {
-        mpEnemy->getObjCollisionPtr()->killNode(mpErosionLinpunNode);
-    }
-    mpErosionLinpunNode = nullptr;
+const MtDTI& cpErosionEnemyBase::getDTI() const {
+    return cpErosionEnemyBase::DTI;
 }
 
-inline cpErosionEnemyBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool cpErosionEnemyBase::isEnableErosionRegenerate() const {
+    return false;
+}
 
-cpErosionEnemyBase::MyDTI cpErosionEnemyBase::DTI("cpErosionEnemyBase", &::cpComponent::DTI, 168ul, 0u, 1u);
+bool cpErosionEnemyBase::isErosionRegionActive(nRegionStatus::P_REGION_CATEGORY category) const {
+    return false;
+}
 
-MtObject* cpErosionEnemyBase::MyDTI::newInstance() const {
-    return nullptr;
+bool cpErosionEnemyBase::isErosionRegionActiveAll() const {
+    return false;
 }
 

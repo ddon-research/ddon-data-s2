@@ -312,6 +312,11 @@ inline uGUIPopListDialog::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+template <typename T>
+void uGUIPopListDialog::setFunc(uGUIBase* pUnit, T pFunc, MtObject* pParam) {
+    _setFunc(pUnit, static_cast<DATA_FUNC>(pFunc), pParam);
+}
+
 inline void uGUIPopListDialog::addPos(cGUIObjTexture* pObj, f32 add) {
     if (pObj != nullptr) {
         pObj->setPositionY(pObj->getPositionY() + add);
@@ -324,6 +329,44 @@ inline void uGUIPopListDialog::addSize(cGUIObjTexture* pObj, f32 add) {
         size.y += add;
         pObj->setSize(size);
     }
+}
+
+inline void uGUIPopListDialog::adjustButtonCursor() {
+    mList.mButton[0].setFocus(false);
+    mList.mButton[1].setFocus(false);
+    u32 pos = mpButtonCtrl != nullptr ? mpButtonCtrl->getCurrentPos() : 0;
+    if (pos < 2) {
+        mList.mButton[pos].setFocus(true);
+    }
+}
+
+inline void uGUIPopListDialog::adjustListCursor() {
+    mList.mListCtrl.setListPos(mList.mListCtrl.getCtrl() ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0, false);
+}
+
+inline void uGUIPopListDialog::eventAdjustButtonCursor() {
+    adjustButtonCursor();
+}
+
+inline void uGUIPopListDialog::eventAdjustListCursor() {
+    adjustListCursor();
+}
+
+inline void uGUIPopListDialog::eventDecide() {
+    if (mpFunc && mpFuncUnit) {
+        (mpFuncUnit->*mpFunc)(this, mpFuncParam);
+    }
+    mSelect = SELECT_ID_DECIDE;
+    setFlowId(FLOW_DECIDE);
+}
+
+inline MtAllocator* uGUIPopListDialog::cListInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopListDialog::cListInfo::DTI);
+}
+
+__attribute__((used)) inline uGUIPopListDialog::stList::stList() : mpObjPolyMask(nullptr), mpInstNull(nullptr) {
+    // unproven
 }
 
 inline uGUIPopListDialog::stMain::stMain() {

@@ -329,10 +329,15 @@ inline f32 sUnitManager::cLODDistData::getMed() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "nLayout.h"
 
 template <typename T>
 T* sUnitManager::getUnit(u32 index) {
     return static_cast<T*>(getUnitDTI(T::DTI, index));
+}
+
+inline bool sUnitManager::compareLayoutID(nLayout::stLayoutID l, nLayout::stLayoutID r) {
+    return l == r;
 }
 
 inline MtObject* sUnitManager::getUnitDTI(MtDTI& dti, u32 index) {
@@ -348,6 +353,9 @@ inline MtObject* sUnitManager::getUnitDTI(MtDTI& dti, u32 index) {
 }
 
 inline estUnitType<uBaseModel, void> sUnitManager::getUnitDirect(u32 index) {
+    if (index >= getUnitNum()) {
+        return nullptr;
+    }
     return mRefArray[index];
 }
 

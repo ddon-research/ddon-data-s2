@@ -23,172 +23,21 @@ inline void* rSoundRequest::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memAlloc(sz, align, rSoundRequest::DTI.mID);
 }
 
-void rSoundRequest::usage() {
+inline rSoundRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundRequest::MyDTI rSoundRequest::DTI("rSoundRequest", &::cResource::DTI, 232ul, 0u, 0u);
+
+MtObject* rSoundRequest::MyDTI::newInstance() const {
+    return new (16u) rSoundRequest;
 }
 
-const MtDTI& rSoundRequest::getDTI() const {
-    return rSoundRequest::DTI;
+void rSoundRequest::usage() {
 }
 
 rSoundRequest::~rSoundRequest() {
     u16* t0 = mpReqNoToIndexTbl;
     MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memFree(static_cast<void*>(t0));
     freeMemory();
-}
-
-bool rSoundRequest::load(MtStream& in) {
-    freeMemory();
-    MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
-    u32 size = r.getLength();
-    mpRawData = static_cast<u8*>(memAlloc(size, 16u));
-    if (mpRawData == nullptr) {
-        return false;
-    }
-    r.read(mpRawData, size);
-    ReadHeader* header = reinterpret_cast<ReadHeader*>(mpRawData);
-    if (header->Magic != NativeFileMagic) {
-        freeMemory();
-        return false;
-    }
-    if (header->Version != NativeFileVersion) {
-        freeMemory();
-        return false;
-    }
-    setup();
-    return createReqNoToIndexTbl();
-}
-
-bool rSoundRequest::save(MtStream& out) {
-    if (mElementNum != 0) {
-        MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
-        WriteHeader header;
-        header.Magic = NativeFileMagic;
-        header.Version = NativeFileVersion;
-        header.numElement = mElementNum;
-        header.padding = 0;
-        header.numSpeakerSet = mSpeakerSetNum;
-        header.numSpeaker = mSpeakerNum;
-        header.numDirectionalCurve = mDirectionalCurveNum;
-        header.numDirectionalCurveElement = mDirectionalCurveElementNum;
-        w.write(&header, sizeof(header));
-        w.writeLabel(mpElement);
-        if (mpSpeakerSets != nullptr) {
-            w.writeLabel(mpSpeakerSets);
-        } else {
-            w.writeSPtr(-1);
-        }
-        if (mpSpeakers != nullptr) {
-            w.writeLabel(mpSpeakers);
-        } else {
-            w.writeSPtr(-1);
-        }
-        if (mpDirectionalCurves != nullptr) {
-            w.writeLabel(mpDirectionalCurves);
-        } else {
-            w.writeSPtr(-1);
-        }
-        if (mpDirectionalCurveElements != nullptr) {
-            w.writeLabel(mpDirectionalCurveElements);
-        } else {
-            w.writeSPtr(-1);
-        }
-        for (u32 i = 0; i < mElementNum; i++) {
-            Element elm = mpElement[i];
-            elm.mpBank = nullptr;
-            elm.mpSpeakerSet = nullptr;
-            elm.mpPackage = nullptr;
-            w.write(&elm, sizeof(elm));
-        }
-        w.addLabel(mpElement);
-        for (u32 i = 0; i < mBankList.size(); i++) {
-            rSoundBank* pBnk = static_cast<rSoundBank*>(mBankList.mpArray[static_cast<s32>(i)]);
-            w.writeLabel(pBnk);
-        }
-        for (u32 i = 0; i < mBankList.size(); i++) {
-            rSoundBank* pBnk = static_cast<rSoundBank*>(mBankList.mpArray[static_cast<s32>(i)]);
-            w.addLabel(pBnk);
-            w.write(pBnk->getPath(), strlen(pBnk->getPath()) + 1);
-        }
-        w.align(16u);
-        if (mpSpeakerSets != nullptr) {
-            w.addLabel(mpSpeakerSets);
-            rSoundSpeakerSetXml::SpeakerSet* pspk_set = static_cast<rSoundSpeakerSetXml::SpeakerSet*>(mpSpeakerSets);
-            for (u32 i = 0; i < mSpeakerSetNum; i++, pspk_set++) {
-                w.writeU32(pspk_set->mCoordinate);
-                w.writeU32(pspk_set->mSpeakerNum);
-                if (pspk_set->mpSpeaker != nullptr) {
-                    w.writeSPtr(pspk_set->mpSpeaker - static_cast<rSoundSpeakerSetXml::Speaker*>(mpSpeakers));
-                } else {
-                    w.writeSPtr(-1);
-                }
-            }
-        }
-        if (mpSpeakers != nullptr) {
-            w.addLabel(mpSpeakers);
-            rSoundSpeakerSetXml::Speaker* pspk = static_cast<rSoundSpeakerSetXml::Speaker*>(mpSpeakers);
-            for (u32 i = 0; i < mSpeakerNum; i++, pspk++) {
-                w.write(&pspk->mPosition, sizeof(pspk->mPosition));
-                w.write(&pspk->mOrientation, sizeof(pspk->mOrientation));
-                if (pspk->mpDirectionalCurve != nullptr) {
-                    w.writeSPtr(pspk->mpDirectionalCurve - static_cast<rSoundSpeakerSetXml::DirectionalCurve*>(mpDirectionalCurves));
-                } else {
-                    w.writeSPtr(-1);
-                }
-            }
-        }
-        if (mpDirectionalCurves != nullptr) {
-            w.addLabel(mpDirectionalCurves);
-            rSoundSpeakerSetXml::DirectionalCurve* pcurve = static_cast<rSoundSpeakerSetXml::DirectionalCurve*>(mpDirectionalCurves);
-            for (u32 i = 0; i < mDirectionalCurveNum; i++, pcurve++) {
-                w.writeU32(pcurve->mElementNum);
-                w.writeF32(pcurve->mZeroRadianValue);
-                w.writeF32(pcurve->mPiRadianValue);
-                if (pcurve->mpElement != nullptr) {
-                    w.writeSPtr(pcurve->mpElement - static_cast<rSoundSpeakerSetXml::DirectionalCurveElement*>(mpDirectionalCurveElements));
-                } else {
-                    w.writeSPtr(-1);
-                }
-            }
-        }
-        if (mpDirectionalCurveElements != nullptr) {
-            w.addLabel(mpDirectionalCurveElements);
-            rSoundSpeakerSetXml::DirectionalCurveElement* pcurve_elm = static_cast<rSoundSpeakerSetXml::DirectionalCurveElement*>(mpDirectionalCurveElements);
-            for (u32 i = 0; i < mDirectionalCurveElementNum; i++, pcurve_elm++) {
-                w.addLabel(pcurve_elm);
-                w.writeF32(pcurve_elm->mAngle);
-                w.writeF32(pcurve_elm->mValue);
-            }
-        }
-    }
-    return true;
-}
-
-MT_CTSTR rSoundRequest::getExt() const {
-    return "srqr";
-}
-
-rSoundRequest::Element* rSoundRequest::getElement(u32 reqNo) const {
-    if (mpReqNoToIndexTbl != nullptr) {
-        if (reqNo < mReqNoToIndexTblNum) {
-            if (mpReqNoToIndexTbl[reqNo] != 0xFFFF) {
-                return &mpElement[mpReqNoToIndexTbl[reqNo]];
-            }
-        }
-        return nullptr;
-    }
-    if (mElementNum == 0) {
-        return nullptr;
-    }
-    u32 i = 0;
-    Element* p2 = mpElement;
-    do {
-        if (p2->mReqNo == reqNo) {
-            return p2;
-        }
-        i += 1u;
-        p2 += static_cast<int>(1);
-    } while (i < mElementNum);
-    return nullptr;
 }
 
 void rSoundRequest::freeMemory() {
@@ -323,6 +172,28 @@ void rSoundRequest::freeMemory() {
     mSpeakerNum = 0;
 }
 
+bool rSoundRequest::load(MtStream& in) {
+    freeMemory();
+    MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
+    u32 size = r.getLength();
+    mpRawData = static_cast<u8*>(memAlloc(size, 16u));
+    if (mpRawData == nullptr) {
+        return false;
+    }
+    r.read(mpRawData, size);
+    ReadHeader* header = reinterpret_cast<ReadHeader*>(mpRawData);
+    if (header->Magic != NativeFileMagic) {
+        freeMemory();
+        return false;
+    }
+    if (header->Version != NativeFileVersion) {
+        freeMemory();
+        return false;
+    }
+    setup();
+    return createReqNoToIndexTbl();
+}
+
 void rSoundRequest::setup() {
     ReadHeader* header = reinterpret_cast<ReadHeader*>(mpRawData);
     mElementNum = header->numElement;
@@ -397,12 +268,141 @@ bool rSoundRequest::createReqNoToIndexTbl() {
     return true;
 }
 
-inline rSoundRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool rSoundRequest::save(MtStream& out) {
+    if (mElementNum != 0) {
+        MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
+        WriteHeader header;
+        header.Magic = NativeFileMagic;
+        header.Version = NativeFileVersion;
+        header.numElement = mElementNum;
+        header.padding = 0;
+        header.numSpeakerSet = mSpeakerSetNum;
+        header.numSpeaker = mSpeakerNum;
+        header.numDirectionalCurve = mDirectionalCurveNum;
+        header.numDirectionalCurveElement = mDirectionalCurveElementNum;
+        w.write(&header, sizeof(header));
+        w.writeLabel(mpElement);
+        if (mpSpeakerSets != nullptr) {
+            w.writeLabel(mpSpeakerSets);
+        } else {
+            w.writeSPtr(-1);
+        }
+        if (mpSpeakers != nullptr) {
+            w.writeLabel(mpSpeakers);
+        } else {
+            w.writeSPtr(-1);
+        }
+        if (mpDirectionalCurves != nullptr) {
+            w.writeLabel(mpDirectionalCurves);
+        } else {
+            w.writeSPtr(-1);
+        }
+        if (mpDirectionalCurveElements != nullptr) {
+            w.writeLabel(mpDirectionalCurveElements);
+        } else {
+            w.writeSPtr(-1);
+        }
+        for (u32 i = 0; i < mElementNum; i++) {
+            Element elm = mpElement[i];
+            elm.mpBank = nullptr;
+            elm.mpSpeakerSet = nullptr;
+            elm.mpPackage = nullptr;
+            w.write(&elm, sizeof(elm));
+        }
+        w.addLabel(mpElement);
+        for (u32 i = 0; i < mBankList.size(); i++) {
+            rSoundBank* pBnk = static_cast<rSoundBank*>(mBankList.mpArray[static_cast<s32>(i)]);
+            w.writeLabel(pBnk);
+        }
+        for (u32 i = 0; i < mBankList.size(); i++) {
+            rSoundBank* pBnk = static_cast<rSoundBank*>(mBankList.mpArray[static_cast<s32>(i)]);
+            w.addLabel(pBnk);
+            w.write(pBnk->getPath(), strlen(pBnk->getPath()) + 1);
+        }
+        w.align(16u);
+        if (mpSpeakerSets != nullptr) {
+            w.addLabel(mpSpeakerSets);
+            rSoundSpeakerSetXml::SpeakerSet* pspk_set = static_cast<rSoundSpeakerSetXml::SpeakerSet*>(mpSpeakerSets);
+            for (u32 i = 0; i < mSpeakerSetNum; i++, pspk_set++) {
+                w.writeU32(pspk_set->mCoordinate);
+                w.writeU32(pspk_set->mSpeakerNum);
+                if (pspk_set->mpSpeaker != nullptr) {
+                    w.writeSPtr(pspk_set->mpSpeaker - static_cast<rSoundSpeakerSetXml::Speaker*>(mpSpeakers));
+                } else {
+                    w.writeSPtr(-1);
+                }
+            }
+        }
+        if (mpSpeakers != nullptr) {
+            w.addLabel(mpSpeakers);
+            rSoundSpeakerSetXml::Speaker* pspk = static_cast<rSoundSpeakerSetXml::Speaker*>(mpSpeakers);
+            for (u32 i = 0; i < mSpeakerNum; i++, pspk++) {
+                w.write(&pspk->mPosition, sizeof(pspk->mPosition));
+                w.write(&pspk->mOrientation, sizeof(pspk->mOrientation));
+                if (pspk->mpDirectionalCurve != nullptr) {
+                    w.writeSPtr(pspk->mpDirectionalCurve - static_cast<rSoundSpeakerSetXml::DirectionalCurve*>(mpDirectionalCurves));
+                } else {
+                    w.writeSPtr(-1);
+                }
+            }
+        }
+        if (mpDirectionalCurves != nullptr) {
+            w.addLabel(mpDirectionalCurves);
+            rSoundSpeakerSetXml::DirectionalCurve* pcurve = static_cast<rSoundSpeakerSetXml::DirectionalCurve*>(mpDirectionalCurves);
+            for (u32 i = 0; i < mDirectionalCurveNum; i++, pcurve++) {
+                w.writeU32(pcurve->mElementNum);
+                w.writeF32(pcurve->mZeroRadianValue);
+                w.writeF32(pcurve->mPiRadianValue);
+                if (pcurve->mpElement != nullptr) {
+                    w.writeSPtr(pcurve->mpElement - static_cast<rSoundSpeakerSetXml::DirectionalCurveElement*>(mpDirectionalCurveElements));
+                } else {
+                    w.writeSPtr(-1);
+                }
+            }
+        }
+        if (mpDirectionalCurveElements != nullptr) {
+            w.addLabel(mpDirectionalCurveElements);
+            rSoundSpeakerSetXml::DirectionalCurveElement* pcurve_elm = static_cast<rSoundSpeakerSetXml::DirectionalCurveElement*>(mpDirectionalCurveElements);
+            for (u32 i = 0; i < mDirectionalCurveElementNum; i++, pcurve_elm++) {
+                w.addLabel(pcurve_elm);
+                w.writeF32(pcurve_elm->mAngle);
+                w.writeF32(pcurve_elm->mValue);
+            }
+        }
+    }
+    return true;
+}
 
-rSoundRequest::MyDTI rSoundRequest::DTI("rSoundRequest", &::cResource::DTI, 232ul, 0u, 0u);
+rSoundRequest::Element* rSoundRequest::getElement(u32 reqNo) const {
+    if (mpReqNoToIndexTbl != nullptr) {
+        if (reqNo < mReqNoToIndexTblNum) {
+            if (mpReqNoToIndexTbl[reqNo] != 0xFFFF) {
+                return &mpElement[mpReqNoToIndexTbl[reqNo]];
+            }
+        }
+        return nullptr;
+    }
+    if (mElementNum == 0) {
+        return nullptr;
+    }
+    u32 i = 0;
+    Element* p2 = mpElement;
+    do {
+        if (p2->mReqNo == reqNo) {
+            return p2;
+        }
+        i += 1u;
+        p2 += static_cast<int>(1);
+    } while (i < mElementNum);
+    return nullptr;
+}
 
-MtObject* rSoundRequest::MyDTI::newInstance() const {
-    return new (16u) rSoundRequest;
+const MtDTI& rSoundRequest::getDTI() const {
+    return rSoundRequest::DTI;
+}
+
+MT_CTSTR rSoundRequest::getExt() const {
+    return "srqr";
 }
 
 template MtTypedArray<rSoundBank>::~MtTypedArray();

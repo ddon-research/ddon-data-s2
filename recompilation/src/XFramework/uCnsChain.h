@@ -299,6 +299,19 @@ inline void* uCnsChain::cCnsChild::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uCnsChain::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uCnsChain::cCnsChild::cCnsChild() {
+    // unproven
+}
+
+inline MtAllocator* uCnsChain::cCnsChild::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsChain::cCnsChild::DTI);
+}
+
 inline void* uCnsChain::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uCnsChain::DTI)->memAlloc(sz, align, ::uCnsChain::DTI.::MtDTI::mID);
 }

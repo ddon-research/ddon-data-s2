@@ -154,6 +154,7 @@ public:
 
 class cZoneCategoryUnitCtrl : public cZoneCategoryUnitCtrlBase
 {
+    friend class cZoneUnitCtrl;
 public:
     enum
     {
@@ -218,6 +219,26 @@ inline void* cZoneUnitCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline s32 cZoneCategoryUnitCtrl::getZoneLinkType() const {
+    // unproven
+    return mZoneLinkType;
+}
+
+inline bool cZoneUnitCtrl::isInited() const {
+    return mCkZoneType != CKZONE_TYPE_NONE;
+}
+
+inline bool cZoneUnitCtrl::isOmContentsArrayCheckNoHandle(const cZoneUnitCtrl::cOmContentsArray& a, s32 aNum, const cZoneUnitCtrl::cOmContentsArray& b, s32 bNum) const {
+    for (s32 i = 0; i < aNum; i++) {
+        for (s32 j = 0; j < bNum; j++) {
+            if (a[i].group == b[j].group) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
 inline void* cZoneCategoryUnitCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cZoneCategoryUnitCtrl::DTI)->memAlloc(sz, align, ::cZoneCategoryUnitCtrl::DTI.::MtDTI::getID());

@@ -50,58 +50,22 @@
 
 extern const MtVector3 elf_DefaultPopNumberPos_25b5710 __asm__("_ZL19DefaultPopNumberPos") __attribute__((visibility("hidden")));
 
-const MtDTI& uGUIItemIcon::getDTI() const {
-    return uGUIItemIcon::DTI;
-}
+static const MtVector3 DefaultPopNumberPos(540.0f, 240.0f, 0.0f);
 
-uGUIItemIcon::~uGUIItemIcon() {
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
-bool uGUIItemIcon::loadResource() {
-    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_POINTER_GUI"), 129u, 1417529718l))) == nullptr)) {
-        return false;
-    }
-    return true;
-}
-
-void uGUIItemIcon::setup() {
-    this->uGUIBase::setup();
-    if (!mIsEndLoadResource) {
-        return;
-    }
-    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(18u), true);
-    setPlay(true);
-    cGUIInstance* t0 = getInstance(6u, false);
-    cGUIInstance* t1 = getInstance(7u, false);
-    mIcon.uGUIBase::cReferenceUIIconItem::setup(static_cast<uGUIBase*>(this), t0, t1, getInstance(9u, false));
-    setInstanceVisible(3u, false);
-    setInstanceVisible(14u, false);
-}
-
-void uGUIItemIcon::kill() {
-    this->uGUIBase::kill();
-}
-
-void uGUIItemIcon::move() {
-    this->uGUIsMenuBase::move();
-}
-
-void uGUIItemIcon::setItemData(nGUIItem::cItem& item) {
-    mIcon.setItem(&item);
-}
-
-__attribute__((weak)) MtObject* uGUIItemIcon::MyDTI::newInstance() const {
-    DDON_STUB("uGUIItemIcon::MyDTI::newInstance")
+MtObject* uGUIUseItemBase::MyDTI::newInstance() const {
     return nullptr;
 }
 
-const MtDTI& uGUIUseItemBase::getDTI() const {
-    return uGUIUseItemBase::DTI;
+MtObject* uGUIUseItemBase::cGetItemInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIUseItemBase::cGetItemInfo;
+}
+
+void uGUIUseItemBase::cGetItemInfo::operator delete(void* p_addr) {
+    uGUIUseItemBase::cGetItemInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* uGUIUseItemBase::cEquipInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIUseItemBase::cEquipInfo;
 }
 
 uGUIUseItemBase::uGUIUseItemBase(u32 initFlags) : uGUIsMenuBase(initFlags, false) {
@@ -175,6 +139,18 @@ uGUIUseItemBase::~uGUIUseItemBase() {
         mpWaitPopBase->kill();
         mpWaitPopBase = nullptr;
     }
+}
+
+__attribute__((weak)) void uGUIUseItemBase::endShareUnit() {
+    if (!mIsEndShareUnitUse) {
+        return;
+    }
+    if (mpShareUnit == nullptr) {
+        return;
+    }
+    mpShareUnit->setFlowId(10u);
+    mpShareUnit->mEndMode = true;
+    mIsEndShareUnitUse = false;
 }
 
 void uGUIUseItemBase::setup() {
@@ -271,8 +247,95 @@ void uGUIUseItemBase::adjustScale() {
     }
 }
 
-s32 uGUIUseItemBase::getFreeSlotNum() {
-    return 0;
+void uGUIUseItemBase::releaseGlobalItem(bool isItemInit) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->releasePointerItem();
+    static_cast<sGUIExt*>(sGUI::getInstance())->resetSendItemParameter(isItemInit);
+}
+
+bool uGUIUseItemBase::isCatchMode() {
+    constexpr u32 t1 = 0x368;
+    
+    // workaround
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getSendItemUnit() != nullptr &&
+           reinterpret_cast<sGUIExt::stSendItemParam*>(reinterpret_cast<u8*>(sGUI::getInstance()) + t1)->mItem.isEnableData();
+}
+
+void uGUIUseItemBase::updateWaitPopup() {
+    if (mpUnitPopBuy != nullptr) {
+        if (mIsShopExecute) {
+            if (!mpUnitPopBuy->isActive()) {
+                mIsShopExecute = false;
+                setFlowId(4u);
+            }
+            return;
+        }
+    }
+    const MtDTI* v0_0;
+    MT_CTSTR v0_1;
+    if (mpWaitPopBase != nullptr) {
+        if (mpWaitPopBase->mResult != RESULT_EXIT) {
+            return;
+        } else {
+            const MtDTI& t0 = mpWaitPopBase->getDTI();
+            v0_1 = uGUIPopListDialog::DTI.mName;
+            v0_0 = &t0;
+        }
+    } else {
+        setFlowId(4u);
+        return;
+    }
+    const MtDTI* v1_0;
+    MT_CTSTR v1_1;
+    for (;;) {
+        if (v0_1 == v0_0->mName) {
+            mpWaitPopBase->mEndType = 0;
+            setFlowId(4u);
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                const MtDTI& t1 = mpWaitPopBase->getDTI();
+                v1_1 = uGUISystemMsg::DTI.mName;
+                v1_0 = &t1;
+                break;
+            }
+        }
+    }
+    for (;;) {
+        if (v1_1 != v1_0->mName) {
+            if (v1_0->mpParent == nullptr) {
+                setFlowId(4u);
+                return;
+            } else {
+                v1_0 = v1_0->mpParent;
+            }
+        } else {
+            break;
+        }
+    }
+    mpWaitPopBase->mEndType = 0;
+    setFlowId(4u);
+}
+
+bool uGUIUseItemBase::isEndPopup() {
+    if (mpUnitPopBuy != nullptr && mIsShopExecute) {
+        if (mpUnitPopBuy->isActive()) {
+            return false;
+        }
+        mIsShopExecute = false;
+        return true;
+    }
+    if (mpWaitPopBase == nullptr) {
+        return true;
+    }
+    if (mpWaitPopBase->getResult() == RESULT_EXIT) {
+        if (mpWaitPopBase->getDTI() == uGUIPopListDialog::DTI || mpWaitPopBase->getDTI() == uGUISystemMsg::DTI) {
+            mpWaitPopBase->setEndType(ENDTYPE_KILL);
+        }
+        return true;
+    }
+    return false;
 }
 
 u32 uGUIUseItemBase::callbackUseItem(MtObject* pCaller, MtObject* pData) {
@@ -351,14 +414,171 @@ u32 uGUIUseItemBase::callbackPopDiscardItemNum(MtObject* pCaller, MtObject* pDat
     return b2_8;
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::callbackPopDiscardItemList(MtObject* pCaller, MtObject* pData) {
-    DDON_STUB("uGUIUseItemBase::callbackPopDiscardItemList")
-    return {};
+u32 uGUIUseItemBase::callbackPopDiscardItemList(MtObject* pCaller, MtObject* pData) {
+    nGUIItem::cItemList* p;
+    kindCast(p, pData);
+    if (p == nullptr) {
+        return 1;
+    }
+    if (mpUnitPopList != nullptr) {
+        mpUnitPopList->kill();
+        mpUnitPopList = nullptr;
+    }
+    mpUnitPopList = new (16u) uGUIPopListDialog();
+    if (mpUnitPopList == nullptr) {
+        return 0;
+    }
+        mpUnitPopList->setFunc(this, &uGUIUseItemBase::_callbackDiscardItems, pData);
+        MtTypedArray<cItemParam> list;
+        list.setAutoDelete(true);
+        for (u32 i = 0; i < p->getCheckItemList().length(); i++) {
+            cItemParam* pItemParam = new (16u) cItemParam();
+            if (pItemParam == nullptr) {
+                return 1;
+            }
+            nGUIItem::cItem* pParam = p->getCheckItemList().at(i);
+            if (pParam == nullptr) {
+                return 1;
+            }
+            pItemParam->copyParam(pParam->getItemParam());
+            pItemParam->setItemNum(pParam->getNum());
+            list.add(pItemParam);
+        }
+        mpUnitPopList->setItemList(list);
+        mpUnitPopList->setBasePointerPriority(getNextBasePointerPriority(), 0);
+        mpUnitPopList->setEndType(0);
+        mpUnitPopList->setDefaultPos();
+        cGUIUtility::addChildUnit(this, mpUnitPopList);
+        mpWaitPopBase = mpUnitPopList;
+        setFlowId(FLOW_WAIT_POPUP);
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::callbackGetItem(MtObject* pCaller, MtObject* pData, bool isUseNumbox, bool isAllNum) {
-    DDON_STUB("uGUIUseItemBase::callbackGetItem")
-    return {};
+u32 uGUIUseItemBase::_callbackDiscardItem(MtObject* pCaller, MtObject* pData) {
+    if (pData != nullptr) {
+        if (pData->isKindOf(uGUIUseItemBase::cGetItemInfo::DTI)) {
+            cGetItemInfo* pInfo = static_cast<cGetItemInfo*>(pData);
+            nGUIItem::cItem* pItem = static_cast<nGUIItem::cItem*>(pInfo->mpParam);
+            if (pItem != nullptr) {
+                if (pItem->isKindOf(nGUIItem::cItem::DTI)) {
+                    nGUIItem::RET_TYPE type = pItem->discard(pInfo->mNum);
+                    if (type != nGUIItem::RET_TYPE_ERROR) {
+                        setFlowId(8u);
+                        return static_cast<u32>(type);
+                    }
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+u32 uGUIUseItemBase::_callbackDiscardItems(MtObject* pCaller, MtObject* pData) {
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                if (static_cast<nGUIItem::cItemList*>(pData)->discard(mFromBagGroup, mToBagGroup) == nGUIItem::RET_TYPE_ERROR) {
+                    b2_7 = 1;
+                } else {
+                    mItemList.mWaitFlag = 2;
+                    setFlowId(8u);
+                    if (mpShareUnit != nullptr) {
+                        mpShareUnit->mItemList.mWaitFlag = mItemList.getWaitFlag();
+                        mpShareUnit->setFlowId(8u);
+                    }
+                    b2_7 = 3;
+                }
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
+    }
+    return b2_7;
+}
+
+u32 uGUIUseItemBase::callbackGetItem(MtObject* pCaller, MtObject* pData, bool isUseNumbox, bool isAllNum) {
+    u32 retType = 1;
+    nGUIItem::cItem* p;
+    kindCast(p, pData);
+    if (p != nullptr) {
+        if (mpUnitPopNumber != nullptr) {
+            mpUnitPopNumber->kill();
+            mpUnitPopNumber = nullptr;
+        }
+        if (isUseNumbox) {
+            mpUnitPopNumber = new (16u) uGUIPopNumber01();
+            if (mpUnitPopNumber != nullptr) {
+                mpUnitPopNumber->setPos(mPopupInfos[3].mPos);
+                mpUnitPopNumber->setSleepUnit(static_cast<uGUIBase*>(pCaller));
+                u32 addNum = 0;
+                sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(p->getToBagType());
+                retType = 0;
+                if (pBag != nullptr) {
+                    addNum = pBag->getItemAddMaxNum(p->getItemNo());
+                }
+                uGUIPopNumber01* popup = mpUnitPopNumber;
+                u32 t0 = p->getNum();
+                popup->setMaxNum(addNum < t0 ? addNum : t0);
+                mpUnitPopNumber->setFunc(this, &uGUIUseItemBase::_callbackGetItem, p);
+                mpUnitPopNumber->setBasePointerPriority(getNextBasePointerPriority(), 0);
+                sUnit::getInstance()->addBottom(LINE_19, mpUnitPopNumber, sUnitExt::GPT_UI_SUB);
+            }
+        } else {
+            cGetItemInfo info;
+            info.mpParam = p;
+            if (isAllNum) {
+                info.mNum = p->getNum();
+            } else {
+                info.mNum = p->getLimitNum();
+            }
+            retType = _callbackGetItem(this, &info);
+        }
+    }
+    return retType;
+}
+
+u32 uGUIUseItemBase::_callbackGetItem(MtObject* pCaller, MtObject* pData) {
+    if (pData == nullptr) {
+        return 1;
+    }
+    cGetItemInfo* pInfo;
+    kindCast(pInfo, pData);
+    if (pInfo == nullptr) {
+        return 1;
+    }
+    nGUIItem::cItem* pItem;
+    kindCast(pItem, pInfo->mpParam);
+    if (pItem == nullptr) {
+        return 1;
+    }
+    uGUIPopNumber01* pUnit;
+    if (pCaller->getDTI() == uGUIPopNumber01::DTI) {
+        kindCast(pUnit, pCaller);
+        if (pUnit == nullptr) {
+            return 1;
+        }
+        pUnit->setFlowId(uGUIPopNumber01::FLOW_ID_EXIT);
+    }
+    nGUIItem::RET_TYPE type = pItem->sendItem(pItem->getBagType(), pItem->getToBagType(), pInfo->mNum, pItem->getToSlotNo());
+    if (type == nGUIItem::RET_TYPE_ERROR) {
+        return 1;
+    }
+    setWaitServer(4);
+    if (mpShareUnit != nullptr) {
+        mpShareUnit->setWaitServer(mItemList.getWaitFlag());
+    }
+    return 3;
 }
 
 u32 uGUIUseItemBase::callbackGetItems(MtObject* pCaller, MtObject* pData) {
@@ -511,14 +731,112 @@ u32 uGUIUseItemBase::callbackSellItem(MtObject* pCaller, MtObject* pData) {
     return b2_7;
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::callbackPopSellItemList(MtObject* pCaller, MtObject* pData) {
-    DDON_STUB("uGUIUseItemBase::callbackPopSellItemList")
-    return {};
+u32 uGUIUseItemBase::_callbackSellItems(MtObject* pCaller, MtObject* pData) {
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                if (static_cast<nGUIItem::cItemList*>(pData)->sell(mFromBagGroup, mToBagGroup) == nGUIItem::RET_TYPE_ERROR) {
+                    b2_7 = 1;
+                } else {
+                    mItemList.mWaitFlag = 4096;
+                    setFlowId(8u);
+                    if (mpShareUnit != nullptr) {
+                        mpShareUnit->mItemList.mWaitFlag = mItemList.getWaitFlag();
+                        mpShareUnit->setFlowId(8u);
+                    }
+                    b2_7 = 3;
+                }
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
+    }
+    return b2_7;
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::callbackGetItemFromOm(MtObject* pCaller, MtObject* pData) {
-    DDON_STUB("uGUIUseItemBase::callbackGetItemFromOm")
-    return {};
+u32 uGUIUseItemBase::callbackPopSellItemList(MtObject* pCaller, MtObject* pData) {
+    nGUIItem::cItemList* p;
+    kindCast(p, pData);
+    if (p == nullptr) {
+        return 1;
+    }
+    if (mpUnitPopList != nullptr) {
+        mpUnitPopList->kill();
+        mpUnitPopList = nullptr;
+    }
+    mpUnitPopList = new (16u) uGUIPopListDialog();
+    if (mpUnitPopList == nullptr) {
+        return 0;
+    }
+    mpUnitPopList->setFunc(this, &uGUIUseItemBase::_callbackSellItems, pData);
+    MtTypedArray<cItemParam> list;
+    list.setAutoDelete(true);
+    for (u32 i = 0; i < p->getCheckItemList().length(); i++) {
+        cItemParam* pItemParam = new (16u) cItemParam();
+        if (pItemParam == nullptr) {
+            return 1;
+        }
+        nGUIItem::cItem* pParam = p->getCheckItemList().at(i);
+        if (pParam == nullptr) {
+            return 1;
+        }
+        pItemParam->copyParam(pParam->getItemParam());
+        pItemParam->setItemNum(pParam->getNum());
+        list.add(pItemParam);
+    }
+    mpUnitPopList->setItemList(list);
+    mpUnitPopList->setBasePointerPriority(getNextBasePointerPriority(), 0);
+    mpUnitPopList->setEndType(0);
+    mpUnitPopList->setDefaultPos();
+    cGUIUtility::addChildUnit(this, mpUnitPopList);
+    mpWaitPopBase = mpUnitPopList;
+    setFlowId(5);
+    return 0;
+}
+
+u32 uGUIUseItemBase::callbackGetItemFromOm(MtObject* pCaller, MtObject* pData) {
+    if (pData == nullptr) {
+        return 1;
+    }
+    if (mpGatheringData == nullptr) {
+        return 1;
+    }
+    sItemManager::cItemBag* pItemBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
+    if (pItemBag == nullptr) {
+        return 1;
+    }
+    if (pData->getDTI().getID() != MtArray::DTI.getID()) {
+        cGetItemInfo* pInfo;
+        kindCast(pInfo, pData);
+        if (pInfo == nullptr) {
+            return 1;
+        }
+        nGUIItem::cItem* pItem;
+        kindCast(pItem, pInfo->mpParam);
+        if (pItem == nullptr) {
+            return 1;
+        }
+        mpGatheringData->mOmSendList.deleteAll(true);
+        CDataGatheringItemGetRequest* pReq = new (16u) CDataGatheringItemGetRequest();
+        pReq->m_ulID = pItem->getOmId();
+        pReq->m_ulNum = pInfo->mNum;
+        mpGatheringData->mOmSendList.add(pReq);
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->reqGetItemFromPickUI(mPickType, pItemBag, mpGatheringData) != nullptr) {
+        setWaitServer(8);
+    }
+    return 0;
 }
 
 u32 uGUIUseItemBase::callbackSortMenu(MtObject* pCaller, MtObject* pData) {
@@ -543,9 +861,56 @@ u32 uGUIUseItemBase::callbackSortMenu(MtObject* pCaller, MtObject* pData) {
     }
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::callbackPopItemList(MtObject* pCaller, MtObject* pData) {
-    DDON_STUB("uGUIUseItemBase::callbackPopItemList")
-    return {};
+u32 uGUIUseItemBase::callbackPopItemList(MtObject* pCaller, MtObject* pData) {
+    cGetItemInfo* pInfo;
+    kindCast(pInfo, pData);
+    if (pInfo == nullptr) {
+        return 1;
+    }
+    mDicardInfo.mpParam = pInfo->mpParam;
+    mDicardInfo.mNum = pInfo->mNum;
+    nGUIItem::cItem* pParam;
+    kindCast(pParam, mDicardInfo.mpParam);
+    if (pParam == nullptr) {
+        return 1;
+    }
+    cItemParam* pItemParam = new (16u) cItemParam;
+    if (pItemParam == nullptr) {
+        return 1;
+    }
+    uGUIPopNumber01* pUnit = nullptr;
+    if (pCaller->getDTI() == uGUIPopNumber01::DTI) {
+        kindCast(pUnit, pCaller);
+        if (pUnit == nullptr) {
+            return 1;
+        }
+    }
+    if (mpUnitPopList != nullptr) {
+        mpUnitPopList->kill();
+        mpUnitPopList = nullptr;
+    }
+    mpUnitPopList = new (16u) uGUIPopListDialog;
+    if (mpUnitPopList != nullptr) {
+        if (pUnit != nullptr) {
+            pUnit->setUnit(mpUnitPopList);
+            pUnit->setFlowId(uGUIPopNumber01::FLOW_ID_POP_DIALOG_WAIT);
+            cGUIUtility::addChildUnit(pUnit, mpUnitPopList);
+        } else {
+            cGUIUtility::addChildUnit(this, mpUnitPopList);
+        }
+        mpUnitPopList->setFunc(this, &uGUIUseItemBase::_callbackDiscardItem, &mDicardInfo);
+        mpUnitPopList->setText("以下の内容を破棄します。よろしいですか？", nullptr, 0, nullptr, 0);
+        MtTypedArray<cItemParam> list;
+        list.setAutoDelete(true);
+        pItemParam->copyParam(pParam->getItemParam());
+        pItemParam->setItemNum(mDicardInfo.mNum);
+        list.add(pItemParam);
+        mpUnitPopList->setItemList(list);
+        mpUnitPopList->setBasePointerPriority(getNextBasePointerPriority(), 0);
+        mpUnitPopList->setEndType(END_REASON_DEFAULT);
+        setFlowId(FLOW_WAIT_POPUP);
+    }
+    return 0;
 }
 
 u32 uGUIUseItemBase::callbackOnlineShopDialog(MtObject* pCaller, MtObject* pData) {
@@ -564,76 +929,8 @@ u32 uGUIUseItemBase::callbackOnlineShopDialog(MtObject* pCaller, MtObject* pData
     return 0;
 }
 
-void uGUIUseItemBase::updateExit() {
-    mIsEndShareUnitUse = true;
-    endShareUnit();
-    end();
-}
-
-void uGUIUseItemBase::updateWaitPopup() {
-    if (mpUnitPopBuy != nullptr) {
-        if (mIsShopExecute) {
-            if (!mpUnitPopBuy->isActive()) {
-                mIsShopExecute = false;
-                setFlowId(4u);
-            }
-            return;
-        }
-    }
-    const MtDTI* v0_0;
-    MT_CTSTR v0_1;
-    if (mpWaitPopBase != nullptr) {
-        if (mpWaitPopBase->mResult != RESULT_EXIT) {
-            return;
-        } else {
-            const MtDTI& t0 = mpWaitPopBase->getDTI();
-            v0_1 = uGUIPopListDialog::DTI.mName;
-            v0_0 = &t0;
-        }
-    } else {
-        setFlowId(4u);
-        return;
-    }
-    const MtDTI* v1_0;
-    MT_CTSTR v1_1;
-    for (;;) {
-        if (v0_1 == v0_0->mName) {
-            mpWaitPopBase->mEndType = 0;
-            setFlowId(4u);
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                const MtDTI& t1 = mpWaitPopBase->getDTI();
-                v1_1 = uGUISystemMsg::DTI.mName;
-                v1_0 = &t1;
-                break;
-            }
-        }
-    }
-    for (;;) {
-        if (v1_1 != v1_0->mName) {
-            if (v1_0->mpParent == nullptr) {
-                setFlowId(4u);
-                return;
-            } else {
-                v1_0 = v1_0->mpParent;
-            }
-        } else {
-            break;
-        }
-    }
-    mpWaitPopBase->mEndType = 0;
-    setFlowId(4u);
-}
-
 void uGUIUseItemBase::updateOneFrameWait() {
     setFlowId(2u);
-}
-
-void uGUIUseItemBase::execOneFrameWait() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIUseItemBase::updateOneFrameWait);
 }
 
 u32 uGUIUseItemBase::evCtrlChangeBoxCore(cControl::Message* msg, nGUIExt::MSG_REASON reason) {
@@ -683,73 +980,9 @@ u32 uGUIUseItemBase::evCtrlChangeBox(cControl::Message* msg) {
     return 0;
 }
 
-bool uGUIUseItemBase::isEndPopup() {
-    // Approximate from the ELF
-    if (mpUnitPopBuy != nullptr) {
-        if (mIsShopExecute) {
-            if (mpUnitPopBuy->isActive()) {
-                return false;
-            } else {
-                mIsShopExecute = false;
-                return true;
-            }
-        } else {
-            if (mpWaitPopBase != nullptr) {
-                if (mpWaitPopBase->mResult == RESULT_EXIT) {
-                    if (!mpWaitPopBase->getDTI().MtDTI::operator==(uGUIPopListDialog::DTI)) {
-                        if (mpWaitPopBase->getDTI().MtDTI::operator==(uGUISystemMsg::DTI)) {
-                            mpWaitPopBase->mEndType = 0;
-                        }
-                    } else {
-                        mpWaitPopBase->mEndType = 0;
-                    }
-                    return true;
-                } else {
-                    return false;
-                }
-            } else {
-                return true;
-            }
-        }
-    } else {
-        if (mpWaitPopBase != nullptr) {
-            if (mpWaitPopBase->mResult == RESULT_EXIT) {
-                if (!mpWaitPopBase->getDTI().MtDTI::operator==(uGUIPopListDialog::DTI)) {
-                    if (mpWaitPopBase->getDTI().MtDTI::operator==(uGUISystemMsg::DTI)) {
-                        mpWaitPopBase->mEndType = 0;
-                    }
-                } else {
-                    mpWaitPopBase->mEndType = 0;
-                }
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
-    }
-}
-
-__attribute__((weak)) void uGUIUseItemBase::endShareUnit() {
-    if (!mIsEndShareUnitUse) {
-        return;
-    }
-    if (mpShareUnit == nullptr) {
-        return;
-    }
-    mpShareUnit->setFlowId(10u);
-    mpShareUnit->mEndMode = true;
-    mIsEndShareUnitUse = false;
-}
-
 void uGUIUseItemBase::setPopupPos(uGUIUseItemBase::POPUP idx, const MtVector3& pos) {
     this->mPopupInfos[idx].mPosEnable = true;
     this->mPopupInfos[idx].mPos = pos;
-}
-
-void uGUIUseItemBase::setFocus(bool b) {
-    mFocus = b;
 }
 
 void uGUIUseItemBase::setFlowId(u32 flowId) {
@@ -796,133 +1029,83 @@ u32 uGUIUseItemBase::getFlowId() {
     return mFlowId;
 }
 
-void uGUIUseItemBase::releaseGlobalItem(bool isItemInit) {
-    static_cast<sGUIExt*>(sGUI::getInstance())->releasePointerItem();
-    static_cast<sGUIExt*>(sGUI::getInstance())->resetSendItemParameter(isItemInit);
+MtObject* uGUIItemIcon::MyDTI::newInstance() const {
+    return new (16u) uGUIItemIcon;
 }
 
-bool uGUIUseItemBase::isCatchMode() {
-    constexpr u32 t1 = 0x368;
-    
-    // workaround
-    return static_cast<sGUIExt*>(sGUI::getInstance())->getSendItemUnit() != nullptr &&
-           reinterpret_cast<sGUIExt::stSendItemParam*>(reinterpret_cast<u8*>(sGUI::getInstance()) + t1)->mItem.isEnableData();
-}
-
-__attribute__((weak)) u32 uGUIUseItemBase::_callbackGetItem(MtObject* pCaller, MtObject* pData) {
-    DDON_STUB("uGUIUseItemBase::_callbackGetItem")
-    return {};
-}
-
-u32 uGUIUseItemBase::_callbackDiscardItem(MtObject* pCaller, MtObject* pData) {
-    if (pData != nullptr) {
-        if (pData->isKindOf(uGUIUseItemBase::cGetItemInfo::DTI)) {
-            cGetItemInfo* pInfo = static_cast<cGetItemInfo*>(pData);
-            nGUIItem::cItem* pItem = static_cast<nGUIItem::cItem*>(pInfo->mpParam);
-            if (pItem != nullptr) {
-                if (pItem->isKindOf(nGUIItem::cItem::DTI)) {
-                    nGUIItem::RET_TYPE type = pItem->discard(pInfo->mNum);
-                    if (type != nGUIItem::RET_TYPE_ERROR) {
-                        setFlowId(8u);
-                        return static_cast<u32>(type);
-                    }
-                }
-            }
-        }
+uGUIItemIcon::~uGUIItemIcon() {
+    if (mpGUIRes == nullptr) {
+        return;
     }
-    return 1;
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
 }
 
-u32 uGUIUseItemBase::_callbackDiscardItems(MtObject* pCaller, MtObject* pData) {
-    u32 b2_7;
-    if (pData == nullptr) {
-        b2_7 = 1;
-    } else {
-        const MtDTI& t0 = pData->getDTI();
-        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                if (static_cast<nGUIItem::cItemList*>(pData)->discard(mFromBagGroup, mToBagGroup) == nGUIItem::RET_TYPE_ERROR) {
-                    b2_7 = 1;
-                } else {
-                    mItemList.mWaitFlag = 2;
-                    setFlowId(8u);
-                    if (mpShareUnit != nullptr) {
-                        mpShareUnit->mItemList.mWaitFlag = mItemList.getWaitFlag();
-                        mpShareUnit->setFlowId(8u);
-                    }
-                    b2_7 = 3;
-                }
-                return b2_7;
-            }
-        }
-        b2_7 = 1;
+bool uGUIItemIcon::loadResource() {
+    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_POINTER_GUI"), 129u, 1417529718l))) == nullptr)) {
+        return false;
     }
-    return b2_7;
+    return true;
 }
 
-u32 uGUIUseItemBase::_callbackSellItems(MtObject* pCaller, MtObject* pData) {
-    u32 b2_7;
-    if (pData == nullptr) {
-        b2_7 = 1;
-    } else {
-        const MtDTI& t0 = pData->getDTI();
-        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                if (static_cast<nGUIItem::cItemList*>(pData)->sell(mFromBagGroup, mToBagGroup) == nGUIItem::RET_TYPE_ERROR) {
-                    b2_7 = 1;
-                } else {
-                    mItemList.mWaitFlag = 4096;
-                    setFlowId(8u);
-                    if (mpShareUnit != nullptr) {
-                        mpShareUnit->mItemList.mWaitFlag = mItemList.getWaitFlag();
-                        mpShareUnit->setFlowId(8u);
-                    }
-                    b2_7 = 3;
-                }
-                return b2_7;
-            }
-        }
-        b2_7 = 1;
+void uGUIItemIcon::setup() {
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
     }
-    return b2_7;
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(18u), true);
+    setPlay(true);
+    cGUIInstance* t0 = getInstance(6u, false);
+    cGUIInstance* t1 = getInstance(7u, false);
+    mIcon.uGUIBase::cReferenceUIIconItem::setup(static_cast<uGUIBase*>(this), t0, t1, getInstance(9u, false));
+    setInstanceVisible(3u, false);
+    setInstanceVisible(14u, false);
 }
 
-MtObject* uGUIUseItemBase::MyDTI::newInstance() const {
-    return nullptr;
+void uGUIItemIcon::kill() {
+    this->uGUIBase::kill();
+}
+
+void uGUIItemIcon::move() {
+    this->uGUIsMenuBase::move();
+}
+
+void uGUIItemIcon::setItemData(nGUIItem::cItem& item) {
+    mIcon.setItem(&item);
+}
+
+const MtDTI& uGUIUseItemBase::getDTI() const {
+    return uGUIUseItemBase::DTI;
+}
+
+s32 uGUIUseItemBase::getFreeSlotNum() {
+    return 0;
+}
+
+void uGUIUseItemBase::updateExit() {
+    mIsEndShareUnitUse = true;
+    endShareUnit();
+    end();
+}
+
+void uGUIUseItemBase::execOneFrameWait() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIUseItemBase::updateOneFrameWait);
+}
+
+void uGUIUseItemBase::setFocus(bool b) {
+    mFocus = b;
+}
+
+const MtDTI& uGUIItemIcon::getDTI() const {
+    return uGUIItemIcon::DTI;
 }
 
 const MtDTI& uGUIUseItemBase::cEquipInfo::getDTI() const {
     return uGUIUseItemBase::cEquipInfo::DTI;
 }
 
-MtObject* uGUIUseItemBase::cEquipInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIUseItemBase::cEquipInfo;
-}
-
 const MtDTI& uGUIUseItemBase::cGetItemInfo::getDTI() const {
     return uGUIUseItemBase::cGetItemInfo::DTI;
-}
-
-void uGUIUseItemBase::cGetItemInfo::operator delete(void* p_addr) {
-    uGUIUseItemBase::cGetItemInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* uGUIUseItemBase::cGetItemInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIUseItemBase::cGetItemInfo;
 }
 
 inline uGUIUseItemBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

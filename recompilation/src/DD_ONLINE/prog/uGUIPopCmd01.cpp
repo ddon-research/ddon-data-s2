@@ -34,8 +34,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopCmd01::getDTI() const {
-    return uGUIPopCmd01::DTI;
+inline uGUIPopCmd01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopCmd01::MyDTI uGUIPopCmd01::DTI("uGUIPopCmd01", &::uGUIPopBase::DTI, 3312ul, 0u, 0u);
+
+inline uGUIPopCmd01::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPopCmd01::cItem::MyDTI uGUIPopCmd01::cItem::DTI("uGUIPopCmd01::cItem", &::uGUIBase::cSupportBase::DTI, 144ul, 0u, 0u);
+
+MtObject* uGUIPopCmd01::MyDTI::newInstance() const {
+    return new (16u) uGUIPopCmd01(false);
 }
 
 void* uGUIPopCmd01::operator new(size_t sz, u32 align) {
@@ -70,150 +78,9 @@ __attribute__((weak)) void uGUIPopCmd01::setup() {
     /* stub */
 }
 
-void uGUIPopCmd01::kill() {
-    this->uGUIBase::kill();
-    updatePtr();
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 23u);
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
-void uGUIPopCmd01::move() {
-    this->uGUIPopBase::move();
-}
-
-void uGUIPopCmd01::deleteDuplicateAll() {
-    this->uGUIBase::deleteDuplicateInstanceAll();
-    if (mItems.mLength != 0) {
-        u32 v0_0 = mItems.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mItems.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mItems.mpArray[i0_3];
-                v1_0 = mItems.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mItems.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mItems.mpArray));
-    }
-    mItems.mpArray = nullptr;
-    mItems.mBufsiz = 0;
-    mItems.mLength = 0;
-}
-
-void uGUIPopCmd01::moveInput() {
-    if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
-        if (mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait)) {
-            if (mExecMode == EXEC_MODE_SYSTEM_MENU) {
-                cMenuBase* pMenu = static_cast<cMenuBase*>(mpSMenuObj);
-                if (pMenu != nullptr) {
-                    if (pMenu->isKindOf(cMenuBase::DTI)) {
-                        if (pMenu->isUpdateCursor()) {
-                            if (mpCtrl != nullptr) {
-                                mpCtrl->execute();
-                            }
-                        }
-                    }
-                }
-            } else {
-                if (mpCtrl != nullptr) {
-                    mpCtrl->execute();
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void uGUIPopCmd01::moveEvent() {
-    DDON_STUB("uGUIPopCmd01::moveEvent")
-    /* stub */
-}
-
-void uGUIPopCmd01::addItemSystemMenu(u32 msgId, uGUIPopBase::MODE mode, s32 errMsg) {
-    _addItem2(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], msgId), mode, errMsg);
-}
-
-MtSize uGUIPopCmd01::getWindowSize() {
-    return mWindow.getWindowSize();
-}
-
-s32 uGUIPopCmd01::getSMenuCursorY() {
-    if (mpCtrl != nullptr) {
-        return mpCtrl->getCurrentPos();
-    } else {
-        return 0;
-    }
-}
-
-void uGUIPopCmd01::updateInit() {
-    executeWindow(false);
-    if (mPosInit && ((mPosReserve.x == MtVector3::Zero.x) && ((mPosReserve.y == MtVector3::Zero.y) && (mPosReserve.z == MtVector3::Zero.z)))) {
-        if (!static_cast<sGUIExt*>(sGUI::getInstance())->isEnablePosPopCmd() && (mPosSetWaitTimer > 0)) {
-            mPosSetWaitTimer = mPosSetWaitTimer - 1;
-        } else {
-            MtVector3 frame56(static_cast<sGUIExt*>(sGUI::getInstance())->getPointerPosPopCmd());
-            mPosPointer.x = frame56.x;
-            mPosPointer.y = frame56.y;
-            mPosPointer.z = frame56.z;
-            mPosPointer.pad_ = 0.0f;
-            mPosInit = false;
-            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait);
-        }
-    } else {
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait);
-    }
-}
-
-void uGUIPopCmd01::updateWait() {
-    executeWindow(true);
-    u32 i = 0;
-    if (mItems.mLength != 0) {
-        do {
-            if (static_cast<cItem*>(mItems.getBuffer()[static_cast<int>(i)])->mMode != MODE_DEFAULT) {
-                setMessageColor(static_cast<cGUIObject*>(static_cast<cItem*>(mItems.getBuffer()[static_cast<int>(i)])->mpOBJ_msg_cmnd_box_m_cmnd_name), sGUIExt::FONT_COLOR_DISABLE);
-            } else {
-                setMessageColor(static_cast<cGUIObject*>(static_cast<cItem*>(mItems.getBuffer()[static_cast<int>(i)])->mpOBJ_msg_cmnd_box_m_cmnd_name), sGUIExt::FONT_COLOR_DEFAULT);
-            }
-            i += 1u;
-        } while (i < mItems.mLength);
-    }
-}
-
-void uGUIPopCmd01::updateAutoKill() {
-    executeWindow(false);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateExit);
-}
-
-void uGUIPopCmd01::updateExit() {
-    end();
-}
-
-__attribute__((weak)) void uGUIPopCmd01::executeWindow(bool execCtrl) {
-    DDON_STUB("uGUIPopCmd01::executeWindow")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPopCmd01::_addItem(uGUIBase* pUnit, MT_CTSTR title, uGUIPopBase::DATA_FUNC pFunc, MtObject* pParam, uGUIPopBase::MODE mode, s32 errMsg) {
-    DDON_STUB("uGUIPopCmd01::_addItem")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPopCmd01::_addItem2(MT_CTSTR title, uGUIPopBase::MODE mode, s32 errMsg) {
-    DDON_STUB("uGUIPopCmd01::_addItem2")
-    /* stub */
+u32 uGUIPopCmd01::evCtrlMove(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
 }
 
 u32 uGUIPopCmd01::evCtrlDecide(cControl::Message* msg) {
@@ -246,11 +113,6 @@ u32 uGUIPopCmd01::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-u32 uGUIPopCmd01::evCtrlMove(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
 u32 uGUIPopCmd01::evCtrlClick(cControl::Message* msg) {
     if (mExecMode == EXEC_MODE_SYSTEM_MENU) {
         setInputEvent(4u);
@@ -272,29 +134,229 @@ u32 uGUIPopCmd01::evCtrlClick(cControl::Message* msg) {
     return 0;
 }
 
-inline uGUIPopCmd01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPopCmd01::MyDTI uGUIPopCmd01::DTI("uGUIPopCmd01", &::uGUIPopBase::DTI, 3312ul, 0u, 0u);
-
-MtObject* uGUIPopCmd01::MyDTI::newInstance() const {
-    return new (16u) uGUIPopCmd01(false);
-}
-
-const MtDTI& uGUIPopCmd01::cItem::getDTI() const {
-    return uGUIPopCmd01::cItem::DTI;
-}
-
 __attribute__((weak)) void uGUIPopCmd01::cItem::load(uGUIPopCmd01* pPopUnit, cControl* pCtrl, u32 idx) {
     DDON_STUB("uGUIPopCmd01::cItem::load")
     /* stub */
 }
 
-inline uGUIPopCmd01::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIPopCmd01::kill() {
+    this->uGUIBase::kill();
+    updatePtr();
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 23u);
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
+}
 
-uGUIPopCmd01::cItem::MyDTI uGUIPopCmd01::cItem::DTI("uGUIPopCmd01::cItem", &::uGUIBase::cSupportBase::DTI, 144ul, 0u, 0u);
+void uGUIPopCmd01::move() {
+    this->uGUIPopBase::move();
+}
+
+void uGUIPopCmd01::moveInput() {
+    if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
+        if (mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait)) {
+            if (mExecMode == EXEC_MODE_SYSTEM_MENU) {
+                cMenuBase* pMenu = static_cast<cMenuBase*>(mpSMenuObj);
+                if (pMenu != nullptr) {
+                    if (pMenu->isKindOf(cMenuBase::DTI)) {
+                        if (pMenu->isUpdateCursor()) {
+                            if (mpCtrl != nullptr) {
+                                mpCtrl->execute();
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mpCtrl != nullptr) {
+                    mpCtrl->execute();
+                }
+            }
+        }
+    }
+}
+
+void uGUIPopCmd01::updateWait() {
+    executeWindow(true);
+    u32 i = 0;
+    if (mItems.mLength != 0) {
+        do {
+            if (static_cast<cItem*>(mItems.getBuffer()[static_cast<int>(i)])->mMode != MODE_DEFAULT) {
+                setMessageColor(static_cast<cGUIObject*>(static_cast<cItem*>(mItems.getBuffer()[static_cast<int>(i)])->mpOBJ_msg_cmnd_box_m_cmnd_name), sGUIExt::FONT_COLOR_DISABLE);
+            } else {
+                setMessageColor(static_cast<cGUIObject*>(static_cast<cItem*>(mItems.getBuffer()[static_cast<int>(i)])->mpOBJ_msg_cmnd_box_m_cmnd_name), sGUIExt::FONT_COLOR_DEFAULT);
+            }
+            i += 1u;
+        } while (i < mItems.mLength);
+    }
+}
+
+void uGUIPopCmd01::moveEvent() {
+    switch (getInputEvent()) {
+    case INPUTEVENT_DECIDE:
+        evDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        evCancel();
+        break;
+    }
+}
+
+void uGUIPopCmd01::updateInit() {
+    executeWindow(false);
+    if (mPosInit && ((mPosReserve.x == MtVector3::Zero.x) && ((mPosReserve.y == MtVector3::Zero.y) && (mPosReserve.z == MtVector3::Zero.z)))) {
+        if (!static_cast<sGUIExt*>(sGUI::getInstance())->isEnablePosPopCmd() && (mPosSetWaitTimer > 0)) {
+            mPosSetWaitTimer = mPosSetWaitTimer - 1;
+        } else {
+            MtVector3 frame56(static_cast<sGUIExt*>(sGUI::getInstance())->getPointerPosPopCmd());
+            mPosPointer.x = frame56.x;
+            mPosPointer.y = frame56.y;
+            mPosPointer.z = frame56.z;
+            mPosPointer.pad_ = 0.0f;
+            mPosInit = false;
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait);
+        }
+    } else {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateWait);
+    }
+}
+
+void uGUIPopCmd01::executeWindow(bool execCtrl) {
+    if (mpCtrl == nullptr) {
+        return;
+    }
+    updateWindowSize();
+    if (execCtrl) {
+        if (mExecMode == EXEC_MODE_SYSTEM_MENU) {
+            cMenuBase* pMenu;
+            kindCast(pMenu, mpSMenuObj);
+            if (pMenu != nullptr) {
+                mRefCursor.setIsPosPointerReqAuto(pMenu->isUpdateCursor());
+            }
+        }
+    }
+    mToolTip.setVisible(false);
+    for (u32 i = 0; i < mItems.length(); i++) {
+        cItem* p = mItems[i];
+        if (p != nullptr) {
+            p->setEnable(false);
+            if (i == mpCtrl->getCurrentPos()) {
+                p->setEnable(true);
+                if (p->mMode == uGUIPopBase::MODE_DISABLE && p->mErrMsgIdx >= 0) {
+                    mToolTip.setVisible(true);
+                    mToolTip.setMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), p->mErrMsgIdx));
+                    mToolTip.setPositionY(p->mpINST_Null_cmnd_list00.getPositionY() - 24.0f);
+                    mToolTip.adjustSize();
+                }
+            }
+        }
+    }
+    mRefCursor.setCtrlPos(mpCtrl->getCurrentPos(), false);
+    mRefCursor.update();
+}
+
+void uGUIPopCmd01::updateAutoKill() {
+    executeWindow(false);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopCmd01::updateExit);
+}
+
+void uGUIPopCmd01::updateExit() {
+    end();
+}
+
+void uGUIPopCmd01::_addItem(uGUIBase* pUnit, MT_CTSTR title, uGUIPopBase::DATA_FUNC pFunc, MtObject* pParam, uGUIPopBase::MODE mode, s32 errMsg) {
+    cItem* p = new (16u) cItem();
+    if (p != nullptr) {
+        p->setParentUnit(this);
+        p->mpFuncUnit = pUnit;
+        p->mpFunc = pFunc;
+        p->mTitle = title;
+        p->mpParam = pParam;
+        p->mMode = mode;
+        p->mErrMsgIdx = errMsg;
+        if (p->getParentUnit() != nullptr) {
+            p->load(this, mpCtrl, mItems.size());
+        }
+        mItems.add(p);
+        if (mpCtrl != nullptr) {
+            mpCtrl->resetItemNum(mItems.size(), nullptr, 0);
+        }
+    }
+}
+
+void uGUIPopCmd01::addItemSystemMenu(u32 msgId, uGUIPopBase::MODE mode, s32 errMsg) {
+    _addItem2(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], msgId), mode, errMsg);
+}
+
+void uGUIPopCmd01::_addItem2(MT_CTSTR title, uGUIPopBase::MODE mode, s32 errMsg) {
+    uGUIPopCmd01::cItem * p = new (16u) uGUIPopCmd01::cItem();
+    if (p != nullptr) {
+        p->setParentUnit(this);
+        p->mTitle = title;
+        p->mMode = mode;
+        p->mErrMsgIdx = errMsg;
+        if (p->getParentUnit() != nullptr) {
+            p->load(this, mpCtrl, mItems.size());
+        }
+        mItems.add(p);
+        if (mpCtrl != nullptr) {
+            mpCtrl->resetItemNum(mItems.mLength, nullptr, 0);
+        }
+    }
+}
+
+s32 uGUIPopCmd01::getSMenuCursorY() {
+    if (mpCtrl != nullptr) {
+        return mpCtrl->getCurrentPos();
+    } else {
+        return 0;
+    }
+}
 
 MtObject* uGUIPopCmd01::cItem::MyDTI::newInstance() const {
     return new (16u) cItem;
+}
+
+const MtDTI& uGUIPopCmd01::getDTI() const {
+    return uGUIPopCmd01::DTI;
+}
+
+void uGUIPopCmd01::deleteDuplicateAll() {
+    this->uGUIBase::deleteDuplicateInstanceAll();
+    if (mItems.mLength != 0) {
+        u32 v0_0 = mItems.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mItems.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mItems.mpArray[i0_3];
+                v1_0 = mItems.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mItems.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mItems.mpArray));
+    }
+    mItems.mpArray = nullptr;
+    mItems.mBufsiz = 0;
+    mItems.mLength = 0;
+}
+
+MtSize uGUIPopCmd01::getWindowSize() {
+    return mWindow.getWindowSize();
+}
+
+const MtDTI& uGUIPopCmd01::cItem::getDTI() const {
+    return uGUIPopCmd01::cItem::DTI;
 }
 
 template MtTypedArray<uGUIPopCmd01::cItem>::~MtTypedArray();

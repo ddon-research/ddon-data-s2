@@ -21,8 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpMotionFilter::getDTI() const {
-    return cpMotionFilter::DTI;
+inline cpMotionFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpMotionFilter::MyDTI cpMotionFilter::DTI("cpMotionFilter", &::cpComponent::DTI, 200ul, 0u, 0u);
+
+MtObject* cpMotionFilter::MyDTI::newInstance() const {
+    return new (16u) cpMotionFilter;
 }
 
 void* cpMotionFilter::operator new(size_t sz, u32 align) {
@@ -66,8 +70,39 @@ cpMotionFilter::~cpMotionFilter() {
     }
 }
 
+void cpMotionFilter::removeConstraint() {
+    for (u32 i = 0; i != 10; i = i + 1u) {
+        if (mpMotFilter[i] != nullptr) {
+            mpMotFilter[i]->remove();
+            if (mpMotFilter[i] != nullptr) {
+                delete mpMotFilter[i];
+                mpMotFilter[i] = nullptr;
+            }
+        }
+    }
+}
+
 void cpMotionFilter::setup() {
     this->cpComponent::setup();
+}
+
+void cpMotionFilter::init() {
+    createConstraint();
+}
+
+void cpMotionFilter::createConstraint() {
+    static const u32 jnt_data[10] = {1, 2, 5, 9, 6, 10, 14, 18, 16, 20};
+    removeConstraint();
+    for (s32 i = 0; i < 10; i++) {
+        if (mpMotFilter[i] != nullptr) {
+            mpMotFilter[i]->kill();
+            mpMotFilter[i] = nullptr;
+        }
+        mpMotFilter[i] = new (16u) uCnsMotFilter;
+        if (mpMotFilter[i] != nullptr) {
+            mpMotFilter[i]->set(mpModel, jnt_data[i], this, 900u);
+        }
+    }
 }
 
 void cpMotionFilter::move() {
@@ -110,6 +145,52 @@ void cpMotionFilter::move() {
     }
 }
 
+void cpMotionFilter::update() {
+    u32 Num = mpModel->getBlendNum();
+    bool filterOn = false;
+    u32 sex = 0;
+    for (s32 i = 0; static_cast<u32>(i) < Num; i++) {
+        u32 seq = mpModel->getSequence(2, static_cast<MOT_TYPE>(i));
+        if (seq & (1u << 22)) {
+            filterOn = true;
+        }
+        u16 work = mpModel->getSequenceWork(2, 22, static_cast<MOT_TYPE>(i));
+        if (work == 1) {
+            sex = 1;
+        }
+    }
+    if (mpResource != nullptr) {
+        cMotionFilter* pData = nullptr;
+        switch (sex) {
+        case 0:
+            if (mSex == 0) {
+                pData = mpResource->getData(0);
+            } else {
+                pData = mpResource->getData(1);
+            }
+            break;
+        case 1:
+            pData = mpResource->getData(2);
+            break;
+        default:
+            break;
+        }
+        if (pData != nullptr) {
+            mManWoman = mManWomanRate;
+            if (mManWomanRate >= 0.0f) {
+                mManWoman = nDDOMath::lerp(pData->mMiddle, pData->mMax, mManWomanRate);
+            } else {
+                mManWoman = nDDOMath::lerp(pData->mMiddle, pData->mMin, -mManWomanRate);
+            }
+        }
+    }
+    if (filterOn) {
+        setBlend(1.0f, 0.2f);
+    } else {
+        setBlend(0.0f, 0.5f);
+    }
+}
+
 void cpMotionFilter::kill() {
 }
 
@@ -138,44 +219,18 @@ void cpMotionFilter::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpMotFilter", reinterpret_cast<MtObject* *>(&mpMotFilter[0]), 32u, 10u);
 }
 
-void cpMotionFilter::init() {
-    createConstraint();
-}
+static auto ddon_emit_0x01a5c230 __attribute__((used)) = &cpMotionFilter::getResource;
 
-void cpMotionFilter::createConstraint() {
-    static const u32 jnt_data[10] = {1, 2, 5, 9, 6, 10, 14, 18, 16, 20};
-    removeConstraint();
-    for (s32 i = 0; i < 10; i++) {
-        if (mpMotFilter[i] != nullptr) {
-            mpMotFilter[i]->kill();
-            mpMotFilter[i] = nullptr;
-        }
-        mpMotFilter[i] = new (16u) uCnsMotFilter;
-        if (mpMotFilter[i] != nullptr) {
-            mpMotFilter[i]->set(mpModel, jnt_data[i], this, 900u);
-        }
+void cpMotionFilter::setResource(rMotionFilter* pRes) {
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
     }
-}
-
-void cpMotionFilter::removeConstraint() {
-    for (u32 i = 0; i != 10; i = i + 1u) {
-        if (mpMotFilter[i] != nullptr) {
-            mpMotFilter[i]->remove();
-            if (mpMotFilter[i] != nullptr) {
-                delete mpMotFilter[i];
-                mpMotFilter[i] = nullptr;
-            }
-        }
+    if (pRes == nullptr) {
+        return;
     }
-}
-
-__attribute__((weak)) void cpMotionFilter::update() {
-    DDON_STUB("cpMotionFilter::update")
-    /* stub */
-}
-
-void cpMotionFilter::setManWoman(f32 rate) {
-    mManWomanRate = rate;
+    mpResource = pRes;
+    pRes->addRef();
 }
 
 MtMatrix cpMotionFilter::calc_hara(uModel::Joint* pJnt, uModel* pModel) {
@@ -250,14 +305,42 @@ MtMatrix cpMotionFilter::calc_sakotsu_L(uModel::Joint* pJnt, uModel* pModel) {
     return CMat;
 }
 
-__attribute__((weak)) MtMatrix cpMotionFilter::calc_ashikubi_R(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("cpMotionFilter::calc_ashikubi_R")
-    __builtin_unreachable();
+MtMatrix cpMotionFilter::calc_ashikubi_R(uModel::Joint* pJnt, uModel* pModel) {
+    MtMatrix CMat = MtMatrix::Identity;
+    MtVector3 n = pJnt->mWmat.m[2].normalizeFast();
+    if (n.y < 0.0f) {
+        n.y = -n.y;
+    }
+    mNormalR = 1.0f - n.y;
+    if (n.y > 1.0f) {
+        mNormalR = 0.0f;
+    }
+    if (mManWoman != 0.0f) {
+        MtVector3 rot(0.0f, 0.0f, 0.0f);
+        rot.y = (mManWoman * -20.0f) * mNormalR;
+        rot.y *= 0.0174532942f;
+        CMat.setRotateXYZ(rot);
+    }
+    return CMat;
 }
 
-__attribute__((weak)) MtMatrix cpMotionFilter::calc_ashikubi_L(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("cpMotionFilter::calc_ashikubi_L")
-    __builtin_unreachable();
+MtMatrix cpMotionFilter::calc_ashikubi_L(uModel::Joint* pJnt, uModel* pModel) {
+    MtMatrix CMat = MtMatrix::Identity;
+    MtVector3 n = pJnt->mWmat.m[2].normalizeFast();
+    if (n.y < 0.0f) {
+        n.y = -n.y;
+    }
+    if (n.y > 1.0f) {
+        n.y = 1.0f;
+    }
+    mNormalL = 1.0f - n.y;
+    if (mManWoman != 0.0f) {
+        MtVector3 rot(0.0f, 0.0f, 0.0f);
+        rot.y = mManWoman * 20.0f * mNormalL;
+        rot.y *= 0.0174532942f;
+        CMat.setRotateXYZ(rot);
+    }
+    return CMat;
 }
 
 MtMatrix cpMotionFilter::calc_rotate(uModel::Joint* pJnt, uModel* pModel) {
@@ -306,25 +389,11 @@ MtMatrix cpMotionFilter::calc_rotate(uModel::Joint* pJnt, uModel* pModel) {
     return CMat;
 }
 
-void cpMotionFilter::setResource(rMotionFilter* pRes) {
-    if (mpResource != nullptr) {
-        mpResource->release();
-        mpResource = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    mpResource = pRes;
-    pRes->addRef();
+void cpMotionFilter::setManWoman(f32 rate) {
+    mManWomanRate = rate;
 }
 
-static auto ddon_emit_0x01a5c230 __attribute__((used)) = &cpMotionFilter::getResource;
-
-inline cpMotionFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpMotionFilter::MyDTI cpMotionFilter::DTI("cpMotionFilter", &::cpComponent::DTI, 200ul, 0u, 0u);
-
-MtObject* cpMotionFilter::MyDTI::newInstance() const {
-    return new (16u) cpMotionFilter;
+const MtDTI& cpMotionFilter::getDTI() const {
+    return cpMotionFilter::DTI;
 }
 

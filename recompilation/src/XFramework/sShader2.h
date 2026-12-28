@@ -520,6 +520,10 @@ inline const nDraw::SHADER_STATE* sShader2::getDefaultStates() {
     return mShaderStates;
 }
 
+inline nDraw::DepthStencilState* sShader2::getDepthStencilState(SO_HANDLE handle) {
+    return static_cast<nDraw::DepthStencilState*>(this->mShaderStates[handle & 0xfffu].pvalue);
+}
+
 inline nDraw::InputLayout* sShader2::getInputLayout(SO_HANDLE handle) {
     // unproven
     return static_cast<nDraw::InputLayout*>(mShaderStates[handle & 0xfff].pvalue);
@@ -529,8 +533,21 @@ inline const nDraw::OBJECT* sShader2::getObject(SO_HANDLE handle) {
     return mpObjects[handle & 0xFFFu];
 }
 
+inline const nDraw::OBJECT_INFO* sShader2::getObjectInfo(u32 index) const {
+    // unproven
+    return index < mObjectNum ? &mObjectInfos[index] : nullptr;
+}
+
 inline const nDraw::OBJECT_INFO* sShader2::getObjectInfos() {
     return mObjectInfos;
+}
+
+inline u32 sShader2::getObjectNum() const {
+    return mObjectNum;
+}
+
+inline const nDraw::OBJECT* * sShader2::getObjects() const {
+    return mpObjects;
 }
 
 inline void sShader2::operator delete(void* p_addr) {

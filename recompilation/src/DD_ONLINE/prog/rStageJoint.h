@@ -378,6 +378,16 @@ inline rStageJoint::rStageJoint() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u64 rStageJoint::Info::getIndoorZoneEfc() const {
+    // unproven
+    return mIndoorZoneEfc.::cResPathBase::mId;
+}
+
+inline u64 rStageJoint::Info::getIndoorZoneScr() const {
+    // unproven
+    return mIndoorZoneScr.::cResPathBase::mId;
+}
+
 inline void* rStageJoint::Info::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageJoint::Info::DTI)->memAlloc(sz, align, ::rStageJoint::Info::DTI.::MtDTI::getID());
 }

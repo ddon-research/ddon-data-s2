@@ -38,8 +38,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpReaction::getDTI() const {
-    return cpReaction::DTI;
+MtObject* cpReaction::cTriggerFree::MyDTI::newInstance() const {
+    return new (16u) cpReaction::cTriggerFree;
+}
+
+MtObject* cpReaction::MyDTI::newInstance() const {
+    return new (16u) cpReaction;
 }
 
 void* cpReaction::operator new(size_t sz, u32 align) {
@@ -63,11 +67,6 @@ cpReaction::~cpReaction() {
     mprReaction = nullptr;
 }
 
-void cpReaction::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
-}
-
 void cpReaction::setResource(rReaction* pRes) {
     if (mprReaction != nullptr) {
         mprReaction->release();
@@ -82,6 +81,24 @@ void cpReaction::setResource(rReaction* pRes) {
     }
     pRes->addRef();
     setTriggerFlag();
+}
+
+void cpReaction::setTriggerFlag() {
+    if (mprReaction == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < mprReaction->getDataNum(); i++) {
+        cReaction* pReact = mprReaction->getData(i);
+        if (pReact != nullptr && pReact->mReactTrigger.mTrigger != 0) {
+            mTriggerFlag |= 1ull << pReact->mReactTrigger.mTrigger;
+        }
+    }
+    for (u32 i = 0; i < mprReaction->getDataNum(); i++) {
+        cTriggerFree* pTrg = new (16) cTriggerFree();
+        if (pTrg != nullptr) {
+            mTriggerFreeWorkArray.add(pTrg);
+        }
+    }
 }
 
 void cpReaction::setup() {
@@ -139,6 +156,95 @@ bool cpReaction::isChoiceActNo() {
     return mChoiceActNo == t0;
 }
 
+bool cpReaction::checkCondition(cReaction* pReact, cHitInfoAfter& hitInfo) {
+    bool result = false;
+    bool first_calc = true;
+    if (pReact != nullptr) {
+        if (pReact->mAllCondition) {
+            return true;
+        }
+        for (u32 i = 0; i < 4; i++) {
+            cReaction::cCondition& cond = pReact->mReactCondition[i];
+            bool isAnd = cond.mCkAndOR == 1;
+            bool tmp = false;
+            switch (cond.mCondition) {
+            case 1:
+                tmp = checkCondAction(cond);
+                break;
+            case 2:
+                tmp = checkCondObjStatus(cond);
+                break;
+            case 3:
+                tmp = checkCondMotSequence(cond);
+                break;
+            case 4:
+                tmp = checkCondLife(cond);
+                break;
+            case 5:
+                tmp = checkCondCondition(cond);
+                break;
+            case 6:
+                tmp = checkCondDamageAng(cond, hitInfo);
+                break;
+            case 7:
+                tmp = checkCondRegionBreak(cond);
+                break;
+            case 8:
+                tmp = checkCondObjStatusExt(cond);
+                break;
+            case 9:
+                tmp = checkCondRage(cond);
+                break;
+            case 10:
+                tmp = checkCondDistAttacker(cond, hitInfo);
+                break;
+            default:
+                continue;
+            }
+                    if (cond.mReverse) {
+            tmp = !tmp;
+        }
+            if (first_calc) {
+                result = tmp;
+                first_calc = false;
+            } else if (isAnd) {
+                            result &= tmp;
+            } else {
+                            result |= tmp;
+            }
+        }
+    }
+    return result;
+}
+
+bool cpReaction::checkCondDamageAng(cReaction::cCondition& cond, cHitInfoAfter& hitInfo) {
+    bool result = false;
+    f32 param0 = 0.0f;
+    if (cond.mParam0 <= 360) {
+        param0 = (static_cast<f32>(cond.mParam0) - 180.0f) * 0.0174532942f;
+    }
+    f32 param1 = 0.0f;
+    if (cond.mParam1 <= 360) {
+        param1 = (static_cast<f32>(cond.mParam1) - 180.0f) * 0.0174532942f;
+    }
+    MtVector3 dmDir(hitInfo.mCommonInfo.mDamageDir);
+    MtVector3 baseAng = mpModel->getFinalQuat().getDirection();
+    dmDir = nDDOMath::normalizeOwnerXZ(dmDir, *mpModel);
+    baseAng = nDDOMath::normalizeOwnerXZ(baseAng, *mpModel);
+    f32 ang = nDDOMath::calcAngleSign(baseAng, dmDir, MtVector3::AxisY);
+    f32 min = param0;
+    f32 max = param1;
+    if (cond.mParam0 > cond.mParam1) {
+        min = param1;
+        max = param0;
+    }
+    if (ang <= max) {
+        result = ang >= min;
+    }
+    result ^= cond.mParam0 > cond.mParam1;
+    return result;
+}
+
 u32 cpReaction::callbackShrink(cHitInfoAfter* pHitInfo) {
     if (pHitInfo != nullptr) {
         if (mpModel->isMaster()) {
@@ -156,6 +262,23 @@ u32 cpReaction::callbackShrink(cHitInfoAfter* pHitInfo) {
     return 0xFFFFFFFF;
 }
 
+u32 cpReaction::selectReaction(cHitInfoAfter& hitInfo, nAction::REACT_TRG trg) {
+    u32 actNo = 0xffffffff;
+    u32 flg = 0;
+    for (u32 i = 0; i < mprReaction->getDataNum(); i++) {
+        cReaction* pReact = mprReaction->getData(i);
+        if (pReact != nullptr && isTriggerCheck(hitInfo, pReact, trg, i) && checkCondition(pReact, hitInfo)) {
+            if (!checkForceReaction(hitInfo, pReact, trg)) {
+                actNo = requestReaction(pReact, i);
+                flg = pReact->mOptionFlg;
+            }
+        }
+    }
+    mChoiceActNo = actNo;
+    mChoiceOptionFlg = flg;
+    return actNo;
+}
+
 u32 cpReaction::callbackBlow(cHitInfoAfter* pHitInfo) {
     if (pHitInfo != nullptr) {
         if (mpModel->isMaster()) {
@@ -163,23 +286,6 @@ u32 cpReaction::callbackBlow(cHitInfoAfter* pHitInfo) {
                 u32 actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_BLOW);
                 if (actNo != 0xFFFFFFFFu) {
                     if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_BLOW, pHitInfo, false)) {
-                        return actNo;
-                    }
-                }
-                return 0xFFFFFFFF;
-            }
-        }
-    }
-    return 0xFFFFFFFF;
-}
-
-u32 cpReaction::callbackDown(cHitInfoAfter* pHitInfo) {
-    if (pHitInfo != nullptr) {
-        if (mpModel->isMaster()) {
-            if ((mTriggerFlag & 8ul) != 0) {
-                u32 actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_DOWN);
-                if (actNo != 0xFFFFFFFFu) {
-                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_DOWN, pHitInfo, false)) {
                         return actNo;
                     }
                 }
@@ -207,185 +313,13 @@ u32 cpReaction::callbackShake(cHitInfoAfter* pHitInfo) {
     return 0xFFFFFFFF;
 }
 
-u32 cpReaction::callbackRegionBreak(cHitInfoAfter* pHitInfo) {
-    // Approximate from the ELF
+u32 cpReaction::callbackDown(cHitInfoAfter* pHitInfo) {
     if (pHitInfo != nullptr) {
         if (mpModel->isMaster()) {
-            if ((mTriggerFlag & 0x20000ul) != 0) {
-                u32 t0 = selectReaction(*pHitInfo, nAction::REACT_TRG_ALL_EROSION_BREAK);
-                if (t0 == 0xFFFFFFFFu) {
-                    if (((mTriggerFlag >> 8) & 2ul) != 0) {
-                        u32 t1 = selectReaction(*pHitInfo, nAction::REACT_TRG_ALL_REGION_BREAK);
-                        if (t1 == 0xFFFFFFFFu) {
-                            if ((mTriggerFlag & 0x10000ul) != 0) {
-                                u32 t2 = selectReaction(*pHitInfo, nAction::REACT_TRG_EROSION_BREAK);
-                                if (t2 == 0xFFFFFFFFu) {
-                                    if ((mTriggerFlag & 256ul) != 0) {
-                                        u32 t3 = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_BREAK);
-                                        if (t3 != 0xFFFFFFFFu) {
-                                            if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                                return t3;
-                                            }
-                                        }
-                                        return 0xFFFFFFFF;
-                                    }
-                                } else {
-                                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                        return t2;
-                                    }
-                                }
-                                return 0xFFFFFFFF;
-                            } else {
-                                if ((mTriggerFlag & 256ul) != 0) {
-                                    u32 t3 = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_BREAK);
-                                    if (t3 != 0xFFFFFFFFu) {
-                                        if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                            return t3;
-                                        }
-                                    }
-                                    return 0xFFFFFFFF;
-                                } else {
-                                    return 0xFFFFFFFF;
-                                }
-                            }
-                        } else {
-                            if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                return t1;
-                            } else {
-                                return 0xFFFFFFFF;
-                            }
-                        }
-                    } else {
-                        if ((mTriggerFlag & 0x10000ul) != 0) {
-                            u32 t2 = selectReaction(*pHitInfo, nAction::REACT_TRG_EROSION_BREAK);
-                            if (t2 == 0xFFFFFFFFu) {
-                                if ((mTriggerFlag & 256ul) != 0) {
-                                    u32 t3 = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_BREAK);
-                                    if (t3 != 0xFFFFFFFFu) {
-                                        if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                            return t3;
-                                        }
-                                    }
-                                    return 0xFFFFFFFF;
-                                }
-                            } else {
-                                if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                    return t2;
-                                }
-                            }
-                            return 0xFFFFFFFF;
-                        } else {
-                            if ((mTriggerFlag & 256ul) != 0) {
-                                u32 t3 = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_BREAK);
-                                if (t3 != 0xFFFFFFFFu) {
-                                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                        return t3;
-                                    }
-                                }
-                                return 0xFFFFFFFF;
-                            } else {
-                                return 0xFFFFFFFF;
-                            }
-                        }
-                    }
-                } else {
-                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                        return t0;
-                    } else {
-                        return 0xFFFFFFFF;
-                    }
-                }
-            } else {
-                if (((mTriggerFlag >> 8) & 2ul) != 0) {
-                    u32 t1 = selectReaction(*pHitInfo, nAction::REACT_TRG_ALL_REGION_BREAK);
-                    if (t1 == 0xFFFFFFFFu) {
-                        if ((mTriggerFlag & 0x10000ul) != 0) {
-                            u32 t2 = selectReaction(*pHitInfo, nAction::REACT_TRG_EROSION_BREAK);
-                            if (t2 == 0xFFFFFFFFu) {
-                                if ((mTriggerFlag & 256ul) != 0) {
-                                    u32 t3 = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_BREAK);
-                                    if (t3 != 0xFFFFFFFFu) {
-                                        if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                            return t3;
-                                        }
-                                    }
-                                    return 0xFFFFFFFF;
-                                }
-                            } else {
-                                if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                    return t2;
-                                }
-                            }
-                            return 0xFFFFFFFF;
-                        } else {
-                            if ((mTriggerFlag & 256ul) != 0) {
-                                u32 t3 = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_BREAK);
-                                if (t3 != 0xFFFFFFFFu) {
-                                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                        return t3;
-                                    }
-                                }
-                                return 0xFFFFFFFF;
-                            } else {
-                                return 0xFFFFFFFF;
-                            }
-                        }
-                    } else {
-                        if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                            return t1;
-                        } else {
-                            return 0xFFFFFFFF;
-                        }
-                    }
-                } else {
-                    if ((mTriggerFlag & 0x10000ul) != 0) {
-                        u32 t2 = selectReaction(*pHitInfo, nAction::REACT_TRG_EROSION_BREAK);
-                        if (t2 == 0xFFFFFFFFu) {
-                            if ((mTriggerFlag & 256ul) != 0) {
-                                u32 t3 = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_BREAK);
-                                if (t3 != 0xFFFFFFFFu) {
-                                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                        return t3;
-                                    }
-                                }
-                                return 0xFFFFFFFF;
-                            }
-                        } else {
-                            if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                return t2;
-                            }
-                        }
-                        return 0xFFFFFFFF;
-                    } else {
-                        if ((mTriggerFlag & 256ul) != 0) {
-                            u32 t3 = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_BREAK);
-                            if (t3 != 0xFFFFFFFFu) {
-                                if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
-                                    return t3;
-                                }
-                            }
-                            return 0xFFFFFFFF;
-                        } else {
-                            return 0xFFFFFFFF;
-                        }
-                    }
-                }
-            }
-        } else {
-            return 0xFFFFFFFF;
-        }
-    } else {
-        return 0xFFFFFFFF;
-    }
-}
-
-u32 cpReaction::callbackRegionHit(cHitInfoAfter* pHitInfo) {
-    if (pHitInfo != nullptr) {
-        if (mpModel->isMaster()) {
-            if ((mTriggerFlag & 1024ul) != 0) {
-                u32 actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_HIT);
+            if ((mTriggerFlag & 8ul) != 0) {
+                u32 actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_DOWN);
                 if (actNo != 0xFFFFFFFFu) {
-                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_LOWEST, pHitInfo, false)) {
+                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_DOWN, pHitInfo, false)) {
                         return actNo;
                     }
                 }
@@ -394,6 +328,34 @@ u32 cpReaction::callbackRegionHit(cHitInfoAfter* pHitInfo) {
         }
     }
     return 0xFFFFFFFF;
+}
+
+u32 cpReaction::callbackRegionBreak(cHitInfoAfter* pHitInfo) {
+    u32 actNo = 0xFFFFFFFF;
+    if (pHitInfo == nullptr) {
+        return 0xFFFFFFFF;
+    }
+    if (!mpModel->isMaster()) {
+        return 0xFFFFFFFF;
+    }
+    if (mTriggerFlag & (1ull << nAction::REACT_TRG_ALL_EROSION_BREAK)) {
+        actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_ALL_EROSION_BREAK);
+    }
+    if (actNo == 0xFFFFFFFF && (mTriggerFlag & (1ull << nAction::REACT_TRG_ALL_REGION_BREAK))) {
+        actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_ALL_REGION_BREAK);
+    }
+    if (actNo == 0xFFFFFFFF && (mTriggerFlag & (1ull << nAction::REACT_TRG_EROSION_BREAK))) {
+        actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_EROSION_BREAK);
+    }
+    if (actNo == 0xFFFFFFFF && (mTriggerFlag & (1ull << nAction::REACT_TRG_REGION_BREAK))) {
+        actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_BREAK);
+    }
+    if (actNo != 0xFFFFFFFF) {
+        if (!mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_REGION_BREAK, pHitInfo, false)) {
+            return 0xFFFFFFFF;
+        }
+    }
+    return actNo;
 }
 
 u32 cpReaction::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
@@ -403,23 +365,6 @@ u32 cpReaction::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
                 u32 actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_CONTINUE_DAMAGE);
                 if (actNo != 0xFFFFFFFFu) {
                     if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_LOWEST, pHitInfo, false)) {
-                        return actNo;
-                    }
-                }
-                return 0xFFFFFFFF;
-            }
-        }
-    }
-    return 0xFFFFFFFF;
-}
-
-u32 cpReaction::callbackYoroyoro(cHitInfoAfter* pHitInfo) {
-    if (pHitInfo != nullptr) {
-        if (mpModel->isMaster()) {
-            if ((mTriggerFlag & 0x200000000ul) != 0) {
-                u32 actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_YOROYORO);
-                if (actNo != 0xFFFFFFFFu) {
-                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_YOROYORO, pHitInfo, false)) {
                         return actNo;
                     }
                 }
@@ -456,27 +401,38 @@ u32 cpReaction::callbackGuard(cHitInfo* pHitInfo) {
     return actNo;
 }
 
-void cpReaction::setTriggerFlag() {
-    if (mprReaction == nullptr) {
-        return;
-    }
-    for (u32 i = 0; i < mprReaction->getDataNum(); i++) {
-        cReaction* pReact = mprReaction->getData(i);
-        if (pReact != nullptr && pReact->mReactTrigger.mTrigger != 0) {
-            mTriggerFlag |= 1ull << pReact->mReactTrigger.mTrigger;
+u32 cpReaction::callbackRegionHit(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo != nullptr) {
+        if (mpModel->isMaster()) {
+            if ((mTriggerFlag & 1024ul) != 0) {
+                u32 actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_REGION_HIT);
+                if (actNo != 0xFFFFFFFFu) {
+                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_LOWEST, pHitInfo, false)) {
+                        return actNo;
+                    }
+                }
+                return 0xFFFFFFFF;
+            }
         }
     }
-    for (u32 i = 0; i < mprReaction->getDataNum(); i++) {
-        cTriggerFree* pTrg = new (16) cTriggerFree();
-        if (pTrg != nullptr) {
-            mTriggerFreeWorkArray.add(pTrg);
-        }
-    }
+    return 0xFFFFFFFF;
 }
 
-__attribute__((weak)) u32 cpReaction::selectReaction(cHitInfoAfter& hitInfo, nAction::REACT_TRG trg) {
-    DDON_STUB("cpReaction::selectReaction")
-    return {};
+u32 cpReaction::callbackYoroyoro(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo != nullptr) {
+        if (mpModel->isMaster()) {
+            if ((mTriggerFlag & 0x200000000ul) != 0) {
+                u32 actNo = selectReaction(*pHitInfo, nAction::REACT_TRG_YOROYORO);
+                if (actNo != 0xFFFFFFFFu) {
+                    if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_YOROYORO, pHitInfo, false)) {
+                        return actNo;
+                    }
+                }
+                return 0xFFFFFFFF;
+            }
+        }
+    }
+    return 0xFFFFFFFF;
 }
 
 bool cpReaction::isTriggerCheck(cHitInfoAfter& hitInfo, cReaction* pReact, nAction::REACT_TRG trg, u32 index) {
@@ -604,82 +560,17 @@ bool cpReaction::isTriggerCheck(cHitInfoAfter& hitInfo, cReaction* pReact, nActi
     return result;
 }
 
-bool cpReaction::checkCondition(cReaction* pReact, cHitInfoAfter& hitInfo) {
-    bool result = false;
-    bool first_calc = true;
-    if (pReact != nullptr) {
-        if (pReact->mAllCondition) {
-            return true;
-        }
-        for (u32 i = 0; i < 4; i++) {
-            cReaction::cCondition& cond = pReact->mReactCondition[i];
-            bool isAnd = cond.mCkAndOR == 1;
-            bool tmp = false;
-            switch (cond.mCondition) {
-            case 1:
-                tmp = checkCondAction(cond);
-                break;
-            case 2:
-                tmp = checkCondObjStatus(cond);
-                break;
-            case 3:
-                tmp = checkCondMotSequence(cond);
-                break;
-            case 4:
-                tmp = checkCondLife(cond);
-                break;
-            case 5:
-                tmp = checkCondCondition(cond);
-                break;
-            case 6:
-                tmp = checkCondDamageAng(cond, hitInfo);
-                break;
-            case 7:
-                tmp = checkCondRegionBreak(cond);
-                break;
-            case 8:
-                tmp = checkCondObjStatusExt(cond);
-                break;
-            case 9:
-                tmp = checkCondRage(cond);
-                break;
-            case 10:
-                tmp = checkCondDistAttacker(cond, hitInfo);
-                break;
-            default:
-                continue;
-            }
-                    if (cond.mReverse) {
-            tmp = !tmp;
-        }
-            if (first_calc) {
-                result = tmp;
-                first_calc = false;
-            } else if (isAnd) {
-                            result &= tmp;
-            } else {
-                            result |= tmp;
-            }
-        }
-    }
-    return result;
+const MtDTI& cpReaction::getDTI() const {
+    return cpReaction::DTI;
 }
 
-__attribute__((weak)) bool cpReaction::checkCondDamageAng(cReaction::cCondition& cond, cHitInfoAfter& hitInfo) {
-    DDON_STUB("cpReaction::checkCondDamageAng")
-    return {};
-}
-
-MtObject* cpReaction::MyDTI::newInstance() const {
-    return new (16u) cpReaction;
+void cpReaction::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
 const MtDTI& cpReaction::cTriggerFree::getDTI() const {
     return cpReaction::cTriggerFree::DTI;
-}
-
-MtObject* cpReaction::cTriggerFree::MyDTI::newInstance() const {
-    return new (16u) cpReaction::cTriggerFree;
 }
 
 inline cpReaction::cTriggerFree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

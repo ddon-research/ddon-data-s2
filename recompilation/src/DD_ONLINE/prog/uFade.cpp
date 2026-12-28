@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uFade::getDTI() const {
-    return uFade::DTI;
+inline uFade::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uFade::MyDTI uFade::DTI("uFade", &::cUnit::DTI, 96ul, 0u, 0u);
+
+MtObject* uFade::MyDTI::newInstance() const {
+    return new (16u) uFade(0, 30.0f);
 }
 
 void* uFade::operator new(size_t sz, u32 align) {
@@ -55,27 +59,6 @@ uFade::uFade(s32 type, f32 time) {
     }
 }
 
-__attribute__((weak)) void uFade::move() {
-    DDON_STUB("uFade::move")
-    /* stub */
-}
-
-void uFade::kill() {
-    if (mpScheduler != nullptr) {
-        if (mpScheduler->isEnable()) {
-            mpScheduler->kill();
-        } else {
-            mpScheduler = nullptr;
-        }
-    }
-    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
-        return;
-    }
-    if ((mBeFlag - 1u) <= 1u) {
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
-    }
-}
-
 bool uFade::createScheduler(s32 type) {
     if (type >= TYPE_NUM) {
         return false;
@@ -100,11 +83,50 @@ bool uFade::createScheduler(s32 type) {
     return ret;
 }
 
-inline uFade::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uFade::kill() {
+    if (mpScheduler != nullptr) {
+        if (mpScheduler->isEnable()) {
+            mpScheduler->kill();
+        } else {
+            mpScheduler = nullptr;
+        }
+    }
+    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
+        return;
+    }
+    if ((mBeFlag - 1u) <= 1u) {
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
+    }
+}
 
-uFade::MyDTI uFade::DTI("uFade", &::cUnit::DTI, 96ul, 0u, 0u);
+void uFade::move() {
+    nDDOUtility::updateUnitPtr(&mpScheduler);
+    if (mpScheduler == nullptr) {
+        mIsEnd = true;
+        return;
+    }
+    if (mIsEnd) {
+        return;
+    }
+    if (mIsStop) {
+        return;
+    }
+    f32 time = 1.0f;
+    if (sWorkRate::getInstance() != nullptr) {
+        time = sWorkRate::getInstance()->calc(sWorkRate::WRB_GLOBAL);
+    }
+    f32 frameMax = mpScheduler->getFrameMax();
+    if (mFrameNow >= frameMax) {
+        mFrameNow = frameMax;
+        mpScheduler->setFrame(mpScheduler->getFrameMax());
+        mIsEnd = true;
+    } else {
+        mpScheduler->setFrame(static_cast<u32>(mFrameNow + 0.5f));
+    }
+    mFrameNow += time * mFrameAdd;
+}
 
-MtObject* uFade::MyDTI::newInstance() const {
-    return new (16u) uFade(0, 30.0f);
+const MtDTI& uFade::getDTI() const {
+    return uFade::DTI;
 }
 

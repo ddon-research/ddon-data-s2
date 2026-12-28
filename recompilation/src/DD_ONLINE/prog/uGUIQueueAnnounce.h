@@ -412,6 +412,26 @@ inline void* uGUIQueueAnnounceQuestAllClear::operator new(size_t sz, void* p_add
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIQueueAnnounce::setInfo(MT_CTSTR str) {
+    mInfo = str;
+}
+
+inline void uGUIQueueAnnounce::setName(MT_CTSTR str) {
+    mName = str;
+}
+
+inline void uGUIQueueAnnounce::setNumber(s32 number) {
+    mNumber = number;
+}
+
+inline void uGUIQueueAnnounce::setState(u32 uState) {
+    mState = static_cast<STATE>(uState);
+}
+
+inline void uGUIQueueAnnounce::setType(u32 uType) {
+    mType = static_cast<TYPE>(uType);
+}
+
 inline bool uGUIQueueAnnounceQuestAllClear::isAnsetQueueAnnoucneData() {
     for (u32 i = 0; i < 16; i++) {
         if (mQueueAnnounceData[i].mEnable) {
@@ -419,6 +439,23 @@ inline bool uGUIQueueAnnounceQuestAllClear::isAnsetQueueAnnoucneData() {
         }
     }
     return false;
+}
+
+inline void uGUIQueueAnnounceQuestAllClear::setQuestName() {
+    u32 count = 0;
+    for (u32 i = 0; i < QUEST_INFO_MAX; i++) {
+        if (mQueueAnnounceData[i].mEnable) {
+            setObjectMessage(mpOBJ_msg_quest_m_questname[count], mQueueAnnounceData[i].mName, 0, false);
+            mQueueAnnounceData[i].mEnable = false;
+            count++;
+            if (count >= QUEST_DISP_MAX) {
+                break;
+            }
+        }
+    }
+    for (; count < QUEST_DISP_MAX; count++) {
+        setObjectMessage(mpOBJ_msg_quest_m_questname[count], "", 0, false);
+    }
 }
 
 inline void* uGUIQueueAnnounce::operator new(size_t sz, u32 align) {

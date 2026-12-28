@@ -166,8 +166,29 @@ inline cpHmHeadCtrl::cActParam::cActParam() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpHeadCtrl.h"
+#include "uHuman.h"
+
+inline void cpHmHeadCtrl::clearHeadCtrl() {
+    mpHuman->mpHeadCtrl->offFlag(cpHeadCtrl::FLAG_DISABLE_SEQUENCE);
+    mpHuman->mpHeadCtrl->setAngleSpeedRate(1.0f);
+    mpHuman->mpHeadCtrl->setPitchSpeedRate(1.0f);
+    mpHuman->mpHeadCtrl->setActive(false);
+}
+
+inline void cpHmHeadCtrl::reset() {
+    mWaitTimer = mWaitTime;
+    mActPattern = 0;
+    mOldActPattern = 0;
+    mActIndex = 0;
+    mActTimer = 0.0f;
+    mActTimer2 = 0.0f;
+    mActState = 0;
+    clearHeadCtrl();
+}
 
 inline void cpHmHeadCtrl::cActParam::init(const MtHermiteCurve& Curve, s32 targetIndex, u32 nextIndex, f32 moveTime, f32 waitTime) {
+    // unproven
     mCurve = Curve;
     mTargetIndex = targetIndex;
     mNextActIndex = nextIndex;

@@ -55,7 +55,7 @@ public:
     static void operator delete(void* p_addr, u32 align);
     static void operator delete[](void* p_addr, u32 align);
     cTutorialTarget();
-    inline virtual ~cTutorialTarget();
+    virtual ~cTutorialTarget();
     virtual void createProperty(MtPropertyList& s);  // vtable slot 4
 public:
     MtString mComment;  // offset: 0x8
@@ -122,8 +122,16 @@ inline cTutorialTarget::cTutorialTarget() {
     mDefine = "TUTO_TARGET_XXXX";
 }
 
+inline MtAllocator* cTutorialTarget::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cTutorialTarget::DTI);
+}
+
 inline void cTutorialTarget::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cTutorialTarget::DTI)->memFree(p_addr);
+}
+
+inline void* cTutorialTarget::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cTutorialTarget::DTI.::MtDTI::getID());
 }
 
 inline void* cTutorialTarget::operator new[](size_t sz, u32 align) {

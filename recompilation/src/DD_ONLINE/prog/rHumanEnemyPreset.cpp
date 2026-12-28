@@ -10,20 +10,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cHumanEnemyPreset::getDTI() const {
-    return cHumanEnemyPreset::DTI;
-}
-
 inline cHumanEnemyPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cHumanEnemyPreset::MyDTI cHumanEnemyPreset::DTI("cHumanEnemyPreset", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rHumanEnemyPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rHumanEnemyPreset::MyDTI rHumanEnemyPreset::DTI("rHumanEnemyPreset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cHumanEnemyPreset::MyDTI::newInstance() const {
     return new (16u) cHumanEnemyPreset;
 }
 
-const MtDTI& rHumanEnemyPreset::getDTI() const {
-    return rHumanEnemyPreset::DTI;
+MtObject* rHumanEnemyPreset::MyDTI::newInstance() const {
+    return new (16u) rHumanEnemyPreset;
 }
 
 bool rHumanEnemyPreset::loadData(MtDataReader& r, cHumanEnemyPreset* pData) {
@@ -37,6 +37,10 @@ bool rHumanEnemyPreset::loadData(MtDataReader& r, cHumanEnemyPreset* pData) {
     return true;
 }
 
+const MtDTI& rHumanEnemyPreset::getDTI() const {
+    return rHumanEnemyPreset::DTI;
+}
+
 MT_CTSTR rHumanEnemyPreset::getExt() const {
     return "hmpre";
 }
@@ -45,12 +49,8 @@ u32 rHumanEnemyPreset::getDataVersion() const {
     return 7;
 }
 
-inline rHumanEnemyPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rHumanEnemyPreset::MyDTI rHumanEnemyPreset::DTI("rHumanEnemyPreset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rHumanEnemyPreset::MyDTI::newInstance() const {
-    return new (16u) rHumanEnemyPreset;
+const MtDTI& cHumanEnemyPreset::getDTI() const {
+    return cHumanEnemyPreset::DTI;
 }
 
 template cHumanEnemyPreset* rTbl2<cHumanEnemyPreset>::getData(unsigned int);

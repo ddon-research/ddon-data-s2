@@ -399,6 +399,10 @@ void nNetMsg::cNetMsgBase::push(T& val) {
     mCod << val;
 }
 
+inline void nNetMsg::cCoder::operator<<(const bool val) {
+    mpCod->writeU8(val);
+}
+
 inline void nNetMsg::cCoder::operator<<(const s32 val) {
     mpCod->writeS32(val);
 }
@@ -423,8 +427,40 @@ inline void nNetMsg::cCoder::operator<<(const f32 val) {
     mpCod->writeF32(val);
 }
 
+inline void nNetMsg::cCoder::operator<<(const f64 val) {
+    mpCod->writeF64(val);
+}
+
+inline nNetMsg::cDecoder::cDecoder(MtStream& stream) {
+    mpDec = new nNetwork::Decoder(stream);
+}
+
 inline bool nNetMsg::cDecoder::isDrain() {
     return mpDec == nullptr || mpDec->isDrain();
+}
+
+inline void nNetMsg::cDecoder::operator>>(bool& val) {
+    val = mpDec->readU8() != 0;
+}
+
+inline void nNetMsg::cDecoder::operator>>(s32& val) {
+    val = mpDec->readS32();
+}
+
+inline void nNetMsg::cDecoder::operator>>(u8& val) {
+    val = mpDec->readU8();
+}
+
+inline void nNetMsg::cDecoder::operator>>(u16& val) {
+    val = mpDec->readU16();
+}
+
+inline void nNetMsg::cDecoder::operator>>(u32& val) {
+    val = mpDec->readU32();
+}
+
+inline void nNetMsg::cDecoder::operator>>(u64& val) {
+    val = mpDec->readU64();
 }
 
 inline void nNetMsg::cDecoder::operator>>(f32& val) {
@@ -435,8 +471,24 @@ inline void nNetMsg::cDecoder::operator>>(f64& val) {
     val = mpDec->readF64();
 }
 
+inline u32 nNetMsg::cDecoder::read(void* buff, u32 size) {
+    return mpDec->read(buff, size);
+}
+
+inline u32 nNetMsg::cNetMsgBase::getCharacterId() {
+    return mCharacterId;
+}
+
+inline u8 nNetMsg::cNetMsgBase::getMsgGroup() {
+    return mMsgGroup;
+}
+
 inline u32 nNetMsg::cNetMsgBase::getSessionInstanceIndex() {
     return mSessionInstanceIndex;
+}
+
+inline MtMemoryStream* nNetMsg::cNetMsgBase::getStream() {
+    return mpStream;
 }
 
 inline bool nNetMsg::cNetMsgBase::setCharacterId(u32 characterId) {
@@ -444,8 +496,44 @@ inline bool nNetMsg::cNetMsgBase::setCharacterId(u32 characterId) {
     return true;
 }
 
+inline void nNetMsg::cNetMsgBase::setMsgGroup(u8 group) {
+    mMsgGroup = group;
+}
+
+inline void nNetMsg::cNetMsgBase::setMsgHead(nNetMsgData::Head::stMsgHead* pHead) {
+    mpMsgHead = pHead;
+}
+
+inline void nNetMsg::cNetMsgBase::setMsgId(u8 id) {
+    mMsgId = id;
+}
+
+inline void nNetMsg::cNetMsgBase::setSessionInstanceIndex(u32 index) {
+    mSessionInstanceIndex = index;
+}
+
 inline void nNetMsg::cNetMsgBase::setStream(MtMemoryStream& stream) {
     mpStream = &stream;
+}
+
+inline nNetMsg::cNetMsgReceiveInfo::cNetMsgReceiveInfo() {
+    mPos = MtVector3::Zero;
+    mQuat = MtQuaternion::Identity;
+    mMoveRad = 0.0f;
+    mMoveSpd = 0.0f;
+    mMoveInfo = 0;
+    mRequestNo = 0;
+    mCatchModelUID = 0;
+    mCaughtModelUID = 0;
+    mCatchType = 0;
+}
+
+inline MtAllocator* nNetMsg::cNetMsgReceiveInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nNetMsg::cNetMsgReceiveInfo::DTI);
+}
+
+inline void* nNetMsg::cNetMsgReceiveInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::nNetMsg::cNetMsgReceiveInfo::DTI.::MtDTI::getID());
 }
 
 inline void* nNetMsg::cCoder::operator new(size_t sz, u32 align) {

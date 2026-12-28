@@ -581,7 +581,114 @@ inline cpJob09::cJob09ShlInfo::cJob09ShlInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpDDMrlMgr.h"
 #include "uHuman.h"
+
+inline void cpJob09::clearCS03StoredTarget() {
+    mCS03StoredTarget.clear(true);
+}
+
+inline uDDOModel* cpJob09::getCS03StoredTarget(u32 num) {
+    if (this->mCS03StoredTarget.::MtArray::mLength <= num) {
+        return nullptr;
+    }
+    return this->mCS03StoredTarget.at(num);
+}
+
+inline u32 cpJob09::getSpAlchemyCurrentLevel() const {
+    return mSpAlchemyCurrentLevel;
+}
+
+inline u32 cpJob09::getSpAlchemyEndLevel() const {
+    // unproven
+    return mSpAlchemyEndLevel;
+}
+
+inline bool cpJob09::isEquipJobItem() const {
+    if (getCurrentMedalId(1) != 0) {
+        return true;
+    }
+    if (getCurrentMedalId(2) != 0) {
+        return true;
+    }
+    return false;
+}
+
+inline void cpJob09::readContext(cContextInterface& Con) {
+    u16 work = Con.getCustomWork();
+    {
+        const u16 maskBit = 0xe00;
+        switch (static_cast<u16>((work & maskBit) >> 9)) {
+        case 0:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+            break;
+        case 1:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+            break;
+        case 2:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+            break;
+        case 3:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
+            break;
+        case 4:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
+            break;
+        default:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+            break;
+        }
+    }
+    {
+        const u16 maskBit = 0x1000;
+        mIsGraze = (work & maskBit) != 0;
+    }
+}
+
+inline uShlAlchemy* cpJob09::searchNearAlchemyShl(const MtVector3& pos, const f32 dis) {
+    uShlAlchemy* pAlc = nullptr;
+    f32 nearLengthSq = dis * dis;
+    for (u32 i = 0; i < mShlArray.length(); i++) {
+        if (mShlArray.at(i) != nullptr) {
+            f32 lengthSq = (pos - mShlArray.at(i)->getWorldPos()).lengthSq();
+            if (lengthSq <= nearLengthSq) {
+                nearLengthSq = lengthSq;
+                pAlc = mShlArray.at(i);
+            }
+        }
+    }
+    for (u32 i = 0; i < mCS03ShlArray.length(); i++) {
+        if (mCS03ShlArray.at(i) != nullptr) {
+            f32 lengthSq = (pos - mCS03ShlArray.at(i)->getWorldPos()).lengthSq();
+            if (lengthSq <= nearLengthSq) {
+                nearLengthSq = lengthSq;
+                pAlc = mCS03ShlArray.at(i);
+            }
+        }
+    }
+    return pAlc;
+}
+
+inline void cpJob09::startSpAlchemy(cpJob09::SPAlCHEMY_INPUT_TYPE type) {
+    // unproven
+    mIsSpAlchmy = true;
+    mSpAlchemyInputType = type;
+}
+
+inline void cpJob09::updateGoldBody() {
+    if (!mIsGoldBody) {
+        return;
+    }
+    if (mpHuman->mpDDMrlMgr != nullptr) {
+        mGoldShaderTime += mpHuman->getDeltaTime() * 30.0f;
+        if (mGoldShaderTime > 300.0f) {
+            mGoldShaderTime = 300.0f;
+        }
+        mpHuman->mpDDMrlMgr->setGoldPassageFrame(mGoldShaderTime);
+        mpHuman->mpDDMrlMgr->requestGoldShader(500);
+    }
+    mpHuman->requestOutline(sEffectExt::OUTLINE_WEAKENING);
+}
 
 inline void cpJob09::updateGrazeEntry() {
     if (mGrazeEntryTimer <= 0.0f) {
@@ -614,6 +721,43 @@ inline void cpJob09::updateGrazeTimer() {
         mIsGraze = false;
         mGrazeCount = 0;
     }
+}
+
+inline void cpJob09::writeContext(cContextInterface& Con) {
+    u16 work = Con.getCustomWork();
+    u16 element = 0;
+    switch (mEnchantType) {
+    case nDDOGame::ELEMENT_TYPE_FIRE:
+        element = 0x000;
+        break;
+    case nDDOGame::ELEMENT_TYPE_ICE:
+        element = 0x200;
+        break;
+    case nDDOGame::ELEMENT_TYPE_THUNDER:
+        element = 0x400;
+        break;
+    case nDDOGame::ELEMENT_TYPE_HOLY:
+        element = 0x600;
+        break;
+    case nDDOGame::ELEMENT_TYPE_DARK:
+        element = 0x800;
+        break;
+    }
+    {
+        const u16 maskBit = 0xe00;
+        work &= ~maskBit;
+        work |= element;
+    }
+    u16 grazeinfo = 0;
+    if (isGraze()) {
+        grazeinfo = 0x1000;
+    }
+    {
+        const u16 maskBit = 0x1000;
+        work &= ~maskBit;
+        work |= grazeinfo;
+    }
+    Con.setCustomWork(work);
 }
 
 inline MtAllocator* cpJob09::getAllocator() {

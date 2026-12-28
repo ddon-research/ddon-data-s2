@@ -115,6 +115,7 @@ using u32 = unsigned int;
 
 class cCustomWeatherParam : public MtObject
 {
+    friend class sWeatherManager;
 public:
     class MyDTI;
 public:
@@ -883,7 +884,12 @@ inline void sWeatherManager::initZoneIndoorParam() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "sGame.h"
+#include "../../XFramework/sMain.h"
+#include "../../XFramework/sUnit.h"
+#include "sUnitExt.h"
 #include "../../XFramework/uScheduler.h"
+#include "uSkyExt.h"
+#include "uSkyGrassWind.h"
 
 inline cCustomWeatherParam::cCustomWeatherParam() {
     resetCustomWeatherParam();
@@ -920,6 +926,91 @@ inline void cCustomWeatherParam::resetCustomWeatherParam() {
     mCustomGrassFadeEndDistance = 5000.0f;
 }
 
+inline void sWeatherManager::clearWeatherCloud() {
+    for (s32 i = mSkyClouds.length(); i > 0; i--) {
+        uSkyCloudModel* p_cloud = mSkyClouds[i - 1];
+        if (p_cloud != nullptr) {
+            p_cloud->kill();
+        }
+    }
+    mSkyClouds.clear(true);
+}
+
+inline void sWeatherManager::createGrassWind() {
+    uSkyGrassWind* p_wnd = new (16u) uSkyGrassWind;
+    if (p_wnd != nullptr) {
+        sUnit::getInstance()->addBottom(LINE_4, p_wnd, sUnitExt::GPT_SCR);
+    }
+    mpGrassWindNml = p_wnd;
+}
+
+inline uScheduler* sWeatherManager::createLightScheduler(rScheduler* pRes) {
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    uScheduler* p_sdr = new (16u) uScheduler;
+    if (p_sdr == nullptr) {
+        return nullptr;
+    }
+    p_sdr->setData(pRes);
+    p_sdr->setPause(true);
+    p_sdr->setPauseToFullStop(true);
+    sUnit::getInstance()->addBottom(LINE_1, p_sdr, sUnitExt::GPT_SCHEDULER);
+    return p_sdr;
+}
+
+inline uSkyExt* sWeatherManager::createSkyUnit(rSky* pRes, u32 drawMode, u32 depth_map_width, u32 depth_map_height) {
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    uSkyExt* p_sky = new (16u) uSkyExt(depth_map_width, depth_map_height);
+    if (p_sky == nullptr) {
+        return nullptr;
+    }
+    p_sky->setResource(pRes);
+    sUnit::getInstance()->addBottom(LINE_28, p_sky, sUnitExt::GPT_EFFECT_CTRL);
+    p_sky->setFogUnitLine(3);
+    p_sky->setDrawMode(drawMode);
+    p_sky->setNorthAxis(uSky::NA_MINUS_Z);
+    p_sky->setHeightOffset(30000.0f);
+    return p_sky;
+}
+
+inline uBaseModel* sWeatherManager::createStageWeatherModel(rModel* pRes) {
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    uBaseModel* p_model = new (16u) uBaseModel;
+    if (p_model == nullptr) {
+        return nullptr;
+    }
+    p_model->setModel(pRes);
+    p_model->setDrawMode(19);
+    sUnit::getInstance()->addBottom(LINE_5, p_model, sUnitExt::GPT_SCR);
+    return p_model;
+}
+
+inline uSkyCloudModel* sWeatherManager::createWeatherSkyCloud(cWeatherParamInfo* pParamInfo, cWeatherCloudModel* pCloudInfo) {
+    if (pCloudInfo == nullptr) {
+        return nullptr;
+    }
+    uSkyCloudModel* p_cloud = new (16u) uSkyCloudModel();
+    if (p_cloud == nullptr) {
+        return nullptr;
+    }
+    p_cloud->setWeatherID(pParamInfo->mWeatherID);
+    p_cloud->setModel(pCloudInfo->mpModel.getResPtr());
+    p_cloud->setColorType(pCloudInfo->mColorType);
+    p_cloud->setSunColorScale(pCloudInfo->mSunColorScale);
+    p_cloud->setSaturationScale(pCloudInfo->mSaturationScale);
+    p_cloud->setIntensityScale(pCloudInfo->mIntensityScale);
+    p_cloud->setFogMulRate(pCloudInfo->mFogMulRate);
+    p_cloud->setFogAddRate(pCloudInfo->mFogAddRate);
+    p_cloud->setViewType(pCloudInfo->mViewType);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_EFFECT_CTRL), p_cloud, sUnitExt::GPT_EFFECT_CTRL);
+    return p_cloud;
+}
+
 inline const cCustomWeatherParam* sWeatherManager::getActCustomWeather() const {
     if (this->mOnEvent || this->mOnQuestWeather) {
         return &this->mBlendWeather;
@@ -933,6 +1024,21 @@ inline const cCustomWeatherParam* sWeatherManager::getActCustomWeather(CUSTOM_WE
         return pParam;
     }
     return nullptr;
+}
+
+inline f32 sWeatherManager::getEnvMapBaseScale(cWeatherParamInfo* pInfo, u32 i) {
+    if (pInfo == nullptr) {
+        return 1.0f;
+    }
+    return pInfo->mWeatherParam.mEnvMapBaseScale;
+}
+
+inline MtVector3 sWeatherManager::getFollowSunDirection() const {
+    uSkyExt* p_sky = mpWeatherSky;
+    if (p_sky) {
+        return p_sky->getSunDirection();
+    }
+    return MtVector3::AxisY;
 }
 
 inline const MtVector3& sWeatherManager::getSunAmbientColorWater() const {
@@ -951,12 +1057,84 @@ inline const MtVector3& sWeatherManager::getSunScatteredColorWater() const {
     return mSunScatteredColorWater;
 }
 
+inline f32 sWeatherManager::getWaterLRate() const {
+    return mWaterLRate;
+}
+
+inline cWeatherParamInfo* sWeatherManager::getWeatherParamInfo(s32 weatherID) {
+    rWeatherParamInfoTbl* p_res = mpWeatherParamInfoTbl.getResPtr();
+    if (p_res == nullptr) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < p_res->getDataNum(); i++) {
+        cWeatherParamInfo* p_data = p_res->getData(i);
+        if (p_data == nullptr) {
+            continue;
+        }
+        if (p_data->mWeatherID == weatherID) {
+            return p_data;
+        }
+    }
+    return nullptr;
+}
+
+inline const cWeatherParam sWeatherManager::getWeatherParamResult() const {
+    return mWeatherParamResult;
+}
+
 inline void sWeatherManager::initZoneIndoorLightBlend(sWeatherManager::stZoneIndoorLightBlend* pDst) {
     // unproven
     pDst->now = 1.0f;
     pDst->to = 1.0f;
     pDst->toOld = 1.0f;
     pDst->rate = 0.0f;
+}
+
+inline bool sWeatherManager::isCustomWeatherDisableScrlZone() {
+    return getActCustomWeather(CUSTOM_WEATHER_FLAG_DISABLE_SCRL_ZONE) != nullptr;
+}
+
+inline bool sWeatherManager::isEnableWeatherID(s32 weatherID) {
+    rWeatherParamInfoTbl* p_res = mpWeatherParamInfoTbl.getResPtr();
+    if (p_res == nullptr) {
+        return false;
+    }
+    if (p_res->getDataNum() == 0) {
+        return false;
+    }
+    return true;
+}
+
+inline bool sWeatherManager::isEnableWeatherIDOnStage(s32 weatherID) {
+    if (!isEnableWeatherID(weatherID)) {
+        return false;
+    }
+    rWeatherParamInfoTbl* p_res = mpWeatherParamInfoTbl.getResPtr();
+    if (p_res == nullptr) {
+        return false;
+    }
+    for (u32 i = 0; i < p_res->getDataNum(); i++) {
+        cWeatherParamInfo* p_data = p_res->getData(i);
+        if (p_data == nullptr) {
+            continue;
+        }
+        if (p_data->mWeatherID == weatherID) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool sWeatherManager::isWeatherMoonAgeFullMoon() const {
+    return getWeatherMoonAge() == 15;
+}
+
+inline bool sWeatherManager::isWeatherMoonAgeNew() const {
+    return getWeatherMoonAge() == 0;
+}
+
+inline void sWeatherManager::setPause(bool flag) {
+    mbPause = flag;
 }
 
 inline void sWeatherManager::setSunAmbientColorCloud(const MtVector3& color) {
@@ -999,6 +1177,23 @@ inline cUnit* sWeatherManager::updateOptionSubSkySchdlUnitOff(uScheduler& schlr,
     return nullptr;
 }
 
+inline void sWeatherManager::updateSkyStar() {
+    uSkyExt* p_sky = mpWeatherSky;
+    if (p_sky == nullptr) {
+        return;
+    }
+    f32 intensity = 30.0f;
+    cWeatherParamInfo* p_now = mpWeatherParamNow;
+    if (p_now != nullptr) {
+        intensity = p_now->mWeatherStarIntensity;
+    }
+    cWeatherParamInfo* p_old = mpWeatherParamOld;
+    if (p_old != nullptr) {
+        intensity = nDDOMath::lerp(p_old->mWeatherStarIntensity, intensity, mWeatherBlend);
+    }
+    p_sky->setStarIntensity(intensity);
+}
+
 inline void sWeatherManager::updateWeatherParamMainLightBlend() {
     f32 now_intensity_scale = 1.0f;
     f32 now_satuation_scale = 1.0f;
@@ -1030,6 +1225,56 @@ inline void sWeatherManager::updateWeatherParamSubLightBlend() {
         t1 = p_old->mLightSubDayColor;
     }
     mInfiniteLightSubDayColor = MtVector3::lerp(t1, t0, mWeatherBlend);
+}
+
+inline void sWeatherManager::updateWeatherTimeNoSync() {
+    f32 add_time = 0.0f;
+    if (!mbPause) {
+        if (sMain::getInstance()->getFps() > FLT_EPSILON) {
+            add_time = sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps() * 16000.0f;
+            add_time *= mTimeScale;
+        }
+    }
+    u32 now_time = getWeatherTime();
+    if (add_time >= 0.0f) {
+        if (static_cast<f32>(now_time) >= 86400000.0f - add_time) {
+            now_time -= 86400000;
+        }
+    } else {
+        if (static_cast<f32>(now_time) < -add_time) {
+            now_time += 86400000;
+        }
+    }
+    mWeatherTime = now_time + static_cast<u32>(add_time);
+}
+
+inline void sWeatherManager::updateZoneIndoorLightBlendAfter(sWeatherManager::stZoneIndoorLightBlend* pDst) {
+    if (pDst->toOld != pDst->to) {
+        pDst->rate = 0.0f;
+        pDst->toOld = pDst->to;
+    }
+    f32 add_rate = 1.0f / mZoneIndoorBlendFrame * sMain::getInstance()->mDeltaTime;
+    f32 now_rate = pDst->rate + add_rate;
+    if (now_rate < 1.0f) {
+        f32 limit_rate = 1.0f - pDst->rate;
+        if (limit_rate > 1.1920929e-07f) {
+            f32 sub_val = pDst->to - pDst->now;
+            f32 total_val = sub_val / limit_rate;
+            f32 add_val = add_rate * total_val;
+            pDst->now += add_val;
+            pDst->rate = now_rate;
+        } else {
+            pDst->now = pDst->to;
+            pDst->rate = 1.0f;
+        }
+    } else {
+        pDst->now = pDst->to;
+        pDst->rate = 1.0f;
+    }
+}
+
+inline void sWeatherManager::updateZoneIndoorLightBlendBefore(sWeatherManager::stZoneIndoorLightBlend* pDst) {
+    pDst->to = 1.0f;
 }
 
 inline void cCustomWeatherParam::operator delete(void* p_addr) {

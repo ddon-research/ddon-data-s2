@@ -103,6 +103,19 @@ inline bool cMainQuestManager::isSyncFlag() {
     return mSyncDataMgr.isSuccessSync();
 }
 
+inline bool cMainQuestManager::isSyncFlagMySelf() {
+    return mSyncDataMgr.checkFlagMyself();
+}
+
+inline void cMainQuestManager::onSyncFlag() {
+    mSyncDataMgr.onFlagMySelf();
+}
+
+inline void cMainQuestManager::resetSyncData(bool IsLeaveParty) {
+    mSyncDataMgr.reset();
+    mSyncDataMgr.clear(IsLeaveParty);
+}
+
 inline MtAllocator* cMainQuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cMainQuestManager::DTI);
 }

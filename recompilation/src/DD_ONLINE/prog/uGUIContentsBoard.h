@@ -207,6 +207,48 @@ inline uGUIContentsBoard::cListItemInfo::cListItemInfo() : uGUIBase::cScrollList
 #include "../../MT/MtMemoryAllocator.h"
 #include "sQuestManagerExt.h"
 
+inline void uGUIContentsBoard::decideList() {
+    const u32 select = mList.mListCtrl.getCurrentPos();
+    if (select < mList.mListCtrl.mInfoArray.mLength) {
+        setFlowId(3);
+    }
+}
+
+inline void uGUIContentsBoard::eventAdjustCursor() {
+    if (mFlowId == 2) {
+        adjustListCursor();
+    }
+}
+
+inline void uGUIContentsBoard::eventCancel() {
+    if (mFlowId == 2) {
+        setFlowId(4);
+    }
+}
+
+inline void uGUIContentsBoard::eventClose() {
+    if (mFlowId == 2 || mFlowId == 3) {
+        setFlowId(4);
+    }
+}
+
+inline void uGUIContentsBoard::eventDecide(bool isMouse) {
+    if (isMouse) {
+        if (!mList.mListCtrl.mIsDecide) {
+            mList.mListCtrl.setDecide(true);
+            mIsDecideMouse = true;
+            setWindowActive(true);
+        }
+    } else {
+        decideList();
+        mIsDecide = true;
+    }
+}
+
+inline MT_CTSTR uGUIContentsBoard::getGMDMsg(u32 id) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, id);
+}
+
 inline u32 uGUIContentsBoard::getQuestID() {
     const u32 select = mList.mListCtrl.getCurrentPos();
     if (select < mList.mListCtrl.length()) {
@@ -229,6 +271,11 @@ inline u32 uGUIContentsBoard::getScheduleID() {
         }
     }
     return 0;
+}
+
+inline MtAllocator* uGUIContentsBoard::cListItemInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUIContentsBoard::cListItemInfo::DTI);
 }
 
 inline MtAllocator* uGUIContentsBoard::getAllocator() {

@@ -211,6 +211,10 @@ inline void nNetMsg::cNetMsgCtrlAction::pushActionNo(uControl& rfCtrl) {
     push(ActPrio);
 }
 
+inline nNetMsg::cNetMsgCtrlBase::~cNetMsgCtrlBase() {
+    // unproven
+}
+
 inline void* nNetMsg::cNetMsgCtrlAction::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetMsg::cNetMsgCtrlAction::DTI)->memAlloc(sz, align, ::nNetMsg::cNetMsgCtrlAction::DTI.::MtDTI::getID());
 }

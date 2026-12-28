@@ -76,6 +76,20 @@ inline nPhysics::SHAPES::SHAPES() {
     ScrollFilter = 1073741823;
 }
 
+inline u32 nPhysics::SHAPES::get_scroll_filter() const {
+    // unproven
+    return ScrollFilter;
+}
+
+inline u32 nPhysics::SHAPES::get_scroll_type() const {
+    // unproven
+    return ScrollType;
+}
+
 inline nPhysics::Math::Vector3 nPhysics::SHAPES::get_velocity() const {
     return Velocity;
+}
+
+inline nPhysics::SHAPES::~SHAPES() {
+    // unproven
 }

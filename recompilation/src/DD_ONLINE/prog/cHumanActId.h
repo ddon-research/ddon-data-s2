@@ -56,6 +56,33 @@ private:
     static const ACT_ID_TBL mActId_Job10_NomalGlow_Tbl[10];
 };
 
+inline const cHumanActId::ACT_ID_TBL* cHumanActId::getActIdJobTbl(nHuman::JOB_ENUM job) {
+    switch (job) {
+    case nHuman::JOB_ID_01:
+        return mActId_Job01Cs_Tbl;
+    case nHuman::JOB_ID_02:
+        return mActId_Job02Cs_Tbl;
+    case nHuman::JOB_ID_03:
+        return mActId_Job03Cs_Tbl;
+    case nHuman::JOB_ID_04:
+        return mActId_Job04Cs_Tbl;
+    case nHuman::JOB_ID_05:
+        return mActId_Job05Cs_Tbl;
+    case nHuman::JOB_ID_06:
+        return mActId_Job06Cs_Tbl;
+    case nHuman::JOB_ID_07:
+        return mActId_Job07Cs_Tbl;
+    case nHuman::JOB_ID_08:
+        return mActId_Job08Cs_Tbl;
+    case nHuman::JOB_ID_09:
+        return mActId_Job09Cs_Tbl;
+    case nHuman::JOB_ID_10:
+        return mActId_Job10Cs_Tbl;
+    default:
+        return nullptr;
+    }
+}
+
 inline const cHumanActId::ACT_ID_TBL* cHumanActId::getNormalActIdJobTbl(nHuman::JOB_ENUM job) {
     switch (job) {
     case nHuman::JOB_ID_01:

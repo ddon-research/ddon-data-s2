@@ -30,21 +30,70 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSetQuestManager::getDTI() const {
-    return cSetQuestManager::DTI;
+inline cSetQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetQuestManager::MyDTI cSetQuestManager::DTI("cSetQuestManager", &::cQuestManagerBase::DTI, 64ul, 0u, 0u);
+
+inline cSetQuestManager::cMemberInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetQuestManager::cMemberInfo::MyDTI cSetQuestManager::cMemberInfo::DTI("cSetQuestManager::cMemberInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* cSetQuestManager::MyDTI::newInstance() const {
+    return new (16u) cSetQuestManager;
 }
 
 void* cSetQuestManager::operator new(size_t sz, u32 align) {
     return cSetQuestManager::getAllocator()->memAlloc(sz, align, cSetQuestManager::DTI.getID());
 }
 
-u32 cSetQuestManager::getQuestManagerType() const {
-    return 1;
-}
-
-__attribute__((weak)) void cSetQuestManager::getQuestList(u32 setQstDistId) {
-    DDON_STUB("cSetQuestManager::getQuestList")
-    /* stub */
+void cSetQuestManager::getQuestList(u32 setQstDistId) {
+    if (!sQuestManagerExt::getInstance()->isEnableSetQuest()) {
+        return;
+    }
+    if (!sQuestManagerExt::getInstance()->isJoinLeader()) {
+        return;
+    }
+    for (u32 i = 0; i < 8; i++) {
+        if (mpMemberInfo[i].getCharacterId() == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId()) {
+            bool isFind = false;
+            for (u32 j = 0; j < 8; j++) {
+                if (i == j) {
+                    if (mpMemberInfo[i].mSetQuestDistributeId == setQstDistId) {
+                        isFind = true;
+                        break;
+                    }
+                } else {
+                    if (mpMemberInfo[j].mCharacterId != 0) {
+                        if (mpMemberInfo[j].getSetQuestDistributeId() == mpMemberInfo[i].mSetQuestDistributeId) {
+                            isFind = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!isFind) {
+                const u32 taskNum = mQuestTask.length();
+                for (u32 j = 0; j < taskNum; j++) {
+                    cQuestTask* pTask = mQuestTask[j];
+                    if (pTask == nullptr) {
+                        continue;
+                    }
+                    if (!pTask->isMyOrder() && !pTask->isOrder()) {
+                        if (pTask->getAreaId() == mpMemberInfo[i].mSetQuestDistributeId) {
+                            if (pTask->isWaitOrder()) {
+                                bool isReqCancel = false;
+                                cancelWaitOrder(pTask, isReqCancel);
+                            }
+                            pTask->forceDelete();
+                        }
+                    }
+                }
+            }
+            mpMemberInfo[i].update(setQstDistId);
+        }
+    }
+    mSetQstDistId = setQstDistId;
+    getQuestList();
 }
 
 void cSetQuestManager::registQuestList() {
@@ -53,9 +102,87 @@ void cSetQuestManager::registQuestList() {
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getSetQuestListRef().deleteAll(true);
 }
 
-__attribute__((weak)) void cSetQuestManager::registTask(u32 distId, const SetQuestListVec& list) {
-    DDON_STUB("cSetQuestManager::registTask")
-    /* stub */
+void cSetQuestManager::callbackGetSetQuestList(u32 characterId, u32 setQuestDistId) {
+    for (u32 i = 0; i < 8; i++) {
+        if (mpMemberInfo[i].mCharacterId == characterId) {
+            bool isFind = false;
+            for (u32 j = 0; j < 8; j++) {
+                if (i == j) {
+                    if (mpMemberInfo[i].getSetQuestDistributeId() == setQuestDistId) {
+                        isFind = true;
+                        break;
+                    }
+                } else {
+                    if (mpMemberInfo[j].mCharacterId != 0) {
+                        if (mpMemberInfo[j].getSetQuestDistributeId() == mpMemberInfo[i].getSetQuestDistributeId()) {
+                            isFind = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!isFind) {
+                const u32 taskNum = mQuestTask.length();
+                for (u32 j = 0; j < taskNum; j++) {
+                    cQuestTask* pTask = mQuestTask[j];
+                    if (pTask == nullptr) {
+                        continue;
+                    }
+                    if (!pTask->isMyOrder() && !pTask->isOrder()) {
+                        if (pTask->getAreaId() == mpMemberInfo[i].getSetQuestDistributeId()) {
+                            if (pTask->isWaitOrder()) {
+                                bool isReqCancel = false;
+                                cancelWaitOrder(pTask, isReqCancel);
+                            }
+                            pTask->forceDelete();
+                        }
+                    }
+                }
+            }
+            mpMemberInfo[i].update(setQuestDistId);
+            return;
+        }
+    }
+    for (u32 i = 0; i < 8; i++) {
+        if (mpMemberInfo[i].mCharacterId == 0) {
+            mpMemberInfo[i].init(characterId, setQuestDistId);
+            break;
+        }
+    }
+}
+
+void cSetQuestManager::registTask(u32 distId, const SetQuestListVec& list) {
+    const u32 taskNum = list.length();
+    for (u32 i = 0; i < taskNum; i++) {
+        CDataSetQuestList* pOrder = list[i];
+        cQuestTask* pTask = nullptr;
+        cQuestManagerBase::registTask(pOrder->m_Param, pOrder->m_Param.m_QuestProcessStateList, &pTask);
+        if (pTask != nullptr) {
+            pTask->setSetQuestDetail(pOrder->m_Detail, distId);
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader() &&
+                !pTask->isMyOrder() &&
+                pTask->getEnableOrderListMySelf() != nQuest::RET_DIS_ORDER_CONDITION_TYPE_NONE) {
+                pTask->setHelperCopyMyData(true);
+            }
+            if (sQuestManagerExt::getInstance()->isWQUnreleasedArea(distId)) {
+                pTask->setHelper(true);
+            }
+        } else {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+                pTask = getQuestTask(nQuest::SCHEDULE_ID(pOrder->m_Param.m_unQuestScheduleId));
+                if (pTask != nullptr && pTask->isHelper()) {
+                    if (!pTask->isOrder()) {
+                        pTask->setHelper(true);
+                        const u32 processNum = pOrder->m_Param.m_QuestProcessStateList.length();
+                        for (u32 i = 0; i < processNum; i++) {
+                            CDataQuestProcessState* pProcState = pOrder->m_Param.m_QuestProcessStateList[i];
+                            pTask->addProcessStateForParty(pProcState);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 void cSetQuestManager::registTask(const SetQuestOrderListVec& list) {
@@ -74,14 +201,22 @@ void cSetQuestManager::callbackClear(nQuest::SCHEDULE_ID scheduleId, bool isPart
     this->cQuestManagerBase::callbackClear(scheduleId, isParty);
 }
 
-__attribute__((weak)) void cSetQuestManager::cancelWaitOrder(cQuestTask* pTask, bool& isReqCancel) {
-    DDON_STUB("cSetQuestManager::cancelWaitOrder")
-    /* stub */
-}
-
-__attribute__((weak)) void cSetQuestManager::callbackGetSetQuestList(u32 characterId, u32 setQuestDistId) {
-    DDON_STUB("cSetQuestManager::callbackGetSetQuestList")
-    /* stub */
+void cSetQuestManager::cancelWaitOrder(cQuestTask* pTask, bool& isReqCancel) {
+    isReqCancel = false;
+    if (pTask != nullptr && pTask->isWaitOrder()) {
+        sQuestManagerExt::getInstance()->addSystemLog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 195), pTask->getQuestId(), nullptr, nullptr, false, sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, false);
+        pTask->offWaitOrder();
+        const u32 characterId = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId();
+        u32 areaId = 0;
+        for (u32 i = 0; i < 8; i++) {
+            if (mpMemberInfo[i].mCharacterId == characterId) {
+                areaId = mpMemberInfo[i].getSetQuestDistributeId();
+            }
+        }
+        if (pTask->getAreaId() == areaId) {
+            isReqCancel = true;
+        }
+    }
 }
 
 void cSetQuestManager::resetPartyMemberInfo() {
@@ -94,15 +229,11 @@ void cSetQuestManager::resetPartyMemberInfo() {
 }
 
 void cSetQuestManager::resetPartyMemberInfo(u32 characterId) {
-    // Approximate from the ELF
-    callbackGetSetQuestList(characterId, 0u);
-    cMemberInfo* v0_0 = mpMemberInfo;
-    cMemberInfo* p0_1 = v0_0;
-    for (unsigned int i0_3 = 0; i0_3 <= 7u; p0_1 += 1, i0_3 = i0_3 + 1u) {
-        if (p0_1->mCharacterId == characterId) {
-            p0_1->mCharacterId = 0;
-            v0_0[i0_3].mSetQuestDistributeId = 0;
-            return;
+    callbackGetSetQuestList(characterId, 0);
+    for (u32 i = 0; i < 8; i++) {
+        if (mpMemberInfo[i].mCharacterId == characterId) {
+            mpMemberInfo[i].reset();
+            break;
         }
     }
 }
@@ -168,26 +299,22 @@ cSetQuestManager::~cSetQuestManager() {
     mpMemberInfo = nullptr;
 }
 
-inline cSetQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetQuestManager::MyDTI cSetQuestManager::DTI("cSetQuestManager", &::cQuestManagerBase::DTI, 64ul, 0u, 0u);
-
-MtObject* cSetQuestManager::MyDTI::newInstance() const {
-    return new (16u) cSetQuestManager;
-}
-
-const MtDTI& cSetQuestManager::cMemberInfo::getDTI() const {
-    return cSetQuestManager::cMemberInfo::DTI;
+MtObject* cSetQuestManager::cMemberInfo::MyDTI::newInstance() const {
+    return new (16u) cSetQuestManager::cMemberInfo;
 }
 
 cSetQuestManager::cMemberInfo::~cMemberInfo() {
 }
 
-inline cSetQuestManager::cMemberInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cSetQuestManager::getDTI() const {
+    return cSetQuestManager::DTI;
+}
 
-cSetQuestManager::cMemberInfo::MyDTI cSetQuestManager::cMemberInfo::DTI("cSetQuestManager::cMemberInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+u32 cSetQuestManager::getQuestManagerType() const {
+    return 1;
+}
 
-MtObject* cSetQuestManager::cMemberInfo::MyDTI::newInstance() const {
-    return new (16u) cSetQuestManager::cMemberInfo;
+const MtDTI& cSetQuestManager::cMemberInfo::getDTI() const {
+    return cSetQuestManager::cMemberInfo::DTI;
 }
 

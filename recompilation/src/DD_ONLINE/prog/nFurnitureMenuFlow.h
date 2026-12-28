@@ -295,6 +295,91 @@ inline const cFurnitureGroup* nFurnitureMenuFlow::cFurnitureGroupListItems::getG
     return nullptr;
 }
 
+inline nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::cItem(u32 groupId, u32 sortNo, bool isDisable) {
+    mGroupId = groupId;
+    mSortNo = sortNo;
+    mIsDisable = isDisable;
+}
+
+inline MtAllocator* nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline const nFurnitureMenuFlow::cFurnitureListItems::cItem* nFurnitureMenuFlow::cFurnitureListItems::getItem(u32 itemIndex) const {
+    if (itemIndex < mItems.length()) {
+        return mItems[itemIndex];
+    }
+    return nullptr;
+}
+
+inline const cFurnitureLayout* nFurnitureMenuFlow::cFurnitureListItems::getLayout(u32 layoutId) const {
+    // workaround
+    auto GetLayout = [](const rFurnitureLayout* furnitureLayouts, u32 layoutId) -> const cFurnitureLayout* {
+        if (furnitureLayouts != nullptr) {
+            const u32 layout_num = furnitureLayouts->getDataNum();
+            for (u32 i = 0; i < layout_num; i++) {
+                const cFurnitureLayout* layout = furnitureLayouts->getData(i);
+                if (layout != nullptr && layout->mID == layoutId) {
+                    return layout;
+                }
+            }
+        }
+        return nullptr;
+    };
+    return GetLayout(mFurnitureLayouts, layoutId);
+}
+
+inline bool nFurnitureMenuFlow::cFurnitureListItems::getParam(nFurnitureMenuFlow::FurnitureParam& param, u32 itemIndex, u32 itemListIndex) const {
+    bool is_valid_param = false;
+    const cItem* const item = getItem(itemIndex);
+    if (item != nullptr) {
+        const u32 layout_id = item->mLayoutId;
+        const cFurnitureLayout* const layout = getLayout(layout_id);
+        if (layout != nullptr) {
+            const bool is_removable = layout->mIsRemovable;
+            if (is_removable && itemListIndex == 0) {
+                param.mName = nullptr;
+                param.mItemId = 0;
+                param.mSortNo = 0;
+                param.mLayoutId = layout_id;
+                param.mIsSet = false;
+                is_valid_param = true;
+            } else {
+                if (is_removable) {
+                    itemListIndex--;
+                }
+                const MtTypedArray<cInfo>& infos = item->mInfos;
+                if (itemListIndex < infos.size()) {
+                    const cInfo* const info = infos[itemListIndex];
+                    if (info != nullptr) {
+                        param = info->mParam;
+                        is_valid_param = true;
+                    }
+                }
+            }
+        }
+    }
+    return is_valid_param;
+}
+
+inline nFurnitureMenuFlow::cFurnitureListItems::cInfo::cInfo(nFurnitureMenuFlow::FurnitureParam furnitureParam) : mParam(furnitureParam) {
+}
+
+inline MtAllocator* nFurnitureMenuFlow::cFurnitureListItems::cInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline nFurnitureMenuFlow::cFurnitureListItems::cItem::cItem(u32 layoutId, u32 sortNo) : mLayoutId(layoutId), mSortNo(sortNo) {
+    mInfos.setAutoDelete(true);
+}
+
+inline MtAllocator* nFurnitureMenuFlow::cFurnitureListItems::cItem::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline void* nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::DTI)->memAlloc(sz, align, ::nFurnitureMenuFlow::cFurnitureGroupListItems::cItem::DTI.::MtDTI::getID());
 }

@@ -44,61 +44,91 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sMarker::getDTI() const {
-    return sMarker::DTI;
+inline sMarker::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sMarker::MyDTI sMarker::DTI("sMarker", &::cSystem::DTI, 352ul, 0u, 0u);
+
+sMarker* sMarker::mpInstance;
+
+inline sMarker::cLoadResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sMarker::cLoadResource::MyDTI sMarker::cLoadResource::DTI("sMarker::cLoadResource", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* sMarker::MyDTI::newInstance() const {
+    return new (16u) sMarker;
 }
 
 void* sMarker::operator new(size_t sz, u32 align) {
     return sMarker::getAllocator()->memAlloc(sz, align, sMarker::DTI.getID());
 }
 
-__attribute__((weak)) const nMarker::cMarkerInfo* sMarker::getMarkerInfoStage(const nQuest::cQuestMarker* pMarker) {
-    DDON_STUB("sMarker::getMarkerInfoStage")
-    return nullptr;
-}
-
-const nMarker::cMarkerInfo* sMarker::getMarkerInfoFieldArea(const nQuest::cQuestMarker* pMarker) {
-    if (pMarker != nullptr) {
-        if (mpFieldAreaList != nullptr) {
-            s32 t0 = mFieldAreaId;
-            s32 t1 = pMarker->getStageNo();
-            if (mpFieldAreaList != nullptr) {
-                if (t0 == static_cast<int>(mpFieldAreaList->getFieldAreaIdFromStageList(t1))) {
-                    return pMarker->getMarkerInfoPtr();
-                }
-            } else {
-                if (t0 == 0) {
-                    return pMarker->getMarkerInfoPtr();
-                }
+const nMarker::cMarkerInfo* sMarker::getMarkerInfoStage(const nQuest::cQuestMarker* pMarker) {
+    if (pMarker == nullptr || sArea::getInstance()->getArea(2) == nullptr) {
+        return nullptr;
+    }
+    const nMarker::cMarkerInfo* pMarkerInfo = getMarkerInfoStageWarp(pMarker);
+    if (pMarkerInfo != nullptr) {
+        return pMarkerInfo;
+    }
+    if (pMarker->getStageNo() == static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo()) {
+        return pMarker->getMarkerInfoPtr();
+    }
+    if (mpDungeonMarker != nullptr) {
+        const u32 num = mDungeonAdjoinMarkerInfoList.length();
+        for (u32 i = 0; i < num; i++) {
+            nMarker::cMarkerInfo* pInfo = mDungeonAdjoinMarkerInfoList[i];
+            if (pInfo->getStageNo() == pMarker->getStageNo()) {
+                return pInfo;
             }
-            return getFieldAreaAdjoinMarkerInfo(pMarker->getStageNo());
+        }
+        uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPl != nullptr) {
+            s32 plGroupNo = cGUIFloorManager::DISABLE_GROUP;
+            static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorIdFromPos(pPl->getPos(), plGroupNo);
+            const u32 num = mpDungeonMarker->getWarpPosNum(plGroupNo, pMarker->getStageNo(), pMarker->getMapGroupNo());
+            if (num != 0) {
+                nMarker::cMarkerInfo* pResult = new (16u) nMarker::cMarkerInfo;
+                pResult->setStageNo(pMarker->getStageNo());
+                pResult->setIsAdjoin(true);
+                mDungeonAdjoinMarkerInfoList.add(pResult);
+                for (u32 i = 0; i < num; i++) {
+                    pResult->addPosition(mpDungeonMarker->getWarpPos(plGroupNo, pMarker->getStageNo(), pMarker->getMapGroupNo(), i));
+                }
+                return pResult;
+            }
         }
     }
-    return nullptr;
+    return getStageAdjoinMarkerInfo(pMarker->getStageNo());
 }
 
-void sMarker::getStageWarpAdjoinMarkerInfo(const MtVector3& targetPos, nMarker::cMarkerInfo& markerInfo) {
-    markerInfo.setStageNo(static_cast<short>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(sGame::getInstance()) + 28)));
-    if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageConnect() != nullptr) {
-        if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
-            MtVector3 plPos;
-            plPos.x = sPlayerManager::getInstance()->getMyPlayer()->mPos.x;
-            plPos.y = sPlayerManager::getInstance()->getMyPlayer()->mPos.y;
-            plPos.z = sPlayerManager::getInstance()->getMyPlayer()->mPos.z;
-            MtVector3 markerPos;
-            markerPos.x = targetPos.x;
-            markerPos.y = targetPos.y;
-            markerPos.z = targetPos.z;
-            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageConnect()->getMarKerPos(plPos, markerPos, markerInfo) != 0) {
-                markerInfo.setIsAdjoin(true);
-            } else {
-                markerInfo.addPosition(targetPos);
-            }
-        } else {
-            markerInfo.addPosition(targetPos);
+const nMarker::cMarkerInfo* sMarker::getMarkerInfoStageWarp(const nQuest::cQuestMarker* pMarker) {
+    if (pMarker->getMarkerInfo().getPosList().length() == 0) {
+        return nullptr;
+    }
+    cGUIFloorManager* pfloorMng = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorManager();
+    if (pfloorMng == nullptr || pfloorMng->getPartsLength() == 0) {
+        return nullptr;
+    }
+    const s32 nowGroupNo = pfloorMng->getHitFloorGroupNo();
+    if (nowGroupNo == -1) {
+        return nullptr;
+    }
+    if (mMapFloorGroupNo != nowGroupNo) {
+        updateMarkerInfoStageWarpCache();
+        mMapFloorGroupNo = nowGroupNo;
+    }
+    if (pMarker->getStageNo() != static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo()) {
+        nMarker::cWarpMarkerInfoStage* pResult = getWarpAdjoinMarkerinfoStageList(pMarker);
+        if (pResult != nullptr) {
+            return pResult;
         }
+        return cacheWarpAdjoinMarkerInfoStageList(pMarker);
     } else {
-        markerInfo.addPosition(targetPos);
+        nMarker::cWarpMarkerInfo* pResult = getWarpAdjoinMarkerinfo(pMarker);
+        if (pResult != nullptr) {
+            return pResult;
+        }
+        return cacheWarpAdjoinMarkerInfo(pMarker);
     }
 }
 
@@ -185,9 +215,107 @@ const nMarker::cMarkerInfo* sMarker::getStageAdjoinMarkerInfo(s32 stageNo) {
     return static_cast<const nMarker::cMarkerInfo*>(v6_8);
 }
 
-__attribute__((weak)) const nMarker::cMarkerInfo* sMarker::getFieldAreaAdjoinMarkerInfo(s32 stageNo) {
-    DDON_STUB("sMarker::getFieldAreaAdjoinMarkerInfo")
+const nMarker::cMarkerInfo* sMarker::getMarkerInfoFieldArea(const nQuest::cQuestMarker* pMarker) {
+    if (pMarker != nullptr) {
+        if (mpFieldAreaList != nullptr) {
+            s32 t0 = mFieldAreaId;
+            s32 t1 = pMarker->getStageNo();
+            if (mpFieldAreaList != nullptr) {
+                if (t0 == static_cast<int>(mpFieldAreaList->getFieldAreaIdFromStageList(t1))) {
+                    return pMarker->getMarkerInfoPtr();
+                }
+            } else {
+                if (t0 == 0) {
+                    return pMarker->getMarkerInfoPtr();
+                }
+            }
+            return getFieldAreaAdjoinMarkerInfo(pMarker->getStageNo());
+        }
+    }
     return nullptr;
+}
+
+s32 sMarker::getLoadFieldAreaId() const {
+    return mFieldAreaId;
+}
+
+u32 sMarker::getFieldAreaIdFromStageList(s32 stageNo) const {
+    if (mpFieldAreaList != nullptr) {
+        return mpFieldAreaList->getFieldAreaIdFromStageList(stageNo);
+    } else {
+        return 0;
+    }
+}
+
+const nMarker::cMarkerInfo* sMarker::getFieldAreaAdjoinMarkerInfo(s32 stageNo) {
+    const nMarker::cMarkerInfo* pReturnInfo = getFieldAreaAdjoinMarkerInfoFromCache(stageNo);
+    if (pReturnInfo != nullptr) {
+        return pReturnInfo;
+    }
+    
+    if (hasCachedFieldAreaAdjoinMarkerInfo(stageNo)) {
+        return nullptr;
+    }
+    
+    if (mpFieldAreaAdjoinListRes == nullptr) {
+        return nullptr;
+    }
+    
+    const u32 infoNum = mpFieldAreaAdjoinListRes->getNextStageAdjoinInfoNum(stageNo);
+    for (u32 i = 0; i < infoNum; i++) {
+        rFieldAreaAdjoinList::cAdjoinInfo* pAdjoinInfo = mpFieldAreaAdjoinListRes->getNextStageAdjoinInfo(stageNo, static_cast<u8>(i));
+        if (pAdjoinInfo == nullptr) {
+            continue;
+        }
+    
+        nMarker::cMarkerInfo* pInfo = new (16u) nMarker::cMarkerInfo();
+        if (pInfo == nullptr) {
+            continue;
+        }
+    
+        pInfo->setStageNo(static_cast<s16>(stageNo));
+        pInfo->setIsAdjoin(true);
+    
+        const u32 num = pAdjoinInfo->mPositions.length();
+        for (u32 j = 0; j < num; j++) {
+            rFieldAreaAdjoinList::cAdjoinInfo::cVector3* pPos = pAdjoinInfo->mPositions[j];
+            if (pPos == nullptr) {
+                continue;
+            }
+    
+            pInfo->addPosition(pPos->mPos);
+            pInfo->addCtrlFlag(pPos->mQuestId, pPos->mFlagId);
+        }
+    
+        mFieldAreaAdjoinMarkerInfoList.add(pInfo);
+    }
+    
+    return getFieldAreaAdjoinMarkerInfoFromCache(stageNo);
+}
+
+void sMarker::getStageWarpAdjoinMarkerInfo(const MtVector3& targetPos, nMarker::cMarkerInfo& markerInfo) {
+    markerInfo.setStageNo(static_cast<short>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(sGame::getInstance()) + 28)));
+    if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageConnect() != nullptr) {
+        if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
+            MtVector3 plPos;
+            plPos.x = sPlayerManager::getInstance()->getMyPlayer()->mPos.x;
+            plPos.y = sPlayerManager::getInstance()->getMyPlayer()->mPos.y;
+            plPos.z = sPlayerManager::getInstance()->getMyPlayer()->mPos.z;
+            MtVector3 markerPos;
+            markerPos.x = targetPos.x;
+            markerPos.y = targetPos.y;
+            markerPos.z = targetPos.z;
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageConnect()->getMarKerPos(plPos, markerPos, markerInfo) != 0) {
+                markerInfo.setIsAdjoin(true);
+            } else {
+                markerInfo.addPosition(targetPos);
+            }
+        } else {
+            markerInfo.addPosition(targetPos);
+        }
+    } else {
+        markerInfo.addPosition(targetPos);
+    }
 }
 
 const nMarker::cMarkerInfo* sMarker::getFieldAreaAdjoinMarkerInfoFromCache(s32 stageNo) {
@@ -221,8 +349,12 @@ s32 sMarker::getStageNo() const {
     return mStageNo;
 }
 
-s32 sMarker::getLoadFieldAreaId() const {
-    return mFieldAreaId;
+s32 sMarker::getStageNoFromFieldAreaId(u32 idx, u32 stageNo) const {
+    if (mpFieldAreaList != nullptr) {
+        return mpFieldAreaList->getStageNoFromFieldAreaId(idx, stageNo);
+    } else {
+        return 0;
+    }
 }
 
 u32 sMarker::getDispFieldAreaNumFromStageNo(u32 stageNo) const {
@@ -263,22 +395,6 @@ u32 sMarker::getDispLandFieldAreaId() const {
 u32 sMarker::getFieldAreaIdFromBelongStage(s32 stageNo) const {
     if (mpFieldAreaList != nullptr) {
         return mpFieldAreaList->getFieldAreaIdFromBelongStage(stageNo);
-    } else {
-        return 0;
-    }
-}
-
-u32 sMarker::getFieldAreaIdFromStageList(s32 stageNo) const {
-    if (mpFieldAreaList != nullptr) {
-        return mpFieldAreaList->getFieldAreaIdFromStageList(stageNo);
-    } else {
-        return 0;
-    }
-}
-
-s32 sMarker::getStageNoFromFieldAreaId(u32 idx, u32 stageNo) const {
-    if (mpFieldAreaList != nullptr) {
-        return mpFieldAreaList->getStageNoFromFieldAreaId(idx, stageNo);
     } else {
         return 0;
     }
@@ -334,40 +450,128 @@ MT_CTSTR sMarker::getFieldAreaName(u32 fieldAreaId) const {
     }
 }
 
-const nMarker::cMarkerInfo* sMarker::getMarkerInfoStageWarp(const nQuest::cQuestMarker* pMarker) {
-    if (pMarker->getMarkerInfo().getPosList().length() == 0) {
-        return nullptr;
+void sMarker::updateMarkerInfoStageWarpCache() {
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return;
     }
-    cGUIFloorManager* pfloorMng = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorManager();
-    if (pfloorMng == nullptr || pfloorMng->getPartsLength() == 0) {
-        return nullptr;
-    }
-    const s32 nowGroupNo = pfloorMng->getHitFloorGroupNo();
-    if (nowGroupNo == -1) {
-        return nullptr;
-    }
-    if (mMapFloorGroupNo != nowGroupNo) {
-        updateMarkerInfoStageWarpCache();
-        mMapFloorGroupNo = nowGroupNo;
-    }
-    if (pMarker->getStageNo() != static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo()) {
-        nMarker::cWarpMarkerInfoStage* pResult = getWarpAdjoinMarkerinfoStageList(pMarker);
-        if (pResult != nullptr) {
-            return pResult;
+    
+    s32 plGroupNo = cGUIFloorManager::DISABLE_GROUP;
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorIdFromPos(pPl->getPos(), plGroupNo);
+    
+    MtVector3 plPos = pPl->getPos();
+    const u32 warpNum = mWarpAdjoinMarkerInfoList.length();
+    for (u32 i = 0; i < warpNum; i++) {
+        nMarker::cWarpMarkerInfo* pWarpInfo = mWarpAdjoinMarkerInfoList[i];
+        pWarpInfo->clearPosList();
+    
+        if (pWarpInfo->getTargetPosList().length() == 0) {
+            continue;
         }
-        return cacheWarpAdjoinMarkerInfoStageList(pMarker);
-    } else {
-        nMarker::cWarpMarkerInfo* pResult = getWarpAdjoinMarkerinfo(pMarker);
-        if (pResult != nullptr) {
-            return pResult;
+    
+        MtVector3 markerPos = *pWarpInfo->getTargetPosList()[0];
+        if (!getConnectPos(plPos, markerPos, *pWarpInfo)) {
+            if (plGroupNo != pWarpInfo->getTargetFloorGroupNo() && mpDungeonMarker != nullptr) {
+                const u32 warpNum = mpDungeonMarker->getWarpPosNum(plGroupNo, pWarpInfo->getStageNo(), pWarpInfo->getTargetFloorGroupNo());
+                for (u32 i = 0; i < warpNum; i++) {
+                    pWarpInfo->addPosition(mpDungeonMarker->getWarpPos(plGroupNo, pWarpInfo->getStageNo(), pWarpInfo->getTargetFloorGroupNo(), i));
+                }
+            }
         }
-        return cacheWarpAdjoinMarkerInfo(pMarker);
+    }
+    
+    const u32 warpStageNum = mWarpAdjoinMarkerInfoStageList.length();
+    for (u32 i = 0; i < warpStageNum; i++) {
+        nMarker::cWarpMarkerInfoStage* pWarpInfoStage = mWarpAdjoinMarkerInfoStageList[i];
+        pWarpInfoStage->clearPosList();
+    
+        const u32 targetInfoNum = pWarpInfoStage->getTargetInfoList().length();
+        for (u32 j = 0; j < targetInfoNum; j++) {
+            nMarker::cWarpMarkerInfoStage::cTargetInfo* pTargetInfo = pWarpInfoStage->getTargetInfoList()[j];
+            MtVector3 markerPos = pTargetInfo->getTargetPos();
+    
+            s32 targetGroupNo = cGUIFloorManager::DISABLE_GROUP;
+            static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorIdFromPos(markerPos, targetGroupNo);
+            if (plGroupNo == targetGroupNo) {
+                pWarpInfoStage->addPosition(markerPos);
+            } else {
+                nMarker::cMarkerInfo cache;
+                if (!getConnectPos(plPos, markerPos, cache)) {
+                    if (mpDungeonMarker != nullptr) {
+                        const u32 warpNum = mpDungeonMarker->getWarpPosNum(plGroupNo, getStageNo(), targetGroupNo);
+                        for (u32 i = 0; i < warpNum; i++) {
+                            pWarpInfoStage->addPosition(mpDungeonMarker->getWarpPos(plGroupNo, getStageNo(), targetGroupNo, i));
+                        }
+                    }
+                } else {
+                    const u32 cachePosNum = cache.getPosList().length();
+                    for (u32 j = 0; j < cachePosNum; j++) {
+                        pWarpInfoStage->addPosition(*cache.getPosList()[j]);
+                    }
+                }
+            }
+        }
     }
 }
 
-__attribute__((weak)) void sMarker::updateMarkerInfoStageWarpCache() {
-    DDON_STUB("sMarker::updateMarkerInfoStageWarpCache")
-    /* stub */
+nMarker::cWarpMarkerInfoStage* sMarker::cacheWarpAdjoinMarkerInfoStageList(const nQuest::cQuestMarker* pMarker) {
+    if (pMarker->getMarkerInfo().getPosList().length() == 0) {
+        return nullptr;
+    }
+    
+    const nMarker::cMarkerInfo* pTargetMarkerInfo = getStageAdjoinMarkerInfo(pMarker->getStageNo());
+    if (pTargetMarkerInfo == nullptr) {
+        return nullptr;
+    }
+    
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return nullptr;
+    }
+    
+    nMarker::cWarpMarkerInfoStage* pResult = new (16u) nMarker::cWarpMarkerInfoStage();
+    pResult->setTargetStageNo(pMarker->getStageNo());
+    mWarpAdjoinMarkerInfoStageList.add(pResult);
+    
+    s32 plGroupNo = cGUIFloorManager::DISABLE_GROUP;
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorIdFromPos(pPl->getPos(), plGroupNo);
+    if (mpDungeonMarker != nullptr) {
+        const u32 num = mpDungeonMarker->getWarpPosNum(plGroupNo, pMarker->getStageNo(), pMarker->getMapGroupNo());
+        if (num > 0) {
+            for (u32 i = 0; i < num; i++) {
+                pResult->addPosition(mpDungeonMarker->getWarpPos(plGroupNo, pMarker->getStageNo(), pMarker->getMapGroupNo(), i));
+            }
+            return pResult;
+        }
+    }
+    
+    const u32 posNum = pTargetMarkerInfo->getPosList().length();
+    for (u32 i = 0; i < posNum; i++) {
+        const MtVector3 markerPos = *pTargetMarkerInfo->getPosList()[i];
+        s32 targetGroupNo = cGUIFloorManager::DISABLE_GROUP;
+        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorIdFromPos(markerPos, targetGroupNo);
+        if (plGroupNo == targetGroupNo) {
+            pResult->addTargetInfo(markerPos);
+            pResult->addPosition(markerPos);
+        } else {
+            pResult->addTargetInfo(markerPos);
+            nMarker::cMarkerInfo cache;
+            if (!getConnectPos(pPl->getPos(), markerPos, cache)) {
+                if (mpDungeonMarker != nullptr) {
+                    const u32 warpNum = mpDungeonMarker->getWarpPosNum(plGroupNo, getStageNo(), targetGroupNo);
+                    for (u32 i = 0; i < warpNum; i++) {
+                        pResult->addPosition(mpDungeonMarker->getWarpPos(plGroupNo, getStageNo(), targetGroupNo, i));
+                    }
+                }
+            } else {
+                const u32 cachePosNum = cache.getPosList().length();
+                for (u32 j = 0; j < cachePosNum; j++) {
+                    pResult->addPosition(*cache.getPosList()[j]);
+                }
+            }
+        }
+    }
+    return pResult;
 }
 
 nMarker::cWarpMarkerInfo* sMarker::getWarpAdjoinMarkerinfo(const nQuest::cQuestMarker* pMarker) const {
@@ -437,14 +641,77 @@ nMarker::cWarpMarkerInfo* sMarker::cacheWarpAdjoinMarkerInfo(const nQuest::cQues
     return pResult;
 }
 
-__attribute__((weak)) nMarker::cWarpMarkerInfoStage* sMarker::cacheWarpAdjoinMarkerInfoStageList(const nQuest::cQuestMarker* pMarker) {
-    DDON_STUB("sMarker::cacheWarpAdjoinMarkerInfoStageList")
-    return nullptr;
+void sMarker::initStage() {
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2)) == nullptr) {
+        return;
+    }
+    const bool isSameStage = (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() == mStageNo);
+    if (isSameStage) {
+        return;
+    }
+    changeFieldAreaResource(getDispLandFieldAreaId());
+    mMapFloorGroupNo = cGUIFloorManager::DISABLE_GROUP;
+    mDungeonAdjoinMarkerInfoList.deleteAll(true);
+    mStageAdjoinMarkerInfoList.deleteAll(true);
+    mWarpAdjoinMarkerInfoStageList.deleteAll(true);
+    mWarpAdjoinMarkerInfoList.deleteAll(true);
+    mStageNo = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo();
+    if (mpStageAdjoinListRes != nullptr) {
+        mpStageAdjoinListRes->release();
+        mpStageAdjoinListRes = nullptr;
+    }
+    if (mpDungeonMarker != nullptr) {
+        mpDungeonMarker->release();
+        mpDungeonMarker = nullptr;
+    }
+    if (mTicket[DATA_TYPE_STAGE] != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(mTicket[DATA_TYPE_STAGE]);
+        mTicket[DATA_TYPE_STAGE] = sArchiveManager::INVALID_TICKET;
+    }
+    MtString arcName;
+    arcName.format("st%04d_marker", getStageNo());
+    mTicket[DATA_TYPE_STAGE] = sArchiveManager::getInstance()->IssueTicket();
+    sArchiveManager::getInstance()->addTagEx(mTicket[DATA_TYPE_STAGE], rArchiveListArray::convTagId(arcName));
+    sArchiveManager::getInstance()->attestationTicket(mTicket[DATA_TYPE_STAGE]);
+    mIsFinishLoad[DATA_TYPE_STAGE] = false;
+    mLoadResourceList.add(new (16u) cLoadResource(DATA_TYPE_STAGE));
 }
 
-__attribute__((weak)) void sMarker::initStage() {
-    DDON_STUB("sMarker::initStage")
-    /* stub */
+bool sMarker::changeFieldAreaResource(s32 fieldAreaId) {
+    if (mpFieldAreaList == nullptr) {
+        return false;
+    }
+    const rFieldAreaList::cFieldAreaInfo* pFieldAreaInfo = mpFieldAreaList->getFieldAreaInfo(fieldAreaId);
+    if (pFieldAreaInfo == nullptr) {
+        return false;
+    }
+    if (mpFieldAreaAdjoinListRes != nullptr && mpFieldAreaAdjoinListRes->getFieldAreaId() == fieldAreaId) {
+        return false;
+    }
+    mFieldAreaAdjoinMarkerInfoList.deleteAll(true);
+    mFieldAreaId = fieldAreaId;
+    if (mpFieldAreaAdjoinListRes != nullptr) {
+        mpFieldAreaAdjoinListRes->release();
+        mpFieldAreaAdjoinListRes = nullptr;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        if (mpFieldAreaMarkerInfo[i] != nullptr) {
+            mpFieldAreaMarkerInfo[i]->release();
+            mpFieldAreaMarkerInfo[i] = nullptr;
+        }
+    }
+    if (mTicket[DATA_TYPE_FIELD_AREA] != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(mTicket[DATA_TYPE_FIELD_AREA]);
+        mTicket[DATA_TYPE_FIELD_AREA] = sArchiveManager::INVALID_TICKET;
+    }
+    MtString arcName;
+    arcName.format("FieldArea%03d_marker", getLoadFieldAreaId());
+    mTicket[DATA_TYPE_FIELD_AREA] = sArchiveManager::getInstance()->IssueTicket();
+    sArchiveManager::getInstance()->addTagEx(mTicket[DATA_TYPE_FIELD_AREA], rArchiveListArray::convTagId(arcName));
+    sArchiveManager::getInstance()->attestationTicket(mTicket[DATA_TYPE_FIELD_AREA]);
+    mIsFinishLoad[DATA_TYPE_FIELD_AREA] = false;
+    mLoadResourceList.add(new (16u) cLoadResource(DATA_TYPE_FIELD_AREA));
+    return true;
 }
 
 void sMarker::initGame() {
@@ -670,51 +937,42 @@ const rFieldAreaMarkerInfo* sMarker::getFieldAreaMarkerInfo(rQuestMarkerInfo::RE
     }
 }
 
-__attribute__((weak)) void sMarker::loadResourceStage() {
-    DDON_STUB("sMarker::loadResourceStage")
-    /* stub */
+void sMarker::loadResourceStage() {
+    MtString arcName;
+    arcName.format("st%04d_marker", getStageNo());
+    mpStageAdjoinListRes = static_cast<rStageAdjoinList*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), "RES_ID_ADJ", 128u, false));
+    mIsFinishLoad[0] = true;
+    static const char* const sResIds[4] = {
+        "RES_ID_NPC",
+        "RES_ID_SCE",
+        "RES_ID_ECT",
+        "RES_ID_OM",
+    };
+    for (u32 i = 0; i < 4; ++i) {
+        if (mpStageMarkerInfo[i] != nullptr) {
+            mpStageMarkerInfo[i]->release();
+            mpStageMarkerInfo[i] = nullptr;
+        }
+        mpStageMarkerInfo[i] = static_cast<rQuestMarkerInfo*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), sResIds[i], 128u, false));
+    }
+    mpDungeonMarker = static_cast<rDungeonMarker*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), "RES_ID_DUNGEON", 128u, false));
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->callbackChangeStage(getStageNo());
 }
 
-__attribute__((weak)) void sMarker::loadResourceFieldArea() {
-    DDON_STUB("sMarker::loadResourceFieldArea")
-    /* stub */
-}
-
-bool sMarker::changeFieldAreaResource(s32 fieldAreaId) {
-    if (mpFieldAreaList == nullptr) {
-        return false;
-    }
-    const rFieldAreaList::cFieldAreaInfo* pFieldAreaInfo = mpFieldAreaList->getFieldAreaInfo(fieldAreaId);
-    if (pFieldAreaInfo == nullptr) {
-        return false;
-    }
-    if (mpFieldAreaAdjoinListRes != nullptr && mpFieldAreaAdjoinListRes->getFieldAreaId() == fieldAreaId) {
-        return false;
-    }
-    mFieldAreaAdjoinMarkerInfoList.deleteAll(true);
-    mFieldAreaId = fieldAreaId;
-    if (mpFieldAreaAdjoinListRes != nullptr) {
-        mpFieldAreaAdjoinListRes->release();
-        mpFieldAreaAdjoinListRes = nullptr;
-    }
+void sMarker::loadResourceFieldArea() {
+    MtString arcName;
+    arcName.format("FieldArea%03d_marker", getLoadFieldAreaId());
+    mpFieldAreaAdjoinListRes = static_cast<rFieldAreaAdjoinList*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), "RES_ID_ADJ", 0x80, false));
     for (u32 i = 0; i < 4; i++) {
         if (mpFieldAreaMarkerInfo[i] != nullptr) {
             mpFieldAreaMarkerInfo[i]->release();
             mpFieldAreaMarkerInfo[i] = nullptr;
         }
+        mpFieldAreaMarkerInfo[i] = static_cast<rFieldAreaMarkerInfo*>(sArchiveManager::getInstance()->createRes(arcName.ptr(), rFieldAreaMarkerInfo::getFileResId(i), 0x80, false));
     }
-    if (mTicket[DATA_TYPE_FIELD_AREA] != sArchiveManager::INVALID_TICKET) {
-        sArchiveManager::getInstance()->returnTicket(mTicket[DATA_TYPE_FIELD_AREA]);
-        mTicket[DATA_TYPE_FIELD_AREA] = sArchiveManager::INVALID_TICKET;
-    }
-    MtString arcName;
-    arcName.format("FieldArea%03d_marker", getLoadFieldAreaId());
-    mTicket[DATA_TYPE_FIELD_AREA] = sArchiveManager::getInstance()->IssueTicket();
-    sArchiveManager::getInstance()->addTagEx(mTicket[DATA_TYPE_FIELD_AREA], rArchiveListArray::convTagId(arcName));
-    sArchiveManager::getInstance()->attestationTicket(mTicket[DATA_TYPE_FIELD_AREA]);
-    mIsFinishLoad[DATA_TYPE_FIELD_AREA] = false;
-    mLoadResourceList.add(new (16u) cLoadResource(DATA_TYPE_FIELD_AREA));
-    return true;
+    mIsFinishLoad[DATA_TYPE_FIELD_AREA] = true;
+    const rFieldAreaList::cFieldAreaInfo* pInfo = mpFieldAreaList->getFieldAreaInfo(getLoadFieldAreaId());
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->callbackChangeFieldArea(pInfo);
 }
 
 bool sMarker::changeFieldAreaResourceFromStageNo(s32 stageNo) {
@@ -1000,38 +1258,53 @@ MtUI* sMarker::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) void sMarker::move() {
-    DDON_STUB("sMarker::move")
-    /* stub */
+void sMarker::move() {
+    u32 num = mLoadResourceList.length();
+    for (u32 i = 0; i < num;) {
+        cLoadResource* pLoadRes = mLoadResourceList[i];
+        if (pLoadRes == nullptr) {
+            i++;
+            continue;
+        }
+        const bool isFinishLoadArc = isFinishedLoadingArchive(pLoadRes->getDataType());
+        const bool isFinishLoadRes = isFinishedLoadingResource(pLoadRes->getDataType());
+        if (!isFinishLoadArc || isFinishLoadRes) {
+            i++;
+            continue;
+        }
+        switch (pLoadRes->getDataType()) {
+        case DATA_TYPE_STAGE:
+            loadResourceStage();
+            break;
+        case DATA_TYPE_FIELD_AREA:
+            loadResourceFieldArea();
+            break;
+        default:
+            break;
+        }
+        mLoadResourceList.erase(pLoadRes);
+        delete pLoadRes;
+        num--;
+    }
 }
 
-inline sMarker::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtObject* sMarker::cLoadResource::MyDTI::newInstance() const {
+    return new (16u) sMarker::cLoadResource;
+}
 
-sMarker::MyDTI sMarker::DTI("sMarker", &::cSystem::DTI, 352ul, 0u, 0u);
-
-sMarker* sMarker::mpInstance;
-
-MtObject* sMarker::MyDTI::newInstance() const {
-    return new (16u) sMarker;
+const MtDTI& sMarker::getDTI() const {
+    return sMarker::DTI;
 }
 
 const MtDTI& sMarker::cLoadResource::getDTI() const {
     return sMarker::cLoadResource::DTI;
 }
 
-inline sMarker::cLoadResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sMarker::cLoadResource::MyDTI sMarker::cLoadResource::DTI("sMarker::cLoadResource", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* sMarker::cLoadResource::MyDTI::newInstance() const {
-    return new (16u) sMarker::cLoadResource;
-}
-
-template MtTypedArray<nMarker::cMarkerInfo>::~MtTypedArray();
-
-template MtTypedArray<nMarker::cWarpMarkerInfo>::~MtTypedArray();
+template MtTypedArray<sMarker::cLoadResource>::~MtTypedArray();
 
 template MtTypedArray<nMarker::cWarpMarkerInfoStage>::~MtTypedArray();
 
-template MtTypedArray<sMarker::cLoadResource>::~MtTypedArray();
+template MtTypedArray<nMarker::cWarpMarkerInfo>::~MtTypedArray();
+
+template MtTypedArray<nMarker::cMarkerInfo>::~MtTypedArray();
 

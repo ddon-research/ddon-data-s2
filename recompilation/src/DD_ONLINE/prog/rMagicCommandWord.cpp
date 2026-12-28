@@ -14,8 +14,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cMagicCommandWord::getDTI() const {
-    return cMagicCommandWord::DTI;
+inline cMagicCommandWord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMagicCommandWord::MyDTI cMagicCommandWord::DTI("cMagicCommandWord", &::MtObject::DTI, 136ul, 0u, 0u);
+
+inline rMagicCommandWord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMagicCommandWord::MyDTI rMagicCommandWord::DTI("rMagicCommandWord", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cMagicCommandWord::MyDTI::newInstance() const {
+    return new (16u) cMagicCommandWord;
+}
+
+MtObject* rMagicCommandWord::MyDTI::newInstance() const {
+    return new (16u) rMagicCommandWord;
 }
 
 void cMagicCommandWord::createProperty(MtPropertyList& s) {
@@ -53,23 +65,23 @@ void cMagicCommandWord::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "32文字目", &mWord.elems[31], 0u, 0u);
 }
 
-inline cMagicCommandWord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMagicCommandWord::MyDTI cMagicCommandWord::DTI("cMagicCommandWord", &::MtObject::DTI, 136ul, 0u, 0u);
-
-MtObject* cMagicCommandWord::MyDTI::newInstance() const {
-    return new (16u) cMagicCommandWord;
-}
-
-const MtDTI& rMagicCommandWord::getDTI() const {
-    return rMagicCommandWord::DTI;
-}
-
 bool rMagicCommandWord::loadData(MtDataReader& in, cMagicCommandWord* pData) {
     for (s16 i = 0; i < 32; ++i) {
         nDDOIO::readData(in, pData->mWord.elems[i]);
     }
     return true;
+}
+
+void rMagicCommandWord::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+}
+
+const MtDTI& cMagicCommandWord::getDTI() const {
+    return cMagicCommandWord::DTI;
+}
+
+const MtDTI& rMagicCommandWord::getDTI() const {
+    return rMagicCommandWord::DTI;
 }
 
 MT_CTSTR rMagicCommandWord::getExt() const {
@@ -78,18 +90,6 @@ MT_CTSTR rMagicCommandWord::getExt() const {
 
 u32 rMagicCommandWord::getDataVersion() const {
     return 1;
-}
-
-void rMagicCommandWord::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-}
-
-inline rMagicCommandWord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMagicCommandWord::MyDTI rMagicCommandWord::DTI("rMagicCommandWord", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rMagicCommandWord::MyDTI::newInstance() const {
-    return new (16u) rMagicCommandWord;
 }
 
 template cMagicCommandWord* rTbl2<cMagicCommandWord>::getData(unsigned int);

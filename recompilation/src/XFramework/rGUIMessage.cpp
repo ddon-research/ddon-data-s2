@@ -15,10 +15,6 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rGUIMessage::getDTI() const {
-    return rGUIMessage::DTI;
-}
-
 inline rGUIMessage::rGUIMessage() {
     mVersion = 0x10302;
     mLanguageId = 0xFFFFFFFF;
@@ -34,6 +30,14 @@ inline rGUIMessage::rGUIMessage() {
     mBufferTop = nullptr;
     mAttr = 16;
     memset(static_cast<void*>(&mpHashTable[0]), 0, 2048ul);
+}
+
+inline rGUIMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGUIMessage::MyDTI rGUIMessage::DTI("rGUIMessage", &::cResource::DTI, 2248ul, 0u, 0u);
+
+MtObject* rGUIMessage::MyDTI::newInstance() const {
+    return new (16u) rGUIMessage;
 }
 
 rGUIMessage::~rGUIMessage() {
@@ -233,10 +237,6 @@ void rGUIMessage::createProperty(MtPropertyList& s) {
     this->cResource::createProperty(s);
 }
 
-MT_CTSTR rGUIMessage::getExt() const {
-    return "gmd";
-}
-
 const rGUIMessage::INDEX* rGUIMessage::getIndex(u32 index) const {
     if (index < mIndexNum) {
         return &mpIndex[index];
@@ -247,31 +247,6 @@ const rGUIMessage::INDEX* rGUIMessage::getIndex(u32 index) const {
 
 const rGUIMessage::INDEX* rGUIMessage::getIndex(MT_CTSTR name) const {
     return static_cast<const rGUIMessage*>(this)->searchINDEXFromHashTable(name, 0u);
-}
-
-u32 rGUIMessage::getIndexFromName(MT_CTSTR name) const {
-    const INDEX* pIndex = searchINDEXFromHashTable(name, 0u);
-    if (pIndex != nullptr) {
-        return pIndex->index;
-    } else {
-        return 0xFFFFFFFF;
-    }
-}
-
-MT_CTSTR rGUIMessage::getMessage(u32 index) const {
-    if (index < mMessageNum) {
-        return mpMessage[index];
-    } else {
-        return "";
-    }
-}
-
-void* rGUIMessage::memAlloc(u32 size) {
-    return MtMemoryAllocator::getAllocator(rGUIMessage::DTI)->memAlloc(size, 16u);
-}
-
-void rGUIMessage::memFree(void* p_addr) {
-    MtMemoryAllocator::getAllocator(rGUIMessage::DTI)->memFree(p_addr);
 }
 
 const rGUIMessage::INDEX* rGUIMessage::searchINDEXFromHashTable(MT_CTSTR name, u32 hashMode) const {
@@ -318,11 +293,36 @@ const rGUIMessage::INDEX* rGUIMessage::searchINDEXFromHashTable(MT_CTSTR name, u
     return nullptr;
 }
 
-inline rGUIMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+u32 rGUIMessage::getIndexFromName(MT_CTSTR name) const {
+    const INDEX* pIndex = searchINDEXFromHashTable(name, 0u);
+    if (pIndex != nullptr) {
+        return pIndex->index;
+    } else {
+        return 0xFFFFFFFF;
+    }
+}
 
-rGUIMessage::MyDTI rGUIMessage::DTI("rGUIMessage", &::cResource::DTI, 2248ul, 0u, 0u);
+MT_CTSTR rGUIMessage::getMessage(u32 index) const {
+    if (index < mMessageNum) {
+        return mpMessage[index];
+    } else {
+        return "";
+    }
+}
 
-MtObject* rGUIMessage::MyDTI::newInstance() const {
-    return new (16u) rGUIMessage;
+const MtDTI& rGUIMessage::getDTI() const {
+    return rGUIMessage::DTI;
+}
+
+MT_CTSTR rGUIMessage::getExt() const {
+    return "gmd";
+}
+
+void* rGUIMessage::memAlloc(u32 size) {
+    return MtMemoryAllocator::getAllocator(rGUIMessage::DTI)->memAlloc(size, 16u);
+}
+
+void rGUIMessage::memFree(void* p_addr) {
+    MtMemoryAllocator::getAllocator(rGUIMessage::DTI)->memFree(p_addr);
 }
 

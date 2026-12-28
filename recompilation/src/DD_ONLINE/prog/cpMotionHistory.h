@@ -112,6 +112,22 @@ inline u32 cpMotionHistory::getHistoryMotTypeStartNo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cpMotionHistory::getHistoryMotTypeNum() {
+    return mHistoryMotTypeNum;
+}
+
+inline bool cpMotionHistory::isSetHistory() {
+    return mIsSetHistory;
+}
+
+inline void cpMotionHistory::setIsSetHistory(bool flag) {
+    mIsSetHistory = flag;
+}
+
+inline void cpMotionHistory::setParentUnit(uDDOModel* pParent) {
+    mpParentUnit = pParent;
+}
+
 inline MtAllocator* cpMotionHistory::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpMotionHistory::DTI);
 }

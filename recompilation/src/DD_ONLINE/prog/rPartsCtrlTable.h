@@ -135,6 +135,10 @@ inline void* rPartsCtrlTable::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline bool cPartsCtrlTable::isPartsDisp(u32 no) const {
+    return (mPartsDisp[no / 32] & (1U << (no % 32))) != 0;
+}
+
 inline void cPartsCtrlTable::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPartsCtrlTable::DTI)->memFree(p_addr);
 }

@@ -23,12 +23,77 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamGeneTarget::getDTI() const {
-    return cShlParamGeneTarget::DTI;
+MtObject* uShlGeneTarget::MyDTI::newInstance() const {
+    return new (16u) uShlGeneTarget;
 }
 
-MtDTI& cShlParamGeneTarget::getShlDTI() const {
-    return uShlGeneTarget::DTI;
+MtObject* cShlParamGeneTarget::MyDTI::newInstance() const {
+    return new (16u) cShlParamGeneTarget;
+}
+
+MtObject* cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI::newInstance() const {
+    return new (16u) cShlParamGeneTarget::cShootCtrlParamGeneTarget;
+}
+
+uShlGeneTarget::~uShlGeneTarget() {
+}
+
+void uShlGeneTarget::setup() {
+    this->uShlGenerator::setup();
+}
+
+void uShlGeneTarget::updateSub() {
+    if (mShlSetNum >= getShlParam()->shlList.length()) {
+        requestKill();
+        return;
+    }
+    while (true) {
+        const cShlParamGeneTarget::cShootCtrlParamGeneTarget* pParam = static_cast<const cShlParamGeneTarget::cShootCtrlParamGeneTarget*>(getShlParam()->shlList[mShlSetNum]);
+        if (mShlSetFrame >= pParam->waitFrame) {
+            MtVector3 realOffset(pParam->offset);
+            MtVector3 pos(realOffset);
+            setShl(pParam->shlNo, pos, pParam->degY, pParam->distScale);
+            mShlSetNum++;
+            if (mShlSetNum >= getShlParam()->shlList.length()) {
+                requestKill();
+                mIsKillReq = true;
+                break;
+            }
+        } else {
+            mShlSetFrame += getDeltaTime();
+            break;
+        }
+    }
+}
+
+void uShlGeneTarget::setShl(u32 shlNo, const MtVector3& offset, f32 degY, f32 scale) {
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.copyParam(mShotReqInfo);
+    info.mIsInherit = true;
+    info.mShotGroup = getShlParamGroup();
+    info.mShotIndex = shlNo;
+    
+    f32 keepY = info.mTargetPos.y;
+    MtVector3 vec = info.mTargetPos - info.mPos;
+    vec.y = 0.0f;
+    
+    MtMatrix mat;
+    mat.setRotateY(degY * 0.0174532942f);
+    MtVector3 tgtPos = vec.transformNormal(mat);
+    tgtPos *= scale;
+    info.mTargetPos = info.mPos + tgtPos;
+    info.mTargetPos.y = keepY;
+    
+    getShlShotCtrlPtr()->requestShotShell(info, false);
+}
+
+void cShlParamGeneTarget::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "shlList", static_cast<MtObject*>(&shlList), 0u, 0u);
+}
+
+void cShlParamGeneTarget::createPropertyEffect(MtPropertyList& s) {
+    this->cShlParamBase::createPropertyEffect(s);
 }
 
 cShlParamGeneTarget::~cShlParamGeneTarget() {
@@ -43,13 +108,12 @@ cShlParamGeneTarget::~cShlParamGeneTarget() {
     shlList.mLength = 0;
 }
 
-void cShlParamGeneTarget::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "shlList", static_cast<MtObject*>(&shlList), 0u, 0u);
+const MtDTI& cShlParamGeneTarget::getDTI() const {
+    return cShlParamGeneTarget::DTI;
 }
 
-void cShlParamGeneTarget::createPropertyEffect(MtPropertyList& s) {
-    this->cShlParamBase::createPropertyEffect(s);
+MtDTI& cShlParamGeneTarget::getShlDTI() const {
+    return uShlGeneTarget::DTI;
 }
 
 void cShlParamGeneTarget::copy(const cShlParamBase* pParamBase) {
@@ -91,12 +155,8 @@ void cShlParamGeneTarget::addShlList(const cShlParamGeneTarget* pParam) {
     }
 }
 
-MtObject* cShlParamGeneTarget::MyDTI::newInstance() const {
-    return new (16u) cShlParamGeneTarget;
-}
-
-const MtDTI& cShlParamGeneTarget::cShootCtrlParamGeneTarget::getDTI() const {
-    return cShlParamGeneTarget::cShootCtrlParamGeneTarget::DTI;
+const MtDTI& uShlGeneTarget::getDTI() const {
+    return uShlGeneTarget::DTI;
 }
 
 void cShlParamGeneTarget::cShootCtrlParamGeneTarget::createProperty(MtPropertyList& s) {
@@ -107,52 +167,8 @@ void cShlParamGeneTarget::cShootCtrlParamGeneTarget::createProperty(MtPropertyLi
     s << MtProperty(static_cast<MtObject*>(this), "distScale", &distScale, 0u, 0u);
 }
 
-MtObject* cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI::newInstance() const {
-    return new (16u) cShlParamGeneTarget::cShootCtrlParamGeneTarget;
-}
-
-const MtDTI& uShlGeneTarget::getDTI() const {
-    return uShlGeneTarget::DTI;
-}
-
-uShlGeneTarget::~uShlGeneTarget() {
-}
-
-void uShlGeneTarget::setup() {
-    this->uShlGenerator::setup();
-}
-
-void uShlGeneTarget::updateSub() {
-    if (mShlSetNum >= getShlParam()->shlList.length()) {
-        requestKill();
-        return;
-    }
-    while (true) {
-        const cShlParamGeneTarget::cShootCtrlParamGeneTarget* pParam = static_cast<const cShlParamGeneTarget::cShootCtrlParamGeneTarget*>(getShlParam()->shlList[mShlSetNum]);
-        if (mShlSetFrame >= pParam->waitFrame) {
-            MtVector3 realOffset(pParam->offset);
-            MtVector3 pos(realOffset);
-            setShl(pParam->shlNo, pos, pParam->degY, pParam->distScale);
-            mShlSetNum++;
-            if (mShlSetNum >= getShlParam()->shlList.length()) {
-                requestKill();
-                mIsKillReq = true;
-                break;
-            }
-        } else {
-            mShlSetFrame += getDeltaTime();
-            break;
-        }
-    }
-}
-
-__attribute__((weak)) void uShlGeneTarget::setShl(u32 shlNo, const MtVector3& offset, f32 degY, f32 scale) {
-    DDON_STUB("uShlGeneTarget::setShl")
-    /* stub */
-}
-
-MtObject* uShlGeneTarget::MyDTI::newInstance() const {
-    return new (16u) uShlGeneTarget;
+const MtDTI& cShlParamGeneTarget::cShootCtrlParamGeneTarget::getDTI() const {
+    return cShlParamGeneTarget::cShootCtrlParamGeneTarget::DTI;
 }
 
 inline uShlGeneTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

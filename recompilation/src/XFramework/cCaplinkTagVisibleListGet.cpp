@@ -19,39 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::TagVisibleListGetAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mTagVisibleInfoTbl.mAutoDelete = true;
-    if (mTagVisibleInfoTbl.mLength != 0) {
-        u32 v0_0 = mTagVisibleInfoTbl.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mTagVisibleInfoTbl.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mTagVisibleInfoTbl.mpArray[i0_3];
-                v1_0 = mTagVisibleInfoTbl.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mTagVisibleInfoTbl.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTagVisibleInfoTbl.mpArray));
-    }
-    mTagVisibleInfoTbl.mpArray = nullptr;
-    mTagVisibleInfoTbl.mBufsiz = 0;
-    mTagVisibleInfoTbl.mLength = 0;
-    mTotal = 0;
-}
+inline nCaplink::TagVisibleListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::TagVisibleListGetReqCtx::getDTI() const {
-    return nCaplink::TagVisibleListGetReqCtx::DTI;
+nCaplink::TagVisibleListGetReqCtx::MyDTI nCaplink::TagVisibleListGetReqCtx::DTI("TagVisibleListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
+
+MtObject* nCaplink::TagVisibleListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) nCaplink::TagVisibleListGetReqCtx;
 }
 
 void nCaplink::TagVisibleListGetReqCtx::update() {
@@ -124,15 +97,6 @@ void nCaplink::TagVisibleListGetReqCtx::request() {
     }
 }
 
-inline nCaplink::TagVisibleListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::TagVisibleListGetReqCtx::MyDTI nCaplink::TagVisibleListGetReqCtx::DTI("TagVisibleListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* nCaplink::TagVisibleListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::TagVisibleListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
-}
-
 void nCaplink::TagVisibleListGetReqCtx::JsonParser::beginArray() {
     mbArray = true;
 }
@@ -144,9 +108,13 @@ void nCaplink::TagVisibleListGetReqCtx::JsonParser::endArray() {
 void nCaplink::TagVisibleListGetReqCtx::JsonParser::beginObject() {
 }
 
-__attribute__((weak)) void nCaplink::TagVisibleListGetReqCtx::JsonParser::endObject() {
-    DDON_STUB("nCaplink::TagVisibleListGetReqCtx::JsonParser::endObject")
-    /* stub */
+void nCaplink::TagVisibleListGetReqCtx::JsonParser::endObject() {
+    if (mbArray) {
+        nCaplink::cTagVisibleInfo* info = new (16u) nCaplink::cTagVisibleInfo(mTagId, mTagName.ptr(), mVisible);
+        if (info != nullptr) {
+            mpParent->addTagVisibleInfo(info);
+        }
+    }
 }
 
 void nCaplink::TagVisibleListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -238,5 +206,49 @@ void nCaplink::TagVisibleListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::TagVisibleListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::TagVisibleListGetReqCtx::getDTI() const {
+    return nCaplink::TagVisibleListGetReqCtx::DTI;
+}
+
+void nCaplink::TagVisibleListGetAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mTagVisibleInfoTbl.mAutoDelete = true;
+    if (mTagVisibleInfoTbl.mLength != 0) {
+        u32 v0_0 = mTagVisibleInfoTbl.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mTagVisibleInfoTbl.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mTagVisibleInfoTbl.mpArray[i0_3];
+                v1_0 = mTagVisibleInfoTbl.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mTagVisibleInfoTbl.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTagVisibleInfoTbl.mpArray));
+    }
+    mTagVisibleInfoTbl.mpArray = nullptr;
+    mTagVisibleInfoTbl.mBufsiz = 0;
+    mTagVisibleInfoTbl.mLength = 0;
+    mTotal = 0;
+}
+
+inline nCaplink::TagVisibleListGetReqCtx::TagVisibleListGetReqCtx() : nCaplink::HttpRequestContext(30) {
+    mTagVisibleInfoTbl.setAutoDelete(true);
+}
+
+inline void* nCaplink::TagVisibleListGetReqCtx::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::nCaplink::TagVisibleListGetReqCtx::DTI.::MtDTI::getID());
 }
 

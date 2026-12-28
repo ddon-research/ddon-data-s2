@@ -779,7 +779,9 @@ inline uGUIBoxGachaInfo::cItemInfo::cItemInfo() {
 #include "cNetGameServer.h"
 #include "sItemManager.h"
 #include "sNetworkExt.h"
+#include "uGUIPopDetail01.h"
 
+#include <string.h>
 inline void uGUIBoxGachaInfo::checkPriceInfo(u32 settlement, u32 price, u32 draw_num, s32 draw) {
     s32 size = 0;
     if (mBox) {
@@ -820,8 +822,98 @@ inline uGUIBoxGachaInfo::cLotInfo* uGUIBoxGachaInfo::getLotInfo(u32 index) {
     return static_cast<cLotInfo*>(mLotList.mListCtrl.getInfo(index));
 }
 
+inline bool uGUIBoxGachaInfo::isBtnFlag(const u32 flags) const {
+    return (mBtnFlag & flags) != 0;
+}
+
+inline void uGUIBoxGachaInfo::listLotUpdate() {
+    for (u32 i = 0; i < stLotList::list_num; i++) {
+        cLotInfo* pInfo = getLotInfo(i);
+        if (pInfo != nullptr) {
+            cLotList* pLot = static_cast<cLotList*>(pInfo->mpItem);
+            if (pLot != nullptr) {
+                listLotUpdate(pLot, pInfo);
+            }
+        }
+    }
+}
+
+inline void uGUIBoxGachaInfo::requestBoughtBoxList() {
+    if (isRequestServerMove()) {
+        mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIBoxGachaInfo::getBoughtBoxListRequestServer);
+        mServerCommandStatusRsv = 501;
+        mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIBoxGachaInfo::getBoughtBoxListCallBack);
+        mpServerFailedFuncRsv = nullptr;
+    } else {
+        mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIBoxGachaInfo::getBoughtBoxListRequestServer);
+        mServerCommandStatus = 501;
+        mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIBoxGachaInfo::getBoughtBoxListCallBack);
+        mpServerFailedFunc = nullptr;
+        mServerRno = 0;
+        mServerResult = 0;
+    }
+}
+
 inline void uGUIBoxGachaInfo::setBtnFlag(const uGUIBoxGachaInfo::GACHA_BTN_FLAG flag) {
     mBtnFlag |= flag;
+}
+
+inline void uGUIBoxGachaInfo::setItemDetailEnable(bool flg) {
+    if (mpDetail != nullptr) {
+        if (mIsDrawGacha) {
+            flg = false;
+        }
+        mpDetail->setGUIMove(flg);
+    }
+}
+
+inline void uGUIBoxGachaInfo::updateBtnGuide() {
+    u32 dispBit = 0;
+    if (isWindowActive()) {
+        if (mIsDetailMulti) {
+            dispBit |= PTS_DETAIL;
+        }
+    }
+    mIsDetailMulti = false;
+    mBtnGuide.setDispBit(dispBit);
+    mBtnGuide.update();
+}
+
+inline uGUIBoxGachaInfo::cLotInfo::cLotInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mListAddr(""), mGachaName(""), mGachaCaption(""), mId(0), mSetUp(false) {
+}
+
+inline MtAllocator* uGUIBoxGachaInfo::cLotInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBoxGachaInfo::cLotInfo::DTI);
+}
+
+inline void* uGUIBoxGachaInfo::cLotInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIBoxGachaInfo::cLotInfo::DTI.::MtDTI::getID());
+}
+
+inline uGUIBoxGachaInfo::cSumList::cSumList() {
+    memset(static_cast<void*>(&mpInstNull), 0, 200ul);
+}
+
+inline uGUIBoxGachaInfo::stPlayType::stPlayType() : mType(-1), mPlayGP(false), mPlayCT(false) {
+    for (u32 i = 0; i < 3; i++) {
+        mPriceGP[i] = -1;
+        mPriceCT[i] = -1;
+        mDrawGP[i] = -1;
+        mDrawCT[i] = -1;
+        mDrawIdGP[i] = -1;
+        mDrawIdCT[i] = -1;
+        mSaleGP[i] = false;
+        mSaleCT[i] = false;
+    }
+}
+
+__attribute__((used)) inline uGUIBoxGachaInfo::stSummary::stSummary() : mpInstImgAnm(nullptr), mpInstBar(nullptr), mpObjPolyMaskTop(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr), mpObjImgTex(nullptr), mpObjImgMsg(nullptr), mpInstImgLoadAnm(nullptr), mpInstBaseAnm(nullptr), mpObjBaseMsg(nullptr), mpInstGPCaptionAnm(nullptr), mpObjGPCaptionMsg(nullptr), mpInstCTCaptionAnm(nullptr), mpObjCTCaptionMsg(nullptr), mpObjCautionMsg(nullptr) {
+    // unproven
+    mListTop = 0.0f;
+    mListBottom = 0.0f;
+    for (u32 i = 0; i < 8; ++i) {
+        mDraw[i] = false;
+    }
 }
 
 inline MtAllocator* uGUIBoxGachaInfo::getAllocator() {

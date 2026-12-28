@@ -232,47 +232,79 @@ inline cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::cShlParamKeyF
     this->keyFrame.value[0].value = 1.0f;
 }
 
-inline uShlKeyFrame<uShlBase>::uShlKeyFrame() {
-    this->mTimeMax = 0.0f;
-    this->mCurve.x[0] = 0.0f;
-    this->mCurve.y[0] = 1.0f;
-    this->mCurve.y[1] = 1.0f;
-    this->mCurve.y[2] = 1.0f;
-    this->mCurve.y[3] = 1.0f;
-    this->mCurve.x[1] = 1.0f;
-    this->mCurve.x[2] = 1.0f;
-    this->mCurve.x[3] = 1.0f;
-    this->mCurve.x[4] = 1.0f;
-    this->mCurve.x[5] = 1.0f;
-    this->mCurve.x[6] = 1.0f;
-    this->mCurve.x[7] = 1.0f;
-    this->mCurve.y[4] = 1.0f;
-    this->mCurve.y[5] = 1.0f;
-    this->mCurve.y[6] = 1.0f;
-    this->mCurve.y[7] = 1.0f;
+inline MtAllocator* uShlKeyFrame<uShlBase>::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uShlKeyFrame<uShlBase>::DTI);
+}
+
+inline void uShlKeyFrame<uShlBase>::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
+}
+
+inline uShlKeyFrame<uShlBase>::uShlKeyFrame() : mTimeMax(0.0f), mCurve(0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f) {
+}
+
+inline void uShlKeyFrame<uShlBase>::updateKeyFrame(f32 value) {
+    const cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>* pParam = static_cast<const cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>*>(getShlParamBase());
+    switch (pParam->type) {
+    case cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::TYPE_SCALE: {
+        MtVector3 scale(value, value, value);
+        setScale(scale);
+        break;
+    }
+    case cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::TYPE_SPEED:
+        setParam_Speed(value);
+        break;
+    case cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::TYPE_TIME_EFFECT:
+        if (mpEfcHandle != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mpEfcHandle, static_cast<u32>(value));
+        }
+        break;
+    }
+}
+
+inline void uShlKeyFrame<uShlBase>::setParam_Speed(f32 spd) {
+    // unproven
 }
 
 inline uShlKeyFrame<uShlBase>::~uShlKeyFrame() {
 }
 
-inline uShlKeyFrame<uShlSpeed>::uShlKeyFrame() {
-    this->mTimeMax = 0.0f;
-    this->mCurve.x[0] = 0.0f;
-    this->mCurve.y[0] = 1.0f;
-    this->mCurve.y[1] = 1.0f;
-    this->mCurve.y[2] = 1.0f;
-    this->mCurve.y[3] = 1.0f;
-    this->mCurve.x[1] = 1.0f;
-    this->mCurve.x[2] = 1.0f;
-    this->mCurve.x[3] = 1.0f;
-    this->mCurve.x[4] = 1.0f;
-    this->mCurve.x[5] = 1.0f;
-    this->mCurve.x[6] = 1.0f;
-    this->mCurve.x[7] = 1.0f;
-    this->mCurve.y[4] = 1.0f;
-    this->mCurve.y[5] = 1.0f;
-    this->mCurve.y[6] = 1.0f;
-    this->mCurve.y[7] = 1.0f;
+inline MtAllocator* uShlKeyFrame<uShlSpeed>::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uShlKeyFrame<uShlSpeed>::DTI);
+}
+
+inline void uShlKeyFrame<uShlSpeed>::operator delete(void* p_addr) {
+    // unproven
+    getAllocator()->memFree(p_addr);
+}
+
+inline uShlKeyFrame<uShlSpeed>::uShlKeyFrame() : mTimeMax(0.0f), mCurve(0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f) {
+}
+
+inline void uShlKeyFrame<uShlSpeed>::updateKeyFrame(f32 value) {
+    const cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>* pParam = static_cast<const cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>*>(getShlParamBase());
+    switch (pParam->type) {
+    case cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::TYPE_SCALE: {
+        MtVector3 scale(value, value, value);
+        setScale(scale);
+        break;
+    }
+    case cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::TYPE_SPEED:
+        setParam_Speed(value);
+        break;
+    case cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::TYPE_TIME_EFFECT:
+        if (mpEfcHandle != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mpEfcHandle, static_cast<u32>(value));
+        }
+        break;
+    }
+}
+
+inline void uShlKeyFrame<uShlSpeed>::setParam_Speed(f32 spd) {
+    setSpeed(spd);
 }
 
 inline uShlKeyFrame<uShlSpeed>::~uShlKeyFrame() {

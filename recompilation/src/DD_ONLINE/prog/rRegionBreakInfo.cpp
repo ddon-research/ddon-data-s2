@@ -10,20 +10,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cRegionBreakInfo::getDTI() const {
-    return cRegionBreakInfo::DTI;
-}
-
 inline cRegionBreakInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cRegionBreakInfo::MyDTI cRegionBreakInfo::DTI("cRegionBreakInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rRegionBreakInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rRegionBreakInfo::MyDTI rRegionBreakInfo::DTI("rRegionBreakInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cRegionBreakInfo::MyDTI::newInstance() const {
     return new (16u) cRegionBreakInfo;
 }
 
-const MtDTI& rRegionBreakInfo::getDTI() const {
-    return rRegionBreakInfo::DTI;
+MtObject* rRegionBreakInfo::MyDTI::newInstance() const {
+    return new (16u) rRegionBreakInfo;
 }
 
 void* rRegionBreakInfo::operator new(size_t sz, u32 align) {
@@ -37,6 +37,10 @@ bool rRegionBreakInfo::loadData(MtDataReader& r, cRegionBreakInfo* pData) {
     return true;
 }
 
+const MtDTI& rRegionBreakInfo::getDTI() const {
+    return rRegionBreakInfo::DTI;
+}
+
 MT_CTSTR rRegionBreakInfo::getExt() const {
     return "erb";
 }
@@ -45,12 +49,8 @@ u32 rRegionBreakInfo::getDataVersion() const {
     return 2;
 }
 
-inline rRegionBreakInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rRegionBreakInfo::MyDTI rRegionBreakInfo::DTI("rRegionBreakInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rRegionBreakInfo::MyDTI::newInstance() const {
-    return new (16u) rRegionBreakInfo;
+const MtDTI& cRegionBreakInfo::getDTI() const {
+    return cRegionBreakInfo::DTI;
 }
 
 template cRegionBreakInfo* rTbl2<cRegionBreakInfo>::getData(unsigned int);

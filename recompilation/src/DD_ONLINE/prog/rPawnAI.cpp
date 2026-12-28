@@ -49,6 +49,8 @@ extern template __attribute__((noinline)) void rTbl2<cPawnAIAction>::allocData(u
 #endif
 
 bool isAIPawnOnActiveSoul(uCharacter& target);
+using u32 = unsigned int;
+cAIPawnSkillParamNode* getAIPawnSkillParamNode(uCharacter& owner, u32 actNo);
 bool isAIPawnOnActiveFieldIron(uCharacter& target);
 bool isAIPawnStateCheckElmGuard(uCharacter& target);
 bool isAIPawnOnActiveCircleSaint(uCharacter& target);
@@ -56,23 +58,27 @@ bool isAIPawnOnActiveFieldAttack(uCharacter& target);
 bool isAIPawnOnActiveFieldDefence(uCharacter& target);
 bool isAIPawnOnActiveCircleHealing(uCharacter& target);
 
-const MtDTI& cPawnAIActInter::getDTI() const {
-    return cPawnAIActInter::DTI;
-}
-
-cPawnAIActInter::~cPawnAIActInter() {
-}
-
 inline cPawnAIActInter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cPawnAIActInter::MyDTI cPawnAIActInter::DTI("cPawnAIActInter", &::cAIResource::DTI, 24ul, 0u, 0u);
+
+inline cPawnAIAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPawnAIAction::MyDTI cPawnAIAction::DTI("cPawnAIAction", &::cAIResource::DTI, 176ul, 0u, 0u);
+
+inline rPawnAIAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPawnAIAction::MyDTI rPawnAIAction::DTI("rPawnAIAction", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cPawnAIActInter::MyDTI::newInstance() const {
     return new (16u) cPawnAIActInter;
 }
 
-const MtDTI& cPawnAIAction::getDTI() const {
-    return cPawnAIAction::DTI;
+cPawnAIActInter::~cPawnAIActInter() {
+}
+
+MtObject* cPawnAIAction::MyDTI::newInstance() const {
+    return new (16u) cPawnAIAction;
 }
 
 cPawnAIAction::~cPawnAIAction() {
@@ -103,9 +109,88 @@ __attribute__((weak)) bool cPawnAIAction::isEnableActInterPre(uCharacter& owner,
     return {};
 }
 
-__attribute__((weak)) s32 cPawnAIAction::getEnableActInterRate(uCharacter& owner, cGeneralPoint* pTarget, MtString* pLog, const cPawnEnableArea* pEnableArea, const MtVector3* pEnableAreaPos) const {
-    DDON_STUB("cPawnAIAction::getEnableActInterRate")
-    return {};
+s32 cPawnAIAction::getJustRangeActNo() const {
+    return mJustRangeActNo;
+}
+
+s32 cPawnAIAction::getEnableActInterRate(uCharacter& owner, cGeneralPoint* pTarget, MtString* pLog, const cPawnEnableArea* pEnableArea, const MtVector3* pEnableAreaPos) const {
+    extern u32 getAIPawnJob05GuardChargeStack(uDDOModel&);
+    extern bool isInSkilRange(const MtVector3&, const stSkillRangeXZY&, const MtVector3&, f32);
+    if (!isEffectiveActInter(owner)) {
+        return 0;
+    }
+    const uDDOModel* pModel = pTarget->getDDOModelOwner();
+    if (!pModel) {
+        return 0;
+    }
+    f32 range = 50.0f < pTarget->mRadius ? pTarget->mRadius : 50.0f;
+    s32 job = mJustRangeJob;
+    s32 act_no = getJustRangeActNo();
+    cAIPawnSkillParamNode* p_node = nullptr;
+    stSkillRangeXZY atk_range;
+    if (act_no != -1) {
+        p_node = sAIPawnSys::getInstance()->findAIPawnSkillParamNode(job, act_no);
+        if (p_node) {
+            p_node->calcSkillRange(&atk_range, true);
+            bool checkY = !mPawnAIActComCtrlFlag.check(8);
+            if (checkY && atk_range.MaxRangeY != atk_range.MinRangeY) {
+                f32 height;
+                f32 max_y;
+                f32 min_y;
+                if (owner.isObjStatus(2)) {
+                    height = pTarget->mPos.y - owner.getWorldPos().y;
+                    max_y = atk_range.MaxRangeY + range;
+                    min_y = atk_range.MinRangeY - range;
+                } else {
+                    height = static_cast<sCollisionExt*>(sCollision::getInstance())->checkHeight(pTarget->mPos, 1, sCollisionExt::SCR_TARGET_FILTER_OBJ, 5000.0f);
+                    max_y = atk_range.MaxRangeY + range;
+                    min_y = atk_range.MinRangeY - range;
+                }
+                if (height > max_y || (!p_node->mAIPawnSkillParamFlag.check(3) && min_y > height)) {
+                    return 0;
+                }
+            }
+        }
+    }
+    if (pEnableArea && pEnableAreaPos) {
+        if (!pEnableArea->isEnableArea(*pEnableAreaPos, pTarget->mPos, 0.0f) || !pEnableArea->isEnableAreaY(*pEnableAreaPos, pModel->getWorldPos().y)) {
+            if (!p_node) {
+                return 0;
+            }
+            if (!pEnableArea->isEnableArea(*pEnableAreaPos, owner.getWorldPos(), 0.0f) || !isInSkilRange(owner.getWorldPos(), atk_range, pTarget->mPos, range)) {
+                return 0;
+            }
+        }
+    }
+    u32 enable_stack = mEnableJobCharge;
+    if (enable_stack) {
+        u32 charge_stack = getAIPawnJob05GuardChargeStack(owner);
+        if (charge_stack < enable_stack) {
+            return 0;
+        }
+    }
+    u32 num = mpActInters.length();
+    for (u32 i = 0; i < num; i++) {
+        cPawnAIActInter* p_inter = mpActInters[i];
+        if (p_inter) {
+            cPawnActInterBase* p_inter_base = p_inter->getInter();
+            if (p_inter_base) {
+                u32 act_no = getJustRangeActNo();
+                if (!p_inter_base->isEnableActInterTarget(owner, pTarget, act_no, pEnableArea, pEnableAreaPos)) {
+                    return 0;
+                }
+            }
+        }
+    }
+    if (mUseRangeMax > 1.1920929e-07f) {
+        f32 max_xz = mUseRangeMax + range;
+        f32 min_xz = mUseRangeMin - range;
+        if (!nDDOMath::isInSideXZ(owner.getWorldPos(), pTarget->mPos, max_xz, min_xz)) {
+            return 1;
+        }
+    }
+    const u32 st_rate = exclusionByStamina(&owner);
+    return static_cast<s32>(static_cast<f32>(mUseRate * st_rate) / 100.0f);
 }
 
 bool cPawnAIAction::isEffectiveActInter(uCharacter& owner) const {
@@ -209,23 +294,112 @@ bool cPawnAIAction::isEffectiveActInter(uCharacter& owner) const {
     }
 }
 
-__attribute__((weak)) bool cPawnAIAction::isActInterGroup(uCharacter* pOwner, const cAIPawnActionGroupFlag& flag) {
-    DDON_STUB("cPawnAIAction::isActInterGroup")
-    return {};
+bool cPawnAIAction::isActInterGroup(uCharacter* pOwner, const cAIPawnActionGroupFlag& flag) {
+    extern u32 getAIPawnActGroupFromEquipArrow(uCharacter&, u32);
+    extern u32 convAIPawnElementTypeToActGroup(nDDOGame::ELEMENT_TYPE);
+    extern cAIPawnSkillParamNode* getAIPawnSkillParamNode(uCharacter&, u32);
+    if (pOwner != nullptr) {
+        cAIPawnActionGroupFlag group_flag = mGroup;
+        if (!mPawnAIActComCtrlFlag.check(7)) {
+            if (!mGroup.checkOr(3, 4, 5)) {
+                cContextInterface& context = pOwner->getContextInterface();
+                const cEquipData& equip_data = context.getContextEquip();
+                const cItemParam* p_item_param = equip_data.getEquipParam(1, 0, true);
+                if (p_item_param != nullptr) {
+                    const rItemList::rItemParam* p_prm = p_item_param->getItemParamConst();
+                    if (p_prm != nullptr) {
+                        switch (p_prm->getPhysicalType()) {
+                        case rItemList::rItemParam::PHYSICAL_TYPE_SWORD:
+                            group_flag.set(3);
+                            break;
+                        case rItemList::rItemParam::PHYSICAL_TYPE_HIT:
+                            group_flag.set(4);
+                            break;
+                        case rItemList::rItemParam::PHYSICAL_TYPE_ARROW:
+                            group_flag.set(5);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if (!mGroup.check(36)) {
+            cpOcdCtrl* p_ocd_ctrl = pOwner->getOcdCtrlPtr();
+            if (p_ocd_ctrl != nullptr) {
+                if (p_ocd_ctrl->isOcdActive(0x2001)) {
+                    group_flag.set(6);
+                }
+                if (p_ocd_ctrl->isOcdActive(0x2002)) {
+                    group_flag.set(7);
+                }
+                if (p_ocd_ctrl->isOcdActive(0x2003)) {
+                    group_flag.set(8);
+                }
+                if (p_ocd_ctrl->isOcdActive(0x2004)) {
+                    group_flag.set(9);
+                }
+                if (p_ocd_ctrl->isOcdActive(0x2005)) {
+                    group_flag.set(10);
+                }
+            }
+        }
+        const u32 act_no = getJustRangeActNo();
+        cAIPawnSkillParamNode* p_node = getAIPawnSkillParamNode(*pOwner, act_no);
+        if (p_node != nullptr) {
+            if (p_node->mAIPawnSkillParamFlag.check(9)) {
+                u32 arrow_group = getAIPawnActGroupFromEquipArrow(*pOwner, 1);
+                if (arrow_group - 1 < 127) {
+                    group_flag.set(arrow_group);
+                }
+                arrow_group = getAIPawnActGroupFromEquipArrow(*pOwner, 2);
+                if (arrow_group - 1 < 127) {
+                    group_flag.set(arrow_group);
+                }
+            }
+        }
+        if (!mGroup.checkOr(43, 60)) {
+            if (pOwner->isHuman()) {
+                uHuman* p_hm = static_cast<uHuman*>(pOwner);
+                cContextInterface& context = p_hm->getContextInterface();
+                if (context.getJob() == 5) {
+                    cpJob05* p_job05 = p_hm->mpJob05;
+                    const nDDOGame::ELEMENT_TYPE elm_type = p_job05->getElementType();
+                    const u32 group_type = convAIPawnElementTypeToActGroup(elm_type);
+                    group_flag.set(group_type);
+                }
+            }
+        }
+        if (group_flag.checkOr(flag)) {
+            return true;
+        }
+    } else {
+        if (mGroup.checkOr(flag)) {
+            return true;
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) void cPawnAIAction::getActInterOcd(uCharacter& owner, cAIPawnOcdArray& dst) {
-    DDON_STUB("cPawnAIAction::getActInterOcd")
-    /* stub */
+void cPawnAIAction::getActInterOcd(uCharacter& owner, cAIPawnOcdArray& dst) {
+    cAIPawnSkillParamNode* p_node = ::getAIPawnSkillParamNode(owner, getJustRangeActNo());
+    if (p_node != nullptr) {
+        dst = p_node->mSkillOcd;
+    }
 }
 
-s32 cPawnAIAction::getJustRangeActNo() const {
-    return mJustRangeActNo;
-}
-
-__attribute__((weak)) void cPawnAIAction::findActInterfaceFromGroup(MtTypedArray<cPawnAIAction>* pDst, uCharacter* pOwner, MtTypedArray<cPawnAIAction>& src, u32 group) {
-    DDON_STUB("cPawnAIAction::findActInterfaceFromGroup")
-    /* stub */
+void cPawnAIAction::findActInterfaceFromGroup(MtTypedArray<cPawnAIAction>* pDst, uCharacter* pOwner, MtTypedArray<cPawnAIAction>& src, u32 group) {
+    cAIPawnActionGroupFlag group_flag;
+    group_flag.set(group);
+    const u32 num = src.length();
+    const u32 ransu = MtRandom::instance.randomU32();
+    for (u32 i = 0; i < num; i++) {
+        cPawnAIAction* p_ai_act = src[i];
+        if (p_ai_act != nullptr) {
+            if (p_ai_act->isActInterGroup(pOwner, group_flag)) {
+                pDst->add(p_ai_act);
+            }
+        }
+    }
 }
 
 void cPawnAIAction::findActInterfaceFromGroup(MtTypedArray<cPawnAIAction>* pDst, uCharacter* pOwner, MtTypedArray<cPawnAIAction>& src, const cAIPawnActionGroupFlag& group) {
@@ -335,16 +509,8 @@ void cPawnAIAction::load(MtDataReader& r) {
     nDDOIO::readData(r, mAIPawnGroupThinkID);
 }
 
-inline cPawnAIAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPawnAIAction::MyDTI cPawnAIAction::DTI("cPawnAIAction", &::cAIResource::DTI, 176ul, 0u, 0u);
-
-MtObject* cPawnAIAction::MyDTI::newInstance() const {
-    return new (16u) cPawnAIAction;
-}
-
-const MtDTI& rPawnAIAction::getDTI() const {
-    return rPawnAIAction::DTI;
+MtObject* rPawnAIAction::MyDTI::newInstance() const {
+    return new (16u) rPawnAIAction;
 }
 
 rPawnAIAction::~rPawnAIAction() {
@@ -353,14 +519,6 @@ rPawnAIAction::~rPawnAIAction() {
 bool rPawnAIAction::loadData(MtDataReader& r, cPawnAIAction* pData) {
     pData->load(r);
     return true;
-}
-
-MT_CTSTR rPawnAIAction::getExt() const {
-    return "paa";
-}
-
-u32 rPawnAIAction::getDataVersion() const {
-    return 68;
 }
 
 bool rPawnAIAction::loadCore(MtDataReader& r) {
@@ -378,12 +536,24 @@ bool rPawnAIAction::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rPawnAIAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cPawnAIActInter::getDTI() const {
+    return cPawnAIActInter::DTI;
+}
 
-rPawnAIAction::MyDTI rPawnAIAction::DTI("rPawnAIAction", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+const MtDTI& cPawnAIAction::getDTI() const {
+    return cPawnAIAction::DTI;
+}
 
-MtObject* rPawnAIAction::MyDTI::newInstance() const {
-    return new (16u) rPawnAIAction;
+const MtDTI& rPawnAIAction::getDTI() const {
+    return rPawnAIAction::DTI;
+}
+
+MT_CTSTR rPawnAIAction::getExt() const {
+    return "paa";
+}
+
+u32 rPawnAIAction::getDataVersion() const {
+    return 68;
 }
 
 template MtTypedArray<cPawnAIActInter>::~MtTypedArray();

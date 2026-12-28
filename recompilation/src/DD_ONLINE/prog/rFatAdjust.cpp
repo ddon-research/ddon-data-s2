@@ -14,20 +14,20 @@
 extern template __attribute__((noinline)) void rTbl2<cFatAdjust>::allocData(unsigned int);
 #endif
 
-const MtDTI& cFatAdjust::getDTI() const {
-    return cFatAdjust::DTI;
-}
-
 inline cFatAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cFatAdjust::MyDTI cFatAdjust::DTI("cFatAdjust", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rFatAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFatAdjust::MyDTI rFatAdjust::DTI("rFatAdjust", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cFatAdjust::MyDTI::newInstance() const {
     return new (16u) cFatAdjust;
 }
 
-const MtDTI& rFatAdjust::getDTI() const {
-    return rFatAdjust::DTI;
+MtObject* rFatAdjust::MyDTI::newInstance() const {
+    return new (16u) rFatAdjust;
 }
 
 bool rFatAdjust::loadData(MtDataReader& r, cFatAdjust* pData) {
@@ -35,6 +35,10 @@ bool rFatAdjust::loadData(MtDataReader& r, cFatAdjust* pData) {
     pData->mRot = r.readV3();
     pData->mTrans = r.readV3();
     return true;
+}
+
+const MtDTI& rFatAdjust::getDTI() const {
+    return rFatAdjust::DTI;
 }
 
 MT_CTSTR rFatAdjust::getExt() const {
@@ -45,12 +49,8 @@ u32 rFatAdjust::getDataVersion() const {
     return 4;
 }
 
-inline rFatAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFatAdjust::MyDTI rFatAdjust::DTI("rFatAdjust", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rFatAdjust::MyDTI::newInstance() const {
-    return new (16u) rFatAdjust;
+const MtDTI& cFatAdjust::getDTI() const {
+    return cFatAdjust::DTI;
 }
 
 template cFatAdjust* rTbl2<cFatAdjust>::getData(unsigned int);

@@ -18,6 +18,86 @@
 #define DDON_STUB(name)
 #endif
 
+MT_CTSTR MtProperty::mTypeName[75] = {
+    "undefined",
+    "class",
+    "classref",
+    "bool",
+    "u8",
+    "u16",
+    "u32",
+    "u64",
+    "s8",
+    "s16",
+    "s32",
+    "s64",
+    "f32",
+    "f64",
+    "string",
+    "color",
+    "point",
+    "size",
+    "rect",
+    "matrix44",
+    "vector3",
+    "vector4",
+    "quaternion",
+    "property",
+    "event",
+    "group",
+    "pagebegin",
+    "pageend",
+    "event32",
+    "array",
+    "propertylist",
+    "groupend",
+    "cstring",
+    "time",
+    "float2",
+    "float3",
+    "float4",
+    "float3x3",
+    "float4x3",
+    "float4x4",
+    "easecurve",
+    "line",
+    "linesegment",
+    "ray",
+    "Plane",
+    "sphere",
+    "capsule",
+    "aabb",
+    "obb",
+    "cylinder",
+    "triangle",
+    "cone",
+    "torus",
+    "ellpsoid",
+    "range",
+    "rangef",
+    "rangeu16",
+    "hermitecurve",
+    "enumlist",
+    "float3x4",
+    "linesegment4",
+    "aabb4",
+    "oscillator",
+    "variable",
+    "vector2",
+    "matrix33",
+    "rect3d_xz",
+    "rect3d",
+    "rect3d_collision",
+    "plane_xz",
+    "ray_y",
+    "pointf",
+    "sizef",
+    "rectf",
+    "event64",
+};
+
+MtProperty::Custom* MtProperty::mpCustom[16];
+
 MtProperty::MtProperty(MtObject* pobj, MT_CTSTR name, MT_CTSTR custom, void* padr, u32 attr, u32 count) {
     mName = name;
     mType = TYPE_CUSTOM;
@@ -58,6 +138,39 @@ MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_CTSTR custom, MT_MFUNC
     }
 }
 
+void MtProperty::registCustom(MtProperty::Custom* pcustom) {
+    Custom* * p0 = MtProperty::mpCustom;
+    u32 i = 0;
+    do {
+        if ((*p0) == nullptr) {
+            *p0 = pcustom;
+            return;
+        }
+        p0 += static_cast<int>(1);
+        i += 1u;
+    } while (i <= 15u);
+}
+
+MtProperty::Custom* MtProperty::getCustom(MT_CTSTR name) {
+    u32 i = 0;
+    for (Custom* * p0_8 = MtProperty::mpCustom; i <= 15u; i += 1u, p0_8 += 1) {
+        if ((*p0_8) != nullptr) {
+            if (strcmp((*p0_8)->getName(), name) == 0) {
+                return *p0_8;
+            }
+        }
+    }
+    return nullptr;
+}
+
+MtProperty::Custom* MtProperty::getCustom(MtProperty::TYPE type) {
+    if (type > 127) {
+        return MtProperty::mpCustom[type - 128];
+    } else {
+        return nullptr;
+    }
+}
+
 MtProperty::TYPE MtProperty::getType(MT_CTSTR name) {
     for (u32 i = 0; i <= 74u; i = i + 1u) {
         if (strcmp(MtProperty::mTypeName[i], name) == 0) {
@@ -65,6 +178,16 @@ MtProperty::TYPE MtProperty::getType(MT_CTSTR name) {
         }
     }
     return static_cast<TYPE>((strcmp(name, "custom") == 0) * 128);
+}
+
+void MtProperty::callEvent() const {
+    if (mType == TYPE_EVENT64) {
+        (mpOwner->*mpGetter64)(mCount64);
+    } else if (mType == TYPE_EVENT32) {
+        (mpOwner->*mpGetter32)(mCount);
+    } else if (mType == TYPE_EVENT) {
+        (mpOwner->*mpGetter)();
+    }
 }
 
 u32 MtProperty::getBytes() const {
@@ -344,78 +467,9 @@ MT_CTSTR MtProperty::getTypeName() const {
     }
 }
 
-u32 MtProperty::getCount() const {
-    if (isDynamic()) {
-        if (mpGetCount != nullptr) {
-            typedef u32 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetCount);
-            return (mpOwner->*pfunc)();
-        }
-        return 0;
-    }
-    return mCount;
-}
-
-void MtProperty::setCount(u32 count) {
-    if (mAttr & 128) {
-        (mpOwner->*reinterpret_cast<void (MtObject::*)(u32)>(mpSetCount))(count);
-    } else {
-        bool isProhibitSetCount = !(mType == 24 || mType == 28 || mType == 74);
-        if (!isProhibitSetCount || mCount >= count) {
-            mCount = count;
-        }
-    }
-}
-
 __attribute__((weak)) void MtProperty::copy(const MtProperty& prop) {
     DDON_STUB("MtProperty::copy")
     /* stub */
-}
-
-void MtProperty::setInteger(s32 v) {
-    switch (mType) {
-    case TYPE_BOOL:
-        setBool(v != 0);
-        break;
-    case TYPE_U8:
-        setU8(v);
-        break;
-    case TYPE_U16:
-        setU16(v);
-        break;
-    case TYPE_U32:
-        setU32(v);
-        break;
-    case TYPE_U64:
-        setU64(v);
-        break;
-    case TYPE_S8:
-        setS8(v);
-        break;
-    case TYPE_S16:
-        setS16(v);
-        break;
-    case TYPE_S32:
-        setS32(v);
-        break;
-    case TYPE_S64:
-        setS64(v);
-        break;
-    case TYPE_F32:
-        setF32(v);
-        break;
-    case TYPE_F64:
-        setF64(v);
-        break;
-    }
-}
-
-void MtProperty::setFloat(f32 v) {
-    if (mType == TYPE_F64) {
-        setF64(v);
-    } else if (mType == TYPE_F32) {
-        setF32(v);
-    }
 }
 
 void MtProperty::setClass(MtObject* pobj) {
@@ -431,1203 +485,6 @@ void MtProperty::setClass(MtObject* pobj) {
         }
     } else {
         static_cast<MtObject**>(mpAdr)[mIndex] = pobj;
-    }
-}
-
-void MtProperty::setBool(bool value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(bool, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(bool);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<bool*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setS8(s8 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(s8, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(s8);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<s8*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setS16(s16 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(s16, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(s16);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<s16*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setS32(s32 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(s32, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(s32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<s32*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setS64(s64 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(s64, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(s64);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<s64*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setU8(u8 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(u8, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(u8);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<u8*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setU16(u16 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(u16, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(u16);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<u16*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setU32(u32 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(u32, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<u32*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setU64(u64 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(u64, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(u64);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<u64*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setF32(f32 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(f32, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(f32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<f32*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setF64(f64 value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(f64, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(f64);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<f64*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setString(const MtString& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtString&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtString&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtString*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setCString(const MtString& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(MT_CTSTR, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value.ptr(), mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(MT_CTSTR);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value.ptr());
-        }
-    } else {
-        strcpy(static_cast<MT_CHAR*>(mpAdr) + mIndex, value.ptr());
-    }
-}
-
-void MtProperty::setColor(const MtColor& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtColor&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtColor&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtColor*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setPoint(const MtPoint& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtPoint&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtPoint&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtPoint*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setSize(const MtSize& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtSize&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtSize&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtSize*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRect(const MtRect& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtRect&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtRect&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtRect*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setPointF(const MtPointF& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtPointF&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtPointF&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtPointF*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setSizeF(const MtSizeF& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtSizeF&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtSizeF&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtSizeF*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRectF(const MtRectF& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtRectF&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtRectF&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtRectF*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setVector(const MtVector4& value) {
-    switch (mType) {
-    case TYPE_COLOR:
-    {
-        MtColor v;
-        v.r = value.x > 1.0f ? 255u : static_cast<u32>(static_cast<s32>(value.x * 255.0f));
-        v.g = value.y > 1.0f ? 255u : static_cast<u32>(static_cast<s32>(value.y * 255.0f));
-        v.b = value.z > 1.0f ? 255u : static_cast<u32>(static_cast<s32>(value.z * 255.0f));
-        v.a = value.w > 1.0f ? 255u : static_cast<u32>(static_cast<s32>(value.w * 255.0f));
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtColor&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtColor&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            static_cast<MtColor*>(mpAdr)[mIndex] = v;
-        }
-        break;
-    }
-    case TYPE_VECTOR3:
-    {
-        MtVector3 v;
-        v.x = value.x;
-        v.y = value.y;
-        v.z = value.z;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtVector3&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtVector3&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            static_cast<MtVector3*>(mpAdr)[mIndex] = v;
-        }
-        break;
-    }
-    case TYPE_VECTOR4:
-    {
-        MtVector4 v;
-        v.x = value.x;
-        v.y = value.y;
-        v.z = value.z;
-        v.w = value.w;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtVector4&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtVector4&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            static_cast<MtVector4*>(mpAdr)[mIndex] = v;
-        }
-        break;
-    }
-    case TYPE_FLOAT2:
-    {
-        MtFloat2 v;
-        v.x = value.x;
-        v.y = value.y;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtFloat2&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtFloat2&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            static_cast<MtFloat2*>(mpAdr)[mIndex] = v;
-        }
-        break;
-    }
-    case TYPE_VECTOR2:
-    {
-        MtVector2 v;
-        v.x = value.x;
-        v.y = value.y;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtVector2&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtVector2&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            static_cast<MtVector2*>(mpAdr)[mIndex] = v;
-        }
-        break;
-    }
-    case TYPE_FLOAT3:
-    {
-        MtFloat3 v;
-        v.x = value.x;
-        v.y = value.y;
-        v.z = value.z;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtFloat3&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtFloat3&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            static_cast<MtFloat3*>(mpAdr)[mIndex] = v;
-        }
-        break;
-    }
-    case TYPE_FLOAT4:
-    {
-        MtFloat4 v;
-        v.x = value.x;
-        v.y = value.y;
-        v.z = value.z;
-        v.w = value.w;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtFloat4&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtFloat4&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            static_cast<MtFloat4*>(mpAdr)[mIndex] = v;
-        }
-        break;
-    }
-    case TYPE_EASECURVE:
-    {
-        MtEaseCurve v;
-        v.p1 = value.x;
-        v.p2 = value.y;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtEaseCurve&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtEaseCurve&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            static_cast<MtEaseCurve*>(mpAdr)[mIndex] = v;
-        }
-        break;
-    }
-    case TYPE_SPHERE:
-    {
-        MtSphere v;
-        v.pos.x = value.x;
-        v.pos.y = value.y;
-        v.pos.z = value.z;
-        v.r = value.w;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtSphere&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtSphere&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            memcpy(static_cast<MtSphere*>(mpAdr) + mIndex, &v, sizeof(v));
-        }
-        break;
-    }
-    case TYPE_RANGE:
-    {
-        MtRange v;
-        s32 a = static_cast<s32>(value.x);
-        s32 b = static_cast<s32>(value.y);
-        v.s = a < b ? a : b;
-        v.r = a < b ? b - a : a - b;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtRange&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtRange&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            memcpy(static_cast<MtRange*>(mpAdr) + mIndex, &v, sizeof(v));
-        }
-        break;
-    }
-    case TYPE_RANGEF:
-    {
-        MtRangeF v;
-        v.s = value.y > value.x ? value.x : value.y;
-        v.r = value.y > value.x ? value.y - value.x : value.x - value.y;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtRangeF&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtRangeF&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            memcpy(static_cast<MtRangeF*>(mpAdr) + mIndex, &v, sizeof(v));
-        }
-        break;
-    }
-    case TYPE_RANGEU16:
-    {
-        MtRangeU16 v;
-        u32 a = static_cast<u16>(static_cast<s32>(value.x));
-        u32 b = static_cast<u16>(static_cast<s32>(value.y));
-        v.s = a < b ? a : b;
-        v.r = a < b ? b - a : a - b;
-        if (isDynamic()) {
-            if (isArray()) {
-                typedef void (MtObject::*MT_SETTER)(const MtRangeU16&, u32);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v, mIndex);
-            } else {
-                typedef void (MtObject::*MT_SETTER)(const MtRangeU16&);
-                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-                (mpOwner->*pfunc)(v);
-            }
-        } else {
-            memcpy(static_cast<MtRangeU16*>(mpAdr) + mIndex, &v, sizeof(v));
-        }
-        break;
-    }
-    default:
-        break;
-    }
-}
-
-void MtProperty::setVector4(const MtVector4& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtVector4&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtVector4&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtVector4*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setVector3(const MtVector3& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtVector3&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtVector3&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtVector3*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setFloat2(const MtFloat2& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtFloat2&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtFloat2&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtFloat2*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setFloat3(const MtFloat3& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtFloat3&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtFloat3&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtFloat3*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setFloat4(const MtFloat4& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtFloat4&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtFloat4&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtFloat4*>(mpAdr)[mIndex] = value;
-    }
-}
-
-__attribute__((weak)) void MtProperty::setMatrix(const MtMatrix& value) {
-    DDON_STUB("MtProperty::setMatrix")
-    /* stub */
-}
-
-void MtProperty::setQuaternion(const MtQuaternion& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtQuaternion&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtQuaternion&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtQuaternion*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setEaseCurve(const MtEaseCurve& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtEaseCurve&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtEaseCurve&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtEaseCurve*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setHermiteCurve(const MtHermiteCurve& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtHermiteCurve&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtHermiteCurve&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtHermiteCurve*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setTime(const MtTime& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtTime&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtTime&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtTime*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setLine(const MtLine& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtLine&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtLine&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtLine*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setLineSegment(const MtLineSegment& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtLineSegment&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtLineSegment&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtLineSegment*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setLineSegment4(const MtLineSegment4& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtLineSegment4&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtLineSegment4&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtLineSegment4*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRay(const MtRay& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtRay&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtRay&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtRay*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setPlane(const MtPlane& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtPlane&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtPlane&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtPlane*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setSphere(const MtSphere& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtSphere&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtSphere&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        MtSphere& s = static_cast<MtSphere*>(mpAdr)[mIndex];
-        s.pos.x = value.pos.x;
-        s.pos.y = value.pos.y;
-        s.pos.z = value.pos.z;
-        s.r = value.r;
-    }
-}
-
-void MtProperty::setCapsule(const MtCapsule& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtCapsule&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtCapsule&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtCapsule*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setAABB(const MtAABB& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtAABB&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtAABB&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtAABB*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setOBB(const MtOBB& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtOBB&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtOBB&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtOBB*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setAABB4(const MtAABB4& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtAABB4&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtAABB4&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtAABB4*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setCylinder(const MtCylinder& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtCylinder&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtCylinder&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtCylinder*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setTriangle(const MtTriangle& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtTriangle&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtTriangle&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtTriangle*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setCone(const MtCone& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtCone&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtCone&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtCone*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setTorus(const MtTorus& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtTorus&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtTorus&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtTorus*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setEllipsoid(const MtEllipsoid& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtEllipsoid&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtEllipsoid&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtEllipsoid*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRange(const MtRange& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtRange&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtRange&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtRange*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRangeF(const MtRangeF& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtRangeF&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtRangeF&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtRangeF*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRangeU16(const MtRangeU16& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtRangeU16&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtRangeU16&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtRangeU16*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setProperty(const MtProperty& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtProperty&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtProperty&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else if (mType == TYPE_PROPERTY) {
-        static_cast<MtProperty*>(mpAdr)[mIndex] = value;
-    } else {
-        MtPropertyList& s = *static_cast<MtPropertyList*>(mpAdr);
-        if (mIndex < s.length()) {
-            *s[mIndex] = value;
-        } else {
-            s << value;
-        }
-    }
-}
-
-void MtProperty::setOscillator(const MtOscillator& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtOscillator&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtOscillator&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtOscillator*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setVariable(const MtVariable& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtVariable&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtVariable&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtVariable*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRect3D_XZ(const MtRect3D_XZ& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtRect3D_XZ&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtRect3D_XZ&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtRect3D_XZ*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRect3D(const MtRect3D& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtRect3D&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtRect3D&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtRect3D*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRect3DC(const MtCollisionUtil::MtRect3DC& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtCollisionUtil::MtRect3DC&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtCollisionUtil::MtRect3DC&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtCollisionUtil::MtRect3DC*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setPlaneXZ(const MtPlaneXZ& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtPlaneXZ&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtPlaneXZ&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtPlaneXZ*>(mpAdr)[mIndex] = value;
-    }
-}
-
-void MtProperty::setRayY(const MtRayY& value) {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef void (MtObject::*MT_SETTER)(const MtRayY&, u32);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value, mIndex);
-        } else {
-            typedef void (MtObject::*MT_SETTER)(const MtRayY&);
-            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
-            (mpOwner->*pfunc)(value);
-        }
-    } else {
-        static_cast<MtRayY*>(mpAdr)[mIndex] = value;
-    }
-}
-
-s32 MtProperty::getInteger() const {
-    switch (mType) {
-    case TYPE_BOOL:
-        return getBool();
-    case TYPE_U8:
-        return getU8();
-    case TYPE_U16:
-        return getU16();
-    case TYPE_U32:
-        return getU32();
-    case TYPE_U64:
-        return getU64();
-    case TYPE_S8:
-        return getS8();
-    case TYPE_S16:
-        return getS16();
-    case TYPE_S32:
-        return getS32();
-    case TYPE_S64:
-        return getS64();
-    case TYPE_F32:
-        return getF32();
-    case TYPE_F64:
-        return getF64();
-    default:
-        return 0;
-    }
-}
-
-f32 MtProperty::getFloat() const {
-    switch (mType) {
-    case TYPE_F32:
-        return getF32();
-    case TYPE_F64:
-        return getF64();
-    default:
-        return 0.0f;
     }
 }
 
@@ -1672,6 +529,22 @@ MtObject* MtProperty::getClass() const {
     }
 }
 
+void MtProperty::setBool(bool value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(bool, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(bool);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<bool*>(mpAdr)[mIndex] = value;
+    }
+}
+
 bool MtProperty::getBool() const {
     if (isDynamic()) {
         if (isArray()) {
@@ -1688,67 +561,19 @@ bool MtProperty::getBool() const {
     }
 }
 
-s8 MtProperty::getS8() const {
+void MtProperty::setU8(u8 value) {
     if (isDynamic()) {
         if (isArray()) {
-            typedef s8 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
+            typedef void (MtObject::*MT_SETTER)(u8, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
         } else {
-            typedef s8 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
+            typedef void (MtObject::*MT_SETTER)(u8);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
         }
     } else {
-        return static_cast<s8*>(mpAdr)[mIndex];
-    }
-}
-
-s16 MtProperty::getS16() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef s16 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef s16 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    } else {
-        return static_cast<s16*>(mpAdr)[mIndex];
-    }
-}
-
-s32 MtProperty::getS32() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef s32 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef s32 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    } else {
-        return static_cast<s32*>(mpAdr)[mIndex];
-    }
-}
-
-s64 MtProperty::getS64() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef s64 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef s64 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    } else {
-        return static_cast<s64*>(mpAdr)[mIndex];
+        static_cast<u8*>(mpAdr)[mIndex] = value;
     }
 }
 
@@ -1768,6 +593,22 @@ u8 MtProperty::getU8() const {
     }
 }
 
+void MtProperty::setU16(u16 value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(u16, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(u16);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<u16*>(mpAdr)[mIndex] = value;
+    }
+}
+
 u16 MtProperty::getU16() const {
     if (isDynamic()) {
         if (isArray()) {
@@ -1781,6 +622,22 @@ u16 MtProperty::getU16() const {
         }
     } else {
         return static_cast<u16*>(mpAdr)[mIndex];
+    }
+}
+
+void MtProperty::setU32(u32 value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(u32, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<u32*>(mpAdr)[mIndex] = value;
     }
 }
 
@@ -1800,6 +657,22 @@ u32 MtProperty::getU32() const {
     }
 }
 
+void MtProperty::setU64(u64 value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(u64, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(u64);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<u64*>(mpAdr)[mIndex] = value;
+    }
+}
+
 u64 MtProperty::getU64() const {
     if (isDynamic()) {
         if (isArray()) {
@@ -1813,6 +686,150 @@ u64 MtProperty::getU64() const {
         }
     } else {
         return static_cast<u64*>(mpAdr)[mIndex];
+    }
+}
+
+void MtProperty::setS8(s8 value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(s8, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(s8);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<s8*>(mpAdr)[mIndex] = value;
+    }
+}
+
+s8 MtProperty::getS8() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef s8 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef s8 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    } else {
+        return static_cast<s8*>(mpAdr)[mIndex];
+    }
+}
+
+void MtProperty::setS16(s16 value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(s16, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(s16);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<s16*>(mpAdr)[mIndex] = value;
+    }
+}
+
+s16 MtProperty::getS16() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef s16 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef s16 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    } else {
+        return static_cast<s16*>(mpAdr)[mIndex];
+    }
+}
+
+void MtProperty::setS32(s32 value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(s32, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(s32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<s32*>(mpAdr)[mIndex] = value;
+    }
+}
+
+s32 MtProperty::getS32() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef s32 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef s32 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    } else {
+        return static_cast<s32*>(mpAdr)[mIndex];
+    }
+}
+
+void MtProperty::setS64(s64 value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(s64, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(s64);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<s64*>(mpAdr)[mIndex] = value;
+    }
+}
+
+s64 MtProperty::getS64() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef s64 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef s64 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    } else {
+        return static_cast<s64*>(mpAdr)[mIndex];
+    }
+}
+
+void MtProperty::setF32(f32 value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(f32, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(f32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<f32*>(mpAdr)[mIndex] = value;
     }
 }
 
@@ -1835,6 +852,22 @@ f32 MtProperty::getF32() const {
     }
 }
 
+void MtProperty::setF64(f64 value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(f64, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(f64);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<f64*>(mpAdr)[mIndex] = value;
+    }
+}
+
 f64 MtProperty::getF64() const {
     if (isDynamic()) {
         if (isArray()) {
@@ -1848,6 +881,22 @@ f64 MtProperty::getF64() const {
         }
     } else {
         return static_cast<f64*>(mpAdr)[mIndex];
+    }
+}
+
+void MtProperty::setString(const MtString& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtString&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtString&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtString*>(mpAdr)[mIndex] = value;
     }
 }
 
@@ -1876,6 +925,22 @@ MT_CTSTR MtProperty::getString() const {
     return str;
 }
 
+void MtProperty::setColor(const MtColor& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtColor&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtColor&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtColor*>(mpAdr)[mIndex] = value;
+    }
+}
+
 const MtColor MtProperty::getColor() const {
     if (isDynamic()) {
         if (isArray()) {
@@ -1889,6 +954,22 @@ const MtColor MtProperty::getColor() const {
         }
     }
     return static_cast<MtColor*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setPoint(const MtPoint& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtPoint&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtPoint&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtPoint*>(mpAdr)[mIndex] = value;
+    }
 }
 
 const MtPoint MtProperty::getPoint() const {
@@ -1910,6 +991,22 @@ const MtPoint MtProperty::getPoint() const {
     }
 }
 
+void MtProperty::setSize(const MtSize& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtSize&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtSize&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtSize*>(mpAdr)[mIndex] = value;
+    }
+}
+
 const MtSize MtProperty::getSize() const {
     if (isDynamic()) {
         if (isArray()) {
@@ -1923,6 +1020,22 @@ const MtSize MtProperty::getSize() const {
         }
     }
     return static_cast<MtSize*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setRect(const MtRect& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtRect&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtRect&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtRect*>(mpAdr)[mIndex] = value;
+    }
 }
 
 const MtRect MtProperty::getRect() const {
@@ -1940,6 +1053,22 @@ const MtRect MtProperty::getRect() const {
     return static_cast<MtRect*>(mpAdr)[mIndex];
 }
 
+void MtProperty::setPointF(const MtPointF& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtPointF&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtPointF&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtPointF*>(mpAdr)[mIndex] = value;
+    }
+}
+
 const MtPointF MtProperty::getPointF() const {
     if (isDynamic()) {
         if (isArray()) {
@@ -1953,6 +1082,22 @@ const MtPointF MtProperty::getPointF() const {
         }
     }
     return static_cast<MtPointF*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setSizeF(const MtSizeF& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtSizeF&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtSizeF&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtSizeF*>(mpAdr)[mIndex] = value;
+    }
 }
 
 const MtSizeF MtProperty::getSizeF() const {
@@ -1975,6 +1120,22 @@ const MtSizeF MtProperty::getSizeF() const {
     }
 }
 
+void MtProperty::setRectF(const MtRectF& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtRectF&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtRectF&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtRectF*>(mpAdr)[mIndex] = value;
+    }
+}
+
 const MtRectF MtProperty::getRectF() const {
     if (isDynamic()) {
         if (isArray()) {
@@ -1988,6 +1149,1296 @@ const MtRectF MtProperty::getRectF() const {
         }
     }
     return static_cast<MtRectF*>(mpAdr)[mIndex];
+}
+
+__attribute__((weak)) void MtProperty::setMatrix(const MtMatrix& value) {
+    DDON_STUB("MtProperty::setMatrix")
+    /* stub */
+}
+
+const MtMatrix MtProperty::getMatrix() const {
+    switch (mType) {
+    case TYPE_MATRIX:
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef const MtMatrix (MtObject::*MT_GETTER)(u32);
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return (mpOwner->*pfunc)(mIndex);
+            } else {
+                typedef const MtMatrix (MtObject::*MT_GETTER)();
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return (mpOwner->*pfunc)();
+            }
+        }
+        return static_cast<MtMatrix*>(mpAdr)[mIndex];
+    case TYPE_FLOAT3x3:
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef const MtFloat3x3 (MtObject::*MT_GETTER)(u32);
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return MtMatrix((mpOwner->*pfunc)(mIndex));
+            } else {
+                typedef const MtFloat3x3 (MtObject::*MT_GETTER)();
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return MtMatrix((mpOwner->*pfunc)());
+            }
+        }
+        return MtMatrix(static_cast<MtFloat3x3*>(mpAdr)[mIndex]);
+    case TYPE_FLOAT4x3:
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef const MtFloat4x3 (MtObject::*MT_GETTER)(u32);
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return MtMatrix((mpOwner->*pfunc)(mIndex));
+            } else {
+                typedef const MtFloat4x3 (MtObject::*MT_GETTER)();
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return MtMatrix((mpOwner->*pfunc)());
+            }
+        }
+        return MtMatrix(static_cast<MtFloat4x3*>(mpAdr)[mIndex]);
+    case TYPE_FLOAT4x4:
+    case TYPE_HERMITECURVE:
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef const MtFloat4x4 (MtObject::*MT_GETTER)(u32);
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return MtMatrix((mpOwner->*pfunc)(mIndex));
+            } else {
+                typedef const MtFloat4x4 (MtObject::*MT_GETTER)();
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return MtMatrix((mpOwner->*pfunc)());
+            }
+        }
+        return MtMatrix(static_cast<MtFloat4x4*>(mpAdr)[mIndex]);
+    case TYPE_FLOAT3x4:
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef const MtFloat3x4 (MtObject::*MT_GETTER)(u32);
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return MtMatrix((mpOwner->*pfunc)(mIndex));
+            } else {
+                typedef const MtFloat3x4 (MtObject::*MT_GETTER)();
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                return MtMatrix((mpOwner->*pfunc)());
+            }
+        }
+        return MtMatrix(static_cast<MtFloat3x4*>(mpAdr)[mIndex]);
+    case TYPE_MATRIX33:
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef const MtFloat3x4 (MtObject::*MT_GETTER)(u32);
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                const MtFloat3x4 t1 = (mpOwner->*pfunc)(mIndex);
+                MtMatrix t2;
+                t2.m[0] = MtVector4(t1.m[0][0], t1.m[0][1], 0.0f, 0.0f);
+                t2.m[1] = MtVector4(t1.m[1][0], t1.m[1][1], 0.0f, 0.0f);
+                t2.m[2] = MtVector4(0.0f, 0.0f, 1.0f, 0.0f);
+                t2.m[3] = MtVector4(t1.m[2][0], t1.m[2][1], 0.0f, 1.0f);
+                return t2;
+            } else {
+                typedef const MtFloat3x4 (MtObject::*MT_GETTER)();
+                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+                const MtFloat3x4 t1 = (mpOwner->*pfunc)();
+                MtMatrix t2;
+                t2.m[0] = MtVector4(t1.m[0][0], t1.m[0][1], 0.0f, 0.0f);
+                t2.m[1] = MtVector4(t1.m[1][0], t1.m[1][1], 0.0f, 0.0f);
+                t2.m[2] = MtVector4(0.0f, 0.0f, 1.0f, 0.0f);
+                t2.m[3] = MtVector4(t1.m[2][0], t1.m[2][1], 0.0f, 1.0f);
+                return t2;
+            }
+        }
+        {
+            const MtFloat3x4& t1 = static_cast<MtFloat3x4*>(mpAdr)[mIndex];
+            MtMatrix t2;
+            t2.m[0] = MtVector4(t1.m[0][0], t1.m[0][1], 0.0f, 0.0f);
+            t2.m[1] = MtVector4(t1.m[1][0], t1.m[1][1], 0.0f, 0.0f);
+            t2.m[2] = MtVector4(0.0f, 0.0f, 1.0f, 0.0f);
+            t2.m[3] = MtVector4(t1.m[2][0], t1.m[2][1], 0.0f, 1.0f);
+            return t2;
+        }
+    default:
+        return MtMatrix::Identity;
+    }
+}
+
+void MtProperty::setVector3(const MtVector3& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtVector3&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtVector3&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtVector3*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtVector3 MtProperty::getVector3() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtVector3 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtVector3 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtVector3*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setVector4(const MtVector4& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtVector4&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtVector4&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtVector4*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtVector4 MtProperty::getVector4() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtVector4 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtVector4 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtVector4*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setQuaternion(const MtQuaternion& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtQuaternion&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtQuaternion&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtQuaternion*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtQuaternion MtProperty::getQuaternion() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtQuaternion (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtQuaternion (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtQuaternion*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setProperty(const MtProperty& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtProperty&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtProperty&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else if (mType == TYPE_PROPERTY) {
+        static_cast<MtProperty*>(mpAdr)[mIndex] = value;
+    } else {
+        MtPropertyList& s = *static_cast<MtPropertyList*>(mpAdr);
+        if (mIndex < s.length()) {
+            *s[mIndex] = value;
+        } else {
+            s << value;
+        }
+    }
+}
+
+const MtProperty MtProperty::getProperty() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtProperty (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtProperty (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    if (mType == TYPE_PROPERTY) {
+        return static_cast<MtProperty*>(mpAdr)[mIndex];
+    }
+    MtPropertyList& s = *static_cast<MtPropertyList*>(mpAdr);
+    return *s[mIndex];
+}
+
+void MtProperty::setCString(const MtString& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(MT_CTSTR, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value.ptr(), mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(MT_CTSTR);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value.ptr());
+        }
+    } else {
+        strcpy(static_cast<MT_CHAR*>(mpAdr) + mIndex, value.ptr());
+    }
+}
+
+void MtProperty::setTime(const MtTime& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtTime&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtTime&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtTime*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtTime MtProperty::getTime() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtTime (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtTime (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtTime*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setFloat2(const MtFloat2& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtFloat2&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtFloat2&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtFloat2*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtFloat2 MtProperty::getFloat2() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtFloat2 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtFloat2 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtFloat2*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setFloat3(const MtFloat3& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtFloat3&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtFloat3&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtFloat3*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtFloat3 MtProperty::getFloat3() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtFloat3 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtFloat3 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtFloat3*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setFloat4(const MtFloat4& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtFloat4&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtFloat4&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtFloat4*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtFloat4 MtProperty::getFloat4() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtFloat4 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtFloat4 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtFloat4*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setEaseCurve(const MtEaseCurve& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtEaseCurve&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtEaseCurve&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtEaseCurve*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtEaseCurve MtProperty::getEaseCurve() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtEaseCurve (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtEaseCurve (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtEaseCurve*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setLine(const MtLine& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtLine&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtLine&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtLine*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtLine MtProperty::getLine() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtLine (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtLine (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtLine*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setLineSegment(const MtLineSegment& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtLineSegment&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtLineSegment&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtLineSegment*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtLineSegment MtProperty::getLineSegment() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtLineSegment (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtLineSegment (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtLineSegment*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setRay(const MtRay& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtRay&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtRay&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtRay*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtRay MtProperty::getRay() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtRay (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtRay (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtRay*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setPlane(const MtPlane& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtPlane&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtPlane&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtPlane*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtPlane MtProperty::getPlane() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtPlane (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtPlane (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtPlane*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setSphere(const MtSphere& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtSphere&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtSphere&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        MtSphere& s = static_cast<MtSphere*>(mpAdr)[mIndex];
+        s.pos.x = value.pos.x;
+        s.pos.y = value.pos.y;
+        s.pos.z = value.pos.z;
+        s.r = value.r;
+    }
+}
+
+const MtSphere MtProperty::getSphere() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtSphere (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtSphere (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtSphere*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setCapsule(const MtCapsule& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtCapsule&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtCapsule&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtCapsule*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtCapsule MtProperty::getCapsule() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtCapsule (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtCapsule (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtCapsule*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setAABB(const MtAABB& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtAABB&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtAABB&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtAABB*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtAABB MtProperty::getAABB() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtAABB (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtAABB (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtAABB*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setOBB(const MtOBB& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtOBB&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtOBB&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtOBB*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtOBB MtProperty::getOBB() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtOBB (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtOBB (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtOBB*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setCylinder(const MtCylinder& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtCylinder&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtCylinder&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtCylinder*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtCylinder MtProperty::getCylinder() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtCylinder (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtCylinder (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtCylinder*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setTriangle(const MtTriangle& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtTriangle&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtTriangle&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtTriangle*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtTriangle MtProperty::getTriangle() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtTriangle (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtTriangle (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtTriangle*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setCone(const MtCone& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtCone&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtCone&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtCone*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtCone MtProperty::getCone() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtCone (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtCone (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtCone*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setTorus(const MtTorus& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtTorus&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtTorus&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtTorus*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtTorus MtProperty::getTorus() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtTorus (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtTorus (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtTorus*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setEllipsoid(const MtEllipsoid& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtEllipsoid&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtEllipsoid&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtEllipsoid*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtEllipsoid MtProperty::getEllipsoid() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtEllipsoid (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtEllipsoid (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtEllipsoid*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setRange(const MtRange& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtRange&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtRange&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtRange*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtRange MtProperty::getRange() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtRange (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtRange (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtRange*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setRangeF(const MtRangeF& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtRangeF&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtRangeF&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtRangeF*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtRangeF MtProperty::getRangeF() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtRangeF (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtRangeF (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtRangeF*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setRangeU16(const MtRangeU16& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtRangeU16&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtRangeU16&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtRangeU16*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtRangeU16 MtProperty::getRangeU16() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtRangeU16 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtRangeU16 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtRangeU16*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setHermiteCurve(const MtHermiteCurve& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtHermiteCurve&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtHermiteCurve&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtHermiteCurve*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtHermiteCurve MtProperty::getHermiteCurve() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtHermiteCurve (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtHermiteCurve (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtHermiteCurve*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setLineSegment4(const MtLineSegment4& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtLineSegment4&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtLineSegment4&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtLineSegment4*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtLineSegment4 MtProperty::getLineSegment4() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtLineSegment4 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtLineSegment4 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtLineSegment4*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setAABB4(const MtAABB4& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtAABB4&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtAABB4&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtAABB4*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtAABB4 MtProperty::getAABB4() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtAABB4 (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtAABB4 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtAABB4*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setOscillator(const MtOscillator& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtOscillator&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtOscillator&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtOscillator*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtOscillator MtProperty::getOscillator() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtOscillator (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtOscillator (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtOscillator*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setVariable(const MtVariable& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtVariable&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtVariable&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtVariable*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtVariable MtProperty::getVariable() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtVariable (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtVariable (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtVariable*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setRect3D_XZ(const MtRect3D_XZ& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtRect3D_XZ&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtRect3D_XZ&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtRect3D_XZ*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtRect3D_XZ MtProperty::getRect3D_XZ() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtRect3D_XZ (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtRect3D_XZ (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtRect3D_XZ*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setRect3D(const MtRect3D& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtRect3D&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtRect3D&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtRect3D*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtRect3D MtProperty::getRect3D() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtRect3D (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtRect3D (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtRect3D*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setRect3DC(const MtCollisionUtil::MtRect3DC& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtCollisionUtil::MtRect3DC&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtCollisionUtil::MtRect3DC&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtCollisionUtil::MtRect3DC*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtCollisionUtil::MtRect3DC MtProperty::getRect3DC() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtCollisionUtil::MtRect3DC (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtCollisionUtil::MtRect3DC (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtCollisionUtil::MtRect3DC*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setPlaneXZ(const MtPlaneXZ& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtPlaneXZ&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtPlaneXZ&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtPlaneXZ*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtPlaneXZ MtProperty::getPlaneXZ() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtPlaneXZ (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtPlaneXZ (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtPlaneXZ*>(mpAdr)[mIndex];
+}
+
+void MtProperty::setRayY(const MtRayY& value) {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef void (MtObject::*MT_SETTER)(const MtRayY&, u32);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value, mIndex);
+        } else {
+            typedef void (MtObject::*MT_SETTER)(const MtRayY&);
+            MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+            (mpOwner->*pfunc)(value);
+        }
+    } else {
+        static_cast<MtRayY*>(mpAdr)[mIndex] = value;
+    }
+}
+
+const MtRayY MtProperty::getRayY() const {
+    if (isDynamic()) {
+        if (isArray()) {
+            typedef const MtRayY (MtObject::*MT_GETTER)(u32);
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)(mIndex);
+        } else {
+            typedef const MtRayY (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
+            return (mpOwner->*pfunc)();
+        }
+    }
+    return static_cast<MtRayY*>(mpAdr)[mIndex];
+}
+
+f32 MtProperty::getFloat() const {
+    switch (mType) {
+    case TYPE_F32:
+        return getF32();
+    case TYPE_F64:
+        return getF64();
+    default:
+        return 0.0f;
+    }
+}
+
+s32 MtProperty::getInteger() const {
+    switch (mType) {
+    case TYPE_BOOL:
+        return getBool();
+    case TYPE_U8:
+        return getU8();
+    case TYPE_U16:
+        return getU16();
+    case TYPE_U32:
+        return getU32();
+    case TYPE_U64:
+        return getU64();
+    case TYPE_S8:
+        return getS8();
+    case TYPE_S16:
+        return getS16();
+    case TYPE_S32:
+        return getS32();
+    case TYPE_S64:
+        return getS64();
+    case TYPE_F32:
+        return getF32();
+    case TYPE_F64:
+        return getF64();
+    default:
+        return 0;
+    }
+}
+
+u32 MtProperty::getCount() const {
+    if (isDynamic()) {
+        if (mpGetCount != nullptr) {
+            typedef u32 (MtObject::*MT_GETTER)();
+            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetCount);
+            return (mpOwner->*pfunc)();
+        }
+        return 0;
+    }
+    return mCount;
+}
+
+void MtProperty::setCount(u32 count) {
+    if (mAttr & 128) {
+        (mpOwner->*reinterpret_cast<void (MtObject::*)(u32)>(mpSetCount))(count);
+    } else {
+        bool isProhibitSetCount = !(mType == 24 || mType == 28 || mType == 74);
+        if (!isProhibitSetCount || mCount >= count) {
+            mCount = count;
+        }
+    }
 }
 
 const MtVector4 MtProperty::getVector() const {
@@ -2327,763 +2778,312 @@ const MtVector4 MtProperty::getVector() const {
     return ret;
 }
 
-const MtVector4 MtProperty::getVector4() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtVector4 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtVector4 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
+void MtProperty::setFloat(f32 v) {
+    if (mType == TYPE_F64) {
+        setF64(v);
+    } else if (mType == TYPE_F32) {
+        setF32(v);
     }
-    return static_cast<MtVector4*>(mpAdr)[mIndex];
 }
 
-const MtVector3 MtProperty::getVector3() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtVector3 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtVector3 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtVector3*>(mpAdr)[mIndex];
-}
-
-const MtFloat2 MtProperty::getFloat2() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtFloat2 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtFloat2 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtFloat2*>(mpAdr)[mIndex];
-}
-
-const MtFloat3 MtProperty::getFloat3() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtFloat3 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtFloat3 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtFloat3*>(mpAdr)[mIndex];
-}
-
-const MtFloat4 MtProperty::getFloat4() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtFloat4 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtFloat4 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtFloat4*>(mpAdr)[mIndex];
-}
-
-const MtMatrix MtProperty::getMatrix() const {
+void MtProperty::setInteger(s32 v) {
     switch (mType) {
-    case TYPE_MATRIX:
+    case TYPE_BOOL:
+        setBool(v != 0);
+        break;
+    case TYPE_U8:
+        setU8(v);
+        break;
+    case TYPE_U16:
+        setU16(v);
+        break;
+    case TYPE_U32:
+        setU32(v);
+        break;
+    case TYPE_U64:
+        setU64(v);
+        break;
+    case TYPE_S8:
+        setS8(v);
+        break;
+    case TYPE_S16:
+        setS16(v);
+        break;
+    case TYPE_S32:
+        setS32(v);
+        break;
+    case TYPE_S64:
+        setS64(v);
+        break;
+    case TYPE_F32:
+        setF32(v);
+        break;
+    case TYPE_F64:
+        setF64(v);
+        break;
+    }
+}
+
+void MtProperty::setVector(const MtVector4& value) {
+    switch (mType) {
+    case TYPE_COLOR:
+    {
+        MtColor v;
+        v.r = value.x > 1.0f ? 255u : static_cast<u32>(static_cast<s32>(value.x * 255.0f));
+        v.g = value.y > 1.0f ? 255u : static_cast<u32>(static_cast<s32>(value.y * 255.0f));
+        v.b = value.z > 1.0f ? 255u : static_cast<u32>(static_cast<s32>(value.z * 255.0f));
+        v.a = value.w > 1.0f ? 255u : static_cast<u32>(static_cast<s32>(value.w * 255.0f));
         if (isDynamic()) {
             if (isArray()) {
-                typedef const MtMatrix (MtObject::*MT_GETTER)(u32);
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return (mpOwner->*pfunc)(mIndex);
+                typedef void (MtObject::*MT_SETTER)(const MtColor&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
             } else {
-                typedef const MtMatrix (MtObject::*MT_GETTER)();
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return (mpOwner->*pfunc)();
+                typedef void (MtObject::*MT_SETTER)(const MtColor&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
             }
+        } else {
+            static_cast<MtColor*>(mpAdr)[mIndex] = v;
         }
-        return static_cast<MtMatrix*>(mpAdr)[mIndex];
-    case TYPE_FLOAT3x3:
+        break;
+    }
+    case TYPE_VECTOR3:
+    {
+        MtVector3 v;
+        v.x = value.x;
+        v.y = value.y;
+        v.z = value.z;
         if (isDynamic()) {
             if (isArray()) {
-                typedef const MtFloat3x3 (MtObject::*MT_GETTER)(u32);
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return MtMatrix((mpOwner->*pfunc)(mIndex));
+                typedef void (MtObject::*MT_SETTER)(const MtVector3&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
             } else {
-                typedef const MtFloat3x3 (MtObject::*MT_GETTER)();
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return MtMatrix((mpOwner->*pfunc)());
+                typedef void (MtObject::*MT_SETTER)(const MtVector3&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
             }
+        } else {
+            static_cast<MtVector3*>(mpAdr)[mIndex] = v;
         }
-        return MtMatrix(static_cast<MtFloat3x3*>(mpAdr)[mIndex]);
-    case TYPE_FLOAT4x3:
+        break;
+    }
+    case TYPE_VECTOR4:
+    {
+        MtVector4 v;
+        v.x = value.x;
+        v.y = value.y;
+        v.z = value.z;
+        v.w = value.w;
         if (isDynamic()) {
             if (isArray()) {
-                typedef const MtFloat4x3 (MtObject::*MT_GETTER)(u32);
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return MtMatrix((mpOwner->*pfunc)(mIndex));
+                typedef void (MtObject::*MT_SETTER)(const MtVector4&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
             } else {
-                typedef const MtFloat4x3 (MtObject::*MT_GETTER)();
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return MtMatrix((mpOwner->*pfunc)());
+                typedef void (MtObject::*MT_SETTER)(const MtVector4&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
             }
+        } else {
+            static_cast<MtVector4*>(mpAdr)[mIndex] = v;
         }
-        return MtMatrix(static_cast<MtFloat4x3*>(mpAdr)[mIndex]);
-    case TYPE_FLOAT4x4:
-    case TYPE_HERMITECURVE:
+        break;
+    }
+    case TYPE_FLOAT2:
+    {
+        MtFloat2 v;
+        v.x = value.x;
+        v.y = value.y;
         if (isDynamic()) {
             if (isArray()) {
-                typedef const MtFloat4x4 (MtObject::*MT_GETTER)(u32);
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return MtMatrix((mpOwner->*pfunc)(mIndex));
+                typedef void (MtObject::*MT_SETTER)(const MtFloat2&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
             } else {
-                typedef const MtFloat4x4 (MtObject::*MT_GETTER)();
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return MtMatrix((mpOwner->*pfunc)());
+                typedef void (MtObject::*MT_SETTER)(const MtFloat2&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
             }
+        } else {
+            static_cast<MtFloat2*>(mpAdr)[mIndex] = v;
         }
-        return MtMatrix(static_cast<MtFloat4x4*>(mpAdr)[mIndex]);
-    case TYPE_FLOAT3x4:
+        break;
+    }
+    case TYPE_VECTOR2:
+    {
+        MtVector2 v;
+        v.x = value.x;
+        v.y = value.y;
         if (isDynamic()) {
             if (isArray()) {
-                typedef const MtFloat3x4 (MtObject::*MT_GETTER)(u32);
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return MtMatrix((mpOwner->*pfunc)(mIndex));
+                typedef void (MtObject::*MT_SETTER)(const MtVector2&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
             } else {
-                typedef const MtFloat3x4 (MtObject::*MT_GETTER)();
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                return MtMatrix((mpOwner->*pfunc)());
+                typedef void (MtObject::*MT_SETTER)(const MtVector2&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
             }
+        } else {
+            static_cast<MtVector2*>(mpAdr)[mIndex] = v;
         }
-        return MtMatrix(static_cast<MtFloat3x4*>(mpAdr)[mIndex]);
-    case TYPE_MATRIX33:
+        break;
+    }
+    case TYPE_FLOAT3:
+    {
+        MtFloat3 v;
+        v.x = value.x;
+        v.y = value.y;
+        v.z = value.z;
         if (isDynamic()) {
             if (isArray()) {
-                typedef const MtFloat3x4 (MtObject::*MT_GETTER)(u32);
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                const MtFloat3x4 t1 = (mpOwner->*pfunc)(mIndex);
-                MtMatrix t2;
-                t2.m[0] = MtVector4(t1.m[0][0], t1.m[0][1], 0.0f, 0.0f);
-                t2.m[1] = MtVector4(t1.m[1][0], t1.m[1][1], 0.0f, 0.0f);
-                t2.m[2] = MtVector4(0.0f, 0.0f, 1.0f, 0.0f);
-                t2.m[3] = MtVector4(t1.m[2][0], t1.m[2][1], 0.0f, 1.0f);
-                return t2;
+                typedef void (MtObject::*MT_SETTER)(const MtFloat3&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
             } else {
-                typedef const MtFloat3x4 (MtObject::*MT_GETTER)();
-                MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-                const MtFloat3x4 t1 = (mpOwner->*pfunc)();
-                MtMatrix t2;
-                t2.m[0] = MtVector4(t1.m[0][0], t1.m[0][1], 0.0f, 0.0f);
-                t2.m[1] = MtVector4(t1.m[1][0], t1.m[1][1], 0.0f, 0.0f);
-                t2.m[2] = MtVector4(0.0f, 0.0f, 1.0f, 0.0f);
-                t2.m[3] = MtVector4(t1.m[2][0], t1.m[2][1], 0.0f, 1.0f);
-                return t2;
+                typedef void (MtObject::*MT_SETTER)(const MtFloat3&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
             }
+        } else {
+            static_cast<MtFloat3*>(mpAdr)[mIndex] = v;
         }
-        {
-            const MtFloat3x4& t1 = static_cast<MtFloat3x4*>(mpAdr)[mIndex];
-            MtMatrix t2;
-            t2.m[0] = MtVector4(t1.m[0][0], t1.m[0][1], 0.0f, 0.0f);
-            t2.m[1] = MtVector4(t1.m[1][0], t1.m[1][1], 0.0f, 0.0f);
-            t2.m[2] = MtVector4(0.0f, 0.0f, 1.0f, 0.0f);
-            t2.m[3] = MtVector4(t1.m[2][0], t1.m[2][1], 0.0f, 1.0f);
-            return t2;
+        break;
+    }
+    case TYPE_FLOAT4:
+    {
+        MtFloat4 v;
+        v.x = value.x;
+        v.y = value.y;
+        v.z = value.z;
+        v.w = value.w;
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef void (MtObject::*MT_SETTER)(const MtFloat4&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
+            } else {
+                typedef void (MtObject::*MT_SETTER)(const MtFloat4&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
+            }
+        } else {
+            static_cast<MtFloat4*>(mpAdr)[mIndex] = v;
         }
+        break;
+    }
+    case TYPE_EASECURVE:
+    {
+        MtEaseCurve v;
+        v.p1 = value.x;
+        v.p2 = value.y;
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef void (MtObject::*MT_SETTER)(const MtEaseCurve&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
+            } else {
+                typedef void (MtObject::*MT_SETTER)(const MtEaseCurve&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
+            }
+        } else {
+            static_cast<MtEaseCurve*>(mpAdr)[mIndex] = v;
+        }
+        break;
+    }
+    case TYPE_SPHERE:
+    {
+        MtSphere v;
+        v.pos.x = value.x;
+        v.pos.y = value.y;
+        v.pos.z = value.z;
+        v.r = value.w;
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef void (MtObject::*MT_SETTER)(const MtSphere&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
+            } else {
+                typedef void (MtObject::*MT_SETTER)(const MtSphere&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
+            }
+        } else {
+            memcpy(static_cast<MtSphere*>(mpAdr) + mIndex, &v, sizeof(v));
+        }
+        break;
+    }
+    case TYPE_RANGE:
+    {
+        MtRange v;
+        s32 a = static_cast<s32>(value.x);
+        s32 b = static_cast<s32>(value.y);
+        v.s = a < b ? a : b;
+        v.r = a < b ? b - a : a - b;
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef void (MtObject::*MT_SETTER)(const MtRange&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
+            } else {
+                typedef void (MtObject::*MT_SETTER)(const MtRange&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
+            }
+        } else {
+            memcpy(static_cast<MtRange*>(mpAdr) + mIndex, &v, sizeof(v));
+        }
+        break;
+    }
+    case TYPE_RANGEF:
+    {
+        MtRangeF v;
+        v.s = value.y > value.x ? value.x : value.y;
+        v.r = value.y > value.x ? value.y - value.x : value.x - value.y;
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef void (MtObject::*MT_SETTER)(const MtRangeF&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
+            } else {
+                typedef void (MtObject::*MT_SETTER)(const MtRangeF&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
+            }
+        } else {
+            memcpy(static_cast<MtRangeF*>(mpAdr) + mIndex, &v, sizeof(v));
+        }
+        break;
+    }
+    case TYPE_RANGEU16:
+    {
+        MtRangeU16 v;
+        u32 a = static_cast<u16>(static_cast<s32>(value.x));
+        u32 b = static_cast<u16>(static_cast<s32>(value.y));
+        v.s = a < b ? a : b;
+        v.r = a < b ? b - a : a - b;
+        if (isDynamic()) {
+            if (isArray()) {
+                typedef void (MtObject::*MT_SETTER)(const MtRangeU16&, u32);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v, mIndex);
+            } else {
+                typedef void (MtObject::*MT_SETTER)(const MtRangeU16&);
+                MT_SETTER pfunc = reinterpret_cast<MT_SETTER>(mpSetter);
+                (mpOwner->*pfunc)(v);
+            }
+        } else {
+            memcpy(static_cast<MtRangeU16*>(mpAdr) + mIndex, &v, sizeof(v));
+        }
+        break;
+    }
     default:
-        return MtMatrix::Identity;
+        break;
     }
 }
-
-const MtQuaternion MtProperty::getQuaternion() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtQuaternion (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtQuaternion (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtQuaternion*>(mpAdr)[mIndex];
-}
-
-const MtEaseCurve MtProperty::getEaseCurve() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtEaseCurve (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtEaseCurve (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtEaseCurve*>(mpAdr)[mIndex];
-}
-
-const MtHermiteCurve MtProperty::getHermiteCurve() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtHermiteCurve (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtHermiteCurve (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtHermiteCurve*>(mpAdr)[mIndex];
-}
-
-const MtTime MtProperty::getTime() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtTime (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtTime (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtTime*>(mpAdr)[mIndex];
-}
-
-const MtLine MtProperty::getLine() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtLine (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtLine (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtLine*>(mpAdr)[mIndex];
-}
-
-const MtLineSegment MtProperty::getLineSegment() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtLineSegment (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtLineSegment (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtLineSegment*>(mpAdr)[mIndex];
-}
-
-const MtLineSegment4 MtProperty::getLineSegment4() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtLineSegment4 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtLineSegment4 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtLineSegment4*>(mpAdr)[mIndex];
-}
-
-const MtRay MtProperty::getRay() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtRay (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtRay (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtRay*>(mpAdr)[mIndex];
-}
-
-const MtPlane MtProperty::getPlane() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtPlane (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtPlane (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtPlane*>(mpAdr)[mIndex];
-}
-
-const MtSphere MtProperty::getSphere() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtSphere (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtSphere (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtSphere*>(mpAdr)[mIndex];
-}
-
-const MtCapsule MtProperty::getCapsule() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtCapsule (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtCapsule (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtCapsule*>(mpAdr)[mIndex];
-}
-
-const MtAABB MtProperty::getAABB() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtAABB (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtAABB (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtAABB*>(mpAdr)[mIndex];
-}
-
-const MtOBB MtProperty::getOBB() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtOBB (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtOBB (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtOBB*>(mpAdr)[mIndex];
-}
-
-const MtAABB4 MtProperty::getAABB4() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtAABB4 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtAABB4 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtAABB4*>(mpAdr)[mIndex];
-}
-
-const MtCylinder MtProperty::getCylinder() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtCylinder (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtCylinder (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtCylinder*>(mpAdr)[mIndex];
-}
-
-const MtTriangle MtProperty::getTriangle() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtTriangle (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtTriangle (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtTriangle*>(mpAdr)[mIndex];
-}
-
-const MtCone MtProperty::getCone() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtCone (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtCone (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtCone*>(mpAdr)[mIndex];
-}
-
-const MtTorus MtProperty::getTorus() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtTorus (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtTorus (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtTorus*>(mpAdr)[mIndex];
-}
-
-const MtEllipsoid MtProperty::getEllipsoid() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtEllipsoid (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtEllipsoid (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtEllipsoid*>(mpAdr)[mIndex];
-}
-
-const MtRange MtProperty::getRange() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtRange (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtRange (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtRange*>(mpAdr)[mIndex];
-}
-
-const MtRangeF MtProperty::getRangeF() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtRangeF (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtRangeF (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtRangeF*>(mpAdr)[mIndex];
-}
-
-const MtRangeU16 MtProperty::getRangeU16() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtRangeU16 (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtRangeU16 (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtRangeU16*>(mpAdr)[mIndex];
-}
-
-const MtProperty MtProperty::getProperty() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtProperty (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtProperty (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    if (mType == TYPE_PROPERTY) {
-        return static_cast<MtProperty*>(mpAdr)[mIndex];
-    }
-    MtPropertyList& s = *static_cast<MtPropertyList*>(mpAdr);
-    return *s[mIndex];
-}
-
-const MtOscillator MtProperty::getOscillator() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtOscillator (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtOscillator (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtOscillator*>(mpAdr)[mIndex];
-}
-
-const MtVariable MtProperty::getVariable() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtVariable (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtVariable (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtVariable*>(mpAdr)[mIndex];
-}
-
-const MtRect3D_XZ MtProperty::getRect3D_XZ() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtRect3D_XZ (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtRect3D_XZ (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtRect3D_XZ*>(mpAdr)[mIndex];
-}
-
-const MtRect3D MtProperty::getRect3D() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtRect3D (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtRect3D (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtRect3D*>(mpAdr)[mIndex];
-}
-
-const MtCollisionUtil::MtRect3DC MtProperty::getRect3DC() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtCollisionUtil::MtRect3DC (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtCollisionUtil::MtRect3DC (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtCollisionUtil::MtRect3DC*>(mpAdr)[mIndex];
-}
-
-const MtPlaneXZ MtProperty::getPlaneXZ() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtPlaneXZ (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtPlaneXZ (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtPlaneXZ*>(mpAdr)[mIndex];
-}
-
-const MtRayY MtProperty::getRayY() const {
-    if (isDynamic()) {
-        if (isArray()) {
-            typedef const MtRayY (MtObject::*MT_GETTER)(u32);
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)(mIndex);
-        } else {
-            typedef const MtRayY (MtObject::*MT_GETTER)();
-            MT_GETTER pfunc = reinterpret_cast<MT_GETTER>(mpGetter);
-            return (mpOwner->*pfunc)();
-        }
-    }
-    return static_cast<MtRayY*>(mpAdr)[mIndex];
-}
-
-void MtProperty::callEvent() const {
-    if (mType == TYPE_EVENT64) {
-        (mpOwner->*mpGetter64)(mCount64);
-    } else if (mType == TYPE_EVENT32) {
-        (mpOwner->*mpGetter32)(mCount);
-    } else if (mType == TYPE_EVENT) {
-        (mpOwner->*mpGetter)();
-    }
-}
-
-void MtProperty::registCustom(MtProperty::Custom* pcustom) {
-    Custom* * p0 = MtProperty::mpCustom;
-    u32 i = 0;
-    do {
-        if ((*p0) == nullptr) {
-            *p0 = pcustom;
-            return;
-        }
-        p0 += static_cast<int>(1);
-        i += 1u;
-    } while (i <= 15u);
-}
-
-MtProperty::Custom* MtProperty::getCustom(MT_CTSTR name) {
-    u32 i = 0;
-    for (Custom* * p0_8 = MtProperty::mpCustom; i <= 15u; i += 1u, p0_8 += 1) {
-        if ((*p0_8) != nullptr) {
-            if (strcmp((*p0_8)->getName(), name) == 0) {
-                return *p0_8;
-            }
-        }
-    }
-    return nullptr;
-}
-
-MtProperty::Custom* MtProperty::getCustom(MtProperty::TYPE type) {
-    if (type > 127) {
-        return MtProperty::mpCustom[type - 128];
-    } else {
-        return nullptr;
-    }
-}
-
-MT_CTSTR MtProperty::mTypeName[75] = {
-    "undefined",
-    "class",
-    "classref",
-    "bool",
-    "u8",
-    "u16",
-    "u32",
-    "u64",
-    "s8",
-    "s16",
-    "s32",
-    "s64",
-    "f32",
-    "f64",
-    "string",
-    "color",
-    "point",
-    "size",
-    "rect",
-    "matrix44",
-    "vector3",
-    "vector4",
-    "quaternion",
-    "property",
-    "event",
-    "group",
-    "pagebegin",
-    "pageend",
-    "event32",
-    "array",
-    "propertylist",
-    "groupend",
-    "cstring",
-    "time",
-    "float2",
-    "float3",
-    "float4",
-    "float3x3",
-    "float4x3",
-    "float4x4",
-    "easecurve",
-    "line",
-    "linesegment",
-    "ray",
-    "Plane",
-    "sphere",
-    "capsule",
-    "aabb",
-    "obb",
-    "cylinder",
-    "triangle",
-    "cone",
-    "torus",
-    "ellpsoid",
-    "range",
-    "rangef",
-    "rangeu16",
-    "hermitecurve",
-    "enumlist",
-    "float3x4",
-    "linesegment4",
-    "aabb4",
-    "oscillator",
-    "variable",
-    "vector2",
-    "matrix33",
-    "rect3d_xz",
-    "rect3d",
-    "rect3d_collision",
-    "plane_xz",
-    "ray_y",
-    "pointf",
-    "sizef",
-    "rectf",
-    "event64",
-};
-
-MtProperty::Custom* MtProperty::mpCustom[16];
 
 template <typename T>
 T MtProperty::get() const {

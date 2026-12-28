@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomOBB::getDTI() const {
-    return MtGeomOBB::DTI;
+inline MtGeomOBB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomOBB::MyDTI MtGeomOBB::DTI("MtGeomOBB", &::MtGeomConvex::DTI, 96ul, 0u, 0u);
+
+MtObject* MtGeomOBB::MyDTI::newInstance() const {
+    return new (16) MtGeomOBB;
 }
 
 void* MtGeomOBB::operator new(size_t sz, u32 align) {
@@ -76,6 +80,10 @@ void MtGeomOBB::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOBB.extent", &mOBB.extent, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mOBB.coord", &mOBB.coord, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mOBB", &mOBB, 0u, 0u);
+}
+
+const MtDTI& MtGeomOBB::getDTI() const {
+    return MtGeomOBB::DTI;
 }
 
 void MtGeomOBB::getBoundingAABB(MtAABB& aabb) const {
@@ -215,21 +223,13 @@ MtVector3 MtGeomOBB::getInternalPos() const {
     return result;
 }
 
-void MtGeomOBB::addPos(const MtVector3& pos) {
-    mOBB.coord.m[3] += MtVector4(pos, 0.0f);
-}
-
 void MtGeomOBB::setScale(f32 scale) {
     mOBB.extent.x = mOBB.extent.x * scale;
     mOBB.extent.y = mOBB.extent.y * scale;
     mOBB.extent.z = mOBB.extent.z * scale;
 }
 
-inline MtGeomOBB::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomOBB::MyDTI MtGeomOBB::DTI("MtGeomOBB", &::MtGeomConvex::DTI, 96ul, 0u, 0u);
-
-MtObject* MtGeomOBB::MyDTI::newInstance() const {
-    return new (16) MtGeomOBB;
+void MtGeomOBB::addPos(const MtVector3& pos) {
+    mOBB.coord.m[3] += MtVector4(pos, 0.0f);
 }
 

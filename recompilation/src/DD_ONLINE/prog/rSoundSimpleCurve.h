@@ -161,6 +161,26 @@ inline u32 rSoundSimpleCurve::getElementNumAll() {
     return mElementArray.length() + 2;
 }
 
+inline f32 rSoundSimpleCurve::getValueLinear(f32 xPos, bool reverse) {
+    f32 ret = -1.0f;
+    u32 len = getElementNumAll();
+    if (reverse) {
+        xPos = 1.0f - xPos;
+    }
+    if (xPos < 0.0f || xPos > 1.0f) {
+        return ret;
+    }
+    if (mpX != nullptr && mpY != nullptr) {
+        for (u32 i = 1; i < len; i++) {
+            if (mpX[i] >= xPos) {
+                ret = (mpY[i] - mpY[i - 1]) / (mpX[i] - mpX[i - 1]) * (xPos - mpX[i - 1]) + mpY[i - 1];
+                break;
+            }
+        }
+    }
+    return ret;
+}
+
 inline void* rSoundSimpleCurve::memAlloc(u32 size) {
     return getAllocator()->memAlloc(size, 16u);
 }

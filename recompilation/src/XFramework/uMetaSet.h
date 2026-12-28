@@ -121,6 +121,11 @@ inline uMetaSet::uMetaSet() {
 #include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* uMetaSet::ObjectData::operator new(size_t s) {
+    // unproven
+    return ::MtMemory::mpAllocatorType[12]->memAlloc(s, 16);
+}
+
 inline void* uMetaSet::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uMetaSet::DTI)->memAlloc(sz, align, ::uMetaSet::DTI.::MtDTI::mID);
 }

@@ -100,6 +100,69 @@ inline rBitTable* cBitCtrl::getResource() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rBitTable.h"
+
+inline BitData cBitCtrl::changeBitDataWithResAnd(u32 index) {
+    mCurrentBitData &= getBitDataFromRes(index);
+    return mCurrentBitData;
+}
+
+inline BitData cBitCtrl::changeBitDataWithResCut(u32 index) {
+    BitData data = getBitDataFromRes(index);
+    mCurrentBitData &= ~data;
+    return mCurrentBitData;
+}
+
+inline BitData cBitCtrl::changeBitDataWithResOr(u32 index) {
+    BitData data = getBitDataFromRes(index);
+    mCurrentBitData |= data;
+    return mCurrentBitData;
+}
+
+inline u32 cBitCtrl::getBitCommandFromRes(u32 index) const {
+    if (mpBitTableRes == nullptr) {
+        return 0xffffffff;
+    }
+    if (mpBitTableRes->getDataNum() == 0) {
+        return 0xffffffff;
+    }
+    if (mpBitTableRes->getDataNum() <= index) {
+        return 0xffffffff;
+    }
+    const cBitTable* pData = mpBitTableRes->getData(index);
+    if (pData == nullptr) {
+        return 0xffffffff;
+    }
+    u32 commmand = pData->getBitCommand();
+    return commmand;
+}
+
+inline BitData cBitCtrl::getBitDataFromRes(u32 index) const {
+    if (mpBitTableRes == nullptr) {
+        return 0;
+    }
+    if (mpBitTableRes->getDataNum() == 0) {
+        return 0;
+    }
+    if (mpBitTableRes->getDataNum() <= index) {
+        return 0;
+    }
+    const cBitTable* pData = mpBitTableRes->getData(index);
+    if (pData == nullptr) {
+        return 0;
+    }
+    BitData data = pData->getBitData();
+    return data;
+}
+
+inline void cBitCtrl::setBitData(BitData data) {
+    mCurrentBitData = data;
+}
+
+inline BitData cBitCtrl::setBitDataWithRes(u32 index) {
+    mCurrentBitData = getBitDataFromRes(index);
+    return mCurrentBitData;
+}
 
 inline MtAllocator* cBitCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cBitCtrl::DTI);

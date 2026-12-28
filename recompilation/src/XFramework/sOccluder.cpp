@@ -20,8 +20,27 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sOccluder::getDTI() const {
-    return sOccluder::DTI;
+inline sOccluder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sOccluder::MyDTI sOccluder::DTI("sOccluder", &::cSystem::DTI, 33696ul, 0u, 0u);
+
+sOccluder* sOccluder::mpInstance;
+
+MtObject* sOccluder::MyDTI::newInstance() const {
+    return new (16u) sOccluder;
+}
+
+sOccluder::sOccluder() {
+    mOffset = mWorld = MtMatrix::Identity;
+    mDiv = 1000.0f;
+    mpOccluder = nullptr;
+    mInfoCount = 0;
+    mUnitCount = 0;
+    mUseOccluder = true;
+    mInflateOccluder = false;
+    mDebug = false;
+    mDrawMode = 0x1135;
+    __builtin_memset(mInfo, 0, sizeof(mInfo));
 }
 
 sOccluder::~sOccluder() {
@@ -198,6 +217,79 @@ u32 sOccluder::update(const MtMatrix& vp, const MtMatrix& vpi) {
     abort();
 }
 
+__attribute__((weak)) u32 sOccluder::updateFrustumEx(const MtMatrix& vp, const MtMatrix& vpi) {
+    DDON_STUB("sOccluder::updateFrustumEx")
+    return {};
+}
+
+__attribute__((weak)) u32 sOccluder::updateFrustum(const MtMatrix& vp, const MtMatrix& vpi) {
+    DDON_STUB("sOccluder::updateFrustum")
+    return {};
+}
+
+bool sOccluder::createFrustum(const MtMatrix& vp, const MtMatrix& vpi, const MtVector3* p_source, MtPlane* p_dest_frustum) {
+    MtVector3 dir[4];
+    MtVector3* pt = dir;
+    for (u32 i = 0; i < 4; i++) {
+        pt[i] = p_source[i].transformCoord(vp);
+    }
+    if (pt[0].z < 0.0f || pt[1].z < 0.0f || pt[2].z < 0.0f || pt[3].z < 0.0f) {
+        return false;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        pt[i].z = 0.0f;
+        pt[i] = pt[i].transformCoord(vpi);
+        dir[i] = p_source[i] - pt[i];
+    }
+    MtVector3 eye_dir = dir[0];
+    MtVector3 normal = (p_source[1] - p_source[0]).outerProduct(p_source[2] - p_source[0]);
+    f32 en = eye_dir.innerProduct(normal);
+    if (en == 0.0f) {
+        return false;
+    }
+    bool inv = en > 0.0f;
+    normal = inv ? -normal : normal;
+    normal = normal.normalizeFast();
+    p_dest_frustum[0].normal = normal;
+    p_dest_frustum[0].dist = p_source[0].innerProduct(normal);
+    if (!inv) {
+        for (u32 i = 0; i < 4; i++) {
+            MtVector3 normal = dir[i].outerProduct(p_source[(i + 1) & 3] - p_source[i]).normalizeFast();
+            p_dest_frustum[i + 1].normal = normal;
+            p_dest_frustum[i + 1].dist = p_source[i].innerProduct(normal);
+        }
+    } else {
+        for (u32 i = 0; i < 4; i++) {
+            MtVector3 normal = dir[i].outerProduct(p_source[i] - p_source[(i + 1) & 3]).normalizeFast();
+            p_dest_frustum[i + 1].normal = normal;
+            p_dest_frustum[i + 1].dist = p_source[i].innerProduct(normal);
+        }
+    }
+    return true;
+}
+
+s32 sOccluder::cullingState(const MtVector3* p_quad, MtPlane* p_plane) {
+    s32 state = 0;
+    for (u32 i = 0; i < 4; i++) {
+        s32 flag = 1 << i;
+        for (u32 j = 0; j < 5; j++) {
+            MtVector3 n = p_plane[j].normal;
+            f32 r = n.innerProduct(p_quad[i]);
+            if (r > p_plane[j].dist) {
+                flag = 0;
+                break;
+            }
+        }
+        state |= flag;
+    }
+    return state;
+}
+
+__attribute__((weak)) void sOccluder::inflateFrustum(const MtPlane* p_target, const s32 state, MtVector3* p_source, MtPlane* p_source_frustum) {
+    DDON_STUB("sOccluder::inflateFrustum")
+    /* stub */
+}
+
 void sOccluder::setResource(rOccluder* p_resource) {
     if (mpOccluder != nullptr) {
         mpOccluder->release();
@@ -210,51 +302,7 @@ void sOccluder::setResource(rOccluder* p_resource) {
     mpOccluder = p_resource;
 }
 
-__attribute__((weak)) bool sOccluder::createFrustum(const MtMatrix& vp, const MtMatrix& vpi, const MtVector3* p_source, MtPlane* p_dest_frustum) {
-    DDON_STUB("sOccluder::createFrustum")
-    return {};
-}
-
-__attribute__((weak)) u32 sOccluder::updateFrustum(const MtMatrix& vp, const MtMatrix& vpi) {
-    DDON_STUB("sOccluder::updateFrustum")
-    return {};
-}
-
-__attribute__((weak)) u32 sOccluder::updateFrustumEx(const MtMatrix& vp, const MtMatrix& vpi) {
-    DDON_STUB("sOccluder::updateFrustumEx")
-    return {};
-}
-
-__attribute__((weak)) void sOccluder::inflateFrustum(const MtPlane* p_target, const s32 state, MtVector3* p_source, MtPlane* p_source_frustum) {
-    DDON_STUB("sOccluder::inflateFrustum")
-    /* stub */
-}
-
-__attribute__((weak)) s32 sOccluder::cullingState(const MtVector3* p_quad, MtPlane* p_plane) {
-    DDON_STUB("sOccluder::cullingState")
-    return {};
-}
-
-sOccluder::sOccluder() {
-    mOffset = mWorld = MtMatrix::Identity;
-    mDiv = 1000.0f;
-    mpOccluder = nullptr;
-    mInfoCount = 0;
-    mUnitCount = 0;
-    mUseOccluder = true;
-    mInflateOccluder = false;
-    mDebug = false;
-    mDrawMode = 0x1135;
-    __builtin_memset(mInfo, 0, sizeof(mInfo));
-}
-
-inline sOccluder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sOccluder::MyDTI sOccluder::DTI("sOccluder", &::cSystem::DTI, 33696ul, 0u, 0u);
-
-sOccluder* sOccluder::mpInstance;
-
-MtObject* sOccluder::MyDTI::newInstance() const {
-    return new (16u) sOccluder;
+const MtDTI& sOccluder::getDTI() const {
+    return sOccluder::DTI;
 }
 

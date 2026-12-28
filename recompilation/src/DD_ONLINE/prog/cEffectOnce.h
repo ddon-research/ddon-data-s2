@@ -224,8 +224,24 @@ inline cOnceRequestEffectTypeData* cOnceRequestEffectType::getData(u32 idx) {
     return static_cast<cOnceRequestEffectTypeData*>(mORETD.MtArray::operator[](idx));
 }
 
+inline uEffectExt* cOnceRequestEffectTypeData::getEffect() {
+    return mpEffect;
+}
+
+inline u32 cOnceRequestEffectTypeData::getPriority() {
+    return mPriority;
+}
+
 inline void cOnceRequestEffectTypeData::setEffect(uEffectExt* set) {
     mpEffect = set;
+}
+
+inline void cOnceRequestEffectTypeData::setIsDraw(bool set) {
+    mIsDraw = set;
+}
+
+inline void cOnceRequestEffectTypeData::setPriority(u32 set) {
+    mPriority = set;
 }
 
 inline void cOnceRequestEffectTypeSuperErosionCam::addData(cOnceRequestEffectTypeSuperErosionCamData* add) {

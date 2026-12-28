@@ -280,9 +280,6 @@ namespace sce {
     }  // namespace Gnmx
 }  // namespace sce
 
-inline sce::Gnmx::BaseGfxContext::BaseGfxContext() {
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "regs.h"
 
@@ -298,6 +295,16 @@ inline void sce::Gnmx::BaseGfxContext::setBlendControl(uint32_t rtSlot, sce::Gnm
     return m_dcb.setBlendControl(rtSlot, blendControl);
 }
 
+inline void sce::Gnmx::BaseGfxContext::setDbRenderControl(sce::Gnm::DbRenderControl reg) {
+    // unproven
+    return m_dcb.setDbRenderControl(reg);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setDepthClearValue(float clearValue) {
+    // unproven
+    return m_dcb.setDepthClearValue(clearValue);
+}
+
 inline void sce::Gnmx::BaseGfxContext::setDepthStencilControl(sce::Gnm::DepthStencilControl depthControl) {
     return m_dcb.setDepthStencilControl(depthControl);
 }
@@ -308,6 +315,31 @@ inline void sce::Gnmx::BaseGfxContext::setGuardBands(float horzClip, float vertC
 
 inline void sce::Gnmx::BaseGfxContext::setHardwareScreenOffset(uint32_t offsetX, uint32_t offsetY) {
     m_dcb.setHardwareScreenOffset(offsetX, offsetY);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setIndexBuffer(const void* indexAddr) {
+    // unproven
+    m_dcb.setIndexBuffer(indexAddr);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setIndexCount(uint32_t indexCount) {
+    // unproven
+    m_dcb.setIndexCount(indexCount);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setIndexOffset(uint32_t offset) {
+    // unproven
+    return m_dcb.setIndexOffset(offset);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setIndexSize(sce::Gnm::IndexSize indexSize) {
+    // unproven
+    m_dcb.setIndexSize(indexSize, sce::Gnm::kCachePolicyBypass);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setNumInstances(uint32_t numInstances) {
+    // unproven
+    return m_dcb.setNumInstances(numInstances);
 }
 
 inline void sce::Gnmx::BaseGfxContext::setPolygonOffsetBack(float scale, float offset) {
@@ -340,6 +372,11 @@ inline void sce::Gnmx::BaseGfxContext::setScanModeControl(sce::Gnm::ScanModeCont
 
 inline void sce::Gnmx::BaseGfxContext::setStencil(sce::Gnm::StencilControl stencilControl) {
     return m_dcb.setStencil(stencilControl);
+}
+
+inline void sce::Gnmx::BaseGfxContext::setStencilClearValue(uint8_t clearValue) {
+    // unproven
+    return m_dcb.setStencilClearValue(clearValue);
 }
 
 inline void sce::Gnmx::BaseGfxContext::setStencilOpControl(sce::Gnm::StencilOpControl stencilControl) {

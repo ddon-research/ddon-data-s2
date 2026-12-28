@@ -11,8 +11,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFurnitureGroup::getDTI() const {
-    return cFurnitureGroup::DTI;
+MtObject* cFurnitureGroup::MyDTI::newInstance() const {
+    return new (16u) cFurnitureGroup;
 }
 
 void cFurnitureGroup::createProperty(MtPropertyList& s) {
@@ -26,30 +26,20 @@ MtUI* cFurnitureGroup::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-MtObject* cFurnitureGroup::MyDTI::newInstance() const {
-    return new (16u) cFurnitureGroup;
+bool rFurnitureGroup::loadData(MtDataReader& r, cFurnitureGroup* pData) {
+    nDDOIO::readData(r, pData->mID);
+    nDDOIO::readData(r, pData->mCameraNo);
+    nDDOIO::readData(r, pData->mGmdIdx);
+    nDDOIO::readData(r, pData->mSortNo);
+    return true;
 }
 
-const MtDTI& cFurnitureItem::getDTI() const {
-    return cFurnitureItem::DTI;
+MtObject* rFurnitureGroup::MyDTI::newInstance() const {
+    return new (16u) rFurnitureGroup;
 }
 
-void cFurnitureItem::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mItemId", &mItemId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLayoutId", &mLayoutId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOmId", &mOmId, 0u, 0u);
-}
-
-MtUI* cFurnitureItem::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* cFurnitureItem::MyDTI::newInstance() const {
-    return new (16u) cFurnitureItem;
-}
-
-const MtDTI& cFurnitureLayout::getDTI() const {
-    return cFurnitureLayout::DTI;
+MtObject* cFurnitureLayout::MyDTI::newInstance() const {
+    return new (16u) cFurnitureLayout;
 }
 
 void cFurnitureLayout::createProperty(MtPropertyList& s) {
@@ -64,20 +54,58 @@ MtUI* cFurnitureLayout::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-MtObject* cFurnitureLayout::MyDTI::newInstance() const {
-    return new (16u) cFurnitureLayout;
+bool rFurnitureLayout::loadData(MtDataReader& r, cFurnitureLayout* pData) {
+    nDDOIO::readData(r, pData->mID);
+    nDDOIO::readData(r, pData->mIsRemovable);
+    nDDOIO::readData(r, pData->mGroupId);
+    nDDOIO::readData(r, pData->mGmdIdx);
+    nDDOIO::readData(r, pData->mSortNo);
+    return true;
+}
+
+MtObject* rFurnitureLayout::MyDTI::newInstance() const {
+    return new (16u) rFurnitureLayout;
+}
+
+MtObject* cFurnitureItem::MyDTI::newInstance() const {
+    return new (16u) cFurnitureItem;
+}
+
+void cFurnitureItem::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mItemId", &mItemId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLayoutId", &mLayoutId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOmId", &mOmId, 0u, 0u);
+}
+
+MtUI* cFurnitureItem::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool rFurnitureItem::loadData(MtDataReader& r, cFurnitureItem* pData) {
+    nDDOIO::readData(r, pData->mItemId);
+    nDDOIO::readData(r, pData->mLayoutId);
+    nDDOIO::readData(r, pData->mOmId);
+    return true;
+}
+
+MtObject* rFurnitureItem::MyDTI::newInstance() const {
+    return new (16u) rFurnitureItem;
+}
+
+const MtDTI& cFurnitureGroup::getDTI() const {
+    return cFurnitureGroup::DTI;
+}
+
+const MtDTI& cFurnitureLayout::getDTI() const {
+    return cFurnitureLayout::DTI;
+}
+
+const MtDTI& cFurnitureItem::getDTI() const {
+    return cFurnitureItem::DTI;
 }
 
 const MtDTI& rFurnitureGroup::getDTI() const {
     return rFurnitureGroup::DTI;
-}
-
-bool rFurnitureGroup::loadData(MtDataReader& r, cFurnitureGroup* pData) {
-    nDDOIO::readData(r, pData->mID);
-    nDDOIO::readData(r, pData->mCameraNo);
-    nDDOIO::readData(r, pData->mGmdIdx);
-    nDDOIO::readData(r, pData->mSortNo);
-    return true;
 }
 
 MT_CTSTR rFurnitureGroup::getExt() const {
@@ -88,44 +116,8 @@ u32 rFurnitureGroup::getDataVersion() const {
     return 1;
 }
 
-MtObject* rFurnitureGroup::MyDTI::newInstance() const {
-    return new (16u) rFurnitureGroup;
-}
-
-const MtDTI& rFurnitureItem::getDTI() const {
-    return rFurnitureItem::DTI;
-}
-
-bool rFurnitureItem::loadData(MtDataReader& r, cFurnitureItem* pData) {
-    nDDOIO::readData(r, pData->mItemId);
-    nDDOIO::readData(r, pData->mLayoutId);
-    nDDOIO::readData(r, pData->mOmId);
-    return true;
-}
-
-MT_CTSTR rFurnitureItem::getExt() const {
-    return "fni";
-}
-
-u32 rFurnitureItem::getDataVersion() const {
-    return 1;
-}
-
-MtObject* rFurnitureItem::MyDTI::newInstance() const {
-    return new (16u) rFurnitureItem;
-}
-
 const MtDTI& rFurnitureLayout::getDTI() const {
     return rFurnitureLayout::DTI;
-}
-
-bool rFurnitureLayout::loadData(MtDataReader& r, cFurnitureLayout* pData) {
-    nDDOIO::readData(r, pData->mID);
-    nDDOIO::readData(r, pData->mIsRemovable);
-    nDDOIO::readData(r, pData->mGroupId);
-    nDDOIO::readData(r, pData->mGmdIdx);
-    nDDOIO::readData(r, pData->mSortNo);
-    return true;
 }
 
 MT_CTSTR rFurnitureLayout::getExt() const {
@@ -136,8 +128,16 @@ u32 rFurnitureLayout::getDataVersion() const {
     return 1;
 }
 
-MtObject* rFurnitureLayout::MyDTI::newInstance() const {
-    return new (16u) rFurnitureLayout;
+const MtDTI& rFurnitureItem::getDTI() const {
+    return rFurnitureItem::DTI;
+}
+
+MT_CTSTR rFurnitureItem::getExt() const {
+    return "fni";
+}
+
+u32 rFurnitureItem::getDataVersion() const {
+    return 1;
 }
 
 inline cFurnitureGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -166,37 +166,37 @@ rFurnitureItem::MyDTI rFurnitureItem::DTI("rFurnitureItem", &::rTbl2Base::DTI, 1
 
 template cFurnitureGroup* rTbl2<cFurnitureGroup>::getData(unsigned int);
 
-template cFurnitureItem* rTbl2<cFurnitureItem>::getData(unsigned int);
-
 template cFurnitureLayout* rTbl2<cFurnitureLayout>::getData(unsigned int);
+
+template cFurnitureItem* rTbl2<cFurnitureItem>::getData(unsigned int);
 
 template bool rTbl2<cFurnitureGroup>::load(MtStream&);
 
-template bool rTbl2<cFurnitureItem>::load(MtStream&);
-
 template bool rTbl2<cFurnitureLayout>::load(MtStream&);
+
+template bool rTbl2<cFurnitureItem>::load(MtStream&);
 
 template bool rTbl2<cFurnitureGroup>::loadCore(MtDataReader&);
 
-template bool rTbl2<cFurnitureItem>::loadCore(MtDataReader&);
-
 template bool rTbl2<cFurnitureLayout>::loadCore(MtDataReader&);
+
+template bool rTbl2<cFurnitureItem>::loadCore(MtDataReader&);
 
 template const cFurnitureGroup* rTbl2<cFurnitureGroup>::getData(unsigned int) const;
 
-template const cFurnitureItem* rTbl2<cFurnitureItem>::getData(unsigned int) const;
-
 template const cFurnitureLayout* rTbl2<cFurnitureLayout>::getData(unsigned int) const;
+
+template const cFurnitureItem* rTbl2<cFurnitureItem>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cFurnitureGroup>::getDataNum() const;
 
-template unsigned int rTbl2<cFurnitureItem>::getDataNum() const;
-
 template unsigned int rTbl2<cFurnitureLayout>::getDataNum() const;
 
-template rTbl2<cFurnitureGroup>::~rTbl2();
+template unsigned int rTbl2<cFurnitureItem>::getDataNum() const;
 
 template rTbl2<cFurnitureItem>::~rTbl2();
 
 template rTbl2<cFurnitureLayout>::~rTbl2();
+
+template rTbl2<cFurnitureGroup>::~rTbl2();
 

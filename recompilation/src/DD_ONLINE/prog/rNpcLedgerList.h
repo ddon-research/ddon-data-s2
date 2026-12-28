@@ -279,6 +279,11 @@ inline void nDDOIO::writeMtArray<rNpcLedgerList::cItem::cInstitution>(MtDataWrit
     }
 }
 
+inline MtAllocator* rNpcLedgerList::cItem::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rNpcLedgerList::cItem::DTI);
+}
+
 inline bool rNpcLedgerList::cItem::cInstitution::load(MtDataReader& r) {
     mInstitutionId = r.readU32();
     mInstitutionParam = r.readU32();

@@ -1,6 +1,5 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <string.h>
 #include "L2C.h"
 #include "../PacketData/Character.h"
 #include "../PacketData/GP.h"

@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ChatGroupResignAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::ChatGroupResignReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ChatGroupResignReqCtx::getDTI() const {
-    return nCaplink::ChatGroupResignReqCtx::DTI;
+nCaplink::ChatGroupResignReqCtx::MyDTI nCaplink::ChatGroupResignReqCtx::DTI("ChatGroupResignReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::ChatGroupResignReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatGroupResignReqCtx;
 }
 
 void* nCaplink::ChatGroupResignReqCtx::operator new(size_t sz, u32 align) {
@@ -119,14 +119,6 @@ void nCaplink::ChatGroupResignReqCtx::request() {
     }
 }
 
-inline nCaplink::ChatGroupResignReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ChatGroupResignReqCtx::MyDTI nCaplink::ChatGroupResignReqCtx::DTI("ChatGroupResignReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::ChatGroupResignReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ChatGroupResignReqCtx;
-}
-
 void nCaplink::ChatGroupResignReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -162,5 +154,13 @@ void nCaplink::ChatGroupResignReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ChatGroupResignReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ChatGroupResignReqCtx::getDTI() const {
+    return nCaplink::ChatGroupResignReqCtx::DTI;
+}
+
+void nCaplink::ChatGroupResignAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

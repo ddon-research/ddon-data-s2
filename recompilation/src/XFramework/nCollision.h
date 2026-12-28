@@ -382,7 +382,6 @@ namespace nCollisionUtil {
         u32 Position;  // offset: 0x8
         u32 Size;  // offset: 0xc
     };
-}  // namespace nCollisionUtil
 
 inline bool nCollisionUtil::LoadBuffer::initialize(MtAllocator& allocator, u32 BufferSize) {
     pBuffer = static_cast<u8*>(allocator.memAlloc(BufferSize, 16u));
@@ -396,6 +395,7 @@ inline bool nCollisionUtil::LoadBuffer::initialize(MtAllocator& allocator, u32 B
 inline void nCollisionUtil::LoadBuffer::adjustmentAlignment(u32 align) {
     Position = (Position + align - 1) & ~(align - 1);
 }
+}  // namespace nCollisionUtil
 
 inline void* nCollisionUtil::LoadBuffer::allocate(u32 RequestSize) {
     void* pret = pBuffer + Position;
@@ -528,6 +528,18 @@ inline bool nCollision::cScrCollisionMoveMatrix::isMatResetSet() const {
 
 inline bool nCollision::cScrCollisionMoveMatrix::isMove() const {
     return mFlgMoveEnable;
+}
+
+inline void nCollision::cScrCollisionMoveMatrix::memFree(void* padr) {
+    ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(padr);
+}
+
+inline void nCollision::cScrCollisionMoveMatrix::setMatResetSet(bool set) {
+    mFlgMatResetSet = set;
+}
+
+inline void nCollision::cScrCollisionMoveMatrix::setMove(bool set) {
+    mFlgMoveEnable = set;
 }
 
 inline bool nCollision::cScrCommonFilter::isTarget(u32 TargetType, u32 TargetGroup) const {

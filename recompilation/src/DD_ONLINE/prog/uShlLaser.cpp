@@ -28,43 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamLaser::getDTI() const {
-    return cShlParamLaser::DTI;
-}
-
 inline void cShlParamLaser::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamLaser::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamLaser::getShlDTI() const {
-    return uShlLaser::DTI;
-}
-
-void cShlParamLaser::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mLaserBaseLength", &mLaserBaseLength, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxScale", &mMaxScale, 0u, 0u);
-}
-
-void cShlParamLaser::createPropertyEffect(MtPropertyList& s) {
-    this->cShlParamBase::createPropertyEffect(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mLandEffectNo", &mLandEffectNo, 0u, 0u);
-}
-
-void cShlParamLaser::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamLaser* pParam = static_cast<const cShlParamLaser*>(pParamBase);
-    mLaserBaseLength = pParam->mLaserBaseLength;
-    mMaxScale = pParam->mMaxScale;
-    mLandEffectNo = pParam->mLandEffectNo;
-}
-
-MtObject* cShlParamLaser::MyDTI::newInstance() const {
-    return new (16u) cShlParamLaser;
-}
-
-const MtDTI& uShlLaser::getDTI() const {
-    return uShlLaser::DTI;
+MtObject* uShlLaser::MyDTI::newInstance() const {
+    return new (16u) uShlLaser;
 }
 
 void uShlLaser::setup() {
@@ -80,11 +49,6 @@ void uShlLaser::kill() {
     mpEfcHandleLand = nullptr;
 }
 
-__attribute__((weak)) void uShlLaser::update() {
-    DDON_STUB("uShlLaser::update")
-    /* stub */
-}
-
 void uShlLaser::updateEfcHandle() {
     this->uShlBase::updateEfcHandle();
     if (mpEfcHandleLand == nullptr) {
@@ -97,6 +61,11 @@ void uShlLaser::updateEfcHandle() {
     mpEfcHandleLand = nullptr;
 }
 
+__attribute__((weak)) void uShlLaser::update() {
+    DDON_STUB("uShlLaser::update")
+    /* stub */
+}
+
 void uShlLaser::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
     this->uShlBase::applyWorldOffset(offset, absolute_offset);
     mHitLandPos.x = offset.x + mHitLandPos.x;
@@ -104,8 +73,39 @@ void uShlLaser::applyWorldOffset(const MtVector3& offset, const MtVector3& absol
     mHitLandPos.z = offset.z + mHitLandPos.z;
 }
 
-MtObject* uShlLaser::MyDTI::newInstance() const {
-    return new (16u) uShlLaser;
+MtObject* cShlParamLaser::MyDTI::newInstance() const {
+    return new (16u) cShlParamLaser;
+}
+
+void cShlParamLaser::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mLaserBaseLength", &mLaserBaseLength, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxScale", &mMaxScale, 0u, 0u);
+}
+
+void cShlParamLaser::createPropertyEffect(MtPropertyList& s) {
+    this->cShlParamBase::createPropertyEffect(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mLandEffectNo", &mLandEffectNo, 0u, 0u);
+}
+
+const MtDTI& cShlParamLaser::getDTI() const {
+    return cShlParamLaser::DTI;
+}
+
+MtDTI& cShlParamLaser::getShlDTI() const {
+    return uShlLaser::DTI;
+}
+
+void cShlParamLaser::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamLaser* pParam = static_cast<const cShlParamLaser*>(pParamBase);
+    mLaserBaseLength = pParam->mLaserBaseLength;
+    mMaxScale = pParam->mMaxScale;
+    mLandEffectNo = pParam->mLandEffectNo;
+}
+
+const MtDTI& uShlLaser::getDTI() const {
+    return uShlLaser::DTI;
 }
 
 inline uShlLaser::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

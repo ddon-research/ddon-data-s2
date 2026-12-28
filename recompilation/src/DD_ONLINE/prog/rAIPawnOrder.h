@@ -135,6 +135,10 @@ inline cAIPawnOrderParam::cAIPawnOrderParam() {
     mActionCancelFlag = 2u;
 }
 
+inline bool cAIPawnOrderParam::isOrderActCancelFlag(u32 bit) const {
+    return (mActionCancelFlag & bit) != 0;
+}
+
 inline bool cAIPawnOrderParam::isOrderFlag(u32 bit) const {
     return (mOrderAttrFlag & bit) != 0;
 }

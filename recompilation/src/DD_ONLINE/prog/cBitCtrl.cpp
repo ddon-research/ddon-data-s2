@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cBitCtrl::getDTI() const {
-    return cBitCtrl::DTI;
+inline cBitCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBitCtrl::MyDTI cBitCtrl::DTI("cBitCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cBitCtrl::MyDTI::newInstance() const {
+    return new (16u) cBitCtrl;
 }
 
 void* cBitCtrl::operator new(size_t sz, u32 align) {
@@ -39,15 +43,7 @@ void cBitCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCurrentBitData", &mCurrentBitData, 0u, 0u);
 }
 
-BitData cBitCtrl::changeBitDataMaskOr(BitData mask) {
-    mCurrentBitData = mask | mCurrentBitData;
-    return mCurrentBitData;
-}
-
-__attribute__((weak)) BitData cBitCtrl::doBitCommand(u32 index, u32 commandSet) {
-    DDON_STUB("cBitCtrl::doBitCommand")
-    return {};
-}
+static auto ddon_emit_0x01951250 __attribute__((used)) = &cBitCtrl::getResource;
 
 void cBitCtrl::setResource(rBitTable* pRes) {
     if (pRes == nullptr) {
@@ -61,13 +57,35 @@ void cBitCtrl::setResource(rBitTable* pRes) {
     pRes->addRef();
 }
 
-static auto ddon_emit_0x01951250 __attribute__((used)) = &cBitCtrl::getResource;
+BitData cBitCtrl::changeBitDataMaskOr(BitData mask) {
+    mCurrentBitData = mask | mCurrentBitData;
+    return mCurrentBitData;
+}
 
-inline cBitCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+BitData cBitCtrl::doBitCommand(u32 index, u32 commandSet) {
+    u32 command = getBitCommandFromRes(index);
+    if (commandSet != 0xffffffff && commandSet != 4) {
+        command = commandSet;
+    }
+    BitData data = 0;
+    switch (command) {
+    case 0:
+        data = setBitDataWithRes(index);
+        break;
+    case 1:
+        data = changeBitDataWithResOr(index);
+        break;
+    case 3:
+        data = changeBitDataWithResAnd(index);
+        break;
+    case 2:
+        data = changeBitDataWithResCut(index);
+        break;
+    }
+    return data;
+}
 
-cBitCtrl::MyDTI cBitCtrl::DTI("cBitCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cBitCtrl::MyDTI::newInstance() const {
-    return new (16u) cBitCtrl;
+const MtDTI& cBitCtrl::getDTI() const {
+    return cBitCtrl::DTI;
 }
 

@@ -113,12 +113,24 @@ nKeyCommand::stKeyCommandForFunction Job03FuncCommandTbl[1] = {
     {-1, 0, 0, static_cast<nKeyCommand::KEY_CMD_FUNC_SP>(4294967295), 255},
 };
 
-const MtDTI& cpJob03::getDTI() const {
-    return cpJob03::DTI;
+inline cpJob03::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJob03::MyDTI cpJob03::DTI("cpJob03", &::cpJobBase::DTI, 832ul, 0u, 0u);
+
+inline cpJob03::uLineCtrlUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJob03::uLineCtrlUnit::MyDTI cpJob03::uLineCtrlUnit::DTI("cpJob03::uLineCtrlUnit", &::uDDOModel::DTI, 9504ul, 0u, 0u);
+
+MtObject* cpJob03::MyDTI::newInstance() const {
+    return new (16u) cpJob03;
 }
 
 void* cpJob03::operator new(size_t sz, u32 align) {
     return cpJob03::getAllocator()->memAlloc(sz, align, cpJob03::DTI.getID());
+}
+
+MtObject* cpJob03::uLineCtrlUnit::MyDTI::newInstance() const {
+    return new (16u) cpJob03::uLineCtrlUnit;
 }
 
 cpJob03::cpJob03() {
@@ -178,6 +190,14 @@ cpJob03::cpJob03() {
     mChangeReason = REASON_NONE;
 }
 
+void cpJob03::clearCS14RendaInfo() {
+    mCS14StartRenda = false;
+    mCS14StartTurn = false;
+    mCS14RendaLv = 0;
+    mCS14RendaCount = 0;
+    mCS14RendaRemainTime = 0.0f;
+}
+
 cpJob03::~cpJob03() {
     if (mpLandEfcUnit != nullptr) {
         sUnit::getInstance()->remove(static_cast<cUnit*>(mpLandEfcUnit));
@@ -222,8 +242,73 @@ cpJob03::~cpJob03() {
     }
 }
 
-void cpJob03::setup() {
-    this->cpJobBase::setup();
+void cpJob03::updatePtr() {
+    this->cpJobBase::updatePtr();
+    if (mpLandEfcUnit != nullptr) {
+        if (!mpLandEfcUnit->isEnable()) {
+            mpLandEfcUnit = nullptr;
+        }
+    }
+    if (mpLandHitEfcUnit != nullptr) {
+        if (!mpLandHitEfcUnit->isEnable()) {
+            mpLandHitEfcUnit = nullptr;
+        }
+    }
+    if (mpCs05EfcUnit != nullptr) {
+        if (!mpCs05EfcUnit->isEnable()) {
+            mpCs05EfcUnit = nullptr;
+        }
+    }
+    if (mpAimCheck != nullptr) {
+        if (!mpAimCheck->isEnable()) {
+            mpAimCheck = nullptr;
+        }
+    }
+    if (mpArrowMod != nullptr) {
+        if (!mpArrowMod->isEnable()) {
+            mpArrowMod = nullptr;
+        }
+    }
+}
+
+void cpJob03::updateEfcHandle() {
+    uLineCtrlUnit* t1 = mpLandEfcUnit;
+    cEfcHandle** t2;
+    
+    if (t1 != nullptr) {
+        t2 = reinterpret_cast<cEfcHandle**>(reinterpret_cast<char*>(t1) + 0x2510);
+        if (*t2 != nullptr &&
+            static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(*t2)) {
+            *reinterpret_cast<void**>(reinterpret_cast<char*>(*t2) + 0x60) = nullptr;
+            *t2 = nullptr;
+        }
+    }
+    
+    t1 = mpLandHitEfcUnit;
+    if (t1 != nullptr) {
+        t2 = reinterpret_cast<cEfcHandle**>(reinterpret_cast<char*>(t1) + 0x2510);
+        if (*t2 != nullptr &&
+            static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(*t2)) {
+            *reinterpret_cast<void**>(reinterpret_cast<char*>(*t2) + 0x60) = nullptr;
+            *t2 = nullptr;
+        }
+    }
+    
+    t1 = mpCs05EfcUnit;
+    if (t1 != nullptr) {
+        t2 = reinterpret_cast<cEfcHandle**>(reinterpret_cast<char*>(t1) + 0x2510);
+        if (*t2 != nullptr &&
+            static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(*t2)) {
+            *reinterpret_cast<void**>(reinterpret_cast<char*>(*t2) + 0x60) = nullptr;
+            *t2 = nullptr;
+        }
+    }
+    
+    if (mpEfcBakuretsu != nullptr &&
+        static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcBakuretsu)) {
+        *reinterpret_cast<void**>(reinterpret_cast<char*>(mpEfcBakuretsu) + 0x60) = nullptr;
+        mpEfcBakuretsu = nullptr;
+    }
 }
 
 void cpJob03::kill() {
@@ -271,6 +356,38 @@ void cpJob03::kill() {
     }
 }
 
+void cpJob03::setup() {
+    this->cpJobBase::setup();
+}
+
+void cpJob03::reset() {
+    this->cpJobBase::reset();
+    if (mpArrowMod != nullptr) {
+        sUnit::getInstance()->remove(static_cast<cUnit*>(mpArrowMod));
+        if (mpArrowMod != nullptr) {
+            delete mpArrowMod;
+            mpArrowMod = nullptr;
+        }
+    }
+    if (mpLandEfcUnit != nullptr) {
+        mpLandEfcUnit->kill();
+        mpLandEfcUnit = nullptr;
+    }
+    if (mpLandHitEfcUnit != nullptr) {
+        mpLandHitEfcUnit->kill();
+        mpLandHitEfcUnit = nullptr;
+    }
+    if (mpCs05EfcUnit != nullptr) {
+        mpCs05EfcUnit->kill();
+        mpCs05EfcUnit = nullptr;
+    }
+    if (mpShlCommonSe == nullptr) {
+        return;
+    }
+    mpShlCommonSe->release();
+    mpShlCommonSe = nullptr;
+}
+
 void cpJob03::before() {
     this->cpJobBase::before();
     reloadMove();
@@ -280,6 +397,77 @@ void cpJob03::before() {
     }
     mArrowEquipType = 0;
     mChangeReason = REASON_RESET;
+}
+
+void cpJob03::reloadMove() {
+    if (!mpHuman->isMaster() || !mIsReloadCheck) {
+        return;
+    }
+    if (mReloadType == RELOAD_TYPE_NONE) {
+        bool padReload = false;
+        if (sInputManager::getInstance()->getInputMode() == 0) {
+            padReload = mpHuman->getInputPtr()->mBtnInfo.trg.touch;
+        }
+        if (mpHuman->checkEnableMenuUIAct() && (mpHuman->getInputPtr()->mBtnInfo.trg.special0 || mpHuman->getInputPtr()->mBtnInfo.trg.special1 || padReload)) {
+            if (isActiveReloadTime()) {
+                if (mpHuman->isMyPlayer()) {
+                    nDDOUtility::requestOnTutorialFlg(60);
+                }
+                s32 level, dummy;
+                if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0031, level, dummy, 0)) {
+                    mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_JOB, 9, level, false);
+                }
+                rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
+                sEffectExt::EfcParam param;
+                param.setParent(mpHuman, -1);
+                static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 4, 2, param, mpHuman);
+                if (isJustReloadTime()) {
+                    mReloadType = RELOAD_TYPE_JUST;
+                    setIsJustShot(true);
+                    mpHuman->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
+                    if (mpHuman->isMyPlayer()) {
+                        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 101, mpHuman, mpHuman, -1);
+                    }
+                } else {
+                    mReloadType = RELOAD_TYPE_ACTIVE;
+                    uWeapon* pWpn = mpHuman->mpEquip->getWeapon(cpEquip::WEAPON_MAIN);
+                    if (pWpn != nullptr) {
+                        pWpn->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
+                    }
+                    pWpn = mpHuman->mpEquip->getWeapon(cpEquip::WEAPON_MAIN2);
+                    if (pWpn != nullptr) {
+                        pWpn->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
+                    }
+                    if (mpHuman->isMyPlayer()) {
+                        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 100, mpHuman, mpHuman, -1);
+                    }
+                }
+            } else {
+                mReloadType = RELOAD_TYPE_FAILED;
+                mReloadTimeMax += mpHuman->getJobAdjustParam(10);
+                if (mpHuman->isMyPlayer()) {
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 102, mpHuman, mpHuman, -1);
+                }
+            }
+        }
+    }
+    mReloadTime += mpHuman->getDeltaTime();
+    switch (mReloadType) {
+    case RELOAD_TYPE_NONE:
+    case RELOAD_TYPE_FAILED:
+        if (mReloadTime >= mReloadTimeMax) {
+            mIsReloadEnd = true;
+        }
+        break;
+    case RELOAD_TYPE_NORMAL:
+    case RELOAD_TYPE_ACTIVE:
+    case RELOAD_TYPE_JUST:
+        mIsReloadEnd = true;
+        break;
+    }
+    if (mIsReloadEnd) {
+        reloadEnd();
+    }
 }
 
 void cpJob03::callbackUpdateAfter() {
@@ -370,155 +558,46 @@ void cpJob03::callbackUpdateAfter() {
     }
 }
 
-__attribute__((weak)) void cpJob03::after() {
-    DDON_STUB("cpJob03::after")
-    /* stub */
-}
-
-void cpJob03::reset() {
-    this->cpJobBase::reset();
-    if (mpArrowMod != nullptr) {
-        sUnit::getInstance()->remove(static_cast<cUnit*>(mpArrowMod));
-        if (mpArrowMod != nullptr) {
-            delete mpArrowMod;
-            mpArrowMod = nullptr;
-        }
-    }
-    if (mpLandEfcUnit != nullptr) {
-        mpLandEfcUnit->kill();
-        mpLandEfcUnit = nullptr;
-    }
-    if (mpLandHitEfcUnit != nullptr) {
-        mpLandHitEfcUnit->kill();
-        mpLandHitEfcUnit = nullptr;
-    }
-    if (mpCs05EfcUnit != nullptr) {
-        mpCs05EfcUnit->kill();
-        mpCs05EfcUnit = nullptr;
-    }
-    if (mpShlCommonSe == nullptr) {
-        return;
-    }
-    mpShlCommonSe->release();
-    mpShlCommonSe = nullptr;
-}
-
-void cpJob03::updatePtr() {
-    this->cpJobBase::updatePtr();
-    if (mpLandEfcUnit != nullptr) {
-        if (!mpLandEfcUnit->isEnable()) {
-            mpLandEfcUnit = nullptr;
-        }
-    }
-    if (mpLandHitEfcUnit != nullptr) {
-        if (!mpLandHitEfcUnit->isEnable()) {
-            mpLandHitEfcUnit = nullptr;
-        }
-    }
-    if (mpCs05EfcUnit != nullptr) {
-        if (!mpCs05EfcUnit->isEnable()) {
-            mpCs05EfcUnit = nullptr;
-        }
-    }
-    if (mpAimCheck != nullptr) {
-        if (!mpAimCheck->isEnable()) {
-            mpAimCheck = nullptr;
+void cpJob03::after() {
+    cpJobBase::after();
+    mIsLandHit = false;
+    calcShotSpline();
+    bool isArrowDraw = false;
+    if (mArrowNum_Gi != 0 || mpHuman->isObjStatus(0x20)) {
+        if (mpHuman->isBowAim()) {
+            u32 seq = mpHuman->getSequenceCtrlPtr()->getSequence(1, MOT_BLEND1);
+            if ((seq & 0x40000) == 0) {
+                isArrowDraw = true;
+            }
+        } else {
+            uModel::Motion* pMot = &mpHuman->mMotion[MOT_BASE];
+            u32 motNo = pMot->getMotionNo();
+            u32 bank = motNo & 0xff00;
+            if (bank == 0x300 || bank == 0x400) {
+                u32 seq;
+                if (mpHuman->getMotionNo(MOT_BLEND1) != 0xffff) {
+                    seq = mpHuman->getSequenceCtrlPtr()->getSequence(1, MOT_BLEND1);
+                } else {
+                    seq = mpHuman->getSequenceCtrlPtr()->getSequence(1, MOT_BASE);
+                }
+                if ((seq & 0x40000) == 0) {
+                    isArrowDraw = true;
+                }
+            }
         }
     }
     if (mpArrowMod != nullptr) {
-        if (!mpArrowMod->isEnable()) {
-            mpArrowMod = nullptr;
+        if (isArrowDraw) {
+            mpArrowMod->setDraw(true);
+        } else {
+            mpArrowMod->setDraw(false);
         }
     }
 }
 
-void cpJob03::updateEfcHandle() {
-    uLineCtrlUnit* t1 = mpLandEfcUnit;
-    cEfcHandle** t2;
-    
-    if (t1 != nullptr) {
-        t2 = reinterpret_cast<cEfcHandle**>(reinterpret_cast<char*>(t1) + 0x2510);
-        if (*t2 != nullptr &&
-            static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(*t2)) {
-            *reinterpret_cast<void**>(reinterpret_cast<char*>(*t2) + 0x60) = nullptr;
-            *t2 = nullptr;
-        }
-    }
-    
-    t1 = mpLandHitEfcUnit;
-    if (t1 != nullptr) {
-        t2 = reinterpret_cast<cEfcHandle**>(reinterpret_cast<char*>(t1) + 0x2510);
-        if (*t2 != nullptr &&
-            static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(*t2)) {
-            *reinterpret_cast<void**>(reinterpret_cast<char*>(*t2) + 0x60) = nullptr;
-            *t2 = nullptr;
-        }
-    }
-    
-    t1 = mpCs05EfcUnit;
-    if (t1 != nullptr) {
-        t2 = reinterpret_cast<cEfcHandle**>(reinterpret_cast<char*>(t1) + 0x2510);
-        if (*t2 != nullptr &&
-            static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(*t2)) {
-            *reinterpret_cast<void**>(reinterpret_cast<char*>(*t2) + 0x60) = nullptr;
-            *t2 = nullptr;
-        }
-    }
-    
-    if (mpEfcBakuretsu != nullptr &&
-        static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcBakuretsu)) {
-        *reinterpret_cast<void**>(reinterpret_cast<char*>(mpEfcBakuretsu) + 0x60) = nullptr;
-        mpEfcBakuretsu = nullptr;
-    }
-}
-
-__attribute__((weak)) void cpJob03::setupJobData() {
-    DDON_STUB("cpJob03::setupJobData")
+__attribute__((weak)) void cpJob03::calcShotSpline() {
+    DDON_STUB("cpJob03::calcShotSpline")
     /* stub */
-}
-
-void cpJob03::setupJobDataSafeArea() {
-    if (mpHuman->getContextInterface().getSJobWork0() != 0) {
-        setIsJustShot(true);
-    }
-    u32 arrowNumMax = mpHuman->getContextInterface().getContextEquip().getArrowNum();
-    if (arrowNumMax == 0) {
-        arrowNumMax = 15;
-    }
-    u32 arrowNum = arrowNumMax;
-    s32 level = 0;
-    s32 param = 0;
-    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0029, level, param, 0)) {
-        arrowNum += param;
-    }
-    if (isJustShot()) {
-        arrowNum += 2;
-    }
-    setArrowNum(arrowNum);
-}
-
-void cpJob03::setupCustomData(u32 csId, u32 index) {
-    MT_CHAR tagId[64];
-    snprintf(tagId, 64ul, "job03_cs%02d", static_cast<int>(csId));
-    MT_CHAR shlId[64];
-    snprintf(shlId, 64ul, "RES_ID_SHL_JOB_03_CS_%02d_SRQR", static_cast<int>(csId));
-    if (mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u] != nullptr) {
-        mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u]->cResource::release();
-        mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u] = nullptr;
-        cResource* pRes = sArchiveManager::getInstance()->createRes(tagId, shlId, 1u, false);
-        if (pRes != nullptr) {
-            mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u] = static_cast<rSoundRequest*>(pRes);
-            pRes->addRef();
-            pRes->release();
-        }
-    } else {
-        cResource* pRes = sArchiveManager::getInstance()->createRes(tagId, shlId, 1u, false);
-        if (pRes != nullptr) {
-            mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u] = static_cast<rSoundRequest*>(pRes);
-            pRes->addRef();
-            pRes->release();
-        }
-    }
 }
 
 void cpJob03::callbackCreateShl(uShlBase* pShl) {
@@ -541,6 +620,21 @@ void cpJob03::callbackCreateShl(uShlBase* pShl) {
 void cpJob03::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
+void cpJob03::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
+    u32 actNo = mpHuman->mGuardComponent.mpActMgr->getActionNo();
+    if (actNo != 4104 && actNo != 4105) {
+        return;
+    }
+    u32 lv = mpHuman->getCustomSkillLv(nHuman::CUSTOM_SKILL_ID_09);
+    if (lv == 0) {
+        return;
+    }
+    u32 adjustIndex = lv + 28;
+    f32 rate = mpHuman->getJobAdjustParam(adjustIndex) - 1.0f;
+    pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(static_cast<nObjCollision::SHRINK_DEFENCE_ADJ_TYPE>(0), rate);
+    pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(static_cast<nObjCollision::BLOW_DEFENCE_ADJ_TYPE>(0), rate);
+}
+
 void cpJob03::callbackAttack(cHitInfo* pHitInfo) {
     uDDOModel* t0 = pHitInfo->mpAtkModel;
     if (t0 == nullptr) {
@@ -559,59 +653,6 @@ void cpJob03::callbackAttack(cHitInfo* pHitInfo) {
         return;
     }
     nDDOUtility::requestOnTutorialFlg(14);
-}
-
-void cpJob03::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
-    u32 actNo = mpHuman->mGuardComponent.mpActMgr->getActionNo();
-    if (actNo != 4104 && actNo != 4105) {
-        return;
-    }
-    u32 lv = mpHuman->getCustomSkillLv(nHuman::CUSTOM_SKILL_ID_09);
-    if (lv == 0) {
-        return;
-    }
-    u32 adjustIndex = lv + 28;
-    f32 rate = mpHuman->getJobAdjustParam(adjustIndex) - 1.0f;
-    pHitInfo->mBlowShrinkDmInfo.addShrinkDefenceAdj(static_cast<nObjCollision::SHRINK_DEFENCE_ADJ_TYPE>(0), rate);
-    pHitInfo->mBlowShrinkDmInfo.addBlowDefenceAdj(static_cast<nObjCollision::BLOW_DEFENCE_ADJ_TYPE>(0), rate);
-}
-
-__attribute__((weak)) void cpJob03::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpJob03::makeShlDamageAttackInfo")
-    /* stub */
-}
-
-void cpJob03::callbackEquipJob(nCharacterData::EQUIP_SLOT_TYPE category) {
-    if (category == nCharacterData::EQUIP_SLOT_WEP_MAIN) {
-        u32 arrowNumMax = mpHuman->getContextInterface().getContextEquip().getArrowNum();
-        if (arrowNumMax == 0) {
-            arrowNumMax = 15;
-        }
-        setArrowNumMax(arrowNumMax);
-        u32 max = arrowNumMax;
-        s32 level = 0;
-        s32 param = 0;
-        if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0029, level, param, 0)) {
-            max += param;
-        }
-        if (isJustShot()) {
-            max += 2;
-        }
-        u32 arrowNum = getArrowNum();
-        if (arrowNum > max) {
-            arrowNum = max;
-        }
-        if (sArea::getInstance() != nullptr && !static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
-            if (arrowNum < max) {
-                arrowNum = max;
-            }
-        }
-        setArrowNum(arrowNum);
-    }
-}
-
-void cpJob03::callbackOcdSeal() {
-    mpHuman->getOcdCtrlPtr()->reqOcdCure(12292u);
 }
 
 void cpJob03::shotArrow(u32 num) {
@@ -645,74 +686,12 @@ void cpJob03::reloadBegin() {
     }
 }
 
-void cpJob03::reloadMove() {
-    if (!mpHuman->isMaster() || !mIsReloadCheck) {
-        return;
-    }
-    if (mReloadType == RELOAD_TYPE_NONE) {
-        bool padReload = false;
-        if (sInputManager::getInstance()->getInputMode() == 0) {
-            padReload = mpHuman->getInputPtr()->mBtnInfo.trg.touch;
-        }
-        if (mpHuman->checkEnableMenuUIAct() && (mpHuman->getInputPtr()->mBtnInfo.trg.special0 || mpHuman->getInputPtr()->mBtnInfo.trg.special1 || padReload)) {
-            if (isActiveReloadTime()) {
-                if (mpHuman->isMyPlayer()) {
-                    nDDOUtility::requestOnTutorialFlg(60);
-                }
-                s32 level, dummy;
-                if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0031, level, dummy, 0)) {
-                    mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_JOB, 9, level, false);
-                }
-                rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_CATEGORY_COMMON);
-                sEffectExt::EfcParam param;
-                param.setParent(mpHuman, -1);
-                static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 4, 2, param, mpHuman);
-                if (isJustReloadTime()) {
-                    mReloadType = RELOAD_TYPE_JUST;
-                    setIsJustShot(true);
-                    mpHuman->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
-                    if (mpHuman->isMyPlayer()) {
-                        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 101, mpHuman, mpHuman, -1);
-                    }
-                } else {
-                    mReloadType = RELOAD_TYPE_ACTIVE;
-                    uWeapon* pWpn = mpHuman->mpEquip->getWeapon(cpEquip::WEAPON_MAIN);
-                    if (pWpn != nullptr) {
-                        pWpn->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
-                    }
-                    pWpn = mpHuman->mpEquip->getWeapon(cpEquip::WEAPON_MAIN2);
-                    if (pWpn != nullptr) {
-                        pWpn->requestOutline(sEffectExt::OUTLINE_CS_JUSTRELOAD);
-                    }
-                    if (mpHuman->isMyPlayer()) {
-                        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 100, mpHuman, mpHuman, -1);
-                    }
-                }
-            } else {
-                mReloadType = RELOAD_TYPE_FAILED;
-                mReloadTimeMax += mpHuman->getJobAdjustParam(10);
-                if (mpHuman->isMyPlayer()) {
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 102, mpHuman, mpHuman, -1);
-                }
-            }
-        }
-    }
-    mReloadTime += mpHuman->getDeltaTime();
-    switch (mReloadType) {
-    case RELOAD_TYPE_NONE:
-    case RELOAD_TYPE_FAILED:
-        if (mReloadTime >= mReloadTimeMax) {
-            mIsReloadEnd = true;
-        }
-        break;
-    case RELOAD_TYPE_NORMAL:
-    case RELOAD_TYPE_ACTIVE:
-    case RELOAD_TYPE_JUST:
-        mIsReloadEnd = true;
-        break;
-    }
-    if (mIsReloadEnd) {
-        reloadEnd();
+void cpJob03::setIsJustShot(bool flag) {
+    mIsJustShot = flag;
+    if (flag) {
+        cContextInterface::setSJobWork0(mpHuman->mContextInterface.mpContextInstance, 1);
+    } else {
+        cContextInterface::setSJobWork0(mpHuman->mContextInterface.mpContextInstance, 0);
     }
 }
 
@@ -729,15 +708,6 @@ void cpJob03::reloadEnd() {
         arrowNum += param;
     }
     setArrowNum(arrowNum);
-}
-
-void cpJob03::setIsJustShot(bool flag) {
-    mIsJustShot = flag;
-    if (flag) {
-        cContextInterface::setSJobWork0(mpHuman->mContextInterface.mpContextInstance, 1);
-    } else {
-        cContextInterface::setSJobWork0(mpHuman->mContextInterface.mpContextInstance, 0);
-    }
 }
 
 void cpJob03::changeArrowType() {
@@ -781,6 +751,93 @@ u32 cpJob03::getArrowType(u32 uId) {
         return convArrowTypeFromId(uId);
     }
     return 0;
+}
+
+u32 cpJob03::getArrowId(u32 arrowType) {
+    switch (arrowType - 1u) {
+        case 0:
+        {
+            return 9858;
+        }
+        case 1:
+        {
+            return 9859;
+        }
+        case 2:
+        {
+            return 9860;
+        }
+        case 3:
+        {
+            return 9861;
+        }
+        case 4:
+        {
+            return 9862;
+        }
+        default:
+        {
+            return 0;
+        }
+    }
+}
+
+u32 cpJob03::convArrowTypeFromId(u32 id) {
+    switch (id - 9858u) {
+        case 0:
+        {
+            return 1;
+        }
+        case 1:
+        {
+            return 2;
+        }
+        case 2:
+        {
+            return 3;
+        }
+        case 3:
+        {
+            return 4;
+        }
+        case 4:
+        {
+            return 5;
+        }
+        default:
+        {
+            return 0;
+        }
+    }
+}
+
+__attribute__((weak)) void cpJob03::setupJobData() {
+    DDON_STUB("cpJob03::setupJobData")
+    /* stub */
+}
+
+void cpJob03::setupCustomData(u32 csId, u32 index) {
+    MT_CHAR tagId[64];
+    snprintf(tagId, 64ul, "job03_cs%02d", static_cast<int>(csId));
+    MT_CHAR shlId[64];
+    snprintf(shlId, 64ul, "RES_ID_SHL_JOB_03_CS_%02d_SRQR", static_cast<int>(csId));
+    if (mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u] != nullptr) {
+        mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u]->cResource::release();
+        mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u] = nullptr;
+        cResource* pRes = sArchiveManager::getInstance()->createRes(tagId, shlId, 1u, false);
+        if (pRes != nullptr) {
+            mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u] = static_cast<rSoundRequest*>(pRes);
+            pRes->addRef();
+            pRes->release();
+        }
+    } else {
+        cResource* pRes = sArchiveManager::getInstance()->createRes(tagId, shlId, 1u, false);
+        if (pRes != nullptr) {
+            mpCstmSkillShlSeList.elems[(index <= 3u) ? index : 0u] = static_cast<rSoundRequest*>(pRes);
+            pRes->addRef();
+            pRes->release();
+        }
+    }
 }
 
 void cpJob03::setKeepAdjustSpecialArrow(u32 arrowType) {
@@ -830,90 +887,6 @@ void cpJob03::setKeepAdjustSpecialArrow(u32 arrowType) {
     }
 }
 
-u32 cpJob03::convArrowTypeFromId(u32 id) {
-    switch (id - 9858u) {
-        case 0:
-        {
-            return 1;
-        }
-        case 1:
-        {
-            return 2;
-        }
-        case 2:
-        {
-            return 3;
-        }
-        case 3:
-        {
-            return 4;
-        }
-        case 4:
-        {
-            return 5;
-        }
-        default:
-        {
-            return 0;
-        }
-    }
-}
-
-u32 cpJob03::getArrowId(u32 arrowType) {
-    switch (arrowType - 1u) {
-        case 0:
-        {
-            return 9858;
-        }
-        case 1:
-        {
-            return 9859;
-        }
-        case 2:
-        {
-            return 9860;
-        }
-        case 3:
-        {
-            return 9861;
-        }
-        case 4:
-        {
-            return 9862;
-        }
-        default:
-        {
-            return 0;
-        }
-    }
-}
-
-__attribute__((weak)) void cpJob03::useSpecialArrow(u32 useNum) {
-    DDON_STUB("cpJob03::useSpecialArrow")
-    /* stub */
-}
-
-void cpJob03::clearCS14RendaInfo() {
-    mCS14StartRenda = false;
-    mCS14StartTurn = false;
-    mCS14RendaLv = 0;
-    mCS14RendaCount = 0;
-    mCS14RendaRemainTime = 0.0f;
-}
-
-void cpJob03::updateCS14RendaInfo(bool renda_start, bool turn_start, u32 lv, u32 count, f32 timer) {
-    mCS14StartRenda = renda_start;
-    mCS14StartTurn = turn_start;
-    mCS14RendaLv = lv;
-    mCS14RendaCount = count;
-    mCS14RendaRemainTime = timer;
-}
-
-__attribute__((weak)) void cpJob03::calcShotSpline() {
-    DDON_STUB("cpJob03::calcShotSpline")
-    /* stub */
-}
-
 void cpJob03::calcTargetLine(const MtVector3& base, MtVector3& target) {
     MtVector3 top, under;
     sCollision::Param Param(0x7FFFFFFF, 0x3FFFFFFF, nullptr, 0, 10, nullptr, true, 1, 0, true);
@@ -958,22 +931,6 @@ void cpJob03::calcTargetLine(const MtVector3& base, MtVector3& target) {
     }
 }
 
-void cpJob03::callbackCSChange() {
-    mpHuman->getOcdCtrlPtr()->reqOcdCure(12292u);
-}
-
-inline cpJob03::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpJob03::MyDTI cpJob03::DTI("cpJob03", &::cpJobBase::DTI, 832ul, 0u, 0u);
-
-MtObject* cpJob03::MyDTI::newInstance() const {
-    return new (16u) cpJob03;
-}
-
-const MtDTI& cpJob03::uLineCtrlUnit::getDTI() const {
-    return cpJob03::uLineCtrlUnit::DTI;
-}
-
 void cpJob03::uLineCtrlUnit::kill() {
     this->uDDOModel::kill();
     if (mpEfcHandle == nullptr) {
@@ -991,12 +948,152 @@ void cpJob03::uLineCtrlUnit::updateMatrix() {
     updateWorldMatrix();
 }
 
-inline cpJob03::uLineCtrlUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpJob03::callbackEquipJob(nCharacterData::EQUIP_SLOT_TYPE category) {
+    if (category == nCharacterData::EQUIP_SLOT_WEP_MAIN) {
+        u32 arrowNumMax = mpHuman->getContextInterface().getContextEquip().getArrowNum();
+        if (arrowNumMax == 0) {
+            arrowNumMax = 15;
+        }
+        setArrowNumMax(arrowNumMax);
+        u32 max = arrowNumMax;
+        s32 level = 0;
+        s32 param = 0;
+        if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0029, level, param, 0)) {
+            max += param;
+        }
+        if (isJustShot()) {
+            max += 2;
+        }
+        u32 arrowNum = getArrowNum();
+        if (arrowNum > max) {
+            arrowNum = max;
+        }
+        if (sArea::getInstance() != nullptr && !static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
+            if (arrowNum < max) {
+                arrowNum = max;
+            }
+        }
+        setArrowNum(arrowNum);
+    }
+}
 
-cpJob03::uLineCtrlUnit::MyDTI cpJob03::uLineCtrlUnit::DTI("cpJob03::uLineCtrlUnit", &::uDDOModel::DTI, 9504ul, 0u, 0u);
+void cpJob03::callbackOcdSeal() {
+    mpHuman->getOcdCtrlPtr()->reqOcdCure(12292u);
+}
 
-MtObject* cpJob03::uLineCtrlUnit::MyDTI::newInstance() const {
-    return new (16u) cpJob03::uLineCtrlUnit;
+void cpJob03::setupJobDataSafeArea() {
+    if (mpHuman->getContextInterface().getSJobWork0() != 0) {
+        setIsJustShot(true);
+    }
+    u32 arrowNumMax = mpHuman->getContextInterface().getContextEquip().getArrowNum();
+    if (arrowNumMax == 0) {
+        arrowNumMax = 15;
+    }
+    u32 arrowNum = arrowNumMax;
+    s32 level = 0;
+    s32 param = 0;
+    if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0029, level, param, 0)) {
+        arrowNum += param;
+    }
+    if (isJustShot()) {
+        arrowNum += 2;
+    }
+    setArrowNum(arrowNum);
+}
+
+void cpJob03::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    u32 adjUid = pHitInfo->mCommonInfo.mAtkAdjustUniqueId;
+    pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_ABILITY, mpHuman->getKeepAtkAdjustPtr()->getAtkRate(adjUid));
+    if (pHitInfo->mCommonInfo.mpAttackParam != nullptr && pHitInfo->mCommonInfo.mpAttackParam->mWork2 == 12) {
+        if (pHitInfo->mCommonInfo.mpDfdModel != nullptr) {
+            f32 rate = pHitInfo->mCommonInfo.mpDfdModel->getHpRate(0);
+            f32 adj;
+            if (rate > mpHuman->getJobAdjustParam(57)) {
+                adj = mpHuman->getJobAdjustParam(61);
+            } else if (rate < mpHuman->getJobAdjustParam(58)) {
+                adj = mpHuman->getJobAdjustParam(59);
+            } else {
+                adj = mpHuman->getJobAdjustParam(60);
+            }
+            pHitInfo->mHpDamageInfo.addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_ABILITY, adj);
+        }
+    }
+    if (pHitInfo->mCommonInfo.mpAttackParam != nullptr && pHitInfo->mCommonInfo.mpAttackParam->mWork2 == 14) {
+        f32 ajustRate = 1.0f;
+        switch (mCS14BeforeChargeLv) {
+            case 1:
+                ajustRate = mpHuman->getJobAdjustParam(67);
+                break;
+            case 2:
+                ajustRate = mpHuman->getJobAdjustParam(68);
+                break;
+            case 3:
+                ajustRate = mpHuman->getJobAdjustParam(69);
+                break;
+            case 4:
+                ajustRate = mpHuman->getJobAdjustParam(70);
+                break;
+        }
+        pHitInfo->mCommonInfo.mpAttackParam->mPhysAttackRate *= ajustRate;
+        pHitInfo->mBlowShrinkDmInfo.addShrinkAttackAdj(nObjCollision::SHRINK_ATTACK_ADJ_ABILITY, ajustRate - 1.0f);
+        pHitInfo->mBlowShrinkDmInfo.addDownAttackAdj(nObjCollision::DOWN_ATTACK_ADJ_ABILITY, ajustRate - 1.0f);
+        pHitInfo->mBlowShrinkDmInfo.addShakeAttackAdj(nObjCollision::SHAKE_ATTACK_ADJ_ABILITY, ajustRate - 1.0f);
+    }
+}
+
+void cpJob03::useSpecialArrow(u32 useNum) {
+    if (mpHuman == nullptr) {
+        return;
+    }
+    if (!mpHuman->isMaster()) {
+        return;
+    }
+    u32 arrowType = getArrowType(0);
+    if (arrowType == 0) {
+        return;
+    }
+    u32 arrowId = getArrowId(arrowType);
+    if (arrowId == 0) {
+        return;
+    }
+    if (mpHuman->isMyPlayer() && mpHuman->mpItemBag != nullptr) {
+        u32 uShortNum = 0;
+        if (getArrowNum() < useNum) {
+            useNum = getArrowNum();
+        }
+        s32 ticket = sItemManager::getInstance()->createUseItemList(mpHuman->mpItemBag, arrowId, useNum, &uShortNum, false);
+        if (ticket >= 0) {
+            mpHuman->mpItemBag->useItemsReq<sItemManager>(ticket, &sItemManager::callbackItemResult, mpHuman);
+        } else {
+            setShotArrowType(0);
+            return;
+        }
+    }
+    setKeepAdjustSpecialArrow(arrowType);
+    setShotArrowType(arrowType);
+}
+
+void cpJob03::updateCS14RendaInfo(bool renda_start, bool turn_start, u32 lv, u32 count, f32 timer) {
+    mCS14StartRenda = renda_start;
+    mCS14StartTurn = turn_start;
+    mCS14RendaLv = lv;
+    mCS14RendaCount = count;
+    mCS14RendaRemainTime = timer;
+}
+
+void cpJob03::callbackCSChange() {
+    mpHuman->getOcdCtrlPtr()->reqOcdCure(12292u);
+}
+
+const MtDTI& cpJob03::uLineCtrlUnit::getDTI() const {
+    return cpJob03::uLineCtrlUnit::DTI;
+}
+
+const MtDTI& cpJob03::getDTI() const {
+    return cpJob03::DTI;
 }
 
 template nDDOUtility::cRNSplineBase::stSplineData* nDDOUtility::cRNSpline<8>::getNodePtr();
@@ -1004,4 +1101,6 @@ template nDDOUtility::cRNSplineBase::stSplineData* nDDOUtility::cRNSpline<8>::ge
 template void nDDOUtility::cRNSpline<8>::addNode(const MtVector3&);
 
 template nDDOUtility::cRNSpline<8>::~cRNSpline();
+
+template sItemManager::stRequest* sItemManager::cItemBag::useItemsReq<sItemManager>(unsigned int, void(sItemManager::*)(void*), void*);
 

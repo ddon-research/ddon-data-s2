@@ -162,12 +162,16 @@ namespace nCaplink { class cUserBaseInfo; }
 namespace nCaplink { class cWebsocketServerInfo; }
 class sGUIExt;
 class uGUICaplinkChat;
+class uGUICaplinkFilter;
 class uGUICaplinkFriendList;
+class uGUICaplinkImageSelect;
 class uGUICaplinkMenuBase;
 class uGUICaplinkProfile;
+class uGUICaplinkProfileEdit;
 class uGUICaplinkTag;
 class uGUICaplinkTalk;
 class uGUICaplinkTopMenu;
+class uGUIInfo;
 
 // Declarations
 class sCaplinkManager;
@@ -194,12 +198,16 @@ class sCaplinkManager : public cSystem
 {
     friend class sGUIExt;
     friend class uGUICaplinkChat;
+    friend class uGUICaplinkFilter;
     friend class uGUICaplinkFriendList;
+    friend class uGUICaplinkImageSelect;
     friend class uGUICaplinkMenuBase;
     friend class uGUICaplinkProfile;
+    friend class uGUICaplinkProfileEdit;
     friend class uGUICaplinkTag;
     friend class uGUICaplinkTalk;
     friend class uGUICaplinkTopMenu;
+    friend class uGUIInfo;
 public:
     enum
     {
@@ -408,6 +416,7 @@ public:
 public:
     class cProfIconLoader : public cCaplinkObject
     {
+        friend class sCaplinkManager;
     public:
         class MyDTI;
     public:
@@ -1375,8 +1384,19 @@ inline sCaplinkManager::cChatJoin::cChatJoin() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCharSet.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "Protocol/PacketData/Server.h"
 #include "../../XFramework/cCaplinkContext.h"
+#include "cNetGameServer.h"
+#include "cNetLoginServer.h"
 #include "../../XFramework/cWebsocketClient.h"
+#include "../../XFramework/sNetwork.h"
+#include "sNetworkExt.h"
+
+template <int NUM>
+MT_CTSTR sCaplinkManager::cDate::makeStr(MtStringEx<NUM>& str) const {
+    str.format("%04d-%02d-%02d %02d:%02d:%02d", mYear, mMonth, mDay, mHour, mMin, mSec);
+    return str.ptr();
+}
 
 template <int NUM>
 MT_CTSTR sCaplinkManager::cDate::makeStrYMDHM(MtStringEx<NUM>& str) const {
@@ -1388,6 +1408,10 @@ MT_CTSTR sCaplinkManager::cDate::makeStrYMDHM(MtStringEx<NUM>& str) const {
 #include <string.h>
 inline void sCaplinkManager::applySavedDate(MtStringEx<21>& date) {
     date = mDateTemp;
+}
+
+inline void sCaplinkManager::clearChatMember() {
+    mChatMember.deleteAll(true);
 }
 
 inline void sCaplinkManager::convSJIStoUTF8(const MT_CHAR* pSrcSjis, MT_CHAR* pDstUtf8, u32 bufSizeUtf8) {
@@ -1421,8 +1445,21 @@ inline void sCaplinkManager::endReqFlag(u32 flag) {
     }
 }
 
+inline MT_CTSTR sCaplinkManager::getApiVersion() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetGameSettingPacket()->m_GameSetting.m_wstrCapLinkApiVerion.ptr();
+}
+
+inline const nCaplink::ChatGroupMemberListGetAns& sCaplinkManager::getChatGroupMemberListGetAns() {
+    // unproven
+    return this->mChatGroupMemberListGetAns;
+}
+
 inline const nCaplink::ChatGroupModifyAns& sCaplinkManager::getChatGroupModifyAns() {
     return mChatGroupModifyAns;
+}
+
+inline const nCaplink::cUserBaseInfo* sCaplinkManager::getChatListUserConst(u32 index) {
+    return getChatListUser(index);
 }
 
 inline const nCaplink::ContentAchievementListGetAns& sCaplinkManager::getContentAchievementListGetAns() {
@@ -1449,6 +1486,17 @@ inline const nCaplink::ContentInviteAns& sCaplinkManager::getContentInviteAns() 
     return mContentInviteAns;
 }
 
+inline const sCaplinkManager::cTagData* sCaplinkManager::getFreeTagData(u32 index) {
+    if (index < CAPLINK_FREE_TAG_MAX) {
+        return &mFreeTag[index];
+    }
+    return nullptr;
+}
+
+inline u32 sCaplinkManager::getFreeTagDisp() {
+    return mFreeTagDisp;
+}
+
 inline const nCaplink::FriendAttributeAns& sCaplinkManager::getFriendAttributeAns() {
     return mFriendAttributeAns;
 }
@@ -1466,6 +1514,10 @@ inline const nCaplink::FriendEntrySendAns& sCaplinkManager::getFriendEntrySendAn
     return mFriendEntrySendAns;
 }
 
+inline u32 sCaplinkManager::getFriendNum() {
+    return this->mFriendNum;
+}
+
 inline const sCaplinkManager::cFriendRecvData* sCaplinkManager::getFriendRecvData(u32 index) {
     return &mFriendRecv[index];
 }
@@ -1478,6 +1530,18 @@ inline const nCaplink::FriendTagFreeAns& sCaplinkManager::getFriendTagFreeAns() 
     return mFriendTagFreeAns;
 }
 
+inline MT_CTSTR sCaplinkManager::getFrontPath() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetGameSettingPacket()->m_GameSetting.m_wstrCapLinkServerVerion.ptr();
+}
+
+inline MT_CTSTR sCaplinkManager::getFrontUrl() {
+    return getUrl(14);
+}
+
+inline MT_CTSTR sCaplinkManager::getFrontUrls() {
+    return getUrl(15);
+}
+
 inline const sCaplinkManager::cGroupChatData* sCaplinkManager::getGroupChatData(u32 index) {
     if (index < mGroupChatData.size()) {
         return mGroupChatData[index];
@@ -1485,13 +1549,36 @@ inline const sCaplinkManager::cGroupChatData* sCaplinkManager::getGroupChatData(
     return nullptr;
 }
 
+inline const sCaplinkManager::cGroupChatData* sCaplinkManager::getGroupChatData(s8 id_type, MT_CTSTR unique_id) {
+    return getGroupChatData(getGroupChatIndex(id_type, unique_id));
+}
+
+inline MT_CTSTR sCaplinkManager::getMyUniqueId() {
+    return mMyProfile.mUniqueId.ptr();
+}
+
 inline const nCaplink::ReportAns& sCaplinkManager::getReportAns() {
     // unproven
     return mReportAns;
 }
 
+inline MT_CTSTR sCaplinkManager::getUrl(u32 type) {
+    const CLoginSetting& setting = static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getGetGameSettingPacket()->m_LoginSetting;
+    for (u32 i = 0; i < setting.m_UrlInfoList.length(); i++) {
+        const CDataURLInfo* pInfo = setting.m_UrlInfoList[i];
+        if (pInfo != nullptr && pInfo->m_unType == type) {
+            return pInfo->m_wstrUrl.ptr();
+        }
+    }
+    return "";
+}
+
 inline const nCaplink::UserSearchAns& sCaplinkManager::getUserSearchAns() {
     return mUserSearchAns;
+}
+
+inline void sCaplinkManager::initChatGroupMemberList() {
+    mChatGroupListGetAns.init();
 }
 
 inline void sCaplinkManager::initContentAchievementList() {
@@ -1502,12 +1589,91 @@ inline void sCaplinkManager::initContentAchievementRelation() {
     mContentAchievementRelationGetAns.init();
 }
 
+inline void sCaplinkManager::initData() {
+    if (mIsFirstBoot) {
+        resetDate();
+        resetList();
+        mUpdateFlag = 0;
+        mNextNotifyTime = MtTime(0);
+    }
+}
+
 inline bool sCaplinkManager::isCompleteRequest() {
     return !mIsConnection || (mListener.mLength == 0 && mUpdateFlag == 0 && mRnoMain == RNO_MAIN_WAIT);
 }
 
+inline bool sCaplinkManager::isContentDisp(u32 index) {
+    return mContentData[index]->mIsDisp;
+}
+
+inline bool sCaplinkManager::isFreeTagDisp(u32 index) {
+    return (mFreeTagDisp & (1 << index)) != 0;
+}
+
+inline bool sCaplinkManager::isFriendAttrDisp(u32 attr) {
+    return (mFriendAttrDisp & (1 << attr)) != 0;
+}
+
+inline bool sCaplinkManager::isInfoFriendConsent() {
+    return mIsInfoFriendConsent;
+}
+
+inline bool sCaplinkManager::isInfoFriendModify() {
+    return mIsInfoFriendModify;
+}
+
+inline bool sCaplinkManager::isInfoFriendOnline() {
+    return mIsInfoFriendOnline;
+}
+
+inline bool sCaplinkManager::isInfoFriendRequest() {
+    return mIsInfoFriendRequest;
+}
+
+inline bool sCaplinkManager::isInfoInvite() {
+    return mIsInfoInvite;
+}
+
+inline bool sCaplinkManager::isInfoMessage() {
+    return mIsInfoMessage;
+}
+
+inline bool sCaplinkManager::isInfoNewChat() {
+    return mIsInfoNewChat;
+}
+
+inline bool sCaplinkManager::isLogin() {
+    return mIsLogin;
+}
+
+inline bool sCaplinkManager::isMaintenanceNow() {
+    return mIsMaintenanceNow;
+}
+
+inline bool sCaplinkManager::isNoticeMaintenance() {
+    return mIsMaintenance && !mIsMaintenanceNow;
+}
+
 inline bool sCaplinkManager::isReqDispError(u32 flag) {
     return (mUpdateDispError & (1 << flag)) != 0;
+}
+
+inline void sCaplinkManager::reqContentListUpdate(bool isDispError) {
+    setReqFlag(REQ_FLAG_GET_CONTENT, isDispError);
+}
+
+inline void sCaplinkManager::reqMyProf(bool isDispError) {
+    setReqFlag(REQ_FLAG_GET_PROF, isDispError);
+}
+
+inline void sCaplinkManager::saveDate() {
+    MtTime time = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
+    cDate now(time);
+    now.makeStr(mDateTemp);
+}
+
+inline void sCaplinkManager::setConnection(bool flag) {
+    mIsConnection = flag;
 }
 
 inline void sCaplinkManager::setContentDisp(u32 index, bool isDisp) {
@@ -1540,8 +1706,20 @@ inline void sCaplinkManager::setFriendAttrDisp(u32 attr, bool isDisp) {
     }
 }
 
+inline void sCaplinkManager::setMaintenanceNow(bool flag) {
+    mIsMaintenanceNow = flag;
+}
+
 inline void sCaplinkManager::setReqDispError(u32 flag) {
     mIsNoDispError = !isReqDispError(flag);
+}
+
+inline void sCaplinkManager::updateProfIcon() {
+    if (mProfIconLoader.length() != 0) {
+        if (mProfIconLoader[0]->update()) {
+            mProfIconLoader.erase(0);
+        }
+    }
 }
 
 inline sCaplinkManager::cCaplinkListenerQueue::cCaplinkListenerQueue(nCaplink::ContextListener* pListener, sCaplinkManager::CALLBACK_FUNC pCallback, bool isNoDispError) : mpListener(pListener), mpCallback(pCallback), mErrorDialogHandle(0xffffffff), mRno(0), mIsNoDispError(isNoDispError) {
@@ -1549,6 +1727,26 @@ inline sCaplinkManager::cCaplinkListenerQueue::cCaplinkListenerQueue(nCaplink::C
 
 inline void* sCaplinkManager::cCaplinkListenerQueue::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cCaplinkListenerQueue::DTI)->memAlloc(sz, align, ::sCaplinkManager::cCaplinkListenerQueue::DTI.::MtDTI::getID());
+}
+
+inline bool sCaplinkManager::cCaplinkWebsocketListener::isConnected() {
+    return mIsConnected;
+}
+
+inline bool sCaplinkManager::cCaplinkWebsocketListener::isError() {
+    return mIsError;
+}
+
+inline bool sCaplinkManager::cCaplinkWebsocketListener::isRegistDevice() {
+    return mIsRegistDevice;
+}
+
+inline void sCaplinkManager::cCaplinkWebsocketListener::offRegistDevice() {
+    mIsRegistDevice = false;
+}
+
+inline void sCaplinkManager::cCaplinkWebsocketListener::resetFlag() {
+    mIsConnected = false; mIsError = false; mIsRegistDevice = false;
 }
 
 inline sCaplinkManager::cChatInfo::cChatInfo() : mChatId(0), mUserIndex(0), mDate(), mMessage(), mIsSystem(false) {
@@ -1563,6 +1761,10 @@ inline void* sCaplinkManager::cChatInfo::operator new(size_t sz, u32 align) {
 }
 
 inline sCaplinkManager::cChatJoin::cChatJoin(s32 id, bool join) : mChatId(id), mIsJoin(join) {
+}
+
+inline sCaplinkManager::cChatMessageParser::cChatMessageParser(MT_CTSTR pMessage) : mFlag(FLAG_NUM), mGroupSkinId(-1), mIsResign(0) {
+    parse(pMessage);
 }
 
 inline MtAllocator* sCaplinkManager::cContentData::getAllocator() {
@@ -1581,6 +1783,10 @@ inline sCaplinkManager::cDate::cDate(const sCaplinkManager::cDate& date) {
     copy(date);
 }
 
+inline sCaplinkManager::cDate::cDate(MtTime& t) {
+    copy(t);
+}
+
 inline void sCaplinkManager::cDate::copy(const sCaplinkManager::cDate& date) {
     mYear = date.mYear;
     mMonth = date.mMonth;
@@ -1593,6 +1799,10 @@ inline void sCaplinkManager::cDate::copy(const sCaplinkManager::cDate& date) {
 inline u64 sCaplinkManager::cDate::getSortVal() const {
     // unproven
     return static_cast<u64>(mSec) | (static_cast<u64>(mMin) << 8) | (static_cast<u64>(mHour) << 16) | (static_cast<u64>(mDay) << 24) | (static_cast<u64>(mMonth) << 32) | (static_cast<u64>(mYear) << 40);
+}
+
+inline void sCaplinkManager::cDate::operator=(const sCaplinkManager::cDate& date) {
+    copy(date);
 }
 
 inline void sCaplinkManager::cDate::operator=(MT_CTSTR date) {
@@ -1616,6 +1826,22 @@ __attribute__((used)) inline void sCaplinkManager::cDate::set(MT_CTSTR date) {
     mSec = atoi(temp);
 }
 
+inline void sCaplinkManager::cFriendData::copy(const sCaplinkManager::cFriendData& data) {
+    snprintf(mUniqueId, sizeof(mUniqueId), "%s", data.mUniqueId);
+    snprintf(mName, sizeof(mName), "%s", data.mName);
+    mAccordAt = data.mAccordAt;
+    mContent = data.mContent;
+    mFreeTag = data.mFreeTag;
+    mFlag = data.mFlag;
+    mIconIndex = data.mIconIndex;
+    mPrivacy = data.mPrivacy;
+    mAttribute = data.mAttribute;
+}
+
+inline void sCaplinkManager::cFriendData::operator=(const sCaplinkManager::cFriendData& data) {
+    copy(data);
+}
+
 inline void sCaplinkManager::cFriendData::reset() {
     mContent.clear();
     mFreeTag = 0;
@@ -1627,6 +1853,21 @@ inline void sCaplinkManager::cFriendData::reset() {
     memset(mName, 0, sizeof(mName));
 }
 
+inline void sCaplinkManager::cFriendData::setFlag(u32 flag, bool isOn) {
+    if (isOn) {
+        mFlag |= 1 << flag;
+    } else {
+        mFlag &= ~(1 << flag);
+    }
+}
+
+inline void sCaplinkManager::cFriendRecvData::reset() {
+    mIconIndex = INVALID_PROF_ICON_INDEX;
+    memset(mUniqueId, 0, sizeof(mUniqueId));
+    memset(mNickname, 0, sizeof(mNickname));
+    memset(mMessage, 0, sizeof(mMessage));
+}
+
 inline sCaplinkManager::cGroupChatData::cGroupChatData() : mUpdatedAt(), mGroupSkinId(0), mLastChatId(0), mReadChatId(0), mMemberTotal(0), mMemberLimit(0), mOwnerIconIndex(INVALID_PROF_ICON_INDEX), mIdType(0), mStatus(0) {
     memset(mId, 0, sizeof(mId));
     memset(mGroupName, 0, sizeof(mGroupName));
@@ -1634,9 +1875,29 @@ inline sCaplinkManager::cGroupChatData::cGroupChatData() : mUpdatedAt(), mGroupS
     memset(mOwnerNickname, 0, sizeof(mOwnerNickname));
 }
 
+inline void sCaplinkManager::cGroupChatData::copy(const sCaplinkManager::cGroupChatData& data) {
+    snprintf(mId, sizeof(mId), "%s", data.mId);
+    snprintf(mGroupName, sizeof(mGroupName), "%s", data.mGroupName);
+    snprintf(mOwnerUniqueId, sizeof(mOwnerUniqueId), "%s", data.mOwnerUniqueId);
+    snprintf(mOwnerNickname, sizeof(mOwnerNickname), "%s", data.mOwnerNickname);
+    mOwnerIconIndex = data.mOwnerIconIndex;
+    mUpdatedAt = data.mUpdatedAt;
+    mGroupSkinId = data.mGroupSkinId;
+    mLastChatId = data.mLastChatId;
+    mReadChatId = data.mReadChatId;
+    mMemberTotal = data.mMemberTotal;
+    mMemberLimit = data.mMemberLimit;
+    mIdType = data.mIdType;
+    mStatus = data.mStatus;
+}
+
 inline MtAllocator* sCaplinkManager::cGroupChatData::getAllocator() {
     // unproven
     return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void sCaplinkManager::cGroupChatData::operator=(const sCaplinkManager::cGroupChatData& data) {
+    copy(data);
 }
 
 inline sCaplinkManager::cIconUrl::cIconUrl(s32 id, s16 category, s16 type, MT_CTSTR url) : mUrl() {
@@ -1670,20 +1931,7 @@ inline void sCaplinkManager::cIconUrl::set(s32 id, s16 category, s16 type, MT_CT
     }
 }
 
-inline sCaplinkManager::cProfIconLoader::cProfIconLoader(s32 id, MT_CTSTR url) : mpImage(nullptr), mImageSize(0), mHandle(0), mId(id) {
-    if (url == nullptr) {
-        mURL.mStr[0] = 0;
-        mURL.mLength = 0;
-    } else if (mURL.mStr != url) {
-        s32 len = strlen(url);
-        mURL.mLength = len <= 256 ? len : 256;
-        if (mURL.mLength != 0) {
-            memcpy(mURL.mStr, url, mURL.mLength);
-            mURL.mStr[mURL.mLength] = 0;
-        } else {
-            mURL.mStr[0] = 0;
-        }
-    }
+inline sCaplinkManager::cProfIconLoader::cProfIconLoader(s32 id, MT_CTSTR url) : mURL(url), mpImage(nullptr), mImageSize(0), mHandle(0), mId(id) {
 }
 
 inline MtAllocator* sCaplinkManager::cProfIconLoader::getAllocator() {
@@ -1692,6 +1940,40 @@ inline MtAllocator* sCaplinkManager::cProfIconLoader::getAllocator() {
 
 inline void* sCaplinkManager::cProfIconLoader::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::sCaplinkManager::cProfIconLoader::DTI.::MtDTI::getID());
+}
+
+inline void sCaplinkManager::cProfile::copy(const sCaplinkManager::cProfile& prof) {
+    // unproven
+    mUniqueId = prof.mUniqueId;
+    mNickname = prof.mNickname;
+    mIconUrl = prof.mIconUrl;
+    mComment = prof.mComment;
+    mIconIndex = prof.mIconIndex;
+    mProfilePrivacy = prof.mProfilePrivacy;
+    mCaptalkPrivacy = prof.mCaptalkPrivacy;
+    mFindSearch = prof.mFindSearch;
+    mContentVisible = prof.mContentVisible;
+    mOnlinePrivacy = prof.mOnlinePrivacy;
+    mNotifyAll = prof.mNotifyAll;
+    mNotifyProfile = prof.mNotifyProfile;
+    mNotifyFriend = prof.mNotifyFriend;
+    mNotifyTimeline = prof.mNotifyTimeline;
+    mNotifyChat = prof.mNotifyChat;
+    mNotifyInvite = prof.mNotifyInvite;
+    mNotifyMorning = prof.mNotifyMorning;
+    mNotifyAfternoon = prof.mNotifyAfternoon;
+    mNotifyEvening = prof.mNotifyEvening;
+    mNotifyMidnight = prof.mNotifyMidnight;
+}
+
+inline void sCaplinkManager::cProfile::operator=(const sCaplinkManager::cProfile& prof) {
+    // unproven
+    copy(prof);
+}
+
+inline void sCaplinkManager::cTagData::reset() {
+    memset(mTagName, 0, sizeof(mTagName));
+    mTagId = 0;
 }
 
 inline MtAllocator* sCaplinkManager::getAllocator() {

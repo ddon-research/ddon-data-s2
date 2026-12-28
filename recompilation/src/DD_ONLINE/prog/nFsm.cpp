@@ -27,12 +27,16 @@
 #define DDON_STUB(name)
 #endif
 
+inline nFsm::cCameraCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nFsm::cCameraCtrl::MyDTI nFsm::cCameraCtrl::DTI("nFsm::cCameraCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
+
 f32 nFsm::getDeltaSec() {
     return sMain::getInstance()->mDeltaTime / sMain::getInstance()->mFps;
 }
 
-const MtDTI& nFsm::cCameraCtrl::getDTI() const {
-    return nFsm::cCameraCtrl::DTI;
+MtObject* nFsm::cCameraCtrl::MyDTI::newInstance() const {
+    return new (16u) cCameraCtrl;
 }
 
 void* nFsm::cCameraCtrl::operator new(size_t sz, u32 align) {
@@ -81,108 +85,49 @@ void nFsm::cCameraCtrl::end() {
 }
 
 void nFsm::cCameraCtrl::move() {
-    // Approximate from the ELF
-    if (mRno0 == 0) {
+    if (mRno0 == R0_NONE) {
         return;
     }
-    if (::sArea::getInstance()->mpArea[2] == nullptr) {
+    if (sArea::getInstance()->getArea(2) == nullptr) {
         return;
     }
-    if (::sEventManager::getInstance() == nullptr) {
+    if (sEventManager::getInstance() == nullptr) {
         return;
     }
-    if (mCamRes != 0) {
-        if (::sEventManager::getInstance()->getEventCameraParam(mCamId) == nullptr) {
-            mRno0 = 3;
-            mRno1 = 0;
-        } else {
-            uCameraGame* t0 = static_cast<sCameraExt*>(::sCamera::getInstance())->getGameCamera();
-            if (t0 != nullptr) {
-                if (t0->isInitial()) {
-                    if (mRno0 != 3) {
-                        if (mRno0 == 2) {
-                            if (mPlStopTimer > 0.0f) {
-                                if (!mIsCameraEnemy) {
-                                    mPlStopTimer = mPlStopTimer - (::sMain::getInstance()->mDeltaTime / ::sMain::getInstance()->mFps);
-                                    if (mPlStopTimer > 0.0f) {
-                                        moveUpdate();
-                                    } else {
-                                        if (moveUpdate()) {
-                                            mRno0 = 3;
-                                            mRno1 = 0;
-                                        }
-                                    }
-                                } else {
-                                    if (moveUpdate()) {
-                                        mRno0 = 3;
-                                        mRno1 = 0;
-                                    }
-                                }
-                            } else {
-                                if (moveUpdate()) {
-                                    mRno0 = 3;
-                                    mRno1 = 0;
-                                }
-                            }
-                        } else {
-                            if (mRno0 == 1) {
-                                mRno0 = 2;
-                                mRno1 = 0;
-                            }
-                        }
-                    } else {
-                        mRno0 = 0;
-                        mRno1 = 0;
-                    }
-                }
-            }
+    if (mCamRes == 0) {
+        if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getCameraParamEvt(mCamId) == nullptr) {
+            setRno0(R0_END, 0);
+            return;
         }
     } else {
-        if (static_cast<aStage*>(::sArea::getInstance()->mpArea[2])->getCameraParamEvt(mCamId) != nullptr) {
-            uCameraGame* t0 = static_cast<sCameraExt*>(::sCamera::getInstance())->getGameCamera();
-            if (t0 != nullptr) {
-                if (t0->isInitial()) {
-                    if (mRno0 != 3) {
-                        if (mRno0 == 2) {
-                            if (mPlStopTimer > 0.0f) {
-                                if (!mIsCameraEnemy) {
-                                    mPlStopTimer = mPlStopTimer - (::sMain::getInstance()->mDeltaTime / ::sMain::getInstance()->mFps);
-                                    if (mPlStopTimer > 0.0f) {
-                                        moveUpdate();
-                                    } else {
-                                        if (moveUpdate()) {
-                                            mRno0 = 3;
-                                            mRno1 = 0;
-                                        }
-                                    }
-                                } else {
-                                    if (moveUpdate()) {
-                                        mRno0 = 3;
-                                        mRno1 = 0;
-                                    }
-                                }
-                            } else {
-                                if (moveUpdate()) {
-                                    mRno0 = 3;
-                                    mRno1 = 0;
-                                }
-                            }
-                        } else {
-                            if (mRno0 == 1) {
-                                mRno0 = 2;
-                                mRno1 = 0;
-                            }
-                        }
-                    } else {
-                        mRno0 = 0;
-                        mRno1 = 0;
-                    }
-                }
-            }
-        } else {
-            mRno0 = 3;
-            mRno1 = 0;
+        if (sEventManager::getInstance()->getEventCameraParam(mCamId) == nullptr) {
+            setRno0(R0_END, 0);
+            return;
         }
+    }
+    if (getTargetCamera() == nullptr) {
+        return;
+    }
+    switch (getRno0()) {
+    case R0_START:
+        setRno0(R0_UPDATE, 0);
+        break;
+    case R0_UPDATE: {
+        bool isPlStop = false;
+        if (mPlStopTimer > 0.0f && !mIsCameraEnemy) {
+            mPlStopTimer -= sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+            if (mPlStopTimer > 0.0f) {
+                isPlStop = true;
+            }
+        }
+        if (moveUpdate() && !isPlStop) {
+            setRno0(R0_END, 0);
+        }
+        break;
+    }
+    case R0_END:
+        setRno0(R0_NONE, 0);
+        break;
     }
 }
 
@@ -275,11 +220,7 @@ MtUI* nFsm::cCameraCtrl::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
 
-inline nFsm::cCameraCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nFsm::cCameraCtrl::MyDTI nFsm::cCameraCtrl::DTI("nFsm::cCameraCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* nFsm::cCameraCtrl::MyDTI::newInstance() const {
-    return new (16u) cCameraCtrl;
+const MtDTI& nFsm::cCameraCtrl::getDTI() const {
+    return nFsm::cCameraCtrl::DTI;
 }
 

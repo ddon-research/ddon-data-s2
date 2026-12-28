@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateTraningRoom::getDTI() const {
-    return cTalkStateTraningRoom::DTI;
+inline cTalkStateTraningRoom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateTraningRoom::MyDTI cTalkStateTraningRoom::DTI("cTalkStateTraningRoom", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateTraningRoom::MyDTI::newInstance() const {
+    return new (16u) cTalkStateTraningRoom;
 }
 
 void* cTalkStateTraningRoom::operator new(size_t sz, u32 align) {
@@ -74,11 +78,7 @@ cTalkStateTraningRoom::~cTalkStateTraningRoom() {
 void cTalkStateTraningRoom::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateTraningRoom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateTraningRoom::MyDTI cTalkStateTraningRoom::DTI("cTalkStateTraningRoom", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateTraningRoom::MyDTI::newInstance() const {
-    return new (16u) cTalkStateTraningRoom;
+const MtDTI& cTalkStateTraningRoom::getDTI() const {
+    return cTalkStateTraningRoom::DTI;
 }
 

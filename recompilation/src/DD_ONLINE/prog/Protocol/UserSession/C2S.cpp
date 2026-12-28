@@ -60,8 +60,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_ACHIEVEMENT_REWARD_RECEIVE_R
     return {};
 }
 
-static auto ddon_emit_0x01a348d0 __attribute__((used)) = &nUserSession::CPacket_C2S_ACTIVATE_JOB_ORDER_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_ADD_BLACK_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_ADD_BLACK_LIST_REQ::ReadPacket")
     return {};
@@ -87,14 +85,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_AREA_RANK_UP_REQ::ReadPacket
     return {};
 }
 
-static auto ddon_emit_0x01a35640 __attribute__((used)) = &nUserSession::CPacket_C2S_AREA_WARP_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_BAZAAR_CANCEL_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_BAZAAR_CANCEL_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a32ca0 __attribute__((used)) = &nUserSession::CPacket_C2S_BAZAAR_EXHIBIT_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_BAZAAR_EXHIBIT_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_BAZAAR_EXHIBIT_REQ::ReadPacket")
@@ -121,8 +115,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_INFO_REQ::Re
     return {};
 }
 
-static auto ddon_emit_0x01a32d70 __attribute__((used)) = &nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ::ReadPacket")
     return {};
@@ -132,8 +124,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_
     DDON_STUB("nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a32b20 __attribute__((used)) = &nUserSession::CPacket_C2S_BAZAAR_PROCEEDS_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_BAZAAR_PROCEEDS_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_BAZAAR_PROCEEDS_REQ::ReadPacket")
@@ -149,8 +139,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_BAZAAR_RE_EXHIBIT_REQ::ReadP
     DDON_STUB("nUserSession::CPacket_C2S_BAZAAR_RE_EXHIBIT_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a32970 __attribute__((used)) = &nUserSession::CPacket_C2S_BOX_GACHA_BUY_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_BOX_GACHA_DRAW_INFO_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_BOX_GACHA_DRAW_INFO_REQ::ReadPacket")
@@ -171,8 +159,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_BUY_AREA_QUEST_HINT_REQ::Rea
     DDON_STUB("nUserSession::CPacket_C2S_BUY_AREA_QUEST_HINT_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a34e30 __attribute__((used)) = &nUserSession::CPacket_C2S_BUY_SHOP_GOODS_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_CANCEL_CRAFT_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_CANCEL_CRAFT_REQ::ReadPacket")
@@ -213,8 +199,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_CHANGE_JOB_REQ::ReadPacket(C
     DDON_STUB("nUserSession::CPacket_C2S_CHANGE_JOB_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a37820 __attribute__((used)) = &nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ::ReadPacket")
@@ -456,8 +440,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_CLAN_SETTING_UPDATE_REQ::Rea
     return {};
 }
 
-static auto ddon_emit_0x01a34640 __attribute__((used)) = &nUserSession::CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ::ReadPacket")
     return {};
@@ -482,8 +464,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_CLAN_UPDATE_REQ::ReadPacket(
     DDON_STUB("nUserSession::CPacket_C2S_CLAN_UPDATE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a3aaf0 __attribute__((used)) = &nUserSession::CPacket_C2S_CLIENT_CHALLENGE_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_CLIENT_CHALLENGE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_CLIENT_CHALLENGE_REQ::ReadPacket")
@@ -520,16 +500,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_CONSUME_STORAGE_ITEM_REQ::Re
     return {};
 }
 
-static auto ddon_emit_0x01a35780 __attribute__((used)) = &nUserSession::CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a35c50 __attribute__((used)) = &nUserSession::CPacket_C2S_CRAFT_SKILL_UP_REQ::WritePacket;
-
-static auto ddon_emit_0x01a35b90 __attribute__((used)) = &nUserSession::CPacket_C2S_CRAFT_TIME_SAVE_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_CREATE_MYPAWN_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_CREATE_MYPAWN_REQ::ReadPacket")
@@ -581,8 +555,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_DEBUG_PROB_DROP_CANCEL_SET::
     return {};
 }
 
-static auto ddon_emit_0x01a375f0 __attribute__((used)) = &nUserSession::CPacket_C2S_DEBUG_QUEST_FORCE_PROGRESS_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_DEBUG_QUEST_LAYOUT_FLAG_SET::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_DEBUG_QUEST_LAYOUT_FLAG_SET::ReadPacket")
     return {};
@@ -623,8 +595,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_DELETE_MYPAWN_REQ::ReadPacke
     return {};
 }
 
-static auto ddon_emit_0x01a372b0 __attribute__((used)) = &nUserSession::CPacket_C2S_DELIVER_ITEM_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_DELIVER_ITEM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_DELIVER_ITEM_REQ::ReadPacket")
     return {};
@@ -655,22 +625,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_END_RETURN_PREPARE_NOTICE::R
     return {};
 }
 
-static auto ddon_emit_0x01a36cc0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENEMY_BREAK_REGION_NTC::WritePacket;
-
-static auto ddon_emit_0x01a36e40 __attribute__((used)) = &nUserSession::CPacket_C2S_ENEMY_GROUP_ENTRY_NOTICE::WritePacket;
-
-static auto ddon_emit_0x01a36da0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENEMY_GROUP_LEAVE_NOTICE::WritePacket;
-
-static auto ddon_emit_0x01a36ee0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENEMY_KILL_REQ::WritePacket;
-
-static auto ddon_emit_0x01a34310 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_CREATE_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_CREATE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_CREATE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a33fa0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_ENTRY_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_ENTRY_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_ENTRY_REQ::ReadPacket")
@@ -707,8 +665,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_REQ::R
     return {};
 }
 
-static auto ddon_emit_0x01a33cc0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ::ReadPacket")
     return {};
@@ -719,8 +675,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ::
     return {};
 }
 
-static auto ddon_emit_0x01a34040 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LIST_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LIST_REQ::ReadPacket")
     return {};
@@ -730,8 +684,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ::
     DDON_STUB("nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a34270 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ::ReadPacket")
@@ -777,8 +729,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_FURNITURE_LIST_GET_REQ::Read
     DDON_STUB("nUserSession::CPacket_C2S_FURNITURE_LIST_GET_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a328b0 __attribute__((used)) = &nUserSession::CPacket_C2S_GACHA_BUY_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GACHA_BUY_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GACHA_BUY_REQ::ReadPacket")
@@ -865,8 +815,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_AREA_SUPPLY_INFO_REQ::Re
     return {};
 }
 
-static auto ddon_emit_0x01a34990 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_AREA_SUPPLY_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_AREA_SUPPLY_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_AREA_SUPPLY_REQ::ReadPacket")
     return {};
@@ -886,8 +834,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_BLACK_LIST_REQ::ReadPack
     DDON_STUB("nUserSession::CPacket_C2S_GET_BLACK_LIST_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a32a30 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ::ReadPacket")
@@ -924,8 +870,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_COMMUNICATION_SHORTCUT_L
     return {};
 }
 
-static auto ddon_emit_0x01a358d0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ::ReadPacket")
     return {};
@@ -946,21 +890,15 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_CRAFT_PRODUCT_INFO_REQ::
     return {};
 }
 
-static auto ddon_emit_0x01a36400 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CRAFT_PRODUCT_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ::ReadPacket")
     return {};
 }
 
-static auto ddon_emit_0x01a359f0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a35ae0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CRAFT_RECIPE_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_CRAFT_SETTING_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_CRAFT_SETTING_REQ::ReadPacket")
@@ -1027,10 +965,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ:
     return {};
 }
 
-static auto ddon_emit_0x01a367d0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_DROP_ITEM_LIST_REQ::WritePacket;
-
-static auto ddon_emit_0x01a36660 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_DROP_ITEM_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_DROP_ITEM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_DROP_ITEM_REQ::ReadPacket")
     return {};
@@ -1045,8 +979,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_END_CONTENTS_GROUP_REQ::
     DDON_STUB("nUserSession::CPacket_C2S_GET_END_CONTENTS_GROUP_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a37040 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_ENEMY_SET_LIST_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_EQUIP_PRESET_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_EQUIP_PRESET_LIST_REQ::ReadPacket")
@@ -1078,14 +1010,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_GAME_SETTING_REQ::ReadPa
     return {};
 }
 
-static auto ddon_emit_0x01a36b40 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_GATHERING_ITEM_LIST_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_GATHERING_ITEM_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_GATHERING_ITEM_LIST_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a369d0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_GATHERING_ITEM_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_GATHERING_ITEM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_GATHERING_ITEM_REQ::ReadPacket")
@@ -1117,16 +1045,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_INSTANT_KEY_VALUE_UL_REQ
     return {};
 }
 
-static auto ddon_emit_0x01a36c20 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_ITEM_SET_LIST_REQ::WritePacket;
-
-static auto ddon_emit_0x01a32690 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a324e0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ::ReadPacket")
@@ -1233,8 +1155,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_NORA_PAWN_LIST_REQ::Read
     return {};
 }
 
-static auto ddon_emit_0x01a373e0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ::ReadPacket")
     return {};
@@ -1269,8 +1189,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_ORB_GAIN_EXTEND_PARAM_RE
     DDON_STUB("nUserSession::CPacket_C2S_GET_ORB_GAIN_EXTEND_PARAM_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a38110 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_PARTY_PAWN_DATA_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ::ReadPacket")
@@ -1397,8 +1315,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_DATA_REQ
     return {};
 }
 
-static auto ddon_emit_0x01a38280 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ::ReadPacket")
     return {};
@@ -1453,8 +1369,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_REVIVE_POINT_REQ::ReadPa
     DDON_STUB("nUserSession::CPacket_C2S_GET_REVIVE_POINT_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a37500 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_REWARD_BOX_ITEM_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_REWARD_BOX_ITEM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_REWARD_BOX_ITEM_REQ::ReadPacket")
@@ -1535,8 +1449,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_STAY_PRICE_REQ::ReadPack
     DDON_STUB("nUserSession::CPacket_C2S_GET_STAY_PRICE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a37da0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ::ReadPacket")
@@ -1683,8 +1595,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_HP_RECOVERY_PAWN_COMPLETE_NO
     return {};
 }
 
-static auto ddon_emit_0x01a31f30 __attribute__((used)) = &nUserSession::CPacket_C2S_JOB_VALUE_SHOP_BUY_ITEM_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ::ReadPacket")
     return {};
@@ -1700,22 +1610,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ::
     return {};
 }
 
-static auto ddon_emit_0x01a371e0 __attribute__((used)) = &nUserSession::CPacket_C2S_LEADER_QUEST_PROGRESS_REQUEST_REQ::WritePacket;
-
-static auto ddon_emit_0x01a354e0 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_ABILITY_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_LEARN_NORMAL_SKILL_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_LEARN_NORMAL_SKILL_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a352c0 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_PAWN_ABILITY_REQ::WritePacket;
-
-static auto ddon_emit_0x01a35430 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ::WritePacket;
-
-static auto ddon_emit_0x01a35370 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_PAWN_SKILL_REQ::WritePacket;
-
-static auto ddon_emit_0x01a35590 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_SKILL_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ::ReadPacket")
@@ -1727,14 +1625,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_LOADING_GET_INFO_REQ::ReadPa
     return {};
 }
 
-static auto ddon_emit_0x01a3a680 __attribute__((used)) = &nUserSession::CPacket_C2S_LOBBY_CHAT_MSG_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_LOBBY_CHAT_MSG_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_LOBBY_CHAT_MSG_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a3a4c0 __attribute__((used)) = &nUserSession::CPacket_C2S_LOBBY_DATA_MSG_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_LOBBY_DATA_MSG_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_LOBBY_DATA_MSG_REQ::ReadPacket")
@@ -1750,8 +1644,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_LOBBY_LEAVE_REQ::ReadPacket(
     DDON_STUB("nUserSession::CPacket_C2S_LOBBY_LEAVE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a3aa40 __attribute__((used)) = &nUserSession::CPacket_C2S_LOGIN_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_LOGIN_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_LOGIN_REQ::ReadPacket")
@@ -1778,8 +1670,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_LOST_PAWN_REVIVE_REQ::ReadPa
     return {};
 }
 
-static auto ddon_emit_0x01a37f90 __attribute__((used)) = &nUserSession::CPacket_C2S_LOST_PAWN_WALLET_REVIVE_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_MAIL_DELETE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_MAIL_DELETE_REQ::ReadPacket")
     return {};
@@ -1805,8 +1695,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_MAIL_GET_TEXT_REQ::ReadPacke
     return {};
 }
 
-static auto ddon_emit_0x01a330a0 __attribute__((used)) = &nUserSession::CPacket_C2S_MAIL_SEND_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_MAIL_SEND_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_MAIL_SEND_REQ::ReadPacket")
     return {};
@@ -1817,14 +1705,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_MASTER_THROW_REQ::ReadPacket
     return {};
 }
 
-static auto ddon_emit_0x01a3a990 __attribute__((used)) = &nUserSession::CPacket_C2S_MOVE_IN_SERVER_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_MOVE_IN_SERVER_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_MOVE_IN_SERVER_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a37b30 __attribute__((used)) = &nUserSession::CPacket_C2S_MOVE_ITEM_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_MOVE_ITEM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_MOVE_ITEM_REQ::ReadPacket")
@@ -1911,8 +1795,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_PARTY_INVITE_REFUSE_REQ::Rea
     return {};
 }
 
-static auto ddon_emit_0x01a39c40 __attribute__((used)) = &nUserSession::CPacket_C2S_PARTY_INVITE_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_PARTY_INVITE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_PARTY_INVITE_REQ::ReadPacket")
     return {};
@@ -1937,8 +1819,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_PARTY_MEMBER_SET_VALUE_REQ::
     DDON_STUB("nUserSession::CPacket_C2S_PARTY_MEMBER_SET_VALUE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a39d00 __attribute__((used)) = &nUserSession::CPacket_C2S_PARTY_SEARCH_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_PARTY_SEARCH_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_PARTY_SEARCH_REQ::ReadPacket")
@@ -1989,8 +1869,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_D
     DDON_STUB("nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a32010 __attribute__((used)) = &nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ::ReadPacket")
@@ -2102,8 +1980,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_PLAY_START_TIMER_REQ::ReadPa
     return {};
 }
 
-static auto ddon_emit_0x01a36890 __attribute__((used)) = &nUserSession::CPacket_C2S_PL_TOUCH_OM_NOTICE::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_PRESENT_FOR_PARTNER_PAWN_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_PRESENT_FOR_PARTNER_PAWN_REQ::ReadPacket")
     return {};
@@ -2134,8 +2010,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_QUEST_ORDER_REQ::ReadPacket(
     return {};
 }
 
-static auto ddon_emit_0x01a376a0 __attribute__((used)) = &nUserSession::CPacket_C2S_QUEST_PROGRESS_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_QUICK_PARTY_CANCEL_NTC::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_QUICK_PARTY_CANCEL_NTC::ReadPacket")
     return {};
@@ -2156,23 +2030,15 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_QUICK_PARTY_REGISTER_QUEST_R
     return {};
 }
 
-static auto ddon_emit_0x01a39980 __attribute__((used)) = &nUserSession::CPacket_C2S_QUICK_PARTY_REGISTER_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_RANKING_BOARD_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_RANKING_BOARD_LIST_REQ::ReadPacket")
     return {};
 }
 
-static auto ddon_emit_0x01a32e50 __attribute__((used)) = &nUserSession::CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a32f40 __attribute__((used)) = &nUserSession::CPacket_C2S_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_REQ::WritePacket;
-
-static auto ddon_emit_0x01a32ff0 __attribute__((used)) = &nUserSession::CPacket_C2S_RANKING_DATA_RANK_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ::ReadPacket")
@@ -2224,8 +2090,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_RENTAL_PAWN_LOST_REQ::ReadPa
     return {};
 }
 
-static auto ddon_emit_0x01a381c0 __attribute__((used)) = &nUserSession::CPacket_C2S_RENT_REGISTERED_PAWN_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ::ReadPacket")
     return {};
@@ -2235,8 +2099,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ:
     DDON_STUB("nUserSession::CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a3a730 __attribute__((used)) = &nUserSession::CPacket_C2S_RESERVE_SERVER_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_RESERVE_SERVER_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_RESERVE_SERVER_REQ::ReadPacket")
@@ -2263,14 +2125,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SELL_ITEM_REQ::ReadPacket(CP
     return {};
 }
 
-static auto ddon_emit_0x01a39ba0 __attribute__((used)) = &nUserSession::CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a39a70 __attribute__((used)) = &nUserSession::CPacket_C2S_SEND_BINARY_MSG_NOTICE::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SEND_BINARY_MSG_NOTICE::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SEND_BINARY_MSG_NOTICE::ReadPacket")
@@ -2282,23 +2140,15 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SEND_LEADER_QUEST_ORDER_COND
     return {};
 }
 
-static auto ddon_emit_0x01a37100 __attribute__((used)) = &nUserSession::CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ::ReadPacket")
     return {};
 }
 
-static auto ddon_emit_0x01a3a590 __attribute__((used)) = &nUserSession::CPacket_C2S_SEND_TELL_MSG_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SEND_TELL_MSG_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SEND_TELL_MSG_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a32420 __attribute__((used)) = &nUserSession::CPacket_C2S_SERVER_UI_COMMAND_REQ::WritePacket;
-
-static auto ddon_emit_0x01a35140 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_ABILITY_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_ARISEN_PROFILE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_ARISEN_PROFILE_REQ::ReadPacket")
@@ -2310,8 +2160,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_CHARACTER_BIN_SAVEDATA_R
     return {};
 }
 
-static auto ddon_emit_0x01a39f70 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ::ReadPacket")
     return {};
@@ -2321,8 +2169,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_CONTEXT_BASE_NOTICE::Rea
     DDON_STUB("nUserSession::CPacket_C2S_SET_CONTEXT_BASE_NOTICE::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a332d0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_CONTEXT_NOTICE::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_CONTEXT_NOTICE::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_CONTEXT_NOTICE::ReadPacket")
@@ -2344,8 +2190,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_INSTANT_KEY_VALUE_UL_REQ
     return {};
 }
 
-static auto ddon_emit_0x01a325f0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ::ReadPacket")
     return {};
@@ -2355,8 +2199,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_MATCHING_PROFILE_REQ::Re
     DDON_STUB("nUserSession::CPacket_C2S_SET_MATCHING_PROFILE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a39da0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_MESSAGE_SET_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_MESSAGE_SET_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_MESSAGE_SET_REQ::ReadPacket")
@@ -2378,8 +2220,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_OFF_PAWN_ABILITY_REQ::Re
     return {};
 }
 
-static auto ddon_emit_0x01a34ef0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_OFF_PAWN_SKILL_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_OFF_SKILL_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_OFF_SKILL_REQ::ReadPacket")
     return {};
@@ -2395,21 +2235,15 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_ONLINE_STATUS_REQ::ReadP
     return {};
 }
 
-static auto ddon_emit_0x01a34fa0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_PAWN_ABILITY_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ::ReadPacket")
     return {};
 }
 
-static auto ddon_emit_0x01a3a2d0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_PAWN_PROFILE_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_PAWN_PROFILE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_PAWN_PROFILE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a35070 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_PAWN_SKILL_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_PRESET_ABILITY_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_PRESET_ABILITY_LIST_REQ::ReadPacket")
@@ -2431,14 +2265,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_RAID_BOSS_INFO_REQ::Read
     return {};
 }
 
-static auto ddon_emit_0x01a3a0b0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_SHORTCUT_LIST_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_SHORTCUT_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_SHORTCUT_LIST_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a35200 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_SKILL_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_WORLD_INFO_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_WORLD_INFO_REQ::ReadPacket")
@@ -2465,49 +2295,35 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_STAMP_BONUS_RECIEVE_REQ::Rea
     return {};
 }
 
-static auto ddon_emit_0x01a360b0 __attribute__((used)) = &nUserSession::CPacket_C2S_START_ATTACH_ELEMENT_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_START_ATTACH_ELEMENT_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_START_ATTACH_ELEMENT_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a364b0 __attribute__((used)) = &nUserSession::CPacket_C2S_START_CRAFT_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_START_CRAFT_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_START_CRAFT_REQ::ReadPacket")
     return {};
 }
 
-static auto ddon_emit_0x01a35ef0 __attribute__((used)) = &nUserSession::CPacket_C2S_START_DETACH_ELEMENT_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_START_DETACH_ELEMENT_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_START_DETACH_ELEMENT_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a35cf0 __attribute__((used)) = &nUserSession::CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ::ReadPacket")
     return {};
 }
 
-static auto ddon_emit_0x01a36240 __attribute__((used)) = &nUserSession::CPacket_C2S_START_EQUIP_GRADE_UP_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_START_EQUIP_GRADE_UP_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_START_EQUIP_GRADE_UP_REQ::ReadPacket")
     return {};
 }
 
-static auto ddon_emit_0x01a34c20 __attribute__((used)) = &nUserSession::CPacket_C2S_STAY_INN_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_STAY_INN_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_STAY_INN_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a34af0 __attribute__((used)) = &nUserSession::CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ::ReadPacket")
@@ -2518,8 +2334,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ::
     DDON_STUB("nUserSession::CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a32770 __attribute__((used)) = &nUserSession::CPacket_C2S_SUPPORT_POINT_USE_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SUPPORT_POINT_USE_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_SUPPORT_POINT_USE_REQ::ReadPacket")
@@ -2586,8 +2400,6 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_UPDATE_EQUIP_PRESET_NAME_REQ
     return {};
 }
 
-static auto ddon_emit_0x01a37760 __attribute__((used)) = &nUserSession::CPacket_C2S_UPDATE_EQUIP_PRESET_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_UPDATE_EQUIP_PRESET_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_UPDATE_EQUIP_PRESET_REQ::ReadPacket")
     return {};
@@ -2623,14 +2435,10 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_UPDATE_LAST_BASE_NTC::ReadPa
     return {};
 }
 
-static auto ddon_emit_0x01a3a200 __attribute__((used)) = &nUserSession::CPacket_C2S_UPDATE_PAWN_EDIT_PARAM_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_UPDATE_PAWN_EDIT_PARAM_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_UPDATE_PAWN_EDIT_PARAM_REQ::ReadPacket")
     return {};
 }
-
-static auto ddon_emit_0x01a37e80 __attribute__((used)) = &nUserSession::CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ::WritePacket;
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ::ReadPacket")
@@ -2667,10 +2475,202 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_WARP_END_NTC::ReadPacket(CPa
     return {};
 }
 
-static auto ddon_emit_0x01a356e0 __attribute__((used)) = &nUserSession::CPacket_C2S_WARP_REQ::WritePacket;
-
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_WEATHER_FORECAST_GET_REQ::ReadPacket(CPacket*) {
     DDON_STUB("nUserSession::CPacket_C2S_WEATHER_FORECAST_GET_REQ::ReadPacket")
     return {};
 }
+
+static auto ddon_emit_0x01a31f30 __attribute__((used)) = &nUserSession::CPacket_C2S_JOB_VALUE_SHOP_BUY_ITEM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32010 __attribute__((used)) = &nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32420 __attribute__((used)) = &nUserSession::CPacket_C2S_SERVER_UI_COMMAND_REQ::WritePacket;
+
+static auto ddon_emit_0x01a324e0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ::WritePacket;
+
+static auto ddon_emit_0x01a325f0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32690 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32770 __attribute__((used)) = &nUserSession::CPacket_C2S_SUPPORT_POINT_USE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a328b0 __attribute__((used)) = &nUserSession::CPacket_C2S_GACHA_BUY_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32970 __attribute__((used)) = &nUserSession::CPacket_C2S_BOX_GACHA_BUY_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32a30 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32b20 __attribute__((used)) = &nUserSession::CPacket_C2S_BAZAAR_PROCEEDS_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32ca0 __attribute__((used)) = &nUserSession::CPacket_C2S_BAZAAR_EXHIBIT_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32d70 __attribute__((used)) = &nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32e50 __attribute__((used)) = &nUserSession::CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32f40 __attribute__((used)) = &nUserSession::CPacket_C2S_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_REQ::WritePacket;
+
+static auto ddon_emit_0x01a32ff0 __attribute__((used)) = &nUserSession::CPacket_C2S_RANKING_DATA_RANK_REQ::WritePacket;
+
+static auto ddon_emit_0x01a330a0 __attribute__((used)) = &nUserSession::CPacket_C2S_MAIL_SEND_REQ::WritePacket;
+
+static auto ddon_emit_0x01a332d0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_CONTEXT_NOTICE::WritePacket;
+
+static auto ddon_emit_0x01a33cc0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a33fa0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_ENTRY_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34040 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34270 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34310 __attribute__((used)) = &nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_CREATE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34640 __attribute__((used)) = &nUserSession::CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ::WritePacket;
+
+static auto ddon_emit_0x01a348d0 __attribute__((used)) = &nUserSession::CPacket_C2S_ACTIVATE_JOB_ORDER_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34990 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_AREA_SUPPLY_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34af0 __attribute__((used)) = &nUserSession::CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34c20 __attribute__((used)) = &nUserSession::CPacket_C2S_STAY_INN_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34e30 __attribute__((used)) = &nUserSession::CPacket_C2S_BUY_SHOP_GOODS_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34ef0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_OFF_PAWN_SKILL_REQ::WritePacket;
+
+static auto ddon_emit_0x01a34fa0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_PAWN_ABILITY_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35070 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_PAWN_SKILL_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35140 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_ABILITY_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35200 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_SKILL_REQ::WritePacket;
+
+static auto ddon_emit_0x01a352c0 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_PAWN_ABILITY_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35370 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_PAWN_SKILL_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35430 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ::WritePacket;
+
+static auto ddon_emit_0x01a354e0 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_ABILITY_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35590 __attribute__((used)) = &nUserSession::CPacket_C2S_LEARN_SKILL_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35640 __attribute__((used)) = &nUserSession::CPacket_C2S_AREA_WARP_REQ::WritePacket;
+
+static auto ddon_emit_0x01a356e0 __attribute__((used)) = &nUserSession::CPacket_C2S_WARP_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35780 __attribute__((used)) = &nUserSession::CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a358d0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a359f0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35ae0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CRAFT_RECIPE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35b90 __attribute__((used)) = &nUserSession::CPacket_C2S_CRAFT_TIME_SAVE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35c50 __attribute__((used)) = &nUserSession::CPacket_C2S_CRAFT_SKILL_UP_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35cf0 __attribute__((used)) = &nUserSession::CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a35ef0 __attribute__((used)) = &nUserSession::CPacket_C2S_START_DETACH_ELEMENT_REQ::WritePacket;
+
+static auto ddon_emit_0x01a360b0 __attribute__((used)) = &nUserSession::CPacket_C2S_START_ATTACH_ELEMENT_REQ::WritePacket;
+
+static auto ddon_emit_0x01a36240 __attribute__((used)) = &nUserSession::CPacket_C2S_START_EQUIP_GRADE_UP_REQ::WritePacket;
+
+static auto ddon_emit_0x01a36400 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_CRAFT_PRODUCT_REQ::WritePacket;
+
+static auto ddon_emit_0x01a364b0 __attribute__((used)) = &nUserSession::CPacket_C2S_START_CRAFT_REQ::WritePacket;
+
+static auto ddon_emit_0x01a36660 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_DROP_ITEM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a367d0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_DROP_ITEM_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a36890 __attribute__((used)) = &nUserSession::CPacket_C2S_PL_TOUCH_OM_NOTICE::WritePacket;
+
+static auto ddon_emit_0x01a369d0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_GATHERING_ITEM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a36b40 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_GATHERING_ITEM_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a36c20 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_ITEM_SET_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a36cc0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENEMY_BREAK_REGION_NTC::WritePacket;
+
+static auto ddon_emit_0x01a36da0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENEMY_GROUP_LEAVE_NOTICE::WritePacket;
+
+static auto ddon_emit_0x01a36e40 __attribute__((used)) = &nUserSession::CPacket_C2S_ENEMY_GROUP_ENTRY_NOTICE::WritePacket;
+
+static auto ddon_emit_0x01a36ee0 __attribute__((used)) = &nUserSession::CPacket_C2S_ENEMY_KILL_REQ::WritePacket;
+
+static auto ddon_emit_0x01a37040 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_ENEMY_SET_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a37100 __attribute__((used)) = &nUserSession::CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a371e0 __attribute__((used)) = &nUserSession::CPacket_C2S_LEADER_QUEST_PROGRESS_REQUEST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a372b0 __attribute__((used)) = &nUserSession::CPacket_C2S_DELIVER_ITEM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a373e0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a37500 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_REWARD_BOX_ITEM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a375f0 __attribute__((used)) = &nUserSession::CPacket_C2S_DEBUG_QUEST_FORCE_PROGRESS_REQ::WritePacket;
+
+static auto ddon_emit_0x01a376a0 __attribute__((used)) = &nUserSession::CPacket_C2S_QUEST_PROGRESS_REQ::WritePacket;
+
+static auto ddon_emit_0x01a37760 __attribute__((used)) = &nUserSession::CPacket_C2S_UPDATE_EQUIP_PRESET_REQ::WritePacket;
+
+static auto ddon_emit_0x01a37820 __attribute__((used)) = &nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a37b30 __attribute__((used)) = &nUserSession::CPacket_C2S_MOVE_ITEM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a37da0 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a37e80 __attribute__((used)) = &nUserSession::CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a37f90 __attribute__((used)) = &nUserSession::CPacket_C2S_LOST_PAWN_WALLET_REVIVE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a38110 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_PARTY_PAWN_DATA_REQ::WritePacket;
+
+static auto ddon_emit_0x01a381c0 __attribute__((used)) = &nUserSession::CPacket_C2S_RENT_REGISTERED_PAWN_REQ::WritePacket;
+
+static auto ddon_emit_0x01a38280 __attribute__((used)) = &nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ::WritePacket;
+
+static auto ddon_emit_0x01a39980 __attribute__((used)) = &nUserSession::CPacket_C2S_QUICK_PARTY_REGISTER_REQ::WritePacket;
+
+static auto ddon_emit_0x01a39a70 __attribute__((used)) = &nUserSession::CPacket_C2S_SEND_BINARY_MSG_NOTICE::WritePacket;
+
+static auto ddon_emit_0x01a39ba0 __attribute__((used)) = &nUserSession::CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE::WritePacket;
+
+static auto ddon_emit_0x01a39c40 __attribute__((used)) = &nUserSession::CPacket_C2S_PARTY_INVITE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a39d00 __attribute__((used)) = &nUserSession::CPacket_C2S_PARTY_SEARCH_REQ::WritePacket;
+
+static auto ddon_emit_0x01a39da0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_MESSAGE_SET_REQ::WritePacket;
+
+static auto ddon_emit_0x01a39f70 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3a0b0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_SHORTCUT_LIST_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3a200 __attribute__((used)) = &nUserSession::CPacket_C2S_UPDATE_PAWN_EDIT_PARAM_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3a2d0 __attribute__((used)) = &nUserSession::CPacket_C2S_SET_PAWN_PROFILE_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3a4c0 __attribute__((used)) = &nUserSession::CPacket_C2S_LOBBY_DATA_MSG_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3a590 __attribute__((used)) = &nUserSession::CPacket_C2S_SEND_TELL_MSG_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3a680 __attribute__((used)) = &nUserSession::CPacket_C2S_LOBBY_CHAT_MSG_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3a730 __attribute__((used)) = &nUserSession::CPacket_C2S_RESERVE_SERVER_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3a990 __attribute__((used)) = &nUserSession::CPacket_C2S_MOVE_IN_SERVER_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3aa40 __attribute__((used)) = &nUserSession::CPacket_C2S_LOGIN_REQ::WritePacket;
+
+static auto ddon_emit_0x01a3aaf0 __attribute__((used)) = &nUserSession::CPacket_C2S_CLIENT_CHALLENGE_REQ::WritePacket;
 

@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rTable::getDTI() const {
-    return rTable::DTI;
+inline rTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTable::MyDTI rTable::DTI("rTable", &::cResource::DTI, 176ul, 0u, 0u);
+
+MtObject* rTable::MyDTI::newInstance() const {
+    return new (16u) rTable;
 }
 
 rTable::rTable() {
@@ -53,18 +57,6 @@ rTable::~rTable() {
     mArray.mLength = 0;
 }
 
-const MtDTI& rTable::getDataDTI() {
-    return getDTI();
-}
-
-const MtDTI& rTable::getNativeDTI() {
-    return getDTI();
-}
-
-u16 rTable::getDataVersion() {
-    return 0;
-}
-
 void rTable::createProperty(MtPropertyList& s) {
     this->cResource::createProperty(s);
 }
@@ -81,11 +73,19 @@ u32 rTable::getDataNum() const {
     return mArray.mLength;
 }
 
-inline rTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rTable::getDTI() const {
+    return rTable::DTI;
+}
 
-rTable::MyDTI rTable::DTI("rTable", &::cResource::DTI, 176ul, 0u, 0u);
+const MtDTI& rTable::getDataDTI() {
+    return getDTI();
+}
 
-MtObject* rTable::MyDTI::newInstance() const {
-    return new (16u) rTable;
+const MtDTI& rTable::getNativeDTI() {
+    return getDTI();
+}
+
+u16 rTable::getDataVersion() {
+    return 0;
 }
 

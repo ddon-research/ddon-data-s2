@@ -13,27 +13,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::Context::getDTI() const {
-    return nCaplink::Context::DTI;
-}
-
-void nCaplink::Context::start(nCaplink::ContextListener* pListener, cWebsocketClient* pWsc) {
-    mpListener = pListener;
-    mPhase = 0;
-    mIsInProgress = true;
-    mpWsc = pWsc;
-}
-
-void nCaplink::Context::end() {
-    mpListener = nullptr;
-}
-
-MtObject* nCaplink::Context::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::Context;
-}
-
-const MtDTI& nCaplink::ContextListener::getDTI() const {
-    return nCaplink::ContextListener::DTI;
+MtObject* nCaplink::ContextListener::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ContextListener;
 }
 
 void nCaplink::ContextListener::operator delete(void* p_addr) {
@@ -49,28 +30,55 @@ nCaplink::ContextListener::~ContextListener() {
 }
 
 void nCaplink::ContextListener::init() {
-    // Approximate from the ELF
     mStatus = 0;
     mErrorType = 0;
     mErrorCode = 0;
-    if (mDetailMessage.value == nullptr) {
-        return;
-    }
-    if (static_cast<const void*>("") == static_cast<const void*>(mDetailMessage.value->str)) {
-        return;
-    }
-    if (::__atomic_fetch_add(&mDetailMessage.value->ref, -1, __ATOMIC_SEQ_CST) == 1) {
-        (::MtString::mpAllocator)->memFree(static_cast<void*>(mDetailMessage.value));
-    }
-    mDetailMessage.value = nullptr;
+    mDetailMessage = "";
 }
 
-MtObject* nCaplink::ContextListener::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ContextListener;
+MtObject* nCaplink::Context::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::Context;
 }
 
-const MtDTI& nCaplink::HttpRequestContext::getDTI() const {
-    return nCaplink::HttpRequestContext::DTI;
+void nCaplink::Context::start(nCaplink::ContextListener* pListener, cWebsocketClient* pWsc) {
+    mpListener = pListener;
+    mPhase = 0;
+    mIsInProgress = true;
+    mpWsc = pWsc;
+}
+
+void nCaplink::Context::end() {
+    mpListener = nullptr;
+}
+
+void nCaplink::HttpRequestContext::HttpClientListener::onReceiveHeader(const cHttpClient::ResponseHeader* pHeader) {
+    mCode = pHeader->mStatusCode;
+    mStatus = 1;
+}
+
+void nCaplink::HttpRequestContext::HttpClientListener::onReceiveData(void* pData, s32 cData) {
+    if (cData > 0) {
+        mpStream->write(pData, cData);
+    } else {
+        if (mCode == 200) {
+            mStatus = STATUS_FIN;
+        } else if (mCode == 291) {
+            mStatus = STATUS_MAINTENANCE;
+        } else {
+            mStatus = STATUS_ERROR;
+        }
+        char fin[2] = {0, 0};
+        mpStream->write(fin, 2u);
+    }
+}
+
+void nCaplink::HttpRequestContext::HttpClientListener::onErrorEncounterd(s32 error) {
+    mStatus = 3;
+    mError = error;
+}
+
+MtObject* nCaplink::HttpRequestContext::MyDTI::newInstance() const {
+    return new (16u) nCaplink::HttpRequestContext;
 }
 
 nCaplink::HttpRequestContext::HttpRequestContext() {
@@ -107,6 +115,20 @@ void nCaplink::HttpRequestContext::start(nCaplink::ContextListener* pListener, c
     mpWsc = pWsc;
 }
 
+void nCaplink::HttpRequestContext::initHttpClient() {
+    if (mpHttpClient == nullptr) {
+        mpHttpClient = new (16u) ::cHttpClient;
+        u32 t1 = mHttpClientListener.mpStream->getPosition();
+        mHttpClientListener.mSeekPt = static_cast<s32>(mHttpClientListener.mSeekPt + t1);
+    } else {
+        u32 t1 = mHttpClientListener.mpStream->getPosition();
+        mHttpClientListener.mSeekPt = static_cast<s32>(mHttpClientListener.mSeekPt + t1);
+    }
+    mHttpClientListener.mStatus = 0;
+    mHttpClientListener.mCode = 0;
+    mHttpClientListener.mError = 0;
+}
+
 void nCaplink::HttpRequestContext::end() {
     if (mpHttpClient != nullptr) {
         delete mpHttpClient;
@@ -123,20 +145,6 @@ void nCaplink::HttpRequestContext::update() {
 }
 
 void nCaplink::HttpRequestContext::request() {
-}
-
-void nCaplink::HttpRequestContext::initHttpClient() {
-    if (mpHttpClient == nullptr) {
-        mpHttpClient = new (16u) ::cHttpClient;
-        u32 t1 = mHttpClientListener.mpStream->getPosition();
-        mHttpClientListener.mSeekPt = static_cast<s32>(mHttpClientListener.mSeekPt + t1);
-    } else {
-        u32 t1 = mHttpClientListener.mpStream->getPosition();
-        mHttpClientListener.mSeekPt = static_cast<s32>(mHttpClientListener.mSeekPt + t1);
-    }
-    mHttpClientListener.mStatus = 0;
-    mHttpClientListener.mCode = 0;
-    mHttpClientListener.mError = 0;
 }
 
 MtString nCaplink::HttpRequestContext::makeRequestBody(MtString path, MtString data) {
@@ -158,34 +166,16 @@ MtString nCaplink::HttpRequestContext::makeRequestBody(MtString path, MtString d
     return body;
 }
 
-MtObject* nCaplink::HttpRequestContext::MyDTI::newInstance() const {
-    return new (16u) nCaplink::HttpRequestContext;
+const MtDTI& nCaplink::ContextListener::getDTI() const {
+    return nCaplink::ContextListener::DTI;
 }
 
-void nCaplink::HttpRequestContext::HttpClientListener::onReceiveHeader(const cHttpClient::ResponseHeader* pHeader) {
-    mCode = pHeader->mStatusCode;
-    mStatus = 1;
+const MtDTI& nCaplink::HttpRequestContext::getDTI() const {
+    return nCaplink::HttpRequestContext::DTI;
 }
 
-void nCaplink::HttpRequestContext::HttpClientListener::onReceiveData(void* pData, s32 cData) {
-    if (cData > 0) {
-        mpStream->write(pData, cData);
-    } else {
-        if (mCode == 200) {
-            mStatus = STATUS_FIN;
-        } else if (mCode == 291) {
-            mStatus = STATUS_MAINTENANCE;
-        } else {
-            mStatus = STATUS_ERROR;
-        }
-        char fin[2] = {0, 0};
-        mpStream->write(fin, 2u);
-    }
-}
-
-void nCaplink::HttpRequestContext::HttpClientListener::onErrorEncounterd(s32 error) {
-    mStatus = 3;
-    mError = error;
+const MtDTI& nCaplink::Context::getDTI() const {
+    return nCaplink::Context::DTI;
 }
 
 inline nCaplink::ContextListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -16,20 +16,20 @@
 extern template __attribute__((noinline)) void rTbl2<cShakeCtrl>::allocData(unsigned int);
 #endif
 
-const MtDTI& cShakeCtrl::getDTI() const {
-    return cShakeCtrl::DTI;
-}
-
 inline cShakeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShakeCtrl::MyDTI cShakeCtrl::DTI("cShakeCtrl", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rShakeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rShakeCtrl::MyDTI rShakeCtrl::DTI("rShakeCtrl", &::rTbl2Base::DTI, 136ul, 0u, 0u);
 
 MtObject* cShakeCtrl::MyDTI::newInstance() const {
     return new (16u) cShakeCtrl;
 }
 
-const MtDTI& rShakeCtrl::getDTI() const {
-    return rShakeCtrl::DTI;
+MtObject* rShakeCtrl::MyDTI::newInstance() const {
+    return new (16u) rShakeCtrl;
 }
 
 bool rShakeCtrl::loadData(MtDataReader& r, cShakeCtrl* pData) {
@@ -43,14 +43,6 @@ bool rShakeCtrl::loadData(MtDataReader& r, cShakeCtrl* pData) {
     nDDOIO::readData(r, pData->mFlag);
     nDDOIO::readData(r, pData->mIK);
     return true;
-}
-
-MT_CTSTR rShakeCtrl::getExt() const {
-    return "shake_ctrl";
-}
-
-u32 rShakeCtrl::getDataVersion() const {
-    return 15;
 }
 
 bool rShakeCtrl::loadCore(MtDataReader& r) {
@@ -92,12 +84,20 @@ bool rShakeCtrl::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rShakeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rShakeCtrl::getDTI() const {
+    return rShakeCtrl::DTI;
+}
 
-rShakeCtrl::MyDTI rShakeCtrl::DTI("rShakeCtrl", &::rTbl2Base::DTI, 136ul, 0u, 0u);
+MT_CTSTR rShakeCtrl::getExt() const {
+    return "shake_ctrl";
+}
 
-MtObject* rShakeCtrl::MyDTI::newInstance() const {
-    return new (16u) rShakeCtrl;
+u32 rShakeCtrl::getDataVersion() const {
+    return 15;
+}
+
+const MtDTI& cShakeCtrl::getDTI() const {
+    return cShakeCtrl::DTI;
 }
 
 template cShakeCtrl* rTbl2<cShakeCtrl>::getData(unsigned int);

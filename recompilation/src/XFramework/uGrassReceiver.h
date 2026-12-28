@@ -74,6 +74,11 @@ inline void* uGrassReceiver::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGrassReceiver::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGrassReceiver::DTI);
+}
+
 inline void uGrassReceiver::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGrassReceiver::DTI)->memFree(p_addr);
 }

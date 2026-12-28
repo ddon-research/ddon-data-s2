@@ -208,6 +208,29 @@ inline cNodeGeomIterator::cNodeGeomIterator() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cHitNode.h"
+#include "cpObjCollision.h"
+
+inline void cGeomIterator::nextNode() {
+    // workaround
+    if (mpObjCollision == nullptr) {
+        return;
+    }
+    mNodeIndex++;
+    mGeomIndex = 0;
+    mpGeom = nullptr;
+    if (mNodeIndex >= mpObjCollision->mNodeArray.length()) {
+        mpNode = nullptr;
+        mIsEnd = true;
+        return;
+    }
+    mpNode = static_cast<cHitNode*>(mpObjCollision->mNodeArray[mNodeIndex]);
+    if (mpNode->mGeomArray.length() == 0) {
+        nextNode();
+    } else {
+        mpGeom = static_cast<cHitGeom*>(mpNode->mGeomArray[0]);
+    }
+}
 
 inline bool cHitGeom::isInterpolate() const {
     return mInterpolate != 0;

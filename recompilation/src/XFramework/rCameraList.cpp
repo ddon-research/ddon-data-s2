@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCameraList::getDTI() const {
-    return rCameraList::DTI;
+inline rCameraList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCameraList::MyDTI rCameraList::DTI("rCameraList", &::cResource::DTI, 120ul, 0u, 0u);
+
+MtObject* rCameraList::MyDTI::newInstance() const {
+    return new (16u) rCameraList;
 }
 
 rCameraList::~rCameraList() {
@@ -25,8 +29,10 @@ rCameraList::~rCameraList() {
     mpHdr = nullptr;
 }
 
-MT_CTSTR rCameraList::getExt() const {
-    return "lcm";
+void rCameraList::clear() {
+    CAMERA_LIST_HDR* t0 = mpHdr;
+    MtMemoryAllocator::getAllocator(rCameraList::DTI)->memFree(static_cast<void*>(t0));
+    mpHdr = nullptr;
 }
 
 bool rCameraList::load(MtStream& in) {
@@ -71,17 +77,11 @@ bool rCameraList::save(MtStream& out) {
     return false;
 }
 
-void rCameraList::clear() {
-    CAMERA_LIST_HDR* t0 = mpHdr;
-    MtMemoryAllocator::getAllocator(rCameraList::DTI)->memFree(static_cast<void*>(t0));
-    mpHdr = nullptr;
+const MtDTI& rCameraList::getDTI() const {
+    return rCameraList::DTI;
 }
 
-inline rCameraList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCameraList::MyDTI rCameraList::DTI("rCameraList", &::cResource::DTI, 120ul, 0u, 0u);
-
-MtObject* rCameraList::MyDTI::newInstance() const {
-    return new (16u) rCameraList;
+MT_CTSTR rCameraList::getExt() const {
+    return "lcm";
 }
 

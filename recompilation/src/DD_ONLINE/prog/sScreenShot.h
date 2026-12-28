@@ -22,6 +22,7 @@ class cNetGameServer;
 class rGUIMessage;
 class rTexture;
 class rTextureJpeg;
+class sScenario;
 class uGUIPhotoUpload;
 
 // Declarations
@@ -42,6 +43,7 @@ using u8 = unsigned char;
 class sScreenShot : public cSystem
 {
     friend class cNetGameServer;
+    friend class sScenario;
     friend class uGUIPhotoUpload;
 public:
     enum
@@ -281,6 +283,42 @@ inline void sScreenShot::setGetAuthAddr(bool flg) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemory.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "aStage.h"
+#include "../../XFramework/cArea.h"
+#include "../../XFramework/rGUIMessage.h"
+#include "sArchiveManager.h"
+#include "../../XFramework/sArea.h"
+#include "sGame.h"
+#include "sPlayerManager.h"
+#include "sWorldOffset.h"
+#include "uPlayer.h"
+
+#include <string.h>
+inline void sScreenShot::createScreenShot(void* ptr, u32 size) {
+    releaseScreenShot();
+    if (size != 0) {
+        mScreenShotJpgSize = size;
+        mpScreenShotJpg = getAllocator()->memAlloc(size, 16u);
+        if (mpScreenShotJpg != nullptr) {
+            memcpy(mpScreenShotJpg, ptr, size);
+        }
+    }
+}
+
+inline bool sScreenShot::createScreenShotData(void* jpg_ptr, u32 jpg_size) {
+    MT_CHAR* ptr = static_cast<MT_CHAR*>(getAllocator()->memAlloc(jpg_size, 16u));
+    if (ptr == nullptr) {
+        return false;
+    }
+    MtMemory::copy(ptr, jpg_ptr, jpg_size);
+    mJpegInfo.mpDataBuf = ptr;
+    mJpegInfo.mDataSize = jpg_size;
+    return true;
+}
+
+inline void sScreenShot::createTextData() {
+    mDescription.format("{\"comment\":\"%s\",\"x\":\"%.0f\",\"y\":\"%.0f\",\"z\":\"%.0f\",\"category\":\"%d\",\"area_num\":\"%d\",\"in_create_time\":\"%d\",\"weather\":\"%d\",\"platform\":\"%d\"}", mShotComment.ptr(), mShotPos.x, mShotPos.y, mShotPos.z, mShotCategory, mShotStageNo, mShotTime, mShotWeather, mShotHard);
+}
 
 inline void sScreenShot::finishScreenShot() {
     if (!mIsSetup) {
@@ -288,6 +326,18 @@ inline void sScreenShot::finishScreenShot() {
     }
     releaseJpg();
     mIsSetup = false;
+}
+
+inline u32 sScreenShot::getResult() const {
+    return mResult;
+}
+
+inline MtString sScreenShot::getResultMsg() const {
+    return mResultMsg;
+}
+
+inline bool sScreenShot::isAuthAddrReqSucces() {
+    return mIsAuthAddrReqSucces;
 }
 
 inline void sScreenShot::releaseJpg() {
@@ -306,8 +356,54 @@ inline void sScreenShot::releaseScreenShot() {
     mScreenShotJpgSize = 0;
 }
 
+inline void sScreenShot::releaseUploadData() {
+    if (mpHttpClient != nullptr) {
+        delete mpHttpClient;
+        mpHttpClient = nullptr;
+    }
+    if (mpContentData != nullptr) {
+        getAllocator()->memFree(mpContentData);
+        mpContentData = nullptr;
+    }
+    if (mJpegInfo.mpDataBuf != nullptr) {
+        getAllocator()->memFree(mJpegInfo.mpDataBuf);
+        mJpegInfo.mpDataBuf = nullptr;
+        mJpegInfo.mDataSize = 0;
+    }
+}
+
+inline void sScreenShot::saveShotInfo() {
+    mShotStageNo = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo();
+    uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayer != nullptr) {
+        mShotPos = pPlayer->getWorldPos();
+        mShotPos = sWorldOffset::getInstance()->getRealPos(mShotPos);
+    }
+    mShotTime = sGame::getInstance()->getGameTime();
+    mShotWeather = sGame::getInstance()->getWeatherID();
+    mShotHard = 3;
+}
+
 inline void sScreenShot::setAuthAddrReqSucces(bool flg) {
     mIsAuthAddrReqSucces = flg;
+}
+
+inline void sScreenShot::setShotComment(MT_CTSTR comm) {
+    mShotComment.format(comm);
+}
+
+inline void sScreenShot::startScreenShot() {
+    if (mIsSetup) {
+        return;
+    }
+    if (mpGMDRes == nullptr) {
+        mpGMDRes = static_cast<rGUIMessage*>(sArchiveManager::getInstance()->createRes(
+            rArchiveListArray::convTagId("uGUIPhoto"),
+            rArchiveListArray::convSearchId("RES_ID_PHOTO_GMD"),
+            0x81u,
+            false));
+    }
+    mIsSetup = true;
 }
 
 inline sScreenShot::HttpResult::HttpResult() {

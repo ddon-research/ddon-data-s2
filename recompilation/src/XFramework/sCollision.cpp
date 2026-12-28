@@ -37,8 +37,118 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCollision::getDTI() const {
-    return sCollision::DTI;
+sCollision* sCollision::mpInstance;
+
+MtObject* sCollision::cSystemInitializeParam::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSystemInitializeParam;
+}
+
+sCollision::cSystemInitializeParam::cSystemInitializeParam() {
+    mSbcMaxNum = DEFAULT_SBCMAXNUM;
+    for (u32 i = 0; i < 32; i++) {
+        mDBVTReserveBufferNum_SbcNoMoveAll[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCNOMOVEALL;
+        mDBVTReserveBufferNum_SbcStopAll[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCSTOPALL;
+        mDBVTReserveBufferNum_SbcMoveAll[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCMOVEALL;
+        mDBVTReserveBufferNum_SbcStopParts[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCSTOPPARTS;
+        mDBVTReserveBufferNum_SbcMoveParts[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCMOVEPARTS;
+    }
+    mSbcMoveReserveArrayReserveNum = 0;
+    mSbcMoveResetReserveArrayReserveNum = 0;
+    mSbcRegistReserveArrayReserveNum = 0;
+    mSbcUnregistArrayReserveNum = 0;
+    mSbcMoveAllReserveArrayReserveNum = 0;
+    mSbcMoveResetAllReserveArrayReserveNum = 0;
+    mColliderNodeListMaxNum = DEFAULT_COLLIDERNODELISTMAXNUM;
+}
+
+sCollision::cSystemInitializeParam::~cSystemInitializeParam() {
+}
+
+void sCollision::cSystemInitializeParam::setSbcMaxNum(u32 SbcNum) {
+    mSbcMaxNum = SbcNum;
+}
+
+u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcNoMoveAll(u32 SbcGroupIndex) const {
+    if (SbcGroupIndex <= 31u) {
+        return mDBVTReserveBufferNum_SbcNoMoveAll[SbcGroupIndex];
+    } else {
+        return 0;
+    }
+}
+
+u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcStopAll(u32 SbcGroupIndex) const {
+    if (SbcGroupIndex <= 31u) {
+        return mDBVTReserveBufferNum_SbcStopAll[SbcGroupIndex];
+    } else {
+        return 0;
+    }
+}
+
+u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcMoveAll(u32 SbcGroupIndex) const {
+    if (SbcGroupIndex <= 31u) {
+        return mDBVTReserveBufferNum_SbcMoveAll[SbcGroupIndex];
+    } else {
+        return 0;
+    }
+}
+
+u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcStopParts(u32 SbcGroupIndex) const {
+    if (SbcGroupIndex <= 31u) {
+        return mDBVTReserveBufferNum_SbcStopParts[SbcGroupIndex];
+    } else {
+        return 0;
+    }
+}
+
+u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcMoveParts(u32 SbcGroupIndex) const {
+    if (SbcGroupIndex <= 31u) {
+        return mDBVTReserveBufferNum_SbcMoveParts[SbcGroupIndex];
+    } else {
+        return 0;
+    }
+}
+
+void sCollision::cSystemInitializeParam::setColliderNodeListMaxNum(u32 ColliderNodeListNum) {
+    mColliderNodeListMaxNum = ColliderNodeListNum;
+}
+
+MtObject* sCollision::cSbcMoveMatrix::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcMoveMatrix;
+}
+
+sCollision::cSbcMoveMatrix::cSbcMoveMatrix() {
+}
+
+sCollision::cSbcMoveMatrix::~cSbcMoveMatrix() {
+}
+
+sCollision::PreTraverseInfo::PreTraverseInfo() {
+    pData = nullptr;
+    DataNum = 0;
+    FlgFailed = false;
+}
+
+sCollision::PreTraverseInfo::~PreTraverseInfo() {
+    if ((sCollision::mpInstance) == nullptr) {
+        return;
+    }
+    (sCollision::mpInstance)->mPreTraverseAllocator.MtCollisionUtil::MtLocalBlockAllocator::memFree(static_cast<void*>(pData));
+    DataNum = 0;
+}
+
+MtObject* sCollision::cColArray::MyDTI::newInstance() const {
+    return new (16u) sCollision::cColArray;
+}
+
+sCollision::cColArray::cColArray() {
+    setAutoDelete(true);
+}
+
+sCollision::cColArray::~cColArray() {
+}
+
+MtObject* sCollision::MyDTI::newInstance() const {
+    return new (16u) sCollision(false, static_cast<sCollision::cSystemInitializeParam*>(nullptr));
 }
 
 __attribute__((noinline)) sCollision::~sCollision() {
@@ -147,6 +257,97 @@ void sCollision::move() {
     }
 }
 
+bool sCollision::isEnableMoveLock() const {
+    return mFlgMoveLock;
+}
+
+void sCollision::lockSystem() {
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+        abort();
+    }
+}
+
+void sCollision::runReservedSbcProgram() {
+    if (mSbcMoveReserveArrayNowFrameRegistCount > 0) {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RegistNum = mSbcMoveReserveArray[i].length();
+            for (u32 j = 0; j < RegistNum; j++) {
+                cSbcMoveReserveInfo& RegistMoveMatrixInfo = static_cast<cSbcMoveReserveInfo*>(mSbcMoveReserveArray[i].mpParam)[j];
+                mSbcArray.runReserveInfoRCollisionMatrix(RegistMoveMatrixInfo);
+            }
+            mSbcMoveReserveArray[i].mLength = 0;
+        }
+        mSbcMoveReserveArrayNowFrameRegistCount = 0;
+    }
+    if (mSbcMoveAllReserveArrayNowFrameRegistCount > 0) {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RegistNum = mSbcMoveAllReserveArray[i].length();
+            for (u32 j = 0; j < RegistNum; j++) {
+                cSbcMoveReserveInfoAll& RegistMoveMatrixInfo = static_cast<cSbcMoveReserveInfoAll*>(mSbcMoveAllReserveArray[i].mpParam)[j];
+                mSbcArray.runReserveInfoRCollisionMatrixAll(RegistMoveMatrixInfo);
+            }
+            mSbcMoveAllReserveArray[i].mLength = 0;
+        }
+        mSbcMoveAllReserveArrayNowFrameRegistCount = 0;
+    }
+    if (mSbcMoveResetReserveArrayNowFrameRegistCount > 0) {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RegistNum = mSbcMoveResetReserveArray[i].length();
+            for (u32 j = 0; j < RegistNum; j++) {
+                cSbcMoveResetReserveInfo& RegistResetMatrixInfo = static_cast<cSbcMoveResetReserveInfo*>(mSbcMoveResetReserveArray[i].mpParam)[j];
+                mSbcArray.runReserveInfoRCollisionMatrixIdentity(RegistResetMatrixInfo);
+            }
+            mSbcMoveResetReserveArray[i].mLength = 0;
+        }
+        mSbcMoveResetReserveArrayNowFrameRegistCount = 0;
+    }
+    if (mSbcMoveResetAllReserveArrayNowFrameRegistCount > 0) {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RegistNum = mSbcMoveResetAllReserveArray[i].length();
+            for (u32 j = 0; j < RegistNum; j++) {
+                cSbcMoveResetReserveInfoAll& RegistResetMatrixInfo = static_cast<cSbcMoveResetReserveInfoAll*>(mSbcMoveResetAllReserveArray[i].mpParam)[j];
+                mSbcArray.runReserveInfoRCollisionMatrixIdentityAll(RegistResetMatrixInfo);
+            }
+            mSbcMoveResetAllReserveArray[i].mLength = 0;
+        }
+        mSbcMoveResetAllReserveArrayNowFrameRegistCount = 0;
+    }
+    if (mSbcUnregistArrayNowFrameRegistCount > 0) {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RegistNum = mSbcUnregistArray[i].length();
+            for (u32 j = 0; j < RegistNum; j++) {
+                const u32 index = static_cast<u32*>(mSbcUnregistArray[i].mpParam)[j];
+                unregistResourceFromIndex(index);
+            }
+            mSbcUnregistArray[i].mLength = 0;
+        }
+        mSbcUnregistArrayNowFrameRegistCount = 0;
+    }
+    if (mSbcRegistReserveArrayNowFrameRegistCount > 0) {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RegistNum = mSbcRegistReserveArray[i].length();
+            for (u32 j = 0; j < RegistNum; j++) {
+                cSbcRegistReserveInfo& RegistResourceInfo = static_cast<cSbcRegistReserveInfo*>(mSbcRegistReserveArray[i].mpParam)[j];
+                mSbcArray.runReserveInfoRegistRCollisionResource(RegistResourceInfo);
+            }
+            mSbcRegistReserveArray[i].mLength = 0;
+        }
+        mSbcRegistReserveArrayNowFrameRegistCount = 0;
+    }
+}
+
+void sCollision::unlockSystem() {
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
+}
+
 void sCollision::sync() {
     mCollider.sync();
     mCollider.draw();
@@ -177,28 +378,6 @@ void sCollision::setup() {
 
 void sCollision::setEnableMoveLock() {
     mFlgMoveLock = true;
-}
-
-bool sCollision::isEnableMoveLock() const {
-    return mFlgMoveLock;
-}
-
-void sCollision::lockSystem() {
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-        abort();
-    }
-}
-
-void sCollision::unlockSystem() {
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-        abort();
-    }
 }
 
 bool sCollision::setMatrixCore(sCollision::Sbc& TargetSbc, u32 TargetPartsIndex, MtMatrix* pSetMatrix, bool FlgResetSet) {
@@ -243,11 +422,6 @@ bool sCollision::setMatrixCore(sCollision::Sbc& TargetSbc, u32 TargetPartsIndex,
     }
 }
 
-__attribute__((weak)) void sCollision::runReservedSbcProgram() {
-    DDON_STUB("sCollision::runReservedSbcProgram")
-    /* stub */
-}
-
 void sCollision::updateScrollCollisionNode(sCollision::SbcObject::cRegisterInfo& RegisterInfo, u32 MoveCode) {
     mSbcObject.updateScrCollisionGeometry(RegisterInfo, MoveCode);
 }
@@ -256,9 +430,26 @@ void sCollision::unregisterScrollCollisionNode(sCollision::SbcObject::cRegisterI
     mSbcObject.reserveUnregisterNode(RegisterInfo);
 }
 
-__attribute__((weak)) u32 sCollision::canSetCastConvexInfoCheckAttribute(f32 toi, MtVector3& ContactNormal, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoCastConvex& CollisionInfo, const MtVector3& triNormal, f32 epsilon, f32 diff) {
-    DDON_STUB("sCollision::canSetCastConvexInfoCheckAttribute")
-    return {};
+u32 sCollision::canSetCastConvexInfoCheckAttribute(f32 toi, MtVector3& ContactNormal, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoCastConvex& CollisionInfo, const MtVector3& triNormal, f32 epsilon, f32 diff) {
+    if (diff > 0.001f) {
+        return 0;
+    }
+    const Param& param = *CollisionInfo.pCollisionParam;
+    const u32 ContactMode = param.contact_mode;
+    const MtVector3 ContactNormalNow = ContactNormal * MtVector3::NegativeOne;
+    const u32 AttributeNow = info.getAttribute();
+    const SbcInfo& infoBefore = CollisionInfo.info;
+    const u32 AttributeBefore = infoBefore.getAttribute();
+    const MtVector3 ContactNormalBefore = CollisionInfo.getHitNormalWorld(infoBefore);
+    const u32 TypeNow = getAdjustContactTypeWithForceAttribute(ContactMode, ContactNormalNow, AttributeNow);
+    const u32 TypeBefore = getAdjustContactTypeWithForceAttribute(ContactMode, ContactNormalBefore, AttributeBefore);
+    if (!(TypeNow & CONTACT_GROUND) && (TypeBefore & CONTACT_GROUND)) {
+        return 1;
+    }
+    if ((TypeNow & CONTACT_GROUND) && !(TypeBefore & CONTACT_GROUND)) {
+        return 2;
+    }
+    return 0;
 }
 
 bool sCollision::canSetCastConvexInfo(f32 toi, MtVector3& ContactNormal, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoCastConvex& CollisionInfo, const MtVector3& triNormal, f32 epsilon) {
@@ -301,49 +492,50 @@ bool sCollision::canSetCastConvexInfo(f32 toi, MtVector3& ContactNormal, const s
     return true;
 }
 
-sCollision* sCollision::mpInstance;
-
-MtObject* sCollision::MyDTI::newInstance() const {
-    return new (16u) sCollision(false, static_cast<sCollision::cSystemInitializeParam*>(nullptr));
-}
-
-const MtDTI& sCollision::cColArray::getDTI() const {
-    return sCollision::cColArray::DTI;
-}
-
-sCollision::cColArray::cColArray() {
-    setAutoDelete(true);
-}
-
-sCollision::cColArray::~cColArray() {
-}
-
-MtObject* sCollision::cColArray::MyDTI::newInstance() const {
-    return new (16u) sCollision::cColArray;
+const MtDTI& sCollision::cSystemInitializeParam::getDTI() const {
+    return sCollision::cSystemInitializeParam::DTI;
 }
 
 const MtDTI& sCollision::cSbcMoveMatrix::getDTI() const {
     return sCollision::cSbcMoveMatrix::DTI;
 }
 
-sCollision::cSbcMoveMatrix::cSbcMoveMatrix() {
+const MtDTI& sCollision::cColArray::getDTI() const {
+    return sCollision::cColArray::DTI;
 }
 
-sCollision::cSbcMoveMatrix::~cSbcMoveMatrix() {
+const MtDTI& sCollision::getDTI() const {
+    return sCollision::DTI;
 }
 
-MtObject* sCollision::cSbcMoveMatrix::MyDTI::newInstance() const {
-    return new (16u) sCollision::cSbcMoveMatrix;
+const MtDTI& sCollision::Param::getDTI() const {
+    return sCollision::Param::DTI;
 }
 
-__attribute__((weak)) MtVector3 sCollision::SbcInfo::getNormal() const {
-    DDON_STUB("sCollision::SbcInfo::getNormal")
-    __builtin_unreachable();
+MtVector3 sCollision::SbcInfo::getNormal() const {
+    if (isHitHeightField()) {
+        return getHeightFieldNormal();
+    }
+    if (isHitSbc()) {
+        return getSbcTriangleNormal();
+    }
+    if (isHitDynamicSbc()) {
+        return getDynamicSbcNormal();
+    }
+    return MtVector3::Zero;
 }
 
-__attribute__((weak)) MtVector3 sCollision::SbcInfo::getNormalW() const {
-    DDON_STUB("sCollision::SbcInfo::getNormalW")
-    __builtin_unreachable();
+MtVector3 sCollision::SbcInfo::getNormalW() const {
+    if (isHitHeightField()) {
+        return getHeightFieldNormal();
+    }
+    if (isHitSbc()) {
+        return getSbcTriangleNormalW();
+    }
+    if (isHitDynamicSbc()) {
+        return getDynamicSbcNormal();
+    }
+    return MtVector3::Zero;
 }
 
 void sCollision::SbcInfo::getSbcTriangleW(MtVector3& p0, MtVector3& p1, MtVector3& p2) const {
@@ -371,101 +563,6 @@ void sCollision::SbcInfo::getSbcTriangleW(MtVector3& p0, MtVector3& p1, MtVector
     __builtin_memcpy(&p2, &t2, sizeof(MtVector3));
 }
 
-const MtDTI& sCollision::Param::getDTI() const {
-    return sCollision::Param::DTI;
-}
-
-sCollision::PreTraverseInfo::PreTraverseInfo() {
-    pData = nullptr;
-    DataNum = 0;
-    FlgFailed = false;
-}
-
-sCollision::PreTraverseInfo::~PreTraverseInfo() {
-    if ((sCollision::mpInstance) == nullptr) {
-        return;
-    }
-    (sCollision::mpInstance)->mPreTraverseAllocator.MtCollisionUtil::MtLocalBlockAllocator::memFree(static_cast<void*>(pData));
-    DataNum = 0;
-}
-
-const MtDTI& sCollision::cSystemInitializeParam::getDTI() const {
-    return sCollision::cSystemInitializeParam::DTI;
-}
-
-sCollision::cSystemInitializeParam::cSystemInitializeParam() {
-    mSbcMaxNum = DEFAULT_SBCMAXNUM;
-    for (u32 i = 0; i < 32; i++) {
-        mDBVTReserveBufferNum_SbcNoMoveAll[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCNOMOVEALL;
-        mDBVTReserveBufferNum_SbcStopAll[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCSTOPALL;
-        mDBVTReserveBufferNum_SbcMoveAll[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCMOVEALL;
-        mDBVTReserveBufferNum_SbcStopParts[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCSTOPPARTS;
-        mDBVTReserveBufferNum_SbcMoveParts[i] = DEFAULT_DBVTRESERVEBUFFERNUM_SBCMOVEPARTS;
-    }
-    mSbcMoveReserveArrayReserveNum = 0;
-    mSbcMoveResetReserveArrayReserveNum = 0;
-    mSbcRegistReserveArrayReserveNum = 0;
-    mSbcUnregistArrayReserveNum = 0;
-    mSbcMoveAllReserveArrayReserveNum = 0;
-    mSbcMoveResetAllReserveArrayReserveNum = 0;
-    mColliderNodeListMaxNum = DEFAULT_COLLIDERNODELISTMAXNUM;
-}
-
-sCollision::cSystemInitializeParam::~cSystemInitializeParam() {
-}
-
-void sCollision::cSystemInitializeParam::setSbcMaxNum(u32 SbcNum) {
-    mSbcMaxNum = SbcNum;
-}
-
-u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcNoMoveAll(u32 SbcGroupIndex) const {
-    if (SbcGroupIndex <= 31u) {
-        return mDBVTReserveBufferNum_SbcNoMoveAll[SbcGroupIndex];
-    } else {
-        return 0;
-    }
-}
-
-u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcStopAll(u32 SbcGroupIndex) const {
-    if (SbcGroupIndex <= 31u) {
-        return mDBVTReserveBufferNum_SbcStopAll[SbcGroupIndex];
-    } else {
-        return 0;
-    }
-}
-
-u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcMoveAll(u32 SbcGroupIndex) const {
-    if (SbcGroupIndex <= 31u) {
-        return mDBVTReserveBufferNum_SbcMoveAll[SbcGroupIndex];
-    } else {
-        return 0;
-    }
-}
-
-u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcStopParts(u32 SbcGroupIndex) const {
-    if (SbcGroupIndex <= 31u) {
-        return mDBVTReserveBufferNum_SbcStopParts[SbcGroupIndex];
-    } else {
-        return 0;
-    }
-}
-
-u32 sCollision::cSystemInitializeParam::getDBVTReserveBufferNum_SbcMoveParts(u32 SbcGroupIndex) const {
-    if (SbcGroupIndex <= 31u) {
-        return mDBVTReserveBufferNum_SbcMoveParts[SbcGroupIndex];
-    } else {
-        return 0;
-    }
-}
-
-void sCollision::cSystemInitializeParam::setColliderNodeListMaxNum(u32 ColliderNodeListNum) {
-    mColliderNodeListMaxNum = ColliderNodeListNum;
-}
-
-MtObject* sCollision::cSystemInitializeParam::MyDTI::newInstance() const {
-    return new (16u) sCollision::cSystemInitializeParam;
-}
-
 inline sCollision::cSystemInitializeParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sCollision::cSystemInitializeParam::MyDTI sCollision::cSystemInitializeParam::DTI("sCollision::cSystemInitializeParam", &::MtObject::DTI, 680ul, 0u, 0u);
@@ -490,32 +587,52 @@ inline void sCollision::NodeList::setup() {
     }
 }
 
+inline sCollision::Sbc::Parts::Parts(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    initialize(pSbc, PartsIndex);
+}
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
+}
+
 inline void* sCollision::cSystemInitializeParam::operator new(size_t sz, u32 align) {
     // unproven
     return MtMemoryAllocator::getAllocator(::sCollision::cSystemInitializeParam::DTI)->memAlloc(sz, align, ::sCollision::cSystemInitializeParam::DTI.::MtDTI::mID);
 }
 
-template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveReserveInfo, true, 1>::clear();
+template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveResetReserveInfoAll, false, 1>::clear();
 
 template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveReserveInfoAll, true, 1>::clear();
 
-template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveResetReserveInfo, false, 1>::clear();
-
-template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveResetReserveInfoAll, false, 1>::clear();
+template void MtCollisionUtil::MtArrayTemplate<unsigned int, false, 1>::clear();
 
 template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcRegistReserveInfo, true, 1>::clear();
 
-template void MtCollisionUtil::MtArrayTemplate<unsigned int, false, 1>::clear();
+template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveResetReserveInfo, false, 1>::clear();
 
-template MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveReserveInfo, true, 1>::~MtArrayTemplate();
-
-template MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveReserveInfoAll, true, 1>::~MtArrayTemplate();
-
-template MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveResetReserveInfo, false, 1>::~MtArrayTemplate();
+template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveReserveInfo, true, 1>::clear();
 
 template MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveResetReserveInfoAll, false, 1>::~MtArrayTemplate();
 
-template MtCollisionUtil::MtArrayTemplate<sCollision::cSbcRegistReserveInfo, true, 1>::~MtArrayTemplate();
+template MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveReserveInfoAll, true, 1>::~MtArrayTemplate();
 
 template MtCollisionUtil::MtArrayTemplate<unsigned int, false, 1>::~MtArrayTemplate();
+
+template MtCollisionUtil::MtArrayTemplate<sCollision::cSbcRegistReserveInfo, true, 1>::~MtArrayTemplate();
+
+template MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveResetReserveInfo, false, 1>::~MtArrayTemplate();
+
+template MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveReserveInfo, true, 1>::~MtArrayTemplate();
+
+template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveReserveInfoAll, true, 1>::extendBuffer(unsigned int);
+
+template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcRegistReserveInfo, true, 1>::extendBuffer(unsigned int);
+
+template void MtCollisionUtil::MtArrayTemplate<sCollision::cSbcMoveReserveInfo, true, 1>::extendBuffer(unsigned int);
 

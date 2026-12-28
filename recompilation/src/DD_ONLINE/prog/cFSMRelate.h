@@ -84,6 +84,10 @@ inline MT_CTSTR cFSMRelate::getName() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u8 cFSMRelate::getFSMType() const {
+    return mFSMType;
+}
+
 inline MtAllocator* cFSMRelate::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cFSMRelate::DTI);
 }

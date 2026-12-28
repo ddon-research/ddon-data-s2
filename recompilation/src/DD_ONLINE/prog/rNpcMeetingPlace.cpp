@@ -11,26 +11,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cNpcMeetingPlace::getDTI() const {
-    return cNpcMeetingPlace::DTI;
+inline cNpcMeetingPlace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cNpcMeetingPlace::MyDTI cNpcMeetingPlace::DTI("cNpcMeetingPlace", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rNpcMeetingPlace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNpcMeetingPlace::MyDTI rNpcMeetingPlace::DTI("rNpcMeetingPlace", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cNpcMeetingPlace::MyDTI::newInstance() const {
+    return new (16u) cNpcMeetingPlace;
 }
 
 void cNpcMeetingPlace::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mNpcId", &mNpcId, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mStartPosNo", &mStartPosNo, 0u, 0u);
-}
-
-inline cNpcMeetingPlace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cNpcMeetingPlace::MyDTI cNpcMeetingPlace::DTI("cNpcMeetingPlace", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cNpcMeetingPlace::MyDTI::newInstance() const {
-    return new (16u) cNpcMeetingPlace;
-}
-
-const MtDTI& rNpcMeetingPlace::getDTI() const {
-    return rNpcMeetingPlace::DTI;
 }
 
 bool rNpcMeetingPlace::loadData(MtDataReader& in, cNpcMeetingPlace* pData) {
@@ -44,20 +40,24 @@ bool rNpcMeetingPlace::loadData(MtDataReader& in, cNpcMeetingPlace* pData) {
     }
 }
 
+MtObject* rNpcMeetingPlace::MyDTI::newInstance() const {
+    return new (16u) rNpcMeetingPlace;
+}
+
+const MtDTI& cNpcMeetingPlace::getDTI() const {
+    return cNpcMeetingPlace::DTI;
+}
+
+const MtDTI& rNpcMeetingPlace::getDTI() const {
+    return rNpcMeetingPlace::DTI;
+}
+
 MT_CTSTR rNpcMeetingPlace::getExt() const {
     return "nmp";
 }
 
 u32 rNpcMeetingPlace::getDataVersion() const {
     return 0;
-}
-
-inline rNpcMeetingPlace::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNpcMeetingPlace::MyDTI rNpcMeetingPlace::DTI("rNpcMeetingPlace", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rNpcMeetingPlace::MyDTI::newInstance() const {
-    return new (16u) rNpcMeetingPlace;
 }
 
 template cNpcMeetingPlace* rTbl2<cNpcMeetingPlace>::getData(unsigned int);

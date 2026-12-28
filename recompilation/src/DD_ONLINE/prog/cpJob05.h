@@ -23,6 +23,7 @@ class cJob05ClimbEnemyAttackStart;
 class cJob05Custom10;
 class cJob05LightBase;
 class cPawnAIAction;
+class cPawnActInterActEnchant;
 class cShlNotifyInfo;
 class cStateJob05Provoke;
 class uHuman;
@@ -48,6 +49,7 @@ class cpJob05 : public cpJobBase
     friend class cJob05Custom10;
     friend class cJob05LightBase;
     friend class cPawnAIAction;
+    friend class cPawnActInterActEnchant;
     friend class cStateJob05Provoke;
     friend class uHuman;
 public:
@@ -424,6 +426,45 @@ inline cpJob05::cSaintWallInfo::cSaintWallInfo() {
 #include "../../generated/shared/nDDOMath.h"
 #include "uHuman.h"
 
+inline void cpJob05::calcEquipParam() {
+    setGuardChargeMax(mpHuman->getContextInterface().getContextEquip().getTShieldStorage());
+    resetGuardCharge();
+}
+
+inline bool cpJob05::cheakSequence(uHuman& human, u32 bit, u32 seqPage, u32& work) {
+    u32 seq = human.getSequence(seqPage, MOT_BASE);
+    work = seq & (1u << bit);
+    return work != 0;
+}
+
+inline void cpJob05::clearForceAnchorSuccess() {
+    mIsForceAnchorSuccess = false;
+}
+
+inline f32 cpJob05::getGuardChargeMax() const {
+    return mForceGauge.getGaugeMax_Gi();
+}
+
+inline s32 cpJob05::getGuardChargeStock() const {
+    return mForceGauge.getNowStock();
+}
+
+inline bool cpJob05::isCS13AdvAttack() const {
+    return mFlgCS13AdvAttack;
+}
+
+inline bool cpJob05::isCS13UseSpCamera() const {
+    return this->mIsUseSpCamera;
+}
+
+inline bool cpJob05::isCompleteGuardCharge() const {
+    return mForceGauge.isCompleteChage();
+}
+
+inline bool cpJob05::isGuardMode() const {
+    return mIsGuardMode;
+}
+
 inline void cpJob05::readContext(cContextInterface& Con) {
     u16 work = Con.getCustomWork();
     const u16 maskBit = 0x700;
@@ -450,6 +491,18 @@ inline void cpJob05::readContext(cContextInterface& Con) {
     }
     resetGuardCharge();
     addGuardCharge(Con.getFJobWork0(), true);
+}
+
+inline void cpJob05::setCS13AdjAttack(bool flg) {
+    mFlgCS13AdvAttack = flg;
+}
+
+inline void cpJob05::setCS13UseSpCamera(bool flg) {
+    mIsUseSpCamera = flg;
+}
+
+inline void cpJob05::setCanAttackCS13(bool flg) {
+    mFlgCanAttackCS13 = flg;
 }
 
 inline void cpJob05::writeContext(cContextInterface& Con) {
@@ -491,12 +544,46 @@ inline f32 cpJob05::ForceGaugeInfo::getNowGauge_Gi() const {
     return mNowGauge_Gi;
 }
 
+inline s32 cpJob05::ForceGaugeInfo::getNowStock() const {
+    s32 result = static_cast<s32>(getNowGauge_Gi() / 1000.0f);
+    return result;
+}
+
+inline bool cpJob05::ForceGaugeInfo::isCompleteChage() const {
+    return getGaugeMax_Gi() <= getNowGauge_Gi();
+}
+
+inline void cpJob05::ForceGaugeInfo::reset() {
+    // unproven
+    setNowGauge_Gi(0.0f);
+}
+
+inline void cpJob05::ForceGaugeInfo::setGaugeMax(f32 max) {
+    // unproven
+    setGaugeMax_Gi(max);
+    setStockMax_Gi(max / 1000.0f);
+}
+
 inline void cpJob05::ForceGaugeInfo::setGaugeMax_Gi(f32 NewValue) {
     mGaugeMax_Gi = NewValue;
 }
 
 inline void cpJob05::ForceGaugeInfo::setNowGauge_Gi(f32 NewValue) {
     mNowGauge_Gi = NewValue;
+}
+
+inline void cpJob05::ForceGaugeInfo::setStockMax_Gi(s32 NewValue) {
+    // unproven
+    mStockMax_Gi = NewValue;
+}
+
+inline void cpJob05::cSaintWallInfo::clear() {
+    mLevel = WL_1;
+    mIsActive = false;
+    mIsDefense = false;
+    mTimer = 0.0f;
+    mIsGuardEff = false;
+    mIsGuardLoopEff = false;
 }
 
 inline MtAllocator* cpJob05::getAllocator() {

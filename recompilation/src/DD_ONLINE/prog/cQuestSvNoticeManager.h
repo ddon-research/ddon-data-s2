@@ -85,6 +85,18 @@ inline void* cQuestSvNoticeManager::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cQuestSvNoticeManager::executeCallback(cQuestSvNotice* pNotice) {
+    const u32 callbackNum = mCallbackList.length();
+    for (u32 i = 0; i < callbackNum; i++) {
+        cQuestSvNoticeCallback* pCallback = mCallbackList[i];
+        if (pCallback->getNoticeClassDTI() != pNotice->getDTI()) {
+            continue;
+        }
+        pCallback->executeCallbackFunc(pNotice->getNoticePacket());
+        break;
+    }
+}
+
 inline MtAllocator* cQuestSvNoticeManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestSvNoticeManager::DTI);
 }

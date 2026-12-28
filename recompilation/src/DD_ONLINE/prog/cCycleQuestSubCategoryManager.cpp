@@ -29,8 +29,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCycleQuestSubCategoryManager::getDTI() const {
-    return cCycleQuestSubCategoryManager::DTI;
+inline cCycleQuestSubCategoryManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCycleQuestSubCategoryManager::MyDTI cCycleQuestSubCategoryManager::DTI("cCycleQuestSubCategoryManager", &::cQuestManagerBase::DTI, 160ul, 0u, 0u);
+
+inline cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::MyDTI cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::DTI("cCycleQuestSubCategoryManager::cCycleContentsTaskInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cCycleQuestSubCategoryManager::MyDTI::newInstance() const {
+    return new (16u) cCycleQuestSubCategoryManager;
 }
 
 void* cCycleQuestSubCategoryManager::operator new(size_t sz, u32 align) {
@@ -64,9 +72,33 @@ nQuest::SCHEDULE_ID cCycleQuestSubCategoryManager::getScheduleIdFromNoticeType(n
     return nQuest::INVALID_SCHEDULE_ID;
 }
 
-__attribute__((weak)) nQuest::QUEST_ID cCycleQuestSubCategoryManager::getQuestId(u32 period, u32 situationNo) const {
-    DDON_STUB("cCycleQuestSubCategoryManager::getQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID cCycleQuestSubCategoryManager::getQuestId(u32 period, u32 situationNo) const {
+    u32 refType = period;
+    if (refType == nQuest::CYCLE_CONTENTS_PERIOD_HOLDING) {
+        const u32 num = mSituationInfo.length();
+        for (u32 i = 0; i < num; i++) {
+            nQuest::cCycleContentsSituationInfo* pInfo = mSituationInfo[i];
+            if (pInfo == nullptr) {
+                continue;
+            }
+            if (pInfo->getSituationNo() == situationNo) {
+                return pInfo->getQuestId();
+            }
+        }
+        return nQuest::INVALID_QUEST_ID;
+    } else {
+        const u32 num = mTaskInfo.length();
+        for (u32 i = 0; i < num; i++) {
+            cCycleContentsTaskInfo* pInfo = mTaskInfo[i];
+            if (pInfo == nullptr) {
+                continue;
+            }
+            if (pInfo->mNoticeType == refType) {
+                return pInfo->getQuestId();
+            }
+        }
+    }
+    return nQuest::INVALID_QUEST_ID;
 }
 
 void cCycleQuestSubCategoryManager::setSubCategoryType(nQuest::CYCLE_CONTENTS_SUB_CATEGORY type) {
@@ -117,9 +149,55 @@ void cCycleQuestSubCategoryManager::callbackCycleContentsEnable(bool isEnable) {
     mIsDistEnable = isEnable;
 }
 
-__attribute__((weak)) void cCycleQuestSubCategoryManager::setDistributeSituation(QuestContentsSituationInfoVec& list) {
-    DDON_STUB("cCycleQuestSubCategoryManager::setDistributeSituation")
-    /* stub */
+void cCycleQuestSubCategoryManager::setDistributeSituation(QuestContentsSituationInfoVec& list) {
+    const u32 MAX_SITUATION_NUM = 10;
+    nQuest::SCHEDULE_ID old[10];
+    u32 oldSituationNum = 0;
+    const u32 maxNum = mSituationInfo.length() < MAX_SITUATION_NUM ? mSituationInfo.length() : MAX_SITUATION_NUM;
+    for (u32 i = 0; i < maxNum; i++) {
+        if (mSituationInfo[i]->isDistribution()) {
+            old[oldSituationNum] = mSituationInfo[i]->getScheduleId();
+            oldSituationNum++;
+        }
+    }
+    bool isSame = false;
+    u32 sameNum = 0;
+    if (oldSituationNum == list.length()) {
+        for (u32 i = 0; i < oldSituationNum; i++) {
+            for (u32 j = 0; j < list.length(); j++) {
+                if (old[i] == nQuest::SCHEDULE_ID(list[j]->m_unQuestScheduleId)) {
+                    sameNum++;
+                    break;
+                }
+            }
+        }
+        if (sameNum == oldSituationNum) {
+            isSame = true;
+        }
+    }
+    if (!isSame) {
+        sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 0x1b1), sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, nullptr, nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+    }
+    bool isDist;
+    for (u32 i = 0; i < mSituationInfo.length(); i++) {
+        isDist = false;
+        for (u32 j = 0; j < list.length(); j++) {
+            if (mSituationInfo[i]->getScheduleId() == nQuest::SCHEDULE_ID(list[j]->m_unQuestScheduleId)) {
+                isDist = true;
+                break;
+            }
+        }
+        mSituationInfo[i]->setDistribution(isDist);
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isEntryBoardItem()) {
+        u32 id = sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID();
+        if (!sQuestManagerExt::getInstance()->isDistributionSituation(nQuest::SCHEDULE_ID(id))) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->setEntryBoardReadyWait(false);
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->setEntryBoardReadyFlag(false);
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->setEntryBoardPartyReserve(false);
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->setIsEntryBoardItem(false);
+        }
+    }
 }
 
 void cCycleQuestSubCategoryManager::registTask(const FortDefenseNoticeDataVec& noticeDataList) {
@@ -127,26 +205,6 @@ void cCycleQuestSubCategoryManager::registTask(const FortDefenseNoticeDataVec& n
     const u32 dataNum = noticeDataList.length();
     for (u32 i = 0; i < dataNum; i++) {
         CDataFortDefenseNoticeData* pData = noticeDataList[i];
-        const CCycleContentsNoticeData& common = pData->m_Common;
-        cQuestTask* pTask = nullptr;
-        const bool isSuccessful = cQuestManagerBase::registTask(nQuest::QUEST_ID(common.m_unQuestId), nQuest::SCHEDULE_ID(common.m_unQuestScheduleId), 0, common.m_QuestProcessStateList, &pTask);
-        if (!isSuccessful) {
-            continue;
-        }
-        pTask->orderQuest();
-        addTaskInfo(pTask, static_cast<nQuest::CYCLE_CONTENTS_NOTICE_TYPE>(common.m_ucNoticeType));
-        pTask->setCyclePhaseQuest(nQuest::isCyclePhaseQuest(static_cast<nQuest::CYCLE_CONTENTS_NOTICE_TYPE>(common.m_ucNoticeType)));
-        if (common.m_ucNoticeType == nQuest::CYCLE_CONTENTS_NOTICE_TYPE_THROUGHOUT) {
-            sQuestManagerExt::getInstance()->getQuestResourceMgr()->initContentCategory(mpParent->getCycleContentsCategory(), common.m_unCategoryType);
-        }
-    }
-}
-
-void cCycleQuestSubCategoryManager::registTask(const RaidBossNoticeDataVec& noticeDataList) {
-    deleteTaskWithoutMainTask();
-    const u32 dataNum = noticeDataList.length();
-    for (u32 i = 0; i < dataNum; i++) {
-        CDataRaidBossNoticeData* pData = noticeDataList[i];
         const CCycleContentsNoticeData& common = pData->m_Common;
         cQuestTask* pTask = nullptr;
         const bool isSuccessful = cQuestManagerBase::registTask(nQuest::QUEST_ID(common.m_unQuestId), nQuest::SCHEDULE_ID(common.m_unQuestScheduleId), 0, common.m_QuestProcessStateList, &pTask);
@@ -205,9 +263,73 @@ void cCycleQuestSubCategoryManager::deleteTaskWithoutMainTask() {
     mSituationInfo.mLength = 0;
 }
 
-__attribute__((weak)) void cCycleQuestSubCategoryManager::registSituationInfo(const QuestContentsSituationInfoDetailVec& list) {
-    DDON_STUB("cCycleQuestSubCategoryManager::registSituationInfo")
-    /* stub */
+void cCycleQuestSubCategoryManager::addTaskInfo(cQuestTask* pTask, nQuest::CYCLE_CONTENTS_NOTICE_TYPE noticeType) {
+    cCycleContentsTaskInfo* pInfo = new(16) cCycleContentsTaskInfo();
+    // workaround
+    *reinterpret_cast<cQuestTask**>(reinterpret_cast<u8*>(pInfo) + 0x8) = pTask;
+    // workaround
+    *reinterpret_cast<nQuest::CYCLE_CONTENTS_NOTICE_TYPE*>(reinterpret_cast<u8*>(pInfo) + 0x10) = noticeType;
+    if (pInfo != nullptr) {
+        mTaskInfo.add(pInfo);
+    }
+}
+
+void cCycleQuestSubCategoryManager::registTask(const RaidBossNoticeDataVec& noticeDataList) {
+    deleteTaskWithoutMainTask();
+    const u32 dataNum = noticeDataList.length();
+    for (u32 i = 0; i < dataNum; i++) {
+        CDataRaidBossNoticeData* pData = noticeDataList[i];
+        const CCycleContentsNoticeData& common = pData->m_Common;
+        cQuestTask* pTask = nullptr;
+        const bool isSuccessful = cQuestManagerBase::registTask(nQuest::QUEST_ID(common.m_unQuestId), nQuest::SCHEDULE_ID(common.m_unQuestScheduleId), 0, common.m_QuestProcessStateList, &pTask);
+        if (!isSuccessful) {
+            continue;
+        }
+        pTask->orderQuest();
+        addTaskInfo(pTask, static_cast<nQuest::CYCLE_CONTENTS_NOTICE_TYPE>(common.m_ucNoticeType));
+        pTask->setCyclePhaseQuest(nQuest::isCyclePhaseQuest(static_cast<nQuest::CYCLE_CONTENTS_NOTICE_TYPE>(common.m_ucNoticeType)));
+        if (common.m_ucNoticeType == nQuest::CYCLE_CONTENTS_NOTICE_TYPE_THROUGHOUT) {
+            sQuestManagerExt::getInstance()->getQuestResourceMgr()->initContentCategory(mpParent->getCycleContentsCategory(), common.m_unCategoryType);
+        }
+    }
+}
+
+void cCycleQuestSubCategoryManager::registSituationInfo(const QuestContentsSituationInfoDetailVec& list) {
+    const u32 nodeNum = list.length();
+    for (u32 i = 0; i < nodeNum; i++) {
+        const CDataQuestContentsSituationInfoDetail* pInfo = list[i];
+        u32 situationNo = 0;
+        if (pInfo->m_ucNoticeType >= nQuest::CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_01 && pInfo->m_ucNoticeType <= nQuest::CYCLE_CONTENTS_NOTICE_TYPE_CONTENTS_07) {
+            situationNo = pInfo->m_ucNoticeType - nQuest::CYCLE_CONTENTS_NOTICE_TYPE_THROUGHOUT;
+        }
+        u32 item[7];
+        for (u32 j = 0; j < 7; j++) {
+            item[j] = j < pInfo->m_RewardItemList.length() ? pInfo->m_RewardItemList.at(j)->m_unItemId : 0;
+        }
+        bool isFind = false;
+        for (u32 j = 0; j < mSituationInfo.length(); j++) {
+            nQuest::cCycleContentsSituationInfo* pSituationInfo = mSituationInfo[j];
+            if (pSituationInfo->getScheduleId() != nQuest::SCHEDULE_ID(pInfo->m_unQuestScheduleId)) {
+                continue;
+            }
+            isFind = true;
+            break;
+        }
+        if (isFind) {
+            continue;
+        }
+        nQuest::cCycleContentsSituationInfo* pSituation = new (16u) nQuest::cCycleContentsSituationInfo(nQuest::QUEST_ID(pInfo->m_unQuestId), nQuest::SCHEDULE_ID(pInfo->m_unQuestScheduleId), pInfo->m_unBaseLevel, situationNo, mpParent->getCycleContentsCategory(), getSubCategoryType(), item, pInfo->m_unClearTimePointBonus, pInfo->m_bIsEnable);
+        if (pSituation != nullptr) {
+            sQuestManagerExt::getInstance()->loadQuestResource(nQuest::QUEST_ID(pInfo->m_unQuestId));
+            mSituationInfo.add(pSituation);
+            const u32 conditionNum = pInfo->m_QuestOrderConditionParamList.length();
+            for (u32 j = 0; j < conditionNum; j++) {
+                CDataQuestOrderConditionParam* pConditionParam = pInfo->m_QuestOrderConditionParamList[j];
+                pSituation->addOrderCondition(pConditionParam->m_unType, pConditionParam->m_nParam01, pConditionParam->m_nParam02);
+                pSituation->loadOrderConditionInfo();
+            }
+        }
+    }
 }
 
 bool cCycleQuestSubCategoryManager::registMainTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 baseLevel, const MtTypedArray<CDataQuestProcessState>& processList, const MtTypedArray<CDataQuestEnemyInfo>& enemyInfoList, const MtTypedArray<CDataQuestLayoutFlagSetInfo>& layoutFlagSetInfoList) {
@@ -220,17 +342,6 @@ bool cCycleQuestSubCategoryManager::registMainTask(nQuest::QUEST_ID questId, nQu
 
 cQuestTask* cCycleQuestSubCategoryManager::getMainTask() const {
     return mpMainTask;
-}
-
-void cCycleQuestSubCategoryManager::addTaskInfo(cQuestTask* pTask, nQuest::CYCLE_CONTENTS_NOTICE_TYPE noticeType) {
-    cCycleContentsTaskInfo* pInfo = new(16) cCycleContentsTaskInfo();
-    // workaround
-    *reinterpret_cast<cQuestTask**>(reinterpret_cast<u8*>(pInfo) + 0x8) = pTask;
-    // workaround
-    *reinterpret_cast<nQuest::CYCLE_CONTENTS_NOTICE_TYPE*>(reinterpret_cast<u8*>(pInfo) + 0x10) = noticeType;
-    if (pInfo != nullptr) {
-        mTaskInfo.add(pInfo);
-    }
 }
 
 cCycleQuestSubCategoryManager::cCycleQuestSubCategoryManager() : cQuestManagerBase("SubCategory"), mpMainTask(static_cast<cQuestTask*>(nullptr)), mpParent(static_cast<cCycleQuestManagerBase*>(nullptr)) {
@@ -292,9 +403,29 @@ cCycleQuestSubCategoryManager::~cCycleQuestSubCategoryManager() {
     mSituationInfo.mLength = 0;
 }
 
-__attribute__((weak)) void cCycleQuestSubCategoryManager::move() {
-    DDON_STUB("cCycleQuestSubCategoryManager::move")
-    /* stub */
+void cCycleQuestSubCategoryManager::move() {
+    u32 num = mTaskInfo.length();
+    for (u32 i = 0; i < num; i++) {
+        cCycleContentsTaskInfo* pInfo = mTaskInfo[i];
+        if (pInfo == nullptr) {
+            continue;
+        }
+        pInfo->update();
+        if (pInfo->isEmpty()) {
+            mTaskInfo.erase(pInfo);
+            delete pInfo;
+            i--;
+            num--;
+        }
+    }
+    for (u32 i = 0; i < mSituationInfo.length(); i++) {
+        nQuest::cCycleContentsSituationInfo* pInfo = mSituationInfo[i];
+        pInfo->updateOrderConditionInfo();
+    }
+    if (mpMainTask != nullptr && mpMainTask->isDelete()) {
+        mpMainTask = nullptr;
+    }
+    cQuestManagerBase::move();
 }
 
 void cCycleQuestSubCategoryManager::release() {
@@ -326,16 +457,8 @@ void cCycleQuestSubCategoryManager::release() {
     this->cQuestManagerBase::release();
 }
 
-inline cCycleQuestSubCategoryManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCycleQuestSubCategoryManager::MyDTI cCycleQuestSubCategoryManager::DTI("cCycleQuestSubCategoryManager", &::cQuestManagerBase::DTI, 160ul, 0u, 0u);
-
-MtObject* cCycleQuestSubCategoryManager::MyDTI::newInstance() const {
-    return new (16u) cCycleQuestSubCategoryManager;
-}
-
-const MtDTI& cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::getDTI() const {
-    return cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::DTI;
+MtObject* cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::MyDTI::newInstance() const {
+    return new (16u) cCycleQuestSubCategoryManager::cCycleContentsTaskInfo;
 }
 
 cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::~cCycleContentsTaskInfo() {
@@ -344,15 +467,19 @@ cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::~cCycleContentsTaskInfo()
 void cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::createProperty(MtPropertyList& s) {
 }
 
-inline cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::MyDTI cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::DTI("cCycleQuestSubCategoryManager::cCycleContentsTaskInfo", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::MyDTI::newInstance() const {
-    return new (16u) cCycleQuestSubCategoryManager::cCycleContentsTaskInfo;
+const MtDTI& cCycleQuestSubCategoryManager::getDTI() const {
+    return cCycleQuestSubCategoryManager::DTI;
 }
 
-template MtTypedArray<cCycleQuestSubCategoryManager::cCycleContentsTaskInfo>::~MtTypedArray();
+const MtDTI& cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::getDTI() const {
+    return cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::DTI;
+}
+
+inline bool cCycleQuestSubCategoryManager::cCycleContentsTaskInfo::isEmpty() const {
+    return mpTask == nullptr;
+}
 
 template MtTypedArray<nQuest::cCycleContentsSituationInfo>::~MtTypedArray();
+
+template MtTypedArray<cCycleQuestSubCategoryManager::cCycleContentsTaskInfo>::~MtTypedArray();
 

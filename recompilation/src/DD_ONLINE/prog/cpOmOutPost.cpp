@@ -49,8 +49,8 @@
 
 extern cActList cpOmOutPost__ActList[5];
 
-const MtDTI& cpOmOutPost::getDTI() const {
-    return cpOmOutPost::DTI;
+MtObject* cpOmOutPost::MyDTI::newInstance() const {
+    return new (16u) cpOmOutPost;
 }
 
 void* cpOmOutPost::operator new(size_t sz, u32 align) {
@@ -71,6 +71,117 @@ cpOmOutPost::~cpOmOutPost() {
 __attribute__((weak)) void cpOmOutPost::move() {
     DDON_STUB("cpOmOutPost::move")
     /* stub */
+}
+
+void cpOmOutPost::initAction(uOmModel* puom) {
+    if (puom == nullptr) {
+        return;
+    }
+    cpComponent* pComp = new (16u) cpActionManager;
+    if (pComp != nullptr) {
+        pComp->setParent(puom->getRootComponent());
+        pComp->setOwner(puom);
+        cpActionManager* pActMgr = static_cast<cpActionManager*>(pComp);
+        pActMgr->setName("ActMgr0");
+        pActMgr->setID(0);
+        pActMgr->setActionList(0, ::cpOmOutPost__ActList, nullptr);
+        u32 actno = 1;
+        pActMgr->setAction(actno, false, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    }
+}
+
+MtObject* cpOmOutPost::ActWait::MyDTI::newInstance() const {
+    return new (16u) cpOmOutPost::ActWait;
+}
+
+void cpOmOutPost::ActWait::init() {
+}
+
+void cpOmOutPost::ActWait::move() {
+}
+
+void cpOmOutPost::ActWait::final() {
+}
+
+MtObject* cpOmOutPost::ActRelease::MyDTI::newInstance() const {
+    return new (16u) cpOmOutPost::ActRelease;
+}
+
+void cpOmOutPost::ActRelease::init() {
+    this->cAction::mRno = 0;
+}
+
+__attribute__((weak)) void cpOmOutPost::ActRelease::move() {
+    DDON_STUB("cpOmOutPost::ActRelease::move")
+    /* stub */
+}
+
+void cpOmOutPost::ActRelease::final() {
+}
+
+MtObject* cpOmOutPost::ActTouch::MyDTI::newInstance() const {
+    return new (16u) cpOmOutPost::ActTouch;
+}
+
+void cpOmOutPost::ActTouch::init() {
+}
+
+void cpOmOutPost::ActTouch::move() {
+    uDDOModel* t0 = mpModel;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    if (t0->mComponentMgr.getRootComponent() == nullptr) {
+        return;
+    }
+    cpComponent* t1 = t0->mComponentMgr.getRootComponent()->find(cpOmOutPost::DTI, true, true);
+    if (t1 == nullptr) {
+        return;
+    }
+    cpOmOutPost* pc_op = static_cast<cpOmOutPost*>(t1);
+    if (pc_op->mpGUIRimWarp != nullptr) {
+        if (pc_op->mpGUIRimWarp->mWarpResult != 0) {
+            if (pc_op->mpGUIRimWarp->mResult == uGUIBase::RESULT_EXIT) {
+                t0->getActMgrPtr()->setAction(1u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+                t0->requestReleaseTouch(pc_op->mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                static_cast<cpOmBase*>(t1)->deleteGUISingleton();
+                pc_op->mpGUIRimWarp = nullptr;
+            }
+        } else {
+            t0->getActMgrPtr()->setAction(1u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+            static_cast<aStage*>((sArea::mpInstance)->mpArea[2])->requestMenuJump();
+            pc_op->mpTouchUnit = nullptr;
+            static_cast<cpOmBase*>(t1)->deleteGUISingleton();
+            pc_op->mpGUIRimWarp = nullptr;
+        }
+    } else {
+        t0->getActMgrPtr()->setAction(1u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+        t0->requestReleaseTouch(pc_op->mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+        static_cast<cpOmBase*>(t1)->deleteGUISingleton();
+        pc_op->mpGUIRimWarp = nullptr;
+    }
+}
+
+void cpOmOutPost::ActTouch::final() {
+    sGame::getInstance()->mDisableActionPlayer = false;
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpModel->mTouchType = nDDOModel::TOUCH_OM_PL_STOP;
+}
+
+void cpOmOutPost::updatePtr() {
+    this->cpOmBase::updatePtr();
+    if (mpGUIRimWarp == nullptr) {
+        return;
+    }
+    if (mpGUIRimWarp->isEnable()) {
+        return;
+    }
+    mpGUIRimWarp = nullptr;
 }
 
 void cpOmOutPost::setTouch(uDDOModel* pUnit) {
@@ -130,151 +241,8 @@ void cpOmOutPost::cancelTouch() {
     finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
 }
 
-void cpOmOutPost::updatePtr() {
-    this->cpOmBase::updatePtr();
-    if (mpGUIRimWarp == nullptr) {
-        return;
-    }
-    if (mpGUIRimWarp->isEnable()) {
-        return;
-    }
-    mpGUIRimWarp = nullptr;
-}
-
-void cpOmOutPost::initAction(uOmModel* puom) {
-    if (puom == nullptr) {
-        return;
-    }
-    cpComponent* pComp = new (16u) cpActionManager;
-    if (pComp != nullptr) {
-        pComp->setParent(puom->getRootComponent());
-        pComp->setOwner(puom);
-        cpActionManager* pActMgr = static_cast<cpActionManager*>(pComp);
-        pActMgr->setName("ActMgr0");
-        pActMgr->setID(0);
-        pActMgr->setActionList(0, ::cpOmOutPost__ActList, nullptr);
-        u32 actno = 1;
-        pActMgr->setAction(actno, false, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
-    }
-}
-
-inline cpOmOutPost::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpOmOutPost::MyDTI cpOmOutPost::DTI("cpOmOutPost", &::cpOmBase::DTI, 256ul, 0u, 0u);
-
-MtObject* cpOmOutPost::MyDTI::newInstance() const {
-    return new (16u) cpOmOutPost;
-}
-
-const MtDTI& cpOmOutPost::ActWait::getDTI() const {
-    return cpOmOutPost::ActWait::DTI;
-}
-
-void cpOmOutPost::ActWait::init() {
-}
-
-void cpOmOutPost::ActWait::move() {
-}
-
-void cpOmOutPost::ActWait::final() {
-}
-
-inline cpOmOutPost::ActWait::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpOmOutPost::ActWait::MyDTI cpOmOutPost::ActWait::DTI("cpOmOutPost::ActWait", &::cAction::DTI, 40ul, 0u, 0u);
-
-MtObject* cpOmOutPost::ActWait::MyDTI::newInstance() const {
-    return new (16u) cpOmOutPost::ActWait;
-}
-
-const MtDTI& cpOmOutPost::ActRelease::getDTI() const {
-    return cpOmOutPost::ActRelease::DTI;
-}
-
-void cpOmOutPost::ActRelease::init() {
-    this->cAction::mRno = 0;
-}
-
-__attribute__((weak)) void cpOmOutPost::ActRelease::move() {
-    DDON_STUB("cpOmOutPost::ActRelease::move")
-    /* stub */
-}
-
-void cpOmOutPost::ActRelease::final() {
-}
-
-inline cpOmOutPost::ActRelease::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpOmOutPost::ActRelease::MyDTI cpOmOutPost::ActRelease::DTI("cpOmOutPost::ActRelease", &::cAction::DTI, 40ul, 0u, 0u);
-
-MtObject* cpOmOutPost::ActRelease::MyDTI::newInstance() const {
-    return new (16u) cpOmOutPost::ActRelease;
-}
-
-const MtDTI& cpOmOutPost::ActTouch::getDTI() const {
-    return cpOmOutPost::ActTouch::DTI;
-}
-
-void cpOmOutPost::ActTouch::init() {
-}
-
-void cpOmOutPost::ActTouch::move() {
-    uDDOModel* t0 = mpModel;
-    if (t0 == nullptr) {
-        return;
-    }
-    if (t0->mGuardComponent.mpActMgr == nullptr) {
-        return;
-    }
-    if (t0->mComponentMgr.getRootComponent() == nullptr) {
-        return;
-    }
-    cpComponent* t1 = t0->mComponentMgr.getRootComponent()->find(cpOmOutPost::DTI, true, true);
-    if (t1 == nullptr) {
-        return;
-    }
-    cpOmOutPost* pc_op = static_cast<cpOmOutPost*>(t1);
-    if (pc_op->mpGUIRimWarp != nullptr) {
-        if (pc_op->mpGUIRimWarp->mWarpResult != 0) {
-            if (pc_op->mpGUIRimWarp->mResult == uGUIBase::RESULT_EXIT) {
-                t0->getActMgrPtr()->setAction(1u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
-                t0->requestReleaseTouch(pc_op->mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
-                static_cast<cpOmBase*>(t1)->deleteGUISingleton();
-                pc_op->mpGUIRimWarp = nullptr;
-            }
-        } else {
-            t0->getActMgrPtr()->setAction(1u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
-            static_cast<aStage*>((sArea::mpInstance)->mpArea[2])->requestMenuJump();
-            pc_op->mpTouchUnit = nullptr;
-            static_cast<cpOmBase*>(t1)->deleteGUISingleton();
-            pc_op->mpGUIRimWarp = nullptr;
-        }
-    } else {
-        t0->getActMgrPtr()->setAction(1u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
-        t0->requestReleaseTouch(pc_op->mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
-        static_cast<cpOmBase*>(t1)->deleteGUISingleton();
-        pc_op->mpGUIRimWarp = nullptr;
-    }
-}
-
-void cpOmOutPost::ActTouch::final() {
-    sGame::getInstance()->mDisableActionPlayer = false;
-    if (mpModel == nullptr) {
-        return;
-    }
-    mpModel->mTouchType = nDDOModel::TOUCH_OM_PL_STOP;
-}
-
-inline cpOmOutPost::ActTouch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpOmOutPost::ActTouch::MyDTI cpOmOutPost::ActTouch::DTI("cpOmOutPost::ActTouch", &::cAction::DTI, 40ul, 0u, 0u);
-
-MtObject* cpOmOutPost::ActTouch::MyDTI::newInstance() const {
-    return new (16u) cpOmOutPost::ActTouch;
-}
-
-const MtDTI& cpOmOutPost::ActWarp::getDTI() const {
-    return cpOmOutPost::ActWarp::DTI;
+MtObject* cpOmOutPost::ActWarp::MyDTI::newInstance() const {
+    return new (16u) cpOmOutPost::ActWarp;
 }
 
 void cpOmOutPost::ActWarp::init() {
@@ -334,11 +302,51 @@ void cpOmOutPost::ActWarp::final() {
     pc_op->mpGUIRimWarp = nullptr;
 }
 
+const MtDTI& cpOmOutPost::getDTI() const {
+    return cpOmOutPost::DTI;
+}
+
+const MtDTI& cpOmOutPost::ActWait::getDTI() const {
+    return cpOmOutPost::ActWait::DTI;
+}
+
+const MtDTI& cpOmOutPost::ActRelease::getDTI() const {
+    return cpOmOutPost::ActRelease::DTI;
+}
+
+const MtDTI& cpOmOutPost::ActTouch::getDTI() const {
+    return cpOmOutPost::ActTouch::DTI;
+}
+
+const MtDTI& cpOmOutPost::ActWarp::getDTI() const {
+    return cpOmOutPost::ActWarp::DTI;
+}
+
+inline cpOmOutPost::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmOutPost::MyDTI cpOmOutPost::DTI("cpOmOutPost", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+cActList cpOmOutPost__ActList[5] = {
+    cActList(&cpOmOutPost::ActWait::DTI, 256, cActParam(0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, -1.0f), cActNetParam(0, 2, 26, 4)),
+    cActList(&cpOmOutPost::ActWait::DTI, 256, cActParam(0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, -1.0f), cActNetParam(0, 2, 26, 4)),
+    cActList(&cpOmOutPost::ActRelease::DTI, 256, cActParam(0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, -1.0f), cActNetParam(0, 2, 26, 4)),
+    cActList(&cpOmOutPost::ActTouch::DTI, 256, cActParam(0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, -1.0f), cActNetParam(0, 2, 26, 4)),
+    cActList(&cpOmOutPost::ActWarp::DTI, 256, cActParam(0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, -1.0f), cActNetParam(0, 2, 26, 4)),
+};
+
+inline cpOmOutPost::ActWait::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmOutPost::ActWait::MyDTI cpOmOutPost::ActWait::DTI("cpOmOutPost::ActWait", &::cAction::DTI, 40ul, 0u, 0u);
+
+inline cpOmOutPost::ActRelease::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmOutPost::ActRelease::MyDTI cpOmOutPost::ActRelease::DTI("cpOmOutPost::ActRelease", &::cAction::DTI, 40ul, 0u, 0u);
+
+inline cpOmOutPost::ActTouch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmOutPost::ActTouch::MyDTI cpOmOutPost::ActTouch::DTI("cpOmOutPost::ActTouch", &::cAction::DTI, 40ul, 0u, 0u);
+
 inline cpOmOutPost::ActWarp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpOmOutPost::ActWarp::MyDTI cpOmOutPost::ActWarp::DTI("cpOmOutPost::ActWarp", &::cAction::DTI, 40ul, 0u, 0u);
-
-MtObject* cpOmOutPost::ActWarp::MyDTI::newInstance() const {
-    return new (16u) cpOmOutPost::ActWarp;
-}
 

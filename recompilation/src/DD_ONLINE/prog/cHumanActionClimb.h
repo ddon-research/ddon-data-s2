@@ -1175,6 +1175,18 @@ inline void* cHumanActWallClimbShrink::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cHumanActCliffClimb::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cHumanActCliffClimb::DTI);
+}
+
+inline void* cHumanActCliffClimb::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cHumanActCliffClimb::DTI.::MtDTI::getID());
+}
+
+inline bool cHumanActEnemyClimb::isVertical() {
+    return mIsVertical;
+}
+
 inline void* cHumanActEnemyClimb::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cHumanActEnemyClimb::DTI)->memAlloc(sz, align, ::cHumanActEnemyClimb::DTI.getID());
 }
@@ -1185,6 +1197,23 @@ inline MtAllocator* cHumanActEnemyClimbBase::getAllocator() {
 
 inline void* cHumanActEnemyClimbBase::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::cHumanActEnemyClimbBase::DTI.getID());
+}
+
+inline void cHumanActEnemyClimbBase::setInterpolatePos(const MtVector3& nowpos, const MtVector3& targetpos, const MtVector3& targetoffset, f32 interpolateTime) {
+    mIsInterpolateActive = true;
+    mInterpolateTimer = interpolateTime;
+    mTimer = interpolateTime;
+    mInterpolateVec = targetpos - nowpos;
+    mMoveTargetPos = targetpos;
+    mMoveTargetOffset = targetoffset;
+}
+
+inline MtAllocator* cHumanActEnemyClimbShakeDamageL::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cHumanActEnemyClimbShakeDamageL::DTI);
+}
+
+inline void* cHumanActEnemyClimbShakeDamageL::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cHumanActEnemyClimbShakeDamageL::DTI.::MtDTI::getID());
 }
 
 inline void cHumanActCliffClimb::operator delete(void* p_addr) {

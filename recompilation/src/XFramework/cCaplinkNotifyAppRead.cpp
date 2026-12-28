@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::NotifyAppReadAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::NotifyAppReadReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::NotifyAppReadReqCtx::getDTI() const {
-    return nCaplink::NotifyAppReadReqCtx::DTI;
+nCaplink::NotifyAppReadReqCtx::MyDTI nCaplink::NotifyAppReadReqCtx::DTI("NotifyAppReadReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::NotifyAppReadReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::NotifyAppReadReqCtx;
 }
 
 void* nCaplink::NotifyAppReadReqCtx::operator new(size_t sz, u32 align) {
@@ -102,14 +102,6 @@ void nCaplink::NotifyAppReadReqCtx::request() {
     }
 }
 
-inline nCaplink::NotifyAppReadReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::NotifyAppReadReqCtx::MyDTI nCaplink::NotifyAppReadReqCtx::DTI("NotifyAppReadReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::NotifyAppReadReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::NotifyAppReadReqCtx;
-}
-
 void nCaplink::NotifyAppReadReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -145,5 +137,9 @@ void nCaplink::NotifyAppReadReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::NotifyAppReadReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::NotifyAppReadReqCtx::getDTI() const {
+    return nCaplink::NotifyAppReadReqCtx::DTI;
 }
 

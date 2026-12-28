@@ -174,9 +174,41 @@ inline void* uGUIPhoto::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
 #include "sCameraExt.h"
 #include "sPlayerManager.h"
 #include "uPlayer.h"
+
+inline void uGUIPhoto::initOverwrite() {
+    mMode = MODE_OVERWRITE;
+    setPlayingFlow(getFlow(6), true);
+    play(0.0f);
+    setWait();
+}
+
+inline void uGUIPhoto::initShot() {
+    mMode = MODE_SHOT;
+    setPlayingFlow(getFlow(9), true);
+    play(0.0f);
+    mControls.setCategoryFocus(CONTROL_CATEGORY_PHOTO, false);
+    mIsStopCameraOperation = true;
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.setAnmTypeReq(6, -1);
+    static_cast<sGUIExt*>(sGUI::getInstance())->setNDispGUIFromBaseF(32);
+    static_cast<sGUIExt*>(sGUI::getInstance())->setChatForbid(true);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendPhotoTakeNotice();
+    setNextFuncWithClearRoutine(&uGUIPhoto::updateShot);
+}
+
+inline bool uGUIPhoto::isExitPhoto() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isGUITmpFlag(sGUIExt::GUITMP_FLAG_PL_RETSAFEPOS)) {
+        return true;
+    }
+    uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayer == nullptr) {
+        return true;
+    }
+    return pPlayer->isPhotoModeDisable();
+}
 
 inline void uGUIPhoto::moveCamera() {
     if (!isEnableControlExecution() || static_cast<sGUIExt*>(sGUI::getInstance())->isSCMExec() || mIsStopCameraOperation) {
@@ -187,6 +219,36 @@ inline void uGUIPhoto::moveCamera() {
     if (static_cast<sCameraExt*>(sCamera::getInstance())->isPhotoMode()) {
         static_cast<sCameraExt*>(sCamera::getInstance())->requestExGameCameraCmnActResource(sCameraExt::CAM_CMN_ACT_PHOTO_MODE, sPlayerManager::getInstance()->getMyPlayer(), false);
     }
+}
+
+inline void uGUIPhoto::reCover(u32 framePos) {
+    if (framePos == 0) {
+        mPhotoFrame.release();
+        mViewFrame = 0;
+        return;
+    }
+    if (mViewFrame == framePos) {
+        return;
+    }
+    MtString str;
+    str.format("ar00_phframe%02d_ID", framePos - 1);
+    mPhotoFrame.request(str, "RES_ID_TEX", 0.0f);
+    mViewFrame = framePos;
+}
+
+inline void uGUIPhoto::setExit() {
+    static_cast<sCameraExt*>(sCamera::getInstance())->gcfOff(sCameraExt::GCF_NO_CTRL_UI);
+    static_cast<sCameraExt*>(sCamera::getInstance())->resetPhotoMode();
+    sGame::getInstance()->offDisableActionPlayer();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setPhotoMode(false);
+    end();
+}
+
+inline void uGUIPhoto::setWait() {
+    mCounter = 0.0f;
+    mControls.setCategoryFocus(CONTROL_CATEGORY_PHOTO, true);
+    mIsStopCameraOperation = false;
+    setNextFuncWithClearRoutine(&uGUIPhoto::updateWait);
 }
 
 inline MtAllocator* uGUIPhoto::getAllocator() {

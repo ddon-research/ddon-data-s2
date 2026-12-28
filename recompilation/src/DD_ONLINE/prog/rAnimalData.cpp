@@ -16,8 +16,16 @@
 extern template __attribute__((noinline)) void rTbl2<cAnimalData>::allocData(unsigned int);
 #endif
 
-const MtDTI& cAnimalData::getDTI() const {
-    return cAnimalData::DTI;
+inline cAnimalData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAnimalData::MyDTI cAnimalData::DTI("cAnimalData", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rAnimalData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAnimalData::MyDTI rAnimalData::DTI("rAnimalData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cAnimalData::MyDTI::newInstance() const {
+    return new (16u) cAnimalData;
 }
 
 cAnimalData::~cAnimalData() {
@@ -26,18 +34,6 @@ cAnimalData::~cAnimalData() {
 void cAnimalData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mAngle", &mAngle, 0u, 0u);
-}
-
-inline cAnimalData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAnimalData::MyDTI cAnimalData::DTI("cAnimalData", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cAnimalData::MyDTI::newInstance() const {
-    return new (16u) cAnimalData;
-}
-
-const MtDTI& rAnimalData::getDTI() const {
-    return rAnimalData::DTI;
 }
 
 bool rAnimalData::loadData(MtDataReader& in, cAnimalData* pData) {
@@ -50,20 +46,24 @@ bool rAnimalData::loadData(MtDataReader& in, cAnimalData* pData) {
     }
 }
 
+MtObject* rAnimalData::MyDTI::newInstance() const {
+    return new (16u) rAnimalData;
+}
+
+const MtDTI& cAnimalData::getDTI() const {
+    return cAnimalData::DTI;
+}
+
+const MtDTI& rAnimalData::getDTI() const {
+    return rAnimalData::DTI;
+}
+
 MT_CTSTR rAnimalData::getExt() const {
     return "aml";
 }
 
 u32 rAnimalData::getDataVersion() const {
     return 0;
-}
-
-inline rAnimalData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAnimalData::MyDTI rAnimalData::DTI("rAnimalData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rAnimalData::MyDTI::newInstance() const {
-    return new (16u) rAnimalData;
 }
 
 template cAnimalData* rTbl2<cAnimalData>::getData(unsigned int);

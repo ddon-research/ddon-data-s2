@@ -237,12 +237,34 @@ inline void* rRageTable::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cRage::copy(cRage* src) {
+    mStatusStartHpPer = src->mStatusStartHpPer;
+    mStatusEndHpPer = src->mStatusEndHpPer;
+    mMindStatusForced = src->mMindStatusForced;
+    mMindStatus = src->mMindStatus;
+    mMindStatusFrameMax = src->mMindStatusFrameMax;
+    mMindStatusFrame = 0.0f;
+}
+
 inline void cRage::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cRage::DTI)->memFree(p_addr);
 }
 
 inline void* cRage::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cRage::DTI)->memAlloc(sz, align, ::cRage::DTI.::MtDTI::getID());
+}
+
+inline MtVector3 cpEnemyThink::getTargetJumpPos() {
+    return mTargetJumpPos;
+}
+
+inline bool cpEnemyThink::isBigEnemy() const {
+    // unproven
+    return mIsBigEnemy;
+}
+
+inline void cpEnemyThink::setThinkStop(bool enable) {
+    mIsThinkStop = enable;
 }
 
 inline void* cRage::operator new(size_t sz, u32 align) {

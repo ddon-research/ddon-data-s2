@@ -15,6 +15,7 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cPlDeadFlow;
 class cStateActDead;
 class cStateEnemyActDead;
 class cpStateManager;
@@ -493,6 +494,7 @@ private:
 
 class cStateLiveLost : public cStateLive
 {
+    friend class cPlDeadFlow;
 public:
     class MyDTI;
 public:
@@ -903,6 +905,11 @@ inline cStateLiveReturnTerritory::cStateLiveReturnTerritory() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpCatchCtrl.h"
+#include "cpObjCollision.h"
+#include "cpScrCollision.h"
+#include "sSetManager.h"
+#include "uDDOModel.h"
 
 inline void cState::setNextState(s32 state) {
     mNextState = state;
@@ -910,6 +917,17 @@ inline void cState::setNextState(s32 state) {
 
 inline void cState::setStateNo(s32 state) {
     mStateNo = state;
+}
+
+inline void cStateActCaught::releaseConstrain() {
+    mpModel->getCatchCtrlPtr()->releaseConstrain();
+    uDDOModel* pModel = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(mCaughtUid));
+    if (pModel != nullptr && mpModel->getObjCollisionPtr() != nullptr) {
+        mpModel->getObjCollisionPtr()->mIgnorePush.remove(pModel);
+        mpModel->getObjCollisionPtr()->mGripAttackOnly.remove(pModel);
+    }
+    mCaughtUid = 0;
+    mpModel->getScrCollisionPtr()->setSleep(false);
 }
 
 inline cStateInfo::cStateInfo(s32 state, const MtDTI* pDti) {

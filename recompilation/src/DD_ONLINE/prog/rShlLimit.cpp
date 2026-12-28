@@ -9,24 +9,27 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCustomShlLimit::getDTI() const {
-    return cCustomShlLimit::DTI;
+MtObject* cShlLimit::MyDTI::newInstance() const {
+    return new (16u) cShlLimit;
+}
+
+MtObject* rShlLimit::MyDTI::newInstance() const {
+    return new (16u) rShlLimit;
 }
 
 MtObject* cCustomShlLimit::MyDTI::newInstance() const {
     return new (16u) cCustomShlLimit;
 }
 
-const MtDTI& cShlLimit::getDTI() const {
-    return cShlLimit::DTI;
+MtObject* rCustimShlLimit::MyDTI::newInstance() const {
+    return new (16u) rCustimShlLimit;
 }
 
-MtObject* cShlLimit::MyDTI::newInstance() const {
-    return new (16u) cShlLimit;
-}
-
-const MtDTI& rCustimShlLimit::getDTI() const {
-    return rCustimShlLimit::DTI;
+bool rShlLimit::loadData(MtDataReader& r, cShlLimit* pData) {
+    nDDOIO::readData(r, pData->mShlMaxNum);
+    nDDOIO::readData(r, pData->mLimitType);
+    nDDOIO::readData(r, pData->mCustomShlLimitId);
+    return true;
 }
 
 bool rCustimShlLimit::loadData(MtDataReader& r, cCustomShlLimit* pData) {
@@ -37,27 +40,8 @@ bool rCustimShlLimit::loadData(MtDataReader& r, cCustomShlLimit* pData) {
     return true;
 }
 
-MT_CTSTR rCustimShlLimit::getExt() const {
-    return "csl";
-}
-
-u32 rCustimShlLimit::getDataVersion() const {
-    return 1;
-}
-
-MtObject* rCustimShlLimit::MyDTI::newInstance() const {
-    return new (16u) rCustimShlLimit;
-}
-
 const MtDTI& rShlLimit::getDTI() const {
     return rShlLimit::DTI;
-}
-
-bool rShlLimit::loadData(MtDataReader& r, cShlLimit* pData) {
-    nDDOIO::readData(r, pData->mShlMaxNum);
-    nDDOIO::readData(r, pData->mLimitType);
-    nDDOIO::readData(r, pData->mCustomShlLimitId);
-    return true;
 }
 
 MT_CTSTR rShlLimit::getExt() const {
@@ -68,8 +52,24 @@ u32 rShlLimit::getDataVersion() const {
     return 2;
 }
 
-MtObject* rShlLimit::MyDTI::newInstance() const {
-    return new (16u) rShlLimit;
+const MtDTI& rCustimShlLimit::getDTI() const {
+    return rCustimShlLimit::DTI;
+}
+
+MT_CTSTR rCustimShlLimit::getExt() const {
+    return "csl";
+}
+
+u32 rCustimShlLimit::getDataVersion() const {
+    return 1;
+}
+
+const MtDTI& cCustomShlLimit::getDTI() const {
+    return cCustomShlLimit::DTI;
+}
+
+const MtDTI& cShlLimit::getDTI() const {
+    return cShlLimit::DTI;
 }
 
 inline cShlLimit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -88,25 +88,25 @@ inline rCustimShlLimit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 rCustimShlLimit::MyDTI rCustimShlLimit::DTI("rCustimShlLimit", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-template cCustomShlLimit* rTbl2<cCustomShlLimit>::getData(unsigned int);
-
 template cShlLimit* rTbl2<cShlLimit>::getData(unsigned int);
 
-template bool rTbl2<cCustomShlLimit>::load(MtStream&);
+template cCustomShlLimit* rTbl2<cCustomShlLimit>::getData(unsigned int);
 
 template bool rTbl2<cShlLimit>::load(MtStream&);
 
-template bool rTbl2<cCustomShlLimit>::loadCore(MtDataReader&);
+template bool rTbl2<cCustomShlLimit>::load(MtStream&);
 
 template bool rTbl2<cShlLimit>::loadCore(MtDataReader&);
 
-template const cCustomShlLimit* rTbl2<cCustomShlLimit>::getData(unsigned int) const;
+template bool rTbl2<cCustomShlLimit>::loadCore(MtDataReader&);
 
 template const cShlLimit* rTbl2<cShlLimit>::getData(unsigned int) const;
 
-template unsigned int rTbl2<cCustomShlLimit>::getDataNum() const;
+template const cCustomShlLimit* rTbl2<cCustomShlLimit>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cShlLimit>::getDataNum() const;
+
+template unsigned int rTbl2<cCustomShlLimit>::getDataNum() const;
 
 template rTbl2<cCustomShlLimit>::~rTbl2();
 

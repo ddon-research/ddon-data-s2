@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCnsTurnUpper::getDTI() const {
-    return uCnsTurnUpper::DTI;
+inline uCnsTurnUpper::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsTurnUpper::MyDTI uCnsTurnUpper::DTI("uCnsTurnUpper", &::uConstraint::DTI, 256ul, 0u, 0u);
+
+MtObject* uCnsTurnUpper::MyDTI::newInstance() const {
+    return new (16u) uCnsTurnUpper;
 }
 
 uCnsTurnUpper::uCnsTurnUpper() {
@@ -39,34 +43,6 @@ uCnsTurnUpper::~uCnsTurnUpper() {
     removeConstraint();
 }
 
-cResource* uCnsTurnUpper::getResource() {
-    return nullptr;
-}
-
-__attribute__((weak)) void uCnsTurnUpper::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsTurnUpper::adjust")
-    /* stub */
-}
-
-void uCnsTurnUpper::remove() {
-    removeConstraint();
-}
-
-void uCnsTurnUpper::update() {
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-void uCnsTurnUpper::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    if (Num == 0) {
-        return;
-    }
-    mJoint = (*pJnts)->mNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
 void uCnsTurnUpper::createProperty(MtPropertyList& s) {
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpCnsTurnUpperRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsTurnUpper::getResource), reinterpret_cast<MT_MFUNC>(&::uConstraint::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -82,9 +58,6 @@ MtUI* uCnsTurnUpper::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-void uCnsTurnUpper::draw(cDraw* pDraw) {
-}
-
 void uCnsTurnUpper::set(uModel* pModel, u32 JntNo, u32 Pri) {
     setModel(pModel);
     setPri(Pri);
@@ -95,11 +68,38 @@ void uCnsTurnUpper::set(uModel* pModel, u32 JntNo, u32 Pri) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
-inline uCnsTurnUpper::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uCnsTurnUpper::update() {
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
 
-uCnsTurnUpper::MyDTI uCnsTurnUpper::DTI("uCnsTurnUpper", &::uConstraint::DTI, 256ul, 0u, 0u);
+void uCnsTurnUpper::remove() {
+    removeConstraint();
+}
 
-MtObject* uCnsTurnUpper::MyDTI::newInstance() const {
-    return new (16u) uCnsTurnUpper;
+void uCnsTurnUpper::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    if (Num == 0) {
+        return;
+    }
+    mJoint = (*pJnts)->mNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+__attribute__((weak)) void uCnsTurnUpper::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    DDON_STUB("uCnsTurnUpper::adjust")
+    /* stub */
+}
+
+void uCnsTurnUpper::draw(cDraw* pDraw) {
+}
+
+const MtDTI& uCnsTurnUpper::getDTI() const {
+    return uCnsTurnUpper::DTI;
+}
+
+cResource* uCnsTurnUpper::getResource() {
+    return nullptr;
 }
 

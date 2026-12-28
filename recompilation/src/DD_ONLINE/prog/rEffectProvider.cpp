@@ -24,15 +24,149 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rEffectProvider::getDTI() const {
-    return rEffectProvider::DTI;
+MtObject* rEffectProvider::INFO_BASE::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider::INFO_BASE;
+}
+
+MtObject* rEffectProvider::EffectParam::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider::EffectParam;
+}
+
+rEffectProvider::EffectParam::~EffectParam() {
+}
+
+MtObject* rEffectProvider::EffectElement::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider::EffectElement;
+}
+
+rEffectProvider::EffectElement::~EffectElement() {
+    for (u32 i = 0; i < EFC_LIST_MAX; i++) {
+        if (mpEffectList[i] != nullptr) {
+            mpEffectList[i]->release();
+            mpEffectList[i] = nullptr;
+        }
+    }
+    for (u32 i = 0; i < EFC_2D_MAX; i++) {
+        if (mpEffect2D[i] != nullptr) {
+            mpEffect2D[i]->release();
+            mpEffect2D[i] = nullptr;
+        }
+    }
+}
+
+void rEffectProvider::EffectElement::setEffectList(rEffectList* pEffectList, u32 no) {
+    if (no <= 7u) {
+        if (pEffectList != mpEffectList[no]) {
+            if (mpEffectList[no] != nullptr) {
+                mpEffectList[no]->cResource::release();
+                mpEffectList[no] = nullptr;
+            }
+            if (pEffectList != nullptr) {
+                if (pEffectList->isIntermediate()) {
+                    cResource* t0 = sResource::getInstance()->createNative(static_cast<cResource*>(pEffectList), 1u);
+                    if ((mpEffectList[no] = static_cast<rEffectList*>(t0)) != nullptr) {
+                        t0->addRef();
+                        t0->release();
+                    }
+                } else {
+                    pEffectList->addRef();
+                    mpEffectList[no] = pEffectList;
+                    pEffectList->addRef();
+                    pEffectList->release();
+                }
+            } else {
+                mpEffectList[no] = nullptr;
+            }
+        }
+    }
+}
+
+MtObject* rEffectProvider::EffectIndex::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider::EffectIndex;
+}
+
+rEffectProvider::EffectIndex::~EffectIndex() {
+    unsigned int i3 = 0;
+    if (mEffectElementNum != 0) {
+        do {
+            mpEffectElement[i3].~EffectElement();
+            i3 += 1u;
+        } while (i3 < mEffectElementNum);
+    }
+    MtMemoryAllocator::getAllocator(rEffectProvider::EffectIndex::DTI)->memFree(static_cast<void*>(mpEffectElement));
+    mpEffectElement = nullptr;
+    mEffectElementNum = 0;
+}
+
+MtObject* rEffectProvider::INFO_EFFECT::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider::INFO_EFFECT;
+}
+
+rEffectProvider::INFO_EFFECT::~INFO_EFFECT() {
+    clear();
+}
+
+void rEffectProvider::INFO_EFFECT::clear() {
+    for (u32 i = 0; i < mEffectIndexNum; i++) {
+        mpEffectIndex[i].~EffectIndex();
+    }
+    MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpEffectIndex);
+    mpEffectIndex = nullptr;
+    mEffectIndexNum = 0;
+    for (u32 i = 0; i < mMotSyncListNum; i++) {
+        mpMotSyncList[i].~EffectMotSyncParam();
+    }
+    MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpMotSyncList);
+    mpMotSyncList = nullptr;
+    mMotSyncListNum = 0;
+    for (u32 i = 0; i < mEventListNum; i++) {
+        mpEventList[i].~EffectEventParam();
+    }
+    MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpEventList);
+    mpEventList = nullptr;
+    mEventListNum = 0;
+}
+
+rEffectProvider::EffectElement* rEffectProvider::INFO_EFFECT::getEffectElement(s32 IndexNo, s32 ElementNo) const {
+    if ((IndexNo | ElementNo) > -1) {
+        if (IndexNo < static_cast<int>(mEffectIndexNum)) {
+            if ((&mpEffectIndex[IndexNo]) != nullptr) {
+                if (ElementNo > -1) {
+                    if (ElementNo < static_cast<int>(mpEffectIndex[IndexNo].mEffectElementNum)) {
+                        return &mpEffectIndex[IndexNo].mpEffectElement[ElementNo];
+                    }
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+
+rEffectProvider::EffectParam* rEffectProvider::INFO_EFFECT::getEffectParam(s32 IndexNo, s32 ElementNo) const {
+    rEffectProvider::EffectElement* pEffectElement = getEffectElement(IndexNo, ElementNo);
+    if (pEffectElement == nullptr) {
+        return nullptr;
+    }
+    return pEffectElement->getEffectParam();
+}
+
+MtObject* rEffectProvider::EffectMotSyncParam::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider::EffectMotSyncParam;
+}
+
+MtObject* rEffectProvider::EffectEventParam::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider::EffectEventParam;
+}
+
+MtObject* rEffectProvider::INFO_PROV::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider::INFO_PROV;
+}
+
+MtObject* rEffectProvider::MyDTI::newInstance() const {
+    return new (16u) rEffectProvider;
 }
 
 rEffectProvider::~rEffectProvider() {
-}
-
-MT_CTSTR rEffectProvider::getExt() const {
-    return "epv";
 }
 
 bool rEffectProvider::load(MtStream& in) {
@@ -333,76 +467,20 @@ void rEffectProvider::clear() {
     mInfo.mEffectInfo.clear();
 }
 
-MtObject* rEffectProvider::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider;
+const MtDTI& rEffectProvider::EffectParam::getDTI() const {
+    return rEffectProvider::EffectParam::DTI;
 }
 
-const MtDTI& rEffectProvider::INFO_PROV::getDTI() const {
-    return rEffectProvider::INFO_PROV::DTI;
+const MtDTI& rEffectProvider::EffectElement::getDTI() const {
+    return rEffectProvider::EffectElement::DTI;
 }
 
-MtObject* rEffectProvider::INFO_PROV::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider::INFO_PROV;
+const MtDTI& rEffectProvider::EffectIndex::getDTI() const {
+    return rEffectProvider::EffectIndex::DTI;
 }
 
 const MtDTI& rEffectProvider::INFO_EFFECT::getDTI() const {
     return rEffectProvider::INFO_EFFECT::DTI;
-}
-
-rEffectProvider::INFO_EFFECT::~INFO_EFFECT() {
-    clear();
-}
-
-void rEffectProvider::INFO_EFFECT::clear() {
-    for (u32 i = 0; i < mEffectIndexNum; i++) {
-        mpEffectIndex[i].~EffectIndex();
-    }
-    MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpEffectIndex);
-    mpEffectIndex = nullptr;
-    mEffectIndexNum = 0;
-    for (u32 i = 0; i < mMotSyncListNum; i++) {
-        mpMotSyncList[i].~EffectMotSyncParam();
-    }
-    MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpMotSyncList);
-    mpMotSyncList = nullptr;
-    mMotSyncListNum = 0;
-    for (u32 i = 0; i < mEventListNum; i++) {
-        mpEventList[i].~EffectEventParam();
-    }
-    MtMemoryAllocator::getAllocator(rEffectProvider::INFO_EFFECT::DTI)->memFree(mpEventList);
-    mpEventList = nullptr;
-    mEventListNum = 0;
-}
-
-rEffectProvider::EffectElement* rEffectProvider::INFO_EFFECT::getEffectElement(s32 IndexNo, s32 ElementNo) const {
-    if ((IndexNo | ElementNo) > -1) {
-        if (IndexNo < static_cast<int>(mEffectIndexNum)) {
-            if ((&mpEffectIndex[IndexNo]) != nullptr) {
-                if (ElementNo > -1) {
-                    if (ElementNo < static_cast<int>(mpEffectIndex[IndexNo].mEffectElementNum)) {
-                        return &mpEffectIndex[IndexNo].mpEffectElement[ElementNo];
-                    }
-                }
-            }
-        }
-    }
-    return nullptr;
-}
-
-rEffectProvider::EffectParam* rEffectProvider::INFO_EFFECT::getEffectParam(s32 IndexNo, s32 ElementNo) const {
-    rEffectProvider::EffectElement* pEffectElement = getEffectElement(IndexNo, ElementNo);
-    if (pEffectElement == nullptr) {
-        return nullptr;
-    }
-    return pEffectElement->getEffectParam();
-}
-
-MtObject* rEffectProvider::INFO_EFFECT::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider::INFO_EFFECT;
-}
-
-const MtDTI& rEffectProvider::INFO_BASE::getDTI() const {
-    return rEffectProvider::INFO_BASE::DTI;
 }
 
 bool rEffectProvider::INFO_BASE::toNative(rEffectProvider::INFO_BASE* pInfo) {
@@ -413,106 +491,28 @@ bool rEffectProvider::INFO_BASE::fromNative() {
     return false;
 }
 
-MtObject* rEffectProvider::INFO_BASE::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider::INFO_BASE;
+const MtDTI& rEffectProvider::getDTI() const {
+    return rEffectProvider::DTI;
 }
 
-const MtDTI& rEffectProvider::EffectIndex::getDTI() const {
-    return rEffectProvider::EffectIndex::DTI;
-}
-
-rEffectProvider::EffectIndex::~EffectIndex() {
-    unsigned int i3 = 0;
-    if (mEffectElementNum != 0) {
-        do {
-            mpEffectElement[i3].~EffectElement();
-            i3 += 1u;
-        } while (i3 < mEffectElementNum);
-    }
-    MtMemoryAllocator::getAllocator(rEffectProvider::EffectIndex::DTI)->memFree(static_cast<void*>(mpEffectElement));
-    mpEffectElement = nullptr;
-    mEffectElementNum = 0;
-}
-
-MtObject* rEffectProvider::EffectIndex::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider::EffectIndex;
-}
-
-const MtDTI& rEffectProvider::EffectElement::getDTI() const {
-    return rEffectProvider::EffectElement::DTI;
-}
-
-rEffectProvider::EffectElement::~EffectElement() {
-    for (u32 i = 0; i < EFC_LIST_MAX; i++) {
-        if (mpEffectList[i] != nullptr) {
-            mpEffectList[i]->release();
-            mpEffectList[i] = nullptr;
-        }
-    }
-    for (u32 i = 0; i < EFC_2D_MAX; i++) {
-        if (mpEffect2D[i] != nullptr) {
-            mpEffect2D[i]->release();
-            mpEffect2D[i] = nullptr;
-        }
-    }
-}
-
-void rEffectProvider::EffectElement::setEffectList(rEffectList* pEffectList, u32 no) {
-    if (no <= 7u) {
-        if (pEffectList != mpEffectList[no]) {
-            if (mpEffectList[no] != nullptr) {
-                mpEffectList[no]->cResource::release();
-                mpEffectList[no] = nullptr;
-            }
-            if (pEffectList != nullptr) {
-                if (pEffectList->isIntermediate()) {
-                    cResource* t0 = sResource::getInstance()->createNative(static_cast<cResource*>(pEffectList), 1u);
-                    if ((mpEffectList[no] = static_cast<rEffectList*>(t0)) != nullptr) {
-                        t0->addRef();
-                        t0->release();
-                    }
-                } else {
-                    pEffectList->addRef();
-                    mpEffectList[no] = pEffectList;
-                    pEffectList->addRef();
-                    pEffectList->release();
-                }
-            } else {
-                mpEffectList[no] = nullptr;
-            }
-        }
-    }
-}
-
-MtObject* rEffectProvider::EffectElement::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider::EffectElement;
-}
-
-const MtDTI& rEffectProvider::EffectParam::getDTI() const {
-    return rEffectProvider::EffectParam::DTI;
-}
-
-rEffectProvider::EffectParam::~EffectParam() {
-}
-
-MtObject* rEffectProvider::EffectParam::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider::EffectParam;
+MT_CTSTR rEffectProvider::getExt() const {
+    return "epv";
 }
 
 const MtDTI& rEffectProvider::EffectMotSyncParam::getDTI() const {
     return rEffectProvider::EffectMotSyncParam::DTI;
 }
 
-MtObject* rEffectProvider::EffectMotSyncParam::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider::EffectMotSyncParam;
-}
-
 const MtDTI& rEffectProvider::EffectEventParam::getDTI() const {
     return rEffectProvider::EffectEventParam::DTI;
 }
 
-MtObject* rEffectProvider::EffectEventParam::MyDTI::newInstance() const {
-    return new (16u) rEffectProvider::EffectEventParam;
+const MtDTI& rEffectProvider::INFO_PROV::getDTI() const {
+    return rEffectProvider::INFO_PROV::DTI;
+}
+
+const MtDTI& rEffectProvider::INFO_BASE::getDTI() const {
+    return rEffectProvider::INFO_BASE::DTI;
 }
 
 inline rEffectProvider::INFO_BASE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

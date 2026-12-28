@@ -33,45 +33,26 @@ static const u32 shopConvTbl[8][2] = {
     {20, 5},
 };
 
-const MtDTI& cTalkStateOrbCrest::getDTI() const {
-    return cTalkStateOrbCrest::DTI;
+MtObject* cTalkStateShop::MyDTI::newInstance() const {
+    return nullptr;
 }
 
-void* cTalkStateOrbCrest::operator new(size_t sz, u32 align) {
-    return cTalkStateOrbCrest::getAllocator()->memAlloc(sz, align, cTalkStateOrbCrest::DTI.getID());
-}
-
-nTalk::TALK_STATE cTalkStateOrbCrest::getState() const {
-    return nTalk::TALK_STATE_ORB_CREST;
-}
-
-MtObject* cTalkStateOrbCrest::MyDTI::newInstance() const {
-    return new (16u) cTalkStateOrbCrest;
-}
-
-const MtDTI& cTalkStateOrbMaterial::getDTI() const {
-    return cTalkStateOrbMaterial::DTI;
-}
-
-void* cTalkStateOrbMaterial::operator new(size_t sz, u32 align) {
-    return cTalkStateOrbMaterial::getAllocator()->memAlloc(sz, align, cTalkStateOrbMaterial::DTI.getID());
-}
-
-nTalk::TALK_STATE cTalkStateOrbMaterial::getState() const {
-    return nTalk::TALK_STATE_ORB_MATERIAL;
-}
-
-MtObject* cTalkStateOrbMaterial::MyDTI::newInstance() const {
-    return new (16u) cTalkStateOrbMaterial;
-}
-
-const MtDTI& cTalkStateShop::getDTI() const {
-    return cTalkStateShop::DTI;
-}
-
-__attribute__((weak)) void cTalkStateShop::initialize() {
-    DDON_STUB("cTalkStateShop::initialize")
-    /* stub */
+void cTalkStateShop::initialize() {
+    cTalkState::initialize();
+    static_cast<sGUIExt*>(sGUI::getInstance())->finishNpcWindow();
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
+        return;
+    }
+    u32 shopType = nTalk::talkState2FuncId(getState());
+    mShopId = sNpcManager::getInstance()->getFunctionParam(pTalkCp->getNpcId(), shopType);
+    for (u32 i = 0; i < 8; i++) {
+        if (shopType == shopConvTbl[i][0]) {
+            mShopType = shopConvTbl[i][1];
+            break;
+        }
+    }
 }
 
 void cTalkStateShop::finalize() {
@@ -133,44 +114,8 @@ cTalkStateShop::~cTalkStateShop() {
 void cTalkStateShop::createProperty(MtPropertyList& s) {
 }
 
-MtObject* cTalkStateShop::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-const MtDTI& cTalkStateShopArmor::getDTI() const {
-    return cTalkStateShopArmor::DTI;
-}
-
-void* cTalkStateShopArmor::operator new(size_t sz, u32 align) {
-    return cTalkStateShopArmor::getAllocator()->memAlloc(sz, align, cTalkStateShopArmor::DTI.getID());
-}
-
-nTalk::TALK_STATE cTalkStateShopArmor::getState() const {
-    return nTalk::TALK_STATE_SHOP_ARMOR;
-}
-
-MtObject* cTalkStateShopArmor::MyDTI::newInstance() const {
-    return new (16u) cTalkStateShopArmor;
-}
-
-const MtDTI& cTalkStateShopEquip::getDTI() const {
-    return cTalkStateShopEquip::DTI;
-}
-
-void* cTalkStateShopEquip::operator new(size_t sz, u32 align) {
-    return cTalkStateShopEquip::getAllocator()->memAlloc(sz, align, cTalkStateShopEquip::DTI.getID());
-}
-
-nTalk::TALK_STATE cTalkStateShopEquip::getState() const {
-    return nTalk::TALK_STATE_SHOP_EQUIP;
-}
-
-MtObject* cTalkStateShopEquip::MyDTI::newInstance() const {
-    return new (16u) cTalkStateShopEquip;
-}
-
-const MtDTI& cTalkStateShopGeneral::getDTI() const {
-    return cTalkStateShopGeneral::DTI;
+MtObject* cTalkStateShopGeneral::MyDTI::newInstance() const {
+    return new (16u) cTalkStateShopGeneral;
 }
 
 void* cTalkStateShopGeneral::operator new(size_t sz, u32 align) {
@@ -181,12 +126,8 @@ nTalk::TALK_STATE cTalkStateShopGeneral::getState() const {
     return nTalk::TALK_STATE_SHOP_GENERAL;
 }
 
-MtObject* cTalkStateShopGeneral::MyDTI::newInstance() const {
-    return new (16u) cTalkStateShopGeneral;
-}
-
-const MtDTI& cTalkStateShopItem::getDTI() const {
-    return cTalkStateShopItem::DTI;
+MtObject* cTalkStateShopItem::MyDTI::newInstance() const {
+    return new (16u) cTalkStateShopItem;
 }
 
 void* cTalkStateShopItem::operator new(size_t sz, u32 align) {
@@ -197,12 +138,20 @@ nTalk::TALK_STATE cTalkStateShopItem::getState() const {
     return nTalk::TALK_STATE_SHOP_ITEM;
 }
 
-MtObject* cTalkStateShopItem::MyDTI::newInstance() const {
-    return new (16u) cTalkStateShopItem;
+MtObject* cTalkStateShopEquip::MyDTI::newInstance() const {
+    return new (16u) cTalkStateShopEquip;
 }
 
-const MtDTI& cTalkStateShopMaterial::getDTI() const {
-    return cTalkStateShopMaterial::DTI;
+void* cTalkStateShopEquip::operator new(size_t sz, u32 align) {
+    return cTalkStateShopEquip::getAllocator()->memAlloc(sz, align, cTalkStateShopEquip::DTI.getID());
+}
+
+nTalk::TALK_STATE cTalkStateShopEquip::getState() const {
+    return nTalk::TALK_STATE_SHOP_EQUIP;
+}
+
+MtObject* cTalkStateShopMaterial::MyDTI::newInstance() const {
+    return new (16u) cTalkStateShopMaterial;
 }
 
 void* cTalkStateShopMaterial::operator new(size_t sz, u32 align) {
@@ -213,12 +162,8 @@ nTalk::TALK_STATE cTalkStateShopMaterial::getState() const {
     return nTalk::TALK_STATE_SHOP_MATERIAL;
 }
 
-MtObject* cTalkStateShopMaterial::MyDTI::newInstance() const {
-    return new (16u) cTalkStateShopMaterial;
-}
-
-const MtDTI& cTalkStateShopWeapon::getDTI() const {
-    return cTalkStateShopWeapon::DTI;
+MtObject* cTalkStateShopWeapon::MyDTI::newInstance() const {
+    return new (16u) cTalkStateShopWeapon;
 }
 
 void* cTalkStateShopWeapon::operator new(size_t sz, u32 align) {
@@ -229,8 +174,76 @@ nTalk::TALK_STATE cTalkStateShopWeapon::getState() const {
     return nTalk::TALK_STATE_SHOP_WEAPON;
 }
 
-MtObject* cTalkStateShopWeapon::MyDTI::newInstance() const {
-    return new (16u) cTalkStateShopWeapon;
+MtObject* cTalkStateShopArmor::MyDTI::newInstance() const {
+    return new (16u) cTalkStateShopArmor;
+}
+
+void* cTalkStateShopArmor::operator new(size_t sz, u32 align) {
+    return cTalkStateShopArmor::getAllocator()->memAlloc(sz, align, cTalkStateShopArmor::DTI.getID());
+}
+
+nTalk::TALK_STATE cTalkStateShopArmor::getState() const {
+    return nTalk::TALK_STATE_SHOP_ARMOR;
+}
+
+MtObject* cTalkStateOrbCrest::MyDTI::newInstance() const {
+    return new (16u) cTalkStateOrbCrest;
+}
+
+void* cTalkStateOrbCrest::operator new(size_t sz, u32 align) {
+    return cTalkStateOrbCrest::getAllocator()->memAlloc(sz, align, cTalkStateOrbCrest::DTI.getID());
+}
+
+nTalk::TALK_STATE cTalkStateOrbCrest::getState() const {
+    return nTalk::TALK_STATE_ORB_CREST;
+}
+
+MtObject* cTalkStateOrbMaterial::MyDTI::newInstance() const {
+    return new (16u) cTalkStateOrbMaterial;
+}
+
+void* cTalkStateOrbMaterial::operator new(size_t sz, u32 align) {
+    return cTalkStateOrbMaterial::getAllocator()->memAlloc(sz, align, cTalkStateOrbMaterial::DTI.getID());
+}
+
+nTalk::TALK_STATE cTalkStateOrbMaterial::getState() const {
+    return nTalk::TALK_STATE_ORB_MATERIAL;
+}
+
+const MtDTI& cTalkStateShop::getDTI() const {
+    return cTalkStateShop::DTI;
+}
+
+const MtDTI& cTalkStateShopGeneral::getDTI() const {
+    return cTalkStateShopGeneral::DTI;
+}
+
+const MtDTI& cTalkStateShopItem::getDTI() const {
+    return cTalkStateShopItem::DTI;
+}
+
+const MtDTI& cTalkStateShopEquip::getDTI() const {
+    return cTalkStateShopEquip::DTI;
+}
+
+const MtDTI& cTalkStateShopMaterial::getDTI() const {
+    return cTalkStateShopMaterial::DTI;
+}
+
+const MtDTI& cTalkStateShopWeapon::getDTI() const {
+    return cTalkStateShopWeapon::DTI;
+}
+
+const MtDTI& cTalkStateShopArmor::getDTI() const {
+    return cTalkStateShopArmor::DTI;
+}
+
+const MtDTI& cTalkStateOrbCrest::getDTI() const {
+    return cTalkStateOrbCrest::DTI;
+}
+
+const MtDTI& cTalkStateOrbMaterial::getDTI() const {
+    return cTalkStateOrbMaterial::DTI;
 }
 
 inline cTalkStateShop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

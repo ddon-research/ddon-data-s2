@@ -3,6 +3,7 @@
 #include <string.h>
 #include "cMetaSet.h"
 #include "../MT/MtAllocator.h"
+#include "../MT/MtCollection.h"
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtEaseCurve.h"
@@ -21,8 +22,17 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cMetaSetPropertyData::getDTI() const {
-    return cMetaSetPropertyData::DTI;
+inline cMetaSetPropertyData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMetaSetPropertyData::MyDTI cMetaSetPropertyData::DTI("cMetaSetPropertyData", &::MtObject::DTI, 56ul, 0u, 0u);
+
+MtObject* cMetaSetPropertyData::MyDTI::newInstance() const {
+    return new (16u) cMetaSetPropertyData;
+}
+
+__attribute__((weak)) MtProperty cMetaSetPropertyData::getProperty() {
+    DDON_STUB("cMetaSetPropertyData::getProperty")
+    __builtin_unreachable();
 }
 
 cMetaSetPropertyData::cMetaSetPropertyData(MT_CTSTR name, MtProperty::TYPE type, u32 count, void* pdata, u32 data_size) {
@@ -41,14 +51,142 @@ cMetaSetPropertyData::cMetaSetPropertyData(MT_CTSTR name, MtProperty::TYPE type,
     mpObject = nullptr;
 }
 
-__attribute__((noinline)) cMetaSetPropertyData::~cMetaSetPropertyData() {
-    DDON_STUB("cMetaSetPropertyData::~cMetaSetPropertyData")
+cMetaSetPropertyData::~cMetaSetPropertyData() {
+    if (mType == MtProperty::TYPE_CUSTOM) {
+        for (u32 i = 0; i < mCount; i++) {
+            cResource* pres = *(static_cast<cResource**>(mpData) + i);
+            if (pres) {
+                pres->release();
+            }
+        }
+    }
+    if (mType == MtProperty::TYPE_STRING) {
+        delete[] static_cast<MtString*>(mpData);
+    } else {
+        MtMemoryAllocator::getAllocator(cMetaSetPropertyData::DTI)->memFree(mpData);
+    }
+}
+
+__attribute__((weak)) void cMetaSetPropertyData::copyProperty(MtProperty* pp) {
+    DDON_STUB("cMetaSetPropertyData::copyProperty")
     /* stub */
 }
 
 __attribute__((weak)) void cMetaSetPropertyData::createProperty(MtPropertyList& s) {
     DDON_STUB("cMetaSetPropertyData::createProperty")
     /* stub */
+}
+
+MT_CTSTR cMetaSetPropertyData::getStringA(u32 index) const {
+    if (mpObject != nullptr) {
+        MtPropertyList s;
+        mpObject->createProperty(s);
+        MtProperty* pp = s.find(static_cast<MtProperty::TYPE>(mType), mName);
+        if (pp != nullptr) {
+            pp->setIndex(index);
+            return pp->getString();
+        }
+        return "";
+    }
+    MT_CTSTR p = static_cast<MtString*>(mpData)[index];
+    return p;
+}
+
+void cMetaSetPropertyData::setStringA(const MtString& str, u32 index) {
+    if (mpObject) {
+        MtPropertyList s;
+        mpObject->createProperty(s);
+        MtProperty* pp = s.find(static_cast<MtProperty::TYPE>(mType), mName);
+        if (pp) {
+            pp->setIndex(index);
+            pp->setString(str);
+        }
+    } else {
+        static_cast<MtString*>(mpData)[index] = str;
+    }
+}
+
+u32 cMetaSetPropertyData::getCount() const {
+    return mCount;
+}
+
+void cMetaSetPropertyData::setCount(u32 c) {
+    if (mCount == c) {
+        return;
+    }
+    MtMemoryAllocator::getAllocator(cMetaSetPropertyData::DTI)->memFree(mpData);
+    mpData = nullptr;
+    mCount = c;
+}
+
+s32 cMetaSetPropertyData::getClassAS32(u32 index) const {
+    if (mpData) {
+        return static_cast<s32*>(mpData)[index];
+    }
+    return -1;
+}
+
+void cMetaSetPropertyData::setClassAS32(s32 id, u32 index) {
+    if (mpData == nullptr) {
+        mDataSize = mCount * 4u;
+        void* t0 = MtMemoryAllocator::getAllocator(cMetaSetPropertyData::DTI)->memAlloc(mDataSize, 16u);
+        mpData = t0;
+        memset(t0, 255, mDataSize);
+        static_cast<s32*>(mpData)[index] = id;
+    } else {
+        static_cast<s32*>(mpData)[index] = id;
+    }
+}
+
+cResource* cMetaSetPropertyData::getResourceA(u32 index) {
+    if (mpObject != nullptr) {
+        MtPropertyList s;
+        mpObject->createProperty(s);
+        MtProperty* pp = s.find(static_cast<MtProperty::TYPE>(mType), mName.ptr());
+        if (pp != nullptr) {
+            copyCustomProperty(pp);
+        }
+    }
+    return static_cast<cResource**>(mpData)[index];
+}
+
+void cMetaSetPropertyData::setResourceA(cResource* pres, u32 index) {
+    if (mpData == nullptr) {
+        mDataSize = mCount * sizeof(cResource*);
+        mpData = MtMemoryAllocator::getAllocator(DTI)->memAlloc(mDataSize, 16);
+        for (u32 i = 0; i < mCount; i++) {
+            static_cast<cResource**>(mpData)[i] = nullptr;
+        }
+    }
+    cResource* pr = static_cast<cResource**>(mpData)[index];
+    if (pr != nullptr) {
+        pr->release();
+    }
+    static_cast<cResource**>(mpData)[index] = pres;
+    if (pres != nullptr) {
+        pres->addRef();
+    }
+    if (mpObject != nullptr) {
+        MtPropertyList s;
+        mpObject->createProperty(s);
+        MtProperty* pp = s.find(static_cast<MtProperty::TYPE>(mType), mName);
+        if (pp != nullptr) {
+            for (u32 i = 0; i < mCount; i++) {
+                pp->setIndex(i);
+                MtProperty::Custom* custom = MtProperty::getCustom(pp->getType());
+                if (strcmp(custom->getName(), "resource") == 0) {
+                    cResource** resources = static_cast<cResource**>(mpData);
+                    cResource* resource = *(resources + i);
+                    MtProperty::Custom::PARAM params[2];
+                    params[0].name = "rtype";
+                    params[1].name = "path";
+                    params[0].value = resource != nullptr ? resource->getDTI().getName() : "null";
+                    params[1].value = resource != nullptr ? resource->getPath() : "";
+                    custom->setParam(pp, params, 2);
+                }
+            }
+        }
+    }
 }
 
 MtUI* cMetaSetPropertyData::createUI(MtProperty& prop) {
@@ -59,32 +197,96 @@ MtUI* cMetaSetPropertyData::createUI(MtProperty& prop) {
     }
 }
 
-__attribute__((weak)) MtProperty cMetaSetPropertyData::getProperty() {
-    DDON_STUB("cMetaSetPropertyData::getProperty")
-    __builtin_unreachable();
+MT_CTSTR cMetaSetPropertyData::getString() const {
+    MT_CTSTR result = "";
+    if (mpObject) {
+        MtPropertyList list;
+        mpObject->createProperty(list);
+        MtProperty* prop = list.find(static_cast<MtProperty::TYPE>(mType), mName);
+        if (prop) {
+            prop->setIndex(0);
+            result = prop->getString();
+        }
+    } else {
+        result = *static_cast<MtString*>(mpData);
+    }
+    return result;
 }
 
-MT_CTSTR cMetaSetPropertyData::getName() const {
-    return mName.ptr();
+void cMetaSetPropertyData::setString(const MtString& str) {
+    setStringA(str, 0u);
 }
 
-MtProperty::TYPE cMetaSetPropertyData::getType() const {
-    return static_cast<MtProperty::TYPE>(mType);
+MtObject* cMetaSetPropertyData::getClassA(u32 index) {
+    if (mpObjectPool && index < mpObjectPool->mLength) {
+        if (mpObject) {
+            MtPropertyList s;
+            mpObject->createProperty(s);
+            MtProperty* pp = s.find(static_cast<MtProperty::TYPE>(mType), mName);
+            if (pp) {
+                pp->setIndex(index);
+                return pp->getClass();
+            }
+            return nullptr;
+        } else {
+            u32 id = static_cast<u32*>(mpData)[index];
+            if (id < mpObjectPool->mLength) {
+                return mpObjectPool->mpArray[id];
+            }
+        }
+    }
+    return nullptr;
 }
 
-__attribute__((weak)) void cMetaSetPropertyData::copyProperty(MtProperty* pp) {
-    DDON_STUB("cMetaSetPropertyData::copyProperty")
-    /* stub */
+void cMetaSetPropertyData::setClassA(MtObject* pobj, u32 index) {
+    if (mpObjectPool != nullptr && index < mpObjectPool->mLength) {
+        if (mpData == nullptr) {
+            mDataSize = mCount * 4u;
+            mpData = MtMemoryAllocator::getAllocator(cMetaSetPropertyData::DTI)->memAlloc(mDataSize, 16u);
+            memset(mpData, 255, mDataSize);
+        }
+        if (mpObject != nullptr) {
+            MtPropertyList s;
+            mpObject->createProperty(s);
+            MtProperty* pp = s.find(static_cast<MtProperty::TYPE>(mType), mName);
+            if (pp != nullptr) {
+                pp->setIndex(index);
+                pp->setClass(pobj);
+            }
+        } else {
+            s32 new_id = -1;
+            for (u32 i = 0; i < mpObjectPool->mLength; i++) {
+                if (mpObjectPool->mpArray[i] == pobj) {
+                    new_id = i;
+                    break;
+                }
+            }
+            if (new_id >= 0) {
+                static_cast<s32*>(mpData)[index] = new_id;
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cMetaSetPropertyData::pasteProperty(MtProperty* pp) const {
-    DDON_STUB("cMetaSetPropertyData::pasteProperty")
-    /* stub */
+MtObject* cMetaSetPropertyData::getClass() {
+    return getClassA(0u);
 }
 
-__attribute__((weak)) void cMetaSetPropertyData::setReferenceObject(MtObject* pobj) {
-    DDON_STUB("cMetaSetPropertyData::setReferenceObject")
-    /* stub */
+void cMetaSetPropertyData::setClass(MtObject* pobj) {
+    setClassA(pobj, 0u);
+}
+
+cResource* cMetaSetPropertyData::getResource() {
+    return getResourceA(0);
+}
+
+void cMetaSetPropertyData::setResource(cResource* pres) {
+    setResourceA(pres, 0u);
+}
+
+void cMetaSetPropertyData::setReferenceObject(MtObject* pobj) {
+    syncReferenceObject();
+    mpObject = pobj;
 }
 
 void cMetaSetPropertyData::syncReferenceObject() {
@@ -100,8 +302,37 @@ void cMetaSetPropertyData::syncReferenceObject() {
     copyProperty(pp);
 }
 
-u32 cMetaSetPropertyData::getCount() const {
-    return mCount;
+MtProperty::TYPE cMetaSetPropertyData::getType() const {
+    return static_cast<MtProperty::TYPE>(mType);
+}
+
+MT_CTSTR cMetaSetPropertyData::getName() const {
+    return mName.ptr();
+}
+
+__attribute__((weak)) void cMetaSetPropertyData::pasteProperty(MtProperty* pp) const {
+    DDON_STUB("cMetaSetPropertyData::pasteProperty")
+    /* stub */
+}
+
+void cMetaSetPropertyData::copyCustomProperty(MtProperty* pp) {
+    for (u32 i = 0; i < mCount; i++) {
+        pp->mIndex = i;
+        MtProperty::Custom* pcustom = MtProperty::getCustom(static_cast<MtProperty::TYPE>(pp->mType));
+        if (strcmp(pcustom->getName(), "resource") == 0) {
+            MtProperty::Custom::PARAM params[32];
+            cResource** pres = static_cast<cResource**>(mpData);
+            if (pres[i]) {
+                pres[i]->release();
+                pres[i] = nullptr;
+            }
+            pcustom->getParam(pp, params);
+            const MtDTI* pdti = MtDTI::from(params[0].value, cResource::DTI);
+            if (pdti) {
+                pres[i] = sResource::getInstance()->create(*pdti, params[1].value, 1);
+            }
+        }
+    }
 }
 
 void cMetaSetPropertyData::setObjectPool(MtArray* ppool) {
@@ -117,111 +348,27 @@ const void* cMetaSetPropertyData::getData() const {
 }
 
 bool cMetaSetPropertyData::isValid(const MtProperty& prop) {
-    // Approximate from the ELF
-    if ((prop.mAttr & 1u) != 0) {
+    u32 attr = prop.getAttr();
+    if ((attr & MtProperty::ATTR_READONLY) != 0) {
         return false;
-    } else {
-        if ((prop.mType - 1u) <= 30u) {
-            return static_cast<bool>((0x38FFDFFEu >> (static_cast<unsigned char>((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(&prop) + 8)) + 255u) & 31)) & 1u);
-        } else {
-            return true;
-        }
     }
-}
-
-__attribute__((weak)) MT_CTSTR cMetaSetPropertyData::getString() const {
-    DDON_STUB("cMetaSetPropertyData::getString")
-    return {};
-}
-
-__attribute__((weak)) MT_CTSTR cMetaSetPropertyData::getStringA(u32 index) const {
-    DDON_STUB("cMetaSetPropertyData::getStringA")
-    return {};
-}
-
-void cMetaSetPropertyData::setString(const MtString& str) {
-    setStringA(str, 0u);
-}
-
-__attribute__((weak)) void cMetaSetPropertyData::setStringA(const MtString& str, u32 index) {
-    DDON_STUB("cMetaSetPropertyData::setStringA")
-    /* stub */
-}
-
-MtObject* cMetaSetPropertyData::getClass() {
-    return getClassA(0u);
-}
-
-__attribute__((weak)) MtObject* cMetaSetPropertyData::getClassA(u32 index) {
-    DDON_STUB("cMetaSetPropertyData::getClassA")
-    return nullptr;
-}
-
-__attribute__((weak)) s32 cMetaSetPropertyData::getClassAS32(u32 index) const {
-    DDON_STUB("cMetaSetPropertyData::getClassAS32")
-    return {};
-}
-
-void cMetaSetPropertyData::setClass(MtObject* pobj) {
-    setClassA(pobj, 0u);
-}
-
-__attribute__((weak)) void cMetaSetPropertyData::setClassA(MtObject* pobj, u32 index) {
-    DDON_STUB("cMetaSetPropertyData::setClassA")
-    /* stub */
-}
-
-void cMetaSetPropertyData::setClassAS32(s32 id, u32 index) {
-    if (mpData == nullptr) {
-        mDataSize = mCount * 4u;
-        void* t0 = MtMemoryAllocator::getAllocator(cMetaSetPropertyData::DTI)->memAlloc(mDataSize, 16u);
-        mpData = t0;
-        memset(t0, 255, mDataSize);
-        static_cast<s32*>(mpData)[index] = id;
-    } else {
-        static_cast<s32*>(mpData)[index] = id;
+    MtProperty::TYPE type = prop.getType();
+    switch (type) {
+        case MtProperty::TYPE_CLASS:
+        case MtProperty::TYPE_STRING:
+        case MtProperty::TYPE_GROUP:
+        case MtProperty::TYPE_PAGE_BEGIN:
+        case MtProperty::TYPE_PAGE_END:
+        case MtProperty::TYPE_GROUP_END:
+            return false;
+        default:
+            break;
     }
+    return true;
 }
 
-__attribute__((weak)) cResource* cMetaSetPropertyData::getResource() {
-    DDON_STUB("cMetaSetPropertyData::getResource")
-    return nullptr;
-}
-
-__attribute__((weak)) cResource* cMetaSetPropertyData::getResourceA(u32 index) {
-    DDON_STUB("cMetaSetPropertyData::getResourceA")
-    return nullptr;
-}
-
-void cMetaSetPropertyData::setResource(cResource* pres) {
-    setResourceA(pres, 0u);
-}
-
-__attribute__((weak)) void cMetaSetPropertyData::setResourceA(cResource* pres, u32 index) {
-    DDON_STUB("cMetaSetPropertyData::setResourceA")
-    /* stub */
-}
-
-void cMetaSetPropertyData::setCount(u32 c) {
-    if (mCount == c) {
-        return;
-    }
-    MtMemoryAllocator::getAllocator(cMetaSetPropertyData::DTI)->memFree(mpData);
-    mpData = nullptr;
-    mCount = c;
-}
-
-__attribute__((weak)) void cMetaSetPropertyData::copyCustomProperty(MtProperty* pp) {
-    DDON_STUB("cMetaSetPropertyData::copyCustomProperty")
-    /* stub */
-}
-
-inline cMetaSetPropertyData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMetaSetPropertyData::MyDTI cMetaSetPropertyData::DTI("cMetaSetPropertyData", &::MtObject::DTI, 56ul, 0u, 0u);
-
-MtObject* cMetaSetPropertyData::MyDTI::newInstance() const {
-    return new (16u) cMetaSetPropertyData;
+const MtDTI& cMetaSetPropertyData::getDTI() const {
+    return cMetaSetPropertyData::DTI;
 }
 
 template <typename T>

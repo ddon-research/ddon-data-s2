@@ -11,24 +11,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCaughtDamageRate::getDTI() const {
-    return cCaughtDamageRate::DTI;
+inline cCaughtDamageRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCaughtDamageRate::MyDTI cCaughtDamageRate::DTI("cCaughtDamageRate", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rCaughtDamageRateTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCaughtDamageRateTbl::MyDTI rCaughtDamageRateTbl::DTI("rCaughtDamageRateTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCaughtDamageRate::MyDTI::newInstance() const {
+    return new (16u) cCaughtDamageRate;
 }
 
 void cCaughtDamageRate::createProperty(MtPropertyList& proplist) {
     proplist << MtProperty(static_cast<MtObject*>(this), "mDamageRate", &mDamageRate, 0u, 0u);
 }
 
-inline cCaughtDamageRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCaughtDamageRate::MyDTI cCaughtDamageRate::DTI("cCaughtDamageRate", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cCaughtDamageRate::MyDTI::newInstance() const {
-    return new (16u) cCaughtDamageRate;
-}
-
-const MtDTI& rCaughtDamageRateTbl::getDTI() const {
-    return rCaughtDamageRateTbl::DTI;
+MtObject* rCaughtDamageRateTbl::MyDTI::newInstance() const {
+    return new (16u) rCaughtDamageRateTbl;
 }
 
 bool rCaughtDamageRateTbl::loadData(MtDataReader& in, cCaughtDamageRate* pData) {
@@ -40,20 +40,20 @@ bool rCaughtDamageRateTbl::loadData(MtDataReader& in, cCaughtDamageRate* pData) 
     }
 }
 
+const MtDTI& cCaughtDamageRate::getDTI() const {
+    return cCaughtDamageRate::DTI;
+}
+
+const MtDTI& rCaughtDamageRateTbl::getDTI() const {
+    return rCaughtDamageRateTbl::DTI;
+}
+
 MT_CTSTR rCaughtDamageRateTbl::getExt() const {
     return "cdrt";
 }
 
 u32 rCaughtDamageRateTbl::getDataVersion() const {
     return 1;
-}
-
-inline rCaughtDamageRateTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCaughtDamageRateTbl::MyDTI rCaughtDamageRateTbl::DTI("rCaughtDamageRateTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCaughtDamageRateTbl::MyDTI::newInstance() const {
-    return new (16u) rCaughtDamageRateTbl;
 }
 
 template cCaughtDamageRate* rTbl2<cCaughtDamageRate>::getData(unsigned int);

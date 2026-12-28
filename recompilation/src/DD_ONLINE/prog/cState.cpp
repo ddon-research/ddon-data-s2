@@ -47,8 +47,72 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cState::getDTI() const {
-    return cState::DTI;
+MtObject* cStateInfo::MyDTI::newInstance() const {
+    return new (16u) cStateInfo;
+}
+
+void* cStateInfo::operator new(size_t sz, u32 align) {
+    return cStateInfo::getAllocator()->memAlloc(sz, align, cStateInfo::DTI.getID());
+}
+
+MtObject* cState::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+MtObject* cStateAction::MyDTI::newInstance() const {
+    return new (16u) cStateAction;
+}
+
+MtObject* cStateActClutch::MyDTI::newInstance() const {
+    return new (16u) cStateActClutch;
+}
+
+MtObject* cStateActCatch::MyDTI::newInstance() const {
+    return new (16u) cStateActCatch;
+}
+
+MtObject* cStateActClutched::MyDTI::newInstance() const {
+    return new (16u) cStateActClutched;
+}
+
+MtObject* cStateActCaught::MyDTI::newInstance() const {
+    return new (16u) cStateActCaught;
+}
+
+MtObject* cStateLive::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+MtObject* cStateLiveAlive::MyDTI::newInstance() const {
+    return new (16u) cStateLiveAlive;
+}
+
+MtObject* cStateLiveInjured::MyDTI::newInstance() const {
+    return new (16u) cStateLiveInjured;
+}
+
+MtObject* cStateLiveLost::MyDTI::newInstance() const {
+    return new (16u) cStateLiveLost;
+}
+
+MtObject* cStateLiveLostEnd::MyDTI::newInstance() const {
+    return new (16u) cStateLiveLostEnd;
+}
+
+MtObject* cStateLiveRespawn::MyDTI::newInstance() const {
+    return new (16u) cStateLiveRespawn;
+}
+
+MtObject* cStateLiveReturnTerritory::MyDTI::newInstance() const {
+    return new (16u) cStateLiveReturnTerritory;
+}
+
+MtObject* cStateDamage::MyDTI::newInstance() const {
+    return new (16u) cStateDamage;
+}
+
+MtObject* cStateCondition::MyDTI::newInstance() const {
+    return new (16u) cStateCondition;
 }
 
 cState::cState() {
@@ -60,14 +124,6 @@ cState::cState() {
 cState::~cState() {
 }
 
-void cState::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mStateNo", &mStateNo, 0u, 0u);
-}
-
-MtUI* cState::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
 void cState::init() {
 }
 
@@ -77,12 +133,58 @@ void cState::move() {
 void cState::final() {
 }
 
-MtObject* cState::MyDTI::newInstance() const {
-    return nullptr;
+void cState::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mStateNo", &mStateNo, 0u, 0u);
 }
 
-const MtDTI& cStateActCatch::getDTI() const {
-    return cStateActCatch::DTI;
+MtUI* cState::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+cStateAction::cStateAction() {
+    mDefaultShrinkAction = 0xFFFFFFFF;
+    mDefaultFallAction = 0xFFFFFFFF;
+    mDefaultBlowAction = 0xFFFFFFFF;
+    mDefaultEndAction = 0xFFFFFFFF;
+    mDefaultLandAction = 0xFFFFFFFF;
+}
+
+void cStateAction::createProperty(MtPropertyList& s) {
+    cState::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mDefaultEndAction", &mDefaultEndAction, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDefaultLandAction", &mDefaultLandAction, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDefaultFallAction", &mDefaultFallAction, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDefaultBlowAction", &mDefaultBlowAction, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDefaultShrinkAction", &mDefaultShrinkAction, 0u, 0u);
+}
+
+void cStateActClutch::init() {
+}
+
+void cStateActClutch::move() {
+    uDDOModel* pTgt = mpModel->getTarget();
+    if (mpModel->isMaster()) {
+        if (pTgt != nullptr) {
+            if (pTgt->isEnable()) {
+                if (pTgt->getCatchCtrlPtr() != nullptr) {
+                    u8 t0 = pTgt->getCatchCtrlPtr()->mCatchType;
+                    if (pTgt->getCatchCtrlPtr()->checkCatch(t0, mpModel->getUnitParam())) {
+                        mpModel->getCatchCtrlPtr()->setCatch(t0, pTgt->getUnitParam());
+                    }
+                }
+            }
+        }
+    }
+}
+
+void cStateActClutch::final() {
+    if (mpModel->isMaster()) {
+        if (getNextState() != STATE_CATCH && getNextState() != STATE_BRING_OBJECT && getNextState() != STATE_JOB05_CS_08) {
+            if (mpModel->getCatchCtrlPtr() != nullptr) {
+                mpModel->getCatchCtrlPtr()->setFailed();
+            }
+        }
+    }
 }
 
 void cStateActCatch::init() {
@@ -120,121 +222,6 @@ void cStateActCatch::final() {
         return;
     }
     mpModel->getCatchCtrlPtr()->forceCancel();
-}
-
-MtObject* cStateActCatch::MyDTI::newInstance() const {
-    return new (16u) cStateActCatch;
-}
-
-const MtDTI& cStateActCaught::getDTI() const {
-    return cStateActCaught::DTI;
-}
-
-void cStateActCaught::init() {
-    setConstrain();
-    if (mpModel->getCatchCtrlPtr() == nullptr) {
-        return;
-    }
-    mpModel->getCatchCtrlPtr()->setBeardownEffectiveTimer();
-    mpModel->getCatchCtrlPtr()->setLeverGachaPoint();
-    mpModel->getCatchCtrlPtr()->setDispCheck();
-}
-
-void cStateActCaught::move() {
-    mpModel->mObjStatus = mpModel->mObjStatus | 0x800000ul;
-    setConstrain();
-    if (mpModel->getCatchCtrlPtr() != nullptr) {
-        mpModel->getCatchCtrlPtr()->updateBeardownEffectiveTimer();
-        mpModel->getCatchCtrlPtr()->updateLeverGacha();
-    }
-    if (!mpModel->isMaster()) {
-        return;
-    }
-    if (mpModel->getCatchCtrlPtr() == nullptr) {
-        return;
-    }
-    if (!mpModel->getCatchCtrlPtr()->checkEscape()) {
-        return;
-    }
-    mpModel->getCatchCtrlPtr()->setEscape();
-}
-
-__attribute__((weak)) void cStateActCaught::final() {
-    DDON_STUB("cStateActCaught::final")
-    /* stub */
-}
-
-void cStateActCaught::setConstrain() {
-    mpModel->getCatchCtrlPtr()->setConstrain();
-    mCaughtUid = 0;
-    uDDOModel* pCatch = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(mpModel->getCatchCtrlPtr()->mCaughtInfo.getCatchUid()));
-    if (pCatch != nullptr) {
-        if (pCatch->isEnable()) {
-            if (mpModel->getObjCollisionPtr() != nullptr) {
-                if (!mpModel->getObjCollisionPtr()->mIgnorePush.find(pCatch)) {
-                    mpModel->mGuardComponent.mpObjCollision->mIgnorePush.add(pCatch);
-                }
-                if (!mpModel->mGuardComponent.mpObjCollision->mGripAttackOnly.find(pCatch)) {
-                    mpModel->mGuardComponent.mpObjCollision->mGripAttackOnly.add(pCatch);
-                }
-                mCaughtUid = mpModel->getCatchCtrlPtr()->mCaughtInfo.getCatchUid();
-            }
-        }
-    }
-    mpModel->getScrCollisionPtr()->mIsSleep = true;
-}
-
-MtObject* cStateActCaught::MyDTI::newInstance() const {
-    return new (16u) cStateActCaught;
-}
-
-const MtDTI& cStateActClutch::getDTI() const {
-    return cStateActClutch::DTI;
-}
-
-void cStateActClutch::init() {
-}
-
-void cStateActClutch::move() {
-    uDDOModel* pTgt = mpModel->getTarget();
-    if (mpModel->isMaster()) {
-        if (pTgt != nullptr) {
-            if (pTgt->isEnable()) {
-                if (pTgt->getCatchCtrlPtr() != nullptr) {
-                    u8 t0 = pTgt->getCatchCtrlPtr()->mCatchType;
-                    if (pTgt->getCatchCtrlPtr()->checkCatch(t0, mpModel->getUnitParam())) {
-                        mpModel->getCatchCtrlPtr()->setCatch(t0, pTgt->getUnitParam());
-                    }
-                }
-            }
-        }
-    }
-}
-
-void cStateActClutch::final() {
-    // Approximate from the ELF
-    if (!mpModel->isMaster()) {
-        return;
-    }
-    if (static_cast<unsigned int>(getNextState() - 264) <= 29) {
-        if (((0x20010001u >> (static_cast<unsigned int>(getNextState() - 264) & 31)) & 1u) == 0) {
-            if (mpModel->getCatchCtrlPtr() != nullptr) {
-                mpModel->getCatchCtrlPtr()->setFailed();
-            }
-        }
-    } else {
-        if (mpModel->getCatchCtrlPtr() != nullptr) {
-            mpModel->getCatchCtrlPtr()->setFailed();
-        }
-    }
-}
-
-MtObject* cStateActClutch::MyDTI::newInstance() const {
-    return new (16u) cStateActClutch;
-}
-
-const MtDTI& cStateActClutched::getDTI() const {
-    return cStateActClutched::DTI;
 }
 
 void cStateActClutched::init() {
@@ -275,106 +262,150 @@ void cStateActClutched::final() {
     }
 }
 
-MtObject* cStateActClutched::MyDTI::newInstance() const {
-    return new (16u) cStateActClutched;
+void cStateActCaught::init() {
+    setConstrain();
+    if (mpModel->getCatchCtrlPtr() == nullptr) {
+        return;
+    }
+    mpModel->getCatchCtrlPtr()->setBeardownEffectiveTimer();
+    mpModel->getCatchCtrlPtr()->setLeverGachaPoint();
+    mpModel->getCatchCtrlPtr()->setDispCheck();
 }
 
-const MtDTI& cStateAction::getDTI() const {
-    return cStateAction::DTI;
+void cStateActCaught::setConstrain() {
+    mpModel->getCatchCtrlPtr()->setConstrain();
+    mCaughtUid = 0;
+    uDDOModel* pCatch = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(mpModel->getCatchCtrlPtr()->mCaughtInfo.getCatchUid()));
+    if (pCatch != nullptr) {
+        if (pCatch->isEnable()) {
+            if (mpModel->getObjCollisionPtr() != nullptr) {
+                if (!mpModel->getObjCollisionPtr()->mIgnorePush.find(pCatch)) {
+                    mpModel->mGuardComponent.mpObjCollision->mIgnorePush.add(pCatch);
+                }
+                if (!mpModel->mGuardComponent.mpObjCollision->mGripAttackOnly.find(pCatch)) {
+                    mpModel->mGuardComponent.mpObjCollision->mGripAttackOnly.add(pCatch);
+                }
+                mCaughtUid = mpModel->getCatchCtrlPtr()->mCaughtInfo.getCatchUid();
+            }
+        }
+    }
+    mpModel->getScrCollisionPtr()->mIsSleep = true;
 }
 
-cStateAction::cStateAction() {
-    mDefaultShrinkAction = 0xFFFFFFFF;
-    mDefaultFallAction = 0xFFFFFFFF;
-    mDefaultBlowAction = 0xFFFFFFFF;
-    mDefaultEndAction = 0xFFFFFFFF;
-    mDefaultLandAction = 0xFFFFFFFF;
+void cStateActCaught::move() {
+    mpModel->mObjStatus = mpModel->mObjStatus | 0x800000ul;
+    setConstrain();
+    if (mpModel->getCatchCtrlPtr() != nullptr) {
+        mpModel->getCatchCtrlPtr()->updateBeardownEffectiveTimer();
+        mpModel->getCatchCtrlPtr()->updateLeverGacha();
+    }
+    if (!mpModel->isMaster()) {
+        return;
+    }
+    if (mpModel->getCatchCtrlPtr() == nullptr) {
+        return;
+    }
+    if (!mpModel->getCatchCtrlPtr()->checkEscape()) {
+        return;
+    }
+    mpModel->getCatchCtrlPtr()->setEscape();
 }
 
-void cStateAction::createProperty(MtPropertyList& s) {
-    cState::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mDefaultEndAction", &mDefaultEndAction, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDefaultLandAction", &mDefaultLandAction, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDefaultFallAction", &mDefaultFallAction, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDefaultBlowAction", &mDefaultBlowAction, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDefaultShrinkAction", &mDefaultShrinkAction, 0u, 0u);
+void cStateActCaught::final() {
+    if (mpModel->getCatchCtrlPtr() != nullptr) {
+        mpModel->getCatchCtrlPtr()->forceEscape();
+    }
+    releaseConstrain();
+    cContextInterface& pInterface = mpModel->getContextInterface();
+    if (mpModel->isMaster()) {
+        pInterface.setNetPos(mpModel->getWorldPos());
+        pInterface.setNetDir(mpModel->getAngle().y);
+    } else {
+        mpModel->setPos(pInterface.getNetPos());
+        mpModel->setAngle(pInterface.getNetDir());
+    }
+    mpModel->setFinalAngleY(pInterface.getNetDir(), 3.141593f);
 }
 
-MtObject* cStateAction::MyDTI::newInstance() const {
-    return new (16u) cStateAction;
-}
-
-const MtDTI& cStateCondition::getDTI() const {
-    return cStateCondition::DTI;
-}
-
-MtObject* cStateCondition::MyDTI::newInstance() const {
-    return new (16u) cStateCondition;
-}
-
-const MtDTI& cStateDamage::getDTI() const {
-    return cStateDamage::DTI;
-}
-
-MtObject* cStateDamage::MyDTI::newInstance() const {
-    return new (16u) cStateDamage;
-}
-
-const MtDTI& cStateInfo::getDTI() const {
-    return cStateInfo::DTI;
-}
-
-void* cStateInfo::operator new(size_t sz, u32 align) {
-    return cStateInfo::getAllocator()->memAlloc(sz, align, cStateInfo::DTI.getID());
-}
-
-MtObject* cStateInfo::MyDTI::newInstance() const {
-    return new (16u) cStateInfo;
-}
-
-MtObject* cStateLive::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-const MtDTI& cStateLiveAlive::getDTI() const {
-    return cStateLiveAlive::DTI;
-}
-
-MtObject* cStateLiveAlive::MyDTI::newInstance() const {
-    return new (16u) cStateLiveAlive;
-}
-
-const MtDTI& cStateLiveInjured::getDTI() const {
-    return cStateLiveInjured::DTI;
-}
-
-__attribute__((weak)) void cStateLiveInjured::init() {
-    DDON_STUB("cStateLiveInjured::init")
-    /* stub */
+void cStateLiveInjured::init() {
+    mRno = 0;
+    mActionSwitch = false;
+    mNeedRespawnTimer = 0.0f;
+    mMaxRespawnTimer = 0.0f;
+    mTimerRate = 1.0f;
+    if (mpModel->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(mpModel);
+        if (!pHuman->isHumanEnemy()) {
+            if (mpModel->getOcdCtrlPtr() != nullptr) {
+                if (!mpModel->getOcdCtrl()->isOcdActive(nObjCondition::OCD_BAD_STONE) &&
+                    !mpModel->getOcdCtrl()->isOcdActive(nObjCondition::OCD_BAD_EROSION_LVMAX) &&
+                    !mpModel->getOcdCtrl()->isOcdActive(nObjCondition::OCD_BAD_GOLD)) {
+                    if (!mpModel->mIsNpc) {
+                        mpModel->setTouchType(nDDOModel::TOUCH_RESCUE);
+                    }
+                }
+            }
+        }
+        if (mpModel->isMaster()) {
+            cContextInterface& pInterface = pHuman->getContextInterface();
+            pInterface.setIsInjured(true);
+            cContextPlayerInfo* pInfo = pHuman->getContextPlayerInfo();
+            if (pInfo != nullptr) {
+                if (!mpModel->isHumanEnemy()) {
+                    pInterface.setLostTimer(static_cast<f32>(pInfo->getLostPower()) * 30.0f);
+                    s32 msgNo = -1;
+                    MtString charName;
+                    cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pInterface.getFirstName(), pInterface.getLastName(), nullptr);
+                    if (mpModel->isMyPlayer()) {
+                        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendCharacterDownNotice();
+                        msgNo = 0x19;
+                    } else if (mpModel->isPawn()) {
+                        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendPawnDownNotice(pInterface.getPawnId());
+                        msgNo = 0x1b;
+                    }
+                    if (msgNo >= 0) {
+                        sChat::getInstance()->addMessage(
+                            static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), msgNo),
+                            sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM,
+                            nullptr,
+                            true,
+                            charName.ptr(),
+                            nullptr,
+                            0,
+                            0,
+                            0,
+                            0,
+                            nullptr,
+                            nullptr,
+                            nullptr,
+                            0);
+                    }
+                } else {
+                    pInterface.setLostTimer(static_cast<f32>(pInfo->getLostPower()) * 0.0f);
+                }
+            }
+        }
+        for (s8 i = 0; i < MAX_PLAYER; ++i) {
+            mUniqueId[i] = 0;
+        }
+        if (mpModel->isMaster()) {
+            cContextPlayerInfo* pInfo = pHuman->getContextPlayerInfo();
+            if (pInfo != nullptr) {
+                mNeedRespawnTimer = MAX_GAGE;
+                mMaxRespawnTimer = MAX_GAGE;
+            }
+        } else {
+            mNeedRespawnTimer = MAX_GAGE;
+            mMaxRespawnTimer = MAX_GAGE;
+        }
+        mIsRescuing = false;
+        pHuman->offCanShlConst();
+    }
 }
 
 __attribute__((weak)) void cStateLiveInjured::move() {
     DDON_STUB("cStateLiveInjured::move")
     /* stub */
-}
-
-void cStateLiveInjured::final() {
-    mpModel->clearTouchType(nDDOModel::TOUCH_NONE);
-    uHuman* pHuman = static_cast<uHuman*>(mpModel);
-    if (!pHuman->uDDOModel::mIsHuman) {
-        return;
-    }
-    pHuman->mIsCanShlConst = true;
-}
-
-__attribute__((weak)) void cStateLiveInjured::addInjurePlayer(u32 newId) {
-    DDON_STUB("cStateLiveInjured::addInjurePlayer")
-    /* stub */
-}
-
-__attribute__((weak)) f32 cStateLiveInjured::checkIsInjured() {
-    DDON_STUB("cStateLiveInjured::checkIsInjured")
-    return {};
 }
 
 void cStateLiveInjured::checkAbility() {
@@ -423,12 +454,82 @@ void cStateLiveInjured::checkAbility() {
     }
 }
 
-MtObject* cStateLiveInjured::MyDTI::newInstance() const {
-    return new (16u) cStateLiveInjured;
+f32 cStateLiveInjured::checkIsInjured() {
+    mIsRescuing = false;
+    s8 count = 0;
+    for (s8 i = 0; i < MAX_PLAYER; i++) {
+        if (mUniqueId[i] != 0) {
+            uHuman* pTgt = static_cast<uHuman*>(sSetManager::getInstance()->getLayoutUnit(mUniqueId[i]));
+            if (pTgt != nullptr) {
+                u32 actno = pTgt->getActMgrPtr()->getActionNo();
+                if (pTgt->isRescuing()) {
+                    count++;
+                    mIsRescuing = true;
+                } else {
+                    mUniqueId[i] = 0;
+                }
+            }
+        }
+    }
+    uHuman* pHu = static_cast<uHuman*>(mpModel);
+    if (pHu != nullptr && pHu->getActMgrPtr() != nullptr) {
+        u32 myActNo = pHu->getActMgrPtr()->getActionNo();
+        if (count > 0 && !mActionSwitch) {
+            if (myActNo == nHuman::ACT_INJURED_START || myActNo == nHuman::ACT_INJURED_LOOP) {
+                mActionSwitch = true;
+                pHu->getActionRequestPtr()->setEndAction(nHuman::ACT_INJURED_LOOP_NEXT);
+                pHu->getActionRequestPtr()->reqEndAction();
+            }
+        } else if (count == 0 && mActionSwitch && myActNo == nHuman::ACT_INJURED_LOOP_NEXT) {
+            mActionSwitch = false;
+            pHu->getActionRequestPtr()->setEndAction(nHuman::ACT_INJURED_LOOP);
+            pHu->getActionRequestPtr()->reqEndAction();
+        }
+    }
+    f32 result = 0.0f;
+    if (pHu != nullptr) {
+        switch (count) {
+        case 0:
+            break;
+        case 1:
+            result = pHu->getComAdjustParam(61);
+            break;
+        case 2:
+            result = pHu->getComAdjustParam(62);
+            break;
+        default:
+            result = pHu->getComAdjustParam(63);
+            break;
+        }
+    }
+    return result / 30.0f * sMain::getInstance()->getDeltaTime() * mTimerRate;
 }
 
-const MtDTI& cStateLiveLost::getDTI() const {
-    return cStateLiveLost::DTI;
+void cStateLiveInjured::final() {
+    mpModel->clearTouchType(nDDOModel::TOUCH_NONE);
+    uHuman* pHuman = static_cast<uHuman*>(mpModel);
+    if (!pHuman->uDDOModel::mIsHuman) {
+        return;
+    }
+    pHuman->mIsCanShlConst = true;
+}
+
+void cStateLiveInjured::addInjurePlayer(u32 newId) {
+    for (s8 i = 0; i < MAX_PLAYER; i++) {
+        if (mUniqueId[i] == newId) {
+            return;
+        }
+    }
+    for (s8 i = 0; i < MAX_PLAYER; i++) {
+        if (mUniqueId[i] == 0) {
+            uHuman* pTgt = static_cast<uHuman*>(sSetManager::getInstance()->getLayoutUnit(newId));
+            if (pTgt != nullptr) {
+                pTgt->setIsRescuing(true);
+            }
+            mUniqueId[i] = newId;
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void cStateLiveLost::init() {
@@ -467,14 +568,6 @@ void cStateLiveLost::final() {
     pHuman->mIsCanShlConst = true;
 }
 
-MtObject* cStateLiveLost::MyDTI::newInstance() const {
-    return new (16u) cStateLiveLost;
-}
-
-const MtDTI& cStateLiveLostEnd::getDTI() const {
-    return cStateLiveLostEnd::DTI;
-}
-
 void cStateLiveLostEnd::init() {
     sGame::getInstance()->reqPawnTalkLost(mpModel);
 }
@@ -495,17 +588,51 @@ void cStateLiveLostEnd::move() {
 void cStateLiveLostEnd::final() {
 }
 
-MtObject* cStateLiveLostEnd::MyDTI::newInstance() const {
-    return new (16u) cStateLiveLostEnd;
-}
-
-const MtDTI& cStateLiveRespawn::getDTI() const {
-    return cStateLiveRespawn::DTI;
-}
-
-__attribute__((weak)) void cStateLiveRespawn::init() {
-    DDON_STUB("cStateLiveRespawn::init")
-    /* stub */
+void cStateLiveRespawn::init() {
+    if (mpModel->isMaster()) {
+        cContextInterface& pInterface = mpModel->getContextInterface();
+        bool is_skip_lost_num = false;
+        if (mpModel->isPawn()) {
+            is_skip_lost_num = pInterface.isIsInstantDead();
+        }
+        pInterface.setIsDead(false, 0);
+        pInterface.setIsInjured(false);
+        pInterface.setIsLost(false);
+        pInterface.setIsRescue(false);
+        pInterface.setIsInstantDead(false);
+        if (mpModel->isHuman() && !is_skip_lost_num) {
+            uHuman* pHuman = static_cast<uHuman*>(mpModel);
+            cContextPlayerInfo* pInfo = pHuman->getContextPlayerInfo();
+            if (pInfo != nullptr) {
+                pInfo->subLostNum();
+            }
+        }
+        s32 msgNo;
+        if (mpModel->isMyPlayer()) {
+            msgNo = 31;
+        } else if (mpModel->isPawn()) {
+            msgNo = 33;
+        } else {
+            return;
+        }
+        MtString charName;
+        cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pInterface.getFirstName(), pInterface.getLastName(), nullptr);
+        sChat::getInstance()->addMessage(
+            static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), msgNo),
+            20,
+            nullptr,
+            true,
+            charName.ptr(),
+            nullptr,
+            0,
+            0,
+            0,
+            0,
+            nullptr,
+            nullptr,
+            nullptr,
+            0);
+    }
 }
 
 void cStateLiveRespawn::move() {
@@ -513,14 +640,6 @@ void cStateLiveRespawn::move() {
 
 void cStateLiveRespawn::final() {
     mpModel->clearTouchType(nDDOModel::TOUCH_NONE);
-}
-
-MtObject* cStateLiveRespawn::MyDTI::newInstance() const {
-    return new (16u) cStateLiveRespawn;
-}
-
-const MtDTI& cStateLiveReturnTerritory::getDTI() const {
-    return cStateLiveReturnTerritory::DTI;
 }
 
 void cStateLiveReturnTerritory::init() {
@@ -536,9 +655,39 @@ void cStateLiveReturnTerritory::init() {
     pRetTerri->mReturnTerritoryLimitTime = pRetTerri->referenceLimitTimer();
 }
 
-__attribute__((weak)) void cStateLiveReturnTerritory::move() {
-    DDON_STUB("cStateLiveReturnTerritory::move")
-    /* stub */
+void cStateLiveReturnTerritory::move() {
+    // workaround
+    enum {
+        ACT_RETURN_TERRITORY_WARP = 62,
+    };
+    mpModel->addInvType(nObjCollision::INV_TYPE_SUPER_ARMOR);
+    mpModel->addInvType(nObjCollision::INV_TYPE_NO_DAMAGE);
+    if (mStateRno == 0) {
+        mStateRno = 1;
+    } else if (mpModel->isCharacter()) {
+        uCharacter* pChar = static_cast<uCharacter*>(mpModel);
+        if (pChar != nullptr && pChar->mpReturnTerritory != nullptr) {
+            if (pChar->isMaster()) {
+                if (pChar->mpReturnTerritory->isArrivalHomePoint()) {
+                    cContextInterface& pInterface = pChar->getContextInterface();
+                    pInterface.setStateLive(cState::STATE_ALIVE);
+                    pChar->getStateLivePtr()->setState(cState::STATE_ALIVE);
+                } else if (pChar->mpReturnTerritory->isTimeLimit()) {
+                    if (pChar->isEnemy()) {
+                        pChar->getActionRequestPtr()->requestAction(ACT_RETURN_TERRITORY_WARP);
+                    } else if (pChar->isHumanEnemy()) {
+                        pChar->getActionRequestPtr()->requestAction(nHuman::ACT_HUMAN_RETURN_TERRITORY_WARP);
+                    }
+                }
+            } else {
+                cContextInterface& pInterface = pChar->getContextInterface();
+                u32 state = pInterface.getStateLive();
+                if (state == cState::STATE_ALIVE) {
+                    pChar->getStateLivePtr()->setState(cState::STATE_ALIVE);
+                }
+            }
+        }
+    }
 }
 
 void cStateLiveReturnTerritory::final() {
@@ -548,8 +697,64 @@ void cStateLiveReturnTerritory::createProperty(MtPropertyList& s) {
     cState::createProperty(s);
 }
 
-MtObject* cStateLiveReturnTerritory::MyDTI::newInstance() const {
-    return new (16u) cStateLiveReturnTerritory;
+const MtDTI& cState::getDTI() const {
+    return cState::DTI;
+}
+
+const MtDTI& cStateAction::getDTI() const {
+    return cStateAction::DTI;
+}
+
+const MtDTI& cStateActClutch::getDTI() const {
+    return cStateActClutch::DTI;
+}
+
+const MtDTI& cStateActCatch::getDTI() const {
+    return cStateActCatch::DTI;
+}
+
+const MtDTI& cStateActClutched::getDTI() const {
+    return cStateActClutched::DTI;
+}
+
+const MtDTI& cStateActCaught::getDTI() const {
+    return cStateActCaught::DTI;
+}
+
+const MtDTI& cStateLiveInjured::getDTI() const {
+    return cStateLiveInjured::DTI;
+}
+
+const MtDTI& cStateLiveLost::getDTI() const {
+    return cStateLiveLost::DTI;
+}
+
+const MtDTI& cStateLiveLostEnd::getDTI() const {
+    return cStateLiveLostEnd::DTI;
+}
+
+const MtDTI& cStateLiveRespawn::getDTI() const {
+    return cStateLiveRespawn::DTI;
+}
+
+const MtDTI& cStateLiveReturnTerritory::getDTI() const {
+    return cStateLiveReturnTerritory::DTI;
+}
+
+const MtDTI& cStateCondition::getDTI() const {
+    return cStateCondition::DTI;
+}
+
+const MtDTI& cStateDamage::getDTI() const {
+    return cStateDamage::DTI;
+}
+
+const MtDTI& cStateLiveAlive::getDTI() const {
+    return cStateLiveAlive::DTI;
+}
+
+const MtDTI& cStateInfo::getDTI() const {
+    return cStateInfo::DTI;
 }
 
 inline cStateInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

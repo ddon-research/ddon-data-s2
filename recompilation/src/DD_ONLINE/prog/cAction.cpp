@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAction::getDTI() const {
-    return cAction::DTI;
+inline cAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAction::MyDTI cAction::DTI("cAction", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* cAction::MyDTI::newInstance() const {
+    return new (16u) cAction;
 }
 
 cAction::cAction() {
@@ -35,6 +39,13 @@ cAction::cAction() {
 }
 
 cAction::~cAction() {
+}
+
+void cAction::requestAction(u32 ActNo) {
+    if (mpActReq == nullptr) {
+        return;
+    }
+    mpActReq->mRequestActionReq = ActNo;
 }
 
 void cAction::preInit() {
@@ -83,6 +94,9 @@ void cAction::init() {
 void cAction::move() {
 }
 
+void cAction::moveAfter() {
+}
+
 void cAction::final() {
     if (mpModel == nullptr) {
         return;
@@ -93,23 +107,17 @@ void cAction::final() {
     mpModel->mpPivotCtrl->setActive(false);
 }
 
-void cAction::moveAfter() {
+void cAction::endAction() {
+    if (mpActMgr != nullptr) {
+        mpActMgr->endAction();
+    }
 }
 
-bool cAction::checkInit() {
-    return true;
-}
-
-bool cAction::checkMove() {
-    return true;
-}
-
-bool cAction::checkFinal() {
-    return true;
-}
-
-bool cAction::checkMoveAfter() {
-    return true;
+void cAction::endActionNoSend() {
+    if (mpActMgr == nullptr) {
+        return;
+    }
+    mpActMgr->endActionNoSend();
 }
 
 void cAction::createProperty(MtPropertyList& s) {
@@ -145,59 +153,31 @@ void cAction::setFallAction(u32 ActNo) {
     mpModel->getActionRequestPtr()->mFallAction = ActNo;
 }
 
-void cAction::requestAction(u32 ActNo) {
-    if (mpActReq == nullptr) {
-        return;
-    }
-    mpActReq->mRequestActionReq = ActNo;
-}
-
-__attribute__((weak)) void cAction::endAction() {
-    DDON_STUB("cAction::endAction")
-    /* stub */
-}
-
-void cAction::endActionNoSend() {
-    if (mpActMgr == nullptr) {
-        return;
-    }
-    mpActMgr->endActionNoSend();
-}
-
 bool cAction::isActionMotionEnd(MOT_TYPE type) {
-    // Approximate from the ELF
-    uDDOModel* v0_0 = mpModel;
-    if (v0_0 == nullptr) {
-        return false;
+    bool result = false;
+    if (isFrameEnd(type) || isBlendCtrlEnable(type)) {
+        result = true;
     }
-    uDDOModel* v2_0;
-    if (!v0_0->isEnable()) {
-        v2_0 = v0_0;
-    } else {
-        if (!v0_0->mMotion[static_cast<unsigned int>(type)].isMotionNextEnd()) {
-            if (mpModel == nullptr) {
-                return false;
-            } else {
-                v2_0 = mpModel;
-            }
-        } else {
-            return true;
-        }
-    }
-    if (!v2_0->isEnable()) {
-        return false;
-    }
-    if (static_cast<int>(v2_0->mMotion[static_cast<unsigned int>(type)].mSequence[0]) > -1) {
-        return false;
-    }
+    return result;
+}
+
+const MtDTI& cAction::getDTI() const {
+    return cAction::DTI;
+}
+
+bool cAction::checkInit() {
     return true;
 }
 
-inline cAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool cAction::checkMove() {
+    return true;
+}
 
-cAction::MyDTI cAction::DTI("cAction", &::MtObject::DTI, 40ul, 0u, 0u);
+bool cAction::checkFinal() {
+    return true;
+}
 
-MtObject* cAction::MyDTI::newInstance() const {
-    return new (16u) cAction;
+bool cAction::checkMoveAfter() {
+    return true;
 }
 

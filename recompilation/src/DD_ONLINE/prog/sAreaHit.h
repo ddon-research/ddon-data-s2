@@ -115,6 +115,14 @@ inline sAreaHit* sAreaHit::getInstance() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cAreaHit* sAreaHit::create(MtObject* pOwner) {
+    return create(AREAHIT_SHAPE_TYPE_NONE, pOwner);
+}
+
+inline bool sAreaHit::isParallel() const {
+    return mbParallel;
+}
+
 inline MtAllocator* sAreaHit::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sAreaHit::DTI);
 }

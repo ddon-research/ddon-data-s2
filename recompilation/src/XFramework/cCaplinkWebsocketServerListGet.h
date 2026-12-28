@@ -133,6 +133,15 @@ inline void* nCaplink::WebsocketServerListGetReqCtx::operator new(size_t sz, voi
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+inline nCaplink::cWebsocketServerInfo* nCaplink::WebsocketServerListGetAns::getWebsocketServerInfo(s32 index) const {
+    return static_cast<nCaplink::cWebsocketServerInfo*>(mWebsocketServerInfoTbl.at(index));
+}
+
+inline u32 nCaplink::WebsocketServerListGetAns::getWebsocketServerInfoCount() const {
+    return mWebsocketServerInfoTbl.length();
+}
 
 __attribute__((used)) inline void nCaplink::WebsocketServerListGetAns::init() {
     nCaplink::ContextListener::init();
@@ -140,6 +149,28 @@ __attribute__((used)) inline void nCaplink::WebsocketServerListGetAns::init() {
     mWebsocketServerInfoTbl.setAutoDelete(true);
     mWebsocketServerInfoTbl.deleteAll(true);
     mTotal = 0;
+}
+
+inline void nCaplink::WebsocketServerListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline void nCaplink::WebsocketServerListGetAns::setWebsocketServerInfoTbl(MtArray* user_list) {
+    for (u32 i = 0; i < user_list->length(); i++) {
+        nCaplink::cWebsocketServerInfo* info = new (16u) nCaplink::cWebsocketServerInfo(*static_cast<nCaplink::cWebsocketServerInfo*>((*user_list)[i]));
+        if (info != nullptr) {
+            mWebsocketServerInfoTbl.add(info);
+        }
+    }
+}
+
+inline nCaplink::WebsocketServerListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::WebsocketServerListGetReqCtx::JsonParser::setParent(nCaplink::WebsocketServerListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
 }
 
 inline void nCaplink::WebsocketServerListGetReqCtx::operator delete(void* p_addr) {

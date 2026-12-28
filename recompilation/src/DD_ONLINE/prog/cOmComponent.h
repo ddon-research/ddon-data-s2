@@ -27,6 +27,7 @@ using u8 = unsigned char;
 
 class cOmComponent
 {
+    friend class cOmControl;
 public:
     cOmComponent();
     virtual ~cOmComponent();

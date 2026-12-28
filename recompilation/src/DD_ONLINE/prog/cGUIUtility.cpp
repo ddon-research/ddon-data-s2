@@ -204,37 +204,29 @@ static const nKeyCustom::KB_CUSTOM KEY_CUSTOM_SKILL[4] = {
 };
 }
 
+static const nGUIExt::HeadUiInfo HeadUiInfos[15] = {
+    {1, 0, 0, 0, MtColor(0x00000000), MtColor(0x00000000)},
+    {1, 100, 100, 30, MtColor(0xffe6e6e6), MtColor(0x009d6e32)},
+    {0, 30, 4, 30, MtColor(0xffe6e6e6), MtColor(0x00559b37)},
+    {256, 22, 20, 10, MtColor(0xffe6e6e6), MtColor(0x00282828)},
+    {0, 30, 4, 30, MtColor(0xffe6e6e6), MtColor(0x00282828)},
+    {1, 100, 100, 30, MtColor(0xffe6e6e6), MtColor(0x003282a0)},
+    {0, 30, 4, 30, MtColor(0xffe6e6e6), MtColor(0x003232a0)},
+    {1, 15, 4, 30, MtColor(0xffe6e6e6), MtColor(0x003232a0)},
+    {256, 10, 4, 0, MtColor(0xffe6e6e6), MtColor(0x003232a0)},
+    {1, 20, 4, 30, MtColor(0xffe6e6e6), MtColor(0x000049ab)},
+    {1, 10, 4, 0, MtColor(0xffe6e6e6), MtColor(0x003232a0)},
+    {1, 5, 4, 0, MtColor(0xffe6e6e6), MtColor(0x003232a0)},
+    {1, 15, 4, 30, MtColor(0xffe6e6e6), MtColor(0x003232a0)},
+    {0, 5, 4, 0, MtColor(0xffe6e6e6), MtColor(0x003232a0)},
+    {0, 43, 4, 10, MtColor(0xffe6e6e6), MtColor(0x003232a0)},
+};
+
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using f32 = float;
 using u32 = unsigned int;
-static __attribute__((used)) f32 GetFitStringWidth(MT_CTSTR str, const rGUIFont* font, f32 fontScale, f32 maxWidth, u32* extraOffset) {
-    f32 width = 0.0f;
-    u32 offset = 0;
-    if (str != nullptr && font != nullptr && fontScale > 0.0f) {
-        for (;;) {
-            const MT_CTSTR tmp_str = str + offset;
-            const MT_CHAR c = *tmp_str;
-            if (c == 0) {
-                break;
-            }
-            const u32 code = MtCharset::getUnicodeUTF8(tmp_str);
-            const rGUIFont::CHAR* const font_char = font->getChar(code);
-            if (font_char != nullptr) {
-                const f32 tmp_width = width + font_char->w * fontScale;
-                if (maxWidth > 0.0f && tmp_width > maxWidth) {
-                    break;
-                }
-                width = tmp_width;
-            }
-            offset += MtCharset::getCharLengthUTF8(c);
-        }
-    }
-    if (extraOffset != nullptr) {
-        *extraOffset = offset;
-    }
-    return width;
-}
+static f32 GetFitStringWidth(MT_CTSTR str, const rGUIFont* font, f32 fontScale, f32 maxWidth, u32* extraOffset);
 
 void cGUIUtility::makeDateString(u64 time, MtString& rStr) {
     t64 t1 = static_cast<t64>(time);
@@ -282,9 +274,53 @@ void cGUIUtility::makeDateTimeString(u64 time, MtString& rStr, u8 uType) {
     makeDateTimeString(reinterpret_cast<MtTime&>(t1), rStr, uType);
 }
 
-__attribute__((weak)) void cGUIUtility::makeDateTimeString(MtTime& rTime, MtString& rStr, u8 uType) {
-    DDON_STUB("cGUIUtility::makeDateTimeString")
-    /* stub */
+void cGUIUtility::makeDateTimeString(MtTime& rTime, MtString& rStr, u8 uType) {
+    rStr = "";
+    MtString str;
+    if (uType & 0x20) {
+        str.format("%04d", rTime.getYear());
+        rStr += str;
+    }
+    if (uType & 0x10) {
+        if (uType & 0x20) {
+            str.format("/%02d", rTime.getMonth());
+        } else {
+            str.format("%02d", rTime.getMonth());
+        }
+        rStr += str;
+    }
+    if (uType & 0x08) {
+        if (uType & 0x10) {
+            str.format("/%02d", rTime.getDay());
+        } else {
+            str.format("%02d", rTime.getDay());
+        }
+        rStr += str;
+    }
+    if (uType & 0x04) {
+        if (uType & 0x38) {
+            str.format(" %02d", rTime.getHour());
+        } else {
+            str.format("%02d", rTime.getHour());
+        }
+        rStr += str;
+    }
+    if (uType & 0x02) {
+        if (uType & 0x04) {
+            str.format(":%02d", rTime.getMinute());
+        } else {
+            str.format("%02d", rTime.getMinute());
+        }
+        rStr += str;
+    }
+    if (uType & 0x01) {
+        if (uType & 0x02) {
+            str.format(":%02d", rTime.getSecond());
+        } else {
+            str.format("%02d", rTime.getSecond());
+        }
+        rStr += str;
+    }
 }
 
 void cGUIUtility::makeTimeUnitString(MtStringEx<32>& rStr, u64 seconds, bool isRoundUp) {
@@ -321,6 +357,17 @@ void cGUIUtility::makePastTime(u64 time, MtString& rStr) {
     rStr.format("%s%s",
         reinterpret_cast<const char*>(&time_str) + 4,
         t2->getMsgFromIdxInfo(t2->getMsgCommonMessage(), 0x4c));
+}
+
+u64 cGUIUtility::getPastTime(u64 time) {
+    MtTime currentTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
+    return time < static_cast<u64>(currentTime.mTime) ? static_cast<u64>(currentTime.mTime) - time : static_cast<u64>(0);
+}
+
+u64 cGUIUtility::getFutureTime(u64 time) {
+    MtTime currentTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
+    u64 futureTime = static_cast<u64>(currentTime.mTime) < time ? time - static_cast<u64>(currentTime.mTime) : static_cast<u64>(0);
+    return futureTime;
 }
 
 void cGUIUtility::makeFutureTimeLimit(u64 time, MtString& rStr) {
@@ -487,6 +534,16 @@ void cGUIUtility::makeItemName(MtString& rStr, cItemParam* pParam) {
     }
 }
 
+void cGUIUtility::makeItemName(MtString& rStr, MT_CTSTR name, u32 plus_value) {
+    if (name == nullptr) {
+        rStr = "";
+    } else if (plus_value != 0) {
+        rStr.format("%s%s%d", name, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 42), plus_value);
+    } else {
+        rStr = name;
+    }
+}
+
 void cGUIUtility::makeItemName(MtString& rStr, u32 item_id, u32 plus_value) {
     rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(item_id);
     if (pParam == nullptr) {
@@ -495,16 +552,6 @@ void cGUIUtility::makeItemName(MtString& rStr, u32 item_id, u32 plus_value) {
         makeItemName(rStr, pParam->getItemName(), plus_value);
     } else {
         rStr = pParam->getItemName();
-    }
-}
-
-void cGUIUtility::makeItemName(MtString& rStr, MT_CTSTR name, u32 plus_value) {
-    if (name == nullptr) {
-        rStr = "";
-    } else if (plus_value != 0) {
-        rStr.format("%s%s%d", name, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 42), plus_value);
-    } else {
-        rStr = name;
     }
 }
 
@@ -658,9 +705,46 @@ void cGUIUtility::getStrFromCharNum(MT_STR pDst, MT_CTSTR pSrc, u32 uCharNum, u3
     MtMemory::getAllocator(7)->memFree(msgAlloc);
 }
 
-__attribute__((weak)) void cGUIUtility::TruncateStr(MtString& rStr, MT_CTSTR pSrc, u32 num, u32 truncateNum, MT_CHAR truncateChar) {
-    DDON_STUB("cGUIUtility::TruncateStr")
-    /* stub */
+void cGUIUtility::TruncateStr(MtString& rStr, MT_CTSTR pSrc, u32 num, u32 truncateNum, MT_CHAR truncateChar) {
+    const u32 char_num = getCharNum(pSrc);
+    if (char_num > num) {
+        bool sJisFlag = false;
+        u32 len = static_cast<u32>(strlen(pSrc));
+        MtCharset::eEncodingType type = MtCharset::estimateCharEncoding(pSrc, len);
+        switch (type) {
+        case MtCharset::ET_SJIS:
+            sJisFlag = true;
+            break;
+        case MtCharset::ET_ASCII:
+        case MtCharset::ET_UTF8:
+        case MtCharset::ET_UTF8N:
+            break;
+        default:
+            return;
+        }
+        if (truncateNum > num) {
+            truncateNum = num;
+        }
+        u32 size = 0;
+        for (u32 i = 0; i < num - truncateNum; i++) {
+            if (sJisFlag) {
+                size += MtCharset::getCharLengthSJIS(pSrc[size], pSrc[size + 1], nullptr);
+            } else {
+                size += MtCharset::getCharLengthUTF8(pSrc[size]);
+            }
+        }
+        if (size < len) {
+            MT_STR msgAlloc = static_cast<MT_STR>(MtMemory::getAllocator(7)->memAlloc(size + 1, 16u));
+            snprintf(msgAlloc, size + 1, "%s", pSrc);
+            rStr = msgAlloc;
+            MtMemory::getAllocator(7)->memFree(msgAlloc);
+            for (u32 i = 0; i < truncateNum; i++) {
+                rStr.concat(truncateChar);
+            }
+        }
+    } else {
+        rStr = pSrc;
+    }
 }
 
 void cGUIUtility::convSJIStoUTF8(const MT_CHAR* pSrcSjis, MT_CHAR* pDstUtf8, u32 bufSizeUtf8) {
@@ -690,6 +774,196 @@ void cGUIUtility::convUTF8toSJIS(MT_CTSTR pSrcUtf8, MT_CHAR* pDstSjis, u32 bufSi
         }
     } else if (pDstSjis != nullptr) {
         snprintf(pDstSjis, bufSizeSjis, "");
+    }
+}
+
+bool cGUIUtility::isSalon(nGUIExt::CHARA_EDIT edit) {
+    return static_cast<unsigned int>(edit - 3) <= 1;
+}
+
+s32 cGUIUtility::getOnBitIndex(u32 bit, u32 index) {
+    u32 hit = 0;
+    bool isOn = false;
+    for (s32 i = 0; i < 32; ++i) {
+        isOn = (bit & (1 << i)) != 0;
+        if (isOn && hit == index) {
+            return i;
+        }
+        if (isOn) {
+            ++hit;
+        }
+    }
+    return -1;
+}
+
+s32 cGUIUtility::getKetaNum(s32 val) {
+    s32 keta_num = 0;
+    s32 t0 = val < 0 ? -val : val;
+    s32 t1;
+    do {
+        t1 = t0;
+        t0 /= 10;
+        keta_num++;
+    } while (t1 > 9);
+    return keta_num;
+}
+
+void cGUIUtility::AdjustMouseCollisionSize(cGUIObjPolygon* objMouseCollision, f32 height) {
+    if (objMouseCollision != nullptr) {
+        const MtFloat2 polygon_size = objMouseCollision->getSize();
+        if (polygon_size.y < height) {
+            const f32 delta_height = height - polygon_size.y;
+            f32 x = objMouseCollision->getPositionX();
+            f32 y = objMouseCollision->getPositionY();
+            MtFloat2 size(polygon_size.x + delta_height, polygon_size.y + delta_height);
+            const u32 control_point_h = objMouseCollision->getControlPointH();
+            switch (control_point_h) {
+            case cGUIObj2D::CTRLPNT_LEFT:
+                x -= delta_height * 0.5f;
+                break;
+            case cGUIObj2D::CTRLPNT_RIGHT:
+                x += delta_height * 0.5f;
+                break;
+            }
+            const u32 control_point_v = objMouseCollision->getControlPointV();
+            switch (control_point_v) {
+            case cGUIObj2D::CTRLPNT_TOP:
+                y -= delta_height * 0.5f;
+                break;
+            case cGUIObj2D::CTRLPNT_BOTTOM:
+                y += delta_height * 0.5f;
+                break;
+            }
+            objMouseCollision->setPositionX(x);
+            objMouseCollision->setPositionY(y);
+            objMouseCollision->setSize(size);
+        }
+    }
+}
+
+cItemParam* cGUIUtility::getItemParamFromUID(MT_CTSTR uid, sItemManager::STORAGE_FILLTER_TYPE filter_type) {
+    cItemParam* result = nullptr;
+    if (uid != nullptr && uid[0] != '\0') {
+        sItemManager::cItemBag* pBag;
+        u32 index;
+        CommonU32Vec storageList;
+        storageList.setAutoDelete(true);
+        sItemManager::getInstance()->getFillterStorageList(filter_type, storageList);
+        for (u32 i = 0; i < storageList.length(); i++) {
+            nCharacterData::ITEM_BAG_TYPE storageType = static_cast<nCharacterData::ITEM_BAG_TYPE>(storageList.at(i)->m_unvalue);
+            if (sItemManager::getInstance()->isInGameLimitBagType(storageType, sItemManager::LIMIT_TYPE_OUT)) {
+                pBag = sItemManager::getInstance()->setLinkItem(storageType);
+                if (pBag != nullptr) {
+                    if (pBag->searchItemUID(uid, &index)) {
+                        result = pBag->getItemParam(index);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return result;
+}
+
+u32 cGUIUtility::getCrestItemId(cItemParam* pParam, u32 index) {
+    if (pParam != nullptr) {
+        if (index <= 3u) {
+            if (index < pParam->getElementSlot()) {
+                return pParam->mCraftParam.getElementItemNo(index);
+            }
+        }
+    }
+    return 0;
+}
+
+f32 cGUIUtility::getCrestIconFrame(rItemList::rItemParam* pItemParam) {
+    if (pItemParam == nullptr) {
+        return 0.0f;
+    }
+    if (pItemParam->mCategory == rItemList::CATEGORY_MATERIAL_ITEM) {
+        if (pItemParam->getMaterialCategory() == rItemList::MATERIAL_CATEGORY_ELEMENT_WEP) {
+            return 1.0f;
+        }
+        if (pItemParam->getMaterialCategory() == rItemList::MATERIAL_CATEGORY_ELEMENT_ARMOR) {
+            return 2.0f;
+        }
+    }
+    return 3.0f;
+}
+
+f32 cGUIUtility::getCrestIconFrame(u32 item_id) {
+    if (item_id == 0) {
+        return 0.0f;
+    }
+    rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(item_id);
+    return getCrestIconFrame(pItemParam);
+}
+
+const MtColor& cGUIUtility::getColorFromCraftColorNo(u32 color_no) {
+    switch (color_no) {
+    case 1:
+        return MtColor::White;
+    case 2:
+        return sGUIExt::CRAFT_COLOR_DEFAULT;
+    case 3:
+        return sGUIExt::CRAFT_COLOR_RED;
+    case 4:
+        return sGUIExt::CRAFT_COLOR_GREEN;
+    case 5:
+        return sGUIExt::CRAFT_COLOR_BLUE;
+    case 6:
+        return sGUIExt::CRAFT_COLOR_YELLOW;
+    case 7:
+        return sGUIExt::CRAFT_COLOR_PINK;
+    case 8:
+        return sGUIExt::CRAFT_COLOR_BLACK;
+    default:
+        return sGUIExt::CRAFT_COLOR_DEFAULT;
+    }
+}
+
+f32 cGUIUtility::getQuestFrame(nQuest::QUEST_TYPE quest_type) {
+    switch (quest_type) {
+        case nQuest::QUEST_TYPE_MAIN:
+        {
+            return 0.0f;
+        }
+        case nQuest::QUEST_TYPE_SET:
+        {
+            return 1.0f;
+        }
+        case nQuest::QUEST_TYPE_LIGHT:
+        {
+            return 2.0f;
+        }
+        case nQuest::QUEST_TYPE_TUTORIAL:
+        {
+            return 2.0f;
+        }
+        case nQuest::QUEST_TYPE_TIME_LIMITED:
+        {
+            return 3.0f;
+        }
+        case nQuest::QUEST_TYPE_CYCLE_01:
+        {
+            return 4.0f;
+        }
+        case nQuest::QUEST_TYPE_CYCLE_04:
+        {
+            return 4.0f;
+        }
+        case nQuest::QUEST_TYPE_END_CONTENTS:
+        {
+            return 5.0f;
+        }
+        case nQuest::QUEST_TYPE_PAWN:
+        {
+            return 2.0f;
+        }
+        default:
+        {
+            return 0.0f;
+        }
     }
 }
 
@@ -813,6 +1087,34 @@ bool cGUIUtility::SetFitString(MT_STR buffer, u32 bufferSize, MT_CTSTR str, cons
     return is_output;
 }
 
+static __attribute__((used)) f32 GetFitStringWidth(MT_CTSTR str, const rGUIFont* font, f32 fontScale, f32 maxWidth, u32* extraOffset) {
+    f32 width = 0.0f;
+    u32 offset = 0;
+    if (str != nullptr && font != nullptr && fontScale > 0.0f) {
+        for (;;) {
+            const MT_CTSTR tmp_str = str + offset;
+            const MT_CHAR c = *tmp_str;
+            if (c == 0) {
+                break;
+            }
+            const u32 code = MtCharset::getUnicodeUTF8(tmp_str);
+            const rGUIFont::CHAR* const font_char = font->getChar(code);
+            if (font_char != nullptr) {
+                const f32 tmp_width = width + font_char->w * fontScale;
+                if (maxWidth > 0.0f && tmp_width > maxWidth) {
+                    break;
+                }
+                width = tmp_width;
+            }
+            offset += MtCharset::getCharLengthUTF8(c);
+        }
+    }
+    if (extraOffset != nullptr) {
+        *extraOffset = offset;
+    }
+    return width;
+}
+
 f32 cGUIUtility::GetStringWidth(MT_CTSTR str, const cGUIObjMessage* targetObjMessage) {
     f32 string_width = 0.0f;
     if (str != nullptr && targetObjMessage != nullptr) {
@@ -928,186 +1230,16 @@ bool cGUIUtility::getCrestElementParamMsg(rItemList::rItemParam* pItemParam, u32
     return true;
 }
 
-bool cGUIUtility::isSalon(nGUIExt::CHARA_EDIT edit) {
-    return static_cast<unsigned int>(edit - 3) <= 1;
-}
-
-s32 cGUIUtility::getOnBitIndex(u32 bit, u32 index) {
-    u32 hit = 0;
-    bool isOn = false;
-    for (s32 i = 0; i < 32; ++i) {
-        isOn = (bit & (1 << i)) != 0;
-        if (isOn && hit == index) {
-            return i;
-        }
-        if (isOn) {
-            ++hit;
-        }
-    }
-    return -1;
-}
-
-s32 cGUIUtility::getKetaNum(s32 val) {
-    s32 keta_num = 0;
-    s32 t0 = val < 0 ? -val : val;
-    s32 t1;
-    do {
-        t1 = t0;
-        t0 /= 10;
-        keta_num++;
-    } while (t1 > 9);
-    return keta_num;
-}
-
-__attribute__((weak)) f32 cGUIUtility::getScaleForDefaultResolution(f32 fScaleRate) {
-    DDON_STUB("cGUIUtility::getScaleForDefaultResolution")
-    return {};
-}
-
-__attribute__((weak)) void cGUIUtility::AdjustMouseCollisionSize(cGUIObjPolygon* objMouseCollision, f32 height) {
-    DDON_STUB("cGUIUtility::AdjustMouseCollisionSize")
-    /* stub */
-}
-
-__attribute__((weak)) cItemParam* cGUIUtility::getItemParamFromUID(MT_CTSTR uid, sItemManager::STORAGE_FILLTER_TYPE filter_type) {
-    DDON_STUB("cGUIUtility::getItemParamFromUID")
-    return nullptr;
-}
-
-u32 cGUIUtility::getCrestItemId(cItemParam* pParam, u32 index) {
-    if (pParam != nullptr) {
-        if (index <= 3u) {
-            if (index < pParam->getElementSlot()) {
-                return pParam->mCraftParam.getElementItemNo(index);
-            }
-        }
-    }
-    return 0;
-}
-
-f32 cGUIUtility::getCrestIconFrame(rItemList::rItemParam* pItemParam) {
-    if (pItemParam == nullptr) {
-        return 0.0f;
-    }
-    if (pItemParam->mCategory == rItemList::CATEGORY_MATERIAL_ITEM) {
-        if (pItemParam->getMaterialCategory() == rItemList::MATERIAL_CATEGORY_ELEMENT_WEP) {
-            return 1.0f;
-        }
-        if (pItemParam->getMaterialCategory() == rItemList::MATERIAL_CATEGORY_ELEMENT_ARMOR) {
-            return 2.0f;
-        }
-    }
-    return 3.0f;
-}
-
-f32 cGUIUtility::getCrestIconFrame(u32 item_id) {
-    if (item_id == 0) {
-        return 0.0f;
-    }
-    rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(item_id);
-    return getCrestIconFrame(pItemParam);
-}
-
-const MtColor& cGUIUtility::getColorFromCraftColorNo(u32 color_no) {
-    switch (color_no) {
-    case 1:
-        return MtColor::White;
-    case 2:
-        return sGUIExt::CRAFT_COLOR_DEFAULT;
-    case 3:
-        return sGUIExt::CRAFT_COLOR_RED;
-    case 4:
-        return sGUIExt::CRAFT_COLOR_GREEN;
-    case 5:
-        return sGUIExt::CRAFT_COLOR_BLUE;
-    case 6:
-        return sGUIExt::CRAFT_COLOR_YELLOW;
-    case 7:
-        return sGUIExt::CRAFT_COLOR_PINK;
-    case 8:
-        return sGUIExt::CRAFT_COLOR_BLACK;
-    default:
-        return sGUIExt::CRAFT_COLOR_DEFAULT;
-    }
-}
-
-bool cGUIUtility::isEnableEquipIcon(u32 SlotNo, u32 JobId, u32 EquipJewelryNum) {
-    // Approximate from the ELF
-    if ((SlotNo - 10u) <= 4u) {
-        if ((SlotNo - 10u) != 0) {
-            if ((SlotNo - 10u) >= EquipJewelryNum) {
-                return false;
-            }
-        }
-        return true;
-    } else {
-        if ((SlotNo - 17u) <= 1u) {
-            if (JobId != 3) {
-                if (JobId == 9) {
-                    return true;
-                } else {
-                    return false;
-                }
+void cGUIUtility::setExecuteTree(cGUIInstance* p, bool b) {
+    if (p != nullptr) {
+        p->setExecute(b);
+        for (cGUIInstance* v0_3 = p->mpChild;;) {
+            if (v0_3 == nullptr) {
+                break;
             } else {
-                return true;
+                cGUIUtility::setExecuteTree(v0_3, b);
+                v0_3 = v0_3->mpNext;
             }
-        } else {
-            return true;
-        }
-    }
-}
-
-__attribute__((weak)) s32 cGUIUtility::getPhysicalTypeFixFrame(const cEquipData& equipData, bool isMain) {
-    DDON_STUB("cGUIUtility::getPhysicalTypeFixFrame")
-    return {};
-}
-
-__attribute__((weak)) s32 cGUIUtility::getElementTypeFixFrame(const cEquipData& equipData, bool isMain) {
-    DDON_STUB("cGUIUtility::getElementTypeFixFrame")
-    return {};
-}
-
-f32 cGUIUtility::getQuestFrame(nQuest::QUEST_TYPE quest_type) {
-    switch (quest_type) {
-        case nQuest::QUEST_TYPE_MAIN:
-        {
-            return 0.0f;
-        }
-        case nQuest::QUEST_TYPE_SET:
-        {
-            return 1.0f;
-        }
-        case nQuest::QUEST_TYPE_LIGHT:
-        {
-            return 2.0f;
-        }
-        case nQuest::QUEST_TYPE_TUTORIAL:
-        {
-            return 2.0f;
-        }
-        case nQuest::QUEST_TYPE_TIME_LIMITED:
-        {
-            return 3.0f;
-        }
-        case nQuest::QUEST_TYPE_CYCLE_01:
-        {
-            return 4.0f;
-        }
-        case nQuest::QUEST_TYPE_CYCLE_04:
-        {
-            return 4.0f;
-        }
-        case nQuest::QUEST_TYPE_END_CONTENTS:
-        {
-            return 5.0f;
-        }
-        case nQuest::QUEST_TYPE_PAWN:
-        {
-            return 2.0f;
-        }
-        default:
-        {
-            return 0.0f;
         }
     }
 }
@@ -1123,6 +1255,94 @@ void cGUIUtility::copyParameter(cGUIInstance* pDest, cGUIInstance* pOrg, s32 fla
     cGUIUtility::copyParameterLoop(pDest->getChild(), pOrg->getChild(), flag);
 }
 
+bool cGUIUtility::copyParameterlValueSet(cGUIInstance* pDest, cGUIInstance* pOrg, s32 flag) {
+    if (pOrg != nullptr) {
+        if (pDest != nullptr) {
+            if (pDest->getDuplicateId() == pOrg->mId) {
+                pDest->setExecute(static_cast<bool>((pOrg->mAttr & 8u) >> 3));
+                const MtDTI& t0 = pDest->getDTI();
+                if (t0.getID() == cGUIInstAnimation::DTI.mID) {
+                    if ((flag & 1) != 0) {
+                        static_cast<cGUIInstAnimation*>(pDest)->setSequenceId(static_cast<cGUIInstAnimation*>(pOrg)->getSequenceId());
+                    }
+                    if ((flag & 2) != 0) {
+                        cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
+                        static_cast<cGUIInstNull*>(pDest)->setPositionX(pDestAnim->mPosition.x);
+                        if ((flag & 4) != 0) {
+                            static_cast<cGUIInstNull*>(pDest)->setPositionY(pDestAnim->mPosition.y);
+                        }
+                        if ((flag & 8) != 0) {
+                            static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
+                        }
+                    } else {
+                        if ((flag & 4) != 0) {
+                            cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
+                            static_cast<cGUIInstNull*>(pDest)->setPositionY(pDestAnim->mPosition.y);
+                            if ((flag & 8) != 0) {
+                                static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
+                            }
+                        } else {
+                            if ((flag & 8) != 0) {
+                                cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
+                                static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
+                            }
+                        }
+                    }
+                } else {
+                    const MtDTI& t1 = pDest->getDTI();
+                    if (t1.getID() == cGUIInstNull::DTI.mID) {
+                        if ((flag & 2) != 0) {
+                            cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
+                            static_cast<cGUIInstNull*>(pDest)->setPositionX(pDestAnim->mPosition.x);
+                            if ((flag & 4) != 0) {
+                                static_cast<cGUIInstNull*>(pDest)->setPositionY(pDestAnim->mPosition.y);
+                            }
+                            if ((flag & 8) != 0) {
+                                static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
+                            }
+                        } else {
+                            if ((flag & 4) != 0) {
+                                cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
+                                static_cast<cGUIInstNull*>(pDest)->setPositionY(pDestAnim->mPosition.y);
+                                if ((flag & 8) != 0) {
+                                    static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
+                                }
+                            } else {
+                                if ((flag & 8) != 0) {
+                                    cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
+                                    static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
+                                }
+                            }
+                        }
+                    }
+                }
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+bool cGUIUtility::copyParameterLoop(cGUIInstance* pDest, cGUIInstance* pOrg, s32 flag) {
+    bool b0_0;
+    if (pOrg != nullptr) {
+        b0_0 = false;
+        for (cGUIInstance* v0_3 = pDest;;) {
+            if (v0_3 == nullptr) {
+                break;
+            } else {
+                cGUIUtility::copyParameterCheck(v0_3, pOrg, flag);
+                cGUIUtility::copyParameterLoop(v0_3->getChild(), pOrg, flag);
+                b0_0 = true;
+                v0_3 = v0_3->getNext();
+            }
+        }
+    } else {
+        b0_0 = false;
+    }
+    return b0_0;
+}
+
 bool cGUIUtility::isEquipLantern() {
     if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
         return cContextInterface::getContextEquip(sPlayerManager::getInstance()->getMyPlayer()->mContextInterface.mpContextInstance).getEquip(static_cast<u8>(15), static_cast<u8>(0), true) != 0;
@@ -1131,23 +1351,19 @@ bool cGUIUtility::isEquipLantern() {
     }
 }
 
-__attribute__((weak)) void cGUIUtility::convertNormalSkillList(const cContextPlayerInfo* pPlinfo, nHuman::JOB_ENUM JobId, nGUIExt::stNormalSkill(&OutBuff)[20]) {
-    DDON_STUB("cGUIUtility::convertNormalSkillList")
-    /* stub */
-}
-
-__attribute__((weak)) void cGUIUtility::convertNormalSkillLearnList(const NormalSkillParamVec& LearnedList, nHuman::JOB_ENUM JobId, nGUIExt::stLearnNormalSkill(&OutBuff)[20]) {
-    DDON_STUB("cGUIUtility::convertNormalSkillLearnList")
-    /* stub */
-}
-
-const rAcquirement::cNormalSkillData* cGUIUtility::getNormalSkillData(nHuman::JOB_ENUM JobId, u32 SkillNo) {
-    cAcquirement::cNormalSkillData* pskill = static_cast<sGUIExt*>(sGUI::getInstance())->getNormalSkillData(static_cast<u32>(JobId));
-    if (pskill != nullptr) {
-        return pskill->getData(SkillNo);
-    } else {
-        return nullptr;
+bool cGUIUtility::copyParameterCheck(cGUIInstance* pDest, cGUIInstance* pOrg, s32 flag) {
+    while (pOrg != nullptr && pDest != nullptr) {
+        bool ret = copyParameterlValueSet(pDest, pOrg, flag);
+        if (ret) {
+            return true;
+        }
+        ret = copyParameterCheck(pDest, pOrg->getChild(), flag);
+        if (ret) {
+            return true;
+        }
+        pOrg = pOrg->getNext();
     }
+    return false;
 }
 
 void cGUIUtility::setGUIUnitEnable(uGUIBase* pBase, bool b) {
@@ -1163,20 +1379,6 @@ void cGUIUtility::setGUIUnitEnable(uGUIBase* pBase, bool b) {
         return;
     }
     pBase->callbackChangeVisibleTrueToFalse();
-}
-
-void cGUIUtility::setExecuteTree(cGUIInstance* p, bool b) {
-    if (p != nullptr) {
-        p->setExecute(b);
-        for (cGUIInstance* v0_3 = p->mpChild;;) {
-            if (v0_3 == nullptr) {
-                break;
-            } else {
-                cGUIUtility::setExecuteTree(v0_3, b);
-                v0_3 = v0_3->mpNext;
-            }
-        }
-    }
 }
 
 void cGUIUtility::setCurrentFrameTree(cGUIObject* pObj, f32 frame, bool fix) {
@@ -1262,21 +1464,45 @@ MT_CTSTR cGUIUtility::GetMsgFromIndexName(const rGUIMessage* pGmd, MT_CTSTR inde
 }
 
 MT_CTSTR cGUIUtility::GetOmMapIconName(u32 omMapIcon) {
-    // Approximate from the ELF
-    if ((omMapIcon - 9u) <= 26u) {
-        if (static_cast<unsigned long>(static_cast<long>(static_cast<int>(omMapIcon - 9u)) - 12) > 13) {
-            rGUIMessage* t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFuncClassName();
-            if (t0 != nullptr) {
-                MtStringEx<32> func_class_msg_name;
-                func_class_msg_name.format("FUNC_CLASS_NAME_%d", [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 25; case 1u: return 26; case 2u: return 26; case 3u: return 27; case 4u: return 28; case 5u: return 28; case 6u: return 29; case 7u: return 28; case 8u: return 31; case 9u: return 32; case 10u: return 33; case 11u: return 34; case 12u: return 0; case 13u: return 0; case 14u: return 0; case 15u: return 0; case 16u: return 0; case 17u: return 0; case 18u: return 0; case 19u: return 0; case 20u: return 0; case 21u: return 0; case 22u: return 0; case 23u: return 0; case 24u: return 0; case 25u: return 0; case 26u: return 41; default: return 25; } }(omMapIcon - 9u));
-                const rGUIMessage::INDEX* t1 = t0->getIndex(&func_class_msg_name.mStr[0]);
-                if (t1 != nullptr) {
-                    return t0->getMessage(t1->index);
-                }
-            }
-        }
+    u32 func_class_id = 0;
+    switch (omMapIcon) {
+    case 9:
+        func_class_id = 25;
+        break;
+    case 10:
+    case 11:
+        func_class_id = 26;
+        break;
+    case 12:
+        func_class_id = 27;
+        break;
+    case 13:
+    case 14:
+    case 16:
+        func_class_id = 28;
+        break;
+    case 15:
+        func_class_id = 29;
+        break;
+    case 17:
+        func_class_id = 31;
+        break;
+    case 18:
+        func_class_id = 32;
+        break;
+    case 19:
+        func_class_id = 33;
+        break;
+    case 20:
+        func_class_id = 34;
+        break;
+    case 35:
+        func_class_id = 41;
+        break;
+    default:
+        break;
     }
-    return nullptr;
+    return GetFuncClassName(func_class_id);
 }
 
 MT_CTSTR cGUIUtility::GetOmFuncClassName(u32 omId) {
@@ -1399,6 +1625,10 @@ MT_CTSTR cGUIUtility::GetOcdName(u32 ocdId) {
         return nullptr;
     }
     return nullptr;
+}
+
+bool cGUIUtility::IsValidOcdId(u32 ocdId) {
+    return uGUIBase::cReferenceUIIconStatus::GetIconFrameFromOcdId(ocdId) > 0.0f;
 }
 
 MT_CTSTR cGUIUtility::getPawnStatusStr(uGUIBase* pGUI, u32 status) {
@@ -1641,21 +1871,6 @@ MT_CTSTR cGUIUtility::getClanFeatureStr(uGUIBase* pGUI, u32 index) {
     return "";
 }
 
-f32 cGUIUtility::getClanRankAnimFrame(u32 Rank) {
-    static const f32 rank_frames[5] = {
-        0x0p+0f,
-        0x1p+0f,
-        0x1p+1f,
-        0x0p+0f,
-        0x0p+0f,
-    };
-    if (Rank <= 4u) {
-        return rank_frames[Rank];
-    } else {
-        return 0.0f;
-    }
-}
-
 MT_CTSTR cGUIUtility::GetChargeCourseName(u32 courseId) {
     const GPCourseInfoVec& infos = sGame::getInstance()->getGPCourseInfoVec();
     for (u32 i = 0; i < infos.length(); i++) {
@@ -1672,22 +1887,15 @@ __attribute__((weak)) void cGUIUtility::GetChargeEffectMessage(MtString& ret_str
 }
 
 bool cGUIUtility::IsChargeAttributeEnable(u32 attr) {
-    // Approximate from the ELF
-    if (!sGame::getInstance()->mCharData.mCharData.mOption.mIsDispCharges) {
+    if (!sGame::getInstance()->mCharData.mCharData.mOption.mIsDispCharges || attr == 0) {
         return false;
     }
-    if (attr == 0) {
-        return false;
-    }
-    unsigned int i3 = 0;
-    do {
-        if (sGame::getInstance()->isChargeEffectAttr(static_cast<nGpCourse::E_GP_COURSE_EFFECT>(i3), attr)) {
-            if (sGame::getInstance()->isChargeEffect(static_cast<nGpCourse::E_GP_COURSE_EFFECT>(i3))) {
-                return true;
-            }
+    for (u32 i = 0; i < nGpCourse::GP_COURSE_EFFECT_MAX; i++) {
+        const nGpCourse::E_GP_COURSE_EFFECT effect = static_cast<nGpCourse::E_GP_COURSE_EFFECT>(i);
+        if (sGame::getInstance()->isChargeEffectAttr(effect, attr) && sGame::getInstance()->isChargeEffect(effect)) {
+            return true;
         }
-        i3 += 1u;
-    } while (i3 <= 50u);
+    }
     return false;
 }
 
@@ -1704,330 +1912,6 @@ void cGUIUtility::GetChargeEffectFromAttribute(MtString& ret_str, u32 attr) {
     }
 }
 
-MT_CTSTR cGUIUtility::getEquipPartsName(rGUIMessage* pGMDRes, u32 Slot) {
-    static const u32 equip_slot_gmdid_tbl[17] = {
-        142,
-        144,
-        145,
-        147,
-        148,
-        146,
-        149,
-        150,
-        213,
-        143,
-        108,
-        108,
-        151,
-        151,
-        151,
-        151,
-        151,
-    };
-    if (Slot > 16u) {
-        return "";
-    } else {
-        return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, equip_slot_gmdid_tbl[Slot]);
-    }
-}
-
-MT_CTSTR cGUIUtility::getEquipPartsNameFromCategory(rGUIMessage* pGMDRes, u32 category) {
-    switch (category - 1u) {
-        case 0:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 142u);
-        }
-        case 1:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 143u);
-        }
-        case 2:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 144u);
-        }
-        case 3:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 145u);
-        }
-        case 4:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 146u);
-        }
-        case 5:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 147u);
-        }
-        case 6:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 148u);
-        }
-        case 7:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 149u);
-        }
-        case 8:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 150u);
-        }
-        case 9:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 151u);
-        }
-        case 10:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 213u);
-        }
-        case 11:
-        {
-            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 152u);
-        }
-        default:
-        {
-            return "";
-        }
-    }
-}
-
-__attribute__((weak)) void cGUIUtility::getCustomSkillIconTagForTrgBtn(nGUIExt::StringKeyCustomIconTag& outIconTag, nGUIExt::CUSTOM_SKILL_PALLET PalletId) {
-    DDON_STUB("cGUIUtility::getCustomSkillIconTagForTrgBtn")
-    /* stub */
-}
-
-__attribute__((weak)) void cGUIUtility::getCustomSkillIconTagForBtn(nGUIExt::StringKeyCustomIconTag& outIconTag, nGUIExt::CUSTOM_SKILL_PALLET PalletId) {
-    DDON_STUB("cGUIUtility::getCustomSkillIconTagForBtn")
-    /* stub */
-}
-
-__attribute__((weak)) MT_CTSTR cGUIUtility::getIconRCFromBtn(sPadExt::PAD_BTN_TYPE btn, bool bKeyAll) {
-    DDON_STUB("cGUIUtility::getIconRCFromBtn")
-    return {};
-}
-
-MT_CTSTR cGUIUtility::getIconRCFromKB(sKeyboard::KB_TYPE key) {
-    if (key == sKeyboard::KB_PRIOR) {
-        return "w";
-    } else {
-        if (key == sKeyboard::KB_NEXT) {
-            return "z";
-        } else {
-            return "";
-        }
-    }
-}
-
-__attribute__((weak)) MT_CTSTR cGUIUtility::getRawPadIconTag(u32 pad) {
-    DDON_STUB("cGUIUtility::getRawPadIconTag")
-    return {};
-}
-
-MT_CTSTR cGUIUtility::getRawKeyIconTag(u32 key) {
-    if ((key - 1u) <= 221u) {
-        return [](unsigned int x) -> const char* { switch (x) { case 0u: return "<ICON MOUSE_CL_L>"; case 1u: return "<ICON MOUSE_CL_R>"; case 2u: return ""; case 3u: return "<ICON MOUSE_WHL_1>"; case 4u: return "<ICON MOUSE_SIDE>"; case 5u: return "<ICON MOUSE_SIDE>"; case 6u: return ""; case 7u: return "<ICON KB_BK>"; case 8u: return "<ICON KB_TAB>"; case 9u: return ""; case 10u: return ""; case 11u: return ""; case 12u: return "<ICON KB_ENTER>"; case 13u: return ""; case 14u: return ""; case 15u: return "<ICON KB_SHIFT>"; case 16u: return "<ICON KB_CTRL>"; case 17u: return "<ICON KB_ALT>"; case 18u: return ""; case 19u: return ""; case 20u: return ""; case 21u: return ""; case 22u: return ""; case 23u: return ""; case 24u: return ""; case 25u: return ""; case 26u: return "<ICON KB_ESC>"; case 27u: return ""; case 28u: return ""; case 29u: return ""; case 30u: return ""; case 31u: return "<ICON KB_SPACE>"; case 32u: return "<ICON KB_PGUP>"; case 33u: return "<ICON KB_PGDOWN>"; case 34u: return "<ICON KB_END>"; case 35u: return "<ICON KB_HOME>"; case 36u: return "<ICON KB_ARW_L>"; case 37u: return "<ICON KB_ARW_T>"; case 38u: return "<ICON KB_ARW_R>"; case 39u: return "<ICON KB_ARW_B>"; case 40u: return ""; case 41u: return ""; case 42u: return ""; case 43u: return ""; case 44u: return "<ICON KB_INSERT>"; case 45u: return "<ICON KB_DEL>"; case 46u: return ""; case 47u: return "<ICON KB_0>"; case 48u: return "<ICON KB_1>"; case 49u: return "<ICON KB_2>"; case 50u: return "<ICON KB_3>"; case 51u: return "<ICON KB_4>"; case 52u: return "<ICON KB_5>"; case 53u: return "<ICON KB_6>"; case 54u: return "<ICON KB_7>"; case 55u: return "<ICON KB_8>"; case 56u: return "<ICON KB_9>"; case 57u: return ""; case 58u: return ""; case 59u: return ""; case 60u: return ""; case 61u: return ""; case 62u: return ""; case 63u: return ""; case 64u: return "<ICON KB_A>"; case 65u: return "<ICON KB_B>"; case 66u: return "<ICON KB_C>"; case 67u: return "<ICON KB_D>"; case 68u: return "<ICON KB_E>"; case 69u: return "<ICON KB_F>"; case 70u: return "<ICON KB_G>"; case 71u: return "<ICON KB_H>"; case 72u: return "<ICON KB_I>"; case 73u: return "<ICON KB_J>"; case 74u: return "<ICON KB_K>"; case 75u: return "<ICON KB_L>"; case 76u: return "<ICON KB_M>"; case 77u: return "<ICON KB_N>"; case 78u: return "<ICON KB_O>"; case 79u: return "<ICON KB_P>"; case 80u: return "<ICON KB_Q>"; case 81u: return "<ICON KB_R>"; case 82u: return "<ICON KB_S>"; case 83u: return "<ICON KB_T>"; case 84u: return "<ICON KB_U>"; case 85u: return "<ICON KB_V>"; case 86u: return "<ICON KB_W>"; case 87u: return "<ICON KB_X>"; case 88u: return "<ICON KB_Y>"; case 89u: return "<ICON KB_Z>"; case 90u: return ""; case 91u: return ""; case 92u: return ""; case 93u: return ""; case 94u: return ""; case 95u: return "<ICON KB_Num0>"; case 96u: return "<ICON KB_Num1>"; case 97u: return "<ICON KB_Num2>"; case 98u: return "<ICON KB_Num3>"; case 99u: return "<ICON KB_Num4>"; case 100u: return "<ICON KB_Num5>"; case 101u: return "<ICON KB_Num6>"; case 102u: return "<ICON KB_Num7>"; case 103u: return "<ICON KB_Num8>"; case 104u: return "<ICON KB_Num9>"; case 105u: return ""; case 106u: return ""; case 107u: return ""; case 108u: return ""; case 109u: return ""; case 110u: return ""; case 111u: return "<ICON KB_F1>"; case 112u: return "<ICON KB_F2>"; case 113u: return "<ICON KB_F3>"; case 114u: return "<ICON KB_F4>"; case 115u: return "<ICON KB_F5>"; case 116u: return "<ICON KB_F6>"; case 117u: return "<ICON KB_F7>"; case 118u: return "<ICON KB_F8>"; case 119u: return "<ICON KB_F9>"; case 120u: return "<ICON KB_F10>"; case 121u: return "<ICON KB_F11>"; case 122u: return "<ICON KB_F12>"; case 123u: return ""; case 124u: return ""; case 125u: return ""; case 126u: return ""; case 127u: return ""; case 128u: return ""; case 129u: return ""; case 130u: return ""; case 131u: return ""; case 132u: return ""; case 133u: return ""; case 134u: return ""; case 135u: return ""; case 136u: return ""; case 137u: return ""; case 138u: return ""; case 139u: return ""; case 140u: return ""; case 141u: return ""; case 142u: return ""; case 143u: return ""; case 144u: return ""; case 145u: return ""; case 146u: return ""; case 147u: return ""; case 148u: return ""; case 149u: return ""; case 150u: return ""; case 151u: return ""; case 152u: return ""; case 153u: return ""; case 154u: return ""; case 155u: return ""; case 156u: return ""; case 157u: return ""; case 158u: return ""; case 159u: return ""; case 160u: return ""; case 161u: return ""; case 162u: return ""; case 163u: return ""; case 164u: return ""; case 165u: return ""; case 166u: return ""; case 167u: return ""; case 168u: return ""; case 169u: return ""; case 170u: return ""; case 171u: return ""; case 172u: return ""; case 173u: return ""; case 174u: return ""; case 175u: return ""; case 176u: return ""; case 177u: return ""; case 178u: return ""; case 179u: return ""; case 180u: return ""; case 181u: return ""; case 182u: return ""; case 183u: return ""; case 184u: return ""; case 185u: return "<ICON KB_COLON>"; case 186u: return "<ICON KB_SEMI_COLON>"; case 187u: return "<ICON KB_COMMA>"; case 188u: return "<ICON KB_HYPHEN>"; case 189u: return "<ICON KB_PERIOD>"; case 190u: return "<ICON KB_SLASH>"; case 191u: return "<ICON KB_AT>"; case 192u: return ""; case 193u: return ""; case 194u: return ""; case 195u: return ""; case 196u: return ""; case 197u: return ""; case 198u: return ""; case 199u: return ""; case 200u: return ""; case 201u: return ""; case 202u: return ""; case 203u: return ""; case 204u: return ""; case 205u: return ""; case 206u: return ""; case 207u: return ""; case 208u: return ""; case 209u: return ""; case 210u: return ""; case 211u: return ""; case 212u: return ""; case 213u: return ""; case 214u: return ""; case 215u: return ""; case 216u: return ""; case 217u: return ""; case 218u: return "<ICON KB_KAGI_L>"; case 219u: return ""; case 220u: return "<ICON KB_KAGI_R>"; case 221u: return "<ICON KB_CULLET>"; default: return "<ICON MOUSE_CL_L>"; } }(key - 1u);
-    } else {
-        return "";
-    }
-}
-
-MT_CTSTR cGUIUtility::getRawMouseIconTag(u32 mouse) {
-    switch (mouse) {
-    case 0x1:
-        return "<ICON MOUSE_CL_L>";
-    case 0x2:
-        return "<ICON MOUSE_CL_R>";
-    case 0x4:
-        return "<ICON MOUSE_WHL_1>";
-    case 0x1000:
-        return "<ICON MOUSE_WHL_2>";
-    case 0x2000:
-        return "<ICON MOUSE_WHL_3>";
-    case 0x3000:
-        return "<ICON MOUSE_WHL_4>";
-    default:
-        return "";
-    }
-}
-
-__attribute__((weak)) void cGUIUtility::getPadIconTag(nGUIExt::StringKeyCustomIconTag* outBaseIconTag, nGUIExt::StringKeyCustomIconTag* outModifierIconTag, nKeyCustom::KB_CUSTOM keyCustom, bool isBaseBlankTag, bool isModifierBlankTag) {
-    DDON_STUB("cGUIUtility::getPadIconTag")
-    /* stub */
-}
-
-void cGUIUtility::getKeyIconTag(nGUIExt::StringKeyCustomIconTag* outBaseIconTag, nGUIExt::StringKeyCustomIconTag* outModifierIconTag, nKeyCustom::KB_CUSTOM keyCustom, bool isBaseBlankTag, bool isModifierBlankTag) {
-    u32 key_base = 0;
-    u32 key_modifier = 0;
-    const bool is_mouse = sInputManager::getInstance()->getCustomKeySetting(keyCustom, key_base, key_modifier);
-    if (outBaseIconTag != nullptr) {
-        MT_CTSTR base_icon_tag = nullptr;
-        if (key_base != 0) {
-            base_icon_tag = is_mouse ? getRawMouseIconTag(key_base) : getRawKeyIconTag(key_base);
-        }
-        if ((base_icon_tag == nullptr || base_icon_tag[0] == '\0') && isBaseBlankTag) {
-            base_icon_tag = "<ICON KB_BLANK>";
-        }
-        *outBaseIconTag = base_icon_tag;
-    }
-    if (outModifierIconTag != nullptr) {
-        MT_CTSTR modifier_icon_tag = nullptr;
-        if (key_modifier != 0) {
-            modifier_icon_tag = getRawKeyIconTag(key_modifier);
-        }
-        if ((modifier_icon_tag == nullptr || modifier_icon_tag[0] == '\0') && isModifierBlankTag) {
-            modifier_icon_tag = "<ICON KB_BLANK>";
-        }
-        *outModifierIconTag = modifier_icon_tag;
-    }
-}
-
-__attribute__((weak)) void cGUIUtility::joinIconTag(nGUIExt::StringKeyCustomIconTag& outIconTag, MT_CTSTR baseIconTag, MT_CTSTR modifierIconTag, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, bool isInvert) {
-    DDON_STUB("cGUIUtility::joinIconTag")
-    /* stub */
-}
-
-void cGUIUtility::getPadIconTag(nGUIExt::StringKeyCustomIconTag& outIconTag, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
-    nGUIExt::StringKeyCustomIconTag base_icon_tag;
-    nGUIExt::StringKeyCustomIconTag modifier_icon_tag;
-    const bool is_blank_on = (flags & 2) == 0;
-    if (outType == 2) {
-        getPadIconTag(nullptr, &base_icon_tag, keyCustom, false, is_blank_on);
-    } else if (outType == 1) {
-        getPadIconTag(&base_icon_tag, nullptr, keyCustom, is_blank_on, false);
-    } else {
-        getPadIconTag(&base_icon_tag, &modifier_icon_tag, keyCustom, is_blank_on, false);
-    }
-    joinIconTag(outIconTag, base_icon_tag.mStr, modifier_icon_tag.mStr, jointType, (flags & 1) != 0);
-}
-
-void cGUIUtility::getKeyIconTag(nGUIExt::StringKeyCustomIconTag& outIconTag, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
-    nGUIExt::StringKeyCustomIconTag base_icon_tag;
-    nGUIExt::StringKeyCustomIconTag modifier_icon_tag;
-    const bool is_blank_on = (flags & 2) == 0;
-    switch (outType) {
-    case ICON_TAG_OUT_TYPE_BASE:
-        getKeyIconTag(&base_icon_tag, nullptr, keyCustom, is_blank_on, false);
-        break;
-    case ICON_TAG_OUT_TYPE_MODIFIER:
-        getKeyIconTag(nullptr, &base_icon_tag, keyCustom, false, is_blank_on);
-        break;
-    default:
-        getKeyIconTag(&base_icon_tag, &modifier_icon_tag, keyCustom, is_blank_on, false);
-        break;
-    }
-    joinIconTag(outIconTag, base_icon_tag.mStr, modifier_icon_tag.mStr, jointType, (flags & 1) != 0);
-}
-
-void cGUIUtility::getIconTag(nGUIExt::StringKeyCustomIconTag& outIconTag, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
-    if (static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType == 1) {
-        cGUIUtility::getKeyIconTag(outIconTag, keyCustom, outType, jointType, flags);
-    } else {
-        cGUIUtility::getPadIconTag(outIconTag, keyCustom, outType, jointType, flags);
-    }
-}
-
-__attribute__((weak)) void cGUIUtility::getRawPadText(nGUIExt::StringKeyName& keyName, u32 pad) {
-    DDON_STUB("cGUIUtility::getRawPadText")
-    /* stub */
-}
-
-__attribute__((weak)) void cGUIUtility::getRawKeyText(nGUIExt::StringKeyName& keyName, u32 key) {
-    DDON_STUB("cGUIUtility::getRawKeyText")
-    /* stub */
-}
-
-void cGUIUtility::getPadText(nGUIExt::StringKeyName* outBaseText, nGUIExt::StringKeyName* outModifierText, nKeyCustom::KB_CUSTOM keyCustom, bool isBaseBlank, bool isModifierBlank) {
-    u32 pad_base = 0;
-    u32 pad_modifier = 0;
-    sInputManager::getInstance()->getCustomPadSetting(keyCustom, pad_base, pad_modifier);
-    if (outBaseText != nullptr) {
-        nGUIExt::StringKeyName base_text;
-        if (pad_base != 0) {
-            getRawPadText(base_text, pad_base);
-        }
-        if (base_text.length() == 0 && isBaseBlank) {
-            base_text = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgKeyName(), 23u);
-        }
-        *outBaseText = base_text;
-    }
-    if (outModifierText != nullptr) {
-        nGUIExt::StringKeyName modifier_text;
-        if (pad_modifier != 0) {
-            getRawPadText(modifier_text, pad_modifier);
-        }
-        if (modifier_text.length() == 0 && isModifierBlank) {
-            modifier_text = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgKeyName(), 23u);
-        }
-        *outModifierText = modifier_text;
-    }
-}
-
-void cGUIUtility::getKeyText(nGUIExt::StringKeyName* outBaseText, nGUIExt::StringKeyName* outModifierText, nKeyCustom::KB_CUSTOM keyCustom, bool isBaseBlank, bool isModifierBlank) {
-    u32 key_base = 0;
-    u32 key_modifier = 0;
-    sInputManager::getInstance()->getCustomKeySetting(keyCustom, key_base, key_modifier);
-    if (outBaseText != nullptr) {
-        nGUIExt::StringKeyName base_text;
-        if (key_base != 0) {
-            getRawKeyText(base_text, key_base);
-        }
-        if (base_text.length() == 0 && isBaseBlank) {
-            base_text = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgKeyName(), 23u);
-        }
-        *outBaseText = base_text;
-    }
-    if (outModifierText != nullptr) {
-        nGUIExt::StringKeyName modifier_text;
-        if (key_modifier != 0) {
-            getRawKeyText(modifier_text, key_modifier);
-        }
-        if (modifier_text.length() == 0 && isModifierBlank) {
-            modifier_text = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgKeyName(), 23u);
-        }
-        *outModifierText = modifier_text;
-    }
-}
-
-__attribute__((weak)) void cGUIUtility::joinKeyCustomText(nGUIExt::StringKeyName& outText, MT_CTSTR baseText, MT_CTSTR modifierText, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, bool isInvert) {
-    DDON_STUB("cGUIUtility::joinKeyCustomText")
-    /* stub */
-}
-
-void cGUIUtility::getPadText(nGUIExt::StringKeyName& outText, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
-    nGUIExt::StringKeyName base_name;
-    nGUIExt::StringKeyName modifier_name;
-    const bool is_blank_on = (flags & ICON_TAG_FLAG_BLANK_OFF) == 0;
-    switch (outType) {
-        case ICON_TAG_OUT_TYPE_BASE:
-            getPadText(&base_name, nullptr, keyCustom, is_blank_on, false);
-            break;
-        case ICON_TAG_OUT_TYPE_MODIFIER:
-            getPadText(nullptr, &base_name, keyCustom, false, is_blank_on);
-            break;
-        case ICON_TAG_OUT_TYPE_ALL:
-        default:
-            getPadText(&base_name, &modifier_name, keyCustom, is_blank_on, false);
-            break;
-    }
-    joinKeyCustomText(outText, reinterpret_cast<const char*>(&base_name) + 4, reinterpret_cast<const char*>(&modifier_name) + 4, jointType, (flags & ICON_TAG_FLAG_INVERT) != 0);
-}
-
-void cGUIUtility::getKeyText(nGUIExt::StringKeyName& outText, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
-    nGUIExt::StringKeyName base_name;
-    nGUIExt::StringKeyName modifier_name;
-    const bool is_blank_on = (flags & ICON_TAG_FLAG_BLANK_OFF) == 0;
-    switch (outType) {
-        case ICON_TAG_OUT_TYPE_BASE:
-            getKeyText(&base_name, nullptr, keyCustom, is_blank_on, false);
-            break;
-        case ICON_TAG_OUT_TYPE_MODIFIER:
-            getKeyText(nullptr, &base_name, keyCustom, false, is_blank_on);
-            break;
-        case ICON_TAG_OUT_TYPE_ALL:
-        default:
-            getKeyText(&base_name, &modifier_name, keyCustom, is_blank_on, false);
-            break;
-    }
-    joinKeyCustomText(outText, reinterpret_cast<const char*>(&base_name) + 4, reinterpret_cast<const char*>(&modifier_name) + 4, jointType, (flags & ICON_TAG_FLAG_INVERT) != 0);
-}
-
 s32 cGUIUtility::GetJobParamNum() {
     return 10;
 }
@@ -2042,25 +1926,15 @@ const nGUIExt::JobParam* cGUIUtility::GetJobParam(s32 dispIndex) {
 }
 
 const nGUIExt::JobParam* cGUIUtility::GetJobParamFromJobId(u32 jobId) {
-    // Approximate from the ELF
-    const nGUIExt::JobParam* p0_1 = JobParams;
-    unsigned int i0_2 = 0;
-    const nGUIExt::JobParam* v1_0;
-    for (;;) {
-        if (static_cast<unsigned int>(p0_1->mJobId) == jobId) {
-            v1_0 = p0_1;
+    const nGUIExt::JobParam* job_param = nullptr;
+    for (s32 i = 0; static_cast<u32>(i) < 10u; i++) {
+        const nGUIExt::JobParam& param = JobParams[i];
+        if (static_cast<u32>(param.mJobId) == jobId) {
+            job_param = &param;
             break;
-        } else {
-            if ((i0_2 + 1u) <= 9u) {
-                p0_1 += 1;
-                i0_2 += 1u;
-            } else {
-                v1_0 = nullptr;
-                break;
-            }
         }
     }
-    return v1_0;
+    return job_param;
 }
 
 s32 cGUIUtility::GetValidJobNum() {
@@ -2090,16 +1964,9 @@ s32 cGUIUtility::GetValidJobIndex(nHuman::JOB_ENUM jobId) {
 }
 
 MT_CTSTR cGUIUtility::GetJobInfoMsg(rGUIMessage* pGMDRes, u32 jobId) {
-    // Approximate from the ELF
-    unsigned int i0_0 = 0;
-    for (const nGUIExt::JobParam* p0_1 = JobParams; i0_0 <= 9u; i0_0 = i0_0 + 1u, p0_1 += 1) {
-        if (static_cast<unsigned int>(p0_1->mJobId) == jobId) {
-            if (p0_1 != nullptr) {
-                return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, JobParams[i0_0].mJobInfoMsgId);
-            } else {
-                return "";
-            }
-        }
+    const nGUIExt::JobParam* pParam = GetJobParamFromJobId(jobId);
+    if (pParam != nullptr) {
+        return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, pParam->mJobInfoMsgId);
     }
     return "";
 }
@@ -2172,26 +2039,17 @@ void cGUIUtility::setupGradeIcon(cGUIInstAnimation* (&grade_icon)[4], rItemList:
     }
 }
 
-u32 cGUIUtility::getPlayerTotalJobLevel() {
-    return getTotalJobLevel(sContextManager::getInstance()->getContextMyPlayer());
-}
-
-u32 cGUIUtility::getMyPawnTotalJobLevel(u32 PawnId) {
-    return getTotalJobLevel(sContextManager::getInstance()->getMyPawnContext(PawnId, 0));
-}
-
 bool cGUIUtility::IsDirectChat() {
-    // Approximate from the ELF
+    bool is_direct_chat = false;
     if (sSavedata::getInstance() != nullptr) {
-        cStorageData& t0 = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData();
-        if (t0.mOptionSys.mActPltType != 0) {
-            return false;
-        } else {
-            return t0.mOptionSys.mIsDirectChat;
+        const cStorageData::stOptionDataSystem& option_system = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys;
+        if (option_system.mActPltType == 0) {
+            if (option_system.mIsDirectChat) {
+                is_direct_chat = true;
+            }
         }
-    } else {
-        return false;
     }
+    return is_direct_chat;
 }
 
 s32 cGUIUtility::CalcPageNum(s32 itemNum, s32 itemNumPerPage) {
@@ -2223,9 +2081,18 @@ s32 cGUIUtility::CalcDispNum(s32 itemNum, s32 itemNumPerPage, s32 pageIndex) {
     return 0;
 }
 
-__attribute__((weak)) void cGUIUtility::GetHeadUiInfo(nGUIExt::HeadUiInfo& headUiInfo, nGUIExt::HEAD_UI_TYPE headUiType) {
-    DDON_STUB("cGUIUtility::GetHeadUiInfo")
-    /* stub */
+void cGUIUtility::GetHeadUiInfo(nGUIExt::HeadUiInfo& headUiInfo, nGUIExt::HEAD_UI_TYPE headUiType) {
+    const nGUIExt::HeadUiInfo* const head_ui_info = GetHeadUiInfoPtr(headUiType);
+    if (head_ui_info != nullptr) {
+        headUiInfo = *head_ui_info;
+    } else {
+        headUiInfo.mFlags = 0;
+        headUiInfo.mDistanceH = 30;
+        headUiInfo.mDistanceV = 2;
+        headUiInfo.mTranslucentPercent = 30;
+        headUiInfo.mNameColor = MtColor(230, 230, 230);
+        headUiInfo.mNameAmbientColor = MtColor(40, 40, 40, 0);
+    }
 }
 
 f32 cGUIUtility::CalcHeadUiAlpha(const nGUIExt::HeadUiInfo& headUiInfo, const MtVector3& targetPos, const MtVector3& uiPos, uPlayer* player, f32 sizeRate) {
@@ -2331,17 +2198,34 @@ void cGUIUtility::SetCurseGaugeObj(cGUIObject* curseGaugeObj, f32 hpRate) {
     curseGaugeObj->setVisible(1.0f > hpRate);
 }
 
-bool cGUIUtility::IsValidOcdId(u32 ocdId) {
-    return uGUIBase::cReferenceUIIconStatus::GetIconFrameFromOcdId(ocdId) > 0.0f;
-}
-
 bool cGUIUtility::IsValidAccumulationOcdId(u32 ocdId) {
-    // Approximate from the ELF
-    if ((ocdId - 4097u) <= 30u) {
-        return ((0x5FF07F7ul >> ((ocdId - 4097u) & 63u)) & 1ul) != 0;
-    } else {
-        return false;
+    const u64 valid_accumulation_bad_ocd_id_bitmap =
+        (1ul << (nObjCondition::OCD_BAD_POISON - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_SLOW - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_SLEEP - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_WET - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_OIL - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_SEAL - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_CURSE - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_SOFT_BODY - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_STONE - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_GOLD - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_FIRE_DEF - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_ICE_DEF - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_ELECTRIC_DEF - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_HOLY_DEF - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_DARK_DEF - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_PHYS_ATK - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_PHYS_DEF - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_MGC_ATK - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_MGC_DEF - nObjCondition::OCD_BAD_TYPE_INIT)) |
+        (1ul << (nObjCondition::OCD_BAD_EROSION_LV1 - nObjCondition::OCD_BAD_TYPE_INIT));
+    bool is_valid = false;
+    if (ocdId >= nObjCondition::OCD_BAD_TYPE_INIT && ocdId < nObjCondition::OCD_BAD_TYPE_END) {
+        const u64 mask = 1ul << (ocdId - nObjCondition::OCD_BAD_TYPE_INIT);
+        is_valid = (valid_accumulation_bad_ocd_id_bitmap & mask) != 0;
     }
+    return is_valid;
 }
 
 u32 cGUIUtility::GetDispOcdId(u32 ocdId) {
@@ -2389,14 +2273,34 @@ nGUIExt::DAMAGE_UI_MODEL_TYPE cGUIUtility::GetDamageUiModelType(uDDOModel* model
     }
 }
 
-__attribute__((weak)) uDDOModel* cGUIUtility::GetDamageUiAttackerModel(cHitInfoAfter& hitInfo) {
-    DDON_STUB("cGUIUtility::GetDamageUiAttackerModel")
-    return nullptr;
+uDDOModel* cGUIUtility::GetDamageUiAttackerModel(cHitInfoAfter& hitInfo) {
+    uDDOModel* model = hitInfo.mCommonInfo.getAttckerPtr();
+    if (!hitInfo.isReceiveInfo()) {
+        uShlBase* pShl = hitInfo.mLocalInfo.getShlAtkPtr();
+        if (pShl != nullptr) {
+            nShlBase::SHL_ID shlID = pShl->getShlId();
+            if (shlID == nShlBase::SHL_ID_JOB04_CIRCLE_SHIFT_SAINT) {
+                uDDOModel* const shell_owner_model = pShl->getOwner();
+                uDDOModel* const shell_target_model = pShl->getTarget();
+                if (shell_owner_model != shell_target_model) {
+                    const nGUIExt::DAMAGE_UI_MODEL_TYPE shell_owner_model_type = GetDamageUiModelType(shell_owner_model);
+                    if (shell_owner_model_type != nGUIExt::DAMAGE_UI_MODEL_ME) {
+                        model = shell_target_model;
+                    }
+                }
+            }
+        }
+    }
+    return model;
 }
 
-__attribute__((weak)) bool cGUIUtility::GetJobItemEquipInfo(cGUIUtility::stJobItemEquipInfo& jobItemEquipInfo, uHuman* human, nCharacterData::ARROW_EQUIP arrowEquip) {
-    DDON_STUB("cGUIUtility::GetJobItemEquipInfo")
-    return {};
+bool cGUIUtility::GetJobItemEquipInfo(cGUIUtility::stJobItemEquipInfo& jobItemEquipInfo, uHuman* human, nCharacterData::ARROW_EQUIP arrowEquip) {
+    bool result = false;
+    if (arrowEquip == nCharacterData::ARROW_EQUIP_1 || arrowEquip == nCharacterData::ARROW_EQUIP_2) {
+        nCharacterData::EQUIP_SLOT_TYPE equip_slot = arrowEquip == nCharacterData::ARROW_EQUIP_2 ? nCharacterData::EQUIP_SLOT_JOB_ITEM_B : nCharacterData::EQUIP_SLOT_JOB_ITEM_A;
+        result = GetJobItemEquipInfo(jobItemEquipInfo, human, equip_slot);
+    }
+    return result;
 }
 
 bool cGUIUtility::IsItemEnableSeal(const rItemList::rItemParam* itemParam) {
@@ -2425,9 +2329,49 @@ MT_CTSTR cGUIUtility::GetPawnFeedbackComment(uGUIBase* pGUI, u8 feedbackType, u8
     return comment;
 }
 
-__attribute__((weak)) uGUISystemMsg* cGUIUtility::reqDialog(nGUIExt::REQ_DIALOG_TYPE dialogType, MT_CTSTR mainMsg, s32 defPos, MT_CTSTR choice1, MT_CTSTR choice2, MT_CTSTR choice3, MT_CTSTR choice4, bool isChatSubMenu) {
-    DDON_STUB("cGUIUtility::reqDialog")
-    return nullptr;
+uGUISystemMsg* cGUIUtility::reqDialog(nGUIExt::REQ_DIALOG_TYPE dialogType, MT_CTSTR mainMsg, s32 defPos, MT_CTSTR choice1, MT_CTSTR choice2, MT_CTSTR choice3, MT_CTSTR choice4, bool isChatSubMenu) {
+    uGUISystemMsg* pGUI = new (16u) uGUISystemMsg(0, 0, isChatSubMenu);
+    if (pGUI == nullptr) {
+        return nullptr;
+    }
+    pGUI->setText(mainMsg, -1);
+    s32 num = 0;
+    if (dialogType != nGUIExt::DIALOG_TYPE_NO_BUTTON) {
+        if (choice1 != nullptr) {
+            pGUI->addChoiceInfo(choice1, 0, nHuman::JOB_ID_NONE, -1, true);
+            num++;
+            if (choice2 != nullptr) {
+                pGUI->addChoiceInfo(choice2, 0, nHuman::JOB_ID_NONE, -1, true);
+                num++;
+                if (choice3 != nullptr) {
+                    pGUI->addChoiceInfo(choice3, 0, nHuman::JOB_ID_NONE, -1, true);
+                    num++;
+                    if (choice4 != nullptr) {
+                        pGUI->addChoiceInfo(choice4, 0, nHuman::JOB_ID_NONE, -1, true);
+                        num++;
+                    }
+                }
+            }
+        }
+    }
+    if (dialogType == nGUIExt::DIALOG_TYPE_NO_BUTTON) {
+        pGUI->setMode(uGUISystemMsg::MODE_DEFAULT);
+        pGUI->setSkipType(uGUISystemMsg::SKIPTYPE_COUNT);
+    } else {
+        if (choice1 != nullptr && choice2 != nullptr) {
+            pGUI->setMode(uGUISystemMsg::MODE_YON);
+        }
+        if (num > 2 || dialogType == nGUIExt::DIALOG_TYPE_ROW_BUTTON) {
+            pGUI->setMode(uGUISystemMsg::MODE_LIST);
+        }
+        if (num > 0) {
+            pGUI->setCancelChoicePos(num - 1, -1);
+        }
+        pGUI->setDefaultChoicePos(defPos, -1);
+    }
+    pGUI->setMsgAnalyzerAutoClear(false);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), pGUI, sUnitExt::GPT_UI_SUB);
+    return pGUI;
 }
 
 uGUISystemMsg* cGUIUtility::reqDialog(nGUIExt::REQ_DIALOG_TYPE dialogType, MT_CTSTR mainMsg, s32 defPos, bool isCancelOff, MT_CTSTR choice1, MT_CTSTR choice2, MT_CTSTR choice3, MT_CTSTR choice4, bool isChatSubMenu) {
@@ -2438,9 +2382,30 @@ uGUISystemMsg* cGUIUtility::reqDialog(nGUIExt::REQ_DIALOG_TYPE dialogType, MT_CT
     return pGUI;
 }
 
-__attribute__((weak)) uGUISystemMsg* cGUIUtility::createPawnSelectDialog(MT_CTSTR title, u32 select_pawn_id) {
-    DDON_STUB("cGUIUtility::createPawnSelectDialog")
-    return nullptr;
+uGUISystemMsg* cGUIUtility::createPawnSelectDialog(MT_CTSTR title, u32 select_pawn_id) {
+    s32 select = 0;
+    uGUISystemMsg* pGUI = new (16u) uGUISystemMsg(0, 0, false);
+    pGUI->setMode(1);
+    pGUI->setText(title, -1);
+    {
+        MtString name;
+        makeCharName(name, sContextManager::getInstance()->getContextMyPlayer(), nGUIExt::NAME_TYPE_FULL_FULL);
+        pGUI->addChoiceInfo(name.ptr(), 0, nHuman::JOB_ID_NONE, -1, true);
+    }
+    const cPawnListVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    for (u32 i = 0; i < list.length(); i++) {
+        const cPawnListParam* pParam = list[i];
+        if (pParam && pParam->m_nPawnId) {
+            pGUI->addChoiceInfo(pParam->m_wstrName.ptr(), 0, nHuman::JOB_ID_NONE, -1, true);
+            if (pParam->m_nPawnId == select_pawn_id) {
+                select = i + 1;
+            }
+        }
+    }
+    pGUI->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4), 0, nHuman::JOB_ID_NONE, -1, true);
+    pGUI->setDefaultChoicePos(select, -1);
+    pGUI->setCancelChoicePos(-1, -1);
+    return pGUI;
 }
 
 uGUIPopCmd01* cGUIUtility::createPopCmd01(MOVE_LINE moveLine, u32 pointerPriority, u64 unitGroup, bool isChatSubMenu, bool isSingleton) {
@@ -2457,15 +2422,173 @@ uGUIPopCmd01* cGUIUtility::createPopCmd01(MOVE_LINE moveLine, u32 pointerPriorit
     return pGUI;
 }
 
-u64 cGUIUtility::getPastTime(u64 time) {
-    MtTime currentTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
-    return time < static_cast<u64>(currentTime.mTime) ? static_cast<u64>(currentTime.mTime) - time : static_cast<u64>(0);
+__attribute__((weak)) void cGUIUtility::convertNormalSkillList(const cContextPlayerInfo* pPlinfo, nHuman::JOB_ENUM JobId, nGUIExt::stNormalSkill(&OutBuff)[20]) {
+    DDON_STUB("cGUIUtility::convertNormalSkillList")
+    /* stub */
 }
 
-u64 cGUIUtility::getFutureTime(u64 time) {
-    MtTime currentTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime();
-    u64 futureTime = static_cast<u64>(currentTime.mTime) < time ? time - static_cast<u64>(currentTime.mTime) : static_cast<u64>(0);
-    return futureTime;
+void cGUIUtility::convertNormalSkillLearnList(const NormalSkillParamVec& LearnedList, nHuman::JOB_ENUM JobId, nGUIExt::stLearnNormalSkill(&OutBuff)[20]) {
+    if (JobId == nHuman::JOB_ID_ERROR) {
+        return;
+    }
+    for (u32 idx = 0; idx < 20; idx++) {
+        OutBuff[idx].clear();
+    }
+    cAcquirement::cNormalSkillData* pskilldata = static_cast<sGUIExt*>(sGUI::getInstance())->getNormalSkillData(JobId);
+    if (pskilldata == nullptr) {
+        return;
+    }
+    for (u32 skillidx = 0; skillidx < pskilldata->length(); skillidx++) {
+        const rAcquirement::cNormalSkillData* p1data = pskilldata->getData(skillidx);
+        if (p1data->mSlotNo >= 20) {
+            continue;
+        }
+        if (p1data->mSkillNo != 0) {
+            nHuman::HM_SKILL_LV lv = getNormalSkillLevel(JobId, p1data->mIndex, p1data->mSlotNo);
+            if (static_cast<sGUIExt*>(sGUI::getInstance())->isLearnedNormalSkill(LearnedList, JobId, p1data->mIndex)) {
+                OutBuff[p1data->mSlotNo].mSkillLv = lv;
+                OutBuff[p1data->mSlotNo].mSkillNo = skillidx;
+                OutBuff[p1data->mSlotNo].mType = nGUIExt::LNSKILL_TYPE_LVMAX;
+            } else if (OutBuff[p1data->mSlotNo].mSkillNo == 0xffffffff) {
+                OutBuff[p1data->mSlotNo].mSkillNo = skillidx;
+                OutBuff[p1data->mSlotNo].mNextSkillNo = skillidx;
+                OutBuff[p1data->mSlotNo].mType = nGUIExt::LNSKILL_TYPE_GET;
+            } else if (OutBuff[p1data->mSlotNo].mSkillLv == nHuman::HM_SKILL_LV_NONE || static_cast<sGUIExt*>(sGUI::getInstance())->isLearnedNormalSkill(LearnedList, JobId, p1data->mPreSkillIndex)) {
+                OutBuff[p1data->mSlotNo].mNextSkillNo = skillidx;
+                OutBuff[p1data->mSlotNo].mType = nGUIExt::LNSKILL_TYPE_LVUP;
+            }
+        } else {
+            OutBuff[p1data->mSlotNo].mSkillNo = skillidx;
+            OutBuff[p1data->mSlotNo].mType = nGUIExt::LNSKILL_TYPE_DEFAULT;
+        }
+    }
+}
+
+const rAcquirement::cNormalSkillData* cGUIUtility::getNormalSkillData(nHuman::JOB_ENUM JobId, u32 SkillNo) {
+    cAcquirement::cNormalSkillData* pskill = static_cast<sGUIExt*>(sGUI::getInstance())->getNormalSkillData(static_cast<u32>(JobId));
+    if (pskill != nullptr) {
+        return pskill->getData(SkillNo);
+    } else {
+        return nullptr;
+    }
+}
+
+bool cGUIUtility::isEnableEquipIcon(u32 SlotNo, u32 JobId, u32 EquipJewelryNum) {
+    switch (SlotNo) {
+    case nCharacterData::EQUIP_SLOT_JOB_ITEM_A:
+    case nCharacterData::EQUIP_SLOT_JOB_ITEM_B:
+        if (JobId != nHuman::JOB_ID_03 && JobId != nHuman::JOB_ID_09) {
+            return false;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_JEWELRY1:
+    case nCharacterData::EQUIP_SLOT_JEWELRY2:
+    case nCharacterData::EQUIP_SLOT_JEWELRY3:
+    case nCharacterData::EQUIP_SLOT_JEWELRY4:
+    case nCharacterData::EQUIP_SLOT_JEWELRY5:
+    {
+        const u32 jewelry_no = SlotNo - nCharacterData::EQUIP_SLOT_JEWELRY1;
+        if (jewelry_no != 0 && jewelry_no >= EquipJewelryNum) {
+            return false;
+        }
+        break;
+    }
+    }
+    return true;
+}
+
+s32 cGUIUtility::getPhysicalTypeFixFrame(const cEquipData& equipData, bool isMain) {
+    const u32 item_param_physical_type = isMain ? equipData.getMainWepPhysical() : equipData.getSubWepPhysical();
+    return getItemParamPhysicalTypeFixFrame(item_param_physical_type);
+}
+
+s32 cGUIUtility::getElementTypeFixFrame(const cEquipData& equipData, bool isMain) {
+    const u32 game_element_type = isMain ? equipData.getMainWepElement() : equipData.getSubWepElement();
+    return getGameElementTypeFixFrame(game_element_type);
+}
+
+MT_CTSTR cGUIUtility::getEquipPartsName(rGUIMessage* pGMDRes, u32 Slot) {
+    static const u32 equip_slot_gmdid_tbl[17] = {
+        142,
+        144,
+        145,
+        147,
+        148,
+        146,
+        149,
+        150,
+        213,
+        143,
+        108,
+        108,
+        151,
+        151,
+        151,
+        151,
+        151,
+    };
+    if (Slot > 16u) {
+        return "";
+    } else {
+        return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, equip_slot_gmdid_tbl[Slot]);
+    }
+}
+
+MT_CTSTR cGUIUtility::getEquipPartsNameFromCategory(rGUIMessage* pGMDRes, u32 category) {
+    switch (category - 1u) {
+        case 0:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 142u);
+        }
+        case 1:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 143u);
+        }
+        case 2:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 144u);
+        }
+        case 3:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 145u);
+        }
+        case 4:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 146u);
+        }
+        case 5:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 147u);
+        }
+        case 6:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 148u);
+        }
+        case 7:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 149u);
+        }
+        case 8:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 150u);
+        }
+        case 9:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 151u);
+        }
+        case 10:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 213u);
+        }
+        case 11:
+        {
+            return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMDRes, 152u);
+        }
+        default:
+        {
+            return "";
+        }
+    }
 }
 
 void cGUIUtility::setURL(MtString& Str, u32 Type, MT_CTSTR pAddStr) {
@@ -2538,110 +2661,381 @@ u32 cGUIUtility::getCaplinkFriendAttrMsgIndex(u32 attr) {
     }
 }
 
-bool cGUIUtility::copyParameterlValueSet(cGUIInstance* pDest, cGUIInstance* pOrg, s32 flag) {
-    if (pOrg != nullptr) {
-        if (pDest != nullptr) {
-            if (pDest->getDuplicateId() == pOrg->mId) {
-                pDest->setExecute(static_cast<bool>((pOrg->mAttr & 8u) >> 3));
-                const MtDTI& t0 = pDest->getDTI();
-                if (t0.getID() == cGUIInstAnimation::DTI.mID) {
-                    if ((flag & 1) != 0) {
-                        static_cast<cGUIInstAnimation*>(pDest)->setSequenceId(static_cast<cGUIInstAnimation*>(pOrg)->getSequenceId());
-                    }
-                    if ((flag & 2) != 0) {
-                        cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
-                        static_cast<cGUIInstNull*>(pDest)->setPositionX(pDestAnim->mPosition.x);
-                        if ((flag & 4) != 0) {
-                            static_cast<cGUIInstNull*>(pDest)->setPositionY(pDestAnim->mPosition.y);
-                        }
-                        if ((flag & 8) != 0) {
-                            static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
-                        }
-                    } else {
-                        if ((flag & 4) != 0) {
-                            cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
-                            static_cast<cGUIInstNull*>(pDest)->setPositionY(pDestAnim->mPosition.y);
-                            if ((flag & 8) != 0) {
-                                static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
-                            }
-                        } else {
-                            if ((flag & 8) != 0) {
-                                cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
-                                static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
-                            }
-                        }
-                    }
-                } else {
-                    const MtDTI& t1 = pDest->getDTI();
-                    if (t1.getID() == cGUIInstNull::DTI.mID) {
-                        if ((flag & 2) != 0) {
-                            cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
-                            static_cast<cGUIInstNull*>(pDest)->setPositionX(pDestAnim->mPosition.x);
-                            if ((flag & 4) != 0) {
-                                static_cast<cGUIInstNull*>(pDest)->setPositionY(pDestAnim->mPosition.y);
-                            }
-                            if ((flag & 8) != 0) {
-                                static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
-                            }
-                        } else {
-                            if ((flag & 4) != 0) {
-                                cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
-                                static_cast<cGUIInstNull*>(pDest)->setPositionY(pDestAnim->mPosition.y);
-                                if ((flag & 8) != 0) {
-                                    static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
-                                }
-                            } else {
-                                if ((flag & 8) != 0) {
-                                    cGUIInstNull* pDestAnim = static_cast<cGUIInstNull*>(pOrg);
-                                    static_cast<cGUIInstNull*>(pDest)->setPosition(pDestAnim->mPosition);
-                                }
-                            }
-                        }
-                    }
-                }
-                return true;
-            }
-        }
-    }
-    return false;
+void cGUIUtility::getCustomSkillIconTagForTrgBtn(nGUIExt::StringKeyCustomIconTag& outIconTag, nGUIExt::CUSTOM_SKILL_PALLET PalletId) {
+    const nKeyCustom::KB_CUSTOM key_custom = nGUIExt::KEY_CUSTOM_SKILL[PalletId];
+    getIconTag(outIconTag, key_custom, ICON_TAG_OUT_TYPE_MODIFIER, ICON_TAG_JOINT_TYPE_NONE, ICON_TAG_FLAG_BLANK_OFF);
 }
 
-bool cGUIUtility::copyParameterCheck(cGUIInstance* pDest, cGUIInstance* pOrg, s32 flag) {
-    while (pOrg != nullptr && pDest != nullptr) {
-        bool ret = copyParameterlValueSet(pDest, pOrg, flag);
-        if (ret) {
-            return true;
-        }
-        ret = copyParameterCheck(pDest, pOrg->getChild(), flag);
-        if (ret) {
-            return true;
-        }
-        pOrg = pOrg->getNext();
+void cGUIUtility::getIconTag(nGUIExt::StringKeyCustomIconTag& outIconTag, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
+    if (static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType == 1) {
+        cGUIUtility::getKeyIconTag(outIconTag, keyCustom, outType, jointType, flags);
+    } else {
+        cGUIUtility::getPadIconTag(outIconTag, keyCustom, outType, jointType, flags);
     }
-    return false;
 }
 
-bool cGUIUtility::copyParameterLoop(cGUIInstance* pDest, cGUIInstance* pOrg, s32 flag) {
-    bool b0_0;
-    if (pOrg != nullptr) {
-        b0_0 = false;
-        for (cGUIInstance* v0_3 = pDest;;) {
-            if (v0_3 == nullptr) {
-                break;
-            } else {
-                cGUIUtility::copyParameterCheck(v0_3, pOrg, flag);
-                cGUIUtility::copyParameterLoop(v0_3->getChild(), pOrg, flag);
-                b0_0 = true;
-                v0_3 = v0_3->getNext();
+void cGUIUtility::getCustomSkillIconTagForBtn(nGUIExt::StringKeyCustomIconTag& outIconTag, nGUIExt::CUSTOM_SKILL_PALLET PalletId) {
+    const nKeyCustom::KB_CUSTOM key_custom = nGUIExt::KEY_CUSTOM_SKILL[PalletId];
+    getIconTag(outIconTag, key_custom, ICON_TAG_OUT_TYPE_BASE, ICON_TAG_JOINT_TYPE_PLUS, ICON_TAG_FLAG_NONE);
+}
+
+MT_CTSTR cGUIUtility::getIconRCFromBtn(sPadExt::PAD_BTN_TYPE btn, bool bKeyAll) {
+    MT_CTSTR icon = "";
+    if (btn < sPadExt::PAD_BTN_TYPE_MAX) {
+        u32 uPad = static_cast<sPadExt*>(sPad::getInstance())->getGamePad(0)->getPadSetting(btn);
+        switch (static_cast<s32>(uPad)) {
+        case 1: icon = "N"; break;
+        case 2: icon = "K"; break;
+        case 4: icon = "L"; break;
+        case 8: icon = "M"; break;
+        case 0x10: case 0x40: icon = bKeyAll ? "e" : "f"; break;
+        case 0x20: case 0x80: icon = bKeyAll ? "e" : "g"; break;
+        case 0x100: icon = "G"; break;
+        case 0x200: icon = "H"; break;
+        case 0x400: icon = "I"; break;
+        case 0x800: icon = "J"; break;
+        case 0x1000: icon = "F"; break;
+        case 0x2000: icon = "C"; break;
+        case 0x4000: icon = "E"; break;
+        case 0x8000: icon = "D"; break;
+        case 0x10000: case 0x40000: icon = "h"; break;
+        case 0x20000: case 0x80000: icon = "h"; break;
+        case 0x100000: case 0x400000: icon = "i"; break;
+        case 0x200000: case 0x800000: icon = "i"; break;
+        }
+    }
+    return icon;
+}
+
+MT_CTSTR cGUIUtility::getIconRCFromKB(sKeyboard::KB_TYPE key) {
+    if (key == sKeyboard::KB_PRIOR) {
+        return "w";
+    } else {
+        if (key == sKeyboard::KB_NEXT) {
+            return "z";
+        } else {
+            return "";
+        }
+    }
+}
+
+MT_CTSTR cGUIUtility::getRawPadIconTag(u32 pad) {
+    switch (pad) {
+    case 0x1000000: return "<ICON PAD_BACK>";
+    case 2: return "<ICON PAD_L3>";
+    case 4: return "<ICON PAD_R3>";
+    case 8: return "<ICON PAD_START>";
+    case 0x10: return "<ICON PAD_K_UP>";
+    case 0x20: return "<ICON PAD_RIGHT>";
+    case 0x40: return "<ICON PAD_K_DOWN>";
+    case 0x50: return "<ICON PAD_K_UPDOWN>";
+    case 0x80: return "<ICON PAD_LEFT>";
+    case 0xa0: return "<ICON PAD_K_SIDE>";
+    case 0xf0: return "<ICON PAD_KEY>";
+    case 0x100: return "<ICON PAD_L1>";
+    case 0x200: return "<ICON PAD_R1>";
+    case 0x400: return "<ICON PAD_L2>";
+    case 0x800: return "<ICON PAD_R2>";
+    case 0x1000: return "<ICON PAD_RU>";
+    case 0x2000: return "<ICON PAD_RR>";
+    case 0x4000: return "<ICON PAD_RD>";
+    case 0x8000: return "<ICON PAD_RL>";
+    case 0x80000: return "<ICON PAD_L>";
+    case 0x20000: return "<ICON PAD_L>";
+    case 0x40000: return "<ICON PAD_L>";
+    case 0x10000: return "<ICON PAD_L>";
+    case 0x800000: return "<ICON PAD_R>";
+    case 0x200000: return "<ICON PAD_R>";
+    case 0x400000: return "<ICON PAD_R>";
+    case 0x100000: return "<ICON PAD_R>";
+    case 1: return "<ICON PAD_BACK>";
+    default: break;
+    }
+    return "";
+}
+
+MT_CTSTR cGUIUtility::getRawKeyIconTag(u32 key) {
+    if ((key - 1u) <= 221u) {
+        return [](unsigned int x) -> const char* { switch (x) { case 0u: return "<ICON MOUSE_CL_L>"; case 1u: return "<ICON MOUSE_CL_R>"; case 2u: return ""; case 3u: return "<ICON MOUSE_WHL_1>"; case 4u: return "<ICON MOUSE_SIDE>"; case 5u: return "<ICON MOUSE_SIDE>"; case 6u: return ""; case 7u: return "<ICON KB_BK>"; case 8u: return "<ICON KB_TAB>"; case 9u: return ""; case 10u: return ""; case 11u: return ""; case 12u: return "<ICON KB_ENTER>"; case 13u: return ""; case 14u: return ""; case 15u: return "<ICON KB_SHIFT>"; case 16u: return "<ICON KB_CTRL>"; case 17u: return "<ICON KB_ALT>"; case 18u: return ""; case 19u: return ""; case 20u: return ""; case 21u: return ""; case 22u: return ""; case 23u: return ""; case 24u: return ""; case 25u: return ""; case 26u: return "<ICON KB_ESC>"; case 27u: return ""; case 28u: return ""; case 29u: return ""; case 30u: return ""; case 31u: return "<ICON KB_SPACE>"; case 32u: return "<ICON KB_PGUP>"; case 33u: return "<ICON KB_PGDOWN>"; case 34u: return "<ICON KB_END>"; case 35u: return "<ICON KB_HOME>"; case 36u: return "<ICON KB_ARW_L>"; case 37u: return "<ICON KB_ARW_T>"; case 38u: return "<ICON KB_ARW_R>"; case 39u: return "<ICON KB_ARW_B>"; case 40u: return ""; case 41u: return ""; case 42u: return ""; case 43u: return ""; case 44u: return "<ICON KB_INSERT>"; case 45u: return "<ICON KB_DEL>"; case 46u: return ""; case 47u: return "<ICON KB_0>"; case 48u: return "<ICON KB_1>"; case 49u: return "<ICON KB_2>"; case 50u: return "<ICON KB_3>"; case 51u: return "<ICON KB_4>"; case 52u: return "<ICON KB_5>"; case 53u: return "<ICON KB_6>"; case 54u: return "<ICON KB_7>"; case 55u: return "<ICON KB_8>"; case 56u: return "<ICON KB_9>"; case 57u: return ""; case 58u: return ""; case 59u: return ""; case 60u: return ""; case 61u: return ""; case 62u: return ""; case 63u: return ""; case 64u: return "<ICON KB_A>"; case 65u: return "<ICON KB_B>"; case 66u: return "<ICON KB_C>"; case 67u: return "<ICON KB_D>"; case 68u: return "<ICON KB_E>"; case 69u: return "<ICON KB_F>"; case 70u: return "<ICON KB_G>"; case 71u: return "<ICON KB_H>"; case 72u: return "<ICON KB_I>"; case 73u: return "<ICON KB_J>"; case 74u: return "<ICON KB_K>"; case 75u: return "<ICON KB_L>"; case 76u: return "<ICON KB_M>"; case 77u: return "<ICON KB_N>"; case 78u: return "<ICON KB_O>"; case 79u: return "<ICON KB_P>"; case 80u: return "<ICON KB_Q>"; case 81u: return "<ICON KB_R>"; case 82u: return "<ICON KB_S>"; case 83u: return "<ICON KB_T>"; case 84u: return "<ICON KB_U>"; case 85u: return "<ICON KB_V>"; case 86u: return "<ICON KB_W>"; case 87u: return "<ICON KB_X>"; case 88u: return "<ICON KB_Y>"; case 89u: return "<ICON KB_Z>"; case 90u: return ""; case 91u: return ""; case 92u: return ""; case 93u: return ""; case 94u: return ""; case 95u: return "<ICON KB_Num0>"; case 96u: return "<ICON KB_Num1>"; case 97u: return "<ICON KB_Num2>"; case 98u: return "<ICON KB_Num3>"; case 99u: return "<ICON KB_Num4>"; case 100u: return "<ICON KB_Num5>"; case 101u: return "<ICON KB_Num6>"; case 102u: return "<ICON KB_Num7>"; case 103u: return "<ICON KB_Num8>"; case 104u: return "<ICON KB_Num9>"; case 105u: return ""; case 106u: return ""; case 107u: return ""; case 108u: return ""; case 109u: return ""; case 110u: return ""; case 111u: return "<ICON KB_F1>"; case 112u: return "<ICON KB_F2>"; case 113u: return "<ICON KB_F3>"; case 114u: return "<ICON KB_F4>"; case 115u: return "<ICON KB_F5>"; case 116u: return "<ICON KB_F6>"; case 117u: return "<ICON KB_F7>"; case 118u: return "<ICON KB_F8>"; case 119u: return "<ICON KB_F9>"; case 120u: return "<ICON KB_F10>"; case 121u: return "<ICON KB_F11>"; case 122u: return "<ICON KB_F12>"; case 123u: return ""; case 124u: return ""; case 125u: return ""; case 126u: return ""; case 127u: return ""; case 128u: return ""; case 129u: return ""; case 130u: return ""; case 131u: return ""; case 132u: return ""; case 133u: return ""; case 134u: return ""; case 135u: return ""; case 136u: return ""; case 137u: return ""; case 138u: return ""; case 139u: return ""; case 140u: return ""; case 141u: return ""; case 142u: return ""; case 143u: return ""; case 144u: return ""; case 145u: return ""; case 146u: return ""; case 147u: return ""; case 148u: return ""; case 149u: return ""; case 150u: return ""; case 151u: return ""; case 152u: return ""; case 153u: return ""; case 154u: return ""; case 155u: return ""; case 156u: return ""; case 157u: return ""; case 158u: return ""; case 159u: return ""; case 160u: return ""; case 161u: return ""; case 162u: return ""; case 163u: return ""; case 164u: return ""; case 165u: return ""; case 166u: return ""; case 167u: return ""; case 168u: return ""; case 169u: return ""; case 170u: return ""; case 171u: return ""; case 172u: return ""; case 173u: return ""; case 174u: return ""; case 175u: return ""; case 176u: return ""; case 177u: return ""; case 178u: return ""; case 179u: return ""; case 180u: return ""; case 181u: return ""; case 182u: return ""; case 183u: return ""; case 184u: return ""; case 185u: return "<ICON KB_COLON>"; case 186u: return "<ICON KB_SEMI_COLON>"; case 187u: return "<ICON KB_COMMA>"; case 188u: return "<ICON KB_HYPHEN>"; case 189u: return "<ICON KB_PERIOD>"; case 190u: return "<ICON KB_SLASH>"; case 191u: return "<ICON KB_AT>"; case 192u: return ""; case 193u: return ""; case 194u: return ""; case 195u: return ""; case 196u: return ""; case 197u: return ""; case 198u: return ""; case 199u: return ""; case 200u: return ""; case 201u: return ""; case 202u: return ""; case 203u: return ""; case 204u: return ""; case 205u: return ""; case 206u: return ""; case 207u: return ""; case 208u: return ""; case 209u: return ""; case 210u: return ""; case 211u: return ""; case 212u: return ""; case 213u: return ""; case 214u: return ""; case 215u: return ""; case 216u: return ""; case 217u: return ""; case 218u: return "<ICON KB_KAGI_L>"; case 219u: return ""; case 220u: return "<ICON KB_KAGI_R>"; case 221u: return "<ICON KB_CULLET>"; default: return "<ICON MOUSE_CL_L>"; } }(key - 1u);
+    } else {
+        return "";
+    }
+}
+
+MT_CTSTR cGUIUtility::getRawMouseIconTag(u32 mouse) {
+    switch (mouse) {
+    case 0x1:
+        return "<ICON MOUSE_CL_L>";
+    case 0x2:
+        return "<ICON MOUSE_CL_R>";
+    case 0x4:
+        return "<ICON MOUSE_WHL_1>";
+    case 0x1000:
+        return "<ICON MOUSE_WHL_2>";
+    case 0x2000:
+        return "<ICON MOUSE_WHL_3>";
+    case 0x3000:
+        return "<ICON MOUSE_WHL_4>";
+    default:
+        return "";
+    }
+}
+
+__attribute__((weak)) void cGUIUtility::getPadIconTag(nGUIExt::StringKeyCustomIconTag* outBaseIconTag, nGUIExt::StringKeyCustomIconTag* outModifierIconTag, nKeyCustom::KB_CUSTOM keyCustom, bool isBaseBlankTag, bool isModifierBlankTag) {
+    DDON_STUB("cGUIUtility::getPadIconTag")
+    /* stub */
+}
+
+void cGUIUtility::getKeyIconTag(nGUIExt::StringKeyCustomIconTag* outBaseIconTag, nGUIExt::StringKeyCustomIconTag* outModifierIconTag, nKeyCustom::KB_CUSTOM keyCustom, bool isBaseBlankTag, bool isModifierBlankTag) {
+    u32 key_base = 0;
+    u32 key_modifier = 0;
+    const bool is_mouse = sInputManager::getInstance()->getCustomKeySetting(keyCustom, key_base, key_modifier);
+    if (outBaseIconTag != nullptr) {
+        MT_CTSTR base_icon_tag = nullptr;
+        if (key_base != 0) {
+            base_icon_tag = is_mouse ? getRawMouseIconTag(key_base) : getRawKeyIconTag(key_base);
+        }
+        if ((base_icon_tag == nullptr || base_icon_tag[0] == '\0') && isBaseBlankTag) {
+            base_icon_tag = "<ICON KB_BLANK>";
+        }
+        *outBaseIconTag = base_icon_tag;
+    }
+    if (outModifierIconTag != nullptr) {
+        MT_CTSTR modifier_icon_tag = nullptr;
+        if (key_modifier != 0) {
+            modifier_icon_tag = getRawKeyIconTag(key_modifier);
+        }
+        if ((modifier_icon_tag == nullptr || modifier_icon_tag[0] == '\0') && isModifierBlankTag) {
+            modifier_icon_tag = "<ICON KB_BLANK>";
+        }
+        *outModifierIconTag = modifier_icon_tag;
+    }
+}
+
+void cGUIUtility::joinIconTag(nGUIExt::StringKeyCustomIconTag& outIconTag, MT_CTSTR baseIconTag, MT_CTSTR modifierIconTag, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, bool isInvert) {
+    if (baseIconTag != nullptr && baseIconTag[0] != '\0') {
+        if (modifierIconTag != nullptr && modifierIconTag[0] != '\0') {
+            outIconTag = isInvert ? baseIconTag : modifierIconTag;
+            if (jointType == ICON_TAG_JOINT_TYPE_PLUS) {
+                outIconTag += static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 42);
             }
+            outIconTag += isInvert ? modifierIconTag : baseIconTag;
+        } else {
+            outIconTag = baseIconTag;
         }
     } else {
-        b0_0 = false;
+        outIconTag = nullptr;
     }
-    return b0_0;
 }
 
-template const char* MtStringEx<256>::format(const char*, ...);
+void cGUIUtility::getPadIconTag(nGUIExt::StringKeyCustomIconTag& outIconTag, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
+    nGUIExt::StringKeyCustomIconTag base_icon_tag;
+    nGUIExt::StringKeyCustomIconTag modifier_icon_tag;
+    const bool is_blank_on = (flags & 2) == 0;
+    if (outType == 2) {
+        getPadIconTag(nullptr, &base_icon_tag, keyCustom, false, is_blank_on);
+    } else if (outType == 1) {
+        getPadIconTag(&base_icon_tag, nullptr, keyCustom, is_blank_on, false);
+    } else {
+        getPadIconTag(&base_icon_tag, &modifier_icon_tag, keyCustom, is_blank_on, false);
+    }
+    joinIconTag(outIconTag, base_icon_tag.mStr, modifier_icon_tag.mStr, jointType, (flags & 1) != 0);
+}
+
+void cGUIUtility::getKeyIconTag(nGUIExt::StringKeyCustomIconTag& outIconTag, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
+    nGUIExt::StringKeyCustomIconTag base_icon_tag;
+    nGUIExt::StringKeyCustomIconTag modifier_icon_tag;
+    const bool is_blank_on = (flags & 2) == 0;
+    switch (outType) {
+    case ICON_TAG_OUT_TYPE_BASE:
+        getKeyIconTag(&base_icon_tag, nullptr, keyCustom, is_blank_on, false);
+        break;
+    case ICON_TAG_OUT_TYPE_MODIFIER:
+        getKeyIconTag(nullptr, &base_icon_tag, keyCustom, false, is_blank_on);
+        break;
+    default:
+        getKeyIconTag(&base_icon_tag, &modifier_icon_tag, keyCustom, is_blank_on, false);
+        break;
+    }
+    joinIconTag(outIconTag, base_icon_tag.mStr, modifier_icon_tag.mStr, jointType, (flags & 1) != 0);
+}
+
+__attribute__((weak)) void cGUIUtility::getRawPadText(nGUIExt::StringKeyName& keyName, u32 pad) {
+    u32 msg_id = -1;
+    switch (static_cast<s32>(pad)) {
+    case 1: msg_id = 1; break;
+    case 2: msg_id = 6; break;
+    case 4: msg_id = 7; break;
+    case 8: msg_id = 0; break;
+    case 16: msg_id = 16; break;
+    case 32: msg_id = 19; break;
+    case 64: msg_id = 17; break;
+    case 80: msg_id = 14; break;
+    case 128: msg_id = 18; break;
+    case 160: msg_id = 15; break;
+    case 240: msg_id = 13; break;
+    case 256: msg_id = 3; break;
+    case 512: msg_id = 2; break;
+    case 1024: msg_id = 5; break;
+    case 2048: msg_id = 4; break;
+    case 4096: msg_id = 8; break;
+    case 8192: msg_id = 11; break;
+    case 16384: msg_id = 9; break;
+    case 32768: msg_id = 10; break;
+    case 65536:
+    case 262144:
+    case 131072:
+    case 524288: msg_id = 20; break;
+    case 1048576:
+    case 4194304:
+    case 2097152:
+    case 8388608: msg_id = 21; break;
+    }
+    keyName = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgKeyName(), msg_id);
+}
+
+__attribute__((weak)) void cGUIUtility::getRawKeyText(nGUIExt::StringKeyName& keyName, u32 key) {
+    DDON_STUB("cGUIUtility::getRawKeyText")
+    /* stub */
+}
+
+void cGUIUtility::getPadText(nGUIExt::StringKeyName* outBaseText, nGUIExt::StringKeyName* outModifierText, nKeyCustom::KB_CUSTOM keyCustom, bool isBaseBlank, bool isModifierBlank) {
+    u32 pad_base = 0;
+    u32 pad_modifier = 0;
+    sInputManager::getInstance()->getCustomPadSetting(keyCustom, pad_base, pad_modifier);
+    if (outBaseText != nullptr) {
+        nGUIExt::StringKeyName base_text;
+        if (pad_base != 0) {
+            getRawPadText(base_text, pad_base);
+        }
+        if (base_text.length() == 0 && isBaseBlank) {
+            base_text = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgKeyName(), 23u);
+        }
+        *outBaseText = base_text;
+    }
+    if (outModifierText != nullptr) {
+        nGUIExt::StringKeyName modifier_text;
+        if (pad_modifier != 0) {
+            getRawPadText(modifier_text, pad_modifier);
+        }
+        if (modifier_text.length() == 0 && isModifierBlank) {
+            modifier_text = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgKeyName(), 23u);
+        }
+        *outModifierText = modifier_text;
+    }
+}
+
+void cGUIUtility::getKeyText(nGUIExt::StringKeyName* outBaseText, nGUIExt::StringKeyName* outModifierText, nKeyCustom::KB_CUSTOM keyCustom, bool isBaseBlank, bool isModifierBlank) {
+    u32 key_base = 0;
+    u32 key_modifier = 0;
+    sInputManager::getInstance()->getCustomKeySetting(keyCustom, key_base, key_modifier);
+    if (outBaseText != nullptr) {
+        nGUIExt::StringKeyName base_text;
+        if (key_base != 0) {
+            getRawKeyText(base_text, key_base);
+        }
+        if (base_text.length() == 0 && isBaseBlank) {
+            base_text = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgKeyName(), 23u);
+        }
+        *outBaseText = base_text;
+    }
+    if (outModifierText != nullptr) {
+        nGUIExt::StringKeyName modifier_text;
+        if (key_modifier != 0) {
+            getRawKeyText(modifier_text, key_modifier);
+        }
+        if (modifier_text.length() == 0 && isModifierBlank) {
+            modifier_text = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgKeyName(), 23u);
+        }
+        *outModifierText = modifier_text;
+    }
+}
+
+void cGUIUtility::joinKeyCustomText(nGUIExt::StringKeyName& outText, MT_CTSTR baseText, MT_CTSTR modifierText, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, bool isInvert) {
+    if (baseText != nullptr && *baseText != '\0') {
+        if (modifierText != nullptr && *modifierText != '\0') {
+            outText = isInvert ? baseText : modifierText;
+            if (jointType == ICON_TAG_JOINT_TYPE_PLUS) {
+                outText += " ";
+                outText += static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 42);
+                outText += " ";
+            }
+            outText += isInvert ? modifierText : baseText;
+        } else {
+            outText = baseText;
+        }
+    } else {
+        outText = nullptr;
+    }
+}
+
+void cGUIUtility::getPadText(nGUIExt::StringKeyName& outText, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
+    nGUIExt::StringKeyName base_name;
+    nGUIExt::StringKeyName modifier_name;
+    const bool is_blank_on = (flags & ICON_TAG_FLAG_BLANK_OFF) == 0;
+    switch (outType) {
+        case ICON_TAG_OUT_TYPE_BASE:
+            getPadText(&base_name, nullptr, keyCustom, is_blank_on, false);
+            break;
+        case ICON_TAG_OUT_TYPE_MODIFIER:
+            getPadText(nullptr, &base_name, keyCustom, false, is_blank_on);
+            break;
+        case ICON_TAG_OUT_TYPE_ALL:
+        default:
+            getPadText(&base_name, &modifier_name, keyCustom, is_blank_on, false);
+            break;
+    }
+    joinKeyCustomText(outText, reinterpret_cast<const char*>(&base_name) + 4, reinterpret_cast<const char*>(&modifier_name) + 4, jointType, (flags & ICON_TAG_FLAG_INVERT) != 0);
+}
+
+void cGUIUtility::getKeyText(nGUIExt::StringKeyName& outText, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
+    nGUIExt::StringKeyName base_name;
+    nGUIExt::StringKeyName modifier_name;
+    const bool is_blank_on = (flags & ICON_TAG_FLAG_BLANK_OFF) == 0;
+    switch (outType) {
+        case ICON_TAG_OUT_TYPE_BASE:
+            getKeyText(&base_name, nullptr, keyCustom, is_blank_on, false);
+            break;
+        case ICON_TAG_OUT_TYPE_MODIFIER:
+            getKeyText(nullptr, &base_name, keyCustom, false, is_blank_on);
+            break;
+        case ICON_TAG_OUT_TYPE_ALL:
+        default:
+            getKeyText(&base_name, &modifier_name, keyCustom, is_blank_on, false);
+            break;
+    }
+    joinKeyCustomText(outText, reinterpret_cast<const char*>(&base_name) + 4, reinterpret_cast<const char*>(&modifier_name) + 4, jointType, (flags & ICON_TAG_FLAG_INVERT) != 0);
+}
+
+__attribute__((weak)) f32 cGUIUtility::getScaleForDefaultResolution(f32 fScaleRate) {
+    DDON_STUB("cGUIUtility::getScaleForDefaultResolution")
+    return {};
+}
+
+f32 cGUIUtility::getClanRankAnimFrame(u32 Rank) {
+    static const f32 rank_frames[5] = {
+        0x0p+0f,
+        0x1p+0f,
+        0x1p+1f,
+        0x0p+0f,
+        0x0p+0f,
+    };
+    if (Rank <= 4u) {
+        return rank_frames[Rank];
+    } else {
+        return 0.0f;
+    }
+}
+
+u32 cGUIUtility::getPlayerTotalJobLevel() {
+    return getTotalJobLevel(sContextManager::getInstance()->getContextMyPlayer());
+}
+
+u32 cGUIUtility::getMyPawnTotalJobLevel(u32 PawnId) {
+    return getTotalJobLevel(sContextManager::getInstance()->getMyPawnContext(PawnId, 0));
+}
 
 template const char* MtStringEx<32>::format(const char*, ...);
+
+template const char* MtStringEx<256>::format(const char*, ...);
 

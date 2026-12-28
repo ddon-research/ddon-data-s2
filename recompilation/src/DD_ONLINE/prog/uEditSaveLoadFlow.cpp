@@ -31,8 +31,12 @@
 using u32 = unsigned int;
 namespace nCharacterEdit { bool isRewardRelease(nCharacter::E_EDIT_PALETTE_PARAM_TYPE rewardType, u32 rewardID); }
 
-const MtDTI& uEditSaveLoadFlow::getDTI() const {
-    return uEditSaveLoadFlow::DTI;
+inline uEditSaveLoadFlow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEditSaveLoadFlow::MyDTI uEditSaveLoadFlow::DTI("uEditSaveLoadFlow", &::cUnit::DTI, 352ul, 0u, 0u);
+
+MtObject* uEditSaveLoadFlow::MyDTI::newInstance() const {
+    return new (16u) uEditSaveLoadFlow;
 }
 
 void* uEditSaveLoadFlow::operator new(size_t sz, u32 align) {
@@ -131,97 +135,6 @@ void uEditSaveLoadFlow::move() {
             }
             break;
         }
-    }
-}
-
-void uEditSaveLoadFlow::kill() {
-    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
-        if ((mBeFlag - 1u) <= 1u) {
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
-        }
-    }
-    if (mpGmdDialog != nullptr) {
-        mpGmdDialog->release();
-        mpGmdDialog = nullptr;
-    }
-    if (mpGUISystemMsg != nullptr) {
-        mpGUISystemMsg->kill();
-        mpGUISystemMsg = nullptr;
-    }
-    if (mpGUISaveListComment != nullptr) {
-        mpGUISaveListComment->kill();
-        mpGUISaveListComment = nullptr;
-    }
-    if (mpEditParam != nullptr) {
-        delete mpEditParam;
-        mpEditParam = nullptr;
-    }
-    static_cast<sGUIExt*>(sGUI::getInstance())->setSaveIndicatorVisibleOff(false);
-}
-
-void uEditSaveLoadFlow::setCharacterEdit(uCharacterEdit* pCharaEdit) {
-    mpCharacterEdit = pCharaEdit;
-}
-
-void uEditSaveLoadFlow::setEditParam(cEditParam& editParam) {
-    mSetMode = nEditSaveLoadFlow::SET_EDIT_PARAM;
-    mpEditParam = new (16u) cEditParam(editParam);
-}
-
-void uEditSaveLoadFlow::setGmdDialog(rGUIMessage* pGmdDialog) {
-    if (pGmdDialog == mpGmdDialog) {
-        return;
-    }
-    if (mpGmdDialog != nullptr) {
-        mpGmdDialog->release();
-        mpGmdDialog = nullptr;
-    }
-    mpGmdDialog = pGmdDialog;
-    if (pGmdDialog == nullptr) {
-        return;
-    }
-    pGmdDialog->addRef();
-}
-
-void uEditSaveLoadFlow::createProperty(MtPropertyList& s) {
-    this->cUnit::createProperty(s);
-}
-
-void uEditSaveLoadFlow::updatePtr() {
-    if (mpCharacterEdit != nullptr) {
-        if (!mpCharacterEdit->isEnable()) {
-            mpCharacterEdit = nullptr;
-        }
-    }
-    if (mpGUISystemMsg != nullptr) {
-        if (!mpGUISystemMsg->isEnable()) {
-            mpGUISystemMsg = nullptr;
-        }
-    }
-    if (mpGUISaveListComment == nullptr) {
-        return;
-    }
-    if (mpGUISaveListComment->isEnable()) {
-        return;
-    }
-    mpGUISaveListComment = nullptr;
-}
-
-void uEditSaveLoadFlow::startSaveLoad(nEditSaveLoadFlow::SAVE_LOAD_MODE mode) {
-    mSaveLoadMode = mode;
-    mIsBusy = true;
-}
-
-bool uEditSaveLoadFlow::isBusy() const {
-    return mIsBusy;
-}
-
-void uEditSaveLoadFlow::setCharaInfo(s32 bodyType, MT_CTSTR firstName, MT_CTSTR LastName) {
-    mUserHeader.bodyType = static_cast<unsigned char>(bodyType);
-    if ((*LastName) != '\0') {
-        snprintf(&mUserHeader.playerName[0], 64ul, "%s %s", firstName, LastName);
-    } else {
-        snprintf(&mUserHeader.playerName[0], 64ul, "%s", firstName);
     }
 }
 
@@ -677,11 +590,98 @@ void uEditSaveLoadFlow::processLoad() {
     }
 }
 
-inline uEditSaveLoadFlow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uEditSaveLoadFlow::kill() {
+    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
+        if ((mBeFlag - 1u) <= 1u) {
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
+        }
+    }
+    if (mpGmdDialog != nullptr) {
+        mpGmdDialog->release();
+        mpGmdDialog = nullptr;
+    }
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->kill();
+        mpGUISystemMsg = nullptr;
+    }
+    if (mpGUISaveListComment != nullptr) {
+        mpGUISaveListComment->kill();
+        mpGUISaveListComment = nullptr;
+    }
+    if (mpEditParam != nullptr) {
+        delete mpEditParam;
+        mpEditParam = nullptr;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->setSaveIndicatorVisibleOff(false);
+}
 
-uEditSaveLoadFlow::MyDTI uEditSaveLoadFlow::DTI("uEditSaveLoadFlow", &::cUnit::DTI, 352ul, 0u, 0u);
+void uEditSaveLoadFlow::createProperty(MtPropertyList& s) {
+    this->cUnit::createProperty(s);
+}
 
-MtObject* uEditSaveLoadFlow::MyDTI::newInstance() const {
-    return new (16u) uEditSaveLoadFlow;
+void uEditSaveLoadFlow::updatePtr() {
+    if (mpCharacterEdit != nullptr) {
+        if (!mpCharacterEdit->isEnable()) {
+            mpCharacterEdit = nullptr;
+        }
+    }
+    if (mpGUISystemMsg != nullptr) {
+        if (!mpGUISystemMsg->isEnable()) {
+            mpGUISystemMsg = nullptr;
+        }
+    }
+    if (mpGUISaveListComment == nullptr) {
+        return;
+    }
+    if (mpGUISaveListComment->isEnable()) {
+        return;
+    }
+    mpGUISaveListComment = nullptr;
+}
+
+void uEditSaveLoadFlow::startSaveLoad(nEditSaveLoadFlow::SAVE_LOAD_MODE mode) {
+    mSaveLoadMode = mode;
+    mIsBusy = true;
+}
+
+bool uEditSaveLoadFlow::isBusy() const {
+    return mIsBusy;
+}
+
+void uEditSaveLoadFlow::setCharacterEdit(uCharacterEdit* pCharaEdit) {
+    mpCharacterEdit = pCharaEdit;
+}
+
+void uEditSaveLoadFlow::setEditParam(cEditParam& editParam) {
+    mSetMode = nEditSaveLoadFlow::SET_EDIT_PARAM;
+    mpEditParam = new (16u) cEditParam(editParam);
+}
+
+void uEditSaveLoadFlow::setGmdDialog(rGUIMessage* pGmdDialog) {
+    if (pGmdDialog == mpGmdDialog) {
+        return;
+    }
+    if (mpGmdDialog != nullptr) {
+        mpGmdDialog->release();
+        mpGmdDialog = nullptr;
+    }
+    mpGmdDialog = pGmdDialog;
+    if (pGmdDialog == nullptr) {
+        return;
+    }
+    pGmdDialog->addRef();
+}
+
+void uEditSaveLoadFlow::setCharaInfo(s32 bodyType, MT_CTSTR firstName, MT_CTSTR LastName) {
+    mUserHeader.bodyType = static_cast<unsigned char>(bodyType);
+    if ((*LastName) != '\0') {
+        snprintf(&mUserHeader.playerName[0], 64ul, "%s %s", firstName, LastName);
+    } else {
+        snprintf(&mUserHeader.playerName[0], 64ul, "%s", firstName);
+    }
+}
+
+const MtDTI& uEditSaveLoadFlow::getDTI() const {
+    return uEditSaveLoadFlow::DTI;
 }
 

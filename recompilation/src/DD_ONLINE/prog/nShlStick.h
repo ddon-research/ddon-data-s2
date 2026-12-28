@@ -16,7 +16,10 @@ class MtDTI;
 class MtQuaternion;
 class MtVector3;
 class cHitGeom;
+class cpJob09;
 class uDDOModel;
+class uShlAlchemy;
+class uShlStateSurveillance;
 
 // Declarations
 namespace nShlStick { class cStickObjectCtrl; }
@@ -33,6 +36,9 @@ using u32 = unsigned int;
 namespace nShlStick {
     class cStickObjectCtrl : public ::MtObject
     {
+        friend class ::cpJob09;
+        friend class ::uShlAlchemy;
+        friend class ::uShlStateSurveillance;
     public:
         class MyDTI;
     public:
@@ -106,6 +112,11 @@ __attribute__((used)) inline void nShlStick::cStickObjectCtrl::copy(const nShlSt
     mTgtQuat = ctrl.mTgtQuat;
     mpStickModel = ctrl.mpStickModel;
     mCapsule = ctrl.mCapsule;
+}
+
+inline const uDDOModel* nShlStick::cStickObjectCtrl::getStickModel() const {
+    // unproven
+    return mpStickModel;
 }
 
 inline void* nShlStick::cStickObjectCtrl::operator new(size_t sz, u32 align) {

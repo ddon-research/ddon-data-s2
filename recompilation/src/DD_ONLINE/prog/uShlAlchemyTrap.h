@@ -233,14 +233,6 @@ inline void* cShlParamAlchemyTrap::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cShlParamAlchemyTrap::cShlParamAlchemyTrap() : mCheckShlIntervalTime(60.0f), mCustomSkillNo(-1), mTurnTarget(true) {
-    for (u32 i = 0; i < 10u; i++) {
-        mCheckCount[i] = 5u;
-    }
-    mTurnTarget = true;
-    mCreateShlInfoArray.setAutoDelete(true);
-}
-
 inline s32 cShlParamAlchemyTrap::getCustomSkillId() const {
     return this->mCustomSkillNo;
 }
@@ -276,12 +268,87 @@ inline void* uShlAlchemyTrapAttack::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uHuman.h"
+
+inline cShlParamAlchemyTrap::cShlParamAlchemyTrap() {
+    mCheckShlIntervalTime = 60.0f;
+    mCustomSkillNo = -1;
+    for (u32 i = 0; i < 10; i++) {
+        mCheckCount[i] = 5;
+    }
+    mTurnTarget = true;
+    mCreateShlInfoArray.setAutoDelete(true);
+    mCreateShlInfoArray.clear(true);
+}
+
+inline MtAllocator* cShlParamAlchemyTrap::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamAlchemyTrap::DTI);
+}
+
+inline u32 cShlParamAlchemyTrap::getCheckCount(u32 index) const {
+    if (index >= 10) {
+        return 0;
+    }
+    return mCheckCount[index];
+}
+
+inline void* cShlParamAlchemyTrap::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cShlParamAlchemyTrap::DTI.::MtDTI::getID());
+}
 
 inline void cShlParamAlchemyTrap::cTrapAttackShlInfo::copyData(cShlParamAlchemyTrap::cTrapAttackShlInfo& base) {
     mCheckDisMin = base.mCheckDisMin;
     mCheckDisMax = base.mCheckDisMax;
     mCreateShlNo = base.mCreateShlNo;
     mUseKnockBack = base.mUseKnockBack;
+}
+
+inline s32 uShlAlchemyTrap::getAttackShlNo(f32 dis_sq, bool& use_knockBack) {
+    const cShlParamAlchemyTrap* pParam = getShlParam();
+    for (u32 i = 0; i < pParam->mCreateShlInfoArray.length(); i++) {
+        cShlParamAlchemyTrap::cTrapAttackShlInfo* pInfo = pParam->mCreateShlInfoArray.at(i);
+        if (pInfo != nullptr) {
+            f32 dis_max = pInfo->mCheckDisMax;
+            f32 dis_min = pInfo->mCheckDisMin;
+            if (dis_max < 0.0f) {
+                dis_max = 3.40282347e+38f;
+            }
+            if (dis_min < 0.0f) {
+                dis_min = 0.0f;
+            }
+            bool in_range = dis_sq >= dis_min * dis_min && dis_sq < dis_max * dis_max;
+            if (in_range) {
+                use_knockBack = pInfo->mUseKnockBack;
+                return pInfo->mCreateShlNo;
+            }
+        }
+    }
+    return -1;
+}
+
+inline void uShlAlchemyTrap::setupSubMaxCount() {
+    const cShlParamAlchemyTrap* param = getShlParam();
+    if (param == nullptr) {
+        return;
+    }
+    s32 skill_id = param->getCustomSkillId();
+    if (static_cast<u32>(skill_id) > nHuman::CUSTOM_SKILL_ID_20) {
+        return;
+    }
+    if (!mpOwner->isHuman()) {
+        return;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+    if (pHuman == nullptr) {
+        return;
+    }
+    u32 lv = pHuman->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(skill_id));
+    mMaxCount = param->getCheckCount(lv - 1);
+}
+
+inline void uShlAlchemyTrapAttack::setKnockBackPos(const MtVector3& pos) {
+    mKnockBackPos = pos;
+    mFlgNextTrap = true;
 }
 
 inline void cShlParamAlchemyTrap::operator delete(void* p_addr) {

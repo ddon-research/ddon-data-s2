@@ -19,11 +19,15 @@
 #define DDON_STUB(name)
 #endif
 
-void rSwingModel::usage() {
+inline rSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSwingModel::MyDTI rSwingModel::DTI("rSwingModel", &::cResource::DTI, 144ul, 0u, 0u);
+
+MtObject* rSwingModel::MyDTI::newInstance() const {
+    return new (16u) rSwingModel;
 }
 
-const MtDTI& rSwingModel::getDTI() const {
-    return rSwingModel::DTI;
+void rSwingModel::usage() {
 }
 
 rSwingModel::~rSwingModel() {
@@ -106,10 +110,6 @@ bool rSwingModel::load(MtStream& in) {
     return check;
 }
 
-MT_CTSTR rSwingModel::getExt() const {
-    return "swm";
-}
-
 MtTime rSwingModel::getUpdateTime(MT_CTSTR fullpath) {
     MtTime time = cResource::getUpdateTime(fullpath);
     MtFile::FileInfo info;
@@ -130,11 +130,11 @@ MtTime rSwingModel::getUpdateTime(MT_CTSTR fullpath) {
     return time;
 }
 
-inline rSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSwingModel::getDTI() const {
+    return rSwingModel::DTI;
+}
 
-rSwingModel::MyDTI rSwingModel::DTI("rSwingModel", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rSwingModel::MyDTI::newInstance() const {
-    return new (16u) rSwingModel;
+MT_CTSTR rSwingModel::getExt() const {
+    return "swm";
 }
 

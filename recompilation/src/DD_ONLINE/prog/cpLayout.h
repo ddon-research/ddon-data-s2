@@ -115,6 +115,35 @@ inline u32 cpLayout::getQuestId() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline const nLayout::stLayoutID& cpLayout::getLayoutId() const {
+    return mLayoutId;
+}
+
+inline u32 cpLayout::getLayoutIdArea() const {
+    return mLayoutId.mArea;
+}
+
+inline u32 cpLayout::getLayoutIdGroup() const {
+    return mLayoutId.mGroup;
+}
+
+inline void cpLayout::setGroupParam(const cGroupParam* pParam) {
+    // unproven
+    mpGroupParam = pParam;
+}
+
+inline void cpLayout::setLayoutId(const nLayout::stLayoutID& layoutID) {
+    mLayoutId = layoutID;
+}
+
+inline void cpLayout::setSetNo(s32 no) {
+    mSetNo = no;
+}
+
+inline void cpLayout::setSplitId(const nLayout::stSplitID& splitID) {
+    mSplitId = splitID;
+}
+
 inline MtAllocator* cpLayout::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpLayout::DTI);
 }

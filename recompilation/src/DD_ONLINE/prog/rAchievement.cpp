@@ -11,24 +11,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAchievementData::getDTI() const {
-    return cAchievementData::DTI;
-}
-
 MtObject* cAchievementData::MyDTI::newInstance() const {
     return new (16u) cAchievementData;
 }
 
-const MtDTI& cAchievementHeaderData::getDTI() const {
-    return cAchievementHeaderData::DTI;
+MtObject* rAchievement::MyDTI::newInstance() const {
+    return new (16u) rAchievement;
 }
 
 MtObject* cAchievementHeaderData::MyDTI::newInstance() const {
     return new (16u) cAchievementHeaderData;
 }
 
-const MtDTI& rAchievement::getDTI() const {
-    return rAchievement::DTI;
+MtObject* rAchievementHeader::MyDTI::newInstance() const {
+    return new (16u) rAchievementHeader;
 }
 
 bool rAchievement::loadData(MtDataReader& in, cAchievementData* pData) {
@@ -40,6 +36,15 @@ bool rAchievement::loadData(MtDataReader& in, cAchievementData* pData) {
     return true;
 }
 
+bool rAchievementHeader::loadData(MtDataReader& in, cAchievementHeaderData* pData) {
+    nDDOIO::readData(in, pData->mNum);
+    return true;
+}
+
+const MtDTI& rAchievement::getDTI() const {
+    return rAchievement::DTI;
+}
+
 MT_CTSTR rAchievement::getExt() const {
     return "acv";
 }
@@ -48,17 +53,8 @@ u32 rAchievement::getDataVersion() const {
     return 2;
 }
 
-MtObject* rAchievement::MyDTI::newInstance() const {
-    return new (16u) rAchievement;
-}
-
 const MtDTI& rAchievementHeader::getDTI() const {
     return rAchievementHeader::DTI;
-}
-
-bool rAchievementHeader::loadData(MtDataReader& in, cAchievementHeaderData* pData) {
-    nDDOIO::readData(in, pData->mNum);
-    return true;
 }
 
 MT_CTSTR rAchievementHeader::getExt() const {
@@ -69,8 +65,12 @@ u32 rAchievementHeader::getDataVersion() const {
     return 3;
 }
 
-MtObject* rAchievementHeader::MyDTI::newInstance() const {
-    return new (16u) rAchievementHeader;
+const MtDTI& cAchievementHeaderData::getDTI() const {
+    return cAchievementHeaderData::DTI;
+}
+
+const MtDTI& cAchievementData::getDTI() const {
+    return cAchievementData::DTI;
 }
 
 inline cAchievementData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -109,7 +109,7 @@ template unsigned int rTbl2<cAchievementData>::getDataNum() const;
 
 template unsigned int rTbl2<cAchievementHeaderData>::getDataNum() const;
 
-template rTbl2<cAchievementData>::~rTbl2();
-
 template rTbl2<cAchievementHeaderData>::~rTbl2();
+
+template rTbl2<cAchievementData>::~rTbl2();
 

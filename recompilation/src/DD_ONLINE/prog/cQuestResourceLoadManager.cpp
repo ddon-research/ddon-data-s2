@@ -17,8 +17,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestResourceLoadManager::getDTI() const {
-    return cQuestResourceLoadManager::DTI;
+inline cQuestResourceLoadManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestResourceLoadManager::MyDTI cQuestResourceLoadManager::DTI("cQuestResourceLoadManager", &::cQuestFunctionManagerBase::DTI, 40ul, 0u, 0u);
+
+inline cQuestResourceLoadManager::cLoadTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestResourceLoadManager::cLoadTask::MyDTI cQuestResourceLoadManager::cLoadTask::DTI("cQuestResourceLoadManager::cLoadTask", &::MtObject::DTI, 88ul, 0u, 0u);
+
+MtObject* cQuestResourceLoadManager::MyDTI::newInstance() const {
+    return new (16u) cQuestResourceLoadManager;
 }
 
 void* cQuestResourceLoadManager::operator new(size_t sz, u32 align) {
@@ -30,6 +38,27 @@ void cQuestResourceLoadManager::addQuestId(cQuestResourceLoadManager::cLoadTask*
         return;
     }
     pTask->addQuestId(questId);
+}
+
+void cQuestResourceLoadManager::cLoadTask::addQuestId(nQuest::QUEST_ID questId) {
+    if (mHasStarted) {
+        return;
+    }
+    const u32 idNum = mQuestIds.length();
+    for (u32 i = 0; i < idNum; i++) {
+        nQuest::QUEST_ID* pId = mQuestIds[i];
+        if (pId == nullptr) {
+            continue;
+        }
+        if (!(*pId != questId)) {
+            return;
+        }
+    }
+    nQuest::QUEST_ID* pId = new nQuest::QUEST_ID(questId);
+    if (pId == nullptr) {
+        return;
+    }
+    mQuestIds.add(pId);
 }
 
 void cQuestResourceLoadManager::setClass(cQuestResourceLoadManager::cLoadTask* pTask, MtObject* pClass) {
@@ -79,9 +108,11 @@ cQuestResourceLoadManager::cLoadTask* cQuestResourceLoadManager::createNewTask()
     }
 }
 
-__attribute__((weak)) void cQuestResourceLoadManager::startLoading(cQuestResourceLoadManager::cLoadTask* pTask) {
-    DDON_STUB("cQuestResourceLoadManager::startLoading")
-    /* stub */
+void cQuestResourceLoadManager::startLoading(cQuestResourceLoadManager::cLoadTask* pTask) {
+    if (pTask == nullptr) {
+        return;
+    }
+    pTask->startLoading();
 }
 
 void cQuestResourceLoadManager::removeTask(const MtObject* pClass) {
@@ -106,9 +137,20 @@ void cQuestResourceLoadManager::removeTask(const MtObject* pClass) {
     }
 }
 
-__attribute__((weak)) void cQuestResourceLoadManager::move() {
-    DDON_STUB("cQuestResourceLoadManager::move")
-    /* stub */
+void cQuestResourceLoadManager::move() {
+    u32 i = 0;
+    u32 taskNum = mLoadTasks.length();
+    while (i < taskNum) {
+        cLoadTask* pTask = mLoadTasks[i];
+        if (pTask->hasStarted() && pTask->isFinishedLoading()) {
+            pTask->executeCallback(0);
+            mLoadTasks.erase(pTask);
+            delete pTask;
+            taskNum--;
+        } else {
+            i++;
+        }
+    }
 }
 
 cQuestResourceLoadManager::cQuestResourceLoadManager() {
@@ -145,37 +187,8 @@ cQuestResourceLoadManager::~cQuestResourceLoadManager() {
 void cQuestResourceLoadManager::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestResourceLoadManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestResourceLoadManager::MyDTI cQuestResourceLoadManager::DTI("cQuestResourceLoadManager", &::cQuestFunctionManagerBase::DTI, 40ul, 0u, 0u);
-
-MtObject* cQuestResourceLoadManager::MyDTI::newInstance() const {
-    return new (16u) cQuestResourceLoadManager;
-}
-
-const MtDTI& cQuestResourceLoadManager::cLoadTask::getDTI() const {
-    return cQuestResourceLoadManager::cLoadTask::DTI;
-}
-
-void cQuestResourceLoadManager::cLoadTask::addQuestId(nQuest::QUEST_ID questId) {
-    if (mHasStarted) {
-        return;
-    }
-    const u32 idNum = mQuestIds.length();
-    for (u32 i = 0; i < idNum; i++) {
-        nQuest::QUEST_ID* pId = mQuestIds[i];
-        if (pId == nullptr) {
-            continue;
-        }
-        if (!(*pId != questId)) {
-            return;
-        }
-    }
-    nQuest::QUEST_ID* pId = new nQuest::QUEST_ID(questId);
-    if (pId == nullptr) {
-        return;
-    }
-    mQuestIds.add(pId);
+MtObject* cQuestResourceLoadManager::cLoadTask::MyDTI::newInstance() const {
+    return new (16u) cQuestResourceLoadManager::cLoadTask;
 }
 
 cQuestResourceLoadManager::cLoadTask::~cLoadTask() {
@@ -209,12 +222,12 @@ cQuestResourceLoadManager::cLoadTask::~cLoadTask() {
 void cQuestResourceLoadManager::cLoadTask::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestResourceLoadManager::cLoadTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cQuestResourceLoadManager::cLoadTask::getDTI() const {
+    return cQuestResourceLoadManager::cLoadTask::DTI;
+}
 
-cQuestResourceLoadManager::cLoadTask::MyDTI cQuestResourceLoadManager::cLoadTask::DTI("cQuestResourceLoadManager::cLoadTask", &::MtObject::DTI, 88ul, 0u, 0u);
-
-MtObject* cQuestResourceLoadManager::cLoadTask::MyDTI::newInstance() const {
-    return new (16u) cQuestResourceLoadManager::cLoadTask;
+const MtDTI& cQuestResourceLoadManager::getDTI() const {
+    return cQuestResourceLoadManager::DTI;
 }
 
 template MtTypedArray<cQuestResourceLoadManager::cLoadTask>::~MtTypedArray();

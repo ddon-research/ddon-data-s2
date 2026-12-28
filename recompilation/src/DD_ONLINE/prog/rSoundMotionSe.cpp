@@ -17,8 +17,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundMotionSe::getDTI() const {
-    return rSoundMotionSe::DTI;
+inline rSoundMotionSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundMotionSe::MyDTI rSoundMotionSe::DTI("rSoundMotionSe", &::cResource::DTI, 168ul, 0u, 0u);
+
+inline rSoundMotionSe::cSoundMotionSeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundMotionSe::cSoundMotionSeData::MyDTI rSoundMotionSe::cSoundMotionSeData::DTI("rSoundMotionSe::cSoundMotionSeData", &::MtObject::DTI, 64ul, 0u, 0u);
+
+MtObject* rSoundMotionSe::MyDTI::newInstance() const {
+    return new (16u) rSoundMotionSe;
 }
 
 rSoundMotionSe::~rSoundMotionSe() {
@@ -53,10 +61,6 @@ rSoundMotionSe::~rSoundMotionSe() {
     mMotionSe.mLength = 0;
 }
 
-MT_CTSTR rSoundMotionSe::getExt() const {
-    return "mser";
-}
-
 void rSoundMotionSe::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMotionSe", static_cast<MtObject*>(&mMotionSe), 0u, 0u);
     this->cResource::createProperty(s);
@@ -64,6 +68,11 @@ void rSoundMotionSe::createProperty(MtPropertyList& s) {
 
 MtUI* rSoundMotionSe::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
+}
+
+bool rSoundMotionSe::save(MtStream& in) {
+    MtSerializer sz(65536);
+    return sz.serializeBinary(in, static_cast<u16>(9), static_cast<MtObject*>(&mMotionSe), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(nullptr));
 }
 
 bool rSoundMotionSe::load(MtStream& in) {
@@ -74,26 +83,6 @@ bool rSoundMotionSe::load(MtStream& in) {
     } else {
         return false;
     }
-}
-
-bool rSoundMotionSe::save(MtStream& in) {
-    MtSerializer sz(65536);
-    return sz.serializeBinary(in, static_cast<u16>(9), static_cast<MtObject*>(&mMotionSe), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(nullptr));
-}
-
-rSoundMotionSe::cSoundMotionSeData* rSoundMotionSe::getMotionSeDataFromUniqueID(u16 uniqueID) {
-    if (uniqueID < mIDToIndexTblNum) {
-        if (mpIDToIndexTbl != nullptr) {
-            if (mpIDToIndexTbl[uniqueID] != 0xFFFF) {
-                if (mMotionSe.mLength != 0) {
-                    if (mpIDToIndexTbl[uniqueID] < mMotionSe.mLength) {
-                        return static_cast<cSoundMotionSeData*>(mMotionSe.getBuffer()[mpIDToIndexTbl[uniqueID]]);
-                    }
-                }
-            }
-        }
-    }
-    return nullptr;
 }
 
 void rSoundMotionSe::createIDToIndexTbl() {
@@ -128,16 +117,23 @@ void rSoundMotionSe::createIDToIndexTbl() {
     }
 }
 
-inline rSoundMotionSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundMotionSe::MyDTI rSoundMotionSe::DTI("rSoundMotionSe", &::cResource::DTI, 168ul, 0u, 0u);
-
-MtObject* rSoundMotionSe::MyDTI::newInstance() const {
-    return new (16u) rSoundMotionSe;
+rSoundMotionSe::cSoundMotionSeData* rSoundMotionSe::getMotionSeDataFromUniqueID(u16 uniqueID) {
+    if (uniqueID < mIDToIndexTblNum) {
+        if (mpIDToIndexTbl != nullptr) {
+            if (mpIDToIndexTbl[uniqueID] != 0xFFFF) {
+                if (mMotionSe.mLength != 0) {
+                    if (mpIDToIndexTbl[uniqueID] < mMotionSe.mLength) {
+                        return static_cast<cSoundMotionSeData*>(mMotionSe.getBuffer()[mpIDToIndexTbl[uniqueID]]);
+                    }
+                }
+            }
+        }
+    }
+    return nullptr;
 }
 
-const MtDTI& rSoundMotionSe::cSoundMotionSeData::getDTI() const {
-    return rSoundMotionSe::cSoundMotionSeData::DTI;
+MtObject* rSoundMotionSe::cSoundMotionSeData::MyDTI::newInstance() const {
+    return new (16u) cSoundMotionSeData;
 }
 
 rSoundMotionSe::cSoundMotionSeData::~cSoundMotionSeData() {
@@ -162,12 +158,16 @@ MtUI* rSoundMotionSe::cSoundMotionSeData::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline rSoundMotionSe::cSoundMotionSeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSoundMotionSe::getDTI() const {
+    return rSoundMotionSe::DTI;
+}
 
-rSoundMotionSe::cSoundMotionSeData::MyDTI rSoundMotionSe::cSoundMotionSeData::DTI("rSoundMotionSe::cSoundMotionSeData", &::MtObject::DTI, 64ul, 0u, 0u);
+MT_CTSTR rSoundMotionSe::getExt() const {
+    return "mser";
+}
 
-MtObject* rSoundMotionSe::cSoundMotionSeData::MyDTI::newInstance() const {
-    return new (16u) cSoundMotionSeData;
+const MtDTI& rSoundMotionSe::cSoundMotionSeData::getDTI() const {
+    return rSoundMotionSe::cSoundMotionSeData::DTI;
 }
 
 template MtTypedArray<rSoundMotionSe::cSoundMotionSeData>::~MtTypedArray();

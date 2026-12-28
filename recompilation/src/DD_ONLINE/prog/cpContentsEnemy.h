@@ -74,6 +74,24 @@ inline void cpContentsEnemy::onBaphometFoundationAction() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpActionManager.h"
+#include "uEnemy.h"
+
+inline void cpContentsEnemy::moveBaphmetEXM() {
+    if (!mFlgBaphometFoundationAction) {
+        return;
+    }
+    uEnemy* pEnemy = static_cast<uEnemy*>(getOwner());
+    if (pEnemy == nullptr) {
+        return;
+    }
+    if (pEnemy->getEnemyID() == 0x20601 && pEnemy->getActMgrPtr() != nullptr) {
+        u32 act_no = pEnemy->getActMgrPtr()->getActionNo();
+        if (act_no == 4261) {
+            mFlgBaphometFoundationAction = false;
+        }
+    }
+}
 
 inline MtAllocator* cpContentsEnemy::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpContentsEnemy::DTI);

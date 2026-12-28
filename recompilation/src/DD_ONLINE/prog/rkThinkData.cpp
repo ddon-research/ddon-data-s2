@@ -20,17 +20,54 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& kTHINKDATA::getDTI() const {
-    return kTHINKDATA::DTI;
+inline kTHINKDATA::kTHINKDATA() {
+    tbltype = 0;
+    memset(static_cast<void*>(&flg), 0, 152ul);
+}
+
+MtObject* rkThinkData::MyDTI::newInstance() const {
+    return new (16u) rkThinkData;
+}
+
+MtObject* kTHINKDATA::MyDTI::newInstance() const {
+    return new (16u) kTHINKDATA;
 }
 
 void kTHINKDATA::operator delete(void* p_addr) {
     kTHINKDATA::getAllocator()->memFree(p_addr);
 }
 
-inline kTHINKDATA::kTHINKDATA() {
-    tbltype = 0;
-    memset(static_cast<void*>(&flg), 0, 152ul);
+rkThinkData::~rkThinkData() {
+    destruct();
+}
+
+bool rkThinkData::load(MtStream& in) {
+    MtDataReader r(in, 4096);
+    if (r.readU32() != 0x6e6570) {
+        return false;
+    }
+    if (r.readU32() != DATA_VERSION) {
+        return false;
+    }
+    mArrayListNum = r.readU32();
+    for (u32 type = 0; type < mArrayListNum; ++type) {
+        const u32 nInfoNum = r.readU32();
+        const u32 nSizeBinary = r.readU32();
+        if (nSizeBinary != 0) {
+            void* pBinaryInfo = MtMemoryAllocator::getAllocator(rkThinkData::DTI)->memAlloc(nSizeBinary, 16);
+            u8* pBinaryCursor = static_cast<u8*>(pBinaryInfo);
+            for (u32 i = 0; i < nInfoNum; ++i) {
+                kTHINKDATA* pSource = new (pBinaryCursor) kTHINKDATA;
+                pSource->load(r);
+                pBinaryCursor += sizeof(kTHINKDATA);
+            }
+            mpArray[type] = static_cast<kTHINKDATA*>(pBinaryInfo);
+        } else {
+            mpArray[type] = nullptr;
+        }
+        mArrayNum[type] = nInfoNum;
+    }
+    return true;
 }
 
 void kTHINKDATA::load(MtDataReader& r) {
@@ -70,6 +107,43 @@ void kTHINKDATA::load(MtDataReader& r) {
     fusr_param[4] = r.readF32();
 }
 
+bool rkThinkData::save(MtStream& out) {
+    MtDataWriter w(out, 4096, 4096);
+    w.writeU32(0x6e6570);
+    w.writeU32(DATA_VERSION);
+    w.writeU32(mArrayListNum);
+    for (u32 type = 0; type < mArrayListNum; ++type) {
+        const u32 nInfoNum = rkThinkData::getInfoNum(type);
+        w.writeU32(nInfoNum);
+        u32 nSizeBinary = (nInfoNum * sizeof(kTHINKDATA) + 15) & ~15;
+        w.writeU32(nSizeBinary);
+        for (u32 i = 0; i < nInfoNum; ++i) {
+            kTHINKDATA* pBinary = rkThinkData::getInfo(type, i);
+            if (pBinary != nullptr) {
+                pBinary->save(w);
+            }
+        }
+    }
+    return true;
+}
+
+u32 rkThinkData::getInfoNum(s32 type) const {
+    if (static_cast<unsigned int>(type) <= 127) {
+        return mArrayNum[type];
+    } else {
+        return 0;
+    }
+}
+
+kTHINKDATA* rkThinkData::getInfo(s32 type, u32 index) const {
+    if (static_cast<unsigned int>(type) <= 127) {
+        if (index < getInfoNum(type)) {
+            return &mpArray[type][index];
+        }
+    }
+    return nullptr;
+}
+
 void kTHINKDATA::save(MtDataWriter& w) {
     nDDOIO::writeData(w, tbltype);
     nDDOIO::writeData(w, flg);
@@ -107,90 +181,16 @@ void kTHINKDATA::save(MtDataWriter& w) {
     w.writeF32(fusr_param[4]);
 }
 
-MtObject* kTHINKDATA::MyDTI::newInstance() const {
-    return new (16u) kTHINKDATA;
-}
-
 const MtDTI& rkThinkData::getDTI() const {
     return rkThinkData::DTI;
-}
-
-rkThinkData::~rkThinkData() {
-    destruct();
-}
-
-bool rkThinkData::load(MtStream& in) {
-    MtDataReader r(in, 4096);
-    if (r.readU32() != 0x6e6570) {
-        return false;
-    }
-    if (r.readU32() != DATA_VERSION) {
-        return false;
-    }
-    mArrayListNum = r.readU32();
-    for (u32 type = 0; type < mArrayListNum; ++type) {
-        const u32 nInfoNum = r.readU32();
-        const u32 nSizeBinary = r.readU32();
-        if (nSizeBinary != 0) {
-            void* pBinaryInfo = MtMemoryAllocator::getAllocator(rkThinkData::DTI)->memAlloc(nSizeBinary, 16);
-            u8* pBinaryCursor = static_cast<u8*>(pBinaryInfo);
-            for (u32 i = 0; i < nInfoNum; ++i) {
-                kTHINKDATA* pSource = new (pBinaryCursor) kTHINKDATA;
-                pSource->load(r);
-                pBinaryCursor += sizeof(kTHINKDATA);
-            }
-            mpArray[type] = static_cast<kTHINKDATA*>(pBinaryInfo);
-        } else {
-            mpArray[type] = nullptr;
-        }
-        mArrayNum[type] = nInfoNum;
-    }
-    return true;
-}
-
-bool rkThinkData::save(MtStream& out) {
-    MtDataWriter w(out, 4096, 4096);
-    w.writeU32(0x6e6570);
-    w.writeU32(DATA_VERSION);
-    w.writeU32(mArrayListNum);
-    for (u32 type = 0; type < mArrayListNum; ++type) {
-        const u32 nInfoNum = rkThinkData::getInfoNum(type);
-        w.writeU32(nInfoNum);
-        u32 nSizeBinary = (nInfoNum * sizeof(kTHINKDATA) + 15) & ~15;
-        w.writeU32(nSizeBinary);
-        for (u32 i = 0; i < nInfoNum; ++i) {
-            kTHINKDATA* pBinary = rkThinkData::getInfo(type, i);
-            if (pBinary != nullptr) {
-                pBinary->save(w);
-            }
-        }
-    }
-    return true;
 }
 
 MT_CTSTR rkThinkData::getExt() const {
     return "pen";
 }
 
-u32 rkThinkData::getInfoNum(s32 type) const {
-    if (static_cast<unsigned int>(type) <= 127) {
-        return mArrayNum[type];
-    } else {
-        return 0;
-    }
-}
-
-kTHINKDATA* rkThinkData::getInfo(s32 type, u32 index) const {
-    if (static_cast<unsigned int>(type) <= 127) {
-        if (index < getInfoNum(type)) {
-            return &mpArray[type][index];
-        }
-    }
-    return nullptr;
-}
-
-MtObject* rkThinkData::MyDTI::newInstance() const {
-    return new (16u) rkThinkData;
+const MtDTI& kTHINKDATA::getDTI() const {
+    return kTHINKDATA::DTI;
 }
 
 inline rkThinkData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

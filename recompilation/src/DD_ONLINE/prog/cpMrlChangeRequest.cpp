@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpMrlChangeRequest::getDTI() const {
-    return cpMrlChangeRequest::DTI;
+inline cpMrlChangeRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpMrlChangeRequest::MyDTI cpMrlChangeRequest::DTI("cpMrlChangeRequest", &::cpComponent::DTI, 88ul, 0u, 0u);
+
+MtObject* cpMrlChangeRequest::MyDTI::newInstance() const {
+    return new (16u) cpMrlChangeRequest;
 }
 
 void* cpMrlChangeRequest::operator new(size_t sz, u32 align) {
@@ -71,23 +75,13 @@ void cpMrlChangeRequest::requestResetMaterial() {
 }
 
 void cpMrlChangeRequest::requestEnemyChangeElementMaterial(nDDOGame::ELEMENT_TYPE elemType) {
-    // Approximate from the ELF
-    if (elemType == nDDOGame::ELEMENT_TYPE_INIT) {
-        if (mCEMReqInfo.mRequestType == cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_NONE) {
-            mCEMReqInfo.mRequestType = cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_ENCHANT_EM;
-            mCEMReqInfo.mElemType = elemType;
-        }
-    } else {
+    if (elemType != nDDOGame::ELEMENT_TYPE_INIT || mCEMReqInfo.mRequestType == cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_NONE) {
         mCEMReqInfo.mRequestType = cpMrlChangeRequest::cChangeElementMaterialRequsetInfo::REQ_TYPE_ENCHANT_EM;
         mCEMReqInfo.mElemType = elemType;
     }
 }
 
-inline cpMrlChangeRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpMrlChangeRequest::MyDTI cpMrlChangeRequest::DTI("cpMrlChangeRequest", &::cpComponent::DTI, 88ul, 0u, 0u);
-
-MtObject* cpMrlChangeRequest::MyDTI::newInstance() const {
-    return new (16u) cpMrlChangeRequest;
+const MtDTI& cpMrlChangeRequest::getDTI() const {
+    return cpMrlChangeRequest::DTI;
 }
 

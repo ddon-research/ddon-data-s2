@@ -21,8 +21,42 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlFuwaFuwaCtrl2::getDTI() const {
-    return cShlFuwaFuwaCtrl2::DTI;
+MtObject* cShlFuwaFuwaInfo2::MyDTI::newInstance() const {
+    return new (16u) cShlFuwaFuwaInfo2;
+}
+
+MtObject* cShlFuwaFuwaCtrl2::MyDTI::newInstance() const {
+    return new (16u) cShlFuwaFuwaCtrl2;
+}
+
+cShlFuwaFuwaInfo2::cShlFuwaFuwaInfo2() {
+    mInterFrame = 0.0f;
+    mFuwaFuwaOption = 0;
+    mRandom = 0.0f;
+    mTime = 0.0f;
+    mPeriod = 0.0f;
+    mScale = 0.0f;
+}
+
+cShlFuwaFuwaInfo2::~cShlFuwaFuwaInfo2() {
+}
+
+void cShlFuwaFuwaInfo2::copy(const cShlFuwaFuwaInfo2& srcInfo) {
+    mPeriod = srcInfo.mPeriod;
+    mScale = srcInfo.mScale;
+    mRandom = srcInfo.mRandom;
+    mTime = srcInfo.mTime;
+    mInterFrame = srcInfo.mInterFrame;
+    mFuwaFuwaOption = srcInfo.mFuwaFuwaOption;
+}
+
+void cShlFuwaFuwaInfo2::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "周期", &mPeriod, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "スケール", &mScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ランダム", &mRandom, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "有効時間", &mTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "補間フレーム", &mInterFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ふわふわオプション", &mFuwaFuwaOption, 0u, 0u);
 }
 
 cShlFuwaFuwaCtrl2::cShlFuwaFuwaCtrl2() {
@@ -67,51 +101,46 @@ void cShlFuwaFuwaCtrl2::init(uShlBase* pShl, const cShlFuwaFuwaInfo2& srcInfo) {
     updateFuwa(pShl, 1.0f);
 }
 
-__attribute__((weak)) void cShlFuwaFuwaCtrl2::updateFuwa(uShlBase* pShl, f32 deltaTime) {
-    DDON_STUB("cShlFuwaFuwaCtrl2::updateFuwa")
-    /* stub */
-}
-
-MtObject* cShlFuwaFuwaCtrl2::MyDTI::newInstance() const {
-    return new (16u) cShlFuwaFuwaCtrl2;
+void cShlFuwaFuwaCtrl2::updateFuwa(uShlBase* pShl, f32 deltaTime) {
+    if (pShl == nullptr) {
+        return;
+    }
+    mSeqTimer -= deltaTime;
+    if (mSeqTimer < 0.0f) {
+        mSeqTimer = 0.0f;
+        mIsEnd = true;
+    }
+    if (mFuwaFuwaOption & 1) {
+        MtVector3 vec;
+        vec.x = updateFuwaCore(mPeriodTimer.x, mPeriod.x, mScale.x, mInitPeriod.x, mInitScale.x, mInitRandom.x, deltaTime);
+        vec.y = updateFuwaCore(mPeriodTimer.y, mPeriod.y, mScale.y, mInitPeriod.y, mInitScale.y, mInitRandom.y, deltaTime);
+        vec.z = updateFuwaCore(mPeriodTimer.z, mPeriod.z, mScale.z, mInitPeriod.z, mInitScale.z, mInitRandom.z, deltaTime);
+        pShl->setPos(pShl->getPos() + vec - mPos);
+        mPos = vec;
+    }
+    if (mFuwaFuwaOption & 2) {
+        mInterFrame -= deltaTime;
+        mInterFrame = mInterFrame < 0.0f ? 0.0f : mInterFrame;
+        f32 rate = (mInitInterFrame - mInterFrame) / mInitInterFrame;
+        pShl->adjustDirToTarget(pShl->getLockOnTarget(), mInitShlDir, rate);
+    }
+    if (mFuwaFuwaOption & 4) {
+        pShl->adjustDirToMove();
+    }
+    if (mFuwaFuwaOption & 8) {
+        if (isEnd()) {
+            pShl->createNextShl(pShl->getShlParam()->shlNoDie, 0, false);
+            pShl->requestKill();
+        }
+    }
 }
 
 const MtDTI& cShlFuwaFuwaInfo2::getDTI() const {
     return cShlFuwaFuwaInfo2::DTI;
 }
 
-cShlFuwaFuwaInfo2::cShlFuwaFuwaInfo2() {
-    mInterFrame = 0.0f;
-    mFuwaFuwaOption = 0;
-    mRandom = 0.0f;
-    mTime = 0.0f;
-    mPeriod = 0.0f;
-    mScale = 0.0f;
-}
-
-cShlFuwaFuwaInfo2::~cShlFuwaFuwaInfo2() {
-}
-
-void cShlFuwaFuwaInfo2::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "周期", &mPeriod, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "スケール", &mScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ランダム", &mRandom, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "有効時間", &mTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "補間フレーム", &mInterFrame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ふわふわオプション", &mFuwaFuwaOption, 0u, 0u);
-}
-
-void cShlFuwaFuwaInfo2::copy(const cShlFuwaFuwaInfo2& srcInfo) {
-    mPeriod = srcInfo.mPeriod;
-    mScale = srcInfo.mScale;
-    mRandom = srcInfo.mRandom;
-    mTime = srcInfo.mTime;
-    mInterFrame = srcInfo.mInterFrame;
-    mFuwaFuwaOption = srcInfo.mFuwaFuwaOption;
-}
-
-MtObject* cShlFuwaFuwaInfo2::MyDTI::newInstance() const {
-    return new (16u) cShlFuwaFuwaInfo2;
+const MtDTI& cShlFuwaFuwaCtrl2::getDTI() const {
+    return cShlFuwaFuwaCtrl2::DTI;
 }
 
 inline cShlFuwaFuwaInfo2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

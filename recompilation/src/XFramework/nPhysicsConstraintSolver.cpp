@@ -95,6 +95,9 @@ __attribute__((weak)) void nPhysics::ConstraintSolver::InitializeLinearConstrain
     /* stub */
 }
 
+void nPhysics::ConstraintSolver::InitializeConstraintFixedAndFixed(nPhysics::CONSTRAINT& constraint, const nPhysics::CURRENT_RIGID_BODY_DATA& rigid_body1, const nPhysics::CURRENT_RIGID_BODY_DATA& rigid_body2, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
+}
+
 __attribute__((weak)) void nPhysics::ConstraintSolver::InitializeAngularConstraintDynamicAndDynamic(nPhysics::CONSTRAINT& constraint, const nPhysics::CURRENT_RIGID_BODY_DATA& rigid_body1, const nPhysics::CURRENT_RIGID_BODY_DATA& rigid_body2, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
     DDON_STUB("nPhysics::ConstraintSolver::InitializeAngularConstraintDynamicAndDynamic")
     /* stub */
@@ -108,9 +111,6 @@ __attribute__((weak)) void nPhysics::ConstraintSolver::InitializeAngularConstrai
 __attribute__((weak)) void nPhysics::ConstraintSolver::InitializeAngularConstraintFixedAndDynamic(nPhysics::CONSTRAINT& constraint, const nPhysics::CURRENT_RIGID_BODY_DATA& rigid_body1, const nPhysics::CURRENT_RIGID_BODY_DATA& rigid_body2, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
     DDON_STUB("nPhysics::ConstraintSolver::InitializeAngularConstraintFixedAndDynamic")
     /* stub */
-}
-
-void nPhysics::ConstraintSolver::InitializeConstraintFixedAndFixed(nPhysics::CONSTRAINT& constraint, const nPhysics::CURRENT_RIGID_BODY_DATA& rigid_body1, const nPhysics::CURRENT_RIGID_BODY_DATA& rigid_body2, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
 }
 
 __attribute__((weak)) void nPhysics::ConstraintSolver::SolveLinearConstraintDynamicAndDynamic(nPhysics::CONSTRAINT& constraint, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
@@ -128,9 +128,32 @@ __attribute__((weak)) void nPhysics::ConstraintSolver::SolveLinearConstraintFixe
     /* stub */
 }
 
-__attribute__((weak)) void nPhysics::ConstraintSolver::SolveAngularConstraintDynamicAndDynamic(nPhysics::CONSTRAINT& constraint, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
-    DDON_STUB("nPhysics::ConstraintSolver::SolveAngularConstraintDynamicAndDynamic")
-    /* stub */
+void nPhysics::ConstraintSolver::SolveConstraintFixedAndFixed(nPhysics::CONSTRAINT& constraint, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
+}
+
+void nPhysics::ConstraintSolver::SolveAngularConstraintDynamicAndDynamic(nPhysics::CONSTRAINT& constraint, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
+    nPhysics::Math::Vector3 delta_angular_velocity1 = delta_velocity1.Angular;
+    nPhysics::Math::Vector3 delta_angular_velocity2 = delta_velocity2.Angular;
+    const nPhysics::Math::Matrix3& inverse_inertia_tensor1 = constraint.InverseInertiaTensor1;
+    const nPhysics::Math::Matrix3& inverse_inertia_tensor2 = constraint.InverseInertiaTensor2;
+    for (u32 i = 0; i < constraint.Header.NumConstraint; i++) {
+        nPhysics::CONSTRAINT_CACHE2& constraint_cache = constraint.ConstraintCache[i];
+        const nPhysics::Math::Vector3 axis = constraint_cache.Axis;
+        const nPhysics::Math::Vector3 relative_velocity = delta_angular_velocity1 - delta_angular_velocity2;
+        const f32 delta_impulse = CalculateConstraintSIMD(constraint_cache, relative_velocity, axis);
+        const nPhysics::Math::Vector3 cross_axis_mass1(
+            (axis.mF32[0] * inverse_inertia_tensor1[0].mF32[0] + axis.mF32[1] * inverse_inertia_tensor1[1].mF32[0]) + axis.mF32[2] * inverse_inertia_tensor1[2].mF32[0],
+            (axis.mF32[0] * inverse_inertia_tensor1[0].mF32[1] + axis.mF32[1] * inverse_inertia_tensor1[1].mF32[1]) + axis.mF32[2] * inverse_inertia_tensor1[2].mF32[1],
+            (axis.mF32[0] * inverse_inertia_tensor1[0].mF32[2] + axis.mF32[1] * inverse_inertia_tensor1[1].mF32[2]) + axis.mF32[2] * inverse_inertia_tensor1[2].mF32[2]);
+        const nPhysics::Math::Vector3 cross_axis_mass2(
+            (axis.mF32[0] * inverse_inertia_tensor2[0].mF32[0] + axis.mF32[1] * inverse_inertia_tensor2[1].mF32[0]) + axis.mF32[2] * inverse_inertia_tensor2[2].mF32[0],
+            (axis.mF32[0] * inverse_inertia_tensor2[0].mF32[1] + axis.mF32[1] * inverse_inertia_tensor2[1].mF32[1]) + axis.mF32[2] * inverse_inertia_tensor2[2].mF32[1],
+            (axis.mF32[0] * inverse_inertia_tensor2[0].mF32[2] + axis.mF32[1] * inverse_inertia_tensor2[1].mF32[2]) + axis.mF32[2] * inverse_inertia_tensor2[2].mF32[2]);
+        delta_angular_velocity1 = nPhysics::Math::Vector3::MultiplyAdd(cross_axis_mass1, delta_impulse, delta_angular_velocity1);
+        delta_angular_velocity2.multiply_subtract(cross_axis_mass2, delta_impulse);
+    }
+    delta_velocity1.Angular = delta_angular_velocity1;
+    delta_velocity2.Angular = delta_angular_velocity2;
 }
 
 void nPhysics::ConstraintSolver::SolveAngularConstraintDynamicAndFixed(nPhysics::CONSTRAINT& constraint, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
@@ -185,9 +208,6 @@ void nPhysics::ConstraintSolver::SolveAngularConstraintFixedAndDynamic(nPhysics:
         delta_angular_velocity2.multiply_subtract(cross_axis_mass2, delta_impulse);
     }
     delta_velocity2.Angular = delta_angular_velocity2;
-}
-
-void nPhysics::ConstraintSolver::SolveConstraintFixedAndFixed(nPhysics::CONSTRAINT& constraint, nPhysics::DELTA_VELOCITY& delta_velocity1, nPhysics::DELTA_VELOCITY& delta_velocity2, const nPhysics::SOLVER_CONFIG& config) {
 }
 
 void nPhysics::ConstraintSolver::InitializeContact(const nPhysics::ORDERED_ID* id, const u32 num_id, const nPhysics::IoSPU::SOLVE_CONSTRAINT& solve_constraint) {

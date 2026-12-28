@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIMousePointer::getDTI() const {
-    return uGUIMousePointer::DTI;
+inline uGUIMousePointer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMousePointer::MyDTI uGUIMousePointer::DTI("uGUIMousePointer", &::uGUIBase::DTI, 2288ul, 0u, 0u);
+
+MtObject* uGUIMousePointer::MyDTI::newInstance() const {
+    return new (16u) uGUIMousePointer;
 }
 
 void* uGUIMousePointer::operator new(size_t sz, u32 align) {
@@ -71,6 +75,10 @@ void uGUIMousePointer::setup() {
     setInstNull(static_cast<cGUIInstNull*>(getInstance(3u, false)), true);
     mpInstAnim = static_cast<cGUIInstAnimation*>(getInstance(2u, false));
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMousePointer::updateInit);
+}
+
+void uGUIMousePointer::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMousePointer::updateWait);
 }
 
 void uGUIMousePointer::kill() {
@@ -181,20 +189,22 @@ void uGUIMousePointer::setAnmType(u32 uAnmType) {
     }
 }
 
-void uGUIMousePointer::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMousePointer::updateWait);
+void uGUIMousePointer::updateWait() {
+    cGUIInstNull* pInstNull = getInstNull();
+    if (pInstNull) {
+        mAlpha += static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isEnable() ? 0.2f : -0.2f;
+        if (mAlpha < 0.0f) {
+            mAlpha = 0.0f;
+        } else if (mAlpha > 1.0f) {
+            mAlpha = 1.0f;
+        }
+        pInstNull->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
+    }
+    const bool is_draw = checkDraw();
+    setDraw(is_draw);
 }
 
-__attribute__((weak)) void uGUIMousePointer::updateWait() {
-    DDON_STUB("uGUIMousePointer::updateWait")
-    /* stub */
-}
-
-inline uGUIMousePointer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMousePointer::MyDTI uGUIMousePointer::DTI("uGUIMousePointer", &::uGUIBase::DTI, 2288ul, 0u, 0u);
-
-MtObject* uGUIMousePointer::MyDTI::newInstance() const {
-    return new (16u) uGUIMousePointer;
+const MtDTI& uGUIMousePointer::getDTI() const {
+    return uGUIMousePointer::DTI;
 }
 

@@ -20,16 +20,16 @@
 extern template __attribute__((noinline)) void rTbl2<cCollNode>::allocData(unsigned int);
 #endif
 
-const MtDTI& cCollNode::getDTI() const {
-    return cCollNode::DTI;
-}
+inline cCollNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-cCollNode::~cCollNode() {
-    if (mpCollGeom == nullptr) {
-        return;
-    }
-    mpCollGeom->release();
-    mpCollGeom = nullptr;
+cCollNode::MyDTI cCollNode::DTI("cCollNode", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rCollNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCollNode::MyDTI rCollNode::DTI("rCollNode", &::rTbl2Base::DTI, 160ul, 0u, 0u);
+
+MtObject* cCollNode::MyDTI::newInstance() const {
+    return new (16u) cCollNode;
 }
 
 void cCollNode::createProperty(MtPropertyList& s) {
@@ -39,22 +39,6 @@ void cCollNode::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mHitCollisionFlag", &mHitCollisionFlag, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mNodeID", &mNodeID, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 1u, 0u);
-}
-
-inline cCollNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCollNode::MyDTI cCollNode::DTI("cCollNode", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cCollNode::MyDTI::newInstance() const {
-    return new (16u) cCollNode;
-}
-
-const MtDTI& rCollNode::getDTI() const {
-    return rCollNode::DTI;
-}
-
-void* rCollNode::operator new(size_t sz, u32 align) {
-    return rCollNode::getAllocator()->memAlloc(sz, align, rCollNode::DTI.getID());
 }
 
 bool rCollNode::loadData(MtDataReader& in, cCollNode* pData) {
@@ -76,12 +60,12 @@ bool rCollNode::loadData(MtDataReader& in, cCollNode* pData) {
     return true;
 }
 
-MT_CTSTR rCollNode::getExt() const {
-    return "coll_node";
+MtObject* rCollNode::MyDTI::newInstance() const {
+    return new (16u) rCollNode;
 }
 
-u32 rCollNode::getDataVersion() const {
-    return 110;
+void* rCollNode::operator new(size_t sz, u32 align) {
+    return rCollNode::getAllocator()->memAlloc(sz, align, rCollNode::DTI.getID());
 }
 
 bool rCollNode::loadCore(MtDataReader& r) {
@@ -110,12 +94,28 @@ bool rCollNode::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rCollNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+cCollNode::~cCollNode() {
+    if (mpCollGeom == nullptr) {
+        return;
+    }
+    mpCollGeom->release();
+    mpCollGeom = nullptr;
+}
 
-rCollNode::MyDTI rCollNode::DTI("rCollNode", &::rTbl2Base::DTI, 160ul, 0u, 0u);
+const MtDTI& cCollNode::getDTI() const {
+    return cCollNode::DTI;
+}
 
-MtObject* rCollNode::MyDTI::newInstance() const {
-    return new (16u) rCollNode;
+const MtDTI& rCollNode::getDTI() const {
+    return rCollNode::DTI;
+}
+
+MT_CTSTR rCollNode::getExt() const {
+    return "coll_node";
+}
+
+u32 rCollNode::getDataVersion() const {
+    return 110;
 }
 
 template cCollNode* rTbl2<cCollNode>::getData(unsigned int);

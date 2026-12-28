@@ -249,6 +249,30 @@ inline void* cRemoteProcedureAsync::MsgMTFN_Async::operator new(size_t sz, void*
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline RPC_ID cRemoteProcedure::getID() const {
+    // unproven
+    return mID;
+}
+
+inline bool cRemoteProcedure::isKill() const {
+    // unproven
+    return mKill;
+}
+
+inline void cRemoteProcedure::setID(RPC_ID id) {
+    // unproven
+    mID = id;
+}
+
+inline cRemoteProcedureAsync::MsgMTFN_Async::MsgMTFN_Async() {
+    // unproven
+}
+
+inline MtAllocator* cRemoteProcedureAsync::MsgMTFN_Async::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cRemoteProcedureAsync::MsgMTFN_Async::DTI);
+}
+
 inline void cRemoteProcedure::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cRemoteProcedure::DTI)->memFree(p_addr);
 }

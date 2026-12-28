@@ -129,6 +129,27 @@ inline void* cShlFuwaFuwaInfo2::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtRandom.h"
+
+#include <math.h>
+inline bool cShlFuwaFuwaCtrl2::isEnd() const {
+    return mIsEnd;
+}
+
+inline f32 cShlFuwaFuwaCtrl2::updateFuwaCore(f32& timer, f32& period, f32& scale, f32 initPeriod, f32 initScale, f32 initRandom, f32 deltaTime) {
+    if (period < 1.1920929e-07f) {
+        return 0.0f;
+    }
+    timer += deltaTime;
+    f32 rate = timer / period;
+    if (timer >= period) {
+        timer -= period;
+        rate = timer / period;
+        period = initPeriod * nDDOMath::random(1.0f - initRandom, 1.0f + initRandom);
+        scale = initScale * nDDOMath::random(1.0f - initRandom, 1.0f + initRandom);
+    }
+    return sinf(rate * 6.28318548f) * scale;
+}
 
 inline void* cShlFuwaFuwaCtrl2::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlFuwaFuwaCtrl2::DTI)->memAlloc(sz, align, ::cShlFuwaFuwaCtrl2::DTI.::MtDTI::getID());

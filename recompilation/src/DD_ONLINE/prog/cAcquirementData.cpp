@@ -20,12 +20,105 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAcquirement::cCustomSkillData::getDTI() const {
-    return cAcquirement::cCustomSkillData::DTI;
+MtObject* cAcquirement::cSkillDataBase::MyDTI::newInstance() const {
+    return new (16u) cAcquirement::cSkillDataBase;
+}
+
+MtObject* cAcquirement::cCustomSkillData::MyDTI::newInstance() const {
+    return new (16u) cAcquirement::cCustomSkillData;
 }
 
 void* cAcquirement::cCustomSkillData::operator new(size_t sz, u32 align) {
     return ::cAcquirement::cCustomSkillData::getAllocator()->memAlloc(sz, align, ::cAcquirement::cCustomSkillData::DTI.getID());
+}
+
+MtObject* cAcquirement::cNormalSkillData::MyDTI::newInstance() const {
+    return new (16u) cAcquirement::cNormalSkillData;
+}
+
+void* cAcquirement::cNormalSkillData::operator new(size_t sz, u32 align) {
+    return ::cAcquirement::cNormalSkillData::getAllocator()->memAlloc(sz, align, ::cAcquirement::cNormalSkillData::DTI.getID());
+}
+
+cAcquirement::cSkillDataBase::~cSkillDataBase() {
+    if (mTicket != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->returnTicket(mTicket);
+        mTicket = sArchiveManager::INVALID_TICKET;
+    }
+}
+
+void cAcquirement::cSkillDataBase::release() {
+    releaseResource();
+    cArcLoaderBase* const t0 = ::sArchiveManager::INVALID_TICKET;
+    if (mTicket != t0) {
+        ::sArchiveManager::getInstance()->returnTicket(mTicket);
+        mTicket = t0;
+    }
+    mTag = 0;
+    mJobId = 0;
+}
+
+void cAcquirement::cSkillDataBase::load(u32 job_id) {
+    mCS.lock();
+    if (mJobId != job_id) {
+        releaseResource();
+        const TICKET t1 = mTicket;
+        const TICKET t2 = sArchiveManager::INVALID_TICKET;
+        if (t1 != t2) {
+            sArchiveManager::getInstance()->returnTicket(t1);
+            mTicket = t2;
+        }
+        mTag = 0;
+        mJobId = 0;
+        if (job_id != 0) {
+            mJobId = job_id;
+            MtString str;
+            str.format(mTagStr.ptr(), job_id);
+            mTag = rArchiveListArray::convTagId(str.ptr());
+            loadResource();
+            if (!isComplete()) {
+                mTicket = sArchiveManager::getInstance()->IssueTicket();
+                if (mTicket != t2) {
+                    sArchiveManager::getInstance()->addTagEx(mTicket, mTag);
+                    sArchiveManager::getInstance()->attestationTicket(mTicket);
+                }
+            }
+        }
+    }
+    mCS.unlock();
+}
+
+bool cAcquirement::cSkillDataBase::updateLoad() {
+    cArcLoaderBase* const t0 = ::sArchiveManager::INVALID_TICKET;
+    if (mTicket != t0) {
+        if (::sArchiveManager::getInstance()->isTicketLoadFinish(mTicket)) {
+            if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
+                ::abort();
+            }
+            loadResource();
+            if (t0 != mTicket) {
+                ::sArchiveManager::getInstance()->returnTicket(mTicket);
+                mTicket = t0;
+            }
+            if (::scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                ::abort();
+            }
+            return true;
+        } else {
+            return false;
+        }
+    } else {
+        return true;
+    }
+}
+
+MT_CTSTR cAcquirement::cSkillDataBase::getMsg(rGUIMessage* pRes, u32 index) const {
+    if (pRes != nullptr) {
+        if (index < pRes->mMessageNum) {
+            return pRes->getMessage(index);
+        }
+    }
+    return "";
 }
 
 cAcquirement::cCustomSkillData::cCustomSkillData() : mpData(nullptr), mpMsgInfo(nullptr), mpMsgCommand(nullptr) {
@@ -34,15 +127,6 @@ cAcquirement::cCustomSkillData::cCustomSkillData() : mpData(nullptr), mpMsgInfo(
 
 cAcquirement::cCustomSkillData::~cCustomSkillData() {
     releaseResource();
-}
-
-bool cAcquirement::cCustomSkillData::isComplete() const {
-    if (mpData != nullptr) {
-        if (mpMsgInfo != nullptr) {
-            return mpMsgCommand != nullptr;
-        }
-    }
-    return false;
 }
 
 const rAcquirement::cCustomSkillData* cAcquirement::cCustomSkillData::getDataFromId(u32 skill_id) const {
@@ -260,16 +344,13 @@ void cAcquirement::cCustomSkillData::loadResource() {
     }
 }
 
-MtObject* cAcquirement::cCustomSkillData::MyDTI::newInstance() const {
-    return new (16u) cAcquirement::cCustomSkillData;
-}
-
-const MtDTI& cAcquirement::cNormalSkillData::getDTI() const {
-    return cAcquirement::cNormalSkillData::DTI;
-}
-
-void* cAcquirement::cNormalSkillData::operator new(size_t sz, u32 align) {
-    return ::cAcquirement::cNormalSkillData::getAllocator()->memAlloc(sz, align, ::cAcquirement::cNormalSkillData::DTI.getID());
+bool cAcquirement::cCustomSkillData::isComplete() const {
+    if (mpData != nullptr) {
+        if (mpMsgInfo != nullptr) {
+            return mpMsgCommand != nullptr;
+        }
+    }
+    return false;
 }
 
 cAcquirement::cNormalSkillData::cNormalSkillData() : mpData(nullptr), mpMsgInfo(nullptr), mpMsgCommand(nullptr) {
@@ -278,15 +359,6 @@ cAcquirement::cNormalSkillData::cNormalSkillData() : mpData(nullptr), mpMsgInfo(
 
 cAcquirement::cNormalSkillData::~cNormalSkillData() {
     releaseResource();
-}
-
-bool cAcquirement::cNormalSkillData::isComplete() const {
-    if (mpData != nullptr) {
-        if (mpMsgInfo != nullptr) {
-            return mpMsgCommand != nullptr;
-        }
-    }
-    return false;
 }
 
 const rAcquirement::cNormalSkillData* cAcquirement::cNormalSkillData::getDataFromSkillIndex(u32 skill_index) const {
@@ -479,101 +551,29 @@ void cAcquirement::cNormalSkillData::loadResource() {
     }
 }
 
-MtObject* cAcquirement::cNormalSkillData::MyDTI::newInstance() const {
-    return new (16u) cAcquirement::cNormalSkillData;
+bool cAcquirement::cNormalSkillData::isComplete() const {
+    if (mpData != nullptr) {
+        if (mpMsgInfo != nullptr) {
+            return mpMsgCommand != nullptr;
+        }
+    }
+    return false;
 }
 
 const MtDTI& cAcquirement::cSkillDataBase::getDTI() const {
     return cAcquirement::cSkillDataBase::DTI;
 }
 
-cAcquirement::cSkillDataBase::~cSkillDataBase() {
-    if (mTicket != sArchiveManager::INVALID_TICKET) {
-        sArchiveManager::getInstance()->returnTicket(mTicket);
-        mTicket = sArchiveManager::INVALID_TICKET;
-    }
-}
-
-void cAcquirement::cSkillDataBase::release() {
-    releaseResource();
-    cArcLoaderBase* const t0 = ::sArchiveManager::INVALID_TICKET;
-    if (mTicket != t0) {
-        ::sArchiveManager::getInstance()->returnTicket(mTicket);
-        mTicket = t0;
-    }
-    mTag = 0;
-    mJobId = 0;
-}
-
-void cAcquirement::cSkillDataBase::load(u32 job_id) {
-    mCS.lock();
-    if (mJobId != job_id) {
-        releaseResource();
-        const TICKET t1 = mTicket;
-        const TICKET t2 = sArchiveManager::INVALID_TICKET;
-        if (t1 != t2) {
-            sArchiveManager::getInstance()->returnTicket(t1);
-            mTicket = t2;
-        }
-        mTag = 0;
-        mJobId = 0;
-        if (job_id != 0) {
-            mJobId = job_id;
-            MtString str;
-            str.format(mTagStr.ptr(), job_id);
-            mTag = rArchiveListArray::convTagId(str.ptr());
-            loadResource();
-            if (!isComplete()) {
-                mTicket = sArchiveManager::getInstance()->IssueTicket();
-                if (mTicket != t2) {
-                    sArchiveManager::getInstance()->addTagEx(mTicket, mTag);
-                    sArchiveManager::getInstance()->attestationTicket(mTicket);
-                }
-            }
-        }
-    }
-    mCS.unlock();
-}
-
-bool cAcquirement::cSkillDataBase::updateLoad() {
-    cArcLoaderBase* const t0 = ::sArchiveManager::INVALID_TICKET;
-    if (mTicket != t0) {
-        if (::sArchiveManager::getInstance()->isTicketLoadFinish(mTicket)) {
-            if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
-                ::abort();
-            }
-            loadResource();
-            if (t0 != mTicket) {
-                ::sArchiveManager::getInstance()->returnTicket(mTicket);
-                mTicket = t0;
-            }
-            if (::scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                ::abort();
-            }
-            return true;
-        } else {
-            return false;
-        }
-    } else {
-        return true;
-    }
-}
-
 bool cAcquirement::cSkillDataBase::isComplete() const {
     return true;
 }
 
-MT_CTSTR cAcquirement::cSkillDataBase::getMsg(rGUIMessage* pRes, u32 index) const {
-    if (pRes != nullptr) {
-        if (index < pRes->mMessageNum) {
-            return pRes->getMessage(index);
-        }
-    }
-    return "";
+const MtDTI& cAcquirement::cCustomSkillData::getDTI() const {
+    return cAcquirement::cCustomSkillData::DTI;
 }
 
-MtObject* cAcquirement::cSkillDataBase::MyDTI::newInstance() const {
-    return new (16u) cAcquirement::cSkillDataBase;
+const MtDTI& cAcquirement::cNormalSkillData::getDTI() const {
+    return cAcquirement::cNormalSkillData::DTI;
 }
 
 inline cAcquirement::cSkillDataBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

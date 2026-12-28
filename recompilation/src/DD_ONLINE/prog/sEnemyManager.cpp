@@ -57,8 +57,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sEnemyManager::getDTI() const {
-    return sEnemyManager::DTI;
+sEnemyManager* sEnemyManager::mpInstance;
+
+inline sEnemyManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sEnemyManager::MyDTI sEnemyManager::DTI("sEnemyManager", &::sUnitManager::DTI, 232ul, 0u, 0u);
+
+MtObject* sEnemyManager::MyDTI::newInstance() const {
+    return new (16u) sEnemyManager;
 }
 
 void* sEnemyManager::operator new(size_t sz, u32 align) {
@@ -84,6 +90,37 @@ sEnemyManager::~sEnemyManager() {
     sEnemyManager::mpInstance = nullptr;
 }
 
+void sEnemyManager::releaseResource() {
+    if (mpEmBaseInfoSv != nullptr) {
+        mpEmBaseInfoSv->release();
+        mpEmBaseInfoSv = nullptr;
+    }
+    if (mprHumanEmPriset != nullptr) {
+        mprHumanEmPriset->release();
+        mprHumanEmPriset = nullptr;
+    }
+    if (mprHumanEmEquip != nullptr) {
+        mprHumanEmEquip->release();
+        mprHumanEmEquip = nullptr;
+    }
+    if (mprHumanEmCustomSkill != nullptr) {
+        mprHumanEmCustomSkill->release();
+        mprHumanEmCustomSkill = nullptr;
+    }
+    if (mpEnemyGroup != nullptr) {
+        mpEnemyGroup->release();
+        mpEnemyGroup = nullptr;
+    }
+    if (mprShakeChanceAdj != nullptr) {
+        mprShakeChanceAdj->release();
+        mprShakeChanceAdj = nullptr;
+    }
+    if (mpEnemyAdjustParam != nullptr) {
+        mpEnemyAdjustParam->release();
+        mpEnemyAdjustParam = nullptr;
+    }
+}
+
 void sEnemyManager::createProperty(MtPropertyList& s) {
     this->sUnitManager::createProperty(s);
 }
@@ -95,6 +132,25 @@ MtUI* sEnemyManager::createUI(MtProperty& prop) {
 bool sEnemyManager::update() {
     mEnemyDistanceInfo.update();
     return this->sUnitManager::update();
+}
+
+void sEnemyManager::cEnemyDistanceInfo::update() {
+    u32 UnitNum = sEnemyManager::getInstance()->getUnitNum();
+    uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayer == nullptr || UnitNum == 0) {
+        return;
+    }
+    f32 NearestDistance = 10000.0f;
+    f32 NearestDistanceSuperErosion = 10000.0f;
+    for (u32 UnitIdx = 0; UnitIdx < UnitNum; UnitIdx++) {
+        uCharacter* pEnemy = sEnemyManager::getInstance()->getUnit<uCharacter>(UnitIdx);
+        if (pEnemy != nullptr) {
+            updateNearestDistance(&NearestDistance, pEnemy, pPlayer);
+            updateNearestDistanceSuperErosion(&NearestDistanceSuperErosion, pEnemy, pPlayer);
+        }
+    }
+    mNearestDistance = NearestDistance;
+    mNearestDistanceSuperErosion = NearestDistanceSuperErosion;
 }
 
 void sEnemyManager::createResource() {
@@ -138,42 +194,6 @@ void sEnemyManager::createResource() {
     }
 }
 
-void sEnemyManager::releaseResource() {
-    if (mpEmBaseInfoSv != nullptr) {
-        mpEmBaseInfoSv->release();
-        mpEmBaseInfoSv = nullptr;
-    }
-    if (mprHumanEmPriset != nullptr) {
-        mprHumanEmPriset->release();
-        mprHumanEmPriset = nullptr;
-    }
-    if (mprHumanEmEquip != nullptr) {
-        mprHumanEmEquip->release();
-        mprHumanEmEquip = nullptr;
-    }
-    if (mprHumanEmCustomSkill != nullptr) {
-        mprHumanEmCustomSkill->release();
-        mprHumanEmCustomSkill = nullptr;
-    }
-    if (mpEnemyGroup != nullptr) {
-        mpEnemyGroup->release();
-        mpEnemyGroup = nullptr;
-    }
-    if (mprShakeChanceAdj != nullptr) {
-        mprShakeChanceAdj->release();
-        mprShakeChanceAdj = nullptr;
-    }
-    if (mpEnemyAdjustParam != nullptr) {
-        mpEnemyAdjustParam->release();
-        mpEnemyAdjustParam = nullptr;
-    }
-}
-
-__attribute__((weak)) estUnitType<uDDOModel, void> sEnemyManager::createUnit(u32 unique_id, u32 enemyID) {
-    DDON_STUB("sEnemyManager::createUnit")
-    __builtin_unreachable();
-}
-
 bool sEnemyManager::isCategoryActive(nEnemy::ENEMY_CATEGORY category, u32 enemyID) const {
     bool b3_0;
     if (mpEmBaseInfoSv == nullptr) {
@@ -203,8 +223,112 @@ bool sEnemyManager::isCategoryActive(nEnemy::ENEMY_CATEGORY category, u32 enemyI
     return b3_0;
 }
 
-u32 sEnemyManager::getLodDistDataKindNum() {
-    return 4;
+estUnitType<uDDOModel, void> sEnemyManager::createUnit(u32 unique_id, u32 enemyID) {
+    if (enemyID >= nEnemy::EM_ALL_NUM) {
+        return nullptr;
+    }
+    u32 line = nEnemy::emBaseInfoTbl[enemyID].hangType == nEnemy::HANG_TYPE_CLIMBED ? 7 : 11;
+    uEnemy* pEnemy = nullptr;
+    cUseCompEnemy info;
+    info.mEnemyEnumID = static_cast<nEnemy::ENEMY_ID>(enemyID);
+    bool isCreateOrgClass = true;
+    switch (enemyID) {
+    case nEnemy::EM_GIGAN_MAKINA:
+    case nEnemy::EM_GIGAN_MAKINA_EXVAR_0:
+    case nEnemy::EM_GIGAN_MAKINA_2:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm015850::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_GHOST:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm015620::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_MAN_EATER:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm011400::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_EROSION_BAPHOMET:
+    case nEnemy::EM_EROSION_BAPHOMET_NORA:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm020601::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_BIG_EAR_GRIMM_WARG:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm010210::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_ALLIGATOR_SAURIAN:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm011500::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_GORE_CYCLOPS:
+    case nEnemy::EM_GORE_CYCLOPS_EXVAR_0:
+    case nEnemy::EM_GORE_CYCLOPS_EXVAR_1:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm015010::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_HEDGEHOG_OGRE:
+    case nEnemy::EM_HEDGEHOG_OGRE_EXVAR_0:
+    case nEnemy::EM_HEDGEHOG_OGRE_EXVAR_1:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm015506::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_TARASUK:
+    case nEnemy::EM_RARE_TARASUK:
+    case nEnemy::EM_RARE_TARASUK_2:
+    case nEnemy::EM_TARASUK_EXVAR_0:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm015720::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_SUPER_EROSION_BEHEMOTTO:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm015717::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    case nEnemy::EM_DANGOMUSHI:
+    case nEnemy::EM_DANGOMUSHI_2:
+        pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm010820::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+        break;
+    default:
+        isCreateOrgClass = false;
+        break;
+    }
+    if (!isCreateOrgClass) {
+        switch (nEnemy::emBaseInfoTbl[enemyID].classType) {
+        case nEnemy::EM_CLASS_2LEG:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm2Leg::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_2LEGL:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm2LegL::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_2LEG_FLYS:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm2LegFlyS::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_2LEG_FLYL:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm2LegFlyL::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_4LEG:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm4Leg::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_4LEGL:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm4LegL::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_4LEG_FLYL:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEm4LegFlyL::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_FLOAT:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEmFloat::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_PEACE:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEmPeace::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_WEAK:
+        case nEnemy::EM_CLASS_WEAK_AGGRESSIVE:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEmWeak::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        case nEnemy::EM_CLASS_HUMAN: {
+            uHumanEnemy* p_hm = static_cast<uHumanEnemy*>(sUnitManager::createUnit(uHumanEnemy::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            if (p_hm != nullptr) {
+                p_hm->setEnemyEnumID(static_cast<nEnemy::ENEMY_ID>(enemyID));
+            }
+            return p_hm;
+        }
+        case nEnemy::EM_CLASS_OM:
+            pEnemy = static_cast<uEnemy*>(sUnitManager::createUnit(uEmOm::DTI, unique_id, line, sUnitExt::GPT_ENEMY, 1, &info).mpUnit);
+            break;
+        default:
+            break;
+        }
+    }
+    return pEnemy;
 }
 
 u32 sEnemyManager::getLodDistDataKind(uBaseModel* bm) {
@@ -235,19 +359,6 @@ void sEnemyManager::setLODDist(uBaseModel* bm) {
     sUnitManager::cLODDistData* pLodData = getLodDistData(getLodDistDataKind(bm));
     *reinterpret_cast<f32*>(reinterpret_cast<char*>(bm) + 0x190) = pLodData->getLow();
     *reinterpret_cast<f32*>(reinterpret_cast<char*>(bm) + 0x194) = pLodData->getMed();
-}
-
-f32 sEnemyManager::getShakeChanceAdjust(u32 index) const {
-    if (mprShakeChanceAdj != nullptr) {
-        cAdjustParam* pParam = mprShakeChanceAdj->getData(index);
-        if (pParam != nullptr) {
-            return pParam->mParam;
-        } else {
-            return 0.0f;
-        }
-    } else {
-        return 0.0f;
-    }
 }
 
 const cHumanEnemyEquip* sEnemyManager::getHumanEnemyEquipData(u32 presetId) const {
@@ -453,26 +564,17 @@ bool sEnemyManager::isHumanEnemyOriginalCsArc(u32 presetId) const {
     return b2_0;
 }
 
-__attribute__((weak)) bool sEnemyManager::isRageEnemy() {
-    DDON_STUB("sEnemyManager::isRageEnemy")
-    return {};
-}
-
-f32 sEnemyManager::getEmAdjustParam(nEnemy::EM_ADJUST_PARAM param) const {
-    if (mpEnemyAdjustParam != nullptr) {
-        if (static_cast<unsigned int>(param) < mpEnemyAdjustParam->getDataNum()) {
-            cAdjustParam* pParam = mpEnemyAdjustParam->getData(static_cast<u32>(param));
-            if (pParam != nullptr) {
-                return pParam->mParam;
-            } else {
-                return 0.0f;
+bool sEnemyManager::isRageEnemy() {
+    for (u32 i = 0; i < getUnitNum(); i++) {
+        uCharacter* pChar = getUnit<uCharacter>(i);
+        if (pChar != nullptr && pChar->isEnemy()) {
+            uEnemy* pEm = static_cast<uEnemy*>(pChar);
+            if (pEm->isStatusRage()) {
+                return true;
             }
-        } else {
-            return 0.0f;
         }
-    } else {
-        return 0.0f;
     }
+    return false;
 }
 
 u32 sEnemyManager::getEnemyGroupId(u32 em_id) {
@@ -615,18 +717,41 @@ s32 sEnemyManager::getMsgIndexFromEnemyGroup(u32 em_group) {
     return static_cast<s32>(v3_8);
 }
 
-sEnemyManager* sEnemyManager::mpInstance;
-
-inline sEnemyManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sEnemyManager::MyDTI sEnemyManager::DTI("sEnemyManager", &::sUnitManager::DTI, 232ul, 0u, 0u);
-
-MtObject* sEnemyManager::MyDTI::newInstance() const {
-    return new (16u) sEnemyManager;
+f32 sEnemyManager::getShakeChanceAdjust(u32 index) const {
+    if (mprShakeChanceAdj != nullptr) {
+        cAdjustParam* pParam = mprShakeChanceAdj->getData(index);
+        if (pParam != nullptr) {
+            return pParam->mParam;
+        } else {
+            return 0.0f;
+        }
+    } else {
+        return 0.0f;
+    }
 }
 
-__attribute__((weak)) void sEnemyManager::cEnemyDistanceInfo::update() {
-    DDON_STUB("sEnemyManager::cEnemyDistanceInfo::update")
-    /* stub */
+f32 sEnemyManager::getEmAdjustParam(nEnemy::EM_ADJUST_PARAM param) const {
+    if (mpEnemyAdjustParam != nullptr) {
+        if (static_cast<unsigned int>(param) < mpEnemyAdjustParam->getDataNum()) {
+            cAdjustParam* pParam = mpEnemyAdjustParam->getData(static_cast<u32>(param));
+            if (pParam != nullptr) {
+                return pParam->mParam;
+            } else {
+                return 0.0f;
+            }
+        } else {
+            return 0.0f;
+        }
+    } else {
+        return 0.0f;
+    }
+}
+
+const MtDTI& sEnemyManager::getDTI() const {
+    return sEnemyManager::DTI;
+}
+
+u32 sEnemyManager::getLodDistDataKindNum() {
+    return 4;
 }
 

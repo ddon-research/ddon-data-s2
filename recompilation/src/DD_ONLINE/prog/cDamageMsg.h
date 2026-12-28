@@ -14,6 +14,7 @@ class MtAllocator;
 class MtDTI;
 class MtVector3;
 class cHitInfo;
+class cHitInfoAfterCommon;
 class cHitInfoAfterLocal;
 
 // Declarations
@@ -31,6 +32,7 @@ using u64 = __uint64_t;
 
 class cDamageMsg : public MtObject
 {
+    friend class cHitInfoAfterCommon;
 public:
     class MyDTI;
     struct GuardData;
@@ -179,6 +181,75 @@ inline cDamageMsg::cDamageMsg() {
     setAttackAttrPrivate(0u);
 }
 
+inline void cDamageMsg::copy(const cDamageMsg& msg) {
+    setAttackerUIDPrivate(msg.getAttackerUIDPrivate());
+    setAttackParamUIDPrivate(msg.getAttackParamUIDPrivate());
+    setDfdNodeUIDPrivate(msg.getDfdNodeUIDPrivate());
+    setAtkAdjustUniqueIdPrivate(msg.getAtkAdjustUniqueIdPrivate());
+    setDamageDirPrivate(msg.getDamageDirPrivate());
+    setAttackerShlPrivate(msg.isAttackerShlPrivate());
+    setShlOwnerIDPrivate(msg.getShlOwnerIDPrivate());
+    setReceiveInfoPrivate(msg.isReceiveInfoPrivate());
+    setAttackAttrPrivate(msg.getAttackAttrPrivate());
+    mLocalInfo.copy(msg.mLocalInfo);
+}
+
+inline u16 cDamageMsg::getAtkAdjustUniqueId() const {
+    // unproven
+    return getAtkAdjustUniqueIdPrivate();
+}
+
+inline u16 cDamageMsg::getAtkAdjustUniqueIdPrivate() const {
+    // unproven
+    return mData.mAtkAdjustUniqueId;
+}
+
+inline u32 cDamageMsg::getAttackAttr() const {
+    return getAttackAttrPrivate();
+}
+
+inline u32 cDamageMsg::getAttackAttrPrivate() const {
+    return mData.mAttackAttr;
+}
+
+inline u32 cDamageMsg::getAttackerUID() const {
+    return static_cast<u32>(getAttackerUIDPrivate());
+}
+
+inline u64 cDamageMsg::getAttackerUIDPrivate() const {
+    return mData.mAttackerUID;
+}
+
+inline const MtVector3& cDamageMsg::getDamageDir() const {
+    return getDamageDirPrivate();
+}
+
+inline const MtVector3& cDamageMsg::getDamageDirPrivate() const {
+    // unproven
+    return mData.mDamageDir;
+}
+
+inline u64 cDamageMsg::getDfdNodeUID() const {
+    return getDfdNodeUIDPrivate();
+}
+
+inline u64 cDamageMsg::getDfdNodeUIDPrivate() const {
+    return mData.mDfdNodeUID;
+}
+
+inline bool cDamageMsg::isAttackerShlPrivate() const {
+    return mData.mIsAttackerShl;
+}
+
+inline bool cDamageMsg::isReceiveInfoPrivate() const {
+    // unproven
+    return mData.mIsReceiveInfo;
+}
+
+inline void cDamageMsg::onReceiveFlag() {
+    setReceiveInfoPrivate(true);
+}
+
 inline void cDamageMsg::setAtkAdjustUniqueIdPrivate(u16 NewValue) {
     mData.mAtkAdjustUniqueId = NewValue;
 }
@@ -196,6 +267,10 @@ inline void cDamageMsg::setAttackerShlPrivate(bool NewValue) {
     mData.mIsAttackerShl = NewValue;
 }
 
+inline void cDamageMsg::setDamageDir(const MtVector3& damage_dir) {
+    setDamageDirPrivate(damage_dir);
+}
+
 inline void cDamageMsg::setDamageDirPrivate(const MtVector3& NewValue) {
     mData.mDamageDir = NewValue;
 }
@@ -211,6 +286,10 @@ inline void cDamageMsg::setReceiveInfoPrivate(bool NewValue) {
 
 inline void cDamageMsg::setShlOwnerIDPrivate(u32 NewValue) {
     mData.mShlOwnerID = NewValue;
+}
+
+inline void cDamageMsg::setShlOwnerUID(u64 uID) {
+    setShlOwnerIDPrivate(static_cast<u32>(uID));
 }
 
 inline MtAllocator* cDamageMsg::getAllocator() {

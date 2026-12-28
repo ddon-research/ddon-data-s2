@@ -34,25 +34,52 @@ inline cZoneIndoorLight::cZoneIndoorLight() {
     mSkyColorFogUseFrame = 30.0f;
 }
 
-const MtDTI& cIndoorSkyFogParam::getDTI() const {
-    return cIndoorSkyFogParam::DTI;
+MtObject* cZoneIndoorLight::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cZoneIndoorLight;
 }
 
-cIndoorSkyFogParam::cIndoorSkyFogParam() {
-    mWeatherId = 0;
-    mIntensity = 1.0f;
-    mDensity = 1.0f;
-    mStart = 1000.0f;
-    mEnd = 3000.0f;
-    mId = 0;
+MtObject* cIndoorSkyFogParam::MyDTI::newInstance() const {
+    return new (16u) cIndoorSkyFogParam;
 }
 
-void cIndoorSkyFogParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mWeatherId", &mWeatherId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIntensity", &mIntensity, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDensity", &mDensity, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
+const cIndoorSkyFogParam* cZoneIndoorLight::getDayFogParam(u32 WeatherId) {
+    return getFogParam(mDayFogParamArray, WeatherId);
+}
+
+const cIndoorSkyFogParam* cZoneIndoorLight::getNightFogParam(u32 WeatherId) {
+    return getFogParam(mNightFogParamArray, WeatherId);
+}
+
+void cZoneIndoorLight::createProperty(MtPropertyList& s) {
+    this->nSoundTrigger::cCategory::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightInfiniteRate", &mLightInfiniteRate, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightHemiRateDay", &mLightHemiRateDay, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightHemiRateDayRev", &mLightHemiRateDayRev, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightHemiRateNight", &mLightHemiRateNight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightHemiRateNightRev", &mLightHemiRateNightRev, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightSubRateDay", &mLightSubRateDay, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightSubRateNight", &mLightSubRateNight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseSkyFogParam", &mUseSkyFogParam, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDayFogParamArray", static_cast<MtObject*>(&mDayFogParamArray), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNightFogParamArray", static_cast<MtObject*>(&mNightFogParamArray), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSkyColorFogUseFrame", &mSkyColorFogUseFrame, 0u, 0u);
+}
+
+MtObject* cZoneIndoorGrassOff::MyDTI::newInstance() const {
+    return new (16u) cZoneIndoorGrassOff;
+}
+
+MtObject* cZoneIndoorWeatherEffectOff::MyDTI::newInstance() const {
+    return new (16u) cZoneIndoorWeatherEffectOff;
+}
+
+MtObject* cZoneIndoorScrlEfcOff::MyDTI::newInstance() const {
+    return new (16u) cZoneIndoorScrlEfcOff;
+}
+
+MtObject* cZoneIndoorWindCtrl::MyDTI::newInstance() const {
+    return new (16u) cZoneIndoorWindCtrl;
 }
 
 void cIndoorSkyFogParam::setupFromCopy(const cIndoorSkyFogParam* pData) {
@@ -71,20 +98,21 @@ void cIndoorSkyFogParam::setupFromLerp(cIndoorSkyFogParam* pStart, cIndoorSkyFog
     mId = pStart->mId;
 }
 
-MtObject* cIndoorSkyFogParam::MyDTI::newInstance() const {
-    return new (16u) cIndoorSkyFogParam;
+void cIndoorSkyFogParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mWeatherId", &mWeatherId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIntensity", &mIntensity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDensity", &mDensity, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
 }
 
-const MtDTI& cZoneIndoorGrassOff::getDTI() const {
-    return cZoneIndoorGrassOff::DTI;
-}
-
-MtObject* cZoneIndoorGrassOff::MyDTI::newInstance() const {
-    return new (16u) cZoneIndoorGrassOff;
-}
-
-const MtDTI& cZoneIndoorLight::getDTI() const {
-    return cZoneIndoorLight::DTI;
+cIndoorSkyFogParam::cIndoorSkyFogParam() {
+    mWeatherId = 0;
+    mIntensity = 1.0f;
+    mDensity = 1.0f;
+    mStart = 1000.0f;
+    mEnd = 3000.0f;
+    mId = 0;
 }
 
 cZoneIndoorLight::~cZoneIndoorLight() {
@@ -141,56 +169,28 @@ cZoneIndoorLight::~cZoneIndoorLight() {
     mNightFogParamArray.mLength = 0;
 }
 
-const cIndoorSkyFogParam* cZoneIndoorLight::getDayFogParam(u32 WeatherId) {
-    return getFogParam(mDayFogParamArray, WeatherId);
+const MtDTI& cZoneIndoorLight::getDTI() const {
+    return cZoneIndoorLight::DTI;
 }
 
-const cIndoorSkyFogParam* cZoneIndoorLight::getNightFogParam(u32 WeatherId) {
-    return getFogParam(mNightFogParamArray, WeatherId);
-}
-
-void cZoneIndoorLight::createProperty(MtPropertyList& s) {
-    this->nSoundTrigger::cCategory::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mLightInfiniteRate", &mLightInfiniteRate, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLightHemiRateDay", &mLightHemiRateDay, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLightHemiRateDayRev", &mLightHemiRateDayRev, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLightHemiRateNight", &mLightHemiRateNight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLightHemiRateNightRev", &mLightHemiRateNightRev, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLightSubRateDay", &mLightSubRateDay, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLightSubRateNight", &mLightSubRateNight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUseSkyFogParam", &mUseSkyFogParam, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDayFogParamArray", static_cast<MtObject*>(&mDayFogParamArray), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNightFogParamArray", static_cast<MtObject*>(&mNightFogParamArray), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSkyColorFogUseFrame", &mSkyColorFogUseFrame, 0u, 0u);
-}
-
-MtObject* cZoneIndoorLight::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cZoneIndoorLight;
-}
-
-const MtDTI& cZoneIndoorScrlEfcOff::getDTI() const {
-    return cZoneIndoorScrlEfcOff::DTI;
-}
-
-MtObject* cZoneIndoorScrlEfcOff::MyDTI::newInstance() const {
-    return new (16u) cZoneIndoorScrlEfcOff;
-}
-
-const MtDTI& cZoneIndoorWeatherEffectOff::getDTI() const {
-    return cZoneIndoorWeatherEffectOff::DTI;
-}
-
-MtObject* cZoneIndoorWeatherEffectOff::MyDTI::newInstance() const {
-    return new (16u) cZoneIndoorWeatherEffectOff;
+const MtDTI& cIndoorSkyFogParam::getDTI() const {
+    return cIndoorSkyFogParam::DTI;
 }
 
 const MtDTI& cZoneIndoorWindCtrl::getDTI() const {
     return cZoneIndoorWindCtrl::DTI;
 }
 
-MtObject* cZoneIndoorWindCtrl::MyDTI::newInstance() const {
-    return new (16u) cZoneIndoorWindCtrl;
+const MtDTI& cZoneIndoorScrlEfcOff::getDTI() const {
+    return cZoneIndoorScrlEfcOff::DTI;
+}
+
+const MtDTI& cZoneIndoorWeatherEffectOff::getDTI() const {
+    return cZoneIndoorWeatherEffectOff::DTI;
+}
+
+const MtDTI& cZoneIndoorGrassOff::getDTI() const {
+    return cZoneIndoorGrassOff::DTI;
 }
 
 inline cZoneIndoorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

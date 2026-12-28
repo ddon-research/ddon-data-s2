@@ -175,6 +175,11 @@ inline void* uSynchroSpotLight::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uSynchroLightShaft::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uSynchroLightShaft::DTI);
+}
+
 inline bool uSynchroPointLight::isRevisionEffectColor() {
     return mIsRevisionEffectColor;
 }

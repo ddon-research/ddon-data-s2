@@ -73,18 +73,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFSMOrder::getDTI() const {
-    return cFSMOrder::DTI;
+inline cFSMOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMOrder::MyDTI cFSMOrder::DTI("cFSMOrder", &::cFSMBase::DTI, 240ul, 0u, 0u);
+
+MtObject* cFSMOrder::MyDTI::newInstance() const {
+    return new (16u) cFSMOrder;
 }
 
 void* cFSMOrder::operator new(size_t sz, u32 align) {
     return cFSMOrder::getAllocator()->memAlloc(sz, align, cFSMOrder::DTI.getID());
-}
-
-void cFSMOrder::callbackUpdate() {
-    this->cFSMBase::callbackUpdate();
-    mIsSceAreaHit = false;
-    mIsSceAreaHitOld = false;
 }
 
 u32 cFSMOrder::stateUpdateJumpArea(MtObject* pParam, MtObject* pCaller) {
@@ -120,9 +118,59 @@ u32 cFSMOrder::stateUpdateJumpPosition(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateJumpPosition(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateJumpPosition")
-    return {};
+u32 cFSMOrder::stateJumpPosition(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamJumpPos* pParamJumpPos = static_cast<cFSMOrderParamJumpPos*>(pParam->cast(cFSMOrderParamJumpPos::DTI));
+    if (pParamJumpPos == nullptr) {
+        return 0;
+    }
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return 0;
+    }
+    uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayer == nullptr) {
+        return 0;
+    }
+    switch (mRno) {
+    case 0:
+        sGame::getInstance()->fadeOut(pParamJumpPos->mFadeOutTime, 0);
+        ++mRno;
+        break;
+    case 1:
+        if (sGame::getInstance()->isFadeEnd()) {
+            if (pParamJumpPos->mJumpType == cFSMOrderParamJumpPos::TYPE_DIRECT) {
+                pPlayer->resetPos(pParamJumpPos->mPos);
+                pPlayer->getActionRequestPtr()->requestAction(nHuman::ACT_FOOTWORK_WARP);
+            } else if (pParamJumpPos->mJumpType == cFSMOrderParamJumpPos::TYPE_START_POS) {
+                if (static_cast<aStage*>(sArea::getInstance()->getArea(sAreaExt::LV_STAGE))->getStageInfo() == nullptr) {
+                    return 0;
+                }
+                if (static_cast<aStage*>(sArea::getInstance()->getArea(sAreaExt::LV_STAGE))->getStageInfo()->getStartPos() == nullptr) {
+                    return 0;
+                }
+                if (pParamJumpPos->mJumpStagePosNo >= static_cast<aStage*>(sArea::getInstance()->getArea(sAreaExt::LV_STAGE))->getStageInfo()->getStartPos()->getInfoNum()) {
+                    return 0;
+                }
+                rStartPos::Info* pInfo = static_cast<rStartPos::Info*>(static_cast<aStage*>(sArea::getInstance()->getArea(sAreaExt::LV_STAGE))->getStageInfo()->getStartPos()->mInfoList[pParamJumpPos->mJumpStagePosNo]);
+                pPlayer->resetPos(sWorldOffset::getInstance()->getOffsetPos(pInfo->mPos));
+                pPlayer->setAngle(pInfo->mAng);
+                pPlayer->getActionRequestPtr()->requestAction(nHuman::ACT_FOOTWORK_WARP);
+            }
+            static_cast<sCameraExt*>(sCamera::getInstance())->resetGameCamera();
+            sGame::getInstance()->fadeIn(pParamJumpPos->mFadeInTime, 0);
+            ++mRno;
+        }
+        break;
+    case 2:
+        if (sGame::getInstance()->isFadeEnd()) {
+            ++mRno;
+        }
+        break;
+    case 3:
+        mIsEndJumpPos = true;
+        mRno = 4;
+        break;
+    }
+    return 0;
 }
 
 u32 cFSMOrder::stateUpdatePlayBGM(MtObject* pParam, MtObject* pCaller) {
@@ -162,6 +210,11 @@ u32 cFSMOrder::stateUpdatePlayBGM(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
+u32 cFSMOrder::stateUpdatePlayStageBGM(MtObject* pParam, MtObject* pCaller) {
+    static_cast<aStage*>(sArea::getInstance()->mpArea[2])->callNormalStageBGM();
+    return 0;
+}
+
 u32 cFSMOrder::stateUpdateStopBGM(MtObject* pParam, MtObject* pCaller) {
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamBGMStop::DTI.mName;
@@ -183,11 +236,6 @@ u32 cFSMOrder::stateUpdateStopBGM(MtObject* pParam, MtObject* pCaller) {
     }
     sSoundManager::getInstance()->endFsmReq(sEventManager::getInstance()->mIsContinuation);
     sFlag::getInstance()->setFlag(4u, 4u, true, true, false);
-    return 0;
-}
-
-u32 cFSMOrder::stateUpdatePlayStageBGM(MtObject* pParam, MtObject* pCaller) {
-    static_cast<aStage*>(sArea::getInstance()->mpArea[2])->callNormalStageBGM();
     return 0;
 }
 
@@ -336,6 +384,34 @@ u32 cFSMOrder::stateCheckLayout(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
+u32 cFSMOrder::stateUpdateChangeBattleThink(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamChangeBattleThink* pFSMOrderParamChangeBattleThink;
+    pFSMOrderParamChangeBattleThink = static_cast<cFSMOrderParamChangeBattleThink*>(pParam->cast(cFSMOrderParamChangeBattleThink::DTI));
+    if (pFSMOrderParamChangeBattleThink == nullptr) {
+        return 0;
+    }
+    nLayout::stLayoutID layoutID(sGame::getInstance()->getStageNo(), pFSMOrderParamChangeBattleThink->mGroup);
+    uNpc* pNpc = static_cast<uNpc*>(sNpcManager::getInstance()->getLayoutUnit(layoutID, pFSMOrderParamChangeBattleThink->mId));
+    if (pNpc == nullptr) {
+        return 0;
+    }
+    if (!pNpc->isInvolveOCDAction()) {
+        pNpc->getActMgrPtr()->endActionNoSend();
+    }
+    switch (pFSMOrderParamChangeBattleThink->mBattleThink) {
+    case 0:
+        pNpc->changeThinkToDefault();
+        break;
+    case 1:
+        pNpc->changeThinkToPlayer();
+        break;
+    case 2:
+        pNpc->changeThinkToEnemy();
+        break;
+    }
+    return 0;
+}
+
 u32 cFSMOrder::stateUpdateCallSchdlEv(MtObject* pParam, MtObject* pCaller) {
     mRno = 0;
     const MtDTI& t0 = pParam->getDTI();
@@ -419,91 +495,31 @@ u32 cFSMOrder::stateUpdateCallFsmEv(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMOrder::stateCallFsmEv(MtObject* pParam, MtObject* pCaller) {
-    // Approximate from the ELF
-    const MtDTI& t0 = pParam->getDTI();
-    MT_CTSTR v0_1 = cFSMOrderParamCallEvent::DTI.mName;
-    if (v0_1 != t0.mName) {
-        for (const MtDTI* v0_0 = &t0;;) {
-            MtDTI* v1_0 = v0_0->mpParent;
-            if (v1_0 == nullptr) {
-                return 0;
-            }
-            if (v0_1 != v1_0->mName) {
-                v0_0 = v1_0;
-            } else {
-                break;
-            }
-        }
-        if (pParam == nullptr) {
-            return 0;
-        }
-    }
-    sEventManager* v4_9;
-    if (mRno == 1) {
-        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isEventBusy()) {
-            mRno = 2;
-        }
+    cFSMOrderParamCallEvent* pParamCallEvent = static_cast<cFSMOrderParamCallEvent*>(pParam->cast(cFSMOrderParamCallEvent::DTI));
+    if (pParamCallEvent == nullptr) {
         return 0;
-    } else {
-        if (mRno != 0) {
-            return 0;
-        } else {
-            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mEventBusy) {
-                return 0;
-            } else {
-                cFSMOrderParamCallEvent* pParamCallEvent = static_cast<cFSMOrderParamCallEvent*>(pParam);
-                s32 stNo = pParamCallEvent->mStageNo;
-                s32 evNo = pParamCallEvent->mEventNo;
-                v4_9 = sEventManager::getInstance();
-                if (v4_9->mFsmNpcList.mLength != 0) {
-                    u32 v4_0 = v4_9->mFsmNpcList.mLength;
-                    unsigned int i4_10 = 0;
-                    u32 v5_0;
-                    for (;;) {
-                        if (v4_9->mFsmNpcList.mpArray[i4_10] == nullptr) {
-                            v5_0 = v4_0;
-                        } else {
-                            delete v4_9->mFsmNpcList.mpArray[i4_10];
-                            v5_0 = v4_9->mFsmNpcList.mLength;
-                        }
-                        if ((i4_10 + 1u) < v5_0) {
-                            v4_0 = v5_0;
-                            i4_10 += 1u;
-                        } else {
-                            break;
-                        }
-                    }
+    }
+    s32 stNo = pParamCallEvent->mStageNo;
+    s32 evNo = pParamCallEvent->mEventNo;
+    switch (mRno) {
+    case 0:
+        if (!static_cast<aStage*>(sArea::getInstance()->getArea(2))->isEventBusy()) {
+            sEventManager::getInstance()->clearFsmNpcList();
+            for (u32 i = 0; i < pParamCallEvent->mNpcArray.length(); i++) {
+                sEventManager::getInstance()->addFsmNpcId(pParamCallEvent->mNpcArray[i]->mNpcId);
+            }
+            if (sEventManager::getInstance()->requestEvent(stNo, evNo, -1, -1)) {
+                if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isEventBusy()) {
+                    mRno++;
                 }
             }
         }
-    }
-    if (v4_9->mFsmNpcList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v4_9->mFsmNpcList.mpArray));
-    }
-    v4_9->mFsmNpcList.mpArray = nullptr;
-    v4_9->mFsmNpcList.mBufsiz = 0;
-    v4_9->mFsmNpcList.mLength = 0;
-    cFSMOrderParamCallEvent* pParamCallEvent = static_cast<cFSMOrderParamCallEvent*>(pParam);
-    sEventManager* v9_5;
-    if (pParamCallEvent->mNpcArray.mLength == 0) {
-        v9_5 = sEventManager::getInstance();
-    } else {
-        unsigned int i8_3 = 0;
-        for (sEventManager* v8_5 = sEventManager::getInstance();;) {
-            v8_5->addFsmNpcId(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParamCallEvent->mNpcArray.mpArray[static_cast<int>(i8_3)]) + 8));
-            if ((i8_3 + 1u) < pParamCallEvent->mNpcArray.mLength) {
-                i8_3 += 1u;
-                v8_5 = sEventManager::getInstance();
-            } else {
-                v9_5 = sEventManager::getInstance();
-                break;
-            }
+        break;
+    case 1:
+        if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isEventBusy()) {
+            mRno = 2;
         }
-    }
-    if (v9_5->requestEvent(pParamCallEvent->mStageNo, pParamCallEvent->mEventNo, -1, -1)) {
-        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isEventBusy()) {
-            mRno = mRno + 1u;
-        }
+        break;
     }
     return 0;
 }
@@ -571,40 +587,58 @@ u32 cFSMOrder::stateSetAreaHit(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) u32 cFSMOrder::stateUpdateStartQuake(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateUpdateStartQuake")
-    return {};
-}
-
-__attribute__((weak)) u32 cFSMOrder::stateUpdateStopQuake(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMOrder::stateUpdateStopQuake")
-    return {};
-}
-
-u32 cFSMOrder::stateUpdateChangeBattleThink(MtObject* pParam, MtObject* pCaller) {
-    cFSMOrderParamChangeBattleThink* pFSMOrderParamChangeBattleThink;
-    pFSMOrderParamChangeBattleThink = static_cast<cFSMOrderParamChangeBattleThink*>(pParam->cast(cFSMOrderParamChangeBattleThink::DTI));
-    if (pFSMOrderParamChangeBattleThink == nullptr) {
+u32 cFSMOrder::stateUpdateStartQuake(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamStartQuake* pParamStartQuake = static_cast<cFSMOrderParamStartQuake*>(pParam->cast(cFSMOrderParamStartQuake::DTI));
+    if (pParamStartQuake == nullptr) {
         return 0;
     }
-    nLayout::stLayoutID layoutID(sGame::getInstance()->getStageNo(), pFSMOrderParamChangeBattleThink->mGroup);
-    uNpc* pNpc = static_cast<uNpc*>(sNpcManager::getInstance()->getLayoutUnit(layoutID, pFSMOrderParamChangeBattleThink->mId));
-    if (pNpc == nullptr) {
+    uCamera* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getMainCamera();
+    if (pCam == nullptr) {
         return 0;
     }
-    if (!pNpc->isInvolveOCDAction()) {
-        pNpc->getActMgrPtr()->endActionNoSend();
+    uCameraGame* pCamGame = static_cast<uCameraGame*>(pCam->cast(uCameraGame::DTI));
+    if (pCamGame == nullptr) {
+        return 0;
     }
-    switch (pFSMOrderParamChangeBattleThink->mBattleThink) {
-    case 0:
-        pNpc->changeThinkToDefault();
-        break;
-    case 1:
-        pNpc->changeThinkToPlayer();
-        break;
-    case 2:
-        pNpc->changeThinkToEnemy();
-        break;
+    MtVector3 seismicCenterPos = MtVector3::Zero;
+    if (pParamStartQuake->mTargetType == cFSMOrderParamStartQuake::TARGET_PLAYER) {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer == nullptr) {
+            return 0;
+        }
+        seismicCenterPos = pPlayer->getWorldPos();
+    } else if (pParamStartQuake->mTargetType == cFSMOrderParamStartQuake::TARGET_WORLD) {
+        seismicCenterPos = pParamStartQuake->mPos;
+    } else if (pParamStartQuake->mTargetType == cFSMOrderParamStartQuake::TARGET_NPC || pParamStartQuake->mTargetType == cFSMOrderParamStartQuake::TARGET_EM || pParamStartQuake->mTargetType == cFSMOrderParamStartQuake::TARGET_OM) {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+            uCoord* pTarget = nullptr;
+            const nLayout::stLayoutID lotId(static_cast<aStage*>(sArea::getInstance()->getArea(sAreaExt::LV_STAGE))->getStageNo(), pParamStartQuake->mTargetGroup);
+            if (pParamStartQuake->mTargetType == cFSMOrderParamStartQuake::TARGET_NPC) {
+                pTarget = sNpcManager::getInstance()->getLayoutUnit(lotId, pParamStartQuake->mTargetId);
+            } else if (pParamStartQuake->mTargetType == cFSMOrderParamStartQuake::TARGET_EM) {
+                pTarget = sEnemyManager::getInstance()->getLayoutUnit(lotId, pParamStartQuake->mTargetId);
+            }
+            if (pTarget == nullptr) {
+                return 0;
+            }
+            seismicCenterPos = pTarget->getWorldPos();
+        }
+    }
+    pCamGame->setQuake(1, pParamStartQuake->mHeadTime, pParamStartQuake->mMainTime, pParamStartQuake->mTailTime, pParamStartQuake->mMagnitude, seismicCenterPos, pParamStartQuake->mRadius, pParamStartQuake->mSpread, pParamStartQuake->mDamping, pParamStartQuake->mPeriod, pParamStartQuake->mRoll, pParamStartQuake->mBalance, pParamStartQuake->mIsAsync, pParamStartQuake->mCamera1QuakeTime, pParamStartQuake->mTarget1QuakeTime, pParamStartQuake->mRoll1QuakeTime, pParamStartQuake->mRandDrop, static_cast<cCameraQuake::EASE_TYPE>(pParamStartQuake->mHeadCurve), static_cast<cCameraQuake::EASE_TYPE>(pParamStartQuake->mTailCurve));
+    return 0;
+}
+
+u32 cFSMOrder::stateUpdateStopQuake(MtObject* pParam, MtObject* pCaller) {
+    cFSMOrderParamStopQuake* pParamStopQuake = static_cast<cFSMOrderParamStopQuake*>(pParam->cast(cFSMOrderParamStopQuake::DTI));
+    if (pParamStopQuake == nullptr) {
+        return 0;
+    }
+    uCamera* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getMainCamera();
+    if (pCam != nullptr) {
+        uCameraGame* pCamGame = static_cast<uCameraGame*>(pCam->cast(uCameraGame::DTI));
+        if (pCamGame != nullptr) {
+            pCamGame->delQuake(1, pParamStopQuake->mIsForceStop);
+        }
     }
     return 0;
 }
@@ -732,31 +766,50 @@ __attribute__((weak)) u32 cFSMOrder::stateUpdateSetEnemy(MtObject* pParam, MtObj
     return {};
 }
 
-__attribute__((weak)) uControlEnemy* cFSMOrder::createControlEnemy(u32 enemyId, u32 uniqueId, const MtVector3& pos, const MtVector3& angle, MT_CTSTR filePath) {
-    DDON_STUB("cFSMOrder::createControlEnemy")
-    return nullptr;
+uControlEnemy* cFSMOrder::createControlEnemy(u32 enemyId, u32 uniqueId, const MtVector3& pos, const MtVector3& angle, MT_CTSTR filePath) {
+    u32 ctxtId = 0;
+    if (enemyId >= nEnemy::EM_HUMAN_START && enemyId < nEnemy::EM_HUMAN_END) {
+        ctxtId = 8;
+    } else {
+        ctxtId = 9;
+    }
+    cContextInstance* pInst = sContextManager::getInstance()->createContextInstance(ctxtId, uniqueId, sGame::getInstance()->getStageNo(), -1);
+    if (pInst == nullptr) {
+        return nullptr;
+    }
+    uControl* pCtrl = uControl::createControl(32, 0, uniqueId);
+    if (pCtrl == nullptr) {
+        return nullptr;
+    }
+    sControlManager::getInstance()->addUnit(pCtrl);
+    pCtrl->setUnitInfo(0, uniqueId, enemyId);
+    pCtrl->setContextInst(pInst);
+    pInst->onSync();
+    pCtrl->setIsCommunicate(false);
+    pCtrl->getContextInterface().setMasterChangeFlag(false);
+    pCtrl->getContextInterface().setSetWaitFlag(false);
+    uControlEnemy* pCtrlEm = static_cast<uControlEnemy*>(pCtrl->cast(uControlEnemy::DTI));
+    if (pCtrlEm == nullptr) {
+        return nullptr;
+    }
+    pCtrlEm->setSetPos(pos);
+    pCtrlEm->setSetDir(angle.y);
+    pCtrlEm->setFsmPath(filePath);
+    pCtrlEm->setFsmEvent(true);
+    return pCtrlEm;
 }
 
 bool cFSMOrder::isCameraAnimationEnded() const {
-    // Approximate from the ELF
-    if (mpCamCtrl != nullptr) {
-        if (!mpCamCtrl->isCameraEnded()) {
-            uCameraGame* pCam = getTargetCamera();
-            if (pCam != nullptr) {
-                if (!pCam->isAnmEnd()) {
-                    return false;
-                } else {
-                    return true;
-                }
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
-    } else {
+    if (isCameraEnded()) {
         return true;
     }
+    uCameraGame* pCam = getTargetCamera();
+    if (pCam != nullptr) {
+        if (pCam->isAnmEnd()) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool cFSMOrder::isCameraEnded() const {
@@ -771,10 +824,6 @@ bool cFSMOrder::isEventEnded() const {
     return !static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mbFsmEventPlay;
 }
 
-bool cFSMOrder::isSceAreaHit() const {
-    return mIsSceAreaHit;
-}
-
 bool cFSMOrder::isSceAreaHitOut() const {
     if (mIsSceAreaHitOld) {
         return !mIsSceAreaHit;
@@ -783,12 +832,10 @@ bool cFSMOrder::isSceAreaHitOut() const {
     }
 }
 
-bool cFSMOrder::isEndJumpPos() const {
-    return mIsEndJumpPos;
-}
-
-bool cFSMOrder::isCheckLayout() const {
-    return mIsChkLot;
+void cFSMOrder::callbackUpdate() {
+    this->cFSMBase::callbackUpdate();
+    mIsSceAreaHit = false;
+    mIsSceAreaHitOld = false;
 }
 
 bool cFSMOrder::isNpcUnit(u32 npcId) const {
@@ -798,10 +845,6 @@ bool cFSMOrder::isNpcUnit(u32 npcId) const {
     } else {
         return false;
     }
-}
-
-u32 cFSMOrder::getNpcNum() const {
-    return 10000;
 }
 
 s32 cFSMOrder::getStageNo() const {
@@ -844,76 +887,14 @@ cFSMOrder::cFSMOrder() : mpCamCtrl(static_cast<nFsm::cCameraCtrl*>(nullptr)) {
 }
 
 cFSMOrder::~cFSMOrder() {
-    // Approximate from the ELF
-    if (mLotOnLog.mLength == 0) {
-        if (mLotOnLog.mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mLotOnLog.mpArray));
-        }
-        mLotOnLog.mpArray = nullptr;
-        mLotOnLog.mpArray = nullptr;
-        mLotOnLog.mBufsiz = 0;
-        mLotOnLog.mLength = 0;
-        if (mpCamCtrl != nullptr) {
-            delete mpCamCtrl;
-            mpCamCtrl = nullptr;
-        }
-        return;
-    } else {
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            sFlag::getInstance()->setFlag(11u, static_cast<u32>(static_cast<cLotLog*>(mLotOnLog.getBuffer()[static_cast<int>(i0_3)])->mLotNo), false, true, false);
-            v1_0 = mLotOnLog.mLength;
-            if ((i0_3 + 1u) < v1_0) {
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-        if (v1_0 == 0) {
-            if (mLotOnLog.mpArray != nullptr) {
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mLotOnLog.mpArray));
-            }
-            mLotOnLog.mpArray = nullptr;
-            mLotOnLog.mpArray = nullptr;
-            mLotOnLog.mBufsiz = 0;
-            mLotOnLog.mLength = 0;
-            if (mpCamCtrl != nullptr) {
-                delete mpCamCtrl;
-                mpCamCtrl = nullptr;
-            }
-            return;
-        } else {
-            u32 v2_0 = v1_0;
-            unsigned int i2_3 = 0;
-            u32 v3_0;
-            for (;;) {
-                if (mLotOnLog.mpArray[i2_3] == nullptr) {
-                    v3_0 = v2_0;
-                } else {
-                    delete mLotOnLog.mpArray[i2_3];
-                    v3_0 = mLotOnLog.mLength;
-                }
-                if ((i2_3 + 1u) < v3_0) {
-                    v2_0 = v3_0;
-                    i2_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            if (mLotOnLog.mpArray != nullptr) {
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mLotOnLog.mpArray));
-            }
-            mLotOnLog.mpArray = nullptr;
-            mLotOnLog.mpArray = nullptr;
-            mLotOnLog.mBufsiz = 0;
-            mLotOnLog.mLength = 0;
-            if (mpCamCtrl != nullptr) {
-                delete mpCamCtrl;
-                mpCamCtrl = nullptr;
-            }
-            return;
-        }
+    for (u32 i = 0; i < mLotOnLog.length(); i++) {
+        sFlag::getInstance()->setFlagOff_DemoLayout(mLotOnLog[i]->mLotNo);
+    }
+    mLotOnLog.deleteAll(true);
+    mLotOnLog.clear(true);
+    if (mpCamCtrl != nullptr) {
+        delete mpCamCtrl;
+        mpCamCtrl = nullptr;
     }
 }
 
@@ -951,12 +932,24 @@ void cFSMOrder::createPropertyFSM(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "NowStageNo", reinterpret_cast<MT_MFUNC>(&::cFSMOrder::getStageNo), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-inline cFSMOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool cFSMOrder::isSceAreaHit() const {
+    return mIsSceAreaHit;
+}
 
-cFSMOrder::MyDTI cFSMOrder::DTI("cFSMOrder", &::cFSMBase::DTI, 240ul, 0u, 0u);
+bool cFSMOrder::isEndJumpPos() const {
+    return mIsEndJumpPos;
+}
 
-MtObject* cFSMOrder::MyDTI::newInstance() const {
-    return new (16u) cFSMOrder;
+bool cFSMOrder::isCheckLayout() const {
+    return mIsChkLot;
+}
+
+u32 cFSMOrder::getNpcNum() const {
+    return 10000;
+}
+
+const MtDTI& cFSMOrder::getDTI() const {
+    return cFSMOrder::DTI;
 }
 
 template MtTypedArray<cFSMOrder::cLotLog>::~MtTypedArray();

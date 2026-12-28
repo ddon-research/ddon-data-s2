@@ -33,6 +33,8 @@ class cGeneralPointPtr;
 class cHitInfo;
 class cHitInfoAfter;
 class cHitNode;
+class cHumanActCliffClimb;
+class cJob02Custom12SuccessBase;
 class cJob07Custom14Air;
 class cJob09Custom02AirStart;
 class cJob09Custom08;
@@ -40,6 +42,7 @@ class cJob10ActCustom01Jump;
 class cJob10AirAttackL;
 class cNamedParam;
 class cOcdInfo;
+class cPrioThkCmd;
 class cpAIPawnEmChecker;
 class cpActionManager;
 class cpAltitudeFallCtrl;
@@ -85,11 +88,14 @@ using u8 = unsigned char;
 class uCharacter : public uDDOModel
 {
     friend class cEmActDamageBase;
+    friend class cHumanActCliffClimb;
+    friend class cJob02Custom12SuccessBase;
     friend class cJob07Custom14Air;
     friend class cJob09Custom02AirStart;
     friend class cJob09Custom08;
     friend class cJob10ActCustom01Jump;
     friend class cJob10AirAttackL;
+    friend class cPrioThkCmd;
     friend class sControlManager;
 public:
     enum
@@ -460,13 +466,70 @@ inline const cAttackParam* uCharacter::stDmActColParam::getAttackParam() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cpOcdCtrl.h"
+#include "cpWorkRate.h"
+#include "../../generated/shared/nDDOMath.h"
+
+#include <float.h>
+inline u32 uCharacter::decideDamageReaction2DirFB(const MtVector3& dmVector, u32 ActNoF, u32 ActNoB, bool isAdjustDir) {
+    MtVector3 curDir = getFinalQuat().getDirection();
+    MtVector3 curDir2D = nDDOMath::normalizeOwnerXZ(curDir, *this);
+    MtVector3 dmDir2D = nDDOMath::normalizeOwnerXZ(dmVector, *this);
+    u32 ActNo = 0xFFFFFFFF;
+    nObjCollision::DM_REACTION_DIR dir = judgeDamageReactionDir2FB(curDir2D, dmDir2D);
+    switch (dir) {
+    case nObjCollision::DIR_FRONT:
+        ActNo = ActNoF;
+        break;
+    case nObjCollision::DIR_BACK:
+        ActNo = ActNoB;
+        break;
+    }
+    if (isAdjustDir) {
+        setMyDirByDamageVec(dir, dmDir2D);
+    }
+    return ActNo;
+}
+
+inline u32 uCharacter::decideDamageReaction4Dir(const MtVector3& dmVector, u32 ActNoF, u32 ActNoB, u32 ActNoL, u32 ActNoR, bool isAdjustDir) {
+    MtVector3 curDir = getFinalQuat().getDirection();
+    MtVector3 curDir2D = nDDOMath::normalizeOwnerXZ(curDir, *this);
+    MtVector3 dmDir2D = nDDOMath::normalizeOwnerXZ(dmVector, *this);
+    u32 ActNo = 0xFFFFFFFF;
+    nObjCollision::DM_REACTION_DIR dir = judgeDamageReactionDir4(curDir2D, dmDir2D);
+    switch (dir) {
+    case nObjCollision::DIR_FRONT:
+        ActNo = ActNoF;
+        break;
+    case nObjCollision::DIR_BACK:
+        ActNo = ActNoB;
+        break;
+    case nObjCollision::DIR_LEFT:
+        ActNo = ActNoL;
+        break;
+    case nObjCollision::DIR_RIGHT:
+        ActNo = ActNoR;
+        break;
+    }
+    if (isAdjustDir) {
+        setMyDirByDamageVec(dir, dmDir2D);
+    }
+    return ActNo;
+}
 
 inline rMotionParam* uCharacter::getMotionParam(u32 bank) {
     return mpMotionParam[bank];
 }
 
+inline u32 uCharacter::getOcdFromScrAttr() const {
+    return mOcdFromScrAttr;
+}
+
 inline bool uCharacter::isBigUI() const {
     return this->mIsBigUI;
+}
+
+inline bool uCharacter::isBloodEnemy() const {
+    return mIsBloodEnemy;
 }
 
 inline bool uCharacter::isMoveFreezeOld() const {
@@ -483,6 +546,32 @@ inline bool uCharacter::isMoveFreezeOld() const {
         return true;
     }
     return false;
+}
+
+inline bool uCharacter::isNamed() {
+    return mNamedNo > 1;
+}
+
+inline nObjCollision::DM_REACTION_DIR uCharacter::judgeDamageReactionDir2FB(const MtVector3& v1, const MtVector3& v2) const {
+    f32 angle = nDDOMath::calcAngleSign(v1, v2, MtVector3::AxisY);
+    if (angle > -1.57079637f && angle < 1.57079637f) {
+        return nObjCollision::DIR_FRONT;
+    }
+    return nObjCollision::DIR_BACK;
+}
+
+inline nObjCollision::DM_REACTION_DIR uCharacter::judgeDamageReactionDir4(const MtVector3& v1, const MtVector3& v2) const {
+    f32 angle = nDDOMath::calcAngleSign(v1, v2, MtVector3::AxisY);
+    if (angle > -0.785398185f && angle < 0.785398185f) {
+        return nObjCollision::DIR_FRONT;
+    }
+    if (angle < -2.3561945f || angle > 2.3561945f) {
+        return nObjCollision::DIR_BACK;
+    }
+    if (angle > 0.785398185f && angle < 2.3561945f) {
+        return nObjCollision::DIR_LEFT;
+    }
+    return nObjCollision::DIR_RIGHT;
 }
 
 inline void uCharacter::setAdvantage(bool flag) {
@@ -507,6 +596,44 @@ inline void uCharacter::setBtlBgmReqNo(u32 reqNo) {
 
 inline void uCharacter::setIsAdvantageBgm(bool flag) {
     mIsAdvantageBgm = flag;
+}
+
+inline void uCharacter::setIsFallSpeedLimitEnable(bool flag) {
+    mIsFallSpeedLimitEnable = flag;
+}
+
+__attribute__((used)) inline void uCharacter::startStopSloTimer(f32 rate, f32 time, bool is_attacker, nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType) {
+    if (getWorkRatePtr() == nullptr) {
+        return;
+    }
+    if (time < FLT_EPSILON) {
+        return;
+    }
+    if (isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_HIT_STOP, invThroughType)) {
+        return;
+    }
+    if (mIsHitStopSlow) {
+        f32 currentSpeed = getWorkRatePtr()->getHitStopSlowRate();
+        if (currentSpeed < FLT_EPSILON && mHitStopSlowTimer > time) {
+            return;
+        }
+    }
+    mIsHitStopSlow = true;
+    mIsHitStopAttacker = is_attacker;
+    mHitStopRno = 0;
+    mHitStopSlowTimer = time;
+    getWorkRatePtr()->setSpeed(rate, cpWorkRate::RATE_HIT_STOP);
+}
+
+inline void uCharacter::updateOSTFree(u32 seq, nDDOModel::SEQ_OST_NO ostNo) {
+    if (seq & (1 << ostNo)) {
+        u32 no = mMotion[MOT_BASE].getSequenceWork(1, ostNo);
+        if (no < 64) {
+            mObjStatus |= 1ul << no;
+        } else if (no < 128) {
+            mObjStatusExt |= 1ul << (no - 64);
+        }
+    }
 }
 
 inline const MtVector3& uCharacter::stDmActColParam::getDamageDir() const {

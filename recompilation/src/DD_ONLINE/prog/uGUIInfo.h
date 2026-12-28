@@ -298,6 +298,14 @@ inline uGUIInfo::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIInfo::beginInfoWindow() {
+    setFlowId(FLOW_SINGLE);
+}
+
+inline void uGUIInfo::beginListWindow() {
+    setFlowId(FLOW_LIST);
+}
+
 inline void uGUIInfo::createFlagList() {
     setFlagList(&mList);
 }
@@ -314,6 +322,49 @@ inline void uGUIInfo::eventCancel() {
         sQuestManagerExt::getInstance()->offEndDistributionQuestCnacel();
     }
     static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+}
+
+inline u32 uGUIInfo::getFlag(u32 index) {
+    cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+    return pInfo ? pInfo->mFlag : 0xffffffff;
+}
+
+inline u32 uGUIInfo::getID(u32 index) {
+    cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+    return pInfo ? pInfo->mID : 0;
+}
+
+inline MT_CTSTR uGUIInfo::getInfoMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgInfomation(), index);
+}
+
+inline u32 uGUIInfo::getInfoResult() {
+    return mInfoResult;
+}
+
+inline MtString& uGUIInfo::getMsg() {
+    // unproven
+    return mMsg;
+}
+
+inline u32 uGUIInfo::getSelectedFlag() {
+    return getFlag(mList.mListCtrl.getListPos());
+}
+
+inline u32 uGUIInfo::getSelectedID() {
+    return getID(mList.mListCtrl.getListPos());
+}
+
+inline u32 uGUIInfo::getTopInfoFlag() {
+    return getFlag(0);
+}
+
+inline u32 uGUIInfo::getTopInfoID() {
+    return getID(0);
+}
+
+inline bool uGUIInfo::isAnyInfo() {
+    return mList.mListCtrl.length() != 0;
 }
 
 __attribute__((used)) inline uGUIInfo::stList::stList() : mpInstAnimSmallIcon(nullptr), mpInstAnimMask(nullptr), mListBasePos(0.0f), mListDist(0) {

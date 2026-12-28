@@ -8,6 +8,14 @@
 #define DDON_STUB(name)
 #endif
 
+inline cSetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfo::MyDTI cSetInfo::DTI("cSetInfo", &::MtObject::DTI, 8ul, 0u, 1u);
+
+MtObject* cSetInfo::MyDTI::newInstance() const {
+    return nullptr;
+}
+
 void cSetInfo::createProperty(MtPropertyList& s) {
 }
 
@@ -16,13 +24,5 @@ bool cSetInfo::applyInfo(cUnit* pu) const {
 }
 
 void cSetInfo::move() {
-}
-
-inline cSetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfo::MyDTI cSetInfo::DTI("cSetInfo", &::MtObject::DTI, 8ul, 0u, 1u);
-
-MtObject* cSetInfo::MyDTI::newInstance() const {
-    return nullptr;
 }
 

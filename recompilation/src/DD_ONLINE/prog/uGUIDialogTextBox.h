@@ -165,6 +165,10 @@ inline void uGUIDialogTextBox::setKIType(s32 sType) {
     mKIType = sType;
 }
 
+inline void uGUIDialogTextBox::setMsg(MT_CTSTR msg) {
+    mMsg = msg;
+}
+
 inline void uGUIDialogTextBox::setMsgMax(u32 uMax) {
     mMsgMax = uMax;
 }

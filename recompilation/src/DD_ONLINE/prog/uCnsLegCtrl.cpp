@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCnsLegCtrl::getDTI() const {
-    return uCnsLegCtrl::DTI;
+inline uCnsLegCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsLegCtrl::MyDTI uCnsLegCtrl::DTI("uCnsLegCtrl", &::uConstraint::DTI, 320ul, 0u, 0u);
+
+MtObject* uCnsLegCtrl::MyDTI::newInstance() const {
+    return new (16u) uCnsLegCtrl;
 }
 
 void* uCnsLegCtrl::operator new(size_t sz, u32 align) {
@@ -34,24 +38,33 @@ uCnsLegCtrl::uCnsLegCtrl() : mpLegCtrl(nullptr), mJoint(0) {
 uCnsLegCtrl::~uCnsLegCtrl() {
 }
 
-void uCnsLegCtrl::setResource(cResource* pRes) {
+void uCnsLegCtrl::createProperty(MtPropertyList& s) {
+    this->uConstraint::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnableCenterRot", &mEnableCenterRot, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRotMat", &mRotMat, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOffset", &mOffset, 0u, 0u);
 }
 
-cResource* uCnsLegCtrl::getResource() {
-    return nullptr;
+MtUI* uCnsLegCtrl::createUI(MtProperty& prop) {
+    return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsLegCtrl::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsLegCtrl::adjust")
-    /* stub */
-}
-
-void uCnsLegCtrl::remove() {
-    removeConstraint();
+void uCnsLegCtrl::set(uModel* pModel, u32 JntNo, u32 Pri) {
+    setModel(pModel);
+    setPri(Pri);
+    mJoint = JntNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
 void uCnsLegCtrl::update() {
     setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+void uCnsLegCtrl::remove() {
+    removeConstraint();
 }
 
 void uCnsLegCtrl::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
@@ -65,35 +78,27 @@ void uCnsLegCtrl::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
-void uCnsLegCtrl::createProperty(MtPropertyList& s) {
-    this->uConstraint::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnableCenterRot", &mEnableCenterRot, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRotMat", &mRotMat, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOffset", &mOffset, 0u, 0u);
-}
-
-MtUI* uCnsLegCtrl::createUI(MtProperty& prop) {
-    return this->uConstraint::createUI(prop);
+void uCnsLegCtrl::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    if (!mEnable) {
+        return;
+    }
+    if (mEnableCenterRot) {
+        pJnt->mWmat = mRotMat * mOrgMat;
+    }
+    pJnt->mWmat.m[3] = MtVector4(mOffset, 0.0f) + mOrgMat.m[3];
 }
 
 void uCnsLegCtrl::draw(cDraw* pDraw) {
 }
 
-void uCnsLegCtrl::set(uModel* pModel, u32 JntNo, u32 Pri) {
-    setModel(pModel);
-    setPri(Pri);
-    mJoint = JntNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
+void uCnsLegCtrl::setResource(cResource* pRes) {
 }
 
-inline uCnsLegCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+cResource* uCnsLegCtrl::getResource() {
+    return nullptr;
+}
 
-uCnsLegCtrl::MyDTI uCnsLegCtrl::DTI("uCnsLegCtrl", &::uConstraint::DTI, 320ul, 0u, 0u);
-
-MtObject* uCnsLegCtrl::MyDTI::newInstance() const {
-    return new (16u) uCnsLegCtrl;
+const MtDTI& uCnsLegCtrl::getDTI() const {
+    return uCnsLegCtrl::DTI;
 }
 

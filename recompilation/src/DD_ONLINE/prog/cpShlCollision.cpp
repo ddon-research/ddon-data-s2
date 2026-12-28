@@ -10,12 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamCompCollision::getDTI() const {
-    return cShlParamCompCollision::DTI;
+MtObject* cpShlCollision::MyDTI::newInstance() const {
+    return new (16u) cpShlCollision;
 }
 
-const MtDTI& cShlParamCompCollision::getComponentDTI() const {
-    return cpShlCollision::DTI;
+MtObject* cShlParamCompCollision::MyDTI::newInstance() const {
+    return new (16u) cShlParamCompCollision;
 }
 
 void cShlParamCompCollision::createProperty(MtPropertyList& s) {
@@ -30,6 +30,14 @@ void cShlParamCompCollision::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "seq_2", &seq_2, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "at_2", &at_2, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "shared_uid_2", &shared_uid_2, 0u, 0u);
+}
+
+const MtDTI& cShlParamCompCollision::getDTI() const {
+    return cShlParamCompCollision::DTI;
+}
+
+const MtDTI& cShlParamCompCollision::getComponentDTI() const {
+    return cpShlCollision::DTI;
 }
 
 void cShlParamCompCollision::copy(const cShlParamComponent* pParamBase) {
@@ -48,16 +56,8 @@ void cShlParamCompCollision::copy(const cShlParamComponent* pParamBase) {
     shared_uid_2 = pParam->shared_uid_2;
 }
 
-MtObject* cShlParamCompCollision::MyDTI::newInstance() const {
-    return new (16u) cShlParamCompCollision;
-}
-
 const MtDTI& cpShlCollision::getDTI() const {
     return cpShlCollision::DTI;
-}
-
-MtObject* cpShlCollision::MyDTI::newInstance() const {
-    return new (16u) cpShlCollision;
 }
 
 inline cpShlCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

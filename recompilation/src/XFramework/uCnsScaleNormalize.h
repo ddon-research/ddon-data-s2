@@ -92,6 +92,11 @@ inline u32 uCnsScaleNormalize::getJointNo() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uCnsScaleNormalize::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsScaleNormalize::DTI);
+}
+
 inline void uCnsScaleNormalize::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsScaleNormalize::DTI)->memFree(p_addr);
 }

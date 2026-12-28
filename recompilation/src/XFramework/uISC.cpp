@@ -28,11 +28,23 @@
 #define DDON_STUB(name)
 #endif
 
+inline uISC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uISC::MyDTI uISC::DTI("uISC", &::cUnit::DTI, 560ul, 0u, 0u);
+
+inline uISC::ISC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uISC::ISC::MyDTI uISC::ISC::DTI("uISC::ISC", &::MtObject::DTI, 240ul, 0u, 0u);
+
+MtObject* uISC::MyDTI::newInstance() const {
+    return new (16u) uISC;
+}
+
 void uISC::usage() {
 }
 
-const MtDTI& uISC::getDTI() const {
-    return uISC::DTI;
+MtObject* uISC::ISC::MyDTI::newInstance() const {
+    return new (16u) uISC::ISC;
 }
 
 uISC::~uISC() {
@@ -57,9 +69,15 @@ void uISC::setup() {
     mpDepthStencil = new (16u) nDraw::Texture(32u, 32u, 1u, 1u, nDraw::FORMAT_D24_UNORM_S8_UINT, nDraw::USAGE_DEPTHSTENCIL, 0u, static_cast<nDraw::Texture*>(nullptr), 0u, static_cast<void*>(nullptr), nDraw::TEXMEMORY_VRAM);
 }
 
-__attribute__((weak)) void uISC::move() {
-    DDON_STUB("uISC::move")
-    /* stub */
+void uISC::move() {
+    if (mpResISC != nullptr) {
+        mpResISC->mCam = mIsc.cam;
+        mpResISC->mEnableBack = mIsc.enableBack;
+        mpResISC->mIscID = mIsc.IscID;
+        mpResISC->mJoint = mIsc.joint;
+        mpResISC->mJointInvMat = mIsc.jointInvMat;
+        memcpy(mpResISC->mClusterDisp, mIsc.mClusterDisp, sizeof(mIsc.mClusterDisp));
+    }
 }
 
 void uISC::moveAfter() {
@@ -71,6 +89,44 @@ void uISC::sync() {
 __attribute__((weak)) void uISC::draw(cDraw* pdraw) {
     DDON_STUB("uISC::draw")
     /* stub */
+}
+
+__attribute__((weak)) void uISC::setTargetCommonState(cDraw* pdraw, u32 unitLoop) {
+    DDON_STUB("uISC::setTargetCommonState")
+    /* stub */
+}
+
+bool uISC::ISC::isClusterDisp(u32 no) const {
+    return ((mClusterDisp[no >> 5] >> (no & 31u)) & 1u) != 0;
+}
+
+void uISC::setTargetPrimState(cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp, u32 unitLoop) {
+    pdraw->setInputLayout(pp->inputlayout, 0);
+    pdraw->setPrimitiveTopology(static_cast<nDraw::PRIMITIVE_TOPOLOGY>(pp->topology));
+    u32 jnt_num = getDrawTargetJointNum(unitLoop);
+    if (jnt_num > 0) {
+        switch (pp->weight_num) {
+        case 0:
+            break;
+        case 1:
+            pdraw->setFunction(0x50au, 0xf68ac50cu);
+            pdraw->setFunction(0x512u, 0xc2efc514u);
+            break;
+        case 2:
+            pdraw->setFunction(0x50au, 0x7723150du);
+            pdraw->setFunction(0x512u, 0x43461515u);
+            break;
+        case 3:
+        case 4:
+            pdraw->setFunction(0x50au, 0x21d7b50fu);
+            pdraw->setFunction(0x512u, 0x21770517u);
+            break;
+        default:
+            pdraw->setFunction(0x50au, 0x8a480511u);
+            pdraw->setFunction(0x512u, 0x8ae8b519u);
+            break;
+        }
+    }
 }
 
 MtUI* uISC::createUI(MtProperty& prop) {
@@ -115,26 +171,32 @@ static auto ddon_emit_0x01b62210 __attribute__((used)) = &uISC::getDrawTargetUni
 
 static auto ddon_emit_0x01b62220 __attribute__((used)) = &uISC::setDrawTargetUnit4;
 
-__attribute__((weak)) void uISC::setTargetPrimState(cDraw* pdraw, const rModel::PRIMITIVE_INFO* pp, u32 unitLoop) {
-    DDON_STUB("uISC::setTargetPrimState")
-    /* stub */
-}
-
-__attribute__((weak)) void uISC::setTargetCommonState(cDraw* pdraw, u32 unitLoop) {
-    DDON_STUB("uISC::setTargetCommonState")
-    /* stub */
-}
-
-__attribute__((weak)) void uISC::setResource(rISC* p) {
-    DDON_STUB("uISC::setResource")
-    /* stub */
-}
-
 rISC* uISC::getResource() {
     return mpResISC;
 }
 
+void uISC::setResource(rISC* p) {
+    if (mpResISC != nullptr) {
+        mpResISC->release();
+        mpResISC = nullptr;
+    }
+    mpResISC = p;
+    if (p != nullptr) {
+        p->addRef();
+        mIsc.cam = mpResISC->mCam;
+        mIsc.enableBack = mpResISC->mEnableBack;
+        mIsc.IscID = mpResISC->mIscID;
+        mIsc.joint = mpResISC->mJoint;
+        mIsc.jointInvMat = mpResISC->mJointInvMat;
+        memcpy(mIsc.mClusterDisp, mpResISC->mClusterDisp, sizeof(mIsc.mClusterDisp));
+    }
+}
+
 void uISC::saveResource(u32 mode) {
+}
+
+const MtDTI& uISC::getDTI() const {
+    return uISC::DTI;
 }
 
 u32 uISC::getUnitNum() {
@@ -201,16 +263,8 @@ nDraw::IndexBuffer* uISC::getDrawTargetIndexBuffer(u32 i) const {
     return mpDrawTargetUnit[i]->mpModel->mpIndexBuffer;
 }
 
-inline uISC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uISC::MyDTI uISC::DTI("uISC", &::cUnit::DTI, 560ul, 0u, 0u);
-
-MtObject* uISC::MyDTI::newInstance() const {
-    return new (16u) uISC;
-}
-
-const MtDTI& uISC::ISC::getDTI() const {
-    return uISC::ISC::DTI;
+MtUI* uISC::ISC::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 void uISC::ISC::createProperty(MtPropertyList& s) {
@@ -223,69 +277,25 @@ void uISC::ISC::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "ClustersDisp", reinterpret_cast<MT_MFUNC>(&::uISC::ISC::isClusterDisp), reinterpret_cast<MT_MFUNC>(&::uISC::ISC::setClusterDisp), 160u, reinterpret_cast<MT_MFUNC>(&::uISC::ISC::getClusterNum), reinterpret_cast<MT_MFUNC>(&::uISC::ISC::setClusterNum));
 }
 
-MtUI* uISC::ISC::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+const MtDTI& uISC::ISC::getDTI() const {
+    return uISC::ISC::DTI;
 }
 
-bool uISC::ISC::isClusterDisp(u32 no) const {
-    return ((mClusterDisp[no >> 5] >> (no & 31u)) & 1u) != 0;
+void uISC::ISC::setClusterDispAll(bool disp) {
+    if (disp) {
+        memset(mClusterDisp, 0xff, sizeof(mClusterDisp));
+    } else {
+        memset(mClusterDisp, 0, sizeof(mClusterDisp));
+    }
 }
 
 void uISC::ISC::setClusterDisp(bool disp, u32 no) {
     mClusterDisp[no >> 5] = static_cast<unsigned int>(static_cast<unsigned long>(mClusterDisp[no >> 5] & (static_cast<unsigned int>(1ul << (no & 31u)) ^ 0xFFFFFFFFu)) | (static_cast<unsigned long>(disp) << static_cast<unsigned long>(no & 31u)));
 }
 
-void uISC::ISC::setClusterDispAll(bool disp) {
-    // Approximate from the ELF
-    if (disp) {
-        mClusterDisp[14] = 0xFFFFFFFF;
-        mClusterDisp[15] = 0xFFFFFFFF;
-        mClusterDisp[12] = 0xFFFFFFFF;
-        mClusterDisp[13] = 0xFFFFFFFF;
-        mClusterDisp[10] = 0xFFFFFFFF;
-        mClusterDisp[11] = 0xFFFFFFFF;
-        mClusterDisp[8] = 0xFFFFFFFF;
-        mClusterDisp[9] = 0xFFFFFFFF;
-        mClusterDisp[6] = 0xFFFFFFFF;
-        mClusterDisp[7] = 0xFFFFFFFF;
-        mClusterDisp[4] = 0xFFFFFFFF;
-        mClusterDisp[5] = 0xFFFFFFFF;
-        mClusterDisp[2] = 0xFFFFFFFF;
-        mClusterDisp[3] = 0xFFFFFFFF;
-        mClusterDisp[0] = 0xFFFFFFFF;
-        mClusterDisp[1] = 0xFFFFFFFF;
-    } else {
-        mClusterDisp[14] = 0;
-        mClusterDisp[15] = 0;
-        mClusterDisp[12] = 0;
-        mClusterDisp[13] = 0;
-        mClusterDisp[10] = 0;
-        mClusterDisp[11] = 0;
-        mClusterDisp[8] = 0;
-        mClusterDisp[9] = 0;
-        mClusterDisp[6] = 0;
-        mClusterDisp[7] = 0;
-        mClusterDisp[4] = 0;
-        mClusterDisp[5] = 0;
-        mClusterDisp[2] = 0;
-        mClusterDisp[3] = 0;
-        mClusterDisp[0] = 0;
-        mClusterDisp[1] = 0;
-    }
-}
-
 static auto ddon_emit_0x01b62a80 __attribute__((used)) = &uISC::ISC::getClusterNum;
 
 void uISC::ISC::setClusterNum(u32) {
-}
-
-inline uISC::ISC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uISC::ISC::MyDTI uISC::ISC::DTI("uISC::ISC", &::MtObject::DTI, 240ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uISC::ISC::MyDTI::newInstance() const {
-    DDON_STUB("uISC::ISC::MyDTI::newInstance")
-    return nullptr;
 }
 
 inline void* uISC::operator new(size_t sz, u32 align) {
@@ -303,5 +313,10 @@ inline uISC::uISC() {
     for (u32 i = 0; i < 5; i++) {
         mpDrawTargetUnit[i] = nullptr;
     }
+}
+
+inline void* uISC::ISC::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uISC::ISC::DTI.::MtDTI::getID());
 }
 

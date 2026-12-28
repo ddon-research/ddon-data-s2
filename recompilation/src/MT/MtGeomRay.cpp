@@ -17,8 +17,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomRay::getDTI() const {
-    return MtGeomRay::DTI;
+inline MtGeomRay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomRay::MyDTI MtGeomRay::DTI("MtGeomRay", &::MtGeometry::DTI, 48ul, 0u, 0u);
+
+inline MtGeomRayY::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomRayY::MyDTI MtGeomRayY::DTI("MtGeomRayY", &::MtGeometry::DTI, 32ul, 0u, 0u);
+
+MtObject* MtGeomRay::MyDTI::newInstance() const {
+    return new (16) MtGeomRay;
 }
 
 void* MtGeomRay::operator new(size_t sz, u32 align) {
@@ -52,6 +60,44 @@ void MtGeomRay::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mRay.from", &mRay.from, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mRay.dir", &mRay.dir, 8192u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mRay", &mRay, 0u, 0u);
+}
+
+MtObject* MtGeomRayY::MyDTI::newInstance() const {
+    return new (16) MtGeomRayY;
+}
+
+void MtGeomRayY::load(MtDataReader& fin) {
+    mRayY.from.x = fin.readF32();
+    mRayY.from.y = fin.readF32();
+    mRayY.from.z = fin.readF32();
+    mRayY.dir = fin.readF32();
+    mRayY.dir = fin.readF32();
+}
+
+void MtGeomRayY::save(MtDataWriter& fout) {
+    fout.writeF32(mRayY.from.x);
+    fout.writeF32(mRayY.from.y);
+    fout.writeF32(mRayY.from.z);
+    fout.writeF32(mRayY.dir);
+    fout.writeF32(mRayY.dir);
+}
+
+MtUI* MtGeomRayY::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void MtGeomRayY::createProperty(MtPropertyList& s) {
+    this->MtGeometry::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "from", &mRayY.from, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "dir", &mRayY.dir, 0u, 0u);
+}
+
+void MtGeomRayY::copy(const MtGeometry& input) {
+    mRayY = static_cast<const MtGeomRayY&>(input).mRayY;
+}
+
+const MtDTI& MtGeomRay::getDTI() const {
+    return MtGeomRay::DTI;
 }
 
 void MtGeomRay::copy(const MtGeometry& input) {
@@ -392,46 +438,8 @@ bool MtGeomRay::isFind(const MtTriangle& tri, const MtVector3& v, MtContact* pCo
     return MtCollision::find(mRay, tri, static_cast<f32*>(nullptr), pContact, static_cast<MtContact*>(nullptr));
 }
 
-inline MtGeomRay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomRay::MyDTI MtGeomRay::DTI("MtGeomRay", &::MtGeometry::DTI, 48ul, 0u, 0u);
-
-MtObject* MtGeomRay::MyDTI::newInstance() const {
-    return new (16) MtGeomRay;
-}
-
 const MtDTI& MtGeomRayY::getDTI() const {
     return MtGeomRayY::DTI;
-}
-
-void MtGeomRayY::load(MtDataReader& fin) {
-    mRayY.from.x = fin.readF32();
-    mRayY.from.y = fin.readF32();
-    mRayY.from.z = fin.readF32();
-    mRayY.dir = fin.readF32();
-    mRayY.dir = fin.readF32();
-}
-
-void MtGeomRayY::save(MtDataWriter& fout) {
-    fout.writeF32(mRayY.from.x);
-    fout.writeF32(mRayY.from.y);
-    fout.writeF32(mRayY.from.z);
-    fout.writeF32(mRayY.dir);
-    fout.writeF32(mRayY.dir);
-}
-
-MtUI* MtGeomRayY::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void MtGeomRayY::createProperty(MtPropertyList& s) {
-    this->MtGeometry::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "from", &mRayY.from, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "dir", &mRayY.dir, 0u, 0u);
-}
-
-void MtGeomRayY::copy(const MtGeometry& input) {
-    mRayY = static_cast<const MtGeomRayY&>(input).mRayY;
 }
 
 bool MtGeomRayY::isIntersect(const MtVector3& pos) const {
@@ -533,14 +541,6 @@ bool MtGeomRayY::isFind(const MtPlaneXZ& planeXZ, const MtVector3& v, MtContact*
 
 bool MtGeomRayY::isFind(const MtTriangle& tri, const MtVector3& v, MtContact* pContact) const {
     return MtCollision::find(mRayY, tri, static_cast<f32*>(nullptr), pContact, static_cast<MtContact*>(nullptr));
-}
-
-inline MtGeomRayY::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomRayY::MyDTI MtGeomRayY::DTI("MtGeomRayY", &::MtGeometry::DTI, 32ul, 0u, 0u);
-
-MtObject* MtGeomRayY::MyDTI::newInstance() const {
-    return new (16) MtGeomRayY;
 }
 
 inline void* MtGeomRayY::operator new(size_t sz, u32 align) {

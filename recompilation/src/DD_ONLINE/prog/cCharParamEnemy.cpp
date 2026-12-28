@@ -16,8 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCharParamEnemy::getDTI() const {
-    return cCharParamEnemy::DTI;
+MtObject* cCharParamEnemy::cJumpAttackSpeed::MyDTI::newInstance() const {
+    return new (16u) cCharParamEnemy::cJumpAttackSpeed;
+}
+
+MtObject* cCharParamEnemy::cGuardCounter::MyDTI::newInstance() const {
+    return new (16u) cCharParamEnemy::cGuardCounter;
+}
+
+MtObject* cCharParamEnemy::MyDTI::newInstance() const {
+    return new (16u) cCharParamEnemy;
 }
 
 void* cCharParamEnemy::operator new(size_t sz, u32 align) {
@@ -137,12 +145,25 @@ void cCharParamEnemy::paramClassCopy(MtObject* pObject) {
     cDDOParam::paramClassCopy<cCharParamEnemy>(this, pObject);
 }
 
-MtObject* cCharParamEnemy::MyDTI::newInstance() const {
-    return new (16u) cCharParamEnemy;
+const MtDTI& cCharParamEnemy::getDTI() const {
+    return cCharParamEnemy::DTI;
 }
 
-const MtDTI& cCharParamEnemy::cJumpAttackSpeed::getDTI() const {
-    return cCharParamEnemy::cJumpAttackSpeed::DTI;
+MtUI* cCharParamEnemy::cGuardCounter::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void cCharParamEnemy::cGuardCounter::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "ガード回数(以下)", &mTimes, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "反撃確率(％以下で反撃)", &mPercent, 0u, 0u);
+}
+
+const MtDTI& cCharParamEnemy::cGuardCounter::getDTI() const {
+    return cCharParamEnemy::cGuardCounter::DTI;
+}
+
+MtUI* cCharParamEnemy::cJumpAttackSpeed::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 void cCharParamEnemy::cJumpAttackSpeed::createProperty(MtPropertyList& s) {
@@ -152,29 +173,8 @@ void cCharParamEnemy::cJumpAttackSpeed::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "重力", &mGravity, 0u, 0u);
 }
 
-MtUI* cCharParamEnemy::cJumpAttackSpeed::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* cCharParamEnemy::cJumpAttackSpeed::MyDTI::newInstance() const {
-    return new (16u) cCharParamEnemy::cJumpAttackSpeed;
-}
-
-const MtDTI& cCharParamEnemy::cGuardCounter::getDTI() const {
-    return cCharParamEnemy::cGuardCounter::DTI;
-}
-
-void cCharParamEnemy::cGuardCounter::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "ガード回数(以下)", &mTimes, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "反撃確率(％以下で反撃)", &mPercent, 0u, 0u);
-}
-
-MtUI* cCharParamEnemy::cGuardCounter::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* cCharParamEnemy::cGuardCounter::MyDTI::newInstance() const {
-    return new (16u) cCharParamEnemy::cGuardCounter;
+const MtDTI& cCharParamEnemy::cJumpAttackSpeed::getDTI() const {
+    return cCharParamEnemy::cJumpAttackSpeed::DTI;
 }
 
 inline cCharParamEnemy::cJumpAttackSpeed::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

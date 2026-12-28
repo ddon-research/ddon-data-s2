@@ -525,6 +525,7 @@ public:
 public:
     class cPointerCursor : public MtObject
     {
+        friend class uGUIMap;
     public:
         enum
         {
@@ -996,7 +997,10 @@ inline void* uGUIMap::cQuestMarkerData::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cGUIFloorManager.h"
 #include "../../XFramework/cGUIObject.h"
+#include "sAreaExt.h"
+#include "sMarker.h"
 
 inline void uGUIMap::_updatePrimInstance(u32 uPrimIdx, bool bVisible, f32 fPosX, f32 fPosY, u32 uAlpha) {
     if (uPrimIdx < 16 && mTblPrim[uPrimIdx].mpInst != nullptr) {
@@ -1008,6 +1012,131 @@ inline void uGUIMap::_updatePrimInstance(u32 uPrimIdx, bool bVisible, f32 fPosX,
             static_cast<cGUIInstNull*>(mTblPrim[uPrimIdx].mpInst)->setPositionY(fPosY);
         }
     }
+}
+
+inline MtVector2 uGUIMap::calcDistFromCenter(MtVector3& vec) {
+    MtVector2 v2PosLM(vec.x, vec.z);
+    MtVector2 v2PosCMM(mPosCenterMapMenu.x, mPosCenterMapMenu.z);
+    return v2PosCMM - v2PosLM;
+}
+
+inline void uGUIMap::clearPrimTexture(bool bForce) {
+    for (u32 i = 0; i < 16; i++) {
+        if (bForce) {
+            mTblPrim[i].mIsEnableTex = false;
+            mTblPrim[i].mpTex = nullptr;
+        }
+    }
+}
+
+inline void uGUIMap::evChgAlpha() {
+    mChgAlphaStep++;
+    if (mChgAlphaStep > 2) {
+        mChgAlphaStep = 0;
+    }
+    f32 fAlpha[3] = {1.0f, 0.7f, 0.3f};
+    if (mpInstNull_ofst != nullptr) {
+        mpInstNull_ofst->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, fAlpha[mChgAlphaStep]));
+    }
+    if (mpInstBack != nullptr) {
+        mpInstBack->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, fAlpha[mChgAlphaStep]));
+    }
+}
+
+inline void uGUIMap::evMapTypeMove() {
+    mTab.setFocus(mCtrlTabType, true, true);
+    if (mCtrlTabType < mTabNum) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->setMapMapType(mTabInfo[mCtrlTabType].mapType, mTabInfo[mCtrlTabType].stageNo);
+    }
+    if (mpCtrlZoom != nullptr) {
+        mpCtrlZoom->setCurrentPos(0, false);
+        evCtrlZoomMove(nullptr);
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setPos2CenterMenuOfsReq(MtVector2(0.0f, 0.0f));
+    mSkipUpdateDisp = true;
+    clearUpdFrm();
+}
+
+inline u32 uGUIMap::getCtrlType() {
+    return mCtrlType;
+}
+
+inline MtVector4 uGUIMap::getObjMarkerPos(MtVector3& vPos, f32 fRot, f32 fDispClamp, f32 fDispClampInside, MtFloat2 wh, MtFloat4 rect) {
+    MtVector2 vPosMapPM = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getMapPos(vPos, mZoomRate, fRot, false);
+    vPosMapPM.x -= rect.x + wh.x * 0.5f;
+    vPosMapPM.y -= rect.y + wh.y * 0.5f;
+    vPosMapPM -= static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mPos2CenterMenuOfs * mZoomRate;
+    return MtVector4(vPosMapPM.x, vPosMapPM.y, 0.0f, 0.0f);
+}
+
+inline MtVector2 uGUIMap::getPos2CenterMapOld() {
+    return MtVector2(mPos2CenterMapOld.x, mPos2CenterMapOld.y);
+}
+
+inline s32 uGUIMap::getStageNoFromLandType(s32 landType) {
+    u32 fieldAreaId = sMarker::getInstance()->getDispFieldAreaIdFromLandId(landType);
+    return sMarker::getInstance()->getStageNoFromFieldAreaId(fieldAreaId, 0);
+}
+
+inline bool uGUIMap::isBelongDisplayFloor(MtVector3& pos, s32& groupNo, bool isCheckTgtstg) {
+    bool isField = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.isFieldMap();
+    s32 posFloorId = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorIdFromPos(pos, groupNo);
+    s32 mapFloorId = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getFloorId();
+    if (!isField && posFloorId != mapFloorId) {
+        return false;
+    }
+    return true;
+}
+
+inline bool uGUIMap::isBelongDisplayGroup(s32 nowGroup, s32 targetGroup) {
+    return targetGroup == cGUIFloorManager::DISABLE_GROUP || targetGroup == nowGroup;
+}
+
+inline bool uGUIMap::isOnSCM() {
+    // unproven
+    return mIsOnSCM;
+}
+
+inline bool uGUIMap::isOnTab() {
+    return mIsOnTab;
+}
+
+inline bool uGUIMap::isUpdateMarkerInfoOnField() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mMapType != 0 && !static_cast<sAreaExt*>(sArea::getInstance())->isField()) {
+        return false;
+    }
+    if (mCtrlType == 2) {
+        return false;
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mMap.isFieldMap() && mLandType != getLandTypeFromStageNo(sGame::getInstance()->getStageNo())) {
+        return false;
+    }
+    return true;
+}
+
+inline bool uGUIMap::registerMarkerInfo(uGUIMap::cMarkerUpdInfo* Tbl, uGUIMap::cMarkerUpdInfo* regi, uGUIMap::stChkWork& chkWork, u32& registNum, u32 registMax, bool isReplace) {
+    f32 length = regi->mDist.length();
+    if (registNum < registMax) {
+        Tbl[registNum] = *regi;
+        if (chkWork.mDist < length) {
+            chkWork.mDist = length;
+            chkWork.mIdx = registNum;
+        }
+        registNum++;
+        return true;
+    } else if (isReplace && length < chkWork.mDist) {
+        Tbl[chkWork.mIdx] = *regi;
+        chkWork.mDist = length;
+        for (u32 j = 0; j < registMax; j++) {
+            f32 len = Tbl[j].mDist.length();
+            if (chkWork.mDist < len) {
+                chkWork.mDist = len;
+                chkWork.mIdx = j;
+            }
+        }
+        return true;
+    }
+    return false;
 }
 
 inline void uGUIMap::setCtrlType(u32 uType) {
@@ -1023,6 +1152,72 @@ inline void uGUIMap::setPrimTexture(u32 uIdx, rTexture* pTex) {
         mTblPrim[uIdx].mIsEnableTex = true;
         mTblPrim[uIdx].mpTex = pTex;
     }
+}
+
+inline uGUIMap::cLandId::cLandId(u32 id) {
+    this->mLandId = id;
+}
+
+inline uGUIMap::cMarker::cMarker() {
+    mEnable = false;
+    mType = 0;
+    mFlg = 0;
+    mDispF = 0;
+    mUseF = 0;
+    mPrio = 0;
+    mSeqId = 0;
+    mSdlId = 0;
+    mCnt = 0;
+    mId = -1;
+    mFloorId = cGUIFloorManager::DISABLE_FLOOR;
+    mFixFrame = 0;
+    mFixFrameU = 0;
+    mRot = 0.0f;
+    mRotU = 0.0f;
+    mScale = 1.0f;
+    mScaleT = 1.0f;
+    mDispClamp = -99999.0f;
+    mDispClampInside = 22.0f;
+    mDispTimer = 0.0f;
+    mPos = MtVector3(0.0f, 0.0f, 0.0f);
+    mPosReal = MtVector3(0.0f, 0.0f, 0.0f);
+    mPosOfs = MtVector3(0.0f, 0.0f, 0.0f);
+    mPos2Ofs = MtVector2(0.0f, 0.0f);
+    mColor = ::MtColor::White;
+    mName = "";
+    mpInstNull = nullptr;
+    mpInstIcon = nullptr;
+    mpInstIconT = nullptr;
+    mpInstIconB = nullptr;
+    mpInstName = nullptr;
+    mpObjIcon = nullptr;
+    mpObjName = nullptr;
+    mpObjCount0 = nullptr;
+    mpObjCount1 = nullptr;
+    mpObjIconNum = nullptr;
+    mpObjColor = nullptr;
+    mpObjTexSetT = nullptr;
+    mpObjColorT = nullptr;
+}
+
+inline void uGUIMap::cMarker::clrDispF(u32 uFlag) {
+    mDispF &= ~uFlag;
+}
+
+inline MtAllocator* uGUIMap::cMarker::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMap::cMarker::DTI);
+}
+
+inline void* uGUIMap::cMarker::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIMap::cMarker::DTI.::MtDTI::getID());
+}
+
+inline void uGUIMap::cMarker::orDispF(u32 uFlag) {
+    mDispF |= uFlag;
+}
+
+inline void uGUIMap::cMarker::setUseF(u32 uFlag) {
+    this->mUseF = uFlag;
 }
 
 inline uGUIMap::cPointerCursor::cPointerCursor() {
@@ -1042,6 +1237,42 @@ inline uGUIMap::cPointerCursor::cPointerCursor() {
     mpObjMsgFocusQstBtn = nullptr;
     mpObjMsgFocusQstTitle = nullptr;
     mpInstMask = nullptr;
+}
+
+inline MtVector2 uGUIMap::cPointerCursor::fitingCursorInFrame() {
+    MtRect rect;
+    rect.l = mpInstMask->getPosition().x;
+    rect.t = mpInstMask->getPosition().y;
+    rect.r = rect.l + mpInstMask->getSize().w;
+    rect.b = rect.t + mpInstMask->getSize().h;
+    MtVector2 vMoveClamp(0.0f, 0.0f);
+    if (mPos.x < rect.l) {
+        vMoveClamp.x = mPos.x - rect.l;
+        mPos.x = rect.l;
+    } else if (mPos.x > rect.r) {
+        vMoveClamp.x = mPos.x - rect.r;
+        mPos.x = rect.r;
+    }
+    if (mPos.y < rect.t) {
+        vMoveClamp.y = mPos.y - rect.t;
+        mPos.y = rect.t;
+    } else if (mPos.y > rect.b - 4.0f) {
+        vMoveClamp.y = mPos.y - (rect.b - 4.0f);
+        mPos.y = rect.b - 4.0f;
+    }
+    return vMoveClamp;
+}
+
+inline void uGUIMap::cPointerCursor::movingDispMapPos(f32 rot, const MtVector2& moveValue) {
+    MtVector2 value(moveValue.x, moveValue.y);
+    value = nDDOMath::calcRotateVec2(value, rot);
+    sGUIExt::cMap& map = static_cast<sGUIExt*>(sGUI::getInstance())->mMap;
+    map.setPos2CenterMenuOfsReq(map.mPos2CenterMenuOfs + value);
+    MtVector2 fPosMapCenter;
+    fPosMapCenter.x = mpInstMask->getPosition().x + mpInstMask->getSize().w * 0.5f;
+    fPosMapCenter.y = mpInstMask->getPosition().y + mpInstMask->getSize().h * 0.5f;
+    mMove = mPos - fPosMapCenter;
+    mMove = nDDOMath::calcRotateVec2(mMove, rot);
 }
 
 inline uGUIMap::stTabInfo::stTabInfo() : mapType(0u), stageNo(0u) {

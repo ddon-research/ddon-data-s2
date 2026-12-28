@@ -21,37 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamEnchant::getDTI() const {
-    return cShlParamEnchant::DTI;
-}
-
 inline void cShlParamEnchant::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamEnchant::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamEnchant::getShlDTI() const {
-    return uShlEnchant::DTI;
-}
-
-void cShlParamEnchant::createProperty(MtPropertyList& proplist) {
-    this->cShlParamBase::createProperty(proplist);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mElementType", reinterpret_cast<s32*>(&mElementType), 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantTime", &mEnchantTime, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantRate", &mEnchantRate, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mAilmentDamage", &mAilmentDamage, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantIntervalTime", &mEnchantIntervalTime, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mCustomSkillNo", &mCustomSkillNo, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantExtendTime", &mEnchantExtendTime[0], 32u, 10u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantExtendRate", &mEnchantExtendRate[0], 32u, 10u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mKillDistance", &mKillDistance, 0u, 0u);
-}
-
-MtObject* cShlParamEnchant::MyDTI::newInstance() const {
-    return new (16u) cShlParamEnchant;
-}
-
-const MtDTI& uShlEnchant::getDTI() const {
-    return uShlEnchant::DTI;
+MtObject* uShlEnchant::MyDTI::newInstance() const {
+    return new (16u) uShlEnchant;
 }
 
 void uShlEnchant::setup() {
@@ -94,14 +69,20 @@ nDDOGame::ELEMENT_TYPE uShlEnchant::getElementType() const {
     return static_cast<const cShlParamEnchant*>(getShlParamBase())->getElementType();
 }
 
-__attribute__((weak)) f32 uShlEnchant::getEnchantTime() const {
-    DDON_STUB("uShlEnchant::getEnchantTime")
-    return {};
+f32 uShlEnchant::getEnchantTime() const {
+    f32 extend = 0.0f;
+    if (mOwnerCustomSkillLv >= 1 && mOwnerCustomSkillLv <= 10) {
+        extend = getShlParam()->getEnchantTimeSkill(mOwnerCustomSkillLv);
+    }
+    return extend + getShlParam()->mEnchantTime;
 }
 
-__attribute__((weak)) f32 uShlEnchant::getEnchantRate() const {
-    DDON_STUB("uShlEnchant::getEnchantRate")
-    return {};
+f32 uShlEnchant::getEnchantRate() const {
+    f32 extend = 0.0f;
+    if (mOwnerCustomSkillLv >= 1 && mOwnerCustomSkillLv <= 10) {
+        extend = getShlParam()->getEnchantRateSkill(mOwnerCustomSkillLv);
+    }
+    return extend + getShlParam()->mEnchantRate;
 }
 
 f32 uShlEnchant::getAilmentDamage() const {
@@ -112,8 +93,33 @@ f32 uShlEnchant::getEnchantIntervalTime() const {
     return static_cast<const cShlParamEnchant*>(getShlParamBase())->getEnchantIntervalTime();
 }
 
-MtObject* uShlEnchant::MyDTI::newInstance() const {
-    return new (16u) uShlEnchant;
+MtObject* cShlParamEnchant::MyDTI::newInstance() const {
+    return new (16u) cShlParamEnchant;
+}
+
+void cShlParamEnchant::createProperty(MtPropertyList& proplist) {
+    this->cShlParamBase::createProperty(proplist);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mElementType", reinterpret_cast<s32*>(&mElementType), 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantTime", &mEnchantTime, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantRate", &mEnchantRate, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mAilmentDamage", &mAilmentDamage, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantIntervalTime", &mEnchantIntervalTime, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mCustomSkillNo", &mCustomSkillNo, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantExtendTime", &mEnchantExtendTime[0], 32u, 10u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mEnchantExtendRate", &mEnchantExtendRate[0], 32u, 10u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mKillDistance", &mKillDistance, 0u, 0u);
+}
+
+const MtDTI& uShlEnchant::getDTI() const {
+    return uShlEnchant::DTI;
+}
+
+const MtDTI& cShlParamEnchant::getDTI() const {
+    return cShlParamEnchant::DTI;
+}
+
+MtDTI& cShlParamEnchant::getShlDTI() const {
+    return uShlEnchant::DTI;
 }
 
 inline uShlEnchant::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -15,10 +15,6 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmCategory::getDTI() const {
-    return cEmCategory::DTI;
-}
-
 cEmCategory::cEmCategory() {
     memset(static_cast<void*>(&mCategory), 0, 390ul);
 }
@@ -27,12 +23,16 @@ inline cEmCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cEmCategory::MyDTI cEmCategory::DTI("cEmCategory", &::MtObject::DTI, 400ul, 0u, 0u);
 
+inline rEmCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmCategory::MyDTI rEmCategory::DTI("rEmCategory", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
 MtObject* cEmCategory::MyDTI::newInstance() const {
     return new (16u) cEmCategory;
 }
 
-const MtDTI& rEmCategory::getDTI() const {
-    return rEmCategory::DTI;
+MtObject* rEmCategory::MyDTI::newInstance() const {
+    return new (16u) rEmCategory;
 }
 
 bool rEmCategory::loadData(MtDataReader& r, cEmCategory* pData) {
@@ -69,6 +69,10 @@ bool rEmCategory::loadData(MtDataReader& r, cEmCategory* pData) {
     return true;
 }
 
+const MtDTI& rEmCategory::getDTI() const {
+    return rEmCategory::DTI;
+}
+
 MT_CTSTR rEmCategory::getExt() const {
     return "ecg";
 }
@@ -77,12 +81,8 @@ u32 rEmCategory::getDataVersion() const {
     return 10;
 }
 
-inline rEmCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmCategory::MyDTI rEmCategory::DTI("rEmCategory", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmCategory::MyDTI::newInstance() const {
-    return new (16u) rEmCategory;
+const MtDTI& cEmCategory::getDTI() const {
+    return cEmCategory::DTI;
 }
 
 template cEmCategory* rTbl2<cEmCategory>::getData(unsigned int);

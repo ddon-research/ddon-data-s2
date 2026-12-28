@@ -9,644 +9,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestSvNotCycle01Phase::getDTI() const {
-    return cQuestSvNotCycle01Phase::DTI;
-}
-
-void* cQuestSvNotCycle01Phase::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotCycle01Phase::~cQuestSvNotCycle01Phase() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotCycle01Phase::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotCycle01Phase;
-}
-
-const MtDTI& cQuestSvNotCycle01SituationLevel::getDTI() const {
-    return cQuestSvNotCycle01SituationLevel::DTI;
-}
-
-void* cQuestSvNotCycle01SituationLevel::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotCycle01SituationLevel::~cQuestSvNotCycle01SituationLevel() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotCycle01SituationLevel::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotCycle01SituationLevel;
-}
-
-const MtDTI& cQuestSvNotCycle04Phase::getDTI() const {
-    return cQuestSvNotCycle04Phase::DTI;
-}
-
-void* cQuestSvNotCycle04Phase::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotCycle04Phase::~cQuestSvNotCycle04Phase() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotCycle04Phase::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotCycle04Phase;
-}
-
-const MtDTI& cQuestSvNotCycleContentsEnable::getDTI() const {
-    return cQuestSvNotCycleContentsEnable::DTI;
-}
-
-void* cQuestSvNotCycleContentsEnable::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotCycleContentsEnable::~cQuestSvNotCycleContentsEnable() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotCycleContentsEnable::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotCycleContentsEnable;
-}
-
-const MtDTI& cQuestSvNotCycleContentsPlayEnd::getDTI() const {
-    return cQuestSvNotCycleContentsPlayEnd::DTI;
-}
-
-void* cQuestSvNotCycleContentsPlayEnd::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotCycleContentsPlayEnd::~cQuestSvNotCycleContentsPlayEnd() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotCycleContentsPlayEnd::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotCycleContentsPlayEnd;
-}
-
-const MtDTI& cQuestSvNotDecideDeliveryItem::getDTI() const {
-    return cQuestSvNotDecideDeliveryItem::DTI;
-}
-
-void* cQuestSvNotDecideDeliveryItem::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotDecideDeliveryItem::~cQuestSvNotDecideDeliveryItem() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotDecideDeliveryItem::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotDecideDeliveryItem;
-}
-
-const MtDTI& cQuestSvNotEndContentsPlayEnd::getDTI() const {
-    return cQuestSvNotEndContentsPlayEnd::DTI;
-}
-
-void* cQuestSvNotEndContentsPlayEnd::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotEndContentsPlayEnd::~cQuestSvNotEndContentsPlayEnd() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotEndContentsPlayEnd::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotEndContentsPlayEnd;
-}
-
-const MtDTI& cQuestSvNotGetMainQuestList::getDTI() const {
-    return cQuestSvNotGetMainQuestList::DTI;
-}
-
-void* cQuestSvNotGetMainQuestList::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotGetMainQuestList::~cQuestSvNotGetMainQuestList() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotGetMainQuestList::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotGetMainQuestList;
-}
-
-const MtDTI& cQuestSvNotGetSetQuestList::getDTI() const {
-    return cQuestSvNotGetSetQuestList::DTI;
-}
-
-void* cQuestSvNotGetSetQuestList::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotGetSetQuestList::~cQuestSvNotGetSetQuestList() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotGetSetQuestList::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotGetSetQuestList;
-}
-
-const MtDTI& cQuestSvNotGetWorldMangeQuestLit::getDTI() const {
-    return cQuestSvNotGetWorldMangeQuestLit::DTI;
-}
-
-void* cQuestSvNotGetWorldMangeQuestLit::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotGetWorldMangeQuestLit::~cQuestSvNotGetWorldMangeQuestLit() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotGetWorldMangeQuestLit::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotGetWorldMangeQuestLit;
-}
-
-const MtDTI& cQuestSvNotJoinLobbyQuestInfo::getDTI() const {
-    return cQuestSvNotJoinLobbyQuestInfo::DTI;
-}
-
-void* cQuestSvNotJoinLobbyQuestInfo::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotJoinLobbyQuestInfo::~cQuestSvNotJoinLobbyQuestInfo() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotJoinLobbyQuestInfo::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotJoinLobbyQuestInfo;
-}
-
-const MtDTI& cQuestSvNotLeaderQuestProgress::getDTI() const {
-    return cQuestSvNotLeaderQuestProgress::DTI;
-}
-
-void* cQuestSvNotLeaderQuestProgress::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotLeaderQuestProgress::~cQuestSvNotLeaderQuestProgress() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotLeaderQuestProgress::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotLeaderQuestProgress;
-}
-
-const MtDTI& cQuestSvNotPartyChangeLeader::getDTI() const {
-    return cQuestSvNotPartyChangeLeader::DTI;
-}
-
-void* cQuestSvNotPartyChangeLeader::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotPartyChangeLeader::~cQuestSvNotPartyChangeLeader() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotPartyChangeLeader::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotPartyChangeLeader;
-}
-
-const MtDTI& cQuestSvNotPartyQuestComplete::getDTI() const {
-    return cQuestSvNotPartyQuestComplete::DTI;
-}
-
-void* cQuestSvNotPartyQuestComplete::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotPartyQuestComplete::~cQuestSvNotPartyQuestComplete() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotPartyQuestComplete::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotPartyQuestComplete;
-}
-
-const MtDTI& cQuestSvNotPartyQuestProgress::getDTI() const {
-    return cQuestSvNotPartyQuestProgress::DTI;
-}
-
-void* cQuestSvNotPartyQuestProgress::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotPartyQuestProgress::~cQuestSvNotPartyQuestProgress() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotPartyQuestProgress::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotPartyQuestProgress;
-}
-
-const MtDTI& cQuestSvNotPlayAddTimer::getDTI() const {
-    return cQuestSvNotPlayAddTimer::DTI;
-}
-
-void* cQuestSvNotPlayAddTimer::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotPlayAddTimer::~cQuestSvNotPlayAddTimer() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotPlayAddTimer::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotPlayAddTimer;
-}
-
-const MtDTI& cQuestSvNotPlayStartTimer::getDTI() const {
-    return cQuestSvNotPlayStartTimer::DTI;
-}
-
-void* cQuestSvNotPlayStartTimer::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotPlayStartTimer::~cQuestSvNotPlayStartTimer() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotPlayStartTimer::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotPlayStartTimer;
-}
-
-const MtDTI& cQuestSvNotPlayTimeup::getDTI() const {
-    return cQuestSvNotPlayTimeup::DTI;
-}
-
-void* cQuestSvNotPlayTimeup::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotPlayTimeup::~cQuestSvNotPlayTimeup() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotPlayTimeup::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotPlayTimeup;
-}
-
-const MtDTI& cQuestSvNotQuestCancel::getDTI() const {
-    return cQuestSvNotQuestCancel::DTI;
-}
-
-void* cQuestSvNotQuestCancel::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotQuestCancel::~cQuestSvNotQuestCancel() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotQuestCancel::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotQuestCancel;
-}
-
-const MtDTI& cQuestSvNotQuestComplete::getDTI() const {
-    return cQuestSvNotQuestComplete::DTI;
-}
-
-void* cQuestSvNotQuestComplete::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotQuestComplete::~cQuestSvNotQuestComplete() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotQuestComplete::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotQuestComplete;
-}
-
-const MtDTI& cQuestSvNotQuestEnable::getDTI() const {
-    return cQuestSvNotQuestEnable::DTI;
-}
-
-void* cQuestSvNotQuestEnable::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotQuestEnable::~cQuestSvNotQuestEnable() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotQuestEnable::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotQuestEnable;
-}
-
-const MtDTI& cQuestSvNotQuestOrder::getDTI() const {
-    return cQuestSvNotQuestOrder::DTI;
-}
-
-void* cQuestSvNotQuestOrder::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotQuestOrder::~cQuestSvNotQuestOrder() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotQuestOrder::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotQuestOrder;
-}
-
-const MtDTI& cQuestSvNotQuestPhase::getDTI() const {
-    return cQuestSvNotQuestPhase::DTI;
-}
-
-void* cQuestSvNotQuestPhase::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotQuestPhase::~cQuestSvNotQuestPhase() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotQuestPhase::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotQuestPhase;
-}
-
-const MtDTI& cQuestSvNotQuestProgress::getDTI() const {
-    return cQuestSvNotQuestProgress::DTI;
-}
-
-void* cQuestSvNotQuestProgress::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotQuestProgress::~cQuestSvNotQuestProgress() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotQuestProgress::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotQuestProgress;
-}
-
-const MtDTI& cQuestSvNotQuestProgressWorkSave::getDTI() const {
-    return cQuestSvNotQuestProgressWorkSave::DTI;
-}
-
-void* cQuestSvNotQuestProgressWorkSave::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotQuestProgressWorkSave::~cQuestSvNotQuestProgressWorkSave() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotQuestProgressWorkSave::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotQuestProgressWorkSave;
-}
-
-const MtDTI& cQuestSvNotQuestTimer::getDTI() const {
-    return cQuestSvNotQuestTimer::DTI;
-}
-
-void* cQuestSvNotQuestTimer::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotQuestTimer::~cQuestSvNotQuestTimer() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotQuestTimer::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotQuestTimer;
-}
-
-const MtDTI& cQuestSvNotReleaseSetQuestArea::getDTI() const {
-    return cQuestSvNotReleaseSetQuestArea::DTI;
-}
-
-void* cQuestSvNotReleaseSetQuestArea::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotReleaseSetQuestArea::~cQuestSvNotReleaseSetQuestArea() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotReleaseSetQuestArea::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotReleaseSetQuestArea;
-}
-
-const MtDTI& cQuestSvNotRestartTimer::getDTI() const {
-    return cQuestSvNotRestartTimer::DTI;
-}
-
-void* cQuestSvNotRestartTimer::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotRestartTimer::~cQuestSvNotRestartTimer() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotRestartTimer::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotRestartTimer;
-}
-
-const MtDTI& cQuestSvNotSendLeaderQuestOrderConditionInfo::getDTI() const {
-    return cQuestSvNotSendLeaderQuestOrderConditionInfo::DTI;
-}
-
-void* cQuestSvNotSendLeaderQuestOrderConditionInfo::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotSendLeaderQuestOrderConditionInfo::~cQuestSvNotSendLeaderQuestOrderConditionInfo() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotSendLeaderQuestOrderConditionInfo::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotSendLeaderQuestOrderConditionInfo;
-}
-
-const MtDTI& cQuestSvNotSendLeaderWaitOrderQuestList::getDTI() const {
-    return cQuestSvNotSendLeaderWaitOrderQuestList::DTI;
-}
-
-void* cQuestSvNotSendLeaderWaitOrderQuestList::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotSendLeaderWaitOrderQuestList::~cQuestSvNotSendLeaderWaitOrderQuestList() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotSendLeaderWaitOrderQuestList::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotSendLeaderWaitOrderQuestList;
-}
-
-const MtDTI& cQuestSvNotSetQuestUnreleasedArea::getDTI() const {
-    return cQuestSvNotSetQuestUnreleasedArea::DTI;
-}
-
-void* cQuestSvNotSetQuestUnreleasedArea::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotSetQuestUnreleasedArea::~cQuestSvNotSetQuestUnreleasedArea() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotSetQuestUnreleasedArea::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotSetQuestUnreleasedArea;
-}
-
-const MtDTI& cQuestSvNotStopTimer::getDTI() const {
-    return cQuestSvNotStopTimer::DTI;
-}
-
-void* cQuestSvNotStopTimer::getNoticePacket() const {
-    return static_cast<void*>(mpPacket);
-}
-
-cQuestSvNotStopTimer::~cQuestSvNotStopTimer() {
-    if (mpPacket == nullptr) {
-        return;
-    }
-    delete mpPacket;
-    mpPacket = nullptr;
-}
-
-MtObject* cQuestSvNotStopTimer::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNotStopTimer;
+MtObject* cQuestSvNotice::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 void cQuestSvNotice::createProperty(MtPropertyList& s) {
@@ -655,12 +19,8 @@ void cQuestSvNotice::createProperty(MtPropertyList& s) {
 void cQuestSvNotice::move() {
 }
 
-MtObject* cQuestSvNotice::MyDTI::newInstance() const {
-    return nullptr;
-}
-
-const MtDTI& cQuestSvNoticeCallback::getDTI() const {
-    return cQuestSvNoticeCallback::DTI;
+MtObject* cQuestSvNoticeCallback::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNoticeCallback;
 }
 
 const MtDTI& cQuestSvNoticeCallback::getNoticeClassDTI() const {
@@ -668,14 +28,7 @@ const MtDTI& cQuestSvNoticeCallback::getNoticeClassDTI() const {
 }
 
 cQuestSvNoticeCallback& cQuestSvNoticeCallback::setNoticeDTI(const MtDTI& noticeClassDti) {
-    // Approximate from the ELF
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 56) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(&noticeClassDti) + 48);
-    mNoticeClassDti.mpLink = noticeClassDti.mpLink;
-    mNoticeClassDti.mpParent = noticeClassDti.mpParent;
-    mNoticeClassDti.mpChild = noticeClassDti.mpChild;
-    const MT_CTSTR t0 = noticeClassDti.mName;
-    mNoticeClassDti.mpNext = noticeClassDti.mpNext;
-    mNoticeClassDti.mName = t0;
+    mNoticeClassDti = noticeClassDti;
     return *this;
 }
 
@@ -701,8 +54,648 @@ cQuestSvNoticeCallback::~cQuestSvNoticeCallback() {
 void cQuestSvNoticeCallback::createProperty(MtPropertyList& s) {
 }
 
-MtObject* cQuestSvNoticeCallback::MyDTI::newInstance() const {
-    return new (16u) cQuestSvNoticeCallback;
+MtObject* cQuestSvNotQuestProgress::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotQuestProgress;
+}
+
+MtObject* cQuestSvNotPartyQuestProgress::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotPartyQuestProgress;
+}
+
+MtObject* cQuestSvNotPartyQuestComplete::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotPartyQuestComplete;
+}
+
+MtObject* cQuestSvNotGetSetQuestList::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotGetSetQuestList;
+}
+
+MtObject* cQuestSvNotQuestTimer::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotQuestTimer;
+}
+
+MtObject* cQuestSvNotQuestComplete::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotQuestComplete;
+}
+
+MtObject* cQuestSvNotDecideDeliveryItem::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotDecideDeliveryItem;
+}
+
+MtObject* cQuestSvNotCycle01Phase::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotCycle01Phase;
+}
+
+MtObject* cQuestSvNotCycle04Phase::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotCycle04Phase;
+}
+
+MtObject* cQuestSvNotQuestProgressWorkSave::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotQuestProgressWorkSave;
+}
+
+MtObject* cQuestSvNotCycleContentsPlayEnd::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotCycleContentsPlayEnd;
+}
+
+MtObject* cQuestSvNotPlayStartTimer::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotPlayStartTimer;
+}
+
+MtObject* cQuestSvNotPlayAddTimer::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotPlayAddTimer;
+}
+
+MtObject* cQuestSvNotPlayTimeup::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotPlayTimeup;
+}
+
+MtObject* cQuestSvNotEndContentsPlayEnd::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotEndContentsPlayEnd;
+}
+
+MtObject* cQuestSvNotLeaderQuestProgress::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotLeaderQuestProgress;
+}
+
+MtObject* cQuestSvNotGetMainQuestList::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotGetMainQuestList;
+}
+
+MtObject* cQuestSvNotPartyChangeLeader::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotPartyChangeLeader;
+}
+
+MtObject* cQuestSvNotRestartTimer::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotRestartTimer;
+}
+
+MtObject* cQuestSvNotStopTimer::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotStopTimer;
+}
+
+MtObject* cQuestSvNotGetWorldMangeQuestLit::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotGetWorldMangeQuestLit;
+}
+
+MtObject* cQuestSvNotQuestCancel::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotQuestCancel;
+}
+
+MtObject* cQuestSvNotQuestOrder::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotQuestOrder;
+}
+
+MtObject* cQuestSvNotQuestEnable::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotQuestEnable;
+}
+
+MtObject* cQuestSvNotCycleContentsEnable::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotCycleContentsEnable;
+}
+
+MtObject* cQuestSvNotJoinLobbyQuestInfo::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotJoinLobbyQuestInfo;
+}
+
+MtObject* cQuestSvNotSendLeaderQuestOrderConditionInfo::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotSendLeaderQuestOrderConditionInfo;
+}
+
+MtObject* cQuestSvNotSendLeaderWaitOrderQuestList::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotSendLeaderWaitOrderQuestList;
+}
+
+MtObject* cQuestSvNotCycle01SituationLevel::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotCycle01SituationLevel;
+}
+
+MtObject* cQuestSvNotSetQuestUnreleasedArea::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotSetQuestUnreleasedArea;
+}
+
+MtObject* cQuestSvNotReleaseSetQuestArea::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotReleaseSetQuestArea;
+}
+
+MtObject* cQuestSvNotQuestPhase::MyDTI::newInstance() const {
+    return new (16u) cQuestSvNotQuestPhase;
+}
+
+const MtDTI& cQuestSvNoticeCallback::getDTI() const {
+    return cQuestSvNoticeCallback::DTI;
+}
+
+cQuestSvNotQuestPhase::~cQuestSvNotQuestPhase() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotQuestPhase::getDTI() const {
+    return cQuestSvNotQuestPhase::DTI;
+}
+
+void* cQuestSvNotQuestPhase::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotReleaseSetQuestArea::~cQuestSvNotReleaseSetQuestArea() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotReleaseSetQuestArea::getDTI() const {
+    return cQuestSvNotReleaseSetQuestArea::DTI;
+}
+
+void* cQuestSvNotReleaseSetQuestArea::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotSetQuestUnreleasedArea::~cQuestSvNotSetQuestUnreleasedArea() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotSetQuestUnreleasedArea::getDTI() const {
+    return cQuestSvNotSetQuestUnreleasedArea::DTI;
+}
+
+void* cQuestSvNotSetQuestUnreleasedArea::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotCycle01SituationLevel::~cQuestSvNotCycle01SituationLevel() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotCycle01SituationLevel::getDTI() const {
+    return cQuestSvNotCycle01SituationLevel::DTI;
+}
+
+void* cQuestSvNotCycle01SituationLevel::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotSendLeaderWaitOrderQuestList::~cQuestSvNotSendLeaderWaitOrderQuestList() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotSendLeaderWaitOrderQuestList::getDTI() const {
+    return cQuestSvNotSendLeaderWaitOrderQuestList::DTI;
+}
+
+void* cQuestSvNotSendLeaderWaitOrderQuestList::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotSendLeaderQuestOrderConditionInfo::~cQuestSvNotSendLeaderQuestOrderConditionInfo() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotSendLeaderQuestOrderConditionInfo::getDTI() const {
+    return cQuestSvNotSendLeaderQuestOrderConditionInfo::DTI;
+}
+
+void* cQuestSvNotSendLeaderQuestOrderConditionInfo::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotJoinLobbyQuestInfo::~cQuestSvNotJoinLobbyQuestInfo() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotJoinLobbyQuestInfo::getDTI() const {
+    return cQuestSvNotJoinLobbyQuestInfo::DTI;
+}
+
+void* cQuestSvNotJoinLobbyQuestInfo::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotCycleContentsEnable::~cQuestSvNotCycleContentsEnable() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotCycleContentsEnable::getDTI() const {
+    return cQuestSvNotCycleContentsEnable::DTI;
+}
+
+void* cQuestSvNotCycleContentsEnable::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotQuestEnable::~cQuestSvNotQuestEnable() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotQuestEnable::getDTI() const {
+    return cQuestSvNotQuestEnable::DTI;
+}
+
+void* cQuestSvNotQuestEnable::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotQuestOrder::~cQuestSvNotQuestOrder() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotQuestOrder::getDTI() const {
+    return cQuestSvNotQuestOrder::DTI;
+}
+
+void* cQuestSvNotQuestOrder::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotQuestCancel::~cQuestSvNotQuestCancel() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotQuestCancel::getDTI() const {
+    return cQuestSvNotQuestCancel::DTI;
+}
+
+void* cQuestSvNotQuestCancel::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotGetWorldMangeQuestLit::~cQuestSvNotGetWorldMangeQuestLit() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotGetWorldMangeQuestLit::getDTI() const {
+    return cQuestSvNotGetWorldMangeQuestLit::DTI;
+}
+
+void* cQuestSvNotGetWorldMangeQuestLit::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotStopTimer::~cQuestSvNotStopTimer() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotStopTimer::getDTI() const {
+    return cQuestSvNotStopTimer::DTI;
+}
+
+void* cQuestSvNotStopTimer::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotRestartTimer::~cQuestSvNotRestartTimer() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotRestartTimer::getDTI() const {
+    return cQuestSvNotRestartTimer::DTI;
+}
+
+void* cQuestSvNotRestartTimer::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotPartyChangeLeader::~cQuestSvNotPartyChangeLeader() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotPartyChangeLeader::getDTI() const {
+    return cQuestSvNotPartyChangeLeader::DTI;
+}
+
+void* cQuestSvNotPartyChangeLeader::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotGetMainQuestList::~cQuestSvNotGetMainQuestList() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotGetMainQuestList::getDTI() const {
+    return cQuestSvNotGetMainQuestList::DTI;
+}
+
+void* cQuestSvNotGetMainQuestList::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotLeaderQuestProgress::~cQuestSvNotLeaderQuestProgress() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotLeaderQuestProgress::getDTI() const {
+    return cQuestSvNotLeaderQuestProgress::DTI;
+}
+
+void* cQuestSvNotLeaderQuestProgress::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotEndContentsPlayEnd::~cQuestSvNotEndContentsPlayEnd() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotEndContentsPlayEnd::getDTI() const {
+    return cQuestSvNotEndContentsPlayEnd::DTI;
+}
+
+void* cQuestSvNotEndContentsPlayEnd::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotPlayTimeup::~cQuestSvNotPlayTimeup() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotPlayTimeup::getDTI() const {
+    return cQuestSvNotPlayTimeup::DTI;
+}
+
+void* cQuestSvNotPlayTimeup::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotPlayAddTimer::~cQuestSvNotPlayAddTimer() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotPlayAddTimer::getDTI() const {
+    return cQuestSvNotPlayAddTimer::DTI;
+}
+
+void* cQuestSvNotPlayAddTimer::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotPlayStartTimer::~cQuestSvNotPlayStartTimer() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotPlayStartTimer::getDTI() const {
+    return cQuestSvNotPlayStartTimer::DTI;
+}
+
+void* cQuestSvNotPlayStartTimer::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotCycleContentsPlayEnd::~cQuestSvNotCycleContentsPlayEnd() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotCycleContentsPlayEnd::getDTI() const {
+    return cQuestSvNotCycleContentsPlayEnd::DTI;
+}
+
+void* cQuestSvNotCycleContentsPlayEnd::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotQuestProgressWorkSave::~cQuestSvNotQuestProgressWorkSave() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotQuestProgressWorkSave::getDTI() const {
+    return cQuestSvNotQuestProgressWorkSave::DTI;
+}
+
+void* cQuestSvNotQuestProgressWorkSave::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotCycle04Phase::~cQuestSvNotCycle04Phase() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotCycle04Phase::getDTI() const {
+    return cQuestSvNotCycle04Phase::DTI;
+}
+
+void* cQuestSvNotCycle04Phase::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotCycle01Phase::~cQuestSvNotCycle01Phase() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotCycle01Phase::getDTI() const {
+    return cQuestSvNotCycle01Phase::DTI;
+}
+
+void* cQuestSvNotCycle01Phase::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotDecideDeliveryItem::~cQuestSvNotDecideDeliveryItem() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotDecideDeliveryItem::getDTI() const {
+    return cQuestSvNotDecideDeliveryItem::DTI;
+}
+
+void* cQuestSvNotDecideDeliveryItem::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotQuestComplete::~cQuestSvNotQuestComplete() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotQuestComplete::getDTI() const {
+    return cQuestSvNotQuestComplete::DTI;
+}
+
+void* cQuestSvNotQuestComplete::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotQuestTimer::~cQuestSvNotQuestTimer() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotQuestTimer::getDTI() const {
+    return cQuestSvNotQuestTimer::DTI;
+}
+
+void* cQuestSvNotQuestTimer::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotGetSetQuestList::~cQuestSvNotGetSetQuestList() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotGetSetQuestList::getDTI() const {
+    return cQuestSvNotGetSetQuestList::DTI;
+}
+
+void* cQuestSvNotGetSetQuestList::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotPartyQuestComplete::~cQuestSvNotPartyQuestComplete() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotPartyQuestComplete::getDTI() const {
+    return cQuestSvNotPartyQuestComplete::DTI;
+}
+
+void* cQuestSvNotPartyQuestComplete::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotPartyQuestProgress::~cQuestSvNotPartyQuestProgress() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotPartyQuestProgress::getDTI() const {
+    return cQuestSvNotPartyQuestProgress::DTI;
+}
+
+void* cQuestSvNotPartyQuestProgress::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
+}
+
+cQuestSvNotQuestProgress::~cQuestSvNotQuestProgress() {
+    if (mpPacket == nullptr) {
+        return;
+    }
+    delete mpPacket;
+    mpPacket = nullptr;
+}
+
+const MtDTI& cQuestSvNotQuestProgress::getDTI() const {
+    return cQuestSvNotQuestProgress::DTI;
+}
+
+void* cQuestSvNotQuestProgress::getNoticePacket() const {
+    return static_cast<void*>(mpPacket);
 }
 
 inline cQuestSvNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

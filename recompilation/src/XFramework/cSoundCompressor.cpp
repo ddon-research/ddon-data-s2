@@ -35,6 +35,25 @@ cSoundCompressor::cSoundCompressor() {
     updateParam();
 }
 
+void cSoundCompressor::updateParam() {
+    MtAutoCriticalSection acs(&mParamSection);
+    mPostGainRatio = mPostGain <= -96.0f ? 0.0f : powf(10.0f, mPostGain / 20.0f);
+    mThresholdRatio = mThreshold <= -96.0f ? 0.0f : powf(10.0f, mThreshold / 20.0f);
+    if (mAttackTime > 0.01f) {
+        f32 ad = 1.0f / (-(mAttackTime * 48000.0f) / 1000.0f) * 5.0f;
+        mAttackDelta = ad + 1.0f;
+    } else {
+        mAttackDelta = 0.0f;
+    }
+    if (mReleaseTime > 0.01f) {
+        f32 rd = 1.0f / (-(mReleaseTime * 48000.0f) / 1000.0f) * (1.0f - mThresholdRatio);
+        mReleaseDelta = rd + 1.0f;
+    } else {
+        mReleaseDelta = 0.0f;
+    }
+    mEnvelope = mThresholdRatio;
+}
+
 cSoundCompressor::~cSoundCompressor() {
     if (mpLookaheadBuffer != nullptr) {
         ::MtMemoryAllocator::getAllocator(::sSound::DTI)->memFree(mpLookaheadBuffer);
@@ -98,24 +117,5 @@ void cSoundCompressor::setReleaseTime(const f32 releaseTime) {
 void cSoundCompressor::setPostGain(const f32 postGain) {
     mPostGain = (postGain < 0.0f) ? 0.0f : (postGain > 40.0f) ? 40.0f : postGain;
     updateParam();
-}
-
-void cSoundCompressor::updateParam() {
-    MtAutoCriticalSection acs(&mParamSection);
-    mPostGainRatio = mPostGain <= -96.0f ? 0.0f : powf(10.0f, mPostGain / 20.0f);
-    mThresholdRatio = mThreshold <= -96.0f ? 0.0f : powf(10.0f, mThreshold / 20.0f);
-    if (mAttackTime > 0.01f) {
-        f32 ad = 1.0f / (-(mAttackTime * 48000.0f) / 1000.0f) * 5.0f;
-        mAttackDelta = ad + 1.0f;
-    } else {
-        mAttackDelta = 0.0f;
-    }
-    if (mReleaseTime > 0.01f) {
-        f32 rd = 1.0f / (-(mReleaseTime * 48000.0f) / 1000.0f) * (1.0f - mThresholdRatio);
-        mReleaseDelta = rd + 1.0f;
-    } else {
-        mReleaseDelta = 0.0f;
-    }
-    mEnvelope = mThresholdRatio;
 }
 

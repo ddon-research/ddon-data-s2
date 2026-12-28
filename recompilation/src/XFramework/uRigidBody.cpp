@@ -35,16 +35,12 @@
 using s32 = int;
 namespace nPhysics { bool IsValidMaterialID(const s32); }
 
-cuSoundPhysicsRigidBody::~cuSoundPhysicsRigidBody() {
-}
+inline uRigidBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-__attribute__((weak)) bool uRigidBody::createRigidBody(const u32 level) {
-    DDON_STUB("uRigidBody::createRigidBody")
-    return {};
-}
+uRigidBody::MyDTI uRigidBody::DTI("uRigidBody", &::uPhysics::DTI, 464ul, 0u, 0u);
 
-const MtDTI& uRigidBody::getDTI() const {
-    return uRigidBody::DTI;
+MtObject* uRigidBody::MyDTI::newInstance() const {
+    return new (16u) uRigidBody;
 }
 
 uRigidBody::uRigidBody() {
@@ -73,66 +69,20 @@ uRigidBody::~uRigidBody() {
     mBaseModelUnit = nullptr;
 }
 
-void uRigidBody::setup() {
-}
-
-void uRigidBody::move() {
-    if ((mStatus & (1u << STATE_KEY_FRAME_MOTION)) != 0) {
-        MtVector3 linear_velocity[256];
-        MtVector3 angular_velocity[256];
-        update_rigid_body_posture(linear_velocity, angular_velocity, (mStatus & (1u << STATE_DISABLE_UPDATE_WORLD_MATRIX)) == 0);
-        for (u32 i = 0; i < (mRigidBodyResource != nullptr ? mRigidBodyResource->mHeader.NumRigidBody : 0u); i++) {
-            if (mRigidBody[i] != nullptr && (mRigidBody[i]->mStatus->CurrentStatus & nPhysics::RIGID_BODY_STATUS::STATE_DISABLE) == 0) {
-                mRigidBody[i]->setPosture(mRigidBodyPostureArray[0][i].Position, mRigidBodyPostureArray[0][i].Rotation, linear_velocity[i], angular_velocity[i]);
-            }
-        }
-    }
-}
-
-void uRigidBody::sync() {
-}
-
-__attribute__((weak)) void uRigidBody::moveAfter() {
-    DDON_STUB("uRigidBody::moveAfter")
-    /* stub */
-}
-
-void uRigidBody::kill() {
-    (nPhysics::System::mInstance)->nPhysics::System::removeStepEndCallback(static_cast<MtObject*>(this), static_cast<MT_MFUNC>(&::uRigidBody::processSoundCallback));
-    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
-        return;
-    }
-    if ((mBeFlag - 1u) <= 1u) {
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
-    }
-}
-
-void uRigidBody::setModelUnit(uBaseModel* model) {
-    if (model != nullptr) {
-        mBaseModelUnit = model;
-        const MtDTI& t0 = model->getDTI();
-        MT_CTSTR v0_1 = uModel::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                mModelUnit = static_cast<uModel*>(model);
-                return;
-            }
-        }
-        mModelUnit = nullptr;
+u32 uRigidBody::getNumRigidBody() const {
+    if (mRigidBodyResource != nullptr) {
+        return mRigidBodyResource->mHeader.NumRigidBody;
     } else {
-        mModelUnit = nullptr;
-        mBaseModelUnit = nullptr;
+        return 0;
     }
 }
 
-__attribute__((weak)) bool uRigidBody::setRigidBodyResource(rRigidBody* resource, const f32 scale) {
-    DDON_STUB("uRigidBody::setRigidBodyResource")
+nPhysics::RigidBody* uRigidBody::getRigidBody(const u32 index) {
+    return mRigidBody[index];
+}
+
+__attribute__((weak)) bool uRigidBody::createRigidBody(const u32 level) {
+    DDON_STUB("uRigidBody::createRigidBody")
     return {};
 }
 
@@ -172,72 +122,176 @@ void uRigidBody::clearRigidBodyResource() {
     mStatus &= ~(1 << STATE_ENABLE_PREVIOUS_RIGID_BODY_POSTURE);
 }
 
+void uRigidBody::setModelUnit(uBaseModel* model) {
+    if (model != nullptr) {
+        mBaseModelUnit = model;
+        const MtDTI& t0 = model->getDTI();
+        MT_CTSTR v0_1 = uModel::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                mModelUnit = static_cast<uModel*>(model);
+                return;
+            }
+        }
+        mModelUnit = nullptr;
+    } else {
+        mModelUnit = nullptr;
+        mBaseModelUnit = nullptr;
+    }
+}
+
+bool uRigidBody::setRigidBodyResource(rRigidBody* resource, const f32 scale) {
+    clearRigidBodyResource();
+    if (mBaseModelUnit == nullptr || resource == nullptr) {
+        return false;
+    }
+    if (resource->getNumRigidBody() == 0) {
+        return false;
+    }
+    resource->addRef();
+    mRigidBodyResource = resource;
+    mCurrentLevel = 0;
+    mScale = scale;
+    if (scale != 1.0f) {
+        mStatus |= (1u << STATE_ENABLE_SCALE);
+        mBaseModelUnit->mScale = MtVector3(scale, scale, scale);
+    } else {
+        mBaseModelUnit->mScale = MtVector3(resource->mHeader.ModelScale.x, resource->mHeader.ModelScale.y, resource->mHeader.ModelScale.z);
+    }
+    MtAllocator* allocator = MtMemoryAllocator::getAllocator(uRigidBody::DTI);
+    {
+        const u32 size = (sizeof(nPhysics::RigidBody*) * (mRigidBodyResource != nullptr ? mRigidBodyResource->mHeader.NumRigidBody : 0u) + 15) & ~15;
+        mRigidBody = static_cast<nPhysics::RigidBody**>(allocator->memAlloc(size, 16));
+        if (mRigidBody == nullptr) {
+            if (mRigidBodyResource != nullptr) {
+                mRigidBodyResource->release();
+                mRigidBodyResource = nullptr;
+            }
+            return false;
+        }
+        memset(mRigidBody, 0, size);
+    }
+    {
+        const u32 size = (sizeof(u32) * (mRigidBodyResource != nullptr ? mRigidBodyResource->mHeader.NumRigidBody : 0u) + 15) & ~15;
+        mRigidBodyStatus = static_cast<u32*>(allocator->memAlloc(size, 16));
+        if (mRigidBodyStatus == nullptr) {
+            allocator->memFree(mRigidBody);
+            mRigidBody = nullptr;
+            if (mRigidBodyResource != nullptr) {
+                mRigidBodyResource->release();
+                mRigidBodyResource = nullptr;
+            }
+            return false;
+        }
+        memset(mRigidBodyStatus, 0, size);
+    }
+    {
+        const u32 size = (sizeof(MtVector3) * (mRigidBodyResource != nullptr ? mRigidBodyResource->mHeader.NumRigidBody : 0u) + 15) & ~15;
+        mRigidBodyOffset = static_cast<MtVector3*>(allocator->memAlloc(size, 16));
+        if (mRigidBodyOffset == nullptr) {
+            allocator->memFree(mRigidBodyStatus);
+            allocator->memFree(mRigidBody);
+            mRigidBodyStatus = nullptr;
+            mRigidBody = nullptr;
+            if (mRigidBodyResource != nullptr) {
+                mRigidBodyResource->release();
+                mRigidBodyResource = nullptr;
+            }
+            return false;
+        }
+        memset(mRigidBodyOffset, 0, size);
+    }
+    {
+        const u32 size = (sizeof(SLEEP_MATERIAL) * (mRigidBodyResource != nullptr ? mRigidBodyResource->mHeader.NumRigidBody : 0u) + 15) & ~15;
+        mRigidBodySleepMaterial = static_cast<SLEEP_MATERIAL*>(allocator->memAlloc(size, 16));
+        if (mRigidBodySleepMaterial == nullptr) {
+            allocator->memFree(mRigidBodyOffset);
+            allocator->memFree(mRigidBodyStatus);
+            allocator->memFree(mRigidBody);
+            mRigidBodyOffset = nullptr;
+            mRigidBodyStatus = nullptr;
+            mRigidBody = nullptr;
+            if (mRigidBodyResource != nullptr) {
+                mRigidBodyResource->release();
+                mRigidBodyResource = nullptr;
+            }
+            return false;
+        }
+        memset(mRigidBodySleepMaterial, 0, size);
+    }
+    {
+        const u32 size = (sizeof(RIGID_BODY_POSTURE) * (mRigidBodyResource != nullptr ? mRigidBodyResource->mHeader.NumRigidBody : 0u) * 3 + 15) & ~15;
+        mRigidBodyPosture = static_cast<RIGID_BODY_POSTURE*>(allocator->memAlloc(size, 16));
+        if (mRigidBodyPosture == nullptr) {
+            allocator->memFree(mRigidBodySleepMaterial);
+            allocator->memFree(mRigidBodyOffset);
+            allocator->memFree(mRigidBodyStatus);
+            allocator->memFree(mRigidBody);
+            mRigidBodySleepMaterial = nullptr;
+            mRigidBodyOffset = nullptr;
+            mRigidBodyStatus = nullptr;
+            mRigidBody = nullptr;
+            if (mRigidBodyResource != nullptr) {
+                mRigidBodyResource->release();
+                mRigidBodyResource = nullptr;
+            }
+            return false;
+        }
+    }
+    mRigidBodyPostureArray[0] = mRigidBodyPosture;
+    mRigidBodyPostureArray[1] = mRigidBodyPosture + (mRigidBodyResource != nullptr ? mRigidBodyResource->mHeader.NumRigidBody : 0u);
+    mRigidBodyPostureArray[2] = mRigidBodyPosture + (mRigidBodyResource != nullptr ? mRigidBodyResource->mHeader.NumRigidBody : 0u) * 2;
+    if (!createRigidBody(mCurrentLevel)) {
+        return false;
+    }
+    if ((mStatus & (1u << STATE_AUTO_SHOW_PART)) != 0) {
+        mBaseModelUnit->setPartsDispAll(false);
+        for (u32 i = 0; i < rRigidBody::MAX_PART; i++) {
+            if ((mRigidBodyResource->mHeader.StartShowBit[i >> 5] & (1u << (i & 31))) != 0) {
+                mBaseModelUnit->setPartsDisp(true, i);
+            }
+        }
+    }
+    return true;
+}
+
+void uRigidBody::clearRigidBodySoundResource() {
+    nPhysics::System::getInstance()->removeStepEndCallback(this, static_cast<MT_MFUNC>(&uRigidBody::processSoundCallback));
+    if (mRigidBodySound != nullptr) {
+        delete[] mRigidBodySound;
+        mRigidBodySound = nullptr;
+    }
+    if (mRigidBodySoundResource != nullptr) {
+        mRigidBodySoundResource->release();
+        mRigidBodySoundResource = nullptr;
+    }
+}
+
 __attribute__((weak)) void uRigidBody::update_rigid_body_posture(MtVector3* linear_velocity, MtVector3* angular_velocity, bool is_update_world_matrix) {
     DDON_STUB("uRigidBody::update_rigid_body_posture")
     /* stub */
 }
 
-__attribute__((weak)) void uRigidBody::relocateToMotion() {
-    DDON_STUB("uRigidBody::relocateToMotion")
-    /* stub */
-}
-
-void uRigidBody::setBlendRate(const f32 blend_rate) {
-    mBlendRate = blend_rate;
-}
-
-void uRigidBody::setPosture(const MtVector3& position, const MtQuaternion& rotation) {
-    uBaseModel* t0 = mBaseModelUnit;
-    t0->mPos.x = position.x;
-    t0->mPos.y = position.y;
-    t0->mPos.z = position.z;
-    t0->mPos.pad_ = 0.0f;
-    t0->mQuat = rotation;
-    if (mRigidBodyResource == nullptr) {
-        return;
-    }
-    t0->updateLocalMatrix();
-    mBaseModelUnit->updateWorldMatrix();
-    relocateToMotion();
-}
-
-void uRigidBody::setLinearVelocity(const MtVector3& velocity) {
-    // Approximate from the ELF
-    if (mRigidBodyResource != nullptr) {
-        rRigidBody* v0_0 = mRigidBodyResource;
-        unsigned int i0_3 = 0;
-        rRigidBody* v1_0;
-        for (;;) {
-            if (v0_0 != nullptr) {
-                if (i0_3 >= v0_0->mHeader.NumRigidBody) {
-                    break;
-                } else {
-                    if (mRigidBody[i0_3] == nullptr) {
-                        v1_0 = v0_0;
-                    } else {
-                        mRigidBody[i0_3]->nPhysics::RigidBody::setLinearVelocity(velocity);
-                        v1_0 = mRigidBodyResource;
-                    }
-                }
-            } else {
-                break;
-            }
-            v0_0 = v1_0;
-            i0_3 += 1u;
+void uRigidBody::relocateToMotion() {
+    mStatus &= ~(1 << STATE_ENABLE_PREVIOUS_RIGID_BODY_POSTURE);
+    for (u32 i = 0; i < getNumRigidBody(); i++) {
+        if (mRigidBody[i] == nullptr) {
+            continue;
         }
+        const rRigidBody::RIGID_BODY& rigid_body = mRigidBodyResource->getRigidBody(i);
+        MtMatrix world_matrix = mBaseModelUnit->getWorldMatrix(rigid_body.JointNo);
+        nPhysics::Math::Matrix3 rotation_matrix;
+        rotation_matrix[0] = world_matrix.m[0].normalize();
+        rotation_matrix[1] = world_matrix.m[1].normalize();
+        rotation_matrix[2] = world_matrix.m[2].normalize();
+        mRigidBody[i]->setPosture(mRigidBodyOffset[i].transformCoord(world_matrix), rotation_matrix.convert().normalize(), MtVector3::Zero, MtVector3::Zero);
     }
-}
-
-u32 uRigidBody::getNumRigidBody() const {
-    if (mRigidBodyResource != nullptr) {
-        return mRigidBodyResource->mHeader.NumRigidBody;
-    } else {
-        return 0;
-    }
-}
-
-nPhysics::RigidBody* uRigidBody::getRigidBody(const u32 index) {
-    return mRigidBody[index];
 }
 
 void uRigidBody::setRigidBodySoundResource(rSoundPhysicsList* resource, void* callback_function, void* callback_argument) {
@@ -376,6 +430,39 @@ void uRigidBody::processSoundCallback() {
     }
 }
 
+cuSoundPhysicsRigidBody::~cuSoundPhysicsRigidBody() {
+}
+
+void uRigidBody::setBlendRate(const f32 blend_rate) {
+    mBlendRate = blend_rate;
+}
+
+void uRigidBody::setPosture(const MtVector3& position, const MtQuaternion& rotation) {
+    uBaseModel* t0 = mBaseModelUnit;
+    t0->mPos.x = position.x;
+    t0->mPos.y = position.y;
+    t0->mPos.z = position.z;
+    t0->mPos.pad_ = 0.0f;
+    t0->mQuat = rotation;
+    if (mRigidBodyResource == nullptr) {
+        return;
+    }
+    t0->updateLocalMatrix();
+    mBaseModelUnit->updateWorldMatrix();
+    relocateToMotion();
+}
+
+void uRigidBody::setLinearVelocity(const MtVector3& velocity) {
+    if (mRigidBodyResource == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < getNumRigidBody(); i++) {
+        if (mRigidBody[i] != nullptr) {
+            mRigidBody[i]->setLinearVelocity(velocity);
+        }
+    }
+}
+
 void uRigidBody::requestSound(s32 self_material_no, s32 target_material_no, const u32 contact_keep_count, f32 normal_force, f32 slide_speed, f32 roll_speed, uCoord* coord, s32 joint_no, u32 id) {
     s32 index = mRigidBodySoundResource->getIndex(self_material_no);
     if (index == -1) {
@@ -399,24 +486,42 @@ void uRigidBody::requestSound(s32 self_material_no, s32 target_material_no, cons
     }
 }
 
-void uRigidBody::clearRigidBodySoundResource() {
-    nPhysics::System::getInstance()->removeStepEndCallback(this, static_cast<MT_MFUNC>(&uRigidBody::processSoundCallback));
-    if (mRigidBodySound != nullptr) {
-        delete[] mRigidBodySound;
-        mRigidBodySound = nullptr;
-    }
-    if (mRigidBodySoundResource != nullptr) {
-        mRigidBodySoundResource->release();
-        mRigidBodySoundResource = nullptr;
+void uRigidBody::setup() {
+}
+
+void uRigidBody::move() {
+    if ((mStatus & (1u << STATE_KEY_FRAME_MOTION)) != 0) {
+        MtVector3 linear_velocity[256];
+        MtVector3 angular_velocity[256];
+        update_rigid_body_posture(linear_velocity, angular_velocity, (mStatus & (1u << STATE_DISABLE_UPDATE_WORLD_MATRIX)) == 0);
+        for (u32 i = 0; i < (mRigidBodyResource != nullptr ? mRigidBodyResource->mHeader.NumRigidBody : 0u); i++) {
+            if (mRigidBody[i] != nullptr && (mRigidBody[i]->mStatus->CurrentStatus & nPhysics::RIGID_BODY_STATUS::STATE_DISABLE) == 0) {
+                mRigidBody[i]->setPosture(mRigidBodyPostureArray[0][i].Position, mRigidBodyPostureArray[0][i].Rotation, linear_velocity[i], angular_velocity[i]);
+            }
+        }
     }
 }
 
-inline uRigidBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uRigidBody::sync() {
+}
 
-uRigidBody::MyDTI uRigidBody::DTI("uRigidBody", &::uPhysics::DTI, 464ul, 0u, 0u);
+__attribute__((weak)) void uRigidBody::moveAfter() {
+    DDON_STUB("uRigidBody::moveAfter")
+    /* stub */
+}
 
-MtObject* uRigidBody::MyDTI::newInstance() const {
-    return new (16u) uRigidBody;
+void uRigidBody::kill() {
+    (nPhysics::System::mInstance)->nPhysics::System::removeStepEndCallback(static_cast<MtObject*>(this), static_cast<MT_MFUNC>(&::uRigidBody::processSoundCallback));
+    if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
+        return;
+    }
+    if ((mBeFlag - 1u) <= 1u) {
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
+    }
+}
+
+const MtDTI& uRigidBody::getDTI() const {
+    return uRigidBody::DTI;
 }
 
 inline cuSoundPhysicsRigidBody::cuSoundPhysicsRigidBody() {

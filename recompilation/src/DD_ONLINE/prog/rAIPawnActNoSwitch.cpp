@@ -21,23 +21,23 @@
 extern template __attribute__((noinline)) void rTbl2<cAIPawnActNoSwitch>::allocData(unsigned int);
 #endif
 
-const MtDTI& cAIPawnActNoSwitch::getDTI() const {
-    return cAIPawnActNoSwitch::DTI;
-}
-
-cAIPawnActNoSwitch::~cAIPawnActNoSwitch() {
-}
-
 inline cAIPawnActNoSwitch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cAIPawnActNoSwitch::MyDTI cAIPawnActNoSwitch::DTI("cAIPawnActNoSwitch", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rAIPawnActNoSwitch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIPawnActNoSwitch::MyDTI rAIPawnActNoSwitch::DTI("rAIPawnActNoSwitch", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cAIPawnActNoSwitch::MyDTI::newInstance() const {
     return new (16u) cAIPawnActNoSwitch;
 }
 
-const MtDTI& rAIPawnActNoSwitch::getDTI() const {
-    return rAIPawnActNoSwitch::DTI;
+MtObject* rAIPawnActNoSwitch::MyDTI::newInstance() const {
+    return new (16u) rAIPawnActNoSwitch;
+}
+
+cAIPawnActNoSwitch::~cAIPawnActNoSwitch() {
 }
 
 rAIPawnActNoSwitch::~rAIPawnActNoSwitch() {
@@ -55,14 +55,6 @@ bool rAIPawnActNoSwitch::loadData(MtDataReader& r, cAIPawnActNoSwitch* pData) {
     u32 t0 = r.readU32();
     r.read(static_cast<void*>(held0), t0 * 4u);
     return true;
-}
-
-MT_CTSTR rAIPawnActNoSwitch::getExt() const {
-    return "pas";
-}
-
-u32 rAIPawnActNoSwitch::getDataVersion() const {
-    return 5;
 }
 
 const cAIPawnActNoSwitch* rAIPawnActNoSwitch::searchAIPawnActNoSwitch(u32 thkActNo) const {
@@ -88,12 +80,20 @@ const cAIPawnActNoSwitch* rAIPawnActNoSwitch::searchAIPawnActNoSwitch(u32 thkAct
     return nullptr;
 }
 
-inline rAIPawnActNoSwitch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cAIPawnActNoSwitch::getDTI() const {
+    return cAIPawnActNoSwitch::DTI;
+}
 
-rAIPawnActNoSwitch::MyDTI rAIPawnActNoSwitch::DTI("rAIPawnActNoSwitch", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+const MtDTI& rAIPawnActNoSwitch::getDTI() const {
+    return rAIPawnActNoSwitch::DTI;
+}
 
-MtObject* rAIPawnActNoSwitch::MyDTI::newInstance() const {
-    return new (16u) rAIPawnActNoSwitch;
+MT_CTSTR rAIPawnActNoSwitch::getExt() const {
+    return "pas";
+}
+
+u32 rAIPawnActNoSwitch::getDataVersion() const {
+    return 5;
 }
 
 template cAIPawnActNoSwitch* rTbl2<cAIPawnActNoSwitch>::getData(unsigned int);

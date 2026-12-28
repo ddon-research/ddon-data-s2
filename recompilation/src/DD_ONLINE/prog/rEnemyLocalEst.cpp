@@ -16,8 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEnemyLocalEstTable::getDTI() const {
-    return cEnemyLocalEstTable::DTI;
+inline cEnemyLocalEstTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEnemyLocalEstTable::MyDTI cEnemyLocalEstTable::DTI("cEnemyLocalEstTable", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rEnemyLocalEst::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEnemyLocalEst::MyDTI rEnemyLocalEst::DTI("rEnemyLocalEst", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEnemyLocalEstTable::MyDTI::newInstance() const {
+    return new (16u) cEnemyLocalEstTable;
 }
 
 void cEnemyLocalEstTable::createProperty(MtPropertyList& s) {
@@ -30,18 +38,6 @@ void cEnemyLocalEstTable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mControlType", &mControlType, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mControlIndex", &mControlIndex, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mBitContrlCommand", &mBitContrlCommand, 0u, 0u);
-}
-
-inline cEnemyLocalEstTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEnemyLocalEstTable::MyDTI cEnemyLocalEstTable::DTI("cEnemyLocalEstTable", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* cEnemyLocalEstTable::MyDTI::newInstance() const {
-    return new (16u) cEnemyLocalEstTable;
-}
-
-const MtDTI& rEnemyLocalEst::getDTI() const {
-    return rEnemyLocalEst::DTI;
 }
 
 bool rEnemyLocalEst::loadData(MtDataReader& in, cEnemyLocalEstTable* pData) {
@@ -57,20 +53,24 @@ bool rEnemyLocalEst::loadData(MtDataReader& in, cEnemyLocalEstTable* pData) {
     return true;
 }
 
+MtObject* rEnemyLocalEst::MyDTI::newInstance() const {
+    return new (16u) rEnemyLocalEst;
+}
+
+const MtDTI& cEnemyLocalEstTable::getDTI() const {
+    return cEnemyLocalEstTable::DTI;
+}
+
+const MtDTI& rEnemyLocalEst::getDTI() const {
+    return rEnemyLocalEst::DTI;
+}
+
 MT_CTSTR rEnemyLocalEst::getExt() const {
     return "ele";
 }
 
 u32 rEnemyLocalEst::getDataVersion() const {
     return 259;
-}
-
-inline rEnemyLocalEst::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEnemyLocalEst::MyDTI rEnemyLocalEst::DTI("rEnemyLocalEst", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEnemyLocalEst::MyDTI::newInstance() const {
-    return new (16u) rEnemyLocalEst;
 }
 
 template cEnemyLocalEstTable* rTbl2<cEnemyLocalEstTable>::getData(unsigned int);

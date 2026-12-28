@@ -122,14 +122,83 @@ void sCollision::unregistResource(sCollision::cSbcSkinMesh::cRegisterInfo& Dynam
     mSbcSkinMesh.unregisterUnit(DynamicSbcRegisterInfo);
 }
 
-__attribute__((weak)) void sCollision::unregistResourceAll() {
-    DDON_STUB("sCollision::unregistResourceAll")
-    /* stub */
+void sCollision::unregistResourceAll() {
+    if (isEnableMoveLock()) {
+        lockSystem();
+    }
+    for (u32 i = 0; i < getSbcSize(); i++) {
+        Sbc* pSbc = getSbc(i);
+        if (pSbc != nullptr) {
+            if (pSbc->mRefCount != 0) {
+                pSbc->mRefCount--;
+                if (pSbc->mRefCount != 0) {
+                    continue;
+                }
+            }
+            pSbc->releaseAllDynamicData();
+            if (mIsDeleteSbc_OnUnregistResource) {
+                delete pSbc;
+                mSbcArray[i] = nullptr;
+            }
+        }
+    }
+    mSbcArray.clear();
+    mSbcHeightField.clear();
+    mCollider.removeWorkBuffer();
+    mCollider.mFlgUnregistResourceAllMode = true;
+    mSbcObject.mFlgAutoRemoveDBVTNoUseBuffer = true;
+    mSbcSkinMesh.mFlgAutoRemoveDBVTNoUseBuffer = true;
+    mSbcObject.runReserveunregisterPG();
+    mSbcSkinMesh.runReserveunregisterPG();
+    mSbcArray.removeBroadPhaseDBVTAll();
+    mSbcObject.removeBroadPhaseDBVTNoUseBuffer();
+    mSbcSkinMesh.removeBroadPhaseDBVTNoUseBuffer();
+    cDynamicBVHCollision::releaseDBVTSystemWorkBuffer();
+    mTraverseThresholdRayLengthSq = DEFAULT_TRAVERSE_THRESHOLD_RAY_LENGTH * DEFAULT_TRAVERSE_THRESHOLD_RAY_LENGTH;
+    for (u32 i = 0; i < 19; i++) {
+        mSbcMoveReserveArray[i].clear();
+        mSbcMoveResetReserveArray[i].clear();
+        mSbcRegistReserveArray[i].clear();
+        mSbcUnregistArray[i].clear();
+        mSbcMoveAllReserveArray[i].clear();
+        mSbcMoveResetAllReserveArray[i].clear();
+    }
+    mSbcMoveReserveArrayNowFrameRegistCount = 0;
+    mSbcRegistReserveArrayNowFrameRegistCount = 0;
+    mSbcUnregistArrayNowFrameRegistCount = 0;
+    mSbcMoveAllReserveArrayNowFrameRegistCount = 0;
+    mSbcMoveResetAllReserveArrayNowFrameRegistCount = 0;
+    mSbcMoveResetReserveArrayNowFrameRegistCount = 0;
+    mFlg1stAABBUpdate = true;
+    mTotalApplyWorldOffset = MtVector3::Zero;
+    if (isEnableMoveLock()) {
+        unlockSystem();
+    }
 }
 
-__attribute__((weak)) void sCollision::reserveUnregistResource(sCollision::SBC_HANDLE handle) {
-    DDON_STUB("sCollision::reserveUnregistResource")
-    /* stub */
+void sCollision::reserveUnregistResource(sCollision::SBC_HANDLE handle) {
+    u32 ThreadIndex = sMain::getInstance()->getJobThreadIndex();
+    if (ThreadIndex == 0xffffffff) {
+        ThreadIndex = sMain::getInstance()->getDelayJobThreadIndex();
+        if (ThreadIndex != 0xffffffff) {
+            ThreadIndex += 6;
+        } else {
+            ThreadIndex = nPhysics::Thread::getIndex(reinterpret_cast<uintptr>(scePthreadSelf()));
+            ThreadIndex = ThreadIndex != 0xffffffff ? ThreadIndex + 12 : 18;
+        }
+    }
+    Sbc* pTargetSbc = (handle != 0xffffffff && handle < getSbcSize()) ? static_cast<Sbc*>(mSbcArray.mpArray[handle]) : nullptr;
+    if (pTargetSbc == nullptr) {
+        return;
+    }
+    pTargetSbc->mActive = false;
+    cUnregistSbcHandleArray& unregistArray = mSbcUnregistArray[ThreadIndex];
+    if (unregistArray.mLength >= unregistArray.mBufsiz) {
+        unregistArray.extendBuffer(unregistArray.mBufsiz + 1);
+    }
+    SBC_HANDLE* pArray = static_cast<SBC_HANDLE*>(unregistArray.mpParam);
+    pArray[unregistArray.mLength++] = handle;
+    sceAtomicIncrement32(&mSbcUnregistArrayNowFrameRegistCount);
 }
 
 rCollision* sCollision::getResource(u32 index) {

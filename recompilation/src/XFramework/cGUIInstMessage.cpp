@@ -29,8 +29,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGUIInstMessage::getDTI() const {
-    return cGUIInstMessage::DTI;
+inline cGUIInstMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIInstMessage::MyDTI cGUIInstMessage::DTI("cGUIInstMessage", &::cGUIInstNull::DTI, 480ul, 0u, 0u);
+
+inline cGUIInstText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIInstText::MyDTI cGUIInstText::DTI("cGUIInstText", &::cGUIInstMessage::DTI, 512ul, 0u, 0u);
+
+MtObject* cGUIInstMessage::MyDTI::newInstance() const {
+    return new (16u) cGUIInstMessage;
 }
 
 cGUIInstMessage::~cGUIInstMessage() {
@@ -45,36 +53,57 @@ MtUI* cGUIInstMessage::createUI(MtProperty& prop) {
     return this->cGUIInstNull::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIInstMessage::createProperty(MtPropertyList& s) {
-    DDON_STUB("cGUIInstMessage::createProperty")
-    /* stub */
+void cGUIInstMessage::createProperty(MtPropertyList& s) {
+    cGUIInstNull::createProperty(s);
+    
+    MtProperty* pProperty = s.find("SclX");
+    if (pProperty != nullptr) {
+        pProperty->setAttr(pProperty->getAttr() | MtProperty::ATTR_READONLY);
+    }
+    pProperty = s.find("SclY");
+    if (pProperty != nullptr) {
+        pProperty->setAttr(pProperty->getAttr() | MtProperty::ATTR_READONLY);
+    }
+    pProperty = s.find("SclZ");
+    if (pProperty != nullptr) {
+        pProperty->setAttr(pProperty->getAttr() | MtProperty::ATTR_READONLY);
+    }
+    pProperty = s.find("ScaleLock");
+    if (pProperty != nullptr) {
+        pProperty->setAttr(pProperty->getAttr() | MtProperty::ATTR_READONLY);
+    }
+    
+    pProperty = s.find("Alignment");
+    
+    s.insert(MtProperty(this, MtProperty::TYPE_U32, "ResolutionAdjust", reinterpret_cast<MT_MFUNC>(&cGUIInstNull::getResolutionAdjust), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setResolutionAdjust), MtProperty::ATTR_DYNAMIC, nullptr, nullptr), pProperty);
+    
+    s << MtProperty(this, MtProperty::TYPE_U32, "Billboard", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getBillboard), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setBillboard), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    
+    s << MtProperty(this, MtProperty::TYPE_COLOR, "Color", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getColor), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setColor), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U8, "Alpha", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getAlpha), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setAlpha), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_COLOR, "RGB", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getRGB), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setRGB), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "Font", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getFontSlot), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setFontSlot), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "FontFilter0", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getFontFilter0), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setFontFilter0), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "FontFilter1", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getFontFilter1), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setFontFilter1), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "SamplerState", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getSamplerState), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setSamplerState), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "AutoWrap", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getAutoWrap), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setAutoWrap), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "AutoScale", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::isAutoScale), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setAutoScale), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Monospace", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::isMonospace), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setMonospace), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "UseRuby", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::isUseRuby), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setUseRuby), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_S32, "LineSpace", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getLineSpace), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setLineSpace), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_S32, "LetterSpace", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getLetterSpace), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setLetterSpace), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "Layout", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getLayout), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setLayout), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "LetterHAlign", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getLetterHAlign), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setLetterHAlign), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "LetterVAlign", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getLetterVAlign), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setLetterVAlign), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "IconColorType", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getIconColorType), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setIconColorType), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_SIZE, "FontSize", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getFontSize), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setFontSize), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_FLOAT2, "Size", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getSize), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setSize), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    
+    s << MtProperty(this, MtProperty::TYPE_U32, "MessageId", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getMessageId), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setMessageId), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_CSTRING, "MessageIndex", reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::getMessageIndexName), reinterpret_cast<MT_MFUNC>(&cGUIInstMessage::setMessageIndexName), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
 }
 
-void cGUIInstMessage::setAutoWrap(u32 wrapMode) {
-    mAutoWrap = wrapMode;
-}
-
-static auto ddon_emit_0x01b71f60 __attribute__((used)) = &cGUIInstMessage::getAutoWrap;
-
-void cGUIInstMessage::setAutoScale(bool e) {
-    mMsgAttr = !e ? (mMsgAttr & 0xFFFFFFFEu) : (mMsgAttr | 1u);
-}
-
-void cGUIInstMessage::setMonospace(bool e) {
-    mMsgAttr = !e ? (mMsgAttr & 0xFFFFFFFDu) : (mMsgAttr | 2u);
-}
-
-bool cGUIInstMessage::isMonospace() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 320)) & 2) >> 1);
-}
-
-void cGUIInstMessage::setUseRuby(bool e) {
-    mMsgAttr = !e ? (mMsgAttr & 0xFFFFFFFBu) : (mMsgAttr | 4u);
-}
-
-bool cGUIInstMessage::isUseRuby() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 320)) & 4) >> 2);
-}
+static auto ddon_emit_0x01b71ea0 __attribute__((used)) = &cGUIInstMessage::getBillboard;
 
 void cGUIInstMessage::setBillboard(u32 type) {
     if (((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 328)) >> 20) & 15u) == type) {
@@ -84,94 +113,11 @@ void cGUIInstMessage::setBillboard(u32 type) {
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
 }
 
-static auto ddon_emit_0x01b71ea0 __attribute__((used)) = &cGUIInstMessage::getBillboard;
-
-void cGUIInstMessage::setFontSlot(u32 slot) {
-    mFontSlot = slot;
+MtColor cGUIInstMessage::getColor() const {
+    MtColor result;
+    result.rgba = mColor.rgba;
+    return result;
 }
-
-static auto ddon_emit_0x01b71ee0 __attribute__((used)) = &cGUIInstMessage::getFontSlot;
-
-static auto ddon_emit_0x01b71f00 __attribute__((used)) = &cGUIInstMessage::setFontFilter0;
-
-static auto ddon_emit_0x01b71ef0 __attribute__((used)) = &cGUIInstMessage::getFontFilter0;
-
-static auto ddon_emit_0x01b71f30 __attribute__((used)) = &cGUIInstMessage::setFontFilter1;
-
-static auto ddon_emit_0x01b71f20 __attribute__((used)) = &cGUIInstMessage::getFontFilter1;
-
-void cGUIInstMessage::setLayout(u32 layout) {
-    mLayout = layout;
-}
-
-static auto ddon_emit_0x01b71fc0 __attribute__((used)) = &cGUIInstMessage::getLayout;
-
-void cGUIInstMessage::setLetterHAlign(u32 letterHAlign) {
-    mLetterHAlign = letterHAlign;
-}
-
-static auto ddon_emit_0x01b71fd0 __attribute__((used)) = &cGUIInstMessage::getLetterHAlign;
-
-void cGUIInstMessage::setLetterVAlign(u32 letterVAlign) {
-    mLetterVAlign = letterVAlign;
-}
-
-static auto ddon_emit_0x01b71fe0 __attribute__((used)) = &cGUIInstMessage::getLetterVAlign;
-
-void cGUIInstMessage::setLineSpace(s32 space) {
-    mLineSpace = space;
-}
-
-static auto ddon_emit_0x01b71fa0 __attribute__((used)) = &cGUIInstMessage::getLineSpace;
-
-void cGUIInstMessage::setLetterSpace(s32 space) {
-    mLetterSpace = space;
-}
-
-static auto ddon_emit_0x01b71fb0 __attribute__((used)) = &cGUIInstMessage::getLetterSpace;
-
-void cGUIInstMessage::setMessageId(u32 id) {
-    if (mMessageId != id) {
-        mMessageId = id;
-        // workaround
-        MT_CTSTR t0 = nullptr;
-        setMessageIndexName(reinterpret_cast<const MtString&>(t0));
-    }
-}
-
-static auto ddon_emit_0x01b72050 __attribute__((used)) = &cGUIInstMessage::getMessageId;
-
-void cGUIInstMessage::setMessageIndexName(const MtString& name) {
-    rGUIMessage* pResource = getMessageResource();
-    if (pResource != nullptr) {
-        const rGUIMessage::INDEX* pIndex = pResource->getIndex(name.ptr());
-        if (pIndex != nullptr) {
-            if (mpMessageIndexName == nullptr || strcmp(mpMessageIndexName, name.ptr()) != 0) {
-                mpMessageIndexName = pIndex->pName;
-                setMessage(pResource->getMessage(pIndex->index));
-            }
-        }
-    }
-}
-
-static auto ddon_emit_0x01b72060 __attribute__((used)) = &cGUIInstMessage::getMessageIndexName;
-
-void cGUIInstMessage::setFontSize(const MtSize& size) {
-    if (size.wh == mFontSize.wh) {
-        return;
-    }
-    mFontSize.w = static_cast<s32>(static_cast<unsigned int>(size.wh));
-    mFontSize.h = size.h;
-    mMsgAttr = mMsgAttr | 0x10000u;
-}
-
-static auto ddon_emit_0x01b72030 __attribute__((used)) = &cGUIInstMessage::getFontSize;
-
-void cGUIInstMessage::setSize(const MtFloat2& size) {
-    mSize = size;
-}
-
-static auto ddon_emit_0x01b72040 __attribute__((used)) = &cGUIInstMessage::getSize;
 
 void cGUIInstMessage::setColor(const MtColor& color) {
     if (color.rgba != mColor.rgba) {
@@ -180,10 +126,8 @@ void cGUIInstMessage::setColor(const MtColor& color) {
     }
 }
 
-MtColor cGUIInstMessage::getColor() const {
-    MtColor result;
-    result.rgba = mColor.rgba;
-    return result;
+u8 cGUIInstMessage::getAlpha() const {
+    return static_cast<u8>(mColor.a);
 }
 
 void cGUIInstMessage::setAlpha(u8 alpha) {
@@ -193,8 +137,10 @@ void cGUIInstMessage::setAlpha(u8 alpha) {
     }
 }
 
-u8 cGUIInstMessage::getAlpha() const {
-    return static_cast<u8>(mColor.a);
+MtColor cGUIInstMessage::getRGB() const {
+    MtColor result;
+    result.rgba = mColor.rgba;
+    return result;
 }
 
 void cGUIInstMessage::setRGB(const MtColor& rgb) {
@@ -210,11 +156,21 @@ void cGUIInstMessage::setRGB(const MtColor& rgb) {
     setUpdateDraw();
 }
 
-MtColor cGUIInstMessage::getRGB() const {
-    MtColor result;
-    result.rgba = mColor.rgba;
-    return result;
+static auto ddon_emit_0x01b71ee0 __attribute__((used)) = &cGUIInstMessage::getFontSlot;
+
+void cGUIInstMessage::setFontSlot(u32 slot) {
+    mFontSlot = slot;
 }
+
+static auto ddon_emit_0x01b71ef0 __attribute__((used)) = &cGUIInstMessage::getFontFilter0;
+
+static auto ddon_emit_0x01b71f00 __attribute__((used)) = &cGUIInstMessage::setFontFilter0;
+
+static auto ddon_emit_0x01b71f20 __attribute__((used)) = &cGUIInstMessage::getFontFilter1;
+
+static auto ddon_emit_0x01b71f30 __attribute__((used)) = &cGUIInstMessage::setFontFilter1;
+
+static auto ddon_emit_0x01b71f50 __attribute__((used)) = &cGUIInstMessage::getSamplerState;
 
 void cGUIInstMessage::setSamplerState(u32 state) {
     if (((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 328)) >> 12) & 15u) != state) {
@@ -223,117 +179,107 @@ void cGUIInstMessage::setSamplerState(u32 state) {
     }
 }
 
-static auto ddon_emit_0x01b71f50 __attribute__((used)) = &cGUIInstMessage::getSamplerState;
+static auto ddon_emit_0x01b71f60 __attribute__((used)) = &cGUIInstMessage::getAutoWrap;
 
-static auto ddon_emit_0x01b72000 __attribute__((used)) = &cGUIInstMessage::setIconColorType;
+void cGUIInstMessage::setAutoWrap(u32 wrapMode) {
+    mAutoWrap = wrapMode;
+}
+
+void cGUIInstMessage::setAutoScale(bool e) {
+    mMsgAttr = !e ? (mMsgAttr & 0xFFFFFFFEu) : (mMsgAttr | 1u);
+}
+
+bool cGUIInstMessage::isMonospace() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 320)) & 2) >> 1);
+}
+
+void cGUIInstMessage::setMonospace(bool e) {
+    mMsgAttr = !e ? (mMsgAttr & 0xFFFFFFFDu) : (mMsgAttr | 2u);
+}
+
+bool cGUIInstMessage::isUseRuby() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 320)) & 4) >> 2);
+}
+
+void cGUIInstMessage::setUseRuby(bool e) {
+    mMsgAttr = !e ? (mMsgAttr & 0xFFFFFFFBu) : (mMsgAttr | 4u);
+}
+
+static auto ddon_emit_0x01b71fa0 __attribute__((used)) = &cGUIInstMessage::getLineSpace;
+
+void cGUIInstMessage::setLineSpace(s32 space) {
+    mLineSpace = space;
+}
+
+static auto ddon_emit_0x01b71fb0 __attribute__((used)) = &cGUIInstMessage::getLetterSpace;
+
+void cGUIInstMessage::setLetterSpace(s32 space) {
+    mLetterSpace = space;
+}
+
+static auto ddon_emit_0x01b71fc0 __attribute__((used)) = &cGUIInstMessage::getLayout;
+
+void cGUIInstMessage::setLayout(u32 layout) {
+    mLayout = layout;
+}
+
+static auto ddon_emit_0x01b71fd0 __attribute__((used)) = &cGUIInstMessage::getLetterHAlign;
+
+void cGUIInstMessage::setLetterHAlign(u32 letterHAlign) {
+    mLetterHAlign = letterHAlign;
+}
+
+static auto ddon_emit_0x01b71fe0 __attribute__((used)) = &cGUIInstMessage::getLetterVAlign;
+
+void cGUIInstMessage::setLetterVAlign(u32 letterVAlign) {
+    mLetterVAlign = letterVAlign;
+}
 
 static auto ddon_emit_0x01b71ff0 __attribute__((used)) = &cGUIInstMessage::getIconColorType;
 
-void cGUIInstMessage::setMessage(MT_CTSTR msg, u32 length) {
-    analyzeMessage(msg, length, -1);
+static auto ddon_emit_0x01b72000 __attribute__((used)) = &cGUIInstMessage::setIconColorType;
+
+static auto ddon_emit_0x01b72030 __attribute__((used)) = &cGUIInstMessage::getFontSize;
+
+void cGUIInstMessage::setFontSize(const MtSize& size) {
+    if (size.wh == mFontSize.wh) {
+        return;
+    }
+    mFontSize.w = static_cast<s32>(static_cast<unsigned int>(size.wh));
+    mFontSize.h = size.h;
+    mMsgAttr = mMsgAttr | 0x10000u;
 }
 
-rGUIFont* cGUIInstMessage::getFont(u32 index) const {
-    rGUI* pResource = mpResource;
+static auto ddon_emit_0x01b72040 __attribute__((used)) = &cGUIInstMessage::getSize;
+
+void cGUIInstMessage::setSize(const MtFloat2& size) {
+    mSize = size;
+}
+
+static auto ddon_emit_0x01b72050 __attribute__((used)) = &cGUIInstMessage::getMessageId;
+
+void cGUIInstMessage::setMessageId(u32 id) {
+    if (mMessageId != id) {
+        mMessageId = id;
+        // workaround
+        MT_CTSTR t0 = nullptr;
+        setMessageIndexName(reinterpret_cast<const MtString&>(t0));
+    }
+}
+
+static auto ddon_emit_0x01b72060 __attribute__((used)) = &cGUIInstMessage::getMessageIndexName;
+
+void cGUIInstMessage::setMessageIndexName(const MtString& name) {
+    rGUIMessage* pResource = getMessageResource();
     if (pResource != nullptr) {
-        if (((sGUI::mpInstance)->mAttr & 2u) != 0) {
-            return (sGUI::mpInstance)->sGUI::getFont(index);
-        } else {
-            nGUI::FONT* pFONT = pResource->getFontFromId(index);
-            if (pFONT != nullptr) {
-                return pFONT->pFont;
-            } else {
-                return nullptr;
+        const rGUIMessage::INDEX* pIndex = pResource->getIndex(name.ptr());
+        if (pIndex != nullptr) {
+            if (mpMessageIndexName == nullptr || strcmp(mpMessageIndexName, name.ptr()) != 0) {
+                mpMessageIndexName = pIndex->pName;
+                setMessage(pResource->getMessage(pIndex->index));
             }
         }
-    } else {
-        return (sGUI::mpInstance)->sGUI::getFont(index);
     }
-}
-
-void cGUIInstMessage::play(f32 delta) {
-    if ((mMsgAttr & 0x10000u) == 0) {
-        return;
-    }
-    recalcFontSize();
-    mMsgAttr = mMsgAttr & 0xFFFEFFFFu;
-}
-
-__attribute__((weak)) void cGUIInstMessage::draw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIInstMessage::draw")
-    /* stub */
-}
-
-__attribute__((weak)) bool cGUIInstMessage::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay, const MtMatrix* const pInvViewMat) const {
-    DDON_STUB("cGUIInstMessage::checkHit")
-    return {};
-}
-
-void cGUIInstMessage::invisible() {
-    if ((mAttr & 64u) == 0) {
-        return;
-    }
-    clearMessage();
-}
-
-void cGUIInstMessage::analyzeMessage(MT_CTSTR msg, u32 length, s32 pageIndex) {
-    clearMessage();
-    if (msg == nullptr) {
-        return;
-    }
-    cGUIMessageAnalyzer analyzer(this, pageIndex);
-    mpMTag = analyzer.analyze(msg, length);
-    mMsgWidth = analyzer.mMsgWidth;
-    mMsgHeight = analyzer.mMsgHeight;
-}
-
-void cGUIInstMessage::analyzeGenderMessage(MT_CTSTR msg, nGUI::GENDER speakerGender, nGUI::GENDER listenerGender, u32 length) {
-    clearMessage();
-    if (msg == nullptr) {
-        return;
-    }
-    cGUIMessageAnalyzer analyzer(this, -1);
-    analyzer.mSpeakerGender = speakerGender;
-    analyzer.mListenerGender = listenerGender;
-    mpMTag = analyzer.analyze(msg, length);
-    mMsgWidth = analyzer.mMsgWidth;
-    mMsgHeight = analyzer.mMsgHeight;
-}
-
-void cGUIInstMessage::clearMessage() {
-    (sGUI::mpInstance)->sGUI::freeMTAGList(mpMTag);
-    clearDrawMTag();
-    mpMTag = nullptr;
-    mMsgWidth = 0.0f;
-    mMsgHeight = 0.0f;
-}
-
-void cGUIInstMessage::clearDrawMTag() {
-    (sGUI::mpInstance)->sGUI::freeVertexBuffer(mVertexObject);
-    (sGUI::mpInstance)->sGUI::freeIndexBuffer(mIndexObject);
-    (sGUI::mpInstance)->sGUI::freeMTAGList(mpDrawMTag);
-    (sGUI::mpInstance)->sGUI::freeVertexBuffer(mFFVertexObject[0]);
-    (sGUI::mpInstance)->sGUI::freeIndexBuffer(mFFIndexObject[0]);
-    (sGUI::mpInstance)->sGUI::freeMTAGList(mpFFDrawMTag[0]);
-    (sGUI::mpInstance)->sGUI::freeVertexBuffer(mFFVertexObject[1]);
-    (sGUI::mpInstance)->sGUI::freeIndexBuffer(mFFIndexObject[1]);
-    (sGUI::mpInstance)->sGUI::freeMTAGList(mpFFDrawMTag[1]);
-    mMsgAttr = mMsgAttr & 0xFFFDFFFFu;
-}
-
-void cGUIInstMessage::recalcFontSize() {
-    if (mpMTag == nullptr) {
-        return;
-    }
-    cGUIMessageAnalyzer analyzer(this, -1);
-    analyzer.recalcFontSize(mpMTag);
-    setUpdateDraw();
-}
-
-void cGUIInstMessage::setUpdateDraw() {
-    mVertexObject.update = (sGUI::mpInstance)->mBufferBit;
-    mFFVertexObject[0].update = (sGUI::mpInstance)->mBufferBit;
-    mFFVertexObject[1].update = (sGUI::mpInstance)->mBufferBit;
 }
 
 void cGUIInstMessage::checkFontFilter() {
@@ -375,21 +321,115 @@ void cGUIInstMessage::checkFontFilter() {
     }
 }
 
-nGUI::MTAG* cGUIInstMessage::getDrawStartMTag() const {
-    return mpMTag;
+void cGUIInstMessage::setMessage(MT_CTSTR msg, u32 length) {
+    analyzeMessage(msg, length, -1);
 }
 
-nGUI::MTAG* cGUIInstMessage::getDrawEndMTag() const {
-    return nullptr;
+rGUIFont* cGUIInstMessage::getFont(u32 index) const {
+    rGUI* pResource = mpResource;
+    if (pResource != nullptr) {
+        if (((sGUI::mpInstance)->mAttr & 2u) != 0) {
+            return (sGUI::mpInstance)->sGUI::getFont(index);
+        } else {
+            nGUI::FONT* pFONT = pResource->getFontFromId(index);
+            if (pFONT != nullptr) {
+                return pFONT->pFont;
+            } else {
+                return nullptr;
+            }
+        }
+    } else {
+        return (sGUI::mpInstance)->sGUI::getFont(index);
+    }
 }
 
-bool cGUIInstMessage::isPageEnd() const {
-    return false;
+void cGUIInstMessage::play(f32 delta) {
+    if ((mMsgAttr & 0x10000u) == 0) {
+        return;
+    }
+    recalcFontSize();
+    mMsgAttr = mMsgAttr & 0xFFFEFFFFu;
 }
 
-__attribute__((weak)) void cGUIInstMessage::createDrawMTagList(nGUI::MessageDrawState& state) {
-    DDON_STUB("cGUIInstMessage::createDrawMTagList")
+__attribute__((weak)) void cGUIInstMessage::draw(nGUI::Draw& drawObj) {
+    DDON_STUB("cGUIInstMessage::draw")
     /* stub */
+}
+
+void cGUIInstMessage::createDrawMTagList(nGUI::MessageDrawState& state) {
+    nGUI::MTAG* pMTag = state.pDrawStartMTag;
+    nGUI::MTAG* pDrawMTag = nullptr;
+    nGUI::MTAG* pDrawSearchTopMTag = nullptr;
+    bool pageEnd = state.pageEnd;
+    rGUIFont* pFont = nullptr;
+    bool end = false;
+    while (pMTag && !end) {
+        switch (pMTag->type) {
+        case nGUI::MTAG::TYPE_FONT:
+            pFont = pMTag->font.pFont;
+            break;
+        case nGUI::MTAG::TYPE_ICON:
+            if (!(sGUI::getInstance()->mAttr & sGUI::ATTR_USE_ICONFONTFILTER) && state.pFontFilter && state.pFontFilter->isDrawFont() && pFont) {
+                break;
+            }
+        case nGUI::MTAG::TYPE_CHAR:
+            if (pFont && (pMTag->attr & nGUI::MTAG::ATTR_DRAW)) {
+                rGUIFont::CHAR* pChar = static_cast<rGUIFont::CHAR*>(pMTag->ch.pt);
+                if (pChar) {
+                    nDraw::Texture* pTexture = pFont->getTexture(pChar->textureIndex);
+                    nGUI::MTAG* pTempMTag = state.searchDrawMTag(pDrawSearchTopMTag, pTexture);
+                    if (!pTempMTag) {
+                        pTempMTag = sGUI::getInstance()->allocTempMTag(nGUI::MTAG::TYPE_DRAW);
+                        if (!pTempMTag) {
+                            break;
+                        }
+                        if (pDrawMTag) {
+                            pDrawMTag->pNext = pTempMTag;
+                        }
+                        pTempMTag->draw.pTexture = pTexture;
+                        pDrawMTag = pTempMTag;
+                    }
+                    pTempMTag->draw.totalCharNum++;
+                }
+            }
+            break;
+        case nGUI::MTAG::TYPE_EXTEND:
+            if (pMTag->attr & nGUI::MTAG::ATTR_DRAW) {
+                nGUI::MTAG* pTempMTag = sGUI::getInstance()->allocTempMTag(nGUI::MTAG::TYPE_EXTEND);
+                if (pTempMTag) {
+                    if (pDrawMTag) {
+                        pDrawMTag->pNext = pTempMTag;
+                    }
+                    pTempMTag->draw.pExtend = pMTag;
+                    pDrawMTag = pTempMTag;
+                }
+            }
+            break;
+        case nGUI::MTAG::TYPE_PAGE:
+            if (pageEnd && pMTag != getDrawStartMTag()) {
+                end = true;
+            }
+            break;
+        case nGUI::MTAG::TYPE_LINE:
+            if (state.pFontFilter && state.pFontFilter->isChangeLine()) {
+                nGUI::MTAG* pTempMTag = sGUI::getInstance()->allocTempMTag(nGUI::MTAG::TYPE_FFLINE);
+                if (pTempMTag) {
+                    if (pDrawMTag) {
+                        pDrawMTag->pNext = pTempMTag;
+                    }
+                    pTempMTag->ffLine.pLine = pMTag;
+                    pDrawMTag = pTempMTag;
+                    pDrawSearchTopMTag = pTempMTag;
+                }
+            }
+            break;
+        }
+        if (!*state.ppDrawMTagTop && pDrawMTag) {
+            *state.ppDrawMTagTop = pDrawMTag;
+            pDrawSearchTopMTag = pDrawMTag;
+        }
+        pMTag = pMTag->pNext;
+    }
 }
 
 void cGUIInstMessage::allocBuffer(nGUI::MessageDrawState& state) {
@@ -545,6 +585,100 @@ void cGUIInstMessage::updateDraw(nGUI::MessageDrawState& state) {
     }
 }
 
+void cGUIInstMessage::executeDraw(nGUI::MessageDrawState& state, nGUI::Draw& drawObj) {
+    drawObj.setVertexBuffer(sGUI::getInstance()->getVertexBuffer(), state.pVertexObject->pos);
+    drawObj.setIndexBuffer(sGUI::getInstance()->getIndexBuffer(), 0);
+    nGUI::MTAG* pMTag = *state.ppDrawMTagTop;
+    cDraw* pDraw = drawObj.getDraw();
+    while (pMTag != nullptr) {
+        switch (pMTag->type) {
+            case nGUI::MTAG::TYPE_DRAW:
+                if (pMTag->draw.vertexNum != 0) {
+                    drawObj.setFontTexture(pMTag->draw.pTexture);
+                    pDraw->beginDraw();
+                    pDraw->drawIndexed(pMTag->draw.indexNum, pMTag->draw.indexPos + state.pIndexObject->pos / 2, 0);
+                    pDraw->endDraw();
+                }
+                break;
+            case nGUI::MTAG::TYPE_EXTEND:
+                if (pMTag->attr & nGUI::MTAG::ATTR_DRAW) {
+                    drawMTagExtend(drawObj, pMTag->draw.pExtend);
+                }
+                break;
+            case nGUI::MTAG::TYPE_FFLINE:
+                state.pFontFilter->executeDrawLine(drawObj, pMTag);
+                break;
+        }
+        pMTag = pMTag->pNext;
+    }
+}
+
+__attribute__((weak)) bool cGUIInstMessage::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay, const MtMatrix* const pInvViewMat) const {
+    DDON_STUB("cGUIInstMessage::checkHit")
+    return {};
+}
+
+void cGUIInstMessage::invisible() {
+    if ((mAttr & 64u) == 0) {
+        return;
+    }
+    clearMessage();
+}
+
+void cGUIInstMessage::analyzeMessage(MT_CTSTR msg, u32 length, s32 pageIndex) {
+    clearMessage();
+    if (msg == nullptr) {
+        return;
+    }
+    cGUIMessageAnalyzer analyzer(this, pageIndex);
+    mpMTag = analyzer.analyze(msg, length);
+    mMsgWidth = analyzer.mMsgWidth;
+    mMsgHeight = analyzer.mMsgHeight;
+}
+
+void cGUIInstMessage::analyzeGenderMessage(MT_CTSTR msg, nGUI::GENDER speakerGender, nGUI::GENDER listenerGender, u32 length) {
+    clearMessage();
+    if (msg == nullptr) {
+        return;
+    }
+    cGUIMessageAnalyzer analyzer(this, -1);
+    analyzer.mSpeakerGender = speakerGender;
+    analyzer.mListenerGender = listenerGender;
+    mpMTag = analyzer.analyze(msg, length);
+    mMsgWidth = analyzer.mMsgWidth;
+    mMsgHeight = analyzer.mMsgHeight;
+}
+
+void cGUIInstMessage::clearMessage() {
+    (sGUI::mpInstance)->sGUI::freeMTAGList(mpMTag);
+    clearDrawMTag();
+    mpMTag = nullptr;
+    mMsgWidth = 0.0f;
+    mMsgHeight = 0.0f;
+}
+
+void cGUIInstMessage::clearDrawMTag() {
+    (sGUI::mpInstance)->sGUI::freeVertexBuffer(mVertexObject);
+    (sGUI::mpInstance)->sGUI::freeIndexBuffer(mIndexObject);
+    (sGUI::mpInstance)->sGUI::freeMTAGList(mpDrawMTag);
+    (sGUI::mpInstance)->sGUI::freeVertexBuffer(mFFVertexObject[0]);
+    (sGUI::mpInstance)->sGUI::freeIndexBuffer(mFFIndexObject[0]);
+    (sGUI::mpInstance)->sGUI::freeMTAGList(mpFFDrawMTag[0]);
+    (sGUI::mpInstance)->sGUI::freeVertexBuffer(mFFVertexObject[1]);
+    (sGUI::mpInstance)->sGUI::freeIndexBuffer(mFFIndexObject[1]);
+    (sGUI::mpInstance)->sGUI::freeMTAGList(mpFFDrawMTag[1]);
+    mMsgAttr = mMsgAttr & 0xFFFDFFFFu;
+}
+
+void cGUIInstMessage::recalcFontSize() {
+    if (mpMTag == nullptr) {
+        return;
+    }
+    cGUIMessageAnalyzer analyzer(this, -1);
+    analyzer.recalcFontSize(mpMTag);
+    setUpdateDraw();
+}
+
 void cGUIInstMessage::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
     nGUI::MTAG::CHAR& ch = pMTag->ch;
     if (ch.pt == nullptr) {
@@ -617,34 +751,6 @@ void cGUIInstMessage::updateDrawMTagChar(nGUI::MessageDrawState& state, nGUI::MT
 void cGUIInstMessage::updateDrawMTagExtend(nGUI::MessageDrawState& state, nGUI::MTAG* pMTag) {
 }
 
-void cGUIInstMessage::executeDraw(nGUI::MessageDrawState& state, nGUI::Draw& drawObj) {
-    drawObj.setVertexBuffer(sGUI::getInstance()->getVertexBuffer(), state.pVertexObject->pos);
-    drawObj.setIndexBuffer(sGUI::getInstance()->getIndexBuffer(), 0);
-    nGUI::MTAG* pMTag = *state.ppDrawMTagTop;
-    cDraw* pDraw = drawObj.getDraw();
-    while (pMTag != nullptr) {
-        switch (pMTag->type) {
-            case nGUI::MTAG::TYPE_DRAW:
-                if (pMTag->draw.vertexNum != 0) {
-                    drawObj.setFontTexture(pMTag->draw.pTexture);
-                    pDraw->beginDraw();
-                    pDraw->drawIndexed(pMTag->draw.indexNum, pMTag->draw.indexPos + state.pIndexObject->pos / 2, 0);
-                    pDraw->endDraw();
-                }
-                break;
-            case nGUI::MTAG::TYPE_EXTEND:
-                if (pMTag->attr & nGUI::MTAG::ATTR_DRAW) {
-                    drawMTagExtend(drawObj, pMTag->draw.pExtend);
-                }
-                break;
-            case nGUI::MTAG::TYPE_FFLINE:
-                state.pFontFilter->executeDrawLine(drawObj, pMTag);
-                break;
-        }
-        pMTag = pMTag->pNext;
-    }
-}
-
 void cGUIInstMessage::drawMTagExtend(nGUI::Draw& drawObj, nGUI::MTAG* pMTag) {
 }
 
@@ -665,16 +771,8 @@ __attribute__((weak)) MtAABB cGUIInstMessage::calcBoundingBox(const MtMatrix* in
     __builtin_unreachable();
 }
 
-inline cGUIInstMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIInstMessage::MyDTI cGUIInstMessage::DTI("cGUIInstMessage", &::cGUIInstNull::DTI, 480ul, 0u, 0u);
-
-MtObject* cGUIInstMessage::MyDTI::newInstance() const {
-    return new (16u) cGUIInstMessage;
-}
-
-const MtDTI& cGUIInstText::getDTI() const {
-    return cGUIInstText::DTI;
+MtObject* cGUIInstText::MyDTI::newInstance() const {
+    return new (16u) cGUIInstText;
 }
 
 cGUIInstText::~cGUIInstText() {
@@ -690,31 +788,98 @@ void cGUIInstText::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "TypingEvent", reinterpret_cast<MT_MFUNC>(&::cGUIInstText::isTypingEvent), reinterpret_cast<MT_MFUNC>(&::cGUIInstText::setTypingEvent), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
+static auto ddon_emit_0x01b723c0 __attribute__((used)) = &cGUIInstText::getTypingSpeed;
+
+bool cGUIInstText::isTypingEvent() const {
+    return static_cast<bool>(mTextAttr & 1u);
+}
+
+static auto ddon_emit_0x01b723e0 __attribute__((used)) = &cGUIInstText::setTypingEvent;
+
 void cGUIInstText::createEventProperty(MtPropertyList& s) {
     this->cGUIInstance::createEventProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "StayCancel", static_cast<MT_MFUNC>(&::cGUIInstText::requestStayCancel), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "NextPage", static_cast<MT_MFUNC>(&::cGUIInstText::requestNextPage), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "StayCancel", static_cast<MT_MFUNC>(&::cGUIInstText::requestStayCancel), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NextPage", static_cast<MT_MFUNC>(&::cGUIInstText::requestNextPage), 0u);
 }
+
+static auto ddon_emit_0x01b72400 __attribute__((used)) = &cGUIInstText::requestStayCancel;
+
+static auto ddon_emit_0x01b72410 __attribute__((used)) = &cGUIInstText::requestNextPage;
 
 void cGUIInstText::setTypingSpeed(f32 speed) {
     mTypingSpeed = speed;
     mNowTypingSpeed = speed;
 }
 
-static auto ddon_emit_0x01b723c0 __attribute__((used)) = &cGUIInstText::getTypingSpeed;
-
-static auto ddon_emit_0x01b72400 __attribute__((used)) = &cGUIInstText::requestStayCancel;
-
-static auto ddon_emit_0x01b72410 __attribute__((used)) = &cGUIInstText::requestNextPage;
-
-static auto ddon_emit_0x01b723e0 __attribute__((used)) = &cGUIInstText::setTypingEvent;
-
-bool cGUIInstText::isTypingEvent() const {
-    return static_cast<bool>(mTextAttr & 1u);
+void cGUIInstText::play(f32 delta) {
+    if (mMsgAttr & ATTR_UPDATE_SIZE) {
+        recalcFontSize();
+        mMsgAttr &= ~ATTR_UPDATE_SIZE;
+    }
+    if (mpMTag == nullptr) {
+        return;
+    }
+    if (mTextAttr & ATTR_REQ_PLAY_SKIP) {
+        while (mpNowMTag != nullptr) {
+            if (mpNowMTag->type == nGUI::MTAG::TYPE_PAGE && mpNowMTag != mpStartMTag) {
+                setCondition(CONDITION_PAGE);
+                break;
+            }
+            mpNowMTag = mpNowMTag->pNext;
+        }
+        setUpdateDraw();
+        mTextAttr &= ~ATTR_REQ_PLAY_SKIP;
+        return;
+    }
+    mTextCurrentFrame += delta;
+    switch (mCondition) {
+    case CONDITION_NORMAL: {
+        u32 length = mDrawCharNum;
+        executeMTag();
+        if (length != mDrawCharNum) {
+            setUpdateDraw();
+            if (mTextAttr & ATTR_TYPING_EVENT) {
+                mpUnit->callbackTextTyping(this, mDrawCharNum - length);
+            }
+        }
+        break;
+    }
+    case CONDITION_TIME:
+        if (static_cast<u32>(mTextCurrentFrame) >= mpNowMTag->time.frame) {
+            mTextCurrentFrame -= mpNowMTag->time.frame;
+            setCondition(CONDITION_NORMAL);
+            mpNowMTag = mpNowMTag->pNext;
+        }
+        break;
+    case CONDITION_STAY:
+        if (mTextAttr & ATTR_REQ_STAY_CANCEL) {
+            mTextAttr &= ~ATTR_REQ_STAY_CANCEL;
+            setCondition(CONDITION_NORMAL);
+            mTextCurrentFrame = 0.0f;
+            mpNowMTag = mpNowMTag->pNext;
+        }
+        break;
+    case CONDITION_PAGE:
+        if (mTextAttr & ATTR_REQ_NEXT_PAGE) {
+            mTextAttr &= ~ATTR_REQ_NEXT_PAGE;
+            setCondition(CONDITION_NORMAL);
+            mTextCurrentFrame = 0.0f;
+            mDrawCharNum = 0;
+            mpNowMTag = mpStartMTag = mpNowMTag->pNext;
+            clearDrawMTag();
+        }
+        break;
+    case CONDITION_DISP:
+        if (static_cast<u32>(mTextCurrentFrame) >= mpNowMTag->disp.frame) {
+            setVisible(false);
+            setCondition(CONDITION_STOP);
+        }
+        break;
+    }
 }
 
-__attribute__((weak)) void cGUIInstText::play(f32 delta) {
-    DDON_STUB("cGUIInstText::play")
+__attribute__((weak)) void cGUIInstText::executeMTag() {
+    DDON_STUB("cGUIInstText::executeMTag")
     /* stub */
 }
 
@@ -742,9 +907,22 @@ void cGUIInstText::analyzeMessage(MT_CTSTR msg, u32 length, s32 pageIndex) {
     mDrawCharNum = 0;
 }
 
-__attribute__((weak)) void cGUIInstText::analyzeGenderMessage(MT_CTSTR msg, nGUI::GENDER speakerGender, nGUI::GENDER listenerGender, u32 length) {
-    DDON_STUB("cGUIInstText::analyzeGenderMessage")
-    /* stub */
+void cGUIInstText::analyzeGenderMessage(MT_CTSTR msg, nGUI::GENDER speakerGender, nGUI::GENDER listenerGender, u32 length) {
+    clearMessage();
+    if (msg == nullptr) {
+        return;
+    }
+    cGUIMessageAnalyzer analyzer(this, -1);
+    analyzer.setSpeakerGender(speakerGender);
+    analyzer.setListenerGender(listenerGender);
+    mpMTag = analyzer.analyze(msg, length);
+    mMsgWidth = analyzer.getMessageWidth();
+    mMsgHeight = analyzer.getMessageHeight();
+    mpNowMTag = mpStartMTag = mpMTag;
+    setCondition(CONDITION_NORMAL);
+    resetRequest();
+    mTextCurrentFrame = 0.0f;
+    mDrawCharNum = 0;
 }
 
 void cGUIInstText::clearMessage() {
@@ -767,12 +945,33 @@ void cGUIInstText::clearMessage() {
     mDrawCharNum = 0;
 }
 
-__attribute__((weak)) void cGUIInstText::executeMTag() {
-    DDON_STUB("cGUIInstText::executeMTag")
-    /* stub */
+void cGUIInstText::executeMTagExtend(void* pData) {
 }
 
-void cGUIInstText::executeMTagExtend(void* pData) {
+const MtDTI& cGUIInstMessage::getDTI() const {
+    return cGUIInstMessage::DTI;
+}
+
+void cGUIInstMessage::setUpdateDraw() {
+    mVertexObject.update = (sGUI::mpInstance)->mBufferBit;
+    mFFVertexObject[0].update = (sGUI::mpInstance)->mBufferBit;
+    mFFVertexObject[1].update = (sGUI::mpInstance)->mBufferBit;
+}
+
+nGUI::MTAG* cGUIInstMessage::getDrawStartMTag() const {
+    return mpMTag;
+}
+
+nGUI::MTAG* cGUIInstMessage::getDrawEndMTag() const {
+    return nullptr;
+}
+
+bool cGUIInstMessage::isPageEnd() const {
+    return false;
+}
+
+const MtDTI& cGUIInstText::getDTI() const {
+    return cGUIInstText::DTI;
 }
 
 nGUI::MTAG* cGUIInstText::getDrawStartMTag() const {
@@ -785,14 +984,6 @@ nGUI::MTAG* cGUIInstText::getDrawEndMTag() const {
 
 bool cGUIInstText::isPageEnd() const {
     return true;
-}
-
-inline cGUIInstText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIInstText::MyDTI cGUIInstText::DTI("cGUIInstText", &::cGUIInstMessage::DTI, 512ul, 0u, 0u);
-
-MtObject* cGUIInstText::MyDTI::newInstance() const {
-    return new (16u) cGUIInstText;
 }
 
 inline cGUIInstMessage::cGUIInstMessage() : mpMTag(nullptr), mpDrawMTag(nullptr), mMsgWidth(0.0f), mMsgHeight(0.0f), mColor(MtColor::White), mFontSize(16, 16), mSize(0.0f, 0.0f), mMsgAttr(ATTR_ANALYZE_TAG), mFontSlot(0u), mLayout(0u), mLetterHAlign(0u), mLetterVAlign(3u), mSamplerState(0u), mIconColorType(2u), mAutoWrap(0u), mBillboard(0u), mLineSpace(0), mLetterSpace(0), mMessageId(0xFFFFFFFFu), mpMessageIndexName(nullptr) {
@@ -823,5 +1014,15 @@ inline cGUIInstText::cGUIInstText() : mTextAttr(0u), mTypingSpeed(10.0f), mCondi
 inline void* cGUIInstText::operator new(size_t sz, u32 align) {
     // unproven
     return ::MtMemoryAllocator::getAllocator(::cGUIInstText::DTI)->memAlloc(sz, align, ::cGUIInstText::DTI.getID());
+}
+
+inline void cGUIInstText::setCondition(u32 v) {
+    if (mCondition != v) {
+        const u32 oldCondition = mCondition;
+        mCondition = v;
+        if (mpUnit != nullptr) {
+            mpUnit->callbackTextCondition(this, v, oldCondition);
+        }
+    }
 }
 

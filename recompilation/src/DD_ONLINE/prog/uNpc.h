@@ -187,6 +187,40 @@ inline uNpc::~uNpc() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cContextPlayerInfo.h"
 #include "sNpcManager.h"
+#include "uControlNpc.h"
+
+inline u32 uNpc::getClothType() const {
+    uControl* pCtrl = getCtrl();
+    if (pCtrl != nullptr) {
+        uControlNpc* pCtrlNpc = static_cast<uControlNpc*>(pCtrl->cast(uControlNpc::DTI));
+        if (pCtrlNpc != nullptr) {
+            return pCtrlNpc->getClothType();
+        }
+    }
+    return 0;
+}
+
+inline s8 uNpc::getDefNPCMotCategory() const {
+    uControl* pCtrl = getCtrl();
+    if (pCtrl == nullptr) {
+        return 0;
+    }
+    if (pCtrl->cast(uControlNpc::DTI) == nullptr) {
+        return 0;
+    }
+    return static_cast<uControlNpc*>(pCtrl)->getDefNPCMotCategory();
+}
+
+inline s8 uNpc::getDefNPCMotNo() const {
+    uControl* pCtrl = getCtrl();
+    if (pCtrl == nullptr) {
+        return 0;
+    }
+    if (pCtrl->cast(uControlNpc::DTI) == nullptr) {
+        return 0;
+    }
+    return static_cast<uControlNpc*>(pCtrl)->getDefNPCMotNo();
+}
 
 inline cpFsmCtrl* uNpc::getFsmCtrl() {
     return mpFsmCtrl;

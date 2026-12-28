@@ -20,8 +20,123 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uSynchroAdhesion::getDTI() const {
-    return uSynchroAdhesion::DTI;
+MtObject* uSynchroModel::MyDTI::newInstance() const {
+    return new (16u) uSynchroModel;
+}
+
+void* uSynchroModel::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uSynchroModel::DTI)->memAlloc(sz, align, uSynchroModel::DTI.mID);
+}
+
+uSynchroModel::uSynchroModel(cUnit* pParent) {
+    mSynchronization.init(pParent);
+    mTransparencyParam.setTransparency(1.0f);
+    mSymmetryFlag = false;
+}
+
+void uSynchroModel::move() {
+}
+
+void uSynchroModel::moveAfter() {
+    if (mSynchronization.isRelation()) {
+        mSynchronization.updateDraw(static_cast<cUnit*>(this));
+        this->uBaseModel::move();
+        this->uBaseModel::moveAfter();
+    } else {
+        kill();
+    }
+}
+
+void uSynchroModel::draw(cDraw* pDraw) {
+    if (pDraw->mContext.view <= 7u) {
+        mTransparency = mTransparencyParam.mTransparency[pDraw->mContext.view];
+    } else {
+        mTransparency = mTransparencyParam.mTransparency[0];
+    }
+    this->uBaseModel::draw(pDraw);
+}
+
+void uSynchroModel::update(u32 DrawMode, u32 DrawView, const cEffectTransparency& Param) {
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4536) = (DrawView * 0x10000u) | static_cast<unsigned short>(DrawMode);
+    mTransparencyParam.mTransparency[0] = Param.mTransparency[0];
+    mTransparencyParam.mTransparency[1] = Param.mTransparency[1];
+    mTransparencyParam.mTransparency[2] = Param.mTransparency[2];
+    mTransparencyParam.mTransparency[3] = Param.mTransparency[3];
+    mTransparencyParam.mTransparency[4] = Param.mTransparency[4];
+    mTransparencyParam.mTransparency[5] = Param.mTransparency[5];
+    mTransparencyParam.mTransparency[6] = Param.mTransparency[6];
+    mTransparencyParam.mTransparency[7] = Param.mTransparency[7];
+}
+
+void uSynchroModel::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
+    if (mSymmetryFlag) {
+        uModelSymmetry::drawModel(pdraw, pmod, pmaterials, cpos, basecullmask, shadow_cullmask);
+    } else {
+        uBaseModel::drawModel(pdraw, pmod, pmaterials, cpos, basecullmask, shadow_cullmask);
+    }
+}
+
+MtObject* uSynchroGrassWindPoint::MyDTI::newInstance() const {
+    return new (16u) uSynchroGrassWindPoint;
+}
+
+void* uSynchroGrassWindPoint::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uSynchroGrassWindPoint::DTI)->memAlloc(sz, align, uSynchroGrassWindPoint::DTI.mID);
+}
+
+void uSynchroGrassWindPoint::move() {
+}
+
+void uSynchroGrassWindPoint::moveAfter() {
+    if (mSynchronization.isRelation()) {
+        this->uGrassWindPoint::move();
+        this->uGrassWindPoint::moveAfter();
+    } else {
+        kill();
+    }
+}
+
+MtObject* uSynchroGrassWindDirection::MyDTI::newInstance() const {
+    return new (16u) uSynchroGrassWindDirection;
+}
+
+void* uSynchroGrassWindDirection::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uSynchroGrassWindDirection::DTI)->memAlloc(sz, align, uSynchroGrassWindDirection::DTI.mID);
+}
+
+void uSynchroGrassWindDirection::move() {
+}
+
+void uSynchroGrassWindDirection::moveAfter() {
+    if (mSynchronization.isRelation()) {
+        this->uGrassWindDirection::move();
+    } else {
+        kill();
+    }
+}
+
+MtObject* uSynchroGrassWindLine::MyDTI::newInstance() const {
+    return new (16u) uSynchroGrassWindLine;
+}
+
+void* uSynchroGrassWindLine::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uSynchroGrassWindLine::DTI)->memAlloc(sz, align, uSynchroGrassWindLine::DTI.mID);
+}
+
+void uSynchroGrassWindLine::move() {
+}
+
+void uSynchroGrassWindLine::moveAfter() {
+    if (mSynchronization.isRelation()) {
+        this->uGrassWindLine::move();
+        this->uGrassWindLine::moveAfter();
+    } else {
+        kill();
+    }
+}
+
+MtObject* uSynchroAdhesion::MyDTI::newInstance() const {
+    return new (16u) uSynchroAdhesion;
 }
 
 void* uSynchroAdhesion::operator new(size_t sz, u32 align) {
@@ -78,140 +193,24 @@ void uSynchroAdhesion::setTransparency(const cEffectTransparency& Param) {
     mTransparencyParam.mTransparency[7] = Param.mTransparency[7];
 }
 
-__attribute__((weak)) MtObject* uSynchroAdhesion::MyDTI::newInstance() const {
-    DDON_STUB("uSynchroAdhesion::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uSynchroGrassWindPoint::getDTI() const {
+    return uSynchroGrassWindPoint::DTI;
 }
 
 const MtDTI& uSynchroGrassWindDirection::getDTI() const {
     return uSynchroGrassWindDirection::DTI;
 }
 
-void* uSynchroGrassWindDirection::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(uSynchroGrassWindDirection::DTI)->memAlloc(sz, align, uSynchroGrassWindDirection::DTI.mID);
-}
-
-void uSynchroGrassWindDirection::move() {
-}
-
-void uSynchroGrassWindDirection::moveAfter() {
-    if (mSynchronization.isRelation()) {
-        this->uGrassWindDirection::move();
-    } else {
-        kill();
-    }
-}
-
-MtObject* uSynchroGrassWindDirection::MyDTI::newInstance() const {
-    return new (16u) uSynchroGrassWindDirection;
-}
-
 const MtDTI& uSynchroGrassWindLine::getDTI() const {
     return uSynchroGrassWindLine::DTI;
-}
-
-void* uSynchroGrassWindLine::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(uSynchroGrassWindLine::DTI)->memAlloc(sz, align, uSynchroGrassWindLine::DTI.mID);
-}
-
-void uSynchroGrassWindLine::move() {
-}
-
-void uSynchroGrassWindLine::moveAfter() {
-    if (mSynchronization.isRelation()) {
-        this->uGrassWindLine::move();
-        this->uGrassWindLine::moveAfter();
-    } else {
-        kill();
-    }
-}
-
-__attribute__((weak)) MtObject* uSynchroGrassWindLine::MyDTI::newInstance() const {
-    DDON_STUB("uSynchroGrassWindLine::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& uSynchroGrassWindPoint::getDTI() const {
-    return uSynchroGrassWindPoint::DTI;
-}
-
-void* uSynchroGrassWindPoint::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(uSynchroGrassWindPoint::DTI)->memAlloc(sz, align, uSynchroGrassWindPoint::DTI.mID);
-}
-
-void uSynchroGrassWindPoint::move() {
-}
-
-void uSynchroGrassWindPoint::moveAfter() {
-    if (mSynchronization.isRelation()) {
-        this->uGrassWindPoint::move();
-        this->uGrassWindPoint::moveAfter();
-    } else {
-        kill();
-    }
-}
-
-__attribute__((weak)) MtObject* uSynchroGrassWindPoint::MyDTI::newInstance() const {
-    DDON_STUB("uSynchroGrassWindPoint::MyDTI::newInstance")
-    return nullptr;
 }
 
 const MtDTI& uSynchroModel::getDTI() const {
     return uSynchroModel::DTI;
 }
 
-void* uSynchroModel::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(uSynchroModel::DTI)->memAlloc(sz, align, uSynchroModel::DTI.mID);
-}
-
-uSynchroModel::uSynchroModel(cUnit* pParent) {
-    mSynchronization.init(pParent);
-    mTransparencyParam.setTransparency(1.0f);
-    mSymmetryFlag = false;
-}
-
-void uSynchroModel::move() {
-}
-
-void uSynchroModel::moveAfter() {
-    if (mSynchronization.isRelation()) {
-        mSynchronization.updateDraw(static_cast<cUnit*>(this));
-        this->uBaseModel::move();
-        this->uBaseModel::moveAfter();
-    } else {
-        kill();
-    }
-}
-
-void uSynchroModel::draw(cDraw* pDraw) {
-    if (pDraw->mContext.view <= 7u) {
-        mTransparency = mTransparencyParam.mTransparency[pDraw->mContext.view];
-    } else {
-        mTransparency = mTransparencyParam.mTransparency[0];
-    }
-    this->uBaseModel::draw(pDraw);
-}
-
-void uSynchroModel::update(u32 DrawMode, u32 DrawView, const cEffectTransparency& Param) {
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4536) = (DrawView * 0x10000u) | static_cast<unsigned short>(DrawMode);
-    mTransparencyParam.mTransparency[0] = Param.mTransparency[0];
-    mTransparencyParam.mTransparency[1] = Param.mTransparency[1];
-    mTransparencyParam.mTransparency[2] = Param.mTransparency[2];
-    mTransparencyParam.mTransparency[3] = Param.mTransparency[3];
-    mTransparencyParam.mTransparency[4] = Param.mTransparency[4];
-    mTransparencyParam.mTransparency[5] = Param.mTransparency[5];
-    mTransparencyParam.mTransparency[6] = Param.mTransparency[6];
-    mTransparencyParam.mTransparency[7] = Param.mTransparency[7];
-}
-
-__attribute__((weak)) void uSynchroModel::drawModel(cDraw* pdraw, rModel* pmod, nDraw::Material* * pmaterials, const MtVector3& cpos, s32 basecullmask, s32 shadow_cullmask) {
-    DDON_STUB("uSynchroModel::drawModel")
-    /* stub */
-}
-
-__attribute__((weak)) MtObject* uSynchroModel::MyDTI::newInstance() const {
-    DDON_STUB("uSynchroModel::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uSynchroAdhesion::getDTI() const {
+    return uSynchroAdhesion::DTI;
 }
 
 inline uSynchroModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -233,4 +232,13 @@ uSynchroGrassWindLine::MyDTI uSynchroGrassWindLine::DTI("uSynchroGrassWindLine",
 inline uSynchroAdhesion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uSynchroAdhesion::MyDTI uSynchroAdhesion::DTI("uSynchroAdhesion", &::uAdhesion::DTI, 336ul, 0u, 2u);
+
+inline uSynchroAdhesion::uSynchroAdhesion() {
+    mLimitFlag = true;
+    sEffect::getInstance()->addAdhesionLimitCount();
+}
+
+inline uSynchroModel::uSynchroModel() {
+    mSymmetryFlag = false;
+}
 

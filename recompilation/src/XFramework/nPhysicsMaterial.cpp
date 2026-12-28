@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nPhysics::Material::getDTI() const {
-    return nPhysics::Material::DTI;
+inline nPhysics::Material::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nPhysics::Material::MyDTI nPhysics::Material::DTI("nPhysics::Material", &::MtObject::DTI, 48ul, 0u, 0u);
+
+MtObject* nPhysics::Material::MyDTI::newInstance() const {
+    return new (16u) ::nPhysics::Material;
 }
 
 void* nPhysics::Material::operator new(size_t sz, u32 align) {
@@ -31,11 +35,7 @@ nPhysics::Material::Material() {
 nPhysics::Material::~Material() {
 }
 
-inline nPhysics::Material::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nPhysics::Material::MyDTI nPhysics::Material::DTI("nPhysics::Material", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* nPhysics::Material::MyDTI::newInstance() const {
-    return new (16u) ::nPhysics::Material;
+const MtDTI& nPhysics::Material::getDTI() const {
+    return nPhysics::Material::DTI;
 }
 

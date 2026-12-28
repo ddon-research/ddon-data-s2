@@ -62,8 +62,12 @@
 
 extern const GuideButtonParam elf_GuideButtonParams_1bf5b90[9] __asm__("_ZL17GuideButtonParams") __attribute__((visibility("hidden")));
 
-const MtDTI& uGUIActionPalette::getDTI() const {
-    return uGUIActionPalette::DTI;
+inline uGUIActionPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIActionPalette::MyDTI uGUIActionPalette::DTI("uGUIActionPalette", &::uGUIBase::DTI, 10432ul, 0u, 0u);
+
+MtObject* uGUIActionPalette::MyDTI::newInstance() const {
+    return new (16u) uGUIActionPalette;
 }
 
 void* uGUIActionPalette::operator new(size_t sz, u32 align) {
@@ -379,13 +383,126 @@ void uGUIActionPalette::setup() {
     setNextFunc(&uGUIActionPalette::updateInit);
 }
 
+void uGUIActionPalette::setupKeyIcon() {
+    const bool isSCCLeft = static_cast<sPadExt*>(sPad::getInstance())->getGamePad(0)->getPadSetting(sPadExt::UI_SCC) == sPad::LT;
+    cGUIUtility::setCurrentFrame(mGuideBtn[BTNID_L2].mpObjTexIconSCM, isSCCLeft ? 0.0f : 1.0f, true);
+    cGUIUtility::setCurrentFrame(mGuideBtn[BTNID_R2].mpObjTexIconSCM, isSCCLeft ? 1.0f : 0.0f, true);
+    cGUIUtility::setCurrentFrame(mpObjKeyIconSCC, isSCCLeft ? 10.0f : 11.0f);
+    cGUIUtility::setCurrentFrame(mpObjKeyIconSCM, isSCCLeft ? 11.0f : 10.0f);
+}
+
+void uGUIActionPalette::updateInit() {
+    setGuideToSCM(sGUIExt::cSCM::MODE_NONE);
+    setNextFunc(&uGUIActionPalette::updateWaitGuide);
+    setVariableParamFromId(2, 1, false);
+}
+
 void uGUIActionPalette::kill() {
     this->uGUIBase::kill();
 }
 
-__attribute__((weak)) void uGUIActionPalette::move() {
-    DDON_STUB("uGUIActionPalette::move")
-    /* stub */
+void uGUIActionPalette::move() {
+    if (static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType == 1) {
+        return;
+    }
+    uGUIBase::move();
+    for (u32 i = 0; i < 3; i++) {
+        for (u32 j = 0; j < 4; j++) {
+            mSCMBtn[i][j].mIcon.update();
+        }
+    }
+    mIsVisible = true;
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isEnableMenuUI() &&
+        !static_cast<sGUIExt*>(sGUI::getInstance())->isMenuUIF(sGUIExt::MENUIF_SCM | sGUIExt::MENUIF_DEAD | sGUIExt::MENUIF_RESULT | sGUIExt::MENUIF_PHOTO)) {
+        if (!cmpCurrentFunc(&uGUIActionPalette::updateWaitSCMEdit) && !cmpCurrentFunc(&uGUIActionPalette::updateWaitSCCEdit)) {
+            mIsVisible = false;
+        }
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isPhotoMode()) {
+        if (!cmpCurrentFunc(&uGUIActionPalette::updateWaitSCC)) {
+            mIsVisible = false;
+        }
+        if (mpInstNullAll != nullptr) {
+            mpInstNullAll->setPosition(MtVector4(0.0f, -23.0f, 0.0f, 0.0f));
+        }
+    } else {
+        if (mpInstNullAll != nullptr) {
+            mpInstNullAll->setPosition(MtVector4(0.0f, -2.0f, 0.0f, 0.0f));
+        }
+    }
+}
+
+void uGUIActionPalette::updateWaitSCMEdit() {
+    if (mIsExecSCM) {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 != 2) {
+            mFrmGuideToSCM = 2.0f;
+            mPosSCMTarget = mPosSCMEditInit;
+            if (mpInst_msg_multi != nullptr) {
+                mpInst_msg_multi->setVisible(false);
+            }
+        }
+    } else {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == 2) {
+            mFrmGuideToSCM = 2.0f;
+            mPosSCMTarget = mPosSCMEditInit;
+            mPosSCMTarget.y = mMoveYSCMEdit;
+            if (mpInst_msg_multi != nullptr) {
+                mpInst_msg_multi->setVisible(true);
+            }
+        }
+    }
+    mIsExecSCM = static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == 2;
+    updateGuideToSCM();
+    updateDispSCM();
+}
+
+void uGUIActionPalette::updateWaitSCCEdit() {
+    if (mIsExecSCM) {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 != 2) {
+            mFrmGuideToSCM = 2.0f;
+            mPosSCCTarget = mPosSCCInit;
+            mPageDotSCC.uGUIBase::cReferenceUIPageDot::setVisible(false);
+            if (mpInst_msg_commu != nullptr) {
+                mpInst_msg_commu->setVisible(false);
+            }
+            if (mpInst_msg_command != nullptr) {
+                mpInst_msg_command->setVisible(false);
+            }
+            if (mpInst_Null_listall != nullptr) {
+                mpInst_Null_listall->setVisible(false);
+            }
+        }
+    } else {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == 2) {
+            mFrmGuideToSCM = 2.0f;
+            mPosSCCTarget = mPosSCCInit;
+            mPosSCCTarget.y = mMoveYSCCEdit;
+            mPageDotSCC.uGUIBase::cReferenceUIPageDot::setVisible(true);
+            if (mpInst_msg_commu != nullptr) {
+                mpInst_msg_commu->setVisible(true);
+            }
+            if (mpInst_msg_command != nullptr) {
+                mpInst_msg_command->setVisible(true);
+            }
+            if (mpInst_Null_listall != nullptr) {
+                mpInst_Null_listall->setVisible(true);
+            }
+        }
+    }
+    mIsExecSCM = static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == 2;
+    updateGuideToSCM();
+    updateDispSCC();
+}
+
+void uGUIActionPalette::updateWaitSCC() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode() != sGUIExt::cSCM::MODE_SCC) {
+        replacePriority(7);
+        setGuideToSCM(static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode());
+        setNextFunc(&uGUIActionPalette::updateWaitGuide);
+    } else {
+        updateGuideToSCM();
+        updateDispSCC();
+    }
 }
 
 void uGUIActionPalette::draw(cDraw* pDraw) {
@@ -464,6 +581,27 @@ __attribute__((weak)) void uGUIActionPalette::setSCMEditMode(u32 uMode) {
     /* stub */
 }
 
+void uGUIActionPalette::updateWaitGuide() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.isEnable()) {
+        switch (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode()) {
+        case sGUIExt::cSCM::MODE_SCM:
+            replacePriority(12);
+            setGuideToSCM(static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode());
+            setNextFunc(&uGUIActionPalette::updateWaitSCM);
+            updateWaitSCM();
+            return;
+        case sGUIExt::cSCM::MODE_SCC:
+            replacePriority(12);
+            setGuideToSCM(static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode());
+            setNextFunc(&uGUIActionPalette::updateWaitSCC);
+            updateWaitSCC();
+            return;
+        }
+    }
+    updateGuideToSCM();
+    updateDispGuide();
+}
+
 MT_CTSTR uGUIActionPalette::getMsgSCC(const sGUIExt::cSCM::stSCCEditData* pEditData, cCharacterData* pData) {
     if (pEditData == nullptr || pData == nullptr) {
         return "";
@@ -491,33 +629,6 @@ MT_CTSTR uGUIActionPalette::getMsgSCC(const sGUIExt::cSCM::stSCCEditData* pEditD
     return "";
 }
 
-void uGUIActionPalette::updateInit() {
-    setGuideToSCM(sGUIExt::cSCM::MODE_NONE);
-    setNextFunc(&uGUIActionPalette::updateWaitGuide);
-    setVariableParamFromId(2, 1, false);
-}
-
-void uGUIActionPalette::updateWaitGuide() {
-    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.isEnable()) {
-        switch (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode()) {
-        case sGUIExt::cSCM::MODE_SCM:
-            replacePriority(12);
-            setGuideToSCM(static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode());
-            setNextFunc(&uGUIActionPalette::updateWaitSCM);
-            updateWaitSCM();
-            return;
-        case sGUIExt::cSCM::MODE_SCC:
-            replacePriority(12);
-            setGuideToSCM(static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode());
-            setNextFunc(&uGUIActionPalette::updateWaitSCC);
-            updateWaitSCC();
-            return;
-        }
-    }
-    updateGuideToSCM();
-    updateDispGuide();
-}
-
 void uGUIActionPalette::updateWaitSCM() {
     if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode() != sGUIExt::cSCM::MODE_SCM) {
         replacePriority(7);
@@ -529,82 +640,40 @@ void uGUIActionPalette::updateWaitSCM() {
     }
 }
 
-void uGUIActionPalette::updateWaitSCC() {
-    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode() != sGUIExt::cSCM::MODE_SCC) {
-        replacePriority(7);
-        setGuideToSCM(static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getMode());
-        setNextFunc(&uGUIActionPalette::updateWaitGuide);
-    } else {
-        updateGuideToSCM();
-        updateDispSCC();
+void uGUIActionPalette::updateGuideToSCM() {
+    if (mpInstNullGuide == nullptr) {
+        return;
     }
-}
-
-void uGUIActionPalette::updateWaitSCMEdit() {
-    if (mIsExecSCM) {
-        if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 != 2) {
-            mFrmGuideToSCM = 2.0f;
-            mPosSCMTarget = mPosSCMEditInit;
-            if (mpInst_msg_multi != nullptr) {
-                mpInst_msg_multi->setVisible(false);
-            }
-        }
-    } else {
-        if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == 2) {
-            mFrmGuideToSCM = 2.0f;
-            mPosSCMTarget = mPosSCMEditInit;
-            mPosSCMTarget.y = mMoveYSCMEdit;
-            if (mpInst_msg_multi != nullptr) {
-                mpInst_msg_multi->setVisible(true);
-            }
-        }
+    if (mpInstNullSCM == nullptr) {
+        return;
     }
-    mIsExecSCM = static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == 2;
-    updateGuideToSCM();
-    updateDispSCM();
-}
-
-void uGUIActionPalette::updateWaitSCCEdit() {
-    if (mIsExecSCM) {
-        if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 != 2) {
-            mFrmGuideToSCM = 2.0f;
-            mPosSCCTarget = mPosSCCInit;
-            mPageDotSCC.uGUIBase::cReferenceUIPageDot::setVisible(false);
-            if (mpInst_msg_commu != nullptr) {
-                mpInst_msg_commu->setVisible(false);
-            }
-            if (mpInst_msg_command != nullptr) {
-                mpInst_msg_command->setVisible(false);
-            }
-            if (mpInst_Null_listall != nullptr) {
-                mpInst_Null_listall->setVisible(false);
-            }
-        }
-    } else {
-        if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == 2) {
-            mFrmGuideToSCM = 2.0f;
-            mPosSCCTarget = mPosSCCInit;
-            mPosSCCTarget.y = mMoveYSCCEdit;
-            mPageDotSCC.uGUIBase::cReferenceUIPageDot::setVisible(true);
-            if (mpInst_msg_commu != nullptr) {
-                mpInst_msg_commu->setVisible(true);
-            }
-            if (mpInst_msg_command != nullptr) {
-                mpInst_msg_command->setVisible(true);
-            }
-            if (mpInst_Null_listall != nullptr) {
-                mpInst_Null_listall->setVisible(true);
-            }
-        }
+    if (mpInstNullSCC == nullptr) {
+        return;
     }
-    mIsExecSCM = static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == 2;
-    updateGuideToSCM();
-    updateDispSCC();
-}
-
-__attribute__((weak)) void uGUIActionPalette::updateGuideToSCM() {
-    DDON_STUB("uGUIActionPalette::updateGuideToSCM")
-    /* stub */
+    f32 fAddFrm = getDeltaTime();
+    mFrmGuideToSCM -= fAddFrm;
+    if (mFrmGuideToSCM <= 0.0f) {
+        mpInstNullGuide->setPosition(mPosGuideTarget);
+        mpInstNullSCM->setPosition(mPosSCMTarget);
+        mpInstNullSCC->setPosition(mPosSCCTarget);
+        mpInstNullGuide->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlphaGuideTarget));
+        mpInstNullSCM->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlphaSCMTarget));
+        mpInstNullSCC->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlphaSCCTarget));
+    } else {
+        f32 fMoveRate = 0.5f;
+        MtVector4 v4PosGuide = mpInstNullGuide->getPosition() + (mPosGuideTarget - mpInstNullGuide->getPosition()) * fMoveRate;
+        MtVector4 v4PosSCM = mpInstNullSCM->getPosition() + (mPosSCMTarget - mpInstNullSCM->getPosition()) * fMoveRate;
+        MtVector4 v4PosSCC = mpInstNullSCC->getPosition() + (mPosSCCTarget - mpInstNullSCC->getPosition()) * fMoveRate;
+        mpInstNullGuide->setPosition(v4PosGuide);
+        mpInstNullSCM->setPosition(v4PosSCM);
+        mpInstNullSCC->setPosition(v4PosSCC);
+        f32 fAlphaGuide = (mAlphaGuideTarget - mpInstNullGuide->getColorScale().w) * fMoveRate + mpInstNullGuide->getColorScale().w;
+        f32 fAlphaSCM = (mAlphaSCMTarget - mpInstNullSCM->getColorScale().w) * fMoveRate + mpInstNullSCM->getColorScale().w;
+        f32 fAlphaSCC = (mAlphaSCCTarget - mpInstNullSCC->getColorScale().w) * fMoveRate + mpInstNullSCC->getColorScale().w;
+        mpInstNullGuide->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, fAlphaGuide));
+        mpInstNullSCM->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, fAlphaSCM));
+        mpInstNullSCC->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, fAlphaSCC));
+    }
 }
 
 __attribute__((weak)) void uGUIActionPalette::updateDispGuide() {
@@ -617,9 +686,52 @@ __attribute__((weak)) void uGUIActionPalette::updateDispSCM() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIActionPalette::updateDispSCC() {
-    DDON_STUB("uGUIActionPalette::updateDispSCC")
-    /* stub */
+void uGUIActionPalette::updateDispSCC() {
+    cCharacterData* pData = sGame::getInstance()->getCharData();
+    u32 uCurrentPage = static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getCurrentPage(sGUIExt::cSCM::MODE_SCC);
+    if (uCurrentPage >= 3) {
+        return;
+    }
+    mPageDotSCC.setCurrentPos(uCurrentPage);
+    if (cmpCurrentFunc(&uGUIActionPalette::updateWaitSCC)) {
+        mPageDotSCC.setVisible(true);
+        if (mpInst_msg_commu) {
+            mpInst_msg_commu->setVisible(true);
+        }
+        if (mpInst_msg_command) {
+            mpInst_msg_command->setVisible(true);
+        }
+        if (mpInst_Null_listall) {
+            mpInst_Null_listall->setVisible(true);
+        }
+    }
+    static const u32 tblFixSCC[7] = {0, 0, 0, 3, 1, 2, 4};
+    for (u32 i = 0; i < 8; i++) {
+        const sGUIExt::cSCM::stSCCEditData* pSccEditData = &static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mSCCEditData[uCurrentPage][i];
+        if (pSccEditData->mType <= 6) {
+            if (pSccEditData->mType == 4) {
+                const bool isVoice = static_cast<sGUIExt*>(sGUI::getInstance())->getTmpMessageVoiceId(pSccEditData->mCtgr, pSccEditData->mId) != 0xffffffff;
+                u32 frame = isVoice ? uGUIBase::cReferenceUIIconComm::FIXF_VOICE : uGUIBase::cReferenceUIIconComm::FIXF_TMPPHRASE;
+                mSCCBtn[i].mIconComm.setCurrentFrame(frame);
+            } else {
+                mSCCBtn[i].mIconComm.setCurrentFrame(tblFixSCC[pSccEditData->mType]);
+            }
+            if (mSCCBtn[i].mpObjMsg) {
+                mSCCBtn[i].mpObjMsg->setAnalyzeTag(false);
+                setObjectMessage(mSCCBtn[i].mpObjMsg, getMsgSCC(pSccEditData, pData), 0, false);
+                if (pSccEditData->mState == sGUIExt::cSCM::SCMEDIT_STATE_EDIT) {
+                    mSCCBtn[i].mpObjMsg->setColor(sGUIExt::FONT_COLOR_SELECT);
+                } else if (pSccEditData->mState == sGUIExt::cSCM::SCMEDIT_STATE_DELETE) {
+                    mSCCBtn[i].mpObjMsg->setColor(sGUIExt::FONT_COLOR_ERROR);
+                } else {
+                    mSCCBtn[i].mpObjMsg->setColor(sGUIExt::FONT_COLOR_DEFAULT);
+                }
+                if (sInputManager::getInstance()->getCustomKeyOn(static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getSCCPadBtnType(i), 0)) {
+                    mSCCBtn[i].mpObjMsg->setColor(sGUIExt::FONT_COLOR_SELECT);
+                }
+            }
+        }
+    }
 }
 
 u32 uGUIActionPalette::getBtnIdFromPadBtn(sPadExt::PAD_BTN_TYPE btn, u32 uBitSkip) {
@@ -718,16 +830,7 @@ void uGUIActionPalette::setSeal(u32 index, bool isSeal) {
     }
 }
 
-__attribute__((weak)) void uGUIActionPalette::setupKeyIcon() {
-    DDON_STUB("uGUIActionPalette::setupKeyIcon")
-    /* stub */
-}
-
-inline uGUIActionPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIActionPalette::MyDTI uGUIActionPalette::DTI("uGUIActionPalette", &::uGUIBase::DTI, 10432ul, 0u, 0u);
-
-MtObject* uGUIActionPalette::MyDTI::newInstance() const {
-    return new (16u) uGUIActionPalette;
+const MtDTI& uGUIActionPalette::getDTI() const {
+    return uGUIActionPalette::DTI;
 }
 

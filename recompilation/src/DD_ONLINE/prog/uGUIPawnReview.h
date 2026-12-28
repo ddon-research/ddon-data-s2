@@ -208,6 +208,36 @@ inline void* uGUIPawnReview::operator new(size_t sz, void* p_addr) {
 #include "../../XFramework/cGUIInstance.h"
 #include "uUIMockUp.h"
 
+inline void uGUIPawnReview::feedbackItemSetComment(u8 feedbackType, u8 starNum, u8 commentNo) {
+    if (feedbackType >= mFeedbackItems.size()) {
+        return;
+    }
+    FeedbackItem& feedback_item = mFeedbackItems[feedbackType];
+    cGUIObjMessage* const obj_message = feedback_item.mpOBJ_msg_review_m_review;
+    if (obj_message == nullptr) {
+        return;
+    }
+    bool is_visible = false;
+    if (starNum >= 1 && starNum <= 5 && commentNo < 5) {
+        const MT_CTSTR comment = cGUIUtility::GetPawnFeedbackComment(this, feedbackType, starNum, commentNo);
+        if (comment != nullptr) {
+            setObjectMessage(obj_message, comment, 0, false);
+            is_visible = true;
+        }
+    }
+    obj_message->setVisible(is_visible);
+}
+
+inline void uGUIPawnReview::feedbackItemSetStarNum(u8 feedbackType, u8 starNum) {
+    FeedbackItem& feedback_item = mFeedbackItems[feedbackType];
+    for (u8 i = 0; i < starNum; i++) {
+        cGUIUtility::setCurrentFrame(feedback_item.mpOBJ_fix_star_f_stars[i], 0.0f, true);
+    }
+    for (u8 i = starNum; i < 5; i++) {
+        cGUIUtility::setCurrentFrame(feedback_item.mpOBJ_fix_star_f_stars[i], 1.0f, true);
+    }
+}
+
 inline MtAllocator* uGUIPawnReview::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPawnReview::DTI);
 }

@@ -21,6 +21,7 @@ class cJob04ShortChargeEnd;
 class cOcdInfo;
 class uBaseModel;
 class uDDOModel;
+class uHuman;
 class uShlBase;
 
 // Declarations
@@ -44,6 +45,7 @@ class cpJob04 : public cpJobBase
     friend class cJob04Custom04Shot;
     friend class cJob04Custom10Shot;
     friend class cJob04ShortChargeEnd;
+    friend class uHuman;
 public:
     enum CUSTOM_WORK_NORMAL_CURCLE_TYPE
     {
@@ -357,6 +359,52 @@ inline s32 cpJob04::getAirChantCount() const {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uHuman.h"
 
+inline void cpJob04::ReduceStamina(u32 index, u32 number) {
+    if (mpHuman->isMaster()) {
+        mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_JOB, index, number, false);
+    }
+}
+
+inline void cpJob04::addgeAirChantCount() {
+    mAirChantCount++;
+}
+
+inline u32 cpJob04::cheackGuardBit() {
+    u32 count = 0;
+    if (cheackIsLiveGuardBit(18)) {
+        count++;
+    }
+    if (cheackIsLiveGuardBit(19)) {
+        count++;
+    }
+    if (cheackIsLiveGuardBit(20)) {
+        count++;
+    }
+    if (cheackIsLiveGuardBit(21)) {
+        count++;
+    }
+    if (cheackIsLiveGuardBit(22)) {
+        count++;
+    }
+    return count;
+}
+
+inline void cpJob04::createCustomShiftCircle(const cpJob04::CIRCLE_PARAM& data) {
+    setCirclePartyAll(data.ShlGroup, data.ShiftShlIndex, 0);
+    setShiftBitFlg(data.FieldBit, true);
+}
+
+inline void cpJob04::createNormalShiftCircle(const cpJob04::CIRCLE_PARAM& data) {
+    setCirclePartyAll(data.ShlGroup, data.ShiftShlIndex, 0);
+    setShiftBitFlg(data.FieldBit, true);
+}
+
+inline void cpJob04::deleteCustomCircle(const cpJob04::CIRCLE_PARAM& data) {
+    mpHuman->setLimitedActInfo(data.BeginAct, false);
+    setFeildBitFlg(data.FieldBit, false);
+    mpHuman->addShlDeleteBit(data.DeleteBit);
+}
+
 inline void cpJob04::deleteCustomShiftCircle(const cpJob04::CIRCLE_PARAM& data) {
     mpHuman->addShlDeleteBit(data.ShiftDeleteBit);
     setShiftBitFlg(data.FieldBit, false);
@@ -374,8 +422,52 @@ inline void cpJob04::deleteNormalShiftCircle(const cpJob04::CIRCLE_PARAM& data) 
     setShiftBitFlg(data.FieldBit, false);
 }
 
+inline bool cpJob04::getIsCureSpot() const {
+    // unproven
+    return this->mIsCureSpot;
+}
+
+inline bool cpJob04::isAttackCircle() {
+    return checkFeildBitFlg(FIELD_TYPE_ATTACK);
+}
+
+inline bool cpJob04::isBlastOption() {
+    return checkFeildBitFlg(FIELD_TYPE_BLAST);
+}
+
+inline bool cpJob04::isDefenceCircle() {
+    return checkFeildBitFlg(FIELD_TYPE_DEFENCE);
+}
+
+inline bool cpJob04::isHealingCircle() {
+    return checkFeildBitFlg(FIELD_TYPE_HEAL);
+}
+
+inline bool cpJob04::isIronField() {
+    return checkFeildBitFlg(FIELD_TYPE_IRON);
+}
+
+inline bool cpJob04::isSaintgCircle() {
+    // unproven
+    return checkFeildBitFlg(FIELD_TYPE_SAINT);
+}
+
+inline bool cpJob04::isShiftHealingCircle() {
+    // unproven
+    return checkShiftBitFlg(FIELD_TYPE_HEAL);
+}
+
 inline bool cpJob04::isSoulFull() {
     return checkFeildBitFlg(FIELD_TYPE_SOUL);
+}
+
+inline void cpJob04::seBothBitFlg(u32 bit, bool flg) {
+    mShiftFlgs = (bit | mShiftFlgs) ^ (!flg ? bit : 0u);
+    mCircleFlgs = (bit | mCircleFlgs) ^ (!flg ? bit : 0u);
+}
+
+inline void cpJob04::setIsShortChargeFlg(bool flg) {
+    mIsShortCharge = flg;
 }
 
 inline void cpJob04::setShiftBitFlg(u32 bit, bool flg) {

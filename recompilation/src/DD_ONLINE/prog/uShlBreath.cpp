@@ -36,16 +36,100 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamBreath::getDTI() const {
-    return cShlParamBreath::DTI;
-}
-
 inline void cShlParamBreath::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamBreath::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamBreath::getShlDTI() const {
-    return uShlBreath::DTI;
+MtObject* uShlBreath::MyDTI::newInstance() const {
+    return new (16u) uShlBreath;
+}
+
+MtObject* cShlParamBreath::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cShlParamBreath::DTI)->memAlloc(sizeof(cShlParamBreath), 16u, cShlParamBreath::DTI.getID())) cShlParamBreath;
+}
+
+uShlBreath::~uShlBreath() {
+    if (mpEpvHitHandle == nullptr) {
+        return;
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEpvHitHandle, 2u);
+    mpEpvHitHandle = nullptr;
+}
+
+__attribute__((weak)) void uShlBreath::setup() {
+    DDON_STUB("uShlBreath::setup")
+    /* stub */
+}
+
+__attribute__((weak)) void uShlBreath::updateCollision() {
+    DDON_STUB("uShlBreath::updateCollision")
+    /* stub */
+}
+
+void uShlBreath::initSub() {
+    this->uShlBase::initSub();
+}
+
+void uShlBreath::updateEfcHandle() {
+    this->uShlBase::updateEfcHandle();
+    if (mpEpvHitHandle == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEpvHitHandle)) {
+        return;
+    }
+    mpEpvHitHandle->mpOwner = nullptr;
+    mpEpvHitHandle = nullptr;
+}
+
+void uShlBreath::updateSub() {
+    if (isDie()) {
+        kill();
+        return;
+    }
+    mShlMoveDir = getWorldMatrix(-1).m[2];
+    updateCollision();
+    checkScr();
+    mLookPos = mPos;
+}
+
+void uShlBreath::checkScr() {
+    if (getShlParam()->dieFlag & 4) {
+        MtVector3 vec = mPos - mOldPos;
+        bool isCheck = true;
+        if (isCheck && vec.lengthSq() > FLT_EPSILON) {
+            sCollision::TriangleInfo info;
+            if (isCollisionWall(info, mPos, mOldPos, nullptr)) {
+                mHitResultFlag = HIT_RESULT_SCR;
+                MtVector3 newPos = MtVector3(info.hit_plane.normal) + info.hit_pos;
+                mOldPos += newPos - mPos;
+                mPos = mHitPos = newPos;
+                mHitNormal = info.hit_plane.normal;
+                if (info.getAttribute() & sCollisionExt::SCR_FILTER_PAWNTHROUGH) {
+                    if (mLandMaterialFlag & 2) {
+                        mHitResultFlag |= HIT_RESULT_WATER;
+                    }
+                }
+            }
+        }
+    }
+}
+
+u32 uShlBreath::getCollisionIndex() const {
+    return 0;
+}
+
+void uShlBreath::kill() {
+    getObjCollisionPtr()->killNodeAll();
+    if (mpEpvHitHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEpvHitHandle, 4u);
+        mpEpvHitHandle = nullptr;
+    }
+    this->uShlBase::kill();
+}
+
+void uShlBreath::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    this->uShlBase::applyWorldOffset(offset, absolute_offset);
 }
 
 void cShlParamBreath::createProperty(MtPropertyList& s) {
@@ -86,6 +170,14 @@ void cShlParamBreath::createPropertySE(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "seNoHitSlowStop", &seNoHitSlowStop, 0u, 0u);
 }
 
+const MtDTI& cShlParamBreath::getDTI() const {
+    return cShlParamBreath::DTI;
+}
+
+MtDTI& cShlParamBreath::getShlDTI() const {
+    return uShlBreath::DTI;
+}
+
 void cShlParamBreath::copy(const cShlParamBase* pParamBase) {
     cShlParamBase::copy(pParamBase);
     const cShlParamBreath* pParam = static_cast<const cShlParamBreath*>(pParamBase);
@@ -113,94 +205,8 @@ void cShlParamBreath::copy(const cShlParamBase* pParamBase) {
     mNoneLockOnShopType = pParam->mNoneLockOnShopType;
 }
 
-MtObject* cShlParamBreath::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamBreath::DTI)->memAlloc(sizeof(cShlParamBreath), 16u, cShlParamBreath::DTI.getID())) cShlParamBreath;
-}
-
 const MtDTI& uShlBreath::getDTI() const {
     return uShlBreath::DTI;
-}
-
-uShlBreath::~uShlBreath() {
-    if (mpEpvHitHandle == nullptr) {
-        return;
-    }
-    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEpvHitHandle, 2u);
-    mpEpvHitHandle = nullptr;
-}
-
-__attribute__((weak)) void uShlBreath::setup() {
-    DDON_STUB("uShlBreath::setup")
-    /* stub */
-}
-
-void uShlBreath::initSub() {
-    this->uShlBase::initSub();
-}
-
-__attribute__((weak)) void uShlBreath::updateSub() {
-    DDON_STUB("uShlBreath::updateSub")
-    /* stub */
-}
-
-void uShlBreath::kill() {
-    getObjCollisionPtr()->killNodeAll();
-    if (mpEpvHitHandle != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEpvHitHandle, 4u);
-        mpEpvHitHandle = nullptr;
-    }
-    this->uShlBase::kill();
-}
-
-void uShlBreath::updateEfcHandle() {
-    this->uShlBase::updateEfcHandle();
-    if (mpEpvHitHandle == nullptr) {
-        return;
-    }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEpvHitHandle)) {
-        return;
-    }
-    mpEpvHitHandle->mpOwner = nullptr;
-    mpEpvHitHandle = nullptr;
-}
-
-u32 uShlBreath::getCollisionIndex() const {
-    return 0;
-}
-
-void uShlBreath::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    this->uShlBase::applyWorldOffset(offset, absolute_offset);
-}
-
-__attribute__((weak)) void uShlBreath::updateCollision() {
-    DDON_STUB("uShlBreath::updateCollision")
-    /* stub */
-}
-
-void uShlBreath::checkScr() {
-    if (getShlParam()->dieFlag & 4) {
-        MtVector3 vec = mPos - mOldPos;
-        bool isCheck = true;
-        if (isCheck && vec.lengthSq() > FLT_EPSILON) {
-            sCollision::TriangleInfo info;
-            if (isCollisionWall(info, mPos, mOldPos, nullptr)) {
-                mHitResultFlag = HIT_RESULT_SCR;
-                MtVector3 newPos = MtVector3(info.hit_plane.normal) + info.hit_pos;
-                mOldPos += newPos - mPos;
-                mPos = mHitPos = newPos;
-                mHitNormal = info.hit_plane.normal;
-                if (info.getAttribute() & sCollisionExt::SCR_FILTER_PAWNTHROUGH) {
-                    if (mLandMaterialFlag & 2) {
-                        mHitResultFlag |= HIT_RESULT_WATER;
-                    }
-                }
-            }
-        }
-    }
-}
-
-MtObject* uShlBreath::MyDTI::newInstance() const {
-    return new (16u) uShlBreath;
 }
 
 inline uShlBreath::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

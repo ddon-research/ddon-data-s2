@@ -26,15 +26,18 @@ using __int32_t = int;
 using int32_t = __int32_t;
 extern "C" int32_t sceAppContentTemporaryDataMount2(SceAppContentTemporaryDataOption, SceAppContentMountPoint*);
 
-const MtDTI& sFile::getDTI() const {
-    return sFile::DTI;
+inline sFile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sFile::MyDTI sFile::DTI("sFile", &::cSystem::DTI, 128ul, 0u, 0u);
+
+sFile* sFile::mpInstance;
+
+MtObject* sFile::MyDTI::newInstance() const {
+    return new (16u) sFile("TEST00000");
 }
 
 void* sFile::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sFile::DTI)->memAlloc(sz, align, sFile::DTI.mID);
-}
-
-sFile::~sFile() {
 }
 
 bool sFile::mountTemp() {
@@ -52,6 +55,18 @@ bool sFile::mountTemp() {
     return true;
 }
 
+sFile::~sFile() {
+}
+
+void sFile::createProperty(MtPropertyList& s) {
+    this->cSystem::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "Export Logs", static_cast<MT_MFUNC>(&::sFile::exportLogs), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Format /download0", static_cast<MT_MFUNC>(&::sFile::formatDownload), 0u);
+}
+
+void sFile::exportLogs() {
+}
+
 void sFile::formatDownload() {
     if (mDownloadMount) {
         SceAppContentMountPoint mountPoint;
@@ -61,20 +76,6 @@ void sFile::formatDownload() {
             getDownloadFreeSize();
         }
     }
-}
-
-__attribute__((weak)) void sFile::getDriveType(MT_CTSTR path, MtFile::DRIVETYPE& dst_dtype, u32& dst_srcprefixoffset, MT_STR dest_nativemountprefix) {
-    DDON_STUB("sFile::getDriveType")
-    /* stub */
-}
-
-void sFile::createProperty(MtPropertyList& s) {
-    this->cSystem::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "Export Logs", static_cast<MT_MFUNC>(&::sFile::exportLogs), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Format /download0", static_cast<MT_MFUNC>(&::sFile::formatDownload), 10u);
-}
-
-void sFile::exportLogs() {
 }
 
 bool sFile::isDownloadFile(MT_CTSTR path) {
@@ -102,16 +103,6 @@ bool sFile::isDownloadFile(MT_CTSTR path) {
         }
     }
     return ret;
-}
-
-inline sFile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sFile::MyDTI sFile::DTI("sFile", &::cSystem::DTI, 128ul, 0u, 0u);
-
-sFile* sFile::mpInstance;
-
-MtObject* sFile::MyDTI::newInstance() const {
-    return new (16u) sFile("TEST00000");
 }
 
 sFile::RealPath::RealPath(MT_CTSTR path) {
@@ -146,6 +137,15 @@ sFile::RealPath::RealPath(MT_CTSTR path) {
     if (hasDuplicatedBackslash) {
         mPath[0] = '\0';
     }
+}
+
+__attribute__((weak)) void sFile::getDriveType(MT_CTSTR path, MtFile::DRIVETYPE& dst_dtype, u32& dst_srcprefixoffset, MT_STR dest_nativemountprefix) {
+    DDON_STUB("sFile::getDriveType")
+    /* stub */
+}
+
+const MtDTI& sFile::getDTI() const {
+    return sFile::DTI;
 }
 
 inline size_t sFile::getDownloadFreeSize() {

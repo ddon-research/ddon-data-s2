@@ -26,14 +26,9 @@
 #define DDON_STUB(name)
 #endif
 
-void MtNetCore::onGuideInviteAccepted(s32 user_index, void* data_ptr) {
-    if (MtNetMediator::mpInstance != nullptr) {
-        MtNetMediator::mpInstance->acceptNpInvitation(static_cast<SceNpSessionInvitationEventParam*>(data_ptr));
-    }
-}
+MtNetCore* MtNetCore::mpInstance;
 
-void MtNetCore::onGuideAppShutdown() {
-}
+MtNetContext* MtNetCore::mpContext[4];
 
 MtNetCore::MtNetCore(void* param) {
     mpInstance = this;
@@ -42,6 +37,11 @@ MtNetCore::MtNetCore(void* param) {
     new (16u) MtNetServiceError;
     new (16u) MtNetAchievement;
     nativeConstructor(param);
+}
+
+__attribute__((weak)) void MtNetCore::nativeConstructor(void* param) {
+    DDON_STUB("MtNetCore::nativeConstructor")
+    /* stub */
 }
 
 MtNetCore::~MtNetCore() {
@@ -60,6 +60,11 @@ MtNetCore::~MtNetCore() {
         delete MtNetServiceError::getInstance();
     }
     mpInstance = nullptr;
+}
+
+__attribute__((weak)) void MtNetCore::nativeDestructor() {
+    DDON_STUB("MtNetCore::nativeDestructor")
+    /* stub */
 }
 
 void MtNetCore::createProperty(MtPropertyList& s) {
@@ -162,9 +167,43 @@ void MtNetCore::removeContext(MtNetContext* context) {
     }
 }
 
-__attribute__((weak)) void MtNetCore::move() {
-    DDON_STUB("MtNetCore::move")
-    /* stub */
+void MtNetCore::move() {
+    MtNetTime::getInstance()->updateTime();
+    if (MtNetAchievement::getInstance() != nullptr) {
+        MtNetAchievement::getInstance()->move();
+    }
+    nativeMove();
+}
+
+void MtNetCore::nativeMove() {
+    s32 ret;
+    ret = ::sceNetCtlCheckCallback();
+    if (!MtNetMediator::getInstance()->getInitParam().mIsHttpClientDisuse ||
+        !MtNetMediator::getInstance()->getInitParam().mIsPsPlusDisuse ||
+        !MtNetMediator::getInstance()->getInitParam().mIsPsnTicketDisuse ||
+        !MtNetMediator::getInstance()->getInitParam().mIsPsnFriendDisuse ||
+        !MtNetMediator::getInstance()->getInitParam().mIsPsnPresenceDisuse ||
+        !MtNetMediator::getInstance()->getInitParam().mIsPsnMatchingDisuse ||
+        !MtNetMediator::getInstance()->getInitParam().mIsPsnRankingDisuse ||
+        !MtNetMediator::getInstance()->getInitParam().mIsPsnTitleStorageDisuse ||
+        !MtNetMediator::getInstance()->getInitParam().mIsPsnUserStorageDisuse ||
+        !MtNetMediator::getInstance()->getInitParam().mIsPsnEntitlementDisuse) {
+        // workaround
+        extern int elf_sceNpCheckCallback() __asm__("sceNpCheckCallback");
+        ret = elf_sceNpCheckCallback();
+    }
+    if (MtNetMediator::getInstance() != nullptr) {
+        MtNetMediator::getInstance()->move();
+    }
+    if (!MtNetMediator::getInstance()->getInitParam().mIsPsnMatchingDisuse) {
+        MtNetMediator::getInstance()->signalNpMatchSema();
+        MtNetMediator::getInstance()->waitNpMatchSema();
+    }
+    if (!MtNetMediator::getInstance()->getInitParam().mIsPsnPartyDisuse) {
+        // workaround
+        extern int elf_sceNpPartyCheckCallback() __asm__("sceNpPartyCheckCallback");
+        elf_sceNpPartyCheckCallback();
+    }
 }
 
 void MtNetCore::reset() {
@@ -186,39 +225,13 @@ void MtNetCore::reset() {
     }
 }
 
-MtNetContext* MtNetCore::newContext(s32 user_index, s32 service, u32 service_option) {
-    if (service == 21) {
-        return new (16u) MtNet::PS4Psn::Context(user_index);
-    } else {
-        return nullptr;
+void MtNetCore::onGuideInviteAccepted(s32 user_index, void* data_ptr) {
+    if (MtNetMediator::mpInstance != nullptr) {
+        MtNetMediator::mpInstance->acceptNpInvitation(static_cast<SceNpSessionInvitationEventParam*>(data_ptr));
     }
 }
 
-MtNetSocket* MtNetCore::newSocket(s32 socket_lib, s32 socket_type, u32 socket_option) {
-    if (socket_lib == 8) {
-        return new (16u) MtNet::PS4Psn::Socket(socket_type, socket_option);
-    } else {
-        return nullptr;
-    }
-}
-
-MtNetRanking* MtNetCore::newRanking(MtNetContext* context) {
-    return new (16u) MtNetRanking(context);
-}
-
-__attribute__((weak)) void MtNetCore::nativeConstructor(void* param) {
-    DDON_STUB("MtNetCore::nativeConstructor")
-    /* stub */
-}
-
-__attribute__((weak)) void MtNetCore::nativeDestructor() {
-    DDON_STUB("MtNetCore::nativeDestructor")
-    /* stub */
-}
-
-__attribute__((weak)) void MtNetCore::nativeMove() {
-    DDON_STUB("MtNetCore::nativeMove")
-    /* stub */
+void MtNetCore::onGuideAppShutdown() {
 }
 
 void MtNetCore::netCtlCallback(int event_type, void* arg_ptr) {
@@ -276,12 +289,56 @@ void MtNetCore::npMatchContextCallback(SceNpMatching2ContextId context_id, SceNp
     (MtNetMediator::mpInstance)->MtNetMediator::setNpMatchContextEvent(context_id, event_id, event_cause, error_code);
 }
 
-__attribute__((weak)) void MtNetCore::npPartyRoomCallback(SceNpPartyRoomEventType event_type, const void* data_ptr, void* arg_ptr) {
-    DDON_STUB("MtNetCore::npPartyRoomCallback")
-    /* stub */
+void MtNetCore::npPartyRoomCallback(SceNpPartyRoomEventType event_type, const void* data_ptr, void* arg_ptr) {
+    switch (event_type) {
+    case 1: {
+        const SceNpPartyJoinedInfo* info_ptr = static_cast<const SceNpPartyJoinedInfo*>(data_ptr);
+        MtNetMediator::getInstance()->addPartyLocalUser(*info_ptr);
+        break;
+    }
+    case 2: {
+        const SceNpPartyMemberInfo* info_ptr = static_cast<const SceNpPartyMemberInfo*>(data_ptr);
+        MtNetMediator::getInstance()->addPartyRemoteUser(*info_ptr);
+        break;
+    }
+    case 3: {
+        const SceNpPartyMemberInfo* info_ptr = static_cast<const SceNpPartyMemberInfo*>(data_ptr);
+        MtNetMediator::getInstance()->removePartyRemoteUser(*info_ptr);
+        break;
+    }
+    case 4: {
+        const SceNpPartyRoomLeftInfo* info_ptr = static_cast<const SceNpPartyRoomLeftInfo*>(data_ptr);
+        MtNetMediator::getInstance()->removePartyLocalUser(*info_ptr);
+        break;
+    }
+    case 5:
+    case 6:
+        break;
+    case 7: {
+        const SceNpPartyMemberInfo* info_ptr = static_cast<const SceNpPartyMemberInfo*>(data_ptr);
+        MtNetMediator::getInstance()->changePartyLeader(*info_ptr);
+        break;
+    }
+    }
 }
 
-MtNetCore* MtNetCore::mpInstance;
+MtNetContext* MtNetCore::newContext(s32 user_index, s32 service, u32 service_option) {
+    if (service == 21) {
+        return new (16u) MtNet::PS4Psn::Context(user_index);
+    } else {
+        return nullptr;
+    }
+}
 
-MtNetContext* MtNetCore::mpContext[4];
+MtNetSocket* MtNetCore::newSocket(s32 socket_lib, s32 socket_type, u32 socket_option) {
+    if (socket_lib == 8) {
+        return new (16u) MtNet::PS4Psn::Socket(socket_type, socket_option);
+    } else {
+        return nullptr;
+    }
+}
+
+MtNetRanking* MtNetCore::newRanking(MtNetContext* context) {
+    return new (16u) MtNetRanking(context);
+}
 

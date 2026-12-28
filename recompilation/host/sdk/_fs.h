@@ -2,11 +2,12 @@
 // (MtFile's seek, write and truncate), spelled as the SDK does (C linkage).
 // The definitions are the host's, on the host's file descriptors. Its read,
 // open, stat, unlink and close have none, so a program's link traps each by
-// name. `sceKernelCheckReachability` (sFile) and `sceKernelMkdir` (MtFile)
-// have none either. The flags are SDK 2.500's numbers, not the host's, and
-// `SceKernelMode` is the PS4's 16-bit `mode_t`. `SCE_KERNEL_S_IRWXU` is the
-// value that the SDK's expression over `<sys/stat.h>`'s bits has. `SCE_OK` is
-// `<sceerror.h>`'s, which the SDK's own headers bring with this one.
+// name. `sceKernelCheckReachability` (sFile), `sceKernelRename`,
+// `sceKernelMkdir` and `sceKernelRmdir` (MtFile) have none either. The flags are SDK 2.500's
+// numbers, not the host's, and `SceKernelMode` is the PS4's 16-bit `mode_t`.
+// `SCE_KERNEL_S_IRWXU` is the value that the SDK's expression over
+// `<sys/stat.h>`'s bits has. `SCE_OK` is `<sceerror.h>`'s, which the SDK's own
+// headers bring with this one.
 #pragma once
 
 #include <sys/stat.h>
@@ -38,5 +39,7 @@ ssize_t sceKernelWrite(int d, const void* buf, size_t nbytes);
 int sceKernelClose(int d);
 int sceKernelFtruncate(int fd, off_t length);
 int sceKernelCheckReachability(const char* path);
+int sceKernelRename(const char* from, const char* to);
 int sceKernelMkdir(const char* path, SceKernelMode mode);
+int sceKernelRmdir(const char* path);
 }

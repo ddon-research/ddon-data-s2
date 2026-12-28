@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEnemyMaterial::getDTI() const {
-    return cpEnemyMaterial::DTI;
+inline cpEnemyMaterial::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEnemyMaterial::MyDTI cpEnemyMaterial::DTI("cpEnemyMaterial", &::cpComponent::DTI, 88ul, 0u, 0u);
+
+MtObject* cpEnemyMaterial::MyDTI::newInstance() const {
+    return new (16u) cpEnemyMaterial;
 }
 
 void* cpEnemyMaterial::operator new(size_t sz, u32 align) {
@@ -45,6 +49,17 @@ void cpEnemyMaterial::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
+void cpEnemyMaterial::playResTableIdx(u32 idx) {
+    if (mpEnemyMaterialTableRes) {
+        for (u32 i = 0; i < mpEnemyMaterialTableRes->getDataNum(); i++) {
+            cEnemyMaterialTable* pResData = mpEnemyMaterialTableRes->getData(i);
+            if (pResData && pResData->mIdx == idx) {
+                play(pResData);
+            }
+        }
+    }
+}
+
 void cpEnemyMaterial::setResource(rEnemyMaterialTable* pRes) {
     if (pRes == nullptr) {
         return;
@@ -57,16 +72,7 @@ void cpEnemyMaterial::setResource(rEnemyMaterialTable* pRes) {
     pRes->addRef();
 }
 
-__attribute__((weak)) void cpEnemyMaterial::playResTableIdx(u32 idx) {
-    DDON_STUB("cpEnemyMaterial::playResTableIdx")
-    /* stub */
-}
-
-inline cpEnemyMaterial::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEnemyMaterial::MyDTI cpEnemyMaterial::DTI("cpEnemyMaterial", &::cpComponent::DTI, 88ul, 0u, 0u);
-
-MtObject* cpEnemyMaterial::MyDTI::newInstance() const {
-    return new (16u) cpEnemyMaterial;
+const MtDTI& cpEnemyMaterial::getDTI() const {
+    return cpEnemyMaterial::DTI;
 }
 

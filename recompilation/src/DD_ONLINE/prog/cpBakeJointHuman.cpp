@@ -24,6 +24,7 @@
 #include "../../XFramework/rMotionList.h"
 #include "sArchiveManager.h"
 #include "sBakingJointOrder.h"
+#include "uArmor.h"
 #include "../../XFramework/uBaseModel.h"
 #include "uDDOActorModel.h"
 #include "uDDOActorModelPl.h"
@@ -34,8 +35,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpBakeJointHuman::getDTI() const {
-    return cpBakeJointHuman::DTI;
+inline cpBakeJointHuman::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpBakeJointHuman::MyDTI cpBakeJointHuman::DTI("cpBakeJointHuman", &::cpBakeJoint::DTI, 17632ul, 0u, 0u);
+
+MtObject* cpBakeJointHuman::MyDTI::newInstance() const {
+    return new (16u) cpBakeJointHuman;
 }
 
 void* cpBakeJointHuman::operator new(size_t sz, u32 align) {
@@ -56,19 +61,19 @@ cpBakeJointHuman::~cpBakeJointHuman() {
     mpResource = nullptr;
 }
 
-void cpBakeJointHuman::setup() {
-    this->cpBakeJoint::setup();
+void cpBakeJointHuman::setupComponentPtr() {
 }
 
-void cpBakeJointHuman::upadatePtr() {
-    this->cpComponent::updatePtr();
+void cpBakeJointHuman::setup() {
+    this->cpBakeJoint::setup();
 }
 
 void cpBakeJointHuman::setOwner(MtObject* pOwner) {
     this->cpBakeJoint::setOwner(pOwner);
 }
 
-void cpBakeJointHuman::setupComponentPtr() {
+void cpBakeJointHuman::upadatePtr() {
+    this->cpComponent::updatePtr();
 }
 
 void cpBakeJointHuman::createProperty(MtPropertyList& s) {
@@ -94,9 +99,174 @@ bool cpBakeJointHuman::initBake() {
     }
 }
 
-__attribute__((weak)) bool cpBakeJointHuman::initBake(u32 type) {
-    DDON_STUB("cpBakeJointHuman::initBake")
-    return {};
+bool cpBakeJointHuman::initBake(u32 type) {
+    if (mpModel) {
+        if (!mpModel->getModel()) {
+            return false;
+        }
+        cpCharacterEdit* pEdit = nullptr;
+        if (mpModel->isKindOf(uHuman::DTI)) {
+            pEdit = static_cast<uHuman*>(mpModel)->mpCharacterEdit;
+        } else if (mpModel->isKindOf(uDDOActorModelPl::DTI)) {
+            pEdit = static_cast<uDDOActorModelPl*>(mpModel)->mpCharacterEdit;
+        }
+        if (pEdit && pEdit->isLoading()) {
+            return false;
+        }
+        if (--mTimer > 0) {
+            return false;
+        }
+        mTimer = 0;
+    }
+    mBakeType = type;
+    rBakeJoint* pRes = nullptr;
+    switch (mBakeRequestType) {
+    case 0:
+        releaseBake();
+        return false;
+    case 7:
+        pRes = static_cast<rBakeJoint*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_BAKE_INGAME_LOW_BJT", 1, false));
+        break;
+    case 8:
+        pRes = static_cast<rBakeJoint*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_BAKE_INGAME_NPC_BJT", 1, false));
+        break;
+    case 9:
+        pRes = static_cast<rBakeJoint*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_BAKE_EVENT_LOW_BJT", 1, false));
+        break;
+    case 10:
+        pRes = static_cast<rBakeJoint*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_BAKE_EVENT_HIGH_BJT", 1, false));
+        break;
+    }
+    if (pRes) {
+        setResource(pRes);
+        pRes->release();
+    }
+    if (!getResource()) {
+        return false;
+    }
+    mBakeType = mBakeRequestType;
+    sBakingJointOrder::getInstance()->addBakeQueue(mHandle, mpModel, this);
+    sBakingJointOrder::getInstance()->setBakeModel(mHandle, mpModel->getModel());
+    rModel* armor_model[17];
+    u32 armor_model_num = 0;
+    cpEquip* pEquip = nullptr;
+    if (mpModel->isKindOf(uHuman::DTI)) {
+        pEquip = static_cast<uHuman*>(mpModel)->mpEquip;
+    } else if (mpModel->isKindOf(uDDOActorModelPl::DTI)) {
+        pEquip = static_cast<uDDOActorModelPl*>(mpModel)->mpEquip;
+    }
+    if (pEquip) {
+        rModel* pMod;
+        if (pEquip->getHair() && !pEquip->getHair()->mpDwmRes) {
+            cpEquip::cEquipInfo* pEquipInfo = &pEquip->mHair;
+            pMod = pEquipInfo->mpModelRes;
+            if (pMod) {
+                pMod->addRef();
+                armor_model[armor_model_num] = pMod;
+                pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOLID;
+                pEquipInfo->mBakeIndex = armor_model_num;
+                pEquipInfo->mBakeHandle = mHandle;
+                armor_model_num++;
+            }
+        }
+        if (pEquip->getBeard() && !pEquip->getBeard()->mpDwmRes) {
+            cpEquip::cEquipInfo* pEquipInfo = pEquip->getBeardInfo();
+            pMod = pEquipInfo->mpModelRes;
+            if (pMod) {
+                pMod->addRef();
+                armor_model[armor_model_num] = pMod;
+                pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOLID;
+                pEquipInfo->mBakeIndex = armor_model_num;
+                pEquipInfo->mBakeHandle = mHandle;
+                armor_model_num++;
+            }
+        }
+        for (u32 i = 0; i < 7; i++) {
+            if (pEquip->getArmor(i) && !pEquip->getArmor(i)->mpDwmRes) {
+                cpEquip::cEquipInfo* pEquipInfo = &pEquip->mArmor[i];
+                pMod = pEquipInfo->mpModelRes;
+                if (pMod) {
+                    pMod->addRef();
+                    armor_model[armor_model_num] = pMod;
+                    pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOLID;
+                    pEquipInfo->mBakeIndex = armor_model_num;
+                    pEquipInfo->mBakeHandle = mHandle;
+                    armor_model_num++;
+                }
+            }
+        }
+        if (pEquip->getMakeup()) {
+            cpEquip::cEquipInfo* pEquipInfo = pEquip->getMakeupInfo();
+            pMod = pEquipInfo->mpModelRes;
+            if (pMod) {
+                pMod->addRef(); armor_model[armor_model_num] = pMod;
+                pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOLID; pEquipInfo->mBakeIndex = armor_model_num; pEquipInfo->mBakeHandle = mHandle; armor_model_num++;
+            }
+        }
+        if (pEquip->getUnderwear()) {
+            cpEquip::cEquipInfo* pEquipInfo = &pEquip->mUnderwear;
+            pMod = pEquipInfo->mpModelRes;
+            if (pMod) {
+                pMod->addRef(); armor_model[armor_model_num] = pMod;
+                pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOLID; pEquipInfo->mBakeIndex = armor_model_num; pEquipInfo->mBakeHandle = mHandle; armor_model_num++;
+            }
+        }
+        if (pEquip->getUnderwear2()) {
+            cpEquip::cEquipInfo* pEquipInfo = &pEquip->mUnderwear2;
+            pMod = pEquipInfo->mpModelRes;
+            if (pMod) {
+                pMod->addRef(); armor_model[armor_model_num] = pMod;
+                pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOLID; pEquipInfo->mBakeIndex = armor_model_num; pEquipInfo->mBakeHandle = mHandle; armor_model_num++;
+            }
+        }
+        if (pEquip->getWeapon(0) && pEquip->getWeaponInfo(0)->mWepCategory == nWeapon::GUN) {
+            cpEquip::cEquipInfo* pEquipInfo = pEquip->getWeaponInfo(0);
+            pMod = pEquipInfo->mpModelRes;
+            if (pMod) {
+                pMod->addRef(); armor_model[armor_model_num] = pMod;
+                pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOLID; pEquipInfo->mBakeIndex = armor_model_num; pEquipInfo->mBakeHandle = mHandle; armor_model_num++;
+            }
+        }
+    }
+    sBakingJointOrder::getInstance()->setBakeSolidModels(mHandle, mpModel, armor_model, armor_model_num);
+    for (u32 i = 0; i < armor_model_num; i++) {
+        if (armor_model[i]) { armor_model[i]->release(); armor_model[i] = nullptr; }
+    }
+    armor_model_num = 0;
+    if (pEquip) {
+        rModel* pMod;
+        if (pEquip->getHair() && pEquip->getHair()->mpDwmRes) {
+            cpEquip::cEquipInfo* pEquipInfo = &pEquip->mHair;
+            pMod = pEquipInfo->mpModelRes;
+            if (pMod) {
+                pMod->addRef(); armor_model[armor_model_num] = pMod;
+                pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOFT; pEquipInfo->mBakeIndex = armor_model_num; pEquipInfo->mBakeHandle = mHandle; armor_model_num++;
+            }
+        }
+        if (pEquip->getBeard() && pEquip->getBeard()->mpDwmRes) {
+            cpEquip::cEquipInfo* pEquipInfo = pEquip->getBeardInfo();
+            pMod = pEquipInfo->mpModelRes;
+            if (pMod) {
+                pMod->addRef(); armor_model[armor_model_num] = pMod;
+                pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOFT; pEquipInfo->mBakeIndex = armor_model_num; pEquipInfo->mBakeHandle = mHandle; armor_model_num++;
+            }
+        }
+        for (u32 i = 0; i < 7; i++) {
+            if (pEquip->getArmor(i) && pEquip->getArmor(i)->mpDwmRes) {
+                cpEquip::cEquipInfo* pEquipInfo = &pEquip->mArmor[i];
+                pMod = pEquipInfo->mpModelRes;
+                if (pMod) {
+                    pMod->addRef(); armor_model[armor_model_num] = pMod;
+                    pEquipInfo->mBakeType = cpEquip::BAKE_TYPE_SOFT; pEquipInfo->mBakeIndex = armor_model_num; pEquipInfo->mBakeHandle = mHandle; armor_model_num++;
+                }
+            }
+        }
+    }
+    sBakingJointOrder::getInstance()->setBakeSoftModels(mHandle, mpModel, armor_model, armor_model_num);
+    for (u32 i = 0; i < armor_model_num; i++) {
+        if (armor_model[i]) { armor_model[i]->release(); armor_model[i] = nullptr; }
+    }
+    return true;
 }
 
 void cpBakeJointHuman::setBakeMotion(uModel* pBuildModel) {
@@ -233,11 +403,7 @@ bool cpBakeJointHuman::setOriginalEnvelope() {
     }
 }
 
-inline cpBakeJointHuman::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpBakeJointHuman::MyDTI cpBakeJointHuman::DTI("cpBakeJointHuman", &::cpBakeJoint::DTI, 17632ul, 0u, 0u);
-
-MtObject* cpBakeJointHuman::MyDTI::newInstance() const {
-    return new (16u) cpBakeJointHuman;
+const MtDTI& cpBakeJointHuman::getDTI() const {
+    return cpBakeJointHuman::DTI;
 }
 

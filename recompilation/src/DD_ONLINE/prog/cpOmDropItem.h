@@ -101,6 +101,29 @@ inline void* cpOmDropItem::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sSetManager.h"
+
+inline u32 cpOmDropItem::getDropStatus() {
+    if (mpModel != nullptr) {
+        return mpModel->mOmComp.mpOmControl->mLot.mListStat;
+    }
+    return 0;
+}
+
+inline cGatherItemList* cpOmDropItem::getGatherItemList() {
+    return &mGatherItem;
+}
+
+inline void cpOmDropItem::setDropStatus(u32 status) {
+    if (mpModel != nullptr) {
+        mpModel->mOmComp.mpOmControl->mLot.mListStat = status;
+    }
+    sSetManager::getInstance()->setDropItemStatus(mDropGroupId, mDropPosId, status);
+}
+
+inline void cpOmDropItem::setItemGetList(const GatheringItemElementVec& list) {
+    mGatherItem.setItemGetList(list);
+}
 
 inline MtAllocator* cpOmDropItem::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmDropItem::DTI);

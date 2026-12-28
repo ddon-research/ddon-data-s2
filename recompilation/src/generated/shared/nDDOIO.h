@@ -226,6 +226,11 @@ inline void nDDOIO::readData(MtDataReader& r, MT_STR data, u32 buf) {
     r.readString(data, buf);
 }
 
+inline void nDDOIO::readData(MtDataReader& r, s8& data) {
+    // unproven
+    data = r.readS8();
+}
+
 inline void nDDOIO::readDataArray(MtDataReader& r, u32* data, u32 bufNum) {
     u32 num;
     nDDOIO::readData(r, num);

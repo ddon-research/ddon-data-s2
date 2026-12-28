@@ -349,6 +349,7 @@ inline uGUICaplinkTrophyReceive::cListInfo::cListInfo() : uGUIBase::cScrollListI
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUISystemMsg.h"
 
 inline u32 uGUICaplinkTrophyReceive::getItemId(s32 type, s32 id) {
     switch (type) {
@@ -382,6 +383,41 @@ inline u32 uGUICaplinkTrophyReceive::getItemIdFromWalletPointType(s32 type) {
         default:
             return 0;
     }
+}
+
+inline uGUICaplinkTrophyReceive::cListInfo* uGUICaplinkTrophyReceive::getListInfo() {
+    return getListInfo(mList.mListCtrl.getListPos());
+}
+
+inline uGUICaplinkTrophyReceive::cListInfo* uGUICaplinkTrophyReceive::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline void uGUICaplinkTrophyReceive::updateNotice() {
+    if (mpSystemMsg == nullptr || mpSystemMsg->getResult() == RESULT_EXIT) {
+        if (mpSystemMsg != nullptr) {
+            mpSystemMsg->exitGUI();
+        }
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+        mList.mListCtrl.setupAllItem();
+        setFlowId(FLOW_LIST, false);
+    }
+}
+
+inline uGUICaplinkTrophyReceive::stDetail::stDetail() : mpInstNullReward(nullptr), mpInstAnimStamp(nullptr), mpObjMsgTrophyName(nullptr), mpObjMsgDifficulty(nullptr), mpObjMsgCaptionTitle(nullptr), mpObjMsgCaption(nullptr), mpObjMsgReward(nullptr), mpObjMsgPeriod(nullptr), mpObjTexCaptionBG(nullptr), mpObjTexCaptionBottom(nullptr), mTopOffset(0.0f), mCaptionBGDefaultSize(0.0f), mCaptionBottomDefaultPos(0.0f) {
+    for (u32 i = 0; i < 10; i++) {
+        mpInstAnimStar[i] = nullptr;
+    }
+}
+
+inline uGUICaplinkTrophyReceive::stList::stList() : mpInstAnimMask(nullptr) {
+}
+
+inline uGUICaplinkTrophyReceive::stMain::stMain() : mpInstAnimStatusIcon(nullptr), mpInstAnimLoading(nullptr), mpObjMsgTitle(nullptr), mpObjMsgSubTitle(nullptr), mpObjMsgContentName(nullptr), mpObjMsgCompleteNum(nullptr) {
+}
+
+inline uGUICaplinkTrophyReceive::stReward::stReward() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsg(nullptr) {
 }
 
 inline MtAllocator* uGUICaplinkTrophyReceive::getAllocator() {

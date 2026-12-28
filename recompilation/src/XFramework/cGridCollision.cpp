@@ -16,8 +16,12 @@
 const u32 cGridCollision::MAGIC = 0x6f637267;
 const u32 cGridCollision::VERSION = 0x77c09c94;
 
-const MtDTI& cGridCollision::getDTI() const {
-    return cGridCollision::DTI;
+inline cGridCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGridCollision::MyDTI cGridCollision::DTI("cGridCollision", &::MtObject::DTI, 336ul, 0u, 0u);
+
+MtObject* cGridCollision::MyDTI::newInstance() const {
+    return new (16u) cGridCollision;
 }
 
 void* cGridCollision::operator new(size_t sz, u32 align) {
@@ -52,35 +56,6 @@ cGridCollision::~cGridCollision() {
     clear();
 }
 
-void cGridCollision::initialize(const MtAABB& aabb, u32 GridNumX, u32 GridNumZ, u32 CellMode) {
-    clear();
-    const MtVector3 aabbSize = aabb.maxpos - aabb.minpos;
-    mMagic = MAGIC;
-    mVersion = VERSION;
-    mGridSize = MtVector3(aabbSize.x / GridNumX, 0.0f, aabbSize.z / GridNumZ);
-    mGridSizeInv = MtVector3(1.0f / mGridSize.x, 0.0f, 1.0f / mGridSize.z);
-    mOffset = aabb.minpos;
-    mGridNumX = GridNumX;
-    mGridNumZ = GridNumZ;
-    mBoundingAABB = aabb;
-    memset(mTraverseRefCount, 0, sizeof(mTraverseRefCount));
-    memset(mTraverseNest, 0, sizeof(mTraverseNest));
-    mCellMode = CellMode;
-    if (!mFlgStaticMode) {
-        switch (mCellMode) {
-        case 1:
-            mpGridInfo = new cU16Array[mGridNumX * mGridNumZ];
-            break;
-        case 2:
-            mpGridInfo = nullptr;
-            break;
-        case 0:
-            mpGridInfo = new cU32Array[mGridNumX * mGridNumZ];
-            break;
-        }
-    }
-}
-
 void cGridCollision::clear() {
     if (mpGridInfo != nullptr) {
         for (u32 i = 0; i < static_cast<u32>(mGridNumX * mGridNumZ); i++) {
@@ -103,6 +78,35 @@ void cGridCollision::clear() {
         }
     }
     mFlgOutsideMemoryAllocate = false;
+}
+
+void cGridCollision::initialize(const MtAABB& aabb, u32 GridNumX, u32 GridNumZ, u32 CellMode) {
+    clear();
+    const MtVector3 aabbSize = aabb.maxpos - aabb.minpos;
+    mMagic = MAGIC;
+    mVersion = VERSION;
+    mGridSize = MtVector3(aabbSize.x / GridNumX, 0.0f, aabbSize.z / GridNumZ);
+    mGridSizeInv = MtVector3(1.0f / mGridSize.x, 0.0f, 1.0f / mGridSize.z);
+    mOffset = aabb.minpos;
+    mGridNumX = GridNumX;
+    mGridNumZ = GridNumZ;
+    mBoundingAABB = aabb;
+    memset(mTraverseRefCount, 0, sizeof(mTraverseRefCount));
+    memset(mTraverseNest, 0, sizeof(mTraverseNest));
+    mCellMode = CellMode;
+    if (!mFlgStaticMode) {
+        switch (mCellMode) {
+        case 0:
+            mpGridInfo = new cU32Array[static_cast<u32>(static_cast<u16>(GridNumX) * static_cast<u16>(GridNumZ))];
+            break;
+        case 1:
+            mpGridInfo = new cU16Array[static_cast<u32>(static_cast<u16>(GridNumX) * static_cast<u16>(GridNumZ))];
+            break;
+        case 2:
+            mpGridInfo = nullptr;
+            break;
+        }
+    }
 }
 
 bool cGridCollision::getCellDataStaticU32(const MtVector3& pos, const u32* & pOutputRootU32, u32& OutputCellDataNum) const {
@@ -150,6 +154,16 @@ u32 cGridCollision::traverse(const MtGeometry& TraverseGeometry, MtObject* pObje
     return traverseCore(TraverseGeometry, this, static_cast<TRAVERSE_CALLBACK>(&cGridCollision::traveseCallbackForCompatible), reinterpret_cast<uintptr>(&CompatibleInfo), ThreadIndex, false);
 }
 
+__attribute__((weak)) u32 cGridCollision::traverseCore(const MtGeometry& TraverseGeometry, MtObject* pObject, cGridCollision::TRAVERSE_CALLBACK pCallbackFunc, uintptr SendParamU32, u32 ThreadIndex, bool FlgOneHitEnd) {
+    DDON_STUB("cGridCollision::traverseCore")
+    return {};
+}
+
+u32 cGridCollision::traveseCallbackForCompatible(u32 x, u32 z, u32 LeafID, uintptr UserParam, uintptr SystemParam) {
+    cGridCollision::TraverseCompatibileInfo& CompatibleInfo = *reinterpret_cast<cGridCollision::TraverseCompatibileInfo*>(UserParam);
+    return (CompatibleInfo.pObject->*CompatibleInfo.pCallbackFunc)(CompatibleInfo.SendParamU32, LeafID, SystemParam);
+}
+
 u32 cGridCollision::traverseOnce(const MtGeometry& TraverseGeometry, MtObject* pObject, nCollision::TRAVERSE_CALLBACK pCallbackFunc, uintptr SendParamU32, u32 ThreadIndex) {
     TraverseCompatibileInfo CompatibleInfo;
     CompatibleInfo.pObject = pObject;
@@ -172,85 +186,15 @@ u32 cGridCollision::getGridStaticInfoLeafIndex(const cGridCollision::StaticGridI
     return 0;
 }
 
-__attribute__((weak)) u32 cGridCollision::traverseCore(const MtGeometry& TraverseGeometry, MtObject* pObject, cGridCollision::TRAVERSE_CALLBACK pCallbackFunc, uintptr SendParamU32, u32 ThreadIndex, bool FlgOneHitEnd) {
-    DDON_STUB("cGridCollision::traverseCore")
-    return {};
+cGridCollisionRegistInfo::cGridCollisionRegistInfo() {
+    mRegistParam = 0xFFFFFFFF;
 }
 
-u32 cGridCollision::traveseCallbackForCompatible(u32 x, u32 z, u32 LeafID, uintptr UserParam, uintptr SystemParam) {
-    cGridCollision::TraverseCompatibileInfo& CompatibleInfo = *reinterpret_cast<cGridCollision::TraverseCompatibileInfo*>(UserParam);
-    return (CompatibleInfo.pObject->*CompatibleInfo.pCallbackFunc)(CompatibleInfo.SendParamU32, LeafID, SystemParam);
+cGridCollisionRegistInfo::~cGridCollisionRegistInfo() {
 }
 
-__attribute__((weak)) u32 cGridCollision::traverseRay(const MtRay& ray, cGridCollision::INSIDE_TRAVERSE_CALLBACK CallbackFunc, uintptr UserParam, bool FlgOneHitEnd) {
-    DDON_STUB("cGridCollision::traverseRay")
-    return {};
-}
-
-__attribute__((weak)) u32 cGridCollision::traverseLineSegment(const MtLineSegment& ls, cGridCollision::INSIDE_TRAVERSE_CALLBACK CallbackFunc, uintptr UserParam, bool FlgOneHitEnd) {
-    DDON_STUB("cGridCollision::traverseLineSegment")
-    return {};
-}
-
-u32 cGridCollision::traverseLineSegmentCore(const MtLineSegment& lsL, cGridCollision::INSIDE_TRAVERSE_CALLBACK CallbackFunc, uintptr UserParam, bool FlgOneHitEnd, const s16 GridNoLsPt0U, const s16 GridNoLsPt0V, const s16 GridNoLsPt1U, const s16 GridNoLsPt1V, const f32 StartP0_U, const f32 StartP0_V, const s16 CheckMaxU, const s16 CheckMaxV, const f32 normalU, const f32 normalV, const f32 DirLsU, const f32 DirLsV, const s16 DirGridU, const s16 DirGridV, const s16 GridNumU, const s16 GridNumV, const bool FlgDirU_GT_Zero, const bool FlgDirV_GT_Zero, const u32 UseAxisU, const u32 UseAxisV, const f32 DebugDrawHeight) {
-    u32 ret = 0;
-    // workaround
-    const s16 GridNumU_UseMax = (&mGridNumX)[UseAxisU] - 1;
-    const s16 BeforeUBase = static_cast<s16>(convertLocalPosElement2GridElement(StartP0_U, UseAxisU));
-    s16 BeforeU = GridNumU_UseMax > BeforeUBase ? BeforeUBase : GridNumU_UseMax;
-    BeforeU = BeforeU > 0 ? BeforeU : 0;
-    f32 NowCheckPtV = StartP0_V;
-    s32 u = GridNoLsPt0U;
-    s32 v = GridNoLsPt0V;
-    const f32 a = normalU * DirLsU + normalV * DirLsV;
-    const f32 a_r = 1.0f / a;
-    MtVector3 NowPos;
-    NowPos[UseAxisU] = StartP0_U;
-    NowPos.y = lsL.p0.y;
-    NowPos[UseAxisV] = StartP0_V;
-    for (s16 i = 0; i <= CheckMaxV; i++) {
-        const f32 NowGridPtV = getLocalGridPos(v + FlgDirV_GT_Zero, UseAxisV);
-        const f32 dist = fabsf(NowGridPtV - NowCheckPtV);
-        const f32 t = dist * a_r;
-        const f32 HitLineDirU = DirLsU * t;
-        const f32 HitLineDirV = DirLsV * t;
-        NowPos[UseAxisU] += HitLineDirU;
-        NowPos[UseAxisV] += HitLineDirV;
-        const s16 NowUBase = static_cast<s16>(convertLocalPosElement2GridElement(NowPos[UseAxisU], UseAxisU));
-        s16 NowU = GridNumU_UseMax > NowUBase ? NowUBase : GridNumU_UseMax;
-        NowU = NowU > 0 ? NowU : 0;
-        const s16 LoopNumU = (FlgDirU_GT_Zero ? NowU - BeforeU : BeforeU - NowU) + 1;
-        for (s16 j = 0; j < LoopNumU; j++) {
-            if (UseAxisU == 0) {
-                ret |= (this->*CallbackFunc)(u, v, UserParam);
-            } else {
-                ret |= (this->*CallbackFunc)(v, u, UserParam);
-            }
-            if (FlgDirU_GT_Zero) {
-                if (u >= GridNoLsPt1U) {
-                    if (FlgDirV_GT_Zero ? v >= GridNoLsPt1V : v <= GridNoLsPt1V) {
-                        return ret;
-                    }
-                } else if (u > GridNumU) {
-                    return ret;
-                }
-            } else {
-                if (u <= GridNoLsPt1U) {
-                    if (FlgDirV_GT_Zero ? v >= GridNoLsPt1V : v <= GridNoLsPt1V) {
-                        return ret;
-                    }
-                } else if (u <= 0) {
-                    return ret;
-                }
-            }
-            u += DirGridU;
-        }
-        BeforeU = NowU;
-        NowCheckPtV = NowGridPtV;
-        u -= DirGridU;
-        v += DirGridV;
-    }
-    return ret;
+const MtDTI& cGridCollision::getDTI() const {
+    return cGridCollision::DTI;
 }
 
 u32 cGridCollision::traverseCoreMainStaticNoneOneHitEnd(s32 x, s32 z, uintptr TraverseCallbackInfoPtr) {
@@ -353,18 +297,104 @@ u32 cGridCollision::traverseCoreMainDefaultFullDefault(s32 x, s32 z, uintptr Tra
     return this->cGridCollision::traverseCoreMain<false, 0, false>(x, z, TraverseCallbackInfoPtr);
 }
 
-inline cGridCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGridCollision::MyDTI cGridCollision::DTI("cGridCollision", &::MtObject::DTI, 336ul, 0u, 0u);
-
-MtObject* cGridCollision::MyDTI::newInstance() const {
-    return new (16u) cGridCollision;
+__attribute__((weak)) u32 cGridCollision::traverseLineSegment(const MtLineSegment& ls, cGridCollision::INSIDE_TRAVERSE_CALLBACK CallbackFunc, uintptr UserParam, bool FlgOneHitEnd) {
+    DDON_STUB("cGridCollision::traverseLineSegment")
+    return {};
 }
 
-cGridCollisionRegistInfo::cGridCollisionRegistInfo() {
-    mRegistParam = 0xFFFFFFFF;
+u32 cGridCollision::traverseRay(const MtRay& ray, cGridCollision::INSIDE_TRAVERSE_CALLBACK CallbackFunc, uintptr UserParam, bool FlgOneHitEnd) {
+    f32 HitToi;
+    const bool FlgHitFind = MtCollision::find(ray, mBoundingAABB, &HitToi, nullptr, nullptr);
+    if (!FlgHitFind) {
+        return 0;
+    }
+    const bool FlgHitFrom = MtCollision::intersect(mBoundingAABB, ray.from);
+    const MtVector3 hpos0 = ray.getPos(HitToi);
+    MtLineSegment CheckLS;
+    if (FlgHitFrom) {
+        CheckLS.p0 = ray.from;
+        CheckLS.p1 = hpos0;
+    } else {
+        const MtRay CheckRay(hpos0 + ray.dir, ray.dir);
+        f32 CheckHitToi;
+        MtCollision::find(CheckRay, mBoundingAABB, &CheckHitToi, nullptr, nullptr);
+        const MtVector3 hpos1 = CheckRay.getPos(CheckHitToi);
+        CheckLS.p0 = hpos0;
+        CheckLS.p1 = hpos1;
+    }
+    return traverseLineSegment(CheckLS, CallbackFunc, UserParam, FlgOneHitEnd);
 }
 
-cGridCollisionRegistInfo::~cGridCollisionRegistInfo() {
+u32 cGridCollision::traverseLineSegmentCore(const MtLineSegment& lsL, cGridCollision::INSIDE_TRAVERSE_CALLBACK CallbackFunc, uintptr UserParam, bool FlgOneHitEnd, const s16 GridNoLsPt0U, const s16 GridNoLsPt0V, const s16 GridNoLsPt1U, const s16 GridNoLsPt1V, const f32 StartP0_U, const f32 StartP0_V, const s16 CheckMaxU, const s16 CheckMaxV, const f32 normalU, const f32 normalV, const f32 DirLsU, const f32 DirLsV, const s16 DirGridU, const s16 DirGridV, const s16 GridNumU, const s16 GridNumV, const bool FlgDirU_GT_Zero, const bool FlgDirV_GT_Zero, const u32 UseAxisU, const u32 UseAxisV, const f32 DebugDrawHeight) {
+    u32 ret = 0;
+    // workaround
+    const s16 GridNumU_UseMax = (&mGridNumX)[UseAxisU] - 1;
+    const s16 BeforeUBase = static_cast<s16>(convertLocalPosElement2GridElement(StartP0_U, UseAxisU));
+    s16 BeforeU = GridNumU_UseMax > BeforeUBase ? BeforeUBase : GridNumU_UseMax;
+    BeforeU = BeforeU > 0 ? BeforeU : 0;
+    f32 NowCheckPtV = StartP0_V;
+    s32 u = GridNoLsPt0U;
+    s32 v = GridNoLsPt0V;
+    const f32 a = normalU * DirLsU + normalV * DirLsV;
+    const f32 a_r = 1.0f / a;
+    MtVector3 NowPos;
+    NowPos[UseAxisU] = StartP0_U;
+    NowPos.y = lsL.p0.y;
+    NowPos[UseAxisV] = StartP0_V;
+    for (s16 i = 0; i <= CheckMaxV; i++) {
+        const f32 NowGridPtV = getLocalGridPos(v + FlgDirV_GT_Zero, UseAxisV);
+        const f32 dist = fabsf(NowGridPtV - NowCheckPtV);
+        const f32 t = dist * a_r;
+        const f32 HitLineDirU = DirLsU * t;
+        const f32 HitLineDirV = DirLsV * t;
+        NowPos[UseAxisU] += HitLineDirU;
+        NowPos[UseAxisV] += HitLineDirV;
+        const s16 NowUBase = static_cast<s16>(convertLocalPosElement2GridElement(NowPos[UseAxisU], UseAxisU));
+        s16 NowU = GridNumU_UseMax > NowUBase ? NowUBase : GridNumU_UseMax;
+        NowU = NowU > 0 ? NowU : 0;
+        const s16 LoopNumU = (FlgDirU_GT_Zero ? NowU - BeforeU : BeforeU - NowU) + 1;
+        for (s16 j = 0; j < LoopNumU; j++) {
+            if (UseAxisU == 0) {
+                ret |= (this->*CallbackFunc)(u, v, UserParam);
+            } else {
+                ret |= (this->*CallbackFunc)(v, u, UserParam);
+            }
+            if (FlgDirU_GT_Zero) {
+                if (u >= GridNoLsPt1U) {
+                    if (FlgDirV_GT_Zero ? v >= GridNoLsPt1V : v <= GridNoLsPt1V) {
+                        return ret;
+                    }
+                } else if (u > GridNumU) {
+                    return ret;
+                }
+            } else {
+                if (u <= GridNoLsPt1U) {
+                    if (FlgDirV_GT_Zero ? v >= GridNoLsPt1V : v <= GridNoLsPt1V) {
+                        return ret;
+                    }
+                } else if (u <= 0) {
+                    return ret;
+                }
+            }
+            u += DirGridU;
+        }
+        BeforeU = NowU;
+        NowCheckPtV = NowGridPtV;
+        u -= DirGridU;
+        v += DirGridV;
+    }
+    return ret;
 }
+
+template unsigned int cGridCollision::traverseCoreMain<false, 0, false>(int, int, long unsigned int);
+
+template unsigned int cGridCollision::traverseCoreMain<false, 0, true>(int, int, long unsigned int);
+
+template unsigned int cGridCollision::traverseCoreMain<false, 1, false>(int, int, long unsigned int);
+
+template unsigned int cGridCollision::traverseCoreMain<false, 1, true>(int, int, long unsigned int);
+
+template unsigned int cGridCollision::traverseCoreMain<false, 2, false>(int, int, long unsigned int);
+
+template unsigned int cGridCollision::traverseCoreMain<false, 2, true>(int, int, long unsigned int);
 

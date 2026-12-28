@@ -12,15 +12,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsLookAtEyeball::getDTI() const {
-    return rCnsLookAtEyeball::DTI;
+inline rCnsLookAtEyeball::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsLookAtEyeball::MyDTI rCnsLookAtEyeball::DTI("rCnsLookAtEyeball", &::rConstraint::DTI, 160ul, 0u, 0u);
+
+MtObject* rCnsLookAtEyeball::MyDTI::newInstance() const {
+    return new (16u) rCnsLookAtEyeball;
 }
 
 rCnsLookAtEyeball::~rCnsLookAtEyeball() {
-}
-
-MT_CTSTR rCnsLookAtEyeball::getExt() const {
-    return "eye";
 }
 
 void rCnsLookAtEyeball::createProperty(MtPropertyList& s) {
@@ -74,11 +74,11 @@ void rCnsLookAtEyeball::clear() {
     mRotLimitDown = 180.0f;
 }
 
-inline rCnsLookAtEyeball::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCnsLookAtEyeball::getDTI() const {
+    return rCnsLookAtEyeball::DTI;
+}
 
-rCnsLookAtEyeball::MyDTI rCnsLookAtEyeball::DTI("rCnsLookAtEyeball", &::rConstraint::DTI, 160ul, 0u, 0u);
-
-MtObject* rCnsLookAtEyeball::MyDTI::newInstance() const {
-    return new (16u) rCnsLookAtEyeball;
+MT_CTSTR rCnsLookAtEyeball::getExt() const {
+    return "eye";
 }
 

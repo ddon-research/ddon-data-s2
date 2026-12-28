@@ -385,7 +385,7 @@ namespace nPhysics {
         bool check_state(const u32 state) const;
         u32 get_current_status() const;
         void set_current_status(const u32);
-        void add_current_state(const u32 state = 32768);
+        void add_current_state(const u32 state);
         void remove_current_state(const u32 state);
         bool check_current_state(const u32 state) const;
     public:
@@ -710,15 +710,30 @@ inline nPhysics::INITIALIZE_PARAMETER::INITIALIZE_PARAMETER() {
     this->WorldExtent.z = 40000.0f;
 }
 
-inline void nPhysics::RIGID_BODY_STATUS::add_current_state(const u32 state) {
-    this->AddState = this->AddState | 32768u;
-    this->RemoveState = this->RemoveState & 0xFFFF7FFFu;
-    this->CurrentStatus = this->CurrentStatus | 32768u;
-}
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtPrimitive3D.h"
 
 #include <string.h>
 inline nPhysics::Math::Vector3 nPhysics::AABB::get_center() const {
     return (Minimum + Maximum) * 0.5f;
+}
+
+inline u32 nPhysics::AABB::get_id() const {
+    // unproven
+    return Maximum.getWu();
+}
+
+inline u32 nPhysics::AABB::get_status() const {
+    // unproven
+    return Minimum.getWu();
+}
+
+inline nPhysics::AABB::operator MtAABB() const {
+    // unproven
+    MtAABB aabb;
+    aabb.maxpos = Maximum;
+    aabb.minpos = Minimum;
+    return aabb;
 }
 
 inline const nPhysics::AABB& nPhysics::AABB::operator=(const nPhysics::AABB& aabb) {
@@ -754,6 +769,11 @@ inline const nPhysics::Math::Matrix3& nPhysics::CONSTRAINT::get_inverse_inertia_
 
 inline u32 nPhysics::CONSTRAINT::get_num_constraint() const {
     return Header.NumConstraint;
+}
+
+inline void nPhysics::CONSTRAINT::operator=(const nPhysics::CONSTRAINT_HEADER& header) {
+    // unproven
+    Header = header;
 }
 
 inline void nPhysics::CONSTRAINT::setAdditionalRelativeVelocity(const nPhysics::Math::Vector3& velocity) {
@@ -886,6 +906,13 @@ inline void nPhysics::RIGID_BODY_INFORMATION::clear_aggressive_sleep_count() {
     AggressiveSleepCount = 0;
 }
 
+inline void nPhysics::RIGID_BODY_STATUS::add_current_state(const u32 state) {
+    // unproven
+    AddState |= state;
+    RemoveState &= ~state;
+    CurrentStatus |= state;
+}
+
 inline void nPhysics::RIGID_BODY_STATUS::add_state(const u32 state) {
     Status |= state;
 }
@@ -903,6 +930,14 @@ inline void nPhysics::RIGID_BODY_STATUS::clear() {
 
 inline void nPhysics::RIGID_BODY_STATUS::remove_state(const u32 state) {
     Status &= ~state;
+}
+
+inline void nPhysics::RIGID_BODY_STATUS::update() {
+    // unproven
+    Status = (AddState | Status) & ~RemoveState;
+    CurrentStatus = Status;
+    AddState = 0;
+    RemoveState = 0;
 }
 
 inline void nPhysics::SORTED_PAIR::clear_keep_count() {
@@ -953,6 +988,26 @@ inline void nPhysics::SORTED_PAIR::set_num_contact(const u32 num) {
     mU32[6] = num;
 }
 
+inline void nPhysics::SORTED_PAIR::set_rigid_body_id1(const u32 id) {
+    // unproven
+    mU32[0] = id;
+}
+
+inline void nPhysics::SORTED_PAIR::set_rigid_body_id2(const u32 id) {
+    // unproven
+    mU32[1] = id;
+}
+
+inline void nPhysics::SORTED_PAIR::set_rigid_body_status1(const u32 status) {
+    // unproven
+    mU32[2] = status;
+}
+
+inline void nPhysics::SORTED_PAIR::set_rigid_body_status2(const u32 status) {
+    // unproven
+    mU32[3] = status;
+}
+
 inline u32 nPhysics::SORT_DATA::getSearchKey() const {
     return mU32[7];
 }
@@ -964,4 +1019,36 @@ inline void nPhysics::SORT_DATA::operator=(const nPhysics::SORT_DATA& input) {
 
 inline void nPhysics::SORT_DATA::setSearchKey(const u32 key) {
     mU32[7] = key;
+}
+
+inline void nPhysics::UPDATE_RIGID_BODY_CONFIG::setAngularExtraDamping(const f32 damping) {
+    AngularExtraDamping = damping;
+}
+
+inline void nPhysics::UPDATE_RIGID_BODY_CONFIG::setAngularExtraDampingRange2(const f32 range) {
+    AngularExtraDampingRange2 = range;
+}
+
+inline void nPhysics::UPDATE_RIGID_BODY_CONFIG::setAngularSleepRange2(const f32 range) {
+    AngularSleepRange2 = range;
+}
+
+inline void nPhysics::UPDATE_RIGID_BODY_CONFIG::setLinearExtraDamping(const f32 damping) {
+    LinearExtraDamping = damping;
+}
+
+inline void nPhysics::UPDATE_RIGID_BODY_CONFIG::setLinearExtraDampingRange2(const f32 range) {
+    LinearExtraDampingRange2 = range;
+}
+
+inline void nPhysics::UPDATE_RIGID_BODY_CONFIG::setLinearSleepRange2(const f32 range) {
+    LinearSleepRange2 = range;
+}
+
+inline void nPhysics::UPDATE_RIGID_BODY_CONFIG::setWakeupPosition(const f32 range) {
+    WakeupPosition = range;
+}
+
+inline void nPhysics::UPDATE_RIGID_BODY_CONFIG::setWakeupRotation(const f32 range) {
+    WakeupRotation = range;
 }

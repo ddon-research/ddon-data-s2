@@ -602,6 +602,7 @@ class uCnsTinyIK;
 class uColorCorrectFilter;
 class uColorFog;
 class uConstraint;
+class uControl;
 class uCuboidCubeMapLight;
 class uCuboidLight;
 class uDOFFilter;
@@ -1332,6 +1333,7 @@ class MtDTI
     friend class uColorCorrectFilter;
     friend class uColorFog;
     friend class uConstraint;
+    friend class uControl;
     friend class uCuboidCubeMapLight;
     friend class uCuboidLight;
     friend class uDOFFilter;
@@ -1449,7 +1451,7 @@ public:
     MtDTI();
     MtDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr, u32 alloc_id);
     virtual ~MtDTI() {}
-    static const MtDTI* from(MT_CTSTR name, const MtDTI& root);
+    static const MtDTI* from(MT_CTSTR name, const MtDTI& root = mDTI);
     static const MtDTI* from(u32 id);
     static void trace();
     static void init();
@@ -1541,10 +1543,21 @@ inline bool MtDTI::isAbstract() const {
     return (mAttr & ATTR_ABSTRACT) != 0;
 }
 
+inline bool MtDTI::isHide() const {
+    return (mAttr & ATTR_HIDE) != 0;
+}
+
 inline bool MtDTI::operator!=(const MtDTI& type) const {
     return !compare(*this, type);
 }
 
 inline bool MtDTI::operator==(const MtDTI& type) const {
     return compare(*this, type);
+}
+
+inline void MtDTI::setAllocIndex(u32 alloc_id, bool update_child) {
+    mAllocatorIndex = alloc_id;
+    if (update_child) {
+        updateChildAlloc();
+    }
 }

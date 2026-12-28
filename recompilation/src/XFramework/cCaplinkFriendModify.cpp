@@ -15,12 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::FriendModifyAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::FriendModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::FriendModifyReqCtx::getDTI() const {
-    return nCaplink::FriendModifyReqCtx::DTI;
+nCaplink::FriendModifyReqCtx::MyDTI nCaplink::FriendModifyReqCtx::DTI("FriendModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
+
+MtObject* nCaplink::FriendModifyReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendModifyReqCtx;
 }
 
 void nCaplink::FriendModifyReqCtx::update() {
@@ -98,14 +98,6 @@ void nCaplink::FriendModifyReqCtx::request() {
     }
 }
 
-inline nCaplink::FriendModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::FriendModifyReqCtx::MyDTI nCaplink::FriendModifyReqCtx::DTI("FriendModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
-
-MtObject* nCaplink::FriendModifyReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::FriendModifyReqCtx;
-}
-
 void nCaplink::FriendModifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -138,5 +130,13 @@ void nCaplink::FriendModifyReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::FriendModifyReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::FriendModifyReqCtx::getDTI() const {
+    return nCaplink::FriendModifyReqCtx::DTI;
+}
+
+void nCaplink::FriendModifyAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

@@ -32,8 +32,10 @@ namespace nDraw { class VertexBuffer; }
 class rMaterial;
 class rTexture;
 class uBaseModel;
+class uCnsChain;
 class uFog;
 class uISC;
+class uJointAnimator;
 class uModel;
 class uOmSwingModel;
 class uSimSoftBody;
@@ -59,8 +61,10 @@ class rModel : public cResource
     friend class cParticleGeneratorModel;
     friend class cPrim;
     friend class uBaseModel;
+    friend class uCnsChain;
     friend class uFog;
     friend class uISC;
+    friend class uJointAnimator;
     friend class uModel;
     friend class uOmSwingModel;
     friend class uSimSoftBody;
@@ -350,6 +354,14 @@ inline const u8* rModel::getJointTable() {
     return mJointTable;
 }
 
+inline MT_CTSTR rModel::getMaterialName(u32 index) {
+    // unproven
+    if (mMaterialName != nullptr) {
+        return mMaterialName[index].name;
+    }
+    return "Invalid";
+}
+
 inline u32 rModel::getMaterialNum() const {
     return this->mMaterialNum;
 }
@@ -365,6 +377,10 @@ inline const rModel::PRIMITIVE_INFO* rModel::getPrimitives() const {
 inline const MtVector3& rModel::getQuantPosOffset() const {
     // unproven
     return mQuantPosOffset;
+}
+
+inline const rModel::RECALCNORMAL_INFO& rModel::getRCNInfo() const {
+    return mRCNInfo;
 }
 
 inline void* rModel::operator new(size_t sz, u32 align) {

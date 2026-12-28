@@ -27,49 +27,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamComponentCtrl::getDTI() const {
-    return cShlParamComponentCtrl::DTI;
-}
-
-MtDTI& cShlParamComponentCtrl::getShlDTI() const {
-    return uShlComponentCtrl::DTI;
-}
-
-cShlParamComponentCtrl::~cShlParamComponentCtrl() {
-    for (u32 i = 0; i < mShlComponent.mLength; i++) {
-        delete mShlComponent.mpArray[i];
-    }
-    if (mShlComponent.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mShlComponent.mpArray));
-    }
-    mShlComponent.mpArray = nullptr;
-    mShlComponent.mBufsiz = 0;
-    mShlComponent.mLength = 0;
-}
-
-void cShlParamComponentCtrl::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mShlComponent", static_cast<MtObject*>(&mShlComponent), 0u, 0u);
-}
-
-void cShlParamComponentCtrl::copy(const cShlParamBase* pParam) {
-    cShlParamBase::copy(pParam);
-    const cShlParamComponentCtrl* pSrc = static_cast<const cShlParamComponentCtrl*>(pParam);
-    mShlComponent.deleteAll(true);
-    for (u32 i = 0; i < pSrc->mShlComponent.length(); i++) {
-        cShlParamComponent* pComp = pSrc->mShlComponent[i];
-        cShlParamComponent* pDest = static_cast<cShlParamComponent*>(pComp->getDTI().newInstance());
-        pDest->copy(pComp);
-        mShlComponent.add(pDest);
-    }
-}
-
-MtObject* cShlParamComponentCtrl::MyDTI::newInstance() const {
-    return new (16u) cShlParamComponentCtrl;
-}
-
-const MtDTI& uShlComponentCtrl::getDTI() const {
-    return uShlComponentCtrl::DTI;
+MtObject* uShlComponentCtrl::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(uShlComponentCtrl::DTI)->memAlloc(sizeof(uShlComponentCtrl), 16u, uShlComponentCtrl::DTI.getID())) uShlComponentCtrl;
 }
 
 uShlComponentCtrl::~uShlComponentCtrl() {
@@ -229,6 +188,13 @@ void uShlComponentCtrl::kill() {
     this->uShlBase::kill();
 }
 
+void uShlComponentCtrl::setEffectEpvTimer(f32 timer) {
+    if (mpEfcHandle == nullptr) {
+        return;
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mpEfcHandle, static_cast<unsigned int>(static_cast<long>(timer)));
+}
+
 void uShlComponentCtrl::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
     u32 i = 0;
     if (mShlComponent.mLength != 0) {
@@ -237,13 +203,6 @@ void uShlComponentCtrl::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
             i += 1u;
         } while (i < mShlComponent.mLength);
     }
-}
-
-void uShlComponentCtrl::setEffectEpvTimer(f32 timer) {
-    if (mpEfcHandle == nullptr) {
-        return;
-    }
-    static_cast<sEffectExt*>(sEffect::getInstance())->epvSetTimer(mpEfcHandle, static_cast<unsigned int>(static_cast<long>(timer)));
 }
 
 const cShlParamCompCondition* uShlComponentCtrl::getParamCondition() const {
@@ -377,8 +336,41 @@ void uShlComponentCtrl::requestSe(u32 reqNo, MtObject* thisObj, const MtVector3&
     static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getSeResource(), reqNo, thisObj, postion);
 }
 
-MtObject* uShlComponentCtrl::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(uShlComponentCtrl::DTI)->memAlloc(sizeof(uShlComponentCtrl), 16u, uShlComponentCtrl::DTI.getID())) uShlComponentCtrl;
+MtObject* cShlParamComponentCtrl::MyDTI::newInstance() const {
+    return new (16u) cShlParamComponentCtrl;
+}
+
+cShlParamComponentCtrl::~cShlParamComponentCtrl() {
+    mShlComponent.deleteAll(true);
+}
+
+void cShlParamComponentCtrl::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mShlComponent", static_cast<MtObject*>(&mShlComponent), 0u, 0u);
+}
+
+void cShlParamComponentCtrl::copy(const cShlParamBase* pParam) {
+    cShlParamBase::copy(pParam);
+    const cShlParamComponentCtrl* pSrc = static_cast<const cShlParamComponentCtrl*>(pParam);
+    mShlComponent.deleteAll(true);
+    for (u32 i = 0; i < pSrc->mShlComponent.length(); i++) {
+        cShlParamComponent* pComp = pSrc->mShlComponent[i];
+        cShlParamComponent* pDest = static_cast<cShlParamComponent*>(pComp->getDTI().newInstance());
+        pDest->copy(pComp);
+        mShlComponent.add(pDest);
+    }
+}
+
+const MtDTI& uShlComponentCtrl::getDTI() const {
+    return uShlComponentCtrl::DTI;
+}
+
+const MtDTI& cShlParamComponentCtrl::getDTI() const {
+    return cShlParamComponentCtrl::DTI;
+}
+
+MtDTI& cShlParamComponentCtrl::getShlDTI() const {
+    return uShlComponentCtrl::DTI;
 }
 
 inline uShlComponentCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

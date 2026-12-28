@@ -153,6 +153,11 @@ inline void* uProjectionTexture::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uProjectionTexture::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uProjectionTexture::DTI);
+}
+
 inline void uProjectionTexture::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uProjectionTexture::DTI)->memFree(p_addr);
 }

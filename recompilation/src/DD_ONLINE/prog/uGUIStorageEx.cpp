@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIStorageEx::getDTI() const {
-    return uGUIStorageEx::DTI;
+inline uGUIStorageEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIStorageEx::MyDTI uGUIStorageEx::DTI("uGUIStorageEx", &::uGUIItemBaggageEx::DTI, 6720ul, 0u, 0u);
+
+MtObject* uGUIStorageEx::MyDTI::newInstance() const {
+    return new (16u) uGUIStorageEx;
 }
 
 void* uGUIStorageEx::operator new(size_t sz, u32 align) {
@@ -32,13 +36,16 @@ uGUIStorageEx::uGUIStorageEx(const uGUIItemBaggageEx::START_STORAGE_DATA* pStora
 uGUIStorageEx::~uGUIStorageEx() {
 }
 
-bool uGUIStorageEx::isUseBaggage() {
-    return false;
-}
-
-__attribute__((weak)) uGUIItemBase01* uGUIStorageEx::createShareUnit() {
-    DDON_STUB("uGUIStorageEx::createShareUnit")
-    return nullptr;
+uGUIItemBase01* uGUIStorageEx::createShareUnit() {
+    uGUIStorageEx* pUnit = nullptr;
+    if (mpShareUnit == nullptr) {
+        pUnit = new (16u) uGUIStorageEx(mShareUnitStartStorage);
+        mpShareUnit = pUnit;
+        if (pUnit != nullptr) {
+            pUnit->mIsShareSameUnit = true;
+        }
+    }
+    return pUnit;
 }
 
 __attribute__((weak)) void uGUIStorageEx::createStorageListCore(nItem::E_STORAGE_TYPE exclusionStorage) {
@@ -46,11 +53,11 @@ __attribute__((weak)) void uGUIStorageEx::createStorageListCore(nItem::E_STORAGE
     /* stub */
 }
 
-inline uGUIStorageEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uGUIStorageEx::getDTI() const {
+    return uGUIStorageEx::DTI;
+}
 
-uGUIStorageEx::MyDTI uGUIStorageEx::DTI("uGUIStorageEx", &::uGUIItemBaggageEx::DTI, 6720ul, 0u, 0u);
-
-MtObject* uGUIStorageEx::MyDTI::newInstance() const {
-    return new (16u) uGUIStorageEx;
+bool uGUIStorageEx::isUseBaggage() {
+    return false;
 }
 

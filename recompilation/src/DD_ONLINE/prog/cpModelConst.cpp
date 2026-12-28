@@ -19,20 +19,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cModelConstInfo::getDTI() const {
-    return cModelConstInfo::DTI;
-}
-
 inline cModelConstInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cModelConstInfo::MyDTI cModelConstInfo::DTI("cModelConstInfo", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline cpModelConst::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpModelConst::MyDTI cpModelConst::DTI("cpModelConst", &::cpComponent::DTI, 288ul, 0u, 0u);
 
 MtObject* cModelConstInfo::MyDTI::newInstance() const {
     return new (16u) cModelConstInfo;
 }
 
-const MtDTI& cpModelConst::getDTI() const {
-    return cpModelConst::DTI;
+MtObject* cpModelConst::MyDTI::newInstance() const {
+    return new (16u) cpModelConst;
 }
 
 void* cpModelConst::operator new(size_t sz, u32 align) {
@@ -86,44 +86,6 @@ void cpModelConst::update() {
     updateVisibleSeqence();
 }
 
-void cpModelConst::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
-    mConstInfoList.elems[0].mpModel = static_cast<uDDOModel*>(pOwner);
-    mConstInfoList.elems[0].mpCpModelConst = this;
-    mConstInfoList.elems[1].mpModel = static_cast<uDDOModel*>(pOwner);
-    mConstInfoList.elems[1].mpCpModelConst = this;
-}
-
-void cpModelConst::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        return;
-    }
-    mpModel = nullptr;
-}
-
-void cpModelConst::updateEfcHandle() {
-}
-
-void cpModelConst::setConstModelRes(rConstModelParam* pRes) {
-    if (pRes == mpConstModelRes) {
-        return;
-    }
-    if (mpConstModelRes != nullptr) {
-        mpConstModelRes->release();
-        mpConstModelRes = nullptr;
-    }
-    mpConstModelRes = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-}
-
 void cpModelConst::updateVisibleSeqence() {
     if (mIsVisibleSeqActive) {
         if (mConstInfoList.elems[0].mpConstModel != nullptr) {
@@ -170,11 +132,49 @@ void cpModelConst::updateVisibleSeqence() {
     }
 }
 
-inline cpModelConst::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpModelConst::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
+    mConstInfoList.elems[0].mpModel = static_cast<uDDOModel*>(pOwner);
+    mConstInfoList.elems[0].mpCpModelConst = this;
+    mConstInfoList.elems[1].mpModel = static_cast<uDDOModel*>(pOwner);
+    mConstInfoList.elems[1].mpCpModelConst = this;
+}
 
-cpModelConst::MyDTI cpModelConst::DTI("cpModelConst", &::cpComponent::DTI, 288ul, 0u, 0u);
+void cpModelConst::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
+}
 
-MtObject* cpModelConst::MyDTI::newInstance() const {
-    return new (16u) cpModelConst;
+void cpModelConst::updateEfcHandle() {
+}
+
+void cpModelConst::setConstModelRes(rConstModelParam* pRes) {
+    if (pRes == mpConstModelRes) {
+        return;
+    }
+    if (mpConstModelRes != nullptr) {
+        mpConstModelRes->release();
+        mpConstModelRes = nullptr;
+    }
+    mpConstModelRes = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+}
+
+const MtDTI& cpModelConst::getDTI() const {
+    return cpModelConst::DTI;
+}
+
+const MtDTI& cModelConstInfo::getDTI() const {
+    return cModelConstInfo::DTI;
 }
 

@@ -9,20 +9,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmStatusAdj::getDTI() const {
-    return cEmStatusAdj::DTI;
-}
-
 inline cEmStatusAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEmStatusAdj::MyDTI cEmStatusAdj::DTI("cEmStatusAdj", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rEmStatusAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmStatusAdj::MyDTI rEmStatusAdj::DTI("rEmStatusAdj", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEmStatusAdj::MyDTI::newInstance() const {
     return new (16u) cEmStatusAdj;
 }
 
-const MtDTI& rEmStatusAdj::getDTI() const {
-    return rEmStatusAdj::DTI;
+MtObject* rEmStatusAdj::MyDTI::newInstance() const {
+    return new (16u) rEmStatusAdj;
 }
 
 bool rEmStatusAdj::loadData(MtDataReader& r, cEmStatusAdj* pData) {
@@ -34,6 +34,10 @@ bool rEmStatusAdj::loadData(MtDataReader& r, cEmStatusAdj* pData) {
     return true;
 }
 
+const MtDTI& rEmStatusAdj::getDTI() const {
+    return rEmStatusAdj::DTI;
+}
+
 MT_CTSTR rEmStatusAdj::getExt() const {
     return "esa";
 }
@@ -42,12 +46,8 @@ u32 rEmStatusAdj::getDataVersion() const {
     return 1;
 }
 
-inline rEmStatusAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmStatusAdj::MyDTI rEmStatusAdj::DTI("rEmStatusAdj", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmStatusAdj::MyDTI::newInstance() const {
-    return new (16u) rEmStatusAdj;
+const MtDTI& cEmStatusAdj::getDTI() const {
+    return cEmStatusAdj::DTI;
 }
 
 template cEmStatusAdj* rTbl2<cEmStatusAdj>::getData(unsigned int);

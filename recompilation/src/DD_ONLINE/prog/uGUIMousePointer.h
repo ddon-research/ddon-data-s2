@@ -81,6 +81,42 @@ inline void* uGUIMousePointer::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sApp.h"
+#include "sGUIExt.h"
+#include "../../XFramework/sMain.h"
+#include "sSavedataExt.h"
+
+inline bool uGUIMousePointer::checkDraw() {
+    if (!sApp::getInstance()->isActive()) {
+        return false;
+    }
+    const u8 act_plt_type = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType;
+    if (act_plt_type == 0) {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->isEnableMenuUI()) {
+            if (static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isActiveMouse()) {
+                mRemainingTime = mRemainingTimeMax;
+                return true;
+            } else {
+                mRemainingTime = 0.0f;
+                return false;
+            }
+        } else if (!static_cast<sGUIExt*>(sGUI::getInstance())->isMouseMove()) {
+            const f32 remaining_time = mRemainingTime - getDeltaTime() / sMain::getInstance()->getFps();
+            if (!(remaining_time <= 0.0f)) {
+                mRemainingTime = remaining_time;
+                return true;
+            }
+            mRemainingTime = 0.0f;
+            return false;
+        }
+        mRemainingTime = mRemainingTimeMax;
+    } else if (act_plt_type == 1) {
+        if (!static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isActiveMouse()) {
+            return false;
+        }
+    }
+    return true;
+}
 
 inline MtAllocator* uGUIMousePointer::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMousePointer::DTI);

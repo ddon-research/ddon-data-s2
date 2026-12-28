@@ -62,72 +62,104 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& aGame::getDTI() const {
-    return aGame::DTI;
+inline aGame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+aGame::MyDTI aGame::DTI("aGame", &::cArea::DTI, 56ul, 0u, 0u);
+
+MtObject* aGame::MyDTI::newInstance() const {
+    return new (16u) aGame;
 }
 
 aGame::~aGame() {
 }
 
-bool aGame::load() {
-    // Approximate from the ELF
-    sFlag::getInstance()->setFlag(6u, 0u, true, true, false);
-    bool t0 = this->cArea::load();
-    if (static_cast<unsigned char>(this->cArea::mRno) != 2) {
-        if (static_cast<unsigned char>(this->cArea::mRno) == 1) {
-            if (t0) {
-                if (sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket)) {
-                    this->cArea::mRno0 = 2;
-                }
-            }
-        } else {
-            if (static_cast<unsigned char>(this->cArea::mRno) == 0) {
-                TICKET t1 = sArchiveManager::getInstance()->IssueTicket();
-                mArcTicket = t1;
-                sArchiveManager* t2 = sArchiveManager::getInstance();
-                t2->addTagEx(t1, rArchiveListArray::convTagId("sound_game_common"));
-                sArchiveManager* t3 = sArchiveManager::getInstance();
-                TICKET t4 = mArcTicket;
-                t3->addTagEx(t4, rArchiveListArray::convTagId("pawn"));
-                sArchiveManager* t5 = sArchiveManager::getInstance();
-                TICKET t6 = mArcTicket;
-                t5->addTagEx(t6, rArchiveListArray::convTagId("camera"));
-                sArchiveManager* t7 = sArchiveManager::getInstance();
-                TICKET t8 = mArcTicket;
-                t7->addTagEx(t8, rArchiveListArray::convTagId("game_common"));
-                sArchiveManager* t9 = sArchiveManager::getInstance();
-                TICKET t10 = mArcTicket;
-                t9->addTagEx(t10, rArchiveListArray::convTagId("collision_common"));
-                sArchiveManager* t11 = sArchiveManager::getInstance();
-                TICKET t12 = mArcTicket;
-                t11->addTagEx(t12, rArchiveListArray::convTagId("em_common"));
-                sArchiveManager* t13 = sArchiveManager::getInstance();
-                TICKET t14 = mArcTicket;
-                t13->addTagEx(t14, rArchiveListArray::convTagId("GUIGame"));
-                sArchiveManager* t15 = sArchiveManager::getInstance();
-                TICKET t16 = mArcTicket;
-                t15->addTagEx(t16, rArchiveListArray::convTagId("npc_common"));
-                sArchiveManager* t17 = sArchiveManager::getInstance();
-                TICKET t18 = mArcTicket;
-                t17->addTagEx(t18, rArchiveListArray::convTagId("tutorial_guide"));
-                sArchiveManager* t19 = sArchiveManager::getInstance();
-                TICKET t20 = mArcTicket;
-                t19->addTagEx(t20, rArchiveListArray::convTagId("om_game_common"));
-                sArchiveManager::getInstance()->attestationTicket(mArcTicket);
-                this->cArea::mRno0 = 1;
-                return false;
-            }
-        }
-        return false;
-    } else {
-        this->cArea::mRno = this->cArea::mRno & 0xFFFFFF00u;
-        return true;
-    }
+const MtDTI& aGame::getParentType() {
+    return aBase::DTI;
 }
 
-__attribute__((weak)) void aGame::init() {
-    DDON_STUB("aGame::init")
-    /* stub */
+bool aGame::load() {
+    sFlag::getInstance()->setFlagOn_Status(0);
+    bool super_load = cArea::load();
+    switch (mRno0) {
+    case LOAD_R0_INIT: {
+        mArcTicket = sArchiveManager::getInstance()->IssueTicket();
+        const MT_CHAR* tags[] = {"sound_game_common", "pawn", "camera", "game_common", "collision_common", "em_common", "GUIGame", "npc_common", "tutorial_guide", "om_game_common"};
+        for (u32 i = 0; i < 10; ++i) {
+            sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(tags[i]));
+        }
+        sArchiveManager::getInstance()->attestationTicket(mArcTicket);
+        mRno0 = LOAD_R0_MOVE;
+        break;
+    }
+    case LOAD_R0_MOVE:
+        if (super_load) {
+            if (sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket)) {
+                mRno0 = LOAD_R0_EXIT;
+            }
+        }
+        break;
+    case LOAD_R0_EXIT:
+        mRno &= 0xffffff00;
+        return true;
+    }
+    return false;
+}
+
+void aGame::init() {
+    sSetManager::getInstance()->init();
+    sPlayerManager::getInstance()->init();
+    sPlayerManager::getInstance()->initGame();
+    sAIPawnTalkMgr::getInstance()->initGame();
+    sAIPawnNotice::getInstance()->initGame();
+    sAIPawnSys::getInstance()->initGame();
+    sEnemyManager::getInstance()->init();
+    sControlManager::getInstance()->init();
+    sNpcManager::getInstance()->init();
+    sOmManager::getInstance()->loadCommonRes();
+    sOmManager::getInstance()->init();
+    sShlManager::getInstance()->init();
+    sSoundManager::getInstance()->init();
+    sQuestManagerExt::getInstance()->initGame();
+    sTutorialGuide::getInstance()->createResouce();
+    sTutorialGuide::getInstance()->registerGuideFromSavedata();
+    static_cast<sSoundExt*>(sSound::getInstance())->loadGameCommon();
+    sSetManager::getInstance()->loadCmnResource();
+    sEventManager::getInstance()->loadCmnResource();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->clearPartyReqInfoAll();
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->deleteAllPartyInviteJoinMember();
+    sObjCollision::getInstance()->createResource();
+    sObjCondition::getInstance()->createResource();
+    sEnemyManager::getInstance()->createResource();
+    sNpcManager::getInstance()->createResource();
+    sNpcManager::getInstance()->createNpcLedgerList();
+    sTalkManager::getInstance()->loadCommonResource();
+    static_cast<sCameraExt*>(sCamera::getInstance())->init();
+    sGame::getInstance()->createAreaInfoResource();
+    sQuestManagerExt::getInstance()->resetAreaRelease();
+    sShlManager::getInstance()->createShlLimitResource();
+    static_cast<sGUIExt*>(sGUI::getInstance())->clearMaintenanceReceivedFlag();
+    sGame::getInstance()->loadCommonData();
+    sPlayerManager::getInstance()->createPrologueHmStatus();
+    sFlag::getInstance()->setFlagOn_SystemFix(0);
+    sFlag::getInstance()->setFlagOn_SystemFix(20);
+    sGame::getInstance()->LoadPlayerExpTable();
+    sCraftManager::getInstance()->getCraftCtrl()->init();
+    sCraftManager::getInstance()->loadCommonCraftResource();
+    sCraftManager::getInstance()->initCraftRegulate();
+    sCraftManager::getInstance()->initCraftIrReductionData();
+    sWeatherManager::getInstance()->setSyncGame(true);
+    sWeatherManager::getInstance()->clearEventParams();
+    sWeatherManager::getInstance()->clearQuestWeatherParams();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setUseWindowActive(true);
+    sScreenShot::getInstance()->init();
+    static_cast<sGUIExt*>(sGUI::getInstance())->bootupChat();
+    sChat::getInstance()->init();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setChatForbid(false);
+    sEventManager::getInstance()->setContinuation(false);
+    sMarker::getInstance()->initGame();
+    static_cast<sAreaExt*>(sArea::getInstance())->setIsBaseOld(false);
+    sFlag::getInstance()->setFlagOff_SystemFix(19);
+    sQuestManagerExt::getInstance()->getPRTMgr()->setReturnSession(true, false);
 }
 
 void aGame::move() {
@@ -205,15 +237,7 @@ void aGame::final() {
     sPlayerManager::getInstance()->resetOnsenFlag();
 }
 
-const MtDTI& aGame::getParentType() {
-    return aBase::DTI;
-}
-
-inline aGame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-aGame::MyDTI aGame::DTI("aGame", &::cArea::DTI, 56ul, 0u, 0u);
-
-MtObject* aGame::MyDTI::newInstance() const {
-    return new (16u) aGame;
+const MtDTI& aGame::getDTI() const {
+    return aGame::DTI;
 }
 

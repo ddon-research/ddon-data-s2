@@ -303,9 +303,26 @@ inline sControlManager::cDispPriorityData::cDispPriorityData() {
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "sContextManager.h"
+#include "uHuman.h"
+
+inline void sControlManager::applyPlayerInfo(uDDOModel* pModel, uControl* pCtrl) {
+    uHuman* pPl = static_cast<uHuman*>(pModel);
+    MtVector3 pos = pCtrl->getNetPos();
+    MtVector3 dir(0.0f, 0.0f, 0.0f);
+    dir.y = pCtrl->getNetDir();
+    sGame::getInstance()->initPlayerUnit(pPl, static_cast<cContextInstHm*>(pCtrl->getContextInst()), pos, dir);
+}
 
 inline uControl* sControlManager::getUnitDirect(u32 index) {
     return static_cast<uControl*>(this->mRefArray.getBuffer()[static_cast<s32>(index)]);
+}
+
+inline bool sControlManager::isLoadCtrl(uControl* pCtrl) {
+    if (pCtrl->isPlayer() || pCtrl->isPawn()) {
+        cPlayerLoadManager& load_mgr = cContextInterface::getPlayerLoadMgr(pCtrl->getContextInst());
+        return load_mgr.getLoadStatus() != 0 && load_mgr.getLoadStatus() != 5;
+    }
+    return pCtrl->isArcLoadStart() && !pCtrl->isArcLoadFinish();
 }
 
 inline bool sControlManager::isMySelfCtrl(uControl* pCtrl) {
@@ -324,6 +341,17 @@ inline bool sControlManager::isMySelfCtrl(uControl* pCtrl) {
         }
     }
     return isMySelf;
+}
+
+inline void sControlManager::setDispOffAll() {
+    for (u8 i = 0; i < getUnitNum(); i++) {
+        uControl* pCtrl = getUnitDirect(i);
+        if (pCtrl != nullptr) {
+            pCtrl->setDispEnable(false);
+            pCtrl->setLoadPriority(-1);
+        }
+    }
+    mFadeUnitNum = 0;
 }
 
 inline MtAllocator* sControlManager::getAllocator() {

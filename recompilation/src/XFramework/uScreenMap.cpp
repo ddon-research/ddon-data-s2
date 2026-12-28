@@ -14,11 +14,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uScreenMap::usage() {
+inline uScreenMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uScreenMap::MyDTI uScreenMap::DTI("uScreenMap", &::cUnit::DTI, 88ul, 0u, 0u);
+
+MtObject* uScreenMap::MyDTI::newInstance() const {
+    return new (16u) uScreenMap;
 }
 
-const MtDTI& uScreenMap::getDTI() const {
-    return uScreenMap::DTI;
+void uScreenMap::usage() {
 }
 
 uScreenMap::~uScreenMap() {
@@ -27,9 +31,6 @@ uScreenMap::~uScreenMap() {
     }
     mpScreenMap->release();
     mpScreenMap = nullptr;
-}
-
-void uScreenMap::move() {
 }
 
 void uScreenMap::createProperty(MtPropertyList& s) {
@@ -43,12 +44,21 @@ MtUI* uScreenMap::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-inline uScreenMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uScreenMap::move() {
+}
 
-uScreenMap::MyDTI uScreenMap::DTI("uScreenMap", &::cUnit::DTI, 88ul, 0u, 0u);
+const MtDTI& uScreenMap::getDTI() const {
+    return uScreenMap::DTI;
+}
 
-__attribute__((weak)) MtObject* uScreenMap::MyDTI::newInstance() const {
-    DDON_STUB("uScreenMap::MyDTI::newInstance")
-    return nullptr;
+inline void* uScreenMap::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uScreenMap::DTI.::MtDTI::getID());
+}
+
+inline uScreenMap::uScreenMap() {
+    setDrawMode(nDraw::MODE_DEFAULT);
+    mpScreenMap = static_cast<rRenderTargetTexture*>(sResource::getInstance()->create(rRenderTargetTexture::DTI, "system\\filter\\XfTempSceneTexture", 1));
+    mPriority = 0;
 }
 

@@ -26,8 +26,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetwork::Connect::getDTI() const {
-    return nNetwork::Connect::DTI;
+inline nNetwork::Connect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::Connect::MyDTI nNetwork::Connect::DTI("nNetwork::Connect", &::MtObject::DTI, 80ul, 0u, 0u);
+
+MtObject* nNetwork::Connect::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::Connect;
 }
 
 void* nNetwork::Connect::operator new(size_t sz, u32 align) {
@@ -62,23 +66,6 @@ void nNetwork::Connect::setup(nNetwork::Session* ps) {
 
 __attribute__((weak)) void nNetwork::Connect::move() {
     DDON_STUB("nNetwork::Connect::move")
-    /* stub */
-}
-
-void nNetwork::Connect::sendPeer(s32 peer_id, const void* data_ptr, s32 data_size) {
-    mpP2p->sendPeer(peer_id, data_ptr, data_size);
-}
-
-void nNetwork::Connect::removeDriver() {
-    if (mpP2p == nullptr) {
-        return;
-    }
-    delete mpP2p;
-    mpP2p = nullptr;
-}
-
-__attribute__((weak)) void nNetwork::Connect::createRoute(u32 req_seq, const MtNetUniqueId* uniq_id, const MtNetP2pConnectInfo* con_info, s32* connect_id) {
-    DDON_STUB("nNetwork::Connect::createRoute")
     /* stub */
 }
 
@@ -118,6 +105,63 @@ void nNetwork::Connect::removeRoute(s32 route_index, MtNetError* net_err) {
     route.clear();
 }
 
+void nNetwork::Connect::setForward(s32 route_index, s32 forward_index, u32 ival, const s32* forward, u32 num) {
+    if (mNeedDetour) {
+        if (num <= 15u) {
+            mpSession->mpDatabase->mRouteList[route_index].mDirectIndex = mpSession->mpDatabase->mRouteList[forward_index].mDirectIndex;
+        }
+    }
+}
+
+void nNetwork::Connect::removeDriver() {
+    if (mpP2p == nullptr) {
+        return;
+    }
+    delete mpP2p;
+    mpP2p = nullptr;
+}
+
+void nNetwork::Connect::createRoute(u32 req_seq, const MtNetUniqueId* uniq_id, const MtNetP2pConnectInfo* con_info, s32* connect_id) {
+    for (s32 route_index = 0; route_index < 16; route_index++) {
+        nNetwork::Route& route = mpSession->mpDatabase->mRouteList[route_index];
+        if (route.mReqSession != 0 && route.mUniqueId == *uniq_id) {
+            if (connect_id != nullptr) {
+                *connect_id = -1;
+            }
+            mpSession->mDriver.mpDriver->onAnsP2pConnectFail(req_seq);
+            return;
+        }
+    }
+    for (s32 route_index = 0; route_index < 16; route_index++) {
+        nNetwork::Route& route = mpSession->mpDatabase->mRouteList[route_index];
+        bool in_use = route.mReqSession != 0;
+        for (s32 member_index = 0; member_index < 16 && !in_use; member_index++) {
+            if (mpSession->mpDatabase->mMemberList[member_index].getRouteIndex() == route_index) {
+                in_use = true;
+            }
+        }
+        if (!in_use) {
+            if (connect_id != nullptr) {
+                *connect_id = route_index;
+            }
+            mpSession->mpTransport->createRoute(route_index);
+            route.mDirectIndex = route_index;
+            route.mBandwidth = mpSession->mpTransport->getBandwidthStart();
+            route.init(req_seq, uniq_id, con_info);
+            nNetwork::RpcNetSystem_RouteKey call;
+            call.mRouteKey = mpSession->mpDatabase->mSelfKey;
+            memcpy(call.mInitConfig, mpSession->mpDatabase->mConfig, sizeof(call.mInitConfig));
+            sendMessage(route_index, call);
+            route.mConnectTime = MtNetTime::getInstance()->getTotalTime();
+            return;
+        }
+    }
+    if (connect_id != nullptr) {
+        *connect_id = -1;
+    }
+    mpSession->mDriver.mpDriver->onAnsP2pConnectFail(req_seq);
+}
+
 void nNetwork::Connect::removeRouteAll() {
     removeRoute(0, static_cast<MtNetError*>(nullptr));
     removeRoute(1, static_cast<MtNetError*>(nullptr));
@@ -137,12 +181,8 @@ void nNetwork::Connect::removeRouteAll() {
     removeRoute(15, static_cast<MtNetError*>(nullptr));
 }
 
-void nNetwork::Connect::setForward(s32 route_index, s32 forward_index, u32 ival, const s32* forward, u32 num) {
-    if (mNeedDetour) {
-        if (num <= 15u) {
-            mpSession->mpDatabase->mRouteList[route_index].mDirectIndex = mpSession->mpDatabase->mRouteList[forward_index].mDirectIndex;
-        }
-    }
+void nNetwork::Connect::sendPeer(s32 peer_id, const void* data_ptr, s32 data_size) {
+    mpP2p->sendPeer(peer_id, data_ptr, data_size);
 }
 
 bool nNetwork::Connect::tryFinal() {
@@ -187,71 +227,6 @@ void nNetwork::Connect::recvMessage(s32 index, const void* data_ptr, u32 data_si
     }
     process(index, prpc);
     delete prpc;
-}
-
-void nNetwork::Connect::onNtcDestruct() {
-}
-
-void nNetwork::Connect::onNtcFinalize() {
-}
-
-void nNetwork::Connect::onNtcDrop(MtNetError* net_err) {
-    if (mpSession->mDriver.mpDriver == nullptr) {
-        return;
-    }
-    mpSession->mDriver.mpDriver->onNtcDrop(net_err);
-}
-
-void nNetwork::Connect::onNtcPeerDrop(s32 peer_id, MtNetError* net_err) {
-    for (s32 direct_index = 0; direct_index < 16; direct_index++) {
-        nNetwork::Route& route = mpSession->mpDatabase->mRouteList[direct_index];
-        if (route.mPeerEnable && route.mPeerId == peer_id) {
-            route.clearPeerId();
-            if (!mNeedDetour) {
-                route.setFatal(*net_err);
-            } else {
-                route.mSearchTime = MtNetTime::getInstance()->getTotalTime();
-            }
-            break;
-        }
-    }
-}
-
-void nNetwork::Connect::onNtcPeerReceive(s32 peer_id, const void* data_ptr, s32 data_size) {
-    mpSession->mpTransport->recvPeer(peer_id, data_ptr, data_size);
-}
-
-void nNetwork::Connect::onAnsPeerConnectSucceed(u32 req_seq, s32 peer_id) {
-    nNetwork::SessionDatabase* v0_2 = mpSession->mpDatabase;
-    for (s32 route_index = 0; route_index <= 15; route_index = route_index + 1) {
-        if (v0_2->mRouteList[route_index].mReqPeer == req_seq) {
-            v0_2->mRouteList[route_index].registerPeerId(peer_id);
-            if (!v0_2->mRouteList[route_index].mActive) {
-                v0_2->mRouteList[route_index].mSearchTime = ::MtNetTime::mInstance.getTotalTime() + 3000ul;
-            }
-            mReqNum = mReqNum - 1;
-            return;
-        }
-    }
-    mpP2p->disconnectPeer(peer_id);
-    mReqNum = mReqNum - 1;
-}
-
-void nNetwork::Connect::onAnsPeerConnectFail(u32 req_seq, MtNetError* net_err) {
-    (::sNetwork::mpInstance)->::sNetwork::procError(net_err);
-    nNetwork::SessionDatabase* v0_9 = mpSession->mpDatabase;
-    for (int i0_0 = 0; i0_0 <= 15; i0_0 = i0_0 + 1) {
-        if (v0_9->mRouteList[i0_0].mReqPeer == req_seq) {
-            v0_9->mRouteList[i0_0].clearPeerId();
-            if (!v0_9->mRouteList[i0_0].mActive) {
-                v0_9->mRouteList[i0_0].mSearchTime = ::MtNetTime::mInstance.getTotalTime();
-            }
-            v0_9->mRouteList[i0_0].mConnectTime = ::MtNetTime::mInstance.getTotalTime() + 60000ul;
-            mReqNum = mReqNum - 1;
-            return;
-        }
-    }
-    mReqNum = mReqNum - 1;
 }
 
 void nNetwork::Connect::process(s32 src, cRemoteCall* prpc) {
@@ -363,17 +338,100 @@ void nNetwork::Connect::procRouteKey(nNetwork::RpcNetSystem_RouteKey& call, s32 
     sendMessage(route_index, ack);
 }
 
-__attribute__((weak)) void nNetwork::Connect::procConfig(nNetwork::RpcNetSystem_Config& call, s32 route_index) {
-    DDON_STUB("nNetwork::Connect::procConfig")
-    /* stub */
+void nNetwork::Connect::procConfig(nNetwork::RpcNetSystem_Config& call, s32 route_index) {
+    nNetwork::Route& route = mpSession->getRoute(route_index);
+    if (route.getMemberIndex() < 0) {
+        u8 conf[64];
+        const u8* old = route.getInitConfig();
+        for (u32 i = 0; i < 8; ++i) {
+            if (call.mDiff & (1 << i)) {
+                memcpy(conf + i * 8, call.mConfig + i * 8, 8);
+            } else {
+                memcpy(conf + i * 8, old + i * 8, 8);
+            }
+        }
+        route.setInitConfig(conf);
+    } else {
+        u8 conf[64];
+        const u8* old = mpSession->mpDatabase->mMemberList[route.getMemberIndex()].getConfig();
+        for (u32 i = 0; i < 8; ++i) {
+            if (call.mDiff & (1 << i)) {
+                memcpy(conf + i * 8, call.mConfig + i * 8, 8);
+            } else {
+                memcpy(conf + i * 8, old + i * 8, 8);
+            }
+        }
+        mpSession->mpDatabase->mMemberList[route.getMemberIndex()].setConfig(conf);
+    }
 }
 
-inline nNetwork::Connect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void nNetwork::Connect::onNtcDestruct() {
+}
 
-nNetwork::Connect::MyDTI nNetwork::Connect::DTI("nNetwork::Connect", &::MtObject::DTI, 80ul, 0u, 0u);
+void nNetwork::Connect::onNtcFinalize() {
+}
 
-MtObject* nNetwork::Connect::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::Connect;
+void nNetwork::Connect::onNtcDrop(MtNetError* net_err) {
+    if (mpSession->mDriver.mpDriver == nullptr) {
+        return;
+    }
+    mpSession->mDriver.mpDriver->onNtcDrop(net_err);
+}
+
+void nNetwork::Connect::onNtcPeerDrop(s32 peer_id, MtNetError* net_err) {
+    for (s32 direct_index = 0; direct_index < 16; direct_index++) {
+        nNetwork::Route& route = mpSession->mpDatabase->mRouteList[direct_index];
+        if (route.mPeerEnable && route.mPeerId == peer_id) {
+            route.clearPeerId();
+            if (!mNeedDetour) {
+                route.setFatal(*net_err);
+            } else {
+                route.mSearchTime = MtNetTime::getInstance()->getTotalTime();
+            }
+            break;
+        }
+    }
+}
+
+void nNetwork::Connect::onNtcPeerReceive(s32 peer_id, const void* data_ptr, s32 data_size) {
+    mpSession->mpTransport->recvPeer(peer_id, data_ptr, data_size);
+}
+
+void nNetwork::Connect::onAnsPeerConnectSucceed(u32 req_seq, s32 peer_id) {
+    nNetwork::SessionDatabase* v0_2 = mpSession->mpDatabase;
+    for (s32 route_index = 0; route_index <= 15; route_index = route_index + 1) {
+        if (v0_2->mRouteList[route_index].mReqPeer == req_seq) {
+            v0_2->mRouteList[route_index].registerPeerId(peer_id);
+            if (!v0_2->mRouteList[route_index].mActive) {
+                v0_2->mRouteList[route_index].mSearchTime = ::MtNetTime::mInstance.getTotalTime() + 3000ul;
+            }
+            mReqNum = mReqNum - 1;
+            return;
+        }
+    }
+    mpP2p->disconnectPeer(peer_id);
+    mReqNum = mReqNum - 1;
+}
+
+void nNetwork::Connect::onAnsPeerConnectFail(u32 req_seq, MtNetError* net_err) {
+    (::sNetwork::mpInstance)->::sNetwork::procError(net_err);
+    nNetwork::SessionDatabase* v0_9 = mpSession->mpDatabase;
+    for (int i0_0 = 0; i0_0 <= 15; i0_0 = i0_0 + 1) {
+        if (v0_9->mRouteList[i0_0].mReqPeer == req_seq) {
+            v0_9->mRouteList[i0_0].clearPeerId();
+            if (!v0_9->mRouteList[i0_0].mActive) {
+                v0_9->mRouteList[i0_0].mSearchTime = ::MtNetTime::mInstance.getTotalTime();
+            }
+            v0_9->mRouteList[i0_0].mConnectTime = ::MtNetTime::mInstance.getTotalTime() + 60000ul;
+            mReqNum = mReqNum - 1;
+            return;
+        }
+    }
+    mReqNum = mReqNum - 1;
+}
+
+const MtDTI& nNetwork::Connect::getDTI() const {
+    return nNetwork::Connect::DTI;
 }
 
 inline void nNetwork::Connect::procHealthCheck(nNetwork::RpcNetSystem_HealthCheck& call, s32 route_index) {

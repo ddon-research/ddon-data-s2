@@ -10,6 +10,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
+#include "cContextPlayerInfo.h"
 #include "cEfcHandle.h"
 #include "cHitNode.h"
 #include "../../XFramework/cResource.h"
@@ -40,75 +41,23 @@
 #include "sSoundExt.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uShlBase.h"
 #include "uShlSpeed.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamArrow::getDTI() const {
-    return cShlParamArrow::DTI;
-}
-
 inline void cShlParamArrow::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamArrow::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamArrow::getShlDTI() const {
-    return uShlArrow::DTI;
-}
-
-void cShlParamArrow::createProperty(MtPropertyList& s) {
-    this->cShlParamSpeed::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "isRepelled", &isRepelled, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "repelledDist", &repelledDist, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "canExplode", &canExplode, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "explodeShlType", &explodeShlType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "useModel", &useModel, 0u, 0u);
-}
-
-void cShlParamArrow::createPropertySE(MtPropertyList& s) {
-    this->cShlParamSpeed::createPropertySE(s);
-    s << MtProperty(static_cast<MtObject*>(this), "seNoMatHitSE", &seNoMatHitSE, 0u, 0u);
-}
-
-void cShlParamArrow::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamSpeed::copy(pParamBase);
-    const cShlParamArrow* pParam = static_cast<const cShlParamArrow*>(pParamBase);
-    canExplode = pParam->canExplode;
-    isRepelled = pParam->isRepelled;
-    repelledDist = pParam->repelledDist;
-    seNoMatHitSE = pParam->seNoMatHitSE;
-    explodeShlType = pParam->explodeShlType;
-    useModel = pParam->useModel;
+MtObject* uShlArrow::MyDTI::newInstance() const {
+    return new (16u) uShlArrow;
 }
 
 MtObject* cShlParamArrow::MyDTI::newInstance() const {
     return new (16u) cShlParamArrow;
-}
-
-const MtDTI& cShlParamArrowInc::getDTI() const {
-    return cShlParamArrowInc::DTI;
-}
-
-MtDTI& cShlParamArrowInc::getShlDTI() const {
-    return uShlArrowInc::DTI;
-}
-
-void cShlParamArrowInc::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-}
-
-void cShlParamArrowInc::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-}
-
-MtObject* cShlParamArrowInc::MyDTI::newInstance() const {
-    return new (16u) cShlParamArrowInc;
-}
-
-const MtDTI& uShlArrow::getDTI() const {
-    return uShlArrow::DTI;
 }
 
 const cShlParamArrow* uShlArrow::getShlParam() const {
@@ -119,61 +68,17 @@ uShlArrow::~uShlArrow() {
 }
 
 void uShlArrow::setup() {
-    // Approximate from the ELF
-    this->uShlSpeed::setup();
-    if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(getShlParamBase()) + 493)) == 0) {
-        return;
-    }
-    uDDOModel* t0 = mpOwner;
-    if (t0 == nullptr) {
-        return;
-    }
-    if (t0->isEnable()) {
-        if (t0->mIsHuman) {
-            if (t0->getOcdCtrlPtr()->isOcdActive(12292u)) {
-                unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376);
-                if (t1 != 0) {
-                    if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)) + 255) <= 9) {
-                        u32 t2 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)));
-                        if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t1 + (static_cast<unsigned long>(t2) * 80)) + (static_cast<unsigned long>(nHuman::getCustomSkillIdArrayIndex(nHuman::CUSTOM_SKILL_ID_07)) * 4)) + 2376)) > 5) {
-                            mExplosionLv = 2;
-                        } else {
-                            mExplosionLv = 1;
-                        }
-                        mExplosionType = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 504);
-                    } else {
-                        mExplosionLv = 1;
-                        mExplosionType = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 504);
-                    }
-                } else {
-                    mExplosionLv = 1;
-                    mExplosionType = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 504);
-                }
+    uShlSpeed::setup();
+    if (getShlParam()->canExplode) {
+        if (mpOwner != nullptr && mpOwner->isEnable() && mpOwner->isHuman()) {
+            uHuman* pHm = static_cast<uHuman*>(mpOwner);
+            if (pHm->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_HUMAN_EXPLOSIVE_ARROW)) {
+                nHuman::HM_SKILL_LV skillLv = pHm->getCustomSkillLv(nHuman::CUSTOM_SKILL_ID_07);
+                mExplosionLv = skillLv < nHuman::HM_SKILL_LV_06 ? 1 : 2;
+                mExplosionType = getShlParam()->explodeShlType;
             }
         }
     }
-}
-
-__attribute__((weak)) void uShlArrow::updateSub() {
-    DDON_STUB("uShlArrow::updateSub")
-    /* stub */
-}
-
-__attribute__((weak)) void uShlArrow::after() {
-    DDON_STUB("uShlArrow::after")
-    /* stub */
-}
-
-void uShlArrow::kill() {
-    if (mprSECmn != nullptr) {
-        mprSECmn->release();
-        mprSECmn = nullptr;
-    }
-    if (mpEfcExplosionHandle != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcExplosionHandle, 4u);
-        mpEfcExplosionHandle = nullptr;
-    }
-    this->uShlSpeed::kill();
 }
 
 void uShlArrow::updateEfcHandle() {
@@ -188,61 +93,59 @@ void uShlArrow::updateEfcHandle() {
     mpEfcExplosionHandle = nullptr;
 }
 
-void uShlArrow::floorHit(const MtVector3& hitPos) {
-    setSPShl();
+__attribute__((weak)) void uShlArrow::updateSub() {
+    DDON_STUB("uShlArrow::updateSub")
+    /* stub */
 }
 
-void uShlArrow::setShlEfct() {
-    if (mprEpv == nullptr || getShlParamBase()->epvNoShl < 0) {
+void uShlArrow::setSPShl() {
+    if (mExplosionLv == 0) {
         return;
     }
-    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
-        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
-        return;
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.mShotGroup = SHL_PARAM_GRP_EXPLOSIVE;
+    info.mShotIndex = (mExplosionLv == 1) ? SHL_PARAM_IDX_EXPLOSIVE_S : SHL_PARAM_IDX_EXPLOSIVE_L;
+    info.mShotIndex += mExplosionType;
+    info.mPos = mPos;
+    info.mDirection = getMatMainDir();
+    mpOwner->getShlShotCtrlPtr()->requestShotShell(info, false);
+    mExplosionLv = 0;
+    if (mpEfcExplosionHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcExplosionHandle, 4);
+        mpEfcExplosionHandle = nullptr;
     }
-    
-    uShlBase::setShlEfct();
-    if (mExplosionLv != 0u) {
+}
+
+void uShlArrow::setWaterHitEfct(const MtVector3& pos) {
+    if (mprEpv != nullptr && getShlParam()->epvNoScrHit >= 0) {
         sEffectExt::EfcParam param;
-        if ((getShlParamBase()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
-            param.setParent(getEfctParent(), -1);
-        } else {
-            param.setPos(mPos);
-        }
-        uDDOModel* pOrigin = this;
-        if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
-            pOrigin = mpOwner;
-        }
-        mpEfcExplosionHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, 4, 19, param, pOrigin);
-    }
-}
-
-void uShlArrow::requestShotSE() {
-    this->uShlBase::requestShotSE();
-    if (mIsSkipShotEffect) {
-        return;
-    }
-    u32 t0 = mExplosionLv;
-    if (t0 == 0) {
-        return;
-    }
-    uDDOModel* t1 = mpOwner;
-    if (t1 == nullptr) {
-        return;
-    }
-    if (t1->isEnable()) {
-        if (t1->mIsHuman) {
-            if (t1->mpMotionSe != nullptr) {
-                sSound* t2 = sSound::getInstance();
-                static_cast<sSoundExt*>(t2)->requestSeEx(t1->mpMotionSe->getRequest(3u), (t0 == 1) ? 121u : 221u, static_cast<MtObject*>(t1), static_cast<const uCoord*>(this), -1);
+        param.setPos(pos);
+        switch (getShlParam()->scrHitEfType) {
+            case cShlParamBase::HIT_MARK_TYPE_INV_MOVE:
+                param.setDir(MtVector3::AxisY, 6u);
+                break;
+            case cShlParamBase::HIT_MARK_TYPE_AXIS_Y:
+                param.setDir(MtVector3::AxisY, 6u);
+                break;
+            case cShlParamBase::HIT_MARK_TYPE_HIT_NORMAL:
+                param.setDir(mHitNormal, 6u);
+                break;
+            case cShlParamBase::HIT_MARK_TYPE_LAND_NORMAL_MOVE: {
+                MtMatrix mat;
+                if (nDDOMath::calcRotateVectorYZ(mat, mHitNormal, mShlMoveDir, MtVector3::AxisZ, MtVector3::Zero)) {
+                    MtVector3 vec = mat.eulerAngleZXY();
+                    vec.x *= 57.2957763671875f;
+                    vec.y *= 57.2957763671875f;
+                    vec.z *= 57.2957763671875f;
+                    param.setAngle(vec);
+                }
+                break;
             }
         }
+        u32 material = mMaterialFlag | rEffectProvider::EFC_MATERIAL_GROUP_WATER;
+        param.setMaterialFlag(material);
+        setEffect(getShlParam()->epvNoScrHit, param);
     }
-}
-
-__attribute__((weak)) void uShlArrow::setSPShl() {
-    DDON_STUB("uShlArrow::setSPShl")
-    /* stub */
 }
 
 void uShlArrow::requestSpLandHitSE(sCollision::TriangleInfo* info) {
@@ -390,44 +293,116 @@ void uShlArrow::requestSpLandHitSE(sCollision::TriangleInfo* info) {
     }
 }
 
-void uShlArrow::setWaterHitEfct(const MtVector3& pos) {
-    if (mprEpv != nullptr && getShlParam()->epvNoScrHit >= 0) {
+void uShlArrow::setShlEfct() {
+    if (mprEpv == nullptr || getShlParamBase()->epvNoShl < 0) {
+        return;
+    }
+    if (mpOwner != nullptr && !mpOwner->mIsPlayer &&
+        (getShlParamBase()->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return;
+    }
+    
+    uShlBase::setShlEfct();
+    if (mExplosionLv != 0u) {
         sEffectExt::EfcParam param;
-        param.setPos(pos);
-        switch (getShlParam()->scrHitEfType) {
-            case cShlParamBase::HIT_MARK_TYPE_INV_MOVE:
-                param.setDir(MtVector3::AxisY, 6u);
-                break;
-            case cShlParamBase::HIT_MARK_TYPE_AXIS_Y:
-                param.setDir(MtVector3::AxisY, 6u);
-                break;
-            case cShlParamBase::HIT_MARK_TYPE_HIT_NORMAL:
-                param.setDir(mHitNormal, 6u);
-                break;
-            case cShlParamBase::HIT_MARK_TYPE_LAND_NORMAL_MOVE: {
-                MtMatrix mat;
-                if (nDDOMath::calcRotateVectorYZ(mat, mHitNormal, mShlMoveDir, MtVector3::AxisZ, MtVector3::Zero)) {
-                    MtVector3 vec = mat.eulerAngleZXY();
-                    vec.x *= 57.2957763671875f;
-                    vec.y *= 57.2957763671875f;
-                    vec.z *= 57.2957763671875f;
-                    param.setAngle(vec);
-                }
-                break;
-            }
+        if ((getShlParamBase()->efOption & cShlParamBase::EO_SHL_CONST) != 0) {
+            param.setParent(getEfctParent(), -1);
+        } else {
+            param.setPos(mPos);
         }
-        u32 material = mMaterialFlag | rEffectProvider::EFC_MATERIAL_GROUP_WATER;
-        param.setMaterialFlag(material);
-        setEffect(getShlParam()->epvNoScrHit, param);
+        uDDOModel* pOrigin = this;
+        if ((getShlParamBase()->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0) {
+            pOrigin = mpOwner;
+        }
+        mpEfcExplosionHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, 4, 19, param, pOrigin);
     }
 }
 
-MtObject* uShlArrow::MyDTI::newInstance() const {
-    return new (16u) uShlArrow;
+void uShlArrow::requestShotSE() {
+    this->uShlBase::requestShotSE();
+    if (mIsSkipShotEffect) {
+        return;
+    }
+    u32 t0 = mExplosionLv;
+    if (t0 == 0) {
+        return;
+    }
+    uDDOModel* t1 = mpOwner;
+    if (t1 == nullptr) {
+        return;
+    }
+    if (t1->isEnable()) {
+        if (t1->mIsHuman) {
+            if (t1->mpMotionSe != nullptr) {
+                sSound* t2 = sSound::getInstance();
+                static_cast<sSoundExt*>(t2)->requestSeEx(t1->mpMotionSe->getRequest(3u), (t0 == 1) ? 121u : 221u, static_cast<MtObject*>(t1), static_cast<const uCoord*>(this), -1);
+            }
+        }
+    }
 }
 
-const MtDTI& uShlArrowInc::getDTI() const {
-    return uShlArrowInc::DTI;
+void uShlArrow::floorHit(const MtVector3& hitPos) {
+    setSPShl();
+}
+
+void uShlArrow::after() {
+    uShlBase::after();
+    if (mpAtkNode != nullptr && getShlParam()->isRepelled) {
+        f32 repelledDist = getShlParam()->repelledDist;
+        if (getShlParam()->criticalBit & 4) {
+            repelledDist += mExtendCriDist;
+        } else if (getShlParam()->criticalBit & 2) {
+            if (mExtendCriDist + getShlParam()->colTimer_1 > repelledDist) {
+                repelledDist += mExtendCriDist;
+            }
+        } else if (getShlParam()->criticalBit & 1) {
+            if (mExtendCriDist + getShlParam()->colTimer_0 > repelledDist) {
+                repelledDist += mExtendCriDist;
+            }
+        }
+        if (mDistance >= repelledDist) {
+            rObjCollision* prCol = getObjCollisionPtr()->getResource(1);
+            if (prCol != nullptr && prCol->mpAttackParam != nullptr) {
+                cAttackParam* pAtk = prCol->mpAttackParam->getData(2);
+                mpAtkNode->setAttackParam(pAtk);
+                mpAtkNode->setAttackParamRes(prCol->mpAttackParam);
+            }
+        }
+    }
+}
+
+void uShlArrow::kill() {
+    if (mprSECmn != nullptr) {
+        mprSECmn->release();
+        mprSECmn = nullptr;
+    }
+    if (mpEfcExplosionHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcExplosionHandle, 4u);
+        mpEfcExplosionHandle = nullptr;
+    }
+    this->uShlSpeed::kill();
+}
+
+void cShlParamArrow::createProperty(MtPropertyList& s) {
+    this->cShlParamSpeed::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "isRepelled", &isRepelled, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "repelledDist", &repelledDist, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "canExplode", &canExplode, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "explodeShlType", &explodeShlType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "useModel", &useModel, 0u, 0u);
+}
+
+void cShlParamArrow::createPropertySE(MtPropertyList& s) {
+    this->cShlParamSpeed::createPropertySE(s);
+    s << MtProperty(static_cast<MtObject*>(this), "seNoMatHitSE", &seNoMatHitSE, 0u, 0u);
+}
+
+MtObject* uShlArrowInc::MyDTI::newInstance() const {
+    return new (16u) uShlArrowInc;
+}
+
+MtObject* cShlParamArrowInc::MyDTI::newInstance() const {
+    return new (16u) cShlParamArrowInc;
 }
 
 uShlArrowInc::~uShlArrowInc() {
@@ -453,8 +428,47 @@ void uShlArrowInc::kill() {
     this->uShlBase::kill();
 }
 
-MtObject* uShlArrowInc::MyDTI::newInstance() const {
-    return new (16u) uShlArrowInc;
+void cShlParamArrowInc::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+}
+
+const MtDTI& cShlParamArrow::getDTI() const {
+    return cShlParamArrow::DTI;
+}
+
+MtDTI& cShlParamArrow::getShlDTI() const {
+    return uShlArrow::DTI;
+}
+
+void cShlParamArrow::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamSpeed::copy(pParamBase);
+    const cShlParamArrow* pParam = static_cast<const cShlParamArrow*>(pParamBase);
+    canExplode = pParam->canExplode;
+    isRepelled = pParam->isRepelled;
+    repelledDist = pParam->repelledDist;
+    seNoMatHitSE = pParam->seNoMatHitSE;
+    explodeShlType = pParam->explodeShlType;
+    useModel = pParam->useModel;
+}
+
+const MtDTI& cShlParamArrowInc::getDTI() const {
+    return cShlParamArrowInc::DTI;
+}
+
+MtDTI& cShlParamArrowInc::getShlDTI() const {
+    return uShlArrowInc::DTI;
+}
+
+void cShlParamArrowInc::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+}
+
+const MtDTI& uShlArrow::getDTI() const {
+    return uShlArrow::DTI;
+}
+
+const MtDTI& uShlArrowInc::getDTI() const {
+    return uShlArrowInc::DTI;
 }
 
 inline uShlArrow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -19,20 +19,20 @@
 extern template __attribute__((noinline)) void rTbl2<cCharacterEditPresetPalette>::allocData(unsigned int);
 #endif
 
-const MtDTI& cCharacterEditPresetPalette::getDTI() const {
-    return cCharacterEditPresetPalette::DTI;
-}
-
 inline cCharacterEditPresetPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCharacterEditPresetPalette::MyDTI cCharacterEditPresetPalette::DTI("cCharacterEditPresetPalette", &::cCharacterEditPaletteBase::DTI, 32ul, 0u, 0u);
+
+inline rCharacterEditPresetPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCharacterEditPresetPalette::MyDTI rCharacterEditPresetPalette::DTI("rCharacterEditPresetPalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cCharacterEditPresetPalette::MyDTI::newInstance() const {
     return new (16u) cCharacterEditPresetPalette;
 }
 
-const MtDTI& rCharacterEditPresetPalette::getDTI() const {
-    return rCharacterEditPresetPalette::DTI;
+MtObject* rCharacterEditPresetPalette::MyDTI::newInstance() const {
+    return new (16u) rCharacterEditPresetPalette;
 }
 
 bool rCharacterEditPresetPalette::loadData(MtDataReader& r, cCharacterEditPresetPalette* pData) {
@@ -40,14 +40,6 @@ bool rCharacterEditPresetPalette::loadData(MtDataReader& r, cCharacterEditPreset
     nDDOIO::readData(r, pData->mUID);
     nDDOIO::readData(r, pData->mPath);
     return true;
-}
-
-MT_CTSTR rCharacterEditPresetPalette::getExt() const {
-    return "edt_pset_pal";
-}
-
-u32 rCharacterEditPresetPalette::getDataVersion() const {
-    return 34;
 }
 
 bool rCharacterEditPresetPalette::loadCore(MtDataReader& r) {
@@ -76,12 +68,20 @@ bool rCharacterEditPresetPalette::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rCharacterEditPresetPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCharacterEditPresetPalette::getDTI() const {
+    return rCharacterEditPresetPalette::DTI;
+}
 
-rCharacterEditPresetPalette::MyDTI rCharacterEditPresetPalette::DTI("rCharacterEditPresetPalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+MT_CTSTR rCharacterEditPresetPalette::getExt() const {
+    return "edt_pset_pal";
+}
 
-MtObject* rCharacterEditPresetPalette::MyDTI::newInstance() const {
-    return new (16u) rCharacterEditPresetPalette;
+u32 rCharacterEditPresetPalette::getDataVersion() const {
+    return 34;
+}
+
+const MtDTI& cCharacterEditPresetPalette::getDTI() const {
+    return cCharacterEditPresetPalette::DTI;
 }
 
 template cCharacterEditPresetPalette* rTbl2<cCharacterEditPresetPalette>::getData(unsigned int);

@@ -17,6 +17,7 @@ class MtPropertyList;
 class MtString;
 class cGUIUtility;
 class cQuestTask;
+namespace nCharacterData { struct stEquipData; }
 namespace nCharacterData { struct stItemParam; }
 namespace nGUIItem { class cItem; }
 class sItemManager;
@@ -49,7 +50,10 @@ class cCraftParam : public MtObject
 {
     friend class cGUIUtility;
     friend class cItemParam;
+    friend struct nCharacterData::stEquipData;
+    friend class sItemManager;
     friend class uGUIBase;
+    friend class uGUIItemBase01;
 public:
     class MyDTI;
 public:
@@ -230,6 +234,10 @@ inline const rItemList::rItemParam* cItemParam::getItemParamConst() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u8 cCraftParam::getPlusParam() const {
+    return mCraftPlusParam;
+}
+
 inline u8 cItemParam::getColorNo() const {
     // unproven
     return this->mColorNo;
@@ -255,6 +263,15 @@ inline u32 cItemParam::getElementEquipNum() const {
     return mCraftParam.getElementEquipNum();
 }
 
+inline u32 cItemParam::getEquipCharID() {
+    return mEquipCharID;
+}
+
+inline u16 cItemParam::getEquipPoint() const {
+    // unproven
+    return this->mEquipPoint;
+}
+
 inline rItemList::rItemParam* cItemParam::getItemParam() {
     return this->mpItemResParam;
 }
@@ -271,12 +288,37 @@ inline bool cItemParam::isEquip() const {
     return mEquipCharID != 0;
 }
 
+inline bool cItemParam::isFlag(nCharacterData::FLAG_BIT flag) const {
+    return mItemParam.getFlag(flag);
+}
+
 inline void cItemParam::setColorNo(u8 no) {
     mColorNo = no;
 }
 
+inline void cItemParam::setCustomSort(u8 sortParam) {
+    this->mCustomSort = sortParam;
+}
+
+inline void cItemParam::setFlag(nCharacterData::FLAG_BIT flag) {
+    mItemParam.onFlag(flag);
+}
+
+inline void cItemParam::setItemLocalNum(u32 ItemNum) {
+    mItemParam.mItemLocalNum = static_cast<u16>(ItemNum);
+}
+
 inline void cItemParam::setItemNo(u32 ItemNo) {
     mItemParam.mItemNo = ItemNo;
+}
+
+inline void cItemParam::setItemParam(rItemList::rItemParam* pParam) {
+    // unproven
+    mpItemResParam = pParam;
+}
+
+inline void cItemParam::setSlotNo(u32 SlotNo) {
+    mItemParam.mKey = SlotNo + 1;
 }
 
 inline void* cCraftParam::operator new(size_t sz, u32 align) {

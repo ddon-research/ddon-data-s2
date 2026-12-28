@@ -182,6 +182,21 @@ inline const cStorageDataBase::UserHeader& uGUISaveListComment::getUserHeader() 
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MT_CTSTR uGUISaveListComment::getCommonMsg(u32 msgID) const {
+    rGUIMessage* pMsgRes = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage();
+    if (pMsgRes) {
+        return pMsgRes->getMessage(msgID);
+    }
+    return "";
+}
+
+inline MT_CTSTR uGUISaveListComment::getSaveListMsg(u32 msgID) const {
+    if (mpGMDRes) {
+        return mpGMDRes->getMessage(msgID);
+    }
+    return "";
+}
+
 inline s32 uGUISaveListComment::getSelectPos() const {
     return mpCtrlV != nullptr ? mpCtrlV->getCurrentPos() : 0;
 }

@@ -20,12 +20,16 @@ class MtPropertyList;
 class MtSize;
 class MtUI;
 namespace nDraw { class DepthStencilView; }
+namespace nDraw { class Material; }
 namespace nDraw { class MaterialStd; }
 namespace nDraw { class RenderTargetView; }
 namespace nDraw { class Texture; }
 class sCamera;
 class sRender;
 class uColorCorrectFilter;
+class uFishEyeFilter;
+class uProjectionTexture;
+class uTangentBlurFilter;
 
 namespace nDraw {
     enum ANTIALIAS_ALT_TYPE
@@ -134,10 +138,14 @@ namespace nDraw {
 namespace nDraw {
     class Scene : public nDraw::Resource
     {
+        friend class nDraw::Material;
         friend class nDraw::MaterialStd;
         friend class ::sCamera;
         friend class ::sRender;
         friend class ::uColorCorrectFilter;
+        friend class ::uFishEyeFilter;
+        friend class ::uProjectionTexture;
+        friend class ::uTangentBlurFilter;
     public:
         class MyDTI;
     public:
@@ -272,6 +280,11 @@ inline u32 nDraw::Scene::getAttributes() const {
     return mAttributes;
 }
 
+inline nDraw::DEFERRED_LIGHTING_TRANSPARENT_TYPE nDraw::Scene::getDeferredLightingTransparentType() const {
+    // unproven
+    return mDeferredLightingTransparentType;
+}
+
 inline nDraw::DepthStencilView* nDraw::Scene::getDepthStencilView(nDraw::PASS_TYPE pass) const {
     return mpDSView[pass] != nullptr ? mpDSView[pass]->mpDSView[0] : nullptr;
 }
@@ -291,6 +304,11 @@ inline nDraw::RenderTargetView* nDraw::Scene::getRenderTargetView(nDraw::PASS_TY
 
 inline nDraw::Texture* nDraw::Scene::getTexture(nDraw::PASS_TYPE pass) const {
     return mpTexture[pass];
+}
+
+inline bool nDraw::Scene::isUseReduction() const {
+    // unproven
+    return mReduction;
 }
 
 inline void nDraw::Scene::setClearColor(MtColor c) {

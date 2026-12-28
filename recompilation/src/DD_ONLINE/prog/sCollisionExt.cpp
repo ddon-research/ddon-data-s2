@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCollisionExt::getDTI() const {
-    return sCollisionExt::DTI;
+inline sCollisionExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sCollisionExt::MyDTI sCollisionExt::DTI("sCollisionExt", &::sCollision::DTI, 0x11660ul, 0u, 0u);
+
+MtObject* sCollisionExt::MyDTI::newInstance() const {
+    return new (16u) sCollisionExt(nullptr);
 }
 
 void* sCollisionExt::operator new(size_t sz, u32 align) {
@@ -100,11 +104,7 @@ bool sCollisionExt::isTargetPolygon(u32 TargetPolygonAttribute, const rCollision
 void sCollisionExt::replaceAttribute(rCollision::MaterialInfo& material) {
 }
 
-inline sCollisionExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sCollisionExt::MyDTI sCollisionExt::DTI("sCollisionExt", &::sCollision::DTI, 0x11660ul, 0u, 0u);
-
-MtObject* sCollisionExt::MyDTI::newInstance() const {
-    return new (16u) sCollisionExt(nullptr);
+const MtDTI& sCollisionExt::getDTI() const {
+    return sCollisionExt::DTI;
 }
 

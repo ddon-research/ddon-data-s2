@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sToolExt::getDTI() const {
-    return sToolExt::DTI;
+inline sToolExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sToolExt::MyDTI sToolExt::DTI("sToolExt", &::sTool::DTI, 24ul, 0u, 0u);
+
+MtObject* sToolExt::MyDTI::newInstance() const {
+    return new (16u) sToolExt(0x10000u);
 }
 
 void* sToolExt::operator new(size_t sz, u32 align) {
@@ -28,11 +32,7 @@ void sToolExt::operator delete(void* p_addr) {
     sToolExt::getAllocator()->memFree(p_addr);
 }
 
-inline sToolExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sToolExt::MyDTI sToolExt::DTI("sToolExt", &::sTool::DTI, 24ul, 0u, 0u);
-
-MtObject* sToolExt::MyDTI::newInstance() const {
-    return new (16u) sToolExt(0x10000u);
+const MtDTI& sToolExt::getDTI() const {
+    return sToolExt::DTI;
 }
 

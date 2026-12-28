@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEnemySound::getDTI() const {
-    return cpEnemySound::DTI;
+inline cpEnemySound::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEnemySound::MyDTI cpEnemySound::DTI("cpEnemySound", &::cpComponent::DTI, 88ul, 0u, 0u);
+
+MtObject* cpEnemySound::MyDTI::newInstance() const {
+    return new (16u) cpEnemySound;
 }
 
 void* cpEnemySound::operator new(size_t sz, u32 align) {
@@ -51,16 +55,9 @@ void cpEnemySound::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-void cpEnemySound::setResource(rEmSoundTable* pRes) {
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpEmSoundTableRes != nullptr) {
-        mpEmSoundTableRes->release();
-        mpEmSoundTableRes = nullptr;
-    }
-    mpEmSoundTableRes = pRes;
-    pRes->addRef();
+__attribute__((weak)) bool cpEnemySound::playSound(const cEmSoundTable* pEmSoundTable) {
+    DDON_STUB("cpEnemySound::playSound")
+    return {};
 }
 
 void cpEnemySound::playSoundIdx(u32 idx) {
@@ -83,16 +80,19 @@ void cpEnemySound::playSoundIdx(u32 idx) {
     }
 }
 
-__attribute__((weak)) bool cpEnemySound::playSound(const cEmSoundTable* pEmSoundTable) {
-    DDON_STUB("cpEnemySound::playSound")
-    return {};
+void cpEnemySound::setResource(rEmSoundTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEmSoundTableRes != nullptr) {
+        mpEmSoundTableRes->release();
+        mpEmSoundTableRes = nullptr;
+    }
+    mpEmSoundTableRes = pRes;
+    pRes->addRef();
 }
 
-inline cpEnemySound::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEnemySound::MyDTI cpEnemySound::DTI("cpEnemySound", &::cpComponent::DTI, 88ul, 0u, 0u);
-
-MtObject* cpEnemySound::MyDTI::newInstance() const {
-    return new (16u) cpEnemySound;
+const MtDTI& cpEnemySound::getDTI() const {
+    return cpEnemySound::DTI;
 }
 

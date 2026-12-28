@@ -13,8 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cRoomWearParam::getDTI() const {
-    return cRoomWearParam::DTI;
+inline cRoomWearParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cRoomWearParam::MyDTI cRoomWearParam::DTI("cRoomWearParam", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rRoomWearParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rRoomWearParam::MyDTI rRoomWearParam::DTI("rRoomWearParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cRoomWearParam::MyDTI::newInstance() const {
+    return new (16u) cRoomWearParam;
 }
 
 cRoomWearParam::~cRoomWearParam() {
@@ -67,16 +75,8 @@ u16 cRoomWearParam::getAC(u32 sex) {
     return *((sex == 0) ? (&mAC_M) : (&mAC_W));
 }
 
-inline cRoomWearParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cRoomWearParam::MyDTI cRoomWearParam::DTI("cRoomWearParam", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cRoomWearParam::MyDTI::newInstance() const {
-    return new (16u) cRoomWearParam;
-}
-
-const MtDTI& rRoomWearParam::getDTI() const {
-    return rRoomWearParam::DTI;
+MtObject* rRoomWearParam::MyDTI::newInstance() const {
+    return new (16u) rRoomWearParam;
 }
 
 bool rRoomWearParam::loadData(MtDataReader& in, cRoomWearParam* pData) {
@@ -99,20 +99,20 @@ bool rRoomWearParam::loadData(MtDataReader& in, cRoomWearParam* pData) {
     return true;
 }
 
+const MtDTI& cRoomWearParam::getDTI() const {
+    return cRoomWearParam::DTI;
+}
+
+const MtDTI& rRoomWearParam::getDTI() const {
+    return rRoomWearParam::DTI;
+}
+
 MT_CTSTR rRoomWearParam::getExt() const {
     return "rwr";
 }
 
 u32 rRoomWearParam::getDataVersion() const {
     return 1;
-}
-
-inline rRoomWearParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rRoomWearParam::MyDTI rRoomWearParam::DTI("rRoomWearParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rRoomWearParam::MyDTI::newInstance() const {
-    return new (16u) rRoomWearParam;
 }
 
 template cRoomWearParam* rTbl2<cRoomWearParam>::getData(unsigned int);

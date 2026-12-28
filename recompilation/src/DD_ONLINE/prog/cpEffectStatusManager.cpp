@@ -21,20 +21,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEffectStatus::getDTI() const {
-    return cEffectStatus::DTI;
-}
-
 inline cEffectStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEffectStatus::MyDTI cEffectStatus::DTI("cEffectStatus", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline cpEffectStatusManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEffectStatusManager::MyDTI cpEffectStatusManager::DTI("cpEffectStatusManager", &::cpComponent::DTI, 128ul, 0u, 0u);
 
 MtObject* cEffectStatus::MyDTI::newInstance() const {
     return new (16u) cEffectStatus;
 }
 
-const MtDTI& cpEffectStatusManager::getDTI() const {
-    return cpEffectStatusManager::DTI;
+MtObject* cpEffectStatusManager::MyDTI::newInstance() const {
+    return new (16u) cpEffectStatusManager;
 }
 
 void* cpEffectStatusManager::operator new(size_t sz, u32 align) {
@@ -54,8 +54,34 @@ void cpEffectStatusManager::setup() {
     }
 }
 
+void cpEffectStatusManager::after() {
+    for (u32 i = 0; i < mEffectArray.length();) {
+        cEffectStatus* pEffectStatus = static_cast<cEffectStatus*>(mEffectArray[i]->cast(cEffectStatus::DTI));
+        if (pEffectStatus != nullptr) {
+            pEffectStatus->updateSyncFlag(mSyncFlag);
+            if (pEffectStatus->getEfcHandle() == nullptr) {
+                mEffectArray.erase(i);
+                continue;
+            }
+        }
+        i++;
+    }
+    copySyncFlagtoOld();
+    clearSyncFlag();
+}
+
 void cpEffectStatusManager::kill() {
     allKill(sEffectExt::EFC_END_TYPE_KILL);
+}
+
+void cpEffectStatusManager::allKill(sEffectExt::EFC_END_TYPE type) {
+    for (u32 i = 0; i < mEffectArray.length(); i++) {
+        cEffectStatus* pEffectStatus = static_cast<cEffectStatus*>(mEffectArray[i]->cast(cEffectStatus::DTI));
+        if (pEffectStatus != nullptr) {
+            pEffectStatus->deleteHandle(type);
+        }
+    }
+    mEffectArray.deleteAll(true);
 }
 
 void cpEffectStatusManager::updatePtr() {
@@ -99,31 +125,6 @@ bool cpEffectStatusManager::setSynchronizeEffect(u64 syncFlag, sEffectExt::EFC_E
     } else {
         return false;
     }
-}
-
-__attribute__((weak)) void cpEffectStatusManager::after() {
-    DDON_STUB("cpEffectStatusManager::after")
-    /* stub */
-}
-
-__attribute__((weak)) void cpEffectStatusManager::endEffect(s32 IndexNo, s32 ElementNo) {
-    DDON_STUB("cpEffectStatusManager::endEffect")
-    /* stub */
-}
-
-void cpEffectStatusManager::allKill(sEffectExt::EFC_END_TYPE type) {
-    for (u32 i = 0; i < mEffectArray.length(); i++) {
-        cEffectStatus* pEffectStatus = static_cast<cEffectStatus*>(mEffectArray[i]->cast(cEffectStatus::DTI));
-        if (pEffectStatus != nullptr) {
-            pEffectStatus->deleteHandle(type);
-        }
-    }
-    mEffectArray.deleteAll(true);
-}
-
-__attribute__((weak)) void cpEffectStatusManager::updateEfcHandle() {
-    DDON_STUB("cpEffectStatusManager::updateEfcHandle")
-    /* stub */
 }
 
 cEfcHandle* cpEffectStatusManager::getEfcHandle(u64 syncFlag) {
@@ -170,11 +171,35 @@ cEfcHandle* cpEffectStatusManager::getEfcHandle(u64 syncFlag) {
     return v4_0;
 }
 
-inline cpEffectStatusManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cpEffectStatusManager::getDTI() const {
+    return cpEffectStatusManager::DTI;
+}
 
-cpEffectStatusManager::MyDTI cpEffectStatusManager::DTI("cpEffectStatusManager", &::cpComponent::DTI, 128ul, 0u, 0u);
+void cpEffectStatusManager::updateEfcHandle() {
+    u32 i = 0;
+    while (i < mEffectArray.length()) {
+        cEffectStatus* pEffectStatus = static_cast<cEffectStatus*>(mEffectArray[i]->cast(cEffectStatus::DTI));
+        if (pEffectStatus != nullptr && pEffectStatus->updateHandle()) {
+            mEffectArray.erase(i);
+        } else {
+            i++;
+        }
+    }
+}
 
-MtObject* cpEffectStatusManager::MyDTI::newInstance() const {
-    return new (16u) cpEffectStatusManager;
+const MtDTI& cEffectStatus::getDTI() const {
+    return cEffectStatus::DTI;
+}
+
+void cpEffectStatusManager::endEffect(s32 IndexNo, s32 ElementNo) {
+    for (u32 i = 0; i < mEffectArray.length();) {
+        cEffectStatus* pEffectStatus = static_cast<cEffectStatus*>(mEffectArray[i]->cast(cEffectStatus::DTI));
+        if (pEffectStatus != nullptr && pEffectStatus->mIndexNo == IndexNo && pEffectStatus->mElementNo == ElementNo) {
+            pEffectStatus->deleteHandle();
+            mEffectArray.erase(i);
+        } else {
+            i++;
+        }
+    }
 }
 

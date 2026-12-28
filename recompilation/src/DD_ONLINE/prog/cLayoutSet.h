@@ -257,8 +257,86 @@ inline const rLayout::SetInfo* cLayoutSet::cUnitData::getSetInfo() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cLayoutSet::getGroup() const {
+    return mLayoutID.mGroup;
+}
+
+inline const nLayout::stLayoutID& cLayoutSet::getLayoutID() const {
+    // unproven
+    return mLayoutID;
+}
+
+inline rLayout* cLayoutSet::getResource() const {
+    // unproven
+    return mpRsrc;
+}
+
+inline const nLayout::stSplitID& cLayoutSet::getSplitID() const {
+    // unproven
+    return mSplitID;
+}
+
+inline bool cLayoutSet::isFailed() const {
+    return mpRsrc != nullptr && mpRsrc->isFailed();
+}
+
 inline void* cLayoutSet::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cLayoutSet::DTI)->memAlloc(sz, align, ::cLayoutSet::DTI.::MtDTI::getID());
+}
+
+inline void cLayoutSet::setAppearBit(u32 bit) {
+    this->mAppearBit |= bit;
+}
+
+inline void cLayoutSet::setAreaHitBit(u32 bit) {
+    // unproven
+    mAreaHitBit = bit;
+}
+
+inline void cLayoutSet::setSubGroupBit(u32 bit) {
+    mSubGroupBit |= bit;
+}
+
+inline void cLayoutSet::cUnitData::empty() {
+    mState = cLayoutSet::STATE_EMPTY;
+    mUnitID = 0;
+    mType = 0;
+    mpDti = nullptr;
+    mpSetInfo = nullptr;
+}
+
+inline MtAllocator* cLayoutSet::cUnitData::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cLayoutSet::cUnitData::DTI);
+}
+
+inline u32 cLayoutSet::cUnitData::getUnitID() const {
+    return mUnitID;
+}
+
+inline bool cLayoutSet::cUnitData::isReserve() {
+    return (mState == cLayoutSet::STATE_PRE_RESERVE || mState == cLayoutSet::STATE_RESERVE || mState == cLayoutSet::STATE_RESERVE_EXE || mState == cLayoutSet::STATE_ARC_LOAD);
+}
+
+inline void cLayoutSet::cUnitData::reserve(u32 unitID, u32 prio, const rLayout::SetInfo* pSetInfo, const MtDTI* pDti, u32 type) {
+    mState = STATE_PRE_RESERVE; mUnitID = unitID; mPrio = prio; mpSetInfo = pSetInfo; mpDti = pDti; mType = type;
+}
+
+inline void cLayoutSet::cUnitData::setState(cLayoutSet::STATE st) {
+    mState = st;
+}
+
+inline void cLayoutSet::cUnitData::update() {
+    switch (mState) {
+    case STATE_PRE_RESERVE:
+        mState = STATE_RESERVE;
+        break;
+    case STATE_RESERVE:
+        mState = STATE_RESERVE_EXE;
+        break;
+    default:
+        break;
+    }
 }
 
 inline void cLayoutSet::operator delete(void* p_addr) {

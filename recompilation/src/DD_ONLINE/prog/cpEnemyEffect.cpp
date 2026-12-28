@@ -23,8 +23,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEnemyEffect::getDTI() const {
-    return cpEnemyEffect::DTI;
+inline cpEnemyEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEnemyEffect::MyDTI cpEnemyEffect::DTI("cpEnemyEffect", &::cpComponent::DTI, 88ul, 0u, 0u);
+
+MtObject* cpEnemyEffect::MyDTI::newInstance() const {
+    return new (16u) cpEnemyEffect;
 }
 
 void* cpEnemyEffect::operator new(size_t sz, u32 align) {
@@ -49,18 +53,6 @@ void cpEnemyEffect::setup() {
 
 void cpEnemyEffect::updatePtr() {
     this->cpComponent::updatePtr();
-}
-
-void cpEnemyEffect::setResource(rEmEffectTable* pRes) {
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpEmEffectTableRes != nullptr) {
-        mpEmEffectTableRes->release();
-        mpEmEffectTableRes = nullptr;
-    }
-    mpEmEffectTableRes = pRes;
-    pRes->addRef();
 }
 
 void cpEnemyEffect::playEffectResTableIdx(u32 idx) {
@@ -120,11 +112,19 @@ bool cpEnemyEffect::playEffect(const cEmEffectTable* pEmEffectTable) {
     return true;
 }
 
-inline cpEnemyEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpEnemyEffect::setResource(rEmEffectTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEmEffectTableRes != nullptr) {
+        mpEmEffectTableRes->release();
+        mpEmEffectTableRes = nullptr;
+    }
+    mpEmEffectTableRes = pRes;
+    pRes->addRef();
+}
 
-cpEnemyEffect::MyDTI cpEnemyEffect::DTI("cpEnemyEffect", &::cpComponent::DTI, 88ul, 0u, 0u);
-
-MtObject* cpEnemyEffect::MyDTI::newInstance() const {
-    return new (16u) cpEnemyEffect;
+const MtDTI& cpEnemyEffect::getDTI() const {
+    return cpEnemyEffect::DTI;
 }
 

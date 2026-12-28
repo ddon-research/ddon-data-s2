@@ -209,6 +209,7 @@ inline void* cpAISensor::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/uCoord.h"
 
 inline cAISensorGetParam::cAISensorGetParam() {
     mGpCategoryFlag.clear(0xFF);
@@ -221,6 +222,18 @@ inline cAISensorGetParam::cAISensorGetParam() {
 inline void cAISensorGetParam::setCategory(u32 cat0) {
     mGpCategoryFlag.clear(0);
     mGpCategoryFlag.set(cat0);
+}
+
+inline void cAISensorGetParam::setCheckOption(u32 option) {
+    mCheckOption = option;
+}
+
+inline void cAISensorGetParam::setOwnerDTI(const MtDTI* pDti) {
+    mpOwnerDTI = pDti;
+}
+
+inline cAISensorNode::cAISensorNodeFlag& cAISensorNode::aiSensorNodeFlag() {
+    return mNodeFlag;
 }
 
 inline cAISensorNode::cAISensorNode() {
@@ -238,11 +251,30 @@ inline void* cAISensorNode::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::cAISensorNode::DTI.getID());
 }
 
+inline void cAISensorNode::setSensorNode(const cAISensorNodeRes* pRes) {
+    mpRes = pRes;
+}
+
+inline void cAISensorNode::updateNodeMatrix(uCoord* pOwner) {
+    const cAISensorNodeRes* p_res = getRes();
+    if (p_res == nullptr) {
+        return;
+    }
+    rAISensor::calcMatrix(&mNodeMatrix, pOwner, p_res);
+    MtGeomSphere tmp_sphere;
+    tmp_sphere.mSphere = p_res->mSphere;
+    mNodeGeom.transform(tmp_sphere, mNodeMatrix);
+}
+
 inline void cpAISensor::clear() {
     mEnableGroupFlag = -1;
     mpFuncParam = nullptr;
     mpSensorRes.releasePtr();
     mpNodes.erase();
+}
+
+inline bool cpAISensor::isEnableSensor() {
+    return isActive() && mpSensorRes.isResUsage();
 }
 
 inline void cpAISensor::setActiveGroupOnly(u32 flag) {

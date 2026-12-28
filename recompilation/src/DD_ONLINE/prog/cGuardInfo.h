@@ -91,6 +91,10 @@ inline void cGuardInfo::addGuardDefenceAdj(nObjCollision::GUARD_DEFENCE_ADJ_TYPE
     this->mGuardDefenceAdj[type] += Adj;
 }
 
+inline void cGuardInfo::addSaminaDamageAdj(nObjCollision::STAMINA_DAMAGE_ADJ_TYPE type, f32 Adj) {
+    mSaminaDamageAdj[type] += Adj;
+}
+
 inline f32 cGuardInfo::getGuardAttackAdj(nObjCollision::GUARD_ATTACK_ADJ_TYPE type) const {
     return mGuardAttackAdj[type];
 }

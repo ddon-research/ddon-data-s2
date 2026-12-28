@@ -21,8 +21,28 @@
 
 void defaultEffectColorParam(stEffectColorParam* pDst);
 
-const MtDTI& cEffectCorrectParam::getDTI() const {
-    return cEffectCorrectParam::DTI;
+inline cEffectCorrectParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEffectCorrectParam::MyDTI cEffectCorrectParam::DTI("cEffectCorrectParam", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rWeatherEffectParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWeatherEffectParam::MyDTI rWeatherEffectParam::DTI("rWeatherEffectParam", &::cResource::DTI, 336ul, 0u, 0u);
+
+void defaultEffectColorParam(stEffectColorParam* pDst) {
+    pDst->Color.rgba = MtColor::White.rgba;
+    pDst->ColorBlend = 0.0f;
+    pDst->Intensity = 1.0f;
+    pDst->IntensityBlend = 0.0f;
+    pDst->EnvMapPowerScale = 1.0f;
+    pDst->ShadowColor.rgba = MtColor::White.rgba;
+    pDst->ShadowColorBlend = 0.0f;
+    pDst->ShadowIntensity = 1.0f;
+    pDst->ShadowIntensityBlend = 0.0f;
+}
+
+MtObject* cEffectCorrectParam::MyDTI::newInstance() const {
+    return new (16u) cEffectCorrectParam;
 }
 
 cEffectCorrectParam::cEffectCorrectParam() {
@@ -42,28 +62,19 @@ cEffectCorrectParam::~cEffectCorrectParam() {
 }
 
 void cEffectCorrectParam::lerpEffectColorParam(stEffectColorParam* pDst, const stEffectColorParam& a, const stEffectColorParam& b, f32 rate) {
-    // Approximate from the ELF
-    pDst->Color.rgba = ((((((((b.Color.rgba >> 8) & 255u) - ((a.Color.rgba >> 8) & 255u)) * static_cast<int>(256.0f * rate)) + (a.Color.rgba & 0xFFFFFF00u)) & 0xFF00u) | ((((a.Color.rgba >> 16) * 0x10000u) + ((((((b.Color.rgba >> 16) & 255u) - ((a.Color.rgba >> 16) & 255u)) * static_cast<int>(256.0f * rate)) >> 8) * 0x10000u)) & 0xFF0000u)) | static_cast<unsigned char>(a.Color.rgba + (static_cast<unsigned int>((static_cast<unsigned char>(b.Color.rgba) - static_cast<unsigned char>(a.Color.rgba)) * static_cast<int>(256.0f * rate)) >> 8))) | (((a.Color.rgba >> 24) * 0x1000000u) + (((((b.Color.rgba >> 24) - (a.Color.rgba >> 24)) * static_cast<int>(256.0f * rate)) >> 8) * 0x1000000u));
+    pDst->Color = MtColor::lerp(a.Color, b.Color, rate);
     pDst->ColorBlend = nDDOMath::lerp(a.ColorBlend, b.ColorBlend, rate);
     pDst->Intensity = nDDOMath::lerp(a.Intensity, b.Intensity, rate);
     pDst->IntensityBlend = nDDOMath::lerp(a.IntensityBlend, b.IntensityBlend, rate);
     pDst->EnvMapPowerScale = nDDOMath::lerp(a.EnvMapPowerScale, b.EnvMapPowerScale, rate);
-    pDst->ShadowColor.rgba = ((((((((b.ShadowColor.rgba >> 8) & 255u) - ((a.ShadowColor.rgba >> 8) & 255u)) * static_cast<int>(256.0f * rate)) + (a.ShadowColor.rgba & 0xFFFFFF00u)) & 0xFF00u) | ((((a.ShadowColor.rgba >> 16) * 0x10000u) + ((((((b.ShadowColor.rgba >> 16) & 255u) - ((a.ShadowColor.rgba >> 16) & 255u)) * static_cast<int>(256.0f * rate)) >> 8) * 0x10000u)) & 0xFF0000u)) | static_cast<unsigned char>(a.ShadowColor.rgba + (static_cast<unsigned int>((static_cast<unsigned char>(b.ShadowColor.rgba) - static_cast<unsigned char>(a.ShadowColor.rgba)) * static_cast<int>(256.0f * rate)) >> 8))) | (((a.ShadowColor.rgba >> 24) * 0x1000000u) + (((((b.ShadowColor.rgba >> 24) - (a.ShadowColor.rgba >> 24)) * static_cast<int>(256.0f * rate)) >> 8) * 0x1000000u));
+    pDst->ShadowColor = MtColor::lerp(a.ShadowColor, b.ShadowColor, rate);
     pDst->ShadowColorBlend = nDDOMath::lerp(a.ShadowColorBlend, b.ShadowColorBlend, rate);
     pDst->ShadowIntensity = nDDOMath::lerp(a.ShadowIntensity, b.ShadowIntensity, rate);
     pDst->ShadowIntensityBlend = nDDOMath::lerp(a.ShadowIntensityBlend, b.ShadowIntensityBlend, rate);
 }
 
-inline cEffectCorrectParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEffectCorrectParam::MyDTI cEffectCorrectParam::DTI("cEffectCorrectParam", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cEffectCorrectParam::MyDTI::newInstance() const {
-    return new (16u) cEffectCorrectParam;
-}
-
-const MtDTI& rWeatherEffectParam::getDTI() const {
-    return rWeatherEffectParam::DTI;
+MtObject* rWeatherEffectParam::MyDTI::newInstance() const {
+    return new (16u) rWeatherEffectParam;
 }
 
 rWeatherEffectParam::~rWeatherEffectParam() {
@@ -136,6 +147,49 @@ bool rWeatherEffectParam::save(MtStream& out) {
     return true;
 }
 
+bool rWeatherEffectParam::calcEffectColorParam(stEffectColorParam* pDst, u32 ctype, u32 wtTime) {
+    u32 num = getCorrectParamNum(ctype);
+    if (num == 0) {
+        return false;
+    }
+    u32 i;
+    const cEffectCorrectParam* p_param = nullptr;
+    for (i = 0; i < num; i++) {
+        p_param = getCorrectParam(ctype, i);
+        if (p_param == nullptr) {
+            continue;
+        }
+        if (p_param->mTime > wtTime) {
+            break;
+        }
+    }
+    if (p_param == nullptr) {
+        return false;
+    }
+    if (i == 0 || i >= num) {
+        *pDst = p_param->mEfcColorParam;
+        return true;
+    }
+    const cEffectCorrectParam* pPrev = getCorrectParam(ctype, i - 1);
+    if (pPrev != nullptr) {
+        f32 rate = 0.0f;
+        u32 base = p_param->getTime() - pPrev->getTime();
+        if (base != 0) {
+            rate = static_cast<f32>(wtTime - pPrev->mTime) / static_cast<f32>(base);
+        }
+        cEffectCorrectParam::lerpEffectColorParam(pDst, *pPrev, *p_param, rate);
+    }
+    return true;
+}
+
+const MtDTI& cEffectCorrectParam::getDTI() const {
+    return cEffectCorrectParam::DTI;
+}
+
+const MtDTI& rWeatherEffectParam::getDTI() const {
+    return rWeatherEffectParam::DTI;
+}
+
 MT_CTSTR rWeatherEffectParam::getExt() const {
     return "wep";
 }
@@ -155,31 +209,6 @@ u32 rWeatherEffectParam::getCorrectParamNum(u32 type) const {
     } else {
         return 0;
     }
-}
-
-__attribute__((weak)) bool rWeatherEffectParam::calcEffectColorParam(stEffectColorParam* pDst, u32 ctype, u32 wtTime) {
-    DDON_STUB("rWeatherEffectParam::calcEffectColorParam")
-    return {};
-}
-
-inline rWeatherEffectParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWeatherEffectParam::MyDTI rWeatherEffectParam::DTI("rWeatherEffectParam", &::cResource::DTI, 336ul, 0u, 0u);
-
-MtObject* rWeatherEffectParam::MyDTI::newInstance() const {
-    return new (16u) rWeatherEffectParam;
-}
-
-void defaultEffectColorParam(stEffectColorParam* pDst) {
-    pDst->Color.rgba = MtColor::White.rgba;
-    pDst->ColorBlend = 0.0f;
-    pDst->Intensity = 1.0f;
-    pDst->IntensityBlend = 0.0f;
-    pDst->EnvMapPowerScale = 1.0f;
-    pDst->ShadowColor.rgba = MtColor::White.rgba;
-    pDst->ShadowColorBlend = 0.0f;
-    pDst->ShadowIntensity = 1.0f;
-    pDst->ShadowIntensityBlend = 0.0f;
 }
 
 template MtTypedArray<cEffectCorrectParam>::~MtTypedArray();

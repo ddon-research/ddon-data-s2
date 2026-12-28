@@ -18,6 +18,7 @@ class MtString;
 namespace nCaplink { class cUserProfile; }
 class sCaplinkManager;
 class uGUICaplinkProfile;
+class uGUICaplinkTalk;
 
 // Declarations
 namespace nCaplink { class UserProfileGetAns; }
@@ -42,6 +43,7 @@ namespace nCaplink {
     {
         friend class ::sCaplinkManager;
         friend class ::uGUICaplinkProfile;
+        friend class ::uGUICaplinkTalk;
     public:
         UserProfileGetAns();
         virtual void init();  // vtable slot 6
@@ -171,6 +173,10 @@ inline nCaplink::UserProfileGetReqCtx::UserProfileGetReqCtx() {
 #include "../MT/MtMemoryAllocator.h"
 
 #include <string.h>
+inline const nCaplink::cUserProfile* nCaplink::UserProfileGetAns::getUserProfile() const {
+    return &mUserProfile;
+}
+
 inline void nCaplink::UserProfileGetAns::setUserProfile(const nCaplink::cUserProfile& user_profile) {
     memcpy(&mUserProfile, &user_profile, sizeof(mUserProfile));
 }

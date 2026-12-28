@@ -161,6 +161,11 @@ inline u64 sAI::getPerformanceFrequency() {
     return mPerformanceFrequency;
 }
 
+inline f32 sAI::getTaskPerformanceIndicator() {
+    // unproven
+    return mTaskPerformanceIndicator;
+}
+
 inline void* sAI::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sAI::DTI)->memAlloc(sz, align, ::sAI::DTI.::MtDTI::mID);
 }

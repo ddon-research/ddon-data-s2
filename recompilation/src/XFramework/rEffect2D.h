@@ -25,12 +25,14 @@ class MtRangeF;
 class MtRangeU16;
 class MtStream;
 class MtUI;
+class cParticle2DGenerator;
 namespace nEffect { struct KEYFRAME_INDEX; }
 namespace nEffect { class SimpleCurve; }
 class rEffectAnim;
 class rModel;
 class rRenderTargetTexture;
 class rTexture;
+class uEffect2D;
 
 // Declarations
 class rEffect2D;
@@ -47,6 +49,8 @@ using u8 = unsigned char;
 
 class rEffect2D : public cResource
 {
+    friend class cParticle2DGenerator;
+    friend class uEffect2D;
 public:
     enum GENERATOR_TYPE
     {
@@ -800,8 +804,34 @@ inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_GENERATOR::getKeyframeSetNumParam
     return KeyframeSetNumParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeSetNumParamOffset) : nullptr;
 }
 
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_LIFE_FRAME::getKeyframeKeepFrameParam() {
+    if (KeyframeKeepFrameParamOffset == 0) {
+        return nullptr;
+    }
+    return reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeKeepFrameParamOffset);
+}
+
 inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_LIFE_KEYFRAME::getKeyframeLifeRateParam() {
     return KeyframeLifeRateParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeLifeRateParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_MOVE_COMMON::getKeyframeFallSpeedParam() {
+    // unproven
+    return KeyframeFallSpeedParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeFallSpeedParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_MOVE_COMMON::getKeyframeRotParam() {
+    // unproven
+    return KeyframeRotParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeRotParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_MOVE_COMMON::getKeyframeSpeedParam() {
+    // unproven
+    return KeyframeSpeedParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeSpeedParamOffset) : nullptr;
+}
+
+inline MtFloat2* rEffect2D::E2D_PARAM_LINE_FIX::getLineOfs() {
+    return reinterpret_cast<MtFloat2*>(this + 1);
 }
 
 inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_COMMON::getKeyframeColorParam() {
@@ -810,6 +840,10 @@ inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_COMMON::getKeyframeColor
 
 inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_COMMON::getKeyframeIntensityParam() {
     return KeyframeIntensityParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframeIntensityParamOffset) : nullptr;
+}
+
+inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_COMMON::getKeyframePatNoParam() {
+    return KeyframePatNoParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(this) + KeyframePatNoParamOffset) : nullptr;
 }
 
 inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_COMMON::getKeyframeScaleParam() {
@@ -830,6 +864,16 @@ inline void* rEffect2D::E2D_PARTICLE_LINE::getParam() {
 
 inline rEffect2D::E2D_PARAM_TEX_SCROLL* rEffect2D::E2D_PARTICLE_MODEL::getTexScrollParam() {
     return TexScrollParamOffset != 0 ? reinterpret_cast<rEffect2D::E2D_PARAM_TEX_SCROLL*>(reinterpret_cast<u8*>(this) + TexScrollParamOffset) : nullptr;
+}
+
+inline u32 rEffect2D::E2D_PARTICLE_PAT_COMMON::getPatNo(u32 Random) const {
+    // unproven
+    return PatNoRange != 0 ? PatNoMin + Random % (PatNoRange + 1) : PatNoMin;
+}
+
+inline u32 rEffect2D::E2D_PARTICLE_PAT_COMMON::getSeqNo(u32 Random) const {
+    // unproven
+    return SeqNoRange != 0 ? SeqNoMin + Random % (SeqNoRange + 1) : SeqNoMin;
 }
 
 inline nEffect::KEYFRAME_INDEX* rEffect2D::E2D_PARTICLE_POLYLINE::getKeyframeHeadSizeParam() {

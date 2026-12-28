@@ -14,11 +14,50 @@
 #define DDON_STUB(name)
 #endif
 
+inline rOccluder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rOccluder::MyDTI rOccluder::DTI("rOccluder", &::cResource::DTI, 128ul, 0u, 0u);
+
+inline rOccluder::cQuad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rOccluder::cQuad::MyDTI rOccluder::cQuad::DTI("rOccluder::cQuad", &::MtObject::DTI, 96ul, 0u, 0u);
+
+MtObject* rOccluder::MyDTI::newInstance() const {
+    return new (16u) rOccluder;
+}
+
 void rOccluder::usage() {
 }
 
-const MtDTI& rOccluder::getDTI() const {
-    return rOccluder::DTI;
+MtObject* rOccluder::cQuad::MyDTI::newInstance() const {
+    return new (16u) rOccluder::cQuad;
+}
+
+rOccluder::cQuad::~cQuad() {
+}
+
+void rOccluder::cQuad::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mQuad[0]", &mQuad[0], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuad[1]", &mQuad[1], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuad[2]", &mQuad[2], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuad[3]", &mQuad[3], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "fitting", static_cast<MT_MFUNC>(&::rOccluder::cQuad::fitting), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mActive", &mActive, 0u, 0u);
+}
+
+MtUI* rOccluder::cQuad::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void rOccluder::cQuad::debugDraw(const MtColor& color) {
+}
+
+void rOccluder::cQuad::fitting() {
+    const MtVector3 t0 = mQuad[1] - mQuad[0];
+    const MtVector3 t1 = mQuad[2] - mQuad[0];
+    MtVector3 normal = MtVector3(t0.y * t1.z - t0.z * t1.y, t0.z * t1.x - t0.x * t1.z, t0.x * t1.y - t0.y * t1.x).normalize();
+    f32 dist = normal.x * mQuad[0].x + normal.y * mQuad[0].y + normal.z * mQuad[0].z;
+    mQuad[3] += normal * (dist - (normal.x * mQuad[3].x + normal.y * mQuad[3].y + normal.z * mQuad[3].z));
 }
 
 rOccluder::~rOccluder() {
@@ -85,55 +124,16 @@ bool rOccluder::load(MtStream& in) {
     return true;
 }
 
-MT_CTSTR rOccluder::getExt() const {
-    return "occ";
-}
-
-inline rOccluder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rOccluder::MyDTI rOccluder::DTI("rOccluder", &::cResource::DTI, 128ul, 0u, 0u);
-
-MtObject* rOccluder::MyDTI::newInstance() const {
-    return new (16u) rOccluder;
-}
-
 const MtDTI& rOccluder::cQuad::getDTI() const {
     return rOccluder::cQuad::DTI;
 }
 
-rOccluder::cQuad::~cQuad() {
+const MtDTI& rOccluder::getDTI() const {
+    return rOccluder::DTI;
 }
 
-void rOccluder::cQuad::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mQuad[0]", &mQuad[0], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuad[1]", &mQuad[1], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuad[2]", &mQuad[2], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuad[3]", &mQuad[3], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "fitting", static_cast<MT_MFUNC>(&::rOccluder::cQuad::fitting), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "mActive", &mActive, 0u, 0u);
-}
-
-MtUI* rOccluder::cQuad::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void rOccluder::cQuad::debugDraw(const MtColor& color) {
-}
-
-void rOccluder::cQuad::fitting() {
-    const MtVector3 t0 = mQuad[1] - mQuad[0];
-    const MtVector3 t1 = mQuad[2] - mQuad[0];
-    MtVector3 normal = MtVector3(t0.y * t1.z - t0.z * t1.y, t0.z * t1.x - t0.x * t1.z, t0.x * t1.y - t0.y * t1.x).normalize();
-    f32 dist = normal.x * mQuad[0].x + normal.y * mQuad[0].y + normal.z * mQuad[0].z;
-    mQuad[3] += normal * (dist - (normal.x * mQuad[3].x + normal.y * mQuad[3].y + normal.z * mQuad[3].z));
-}
-
-inline rOccluder::cQuad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rOccluder::cQuad::MyDTI rOccluder::cQuad::DTI("rOccluder::cQuad", &::MtObject::DTI, 96ul, 0u, 0u);
-
-MtObject* rOccluder::cQuad::MyDTI::newInstance() const {
-    return new (16u) rOccluder::cQuad;
+MT_CTSTR rOccluder::getExt() const {
+    return "occ";
 }
 
 inline rOccluder::cQuad::cQuad() {

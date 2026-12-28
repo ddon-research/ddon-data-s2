@@ -19,8 +19,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGeomConvexHull::getDTI() const {
-    return cGeomConvexHull::DTI;
+inline cGeomConvexHull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGeomConvexHull::MyDTI cGeomConvexHull::DTI("cGeomConvexHull", &::MtGeomConvex::DTI, 176ul, 0u, 0u);
+
+inline rConvexHull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rConvexHull::MyDTI rConvexHull::DTI("rConvexHull", &::cResource::DTI, 208ul, 0u, 0u);
+
+MtObject* cGeomConvexHull::MyDTI::newInstance() const {
+    return new (16u) cGeomConvexHull;
 }
 
 void* cGeomConvexHull::operator new(size_t sz, u32 align) {
@@ -41,15 +49,6 @@ cGeomConvexHull::~cGeomConvexHull() {
     }
     mpCH->release();
     mpCH = nullptr;
-}
-
-__attribute__((weak)) MtVector3 cGeomConvexHull::getSupportConst(const MtVector3& v) const {
-    DDON_STUB("cGeomConvexHull::getSupportConst")
-    __builtin_unreachable();
-}
-
-MtVector3 cGeomConvexHull::getSupport(const MtVector3& v) {
-    return getSupportConst(v);
 }
 
 void cGeomConvexHull::getBoundingAABB(MtAABB& aabb) const {
@@ -103,24 +102,6 @@ void cGeomConvexHull::transform(const MtGeometry& input, const MtMatrix& transfo
     setMatrix(convex_hull.mMat * transform_matrix);
 }
 
-void cGeomConvexHull::copy(const MtGeometry& input) {
-    const cGeomConvexHull& convex_hull = static_cast<const cGeomConvexHull&>(input);
-    mMat.m[0].x = convex_hull.mMat.m[0].x;
-    mMat.m[0].y = convex_hull.mMat.m[0].y;
-    mMat.m[0].z = convex_hull.mMat.m[0].z;
-    mMat.m[0].w = convex_hull.mMat.m[0].w;
-    mMat.m[1] = convex_hull.mMat.m[1];
-    mMat.m[2] = convex_hull.mMat.m[2];
-    mMat.m[3] = convex_hull.mMat.m[3];
-    mInvMat.m[0].x = convex_hull.mInvMat.m[0].x;
-    mInvMat.m[0].y = convex_hull.mInvMat.m[0].y;
-    mInvMat.m[0].z = convex_hull.mInvMat.m[0].z;
-    mInvMat.m[0].w = convex_hull.mInvMat.m[0].w;
-    mInvMat.m[1] = convex_hull.mInvMat.m[1];
-    mInvMat.m[2] = convex_hull.mInvMat.m[2];
-    mInvMat.m[3] = convex_hull.mInvMat.m[3];
-}
-
 void cGeomConvexHull::setMatrix(const MtMatrix& mat) {
     mMat.m[0].x = mat.m[0].x;
     mMat.m[0].y = mat.m[0].y;
@@ -139,7 +120,28 @@ void cGeomConvexHull::setMatrix(const MtMatrix& mat) {
     mInvMat.m[3] = frame104.m[3];
 }
 
-static auto ddon_emit_0x01b917a0 __attribute__((used)) = &cGeomConvexHull::getMatrixCopy;
+void cGeomConvexHull::copy(const MtGeometry& input) {
+    const cGeomConvexHull& convex_hull = static_cast<const cGeomConvexHull&>(input);
+    mMat.m[0].x = convex_hull.mMat.m[0].x;
+    mMat.m[0].y = convex_hull.mMat.m[0].y;
+    mMat.m[0].z = convex_hull.mMat.m[0].z;
+    mMat.m[0].w = convex_hull.mMat.m[0].w;
+    mMat.m[1] = convex_hull.mMat.m[1];
+    mMat.m[2] = convex_hull.mMat.m[2];
+    mMat.m[3] = convex_hull.mMat.m[3];
+    mInvMat.m[0].x = convex_hull.mInvMat.m[0].x;
+    mInvMat.m[0].y = convex_hull.mInvMat.m[0].y;
+    mInvMat.m[0].z = convex_hull.mInvMat.m[0].z;
+    mInvMat.m[0].w = convex_hull.mInvMat.m[0].w;
+    mInvMat.m[1] = convex_hull.mInvMat.m[1];
+    mInvMat.m[2] = convex_hull.mInvMat.m[2];
+    mInvMat.m[3] = convex_hull.mInvMat.m[3];
+}
+
+__attribute__((weak)) MtVector3 cGeomConvexHull::getSupportConst(const MtVector3& v) const {
+    DDON_STUB("cGeomConvexHull::getSupportConst")
+    __builtin_unreachable();
+}
 
 MtUI* cGeomConvexHull::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
@@ -164,16 +166,14 @@ void cGeomConvexHull::setResource(rConvexHull* resource) {
     resource->addRef();
 }
 
-inline cGeomConvexHull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+static auto ddon_emit_0x01b917a0 __attribute__((used)) = &cGeomConvexHull::getMatrixCopy;
 
-cGeomConvexHull::MyDTI cGeomConvexHull::DTI("cGeomConvexHull", &::MtGeomConvex::DTI, 176ul, 0u, 0u);
-
-MtObject* cGeomConvexHull::MyDTI::newInstance() const {
-    return new (16u) cGeomConvexHull;
+MtObject* rConvexHull::MyDTI::newInstance() const {
+    return new (16u) rConvexHull;
 }
 
-const MtDTI& rConvexHull::getDTI() const {
-    return rConvexHull::DTI;
+rConvexHull::~rConvexHull() {
+    this->rConvexHull::clear();
 }
 
 void rConvexHull::createProperty(MtPropertyList& s) {
@@ -259,17 +259,54 @@ bool rConvexHull::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) bool rConvexHull::load(MtStream& in) {
-    DDON_STUB("rConvexHull::load")
-    return {};
-}
-
-MT_CTSTR rConvexHull::getExt() const {
-    return "hul";
-}
-
-rConvexHull::~rConvexHull() {
-    this->rConvexHull::clear();
+bool rConvexHull::load(MtStream& in) {
+    MtDataReader r(in, 4096);
+    mHeader.magic = r.MtDataReader::readU32();
+    mHeader.version = r.MtDataReader::readU32();
+    if (mHeader.magic != 0x4c5548 || mHeader.version != DATA_VERSION) {
+        return false;
+    }
+    mNumberOfVertex = r.MtDataReader::readU32();
+    if (mpPolygonVertex != nullptr) {
+        MtMemoryAllocator::getAllocator(rConvexHull::DTI)->memFree(mpPolygonVertex);
+        mpPolygonVertex = nullptr;
+    }
+    mpPolygonVertex = static_cast<MtVector3*>(MtMemoryAllocator::getAllocator(rConvexHull::DTI)->memAlloc(sizeof(MtVector3) * mNumberOfVertex, 16));
+    for (u32 i = 0; i < mNumberOfVertex; i++) {
+        mpPolygonVertex[i].x = r.MtDataReader::readF32();
+        mpPolygonVertex[i].y = r.MtDataReader::readF32();
+        mpPolygonVertex[i].z = r.MtDataReader::readF32();
+    }
+    if (mpNumberOfVertexNeighbors != nullptr) {
+        MtMemoryAllocator::getAllocator(rConvexHull::DTI)->memFree(mpNumberOfVertexNeighbors);
+        mpNumberOfVertexNeighbors = nullptr;
+    }
+    mpNumberOfVertexNeighbors = static_cast<u32*>(MtMemoryAllocator::getAllocator(rConvexHull::DTI)->memAlloc(sizeof(u32) * mNumberOfVertex, 16));
+    for (u32 i = 0; i < mNumberOfVertex; i++) {
+        mpNumberOfVertexNeighbors[i] = r.MtDataReader::readU32();
+    }
+    mMaxNeighbors = r.MtDataReader::readU32();
+    if (mpVertexNeighbors != nullptr) {
+        MtMemoryAllocator::getAllocator(rConvexHull::DTI)->memFree(mpVertexNeighbors);
+        mpVertexNeighbors = nullptr;
+    }
+    mpVertexNeighbors = static_cast<u32*>(MtMemoryAllocator::getAllocator(rConvexHull::DTI)->memAlloc(sizeof(u32) * mNumberOfVertex * mMaxNeighbors, 16));
+    for (u32 i = 0; i < mNumberOfVertex; i++) {
+        for (u32 j = 0; j < mpNumberOfVertexNeighbors[i]; j++) {
+            mpVertexNeighbors[i * mMaxNeighbors + j] = r.MtDataReader::readU32();
+        }
+    }
+    mBoundingAABB.maxpos.x = r.MtDataReader::readF32();
+    mBoundingAABB.maxpos.y = r.MtDataReader::readF32();
+    mBoundingAABB.maxpos.z = r.MtDataReader::readF32();
+    mBoundingAABB.minpos.x = r.MtDataReader::readF32();
+    mBoundingAABB.minpos.y = r.MtDataReader::readF32();
+    mBoundingAABB.minpos.z = r.MtDataReader::readF32();
+    mBoundingSphere.pos.x = r.MtDataReader::readF32();
+    mBoundingSphere.pos.y = r.MtDataReader::readF32();
+    mBoundingSphere.pos.z = r.MtDataReader::readF32();
+    mBoundingSphere.r = r.MtDataReader::readF32();
+    return true;
 }
 
 void rConvexHull::clear() {
@@ -301,12 +338,40 @@ void rConvexHull::clear() {
     mBoundingSphere.r = 0.0f;
 }
 
-inline rConvexHull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cGeomConvexHull::getDTI() const {
+    return cGeomConvexHull::DTI;
+}
 
-rConvexHull::MyDTI rConvexHull::DTI("rConvexHull", &::cResource::DTI, 208ul, 0u, 0u);
+MtVector3 cGeomConvexHull::getSupport(const MtVector3& v) {
+    return getSupportConst(v);
+}
 
-__attribute__((weak)) MtObject* rConvexHull::MyDTI::newInstance() const {
-    DDON_STUB("rConvexHull::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& rConvexHull::getDTI() const {
+    return rConvexHull::DTI;
+}
+
+MT_CTSTR rConvexHull::getExt() const {
+    return "hul";
+}
+
+inline void* rConvexHull::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::rConvexHull::DTI.::MtDTI::getID());
+}
+
+inline rConvexHull::rConvexHull() {
+    setAttribute(ATTR_NATIVE | ATTR_CREATABLE | ATTR_SAVEABLE);
+    mHeader.magic = 0x4c5548;
+    mHeader.version = DATA_VERSION;
+    mNumberOfVertex = 0;
+    mpVertexNeighbors = nullptr;
+    mMaxNeighbors = 0;
+    mpNumberOfVertexNeighbors = nullptr;
+    mpPolygonVertex = nullptr;
+    mBoundingAABB.maxpos = MtVector3::Zero;
+    mBoundingAABB.minpos = MtVector3::Zero;
+    mBoundingSphere.pos = MtVector3::Zero;
+    mBoundingSphere.r = 0.0f;
+    clear();
 }
 

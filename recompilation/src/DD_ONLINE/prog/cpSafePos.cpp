@@ -31,8 +31,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpSafePos::getDTI() const {
-    return cpSafePos::DTI;
+inline cpSafePos::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpSafePos::MyDTI cpSafePos::DTI("cpSafePos", &::cpComponent::DTI, 1072ul, 0u, 0u);
+
+MtObject* cpSafePos::MyDTI::newInstance() const {
+    return new (16u) cpSafePos;
 }
 
 void* cpSafePos::operator new(size_t sz, u32 align) {
@@ -48,30 +52,15 @@ cpSafePos::cpSafePos() {
 cpSafePos::~cpSafePos() {
 }
 
-void cpSafePos::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
-}
-
-__attribute__((weak)) void cpSafePos::setup() {
-    DDON_STUB("cpSafePos::setup")
-    /* stub */
-}
-
-void cpSafePos::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
-        return;
+void cpSafePos::setup() {
+    cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpModel != nullptr) {
+        initPos(mpModel->getPos());
     }
-    if (mpModel->isEnable()) {
-        return;
-    }
-    mpModel = nullptr;
-}
-
-void cpSafePos::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    for (u32 i = 0u; i < 60u; ++i) {
-        this->mPosHistory[i] += offset;
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent != nullptr) {
+        pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &cpSafePos::compMoveAfter, "");
     }
 }
 
@@ -116,26 +105,92 @@ void cpSafePos::compMoveAfter() {
     }
 }
 
-__attribute__((weak)) bool cpSafePos::checkSafePos() {
-    DDON_STUB("cpSafePos::checkSafePos")
-    return {};
+void cpSafePos::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
 }
 
-__attribute__((weak)) void cpSafePos::forceUpdateSafePos(const MtVector3& pos) {
-    DDON_STUB("cpSafePos::forceUpdateSafePos")
-    /* stub */
+bool cpSafePos::checkSafePos() {
+    if (!sOmManager::getInstance()->isMoveFloorNow()) {
+    if (!mpModel->isHugebleSafePos()) {
+        return false;
+    }
+    if (sOmManager::getInstance()->isInAtkOm(sWorldOffset::getInstance()->getRealPos(mpModel->getWorldPos()), 300.0f)) {
+        return false;
+    }
+    if (mpModel->getScrCollisionPtr() && !mpModel->getScrCollisionPtr()->isHitLand()) {
+        return false;
+    }
+    cGroundAttrInfo* pGroundInfo = mpModel->getGroundInfoScr();
+    if (!pGroundInfo || !pGroundInfo->isEnable() || !(pGroundInfo->mHitFlag & sCollision::HIT_GROUND)) {
+        return false;
+    }
+    sCollision::TriangleInfo* pTri = &pGroundInfo->mTriangle;
+    if (pTri->getHitTargetOwner() && !(pTri->getHitTargetOwner()->getDTI() == uDDOModel::DTI)) {
+        return false;
+    }
+    uDDOModel* pModel = static_cast<uDDOModel*>(pTri->getHitTargetOwner());
+    if (pModel && pModel->mIsOmModel) {
+        return false;
+    }
+    cGroundAttrInfo* pWaterInfo = mpModel->getGroundInfoWaterDepth();
+    if (!pWaterInfo || !pWaterInfo->isEnable()) {
+        return false;
+    }
+    if (pWaterInfo->mHitFlag && (pWaterInfo->mTriangle.getAttribute() & 0x4000000)) {
+        return false;
+    }
+    if (!(pTri->getUserAttribute(0) & 3)) {
+        return true;
+    }
+    }
+    return false;
 }
 
-__attribute__((weak)) void cpSafePos::requestSafePosSetLand() {
-    DDON_STUB("cpSafePos::requestSafePosSetLand")
-    /* stub */
+void cpSafePos::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    for (u32 i = 0u; i < 60u; ++i) {
+        this->mPosHistory[i] += offset;
+    }
 }
 
-inline cpSafePos::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpSafePos::forceUpdateSafePos(const MtVector3& pos) {
+    updateSafePos(pos);
+}
 
-cpSafePos::MyDTI cpSafePos::DTI("cpSafePos", &::cpComponent::DTI, 1072ul, 0u, 0u);
+void cpSafePos::requestSafePosSetLand() {
+    MtVector3 tmp = mPosHistory[0];
+    MtLineSegment ls;
+    ls.p0 = tmp;
+    ls.p1 = tmp;
+    tmp.y += 1000.0f;
+    ls.p1.y = tmp.y;
+    sCollision::Param param(0x7fffffff, 0x3fffffff, nullptr, 0, 10, nullptr, true, 1, 0, true);
+    param.setCollisionTarget(1, 0x20070101, 1, true);
+    sCollision::TriangleInfo tri;
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &tri, param)) {
+        tmp.y = tri.hit_pos.y;
+    }
+    ls.p0 = tmp;
+    ls.p1 = tmp;
+    ls.p1.y -= 3000.0f;
+    sCollision::TriangleInfo tri2;
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &tri2, param)) {
+        updateSafePos(tri2.hit_pos);
+    }
+}
 
-MtObject* cpSafePos::MyDTI::newInstance() const {
-    return new (16u) cpSafePos;
+const MtDTI& cpSafePos::getDTI() const {
+    return cpSafePos::DTI;
+}
+
+void cpSafePos::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

@@ -424,6 +424,17 @@ inline void* uGUIPopFilter::cListItem::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cGUIUtility.h"
 
+inline void uGUIPopFilter::adjustButtonCursor() {
+    const u32 hCtrl = getCtrlPos(mpHCtrl);
+    if (hCtrl == 0) {
+        mBtn[0].setFocus(true);
+        mBtn[1].setFocus(false);
+    } else if (hCtrl == 1) {
+        mBtn[0].setFocus(false);
+        mBtn[1].setFocus(true);
+    }
+}
+
 inline bool uGUIPopFilter::allJobCheck(u32 job) {
     for (u32 i = 0; i < 10; i++) {
         if ((job & (1 << cGUIUtility::GetValidJobId(i))) == 0) {
@@ -433,13 +444,63 @@ inline bool uGUIPopFilter::allJobCheck(u32 job) {
     return true;
 }
 
+inline void uGUIPopFilter::clearButtonCursor() {
+    mBtn[0].setFocus(false);
+    mBtn[1].setFocus(false);
+}
+
+inline void uGUIPopFilter::evAdjustCursor() {
+    if (mBtnCtrl) {
+        adjustButtonCursor();
+    } else {
+        clearButtonCursor();
+    }
+}
+
 inline u32 uGUIPopFilter::evCtrlAdjustCursor(cControl::Message* msg) {
     setInputEvent(INPUTEVENT_ADJUST);
     return 1;
 }
 
+inline void uGUIPopFilter::evJobL() {
+    if (mSelectJob == 0) {
+        mSelectJob = 9;
+    } else {
+        mSelectJob--;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+}
+
+inline void uGUIPopFilter::evJobR() {
+    if (mSelectJob == 9) {
+        mSelectJob = 0;
+    } else {
+        mSelectJob++;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+}
+
+inline void uGUIPopFilter::evNumBoxStart() {
+    if (getRefType(-1) == REF_NUMBOX) {
+        u32 pos = getCtrlPos(mList.mListCtrl.getCtrl());
+        uGUIBase::cReferenceUINumBox* ref = mNumBox[mData[pos]->mRefIndex];
+        if (ref != nullptr) {
+            ref->setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
+        }
+    }
+}
+
 inline s32 uGUIPopFilter::getCtrlPos(cControl* pCtrl) {
     return pCtrl != nullptr ? pCtrl->getCurrentPos() : 0;
+}
+
+inline s32 uGUIPopFilter::getRefIndex(uGUIPopFilter::REF_TYPE type) {
+    for (u32 i = 0; i < mData.length(); i++) {
+        if (mData[i]->mType == type) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 inline uGUIPopFilter::REF_TYPE uGUIPopFilter::getRefType(s32 idx) {
@@ -472,6 +533,27 @@ inline bool uGUIPopFilter::isDecide() {
     return mDecide;
 }
 
+inline bool uGUIPopFilter::isExistEditNumBox() {
+    for (u32 i = 0; i < mNumBox.length(); i++) {
+        if (mNumBox[i]->getMode() == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void uGUIPopFilter::setBtnTitle(s32 id, s32 id2) {
+    mBtnTitleId1 = id;
+    mBtnTitleId2 = id2;
+    mRefresh = true;
+}
+
+inline void uGUIPopFilter::setupListItem(uGUIPopFilter::cListItem* pItem, uGUIPopFilter::cData* pInfo, u32 index, bool select) {
+    cGUIUtility::setVisible(pItem->mpInstNull, true);
+    cGUIUtility::setPosY(pItem->mpInstNull, mList.mListTop + pInfo->mMouseTopPos);
+    setVisibleRef(pItem, true);
+}
+
 inline uGUIPopFilter::cData::cData() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mType(REF_MAX), mAttr(ATTR_NONE), mTitle(TITLE_U), mRefIndex(0), mExtindex(0), mDefault(0), mMin(0), mMax(0), mSetup(false), mEnable(false), mVisible(false), mGrayOut(false), mTitleName(""), mRefName(""), mOfs(0.0f), mRefId(-1), mTitleId(-1), mTitleVal(-1), mJob(0), mPullDownNum(0), mPullDownSize(-1) {
     for (u32 i = 0; i < listnum; ++i) {
         mPullDownlist[i] = "";
@@ -485,6 +567,11 @@ inline MtAllocator* uGUIPopFilter::cData::getAllocator() {
 
 inline void* uGUIPopFilter::cData::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+__attribute__((used)) inline uGUIPopFilter::stList::stList() {
+    // unproven
+    mListTop = 0.0f;
 }
 
 inline MtAllocator* uGUIPopFilter::getAllocator() {

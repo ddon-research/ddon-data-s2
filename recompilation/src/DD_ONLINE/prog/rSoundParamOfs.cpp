@@ -12,8 +12,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSoundParamOfs::getDTI() const {
-    return cSoundParamOfs::DTI;
+inline cSoundParamOfs::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSoundParamOfs::MyDTI cSoundParamOfs::DTI("cSoundParamOfs", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rSoundParamOfs::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundParamOfs::MyDTI rSoundParamOfs::DTI("rSoundParamOfs", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cSoundParamOfs::MyDTI::newInstance() const {
+    return new (16u) cSoundParamOfs;
 }
 
 void cSoundParamOfs::createProperty(MtPropertyList& s) {
@@ -34,16 +42,8 @@ void cSoundParamOfs::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "Submixer", &mSubmixer, 0u, 0u);
 }
 
-inline cSoundParamOfs::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSoundParamOfs::MyDTI cSoundParamOfs::DTI("cSoundParamOfs", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* cSoundParamOfs::MyDTI::newInstance() const {
-    return new (16u) cSoundParamOfs;
-}
-
-const MtDTI& rSoundParamOfs::getDTI() const {
-    return rSoundParamOfs::DTI;
+MtObject* rSoundParamOfs::MyDTI::newInstance() const {
+    return new (16u) rSoundParamOfs;
 }
 
 bool rSoundParamOfs::loadData(MtDataReader& in, cSoundParamOfs* pData) {
@@ -89,20 +89,20 @@ bool rSoundParamOfs::loadData(MtDataReader& in, cSoundParamOfs* pData) {
     return true;
 }
 
+const MtDTI& cSoundParamOfs::getDTI() const {
+    return cSoundParamOfs::DTI;
+}
+
+const MtDTI& rSoundParamOfs::getDTI() const {
+    return rSoundParamOfs::DTI;
+}
+
 MT_CTSTR rSoundParamOfs::getExt() const {
     return "spo";
 }
 
 u32 rSoundParamOfs::getDataVersion() const {
     return 2;
-}
-
-inline rSoundParamOfs::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundParamOfs::MyDTI rSoundParamOfs::DTI("rSoundParamOfs", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rSoundParamOfs::MyDTI::newInstance() const {
-    return new (16u) rSoundParamOfs;
 }
 
 template cSoundParamOfs* rTbl2<cSoundParamOfs>::getData(unsigned int);

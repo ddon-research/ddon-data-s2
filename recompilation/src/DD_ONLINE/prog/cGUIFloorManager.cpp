@@ -42,8 +42,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGUIFloorManager::getDTI() const {
-    return cGUIFloorManager::DTI;
+inline cGUIFloorManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIFloorManager::MyDTI cGUIFloorManager::DTI("cGUIFloorManager", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline cGUIFloorManager::cParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIFloorManager::cParam::MyDTI cGUIFloorManager::cParam::DTI("cGUIFloorManager::cParam", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cGUIFloorManager::MyDTI::newInstance() const {
+    return new (16u) cGUIFloorManager;
 }
 
 void* cGUIFloorManager::operator new(size_t sz, u32 align) {
@@ -119,9 +127,114 @@ void cGUIFloorManager::add(rGUIMapSetting* pRes, s32 gropuNo) {
     }
 }
 
-__attribute__((weak)) const MtFloat2& cGUIFloorManager::getCenter(u32 idx) {
-    DDON_STUB("cGUIFloorManager::getCenter")
-    __builtin_unreachable();
+void cGUIFloorManager::cParam::setResource(rGUIMapSetting* pRes) {
+    if (mpRes != nullptr) {
+        mpRes->release();
+        mpRes = nullptr;
+    }
+    mpRes = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+}
+
+void cGUIFloorManager::update() {
+    if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
+        s32 t0 = getFloorIdFromPos(sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), mHitPartsIdx, mHitIdx, mHitGroupNo, -1);
+        if (t0 == 1024) {
+            mpCurrentRes = nullptr;
+            mFloorId = 1024;
+            mPartsIndex = 0;
+            mHitPartsIdx = 0xFFFFFFFF;
+            mHitIdx = 0xFFFFFFFF;
+        } else {
+            if (mHitPartsIdx < mParamArray.mLength) {
+                mpCurrentRes = static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(mHitPartsIdx)])->mpRes;
+            }
+            mFloorId = t0;
+            mPartsIndex = mHitPartsIdx;
+        }
+        execHitPartyCheck();
+        execHitNpcCheck();
+    } else {
+        execHitPartyCheck();
+        execHitNpcCheck();
+    }
+}
+
+__attribute__((weak)) void cGUIFloorManager::execHitPartyCheck() {
+    DDON_STUB("cGUIFloorManager::execHitPartyCheck")
+    /* stub */
+}
+
+__attribute__((weak)) void cGUIFloorManager::execHitNpcCheck() {
+    DDON_STUB("cGUIFloorManager::execHitNpcCheck")
+    /* stub */
+}
+
+s32 cGUIFloorManager::getFloorIdFromPos(const MtVector3& vPos, u32& uHitPartsIdx, u32& uHitIdx, s32& uHitGroupNo, s32 sPartsIdx) {
+    u32 uHitPartsIdxNext = uHitPartsIdx;
+    u32 uHitIdxNext = uHitIdx;
+    s32 sFloorIdNext = mFloorId;
+    MtVector3 vPosChk = vPos;
+    f32 fOfsY = 0.0f;
+    f32 fOfsZ = 0.0f;
+    for (u32 i = 0; i < mParamArray.length(); i++) {
+        if (mParamArray[i]->mpRes == nullptr) {
+            continue;
+        }
+        if (sPartsIdx < 0 || i == static_cast<u32>(sPartsIdx)) {
+            for (u32 j = 0; j < mParamArray[i]->mpRes->mArray.length(); j++) {
+                rGUIMapSetting::cData* pData = mParamArray[i]->mpRes->mArray[j];
+                if (pData != nullptr && pData->mpShape != nullptr) {
+                    if (pData->mpShape->hitCheck(vPosChk)) {
+                        s32 sFloorBaseId = mParamArray[i]->mpRes->mFloorBaseId + mParamArray[i]->getFloorBaseIdOfs();
+                        s32 sFloorId = sFloorBaseId + pData->mFloorId;
+                        uHitPartsIdxNext = i;
+                        uHitIdxNext = j;
+                        uHitGroupNo = mParamArray[i]->mFloorGroupNo;
+                        sFloorIdNext = sFloorId;
+                        if (sFloorId == mFloorId) {
+                            uHitPartsIdx = i;
+                            uHitIdx = j;
+                            return sFloorId;
+                        }
+                    }
+                }
+            }
+        }
+        switch (static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getMapType()) {
+        case 0:
+            if (i < static_cast<sAreaExt*>(sArea::getInstance())->getPartsNum() - 1) {
+                uStagePartsCtrl* pStagePartsCtrl = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStagePartsCtrl();
+                if (pStagePartsCtrl != nullptr) {
+                    MtVector3 vPosConnect = pStagePartsCtrl->getStartPos(i + 1);
+                    fOfsY = -vPosConnect.y;
+                    fOfsZ = -vPosConnect.z;
+                }
+            }
+            break;
+        case 3:
+            if (static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap() != nullptr) {
+                if (i < static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap()->getPartsNum(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getTargetStage()) - 1) {
+                    fOfsY = -static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap()->getPartsOffsetY(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getTargetStage(), i + 1);
+                    fOfsZ -= static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap()->getPartsSizeZLength(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getTargetStage(), i);
+                }
+            }
+            break;
+        }
+        vPosChk.y = vPos.y + fOfsY;
+        vPosChk.z = vPos.z + fOfsZ;
+    }
+    uHitPartsIdx = uHitPartsIdxNext;
+    uHitIdx = uHitIdxNext;
+    return sFloorIdNext;
+}
+
+const MtFloat2& cGUIFloorManager::getCenter(u32 idx) {
+    rGUIMapSetting* pRes = getResPrivate(idx);
+    return pRes != nullptr ? pRes->mCenter : MtFloat2::Zero;
 }
 
 u32 cGUIFloorManager::getTextureNumX(u32 idx) {
@@ -220,35 +333,14 @@ f32 cGUIFloorManager::getOffsetPosY(u32 idx) {
 }
 
 s32 cGUIFloorManager::getFloorBaseId(u32 idx, bool bOfs) {
-    // Approximate from the ELF
-    if (idx != 0xFFFFFFFFu) {
-        if (idx < mParamArray.mLength) {
-            if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
-                if (static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes != nullptr) {
-                    if (bOfs) {
-                        return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->mFloorBaseId + static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mFloorBaseIdOfs;
-                    } else {
-                        return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->mFloorBaseId;
-                    }
-                } else {
-                    return 0;
-                }
-            } else {
-                return 0;
-            }
-        } else {
-            return 0;
-        }
-    } else {
-        if (mParamArray.mLength != 0) {
-            if (mpCurrentRes != nullptr) {
-                if (bOfs) {
-                }
-                return mpCurrentRes->mFloorBaseId;
-            }
-        }
+    rGUIMapSetting* pRes = getResPrivate(idx);
+    if (pRes == nullptr) {
         return 0;
     }
+    if (idx != DISABLE_FLOORIDX && bOfs && idx < mParamArray.length()) {
+        return pRes->mFloorBaseId + mParamArray[idx]->getFloorBaseIdOfs();
+    }
+    return pRes->mFloorBaseId;
 }
 
 u32 cGUIFloorManager::getHouseTopNum(u32 idx) {
@@ -270,108 +362,6 @@ u32 cGUIFloorManager::getHouseTopNum(u32 idx) {
     return 0;
 }
 
-s32 cGUIFloorManager::getFloorGroupNo(u32 idx) {
-    if (idx != 0xFFFFFFFFu) {
-        if (idx < mParamArray.mLength) {
-            return static_cast<cGUIFloorManager::cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->getFloorGroupNo();
-        }
-    }
-    return -1;
-}
-
-void cGUIFloorManager::update() {
-    if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
-        s32 t0 = getFloorIdFromPos(sPlayerManager::getInstance()->getMyPlayer()->getWorldPos(), mHitPartsIdx, mHitIdx, mHitGroupNo, -1);
-        if (t0 == 1024) {
-            mpCurrentRes = nullptr;
-            mFloorId = 1024;
-            mPartsIndex = 0;
-            mHitPartsIdx = 0xFFFFFFFF;
-            mHitIdx = 0xFFFFFFFF;
-        } else {
-            if (mHitPartsIdx < mParamArray.mLength) {
-                mpCurrentRes = static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(mHitPartsIdx)])->mpRes;
-            }
-            mFloorId = t0;
-            mPartsIndex = mHitPartsIdx;
-        }
-        execHitPartyCheck();
-        execHitNpcCheck();
-    } else {
-        execHitPartyCheck();
-        execHitNpcCheck();
-    }
-}
-
-__attribute__((weak)) void cGUIFloorManager::execHitPartyCheck() {
-    DDON_STUB("cGUIFloorManager::execHitPartyCheck")
-    /* stub */
-}
-
-__attribute__((weak)) void cGUIFloorManager::execHitNpcCheck() {
-    DDON_STUB("cGUIFloorManager::execHitNpcCheck")
-    /* stub */
-}
-
-s32 cGUIFloorManager::getFloorIdFromPos(const MtVector3& vPos, u32& uHitPartsIdx, u32& uHitIdx, s32& uHitGroupNo, s32 sPartsIdx) {
-    u32 uHitPartsIdxNext = uHitPartsIdx;
-    u32 uHitIdxNext = uHitIdx;
-    s32 sFloorIdNext = mFloorId;
-    MtVector3 vPosChk = vPos;
-    f32 fOfsY = 0.0f;
-    f32 fOfsZ = 0.0f;
-    for (u32 i = 0; i < mParamArray.length(); i++) {
-        if (mParamArray[i]->mpRes == nullptr) {
-            continue;
-        }
-        if (sPartsIdx < 0 || i == static_cast<u32>(sPartsIdx)) {
-            for (u32 j = 0; j < mParamArray[i]->mpRes->mArray.length(); j++) {
-                rGUIMapSetting::cData* pData = mParamArray[i]->mpRes->mArray[j];
-                if (pData != nullptr && pData->mpShape != nullptr) {
-                    if (pData->mpShape->hitCheck(vPosChk)) {
-                        s32 sFloorBaseId = mParamArray[i]->mpRes->mFloorBaseId + mParamArray[i]->getFloorBaseIdOfs();
-                        s32 sFloorId = sFloorBaseId + pData->mFloorId;
-                        uHitPartsIdxNext = i;
-                        uHitIdxNext = j;
-                        uHitGroupNo = mParamArray[i]->mFloorGroupNo;
-                        sFloorIdNext = sFloorId;
-                        if (sFloorId == mFloorId) {
-                            uHitPartsIdx = i;
-                            uHitIdx = j;
-                            return sFloorId;
-                        }
-                    }
-                }
-            }
-        }
-        switch (static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getMapType()) {
-        case 0:
-            if (i < static_cast<sAreaExt*>(sArea::getInstance())->getPartsNum() - 1) {
-                uStagePartsCtrl* pStagePartsCtrl = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStagePartsCtrl();
-                if (pStagePartsCtrl != nullptr) {
-                    MtVector3 vPosConnect = pStagePartsCtrl->getStartPos(i + 1);
-                    fOfsY = -vPosConnect.y;
-                    fOfsZ = -vPosConnect.z;
-                }
-            }
-            break;
-        case 3:
-            if (static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap() != nullptr) {
-                if (i < static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap()->getPartsNum(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getTargetStage()) - 1) {
-                    fOfsY = -static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap()->getPartsOffsetY(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getTargetStage(), i + 1);
-                    fOfsZ -= static_cast<sGUIExt*>(sGUI::getInstance())->getStageMap()->getPartsSizeZLength(static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getTargetStage(), i);
-                }
-            }
-            break;
-        }
-        vPosChk.y = vPos.y + fOfsY;
-        vPosChk.z = vPos.z + fOfsZ;
-    }
-    uHitPartsIdx = uHitPartsIdxNext;
-    uHitIdx = uHitIdxNext;
-    return sFloorIdNext;
-}
-
 void cGUIFloorManager::setFloorBaseIdOfs(u32 idx, s32 sFloorBaseIdOfs) {
     if (idx == 0xFFFFFFFFu) {
         return;
@@ -381,16 +371,17 @@ void cGUIFloorManager::setFloorBaseIdOfs(u32 idx, s32 sFloorBaseIdOfs) {
     }
 }
 
-inline cGUIFloorManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIFloorManager::MyDTI cGUIFloorManager::DTI("cGUIFloorManager", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* cGUIFloorManager::MyDTI::newInstance() const {
-    return new (16u) cGUIFloorManager;
+s32 cGUIFloorManager::getFloorGroupNo(u32 idx) {
+    if (idx != 0xFFFFFFFFu) {
+        if (idx < mParamArray.mLength) {
+            return static_cast<cGUIFloorManager::cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->getFloorGroupNo();
+        }
+    }
+    return -1;
 }
 
-const MtDTI& cGUIFloorManager::cParam::getDTI() const {
-    return cGUIFloorManager::cParam::DTI;
+MtObject* cGUIFloorManager::cParam::MyDTI::newInstance() const {
+    return new (16u) cGUIFloorManager::cParam;
 }
 
 cGUIFloorManager::cParam::~cParam() {
@@ -405,30 +396,18 @@ void cGUIFloorManager::cParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpResource", "resource", reinterpret_cast<MT_MFUNC>(&::cGUIFloorManager::cParam::getResource), reinterpret_cast<MT_MFUNC>(&::cGUIFloorManager::cParam::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
+static auto ddon_emit_0x0198a500 __attribute__((used)) = &cGUIFloorManager::cParam::getResource;
+
 MtUI* cGUIFloorManager::cParam::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-void cGUIFloorManager::cParam::setResource(rGUIMapSetting* pRes) {
-    if (mpRes != nullptr) {
-        mpRes->release();
-        mpRes = nullptr;
-    }
-    mpRes = pRes;
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
+const MtDTI& cGUIFloorManager::getDTI() const {
+    return cGUIFloorManager::DTI;
 }
 
-static auto ddon_emit_0x0198a500 __attribute__((used)) = &cGUIFloorManager::cParam::getResource;
-
-inline cGUIFloorManager::cParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIFloorManager::cParam::MyDTI cGUIFloorManager::cParam::DTI("cGUIFloorManager::cParam", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cGUIFloorManager::cParam::MyDTI::newInstance() const {
-    return new (16u) cGUIFloorManager::cParam;
+const MtDTI& cGUIFloorManager::cParam::getDTI() const {
+    return cGUIFloorManager::cParam::DTI;
 }
 
 template MtTypedArray<cGUIFloorManager::cParam>::~MtTypedArray();

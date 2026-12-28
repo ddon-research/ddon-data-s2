@@ -35,13 +35,64 @@
 using u32 = unsigned int;
 namespace nGUIItem { sItemManager::cItemBag::ITEM_CATEGORY getCategoryStartIndex(u32 idx); }
 
-ElementList::ElementList(const cCraftParam& craftParam) {
-    DDON_STUB("ElementList::ElementList")
-    /* stub */
+inline nGUIItem::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nGUIItem::cItem::MyDTI nGUIItem::cItem::DTI("nGUIItem::cItem", &::cUIObject::DTI, 96ul, 0u, 0u);
+
+inline nGUIItem::cItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nGUIItem::cItemList::MyDTI nGUIItem::cItemList::DTI("nGUIItem::cItemList", &::cUIObject::DTI, 376ul, 0u, 0u);
+
+sItemManager::cItemBag::ITEM_CATEGORY nGUIItem::getCategoryStartIndex(u32 idx) {
+    static const sItemManager::cItemBag::ITEM_CATEGORY category_tbl[7] = {
+        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(1),
+        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(2),
+        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(3),
+        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(4),
+        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(5),
+        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(8),
+        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(9),
+    };
+    if (idx <= 6u) {
+        return category_tbl[idx];
+    } else {
+        return sItemManager::cItemBag::ITEM_CATEGORY_NONE;
+    }
 }
 
-const MtDTI& nGUIItem::cItem::getDTI() const {
-    return nGUIItem::cItem::DTI;
+MtObject* nGUIItem::cItem::MyDTI::newInstance() const {
+    return new (16u) ::nGUIItem::cItem;
+}
+
+nGUIItem::cItem& nGUIItem::cItem::copy(const nGUIItem::cItem& item) {
+    mNum = item.mNum;
+    mLimitNum = item.mLimitNum;
+    mLimitNum2 = item.mLimitNum2;
+    mLimitNum3 = item.mLimitNum3;
+    mSlotNo = item.mSlotNo;
+    mItemNo = item.mItemNo;
+    mOmId = item.mOmId;
+    mpParam = item.mpParam;
+    mprItemParam = item.mprItemParam;
+    mpParent = item.mpParent;
+    mSelect = item.mSelect;
+    mUseEnable = item.mUseEnable;
+    mIsPut = item.mIsPut;
+    mFirstSelect = item.mFirstSelect;
+    mLoadFrom = item.mLoadFrom;
+    mBagType = item.mBagType;
+    mToBagType = item.mToBagType;
+    return *this;
+}
+
+u32 nGUIItem::cItem::getNum() const {
+    if (mpParam != nullptr && mprItemParam != nullptr) {
+        if (mpParam->getItemNum() > mprItemParam->getStackMax(getItemBagType())) {
+            return mprItemParam->getStackMax(getItemBagType());
+        }
+        return mpParam->getItemNum();
+    }
+    return mpParam != nullptr ? mpParam->getItemNum() : mNum;
 }
 
 void nGUIItem::cItem::init() {
@@ -66,25 +117,12 @@ void nGUIItem::cItem::init() {
     mToBagType = ::nItem::STORAGE_TYPE_INVALID;
 }
 
-nGUIItem::cItem& nGUIItem::cItem::copy(const nGUIItem::cItem& item) {
-    mNum = item.mNum;
-    mLimitNum = item.mLimitNum;
-    mLimitNum2 = item.mLimitNum2;
-    mLimitNum3 = item.mLimitNum3;
-    mSlotNo = item.mSlotNo;
-    mItemNo = item.mItemNo;
-    mOmId = item.mOmId;
-    mpParam = item.mpParam;
-    mprItemParam = item.mprItemParam;
-    mpParent = item.mpParent;
-    mSelect = item.mSelect;
-    mUseEnable = item.mUseEnable;
-    mIsPut = item.mIsPut;
-    mFirstSelect = item.mFirstSelect;
-    mLoadFrom = item.mLoadFrom;
-    mBagType = item.mBagType;
-    mToBagType = item.mToBagType;
-    return *this;
+bool nGUIItem::cItem::isEnableData() {
+    if (mpParam != nullptr) {
+        return mprItemParam != nullptr;
+    } else {
+        return false;
+    }
 }
 
 void nGUIItem::cItem::setGlobalItem(uGUIBase* pBase) {
@@ -124,46 +162,46 @@ MT_CTSTR nGUIItem::cItem::getName() {
     }
 }
 
-u32 nGUIItem::cItem::getNum() const {
-    if (mpParam != nullptr) {
-        u16 t0 = mpParam->mItemParam.mItemNum_Guard;
-        if (mprItemParam != nullptr) {
-            if (static_cast<unsigned int>(mBagType) <= 31) {
-                if (((0xE0038000u >> (mBagType & 31)) & 1u) == 0) {
-                    if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) < t0) {
-                        if ((static_cast<unsigned int>(mBagType) <= 31) && (((0xE0038000u >> (mBagType & 31)) & 1u) != 0)) {
-                            return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE);
-                        }
-                        return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL);
-                    }
-                } else {
-                    if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE) < t0) {
-                        if ((static_cast<unsigned int>(mBagType) <= 31) && (((0xE0038000u >> (mBagType & 31)) & 1u) != 0)) {
-                            return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE);
-                        }
-                        return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL);
-                    }
-                }
-            } else {
-                if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) < t0) {
-                    if ((static_cast<unsigned int>(mBagType) <= 31) && (((0xE0038000u >> (mBagType & 31)) & 1u) != 0)) {
-                        return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE);
-                    }
-                    return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL);
-                }
-            }
-            return mpParam->mItemParam.mItemNum_Guard;
-        } else {
-            return t0;
-        }
-    } else {
-        return static_cast<u32>(mNum);
+nCharacterData::ITEM_BAG_TYPE nGUIItem::cItem::getItemBagType() const {
+    switch (mBagType) {
+    case nItem::STORAGE_TYPE_POST:
+    case nItem::STORAGE_TYPE_STORAGE_ALL:
+    case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
+    case nItem::STORAGE_TYPE_BAGGAGE:
+    case nItem::STORAGE_TYPE_BAGGAGE_FREE:
+    case nItem::STORAGE_TYPE_BAGGAGE_RENTAL01:
+        return nCharacterData::ITEM_BAG_TYPE_STORAGE;
+    default:
+        return nCharacterData::ITEM_BAG_TYPE_PL;
     }
 }
 
-__attribute__((weak)) u32 nGUIItem::cItem::getLimitNum() const {
-    DDON_STUB("nGUIItem::cItem::getLimitNum")
-    return {};
+u32 nGUIItem::cItem::getLimitNum() const {
+    if (mpParam != nullptr && mprItemParam != nullptr) {
+        if (mpParam->getItemNum() > mprItemParam->getStackMax(getItemBagType())) {
+            return mprItemParam->getStackMax(getItemBagType());
+        }
+        u32 limitNum = 0;
+        switch (mToBagType) {
+            case nItem::STORAGE_TYPE_BAG_USE:
+            case nItem::STORAGE_TYPE_BAG_MATERIAL:
+            case nItem::STORAGE_TYPE_BAG_EQUIP:
+            case nItem::STORAGE_TYPE_BAG_JOB:
+                limitNum = mLimitNum3;
+                break;
+            case nItem::STORAGE_TYPE_STORAGE_ALL:
+                limitNum = mLimitNum;
+                break;
+            case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
+                limitNum = mLimitNum2;
+                break;
+        }
+        if (limitNum != 0 && limitNum <= mpParam->getItemNum()) {
+            return limitNum;
+        }
+        return mpParam->getItemNum();
+    }
+    return mpParam != nullptr ? mpParam->getItemNum() : mNum;
 }
 
 nGUIItem::RET_TYPE nGUIItem::cItem::use() {
@@ -198,9 +236,43 @@ nGUIItem::RET_TYPE nGUIItem::cItem::use() {
     return ret;
 }
 
-__attribute__((weak)) nGUIItem::RET_TYPE nGUIItem::cItem::discard(u32 num) {
-    DDON_STUB("nGUIItem::cItem::discard")
-    return {};
+nGUIItem::RET_TYPE nGUIItem::cItem::discard(u32 num) {
+    if (!mpParam || !mprItemParam || !mpParent) {
+        return RET_TYPE_ERROR;
+    }
+    sItemManager::cItemBag* pItemBag = nullptr;
+    if (mLoadFrom == LOAD_FROM_BAG) {
+        pItemBag = sItemManager::getInstance()->setLinkItem(mBagType);
+    }
+    if (!pItemBag) {
+        mpParent->mWaitFlag &= ~2;
+        return RET_TYPE_ERROR;
+    }
+    if (mpParent->mWaitFlag & 2) {
+        return RET_TYPE_ERROR;
+    }
+    RET_TYPE ret = RET_TYPE_NONE;
+    mpParent->mDeleteItemList.deleteAll(-1);
+    u32 uIdx = 0;
+    if (pItemBag->searchItemUID(mpParam->getUID(), &uIdx)) {
+        if (pItemBag->getItemNum(uIdx)) {
+            cItemParam* pItemParam = pItemBag->getItemParam(uIdx);
+            if (pItemParam) {
+                const bool isDelete = pItemBag->getItemNum(uIdx) == 1;
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 10u);
+                nItem::E_STORAGE_TYPE group = sItemManager::getInstance()->getItemBagGroupeType(mBagType);
+                CDataStorageItemUIDList* pObj = new (16u) CDataStorageItemUIDList(pItemParam->getUID(), num, sItemManager::getInstance()->getItemNetStorageType(group, pItemParam->getItemParam()), pItemParam->getSlotNo());
+                if (!pObj) {
+                    return RET_TYPE_ERROR;
+                }
+                mpParent->mDeleteItemList.add(pObj);
+                static_cast<sGUIExt*>(sGUI::getInstance())->reqDeleteItemsFromUI(pItemBag, mpParent->getDeleteItemList());
+                ret = isDelete ? RET_TYPE_ALL_USE : RET_TYPE_NONE;
+            }
+        }
+    }
+    mpParent->mWaitFlag |= 2;
+    return ret;
 }
 
 nGUIItem::RET_TYPE nGUIItem::cItem::equip(u32 bagType, u32 equipSlot, nCharacterData::EQUIP_TYPE type) {
@@ -267,398 +339,90 @@ nGUIItem::RET_TYPE nGUIItem::cItem::equipPawnOff(u32 bagType, u32 pawnId, u32 eq
     return ::nGUIItem::RET_TYPE_ERROR;
 }
 
-nGUIItem::RET_TYPE nGUIItem::cItem::sendItem(nItem::E_STORAGE_TYPE from, nItem::E_STORAGE_TYPE to, u32 num, s32 slotNo) {
-    // Approximate from the ELF
-    if (mpParam == nullptr) {
-        return ::nGUIItem::RET_TYPE_ERROR;
-    } else {
-        if (mprItemParam == nullptr) {
-            return ::nGUIItem::RET_TYPE_ERROR;
-        } else {
-            u16 t0 = mpParam->mItemParam.mItemNum_Guard;
-            if (static_cast<unsigned int>(mBagType) <= 31) {
-                if (((0xE0038000u >> (mBagType & 31)) & 1u) != 0) {
-                    if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE) < t0) {
-                        if (static_cast<unsigned int>(mBagType) <= 31) {
-                            if (((0xE0038000u >> (mBagType & 31)) & 1u) != 0) {
-                                if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE) == 0) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            } else {
-                                if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) == 0) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            }
-                            static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, 10u);
-                            if (from == ::nItem::STORAGE_TYPE_POST) {
-                                sItemManager::cItemBag* t1 = ::sItemManager::getInstance()->setLinkItem(to);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            } else {
-                                sItemManager::cItemBag* t2 = ::sItemManager::getInstance()->setLinkItem(from);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            }
-                        } else {
-                            if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) == 0) {
-                                return ::nGUIItem::RET_TYPE_ERROR;
-                            } else {
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, 10u);
-                                if (from == ::nItem::STORAGE_TYPE_POST) {
-                                    sItemManager::cItemBag* t1 = ::sItemManager::getInstance()->setLinkItem(to);
-                                    if (mpParam == nullptr) {
-                                        if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                            return ::nGUIItem::RET_TYPE_ERROR;
-                                        }
-                                    } else {
-                                        if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                            return ::nGUIItem::RET_TYPE_ERROR;
-                                        }
-                                    }
-                                    static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                    if (mpParent != nullptr) {
-                                        mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                    }
-                                    return ::nGUIItem::RET_TYPE_NONE;
-                                } else {
-                                    sItemManager::cItemBag* t2 = ::sItemManager::getInstance()->setLinkItem(from);
-                                    if (mpParam == nullptr) {
-                                        if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                            return ::nGUIItem::RET_TYPE_ERROR;
-                                        }
-                                    } else {
-                                        if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                            return ::nGUIItem::RET_TYPE_ERROR;
-                                        }
-                                    }
-                                    static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                    if (mpParent != nullptr) {
-                                        mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                    }
-                                    return ::nGUIItem::RET_TYPE_NONE;
-                                }
-                            }
-                        }
-                    } else {
-                        if (mpParam->mItemParam.mItemNum_Guard == 0) {
-                            return ::nGUIItem::RET_TYPE_ERROR;
-                        } else {
-                            static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, 10u);
-                            if (from == ::nItem::STORAGE_TYPE_POST) {
-                                sItemManager::cItemBag* t1 = ::sItemManager::getInstance()->setLinkItem(to);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            } else {
-                                sItemManager::cItemBag* t2 = ::sItemManager::getInstance()->setLinkItem(from);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            }
-                        }
-                    }
-                } else {
-                    if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) < t0) {
-                        if (static_cast<unsigned int>(mBagType) <= 31) {
-                            if (((0xE0038000u >> (mBagType & 31)) & 1u) != 0) {
-                                if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE) == 0) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            } else {
-                                if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) == 0) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            }
-                            static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, 10u);
-                            if (from == ::nItem::STORAGE_TYPE_POST) {
-                                sItemManager::cItemBag* t1 = ::sItemManager::getInstance()->setLinkItem(to);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            } else {
-                                sItemManager::cItemBag* t2 = ::sItemManager::getInstance()->setLinkItem(from);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            }
-                        } else {
-                            if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) == 0) {
-                                return ::nGUIItem::RET_TYPE_ERROR;
-                            } else {
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, 10u);
-                                if (from == ::nItem::STORAGE_TYPE_POST) {
-                                    sItemManager::cItemBag* t1 = ::sItemManager::getInstance()->setLinkItem(to);
-                                    if (mpParam == nullptr) {
-                                        if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                            return ::nGUIItem::RET_TYPE_ERROR;
-                                        }
-                                    } else {
-                                        if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                            return ::nGUIItem::RET_TYPE_ERROR;
-                                        }
-                                    }
-                                    static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                    if (mpParent != nullptr) {
-                                        mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                    }
-                                    return ::nGUIItem::RET_TYPE_NONE;
-                                } else {
-                                    sItemManager::cItemBag* t2 = ::sItemManager::getInstance()->setLinkItem(from);
-                                    if (mpParam == nullptr) {
-                                        if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                            return ::nGUIItem::RET_TYPE_ERROR;
-                                        }
-                                    } else {
-                                        if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                            return ::nGUIItem::RET_TYPE_ERROR;
-                                        }
-                                    }
-                                    static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                    if (mpParent != nullptr) {
-                                        mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                    }
-                                    return ::nGUIItem::RET_TYPE_NONE;
-                                }
-                            }
-                        }
-                    } else {
-                        if (mpParam->mItemParam.mItemNum_Guard == 0) {
-                            return ::nGUIItem::RET_TYPE_ERROR;
-                        } else {
-                            static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, 10u);
-                            if (from == ::nItem::STORAGE_TYPE_POST) {
-                                sItemManager::cItemBag* t1 = ::sItemManager::getInstance()->setLinkItem(to);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            } else {
-                                sItemManager::cItemBag* t2 = ::sItemManager::getInstance()->setLinkItem(from);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            }
-                        }
-                    }
+bool nGUIItem::cItem::isUse() {
+    if (mprItemParam == nullptr) {
+        return false;
+    }
+    for (u32 i = 0; i < mprItemParam->mParamNum; i++) {
+        rItemList::rParam* pParam = mprItemParam->getItemParam(i);
+        if (pParam == nullptr) {
+            continue;
+        }
+        switch (pParam->getKindType()) {
+            case rItemList::rParam::LANTERN_ON:
+                return cGUIUtility::isEquipLantern();
+            case rItemList::rParam::HP_UP:
+                if (sPlayerManager::getInstance()->isOnsenTimeMyPlayer(nHuman::ONSEN_HP_UP)) {
+                    return false;
                 }
-            } else {
-                if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) < t0) {
-                    if (static_cast<unsigned int>(mBagType) <= 31) {
-                        if (((0xE0038000u >> (mBagType & 31)) & 1u) != 0) {
-                            if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE) == 0) {
-                                return ::nGUIItem::RET_TYPE_ERROR;
-                            }
-                        } else {
-                            if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) == 0) {
-                                return ::nGUIItem::RET_TYPE_ERROR;
-                            }
-                        }
-                        static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, 10u);
-                        if (from == ::nItem::STORAGE_TYPE_POST) {
-                            sItemManager::cItemBag* t1 = ::sItemManager::getInstance()->setLinkItem(to);
-                            if (mpParam == nullptr) {
-                                if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            } else {
-                                if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            }
-                            static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                            if (mpParent != nullptr) {
-                                mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                            }
-                            return ::nGUIItem::RET_TYPE_NONE;
-                        } else {
-                            sItemManager::cItemBag* t2 = ::sItemManager::getInstance()->setLinkItem(from);
-                            if (mpParam == nullptr) {
-                                if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            } else {
-                                if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            }
-                            static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                            if (mpParent != nullptr) {
-                                mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                            }
-                            return ::nGUIItem::RET_TYPE_NONE;
-                        }
-                    } else {
-                        if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) == 0) {
-                            return ::nGUIItem::RET_TYPE_ERROR;
-                        } else {
-                            static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, 10u);
-                            if (from == ::nItem::STORAGE_TYPE_POST) {
-                                sItemManager::cItemBag* t1 = ::sItemManager::getInstance()->setLinkItem(to);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            } else {
-                                sItemManager::cItemBag* t2 = ::sItemManager::getInstance()->setLinkItem(from);
-                                if (mpParam == nullptr) {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                } else {
-                                    if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                        return ::nGUIItem::RET_TYPE_ERROR;
-                                    }
-                                }
-                                static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                                if (mpParent != nullptr) {
-                                    mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                                }
-                                return ::nGUIItem::RET_TYPE_NONE;
-                            }
-                        }
-                    }
-                } else {
-                    if (mpParam->mItemParam.mItemNum_Guard == 0) {
-                        return ::nGUIItem::RET_TYPE_ERROR;
-                    } else {
-                        static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, 10u);
-                        if (from == ::nItem::STORAGE_TYPE_POST) {
-                            sItemManager::cItemBag* t1 = ::sItemManager::getInstance()->setLinkItem(to);
-                            if (mpParam == nullptr) {
-                                if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            } else {
-                                if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t1, ::nItem::STORAGE_TYPE_POST, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            }
-                            static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                            if (mpParent != nullptr) {
-                                mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                            }
-                            return ::nGUIItem::RET_TYPE_NONE;
-                        } else {
-                            sItemManager::cItemBag* t2 = ::sItemManager::getInstance()->setLinkItem(from);
-                            if (mpParam == nullptr) {
-                                if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, static_cast<MT_CTSTR>(nullptr), num, slotNo) == nullptr) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            } else {
-                                if (static_cast<sGUIExt*>(::sGUI::getInstance())->reqMoveItemFromUI(t2, from, to, mpParam->mWstrUID.ptr(), num, slotNo) == nullptr) {
-                                    return ::nGUIItem::RET_TYPE_ERROR;
-                                }
-                            }
-                            static_cast<sGUIExt*>(::sGUI::getInstance())->requestSE(0u, static_cast<u32>(((from & -2) == 16) ? 151 : 152));
-                            if (mpParent != nullptr) {
-                                mpParent->mWaitFlag = mpParent->mWaitFlag | 4u;
-                            }
-                            return ::nGUIItem::RET_TYPE_NONE;
-                        }
-                    }
-                }
+                break;
+        }
+        if (pParam->getKindType() == rItemList::rParam::ENDURANCE_UP) {
+            if (sPlayerManager::getInstance()->isOnsenTimeMyPlayer(nHuman::ONSEN_ST_UP)) {
+                return false;
             }
         }
     }
+    if (getCategory() == rItemList::CATEGORY_USE_ITEM) {
+        if (getUseType() > rItemList::USE_CATEGORY_THROW) {
+            return false;
+        }
+    }
+    bool is = getCategory() == rItemList::CATEGORY_USE_ITEM;
+    return is;
+}
+
+bool nGUIItem::cItem::isKeyItem() {
+    if (mprItemParam != nullptr) {
+        return mprItemParam->mCategory == 4;
+    } else {
+        return false;
+    }
+}
+
+bool nGUIItem::cItem::isPut() {
+    return mIsPut;
+}
+
+bool nGUIItem::cItem::isCheckMode() {
+    return mCheckMode;
+}
+
+nGUIItem::RET_TYPE nGUIItem::cItem::sendItem(nItem::E_STORAGE_TYPE from, nItem::E_STORAGE_TYPE to, u32 num, s32 slotNo) {
+    if (mpParam == nullptr || mprItemParam == nullptr) {
+        return RET_TYPE_ERROR;
+    }
+    if (getNum() == 0) {
+        return RET_TYPE_ERROR;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 10u);
+    sItemManager::cItemBag* pItemBag;
+    if (from == nItem::STORAGE_TYPE_POST) {
+        pItemBag = sItemManager::getInstance()->setLinkItem(to);
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->reqMoveItemFromUI(pItemBag, from, to, getUID(), num, slotNo) == nullptr) {
+            return RET_TYPE_ERROR;
+        }
+    } else {
+        pItemBag = sItemManager::getInstance()->setLinkItem(from);
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->reqMoveItemFromUI(pItemBag, from, to, getUID(), num, slotNo) == nullptr) {
+            return RET_TYPE_ERROR;
+        }
+    }
+    u32 reqSe;
+    switch (from) {
+        case nItem::STORAGE_TYPE_STORAGE_ALL:
+        case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
+            reqSe = 151;
+            break;
+        default:
+            reqSe = 152;
+            break;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
+    if (mpParent != nullptr) {
+        mpParent->mWaitFlag |= 4;
+    }
+    return RET_TYPE_NONE;
 }
 
 rItemList::rParam* nGUIItem::cItem::getParam(rItemList::rParam::PARAM_KIND kind) {
@@ -691,14 +455,6 @@ rItemList::rParam* nGUIItem::cItem::getParam(rItemList::rParam::PARAM_KIND kind)
     return v2_0;
 }
 
-bool nGUIItem::cItem::isEnableData() {
-    if (mpParam != nullptr) {
-        return mprItemParam != nullptr;
-    } else {
-        return false;
-    }
-}
-
 __attribute__((weak)) bool nGUIItem::cItem::isSameData(const nGUIItem::cItem& item) {
     DDON_STUB("nGUIItem::cItem::isSameData")
     return {};
@@ -709,61 +465,27 @@ __attribute__((weak)) bool nGUIItem::cItem::isSameData(const cItemParam* pItemPa
     return {};
 }
 
-__attribute__((weak)) bool nGUIItem::cItem::isUse() {
-    DDON_STUB("nGUIItem::cItem::isUse")
-    return {};
-}
-
-bool nGUIItem::cItem::isKeyItem() {
-    if (mprItemParam != nullptr) {
-        return mprItemParam->mCategory == 4;
-    } else {
-        return false;
-    }
-}
-
-bool nGUIItem::cItem::isPut() {
-    return mIsPut;
-}
-
-bool nGUIItem::cItem::isCheckMode() {
-    return mCheckMode;
-}
-
-nCharacterData::ITEM_BAG_TYPE nGUIItem::cItem::getItemBagType() const {
-    switch (mBagType) {
-    case nItem::STORAGE_TYPE_POST:
-    case nItem::STORAGE_TYPE_STORAGE_ALL:
-    case nItem::STORAGE_TYPE_STORAGE_EX1_ALL:
-    case nItem::STORAGE_TYPE_BAGGAGE:
-    case nItem::STORAGE_TYPE_BAGGAGE_FREE:
-    case nItem::STORAGE_TYPE_BAGGAGE_RENTAL01:
-        return nCharacterData::ITEM_BAG_TYPE_STORAGE;
-    default:
-        return nCharacterData::ITEM_BAG_TYPE_PL;
-    }
-}
-
-inline nGUIItem::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nGUIItem::cItem::MyDTI nGUIItem::cItem::DTI("nGUIItem::cItem", &::cUIObject::DTI, 96ul, 0u, 0u);
-
-MtObject* nGUIItem::cItem::MyDTI::newInstance() const {
-    return new (16u) ::nGUIItem::cItem;
-}
-
-const MtDTI& nGUIItem::cItemList::getDTI() const {
-    return nGUIItem::cItemList::DTI;
-}
-
-__attribute__((noinline)) nGUIItem::cItemList::~cItemList() {
-    DDON_STUB("nGUIItem::cItemList::~cItemList")
-    /* stub */
+MtObject* nGUIItem::cItemList::MyDTI::newInstance() const {
+    return new (16u) cItemList;
 }
 
 __attribute__((weak)) void nGUIItem::cItemList::loadList(nCharacterData::ITEM_BAG_TYPE from, const nGUIItem::cLoadCategory& category, const nGUIItem::cLoadOption& option, const nGUIItem::cSwitchStorage& switchStorage) {
     DDON_STUB("nGUIItem::cItemList::loadList")
     /* stub */
+}
+
+nItem::E_STORAGE_TYPE nGUIItem::cItemList::getBagType(sItemManager::cItemBag::ITEM_CATEGORY cat) {
+    if (mTargetStorage != mChangeStorage) {
+        nCharacterData::ITEM_BAG_TYPE Type = ::sItemManager::getInstance()->getItemBagType(mBagType);
+        nItem::E_STORAGE_TYPE eStorage = ::sItemManager::getInstance()->getItemNetStorageType(Type, cat);
+        if (mTargetStorage == eStorage) {
+            return ::sItemManager::getInstance()->getItemBagGroupeType(mChangeStorage);
+        } else {
+            return mBagType;
+        }
+    } else {
+        return mBagType;
+    }
 }
 
 void nGUIItem::cItemList::loadList(cOmControl* pOmCtrl) {
@@ -792,42 +514,6 @@ void nGUIItem::cItemList::loadList(cOmControl* pOmCtrl) {
             pItem->mSlotNo = i;
             pItem->mprItemParam = sItemManager::getInstance()->getItemParam(pItem->mItemNo);
             mItemArrays[sItemManager::cItemBag::getCategoryIndex(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM)].add(pItem);
-        }
-    }
-}
-
-bool nGUIItem::cItemList::execSort(sItemManager::cItemBag::ITEM_CATEGORY cat, sItemManager::cSortParam::SORT_TYPE sortType, sItemManager::cSortParam::SORT_DIR sortDir) {
-    sItemManager* t0 = ::sItemManager::getInstance();
-    if (mTargetStorage != mChangeStorage) {
-        nCharacterData::ITEM_BAG_TYPE t1 = t0->getItemBagType(mBagType);
-        nItem::E_STORAGE_TYPE t2 = ::sItemManager::getInstance()->getItemNetStorageType(t1, cat);
-        if (mTargetStorage == t2) {
-            nCharacterData::ITEM_BAG_TYPE bagType = t0->getItemBagType(::sItemManager::getInstance()->getItemBagGroupeType(mChangeStorage));
-            sItemManager::cItemBag* pItemBag = ::sItemManager::getInstance()->setLinkItem(bagType);
-            if (pItemBag != nullptr) {
-                pItemBag->sortStrageItem(cat, sortType, sortDir);
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            nCharacterData::ITEM_BAG_TYPE bagType = t0->getItemBagType(mBagType);
-            sItemManager::cItemBag* pItemBag = ::sItemManager::getInstance()->setLinkItem(bagType);
-            if (pItemBag != nullptr) {
-                pItemBag->sortStrageItem(cat, sortType, sortDir);
-                return true;
-            } else {
-                return false;
-            }
-        }
-    } else {
-        nCharacterData::ITEM_BAG_TYPE bagType = t0->getItemBagType(mBagType);
-        sItemManager::cItemBag* pItemBag = ::sItemManager::getInstance()->setLinkItem(bagType);
-        if (pItemBag != nullptr) {
-            pItemBag->sortStrageItem(cat, sortType, sortDir);
-            return true;
-        } else {
-            return false;
         }
     }
 }
@@ -895,13 +581,56 @@ void nGUIItem::cItemList::deleteAll() {
     mExItemArrays.elems[0].mBufsiz = 0;
 }
 
-u32 nGUIItem::cItemList::sizeAll() {
-    return (((((mItemArrays.elems[1].size() + mItemArrays.elems[0].mLength) + mItemArrays.elems[2].mLength) + mItemArrays.elems[3].mLength) + mItemArrays.elems[4].mLength) + mItemArrays.elems[5].mLength) + mItemArrays.elems[6].mLength;
+bool nGUIItem::cItemList::execSort(sItemManager::cItemBag::ITEM_CATEGORY cat, sItemManager::cSortParam::SORT_TYPE sortType, sItemManager::cSortParam::SORT_DIR sortDir) {
+    sItemManager* t0 = ::sItemManager::getInstance();
+    if (mTargetStorage != mChangeStorage) {
+        nCharacterData::ITEM_BAG_TYPE t1 = t0->getItemBagType(mBagType);
+        nItem::E_STORAGE_TYPE t2 = ::sItemManager::getInstance()->getItemNetStorageType(t1, cat);
+        if (mTargetStorage == t2) {
+            nCharacterData::ITEM_BAG_TYPE bagType = t0->getItemBagType(::sItemManager::getInstance()->getItemBagGroupeType(mChangeStorage));
+            sItemManager::cItemBag* pItemBag = ::sItemManager::getInstance()->setLinkItem(bagType);
+            if (pItemBag != nullptr) {
+                pItemBag->sortStrageItem(cat, sortType, sortDir);
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            nCharacterData::ITEM_BAG_TYPE bagType = t0->getItemBagType(mBagType);
+            sItemManager::cItemBag* pItemBag = ::sItemManager::getInstance()->setLinkItem(bagType);
+            if (pItemBag != nullptr) {
+                pItemBag->sortStrageItem(cat, sortType, sortDir);
+                return true;
+            } else {
+                return false;
+            }
+        }
+    } else {
+        nCharacterData::ITEM_BAG_TYPE bagType = t0->getItemBagType(mBagType);
+        sItemManager::cItemBag* pItemBag = ::sItemManager::getInstance()->setLinkItem(bagType);
+        if (pItemBag != nullptr) {
+            pItemBag->sortStrageItem(cat, sortType, sortDir);
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
 
-__attribute__((weak)) nGUIItem::cItem* nGUIItem::cItemList::getItem(sItemManager::cItemBag::ITEM_CATEGORY cat, u32 idx) {
-    DDON_STUB("nGUIItem::cItemList::getItem")
+nGUIItem::cItem* nGUIItem::cItemList::getItem(sItemManager::cItemBag::ITEM_CATEGORY cat, u32 idx) {
+    if (get(cat).size() <= idx) {
+        return nullptr;
+    }
+    for (u32 i = 0; i < get(cat).size(); i++) {
+        if (get(cat)[i]->getSlotNo() == idx) {
+            return get(cat)[i];
+        }
+    }
     return nullptr;
+}
+
+u32 nGUIItem::cItemList::sizeAll() {
+    return (((((mItemArrays.elems[1].size() + mItemArrays.elems[0].mLength) + mItemArrays.elems[2].mLength) + mItemArrays.elems[3].mLength) + mItemArrays.elems[4].mLength) + mItemArrays.elems[5].mLength) + mItemArrays.elems[6].mLength;
 }
 
 __attribute__((weak)) nGUIItem::RET_TYPE nGUIItem::cItemList::sendItems(nItem::E_STORAGE_TYPE from, nItem::E_STORAGE_TYPE to) {
@@ -909,14 +638,56 @@ __attribute__((weak)) nGUIItem::RET_TYPE nGUIItem::cItemList::sendItems(nItem::E
     return {};
 }
 
-__attribute__((weak)) nGUIItem::RET_TYPE nGUIItem::cItemList::discard(nItem::E_STORAGE_TYPE from, nItem::E_STORAGE_TYPE to) {
-    DDON_STUB("nGUIItem::cItemList::discard")
-    return {};
+nGUIItem::RET_TYPE nGUIItem::cItemList::discard(nItem::E_STORAGE_TYPE from, nItem::E_STORAGE_TYPE to) {
+    if (mCheckList.length() == 0) {
+        return RET_TYPE_ERROR;
+    }
+    mDeleteItemList.deleteAll(-1);
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 10u);
+    sItemManager::cItemBag* pItemBag;
+    if (from == nItem::STORAGE_TYPE_POST) {
+        pItemBag = sItemManager::getInstance()->setLinkItem(sItemManager::getInstance()->getItemBagType(to));
+    } else {
+        pItemBag = sItemManager::getInstance()->setLinkItem(sItemManager::getInstance()->getItemBagType(from));
+    }
+    for (u32 i = 0; i < mCheckList.length(); i++) {
+        nGUIItem::cItem* pData = mCheckList.at(i);
+        CDataStorageItemUIDList* pObj = new (16u) CDataStorageItemUIDList();
+        pObj->m_wstrUID = pData->getUID();
+        pObj->m_unNum = pData->getNum();
+        pObj->m_ucStorageType = static_cast<u8>(pData->getBagType());
+        pObj->m_usSlotNo = 0;
+        mDeleteItemList.add(pObj);
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqDeleteItemsFromUI(pItemBag, mDeleteItemList);
+    mWaitFlag |= 2;
+    return RET_TYPE_NONE;
 }
 
-__attribute__((weak)) nGUIItem::RET_TYPE nGUIItem::cItemList::sell(nItem::E_STORAGE_TYPE from, nItem::E_STORAGE_TYPE to) {
-    DDON_STUB("nGUIItem::cItemList::sell")
-    return {};
+nGUIItem::RET_TYPE nGUIItem::cItemList::sell(nItem::E_STORAGE_TYPE from, nItem::E_STORAGE_TYPE to) {
+    if (mCheckList.length() == 0) {
+        return RET_TYPE_ERROR;
+    }
+    mDeleteItemList.deleteAll(true);
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 10u);
+    sItemManager::cItemBag* pItemBag;
+    if (from == nItem::STORAGE_TYPE_POST) {
+        pItemBag = sItemManager::getInstance()->setLinkItem(sItemManager::getInstance()->getItemBagType(to));
+    } else {
+        pItemBag = sItemManager::getInstance()->setLinkItem(sItemManager::getInstance()->getItemBagType(from));
+    }
+    for (u32 i = 0; i < mCheckList.length(); i++) {
+        nGUIItem::cItem* pData = mCheckList.at(i);
+        CDataStorageItemUIDList* pObj = new (16u) CDataStorageItemUIDList();
+        pObj->m_wstrUID = pData->getUID();
+        pObj->m_unNum = pData->getNum();
+        pObj->m_ucStorageType = sItemManager::getInstance()->getItemNetStorageType(from, pData->getResourceParam());
+        pObj->m_usSlotNo = 0;
+        mDeleteItemList.add(pObj);
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqSellItemsFromUI(pItemBag, mDeleteItemList);
+    mWaitFlag |= 4096u;
+    return RET_TYPE_NONE;
 }
 
 nGUIItem::RET_TYPE nGUIItem::cItemList::exchange(nItem::E_STORAGE_TYPE from, MoveItemUIDFromToVec& itemArray) {
@@ -934,23 +705,23 @@ nGUIItem::RET_TYPE nGUIItem::cItemList::exchange(nItem::E_STORAGE_TYPE from, Mov
     }
 }
 
-__attribute__((weak)) s32 nGUIItem::cItemList::getNum(rItemList::rItemParam* pParam) {
-    DDON_STUB("nGUIItem::cItemList::getNum")
-    return {};
+s32 nGUIItem::cItemList::getNum(rItemList::rItemParam* pParam) {
+    if (pParam == nullptr) {
+        return 0;
+    }
+    s32 num = 0;
+    for (u32 i = 0; i < 7; i++) {
+        for (u32 j = 0; j < mItemArrays[i].size(); j++) {
+            if (pParam->getItemId() == mItemArrays[i][j]->getItemNo()) {
+                num += mItemArrays[i][j]->getNum();
+            }
+        }
+    }
+    return num;
 }
 
-nItem::E_STORAGE_TYPE nGUIItem::cItemList::getBagType(sItemManager::cItemBag::ITEM_CATEGORY cat) {
-    if (mTargetStorage != mChangeStorage) {
-        nCharacterData::ITEM_BAG_TYPE Type = ::sItemManager::getInstance()->getItemBagType(mBagType);
-        nItem::E_STORAGE_TYPE eStorage = ::sItemManager::getInstance()->getItemNetStorageType(Type, cat);
-        if (mTargetStorage == eStorage) {
-            return ::sItemManager::getInstance()->getItemBagGroupeType(mChangeStorage);
-        } else {
-            return mBagType;
-        }
-    } else {
-        return mBagType;
-    }
+u32 nGUIItem::cItemList::convertIdx(sItemManager::cItemBag::ITEM_CATEGORY cat) {
+    return ::sItemManager::cItemBag::getStorageCategoryIndex(cat);
 }
 
 nItem::E_STORAGE_TYPE nGUIItem::cItemList::getBagType(rItemList::ITEM_CATEGORY cat) {
@@ -978,38 +749,27 @@ nItem::E_STORAGE_TYPE nGUIItem::cItemList::getBagType(rItemList::ITEM_CATEGORY c
     }
 }
 
-u32 nGUIItem::cItemList::convertIdx(sItemManager::cItemBag::ITEM_CATEGORY cat) {
-    return ::sItemManager::cItemBag::getStorageCategoryIndex(cat);
-}
-
-inline nGUIItem::cItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nGUIItem::cItemList::MyDTI nGUIItem::cItemList::DTI("nGUIItem::cItemList", &::cUIObject::DTI, 376ul, 0u, 0u);
-
-MtObject* nGUIItem::cItemList::MyDTI::newInstance() const {
-    return new (16u) cItemList;
-}
-
 void nGUIItem::cLoadCategory::setEnableCategory(sItemManager::cItemBag::ITEM_CATEGORY cat, bool b) {
     s32 idx = ::sItemManager::cItemBag::getStorageCategoryIndex(cat);
     mEnableCategory.elems[(static_cast<unsigned int>(idx) <= 6) ? static_cast<unsigned int>(idx) : 0u] = b;
 }
 
-sItemManager::cItemBag::ITEM_CATEGORY nGUIItem::getCategoryStartIndex(u32 idx) {
-    static const sItemManager::cItemBag::ITEM_CATEGORY category_tbl[7] = {
-        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(1),
-        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(2),
-        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(3),
-        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(4),
-        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(5),
-        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(8),
-        static_cast<const sItemManager::cItemBag::ITEM_CATEGORY>(9),
-    };
-    if (idx <= 6u) {
-        return category_tbl[idx];
-    } else {
-        return sItemManager::cItemBag::ITEM_CATEGORY_NONE;
-    }
+ElementList::ElementList(const cCraftParam& craftParam) {
+    DDON_STUB("ElementList::ElementList")
+    /* stub */
+}
+
+__attribute__((noinline)) nGUIItem::cItemList::~cItemList() {
+    DDON_STUB("nGUIItem::cItemList::~cItemList")
+    /* stub */
+}
+
+const MtDTI& nGUIItem::cItemList::getDTI() const {
+    return nGUIItem::cItemList::DTI;
+}
+
+const MtDTI& nGUIItem::cItem::getDTI() const {
+    return nGUIItem::cItem::DTI;
 }
 
 template MtTypedArray<nGUIItem::cItem>::~MtTypedArray();

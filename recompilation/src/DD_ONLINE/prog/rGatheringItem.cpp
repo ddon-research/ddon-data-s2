@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGatheringItem::getDTI() const {
-    return cGatheringItem::DTI;
+inline cGatheringItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGatheringItem::MyDTI cGatheringItem::DTI("cGatheringItem", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rGatheringItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGatheringItem::MyDTI rGatheringItem::DTI("rGatheringItem", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cGatheringItem::MyDTI::newInstance() const {
+    return new (16u) cGatheringItem;
 }
 
 void cGatheringItem::createProperty(MtPropertyList& s) {
@@ -24,22 +32,22 @@ MtUI* cGatheringItem::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cGatheringItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGatheringItem::MyDTI cGatheringItem::DTI("cGatheringItem", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cGatheringItem::MyDTI::newInstance() const {
-    return new (16u) cGatheringItem;
-}
-
-const MtDTI& rGatheringItem::getDTI() const {
-    return rGatheringItem::DTI;
-}
-
 bool rGatheringItem::loadData(MtDataReader& r, cGatheringItem* pData) {
     nDDOIO::readData(r, pData->mItemNo);
     nDDOIO::readData(r, pData->mType);
     return true;
+}
+
+MtObject* rGatheringItem::MyDTI::newInstance() const {
+    return new (16u) rGatheringItem;
+}
+
+const MtDTI& cGatheringItem::getDTI() const {
+    return cGatheringItem::DTI;
+}
+
+const MtDTI& rGatheringItem::getDTI() const {
+    return rGatheringItem::DTI;
 }
 
 MT_CTSTR rGatheringItem::getExt() const {
@@ -48,14 +56,6 @@ MT_CTSTR rGatheringItem::getExt() const {
 
 u32 rGatheringItem::getDataVersion() const {
     return 1;
-}
-
-inline rGatheringItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGatheringItem::MyDTI rGatheringItem::DTI("rGatheringItem", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rGatheringItem::MyDTI::newInstance() const {
-    return new (16u) rGatheringItem;
 }
 
 template cGatheringItem* rTbl2<cGatheringItem>::getData(unsigned int);

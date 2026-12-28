@@ -269,6 +269,11 @@ inline MtAllocator* uCnsGroup::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uCnsGroup::DTI);
 }
 
+inline MtAllocator* uCnsGroup::cCnsChild::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCnsGroup::cCnsChild::DTI);
+}
+
 inline MtAllocator* uCnsGroup::cGroup::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uCnsGroup::cGroup::DTI);
 }

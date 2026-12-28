@@ -182,6 +182,13 @@ inline void uGUIsMenuBase::resetItemNum(cControl* pCtrl, s32 num, s32 pos) {
     }
 }
 
+inline void uGUIsMenuBase::setCurrentFrame(cGUIInstAnimation* pObj, f32 frame, bool fix) {
+    // unproven
+    if (pObj != nullptr) {
+        pObj->setCurrentFrame(frame, fix);
+    }
+}
+
 inline uGUIsMenuBase::cVar::cVar() {
     mpPtr = nullptr;
     mNum = 0u;

@@ -50,8 +50,37 @@ static const u32 STR_TAB_name_ids[4] = {
     35,
 };
 
-const MtDTI& uGUIRimStone::getDTI() const {
-    return uGUIRimStone::DTI;
+static const MtColor DefaultPawnNameColors[2] = {
+    MtColor(0xffc8aa8c),
+    MtColor(0xff9682c8),
+};
+
+MtObject* uGUIRimStone::MyDTI::newInstance() const {
+    return new (16u) uGUIRimStone;
+}
+
+MtObject* uGUIRimStone::cGUIPageListCommon::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+MtObject* uGUIRimStone::cGUIPageListSearchCategory::MyDTI::newInstance() const {
+    return new (16u) uGUIRimStone::cGUIPageListSearchCategory;
+}
+
+MtObject* uGUIRimStone::cGUIPageListSearchPawn::MyDTI::newInstance() const {
+    return new (16u) uGUIRimStone::cGUIPageListSearchPawn;
+}
+
+MtObject* uGUIRimStone::cGUIPageListMainPawn::MyDTI::newInstance() const {
+    return new (16u) uGUIRimStone::cGUIPageListMainPawn;
+}
+
+MtObject* uGUIRimStone::cGUIPageListSupportPawn::MyDTI::newInstance() const {
+    return new (16u) uGUIRimStone::cGUIPageListSupportPawn;
+}
+
+MtObject* uGUIRimStone::cGUIPageListLostPawn::MyDTI::newInstance() const {
+    return new (16u) uGUIRimStone::cGUIPageListLostPawn;
 }
 
 void uGUIRimStone::RequestSearchResultSe(uGUIBase* base) {
@@ -81,9 +110,22 @@ uGUIRimStone::uGUIRimStone() : uGUIBase(1u, false) {
     setArcTag(rArchiveListArray::convTagId("uGUIRimStone"), 0u, false);
 }
 
-__attribute__((noinline)) uGUIRimStone::~uGUIRimStone() {
-    DDON_STUB("uGUIRimStone::~uGUIRimStone")
-    /* stub */
+uGUIRimStone::~uGUIRimStone() {
+    for (u32 i = 0; i < mDummyPawnList.size(); i++) {
+        if (mDummyPawnList.mpArray[static_cast<s32>(i)] != nullptr) {
+            delete mDummyPawnList.mpArray[static_cast<s32>(i)];
+            mDummyPawnList.mpArray[static_cast<s32>(i)] = nullptr;
+        }
+    }
+    mDummyPawnList.clear(true);
+    if (mpSeRes != nullptr) {
+        mpSeRes->release();
+        mpSeRes = nullptr;
+    }
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 bool uGUIRimStone::loadResource() {
@@ -245,6 +287,77 @@ void uGUIRimStone::setup() {
     }
 }
 
+u32 uGUIRimStone::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(5u);
+    return 0;
+}
+
+__attribute__((weak)) void uGUIRimStone::DispPawn::setup(s32 index, uGUIRimStone* guiRimStone, cGUIInstNull* pINST_Null, cGUIInstance* pINST_duplicated) {
+    DDON_STUB("uGUIRimStone::DispPawn::setup")
+    /* stub */
+}
+
+void uGUIRimStone::setupControls() {
+    mControlMgr.setup(this);
+    mControlMgr.addControl(cGUIControlMgr::KIND_TAB, CONTROL_TAB, CONTROL_CATEGORY_TAB, mTabNum, 0);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlTabMove, nGUIExt::TRG_LB, nullptr);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlTabMove, nGUIExt::TRG_RB, nullptr);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlTabMove, nGUIExt::MOUSE_LCLICK, 4u);
+    const s32 tab_id = sMenu::getInstance()->getMenuPawnManager()->getMenuCursor(0);
+    mControlMgr.setCurrentPos(CONTROL_TAB, tab_id);
+    cControl* const control_tab = mControlMgr.getControl(CONTROL_TAB);
+    if (control_tab != nullptr) {
+        mTab.setupMouseTouchList(control_tab, -1);
+    }
+    
+    mPageListSearchCategory.setup(this, &mControlMgr, &mCursorCategory, nullptr);
+    mPageListSearchCategory.setupControlList(CONTROL_SELECT_CATEGORY, CONTROL_CATEGORY_SELECT_CATEGORY, CATEGORY_NUM);
+    mPageListSearchCategory.setFlag(cGUIPageList::FLAG_SMENU, true);
+    mPageListSearchCategory.updateMouseTouchList();
+    
+    uGUIBase::cReferenceUIVlCursor& search_pawn_cursor = mCursorPawnLists[TAB_SEARCH];
+    mPageListSearchPawn.setup(this, &mControlMgr, &search_pawn_cursor, &mNumPager);
+    mPageListSearchPawn.setupControlList(CONTROL_SEARCH_PAWN_LIST, CONTROL_CATEGORY_SEARCH, CONTROL_SEARCH_PAWN, 0, 2, 1);
+    mPageListSearchPawn.setupControlPage(CONTROL_SEARCH_PAWN_PAGE, CONTROL_CATEGORY_SEARCH, 1);
+    mPageListSearchPawn.setFlag(cGUIPageList::FLAG_SMENU, true);
+    cControl* const control_search_pawn = mControlMgr.getControl(CONTROL_SEARCH_PAWN);
+    if (control_search_pawn != nullptr) {
+        control_search_pawn->setMessageEvent(&uGUIRimStone::evCtrlDecide, nGUIExt::MOUSE_LCLICK, nullptr);
+    }
+    
+    uGUIBase::cReferenceUIVlCursor& main_pawn_cursor = mCursorPawnLists[TAB_MAIN];
+    mPageListMainPawn.setup(this, &mControlMgr, &main_pawn_cursor, nullptr);
+    mPageListMainPawn.setupControlList(CONTROL_MAIN_PAWN_LIST, CONTROL_CATEGORY_MAIN, 1);
+    mPageListMainPawn.setFlag(cGUIPageList::FLAG_SMENU, true);
+    
+    uGUIBase::cReferenceUIVlCursor& support_pawn_cursor = mCursorPawnLists[TAB_SUPPORT];
+    mPageListSupportPawn.setup(this, &mControlMgr, &support_pawn_cursor, nullptr);
+    mPageListSupportPawn.setupControlList(CONTROL_SUPPORT_PAWN_LIST, CONTROL_CATEGORY_SUPPORT, 1);
+    mPageListSupportPawn.setFlag(cGUIPageList::FLAG_SMENU, true);
+    
+    uGUIBase::cReferenceUIVlCursor& lost_pawn_cursor = mCursorPawnLists[TAB_LOST];
+    mPageListLostPawn.setup(this, &mControlMgr, &lost_pawn_cursor, nullptr);
+    mPageListLostPawn.setupControlList(CONTROL_LOST_PAWN_LIST, CONTROL_CATEGORY_LOST, 1);
+    mPageListLostPawn.setFlag(cGUIPageList::FLAG_SMENU, true);
+}
+
+void uGUIRimStone::updateInit() {
+    if (sMenu::getInstance()->mPawnManager.isMove()) {
+        mControlMgr.setCurrentPos(0u, sMenu::getInstance()->mPawnManager.mMenuCursor[0]);
+    }
+    mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mControlMgr.getCurrentPos(0u)), true, true);
+    updateMode();
+    updateControls();
+    updateWait();
+    if (mData.mpINST_Null_all != nullptr) {
+        mData.mpINST_Null_all->setVisible(true);
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 1u);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRimStone::updateWait);
+}
+
 void uGUIRimStone::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
@@ -348,123 +461,39 @@ s32 uGUIRimStone::getSMenuTab() {
     return static_cast<const cGUIControlMgr&>(mControlMgr).getCurrentPos(0u);
 }
 
-void uGUIRimStone::updateInit() {
-    if (sMenu::getInstance()->mPawnManager.isMove()) {
-        mControlMgr.setCurrentPos(0u, sMenu::getInstance()->mPawnManager.mMenuCursor[0]);
-    }
-    mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mControlMgr.getCurrentPos(0u)), true, true);
-    updateMode();
-    updateControls();
-    updateWait();
-    if (mData.mpINST_Null_all != nullptr) {
-        mData.mpINST_Null_all->setVisible(true);
-    }
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(mpSeRes, 1u);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRimStone::updateWait);
-}
-
-__attribute__((weak)) void uGUIRimStone::updateWait() {
-    DDON_STUB("uGUIRimStone::updateWait")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIRimStone::setCategoryFocus(s32 category, uGUIRimStone::CATEGORY_FOCUS_TYPE focusType) {
-    DDON_STUB("uGUIRimStone::setCategoryFocus")
-    /* stub */
-}
-
-void uGUIRimStone::moveInput() {
-    if (!isWindowActive()) {
-        return;
-    }
-    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIRimStone::updateWait))) {
-        return;
-    }
-    if (!sMenu::getInstance()->mPawnManager.mBusyFlag) {
-        updateMode();
-        updateControls();
-        mControlMgr.moveInput();
-        if (mMode != MODE_SEARCH_DISP_LIST_WITH_CONFIG) {
-            if (mMode == MODE_SEARCH_DISP_LIST_NO_CONFIG) {
-                mNumPager.execute();
-            }
-        } else {
-            mNumPager.execute();
+void uGUIRimStone::updateMode() {
+    const MODE mode_old = mMode;
+    const MODE mode_new = checkMode();
+    if (mode_new != mode_old) {
+        setFlow(mode_new);
+        const s32 tab_id = getTabId();
+        switch (tab_id) {
+            case TAB_SEARCH:
+                setObjectMessage(mData.mpOBJ_msg_select_m_section06, getGMDMsg(27, 0), 0, false);
+                break;
+            case TAB_LOST:
+                setObjectMessage(mData.mpOBJ_msg_select_m_section06, getGMDMsg(37, 0), 0, false);
+                break;
         }
-        mCloseButton.execute();
-    }
-}
-
-void uGUIRimStone::moveEvent() {
-    // Approximate from the ELF
-    const u32 event_id = getInputEvent();
-    mPageListSearchCategory.moveEvent(event_id);
-    mPageListSearchPawn.moveEvent(event_id);
-    mPageListMainPawn.moveEvent(event_id);
-    mPageListSupportPawn.moveEvent(event_id);
-    mPageListLostPawn.moveEvent(event_id);
-    if ((getInputEvent() - 52u) <= 1u) {
-        (&mPageListSearchPawn)->evMovePage();
-    } else {
-        if (getInputEvent() == 4) {
-            if (mMode == MODE_SELECT_CATEGORY) {
-                const s32 category = mControlMgr.getCurrentPos(1u);
-                mPageListSearchPawn.mCategory = category;
-            }
-        } else {
-            if (getInputEvent() == 66) {
-                mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mControlMgr.getCurrentPos(0u)), true, true);
-                updateMode();
-                updateControls();
-            }
+        switch (mode_new) {
+            case MODE_SELECT_CATEGORY:
+                mControlMgr.setCurrentPos(CONTROL_SEARCH_PAWN, 0);
+                mControlMgr.setCurrentPos(CONTROL_SEARCH_PAWN_LIST, 0);
+                mControlMgr.setCurrentPos(CONTROL_SEARCH_PAWN_PAGE, 0);
+                mCursorPawnLists[TAB_SEARCH].setPosTargetY(mPageListSearchPawn.getCursorPosY(0), true);
+                mPageListSearchPawn.setItemIndex(0);
+                break;
+            case MODE_MAIN_DISP_LIST:
+                setObjectMessage(mData.mpOBJ_msg_count_m_sort, getGMDMsg(30, 0), 0, false);
+                break;
+            case MODE_SUPPORT_DISP_LIST:
+                setObjectMessage(mData.mpOBJ_msg_count_m_sort, getGMDMsg(31, 0), 0, false);
+                break;
+            default:
+                break;
         }
+        mMode = mode_new;
     }
-}
-
-void uGUIRimStone::setupControls() {
-    mControlMgr.setup(this);
-    mControlMgr.addControl(cGUIControlMgr::KIND_TAB, CONTROL_TAB, CONTROL_CATEGORY_TAB, mTabNum, 0);
-    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlTabMove, nGUIExt::TRG_LB, nullptr);
-    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlTabMove, nGUIExt::TRG_RB, nullptr);
-    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
-    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
-    mControlMgr.setEvent(CONTROL_TAB, &uGUIRimStone::evCtrlTabMove, nGUIExt::MOUSE_LCLICK, 4u);
-    const s32 tab_id = sMenu::getInstance()->getMenuPawnManager()->getMenuCursor(0);
-    mControlMgr.setCurrentPos(CONTROL_TAB, tab_id);
-    cControl* const control_tab = mControlMgr.getControl(CONTROL_TAB);
-    if (control_tab != nullptr) {
-        mTab.setupMouseTouchList(control_tab, -1);
-    }
-    
-    mPageListSearchCategory.setup(this, &mControlMgr, &mCursorCategory, nullptr);
-    mPageListSearchCategory.setupControlList(CONTROL_SELECT_CATEGORY, CONTROL_CATEGORY_SELECT_CATEGORY, CATEGORY_NUM);
-    mPageListSearchCategory.setFlag(cGUIPageList::FLAG_SMENU, true);
-    mPageListSearchCategory.updateMouseTouchList();
-    
-    uGUIBase::cReferenceUIVlCursor& search_pawn_cursor = mCursorPawnLists[TAB_SEARCH];
-    mPageListSearchPawn.setup(this, &mControlMgr, &search_pawn_cursor, &mNumPager);
-    mPageListSearchPawn.setupControlList(CONTROL_SEARCH_PAWN_LIST, CONTROL_CATEGORY_SEARCH, CONTROL_SEARCH_PAWN, 0, 2, 1);
-    mPageListSearchPawn.setupControlPage(CONTROL_SEARCH_PAWN_PAGE, CONTROL_CATEGORY_SEARCH, 1);
-    mPageListSearchPawn.setFlag(cGUIPageList::FLAG_SMENU, true);
-    cControl* const control_search_pawn = mControlMgr.getControl(CONTROL_SEARCH_PAWN);
-    if (control_search_pawn != nullptr) {
-        control_search_pawn->setMessageEvent(&uGUIRimStone::evCtrlDecide, nGUIExt::MOUSE_LCLICK, nullptr);
-    }
-    
-    uGUIBase::cReferenceUIVlCursor& main_pawn_cursor = mCursorPawnLists[TAB_MAIN];
-    mPageListMainPawn.setup(this, &mControlMgr, &main_pawn_cursor, nullptr);
-    mPageListMainPawn.setupControlList(CONTROL_MAIN_PAWN_LIST, CONTROL_CATEGORY_MAIN, 1);
-    mPageListMainPawn.setFlag(cGUIPageList::FLAG_SMENU, true);
-    
-    uGUIBase::cReferenceUIVlCursor& support_pawn_cursor = mCursorPawnLists[TAB_SUPPORT];
-    mPageListSupportPawn.setup(this, &mControlMgr, &support_pawn_cursor, nullptr);
-    mPageListSupportPawn.setupControlList(CONTROL_SUPPORT_PAWN_LIST, CONTROL_CATEGORY_SUPPORT, 1);
-    mPageListSupportPawn.setFlag(cGUIPageList::FLAG_SMENU, true);
-    
-    uGUIBase::cReferenceUIVlCursor& lost_pawn_cursor = mCursorPawnLists[TAB_LOST];
-    mPageListLostPawn.setup(this, &mControlMgr, &lost_pawn_cursor, nullptr);
-    mPageListLostPawn.setupControlList(CONTROL_LOST_PAWN_LIST, CONTROL_CATEGORY_LOST, 1);
-    mPageListLostPawn.setFlag(cGUIPageList::FLAG_SMENU, true);
 }
 
 void uGUIRimStone::updateControls() {
@@ -581,53 +610,30 @@ void uGUIRimStone::updateControls() {
     }
 }
 
-void uGUIRimStone::updateListControl(cGUIPageList& pageList, uGUIRimStone::CONTROL_ID listControlId, uGUIRimStone::CONTROL_ID layoutControlId) {
-    const s32 disp_item_num = pageList.getDispItemNum();
-    if (static_cast<unsigned int>(listControlId) <= 15) {
-        const s32 current_item_num = mControlMgr.mControl[listControlId].mItemNum;
-        if (current_item_num != disp_item_num) {
-            const s32 cursor_pos = mControlMgr.getCurrentPos(static_cast<u32>(listControlId));
-            mControlMgr.resetItemNum(static_cast<u32>(listControlId), static_cast<u32>(disp_item_num), 0u);
-            if (disp_item_num > 0) {
-                mControlMgr.setCurrentPos(static_cast<u32>(listControlId), cursor_pos);
-            }
-            if (layoutControlId != CONTROL_INVALID) {
-                if (mControlMgr.getCurrentPos(static_cast<u32>(layoutControlId)) == 0) {
-                    if (cursor_pos != mControlMgr.getCurrentPos(static_cast<u32>(listControlId))) {
-                        pageList.evMoveCursor();
-                    }
-                }
-            } else {
-                if (cursor_pos != mControlMgr.getCurrentPos(static_cast<u32>(listControlId))) {
-                    pageList.evMoveCursor();
-                }
-            }
-            pageList.updateMouseTouchList();
-        } else {
-            pageList.updateMouseTouchList();
+void uGUIRimStone::updateWait() {
+    updateFocus();
+    updateDisp();
+    for (u32 i = 0; i < 10; i++) {
+        mDispPawns[i].mInst.setVisible(false);
+    }
+    cGUIPageList *const page_lists[5] = {
+        &mPageListSearchCategory, &mPageListSearchPawn, &mPageListMainPawn,
+        &mPageListSupportPawn, &mPageListLostPawn
+    };
+    for (u32 i = 0; i < 5; i++) {
+        cGUIPageList *const page_list = page_lists[i];
+        if (page_list->isFlag(cGUIPageList::FLAG_VISIBLE)) {
+            page_list->update();
         }
-    } else {
-        if (disp_item_num != 0) {
-            const s32 cursor_pos = mControlMgr.getCurrentPos(static_cast<u32>(listControlId));
-            mControlMgr.resetItemNum(static_cast<u32>(listControlId), static_cast<u32>(disp_item_num), 0u);
-            if (disp_item_num > 0) {
-                mControlMgr.setCurrentPos(static_cast<u32>(listControlId), cursor_pos);
-            }
-            if (layoutControlId != CONTROL_INVALID) {
-                if (mControlMgr.getCurrentPos(static_cast<u32>(layoutControlId)) == 0) {
-                    if (cursor_pos != mControlMgr.getCurrentPos(static_cast<u32>(listControlId))) {
-                        pageList.evMoveCursor();
-                    }
-                }
-            } else {
-                if (cursor_pos != mControlMgr.getCurrentPos(static_cast<u32>(listControlId))) {
-                    pageList.evMoveCursor();
-                }
-            }
-            pageList.updateMouseTouchList();
-        } else {
-            pageList.updateMouseTouchList();
-        }
+    }
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->update();
+    }
+    mCursorCategory.update();
+    for (u32 i = 0; i < 4; i++) {
+        uGUIBase::cReferenceUIVlCursor& cursor = mCursorPawnLists[i];
+        cursor.setPointerPosOfs(MtVector2(0.0f, 10.0f));
+        cursor.update();
     }
 }
 
@@ -695,6 +701,125 @@ void uGUIRimStone::updateFocus() {
     return;
 }
 
+void uGUIRimStone::updateDisp() {
+    bool is_visible_list_search = false;
+    bool is_visible_list_main = false;
+    bool is_visible_list_support = false;
+    bool is_visible_list_lost = false;
+    bool is_visible_pawn_num = false;
+    MT_CTSTR no_list_message = "";
+    switch (mMode) {
+    case MODE_SELECT_CATEGORY:
+        no_list_message = getGMDMsg(36, 0);
+        break;
+    case MODE_SEARCH_DISP_LIST_WITH_CONFIG:
+    case MODE_SEARCH_DISP_LIST_NO_CONFIG:
+        is_visible_list_search = true;
+        break;
+    case MODE_SEARCH_NO_LIST_WITH_CONFIG:
+    case MODE_SEARCH_NO_LIST_NO_CONFIG:
+        no_list_message = getGMDMsg(32, 0);
+        break;
+    case MODE_MAIN_DISP_LIST: {
+        const s32 pawn_num = mPageListMainPawn.getItemNum();
+        MtStringEx<64> tmp;
+        tmp.format("%u/%u", pawn_num, static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyPawnMaxNum());
+        setObjectMessage(mData.mpOBJ_msg_count_m_num, tmp, 0, false);
+        is_visible_list_main = true;
+        is_visible_pawn_num = true;
+        break;
+    }
+    case MODE_MAIN_NO_LIST:
+        no_list_message = getGMDMsg(33, 0);
+        break;
+    case MODE_SUPPORT_DISP_LIST: {
+        const s32 pawn_num = mPageListSupportPawn.getItemNum();
+        MtStringEx<64> tmp;
+        tmp.format("%u/%u", pawn_num, static_cast<sNetworkExt*>(sNetwork::getInstance())->getRentedPawnMaxNum());
+        setObjectMessage(mData.mpOBJ_msg_count_m_num, tmp, 0, false);
+        is_visible_list_support = true;
+        is_visible_pawn_num = true;
+        break;
+    }
+    case MODE_SUPPORT_NO_LIST:
+        no_list_message = getGMDMsg(34, 0);
+        break;
+    case MODE_LOST_DISP_LIST:
+        is_visible_list_lost = true;
+        break;
+    case MODE_LOST_NO_LIST:
+        no_list_message = getGMDMsg(38, 0);
+        break;
+    default:
+        break;
+    }
+    const s32 tab_id = getTabId();
+    mPageListSearchCategory.setFlag(cGUIPageList::FLAG_VISIBLE, tab_id == 0);
+    mPageListSearchPawn.setFlag(cGUIPageList::FLAG_VISIBLE, is_visible_list_search);
+    mPageListMainPawn.setFlag(cGUIPageList::FLAG_VISIBLE, is_visible_list_main);
+    mPageListSupportPawn.setFlag(cGUIPageList::FLAG_VISIBLE, is_visible_list_support);
+    mPageListLostPawn.setFlag(cGUIPageList::FLAG_VISIBLE, is_visible_list_lost);
+    mNumPager.setVisible(is_visible_list_search || is_visible_list_lost);
+    cGUIUtility::setVisible(mData.mpOBJ_msg_count_m_sort, is_visible_pawn_num);
+    cGUIUtility::setVisible(mData.mpOBJ_msg_count_m_num, is_visible_pawn_num);
+    setObjectMessage(mData.mpOBJ_msg_info_m_info, no_list_message, 0, false);
+}
+
+void uGUIRimStone::setCategoryFocus(s32 category, uGUIRimStone::CATEGORY_FOCUS_TYPE focusType) {
+    static const f32 focus_frames[CATEGORY_FOCUS_TYPE_NUM] = {1.0f, 2.0f};
+    const f32 focus_frame = static_cast<u32>(focusType) < CATEGORY_FOCUS_TYPE_NUM ? focus_frames[focusType] : 0.0f;
+    for (s32 i = 0; i < CATEGORY_NUM; i++) {
+        const f32 frame = i == category ? focus_frame : 0.0f;
+        cGUIUtility::setCurrentFrame(mData.mpOBJ_msg_fix_ranklist_m_f_pawns[i], frame, true);
+    }
+}
+
+void uGUIRimStone::moveInput() {
+    if (!isWindowActive()) {
+        return;
+    }
+    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIRimStone::updateWait))) {
+        return;
+    }
+    if (!sMenu::getInstance()->mPawnManager.mBusyFlag) {
+        updateMode();
+        updateControls();
+        mControlMgr.moveInput();
+        if (mMode != MODE_SEARCH_DISP_LIST_WITH_CONFIG) {
+            if (mMode == MODE_SEARCH_DISP_LIST_NO_CONFIG) {
+                mNumPager.execute();
+            }
+        } else {
+            mNumPager.execute();
+        }
+        mCloseButton.execute();
+    }
+}
+
+void uGUIRimStone::moveEvent() {
+    const u32 event_id = getInputEvent();
+    mPageListSearchCategory.moveEvent(event_id);
+    mPageListSearchPawn.moveEvent(event_id);
+    mPageListMainPawn.moveEvent(event_id);
+    mPageListSupportPawn.moveEvent(event_id);
+    mPageListLostPawn.moveEvent(event_id);
+    switch (getInputEvent()) {
+        case INPUTEVENT_TAB:
+            evTabMove();
+            break;
+        case INPUTEVENT_NUMPAGER_CLICK_L:
+        case INPUTEVENT_NUMPAGER_CLICK_R:
+            mPageListSearchPawn.evMovePage();
+            break;
+        case INPUTEVENT_SMENU_DECIDE:
+            if (mMode == MODE_SELECT_CATEGORY) {
+                const s32 category = mControlMgr.getCurrentPos(CONTROL_SELECT_CATEGORY);
+                mPageListSearchPawn.setCategory(category);
+            }
+            break;
+    }
+}
+
 u32 uGUIRimStone::evCtrlTabMove(cControl::Message* msg) {
     setInputEvent(66u);
     return 0;
@@ -705,42 +830,189 @@ u32 uGUIRimStone::evCtrlDecide(cControl::Message* msg) {
     return 0;
 }
 
-u32 uGUIRimStone::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(5u);
-    return 0;
+void uGUIRimStone::updateListControl(cGUIPageList& pageList, uGUIRimStone::CONTROL_ID listControlId, uGUIRimStone::CONTROL_ID layoutControlId) {
+    const s32 disp_item_num = pageList.getDispItemNum();
+    if (static_cast<unsigned int>(listControlId) <= 15) {
+        const s32 current_item_num = mControlMgr.mControl[listControlId].mItemNum;
+        if (current_item_num != disp_item_num) {
+            const s32 cursor_pos = mControlMgr.getCurrentPos(static_cast<u32>(listControlId));
+            mControlMgr.resetItemNum(static_cast<u32>(listControlId), static_cast<u32>(disp_item_num), 0u);
+            if (disp_item_num > 0) {
+                mControlMgr.setCurrentPos(static_cast<u32>(listControlId), cursor_pos);
+            }
+            if (layoutControlId != CONTROL_INVALID) {
+                if (mControlMgr.getCurrentPos(static_cast<u32>(layoutControlId)) == 0) {
+                    if (cursor_pos != mControlMgr.getCurrentPos(static_cast<u32>(listControlId))) {
+                        pageList.evMoveCursor();
+                    }
+                }
+            } else {
+                if (cursor_pos != mControlMgr.getCurrentPos(static_cast<u32>(listControlId))) {
+                    pageList.evMoveCursor();
+                }
+            }
+            pageList.updateMouseTouchList();
+        } else {
+            pageList.updateMouseTouchList();
+        }
+    } else {
+        if (disp_item_num != 0) {
+            const s32 cursor_pos = mControlMgr.getCurrentPos(static_cast<u32>(listControlId));
+            mControlMgr.resetItemNum(static_cast<u32>(listControlId), static_cast<u32>(disp_item_num), 0u);
+            if (disp_item_num > 0) {
+                mControlMgr.setCurrentPos(static_cast<u32>(listControlId), cursor_pos);
+            }
+            if (layoutControlId != CONTROL_INVALID) {
+                if (mControlMgr.getCurrentPos(static_cast<u32>(layoutControlId)) == 0) {
+                    if (cursor_pos != mControlMgr.getCurrentPos(static_cast<u32>(listControlId))) {
+                        pageList.evMoveCursor();
+                    }
+                }
+            } else {
+                if (cursor_pos != mControlMgr.getCurrentPos(static_cast<u32>(listControlId))) {
+                    pageList.evMoveCursor();
+                }
+            }
+            pageList.updateMouseTouchList();
+        } else {
+            pageList.updateMouseTouchList();
+        }
+    }
 }
 
-__attribute__((weak)) uGUIRimStone::MODE uGUIRimStone::checkMode() const {
-    DDON_STUB("uGUIRimStone::checkMode")
-    return {};
+uGUIRimStone::MODE uGUIRimStone::checkMode() const {
+    MODE mode = mMode;
+    const s32 tab_id = getTabId();
+    const s32 smenu_rno_manager = sMenu::getInstance()->mPawnManager.getMenuRno(cMenuPawnManager::PAWN_MANAGER_RNO_BASE);
+    if (smenu_rno_manager == cMenuPawnManager::RNO_TAB_SELECT) {
+        switch (tab_id) {
+        case TAB_SEARCH: {
+            const s32 smenu_rno_manager_search = sMenu::getInstance()->mPawnManager.getMenuRno(cMenuPawnManager::PAWN_MANAGER_RNO_SEARCH);
+            if (smenu_rno_manager_search == cMenuPawnManager::TAB_MENU_RNO_INIT) {
+                mode = MODE_SELECT_CATEGORY;
+            } else {
+                const s32 smenu_rno_search = sMenu::getInstance()->mPawnSearch.getMenuRno(cMenuPawnSearch::PAWN_SEARCH_RNO_BASE);
+                switch (smenu_rno_search) {
+                case cMenuPawnSearch::RNO_INIT:
+                case cMenuPawnSearch::RNO_CATEGORY_SELECT:
+                    mode = MODE_SELECT_CATEGORY;
+                    break;
+                case cMenuPawnSearch::RNO_REQ_REG:
+                case cMenuPawnSearch::RNO_WAIT_REG:
+                case cMenuPawnSearch::RNO_SEARCH_FILTER:
+                    mode = MODE_SEARCH_WAIT_LIST;
+                    break;
+                case cMenuPawnSearch::RNO_LIST_REG: {
+                    const s32 category = sMenu::getInstance()->mPawnSearch.getCategoryCursor();
+                    const s32 item_num = mPageListSearchPawn.cGUIPageListSearchPawn::getItemNum();
+                    if (category == cMenuPawnSearch::SEARCH_CATEGORY_NORMAL) {
+                        mode = item_num > 0 ? MODE_SEARCH_DISP_LIST_WITH_CONFIG : MODE_SEARCH_NO_LIST_WITH_CONFIG;
+                    } else {
+                        mode = item_num > 0 ? MODE_SEARCH_DISP_LIST_NO_CONFIG : MODE_SEARCH_NO_LIST_NO_CONFIG;
+                    }
+                    break;
+                }
+                default:
+                    break;
+                }
+            }
+            break;
+        }
+        case TAB_MAIN: {
+            const s32 smenu_rno_manager_main = sMenu::getInstance()->mPawnManager.getMenuRno(cMenuPawnManager::PAWN_MANAGER_RNO_MAIN);
+            if (smenu_rno_manager_main == cMenuPawnManager::TAB_MENU_RNO_INIT) {
+                mode = MODE_MAIN_WAIT_LIST;
+            } else {
+                const s32 smenu_rno_main = sMenu::getInstance()->mMyPawnList.getMenuRno(cMenuMyPawnList::MY_PAWN_LIST_RNO_BASE);
+                switch (smenu_rno_main) {
+                case cMenuMyPawnList::RNO_INIT:
+                case cMenuMyPawnList::RNO_REQ:
+                case cMenuMyPawnList::RNO_WAIT:
+                    mode = MODE_MAIN_WAIT_LIST;
+                    break;
+                case cMenuMyPawnList::RNO_LIST: {
+                    const s32 item_num = mPageListMainPawn.cGUIPageListMainPawn::getItemNum();
+                    mode = item_num > 0 ? MODE_MAIN_DISP_LIST : MODE_MAIN_NO_LIST;
+                    break;
+                }
+                default: break;
+                }
+            }
+            break;
+        }
+        case TAB_SUPPORT: {
+            const s32 smenu_rno_manager_support = sMenu::getInstance()->mPawnManager.getMenuRno(cMenuPawnManager::PAWN_MANAGER_RNO_SUPPORT);
+            if (smenu_rno_manager_support == cMenuPawnManager::TAB_MENU_RNO_INIT) {
+                mode = MODE_SUPPORT_WAIT_LIST;
+            } else {
+                const s32 smenu_rno_support = sMenu::getInstance()->mRentalPawnList.getMenuRno(cMenuRentalPawnList::RENTAL_PAWN_LIST_RNO_BASE);
+                switch (smenu_rno_support) {
+                case cMenuRentalPawnList::RNO_INIT:
+                case cMenuRentalPawnList::RNO_REQ:
+                case cMenuRentalPawnList::RNO_WAIT:
+                    mode = MODE_SUPPORT_WAIT_LIST;
+                    break;
+                case cMenuRentalPawnList::RNO_LIST: {
+                    const s32 item_num = mPageListSupportPawn.cGUIPageListSupportPawn::getItemNum();
+                    mode = item_num > 0 ? MODE_SUPPORT_DISP_LIST : MODE_SUPPORT_NO_LIST;
+                    break;
+                }
+                default: break;
+                }
+            }
+            break;
+        }
+        case TAB_LOST: {
+            const s32 smenu_rno_manager_lost = sMenu::getInstance()->mPawnManager.getMenuRno(cMenuPawnManager::PAWN_MANAGER_RNO_LOST);
+            if (smenu_rno_manager_lost == cMenuPawnManager::TAB_MENU_RNO_INIT) {
+                mode = MODE_LOST_WAIT_LIST;
+            } else {
+                const s32 smenu_rno_lost = sMenu::getInstance()->mLostPawnList.getMenuRno(cMenuLostPawnList::LOST_PAWN_LIST_RNO_BASE);
+                switch (smenu_rno_lost) {
+                case cMenuLostPawnList::RNO_INIT:
+                case cMenuLostPawnList::RNO_REQ:
+                case cMenuLostPawnList::RNO_WAIT:
+                    mode = MODE_LOST_WAIT_LIST;
+                    break;
+                case cMenuLostPawnList::RNO_LIST: {
+                    const s32 item_num = mPageListLostPawn.cGUIPageListLostPawn::getItemNum();
+                    mode = item_num > 0 ? MODE_LOST_DISP_LIST : MODE_LOST_NO_LIST;
+                    break;
+                }
+                default: break;
+                }
+            }
+            break;
+        }
+        default: break;
+        }
+    }
+    return mode;
 }
 
-__attribute__((weak)) void uGUIRimStone::updateMode() {
-    DDON_STUB("uGUIRimStone::updateMode")
-    /* stub */
+s32 uGUIRimStone::cGUIPageListSearchPawn::getItemNum() const {
+    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(mOwner);
+    return owner != nullptr ? owner->refSearchPawnList().length() : 0;
 }
 
-__attribute__((weak)) void uGUIRimStone::updateDisp() {
-    DDON_STUB("uGUIRimStone::updateDisp")
-    /* stub */
+s32 uGUIRimStone::cGUIPageListMainPawn::getItemNum() const {
+    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(mOwner);
+    return owner != nullptr ? owner->refMainPawnList().length() : 0;
 }
 
-MtObject* uGUIRimStone::MyDTI::newInstance() const {
-    return new (16u) uGUIRimStone;
+s32 uGUIRimStone::cGUIPageListSupportPawn::getItemNum() const {
+    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(mOwner);
+    return owner != nullptr ? owner->refSupportPawnList().length() : 0;
 }
 
-__attribute__((weak)) void uGUIRimStone::DispPawn::setup(s32 index, uGUIRimStone* guiRimStone, cGUIInstNull* pINST_Null, cGUIInstance* pINST_duplicated) {
-    DDON_STUB("uGUIRimStone::DispPawn::setup")
-    /* stub */
+s32 uGUIRimStone::cGUIPageListLostPawn::getItemNum() const {
+    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(mOwner);
+    return owner != nullptr ? owner->refLostPawnList().length() : 0;
 }
 
 __attribute__((weak)) void uGUIRimStone::DispPawn::setParam(uGUIRimStone& guiRimStone, const cPawnListParam& pawnListParam, s32 tabId, s32 category) {
     DDON_STUB("uGUIRimStone::DispPawn::setParam")
     /* stub */
-}
-
-const MtDTI& uGUIRimStone::cGUIPageListSearchCategory::getDTI() const {
-    return uGUIRimStone::cGUIPageListSearchCategory::DTI;
 }
 
 s32 uGUIRimStone::cGUIPageListSearchCategory::getItemNum() const {
@@ -844,8 +1116,64 @@ void uGUIRimStone::cGUIPageListSearchCategory::callbackShowItem(s32 dispItemInde
 void uGUIRimStone::cGUIPageListSearchCategory::callbackHideItem(s32 dispItemIndex) {
 }
 
-MtObject* uGUIRimStone::cGUIPageListSearchCategory::MyDTI::newInstance() const {
-    return new (16u) uGUIRimStone::cGUIPageListSearchCategory;
+s32 uGUIRimStone::cGUIPageListCommon::getPageItemNum() const {
+    return 10;
+}
+
+void uGUIRimStone::cGUIPageListCommon::getMouseCollision(cGUIInstance* & instance, cGUIObject* & object, s32 dispItemIndex) const {
+    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(this->mOwner);
+    if (owner != nullptr) {
+        uGUIRimStone::DispPawn& disp_pawn = owner->mDispPawns[dispItemIndex];
+        instance = disp_pawn.mpINST_msg_list00;
+        object = disp_pawn.mpOBJ_msg_list_mouseover;
+    }
+}
+
+void uGUIRimStone::cGUIPageListCommon::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
+    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(mOwner);
+    if (owner != nullptr) {
+        DispPawn& disp_pawn = owner->mDispPawns[dispItemIndex];
+        disp_pawn.mInst.setRefExecute();
+        cGUIUtility::setSequenceId(disp_pawn.mpINST_msg_list00, cGUIUtility::getSequenceId(owner->mData.mpINST_msg_list00), true);
+        const s32 tab_id = getTabId();
+        const s32 category = getCategory();
+        const cPawnListVec& pawn_list = owner->refPawnList(tab_id);
+        disp_pawn.setParam(*owner, *pawn_list[itemIndex], tab_id, category);
+        disp_pawn.mInst.setVisible(true);
+        disp_pawn.setIconPosition(owner->mData.mpINST_fix_job, owner->mData.mpINST_fix_craftlv);
+        disp_pawn.setNameColor();
+    }
+}
+
+void uGUIRimStone::cGUIPageListCommon::callbackHideItem(s32 dispItemIndex) {
+    uGUIRimStone* owner = static_cast<uGUIRimStone*>(mOwner);
+    if (owner) {
+        owner->mDispPawns[dispItemIndex].mInst.setVisible(false);
+    }
+}
+
+void uGUIRimStone::cGUIPageListSearchPawn::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
+    this->uGUIRimStone::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
+}
+
+void uGUIRimStone::cGUIPageListMainPawn::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
+    this->uGUIRimStone::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
+}
+
+void uGUIRimStone::cGUIPageListSupportPawn::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
+    this->uGUIRimStone::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
+}
+
+void uGUIRimStone::cGUIPageListLostPawn::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
+    this->uGUIRimStone::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
+}
+
+const MtDTI& uGUIRimStone::cGUIPageListSearchCategory::getDTI() const {
+    return uGUIRimStone::cGUIPageListSearchCategory::DTI;
+}
+
+s32 uGUIRimStone::cGUIPageListCommon::getCategory() const {
+    return 6;
 }
 
 const MtDTI& uGUIRimStone::cGUIPageListSearchPawn::getDTI() const {
@@ -860,71 +1188,12 @@ s32 uGUIRimStone::cGUIPageListSearchPawn::getCategory() const {
     return mCategory;
 }
 
-s32 uGUIRimStone::cGUIPageListSearchPawn::getItemNum() const {
-    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(mOwner);
-    return owner != nullptr ? owner->refSearchPawnList().length() : 0;
-}
-
-void uGUIRimStone::cGUIPageListSearchPawn::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
-    this->uGUIRimStone::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
-}
-
-MtObject* uGUIRimStone::cGUIPageListSearchPawn::MyDTI::newInstance() const {
-    return new (16u) uGUIRimStone::cGUIPageListSearchPawn;
-}
-
-s32 uGUIRimStone::cGUIPageListCommon::getCategory() const {
-    return 6;
-}
-
-s32 uGUIRimStone::cGUIPageListCommon::getPageItemNum() const {
-    return 10;
-}
-
-void uGUIRimStone::cGUIPageListCommon::getMouseCollision(cGUIInstance* & instance, cGUIObject* & object, s32 dispItemIndex) const {
-    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(this->mOwner);
-    if (owner != nullptr) {
-        uGUIRimStone::DispPawn& disp_pawn = owner->mDispPawns[dispItemIndex];
-        instance = disp_pawn.mpINST_msg_list00;
-        object = disp_pawn.mpOBJ_msg_list_mouseover;
-    }
-}
-
-__attribute__((weak)) void uGUIRimStone::cGUIPageListCommon::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
-    DDON_STUB("uGUIRimStone::cGUIPageListCommon::callbackShowItem")
-    /* stub */
-}
-
-void uGUIRimStone::cGUIPageListCommon::callbackHideItem(s32 dispItemIndex) {
-    uGUIRimStone* owner = static_cast<uGUIRimStone*>(mOwner);
-    if (owner) {
-        owner->mDispPawns[dispItemIndex].mInst.setVisible(false);
-    }
-}
-
-MtObject* uGUIRimStone::cGUIPageListCommon::MyDTI::newInstance() const {
-    return nullptr;
-}
-
 const MtDTI& uGUIRimStone::cGUIPageListMainPawn::getDTI() const {
     return uGUIRimStone::cGUIPageListMainPawn::DTI;
 }
 
 s32 uGUIRimStone::cGUIPageListMainPawn::getTabId() const {
     return 1;
-}
-
-s32 uGUIRimStone::cGUIPageListMainPawn::getItemNum() const {
-    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(mOwner);
-    return owner != nullptr ? owner->refMainPawnList().length() : 0;
-}
-
-void uGUIRimStone::cGUIPageListMainPawn::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
-    this->uGUIRimStone::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
-}
-
-MtObject* uGUIRimStone::cGUIPageListMainPawn::MyDTI::newInstance() const {
-    return new (16u) uGUIRimStone::cGUIPageListMainPawn;
 }
 
 const MtDTI& uGUIRimStone::cGUIPageListSupportPawn::getDTI() const {
@@ -935,19 +1204,6 @@ s32 uGUIRimStone::cGUIPageListSupportPawn::getTabId() const {
     return 2;
 }
 
-s32 uGUIRimStone::cGUIPageListSupportPawn::getItemNum() const {
-    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(mOwner);
-    return owner != nullptr ? owner->refSupportPawnList().length() : 0;
-}
-
-void uGUIRimStone::cGUIPageListSupportPawn::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
-    this->uGUIRimStone::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
-}
-
-MtObject* uGUIRimStone::cGUIPageListSupportPawn::MyDTI::newInstance() const {
-    return new (16u) uGUIRimStone::cGUIPageListSupportPawn;
-}
-
 const MtDTI& uGUIRimStone::cGUIPageListLostPawn::getDTI() const {
     return uGUIRimStone::cGUIPageListLostPawn::DTI;
 }
@@ -956,17 +1212,8 @@ s32 uGUIRimStone::cGUIPageListLostPawn::getTabId() const {
     return 3;
 }
 
-s32 uGUIRimStone::cGUIPageListLostPawn::getItemNum() const {
-    uGUIRimStone* const owner = static_cast<uGUIRimStone*>(mOwner);
-    return owner != nullptr ? owner->refLostPawnList().length() : 0;
-}
-
-void uGUIRimStone::cGUIPageListLostPawn::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
-    this->uGUIRimStone::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
-}
-
-MtObject* uGUIRimStone::cGUIPageListLostPawn::MyDTI::newInstance() const {
-    return new (16u) uGUIRimStone::cGUIPageListLostPawn;
+const MtDTI& uGUIRimStone::getDTI() const {
+    return uGUIRimStone::DTI;
 }
 
 inline uGUIRimStone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

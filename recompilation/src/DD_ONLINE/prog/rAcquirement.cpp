@@ -17,106 +17,44 @@ extern template __attribute__((noinline)) void rTbl2<rAcquirement::cAbilityAddDa
 extern template __attribute__((noinline)) void rTbl2<rAcquirement::cCustomSkillData>::allocData(unsigned int);
 #endif
 
-const MtDTI& rAcquirement::cAbilityAddData::getDTI() const {
-    return rAcquirement::cAbilityAddData::DTI;
-}
-
-MtObject* rAcquirement::cAbilityAddData::MyDTI::newInstance() const {
-    return new (16u) ::rAcquirement::cAbilityAddData;
-}
-
-const MtDTI& rAcquirement::cAbilityData::getDTI() const {
-    return rAcquirement::cAbilityData::DTI;
-}
-
-MtObject* rAcquirement::cAbilityData::MyDTI::newInstance() const {
-    return new (16u) ::rAcquirement::cAbilityData;
-}
-
-const MtDTI& rAcquirement::cAbilityLevelData::getDTI() const {
-    return rAcquirement::cAbilityLevelData::DTI;
-}
-
-MtObject* rAcquirement::cAbilityLevelData::MyDTI::newInstance() const {
-    return new (16u) ::rAcquirement::cAbilityLevelData;
-}
-
-const MtDTI& rAcquirement::cCustomSkillData::getDTI() const {
-    return rAcquirement::cCustomSkillData::DTI;
+MtObject* rAcquirement::cSkillLevelData::MyDTI::newInstance() const {
+    return new (16u) ::rAcquirement::cSkillLevelData;
 }
 
 MtObject* rAcquirement::cCustomSkillData::MyDTI::newInstance() const {
     return new (16u) ::rAcquirement::cCustomSkillData;
 }
 
-const MtDTI& rAcquirement::cNormalSkillData::getDTI() const {
-    return rAcquirement::cNormalSkillData::DTI;
-}
-
 MtObject* rAcquirement::cNormalSkillData::MyDTI::newInstance() const {
     return new (16u) ::rAcquirement::cNormalSkillData;
 }
 
-const MtDTI& rAcquirement::cSkillLevelData::getDTI() const {
-    return rAcquirement::cSkillLevelData::DTI;
+MtObject* rAcquirement::cAbilityLevelData::MyDTI::newInstance() const {
+    return new (16u) ::rAcquirement::cAbilityLevelData;
 }
 
-MtObject* rAcquirement::cSkillLevelData::MyDTI::newInstance() const {
-    return new (16u) ::rAcquirement::cSkillLevelData;
+MtObject* rAcquirement::cAbilityData::MyDTI::newInstance() const {
+    return new (16u) ::rAcquirement::cAbilityData;
 }
 
-const MtDTI& rAcquirement::rAbilityAddData::getDTI() const {
-    return rAcquirement::rAbilityAddData::DTI;
+MtObject* rAcquirement::cAbilityAddData::MyDTI::newInstance() const {
+    return new (16u) ::rAcquirement::cAbilityAddData;
 }
 
-bool rAcquirement::rAbilityAddData::loadData(MtDataReader& r, rAcquirement::cAbilityAddData* pData) {
-    ::nDDOIO::readData(r, pData->mId);
-    ::nDDOIO::readData(r, pData->mSortCategory);
-    ::nDDOIO::readMtArray(r, pData->mLvArray);
-    return true;
+MtObject* rAcquirement::rCustomSkillData::MyDTI::newInstance() const {
+    return new (16u) ::rAcquirement::rCustomSkillData;
 }
 
-MT_CTSTR rAcquirement::rAbilityAddData::getExt() const {
-    return "aad";
-}
-
-u32 rAcquirement::rAbilityAddData::getDataVersion() const {
-    return 1;
-}
-
-MtObject* rAcquirement::rAbilityAddData::MyDTI::newInstance() const {
-    return new (16u) ::rAcquirement::rAbilityAddData;
-}
-
-const MtDTI& rAcquirement::rAbilityData::getDTI() const {
-    return rAcquirement::rAbilityData::DTI;
-}
-
-bool rAcquirement::rAbilityData::loadData(MtDataReader& r, rAcquirement::cAbilityData* pData) {
-    ::nDDOIO::readData(r, pData->mId);
-    ::nDDOIO::readData(r, pData->mMsgNameIndex);
-    ::nDDOIO::readData(r, pData->mMsgExpIndex);
-    ::nDDOIO::readData(r, pData->mIconId);
-    ::nDDOIO::readData(r, pData->mCost);
-    ::nDDOIO::readData(r, pData->mSortNo);
-    ::nDDOIO::readData(r, pData->mIsPawnDisable);
-    return true;
-}
-
-MT_CTSTR rAcquirement::rAbilityData::getExt() const {
-    return "abd";
-}
-
-u32 rAcquirement::rAbilityData::getDataVersion() const {
-    return 3;
+MtObject* rAcquirement::rNormalSkillData::MyDTI::newInstance() const {
+    return new (16u) ::rAcquirement::rNormalSkillData;
 }
 
 MtObject* rAcquirement::rAbilityData::MyDTI::newInstance() const {
     return new (16u) ::rAcquirement::rAbilityData;
 }
 
-const MtDTI& rAcquirement::rCustomSkillData::getDTI() const {
-    return rAcquirement::rCustomSkillData::DTI;
+MtObject* rAcquirement::rAbilityAddData::MyDTI::newInstance() const {
+    return new (16u) ::rAcquirement::rAbilityAddData;
 }
 
 bool rAcquirement::rCustomSkillData::loadData(MtDataReader& r, rAcquirement::cCustomSkillData* pData) {
@@ -125,22 +63,6 @@ bool rAcquirement::rCustomSkillData::loadData(MtDataReader& r, rAcquirement::cCu
     ::nDDOIO::readData(r, pData->mIconId);
     ::nDDOIO::readMtArray(r, pData->mLvArray);
     return true;
-}
-
-MT_CTSTR rAcquirement::rCustomSkillData::getExt() const {
-    return "csd";
-}
-
-u32 rAcquirement::rCustomSkillData::getDataVersion() const {
-    return 1;
-}
-
-MtObject* rAcquirement::rCustomSkillData::MyDTI::newInstance() const {
-    return new (16u) ::rAcquirement::rCustomSkillData;
-}
-
-const MtDTI& rAcquirement::rNormalSkillData::getDTI() const {
-    return rAcquirement::rNormalSkillData::DTI;
 }
 
 bool rAcquirement::rNormalSkillData::loadData(MtDataReader& r, rAcquirement::cNormalSkillData* pData) {
@@ -156,6 +78,40 @@ bool rAcquirement::rNormalSkillData::loadData(MtDataReader& r, rAcquirement::cNo
     return true;
 }
 
+bool rAcquirement::rAbilityData::loadData(MtDataReader& r, rAcquirement::cAbilityData* pData) {
+    ::nDDOIO::readData(r, pData->mId);
+    ::nDDOIO::readData(r, pData->mMsgNameIndex);
+    ::nDDOIO::readData(r, pData->mMsgExpIndex);
+    ::nDDOIO::readData(r, pData->mIconId);
+    ::nDDOIO::readData(r, pData->mCost);
+    ::nDDOIO::readData(r, pData->mSortNo);
+    ::nDDOIO::readData(r, pData->mIsPawnDisable);
+    return true;
+}
+
+bool rAcquirement::rAbilityAddData::loadData(MtDataReader& r, rAcquirement::cAbilityAddData* pData) {
+    ::nDDOIO::readData(r, pData->mId);
+    ::nDDOIO::readData(r, pData->mSortCategory);
+    ::nDDOIO::readMtArray(r, pData->mLvArray);
+    return true;
+}
+
+const MtDTI& rAcquirement::rCustomSkillData::getDTI() const {
+    return rAcquirement::rCustomSkillData::DTI;
+}
+
+MT_CTSTR rAcquirement::rCustomSkillData::getExt() const {
+    return "csd";
+}
+
+u32 rAcquirement::rCustomSkillData::getDataVersion() const {
+    return 1;
+}
+
+const MtDTI& rAcquirement::rNormalSkillData::getDTI() const {
+    return rAcquirement::rNormalSkillData::DTI;
+}
+
 MT_CTSTR rAcquirement::rNormalSkillData::getExt() const {
     return "nsd";
 }
@@ -164,8 +120,52 @@ u32 rAcquirement::rNormalSkillData::getDataVersion() const {
     return 5;
 }
 
-MtObject* rAcquirement::rNormalSkillData::MyDTI::newInstance() const {
-    return new (16u) ::rAcquirement::rNormalSkillData;
+const MtDTI& rAcquirement::rAbilityData::getDTI() const {
+    return rAcquirement::rAbilityData::DTI;
+}
+
+MT_CTSTR rAcquirement::rAbilityData::getExt() const {
+    return "abd";
+}
+
+u32 rAcquirement::rAbilityData::getDataVersion() const {
+    return 3;
+}
+
+const MtDTI& rAcquirement::rAbilityAddData::getDTI() const {
+    return rAcquirement::rAbilityAddData::DTI;
+}
+
+MT_CTSTR rAcquirement::rAbilityAddData::getExt() const {
+    return "aad";
+}
+
+u32 rAcquirement::rAbilityAddData::getDataVersion() const {
+    return 1;
+}
+
+const MtDTI& rAcquirement::cAbilityAddData::getDTI() const {
+    return rAcquirement::cAbilityAddData::DTI;
+}
+
+const MtDTI& rAcquirement::cCustomSkillData::getDTI() const {
+    return rAcquirement::cCustomSkillData::DTI;
+}
+
+const MtDTI& rAcquirement::cAbilityData::getDTI() const {
+    return rAcquirement::cAbilityData::DTI;
+}
+
+const MtDTI& rAcquirement::cAbilityLevelData::getDTI() const {
+    return rAcquirement::cAbilityLevelData::DTI;
+}
+
+const MtDTI& rAcquirement::cNormalSkillData::getDTI() const {
+    return rAcquirement::cNormalSkillData::DTI;
+}
+
+const MtDTI& rAcquirement::cSkillLevelData::getDTI() const {
+    return rAcquirement::cSkillLevelData::DTI;
 }
 
 inline rAcquirement::cSkillLevelData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -216,53 +216,53 @@ template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<rAcquirement::cSki
 
 template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<rAcquirement::cAbilityLevelData>&);
 
-template rAcquirement::cAbilityAddData* rTbl2<rAcquirement::cAbilityAddData>::getData(unsigned int);
-
-template rAcquirement::cAbilityData* rTbl2<rAcquirement::cAbilityData>::getData(unsigned int);
-
 template rAcquirement::cCustomSkillData* rTbl2<rAcquirement::cCustomSkillData>::getData(unsigned int);
 
 template rAcquirement::cNormalSkillData* rTbl2<rAcquirement::cNormalSkillData>::getData(unsigned int);
 
-template bool rTbl2<rAcquirement::cAbilityAddData>::load(MtStream&);
+template rAcquirement::cAbilityData* rTbl2<rAcquirement::cAbilityData>::getData(unsigned int);
 
-template bool rTbl2<rAcquirement::cAbilityData>::load(MtStream&);
+template rAcquirement::cAbilityAddData* rTbl2<rAcquirement::cAbilityAddData>::getData(unsigned int);
 
 template bool rTbl2<rAcquirement::cCustomSkillData>::load(MtStream&);
 
 template bool rTbl2<rAcquirement::cNormalSkillData>::load(MtStream&);
 
-template bool rTbl2<rAcquirement::cAbilityAddData>::loadCore(MtDataReader&);
+template bool rTbl2<rAcquirement::cAbilityData>::load(MtStream&);
 
-template bool rTbl2<rAcquirement::cAbilityData>::loadCore(MtDataReader&);
+template bool rTbl2<rAcquirement::cAbilityAddData>::load(MtStream&);
 
 template bool rTbl2<rAcquirement::cCustomSkillData>::loadCore(MtDataReader&);
 
 template bool rTbl2<rAcquirement::cNormalSkillData>::loadCore(MtDataReader&);
 
-template const rAcquirement::cAbilityAddData* rTbl2<rAcquirement::cAbilityAddData>::getData(unsigned int) const;
+template bool rTbl2<rAcquirement::cAbilityData>::loadCore(MtDataReader&);
 
-template const rAcquirement::cAbilityData* rTbl2<rAcquirement::cAbilityData>::getData(unsigned int) const;
+template bool rTbl2<rAcquirement::cAbilityAddData>::loadCore(MtDataReader&);
 
 template const rAcquirement::cCustomSkillData* rTbl2<rAcquirement::cCustomSkillData>::getData(unsigned int) const;
 
 template const rAcquirement::cNormalSkillData* rTbl2<rAcquirement::cNormalSkillData>::getData(unsigned int) const;
 
-template unsigned int rTbl2<rAcquirement::cAbilityAddData>::getDataNum() const;
+template const rAcquirement::cAbilityData* rTbl2<rAcquirement::cAbilityData>::getData(unsigned int) const;
 
-template unsigned int rTbl2<rAcquirement::cAbilityData>::getDataNum() const;
+template const rAcquirement::cAbilityAddData* rTbl2<rAcquirement::cAbilityAddData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<rAcquirement::cCustomSkillData>::getDataNum() const;
 
 template unsigned int rTbl2<rAcquirement::cNormalSkillData>::getDataNum() const;
 
+template unsigned int rTbl2<rAcquirement::cAbilityData>::getDataNum() const;
+
+template unsigned int rTbl2<rAcquirement::cAbilityAddData>::getDataNum() const;
+
 template rTbl2<rAcquirement::cAbilityAddData>::~rTbl2();
 
 template rTbl2<rAcquirement::cAbilityData>::~rTbl2();
 
-template rTbl2<rAcquirement::cCustomSkillData>::~rTbl2();
-
 template rTbl2<rAcquirement::cNormalSkillData>::~rTbl2();
+
+template rTbl2<rAcquirement::cCustomSkillData>::~rTbl2();
 
 template void rTbl2<rAcquirement::cAbilityAddData>::allocData(unsigned int);
 

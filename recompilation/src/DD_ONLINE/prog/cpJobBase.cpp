@@ -53,8 +53,25 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpJobBase::getDTI() const {
-    return cpJobBase::DTI;
+inline cpJobBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJobBase::MyDTI cpJobBase::DTI("cpJobBase", &::cpComponent::DTI, 88ul, 0u, 0u);
+
+u32 cpJobBase::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
+    return attr;
+}
+
+MtObject* cpJobBase::MyDTI::newInstance() const {
+    return new (16u) cpJobBase;
+}
+
+void cpJobBase::updatePtr() {
+    this->cpComponent::updatePtr();
+}
+
+void cpJobBase::setOwner(MtObject* pOwner) {
+    cpComponent::setOwner(pOwner);
+    mpHuman = static_cast<uHuman*>(pOwner->cast(uHuman::DTI));
 }
 
 void cpJobBase::setup() {
@@ -70,10 +87,6 @@ void cpJobBase::update() {
 void cpJobBase::after() {
 }
 
-void cpJobBase::updatePtr() {
-    this->cpComponent::updatePtr();
-}
-
 __attribute__((weak)) void cpJobBase::reset() {
     DDON_STUB("cpJobBase::reset")
     /* stub */
@@ -86,41 +99,6 @@ void cpJobBase::setupJobData() {
     mpHuman->uDDOModel::before.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJobBase::before, "");
     mpHuman->uDDOModel::update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJobBase::update, "");
     mpHuman->uDDOModel::after.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpJobBase::after, "");
-}
-
-void cpJobBase::callbackGuardEffect(cHitInfo* pHitInfo) {
-    if (pHitInfo == nullptr || pHitInfo->mpAtkModel == nullptr || pHitInfo->mpDfdModel == nullptr) {
-        return;
-    }
-    if (pHitInfo->mpGuardInfo->mGuardDefenceResultType != 1u) {
-        return;
-    }
-    
-    sEffectExt::EfcParam param;
-    MtVector3 guardPos = pHitInfo->mHitPos;
-    const uModel::Joint* pJnt = pHitInfo->mpDfdModel->mJointTable[12] != 255 ? &pHitInfo->mpDfdModel->mJoint[pHitInfo->mpDfdModel->mJointTable[12]] : nullptr;
-    if (pJnt != nullptr) {
-        guardPos.y = pJnt->mWmat.m[3].y;
-    }
-    param.setPos(guardPos);
-    typedef float t0 __attribute__((vector_size(16)));
-    const MtVector4& row = pHitInfo->mpDfdModel->getWorldMatrix(-1).m[2];
-    f32 rate = 1.0f / __builtin_sqrtf(row.x * row.x + row.y * row.y + row.z * row.z + row.w * row.w);
-    t0 dir = *reinterpret_cast<const t0*>(&row) * (t0){rate, rate, rate, rate};
-    param.setDir(MtVector3(dir[0], dir[1], dir[2]), 6u);
-    if (!pHitInfo->mpGuardInfo->mIsJustGuardSuccess) {
-        param.setAngle(pHitInfo->mpDfdModel->getAngle());
-        static_cast<sEffectExt*>(sEffect::getInstance())->setCommonEffect(4, 0, param, pHitInfo->mpDfdModel, 0u);
-    }
-}
-
-u32 cpJobBase::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
-    return attr;
-}
-
-void cpJobBase::setOwner(MtObject* pOwner) {
-    cpComponent::setOwner(pOwner);
-    mpHuman = static_cast<uHuman*>(pOwner->cast(uHuman::DTI));
 }
 
 void cpJobBase::setJobMotion(MT_CTSTR tag, MT_CTSTR id, u32 bank) {
@@ -272,11 +250,33 @@ void cpJobBase::setMagicChantParam(MT_CTSTR tag, MT_CTSTR id) {
     pRes->release();
 }
 
-inline cpJobBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpJobBase::callbackGuardEffect(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr || pHitInfo->mpAtkModel == nullptr || pHitInfo->mpDfdModel == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpGuardInfo->mGuardDefenceResultType != 1u) {
+        return;
+    }
+    
+    sEffectExt::EfcParam param;
+    MtVector3 guardPos = pHitInfo->mHitPos;
+    const uModel::Joint* pJnt = pHitInfo->mpDfdModel->mJointTable[12] != 255 ? &pHitInfo->mpDfdModel->mJoint[pHitInfo->mpDfdModel->mJointTable[12]] : nullptr;
+    if (pJnt != nullptr) {
+        guardPos.y = pJnt->mWmat.m[3].y;
+    }
+    param.setPos(guardPos);
+    typedef float t0 __attribute__((vector_size(16)));
+    const MtVector4& row = pHitInfo->mpDfdModel->getWorldMatrix(-1).m[2];
+    f32 rate = 1.0f / __builtin_sqrtf(row.x * row.x + row.y * row.y + row.z * row.z + row.w * row.w);
+    t0 dir = *reinterpret_cast<const t0*>(&row) * (t0){rate, rate, rate, rate};
+    param.setDir(MtVector3(dir[0], dir[1], dir[2]), 6u);
+    if (!pHitInfo->mpGuardInfo->mIsJustGuardSuccess) {
+        param.setAngle(pHitInfo->mpDfdModel->getAngle());
+        static_cast<sEffectExt*>(sEffect::getInstance())->setCommonEffect(4, 0, param, pHitInfo->mpDfdModel, 0u);
+    }
+}
 
-cpJobBase::MyDTI cpJobBase::DTI("cpJobBase", &::cpComponent::DTI, 88ul, 0u, 0u);
-
-MtObject* cpJobBase::MyDTI::newInstance() const {
-    return new (16u) cpJobBase;
+const MtDTI& cpJobBase::getDTI() const {
+    return cpJobBase::DTI;
 }
 

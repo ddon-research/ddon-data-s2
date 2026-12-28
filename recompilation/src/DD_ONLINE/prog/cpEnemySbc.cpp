@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEnemySbc::getDTI() const {
-    return cpEnemySbc::DTI;
+inline cpEnemySbc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEnemySbc::MyDTI cpEnemySbc::DTI("cpEnemySbc", &::cpComponent::DTI, 112ul, 0u, 0u);
+
+MtObject* cpEnemySbc::MyDTI::newInstance() const {
+    return new (16u) cpEnemySbc;
 }
 
 void* cpEnemySbc::operator new(size_t sz, u32 align) {
@@ -37,6 +41,10 @@ cpEnemySbc::cpEnemySbc() {
 cpEnemySbc::~cpEnemySbc() {
 }
 
+void cpEnemySbc::setOwner(MtObject* pOwner) {
+    mpEnemy = static_cast<uEnemy*>(pOwner);
+}
+
 void cpEnemySbc::setup() {
     this->cpComponent::setup();
     mpEnemy->uDDOModel::update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpEnemySbc::update, "");
@@ -44,10 +52,6 @@ void cpEnemySbc::setup() {
         return;
     }
     mpOmCtrl = sOmManager::getInstance()->getTarasuk();
-}
-
-void cpEnemySbc::setOwner(MtObject* pOwner) {
-    mpEnemy = static_cast<uEnemy*>(pOwner);
 }
 
 void cpEnemySbc::kill() {
@@ -99,11 +103,7 @@ bool cpEnemySbc::isSbcActive(u32 partsNo) {
     return sOmManager::getInstance()->getActiveSBC(mpOmCtrl, partsNo);
 }
 
-inline cpEnemySbc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpEnemySbc::MyDTI cpEnemySbc::DTI("cpEnemySbc", &::cpComponent::DTI, 112ul, 0u, 0u);
-
-MtObject* cpEnemySbc::MyDTI::newInstance() const {
-    return new (16u) cpEnemySbc;
+const MtDTI& cpEnemySbc::getDTI() const {
+    return cpEnemySbc::DTI;
 }
 

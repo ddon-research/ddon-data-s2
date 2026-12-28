@@ -42,8 +42,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIRetry::getDTI() const {
-    return uGUIRetry::DTI;
+inline uGUIRetry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIRetry::MyDTI uGUIRetry::DTI("uGUIRetry", &::uGUIBase::DTI, 3248ul, 0u, 0u);
+
+MtObject* uGUIRetry::MyDTI::newInstance() const {
+    return new (16u) uGUIRetry;
 }
 
 void* uGUIRetry::operator new(size_t sz, u32 align) {
@@ -86,11 +90,6 @@ bool uGUIRetry::loadResource() {
         return false;
     }
     return true;
-}
-
-__attribute__((weak)) void uGUIRetry::setup() {
-    DDON_STUB("uGUIRetry::setup")
-    /* stub */
 }
 
 void uGUIRetry::kill() {
@@ -145,6 +144,87 @@ void uGUIRetry::updatePtr() {
     mpGUISelect = nullptr;
 }
 
+__attribute__((weak)) void uGUIRetry::setup() {
+    DDON_STUB("uGUIRetry::setup")
+    /* stub */
+}
+
+void uGUIRetry::updateInit() {
+}
+
+void uGUIRetry::updateList() {
+    if (isOpenCommunicationShortCut()) {
+        setInstanceVisible(mpInstAnimWindow, false);
+        return;
+    }
+    if (sMenu::getInstance()->mPawnRevive.isUpdateCursor()) {
+        if (mType == TYPE_REVIVE_PLAYER) {
+            if (mpGUISelect != nullptr) {
+                setListSelect(mpGUISelect->getSelectPos());
+                mIsDecide = mpGUISelect->isDecide();
+            } else {
+                setListSelect(DIALOG_NONE);
+                mIsDecide = true;
+            }
+        } else {
+            if (!mIsDecide && !mIsCancel) {
+                if (mpListCtrl != nullptr) {
+                    mpListCtrl->execute();
+                }
+            }
+            mCursor.update();
+        }
+    }
+    setInstanceVisible(mpInstAnimWindow, true);
+}
+
+void uGUIRetry::updateConfirm() {
+    updateDialog();
+    switch (mDialogResult) {
+    case DIALOG_DECIDE:
+        mIsDecide = true;
+        setDraw(false);
+        break;
+    case DIALOG_CANCEL:
+        mIsCancel = true;
+        break;
+    }
+    mCursor.update();
+}
+
+void uGUIRetry::updateCountDown() {
+    mCharge.uGUIBase::cReferenceUIChargesInfo::update();
+}
+
+void uGUIRetry::updateHide() {
+    mCursor.uGUIBase::cReferenceUIVlCursor::update();
+}
+
+u32 uGUIRetry::evCtrlListDecide(cControl::Message* msg) {
+    mIsDecide = true;
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+    return 1;
+}
+
+u32 uGUIRetry::evCtrlListCancel(cControl::Message* msg) {
+    mIsCancel = true;
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+    return 1;
+}
+
+u32 uGUIRetry::evCtrlListMove(cControl::Message* msg) {
+    adjustCursor();
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+    return 0;
+}
+
+u32 uGUIRetry::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr && msg->pSender != nullptr && msg->pSender->getCurrentPos() != msg->pSender->getOldPos()) {
+        adjustCursor();
+    }
+    return evCtrlListDecide(msg);
+}
+
 __attribute__((weak)) void uGUIRetry::initDown() {
     DDON_STUB("uGUIRetry::initDown")
     /* stub */
@@ -163,20 +243,6 @@ void uGUIRetry::initDownDialog() {
         }
     }
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetry::updateConfirm);
-}
-
-void uGUIRetry::restartDown() {
-    mIsDecide = false;
-    mIsCancel = false;
-    setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullList), true);
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
-    if ((t0 & 18439u) == 18434) {
-        if (((t0 | 2048u) & 18439u) != 18434) {
-            callbackChangeVisibleTrueToFalse();
-        }
-    }
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetry::updateCountDown);
 }
 
 void uGUIRetry::initDialog(MT_CTSTR text, MT_CTSTR analyze) {
@@ -269,9 +335,39 @@ void uGUIRetry::initDialog(MT_CTSTR text, MT_CTSTR analyze) {
     }
 }
 
+void uGUIRetry::restartDown() {
+    mIsDecide = false;
+    mIsCancel = false;
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullList), true);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+    if ((t0 & 18439u) == 18434) {
+        if (((t0 | 2048u) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetry::updateCountDown);
+}
+
 __attribute__((weak)) void uGUIRetry::initRevive(u32 type) {
     DDON_STUB("uGUIRetry::initRevive")
     /* stub */
+}
+
+void uGUIRetry::clearItem() {
+    for (u32 i = 0; i < 5; i++) {
+        stItem& item = mItem[i];
+        setInstanceVisible(item.mpInstNull, false);
+        setInstanceVisible(item.mpInstAnimIcon, false);
+        setObjectMessage(item.mpObjMsgNum, "", 0, false);
+        setObjectMessage(item.mpObjMsgText, "", 0, false);
+        item.isEnable = false;
+    }
+    for (u32 i = 0; i < 2; i++) {
+        stCount& count = mCount[i];
+        setInstanceVisible(count.mpInstAnim, false);
+        setObjectMessage(count.mpObjMsg, "", 0, false);
+    }
 }
 
 __attribute__((weak)) void uGUIRetry::initReviveDialog() {
@@ -324,34 +420,28 @@ void uGUIRetry::hideRevive() {
     }
 }
 
+void uGUIRetry::reqDecideAnim() {
+    if (mpGUISelect == nullptr) {
+        return;
+    }
+    mpGUISelect->setFlowId(3u);
+    mpGUISelect = nullptr;
+}
+
 void uGUIRetry::setTimer(s32 timer) {
-    // Approximate from the ELF
-    if (mpInstNullCount != nullptr) {
-        if ((mpInstNullCount->mAttr & 1u) != 0) {
-            if (mTimer != timer) {
-                u32 t0 = mTimerIndex;
-                mTimerIndex = (~t0) & 1u;
-                u32 v0_0;
-                if (mCount[t0].mpInstAnim == nullptr) {
-                    v0_0 = (~t0) & 1u;
-                } else {
-                    mCount[t0].mpInstAnim->setPriority(0u);
-                    v0_0 = mTimerIndex;
-                }
-                MtStringEx<16> str;
-                str.format("%d", timer);
-                setObjectMessage(static_cast<cGUIObject*>(mCount[v0_0].mpObjMsg), &str.mStr[0], 0u, false);
-                setInstanceVisible(static_cast<cGUIInstance*>(mCount[v0_0].mpInstAnim), true);
-                cGUIInstAnimation* v1_11;
-                if (mCount[v0_0].mpInstAnim == nullptr) {
-                    v1_11 = nullptr;
-                } else {
-                    mCount[v0_0].mpInstAnim->setPriority(1u);
-                    v1_11 = mCount[v0_0].mpInstAnim;
-                }
-                setSequenceId(v1_11, 1u, true);
-                mTimer = timer;
-            }
+    if (isInstVisible(mpInstNullCount)) {
+        if (mTimer != timer) {
+            const u32 old_index = mTimerIndex;
+            mTimerIndex = (old_index + 1) % 2;
+            setInstPrio(mCount[old_index].mpInstAnim, 0);
+            stCount& count = mCount[mTimerIndex];
+            MtStringEx<16> str;
+            str.format("%d", timer);
+            setObjectMessage(count.mpObjMsg, str, 0, false);
+            setInstanceVisible(count.mpInstAnim, true);
+            setInstPrio(count.mpInstAnim, 1);
+            setSequenceId(count.mpInstAnim, 1, true);
+            mTimer = timer;
         }
     }
 }
@@ -368,290 +458,16 @@ void uGUIRetry::setNum(u32 index, u64 num) {
 }
 
 void uGUIRetry::setEnable(u32 index, bool isEnable) {
-    // Approximate from the ELF
-    if (index <= 4u) {
-        mItem[index].isEnable = isEnable;
-        cVerticalList* t0 = mpListCtrl;
-        if (t0 != nullptr) {
-            s32 t1 = t0->getCurrentPos();
-            if (isEnable) {
-                cGUIInstAnimation* t2 = mItem[index].mpInstAnimText;
-                setSequenceId(t2, static_cast<u32>((t1 == static_cast<int>(index)) ? 4 : 1), false);
-            } else {
-                cGUIInstAnimation* t2 = mItem[index].mpInstAnimText;
-                setSequenceId(t2, 7u, false);
-            }
-        } else {
-            if (isEnable) {
-                cGUIInstAnimation* t2 = mItem[index].mpInstAnimText;
-                setSequenceId(t2, static_cast<u32>((index == 0) ? 4 : 1), false);
-            } else {
-                cGUIInstAnimation* t2 = mItem[index].mpInstAnimText;
-                setSequenceId(t2, 7u, false);
-            }
-        }
+    if (index < 5) {
+        stItem& item = mItem[index];
+        item.isEnable = isEnable;
+        const bool isFocus = getListSelect() == index;
+        const u32 seq_id = isEnable ? (isFocus ? 4 : 1) : 7;
+        setSequenceId(item.mpInstAnimText, seq_id, false);
     }
 }
 
-void uGUIRetry::reqDecideAnim() {
-    if (mpGUISelect == nullptr) {
-        return;
-    }
-    mpGUISelect->setFlowId(3u);
-    mpGUISelect = nullptr;
-}
-
-void uGUIRetry::updateInit() {
-}
-
-void uGUIRetry::updateList() {
-    // Approximate from the ELF
-    sGUI* t0 = sGUI::getInstance();
-    u8 t1 = static_cast<sGUIExt*>(t0)->mSCM.mRno0;
-    if (t1 == 2) {
-        u32 t2 = static_cast<sGUIExt*>(t0)->mSCM.mMode;
-        if (t2 == 2) {
-            cGUIInstAnimation* t3 = mpInstAnimWindow;
-            setInstanceVisible(static_cast<cGUIInstance*>(t3), false);
-        } else {
-            sMenu* t4 = sMenu::getInstance();
-            if (t4->mPawnRevive.isUpdateCursor()) {
-                u32 t6 = mType;
-                if (t6 == 2) {
-                    uGUIRetrySelect* t7 = mpGUISelect;
-                    if (t7 != nullptr) {
-                        cHorizontalList* t8 = t7->mpListCtrl;
-                        if (t8 != nullptr) {
-                            s32 t9 = t8->getCurrentPos();
-                            cVerticalList* t10 = mpListCtrl;
-                            if (t10 != nullptr) {
-                                t10->setCurrentPos(t9, false);
-                                uGUIRetrySelect* t12 = mpGUISelect;
-                                bool t13 = mpGUISelect->isDecide();
-                                mIsDecide = t13;
-                                cGUIInstAnimation* t21 = mpInstAnimWindow;
-                                setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                            } else {
-                                bool t13 = mpGUISelect->isDecide();
-                                mIsDecide = t13;
-                                cGUIInstAnimation* t21 = mpInstAnimWindow;
-                                setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                            }
-                        } else {
-                            cVerticalList* t10 = mpListCtrl;
-                            if (t10 != nullptr) {
-                                t10->setCurrentPos(0, false);
-                                uGUIRetrySelect* t12 = mpGUISelect;
-                                bool t13 = mpGUISelect->isDecide();
-                                mIsDecide = t13;
-                                cGUIInstAnimation* t21 = mpInstAnimWindow;
-                                setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                            } else {
-                                bool t13 = mpGUISelect->isDecide();
-                                mIsDecide = t13;
-                                cGUIInstAnimation* t21 = mpInstAnimWindow;
-                                setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                            }
-                        }
-                    } else {
-                        cVerticalList* t19 = mpListCtrl;
-                        if (t19 != nullptr) {
-                            t19->setCurrentPos(2, false);
-                            mIsDecide = true;
-                            cGUIInstAnimation* t21 = mpInstAnimWindow;
-                            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                        } else {
-                            mIsDecide = true;
-                            cGUIInstAnimation* t21 = mpInstAnimWindow;
-                            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                        }
-                    }
-                } else {
-                    bool t14 = mIsDecide;
-                    if (!t14) {
-                        bool t15 = mIsCancel;
-                        if (!t15) {
-                            cVerticalList* t16 = mpListCtrl;
-                            if (t16 != nullptr) {
-                                t16->execute();
-                                mCursor.uGUIBase::cReferenceUIVlCursor::update();
-                                cGUIInstAnimation* t21 = mpInstAnimWindow;
-                                setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                            } else {
-                                mCursor.uGUIBase::cReferenceUIVlCursor::update();
-                                cGUIInstAnimation* t21 = mpInstAnimWindow;
-                                setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                            }
-                        } else {
-                            mCursor.uGUIBase::cReferenceUIVlCursor::update();
-                            cGUIInstAnimation* t21 = mpInstAnimWindow;
-                            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                        }
-                    } else {
-                        mCursor.uGUIBase::cReferenceUIVlCursor::update();
-                        cGUIInstAnimation* t21 = mpInstAnimWindow;
-                        setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                    }
-                }
-            } else {
-                cGUIInstAnimation* t21 = mpInstAnimWindow;
-                setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-            }
-        }
-    } else {
-        sMenu* t4 = sMenu::getInstance();
-        if (t4->mPawnRevive.isUpdateCursor()) {
-            u32 t6 = mType;
-            if (t6 == 2) {
-                uGUIRetrySelect* t7 = mpGUISelect;
-                if (t7 != nullptr) {
-                    cHorizontalList* t8 = t7->mpListCtrl;
-                    if (t8 != nullptr) {
-                        s32 t9 = t8->getCurrentPos();
-                        cVerticalList* t10 = mpListCtrl;
-                        if (t10 != nullptr) {
-                            t10->setCurrentPos(t9, false);
-                            uGUIRetrySelect* t12 = mpGUISelect;
-                            bool t13 = mpGUISelect->isDecide();
-                            mIsDecide = t13;
-                            cGUIInstAnimation* t21 = mpInstAnimWindow;
-                            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                        } else {
-                            bool t13 = mpGUISelect->isDecide();
-                            mIsDecide = t13;
-                            cGUIInstAnimation* t21 = mpInstAnimWindow;
-                            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                        }
-                    } else {
-                        cVerticalList* t10 = mpListCtrl;
-                        if (t10 != nullptr) {
-                            t10->setCurrentPos(0, false);
-                            uGUIRetrySelect* t12 = mpGUISelect;
-                            bool t13 = mpGUISelect->isDecide();
-                            mIsDecide = t13;
-                            cGUIInstAnimation* t21 = mpInstAnimWindow;
-                            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                        } else {
-                            bool t13 = mpGUISelect->isDecide();
-                            mIsDecide = t13;
-                            cGUIInstAnimation* t21 = mpInstAnimWindow;
-                            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                        }
-                    }
-                } else {
-                    cVerticalList* t19 = mpListCtrl;
-                    if (t19 != nullptr) {
-                        t19->setCurrentPos(2, false);
-                        mIsDecide = true;
-                        cGUIInstAnimation* t21 = mpInstAnimWindow;
-                        setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                    } else {
-                        mIsDecide = true;
-                        cGUIInstAnimation* t21 = mpInstAnimWindow;
-                        setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                    }
-                }
-            } else {
-                bool t14 = mIsDecide;
-                if (!t14) {
-                    bool t15 = mIsCancel;
-                    if (!t15) {
-                        cVerticalList* t16 = mpListCtrl;
-                        if (t16 != nullptr) {
-                            t16->execute();
-                            mCursor.uGUIBase::cReferenceUIVlCursor::update();
-                            cGUIInstAnimation* t21 = mpInstAnimWindow;
-                            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                        } else {
-                            mCursor.uGUIBase::cReferenceUIVlCursor::update();
-                            cGUIInstAnimation* t21 = mpInstAnimWindow;
-                            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                        }
-                    } else {
-                        mCursor.uGUIBase::cReferenceUIVlCursor::update();
-                        cGUIInstAnimation* t21 = mpInstAnimWindow;
-                        setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                    }
-                } else {
-                    mCursor.uGUIBase::cReferenceUIVlCursor::update();
-                    cGUIInstAnimation* t21 = mpInstAnimWindow;
-                    setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-                }
-            }
-        } else {
-            cGUIInstAnimation* t21 = mpInstAnimWindow;
-            setInstanceVisible(static_cast<cGUIInstance*>(t21), true);
-        }
-    }
-}
-
-void uGUIRetry::updateConfirm() {
-    updateDialog();
-    switch (mDialogResult) {
-    case DIALOG_DECIDE:
-        mIsDecide = true;
-        setDraw(false);
-        break;
-    case DIALOG_CANCEL:
-        mIsCancel = true;
-        break;
-    }
-    mCursor.update();
-}
-
-void uGUIRetry::updateCountDown() {
-    mCharge.uGUIBase::cReferenceUIChargesInfo::update();
-}
-
-void uGUIRetry::updateHide() {
-    mCursor.uGUIBase::cReferenceUIVlCursor::update();
-}
-
-u32 uGUIRetry::evCtrlListDecide(cControl::Message* msg) {
-    mIsDecide = true;
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
-    return 1;
-}
-
-u32 uGUIRetry::evCtrlListCancel(cControl::Message* msg) {
-    mIsCancel = true;
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
-    return 1;
-}
-
-u32 uGUIRetry::evCtrlListMove(cControl::Message* msg) {
-    adjustCursor();
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-    return 0;
-}
-
-u32 uGUIRetry::evCtrlMouseClick(cControl::Message* msg) {
-    if (msg != nullptr && msg->pSender != nullptr && msg->pSender->getCurrentPos() != msg->pSender->getOldPos()) {
-        adjustCursor();
-    }
-    return evCtrlListDecide(msg);
-}
-
-void uGUIRetry::clearItem() {
-    // Approximate from the ELF
-    for (unsigned int i0_3 = 0; i0_3 != 320; i0_3 = i0_3 + 64u) {
-        setInstanceVisible(reinterpret_cast<cGUIInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i0_3) + 2304)), false);
-        setInstanceVisible(reinterpret_cast<cGUIInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i0_3) + 2312)), false);
-        setObjectMessage(reinterpret_cast<cGUIObject*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i0_3) + 2344)), "", 0u, false);
-        setObjectMessage(reinterpret_cast<cGUIObject*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i0_3) + 2336)), "", 0u, false);
-        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i0_3) + 2360) = 0;
-    }
-    setInstanceVisible(static_cast<cGUIInstance*>(mCount[0].mpInstAnim), false);
-    setObjectMessage(static_cast<cGUIObject*>(mCount[0].mpObjMsg), "", 0u, false);
-    setInstanceVisible(static_cast<cGUIInstance*>(mCount[1].mpInstAnim), false);
-    setObjectMessage(static_cast<cGUIObject*>(mCount[1].mpObjMsg), "", 0u, false);
-}
-
-inline uGUIRetry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIRetry::MyDTI uGUIRetry::DTI("uGUIRetry", &::uGUIBase::DTI, 3248ul, 0u, 0u);
-
-MtObject* uGUIRetry::MyDTI::newInstance() const {
-    return new (16u) uGUIRetry;
+const MtDTI& uGUIRetry::getDTI() const {
+    return uGUIRetry::DTI;
 }
 

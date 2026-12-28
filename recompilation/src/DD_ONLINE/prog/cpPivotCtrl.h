@@ -87,10 +87,29 @@ inline void* cpPivotCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uDDOModel.h"
 
 inline MtVector3 cpPivotCtrl::getPivotPos() {
     // unproven
     return mPivotPos;
+}
+
+inline bool cpPivotCtrl::isActive() {
+    if (!mActive) {
+        return false;
+    }
+    if (mpModel == nullptr) {
+        return false;
+    }
+    if (mpModel->getParent() != nullptr) {
+        return false;
+    }
+    if (mPivotJointNo != 255) {
+        if (mpModel->getJointFromNo(static_cast<u8>(mPivotJointNo)) == nullptr) {
+            return false;
+        }
+    }
+    return true;
 }
 
 inline MtAllocator* cpPivotCtrl::getAllocator() {

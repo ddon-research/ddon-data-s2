@@ -49,8 +49,55 @@ static const s32 trophy_frame_table[5] = {
     0,
 };
 
-const MtDTI& uGUIAchievement::getDTI() const {
-    return uGUIAchievement::DTI;
+MtObject* uGUIAchievement::MyDTI::newInstance() const {
+    return new (16u) uGUIAchievement;
+}
+
+MtObject* uGUIAchievement::cCateItem::MyDTI::newInstance() const {
+    return new (16u) uGUIAchievement::cCateItem;
+}
+
+MtObject* uGUIAchievement::cCateInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIAchievement::cCateInfo;
+}
+
+MtObject* uGUIAchievement::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUIAchievement::cListItem;
+}
+
+MtObject* uGUIAchievement::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIAchievement::cListInfo;
+}
+
+void uGUIAchievement::cListInfo::updateTexLoad() {
+    if (!mIsLoading) {
+        return;
+    }
+    if (mpLoader != nullptr) {
+        mpLoader->update(0.0f);
+        if (mpLoader->isComplete()) {
+            cListItem* pItem = static_cast<cListItem*>(mpItem);
+            if (pItem != nullptr) {
+                if (pItem->mpObjTexRewardIcon != nullptr) {
+                    rTexture* pTex = static_cast<rTexture*>(mpLoader->uGUIBase::cArcLoader::createRes(&mpLoader->mSearchId.mStr[0]));
+                    if (pTex != nullptr) {
+                        pItem->mpObjTexRewardIcon->setReferenceTexture(pTex);
+                        if (pItem->mpObjTexRewardIcon != nullptr) {
+                            pItem->mpObjTexRewardIcon->setVisible(true);
+                        }
+                        pTex->release();
+                    }
+                    mIsLoading = false;
+                } else {
+                    mIsLoading = false;
+                }
+            } else {
+                mIsLoading = false;
+            }
+        }
+    } else {
+        mIsLoading = false;
+    }
 }
 
 uGUIAchievement::~uGUIAchievement() {
@@ -134,11 +181,6 @@ bool uGUIAchievement::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIAchievement::setup() {
-    DDON_STUB("uGUIAchievement::setup")
-    /* stub */
-}
-
 void uGUIAchievement::updatePtr() {
     if (mpSystemMsg == nullptr) {
         return;
@@ -157,179 +199,17 @@ void uGUIAchievement::kill() {
     this->uGUIBase::kill();
 }
 
-__attribute__((weak)) void uGUIAchievement::setFlowId(u32 flow_id, bool is_create_list, bool is_keep_pos) {
-    DDON_STUB("uGUIAchievement::setFlowId")
+__attribute__((weak)) void uGUIAchievement::setup() {
+    DDON_STUB("uGUIAchievement::setup")
     /* stub */
 }
 
-void uGUIAchievement::moveInput() {
-    if ((mFlowId - 3u) <= 1u) {
-        mMain.mClose.execute();
-        mCate.mListCtrl.executeCtrl();
-        mList.mListCtrl.executeCtrl();
-        if (mpDecideCtrl != nullptr) {
-            mpDecideCtrl->execute();
-        }
-        if (mpMenuCtrl != nullptr) {
-            mpMenuCtrl->execute();
-        }
+u32 uGUIAchievement::evCtrlClose(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 5;
     }
-    if (mpCancelCtrl == nullptr) {
-        return;
-    }
-    mpCancelCtrl->execute();
-}
-
-__attribute__((weak)) void uGUIAchievement::moveEvent() {
-    DDON_STUB("uGUIAchievement::moveEvent")
-    /* stub */
-}
-
-void uGUIAchievement::updateMove() {
-    // Approximate from the ELF
-    mMain.mClose.uGUIBase::cReferenceUICloseBtn::update();
-    mMain.mGuide.uGUIBase::cReferenceUIBtnGuide::update();
-    f32 t0 = getDeltaTime();
-    mCate.mListCtrl.uGUIBase::cScrollList::update(t0);
-    mList.mListCtrl.uGUIBase::cScrollList::update(t0);
-    mList.mList[0].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mList.mList[1].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mList.mList[2].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mList.mList[3].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mList.mList[4].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mList.mList[5].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mList.mList[6].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mList.mList[7].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    if (mList.mListCtrl.length() != 0) {
-        u32 v0_0 = mList.mListCtrl.length();
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (i0_3 >= v0_0) {
-                v1_0 = v0_0;
-            } else {
-                if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(i0_3)] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    static_cast<uGUIAchievement::cListInfo*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(i0_3)])->updateTexLoad();
-                    v1_0 = mList.mListCtrl.length();
-                }
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mFlowId == 5) {
-        if (mpSystemMsg != nullptr) {
-            if (mpSystemMsg->mResult == RESULT_EXIT) {
-                s32 t1 = mpSystemMsg->getChoicePos(-1);
-                if (static_cast<unsigned int>(t1) <= 2) {
-                    if (mFilter == static_cast<unsigned int>(t1)) {
-                        if (mpSystemMsg != nullptr) {
-                            mpSystemMsg->mEndType = 0;
-                            mpSystemMsg->end();
-                        }
-                        mpSystemMsg = nullptr;
-                        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-                        setFlowId(mNextFlowId, false, false);
-                    } else {
-                        mFilter = static_cast<u32>(t1);
-                        if (mpSystemMsg != nullptr) {
-                            mpSystemMsg->mEndType = 0;
-                            mpSystemMsg->end();
-                        }
-                        mpSystemMsg = nullptr;
-                        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-                        setFlowId(mNextFlowId, true, false);
-                    }
-                } else {
-                    if (mpSystemMsg != nullptr) {
-                        mpSystemMsg->mEndType = 0;
-                        mpSystemMsg->end();
-                    }
-                    mpSystemMsg = nullptr;
-                    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-                    setFlowId(mNextFlowId, false, false);
-                }
-            }
-        } else {
-            mpSystemMsg = nullptr;
-            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-            setFlowId(mNextFlowId, false, false);
-        }
-    }
-}
-
-void uGUIAchievement::updateExit() {
-    end();
-}
-
-__attribute__((weak)) void uGUIAchievement::init() {
-    DDON_STUB("uGUIAchievement::init")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIAchievement::setupCate() {
-    DDON_STUB("uGUIAchievement::setupCate")
-    /* stub */
-}
-
-void uGUIAchievement::setupCateItem(u32 index, MT_CTSTR pName, s32& top_pos, s32& list_pos, bool isReceiveEnable) {
-    // Approximate from the ELF
-    if (index <= 6u) {
-        uGUIAchievement::cCateInfo* t0 = new (16u) uGUIAchievement::cCateInfo;
-        t0->mTopPos = static_cast<float>(top_pos);
-        s32 t1 = list_pos;
-        s32 t2 = mCate.mListHeight;
-        t0->mBottomPos = static_cast<float>(t1 + t2);
-        t0->mMouseTopPos = static_cast<float>(t1);
-        t0->mMouseBottomPos = static_cast<float>(t1 + t2);
-        t0->mpName = pName;
-        t0->mIsReceiveEnable = isReceiveEnable;
-        if (t0 != nullptr) {
-            u32 t3 = mCate.mListCtrl.mInfoArray.mLength;
-            u32 t4 = mCate.mListCtrl.mInfoArray.mBufsiz;
-            if (t3 < t4) {
-                mCate.mListCtrl.mInfoArray.mLength = t3 + 1u;
-                mCate.mListCtrl.mInfoArray.mpArray[t3] = static_cast<MtObject*>(t0);
-                s32 t8 = list_pos;
-                list_pos = t2 + t8;
-                top_pos = list_pos;
-            } else {
-                void* t5 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t4 + 32u) * 8, 16u);
-                memset(t5, 0, static_cast<size_t>(t4 + 32u) * 8);
-                memcpy(t5, static_cast<const void*>(mCate.mListCtrl.mInfoArray.mpArray), static_cast<size_t>(mCate.mListCtrl.mInfoArray.mLength) * 8);
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mCate.mListCtrl.mInfoArray.mpArray));
-                mCate.mListCtrl.mInfoArray.mpArray = static_cast<MtObject* *>(t5);
-                mCate.mListCtrl.mInfoArray.mBufsiz = t4 + 32u;
-                u32 t6 = mCate.mListCtrl.mInfoArray.mLength;
-                mCate.mListCtrl.mInfoArray.mLength = t6 + 1u;
-                mCate.mListCtrl.mInfoArray.mpArray[t6] = static_cast<MtObject*>(t0);
-                s32 t7 = mCate.mListHeight;
-                s32 t8 = list_pos;
-                list_pos = t7 + t8;
-                top_pos = list_pos;
-            }
-        } else {
-            s32 t8 = list_pos;
-            list_pos = t2 + t8;
-            top_pos = list_pos;
-        }
-    }
-}
-
-__attribute__((weak)) void uGUIAchievement::createList(bool is_keep_pos) {
-    DDON_STUB("uGUIAchievement::createList")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIAchievement::decideList() {
-    DDON_STUB("uGUIAchievement::decideList")
-    /* stub */
+    setInputEvent(70u);
+    return 1;
 }
 
 void uGUIAchievement::setupCateItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
@@ -354,9 +234,63 @@ void uGUIAchievement::setupCateItem(uGUIBase::cScrollListItemBase* pItemBase, uG
 void uGUIAchievement::hideCateItem(uGUIBase::cScrollListItemBase* pItemBase) {
 }
 
-__attribute__((weak)) void uGUIAchievement::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    DDON_STUB("uGUIAchievement::setupListItem")
-    /* stub */
+void uGUIAchievement::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pItemBase == nullptr || pInfoBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
+    cGUIUtility::setPosY(pItem->mpInstBase, mList.mListTop + pInfo->mTopPos);
+    const bool isReward = pInfo->mRewardType != REWARD_TYPE_NONE;
+    const u32 seq_id = isReward ? 1000000u : 1u;
+    setSequenceId(pItem->mpInstAnimMsg, seq_id, true);
+    setStatusGauge(static_cast<cGUIObject*>(pItem->mpObjTexGauge), nullptr, static_cast<f32>(pInfo->mNum), static_cast<f32>(pInfo->mMax), false);
+    setMsgAnalyzerWork(0u, static_cast<s32>(pInfo->mNum));
+    setMsgAnalyzerWork(1u, static_cast<s32>(pInfo->mMax));
+    setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgNum), getMsg(5u), 0u, false);
+    if (isReward) {
+        cGUIUtility::setVisible(pItem->mpInstAnimGetIcon, pInfo->mIsReceiveEnable);
+        const u32 msg_index = pInfo->mIsReceiveEnable ? 10u : (pInfo->mIsReceived ? 11u : 9u);
+        setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgGetStatus), getMsg(msg_index), 0u, false);
+        switch (pInfo->mRewardType) {
+        case REWARD_TYPE_WALL_PAPER:
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgName), getWallPaperName(pInfo->mMsgIndex), 0u, false);
+            setMsgAnalyzerWork(0u, static_cast<s32>(pInfo->mMax));
+            setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgExp), getWallPaperInfo(pInfo->mMsgIndex), 0u, false);
+            pInfo->mIsLoading = true;
+            pInfo->updateTexLoad();
+            cGUIUtility::setVisible(pItem->mpInstAnimIconRef, true);
+            {
+                const u32 seq_id = pInfo->isComplete() ? 1u : 1000001u;
+                setSequenceId(pItem->mpInstAnimIconRef, seq_id, false);
+            }
+            break;
+        case REWARD_TYPE_FURNITURE:
+            {
+                MtString str;
+                cGUIUtility::makeItemName(str, pInfo->mItemId, 0u);
+                setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgName), str.ptr(), 0u, false);
+                mTempStr.format("%s\n%s", static_cast<sGUIExt*>(sGUI::getInstance())->getAchievementName(pInfo->mMsgIndex), getInfoMsg(pInfo->mMsgIndex));
+                setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgExp), mTempStr.ptr(), 0u, false);
+                pItem->mItemIcon.setIconFromId(pInfo->mItemId);
+                pItem->mItemIcon.setVisible(true);
+            }
+            break;
+        default:
+            break;
+        }
+    } else {
+        const f32 icon_frame = static_cast<f32>(pInfo->mCategory);
+        setObjFrame(static_cast<cGUIObject*>(pItem->mpObjTexIcon00), icon_frame);
+        setObjFrame(static_cast<cGUIObject*>(pItem->mpObjTexIcon01), icon_frame);
+        const f32 trophy_frame = static_cast<f32>(pInfo->mTrophyFrame);
+        setObjFrame(static_cast<cGUIObject*>(pItem->mpObjColIcon00), trophy_frame);
+        setObjFrame(static_cast<cGUIObject*>(pItem->mpObjColIcon01), trophy_frame);
+        setObjFrame(static_cast<cGUIObject*>(pItem->mpObjTexIconLight), trophy_frame);
+        setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgName), static_cast<sGUIExt*>(sGUI::getInstance())->getAchievementName(pInfo->mMsgIndex), 0u, false);
+        setObjectMessage(static_cast<cGUIObject*>(pItem->mpObjMsgExp), getInfoMsg(pInfo->mMsgIndex), 0u, false);
+        cGUIUtility::setVisible(pItem->mpInstAnimIcon, true);
+    }
 }
 
 void uGUIAchievement::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
@@ -390,146 +324,6 @@ void uGUIAchievement::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
         return;
     }
     pItem->mItemIcon.mpInstances.elems[2]->cGUIInstance::setVisible(false);
-}
-
-void uGUIAchievement::setupFilter() {
-    if (mpSystemMsg != nullptr) {
-        mpSystemMsg->mEndType = 0;
-        mpSystemMsg->end();
-        mpSystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
-        mpSystemMsg = t0;
-        t0->mMode = 1;
-        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, 22u), -1);
-        uGUISystemMsg* t1 = mpSystemMsg;
-        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 15u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        uGUISystemMsg* t2 = mpSystemMsg;
-        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 16u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        uGUISystemMsg* t3 = mpSystemMsg;
-        t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, 21u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        uGUISystemMsg* t4 = mpSystemMsg;
-        t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        mpSystemMsg->setCancelChoicePos(3, -1);
-        sUnit* t5 = sUnit::getInstance();
-        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
-    } else {
-        mpSystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
-        mpSystemMsg = t0;
-        t0->mMode = 1;
-        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, 22u), -1);
-        uGUISystemMsg* t1 = mpSystemMsg;
-        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 15u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        uGUISystemMsg* t2 = mpSystemMsg;
-        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 16u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        uGUISystemMsg* t3 = mpSystemMsg;
-        t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, 21u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        uGUISystemMsg* t4 = mpSystemMsg;
-        t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
-        mpSystemMsg->setCancelChoicePos(3, -1);
-        sUnit* t5 = sUnit::getInstance();
-        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
-    }
-    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-}
-
-__attribute__((weak)) void uGUIAchievement::requestNext() {
-    DDON_STUB("uGUIAchievement::requestNext")
-    /* stub */
-}
-
-bool uGUIAchievement::requestGetProgressList() {
-    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementProgress();
-}
-
-void uGUIAchievement::callbackGetProgressList() {
-    mRequestFlag = mRequestFlag & 0xFFFFFFFEu;
-    requestNext();
-}
-
-bool uGUIAchievement::requestGetRewardList() {
-    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementReward();
-}
-
-void uGUIAchievement::callbackGetRewardList() {
-    mRequestFlag = mRequestFlag & 0xFFFFFFFDu;
-    requestNext();
-}
-
-bool uGUIAchievement::requestGetFurnitureRewardList() {
-    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getFurnitureReward();
-}
-
-void uGUIAchievement::callbackGetFurnitureRewardList() {
-    mRequestFlag = mRequestFlag & 0xFFFFFFFBu;
-    requestNext();
-}
-
-bool uGUIAchievement::requestGetReceiveableRewardList() {
-    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementReceivableReward();
-}
-
-void uGUIAchievement::callbackGetReceiveableRewardList() {
-    const nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementGetReceiveableRewardListPacket();
-    if (pData != nullptr) {
-        setupReceiveEnableList(pData->m_RewardList);
-    }
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearAchievementGetReceiveableRewardListPacket();
-    mRequestFlag = mRequestFlag & 0xFFFFFFF7u;
-    requestNext();
-}
-
-bool uGUIAchievement::requestReceiveReward() {
-    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->achievementReceiveReward(mReceiveList);
-}
-
-void uGUIAchievement::callbackReceiveReward() {
-    nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementRewardReceivePacket();
-    if (t0 != nullptr) {
-        setupReceiveEnableList(t0->m_RewardList);
-    }
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearAchievementRewardReceivePacket();
-    if (mReceiveList.mLength != 0) {
-        u32 v0_0 = mReceiveList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mReceiveList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mReceiveList.mpArray[i0_3];
-                v1_0 = mReceiveList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mReceiveList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mReceiveList.mpArray));
-    }
-    mReceiveList.mpArray = nullptr;
-    mReceiveList.mBufsiz = 0;
-    mReceiveList.mLength = 0;
-    sGUI* t1 = sGUI::getInstance();
-    static_cast<sGUIExt*>(t1)->requestAnnounce(static_cast<sGUIExt*>(t1)->getMsgFromIdxInfo(mpGMDRes, 13u), 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
-    mRequestFlag = mRequestFlag & 0xFFFFFFEFu;
-    requestNext();
-}
-
-__attribute__((weak)) void uGUIAchievement::setupReceiveEnableList(const AchieveRewardCommonVec& list) {
-    DDON_STUB("uGUIAchievement::setupReceiveEnableList")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIAchievement::eventAdjustCursor() {
-    DDON_STUB("uGUIAchievement::eventAdjustCursor")
-    /* stub */
 }
 
 u32 uGUIAchievement::evCtrlDecide(cControl::Message* msg) {
@@ -599,12 +393,460 @@ u32 uGUIAchievement::evCtrlStart(cControl::Message* msg) {
     return 1;
 }
 
-u32 uGUIAchievement::evCtrlClose(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 5;
+void uGUIAchievement::updateMove() {
+    mMain.mClose.update();
+    mMain.mGuide.update();
+    const f32 delta_time = getDeltaTime();
+    mCate.mListCtrl.update(delta_time);
+    mList.mListCtrl.update(delta_time);
+    for (u32 i = 0; i < stList::list_num; i++) {
+        mList.mList[i].mItemIcon.update();
     }
-    setInputEvent(70u);
-    return 1;
+    for (u32 i = 0; i < mList.mListCtrl.length(); i++) {
+        cListInfo* pInfo = getListInfo(i);
+        if (pInfo != nullptr) {
+            pInfo->updateTexLoad();
+        }
+    }
+    if (mFlowId == FLOW_FILTER) {
+        updateFilter();
+    }
+}
+
+void uGUIAchievement::updateExit() {
+    end();
+}
+
+void uGUIAchievement::setFlowId(u32 flow_id, bool is_create_list, bool is_keep_pos) {
+    mFlowId = flow_id;
+    setCtrlFocus(mpDecideCtrl, false);
+    setCtrlFocus(mpMenuCtrl, false);
+    setCtrlFocus(mpCancelCtrl, false);
+    mCate.mListCtrl.setEnableKey(false);
+    mList.mListCtrl.setEnableKey(false);
+    mCate.mListCtrl.setAutoDispCursorPointer(false);
+    mList.mListCtrl.setAutoDispPointer(false);
+    mMain.mGuide.clearGuide();
+    switch (mFlowId) {
+    case FLOW_INIT:
+        init();
+        setupCate();
+        mFlowId = FLOW_CATE;
+    case FLOW_CATE:
+        setCtrlFocus(mpDecideCtrl, true);
+        setCtrlFocus(mpMenuCtrl, true);
+        setCtrlFocus(mpCancelCtrl, true);
+        mList.mListCtrl.clearCursorFocus();
+        mCate.mListCtrl.setDecide(false);
+        mCate.mListCtrl.setEnableKey(true);
+        mCate.mListCtrl.setAutoDispCursorPointer(true);
+        adjustCateCursor();
+        if (is_create_list) {
+            createList(is_keep_pos);
+        }
+        mMain.mGuide.addGuide(nKeyCustom::KEY_CUSTOM_UI_X, getMenuCmnMsg(20), nGUIExt::ICONTAGKB_2WAY, nullptr, false);
+        break;
+    case FLOW_LIST:
+        setCtrlFocus(mpDecideCtrl, true);
+        setCtrlFocus(mpMenuCtrl, true);
+        setCtrlFocus(mpCancelCtrl, true);
+        mList.mListCtrl.setFocus(true);
+        mList.mListCtrl.setEnableKey(true);
+        mList.mListCtrl.setAutoDispPointer(true);
+        mCate.mListCtrl.setDecide(true);
+        mCate.mListCtrl.clearCursorFocus();
+        if (is_create_list) {
+            createList(is_keep_pos);
+        }
+        adjustListCursor();
+        mMain.mGuide.addGuide(nKeyCustom::KEY_CUSTOM_UI_X, getMenuCmnMsg(20), nGUIExt::ICONTAGKB_2WAY, nullptr, false);
+        break;
+    case FLOW_FILTER:
+        setupFilter();
+        break;
+    case FLOW_END:
+        setDraw(false);
+        setNextFunc(&uGUIAchievement::updateExit);
+        break;
+    }
+    if (mFlowId == FLOW_LIST && mList.mListCtrl.length() == 0) {
+        setFlowId(FLOW_CATE, false, false);
+    }
+}
+
+void uGUIAchievement::init() {
+    setObjectMessage(mMain.mpObjMsgTitle, getMsg(0), 0, false);
+    setObjectMessage(mMain.mpObjMsgTitleSub, getMsg(1), 0, false);
+    setMessageHorizontalInterval(mMain.mpObjMsgTitle, mMain.mpObjMsgTitleSub, 8.0f, true);
+    const nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementGetRewardListPacket();
+    if (pData != nullptr) {
+        MtStringEx<64> arc_name;
+        const MtTypedArray<CDataAchievementRewardProgress>& list = pData->m_BackgroundProgressList;
+        for (u32 i = 0; i < list.length(); i++) {
+            const CDataAchievementRewardProgress* pProgress = list[i];
+            if (pProgress != nullptr) {
+                uGUIBase::cTexArcLoader* pLoader = new (16u) uGUIBase::cTexArcLoader();
+                pLoader->setId(pProgress->m_unRewardId);
+                arc_name.format("cardback_icon_%02d_ID", pProgress->m_unRewardId - 1);
+                pLoader->request(arc_name.ptr(), "RES_ID_TEX", 0.0f);
+                mList.mWallPaperTexLoader.add(pLoader);
+            }
+        }
+    }
+}
+
+void uGUIAchievement::setupCate() {
+    mCate.mListCtrl.clear();
+    mCate.mListCtrl.clearInfo();
+    s32 top_pos = 0;
+    s32 list_pos = 0;
+    setupCateHeader(0, getMsg(2), top_pos, list_pos);
+    setupCateItem(0, getCateMsg(0), top_pos, list_pos, false);
+    setupCateItem(1, getCateMsg(1), top_pos, list_pos, false);
+    setupCateItem(2, getCateMsg(2), top_pos, list_pos, false);
+    setupCateItem(3, getCateMsg(3), top_pos, list_pos, false);
+    setupCateItem(4, getCateMsg(4), top_pos, list_pos, false);
+    setupCateHeader(1, getMsg(3), top_pos, list_pos);
+    setupCateItem(5, getMsg(6), top_pos, list_pos, mReceiveEnableWallPaperList.length() != 0);
+    setupCateItem(6, getMsg(8), top_pos, list_pos, mReceiveEnableFurnitureList.length() != 0);
+    const s32 select_pos = mMode == 1 ? 5 : 0;
+    mCate.mListCtrl.setupList(mCate.mpInstAnimMask, 3, 2, 4, select_pos, 0.0f, true);
+}
+
+void uGUIAchievement::createList(bool is_keep_pos) {
+    const s32 cate = mCate.mListCtrl.getListPos();
+    const bool isReward = cate >= CATE_REWARD_TOP;
+    const u32 flow_id = isReward ? 4 : 3;
+    setPlayingFlow(getFlow(flow_id), true);
+    play(0.0f);
+    clearList();
+    cListInfo* pInfo;
+    uGUIBase::cTexArcLoader* pLoader;
+    MtTypedArray<cListInfo> sort_list;
+    sort_list.setAutoDelete(false);
+    switch (cate) {
+    case CATE_ADV:
+    case CATE_BATTLE:
+    case CATE_GROW:
+    case CATE_COLLECT:
+    case CATE_OTHER: {
+        const u32 cateSv = cate + 1;
+        const nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementGetProgressListPacket();
+        if (pData != nullptr) {
+            const MtTypedArray<CDataAchievementProgress>& list = pData->m_AchievementProgressList;
+            for (u32 i = 0; i < list.length(); i++) {
+                const CAchievementProgress* pList = list[i];
+                if (pList == nullptr) {
+                    continue;
+                }
+                const cAchievementData* pRes = static_cast<sGUIExt*>(sGUI::getInstance())->getAchievementData(pList->m_AchieveIdenfier.m_unUid);
+                if (pRes == nullptr || pRes->mCategory != cateSv) {
+                    continue;
+                }
+                pInfo = new (16u) cListInfo;
+                pInfo->mCategory = cate;
+                pInfo->mSortId = pList->m_AchieveIdenfier.m_unIndex;
+                pInfo->mMsgIndex = pList->m_AchieveIdenfier.m_unUid;
+                pInfo->mMax = pRes->mTargetNum;
+                pInfo->mNum = pList->m_unCurrentNum < pInfo->mMax ? pList->m_unCurrentNum : pInfo->mMax;
+                pInfo->mTrophyFrame = pRes->mTrophy < sizeof(trophy_frame_table) / sizeof(trophy_frame_table[0]) ? trophy_frame_table[pRes->mTrophy] : 0;
+                sort_list.add(pInfo);
+            }
+        }
+        break;
+    }
+    case CATE_WALL: {
+        const nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementGetRewardListPacket();
+        if (pData != nullptr) {
+            const MtTypedArray<CDataAchievementRewardProgress>& list = pData->m_BackgroundProgressList;
+            for (u32 i = 0; i < list.length(); i++) {
+                const CDataAchievementRewardProgress* pList = list[i];
+                if (pList == nullptr) {
+                    continue;
+                }
+                pInfo = new (16u) cListInfo;
+                pInfo->mRewardId = pList->m_unRewardId;
+                pInfo->mMsgIndex = pInfo->mRewardId - 1;
+                pInfo->mMax = pList->m_unTargetNum;
+                pInfo->mNum = pList->m_unCurrentNum;
+                pInfo->mSortId = pInfo->mMax;
+                pInfo->mRewardType = REWARD_TYPE_WALL_PAPER;
+                pInfo->mIsReceived = pList->m_bIsRecieved;
+                pInfo->mIsReceiveEnable = isReceiveEnable(mReceiveEnableWallPaperList, pInfo->mRewardId);
+                for (u32 j = 0; j < mList.mWallPaperTexLoader.length(); j++) {
+                    pLoader = mList.mWallPaperTexLoader[j];
+                    if (pLoader != nullptr && pLoader->getId() == pInfo->mRewardId) {
+                        pInfo->mpLoader = pLoader;
+                        break;
+                    }
+                }
+                sort_list.add(pInfo);
+            }
+        }
+        break;
+    }
+    case CATE_FURNITURE: {
+        const nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementGetFurnitureRewardListPacket();
+        if (pData != nullptr) {
+            MtStringEx<64> arc_name;
+            const MtTypedArray<CDataAchievementFurnitureReward>& list = pData->m_RewardList;
+            for (u32 i = 0; i < list.length(); i++) {
+                const CDataAchievementFurnitureReward* pList = list[i];
+                if (pList == nullptr) {
+                    continue;
+                }
+                const CAchievementProgress* pProgress = getAchieveProgress(pList->m_AchieveIdenfier);
+                const cAchievementData* pRes = static_cast<sGUIExt*>(sGUI::getInstance())->getAchievementData(pList->m_AchieveIdenfier.m_unUid);
+                if (pProgress != nullptr && pRes != nullptr) {
+                    pInfo = new (16u) cListInfo;
+                    pInfo->mRewardId = pList->m_unRewardId;
+                    pInfo->mItemId = pList->m_unFurnitureItemId;
+                    pInfo->mSortId = pList->m_unSortId;
+                    pInfo->mCategory = pRes->mCategory - 1;
+                    pInfo->mMsgIndex = pList->m_AchieveIdenfier.m_unUid;
+                    pInfo->mMax = pRes->mTargetNum;
+                    pInfo->mNum = pProgress->m_unCurrentNum < pInfo->mMax ? pProgress->m_unCurrentNum : pInfo->mMax;
+                    pInfo->mRewardType = REWARD_TYPE_FURNITURE;
+                    pInfo->mIsReceived = pList->m_bIsRecieved;
+                    pInfo->mIsReceiveEnable = isReceiveEnable(mReceiveEnableFurnitureList, pInfo->mRewardId);
+                    sort_list.add(pInfo);
+                }
+            }
+        }
+        break;
+    }
+    }
+    struct stSort {
+        static bool sort(const cListInfo* pA, const cListInfo* pB, u32 param) {
+            return pA->mSortId > pB->mSortId;
+        }
+    };
+    sort_list.sort(stSort::sort, 0);
+    u32 total = 0;
+    u32 count = 0;
+    for (u32 i = 0; i < sort_list.length(); i++) {
+        pInfo = sort_list[i];
+        total++;
+        if (pInfo->isComplete()) {
+            count++;
+        }
+        switch (mFilter) {
+        case FILTER_COMPLETE:
+            if (!pInfo->isComplete()) {
+                if (pInfo != nullptr) {
+                    delete pInfo;
+                    pInfo = nullptr;
+                }
+            }
+            break;
+        case FILTER_UNCOMPLETE:
+            if (pInfo->isComplete()) {
+                if (pInfo != nullptr) {
+                    delete pInfo;
+                    pInfo = nullptr;
+                }
+            }
+            break;
+        }
+        if (pInfo != nullptr) {
+            pInfo->mTopPos = mList.mListOffset * mList.mListCtrl.length();
+            pInfo->mBottomPos = pInfo->mTopPos + mList.mListOffset;
+            mList.mListCtrl.addInfo(pInfo);
+        }
+    }
+    const f32 disp_range = cGUIUtility::getSize(mList.mpObjPolyMaskCenter).y;
+    const f32 visible_top = -cGUIUtility::getSize(mList.mpObjPolyMaskTop).y;
+    const f32 visible_bottom = disp_range + cGUIUtility::getSize(mList.mpObjPolyMaskBottom).y;
+    if (is_keep_pos) {
+        const s32 keep_list_pos = mList.mListCtrl.getListPos();
+        const f32 keep_slider_pos = mList.mListCtrl.getSliderPos();
+        mList.mListCtrl.setupList(disp_range, disp_range, visible_top, visible_bottom, keep_list_pos, keep_slider_pos, true);
+    } else {
+        mList.mListCtrl.setupList(disp_range, disp_range, visible_top, visible_bottom, 0, 0.0f, true);
+    }
+    mList.mListCtrl.setMsgEventFunc(&uGUIAchievement::evCtrlListClick);
+    const u32 list_num = mList.mListCtrl.length();
+    MT_CTSTR notice_msg = list_num == 0 ? getMsg(14) : "";
+    setObjectMessage(mList.mpObjMsgNotice, notice_msg, 0, false);
+    const bool isEnableKey = mFlowId == FLOW_LIST && list_num != 0;
+    mList.mListCtrl.setEnableKey(isEnableKey);
+    mList.mListCtrl.clearCursorFocus();
+    {
+        cCateInfo* pInfo = getCateInfo();
+        if (pInfo != nullptr) {
+            setObjectMessage(mMain.mpObjMsgCategory, pInfo->mpName, 0, false);
+        }
+    }
+    setObjectMessage(mMain.mpObjMsgPerVal, "", 0, false);
+    setObjectMessage(mMain.mpObjMsgPerUnit, "", 0, false);
+    setObjectMessage(mMain.mpObjMsgExp, "", 0, false);
+    setObjectMessage(mMain.mpObjMsgNum, "", 0, false);
+    switch (cate) {
+    case CATE_ADV:
+    case CATE_BATTLE:
+    case CATE_GROW:
+    case CATE_COLLECT:
+    case CATE_OTHER: {
+        setObjFrame(mMain.mpObjTexIcon, static_cast<f32>(cate));
+        s32 per = total == 0 ? 100 : static_cast<s32>(static_cast<f32>(count) / static_cast<f32>(total) * 100.0f);
+        mTempStr.format("%d", per);
+        setObjectMessage(mMain.mpObjMsgPerVal, mTempStr.ptr(), 0, false);
+        setObjectMessage(mMain.mpObjMsgPerUnit, getMsg(4), 0, false);
+        setStatusGauge(mMain.mpObjTexGauge, nullptr, static_cast<f32>(count), static_cast<f32>(total), false);
+        break;
+    }
+    case CATE_WALL:
+        setObjFrame(mMain.mpObjTexIcon, 10.0f);
+        setObjectMessage(mMain.mpObjMsgExp, getMsg(7), 0, false);
+        setMsgAnalyzerWork(0, count);
+        setMsgAnalyzerWork(1, total);
+        setObjectMessage(mMain.mpObjMsgNum, getMsg(5), 0, false);
+        break;
+    case CATE_FURNITURE:
+        setObjFrame(mMain.mpObjTexIcon, 11.0f);
+        setObjectMessage(mMain.mpObjMsgExp, getMsg(12), 0, false);
+        setMsgAnalyzerWork(0, count);
+        setMsgAnalyzerWork(1, total);
+        setObjectMessage(mMain.mpObjMsgNum, getMsg(5), 0, false);
+        break;
+    }
+}
+
+void uGUIAchievement::setupFilter() {
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 1;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, 22u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 15u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 16u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t3 = mpSystemMsg;
+        t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, 21u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t4 = mpSystemMsg;
+        t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setCancelChoicePos(3, -1);
+        sUnit* t5 = sUnit::getInstance();
+        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    } else {
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 1;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, 22u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 15u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 16u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t3 = mpSystemMsg;
+        t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, 21u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t4 = mpSystemMsg;
+        t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setCancelChoicePos(3, -1);
+        sUnit* t5 = sUnit::getInstance();
+        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    }
+    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+}
+
+void uGUIAchievement::moveInput() {
+    if ((mFlowId - 3u) <= 1u) {
+        mMain.mClose.execute();
+        mCate.mListCtrl.executeCtrl();
+        mList.mListCtrl.executeCtrl();
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->execute();
+        }
+        if (mpMenuCtrl != nullptr) {
+            mpMenuCtrl->execute();
+        }
+    }
+    if (mpCancelCtrl == nullptr) {
+        return;
+    }
+    mpCancelCtrl->execute();
+}
+
+void uGUIAchievement::moveEvent() {
+    const u32 inputevent = getInputEvent();
+    if (mCate.mListCtrl.moveEvent()) {
+        if (inputevent == INPUTEVENT_SCROLLLIST_MOUSE_DECIDE) {
+            decideCate(mCate.mListCtrl.getCtrl() != nullptr && mCate.mListCtrl.getCtrl()->getCurrentPos() != mCate.mListCtrl.getCtrl()->getOldPos());
+            return;
+        } else if (inputevent == INPUTEVENT_SCROLLLIST_MOUSE_SELECT) {
+            if (mFlowId == FLOW_LIST) {
+                cancelList();
+            }
+        }
+        adjustCateCursor();
+        if (mCate.mListCtrl.getCtrl() != nullptr && mCate.mListCtrl.getCtrl()->getCurrentPos() != mCate.mListCtrl.getCtrl()->getOldPos()) {
+            createList(false);
+        }
+    } else if (mList.mListCtrl.moveEvent()) {
+        if (inputevent == INPUTEVENT_SCROLLLIST_MOUSE_DECIDE) {
+            decideList();
+            return;
+        } else if (inputevent == INPUTEVENT_SCROLLLIST_MOUSE_SELECT) {
+            if (mFlowId == FLOW_CATE) {
+                decideCate(mCate.mListCtrl.getCtrl() != nullptr && mCate.mListCtrl.getCtrl()->getCurrentPos() != mCate.mListCtrl.getCtrl()->getOldPos());
+            }
+        }
+        adjustListCursor();
+    } else {
+        switch (inputevent) {
+        case INPUTEVENT_DECIDE:
+            eventDecide();
+            break;
+        case INPUTEVENT_MENU:
+            eventMenu();
+            break;
+        case INPUTEVENT_CANCEL:
+            eventCancel();
+            break;
+        case INPUTEVENT_START_BTN:
+        case INPUTEVENT_CLOSE:
+            setFlowId(FLOW_END, false, false);
+            break;
+        case INPUTEVENT_ADJUST_CURSOR:
+            eventAdjustCursor();
+            break;
+        }
+    }
+}
+
+void uGUIAchievement::decideList() {
+    uGUIAchievement::cListInfo * pInfo = getListInfo();
+    if (pInfo != nullptr && pInfo->mIsReceiveEnable) {
+        mReceiveList.deleteAll(true);
+        mReceiveList.add(new (16u) CDataAchieveRewardCommon(pInfo->mRewardType, pInfo->mRewardId));
+        setRequest(4);
+        switch (mCate.mListCtrl.getListPos()) {
+        case 5:
+            setRequest(1);
+            break;
+        case 6:
+            setRequest(2);
+            break;
+        default:
+            break;
+        }
+        requestServer(4, true);
+    }
+}
+
+void uGUIAchievement::eventAdjustCursor() {
+    if (mFlowId == FLOW_CATE) {
+        adjustCateCursor();
+        createList(false);
+    } else if (mFlowId == FLOW_LIST) {
+        adjustListCursor();
+    }
 }
 
 bool uGUIAchievement::evCtrlListClick(cControl::Message* msg) {
@@ -639,79 +881,231 @@ bool uGUIAchievement::evCtrlListClick(cControl::Message* msg) {
     }
 }
 
-__attribute__((weak)) MtObject* uGUIAchievement::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAchievement::MyDTI::newInstance")
-    return nullptr;
+void uGUIAchievement::setupCateItem(u32 index, MT_CTSTR pName, s32& top_pos, s32& list_pos, bool isReceiveEnable) {
+    if (index < CATE_NUM) {
+        cCateInfo* pInfo = new (16u) cCateInfo;
+        pInfo->mTopPos = top_pos;
+        pInfo->mBottomPos = list_pos + mCate.mListHeight;
+        pInfo->mMouseTopPos = list_pos;
+        pInfo->mMouseBottomPos = list_pos + mCate.mListHeight;
+        pInfo->mpName = pName;
+        pInfo->mIsReceiveEnable = isReceiveEnable;
+        mCate.mListCtrl.addInfo(pInfo);
+        list_pos += mCate.mListHeight;
+        top_pos = list_pos;
+    }
 }
 
-uGUIAchievement::stCateList::stCateList() : mpInstAnimMask(static_cast<cGUIInstAnimation*>(nullptr)) {
-    mListHeight = 0;
-    mHeadHeight = 0;
-    mListToHead = 0;
+void uGUIAchievement::requestNext() {
+    if (isRequest(REQ_FLAG_RECEIVE_REWARD)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAchievement::requestReceiveReward);
+            mServerCommandStatusRsv = cNetGameServer::COM_ACHIEVEMENT_REWARD_RECEIVE;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackReceiveReward);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAchievement::requestReceiveReward);
+            mServerCommandStatus = cNetGameServer::COM_ACHIEVEMENT_REWARD_RECEIVE;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackReceiveReward);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_PROGRESS_LIST)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAchievement::requestGetProgressList);
+            mServerCommandStatusRsv = cNetGameServer::COM_GET_ACHIEVEMENT_PROGRESS;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackGetProgressList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAchievement::requestGetProgressList);
+            mServerCommandStatus = cNetGameServer::COM_GET_ACHIEVEMENT_PROGRESS;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackGetProgressList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_REWARD_LIST)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAchievement::requestGetRewardList);
+            mServerCommandStatusRsv = cNetGameServer::COM_GET_ACHIEVEMENT_REWARD;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackGetRewardList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAchievement::requestGetRewardList);
+            mServerCommandStatus = cNetGameServer::COM_GET_ACHIEVEMENT_REWARD;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackGetRewardList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_FURNITURE_REWARD_LIST)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAchievement::requestGetFurnitureRewardList);
+            mServerCommandStatusRsv = cNetGameServer::COM_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackGetFurnitureRewardList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAchievement::requestGetFurnitureRewardList);
+            mServerCommandStatus = cNetGameServer::COM_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackGetFurnitureRewardList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_GET_RECEIVABLE_REWARD_LIST)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIAchievement::requestGetReceiveableRewardList);
+            mServerCommandStatusRsv = cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackGetReceiveableRewardList);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIAchievement::requestGetReceiveableRewardList);
+            mServerCommandStatus = cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIAchievement::callbackGetReceiveableRewardList);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    }
+    if (mRequestFlag == 0) {
+        setFlowId(mNextFlowId, mIsNextInit, true);
+        mIsNextInit = false;
+    } else if (mFlowId != FLOW_WAIT_SERVER) {
+        setFlowId(FLOW_WAIT_SERVER, false, false);
+    }
 }
 
-const MtDTI& uGUIAchievement::cCateItem::getDTI() const {
-    return uGUIAchievement::cCateItem::DTI;
+bool uGUIAchievement::requestReceiveReward() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->achievementReceiveReward(mReceiveList);
 }
 
-MtObject* uGUIAchievement::cCateItem::MyDTI::newInstance() const {
-    return new (16u) uGUIAchievement::cCateItem;
+void uGUIAchievement::callbackReceiveReward() {
+    nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementRewardReceivePacket();
+    if (t0 != nullptr) {
+        setupReceiveEnableList(t0->m_RewardList);
+    }
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearAchievementRewardReceivePacket();
+    if (mReceiveList.mLength != 0) {
+        u32 v0_0 = mReceiveList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mReceiveList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mReceiveList.mpArray[i0_3];
+                v1_0 = mReceiveList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mReceiveList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mReceiveList.mpArray));
+    }
+    mReceiveList.mpArray = nullptr;
+    mReceiveList.mBufsiz = 0;
+    mReceiveList.mLength = 0;
+    sGUI* t1 = sGUI::getInstance();
+    static_cast<sGUIExt*>(t1)->requestAnnounce(static_cast<sGUIExt*>(t1)->getMsgFromIdxInfo(mpGMDRes, 13u), 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+    mRequestFlag = mRequestFlag & 0xFFFFFFEFu;
+    requestNext();
+}
+
+bool uGUIAchievement::requestGetProgressList() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementProgress();
+}
+
+void uGUIAchievement::callbackGetProgressList() {
+    mRequestFlag = mRequestFlag & 0xFFFFFFFEu;
+    requestNext();
+}
+
+bool uGUIAchievement::requestGetRewardList() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementReward();
+}
+
+void uGUIAchievement::callbackGetRewardList() {
+    mRequestFlag = mRequestFlag & 0xFFFFFFFDu;
+    requestNext();
+}
+
+bool uGUIAchievement::requestGetFurnitureRewardList() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getFurnitureReward();
+}
+
+void uGUIAchievement::callbackGetFurnitureRewardList() {
+    mRequestFlag = mRequestFlag & 0xFFFFFFFBu;
+    requestNext();
+}
+
+bool uGUIAchievement::requestGetReceiveableRewardList() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementReceivableReward();
+}
+
+void uGUIAchievement::callbackGetReceiveableRewardList() {
+    const nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementGetReceiveableRewardListPacket();
+    if (pData != nullptr) {
+        setupReceiveEnableList(pData->m_RewardList);
+    }
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearAchievementGetReceiveableRewardListPacket();
+    mRequestFlag = mRequestFlag & 0xFFFFFFF7u;
+    requestNext();
+}
+
+void uGUIAchievement::setupReceiveEnableList(const AchieveRewardCommonVec& list) {
+    mReceiveEnableWallPaperList.deleteAll(true);
+    mReceiveEnableFurnitureList.deleteAll(true);
+    for (u32 i = 0; i < list.length(); i++) {
+        const CAchieveRewardCommon* pList = list[i];
+        if (pList != nullptr) {
+            if (pList->m_ucType == REWARD_TYPE_FURNITURE) {
+                mReceiveEnableFurnitureList.add(new (16u) CDataAchieveRewardCommon(*pList));
+            } else if (pList->m_ucType == REWARD_TYPE_WALL_PAPER) {
+                mReceiveEnableWallPaperList.add(new (16u) CDataAchieveRewardCommon(*pList));
+            }
+        }
+    }
+    if (mCate.mListCtrl.length() != 0) {
+        {
+            cCateInfo* pInfo = static_cast<cCateInfo*>(mCate.mListCtrl.getInfo(CATE_WALL));
+            if (pInfo != nullptr) {
+                pInfo->mIsReceiveEnable = mReceiveEnableWallPaperList.length() != 0;
+            }
+        }
+        {
+            cCateInfo* pInfo = static_cast<cCateInfo*>(mCate.mListCtrl.getInfo(CATE_FURNITURE));
+            if (pInfo != nullptr) {
+                pInfo->mIsReceiveEnable = mReceiveEnableFurnitureList.length() != 0;
+            }
+        }
+        mCate.mListCtrl.setupAllItem();
+    }
+}
+
+const MtDTI& uGUIAchievement::getDTI() const {
+    return uGUIAchievement::DTI;
 }
 
 const MtDTI& uGUIAchievement::cListItem::getDTI() const {
     return uGUIAchievement::cListItem::DTI;
 }
 
-__attribute__((weak)) MtObject* uGUIAchievement::cListItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAchievement::cListItem::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& uGUIAchievement::cListInfo::getDTI() const {
+    return uGUIAchievement::cListInfo::DTI;
 }
 
 const MtDTI& uGUIAchievement::cCateInfo::getDTI() const {
     return uGUIAchievement::cCateInfo::DTI;
 }
 
-MtObject* uGUIAchievement::cCateInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIAchievement::cCateInfo;
-}
-
-const MtDTI& uGUIAchievement::cListInfo::getDTI() const {
-    return uGUIAchievement::cListInfo::DTI;
-}
-
-void uGUIAchievement::cListInfo::updateTexLoad() {
-    if (!mIsLoading) {
-        return;
-    }
-    if (mpLoader != nullptr) {
-        mpLoader->update(0.0f);
-        if (mpLoader->isComplete()) {
-            cListItem* pItem = static_cast<cListItem*>(mpItem);
-            if (pItem != nullptr) {
-                if (pItem->mpObjTexRewardIcon != nullptr) {
-                    rTexture* pTex = static_cast<rTexture*>(mpLoader->uGUIBase::cArcLoader::createRes(&mpLoader->mSearchId.mStr[0]));
-                    if (pTex != nullptr) {
-                        pItem->mpObjTexRewardIcon->setReferenceTexture(pTex);
-                        if (pItem->mpObjTexRewardIcon != nullptr) {
-                            pItem->mpObjTexRewardIcon->setVisible(true);
-                        }
-                        pTex->release();
-                    }
-                    mIsLoading = false;
-                } else {
-                    mIsLoading = false;
-                }
-            } else {
-                mIsLoading = false;
-            }
-        }
-    } else {
-        mIsLoading = false;
-    }
-}
-
-MtObject* uGUIAchievement::cListInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIAchievement::cListInfo;
+const MtDTI& uGUIAchievement::cCateItem::getDTI() const {
+    return uGUIAchievement::cCateItem::DTI;
 }
 
 inline uGUIAchievement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStageCtrl::getDTI() const {
-    return cStageCtrl::DTI;
+MtObject* cStageCtrl::Area::MyDTI::newInstance() const {
+    return new (16u) cStageCtrl::Area;
+}
+
+MtObject* cStageCtrl::MyDTI::newInstance() const {
+    return new (16u) cStageCtrl;
 }
 
 cStageCtrl::cStageCtrl() : mPartsDungeonNo(-1), mIsInit(false) {
@@ -97,17 +101,38 @@ cStageCtrl::Area* cStageCtrl::getArea(u32 idx) {
     }
 }
 
-__attribute__((weak)) void cStageCtrl::createCustomArea(rStageCustom* pRes) {
-    DDON_STUB("cStageCtrl::createCustomArea")
-    /* stub */
+void cStageCtrl::createCustomArea(rStageCustom* pRes) {
+    mAreaArray.deleteAll(true);
+    mIsInit = false;
+    if (pRes == nullptr) {
+        return;
+    }
+    rStageCustomParts* pParts = pRes->getParts();
+    if (pParts == nullptr) {
+        return;
+    }
+    s32 depth = 0;
+    for (u32 i = 0; i < pRes->getAreaNum(); i++) {
+        rStageCustom::Area* area = pRes->getArea(i);
+        if (area == nullptr) {
+            continue;
+        }
+        s32 areaNo = area->mAreaNo;
+        s32 groupNo = area->mGroupNo;
+        if (pParts->searchInfo(areaNo) == nullptr) {
+            continue;
+        }
+        Area* pArea = new (16u) Area(areaNo, depth, groupNo);
+        if (pArea != nullptr) {
+            mAreaArray.add(pArea);
+            depth += pParts->getAreaSize(areaNo);
+        }
+    }
+    mIsInit = true;
 }
 
-MtObject* cStageCtrl::MyDTI::newInstance() const {
-    return new (16u) cStageCtrl;
-}
-
-const MtDTI& cStageCtrl::Area::getDTI() const {
-    return cStageCtrl::Area::DTI;
+const MtDTI& cStageCtrl::getDTI() const {
+    return cStageCtrl::DTI;
 }
 
 void cStageCtrl::Area::createProperty(MtPropertyList& s) {
@@ -116,8 +141,8 @@ void cStageCtrl::Area::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
 }
 
-MtObject* cStageCtrl::Area::MyDTI::newInstance() const {
-    return new (16u) cStageCtrl::Area;
+const MtDTI& cStageCtrl::Area::getDTI() const {
+    return cStageCtrl::Area::DTI;
 }
 
 inline cStageCtrl::Area::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

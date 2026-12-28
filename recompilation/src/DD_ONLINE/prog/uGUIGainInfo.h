@@ -118,6 +118,10 @@ inline void uGUIGainInfo::setData1(s32 sData) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIGainInfo::isSleep() {
+    return mIsSleep;
+}
+
 inline MtAllocator* uGUIGainInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGainInfo::DTI);
 }

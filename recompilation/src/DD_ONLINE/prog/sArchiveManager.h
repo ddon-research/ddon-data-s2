@@ -189,12 +189,63 @@ inline sArchiveManager* sArchiveManager::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/rArchive.h"
+#include "../../XFramework/sResource.h"
 
+#include <stdio.h>
 #include <string.h>
+inline bool cLocalFunc::pickFuncAll(cArcLoaderBase* pCheck, cArcLoaderBase* pNow) {
+    if (pCheck->mPickedFlag == cArcLoaderBase::PICK_FLAG_NOPICK) {
+        return false;
+    }
+    if (!pNow) {
+        return true;
+    }
+    return pCheck->mPri > pNow->mPri;
+}
+
+inline bool cLocalFunc::pickFuncOnce(cArcLoaderBase* pCheck, cArcLoaderBase* pNow) {
+    if (!pNow) {
+        return true;
+    }
+    return pCheck->mPri > pNow->mPri;
+}
+
 inline void sArchiveManager::clearAlaFiles() {
     for (u32 i = 0; i < rArchiveListArray::SPLIT_NUM; ++i) {
         mpArchiveListArray[i].releasePtr();
     }
+}
+
+inline void sArchiveManager::clearArcLoaderStack(cArcLoaderBase* pDst) {
+    if (pDst->mHandle != -1) {
+        mArcLoaderStack[pDst->mHandle] = nullptr;
+        mArcLoaderRelease = true;
+        pDst->mHandle = -1;
+    }
+}
+
+inline void sArchiveManager::destroyTicketArchive() {
+    s32 ref_num = mTicket3ReqIndex > static_cast<s32>(MAX_TICKET) ? static_cast<s32>(MAX_TICKET) : mTicket3ReqIndex;
+    for (s32 i = 0; i < ref_num; i++) {
+        cArcLoader<16>* p_stack = mTicket3Stack[i];
+        if (p_stack != nullptr) {
+            p_stack->clear();
+        }
+    }
+    mTicket3UseNum = 0;
+    mTicket3ReqIndex = 0;
+}
+
+inline s32 sArchiveManager::findEnableArcLoaderStack(s32 beginIdx, bool enable) {
+    s32 ref_num = mArcLoaderNum;
+    for (s32 i = beginIdx; i < ref_num; i++) {
+        cArcLoaderBase* p_loader = mArcLoaderStack[i];
+        if ((p_loader != nullptr) == enable) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 inline void sArchiveManager::initArcLoader() {
@@ -214,9 +265,61 @@ inline void sArchiveManager::initTicket() {
     mTicket3Release = false;
 }
 
+inline bool sArchiveManager::isArcLoaderLoadFinish(cArcLoaderBase* pSrc) {
+    if (pSrc->getStateArcLoader() < cArcLoaderBase::STATE_ACTIVE) {
+        return false;
+    }
+    for (u32 req_idx = 0; req_idx < pSrc->mNum; req_idx++) {
+        rArchive* p_arc = pSrc->getArcPtr(req_idx);
+        if (p_arc != nullptr) {
+            if (!p_arc->isUsage() && !p_arc->isFailed() && !p_arc->isCancel()) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 inline void sArchiveManager::loadAlaFileAll() {
     for (u32 i = 0; i < 128; i++) {
         loadAlaFile(i);
+    }
+}
+
+inline rArchive* sArchiveManager::loadArchiveTag(ARC_TAGID tag, u32 mode) {
+    MT_CTSTR p_arc_path = getArchivePath(tag);
+    if (p_arc_path == nullptr) {
+        return nullptr;
+    }
+    MT_CHAR path[64];
+    snprintf(path, sizeof(path), "%s%s", "ps4_rom\\", p_arc_path);
+    return static_cast<rArchive*>(sResource::getInstance()->create(rArchive::DTI, path, mode));
+}
+
+inline cArcLoaderBase* sArchiveManager::pickArcLoader(sArchiveManager::PickArcLoaderFunc func) {
+    u32 arc_loader_num = mArcLoaderNum;
+    cArcLoaderBase* p_ret = nullptr;
+    for (u32 i = 0; i < arc_loader_num; i++) {
+        cArcLoaderBase* p_tmp = mArcLoaderStack[i];
+        if ((*func)(p_tmp, p_ret)) {
+            p_ret = p_tmp;
+        }
+    }
+    if (p_ret) {
+        p_ret->mPickedFlag = cArcLoaderBase::PICK_FLAG_NOPICK;
+    }
+    return p_ret;
+}
+
+inline void sArchiveManager::pickArcLoaderInit() {
+    u32 arc_loader_num = mArcLoaderNum;
+    for (u32 i = 0; i < arc_loader_num; i++) {
+        cArcLoaderBase* p_tmp = mArcLoaderStack[i];
+        if (p_tmp->getStateArcLoader() >= cArcLoaderBase::STATE_ACTIVE) {
+            p_tmp->onPickedFlag();
+        } else {
+            p_tmp->offPickedFlag();
+        }
     }
 }
 

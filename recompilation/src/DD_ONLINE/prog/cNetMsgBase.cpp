@@ -17,6 +17,7 @@
 #include "../../XFramework/cRemoteCall.h"
 #include "../../generated/shared/nGUIExt.constants.h"
 #include "../../generated/shared/nGUIItem.constants.h"
+#include "nLayout.h"
 #include "nNetMsgData.h"
 #include "../../XFramework/nNetworkCoder.h"
 #include "../../generated/shared/nSound.constants.h"
@@ -26,36 +27,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetMsg::cCoder::getDTI() const {
-    return nNetMsg::cCoder::DTI;
+MtObject* nNetMsg::cNetMsgBase::MyDTI::newInstance() const {
+    return nullptr;
 }
 
-nNetMsg::cCoder::~cCoder() {
-    if (mpCod == nullptr) {
-        return;
-    }
-    delete mpCod;
-    mpCod = nullptr;
+MtObject* nNetMsg::cNetMsgReceiveInfo::MyDTI::newInstance() const {
+    return new (16u) nNetMsg::cNetMsgReceiveInfo;
 }
 
 MtObject* nNetMsg::cCoder::MyDTI::newInstance() const {
     return new (16u) ::nNetMsg::cCoder;
 }
 
-const MtDTI& nNetMsg::cDecoder::getDTI() const {
-    return nNetMsg::cDecoder::DTI;
+MtObject* nNetMsg::cDecoder::MyDTI::newInstance() const {
+    return new (16u) ::nNetMsg::cDecoder;
 }
 
 void* nNetMsg::cDecoder::operator new(size_t sz, u32 align) {
     return ::nNetMsg::cDecoder::getAllocator()->memAlloc(sz, align, ::nNetMsg::cDecoder::DTI.getID());
 }
 
-MtObject* nNetMsg::cDecoder::MyDTI::newInstance() const {
-    return new (16u) ::nNetMsg::cDecoder;
-}
-
-const MtDTI& nNetMsg::cNetMsgBase::getDTI() const {
-    return nNetMsg::cNetMsgBase::DTI;
+void nNetMsg::cNetMsgReceiveInfo::createProperty(MtPropertyList& s) {
+    this->::MtNetObject::createProperty(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mQuat", &mQuat, 0u, 0u);
 }
 
 nNetMsg::cNetMsgBase::cNetMsgBase() {
@@ -73,9 +68,65 @@ nNetMsg::cNetMsgBase::~cNetMsgBase() {
     mpStream = nullptr;
 }
 
-__attribute__((weak)) nNetMsg::cNetMsgBase* nNetMsg::cNetMsgBase::createNetMsg(u32 msgId, nNetBase::cNetBase* pNetMsg) {
-    DDON_STUB("nNetMsg::cNetMsgBase::createNetMsg")
-    return nullptr;
+nNetMsg::cCoder::~cCoder() {
+    if (mpCod == nullptr) {
+        return;
+    }
+    delete mpCod;
+    mpCod = nullptr;
+}
+
+nNetMsg::cNetMsgBase* nNetMsg::cNetMsgBase::createNetMsg(u32 msgId, nNetBase::cNetBase* pNetMsg) {
+    const MtDTI* pDti;
+    nNetMsg::cNetMsgBase* pMsg = nullptr;
+    u32 id = (static_cast<u8>(msgId >> 24) << 24) + (static_cast<u8>(msgId >> 16) << 16) + (static_cast<u8>(msgId >> 8) << 8);
+    pDti = MtDTI::from(id);
+    if (pDti != nullptr) {
+        MtObject* pMtObject = pDti->newInstance();
+        if (pMtObject != nullptr) {
+            pMsg = static_cast<nNetMsg::cNetMsgBase*>(pMtObject->cast(nNetMsg::cNetMsgBase::DTI));
+            if (pMsg != nullptr) {
+                pMsg->mpNetBase = pNetMsg;
+                pMsg->setMsgGroup(static_cast<u8>(msgId >> 24));
+                pMsg->setMsgId(static_cast<u8>(msgId));
+                switch (static_cast<u8>(msgId >> 24)) {
+                    case 64: {
+                        bool isPl = false;
+                        if (pNetMsg != nullptr) {
+                            isPl = sContextManager::getInstance()->isPlayerRPCID(pNetMsg->getRpcId());
+                        }
+                        if (isPl) {
+                            pMsg->setSessionInstanceIndex(2);
+                        } else {
+                            pMsg->setSessionInstanceIndex(0);
+                        }
+                        break;
+                    }
+                    case 65:
+                        switch (static_cast<u8>(msgId >> 16)) {
+                            case 0:
+                                switch (static_cast<u8>(msgId)) {
+                                    case 1:
+                                        pMsg->setSessionInstanceIndex(2);
+                                        break;
+                                    default:
+                                        pMsg->setSessionInstanceIndex(0);
+                                        break;
+                                }
+                                break;
+                            case 1:
+                                pMsg->setSessionInstanceIndex(0);
+                                break;
+                        }
+                        break;
+                    default:
+                        pMsg->setSessionInstanceIndex(0);
+                        break;
+                }
+            }
+        }
+    }
+    return pMsg;
 }
 
 bool nNetMsg::cNetMsgBase::sendMessageCore() {
@@ -97,22 +148,18 @@ bool nNetMsg::cNetMsgBase::receiveMessageCore() {
 }
 
 void nNetMsg::cNetMsgBase::pushUniqueId(u32 uniqueId) {
-    // Approximate from the ELF
-    if ((uniqueId & 7u) == 1) {
-        cContextInstHm* pInst = ::sContextManager::getInstance()->getContextPlayerIndex((uniqueId >> 4) & 0xFFFFFu, true);
-        if (pInst != nullptr) {
-            if (::sContextManager::getInstance()->isPartyMember(pInst)) {
-                s32 t0 = ::cContextInterface::getMemberIndex(pInst);
-                mCod.mpCod->writeU32(static_cast<u32>((static_cast<s32>(static_cast<unsigned int>(t0) * 16) & 0xFFFFF0) | -2147483647));
-            } else {
-                mCod.mpCod->writeU32(0x80000FF1u);
-            }
+    // workaround
+    nLayout::stUniqueID* pUid = reinterpret_cast<nLayout::stUniqueID*>(&uniqueId);
+    if (pUid->mKind == nLayout::U_PL) {
+        cContextInstHm* pInst = sContextManager::getInstance()->getContextPlayerIndex(pUid->mMemberIndex, true);
+        if (pInst != nullptr && sContextManager::getInstance()->isPartyMember(pInst)) {
+            nLayout::stUniqueID sendId(nLayout::U_PL, cContextInterface::getMemberIndex(pInst), false);
+            uniqueId = sendId.mUniqueId;
         } else {
-            mCod.mpCod->writeU32(0x80000FF1u);
+            uniqueId = 0x80000FF1;
         }
-    } else {
-        mCod.mpCod->writeU32(uniqueId);
     }
+    push(uniqueId);
 }
 
 u32 nNetMsg::cNetMsgBase::popUniqueId(u32 uniqueId) {
@@ -123,23 +170,20 @@ u32 nNetMsg::cNetMsgBase::popUniqueId(u32 uniqueId) {
     }
 }
 
-MtObject* nNetMsg::cNetMsgBase::MyDTI::newInstance() const {
-    return nullptr;
-}
-
 const MtDTI& nNetMsg::cNetMsgReceiveInfo::getDTI() const {
     return nNetMsg::cNetMsgReceiveInfo::DTI;
 }
 
-void nNetMsg::cNetMsgReceiveInfo::createProperty(MtPropertyList& s) {
-    this->::MtNetObject::createProperty(s);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "mQuat", &mQuat, 0u, 0u);
+const MtDTI& nNetMsg::cNetMsgBase::getDTI() const {
+    return nNetMsg::cNetMsgBase::DTI;
 }
 
-__attribute__((weak)) MtObject* nNetMsg::cNetMsgReceiveInfo::MyDTI::newInstance() const {
-    DDON_STUB("nNetMsg::cNetMsgReceiveInfo::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& nNetMsg::cCoder::getDTI() const {
+    return nNetMsg::cCoder::DTI;
+}
+
+const MtDTI& nNetMsg::cDecoder::getDTI() const {
+    return nNetMsg::cDecoder::DTI;
 }
 
 inline nNetMsg::cNetMsgBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

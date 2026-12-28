@@ -132,12 +132,36 @@ inline nCaplink::ResourceUserIconUploadReqCtx::ResourceUserIconUploadReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void nCaplink::ResourceUserIconUploadAns::setIconId(s32 icon_id) {
+    mIconId = icon_id;
+}
+
+inline void nCaplink::ResourceUserIconUploadAns::setIconUrl(MT_CTSTR icon_url) {
+    mIconUrl = icon_url;
+}
+
+inline void nCaplink::ResourceUserIconUploadAns::setIcon_s_Id(s32 icon_s_id) {
+    mIcon_s_Id = icon_s_id;
+}
+
+inline void nCaplink::ResourceUserIconUploadAns::setIcon_s_Url(MT_CTSTR icon_s_url) {
+    mIcon_s_Url = icon_s_url;
+}
+
 inline void nCaplink::ResourceUserIconUploadReqCtx::setIconUrl(MT_CTSTR icon_url) {
     mIconUrl = icon_url;
 }
 
 inline void nCaplink::ResourceUserIconUploadReqCtx::setIcon_s_Url(MT_CTSTR icon_s_url) {
     mIcon_s_Url = icon_s_url;
+}
+
+inline nCaplink::ResourceUserIconUploadReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ResourceUserIconUploadReqCtx::JsonParser::setParent(nCaplink::ResourceUserIconUploadReqCtx* parent) {
+    mpParent = parent;
 }
 
 inline void* nCaplink::ResourceUserIconUploadReqCtx::operator new(size_t sz, u32 align) {

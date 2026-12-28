@@ -487,6 +487,21 @@ inline void* cEmActTraceBase::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rMotionParam.h"
+#include "uEnemy.h"
+
+inline bool cEmActBase::isMotionAttrContinue(u32 motNo) {
+    bool result = false;
+    const u32 bank = (motNo >> 8) & 0xF;
+    rMotionParam* prMotParam = mpEnemy->getMotionParam(bank);
+    if (prMotParam != nullptr) {
+        cMotionParam* pParam = prMotParam->getData(motNo & 0xFF);
+        if (pParam != nullptr) {
+            result = pParam->mIsContinue;
+        }
+    }
+    return result;
+}
 
 inline void* cEmActAttackBase::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cEmActAttackBase::DTI)->memAlloc(sz, align, ::cEmActAttackBase::DTI.::MtDTI::getID());

@@ -233,10 +233,12 @@ class uGUIClanScoutEntry;
 class uGUIClanSearch;
 class uGUIClanSearchFilter;
 class uGUIClanStatus;
+class uGUIClanStatusBase;
 class uGUICommunityList;
 class uGUIEmblemEdit;
 class uGUIEntryBoard;
 class uGUIEntryBoardInfo;
+class uGUIEntryBoardPopRecruit;
 class uGUIEntryBoardRecruit;
 class uGUIEntryBoardSearch;
 class uGUIFreeGroupChat;
@@ -250,7 +252,9 @@ class uGUIOption;
 class uGUIPartyList;
 class uGUIPawnReview;
 class uGUIPopPartyList;
+class uGUIPopPartyMember;
 class uGUIPopPawnList;
+class uGUIPopPawnPoint;
 class uGUIPopPlayerSearch;
 class uGUIPopProfile;
 class uGUIPopRimStone;
@@ -288,6 +292,7 @@ class sMenu : public cSystem
     friend class cMenuCreateClan;
     friend class cMenuEntryBoardItem;
     friend class cMenuEntryBoardMember;
+    friend class cMenuFriendList;
     friend class cMenuGetCharacterName;
     friend class cMenuKeyConfig;
     friend class cMenuLostPawnList;
@@ -326,10 +331,12 @@ class sMenu : public cSystem
     friend class uGUIClanSearch;
     friend class uGUIClanSearchFilter;
     friend class uGUIClanStatus;
+    friend class uGUIClanStatusBase;
     friend class uGUICommunityList;
     friend class uGUIEmblemEdit;
     friend class uGUIEntryBoard;
     friend class uGUIEntryBoardInfo;
+    friend class uGUIEntryBoardPopRecruit;
     friend class uGUIEntryBoardRecruit;
     friend class uGUIEntryBoardSearch;
     friend class uGUIFreeGroupChat;
@@ -343,7 +350,9 @@ class sMenu : public cSystem
     friend class uGUIPartyList;
     friend class uGUIPawnReview;
     friend class uGUIPopPartyList;
+    friend class uGUIPopPartyMember;
     friend class uGUIPopPawnList;
+    friend class uGUIPopPawnPoint;
     friend class uGUIPopPlayerSearch;
     friend class uGUIPopProfile;
     friend class uGUIPopRimStone;
@@ -1129,8 +1138,46 @@ inline cMenuKeyConfigCopyCategory* sMenu::getMenuKeyConfigCopyCategory() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cMenuGetCraftRecipeToServer* sMenu::getGetCraftRecipeToServer() {
+    // unproven
+    return&mMenuGetCraftRecipeToServer;
+}
+
+inline cMenuCharacterList* sMenu::getMenuCharacterList() {
+    return &mCharacterList;
+}
+
+inline cMenuClanApplyList* sMenu::getMenuClanApplyList() {
+    return &mMenuClanApplyList;
+}
+
+inline cMenuClanApplyManager* sMenu::getMenuClanApplyManager() {
+    return &mClanApplyManager;
+}
+
+inline cMenuClanInfoManager* sMenu::getMenuClanInfoManager() {
+    return &mClanInfoManager;
+}
+
 inline cMenuClanMemberList* sMenu::getMenuClanMemberList() {
     return &mMenuClanMemberList;
+}
+
+inline cMenuContentsExecutor* sMenu::getMenuContentsExecutor() {
+    return &mMenuContentsExecutor;
+}
+
+inline cMenuCraftProcessMenu* sMenu::getMenuCraftProcessMenu() {
+    return&mMenuCraftProcessMenu;
+}
+
+inline cMenuCraftSupportList* sMenu::getMenuCraftSupportList() {
+    // unproven
+    return&mMenuCraftSupportList;
+}
+
+inline cMenuCreateGameSession* sMenu::getMenuCreateGameSession() {
+    return &mCreateGameSession;
 }
 
 inline cMenuDispStatus* sMenu::getMenuDispStatus() {
@@ -1142,6 +1189,38 @@ inline cMenuEntryBoardItem* sMenu::getMenuEntryBoardItem() {
     return &mMenuEntryBoardItem;
 }
 
+inline cMenuEntryBoardItemList* sMenu::getMenuEntryBoardItemList() {
+    return &mMenuEntryBoardItemList;
+}
+
+inline cMenuEntryBoardRecruit* sMenu::getMenuEntryBoardRecruit() {
+    return &mMenuEntryBoardRecruit;
+}
+
+inline cMenuGetEntryBoardItem* sMenu::getMenuGetEntryBoardItem() {
+    return &mMenuGetEntryBoardItem;
+}
+
+inline cMenuGetItemBaggageListToServer* sMenu::getMenuGetItemBaggageListToServer() {
+    return&mMenuGetItemBaggageListToServer;
+}
+
+inline cMenuGroupChatMemberList* sMenu::getMenuGroupChatMemberList() {
+    return &mMenuGroupChatMemberList;
+}
+
+inline cMenuKeyJobLink* sMenu::getMenuKeyJobLink() {
+    return &mMenuKeyJobLink;
+}
+
+inline cMenuMailCreate* sMenu::getMenuMailCreate() {
+    return &mMenuMailCreate;
+}
+
+inline cMenuMatchingProfile* sMenu::getMenuMatchingProfile() {
+    return &mMatchingProfile;
+}
+
 inline cMenuMyPawnList* sMenu::getMenuMyPawnList() {
     return &mMyPawnList;
 }
@@ -1150,17 +1229,42 @@ inline cMenuOnlineShop* sMenu::getMenuOnlineShop() {
     return &mMenuOnlineShop;
 }
 
+inline cMenuPartyList* sMenu::getMenuPartyList() {
+    return &mPartyList;
+}
+
 inline cMenuPartyManager* sMenu::getMenuPartyManager() {
     // unproven
     return &mPartyManager;
+}
+
+inline cMenuPartyMemberList* sMenu::getMenuPartyMemberList() {
+    // unproven
+    return &mPartyMemberList;
+}
+
+inline cMenuPartyReq* sMenu::getMenuPartyReq() {
+    return &mPartyReq;
 }
 
 inline cMenuPawnManager* sMenu::getMenuPawnManager() {
     return &mPawnManager;
 }
 
+inline cMenuPawnRevive* sMenu::getMenuPawnRevive() {
+    return &mPawnRevive;
+}
+
 inline cMenuQuickMatch* sMenu::getMenuQuickMatch() {
     return &mQuickMatch;
+}
+
+inline cMenuQuickMatchCancel* sMenu::getMenuQuickMatchCancel() {
+    return &mQuickMatchCancel;
+}
+
+inline cMenuQuickMatchSelect* sMenu::getMenuQuickMatchSelect() {
+    return &mQuickMatchSelect;
 }
 
 inline cMenuRentalPawnList* sMenu::getMenuRentalPawnList() {
@@ -1171,12 +1275,20 @@ inline cMenuSearchFilter* sMenu::getMenuSearchFilter() {
     return &mSearchFilter;
 }
 
+inline cMenuSetJob* sMenu::getMenuSetJob() {
+    return &mMenuSetJob;
+}
+
 inline cMenuSubMenu* sMenu::getMenuSubMenu() {
     return &mMenuSubMenu;
 }
 
 inline cMenuTreasuresLot* sMenu::getMenuTreasuresLot() {
     return &mMenuTreasuresLot;
+}
+
+inline cMenuUpdateCommunityList* sMenu::getMenuUpdateCommunityList() {
+    return &mMenuUpdateCommunityList;
 }
 
 inline MtAllocator* sMenu::getAllocator() {

@@ -441,6 +441,11 @@ inline CDataEventAchievementData::CDataEventAchievementData() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataAchieveRewardCommon::CDataAchieveRewardCommon(u8 in_Type, u32 in_RewardId) {
+    m_ucType = in_Type;
+    m_unRewardId = in_RewardId;
+}
+
 inline MtAllocator* CDataAchieveCategoryStatus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAchieveCategoryStatus::DTI);
 }

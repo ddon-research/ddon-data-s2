@@ -15,8 +15,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rMapSpotStageList::getDTI() const {
-    return rMapSpotStageList::DTI;
+MtObject* rMapSpotStageList::Data::MyDTI::newInstance() const {
+    return new (16u) rMapSpotStageList::Data;
+}
+
+void rMapSpotStageList::Data::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
+}
+
+MtUI* rMapSpotStageList::Data::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* rMapSpotStageList::MyDTI::newInstance() const {
+    return new (16u) rMapSpotStageList;
 }
 
 rMapSpotStageList::~rMapSpotStageList() {
@@ -30,14 +42,6 @@ rMapSpotStageList::~rMapSpotStageList() {
     MtMemoryAllocator::getAllocator(rMapSpotStageList::DTI)->memFree(static_cast<void*>(mpArray));
     mpArray = nullptr;
     mArrayNum = 0;
-}
-
-MT_CTSTR rMapSpotStageList::getExt() const {
-    return "msl";
-}
-
-MT_CTSTR rMapSpotStageList::getName() const {
-    return "rMapSpotStageList";
 }
 
 bool rMapSpotStageList::load(MtStream& in) {
@@ -60,32 +64,28 @@ bool rMapSpotStageList::load(MtStream& in) {
     return true;
 }
 
+const MtDTI& rMapSpotStageList::Data::getDTI() const {
+    return rMapSpotStageList::Data::DTI;
+}
+
+const MtDTI& rMapSpotStageList::getDTI() const {
+    return rMapSpotStageList::DTI;
+}
+
+MT_CTSTR rMapSpotStageList::getExt() const {
+    return "msl";
+}
+
+MT_CTSTR rMapSpotStageList::getName() const {
+    return "rMapSpotStageList";
+}
+
 rMapSpotStageList::Data* rMapSpotStageList::getData(u32 index) const {
     return &mpArray[index];
 }
 
 u32 rMapSpotStageList::getDataNum() const {
     return mArrayNum;
-}
-
-MtObject* rMapSpotStageList::MyDTI::newInstance() const {
-    return new (16u) rMapSpotStageList;
-}
-
-const MtDTI& rMapSpotStageList::Data::getDTI() const {
-    return rMapSpotStageList::Data::DTI;
-}
-
-void rMapSpotStageList::Data::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
-}
-
-MtUI* rMapSpotStageList::Data::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* rMapSpotStageList::Data::MyDTI::newInstance() const {
-    return new (16u) rMapSpotStageList::Data;
 }
 
 inline rMapSpotStageList::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

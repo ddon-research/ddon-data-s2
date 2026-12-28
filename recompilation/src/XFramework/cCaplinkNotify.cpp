@@ -17,27 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::NotifyAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mContentTotal = 0;
-    mContentUpdate = 0;
-    mResourcePresetTotal = 0;
-    mResourcePresetUpdate = 0;
-    mProfileUpdate = 0;
-    mStampUpdate = 0;
-    mStampTotal = 0;
-    mLastPostId = 0;
-    mAppNotifyTotal = 0;
-    mTagTotal = 0;
-    mContentInviteTotal = 0;
-    mFriendTagFreeTotal = 0;
-    mFriendRequestReceiveTotal = 0;
-    mFriendTotal = 0;
-    mFriendTagContentTotal = 0;
-}
+inline nCaplink::NotifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::NotifyReqCtx::getDTI() const {
-    return nCaplink::NotifyReqCtx::DTI;
+nCaplink::NotifyReqCtx::MyDTI nCaplink::NotifyReqCtx::DTI("NotifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 264ul, 0u, 0u);
+
+MtObject* nCaplink::NotifyReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::NotifyReqCtx;
 }
 
 void* nCaplink::NotifyReqCtx::operator new(size_t sz, u32 align) {
@@ -140,17 +125,89 @@ void nCaplink::NotifyReqCtx::update() {
     }
 }
 
-__attribute__((weak)) void nCaplink::NotifyReqCtx::request() {
-    DDON_STUB("nCaplink::NotifyReqCtx::request")
-    /* stub */
-}
-
-inline nCaplink::NotifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::NotifyReqCtx::MyDTI nCaplink::NotifyReqCtx::DTI("NotifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 264ul, 0u, 0u);
-
-MtObject* nCaplink::NotifyReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::NotifyReqCtx;
+void nCaplink::NotifyReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        MtString tmp;
+        if (mFriendFromDatetime.length() != 0) {
+            data += tmp.format("friend_from_datetime=%s", mFriendFromDatetime.ptr());
+            index_num++;
+        }
+        if (mFriendTagContentFromDatetime.length() != 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("friend_tag_content_from_datetime=%s", mFriendTagContentFromDatetime.ptr());
+            index_num++;
+        }
+        if (mFriendTagFreeFromDatetime.length() != 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("friend_tag_free_from_datetime=%s", mFriendTagFreeFromDatetime.ptr());
+            index_num++;
+        }
+        if (mFriendRequestReceiveFromDatetime.length() != 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("friend_request_receive_from_datetime=%s", mFriendRequestReceiveFromDatetime.ptr());
+            index_num++;
+        }
+        if (mTagFromDatetime.length() != 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("tag_from_datetime=%s", mTagFromDatetime.ptr());
+            index_num++;
+        }
+        if (mContentInviteFromDatetime.length() != 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("content_invite_from_datetime=%s", mContentInviteFromDatetime.ptr());
+            index_num++;
+        }
+        if (mStampFromDatetime.length() != 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("stamp_from_datetime=%s", mStampFromDatetime.ptr());
+            index_num++;
+        }
+        if (mContentFromDatetime.length() != 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("content_from_datetime=%s", mContentFromDatetime.ptr());
+            index_num++;
+        }
+        if (mResourcePresetFromDatetime.length() != 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("resource_preset_from_datetime=%s", mResourcePresetFromDatetime.ptr());
+            index_num++;
+        }
+        if (mProfileFromDatetime.length() != 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("profile_from_datetime=%s", mProfileFromDatetime.ptr());
+            index_num++;
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/notify", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::NotifyAns* pListener = static_cast<nCaplink::NotifyAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 void nCaplink::NotifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -654,5 +711,28 @@ void nCaplink::NotifyReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::NotifyReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::NotifyReqCtx::getDTI() const {
+    return nCaplink::NotifyReqCtx::DTI;
+}
+
+void nCaplink::NotifyAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mContentTotal = 0;
+    mContentUpdate = 0;
+    mResourcePresetTotal = 0;
+    mResourcePresetUpdate = 0;
+    mProfileUpdate = 0;
+    mStampUpdate = 0;
+    mStampTotal = 0;
+    mLastPostId = 0;
+    mAppNotifyTotal = 0;
+    mTagTotal = 0;
+    mContentInviteTotal = 0;
+    mFriendTagFreeTotal = 0;
+    mFriendRequestReceiveTotal = 0;
+    mFriendTotal = 0;
+    mFriendTagContentTotal = 0;
 }
 

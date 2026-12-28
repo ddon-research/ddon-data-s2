@@ -613,8 +613,24 @@ inline const MtOBB& uBaseModel::getBoundingBox() const {
     return mBoundingBox;
 }
 
+inline const MtSphere& uBaseModel::getBoundingSphere() const {
+    return mBoundingSphere;
+}
+
 __attribute__((used)) inline bool uBaseModel::isPartsDisp(u32 no) const {
     return (mPartsDisp[no >> 5] & (1 << (no & 31))) != 0;
+}
+
+inline void uBaseModel::norViewDraw(u32 f) {
+    // unproven
+    mViewDrawNew &= ~f;
+    mViewDrawUpdate = 1;
+}
+
+inline void uBaseModel::orViewDraw(u32 f) {
+    // unproven
+    mViewDrawNew |= f;
+    mViewDrawUpdate = 1;
 }
 
 inline void uBaseModel::requestCommandCacheOff() {
@@ -628,6 +644,10 @@ inline void uBaseModel::setFromTextureCalcTangent(bool isEnable) {
 inline void uBaseModel::setLightGroup(u32 group) {
     // unproven
     mLightGroup = group;
+}
+
+inline void uBaseModel::setMaterialIndexDirect(bool isEnable) {
+    mMaterialIndexDirect = isEnable;
 }
 
 __attribute__((used)) inline void uBaseModel::setMaxLightNum(u32 n) {
@@ -656,6 +676,11 @@ inline void uBaseModel::setRCNEnable(bool isEnable) {
 
 inline void uBaseModel::setTransparency(f32 v) {
     mTransparency = v;
+}
+
+__attribute__((used)) inline void uBaseModel::setup() {
+    this->cUnit::setup();
+    mMaxLightNum = getHitLightToModel();
 }
 
 inline void uBaseModel::operator delete(void* p_addr) {

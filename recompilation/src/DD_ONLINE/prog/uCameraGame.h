@@ -965,9 +965,6 @@ inline void* cCamExParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cCamExParam::cCamExParam() : mType(static_cast<nCameraGame::CAMERA_TYPE>(0)), mRelVer(0), mPriority(1), mConditionFlag(0u), mConditionPlDist(0.0f), mConditionCamDist(0.0f), mQuakeNo(-1), mIsWaitCameraEnd(false), mEnableFrame(-1.0f), mCantReqFrame(-1.0f), mRequestGroup(-1), mCantReqGroupBit(0u), mCangReqFrameGroup(0.0f), mCameraTarget(static_cast<nCameraGame::TARGET_TYPE>(0)), mGroup(0u), mId(0u), mTargetJoint(-1), mDistance(350.0f), mHeight(120.0f), mOffsetX(0.0f), mOffsetZ(0.0f), mFov(50.0f), mRoll(0.0f), mCtrlOption(0u), mAngLimitXMin(-45.0f), mAngLimitXMax(30.0f), mCtrlCurve(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f), mInterCamRate(0.3f), mMargin(5.0f, 5.0f, 5.0f), mMarginAdjPow(0.4f), mStartInterType(static_cast<cCamInterPreset::INTER_TYPE>(0)), mStartFrameType(static_cast<cCamInterPreset::FRAME_TYPE>(0)), mStartInterFrame(30.0f), mStartInterCurve(0.0f, 0.0f, 0.25f, 0.15625f, 0.5f, 0.5f, 0.75f, 0.84375f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f), mEndInterType(static_cast<cCamInterPreset::INTER_TYPE>(0)), mEndFrameType(static_cast<cCamInterPreset::FRAME_TYPE>(0)), mEndInterCurve(0.0f, 0.0f, 0.25f, 0.15625f, 0.5f, 0.5f, 0.75f, 0.84375f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f), mEndInterFrame(30.0f), mDofFilterFlag(0u), mDOFFilterNearBlurLimit(0.0f), mDOFFilterFarBlurLimit(0.0f), mDOFFilterNear(0.0f), mDOFFilterFar(200000.0f), mDOFFilterFocal(1000.0f), mDOFFilterGradateColor(1.0f, 1.0f, 1.0f), mprCameraParamList(nullptr), mCameraParamListIndex(0u), mScrAdjustType(static_cast<cCamExParam::SCR_ADJST_TYPE>(0)), mScrAdjustFlag(255u), mScrAdjustHeight(0.0f), mIsKeepAngle(true), mKeepAngleType(static_cast<cCamExParam::KEEP_ANGLE_TYPE>(0)), mKeepTargetPos(0.0f, 0.0f, 0.0f), mSysFlag(0u) {
-}
-
 inline cCamExParam::~cCamExParam() {
 }
 
@@ -1154,12 +1151,30 @@ inline void uCameraGame::setInvalidPresetInter() {
 #include "uDDOModel.h"
 #include "../../XFramework/uFilter.h"
 
+inline cCamExParam::cCamExParam() : mType(static_cast<nCameraGame::CAMERA_TYPE>(0)), mRelVer(0), mPriority(1), mConditionFlag(0u), mConditionPlDist(0.0f), mConditionCamDist(0.0f), mQuakeNo(-1), mIsWaitCameraEnd(false), mEnableFrame(-1.0f), mCantReqFrame(-1.0f), mRequestGroup(-1), mCantReqGroupBit(0u), mCangReqFrameGroup(0.0f), mCameraTarget(static_cast<nCameraGame::TARGET_TYPE>(0)), mGroup(0u), mId(0u), mTargetJoint(-1), mDistance(350.0f), mHeight(120.0f), mOffsetX(0.0f), mOffsetZ(0.0f), mFov(50.0f), mRoll(0.0f), mCtrlOption(0u), mAngLimitXMin(-45.0f), mAngLimitXMax(30.0f), mCtrlCurve(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f), mInterCamRate(0.3f), mMargin(5.0f, 5.0f, 5.0f), mMarginAdjPow(0.4f), mStartInterType(static_cast<cCamInterPreset::INTER_TYPE>(0)), mStartFrameType(static_cast<cCamInterPreset::FRAME_TYPE>(0)), mStartInterFrame(30.0f), mStartInterCurve(0.0f, 0.0f, 0.25f, 0.15625f, 0.5f, 0.5f, 0.75f, 0.84375f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f), mEndInterType(static_cast<cCamInterPreset::INTER_TYPE>(0)), mEndFrameType(static_cast<cCamInterPreset::FRAME_TYPE>(0)), mEndInterCurve(0.0f, 0.0f, 0.25f, 0.15625f, 0.5f, 0.5f, 0.75f, 0.84375f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f), mEndInterFrame(30.0f), mDofFilterFlag(0u), mDOFFilterNearBlurLimit(0.0f), mDOFFilterFarBlurLimit(0.0f), mDOFFilterNear(0.0f), mDOFFilterFar(200000.0f), mDOFFilterFocal(1000.0f), mDOFFilterGradateColor(1.0f, 1.0f, 1.0f), mprCameraParamList(nullptr), mCameraParamListIndex(0u), mScrAdjustType(static_cast<cCamExParam::SCR_ADJST_TYPE>(0)), mScrAdjustFlag(255u), mScrAdjustHeight(0.0f), mIsKeepAngle(true), mKeepAngleType(static_cast<cCamExParam::KEEP_ANGLE_TYPE>(0)), mKeepTargetPos(0.0f), mSysFlag(0u) {
+}
+
+inline MtAllocator* cCamExParamSdr::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cCamExParamSdr::DTI);
+}
+
 inline const cCamExParamSdr::cSdrParam* cCamExParamSdr::getSdrParam(u32 index) const {
     return static_cast<const cSdrParam*>(mSdrParamArray.at(index));
 }
 
 inline u32 cCamExParamSdr::getSdrParamNum() const {
     return mSdrParamArray.mLength;
+}
+
+inline MtAllocator* cCamExParamTarget::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cCamExParamTarget::DTI);
+}
+
+inline void* cCamExParamTarget::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::cCamExParamTarget::DTI.::MtDTI::getID());
 }
 
 inline f32 cCamImpBase::getCameraWorkRate() const {
@@ -1180,6 +1195,14 @@ inline void cCamImpBase::initInterParam(f32 camSpring, f32 tarSpring) {
 inline void cCamImpBase::initInterSpring(f32 camSpring, f32 tarSpring) {
     mIsInterporate = true;
     mpC->initInterSpring(camSpring, tarSpring);
+}
+
+inline bool cCamImpBase::isActEnd() const {
+    return mIsActEnd;
+}
+
+inline bool cCamImpBase::isEndWithAnm() const {
+    return mIsEndWithAnm;
 }
 
 inline void cCamImpBase::setParam(const cCamExParam* pParam) {
@@ -1213,12 +1236,27 @@ inline void cCamInterPreset::end() {
     mTimer = mTimeMax;
 }
 
+inline f32 cCamInterPreset::getInterRate() const {
+    if (mTimeMax > 1.1920929e-07f) {
+        return mTimer / mTimeMax;
+    }
+    return 1.0f;
+}
+
 inline bool cCamInterPreset::isEnd() const {
     return mTimer >= mTimeMax;
 }
 
 inline cCamInterPreset::~cCamInterPreset() {
     // unproven
+}
+
+inline const uCoord* nCameraGame::cTemplateParam::getTempTargetA() const {
+    return getTempTarget(mUnitTypeA, mTargetGroup_A, mTargetID_A);
+}
+
+inline const uCoord* nCameraGame::cTemplateParam::getTempTargetB() const {
+    return getTempTarget(mUnitTypeB, mTargetGroup_B, mTargetID_B);
 }
 
 inline void uCameraGame::endInterporate() {
@@ -1238,8 +1276,34 @@ inline void uCameraGame::forceAdjust() {
     mInterCamDist.setVelocity(0.0f);
 }
 
+inline f32 uCameraGame::getAngX() const {
+    return mAngX;
+}
+
+inline const cCamExParam* uCameraGame::getCamExParam() const {
+    return mpRequestParam;
+}
+
+inline const MtVector3& uCameraGame::getCameraPosOld() const {
+    return mCameraPosOld;
+}
+
 inline const MtVector3& uCameraGame::getIdealPosTar() const {
     return mIdealPosTar;
+}
+
+inline f32 uCameraGame::getInterRate() const {
+    return mInterPreset.getInterRate();
+}
+
+inline f32 uCameraGame::getRotSpeedSclX() const {
+    // unproven
+    return this->mRotSpeedSclX;
+}
+
+inline f32 uCameraGame::getRotSpeedSclY() const {
+    // unproven
+    return this->mRotSpeedSclY;
 }
 
 inline const nCameraGame::cTemplateParam* uCameraGame::getTemplateParam() {
@@ -1250,8 +1314,20 @@ inline bool uCameraGame::isAngInterEnd() {
     return mInterAng.isEnd();
 }
 
+inline bool uCameraGame::isCtrlRevX() const {
+    return this->mIsRevX;
+}
+
+inline bool uCameraGame::isCtrlRevY() const {
+    return this->mIsRevY;
+}
+
 inline bool uCameraGame::isInter() const {
     return !mInterPreset.isEnd();
+}
+
+inline bool uCameraGame::isPlTarCamOldCamera() const {
+    return mIsPlTarCamOldCamera;
 }
 
 inline bool uCameraGame::isPresetInterEnd() {

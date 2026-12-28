@@ -32,6 +32,8 @@ class MtVector4;
 class cBakeModelEx;
 class cConeVolume;
 class cInstancingCulling;
+class cLightVolumePolyhedron;
+class cParticleNodeInfinite;
 class cPrim;
 class cSphereVolume;
 class cSwingModel;
@@ -58,6 +60,7 @@ namespace nDraw { struct TECHNIQUE; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
 namespace nGUI { class Draw; }
+namespace nGraphComponent { class Filter; }
 class sBrowser;
 class sCamera;
 class sGpuParticle;
@@ -65,30 +68,44 @@ class sPrimitive;
 class sRender;
 class sScene;
 class sShadow;
+class sUnit;
 class uBaseModel;
 class uBloomFilter;
 class uColorCorrectFilter;
 class uDDOModel;
 class uEffect;
 class uEffect2D;
+class uEnvMap;
 class uFilter;
 class uFog;
+class uGrass;
+class uGrass2;
 class uGrassReceiver;
+class uLightShaft;
+class uMirror;
+class uModel;
+class uMultiBlurFilter;
 class uMultiColorCorrectFilter;
 class uPointShadow;
 class uProjectionEffect;
 class uProjectionShadow;
 class uProjectionTexture;
 class uRadialBlurFilter;
+class uReflectionMap;
+class uReflectiveShadowMap;
 class uScrBaseModel;
 class uScrModel;
 class uShadow;
 class uSimSoftBody;
+class uSky;
 class uSkyWaterModel;
 class uSpotShadow;
+class uStableShadow;
 class uSynchroAdhesion;
 class uSynchroModel;
+class uTangentBlurFilter;
 class uToneMapControl;
+class uWater;
 
 // Declarations
 class cDraw;
@@ -113,6 +130,8 @@ class cDraw : public MtObject
     friend class cBakeModelEx;
     friend class cConeVolume;
     friend class cInstancingCulling;
+    friend class cLightVolumePolyhedron;
+    friend class cParticleNodeInfinite;
     friend class cPrim;
     friend class cSphereVolume;
     friend class cSwingModel;
@@ -122,6 +141,7 @@ class cDraw : public MtObject
     friend class nDraw::MaterialSSS;
     friend class nDraw::MaterialStd;
     friend class nGUI::Draw;
+    friend class nGraphComponent::Filter;
     friend class sBrowser;
     friend class sCamera;
     friend class sGpuParticle;
@@ -129,30 +149,44 @@ class cDraw : public MtObject
     friend class sRender;
     friend class sScene;
     friend class sShadow;
+    friend class sUnit;
     friend class uBaseModel;
     friend class uBloomFilter;
     friend class uColorCorrectFilter;
     friend class uDDOModel;
     friend class uEffect;
     friend class uEffect2D;
+    friend class uEnvMap;
     friend class uFilter;
     friend class uFog;
+    friend class uGrass;
+    friend class uGrass2;
     friend class uGrassReceiver;
+    friend class uLightShaft;
+    friend class uMirror;
+    friend class uModel;
+    friend class uMultiBlurFilter;
     friend class uMultiColorCorrectFilter;
     friend class uPointShadow;
     friend class uProjectionEffect;
     friend class uProjectionShadow;
     friend class uProjectionTexture;
     friend class uRadialBlurFilter;
+    friend class uReflectionMap;
+    friend class uReflectiveShadowMap;
     friend class uScrBaseModel;
     friend class uScrModel;
     friend class uShadow;
     friend class uSimSoftBody;
+    friend class uSky;
     friend class uSkyWaterModel;
     friend class uSpotShadow;
+    friend class uStableShadow;
     friend class uSynchroAdhesion;
     friend class uSynchroModel;
+    friend class uTangentBlurFilter;
     friend class uToneMapControl;
+    friend class uWater;
 public:
     enum ENTRY_STATE
     {
@@ -734,6 +768,15 @@ inline nDraw::Scene* cDraw::getScene() const {
 
 #include <math.h>
 #include <string.h>
+inline void cDraw::addLayout(u32 index) {
+    // unproven
+    STATE_CUE& cue = mStateCue[mStateCuePt];
+    cue.index = index;
+    cue.layout = 1;
+    cue.state.crc = mContext.layouts[index];
+    mStateCuePt++;
+}
+
 inline void cDraw::addState(u32 index) {
     STATE_CUE& cue = mStateCue[mStateCuePt];
     cue.index = index;
@@ -905,6 +948,10 @@ inline void cDraw::setAlphaTest(bool enable, nDraw::COMPARISON_FUNC cmpfunc, u8 
     }
 }
 
+inline void cDraw::setAutoZPass(bool enable) {
+    mContext.mstate.auto_zpass = enable;
+}
+
 inline void cDraw::setBlendState(SO_HANDLE handle, MtColor blendfactor) {
     // unproven
     setBlendState(static_cast<nDraw::BlendState*>(mContext.states[handle & 0xFFF].pvalue), blendfactor);
@@ -920,6 +967,13 @@ inline void cDraw::setBlendState(nDraw::BlendState* pbs, MtColor blendfactor) {
 
 inline void cDraw::setCacheId(uintptr cacheId) {
     mContext.cacheId = cacheId;
+}
+
+inline void cDraw::setClockwise(bool clockwise) {
+    if (mContext.dstate.clockwise != clockwise) {
+        mContext.dstate.clockwise = clockwise;
+        mContext.dstate.modified = 1;
+    }
 }
 
 inline void cDraw::setConstantBuffer(SO_HANDLE handle, const nDraw::ConstantTable* pct, u32 block_num) {
@@ -949,9 +1003,26 @@ inline void cDraw::setDepthStencilState(SO_HANDLE handle, u8 stencilref) {
     }
 }
 
+inline void cDraw::setDepthStencilState(nDraw::DepthStencilState* pds, u8 stencilref) {
+    if (mContext.dstate.pdstate != pds || mContext.dstate.stencilref != stencilref) {
+        mContext.dstate.pdstate = pds;
+        mContext.dstate.stencilref = stencilref;
+        mContext.dstate.modified = 1;
+    }
+}
+
+inline void cDraw::setDrawMode(nDraw::DRAW_MODE mode) {
+    // unproven
+    mContext.drawmode = mode;
+}
+
 inline void cDraw::setDrawPriority(u32 pri) {
     // unproven
     mContext.priority = pri;
+}
+
+inline void cDraw::setDrawPriorityOffset(u32 ofs) {
+    mContext.pri_ofs = ofs;
 }
 
 inline void cDraw::setDrawView(nDraw::DRAW_VIEW view) {
@@ -1024,6 +1095,13 @@ inline void cDraw::setRasterizerState(SO_HANDLE handle) {
     // unproven
     if (mContext.dstate.prstate != mContext.states[handle & 0xFFFu].pvalue) {
         mContext.dstate.prstate = static_cast<nDraw::RasterizerState*>(mContext.states[handle & 0xFFFu].pvalue);
+        mContext.dstate.modified = 1;
+    }
+}
+
+inline void cDraw::setRasterizerState(nDraw::RasterizerState* prs) {
+    if (mContext.dstate.prstate != prs) {
+        mContext.dstate.prstate = prs;
         mContext.dstate.modified = 1;
     }
 }

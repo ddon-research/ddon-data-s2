@@ -169,6 +169,12 @@ inline void* uGUICaplinkMailNotice::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUICaplinkMailNotice::setProf(const sCaplinkManager::cProfile& prof) {
+    mProf = prof;
+    mTop.mIsMailFlag[0] = mProf.mNotifyProfile; mTop.mIsMailFlag[1] = mProf.mNotifyFriend; mTop.mIsMailFlag[2] = mProf.mNotifyTimeline; mTop.mIsMailFlag[3] = mProf.mNotifyChat; mTop.mIsMailFlag[4] = mProf.mNotifyInvite;
+    mTop.mIsTimeFlag[0] = !mProf.mNotifyMorning; mTop.mIsTimeFlag[1] = !mProf.mNotifyAfternoon; mTop.mIsTimeFlag[2] = !mProf.mNotifyEvening; mTop.mIsTimeFlag[3] = !mProf.mNotifyMidnight;
+}
+
 inline uGUICaplinkMailNotice::stCheckList::stCheckList() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsg(nullptr) {
 }
 

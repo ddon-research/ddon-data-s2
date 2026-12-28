@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCraftSkillCostData::getDTI() const {
-    return cCraftSkillCostData::DTI;
+inline cCraftSkillCostData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCraftSkillCostData::MyDTI cCraftSkillCostData::DTI("cCraftSkillCostData", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rCraftSkillCost::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCraftSkillCost::MyDTI rCraftSkillCost::DTI("rCraftSkillCost", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCraftSkillCostData::MyDTI::newInstance() const {
+    return new (16u) cCraftSkillCostData;
 }
 
 void cCraftSkillCostData::createProperty(MtPropertyList& s) {
@@ -48,16 +56,8 @@ f32 cCraftSkillCostData::getRate(u32 num) {
     }
 }
 
-inline cCraftSkillCostData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCraftSkillCostData::MyDTI cCraftSkillCostData::DTI("cCraftSkillCostData", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cCraftSkillCostData::MyDTI::newInstance() const {
-    return new (16u) cCraftSkillCostData;
-}
-
-const MtDTI& rCraftSkillCost::getDTI() const {
-    return rCraftSkillCost::DTI;
+MtObject* rCraftSkillCost::MyDTI::newInstance() const {
+    return new (16u) rCraftSkillCost;
 }
 
 bool rCraftSkillCost::loadData(MtDataReader& in, cCraftSkillCostData* pData) {
@@ -69,20 +69,20 @@ bool rCraftSkillCost::loadData(MtDataReader& in, cCraftSkillCostData* pData) {
     return true;
 }
 
+const MtDTI& cCraftSkillCostData::getDTI() const {
+    return cCraftSkillCostData::DTI;
+}
+
+const MtDTI& rCraftSkillCost::getDTI() const {
+    return rCraftSkillCost::DTI;
+}
+
 MT_CTSTR rCraftSkillCost::getExt() const {
     return "ckc";
 }
 
 u32 rCraftSkillCost::getDataVersion() const {
     return 2;
-}
-
-inline rCraftSkillCost::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCraftSkillCost::MyDTI rCraftSkillCost::DTI("rCraftSkillCost", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCraftSkillCost::MyDTI::newInstance() const {
-    return new (16u) rCraftSkillCost;
 }
 
 template cCraftSkillCostData* rTbl2<cCraftSkillCostData>::getData(unsigned int);

@@ -196,6 +196,14 @@ inline void* rWeatherEffectParam::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../generated/shared/nDDOIO.h"
 
+inline u32 cEffectCorrectParam::getTime() const {
+    return mTime;
+}
+
+inline void cEffectCorrectParam::lerpEffectColorParam(stEffectColorParam* pDst, const cEffectCorrectParam& a, const cEffectCorrectParam& b, f32 rate) {
+    lerpEffectColorParam(pDst, a.mEfcColorParam, b.mEfcColorParam, rate);
+}
+
 inline void* cEffectCorrectParam::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(cEffectCorrectParam::DTI)->memAlloc(sz, align, cEffectCorrectParam::DTI.getID());
 }

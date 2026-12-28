@@ -1403,8 +1403,88 @@ inline void* cJob06ProminentSphereShot::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cJob06AnchorDischarge::cJob06AnchorDischarge() {
+    mIsPutCol = false;
+    mWallFail = false;
+    mDrawMode = 0;
+    mIsPutBombCol = false;
+    mLightBombTimer = 0.0f;
+    mLightBombTimerMax = 0.0f;
+    mLightBombDispCount = 0.0f;
+    mLightBombDispCountMax = 0.0f;
+}
+
+inline MtAllocator* cJob06AnchorDischarge::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob06AnchorDischarge::DTI);
+}
+
+inline void* cJob06AnchorDischarge::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob06AnchorDischarge::DTI.::MtDTI::getID());
+}
+
+inline cJob06IceSpearShotSpearPre::cJob06IceSpearShotSpearPre() {
+    // unproven
+}
+
+inline MtAllocator* cJob06IceSpearShotSpearPre::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob06IceSpearShotSpearPre::DTI);
+}
+
+inline void* cJob06IceSpearShotSpearPre::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob06IceSpearShotSpearPre::DTI.::MtDTI::getID());
+}
+
+inline cJob06ProminentSphereControlSphere::cJob06ProminentSphereControlSphere() {
+    mNowTimer = 0;
+    mMaxTimer = 0;
+    mAddSize = 0;
+    mMinSize = 0;
+    mMaxSize = 0;
+    mNowFov = 0.0f;
+    mTargetFov = 0.0f;
+    lmitShotTime = 0.0f;
+    mSphereControlTimer = 0.0f;
+    mEffectSpotPos = MtVector3::Zero;
+}
+
+inline MtAllocator* cJob06ProminentSphereControlSphere::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob06ProminentSphereControlSphere::DTI);
+}
+
+inline void* cJob06ProminentSphereControlSphere::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob06ProminentSphereControlSphere::DTI.::MtDTI::getID());
+}
+
 inline void cJob06ProminentSphereControlSphere::setTimer(s32 time) {
     mMaxTimer = time;
+}
+
+inline cJob06ProminentSphereNextChant::cJob06ProminentSphereNextChant() {
+    mIsChant2Effect = false;
+    mActEndTimer = false;
+    mActionTimer = 0.0f;
+    mEffectSpotPos = MtVector3::Zero;
+}
+
+inline MtAllocator* cJob06ProminentSphereNextChant::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob06ProminentSphereNextChant::DTI);
+}
+
+inline void* cJob06ProminentSphereNextChant::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob06ProminentSphereNextChant::DTI.::MtDTI::getID());
+}
+
+inline cJob06ProminentSpherePreShot::cJob06ProminentSpherePreShot() {
+    mIsGoshot = false;
+    mEndCount = 0.0f;
+}
+
+inline MtAllocator* cJob06ProminentSpherePreShot::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob06ProminentSpherePreShot::DTI);
+}
+
+inline void* cJob06ProminentSpherePreShot::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob06ProminentSpherePreShot::DTI.::MtDTI::getID());
 }
 
 inline void cJob06AnchorDischarge::operator delete(void* p_addr) {

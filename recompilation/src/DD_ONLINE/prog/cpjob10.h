@@ -543,8 +543,36 @@ inline cpJob10::cSpiritManager::cSpiritStateBoost::cSpiritStateBoost() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uHuman.h"
 
+inline bool cpJob10::canShotCs08PreShl() const {
+    return mpHuman->isMaster() && mpHuman->isMyPlayer();
+}
+
+inline MtVector3 cpJob10::getCs04AimPos() const {
+    return mCS04AimPos;
+}
+
 inline f32 cpJob10::getCs04RotX() const {
     return mCustom4RotX;
+}
+
+inline u32 cpJob10::getCs08PreShlEffectTimerMax() const {
+    const u32 MAX_EFFECT_TIMER = mpHuman->getCustomSkillLv(nHuman::CUSTOM_SKILL_ID_08) > nHuman::HM_SKILL_LV_05 ? 300 : 200;
+    return MAX_EFFECT_TIMER;
+}
+
+inline void cpJob10::killCs08Effect() {
+    if (mpCs08EfcHnd != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpCs08EfcHnd, 1);
+        mpCs08EfcHnd = nullptr;
+    }
+    if (mpCs08EfcUnit != nullptr) {
+        mpCs08EfcUnit->kill();
+        mpCs08EfcUnit = nullptr;
+    }
+}
+
+inline void cpJob10::resetCs04RotX() {
+    this->mCustom4RotX = 0.0f;
 }
 
 inline void cpJob10::setInitCS05() {
@@ -564,6 +592,11 @@ inline f32 cpJob10::cSpiritManager::getSpiritRate() const {
 
 inline cpJob10::cSpiritManager::SPIRIT_STATE cpJob10::cSpiritManager::getSpiritState() const {
     return mpStateNow->getSpiritState();
+}
+
+inline f32 cpJob10::cSpiritManager::getSpirit_Gi() const {
+    // unproven
+    return this->mSpirit_Gi;
 }
 
 inline void cpJob10::cSpiritManager::reqChangeBoostMode(cpJob10::BOOST_MODE boostMode) {

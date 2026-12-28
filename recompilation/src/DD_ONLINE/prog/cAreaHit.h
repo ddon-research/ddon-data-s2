@@ -22,6 +22,7 @@ class MtPropertyList;
 class MtString;
 class MtUI;
 class MtVector3;
+class cGroupParam;
 class cScenario;
 namespace nZone { class ShapeInfoAABB; }
 namespace nZone { class ShapeInfoArea; }
@@ -181,6 +182,7 @@ public:
 
 class cAreaHit : public MtObject
 {
+    friend class cGroupParam;
     friend class cScenario;
     friend class sAreaHit;
 public:
@@ -337,6 +339,19 @@ inline void AreaHitShape::operator delete(void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void AreaHitShape::deleteZone() {
+    // unproven
+    if (mIsDeleteZone) {
+        if (mpZone != nullptr) {
+            delete mpZone;
+            mpZone = nullptr;
+        }
+    } else {
+        mIsDeleteZone = false;
+        mpZone = nullptr;
+    }
+}
+
 inline bool AreaHitShape::getAngleFlag() const {
     return mAngleFlag;
 }
@@ -345,12 +360,32 @@ inline bool AreaHitShape::getTowardFlag() const {
     return mTowardFlag;
 }
 
+inline void AreaHitShape::setAngFlag(bool flag) {
+    mAngleFlag = flag;
+}
+
+inline void AreaHitShape::setName(MtString name) {
+    mName = name;
+}
+
+inline u32 cAreaHit::getAttribute() {
+    // unproven
+    return mAttr;
+}
+
 inline bool cAreaHit::isDetected(u32 flag) {
     return (mDetect & flag) != 0;
 }
 
 inline void cAreaHit::setAttribute(u32 attr) {
     mAttr |= attr;
+}
+
+inline void cAreaHit::setEnable(bool flag) {
+    mbEnable = flag;
+    if (!flag) {
+        mDetect = 0;
+    }
 }
 
 inline MtAllocator* AreaHitShape::getAllocator() {

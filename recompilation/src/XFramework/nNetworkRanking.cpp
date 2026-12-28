@@ -23,12 +23,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetwork::nRanking::Object::getDTI() const {
-    return nNetwork::nRanking::Object::DTI;
+inline nNetwork::nRanking::Object::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::nRanking::Object::MyDTI nNetwork::nRanking::Object::DTI("nNetwork::nRanking::Object", &::MtNetObject::DTI, 18824ul, 0u, 0u);
+
+inline nNetwork::nRanking::Object::StateBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::nRanking::Object::StateBase::MyDTI nNetwork::nRanking::Object::StateBase::DTI("nNetwork::nRanking::Object::StateBase", &::cStateMachineBase::StateBase::DTI, 72ul, 0u, 0u);
+
+MtObject* nNetwork::nRanking::Object::MyDTI::newInstance() const {
+    return new (16u) nNetwork::nRanking::Object;
 }
 
 void* nNetwork::nRanking::Object::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::nRanking::Object::DTI)->memAlloc(sz, align, ::nNetwork::nRanking::Object::DTI.mID);
+}
+
+MtObject* nNetwork::nRanking::Object::StateBase::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::nRanking::Object::StateBase;
 }
 
 nNetwork::nRanking::Object::Object() {
@@ -64,14 +76,10 @@ void nNetwork::nRanking::Object::move() {
     updateParallel();
 }
 
-MtUI* nNetwork::nRanking::Object::createUI(MtProperty& prop) {
-    return this->::MtObject::createUI(prop);
-}
-
 void nNetwork::nRanking::Object::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mpDriver", reinterpret_cast<MtObject* *>(&mpDriver), 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "init", static_cast<MT_MFUNC>(&::nNetwork::nRanking::Object::initForProperty), 10u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "kill", static_cast<MT_MFUNC>(&::nNetwork::nRanking::Object::kill), 10u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "init", static_cast<MT_MFUNC>(&::nNetwork::nRanking::Object::initForProperty), 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "kill", static_cast<MT_MFUNC>(&::nNetwork::nRanking::Object::kill), 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "mState", &mState, 1u, 0u);
 }
 
@@ -89,20 +97,8 @@ void nNetwork::nRanking::Object::kill() {
     changeState(0, 0.0f);
 }
 
-void nNetwork::nRanking::Object::clearFatal() {
-    this->::MtNetObject::clearFatal();
-}
-
-void nNetwork::nRanking::Object::setFatal(const MtNetError* err) {
-    this->::MtNetObject::setFatal(err);
-    MtNetError e;
-    getFatal(&e);
-}
-
-void nNetwork::nRanking::Object::setFatal(s32 no, s32 cause, s32 native) {
-    this->::MtNetObject::setFatal(no, cause, native);
-    MtNetError e;
-    getFatal(&e);
+MtUI* nNetwork::nRanking::Object::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
 }
 
 void nNetwork::nRanking::Object::createDriver() {
@@ -127,12 +123,20 @@ void nNetwork::nRanking::Object::createDriver() {
     mpDriver->addListener(static_cast<MtNetRanking::Listener*>(&mDriveListener));
 }
 
-inline nNetwork::nRanking::Object::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void nNetwork::nRanking::Object::clearFatal() {
+    this->::MtNetObject::clearFatal();
+}
 
-nNetwork::nRanking::Object::MyDTI nNetwork::nRanking::Object::DTI("nNetwork::nRanking::Object", &::MtNetObject::DTI, 18824ul, 0u, 0u);
+void nNetwork::nRanking::Object::setFatal(const MtNetError* err) {
+    this->::MtNetObject::setFatal(err);
+    MtNetError e;
+    getFatal(&e);
+}
 
-MtObject* nNetwork::nRanking::Object::MyDTI::newInstance() const {
-    return new (16u) nNetwork::nRanking::Object;
+void nNetwork::nRanking::Object::setFatal(s32 no, s32 cause, s32 native) {
+    this->::MtNetObject::setFatal(no, cause, native);
+    MtNetError e;
+    getFatal(&e);
 }
 
 void nNetwork::nRanking::Object::DriverListener::onNtcDestruct() {
@@ -215,45 +219,35 @@ void nNetwork::nRanking::Object::DriverListener::onAnsGetAttachFail(u32 req_seq,
     mpParent->changeState(Object::STATE_WAIT, 0.0f);
 }
 
-const MtDTI& nNetwork::nRanking::Object::StateBase::getDTI() const {
-    return nNetwork::nRanking::Object::StateBase::DTI;
-}
-
-inline nNetwork::nRanking::Object::StateBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::nRanking::Object::StateBase::MyDTI nNetwork::nRanking::Object::StateBase::DTI("nNetwork::nRanking::Object::StateBase", &::cStateMachineBase::StateBase::DTI, 72ul, 0u, 0u);
-
-MtObject* nNetwork::nRanking::Object::StateBase::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::nRanking::Object::StateBase;
-}
-
-__attribute__((weak)) bool nNetwork::nRanking::StateDead::onEnter() {
-    DDON_STUB("nNetwork::nRanking::StateDead::onEnter")
-    return {};
-}
-
-bool nNetwork::nRanking::StateGetAttach::onEnter() {
-    mPhase = STATE_GET;
-    setState(Object::STATE_ATTACH);
+bool nNetwork::nRanking::StateDead::onEnter() {
+    static_cast<nNetwork::nRanking::Object*>(getContextBase())->removeDriver();
+    setState(Object::STATE_DEAD);
     return true;
 }
 
-void nNetwork::nRanking::StateGetAttach::move() {
-    if (mPhase == STATE_GET) {
-        getDriver()->reqGetAttach(&mRequestSeq, mBoardId, mpUniqId, mpBuf, mBufSize);
-        mPhase = STATE_GET_WAIT;
+bool nNetwork::nRanking::StateWait::onEnter() {
+    static_cast<nNetwork::nRanking::Object*>(getContextBase())->createDriver();
+    if (getDriver() == nullptr) {
+        return false;
     }
-}
-
-bool nNetwork::nRanking::StateGetByFriendList::onEnter() {
-    mPhase = PHASE_GET;
-    setState(Object::STATE_FRIEND_LIST);
+    setState(Object::STATE_WAIT);
     return true;
 }
 
-__attribute__((weak)) void nNetwork::nRanking::StateGetByFriendList::move() {
-    DDON_STUB("nNetwork::nRanking::StateGetByFriendList::move")
-    /* stub */
+void nNetwork::nRanking::StateWait::move() {
+}
+
+bool nNetwork::nRanking::StateUpload::onEnter() {
+    mPhase = PHASE_UPLOAD;
+    setState(Object::STATE_UPLOAD);
+    return true;
+}
+
+void nNetwork::nRanking::StateUpload::move() {
+    if (mPhase == PHASE_UPLOAD) {
+        getDriver()->reqUpdate(nullptr, mpUpdater, mUpdaterNum);
+        mPhase = PHASE_UPLOAD_WAIT;
+    }
 }
 
 bool nNetwork::nRanking::StateGetByRange::onEnter() {
@@ -282,23 +276,71 @@ void nNetwork::nRanking::StateGetByUniqId::move() {
     }
 }
 
-bool nNetwork::nRanking::StateUpload::onEnter() {
-    mPhase = PHASE_UPLOAD;
-    setState(Object::STATE_UPLOAD);
+bool nNetwork::nRanking::StateGetByFriendList::onEnter() {
+    mPhase = PHASE_GET;
+    setState(Object::STATE_FRIEND_LIST);
     return true;
 }
 
-__attribute__((weak)) void nNetwork::nRanking::StateUpload::move() {
-    DDON_STUB("nNetwork::nRanking::StateUpload::move")
-    /* stub */
+void nNetwork::nRanking::StateGetByFriendList::move() {
+    switch (mPhase) {
+    case PHASE_GET:
+        mPhase = PHASE_GET_NEXT;
+    case PHASE_GET_NEXT: {
+        if (sNetwork::getInstance()->getFriendList() == nullptr) {
+            mPhase = PHASE_FATAL;
+            break;
+        }
+        s32 friend_num = sNetwork::getInstance()->getFriendList()->getUniqueIdList(mUniqIdTbl, 2000);
+        if (friend_num <= 0 || static_cast<u32>(friend_num) <= mOffset) {
+            mPhase = PHASE_FATAL;
+            break;
+        }
+        u32 max_num = friend_num - mOffset;
+        if (mSelf) {
+            u32 self_index = max_num > 100 ? 100 : max_num;
+            MtNetUniqueId uniq_id;
+            sNetwork::getInstance()->getContext()->getUniqueId(&uniq_id);
+            mUniqIdTbl[mOffset + self_index] = uniq_id;
+            if (self_index == max_num) {
+                max_num++;
+            }
+        }
+        getDriver()->reqGetScoreListByUniqueId(&mRequestSeq, mBoardId, &mUniqIdTbl[mOffset], max_num);
+        mPhase = PHASE_GET_WAIT;
+        break;
+    }
+    case PHASE_FATAL: {
+        MtNetError err;
+        err.mNo = MtNetError::GENERAL;
+        err.mCause = MtNetError::ECAUSE_NONE;
+        err.mNative = 0;
+        static_cast<nNetwork::nRanking::Object*>(getContextBase())->onGetScoreComplete(nullptr, &err);
+        change(Object::STATE_WAIT, 0.0f);
+        break;
+    }
+    }
 }
 
-__attribute__((weak)) bool nNetwork::nRanking::StateWait::onEnter() {
-    DDON_STUB("nNetwork::nRanking::StateWait::onEnter")
-    return {};
+bool nNetwork::nRanking::StateGetAttach::onEnter() {
+    mPhase = STATE_GET;
+    setState(Object::STATE_ATTACH);
+    return true;
 }
 
-void nNetwork::nRanking::StateWait::move() {
+void nNetwork::nRanking::StateGetAttach::move() {
+    if (mPhase == STATE_GET) {
+        getDriver()->reqGetAttach(&mRequestSeq, mBoardId, mpUniqId, mpBuf, mBufSize);
+        mPhase = STATE_GET_WAIT;
+    }
+}
+
+const MtDTI& nNetwork::nRanking::Object::getDTI() const {
+    return nNetwork::nRanking::Object::DTI;
+}
+
+const MtDTI& nNetwork::nRanking::Object::StateBase::getDTI() const {
+    return nNetwork::nRanking::Object::StateBase::DTI;
 }
 
 inline void nNetwork::nRanking::Object::removeDriver() {

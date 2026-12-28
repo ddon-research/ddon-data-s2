@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFunctionList::getDTI() const {
-    return cFunctionList::DTI;
+inline cFunctionList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFunctionList::MyDTI cFunctionList::DTI("cFunctionList", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rFunctionList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFunctionList::MyDTI rFunctionList::DTI("rFunctionList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cFunctionList::MyDTI::newInstance() const {
+    return new (16u) cFunctionList;
 }
 
 void cFunctionList::createProperty(MtPropertyList& s) {
@@ -21,16 +29,8 @@ void cFunctionList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "ClassName", &mClassName, 0u, 0u);
 }
 
-inline cFunctionList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFunctionList::MyDTI cFunctionList::DTI("cFunctionList", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cFunctionList::MyDTI::newInstance() const {
-    return new (16u) cFunctionList;
-}
-
-const MtDTI& rFunctionList::getDTI() const {
-    return rFunctionList::DTI;
+MtObject* rFunctionList::MyDTI::newInstance() const {
+    return new (16u) rFunctionList;
 }
 
 bool rFunctionList::loadData(MtDataReader& in, cFunctionList* pData) {
@@ -40,20 +40,20 @@ bool rFunctionList::loadData(MtDataReader& in, cFunctionList* pData) {
     return true;
 }
 
+const MtDTI& cFunctionList::getDTI() const {
+    return cFunctionList::DTI;
+}
+
+const MtDTI& rFunctionList::getDTI() const {
+    return rFunctionList::DTI;
+}
+
 MT_CTSTR rFunctionList::getExt() const {
     return "ftl";
 }
 
 u32 rFunctionList::getDataVersion() const {
     return 2;
-}
-
-inline rFunctionList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFunctionList::MyDTI rFunctionList::DTI("rFunctionList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rFunctionList::MyDTI::newInstance() const {
-    return new (16u) rFunctionList;
 }
 
 template cFunctionList* rTbl2<cFunctionList>::getData(unsigned int);

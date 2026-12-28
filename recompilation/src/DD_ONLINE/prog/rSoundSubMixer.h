@@ -414,12 +414,29 @@ inline void rSoundSubMixer::Fader::setSetFlag(bool setFlag) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 rSoundSubMixer::getEQPreset(u32 index) {
+    return mEQPreset[index];
+}
+
 inline rSoundSubMixer::Fader* rSoundSubMixer::getFader(u8 index) {
     return mFaders[index];
 }
 
 inline u16 rSoundSubMixer::getFaderSize() {
     return static_cast<u16>(this->mFaders.size());
+}
+
+inline rSoundSubMixer::Fader* rSoundSubMixer::getOutputFader(u8 index) {
+    return mOutputFaders[index];
+}
+
+inline s8 rSoundSubMixer::getPriority() {
+    // unproven
+    return mPriority;
+}
+
+inline s32 rSoundSubMixer::getReverbPreset(u32 index) {
+    return mReverbPreset[index];
 }
 
 inline void rSoundSubMixer::setActive(bool active) {

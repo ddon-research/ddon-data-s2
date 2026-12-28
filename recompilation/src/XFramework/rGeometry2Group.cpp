@@ -16,8 +16,13 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rGeometry2Group::getDTI() const {
-    return rGeometry2Group::DTI;
+inline rGeometry2Group::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGeometry2Group::MyDTI rGeometry2Group::DTI("rGeometry2Group", &::cResource::DTI, 152ul, 0u, 0u);
+
+MtObject* rGeometry2Group::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(rGeometry2Group::DTI)->memAlloc(sizeof(rGeometry2Group), 16u, rGeometry2Group::DTI.getID())) rGeometry2Group;
 }
 
 rGeometry2Group::~rGeometry2Group() {
@@ -127,13 +132,8 @@ u32 rGeometry2Group::getGeometryResourceNum() const {
     return mGeometryResourceArray.mLength;
 }
 
-inline rGeometry2Group::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGeometry2Group::MyDTI rGeometry2Group::DTI("rGeometry2Group", &::cResource::DTI, 152ul, 0u, 0u);
-
-MtObject* rGeometry2Group::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(rGeometry2Group::DTI)->memAlloc(sizeof(rGeometry2Group), 16u, rGeometry2Group::DTI.getID())) rGeometry2Group;
+const MtDTI& rGeometry2Group::getDTI() const {
+    return rGeometry2Group::DTI;
 }
 
 inline rGeometry2Group::rGeometry2Group() {

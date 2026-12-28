@@ -21,8 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStageEpvCtrl::getDTI() const {
-    return cStageEpvCtrl::DTI;
+inline cStageEpvCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStageEpvCtrl::MyDTI cStageEpvCtrl::DTI("cStageEpvCtrl", &::MtObject::DTI, 176ul, 0u, 0u);
+
+MtObject* cStageEpvCtrl::MyDTI::newInstance() const {
+    return new (16u) cStageEpvCtrl;
 }
 
 cStageEpvCtrl::cStageEpvCtrl() : mIndexAlways(-1), mIndexDay(-1), mIndexNight(-1) {
@@ -33,9 +37,40 @@ cStageEpvCtrl::~cStageEpvCtrl() {
     cStageEpvCtrl::releaseEpvCtrl();
 }
 
-__attribute__((weak)) void cStageEpvCtrl::move() {
-    DDON_STUB("cStageEpvCtrl::move")
-    /* stub */
+void cStageEpvCtrl::releaseEpvCtrl() {
+    deleteEffect();
+    mIndexAlways = -1;
+    mIndexDay = -1;
+    mIndexNight = -1;
+    mOfsPos = MtVector3::Zero;
+    mpEpv.releasePtr();
+}
+
+void cStageEpvCtrl::move() {
+    if (mStageEfcHandle[0].length() == 0) {
+        setStageEffect(0);
+    }
+    if (sWeatherManager::getInstance() == nullptr) {
+        return;
+    }
+    u32 on_efc;
+    u32 off_efc;
+    switch (sWeatherManager::getInstance()->getWeatherPhase()) {
+    case sWeatherManager::WEATHER_PHASE_DAY:
+        on_efc = 1;
+        off_efc = 2;
+        break;
+    default:
+        on_efc = 2;
+        off_efc = 1;
+        break;
+    }
+    if (mStageEfcHandle[on_efc].length() == 0) {
+        setStageEffect(on_efc);
+    }
+    if (mStageEfcHandle[off_efc].length() != 0) {
+        endStageEffect(off_efc, 4);
+    }
 }
 
 void cStageEpvCtrl::updatePtr() {
@@ -81,15 +116,6 @@ void cStageEpvCtrl::deleteEffect() {
             break;
         }
     }
-}
-
-void cStageEpvCtrl::releaseEpvCtrl() {
-    deleteEffect();
-    mIndexAlways = -1;
-    mIndexDay = -1;
-    mIndexNight = -1;
-    mOfsPos = MtVector3::Zero;
-    mpEpv.releasePtr();
 }
 
 void cStageEpvCtrl::setEffectProvider(rEffectProvider* pRes) {
@@ -142,11 +168,7 @@ void cStageEpvCtrl::setOfsPos(const MtVector3& pos) {
     mOfsPos = pos;
 }
 
-inline cStageEpvCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStageEpvCtrl::MyDTI cStageEpvCtrl::DTI("cStageEpvCtrl", &::MtObject::DTI, 176ul, 0u, 0u);
-
-MtObject* cStageEpvCtrl::MyDTI::newInstance() const {
-    return new (16u) cStageEpvCtrl;
+const MtDTI& cStageEpvCtrl::getDTI() const {
+    return cStageEpvCtrl::DTI;
 }
 

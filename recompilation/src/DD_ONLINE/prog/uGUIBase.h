@@ -153,6 +153,7 @@ class uGUICharaEditPartsWrap;
 class uGUICharacter;
 class uGUICharacterEdit;
 class uGUICharacterEditPopCard;
+class uGUICharacterSelect;
 class uGUIChargesHUD;
 class uGUIChat;
 class uGUIClanCreate;
@@ -307,6 +308,7 @@ class uGUIBase : public uGUI
 {
     friend class aLogo;
     friend class aStage;
+    friend class cControl;
     friend class cCycleQuestManagerBase;
     friend class cGUIUtility;
     friend class cMenuBase;
@@ -368,8 +370,10 @@ class uGUIBase : public uGUI
     friend class uGUICaplinkTopMenu;
     friend class uGUICaplinkTrophyReceive;
     friend class uGUICharaEditPartsWrap;
+    friend class uGUICharacter;
     friend class uGUICharacterEdit;
     friend class uGUICharacterEditPopCard;
+    friend class uGUICharacterSelect;
     friend class uGUIChat;
     friend class uGUIClanCreate;
     friend class uGUIClanEdit;
@@ -428,6 +432,7 @@ class uGUIBase : public uGUI
     friend class uGUIPopBuffBonus;
     friend class uGUIPopCmd01;
     friend class uGUIPopPlayerSearch;
+    friend class uGUIPresetEquip;
     friend class uGUIQuestBoard;
     friend class uGUIQuestDelivery;
     friend class uGUIQuestInfo;
@@ -781,6 +786,7 @@ public:
     {
         friend class uGUIAnnounce;
         friend class uGUIChat;
+        friend class uGUISystemMsg;
     public:
         enum CELL
         {
@@ -869,6 +875,9 @@ public:
         void setPositionY(CELL cell, f32 v);
         f32 getPositionY(CELL cell);
         void setSize(CELL cell, const MtFloat2& v);
+    public:
+        template <typename T> void setup9(uGUIBase* pUnit, cGUIInstance* pInst, T& table, u32 stIdx);
+        template <typename T> void setup8(uGUIBase* pUnit, cGUIInstance* pInst, T& table, u32 stIdx);
     private:
         cGUIInstance* mpInstance;  // offset: 0x18
         nDDOUtility::cArray<cGUIObjPolygon*, 9> mpObjWindows;  // offset: 0x20
@@ -1054,6 +1063,7 @@ public:
     {
         friend class uGUIBase;
         friend class uGUIGPShopDialog;
+        friend class uGUIPointer;
         friend class uGUIQuestHistory;
     public:
         cCalcMovePos();
@@ -1373,6 +1383,7 @@ public:
     class cValueList : public MtObject
     {
         friend class uGUIBase;
+        friend class uGUIPopTopSel;
     public:
         class MyDTI;
     public:
@@ -3398,6 +3409,7 @@ public:
         friend class uGUICraft;
         friend class uGUIMissionInfo;
         friend class uGUIMissionResult;
+        friend class uGUIPopItemSelect;
     public:
         enum SIZE
         {
@@ -5388,8 +5400,10 @@ public:
         friend class uGUIClanMemberSelect;
         friend class uGUIClanShop;
         friend class uGUIClanStatus;
+        friend class uGUIClanStatusBase;
         friend class uGUICommunityList;
         friend class uGUIContentsBoard;
+        friend class uGUICraft;
         friend class uGUIGPShop;
         friend class uGUIGPShopDialog;
         friend class uGUIInfo;
@@ -5408,6 +5422,7 @@ public:
         friend class uGUIMyRoomPopup;
         friend class uGUINewspaper;
         friend class uGUINpcWindow;
+        friend class uGUIPPShop;
         friend class uGUIPSStore;
         friend class uGUIPawnExpedition;
         friend class uGUIPopFilter;
@@ -5430,7 +5445,7 @@ public:
         using MsgEventFunc = bool(uGUIBase::*)(cControl::Message*);
     public:
         cScrollList();
-        inline virtual ~cScrollList();
+        virtual ~cScrollList();
         void addItem(uGUIBase::cScrollListItemBase* pItem);
         void clearInfo();
         void addInfo(uGUIBase::cScrollListInfoBase* pInfo);
@@ -5528,6 +5543,7 @@ public:
         void setAutoSetVisibleSize(bool isAutoSet);
         s32 getClickVol() const;
         void setClickVol(s32 Vol);
+        template <typename T> void setup(uGUIBase* pOwner, cGUIInstance* pInstScrollBar, cGUIInstance* pInstNullScroll, cGUIObject* pObjWheelArea, void(T::*pSetupFunc)(uGUIBase::cScrollListItemBase*, uGUIBase::cScrollListInfoBase*, u32), void(T::*pHideFunc)(uGUIBase::cScrollListItemBase*));
         template <typename T> void setMsgEventFunc(bool(T::*ptr)(cControl::Message*));
     protected:
         uGUIBase* mpOwner;  // offset: 0xe8
@@ -6347,6 +6363,9 @@ protected:
     virtual bool onKeyEvent(const nInputTextKeyboardHook::Keycode& keycode);  // vtable slot 90
 public:
     template <typename cT> static void kindCast(cT* & pDest, MtObject* pSrc);
+protected:
+    template <typename T, typename U, typename V> void startRequestServer(bool(T::*pReqFunc)(), u32 CommandStatus, void(U::*pCBFunc)(), void(V::*pCBErrorFunc)(nError::ERROR_CODE));
+public:
     template <typename cT, typename cS> static void applyCast(cT& pDest, cS pSrc);
     template <typename cT> void getCastObject(cT& pDest, cGUIInstance* pInst, u32 objIdx);
     template <typename cT> void getCastObject(cT& pDest, u32 instIdx, u32 objIdx);
@@ -6357,6 +6376,7 @@ public:
     template <typename cMatrix> cMatrix* createControl(s32 num, s32 col, const u32* tags, s32 w, s32 h);
 protected:
     template <typename T> void setNextFunc(void(T::*ptr)());
+    template <typename T, typename U> void startRequestServer(bool(T::*pReqFunc)(), u32 CommandStatus, void(U::*pCBFunc)());
 public:
     template <typename T> void setReactiveWindowFunc(void(T::*ptr)());
     template <typename cT> void getCastObjectMessage(cT& pDest, u32 instIdx, u32 objIdx, MT_CTSTR str);
@@ -7312,6 +7332,7 @@ inline uGUIBase::cTextSlider::~cTextSlider() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtCharSet.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cGUIObjTextureRef.h"
 #include "../../XFramework/cGUIObject.h"
@@ -7321,10 +7342,17 @@ inline uGUIBase::cTextSlider::~cTextSlider() {
 #include "../../XFramework/rTexture.h"
 #include "sArchiveManager.h"
 #include "sGUIExt.h"
+#include "sHttpClient.h"
 #include "sQuestManagerExt.h"
 
 template <typename T>
 uGUIBase::cDupliInstance<T>::~cDupliInstance() {
+}
+
+template <typename T>
+inline MtVector2 uGUIBase::cDupliInstance<T>::getScreenPos() {
+    if (mpUnit != nullptr) { return uGUIBase::getInstanceScreenPos(mpDupli, mpUnit->getPos()); }
+    return MtVector2::Zero;
 }
 
 template <typename T>
@@ -7338,6 +7366,11 @@ inline bool uGUIBase::cDupliInstance<T>::isSafePtr() {
 }
 
 template <typename T>
+inline bool uGUIBase::cDupliInstance<T>::isVisible() {
+    return mpDupli != nullptr && mpDupli->isVisible();
+}
+
+template <typename T>
 inline uGUIBase::cDupliInstance<T>::cDupliInstance() {
     this->mpOrgInst = static_cast<T>(0);
     this->mpDupli = static_cast<T>(0);
@@ -7346,6 +7379,24 @@ inline uGUIBase::cDupliInstance<T>::cDupliInstance() {
 template <typename T>
 inline cGUIInstance* uGUIBase::cDupliInstance<T>::getInstance(u32 instId) {
     return isSafePtr() ? mpDupli->getDuplicateInstanceFromId(instId) : nullptr;
+}
+
+template <typename T>
+inline f32 uGUIBase::cDupliInstance<T>::getPositionX() {
+    return isSafePtr() ? mpDupli->getPositionX() : 0.0f;
+}
+
+template <typename T>
+inline f32 uGUIBase::cDupliInstance<T>::getPositionY() {
+    return isSafePtr() ? mpDupli->getPositionY() : 0.0f;
+}
+
+template <typename T>
+inline f32 uGUIBase::cDupliInstance<T>::getRefPositionX() {
+    if (!isSafePtr()) {
+        return 0.0f;
+    }
+    return mpDupli->getPositionX() - mpOrgInst->getPositionX();
 }
 
 template <typename T>
@@ -7363,6 +7414,13 @@ inline void uGUIBase::cDupliInstance<T>::deleteInstance() {
 }
 
 template <typename T>
+inline void uGUIBase::cDupliInstance<T>::setExecute(bool b) {
+    if (isSafePtr()) {
+        mpDupli->setExecute(b);
+    }
+}
+
+template <typename T>
 inline void uGUIBase::cDupliInstance<T>::setExecuteTree(bool b) {
     if (!isSafePtr()) {
         return;
@@ -7371,11 +7429,33 @@ inline void uGUIBase::cDupliInstance<T>::setExecuteTree(bool b) {
 }
 
 template <typename T>
+inline void uGUIBase::cDupliInstance<T>::setRefExecute() {
+    if (isSafePtr()) {
+        mpDupli->setExecute(mpOrgInst->isExecute());
+    }
+}
+
+template <typename T>
+inline void uGUIBase::cDupliInstance<T>::setRefPositionX(f32 value) {
+    if (!isSafePtr()) {
+        return;
+    }
+    mpDupli->setPositionX(mpOrgInst->getPositionX() + value);
+}
+
+template <typename T>
 inline void uGUIBase::cDupliInstance<T>::setRefPositionY(f32 value) {
     if (!isSafePtr()) {
         return;
     }
     mpDupli->setPositionY(mpOrgInst->getPositionY() + value);
+}
+
+template <typename T>
+inline void uGUIBase::cDupliInstance<T>::setRefPriority(u32 prio) {
+    if (isSafePtr()) {
+        mpDupli->setPriority(mpOrgInst->getPriority() + prio);
+    }
 }
 
 template <typename T>
@@ -7404,7 +7484,28 @@ inline void uGUIBase::cDupliInstance<T>::setup(uGUIBase* pBase, cGUIInstance* pO
 }
 
 template <unsigned int _size>
+uGUIBase::cExGUIMessageObj<_size>& uGUIBase::cExGUIMessageObj<_size>::operator=(s32 num) {
+    MtStringEx<16> tmp;
+    tmp.format("%d", num);
+    setStr(tmp);
+    return *this;
+}
+
+template <unsigned int _size>
+uGUIBase::cExGUIMessageObj<_size>& uGUIBase::cExGUIMessageObj<_size>::operator=(u32 num) {
+    MtStringEx<16> tmp;
+    tmp.format("%d", num);
+    setStr(tmp);
+    return *this;
+}
+
+template <unsigned int _size>
 uGUIBase::cExGUIMessageObj<_size>::~cExGUIMessageObj() {
+}
+
+template <unsigned int _size>
+inline MT_CTSTR uGUIBase::cExGUIMessageObj<_size>::getStr() {
+    return mString;
 }
 
 template <unsigned int _size>
@@ -7418,9 +7519,23 @@ inline cGUIObjMessage* uGUIBase::cExGUIMessageObj<_size>::getObjMessage() {
 }
 
 template <unsigned int _size>
+inline uGUIBase::cExGUIMessageObj<_size>& uGUIBase::cExGUIMessageObj<_size>::operator=(MT_CTSTR str) {
+    setStr(str);
+    return *this;
+}
+
+template <unsigned int _size>
 inline void uGUIBase::cExGUIMessageObj<_size>::setColor(const MtColor& color) {
     if (mpMesObj != nullptr) {
         mpMesObj->setColor(color);
+    }
+}
+
+template <unsigned int _size>
+inline void uGUIBase::cExGUIMessageObj<_size>::setStr(MT_CTSTR str) {
+    if (mpMesObj != nullptr && !(mString == str)) {
+        mString = str;
+        setObjectMessage(mpMesObj, str, 0, false);
     }
 }
 
@@ -7461,6 +7576,15 @@ void uGUIBase::getCastObject(cT& pDest, u32 instIdx, u32 objIdx) {
     pDest = static_cast<cT>(getObjectFromId(instIdx, objIdx));
 }
 
+template <typename cT>
+void uGUIBase::getCastObject(cT& pDest, cGUIObjChildAnimationRoot* pInst, u32 objIdx) {
+    if (pInst != nullptr) {
+        pDest = static_cast<cT>(pInst->getChildAnimationObjectFromId(objIdx));
+    } else {
+        pDest = nullptr;
+    }
+}
+
 template <typename T>
 T* uGUIBase::createControl(s32 item_num, const u32* tags, s32 visible_size) {
     T* p = new (16u) T(item_num, tags, visible_size);
@@ -7474,6 +7598,18 @@ void uGUIBase::getCastInstance(cT& pDest, u32 idx) {
     applyCast(pDest, getInstance(idx, false));
 }
 
+template <typename cT>
+void uGUIBase::getCastInstance(cT& pDest, u32 id, cGUIInstance* pRootInst) {
+    cGUIInstance* instance;
+    if (pRootInst) {
+        instance = pRootInst->getDuplicateId() != 0xffffffffu
+            ? pRootInst->getDuplicateInstanceFromId(id) : pRootInst->getInstanceFromId(id);
+    } else {
+        instance = getInstance(id, false);
+    }
+    pDest = static_cast<cT>(instance);
+}
+
 template <typename cMatrix>
 cMatrix* uGUIBase::createControl(s32 num, s32 col, const u32* tags, s32 w, s32 h) {
     cMatrix* p = new (16u) cMatrix(num, col, tags, w, h);
@@ -7485,6 +7621,11 @@ cMatrix* uGUIBase::createControl(s32 num, s32 col, const u32* tags, s32 w, s32 h
 template <typename T>
 void uGUIBase::setNextFunc(void(T::*ptr)()) {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(ptr);
+}
+
+template <typename T>
+void uGUIBase::setReactiveWindowFunc(void(T::*ptr)()) {
+    mpReactiveWindowFunc = static_cast<void(uGUIBase::*)()>(ptr);
 }
 
 template <typename cT>
@@ -7530,6 +7671,11 @@ void uGUIBase::cSupportBase::kindCast(cT* & pDest, MtObject* pSrc) {
     uGUIBase::kindCast(pDest, pSrc);
 }
 
+template <typename cT, typename cS>
+void uGUIBase::cSupportBase::applyCast(cT& pDest, cS pSrc) {
+    uGUIBase::applyCast(pDest, pSrc);
+}
+
 template <typename cT>
 void uGUIBase::cSupportBase::applyObjectFromId(cT& pDest, cGUIInstance* pInst, u32 objId) {
     if (pInst == nullptr) {
@@ -7543,6 +7689,22 @@ void uGUIBase::cSupportBase::applyObjectFromId(cT& pDest, cGUIInstance* pInst, u
     }
 }
 
+template <typename cT>
+void uGUIBase::cSupportBase::applyInstance(cT& pDest, u32 id) {
+    if (mpUnit != nullptr) {
+        mpUnit->getCastInstance(pDest, id);
+    }
+}
+
+template <typename T>
+void uGUIBase::cScrollList::setup(uGUIBase* pOwner, cGUIInstance* pInstScrollBar, cGUIInstance* pInstNullScroll, cGUIObject* pObjWheelArea, void(T::*pSetupFunc)(uGUIBase::cScrollListItemBase*, uGUIBase::cScrollListInfoBase*, u32), void(T::*pHideFunc)(uGUIBase::cScrollListItemBase*)) {
+    mpOwner = pOwner;
+    mpSetupFunc = static_cast<SetupFunc>(pSetupFunc);
+    mpHideFunc = static_cast<HideFunc>(pHideFunc);
+    cScrollCtrl::setup(pOwner, pInstScrollBar, pInstNullScroll, pObjWheelArea);
+    if (pInstScrollBar) { pInstScrollBar->setVisible(false); }
+}
+
 template <typename T>
 void uGUIBase::cScrollList::setMsgEventFunc(bool(T::*ptr)(cControl::Message*)) {
     mpMsgEventFunc = static_cast<bool(uGUIBase::*)(cControl::Message*)>(ptr);
@@ -7551,6 +7713,25 @@ void uGUIBase::cScrollList::setMsgEventFunc(bool(T::*ptr)(cControl::Message*)) {
 #include <string.h>
 inline cGUIInstance* uGUIBase::ManageDuplicateAuto(cGUIInstance* pInst) {
     return pInst != nullptr ? ManageDuplicate(pInst, pInst->getParent()) : nullptr;
+}
+
+inline void uGUIBase::addBtnGuideCtrl(cControl* pCtrl) {
+    mBtnGuideCtrl.add(pCtrl);
+}
+
+inline void uGUIBase::addControl(cControl* pCtrl) {
+    mControls.add(pCtrl);
+}
+
+inline u32 uGUIBase::cReferenceUINumBoxEvCtrl(cControl::Message* pMsg, u32 InputEvent) {
+    if (pMsg == nullptr) {
+        return 0;
+    }
+    cReferenceUINumBox* pNumBox = static_cast<cReferenceUINumBox*>(pMsg->pData);
+    if (pNumBox == nullptr) {
+        return 0;
+    }
+    return pNumBox->setInputEvent(InputEvent);
 }
 
 inline void uGUIBase::clearMsgAnalyzerWork() {
@@ -7567,6 +7748,33 @@ inline void uGUIBase::clearMsgAnalyzerWork() {
 
 inline void uGUIBase::clrBaseF(u32 uFlag) {
     this->mBaseF = this->mBaseF & ~uFlag;
+}
+
+inline void uGUIBase::convertToUTF8(MT_STR dst, MT_CTSTR src, s32 sEncodingType, s32 sLength) {
+    
+    sLength = static_cast<s32>(strlen(src));
+    if (sLength <= 0) {
+        return;
+    }
+    MtCharset::eEncodingType type = static_cast<MtCharset::eEncodingType>(sEncodingType);
+    if (sEncodingType < 0) {
+        type = MtCharset::estimateCharEncoding(src, sLength);
+    }
+    switch (type) {
+    case MtCharset::ET_SJIS:
+        MtCharset::convertSJIStoUTF8(src, sLength, dst, sLength * 4);
+        break;
+    case MtCharset::ET_ASCII:
+    case MtCharset::ET_UTF8:
+    case MtCharset::ET_UTF8N:
+        strcpy(dst, src);
+        break;
+    case MtCharset::ET_UNKNOWN:
+        dst[0] = '\0';
+        break;
+    default:
+        break;
+    }
 }
 
 inline void uGUIBase::deleteControl(cControl* obj) {
@@ -7601,6 +7809,18 @@ inline MT_CTSTR uGUIBase::getGMDMsg(u32 gmdIdx, u32 aryIdx) const {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(this->mpGUIMsgs[aryIdx], gmdIdx);
 }
 
+inline const nInputTextKeyboardHook::Keycode& uGUIBase::getInputTextKey() const {
+    return mInputTextKey;
+}
+
+inline u32 uGUIBase::getMsgAnalyzerCount() {
+    return mMsgAnalyzeCnt;
+}
+
+inline const nGUIExt::stMsgAnalyzerWork* uGUIBase::getMsgAnalyzerWork(u32 uIdx) {
+    return &mMsgAnalyzerWork[uIdx];
+}
+
 inline u32 uGUIBase::getNextBasePointerPriority() {
     return mBasePointerPrio - mPointerPrioRange;
 }
@@ -7611,6 +7831,10 @@ inline u32 uGUIBase::getPrioGrp() {
 
 inline uGUIBase::GUI_RESULT uGUIBase::getResult() const {
     return mResult;
+}
+
+inline void uGUIBase::incMsgAnalyzerCount() {
+    ++mMsgAnalyzeCnt;
 }
 
 inline void uGUIBase::initWindowActive() {
@@ -7634,6 +7858,10 @@ inline bool uGUIBase::isBtnGuideInput(u32 idx) {
 
 inline bool uGUIBase::isExistInputEvent() {
     return mInputEventId != 0;
+}
+
+inline bool uGUIBase::isGUIMove() const {
+    return !isBaseF(BASEF_OFFMOVE);
 }
 
 inline bool uGUIBase::isInputActive() const {
@@ -7693,8 +7921,38 @@ inline void uGUIBase::setMsgAnalyzerAutoClear(bool flag) {
     mMsgAnalyzeAutoClear = flag;
 }
 
+inline void uGUIBase::setMsgAnalyzerAutoColor(bool IsAutoColor) {
+    mMsgAnalyzeAutoColor = IsAutoColor;
+}
+
 inline void uGUIBase::setMsgAnalyzerScheduleId(u32 ScheduleId) {
     mMsgAnalyzeScheduleId = ScheduleId;
+}
+
+inline void uGUIBase::setNextRequestStartServer() {
+    if (mpServerRequestFuncRsv != nullptr) {
+        mpServerRequestFunc = nullptr;
+        ServerRequestFunc pReqFunc = mpServerRequestFuncRsv;
+        u32 CommandStatus = mServerCommandStatusRsv;
+        ServerSuccessCallBack pSuccessFunc = mpServerSuccessFuncRsv;
+        ServerFailedCallBack pFailedFunc = mpServerFailedFuncRsv;
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = pReqFunc;
+            mServerCommandStatusRsv = CommandStatus;
+            mpServerSuccessFuncRsv = pSuccessFunc;
+            mpServerFailedFuncRsv = pFailedFunc;
+        } else {
+            mpServerRequestFunc = pReqFunc;
+            mServerCommandStatus = CommandStatus;
+            mpServerSuccessFunc = pSuccessFunc;
+            mpServerFailedFunc = pFailedFunc;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+        mpServerRequestFuncRsv = nullptr;
+    } else {
+        stopRequestServerMove();
+    }
 }
 
 inline void uGUIBase::setObjectMessageColor(cGUIObject* pObj, MT_CTSTR msg, const MtColor& color, u32 uGenderType, bool bAutoWrap) {
@@ -7714,12 +7972,50 @@ inline void uGUIBase::setPointerPosReq(const MtVector2& pos, u32 uPrio) {
     static_cast<sGUIExt*>(sGUI::getInstance())->setPointerPosReq(this, pos, uPrio, getPrioGrp(), nullptr);
 }
 
+inline void uGUIBase::setPolygonColor(cGUIObjPolygon* p, const MtColor& col, u32 num) {
+    if (p == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < num; ++i) {
+        p->setColor(col, i);
+    }
+}
+
+inline void uGUIBase::stopRequestServerMove() {
+    mpServerRequestFunc = mpServerRequestFuncRsv = nullptr;
+}
+
+inline void uGUIBase::updatePointerGuide() {
+    updatePointerGuide(getBasePointerPriority());
+}
+
+inline void uGUIBase::updatePointerGuide(u32 uPrio) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->updatePointerGuide(uPrio);
+}
+
 inline uGUIBase::InputTextKeyboardHook::InputTextKeyboardHook() : mOwner(nullptr) {
 }
 
 inline void uGUIBase::InputTextKeyboardHook::init(uGUIBase* owner) {
     // unproven
     mOwner = owner;
+}
+
+inline MtAllocator* uGUIBase::cAdjustableWindow::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cAdjustableWindow::DTI);
+}
+
+inline MtSize uGUIBase::cAdjustableWindow::getCenterSize() const {
+    return getSize(CELL_CT);
+}
+
+inline MtSize uGUIBase::cAdjustableWindow::getDefaultCenterSize() const {
+    return mDefaultCenterSize;
+}
+
+inline cGUIInstance* uGUIBase::cAdjustableWindow::getInstance() {
+    return mpInstance;
 }
 
 inline cGUIObjPolygon* uGUIBase::cAdjustableWindow::getObj(uGUIBase::cAdjustableWindow::CELL cell) {
@@ -7734,6 +8030,14 @@ inline MtSizeF uGUIBase::cAdjustableWindow::getSize(uGUIBase::cAdjustableWindow:
     return mpObjWindows[cell] != nullptr ? MtSizeF(mpObjWindows[cell]->getSize()) : MtSizeF::Zero;
 }
 
+inline void* uGUIBase::cAdjustableWindow::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cAdjustableWindow::DTI)->memAlloc(sz, align, ::uGUIBase::cAdjustableWindow::DTI.::MtDTI::getID());
+}
+
+inline void uGUIBase::cAdjustableWindow::setDefaultCenterSize(const MtSize& size) {
+    mDefaultCenterSize = size;
+}
+
 inline uGUIBase::cAdjustableWindow::stGradation::stGradation() {
     this->mpObj = nullptr;
     this->mSize = ::MtSizeF::Zero;
@@ -7741,6 +8045,10 @@ inline uGUIBase::cAdjustableWindow::stGradation::stGradation() {
 
 inline uGUIBase::cAdjustableWindow::stOption::stOption() {
     changeWidth = changeHeight = true;
+}
+
+inline u32 uGUIBase::cArcLoader::getId() {
+    return mId;
 }
 
 inline void uGUIBase::cArcLoader::release() {
@@ -7755,6 +8063,22 @@ inline void uGUIBase::cArcLoader::release() {
     mIsComplete = false;
 }
 
+inline void uGUIBase::cArcLoader::request(ARC_TAGID arc_tag, f32 wait_frame) {
+    if (mArcTagIdReq != arc_tag) {
+        if (mArcTagId != arc_tag && arc_tag != 1) {
+            mArcTagIdReq = arc_tag;
+            mTimer = wait_frame;
+            mIsLoading = true;
+        } else {
+            mArcTagIdReq = 1;
+        }
+    }
+}
+
+inline void uGUIBase::cArcLoader::setId(u32 id) {
+    mId = id;
+}
+
 inline uGUIBase::cCalcMovePos::cCalcMovePos() : mPos(MtVector2::Zero), mDist(MtVector2::Zero), mTargetPos(MtVector2::Zero), mTimer(0.0f), mFrame(0.0f) {
 }
 
@@ -7762,8 +8086,17 @@ inline f32 uGUIBase::cCalcMovePos::getMoveLength() const {
     return mTargetPos.x - mPos.x;
 }
 
+inline const MtVector2& uGUIBase::cCalcMovePos::getPosVec2() const {
+    return mPos;
+}
+
 inline f32 uGUIBase::cCalcMovePos::getRate() {
     return mTimer / mFrame;
+}
+
+inline const MtVector2& uGUIBase::cCalcMovePos::getTargetPosVec2() const {
+    // unproven
+    return mTargetPos;
 }
 
 inline bool uGUIBase::cCalcMovePos::isEnd() const {
@@ -7806,6 +8139,12 @@ inline bool uGUIBase::cCalcMovePos::update(const f32 delta) {
     return true;
 }
 
+inline void uGUIBase::cDuplicateData::operator delete(void* padr) {
+    // unproven
+    // unproven
+    uGUIBase::getAllocator()->memFree(padr);
+}
+
 inline void* uGUIBase::cDuplicateData::operator new(size_t sz) {
     return ::MtMemoryAllocator::getAllocator(::uGUIBase::DTI)->memAlloc(sz, 16u);
 }
@@ -7823,6 +8162,23 @@ inline void uGUIBase::cHorizontalList::setTabType(bool bTabType) {
         setPresetSE(nGUIExt::TRG_LEFT, 0);
         setPresetSE(nGUIExt::TRG_RIGHT, 0);
     }
+}
+
+inline void uGUIBase::cImageDownloader::release() {
+    if (mHandle < sHttpClient::HTTP_CLIENT_MAX_NUM && mHandle > 0) {
+        sHttpClient::getInstance()->abort(mHandle);
+    }
+    if (mpImage != nullptr) {
+        cResource::getAllocator()->memFree(mpImage);
+    }
+    mURL.format("");
+    mpImage = nullptr;
+    mImageSize = 0;
+    mHandle = 0;
+    mIsFail = false;
+    mIsLoading = false;
+    mIsComplete = false;
+    mJobHandle = 0;
 }
 
 inline uGUIBase::cInputGuideMonitor::cInputGuideMonitor() : mLastUpdateButtonGuideFrame(0), mLastActPltType(255) {
@@ -7853,8 +8209,31 @@ inline MtAllocator* uGUIBase::cMatrix::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(DTI);
 }
 
+inline s32 uGUIBase::cMatrix::getColumn() const {
+    // unproven
+    return mColumn;
+}
+
+inline s32 uGUIBase::cMatrix::getRowOfColumn(s32 sCol) const {
+    if (mColumn == 0) {
+        return mRow;
+    }
+    const s32 sRest = mItemNum % mColumn;
+    return sRest > 0 && sRest <= sCol ? mRow - 1 : mRow;
+}
+
 inline void* uGUIBase::cMatrix::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, DTI.getID());
+}
+
+inline void uGUIBase::cMatrix::setTrgLoopX(bool flag) {
+    mEnableTrgLoop = flag ? flag : mEnableTrgLoop;
+    mEnableTrgLoopX = flag;
+}
+
+inline void uGUIBase::cMatrix::setTrgLoopY(bool flag) {
+    mEnableTrgLoop = flag ? flag : mEnableTrgLoop;
+    mEnableTrgLoopY = flag;
 }
 
 inline uGUIBase::cMsgAnalyzer::cMsgAnalyzer() {
@@ -7867,8 +8246,27 @@ inline void uGUIBase::cReferenceUIBase::addMouseTouchListDefault(cControl* pCtrl
     }
 }
 
+inline f32 uGUIBase::cReferenceUIBtnGuide::getTotalWidth() const {
+    f32 total_width = 0.0f;
+    for (u32 i = 0; i < mWork.length(); i++) {
+        const cWork* pWork = mWork[i];
+        if (pWork == nullptr || pWork->mpInst == nullptr || !pWork->mEnable) {
+            continue;
+        }
+        const f32 width = cGUIUtility::getSize(pWork->mpObjL).x + cGUIUtility::getSize(pWork->mpObjC).x + cGUIUtility::getSize(pWork->mpObjR).x;
+        total_width += width;
+    }
+    return total_width;
+}
+
 inline void* uGUIBase::cReferenceUIBtnGuide::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIBtnGuide::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIBtnGuide::DTI.::MtDTI::getID());
+}
+
+inline void uGUIBase::cReferenceUIBtnGuide::setFocusCtrl(bool bFocus) {
+    if (mpCtrl != nullptr) {
+        mpCtrl->setFocus(bFocus);
+    }
 }
 
 inline void uGUIBase::cReferenceUIBtnGuide::setGuideTable(uGUIBase::cReferenceUIBtnGuide::stGuideBtnData* data) {
@@ -7928,6 +8326,11 @@ inline void uGUIBase::cReferenceUIBtnGuide::cWork::clear() {
     }
 }
 
+inline MtAllocator* uGUIBase::cReferenceUIBtnGuide::cWork::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline void* uGUIBase::cReferenceUIBtnGuide::cWork::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIBtnGuide::cWork::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIBtnGuide::cWork::DTI.::MtDTI::getID());
 }
@@ -7972,6 +8375,82 @@ inline uGUIBase::cReferenceUIBtnGuide::stGuideBtnData::stGuideBtnData(nKeyCustom
     mIsIgnoreModifier = isIgnoreModifier;
 }
 
+inline MtFloat2 uGUIBase::cReferenceUIButton::getCenterSize() {
+    // unproven
+    return mpObjC != nullptr ? mpObjC->getSize() : MtFloat2(0.0f, 0.0f);
+}
+
+inline cGUIObjMessage* uGUIBase::cReferenceUIButton::getMessageObject() {
+    return mpObjMsgText;
+}
+
+inline u32 uGUIBase::cReferenceUIChargesInfo::getCourseNum() {
+    u32 count = 0;
+    for (u32 i = 0; i < sGame::getInstance()->getChargeCourseNum(); i++) {
+        if (sGame::getInstance()->isChargeCourseEnableIndex(i)) {
+            count++;
+        }
+    }
+    return count;
+}
+
+inline u32 uGUIBase::cReferenceUIChargesInfo::getFirstPrioCourse() {
+    u8 prio0 = 0;
+    u8 prio1 = 0;
+    u64 end_time = 0;
+    u32 course = 0;
+    for (u32 i = 0; i < sGame::getInstance()->getChargeCourseNum(); i++) {
+        if (sGame::getInstance()->isChargeCourseEnableIndex(i)) {
+            sGame::chargeCourseParam* pParam = sGame::getInstance()->getChargeCourseIndex(i);
+            if (pParam != nullptr) {
+                bool changeCourse = false;
+                if (course == 0) {
+                    changeCourse = true;
+                } else if (prio0 > pParam->mPrioGroup) {
+                    changeCourse = true;
+                } else if (prio0 == pParam->mPrioGroup) {
+                    if (pParam->mEndTime != 0 && end_time > pParam->mEndTime) {
+                        changeCourse = true;
+                    } else if (end_time == pParam->mEndTime && prio1 > pParam->mPrioSameTime) {
+                        changeCourse = true;
+                    }
+                }
+                if (changeCourse) {
+                    prio0 = pParam->mPrioGroup;
+                    prio1 = pParam->mPrioSameTime;
+                    end_time = pParam->mEndTime;
+                    course = pParam->mCourseId;
+                }
+            }
+        }
+    }
+    return course;
+}
+
+inline f32 uGUIBase::cReferenceUIChargesInfo::getWidth() {
+    if (mCurrentIdxData >= mList.length()) {
+        return 0.0f;
+    }
+    cData* pData = mList[mCurrentIdxData];
+    if (mSizeWFix != 0.0f) {
+        return mSizeWFix;
+    }
+    if (pData->mDispF & DISPF_ICON) {
+        return 22.0f;
+    }
+    f32 width;
+    if (pData->mDispF & DISPF_COURSE) {
+        width = cGUIUtility::getMsgWidth(mpObjMsgCourse) + 22.0f;
+    } else {
+        width = cGUIUtility::getMsgWidth(mpObjMsgEffect) + 22.0f;
+    }
+    width += mBaseLRSize;
+    if (pData->mDispF & DISPF_LIMIT) {
+        width += 63.0f;
+    }
+    return width;
+}
+
 inline bool uGUIBase::cReferenceUIChargesInfo::isDispEnable(uGUIBase::cReferenceUIChargesInfo::cData* pData) {
     if (pData == nullptr) {
         return false;
@@ -7999,13 +8478,54 @@ inline void uGUIBase::cReferenceUIChargesInfo::setSizeWFix(f32 fSizeW) {
     mSizeWFix = fSizeW;
 }
 
+inline u32 uGUIBase::cReferenceUICheckList::getCheckNum() {
+    u32 checkNum = 0;
+    for (u32 i = 0; i < mCheckBoxNum; i++) {
+        cList* pList = mListArray[i];
+        if (pList != nullptr) {
+            checkNum += pList->mCheckbox.mCheck;
+        }
+    }
+    return checkNum;
+}
+
+inline void uGUIBase::cReferenceUICheckList::initCtrlPos(s32 sPos) {
+    if (mpMtxCtrl != nullptr) {
+        mpMtxCtrl->setCurrentPos(sPos, false);
+    }
+}
+
+inline void uGUIBase::cReferenceUICheckList::setMaxCheckNum(u32 n) {
+    mMaxCheckNum = n;
+}
+
+inline void uGUIBase::cReferenceUICheckList::setModeSingle(bool b) {
+    mFlag.onoff(FLAG_MODE_SINGLE, b);
+}
+
+inline void uGUIBase::cReferenceUICheckList::setMoveDecide(bool b) {
+    mFlag.onoff(FLAG_MOVE_BUTTON, b);
+}
+
+inline void uGUIBase::cReferenceUICheckList::setNeedCheckNum(u32 n) {
+    mNeedCheckNum = n;
+}
+
 inline void uGUIBase::cReferenceUICheckList::setTblWindow(const u32* pTbl) {
     memcpy(mTblWindow, pTbl, sizeof(mTblWindow));
+}
+
+inline void uGUIBase::cReferenceUICheckList::setWait(bool b) {
+    mFlag.onoff(FLAG_WAIT, b);
 }
 
 inline bool uGUIBase::cReferenceUICheckbox::isCheck() const {
     // unproven
     return mCheck;
+}
+
+inline bool uGUIBase::cReferenceUICheckbox::isForbid() const {
+    return mIsForbid;
 }
 
 inline void uGUIBase::cReferenceUICheckbox::reverseCheck() {
@@ -8027,6 +8547,20 @@ __attribute__((used)) inline void uGUIBase::cReferenceUICheckbox::setFocus(bool 
     _update();
 }
 
+inline void uGUIBase::cReferenceUICheckbox::setForbid(bool bForbid, bool bCheck) {
+    mIsForbid = bForbid;
+    mCheck = bCheck;
+    _update();
+}
+
+inline MtAllocator* uGUIBase::cReferenceUIClanEmblem::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIClanEmblem::DTI);
+}
+
+inline void* uGUIBase::cReferenceUIClanEmblem::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIBase::cReferenceUIClanEmblem::DTI.::MtDTI::getID());
+}
+
 inline void uGUIBase::cReferenceUIClanEmblem::setColor(uGUIBase::cReferenceUIClanEmblem::COLOR_TYPE colorType, const MtColor& color) {
     cGUIObjPolygon* obj_polygon = nullptr;
     if (colorType == COLOR_TYPE_MAIN) {
@@ -8045,8 +8579,39 @@ inline uGUIBase::cReferenceUIClanEmblem::guiDataObj::guiDataObj() : fix_pattern_
     // unproven
 }
 
+inline void uGUIBase::cReferenceUICloseBtn::setEnable(bool bEnable) {
+    mEnable = bEnable;
+}
+
+inline uGUIBase::cHorizontalList* uGUIBase::cReferenceUIEditSlider::getControl() const {
+    // unproven
+    return this->mpCtrl;
+}
+
+__attribute__((used)) inline bool uGUIBase::cReferenceUIEditSlider::isFocus() {
+    return mFocus;
+}
+
 inline void* uGUIBase::cReferenceUIEditSlider::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIEditSlider::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIEditSlider::DTI.::MtDTI::getID());
+}
+
+inline void uGUIBase::cReferenceUIEditSlider::setSpdUpAddAdd(s32 sValue) {
+    if (mpCtrl != nullptr) {
+        mpCtrl->setSpdUpAddAdd(sValue);
+    }
+}
+
+inline void uGUIBase::cReferenceUIEditSlider::setSpdUpAddMax(s32 sValue) {
+    if (mpCtrl != nullptr) {
+        mpCtrl->setSpdUpAddMax(sValue);
+    }
+}
+
+inline void uGUIBase::cReferenceUIEditSlider::setSpdUpChk(u32 uValue) {
+    if (mpCtrl != nullptr) {
+        mpCtrl->setSpdUpChk(uValue);
+    }
 }
 
 inline uGUIBase::cReferenceUIGoldRim::cReferenceUIGoldRim() : mpInstance(nullptr), mpOBJ_msg_wlth_m_amount(nullptr), mpOBJ_msg_wlth_pic(nullptr), mpOBJ_msg_wlth_left(nullptr), mpOBJ_msg_wlth_center(nullptr), mpOBJ_msg_wlth_right(nullptr), mType() {
@@ -8054,6 +8619,30 @@ inline uGUIBase::cReferenceUIGoldRim::cReferenceUIGoldRim() : mpInstance(nullptr
 
 inline void* uGUIBase::cReferenceUIGoldRim::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIGoldRim::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIGoldRim::DTI.::MtDTI::getID());
+}
+
+inline s32 uGUIBase::cReferenceUIIconButton::getJobId() const {
+    return mJobId;
+}
+
+inline void uGUIBase::cReferenceUIIconButton::setColorFrame(s32 colorFrame) {
+    mColorFrame = colorFrame;
+    if (mOBJ_fix_job_waku01 != nullptr) {
+        mOBJ_fix_job_waku01->setCurrentFrame(colorFrame, true);
+    }
+}
+
+inline void uGUIBase::cReferenceUIIconButton::setIconFrame(s32 iconFrame) {
+    mIconFrame = iconFrame;
+    if (mOBJ_fix_job_f_job != nullptr) {
+        mOBJ_fix_job_f_job->setCurrentFrame(iconFrame, true);
+    }
+}
+
+inline void uGUIBase::cReferenceUIIconComm::setCurrentFrame(u32 uFrame) {
+    if (mpInstance) {
+        mpInstance->setCurrentFrame(static_cast<f32>(uFrame), true);
+    }
 }
 
 inline void* uGUIBase::cReferenceUIIconEquip::operator new(size_t sz, u32 align) {
@@ -8067,6 +8656,17 @@ inline void uGUIBase::cReferenceUIIconItem::clearNum() {
     mLocalNum = 0;
 }
 
+inline void uGUIBase::cReferenceUIIconItem::clearQuality() {
+    if (mpQuality != nullptr) {
+        setObjectMessage(mpQuality, "", 0, false);
+    }
+    mQuality = 0;
+}
+
+inline bool uGUIBase::cReferenceUIIconItem::isDispName() {
+    return mIsDispName;
+}
+
 inline void* uGUIBase::cReferenceUIIconItem::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIIconItem::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIIconItem::DTI.::MtDTI::getID());
 }
@@ -8075,10 +8675,24 @@ inline void uGUIBase::cReferenceUIIconItem::setDispNumZero(bool b) {
     mIsDispNumZero = b;
 }
 
+inline void uGUIBase::cReferenceUIIconItem::setEquipColor(uGUIBase::cReferenceUIIconItem::EQUIP_COLOR color) {
+    cGUIUtility::setCurrentFrame(mpColor, static_cast<f32>(color), true);
+}
+
 inline void uGUIBase::cReferenceUIIconItem::setInstVisible(cGUIInstance* pInst, bool b) {
     if (pInst != nullptr) {
         pInst->cGUIInstance::setVisible(b);
     }
+}
+
+inline void uGUIBase::cReferenceUIIconItem::setPosItemDetail(const MtVector3& vPos) {
+    mPosItemDetail = vPos;
+}
+
+__attribute__((used)) inline void uGUIBase::cReferenceUIIconItem::setVisible(bool b) {
+    setVisibleIcon(b);
+    setVisibleBG(b);
+    setVisibleInfo(b);
 }
 
 inline void uGUIBase::cReferenceUIIconItem::setVisibleBG(bool b) {
@@ -8095,6 +8709,18 @@ inline void uGUIBase::cReferenceUIIconItem::setVisibleInfo(bool b) {
 
 inline void* uGUIBase::cReferenceUIIconItemCharges::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIIconItemCharges::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIIconItemCharges::DTI.::MtDTI::getID());
+}
+
+inline void uGUIBase::cReferenceUIIconJob::noBaseDisableSequence() {
+    if (mpInstance != nullptr) {
+        mpInstance->setSequenceId(1000001);
+    }
+}
+
+inline void uGUIBase::cReferenceUIIconOnlineStatus::setCurrentFrame(s32 uFrame) {
+    if (mpInstance != nullptr) {
+        static_cast<cGUIInstAnimation*>(mpInstance)->setCurrentFrame(uFrame, true);
+    }
 }
 
 inline uGUIBase::cReferenceUIIconShake::cReferenceUIIconShake() : mMode(), mModeRequest(), mFrame(0.0f), mpInstShake00(nullptr), mpInstShake01(nullptr) {
@@ -8131,11 +8757,58 @@ inline void uGUIBase::cReferenceUIIconSkill::setupBase() {
     cGUIUtility::setCurrentFrame(mpInstAnimBase, base_frame + t2, true);
 }
 
+inline void uGUIBase::cReferenceUIIconStorage::setImage(uGUIBase::cReferenceUIIconStorage::TYPE type) {
+    cGUIUtility::setCurrentFrame(mpInstance, type, true);
+}
+
+inline void uGUIBase::cReferenceUIIconStorage::setImage(u32 bag_type) {
+    TYPE type = TYPE_STORAGE;
+    switch (bag_type) {
+        case nCharacterData::ITEM_BAG_TYPE_STORAGE:
+            type = TYPE_STORAGE;
+            break;
+        case nCharacterData::ITEM_BAG_TYPE_PL:
+            type = TYPE_PL;
+            break;
+        case nCharacterData::ITEM_BAG_TYPE_EX_STORAGE:
+            type = TYPE_EX_STORAGE;
+            break;
+        case nCharacterData::ITEM_BAG_TYPE_BAGGAGE_FREE:
+            type = TYPE_BAGGAGE_FREE;
+            break;
+        case nCharacterData::ITEM_BAG_TYPE_BAGGAGE_RENTAL01:
+            type = TYPE_BAGGAGE_RENTAL;
+            break;
+    }
+    setImage(type);
+}
+
+inline s32 uGUIBase::cReferenceUINumBox::getEditNum() const {
+    return mEditNum;
+}
+
 inline u32 uGUIBase::cReferenceUINumBox::getInputEvent() {
     if (mpUnit == nullptr) {
         return 0;
     }
     return mpUnit->mInputEventId;
+}
+
+inline s32 uGUIBase::cReferenceUINumBox::getMax() const {
+    return getMaxNum();
+}
+
+inline s32 uGUIBase::cReferenceUINumBox::getMin() const {
+    return getMinNum();
+}
+
+inline bool uGUIBase::cReferenceUINumBox::isEnableDispGuide() const {
+    return getMinNum() < getMaxNum();
+}
+
+inline void uGUIBase::cReferenceUINumBox::setCurrentNum(s32 Num) {
+    // unproven
+    mCurrentNum = Num;
 }
 
 inline u32 uGUIBase::cReferenceUINumBox::setInputEvent(u32 InputEvent) {
@@ -8147,8 +8820,44 @@ inline u32 uGUIBase::cReferenceUINumBox::setInputEvent(u32 InputEvent) {
     return InputEvent;
 }
 
+inline void uGUIBase::cReferenceUINumBox::setNumCore(s32 Num) {
+    // unproven
+    if (getMinNum() == getMaxNum()) {
+        setCurrentNum(getMinNum());
+        mGrayOutType = GRAYOUT_LR;
+    } else if (Num <= getMinNum()) {
+        setCurrentNum(getMinNum());
+        mGrayOutType = GRAYOUT_L;
+    } else if (Num >= getMaxNum()) {
+        setCurrentNum(getMaxNum());
+        mGrayOutType = GRAYOUT_R;
+    } else {
+        setCurrentNum(Num);
+        mGrayOutType = GRAYOUT_NONE;
+    }
+}
+
+inline void uGUIBase::cReferenceUINumBox::setSequence(u32 SeqId) {
+    if (mpInstance != nullptr) {
+        mpInstance->setSequenceId(SeqId);
+    }
+    setWidth(mCWidth);
+}
+
+inline void uGUIBase::cReferenceUINumBox::useComma() {
+    mIsUseComma = true;
+}
+
 inline s32 uGUIBase::cReferenceUINumPager::getNum() const {
     return mNum;
+}
+
+inline void uGUIBase::cReferenceUINumPager::setColorType(u8 uColorType) {
+    mColorType = uColorType;
+    if (mpOBJ_message != nullptr) {
+        MtColor color = uColorType == COLOR_BLACK ? MtColor(0xff233241) : sGUIExt::FONT_COLOR_DEFAULT;
+        mpOBJ_message->setColor(color);
+    }
 }
 
 inline void uGUIBase::cReferenceUINumPager::setMax(s32 n) {
@@ -8161,6 +8870,39 @@ inline void uGUIBase::cReferenceUINumPager::setNum(s32 n) {
     changeString();
 }
 
+inline void uGUIBase::cReferenceUIPageDot::addCurrentPos(u32 add) {
+    setCurrentPos(mCurrentPos + add);
+}
+
+inline u32 uGUIBase::cReferenceUIPageDot::getCurrentPos() {
+    return mCurrentPos;
+}
+
+inline MtAllocator* uGUIBase::cReferenceUIPageDot::cPageDotWork::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline f32 uGUIBase::cReferenceUIPullDown::getListSizeH() {
+    return mListSizeH;
+}
+
+inline u32 uGUIBase::cReferenceUIPullDown::getMessageNum() {
+    return mMsgArray.size();
+}
+
+inline uGUIBase::cReferenceUIPullDown::STATE uGUIBase::cReferenceUIPullDown::getState() const {
+    return mState;
+}
+
+inline bool uGUIBase::cReferenceUIPullDown::isCancel() {
+    return mCancel;
+}
+
+__attribute__((used)) inline bool uGUIBase::cReferenceUIPullDown::isFocus() {
+    return mFocus;
+}
+
 inline bool uGUIBase::cReferenceUIPullDown::isWakeup() const {
     return mState != STATE_NONE;
 }
@@ -8168,6 +8910,11 @@ inline bool uGUIBase::cReferenceUIPullDown::isWakeup() const {
 inline void uGUIBase::cReferenceUIPullDown::setIdx(s32 idx) {
     mScrList.setCurrentPos(idx);
     changeTitleText(idx);
+}
+
+inline void uGUIBase::cReferenceUIPullDown::setTitle(MT_CTSTR str) {
+    // unproven
+    mTitleText = str;
 }
 
 inline void uGUIBase::cReferenceUIPullDown::setUseKey(bool b) {
@@ -8197,6 +8944,14 @@ inline void* uGUIBase::cReferenceUIPullDown::cMsg::operator new(size_t sz, u32 a
     return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIPullDown::cMsg::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIPullDown::cMsg::DTI.::MtDTI::getID());
 }
 
+inline MtAllocator* uGUIBase::cReferenceUIPullDownSkill::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIPullDownSkill::DTI);
+}
+
+inline void* uGUIBase::cReferenceUIPullDownSkill::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIBase::cReferenceUIPullDownSkill::DTI.::MtDTI::getID());
+}
+
 inline uGUIBase::cReferenceUIPullDownSkill::cMsgEx::cMsgEx() {
     // unproven
 }
@@ -8214,6 +8969,19 @@ inline uGUIBase::cReferenceUIRadioButton::cReferenceUIRadioButton() {
     this->mFocus = false;
 }
 
+inline s32 uGUIBase::cReferenceUIRadioButton::getCurrentPos() {
+    // unproven
+    if (mpCtrl != nullptr) {
+        return mpCtrl->getCurrentPos();
+    }
+    return 0;
+}
+
+inline void uGUIBase::cReferenceUIRadioButton::cObject::setSelect(bool b) {
+    mIsSelect = b;
+    setSeq();
+}
+
 inline void uGUIBase::cReferenceUIRadioButton::cObject::setSeq() {
     if (mIsSelect) {
         mInst.setSequenceId(mIsFocus ? 1000000 : 1000001, false);
@@ -8222,8 +8990,47 @@ inline void uGUIBase::cReferenceUIRadioButton::cObject::setSeq() {
     }
 }
 
+inline f32 uGUIBase::cReferenceUIScrollBar::getDispRange() const {
+    return mDispRange;
+}
+
+inline f32 uGUIBase::cReferenceUIScrollBar::getMoveRange() const {
+    return mListRange - mDispRange;
+}
+
+inline f32 uGUIBase::cReferenceUIScrollBar::getSliderPos() {
+    return mScrollPos;
+}
+
+inline void uGUIBase::cReferenceUIScrollBar::setWheelCheckInstance(cGUIInstance* pInst) {
+    mpInstPolWheel = pInst;
+}
+
 inline uGUIBase::cReferenceUISelector::cReferenceUISelector() : mpObjMsg(nullptr), mpObjNullPointerPos(nullptr), mpObjPolyMouseCollisionCenter(nullptr), mpObjPolyMouseCollisionLeft(nullptr), mpObjPolyMouseCollisionRight(nullptr), mMsgList(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr), mIndex(0u) {
     // unproven
+}
+
+inline MtAllocator* uGUIBase::cReferenceUISelector::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUISelector::DTI);
+}
+
+inline void* uGUIBase::cReferenceUISelector::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIBase::cReferenceUISelector::DTI.::MtDTI::getID());
+}
+
+inline void uGUIBase::cReferenceUITab::_setVisibleLRGuide(uGUIBase::cReferenceUITab::cTabWork* pWork, u32 uIdx) {
+    if (pWork == nullptr) {
+        return;
+    }
+    cGUIUtility::setVisible(pWork->mpObjNullL, false);
+    cGUIUtility::setVisible(pWork->mpObjNullR, false);
+    if (mIsCtrlable && mVisibleNum > 1) {
+        if (uIdx == 0) {
+            cGUIUtility::setVisible(pWork->mpObjNullL, true);
+        } else if (uIdx + 1 == mVisibleNum) {
+            cGUIUtility::setVisible(pWork->mpObjNullR, true);
+        }
+    }
 }
 
 inline f32 uGUIBase::cReferenceUITab::getInstanceWidth(bool bVisibleNum) {
@@ -8233,6 +9040,10 @@ inline f32 uGUIBase::cReferenceUITab::getInstanceWidth(bool bVisibleNum) {
         fDistTab += cGUIUtility::getSize(mWork[0]->mpObjC).x + static_cast<f32>(getLRWidth()) + static_cast<f32>(mSpace);
     }
     return fDistTab;
+}
+
+inline u32 uGUIBase::cReferenceUITab::getTabNum() {
+    return mWork.size();
 }
 
 inline void* uGUIBase::cReferenceUITab::operator new(size_t sz, u32 align) {
@@ -8249,6 +9060,11 @@ inline void uGUIBase::cReferenceUITab::setPosBase(const MtVector4& v4Pos) {
             pWork->mpInst->setPositionY(m4PosBase.y + m4PosInstInit.y);
         }
     }
+}
+
+inline MtAllocator* uGUIBase::cReferenceUITab::cTabWork::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline MT_CTSTR uGUIBase::cReferenceUITextBox::getMessage() const {
@@ -8268,6 +9084,14 @@ inline void uGUIBase::cReferenceUIToggleBtn::setObjFrame(cGUIObject* pObj, f32 f
     if (pObj != nullptr) {
         pObj->setCurrentFrame(frame, true);
     }
+}
+
+inline s32 uGUIBase::cReferenceUIVlCursor::getCtrlPos() {
+    return mCtrlPos;
+}
+
+inline MtVector4 uGUIBase::cReferenceUIVlCursor::getPosInit() {
+    return mPosInit;
 }
 
 inline const MtVector4& uGUIBase::cReferenceUIVlCursor::getPosTarget() {
@@ -8315,12 +9139,49 @@ inline void* uGUIBase::cScreenAdjustPos::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uGUIBase::cScreenAdjustPos::DTI.getID());
 }
 
+inline uGUIBase::cReferenceUIScrollBar& uGUIBase::cScrollCtrl::getBar() {
+    return mBar;
+}
+
+inline f32 uGUIBase::cScrollCtrl::getNullDefaultPos() {
+    return mNullDefaultPos;
+}
+
+inline const uGUIBase::cCalcMovePos& uGUIBase::cScrollCtrl::getPosCtrl() {
+    // unproven
+    return mPosCtrl;
+}
+
+inline bool uGUIBase::cScrollCtrl::isScrollBottom() {
+    return mPosCtrl.getTargetPos() >= mBar.getMoveRange();
+}
+
+inline bool uGUIBase::cScrollCtrl::isScrollTop() {
+    return mPosCtrl.getTargetPos() <= 0.0f;
+}
+
 inline void uGUIBase::cScrollCtrl::resetPos() {
     setSliderPos(0.0f, true);
 }
 
 inline void uGUIBase::cScrollCtrl::setAutoUpdateMouseOperation(bool isAuto) {
     mIsAutoUpdateMouseOperation = isAuto;
+}
+
+inline void uGUIBase::cScrollCtrl::setBarSize(f32 bar_length, f32 list_range, f32 disp_range) {
+    mBar.setSize(bar_length, list_range, disp_range, true);
+}
+
+inline void uGUIBase::cScrollCtrl::setNullDefaultPos(f32 pos) {
+    mNullDefaultPos = pos;
+}
+
+inline void uGUIBase::cScrollCtrl::setScrollBottom() {
+    setSliderPos(mBar.getMoveRange(), false);
+}
+
+inline void uGUIBase::cScrollCtrl::setScrollDist(s32 dist) {
+    mScrollDist = dist;
 }
 
 inline void uGUIBase::cScrollCtrl::setup(uGUIBase* pUnit, cGUIInstance* pInstScrollBar, cGUIInstance* pInstNullScroll, cGUIObject* pObjWheelArea) {
@@ -8350,6 +9211,13 @@ inline void uGUIBase::cScrollList::addVisualItem(uGUIBase::cScrollListItemBase* 
     mVisualItemArray.add(pItem);
 }
 
+__attribute__((used)) inline uGUIBase::cScrollList::cScrollList() : mpOwner(nullptr), mpSetupFunc(nullptr), mpHideFunc(nullptr), mpMsgEventFunc(nullptr), mpVCtrl(nullptr), mVisibleTopPos(0.0f), mVisibleBottomPos(0.0f), mScreenCenterMargin(10.0f), mListPos(0), mDispNum(0), mPointObjPos(MtVector2::Zero), mPointerPos(MtVector2::Zero), mPointerPrio(10), mIsAutoDispPointer(false), mIsDecide(false), mIsCursorClear(false), mIsNoScrollNoCursor(false), mIsInputEvent(false), mIsDirectPosSet(false), mDecideEventSmenu(false), mIsExecuteCtrl(false), mIsPullDown(false), mClearFirst(false), mSeqChangeCallSetupFunc(false), mIsAdjustDecide(true), mIsAdjustTopbtn(false), mIsAdjustChkout(false), mIsAutoSetVisibleSize(true), mClickVol(-1), mIsFocusCursor(true) {
+    mItemArray.setAutoDelete(false);
+    mInfoArray.setAutoDelete(true);
+    mVisualItemArray.setAutoDelete(false);
+    mVisualInfoArray.setAutoDelete(true);
+}
+
 inline s32 uGUIBase::cScrollList::getCurrentPos() const {
     return this->mpVCtrl != nullptr ? this->mpVCtrl->getCurrentPos() : 0;
 }
@@ -8357,6 +9225,13 @@ inline s32 uGUIBase::cScrollList::getCurrentPos() const {
 inline uGUIBase::cReferenceUIVlCursor* uGUIBase::cScrollList::getCursor() {
     // unproven
     return &mCursor;
+}
+
+inline s32 uGUIBase::cScrollList::getDetailPos() const {
+    if (mpVCtrl != nullptr) {
+        return mpVCtrl->getDetailPos();
+    }
+    return 0;
 }
 
 inline uGUIBase::cScrollListInfoBase* uGUIBase::cScrollList::getInfo(u32 index) {
@@ -8371,12 +9246,48 @@ inline u32 uGUIBase::cScrollList::getInfoNum() const {
     return mInfoArray.length();
 }
 
+inline uGUIBase::cScrollListItemBase* uGUIBase::cScrollList::getItem(u32 index) {
+    if (index < mItemArray.length()) {
+        return mItemArray[index];
+    }
+    return nullptr;
+}
+
+inline MtTypedArray<uGUIBase::cScrollListInfoBase>& uGUIBase::cScrollList::getListInfo() {
+    // unproven
+    return mInfoArray;
+}
+
+inline MtTypedArray<uGUIBase::cScrollListInfoBase>& uGUIBase::cScrollList::getListVisualInfo() {
+    return mVisualInfoArray;
+}
+
+inline s32 uGUIBase::cScrollList::getOldPos() const {
+    // unproven
+    return mpVCtrl != nullptr ? mpVCtrl->getOldPos() : 0;
+}
+
 inline u32 uGUIBase::cScrollList::getPrioGrp() {
     return mpOwner != nullptr ? mpOwner->getPrioGrp() : 0;
 }
 
+inline bool uGUIBase::cScrollList::isAutoDispPointer() {
+    return mIsAutoDispPointer;
+}
+
 inline bool uGUIBase::cScrollList::isPullDown() const {
     return mIsPullDown;
+}
+
+inline void uGUIBase::cScrollList::offLRKeyPageSkip() {
+    if (mpVCtrl != nullptr) {
+        mpVCtrl->setScrollList(false);
+    }
+}
+
+inline uGUIBase::cReferenceUIVlCursor& uGUIBase::cScrollList::refCursor() {
+    // unproven
+    return mCursor;
 }
 
 inline void uGUIBase::cScrollList::resetPointerPos() {
@@ -8416,12 +9327,24 @@ inline void uGUIBase::cScrollList::setDecide(bool flag) {
     setListFocus(false);
 }
 
+inline void uGUIBase::cScrollList::setDecideEventSMenu() {
+    mDecideEventSmenu = true;
+}
+
 inline void uGUIBase::cScrollList::setDirectPosSet(bool isDirectPosSet) {
     mIsDirectPosSet = isDirectPosSet;
 }
 
+inline void uGUIBase::cScrollList::setIsAdjustChkout(bool flag) {
+    mIsAdjustChkout = flag;
+}
+
 inline void uGUIBase::cScrollList::setIsInputEvent(bool flag) {
     mIsInputEvent = flag;
+}
+
+inline void uGUIBase::cScrollList::setIsPullDown(bool flag) {
+    mIsPullDown = flag;
 }
 
 inline void uGUIBase::cScrollList::setListPos(s32 pos, bool isImmediate) {
@@ -8432,8 +9355,36 @@ inline void uGUIBase::cScrollList::setSeqChangeCallSetupFunc(bool flag) {
     mSeqChangeCallSetupFunc = flag;
 }
 
+inline void uGUIBase::cScrollList::setSliderPosEx(f32 scroll_pos, bool isImmediate) {
+    setSliderPos(scroll_pos, isImmediate);
+    updateListItem();
+}
+
+inline void uGUIBase::cScrollList::setTrgLoop(bool flag) {
+    // unproven
+    if (mpVCtrl != nullptr) {
+        mpVCtrl->setTrgLoop(flag);
+    }
+}
+
 inline void uGUIBase::cScrollList::setVisibleCursor(bool bVisible) {
     mCursor.setVisible(bVisible);
+}
+
+inline void uGUIBase::cScrollList::setup(uGUIBase* pUnit, cGUIInstance* pInstScrollBar, cGUIInstance* pInstNullScroll, cGUIObject* pObjWheelArea) {
+    // unproven
+    cScrollCtrl::setup(pUnit, pInstScrollBar, pInstNullScroll, pObjWheelArea);
+    if (pInstScrollBar != nullptr) {
+        pInstScrollBar->setVisible(false);
+    }
+}
+
+inline bool uGUIBase::cScrollList::updateScroll(f32 delta_time) {
+    if (cScrollCtrl::updateScroll(delta_time)) {
+        updateListItem();
+        return true;
+    }
+    return false;
 }
 
 inline u32 uGUIBase::cScrollListItemBase::getDefaultSeqID() {
@@ -8470,6 +9421,18 @@ inline void uGUIBase::cScrollListItemBase::setRefUIFocus(bool isFocus) {
     }
 }
 
+inline void uGUIBase::cScrollListItemBase::setUseIndex(s32 Index) {
+    mUseIndex = Index;
+}
+
+inline cGUIInstance* uGUIBase::cSupportBase::ManageDuplicateAuto(cGUIInstance* pInst) {
+    // unproven
+    if (mpUnit != nullptr) {
+        return mpUnit->ManageDuplicateAuto(pInst);
+    }
+    return nullptr;
+}
+
 inline bool uGUIBase::cSupportBase::getAutoClear() {
     return mAutoClear;
 }
@@ -8491,6 +9454,18 @@ inline void uGUIBase::cSupportBase::setInstanceVisible(cGUIInstance* pInst, bool
 inline void uGUIBase::cSupportBase::setObjectMessage(cGUIObject* pObj, MT_CTSTR msg, u32 uGenderType, bool bAutoWrap) {
     if (mpUnit != nullptr) {
         mpUnit->setObjectMessage(pObj, msg, uGenderType, bAutoWrap);
+    }
+}
+
+inline void uGUIBase::cSupportBase::setObjectMessageFromId(u32 instID, u32 objID, MT_CTSTR msg, u32 uGenderType, bool bAutoWrap) {
+    if (mpUnit != nullptr) {
+        mpUnit->setObjectMessageFromId(instID, objID, msg, uGenderType, bAutoWrap);
+    }
+}
+
+inline void uGUIBase::cSupportBase::setObjectMessageFromId(cGUIInstance* pInst, u32 objID, MT_CTSTR msg, u32 uGenderType, bool bAutoWrap) {
+    if (mpUnit != nullptr) {
+        mpUnit->setObjectMessageFromId(pInst, objID, msg, uGenderType, bAutoWrap);
     }
 }
 
@@ -8538,6 +9513,10 @@ inline void uGUIBase::cSupportInstAnim::setExecuteTree(bool b) {
     }
 }
 
+inline void uGUIBase::cSupportInstAnim::setIsPosPointerReqAuto(bool b) {
+    mIsPosPointerReqAuto = b;
+}
+
 inline void uGUIBase::cSupportInstAnim::setPosition(const MtVector4& pos) {
     if (mpInstance != nullptr) {
         mpInstance->setPosition(pos);
@@ -8562,7 +9541,21 @@ inline void uGUIBase::cSupportInstAnim::setVisible(bool visible) {
     }
 }
 
+inline bool uGUIBase::cTexArcLoader::isVisible() {
+    return mpObjTex && mpObjTex->isVisible();
+}
+
+inline void uGUIBase::cTexArcLoader::setVisible(bool IsVisible) {
+    if (mpObjTex != nullptr) {
+        mpObjTex->setVisible(IsVisible);
+    }
+}
+
 inline uGUIBase::cTextSlider::cTextSlider() : mpUnit(nullptr), mpInstNull(nullptr), mpObjMsg(nullptr), mpObjMask(nullptr), mDefaultPos(0.0f), mScrollWidth(0.0f), mTimer(0.0f), mSpeed(default_speed), mBeginFrame(default_begin_frame), mEndFrame(default_end_frame), mRno(RNO_NONE) {
+}
+
+inline cGUIObjMessage* uGUIBase::cTextSlider::getMsgObject() {
+    return mpObjMsg;
 }
 
 inline void uGUIBase::cTextSlider::setPos(f32 pos) {
@@ -8573,11 +9566,52 @@ inline void uGUIBase::cTextSlider::setPos(f32 pos) {
     }
 }
 
+inline MtAllocator* uGUIBase::cUnitWatcher::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cUnitWatcher::DTI);
+}
+
+inline void* uGUIBase::cUnitWatcher::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIBase::cUnitWatcher::DTI.::MtDTI::getID());
+}
+
+inline void uGUIBase::cValueList::setStr(u32 idx, MT_CTSTR str) {
+    mValues[idx] = str;
+    mNum = 0;
+    for (u32 i = 0; i < LIST_MAX; i++) {
+        if (mValues[i].length() != 0) {
+            mNum++;
+        }
+    }
+}
+
+inline void uGUIBase::cVarData::operator delete(void* padr) {
+    // unproven
+    // unproven
+    uGUIBase::getAllocator()->memFree(padr);
+}
+
+inline void* uGUIBase::cVarData::operator new(size_t sz) {
+    return uGUIBase::getAllocator()->memAlloc(sz, 16);
+}
+
 inline uGUIBase::cVerticalList::cVerticalList(s32 item_num, const u32* tags, s32 visible_size) : cControl(item_num, tags, 1), mVisibleSize(visible_size), mLocate(0), mOldLocate(0) {
     mMovePosMW = true;
     setPresetSE(0, 2);
     setPresetSE(1, 2);
     mIsScrollList = false;
+}
+
+inline s32 uGUIBase::cVerticalList::getLocate() const {
+    // unproven
+    return mLocate;
+}
+
+inline s32 uGUIBase::cVerticalList::getVisibleTopPos() const {
+    return mCurrentPos - mLocate;
+}
+
+inline bool uGUIBase::cVerticalList::isVisibleIndex(s32 idx) {
+    return getVisibleTopPos() <= idx && idx < getVisibleTopPos() + mVisibleSize;
 }
 
 inline void uGUIBase::cVerticalList::setScrollList(bool flag) {
@@ -8847,10 +9881,6 @@ inline void uGUIBase::cInterpolationValue::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cInterpolationValue::DTI)->memFree(p_addr);
 }
 
-inline void* uGUIBase::cUnitWatcher::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cUnitWatcher::DTI)->memAlloc(sz, align, ::uGUIBase::cUnitWatcher::DTI.::MtDTI::getID());
-}
-
 inline void uGUIBase::cUnitWatcher::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cUnitWatcher::DTI)->memFree(p_addr);
 }
@@ -9048,10 +10078,6 @@ inline void uGUIBase::cReferenceUIToggleBtn::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIToggleBtn::DTI)->memFree(p_addr);
 }
 
-inline void* uGUIBase::cReferenceUIPullDownSkill::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIPullDownSkill::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIPullDownSkill::DTI.::MtDTI::getID());
-}
-
 inline void uGUIBase::cReferenceUIPullDownSkill::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIPullDownSkill::DTI)->memFree(p_addr);
 }
@@ -9098,10 +10124,6 @@ inline void* uGUIBase::cReferenceUICheckListForClan::operator new(size_t sz, u32
 
 inline void uGUIBase::cReferenceUICheckListForClan::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUICheckListForClan::DTI)->memFree(p_addr);
-}
-
-inline void* uGUIBase::cReferenceUIClanEmblem::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIClanEmblem::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIClanEmblem::DTI.::MtDTI::getID());
 }
 
 inline void uGUIBase::cReferenceUIClanEmblem::operator delete(void* p_addr) {

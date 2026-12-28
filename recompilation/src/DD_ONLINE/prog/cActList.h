@@ -277,10 +277,6 @@ inline u32 cActParam::getNextAction() const {
     return this->mParam3;
 }
 
-inline u32 cActParam::getDmDetailType() const {
-    return (static_cast<unsigned int>(static_cast<long>(this->mParam4)) == 6) ? 1u : static_cast<unsigned int>(static_cast<long>(this->mParam4));
-}
-
 inline u32 cActParam::getParam0() const {
     return this->mParam0;
 }
@@ -297,16 +293,53 @@ inline u16 cActParam::getTurnType() const {
     return this->mTurnType;
 }
 
+inline cActList::cActList(const MtDTI* pDTI, u16 state, cActParam param, cActNetParam net_param) {
+    // unproven
+    mpDTI = pDTI;
+    mState = state;
+    mParam = param;
+    mNetParam = net_param;
+}
+
 inline u32 cActList::getState() const {
     return mState;
+}
+
+inline cActNetParam::cActNetParam(u8 interpolate, u8 msg, u8 periodic, u8 pri) : mInterpolateType(interpolate), mMsg(msg), mPeriodic(periodic), mPriority(pri) {
+    // unproven
+}
+
+inline u8 cActNetParam::getMsg() const {
+    return mMsg;
+}
+
+inline const cActNetParam& cActNetParam::operator=(const cActNetParam& src) {
+    // unproven
+    mInterpolateType = src.mInterpolateType;
+    mMsg = src.mMsg;
+    mPeriodic = src.mPeriodic;
+    mPriority = src.mPriority;
+    return *this;
 }
 
 inline cActParam::cActParam() : mParam0(0), mParam1(0), mParam2(0), mParam3(0), mParam4(0.0f), mParam5(0.0f), mParam6(0.0f), mParam7(0.0f), mBitWork(0), mTurnType(0), mRotSpeed(-1.0f) {
 }
 
+inline cActParam::cActParam(u32 param0, u32 param1, u32 param2, u32 param3, f32 param4, f32 param5, f32 param6, f32 param7, u16 bitwork, u16 turnType, f32 rotSpeed) : mParam0(param0), mParam1(param1), mParam2(param2), mParam3(param3), mParam4(param4), mParam5(param5), mParam6(param6), mParam7(param7), mBitWork(bitwork), mTurnType(turnType), mRotSpeed(rotSpeed) {
+    // unproven
+}
+
 inline u16 cActParam::getBitWork() const {
     // unproven
     return this->mBitWork;
+}
+
+inline u32 cActParam::getDmDetailType() const {
+    return static_cast<u32>(mParam4);
+}
+
+inline f32 cActParam::getFParam3() const {
+    return getParam7();
 }
 
 inline u32 cActParam::getParam3() const {
@@ -329,6 +362,26 @@ inline f32 cActParam::getParam6() const {
     return mParam6;
 }
 
+inline f32 cActParam::getParam7() const {
+    return mParam7;
+}
+
 inline f32 cActParam::getRotSpeed() const {
     return mRotSpeed;
+}
+
+inline const cActParam& cActParam::operator=(const cActParam& src) {
+    // unproven
+    mParam0 = src.mParam0;
+    mParam1 = src.mParam1;
+    mParam2 = src.mParam2;
+    mParam3 = src.mParam3;
+    mParam4 = src.mParam4;
+    mParam5 = src.mParam5;
+    mParam6 = src.mParam6;
+    mParam7 = src.mParam7;
+    mBitWork = src.mBitWork;
+    mTurnType = src.mTurnType;
+    mRotSpeed = src.mRotSpeed;
+    return *this;
 }

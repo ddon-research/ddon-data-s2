@@ -20,6 +20,7 @@ class MtSphere;
 class MtUI;
 class MtVector3;
 class MtVector4;
+namespace nCollision { class cGeometryJoint; }
 
 // Declarations
 class uCoord;
@@ -35,6 +36,7 @@ using u32 = unsigned int;
 
 class uCoord : public cUnit
 {
+    friend class nCollision::cGeometryJoint;
 public:
     enum ORDER
     {
@@ -143,6 +145,10 @@ inline u32 uCoord::getParentFlags() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline s32 uCoord::getParentNo() {
+    return mParentNo;
+}
+
 inline const MtVector3& uCoord::getPos() const {
     return this->mPos;
 }
@@ -168,6 +174,10 @@ inline const MtMatrix& uCoord::getWorldNullMatrix() const {
 
 inline MtVector3 uCoord::getWorldPos() const {
     return MtVector3(this->mWmat.m[3]);
+}
+
+__attribute__((used)) inline void uCoord::setAngleZXY(const MtVector4& v) {
+    setAngle(MtVector3(v));
 }
 
 inline void uCoord::setPos(const MtVector3& pos) {

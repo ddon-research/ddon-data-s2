@@ -156,6 +156,32 @@ inline void sInputText::resetCaret() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sMain.h"
+
+inline bool sInputText::isCandidateEnable() const {
+    return (mContextBackup.mState & STATE_CANDIDATE) != 0;
+}
+
+inline bool sInputText::isState(u32 state) const {
+    return (mContext.mState & state) != 0;
+}
+
+inline void sInputText::setState(u32 state, bool onoff) {
+    if (onoff) {
+        mContext.mState |= state;
+    } else {
+        mContext.mState &= ~state;
+    }
+}
+
+inline void sInputText::updateDeltaTime() {
+    u64 timer = sMain::getInstance()->getTimer();
+    if (mPrevTimer == 0) {
+        mPrevTimer = timer;
+    }
+    mDeltaTime = static_cast<u32>(timer - mPrevTimer);
+    mPrevTimer = timer;
+}
 
 inline void* sInputText::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sInputText::DTI)->memAlloc(sz, align, ::sInputText::DTI.::MtDTI::getID());

@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rBrowserFont::getDTI() const {
-    return rBrowserFont::DTI;
+inline rBrowserFont::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rBrowserFont::MyDTI rBrowserFont::DTI("rBrowserFont", &::cResource::DTI, 128ul, 0u, 0u);
+
+MtObject* rBrowserFont::MyDTI::newInstance() const {
+    return new (16u) rBrowserFont;
 }
 
 rBrowserFont::~rBrowserFont() {
@@ -21,14 +25,6 @@ rBrowserFont::~rBrowserFont() {
     }
     MtMemoryAllocator::getAllocator(rBrowserFont::DTI)->memFree(mpFontData);
     mpFontData = nullptr;
-}
-
-MT_CTSTR rBrowserFont::getExt() const {
-    return "bft";
-}
-
-MT_CTSTR rBrowserFont::getName() const {
-    return "rBrowserFont";
 }
 
 void rBrowserFont::clear() {
@@ -58,11 +54,15 @@ bool rBrowserFont::save(MtStream& out) {
     return true;
 }
 
-inline rBrowserFont::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rBrowserFont::getDTI() const {
+    return rBrowserFont::DTI;
+}
 
-rBrowserFont::MyDTI rBrowserFont::DTI("rBrowserFont", &::cResource::DTI, 128ul, 0u, 0u);
+MT_CTSTR rBrowserFont::getExt() const {
+    return "bft";
+}
 
-MtObject* rBrowserFont::MyDTI::newInstance() const {
-    return new (16u) rBrowserFont;
+MT_CTSTR rBrowserFont::getName() const {
+    return "rBrowserFont";
 }
 

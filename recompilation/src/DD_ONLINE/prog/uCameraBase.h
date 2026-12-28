@@ -467,6 +467,10 @@ inline void* cCameraQuake::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCameraQuake::DTI)->memAlloc(sz, align, ::cCameraQuake::DTI.::MtDTI::getID());
 }
 
+inline void uCameraBase::delQuake(uintptr taskNo, bool isForceDel) {
+    mQuake.del(taskNo, isForceDel);
+}
+
 inline f32 uCameraBase::getAngleY() {
     return calcAngleY(mTargetPos - mCameraPos);
 }

@@ -10,20 +10,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cKeyCustomParam::getDTI() const {
-    return cKeyCustomParam::DTI;
-}
-
 inline cKeyCustomParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cKeyCustomParam::MyDTI cKeyCustomParam::DTI("cKeyCustomParam", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rKeyCustomParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rKeyCustomParam::MyDTI rKeyCustomParam::DTI("rKeyCustomParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cKeyCustomParam::MyDTI::newInstance() const {
     return new (16u) cKeyCustomParam;
 }
 
-const MtDTI& rKeyCustomParam::getDTI() const {
-    return rKeyCustomParam::DTI;
+MtObject* rKeyCustomParam::MyDTI::newInstance() const {
+    return new (16u) rKeyCustomParam;
 }
 
 bool rKeyCustomParam::loadData(MtDataReader& in, cKeyCustomParam* pData) {
@@ -40,6 +40,10 @@ bool rKeyCustomParam::loadData(MtDataReader& in, cKeyCustomParam* pData) {
     return true;
 }
 
+const MtDTI& rKeyCustomParam::getDTI() const {
+    return rKeyCustomParam::DTI;
+}
+
 MT_CTSTR rKeyCustomParam::getExt() const {
     return "kcp";
 }
@@ -48,12 +52,8 @@ u32 rKeyCustomParam::getDataVersion() const {
     return 21;
 }
 
-inline rKeyCustomParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rKeyCustomParam::MyDTI rKeyCustomParam::DTI("rKeyCustomParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rKeyCustomParam::MyDTI::newInstance() const {
-    return new (16u) rKeyCustomParam;
+const MtDTI& cKeyCustomParam::getDTI() const {
+    return cKeyCustomParam::DTI;
 }
 
 template cKeyCustomParam* rTbl2<cKeyCustomParam>::getData(unsigned int);

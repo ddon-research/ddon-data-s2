@@ -114,8 +114,12 @@ nKeyCommand::stKeyCommandForFunction Job01FuncCommandTbl[3] = {
     {-1, 0, 0, static_cast<nKeyCommand::KEY_CMD_FUNC_SP>(4294967295), 255},
 };
 
-const MtDTI& cpJob01::getDTI() const {
-    return cpJob01::DTI;
+inline cpJob01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpJob01::MyDTI cpJob01::DTI("cpJob01", &::cpJobBase::DTI, 104ul, 0u, 0u);
+
+MtObject* cpJob01::MyDTI::newInstance() const {
+    return new (16u) cpJob01;
 }
 
 void* cpJob01::operator new(size_t sz, u32 align) {
@@ -132,6 +136,67 @@ void cpJob01::update() {
         mGuardModeNoCancelTimer = mGuardModeNoCancelTimer - sMain::getInstance()->mDeltaTime;
     }
     updateGuardInfo();
+}
+
+void cpJob01::updateGuardInfo() {
+    u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+    switch (actNo) {
+        case nHuman::ACT_JOB01_CUSTOM05:
+        case nHuman::ACT_JOB01_CUSTOM09:
+        case nHuman::ACT_JOB01_CUSTOM09_BACK:
+        case nHuman::ACT_JOB01_CUSTOM09_RIGHT:
+        case nHuman::ACT_JOB01_CUSTOM09_LEFT:
+        case nHuman::ACT_JOB01_CUSTOM09_NORMAL:
+            return;
+    }
+    if (mpHuman->isObjStatusOld(0x8020)) {
+        return;
+    }
+    mIsGuardMode = false;
+    mpHuman->getObjCollisionPtr()->killNode(1, 8);
+    if (mpHuman->isInvolveOCDAction()) {
+        return;
+    }
+    u32 work = 0;
+    bool isGuardCancel = cheakSequence(*mpHuman, 7, 1, work);
+    bool isGuardAction = false;
+    switch (actNo) {
+        case nHuman::ACT_JOB_01_GUARD_START:
+        case nHuman::ACT_JOB_01_GUARD_JUMP:
+        case nHuman::ACT_JOB_01_GUARD:
+        case nHuman::ACT_JOB_01_GUARD_AIR_START:
+        case nHuman::ACT_JOB_01_GUARD_REACTION:
+        case nHuman::ACT_JOB_01_GUARD_AIR_REACTION:
+            isGuardAction = true;
+            break;
+    }
+    if (mpHuman->isMaster()) {
+        if (mpHuman->checkEnableMenuUIAct() && !mpHuman->isItemMode()) {
+            if (mpHuman->getInputPtr()->mBtnInfo.on.subWeapon) {
+                if (isGuardCancel || isGuardAction) {
+                    mIsGuardMode = true;
+                    mpHuman->getObjCollisionPtr()->createNodeFromIndex(1, 8, false, 0xffffffff);
+                }
+            }
+        }
+    } else {
+        if (isGuardAction) {
+            mIsGuardMode = true;
+            mpHuman->getObjCollisionPtr()->createNodeFromIndex(1, 8, false, 0xffffffff);
+        }
+    }
+    mJustGuardTimer -= mpHuman->getDeltaTime();
+    if (mJustGuardTimer < 0.0f) {
+        mJustGuardTimer = 0.0f;
+    }
+    if (mpHuman->getInputPtr()->mBtnInfo.trg.subWeapon) {
+        mJustGuardTimer = mpHuman->getJobAdjustParam(11);
+        s32 level;
+        s32 param;
+        if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0087, level, param, 0)) {
+            mJustGuardTimer += static_cast<f32>(param);
+        }
+    }
 }
 
 void cpJob01::setupJobData() {
@@ -166,9 +231,75 @@ void cpJob01::setupJobData() {
 void cpJob01::callbackHitLand() {
 }
 
-__attribute__((weak)) void cpJob01::callbackGuard(cHitInfo* pHitInfo) {
-    DDON_STUB("cpJob01::callbackGuard")
-    /* stub */
+void cpJob01::callbackGuard(cHitInfo* pHitInfo) {
+    if (pHitInfo == nullptr || pHitInfo->mpAtkModel == nullptr || pHitInfo->mpDfdModel == nullptr || pHitInfo->mpGuardInfo == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpGuardInfo->mGuardDefenceResultType != 1) {
+        return;
+    }
+    if (mpHuman->isMyPlayer()) {
+        nDDOUtility::requestOnTutorialFlg(4);
+    }
+    cpMotionSe* pCpMotSe = static_cast<cpMotionSe*>(mpHuman->getRootComponent()->find(cpMotionSe::DTI, true, true));
+    if (pCpMotSe != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(pCpMotSe->getRequest(3), 101, mpHuman, mpHuman, -1);
+    }
+    if (mpHuman->getActMgrPtr() == nullptr) {
+        return;
+    }
+    switch (mpHuman->getActMgrPtr()->getActionNo()) {
+    case 4108:
+        return;
+    case 4120:
+    case 4121:
+    case 4122:
+    case 4123:
+    case 4124: {
+        MtVector3 dir(mpHuman->getWorldMatrix(-1).m[2]);
+        dir.setLength(1.0f);
+        mpHuman->mpShakeCtrl->shake(2, dir, 1);
+        return;
+    }
+    default:
+        break;
+    }
+    if (mpHuman->isHumanEnemy()) {
+        uHumanEnemy* pHmEm = static_cast<uHumanEnemy*>(mpHuman);
+        if (pHmEm->getGuardCounterCnt() != 0 && mpHuman->getPawnThinkPtr()->getGuardCnt() >= pHmEm->getGuardCounterCnt()) {
+            pHitInfo->mpGuardInfo->mIsJustGuardSuccess = true;
+            mpHuman->getPawnThinkPtr()->resetGuardCnt();
+        }
+    }
+    if (pHitInfo->mpGuardInfo->mIsJustGuardSuccess) {
+        if (mpHuman->isObjStatus(1)) {
+            if (mpHuman->checkEnableMenuUIAct()) {
+                if (!mpHuman->isHumanEnemy()) {
+                    mpHuman->getActionRequestPtr()->requestAction(8212);
+                } else {
+                    mpHuman->getActionRequestPtr()->requestAction(8214);
+                }
+            }
+        } else {
+            if (mpHuman->checkEnableMenuUIAct()) {
+                mpHuman->getActionRequestPtr()->requestAction(8213);
+            }
+        }
+        if (mpHuman->isMyPlayer()) {
+            nDDOUtility::requestOnTutorialFlg(5);
+        }
+        s32 level;
+        s32 param;
+        if (mpHuman->getContextPlayerInfo() != nullptr && mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0006, level, param, 0)) {
+            mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_JOB, 18, level, false);
+        }
+    } else {
+        if (mpHuman->isObjStatus(1)) {
+            mpHuman->getActionRequestPtr()->requestAction(8210);
+        } else {
+            mpHuman->getActionRequestPtr()->requestAction(8211);
+        }
+    }
 }
 
 void cpJob01::callbackGuard_calc(cHitInfo* pHitInfo) {
@@ -333,16 +464,7 @@ bool cpJob01::isCanCustom13() {
     return false;
 }
 
-__attribute__((weak)) void cpJob01::updateGuardInfo() {
-    DDON_STUB("cpJob01::updateGuardInfo")
-    /* stub */
-}
-
-inline cpJob01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpJob01::MyDTI cpJob01::DTI("cpJob01", &::cpJobBase::DTI, 104ul, 0u, 0u);
-
-MtObject* cpJob01::MyDTI::newInstance() const {
-    return new (16u) cpJob01;
+const MtDTI& cpJob01::getDTI() const {
+    return cpJob01::DTI;
 }
 

@@ -15,13 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nPhysics::Constraint::Axis::CalculateAxisAndError(nPhysics::CONSTRAINT& constraint, const nPhysics::RIGID_BODY_DATA& rigid_body1, const nPhysics::RIGID_BODY_DATA& rigid_body2, MtFloat4A& position_error, MtFloat4A& velocity_error) {
-    DDON_STUB("nPhysics::Constraint::Axis::CalculateAxisAndError")
-    /* stub */
-}
+inline nPhysics::Constraint::Axis::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nPhysics::Constraint::Axis::getDTI() const {
-    return nPhysics::Constraint::Axis::DTI;
+nPhysics::Constraint::Axis::MyDTI nPhysics::Constraint::Axis::DTI("nPhysics::Constraint::Axis", &::nPhysics::Constraint::Object::DTI, 112ul, 0u, 0u);
+
+MtObject* nPhysics::Constraint::Axis::MyDTI::newInstance() const {
+    return new (16u) nPhysics::Constraint::Axis;
 }
 
 nPhysics::Constraint::Axis::~Axis() {
@@ -40,12 +39,24 @@ u32 nPhysics::Constraint::Axis::getStatus() const {
     return mAxisInstance->Header.Status;
 }
 
-inline nPhysics::Constraint::Axis::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) void nPhysics::Constraint::Axis::CalculateAxisAndError(nPhysics::CONSTRAINT& constraint, const nPhysics::RIGID_BODY_DATA& rigid_body1, const nPhysics::RIGID_BODY_DATA& rigid_body2, MtFloat4A& position_error, MtFloat4A& velocity_error) {
+    DDON_STUB("nPhysics::Constraint::Axis::CalculateAxisAndError")
+    /* stub */
+}
 
-nPhysics::Constraint::Axis::MyDTI nPhysics::Constraint::Axis::DTI("nPhysics::Constraint::Axis", &::nPhysics::Constraint::Object::DTI, 112ul, 0u, 0u);
+const MtDTI& nPhysics::Constraint::Axis::getDTI() const {
+    return nPhysics::Constraint::Axis::DTI;
+}
 
-__attribute__((weak)) MtObject* nPhysics::Constraint::Axis::MyDTI::newInstance() const {
-    DDON_STUB("nPhysics::Constraint::Axis::MyDTI::newInstance")
-    return nullptr;
+inline nPhysics::Constraint::Axis::Axis() : nPhysics::Constraint::Object(nPhysics::CONSTRAINT::TYPE_AXIS) {
+    mAxisInstance = CreateConstraintInstance();
+    if (mAxisInstance == nullptr) {
+        setError();
+    }
+}
+
+inline void* nPhysics::Constraint::Axis::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::nPhysics::Constraint::Axis::DTI.::MtDTI::getID());
 }
 

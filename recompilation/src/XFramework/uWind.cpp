@@ -19,235 +19,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uShallowWind::getDTI() const {
-    return uShallowWind::DTI;
-}
-
-uShallowWind::~uShallowWind() {
-    clear();
-}
-
-__attribute__((weak)) void uShallowWind::setup() {
-    DDON_STUB("uShallowWind::setup")
-    /* stub */
-}
-
-void uShallowWind::clear() {
-    MtVector3* t0 = mpCurrentVectorBuff;
-    if (t0 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t0));
-        mpCurrentVectorBuff = nullptr;
-    }
-    MtVector3* t1 = mpNextVectorBuff;
-    if (t1 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t1));
-        mpNextVectorBuff = nullptr;
-    }
-    f32* t2 = mpSurfaceHeight;
-    if (t2 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t2));
-        mpSurfaceHeight = nullptr;
-    }
-    f32* t3 = mpGroundHeight;
-    if (t3 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t3));
-        mpGroundHeight = nullptr;
-    }
-    f32* t4 = mpWaterDepth;
-    if (t4 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t4));
-        mpWaterDepth = nullptr;
-    }
-    f32* t5 = mpAdvectZ;
-    if (t5 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t5));
-        mpAdvectZ = nullptr;
-    }
-    f32* t6 = mpAdvectX;
-    if (t6 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t6));
-        mpAdvectX = nullptr;
-    }
-    f32* t7 = mpWaterDepthDash;
-    if (t7 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t7));
-        mpWaterDepthDash = nullptr;
-    }
-    f32* t8 = mpAdvectZDash;
-    if (t8 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t8));
-        mpAdvectZDash = nullptr;
-    }
-    f32* t9 = mpAdvectXDash;
-    if (t9 != nullptr) {
-        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t9));
-        mpAdvectXDash = nullptr;
-    }
-}
-
-__attribute__((weak)) void uShallowWind::updateSolver() {
-    DDON_STUB("uShallowWind::updateSolver")
-    /* stub */
-}
-
-void uShallowWind::updateOrgWind() {
-    // Approximate from the ELF
-    if ((mIteratorZ * mIteratorX) != 0) {
-        f32 v0_3 = mDumpingCoef;
-        u32 v0_0 = mIteratorZ * mIteratorX;
-        MtVector3* p0_1 = mpNextVectorBuff;
-        for (unsigned int i0_2 = 0;;) {
-            p0_1->x = p0_1->x * v0_3;
-            p0_1->y = p0_1->y * v0_3;
-            p0_1->z = p0_1->z * v0_3;
-            if ((i0_2 + 1u) < v0_0) {
-                p0_1 += 1;
-                i0_2 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    this->uWind::updateOrgWind();
-    if ((mIteratorZ - 1u) > 1u) {
-        u32 v2_6 = mIteratorX;
-        float v2_10 = 10000.0f;
-        u32 v2_2 = v2_6 - 1u;
-        u32 v2_7 = mIteratorZ - 1u;
-        u32 v2_8 = v2_6 + 1u;
-        unsigned int i2_9 = 1;
-        unsigned int i3_0;
-        u32 v3_3;
-        f32 v4_0;
-        for (;;) {
-            if (v2_2 > 1u) {
-                MtVector3* v3_2 = mpNextVectorBuff;
-                f32* v3_1 = mpWaterDepth;
-                i3_0 = 1;
-                v3_3 = v2_8;
-                for (;;) {
-                    if ((v3_2[v3_3].y + v3_1[v3_3]) > v2_10) {
-                        v4_0 = v2_10;
-                    } else {
-                        if (0.0f > (v3_2[v3_3].y + v3_1[v3_3])) {
-                            v4_0 = 0.0f;
-                        } else {
-                            v4_0 = v3_2[v3_3].y + v3_1[v3_3];
-                        }
-                    }
-                    v3_1[v3_3] = v4_0;
-                    if ((i3_0 + 1u) < v2_2) {
-                        i3_0 += 1u;
-                        v3_3 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-            if ((i2_9 + 1u) < v2_7) {
-                v2_8 = v2_6 + v2_8;
-                i2_9 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-void uShallowWind::draw(cDraw* pdraw) {
-}
-
-__attribute__((weak)) void uShallowWind::updateAdvect() {
-    DDON_STUB("uShallowWind::updateAdvect")
-    /* stub */
-}
-
-void uShallowWind::updateVelocities() {
-    // Approximate from the ELF
-    f32 v0_13 = mGravity;
-    u32 v3_6;
-    if ((mIteratorZ - 1u) <= 2u) {
-        v3_6 = mIteratorZ - 1u;
-    } else {
-        u32 v0_7 = mIteratorX;
-        u32 v0_6 = mIteratorZ - 1u;
-        u32 v0_8 = (v0_7 * 2u) + 1u;
-        u32 v0_9 = v0_7 + 1u;
-        unsigned int i0_11 = 2;
-        u32 v0_12 = v0_7 - 1u;
-        u32 v1_1;
-        unsigned int i1_3;
-        u32 v1_4;
-        for (;;) {
-            if (v0_12 > 1u) {
-                f32* v1_6 = mpSurfaceHeight;
-                f32* v1_0 = mpAdvectZ;
-                v1_1 = v0_8;
-                i1_3 = 1;
-                v1_4 = v0_9;
-                for (;;) {
-                    v1_0[v1_1] = v1_0[v1_1] + ((v1_6[v1_1] - v1_6[v1_4]) * (mDxInv * (mTimeStep * v0_13)));
-                    if ((i1_3 + 1u) < v0_12) {
-                        v1_1 += 1u;
-                        i1_3 += 1u;
-                        v1_4 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-            if ((i0_11 + 1u) < v0_6) {
-                v0_8 = v0_7 + v0_8;
-                v0_9 = v0_7 + v0_9;
-                i0_11 += 1u;
-            } else {
-                v3_6 = v0_6;
-                break;
-            }
-        }
-    }
-    if (v3_6 > 1u) {
-        u32 v4_7 = mIteratorX;
-        u32 v4_2 = v4_7 - 1u;
-        u32 v4_8 = v4_7;
-        unsigned int i4_9 = 1;
-        unsigned int i5_0;
-        u32 v5_4;
-        for (;;) {
-            if (v4_2 > 2u) {
-                f32* v5_3 = mpSurfaceHeight;
-                f32* v5_2 = mpAdvectX;
-                i5_0 = 2;
-                v5_4 = v4_8;
-                for (;;) {
-                    v5_2[v5_4 + 2u] = v5_2[v5_4 + 2u] + ((v5_3[v5_4 + 2u] - v5_3[v5_4 + 1u]) * (mDxInv * (mTimeStep * v0_13)));
-                    if ((i5_0 + 1u) < v4_2) {
-                        i5_0 += 1u;
-                        v5_4 += 1u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-            if ((i4_9 + 1u) < v3_6) {
-                v4_8 = v4_7 + v4_8;
-                i4_9 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* uShallowWind::MyDTI::newInstance() const {
-    return new (16u) uShallowWind;
+MtObject* uWind::MyDTI::newInstance() const {
+    return new (16u) uWind;
 }
 
 void uWind::usage() {
 }
 
-const MtDTI& uWind::getDTI() const {
-    return uWind::DTI;
+MtObject* uWind::WindGenerator::MyDTI::newInstance() const {
+    return new (16u) uWind::WindGenerator;
 }
 
 uWind::uWind() {
@@ -562,6 +342,18 @@ void uWind::setup() {
     mAABB.maxpos.z = mBasePos.z + ((mGridPitch * 0.5f) * static_cast<float>(mIteratorZ));
 }
 
+void uWind::updateGeneratorWPos() {
+    for (u32 i = 0; i < 4; i++) {
+        mWindGenerator[i].updateGeneratorWPos();
+    }
+}
+
+void uWind::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mBasePos.x = offset.x + mBasePos.x;
+    mBasePos.y = offset.y + mBasePos.y;
+    mBasePos.z = offset.z + mBasePos.z;
+}
+
 void uWind::move() {
     sMain* t0 = sMain::mpInstance;
     f32 t1 = t0->mDeltaTime;
@@ -590,13 +382,14 @@ void uWind::move() {
     }
 }
 
-void uWind::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mBasePos.x = offset.x + mBasePos.x;
-    mBasePos.y = offset.y + mBasePos.y;
-    mBasePos.z = offset.z + mBasePos.z;
+__attribute__((weak)) void uWind::updateSolver() {
+    DDON_STUB("uWind::updateSolver")
+    /* stub */
 }
 
-void uWind::draw(cDraw* pdraw) {
+__attribute__((weak)) void uWind::updateOrgWind() {
+    DDON_STUB("uWind::updateOrgWind")
+    /* stub */
 }
 
 MtUI* uWind::createUI(MtProperty& prop) {
@@ -617,49 +410,18 @@ void uWind::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mWindGenerator", reinterpret_cast<MtObject*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 240))), 32u, 4u);
 }
 
-__attribute__((weak)) MtVector3 uWind::getWindForce(const MtVector3& pos) {
-    DDON_STUB("uWind::getWindForce")
-    __builtin_unreachable();
+f32 uWind::getGridPitch() {
+    return mGridPitch;
 }
 
-void uWind::setBasePos(MtVector3& pos) {
-    f32 t0 = pos.x;
-    mBasePos.x = t0;
-    f32 t1 = pos.y;
-    mBasePos.y = t1;
-    f32 t2 = pos.z;
-    mBasePos.z = t2;
-    mBasePos.pad_ = 0.0f;
-    mAABB.minpos.x = t0 - ((mGridPitch * 0.5f) * static_cast<float>(mIteratorX));
-    mAABB.minpos.y = t1 + -100000.0f;
-    mAABB.minpos.z = t2 - ((mGridPitch * 0.5f) * static_cast<float>(mIteratorZ));
-    mAABB.maxpos.x = t0 + ((mGridPitch * 0.5f) * static_cast<float>(mIteratorX));
-    mAABB.maxpos.y = t1 + 100000.0f;
-    mAABB.maxpos.z = t2 + ((mGridPitch * 0.5f) * static_cast<float>(mIteratorZ));
-    updateGeneratorWPos();
-}
-
-static auto ddon_emit_0x01b652f0 __attribute__((used)) = &uWind::getBasePos;
-
-__attribute__((weak)) void uWind::updateSolver() {
-    DDON_STUB("uWind::updateSolver")
-    /* stub */
-}
-
-__attribute__((weak)) void uWind::updateOrgWind() {
-    DDON_STUB("uWind::updateOrgWind")
-    /* stub */
-}
-
-__attribute__((weak)) MtVector3 uWind::getBiasWind(u32 idx) {
-    DDON_STUB("uWind::getBiasWind")
-    __builtin_unreachable();
-}
-
-void uWind::updateGeneratorWPos() {
-    for (u32 i = 0; i < 4; i++) {
-        mWindGenerator[i].updateGeneratorWPos();
-    }
+void uWind::setGridPitch(f32 pitch) {
+    mGridPitch = pitch;
+    mAABB.minpos.x = mBasePos.x - ((0.5f * pitch) * static_cast<float>(mIteratorX));
+    mAABB.minpos.y = mBasePos.y + -100000.0f;
+    mAABB.minpos.z = mBasePos.z - ((0.5f * pitch) * static_cast<float>(mIteratorZ));
+    mAABB.maxpos.x = mBasePos.x + ((0.5f * pitch) * static_cast<float>(mIteratorX));
+    mAABB.maxpos.y = mBasePos.y + 100000.0f;
+    mAABB.maxpos.z = mBasePos.z + ((0.5f * pitch) * static_cast<float>(mIteratorZ));
 }
 
 u32 uWind::getIteratorX() {
@@ -680,26 +442,62 @@ void uWind::setIteratorZ(u32 z) {
     setup();
 }
 
-f32 uWind::getGridPitch() {
-    return mGridPitch;
+static auto ddon_emit_0x01b652f0 __attribute__((used)) = &uWind::getBasePos;
+
+void uWind::setBasePos(MtVector3& pos) {
+    f32 t0 = pos.x;
+    mBasePos.x = t0;
+    f32 t1 = pos.y;
+    mBasePos.y = t1;
+    f32 t2 = pos.z;
+    mBasePos.z = t2;
+    mBasePos.pad_ = 0.0f;
+    mAABB.minpos.x = t0 - ((mGridPitch * 0.5f) * static_cast<float>(mIteratorX));
+    mAABB.minpos.y = t1 + -100000.0f;
+    mAABB.minpos.z = t2 - ((mGridPitch * 0.5f) * static_cast<float>(mIteratorZ));
+    mAABB.maxpos.x = t0 + ((mGridPitch * 0.5f) * static_cast<float>(mIteratorX));
+    mAABB.maxpos.y = t1 + 100000.0f;
+    mAABB.maxpos.z = t2 + ((mGridPitch * 0.5f) * static_cast<float>(mIteratorZ));
+    updateGeneratorWPos();
 }
 
-void uWind::setGridPitch(f32 pitch) {
-    mGridPitch = pitch;
-    mAABB.minpos.x = mBasePos.x - ((0.5f * pitch) * static_cast<float>(mIteratorX));
-    mAABB.minpos.y = mBasePos.y + -100000.0f;
-    mAABB.minpos.z = mBasePos.z - ((0.5f * pitch) * static_cast<float>(mIteratorZ));
-    mAABB.maxpos.x = mBasePos.x + ((0.5f * pitch) * static_cast<float>(mIteratorX));
-    mAABB.maxpos.y = mBasePos.y + 100000.0f;
-    mAABB.maxpos.z = mBasePos.z + ((0.5f * pitch) * static_cast<float>(mIteratorZ));
+void uWind::draw(cDraw* pdraw) {
 }
 
-MtObject* uWind::MyDTI::newInstance() const {
-    return new (16u) uWind;
+MtVector3 uWind::getBiasWind(u32 idx) {
+    MtVector3 composit_vec(0.0f, 0.0f, 0.0f);
+    f32 bias_intensity;
+    MtVector3 bias_vec;
+    WindGenerator* p_wg;
+    for (u32 i = 0; i < WIND_GENERATOR_MAX; i++) {
+        p_wg = &mWindGenerator[i];
+        if (!p_wg->mBeFlag) {
+            continue;
+        }
+        bias_intensity = p_wg->mForceBiasRatio * p_wg->mMaxForce;
+        switch (p_wg->mGeneratorType) {
+        case WindGenerator::WGEN_TYPE_PLANE:
+            bias_vec = p_wg->mPlane.normal;
+            break;
+        case WindGenerator::WGEN_TYPE_P_SPHERE:
+            bias_vec = getGridWPosFromIdx(idx) - p_wg->mSphere.pos;
+            bias_vec = bias_vec.normalize();
+            break;
+        }
+        bias_vec *= bias_intensity;
+        composit_vec += bias_vec;
+    }
+    return composit_vec;
 }
 
-const MtDTI& uWind::WindGenerator::getDTI() const {
-    return uWind::WindGenerator::DTI;
+MtVector3 uWind::getWindForce(const MtVector3& pos) {
+    MtVector3 wind(0.0f, 0.0f, 0.0f);
+    s32 idx = getGridIdxFromWPos(pos);
+    if (idx >= 0) {
+        wind = mpCurrentVectorBuff[idx];
+        wind += getBiasWind(idx);
+    }
+    return wind;
 }
 
 MtUI* uWind::WindGenerator::createUI(MtProperty& prop) {
@@ -765,9 +563,178 @@ void uWind::WindGenerator::setSphereRadius(f32 radius) {
     updateGeneratorWPos();
 }
 
-__attribute__((weak)) MtObject* uWind::WindGenerator::MyDTI::newInstance() const {
-    DDON_STUB("uWind::WindGenerator::MyDTI::newInstance")
-    return nullptr;
+MtObject* uShallowWind::MyDTI::newInstance() const {
+    return new (16u) uShallowWind;
+}
+
+uShallowWind::~uShallowWind() {
+    clear();
+}
+
+void uShallowWind::clear() {
+    MtVector3* t0 = mpCurrentVectorBuff;
+    if (t0 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t0));
+        mpCurrentVectorBuff = nullptr;
+    }
+    MtVector3* t1 = mpNextVectorBuff;
+    if (t1 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t1));
+        mpNextVectorBuff = nullptr;
+    }
+    f32* t2 = mpSurfaceHeight;
+    if (t2 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t2));
+        mpSurfaceHeight = nullptr;
+    }
+    f32* t3 = mpGroundHeight;
+    if (t3 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t3));
+        mpGroundHeight = nullptr;
+    }
+    f32* t4 = mpWaterDepth;
+    if (t4 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t4));
+        mpWaterDepth = nullptr;
+    }
+    f32* t5 = mpAdvectZ;
+    if (t5 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t5));
+        mpAdvectZ = nullptr;
+    }
+    f32* t6 = mpAdvectX;
+    if (t6 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t6));
+        mpAdvectX = nullptr;
+    }
+    f32* t7 = mpWaterDepthDash;
+    if (t7 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t7));
+        mpWaterDepthDash = nullptr;
+    }
+    f32* t8 = mpAdvectZDash;
+    if (t8 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t8));
+        mpAdvectZDash = nullptr;
+    }
+    f32* t9 = mpAdvectXDash;
+    if (t9 != nullptr) {
+        MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memFree(static_cast<void*>(t9));
+        mpAdvectXDash = nullptr;
+    }
+}
+
+void uShallowWind::setup() {
+    clear();
+    
+    u32 size = (mIteratorX * mIteratorZ) * sizeof(MtVector3);
+    mpCurrentVectorBuff = static_cast<MtVector3*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpCurrentVectorBuff, 0, size);
+    mpNextVectorBuff = static_cast<MtVector3*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpNextVectorBuff, 0, size);
+    
+    size = (mIteratorX * mIteratorZ) * sizeof(f32);
+    mpSurfaceHeight = static_cast<f32*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpSurfaceHeight, 0, size);
+    mpGroundHeight = static_cast<f32*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpGroundHeight, 0, size);
+    mpWaterDepth = static_cast<f32*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpWaterDepth, 0, size);
+    mpAdvectZ = static_cast<f32*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpAdvectZ, 0, size);
+    mpAdvectX = static_cast<f32*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpAdvectX, 0, size);
+    mpWaterDepthDash = static_cast<f32*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpWaterDepthDash, 0, size);
+    mpAdvectZDash = static_cast<f32*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpAdvectZDash, 0, size);
+    mpAdvectXDash = static_cast<f32*>(MtMemoryAllocator::getAllocator(uShallowWind::DTI)->memAlloc(size, 16u));
+    memset(mpAdvectXDash, 0, size);
+    
+    for (u32 z = 0; z < mIteratorZ; z++) {
+        for (u32 x = 0; x < mIteratorX; x++) {
+            u32 idx = z * mIteratorX + x;
+            mpGroundHeight[idx] = 0.0f;
+            mpWaterDepth[idx] = 50.0f;
+            mpSurfaceHeight[idx] = mpWaterDepth[idx] + mpGroundHeight[idx];
+            mpAdvectX[idx] = 0.0f;
+            mpAdvectZ[idx] = 0.0f;
+        }
+    }
+    
+    mStableHeight = mpSurfaceHeight[0];
+    
+    for (u32 i = 0; i < WIND_GENERATOR_MAX; i++) {
+        mWindGenerator[i].mpParent = this;
+    }
+    
+    updateGeneratorWPos();
+    mAABB.minpos.x = mBasePos.x - ((mGridPitch * 0.5f) * static_cast<f32>(mIteratorX));
+    mAABB.minpos.y = mBasePos.y + -100000.0f;
+    mAABB.minpos.z = mBasePos.z - ((mGridPitch * 0.5f) * static_cast<f32>(mIteratorZ));
+    mAABB.maxpos.x = mBasePos.x + ((mGridPitch * 0.5f) * static_cast<f32>(mIteratorX));
+    mAABB.maxpos.y = mBasePos.y + 100000.0f;
+    mAABB.maxpos.z = mBasePos.z + ((mGridPitch * 0.5f) * static_cast<f32>(mIteratorZ));
+}
+
+__attribute__((weak)) void uShallowWind::updateAdvect() {
+    DDON_STUB("uShallowWind::updateAdvect")
+    /* stub */
+}
+
+void uShallowWind::updateVelocities() {
+    f32 a = mGravity;
+    for (u32 z = 2; z < mIteratorZ - 1; z++) {
+        for (u32 x = 1; x < mIteratorX - 1; x++) {
+            u32 idx = x + z * mIteratorX;
+            mpAdvectZ[idx] += a * mTimeStep * mDxInv * (mpSurfaceHeight[idx] - mpSurfaceHeight[idx - mIteratorX]);
+        }
+    }
+    for (u32 z = 1; z < mIteratorZ - 1; z++) {
+        for (u32 x = 2; x < mIteratorX - 1; x++) {
+            u32 idx = x + z * mIteratorX;
+            mpAdvectX[idx] += a * mTimeStep * mDxInv * (mpSurfaceHeight[idx] - mpSurfaceHeight[idx - 1]);
+        }
+    }
+}
+
+__attribute__((weak)) void uShallowWind::updateSolver() {
+    DDON_STUB("uShallowWind::updateSolver")
+    /* stub */
+}
+
+void uShallowWind::updateOrgWind() {
+    for (u32 idx = 0; idx < mIteratorX * mIteratorZ; idx++) {
+        mpNextVectorBuff[idx] *= mDumpingCoef;
+    }
+    uWind::updateOrgWind();
+    for (u32 z = 1; z < mIteratorZ - 1; z++) {
+        for (u32 x = 1; x < mIteratorX - 1; x++) {
+            u32 idx = x + z * mIteratorX;
+            f32 depth = mpNextVectorBuff[idx].y + mpWaterDepth[idx];
+            if (depth > 10000.0f) {
+                depth = 10000.0f;
+            } else if (depth < 0.0f) {
+                depth = 0.0f;
+            }
+            mpWaterDepth[idx] = depth;
+        }
+    }
+}
+
+void uShallowWind::draw(cDraw* pdraw) {
+}
+
+const MtDTI& uWind::WindGenerator::getDTI() const {
+    return uWind::WindGenerator::DTI;
+}
+
+const MtDTI& uWind::getDTI() const {
+    return uWind::DTI;
+}
+
+const MtDTI& uShallowWind::getDTI() const {
+    return uShallowWind::DTI;
 }
 
 inline uWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -781,6 +748,39 @@ uWind::WindGenerator::MyDTI uWind::WindGenerator::DTI("uWind::WindGenerator", &:
 inline uShallowWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uShallowWind::MyDTI uShallowWind::DTI("uShallowWind", &::uWind::DTI, 848ul, 0u, 0u);
+
+inline s32 uWind::getGridIdxFromWPos(const MtVector3& pos) {
+    MtVector3 ispos = pos * (1.0f / mBaseScale);
+    if (mAABB.minpos.x > ispos.x || mAABB.minpos.z > ispos.z || ispos.x > mAABB.maxpos.x || ispos.z > mAABB.maxpos.z || mAABB.minpos.y > ispos.y || ispos.y > mAABB.maxpos.y) {
+        return -1;
+    }
+    MtVector3 extent = mAABB.getExtent();
+    MtVector3 local_pos = ispos - (mBasePos - extent);
+    s32 x = static_cast<s32>(local_pos.x / mGridPitch);
+    s32 z = static_cast<s32>(local_pos.z / mGridPitch);
+    u32 idx = z * mIteratorX + x;
+    return idx;
+}
+
+inline MtVector3 uWind::getGridWPosFromIdx(u32 idx) {
+    // unproven
+    MtVector3 pos;
+    MtVector3 extent = mAABB.getExtent();
+    MtVector3 base_pos = mBasePos - extent;
+    base_pos.x += mGridPitch * 0.5f;
+    base_pos.z += mGridPitch * 0.5f;
+    s32 z = idx / mIteratorX;
+    s32 x = idx - z * mIteratorX;
+    pos.x = base_pos.x + mGridPitch * x;
+    pos.y = mBasePos.y;
+    pos.z = base_pos.z + mGridPitch * z;
+    return pos;
+}
+
+inline void* uWind::WindGenerator::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uWind::WindGenerator::DTI.::MtDTI::getID());
+}
 
 inline void uWind::WindGenerator::updateGeneratorWPos() {
     if (mpParent == nullptr) {

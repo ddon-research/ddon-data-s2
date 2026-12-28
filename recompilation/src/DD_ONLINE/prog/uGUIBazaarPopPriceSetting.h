@@ -253,6 +253,34 @@ inline void uGUIBazaarPopPriceSetting::eventDirectSetting(u32 tag) {
     mpDecToCanCtrl->setFocus(false);
 }
 
+inline MT_CTSTR uGUIBazaarPopPriceSetting::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline u32 uGUIBazaarPopPriceSetting::getMenuTagToPos(u32 tagId) {
+    for (u32 i = 0; i < MENU_TAG_NUM; ++i) {
+        if (i == tagId) { return i; }
+    }
+    return 0;
+}
+
+inline MT_CTSTR uGUIBazaarPopPriceSetting::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline bool uGUIBazaarPopPriceSetting::isCancel() const {
+    return mIsCancel;
+}
+
+inline bool uGUIBazaarPopPriceSetting::isDecide() const {
+    return mIsDecide;
+}
+
+inline void uGUIBazaarPopPriceSetting::setMode(u32 mode) {
+    // unproven
+    this->mMode = mode;
+}
+
 inline MtAllocator* uGUIBazaarPopPriceSetting::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarPopPriceSetting::DTI);
 }

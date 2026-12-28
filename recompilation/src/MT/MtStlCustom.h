@@ -48,5 +48,9 @@ public:
 };
 
 template <typename Type, typename Alloc>
+inline MtStlSet<Type, Alloc>::MtStlSet() {
+}
+
+template <typename Type, typename Alloc>
 inline MtStlVector<Type, Alloc>::MtStlVector() {
 }

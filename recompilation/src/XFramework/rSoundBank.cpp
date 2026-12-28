@@ -23,19 +23,43 @@ inline void* rSoundBank::memAlloc(u32 size, u32 align) {
     return MtMemoryAllocator::getAllocator(rSoundBank::DTI)->memAlloc(size, align, rSoundBank::DTI.mID);
 }
 
-void rSoundBank::usage() {
+inline rSoundBank::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundBank::MyDTI rSoundBank::DTI("rSoundBank", &::cResource::DTI, 160ul, 0u, 0u);
+
+MtObject* rSoundBank::MyDTI::newInstance() const {
+    return new (16u) rSoundBank;
 }
 
-const MtDTI& rSoundBank::getDTI() const {
-    return rSoundBank::DTI;
+void rSoundBank::usage() {
 }
 
 rSoundBank::~rSoundBank() {
     freeAll();
 }
 
-MT_CTSTR rSoundBank::getExt() const {
-    return "sbkr";
+void rSoundBank::freeAll() {
+    if (mpElementArray != nullptr) {
+        for (u32 i = 0; i < mElementNum; i++) {
+            if (mpElementArray[i].mpSource != nullptr) {
+                mpElementArray[i].mpSource->release();
+                mpElementArray[i].mpSource = nullptr;
+            }
+        }
+    }
+    const void* pNativeCheck0 = &mpProgramArray[mProgramNum];
+    const void* pNativeCheck1 = mpElementArray;
+    MtMemoryAllocator::getAllocator(rSoundBank::DTI)->memFree(mpProgramArray);
+    if (pNativeCheck0 != pNativeCheck1) {
+        MtMemoryAllocator::getAllocator(rSoundBank::DTI)->memFree(mpElementArray);
+        MtMemoryAllocator::getAllocator(rSoundBank::DTI)->memFree(mpBusArray);
+    }
+    mProgramNum = 0;
+    mpProgramArray = nullptr;
+    mElementNum = 0;
+    mpElementArray = nullptr;
+    mBusNum = 0;
+    mpBusArray = nullptr;
 }
 
 bool rSoundBank::load(MtStream& in) {
@@ -175,35 +199,11 @@ __attribute__((weak)) u32 rSoundBank::enumAdaptedElement(bool(*pfunc)(const rSou
     return {};
 }
 
-void rSoundBank::freeAll() {
-    if (mpElementArray != nullptr) {
-        for (u32 i = 0; i < mElementNum; i++) {
-            if (mpElementArray[i].mpSource != nullptr) {
-                mpElementArray[i].mpSource->release();
-                mpElementArray[i].mpSource = nullptr;
-            }
-        }
-    }
-    const void* pNativeCheck0 = &mpProgramArray[mProgramNum];
-    const void* pNativeCheck1 = mpElementArray;
-    MtMemoryAllocator::getAllocator(rSoundBank::DTI)->memFree(mpProgramArray);
-    if (pNativeCheck0 != pNativeCheck1) {
-        MtMemoryAllocator::getAllocator(rSoundBank::DTI)->memFree(mpElementArray);
-        MtMemoryAllocator::getAllocator(rSoundBank::DTI)->memFree(mpBusArray);
-    }
-    mProgramNum = 0;
-    mpProgramArray = nullptr;
-    mElementNum = 0;
-    mpElementArray = nullptr;
-    mBusNum = 0;
-    mpBusArray = nullptr;
+const MtDTI& rSoundBank::getDTI() const {
+    return rSoundBank::DTI;
 }
 
-inline rSoundBank::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundBank::MyDTI rSoundBank::DTI("rSoundBank", &::cResource::DTI, 160ul, 0u, 0u);
-
-MtObject* rSoundBank::MyDTI::newInstance() const {
-    return new (16u) rSoundBank;
+MT_CTSTR rSoundBank::getExt() const {
+    return "sbkr";
 }
 

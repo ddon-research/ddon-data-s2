@@ -74,6 +74,11 @@ inline void* uScreenMap::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uScreenMap::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uScreenMap::DTI);
+}
+
 inline void uScreenMap::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uScreenMap::DTI)->memFree(p_addr);
 }

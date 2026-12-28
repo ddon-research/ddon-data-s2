@@ -99,6 +99,14 @@ inline void cpReturnTerritory::setReturnTerritoryLimitTime(f32 time) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline const MtVector3& cpReturnTerritory::getHomePoint() const {
+    return mHomePoint;
+}
+
+inline bool cpReturnTerritory::isTimeLimit() {
+    return mReturnTerritoryTimer >= mReturnTerritoryLimitTime;
+}
+
 inline MtAllocator* cpReturnTerritory::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpReturnTerritory::DTI);
 }

@@ -141,6 +141,13 @@ inline s32 sWorldOffset::getZ() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "aStage.h"
+#include "../../XFramework/sArea.h"
+#include "sAreaExt.h"
+
+inline void sWorldOffset::addWorldAbsoluteOffset(const MtVector3& ofs) {
+    mWorldAbsoluteOffset += ofs;
+}
 
 inline u32 sWorldOffset::getStatus() {
     return isWorldOffset() ? mStatus : ST_NONE;
@@ -152,6 +159,32 @@ inline MtVector3 sWorldOffset::getWorldAbsoluteOffset() {
 
 inline MtVector3 sWorldOffset::getWorldOffset() {
     return mWorldOffset;
+}
+
+inline bool sWorldOffset::isUseWorldOffset() {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return false;
+    }
+    aStage* pStage = static_cast<aStage*>(sArea::getInstance()->getArea(sAreaExt::LV_STAGE));
+    if (pStage->getStageJointCtrl() != nullptr) {
+        return true;
+    }
+    if (pStage->getStageFieldCtrl() != nullptr) {
+        return true;
+    }
+    return false;
+}
+
+inline void sWorldOffset::setEnableWorldOffset(bool flag) {
+    mEnabelWorldOffset = flag;
+}
+
+inline void sWorldOffset::setWorldAbsoluteOffset(const MtVector3& ofs) {
+    mWorldAbsoluteOffset = ofs;
+}
+
+inline void sWorldOffset::setWorldOffset(const MtVector3& ofs) {
+    mWorldOffset = ofs;
 }
 
 inline MtAllocator* sWorldOffset::getAllocator() {

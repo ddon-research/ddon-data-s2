@@ -611,17 +611,6 @@ public:
     static const u32 FINDCORE_CAPSULE_ITERATION;
 };
 
-inline f32 MtCollision::sqrDistance(const MtLineSegment& ls, const MtVector3& pos, f32& LS_t) {
-    const MtVector3 t1 = ls.p1 - ls.p0;
-    const MtVector3 t2 = pos - ls.p0;
-    const MtVector3 t3 = t1.normalizeFast();
-    const f32 t4 = t1.innerProduct(t3);
-    const f32 t5 = t2.innerProduct(t3);
-    LS_t = t5 < t4 ? t5 : t4;
-    LS_t = LS_t > 0.0f ? LS_t : 0.0f;
-    return (t2 - t3 * LS_t).lengthSq();
-}
-
 struct MtContact
 {
 public:
@@ -654,8 +643,18 @@ inline bool MtCollision::closest(const MtSphere& sphere, const MtOBB& obb, MtCon
     return closest(obb, sphere, pOBBClosest, pSphereContact);
 }
 
+inline bool MtCollision::closest(const MtCapsule& cap, const MtAABB& aabb, MtContact* pCapsule0Contact, MtContact* pAABBContact) {
+    // unproven
+    return closest(aabb, cap, pAABBContact, pCapsule0Contact);
+}
+
 inline bool MtCollision::closest(const MtCapsule& cap, const MtOBB& obb, MtContact* pCapsule0Contact, MtContact* pOBBClosest) {
     return closest(obb, cap, pOBBClosest, pCapsule0Contact);
+}
+
+inline bool MtCollision::closest(const MtCapsule& capsule, const MtTriangle& tri, MtContact* pCapsuleContact, MtContact* pTriangleContact) {
+    // unproven
+    return closest(tri, capsule, pTriangleContact, pCapsuleContact);
 }
 
 inline bool MtCollision::closest(const MtPlane& plane, const MtLineSegment& ls, MtContact* pPlaneContact, f32* pLine_t) {
@@ -823,6 +822,12 @@ inline u32 MtCollision::getCoGIdFast(const MtVector3& triPt0, const MtVector3& t
     return t < 0.0f ? MtCollisionUtil::TRI_VORONOI_V1 : MtCollisionUtil::TRI_VORONOI_EDGE12;
 }
 
+inline f32 MtCollision::getLineRatio(const MtLineSegment& ls, const MtVector3& pos) {
+    MtVector3 v = pos - ls.p0;
+    MtVector3 dir = ls.p1 - ls.p0;
+    return v.innerProduct(dir) / dir.lengthSq();
+}
+
 inline u32 MtCollision::getRect3DVoronoiID(const MtCollisionUtil::MtRect3DC& rect3D, const MtVector3& pos) {
     const MtVector3 to = pos - rect3D.getVertexLT();
     const f32 lenLR = rect3D.getEdgeLengthLR();
@@ -858,6 +863,10 @@ inline u32 MtCollision::getRect3dXZVoronoiID(const MtRect3D_XZ& rect3dXZ, const 
     return vid;
 }
 
+inline bool MtCollision::intersect(const MtVector3& pos, const MtCylinder& cylinder) {
+    return intersect(cylinder, pos);
+}
+
 inline bool MtCollision::intersect(const MtVector3& pos, const MtAABB& aabb) {
     // unproven
     if (aabb.minpos.x > pos.x) {
@@ -881,6 +890,32 @@ inline bool MtCollision::intersect(const MtVector3& pos, const MtAABB& aabb) {
     return true;
 }
 
+inline bool MtCollision::intersect(const MtRay& ray, const MtAABB& aabb) {
+    // unproven
+    return intersect(aabb, ray);
+}
+
+inline bool MtCollision::intersect(const MtRayY& rayY, const MtAABB& aabb) {
+    if (rayY.from.x < aabb.minpos.x || rayY.from.z < aabb.minpos.z || rayY.from.x > aabb.maxpos.x || rayY.from.z > aabb.maxpos.z) {
+        return false;
+    }
+    if (rayY.dir < 0.0f) {
+        if (rayY.from.y < aabb.minpos.y) {
+            return false;
+        }
+    } else {
+        if (rayY.from.y > aabb.maxpos.y) {
+            return false;
+        }
+    }
+    return true;
+}
+
+inline bool MtCollision::intersect(const MtLineSegment& ls, const MtAABB& aabb) {
+    // unproven
+    return intersect(aabb, ls);
+}
+
 inline bool MtCollision::intersect(const MtLineSegment& ls, const MtTriangle& tri) {
     return intersect(tri, ls);
 }
@@ -890,6 +925,11 @@ inline bool MtCollision::intersect(const MtSphere& s0, const MtCapsule& capsule)
     const f32 distSq = sqrDistance(capsule.getAxisFast(), s0.getPos(), nullptr);
     const f32 extent = s0.r + capsule.r;
     return distSq <= extent * extent;
+}
+
+inline bool MtCollision::intersect(const MtSphere& s0, const MtAABB& aabb) {
+    // unproven
+    return intersect(aabb, s0);
 }
 
 inline bool MtCollision::intersect(const MtAABB& aabb, const MtVector3& pos) {
@@ -913,6 +953,10 @@ inline bool MtCollision::intersect(const MtAABB& aabb, const MtVector3& pos) {
         return false;
     }
     return true;
+}
+
+inline bool MtCollision::intersect(const MtAABB& aabb, const MtCapsule& capsule) {
+    return intersect(capsule, aabb);
 }
 
 inline bool MtCollision::intersect(const MtAABB& aabb0, const MtAABB& aabb1) {

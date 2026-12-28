@@ -11,20 +11,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmblemColorTable::getDTI() const {
-    return cEmblemColorTable::DTI;
-}
-
 inline cEmblemColorTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEmblemColorTable::MyDTI cEmblemColorTable::DTI("cEmblemColorTable", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rEmblemColorTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmblemColorTable::MyDTI rEmblemColorTable::DTI("rEmblemColorTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEmblemColorTable::MyDTI::newInstance() const {
     return new (16u) cEmblemColorTable;
 }
 
-const MtDTI& rEmblemColorTable::getDTI() const {
-    return rEmblemColorTable::DTI;
+MtObject* rEmblemColorTable::MyDTI::newInstance() const {
+    return new (16u) rEmblemColorTable;
 }
 
 bool rEmblemColorTable::loadData(MtDataReader& r, cEmblemColorTable* pData) {
@@ -36,6 +36,10 @@ bool rEmblemColorTable::loadData(MtDataReader& r, cEmblemColorTable* pData) {
     return true;
 }
 
+const MtDTI& rEmblemColorTable::getDTI() const {
+    return rEmblemColorTable::DTI;
+}
+
 MT_CTSTR rEmblemColorTable::getExt() const {
     return "ect";
 }
@@ -44,12 +48,8 @@ u32 rEmblemColorTable::getDataVersion() const {
     return 3;
 }
 
-inline rEmblemColorTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmblemColorTable::MyDTI rEmblemColorTable::DTI("rEmblemColorTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmblemColorTable::MyDTI::newInstance() const {
-    return new (16u) rEmblemColorTable;
+const MtDTI& cEmblemColorTable::getDTI() const {
+    return cEmblemColorTable::DTI;
 }
 
 template cEmblemColorTable* rTbl2<cEmblemColorTable>::getData(unsigned int);

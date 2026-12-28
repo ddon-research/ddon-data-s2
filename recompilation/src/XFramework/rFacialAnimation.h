@@ -154,7 +154,34 @@ inline rFacialAnimation::rFacialAnimation() : mHeader() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline u32 rFacialAnimation::getTrackNum() const {
+    return mHeader.TrackNum;
+}
+
+inline void* rFacialAnimation::TrackParam::memAlloc(size_t s) {
+    // unproven
+    return MtMemory::mpAllocatorType[12]->memAlloc(s, 16);
+}
+
+inline void rFacialAnimation::TrackParam::memFree(void* padr) {
+    // unproven
+    // workaround
+    MtMemory::mpAllocatorType[12]->memFree(padr);
+}
+
+inline void rFacialAnimation::TrackParam::operator delete[](void* padr) {
+    // unproven
+    // workaround
+    MtMemory::mpAllocatorType[12]->memFree(padr);
+}
+
+inline void* rFacialAnimation::TrackParam::operator new[](size_t sz) {
+    // unproven
+    return MtMemory::mpAllocatorType[12]->memAlloc(sz, 16);
+}
 
 inline void* rFacialAnimation::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rFacialAnimation::DTI)->memAlloc(sz, align, ::rFacialAnimation::DTI.::MtDTI::mID);

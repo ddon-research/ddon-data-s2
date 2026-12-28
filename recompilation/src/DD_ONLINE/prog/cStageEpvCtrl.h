@@ -86,9 +86,36 @@ inline void* cStageEpvCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sEffect.h"
+#include "sEffectExt.h"
+
+inline void cStageEpvCtrl::endStageEffect(u32 type, u32 endType) {
+    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mStageEfcHandle[type], endType);
+}
 
 inline void* cStageEpvCtrl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cStageEpvCtrl::DTI)->memAlloc(sz, align, ::cStageEpvCtrl::DTI.::MtDTI::getID());
+}
+
+inline void cStageEpvCtrl::setStageEffect(u32 type) {
+    endStageEffect(type, 2);
+    s32 indexNo = -1;
+    switch (type) {
+    case 0:
+        indexNo = mIndexAlways;
+        break;
+    case 1:
+        indexNo = mIndexDay;
+        break;
+    case 2:
+        indexNo = mIndexNight;
+        break;
+    }
+    if (indexNo < 0 || indexNo > 3) {
+        return;
+    }
+    rEffectProvider* p_epv = mpEpv.getResPtr();
+    static_cast<sEffectExt*>(sEffect::getInstance())->setScrEffect(p_epv, mOfsPos, indexNo, &mStageEfcHandle[type]);
 }
 
 inline void cStageEpvCtrl::operator delete(void* p_addr) {

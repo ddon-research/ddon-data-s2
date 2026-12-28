@@ -75,3 +75,15 @@ namespace nNpc {
         MT_CTSTR Tag;  // offset: 0x8
     };
 }  // namespace nNpc
+
+inline nNpc::tActTurnParam::tActTurnParam() {
+    mBaseRot = 0.0f;
+    mTargetRot = 0.0f;
+    mTurnTimer = 0.0f;
+    mTurnSpeed = 0.0f;
+    mStartMotNo = 0;
+    mStartBankNo = 0;
+    mTurnStartTime = 0.0f;
+    mIsPlayMotEnd = false;
+    mIsTurnEnd = false;
+}

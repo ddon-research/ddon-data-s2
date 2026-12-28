@@ -14,6 +14,14 @@
 #define DDON_STUB(name)
 #endif
 
+inline rStartPos::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStartPos::MyDTI rStartPos::DTI("rStartPos", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rStartPos::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStartPos::Info::MyDTI rStartPos::Info::DTI("rStartPos::Info", &::MtObject::DTI, 192ul, 0u, 0u);
+
 MtVector3 cStartPos::getPos(u32 no) const {
     if (no < 1 || no > 7) {
         return pos;
@@ -32,8 +40,8 @@ MtVector3 cStartPos::getAng(u32 no) const {
     }
 }
 
-const MtDTI& rStartPos::getDTI() const {
-    return rStartPos::DTI;
+MtObject* rStartPos::MyDTI::newInstance() const {
+    return new (16u) rStartPos;
 }
 
 rStartPos::~rStartPos() {
@@ -59,14 +67,6 @@ rStartPos::~rStartPos() {
     }
 }
 
-MT_CTSTR rStartPos::getExt() const {
-    return "stp";
-}
-
-MT_CTSTR rStartPos::getName() const {
-    return "rStartPos";
-}
-
 void rStartPos::createProperty(MtPropertyList& s) {
     this->cResource::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "InfoList", static_cast<MtObject*>(&mInfoList), 1024u, 0u);
@@ -87,21 +87,17 @@ bool rStartPos::save(MtStream& out) {
     return true;
 }
 
-__attribute__((weak)) void rStartPos::getData(cStartPos& data, u32 posNo) {
-    DDON_STUB("rStartPos::getData")
-    /* stub */
+void rStartPos::getData(cStartPos& data, u32 posNo) {
+    if (posNo < mInfoList.length()) {
+        Info* pRes = static_cast<Info*>(mInfoList[posNo]);
+        if (pRes != nullptr) {
+            data.copy(pRes);
+        }
+    }
 }
 
-inline rStartPos::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStartPos::MyDTI rStartPos::DTI("rStartPos", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rStartPos::MyDTI::newInstance() const {
-    return new (16u) rStartPos;
-}
-
-const MtDTI& rStartPos::Info::getDTI() const {
-    return rStartPos::Info::DTI;
+MtObject* rStartPos::Info::MyDTI::newInstance() const {
+    return new (16u) rStartPos::Info;
 }
 
 rStartPos::Info::~Info() {
@@ -136,11 +132,19 @@ static auto ddon_emit_0x01ab3e20 __attribute__((used)) = &rStartPos::Info::getOf
 void rStartPos::Info::setOfsAngNum(u32 num) {
 }
 
-inline rStartPos::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rStartPos::getDTI() const {
+    return rStartPos::DTI;
+}
 
-rStartPos::Info::MyDTI rStartPos::Info::DTI("rStartPos::Info", &::MtObject::DTI, 192ul, 0u, 0u);
+MT_CTSTR rStartPos::getExt() const {
+    return "stp";
+}
 
-MtObject* rStartPos::Info::MyDTI::newInstance() const {
-    return new (16u) rStartPos::Info;
+MT_CTSTR rStartPos::getName() const {
+    return "rStartPos";
+}
+
+const MtDTI& rStartPos::Info::getDTI() const {
+    return rStartPos::Info::DTI;
 }
 

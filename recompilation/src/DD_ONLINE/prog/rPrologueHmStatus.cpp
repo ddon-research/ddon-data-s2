@@ -11,20 +11,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPrologueHmStatus::getDTI() const {
-    return cPrologueHmStatus::DTI;
-}
-
 inline cPrologueHmStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cPrologueHmStatus::MyDTI cPrologueHmStatus::DTI("cPrologueHmStatus", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rPrologueHmStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPrologueHmStatus::MyDTI rPrologueHmStatus::DTI("rPrologueHmStatus", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cPrologueHmStatus::MyDTI::newInstance() const {
     return new (16u) cPrologueHmStatus;
 }
 
-const MtDTI& rPrologueHmStatus::getDTI() const {
-    return rPrologueHmStatus::DTI;
+MtObject* rPrologueHmStatus::MyDTI::newInstance() const {
+    return new (16u) rPrologueHmStatus;
 }
 
 bool rPrologueHmStatus::loadData(MtDataReader& in, cPrologueHmStatus* pData) {
@@ -48,6 +48,10 @@ bool rPrologueHmStatus::loadData(MtDataReader& in, cPrologueHmStatus* pData) {
     return true;
 }
 
+const MtDTI& rPrologueHmStatus::getDTI() const {
+    return rPrologueHmStatus::DTI;
+}
+
 MT_CTSTR rPrologueHmStatus::getExt() const {
     return "phs";
 }
@@ -56,12 +60,8 @@ u32 rPrologueHmStatus::getDataVersion() const {
     return 0;
 }
 
-inline rPrologueHmStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPrologueHmStatus::MyDTI rPrologueHmStatus::DTI("rPrologueHmStatus", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rPrologueHmStatus::MyDTI::newInstance() const {
-    return new (16u) rPrologueHmStatus;
+const MtDTI& cPrologueHmStatus::getDTI() const {
+    return cPrologueHmStatus::DTI;
 }
 
 template cPrologueHmStatus* rTbl2<cPrologueHmStatus>::getData(unsigned int);

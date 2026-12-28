@@ -108,6 +108,14 @@ inline nCaplink::NotifyAppReadReqCtx::NotifyAppReadReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::NotifyAppReadAns::NotifyAppReadAns() {
+    // unproven
+}
+
+__attribute__((used)) inline void nCaplink::NotifyAppReadAns::init() {
+    ContextListener::init();
+}
+
 inline nCaplink::NotifyAppReadReqCtx::JsonParser::JsonParser() {
     // unproven
 }

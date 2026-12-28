@@ -16,12 +16,56 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataCharacterInfo::getDTI() const {
-    return CDataCharacterInfo::DTI;
+MtObject* CDataPlayPointData::MyDTI::newInstance() const {
+    return new (16u) CDataPlayPointData;
+}
+
+void CDataPlayPointData::operator delete(void* p_addr) {
+    CDataPlayPointData::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataJobPlayPoint::MyDTI::newInstance() const {
+    return new (16u) CDataJobPlayPoint;
+}
+
+void* CDataJobPlayPoint::operator new(size_t sz, u32 align) {
+    return CDataJobPlayPoint::getAllocator()->memAlloc(sz, align, CDataJobPlayPoint::DTI.getID());
+}
+
+void CDataJobPlayPoint::operator delete(void* p_addr) {
+    CDataJobPlayPoint::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataJobExpMode::MyDTI::newInstance() const {
+    return new (16u) CDataJobExpMode;
+}
+
+void* CDataJobExpMode::operator new(size_t sz, u32 align) {
+    return CDataJobExpMode::getAllocator()->memAlloc(sz, align, CDataJobExpMode::DTI.getID());
+}
+
+MtObject* CDataJobValueShopItem::MyDTI::newInstance() const {
+    return new (16u) CDataJobValueShopItem;
+}
+
+void* CDataJobValueShopItem::operator new(size_t sz, u32 align) {
+    return CDataJobValueShopItem::getAllocator()->memAlloc(sz, align, CDataJobValueShopItem::DTI.getID());
+}
+
+void CDataJobValueShopItem::operator delete(void* p_addr) {
+    CDataJobValueShopItem::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataCharacterInfo::MyDTI::newInstance() const {
+    return new (16u) CDataCharacterInfo;
 }
 
 void CDataCharacterInfo::operator delete(void* p_addr) {
     CDataCharacterInfo::getAllocator()->memFree(p_addr);
+}
+
+const MtDTI& CDataCharacterInfo::getDTI() const {
+    return CDataCharacterInfo::DTI;
 }
 
 CDataCharacterInfo::CDataCharacterInfo() : m_unCharacterId(0), m_unUserId(0), m_unVersion(0), m_ucJob(0), m_ucJewelrySlotNum(0), m_ucMyPawnSlotNum(0), m_ucRentalPawnSlotNum(0) {
@@ -33,64 +77,20 @@ CDataCharacterInfo::CDataCharacterInfo() : m_unCharacterId(0), m_unUserId(0), m_
     m_bHideEquipLanternPawn = 0;
 }
 
-MtObject* CDataCharacterInfo::MyDTI::newInstance() const {
-    return new (16u) CDataCharacterInfo;
+const MtDTI& CDataJobValueShopItem::getDTI() const {
+    return CDataJobValueShopItem::DTI;
 }
 
 const MtDTI& CDataJobExpMode::getDTI() const {
     return CDataJobExpMode::DTI;
 }
 
-void* CDataJobExpMode::operator new(size_t sz, u32 align) {
-    return CDataJobExpMode::getAllocator()->memAlloc(sz, align, CDataJobExpMode::DTI.getID());
-}
-
-MtObject* CDataJobExpMode::MyDTI::newInstance() const {
-    return new (16u) CDataJobExpMode;
-}
-
 const MtDTI& CDataJobPlayPoint::getDTI() const {
     return CDataJobPlayPoint::DTI;
 }
 
-void* CDataJobPlayPoint::operator new(size_t sz, u32 align) {
-    return CDataJobPlayPoint::getAllocator()->memAlloc(sz, align, CDataJobPlayPoint::DTI.getID());
-}
-
-void CDataJobPlayPoint::operator delete(void* p_addr) {
-    CDataJobPlayPoint::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataJobPlayPoint::MyDTI::newInstance() const {
-    return new (16u) CDataJobPlayPoint;
-}
-
-const MtDTI& CDataJobValueShopItem::getDTI() const {
-    return CDataJobValueShopItem::DTI;
-}
-
-void* CDataJobValueShopItem::operator new(size_t sz, u32 align) {
-    return CDataJobValueShopItem::getAllocator()->memAlloc(sz, align, CDataJobValueShopItem::DTI.getID());
-}
-
-void CDataJobValueShopItem::operator delete(void* p_addr) {
-    CDataJobValueShopItem::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataJobValueShopItem::MyDTI::newInstance() const {
-    return new (16u) CDataJobValueShopItem;
-}
-
 const MtDTI& CDataPlayPointData::getDTI() const {
     return CDataPlayPointData::DTI;
-}
-
-void CDataPlayPointData::operator delete(void* p_addr) {
-    CDataPlayPointData::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataPlayPointData::MyDTI::newInstance() const {
-    return new (16u) CDataPlayPointData;
 }
 
 inline CDataPlayPointData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

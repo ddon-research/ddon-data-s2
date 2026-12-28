@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cNetStorage::getDTI() const {
-    return cNetStorage::DTI;
+inline cNetStorage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cNetStorage::MyDTI cNetStorage::DTI("cNetStorage", &::MtObject::DTI, 104ul, 0u, 0u);
+
+MtObject* cNetStorage::MyDTI::newInstance() const {
+    return new (16u) cNetStorage;
 }
 
 void* cNetStorage::operator new(size_t sz, u32 align) {
@@ -47,6 +51,17 @@ __attribute__((weak)) void cNetStorage::move() {
     /* stub */
 }
 
+sNetworkExt::NET_STAT cNetStorage::getStatus(u32 comId) {
+    u32 t0 = comId;
+    if (t0 == 0) {
+        t0 = mComId;
+    }
+    if (t0 == 2) {
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getStatus(t0);
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(t0);
+}
+
 bool cNetStorage::isSaveComplete() {
     return mState == 0;
 }
@@ -67,22 +82,7 @@ bool cNetStorage::saveNativeCharStorage(void* pBuf, s32 charId, bool errDialog) 
     }
 }
 
-sNetworkExt::NET_STAT cNetStorage::getStatus(u32 comId) {
-    u32 t0 = comId;
-    if (t0 == 0) {
-        t0 = mComId;
-    }
-    if (t0 == 2) {
-        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->getStatus(t0);
-    }
-    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(t0);
-}
-
-inline cNetStorage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cNetStorage::MyDTI cNetStorage::DTI("cNetStorage", &::MtObject::DTI, 104ul, 0u, 0u);
-
-MtObject* cNetStorage::MyDTI::newInstance() const {
-    return new (16u) cNetStorage;
+const MtDTI& cNetStorage::getDTI() const {
+    return cNetStorage::DTI;
 }
 

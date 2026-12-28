@@ -12,8 +12,38 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTexturePNG::getDTI() const {
-    return cTexturePNG::DTI;
+MtObject* cUIObject::MyDTI::newInstance() const {
+    return new (16u) cUIObject;
+}
+
+void* cUIObject::operator new(size_t sz, u32 align) {
+    return cUIObject::getAllocator()->memAlloc(sz, align, cUIObject::DTI.getID());
+}
+
+void cUIObject::operator delete(void* p_addr) {
+    cUIObject::getAllocator()->memFree(p_addr);
+}
+
+MtUI* cUIObject::createUI(MtProperty& prop) {
+    return nullptr;
+}
+
+void cUIObject::createProperty(MtPropertyList& s) {
+}
+
+MtObject* cUIResource::MyDTI::newInstance() const {
+    return new (16u) cUIResource;
+}
+
+MtUI* cUIResource::createUI(MtProperty& prop) {
+    return nullptr;
+}
+
+void cUIResource::createProperty(MtPropertyList& s) {
+}
+
+MtObject* cTexturePNG::MyDTI::newInstance() const {
+    return new (16u) cTexturePNG;
 }
 
 void* cTexturePNG::operator new(size_t sz, u32 align) {
@@ -56,46 +86,16 @@ void cTexturePNG::set(void* ppng, size_t size) {
     }
 }
 
-MtObject* cTexturePNG::MyDTI::newInstance() const {
-    return new (16u) cTexturePNG;
-}
-
 const MtDTI& cUIObject::getDTI() const {
     return cUIObject::DTI;
-}
-
-void* cUIObject::operator new(size_t sz, u32 align) {
-    return cUIObject::getAllocator()->memAlloc(sz, align, cUIObject::DTI.getID());
-}
-
-void cUIObject::operator delete(void* p_addr) {
-    cUIObject::getAllocator()->memFree(p_addr);
-}
-
-MtUI* cUIObject::createUI(MtProperty& prop) {
-    return nullptr;
-}
-
-void cUIObject::createProperty(MtPropertyList& s) {
-}
-
-MtObject* cUIObject::MyDTI::newInstance() const {
-    return new (16u) cUIObject;
 }
 
 const MtDTI& cUIResource::getDTI() const {
     return cUIResource::DTI;
 }
 
-MtUI* cUIResource::createUI(MtProperty& prop) {
-    return nullptr;
-}
-
-void cUIResource::createProperty(MtPropertyList& s) {
-}
-
-MtObject* cUIResource::MyDTI::newInstance() const {
-    return new (16u) cUIResource;
+const MtDTI& cTexturePNG::getDTI() const {
+    return cTexturePNG::DTI;
 }
 
 inline cUIObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

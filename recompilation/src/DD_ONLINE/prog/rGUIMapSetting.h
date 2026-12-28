@@ -183,6 +183,10 @@ inline rGUIMapSetting::rGUIMapSetting()
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool rGUIMapSetting::getUseIdTex() {
+    return this->mUseIdTex;
+}
+
 inline void rGUIMapSetting::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rGUIMapSetting::DTI)->memFree(p_addr);
 }

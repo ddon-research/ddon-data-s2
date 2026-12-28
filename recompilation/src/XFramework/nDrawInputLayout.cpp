@@ -12,26 +12,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::InputLayout::getDTI() const {
-    return nDraw::InputLayout::DTI;
+inline nDraw::InputLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::InputLayout::MyDTI nDraw::InputLayout::DTI("nDraw::InputLayout", &::nDraw::Resource::DTI, 64ul, 0u, 0u);
+
+MtObject* nDraw::InputLayout::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::InputLayout(static_cast<const nDraw::INPUT_ELEMENT*>(nullptr), 0u);
 }
 
 void* nDraw::InputLayout::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nDraw::InputLayout::DTI)->memAlloc(sz, align, ::nDraw::InputLayout::DTI.mID);
-}
-
-nDraw::InputLayout::~InputLayout() {
-    ::MtMemoryAllocator::getAllocator(::nDraw::InputLayout::DTI)->memFree(static_cast<void*>(mElements));
-}
-
-__attribute__((weak)) u32 nDraw::InputLayout::write(void* pdst_base, const nDraw::INPUT_ELEMENT& e, const f32* psrc) {
-    DDON_STUB("nDraw::InputLayout::write")
-    return {};
-}
-
-__attribute__((weak)) u32 nDraw::InputLayout::read(f32* pdst, const nDraw::INPUT_ELEMENT& e, const void* psrc_base) {
-    DDON_STUB("nDraw::InputLayout::read")
-    return {};
 }
 
 void nDraw::InputLayout::addVertexElement(nDraw::GPUINPUT_ELEMENT* velements, u32& velement_num, u32 slot, u32 input_format, s32 input_num, u32 offset, bool instance) {
@@ -555,11 +545,21 @@ void nDraw::InputLayout::addVertexElement(nDraw::GPUINPUT_ELEMENT* velements, u3
     region_115c83b:;
 }
 
-inline nDraw::InputLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+nDraw::InputLayout::~InputLayout() {
+    ::MtMemoryAllocator::getAllocator(::nDraw::InputLayout::DTI)->memFree(static_cast<void*>(mElements));
+}
 
-nDraw::InputLayout::MyDTI nDraw::InputLayout::DTI("nDraw::InputLayout", &::nDraw::Resource::DTI, 64ul, 0u, 0u);
+__attribute__((weak)) u32 nDraw::InputLayout::write(void* pdst_base, const nDraw::INPUT_ELEMENT& e, const f32* psrc) {
+    DDON_STUB("nDraw::InputLayout::write")
+    return {};
+}
 
-MtObject* nDraw::InputLayout::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::InputLayout(static_cast<const nDraw::INPUT_ELEMENT*>(nullptr), 0u);
+__attribute__((weak)) u32 nDraw::InputLayout::read(f32* pdst, const nDraw::INPUT_ELEMENT& e, const void* psrc_base) {
+    DDON_STUB("nDraw::InputLayout::read")
+    return {};
+}
+
+const MtDTI& nDraw::InputLayout::getDTI() const {
+    return nDraw::InputLayout::DTI;
 }
 

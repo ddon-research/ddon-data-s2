@@ -38,8 +38,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestDeliverManager::getDTI() const {
-    return cQuestDeliverManager::DTI;
+inline cQuestDeliverManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestDeliverManager::MyDTI cQuestDeliverManager::DTI("cQuestDeliverManager", &::cQuestFunctionManagerBase::DTI, 80ul, 0u, 0u);
+
+MtObject* cQuestDeliverManager::MyDTI::newInstance() const {
+    return new (16u) cQuestDeliverManager;
 }
 
 void* cQuestDeliverManager::operator new(size_t sz, u32 align) {
@@ -78,14 +82,85 @@ __attribute__((weak)) bool cQuestDeliverManager::fulfillDeliverItem(nQuest::SCHE
     return {};
 }
 
-__attribute__((weak)) void cQuestDeliverManager::deliverItem(const nQuest::SCHEDULE_ID& scheduleId, ItemUIDListVec& itemUIDList) {
-    DDON_STUB("cQuestDeliverManager::deliverItem")
-    /* stub */
+void cQuestDeliverManager::deliverItem(const nQuest::SCHEDULE_ID& scheduleId, ItemUIDListVec& itemUIDList) {
+    const u32 listNum = itemUIDList.length();
+    if (listNum == 0) {
+        return;
+    }
+    for (u32 i = 0; i < listNum; i++) {
+        CDataItemUIDList* pDest = new (16u) CDataItemUIDList();
+        const CDataItemUIDList* pSrc = itemUIDList[i];
+        pDest->m_wstrUID = pSrc->m_wstrUID;
+        pDest->m_unNum = pSrc->m_unNum;
+        mDeliverItemList.add(pDest);
+    }
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(scheduleId);
+    if (pTask == nullptr) {
+        return;
+    }
+    s32 processNo = 0;
+    uControl* pCtrl = sTalkManager::getInstance()->getNpcCtrl();
+    if (pCtrl != nullptr) {
+        processNo = pTask->getRequestDeliverProcessNo(pCtrl);
+        if (processNo == -1) {
+            processNo = 0;
+        }
+    }
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
+    if (pBag == nullptr) {
+        return;
+    }
+    const bool isRequestSucceeded = pBag->deliverItemsReq(scheduleId, mDeliverItemList, processNo, &cQuestDeliverManager::callbackDeliverItem, this);
+    if (isRequestSucceeded) {
+        mIsReqDeliverItem = true;
+    }
+}
+
+void cQuestDeliverManager::callbackDeliverItem(void* pParam) {
+    mIsReqDeliverItem = false;
+    if (mDeliverItemList.mLength != 0) {
+        u32 v0_0 = mDeliverItemList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mDeliverItemList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mDeliverItemList.mpArray[i0_3];
+                v1_0 = mDeliverItemList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mDeliverItemList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDeliverItemList.mpArray));
+    }
+    mDeliverItemList.mpArray = nullptr;
+    mDeliverItemList.mBufsiz = 0;
+    mDeliverItemList.mLength = 0;
 }
 
 __attribute__((weak)) void cQuestDeliverManager::updateDeliveredInfo(nQuest::SCHEDULE_ID scheduleId, u32 charcterId, const MtTypedArray<CDataDeliveredItem>& deliveredList) {
     DDON_STUB("cQuestDeliverManager::updateDeliveredInfo")
     /* stub */
+}
+
+void cQuestDeliverManager::decideDeliverItem(nQuest::SCHEDULE_ID scheduleId, u32 itemId) {
+    if (fulfillDeliverItem(scheduleId, itemId)) {
+        cQuestSvReqDecideDeliveryItem* pDecideDeliveryItem = static_cast<cQuestSvReqDecideDeliveryItem*>(
+            cQuestSvRequestManager::pushRequest(cQuestSvReqDecideDeliveryItem::DTI));
+        if (pDecideDeliveryItem != nullptr) {
+            pDecideDeliveryItem->setFromClass(this);
+            nQuest::SCHEDULE_ID t1 = scheduleId;
+            // workaround
+            *reinterpret_cast<nQuest::SCHEDULE_ID*>(&reinterpret_cast<char*>(pDecideDeliveryItem)[0x28]) = t1;
+        }
+    }
 }
 
 void cQuestDeliverManager::release() {
@@ -142,20 +217,41 @@ void cQuestDeliverManager::release() {
     mIsReqDeliverItem = false;
 }
 
-__attribute__((weak)) void cQuestDeliverManager::deleteDeliveredInfo(nQuest::SCHEDULE_ID scheduleId, u32 itemId) {
-    DDON_STUB("cQuestDeliverManager::deleteDeliveredInfo")
-    /* stub */
-}
-
-void cQuestDeliverManager::decideDeliverItem(nQuest::SCHEDULE_ID scheduleId, u32 itemId) {
-    if (fulfillDeliverItem(scheduleId, itemId)) {
-        cQuestSvReqDecideDeliveryItem* pDecideDeliveryItem = static_cast<cQuestSvReqDecideDeliveryItem*>(
-            cQuestSvRequestManager::pushRequest(cQuestSvReqDecideDeliveryItem::DTI));
-        if (pDecideDeliveryItem != nullptr) {
-            pDecideDeliveryItem->setFromClass(this);
-            nQuest::SCHEDULE_ID t1 = scheduleId;
-            // workaround
-            *reinterpret_cast<nQuest::SCHEDULE_ID*>(&reinterpret_cast<char*>(pDecideDeliveryItem)[0x28]) = t1;
+void cQuestDeliverManager::deleteDeliveredInfo(nQuest::SCHEDULE_ID scheduleId, u32 itemId) {
+    nQuest::cQuestDeliveredInfo* pQstDelInfo = getQuestDeliveredInfo(scheduleId);
+    if (pQstDelInfo == nullptr) {
+        return;
+    }
+    const u32 num = pQstDelInfo->mItemList.length();
+    for (u32 i = 0; i < num; i++) {
+        nQuest::cDeliveredItemInfo* pItemInfo = pQstDelInfo->mItemList[i];
+        if (pItemInfo == nullptr) {
+            continue;
+        }
+        if (pItemInfo->mItemId == itemId) {
+            pQstDelInfo->mItemList.erase(pItemInfo);
+            break;
+        }
+        if (itemId == 0) {
+            u32 charnum = pItemInfo->mCharacterDeliverInfo.length();
+            for (u32 j = 0; j < charnum; j++) {
+                nQuest::cDeliveredItemInfo::cDeliverCharacterInfo* pCharInfo = pItemInfo->mCharacterDeliverInfo[j];
+                if (pCharInfo == nullptr) {
+                    continue;
+                }
+                if (pCharInfo->mCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId()) {
+                    pItemInfo->mCharacterDeliverInfo.erase(pCharInfo);
+                    if (pItemInfo->mCharacterDeliverInfo.length() == 0) {
+                        pQstDelInfo->mItemList.erase(pItemInfo);
+                        if (pQstDelInfo->mItemList.length() == 0) {
+                            mDeliverInfo.erase(pQstDelInfo);
+                            delete pQstDelInfo;
+                            pQstDelInfo = nullptr;
+                        }
+                    }
+                    break;
+                }
+            }
         }
     }
 }
@@ -222,38 +318,48 @@ void cQuestDeliverManager::callbackLeaveParty(u32 characterId) {
     }
 }
 
-void cQuestDeliverManager::callbackDeliverItem(void* pParam) {
-    mIsReqDeliverItem = false;
-    if (mDeliverItemList.mLength != 0) {
-        u32 v0_0 = mDeliverItemList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mDeliverItemList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mDeliverItemList.mpArray[i0_3];
-                v1_0 = mDeliverItemList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
+void cQuestDeliverManager::callbackDecideDeliveryItem(void* pPacket) {
+    if (pPacket == nullptr) {
+        return;
+    }
+    
+    nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE* pNoticePacket =
+        static_cast<nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE*>(pPacket);
+    
+    for (u32 i = 0; i < nQuest::QUEST_TYPE_MANAGER_NUM; i++) {
+        cQuestManagerBase* pManager =
+            sQuestManagerExt::getInstance()->getQuestManager(static_cast<nQuest::QUEST_TYPE>(i));
+        if (pManager != nullptr) {
+            pManager->noticeDecideDeliverItem(nQuest::SCHEDULE_ID(pNoticePacket->QuestScheduleId()));
         }
     }
-    if (mDeliverItemList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDeliverItemList.mpArray));
+    
+    cQuestTask* pTask =
+        sQuestManagerExt::getInstance()->getQuestTask(nQuest::SCHEDULE_ID(pNoticePacket->QuestScheduleId()));
+    if (pTask != nullptr) {
+        nQuest::cQuestDeliverRequestInfo* pReqInfo = pTask->getDeliverRequestInfo();
+        if (pReqInfo != nullptr && pReqInfo->mItemList.length() != 0) {
+            deleteDeliveredInfo(
+                nQuest::SCHEDULE_ID(pNoticePacket->QuestScheduleId()),
+                pReqInfo->mItemList[0]->mItemId
+            );
+        }
     }
-    mDeliverItemList.mpArray = nullptr;
-    mDeliverItemList.mBufsiz = 0;
-    mDeliverItemList.mLength = 0;
-}
-
-__attribute__((weak)) void cQuestDeliverManager::callbackDecideDeliveryItem(void* pPacket) {
-    DDON_STUB("cQuestDeliverManager::callbackDecideDeliveryItem")
-    /* stub */
+    
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestAward(sNetworkExt::AWARD_DELIVER);
+    
+    sQuestManagerExt::getInstance()->addSystemLog(
+        static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+            static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(),
+            0xe0
+        ),
+        sQuestManagerExt::getInstance()->getQuestId(nQuest::SCHEDULE_ID(pNoticePacket->QuestScheduleId())),
+        nullptr,
+        nullptr,
+        false,
+        0x14,
+        false
+    );
 }
 
 cQuestDeliverManager::cQuestDeliverManager() {
@@ -317,13 +423,11 @@ cQuestDeliverManager::~cQuestDeliverManager() {
 void cQuestDeliverManager::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestDeliverManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestDeliverManager::MyDTI cQuestDeliverManager::DTI("cQuestDeliverManager", &::cQuestFunctionManagerBase::DTI, 80ul, 0u, 0u);
-
-MtObject* cQuestDeliverManager::MyDTI::newInstance() const {
-    return new (16u) cQuestDeliverManager;
+const MtDTI& cQuestDeliverManager::getDTI() const {
+    return cQuestDeliverManager::DTI;
 }
 
 template MtTypedArray<nQuest::cQuestDeliveredInfo>::~MtTypedArray();
+
+template sItemManager::stRequest* sItemManager::cItemBag::deliverItemsReq<cQuestDeliverManager>(unsigned int, MtTypedArray<CDataItemUIDList>&, unsigned short, void(cQuestDeliverManager::*)(void*), void*);
 

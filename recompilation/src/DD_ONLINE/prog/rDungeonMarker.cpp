@@ -18,8 +18,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rDungeonMarker::getDTI() const {
-    return rDungeonMarker::DTI;
+inline rDungeonMarker::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDungeonMarker::MyDTI rDungeonMarker::DTI("rDungeonMarker", &::cResource::DTI, 184ul, 0u, 0u);
+
+inline rDungeonMarker::cWarpInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDungeonMarker::cWarpInfo::MyDTI rDungeonMarker::cWarpInfo::DTI("rDungeonMarker::cWarpInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rDungeonMarker::cWarpInfo::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDungeonMarker::cWarpInfo::cIndex::MyDTI rDungeonMarker::cWarpInfo::cIndex::DTI("rDungeonMarker::cWarpInfo::cIndex", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rDungeonMarker::cPosition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDungeonMarker::cPosition::MyDTI rDungeonMarker::cPosition::DTI("rDungeonMarker::cPosition", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* rDungeonMarker::MyDTI::newInstance() const {
+    return new (16u) rDungeonMarker;
 }
 
 u32 rDungeonMarker::getWarpPosNum(s32 groupNo, u32 targetStageNo, s32 targetGroupNo) const {
@@ -60,10 +76,6 @@ const MtVector3& rDungeonMarker::getWarpPos(s32 groupNo, u32 targetStageNo, s32 
         } while (i < mWarpInfoList.mLength);
     }
     return MtVector3::Zero;
-}
-
-MT_CTSTR rDungeonMarker::getExt() const {
-    return "dmi";
 }
 
 rDungeonMarker::~rDungeonMarker() {
@@ -159,16 +171,16 @@ bool rDungeonMarker::save(MtStream& out) {
         return true;
 }
 
-inline rDungeonMarker::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDungeonMarker::MyDTI rDungeonMarker::DTI("rDungeonMarker", &::cResource::DTI, 184ul, 0u, 0u);
-
-MtObject* rDungeonMarker::MyDTI::newInstance() const {
-    return new (16u) rDungeonMarker;
+MtObject* rDungeonMarker::cWarpInfo::MyDTI::newInstance() const {
+    return new (16u) rDungeonMarker::cWarpInfo;
 }
 
-const MtDTI& rDungeonMarker::cWarpInfo::getDTI() const {
-    return rDungeonMarker::cWarpInfo::DTI;
+MtObject* rDungeonMarker::cWarpInfo::cIndex::MyDTI::newInstance() const {
+    return new (16u) rDungeonMarker::cWarpInfo::cIndex;
+}
+
+void rDungeonMarker::cWarpInfo::cIndex::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 0u, 0u);
 }
 
 rDungeonMarker::cWarpInfo::~cWarpInfo() {
@@ -206,32 +218,8 @@ void rDungeonMarker::cWarpInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPosIndex", static_cast<MtObject*>(&mPosIndex), 0u, 0u);
 }
 
-inline rDungeonMarker::cWarpInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDungeonMarker::cWarpInfo::MyDTI rDungeonMarker::cWarpInfo::DTI("rDungeonMarker::cWarpInfo", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* rDungeonMarker::cWarpInfo::MyDTI::newInstance() const {
-    return new (16u) rDungeonMarker::cWarpInfo;
-}
-
-const MtDTI& rDungeonMarker::cWarpInfo::cIndex::getDTI() const {
-    return rDungeonMarker::cWarpInfo::cIndex::DTI;
-}
-
-void rDungeonMarker::cWarpInfo::cIndex::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 0u, 0u);
-}
-
-inline rDungeonMarker::cWarpInfo::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDungeonMarker::cWarpInfo::cIndex::MyDTI rDungeonMarker::cWarpInfo::cIndex::DTI("rDungeonMarker::cWarpInfo::cIndex", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* rDungeonMarker::cWarpInfo::cIndex::MyDTI::newInstance() const {
-    return new (16u) rDungeonMarker::cWarpInfo::cIndex;
-}
-
-const MtDTI& rDungeonMarker::cPosition::getDTI() const {
-    return rDungeonMarker::cPosition::DTI;
+MtObject* rDungeonMarker::cPosition::MyDTI::newInstance() const {
+    return new (16u) rDungeonMarker::cPosition;
 }
 
 rDungeonMarker::cPosition::~cPosition() {
@@ -241,19 +229,31 @@ void rDungeonMarker::cPosition::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
 }
 
-inline rDungeonMarker::cPosition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rDungeonMarker::getDTI() const {
+    return rDungeonMarker::DTI;
+}
 
-rDungeonMarker::cPosition::MyDTI rDungeonMarker::cPosition::DTI("rDungeonMarker::cPosition", &::MtObject::DTI, 32ul, 0u, 0u);
+MT_CTSTR rDungeonMarker::getExt() const {
+    return "dmi";
+}
 
-MtObject* rDungeonMarker::cPosition::MyDTI::newInstance() const {
-    return new (16u) rDungeonMarker::cPosition;
+const MtDTI& rDungeonMarker::cWarpInfo::cIndex::getDTI() const {
+    return rDungeonMarker::cWarpInfo::cIndex::DTI;
+}
+
+const MtDTI& rDungeonMarker::cWarpInfo::getDTI() const {
+    return rDungeonMarker::cWarpInfo::DTI;
+}
+
+const MtDTI& rDungeonMarker::cPosition::getDTI() const {
+    return rDungeonMarker::cPosition::DTI;
 }
 
 template MtTypedArray<rDungeonMarker::cPosition>::~MtTypedArray();
 
-template MtTypedArray<rDungeonMarker::cWarpInfo::cIndex>::~MtTypedArray();
-
 template MtTypedArray<rDungeonMarker::cWarpInfo>::~MtTypedArray();
+
+template MtTypedArray<rDungeonMarker::cWarpInfo::cIndex>::~MtTypedArray();
 
 template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<rDungeonMarker::cWarpInfo>&);
 

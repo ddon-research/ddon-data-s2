@@ -13,8 +13,160 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rNPCMotMyRoom::getDTI() const {
-    return rNPCMotMyRoom::DTI;
+MtObject* rNPCMotMyRoom::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
+    return new (16u) rNPCMotMyRoom::InfoBinary::MotDataBinary;
+}
+
+MtObject* rNPCMotMyRoom::InfoBinary::MyDTI::newInstance() const {
+    return new (16u) rNPCMotMyRoom::InfoBinary;
+}
+
+rNPCMotMyRoom::InfoBinary::~InfoBinary() {
+    for (u32 i = 0; i < mMotListNum; ++i) {
+        mpMotList[i].~MotDataBinary();
+    }
+    mpMotList = nullptr;
+    mMotListNum = 0;
+}
+
+u32 rNPCMotMyRoom::InfoBinary::getMotionNo(u32 idx, u8 sex) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            if (data->mMotNoM > -1) {
+                if (sex != 0) {
+                    if (data->mMotNoW > -1) {
+                        return static_cast<u32>((data->mBankNo * 256) | data->mMotNoW);
+                    }
+                }
+                return static_cast<u32>((data->mBankNo * 256) | data->mMotNoM);
+            }
+        }
+        return 0xFFFFFFFF;
+    } else {
+        return 0xFFFFFFFF;
+    }
+}
+
+u8 rNPCMotMyRoom::InfoBinary::getProbability(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mProbability;
+        } else {
+            return 100;
+        }
+    } else {
+        return 100;
+    }
+}
+
+s8 rNPCMotMyRoom::InfoBinary::getNext(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mNext;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s8 rNPCMotMyRoom::InfoBinary::getCancel(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mCancel;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s16 rNPCMotMyRoom::InfoBinary::getWait(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mWait;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s16 rNPCMotMyRoom::InfoBinary::getRandomWait(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mRandWait;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s8 rNPCMotMyRoom::InfoBinary::getFrame(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mFrame;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+u16 rNPCMotMyRoom::InfoBinary::getHaveItem(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mHaveItem;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s16 rNPCMotMyRoom::InfoBinary::getItemMotNo(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mItemMotNo;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s16 rNPCMotMyRoom::InfoBinary::getMessage(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mMessage;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+MtObject* rNPCMotMyRoom::MyDTI::newInstance() const {
+    return new (16u) rNPCMotMyRoom;
 }
 
 rNPCMotMyRoom::~rNPCMotMyRoom() {
@@ -114,10 +266,6 @@ bool rNPCMotMyRoom::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rNPCMotMyRoom::getExt() const {
-    return "nmm";
-}
-
 u32 rNPCMotMyRoom::getInfoNum() const {
     return mArrayNum;
 }
@@ -130,156 +278,8 @@ rNPCMotMyRoom::InfoBinary* rNPCMotMyRoom::getInfo(u32 index) const {
     }
 }
 
-MtObject* rNPCMotMyRoom::MyDTI::newInstance() const {
-    return new (16u) rNPCMotMyRoom;
-}
-
 const MtDTI& rNPCMotMyRoom::InfoBinary::getDTI() const {
     return rNPCMotMyRoom::InfoBinary::DTI;
-}
-
-rNPCMotMyRoom::InfoBinary::~InfoBinary() {
-    for (u32 i = 0; i < mMotListNum; ++i) {
-        mpMotList[i].~MotDataBinary();
-    }
-    mpMotList = nullptr;
-    mMotListNum = 0;
-}
-
-u32 rNPCMotMyRoom::InfoBinary::getMotionNo(u32 idx, u8 sex) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            if (data->mMotNoM > -1) {
-                if (sex != 0) {
-                    if (data->mMotNoW > -1) {
-                        return static_cast<u32>((data->mBankNo * 256) | data->mMotNoW);
-                    }
-                }
-                return static_cast<u32>((data->mBankNo * 256) | data->mMotNoM);
-            }
-        }
-        return 0xFFFFFFFF;
-    } else {
-        return 0xFFFFFFFF;
-    }
-}
-
-u8 rNPCMotMyRoom::InfoBinary::getProbability(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mProbability;
-        } else {
-            return 100;
-        }
-    } else {
-        return 100;
-    }
-}
-
-s8 rNPCMotMyRoom::InfoBinary::getNext(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mNext;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s8 rNPCMotMyRoom::InfoBinary::getCancel(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mCancel;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-u16 rNPCMotMyRoom::InfoBinary::getHaveItem(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mHaveItem;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s16 rNPCMotMyRoom::InfoBinary::getItemMotNo(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mItemMotNo;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s16 rNPCMotMyRoom::InfoBinary::getWait(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mWait;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s16 rNPCMotMyRoom::InfoBinary::getRandomWait(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mRandWait;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s8 rNPCMotMyRoom::InfoBinary::getFrame(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mFrame;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s16 rNPCMotMyRoom::InfoBinary::getMessage(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mMessage;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
 }
 
 rNPCMotMyRoom::InfoBinary::MotDataBinary* rNPCMotMyRoom::InfoBinary::getMotList(u32 index) {
@@ -290,16 +290,16 @@ u32 rNPCMotMyRoom::InfoBinary::getMotListNum() {
     return mMotListNum;
 }
 
-MtObject* rNPCMotMyRoom::InfoBinary::MyDTI::newInstance() const {
-    return new (16u) rNPCMotMyRoom::InfoBinary;
+const MtDTI& rNPCMotMyRoom::getDTI() const {
+    return rNPCMotMyRoom::DTI;
+}
+
+MT_CTSTR rNPCMotMyRoom::getExt() const {
+    return "nmm";
 }
 
 const MtDTI& rNPCMotMyRoom::InfoBinary::MotDataBinary::getDTI() const {
     return rNPCMotMyRoom::InfoBinary::MotDataBinary::DTI;
-}
-
-MtObject* rNPCMotMyRoom::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
-    return new (16u) rNPCMotMyRoom::InfoBinary::MotDataBinary;
 }
 
 inline rNPCMotMyRoom::InfoBinary::MotDataBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

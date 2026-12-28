@@ -17,11 +17,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uCnsParent::usage() {
+inline uCnsParent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsParent::MyDTI uCnsParent::DTI("uCnsParent", &::uConstraint::DTI, 176ul, 0u, 0u);
+
+MtObject* uCnsParent::MyDTI::newInstance() const {
+    return new (16u) uCnsParent;
 }
 
-const MtDTI& uCnsParent::getDTI() const {
-    return uCnsParent::DTI;
+void uCnsParent::usage() {
 }
 
 uCnsParent::~uCnsParent() {
@@ -30,31 +34,6 @@ uCnsParent::~uCnsParent() {
     }
     mpCnsParentRes->release();
     mpCnsParentRes = nullptr;
-}
-
-void uCnsParent::setup() {
-    this->uConstraint::setup();
-}
-
-void uCnsParent::move() {
-    this->uConstraint::move();
-}
-
-void uCnsParent::draw(cDraw* pDraw) {
-}
-
-__attribute__((weak)) void uCnsParent::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsParent::adjust")
-    /* stub */
-}
-
-__attribute__((weak)) void uCnsParent::setResource(cResource* pRes) {
-    DDON_STUB("uCnsParent::setResource")
-    /* stub */
-}
-
-cResource* uCnsParent::getResource() {
-    return mpCnsParentRes;
 }
 
 void uCnsParent::createProperty(MtPropertyList& s) {
@@ -66,8 +45,40 @@ void uCnsParent::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAttr", reinterpret_cast<MT_MFUNC>(&::uCnsParent::getAttr), reinterpret_cast<MT_MFUNC>(&::uCnsParent::setAttr), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
+static auto ddon_emit_0x01b677e0 __attribute__((used)) = &uCnsParent::getJoint;
+
+void uCnsParent::setJointForProperty(u32 JntNo) {
+    uModel* t0 = getModel();
+    mJoint = JntNo;
+    setConstraint(t0, static_cast<s32>(JntNo));
+}
+
+uModel* uCnsParent::getParentModel() {
+    return mpParentModel;
+}
+
+void uCnsParent::setParentModel(uModel* pModel) {
+    mpParentModel = pModel;
+}
+
+static auto ddon_emit_0x01b67820 __attribute__((used)) = &uCnsParent::getParentJoint;
+
+static auto ddon_emit_0x01b67830 __attribute__((used)) = &uCnsParent::setParentJoint;
+
+static auto ddon_emit_0x01b67840 __attribute__((used)) = &uCnsParent::getAttr;
+
+static auto ddon_emit_0x01b67850 __attribute__((used)) = &uCnsParent::setAttr;
+
 MtUI* uCnsParent::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
+}
+
+void uCnsParent::setup() {
+    this->uConstraint::setup();
+}
+
+void uCnsParent::move() {
+    this->uConstraint::move();
 }
 
 void uCnsParent::remove() {
@@ -75,6 +86,28 @@ void uCnsParent::remove() {
 }
 
 void uCnsParent::update() {
+}
+
+__attribute__((weak)) void uCnsParent::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    DDON_STUB("uCnsParent::adjust")
+    /* stub */
+}
+
+void uCnsParent::draw(cDraw* pDraw) {
+}
+
+void uCnsParent::setResource(cResource* pRes) {
+    if (pRes != nullptr) {
+        if (pRes->getDTI() == rCnsParent::DTI) {
+            setCnsParentRes(static_cast<rCnsParent*>(pRes));
+        }
+    } else {
+        setCnsParentRes(nullptr);
+    }
+}
+
+cResource* uCnsParent::getResource() {
+    return mpCnsParentRes;
 }
 
 u32 uCnsParent::getDependentJointNum() {
@@ -112,36 +145,37 @@ void uCnsParent::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
     setConstraint(t1, static_cast<s32>(t0 >> 24));
 }
 
-static auto ddon_emit_0x01b677e0 __attribute__((used)) = &uCnsParent::getJoint;
-
-void uCnsParent::setParentModel(uModel* pModel) {
-    mpParentModel = pModel;
+const MtDTI& uCnsParent::getDTI() const {
+    return uCnsParent::DTI;
 }
 
-uModel* uCnsParent::getParentModel() {
-    return mpParentModel;
+inline void* uCnsParent::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uCnsParent::DTI.::MtDTI::getID());
 }
 
-static auto ddon_emit_0x01b67830 __attribute__((used)) = &uCnsParent::setParentJoint;
-
-static auto ddon_emit_0x01b67820 __attribute__((used)) = &uCnsParent::getParentJoint;
-
-static auto ddon_emit_0x01b67850 __attribute__((used)) = &uCnsParent::setAttr;
-
-static auto ddon_emit_0x01b67840 __attribute__((used)) = &uCnsParent::getAttr;
-
-void uCnsParent::setJointForProperty(u32 JntNo) {
-    uModel* t0 = getModel();
-    mJoint = JntNo;
-    setConstraint(t0, static_cast<s32>(JntNo));
+inline void uCnsParent::setCnsParentRes(rCnsParent* pRes) {
+    if (mpCnsParentRes != pRes) {
+        if (mpCnsParentRes != nullptr) {
+            mpCnsParentRes->release();
+            mpCnsParentRes = nullptr;
+        }
+        if (pRes != nullptr) {
+            pRes->addRef();
+            mpCnsParentRes = pRes;
+            uConstraint::setResource(pRes);
+            mAttr = pRes->mData.attr;
+            mJoint = pRes->mData.jointNo;
+            mParentJointNo = pRes->mData.parentNo;
+        }
+    }
 }
 
-inline uCnsParent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCnsParent::MyDTI uCnsParent::DTI("uCnsParent", &::uConstraint::DTI, 176ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uCnsParent::MyDTI::newInstance() const {
-    DDON_STUB("uCnsParent::MyDTI::newInstance")
-    return nullptr;
+inline uCnsParent::uCnsParent() {
+    mpParentModel = nullptr;
+    mpCnsParentRes = nullptr;
+    mAttr = ATTR_SRT;
+    mJoint = 0;
+    mParentJointNo = 0;
 }
 

@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cBlowShrinkDmInfo::getDTI() const {
-    return cBlowShrinkDmInfo::DTI;
+inline cBlowShrinkDmInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBlowShrinkDmInfo::MyDTI cBlowShrinkDmInfo::DTI("cBlowShrinkDmInfo", &::MtObject::DTI, 304ul, 0u, 0u);
+
+MtObject* cBlowShrinkDmInfo::MyDTI::newInstance() const {
+    return new (16u) cBlowShrinkDmInfo;
 }
 
 void* cBlowShrinkDmInfo::operator new(size_t sz, u32 align) {
@@ -149,11 +153,7 @@ void cBlowShrinkDmInfo::clear() {
     this->mShakeDefenceAdj[3] = 0.0f;
 }
 
-inline cBlowShrinkDmInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cBlowShrinkDmInfo::MyDTI cBlowShrinkDmInfo::DTI("cBlowShrinkDmInfo", &::MtObject::DTI, 304ul, 0u, 0u);
-
-MtObject* cBlowShrinkDmInfo::MyDTI::newInstance() const {
-    return new (16u) cBlowShrinkDmInfo;
+const MtDTI& cBlowShrinkDmInfo::getDTI() const {
+    return cBlowShrinkDmInfo::DTI;
 }
 

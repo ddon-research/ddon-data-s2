@@ -25,8 +25,12 @@
 using u32 = unsigned int;
 namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
 
-const MtDTI& cParticleGeneratorTexline::getDTI() const {
-    return cParticleGeneratorTexline::DTI;
+inline cParticleGeneratorTexline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorTexline::MyDTI cParticleGeneratorTexline::DTI("cParticleGeneratorTexline", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorTexline::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorTexline;
 }
 
 void* cParticleGeneratorTexline::operator new(size_t sz, u32 align) {
@@ -182,6 +186,117 @@ void cParticleGeneratorTexline::draw(cDraw* pDraw, s32 Transparency, u8* pDrawBu
     }
 }
 
+void cParticleGeneratorTexline::drawParticleTexlineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    if (pDrawBuff == nullptr) {
+        return;
+    }
+    nPrim::Vertex* pVertex = reinterpret_cast<nPrim::Vertex*>(pDrawBuff);
+    cPrim* pPrim = sPrimitive::getInstance()->getCPrim(pDraw, getDrawPass(), mpOwner);
+    s32 otDepth = setPrimEnv(pDraw, pPrim);
+    u32 skipMask = getLODSkipMask(pDraw);
+    setTexture(pPrim);
+    s32 zOfs = mpParticleParam->Zofs;
+    u32 divNum = static_cast<rEffectList::EFL_PARTICLE_TEXLINE*>(mpParticleParam)->LineDivideNum;
+    cTexline* pTexline = static_cast<cTexline*>(mpMoveTopParticle->skip(skipMask));
+    cParticle* pNext;
+    if (divNum != 0) {
+        u32 vertexNum;
+        if ((mParticleOptionFlag & rEffectList::PARTICLE_OPTION_FLAG_EXT_LINE_POS) != 0) {
+            while (pTexline != nullptr) {
+                pNext = pTexline->prefetchNext4(skipMask);
+                vertexNum = setVertexPosDivExt(pTexline, pVertex, pTexline->getLineOfsNum(), divNum);
+                if (vertexNum != 0) {
+                    if (setTexlineVertexParamExt(pTexline, pVertex, Transparency, vertexNum)) {
+                        pPrim->drawLineStripGT(pVertex, vertexNum, pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
+                    }
+                }
+                pTexline = static_cast<cTexline*>(pNext);
+            }
+        } else {
+            while (pTexline != nullptr) {
+                pNext = pTexline->prefetchNext4(skipMask);
+                vertexNum = setVertexPosDiv(pTexline, pVertex, pTexline->getLineOfsNum(), divNum);
+                if (vertexNum != 0) {
+                    if (setTexlineVertexParamExt(pTexline, pVertex, Transparency, vertexNum)) {
+                        pPrim->drawLineStripGT(pVertex, vertexNum, pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
+                    }
+                }
+                pTexline = static_cast<cTexline*>(pNext);
+            }
+        }
+    } else {
+        if ((mParticleOptionFlag & rEffectList::PARTICLE_OPTION_FLAG_EXT_LINE_POS) != 0) {
+            u32 vertexNum;
+            while (pTexline != nullptr) {
+                pNext = pTexline->prefetchNext4(skipMask);
+                vertexNum = setVertexPosExt(pTexline, pVertex, pTexline->getLineOfsNum());
+                if (vertexNum != 0) {
+                    if (setTexlineVertexParamExt(pTexline, pVertex, Transparency, vertexNum)) {
+                        pPrim->drawLineStripGT(pVertex, vertexNum, pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
+                    }
+                }
+                pTexline = static_cast<cTexline*>(pNext);
+            }
+        } else {
+            while (pTexline != nullptr) {
+                pNext = pTexline->prefetchNext4(skipMask);
+                setVertexPos(pTexline, pVertex, pTexline->getLineOfsNum());
+                if (setTexlineVertexParam(pTexline, pVertex, Transparency)) {
+                    pPrim->drawLineStripGT(pVertex, pTexline->getLineOfsNum(), pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
+                }
+                pTexline = static_cast<cTexline*>(pNext);
+            }
+        }
+    }
+}
+
+void cParticleGeneratorTexline::drawParticleClothTexlineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    if (pDrawBuff == nullptr) {
+        return;
+    }
+    nPrim::Vertex* pVertex = reinterpret_cast<nPrim::Vertex*>(pDrawBuff);
+    cPrim* pPrim = sPrimitive::getInstance()->getCPrim(pDraw, getDrawPass(), mpOwner);
+    s32 otDepth = setPrimEnv(pDraw, pPrim);
+    u32 skipMask = getLODSkipMask(pDraw);
+    setTexture(pPrim);
+    s32 zOfs = mpParticleParam->Zofs;
+    u32 divNum = static_cast<rEffectList::EFL_PARTICLE_TEXLINE*>(mpParticleParam)->LineDivideNum;
+    cTexline* pTexline = static_cast<cTexline*>(mpMoveTopParticle->skip(skipMask));
+    cParticle* pNext;
+    if (divNum != 0) {
+        u32 vertexNum;
+        while (pTexline != nullptr) {
+            pNext = pTexline->prefetchNext4(skipMask);
+            vertexNum = setVertexClothPosDiv(pTexline, pVertex, pTexline->getLineOfsNum(), divNum);
+            if (vertexNum != 0) {
+                if (setTexlineVertexParamExt(pTexline, pVertex, Transparency, vertexNum)) {
+                    pPrim->drawLineStripGT(pVertex, vertexNum, pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
+                }
+            }
+            pTexline = static_cast<cTexline*>(pNext);
+        }
+    } else {
+        while (pTexline != nullptr) {
+            pNext = pTexline->prefetchNext4(skipMask);
+            setVertexClothPos(pTexline, pVertex, pTexline->getLineOfsNum());
+            if (setTexlineVertexParam(pTexline, pVertex, Transparency)) {
+                pPrim->drawLineStripGT(pVertex, pTexline->getLineOfsNum(), pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
+            }
+            pTexline = static_cast<cTexline*>(pNext);
+        }
+    }
+}
+
+__attribute__((weak)) void cParticleGeneratorTexline::drawParticleCullingTexlineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorTexline::drawParticleCullingTexlineLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorTexline::drawParticleCullingClothTexlineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
+    DDON_STUB("cParticleGeneratorTexline::drawParticleCullingClothTexlineLoop")
+    /* stub */
+}
+
 bool cParticleGeneratorTexline::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
     if (!cParticleGenerator::initParticle(pParticle, Param)) {
         return false;
@@ -309,92 +424,13 @@ bool cParticleGeneratorTexline::moveParticleTexline(cParticle* pParticle) {
     return moveParticleLineOfs(pTexline, static_cast<rEffectList::EFL_PARTICLE_TEXLINE*>(mpParticleParam)->getParam());
 }
 
-void cParticleGeneratorTexline::drawParticleTexlineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    if (pDrawBuff == nullptr) {
-        return;
-    }
-    nPrim::Vertex* pVertex = reinterpret_cast<nPrim::Vertex*>(pDrawBuff);
-    cPrim* pPrim = sPrimitive::getInstance()->getCPrim(pDraw, getDrawPass(), mpOwner);
-    s32 otDepth = setPrimEnv(pDraw, pPrim);
-    u32 skipMask = getLODSkipMask(pDraw);
-    setTexture(pPrim);
-    s32 zOfs = mpParticleParam->Zofs;
-    u32 divNum = static_cast<rEffectList::EFL_PARTICLE_TEXLINE*>(mpParticleParam)->LineDivideNum;
-    cTexline* pTexline = static_cast<cTexline*>(mpMoveTopParticle->skip(skipMask));
-    cParticle* pNext;
-    if (divNum != 0) {
-        u32 vertexNum;
-        if ((mParticleOptionFlag & rEffectList::PARTICLE_OPTION_FLAG_EXT_LINE_POS) != 0) {
-            while (pTexline != nullptr) {
-                pNext = pTexline->prefetchNext4(skipMask);
-                vertexNum = setVertexPosDivExt(pTexline, pVertex, pTexline->getLineOfsNum(), divNum);
-                if (vertexNum != 0) {
-                    if (setTexlineVertexParamExt(pTexline, pVertex, Transparency, vertexNum)) {
-                        pPrim->drawLineStripGT(pVertex, vertexNum, pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
-                    }
-                }
-                pTexline = static_cast<cTexline*>(pNext);
-            }
-        } else {
-            while (pTexline != nullptr) {
-                pNext = pTexline->prefetchNext4(skipMask);
-                vertexNum = setVertexPosDiv(pTexline, pVertex, pTexline->getLineOfsNum(), divNum);
-                if (vertexNum != 0) {
-                    if (setTexlineVertexParamExt(pTexline, pVertex, Transparency, vertexNum)) {
-                        pPrim->drawLineStripGT(pVertex, vertexNum, pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
-                    }
-                }
-                pTexline = static_cast<cTexline*>(pNext);
-            }
-        }
-    } else {
-        if ((mParticleOptionFlag & rEffectList::PARTICLE_OPTION_FLAG_EXT_LINE_POS) != 0) {
-            u32 vertexNum;
-            while (pTexline != nullptr) {
-                pNext = pTexline->prefetchNext4(skipMask);
-                vertexNum = setVertexPosExt(pTexline, pVertex, pTexline->getLineOfsNum());
-                if (vertexNum != 0) {
-                    if (setTexlineVertexParamExt(pTexline, pVertex, Transparency, vertexNum)) {
-                        pPrim->drawLineStripGT(pVertex, vertexNum, pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
-                    }
-                }
-                pTexline = static_cast<cTexline*>(pNext);
-            }
-        } else {
-            while (pTexline != nullptr) {
-                pNext = pTexline->prefetchNext4(skipMask);
-                setVertexPos(pTexline, pVertex, pTexline->getLineOfsNum());
-                if (setTexlineVertexParam(pTexline, pVertex, Transparency)) {
-                    pPrim->drawLineStripGT(pVertex, pTexline->getLineOfsNum(), pTexline->getMaterial(), zOfs, otDepth, pTexline->getVolumeBlendRate());
-                }
-                pTexline = static_cast<cTexline*>(pNext);
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void cParticleGeneratorTexline::drawParticleClothTexlineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorTexline::drawParticleClothTexlineLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorTexline::drawParticleCullingTexlineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorTexline::drawParticleCullingTexlineLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorTexline::drawParticleCullingClothTexlineLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
-    DDON_STUB("cParticleGeneratorTexline::drawParticleCullingClothTexlineLoop")
-    /* stub */
+__attribute__((weak)) bool cParticleGeneratorTexline::setTexlineVertexParamExt(cTexline* pTexline, nPrim::Vertex* pVertex, s32 Transparency, u32 VertexNum) {
+    DDON_STUB("cParticleGeneratorTexline::setTexlineVertexParamExt")
+    return {};
 }
 
 __attribute__((weak)) bool cParticleGeneratorTexline::setTexlineVertexParam(cTexline* pTexline, nPrim::Vertex* pVertex, s32 Transparency) {
     DDON_STUB("cParticleGeneratorTexline::setTexlineVertexParam")
-    return {};
-}
-
-__attribute__((weak)) bool cParticleGeneratorTexline::setTexlineVertexParamExt(cTexline* pTexline, nPrim::Vertex* pVertex, s32 Transparency, u32 VertexNum) {
-    DDON_STUB("cParticleGeneratorTexline::setTexlineVertexParamExt")
     return {};
 }
 
@@ -432,11 +468,7 @@ void cParticleGeneratorTexline::setTexlineVertexPattern(cTexline* pTexline, nPri
     pVertex[max].tex_coord = nPrim::TexCoord(u1, v1);
 }
 
-inline cParticleGeneratorTexline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorTexline::MyDTI cParticleGeneratorTexline::DTI("cParticleGeneratorTexline", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorTexline::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorTexline;
+const MtDTI& cParticleGeneratorTexline::getDTI() const {
+    return cParticleGeneratorTexline::DTI;
 }
 

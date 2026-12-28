@@ -192,6 +192,11 @@ inline void rSoundReverb::memFree(void* p_addr) {
     MtMemoryAllocator::getAllocator(rSoundReverb::DTI)->memFree(p_addr);
 }
 
+inline MtAllocator* rSoundReverb::cSoundReverbData::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rSoundReverb::cSoundReverbData::DTI);
+}
+
 inline f32 rSoundReverb::cSoundReverbData::getOutputLevelRatio() {
     return mOutputLevel <= -96.0f ? 0.0f : powf(10.0f, mOutputLevel / 20.0f);
 }

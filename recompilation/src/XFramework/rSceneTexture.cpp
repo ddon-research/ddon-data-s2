@@ -17,38 +17,24 @@
 #define DDON_STUB(name)
 #endif
 
+inline rSceneTexture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSceneTexture::MyDTI rSceneTexture::DTI("rSceneTexture", &::rTexture::DTI, 312ul, 0u, 0u);
+
+MtObject* rSceneTexture::MyDTI::newInstance() const {
+    return new (16u) rSceneTexture;
+}
+
 void rSceneTexture::usage() {
 }
 
-const MtDTI& rSceneTexture::getDTI() const {
-    return rSceneTexture::DTI;
-}
-
-void rSceneTexture::clear() {
+rSceneTexture::~rSceneTexture() {
     this->rTexture::clear();
     if (mpScene == nullptr) {
         return;
     }
     mpScene->release();
     mpScene = nullptr;
-}
-
-__attribute__((weak)) bool rSceneTexture::load(MtStream& in) {
-    DDON_STUB("rSceneTexture::load")
-    return {};
-}
-
-__attribute__((weak)) bool rSceneTexture::save(MtStream& out) {
-    DDON_STUB("rSceneTexture::save")
-    return {};
-}
-
-MtUI* rSceneTexture::createUI(MtProperty& prop) {
-    return this->rTexture::createUI(prop);
-}
-
-MT_CTSTR rSceneTexture::getExt() const {
-    return "stex";
 }
 
 void rSceneTexture::createProperty(MtPropertyList& s) {
@@ -63,7 +49,11 @@ void rSceneTexture::createProperty(MtPropertyList& s) {
     this->rTexture::createProperty(s);
 }
 
-rSceneTexture::~rSceneTexture() {
+MtUI* rSceneTexture::createUI(MtProperty& prop) {
+    return this->rTexture::createUI(prop);
+}
+
+void rSceneTexture::clear() {
     this->rTexture::clear();
     if (mpScene == nullptr) {
         return;
@@ -72,17 +62,76 @@ rSceneTexture::~rSceneTexture() {
     mpScene = nullptr;
 }
 
-__attribute__((weak)) void rSceneTexture::apply() {
-    DDON_STUB("rSceneTexture::apply")
-    /* stub */
+bool rSceneTexture::load(MtStream& in) {
+    MtSerializer sz(0x10000);
+    bool result = false;
+    if (sz.deserializeBinary(in, DATA_VERSION, this, MtSerializer::MODE_STATE) != nullptr) {
+        if (mAttributes & 0x100) {
+            mWidth = (static_cast<u32>(static_cast<f32>(sRender::getInstance()->getScreenSize().w) * mWidthRate) + 3) & ~3;
+            mHeight = (static_cast<u32>(static_cast<f32>(sRender::getInstance()->getScreenSize().h) * mHeightRate) + 3) & ~3;
+        }
+        apply();
+        result = true;
+    }
+    return result;
 }
 
-inline rSceneTexture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void rSceneTexture::apply() {
+    createScene(mWidth, mHeight, mHDR, mAntiAlias, mAttributes, mClearColor);
+}
 
-rSceneTexture::MyDTI rSceneTexture::DTI("rSceneTexture", &::rTexture::DTI, 312ul, 0u, 0u);
+bool rSceneTexture::save(MtStream& out) {
+    if (mAttributes & 0x100) {
+        mWidthRate = static_cast<f32>(mWidth) / static_cast<f32>(sRender::getInstance()->getScreenSize().w);
+        mHeightRate = static_cast<f32>(mHeight) / static_cast<f32>(sRender::getInstance()->getScreenSize().h);
+    }
+    MtSerializer sz(0x10000);
+    return sz.serializeBinary(out, DATA_VERSION, this, MtSerializer::MODE_STATE, &rSceneTexture::DTI);
+}
 
-__attribute__((weak)) MtObject* rSceneTexture::MyDTI::newInstance() const {
-    DDON_STUB("rSceneTexture::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& rSceneTexture::getDTI() const {
+    return rSceneTexture::DTI;
+}
+
+MT_CTSTR rSceneTexture::getExt() const {
+    return "stex";
+}
+
+inline void rSceneTexture::createScene(u32 w, u32 h, nDraw::HDR_TYPE hdr, nDraw::ANTIALIAS_TYPE aa, u32 attr, MtColor clearcolor) {
+    if (mpScene != nullptr) {
+        mpScene->release();
+        mpScene = nullptr;
+    }
+    nDraw::SCENE_DESC desc;
+    desc.width = w;
+    desc.height = h;
+    desc.hdr_type = hdr;
+    desc.aa_type = aa;
+    desc.scene_attr = attr;
+    desc.clear_color = clearcolor;
+    mpScene = new (16u) nDraw::Scene(desc);
+    setHandle(mpScene->getTexture(nDraw::PASS_END));
+    nDraw::Texture* ptex = mpScene->getTexture(nDraw::PASS_END);
+    if (ptex != nullptr) {
+        ptex->addRef();
+    }
+}
+
+inline void* rSceneTexture::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::rSceneTexture::DTI.::MtDTI::getID());
+}
+
+inline rSceneTexture::rSceneTexture() {
+    setAttribute(ATTR_NATIVE | ATTR_SAVEABLE);
+    mpScene = nullptr;
+    mHDR = nDraw::HDR_NONE;
+    mAntiAlias = nDraw::ANTIALIAS_NONE;
+    mAttributes = 0;
+    mWidth = 1280;
+    mHeight = 720;
+    mWidthRate = 1.0f;
+    mHeightRate = 1.0f;
+    mClearColor = MtColor::Black;
 }
 

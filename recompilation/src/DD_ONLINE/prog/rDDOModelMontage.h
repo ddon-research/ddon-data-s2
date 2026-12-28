@@ -285,6 +285,10 @@ inline void* rDDOModelMontage::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 rDDOModelMontage::getMontageNum() {
+    return this->mpHeader->montage_num;
+}
+
 inline MtAllocator* rDDOModelMontage::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::rDDOModelMontage::DTI);
 }

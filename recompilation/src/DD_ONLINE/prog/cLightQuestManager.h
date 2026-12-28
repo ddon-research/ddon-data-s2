@@ -183,7 +183,22 @@ inline bool cLightQuestManager::hasLightQuestInfo(nQuest::SCHEDULE_ID scheduleId
     return getLightQuestInfo(scheduleId) != nullptr;
 }
 
+inline void cLightQuestManager::setQuestBoardBaseId(u32 boardBaseId) {
+    if (!boardBaseId) {
+        boardBaseId = 1;
+    }
+    if (mQuestBoardBaseId != boardBaseId) {
+        mQuestBoardBaseId = boardBaseId;
+        forceDeleteNotOrder();
+    }
+}
+
 inline cLightQuestManager::cLightQuestInfo::cLightQuestInfo(nQuest::SCHEDULE_ID scheduleId, nQuest::QUEST_ID questId) : mQuestId(questId), mScheduleId(scheduleId), mEnemyGroupId(0), mItemId(0), mEnemyLevel(0), mNum(0) {
+}
+
+inline MtAllocator* cLightQuestManager::cLightQuestInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cLightQuestManager::cLightQuestInfo::DTI);
 }
 
 inline MtAllocator* cLightQuestManager::getAllocator() {

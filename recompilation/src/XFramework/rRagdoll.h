@@ -202,6 +202,10 @@ inline MtAllocator* rRagdoll::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::rRagdoll::DTI);
 }
 
+inline const rRagdoll::JOINT* rRagdoll::getJoint(const u32 index) const {
+    return &mJoint[index];
+}
+
 inline u32 rRagdoll::getNumJoint() const {
     return mHeader.NumJoint;
 }

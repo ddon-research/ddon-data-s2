@@ -15,8 +15,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEnemyLocalShelTable::getDTI() const {
-    return cEnemyLocalShelTable::DTI;
+inline cEnemyLocalShelTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEnemyLocalShelTable::MyDTI cEnemyLocalShelTable::DTI("cEnemyLocalShelTable", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rEnemyLocalShelTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEnemyLocalShelTable::MyDTI rEnemyLocalShelTable::DTI("rEnemyLocalShelTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEnemyLocalShelTable::MyDTI::newInstance() const {
+    return new (16u) cEnemyLocalShelTable;
 }
 
 void cEnemyLocalShelTable::createProperty(MtPropertyList& s) {
@@ -24,18 +32,6 @@ void cEnemyLocalShelTable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSyncFlagMax32", &mSyncFlagMax32, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mDieIsNoCall", &mDieIsNoCall, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mShellNo", &mShellNo, 0u, 0u);
-}
-
-inline cEnemyLocalShelTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEnemyLocalShelTable::MyDTI cEnemyLocalShelTable::DTI("cEnemyLocalShelTable", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cEnemyLocalShelTable::MyDTI::newInstance() const {
-    return new (16u) cEnemyLocalShelTable;
-}
-
-const MtDTI& rEnemyLocalShelTable::getDTI() const {
-    return rEnemyLocalShelTable::DTI;
 }
 
 bool rEnemyLocalShelTable::loadData(MtDataReader& in, cEnemyLocalShelTable* pData) {
@@ -46,20 +42,24 @@ bool rEnemyLocalShelTable::loadData(MtDataReader& in, cEnemyLocalShelTable* pDat
     return true;
 }
 
+MtObject* rEnemyLocalShelTable::MyDTI::newInstance() const {
+    return new (16u) rEnemyLocalShelTable;
+}
+
+const MtDTI& cEnemyLocalShelTable::getDTI() const {
+    return cEnemyLocalShelTable::DTI;
+}
+
+const MtDTI& rEnemyLocalShelTable::getDTI() const {
+    return rEnemyLocalShelTable::DTI;
+}
+
 MT_CTSTR rEnemyLocalShelTable::getExt() const {
     return "esh";
 }
 
 u32 rEnemyLocalShelTable::getDataVersion() const {
     return 260;
-}
-
-inline rEnemyLocalShelTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEnemyLocalShelTable::MyDTI rEnemyLocalShelTable::DTI("rEnemyLocalShelTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEnemyLocalShelTable::MyDTI::newInstance() const {
-    return new (16u) rEnemyLocalShelTable;
 }
 
 template cEnemyLocalShelTable* rTbl2<cEnemyLocalShelTable>::getData(unsigned int);

@@ -9,53 +9,28 @@
 #define DDON_STUB(name)
 #endif
 
-void* MtCollisionUtil::MtLocalBlockAllocator::memAlloc(u32 size) {
-    u32 UseBlockNum = size / mBlockSize;
-    const u32 AvailSize = (UseBlockNum + 1) * mBlockSize - size;
-    if (AvailSize != 0) {
-        UseBlockNum++;
+void MtCollisionUtil::MtLocalBlockAllocator::memFree(void* padr) {
+    if (padr == nullptr) {
+        return;
     }
-    u32 BlockIndex = 0;
-    u32 BeforeBlockIndex = 0;
     mCS.lock();
-    while (BlockIndex < mBlockNum) {
-        if (mpBlockInfo[BlockIndex].Used == 1) {
-            BlockIndex += mpBlockInfo[BlockIndex].BlockNum;
-            BeforeBlockIndex = BlockIndex;
-            continue;
-        }
-        if (mpBlockInfo[BlockIndex].BlockNum < UseBlockNum) {
-            if (BlockIndex == BeforeBlockIndex) {
-                BlockIndex += mpBlockInfo[BlockIndex].BlockNum;
-                continue;
-            }
-            mpBlockInfo[BeforeBlockIndex].BlockNum += mpBlockInfo[BlockIndex].BlockNum;
-            if (mpBlockInfo[BeforeBlockIndex].BlockNum < UseBlockNum) {
-                BlockIndex = BeforeBlockIndex + mpBlockInfo[BeforeBlockIndex].BlockNum;
-                continue;
-            }
-            BlockIndex = BeforeBlockIndex;
-        }
-        if (mpBlockInfo[BlockIndex].BlockNum < UseBlockNum) {
-            mCS.unlock();
-            return nullptr;
-        }
-        const u32 AvailBlockNum = mpBlockInfo[BlockIndex].BlockNum - UseBlockNum;
-        if (AvailBlockNum != 0) {
-            const u32 NextIndex = BlockIndex + UseBlockNum;
-            mpBlockInfo[NextIndex].BlockNum = AvailBlockNum;
-            mpBlockInfo[NextIndex].Used = 0;
-        }
-        mpBlockInfo[BlockIndex].BlockNum = UseBlockNum;
-        mpBlockInfo[BlockIndex].Used = 1;
-        mpBlockInfo[BlockIndex].AvailSize = AvailSize;
-        mAllocIndex = BlockIndex;
-        void* pReturn = &mpBuffer[BlockIndex * mBlockSize];
+    const size_t AddressOffset = static_cast<u8*>(padr) - mpBuffer;
+    const size_t BlockIndex = AddressOffset / mBlockSize;
+    MtCollisionUtil::MtLocalBlockAllocator::BlockInfo& NowBlockInfo = mpBlockInfo[BlockIndex];
+    NowBlockInfo.Used = 0;
+    const size_t NextBlockIndex = BlockIndex + NowBlockInfo.BlockNum;
+    if (NextBlockIndex >= mBlockNum) {
         mCS.unlock();
-        return pReturn;
+        return;
     }
+    MtCollisionUtil::MtLocalBlockAllocator::BlockInfo& NextBlockInfo = mpBlockInfo[NextBlockIndex];
+    if (NextBlockInfo.Used == 1) {
+        mCS.unlock();
+        return;
+    }
+    NowBlockInfo.BlockNum += NextBlockInfo.BlockNum;
+    NowBlockInfo.AvailSize = NowBlockInfo.BlockNum * mBlockSize;
     mCS.unlock();
-    return nullptr;
 }
 
 bool MtCollisionUtil::MtLocalBlockAllocator::extendAlloc(void* * ppAddr, u32 NowSize, u32 AddSize) {
@@ -115,27 +90,52 @@ bool MtCollisionUtil::MtLocalBlockAllocator::extendAlloc(void* * ppAddr, u32 Now
     return true;
 }
 
-void MtCollisionUtil::MtLocalBlockAllocator::memFree(void* padr) {
-    if (padr == nullptr) {
-        return;
+void* MtCollisionUtil::MtLocalBlockAllocator::memAlloc(u32 size) {
+    u32 UseBlockNum = size / mBlockSize;
+    const u32 AvailSize = (UseBlockNum + 1) * mBlockSize - size;
+    if (AvailSize != 0) {
+        UseBlockNum++;
     }
+    u32 BlockIndex = 0;
+    u32 BeforeBlockIndex = 0;
     mCS.lock();
-    const size_t AddressOffset = static_cast<u8*>(padr) - mpBuffer;
-    const size_t BlockIndex = AddressOffset / mBlockSize;
-    MtCollisionUtil::MtLocalBlockAllocator::BlockInfo& NowBlockInfo = mpBlockInfo[BlockIndex];
-    NowBlockInfo.Used = 0;
-    const size_t NextBlockIndex = BlockIndex + NowBlockInfo.BlockNum;
-    if (NextBlockIndex >= mBlockNum) {
+    while (BlockIndex < mBlockNum) {
+        if (mpBlockInfo[BlockIndex].Used == 1) {
+            BlockIndex += mpBlockInfo[BlockIndex].BlockNum;
+            BeforeBlockIndex = BlockIndex;
+            continue;
+        }
+        if (mpBlockInfo[BlockIndex].BlockNum < UseBlockNum) {
+            if (BlockIndex == BeforeBlockIndex) {
+                BlockIndex += mpBlockInfo[BlockIndex].BlockNum;
+                continue;
+            }
+            mpBlockInfo[BeforeBlockIndex].BlockNum += mpBlockInfo[BlockIndex].BlockNum;
+            if (mpBlockInfo[BeforeBlockIndex].BlockNum < UseBlockNum) {
+                BlockIndex = BeforeBlockIndex + mpBlockInfo[BeforeBlockIndex].BlockNum;
+                continue;
+            }
+            BlockIndex = BeforeBlockIndex;
+        }
+        if (mpBlockInfo[BlockIndex].BlockNum < UseBlockNum) {
+            mCS.unlock();
+            return nullptr;
+        }
+        const u32 AvailBlockNum = mpBlockInfo[BlockIndex].BlockNum - UseBlockNum;
+        if (AvailBlockNum != 0) {
+            const u32 NextIndex = BlockIndex + UseBlockNum;
+            mpBlockInfo[NextIndex].BlockNum = AvailBlockNum;
+            mpBlockInfo[NextIndex].Used = 0;
+        }
+        mpBlockInfo[BlockIndex].BlockNum = UseBlockNum;
+        mpBlockInfo[BlockIndex].Used = 1;
+        mpBlockInfo[BlockIndex].AvailSize = AvailSize;
+        mAllocIndex = BlockIndex;
+        void* pReturn = &mpBuffer[BlockIndex * mBlockSize];
         mCS.unlock();
-        return;
+        return pReturn;
     }
-    MtCollisionUtil::MtLocalBlockAllocator::BlockInfo& NextBlockInfo = mpBlockInfo[NextBlockIndex];
-    if (NextBlockInfo.Used == 1) {
-        mCS.unlock();
-        return;
-    }
-    NowBlockInfo.BlockNum += NextBlockInfo.BlockNum;
-    NowBlockInfo.AvailSize = NowBlockInfo.BlockNum * mBlockSize;
     mCS.unlock();
+    return nullptr;
 }
 

@@ -24,6 +24,7 @@ class cDynamicBVHCollision;
 class cGridCollision;
 class cGridCollisionRegistInfo;
 class cZoneListener;
+class cZoneMultiStack;
 class cZoneMultiStackNode;
 namespace nZone { class cContentsPool; }
 namespace nZone { class cLayoutElement; }
@@ -46,6 +47,7 @@ using u32 = unsigned int;
 class cZoneLayout : public MtObject
 {
     friend class cZoneListener;
+    friend class cZoneMultiStack;
     friend class cZoneMultiStackNode;
     friend class nZone::cLayoutElement;
     friend class sZone;
@@ -317,6 +319,10 @@ inline cGridCollisionRegistInfo* cZoneLayout::getGridRegisterInfoFromResource(nZ
 
 inline u32 cZoneLayout::getIndex() const {
     return mIndex;
+}
+
+inline const MtVector3& cZoneLayout::getWorldOffset() const {
+    return mWorldOffset;
 }
 
 inline cDynamicBVHCollision& cZoneLayout::cDynamicBVHMaster::getDynamicBVH() {

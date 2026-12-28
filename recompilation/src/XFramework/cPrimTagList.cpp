@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPrimTagList::getDTI() const {
-    return cPrimTagList::DTI;
+inline cPrimTagList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPrimTagList::MyDTI cPrimTagList::DTI("cPrimTagList", &::cPrimObj::DTI, 208ul, 0u, 0u);
+
+MtObject* cPrimTagList::MyDTI::newInstance() const {
+    return new (16u) cPrimTagList;
 }
 
 void* cPrimTagList::operator new(size_t sz, u32 align) {
@@ -33,6 +37,17 @@ cPrimTagList::cPrimTagList() {
 }
 
 cPrimTagList::~cPrimTagList() {
+}
+
+void cPrimTagList::clearTag() {
+    mCurrentTagSize = 0;
+    mpCurrentTagPtr = mpTags;
+    mpCurrentIdxPtr = mpSorted;
+    mStack[0].tag_ptr = mpCurrentTagPtr;
+    mStack[0].index_ptr = mpCurrentIdxPtr;
+    mStack[0].tag_num = 0;
+    mStack[0].sorted = false;
+    mCurrentStack = 1;
 }
 
 MtUI* cPrimTagList::createUI(MtProperty& prop) {
@@ -70,22 +85,7 @@ s32 cPrimTagList::pop() {
     }
 }
 
-void cPrimTagList::clearTag() {
-    mCurrentTagSize = 0;
-    mpCurrentTagPtr = mpTags;
-    mpCurrentIdxPtr = mpSorted;
-    mStack[0].tag_ptr = mpCurrentTagPtr;
-    mStack[0].index_ptr = mpCurrentIdxPtr;
-    mStack[0].tag_num = 0;
-    mStack[0].sorted = false;
-    mCurrentStack = 1;
-}
-
-inline cPrimTagList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPrimTagList::MyDTI cPrimTagList::DTI("cPrimTagList", &::cPrimObj::DTI, 208ul, 0u, 0u);
-
-MtObject* cPrimTagList::MyDTI::newInstance() const {
-    return new (16u) cPrimTagList;
+const MtDTI& cPrimTagList::getDTI() const {
+    return cPrimTagList::DTI;
 }
 

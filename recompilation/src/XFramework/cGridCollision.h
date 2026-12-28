@@ -219,17 +219,17 @@ public:
     void memFree(void* padr);
     size_t memSize(void*);
     u32 getInsideWorkSize() const;
+
+private:
+    template <typename IO_CLASS> bool saveCore(IO_CLASS& out, const bool FlgEnableEndianChange);
+    friend class rZone;
+public:
+    template <typename IO_CLASS> inline bool save(IO_CLASS& out);
     bool copy(cGridCollision& src, const MtMatrix& mat);
 
     template <typename IO_CLASS> inline bool load(IO_CLASS& in, nCollisionUtil::LoadBuffer* pBuffer);
 private:
     template <typename IO_CLASS> bool loadCore(IO_CLASS& in, const bool FlgEnableEndianChange, nCollisionUtil::LoadBuffer* pBuffer);
-
-    template <typename IO_CLASS> bool saveCore(IO_CLASS& out, const bool FlgEnableEndianChange);
-    friend class rZone;
-public:
-    template <typename IO_CLASS> inline bool save(IO_CLASS& out);
-private:
 public:
 private:
     u32 traverseCore(const MtGeometry& TraverseGeometry, MtObject* pObject, TRAVERSE_CALLBACK pCallbackFunc, uintptr SendParamU32, u32 ThreadIndex, bool FlgOneHitEnd);
@@ -336,9 +336,9 @@ public:
     static MtAllocator* getAllocator();
     void copy(cGridCollisionRegistInfo& src, const MtMatrix& mat);
 
-    template <typename IO_CLASS> inline bool load(IO_CLASS& r);
-
     template <typename IO_CLASS> inline bool save(IO_CLASS& w);
+
+    template <typename IO_CLASS> inline bool load(IO_CLASS& r);
 protected:
     MtFloat3 mRegistAABBMinPos;  // offset: 0x0
     u32 mRegistParam;  // offset: 0xc
@@ -348,20 +348,6 @@ protected:
 
 inline void* cGridCollisionRegistInfo::operator new(size_t sz, void* p) {
     return p;
-}
-
-template <typename IO_CLASS>
-inline bool cGridCollision::load(IO_CLASS& in, nCollisionUtil::LoadBuffer* pBuffer) {
-    return loadCore(in, false, pBuffer);
-}
-
-template <typename IO_CLASS>
-inline bool cGridCollisionRegistInfo::load(IO_CLASS& r) {
-    r.read(&mRegistAABBMinPos, sizeof(mRegistAABBMinPos));
-    r.read(&mRegistParam, sizeof(mRegistParam));
-    r.read(&mRegistAABBMaxPos, sizeof(mRegistAABBMaxPos));
-    memset(mTraverseRefCount, 0, sizeof(mTraverseRefCount));
-    return true;
 }
 
 inline void* cGridCollision::memAlloc(u32 s) {
@@ -423,13 +409,13 @@ inline cGridCollision::cU16Array* cGridCollision::getGridInfo16(s32 x, s32 z) {
     if (x >= mGridNumX || z >= mGridNumZ) {
         return nullptr;
     }
-    return &static_cast<cU16Array*>(mpGridInfo)[x + z * mGridNumX];
+    return &static_cast<cU16Array*>(mpGridInfo)[getGridID(x, z)];
 }
 inline cGridCollision::cU32Array* cGridCollision::getGridInfo32(s32 x, s32 z) {
     if (x >= mGridNumX || z >= mGridNumZ) {
         return nullptr;
     }
-    return &static_cast<cU32Array*>(mpGridInfo)[x + z * mGridNumX];
+    return &static_cast<cU32Array*>(mpGridInfo)[getGridID(x, z)];
 }
 
 template <typename IO_CLASS>
@@ -517,7 +503,7 @@ inline u16 cGridCollision::cCellRegisterArrayBase::length() const {
 }
 template <typename _TYPE, unsigned int _BUFFER_OVER_ADD_SIZE>
 inline _TYPE cGridCollision::cCellRegisterArray<_TYPE, _BUFFER_OVER_ADD_SIZE>::at(u32 GetElementIndex) const {
-    return static_cast<const _TYPE*>(mpArrayData)[GetElementIndex];
+    return *(static_cast<const _TYPE*>(mpArrayData) + GetElementIndex);
 }
 
 template <typename IO_CLASS>
@@ -569,9 +555,93 @@ bool cGridCollision::saveCore(IO_CLASS& out, const bool FlgEnableEndianChange) {
     return true;
 }
 
+template <typename IO_CLASS>
+inline bool cGridCollision::load(IO_CLASS& in, nCollisionUtil::LoadBuffer* pBuffer) {
+    return loadCore(in, false, pBuffer);
+}
+
+template <typename IO_CLASS>
+inline bool cGridCollisionRegistInfo::load(IO_CLASS& r) {
+    r.read(&mRegistAABBMinPos, sizeof(mRegistAABBMinPos));
+    r.read(&mRegistParam, sizeof(mRegistParam));
+    r.read(&mRegistAABBMaxPos, sizeof(mRegistAABBMaxPos));
+    memset(mTraverseRefCount, 0, sizeof(mTraverseRefCount));
+    return true;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+template <bool _FlgStaticMode, unsigned int _CellMode, bool _FlgOneHitEnd>
+u32 cGridCollision::traverseCoreMain(s32 x, s32 z, uintptr TraverseCallbackInfoPtr) {
+    u32 ret = 0;
+    const bool FlgStaticMode = _FlgStaticMode;
+    const u32 CellMode = _CellMode;
+    const bool FlgOneHitEnd = _FlgOneHitEnd;
+    TraverseCallbackInfo* pCallbackInfo = reinterpret_cast<TraverseCallbackInfo*>(TraverseCallbackInfoPtr);
+    MtObject* pObject = pCallbackInfo->pObject;
+    TRAVERSE_CALLBACK pCallbackFunc = pCallbackInfo->pCallbackFunc;
+    uintptr SendParamU32 = pCallbackInfo->UserParam;
+    uintptr SendParam = pCallbackInfo->SystemParam;
+    if (FlgStaticMode) {
+        const StaticGridInfo* pGridInfo = getGridStaticInfoConst(x, z);
+        if (pGridInfo == nullptr) {
+            return 0;
+        }
+        if (CellMode == CELLMODE_NONE) {
+            return (pObject->*pCallbackFunc)(x, z, NOREGIST_WORK_PARAM, SendParamU32, SendParam);
+        } else if (CellMode == CELLMODE_U16) {
+            const u16* pGridRegistParam = static_cast<const u16*>(mpStaticGridRegistParam);
+            const u16* pGridRegistParamRootPtr = &pGridRegistParam[pGridInfo->mLeafStart];
+            for (u32 i = 0; i < pGridInfo->mLeafNum; i++) {
+                ret |= (pObject->*pCallbackFunc)(x, z, pGridRegistParamRootPtr[i], SendParamU32, SendParam);
+                if (FlgOneHitEnd && ret != 0) {
+                    return ret;
+                }
+            }
+        } else if (CellMode == CELLMODE_U32) {
+            const u32* pGridRegistParam = static_cast<const u32*>(mpStaticGridRegistParam);
+            const u32* pGridRegistParamRootPtr = &pGridRegistParam[pGridInfo->mLeafStart];
+            for (u32 i = 0; i < pGridInfo->mLeafNum; i++) {
+                ret |= (pObject->*pCallbackFunc)(x, z, pGridRegistParamRootPtr[i], SendParamU32, SendParam);
+                if (FlgOneHitEnd && ret != 0) {
+                    return ret;
+                }
+            }
+        }
+    } else {
+        switch (mCellMode) {
+        case CELLMODE_NONE:
+            return (pObject->*pCallbackFunc)(x, z, NOREGIST_WORK_PARAM, SendParamU32, SendParam);
+        case CELLMODE_U16: {
+            cU16Array* pNowGridU16 = getGridInfo16(x, z);
+            if (pNowGridU16 == nullptr) {
+                return 0;
+            }
+            cU16Array& NowGridU16 = *pNowGridU16;
+            for (u32 i = 0; i < NowGridU16.length(); i++) {
+                ret |= (pObject->*pCallbackFunc)(x, z, NowGridU16.at(i), SendParamU32, SendParam);
+                if (FlgOneHitEnd && ret != 0) {
+                    return ret;
+                }
+            }
+            break;
+        }
+        case CELLMODE_U32: {
+            cU32Array& NowGridU32 = *getGridInfo32(x, z);
+            for (u32 i = 0; i < NowGridU32.length(); i++) {
+                ret |= (pObject->*pCallbackFunc)(x, z, NowGridU32.at(i), SendParamU32, SendParam);
+                if (FlgOneHitEnd && ret != 0) {
+                    return ret;
+                }
+            }
+            break;
+        }
+        }
+    }
+    return ret;
+}
 
 inline f32 cGridCollision::convertLocalPosElement2GridElement(f32 pos, u32 AxisNo) {
     // unproven

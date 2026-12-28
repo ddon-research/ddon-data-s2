@@ -218,3 +218,14 @@ namespace nJointAnimator {
         MtVector3 joint_trans;  // offset: 0x60
     };
 }  // namespace nJointAnimator
+
+inline nChain::CollisionWork::CollisionWork() : mpGeomConvex(nullptr) {
+}
+
+inline nChain::CollisionWork::~CollisionWork() {
+    // unproven
+    if (mpGeomConvex != nullptr) {
+        delete mpGeomConvex;
+        mpGeomConvex = nullptr;
+    }
+}

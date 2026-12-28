@@ -146,6 +146,16 @@ inline void nCaplink::TagVisibleListGetAns::setTotal(s32 total) {
     mTotal = total;
 }
 
+inline void nCaplink::TagVisibleListGetReqCtx::addTagVisibleInfo(nCaplink::cTagVisibleInfo* info) {
+    // unproven
+    mTagVisibleInfoTbl.add(info);
+}
+
+inline MtAllocator* nCaplink::TagVisibleListGetReqCtx::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nCaplink::TagVisibleListGetReqCtx::DTI);
+}
+
 inline nCaplink::TagVisibleListGetReqCtx::JsonParser::JsonParser() {
     // unproven
 }

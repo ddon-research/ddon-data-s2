@@ -81,6 +81,7 @@ class uGUIArisenCard;
 class uGUIBase;
 class uGUIBoughtBox;
 class uGUICharacter;
+class uGUICharacterEditPopCard;
 class uGUIClanList;
 class uGUIClanMemberSelect;
 class uGUIClanScout;
@@ -104,9 +105,14 @@ class uGUIMenuAreaInfo;
 class uGUIMissionInfo;
 class uGUINewspaper;
 class uGUIPartyList;
+class uGUIPawnReview;
 class uGUIPopCmd01;
 class uGUIPopFilter;
+class uGUIPopPartyMember;
+class uGUIPopPawnList;
+class uGUIPopPawnPoint;
 class uGUIPopProfile;
+class uGUIPopRimStone;
 class uGUIPopTopSel;
 class uGUIRankUp;
 class uGUIRimStone;
@@ -324,6 +330,7 @@ class cMenuBase : public MtObject
     friend class uGUIMissionInfo;
     friend class uGUIPartyList;
     friend class uGUIPopProfile;
+    friend class uGUIPopRimStone;
     friend class uGUIPopTopSel;
     friend class uGUIRimStone;
 public:
@@ -866,6 +873,7 @@ public:
 
 class cMenuCharacterList : public cMenuBase
 {
+    friend class uGUIPartyList;
 public:
     enum
     {
@@ -2354,6 +2362,7 @@ public:
 
 class cMenuCustomize : public cMenuBase
 {
+    friend class uGUIPopPawnList;
 public:
     enum
     {
@@ -5268,6 +5277,7 @@ public:
 
 class cMenuPartyList : public cMenuBase
 {
+    friend class uGUIPartyList;
 public:
     enum
     {
@@ -5352,6 +5362,7 @@ public:
 
 class cMenuPartyListMemberInfo : public cMenuBase
 {
+    friend class uGUIPopPartyMember;
 public:
     enum
     {
@@ -5403,6 +5414,7 @@ public:
 
 class cMenuPartyManager : public cMenuBase
 {
+    friend class uGUIPartyList;
 public:
     enum PARTY_MANAGER_TAB
     {
@@ -5916,6 +5928,7 @@ public:
 
 class cMenuPawnPoint : public cMenuBase
 {
+    friend class uGUIPopPawnPoint;
 public:
     enum
     {
@@ -6130,6 +6143,7 @@ public:
 
 class cMenuPawnReturn : public cMenuBase
 {
+    friend class uGUIPawnReview;
 public:
     enum
     {
@@ -6440,6 +6454,7 @@ public:
 
 class cMenuPawnShareRange : public cMenuBase
 {
+    friend class uGUICharacterEditPopCard;
 public:
     enum
     {
@@ -10073,10 +10088,53 @@ inline cMenuUpdateCommunityList::cMenuUpdateCommunityList() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cNetGameServer.h"
+#include "sContextManager.h"
+#include "sGUIExt.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
+#include "../../XFramework/sSavedata.h"
+#include "sSavedataExt.h"
+#include "uGUICraft.h"
+#include "uGUIDialogTextBox.h"
 #include "uGUIKeyConfig.h"
+#include "uGUIMail.h"
+#include "uGUIMailDetail.h"
+#include "uGUIPopCmd01.h"
+#include "uGUIPopFilter.h"
 #include "uGUISystemMsg.h"
+
+inline void cMenuActiveList::createMenuList() {
+    mMenuNum = 0;
+    if (mpMenuList != nullptr) {
+        for (u32 i = 0; i < getActiveListDispNum(); i++) {
+            u32 sortListIndex = mMenuCursor[1] * getActiveListDispNum() + i;
+            if (sortListIndex >= mSortListCount) {
+                break;
+            }
+            mpMenuList[mMenuNum++] = i;
+        }
+    }
+}
+
+inline u32 cMenuActiveList::getActiveListDispNum() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberMax() + static_cast<sNetworkExt*>(sNetwork::getInstance())->getFriendListMax();
+}
+
+inline void cMenuActiveList::removeMember(u32 index) {
+    if (mSortListCount != 0) {
+        for (u32 i = index; i < mSortListCount - 1; i++) {
+            mpSortList[i] = mpSortList[i + 1];
+            mpSortCharId[i] = mpSortCharId[i + 1];
+            mpListType[i] = mpListType[i + 1];
+        }
+        mSortListCount--;
+    }
+}
+
+inline void cMenuAreaMaster::resetSuppliesTalkMsgNo() {
+    // unproven
+    mSuppliesTalkMsgNo = -1;
+}
 
 inline void cMenuAreaMasterHistory::initAreaMasterHistory() {
     initMenu();
@@ -10094,6 +10152,11 @@ inline void cMenuAreaMasterRankUp::initAreaMasterRankUp() {
     initMenu();
     mRequestMessage = -1;
     mMenuRno[0] = 0;
+}
+
+inline void cMenuAreaMasterRankUp::resetRequestMessage() {
+    // unproven
+    mRequestMessage = -1;
 }
 
 inline void cMenuAreaMasterSpotInfo::initAreaMasterSpotInfo() {
@@ -10127,6 +10190,24 @@ inline void cMenuBase::getCursorTabPosFromGUI(s32& tab) {
     }
 }
 
+inline void cMenuBase::getCursorYPosFromGUI(s32& cursor, s32 orderId) {
+    
+    // unproven
+    uGUIBase* pUnit = getGUI();
+    if (pUnit == nullptr) {
+        return;
+    }
+    s32 retCursor;
+    if (orderId != -1) {
+        retCursor = pUnit->getSMenuCursorYOrder(orderId);
+    } else {
+        retCursor = pUnit->getSMenuCursorY();
+    }
+    if (retCursor != uGUIBase::DISABLE_IDX) {
+        cursor = retCursor;
+    }
+}
+
 inline uGUIBase* cMenuBase::getGUI() {
     return mpGUIMenu != nullptr ? mpGUIMenu : mpRefGUI;
 }
@@ -10153,8 +10234,30 @@ inline s32 cMenuBase::getMenuRno(s32 index) {
     return mMenuRno[index];
 }
 
+inline u32 cMenuBase::getPageNum() {
+    if (mpList != nullptr) {
+        return mpList->getPageNum();
+    }
+    return 1;
+}
+
+inline s32 cMenuBase::getSortIndex(u32 ListIndex) {
+    if (mpList != nullptr) {
+        return mpList->getBaseListIndex(ListIndex);
+    }
+    return -1;
+}
+
+inline u32 cMenuBase::getSortListCount() const {
+    return mpList != nullptr ? mpList->getSortListCount() : 0;
+}
+
 inline bool cMenuBase::isBusy() {
     return mBusyFlag;
+}
+
+inline bool cMenuBase::isRemakeList() {
+    return mpList != nullptr && mpList->getRemakeListFlag();
 }
 
 inline void cMenuBase::reqRemakeList() {
@@ -10183,31 +10286,350 @@ inline void cMenuBase::setNowMove(bool flag) {
     mNowMoveFlag = flag;
 }
 
+inline void cMenuChangeServer::initChangeServer(u32 serverId) {
+    initMenu();
+    mMenuCursor[0] = 0;
+    mMenuRno[0] = 0;
+    mServerId = serverId;
+}
+
 inline cMenuCraftColorFrame::cMenuCraftColorFrame() {
     // unproven
+}
+
+inline void cMenuCraftColorFrame::initCraftColorFrame() {
+    initMenu();
+    mMenuNum = 0;
+    for (u32 i = 0; i < 3; ++i) {
+        mMenuTitle[i].mTitle = 0;
+        mMenuTitle[i].mIsSelect = false;
+    }
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
 }
 
 inline void* cMenuCraftColorFrame::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuCraftColorFrame::DTI)->memAlloc(sz, align, ::cMenuCraftColorFrame::DTI.::MtDTI::getID());
 }
 
+inline void cMenuCraftColorItem::initCraftColorItem() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
+    mIsEffect = false;
+}
+
+inline void cMenuCraftCreateItem::initCraftCreateItem(MOVE_LINE moveLine) {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    mNextMoveLine = moveLine;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
+    setupDialogFlow(0);
+}
+
 inline cMenuCraftElementFrame::cMenuCraftElementFrame() {
     // unproven
+}
+
+inline void cMenuCraftElementFrame::initCraftElementFrame() {
+    initMenu();
+    mMenuNum = 0;
+    for (u32 i = 0; i < 6; ++i) {
+        mMenuTitle[i].mTitle = 0;
+        mMenuTitle[i].mIsSelect = false;
+    }
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
 }
 
 inline void* cMenuCraftElementFrame::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuCraftElementFrame::DTI)->memAlloc(sz, align, ::cMenuCraftElementFrame::DTI.::MtDTI::getID());
 }
 
+inline void cMenuCraftElementItem::initCraftElementItem(u32 type, u32 slotNo) {
+    initMenu();
+    mType = type;
+    mSlotNo = slotNo;
+    mMenuRno[0] = type ? 2 : 0;
+    mMenuCursor[0] = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
+}
+
+inline void cMenuCraftItemSelect::initCraftItemSelect(u32 listType, u32 slotNo) {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mMenuCursor[1] = 0;
+    mListType = listType;
+    mSlotNo = slotNo;
+    mReqType = rItemList::MATERIAL_CATEGORY_NONE;
+    mItemId = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
+}
+
+inline void cMenuCraftMyPawnList::initCraftMyPawnList(u32 listType) {
+    initMenu();mMenuRno[0]=0;mMenuCursor[0]=0;mListType=listType;
+}
+
+inline void cMenuCraftPoint::initCraftPoint() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(1, 30);
+}
+
+inline u32 cMenuCraftProcessMenu::getPrice(u32 itemId, u8 priceType) {
+    u32 price = 0;
+    rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(itemId);
+    if (pItemParam != nullptr) {
+        if (priceType == LIST_TYPE_ELEMENT) {
+            price = sCraftManager::getInstance()->getCraftElementGold(pItemParam->getRank());
+        } else {
+            price = sCraftManager::getInstance()->getCraftColorGold(pItemParam->getRank());
+        }
+    }
+    return price;
+}
+
+inline void cMenuCraftProcessMenu::initCraftProcessMenu(u32 listType) {
+    initMenu();
+    mMenuRno[0] = 0;
+    for (u32 i = 0; i < 4; ++i) {
+        mMenuCursor[i] = 0;
+    }
+    mListType = listType;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
+}
+
+inline void cMenuCraftRecipeList::initCraftRecipeList() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mMenuCursor[1] = 0;
+    mMenuCursor[2] = 0;
+    mCategory = nCraft::CRAFT_RECIPE_CATEGORY_TYPE_NONE;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
+}
+
 inline cMenuCraftSupportFrame::cMenuCraftSupportFrame() : mListType(0) {
+}
+
+inline void cMenuCraftSupportFrame::initCraftSupportFrame(u32 type, u32 cursorPos) {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = cursorPos;
+    mMenuNum = 0;
+    for (u32 i = 0; i < 6; ++i) {
+        mMenuTitle[i].mTitle = 0;
+        mMenuTitle[i].mIsSelect = false;
+    }
+    mListType = type;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
 }
 
 inline void* cMenuCraftSupportFrame::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuCraftSupportFrame::DTI)->memAlloc(sz, align, ::cMenuCraftSupportFrame::DTI.::MtDTI::getID());
 }
 
+inline void cMenuCraftSupportList::initCraftSupportList() {
+    initMenu();
+    mSlotNo = 0;
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+}
+
+inline void cMenuCraftTask::initCraftTask() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mMenuCursor[1] = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+        mMoveLine = static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(pGUI->getMoveLine()));
+    }
+    setupDialogFlow(2);
+    mIsClassUp = false;
+}
+
+inline void cMenuCraftUpGradeItem::initCraftUpGradeItem() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    mIsGradeUp = false;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
+}
+
+inline bool cMenuCraftUpGradeItem::isGradeUp() {
+    return mIsGradeUp;
+}
+
+inline void cMenuCraftUpGradeList::initCraftUpGradeList() {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMenuCursor[0] = 0;
+    mMenuCursor[1] = 0;
+    mMenuCursor[2] = 0;
+    mMenuCursor[3] = 0;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    mCategory = nCraft::CRAFT_RECIPE_CATEGORY_TYPE_NONE;
+    uGUIBase* pGUI = static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu();
+    if (pGUI != nullptr && pGUI->getDTI() == uGUICraft::DTI && static_cast<uGUICraft*>(pGUI)->getFlowId() != 57) {
+        mpRefGUI = pGUI;
+        mUseGUIMenu = true;
+    }
+    mIsEffect = false;
+}
+
+inline u32 cMenuDispStatus::getMasterId() {
+    return mMasterId;
+}
+
+inline const cCharacterData::stPawnData* cMenuDispStatus::getPawnData() {
+    return mpRefPawnData;
+}
+
+inline u32 cMenuDispStatus::getPawnType() {
+    return mPawnType;
+}
+
+inline u32 cMenuFriendList::getFriendListDispNum() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getFriendListMax();
+}
+
+inline u32 cMenuFriendList::getListIndex(u32 page, u32 cursor) {
+    return page * getFriendListDispNum() + cursor;
+}
+
+inline u32 cMenuFriendList::getPageNum() {
+    if (getFriendListDispNum() == 0) { return 0; }
+    u32 pageNum = (mSortListCount + getFriendListDispNum() - 1) / getFriendListDispNum();
+    return pageNum ? pageNum - 1 : 0;
+}
+
+inline void cMenuGetCraftRecipeToServer::initGetCraftRecipeToServer(sCraftManager::RECIPE_TYPE type, nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category) {
+    initMenu();mMenuRno[0]=0;mType=type;mCategory=category;mIsEnd=false;
+}
+
+inline void cMenuGetFriendList::initGetFriendList() {
+    initMenu();
+    mMenuRno[GET_FRIEND_LIST_RNO_BASE] = MOVE_GET_FRIEND_LIST_RNO_INIT;
+}
+
+inline nMenu::MENU_RET cMenuGetFriendList::moveGetFriendList() {
+    moveMenu();
+    s32& baseRno = mMenuRno[GET_FRIEND_LIST_RNO_BASE];
+    switch (baseRno) {
+    case MOVE_GET_FRIEND_LIST_RNO_INIT:
+        baseRno = MOVE_GET_FRIEND_LIST_RNO_REQ_WAIT;
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getFriendList();
+        break;
+    case MOVE_GET_FRIEND_LIST_RNO_REQ_WAIT:
+        switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_FRIEND_LIST)) {
+        case sNetworkExt::NET_STAT_SUCCESS: return nMenu::MENU_RET_SUCCESS;
+        case sNetworkExt::NET_STAT_ERROR: return nMenu::MENU_RET_FAILED;
+        default: break;
+        }
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
+}
+
+inline void cMenuGroupChatMemberList::createMenuList() {
+    mMenuNum = 0;
+    for (u32 i = 0; i < GROUP_CHAT_MEMBER_LIST_DISP_NUM; i++) {
+        u32 sortListIndex = mMenuCursor[GROUP_CHAT_MEMBER_LIST_CURSOR_LIST_PAGE] * GROUP_CHAT_MEMBER_LIST_DISP_NUM + i;
+        if (sortListIndex >= mSortListCount) {
+            break;
+        }
+        mMenuList[mMenuNum++] = GROUP_CHAT_MEMBER_LIST_TOP + i;
+    }
+    mMenuList[mMenuNum++] = GROUP_CHAT_MEMBER_LIST_INVITE;
+    mMenuList[mMenuNum++] = GROUP_CHAT_MEMBER_LIST_LEAVE;
+}
+
 inline MtAllocator* cMenuGroupChatMemberList::getAllocator() {
     return MtMemoryAllocator::getAllocator(DTI);
+}
+
+__attribute__((used)) inline u32 cMenuGroupChatMemberList::getPageNum() {
+    u32 pageNum = (mSortListCount + GROUP_CHAT_MEMBER_LIST_DISP_NUM - 1) / GROUP_CHAT_MEMBER_LIST_DISP_NUM;
+    return pageNum < 1 ? 1 : pageNum;
 }
 
 inline void* cMenuKeyConfig::operator new(size_t sz, u32 align) {
@@ -10218,6 +10640,65 @@ inline void cMenuKeyConfig::updateCategoryState(uGUIKeyConfig& guiKeyConfig, u32
     nMenuKeyConfig::CategoryListItems category_list_items(mKeyCustomManagers, mBaseKeyCustomManagers);
     const nGUIKeyConfig::CATEGORY_STATE category_state = category_list_items.getState(categoryListIndex);
     guiKeyConfig.setCategoryState(categoryListIndex, category_state);
+}
+
+inline bool cMenuKeyConfigRenameCategory::showGUI(uGUIDialogTextBox& dialog) {
+    bool is_show = false;
+    if (dialog.isAttachedResource()) {
+        dialog.setDraw(true);
+        is_show = true;
+    }
+    return is_show;
+}
+
+inline nMenu::MENU_RET cMenuKeyConfigRenameCategory::waitGUI(uGUIDialogTextBox& dialog) {
+    nMenu::MENU_RET ret = nMenu::MENU_RET_CONTINUE;
+    const uGUIBase::GUI_RESULT gui_result = dialog.getResult();
+    if (gui_result == uGUIBase::RESULT_EXIT) {
+        if (dialog.isCancel()) {
+            ret = nMenu::MENU_RET_CANCEL;
+        } else {
+            mName = dialog.getMsg();
+            ret = nMenu::MENU_RET_SUCCESS;
+        }
+    }
+    return ret;
+}
+
+inline void cMenuKeyConfigSubMenu::init(uGUIBase& parent) {
+    initMenu();
+    mMenuRno[0] = RNO_INIT;
+    initGUI(parent);
+}
+
+inline void cMenuKeyConfigSubMenu::initGUI(uGUIBase& parent) {
+    uGUIPopCmd01* const sub_menu = cGUIUtility::createPopCmd01(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(parent.getMoveLine())), parent.getNextBasePointerPriority(), parent.getUnitGroup(), false, false);
+    if (sub_menu != nullptr) {
+        mpGUIMenu = sub_menu;
+        mUseGUIMenu = true;
+        sub_menu->setDraw(false);
+    }
+}
+
+inline void cMenuKeyConfigSubMenuCategoryList::init(uGUIBase& parent) {
+    // unproven
+    cMenuKeyConfigSubMenu::init(parent);
+    mItemIndex = ITEM_INVALID;
+}
+
+inline void cMenuKeyConfigSubMenuKeyList::init(uGUIBase& parent, bool isChangeAllowed, bool isBlankAllowed) {
+    cMenuKeyConfigSubMenu::init(parent);
+    mIsChangeAllowed = isChangeAllowed;
+    mIsBlankAllowed = isBlankAllowed;
+    mItemIndex = ITEM_INVALID;
+}
+
+inline bool cMenuKeyJobLink::showGUI(uGUIPopFilter& guiPopFilter) {
+    bool is_show = true;
+    if (!guiPopFilter.isAttachedResource()) {
+        is_show = false;
+    }
+    return is_show;
 }
 
 inline void cMenuMail::clampCursor() {
@@ -10240,6 +10721,91 @@ inline u32 cMenuMail::getListIndex(u32 page, u32 cursor) {
     return page * MAIL_DISP_NUM + mpMenuList[static_cast<s32>(cursor)] - 3;
 }
 
+inline cMenuMail::LIST_TYPE cMenuMail::getSortMailList(u32 userMailIndex, u32 systemMailIndex) {
+    MailInfoVec& userList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMailListRef();
+    MailInfoVec& systemList = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getSysMailListRef();
+    CMailInfo* pUserInfo = nullptr;
+    CMailInfo* pSystemInfo = nullptr;
+    if (userMailIndex < userList.length()) {
+        pUserInfo = userList[userMailIndex];
+    }
+    if (systemMailIndex < systemList.length()) {
+        pSystemInfo = systemList[systemMailIndex];
+    }
+    if (!pUserInfo) {
+        if (!pSystemInfo) {
+            return LIST_TYPE_INVALID;
+        }
+        return LIST_TYPE_SYSTEM;
+    }
+    if (!pSystemInfo) {
+        return LIST_TYPE_USER;
+    }
+    if (pUserInfo->m_llSenderDate > pSystemInfo->m_llSenderDate) {
+        return LIST_TYPE_USER;
+    }
+    return LIST_TYPE_SYSTEM;
+}
+
+inline void cMenuMail::requestDispUpdate() {
+    if (mpGUIMenu != nullptr) {
+        uGUIMail* pGUIMail = static_cast<uGUIMail*>(mpGUIMenu);
+        pGUIMail->requestDispUpdate();
+    }
+}
+
+inline void cMenuMail::requestListUpdate() {
+    if (mpGUIMenu) {
+        uGUIMail* pGUIMail = static_cast<uGUIMail*>(mpGUIMenu);
+        pGUIMail->requestListUpdate();
+    }
+}
+
+inline CommunityCharacterBaseInfoVec& cMenuMailCreate::getAddressList() {
+    // unproven
+    return mList;
+}
+
+inline void cMenuMailDelete::initMailDelete(u64 mailId, uGUIBase* pRefGUI) {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMailId = mailId;
+    mpRefGUI = pRefGUI;
+}
+
+inline MailInfoVec& cMenuMailDeleteMulti::getMailList() {
+    if (mMailType != nNetSv::MAIL_TYPE_USER) {
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getSysMailListRef();
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMailListRef();
+}
+
+inline void cMenuMailDetail::requestDispUpdate() {
+    if (mpGUIMenu != nullptr) {
+        uGUIMailDetail* pGUIMailDetail = static_cast<uGUIMailDetail*>(mpGUIMenu);
+        pGUIMailDetail->requestDispUpdate();
+    }
+}
+
+inline void cMenuMailGetItem::initMailGetItem(u64 mailId, uGUIBase* pRefGUI) {
+    initMenu();
+    mMenuRno[0] = 0;
+    mMailId = mailId;
+    mpRefGUI = pRefGUI;
+}
+
+inline s32 cMenuMatchingProfile::getPlayStyleList(s32 cursor) {
+    return playStyleSetting[cursor];
+}
+
+inline cCharacterData::stMatchProfile& cMenuMatchingProfile::getProfile() {
+    return mProfile;
+}
+
+inline s32 cMenuMatchingProfile::getPurposeMainList(s32 cursor) {
+    return purposeMainSetting[cursor];
+}
+
 inline void cMenuMatchingProfile::setEntryJobList() {
     const JobChangeInfoVec& list = static_cast<sGUIExt*>(sGUI::getInstance())->getJobChangeList(0);
     mEntryJobCount = 0;
@@ -10254,6 +10820,169 @@ inline void cMenuMatchingProfile::setEntryJobList() {
             }
         }
     }
+}
+
+inline void cMenuMatchingProfile::setProfileInviteWait(bool status) {
+    mProfile.mInviteWait = status;
+}
+
+inline u32 cMenuMyPawnList::getListLength() {
+    if (mListType != MY_PAWN_LIST_TYPE_CRAFT_RECV) {
+        return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.length();
+    } else {
+        return sCraftManager::getInstance()->getCraftCtrl()->getCraftTaskNum();
+    }
+}
+
+inline u32 cMenuMyPawnList::getPawnSlotNo() {
+    cNetGameServer* pGameServer = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    s32 menuId = getMenuId(-1);
+    if (menuId < pGameServer->mMyPawnList.length()) {
+        cPawnListParam* pParam = pGameServer->mMyPawnList[menuId];
+        if (pParam != nullptr) {
+            return pParam->m_unSlotNo;
+        }
+    }
+    return 0;
+}
+
+inline s32 cMenuPartyList::getRno() {
+    return getMenuRno(0);
+}
+
+inline s32 cMenuPartyMemberList::getInviteMemberNum() const {
+    // unproven
+    return mInviteMemberNum;
+}
+
+inline s32 cMenuPartyMemberList::getPartyMemberNum() const {
+    // unproven
+    return mPartyMemberNum;
+}
+
+inline void cMenuPartyMemberList::initPartyMemberList(s32 type, uGUIBase* pRefGUIUnit, bool isShortCut) {
+    initMenu();
+    mMenuRno[PARTY_MEMBER_LIST_RNO_BASE] = MOVE_PARTY_MEMBER_LIST_RNO_INIT;
+    mType = type;
+    mPartyMemberNum = 0;
+    mReqMemberNum = 0;
+    mInviteMemberNum = 0;
+    mIsShortCut = isShortCut;
+    setupSupportMenu(16, false, false);
+    cMenuDialogFlow* pDialogFlow = setupDialogFlow(0);
+    if (pDialogFlow != nullptr) { pDialogFlow->setCloseCallback(static_cast<cMenuDialogFlow::CloseCallBack>(&cMenuPartyMemberList::callbackCheckCloseDialog)); }
+    setRefGUI(pRefGUIUnit, true);
+}
+
+inline nNet::stFeedbackData* cMenuPawnFeedback::getFeedbackData() const {
+    return mpFeedback;
+}
+
+inline nNet::FEEDBACK_TYPE cMenuPawnFeedback::getFeedbackType() const {
+    return mType;
+}
+
+inline void cMenuPawnReqList::initPawnReqList(s32 type) {
+    cMenuBase::initMenu();
+    mMenuCursor[0] = 0;
+    mMenuRno[0] = 0;
+    mPawnReqListType = type;
+}
+
+inline s32 cMenuPawnSearch::getCategoryCursor() {
+    if (mpCategoryMenu == nullptr) {
+        return 0;
+    }
+    return mpCategoryMenu->getCursor();
+}
+
+inline bool cMenuQuickMatch::getJobBalance() const {
+    return mJob;
+}
+
+inline bool cMenuQuickMatch::getLeaderOK() const {
+    return mLeaderOK;
+}
+
+inline bool cMenuQuickMatch::getLevelBalance() const {
+    return mLevel;
+}
+
+inline void cMenuRecentList::createMenuList() {
+    mMenuNum = 0;
+    if (mpMenuList != nullptr) {
+        for (u32 i = 0; i < getRecentListDispNum(); i++) {
+            u32 sortListIndex = mMenuCursor[RECENT_LIST_CURSOR_LIST_PAGE] * getRecentListDispNum() + i;
+            if (sortListIndex >= mSortListCount) {
+                break;
+            }
+            mpMenuList[mMenuNum++] = RECENT_LIST_TOP + i;
+        }
+    }
+}
+
+inline u32 cMenuRecentList::getListIndex(u32 page, u32 cursor) {
+    return page * getRecentListDispNum() + cursor;
+}
+
+inline u32 cMenuRecentList::getPageNum() {
+    if (getRecentListDispNum() != 0) {
+        u32 pageNum = (mSortListCount + getRecentListDispNum() - 1) / getRecentListDispNum();
+        if (pageNum != 0) {
+            return pageNum - 1;
+        }
+    }
+    return 0;
+}
+
+inline u32 cMenuRecentList::getRecentListDispNum() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getRecentListMax();
+}
+
+inline u32 cMenuRentalPawnList::getPawnSlotNo() {
+    cPawnListVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mRentedPawnList;
+    cPawnListParam* pParam = nullptr;
+    s32 menuId = getMenuId(-1);
+    if (menuId < list.length()) {
+        pParam = list[menuId];
+        if (pParam != nullptr) {
+            return pParam->m_unSlotNo;
+        }
+    }
+    return 0;
+}
+
+inline void cMenuSearchFilter::setSearchTab(u32 tab) {
+    mSearchTab = tab;
+}
+
+inline void cMenuServerList::createMenuList() {
+    mMenuNum = 0;
+    const MtTypedArray<CDataGameServerListInfo>& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetServerListPacket()->m_ServerList;
+    mMenuNum = 0;
+    for (u32 i = 0; i < SERVER_LIST_DISP_NUM; i++) {
+        u32 sortListIndex = mMenuCursor[SERVER_LIST_CURSOR_LIST_PAGE] * SERVER_LIST_DISP_NUM + i;
+        if (sortListIndex >= mSortListCount) { break; }
+        u32 index = mSortList[sortListIndex];
+        if (index < list.length()) {
+            CGameServerListInfo* pInfo = list[index];
+            if (pInfo != nullptr) { mMenuNum++; }
+        }
+    }
+    for (u32 i = 0; i < mMenuNum; i++) { mMenuList[i] = i; }
+}
+
+inline u32 cMenuServerList::getListIndex(u32 page, u32 cursor) {
+    return page * SERVER_LIST_DISP_NUM + cursor;
+}
+
+inline u32 cMenuServerList::getPageNum() {
+    u32 pageNum = (mSortListCount + SERVER_LIST_DISP_NUM - 1) / SERVER_LIST_DISP_NUM;
+    return pageNum > 0 ? pageNum - 1 : 0;
+}
+
+inline bool cMenuServerList::isListRefresh() {
+    return mIsListRefresh;
 }
 
 inline bool cMenuSetJob::checkJobBit(u32 job, u32 jobId) {
@@ -10275,6 +11004,11 @@ inline void cMenuSetJob::flipJobBit(u32& dstJob, u32 jobId) {
     }
 }
 
+inline u32 cMenuSetJob::getJob() {
+    // unproven
+    return mJob;
+}
+
 inline u32 cMenuSetJob::getJobId(s32 setJobIndex) {
     return setJobIndex - 1;
 }
@@ -10287,12 +11021,40 @@ inline void cMenuSubMenu::convertInviteToKick() {
     convertMenuId(SUB_MENU_INVITE, SUB_MENU_KICK);
 }
 
+inline const cContextInstHm* cMenuSubMenu::searchContext(u32 charId, u32 pawnId, bool partyOnly) {
+    const cContextInstHm* pInst = nullptr;
+    switch (mMenuType) {
+    case SUB_MENU_TYPE_PARTY_MEMBER_MYSELF:
+    case SUB_MENU_TYPE_PARTY_MEMBER:
+    case SUB_MENU_TYPE_PARTY_IN_PAWN:
+    case SUB_MENU_TYPE_MAIN_PAWN:
+    case SUB_MENU_TYPE_SUPPORT_PAWN:
+    case SUB_MENU_TYPE_TOUCH_PL:
+    case SUB_MENU_TYPE_TOUCH_PAWN:
+        pInst = sContextManager::getInstance()->getContextPartyPlayer(charId, pawnId);
+        if (pInst == nullptr && !partyOnly) {
+            pInst = sContextManager::getInstance()->getContextPlayer(charId, pawnId);
+        }
+        break;
+    default:
+        break;
+    }
+    return pInst;
+}
+
 inline void cMenuSubMenu::setBasePointerPrio(u32 prio) {
     mBasePointerPrio = prio;
     uGUIBase* pGUI = getGUI();
     if (pGUI != nullptr) {
         pGUI->setBasePointerPriority(prio, 0);
     }
+}
+
+inline void cMenuUILargeSetting::init() {
+    initMenu();
+    mMenuRno[UI_LARGE_SETTING_RNO_MAIN_BASE] = RNO_SELECT;
+    isLarge = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mUILarge;
+    setupDialogFlow(0);
 }
 
 inline MtAllocator* cMenuActiveList::getAllocator() {

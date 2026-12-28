@@ -19,6 +19,7 @@ class cArcLoaderBase;
 class rGUIMessage;
 class rTutorialDialogMessage;
 class rTutorialList;
+class uGUIMenuTutorial;
 class uGUISystemMsg;
 class uGUITutorialPop;
 
@@ -35,6 +36,7 @@ using u32 = unsigned int;
 
 class sTutorialGuide : public cSystem
 {
+    friend class uGUIMenuTutorial;
     friend class uGUITutorialPop;
 public:
     class MyDTI;
@@ -180,10 +182,23 @@ inline void* sTutorialGuide::cOpenGuideNo::operator new(size_t sz, void* p_addr)
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cCharacterData.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rTutorialDialogMessage.h"
 #include "sArchiveManager.h"
+#include "sGame.h"
+
+inline MT_CTSTR sTutorialGuide::getGuideMsg(u32 uPage) {
+    if (mpTutorialDetail != nullptr && uPage < mpTutorialDetail->getMessageNum()) {
+        return mpTutorialDetail->getMessage(uPage);
+    }
+    return "";
+}
+
+inline u32 sTutorialGuide::getGuidePageNum() {
+    return mpTutorialDetail != nullptr ? mpTutorialDetail->getMessageNum() : 0;
+}
 
 inline u32 sTutorialGuide::getSortNo(u32 GuideNo) {
     rTutorialList::cTutorialNode* pNode = getTutorialNode(GuideNo);
@@ -217,6 +232,19 @@ inline bool sTutorialGuide::isOpenGuide(u32 guideNo) const {
         return false;
     }
     return true;
+}
+
+inline void sTutorialGuide::registerLatestGuide(u32 guideNo) {
+    cCharacterData::stTutorialGuide* pTutorialGuide = &sGame::getInstance()->mCharData.mCharData.mTutorialGuide;
+    for (u32 i = 0; i < cCharacterData::stTutorialGuide::LATEST_TUTORIAL_GUIDE_NUM; i++) {
+        if (pTutorialGuide->mLatestTutorial[i] == guideNo) {
+            return;
+        }
+    }
+    for (u32 i = cCharacterData::stTutorialGuide::LATEST_TUTORIAL_GUIDE_NUM - 1; i > 0; i--) {
+        pTutorialGuide->mLatestTutorial[i] = pTutorialGuide->mLatestTutorial[i - 1];
+    }
+    pTutorialGuide->mLatestTutorial[0] = guideNo;
 }
 
 inline sTutorialGuide::cOpenGuideNo::cOpenGuideNo(u32 guideNo, u32 sortNo) : mGuideNo(guideNo), mSortNo(sortNo), mpDialogMsg(nullptr), mpMessage(nullptr), mArcTicket(sArchiveManager::INVALID_TICKET), mRno(0) {

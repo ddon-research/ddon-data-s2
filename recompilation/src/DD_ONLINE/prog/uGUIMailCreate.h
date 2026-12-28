@@ -205,6 +205,12 @@ inline void uGUIMailCreate::evCancel() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIMailCreate::updateDisp() {
+    if (mInst.Null != nullptr) {
+        mInst.Null->getDTI();
+    }
+}
+
 inline void* uGUIMailCreate::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIMailCreate::DTI)->memAlloc(sz, align, ::uGUIMailCreate::DTI.::MtDTI::getID());
 }

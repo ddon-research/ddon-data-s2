@@ -25,9 +25,11 @@ class MtPropertyList;
 class MtString;
 class uGUIBazaar;
 class uGUIBazaarDealSheet;
+class uGUIBazaarHistory;
 class uGUIBazaarItemSearch;
 class uGUIBazaarPopBuy;
 class uGUIBazaarPopItemList;
+class uGUIBazaarPopPriceSetting;
 
 // Declarations
 class sBazaarManager;
@@ -56,6 +58,7 @@ class sBazaarManager : public cSystem
     friend class uGUIBazaarItemSearch;
     friend class uGUIBazaarPopBuy;
     friend class uGUIBazaarPopItemList;
+    friend class uGUIBazaarPopPriceSetting;
 public:
     enum
     {
@@ -162,6 +165,7 @@ public:
     {
         friend class sBazaarManager;
         friend class uGUIBazaar;
+        friend class uGUIBazaarDealSheet;
     public:
         enum
         {
@@ -283,6 +287,7 @@ public:
 public:
     class cBazaarItemListData : public MtObject
     {
+        friend class uGUIBazaarItemSearch;
     public:
         class MyDTI;
     public:
@@ -384,6 +389,7 @@ public:
 public:
     class cBazaarItemHistoryData : public MtObject
     {
+        friend class uGUIBazaarHistory;
     public:
         class MyDTI;
     public:
@@ -633,7 +639,6 @@ public:
 public:
     class cBazaarItemInfoCtrl : public MtObject
     {
-        friend class uGUIBazaarPopItemList;
     public:
         class MyDTI;
     public:
@@ -991,10 +996,6 @@ inline sBazaarManager::cBazaarItemInfoData::cBazaarItemInfoData() : mItemId(0u) 
 inline sBazaarManager::cBazaarItemInfoData::~cBazaarItemInfoData() {
 }
 
-inline u32 sBazaarManager::cBazaarItemInfoData::getItemId() {
-    return this->mItemId;
-}
-
 inline rItemList::rItemParam* sBazaarManager::cBazaarItemInfoData::getItemParam() {
     return this->mpItemParam;
 }
@@ -1066,6 +1067,123 @@ inline bool sBazaarManager::changeAnExhibitItemProceedsList(u32 itemNum, u8 stor
     return false;
 }
 
+inline bool sBazaarManager::checkAnExhibitItemProceedsList() {
+    u16 totalNum = 0;
+    cBazaarItemInfoData* pData = mItemInfoCtrl.mItemInfo.at(mItemInfoCtrl.getSelectNo());
+    if (pData != nullptr) {
+        totalNum = pData->getNum();
+    }
+    u16 tmpTotalNum = 0;
+    for (u32 i = 0; i < mPurchaseItemList.length(); i++) {
+        CDataItemStorageIndicateNum* pItem = mPurchaseItemList.at(i);
+        if (pItem != nullptr) {
+            tmpTotalNum += pItem->m_unItemNum;
+        }
+    }
+    return totalNum == tmpTotalNum;
+}
+
+inline u8 sBazaarManager::getResultGetAnExhibitItem() {
+    return mGetAnExhibitItemReqResult;
+}
+
+inline void sBazaarManager::moveCancelExhibitItem() {
+    switch (mCancelExhibitReqResult) {
+    case 1:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(436) != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(436) == sNetworkExt::NET_STAT_ERROR) { mCancelExhibitReqResult = 3; } else { mCancelExhibitReqResult = 2; }
+        }
+        break;
+    case 2: case 3: mCancelExhibitReqResult = 1; break;
+    }
+}
+
+inline void sBazaarManager::moveExhibitItem() {
+    switch (mStartExhibitReqResult) {
+    case 1:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(434) != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(434) == sNetworkExt::NET_STAT_ERROR) { mStartExhibitReqResult = 3; } else { mStartExhibitReqResult = 2; static_cast<sNetworkExt*>(sNetwork::getInstance())->requestAward(6); }
+        }
+        break;
+    case 2: case 3: mStartExhibitReqResult = 0; break;
+    }
+}
+
+inline void sBazaarManager::moveGetAnExhibitItemHistory() {
+    switch (mGetAnExhibitItemHistoryReqResult) {
+    case 1:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(433) != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(433) == sNetworkExt::NET_STAT_ERROR) { mGetAnExhibitItemHistoryReqResult = 3; } else { mGetAnExhibitItemHistoryReqResult = 2; }
+        }
+        break;
+    case 2: case 3: mGetAnExhibitItemHistoryReqResult = 0; break;
+    }
+}
+
+inline void sBazaarManager::moveGetAnExhibitItemInfo() {
+    switch (mGetAnExhibitItemInfoReqResult) {
+    case 1:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(432) != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(432) == sNetworkExt::NET_STAT_ERROR) { mGetAnExhibitItemInfoReqResult = 3; } else { mGetAnExhibitItemInfoReqResult = 2; }
+        }
+        break;
+    case 2: case 3: mGetAnExhibitItemInfoReqResult = 0; break;
+    }
+}
+
+inline void sBazaarManager::moveGetAnExhibitItemList() {
+    switch (mGetAnExhibitItemReqResult) {
+    case 1:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(431) != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(431) == sNetworkExt::NET_STAT_ERROR) { mGetAnExhibitItemReqResult = 3; } else { mGetAnExhibitItemReqResult = 2; }
+        }
+        break;
+    case 2: case 3: mGetAnExhibitItemReqResult = 0; break;
+    }
+}
+
+inline void sBazaarManager::moveGetBazaarProceeds() {
+    switch (mGetBazaarProceedsReqResult) {
+    case 1:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(438) != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(438) == sNetworkExt::NET_STAT_ERROR) { mGetBazaarProceedsReqResult = 3; } else { mGetBazaarProceedsReqResult = 2; }
+        }
+        break;
+    case 2: case 3: mGetBazaarProceedsReqResult = 0; break;
+    }
+}
+
+inline void sBazaarManager::moveGetPrimLimit() {
+    switch (mGetPrimLimitReqResult) {
+    case 1:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(439) != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(439) == sNetworkExt::NET_STAT_ERROR) { mGetPrimLimitReqResult = 3; } else { mGetPrimLimitReqResult = 2; }
+        }
+        break;
+    case 2: case 3: mGetPrimLimitReqResult = 0; break;
+    }
+}
+
+inline void sBazaarManager::moveReExhibitItem() {
+    switch (mReStartExhibitReqResult) {
+    case 1:
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(435) != sNetworkExt::NET_STAT_REQ) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(435) == sNetworkExt::NET_STAT_ERROR) { mReStartExhibitReqResult = 3; } else { mReStartExhibitReqResult = 2; }
+        }
+        break;
+    case 2: case 3: mReStartExhibitReqResult = 0; break;
+    }
+}
+
+inline void sBazaarManager::setBagType(u32 type) {
+    // unproven
+    this->mBagType = type;
+}
+
+inline void sBazaarManager::cBazaarCharListCtrl::addUpdateCnt() {
+    mUpdateCntOld = mUpdateCnt; ++mUpdateCnt;
+}
+
 inline u32 sBazaarManager::cBazaarCharListCtrl::getPossibleNum() const {
     return mPossibleNum;
 }
@@ -1082,6 +1200,24 @@ inline void sBazaarManager::cBazaarCharListCtrl::setSelectNo(s32 index) {
     mSelectNo = index;
 }
 
+inline u8 sBazaarManager::cBazaarCharListData::getColorType() {
+    return mElapsedTimeCol;
+}
+
+inline MT_CTSTR sBazaarManager::cBazaarCharListData::getElapsedTimeStr() {
+    return mElapsedTimeStr.ptr();
+}
+
+inline rItemList::rItemParam* sBazaarManager::cBazaarCharListData::getItemParam() {
+    // unproven
+    return this->mpItemParam;
+}
+
+inline u16 sBazaarManager::cBazaarCharListData::getNum() {
+    // unproven
+    return this->mNum;
+}
+
 inline s64 sBazaarManager::cBazaarCharListData::getProceeds() {
     // unproven
     return mProceeds;
@@ -1092,8 +1228,50 @@ inline u8 sBazaarManager::cBazaarCharListData::getState() {
     return mState;
 }
 
+inline void sBazaarManager::cBazaarCharListData::setBazaarId(u64 id) {
+    mBazaarId = id;
+}
+
+inline void sBazaarManager::cBazaarCharListData::setItemId(u32 id) {
+    mItemId = id;
+}
+
+inline void sBazaarManager::cBazaarCharListData::setItemParam(rItemList::rItemParam* prItemParam) {
+    mpItemParam = prItemParam;
+}
+
+inline void sBazaarManager::cBazaarCharListData::setNum(u16 num) {
+    mNum = num;
+}
+
+inline void sBazaarManager::cBazaarCharListData::setPrice(u32 price) {
+    mPrice = price;
+}
+
+inline void sBazaarManager::cBazaarCharListData::setProceeds(u32 num) {
+    mProceeds = num;
+}
+
+inline void sBazaarManager::cBazaarCharListData::setSequence(u16 seq) {
+    mSequence = seq;
+}
+
+inline void sBazaarManager::cBazaarCharListData::setState(u8 state) {
+    mState = state;
+}
+
+inline void sBazaarManager::cBazaarCharListData::setTime(s64 time) {
+    mTime = time;
+}
+
 inline u32 sBazaarManager::cBazaarExhibitItemCtrl::getItemId() {
     return mItemId;
+}
+
+inline void sBazaarManager::cBazaarExhibitItemCtrl::init() {
+    mBazaarId = 0;
+    mResult = 0;
+    mErrorType = 0;
 }
 
 inline void sBazaarManager::cBazaarExhibitItemCtrl::setBazaarId(u64 bazaarId) {
@@ -1102,6 +1280,10 @@ inline void sBazaarManager::cBazaarExhibitItemCtrl::setBazaarId(u64 bazaarId) {
 
 inline void sBazaarManager::cBazaarExhibitItemCtrl::setErrorType(u16 errorType) {
     mErrorType = errorType;
+}
+
+inline void sBazaarManager::cBazaarExhibitItemCtrl::setItemId(u32 itemId) {
+    mItemId = itemId;
 }
 
 inline void sBazaarManager::cBazaarExhibitItemCtrl::setResult(s32 result) {
@@ -1128,12 +1310,44 @@ inline void sBazaarManager::cBazaarItemHistoryData::setPrice(u32 price) {
     mPrice = price;
 }
 
+inline void sBazaarManager::cBazaarItemInfoCtrl::setItemId(u32 itemId) {
+    mItemId = itemId;
+}
+
+inline void sBazaarManager::cBazaarItemInfoCtrl::setItemParam(rItemList::rItemParam* pParam) {
+    mpItemParam = pParam;
+}
+
 inline void sBazaarManager::cBazaarItemInfoCtrl::setProceedsResult(s32 result) {
     mProceedsResult = result;
 }
 
+inline void sBazaarManager::cBazaarItemInfoCtrl::setSelectNo(s32 selectNo) {
+    mSelectNo = selectNo;
+}
+
+inline u64 sBazaarManager::cBazaarItemInfoData::getBazaarId() {
+    return mBazaarId;
+}
+
+inline u32 sBazaarManager::cBazaarItemInfoData::getItemId() {
+    return mItemId;
+}
+
+inline u16 sBazaarManager::cBazaarItemInfoData::getNum() {
+    return mNum;
+}
+
 inline u32 sBazaarManager::cBazaarItemInfoData::getPrice() {
     return mPrice;
+}
+
+inline u16 sBazaarManager::cBazaarItemInfoData::getSequence() {
+    return mSequence;
+}
+
+inline s64 sBazaarManager::cBazaarItemInfoData::getTime() {
+    return mTime;
 }
 
 inline void sBazaarManager::cBazaarItemInfoData::setBazaarId(u64 bazaarId) {
@@ -1162,6 +1376,49 @@ inline void sBazaarManager::cBazaarItemInfoData::setSequence(u16 seq) {
 
 inline void sBazaarManager::cBazaarItemInfoData::setTime(s64 time) {
     mTime = time;
+}
+
+inline MtAllocator* sBazaarManager::cBazaarItemListData::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline void sBazaarManager::cBazaarItemListData::setEventNum(u16 num) {
+    mEventNum = num;
+}
+
+inline void sBazaarManager::cBazaarItemListData::setItemId(u32 itemId) {
+    mItemId = itemId;
+}
+
+inline void sBazaarManager::cBazaarItemListData::setItemParam(rItemList::rItemParam* pParam) {
+    mpItemParam = pParam;
+}
+
+inline u32 sBazaarManager::cBazaarItemPrimLimit::getHigh() {
+    return getHighPrivate();
+}
+
+__attribute__((used)) inline u32 sBazaarManager::cBazaarItemPrimLimit::getHighPrivate() const {
+    return mHigh_pri;
+}
+
+inline u32 sBazaarManager::cBazaarItemPrimLimit::getItemId() {
+    return getItemIdPrivate();
+}
+
+inline u32 sBazaarManager::cBazaarItemPrimLimit::getLow() {
+    // unproven
+    return getLowPrivate();
+}
+
+__attribute__((used)) inline u32 sBazaarManager::cBazaarItemPrimLimit::getLowPrivate() const {
+    return mLow_pri;
+}
+
+inline u32 sBazaarManager::cBazaarItemPrimLimit::getNumLimit() {
+    // unproven
+    return mNumLimit;
 }
 
 inline void sBazaarManager::cBazaarItemPrimLimit::setHigh(u32 high) {

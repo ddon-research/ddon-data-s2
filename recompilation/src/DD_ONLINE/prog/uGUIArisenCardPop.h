@@ -370,6 +370,74 @@ inline uGUIArisenCardPop::cScrollListInfo::cScrollListInfo() : uGUIBase::cScroll
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "rCharacterEdit.h"
+#include "uGUIArisenCard.h"
+
+inline void uGUIArisenCardPop::decideAchieveList() {
+    mAchieveUid = 0;
+    mAchieveIndex = 0;
+    if (mListNum != 0) {
+        const u32 index = static_cast<cScrollListInfo*>(mScrollList.getInfo(mScrollList.getCurrentPos()))->mIndex;
+        const nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES* pdata = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAchievementGetProgressListPacket();
+        if (pdata->m_AchievementProgressList.size() > index) {
+            mAchieveUid = pdata->m_AchievementProgressList[index]->m_AchieveIdenfier.m_unUid;
+            mAchieveIndex = pdata->m_AchievementProgressList[index]->m_AchieveIdenfier.m_unIndex;
+        }
+        if (mpCard != nullptr) {
+            mpCard->setAchievement(mAchieveUid, mAchieveIndex);
+        }
+        mResultNo = 0;
+    }
+}
+
+inline void uGUIArisenCardPop::decideAchieveMenu() {
+    setCategoryFocus(false);
+    updateSubListCursor();
+}
+
+inline void uGUIArisenCardPop::decideBG() {
+    if (mIsChangeBG) {
+        mResultNo = getSelectBGNo();
+    }
+    setEnd();
+}
+
+inline void uGUIArisenCardPop::decideEmotion() {
+    if (mIsMainListPointerDisp) {
+        decideEmotionMenu();
+    } else {
+        decideEmotionList();
+    }
+}
+
+inline void uGUIArisenCardPop::decideEmotionList() {
+    wakeupSlider();
+}
+
+inline void uGUIArisenCardPop::decideEmotionMenu() {
+    setCategoryFocus(false);
+    updateSubListCursor();
+}
+
+inline u32 uGUIArisenCardPop::getFrameNoFromSliderPos() {
+    if (mpCard == nullptr) {
+        return 0;
+    }
+    f32 frame = rCharacterEdit::fromSlider(mSlider.getSliderPos(), 0.0f, mpCard->getMotionMaxFrame(mMotionNo), SLIDER_DIVIDE_NUM);
+    return rCharacterEdit::toU16(frame, 0.01f);
+}
+
+inline s32 uGUIArisenCardPop::getSelectBGNo() {
+    const nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES* pdata = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getArisenCardBGListPacket();
+    if (pdata != nullptr) {
+        const MtTypedArray<CDataCommonU32>& list = pdata->BackgroundIdList();
+        if (list.length() > mSelectBGNo) {
+            return list[mSelectBGNo]->m_unvalue - 1;
+        }
+    }
+    return -1;
+}
 
 inline void uGUIArisenCardPop::initListFocus() {
     cGUIInstAnimation* pinst = nullptr;
@@ -388,6 +456,13 @@ inline void uGUIArisenCardPop::initListFocus() {
     }
 }
 
+inline void uGUIArisenCardPop::selectEmotion() {
+    mResultNo = 0;
+    mInitMotionNo = mMotionNo;
+    mInitFrameNo = mFrameNo;
+    sleepSlider();
+}
+
 inline void uGUIArisenCardPop::setBGFocus() {
     cGUIInstAnimation* pinst = nullptr;
     for (u32 idx = 0; idx < LIST_MAX; idx++) {
@@ -404,6 +479,82 @@ inline void uGUIArisenCardPop::setBGFocus() {
         }
     }
     mScrollBG.setAutoDispPointer(true);
+}
+
+inline void uGUIArisenCardPop::setEnd() {
+    end();
+}
+
+inline void uGUIArisenCardPop::setListSelected() {
+    cScrollListInfo* pinfo = static_cast<cScrollListInfo*>(mScrollList.getInfo(mScrollList.getCurrentPos()));
+    if (pinfo != nullptr && pinfo->mpItem != nullptr) {
+        static_cast<cGUIInstAnimation*>(pinfo->mpItem->mpInstPointerTarget)->setSequenceId(5);
+    }
+}
+
+inline void uGUIArisenCardPop::setSliderActive(bool IsActive) {
+    mIsSliderMode = IsActive;
+    if (IsActive) {
+        updateSliderCursor();
+    } else {
+        mSlider.setFocus(false);
+        mSliderButton.setFocus(false);
+    }
+}
+
+inline void uGUIArisenCardPop::setSliderPos(u32 FrameNo, bool IsInit) {
+    u32 pos = 0;
+    if (mpCard != nullptr) {
+        pos = rCharacterEdit::toSlider(rCharacterEdit::toF32(FrameNo, 0.01f), 0.0f, static_cast<f32>(mpCard->getMotionMaxFrame(mMotionNo)), SLIDER_DIVIDE_NUM);
+    }
+    mSlider.setSliderPos(pos, IsInit);
+}
+
+inline void uGUIArisenCardPop::updateAchieveCategoryCursor() {
+    mCategoryNo = mScrollMenu.getCurrentPos();
+    mMainCursor.setPosTargetY(mListBasePosY + mListOfsY * mScrollMenu.getCurrentPos(), false);
+    initAchieveList();
+    setCategoryFocus(true);
+}
+
+inline void uGUIArisenCardPop::updateBG() {
+    if (mpCard != nullptr) {
+        mSelectBGNo = mScrollBG.getCurrentPos();
+        mpCard->setChangeBG(getSelectBGNo());
+        mIsChangeBG = true;
+    }
+}
+
+inline void uGUIArisenCardPop::updateBGCursor() {
+    mMainCursor.setPosTargetY(mListBasePosY + mScrollBG.getCurrentPos() * mListOfsY, false);
+    setBGFocus();
+}
+
+inline void uGUIArisenCardPop::updateEmotionCategoryCursor() {
+    mCategoryNo = mScrollMenu.getCurrentPos();
+    mMainCursor.setPosTargetY(mListBasePosY + mListOfsY * mScrollMenu.getCurrentPos(), false);
+    initEmotionList();
+    setCategoryFocus(true);
+}
+
+inline void uGUIArisenCardPop::updateSlider() {
+    updateEmotion();
+}
+
+inline void uGUIArisenCardPop::updateSliderCursor() {
+    // unproven
+    if (mpSliderCtrl != nullptr) {
+        switch (mpSliderCtrl->getCurrentPos()) {
+        case SLIDER_VLIST_SLIDER:
+            mSlider.setFocus(true);
+            mSliderButton.setFocus(false);
+            break;
+        case SLIDER_VLIST_BUTTON:
+            mSlider.setFocus(false);
+            mSliderButton.setFocus(true);
+            break;
+        }
+    }
 }
 
 inline uGUIArisenCardPop::cScrollListInfo::cScrollListInfo(f32 Top, f32 Bottom, u32 Index, u32 MsgId) : uGUIBase::cScrollListInfoBase(Top, Bottom) {

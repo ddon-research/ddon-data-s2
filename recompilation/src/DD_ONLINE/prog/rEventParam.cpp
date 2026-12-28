@@ -23,8 +23,8 @@
 extern template __attribute__((noinline)) void rTbl2<cEventParam>::allocData(unsigned int);
 #endif
 
-const MtDTI& cEventParam::getDTI() const {
-    return cEventParam::DTI;
+MtObject* cEventParam::MyDTI::newInstance() const {
+    return new (16u) cEventParam;
 }
 
 cEventParam::~cEventParam() {
@@ -52,32 +52,8 @@ void cEventParam::setFileName(const MtString& name) {
     this->mFname = name;
 }
 
-MT_CTSTR cEventParam::getFileName() const {
-    return mFname.ptr();
-}
-
-MtObject* cEventParam::MyDTI::newInstance() const {
-    return new (16u) cEventParam;
-}
-
-const MtDTI& cEventParam::cOmList::getDTI() const {
-    return cEventParam::cOmList::DTI;
-}
-
-void cEventParam::cOmList::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mOmId", &mOmId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCtrlType", &mCtrlType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLotType", &mLotType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSetId", &mSetId, 0u, 0u);
-}
-
-MtObject* cEventParam::cOmList::MyDTI::newInstance() const {
-    return new (16u) cEventParam::cOmList;
-}
-
-const MtDTI& rEventParam::getDTI() const {
-    return rEventParam::DTI;
+MtObject* rEventParam::MyDTI::newInstance() const {
+    return new (16u) rEventParam;
 }
 
 bool rEventParam::loadData(MtDataReader& in, cEventParam* pData) {
@@ -107,14 +83,6 @@ bool rEventParam::loadData(MtDataReader& in, cEventParam* pData) {
     return true;
 }
 
-MT_CTSTR rEventParam::getExt() const {
-    return "evp";
-}
-
-u32 rEventParam::getDataVersion() const {
-    return 18;
-}
-
 bool rEventParam::load(MtStream& in) {
     MtDataReader r(in, 4096);
     u32 ver;
@@ -139,8 +107,36 @@ bool rEventParam::load(MtStream& in) {
     return true;
 }
 
-MtObject* rEventParam::MyDTI::newInstance() const {
-    return new (16u) rEventParam;
+MtObject* cEventParam::cOmList::MyDTI::newInstance() const {
+    return new (16u) cEventParam::cOmList;
+}
+
+void cEventParam::cOmList::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mOmId", &mOmId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCtrlType", &mCtrlType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLotType", &mLotType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSetId", &mSetId, 0u, 0u);
+}
+
+const MtDTI& cEventParam::cOmList::getDTI() const {
+    return cEventParam::cOmList::DTI;
+}
+
+const MtDTI& cEventParam::getDTI() const {
+    return cEventParam::DTI;
+}
+
+const MtDTI& rEventParam::getDTI() const {
+    return rEventParam::DTI;
+}
+
+MT_CTSTR rEventParam::getExt() const {
+    return "evp";
+}
+
+u32 rEventParam::getDataVersion() const {
+    return 18;
 }
 
 inline cEventParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

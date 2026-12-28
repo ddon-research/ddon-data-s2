@@ -45,8 +45,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateRecoverWeak::getDTI() const {
-    return cTalkStateRecoverWeak::DTI;
+inline cTalkStateRecoverWeak::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateRecoverWeak::MyDTI cTalkStateRecoverWeak::DTI("cTalkStateRecoverWeak", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateRecoverWeak::MyDTI::newInstance() const {
+    return new (16u) cTalkStateRecoverWeak;
 }
 
 void* cTalkStateRecoverWeak::operator new(size_t sz, u32 align) {
@@ -249,9 +253,35 @@ void cTalkStateRecoverWeak::routineDisp() {
     }
 }
 
-__attribute__((weak)) void cTalkStateRecoverWeak::routineStay() {
-    DDON_STUB("cTalkStateRecoverWeak::routineStay")
-    /* stub */
+void cTalkStateRecoverWeak::routineStay() {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (!pTalkCp) {
+        talkEnd();
+        return;
+    }
+    u32 maxHp = 0;
+    PawnHpVec pawnMaxHpList;
+    pawnMaxHpList.setAutoDelete(true);
+    if (sPlayerManager::getInstance()->getMyPlayer() && sPlayerManager::getInstance()->getMyPlayer()->getContextPlayerInfo()) {
+        maxHp = static_cast<u32>(sPlayerManager::getInstance()->getMyPlayer()->getContextPlayerInfo()->mNoBadHpMax_pri);
+        u32 cur = 0;
+        cContextInstHm* p_pawn = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 0);
+        while (p_pawn) {
+            cContextPlayerInfo* p_pl_info = cContextInterface::getContextPlayerInfo(p_pawn);
+            if (p_pl_info) {
+                CDataPawnHp* pPawnHp = new (16u) CDataPawnHp(cContextInterface::getPawnId(p_pawn), static_cast<u32>(p_pl_info->getFinalMaxHP()));
+                if (pPawnHp) {
+                    pawnMaxHpList.add(pPawnHp);
+                }
+            }
+            p_pawn = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 0);
+        }
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->stayPenaltyHealInn(maxHp, pawnMaxHpList)) {
+        setRno0(R0_STAY_WAIT, 0);
+    } else {
+        setRno0(R0_END, 0);
+    }
 }
 
 cTalkStateRecoverWeak::cTalkStateRecoverWeak() {
@@ -263,11 +293,7 @@ cTalkStateRecoverWeak::~cTalkStateRecoverWeak() {
 void cTalkStateRecoverWeak::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateRecoverWeak::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateRecoverWeak::MyDTI cTalkStateRecoverWeak::DTI("cTalkStateRecoverWeak", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateRecoverWeak::MyDTI::newInstance() const {
-    return new (16u) cTalkStateRecoverWeak;
+const MtDTI& cTalkStateRecoverWeak::getDTI() const {
+    return cTalkStateRecoverWeak::DTI;
 }
 

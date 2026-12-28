@@ -14,8 +14,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rAreaHitShape::getDTI() const {
-    return rAreaHitShape::DTI;
+inline rAreaHitShape::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAreaHitShape::MyDTI rAreaHitShape::DTI("rAreaHitShape", &::cResource::DTI, 144ul, 0u, 0u);
+
+MtObject* rAreaHitShape::MyDTI::newInstance() const {
+    return new (16u) rAreaHitShape;
 }
 
 rAreaHitShape::~rAreaHitShape() {
@@ -44,14 +48,6 @@ rAreaHitShape::~rAreaHitShape() {
     mArray.mpArray = nullptr;
     mArray.mBufsiz = 0;
     mArray.mLength = 0;
-}
-
-MT_CTSTR rAreaHitShape::getExt() const {
-    return "ahs";
-}
-
-MT_CTSTR rAreaHitShape::getName() const {
-    return "rAreaHitShape";
 }
 
 void rAreaHitShape::createProperty(MtPropertyList& s) {
@@ -102,11 +98,15 @@ void rAreaHitShape::clear() {
     mArray.mLength = 0;
 }
 
-inline rAreaHitShape::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rAreaHitShape::getDTI() const {
+    return rAreaHitShape::DTI;
+}
 
-rAreaHitShape::MyDTI rAreaHitShape::DTI("rAreaHitShape", &::cResource::DTI, 144ul, 0u, 0u);
+MT_CTSTR rAreaHitShape::getExt() const {
+    return "ahs";
+}
 
-MtObject* rAreaHitShape::MyDTI::newInstance() const {
-    return new (16u) rAreaHitShape;
+MT_CTSTR rAreaHitShape::getName() const {
+    return "rAreaHitShape";
 }
 

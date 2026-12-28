@@ -126,6 +126,12 @@ inline nCaplink::ChatSendReqCtx::ChatSendReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void nCaplink::ChatSendAns::init() {
+    nCaplink::ContextListener::init();
+    mChatId = 0;
+    mChatMessage = "";
+}
+
 inline void nCaplink::ChatSendAns::setChatId(s32 chat_id) {
     mChatId = chat_id;
 }

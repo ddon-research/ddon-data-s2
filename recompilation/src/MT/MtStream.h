@@ -435,7 +435,16 @@ inline MtStream::MtStream() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
+#include "MtFile.h"
 #include "MtMemoryAllocator.h"
+
+inline MT_CTSTR MtFileStream::getPath() {
+    return mpFile != nullptr ? mpFile->getPath() : "";
+}
+
+__attribute__((used)) inline void* MtMemoryStream::getBuffer() {
+    return mBuffer;
+}
 
 inline void* MtCipherStream::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtCipherStream::DTI)->memAlloc(sz, align, ::MtCipherStream::DTI.::MtDTI::mID);

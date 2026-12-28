@@ -739,9 +739,70 @@ inline cHmMagicChant<cHumanActBase>::cHmMagicChant() : mprEpvCmn(nullptr), mprEp
 inline cHmMagicChant<cHumanCustomBase>::cHmMagicChant() : mprEpvCmn(nullptr), mprEpvSkill(nullptr), mpEfcHandleSkill(nullptr) {
 }
 
+inline void cHmMagicChant<cHumanCustomBase>::setMagicMotion(u32 motNo, bool flg) {
+    if (mpMagChanPar != nullptr) {
+        f32 fr = 0.0f;
+        motNo += nHuman::MOT_JOB_CMN_DRAWN_SWORD;
+        if (mpHuman->getJob() == nHuman::JOB_ID_06) {
+            u32 actNo = mpHuman->getActMgrPtr()->getActionNoOld();
+            if (actNo == nHuman::ACT_JOB_06_BACKSTEP_NEXT) {
+                fr = 25.0f;
+            }
+        }
+        mpModel->setDDOMotion(motNo, flg, 0, 10.0f, fr, 1.0f);
+    }
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpLockOnTargetManager.h"
+#include "rMagicChantParam.h"
+#include "../../XFramework/sCamera.h"
+#include "sCameraExt.h"
+#include "../../XFramework/sGUI.h"
+#include "sGUIExt.h"
+#include "sLockOnManager.h"
+#include "uCameraGame.h"
+
+inline nHumanBow::stNetData cHmFreeMagic::getNetDataUp() const {
+    nHumanBow::stNetData d;
+    d.setType(nHumanBow::stNetData::TYPE_UP);
+    d.setActNo(mTopActNo);
+    d.mIsShlShotNum = true;
+    d.setAimPosUse(true);
+    return d;
+}
+
+inline void cHmFreeMagic::setTopAction(cHmFreeMagic::TOP_ACT_NO actNo) {
+    if (mTopActTbl[mTopActNo].pFinalFunc) {
+        (this->*mTopActTbl[mTopActNo].pFinalFunc)();
+    }
+    mTopActNoOld = mTopActNo;
+    mTopActNo = actNo;
+    mIsTopUpdate = true;
+    mIsTopActEnd = false;
+}
+
+inline void cHmFreeMagic::shlSetMove() {
+    if (mShlSetRoutine == SHL_SET_NOW) {
+        if (mShlSetNum >= mShotNum) {
+            shlSetEnd();
+            return;
+        }
+        mpHuman->getObjCollisionPtr()->makeSharedUID();
+        while (mShlSetFrame >= mShotInterval) {
+            setShl();
+            mShlSetFrame = 0.0f;
+            mShlSetNum++;
+            if (mShlSetNum >= mShotNum) {
+                shlSetEnd();
+                break;
+            }
+        }
+        mShlSetFrame += mpHuman->getDeltaTime();
+    }
+}
 
 inline void* cHmFreeMagic::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cHmFreeMagic::DTI)->memAlloc(sz, align, ::cHmFreeMagic::DTI.::MtDTI::getID());
@@ -755,8 +816,37 @@ inline void* cHmMagicChant<cHumanActBase>::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cHmMagicChant<cHumanActBase>::DTI)->memAlloc(sz, align, ::cHmMagicChant<cHumanActBase>::DTI.::MtDTI::getID());
 }
 
+inline void cHmMagicChant<cHumanActBase>::setMagicMotion(u32 motNo, bool flg) {
+    if (mpMagChanPar != nullptr) {
+        motNo += mpMagChanPar->mEndMotion;
+        f32 fr = 0.0f;
+        if (mpHuman->getJob() == nHuman::JOB_ID_06) {
+            u32 actNo = mpHuman->getActMgrPtr()->getActionNoOld();
+            if (actNo == 0x2011) {
+                fr = 25.0f;
+            }
+        }
+        mpModel->setDDOMotion(motNo, flg, 0, 10.0f, fr, 1.0f);
+    }
+}
+
 inline void* cHmMagicChant<cHumanCustomBase>::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cHmMagicChant<cHumanCustomBase>::DTI)->memAlloc(sz, align, ::cHmMagicChant<cHumanCustomBase>::DTI.::MtDTI::getID());
+}
+
+inline void cHmMagicChant<cHumanCustomBase>::getLockonAroundTarget(f32 range, MtTypedStorageArray<cpLockOn::cLockOnTarget, 32>* pAdr) {
+    uCameraGame* pCamera = static_cast<sCameraExt*>(sCamera::getInstance())->getPlayerCamera();
+    MtVector3 cameraVec = (pCamera->getTargetPos() - pCamera->getCameraPos()).normalize();
+    sLockOnManager::getInstance()->getMagicTarget(mpHuman, cameraVec, pCamera->getCameraPos(), range, 0.0f, nullptr, pAdr, 0);
+}
+
+inline void cHmMagicChant<cHumanCustomBase>::clearLockGUI() {
+    if (mpHuman->getLockOnTargetMgrPtr() != nullptr) {
+        mpHuman->getLockOnTargetMgrPtr()->endAll();
+        if (mpHuman->isMyPlayer()) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->clearAllAimTargetMarkers();
+        }
+    }
 }
 
 inline void* cHmMagicChantCustomBegin::operator new(size_t sz, u32 align) {

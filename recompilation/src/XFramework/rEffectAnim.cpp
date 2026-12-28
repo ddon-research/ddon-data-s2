@@ -16,15 +16,23 @@
 #define DDON_STUB(name)
 #endif
 
+inline rEffectAnim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectAnim::MyDTI rEffectAnim::DTI("rEffectAnim", &::cResource::DTI, 128ul, 0u, 0u);
+
+MtObject* rEffectAnim::MyDTI::newInstance() const {
+    return new (16u) rEffectAnim;
+}
+
 void rEffectAnim::usage() {
 }
 
-const MtDTI& rEffectAnim::getDTI() const {
-    return rEffectAnim::DTI;
-}
-
-MT_CTSTR rEffectAnim::getExt() const {
-    return "ean";
+rEffectAnim::~rEffectAnim() {
+    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)) == 0) {
+        return;
+    }
+    MtMemoryAllocator::getAllocator(rEffectAnim::DTI)->memFree(reinterpret_cast<void*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)));
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120) = 0;
 }
 
 bool rEffectAnim::load(MtStream& in) {
@@ -139,19 +147,11 @@ MtUI* rEffectAnim::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-rEffectAnim::~rEffectAnim() {
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)) == 0) {
-        return;
-    }
-    MtMemoryAllocator::getAllocator(rEffectAnim::DTI)->memFree(reinterpret_cast<void*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)));
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120) = 0;
+const MtDTI& rEffectAnim::getDTI() const {
+    return rEffectAnim::DTI;
 }
 
-inline rEffectAnim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectAnim::MyDTI rEffectAnim::DTI("rEffectAnim", &::cResource::DTI, 128ul, 0u, 0u);
-
-MtObject* rEffectAnim::MyDTI::newInstance() const {
-    return new (16u) rEffectAnim;
+MT_CTSTR rEffectAnim::getExt() const {
+    return "ean";
 }
 

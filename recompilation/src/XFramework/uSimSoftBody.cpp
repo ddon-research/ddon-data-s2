@@ -49,15 +49,19 @@
 #define DDON_STUB(name)
 #endif
 
-void uSimSoftBody::usage() {
-}
+inline uSimSoftBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& uSimSoftBody::getDTI() const {
-    return uSimSoftBody::DTI;
+uSimSoftBody::MyDTI uSimSoftBody::DTI("uSimSoftBody", &::cUnit::DTI, 3696ul, 0u, 0u);
+
+MtObject* uSimSoftBody::MyDTI::newInstance() const {
+    return new (16u) uSimSoftBody;
 }
 
 void* uSimSoftBody::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uSimSoftBody::DTI)->memAlloc(sz, align, uSimSoftBody::DTI.mID);
+}
+
+void uSimSoftBody::usage() {
 }
 
 uSimSoftBody::uSimSoftBody() {
@@ -301,63 +305,107 @@ __attribute__((weak)) void uSimSoftBody::clear() {
     /* stub */
 }
 
-void uSimSoftBody::move() {
-    if (mBuildState == REBUILD_FINISH) {
-        mBuildState = REBUILD_NONE;
-    }
-    if (sRender::getInstance()->isDeviceReset() != 0) {
-        applyWorldOffset(MtVector3::Zero, MtVector3::Zero);
-        mInitOk = 0;
-    }
-    if (!mEnableVTF) {
-        return;
-    }
-    if (hasTarget() && !isTargetEnable()) {
-        setNullTarget();
-        return;
-    }
-    if (mColliderCollision) {
-        mIntersectedColliderNum = 0;
-        sCollision::getInstance()->getCollider()->enumContact(mpColliderNode, mColliderType, this, reinterpret_cast<sCollision::OBJ_FUNC>(&uSimSoftBody::colliderContactCallback), 0, 0);
-    }
+void uSimSoftBody::evRebuildSkinningData() {
+    nDraw::VertexBuffer* t0 = getTargetVertexBuffer();
+    rebuildSkinningData(t0, getTargetPrimitives());
+}
+
+__attribute__((weak)) void uSimSoftBody::rebuildSkinningData(nDraw::VertexBuffer* pVB, const rModel::PRIMITIVE_INFO* pprim) {
+    DDON_STUB("uSimSoftBody::rebuildSkinningData")
+    /* stub */
+}
+
+__attribute__((weak)) void uSimSoftBody::createSimData() {
+    DDON_STUB("uSimSoftBody::createSimData")
+    /* stub */
+}
+
+void uSimSoftBody::enableColliderCollision() {
     if (hasTarget()) {
-        if (mScrCollision || mColliderCollision) {
-            mBounding = MtGeomSphere(getTargetBoundingSphere());
+        mBounding = MtGeomSphere(getTargetBoundingSphere());
+        if (mpColliderNode != nullptr) {
+            delete mpColliderNode;
+            mpColliderNode = nullptr;
         }
+        mpColliderNode = new (16u) sCollision::Node(nullptr, 0xFFFFFFFF, 0xFFFFFFFF, nullptr);
+        mpColliderNode->setAttribute(mColliderFilter);
+        mpColliderNode->addGeometry(&mBounding, 0xFFFFFFFF, 0xFFFFFFFF, nullptr, false, false);
+        mColliderCollision = true;
     }
 }
 
-void uSimSoftBody::moveAfter() {
-    if (!mEnableVTF || mpResWeightMap == nullptr || !hasTarget() || mSimState == 0 || mNumParticles == 0) {
+void uSimSoftBody::disableColliderCollision() {
+    if (!mColliderCollision) {
         return;
     }
-    if (mVfrIterate == 0) {
+    if (mpColliderNode != nullptr) {
+        delete mpColliderNode;
+        mpColliderNode = nullptr;
+    }
+    mColliderCollision = false;
+}
+
+void uSimSoftBody::setSPS(rSoundPhysicsSoftBody* p) {
+    if (mpResSPS != nullptr) {
+        mpResSPS->release();
+        mpResSPS = nullptr;
+    }
+    mpResSPS = p;
+    if (p != nullptr) {
+        p->addRef();
+        if (mpSound != nullptr) {
+            delete mpSound;
+            mpSound = nullptr;
+        }
+        cSoundPhysicsSoftBody* pSoft = new cSoundPhysicsSoftBody();
+        mpSound = pSoft;
+        pSoft->setResource(mpResSPS);
+        mSoundThreashold = mpResSPS->mMinDistance;
+    }
+}
+
+void uSimSoftBody::setTargetUnit(uModel* pTU) {
+    if (pTU->mpModel == nullptr) {
         return;
     }
-    mVbufNo = mFrameCount % 3;
-    ++mFrameCount;
-    broadPhaseCollision();
-    if (mpSound != nullptr && mpSoundBuffer != nullptr) {
-        f32 maxval = 0.0f;
-        s32 idx = -1;
-        for (u32 i = 0; i < mpResWeightMap->mpLOD->mVtxTexH * 32; ++i) {
-            f32 lensq = mpSoundBuffer[i].x * mpSoundBuffer[i].x;
-            if (lensq < 10000000.0f && lensq > mSoundThreashold && lensq > maxval) {
-                maxval = lensq;
-                idx = i;
-            }
-        }
-        if (idx >= 0) {
-            f32 param = maxval;
-            u32 id = static_cast<u32>(mpSoundBuffer[idx].y);
-            if (id < 64) {
-                mpSound->requestSe(id, param, mpTargetUnit, -1, reinterpret_cast<uintptr>(this));
-                if (mSoundTrace) {
-                    getTargetPos();
-                }
-            }
-        }
+    if ((pTU->mpModel->mAttr & 16u) == 0) {
+        return;
     }
+    if (mpResWeightMap == nullptr) {
+        return;
+    }
+    if ((mpResWeightMap->mAttr & 16u) == 0) {
+        return;
+    }
+    mpTargetUnit = pTU;
+    createSimData();
+}
+
+void uSimSoftBody::setDeformWeightMap(rDeformWeightMap* p) {
+    if (mpResWeightMap != nullptr) {
+        mpResWeightMap->release();
+        mpResWeightMap = nullptr;
+    }
+    mpResWeightMap = p;
+    if (p == nullptr) {
+        return;
+    }
+    p->addRef();
+    if (!hasTarget()) {
+        return;
+    }
+    if ((mpResWeightMap->mAttr & 16u) == 0) {
+        return;
+    }
+    createSimData();
+}
+
+uISC* uSimSoftBody::getUnitISC() {
+    // workaround
+    if (mpISC != nullptr && reinterpret_cast<cUnit*>(mpISC)->isEnable()) {
+        return mpISC;
+    }
+    return nullptr;
 }
 
 MtUI* uSimSoftBody::createUI(MtProperty& prop) {
@@ -411,9 +459,9 @@ void uSimSoftBody::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mDevelopDrawOffset", &mDevelopDrawOffset, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpResSPS", "resource", reinterpret_cast<MT_MFUNC>(&::uSimSoftBody::getSPS), reinterpret_cast<MT_MFUNC>(&::uSimSoftBody::setSPS), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mSoundThreashold", &mSoundThreashold, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Rebuild Skinning Data", static_cast<MT_MFUNC>(&::uSimSoftBody::evRebuildSkinningData), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Stop", static_cast<MT_MFUNC>(&::uSimSoftBody::evButtonStopSimulation), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Start", static_cast<MT_MFUNC>(&::uSimSoftBody::evButtonStartSimulation), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "Rebuild Skinning Data", static_cast<MT_MFUNC>(&::uSimSoftBody::evRebuildSkinningData), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Stop", static_cast<MT_MFUNC>(&::uSimSoftBody::evButtonStopSimulation), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Start", static_cast<MT_MFUNC>(&::uSimSoftBody::evButtonStartSimulation), 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Simulation", &mSimON, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mResetRestart", &mResetRestart, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mSimCulling", &mSimCulling, 0u, 0u);
@@ -437,9 +485,216 @@ void uSimSoftBody::createProperty(MtPropertyList& s) {
     this->cUnit::createProperty(s);
 }
 
-void uSimSoftBody::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mWorldOffset = offset;
-    mIsApplyWorldOffset = true;
+void uSimSoftBody::setUnitISC(uISC* pUnit) {
+    mpISC = pUnit;
+}
+
+static auto ddon_emit_0x01b64700 __attribute__((used)) = &uSimSoftBody::getColliderCollision;
+
+void uSimSoftBody::setColliderCollision(bool flag) {
+    if (flag) {
+        enableColliderCollision();
+    } else {
+        if (mColliderCollision) {
+            if (mpColliderNode != nullptr) {
+                delete mpColliderNode;
+                mpColliderNode = nullptr;
+            }
+            mColliderCollision = false;
+        }
+    }
+}
+
+static auto ddon_emit_0x01b64760 __attribute__((used)) = &uSimSoftBody::getDeformWeightMap;
+
+static auto ddon_emit_0x01b64770 __attribute__((used)) = &uSimSoftBody::getSPS;
+
+void uSimSoftBody::evButtonStopSimulation() {
+    mSimON = false;
+}
+
+void uSimSoftBody::evButtonStartSimulation() {
+    if (mSimON) {
+        return;
+    }
+    mSimON = true;
+}
+
+void uSimSoftBody::colliderContactCallback(sCollision::CALLBACK_MODE mode, sCollision::Node* pThisNode, sCollision::Node* pNode, MtContact* pContact, u32 param, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
+    if (mode != sCollision::PHASE_ENUM) {
+        return;
+    }
+    MtGeomConvex* t0 = pNode->getGeometry(HitGeomID);
+    mpColliderGeoms[mIntersectedColliderNum] = t0;
+    mIntersectedColliderNum = ((mIntersectedColliderNum + 1u) <= 24u) ? (mIntersectedColliderNum + 1u) : 23u;
+}
+
+void uSimSoftBody::move() {
+    if (mBuildState == REBUILD_FINISH) {
+        mBuildState = REBUILD_NONE;
+    }
+    if (sRender::getInstance()->isDeviceReset() != 0) {
+        applyWorldOffset(MtVector3::Zero, MtVector3::Zero);
+        mInitOk = 0;
+    }
+    if (!mEnableVTF) {
+        return;
+    }
+    if (hasTarget() && !isTargetEnable()) {
+        setNullTarget();
+        return;
+    }
+    if (mColliderCollision) {
+        mIntersectedColliderNum = 0;
+        sCollision::getInstance()->getCollider()->enumContact(mpColliderNode, mColliderType, this, reinterpret_cast<sCollision::OBJ_FUNC>(&uSimSoftBody::colliderContactCallback), 0, 0);
+    }
+    if (hasTarget()) {
+        if (mScrCollision || mColliderCollision) {
+            mBounding = MtGeomSphere(getTargetBoundingSphere());
+        }
+    }
+}
+
+void uSimSoftBody::restartSimulation(u32 loopNum) {
+    applyWorldOffset(MtVector3::Zero, MtVector3::Zero);
+    if (!mResetRestart) {
+        if (loopNum == 0xFFFFFFFFu) {
+            mInitOk = 0;
+        }
+    } else {
+        mInitOk = 0;
+    }
+}
+
+void uSimSoftBody::startSimulation(u32 loopNum) {
+    if (mSimON) {
+        return;
+    }
+    mSimON = true;
+}
+
+void uSimSoftBody::stopSimulation() {
+    mSimON = false;
+}
+
+__attribute__((weak)) void uSimSoftBody::createApproxScrCollisionGPU(cDraw* pdraw) {
+    DDON_STUB("uSimSoftBody::createApproxScrCollisionGPU")
+    /* stub */
+}
+
+void uSimSoftBody::enableApproxScrCollision() {
+    mApproxScrCollision = true;
+    mColTerrainListSize = 1;
+    mCallCreateApproxScrCollisionGPU = true;
+}
+
+__attribute__((weak)) void uSimSoftBody::broadPhaseCollision() {
+    DDON_STUB("uSimSoftBody::broadPhaseCollision")
+    /* stub */
+}
+
+void uSimSoftBody::moveAfter() {
+    if (!mEnableVTF || mpResWeightMap == nullptr || !hasTarget() || mSimState == 0 || mNumParticles == 0) {
+        return;
+    }
+    if (mVfrIterate == 0) {
+        return;
+    }
+    mVbufNo = mFrameCount % 3;
+    ++mFrameCount;
+    broadPhaseCollision();
+    if (mpSound != nullptr && mpSoundBuffer != nullptr) {
+        f32 maxval = 0.0f;
+        s32 idx = -1;
+        for (u32 i = 0; i < mpResWeightMap->mpLOD->mVtxTexH * 32; ++i) {
+            f32 lensq = mpSoundBuffer[i].x * mpSoundBuffer[i].x;
+            if (lensq < 10000000.0f && lensq > mSoundThreashold && lensq > maxval) {
+                maxval = lensq;
+                idx = i;
+            }
+        }
+        if (idx >= 0) {
+            f32 param = maxval;
+            u32 id = static_cast<u32>(mpSoundBuffer[idx].y);
+            if (id < 64) {
+                mpSound->requestSe(id, param, mpTargetUnit, -1, reinterpret_cast<uintptr>(this));
+                if (mSoundTrace) {
+                    getTargetPos();
+                }
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void uSimSoftBody::draw(cDraw* pdraw) {
+    DDON_STUB("uSimSoftBody::draw")
+    /* stub */
+}
+
+__attribute__((weak)) void uSimSoftBody::psSkinningGPU(cDraw* pdraw, u32 lodidx, u32 mode) {
+    DDON_STUB("uSimSoftBody::psSkinningGPU")
+    /* stub */
+}
+
+void uSimSoftBody::initGPU(cDraw* pdraw, u32 lodidx) {
+    for (u32 i = 0; i < 3; i++) {
+        pdraw->setDrawPass(nDraw::PASS_BEGIN, false);
+        pdraw->setDrawPriority(mPriority++);
+        pdraw->setTechnique(0xEE2DAB47u, 11, 0u);
+        pdraw->setTexture(0x2D4EF3D3u, mpLOD[lodidx].mpTexSkin[0]);
+        pdraw->setTexture(0xB85553D4u, mpResWeightMap->mpLOD[lodidx].mpTexInit);
+        pdraw->beginConstantBuffer(0x30Du, true);
+        pdraw->endConstantBuffer(0x30Du);
+        nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x311u, false);
+        if (pct != nullptr) {
+            pct->setScalarF(0x0000u, 0.25f);
+            pct->setScalarF(0x1000u, 32.0f);
+            pct->setScalarF(0x2000u, static_cast<f32>(mpResWeightMap->mpLOD[lodidx].mVtxTexH));
+            pct->setScalarF(0x3000u, 32.0f);
+            pct->setScalarF(0x4000u, static_cast<f32>(mpResWeightMap->mpLOD[lodidx].mVtxTexH));
+        }
+        pdraw->endConstantBuffer(0x311u);
+        pdraw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
+        pdraw->setInputLayout(0xCC1FE065u, 0u);
+        pdraw->setVertexBuffer(0u, mpResWeightMap->mpQuadVB, 8u, 0u);
+        pdraw->setRenderTarget(mpLOD[lodidx].mpTexSwapX[0][i]->mpRTView[0], nullptr, 0u, 0u);
+        pdraw->setViewport(MtRect(0, 0, mpLOD[lodidx].mpTexSwapX[0][i]->mpRTView[0]->getWidth(), mpLOD[lodidx].mpTexSwapX[0][i]->mpRTView[0]->getHeight()));
+        pdraw->clear(0xFu, MtColorF::Zero, 1.0f, 0u);
+        pdraw->beginDraw();
+        pdraw->draw(4u, 0u);
+        pdraw->endDraw();
+    }
+}
+
+__attribute__((weak)) void uSimSoftBody::psSkinningAddPosGPU(cDraw* pdraw, u32 lodidx) {
+    DDON_STUB("uSimSoftBody::psSkinningAddPosGPU")
+    /* stub */
+}
+
+__attribute__((weak)) void uSimSoftBody::integrateGPU(cDraw* pdraw, u32 lodidx) {
+    DDON_STUB("uSimSoftBody::integrateGPU")
+    /* stub */
+}
+
+void uSimSoftBody::solveEdgeConstGPU2(cDraw* pdraw, u32 batch, u32 lodidx) {
+    pdraw->setDrawPriority(mPriority++);
+    pdraw->setTexture(0x2D4EF3D3u, mpResWeightMap->mpLOD[lodidx].mpTexBatchVtx[batch]);
+    pdraw->setTexture(0xB85553D4u, mpLOD[lodidx].mpTexSwapX[0][mpLOD[lodidx].mSwapCurr]);
+    pdraw->setTexture(0x820603D6u, mpLOD[lodidx].mpTexSkin[0]);
+    pdraw->setRenderTarget(mpLOD[lodidx].mpTexSwapX[0][mpLOD[lodidx].mSwapNext]->getRenderTargetView(0), nullptr, 0, 0);
+    pdraw->beginDraw();
+    pdraw->draw(4, 0);
+    pdraw->endDraw();
+}
+
+__attribute__((weak)) void uSimSoftBody::solveConstGPU(cDraw* pdraw, u32 lodidx) {
+    DDON_STUB("uSimSoftBody::solveConstGPU")
+    /* stub */
+}
+
+__attribute__((weak)) void uSimSoftBody::solveConstIscGPU(cDraw* pdraw, u32 lodidx) {
+    DDON_STUB("uSimSoftBody::solveConstIscGPU")
+    /* stub */
 }
 
 void uSimSoftBody::toLocalSpaceGPU(cDraw* pdraw, u32 lodidx) {
@@ -475,11 +730,6 @@ void uSimSoftBody::toLocalSpaceGPU(cDraw* pdraw, u32 lodidx) {
     mpLOD[lodidx].mSwapPrev = discard;
 }
 
-__attribute__((weak)) void uSimSoftBody::draw(cDraw* pdraw) {
-    DDON_STUB("uSimSoftBody::draw")
-    /* stub */
-}
-
 __attribute__((weak)) u32 uSimSoftBody::callDrawPrim(cDraw* pdraw, u32 primIdx, u32 step) {
     DDON_STUB("uSimSoftBody::callDrawPrim")
     return {};
@@ -495,249 +745,13 @@ __attribute__((weak)) void uSimSoftBody::callDrawModel(cDraw* pdraw, rModel* pmo
     /* stub */
 }
 
-void uSimSoftBody::setDeformWeightMap(rDeformWeightMap* p) {
-    if (mpResWeightMap != nullptr) {
-        mpResWeightMap->release();
-        mpResWeightMap = nullptr;
-    }
-    mpResWeightMap = p;
-    if (p == nullptr) {
-        return;
-    }
-    p->addRef();
-    if (!hasTarget()) {
-        return;
-    }
-    if ((mpResWeightMap->mAttr & 16u) == 0) {
-        return;
-    }
-    createSimData();
+const MtDTI& uSimSoftBody::getDTI() const {
+    return uSimSoftBody::DTI;
 }
 
-static auto ddon_emit_0x01b64760 __attribute__((used)) = &uSimSoftBody::getDeformWeightMap;
-
-void uSimSoftBody::setSPS(rSoundPhysicsSoftBody* p) {
-    if (mpResSPS != nullptr) {
-        mpResSPS->release();
-        mpResSPS = nullptr;
-    }
-    mpResSPS = p;
-    if (p != nullptr) {
-        p->addRef();
-        if (mpSound != nullptr) {
-            delete mpSound;
-            mpSound = nullptr;
-        }
-        cSoundPhysicsSoftBody* pSoft = new cSoundPhysicsSoftBody();
-        mpSound = pSoft;
-        pSoft->setResource(mpResSPS);
-        mSoundThreashold = mpResSPS->mMinDistance;
-    }
-}
-
-static auto ddon_emit_0x01b64770 __attribute__((used)) = &uSimSoftBody::getSPS;
-
-__attribute__((weak)) void uSimSoftBody::createSimData() {
-    DDON_STUB("uSimSoftBody::createSimData")
-    /* stub */
-}
-
-__attribute__((weak)) void uSimSoftBody::broadPhaseCollision() {
-    DDON_STUB("uSimSoftBody::broadPhaseCollision")
-    /* stub */
-}
-
-void uSimSoftBody::colliderContactCallback(sCollision::CALLBACK_MODE mode, sCollision::Node* pThisNode, sCollision::Node* pNode, MtContact* pContact, u32 param, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
-    if (mode != sCollision::PHASE_ENUM) {
-        return;
-    }
-    MtGeomConvex* t0 = pNode->getGeometry(HitGeomID);
-    mpColliderGeoms[mIntersectedColliderNum] = t0;
-    mIntersectedColliderNum = ((mIntersectedColliderNum + 1u) <= 24u) ? (mIntersectedColliderNum + 1u) : 23u;
-}
-
-uISC* uSimSoftBody::getUnitISC() {
-    // workaround
-    if (mpISC != nullptr && reinterpret_cast<cUnit*>(mpISC)->isEnable()) {
-        return mpISC;
-    }
-    return nullptr;
-}
-
-void uSimSoftBody::setUnitISC(uISC* pUnit) {
-    mpISC = pUnit;
-}
-
-void uSimSoftBody::evRebuildSkinningData() {
-    nDraw::VertexBuffer* t0 = getTargetVertexBuffer();
-    rebuildSkinningData(t0, getTargetPrimitives());
-}
-
-void uSimSoftBody::initGPU(cDraw* pdraw, u32 lodidx) {
-    for (u32 i = 0; i < 3; i++) {
-        pdraw->setDrawPass(nDraw::PASS_BEGIN, false);
-        pdraw->setDrawPriority(mPriority++);
-        pdraw->setTechnique(0xEE2DAB47u, 11, 0u);
-        pdraw->setTexture(0x2D4EF3D3u, mpLOD[lodidx].mpTexSkin[0]);
-        pdraw->setTexture(0xB85553D4u, mpResWeightMap->mpLOD[lodidx].mpTexInit);
-        pdraw->beginConstantBuffer(0x30Du, true);
-        pdraw->endConstantBuffer(0x30Du);
-        nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x311u, false);
-        if (pct != nullptr) {
-            pct->setScalarF(0x0000u, 0.25f);
-            pct->setScalarF(0x1000u, 32.0f);
-            pct->setScalarF(0x2000u, static_cast<f32>(mpResWeightMap->mpLOD[lodidx].mVtxTexH));
-            pct->setScalarF(0x3000u, 32.0f);
-            pct->setScalarF(0x4000u, static_cast<f32>(mpResWeightMap->mpLOD[lodidx].mVtxTexH));
-        }
-        pdraw->endConstantBuffer(0x311u);
-        pdraw->setPrimitiveTopology(nDraw::PT_TRIANGLESTRIP);
-        pdraw->setInputLayout(0xCC1FE065u, 0u);
-        pdraw->setVertexBuffer(0u, mpResWeightMap->mpQuadVB, 8u, 0u);
-        pdraw->setRenderTarget(mpLOD[lodidx].mpTexSwapX[0][i]->mpRTView[0], nullptr, 0u, 0u);
-        pdraw->setViewport(MtRect(0, 0, mpLOD[lodidx].mpTexSwapX[0][i]->mpRTView[0]->getWidth(), mpLOD[lodidx].mpTexSwapX[0][i]->mpRTView[0]->getHeight()));
-        pdraw->clear(0xFu, MtColorF::Zero, 1.0f, 0u);
-        pdraw->beginDraw();
-        pdraw->draw(4u, 0u);
-        pdraw->endDraw();
-    }
-}
-
-__attribute__((weak)) void uSimSoftBody::integrateGPU(cDraw* pdraw, u32 lodidx) {
-    DDON_STUB("uSimSoftBody::integrateGPU")
-    /* stub */
-}
-
-__attribute__((weak)) void uSimSoftBody::solveConstGPU(cDraw* pdraw, u32 lodidx) {
-    DDON_STUB("uSimSoftBody::solveConstGPU")
-    /* stub */
-}
-
-__attribute__((weak)) void uSimSoftBody::solveConstIscGPU(cDraw* pdraw, u32 lodidx) {
-    DDON_STUB("uSimSoftBody::solveConstIscGPU")
-    /* stub */
-}
-
-__attribute__((weak)) void uSimSoftBody::solveEdgeConstGPU2(cDraw* pdraw, u32 batch, u32 lodidx) {
-    DDON_STUB("uSimSoftBody::solveEdgeConstGPU2")
-    /* stub */
-}
-
-__attribute__((weak)) void uSimSoftBody::psSkinningGPU(cDraw* pdraw, u32 lodidx, u32 mode) {
-    DDON_STUB("uSimSoftBody::psSkinningGPU")
-    /* stub */
-}
-
-__attribute__((weak)) void uSimSoftBody::psSkinningAddPosGPU(cDraw* pdraw, u32 lodidx) {
-    DDON_STUB("uSimSoftBody::psSkinningAddPosGPU")
-    /* stub */
-}
-
-__attribute__((weak)) void uSimSoftBody::createApproxScrCollisionGPU(cDraw* pdraw) {
-    DDON_STUB("uSimSoftBody::createApproxScrCollisionGPU")
-    /* stub */
-}
-
-void uSimSoftBody::setTargetUnit(uModel* pTU) {
-    if (pTU->mpModel == nullptr) {
-        return;
-    }
-    if ((pTU->mpModel->mAttr & 16u) == 0) {
-        return;
-    }
-    if (mpResWeightMap == nullptr) {
-        return;
-    }
-    if ((mpResWeightMap->mAttr & 16u) == 0) {
-        return;
-    }
-    mpTargetUnit = pTU;
-    createSimData();
-}
-
-void uSimSoftBody::restartSimulation(u32 loopNum) {
-    applyWorldOffset(MtVector3::Zero, MtVector3::Zero);
-    if (!mResetRestart) {
-        if (loopNum == 0xFFFFFFFFu) {
-            mInitOk = 0;
-        }
-    } else {
-        mInitOk = 0;
-    }
-}
-
-void uSimSoftBody::stopSimulation() {
-    mSimON = false;
-}
-
-void uSimSoftBody::startSimulation(u32 loopNum) {
-    if (mSimON) {
-        return;
-    }
-    mSimON = true;
-}
-
-void uSimSoftBody::evButtonStartSimulation() {
-    if (mSimON) {
-        return;
-    }
-    mSimON = true;
-}
-
-void uSimSoftBody::evButtonStopSimulation() {
-    mSimON = false;
-}
-
-void uSimSoftBody::enableApproxScrCollision() {
-    mApproxScrCollision = true;
-    mColTerrainListSize = 1;
-    mCallCreateApproxScrCollisionGPU = true;
-}
-
-void uSimSoftBody::enableColliderCollision() {
-    if (hasTarget()) {
-        mBounding = MtGeomSphere(getTargetBoundingSphere());
-        if (mpColliderNode != nullptr) {
-            delete mpColliderNode;
-            mpColliderNode = nullptr;
-        }
-        mpColliderNode = new (16u) sCollision::Node(nullptr, 0xFFFFFFFF, 0xFFFFFFFF, nullptr);
-        mpColliderNode->setAttribute(mColliderFilter);
-        mpColliderNode->addGeometry(&mBounding, 0xFFFFFFFF, 0xFFFFFFFF, nullptr, false, false);
-        mColliderCollision = true;
-    }
-}
-
-void uSimSoftBody::disableColliderCollision() {
-    if (!mColliderCollision) {
-        return;
-    }
-    if (mpColliderNode != nullptr) {
-        delete mpColliderNode;
-        mpColliderNode = nullptr;
-    }
-    mColliderCollision = false;
-}
-
-void uSimSoftBody::setColliderCollision(bool flag) {
-    if (flag) {
-        enableColliderCollision();
-    } else {
-        if (mColliderCollision) {
-            if (mpColliderNode != nullptr) {
-                delete mpColliderNode;
-                mpColliderNode = nullptr;
-            }
-            mColliderCollision = false;
-        }
-    }
-}
-
-static auto ddon_emit_0x01b64700 __attribute__((used)) = &uSimSoftBody::getColliderCollision;
-
-__attribute__((weak)) void uSimSoftBody::rebuildSkinningData(nDraw::VertexBuffer* pVB, const rModel::PRIMITIVE_INFO* pprim) {
-    DDON_STUB("uSimSoftBody::rebuildSkinningData")
-    /* stub */
+void uSimSoftBody::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mWorldOffset = offset;
+    mIsApplyWorldOffset = true;
 }
 
 void uSimSoftBody::setNullTarget() {
@@ -804,9 +818,22 @@ const MtMatrix& uSimSoftBody::getTargetJointMatrix(s32 jointIndex) const {
     }
 }
 
-__attribute__((weak)) const MtMatrix uSimSoftBody::getTargetJointLocalMatrix(s32 jointIndex) const {
-    DDON_STUB("uSimSoftBody::getTargetJointLocalMatrix")
-    __builtin_unreachable();
+const MtMatrix uSimSoftBody::getTargetJointLocalMatrix(s32 jointIndex) const {
+    MtMatrix mat;
+    if (jointIndex < 0) {
+        mat = mpTargetUnit->mWmat;
+    } else {
+        mat = MtMatrix::Identity;
+        u32 parent = jointIndex;
+        do {
+            MtMatrix lmat;
+            lmat.setRotateQuaternion(mpTargetUnit->getJointFromIndex(parent)->mQuat);
+            lmat.m[3] = MtVector4(mpTargetUnit->getJointFromIndex(parent)->mTrans, 1.0f);
+            mat = mat * lmat;
+            parent = mpTargetUnit->getJointFromIndex(parent)->getParentIndex();
+        } while (parent != 0xff);
+    }
+    return mat;
 }
 
 s32 uSimSoftBody::getTargetJointIndexFromNo(s32 no) const {
@@ -835,21 +862,7 @@ const MtSphere& uSimSoftBody::getTargetBoundingSphere() const {
 }
 
 void uSimSoftBody::getTargetBoundingAABB(MtAABB& aabb) const {
-    // Approximate from the ELF
-    const MtSphere& t0 = getTargetBoundingSphere();
-    const f32 t1 = t0.r;
-    const f32 t2 = t0.pos.y;
-    const f32 t3 = t0.pos.z;
-    aabb.minpos.x = t0.pos.x - t1;
-    aabb.minpos.y = t2 - t1;
-    aabb.minpos.z = t3 - t1;
-    aabb.minpos.pad_ = 0.0f;
-    const f32 t4 = t0.pos.y;
-    const f32 t5 = t0.pos.z;
-    aabb.maxpos.x = t1 + t0.pos.x;
-    aabb.maxpos.y = t1 + t4;
-    aabb.maxpos.z = t1 + t5;
-    aabb.maxpos.pad_ = 0.0f;
+    getTargetBoundingSphere().getBoundingAABB(aabb);
 }
 
 void uSimSoftBody::getTargetTightBoundingAABB(MtAABB& aabb) const {
@@ -858,9 +871,24 @@ void uSimSoftBody::getTargetTightBoundingAABB(MtAABB& aabb) const {
     aabb = MtAABB(temppos, 8);
 }
 
-__attribute__((weak)) void uSimSoftBody::createSkinningMatrix(MtVector4* pdst, u32 jnt_num) {
-    DDON_STUB("uSimSoftBody::createSkinningMatrix")
-    /* stub */
+void uSimSoftBody::createSkinningMatrix(MtVector4* pdst, u32 jnt_num) {
+    if (jnt_num != 0) {
+        const MtMatrix* pimat = mpTargetUnit->mpModel->mImat;
+        for (u32 i = 0; i < jnt_num; i++) {
+            MtMatrix tmat;
+            tmat.setMulTransposeMatrix(pimat[i], getTargetJointMatrix(i));
+            pdst[0] = tmat.m[0];
+            pdst[1] = tmat.m[1];
+            pdst[2] = tmat.m[2];
+            pdst += 3;
+        }
+    } else {
+        MtMatrix tmat = getTargetJointMatrix(-1);
+        tmat = tmat.transpose();
+        pdst[0] = tmat.m[0];
+        pdst[1] = tmat.m[1];
+        pdst[2] = tmat.m[2];
+    }
 }
 
 bool uSimSoftBody::isThisUnit(cUnit* punit) {
@@ -869,13 +897,5 @@ bool uSimSoftBody::isThisUnit(cUnit* punit) {
     } else {
         return true;
     }
-}
-
-inline uSimSoftBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSimSoftBody::MyDTI uSimSoftBody::DTI("uSimSoftBody", &::cUnit::DTI, 3696ul, 0u, 0u);
-
-MtObject* uSimSoftBody::MyDTI::newInstance() const {
-    return new (16u) uSimSoftBody;
 }
 

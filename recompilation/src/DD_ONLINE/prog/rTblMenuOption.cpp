@@ -18,8 +18,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rTblMenuOption::getDTI() const {
-    return rTblMenuOption::DTI;
+MtObject* rTblMenuOption::MyDTI::newInstance() const {
+    return new (16u) rTblMenuOption;
 }
 
 rTblMenuOption::~rTblMenuOption() {
@@ -48,14 +48,6 @@ rTblMenuOption::~rTblMenuOption() {
     mCtgr.mpArray = nullptr;
     mCtgr.mBufsiz = 0;
     mCtgr.mLength = 0;
-}
-
-MT_CTSTR rTblMenuOption::getExt() const {
-    return "tmo";
-}
-
-MT_CTSTR rTblMenuOption::getName() const {
-    return "rTblMenuOption";
 }
 
 void rTblMenuOption::createProperty(MtPropertyList& s) {
@@ -100,137 +92,28 @@ void rTblMenuOption::clear() {
     mCtgr.mLength = 0;
 }
 
-MtObject* rTblMenuOption::MyDTI::newInstance() const {
-    return new (16u) rTblMenuOption;
+MtObject* rTblMenuOption::cPulldown::MyDTI::newInstance() const {
+    return new (16u) rTblMenuOption::cPulldown;
 }
 
-const MtDTI& rTblMenuOption::cCtgr::getDTI() const {
-    return rTblMenuOption::cCtgr::DTI;
+rTblMenuOption::cPulldown::~cPulldown() {
 }
 
-rTblMenuOption::cCtgr::~cCtgr() {
-    if (mTab.mLength != 0) {
-        u32 v0_0 = mTab.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mTab.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mTab.mpArray[i0_3];
-                v1_0 = mTab.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mTab.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mTab.mpArray));
-    }
-    mTab.mpArray = nullptr;
-    mTab.mBufsiz = 0;
-    mTab.mLength = 0;
-}
-
-void rTblMenuOption::cCtgr::createProperty(MtPropertyList& s) {
+void rTblMenuOption::cPulldown::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSortId", &mSortId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCtgrId", &mCtgrId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTab", static_cast<MtObject*>(&mTab), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPulldownId", &mPulldownId, 0u, 0u);
 }
 
-bool rTblMenuOption::cCtgr::load(MtDataReader& r) {
+bool rTblMenuOption::cPulldown::load(MtDataReader& r) {
     return true;
 }
 
-bool rTblMenuOption::cCtgr::save(MtDataWriter& w) {
+bool rTblMenuOption::cPulldown::save(MtDataWriter& w) {
     return true;
 }
 
-MtObject* rTblMenuOption::cCtgr::MyDTI::newInstance() const {
-    return new (16u) cCtgr;
-}
-
-const MtDTI& rTblMenuOption::cTab::getDTI() const {
-    return rTblMenuOption::cTab::DTI;
-}
-
-rTblMenuOption::cTab::~cTab() {
-}
-
-void rTblMenuOption::cTab::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mSortId", &mSortId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTabId", &mTabId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCaption", static_cast<MtObject*>(&mCaption), 0u, 0u);
-}
-
-bool rTblMenuOption::cTab::load(MtDataReader& r) {
-    return true;
-}
-
-bool rTblMenuOption::cTab::save(MtDataWriter& w) {
-    return true;
-}
-
-MtObject* rTblMenuOption::cTab::MyDTI::newInstance() const {
-    return new (16u) rTblMenuOption::cTab;
-}
-
-const MtDTI& rTblMenuOption::cCaption::getDTI() const {
-    return rTblMenuOption::cCaption::DTI;
-}
-
-rTblMenuOption::cCaption::~cCaption() {
-    if (mData.mLength != 0) {
-        u32 v0_0 = mData.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mData.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mData.mpArray[i0_3];
-                v1_0 = mData.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mData.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mData.mpArray));
-    }
-    mData.mpArray = nullptr;
-    mData.mBufsiz = 0;
-    mData.mLength = 0;
-}
-
-void rTblMenuOption::cCaption::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mSortId", &mSortId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCaptionId", &mCaptionId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mData", static_cast<MtObject*>(&mData), 0u, 0u);
-}
-
-bool rTblMenuOption::cCaption::load(MtDataReader& r) {
-    return true;
-}
-
-bool rTblMenuOption::cCaption::save(MtDataWriter& w) {
-    return true;
-}
-
-MtObject* rTblMenuOption::cCaption::MyDTI::newInstance() const {
-    return new (16u) cCaption;
-}
-
-const MtDTI& rTblMenuOption::cData::getDTI() const {
-    return rTblMenuOption::cData::DTI;
+MtObject* rTblMenuOption::cData::MyDTI::newInstance() const {
+    return new (16u) rTblMenuOption::cData;
 }
 
 rTblMenuOption::cData::~cData() {
@@ -276,32 +159,149 @@ bool rTblMenuOption::cData::save(MtDataWriter& w) {
     return true;
 }
 
-MtObject* rTblMenuOption::cData::MyDTI::newInstance() const {
-    return new (16u) rTblMenuOption::cData;
+MtObject* rTblMenuOption::cCaption::MyDTI::newInstance() const {
+    return new (16u) cCaption;
+}
+
+rTblMenuOption::cCaption::~cCaption() {
+    if (mData.mLength != 0) {
+        u32 v0_0 = mData.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mData.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mData.mpArray[i0_3];
+                v1_0 = mData.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mData.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mData.mpArray));
+    }
+    mData.mpArray = nullptr;
+    mData.mBufsiz = 0;
+    mData.mLength = 0;
+}
+
+void rTblMenuOption::cCaption::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mSortId", &mSortId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCaptionId", &mCaptionId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mData", static_cast<MtObject*>(&mData), 0u, 0u);
+}
+
+bool rTblMenuOption::cCaption::load(MtDataReader& r) {
+    return true;
+}
+
+bool rTblMenuOption::cCaption::save(MtDataWriter& w) {
+    return true;
+}
+
+MtObject* rTblMenuOption::cTab::MyDTI::newInstance() const {
+    return new (16u) rTblMenuOption::cTab;
+}
+
+rTblMenuOption::cTab::~cTab() {
+}
+
+void rTblMenuOption::cTab::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mSortId", &mSortId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTabId", &mTabId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCaption", static_cast<MtObject*>(&mCaption), 0u, 0u);
+}
+
+bool rTblMenuOption::cTab::load(MtDataReader& r) {
+    return true;
+}
+
+bool rTblMenuOption::cTab::save(MtDataWriter& w) {
+    return true;
+}
+
+MtObject* rTblMenuOption::cCtgr::MyDTI::newInstance() const {
+    return new (16u) cCtgr;
+}
+
+rTblMenuOption::cCtgr::~cCtgr() {
+    if (mTab.mLength != 0) {
+        u32 v0_0 = mTab.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mTab.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mTab.mpArray[i0_3];
+                v1_0 = mTab.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mTab.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mTab.mpArray));
+    }
+    mTab.mpArray = nullptr;
+    mTab.mBufsiz = 0;
+    mTab.mLength = 0;
+}
+
+void rTblMenuOption::cCtgr::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mSortId", &mSortId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCtgrId", &mCtgrId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTab", static_cast<MtObject*>(&mTab), 0u, 0u);
+}
+
+bool rTblMenuOption::cCtgr::load(MtDataReader& r) {
+    return true;
+}
+
+bool rTblMenuOption::cCtgr::save(MtDataWriter& w) {
+    return true;
+}
+
+const MtDTI& rTblMenuOption::getDTI() const {
+    return rTblMenuOption::DTI;
+}
+
+MT_CTSTR rTblMenuOption::getExt() const {
+    return "tmo";
+}
+
+MT_CTSTR rTblMenuOption::getName() const {
+    return "rTblMenuOption";
 }
 
 const MtDTI& rTblMenuOption::cPulldown::getDTI() const {
     return rTblMenuOption::cPulldown::DTI;
 }
 
-rTblMenuOption::cPulldown::~cPulldown() {
+const MtDTI& rTblMenuOption::cData::getDTI() const {
+    return rTblMenuOption::cData::DTI;
 }
 
-void rTblMenuOption::cPulldown::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mSortId", &mSortId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPulldownId", &mPulldownId, 0u, 0u);
+const MtDTI& rTblMenuOption::cCaption::getDTI() const {
+    return rTblMenuOption::cCaption::DTI;
 }
 
-bool rTblMenuOption::cPulldown::load(MtDataReader& r) {
-    return true;
+const MtDTI& rTblMenuOption::cTab::getDTI() const {
+    return rTblMenuOption::cTab::DTI;
 }
 
-bool rTblMenuOption::cPulldown::save(MtDataWriter& w) {
-    return true;
-}
-
-MtObject* rTblMenuOption::cPulldown::MyDTI::newInstance() const {
-    return new (16u) rTblMenuOption::cPulldown;
+const MtDTI& rTblMenuOption::cCtgr::getDTI() const {
+    return rTblMenuOption::cCtgr::DTI;
 }
 
 inline rTblMenuOption::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -328,13 +328,13 @@ inline rTblMenuOption::cCtgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 rTblMenuOption::cCtgr::MyDTI rTblMenuOption::cCtgr::DTI("rTblMenuOption::cCtgr", &::MtObject::DTI, 48ul, 0u, 0u);
 
-template MtTypedArray<rTblMenuOption::cCaption>::~MtTypedArray();
-
 template MtTypedArray<rTblMenuOption::cCtgr>::~MtTypedArray();
+
+template MtTypedArray<rTblMenuOption::cPulldown>::~MtTypedArray();
 
 template MtTypedArray<rTblMenuOption::cData>::~MtTypedArray();
 
-template MtTypedArray<rTblMenuOption::cPulldown>::~MtTypedArray();
+template MtTypedArray<rTblMenuOption::cCaption>::~MtTypedArray();
 
 template MtTypedArray<rTblMenuOption::cTab>::~MtTypedArray();
 

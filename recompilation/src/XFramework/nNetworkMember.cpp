@@ -12,6 +12,15 @@
 #define DDON_STUB(name)
 #endif
 
+inline nNetwork::Member::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::Member::MyDTI nNetwork::Member::DTI("nNetwork::Member", &::MtObject::DTI, 272ul, 0u, 0u);
+
+MtObject* nNetwork::Member::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(nNetwork::Member::DTI)->memAlloc(sizeof(nNetwork::Member), 16u, nNetwork::Member::DTI.getID())) nNetwork::Member;
+}
+
 nNetwork::Member::Member() {
     ::MtNetSession::clearMember(&mInfo);
     mId = 0;
@@ -82,19 +91,6 @@ nNetwork::Member::Member() {
     mConfig[5] = 0;
     mConfig[6] = 0;
     mConfig[7] = 0;
-}
-
-const MtDTI& nNetwork::Member::getDTI() const {
-    return nNetwork::Member::DTI;
-}
-
-__attribute__((weak)) void nNetwork::Member::createProperty(MtPropertyList& s) {
-    DDON_STUB("nNetwork::Member::createProperty")
-    /* stub */
-}
-
-MtUI* nNetwork::Member::createUI(MtProperty& prop) {
-    return this->::MtObject::createUI(prop);
 }
 
 void nNetwork::Member::clear() {
@@ -169,7 +165,31 @@ void nNetwork::Member::clear() {
     mConfig[7] = 0;
 }
 
+void nNetwork::Member::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, MtProperty::TYPE_CSTRING, "Name", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::getName), reinterpret_cast<MT_MFUNC>(&nNetwork::Member::setName), MtProperty::ATTR_READONLY | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, "RouteIndex", &mRouteIndex, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "Id", &mId, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "Tag", &mTag, MtProperty::ATTR_READONLY, 0);
+    
+    s << MtProperty(this, "Valid", &mInfo.mIsValid, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "Private", &mInfo.mIsPrivate, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, "Host", &mInfo.mIsHost, MtProperty::ATTR_READONLY, 0);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Self", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::isSelf), reinterpret_cast<MT_MFUNC>(&nNetwork::Member::setSelf), MtProperty::ATTR_READONLY | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Entry", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::isEntry), reinterpret_cast<MT_MFUNC>(&nNetwork::Member::setEntry), MtProperty::ATTR_READONLY | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Match", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::isMatch), reinterpret_cast<MT_MFUNC>(&nNetwork::Member::setMatch), MtProperty::ATTR_READONLY | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Terminate", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::isTerminate), reinterpret_cast<MT_MFUNC>(&nNetwork::Member::setTerminate), MtProperty::ATTR_READONLY | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Mute", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::isMute), reinterpret_cast<MT_MFUNC>(&nNetwork::Member::setMute), MtProperty::ATTR_READONLY | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Talking", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::isTalking), reinterpret_cast<MT_MFUNC>(&nNetwork::Member::setTalking), MtProperty::ATTR_READONLY | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Restrict", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::isRestrict), reinterpret_cast<MT_MFUNC>(&nNetwork::Member::setRestrict), MtProperty::ATTR_READONLY | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_BOOL, "Newbie", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::isNewbie), reinterpret_cast<MT_MFUNC>(&nNetwork::Member::setNewbie), MtProperty::ATTR_READONLY | MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    
+    s << MtProperty(this, MtProperty::TYPE_U32, "GROUP", reinterpret_cast<MT_MFUNC>(&nNetwork::Member::getGroup), reinterpret_cast<MT_MFUNC>(static_cast<void (nNetwork::Member::*)(u32)>(&nNetwork::Member::setGroup)), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+}
+
 static auto ddon_emit_0x01b864f0 __attribute__((used)) = &nNetwork::Member::getName;
+
+void nNetwork::Member::setName(MT_CTSTR name) {
+}
 
 bool nNetwork::Member::isSelf() const {
     return static_cast<bool>(this->mConfiguration & 1u);
@@ -242,21 +262,17 @@ void nNetwork::Member::setNewbie(bool f) {
     }
 }
 
-static auto ddon_emit_0x01b86710 __attribute__((used)) = &nNetwork::Member::getGroup;
-
 void nNetwork::Member::setGroup(u32 group_attr) {
     this->mGroup = group_attr;
 }
 
-void nNetwork::Member::setName(MT_CTSTR name) {
+static auto ddon_emit_0x01b86710 __attribute__((used)) = &nNetwork::Member::getGroup;
+
+MtUI* nNetwork::Member::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
 }
 
-inline nNetwork::Member::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nNetwork::Member::MyDTI nNetwork::Member::DTI("nNetwork::Member", &::MtObject::DTI, 272ul, 0u, 0u);
-
-MtObject* nNetwork::Member::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(nNetwork::Member::DTI)->memAlloc(sizeof(nNetwork::Member), 16u, nNetwork::Member::DTI.getID())) nNetwork::Member;
+const MtDTI& nNetwork::Member::getDTI() const {
+    return nNetwork::Member::DTI;
 }
 

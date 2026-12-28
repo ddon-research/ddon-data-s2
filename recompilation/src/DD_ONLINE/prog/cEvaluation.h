@@ -303,7 +303,23 @@ inline cEvaluationName::cEvaluationPoint::cEvaluationPoint() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpStateManager.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
+
+inline void cEvaluationName::cEvaluation::checkEvaSessionState(cEvaluationName::cEvaluationData& data) {
+    data.mIsSessionLost = data.mpObject->getContextInterface().isSessionLost();
+    data.mSessionStateUpdateTimer = 30.0f;
+}
+
+inline bool cEvaluationName::cEvaluation::checkIsSessionLost(uDDOModel& objModel) {
+    for (u32 i = 0; i < EVADATALIST_MAX; i++) {
+        if (mEvaList[i].mpObject == &objModel) {
+            return mEvaList[i].mIsSessionLost;
+        }
+    }
+    return objModel.getContextInterface().isSessionLost();
+}
 
 inline MtAllocator* cEvaluationName::cEvaluation::getAllocator() {
     return MtMemoryAllocator::getAllocator(cEvaluationName::cEvaluation::DTI);
@@ -313,8 +329,48 @@ inline uDDOModel* cEvaluationName::cEvaluation::getEvaHighUnit() {
     return mpEvaTopObj != nullptr && mpEvaTopObj->isEnable() ? mpEvaTopObj : nullptr;
 }
 
+inline bool cEvaluationName::cEvaluation::isEvaEnable(cEvaluationName::cEvaluationData* pEvaData, u32 excludeFlag) {
+    if (pEvaData->mpObject == nullptr) {
+        return false;
+    }
+    if (!pEvaData->mEnable) {
+        return false;
+    }
+    if (pEvaData->mIsSessionLost) {
+        return false;
+    }
+    if (pEvaData->mpObject->getHpRoot() == 0) {
+        return false;
+    }
+    if ((excludeFlag & cEvaluationPoint::EXCLUDE_HANGED) != 0) {
+        if (pEvaData->mpObject != nullptr) {
+            if (pEvaData->mpObject->getStateActionPtr() != nullptr && pEvaData->mpObject->getStateActionPtr()->getStateNo() == cState::STATE_ENEMY_CLIMB) {
+                if (static_cast<uHuman*>(pEvaData->mpObject)->getClimbEnemyUId() == mpMyObj->getUnitParam()) {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+
 inline void* cEvaluationName::cEvaluation::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, cEvaluationName::cEvaluation::DTI.getID());
+}
+
+inline void cEvaluationName::cEvaluation::setMyObject(uDDOModel* pObj) {
+    mpMyObj = pObj;
+}
+
+inline void cEvaluationName::cEvaluation::updateEvaSessionState() {
+    for (u32 i = 0; i < EVADATALIST_MAX; i++) {
+        if (mEvaList[i].mpObject) {
+            mEvaList[i].mSessionStateUpdateTimer -= mEvaList[i].mpObject->getDeltaTime();
+            if (mEvaList[i].mSessionStateUpdateTimer <= 0.0f) {
+                checkEvaSessionState(mEvaList[i]);
+            }
+        }
+    }
 }
 
 inline cEvaluationName::cEvaluationData::cEvaluationData() {
@@ -327,6 +383,40 @@ inline void cEvaluationName::cEvaluationData::clr() {
     mNeverAddValue = 0.0f;
     mIsSessionLost = true;
     mSessionStateUpdateTimer = 0.0f;
+}
+
+inline void cEvaluationName::cEvaluationData::clrAllPointDataList() {
+    for (u32 l = 0; l < POINTLIST_MAX; l++) {
+        mEvaPointList[l].clr();
+    }
+}
+
+inline bool cEvaluationName::cEvaluationData::deleteCategory(u32 categorys) {
+    bool enable = false;
+    for (u32 i = 0; i < POINTLIST_MAX; i++) {
+        if (mEvaPointList[i].mEnable) {
+            if (mEvaPointList[i].mCategory == categorys) {
+                mEvaPointList[i].clr();
+                enable = true;
+            }
+        }
+    }
+    return enable;
+}
+
+inline MtAllocator* cEvaluationName::cEvaluationData::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cEvaluationName::cEvaluationData::DTI);
+}
+
+inline void* cEvaluationName::cEvaluationData::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cEvaluationName::cEvaluationData::DTI.::MtDTI::getID());
+}
+
+inline void cEvaluationName::cEvaluationPoint::clr() {
+    mCategory = 0u;
+    mAddValue = 0.0f;
+    mDecValue = 0.0f;
+    mEnable = false;
 }
 
 inline void* cEvaluationName::cCalcEvaluation::operator new(size_t sz, u32 align) {

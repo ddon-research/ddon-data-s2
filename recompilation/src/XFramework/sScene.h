@@ -31,6 +31,7 @@ class cSphereVolume;
 class cSwing;
 class cUnit;
 namespace nDraw { class InputLayout; }
+namespace nDraw { class Material; }
 namespace nDraw { class MaterialStd; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
@@ -77,6 +78,7 @@ class sScene : public cSystem
     friend class cPrim;
     friend class cSphereVolume;
     friend class cSwing;
+    friend class nDraw::Material;
     friend class nDraw::MaterialStd;
     friend class sSceneExt;
     friend class uColorFog;

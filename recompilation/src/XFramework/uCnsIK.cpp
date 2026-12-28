@@ -22,362 +22,69 @@
 #define DDON_STUB(name)
 #endif
 
+MtObject* uCnsIK::uCnsJoint::MyDTI::newInstance() const {
+    return new (16u) uCnsIK::uCnsJoint;
+}
+
+void uCnsIK::uCnsJoint::createProperty(MtPropertyList& s) {
+    this->uConstraint::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsEffector", &mIsEffector, 0u, 0u);
+}
+
+MtObject* uCnsIK::JointInfo::MyDTI::newInstance() const {
+    return new (16u) JointInfo;
+}
+
+uCnsIK::JointInfo::~JointInfo() {
+}
+
+void uCnsIK::JointInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mJntNo", reinterpret_cast<MT_MFUNC>(&::uCnsIK::JointInfo::getJntNo), reinterpret_cast<MT_MFUNC>(&::uCnsIK::JointInfo::setJntNoForProperty), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mRotMin", &mRotMin, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRotMax", &mRotMax, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mReverse", &mReverse, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOffset", &mOffset, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mScaleOffset", &mScaleOffset, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLen", &mLen, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCnsJoint", static_cast<MtObject*>(&mCnsJoint), 2u, 0u);
+    if (mpJoint == nullptr) {
+        return;
+    }
+    s << MtProperty(static_cast<MtObject*>(this), "mpJoint", reinterpret_cast<MtObject* *>(&mpJoint), 18u, 0u);
+}
+
+static auto ddon_emit_0x01b67170 __attribute__((used)) = &uCnsIK::JointInfo::getJntNo;
+
+void uCnsIK::JointInfo::setJntNoForProperty(s32 JntNo) {
+    setJntNo(JntNo);
+}
+
+MtUI* uCnsIK::JointInfo::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool uCnsIK::JointInfo::setJntNo(s32 JntNo) {
+    if (JntNo < 0) {
+        JntNo = -1;
+    }
+    mJntNo = JntNo;
+    uModel* pModel = mpCnsIK->getModel();
+    if (pModel != nullptr) {
+        if (mIdx == 0) {
+            mpCnsIK->setConstraint(pModel, JntNo);
+        } else {
+            mCnsJoint.setConstraint(pModel, JntNo);
+        }
+    }
+    mpCnsIK->updateJointNum();
+    return true;
+}
+
+MtObject* uCnsIK::MyDTI::newInstance() const {
+    return new (16u) uCnsIK;
+}
+
 void uCnsIK::usage() {
-}
-
-const MtDTI& uCnsIK::getDTI() const {
-    return uCnsIK::DTI;
-}
-
-__attribute__((weak)) bool uCnsIK::setupJointInfo(uModel* pModel, uCnsIK::JointInfo* JointInfoTbl, s32 Num, uConstraint::DIRECTION DirVector, uConstraint::DIRECTION UpVector) {
-    DDON_STUB("uCnsIK::setupJointInfo")
-    return {};
-}
-
-void uCnsIK::calcLocalMatrix(uModel* pModel, uCnsIK::JointInfo* JointInfoTbl, s32 Num) {
-    MtMatrix PMat;
-    MtVector3 PScale;
-    uModel::Joint* pParent;
-    s32 ParentIdx, i;
-    
-    ParentIdx = JointInfoTbl[0].mpJoint->getParentIndex();
-    if (ParentIdx != 0xff) {
-        pParent = pModel->getJointFromIndex(ParentIdx);
-        PMat = pParent->mWmat;
-    } else {
-        PMat = pModel->getWorldMatrix(-1);
-    }
-    
-    if (mUseScale) {
-        for (i = 0; i < Num; i++) {
-            PScale = MtVector3(PMat.m[0].length(), PMat.m[1].length(), PMat.m[2].length());
-            PMat.m[0] = PMat.m[0].normalizeFast();
-            PMat.m[1] = PMat.m[1].normalizeFast();
-            PMat.m[2] = PMat.m[2].normalizeFast();
-            JointInfoTbl[i].mMat = JointInfoTbl[i].mCnvMat * JointInfoTbl[i].mIKWMat;
-            JointInfoTbl[i].mLMat = JointInfoTbl[i].mMat * PMat.inverseFast();
-            JointInfoTbl[i].mLMat.m[3].x /= PScale.x;
-            JointInfoTbl[i].mLMat.m[3].y /= PScale.y;
-            JointInfoTbl[i].mLMat.m[3].z /= PScale.z;
-            JointInfoTbl[i].mLMat.m[3].w = 1.0f;
-            PMat = mJointInfo[i].mMat;
-        }
-    } else {
-        for (i = 0; i < Num; i++) {
-            JointInfoTbl[i].mMat = JointInfoTbl[i].mCnvMat * JointInfoTbl[i].mIKWMat;
-            JointInfoTbl[i].mLMat = JointInfoTbl[i].mMat * PMat.inverseFast();
-            JointInfoTbl[i].mLMat.m[3].w = 1.0f;
-            PMat = mJointInfo[i].mMat;
-        }
-    }
-}
-
-void uCnsIK::calc2BoneIK(uCnsIK::JointInfo& JointInfo0, uCnsIK::JointInfo& JointInfo1, uCnsIK::JointInfo& JointInfo2, MtVector3& EffDir, MtMatrix& BaseIKMat, MtMatrix& LimitBaseMat) {
-    f32 LenA, LenB, LenC, LenEff;
-    f32 CosA;
-    f32 SinA;
-    f32 CosB;
-    f32 SinB;
-    
-    LenEff = EffDir.length();
-    if (LenEff >= JointInfo0.mLen + JointInfo1.mLen) {
-        mStatus |= IK_STATUS_EFF_OVERSTRETCH;
-    }
-    LenA = LenEff;
-    LenC = JointInfo1.mLen;
-    LenB = JointInfo0.mLen;
-    
-    CosA = solve2BoneIK(LenA, LenB, LenC);
-    SinA = sqrtf(1.0f - CosA * CosA);
-    CosB = solve2BoneIK(LenC, LenB, LenA);
-    SinB = sqrtf(1.0f - CosB * CosB);
-    
-    if (!JointInfo1.mReverse) {
-        JointInfo0.mRotMat.setRotateZSinCos(SinA, CosA);
-        JointInfo1.mRotMat.setRotateZSinCos(-SinB, -CosB);
-    } else {
-        JointInfo0.mRotMat.setRotateZSinCos(-SinA, CosA);
-        JointInfo1.mRotMat.setRotateZSinCos(SinB, -CosB);
-    }
-    JointInfo1.mRotMat.m[3] = MtVector4(JointInfo0.mLen, 0.0f, 0.0f, 1.0f);
-    
-    JointInfo0.mIKWMat = JointInfo0.mRotMat * BaseIKMat;
-    if (mJointLimitEnable) {
-        if (mLimitCoord == LIMIT_COORDINATE_BASE_POSE) {
-            JointInfo0.mIsLimit = limit(JointInfo0.mIKWMat, LimitBaseMat, JointInfo0.mRotMin, JointInfo0.mRotMax, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo0.mLastV : nullptr);
-        } else {
-            JointInfo0.mIsLimit = limit(JointInfo0.mIKWMat, JointInfo0.mWMat, JointInfo0.mRotMin, JointInfo0.mRotMax, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo0.mLastV : nullptr);
-        }
-    
-        JointInfo1.mIKWMat = JointInfo1.mRotMat * JointInfo0.mIKWMat;
-        f32 mx, mn;
-        mx = JointInfo1.mRotMax;
-        mn = JointInfo1.mRotMin;
-        if (!JointInfo1.mReverse) {
-            if (mx >= 0.0f) {
-                mx = 0.0f;
-            }
-        } else {
-            if (mn <= 0.0f) {
-                mn = 0.0f;
-            }
-        }
-        if (JointInfo0.mIsLimit || mIsLimitBase) {
-            const MtVector4& p = JointInfo1.mIKWMat.m[3];
-            MtVector3 Dir = MtVector3(JointInfo0.mIKWMat.m[3]) + EffDir - p;
-            Dir = Dir.normalizeFast();
-            const MtVector3& Up = JointInfo0.mIKWMat.m[2];
-            if (1.0f - fabsf(Dir.innerProduct(Up)) <= 1.1920929e-07f) {
-                return;
-            }
-            uConstraint::setRotateVectorZX(JointInfo1.mIKWMat, Up, Dir, p);
-        }
-        JointInfo1.mIsLimit = limit(JointInfo1.mIKWMat, JointInfo0.mIKWMat, mn, mx, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo1.mLastV : nullptr);
-    } else {
-        JointInfo1.mIKWMat = JointInfo1.mRotMat * JointInfo0.mIKWMat;
-    }
-}
-
-void uCnsIK::calc3BoneIK(uCnsIK::JointInfo& JointInfo0, uCnsIK::JointInfo& JointInfo1, uCnsIK::JointInfo& JointInfo2, uCnsIK::JointInfo& JointInfo3, MtVector3& EffDir, MtMatrix& BaseIKMat, MtMatrix& LimitBaseMat) {
-    f32 LenA, LenB, LenC, LenEff, LenEff2;
-    f32 Cos1, Cos2, Sin1, Sin2;
-    f32 cs0, sn0, cs1, sn1;
-    f32 r0, r1, r, rm;
-    f32 w_mot = 1.0f, w_eff_dist, w_mot_dist, w;
-    f32 EffDist;
-    
-    LenEff = EffDir.length();
-    if (LenEff >= JointInfo0.mLen + JointInfo1.mLen + JointInfo2.mLen) {
-        mStatus |= IK_STATUS_EFF_OVERSTRETCH;
-    }
-        EffDist = (MtVector3(JointInfo3.mWMat.m[3]) - (EffDir + BaseIKMat.m[3])).length();
-    
-    LenA = LenEff;
-    LenB = JointInfo0.mLen;
-    LenC = JointInfo1.mLen + JointInfo2.mLen;
-    cs0 = solve2BoneIK(LenA, LenB, LenC);
-    sn0 = sqrtf(1.0f - cs0 * cs0);
-    
-    LenA = LenEff;
-    LenB = JointInfo0.mLen + JointInfo1.mLen;
-    LenC = JointInfo2.mLen;
-    cs1 = solve2BoneIK(LenA, LenB, LenC);
-    sn1 = sqrtf(1.0f - cs1 * cs1);
-    
-        r0 = atan2(sn0, cs0);
-    r1 = atan2(sn1, cs1);
-    if (JointInfo1.mReverse && JointInfo2.mReverse) {
-        r0 = -r0;
-        r1 = -r1;
-    } else if (JointInfo1.mReverse) {
-        r0 = -r0;
-    } else if (JointInfo2.mReverse) {
-        r1 = -r1;
-    }
-    
-    f32 Len = LenEff;
-    if (Len >= mEffRelWeightFarDist) {
-        Len = mEffRelWeightFarDist;
-    }
-    if (Len <= mEffRelWeightNearDist) {
-        Len = mEffRelWeightNearDist;
-    }
-    Len = (Len - mEffRelWeightNearDist) / (mEffRelWeightFarDist - mEffRelWeightNearDist);
-    w_eff_dist = mEffRelWeightNear * (1.0f - Len) + mEffRelWeightFar * Len;
-    
-    MtMatrix BaseMotMat;
-    MtVector3 LDir;
-    {
-        const MtVector3 Dir = JointInfo3.mWMat.m[3] - JointInfo0.mWMat.m[3];
-        uConstraint::setRotateVectorZX(BaseMotMat, BaseIKMat.m[2], Dir, MtVector4::Identity);
-    }
-    LDir = MtVector3(JointInfo0.mWMat.m[0]).transformNormal(BaseMotMat.transpose());
-    if (fabsf(r1 - r0) > 0.0f) {
-        rm = atan2(LDir.y, LDir.x);
-        w_mot = (rm - r0) / (r1 - r0);
-        if (w_mot < 0.0f) {
-            w_mot = 0.0f;
-        } else if (w_mot > 1.0f) {
-            w_mot = 1.0f;
-        }
-    }
-    
-    mMotionFitDist = (JointInfo0.mLen + JointInfo1.mLen + JointInfo2.mLen + JointInfo3.mLen) * 0.5f;
-    w_mot_dist = EffDist / mMotionFitDist;
-    if (w_mot_dist < 0.0f) {
-        w_mot_dist = 0.0f;
-    }
-    if (w_mot_dist > 1.0f) {
-        w_mot_dist = 1.0f;
-    }
-    if (!mMotionFitDisable) {
-        w = w_mot * (1.0f - w_mot_dist) + w_eff_dist * w_mot_dist;
-    } else {
-        w = w_eff_dist;
-    }
-    
-    r = r0 * (1.0f - w) + r1 * w;
-    JointInfo0.mRotMat.setRotateZ(r);
-    JointInfo0.mIKWMat = JointInfo0.mRotMat * BaseIKMat;
-    if (mJointLimitEnable) {
-        if (mLimitCoord == LIMIT_COORDINATE_BASE_POSE) {
-            JointInfo0.mIsLimit = limit(JointInfo0.mIKWMat, LimitBaseMat, JointInfo0.mRotMin, JointInfo0.mRotMax, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo0.mLastV : nullptr);
-        } else {
-            JointInfo0.mIsLimit = limit(JointInfo0.mIKWMat, JointInfo0.mWMat, JointInfo0.mRotMin, JointInfo0.mRotMax, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo0.mLastV : nullptr);
-        }
-    }
-    
-    MtMatrix BaseIKMat2;
-    MtVector3 EffDir2;
-    {
-        const MtVector3 p = JointInfo0.mIKWMat.m[0] * JointInfo0.mLen + JointInfo0.mIKWMat.m[3];
-        EffDir2 = MtVector3(BaseIKMat.m[3]) + EffDir - p;
-        uConstraint::setRotateVectorZX(BaseIKMat2, BaseIKMat.m[2], EffDir2, MtVector4(p, 1.0f));
-    }
-    LenEff2 = EffDir2.length();
-    
-    LenA = LenEff2;
-    LenC = JointInfo2.mLen;
-    LenB = JointInfo1.mLen;
-    Cos1 = solve2BoneIK(LenA, LenB, LenC);
-    Cos2 = solve2BoneIK(LenC, LenB, LenA);
-    Sin1 = sqrtf(1.0f - Cos1 * Cos1);
-    Sin2 = sqrtf(1.0f - Cos2 * Cos2);
-    
-    if (!JointInfo2.mReverse) {
-        JointInfo1.mRotMat.setRotateZSinCos(Sin1, Cos1);
-        JointInfo2.mRotMat.setRotateZSinCos(-Sin2, -Cos2);
-    } else {
-        JointInfo1.mRotMat.setRotateZSinCos(-Sin1, Cos1);
-        JointInfo2.mRotMat.setRotateZSinCos(Sin2, -Cos2);
-    }
-    JointInfo2.mRotMat.m[3] = MtVector4(JointInfo1.mLen, 0.0f, 0.0f, 1.0f);
-    
-    JointInfo1.mIKWMat = JointInfo1.mRotMat * BaseIKMat2;
-    JointInfo2.mIKWMat = JointInfo2.mRotMat * JointInfo1.mIKWMat;
-    
-    f32 mn, mx;
-    mx = 180.0f;
-    mn = -180.0f;
-    if (mJointLimitEnable) {
-        mn = JointInfo1.mRotMin;
-        mx = JointInfo1.mRotMax;
-    }
-    if (!JointInfo1.mReverse) {
-        if (mn <= -180.0f) {
-            mn = -180.0f;
-        }
-        if (mx >= 0.0f) {
-            mx = 0.0f;
-        }
-    } else {
-        if (mn <= 0.0f) {
-            mn = 0.0f;
-        }
-        if (mx >= 180.0f) {
-            mx = 180.0f;
-        }
-    }
-    JointInfo1.mIsLimit = limit(JointInfo1.mIKWMat, JointInfo0.mIKWMat, mn, mx, nullptr);
-    if (JointInfo1.mIsLimit) {
-        JointInfo2.mIKWMat = JointInfo2.mRotMat * JointInfo1.mIKWMat;
-        const MtVector4 p = JointInfo2.mIKWMat.m[3];
-        const MtVector3 Dir = MtVector3(JointInfo1.mIKWMat.m[3]) + EffDir2 - p;
-        uConstraint::setRotateVectorZX(JointInfo2.mIKWMat, JointInfo1.mIKWMat.m[2], Dir, p);
-    } else {
-        JointInfo2.mIKWMat = JointInfo2.mRotMat * JointInfo1.mIKWMat;
-    }
-    
-    mx = 180.0f;
-    mn = -180.0f;
-    if (mJointLimitEnable) {
-        mn = JointInfo2.mRotMin;
-        mx = JointInfo2.mRotMax;
-    }
-    if (!JointInfo2.mReverse) {
-        if (mn <= -180.0f) {
-            mn = -180.0f;
-        }
-        if (mx >= 0.0f) {
-            mx = 0.0f;
-        }
-    } else {
-        if (mn <= 0.0f) {
-            mn = 0.0f;
-        }
-        if (mx >= 180.0f) {
-            mx = 180.0f;
-        }
-    }
-    JointInfo2.mIsLimit = limit(JointInfo2.mIKWMat, JointInfo1.mIKWMat, mn, mx, nullptr);
-}
-
-__attribute__((weak)) bool uCnsIK::limitEffector(MtMatrix& BaseIKMat, MtVector3& EffDir, MtVector3& EffPos, MtVector3& EffUp, MtVector3* pLastVBase, const MtMatrix& BaseWMat, f32 PitchMin, f32 PitchMax, f32 RotMin, f32 RotMax, f32 DistMin, f32 DistMax) {
-    DDON_STUB("uCnsIK::limitEffector")
-    return {};
-}
-
-bool uCnsIK::limit(MtMatrix& Mat, const MtMatrix& PMat, f32 min, f32 max, MtVector3* pLastV) {
-    MtMatrix IWMat;
-    MtVector3 v, org_v, org_v_xy, org_v_z, vmin, vmax, vmid, Pos;
-    f32 len_org_v_xy, ip;
-    IWMat = PMat.transpose();
-    org_v = MtVector3(Mat.m[0]).transformNormal(IWMat);
-    org_v_xy = MtVector3(org_v.x, org_v.y, 0.0f);
-    org_v_z = MtVector3(0.0f, 0.0f, org_v.z);
-    len_org_v_xy = org_v_xy.length();
-    v = org_v_xy * (1.0f / len_org_v_xy);
-    vmin = MtVector3(cosf(min * 0.017453294f), sinf(min * 0.017453294f), 0.0f);
-    vmax = MtVector3(cosf(max * 0.017453294f), sinf(max * 0.017453294f), 0.0f);
-    ip = vmin.innerProduct(vmax);
-    if (ip > 0.9999f) {
-        if (min == max) {
-            vmid = vmin;
-        } else {
-            return false;
-        }
-    } else if (ip < -0.9999f) {
-        vmid = MtVector3(vmax.y, -vmax.x, 0.0f);
-    } else if (vmin.outerProduct(vmax).z > 0.0f) {
-        vmid = (vmin + vmax).normalizeFast();
-    } else {
-        vmid = -(vmin + vmax).normalizeFast();
-    }
-    if (pLastV != nullptr) {
-        if (*pLastV == MtVector3::Zero) {
-            *pLastV = vmax;
-        }
-    }
-    const f32 ipv = v.innerProduct(vmid);
-    const f32 ipm = vmin.innerProduct(vmid);
-    if (ipv < ipm) {
-        MtVector3 Dir;
-        if (pLastV != nullptr) {
-            Dir = *pLastV;
-        } else if (v.innerProduct(vmin) > v.innerProduct(vmax)) {
-            Dir = vmin;
-        } else {
-            Dir = vmax;
-        }
-        Pos = Dir.normalize() * len_org_v_xy + org_v_z;
-        Dir = Pos.transformNormal(PMat);
-        const MtVector3 Up = MtVector3(Mat.m[2]);
-        uConstraint::setRotateVectorXZ(Mat, Dir, Up, Mat.m[3]);
-        return true;
-    }
-    if (pLastV != nullptr) {
-        if (v.innerProduct(vmin) > v.innerProduct(vmax)) {
-            *pLastV = vmin;
-        } else {
-            *pLastV = vmax;
-        }
-    }
-    return false;
-}
-
-__attribute__((weak)) s32 uCnsIK::checkGround(MtVector3& Pos, sCollision::TriangleInfo* pTriInfo) {
-    DDON_STUB("uCnsIK::checkGround")
-    return {};
 }
 
 uCnsIK::uCnsIK() : mCollisionParam(0x7fffffffu, 0x3fffffffu, nullptr, 0, 10, nullptr, true, 1, 0, true) {
@@ -466,10 +173,6 @@ MT_CTSTR uCnsIK::getName() {
     }
 }
 
-MtUI* uCnsIK::createUI(MtProperty& prop) {
-    return this->uConstraint::createUI(prop);
-}
-
 void uCnsIK::createProperty(MtPropertyList& s) {
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpCnsIKRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsIK::getResource), reinterpret_cast<MT_MFUNC>(&::uCnsIK::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -526,19 +229,217 @@ void uCnsIK::createProperty(MtPropertyList& s) {
     createSCollisionParam(s);
 }
 
+static auto ddon_emit_0x01b67230 __attribute__((used)) = &uCnsIK::getJointInfo;
+
+void uCnsIK::setJointInfo(uCnsIK::JointInfo* pJointInfo, s32 Idx) {
+    mJointInfo[Idx].setJntNo(pJointInfo->getJntNo());
+}
+
+static auto ddon_emit_0x01b67300 __attribute__((used)) = &uCnsIK::getJointInfoNum;
+
+void uCnsIK::setJointInfoNum(s32 Num) {
+}
+
+static auto ddon_emit_0x01b67320 __attribute__((used)) = &uCnsIK::getStatus;
+
+MtMatrix uCnsIK::getEffectorMat() {
+    MtMatrix mat = mEffectorMat;
+    mat.m[3] = MtVector4(mEffectorPos, 1.0f);
+    return mat;
+}
+
+void uCnsIK::setEffectorRot(const MtMatrix& mat) {
+    mEffectorMat.m[0].x = mat.m[0].x;
+    mEffectorMat.m[0].y = mat.m[0].y;
+    mEffectorMat.m[0].z = mat.m[0].z;
+    mEffectorMat.m[0].w = mat.m[0].w;
+    mEffectorMat.m[1] = mat.m[1];
+    mEffectorMat.m[2] = mat.m[2];
+    mEffectorMat.m[3] = mat.m[3];
+}
+
+static auto ddon_emit_0x01b67330 __attribute__((used)) = &uCnsIK::getEffectorTargetModel;
+
+void uCnsIK::setEffectorTargetModel(uModel* pModel) {
+    mpEffectorTargetModel = pModel;
+    mEffectorPosEnable = false;
+}
+
+static auto ddon_emit_0x01b67340 __attribute__((used)) = &uCnsIK::getUpVectorTargetModel;
+
+void uCnsIK::setUpVectorTargetModel(uModel* pModel) {
+    mpUpVectorTargetModel = pModel;
+    mUpVectorPosEnable = false;
+}
+
+static auto ddon_emit_0x01b67350 __attribute__((used)) = &uCnsIK::getEffectorTargetJointNo;
+
+void uCnsIK::setEffectorTargetJointNo(u32 JntNo) {
+    mEffectorTargetJointNo = JntNo;
+}
+
+static auto ddon_emit_0x01b67360 __attribute__((used)) = &uCnsIK::getUpVectorTargetJointNo;
+
+void uCnsIK::setUpVectorTargetJointNo(u32 JntNo) {
+    mUpVectorTargetJointNo = JntNo;
+}
+
 void uCnsIK::createSCollisionParam(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "CollisionType", &mCollisionParam.type, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "CollisionFilter", &mCollisionParam.filter, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "CollisionCheckGroupBit", &mCollisionParam.checkGroupBit, 0u, 0u);
 }
 
-void uCnsIK::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mEffectorPos.x = offset.x + mEffectorPos.x;
-    mEffectorPos.y = offset.y + mEffectorPos.y;
-    mEffectorPos.z = offset.z + mEffectorPos.z;
-    mUpVectorPos.x = offset.x + mUpVectorPos.x;
-    mUpVectorPos.y = offset.y + mUpVectorPos.y;
-    mUpVectorPos.z = offset.z + mUpVectorPos.z;
+MtUI* uCnsIK::createUI(MtProperty& prop) {
+    return this->uConstraint::createUI(prop);
+}
+
+MtUI* uCnsIK::createSCollisionUI(MtProperty& prop) {
+    return nullptr;
+}
+
+void uCnsIK::draw(cDraw* pDraw) {
+}
+
+void uCnsIK::setResource(cResource* pRes) {
+    if (pRes != nullptr && !pRes->isKindOf(rCnsIK::DTI)) {
+        return;
+    }
+    rCnsIK* pCnsIKRes = static_cast<rCnsIK*>(pRes);
+    s32 i = 0;
+    if (mpCnsIKRes != nullptr) {
+        mpCnsIKRes->release();
+        mpCnsIKRes = nullptr;
+    }
+    if (pCnsIKRes == nullptr) {
+        return;
+    }
+    pCnsIKRes->addRef();
+    mpCnsIKRes = pCnsIKRes;
+    uConstraint::setResource(pRes);
+    for (i = 0; i < 4; i++) {
+        mJointInfo[i].setJntNo(-1);
+    }
+    for (i = 0; i < pCnsIKRes->mJointNum; i++) {
+        mJointInfo[i].setJntNo(mpCnsIKRes->mJoint[i].mJntNo);
+        mJointInfo[i].mRotMin = mpCnsIKRes->mJoint[i].mRotMin;
+        mJointInfo[i].mRotMax = mpCnsIKRes->mJoint[i].mRotMax;
+        mJointInfo[i].mReverse = mpCnsIKRes->mJoint[i].mReverse;
+        mJointInfo[i].mOffset = mpCnsIKRes->mJoint[i].mOffset;
+        mJointInfo[i].mScaleOffset = mpCnsIKRes->mJoint[i].mScaleOffset;
+    }
+    mUseScale = mpCnsIKRes->mUseScale;
+    mDirProp = mpCnsIKRes->mDir;
+    mUpProp = mpCnsIKRes->mUp;
+    mFitDir = mpCnsIKRes->mFitDir;
+    mFitUp = mpCnsIKRes->mFitUp;
+    mEffectorLimitEnable = mpCnsIKRes->mEffectorLimitEnable;
+    mEffPitchMin = mpCnsIKRes->mEffPitchMin;
+    mEffPitchMax = mpCnsIKRes->mEffPitchMax;
+    mEffRotMin = mpCnsIKRes->mEffRotMin;
+    mEffRotMax = mpCnsIKRes->mEffRotMax;
+    mEffDistMin = mpCnsIKRes->mEffDistMin;
+    mEffDistMax = mpCnsIKRes->mEffDistMax;
+    mJointLimitEnable = mpCnsIKRes->mJointLimitEnable;
+    mEffectorTargetModelEnable = mpCnsIKRes->mEffectorTargetModelEnable;
+    mEffectorTargetJointNo = mpCnsIKRes->mEffectorTargetJointNo;
+    if (mpCnsIKRes->mEffectorTargetModel) {
+        mpEffectorTargetModel = nullptr;
+        mEffectorPosEnable = false;
+    }
+    mUpVectorTargetModelEnable = mpCnsIKRes->mUpVectorTargetModelEnable;
+    mUpVectorTargetJointNo = mpCnsIKRes->mUpVectorTargetJointNo;
+    if (mpCnsIKRes->mUpVectorTargetModel) {
+        mpUpVectorTargetModel = nullptr;
+        mUpVectorPosEnable = false;
+    }
+    mCollisionEnable = mpCnsIKRes->mCollisionEnable;
+    mHeelOffset = mpCnsIKRes->mHeelOffset;
+    mHeelHeight = 0.0f < mpCnsIKRes->mHeelHeight ? mpCnsIKRes->mHeelHeight : 0.0f;
+    mFit = mpCnsIKRes->mFit;
+    mCheckGroundLengthUpper = mpCnsIKRes->mCheckGroundLengthUpper;
+    mCheckGroundLengthLower = mpCnsIKRes->mCheckGroundLengthLower;
+    mGroundLevel = mpCnsIKRes->mGroundLevel;
+    mGroundDistAdapt = mpCnsIKRes->mGroundDistAdapt;
+    mLastGroundHit = false;
+    mEffLimitModeProp = mpCnsIKRes->mEffLimitMode;
+    mJointLimitModeProp = mpCnsIKRes->mJointLimitMode;
+    mCollisionModeProp = mpCnsIKRes->mCollisionMode;
+    mEffectorBehaviorProp = mpCnsIKRes->mEffectorBehavior;
+    mMotionFitDist = mpCnsIKRes->mMotionFitDist;
+    mMotionFitDisable = mpCnsIKRes->mMotionFitDisable;
+    mLimitCoordProp = mpCnsIKRes->mLimitCoord;
+    mLimitCoordOffset = mpCnsIKRes->mLimitCoordOffset;
+    mEffectorControl = mpCnsIKRes->mEffectorControl;
+    mOffsetMat = mpCnsIKRes->mOffsetMat;
+    mCenterRefJntNo = mpCnsIKRes->mCenterRefJntNo;
+    mCenterPosOffset = mpCnsIKRes->mCenterPosOffset;
+    mTransScale = mpCnsIKRes->mTransScale;
+}
+
+cResource* uCnsIK::getResource() {
+    return mpCnsIKRes;
+}
+
+void uCnsIK::setPri(u32 Pri) {
+    this->uConstraint::setPri(Pri);
+    for (s32 i = 0; i <= 3; i += 1) {
+        if (mJointInfo[i].mJntNo == -1) {
+            break;
+        } else {
+            if (i > 0) {
+                (&mJointInfo[i].mCnsJoint)->setPri(mPri);
+            }
+        }
+    }
+}
+
+void uCnsIK::set(uModel* pModel, rCnsIK* pCnsIKRes) {
+    setModel(pModel);
+    setResource(static_cast<cResource*>(pCnsIKRes));
+    mGroundLevel = -100000000.0f;
+}
+
+void uCnsIK::setModel(uModel* pModel) {
+    this->uConstraint::setModel(pModel);
+    mpEffectorTargetModel = pModel;
+    mpUpVectorTargetModel = pModel;
+}
+
+void uCnsIK::remove() {
+    removeConstraint();
+    mJointInfo[1].mCnsJoint.removeConstraint();
+    mJointInfo[2].mCnsJoint.removeConstraint();
+    mJointInfo[3].mCnsJoint.removeConstraint();
+    mEffectorPosEnable = false;
+}
+
+void uCnsIK::update() {
+    s32 i;
+    remove();
+    updateJointNum();
+    for (i = 0; i < mJointNum; i++) {
+        mJointInfo[i].setJntNo(mJointInfo[i].getJntNo());
+    }
+    for (i = mJointNum; i < JOINT_MAX; i++) {
+        mJointInfo[i].setJntNo(JOINT_NONE);
+    }
+}
+
+void uCnsIK::setEffectorPos(const MtVector3& Pos) {
+    mEffectorPos.x = Pos.x;
+    mEffectorPos.y = Pos.y;
+    mEffectorPos.z = Pos.z;
+    mEffectorPos.pad_ = 0.0f;
+    mEffectorPosEnable = true;
+}
+
+void uCnsIK::setUpVectorPos(const MtVector3& Pos) {
+    mUpVectorPos.x = Pos.x;
+    mUpVectorPos.y = Pos.y;
+    mUpVectorPos.z = Pos.z;
+    mUpVectorPos.pad_ = 0.0f;
+    mUpVectorPosEnable = true;
 }
 
 void uCnsIK::adjust(uModel::Joint* pJoint, uModel* pModel) {
@@ -786,78 +687,409 @@ void uCnsIK::adjust(uModel::Joint* pJoint, uModel* pModel) {
     mJointInfo[0].mCnsJoint.adjust(pJoint, pModel);
 }
 
-__attribute__((weak)) void uCnsIK::update() {
-    DDON_STUB("uCnsIK::update")
+__attribute__((weak)) bool uCnsIK::setupJointInfo(uModel* pModel, uCnsIK::JointInfo* JointInfoTbl, s32 Num, uConstraint::DIRECTION DirVector, uConstraint::DIRECTION UpVector) {
+    DDON_STUB("uCnsIK::setupJointInfo")
+    return {};
+}
+
+void uCnsIK::calc2BoneIK(uCnsIK::JointInfo& JointInfo0, uCnsIK::JointInfo& JointInfo1, uCnsIK::JointInfo& JointInfo2, MtVector3& EffDir, MtMatrix& BaseIKMat, MtMatrix& LimitBaseMat) {
+    f32 LenA, LenB, LenC, LenEff;
+    f32 CosA;
+    f32 SinA;
+    f32 CosB;
+    f32 SinB;
+    
+    LenEff = EffDir.length();
+    if (LenEff >= JointInfo0.mLen + JointInfo1.mLen) {
+        mStatus |= IK_STATUS_EFF_OVERSTRETCH;
+    }
+    LenA = LenEff;
+    LenC = JointInfo1.mLen;
+    LenB = JointInfo0.mLen;
+    
+    CosA = solve2BoneIK(LenA, LenB, LenC);
+    SinA = sqrtf(1.0f - CosA * CosA);
+    CosB = solve2BoneIK(LenC, LenB, LenA);
+    SinB = sqrtf(1.0f - CosB * CosB);
+    
+    if (!JointInfo1.mReverse) {
+        JointInfo0.mRotMat.setRotateZSinCos(SinA, CosA);
+        JointInfo1.mRotMat.setRotateZSinCos(-SinB, -CosB);
+    } else {
+        JointInfo0.mRotMat.setRotateZSinCos(-SinA, CosA);
+        JointInfo1.mRotMat.setRotateZSinCos(SinB, -CosB);
+    }
+    JointInfo1.mRotMat.m[3] = MtVector4(JointInfo0.mLen, 0.0f, 0.0f, 1.0f);
+    
+    JointInfo0.mIKWMat = JointInfo0.mRotMat * BaseIKMat;
+    if (mJointLimitEnable) {
+        if (mLimitCoord == LIMIT_COORDINATE_BASE_POSE) {
+            JointInfo0.mIsLimit = limit(JointInfo0.mIKWMat, LimitBaseMat, JointInfo0.mRotMin, JointInfo0.mRotMax, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo0.mLastV : nullptr);
+        } else {
+            JointInfo0.mIsLimit = limit(JointInfo0.mIKWMat, JointInfo0.mWMat, JointInfo0.mRotMin, JointInfo0.mRotMax, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo0.mLastV : nullptr);
+        }
+    
+        JointInfo1.mIKWMat = JointInfo1.mRotMat * JointInfo0.mIKWMat;
+        f32 mx, mn;
+        mx = JointInfo1.mRotMax;
+        mn = JointInfo1.mRotMin;
+        if (!JointInfo1.mReverse) {
+            if (mx >= 0.0f) {
+                mx = 0.0f;
+            }
+        } else {
+            if (mn <= 0.0f) {
+                mn = 0.0f;
+            }
+        }
+        if (JointInfo0.mIsLimit || mIsLimitBase) {
+            const MtVector4& p = JointInfo1.mIKWMat.m[3];
+            MtVector3 Dir = MtVector3(JointInfo0.mIKWMat.m[3]) + EffDir - p;
+            Dir = Dir.normalizeFast();
+            const MtVector3& Up = JointInfo0.mIKWMat.m[2];
+            if (1.0f - fabsf(Dir.innerProduct(Up)) <= 1.1920929e-07f) {
+                return;
+            }
+            uConstraint::setRotateVectorZX(JointInfo1.mIKWMat, Up, Dir, p);
+        }
+        JointInfo1.mIsLimit = limit(JointInfo1.mIKWMat, JointInfo0.mIKWMat, mn, mx, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo1.mLastV : nullptr);
+    } else {
+        JointInfo1.mIKWMat = JointInfo1.mRotMat * JointInfo0.mIKWMat;
+    }
+}
+
+void uCnsIK::calc3BoneIK(uCnsIK::JointInfo& JointInfo0, uCnsIK::JointInfo& JointInfo1, uCnsIK::JointInfo& JointInfo2, uCnsIK::JointInfo& JointInfo3, MtVector3& EffDir, MtMatrix& BaseIKMat, MtMatrix& LimitBaseMat) {
+    f32 LenA, LenB, LenC, LenEff, LenEff2;
+    f32 Cos1, Cos2, Sin1, Sin2;
+    f32 cs0, sn0, cs1, sn1;
+    f32 r0, r1, r, rm;
+    f32 w_mot = 1.0f, w_eff_dist, w_mot_dist, w;
+    f32 EffDist;
+    
+    LenEff = EffDir.length();
+    if (LenEff >= JointInfo0.mLen + JointInfo1.mLen + JointInfo2.mLen) {
+        mStatus |= IK_STATUS_EFF_OVERSTRETCH;
+    }
+        EffDist = (MtVector3(JointInfo3.mWMat.m[3]) - (EffDir + BaseIKMat.m[3])).length();
+    
+    LenA = LenEff;
+    LenB = JointInfo0.mLen;
+    LenC = JointInfo1.mLen + JointInfo2.mLen;
+    cs0 = solve2BoneIK(LenA, LenB, LenC);
+    sn0 = sqrtf(1.0f - cs0 * cs0);
+    
+    LenA = LenEff;
+    LenB = JointInfo0.mLen + JointInfo1.mLen;
+    LenC = JointInfo2.mLen;
+    cs1 = solve2BoneIK(LenA, LenB, LenC);
+    sn1 = sqrtf(1.0f - cs1 * cs1);
+    
+        r0 = atan2(sn0, cs0);
+    r1 = atan2(sn1, cs1);
+    if (JointInfo1.mReverse && JointInfo2.mReverse) {
+        r0 = -r0;
+        r1 = -r1;
+    } else if (JointInfo1.mReverse) {
+        r0 = -r0;
+    } else if (JointInfo2.mReverse) {
+        r1 = -r1;
+    }
+    
+    f32 Len = LenEff;
+    if (Len >= mEffRelWeightFarDist) {
+        Len = mEffRelWeightFarDist;
+    }
+    if (Len <= mEffRelWeightNearDist) {
+        Len = mEffRelWeightNearDist;
+    }
+    Len = (Len - mEffRelWeightNearDist) / (mEffRelWeightFarDist - mEffRelWeightNearDist);
+    w_eff_dist = mEffRelWeightNear * (1.0f - Len) + mEffRelWeightFar * Len;
+    
+    MtMatrix BaseMotMat;
+    MtVector3 LDir;
+    {
+        const MtVector3 Dir = JointInfo3.mWMat.m[3] - JointInfo0.mWMat.m[3];
+        uConstraint::setRotateVectorZX(BaseMotMat, BaseIKMat.m[2], Dir, MtVector4::Identity);
+    }
+    LDir = MtVector3(JointInfo0.mWMat.m[0]).transformNormal(BaseMotMat.transpose());
+    if (fabsf(r1 - r0) > 0.0f) {
+        rm = atan2(LDir.y, LDir.x);
+        w_mot = (rm - r0) / (r1 - r0);
+        if (w_mot < 0.0f) {
+            w_mot = 0.0f;
+        } else if (w_mot > 1.0f) {
+            w_mot = 1.0f;
+        }
+    }
+    
+    mMotionFitDist = (JointInfo0.mLen + JointInfo1.mLen + JointInfo2.mLen + JointInfo3.mLen) * 0.5f;
+    w_mot_dist = EffDist / mMotionFitDist;
+    if (w_mot_dist < 0.0f) {
+        w_mot_dist = 0.0f;
+    }
+    if (w_mot_dist > 1.0f) {
+        w_mot_dist = 1.0f;
+    }
+    if (!mMotionFitDisable) {
+        w = w_mot * (1.0f - w_mot_dist) + w_eff_dist * w_mot_dist;
+    } else {
+        w = w_eff_dist;
+    }
+    
+    r = r0 * (1.0f - w) + r1 * w;
+    JointInfo0.mRotMat.setRotateZ(r);
+    JointInfo0.mIKWMat = JointInfo0.mRotMat * BaseIKMat;
+    if (mJointLimitEnable) {
+        if (mLimitCoord == LIMIT_COORDINATE_BASE_POSE) {
+            JointInfo0.mIsLimit = limit(JointInfo0.mIKWMat, LimitBaseMat, JointInfo0.mRotMin, JointInfo0.mRotMax, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo0.mLastV : nullptr);
+        } else {
+            JointInfo0.mIsLimit = limit(JointInfo0.mIKWMat, JointInfo0.mWMat, JointInfo0.mRotMin, JointInfo0.mRotMax, mJointLimitMode == LIMIT_MODE_LAST_POSE ? &JointInfo0.mLastV : nullptr);
+        }
+    }
+    
+    MtMatrix BaseIKMat2;
+    MtVector3 EffDir2;
+    {
+        const MtVector3 p = JointInfo0.mIKWMat.m[0] * JointInfo0.mLen + JointInfo0.mIKWMat.m[3];
+        EffDir2 = MtVector3(BaseIKMat.m[3]) + EffDir - p;
+        uConstraint::setRotateVectorZX(BaseIKMat2, BaseIKMat.m[2], EffDir2, MtVector4(p, 1.0f));
+    }
+    LenEff2 = EffDir2.length();
+    
+    LenA = LenEff2;
+    LenC = JointInfo2.mLen;
+    LenB = JointInfo1.mLen;
+    Cos1 = solve2BoneIK(LenA, LenB, LenC);
+    Cos2 = solve2BoneIK(LenC, LenB, LenA);
+    Sin1 = sqrtf(1.0f - Cos1 * Cos1);
+    Sin2 = sqrtf(1.0f - Cos2 * Cos2);
+    
+    if (!JointInfo2.mReverse) {
+        JointInfo1.mRotMat.setRotateZSinCos(Sin1, Cos1);
+        JointInfo2.mRotMat.setRotateZSinCos(-Sin2, -Cos2);
+    } else {
+        JointInfo1.mRotMat.setRotateZSinCos(-Sin1, Cos1);
+        JointInfo2.mRotMat.setRotateZSinCos(Sin2, -Cos2);
+    }
+    JointInfo2.mRotMat.m[3] = MtVector4(JointInfo1.mLen, 0.0f, 0.0f, 1.0f);
+    
+    JointInfo1.mIKWMat = JointInfo1.mRotMat * BaseIKMat2;
+    JointInfo2.mIKWMat = JointInfo2.mRotMat * JointInfo1.mIKWMat;
+    
+    f32 mn, mx;
+    mx = 180.0f;
+    mn = -180.0f;
+    if (mJointLimitEnable) {
+        mn = JointInfo1.mRotMin;
+        mx = JointInfo1.mRotMax;
+    }
+    if (!JointInfo1.mReverse) {
+        if (mn <= -180.0f) {
+            mn = -180.0f;
+        }
+        if (mx >= 0.0f) {
+            mx = 0.0f;
+        }
+    } else {
+        if (mn <= 0.0f) {
+            mn = 0.0f;
+        }
+        if (mx >= 180.0f) {
+            mx = 180.0f;
+        }
+    }
+    JointInfo1.mIsLimit = limit(JointInfo1.mIKWMat, JointInfo0.mIKWMat, mn, mx, nullptr);
+    if (JointInfo1.mIsLimit) {
+        JointInfo2.mIKWMat = JointInfo2.mRotMat * JointInfo1.mIKWMat;
+        const MtVector4 p = JointInfo2.mIKWMat.m[3];
+        const MtVector3 Dir = MtVector3(JointInfo1.mIKWMat.m[3]) + EffDir2 - p;
+        uConstraint::setRotateVectorZX(JointInfo2.mIKWMat, JointInfo1.mIKWMat.m[2], Dir, p);
+    } else {
+        JointInfo2.mIKWMat = JointInfo2.mRotMat * JointInfo1.mIKWMat;
+    }
+    
+    mx = 180.0f;
+    mn = -180.0f;
+    if (mJointLimitEnable) {
+        mn = JointInfo2.mRotMin;
+        mx = JointInfo2.mRotMax;
+    }
+    if (!JointInfo2.mReverse) {
+        if (mn <= -180.0f) {
+            mn = -180.0f;
+        }
+        if (mx >= 0.0f) {
+            mx = 0.0f;
+        }
+    } else {
+        if (mn <= 0.0f) {
+            mn = 0.0f;
+        }
+        if (mx >= 180.0f) {
+            mx = 180.0f;
+        }
+    }
+    JointInfo2.mIsLimit = limit(JointInfo2.mIKWMat, JointInfo1.mIKWMat, mn, mx, nullptr);
+}
+
+void uCnsIK::calcLocalMatrix(uModel* pModel, uCnsIK::JointInfo* JointInfoTbl, s32 Num) {
+    MtMatrix PMat;
+    MtVector3 PScale;
+    uModel::Joint* pParent;
+    s32 ParentIdx, i;
+    
+    ParentIdx = JointInfoTbl[0].mpJoint->getParentIndex();
+    if (ParentIdx != 0xff) {
+        pParent = pModel->getJointFromIndex(ParentIdx);
+        PMat = pParent->mWmat;
+    } else {
+        PMat = pModel->getWorldMatrix(-1);
+    }
+    
+    if (mUseScale) {
+        for (i = 0; i < Num; i++) {
+            PScale = MtVector3(PMat.m[0].length(), PMat.m[1].length(), PMat.m[2].length());
+            PMat.m[0] = PMat.m[0].normalizeFast();
+            PMat.m[1] = PMat.m[1].normalizeFast();
+            PMat.m[2] = PMat.m[2].normalizeFast();
+            JointInfoTbl[i].mMat = JointInfoTbl[i].mCnvMat * JointInfoTbl[i].mIKWMat;
+            JointInfoTbl[i].mLMat = JointInfoTbl[i].mMat * PMat.inverseFast();
+            JointInfoTbl[i].mLMat.m[3].x /= PScale.x;
+            JointInfoTbl[i].mLMat.m[3].y /= PScale.y;
+            JointInfoTbl[i].mLMat.m[3].z /= PScale.z;
+            JointInfoTbl[i].mLMat.m[3].w = 1.0f;
+            PMat = mJointInfo[i].mMat;
+        }
+    } else {
+        for (i = 0; i < Num; i++) {
+            JointInfoTbl[i].mMat = JointInfoTbl[i].mCnvMat * JointInfoTbl[i].mIKWMat;
+            JointInfoTbl[i].mLMat = JointInfoTbl[i].mMat * PMat.inverseFast();
+            JointInfoTbl[i].mLMat.m[3].w = 1.0f;
+            PMat = mJointInfo[i].mMat;
+        }
+    }
+}
+
+__attribute__((weak)) void uCnsIK::uCnsJoint::adjust(uModel::Joint* pJoint, uModel* pModel) {
+    DDON_STUB("uCnsIK::uCnsJoint::adjust")
     /* stub */
 }
 
-void uCnsIK::remove() {
-    removeConstraint();
-    mJointInfo[1].mCnsJoint.removeConstraint();
-    mJointInfo[2].mCnsJoint.removeConstraint();
-    mJointInfo[3].mCnsJoint.removeConstraint();
-    mEffectorPosEnable = false;
+__attribute__((weak)) bool uCnsIK::limitEffector(MtMatrix& BaseIKMat, MtVector3& EffDir, MtVector3& EffPos, MtVector3& EffUp, MtVector3* pLastVBase, const MtMatrix& BaseWMat, f32 PitchMin, f32 PitchMax, f32 RotMin, f32 RotMax, f32 DistMin, f32 DistMax) {
+    DDON_STUB("uCnsIK::limitEffector")
+    return {};
 }
 
-__attribute__((weak)) void uCnsIK::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    DDON_STUB("uCnsIK::evSetJoints")
-    /* stub */
+bool uCnsIK::limit(MtMatrix& Mat, const MtMatrix& PMat, f32 min, f32 max, MtVector3* pLastV) {
+    MtMatrix IWMat;
+    MtVector3 v, org_v, org_v_xy, org_v_z, vmin, vmax, vmid, Pos;
+    f32 len_org_v_xy, ip;
+    IWMat = PMat.transpose();
+    org_v = MtVector3(Mat.m[0]).transformNormal(IWMat);
+    org_v_xy = MtVector3(org_v.x, org_v.y, 0.0f);
+    org_v_z = MtVector3(0.0f, 0.0f, org_v.z);
+    len_org_v_xy = org_v_xy.length();
+    v = org_v_xy * (1.0f / len_org_v_xy);
+    vmin = MtVector3(cosf(min * 0.017453294f), sinf(min * 0.017453294f), 0.0f);
+    vmax = MtVector3(cosf(max * 0.017453294f), sinf(max * 0.017453294f), 0.0f);
+    ip = vmin.innerProduct(vmax);
+    if (ip > 0.9999f) {
+        if (min == max) {
+            vmid = vmin;
+        } else {
+            return false;
+        }
+    } else if (ip < -0.9999f) {
+        vmid = MtVector3(vmax.y, -vmax.x, 0.0f);
+    } else if (vmin.outerProduct(vmax).z > 0.0f) {
+        vmid = (vmin + vmax).normalizeFast();
+    } else {
+        vmid = -(vmin + vmax).normalizeFast();
+    }
+    if (pLastV != nullptr) {
+        if (*pLastV == MtVector3::Zero) {
+            *pLastV = vmax;
+        }
+    }
+    const f32 ipv = v.innerProduct(vmid);
+    const f32 ipm = vmin.innerProduct(vmid);
+    if (ipv < ipm) {
+        MtVector3 Dir;
+        if (pLastV != nullptr) {
+            Dir = *pLastV;
+        } else if (v.innerProduct(vmin) > v.innerProduct(vmax)) {
+            Dir = vmin;
+        } else {
+            Dir = vmax;
+        }
+        Pos = Dir.normalize() * len_org_v_xy + org_v_z;
+        Dir = Pos.transformNormal(PMat);
+        const MtVector3 Up = MtVector3(Mat.m[2]);
+        uConstraint::setRotateVectorXZ(Mat, Dir, Up, Mat.m[3]);
+        return true;
+    }
+    if (pLastV != nullptr) {
+        if (v.innerProduct(vmin) > v.innerProduct(vmax)) {
+            *pLastV = vmin;
+        } else {
+            *pLastV = vmax;
+        }
+    }
+    return false;
 }
 
-void uCnsIK::evSetJoint(MtProperty& prop) {
+s32 uCnsIK::checkGround(MtVector3& Pos, sCollision::TriangleInfo* pTriInfo) {
+    MtLineSegment Sg;
+    s32 Res = 0;
+    Sg.p0 = Pos + MtVector3(0.0f, 1.0f, 0.0f) * mCheckGroundLengthUpper * mJointInfo[0].mSclDir;
+    Sg.p1 = Pos + MtVector3(0.0f, -1.0f, 0.0f) * mCheckGroundLengthLower * mJointInfo[0].mSclDir;
+    mGroundDistance = mCheckGroundLengthLower * mJointInfo[0].mSclDir;
+    mFindIntersectionResult = sCollision::getInstance()->findIntersection(Sg, false, pTriInfo, mCollisionParam);
+    const f32 heelOffset = mHeelOffset * mJointInfo[0].mSclDir;
+    const f32 heelHeight = mHeelHeight * mJointInfo[0].mSclDir;
+    if (mFindIntersectionResult) {
+        if (mGroundDistAdapt && !mEffectorPosEnable) {
+            mGroundDistance = Pos.y - heelOffset - mpModel->mPos.y;
+            mGroundDistance = mGroundDistance < 0.0f ? 0.0f : mGroundDistance;
+            Pos.y = pTriInfo->hit_pos.y + mGroundDistance + heelOffset;
+            mLastGroundHeight = pTriInfo->hit_pos.y;
+            mLastGroundHit = true;
+        } else {
+            mGroundDistance = Pos.y - heelOffset - pTriInfo->hit_pos.y;
+            if (mGroundDistance < 0.0f) {
+                mGroundDistance = 0.0f;
+            }
+        }
+        if (mGroundDistance <= heelHeight) {
+            mGroundNormal = static_cast<MtVector4>(pTriInfo->getHitPlane());
+            mGroundNormal = mGroundNormal.normalizeFast();
+            Res = 2;
+        }
+    } else {
+        mGroundDistance = Pos.y - heelOffset - mGroundLevel;
+        mGroundDistance = mGroundDistance < 0.0f ? 0.0f : mGroundDistance;
+        if (mGroundDistAdapt && !mEffectorPosEnable && mLastGroundHit) {
+            f32 dist = Pos.y - heelOffset - mpModel->mPos.y;
+            dist = dist < 0.0f ? 0.0f : dist;
+            Pos.y = dist + (mGroundDistance < mCheckGroundLengthLower ? mGroundDistance : mLastGroundHeight) + heelOffset;
+        }
+        if (mGroundDistance <= heelHeight) {
+            mFindIntersectionResult = 1;
+            pTriInfo->hit_plane.normal.x = mGroundNormal.x;
+            pTriInfo->hit_plane.normal.y = mGroundNormal.y;
+            pTriInfo->hit_plane.normal.z = mGroundNormal.z;
+            pTriInfo->hit_pos.x = Pos.x;
+            pTriInfo->hit_pos.y = mGroundLevel;
+            pTriInfo->hit_pos.z = Pos.z;
+            Res = 2;
+        }
+    }
+    if (Res == 2 && mGroundDistance == 0.0f) {
+        Pos.y = mTriInfo.hit_pos.y + heelOffset;
+        Res = 1;
+    }
+    return Res;
 }
-
-void uCnsIK::setModel(uModel* pModel) {
-    this->uConstraint::setModel(pModel);
-    mpEffectorTargetModel = pModel;
-    mpUpVectorTargetModel = pModel;
-}
-
-__attribute__((weak)) void uCnsIK::setResource(cResource* pRes) {
-    DDON_STUB("uCnsIK::setResource")
-    /* stub */
-}
-
-cResource* uCnsIK::getResource() {
-    return mpCnsIKRes;
-}
-
-void uCnsIK::setEffectorTargetModel(uModel* pModel) {
-    mpEffectorTargetModel = pModel;
-    mEffectorPosEnable = false;
-}
-
-static auto ddon_emit_0x01b67330 __attribute__((used)) = &uCnsIK::getEffectorTargetModel;
-
-void uCnsIK::setEffectorTargetJointNo(u32 JntNo) {
-    mEffectorTargetJointNo = JntNo;
-}
-
-static auto ddon_emit_0x01b67350 __attribute__((used)) = &uCnsIK::getEffectorTargetJointNo;
-
-void uCnsIK::setUpVectorTargetModel(uModel* pModel) {
-    mpUpVectorTargetModel = pModel;
-    mUpVectorPosEnable = false;
-}
-
-static auto ddon_emit_0x01b67340 __attribute__((used)) = &uCnsIK::getUpVectorTargetModel;
-
-void uCnsIK::setUpVectorTargetJointNo(u32 JntNo) {
-    mUpVectorTargetJointNo = JntNo;
-}
-
-static auto ddon_emit_0x01b67360 __attribute__((used)) = &uCnsIK::getUpVectorTargetJointNo;
-
-static auto ddon_emit_0x01b67230 __attribute__((used)) = &uCnsIK::getJointInfo;
-
-void uCnsIK::setJointInfo(uCnsIK::JointInfo* pJointInfo, s32 Idx) {
-    mJointInfo[Idx].setJntNo(pJointInfo->getJntNo());
-}
-
-void uCnsIK::setJointInfoNum(s32 Num) {
-}
-
-static auto ddon_emit_0x01b67300 __attribute__((used)) = &uCnsIK::getJointInfoNum;
 
 u32 uCnsIK::getDependentJointNum() {
     if (mEffectorTargetModelEnable) {
@@ -926,143 +1158,38 @@ uModel::Joint* uCnsIK::getDependentJoint(u32 Idx) {
     return nullptr;
 }
 
-void uCnsIK::draw(cDraw* pDraw) {
-}
-
-void uCnsIK::setPri(u32 Pri) {
-    this->uConstraint::setPri(Pri);
-    for (s32 i = 0; i <= 3; i += 1) {
-        if (mJointInfo[i].mJntNo == -1) {
-            break;
-        } else {
-            if (i > 0) {
-                (&mJointInfo[i].mCnsJoint)->setPri(mPri);
-            }
-        }
+void uCnsIK::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    for (u32 i = 0; i < Num && i < JOINT_MAX; i++) {
+        mJointInfo[i].setJntNo(pJnts[i]->getNo());
     }
 }
 
-void uCnsIK::set(uModel* pModel, rCnsIK* pCnsIKRes) {
-    setModel(pModel);
-    setResource(static_cast<cResource*>(pCnsIKRes));
-    mGroundLevel = -100000000.0f;
+void uCnsIK::evSetJoint(MtProperty& prop) {
 }
 
-static auto ddon_emit_0x01b67320 __attribute__((used)) = &uCnsIK::getStatus;
-
-void uCnsIK::setEffectorPos(const MtVector3& Pos) {
-    mEffectorPos.x = Pos.x;
-    mEffectorPos.y = Pos.y;
-    mEffectorPos.z = Pos.z;
-    mEffectorPos.pad_ = 0.0f;
-    mEffectorPosEnable = true;
-}
-
-void uCnsIK::setEffectorRot(const MtMatrix& mat) {
-    mEffectorMat.m[0].x = mat.m[0].x;
-    mEffectorMat.m[0].y = mat.m[0].y;
-    mEffectorMat.m[0].z = mat.m[0].z;
-    mEffectorMat.m[0].w = mat.m[0].w;
-    mEffectorMat.m[1] = mat.m[1];
-    mEffectorMat.m[2] = mat.m[2];
-    mEffectorMat.m[3] = mat.m[3];
-}
-
-MtMatrix uCnsIK::getEffectorMat() {
-    MtMatrix mat = mEffectorMat;
-    mat.m[3] = MtVector4(mEffectorPos, 1.0f);
-    return mat;
-}
-
-void uCnsIK::setUpVectorPos(const MtVector3& Pos) {
-    mUpVectorPos.x = Pos.x;
-    mUpVectorPos.y = Pos.y;
-    mUpVectorPos.z = Pos.z;
-    mUpVectorPos.pad_ = 0.0f;
-    mUpVectorPosEnable = true;
-}
-
-MtUI* uCnsIK::createSCollisionUI(MtProperty& prop) {
-    return nullptr;
-}
-
-MtObject* uCnsIK::MyDTI::newInstance() const {
-    return new (16u) uCnsIK;
-}
-
-const MtDTI& uCnsIK::JointInfo::getDTI() const {
-    return uCnsIK::JointInfo::DTI;
-}
-
-uCnsIK::JointInfo::~JointInfo() {
-}
-
-bool uCnsIK::JointInfo::setJntNo(s32 JntNo) {
-    if (JntNo < 0) {
-        JntNo = -1;
-    }
-    mJntNo = JntNo;
-    uModel* pModel = mpCnsIK->getModel();
-    if (pModel != nullptr) {
-        if (mIdx == 0) {
-            mpCnsIK->setConstraint(pModel, JntNo);
-        } else {
-            mCnsJoint.setConstraint(pModel, JntNo);
-        }
-    }
-    mpCnsIK->updateJointNum();
-    return true;
-}
-
-static auto ddon_emit_0x01b67170 __attribute__((used)) = &uCnsIK::JointInfo::getJntNo;
-
-void uCnsIK::JointInfo::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mJntNo", reinterpret_cast<MT_MFUNC>(&::uCnsIK::JointInfo::getJntNo), reinterpret_cast<MT_MFUNC>(&::uCnsIK::JointInfo::setJntNoForProperty), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mRotMin", &mRotMin, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRotMax", &mRotMax, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mReverse", &mReverse, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOffset", &mOffset, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mScaleOffset", &mScaleOffset, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLen", &mLen, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCnsJoint", static_cast<MtObject*>(&mCnsJoint), 2u, 0u);
-    if (mpJoint == nullptr) {
-        return;
-    }
-    s << MtProperty(static_cast<MtObject*>(this), "mpJoint", reinterpret_cast<MtObject* *>(&mpJoint), 18u, 0u);
-}
-
-MtUI* uCnsIK::JointInfo::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void uCnsIK::JointInfo::setJntNoForProperty(s32 JntNo) {
-    setJntNo(JntNo);
-}
-
-MtObject* uCnsIK::JointInfo::MyDTI::newInstance() const {
-    return new (16u) JointInfo;
+void uCnsIK::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mEffectorPos.x = offset.x + mEffectorPos.x;
+    mEffectorPos.y = offset.y + mEffectorPos.y;
+    mEffectorPos.z = offset.z + mEffectorPos.z;
+    mUpVectorPos.x = offset.x + mUpVectorPos.x;
+    mUpVectorPos.y = offset.y + mUpVectorPos.y;
+    mUpVectorPos.z = offset.z + mUpVectorPos.z;
 }
 
 const MtDTI& uCnsIK::uCnsJoint::getDTI() const {
     return uCnsIK::uCnsJoint::DTI;
 }
 
-__attribute__((weak)) void uCnsIK::uCnsJoint::adjust(uModel::Joint* pJoint, uModel* pModel) {
-    DDON_STUB("uCnsIK::uCnsJoint::adjust")
-    /* stub */
-}
-
-void uCnsIK::uCnsJoint::createProperty(MtPropertyList& s) {
-    this->uConstraint::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsEffector", &mIsEffector, 0u, 0u);
-}
-
 cResource* uCnsIK::uCnsJoint::getResource() {
     return nullptr;
 }
 
-MtObject* uCnsIK::uCnsJoint::MyDTI::newInstance() const {
-    return new (16u) uCnsIK::uCnsJoint;
+const MtDTI& uCnsIK::JointInfo::getDTI() const {
+    return uCnsIK::JointInfo::DTI;
+}
+
+const MtDTI& uCnsIK::getDTI() const {
+    return uCnsIK::DTI;
 }
 
 inline uCnsIK::uCnsJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

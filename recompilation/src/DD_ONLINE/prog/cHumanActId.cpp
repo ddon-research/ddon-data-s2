@@ -7,19 +7,49 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) u32 cHumanActId::getCustomSkillActNo(nHuman::CUSTOM_SKILL_ENUM id, nHuman::JOB_ENUM job) {
-    DDON_STUB("cHumanActId::getCustomSkillActNo")
-    return {};
+u32 cHumanActId::getCustomSkillActNo(nHuman::CUSTOM_SKILL_ENUM id, nHuman::JOB_ENUM job) {
+    if (id > nHuman::CUSTOM_SKILL_ID_NUM || job > nHuman::JOB_ID_NUM) {
+        return 0xffffffff;
+    }
+    const ACT_ID_TBL* tbl = getActIdJobTbl(job);
+    if (tbl == nullptr) {
+        return 0xffffffff;
+    }
+    for (int i = 0; i < id - 1; i++) {
+        tbl++;
+    }
+    return tbl->mActNo;
 }
 
-__attribute__((weak)) nHuman::HM_SKILL_LV cHumanActId::getCustomSkillLvMax(nHuman::CUSTOM_SKILL_ENUM id, nHuman::JOB_ENUM job) {
-    DDON_STUB("cHumanActId::getCustomSkillLvMax")
-    return {};
+nHuman::HM_SKILL_LV cHumanActId::getCustomSkillLvMax(nHuman::CUSTOM_SKILL_ENUM id, nHuman::JOB_ENUM job) {
+    if (id > nHuman::CUSTOM_SKILL_ID_NUM || job > nHuman::JOB_ID_NUM) {
+        return nHuman::HM_SKILL_LV_NONE;
+    }
+    const ACT_ID_TBL* tbl = getActIdJobTbl(job);
+    if (tbl == nullptr) {
+        return nHuman::HM_SKILL_LV_NONE;
+    }
+    for (int i = 0; i < id - 1; i++) {
+        tbl++;
+    }
+    return tbl->mMaxLv;
 }
 
-__attribute__((weak)) nHuman::CUSTOM_SKILL_ENUM cHumanActId::getCustomSkillId(u32 actNo, nHuman::JOB_ENUM job) {
-    DDON_STUB("cHumanActId::getCustomSkillId")
-    return {};
+nHuman::CUSTOM_SKILL_ENUM cHumanActId::getCustomSkillId(u32 actNo, nHuman::JOB_ENUM job) {
+    if (job > nHuman::JOB_ID_NUM) {
+        return nHuman::CUSTOM_SKILL_ID_NONE;
+    }
+    const ACT_ID_TBL* tbl = getActIdJobTbl(job);
+    if (tbl == nullptr) {
+        return nHuman::CUSTOM_SKILL_ID_NONE;
+    }
+    for (int id = nHuman::CUSTOM_SKILL_ID_TOP; id <= nHuman::CUSTOM_SKILL_ID_NUM; id++) {
+        if (tbl->mActNo == actNo) {
+            return static_cast<nHuman::CUSTOM_SKILL_ENUM>(id);
+        }
+        tbl++;
+    }
+    return nHuman::CUSTOM_SKILL_ID_NONE;
 }
 
 nHuman::GROW_NORMAL_SKILL_ENUM cHumanActId::getNormalSkillId(u32 actNo, nHuman::JOB_ENUM job) {

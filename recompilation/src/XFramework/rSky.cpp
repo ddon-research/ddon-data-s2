@@ -17,11 +17,19 @@
 #define DDON_STUB(name)
 #endif
 
-void rSky::usage() {
+inline rSky::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSky::MyDTI rSky::DTI("rSky", &::cResource::DTI, 384ul, 0u, 0u);
+
+inline rStarCatalog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStarCatalog::MyDTI rStarCatalog::DTI("rStarCatalog", &::cResource::DTI, 128ul, 0u, 0u);
+
+MtObject* rSky::MyDTI::newInstance() const {
+    return new (16u) rSky;
 }
 
-const MtDTI& rSky::getDTI() const {
-    return rSky::DTI;
+void rSky::usage() {
 }
 
 rSky::~rSky() {
@@ -124,10 +132,6 @@ bool rSky::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rSky::getExt() const {
-    return "sky";
-}
-
 MtVector3 rSky::getRayleighScattering() const {
     MtVector3 rs;
     rs.pad_ = 0.0f;
@@ -142,24 +146,12 @@ MtVector3 rSky::getRayleighScattering() const {
     return rs;
 }
 
-inline rSky::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSky::MyDTI rSky::DTI("rSky", &::cResource::DTI, 384ul, 0u, 0u);
-
-MtObject* rSky::MyDTI::newInstance() const {
-    return new (16u) rSky;
-}
-
-const MtDTI& rStarCatalog::getDTI() const {
-    return rStarCatalog::DTI;
+MtObject* rStarCatalog::MyDTI::newInstance() const {
+    return new (16u) rStarCatalog;
 }
 
 rStarCatalog::~rStarCatalog() {
     MtMemoryAllocator::getAllocator(rStarCatalog::DTI)->memFree(static_cast<void*>(mpStarCatalog));
-}
-
-MT_CTSTR rStarCatalog::getExt() const {
-    return "stc";
 }
 
 bool rStarCatalog::load(MtStream& in) {
@@ -199,11 +191,19 @@ const rStarCatalog::StarData* rStarCatalog::getStarData(u32 index) const {
     return &mpStarCatalog[index];
 }
 
-inline rStarCatalog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSky::getDTI() const {
+    return rSky::DTI;
+}
 
-rStarCatalog::MyDTI rStarCatalog::DTI("rStarCatalog", &::cResource::DTI, 128ul, 0u, 0u);
+MT_CTSTR rSky::getExt() const {
+    return "sky";
+}
 
-MtObject* rStarCatalog::MyDTI::newInstance() const {
-    return new (16u) rStarCatalog;
+const MtDTI& rStarCatalog::getDTI() const {
+    return rStarCatalog::DTI;
+}
+
+MT_CTSTR rStarCatalog::getExt() const {
+    return "stc";
 }
 

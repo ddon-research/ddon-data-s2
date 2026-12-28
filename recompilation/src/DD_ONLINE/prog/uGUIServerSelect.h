@@ -483,13 +483,33 @@ inline void* uGUIServerSelectSMENUserver::operator new(size_t sz, void* p_addr) 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sMenu.h"
+
+inline void uGUIServerSelectBase::clearArray() {
+    mNameArray.deleteAll(true);
+}
 
 inline MtAllocator* uGUIServerSelectBase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::DTI);
 }
 
+inline u32 uGUIServerSelectBase::getServerId() {
+    const s32 select_server_pos = mList.getDetailPos();
+    return sMenu::getInstance()->getMenuServerList()->getServerId(select_server_pos);
+}
+
 inline void* uGUIServerSelectBase::operator new(size_t sz, u32 align) {
     return uGUIServerSelectBase::getAllocator()->memAlloc(sz, align, uGUIServerSelectBase::DTI.getID());
+}
+
+inline MtAllocator* uGUIServerSelectBase::cGUIMember::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::cGUIMember::DTI);
+}
+
+inline void uGUIServerSelectBase::cGUIMember::setPatern(uGUIServerSelectBase::PTN ptn) {
+    mPatern = ptn;
+    cGUIUtility::setCurrentFrame(mpInstAnim, static_cast<f32>(ptn), true);
 }
 
 inline void* uGUIServerSelectSMENUserver::operator new(size_t sz, u32 align) {

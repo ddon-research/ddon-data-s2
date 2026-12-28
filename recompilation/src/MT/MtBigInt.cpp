@@ -18,39 +18,6 @@ MtBigInt::MtBigInt(const MtBigInt& bi) {
     memcpy(mNumArray, bi.mNumArray, sizeof(mNumArray));
 }
 
-MtBigInt::operator unsigned int() const {
-    return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 0);
-}
-
-__attribute__((weak)) MtBigInt& MtBigInt::addBigInt(const MtBigInt& num) {
-    DDON_STUB("MtBigInt::addBigInt")
-    __builtin_unreachable();
-}
-
-MtBigInt& MtBigInt::subBigInt(const MtBigInt& num) {
-    if (this == &num) {
-        setZero();
-    } else {
-        u8 t0 = 0;
-        for (u32 i = 0; i < BI_ARRAY_MAX; i++) {
-            word t1 = mNumArray[i];
-            mNumArray[i] = t1 - num.mNumArray[i] - t0;
-            t0 = (mNumArray[i] > t1) | (mNumArray[i] == t1 ? t0 : 0);
-        }
-    }
-    return *this;
-}
-
-__attribute__((weak)) MtBigInt& MtBigInt::mulBigInt(const MtBigInt& num) {
-    DDON_STUB("MtBigInt::mulBigInt")
-    __builtin_unreachable();
-}
-
-__attribute__((weak)) MtBigInt& MtBigInt::divBigInt(const MtBigInt& num) {
-    DDON_STUB("MtBigInt::divBigInt")
-    __builtin_unreachable();
-}
-
 MtBigInt& MtBigInt::operator<<=(u32 shift_num) {
     u32 q = shift_num / BI_WORD_SIZE;
     u32 mod = shift_num % BI_WORD_SIZE;
@@ -71,6 +38,24 @@ MtBigInt& MtBigInt::operator<<=(u32 shift_num) {
     return *this;
 }
 
+__attribute__((weak)) void MtBigInt::getFromBuffer(const u8* in, u32 size) {
+    DDON_STUB("MtBigInt::getFromBuffer")
+    /* stub */
+}
+
+void MtBigInt::set2Buffer(u8* out, u32 size) const {
+    MtBigInt temp(*this);
+    out += size;
+    for (u32 i = 0; i < size; i++) {
+        *--out = (u8)temp.mNumArray[0];
+        temp >>= 8;
+    }
+}
+
+MtBigInt::operator unsigned int() const {
+    return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 0);
+}
+
 MtBigInt& MtBigInt::operator>>=(u32 shift_num) {
     u32 q = shift_num / BI_WORD_SIZE;
     u32 mod = shift_num % BI_WORD_SIZE;
@@ -89,19 +74,6 @@ MtBigInt& MtBigInt::operator>>=(u32 shift_num) {
         mNumArray[i] = 0;
     }
     return *this;
-}
-
-MtBigInt& MtBigInt::operator&=(const MtBigInt& num) {
-    for (u32 i = 0; i < BI_ARRAY_MAX; i++) {
-        mNumArray[i] &= num.mNumArray[i];
-    }
-    return *this;
-}
-
-MtBigInt MtBigInt::operator&(const MtBigInt& num) const {
-    MtBigInt res(*this);
-    res &= num;
-    return res;
 }
 
 __attribute__((weak)) void MtBigInt::square() {
@@ -177,14 +149,46 @@ u32 MtBigInt::getUsedBitSize() const {
     return v3_0 + (v1_0 * 64u);
 }
 
-__attribute__((weak)) void MtBigInt::getFromBuffer(const u8* in, u32 size) {
-    DDON_STUB("MtBigInt::getFromBuffer")
-    /* stub */
+__attribute__((weak)) MtBigInt& MtBigInt::addBigInt(const MtBigInt& num) {
+    DDON_STUB("MtBigInt::addBigInt")
+    __builtin_unreachable();
 }
 
-__attribute__((weak)) void MtBigInt::set2Buffer(u8* out, u32 size) const {
-    DDON_STUB("MtBigInt::set2Buffer")
-    /* stub */
+MtBigInt& MtBigInt::subBigInt(const MtBigInt& num) {
+    if (this == &num) {
+        setZero();
+    } else {
+        u8 t0 = 0;
+        for (u32 i = 0; i < BI_ARRAY_MAX; i++) {
+            word t1 = mNumArray[i];
+            mNumArray[i] = t1 - num.mNumArray[i] - t0;
+            t0 = (mNumArray[i] > t1) | (mNumArray[i] == t1 ? t0 : 0);
+        }
+    }
+    return *this;
+}
+
+__attribute__((weak)) MtBigInt& MtBigInt::mulBigInt(const MtBigInt& num) {
+    DDON_STUB("MtBigInt::mulBigInt")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) MtBigInt& MtBigInt::divBigInt(const MtBigInt& num) {
+    DDON_STUB("MtBigInt::divBigInt")
+    __builtin_unreachable();
+}
+
+MtBigInt& MtBigInt::operator&=(const MtBigInt& num) {
+    for (u32 i = 0; i < BI_ARRAY_MAX; i++) {
+        mNumArray[i] &= num.mNumArray[i];
+    }
+    return *this;
+}
+
+MtBigInt MtBigInt::operator&(const MtBigInt& num) const {
+    MtBigInt res(*this);
+    res &= num;
+    return res;
 }
 
 inline u32 MtBigInt::getUsedWordSize() const {

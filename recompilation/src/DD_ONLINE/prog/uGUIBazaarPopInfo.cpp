@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIBazaarPopInfo::getDTI() const {
-    return uGUIBazaarPopInfo::DTI;
+inline uGUIBazaarPopInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarPopInfo::MyDTI uGUIBazaarPopInfo::DTI("uGUIBazaarPopInfo", &::uGUIBase::DTI, 2272ul, 0u, 0u);
+
+MtObject* uGUIBazaarPopInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIBazaarPopInfo;
 }
 
 void* uGUIBazaarPopInfo::operator new(size_t sz, u32 align) {
@@ -75,6 +79,16 @@ void uGUIBazaarPopInfo::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopInfo::updateInit);
 }
 
+void uGUIBazaarPopInfo::updateInit() {
+    if (mIsBegin) {
+        setPlayingFlow(getFlow(6), true);
+        play(0.0f);
+        setVisible(true);
+        setDraw(true);
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarPopInfo::updateMove);
+    }
+}
+
 void uGUIBazaarPopInfo::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -87,24 +101,10 @@ void uGUIBazaarPopInfo::kill() {
 void uGUIBazaarPopInfo::updatePtr() {
 }
 
-void uGUIBazaarPopInfo::updateInit() {
-    if (mIsBegin) {
-        setPlayingFlow(getFlow(6), true);
-        play(0.0f);
-        setVisible(true);
-        setDraw(true);
-        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarPopInfo::updateMove);
-    }
-}
-
 void uGUIBazaarPopInfo::updateMove() {
 }
 
-inline uGUIBazaarPopInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarPopInfo::MyDTI uGUIBazaarPopInfo::DTI("uGUIBazaarPopInfo", &::uGUIBase::DTI, 2272ul, 0u, 0u);
-
-MtObject* uGUIBazaarPopInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIBazaarPopInfo;
+const MtDTI& uGUIBazaarPopInfo::getDTI() const {
+    return uGUIBazaarPopInfo::DTI;
 }
 

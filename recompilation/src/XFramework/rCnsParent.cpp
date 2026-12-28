@@ -12,15 +12,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsParent::getDTI() const {
-    return rCnsParent::DTI;
+inline rCnsParent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsParent::MyDTI rCnsParent::DTI("rCnsParent", &::rConstraint::DTI, 128ul, 0u, 0u);
+
+MtObject* rCnsParent::MyDTI::newInstance() const {
+    return new (16u) rCnsParent;
 }
 
 rCnsParent::~rCnsParent() {
-}
-
-MT_CTSTR rCnsParent::getExt() const {
-    return "par";
 }
 
 MtUI* rCnsParent::createUI(MtProperty& prop) {
@@ -53,11 +53,11 @@ bool rCnsParent::save(MtStream& out) {
     return false;
 }
 
-inline rCnsParent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCnsParent::getDTI() const {
+    return rCnsParent::DTI;
+}
 
-rCnsParent::MyDTI rCnsParent::DTI("rCnsParent", &::rConstraint::DTI, 128ul, 0u, 0u);
-
-MtObject* rCnsParent::MyDTI::newInstance() const {
-    return new (16u) rCnsParent;
+MT_CTSTR rCnsParent::getExt() const {
+    return "par";
 }
 

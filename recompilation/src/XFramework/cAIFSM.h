@@ -814,6 +814,14 @@ inline void* cAIFSMProcessContainer::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtObject* cAIFSM::getOwner() {
+    return mpOwner;
+}
+
+inline void cAIFSM::Core::setDefaultUpdateFunc(cAIUserProcessCallback::CALLBACK_FUNC f) {
+    mpDefaultUpdateFunc = f;
+}
+
 inline void cAIFSM::Core::ClusterDriveInfo::clear() {
     mIsUpdated = false;
     mConditionWaitFlag = 0;
@@ -831,6 +839,16 @@ inline void cAIFSM::Core::ClusterDriveInfo::clear() {
 inline cAIFSMCluster* cAIFSM::Core::ClusterWork::getCluster() {
     // unproven
     return mpCluster;
+}
+
+inline MtAllocator* cAIFSMData::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline MtAllocator* cAIFSMData::Core::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline void cAIFSM::operator delete(void* p_addr) {

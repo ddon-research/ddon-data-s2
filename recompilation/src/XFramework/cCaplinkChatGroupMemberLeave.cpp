@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ChatGroupMemberLeaveAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::ChatGroupMemberLeaveReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ChatGroupMemberLeaveReqCtx::getDTI() const {
-    return nCaplink::ChatGroupMemberLeaveReqCtx::DTI;
+nCaplink::ChatGroupMemberLeaveReqCtx::MyDTI nCaplink::ChatGroupMemberLeaveReqCtx::DTI("ChatGroupMemberLeaveReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::ChatGroupMemberLeaveReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatGroupMemberLeaveReqCtx;
 }
 
 void* nCaplink::ChatGroupMemberLeaveReqCtx::operator new(size_t sz, u32 align) {
@@ -119,14 +119,6 @@ void nCaplink::ChatGroupMemberLeaveReqCtx::request() {
     }
 }
 
-inline nCaplink::ChatGroupMemberLeaveReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ChatGroupMemberLeaveReqCtx::MyDTI nCaplink::ChatGroupMemberLeaveReqCtx::DTI("ChatGroupMemberLeaveReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::ChatGroupMemberLeaveReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ChatGroupMemberLeaveReqCtx;
-}
-
 void nCaplink::ChatGroupMemberLeaveReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -162,5 +154,13 @@ void nCaplink::ChatGroupMemberLeaveReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ChatGroupMemberLeaveReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ChatGroupMemberLeaveReqCtx::getDTI() const {
+    return nCaplink::ChatGroupMemberLeaveReqCtx::DTI;
+}
+
+void nCaplink::ChatGroupMemberLeaveAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

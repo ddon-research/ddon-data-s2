@@ -191,8 +191,29 @@ inline void* cZoneListenerEffectEFL::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cZoneListenerEffect::isHit() {
+    return mbHited;
+}
+
+inline u32 cZoneListenerEffectColor::getCorrectType() const {
+    // unproven
+    return mCorrectType;
+}
+
+inline bool cZoneListenerEffectColor::getUseMixColor() const {
+    return mUseMixColor;
+}
+
+inline bool cZoneListenerEffectColor::getUseSkyColor() const {
+    return mUseSkyColor;
+}
+
 inline void* cZoneListenerEffectColor::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cZoneListenerEffectColor::DTI)->memAlloc(sz, align, ::cZoneListenerEffectColor::DTI.::MtDTI::getID());
+}
+
+inline void cZoneListenerEffectColor::setCorrectType(u32 type) {
+    mCorrectType = type;
 }
 
 inline cZCEFLControl::cResourceSet* cZoneListenerEffectEFL::getResourceSet(u32 no) {

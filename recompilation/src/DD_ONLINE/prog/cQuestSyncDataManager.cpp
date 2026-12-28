@@ -28,8 +28,67 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestSyncDataManager::getDTI() const {
-    return cQuestSyncDataManager::DTI;
+inline cQuestSyncDataManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSyncDataManager::MyDTI cQuestSyncDataManager::DTI("cQuestSyncDataManager", &::MtObject::DTI, 64ul, 0u, 0u);
+
+MtObject* cQuestSyncDataManager::MyDTI::newInstance() const {
+    return new (16u) cQuestSyncDataManager;
+}
+
+bool cQuestSyncDataManager::isSuccessSync() {
+    if (mFlagNo == nNetSv::PARTY_SYNC_NUM) {
+        return false;
+    }
+    
+    u32 syncNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartySyncNum(mFlagNo);
+    u32 pawnNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyOnPawnMemberNum()
+        + static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyPreparePawnMemberNum();
+    if (mOnMemberNum != static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartySyncNum(mFlagNo)) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartySyncNum(mFlagNo) != 0) {
+            u32 num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.size()
+                - static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartySyncNum(mFlagNo);
+            if (pawnNum == syncNum) {
+                num = 0;
+            }
+            u32 gmdIdx = 0;
+            if (mFlagNo == nNetSv::PARTY_SYNC_01) {
+                if (mIsMyself) {
+                    gmdIdx = 0xd6;
+                } else {
+                    gmdIdx = 0xd7;
+                }
+            } else {
+                if (mIsMyself) {
+                    gmdIdx = 0xd8;
+                } else {
+                    gmdIdx = 0xd9;
+                }
+            }
+            if (num != 0 && !sQuestManagerExt::getInstance()->isAutoPartyProgress(mQuestScheduleId)) {
+                mMemberState.format("%d", num);
+                MT_CTSTR questName = sQuestManagerExt::getInstance()->getQuestName(sQuestManagerExt::getInstance()->getQuestId(mQuestScheduleId));
+                sQuestManagerExt::getInstance()->addSystemLog(
+                    static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), gmdIdx),
+                    sQuestManagerExt::getInstance()->getQuestId(mQuestScheduleId),
+                    "",
+                    mMemberState.ptr(),
+                    true,
+                    20,
+                    false);
+            }
+        }
+        mIsMyself = false;
+    }
+    mOnMemberNum = syncNum;
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPartySyncAll(mFlagNo);
+}
+
+bool cQuestSyncDataManager::checkFlagMyself() {
+    if (mFlagNo == nNetSv::PARTY_SYNC_NUM) {
+        return false;
+    }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPartySync(mFlagNo, -1);
 }
 
 void cQuestSyncDataManager::clear(bool IsLeaveParty) {
@@ -79,21 +138,13 @@ void cQuestSyncDataManager::offFlagMySelf() {
     }
 }
 
-__attribute__((weak)) void cQuestSyncDataManager::offFlagMySelfAll() {
-    DDON_STUB("cQuestSyncDataManager::offFlagMySelfAll")
-    /* stub */
-}
-
-__attribute__((weak)) bool cQuestSyncDataManager::isSuccessSync() {
-    DDON_STUB("cQuestSyncDataManager::isSuccessSync")
-    return {};
-}
-
-bool cQuestSyncDataManager::checkFlagMyself() {
-    if (mFlagNo == nNetSv::PARTY_SYNC_NUM) {
-        return false;
+void cQuestSyncDataManager::offFlagMySelfAll() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPartySync(nNetSv::PARTY_SYNC_01, sGame::getInstance()->getSelfMemberIndex())) {
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setIsPartySync(nNetSv::PARTY_SYNC_01, static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId(), false, true);
     }
-    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPartySync(mFlagNo, -1);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPartySync(nNetSv::PARTY_SYNC_02, sGame::getInstance()->getSelfMemberIndex())) {
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setIsPartySync(nNetSv::PARTY_SYNC_02, static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId(), false, true);
+    }
 }
 
 cQuestSyncDataManager::cQuestSyncDataManager() {
@@ -114,11 +165,7 @@ void cQuestSyncDataManager::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQuestScheduleId", static_cast<MtObject*>(&mQuestScheduleId), 0u, 0u);
 }
 
-inline cQuestSyncDataManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestSyncDataManager::MyDTI cQuestSyncDataManager::DTI("cQuestSyncDataManager", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* cQuestSyncDataManager::MyDTI::newInstance() const {
-    return new (16u) cQuestSyncDataManager;
+const MtDTI& cQuestSyncDataManager::getDTI() const {
+    return cQuestSyncDataManager::DTI;
 }
 

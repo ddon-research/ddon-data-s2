@@ -17,6 +17,7 @@ class MtDTI;
 class MtObject;
 class MtString;
 namespace nCaplink { class cNotifyAppInfo; }
+class sCaplinkManager;
 
 // Declarations
 namespace nCaplink { class NotifyAppListGetAns; }
@@ -38,6 +39,7 @@ using u64 = __uint64_t;
 namespace nCaplink {
     class NotifyAppListGetAns : public nCaplink::ContextListener
     {
+        friend class ::sCaplinkManager;
     public:
         NotifyAppListGetAns();
         virtual void init();  // vtable slot 6
@@ -150,6 +152,14 @@ inline nCaplink::NotifyAppListGetReqCtx::NotifyAppListGetReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "cCaplinkDataDef.h"
+
+inline u32 nCaplink::NotifyAppListGetAns::getNotifyAppCount() const {
+    return mNotifyAppInfoTbl.length();
+}
+
+inline nCaplink::cNotifyAppInfo* nCaplink::NotifyAppListGetAns::getNotifyAppInfo(s32 index) const {
+    return static_cast<nCaplink::cNotifyAppInfo*>(mNotifyAppInfoTbl.at(index));
+}
 
 __attribute__((used)) inline void nCaplink::NotifyAppListGetAns::init() {
     nCaplink::ContextListener::init();

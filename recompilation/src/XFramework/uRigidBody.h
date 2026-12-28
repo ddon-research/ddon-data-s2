@@ -217,6 +217,19 @@ inline void* uRigidBody::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline rRigidBody* uRigidBody::getRigidBodyResource() {
+    // unproven
+    return mRigidBodyResource;
+}
+
+inline void uRigidBody::remove_state(const uRigidBody::STATE state) {
+    mStatus &= ~(1u << state);
+}
+
+inline void uRigidBody::reset_motion_velocity() {
+    remove_state(STATE_ENABLE_PREVIOUS_RIGID_BODY_POSTURE);
+}
+
 inline void cuSoundPhysicsRigidBody::operator delete(void* address) {
     ::MtMemoryAllocator::getAllocator(::uRigidBody::DTI)->memFree(address);
 }

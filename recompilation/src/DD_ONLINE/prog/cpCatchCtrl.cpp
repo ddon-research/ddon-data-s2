@@ -21,6 +21,7 @@
 #include "cpInput.h"
 #include "cpInvincibleCtrl.h"
 #include "cpObjCollision.h"
+#include "cpOmComponent.h"
 #include "cpScrCollision.h"
 #include "cpStateManager.h"
 #include "../../generated/shared/nCatch.h"
@@ -82,38 +83,34 @@ static const CATCH_PARAM catchParamTbl[10] = {
     {4159, 4161, 16400, 4164, 4164},
 };
 
-const MtDTI& cCatchInfo::getDTI() const {
-    return cCatchInfo::DTI;
-}
-
-cCatchInfo::~cCatchInfo() {
-}
-
 inline cCatchInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCatchInfo::MyDTI cCatchInfo::DTI("cCatchInfo", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cCatchInfo::MyDTI::newInstance() const {
-    return new (16u) cCatchInfo;
-}
-
-const MtDTI& cCaughtInfo::getDTI() const {
-    return cCaughtInfo::DTI;
-}
-
-cCaughtInfo::~cCaughtInfo() {
-}
 
 inline cCaughtInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCaughtInfo::MyDTI cCaughtInfo::DTI("cCaughtInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
+inline cpCatchCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpCatchCtrl::MyDTI cpCatchCtrl::DTI("cpCatchCtrl", &::cpComponent::DTI, 240ul, 0u, 0u);
+
+MtObject* cCatchInfo::MyDTI::newInstance() const {
+    return new (16u) cCatchInfo;
+}
+
+cCatchInfo::~cCatchInfo() {
+}
+
 MtObject* cCaughtInfo::MyDTI::newInstance() const {
     return new (16u) cCaughtInfo;
 }
 
-const MtDTI& cpCatchCtrl::getDTI() const {
-    return cpCatchCtrl::DTI;
+cCaughtInfo::~cCaughtInfo() {
+}
+
+MtObject* cpCatchCtrl::MyDTI::newInstance() const {
+    return new (16u) cpCatchCtrl;
 }
 
 void* cpCatchCtrl::operator new(size_t sz, u32 align) {
@@ -141,11 +138,6 @@ cpCatchCtrl::~cpCatchCtrl() {
     }
     mpCaughtInfoParam->release();
     mpCaughtInfoParam = nullptr;
-}
-
-void cpCatchCtrl::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
 void cpCatchCtrl::setResource(rCatchInfoParam* pRes) {
@@ -186,15 +178,37 @@ void cpCatchCtrl::setup() {
     mBeardownEffectiveTimer = 0.0f;
 }
 
-void cpCatchCtrl::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
-        return;
+u32 cpCatchCtrl::callbackGetCatchAction() {
+    u32 ActNo = static_cast<u32>(-1);
+    if (mpModel->getActMgrPtr() == nullptr || !mActive) {
+        return ActNo;
     }
-    if (mpModel->isEnable()) {
-        return;
+    cpHpDamageCtrl* pHpDmgCtrl = mpModel->getHpDamageCtrlPtr();
+    if (pHpDmgCtrl != nullptr) {
+        if (pHpDmgCtrl->isRequestDie() || mpModel->isDead()) {
+            mCatchActionReq = static_cast<u32>(-1);
+            mCaughtActionReq = static_cast<u32>(-1);
+            return ActNo;
+        }
     }
-    mpModel = nullptr;
+    if (mpModel->getStateActionPtr() != nullptr && mpModel->getStateActionPtr()->getStateNo() == 261) {
+        return ActNo;
+    }
+    if (mCatchActionReq != static_cast<u32>(-1) && mCaughtActionReq != static_cast<u32>(-1)) {
+        cContextInterface& pCtx = mpModel->mContextInterface;
+        if ((pCtx.getCatchType() & 0x7f) != nCatch::CATCH_TYPE_NOTHING) {
+            mCatchActionReq = static_cast<u32>(-1);
+        } else {
+            mCaughtActionReq = static_cast<u32>(-1);
+        }
+    }
+    ActNo = mCatchActionReq;
+    if (mCaughtActionReq != static_cast<u32>(-1)) {
+        ActNo = mCaughtActionReq;
+    }
+    mCatchActionReq = static_cast<u32>(-1);
+    mCaughtActionReq = static_cast<u32>(-1);
+    return ActNo;
 }
 
 void cpCatchCtrl::setupContextCatchCtrl(bool recvFlag) {
@@ -216,6 +230,17 @@ void cpCatchCtrl::setupContextCatchCtrl(bool recvFlag) {
         mCaughtInfo.mCatchUid = cContextInterface::getCatchTargetUID(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter);
         mCaughtInfo.mJointNo = cContextInterface::getCatchJointNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter);
     }
+}
+
+void cpCatchCtrl::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
 }
 
 void cpCatchCtrl::callbackCatchHit(cHitInfo* pHitInfo) {
@@ -246,120 +271,225 @@ void cpCatchCtrl::callbackCatchHit(cHitInfo* pHitInfo) {
     }
 }
 
-bool cpCatchCtrl::isCatch(u8 catchType) {
-    // Approximate from the ELF
-    uDDOModel* v0_1 = mpModel;
-    if (catchType != 10) {
-        if (v0_1 != nullptr) {
-            if (v0_1->isEnable()) {
-                if ((v0_1->mUnitId & 1026u) != 0) {
-                    if ((v0_1->mObjStatus & 1ul) != 0) {
-                        if ((v0_1->mObjStatus & 0x1000200ul) == 0) {
-                            return false;
-                        } else {
-                            goto region_4546da;
-                        }
-                    } else {
-                        return false;
-                    }
-                }
-            } else {
-                goto region_4546da;
-            }
-        } else {
-            goto region_4547e0;
-        }
+bool cpCatchCtrl::catchHitGroupPlayer(cHitInfo* pHitInfo, uDDOModel* pAtk, const cAttackParam* pAtkParam) {
+    if (pHitInfo == nullptr || pAtk == nullptr) {
+        return false;
     }
-    if (v0_1 == nullptr) {
-        goto region_4547e0;
+    if (!pAtk->isEnable()) {
+        return false;
     }
-    region_4546da:;
-    uDDOModel* v2_4;
-    if (v0_1->isEnable()) {
-        if (v0_1->mIsEnemy) {
-            if (static_cast<uEnemy*>(v0_1)->isHangedEnemy()) {
-                return false;
-            }
-            v2_4 = mpModel;
-        } else {
-            v2_4 = v0_1;
-        }
-    } else {
-        v2_4 = v0_1;
+    if (pAtkParam == nullptr) {
+        return false;
     }
-    uDDOModel* v3_4;
-    if (v2_4 != nullptr) {
-        if (v2_4->isEnable()) {
-            if (v2_4->isDead()) {
-                return false;
-            } else {
-                if (mpModel == nullptr) {
-                    goto region_4547e0;
-                } else {
-                    v3_4 = mpModel;
-                }
-            }
-        } else {
-            v3_4 = v2_4;
-        }
-    } else {
-        goto region_4547e0;
+    if (!mpModel->isMaster()) {
+        return false;
     }
-    uDDOModel* v4_4;
-    if (v3_4->getInvincibleCtrlPtr() != nullptr) {
-        if (v3_4->getInvincibleCtrlPtr()->isInvTypeActive(nObjCollision::INV_TYPE_NO_DAMAGE)) {
+    if (pAtk->getTarget() != mpModel) {
+        return false;
+    }
+    if ((pAtkParam->mCatchFlag2 & 0x2) != 0) {
+        if (!mpModel->isObjStatus(512)) {
             return false;
         }
-        v4_4 = mpModel;
-    } else {
-        v4_4 = v3_4;
     }
-    if (v4_4 != nullptr) {
-        if (v4_4->isEnable()) {
-            if (v4_4->isAbnormalConditionActive(4109u)) {
+    if ((pAtkParam->mCatchFlag2 & 0x4) != 0) {
+        if (mpModel->isObjStatus(2)) {
+            return false;
+        }
+    }
+    cCatchInfoParam* prCip = nullptr;
+    if (pAtk->getCatchCtrlPtr() != nullptr) {
+        prCip = pAtk->getCatchCtrlPtr()->getCatchInfoParam(pAtkParam->mCatchType);
+    }
+    if (prCip == nullptr) {
+        return false;
+    }
+    if (mCaughtInfo.mCatchType != 0) {
+        return false;
+    }
+    if (!isCatch(static_cast<u8>(prCip->mCatchType))) {
+        return false;
+    }
+    cContextInterface& pCtx = pAtk->mContextInterface;
+    if (pAtk->getCatchCtrlPtr() != nullptr) {
+        if (pAtk->getCatchCtrlPtr()->mCatchInfo.mCatchType != 0) {
+            return false;
+        }
+        if (pAtk->getCatchCtrlPtr()->mCaughtInfo.mCatchType != 0) {
+            return false;
+        }
+    }
+    pAtk->setTarget(mpModel);
+    pCtx.setIsCatchHit();
+    pCtx.setCatchType(static_cast<u8>(prCip->mCatchType));
+    pCtx.setCatchTargetUID(mpModel->getUnitParam());
+    pCtx.setCatchJointNo(static_cast<u8>(prCip->mConstJointNo));
+    pCtx.setCatchHitPos(pHitInfo->mHitPos);
+    if (checkClutched(static_cast<u8>(prCip->mCatchType), *pAtk, pHitInfo->mHitPos)) {
+        setClutched(static_cast<u8>(prCip->mCatchType), pAtk->getUnitParam(), static_cast<u8>(prCip->mConstJointNo));
+    }
+    return true;
+}
+
+bool cpCatchCtrl::catchHitGroupOther(cHitInfo* pHitInfo, uDDOModel* pAtk, const cAttackParam* pAtkParam) {
+    if (!pHitInfo || !pAtk || !pAtkParam || !pAtk->isEnable()) {
+        return false;
+    }
+    if (!pAtk->isMaster()) {
+        return false;
+    }
+    if ((pAtkParam->mCatchFlag2 & 0x2) != 0) {
+        if (!mpModel->isObjStatus(512)) {
+            return false;
+        }
+    }
+    if ((pAtkParam->mCatchFlag2 & 0x4) != 0) {
+        if (mpModel->isObjStatus(2)) {
+            return false;
+        }
+    }
+    if (pAtk->getCatchCtrlPtr() == nullptr) {
+        return false;
+    }
+    cCatchInfoParam* prCip = pAtk->getCatchCtrlPtr()->getCatchInfoParam(pAtkParam->mCatchType);
+    if (prCip == nullptr) {
+        return false;
+    }
+    if (mCaughtInfo.mCatchType != 0) {
+        return false;
+    }
+    if (!isCatch(static_cast<u8>(prCip->mCatchType))) {
+        return false;
+    }
+    cContextInterface& pCtx = pAtk->mContextInterface;
+    if (pAtk->getCatchCtrlPtr() != nullptr) {
+        if (pAtk->getCatchCtrlPtr()->mCatchInfo.mCatchType != 0) {
+            return false;
+        }
+        if (pAtk->getCatchCtrlPtr()->mCaughtInfo.mCatchType != 0) {
+            return false;
+        }
+    }
+    pAtk->setTarget(mpModel);
+    pCtx.setIsCatchHit();
+    pCtx.setCatchType(static_cast<u8>(prCip->mCatchType));
+    pCtx.setCatchTargetUID(mpModel->getUnitParam());
+    pCtx.setCatchJointNo(static_cast<u8>(prCip->mConstJointNo));
+    pCtx.setCatchHitPos(pHitInfo->mHitPos);
+    return true;
+}
+
+bool cpCatchCtrl::isCatch(u8 catchType) {
+    if (catchType != 10) {
+        if (mpModel != nullptr && mpModel->isEnable() && (mpModel->isEnemy() || mpModel->isHumanEnemy())) {
+            u64 ost = mpModel->getObjStatus();
+            if ((ost & 1ul) == 0 || (ost & 0x1000200ul) == 0) {
                 return false;
-            } else {
-                if (mpModel->isAbnormalConditionActive(4107u)) {
-                    return false;
-                } else {
-                    if (mpModel->isAbnormalConditionActive(4106u)) {
-                        return false;
-                    } else {
-                        if (mpModel->isAbnormalConditionActive(4126u)) {
-                            return false;
-                        }
-                    }
-                }
             }
         }
     }
-    region_4547e0:;
-    cCaughtInfoParam* v8_0;
-    if (mpCaughtInfoParam == nullptr) {
-        v8_0 = nullptr;
-    } else {
-        u32 v6_9 = mpCaughtInfoParam->getDataNum();
-        if (v6_9 == 0) {
-            v8_0 = nullptr;
-        } else {
-            for (unsigned int i6_2 = 0;;) {
-                cCaughtInfoParam* t0 = mpCaughtInfoParam->getData(i6_2);
-                if (t0 != nullptr) {
-                    if (t0->mCatchType == catchType) {
-                        v8_0 = t0;
-                        break;
-                    }
-                }
-                if ((i6_2 + 1u) < v6_9) {
-                    i6_2 += 1u;
-                } else {
-                    v8_0 = nullptr;
+    if (mpModel != nullptr && mpModel->isEnable() && mpModel->isEnemy()) {
+        if (static_cast<uEnemy*>(mpModel)->isHangedEnemy()) {
+            return false;
+        }
+    }
+    if (mpModel != nullptr && mpModel->isEnable()) {
+        if (mpModel->isDead()) {
+            return false;
+        }
+    }
+    if (mpModel != nullptr && mpModel->getInvincibleCtrlPtr() != nullptr) {
+        if (mpModel->getInvincibleCtrlPtr()->isInvTypeActive(nObjCollision::INV_TYPE_NO_DAMAGE)) {
+            return false;
+        }
+    }
+    if (mpModel != nullptr && mpModel->isEnable()) {
+        if (mpModel->isAbnormalConditionActive(4109u) || mpModel->isAbnormalConditionActive(4107u) || mpModel->isAbnormalConditionActive(4106u) || mpModel->isAbnormalConditionActive(4126u)) {
+            return false;
+        }
+    }
+    return getCaughtInfoParam(catchType) != nullptr;
+}
+
+bool cpCatchCtrl::checkClutched(u8 catchType, uDDOModel& Catcher, MtVector3& hitPos) {
+    bool result = false;
+    do {
+    if (mpModel != nullptr && mpModel->isEnable()) {
+        if (!mpModel->isMaster()) {
+            break;
+        }
+        cpHpDamageCtrl* pHpDmgCtrl = mpModel->getHpDamageCtrlPtr();
+        if (pHpDmgCtrl != nullptr) {
+            if (pHpDmgCtrl->isRequestDie() || mpModel->isDead()) {
+                break;
+            }
+        }
+        if (mpModel->isOmModel()) {
+            cpActionManager* pc_act = mpModel->getActMgrPtr();
+            if (pc_act != nullptr && pc_act->getActionNo() != 1) {
+                break;
+            }
+        }
+        cpCatchCtrl* pCatchCtrl = Catcher.getCatchCtrlPtr();
+        if (pCatchCtrl != nullptr) {
+            cCatchInfoParam* prCip = pCatchCtrl->getCatchInfoParam(catchType);
+            if (prCip != nullptr && prCip->mIsCheckSlaveDist) {
+                MtVector3 dist = hitPos - mpModel->getWorldPos();
+                if (dist.length() > prCip->mCheckSlaveDist) {
                     break;
                 }
             }
         }
     }
-    return v8_0 != nullptr;
+    if (mCaughtInfo.getCatchType() == nCatch::CATCH_TYPE_NOTHING) {
+        bool isExist = mCaughtInfo.getCatchUid() != Catcher.getUnitParam();
+        result = isExist;
+    }
+    } while (false);
+    return result;
+}
+
+void cpCatchCtrl::setClutched(u8 catchType, u32 uniqId, u8 jointNo) {
+    mCaughtInfo.setCatchType(catchType & 0x7f);
+    mCaughtInfo.setCatchUid(uniqId);
+    mCaughtInfo.setCatchJointNo(jointNo);
+    if (mpModel != nullptr && mpModel->isEnable()) {
+        if (mCatchInfo.mCatchType != 0) {
+            forceCancel();
+            cContextInterface& pCtx = mpModel->mContextInterface;
+            pCtx.setCatchType(catchType | 0x80);
+            pCtx.setCatchTargetUID(uniqId);
+            pCtx.setCatchJointNo(jointNo);
+        }
+        mCatchType = catchType & 0x7f;
+        if (mpModel->isMaster()) {
+            mCaughtActionReq = 0xFFFFFFFF;
+            if (!mpModel->mIsCharacter) {
+                cContextInterface& pCtx = mpModel->mContextInterface;
+                pCtx.setIsCaughtResult();
+                pCtx.setCatchType(catchType | 0x80);
+                pCtx.setCatchTargetUID(uniqId);
+                pCtx.setCatchJointNo(jointNo);
+                return;
+            }
+            if (mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_CONST, nullptr, false)) {
+                if (mpCaughtInfoParam != nullptr && mCatchType < nCatch::CATCH_TYPE_NUM) {
+                    cCaughtInfoParam* pCaip = getCaughtInfoParam(mCatchType);
+                    if (pCaip != nullptr) {
+                        if (pCaip->mCaughtActionTblNo < 8) {
+                            mCaughtActionReq = caughtParamTbl[pCaip->mCaughtActionTblNo].getActNoStart();
+                        } else {
+                            mCaughtActionReq = 0xFFFFFFFF;
+                        }
+                    }
+                }
+                cContextInterface& pCtx = mpModel->mContextInterface;
+                pCtx.setCatchType(catchType | 0x80);
+                pCtx.setCatchTargetUID(uniqId);
+                pCtx.setCatchJointNo(jointNo);
+            }
+        }
+    }
 }
 
 f32 cpCatchCtrl::getCatchLoopTimer() {
@@ -445,13 +575,99 @@ void cpCatchCtrl::updateLeverGacha() {
     }
 }
 
+void cpCatchCtrl::forceCancel() {
+    if (mCatchInfo.mCatchType == 0) {
+        return;
+    }
+    mpModel->setTarget(static_cast<uDDOModel*>(nullptr));
+    mCatchType = 0;
+    mCatchInfo.mCatchType = 0;
+    mCatchInfo.mReleaseType = 0;
+    mCatchInfo.mCatchUid = 0;
+    mCatchInfo.mJointNo = 0xFF;
+    mCatchInfo.mHitPos.x = MtVector3::Zero.x;
+    mCatchInfo.mHitPos.y = MtVector3::Zero.y;
+    mCatchInfo.mHitPos.z = MtVector3::Zero.z;
+    mCatchInfo.mHitPos.pad_ = 0.0f;
+    uDDOModel* t0 = mpModel;
+    cContextInterface::setCatchType(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, static_cast<u8>(0));
+    cContextInterface::setCatchTargetUID(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCatchInfo.getCatchUid());
+    cContextInterface::setCatchJointNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCatchInfo.mJointNo);
+}
+
+bool cpCatchCtrl::checkCaught() {
+    uDDOModel* pCatch = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(mCaughtInfo.getCatchUid()));
+    if (pCatch != nullptr) {
+        if (pCatch->isEnable()) {
+            if (pCatch->getStateActionPtr() != nullptr) {
+                s32 state = pCatch->getStateActionPtr()->getStateNo();
+                if (state != 262) {
+                    if (state == 264) {
+                        if (pCatch->getCatchCtrlPtr() != nullptr) {
+                            return pCatch->getCatchCtrlPtr()->mCatchInfo.getCatchUid() == mpModel->mUnitParam;
+                        }
+                    }
+                } else {
+                    if (pCatch->getCatchCtrlPtr() != nullptr) {
+                        return pCatch->getCatchCtrlPtr()->mCatchInfo.getCatchUid() == mpModel->mUnitParam;
+                    }
+                }
+                return false;
+            }
+        }
+    }
+    return false;
+}
+
+void cpCatchCtrl::setCaught() {
+    if (mpModel->isMaster() && mpModel->getActMgrPtr()->checkPriority(nAction::PRIO_DMG_CONST, nullptr, false)) {
+        callbackSetCaught();
+        cCaughtInfoParam* pCaip = getCaughtInfoParam(mCaughtInfo.getCatchType());
+        if (pCaip != nullptr) {
+            if (pCaip->mCaughtActionTblNo < 8 && mpModel->isCharacter()) {
+                mCaughtActionReq = caughtParamTbl[pCaip->mCaughtActionTblNo].getActNoSuccess();
+            } else {
+                mCaughtActionReq = static_cast<u32>(-1);
+            }
+        }
+        cContextInterface& pCtx = mpModel->getContextInterface();
+        pCtx.setCatchType(mCaughtInfo.getCatchType() | 0x80);
+        pCtx.setCatchTargetUID(mCaughtInfo.getCatchUid());
+        pCtx.setCatchJointNo(mCaughtInfo.getCatchJointNo());
+    }
+}
+
 bool cpCatchCtrl::checkCatch(u8 catchType, u32 uniqId) {
     return mCaughtInfo.mCatchUid == uniqId;
 }
 
-__attribute__((weak)) void cpCatchCtrl::setCatch(u8 catchType, u32 uniqId) {
-    DDON_STUB("cpCatchCtrl::setCatch")
-    /* stub */
+void cpCatchCtrl::setCatch(u8 catchType, u32 uniqId) {
+    if (mpModel != nullptr && mpModel->isEnable()) {
+        cpHpDamageCtrl* pHpDmgCtrl = mpModel->getHpDamageCtrlPtr();
+        if (pHpDmgCtrl != nullptr) {
+            if (pHpDmgCtrl->isRequestDie() || mpModel->isDead()) {
+                return;
+            }
+        }
+    }
+    mCatchType = catchType;
+    cCatchInfoParam* prCip = getCatchInfoParam(catchType);
+    u8 jointNo = prCip != nullptr ? prCip->mConstJointNo : 0xff;
+    mCatchInfo.setCatchType(catchType);
+    mCatchInfo.setCatchUid(uniqId);
+    mCatchInfo.setCatchJointNo(jointNo);
+    if (mpModel != nullptr && mpModel->isEnable() && mpModel->isMaster() && prCip != nullptr) {
+        mCatchActionReq = -1;
+        if (prCip->mCatchActionTblNo < sizeof(catchParamTbl) / sizeof(catchParamTbl[0])) {
+            mCatchActionReq = catchParamTbl[prCip->mCatchActionTblNo].getActNoSuccess();
+        } else {
+            mCaughtActionReq = -1;
+        }
+        cContextInterface& pCtx = mpModel->getContextInterface();
+        pCtx.setCatchType(catchType);
+        pCtx.setCatchTargetUID(uniqId);
+        pCtx.setCatchJointNo(jointNo);
+    }
 }
 
 void cpCatchCtrl::setFailed() {
@@ -556,127 +772,73 @@ void cpCatchCtrl::setCancel() {
     }
 }
 
-void cpCatchCtrl::forceCancel() {
-    if (mCatchInfo.mCatchType == 0) {
-        return;
-    }
-    mpModel->setTarget(static_cast<uDDOModel*>(nullptr));
-    mCatchType = 0;
-    mCatchInfo.mCatchType = 0;
-    mCatchInfo.mReleaseType = 0;
-    mCatchInfo.mCatchUid = 0;
-    mCatchInfo.mJointNo = 0xFF;
-    mCatchInfo.mHitPos.x = MtVector3::Zero.x;
-    mCatchInfo.mHitPos.y = MtVector3::Zero.y;
-    mCatchInfo.mHitPos.z = MtVector3::Zero.z;
-    mCatchInfo.mHitPos.pad_ = 0.0f;
-    uDDOModel* t0 = mpModel;
-    cContextInterface::setCatchType(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, static_cast<u8>(0));
-    cContextInterface::setCatchTargetUID(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCatchInfo.getCatchUid());
-    cContextInterface::setCatchJointNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCatchInfo.mJointNo);
-}
-
-__attribute__((weak)) bool cpCatchCtrl::checkClutched(u8 catchType, uDDOModel& Catcher, MtVector3& hitPos) {
-    DDON_STUB("cpCatchCtrl::checkClutched")
-    return {};
-}
-
-__attribute__((weak)) void cpCatchCtrl::setClutched(u8 catchType, u32 uniqId, u8 jointNo) {
-    DDON_STUB("cpCatchCtrl::setClutched")
-    /* stub */
-}
-
-bool cpCatchCtrl::checkCaught() {
-    uDDOModel* pCatch = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(mCaughtInfo.getCatchUid()));
-    if (pCatch != nullptr) {
-        if (pCatch->isEnable()) {
-            if (pCatch->getStateActionPtr() != nullptr) {
-                s32 state = pCatch->getStateActionPtr()->getStateNo();
-                if (state != 262) {
-                    if (state == 264) {
-                        if (pCatch->getCatchCtrlPtr() != nullptr) {
-                            return pCatch->getCatchCtrlPtr()->mCatchInfo.getCatchUid() == mpModel->mUnitParam;
-                        }
-                    }
-                } else {
-                    if (pCatch->getCatchCtrlPtr() != nullptr) {
-                        return pCatch->getCatchCtrlPtr()->mCatchInfo.getCatchUid() == mpModel->mUnitParam;
-                    }
-                }
-                return false;
-            }
-        }
-    }
-    return false;
-}
-
-__attribute__((weak)) void cpCatchCtrl::setCaught() {
-    DDON_STUB("cpCatchCtrl::setCaught")
-    /* stub */
-}
-
 __attribute__((weak)) bool cpCatchCtrl::checkEscape() {
     DDON_STUB("cpCatchCtrl::checkEscape")
     return {};
 }
 
-__attribute__((weak)) void cpCatchCtrl::setEscape() {
-    DDON_STUB("cpCatchCtrl::setEscape")
-    /* stub */
-}
-
-void cpCatchCtrl::forceEscape() {
-    if (mCaughtInfo.mCatchType == 0) {
-        return;
+void cpCatchCtrl::setEscape() {
+    bool isSendCatchInfo = false;
+    u8 escapeType = mCaughtInfo.getEscapeType();
+    u8 catchType = mCaughtInfo.mCatchType;
+    if (escapeType != nCatch::ESCAPE_TYPE_NOTHING) {
+        if (escapeType == nCatch::ESCAPE_TYPE_ERASE) {
+            releaseConstrain();
+        }
+        mCaughtInfo.reset();
+        isSendCatchInfo = true;
     }
-    mCaughtInfo.mCatchType = 0;
-    mCaughtInfo.mEscapeType = 0;
-    mCaughtInfo.mCatchUid = 0;
-    mCaughtInfo.mJointNo = 0xFF;
-    mCaughtInfo.mHitPos.x = MtVector3::Zero.x;
-    mCaughtInfo.mHitPos.y = MtVector3::Zero.y;
-    mCaughtInfo.mHitPos.z = MtVector3::Zero.z;
-    mCaughtInfo.mHitPos.pad_ = 0.0f;
-    mCatchType = 0;
-    uDDOModel* t0 = mpModel;
-    cContextInterface::setCatchType(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, static_cast<u8>(0));
-    cContextInterface::setCatchTargetUID(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.getCatchUid());
-    cContextInterface::setCatchJointNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.mJointNo);
-}
-
-void cpCatchCtrl::disconnectEscape() {
-    if (mCaughtInfo.mCatchType == 0) {
-        return;
+    if (isSendCatchInfo) {
+        cContextInterface& pCtx = mpModel->getContextInterface();
+        pCtx.setIsCaughtResult();
+        pCtx.setCatchType(mCaughtInfo.mCatchType);
+        pCtx.setCatchTargetUID(mCaughtInfo.getCatchUid());
+        pCtx.setCatchJointNo(mCaughtInfo.mJointNo);
     }
-    mCaughtInfo.mCatchType = 0;
-    mCaughtInfo.mEscapeType = 0;
-    mCaughtInfo.mCatchUid = 0;
-    mCaughtInfo.mJointNo = 0xFF;
-    mCaughtInfo.mHitPos.x = MtVector3::Zero.x;
-    mCaughtInfo.mHitPos.y = MtVector3::Zero.y;
-    mCaughtInfo.mHitPos.z = MtVector3::Zero.z;
-    mCaughtInfo.mHitPos.pad_ = 0.0f;
-    mCatchType = 0;
-    uDDOModel* t0 = mpModel;
-    cContextInterface::setIsCaughtResult(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter);
-    cContextInterface::setCatchType(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.mCatchType);
-    cContextInterface::setCatchTargetUID(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.getCatchUid());
-    cContextInterface::setCatchJointNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.mJointNo);
-}
-
-void cpCatchCtrl::setDispCheck() {
-    if (mpModel->isMaster()) {
-        return;
+    mCaughtActionReq = 0xFFFFFFFF;
+    cCaughtInfoParam* prCip = getCaughtInfoParam(catchType);
+    if (prCip != nullptr) {
+        if (prCip->mCaughtActionTblNo < 8) {
+            if (escapeType == nCatch::ESCAPE_TYPE_ESCAPE) {
+                mCaughtActionReq = caughtParamTbl[prCip->mCaughtActionTblNo].getActNoEscape();
+            } else {
+                mCaughtActionReq = caughtParamTbl[prCip->mCaughtActionTblNo].getActNoCancel();
+            }
+        } else {
+            mCaughtActionReq = 0xFFFFFFFF;
+        }
     }
-    if (sContextManager::getInstance()->getContextInstFromUniqueId(mCatchInfo.getCatchUid()) != nullptr) {
-        return;
+    if (mpModel->isEnemy() || mpModel->isHumanEnemy()) {
+        bool isSleep = mpModel->isAbnormalConditionActive(nObjCondition::OCD_BAD_SLEEP);
+        bool isFaint = mpModel->isAbnormalConditionActive(nObjCondition::OCD_BAD_FAINT);
+        if (isSleep || isFaint) {
+            u32 ActNo = 0xFFFFFFFF;
+            if (mpModel->isEnemy()) {
+                switch (static_cast<uEnemy*>(mpModel)->getDownDir()) {
+                case nEnemy::DOWN_DIR_UTSUBUSE:
+                    ActNo = 8234;
+                    break;
+                case nEnemy::DOWN_DIR_AOMUKE:
+                    ActNo = 8235;
+                    break;
+                case nEnemy::DOWN_DIR_LEFT:
+                    ActNo = 8237;
+                    break;
+                case nEnemy::DOWN_DIR_RIGHT:
+                    ActNo = 8236;
+                    break;
+                default:
+                    ActNo = 8235;
+                    break;
+                }
+            }
+            if (mpModel->isHumanEnemy()) {
+                ActNo = nHuman::ACT_DOWN;
+            }
+            mCaughtActionReq = ActNo;
+        }
     }
-    mpModel->mDDOModelFlag = mpModel->mDDOModelFlag & 0xFFFFFFFEu;
-}
-
-__attribute__((weak)) void cpCatchCtrl::setConstrain() {
-    DDON_STUB("cpCatchCtrl::setConstrain")
-    /* stub */
+    mCatchType = nCatch::CATCH_TYPE_NOTHING;
 }
 
 void cpCatchCtrl::releaseConstrain() {
@@ -728,14 +890,141 @@ void cpCatchCtrl::releaseConstrain() {
     }
 }
 
-__attribute__((weak)) void cpCatchCtrl::throwOm() {
-    DDON_STUB("cpCatchCtrl::throwOm")
-    /* stub */
+void cpCatchCtrl::forceEscape() {
+    if (mCaughtInfo.mCatchType == 0) {
+        return;
+    }
+    mCaughtInfo.mCatchType = 0;
+    mCaughtInfo.mEscapeType = 0;
+    mCaughtInfo.mCatchUid = 0;
+    mCaughtInfo.mJointNo = 0xFF;
+    mCaughtInfo.mHitPos.x = MtVector3::Zero.x;
+    mCaughtInfo.mHitPos.y = MtVector3::Zero.y;
+    mCaughtInfo.mHitPos.z = MtVector3::Zero.z;
+    mCaughtInfo.mHitPos.pad_ = 0.0f;
+    mCatchType = 0;
+    uDDOModel* t0 = mpModel;
+    cContextInterface::setCatchType(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, static_cast<u8>(0));
+    cContextInterface::setCatchTargetUID(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.getCatchUid());
+    cContextInterface::setCatchJointNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.mJointNo);
 }
 
-__attribute__((weak)) void cpCatchCtrl::putOm() {
-    DDON_STUB("cpCatchCtrl::putOm")
-    /* stub */
+void cpCatchCtrl::disconnectEscape() {
+    if (mCaughtInfo.mCatchType == 0) {
+        return;
+    }
+    mCaughtInfo.mCatchType = 0;
+    mCaughtInfo.mEscapeType = 0;
+    mCaughtInfo.mCatchUid = 0;
+    mCaughtInfo.mJointNo = 0xFF;
+    mCaughtInfo.mHitPos.x = MtVector3::Zero.x;
+    mCaughtInfo.mHitPos.y = MtVector3::Zero.y;
+    mCaughtInfo.mHitPos.z = MtVector3::Zero.z;
+    mCaughtInfo.mHitPos.pad_ = 0.0f;
+    mCatchType = 0;
+    uDDOModel* t0 = mpModel;
+    cContextInterface::setIsCaughtResult(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter);
+    cContextInterface::setCatchType(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.mCatchType);
+    cContextInterface::setCatchTargetUID(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.getCatchUid());
+    cContextInterface::setCatchJointNo(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter, mCaughtInfo.mJointNo);
+}
+
+void cpCatchCtrl::setConstrain() {
+    uDDOModel* pCatch = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(mCaughtInfo.getCatchUid()));
+    if (pCatch != nullptr && pCatch->isEnable() && pCatch->getCatchCtrlPtr() != nullptr) {
+        cCatchInfoParam* pCip = pCatch->getCatchCtrlPtr()->getCatchInfoParam(mCaughtInfo.mCatchType);
+        if (pCip != nullptr && pCip->mIsConst) {
+            cCaughtInfoParam* pCaip = getCaughtInfoParam(mCaughtInfo.mCatchType);
+            if (pCip->mRevAdjust && !mpModel->getScrCollisionPtr()->isSleep()) {
+                if (mpModel->getScrCollisionPtr()->isHitLand() || mpModel->getScrCollisionPtr()->isHitLandOld()) {
+                    MtVector3 pos = mpModel->getWorldPos();
+                    if (pCaip != nullptr) {
+                        pos -= pCaip->mConstOffsetPos;
+                        pCatch->setPos(pos);
+                        pCatch->updateWorldMatrix();
+                    }
+                }
+            }
+            mpModel->setParent(pCatch, mCaughtInfo.mJointNo);
+            if (pCaip != nullptr) {
+                MtVector3 pos = pCaip->mConstOffsetPos;
+                mpModel->setPos(pos);
+                mpModel->mMoveVelStartPos = pos;
+                MtVector3 angle;
+                angle.x = pCaip->mConstOffsetAngle.x * 0.0174532942f;
+                angle.y = pCaip->mConstOffsetAngle.y * 0.0174532942f;
+                angle.z = pCaip->mConstOffsetAngle.z * 0.0174532942f;
+                mpModel->setAngle(angle);
+                if (pCip->mConstScaleOff) {
+                    u32 flags = mpModel->getParentFlags();
+                    flags &= ~uCoord::PARENT_SCALE;
+                    mpModel->setParentFlags(flags);
+                }
+            }
+        }
+        if (!mpModel->isMaster()) {
+            mpModel->onDDOModelFlag(1);
+        }
+    } else if (!mpModel->isMaster()) {
+        cContextInstance* pInst = sContextManager::getInstance()->getContextInstFromUniqueId(mCaughtInfo.getCatchUid());
+        if (pInst != nullptr) {
+            MtVector3 pos = cContextInterface::getNetPos(pInst, nullptr);
+            mpModel->setPos(pos);
+            f32 dir = cContextInterface::getNetDir(pInst, nullptr);
+            mpModel->setAngle(dir);
+        }
+    }
+}
+
+void cpCatchCtrl::setDispCheck() {
+    if (mpModel->isMaster()) {
+        return;
+    }
+    if (sContextManager::getInstance()->getContextInstFromUniqueId(mCatchInfo.getCatchUid()) != nullptr) {
+        return;
+    }
+    mpModel->mDDOModelFlag = mpModel->mDDOModelFlag & 0xFFFFFFFEu;
+}
+
+void cpCatchCtrl::throwOm() {
+    if (!mpModel->isOmModel()) {
+        return;
+    }
+    if (!mpModel->isMaster()) {
+        return;
+    }
+    
+    cContextInterface& pCtx = mpModel->mContextInterface;
+    uModel::Joint* pjoi = nullptr;
+    if (mpModel->getParent() != nullptr) {
+        uModel* pParent = static_cast<uModel*>(mpModel->getParent());
+        pjoi = pParent->getJointFromNo(mCaughtInfo.mJointNo);
+        if (pjoi != nullptr) {
+            pCtx.setOmReleaseAngle(pParent->getAngle().y);
+            pCtx.setOmReleaseQuat(pjoi->getQuat());
+            pCtx.setOmReleasePos(pjoi->getWorldPos());
+    
+            mpModel->setVelocity(nDDOMath::calcVelocityXZ(1.0f, pCtx.getOmReleaseAngle()));
+            mpModel->setQuat(pjoi->getQuat());
+        }
+    }
+    
+    mCaughtInfo.reset();
+    setCatchType(0);
+    
+    pCtx.setIsCaughtResult();
+    pCtx.setCatchType(mCaughtInfo.mCatchType);
+    pCtx.setCatchTargetUID(mCaughtInfo.getCatchUid());
+    pCtx.setCatchJointNo(mCaughtInfo.mJointNo);
+    
+    releaseConstrain();
+    
+    cpActionManager* pc_act = mpModel->getActMgrPtr();
+    pc_act->setAction(cpOmCarrying::ACT_THROW, false, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    
+    pCtx.setNetPos(mpModel->getWorldPos());
+    pCtx.setNetDir(mpModel->getAngle().y);
+    pCtx.setIsOmReleaseThrow(true);
 }
 
 void cpCatchCtrl::setThrowOm() {
@@ -771,6 +1060,30 @@ void cpCatchCtrl::setThrowOm() {
     }
 }
 
+void cpCatchCtrl::putOm() {
+    if (mpModel->isOmModel() == false) {
+        return;
+    }
+    if (mpModel->isMaster() == false) {
+        return;
+    }
+    releaseConstrain();
+    mCaughtInfo.reset();
+    setCatchType(nCatch::CATCH_TYPE_NOTHING);
+    cContextInterface& pCtx = mpModel->mContextInterface;
+    pCtx.setIsCaughtResult();
+    pCtx.setCatchType(mCaughtInfo.mCatchType);
+    pCtx.setCatchTargetUID(mCaughtInfo.getCatchUid());
+    pCtx.setCatchJointNo(mCaughtInfo.mJointNo);
+    pCtx.setOmReleaseAngle(mpModel->getAngle().y);
+    mpModel->setPos(pCtx.getOmReleasePos());
+    cpActionManager* pc_act = mpModel->getActMgrPtr();
+    pc_act->setAction(cpOmCarrying::ACT_PUT, false, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    pCtx.setNetPos(mpModel->getWorldPos());
+    pCtx.setNetDir(mpModel->getAngle().y);
+    pCtx.setIsOmReleasePut(true);
+}
+
 void cpCatchCtrl::setPutOm() {
     if (!mpModel->mIsOmModel) {
         return;
@@ -796,21 +1109,6 @@ void cpCatchCtrl::setPutOm() {
     }
 }
 
-__attribute__((weak)) u32 cpCatchCtrl::callbackGetCatchAction() {
-    DDON_STUB("cpCatchCtrl::callbackGetCatchAction")
-    return {};
-}
-
-__attribute__((weak)) bool cpCatchCtrl::catchHitGroupPlayer(cHitInfo* pHitInfo, uDDOModel* pAtk, const cAttackParam* pAtkParam) {
-    DDON_STUB("cpCatchCtrl::catchHitGroupPlayer")
-    return {};
-}
-
-__attribute__((weak)) bool cpCatchCtrl::catchHitGroupOther(cHitInfo* pHitInfo, uDDOModel* pAtk, const cAttackParam* pAtkParam) {
-    DDON_STUB("cpCatchCtrl::catchHitGroupOther")
-    return {};
-}
-
 bool cpCatchCtrl::isOwnerBeaDown() const {
     if (mpModel != nullptr) {
         if (mCatchType == 1) {
@@ -820,11 +1118,20 @@ bool cpCatchCtrl::isOwnerBeaDown() const {
     return false;
 }
 
-inline cpCatchCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cpCatchCtrl::getDTI() const {
+    return cpCatchCtrl::DTI;
+}
 
-cpCatchCtrl::MyDTI cpCatchCtrl::DTI("cpCatchCtrl", &::cpComponent::DTI, 240ul, 0u, 0u);
+void cpCatchCtrl::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
+}
 
-MtObject* cpCatchCtrl::MyDTI::newInstance() const {
-    return new (16u) cpCatchCtrl;
+const MtDTI& cCatchInfo::getDTI() const {
+    return cCatchInfo::DTI;
+}
+
+const MtDTI& cCaughtInfo::getDTI() const {
+    return cCaughtInfo::DTI;
 }
 

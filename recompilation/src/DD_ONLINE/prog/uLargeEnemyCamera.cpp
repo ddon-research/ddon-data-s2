@@ -31,8 +31,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uLargeEnemyCamera::getDTI() const {
-    return uLargeEnemyCamera::DTI;
+inline uLargeEnemyCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uLargeEnemyCamera::MyDTI uLargeEnemyCamera::DTI("uLargeEnemyCamera", &::cUnit::DTI, 104ul, 0u, 0u);
+
+MtObject* uLargeEnemyCamera::MyDTI::newInstance() const {
+    return new (16u) uLargeEnemyCamera;
 }
 
 void* uLargeEnemyCamera::operator new(size_t sz, u32 align) {
@@ -145,11 +149,7 @@ void uLargeEnemyCamera::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEndDistance", &mEndDistance, 0u, 0u);
 }
 
-inline uLargeEnemyCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uLargeEnemyCamera::MyDTI uLargeEnemyCamera::DTI("uLargeEnemyCamera", &::cUnit::DTI, 104ul, 0u, 0u);
-
-MtObject* uLargeEnemyCamera::MyDTI::newInstance() const {
-    return new (16u) uLargeEnemyCamera;
+const MtDTI& uLargeEnemyCamera::getDTI() const {
+    return uLargeEnemyCamera::DTI;
 }
 

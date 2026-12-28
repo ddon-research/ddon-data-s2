@@ -429,6 +429,7 @@ inline void* uGUIGPShopDialog::cScrollHistoryItemList::operator new(size_t sz, v
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
+#include "cNetGameServer.h"
 
 #include <cstring>
 inline bool uGUIGPShopDialog::isEnableEventCodeButton() {
@@ -440,7 +441,92 @@ inline bool uGUIGPShopDialog::isEnableEventCodeButton() {
     return true;
 }
 
+inline void uGUIGPShopDialog::startLimitBrowser() {
+    MtString str;
+    cGUIUtility::setURL(str, 5, nullptr);
+    static_cast<sGUIExt*>(sGUI::getInstance())->startBrowser(str, 580.0f, 114.0f, 480.0f, 500.0f, false, true, 0);
+}
+
+inline void uGUIGPShopDialog::startSendEventCode() {
+    if (mpCtrl != nullptr) {
+        mpCtrl->setFocus(false);
+    }
+    setVisible(false);
+    if (isRequestServerMove()) {
+        mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIGPShopDialog::initEventCodeSend);
+        mServerCommandStatusRsv = cNetGameServer::COM_EVENT_CODE_INPUT;
+        mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIGPShopDialog::initEventCodeSendCallBack);
+        mpServerFailedFuncRsv = nullptr;
+    } else {
+        mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIGPShopDialog::initEventCodeSend);
+        mServerCommandStatus = cNetGameServer::COM_EVENT_CODE_INPUT;
+        mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIGPShopDialog::initEventCodeSendCallBack);
+        mpServerFailedFunc = nullptr;
+        mServerRno = 0;
+        mServerResult = 0;
+    }
+}
+
+inline void uGUIGPShopDialog::updateEventCodeButton(bool mIsOperate) {
+    mCodeButton.setEnable(isEnableEventCodeButton());
+    mCodeButton.setFocus(mIsOperate);
+}
+
+inline void uGUIGPShopDialog::updateHistoryCursor() {
+    if (mScrollDir < 0) {
+        if (mHistoryScrollbar.isScrollTop()) {
+            mHistoryScrollbar.setScrollBottom();
+            return;
+        }
+    } else {
+        if (mHistoryScrollbar.isScrollBottom()) {
+            mHistoryScrollbar.setSliderPos(0.0f, false);
+            return;
+        }
+    }
+    mHistoryScrollbar.moveScroll(mScrollDir);
+}
+
+inline void uGUIGPShopDialog::updateLimitCursor() {
+    if (mScrollDir < 0) {
+        if (mLimitScrollbar.isScrollTop()) {
+            mLimitScrollbar.setScrollBottom();
+            return;
+        }
+    } else {
+        if (mLimitScrollbar.isScrollBottom()) {
+            mLimitScrollbar.setSliderPos(0.0f, false);
+            return;
+        }
+    }
+    mLimitScrollbar.moveScroll(mScrollDir);
+}
+
+inline void uGUIGPShopDialog::updateTab() {
+    extern const u32 elf_type_tbl_1bf8414[3] __asm__("_ZZN16uGUIGPShopDialog9updateTabEvE8type_tbl") __attribute__((visibility("hidden")));
+    if (mpCtrl != nullptr) {
+        setType(elf_type_tbl_1bf8414[mpCtrl->mCurrentPos]);
+    }
+}
+
+inline void uGUIGPShopDialog::updateTextBox(bool mIsOperate) {
+    for (u32 idx = 0; idx < 4; idx++) {
+        mTextBox[idx].setFocus(false);
+    }
+    if (mIsOperate) {
+        mTextBox[mSelectEventCodeTextBoxNo].setFocus(true);
+    }
+}
+
 inline uGUIGPShopDialog::cScrollHistoryItemList::cScrollHistoryItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mNum(0), mType(0), mIsFree(false), mTime(0) {
+}
+
+inline uGUIGPShopDialog::cScrollHistoryItemList::cScrollHistoryItemList(f32 Top, f32 Bottom, const CDataGPDetail& Data) : uGUIBase::cScrollListInfoBase(Top, Bottom), mNum(Data.m_unMax), mType(Data.m_unGetType), mIsFree(Data.m_bIsFree), mTime(Data.m_ullCreated) {
+}
+
+inline MtAllocator* uGUIGPShopDialog::cScrollHistoryItemList::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShopDialog::cScrollHistoryItemList::DTI);
 }
 
 inline void* uGUIGPShopDialog::cScrollHistoryItemList::operator new(size_t sz, u32 align) {
@@ -448,6 +534,14 @@ inline void* uGUIGPShopDialog::cScrollHistoryItemList::operator new(size_t sz, u
 }
 
 inline uGUIGPShopDialog::cScrollLimitItemList::cScrollLimitItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mFreeNum(0), mChargedNum(0), mTime(0) {
+}
+
+inline uGUIGPShopDialog::cScrollLimitItemList::cScrollLimitItemList(f32 Top, f32 Bottom, u32 FreeNum, u32 ChargedNum, u64 Time) : uGUIBase::cScrollListInfoBase(Top, Bottom), mFreeNum(FreeNum), mChargedNum(ChargedNum), mTime(Time) {
+}
+
+inline MtAllocator* uGUIGPShopDialog::cScrollLimitItemList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline void* uGUIGPShopDialog::cScrollLimitItemList::operator new(size_t sz, u32 align) {

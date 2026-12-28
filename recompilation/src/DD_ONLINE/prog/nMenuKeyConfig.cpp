@@ -20,51 +20,6 @@
 #define DDON_STUB(name)
 #endif
 
-u32 nMenuKeyConfig::CategoryListItems::getItemNum() const {
-    return 3;
-}
-
-MT_CTSTR nMenuKeyConfig::CategoryListItems::getName(u32 itemIndex) const {
-    if (itemIndex < getItemNum()) {
-        if (mBaseKeyCustomManagers != nullptr) {
-            if (itemIndex <= 2u) {
-                if (mBaseKeyCustomManagers->mKeyCustomManagers[itemIndex] != nullptr) {
-                    return mBaseKeyCustomManagers->mKeyCustomManagers[itemIndex]->mUserName.::MtString::ptr();
-                }
-            }
-            return "";
-        } else {
-            return ::sInputManager::getInstance()->mCommonKeyCustomManager[itemIndex].mUserName.ptr();
-        }
-    } else {
-        return "";
-    }
-}
-
-nGUIKeyConfig::CATEGORY_STATE nMenuKeyConfig::CategoryListItems::getState(u32 itemIndex) const {
-    if (itemIndex < getItemNum()) {
-        if (itemIndex <= 2u) {
-            if (mKeyCustomManagers.mKeyCustomManagers[itemIndex] != nullptr) {
-                if (!mKeyCustomManagers.mKeyCustomManagers[itemIndex]->::cKeyCustomManager::isExistOverlap()) {
-                    if (mKeyCustomManagers.mKeyCustomManagers[itemIndex] != nullptr) {
-                        return static_cast<nGUIKeyConfig::CATEGORY_STATE>(!::sInputManager::getInstance()->editCompare(*mKeyCustomManagers.mKeyCustomManagers[itemIndex], itemIndex, false));
-                    } else {
-                        return ::nGUIKeyConfig::CATEGORY_STATE_NONE;
-                    }
-                } else {
-                    return ::nGUIKeyConfig::CATEGORY_STATE_OVERLAPPED;
-                }
-            } else {
-                return ::nGUIKeyConfig::CATEGORY_STATE_NONE;
-            }
-        } else {
-            return ::nGUIKeyConfig::CATEGORY_STATE_NONE;
-        }
-    } else {
-        return ::nGUIKeyConfig::CATEGORY_STATE_NONE;
-    }
-}
-
 nMenuKeyConfig::KeyCustomManagers::KeyCustomManagers() {
     mKeyCustomManagers[2] = nullptr;
     mKeyCustomManagers[1] = nullptr;
@@ -72,6 +27,22 @@ nMenuKeyConfig::KeyCustomManagers::KeyCustomManagers() {
 }
 
 nMenuKeyConfig::KeyCustomManagers::~KeyCustomManagers() {
+    if (mKeyCustomManagers[0] != nullptr) {
+        delete mKeyCustomManagers[0];
+        mKeyCustomManagers[0] = nullptr;
+    }
+    if (mKeyCustomManagers[1] != nullptr) {
+        delete mKeyCustomManagers[1];
+        mKeyCustomManagers[1] = nullptr;
+    }
+    if (mKeyCustomManagers[2] == nullptr) {
+        return;
+    }
+    delete mKeyCustomManagers[2];
+    mKeyCustomManagers[2] = nullptr;
+}
+
+void nMenuKeyConfig::KeyCustomManagers::release() {
     if (mKeyCustomManagers[0] != nullptr) {
         delete mKeyCustomManagers[0];
         mKeyCustomManagers[0] = nullptr;
@@ -112,20 +83,12 @@ void nMenuKeyConfig::KeyCustomManagers::init(const nMenuKeyConfig::KeyCustomMana
     }
 }
 
-void nMenuKeyConfig::KeyCustomManagers::release() {
-    if (mKeyCustomManagers[0] != nullptr) {
-        delete mKeyCustomManagers[0];
-        mKeyCustomManagers[0] = nullptr;
+cKeyCustomManager* nMenuKeyConfig::KeyCustomManagers::getManager(u32 categoryNo) const {
+    if (categoryNo <= 2u) {
+        return mKeyCustomManagers[categoryNo];
+    } else {
+        return nullptr;
     }
-    if (mKeyCustomManagers[1] != nullptr) {
-        delete mKeyCustomManagers[1];
-        mKeyCustomManagers[1] = nullptr;
-    }
-    if (mKeyCustomManagers[2] == nullptr) {
-        return;
-    }
-    delete mKeyCustomManagers[2];
-    mKeyCustomManagers[2] = nullptr;
 }
 
 void nMenuKeyConfig::KeyCustomManagers::apply(u32 categoryNo, const nMenuKeyConfig::KeyCustomManagers& source, u32 sourceCategoryNo) {
@@ -257,14 +220,6 @@ void nMenuKeyConfig::KeyCustomManagers::setDefault(u32 categoryNo, nKeyCustom::K
     }
 }
 
-cKeyCustomManager* nMenuKeyConfig::KeyCustomManagers::getManager(u32 categoryNo) const {
-    if (categoryNo <= 2u) {
-        return mKeyCustomManagers[categoryNo];
-    } else {
-        return nullptr;
-    }
-}
-
 MT_CTSTR nMenuKeyConfig::KeyCustomManagers::getName(u32 categoryNo) const {
     if (categoryNo <= 2u) {
         if (mKeyCustomManagers[categoryNo] != nullptr) {
@@ -278,6 +233,51 @@ void nMenuKeyConfig::KeyCustomManagers::setName(u32 categoryNo, MT_CTSTR name) {
     cKeyCustomManager* key_custom_manager = getManager(categoryNo);
     if (key_custom_manager != nullptr) {
         key_custom_manager->setUserName(name);
+    }
+}
+
+u32 nMenuKeyConfig::CategoryListItems::getItemNum() const {
+    return 3;
+}
+
+MT_CTSTR nMenuKeyConfig::CategoryListItems::getName(u32 itemIndex) const {
+    if (itemIndex < getItemNum()) {
+        if (mBaseKeyCustomManagers != nullptr) {
+            if (itemIndex <= 2u) {
+                if (mBaseKeyCustomManagers->mKeyCustomManagers[itemIndex] != nullptr) {
+                    return mBaseKeyCustomManagers->mKeyCustomManagers[itemIndex]->mUserName.::MtString::ptr();
+                }
+            }
+            return "";
+        } else {
+            return ::sInputManager::getInstance()->mCommonKeyCustomManager[itemIndex].mUserName.ptr();
+        }
+    } else {
+        return "";
+    }
+}
+
+nGUIKeyConfig::CATEGORY_STATE nMenuKeyConfig::CategoryListItems::getState(u32 itemIndex) const {
+    if (itemIndex < getItemNum()) {
+        if (itemIndex <= 2u) {
+            if (mKeyCustomManagers.mKeyCustomManagers[itemIndex] != nullptr) {
+                if (!mKeyCustomManagers.mKeyCustomManagers[itemIndex]->::cKeyCustomManager::isExistOverlap()) {
+                    if (mKeyCustomManagers.mKeyCustomManagers[itemIndex] != nullptr) {
+                        return static_cast<nGUIKeyConfig::CATEGORY_STATE>(!::sInputManager::getInstance()->editCompare(*mKeyCustomManagers.mKeyCustomManagers[itemIndex], itemIndex, false));
+                    } else {
+                        return ::nGUIKeyConfig::CATEGORY_STATE_NONE;
+                    }
+                } else {
+                    return ::nGUIKeyConfig::CATEGORY_STATE_OVERLAPPED;
+                }
+            } else {
+                return ::nGUIKeyConfig::CATEGORY_STATE_NONE;
+            }
+        } else {
+            return ::nGUIKeyConfig::CATEGORY_STATE_NONE;
+        }
+    } else {
+        return ::nGUIKeyConfig::CATEGORY_STATE_NONE;
     }
 }
 
@@ -324,9 +324,49 @@ s32 nMenuKeyConfig::KeyListItems::getSerialNumber(u32 itemIndex, u32 categoryLis
     }
 }
 
-__attribute__((weak)) nGUIKeyConfig::Key nMenuKeyConfig::KeyListItems::getKey(u32 itemIndex, u32 categoryListIndex) const {
-    DDON_STUB("nMenuKeyConfig::KeyListItems::getKey")
-    __builtin_unreachable();
+nGUIKeyConfig::Key nMenuKeyConfig::KeyListItems::getKey(u32 itemIndex, u32 categoryListIndex) const {
+    nGUIKeyConfig::Key key;
+    cKeyCustom* const key_custom_data = getKeyCustomData(itemIndex, categoryListIndex);
+    if (key_custom_data != nullptr) {
+        const bool is_keyboard = key_custom_data->isValidKey();
+        const bool is_mouse = key_custom_data->isValidBtn();
+        if (is_keyboard || is_mouse) {
+            if (is_keyboard) {
+                key.mType = key_custom_data->getKey();
+            } else {
+                key.mType = key_custom_data->getBtn();
+                key.mFlags |= 1;
+            }
+            if (key_custom_data->isShift()) {
+                key.mFlags |= 2;
+            }
+            if (key_custom_data->isCtrl()) {
+                key.mFlags |= 4;
+            }
+            if (key_custom_data->isAlt()) {
+                key.mFlags |= 8;
+            }
+        }
+    }
+    return key;
+}
+
+cKeyCustom* nMenuKeyConfig::KeyListItems::getKeyCustomData(u32 itemIndex, u32 categoryListIndex) const {
+    if (mResTextTable != nullptr) {
+        const nKeyConfigTextTable::cKeyText* t0 = mResTextTable->getSortedData(itemIndex);
+        if (t0 != nullptr) {
+            if (t0->mKeyCustom != 0) {
+                if (categoryListIndex <= 2u) {
+                    if (mKeyCustomManagers.mKeyCustomManagers[categoryListIndex] != nullptr) {
+                        return static_cast<cKeyCustom*>(mKeyCustomManagers.mKeyCustomManagers[categoryListIndex]->mCustomArray.::MtArray::mpArray[t0->mKeyCustom]);
+                    }
+                }
+            }
+        }
+        return nullptr;
+    } else {
+        return nullptr;
+    }
 }
 
 MT_CTSTR nMenuKeyConfig::KeyListItems::getDetail(u32 itemIndex, u32 categoryListIndex) const {
@@ -352,48 +392,25 @@ MT_CTSTR nMenuKeyConfig::KeyListItems::getDetail(u32 itemIndex, u32 categoryList
 }
 
 nGUIKeyConfig::KEY_STATE nMenuKeyConfig::KeyListItems::getState(u32 itemIndex, u32 categoryListIndex) const {
-    // Approximate from the ELF
-    if (mResTextTable != nullptr) {
-        const nKeyConfigTextTable::cKeyText* t0 = mResTextTable->getSortedData(itemIndex);
-        if (t0 != nullptr) {
-            if (t0->mKeyCustom != 0) {
-                if (categoryListIndex <= 2u) {
-                    cKeyCustomManager* const key_custom_manager = mKeyCustomManagers.mKeyCustomManagers[categoryListIndex];
-                    if (key_custom_manager != nullptr) {
-                        cKeyCustom* const key_custom_data = static_cast<cKeyCustom*>(key_custom_manager->mCustomArray.mpArray[t0->mKeyCustom]);
-                        if (key_custom_data != nullptr) {
-                            u8 t1 = key_custom_data->mSt.mKbcIndex;
-                            if (static_cast<cKeyCustom*>(::sInputManager::getInstance()->mCommonKeyDefaultManager.mCustomArray.mpArray[t1])->isKbmNoChange()) {
-                                return static_cast<nGUIKeyConfig::KEY_STATE>(static_cast<unsigned long>(key_custom_data->isOverlap()) | 2);
-                            } else {
-                                if (!key_custom_data->isOverlap()) {
-                                    if (::sInputManager::getInstance()->editCompare(*key_custom_manager, categoryListIndex, static_cast<nKeyCustom::KB_CUSTOM>(t1))) {
-                                        return static_cast<nGUIKeyConfig::KEY_STATE>(!::sInputManager::getInstance()->editCompareDefault(*key_custom_manager, static_cast<nKeyCustom::KB_CUSTOM>(t1)) * 5);
-                                    } else {
-                                        return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK_DIFFERED_FROM_CURRENT;
-                                    }
-                                } else {
-                                    return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_NG;
-                                }
-                            }
-                        } else {
-                            return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
-                        }
-                    } else {
-                        return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
-                    }
-                } else {
-                    return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
-                }
-            } else {
-                return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
-            }
+    nGUIKeyConfig::KEY_STATE state = nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
+    cKeyCustom* const key_custom_data = getKeyCustomData(itemIndex, categoryListIndex);
+    if (key_custom_data != nullptr) {
+        const bool is_overlap = key_custom_data->isOverlap();
+        const nKeyCustom::KB_CUSTOM key_custom = key_custom_data->getKbcIndex();
+        if (sInputManager::getInstance()->isKbmNoChange(key_custom)) {
+            state = is_overlap ? nGUIKeyConfig::KEY_STATE_IMPOSSIBLE_NG : nGUIKeyConfig::KEY_STATE_IMPOSSIBLE_OK;
+        } else if (is_overlap) {
+            state = nGUIKeyConfig::KEY_STATE_POSSIBLE_NG;
         } else {
-            return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
+            cKeyCustomManager* const key_custom_manager = mKeyCustomManagers.getManager(categoryListIndex);
+            if (!sInputManager::getInstance()->editCompare(*key_custom_manager, categoryListIndex, key_custom)) {
+                state = nGUIKeyConfig::KEY_STATE_POSSIBLE_OK_DIFFERED_FROM_CURRENT;
+            } else if (!sInputManager::getInstance()->editCompareDefault(*key_custom_manager, key_custom)) {
+                state = nGUIKeyConfig::KEY_STATE_POSSIBLE_OK_DIFFERED_FROM_DEFAULT;
+            }
         }
-    } else {
-        return ::nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
     }
+    return state;
 }
 
 s32 nMenuKeyConfig::KeyListItems::getOverlapSerialNumber(u32 itemIndex, u32 categoryListIndex) const {
@@ -493,24 +510,6 @@ nKeyCustom::KB_CUSTOM nMenuKeyConfig::KeyListItems::getKeyCustom(u32 itemIndex) 
         }
     } else {
         return ::nKeyCustom::KEY_CUSTOM_NOTHING;
-    }
-}
-
-cKeyCustom* nMenuKeyConfig::KeyListItems::getKeyCustomData(u32 itemIndex, u32 categoryListIndex) const {
-    if (mResTextTable != nullptr) {
-        const nKeyConfigTextTable::cKeyText* t0 = mResTextTable->getSortedData(itemIndex);
-        if (t0 != nullptr) {
-            if (t0->mKeyCustom != 0) {
-                if (categoryListIndex <= 2u) {
-                    if (mKeyCustomManagers.mKeyCustomManagers[categoryListIndex] != nullptr) {
-                        return static_cast<cKeyCustom*>(mKeyCustomManagers.mKeyCustomManagers[categoryListIndex]->mCustomArray.::MtArray::mpArray[t0->mKeyCustom]);
-                    }
-                }
-            }
-        }
-        return nullptr;
-    } else {
-        return nullptr;
     }
 }
 

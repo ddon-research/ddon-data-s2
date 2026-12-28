@@ -109,6 +109,35 @@ inline void cCorePointMsg::requestErace() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u16 cCorePointMsg::getActiveTimer() const {
+    // unproven
+    return static_cast<u16>(mActiveTimer);
+}
+
+inline u16 cCorePointMsg::getRegionCorePointID() const {
+    // unproven
+    return static_cast<u16>(mRegionCorePointID);
+}
+
+inline bool cCorePointMsg::isEraceRequest() const {
+    return mIsErase;
+}
+
+inline void cCorePointMsg::setActiveTimer(u16 time) {
+    // unproven
+    mActiveTimer = time;
+}
+
+inline void cCorePointMsg::setCreatedTime(t64 time) {
+    // unproven
+    mCreatedTime = time;
+}
+
+inline void cCorePointMsg::setRegionCorePointID(u16 ID) {
+    // unproven
+    mRegionCorePointID = ID;
+}
+
 inline MtAllocator* cCorePointMsg::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCorePointMsg::DTI);
 }

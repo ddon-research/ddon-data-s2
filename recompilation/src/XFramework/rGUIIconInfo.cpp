@@ -15,31 +15,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rGUIIconInfo::getDTI() const {
-    return rGUIIconInfo::DTI;
-}
+inline rGUIIconInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rGUIIconInfo::getExt() const {
-    return "gii";
+rGUIIconInfo::MyDTI rGUIIconInfo::DTI("rGUIIconInfo", &::cResource::DTI, 136ul, 0u, 0u);
+
+MtObject* rGUIIconInfo::MyDTI::newInstance() const {
+    return new (16u) rGUIIconInfo;
 }
 
 rGUIIconInfo::~rGUIIconInfo() {
-    // Approximate from the ELF
-    MT_CHAR* t0 = mpNameBuffer;
-    if (t0 != nullptr) {
-        MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(t0));
+    if (mpNameBuffer != nullptr) {
+        memFree(mpNameBuffer);
         mpNameBuffer = nullptr;
-        nGUI::ICON_INFO* t1 = mpIconInfo;
-        if (t1 != nullptr) {
-            MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(t1));
-            mpIconInfo = nullptr;
-        }
-    } else {
-        nGUI::ICON_INFO* t1 = mpIconInfo;
-        if (t1 != nullptr) {
-            MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(t1));
-            mpIconInfo = nullptr;
-        }
+    }
+    if (mpIconInfo != nullptr) {
+        memFree(mpIconInfo);
+        mpIconInfo = nullptr;
     }
 }
 
@@ -68,11 +59,11 @@ bool rGUIIconInfo::load(MtStream& in) {
     if (mpIconInfo == nullptr) {
         return false;
     }
-    u32 codeBufSize = infoNum * static_cast<u32>(sizeof(u32));
+    u32 codeBufSize = sizeof(u32) * infoNum;
     u32* pCodeBuffer = static_cast<u32*>(MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memAlloc(codeBufSize, 16u));
     if (pCodeBuffer == nullptr) {
         if (mpIconInfo != nullptr) {
-            MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(mpIconInfo));
+            memFree(mpIconInfo);
             mpIconInfo = nullptr;
         }
         return false;
@@ -81,32 +72,34 @@ bool rGUIIconInfo::load(MtStream& in) {
     u32 nameBufSize = r.readU32();
     if (nameBufSize == 0) {
         if (mpIconInfo != nullptr) {
-            MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(mpIconInfo));
+            memFree(mpIconInfo);
             mpIconInfo = nullptr;
         }
-        MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(pCodeBuffer));
+        memFree(pCodeBuffer);
         return false;
     }
     mpNameBuffer = static_cast<MT_CHAR*>(MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memAlloc(nameBufSize, 16u));
     if (mpNameBuffer == nullptr) {
         if (mpIconInfo != nullptr) {
-            MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(mpIconInfo));
+            memFree(mpIconInfo);
             mpIconInfo = nullptr;
         }
-        MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(pCodeBuffer));
+        memFree(pCodeBuffer);
         return false;
     }
     r.read(mpNameBuffer, nameBufSize);
-    nGUI::ICON_INFO* pInfo = mpIconInfo;
     MT_CHAR* pStr = mpNameBuffer;
     for (u32 i = 0; i < infoNum; ++i) {
-        pInfo[i].iconName = pStr;
-        pInfo[i].code = pCodeBuffer[i];
-        while (*pStr++ != '\0') {
+        nGUI::ICON_INFO* pInfo = &mpIconInfo[i];
+        pInfo->iconName = pStr;
+        pInfo->code = pCodeBuffer[i];
+        while (*pStr != '\0') {
+            ++pStr;
         }
+        ++pStr;
     }
-    pInfo[infoNum].iconName = nullptr;
-    pInfo[infoNum].code = 0;
+    mpIconInfo[infoNum].iconName = nullptr;
+    mpIconInfo[infoNum].code = 0;
     MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(pCodeBuffer));
     return true;
 }
@@ -203,11 +196,11 @@ bool rGUIIconInfo::createIconInfo(nGUI::ICON_INFO* * ppIconInfo, MT_CHAR* * ppNa
     return true;
 }
 
-inline rGUIIconInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rGUIIconInfo::getDTI() const {
+    return rGUIIconInfo::DTI;
+}
 
-rGUIIconInfo::MyDTI rGUIIconInfo::DTI("rGUIIconInfo", &::cResource::DTI, 136ul, 0u, 0u);
-
-MtObject* rGUIIconInfo::MyDTI::newInstance() const {
-    return new (16u) rGUIIconInfo;
+MT_CTSTR rGUIIconInfo::getExt() const {
+    return "gii";
 }
 

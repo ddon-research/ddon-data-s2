@@ -14,8 +14,32 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundSimpleCurve::getDTI() const {
-    return rSoundSimpleCurve::DTI;
+inline rSoundSimpleCurve::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSimpleCurve::MyDTI rSoundSimpleCurve::DTI("rSoundSimpleCurve", &::cResource::DTI, 160ul, 0u, 0u);
+
+inline rSoundSimpleCurve::Element::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundSimpleCurve::Element::MyDTI rSoundSimpleCurve::Element::DTI("rSoundSimpleCurve::Element", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* rSoundSimpleCurve::MyDTI::newInstance() const {
+    return new (16u) rSoundSimpleCurve;
+}
+
+MtObject* rSoundSimpleCurve::Element::MyDTI::newInstance() const {
+    return new (16u) rSoundSimpleCurve::Element;
+}
+
+rSoundSimpleCurve::Element::~Element() {
+}
+
+void rSoundSimpleCurve::Element::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mX", &mX, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mY", &mY, 0u, 0u);
+}
+
+MtUI* rSoundSimpleCurve::Element::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 rSoundSimpleCurve::~rSoundSimpleCurve() {
@@ -50,14 +74,6 @@ rSoundSimpleCurve::~rSoundSimpleCurve() {
     MtMemoryAllocator::getAllocator(rSoundSimpleCurve::DTI)->memFree(static_cast<void*>(t1));
 }
 
-MT_CTSTR rSoundSimpleCurve::getExt() const {
-    return "sscr";
-}
-
-MT_CTSTR rSoundSimpleCurve::getName() const {
-    return "rSoundSimpleCurve";
-}
-
 void rSoundSimpleCurve::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mElementArray", static_cast<MtObject*>(&mElementArray), 0u, 0u);
     this->cResource::createProperty(s);
@@ -65,68 +81,6 @@ void rSoundSimpleCurve::createProperty(MtPropertyList& s) {
 
 MtUI* rSoundSimpleCurve::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
-}
-
-bool rSoundSimpleCurve::load(MtStream& in) {
-    MtSerializer sz(65536);
-    if (sz.deserializeBinary(in, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr) {
-        updateData();
-        return true;
-    } else {
-        return false;
-    }
-}
-
-bool rSoundSimpleCurve::save(MtStream& out) {
-    MtSerializer sz(65536);
-    return sz.serializeBinary(out, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rSoundSimpleCurve::DTI));
-}
-
-__attribute__((weak)) f32 rSoundSimpleCurve::getValue(f32 xPos, bool reverse, u32 curveStyle) {
-    DDON_STUB("rSoundSimpleCurve::getValue")
-    return {};
-}
-
-f32 rSoundSimpleCurve::getValueHermite(f32 xPos, bool reverse) {
-    if (reverse) {
-        xPos = 1.0f - xPos;
-    }
-    if (xPos < 0.0f || xPos > 1.0f) {
-        return -1.0f;
-    }
-    if (mpX == nullptr || mpY == nullptr) {
-        return -1.0f;
-    }
-    u32 len = getElementNumAll();
-    s32 n = 0;
-    for (u32 i = 0; i < len; i++) {
-        if (mpX[i] >= xPos) {
-            n = i - 1;
-            break;
-        }
-    }
-    f32 y0 = mpY[n];
-    f32 y1 = mpY[n + 1];
-    f32 dt = mpX[n + 1] - mpX[n];
-    f32 d0, d1;
-    if (n != 0) {
-        f32 ym = mpY[n - 1];
-        d0 = (y1 - (ym + (y0 - ym) * (1.0f - dt / (mpX[n] - mpX[n - 1])))) * 0.5f;
-    } else {
-        d0 = y1 - y0;
-    }
-    if (mpX[n + 1] != 1.0f) {
-        f32 y2 = mpY[n + 2];
-        d1 = (y1 + (y2 - y1) * (dt / (mpX[n + 2] - mpX[n + 1])) - y0) * 0.5f;
-    } else {
-        d1 = y1 - y0;
-    }
-    f32 t1 = (xPos - mpX[n]) / dt;
-    f32 t2 = t1 * t1;
-    f32 t3 = t1 * t2;
-    f32 v = (2.0f * y0 + -2.0f * y1 + d0 + d1) * t3 + (-3.0f * y0 + 3.0f * y1 + -2.0f * d0 - d1) * t2 + d0 * t1 + y0;
-    v = v < 1.0f ? v : 1.0f;
-    return v > 0.0f ? v : 0.0f;
 }
 
 void rSoundSimpleCurve::updateData() {
@@ -175,36 +129,90 @@ void rSoundSimpleCurve::updateData() {
     }
 }
 
-inline rSoundSimpleCurve::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool rSoundSimpleCurve::load(MtStream& in) {
+    MtSerializer sz(65536);
+    if (sz.deserializeBinary(in, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr) {
+        updateData();
+        return true;
+    } else {
+        return false;
+    }
+}
 
-rSoundSimpleCurve::MyDTI rSoundSimpleCurve::DTI("rSoundSimpleCurve", &::cResource::DTI, 160ul, 0u, 0u);
+bool rSoundSimpleCurve::save(MtStream& out) {
+    MtSerializer sz(65536);
+    return sz.serializeBinary(out, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rSoundSimpleCurve::DTI));
+}
 
-MtObject* rSoundSimpleCurve::MyDTI::newInstance() const {
-    return new (16u) rSoundSimpleCurve;
+f32 rSoundSimpleCurve::getValue(f32 xPos, bool reverse, u32 curveStyle) {
+    f32 ret = 0.0f;
+    switch (curveStyle) {
+    case CURVE_STYLE_LINEAR:
+        ret = getValueLinear(xPos, reverse);
+        break;
+    case CURVE_STYLE_HERMITE:
+        ret = getValueHermite(xPos, reverse);
+        break;
+    }
+    return ret;
+}
+
+f32 rSoundSimpleCurve::getValueHermite(f32 xPos, bool reverse) {
+    if (reverse) {
+        xPos = 1.0f - xPos;
+    }
+    if (xPos < 0.0f || xPos > 1.0f) {
+        return -1.0f;
+    }
+    if (mpX == nullptr || mpY == nullptr) {
+        return -1.0f;
+    }
+    u32 len = getElementNumAll();
+    s32 n = 0;
+    for (u32 i = 0; i < len; i++) {
+        if (mpX[i] >= xPos) {
+            n = i - 1;
+            break;
+        }
+    }
+    f32 y0 = mpY[n];
+    f32 y1 = mpY[n + 1];
+    f32 dt = mpX[n + 1] - mpX[n];
+    f32 d0, d1;
+    if (n != 0) {
+        f32 ym = mpY[n - 1];
+        d0 = (y1 - (ym + (y0 - ym) * (1.0f - dt / (mpX[n] - mpX[n - 1])))) * 0.5f;
+    } else {
+        d0 = y1 - y0;
+    }
+    if (mpX[n + 1] != 1.0f) {
+        f32 y2 = mpY[n + 2];
+        d1 = (y1 + (y2 - y1) * (dt / (mpX[n + 2] - mpX[n + 1])) - y0) * 0.5f;
+    } else {
+        d1 = y1 - y0;
+    }
+    f32 t1 = (xPos - mpX[n]) / dt;
+    f32 t2 = t1 * t1;
+    f32 t3 = t1 * t2;
+    f32 v = (2.0f * y0 + -2.0f * y1 + d0 + d1) * t3 + (-3.0f * y0 + 3.0f * y1 + -2.0f * d0 - d1) * t2 + d0 * t1 + y0;
+    v = v < 1.0f ? v : 1.0f;
+    return v > 0.0f ? v : 0.0f;
 }
 
 const MtDTI& rSoundSimpleCurve::Element::getDTI() const {
     return rSoundSimpleCurve::Element::DTI;
 }
 
-rSoundSimpleCurve::Element::~Element() {
+const MtDTI& rSoundSimpleCurve::getDTI() const {
+    return rSoundSimpleCurve::DTI;
 }
 
-void rSoundSimpleCurve::Element::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mX", &mX, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mY", &mY, 0u, 0u);
+MT_CTSTR rSoundSimpleCurve::getExt() const {
+    return "sscr";
 }
 
-MtUI* rSoundSimpleCurve::Element::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-inline rSoundSimpleCurve::Element::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundSimpleCurve::Element::MyDTI rSoundSimpleCurve::Element::DTI("rSoundSimpleCurve::Element", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* rSoundSimpleCurve::Element::MyDTI::newInstance() const {
-    return new (16u) rSoundSimpleCurve::Element;
+MT_CTSTR rSoundSimpleCurve::getName() const {
+    return "rSoundSimpleCurve";
 }
 
 template MtTypedArray<rSoundSimpleCurve::Element>::~MtTypedArray();

@@ -207,6 +207,7 @@ inline void* uGUIPopPawnList::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sMenu.h"
 
 inline MtAllocator* uGUIPopPawnList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopPawnList::DTI);
@@ -214,6 +215,29 @@ inline MtAllocator* uGUIPopPawnList::getAllocator() {
 
 inline void* uGUIPopPawnList::operator new(size_t sz, u32 align) {
     return uGUIPopPawnList::getAllocator()->memAlloc(sz, align, uGUIPopPawnList::DTI.getID());
+}
+
+inline cCharacterData::stPawnData& uGUIPopPawnList::refPawnData() {
+    sMenu* menu = sMenu::getInstance();
+    cCharacterData::stPawnData& pawn_data = menu->mMenuCustomize.mBuff;
+    if (menu->mMenuCustomize.isMove()) {
+        return pawn_data;
+    }
+    return mDummyPawnData;
+}
+
+inline void uGUIPopPawnList::updateFocus() {
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    const s32 pos_v = mControlMgr.getCurrentPos(CONTROL_V);
+    if (pos_v == POS_V_BUTTON) {
+        const s32 button_id = mControlMgr.getCurrentPos(CONTROL_BUTTON);
+        mButtons[button_id].setFocus(true);
+    } else if (pos_v >= POS_V_PULLDOWN_START && pos_v <= POS_V_PULLDOWN_END) {
+        const s32 pulldown_id = pos_v;
+        mPulldowns[pulldown_id].mPulldown.setFocus(true);
+    }
 }
 
 inline uGUIPopPawnList::Pulldown::~Pulldown() {

@@ -12,26 +12,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::MaterialNull::getDTI() const {
-    return nDraw::MaterialNull::DTI;
+inline nDraw::MaterialNull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::MaterialNull::MyDTI nDraw::MaterialNull::DTI("nDraw::MaterialNull", &::nDraw::Material::DTI, 208ul, 0u, 0u);
+
+MtObject* nDraw::MaterialNull::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::MaterialNull;
 }
 
 void* nDraw::MaterialNull::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nDraw::MaterialNull::DTI)->memAlloc(sz, align, ::nDraw::MaterialNull::DTI.mID);
-}
-
-nDraw::MaterialNull::MaterialNull() : nDraw::Material(0x4AF70B19u) {
-}
-
-void nDraw::MaterialNull::createProperty(MtPropertyList& s) {
-    this->::nDraw::Material::createProperty(s);
-}
-
-MtUI* nDraw::MaterialNull::createUI(MtProperty& prop) {
-    return this->::nDraw::Material::createUI(prop);
-}
-
-nDraw::MaterialNull::~MaterialNull() {
 }
 
 void nDraw::MaterialNull::setState(cDraw* pdraw) {
@@ -126,11 +116,21 @@ void nDraw::MaterialNull::setState(cDraw* pdraw) {
     this->::nDraw::Material::setState(pdraw);
 }
 
-inline nDraw::MaterialNull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+nDraw::MaterialNull::MaterialNull() : nDraw::Material(0x4AF70B19u) {
+}
 
-nDraw::MaterialNull::MyDTI nDraw::MaterialNull::DTI("nDraw::MaterialNull", &::nDraw::Material::DTI, 208ul, 0u, 0u);
+nDraw::MaterialNull::~MaterialNull() {
+}
 
-MtObject* nDraw::MaterialNull::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::MaterialNull;
+void nDraw::MaterialNull::createProperty(MtPropertyList& s) {
+    this->::nDraw::Material::createProperty(s);
+}
+
+MtUI* nDraw::MaterialNull::createUI(MtProperty& prop) {
+    return this->::nDraw::Material::createUI(prop);
+}
+
+const MtDTI& nDraw::MaterialNull::getDTI() const {
+    return nDraw::MaterialNull::DTI;
 }
 

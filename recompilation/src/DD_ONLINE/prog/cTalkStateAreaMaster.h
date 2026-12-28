@@ -88,8 +88,34 @@ inline void* cTalkStateAreaMaster::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cMenuBase.h"
+#include "sGUIExt.h"
+#include "sGame.h"
 #include "sMenu.h"
 #include "sTalkManager.h"
+
+inline void cTalkStateAreaMaster::routineEnd() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteShopTitle();
+    talkEnd();
+}
+
+inline void cTalkStateAreaMaster::routineFirstTalkDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        setRno0(R0_FIRST_TALK_END, 0);
+    }
+}
+
+inline void cTalkStateAreaMaster::routineFirstTalkEnd() {
+    sGame::getInstance()->getAreaMasterInfo()->onAreaMasterTalked(sGame::getInstance()->getArea(nullptr));
+    setRno0(R0_UI_INIT, 0);
+}
+
+inline void cTalkStateAreaMaster::routineStart() {
+    if (!sGame::getInstance()->getAreaMasterInfo()->isAreaMasterTalked(sGame::getInstance()->getArea(nullptr))) {
+        setRno0(R0_FIRST_TALK_INIT, 0);
+    } else {
+        setRno0(R0_UI_INIT, 0);
+    }
+}
 
 inline MtAllocator* cTalkStateAreaMaster::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStateAreaMaster::DTI);

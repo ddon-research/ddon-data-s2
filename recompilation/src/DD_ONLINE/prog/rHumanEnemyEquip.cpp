@@ -9,20 +9,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cHumanEnemyEquip::getDTI() const {
-    return cHumanEnemyEquip::DTI;
-}
-
 inline cHumanEnemyEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cHumanEnemyEquip::MyDTI cHumanEnemyEquip::DTI("cHumanEnemyEquip", &::MtObject::DTI, 56ul, 0u, 0u);
+
+inline rHumanEnemyEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rHumanEnemyEquip::MyDTI rHumanEnemyEquip::DTI("rHumanEnemyEquip", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cHumanEnemyEquip::MyDTI::newInstance() const {
     return new (16u) cHumanEnemyEquip;
 }
 
-const MtDTI& rHumanEnemyEquip::getDTI() const {
-    return rHumanEnemyEquip::DTI;
+MtObject* rHumanEnemyEquip::MyDTI::newInstance() const {
+    return new (16u) rHumanEnemyEquip;
 }
 
 bool rHumanEnemyEquip::loadData(MtDataReader& r, cHumanEnemyEquip* pData) {
@@ -40,6 +40,10 @@ bool rHumanEnemyEquip::loadData(MtDataReader& r, cHumanEnemyEquip* pData) {
     return true;
 }
 
+const MtDTI& rHumanEnemyEquip::getDTI() const {
+    return rHumanEnemyEquip::DTI;
+}
+
 MT_CTSTR rHumanEnemyEquip::getExt() const {
     return "hmeq";
 }
@@ -48,12 +52,8 @@ u32 rHumanEnemyEquip::getDataVersion() const {
     return 3;
 }
 
-inline rHumanEnemyEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rHumanEnemyEquip::MyDTI rHumanEnemyEquip::DTI("rHumanEnemyEquip", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rHumanEnemyEquip::MyDTI::newInstance() const {
-    return new (16u) rHumanEnemyEquip;
+const MtDTI& cHumanEnemyEquip::getDTI() const {
+    return cHumanEnemyEquip::DTI;
 }
 
 template cHumanEnemyEquip* rTbl2<cHumanEnemyEquip>::getData(unsigned int);

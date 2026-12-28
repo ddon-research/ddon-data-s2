@@ -16,11 +16,48 @@
 #define DDON_STUB(name)
 #endif
 
-void rSoundPhysicsSoftBody::usage() {
+MtObject* rSoundPhysicsSoftBody::cSoundPhysicsRequestData::MyDTI::newInstance() const {
+    return new (16u) rSoundPhysicsSoftBody::cSoundPhysicsRequestData;
 }
 
-const MtDTI& rSoundPhysicsSoftBody::getDTI() const {
-    return rSoundPhysicsSoftBody::DTI;
+rSoundPhysicsSoftBody::cSoundPhysicsRequestData::~cSoundPhysicsRequestData() {
+    if (mpSoundRequest == nullptr) {
+        return;
+    }
+    mpSoundRequest->release();
+    mpSoundRequest = nullptr;
+}
+
+void rSoundPhysicsSoftBody::cSoundPhysicsRequestData::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "Id", &mData.Id, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Distance", &mData.Distance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "SoundRequest", "resource", reinterpret_cast<MT_MFUNC>(&::rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getSoundRequest), reinterpret_cast<MT_MFUNC>(&::rSoundPhysicsSoftBody::cSoundPhysicsRequestData::setSoundRequest), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "ReqNo", &mData.ReqNo, 0u, 0u);
+}
+
+static auto ddon_emit_0x01b95510 __attribute__((used)) = &rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getSoundRequest;
+
+void rSoundPhysicsSoftBody::cSoundPhysicsRequestData::setSoundRequest(rSoundRequest* pRes) {
+    if (mpSoundRequest != nullptr) {
+        mpSoundRequest->release();
+        mpSoundRequest = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
+    mpSoundRequest = pRes;
+}
+
+MtUI* rSoundPhysicsSoftBody::cSoundPhysicsRequestData::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* rSoundPhysicsSoftBody::MyDTI::newInstance() const {
+    return new (16u) rSoundPhysicsSoftBody;
+}
+
+void rSoundPhysicsSoftBody::usage() {
 }
 
 rSoundPhysicsSoftBody::~rSoundPhysicsSoftBody() {
@@ -59,8 +96,20 @@ bool rSoundPhysicsSoftBody::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rSoundPhysicsSoftBody::DTI));
 }
 
-MT_CTSTR rSoundPhysicsSoftBody::getExt() const {
-    return "spsr";
+bool rSoundPhysicsSoftBody::sortPhysicsRequestIdSpeedFunction(const rSoundPhysicsSoftBody::cSoundPhysicsRequestData* a, const rSoundPhysicsSoftBody::cSoundPhysicsRequestData* b, u32 param) {
+    if (a->mData.Id >= b->mData.Id) {
+        if (b->mData.Id < a->mData.Id) {
+            return false;
+        } else {
+            return b->mData.Distance > a->mData.Distance;
+        }
+    } else {
+        return true;
+    }
+}
+
+bool rSoundPhysicsSoftBody::sortDistanceFunction(const rSoundPhysicsSoftBody::cSoundPhysicsRequestData* a, const rSoundPhysicsSoftBody::cSoundPhysicsRequestData* b, u32 param) {
+    return a->mData.Distance >= b->mData.Distance;
 }
 
 s32 rSoundPhysicsSoftBody::getIndexTable(u32 id) {
@@ -79,65 +128,16 @@ s32 rSoundPhysicsSoftBody::getIdConvTbl(u32 id) {
     }
 }
 
-bool rSoundPhysicsSoftBody::sortPhysicsRequestIdSpeedFunction(const rSoundPhysicsSoftBody::cSoundPhysicsRequestData* a, const rSoundPhysicsSoftBody::cSoundPhysicsRequestData* b, u32 param) {
-    if (a->mData.Id >= b->mData.Id) {
-        if (b->mData.Id < a->mData.Id) {
-            return false;
-        } else {
-            return b->mData.Distance > a->mData.Distance;
-        }
-    } else {
-        return true;
-    }
-}
-
-bool rSoundPhysicsSoftBody::sortDistanceFunction(const rSoundPhysicsSoftBody::cSoundPhysicsRequestData* a, const rSoundPhysicsSoftBody::cSoundPhysicsRequestData* b, u32 param) {
-    return a->mData.Distance >= b->mData.Distance;
-}
-
-MtObject* rSoundPhysicsSoftBody::MyDTI::newInstance() const {
-    return new (16u) rSoundPhysicsSoftBody;
-}
-
 const MtDTI& rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getDTI() const {
     return rSoundPhysicsSoftBody::cSoundPhysicsRequestData::DTI;
 }
 
-rSoundPhysicsSoftBody::cSoundPhysicsRequestData::~cSoundPhysicsRequestData() {
-    if (mpSoundRequest == nullptr) {
-        return;
-    }
-    mpSoundRequest->release();
-    mpSoundRequest = nullptr;
+const MtDTI& rSoundPhysicsSoftBody::getDTI() const {
+    return rSoundPhysicsSoftBody::DTI;
 }
 
-void rSoundPhysicsSoftBody::cSoundPhysicsRequestData::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "Id", &mData.Id, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Distance", &mData.Distance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "SoundRequest", "resource", reinterpret_cast<MT_MFUNC>(&::rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getSoundRequest), reinterpret_cast<MT_MFUNC>(&::rSoundPhysicsSoftBody::cSoundPhysicsRequestData::setSoundRequest), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "ReqNo", &mData.ReqNo, 0u, 0u);
-}
-
-MtUI* rSoundPhysicsSoftBody::cSoundPhysicsRequestData::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-static auto ddon_emit_0x01b95510 __attribute__((used)) = &rSoundPhysicsSoftBody::cSoundPhysicsRequestData::getSoundRequest;
-
-void rSoundPhysicsSoftBody::cSoundPhysicsRequestData::setSoundRequest(rSoundRequest* pRes) {
-    if (mpSoundRequest != nullptr) {
-        mpSoundRequest->release();
-        mpSoundRequest = nullptr;
-    }
-    if (pRes == nullptr) {
-        return;
-    }
-    pRes->addRef();
-    mpSoundRequest = pRes;
-}
-
-MtObject* rSoundPhysicsSoftBody::cSoundPhysicsRequestData::MyDTI::newInstance() const {
-    return new (16u) rSoundPhysicsSoftBody::cSoundPhysicsRequestData;
+MT_CTSTR rSoundPhysicsSoftBody::getExt() const {
+    return "spsr";
 }
 
 inline rSoundPhysicsSoftBody::cSoundPhysicsRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

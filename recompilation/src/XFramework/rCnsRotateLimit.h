@@ -17,6 +17,7 @@ class MtProperty;
 class MtPropertyList;
 class MtStream;
 class MtUI;
+class uCnsRotateLimit;
 
 // Declarations
 class rCnsRotateLimit;
@@ -31,6 +32,7 @@ using u8 = unsigned char;
 
 class rCnsRotateLimit : public rConstraint
 {
+    friend class uCnsRotateLimit;
 public:
     class MyDTI;
     struct Data;

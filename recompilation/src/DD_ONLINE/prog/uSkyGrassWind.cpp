@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uSkyGrassWind::getDTI() const {
-    return uSkyGrassWind::DTI;
+inline uSkyGrassWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSkyGrassWind::MyDTI uSkyGrassWind::DTI("uSkyGrassWind", &::uGrassWindDirection::DTI, 4192ul, 0u, 0u);
+
+MtObject* uSkyGrassWind::MyDTI::newInstance() const {
+    return new (16u) uSkyGrassWind;
 }
 
 void* uSkyGrassWind::operator new(size_t sz, u32 align) {
@@ -51,11 +55,7 @@ void uSkyGrassWind::move() {
     }
 }
 
-inline uSkyGrassWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSkyGrassWind::MyDTI uSkyGrassWind::DTI("uSkyGrassWind", &::uGrassWindDirection::DTI, 4192ul, 0u, 0u);
-
-MtObject* uSkyGrassWind::MyDTI::newInstance() const {
-    return new (16u) uSkyGrassWind;
+const MtDTI& uSkyGrassWind::getDTI() const {
+    return uSkyGrassWind::DTI;
 }
 

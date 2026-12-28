@@ -20,8 +20,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sAreaHit::getDTI() const {
-    return sAreaHit::DTI;
+sAreaHit* sAreaHit::mpInstance;
+
+inline sAreaHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sAreaHit::MyDTI sAreaHit::DTI("sAreaHit", &::cSystem::DTI, 8352ul, 0u, 0u);
+
+MtObject* sAreaHit::MyDTI::newInstance() const {
+    return new (16u) sAreaHit;
 }
 
 void* sAreaHit::operator new(size_t sz, u32 align) {
@@ -114,14 +120,82 @@ void sAreaHit::reset() {
     mUID = 0;
 }
 
-__attribute__((weak)) void sAreaHit::move() {
-    DDON_STUB("sAreaHit::move")
-    /* stub */
+void sAreaHit::areaReset() {
+    for (u32 i = 0; i < mArray.length(); i++) {
+        if (mArray[i] == nullptr) {
+            mArray.erase(i);
+            i--;
+        }
+        cAreaHit* pAreaHit = static_cast<cAreaHit*>(mArray[i]);
+        if (!pAreaHit->mbFix) {
+            delete pAreaHit;
+            mArray.erase(i);
+            i--;
+        }
+    }
 }
 
-__attribute__((weak)) void sAreaHit::areaReset() {
-    DDON_STUB("sAreaHit::areaReset")
-    /* stub */
+void sAreaHit::move() {
+    if (sMain::getInstance()->isPause()) {
+        return;
+    }
+    if (mbPause) {
+        return;
+    }
+    u32 num_ah = 0;
+    for (u32 i = 0; i < mArray.length(); i++) {
+        cAreaHit* p = static_cast<cAreaHit*>(mArray[i]);
+        if (p && p->isEnable()) {
+            if (isParallel()) {
+                mAHPointer[num_ah] = p;
+                num_ah++;
+            } else {
+                p->move();
+            }
+        }
+    }
+    if (isParallel() && num_ah) {
+        u32 thread_num = sMain::getInstance()->getJobThreadNum();
+        u32 div_num = num_ah / thread_num;
+        cAreaHit** p_ah = mAHPointer;
+        for (u32 ui = 0; ui < thread_num; ui++) {
+            mJobInfo[ui].ah_array = p_ah;
+            if (ui == thread_num - 1) {
+                mJobInfo[ui].array_num = num_ah;
+            } else {
+                mJobInfo[ui].array_num = div_num;
+                num_ah -= div_num;
+                p_ah += div_num;
+            }
+            sMain::getInstance()->addJob(this, static_cast<MT_MFUNC64>(&sAreaHit::moveJob), reinterpret_cast<u64>(&mJobInfo[ui]));
+        }
+        sMain::getInstance()->executeJob(sMain::JOB_DYNAMICPTR);
+    }
+}
+
+cAreaHit* sAreaHit::create(AREAHIT_SHAPE_TYPE_ENUM shape, MtObject* pOwner) {
+    cAreaHit* phit = static_cast<cAreaHit*>(cAreaHit::DTI.newInstance());
+    if (phit != nullptr) {
+        phit->setup(shape, pOwner);
+        lock();
+        phit->mUID = ++mUID;
+        mArray.add(phit);
+        unlock();
+    }
+    return phit;
+}
+
+void sAreaHit::release(cAreaHit* p) {
+    if (p == nullptr) {
+        return;
+    }
+    lock();
+    if (mArray.find(p) != -1 && !p->mbFix) {
+        p->setEnable(false);
+        mArray.erase(p);
+        delete p;
+    }
+    unlock();
 }
 
 void sAreaHit::moveJob(uintptr move) {
@@ -149,179 +223,11 @@ void sAreaHit::applyWorldOffset(const MtVector3& offset, const MtVector3& absolu
     }
 }
 
-cAreaHit* sAreaHit::create(AREAHIT_SHAPE_TYPE_ENUM shape, MtObject* pOwner) {
-    // Approximate from the ELF
-    cAreaHit* phit = static_cast<cAreaHit*>(cAreaHit::DTI.cAreaHit::MyDTI::newInstance());
-    if (phit != nullptr) {
-        phit->setup(shape, pOwner);
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-            }
-            u16 t1 = mUID;
-            mUID = static_cast<unsigned short>(t1 + 1);
-            phit->mUID = mUID;
-            u32 t2 = mArray.mLength;
-            u32 t3 = mArray.mBufsiz;
-            if (t2 < t3) {
-                mArray.mLength = t2 + 1u;
-                mArray.mpArray[t2] = static_cast<MtObject*>(phit);
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return phit;
-            } else {
-                void* t4 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
-                memset(t4, 0, static_cast<size_t>(t3 + 32u) * 8);
-                memcpy(t4, static_cast<const void*>(mArray.mpArray), static_cast<size_t>(mArray.mLength) * 8);
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArray.mpArray));
-                mArray.mpArray = static_cast<MtObject* *>(t4);
-                mArray.mBufsiz = t3 + 32u;
-                u32 t5 = mArray.mLength;
-                mArray.mLength = t5 + 1u;
-                mArray.mpArray[t5] = static_cast<MtObject*>(phit);
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return phit;
-            }
-        } else {
-            u16 t1 = mUID;
-            mUID = static_cast<unsigned short>(t1 + 1);
-            phit->mUID = mUID;
-            u32 t2 = mArray.mLength;
-            u32 t3 = mArray.mBufsiz;
-            if (t2 < t3) {
-                mArray.mLength = t2 + 1u;
-                mArray.mpArray[t2] = static_cast<MtObject*>(phit);
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return phit;
-            } else {
-                void* t4 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
-                memset(t4, 0, static_cast<size_t>(t3 + 32u) * 8);
-                memcpy(t4, static_cast<const void*>(mArray.mpArray), static_cast<size_t>(mArray.mLength) * 8);
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArray.mpArray));
-                mArray.mpArray = static_cast<MtObject* *>(t4);
-                mArray.mBufsiz = t3 + 32u;
-                u32 t5 = mArray.mLength;
-                mArray.mLength = t5 + 1u;
-                mArray.mpArray[t5] = static_cast<MtObject*>(phit);
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return phit;
-            }
-        }
-    } else {
-        return phit;
-    }
-}
-
-void sAreaHit::release(cAreaHit* p) {
-    // Approximate from the ELF
-    if (p == nullptr) {
-        return;
-    }
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-            return;
-        }
-    }
-    u32 v2_0 = mArray.mLength;
-    if (v2_0 != 0) {
-        MtObject* * v2_1 = mArray.mpArray;
-        unsigned int i2_2 = 0;
-        unsigned int i7_3;
-        u32 v10_0;
-        unsigned int v10_8;
-        unsigned int v11_1;
-        u32 v11_2;
-        unsigned int v11_3;
-        for (;;) {
-            if (p == v2_1[i2_2]) {
-                if (i2_2 != 0xFFFFFFFFu) {
-                    if (!p->mbFix) {
-                        p->mbEnable = false;
-                        p->mDetect = 0;
-                        i7_3 = 0;
-                        for (;;) {
-                            if (p == v2_1[i7_3]) {
-                                if (!mArray.mAutoDelete) {
-                                    v10_0 = v2_0;
-                                } else {
-                                    delete p;
-                                    v10_0 = mArray.mLength;
-                                }
-                                v10_8 = i7_3 + 1u;
-                                if (v10_8 < v10_0) {
-                                    v11_1 = v10_8;
-                                    v11_2 = v10_0;
-                                    v11_3 = i7_3;
-                                    for (;;) {
-                                        mArray.mpArray[v11_3] = mArray.mpArray[v11_1];
-                                        if (v11_2 != (v11_1 + 1u)) {
-                                            v11_3 = v11_1;
-                                            v11_1 = v11_1 + 1u;
-                                        } else {
-                                            break;
-                                        }
-                                    }
-                                }
-                                mArray.mLength = v10_0 - 1u;
-                                break;
-                            } else {
-                                if ((i7_3 + 1u) < v2_0) {
-                                    i7_3 = i7_3 + 1u;
-                                } else {
-                                    break;
-                                }
-                            }
-                        }
-                        delete p;
-                    }
-                }
-                break;
-                break;
-            } else {
-                if ((i2_2 + 1u) < v2_0) {
-                    i2_2 = i2_2 + 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
-        return;
-    }
-    abort();
-}
-
 f32 sAreaHit::yaw(const MtVector3& vec) {
     return atan2f(vec.x, vec.z);
 }
 
-sAreaHit* sAreaHit::mpInstance;
-
-inline sAreaHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sAreaHit::MyDTI sAreaHit::DTI("sAreaHit", &::cSystem::DTI, 8352ul, 0u, 0u);
-
-MtObject* sAreaHit::MyDTI::newInstance() const {
-    return new (16u) sAreaHit;
+const MtDTI& sAreaHit::getDTI() const {
+    return sAreaHit::DTI;
 }
 

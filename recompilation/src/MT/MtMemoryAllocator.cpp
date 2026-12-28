@@ -16,65 +16,6 @@ extern MemoryAllocatorType elf_AllocatorRegistry_25bbf08 __asm__("_ZL17Allocator
 
 static MT_STR gWorkBuffer;
 
-MemoryAllocatorType::MemoryAllocatorType() {
-    memset(mAllocatorTypeStr, 0, sizeof(mAllocatorTypeStr));
-    registerAllocatorType(MtMemoryAllocator::DEFAULT, "DEFAULT");
-    registerAllocatorType(MtMemoryAllocator::GLOBAL, "GLOBAL");
-    registerAllocatorType(MtMemoryAllocator::STRING, "STRING");
-    registerAllocatorType(MtMemoryAllocator::ARRAY, "ARRAY");
-    registerAllocatorType(MtMemoryAllocator::COLLISION, "COLLISION");
-    registerAllocatorType(MtMemoryAllocator::ONION, "ONION");
-    registerAllocatorType(MtMemoryAllocator::GARLIC, "GARLIC");
-    registerAllocatorType(MtMemoryAllocator::TEMPORARY, "TEMPORARY");
-    registerAllocatorType(MtMemoryAllocator::DEVELOP, "DEVELOP");
-    registerAllocatorType(MtMemoryAllocator::UI, "UI");
-    registerAllocatorType(MtMemoryAllocator::COLLADA, "COLLADA");
-    registerAllocatorType(MtMemoryAllocator::UNDEFINED, "UNDEFINED");
-    mAllocatorTypeNum = MtMemoryAllocator::USER_ALLOCATOR;
-}
-
-MtAllocator* MtMemoryAllocator::getAllocator(const MtDTI& dti) {
-    return MtMemory::mpAllocatorType[dti.mAllocatorIndex];
-}
-
-void MtMemoryAllocator::setMtMemoryAllocator(const MtMemoryAllocator::Initializer& init) {
-    MT_CTSTR t0 = MtObject::DTI.mName;
-    u32 idx = init.getAllocatorID(t0);
-    if (idx != 0x7FFFFFFF) {
-        unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtObject::DTI) + 48);
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtObject::DTI) + 48) = ((idx & 63u) * 0x800000u) | (t2 & 0xE07FFFFFu);
-        MtObject::DTI.updateChildAlloc();
-    }
-    MtAllocator* t4 = *MtMemory::mpAllocatorType;
-    void* t5 = t4->memAlloc(512ul, 16u);
-    gWorkBuffer = static_cast<char*>(t5);
-    MtDTI* t7 = MtObject::DTI.mpChild;
-    void* v2_0;
-    if (t7 == nullptr) {
-        v2_0 = t5;
-    } else {
-        for (MtDTI* v0_3 = t7;;) {
-            recursiveSetAllocator(v0_3, init);
-            MtDTI* t9 = v0_3->mpNext;
-            if (t9 != nullptr) {
-                v0_3 = t9;
-            } else {
-                break;
-            }
-        }
-        char* t10 = gWorkBuffer;
-        v2_0 = t10;
-    }
-    MtAllocator* t11 = *MtMemory::mpAllocatorType;
-    unsigned long t12 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t11) + 0);
-    t11->memFree(v2_0);
-    gWorkBuffer = nullptr;
-}
-
-void MtMemoryAllocator::setAvailableAllocatorType(u32 num) {
-    elf_AllocatorRegistry_25bbf08.mAllocatorTypeNum = num;
-}
-
 MtMemoryAllocator::Initializer::Initializer(u32 max_entry) {
     mMaxEntryNum = max_entry;
     mEntryNum = 0;
@@ -162,9 +103,87 @@ u32 MtMemoryAllocator::Initializer::getAllocatorID(MT_CTSTR obj_name) const {
     return v2_0;
 }
 
-__attribute__((weak)) void recursiveSetAllocator(MtDTI* p_dti, const MtMemoryAllocator::Initializer& init) {
-    DDON_STUB("recursiveSetAllocator")
-    /* stub */
+MtAllocator* MtMemoryAllocator::getAllocator(const MtDTI& dti) {
+    return MtMemory::mpAllocatorType[dti.mAllocatorIndex];
+}
+
+void MtMemoryAllocator::setMtMemoryAllocator(const MtMemoryAllocator::Initializer& init) {
+    u32 idx = init.getAllocatorID(MtObject::DTI.getName());
+    if (idx != MtMemoryAllocator::UNKNOWN_ALLOCATOR) {
+        MtObject::DTI.setAllocIndex(idx, true);
+    }
+    gWorkBuffer = static_cast<MT_STR>(MtMemory::getAllocator(MtMemoryAllocator::DEFAULT)->memAlloc(512, 16));
+    for (MtDTI* p_dti = MtObject::DTI.mpChild; p_dti != nullptr; p_dti = p_dti->mpNext) {
+        recursiveSetAllocator(p_dti, init);
+    }
+    MtMemory::getAllocator(MtMemoryAllocator::DEFAULT)->memFree(gWorkBuffer);
+    gWorkBuffer = nullptr;
+}
+
+void recursiveSetAllocator(MtDTI* p_dti, const MtMemoryAllocator::Initializer& init) {
+    const auto removeScope = [](MT_STR name) {
+        s32 depth = 0;
+        for (size_t i = strlen(name) - 1; i != 0; i--) {
+            if (name[i] == '>') {
+                depth++;
+            } else if (name[i] == '<') {
+                depth--;
+            }
+            if (depth == 0 && name[i] == ':') {
+                name[i - 1] = '\0';
+                return true;
+            }
+        }
+        return false;
+    };
+    MtDTI* p_child;
+    u32 idx;
+    const MtDTI* p_parent = p_dti->getSuper();
+    idx = init.getAllocatorID(p_dti->getName());
+    while (p_parent != &MtObject::DTI && idx == MtMemoryAllocator::UNKNOWN_ALLOCATOR) {
+        idx = init.getAllocatorID(p_parent->getName());
+        p_parent = p_parent->getSuper();
+    }
+    if (idx == MtMemoryAllocator::UNKNOWN_ALLOCATOR) {
+        strcpy(gWorkBuffer, p_dti->getName());
+        while (removeScope(gWorkBuffer) && idx == MtMemoryAllocator::UNKNOWN_ALLOCATOR) {
+            idx = init.getAllocatorID(gWorkBuffer);
+            if (idx == MtMemoryAllocator::UNKNOWN_ALLOCATOR) {
+                p_parent = MtDTI::from(gWorkBuffer);
+                while (p_parent != nullptr && p_parent != &MtObject::DTI && idx == MtMemoryAllocator::UNKNOWN_ALLOCATOR) {
+                    idx = init.getAllocatorID(p_parent->getName());
+                    p_parent = p_parent->getSuper();
+                }
+            }
+        }
+    }
+    if (idx != MtMemoryAllocator::UNKNOWN_ALLOCATOR) {
+        p_dti->setAllocIndex(idx, true);
+    }
+    for (p_child = const_cast<MtDTI*>(p_dti->getChild()); p_child != nullptr; p_child = const_cast<MtDTI*>(p_child->getNext())) {
+        recursiveSetAllocator(p_child, init);
+    }
+}
+
+void MtMemoryAllocator::setAvailableAllocatorType(u32 num) {
+    elf_AllocatorRegistry_25bbf08.mAllocatorTypeNum = num;
+}
+
+MemoryAllocatorType::MemoryAllocatorType() {
+    memset(mAllocatorTypeStr, 0, sizeof(mAllocatorTypeStr));
+    registerAllocatorType(MtMemoryAllocator::DEFAULT, "DEFAULT");
+    registerAllocatorType(MtMemoryAllocator::GLOBAL, "GLOBAL");
+    registerAllocatorType(MtMemoryAllocator::STRING, "STRING");
+    registerAllocatorType(MtMemoryAllocator::ARRAY, "ARRAY");
+    registerAllocatorType(MtMemoryAllocator::COLLISION, "COLLISION");
+    registerAllocatorType(MtMemoryAllocator::ONION, "ONION");
+    registerAllocatorType(MtMemoryAllocator::GARLIC, "GARLIC");
+    registerAllocatorType(MtMemoryAllocator::TEMPORARY, "TEMPORARY");
+    registerAllocatorType(MtMemoryAllocator::DEVELOP, "DEVELOP");
+    registerAllocatorType(MtMemoryAllocator::UI, "UI");
+    registerAllocatorType(MtMemoryAllocator::COLLADA, "COLLADA");
+    registerAllocatorType(MtMemoryAllocator::UNDEFINED, "UNDEFINED");
+    mAllocatorTypeNum = MtMemoryAllocator::USER_ALLOCATOR;
 }
 
 inline void MemoryAllocatorType::registerAllocatorType(u32 id, MT_CTSTR name) {

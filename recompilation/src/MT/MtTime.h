@@ -100,9 +100,37 @@ inline s32 MtTime::getDay() {
     return mTm.tm_mday;
 }
 
+inline s32 MtTime::getHour() {
+    if (mTmTime != mTime) {
+        updateDate(mTime);
+    }
+    return mTm.tm_hour;
+}
+
+inline s32 MtTime::getMinute() {
+    if (mTmTime != mTime) {
+        updateDate(mTime);
+    }
+    return mTm.tm_min;
+}
+
 inline s32 MtTime::getMonth() {
     if (mTmTime != mTime) {
         updateDate(mTime);
     }
     return mTm.tm_mon + 1;
+}
+
+inline s32 MtTime::getSecond() {
+    if (mTmTime != mTime) { updateDate(mTime); }
+    return mTm.tm_sec;
+}
+
+inline s32 MtTime::getYear() {
+    if (mTmTime != mTime) { updateDate(mTime); }
+    return mTm.tm_year + 1900;
+}
+
+inline bool MtTime::operator>=(const MtTime& s) const {
+    return mTime >= s.mTime;
 }

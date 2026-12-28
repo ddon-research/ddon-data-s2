@@ -25,6 +25,7 @@ class MtUI;
 class cEquipData;
 class cGUIUtility;
 class cNetGameServer;
+class cPlayerLoadManager;
 class cSeedGameSvConnection;
 class cpJob09;
 namespace nGUIItem { class cItem; }
@@ -33,8 +34,11 @@ class sItemManager;
 class uGUIBase;
 class uGUICraft;
 class uGUIPPShop;
+class uGUIPopDetail01;
+class uGUIPopItemSelect;
 class uGUIQuestInfo;
 class uGUIQuestList;
+class uGUIQuestReward;
 class uGUIServerUITimeEvent;
 class uGUIShopBuy;
 class uHuman;
@@ -223,12 +227,14 @@ public:
 public:
     class rParam : public MtObject
     {
+        friend class cEquipData;
         friend class cGUIUtility;
         friend class cpJob09;
         friend class nGUIItem::cItem;
         friend class rItemList;
         friend class sItemManager;
         friend class uGUICraft;
+        friend class uGUIPopDetail01;
     public:
         enum PARAM_KIND
         {
@@ -1007,6 +1013,7 @@ public:
         friend class cEquipData;
         friend class cGUIUtility;
         friend class cNetGameServer;
+        friend class cPlayerLoadManager;
         friend class cSeedGameSvConnection;
         friend class cpJob09;
         friend class nGUIItem::cItem;
@@ -1016,8 +1023,10 @@ public:
         friend class uGUIBase;
         friend class uGUICraft;
         friend class uGUIPPShop;
+        friend class uGUIPopItemSelect;
         friend class uGUIQuestInfo;
         friend class uGUIQuestList;
+        friend class uGUIQuestReward;
         friend class uGUIServerUITimeEvent;
         friend class uGUIShopBuy;
         friend class uHuman;
@@ -1595,6 +1604,10 @@ inline u8 rItemList::rItemParam::getGrade() const {
     return this->mGrade;
 }
 
+inline u16 rItemList::rItemParam::getIconNo() const {
+    return mIconNo;
+}
+
 inline rItemList::ITEM_CATEGORY rItemList::rItemParam::getItemCategory() const {
     return static_cast<rItemList::ITEM_CATEGORY>(mCategory);
 }
@@ -1627,12 +1640,20 @@ inline bool rItemList::rItemParam::isBazaar() const {
     return (mFlag & (1 << FLAG_TYPE_BAZAAR)) != 0;
 }
 
+inline bool rItemList::rItemParam::isSell() const {
+    return (mFlag & 1) != 0;
+}
+
 inline void* rItemList::rItemParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rItemList::rItemParam::DTI)->memAlloc(sz, align, ::rItemList::rItemParam::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* rItemList::rParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::rItemList::rParam::DTI);
+}
+
+inline u16 rItemList::rParam::getJpJobPoint() {
+    return mParam.mParam2;
 }
 
 inline rItemList::rParam::PARAM_KIND rItemList::rParam::getKindType() {

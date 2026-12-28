@@ -16,22 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEfcTouchDownSmoke::getDTI() const {
-    return cpEfcTouchDownSmoke::DTI;
+inline cpEfcTouchDownSmoke::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEfcTouchDownSmoke::MyDTI cpEfcTouchDownSmoke::DTI("cpEfcTouchDownSmoke", &::cpComponent::DTI, 80ul, 0u, 0u);
+
+MtObject* cpEfcTouchDownSmoke::MyDTI::newInstance() const {
+    return new (16u) cpEfcTouchDownSmoke;
 }
 
 void* cpEfcTouchDownSmoke::operator new(size_t sz, u32 align) {
     return cpEfcTouchDownSmoke::getAllocator()->memAlloc(sz, align, cpEfcTouchDownSmoke::DTI.getID());
-}
-
-cpEfcTouchDownSmoke::cpEfcTouchDownSmoke() {
-}
-
-cpEfcTouchDownSmoke::~cpEfcTouchDownSmoke() {
-}
-
-void cpEfcTouchDownSmoke::updatePtr() {
-    this->cpComponent::updatePtr();
 }
 
 void cpEfcTouchDownSmoke::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
@@ -44,11 +38,17 @@ void cpEfcTouchDownSmoke::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 
     static_cast<sEffectExt*>(sEffect::getInstance())->setTouchDownSmokeEffect(static_cast<uDDOModel*>(getOwner()));
 }
 
-inline cpEfcTouchDownSmoke::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpEfcTouchDownSmoke::updatePtr() {
+    this->cpComponent::updatePtr();
+}
 
-cpEfcTouchDownSmoke::MyDTI cpEfcTouchDownSmoke::DTI("cpEfcTouchDownSmoke", &::cpComponent::DTI, 80ul, 0u, 0u);
+cpEfcTouchDownSmoke::cpEfcTouchDownSmoke() {
+}
 
-MtObject* cpEfcTouchDownSmoke::MyDTI::newInstance() const {
-    return new (16u) cpEfcTouchDownSmoke;
+cpEfcTouchDownSmoke::~cpEfcTouchDownSmoke() {
+}
+
+const MtDTI& cpEfcTouchDownSmoke::getDTI() const {
+    return cpEfcTouchDownSmoke::DTI;
 }
 

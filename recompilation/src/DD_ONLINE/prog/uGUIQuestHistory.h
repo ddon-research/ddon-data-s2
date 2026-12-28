@@ -276,6 +276,60 @@ inline uGUIQuestHistory::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rQuestHistoryData.h"
+
+inline void uGUIQuestHistory::adjustDetailScroll() {
+    mPointerPos = uGUIBase::getInstanceScreenPos(mDetail.mpInstNullPointer, MtVector3::Zero);
+}
+
+inline void uGUIQuestHistory::adjustListCursor() {
+    mList.mListCtrl.setListPos(false);
+    setupDetail();
+}
+
+inline void uGUIQuestHistory::callPointer(u32 prio) {
+    const MtVector2 pos = MtVector2(mPos) + mPointerPos;
+    setPointerPosReq(pos, prio);
+}
+
+inline cQuestHistoryData* uGUIQuestHistory::getHistoryData(u32 quest_id) {
+    if (mpHistoryData == nullptr) {
+        return nullptr;
+    }
+    cQuestHistoryData* pData = nullptr;
+    const u32 list_num = mpHistoryData->getDataNum();
+    for (u32 i = 0; i < list_num; i++) {
+        pData = mpHistoryData->getData(i);
+        if (pData != nullptr && pData->mQuestId == quest_id) {
+            return pData;
+        }
+    }
+    return nullptr;
+}
+
+inline MT_CTSTR uGUIQuestHistory::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline void uGUIQuestHistory::setupDetailCtrl() {
+    if (mpDetailCtrl != nullptr) {
+        const bool isEnable = mDetail.mScrollNum != 0;
+        if (isEnable) {
+            mpDetailCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        } else {
+            mpDetailCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    }
+}
+
+inline MtAllocator* uGUIQuestHistory::cListInfo::getAllocator() {
+    
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestHistory::cListInfo::DTI);
+}
+
+inline uGUIQuestHistory::stList::stList() : mpInstAinmWindowFrame(nullptr), mpInstAnimMask(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mItemBasePos(0.0f), mItemOffset(0.0f) {
+}
 
 inline void* uGUIQuestHistory::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestHistory::DTI)->memAlloc(sz, align, ::uGUIQuestHistory::DTI.::MtDTI::getID());

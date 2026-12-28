@@ -25,15 +25,58 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rEffect2D::getDTI() const {
-    return rEffect2D::DTI;
+inline rEffect2D::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffect2D::MyDTI rEffect2D::DTI("rEffect2D", &::cResource::DTI, 208ul, 0u, 0u);
+
+void rEffect2D::ResourceInfo::createParticleResources(rEffect2D::E2D_PARTICLE_COMMON* pParticleParam, u32 ParticleType) {
+    if (pParticleParam != nullptr) {
+        switch (ParticleType) {
+        case rEffect2D::PARTICLE_TYPE_SPRITE:
+        case rEffect2D::PARTICLE_TYPE_POLYLINE:
+        case rEffect2D::PARTICLE_TYPE_TEXLINE: {
+            rEffect2D::E2D_PARTICLE_PRIM_COMMON* pPrimCommonParam = static_cast<rEffect2D::E2D_PARTICLE_PRIM_COMMON*>(pParticleParam);
+            createAnim(pPrimCommonParam->AnimPath);
+            u32 num = 0;
+            for (u32 ctr = 0; ctr < rEffect2D::MAX_TEX; ctr++) {
+                num += createTexture(pPrimCommonParam->TexturePath[ctr], ctr);
+            }
+            if (num == 0) {
+                mStatus |= STATUS_NO_TEX_CREATE;
+            }
+            break;
+        }
+        case rEffect2D::PARTICLE_TYPE_MODEL:
+            createModel(static_cast<rEffect2D::E2D_PARTICLE_MODEL*>(pParticleParam)->ModelPath);
+            break;
+        default:
+            break;
+        }
+    }
+}
+
+rEffectAnim* rEffect2D::ResourceInfo::getAnim() {
+    return static_cast<rEffectAnim*>(mpChar);
+}
+
+rModel* rEffect2D::ResourceInfo::getModel() {
+    return static_cast<rModel*>(mpChar);
+}
+
+bool rEffect2D::ResourceInfo::checkCreate() {
+    return static_cast<unsigned short>(mStatus) == 0;
+}
+
+MtObject* rEffect2D::MyDTI::newInstance() const {
+    return new (16u) rEffect2D;
 }
 
 void rEffect2D::usage() {
 }
 
-MT_CTSTR rEffect2D::getExt() const {
-    return "e2d";
+rEffect2D::~rEffect2D() {
+    freeMemory();
+    mListNum = 0;
 }
 
 bool rEffect2D::load(MtStream& in) {
@@ -97,73 +140,6 @@ bool rEffect2D::load(MtStream& in) {
     }
     MtMemory::mpAllocatorType[7]->memFree(pTempBuff);
     return result;
-}
-
-bool rEffect2D::save(MtStream& out) {
-    MtDataWriter w(out, 4096u, 4096u);
-    if (mpParamBuff != nullptr) {
-        u32 t0 = mParamBuffSize;
-        u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(t0 + 32u, 16u));
-        if (pTempBuff != nullptr) {
-            reinterpret_cast<E2D_HEADER*>(pTempBuff)->Magic = 0x443245;
-            reinterpret_cast<E2D_HEADER*>(pTempBuff)->Version = 0x20120306;
-            u32 t1 = mParamBuffSize;
-            reinterpret_cast<E2D_HEADER*>(pTempBuff)->ParamBuffSize = t1;
-            reinterpret_cast<E2D_HEADER*>(pTempBuff)->ListNum = mListNum;
-            reinterpret_cast<E2D_HEADER*>(pTempBuff)->BaseFps = mBaseFps;
-            reinterpret_cast<E2D_HEADER*>(pTempBuff)->E2DHeader3214 = 0;
-            reinterpret_cast<E2D_HEADER*>(pTempBuff)->E2DHeader3218 = 0;
-            reinterpret_cast<E2D_HEADER*>(pTempBuff)->E2DHeader321c = 0;
-            memcpy(static_cast<void*>(&pTempBuff[32]), static_cast<const void*>(mpParamBuff), t1);
-            u32 writeSize = out.write(static_cast<const void*>(pTempBuff), t0 + 32u);
-            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pTempBuff));
-            return writeSize == (t0 + 32u);
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
-}
-
-void rEffect2D::clear() {
-    freeMemory();
-    mBaseFps = 0.0f;
-    mRTTextureNum = 0;
-    mpRTTexture[2] = nullptr;
-    mpRTTexture[1] = nullptr;
-    mpRTTexture[0] = nullptr;
-    mpBackTexture[2] = nullptr;
-    mpBackTexture[1] = nullptr;
-    mpBackTexture[0] = nullptr;
-    mResourceInfoNum = 0;
-    mResourceInfo = nullptr;
-    mParamBuffSize = 0;
-    mListNum = 0;
-    mpParamBuff = nullptr;
-    mAttr = 22;
-}
-
-void rEffect2D::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mResourceSize", reinterpret_cast<MT_MFUNC>(&::rEffect2D::getResourceSize), reinterpret_cast<MT_MFUNC>(&::rEffect2D::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mListNum", reinterpret_cast<MT_MFUNC>(&::rEffect2D::getListNum), reinterpret_cast<MT_MFUNC>(&::rEffect2D::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* rEffect2D::createUI(MtProperty& prop) {
-    return this->cResource::createUI(prop);
-}
-
-static auto ddon_emit_0x01b94dc0 __attribute__((used)) = &rEffect2D::getListNum;
-
-void rEffect2D::setDummyU32(u32) {
-}
-
-static auto ddon_emit_0x01b94d90 __attribute__((used)) = &rEffect2D::getResourceSize;
-
-rEffect2D::~rEffect2D() {
-    freeMemory();
-    mListNum = 0;
 }
 
 void rEffect2D::setupResourceInfo() {
@@ -235,6 +211,68 @@ void rEffect2D::setupResourceInfo() {
     }
 }
 
+bool rEffect2D::save(MtStream& out) {
+    MtDataWriter w(out, 4096u, 4096u);
+    if (mpParamBuff != nullptr) {
+        u32 t0 = mParamBuffSize;
+        u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(t0 + 32u, 16u));
+        if (pTempBuff != nullptr) {
+            reinterpret_cast<E2D_HEADER*>(pTempBuff)->Magic = 0x443245;
+            reinterpret_cast<E2D_HEADER*>(pTempBuff)->Version = 0x20120306;
+            u32 t1 = mParamBuffSize;
+            reinterpret_cast<E2D_HEADER*>(pTempBuff)->ParamBuffSize = t1;
+            reinterpret_cast<E2D_HEADER*>(pTempBuff)->ListNum = mListNum;
+            reinterpret_cast<E2D_HEADER*>(pTempBuff)->BaseFps = mBaseFps;
+            reinterpret_cast<E2D_HEADER*>(pTempBuff)->E2DHeader3214 = 0;
+            reinterpret_cast<E2D_HEADER*>(pTempBuff)->E2DHeader3218 = 0;
+            reinterpret_cast<E2D_HEADER*>(pTempBuff)->E2DHeader321c = 0;
+            memcpy(static_cast<void*>(&pTempBuff[32]), static_cast<const void*>(mpParamBuff), t1);
+            u32 writeSize = out.write(static_cast<const void*>(pTempBuff), t0 + 32u);
+            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pTempBuff));
+            return writeSize == (t0 + 32u);
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+void rEffect2D::clear() {
+    freeMemory();
+    mBaseFps = 0.0f;
+    mRTTextureNum = 0;
+    mpRTTexture[2] = nullptr;
+    mpRTTexture[1] = nullptr;
+    mpRTTexture[0] = nullptr;
+    mpBackTexture[2] = nullptr;
+    mpBackTexture[1] = nullptr;
+    mpBackTexture[0] = nullptr;
+    mResourceInfoNum = 0;
+    mResourceInfo = nullptr;
+    mParamBuffSize = 0;
+    mListNum = 0;
+    mpParamBuff = nullptr;
+    mAttr = 22;
+}
+
+void rEffect2D::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mResourceSize", reinterpret_cast<MT_MFUNC>(&::rEffect2D::getResourceSize), reinterpret_cast<MT_MFUNC>(&::rEffect2D::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mListNum", reinterpret_cast<MT_MFUNC>(&::rEffect2D::getListNum), reinterpret_cast<MT_MFUNC>(&::rEffect2D::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+static auto ddon_emit_0x01b94d90 __attribute__((used)) = &rEffect2D::getResourceSize;
+
+void rEffect2D::setDummyU32(u32) {
+}
+
+static auto ddon_emit_0x01b94dc0 __attribute__((used)) = &rEffect2D::getListNum;
+
+MtUI* rEffect2D::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
+}
+
 void rEffect2D::freeMemory() {
     for (u32 ctr = 0; ctr < 3u; ctr++) {
         if (this->mpRTTexture[ctr] != nullptr) {
@@ -267,50 +305,12 @@ void rEffect2D::freeMemory() {
     this->mParamBuffSize = 0;
 }
 
-inline rEffect2D::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffect2D::MyDTI rEffect2D::DTI("rEffect2D", &::cResource::DTI, 208ul, 0u, 0u);
-
-MtObject* rEffect2D::MyDTI::newInstance() const {
-    return new (16u) rEffect2D;
+const MtDTI& rEffect2D::getDTI() const {
+    return rEffect2D::DTI;
 }
 
-void rEffect2D::ResourceInfo::createParticleResources(rEffect2D::E2D_PARTICLE_COMMON* pParticleParam, u32 ParticleType) {
-    if (pParticleParam != nullptr) {
-        switch (ParticleType) {
-        case rEffect2D::PARTICLE_TYPE_SPRITE:
-        case rEffect2D::PARTICLE_TYPE_POLYLINE:
-        case rEffect2D::PARTICLE_TYPE_TEXLINE: {
-            rEffect2D::E2D_PARTICLE_PRIM_COMMON* pPrimCommonParam = static_cast<rEffect2D::E2D_PARTICLE_PRIM_COMMON*>(pParticleParam);
-            createAnim(pPrimCommonParam->AnimPath);
-            u32 num = 0;
-            for (u32 ctr = 0; ctr < rEffect2D::MAX_TEX; ctr++) {
-                num += createTexture(pPrimCommonParam->TexturePath[ctr], ctr);
-            }
-            if (num == 0) {
-                mStatus |= STATUS_NO_TEX_CREATE;
-            }
-            break;
-        }
-        case rEffect2D::PARTICLE_TYPE_MODEL:
-            createModel(static_cast<rEffect2D::E2D_PARTICLE_MODEL*>(pParticleParam)->ModelPath);
-            break;
-        default:
-            break;
-        }
-    }
-}
-
-rEffectAnim* rEffect2D::ResourceInfo::getAnim() {
-    return static_cast<rEffectAnim*>(mpChar);
-}
-
-rModel* rEffect2D::ResourceInfo::getModel() {
-    return static_cast<rModel*>(mpChar);
-}
-
-bool rEffect2D::ResourceInfo::checkCreate() {
-    return static_cast<unsigned short>(mStatus) == 0;
+MT_CTSTR rEffect2D::getExt() const {
+    return "e2d";
 }
 
 inline void rEffect2D::ResourceInfo::createAnim(MT_CHAR* pPath) {

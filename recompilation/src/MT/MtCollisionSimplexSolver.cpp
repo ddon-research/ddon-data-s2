@@ -46,42 +46,6 @@ bool MtCollisionUtil::MtSimplexSolver::addVertex(const MtVector3& w, const MtVec
     return true;
 }
 
-bool MtCollisionUtil::MtSimplexSolver::update(MtVector3& v, u32 LoopIndex) {
-    if (!mUpdate) {
-        v = mVec;
-        return mValidClosest;
-    }
-    mUpdate = false;
-    switch (mSimplexType) {
-    case TYPE_ID_NONE:
-        mValidClosest = false;
-        return false;
-    case TYPE_ID_POINT:
-        mVec = mSimplexVec[0];
-        break;
-    case TYPE_ID_LINESEGMENT:
-        closestLineSegment(mVec);
-        break;
-    case TYPE_ID_TRIANGLE:
-        closestTriangle<true>(mVec, mSimplexVec[0], mSimplexVec[1], mSimplexVec[2]);
-        break;
-    case TYPE_ID_TETRAHEDRON:
-        if (!closestTetrahedron(mVec, mSimplexVec[0], mSimplexVec[1], mSimplexVec[2], mSimplexVec[3])) {
-            mVec = MtVector3::Zero;
-        }
-        break;
-    default:
-        return false;
-    }
-    v = mVec;
-    return true;
-}
-
-__attribute__((weak)) void MtCollisionUtil::MtSimplexSolver::getClosestPosRegistedSimplex(MtVector3& posA, MtVector3& posB, MtVector3& normalA, MtVector3& normalB, const MtVector3& OffsetA, const MtVector3& OffsetB) {
-    DDON_STUB("MtCollisionUtil::MtSimplexSolver::getClosestPosRegistedSimplex")
-    /* stub */
-}
-
 void MtCollisionUtil::MtSimplexSolver::closestLineSegment(MtVector3& NextSeparateAxis) {
     f32 t0 = mSimplexVec[0].x;
     f32 t1 = mSimplexVec[0].y;
@@ -131,8 +95,15 @@ void MtCollisionUtil::MtSimplexSolver::closestLineSegment(MtVector3& NextSeparat
     }
 }
 
+__attribute__((weak)) void MtCollisionUtil::MtSimplexSolver::getClosestPosRegistedSimplex(MtVector3& posA, MtVector3& posB, MtVector3& normalA, MtVector3& normalB, const MtVector3& OffsetA, const MtVector3& OffsetB) {
+    DDON_STUB("MtCollisionUtil::MtSimplexSolver::getClosestPosRegistedSimplex")
+    /* stub */
+}
+
 __attribute__((weak)) bool MtCollisionUtil::MtSimplexSolver::closestTetrahedron(MtVector3& NextSeparateAxis, const MtVector3& p0, const MtVector3& p1, const MtVector3& p2, const MtVector3& p3) {
     DDON_STUB("MtCollisionUtil::MtSimplexSolver::closestTetrahedron")
     return {};
 }
+
+template unsigned int MtCollisionUtil::MtSimplexSolver::closestTriangle<false>(MtVector3&, const MtVector3&, const MtVector3&, const MtVector3&);
 

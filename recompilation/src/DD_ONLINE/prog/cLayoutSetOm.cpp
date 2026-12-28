@@ -46,8 +46,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cLayoutSetOm::getDTI() const {
-    return cLayoutSetOm::DTI;
+inline cLayoutSetOm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cLayoutSetOm::MyDTI cLayoutSetOm::DTI("cLayoutSetOm", &::cLayoutSet::DTI, 136ul, 0u, 0u);
+
+MtObject* cLayoutSetOm::MyDTI::newInstance() const {
+    return new (16u) cLayoutSetOm;
 }
 
 void* cLayoutSetOm::operator new(size_t sz, u32 align) {
@@ -60,6 +64,9 @@ cLayoutSetOm::cLayoutSetOm() {
 
 cLayoutSetOm::~cLayoutSetOm() {
     kill();
+}
+
+void cLayoutSetOm::createProperty(MtPropertyList& s) {
 }
 
 void cLayoutSetOm::setup() {
@@ -91,64 +98,6 @@ void cLayoutSetOm::finish() {
 void cLayoutSetOm::splitKillSub() {
 }
 
-void cLayoutSetOm::createProperty(MtPropertyList& s) {
-}
-
-MtObject* cLayoutSetOm::setLayoutUnit(rLayout* pLayout, u32 no, bool isForceSet, u32 mode) {
-    if (pLayout != nullptr) {
-        if ((getGroupParam() != nullptr) && (getGroupParam()->mKillAreaType == cGroupParam::KILL_AREA_ALL)) {
-            return setLayoutUnitClient(pLayout, no, isForceSet, mode);
-        }
-        return setLayoutUnitSever(pLayout, no, false, mode);
-    } else {
-        return nullptr;
-    }
-}
-
-__attribute__((weak)) MtObject* cLayoutSetOm::setLayoutUnitClient(rLayout* pLayout, u32 no, bool isForceSet, u32 mode) {
-    DDON_STUB("cLayoutSetOm::setLayoutUnitClient")
-    return nullptr;
-}
-
-__attribute__((weak)) MtObject* cLayoutSetOm::setLayoutUnitSever(rLayout* pLayout, u32 no, bool isForceSet, u32 mode) {
-    DDON_STUB("cLayoutSetOm::setLayoutUnitSever")
-    return nullptr;
-}
-
-bool cLayoutSetOm::deleteAllUnit() {
-    bool ret = false;
-    for (u32 i = 0; i < mUnitArray.length(); i++) {
-        cOmControl* pOmControl = static_cast<cOmControl*>(mUnitArray[i]);
-        if (pOmControl != nullptr) {
-            sOmManager::getInstance()->releaseOmCtrl(pOmControl);
-            ret = true;
-        }
-    }
-    return ret;
-}
-
-void cLayoutSetOm::deleteUnit(MtObject* pObj) {
-    const MtDTI& t0 = pObj->getDTI();
-    MT_CTSTR v0_1 = cOmControl::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            sOmManager::getInstance()->releaseOmCtrl(static_cast<cOmControl*>(pObj));
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void cLayoutSetOm::updateUnitPtrArray(bool isErase) {
-    DDON_STUB("cLayoutSetOm::updateUnitPtrArray")
-    /* stub */
-}
-
 bool cLayoutSetOm::canSetUnit() const {
     if (mLotType == rLayout::TYPE_PLAN) {
         cGroupParam* t0 = getGroupParam();
@@ -176,14 +125,6 @@ bool cLayoutSetOm::canSetUnit() const {
     }
 }
 
-bool cLayoutSetOm::isUseUnitData() const {
-    return false;
-}
-
-bool cLayoutSetOm::isLoadAreaChangeSet() const {
-    return true;
-}
-
 void cLayoutSetOm::moveSetUnit() {
     if (mpRsrc == nullptr) {
         return;
@@ -205,14 +146,234 @@ void cLayoutSetOm::moveSetUnit() {
     }
 }
 
-__attribute__((weak)) void cLayoutSetOm::moveSetUnitClient() {
-    DDON_STUB("cLayoutSetOm::moveSetUnitClient")
-    /* stub */
+void cLayoutSetOm::moveSetUnitClient() {
+    if (sSetManager::getInstance()->isLayoutBurst() && !sSetManager::getInstance()->mIsSetWaitOffRequest) {
+        if ((mLayoutID.mGroup & 31) != (sSetManager::getInstance()->mSetCount & 31)) {
+            return;
+        }
+    }
+    for (u32 i = 0; i < getUnitArray().length(); i++) {
+        if (getUnitArray()[i] == nullptr && isUnitDataEmpty(i)) {
+            getUnitArray()[i] = setLayoutUnitClient(mpRsrc, i, false, 0);
+            if (getUnitArray()[i] != nullptr) {
+                mIsDeleted = false;
+            }
+        }
+    }
+    if (isUpdateArea()) {
+        for (u32 i = 0; i < getUnitArray().length(); i++) {
+            if (getUnitArray()[i] != nullptr) {
+                rLayout::SetInfo* psi = mpRsrc->getSetInfo(i);
+                if (psi != nullptr) {
+                    cSetInfoCoord* psic = static_cast<cSetInfoCoord*>(psi->mpInfo);
+                    if (psic != nullptr && !isSplitSbc(psic->mTblIndex)) {
+                        if (static_cast<sAreaExt*>(sArea::getInstance())->isLestaniaStage() || mSplitID.mSplitID != 0 || !sSetManager::getInstance()->mIsSetPersistentEvenIfNoSbc) {
+                            deleteUnit(getUnitArray()[i]);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cLayoutSetOm::moveSetUnitSever() {
-    DDON_STUB("cLayoutSetOm::moveSetUnitSever")
-    /* stub */
+void cLayoutSetOm::moveSetUnitSever() {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
+        return;
+    }
+    if (!sGame::getInstance()->isParty()) {
+        return;
+    }
+    cGroupParam* pGP = getGroupParam();
+    if (pGP == nullptr) {
+        return;
+    }
+    if (!pGP->isRequestList()) {
+        CDataStageLayoutID layoutId = nLayout::createStageLayoutId(sGame::getInstance()->getStageNo(), pGP->getLayer(), pGP->getGroup());
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getItemSetList(layoutId)) {
+            pGP->setRequestList(true);
+        }
+        return;
+    }
+    if (!pGP->isSetupList()) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[cNetGameServer::COM_GET_ITEM_SET_LIST] == sNetworkExt::NET_STAT_ERROR) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog();
+        }
+        return;
+    }
+    for (u32 i = 0; i < mUnitArray.length(); i++) {
+        if (mUnitArray[i] != nullptr) {
+            continue;
+        }
+        if (!isUnitDataEmpty(i)) {
+            continue;
+        }
+        rLayout::SetInfo* psi = mpRsrc->getSetInfo(i);
+        if (psi == nullptr) {
+            continue;
+        }
+        cSetInfoCoord* psic = static_cast<cSetInfoCoord*>(psi->mpInfo);
+        if (psic == nullptr) {
+            continue;
+        }
+        if (psic->getAreaHitNo() >= 0) {
+            u32 areaHitNoBit = 1u << psic->getAreaHitNo();
+            if ((getAreaHitBit() & areaHitNoBit) != 0) {
+                mUnitArray[i] = setLayoutUnitSever(mpRsrc, i, false, 0);
+            }
+        } else {
+            mUnitArray[i] = setLayoutUnitSever(mpRsrc, i, false, 0);
+        }
+        if (mUnitArray[i] != nullptr) {
+            mIsDeleted = false;
+        }
+    }
+}
+
+MtObject* cLayoutSetOm::setLayoutUnitClient(rLayout* pLayout, u32 no, bool isForceSet, u32 mode) {
+    rLayout::SetInfo* psi = pLayout->getSetInfo(no);
+    if (!psi) {
+        return nullptr;
+    }
+    if (!sSetManager::getInstance()->isLayoutBurst() && !isForceSet) {
+        if (!sSetManager::getInstance()->mIsSetWaitOffRequest) {
+            const u32 stageSetCount = sSetManager::getInstance()->getSetCount() & 31;
+            if (mLayoutID.mGroup & 1) {
+                if (stageSetCount != (static_cast<u32>(psi->mID) & 31)) {
+                    return nullptr;
+                }
+            } else {
+                if (stageSetCount != ((static_cast<u32>(psi->mID) & 31) ^ 31)) {
+                    return nullptr;
+                }
+            }
+        }
+    }
+    cSetInfoCoord* psic = static_cast<cSetInfoCoord*>(psi->mpInfo);
+    if (!psic) {
+        return nullptr;
+    }
+    if (!isSplitSbc(psic->mTblIndex)) {
+        if (mSplitID.mSplitID != 0 || !sSetManager::getInstance()->isSetPersistentEvenIfNoSbc()) {
+            return nullptr;
+        }
+    }
+    nLayout::U_KIND kind = nLayout::U_OM;
+    if (mLotType == rLayout::TYPE_SCR) {
+        kind = nLayout::U_OM_SCR;
+    }
+    u32 inner_id = (psi->mID >> 5) & 31;
+    nLayout::stUniqueID uniqueId(nLayout::createUniqueID(kind, mLayoutID.mGroup, psi->mID, inner_id, sGame::getInstance()->getStageNo()));
+    cOmControl* pCtrl = sOmManager::getInstance()->getOmCtrl(uniqueId.mUniqueId);
+    if (pCtrl) {
+        return pCtrl;
+    }
+    const cGroupParam* pGp = mpGroupParam;
+    if (!pGp) {
+        return nullptr;
+    }
+    MtVector3 pos = sWorldOffset::getInstance()->getOffsetPos(MtVector3(psic->mPosition));
+    cOmParam* pOmParam = sOmManager::getInstance()->findOmParam(psic->mUnitID);
+    if (!pOmParam || !pOmParam->chkVersion()) {
+        return nullptr;
+    }
+    const cGroupParam* pGp2 = mpGroupParam;
+    if (!pGp2) {
+        return nullptr;
+    }
+    cOmControl* pCtrl2 = createUnitOm(psi);
+    return pCtrl2;
+}
+
+MtObject* cLayoutSetOm::setLayoutUnitSever(rLayout* pLayout, u32 no, bool isForceSet, u32 mode) {
+    rLayout::SetInfo* pSetInfoRes = pLayout->getSetInfo(no);
+    if (pSetInfoRes == nullptr) {
+        return nullptr;
+    }
+    cSetInfoCoord* pSetInfoCoord = static_cast<cSetInfoCoord*>(pSetInfoRes->mpInfo);
+    if (pSetInfoCoord == nullptr) {
+        return nullptr;
+    }
+    const s32 setInfoId = pSetInfoRes->mID;
+    const s32 omUnitId = pSetInfoCoord->mUnitID;
+    nLayout::U_KIND kind = nLayout::U_OM;
+    if (mLotType == rLayout::TYPE_SCR) {
+        kind = nLayout::U_OM_SCR;
+    }
+    u32 inner_id = (setInfoId >> 5) & 0x1f;
+    nLayout::stUniqueID uniqueId(nLayout::createUniqueID(kind, mLayoutID.mGroup, setInfoId, inner_id, sGame::getInstance()->getStageNo()));
+    cOmControl* pCtrl = sOmManager::getInstance()->getOmCtrl(uniqueId.mUniqueId);
+    if (pCtrl != nullptr) {
+        return pCtrl;
+    }
+    cGroupParam* pGp = getGroupParam();
+    if (pGp == nullptr) {
+        return nullptr;
+    }
+    cGroupParam::OmSetInfo* posi = pGp->getOmSetInfo(setInfoId);
+    if (posi == nullptr) {
+        if (!pGp->isRequestList() || !pGp->isSetupList()) {
+            return nullptr;
+        }
+        cOmParam* pparam = sOmManager::getInstance()->findOmParam(omUnitId);
+        if (pparam == nullptr) {
+            return nullptr;
+        }
+        if (!(pparam->mDetailBehavior & 0x10000) && pSetInfoCoord->mUnitID != 522640) {
+            return nullptr;
+        }
+        if (pGp->getDriftType() == cGroupParam::OM_DRIFT_NONE) {
+            if (pGp->mSetInfoList.length() != 0) {
+                pGp->setDriftType(cGroupParam::OM_DRIFT_EXIST);
+            } else {
+                pGp->setDriftType(cGroupParam::OM_DRIFT_NOT_EXIST);
+            }
+        }
+        switch (pGp->getDriftType()) {
+        case cGroupParam::OM_DRIFT_EXIST:
+            if (pparam->mDetailBehavior & 0x10000) {
+                pGp->addOmSetInfo(setInfoId, 0);
+            }
+            break;
+        case cGroupParam::OM_DRIFT_NOT_EXIST:
+            if (pSetInfoCoord->mUnitID == 522640) {
+                pGp->addOmSetInfo(setInfoId, 0);
+            }
+            break;
+        default:
+            break;
+        }
+        return nullptr;
+    }
+    cOmParam* pOmParam = sOmManager::getInstance()->findOmParam(omUnitId);
+    if (pOmParam == nullptr) {
+        return nullptr;
+    }
+    if (!pOmParam->chkVersion()) {
+        return nullptr;
+    }
+    const cGroupParam* pGp2 = getGroupParam();
+    if (pGp2 == nullptr) {
+        return nullptr;
+    }
+    cOmControl* pCtrl2 = createUnitOm(pSetInfoRes);
+    if (pCtrl2 == nullptr) {
+        return nullptr;
+    }
+    pCtrl2->mLot.mListStat = posi->mStatus;
+    pCtrl2->moveMapIcon();
+    return pCtrl2;
+}
+
+MtObject* cLayoutSetOm::setLayoutUnit(rLayout* pLayout, u32 no, bool isForceSet, u32 mode) {
+    if (pLayout != nullptr) {
+        if ((getGroupParam() != nullptr) && (getGroupParam()->mKillAreaType == cGroupParam::KILL_AREA_ALL)) {
+            return setLayoutUnitClient(pLayout, no, isForceSet, mode);
+        }
+        return setLayoutUnitSever(pLayout, no, false, mode);
+    } else {
+        return nullptr;
+    }
 }
 
 cOmControl* cLayoutSetOm::createUnitOm(const rLayout::SetInfo* psi) {
@@ -302,11 +463,61 @@ cOmControl* cLayoutSetOm::createUnitOm(const rLayout::SetInfo* psi) {
     return pCtrl;
 }
 
-inline cLayoutSetOm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool cLayoutSetOm::deleteAllUnit() {
+    bool ret = false;
+    for (u32 i = 0; i < mUnitArray.length(); i++) {
+        cOmControl* pOmControl = static_cast<cOmControl*>(mUnitArray[i]);
+        if (pOmControl != nullptr) {
+            sOmManager::getInstance()->releaseOmCtrl(pOmControl);
+            ret = true;
+        }
+    }
+    return ret;
+}
 
-cLayoutSetOm::MyDTI cLayoutSetOm::DTI("cLayoutSetOm", &::cLayoutSet::DTI, 136ul, 0u, 0u);
+void cLayoutSetOm::deleteUnit(MtObject* pObj) {
+    const MtDTI& t0 = pObj->getDTI();
+    MT_CTSTR v0_1 = cOmControl::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            sOmManager::getInstance()->releaseOmCtrl(static_cast<cOmControl*>(pObj));
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
 
-MtObject* cLayoutSetOm::MyDTI::newInstance() const {
-    return new (16u) cLayoutSetOm;
+void cLayoutSetOm::updateUnitPtrArray(bool isErase) {
+    u32 i = 0;
+    while (i < mUnitArray.length()) {
+        cOmControl* pCtrl = static_cast<cOmControl*>(mUnitArray[i]);
+        if (pCtrl != nullptr) {
+            if (!pCtrl->isEnableCtrl()) {
+                mUnitArray[i] = nullptr;
+            }
+        }
+        if (isErase && mUnitArray[i] == nullptr) {
+            mUnitArray.erase(i);
+            continue;
+        }
+        i++;
+    }
+}
+
+const MtDTI& cLayoutSetOm::getDTI() const {
+    return cLayoutSetOm::DTI;
+}
+
+bool cLayoutSetOm::isUseUnitData() const {
+    return false;
+}
+
+bool cLayoutSetOm::isLoadAreaChangeSet() const {
+    return true;
 }
 

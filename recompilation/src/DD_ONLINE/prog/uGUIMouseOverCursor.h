@@ -169,6 +169,15 @@ inline uGUIMouseOverCursor::cMOC::cMOC() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIMouseOverCursor::cMOC::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIMouseOverCursor::cMOC::DTI);
+}
+
+inline void uGUIMouseOverCursor::cMOC::setFadeStartCnt(f32 fCnt) {
+    mFadeStartCnt = fCnt;
+}
+
 inline MtAllocator* uGUIMouseOverCursor::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMouseOverCursor::DTI);
 }

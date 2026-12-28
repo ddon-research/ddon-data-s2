@@ -18,7 +18,10 @@ class MtVector3;
 class cAINavPathTrace;
 class cAIRouteInfo;
 class cAIRouteInfoParts;
+class cpPawnThink;
+class uCharacter;
 class uDDOModel;
+class uPawn;
 
 // Declarations
 class cpPathFinding;
@@ -34,6 +37,9 @@ using u32 = unsigned int;
 
 class cpPathFinding : public cpComponent
 {
+    friend class cpPawnThink;
+    friend class uCharacter;
+    friend class uPawn;
 public:
     class MyDTI;
 public:
@@ -129,6 +135,45 @@ inline f32 cpPathFinding::getTraceRange() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cAIPathTrace.h"
+
+template <typename T>
+void cpPathFinding::setLinkEvaluationFunc(T func, MtObject* obj) {
+    cAINavPathTrace* p_nav = mpNavTrace;
+    if (p_nav != nullptr) {
+        p_nav->setLinkEvaluationFunc(static_cast<cAIPathTrace::LINK_CALLBACK>(func), obj);
+    }
+}
+
+inline f32 cpPathFinding::getClimbHeight() const {
+    // unproven
+    return this->mClimbHeight;
+}
+
+inline f32 cpPathFinding::getDismountHeight() const {
+    // unproven
+    return this->mDismountHeight;
+}
+
+inline f32 cpPathFinding::getJumpDistance() const {
+    return this->mJumpDistance;
+}
+
+inline cAINavPathTrace* cpPathFinding::getNavigationMesh() {
+    return this->mpNavTrace;
+}
+
+inline void cpPathFinding::setAutoBackCheck(bool on) {
+    mAutoBackCheck = on;
+}
+
+inline void cpPathFinding::setOnAimGrand(bool on) {
+    mOnAimGrand = on;
+}
+
+inline void cpPathFinding::setRouteForceUpdateOn() {
+    mForceUpdate = true;
+}
 
 inline MtAllocator* cpPathFinding::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpPathFinding::DTI);

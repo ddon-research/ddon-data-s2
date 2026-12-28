@@ -524,6 +524,11 @@ inline MtPoint::MtPoint(const MtPoint& p) {
     this->xy = p.xy;
 }
 
+inline void MtPoint::operator-=(const MtPoint& p) {
+    x -= p.x;
+    y -= p.y;
+}
+
 inline bool MtPoint::operator==(const MtPoint& p) const {
     // unproven
     return xy == p.xy;
@@ -538,6 +543,11 @@ inline MtPointF::MtPointF(f32 sx, f32 sy) {
 inline MtPointF::MtPointF(const MtFloat2& v) {
     x = v.x;
     y = v.y;
+}
+
+inline s32 MtRange::calcRange(u32 random) const {
+    // unproven
+    return r != 0 ? s + random % (r + 1) : s;
 }
 
 inline MtRangeF::MtRangeF(f32 value0, f32 value1) {
@@ -584,11 +594,26 @@ inline MtRect::MtRect() {
     this->b = 0;
 }
 
+inline MtRect::MtRect(s32 w, s32 h) {
+    // unproven
+    this->l = 0;
+    this->t = 0;
+    this->r = w;
+    this->b = h;
+}
+
 inline MtRect::MtRect(const MtSize& sz) {
     l = 0;
     t = 0;
     r = sz.w;
     b = sz.h;
+}
+
+inline MtRect::MtRect(const MtPoint& pt, const MtSize& sz) {
+    l = pt.x;
+    t = pt.y;
+    r = pt.x + sz.w;
+    b = pt.y + sz.h;
 }
 
 inline s32 MtRect::getMax(s32 a, s32 b) const {
@@ -611,6 +636,13 @@ inline void MtRect::inflate(s32 x, s32 y) {
     r += x;
     t -= y;
     b += y;
+}
+
+inline bool MtRect::intersect(const MtRect& rt) const {
+    if (rt.l > r || l > rt.r || rt.t > b || t > rt.b) {
+        return false;
+    }
+    return true;
 }
 
 inline bool MtRect::intersect(const MtPoint& p) const {
@@ -646,6 +678,10 @@ inline void MtRect::operator&=(const MtRect& s) {
     }
 }
 
+inline MtRect MtRect::operator*(const f32 scale) const {
+    return MtRect(static_cast<s32>(l * scale), static_cast<s32>(t * scale), static_cast<s32>(r * scale), static_cast<s32>(b * scale));
+}
+
 inline MtRect MtRect::operator+(const MtPoint& s) const {
     // unproven
     return MtRect(l + s.x, t + s.y, r + s.x, b + s.y);
@@ -662,6 +698,11 @@ inline void MtRect::operator+=(const MtPoint& s) {
 inline bool MtRect::operator==(const MtRect& s) const {
     // unproven
     return r == s.r && t == s.t && l == s.l && b == s.b;
+}
+
+inline MtSize MtRect::size() const {
+    // unproven
+    return MtSize(w(), h());
 }
 
 inline s32 MtRect::w() const {
@@ -681,6 +722,20 @@ inline MtRectF::MtRectF(f32 sl, f32 st, f32 sr, f32 sb) {
     t = st;
     r = sr;
     b = sb;
+}
+
+inline MtRectF::MtRectF(const MtSizeF& sz) {
+    l = 0.0f;
+    t = 0.0f;
+    r = sz.w;
+    b = sz.h;
+}
+
+inline MtRectF::MtRectF(const MtPointF& pt, const MtSizeF& sz) {
+    l = pt.x;
+    t = pt.y;
+    r = pt.x + sz.w;
+    b = pt.y + sz.h;
 }
 
 inline MtRectF::MtRectF(const MtRect& rt) {
@@ -714,6 +769,19 @@ inline bool MtRectF::intersect(const MtPointF& p) const {
         return false;
     }
     return true;
+}
+
+inline void MtRectF::move(f32 x, f32 y) {
+    f32 width = r - l;
+    f32 height = b - t;
+    l = x;
+    t = y;
+    r = x + width;
+    b = y + height;
+}
+
+inline void MtRectF::move(const MtPointF& p) {
+    move(p.x, p.y);
 }
 
 inline void MtRectF::normalize() {
@@ -763,6 +831,19 @@ inline f32 MtRectF::w() const {
     return r - l;
 }
 
+inline MtSize::MtSize(const MtSizeF& p) {
+    w = static_cast<s32>(p.w);
+    h = static_cast<s32>(p.h);
+}
+
+inline const MtSize MtSize::operator*(const f32 scale) const {
+    // unproven
+    MtSize result;
+    result.w = static_cast<s32>(w * scale);
+    result.h = static_cast<s32>(h * scale);
+    return result;
+}
+
 inline const MtSize MtSize::operator+(const MtSize& p) const {
     return MtSize(w + p.w, h + p.h);
 }
@@ -790,4 +871,15 @@ inline MtSizeF::MtSizeF(const MtFloat2& v) {
 inline MtSizeF::MtSizeF(const MtSize& p) {
     w = static_cast<f32>(p.w);
     h = static_cast<f32>(p.h);
+}
+
+inline void MtSizeF::operator*=(const f32 scale) {
+    w *= scale;
+    h *= scale;
+}
+
+inline const MtSizeF& MtSizeF::operator=(const MtSize& p) {
+    w = static_cast<f32>(p.w);
+    h = static_cast<f32>(p.h);
+    return *this;
 }

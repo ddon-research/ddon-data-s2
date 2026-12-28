@@ -17,6 +17,7 @@ class MtDTI;
 class MtObject;
 class MtString;
 namespace nCaplink { class cAchievementListInfo; }
+class uGUICaplinkTopMenu;
 
 // Declarations
 namespace nCaplink { class ContentAchievementListGetAns; }
@@ -39,6 +40,7 @@ namespace nCaplink {
     class ContentAchievementListGetAns : public nCaplink::ContextListener
     {
         friend class nCaplink::ContentAchievementListGetReqCtx;
+        friend class ::uGUICaplinkTopMenu;
     public:
         ContentAchievementListGetAns();
         virtual void init();  // vtable slot 6

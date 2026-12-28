@@ -272,6 +272,34 @@ inline uGUIJobSelectCommon::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBa
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIJobSelectCommon::addListInfo(uGUIJobSelectCommon::cListInfo* pInfo) {
+    mList.mListInfo.add(pInfo);
+}
+
+inline bool uGUIJobSelectCommon::isDecide() {
+    return mIsDecide;
+}
+
+inline void uGUIJobSelectCommon::setFlowId(u32 flow_id) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) { mpDecideCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY); }
+    if (mpCancelCtrl != nullptr) { mpCancelCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY); }
+    if (flow_id == FLOW_LIST) {
+        if (mpDecideCtrl != nullptr) { mpDecideCtrl->setFocus(true); }
+        if (mpCancelCtrl != nullptr) { mpCancelCtrl->setFocus(true); }
+        if (mpDecideCtrl != nullptr) { mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY); }
+        if (mpCancelCtrl != nullptr) { mpCancelCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY); }
+        setupList();
+    }
+}
+
+inline uGUIJobSelectCommon::stList::stList() : mpInstScissorMask(nullptr) {
+    mListInfo.setAutoDelete(true);
+}
+
+inline uGUIJobSelectCommon::stMain::stMain() : mpObjMsgTitle(nullptr) {
+}
+
 inline MtAllocator* uGUIJobSelectCommon::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIJobSelectCommon::DTI);
 }

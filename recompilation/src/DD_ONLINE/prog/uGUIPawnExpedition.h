@@ -383,6 +383,131 @@ inline uGUIPawnExpedition::cHeaderInfo::cHeaderInfo() : uGUIBase::cScrollListInf
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "uGUIAreaMaster.h"
+#include "uGUIPopBuffBonus.h"
+
+inline void uGUIPawnExpedition::adjustListCursor(bool is_immediate) {
+    cListInfo* pInfo = getListInfo();
+    if (pInfo != nullptr) {
+        mList.mListCtrl.getCursor()->setPosTargetY(pInfo->mBottomPos - mVar.mParam_cr_list00_y, is_immediate);
+    }
+}
+
+inline void uGUIPawnExpedition::eventAdjustCursor() {
+    if (mFlowId == FLOW_LIST) {
+        adjustListCursor(false);
+    }
+}
+
+inline void uGUIPawnExpedition::eventCancel() {
+    if (mFlowId == FLOW_LIST) {
+        setFlowId(FLOW_END, true);
+    }
+}
+
+inline void uGUIPawnExpedition::eventDecide() {
+    if (mFlowId == FLOW_LIST) {
+        setFlowId(FLOW_SELECT_SPOT, true);
+    }
+}
+
+inline u32 uGUIPawnExpedition::getAreaSallyNum(u32 area_id) {
+    u32 num = 0;
+    const nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_INFO_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionSallyInfoPacket();
+    if (pData == nullptr) {
+        return num;
+    }
+    const MtTypedArray<CDataPawnExpeditionClanSallySpotInfo>& list = pData->m_ClanSallySpotInfoList;
+    for (u32 i = 0; i < list.length(); i++) {
+        const CDataPawnExpeditionClanSallySpotInfo* pList = list[i];
+        if (pList != nullptr && pList->m_unAreaID == area_id) {
+            num += pList->m_unSallyNum;
+        }
+    }
+    return num;
+}
+
+inline uGUIPawnExpedition::cListInfo* uGUIPawnExpedition::getListInfo() {
+    return getListInfo(mList.mListCtrl.getCtrl() != nullptr ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0);
+}
+
+inline uGUIPawnExpedition::cListInfo* uGUIPawnExpedition::getListInfo(u32 index) {
+    return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
+}
+
+inline void uGUIPawnExpedition::hideBuffBonus() {
+    if (mpGUIPopBuffBonus != nullptr) {
+        mpGUIPopBuffBonus->kill();
+        mpGUIPopBuffBonus = nullptr;
+    }
+}
+
+inline bool uGUIPawnExpedition::isHotSpotArea(u32 area_id) {
+    const nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_INFO_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionSallyInfoPacket();
+    if (pData == nullptr) {
+        return false;
+    }
+    const MtTypedArray<CDataAreaSpotSet>& list = pData->m_HotSpotInfoList;
+    for (u32 i = 0; i < list.length(); i++) {
+        const CDataAreaSpotSet* pList = list[i];
+        if (pList != nullptr && pList->m_unAreaId == area_id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool uGUIPawnExpedition::isReleasedArea(u32 area_id) {
+    const nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_INFO_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionSallyInfoPacket();
+    if (pData == nullptr) {
+        return false;
+    }
+    const MtTypedArray<CDataCommonU32>& list = pData->m_AreaIdList;
+    for (u32 i = 0; i < list.length(); i++) {
+        const CDataCommonU32* pList = list[i];
+        if (pList != nullptr && pList->m_unvalue == area_id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline void uGUIPawnExpedition::setupBuffBonus() {
+    if (mpGUIPopBuffBonus == nullptr) {
+        mpGUIPopBuffBonus = new (16u) uGUIPopBuffBonus;
+        sUnit* pUnit = sUnit::getInstance();
+        pUnit->addBottom(static_cast<MOVE_LINE>(pUnit->getNextMoveLineId(getMoveLine())), mpGUIPopBuffBonus, getUnitGroup());
+        mpGUIPopBuffBonus->setBasePointerPriority(getNextBasePointerPriority(), 0);
+    }
+}
+
+inline void uGUIPawnExpedition::updateSelectSpot() {
+    if (mpGUIAreaMaster == nullptr || mpGUIAreaMaster->getResult() == RESULT_EXIT) {
+        const bool isReqSuccess = mpGUIAreaMaster != nullptr ? mpGUIAreaMaster->isPawnExpeditionReqSuccess() : false;
+        mIsSally = isReqSuccess ? mpGUIAreaMaster->isPawnExpeditionSally() : false;
+        if (mpGUIAreaMaster != nullptr) {
+            mpGUIAreaMaster->exitGUI();
+        }
+        mpGUIAreaMaster = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+        if (!mIsSally && isReqSuccess) {
+            setFlowId(FLOW_LIST, false);
+        } else {
+            setFlowId(FLOW_END, true);
+        }
+    }
+}
+
+inline MtAllocator* uGUIPawnExpedition::cHeaderInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIPawnExpedition::cHeaderInfo::DTI);
+}
+
+inline MtAllocator* uGUIPawnExpedition::cListInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIPawnExpedition::cListInfo::DTI);
+}
 
 __attribute__((used)) inline uGUIPawnExpedition::stList::stList() : mpObjMsgHeader00(nullptr), mpObjMsgHeader01(nullptr), mpObjMsgHeader02(nullptr), mpObjPolyMaskCenter(nullptr) {
     // unproven

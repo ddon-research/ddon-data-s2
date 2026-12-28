@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::DepthStencilState::getDTI() const {
-    return nDraw::DepthStencilState::DTI;
+inline nDraw::DepthStencilState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::DepthStencilState::MyDTI nDraw::DepthStencilState::DTI("nDraw::DepthStencilState", &::nDraw::Resource::DTI, 40ul, 0u, 0u);
+
+MtObject* nDraw::DepthStencilState::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::DepthStencilState(static_cast<const nDraw::DEPTHSTENCIL_DESC*>(nullptr));
 }
 
 void* nDraw::DepthStencilState::operator new(size_t sz, u32 align) {
@@ -86,11 +90,7 @@ nDraw::DepthStencilState::DepthStencilState(const nDraw::DEPTHSTENCIL_DESC* pdes
 nDraw::DepthStencilState::~DepthStencilState() {
 }
 
-inline nDraw::DepthStencilState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nDraw::DepthStencilState::MyDTI nDraw::DepthStencilState::DTI("nDraw::DepthStencilState", &::nDraw::Resource::DTI, 40ul, 0u, 0u);
-
-MtObject* nDraw::DepthStencilState::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::DepthStencilState(static_cast<const nDraw::DEPTHSTENCIL_DESC*>(nullptr));
+const MtDTI& nDraw::DepthStencilState::getDTI() const {
+    return nDraw::DepthStencilState::DTI;
 }
 

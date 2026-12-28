@@ -11,29 +11,37 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAdjustParam::getDTI() const {
-    return cAdjustParam::DTI;
+inline cAdjustParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAdjustParam::MyDTI cAdjustParam::DTI("cAdjustParam", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rAdjustParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAdjustParam::MyDTI rAdjustParam::DTI("rAdjustParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cAdjustParam::MyDTI::newInstance() const {
+    return new (16u) cAdjustParam;
 }
 
 void cAdjustParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mParam", &mParam, 0u, 0u);
 }
 
-inline cAdjustParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool rAdjustParam::loadData(MtDataReader& in, cAdjustParam* pData) {
+    pData->mParam = in.readF32();
+    return true;
+}
 
-cAdjustParam::MyDTI cAdjustParam::DTI("cAdjustParam", &::MtObject::DTI, 16ul, 0u, 0u);
+MtObject* rAdjustParam::MyDTI::newInstance() const {
+    return new (16u) rAdjustParam;
+}
 
-MtObject* cAdjustParam::MyDTI::newInstance() const {
-    return new (16u) cAdjustParam;
+const MtDTI& cAdjustParam::getDTI() const {
+    return cAdjustParam::DTI;
 }
 
 const MtDTI& rAdjustParam::getDTI() const {
     return rAdjustParam::DTI;
-}
-
-bool rAdjustParam::loadData(MtDataReader& in, cAdjustParam* pData) {
-    pData->mParam = in.readF32();
-    return true;
 }
 
 MT_CTSTR rAdjustParam::getExt() const {
@@ -42,14 +50,6 @@ MT_CTSTR rAdjustParam::getExt() const {
 
 u32 rAdjustParam::getDataVersion() const {
     return 256;
-}
-
-inline rAdjustParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAdjustParam::MyDTI rAdjustParam::DTI("rAdjustParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rAdjustParam::MyDTI::newInstance() const {
-    return new (16u) rAdjustParam;
 }
 
 template cAdjustParam* rTbl2<cAdjustParam>::getData(unsigned int);

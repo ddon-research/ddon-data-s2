@@ -94,8 +94,12 @@ extern const u32 FuncSearchTbl[61] = {
 };
 }
 
-const MtDTI& cTalkStateGreeting::getDTI() const {
-    return cTalkStateGreeting::DTI;
+inline cTalkStateGreeting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateGreeting::MyDTI cTalkStateGreeting::DTI("cTalkStateGreeting", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateGreeting::MyDTI::newInstance() const {
+    return new (16u) cTalkStateGreeting;
 }
 
 void* cTalkStateGreeting::operator new(size_t sz, u32 align) {
@@ -143,14 +147,88 @@ __attribute__((weak)) void cTalkStateGreeting::routineCreate() {
     /* stub */
 }
 
-__attribute__((weak)) void cTalkStateGreeting::createTalkSelect_PrioNormal() {
-    DDON_STUB("cTalkStateGreeting::createTalkSelect_PrioNormal")
-    /* stub */
+void cTalkStateGreeting::createTalkSelect_PrioNormal() {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        return;
+    }
+    u32 questId = sTalkManager::getInstance()->getTargetQuestId();
+    u32 npcId = pTalkCp->getNpcId();
+    u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
+    if (pTalkCp->isForceListTalk()) {
+        questId = 0;
+    }
+    if (sQuestManagerExt::getInstance()->isHaveEnableQuestTalk(nQuest::QUEST_TYPE_CYCLE_01, npcId, questId, false) ||
+        sQuestManagerExt::getInstance()->isHaveEnableQuestTalk(nQuest::QUEST_TYPE_CYCLE_04, npcId, questId, false)) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(sTalkManager::getInstance()->getTalkItemName(3), 0, nHuman::JOB_ID_NONE, uFinalPageIdx, true);
+        sTalkManager::getInstance()->addSelectData(nTalk::cSelectData::SELECT_TYPE_TALK, nTalk::TALK_STATE_CYCLE_SELECT, 0);
+    }
+    bool chkQuestId = false;
+    if (sTalkManager::getInstance()->getNpcCtrl() != nullptr) {
+        uControlNpc* pCtrlNpc = static_cast<uControlNpc*>(sTalkManager::getInstance()->getNpcCtrl());
+        chkQuestId = !pCtrlNpc->isDispElseQuestTalk();
+    }
+    if (sQuestManagerExt::getInstance()->isHaveEnableQuestTalk(nQuest::QUEST_TYPE_MAIN, npcId, questId, chkQuestId) ||
+        sQuestManagerExt::getInstance()->isHaveEnableQuestTalk(nQuest::QUEST_TYPE_SET, npcId, questId, chkQuestId) ||
+        sQuestManagerExt::getInstance()->isHaveEnableQuestTalk(nQuest::QUEST_TYPE_TIME_LIMITED, npcId, questId, chkQuestId) ||
+        sQuestManagerExt::getInstance()->isHaveEnableQuestTalk(nQuest::QUEST_TYPE_TUTORIAL, npcId, questId, chkQuestId)) {
+        nQuest::SCHEDULE_ID scheduleId = nQuest::INVALID_SCHEDULE_ID;
+        bool isChkFunc = false;
+        for (u32 i = 0; i < 61; i++) {
+            if (sQuestManagerExt::getInstance()->getFuncChkScheduleId(::nNpc::FuncSearchTbl[i]) != nQuest::INVALID_SCHEDULE_ID) {
+                isChkFunc = true;
+                break;
+            }
+        }
+        if (!isChkFunc) {
+            scheduleId = sQuestManagerExt::getInstance()->getHaveQuestTalkConnectMarkerScheduleId(npcId, nQuest::INVALID_QUEST_ID, true);
+            switch (sQuestManagerExt::getInstance()->getQuestType(scheduleId)) {
+            case nQuest::QUEST_TYPE_CYCLE_01:
+            case nQuest::QUEST_TYPE_CYCLE_04:
+                scheduleId = nQuest::INVALID_SCHEDULE_ID;
+                break;
+            default:
+                break;
+            }
+        }
+        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(sTalkManager::getInstance()->getTalkItemName(1), scheduleId.toU32(), nHuman::JOB_ID_NONE, uFinalPageIdx, false);
+        sTalkManager::getInstance()->addSelectData(nTalk::cSelectData::SELECT_TYPE_TALK, nTalk::TALK_STATE_QUEST_SELECT, 0);
+    }
 }
 
-__attribute__((weak)) void cTalkStateGreeting::createTalkSelect_PrioLow() {
-    DDON_STUB("cTalkStateGreeting::createTalkSelect_PrioLow")
-    /* stub */
+void cTalkStateGreeting::createTalkSelect_PrioLow() {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        return;
+    }
+    u32 npcId = pTalkCp->getNpcId();
+    u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
+    for (u32 i = 0; i < 61; i++) {
+        u32 funcId = static_cast<const volatile u32*>(::nNpc::FuncSearchTbl)[i];
+        if (funcId == 0) {
+            break;
+        }
+        if (!sNpcManager::getInstance()->isHaveEnableFunction(npcId, funcId)) {
+            continue;
+        }
+        if (funcId == 43) {
+            cCycleQuestSubCategoryManager* pMgr = sQuestManagerExt::getInstance()->getCycleContentsSubCategoryMgr(npcId);
+            if (pMgr == nullptr || !pMgr->isDistEnable() || pMgr->getCycleContentsPeriod() != nQuest::CYCLE_CONTENTS_PERIOD_RECEIVING) {
+                continue;
+            }
+        }
+        if (funcId == 12) {
+            cCycleQuestSubCategoryManager* pMgr = sQuestManagerExt::getInstance()->getCycleContentsSubCategoryMgr(npcId);
+            if (pMgr == nullptr || !pMgr->isDistEnable() || pMgr->getCycleContentsPeriod() != nQuest::CYCLE_CONTENTS_PERIOD_HOLDING) {
+                continue;
+            }
+        }
+        u32 ScheduleId = sQuestManagerExt::getInstance()->getFuncChkScheduleId(funcId);
+        MtString check;
+        check.format("FUNC_SELECT_NAME_%d", funcId);
+        static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(sTalkManager::getInstance()->getFuncName(check.ptr()), ScheduleId, nHuman::JOB_ID_NONE, uFinalPageIdx, false);
+        sTalkManager::getInstance()->addSelectData(nTalk::cSelectData::SELECT_TYPE_TALK, nTalk::funcId2TalkState(funcId), 0);
+    }
 }
 
 cTalkStateGreeting::cTalkStateGreeting() {
@@ -162,11 +240,7 @@ cTalkStateGreeting::~cTalkStateGreeting() {
 void cTalkStateGreeting::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateGreeting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateGreeting::MyDTI cTalkStateGreeting::DTI("cTalkStateGreeting", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateGreeting::MyDTI::newInstance() const {
-    return new (16u) cTalkStateGreeting;
+const MtDTI& cTalkStateGreeting::getDTI() const {
+    return cTalkStateGreeting::DTI;
 }
 

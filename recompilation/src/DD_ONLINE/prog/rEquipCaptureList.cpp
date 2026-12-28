@@ -18,8 +18,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rEquipCaptureList::getDTI() const {
-    return rEquipCaptureList::DTI;
+inline rEquipCaptureList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEquipCaptureList::MyDTI rEquipCaptureList::DTI("rEquipCaptureList", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rEquipCaptureList::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEquipCaptureList::cData::MyDTI rEquipCaptureList::cData::DTI("rEquipCaptureList::cData", &::MtObject::DTI, 208ul, 0u, 0u);
+
+MtObject* rEquipCaptureList::MyDTI::newInstance() const {
+    return new (16u) rEquipCaptureList;
 }
 
 rEquipCaptureList::~rEquipCaptureList() {
@@ -48,14 +56,6 @@ rEquipCaptureList::~rEquipCaptureList() {
     mArray.mpArray = nullptr;
     mArray.mBufsiz = 0;
     mArray.mLength = 0;
-}
-
-MT_CTSTR rEquipCaptureList::getExt() const {
-    return "ecl";
-}
-
-MT_CTSTR rEquipCaptureList::getName() const {
-    return "rEquipCaptureList";
 }
 
 void rEquipCaptureList::createProperty(MtPropertyList& s) {
@@ -118,16 +118,8 @@ void rEquipCaptureList::clear() {
     mArray.mLength = 0;
 }
 
-inline rEquipCaptureList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEquipCaptureList::MyDTI rEquipCaptureList::DTI("rEquipCaptureList", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rEquipCaptureList::MyDTI::newInstance() const {
-    return new (16u) rEquipCaptureList;
-}
-
-const MtDTI& rEquipCaptureList::cData::getDTI() const {
-    return rEquipCaptureList::cData::DTI;
+MtObject* rEquipCaptureList::cData::MyDTI::newInstance() const {
+    return new (16u) rEquipCaptureList::cData;
 }
 
 rEquipCaptureList::cData::~cData() {
@@ -161,17 +153,40 @@ bool rEquipCaptureList::cData::save(MtDataWriter& w) {
     return true;
 }
 
-__attribute__((weak)) void rEquipCaptureList::cData::copy(rEquipCaptureList::cData* pSrc, bool isXml) {
-    DDON_STUB("rEquipCaptureList::cData::copy")
-    /* stub */
+void rEquipCaptureList::cData::copy(rEquipCaptureList::cData* pSrc, bool isXml) {
+    if (pSrc != nullptr) {
+        mItemId = pSrc->mItemId;
+        mName = pSrc->mName;
+        mModelNo = pSrc->mModelNo;
+        mPartsNo = pSrc->mPartsNo;
+        mColorNo = pSrc->mColorNo;
+        mEqpCtgr = pSrc->mEqpCtgr;
+        mCameraPos = pSrc->mCameraPos;
+        mCameraTarget = pSrc->mCameraTarget;
+        mCameraUp = pSrc->mCameraUp;
+        mCameraFov = pSrc->mCameraFov;
+        mInfiniteLightDir = pSrc->mInfiniteLightDir;
+        mInfiniteLightColor = pSrc->mInfiniteLightColor;
+        mPointLightPos = pSrc->mPointLightPos;
+        mPointLightColor = pSrc->mPointLightColor;
+        mHemiSphereLightColor = pSrc->mHemiSphereLightColor;
+    }
 }
 
-inline rEquipCaptureList::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rEquipCaptureList::getDTI() const {
+    return rEquipCaptureList::DTI;
+}
 
-rEquipCaptureList::cData::MyDTI rEquipCaptureList::cData::DTI("rEquipCaptureList::cData", &::MtObject::DTI, 208ul, 0u, 0u);
+MT_CTSTR rEquipCaptureList::getExt() const {
+    return "ecl";
+}
 
-MtObject* rEquipCaptureList::cData::MyDTI::newInstance() const {
-    return new (16u) rEquipCaptureList::cData;
+MT_CTSTR rEquipCaptureList::getName() const {
+    return "rEquipCaptureList";
+}
+
+const MtDTI& rEquipCaptureList::cData::getDTI() const {
+    return rEquipCaptureList::cData::DTI;
 }
 
 template MtTypedArray<rEquipCaptureList::cData>::~MtTypedArray();

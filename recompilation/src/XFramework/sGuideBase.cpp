@@ -39,30 +39,6 @@ void sGuideBase::move() {
     moveEx();
 }
 
-void sGuideBase::addUser(s32 user_index, s32 user_id) {
-    // workaround
-    extern int sceNpGetState(SceUserServiceUserId, SceNpState*) __asm__("sceNpGetState");
-    extern int sceNpGetNpId(SceUserServiceUserId, SceNpId*) __asm__("sceNpGetNpId");
-    const SceUserServiceUserId native_user_id = user_id;
-    SceNpState np_state = SCE_NP_STATE_UNKNOWN;
-    SceNpId np_id;
-    memset(&np_id, 0, sizeof(np_id));
-    sceNpGetState(native_user_id, &np_state);
-    sceNpGetNpId(native_user_id, &np_id);
-    MtNetMediator::getInstance()->addPsnUsrInfo(native_user_id, user_index, np_state, np_id);
-}
-
-void sGuideBase::removeUser(s32 user_index, s32 user_id) {
-    (MtNetMediator::mpInstance)->MtNetMediator::removePsnUsrInfo(user_id);
-}
-
-void sGuideBase::onSystemService(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {
-    const SceNpSessionInvitationEventParam* p = reinterpret_cast<const SceNpSessionInvitationEventParam*>(pparam);
-    MtNetCore::onGuideInviteAccepted(0, const_cast<SceNpSessionInvitationEventParam*>(p));
-    // workaround
-    this->onInviteAccepted(*reinterpret_cast<const s32*>(pparam + 0x8c));
-}
-
 void sGuideBase::initUser() {
     // workaround
     extern int sceNpGetState(SceUserServiceUserId, SceNpState*) __asm__("sceNpGetState");
@@ -78,5 +54,29 @@ void sGuideBase::initUser() {
             MtNetMediator::getInstance()->addPsnUsrInfo(native_user_id, i, np_state, np_id);
         }
     }
+}
+
+void sGuideBase::onSystemService(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {
+    const SceNpSessionInvitationEventParam* p = reinterpret_cast<const SceNpSessionInvitationEventParam*>(pparam);
+    MtNetCore::onGuideInviteAccepted(0, const_cast<SceNpSessionInvitationEventParam*>(p));
+    // workaround
+    this->onInviteAccepted(*reinterpret_cast<const s32*>(pparam + 0x8c));
+}
+
+void sGuideBase::addUser(s32 user_index, s32 user_id) {
+    // workaround
+    extern int sceNpGetState(SceUserServiceUserId, SceNpState*) __asm__("sceNpGetState");
+    extern int sceNpGetNpId(SceUserServiceUserId, SceNpId*) __asm__("sceNpGetNpId");
+    const SceUserServiceUserId native_user_id = user_id;
+    SceNpState np_state = SCE_NP_STATE_UNKNOWN;
+    SceNpId np_id;
+    memset(&np_id, 0, sizeof(np_id));
+    sceNpGetState(native_user_id, &np_state);
+    sceNpGetNpId(native_user_id, &np_id);
+    MtNetMediator::getInstance()->addPsnUsrInfo(native_user_id, user_index, np_state, np_id);
+}
+
+void sGuideBase::removeUser(s32 user_index, s32 user_id) {
+    (MtNetMediator::mpInstance)->MtNetMediator::removePsnUsrInfo(user_id);
 }
 

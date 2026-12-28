@@ -246,6 +246,10 @@ inline u32 rSoundSequenceSe::getDataNum() {
     return mSeqSe.length();
 }
 
+inline u16 rSoundSequenceSe::SequenceSe::getRequestNo() {
+    return this->mRequestNo;
+}
+
 inline void* rSoundSequenceSe::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rSoundSequenceSe::DTI)->memAlloc(sz, align, ::rSoundSequenceSe::DTI.::MtDTI::getID());
 }

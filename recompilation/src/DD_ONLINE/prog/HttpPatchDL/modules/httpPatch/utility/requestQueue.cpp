@@ -17,23 +17,11 @@
 #define DDON_STUB(name)
 #endif
 
-via::AutoPerfCounter::AutoPerfCounter(MT_CTSTR mes) {
-}
-
-via::AutoPerfCounter::~AutoPerfCounter() {
-}
-
-__attribute__((weak)) void via::MtThread_Request_requestThread::execute(void* pcontext) {
-    DDON_STUB("via::MtThread_Request_requestThread::execute")
-    /* stub */
-}
-
 via::Request::Request(u32 semaphore_init_count, u32 semaphore_max_count, MT_CTSTR semaphore_name) : mThreadHandle(nullptr), mSemaphore(semaphore_init_count, semaphore_max_count, semaphore_name), mCallback(), mInitializeEvent(), mFinalizeEvent(), mExit(false), mResume(false), mCount(0), mMutex(), mObject(nullptr), mRequest() {
 }
 
-__attribute__((noinline)) via::Request::~Request() {
-    DDON_STUB("via::Request::~Request")
-    /* stub */
+via::Request::~Request() {
+    exit();
 }
 
 void via::Request::exit() {
@@ -58,6 +46,11 @@ __attribute__((weak)) bool via::Request::resume(MtObject* object, via::Request::
     return {};
 }
 
+__attribute__((weak)) bool via::Request::resume(MT_CTSTR thread_name, void* argument_ptr) {
+    DDON_STUB("via::Request::resume")
+    return {};
+}
+
 void via::Request::request() {
     ::sceKernelSignalSema(mSemaphore.mHandle, 1);
     ::via::Atomic::inc(&mCount);
@@ -67,13 +60,24 @@ void via::Request::requestWait() {
     ::sceKernelWaitSema(mSemaphore.mHandle, 1, static_cast<SceKernelUseconds*>(nullptr));
 }
 
-__attribute__((weak)) void via::Request::requestLoop(void* param_ptr) {
-    DDON_STUB("via::Request::requestLoop")
-    /* stub */
+void via::Request::requestLoop(void* param_ptr) {
+    do {
+        requestWait();
+        if (mExit) {
+            break;
+        }
+        (mObject->*mCallback)(param_ptr);
+        via::Atomic::dec(&mCount);
+    } while (!isExit());
 }
 
-__attribute__((weak)) bool via::Request::resume(MT_CTSTR thread_name, void* argument_ptr) {
-    DDON_STUB("via::Request::resume")
-    return {};
+via::AutoPerfCounter::AutoPerfCounter(MT_CTSTR mes) {
+}
+
+via::AutoPerfCounter::~AutoPerfCounter() {
+}
+
+void via::MtThread_Request_requestThread::execute(void* pcontext) {
+    mpInstance->requestThread(pcontext);
 }
 

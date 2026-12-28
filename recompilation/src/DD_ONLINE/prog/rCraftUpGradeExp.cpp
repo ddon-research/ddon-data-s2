@@ -11,29 +11,37 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCraftUpGradeExpData::getDTI() const {
-    return cCraftUpGradeExpData::DTI;
+inline cCraftUpGradeExpData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCraftUpGradeExpData::MyDTI cCraftUpGradeExpData::DTI("cCraftUpGradeExpData", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rCraftUpGradeExp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCraftUpGradeExp::MyDTI rCraftUpGradeExp::DTI("rCraftUpGradeExp", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCraftUpGradeExpData::MyDTI::newInstance() const {
+    return new (16u) cCraftUpGradeExpData;
 }
 
 void cCraftUpGradeExpData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mExpMax", &mExpMax, 0u, 0u);
 }
 
-inline cCraftUpGradeExpData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCraftUpGradeExpData::MyDTI cCraftUpGradeExpData::DTI("cCraftUpGradeExpData", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cCraftUpGradeExpData::MyDTI::newInstance() const {
-    return new (16u) cCraftUpGradeExpData;
-}
-
-const MtDTI& rCraftUpGradeExp::getDTI() const {
-    return rCraftUpGradeExp::DTI;
+MtObject* rCraftUpGradeExp::MyDTI::newInstance() const {
+    return new (16u) rCraftUpGradeExp;
 }
 
 bool rCraftUpGradeExp::loadData(MtDataReader& in, cCraftUpGradeExpData* pData) {
     nDDOIO::readData(in, pData->mExpMax);
     return true;
+}
+
+const MtDTI& cCraftUpGradeExpData::getDTI() const {
+    return cCraftUpGradeExpData::DTI;
+}
+
+const MtDTI& rCraftUpGradeExp::getDTI() const {
+    return rCraftUpGradeExp::DTI;
 }
 
 MT_CTSTR rCraftUpGradeExp::getExt() const {
@@ -42,14 +50,6 @@ MT_CTSTR rCraftUpGradeExp::getExt() const {
 
 u32 rCraftUpGradeExp::getDataVersion() const {
     return 1;
-}
-
-inline rCraftUpGradeExp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCraftUpGradeExp::MyDTI rCraftUpGradeExp::DTI("rCraftUpGradeExp", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCraftUpGradeExp::MyDTI::newInstance() const {
-    return new (16u) rCraftUpGradeExp;
 }
 
 template cCraftUpGradeExpData* rTbl2<cCraftUpGradeExpData>::getData(unsigned int);

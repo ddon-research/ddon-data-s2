@@ -11,20 +11,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cWeaponOffset::getDTI() const {
-    return cWeaponOffset::DTI;
-}
-
 inline cWeaponOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cWeaponOffset::MyDTI cWeaponOffset::DTI("cWeaponOffset", &::MtObject::DTI, 208ul, 0u, 0u);
+
+inline rWeaponOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWeaponOffset::MyDTI rWeaponOffset::DTI("rWeaponOffset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cWeaponOffset::MyDTI::newInstance() const {
     return new (16u) cWeaponOffset;
 }
 
-const MtDTI& rWeaponOffset::getDTI() const {
-    return rWeaponOffset::DTI;
+MtObject* rWeaponOffset::MyDTI::newInstance() const {
+    return new (16u) rWeaponOffset;
 }
 
 bool rWeaponOffset::loadData(MtDataReader& r, cWeaponOffset* pData) {
@@ -48,6 +48,10 @@ bool rWeaponOffset::loadData(MtDataReader& r, cWeaponOffset* pData) {
     return true;
 }
 
+const MtDTI& rWeaponOffset::getDTI() const {
+    return rWeaponOffset::DTI;
+}
+
 MT_CTSTR rWeaponOffset::getExt() const {
     return "wpn_ofs";
 }
@@ -56,12 +60,8 @@ u32 rWeaponOffset::getDataVersion() const {
     return 3;
 }
 
-inline rWeaponOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWeaponOffset::MyDTI rWeaponOffset::DTI("rWeaponOffset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rWeaponOffset::MyDTI::newInstance() const {
-    return new (16u) rWeaponOffset;
+const MtDTI& cWeaponOffset::getDTI() const {
+    return cWeaponOffset::DTI;
 }
 
 template cWeaponOffset* rTbl2<cWeaponOffset>::getData(unsigned int);

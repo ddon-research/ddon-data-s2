@@ -7,6 +7,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "cContextPlayerInfo.h"
 #include "cpComponent.h"
 #include "cpShlBase.h"
 #include "../../generated/shared/nGUIExt.constants.h"
@@ -22,47 +23,44 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamCompCondition::getDTI() const {
-    return cShlParamCompCondition::DTI;
+MtObject* cpShlCondition::MyDTI::newInstance() const {
+    return new (16u) cpShlCondition;
 }
 
-const MtDTI& cShlParamCompCondition::getComponentDTI() const {
-    return cpShlCondition::DTI;
+MtObject* cpShlCustomCondition::MyDTI::newInstance() const {
+    return new (16u) cpShlCustomCondition;
 }
 
-void cShlParamCompCondition::createProperty(MtPropertyList& proplist) {
-    proplist << MtProperty(static_cast<MtObject*>(this), "isCondition", &isCondition, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "isAdd", &isAdd, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "goodStatus", &goodStatus, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "badStatus", &badStatus, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "HumanOriginalStatus", &HumanOriginalStatus, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mInfo.mIsSetActiveTime", &mInfo.mIsSetActiveTime, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mInfo.mActiveTime", &mInfo.mActiveTime, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mInfo.mBoostLv", reinterpret_cast<s32*>(&mInfo.mBoostLv), 0u, 0u);
+cpShlCustomCondition::cpShlCustomCondition() : mOwnerSkillLv(1) {
 }
 
-void cShlParamCompCondition::copy(const cShlParamComponent* pParamBase) {
-    this->cShlParamComponent::copy(pParamBase);
-    const cShlParamCompCondition* pParam = static_cast<const cShlParamCompCondition*>(pParamBase);
-    isCondition = pParam->isCondition;
-    isAdd = pParam->isAdd;
-    goodStatus = pParam->goodStatus;
-    badStatus = pParam->badStatus;
-    HumanOriginalStatus = pParam->HumanOriginalStatus;
-    mInfo.mIsSetActiveTime = pParam->mInfo.mIsSetActiveTime;
-    mInfo.mActiveTime = pParam->mInfo.mActiveTime;
-    mInfo.mBoostLv = pParam->mInfo.mBoostLv;
+void cpShlCustomCondition::initSub() {
+    cpShlBase::initSub();
+    uShlComponentCtrl* pShl = static_cast<uShlComponentCtrl*>(mpOwner->cast(uShlComponentCtrl::DTI));
+    if (pShl == nullptr) {
+        return;
+    }
+    uHuman* pHuman = static_cast<uHuman*>(pShl->getOwner()->cast(uHuman::DTI));
+    if (pHuman == nullptr) {
+        return;
+    }
+    mOwnerSkillLv = 1;
+    const cShlParamCompCustomCondition* param = static_cast<const cShlParamCompCustomCondition*>(getParam()->cast(cShlParamCompCustomCondition::DTI));
+    mOwnerSkillLv = pHuman->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(param->mMyCustomSkillId));
+    if (mOwnerSkillLv == 0) {
+        mOwnerSkillLv = 1;
+    }
 }
 
 MtObject* cShlParamCompCondition::MyDTI::newInstance() const {
     return new (16u) cShlParamCompCondition;
 }
 
-const MtDTI& cShlParamCompCustomCondition::getDTI() const {
-    return cShlParamCompCustomCondition::DTI;
+MtObject* cShlParamCompCustomCondition::MyDTI::newInstance() const {
+    return new (16u) cShlParamCompCustomCondition;
 }
 
-const MtDTI& cShlParamCompCustomCondition::getComponentDTI() const {
+const MtDTI& cpShlCustomCondition::getDTI() const {
     return cpShlCustomCondition::DTI;
 }
 
@@ -79,6 +77,14 @@ void cShlParamCompCustomCondition::createProperty(MtPropertyList& proplist) {
     proplist << MtProperty(static_cast<MtObject*>(this), "mHosei[7]", &mHosei[7], 0u, 0u);
     proplist << MtProperty(static_cast<MtObject*>(this), "mHosei[8]", &mHosei[8], 0u, 0u);
     proplist << MtProperty(static_cast<MtObject*>(this), "mHosei[9]", &mHosei[9], 0u, 0u);
+}
+
+const MtDTI& cShlParamCompCustomCondition::getDTI() const {
+    return cShlParamCompCustomCondition::DTI;
+}
+
+const MtDTI& cShlParamCompCustomCondition::getComponentDTI() const {
+    return cpShlCustomCondition::DTI;
 }
 
 void cShlParamCompCustomCondition::copy(const cShlParamComponent* pParamBase) {
@@ -105,105 +111,40 @@ void cShlParamCompCustomCondition::copy(const cShlParamComponent* pParamBase) {
     mMyCustomSkillId = pParam->mMyCustomSkillId;
 }
 
-MtObject* cShlParamCompCustomCondition::MyDTI::newInstance() const {
-    return new (16u) cShlParamCompCustomCondition;
+void cShlParamCompCondition::copy(const cShlParamComponent* pParamBase) {
+    this->cShlParamComponent::copy(pParamBase);
+    const cShlParamCompCondition* pParam = static_cast<const cShlParamCompCondition*>(pParamBase);
+    isCondition = pParam->isCondition;
+    isAdd = pParam->isAdd;
+    goodStatus = pParam->goodStatus;
+    badStatus = pParam->badStatus;
+    HumanOriginalStatus = pParam->HumanOriginalStatus;
+    mInfo.mIsSetActiveTime = pParam->mInfo.mIsSetActiveTime;
+    mInfo.mActiveTime = pParam->mInfo.mActiveTime;
+    mInfo.mBoostLv = pParam->mInfo.mBoostLv;
+}
+
+void cShlParamCompCondition::createProperty(MtPropertyList& proplist) {
+    proplist << MtProperty(static_cast<MtObject*>(this), "isCondition", &isCondition, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "isAdd", &isAdd, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "goodStatus", &goodStatus, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "badStatus", &badStatus, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "HumanOriginalStatus", &HumanOriginalStatus, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mInfo.mIsSetActiveTime", &mInfo.mIsSetActiveTime, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mInfo.mActiveTime", &mInfo.mActiveTime, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mInfo.mBoostLv", reinterpret_cast<s32*>(&mInfo.mBoostLv), 0u, 0u);
+}
+
+const MtDTI& cShlParamCompCondition::getDTI() const {
+    return cShlParamCompCondition::DTI;
+}
+
+const MtDTI& cShlParamCompCondition::getComponentDTI() const {
+    return cpShlCondition::DTI;
 }
 
 const MtDTI& cpShlCondition::getDTI() const {
     return cpShlCondition::DTI;
-}
-
-MtObject* cpShlCondition::MyDTI::newInstance() const {
-    return new (16u) cpShlCondition;
-}
-
-const MtDTI& cpShlCustomCondition::getDTI() const {
-    return cpShlCustomCondition::DTI;
-}
-
-cpShlCustomCondition::cpShlCustomCondition() : mOwnerSkillLv(1) {
-}
-
-void cpShlCustomCondition::initSub() {
-    // Approximate from the ELF
-    this->cpShlBase::initSub();
-    MtObject* v0_3 = mpOwner;
-    const MtDTI& t0 = v0_3->getDTI();
-    MT_CTSTR v0_1 = uShlComponentCtrl::DTI.mName;
-    const MtDTI* v0_0 = &t0;
-    const MtDTI* v2_0;
-    MT_CTSTR v2_1;
-    uDDOModel* v2_3;
-    for (;;) {
-        if (v0_1 == v0_0->mName) {
-            if (v0_3 == nullptr) {
-                return;
-            } else {
-                v2_3 = static_cast<uShlBase*>(v0_3)->getOwner();
-                const MtDTI& t2 = v2_3->getDTI();
-                v2_1 = uHuman::DTI.mName;
-                v2_0 = &t2;
-                break;
-            }
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                return;
-            }
-        }
-    }
-    const MtDTI* v4_0;
-    MT_CTSTR v4_1;
-    const cShlParamComponent* v4_10;
-    for (;;) {
-        if (v2_1 == v2_0->mName) {
-            if (v2_3 == nullptr) {
-                return;
-            } else {
-                mOwnerSkillLv = 1;
-                v4_10 = getParam();
-                const MtDTI& t3 = v4_10->getDTI();
-                v4_1 = cShlParamCompCustomCondition::DTI.mName;
-                v4_0 = &t3;
-                break;
-            }
-        } else {
-            if (v2_0->mpParent != nullptr) {
-                v2_0 = v2_0->mpParent;
-            } else {
-                return;
-            }
-        }
-    }
-    for (;;) {
-        if (v4_1 == v4_0->mName) {
-            break;
-        } else {
-            v4_0 = v4_0->mpParent;
-        }
-    }
-    unsigned long t4 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v2_3) + 13376);
-    if (t4 != 0) {
-        const unsigned int t5 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(v4_10) + 96);
-        if (static_cast<int>(t5) <= 20) {
-            if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t4) + 40)) + 255) <= 9) {
-                u32 t6 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t4) + 40)));
-                u32 t7 = nHuman::getCustomSkillIdArrayIndex(static_cast<nHuman::CUSTOM_SKILL_ENUM>(t5));
-                mOwnerSkillLv = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t4 + (static_cast<unsigned long>(t6) * 80)) + (static_cast<unsigned long>(t7) * 4)) + 2376)) == 0) ? 1u : (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t4 + (static_cast<unsigned long>(t6) * 80)) + (static_cast<unsigned long>(t7) * 4)) + 2376));
-            } else {
-                mOwnerSkillLv = 1;
-            }
-        } else {
-            mOwnerSkillLv = 1;
-        }
-    } else {
-        mOwnerSkillLv = 1;
-    }
-}
-
-MtObject* cpShlCustomCondition::MyDTI::newInstance() const {
-    return new (16u) cpShlCustomCondition;
 }
 
 inline cpShlCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -308,6 +308,20 @@ inline void uGUICaplinkFilter::setFriendMode(MT_CTSTR unique_id) {
     mMode = MODE_SET;
 }
 
+inline void uGUICaplinkFilter::setupCategory(s32& pos, u8 category) {
+    stCategory& cate = mMain.mCate[category];
+    s32 y = pos;
+    setObjectMessage(cate.mpObjMsg, getGMDMsg(category == CATE_ATTR ? 85 : category == CATE_TAG ? 87 : 86, 0), 0, false);
+    setInstanceVisible(cate.mpInstNull, true);
+    cGUIUtility::setPosY(cate.mpInstNull, static_cast<f32>(y));
+}
+
+inline uGUICaplinkFilter::stCategory::stCategory() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsg(nullptr) {
+}
+
+inline uGUICaplinkFilter::stMain::stMain() : mpInstAnimMask(nullptr), mpObjMsgTitle(nullptr) {
+}
+
 inline MtAllocator* uGUICaplinkFilter::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICaplinkFilter::DTI);
 }

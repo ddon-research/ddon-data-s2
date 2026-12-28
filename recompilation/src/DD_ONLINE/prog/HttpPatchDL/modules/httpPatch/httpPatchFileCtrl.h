@@ -480,9 +480,54 @@ inline void* via::module::http_patch::FileController::operator new(size_t sz, vo
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../../MT/MtAllocator.h"
+#include "../../../../../MT/MtFile.h"
 #include "../../../../../MT/MtMemoryAllocator.h"
 #include "../../../../../MT/MtStream.h"
+#include "../../xvia/atomic.h"
 #include "../../../../../generated/shared/file.h"
+
+#include <string.h>
+inline via::module::http_patch::FileController::controller_t* via::module::http_patch::FileController::createCommand(MT_CTSTR src_path, MT_CTSTR dest_path, const size_t copy_size, bool append, bool gdata, const via::module::http_patch::FileController::controller_t* link_ptr) {
+    controller_t& link = getRequestLink();
+    link.value.cmd = Command_Copy;
+    link.value.link_ptr = nullptr;
+    if (link_ptr != nullptr) {
+        const_cast<controller_t*>(link_ptr)->value.link_ptr = &link;
+    }
+    getPathBlockBuffer(link.value.copy.src_path);
+    getPathBlockBuffer(link.value.copy.dest_path);
+    strcpy(link.value.copy.src_path, src_path);
+    strcpy(link.value.copy.dest_path, dest_path);
+    link.value.copy.copy_size = copy_size;
+    link.value.copy.append = append;
+    link.value.copy.gdata = gdata;
+    return &link;
+}
+
+inline via::module::http_patch::FileController::controller_t* via::module::http_patch::FileController::createCommand(MT_CTSTR remove_name, const via::module::http_patch::FileController::controller_t* link_ptr) {
+    controller_t& link = getRequestLink();
+    link.value.cmd = Command_Remove;
+    link.value.link_ptr = nullptr;
+    if (link_ptr != nullptr) {
+        const_cast<controller_t*>(link_ptr)->value.link_ptr = &link;
+    }
+    getPathBlockBuffer(link.value.remove.src_path);
+    strcpy(link.value.remove.src_path, remove_name);
+    return &link;
+}
+
+inline via::module::http_patch::FileController::controller_t* via::module::http_patch::FileController::createCommand(via::module::http_patch::FileController::UserCommandValueCallback function, void* this_ptr, const s64 value, const via::module::http_patch::FileController::controller_t* link_ptr) {
+    controller_t& link = getRequestLink();
+    link.value.cmd = Command_UserCmdValue;
+    link.value.link_ptr = nullptr;
+    if (link_ptr != nullptr) {
+        const_cast<controller_t*>(link_ptr)->value.link_ptr = &link;
+    }
+    link.value.user.this_ptr = this_ptr;
+    link.value.user.value.function = function;
+    link.value.user.value.value = value;
+    return &link;
+}
 
 inline void via::module::http_patch::FileController::fileClose(const via::module::http_patch::FileController::CmdClose& cmd) {
     cmd.hfilestream_ptr->close();
@@ -536,6 +581,56 @@ inline const via::module::http_patch::FileController::controller_t& via::module:
     }
     mExecuteCount--;
     return *req_ptr;
+}
+
+inline MtFile* via::module::http_patch::FileController::getFileHandle() {
+    s32 index = getIndex();
+    if (index < 0) {
+        return nullptr;
+    }
+    return &mhFilePtr[index];
+}
+
+inline MtFileStream* via::module::http_patch::FileController::getFileStreamHandle() {
+    s32 index = getIndex();
+    if (index < 0) {
+        return nullptr;
+    }
+    return &mhFileStreamPtr[index];
+}
+
+inline s32 via::module::http_patch::FileController::getIndex() {
+    const MtThread::ID id = static_cast<MtThread::ID>(MtThread::getCurrentId());
+    const u32 invalid_index = 0xFFFF;
+    u32 index = invalid_index;
+    for (u32 i = 0; i < MaxAccessThreadCount; i++) {
+        if (mThreadIDS[i] == id) {
+            index = i;
+            break;
+        }
+    }
+    if (index == invalid_index && mAccessThreadCount < static_cast<s32>(MaxAccessThreadCount)) {
+        index = via::Atomic::inc(&mAccessThreadCount) - 1;
+        if (mAccessThreadCount > static_cast<s32>(MaxAccessThreadCount)) {
+            return -1;
+        }
+        mThreadIDS[index] = id;
+    }
+    return index != invalid_index ? static_cast<s32>(index) : -1;
+}
+
+inline void via::module::http_patch::FileController::setExecuteLink(const via::module::http_patch::FileController::controller_t& controller_ptr) {
+    mExecuteMutex.lock();
+    if (mExecuteLinkListBottom == nullptr) {
+        mExecuteLinkListBottom = const_cast<controller_t*>(&controller_ptr);
+        mExecuteLinkListTop = const_cast<controller_t*>(&controller_ptr);
+    } else {
+        mExecuteLinkListBottom->next_ptr = const_cast<controller_t*>(&controller_ptr);
+        mExecuteLinkListBottom = const_cast<controller_t*>(&controller_ptr);
+    }
+    mExecuteCount++;
+    const_cast<controller_t&>(controller_ptr).next_ptr = nullptr;
+    mExecuteMutex.unlock();
 }
 
 inline void via::module::http_patch::FileController::setRequestLink(const via::module::http_patch::FileController::controller_t& controller_ptr) {

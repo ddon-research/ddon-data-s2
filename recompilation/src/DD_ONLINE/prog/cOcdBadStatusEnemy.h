@@ -434,6 +434,11 @@ inline cOcdStunEnemy::cOcdStunEnemy() {
 #include "sEnemyManager.h"
 #include "uDDOModel.h"
 
+inline bool cOcdRageShrinkAfterChance::isUseCameraQuake() const {
+    const MtSphere& boundSphere = mpModel->getBoundingSphere();
+    return sCamera::getInstance()->isDispSphere(sCamera::VIEWPORT_0, boundSphere);
+}
+
 inline void* cOcdBlindEnemy::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cOcdBlindEnemy::DTI)->memAlloc(sz, align, ::cOcdBlindEnemy::DTI.::MtDTI::getID());
 }

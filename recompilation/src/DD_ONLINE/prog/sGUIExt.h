@@ -215,6 +215,7 @@ class uGUIMap;
 class uGUIMapMini;
 class uGUIMenuCmdPawn;
 class uGUIMenuComm;
+class uGUIMenuTutorial;
 class uGUIMissionResult;
 class uGUIMouseOverCursor;
 class uGUIMousePointer;
@@ -233,6 +234,7 @@ class uGUIQuestActive;
 class uGUIQuestBoard;
 class uGUIQuestDelivery;
 class uGUIQuestInfo;
+class uGUIQuestReward;
 class uGUIQueueAnnounce;
 class uGUIRetry;
 class uGUIRetrySelect;
@@ -358,6 +360,7 @@ class sGUIExt : public sGUI
     friend class uGUIGPShop;
     friend class uGUIGameMenu;
     friend class uGUIGauge;
+    friend class uGUIInfo;
     friend class uGUIItemBaggageEx;
     friend class uGUIItemBase01;
     friend class uGUIJobMaster;
@@ -365,14 +368,17 @@ class sGUIExt : public sGUI
     friend class uGUIKeyConfig;
     friend class uGUIMap;
     friend class uGUIMapMini;
+    friend class uGUIMenuTutorial;
     friend class uGUINewspaper;
     friend class uGUIOption;
     friend class uGUIPSStore;
     friend class uGUIPhoto;
     friend class uGUIPick01;
     friend class uGUIPresetEquip;
+    friend class uGUIQuestReward;
     friend class uGUIRetrySelect;
     friend class uGUIShopBuy;
+    friend class uGUISkill;
     friend class uGUISystemMsg;
     friend class uHuman;
 public:
@@ -1264,6 +1270,7 @@ public:
     {
         friend class cQuestMarkerManager;
         friend class sGUIExt;
+        friend class sGame;
         friend class uGUIAreaMaster;
         friend class uGUIMap;
         friend class uGUIMapMini;
@@ -1672,6 +1679,8 @@ public:
         friend class aStage;
         friend class uGUIActionPalette;
         friend class uGUIBazaarItem;
+        friend class uGUIFKeyPalette;
+        friend class uGUIGameMenu;
         friend class uGUIItemBase01;
         friend class uGUIMap;
         friend class uGUIMenuCmdPawn;
@@ -2107,6 +2116,7 @@ public:
 public:
     class cSameWardInfo : public MtObject
     {
+        friend class sGUIExt;
     public:
         class MyDTI;
     public:
@@ -3747,7 +3757,14 @@ inline sGUIExt::cDialog::cDialog() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cGUIFloorManager.h"
+#include "rMapSpotData.h"
+#include "../../XFramework/rSoundRequest.h"
+#include "sArchiveManager.h"
+#include "sBrowser.h"
 #include "sChat.h"
+#include "sGame.h"
+#include "../../XFramework/sMain.h"
 
 #include <_pthread.h>
 #include <stdlib.h>
@@ -3756,6 +3773,14 @@ inline void sGUIExt::addWarpPointList(u32 id) {
     lock();
     mNetMgr.addWarpPointList(id);
     unlock();
+}
+
+inline void sGUIExt::clearMaintenanceReceivedFlag() {
+    mNetMgr.clearReceiveFlags();
+}
+
+inline void sGUIExt::clearMenuUIF(const sGUIExt::MENUIF flag) {
+    mMenuUIF &= ~flag;
 }
 
 inline void sGUIExt::clearSpUIF(sGUIExt::SPUIF uFlag) {
@@ -3774,12 +3799,28 @@ inline MtPoint sGUIExt::getBrowserDispPos() {
     return mBrowserDispPos;
 }
 
+inline sGUIExt::cChat::stChannel& sGUIExt::getChatCh(u32 uIdx) {
+    return mChat.getCh(uIdx);
+}
+
 inline MtVector4 sGUIExt::getChatChFilterColorScale(u32 uType) {
     return mChat.getChFilterColorScale(uType);
 }
 
+inline u32 sGUIExt::getChatChFilterSEId(u32 uType) {
+    return mChat.getChFilterSEId(uType);
+}
+
 inline u32 sGUIExt::getChatEnableChNum() {
     return mChat.getEnableChNum();
+}
+
+inline u32 sGUIExt::getChatSEIdFromCFG(s32 sFiterGrp) {
+    return mChat.getSEIdFromCFG(sFiterGrp);
+}
+
+inline u32 sGUIExt::getDogmaOrbAllPageParcent(u32 PageNo) {
+    return mNetMgr.getDogmaOrbPageParcent(PageNo);
 }
 
 inline u32 sGUIExt::getEmotionNo(u32 uIdx, bool IsMan) {
@@ -3815,12 +3856,46 @@ inline uGUIGaugeArtsV01_03* sGUIExt::getGaugeArtsV01_03() {
     return mpGUIGaugeArtsV01_03;
 }
 
+inline uGUIGaugeEnemyBoss* sGUIExt::getGaugeEnemyBoss() {
+    return mpGUIGaugeEnemyBoss;
+}
+
 inline uGUIGaugeSorcery* sGUIExt::getGaugeSorcery() {
     return mpGUIGaugeSorcery;
 }
 
+inline sItemManager::cHideEquip* sGUIExt::getHideEquipData(sGUIExt::HIDE_EQUIP_TYPE type) {
+    return &mHideEquipData[type];
+}
+
+inline uGUIIndicator* sGUIExt::getIndicatorUnit(u32 uType) {
+    uGUIIndicator* pUnit = nullptr;
+    switch (uType) {
+    case 0u:
+    case 1u:
+        pUnit = mpGUIIndicator;
+        break;
+    case 2u:
+        pUnit = mpGUINetIndicator;
+        break;
+    }
+    return pUnit;
+}
+
 inline u32 sGUIExt::getJobArrayIndex(u32 job_id) {
     return nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job_id));
+}
+
+inline s32 sGUIExt::getMenuJumpPosNo() {
+    return mJumpPosNo;
+}
+
+inline s32 sGUIExt::getMenuJumpStageNo() {
+    return mJumpStageNo;
+}
+
+inline rGUIMessage* sGUIExt::getMsgChatMacroHelp() const {
+    return mpMsgChatMacroHelp;
 }
 
 inline rGUIMessage* sGUIExt::getMsgInfomation() const {
@@ -3835,16 +3910,83 @@ inline rGUIMessage* sGUIExt::getMsgNamedEnemy() const {
     return mpMsgNamedEnemy;
 }
 
+inline rGUIMessage* sGUIExt::getMsgReleaseContent() const {
+    return mpMsgReleaseContent;
+}
+
 inline rGUIMessage* sGUIExt::getMsgShopTitle() const {
     return mpMsgShopTitle;
+}
+
+inline const SetAcquirementParamVec& sGUIExt::getPawnSetAbility() {
+    return mNetMgr.getPawnSetAbility();
+}
+
+inline nGUIItem::cItem& sGUIExt::getPickItem() {
+    return mSendItemParam.mItem;
+}
+
+inline const PresetAbilityParamVec& sGUIExt::getPresetAbility() {
+    return mNetMgr.getPresetAbility();
 }
 
 inline const cGUIExtNetMgr::PresetEquipInfo& sGUIExt::getPresetEquipInfo(u32 PresetNo) {
     return mNetMgr.getPresetEquipInfo(PresetNo);
 }
 
+inline u32 sGUIExt::getPrioDist(u32 uPrioGrp) {
+    static const u32 prioDistTbl[] = { PRIO_LOW_TOP - PRIO_LOW, PRIO_HEADER_NPC_TOP - PRIO_HEADER_NPC, PRIO_HEADER_EM_TOP - PRIO_HEADER_EM, PRIO_HEADER_CV_TOP - PRIO_HEADER_CV, PRIO_HEADER_PT_TOP - PRIO_HEADER_PT, PRIO_ANNOUNCE_LOW_TOP - PRIO_ANNOUNCE_LOW, PRIO_ANNOUNCE_HIGH_TOP - PRIO_ANNOUNCE_HIGH, PRIO_HUD_TOP - PRIO_HUD, PRIO_MAPMINI_TOP - PRIO_MAPMINI, PRIO_VARIABLE_TOP - PRIO_VARIABLE, PRIO_MENU_LOW_TOP - PRIO_MENU_LOW, PRIO_MENU_TOP - PRIO_MENU, PRIO_HIGH_TOP - PRIO_HIGH, PRIO_POINTER_TOP - PRIO_POINTER, PRIO_ONFADE_TOP - PRIO_ONFADE, PRIO_NET_INDICATOR_TOP - PRIO_NET_INDICATOR, PRIO_ERROR_TOP - PRIO_ERROR, PRIO_DBGRECT_TOP - PRIO_DBGRECT, PRIO_DBGPRINT_TOP - PRIO_DBGPRINT, PRIO_MOUSEPOINTER_TOP - PRIO_MOUSEPOINTER };
+    return prioDistTbl[uPrioGrp];
+}
+
+inline u32 sGUIExt::getPrioGrpTop(u32 uPrioGrp) {
+    static const u32 prioTopTbl[] = { PRIO_LOW, PRIO_HEADER_NPC, PRIO_HEADER_EM, PRIO_HEADER_CV, PRIO_HEADER_PT, PRIO_ANNOUNCE_LOW, PRIO_ANNOUNCE_HIGH, PRIO_HUD, PRIO_MAPMINI, PRIO_VARIABLE, PRIO_MENU_LOW, PRIO_MENU, PRIO_HIGH, PRIO_POINTER, PRIO_ONFADE, PRIO_NET_INDICATOR, PRIO_ERROR, PRIO_DBGRECT, PRIO_DBGPRINT, PRIO_MOUSEPOINTER };
+    return prioTopTbl[uPrioGrp];
+}
+
+inline u32 sGUIExt::getRatingEmotionNum(u32 CategoryId) {
+    if (CategoryId >= mRatingEmoteInfoArray.length()) {
+        return 0;
+    }
+    return mRatingEmoteInfoArray[CategoryId]->getEmoteNum();
+}
+
+inline GetRewardBoxItemVec& sGUIExt::getRewardItemVec() {
+    return mRewardItemVec;
+}
+
+inline u32 sGUIExt::getSCMModeEdit() {
+    // unproven
+    return mSCM.getModeEdit();
+}
+
+inline sGUIExt::stSendItemParam& sGUIExt::getSendItemData() {
+    return mSendItemParam;
+}
+
+inline const SetAcquirementParamVec& sGUIExt::getSetAbility() {
+    return mNetMgr.getSetAbility();
+}
+
+inline rTblMenuComm* sGUIExt::getTblMenuCommEmotion() const {
+    return mpTblMenuCommEmotion;
+}
+
+inline rTblMenuComm* sGUIExt::getTblMenuCommTmpMessage() const {
+    return mpTblMenuCommTmpMessage;
+}
+
 inline nGUIItem::cItem& sGUIExt::getTmpItem() {
     return mSendItemParam.mTmpItem;
+}
+
+inline nGUIItem::cItemList& sGUIExt::getTmpItemList() {
+    return mSendItemParam.mTmpItemList;
+}
+
+inline const cGUIExtNetMgr::WarpPoint& sGUIExt::getWarpPointList() {
+    // unproven
+    return mNetMgr.mData.WarpPointList;
 }
 
 inline bool sGUIExt::isDispBrowser() {
@@ -3860,6 +4002,10 @@ inline bool sGUIExt::isGUITmpFlag(sGUIExt::GUITMP_FLAG ReqId) {
     return mGUITmpFlag.check(ReqId);
 }
 
+inline bool sGUIExt::isItemCBF(u32 uFlag) {
+    return (mItemCBF & uFlag) != 0;
+}
+
 inline sGUIExt::RET_ITEMCBF sGUIExt::isItemCBFUpdate(u32 flag) {
     if ((mItemCBFSave & flag) && !(mItemCBFOld & flag)) {
         return RET_ITEMCBF_ON;
@@ -3867,6 +4013,10 @@ inline sGUIExt::RET_ITEMCBF sGUIExt::isItemCBFUpdate(u32 flag) {
         return RET_ITEMCBF_OFF;
     }
     return RET_ITEMCBF_NONE;
+}
+
+inline bool sGUIExt::isLobbyWarpRequest() {
+    return isLobbyWarpRequest(mJumpStageNo);
 }
 
 inline bool sGUIExt::isMenuUIF(const u32 flags) const {
@@ -3878,9 +4028,17 @@ inline bool sGUIExt::isMouseMove() {
     return mIsMouseMove;
 }
 
+inline bool sGUIExt::isNoUseDLC() {
+    return mIsNoUseDLC;
+}
+
 inline bool sGUIExt::isPhotoMode() {
     // unproven
     return mIsPhotoMode;
+}
+
+inline bool sGUIExt::isReceiveCustomSkillParam(u32 job_id) {
+    return mNetMgr.isReceiveCustomSkillParam(job_id);
 }
 
 inline bool sGUIExt::isSCMExec() {
@@ -3895,12 +4053,53 @@ inline bool sGUIExt::isTouchActEnableMenu() const {
     return mIsTouchActEnableMenu;
 }
 
+inline void sGUIExt::openBrowser(u32 browserBuffSize) {
+    sBrowser::getInstance()->setBufferSize(browserBuffSize);
+    sBrowser::getInstance()->exec();
+    sBrowser::getInstance()->setDraw(false);
+    mIsOpenBrowser = true;
+    mIsBrowserExec = true;
+}
+
 inline void sGUIExt::orItemCBF(u32 uFlag) {
     mItemCBF |= uFlag;
 }
 
+inline void sGUIExt::pushWindowActive(const nGUIExt::stWindowActive& WindowActive) {
+    if (WindowActive.isInvalid()) {
+        return;
+    }
+    s32 index = -1;
+    const nGUIExt::WINDOWACTIVE_PRIO prio = WindowActive.getPrio();
+    for (s32 i = 0; i < 32u; i++) {
+        const nGUIExt::stWindowActive& history = mWindowActiveHistory[i];
+        if (history.isInvalid() || prio >= history.getPrio()) {
+            index = i;
+            break;
+        }
+    }
+    if (index < 0) {
+        return;
+    }
+    const s32 length = (32u - 1) - index;
+    if (length > 0) {
+        shiftWindowActiveHistory(index + 1, index, length);
+    }
+    mWindowActiveHistory[index].set(WindowActive);
+}
+
 inline void sGUIExt::releaseDivItemIconTex(u32 uIconNo, u32& uIdx) {
     mDivItemIcon.releaseItemIconTex(uIconNo, uIdx);
+}
+
+inline void sGUIExt::reqGUITmpFlag(sGUIExt::GUITMP_FLAG ReqId) {
+    lock();
+    mGUITmpFlagReq.set(ReqId);
+    unlock();
+}
+
+inline void sGUIExt::reqSaveShortcut() {
+    mSCM.reqSaveToServerForce();
 }
 
 inline void sGUIExt::requestSECmn(u32 uReqNo) {
@@ -3935,10 +4134,19 @@ inline void sGUIExt::resetCustomSkillReceiveFlag() {
     }
 }
 
+inline void sGUIExt::resetIconFont() {
+    sGUI::getInstance()->setIconFont(nullptr);
+    sGUI::getInstance()->setIconInfo(static_cast<rGUIIconInfo*>(nullptr));
+}
+
 inline void sGUIExt::resetOrbGainParamReceiveFlag() {
     lock();
     mNetMgr.clearOrbGainParamReceiveFlags();
     unlock();
+}
+
+inline void sGUIExt::resetSameWordMap() {
+    mSameWardInfoArray.deleteAll(true);
 }
 
 inline void sGUIExt::setBrowserDispPos(s32 PosX, s32 PosY) {
@@ -3961,6 +4169,10 @@ inline void sGUIExt::setCogId(MT_CTSTR pId) {
     unlock();
 }
 
+inline void sGUIExt::setDispGuideNo(u32 No) {
+    mDispGuideNo = No;
+}
+
 inline void sGUIExt::setEnableMenuUI(bool bFlg) {
     mIsEnableMenuUI = bFlg;
 }
@@ -3969,13 +4181,46 @@ inline void sGUIExt::setEntryDepart(bool flg) {
     mIsEntryDepart = flg;
 }
 
+inline void sGUIExt::setGameMenuJumpPlace(s32 stage_no, s32 pos_no) {
+    mJumpStageNo = stage_no;
+    mJumpPosNo = pos_no;
+}
+
+inline void sGUIExt::setMenuUIF(const sGUIExt::MENUIF flag) {
+    mMenuUIF |= flag;
+}
+
+inline void sGUIExt::setNDispGUIFromBaseF(u32 uBaseF) {
+    mNDispGUIFromBaseF |= uBaseF;
+}
+
 inline void sGUIExt::setNotifiedReward(bool notified) {
     mIsNotifiedReward = notified;
+}
+
+inline void sGUIExt::setPhotoMode(bool IsPhoto) {
+    mIsPhotoMode = IsPhoto;
+}
+
+inline void sGUIExt::setPresetEquipName(s32 preset_no, MT_CTSTR name) {
+    lock();
+    mNetMgr.setPresetEquipName(preset_no, name);
+    unlock();
+}
+
+inline void sGUIExt::setRequestWindowActive(nGUIExt::stWindowActive WindowActive) {
+    mReqWindowActive.set(WindowActive);
 }
 
 inline void sGUIExt::setSCMCurrentSCCEditData(u8 uType, u8 uCtgr, u32 uId) {
     lock();
     mSCM.setCurrentSCCEditData(uType, uCtgr, uId);
+    unlock();
+}
+
+inline void sGUIExt::setSCMCurrentSCMEditData(u8 uType, u32 uMsgId, u32 uU32Data, f32 fF32Data) {
+    lock();
+    mSCM.setCurrentSCMEditData(uType, uMsgId, uU32Data, fF32Data);
     unlock();
 }
 
@@ -4020,7 +4265,55 @@ inline void sGUIExt::setupWarpPointList(const CommonU32Vec& list) {
     unlock();
 }
 
+inline void sGUIExt::shiftWindowActiveHistory(s32 DestStart, s32 OrgStart, s32 Length) {
+    if (DestStart < OrgStart) {
+        for (s32 idx = 0; idx < Length; idx++) {
+            mWindowActiveHistory[DestStart + idx].set(mWindowActiveHistory[OrgStart + idx]);
+        }
+    } else {
+        for (s32 idx = Length - 1; idx >= 0; idx--) {
+            mWindowActiveHistory[DestStart + idx].set(mWindowActiveHistory[OrgStart + idx]);
+        }
+    }
+}
+
+inline bool sGUIExt::cAnnounceQueue::checkSameMsg(MT_CTSTR pMsg, MT_CTSTR pAnalyze0, MT_CTSTR pAnalyze1, u32 AnalyzeNum0, u32 AnalyzeNum1) const {
+    if (mMsg.compare(pMsg) != 0) {
+        return false;
+    }
+    if (mAnalyzerMsg[0].compare(pAnalyze0) != 0) {
+        return false;
+    }
+    if (mAnalyzerMsg[1].compare(pAnalyze1) != 0) {
+        return false;
+    }
+    if (mAnalyzerNum[0] != AnalyzeNum0) {
+        return false;
+    }
+    return mAnalyzerNum[1] == AnalyzeNum1;
+}
+
+inline void sGUIExt::cAnnounceQueue::clear() {
+    mMsg = "";
+    mAnalyzerMsg[0] = "";
+    mAnalyzerMsg[1] = "";
+    mAnalyzerNum[0] = 0;
+    mAnalyzerNum[1] = 0;
+    mpNext = nullptr;
+    mColorType = 0;
+    mIsUse = false;
+    mIsAnalyze = true;
+}
+
 inline sGUIExt::cChat::cChat() : mIsDefaultBoot(true), mChatArea(1), mCh(), mpGUIChat(nullptr) {
+}
+
+inline u32 sGUIExt::cChat::getCCFFromCFG(s32 sFilterType) {
+    u32 tblCCF[] = {1, 1, 0, 2, 2, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 3, 11, 10, 7, 8, 4, 9, 1, 1};
+    if (sFilterType >= sizeof(tblCCF) / sizeof(tblCCF[0])) {
+        return tblCCF[0];
+    }
+    return tblCCF[sFilterType];
 }
 
 inline MtVector4 sGUIExt::cChat::getChFilterColorScale(u32 uType) {
@@ -4062,6 +4355,91 @@ inline bool sGUIExt::cChatMacro::isCmdF(u32 uFlag) {
     return (mCmdF & uFlag) != 0;
 }
 
+inline void sGUIExt::cChatMacro::setChatErrorCmd() {
+    sGUIExt* pGUIExt = static_cast<sGUIExt*>(sGUI::getInstance());
+    sChat::getInstance()->addMessage(
+        pGUIExt->getMsgFromIdxInfo(pGUIExt->getMsgSystemLog(), 143),
+        sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM,
+        nullptr,
+        true,
+        nullptr,
+        nullptr,
+        0,
+        0,
+        0,
+        0,
+        nullptr,
+        nullptr,
+        nullptr,
+        0);
+}
+
+inline sGUIExt::cDivItemIcon::cDivItemIcon() {
+    mRno = 0;
+    mLoadingItemIcon.setAutoDelete(false);
+}
+
+inline MtAllocator* sGUIExt::cDivItemIcon::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::sGUIExt::cDivItemIcon::DTI);
+}
+
+inline void sGUIExt::cDivItemIcon::lock() {
+    mCS.lock();
+}
+
+inline void* sGUIExt::cDivItemIcon::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::sGUIExt::cDivItemIcon::DTI.::MtDTI::getID());
+}
+
+inline void sGUIExt::cDivItemIcon::unlock() {
+    mCS.unlock();
+}
+
+inline sGUIExt::cDivItemIcon::cAutoCriticalSection::cAutoCriticalSection(sGUIExt::cDivItemIcon* p) : mpDivItemIcon(p) {
+    mpDivItemIcon->lock();
+}
+
+inline sGUIExt::cDivItemIcon::cAutoCriticalSection::~cAutoCriticalSection() {
+    mpDivItemIcon->unlock();
+}
+
+inline sGUIExt::cDivItemIcon::cItemIcon::cItemIcon() {
+    init();
+}
+
+inline void sGUIExt::cDivItemIcon::cItemIcon::init() {
+    mpTexture = nullptr;
+    mArcTicketTex = sArchiveManager::INVALID_TICKET;
+    mIconNo = 0;
+    mRefCount = 0;
+    mEnable = false;
+    mIsLoading = false;
+}
+
+inline void sGUIExt::cDivItemIcon::cItemIcon::release() {
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
+    if (mArcTicketTex != sArchiveManager::INVALID_TICKET) {
+        sArchiveManager::getInstance()->annulmentTicketArchive(mArcTicketTex);
+        if (mArcTicketTex != sArchiveManager::INVALID_TICKET) {
+            sArchiveManager::getInstance()->returnTicket(mArcTicketTex);
+            mArcTicketTex = sArchiveManager::INVALID_TICKET;
+        }
+    }
+    init();
+}
+
+inline void sGUIExt::cDivItemIcon::cItemIcon::reset(bool bChkInBag) {
+    if (mRefCount == 0) {
+        if (bChkInBag && isBagItemIcon()) {
+            return;
+        }
+        release();
+    }
+}
+
 inline sGUIExt::cDlTicket::cDlTicket(u32 no) : mTicket(no) {
 }
 
@@ -4084,8 +4462,81 @@ inline sGUIExt::cJpegDecode::cDecodeSet::~cDecodeSet() {
     // unproven
 }
 
+inline u32 sGUIExt::cMap::getEditFreeMarkerIdx() {
+    return mEditFreeMarkerIdx;
+}
+
 inline cGUIFloorManager* sGUIExt::cMap::getFloorManager() {
     return mpFloorManager;
+}
+
+inline MtFloat2 sGUIExt::cMap::getMapWindowPos() {
+    return mMapWndwPos;
+}
+
+inline MtFloat2 sGUIExt::cMap::getMapWindowSize() {
+    return mMapWndwSize;
+}
+
+inline u32 sGUIExt::cMap::getMarkerSaveArrayLength() const {
+    return mMarkerSaveArray.length();
+}
+
+inline MtVector2 sGUIExt::cMap::getPos2CenterMenuOfsReq() {
+    return mPos2CenterMenuOfsReq;
+}
+
+inline MtVector3 sGUIExt::cMap::getPosCenter() {
+    return mPosCenter;
+}
+
+inline MtSize sGUIExt::cMap::getSizeL() {
+    return mSizeL;
+}
+
+inline MtSize sGUIExt::cMap::getSizeS() {
+    return mSizeS;
+}
+
+inline bool sGUIExt::cMap::isCtrlMap() {
+    return mIsCtrlMap;
+}
+
+inline bool sGUIExt::cMap::isDragMap() {
+    return mIsDragMap;
+}
+
+inline bool sGUIExt::cMap::isFollowPlPos() {
+    return mIsFollowPlPos;
+}
+
+inline bool sGUIExt::cMap::isReqSendReservFreeMarkerIdx(u32 idx) {
+    return mIsSendReservFreeMarker[idx];
+}
+
+inline void sGUIExt::cMap::releaseMSData() {
+    if (mpMSData) {
+        mpMSData->release();
+        mpMSData = nullptr;
+    }
+}
+
+inline void sGUIExt::cMap::reqSendFreeMarker() {
+    mIsReqSendFreeMarker = true;
+}
+
+inline void sGUIExt::cMap::reqSendReservFreeMarkerIdx(u32 idx) {
+    if (idx < 3) {
+        mIsSendReservFreeMarker[idx] = true;
+    }
+}
+
+inline void sGUIExt::cMap::setCtrlMap(bool bFlag) {
+    mIsCtrlMap = bFlag;
+}
+
+inline void sGUIExt::cMap::setDragMap(const bool drag) {
+    mIsDragMap = drag;
 }
 
 inline void sGUIExt::cMap::setEditFreeMarkerIdx(u32 idx) {
@@ -4094,6 +4545,26 @@ inline void sGUIExt::cMap::setEditFreeMarkerIdx(u32 idx) {
 
 inline void sGUIExt::cMap::setFollowPlPos(bool bFlag) {
     mIsFollowPlPos = bFlag;
+}
+
+inline void sGUIExt::cMap::setMapType(u32 uType) {
+    mMapType = uType;
+}
+
+inline void sGUIExt::cMap::setMapWindowPos(const MtFloat2& pos) {
+    mMapWndwPos = pos;
+}
+
+inline void sGUIExt::cMap::setMapWindowSize(const MtFloat2& size) {
+    mMapWndwSize = size;
+}
+
+inline void sGUIExt::cMap::setMapZoomRate(f32 rate) {
+    mMapZoomRate = rate;
+}
+
+inline void sGUIExt::cMap::setPos2CenterMenuOfsReq(const MtVector2& vPos) {
+    mPos2CenterMenuOfsReq = vPos;
 }
 
 inline void sGUIExt::cMap::setPosFocus(const MtVector3& vPos) {
@@ -4109,6 +4580,61 @@ inline void sGUIExt::cMap::setReloadForce(bool flg) {
     mIsReloadForce = flg;
 }
 
+inline void sGUIExt::cMap::setStayPlPos(bool bFlag) {
+    mIsStayPlPos = bFlag;
+}
+
+inline void sGUIExt::cMap::setWorldOfsUpd(bool bFlag) {
+    mIsWorldOfsUpd = bFlag;
+}
+
+inline void sGUIExt::cMap::updateAllMarkerSave() {
+    for (s32 i = 0; i < static_cast<s32>(mMarkerSaveArray.length()); i++) {
+        mMarkerSaveArray[i]->update();
+        if (mMarkerSaveArray[i]->mMode == cMarkerSave::MARKER_SAVE_END) {
+            mMarkerSaveArray.erase(i--);
+        }
+    }
+}
+
+inline void sGUIExt::cMap::updateFreeMarker() {
+    mCntSendFreeMarker += sMain::getInstance()->getDeltaTime();
+    if (mCntSendFreeMarker >= FRM_SENDFREEMARKER) {
+        mCntSendFreeMarker = FRM_SENDFREEMARKER;
+        if (mIsReqSendFreeMarker) {
+            mIsReqSendFreeMarker = false;
+            mCntSendFreeMarker = 0.0f;
+            sGame::getInstance()->sendContextFreeMarker();
+        }
+    }
+}
+
+inline void sGUIExt::cMap::cMapGrid::init() {
+    // unproven
+    mEnable = false;
+    mArcPath = "";
+    mParts = 0;
+    mRows = 0;
+    mCols = 0;
+    mFloor = 0;
+    mFloorBase = 0;
+    mFloorRef = 0;
+    mRowsMax = 0;
+    mColsMax = 0;
+    mFloorGroupNo = cGUIFloorManager::DISABLE_GROUP;
+    mOfs = 0.0f;
+    mArcTicketTex = sArchiveManager::INVALID_TICKET;
+    mpTexture = nullptr;
+    mpFmd = nullptr;
+}
+
+inline void sGUIExt::cMap::cMarkerSave::update() {
+    mTimeCount += sMain::getInstance()->getDeltaTime();
+    if (mTimeCount > mEndTime) {
+        mMode = MARKER_SAVE_END;
+    }
+}
+
 inline MtVector2 sGUIExt::cMousePointer::getMove() {
     return mMove;
 }
@@ -4117,16 +4643,50 @@ inline u32 sGUIExt::cMousePointer::getMsg() {
     return mMsg;
 }
 
+inline MtVector3 sGUIExt::cMousePointer::getPos() {
+    // unproven
+    return mPos;
+}
+
 inline MtVector3 sGUIExt::cMousePointer::getPosDrag() {
     return mPosDrag;
+}
+
+inline MtVector3 sGUIExt::cMousePointer::getPosOld() {
+    // unproven
+    return mPosOld;
+}
+
+inline bool sGUIExt::cMousePointer::isEnable() {
+    // unproven
+    return mTimeDisable > 0.0f;
+}
+
+inline void sGUIExt::cPrioHandle::init() {
+    // unproven
+    mPrio = 0xffffffff;
+    mDistCam = 0.0f;
 }
 
 inline sGUIExt::cRatingEmoteInfo::cRatingEmoteInfo(u32 EmoteNum) {
     this->mEmoteNum = EmoteNum;
 }
 
+inline u32 sGUIExt::cRatingEmoteInfo::getEmoteNum() {
+    return mEmoteNum;
+}
+
+inline u32 sGUIExt::cSCM::getCurrentPage(u32 uMode) {
+    return uMode == MODE_SCM ? mSCMCurrentPage : mSCCCurrentPage;
+}
+
 inline u32 sGUIExt::cSCM::getMode() {
     return mMode;
+}
+
+inline u32 sGUIExt::cSCM::getModeEdit() {
+    // unproven
+    return mModeEdit;
 }
 
 inline u8 sGUIExt::cSCM::getRno0() {
@@ -4138,14 +4698,57 @@ inline bool sGUIExt::cSCM::isEnable() {
     return mEnable;
 }
 
+inline void sGUIExt::cSCM::reqMenuUI(u32 uMenuId) {
+    mReqMenuIdSCM = uMenuId;
+    mRno0 = RNO0_INIT;
+}
+
 inline void sGUIExt::cSCM::setCurrentSCCEditData(u8 uType, u8 uCtgr, u32 uId) {
     mCurrentSCCEditData.mType = uType;
     mCurrentSCCEditData.mCtgr = uCtgr;
     mCurrentSCCEditData.mId = uId;
 }
 
+inline void sGUIExt::cSCM::setCurrentSCMEditData(u8 uType, u32 uMsgId, u32 uU32Data, f32 fF32Data) {
+    mCurrentSCMEditData.mType = uType;
+    mCurrentSCMEditData.mMsgId = uMsgId;
+    mCurrentSCMEditData.mU32Data = uU32Data;
+    mCurrentSCMEditData.mF32Data = fF32Data;
+}
+
 inline void sGUIExt::cSCM::setModeEdit(u32 uMode) {
     mModeEdit = uMode;
+}
+
+inline void sGUIExt::cSCM::setPltDataSCC(cCharacterData::SCM::stSccPltArrayList& data, u32 uPageIdx, u32 uPltIdx, u32 uExecType, u32 uCtgr, u32 uId) {
+    data[uPageIdx][uPltIdx].mType = uExecType;
+    data[uPageIdx][uPltIdx].mCtgr = uCtgr;
+    data[uPageIdx][uPltIdx].mId = uId;
+}
+
+inline void sGUIExt::cSCM::setPltDataSCM(cCharacterData::SCM::stScmPltArrayList& data, u32 uPageIdx, u32 uPltIdx, u32 uExecType, u32 uMenuId, u32 uU32Data, f32 fF32Data) {
+    data[uPageIdx][uPltIdx].mMenuId = uMenuId;
+    data[uPageIdx][uPltIdx].mExecType = uExecType;
+    data[uPageIdx][uPltIdx].mU32Data = uU32Data;
+    data[uPageIdx][uPltIdx].mF32Data = fF32Data;
+}
+
+__attribute__((used)) inline sGUIExt::cSEPlayer::~cSEPlayer() {
+    if (mpRes != nullptr) {
+        mpRes->release();
+        mpRes = nullptr;
+    }
+}
+
+inline MtAllocator* sGUIExt::cSameWardInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(sGUIExt::cSameWardInfo::DTI);
+}
+
+inline MtAllocator* sGUIExt::cWardInfo::getAllocator() {
+    
+    // unproven
+    return MtMemoryAllocator::getAllocator(sGUIExt::cWardInfo::DTI);
 }
 
 inline void sGUIExt::stQueueAnnounce::clear() {

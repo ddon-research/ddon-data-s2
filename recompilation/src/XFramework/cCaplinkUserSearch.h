@@ -137,9 +137,38 @@ inline nCaplink::UserSearchReqCtx::UserSearchReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
 
 inline u32 nCaplink::UserSearchAns::getUserCount() const {
     return mUserInfoTbl.length();
+}
+
+inline nCaplink::cUserBaseInfo* nCaplink::UserSearchAns::getUserInfo(s32 index) const {
+    return static_cast<nCaplink::cUserBaseInfo*>(mUserInfoTbl.at(index));
+}
+
+__attribute__((used)) inline void nCaplink::UserSearchAns::init() {
+    nCaplink::ContextListener::init();
+    mUserInfoTbl.setAutoDelete(true);
+    mUserInfoTbl.deleteAll(true);
+}
+
+inline void nCaplink::UserSearchAns::setUserInfoTbl(MtArray& user_list) {
+    for (u32 i = 0; i < user_list.length(); i++) {
+        nCaplink::cUserBaseInfo* info = new (16u) nCaplink::cUserBaseInfo(*static_cast<nCaplink::cUserBaseInfo*>(user_list[i]));
+        if (info != nullptr) {
+            mUserInfoTbl.add(info);
+        }
+    }
+}
+
+inline nCaplink::UserSearchReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::UserSearchReqCtx::JsonParser::setParent(nCaplink::UserSearchReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
 }
 
 inline void nCaplink::UserSearchReqCtx::operator delete(void* p_addr) {

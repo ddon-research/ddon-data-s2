@@ -266,6 +266,7 @@ inline void uGUIBazaar::updateTime() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uGUIBazaarDealSheet.h"
 #include "uGUIPopTopSel.h"
+#include "uGUISystemMsg.h"
 
 inline u32 uGUIBazaar::getDealSheetCommandSelNo() {
     return mCommandResult;
@@ -292,11 +293,73 @@ inline u32 uGUIBazaar::getDealSheetSelectTag() {
     return 11;
 }
 
+inline MT_CTSTR uGUIBazaar::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
 inline u32 uGUIBazaar::getTopMenuPos() {
     if (mpTopSel != nullptr) {
         return mpTopSel->getSelectPos();
     }
     return 0;
+}
+
+inline bool uGUIBazaar::isCautionTime() {
+    bool isDetection = false;
+    if (mInvocationTimer > 0.0f) {
+        isDetection = true;
+    } else {
+        if (mDetectionTimer > 0.0f) {
+            mDetectionCount++;
+            if (mDetectionCountLimit <= mDetectionCount) {
+                mInvocationTimer = mInvocationMasterTimer;
+                isDetection = true;
+            }
+        } else {
+            mDetectionTimer = mDetectionMasterTimer;
+        }
+    }
+    return isDetection;
+}
+
+inline void uGUIBazaar::moveAnnounce(bool cancel) {
+    if (mpAnnounce == nullptr) {
+        if (cancel) {
+            setInputEvent(INPUTEVENT_SMENU_CANCEL);
+        } else {
+            setInputEvent(INPUTEVENT_SMENU_DECIDE);
+        }
+    }
+}
+
+inline void uGUIBazaar::moveCaution() {
+    if (mpGUISystemMsg == nullptr) {
+        setFlowId(FLOW_ITEM_SEARCH_LIST);
+        return;
+    }
+    if (mpGUISystemMsg->mResult == uGUIBase::RESULT_EXIT) {
+        setFlowId(FLOW_ITEM_SEARCH_LIST);
+        if (mpGUISystemMsg != nullptr) {
+            mpGUISystemMsg->exitGUI();
+        }
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    }
+}
+
+inline void uGUIBazaar::moveMessage() {
+    if (mpGUISystemMsg == nullptr) {
+        setInputEvent(INPUTEVENT_SMENU_DECIDE);
+        return;
+    }
+    if (mpGUISystemMsg->mResult == uGUIBase::RESULT_EXIT) {
+        setInputEvent(INPUTEVENT_SMENU_DECIDE);
+        if (mpGUISystemMsg != nullptr) {
+            mpGUISystemMsg->exitGUI();
+        }
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    }
 }
 
 inline void* uGUIBazaar::operator new(size_t sz, u32 align) {
@@ -342,6 +405,20 @@ inline uGUIBazaar::uGUIBazaar() : uGUIBase(0, false) {
     mDetectionTimer = 0.0f;
     mTimer = 0.0f;
     mDetectionMasterTimer = 0.0f;
+}
+
+inline void uGUIBazaar::updateSelectCommnad() {
+    if (mpPopCmd == nullptr) {
+        if (mCommandEndType == 2) {
+            if (mCommandResult == COMMAND_00 || mCommandResult == COMMAND_01) {
+                setInputEvent(INPUTEVENT_SMENU_DECIDE);
+            }
+        } else if (mCommandEndType == uGUIBase::ENDTYPE_EXIT) {
+            setInputEvent(INPUTEVENT_SMENU_CANCEL);
+        } else if (mCommandEndType == uGUIBase::ENDTYPE_KILL) {
+            setInputEvent(INPUTEVENT_SMENU_CANCEL);
+        }
+    }
 }
 
 inline void uGUIBazaar::operator delete(void* p_addr) {

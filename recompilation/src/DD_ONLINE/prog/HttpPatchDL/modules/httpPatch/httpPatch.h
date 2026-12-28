@@ -96,6 +96,11 @@ public:
 } HTTPDL_RETRY_INFO;
 
 template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+type& MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::add(const type& obj) {
+    return mThis.add(obj);
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
 MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::~MtArrayTemplateEx() {
 }
 
@@ -104,8 +109,31 @@ inline MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer
 }
 
 template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline const MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>& MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::copy(const MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>& src) {
+    for (u32 i = 0; i < src.length(); i++) {
+        add(src.at_const(i));
+    }
+    return *this;
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline const MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>& MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::operator=(const MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>& src) {
+    return copy(src);
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline const type& MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::at_const(u32 index) const {
+    return this->mThis.at_const(index);
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
 inline type& MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::at(u32 index) {
     return mThis.at(index);
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline type& MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::operator[](u32 index) {
+    return mThis[index];
 }
 
 template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
@@ -116,4 +144,14 @@ inline u32 MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_bu
 template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
 inline void MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::clear() {
     this->mThis.clear();
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::erase(u32 index) {
+    mThis.erase(index);
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void MtCollisionUtil::MtArrayTemplateEx<type, _flag_class_mode, _extend_buffer_over_mul>::reserve(u32 siz) {
+    this->mThis.reserve(siz);
 }

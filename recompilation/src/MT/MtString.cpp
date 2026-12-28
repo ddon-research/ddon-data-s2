@@ -9,6 +9,48 @@
 #define DDON_STUB(name)
 #endif
 
+const MtString& MtString::format(MT_CTSTR format, ...) {
+        va_list marker;
+        const u32 sizeAlloc = 1024u;
+        MT_CHAR temp[sizeAlloc];
+        va_start(marker, format);
+        vsnprintf(temp, sizeAlloc - 1u, format, marker);
+        va_end(marker);
+        release();
+        create(temp);
+        return *this;
+}
+
+__attribute__((weak)) MtString::STRING* MtString::concat(MtString::STRING* a, MtString::STRING* b) {
+    u32 length = a->length + b->length;
+    STRING* v = static_cast<STRING*>(mpAllocator->memAlloc(sizeof(STRING) + length, 16u));
+    v->ref = 1;
+    v->length = length;
+    u8* d = v->str;
+    size_t i;
+    for (i = 0; i < a->length; i++) {
+        *d++ = a->str[i];
+    }
+    for (i = 0; i < b->length; i++) {
+        *d++ = b->str[i];
+    }
+    *d = '\0';
+    return v;
+}
+
+s32 MtString::compare(MtString::STRING* a, MtString::STRING* b) const {
+    size_t i = 0;
+    if (a->length != 0) {
+        do {
+            if (a->str[i] != b->str[i]) {
+                return a->str[i] - b->str[i];
+            }
+            i += 1ul;
+        } while (i < a->length);
+    }
+    return 0;
+}
+
 MT_CTSTR MtString::stristr(MT_CTSTR from, MT_CTSTR key) {
     for (const MT_CHAR* pCursor = from; *pCursor != 0; pCursor++) {
         const MT_CHAR uCursor = (*pCursor & 0x80) ? *pCursor : static_cast<MT_CHAR>(toupper(*pCursor));
@@ -64,47 +106,5 @@ void MtString::concat(MT_CTSTR str) {
             sceAtomicIncrement32(&value->ref);
         }
     }
-}
-
-const MtString& MtString::format(MT_CTSTR format, ...) {
-        va_list marker;
-        const u32 sizeAlloc = 1024u;
-        MT_CHAR temp[sizeAlloc];
-        va_start(marker, format);
-        vsnprintf(temp, sizeAlloc - 1u, format, marker);
-        va_end(marker);
-        release();
-        create(temp);
-        return *this;
-}
-
-s32 MtString::compare(MtString::STRING* a, MtString::STRING* b) const {
-    size_t i = 0;
-    if (a->length != 0) {
-        do {
-            if (a->str[i] != b->str[i]) {
-                return a->str[i] - b->str[i];
-            }
-            i += 1ul;
-        } while (i < a->length);
-    }
-    return 0;
-}
-
-__attribute__((weak)) MtString::STRING* MtString::concat(MtString::STRING* a, MtString::STRING* b) {
-    u32 length = a->length + b->length;
-    STRING* v = static_cast<STRING*>(mpAllocator->memAlloc(sizeof(STRING) + length, 16u));
-    v->ref = 1;
-    v->length = length;
-    u8* d = v->str;
-    size_t i;
-    for (i = 0; i < a->length; i++) {
-        *d++ = a->str[i];
-    }
-    for (i = 0; i < b->length; i++) {
-        *d++ = b->str[i];
-    }
-    *d = '\0';
-    return v;
 }
 

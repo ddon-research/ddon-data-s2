@@ -328,6 +328,35 @@ inline bool uControlNpc::isEyeClose() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/sMain.h"
+#include "sNetworkExt.h"
+
+inline u32 uControlNpc::getClanMemberPartnerPawn(u32 idx) {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isClanBaseInfoValid()) { return 0; }
+    const u32 length = static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberPawnList().length();
+    if (length == 0 || idx >= length) { return 0; }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMemberPawnList()[idx]->m_unvalue;
+}
+
+inline u32 uControlNpc::getClanMyPartnerPawn() {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isClanBaseInfoValid()) { return 0; }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanPawnSallyState() == 3) { return 0; }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMyPawnList().length() == 0) { return 0; }
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanMyPawnList()[0]->m_unvalue;
+}
+
+inline u32 uControlNpc::getClothType() const {
+    return mClothType;
+}
+
+inline s8 uControlNpc::getDefNPCMotNo() const {
+    // unproven
+    return mDefNPCMotNo;
+}
+
+inline s8 uControlNpc::getDefTurnType() const {
+    // unproven
+    return mDefTurnType;
+}
 
 inline MT_CTSTR uControlNpc::getFSMFilePath() {
     return mFSMFilePath;
@@ -338,20 +367,96 @@ inline u8 uControlNpc::getUnitType() const {
     return mUnitType;
 }
 
+inline u32 uControlNpc::getUnitTypeParam() const {
+    return mUnitTypeParam;
+}
+
+inline u8 uControlNpc::getVoiceType() const {
+    return mVoiceType;
+}
+
 inline bool uControlNpc::hasFsmRes() {
     return *getFSMFilePath() != '\0';
+}
+
+inline bool uControlNpc::isEditData() {
+    return mIsEditData;
+}
+
+inline bool uControlNpc::isEnableTalkAct() {
+    return mIsEnableTalkAct;
+}
+
+inline bool uControlNpc::isNpcArc() {
+    return mIsNpcArc;
+}
+
+inline bool uControlNpc::isNpcInfo() {
+    return mIsNpcInfo;
+}
+
+inline void uControlNpc::offAdjScrOff() {
+    mIsScrAdjOff = false;
+}
+
+inline void uControlNpc::onAdjScrOff() {
+    mIsScrAdjOff = true;
+}
+
+inline void uControlNpc::setClassName(MT_CTSTR className) {
+    mClassName = className;
 }
 
 inline void uControlNpc::setDisableTouchAction(bool IsDisable) {
     mIsDisableTouchAction = IsDisable;
 }
 
+inline void uControlNpc::setEnableTalkAct(bool IsEnable) {
+    mIsEnableTalkAct = IsEnable;
+}
+
 inline void uControlNpc::setForceDispOff(bool IsSet) {
     mIsForceDispOff = IsSet;
 }
 
+inline void uControlNpc::setFsmEventNpc(bool isFsmEventNpc) {
+    mIsFsmEventNpc = isFsmEventNpc;
+}
+
+inline void uControlNpc::setJobId(u8 job) {
+    mJobId = job;
+}
+
+inline void uControlNpc::setNpcArc(bool IsSet) {
+    mIsNpcArc = IsSet;
+}
+
+inline void uControlNpc::setNpcInfo(bool flag) {
+    this->mIsNpcInfo = flag;
+}
+
+inline void uControlNpc::setNpcItem(u32 npcItem) {
+    mNpcItem = npcItem;
+}
+
 inline void uControlNpc::setSex(u8 sex) {
     this->mSex = sex;
+}
+
+inline void uControlNpc::setUnitType(u8 unitType) {
+    mUnitType = unitType;
+}
+
+inline void uControlNpc::setUnitTypeParam(u32 unitTypeParam) {
+    mUnitTypeParam = unitTypeParam;
+}
+
+inline void uControlNpc::setUseJobParamEx(bool IsUse) {
+    mIsUseJobParamEx = IsUse;
+}
+
+inline void uControlNpc::setVoiceType(u8 voiceType) {
+    mVoiceType = voiceType;
 }
 
 inline void* uControlNpc::operator new(size_t sz, u32 align) {

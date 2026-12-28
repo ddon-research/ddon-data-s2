@@ -300,10 +300,147 @@ inline uGUIShop::cScrollItemList::cScrollItemList() : uGUIBase::cScrollListInfoB
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUIItem01.h"
 #include "uGUIPopDetail01.h"
+#include "uGUIShopBuy.h"
+
+inline void uGUIShop::dispItemDetail() {
+    if (!isWindowActive()) {
+        if (mpItem != nullptr && mpItem->isFocus()) {
+            return;
+        }
+    }
+    if (mpItemDetail != nullptr) {
+        mpItemDetail->setDraw(true);
+    }
+}
+
+inline bool uGUIShop::getIsBuy(u64 Price) {
+    if (!isGoldType()) {
+        return sItemManager::getInstance()->getDogma() >= Price;
+    } else {
+        return sItemManager::getInstance()->getGold() >= Price;
+    }
+}
+
+inline uGUIShop::cScrollItemList* uGUIShop::getSelectedItemInfo() {
+    s32 idx = mList.getCurrentPos();
+    if (idx < mItemListNum) {
+        return static_cast<cScrollItemList*>(mList.getInfo(idx));
+    }
+    return nullptr;
+}
+
+inline void uGUIShop::initShopList() {
+    sItemManager::cShop* pshop = sItemManager::getInstance()->getActiveShop();
+    if (pshop != nullptr) {
+        setUseIItemMangerNetFunc(pshop->getGoodsListReq(mShopID, &uGUIShop::initCallBack, this));
+    }
+}
+
+inline bool uGUIShop::isChangeMoney() {
+    if (!isGoldType()) {
+        return sItemManager::getInstance()->getDogma() != mSaveMoney;
+    } else {
+        return sItemManager::getInstance()->getGold() != mSaveMoney;
+    }
+}
 
 inline bool uGUIShop::isGoldType() {
-    return mType >= sItemManager::cShop::SHOP_TYPE_DOGMA01 && mType <= sItemManager::cShop::SHOP_TYPE_DOGMA03;
+    return mType < sItemManager::cShop::SHOP_TYPE_DOGMA01 || mType > sItemManager::cShop::SHOP_TYPE_DOGMA03;
+}
+
+inline bool uGUIShop::mgrOtherWindow() {
+    if (mpBuy != nullptr) {
+        if (mpBuy->isActive()) {
+            return true;
+        }
+    }
+    if (mpItem != nullptr) {
+        if (mpItem->isFocus()) {
+            if (mpItem->isSellWindowWakeup()) {
+                setupSellStatus();
+            }
+            return mpItem->isFlag(uGUIShopItem::FLAG_OPEN_DIALOG);
+        }
+    }
+    return mpSystemMsg != nullptr;
+}
+
+inline void uGUIShop::reactive() {
+    if (mpItem != nullptr) {
+        mpItem->setFocus(false);
+        mpItem->setDetailVisible(false);
+        mpItem->evCheckModeClear(nullptr);
+    }
+}
+
+inline void uGUIShop::saveMoney() {
+    if (isGoldType()) {
+        mSaveMoney = sItemManager::getInstance()->getGold();
+    } else {
+        mSaveMoney = sItemManager::getInstance()->getDogma();
+    }
+}
+
+inline void uGUIShop::setListNameSequence(uGUIShop::cScrollDispList* pDisp, uGUIShop::cScrollItemList* pInfo) {
+    if (pInfo == nullptr) {
+        return;
+    }
+    if (pDisp->mpNameInstance == nullptr) {
+        return;
+    }
+    if (getIsBuy(pInfo->mPrice)) {
+        pDisp->mpNameInstance->setSequenceId(1);
+    } else {
+        pDisp->mpNameInstance->setSequenceId(1000017);
+    }
+    if (isGoldType()) {
+        pDisp->mpNameInstance->setCurrentFrame(0.0f, true);
+    } else {
+        pDisp->mpNameInstance->setCurrentFrame(1.0f, true);
+    }
+}
+
+inline void uGUIShop::setupSell() {
+    if (mpItem != nullptr) {
+        mpItem->setFocus(true);
+        setupSellStatus();
+    }
+}
+
+inline void uGUIShop::updateGuide() {
+    u32 dispBit = 0;
+    if (mpItem != nullptr && mpBuy != nullptr && !mpBuy->isActive()) {
+        if (!(mpItem != nullptr && mpItem->isFocus())) {
+            dispBit = mType == sItemManager::cShop::SHOP_TYPE_ARMS ? SHOP_BIT_MAX : SHOP_SELL;
+        }
+    }
+    if (mpItemDetail != nullptr && mpItemDetail->isVisible()) {
+        if (mpItemDetail->getMaxPageNum() > 1) {
+            dispBit |= SHOP_DETAIL;
+        }
+    }
+    mGuide.setDispBit(dispBit);
+}
+
+inline void uGUIShop::updateListDisp() {
+    mList.mCursor.setPosTargetY(mListBaseH + mList.getCurrentPos() * mListOfsH, false);
+}
+
+inline void uGUIShop::updateListPage() {
+    saveMoney();
+    updateListDisp();
+    updateListInfoDisp();
+    resetItemDetail();
+}
+
+inline uGUIShop::cScrollItemList::cScrollItemList(f32 Top, f32 Bottom, rItemList::rItemParam* pItem, u32 ItemId, u32 GoodsIndex, u32 Price) : uGUIBase::cScrollListInfoBase(Top, Bottom), mpItemParam(pItem), mItemId(ItemId), mGoodsIndex(GoodsIndex), mPrice(Price) {
+}
+
+inline MtAllocator* uGUIShop::cScrollItemList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline void* uGUIShop::operator new(size_t sz, u32 align) {

@@ -29,8 +29,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& aInit::getDTI() const {
-    return aInit::DTI;
+inline aInit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+aInit::MyDTI aInit::DTI("aInit", &::cAreaExt::DTI, 112ul, 0u, 0u);
+
+MtObject* aInit::MyDTI::newInstance() const {
+    return new (16u) aInit;
+}
+
+const MtDTI& aInit::getParentType() {
+    return aBase::DTI;
+}
+
+MT_CTSTR aInit::getShaderSegment() {
+    return "root";
 }
 
 bool aInit::load() {
@@ -100,19 +112,7 @@ void aInit::final() {
     mArcTicket = t0;
 }
 
-const MtDTI& aInit::getParentType() {
-    return aBase::DTI;
-}
-
-MT_CTSTR aInit::getShaderSegment() {
-    return "root";
-}
-
-inline aInit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-aInit::MyDTI aInit::DTI("aInit", &::cAreaExt::DTI, 112ul, 0u, 0u);
-
-MtObject* aInit::MyDTI::newInstance() const {
-    return new (16u) aInit;
+const MtDTI& aInit::getDTI() const {
+    return aInit::DTI;
 }
 

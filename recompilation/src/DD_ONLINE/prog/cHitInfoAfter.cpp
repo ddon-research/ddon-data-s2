@@ -30,20 +30,116 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cHealedInfo::getDTI() const {
-    return cHealedInfo::DTI;
+MtObject* cHitInfoAfter::MyDTI::newInstance() const {
+    return new (16u) cHitInfoAfter;
+}
+
+void cHitInfoAfter::operator delete(void* p_addr) {
+    cHitInfoAfter::getAllocator()->memFree(p_addr);
+}
+
+MtObject* cHitInfoAfterCommon::MyDTI::newInstance() const {
+    return new (16u) cHitInfoAfterCommon;
+}
+
+MtObject* cHpDamageInfo::MyDTI::newInstance() const {
+    return new (16u) cHpDamageInfo;
 }
 
 MtObject* cHealedInfo::MyDTI::newInstance() const {
     return new (16u) cHealedInfo;
 }
 
-const MtDTI& cHitInfoAfter::getDTI() const {
-    return cHitInfoAfter::DTI;
+cHitInfoAfterCommon::~cHitInfoAfterCommon() {
+    if (mpAttackParam == nullptr) {
+        return;
+    }
+    delete mpAttackParam;
+    mpAttackParam = nullptr;
 }
 
-void cHitInfoAfter::operator delete(void* p_addr) {
-    cHitInfoAfter::getAllocator()->memFree(p_addr);
+uDDOModel* cHitInfoAfterCommon::getAttckerPtr() const {
+    if (mIsAttackerShl) {
+        return mpShlOwnerModel;
+    } else {
+        return mpAtkModel;
+    }
+}
+
+void cHitInfoAfterCommon::makeInfoFromDmMsg(const cDamageMsg* pDmMsg, uDDOModel* pReceiver) {
+    u32 atkUID = pDmMsg->getAttackerUID();
+    if (nLayout::getUniqueIDKind(atkUID) != nLayout::U_SHL) {
+        mpAtkModel = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(atkUID));
+    }
+    mpDfdModel = pReceiver;
+    mDamageDir = pDmMsg->mData.mDamageDir;
+    mAtkAdjustUniqueId = pDmMsg->getAtkAdjustUniqueId();
+    mAttackAttr = pDmMsg->getAttackAttr();
+    u64 atkParamUID = pDmMsg->getAttackParamUID();
+    u32 attackTableUID = sObjCollision::getInstance()->extractTableUID(atkParamUID);
+    u32 attackParamIndex = sObjCollision::getInstance()->extractParamIndex(atkParamUID);
+    mpAttackParamTable = sObjCollision::getInstance()->findAttackParamTable(attackTableUID);
+    if (mpAttackParamTable != nullptr) {
+        const cAttackParam* pAttackParam = mpAttackParamTable->getData(attackParamIndex);
+        if (pAttackParam != nullptr) {
+            mpAttackParam->copy(*pAttackParam);
+            mpAttackParamOrg = pAttackParam;
+        }
+    }
+    u64 dfdNodeUID = pDmMsg->getDfdNodeUID();
+    u32 dfdNodeTableUID = sObjCollision::getInstance()->extractTableUID(dfdNodeUID);
+    u32 dfdNodeIndex = sObjCollision::getInstance()->extractParamIndex(dfdNodeUID);
+    u32 NodeIndex = dfdNodeIndex >> 16;
+    u32 GeomIndex = dfdNodeIndex & 0xffff;
+    const cCollNode* pNode = sObjCollision::getInstance()->findCollNode(dfdNodeTableUID, NodeIndex);
+    const cCollGeom* pGeom = nullptr;
+    if (pNode != nullptr && pNode->mpCollGeom != nullptr) {
+        pGeom = pNode->mpCollGeom->getData(GeomIndex);
+    }
+    mpDfdCollNode = pNode;
+    mpDfdCollGeom = pGeom;
+    u32 regionNoC = 0;
+    if (pGeom != nullptr) {
+        regionNoC = pGeom->mRegionNo;
+    }
+    cChildRegionStatus* pRegionC = nullptr;
+    if (mpDfdModel != nullptr && mpDfdModel->getHpDamageCtrlPtr() != nullptr) {
+        pRegionC = mpDfdModel->getHpDamageCtrlPtr()->findChildRegionFromNo(regionNoC);
+        mpChildRegion = pRegionC;
+    }
+    if (mpChildRegion != nullptr) {
+        for (u32 i = 0; i < 2; ++i) {
+            u32 regionNoP = mpChildRegion->mParentNo[i];
+            cParentRegionStatus* pRegionP = nullptr;
+            if (mpDfdModel != nullptr && mpDfdModel->getHpDamageCtrlPtr() != nullptr) {
+                pRegionP = mpDfdModel->getHpDamageCtrlPtr()->findParentRegionFromNo(regionNoP);
+            }
+            mpParentRegion[i] = pRegionP;
+        }
+    }
+    if (nLayout::getUniqueIDKind(atkUID) == nLayout::U_SHL) {
+        mIsAttackerShl = true;
+        u32 shlOwnerUID = pDmMsg->getShlOwnerUID();
+        uDDOModel* pOwner = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(shlOwnerUID));
+        mpShlOwnerModel = pOwner;
+    }
+    mpLvAdjData = sObjCollision::getInstance()->getLvAdjData(getAttckerPtr(), mpDfdModel);
+}
+
+f32 cHitInfoAfterCommon::getLvAdj(nObjCollision::LV_ADJ_TYPE type) const {
+    if (mpLvAdjData != nullptr) {
+        return mpLvAdjData->mLvAdj[type];
+    } else {
+        return 1.0f;
+    }
+}
+
+void cHpDamageInfo::addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_TYPE type, f32 Adj) {
+    mDamageAttackAdj[type] = mDamageAttackAdj[type] + Adj;
+}
+
+void cHpDamageInfo::addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_TYPE type, f32 Adj) {
+    mDamageDefenceAdj[type] = mDamageDefenceAdj[type] + Adj;
 }
 
 cHitInfoAfter::cHitInfoAfter() {
@@ -52,37 +148,40 @@ cHitInfoAfter::cHitInfoAfter() {
     mIsReceiveInfo = false;
 }
 
+void cHitInfoAfter::setHitInfoType(nObjCollision::HIT_INFO_TYPE type) {
+    mHitInfoType = type;
+    if (type == nObjCollision::HIT_INFO_TYPE_SHRINK_BOUNUS) {
+        mIsHpDamage = false;
+        mIsShrinkBlow = false;
+        mIsShake = true;
+        mIsStromQuake = false;
+        mIsFlick = false;
+        mIsOcd = false;
+        mIsVisualEffect = false;
+    } else {
+        if (type == nObjCollision::HIT_INFO_TYPE_NORMAL) {
+            mIsVisualEffect = true;
+            mIsFlick = true;
+            mIsOcd = true;
+            mIsHpDamage = true;
+            mIsShrinkBlow = true;
+            mIsShake = true;
+            mIsStromQuake = true;
+        }
+    }
+}
+
 void cHitInfoAfter::makeInfoFromDmMsg(const cDamageMsg* pDmMsg, uDDOModel* pReceiver) {
-    // Approximate from the ELF
     if (pDmMsg == nullptr) {
         return;
     }
     mIsReceiveInfo = pDmMsg->isReceiveInfo();
     mCommonInfo.makeInfoFromDmMsg(pDmMsg, pReceiver);
-    if (mCommonInfo.mpAttackParam != nullptr) {
-        if (mCommonInfo.mpChildRegion != nullptr) {
-            if (mCommonInfo.mpAttackParam->mAttackType2 <= 3) {
-                mHpDamageInfo.mAttackReactionType = mCommonInfo.mpChildRegion->mAttackReactionType[mCommonInfo.mpAttackParam->mAttackType2];
-            }
-        }
-    }
+    mHpDamageInfo.getInfoFromCM(mCommonInfo);
     mOcdDamageInfo.getInfoFromCM(mCommonInfo);
-    if (mIsReceiveInfo) {
-        return;
+    if (!mIsReceiveInfo) {
+        mLocalInfo.copy(pDmMsg->mLocalInfo);
     }
-    const f32 t0 = pDmMsg->mLocalInfo.mHitPos.y;
-    const f32 t1 = pDmMsg->mLocalInfo.mHitPos.z;
-    uShlBase* t2 = pDmMsg->mLocalInfo.mpShlAtkPtr;
-    const f32 t3 = pDmMsg->mLocalInfo.mHitStopTime;
-    const unsigned short t4 = *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(pDmMsg) + 124);
-    mLocalInfo.mHitPos.x = pDmMsg->mLocalInfo.mHitPos.x;
-    mLocalInfo.mHitPos.y = t0;
-    mLocalInfo.mHitPos.z = t1;
-    mLocalInfo.mHitPos.pad_ = 0.0f;
-    mLocalInfo.mpShlAtkPtr = t2;
-    mLocalInfo.mHitStopTime = t3;
-    mLocalInfo.mHitStopFlag = static_cast<unsigned char>(t4);
-    mLocalInfo.mIsForceHitStop = static_cast<bool>(static_cast<unsigned long>(t4) >> 8);
 }
 
 bool cHitInfoAfter::checkAttackParamFlag(u64 flag) const {
@@ -133,84 +232,8 @@ bool cHitInfoAfter::isWeakRegionDamage() const {
     }
 }
 
-void cHitInfoAfter::setHitInfoType(nObjCollision::HIT_INFO_TYPE type) {
-    mHitInfoType = type;
-    if (type == nObjCollision::HIT_INFO_TYPE_SHRINK_BOUNUS) {
-        mIsHpDamage = false;
-        mIsShrinkBlow = false;
-        mIsShake = true;
-        mIsStromQuake = false;
-        mIsFlick = false;
-        mIsOcd = false;
-        mIsVisualEffect = false;
-    } else {
-        if (type == nObjCollision::HIT_INFO_TYPE_NORMAL) {
-            mIsVisualEffect = true;
-            mIsFlick = true;
-            mIsOcd = true;
-            mIsHpDamage = true;
-            mIsShrinkBlow = true;
-            mIsShake = true;
-            mIsStromQuake = true;
-        }
-    }
-}
-
 void cHitInfoAfter::setResultBounusType(nObjCollision::RESULT_BONOUS_TYPE type) {
     mResultBounusType = type;
-}
-
-MtObject* cHitInfoAfter::MyDTI::newInstance() const {
-    return new (16u) cHitInfoAfter;
-}
-
-const MtDTI& cHitInfoAfterCommon::getDTI() const {
-    return cHitInfoAfterCommon::DTI;
-}
-
-cHitInfoAfterCommon::~cHitInfoAfterCommon() {
-    if (mpAttackParam == nullptr) {
-        return;
-    }
-    delete mpAttackParam;
-    mpAttackParam = nullptr;
-}
-
-__attribute__((weak)) void cHitInfoAfterCommon::makeInfoFromDmMsg(const cDamageMsg* pDmMsg, uDDOModel* pReceiver) {
-    DDON_STUB("cHitInfoAfterCommon::makeInfoFromDmMsg")
-    /* stub */
-}
-
-uDDOModel* cHitInfoAfterCommon::getAttckerPtr() const {
-    if (mIsAttackerShl) {
-        return mpShlOwnerModel;
-    } else {
-        return mpAtkModel;
-    }
-}
-
-f32 cHitInfoAfterCommon::getLvAdj(nObjCollision::LV_ADJ_TYPE type) const {
-    if (mpLvAdjData != nullptr) {
-        return mpLvAdjData->mLvAdj[type];
-    } else {
-        return 1.0f;
-    }
-}
-
-MtObject* cHitInfoAfterCommon::MyDTI::newInstance() const {
-    return new (16u) cHitInfoAfterCommon;
-}
-
-const MtDTI& cHpDamageInfo::getDTI() const {
-    return cHpDamageInfo::DTI;
-}
-
-void cHpDamageInfo::addDamageAttackAdj(nObjCollision::HP_DAMAGE_ATTACK_ADJ_TYPE type, f32 Adj) {
-    mDamageAttackAdj[type] = mDamageAttackAdj[type] + Adj;
-}
-
-void cHpDamageInfo::addDamageDefenceAdj(nObjCollision::HP_DAMAGE_DEFENCE_ADJ_TYPE type, f32 Adj) {
-    mDamageDefenceAdj[type] = mDamageDefenceAdj[type] + Adj;
 }
 
 f32 cHpDamageInfo::calcAttackAdjWithType() const {
@@ -297,8 +320,20 @@ f32 cHpDamageInfo::calcDefenceAdjWithType() const {
     return defenceAdj;
 }
 
-MtObject* cHpDamageInfo::MyDTI::newInstance() const {
-    return new (16u) cHpDamageInfo;
+const MtDTI& cHitInfoAfterCommon::getDTI() const {
+    return cHitInfoAfterCommon::DTI;
+}
+
+const MtDTI& cHitInfoAfter::getDTI() const {
+    return cHitInfoAfter::DTI;
+}
+
+const MtDTI& cHealedInfo::getDTI() const {
+    return cHealedInfo::DTI;
+}
+
+const MtDTI& cHpDamageInfo::getDTI() const {
+    return cHpDamageInfo::DTI;
 }
 
 inline cHitInfoAfter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

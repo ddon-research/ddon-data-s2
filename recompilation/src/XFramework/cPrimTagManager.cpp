@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPrimTagManager::getDTI() const {
-    return cPrimTagManager::DTI;
+inline cPrimTagManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPrimTagManager::MyDTI cPrimTagManager::DTI("cPrimTagManager", &::cPrimObj::DTI, 32ul, 0u, 0u);
+
+MtObject* cPrimTagManager::MyDTI::newInstance() const {
+    return new (16u) cPrimTagManager;
 }
 
 void* cPrimTagManager::operator new(size_t sz, u32 align) {
@@ -53,11 +57,7 @@ void cPrimTagManager::assignTags(cPrim* * p_prim, u32 prim_num) {
     }
 }
 
-inline cPrimTagManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cPrimTagManager::MyDTI cPrimTagManager::DTI("cPrimTagManager", &::cPrimObj::DTI, 32ul, 0u, 0u);
-
-MtObject* cPrimTagManager::MyDTI::newInstance() const {
-    return new (16u) cPrimTagManager;
+const MtDTI& cPrimTagManager::getDTI() const {
+    return cPrimTagManager::DTI;
 }
 

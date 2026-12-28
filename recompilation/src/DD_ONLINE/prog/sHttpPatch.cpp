@@ -23,8 +23,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sHttpPatch::getDTI() const {
-    return sHttpPatch::DTI;
+inline sHttpPatch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sHttpPatch::MyDTI sHttpPatch::DTI("sHttpPatch", &::cSystem::DTI, 168ul, 0u, 0u);
+
+sHttpPatch* sHttpPatch::mpInstance;
+
+MtObject* sHttpPatch::MyDTI::newInstance() const {
+    return new (16u) sHttpPatch;
 }
 
 void* sHttpPatch::operator new(size_t sz, u32 align) {
@@ -82,29 +88,41 @@ sHttpPatch::~sHttpPatch() {
     }
 }
 
-void sHttpPatch::createProperty(MtPropertyList& s) {
-    this->cSystem::createProperty(s);
+bool sHttpPatch::checkSetupEnable() {
+    if (mSetuped) {
+        return true;
+    }
+    if (mpHPModule == nullptr) {
+        mpHPModule = new via::HttpPatchModule;
+    }
+    if (mpHPModule->initialize() != via::module::ModuleError_None) {
+        return false;
+    }
+    mpHPManager = via::module::http_patch::HttpPatchManager::instance();
+    selectServer = 0;
+    _Param = mpHPManager->createRequestParam();
+    _SelectServer = Local_VersionUp_010001;
+    _Param->setParamRetryCount(3);
+    _Param->setDownloadFileListName("filelist");
+    _Param->setUserAgent("Capcom Web Client/2.0 (generic)");
+    _Param->setUriAuthorityStr("");
+    _Param->setParamDownloadFileListNameStr(MtString("filelist"));
+    _Param->setParamDownloadVersionListNameStr(MtString("versionlist"));
+    _Param->setParamSaveDirectoryNameStr(MtString("dlinfo"));
+    _Param->mParam.mAllowInsecure = true;
+    _Param->setParamRedirectPolicy(via::module::http_patch::RedirectPolicy_Always);
+    _Param->mParam.mExecThreadNum = 1;
+    mpHPManager->setDebugDraw(false);
+    mSetuped = true;
+    return true;
 }
 
 MtUI* sHttpPatch::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-void sHttpPatch::clearResult() {
-    if (_ExeVersionResultCtrl != nullptr) {
-        delete _ExeVersionResultCtrl;
-    }
-    if (_VersionResultCtrl != nullptr) {
-        delete _VersionResultCtrl;
-    }
-    _VersionResultCtrl = nullptr;
-    _ExeVersionResultCtrl = nullptr;
-    mpHPManager->setupResultPtr(static_cast<via::module::http_patch::ResultBase*>(nullptr));
-}
-
-__attribute__((weak)) bool sHttpPatch::checkSetupEnable() {
-    DDON_STUB("sHttpPatch::checkSetupEnable")
-    return {};
+void sHttpPatch::createProperty(MtPropertyList& s) {
+    this->cSystem::createProperty(s);
 }
 
 void sHttpPatch::move() {
@@ -114,35 +132,6 @@ void sHttpPatch::move() {
     mpHPModule->update();
     moveExeVerCheck();
     moveNormalVerCheck();
-}
-
-void sHttpPatch::abortUpdate() {
-    if (mExeVerCheckRno != 2) {
-        if (mNormalVerCheckRno == 2) {
-            if (mpHPManager != nullptr) {
-                mpHPManager->abort();
-                mIsAbort = true;
-            }
-        }
-    } else {
-        if (mpHPManager != nullptr) {
-            mpHPManager->abort();
-            mIsAbort = true;
-        }
-    }
-}
-
-__attribute__((weak)) void sHttpPatch::registDLServer() {
-    DDON_STUB("sHttpPatch::registDLServer")
-    /* stub */
-}
-
-void sHttpPatch::reqExeVerCheck() {
-    mErrorCode = 0;
-    mIsError = false;
-    mIsAbort = false;
-    registDLServer();
-    mExeVerCheckRno = 0;
 }
 
 void sHttpPatch::moveExeVerCheck() {
@@ -259,28 +248,6 @@ void sHttpPatch::moveExeVerCheck() {
     }
 }
 
-bool sHttpPatch::isUpdateExeLauncher() {
-    if (_ExeVersionResultCtrl != nullptr) {
-        return !_ExeVersionResultCtrl->isMatchLauncher();
-    } else {
-        return false;
-    }
-}
-
-bool sHttpPatch::isUpdateExeGameApp() {
-    if (_ExeVersionResultCtrl != nullptr) {
-        return !_ExeVersionResultCtrl->isMatchGameApp();
-    } else {
-        return false;
-    }
-}
-
-void sHttpPatch::reqNormalVerCheck() {
-    mErrorCode = 0;
-    mIsError = false;
-    mNormalVerCheckRno = 0;
-}
-
 void sHttpPatch::moveNormalVerCheck() {
     switch (mNormalVerCheckRno) {
         case 0:
@@ -391,6 +358,63 @@ void sHttpPatch::moveNormalVerCheck() {
     }
 }
 
+void sHttpPatch::abortUpdate() {
+    if (mExeVerCheckRno != 2) {
+        if (mNormalVerCheckRno == 2) {
+            if (mpHPManager != nullptr) {
+                mpHPManager->abort();
+                mIsAbort = true;
+            }
+        }
+    } else {
+        if (mpHPManager != nullptr) {
+            mpHPManager->abort();
+            mIsAbort = true;
+        }
+    }
+}
+
+void sHttpPatch::registDLServer() {
+    MtString url;
+    MT_CHAR DLServerURL[256];
+    cCmdLineLoginInfo::getDownloadServerURL(DLServerURL);
+    url = DLServerURL;
+    if (url.length() == 0) {
+        url = "";
+    }
+    _Param->setUriAuthorityStr(url.ptr());
+}
+
+void sHttpPatch::reqExeVerCheck() {
+    mErrorCode = 0;
+    mIsError = false;
+    mIsAbort = false;
+    registDLServer();
+    mExeVerCheckRno = 0;
+}
+
+bool sHttpPatch::isUpdateExeLauncher() {
+    if (_ExeVersionResultCtrl != nullptr) {
+        return !_ExeVersionResultCtrl->isMatchLauncher();
+    } else {
+        return false;
+    }
+}
+
+bool sHttpPatch::isUpdateExeGameApp() {
+    if (_ExeVersionResultCtrl != nullptr) {
+        return !_ExeVersionResultCtrl->isMatchGameApp();
+    } else {
+        return false;
+    }
+}
+
+void sHttpPatch::reqNormalVerCheck() {
+    mErrorCode = 0;
+    mIsError = false;
+    mNormalVerCheckRno = 0;
+}
+
 bool sHttpPatch::isUpdate() {
     if (_VersionResultCtrl != nullptr) {
         return _VersionResultCtrl->isUpdate();
@@ -399,13 +423,19 @@ bool sHttpPatch::isUpdate() {
     }
 }
 
-inline sHttpPatch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void sHttpPatch::clearResult() {
+    if (_ExeVersionResultCtrl != nullptr) {
+        delete _ExeVersionResultCtrl;
+    }
+    if (_VersionResultCtrl != nullptr) {
+        delete _VersionResultCtrl;
+    }
+    _VersionResultCtrl = nullptr;
+    _ExeVersionResultCtrl = nullptr;
+    mpHPManager->setupResultPtr(static_cast<via::module::http_patch::ResultBase*>(nullptr));
+}
 
-sHttpPatch::MyDTI sHttpPatch::DTI("sHttpPatch", &::cSystem::DTI, 168ul, 0u, 0u);
-
-sHttpPatch* sHttpPatch::mpInstance;
-
-MtObject* sHttpPatch::MyDTI::newInstance() const {
-    return new (16u) sHttpPatch;
+const MtDTI& sHttpPatch::getDTI() const {
+    return sHttpPatch::DTI;
 }
 

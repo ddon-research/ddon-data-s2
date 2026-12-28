@@ -50,8 +50,36 @@
 using u32 = unsigned int;
 extern const u32 elf_flow_ids_1bf89e0[17] __asm__("_ZZN13uGUIPartyList7setModeENS_4MODEEE8flow_ids") __attribute__((visibility("hidden")));
 
-const MtDTI& uGUIPartyList::getDTI() const {
-    return uGUIPartyList::DTI;
+MtObject* uGUIPartyList::MyDTI::newInstance() const {
+    return new (16u) uGUIPartyList;
+}
+
+MtObject* uGUIPartyList::cTitle::MyDTI::newInstance() const {
+    return new (16u) uGUIPartyList::cTitle;
+}
+
+MtObject* uGUIPartyList::cGUIPageListCommon::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+MtObject* uGUIPartyList::cGUIPageListPartyMember::MyDTI::newInstance() const {
+    return new (16u) uGUIPartyList::cGUIPageListPartyMember;
+}
+
+MtObject* uGUIPartyList::cGUIPageListMainPawn::MyDTI::newInstance() const {
+    return new (16u) uGUIPartyList::cGUIPageListMainPawn;
+}
+
+MtObject* uGUIPartyList::cGUIPageListSupportPawn::MyDTI::newInstance() const {
+    return new (16u) uGUIPartyList::cGUIPageListSupportPawn;
+}
+
+MtObject* uGUIPartyList::cGUIPageListPartySearch::MyDTI::newInstance() const {
+    return new (16u) uGUIPartyList::cGUIPageListPartySearch;
+}
+
+MtObject* uGUIPartyList::cGUIPageListPlayerSearch::MyDTI::newInstance() const {
+    return new (16u) uGUIPartyList::cGUIPageListPlayerSearch;
 }
 
 bool uGUIPartyList::Show(uGUIBase* base) {
@@ -162,9 +190,11 @@ uGUIPartyList::uGUIPartyList() : uGUIBase(1u, false) {
     uGUIBase::setArcTag(rArchiveListArray::convTagId("uGUIPartyList"), 0u, false);
 }
 
-__attribute__((noinline)) uGUIPartyList::~uGUIPartyList() {
-    DDON_STUB("uGUIPartyList::~uGUIPartyList")
-    /* stub */
+uGUIPartyList::~uGUIPartyList() {
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
 }
 
 bool uGUIPartyList::loadResource() {
@@ -179,11 +209,377 @@ __attribute__((weak)) void uGUIPartyList::setup() {
     /* stub */
 }
 
+__attribute__((weak)) uGUIPartyList::MODE uGUIPartyList::getModeFromTabId(s32 tabId) const {
+    MODE mode = mMode;
+    switch (tabId) {
+    case cMenuPartyManager::PARTY_MANAGER_TAB_LIST: {
+        if (IsInitPartyManagerTab(tabId)) {
+            mode = MODE_PARTY_MEMBER_INIT;
+            break;
+        }
+        const s32 rno = sMenu::getInstance()->mPartyMemberList.getMenuRno(0);
+        if (rno == 0) {
+            mode = MODE_PARTY_MEMBER_INIT;
+            break;
+        }
+        mode = MODE_PARTY_MEMBER_LIST;
+        const s32 invite_list_count = sMenu::getInstance()->mPartyMemberList.getInviteMemberNum();
+        if (invite_list_count > 0) {
+            mode = MODE_PARTY_REQUEST_SHORTCUT;
+            if (!sMenu::getInstance()->mPartyManager.mIsShortCut) {
+                if (!sMenu::getInstance()->mPartyMemberList.mIsShortCut) {
+                    mode = MODE_PARTY_MEMBER_AND_REQUEST;
+                }
+            }
+        }
+        break;
+    }
+    case cMenuPartyManager::PARTY_MANAGER_TAB_MAIN_PAWN: {
+        mode = MODE_MAIN_PAWN_WAIT;
+        if (IsInitPartyManagerTab(tabId)) { break; }
+        const s32 rno = sMenu::getInstance()->mMyPawnList.getMenuRno(0);
+        if (static_cast<u32>(rno) < 3) { break; }
+        const u32 pawn_num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef().length();
+        const u32 menu_num = sMenu::getInstance()->mMyPawnList.getMenuNum();
+        mode = pawn_num && menu_num ? MODE_MAIN_PAWN_LIST : MODE_MAIN_PAWN_NONE;
+        break;
+    }
+    case cMenuPartyManager::PARTY_MANAGER_TAB_SUPPORT_PAWN: {
+        mode = MODE_SUPPORT_PAWN_WAIT;
+        if (IsInitPartyManagerTab(tabId)) { break; }
+        const s32 rno = sMenu::getInstance()->mRentalPawnList.getMenuRno(0);
+        if (static_cast<u32>(rno) < 3) { break; }
+        const u32 pawn_num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentalPawnListRef().length();
+        const u32 menu_num = sMenu::getInstance()->mRentalPawnList.getMenuNum();
+        mode = pawn_num && menu_num ? MODE_SUPPORT_PAWN_LIST : MODE_SUPPORT_PAWN_NONE;
+        break;
+    }
+    case cMenuPartyManager::PARTY_MANAGER_TAB_PARTY_SEARCH: {
+        mode = MODE_PARTY_SEARCH_WAIT;
+        if (IsInitPartyManagerTab(tabId)) { break; }
+        const s32 rno = sMenu::getInstance()->mPartyList.getRno();
+        switch (rno) {
+        case cMenuPartyList::RNO_INIT:
+        case cMenuPartyList::RNO_REQ:
+        case cMenuPartyList::RNO_WAIT: break;
+        case cMenuPartyList::RNO_SEARCH_FILTER:
+            if (sMenu::getInstance()->mPartyList.mFirst) { break; }
+        default: {
+            const u32 party_num = GetPartyListLength();
+            const u32 sort_list_count = GetPartyListSortCount();
+            mode = party_num && sort_list_count ? MODE_PARTY_SEARCH_LIST : MODE_PARTY_SEARCH_NONE;
+            break;
+        }
+        case cMenuPartyList::RNO_SIMPLE: mode = MODE_PARTY_SEARCH_SIMPLE; break;
+        }
+        break;
+    }
+    case cMenuPartyManager::PARTY_MANAGER_TAB_CHARACTER_SEARCH: {
+        mode = MODE_PLAYER_SEARCH_WAIT;
+        if (IsInitPartyManagerTab(tabId)) { break; }
+        const s32 rno = sMenu::getInstance()->mCharacterList.getMenuRno(0);
+        if (static_cast<u32>(rno) < 3) { break; }
+        if (rno == 5 && sMenu::getInstance()->mCharacterList.mFirst) { break; }
+        const u32 player_num = GetPlayerListLength();
+        const u32 sort_list_count = GetPlayerListSortCount();
+        mode = player_num && sort_list_count ? MODE_PLAYER_SEARCH_LIST : MODE_PLAYER_SEARCH_NONE;
+        break;
+    }
+    }
+    return mode;
+}
+
+u32 uGUIPartyList::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(5u);
+    return 0;
+}
+
+u32 uGUIPartyList::evCtrlDecide(cControl::Message* msg) {
+    setInputEvent(4u);
+    return 0;
+}
+
+u32 uGUIPartyList::evCtrlDispChange(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+u32 uGUIPartyList::evCtrlTabMove(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
+}
+
+u32 uGUIPartyList::evCtrlButtonMove(cControl::Message* msg) {
+    return 0;
+}
+
+u32 uGUIPartyList::evCtrlButtonClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+            if (msg->click_vol > -1) {
+                mControls.setCurrentPos(4u, msg->click_vol);
+            }
+        }
+    }
+    setInputEvent(4u);
+    return 0;
+}
+
+__attribute__((weak)) void uGUIPartyList::setupPlayerInfo(uGUIPartyList::cPlayerInfo& playerInfo, cGUIInstNull* instNull, u32 ID_INST_msg_list, u32 ID_INST_fix_job, u32 ID_INST_fix_icon_online, u32 ID_INST_comment, u32 ID_INST_favorite) {
+    DDON_STUB("uGUIPartyList::setupPlayerInfo")
+    /* stub */
+}
+
+__attribute__((weak)) void uGUIPartyList::moveInput() {
+    DDON_STUB("uGUIPartyList::moveInput")
+    /* stub */
+}
+
+__attribute__((weak)) void uGUIPartyList::updateWait() {
+    DDON_STUB("uGUIPartyList::updateWait")
+    /* stub */
+}
+
+__attribute__((weak)) u32 uGUIPartyList::updateControlItemNum(bool isUpdateMode) {
+    DDON_STUB("uGUIPartyList::updateControlItemNum")
+    return {};
+}
+
+void uGUIPartyList::moveEvent() {
+    if (!isExistInputEvent()) {
+        return;
+    }
+    const u32 event_id = mInputEventId;
+    bool is_page_list_event = false;
+    cGUIPageList* const page_lists[TAB_NUM] = {
+        &mPageListPartyMember,
+        &mPageListMainPawn,
+        &mPageListSupportPawn,
+        &mPageListPartySearch,
+        &mPageListPlayerSearch,
+    };
+    const s32 tab_id = mpTabCtrl != nullptr ? mpTabCtrl->getCurrentPos() : 0;
+    if (0 <= tab_id && tab_id < TAB_NUM) {
+        cGUIPageList* const page_list = page_lists[tab_id];
+        if (page_list != nullptr) {
+            page_list->setFlag(cGUIPageList::FLAG_INPUT_EVENT, true);
+            is_page_list_event = page_list->moveEvent(event_id);
+        }
+    }
+    if (is_page_list_event) {
+        return;
+    }
+    switch (event_id) {
+    case INPUTEVENT_NUMPAGER_CLICK_L:
+    case INPUTEVENT_NUMPAGER_CLICK_R:
+        if (tab_id == TAB_PARTY_SEARCH) {
+            mPageListPartySearch.evMovePage();
+        } else if (tab_id == TAB_PLAYER_SEARCH) {
+            mPageListPlayerSearch.evMovePage();
+        }
+        break;
+    case INPUTEVENT_TAB_MOVE:
+        evTabMove();
+        break;
+    case INPUTEVENT_DISP_CHANGE:
+        evDispChange();
+        break;
+    }
+}
+
+void uGUIPartyList::evTabMove() {
+    if (mpTabCtrl != nullptr) {
+        const s32 tab_id = mpTabCtrl->getCurrentPos();
+        mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(tab_id), true, true);
+        MODE t0 = getModeFromTabId(tab_id);
+        MODE t1 = mMode;
+        if (t1 != t0) {
+            if (static_cast<int>(t0) > -1) {
+                if (static_cast<unsigned int>(t0) <= 16) {
+                    setFlowAndInit(elf_flow_ids_1bf89e0[t0], false);
+                    mModeOld = mMode;
+                    mMode = t0;
+                }
+            }
+            setInputEvent(updateControlItemNum(true));
+            initMode();
+        }
+        updateControlItemNum(t1 != t0);
+    } else {
+        mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+        MODE t0 = getModeFromTabId(0);
+        MODE t1 = mMode;
+        if (t1 != t0) {
+            if (static_cast<int>(t0) > -1) {
+                if (static_cast<unsigned int>(t0) <= 16) {
+                    setFlowAndInit(elf_flow_ids_1bf89e0[t0], false);
+                    mModeOld = mMode;
+                    mMode = t0;
+                }
+            }
+            setInputEvent(updateControlItemNum(true));
+            initMode();
+        }
+        updateControlItemNum(t1 != t0);
+    }
+}
+
+void uGUIPartyList::updatePtr() {
+}
+
 void uGUIPartyList::move() {
     this->uGUIBase::move();
 }
 
-void uGUIPartyList::updatePtr() {
+void uGUIPartyList::updateInit() {
+    mShortCutWaitFrame = 3;
+    updateControlItemNum(false);
+    initMode();
+    if (mData.mpINST_Null_all != nullptr) {
+        mData.mpINST_Null_all->setVisible(true);
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPartyList::updateWait);
+}
+
+__attribute__((weak)) void uGUIPartyList::initMode() {
+    DDON_STUB("uGUIPartyList::initMode")
+    /* stub */
+}
+
+void uGUIPartyList::setTitleText(uGUIPartyList::MODE mode, u32 dispMode) {
+    if (static_cast<unsigned int>(mode) <= 16) {
+        if (((0x1300Eu >> (mode & 31)) & 1u) != 0) {
+            if (dispMode == 1) {
+                MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 20u);
+                if (mTitles.elems[2].mpUnit != nullptr) {
+                    mTitles.elems[2].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[2].mpMsg), t0, 0u, false);
+                }
+                if (mTitles.elems[3].mpUnit != nullptr) {
+                    mTitles.elems[3].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[3].mpMsg), "", 0u, false);
+                }
+            } else {
+                MT_CTSTR t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 16u);
+                if (mTitles.elems[2].mpUnit != nullptr) {
+                    mTitles.elems[2].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[2].mpMsg), t1, 0u, false);
+                    MT_CTSTR t2 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 18u);
+                    if (mTitles.elems[3].mpUnit != nullptr) {
+                        mTitles.elems[3].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[3].mpMsg), t2, 0u, false);
+                    }
+                } else {
+                    MT_CTSTR t2 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 18u);
+                    if (mTitles.elems[3].mpUnit != nullptr) {
+                        mTitles.elems[3].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[3].mpMsg), t2, 0u, false);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void uGUIPartyList::cPlayerInfo::setPlayer(const cContextInstHm* context, s32 dispMode) {
+    if (context == nullptr) {
+        return;
+    }
+    bool t0 = cContextInterface::isPawn(context);
+    if (cContextInterface::getHumanType(context) == 0) {
+        u32 t1 = cContextInterface::getPlCharacterId(context);
+        MT_CTSTR t2 = cContextInterface::getFirstName(context);
+        MT_CTSTR t3 = cContextInterface::getLastName(context);
+        MT_CTSTR t4 = cContextInterface::getClanNickName(context);
+        const u32 job_id = cContextInterface::getJob(context);
+        const u32 job_lv = cContextInterface::getLv(static_cast<const cContextInstance*>(context), static_cast<const cContextCharacter*>(nullptr));
+        const u32 server_id = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCurrentServerNo();
+        if (t0) {
+            setPlayer(static_cast<uGUIPartyList*>(nullptr), t1, t2, t3, t4, static_cast<unsigned char>(job_id), job_lv, static_cast<MT_CTSTR>(nullptr), 0u, server_id, 0u, 0u, dispMode, static_cast<MT_CTSTR>(nullptr));
+            if (mOnlineStatus.mpInstance != nullptr) {
+                mOnlineStatus.mpInstance->setCurrentFrame(20.0f, true);
+                if (mOnlineStatus.mpInstance != nullptr) {
+                    mOnlineStatus.mpInstance->setVisible(true);
+                }
+            }
+        } else {
+            const u32 online_status = cContextInterface::getOnlineStatus(context);
+            setPlayer(static_cast<uGUIPartyList*>(nullptr), t1, t2, t3, t4, static_cast<unsigned char>(job_id), job_lv, static_cast<MT_CTSTR>(nullptr), static_cast<unsigned char>(online_status), server_id, 0u, 0u, dispMode, static_cast<MT_CTSTR>(nullptr));
+        }
+    } else {
+        MT_CTSTR t2 = cContextInterface::getFirstName(context);
+        MT_CTSTR t3 = cContextInterface::getLastName(context);
+        MT_CTSTR t4 = cContextInterface::getClanNickName(context);
+        const u32 job_id = cContextInterface::getJob(context);
+        const u32 job_lv = cContextInterface::getLv(static_cast<const cContextInstance*>(context), static_cast<const cContextCharacter*>(nullptr));
+        const u32 server_id = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCurrentServerNo();
+        if (t0) {
+            setPlayer(static_cast<uGUIPartyList*>(nullptr), 0u, t2, t3, t4, static_cast<unsigned char>(job_id), job_lv, static_cast<MT_CTSTR>(nullptr), 0u, server_id, 0u, 0u, dispMode, static_cast<MT_CTSTR>(nullptr));
+            if (mOnlineStatus.mpInstance != nullptr) {
+                mOnlineStatus.mpInstance->setCurrentFrame(20.0f, true);
+                if (mOnlineStatus.mpInstance != nullptr) {
+                    mOnlineStatus.mpInstance->setVisible(true);
+                }
+            }
+        } else {
+            const u32 online_status = cContextInterface::getOnlineStatus(context);
+            setPlayer(static_cast<uGUIPartyList*>(nullptr), 0u, t2, t3, t4, static_cast<unsigned char>(job_id), job_lv, static_cast<MT_CTSTR>(nullptr), static_cast<unsigned char>(online_status), server_id, 0u, 0u, dispMode, static_cast<MT_CTSTR>(nullptr));
+        }
+    }
+}
+
+void uGUIPartyList::cPlayerInfo::setPlayer(cPartyMemberInfo* partyMemberInfo, s32 dispMode, MT_CTSTR joiningText) {
+    MtStringEx<128> tmp;
+    setEmpty();
+    const CCharacterName& name = partyMemberInfo->m_CharacterListElement.m_BaseInfo.m_CharacterName;
+    cGUIUtility::makeCharName(tmp, name);
+    if (joiningText != nullptr) {
+        tmp += joiningText;
+    }
+    mMsgName = tmp;
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPawn(partyMemberInfo)) {
+        setPawnIcon();
+    }
+}
+
+void uGUIPartyList::cPlayerInfo::setEmpty() {
+    mMsgName = "";
+    mMsgLv = "";
+    mMsgLobby = "";
+    mMsgUnion = "";
+    mMsgLocation = "";
+    mMsgObject = "";
+    mMsgPawn = "";
+    mMsgCraft = "";
+    mMsgPoint = "";
+    mMsgLimitBattle = "";
+    mMsgLimitCraft = "";
+    mMsgComment = "";
+    mMsgParty = "";
+    cGUIUtility::setVisible(mpINST_favorite, false);
+    setJob(255);
+    cGUIUtility::setVisible(mpOBJ_PartyIcon, false);
+    cGUIUtility::setVisible(mpINST_comment, false);
+    mOnlineStatus.setOnlineStatus(0);
+}
+
+__attribute__((weak)) void uGUIPartyList::cPlayerInfo::setPlayer(uGUIPartyList* owner, const CDataClientPartyListInfo& partyListInfo, s32 dispMode, MT_CTSTR invitingText) {
+    DDON_STUB("uGUIPartyList::cPlayerInfo::setPlayer")
+    /* stub */
+}
+
+__attribute__((weak)) void uGUIPartyList::cPlayerInfo::setPawn(const cPawnListParam& pawnListParam, uGUIBase* pGUI) {
+    DDON_STUB("uGUIPartyList::cPlayerInfo::setPawn")
+    /* stub */
+}
+
+void uGUIPartyList::updatePartySearchConditionMessage(bool isClear) {
+    MtStringEx<128> tmp;
+    if (!isClear) {
+        const MT_CTSTR empty_text = getGMDMsg(41, 0);
+        const u32 play_purpose_main = mSettingPartyPlayPurpose1;
+        const MT_CTSTR play_purpose_main_str = play_purpose_main != 0 ? cGUIUtility::getPlayPurposeMainStr(this, play_purpose_main) : empty_text;
+        const u32 play_style = mSettingPartyPlayStyle;
+        const MT_CTSTR play_style_str = play_style != 0 ? cGUIUtility::getPlayStyleStr(this, play_style) : empty_text;
+        tmp.format("%s / %s", play_purpose_main_str, play_style_str);
+    }
+    setObjectMessage(mData.mpOBJ_msg_serch_m_serch, tmp, 0, false);
+    cGUIUtility::setExecute(mData.mpINST_msg_serch, !isClear);
 }
 
 s32 uGUIPartyList::getSMenuCursorX() {
@@ -339,206 +735,15 @@ s32 uGUIPartyList::getSMenuTab() {
     return menu_tab;
 }
 
-void uGUIPartyList::updateInit() {
-    mShortCutWaitFrame = 3;
-    updateControlItemNum(false);
-    initMode();
-    if (mData.mpINST_Null_all != nullptr) {
-        mData.mpINST_Null_all->setVisible(true);
-    }
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPartyList::updateWait);
-}
-
-__attribute__((weak)) void uGUIPartyList::updateWait() {
-    DDON_STUB("uGUIPartyList::updateWait")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPartyList::moveInput() {
-    DDON_STUB("uGUIPartyList::moveInput")
-    /* stub */
-}
-
-void uGUIPartyList::moveEvent() {
-    if (!isExistInputEvent()) {
-        return;
-    }
-    const u32 event_id = mInputEventId;
-    bool is_page_list_event = false;
-    cGUIPageList* const page_lists[TAB_NUM] = {
-        &mPageListPartyMember,
-        &mPageListMainPawn,
-        &mPageListSupportPawn,
-        &mPageListPartySearch,
-        &mPageListPlayerSearch,
-    };
-    const s32 tab_id = mpTabCtrl != nullptr ? mpTabCtrl->getCurrentPos() : 0;
-    if (0 <= tab_id && tab_id < TAB_NUM) {
-        cGUIPageList* const page_list = page_lists[tab_id];
-        if (page_list != nullptr) {
-            page_list->setFlag(cGUIPageList::FLAG_INPUT_EVENT, true);
-            is_page_list_event = page_list->moveEvent(event_id);
+f32 uGUIPartyList::cGUIPageListPartyMember::getCursorPosY(s32 dispItemIndex) const {
+    if (isInviteCursorPos(dispItemIndex)) {
+        uGUIPartyList* const owner = static_cast<uGUIPartyList*>(mOwner);
+        if (owner != nullptr) {
+            const f32 y = cGUIUtility::getPosY(owner->mData.mpINST_msg_list_matchinng) - cGUIUtility::getPosY(owner->mData.mpINST_mask);
+            return y;
         }
     }
-    if (is_page_list_event) {
-        return;
-    }
-    switch (event_id) {
-    case INPUTEVENT_NUMPAGER_CLICK_L:
-    case INPUTEVENT_NUMPAGER_CLICK_R:
-        if (tab_id == TAB_PARTY_SEARCH) {
-            mPageListPartySearch.evMovePage();
-        } else if (tab_id == TAB_PLAYER_SEARCH) {
-            mPageListPlayerSearch.evMovePage();
-        }
-        break;
-    case INPUTEVENT_TAB_MOVE:
-        evTabMove();
-        break;
-    case INPUTEVENT_DISP_CHANGE:
-        evDispChange();
-        break;
-    }
-}
-
-u32 uGUIPartyList::evCtrlTabMove(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
-}
-
-void uGUIPartyList::evTabMove() {
-    if (mpTabCtrl != nullptr) {
-        const s32 tab_id = mpTabCtrl->getCurrentPos();
-        mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(tab_id), true, true);
-        MODE t0 = getModeFromTabId(tab_id);
-        MODE t1 = mMode;
-        if (t1 != t0) {
-            if (static_cast<int>(t0) > -1) {
-                if (static_cast<unsigned int>(t0) <= 16) {
-                    setFlowAndInit(elf_flow_ids_1bf89e0[t0], false);
-                    mModeOld = mMode;
-                    mMode = t0;
-                }
-            }
-            setInputEvent(updateControlItemNum(true));
-            initMode();
-        }
-        updateControlItemNum(t1 != t0);
-    } else {
-        mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
-        MODE t0 = getModeFromTabId(0);
-        MODE t1 = mMode;
-        if (t1 != t0) {
-            if (static_cast<int>(t0) > -1) {
-                if (static_cast<unsigned int>(t0) <= 16) {
-                    setFlowAndInit(elf_flow_ids_1bf89e0[t0], false);
-                    mModeOld = mMode;
-                    mMode = t0;
-                }
-            }
-            setInputEvent(updateControlItemNum(true));
-            initMode();
-        }
-        updateControlItemNum(t1 != t0);
-    }
-}
-
-u32 uGUIPartyList::evCtrlDecide(cControl::Message* msg) {
-    setInputEvent(4u);
-    return 0;
-}
-
-u32 uGUIPartyList::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(5u);
-    return 0;
-}
-
-u32 uGUIPartyList::evCtrlDispChange(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-u32 uGUIPartyList::evCtrlButtonMove(cControl::Message* msg) {
-    return 0;
-}
-
-u32 uGUIPartyList::evCtrlButtonClick(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-            if (msg->click_vol > -1) {
-                mControls.setCurrentPos(4u, msg->click_vol);
-            }
-        }
-    }
-    setInputEvent(4u);
-    return 0;
-}
-
-__attribute__((weak)) void uGUIPartyList::setupPlayerInfo(uGUIPartyList::cPlayerInfo& playerInfo, cGUIInstNull* instNull, u32 ID_INST_msg_list, u32 ID_INST_fix_job, u32 ID_INST_fix_icon_online, u32 ID_INST_comment, u32 ID_INST_favorite) {
-    DDON_STUB("uGUIPartyList::setupPlayerInfo")
-    /* stub */
-}
-
-void uGUIPartyList::setTitleText(uGUIPartyList::MODE mode, u32 dispMode) {
-    if (static_cast<unsigned int>(mode) <= 16) {
-        if (((0x1300Eu >> (mode & 31)) & 1u) != 0) {
-            if (dispMode == 1) {
-                MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 20u);
-                if (mTitles.elems[2].mpUnit != nullptr) {
-                    mTitles.elems[2].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[2].mpMsg), t0, 0u, false);
-                }
-                if (mTitles.elems[3].mpUnit != nullptr) {
-                    mTitles.elems[3].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[3].mpMsg), "", 0u, false);
-                }
-            } else {
-                MT_CTSTR t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 16u);
-                if (mTitles.elems[2].mpUnit != nullptr) {
-                    mTitles.elems[2].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[2].mpMsg), t1, 0u, false);
-                    MT_CTSTR t2 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 18u);
-                    if (mTitles.elems[3].mpUnit != nullptr) {
-                        mTitles.elems[3].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[3].mpMsg), t2, 0u, false);
-                    }
-                } else {
-                    MT_CTSTR t2 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 18u);
-                    if (mTitles.elems[3].mpUnit != nullptr) {
-                        mTitles.elems[3].mpUnit->setObjectMessage(static_cast<cGUIObject*>(mTitles.elems[3].mpMsg), t2, 0u, false);
-                    }
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) uGUIPartyList::MODE uGUIPartyList::getModeFromTabId(s32 tabId) const {
-    DDON_STUB("uGUIPartyList::getModeFromTabId")
-    return {};
-}
-
-__attribute__((weak)) u32 uGUIPartyList::updateControlItemNum(bool isUpdateMode) {
-    DDON_STUB("uGUIPartyList::updateControlItemNum")
-    return {};
-}
-
-__attribute__((weak)) void uGUIPartyList::initMode() {
-    DDON_STUB("uGUIPartyList::initMode")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPartyList::updatePartySearchConditionMessage(bool isClear) {
-    DDON_STUB("uGUIPartyList::updatePartySearchConditionMessage")
-    /* stub */
-}
-
-MtObject* uGUIPartyList::MyDTI::newInstance() const {
-    return new (16u) uGUIPartyList;
-}
-
-const MtDTI& uGUIPartyList::cTitle::getDTI() const {
-    return uGUIPartyList::cTitle::DTI;
-}
-
-MtObject* uGUIPartyList::cTitle::MyDTI::newInstance() const {
-    return new (16u) uGUIPartyList::cTitle;
+    return cGUIPageList::getCursorPosY(dispItemIndex);
 }
 
 uGUIPartyList::cPlayerInfo::cPlayerInfo() {
@@ -552,103 +757,9 @@ uGUIPartyList::cPlayerInfo::cPlayerInfo() {
     mAttr = 0u;
 }
 
-__attribute__((weak)) void uGUIPartyList::cPlayerInfo::setPawn(const cPawnListParam& pawnListParam, uGUIBase* pGUI) {
-    DDON_STUB("uGUIPartyList::cPlayerInfo::setPawn")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPartyList::cPlayerInfo::setPlayer(cPartyMemberInfo* partyMemberInfo, s32 dispMode, MT_CTSTR joiningText) {
-    DDON_STUB("uGUIPartyList::cPlayerInfo::setPlayer")
-    /* stub */
-}
-
-void uGUIPartyList::cPlayerInfo::setPlayer(const cContextInstHm* context, s32 dispMode) {
-    if (context == nullptr) {
-        return;
-    }
-    bool t0 = cContextInterface::isPawn(context);
-    if (cContextInterface::getHumanType(context) == 0) {
-        u32 t1 = cContextInterface::getPlCharacterId(context);
-        MT_CTSTR t2 = cContextInterface::getFirstName(context);
-        MT_CTSTR t3 = cContextInterface::getLastName(context);
-        MT_CTSTR t4 = cContextInterface::getClanNickName(context);
-        const u32 job_id = cContextInterface::getJob(context);
-        const u32 job_lv = cContextInterface::getLv(static_cast<const cContextInstance*>(context), static_cast<const cContextCharacter*>(nullptr));
-        const u32 server_id = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCurrentServerNo();
-        if (t0) {
-            setPlayer(static_cast<uGUIPartyList*>(nullptr), t1, t2, t3, t4, static_cast<unsigned char>(job_id), job_lv, static_cast<MT_CTSTR>(nullptr), 0u, server_id, 0u, 0u, dispMode, static_cast<MT_CTSTR>(nullptr));
-            if (mOnlineStatus.mpInstance != nullptr) {
-                mOnlineStatus.mpInstance->setCurrentFrame(20.0f, true);
-                if (mOnlineStatus.mpInstance != nullptr) {
-                    mOnlineStatus.mpInstance->setVisible(true);
-                }
-            }
-        } else {
-            const u32 online_status = cContextInterface::getOnlineStatus(context);
-            setPlayer(static_cast<uGUIPartyList*>(nullptr), t1, t2, t3, t4, static_cast<unsigned char>(job_id), job_lv, static_cast<MT_CTSTR>(nullptr), static_cast<unsigned char>(online_status), server_id, 0u, 0u, dispMode, static_cast<MT_CTSTR>(nullptr));
-        }
-    } else {
-        MT_CTSTR t2 = cContextInterface::getFirstName(context);
-        MT_CTSTR t3 = cContextInterface::getLastName(context);
-        MT_CTSTR t4 = cContextInterface::getClanNickName(context);
-        const u32 job_id = cContextInterface::getJob(context);
-        const u32 job_lv = cContextInterface::getLv(static_cast<const cContextInstance*>(context), static_cast<const cContextCharacter*>(nullptr));
-        const u32 server_id = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCurrentServerNo();
-        if (t0) {
-            setPlayer(static_cast<uGUIPartyList*>(nullptr), 0u, t2, t3, t4, static_cast<unsigned char>(job_id), job_lv, static_cast<MT_CTSTR>(nullptr), 0u, server_id, 0u, 0u, dispMode, static_cast<MT_CTSTR>(nullptr));
-            if (mOnlineStatus.mpInstance != nullptr) {
-                mOnlineStatus.mpInstance->setCurrentFrame(20.0f, true);
-                if (mOnlineStatus.mpInstance != nullptr) {
-                    mOnlineStatus.mpInstance->setVisible(true);
-                }
-            }
-        } else {
-            const u32 online_status = cContextInterface::getOnlineStatus(context);
-            setPlayer(static_cast<uGUIPartyList*>(nullptr), 0u, t2, t3, t4, static_cast<unsigned char>(job_id), job_lv, static_cast<MT_CTSTR>(nullptr), static_cast<unsigned char>(online_status), server_id, 0u, 0u, dispMode, static_cast<MT_CTSTR>(nullptr));
-        }
-    }
-}
-
-__attribute__((weak)) void uGUIPartyList::cPlayerInfo::setPlayer(uGUIPartyList* owner, const CDataClientPartyListInfo& partyListInfo, s32 dispMode, MT_CTSTR invitingText) {
-    DDON_STUB("uGUIPartyList::cPlayerInfo::setPlayer")
-    /* stub */
-}
-
 __attribute__((weak)) void uGUIPartyList::cPlayerInfo::setPlayer(uGUIPartyList* owner, u32 characterId, MT_CTSTR firstName, MT_CTSTR lastName, MT_CTSTR clanName, u32 jobId, u32 jobLv, MT_CTSTR comment, u32 onlineStatus, u32 serverId, u32 lobbyId, u32 partyMemberNum, s32 dispMode, MT_CTSTR invitingText) {
     DDON_STUB("uGUIPartyList::cPlayerInfo::setPlayer")
     /* stub */
-}
-
-__attribute__((weak)) void uGUIPartyList::cPlayerInfo::setEmpty() {
-    DDON_STUB("uGUIPartyList::cPlayerInfo::setEmpty")
-    /* stub */
-}
-
-const MtDTI& uGUIPartyList::cGUIPageListPartyMember::getDTI() const {
-    return uGUIPartyList::cGUIPageListPartyMember::DTI;
-}
-
-s32 uGUIPartyList::cGUIPageListPartyMember::getItemNum() const {
-    return (sMenu::getInstance()->mPartyMemberList.mReqMemberNum + sMenu::getInstance()->mPartyMemberList.mPartyMemberNum) + sMenu::getInstance()->mPartyMemberList.mInviteMemberNum;
-}
-
-__attribute__((weak)) f32 uGUIPartyList::cGUIPageListPartyMember::getCursorPosY(s32 dispItemIndex) const {
-    DDON_STUB("uGUIPartyList::cGUIPageListPartyMember::getCursorPosY")
-    return {};
-}
-
-__attribute__((weak)) void uGUIPartyList::cGUIPageListPartyMember::getMouseCollision(cGUIInstance* & instance, cGUIObject* & object, s32 dispItemIndex) const {
-    DDON_STUB("uGUIPartyList::cGUIPageListPartyMember::getMouseCollision")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPartyList::cGUIPageListPartyMember::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
-    DDON_STUB("uGUIPartyList::cGUIPageListPartyMember::callbackShowItem")
-    /* stub */
-}
-
-MtObject* uGUIPartyList::cGUIPageListPartyMember::MyDTI::newInstance() const {
-    return new (16u) uGUIPartyList::cGUIPageListPartyMember;
 }
 
 s32 uGUIPartyList::cGUIPageListCommon::getPageItemNum() const {
@@ -675,12 +786,28 @@ void uGUIPartyList::cGUIPageListCommon::callbackHideItem(s32 dispItemIndex) {
     reinterpret_cast<uGUIBase::cDupliInstNull*>(&owner->mPlayerInfos[dispItemIndex])->setVisible(false);
 }
 
-MtObject* uGUIPartyList::cGUIPageListCommon::MyDTI::newInstance() const {
-    return nullptr;
+s32 uGUIPartyList::cGUIPageListPartyMember::getItemNum() const {
+    return (sMenu::getInstance()->mPartyMemberList.mReqMemberNum + sMenu::getInstance()->mPartyMemberList.mPartyMemberNum) + sMenu::getInstance()->mPartyMemberList.mInviteMemberNum;
 }
 
-const MtDTI& uGUIPartyList::cGUIPageListMainPawn::getDTI() const {
-    return uGUIPartyList::cGUIPageListMainPawn::DTI;
+void uGUIPartyList::cGUIPageListPartyMember::getMouseCollision(cGUIInstance* & instance, cGUIObject* & object, s32 dispItemIndex) const {
+    if (isInviteCursorPos(dispItemIndex)) {
+        uGUIPartyList* const owner = static_cast<uGUIPartyList*>(mOwner);
+        if (owner != nullptr) {
+            instance = owner->mData.mpINST_msg_list_matchinng;
+            object = owner->mMatchingPlayerInfo.mpOBJ_msg_list_mouseover;
+            return;
+        }
+    }
+    cGUIPageListCommon::getMouseCollision(instance, object, dispItemIndex);
+}
+
+void uGUIPartyList::cGUIPageListPartyMember::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
+    if (isInviteCursorPos(dispItemIndex)) {
+        cGUIPageListCommon::callbackHideItem(dispItemIndex);
+    } else {
+        cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
+    }
 }
 
 s32 uGUIPartyList::cGUIPageListMainPawn::getItemNum() const {
@@ -691,28 +818,12 @@ void uGUIPartyList::cGUIPageListMainPawn::callbackShowItem(s32 dispItemIndex, s3
     uGUIPartyList::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
 }
 
-MtObject* uGUIPartyList::cGUIPageListMainPawn::MyDTI::newInstance() const {
-    return new (16u) uGUIPartyList::cGUIPageListMainPawn;
-}
-
-const MtDTI& uGUIPartyList::cGUIPageListSupportPawn::getDTI() const {
-    return uGUIPartyList::cGUIPageListSupportPawn::DTI;
-}
-
 s32 uGUIPartyList::cGUIPageListSupportPawn::getItemNum() const {
     return static_cast<s32>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mRentedPawnList.mLength);
 }
 
 void uGUIPartyList::cGUIPageListSupportPawn::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
     uGUIPartyList::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
-}
-
-MtObject* uGUIPartyList::cGUIPageListSupportPawn::MyDTI::newInstance() const {
-    return new (16u) uGUIPartyList::cGUIPageListSupportPawn;
-}
-
-const MtDTI& uGUIPartyList::cGUIPageListPartySearch::getDTI() const {
-    return uGUIPartyList::cGUIPageListPartySearch::DTI;
 }
 
 s32 uGUIPartyList::cGUIPageListPartySearch::getItemNum() const {
@@ -723,14 +834,6 @@ void uGUIPartyList::cGUIPageListPartySearch::callbackShowItem(s32 dispItemIndex,
     uGUIPartyList::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
 }
 
-MtObject* uGUIPartyList::cGUIPageListPartySearch::MyDTI::newInstance() const {
-    return new (16u) uGUIPartyList::cGUIPageListPartySearch;
-}
-
-const MtDTI& uGUIPartyList::cGUIPageListPlayerSearch::getDTI() const {
-    return uGUIPartyList::cGUIPageListPlayerSearch::DTI;
-}
-
 s32 uGUIPartyList::cGUIPageListPlayerSearch::getItemNum() const {
     return uGUIPartyList::GetPlayerListSortCount();
 }
@@ -739,8 +842,32 @@ void uGUIPartyList::cGUIPageListPlayerSearch::callbackShowItem(s32 dispItemIndex
     uGUIPartyList::cGUIPageListCommon::callbackShowItem(dispItemIndex, itemIndex);
 }
 
-MtObject* uGUIPartyList::cGUIPageListPlayerSearch::MyDTI::newInstance() const {
-    return new (16u) uGUIPartyList::cGUIPageListPlayerSearch;
+const MtDTI& uGUIPartyList::cGUIPageListPartyMember::getDTI() const {
+    return uGUIPartyList::cGUIPageListPartyMember::DTI;
+}
+
+const MtDTI& uGUIPartyList::cGUIPageListMainPawn::getDTI() const {
+    return uGUIPartyList::cGUIPageListMainPawn::DTI;
+}
+
+const MtDTI& uGUIPartyList::cGUIPageListSupportPawn::getDTI() const {
+    return uGUIPartyList::cGUIPageListSupportPawn::DTI;
+}
+
+const MtDTI& uGUIPartyList::cGUIPageListPartySearch::getDTI() const {
+    return uGUIPartyList::cGUIPageListPartySearch::DTI;
+}
+
+const MtDTI& uGUIPartyList::cGUIPageListPlayerSearch::getDTI() const {
+    return uGUIPartyList::cGUIPageListPlayerSearch::DTI;
+}
+
+const MtDTI& uGUIPartyList::getDTI() const {
+    return uGUIPartyList::DTI;
+}
+
+const MtDTI& uGUIPartyList::cTitle::getDTI() const {
+    return uGUIPartyList::cTitle::DTI;
 }
 
 inline uGUIPartyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -774,6 +901,10 @@ uGUIPartyList::cGUIPageListPartySearch::MyDTI uGUIPartyList::cGUIPageListPartySe
 inline uGUIPartyList::cGUIPageListPlayerSearch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIPartyList::cGUIPageListPlayerSearch::MyDTI uGUIPartyList::cGUIPageListPlayerSearch::DTI("uGUIPartyList::cGUIPageListPlayerSearch", &::uGUIPartyList::cGUIPageListCommon::DTI, 72ul, 0u, 0u);
+
+template uGUIBase::cExGUIMessageObj<16>& uGUIBase::cExGUIMessageObj<16>::operator=(int);
+
+template uGUIBase::cExGUIMessageObj<16>& uGUIBase::cExGUIMessageObj<16>::operator=(unsigned int);
 
 template uGUIBase::cExGUIMessageObj<1024>::~cExGUIMessageObj();
 

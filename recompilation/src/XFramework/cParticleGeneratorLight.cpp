@@ -26,8 +26,12 @@
 using u32 = unsigned int;
 namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
 
-const MtDTI& cParticleGeneratorLight::getDTI() const {
-    return cParticleGeneratorLight::DTI;
+inline cParticleGeneratorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorLight::MyDTI cParticleGeneratorLight::DTI("cParticleGeneratorLight", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorLight::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorLight;
 }
 
 void* cParticleGeneratorLight::operator new(size_t sz, u32 align) {
@@ -69,14 +73,43 @@ void cParticleGeneratorLight::applyWorldOffset(const MtVector3& Offset) {
     applyParticleWorldOffsetLoop(Offset);
 }
 
-__attribute__((weak)) void cParticleGeneratorLight::updateConst() {
-    DDON_STUB("cParticleGeneratorLight::updateConst")
-    /* stub */
+void cParticleGeneratorLight::updateConst() {
+    cParticleGenerator::updateConst();
+    if (static_cast<rEffectList::EFL_PARTICLE_LIGHT*>(mpParticleParam)->LightType == rEffectList::LIGHT_TYPE_SPOT) {
+        for (cLightParticle* pLight = static_cast<cLightParticle*>(mpMoveTopParticle); pLight != nullptr; pLight = static_cast<cLightParticle*>(pLight->getNext())) {
+            static_cast<cParticleSpotLight*>(const_cast<void*>(pLight->calcOffset(mParticleSize)))->initDir(getParticleMoveCommon(pLight)->mCurDir.normalize());
+        }
+    }
 }
 
 __attribute__((weak)) void cParticleGeneratorLight::update() {
     DDON_STUB("cParticleGeneratorLight::update")
     /* stub */
+}
+
+uLight* cParticleGeneratorLight::getSynchroLight(cLightParticle* pLight) {
+    if (pLight->updateSynchroEnable()) {
+        return static_cast<uLight*>(pLight->getSynchroUnit());
+    }
+    uLight* pSynchroLight;
+    if (pLight->getLightType() == rEffectList::LIGHT_TYPE_SPOT) {
+        pSynchroLight = new (16u) uSynchroSpotLight(mpOwner);
+    } else {
+        pSynchroLight = new (16u) uSynchroPointLight(mpOwner);
+        if (pSynchroLight != nullptr) {
+            static_cast<uSynchroPointLight*>(pSynchroLight)->setIsRevisionEffectColor(mpOwner->isEffectSt());
+        }
+    }
+    if (pSynchroLight != nullptr) {
+        if ((mpOwner->getStatus() & uBaseEffect::STATUS_EVENT) != 0) {
+            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectLightEventMoveLine(), pSynchroLight, mpOwner);
+        } else {
+            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectLightMoveLine(), pSynchroLight, mpOwner);
+        }
+        pSynchroLight->setShadowAtten(static_cast<rEffectList::EFL_PARTICLE_LIGHT*>(mpParticleParam)->LightMask);
+        pLight->setSynchroUnit(pSynchroLight);
+    }
+    return pSynchroLight;
 }
 
 void cParticleGeneratorLight::draw(cDraw* pDraw, s32 Transparency, u8* pDrawBuff) {
@@ -196,36 +229,7 @@ bool cParticleGeneratorLight::moveParticleLight(cParticle* pParticle) {
     return true;
 }
 
-uLight* cParticleGeneratorLight::getSynchroLight(cLightParticle* pLight) {
-    if (pLight->updateSynchroEnable()) {
-        return static_cast<uLight*>(pLight->getSynchroUnit());
-    }
-    uLight* pSynchroLight;
-    if (pLight->getLightType() == rEffectList::LIGHT_TYPE_SPOT) {
-        pSynchroLight = new (16u) uSynchroSpotLight(mpOwner);
-    } else {
-        pSynchroLight = new (16u) uSynchroPointLight(mpOwner);
-        if (pSynchroLight != nullptr) {
-            static_cast<uSynchroPointLight*>(pSynchroLight)->setIsRevisionEffectColor(mpOwner->isEffectSt());
-        }
-    }
-    if (pSynchroLight != nullptr) {
-        if ((mpOwner->getStatus() & uBaseEffect::STATUS_EVENT) != 0) {
-            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectLightEventMoveLine(), pSynchroLight, mpOwner);
-        } else {
-            sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectLightMoveLine(), pSynchroLight, mpOwner);
-        }
-        pSynchroLight->setShadowAtten(static_cast<rEffectList::EFL_PARTICLE_LIGHT*>(mpParticleParam)->LightMask);
-        pLight->setSynchroUnit(pSynchroLight);
-    }
-    return pSynchroLight;
-}
-
-inline cParticleGeneratorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorLight::MyDTI cParticleGeneratorLight::DTI("cParticleGeneratorLight", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorLight::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorLight;
+const MtDTI& cParticleGeneratorLight::getDTI() const {
+    return cParticleGeneratorLight::DTI;
 }
 

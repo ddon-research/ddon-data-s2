@@ -17,8 +17,20 @@
 extern template __attribute__((noinline)) void rTbl2<cCaughtInfoParam>::allocData(unsigned int);
 #endif
 
-const MtDTI& cCaughtInfoParam::getDTI() const {
-    return cCaughtInfoParam::DTI;
+inline cCaughtInfoParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCaughtInfoParam::MyDTI cCaughtInfoParam::DTI("cCaughtInfoParam", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rCaughtInfoParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCaughtInfoParam::MyDTI rCaughtInfoParam::DTI("rCaughtInfoParam", &::cResource::DTI, 128ul, 0u, 0u);
+
+MtObject* cCaughtInfoParam::MyDTI::newInstance() const {
+    return new (16u) cCaughtInfoParam;
+}
+
+MtObject* rCaughtInfoParam::MyDTI::newInstance() const {
+    return new (16u) rCaughtInfoParam;
 }
 
 void cCaughtInfoParam::createProperty(MtPropertyList& s) {
@@ -26,18 +38,6 @@ void cCaughtInfoParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCaughtActionTblNo", &mCaughtActionTblNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mConstOffsetPos", &mConstOffsetPos, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mConstOffsetAngle", &mConstOffsetAngle, 0u, 0u);
-}
-
-inline cCaughtInfoParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCaughtInfoParam::MyDTI cCaughtInfoParam::DTI("cCaughtInfoParam", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cCaughtInfoParam::MyDTI::newInstance() const {
-    return new (16u) cCaughtInfoParam;
-}
-
-const MtDTI& rCaughtInfoParam::getDTI() const {
-    return rCaughtInfoParam::DTI;
 }
 
 bool rCaughtInfoParam::loadData(MtDataReader& in, cCaughtInfoParam* pData) {
@@ -48,24 +48,24 @@ bool rCaughtInfoParam::loadData(MtDataReader& in, cCaughtInfoParam* pData) {
     return true;
 }
 
+void rCaughtInfoParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mpData", static_cast<MtObject*>(mpData), 32u, mDataNum);
+}
+
+const MtDTI& cCaughtInfoParam::getDTI() const {
+    return cCaughtInfoParam::DTI;
+}
+
+const MtDTI& rCaughtInfoParam::getDTI() const {
+    return rCaughtInfoParam::DTI;
+}
+
 MT_CTSTR rCaughtInfoParam::getExt() const {
     return "caip";
 }
 
 u32 rCaughtInfoParam::getDataVersion() const {
     return 15;
-}
-
-void rCaughtInfoParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mpData", static_cast<MtObject*>(mpData), 32u, mDataNum);
-}
-
-inline rCaughtInfoParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCaughtInfoParam::MyDTI rCaughtInfoParam::DTI("rCaughtInfoParam", &::cResource::DTI, 128ul, 0u, 0u);
-
-MtObject* rCaughtInfoParam::MyDTI::newInstance() const {
-    return new (16u) rCaughtInfoParam;
 }
 
 template cCaughtInfoParam* rTbl2<cCaughtInfoParam>::getData(unsigned int);

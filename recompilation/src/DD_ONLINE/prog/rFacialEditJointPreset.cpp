@@ -16,8 +16,16 @@
 extern template __attribute__((noinline)) void rTbl2<cFacialEditJointPreset>::allocData(unsigned int);
 #endif
 
-const MtDTI& cFacialEditJointPreset::getDTI() const {
-    return cFacialEditJointPreset::DTI;
+inline cFacialEditJointPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFacialEditJointPreset::MyDTI cFacialEditJointPreset::DTI("cFacialEditJointPreset", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rFacialEditJointPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFacialEditJointPreset::MyDTI rFacialEditJointPreset::DTI("rFacialEditJointPreset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cFacialEditJointPreset::MyDTI::newInstance() const {
+    return new (16u) cFacialEditJointPreset;
 }
 
 void cFacialEditJointPreset::createProperty(MtPropertyList& s) {
@@ -25,18 +33,6 @@ void cFacialEditJointPreset::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mTrans", &mTrans, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mRot", &mRot, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mScale", &mScale, 0u, 0u);
-}
-
-inline cFacialEditJointPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cFacialEditJointPreset::MyDTI cFacialEditJointPreset::DTI("cFacialEditJointPreset", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* cFacialEditJointPreset::MyDTI::newInstance() const {
-    return new (16u) cFacialEditJointPreset;
-}
-
-const MtDTI& rFacialEditJointPreset::getDTI() const {
-    return rFacialEditJointPreset::DTI;
 }
 
 bool rFacialEditJointPreset::loadData(MtDataReader& in, cFacialEditJointPreset* pData) {
@@ -47,20 +43,24 @@ bool rFacialEditJointPreset::loadData(MtDataReader& in, cFacialEditJointPreset* 
     return true;
 }
 
+MtObject* rFacialEditJointPreset::MyDTI::newInstance() const {
+    return new (16u) rFacialEditJointPreset;
+}
+
+const MtDTI& cFacialEditJointPreset::getDTI() const {
+    return cFacialEditJointPreset::DTI;
+}
+
+const MtDTI& rFacialEditJointPreset::getDTI() const {
+    return rFacialEditJointPreset::DTI;
+}
+
 MT_CTSTR rFacialEditJointPreset::getExt() const {
     return "fedt_jntpreset";
 }
 
 u32 rFacialEditJointPreset::getDataVersion() const {
     return 256;
-}
-
-inline rFacialEditJointPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFacialEditJointPreset::MyDTI rFacialEditJointPreset::DTI("rFacialEditJointPreset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rFacialEditJointPreset::MyDTI::newInstance() const {
-    return new (16u) rFacialEditJointPreset;
 }
 
 template cFacialEditJointPreset* rTbl2<cFacialEditJointPreset>::getData(unsigned int);

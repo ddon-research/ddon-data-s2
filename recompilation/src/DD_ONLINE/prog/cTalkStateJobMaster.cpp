@@ -49,8 +49,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateJobMaster::getDTI() const {
-    return cTalkStateJobMaster::DTI;
+inline cTalkStateJobMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateJobMaster::MyDTI cTalkStateJobMaster::DTI("cTalkStateJobMaster", &::cTalkState::DTI, 40ul, 0u, 0u);
+
+MtObject* cTalkStateJobMaster::MyDTI::newInstance() const {
+    return new (16u) cTalkStateJobMaster;
 }
 
 void* cTalkStateJobMaster::operator new(size_t sz, u32 align) {
@@ -76,257 +80,44 @@ void cTalkStateJobMaster::finalize() {
 }
 
 void cTalkStateJobMaster::update() {
-    // Approximate from the ELF
-    this->cTalkState::update();
-    u8 t0 = getRno0();
-    switch (t0) {
-        case 0:
-        {
-            cJobMasterCtrl* t1 = (sQuestManagerExt::mpInstance)->sQuestManagerExt::getJobMasterCtrlData(mJobId);
-            if (t1 != nullptr) {
-                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaMasterInfo(t1->mAreaId);
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestGetJobChangeList(true);
-                setRno0(static_cast<u8>(1), static_cast<u8>(0));
-            } else {
-                talkEnd();
-            }
-            break;
-        }
-        case 1:
-        {
-            routineInitWait();
-            break;
-        }
-        case 2:
-        {
-            if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->getReportJobOrderProgress(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 32))) {
-                setRno0(static_cast<u8>(3), static_cast<u8>(0));
-            } else {
-                setRno0(static_cast<u8>(4), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 3:
-        {
-            if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->mStatus[376] != sNetworkExt::NET_STAT_REQ) {
-                setRno0(static_cast<u8>(4), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 4:
-        {
-            routineCheckJobReleaseEnd();
-            break;
-        }
-        case 5:
-        {
-            routineJobReleaseTalkInit();
-            break;
-        }
-        case 6:
-        {
-            if (static_cast<sGUIExt*>(sGUI::mpInstance)->isNpcWindowEnd()) {
-                jobReleaseAnnounce(mJobId);
-                setRno0(static_cast<u8>(7), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 7:
-        {
-            cArcLoaderBase* const t2 = sArchiveManager::INVALID_TICKET;
-            if (mTicket != t2) {
-                sArchiveManager::getInstance()->returnTicket(mTicket);
-                mTicket = t2;
-                talkEnd();
-            } else {
-                talkEnd();
-            }
-            break;
-        }
-        case 8:
-        {
-            routineFirstTalkInit();
-            break;
-        }
-        case 9:
-        {
-            if (static_cast<sGUIExt*>(sGUI::mpInstance)->isNpcWindowEnd()) {
-                setRno0(static_cast<u8>(10), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 10:
-        {
-            setRno0(static_cast<u8>(11), static_cast<u8>(0));
-            break;
-        }
-        case 11:
-        {
-            routineJobOrderInit();
-            break;
-        }
-        case 12:
-        {
-            if ((sTalkManager::mpInstance)->sTalkManager::isEndGUISingleton()) {
-                setRno0(static_cast<u8>(13), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 13:
-        {
-            routineJobOrderEnd();
-            break;
-        }
-        case 14:
-        {
-            routineTraningInit();
-            break;
-        }
-        case 15:
-        {
-            if (static_cast<sGUIExt*>(sGUI::mpInstance)->isNpcWindowEnd()) {
-                setRno0(static_cast<u8>(16), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 16:
-        {
-            talkEnd();
-            break;
-        }
-        case 17:
-        {
-            routineJobLevelOverInit();
-            break;
-        }
-        case 18:
-        {
-            if (static_cast<sGUIExt*>(sGUI::mpInstance)->isNpcWindowEnd()) {
-                setRno0(static_cast<u8>(19), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 19:
-        {
-            talkEnd();
-            break;
-        }
-        case 20:
-        {
-            routineMainStartInit();
-            break;
-        }
-        case 21:
-        {
-            if (static_cast<sGUIExt*>(sGUI::mpInstance)->isNpcWindowEnd()) {
-                setRno0(static_cast<u8>(22), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 22:
-        {
-            (sGame::mpInstance)->mCharData.mCharData.mJobMasterInfo.mJobMasterSkillTalked[mJobId >> 5] = static_cast<unsigned int>(static_cast<unsigned long>((sGame::mpInstance)->mCharData.mCharData.mJobMasterInfo.mJobMasterSkillTalked[mJobId >> 5]) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(mJobId) & 31)));
-            setRno0(static_cast<u8>(32), static_cast<u8>(0));
-            break;
-        }
-        case 23:
-        {
-            if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->getReportJobOrderProgress(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 32))) {
-                setRno0(static_cast<u8>(24), static_cast<u8>(0));
-            } else {
-                setRno0(static_cast<u8>(25), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 24:
-        {
-            if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->mStatus[376] != sNetworkExt::NET_STAT_REQ) {
-                setRno0(static_cast<u8>(25), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 25:
-        {
-            routineReportEnd();
-            break;
-        }
-        case 26:
-        {
-            routineReleaseTalkInit();
-            break;
-        }
-        case 27:
-        {
-            if (static_cast<sGUIExt*>(sGUI::mpInstance)->isNpcWindowEnd()) {
-                setRno0(static_cast<u8>(28), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 28:
-        {
-            setRno0(static_cast<u8>(29), static_cast<u8>(0));
-            break;
-        }
-        case 29:
-        {
-            if (static_cast<sGUIExt*>(sGUI::mpInstance)->getCustomSkillData(mJobId) != nullptr) {
-                if (sArchiveManager::getInstance()->isTicketLoadFinish(mTicket)) {
-                    setRno0(static_cast<u8>(30), static_cast<u8>(0));
-                }
-            }
-            break;
-        }
-        case 30:
-        {
-            routineReleaseDisp();
-            break;
-        }
-        case 31:
-        {
-            cArcLoaderBase* const t3 = sArchiveManager::INVALID_TICKET;
-            if (mTicket != t3) {
-                sArchiveManager::getInstance()->returnTicket(mTicket);
-                mTicket = t3;
-                setRno0(static_cast<u8>(32), static_cast<u8>(0));
-            } else {
-                setRno0(static_cast<u8>(32), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 32:
-        {
-            routineMainInit();
-            break;
-        }
-        case 33:
-        {
-            if ((sTalkManager::mpInstance)->sTalkManager::isEndGUISingleton()) {
-                setRno0(static_cast<u8>(34), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 34:
-        {
-            static_cast<sGUIExt*>(sGUI::mpInstance)->deleteShopTitle();
-            sTalkManager::getInstance()->deleteGUISingleton();
-            talkEnd();
-            break;
-        }
-        default:
-        {
-            break;
-        }
+    cTalkState::update();
+    switch (getRno0()) {
+    case 0: routineInit(); break;
+    case 1: routineInitWait(); break;
+    case 2: routineCheckJobReleaseInit(); break;
+    case 3: routineCheckJobReleaseWait(); break;
+    case 4: routineCheckJobReleaseEnd(); break;
+    case 5: routineJobReleaseTalkInit(); break;
+    case 6: routineJobReleaseTalkDisp(); break;
+    case 7: routineJobReleaseTalkEnd(); break;
+    case 8: routineFirstTalkInit(); break;
+    case 9: routineFirstTalkDisp(); break;
+    case 10: setRno0(11, 0); break;
+    case 11: routineJobOrderInit(); break;
+    case 12: routineJobOrderDisp(); break;
+    case 13: routineJobOrderEnd(); break;
+    case 14: routineTraningInit(); break;
+    case 15: routineTraningDisp(); break;
+    case 16: talkEnd(); break;
+    case 17: routineJobLevelOverInit(); break;
+    case 18: routineJobLevelOverDisp(); break;
+    case 19: talkEnd(); break;
+    case 20: routineMainStartInit(); break;
+    case 21: routineMainStartDisp(); break;
+    case 22: routineMainStartEnd(); break;
+    case 23: routineReportInit(); break;
+    case 24: routineReportWait(); break;
+    case 25: routineReportEnd(); break;
+    case 26: routineReleaseTalkInit(); break;
+    case 27: routineReleaseTalkDisp(); break;
+    case 28: setRno0(29, 0); break;
+    case 29: routineReleaseInit(); break;
+    case 30: routineReleaseDisp(); break;
+    case 31: routineReleaseEnd(); break;
+    case 32: routineMainInit(); break;
+    case 33: routineMainDisp(); break;
+    case 34: routineMainEnd(); talkEnd(); break;
     }
-}
-
-void cTalkStateJobMaster::updateUnitPtr() {
-    if (mpGUISkillLvUp == nullptr) {
-        return;
-    }
-    if (mpGUISkillLvUp->isEnable()) {
-        return;
-    }
-    mpGUISkillLvUp = nullptr;
 }
 
 void cTalkStateJobMaster::routineInitWait() {
@@ -365,9 +156,34 @@ void cTalkStateJobMaster::routineInitWait() {
     }
 }
 
-__attribute__((weak)) void cTalkStateJobMaster::routineCheckJobReleaseEnd() {
-    DDON_STUB("cTalkStateJobMaster::routineCheckJobReleaseEnd")
-    /* stub */
+void cTalkStateJobMaster::routineCheckJobReleaseEnd() {
+    const nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getReportJobOrderProgressPacket();
+    bool isReleaseJob = false;
+    if (pData != nullptr) {
+        const MtTypedArray<CReleaseElement>& list = pData->ReleaseElementList();
+        for (u32 i = 0; i < list.length(); i++) {
+            if (list[i] != nullptr) {
+                if (list[i]->m_ucReleaseType == 3) {
+                    if (list[i]->m_unReleaseID == mJobId) {
+                        isReleaseJob = true;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (isReleaseJob) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestGetJobChangeList(true);
+        requestLoadArchive("se_id_job");
+        setRno0(R0_JOB_RELEASE_TALK_INIT, 0);
+    } else {
+        if (sGame::getInstance()->getJobMasterInfo()->isJobMasterTalked(mJobId)) {
+            setRno0(R0_JOB_ORDER_INIT, 0);
+        } else {
+            setRno0(R0_FIRST_TALK_INIT, 0);
+        }
+    }
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearReportJobOrderProgressPacket();
 }
 
 void cTalkStateJobMaster::routineJobReleaseTalkInit() {
@@ -418,23 +234,18 @@ void cTalkStateJobMaster::routineJobOrderInit() {
 }
 
 void cTalkStateJobMaster::routineJobOrderEnd() {
-    // Approximate from the ELF
-    if (((sGame::getInstance()->mCharData.mCharData.mJobMasterInfo.mJobMasterTalked[mJobId >> 5] >> (mJobId & 31u)) & 1u) == 0) {
-        sGUI* t0 = sGUI::getInstance();
-        MT_CTSTR t1 = static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(static_cast<sGUIExt*>(t0)->getMsgCommonDialog(), 349u);
-        static_cast<sGUIExt*>(t0)->requestAnnounce(t1, 0u, static_cast<sGUIExt*>(sGUI::getInstance())->getJobName(mJobId), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
-        sChat* t2 = sChat::getInstance();
-        MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 349u);
-        t2->addMessage(t3, 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<sGUIExt*>(sGUI::getInstance())->getJobName(mJobId), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
-        sGame::getInstance()->mCharData.mCharData.mJobMasterInfo.mJobMasterTalked[mJobId >> 5] = static_cast<unsigned int>(static_cast<unsigned long>(sGame::getInstance()->mCharData.mCharData.mJobMasterInfo.mJobMasterTalked[mJobId >> 5]) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(mJobId) & 31)));
-        static_cast<sGUIExt*>(sGUI::getInstance())->deleteShopTitle();
-        sTalkManager::getInstance()->deleteGUISingleton();
-        talkEnd();
-    } else {
-        static_cast<sGUIExt*>(sGUI::getInstance())->deleteShopTitle();
-        sTalkManager::getInstance()->deleteGUISingleton();
-        talkEnd();
+    if (!sGame::getInstance()->getJobMasterInfo()->isJobMasterTalked(mJobId)) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(
+            static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 349), 0,
+            static_cast<sGUIExt*>(sGUI::getInstance())->getJobName(mJobId), nullptr, 0, 0, true);
+        sChat::getInstance()->addMessage(
+            static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 349), 20, nullptr, true,
+            static_cast<sGUIExt*>(sGUI::getInstance())->getJobName(mJobId), nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+        sGame::getInstance()->getJobMasterInfo()->onJobMasterTalked(mJobId);
     }
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteShopTitle();
+    sTalkManager::getInstance()->deleteGUISingleton();
+    talkEnd();
 }
 
 void cTalkStateJobMaster::routineTraningInit() {
@@ -488,19 +299,84 @@ void cTalkStateJobMaster::routineMainStartInit() {
     }
 }
 
-__attribute__((weak)) void cTalkStateJobMaster::routineReportEnd() {
-    DDON_STUB("cTalkStateJobMaster::routineReportEnd")
-    /* stub */
+void cTalkStateJobMaster::routineReportEnd() {
+    const nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getReportJobOrderProgressPacket();
+    const MtTypedArray<CReleaseElement>& list = pData->ReleaseElementList();
+    bool isGetSkill = false;
+    for (u32 i = 0; i < list.length(); i++) {
+        const CReleaseElement* pElement = list[i];
+        if (pElement != nullptr && pElement->m_ucReleaseType != 3 && pElement->m_ucReleaseLv != 0) {
+            isGetSkill = true;
+            break;
+        }
+    }
+    if (isGetSkill) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestGetCustomSkillParam(mJobId, true);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestGetAbilityParam(mJobId, true);
+        static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillData(mJobId);
+        requestLoadArchive("se_id_job");
+        setRno0(R0_RELEASE_TALK_INIT, 0);
+    } else {
+        if (sGame::getInstance()->getJobMasterInfo()->isJobMasterSkillTalked(mJobId)) {
+            setRno0(R0_MAIN_INIT, 0);
+        } else {
+            setRno0(R0_MAIN_START_TALK_INIT, 0);
+        }
+    }
 }
 
-__attribute__((weak)) void cTalkStateJobMaster::routineReleaseTalkInit() {
-    DDON_STUB("cTalkStateJobMaster::routineReleaseTalkInit")
-    /* stub */
+void cTalkStateJobMaster::routineReleaseTalkInit() {
+    const nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getReportJobOrderProgressPacket();
+    const MtTypedArray<CReleaseElement>& list = pData->ReleaseElementList();
+    bool isHigh = false;
+    const u8 skill_high_level = 8;
+    const u8 abi_high_level = 6;
+    for (u32 i = 0; i < list.length(); i++) {
+        const CReleaseElement* pElement = list[i];
+        if (pElement != nullptr) {
+            const bool isSkill = pElement->m_ucReleaseType == 1;
+            const u8 high_level = isSkill ? skill_high_level : abi_high_level;
+            if (pElement->m_ucReleaseLv >= high_level) {
+                isHigh = true;
+                break;
+            }
+        }
+    }
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
+        return;
+    }
+    cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+    const u32 grp_type = isHigh ? 23 : 22;
+    MsgData.setDispGrpNoFromGrpType(grp_type, false, true);
+    sTalkManager::getInstance()->clearSelectData();
+    static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowInfo(pTalkCp->getName(), sTalkManager::getInstance()->getNpcSex(), 0, false);
+    sTalkManager::getInstance()->setNpcWindowText(MsgData);
+    setRno0(R0_RELEASE_TALK_DISP, 0);
 }
 
-__attribute__((weak)) void cTalkStateJobMaster::routineReleaseDisp() {
-    DDON_STUB("cTalkStateJobMaster::routineReleaseDisp")
-    /* stub */
+void cTalkStateJobMaster::routineReleaseDisp() {
+    if (mpGUISkillLvUp == nullptr) {
+        const nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getReportJobOrderProgressPacket();
+        if (pData != nullptr) {
+            const MtTypedArray<CReleaseElement>& list = pData->ReleaseElementList();
+            bool isFind = false;
+            for (u8 i = getRno1(); i < list.length(); i++) {
+                const CReleaseElement* pElement = list[i];
+                if (pElement != nullptr && pElement->m_ucReleaseType != 3 && pElement->m_ucReleaseLv != 0) {
+                    isFind = true;
+                    skillReleaseAnnounce(mJobId, pElement);
+                    setRno1(i + 1);
+                    break;
+                }
+            }
+            if (!isFind) {
+                setRno0(R0_RELEASE_END, 0);
+            }
+        }
+    }
 }
 
 void cTalkStateJobMaster::routineMainInit() {
@@ -559,6 +435,16 @@ void cTalkStateJobMaster::routineMainInit() {
     }
 }
 
+void cTalkStateJobMaster::updateUnitPtr() {
+    if (mpGUISkillLvUp == nullptr) {
+        return;
+    }
+    if (mpGUISkillLvUp->isEnable()) {
+        return;
+    }
+    mpGUISkillLvUp = nullptr;
+}
+
 void cTalkStateJobMaster::jobReleaseAnnounce(u32 job_id) {
     uGUISkillLvUp* t0 = new (16u) uGUISkillLvUp;
     mpGUISkillLvUp = t0;
@@ -580,9 +466,20 @@ void cTalkStateJobMaster::jobReleaseAnnounce(u32 job_id) {
     }
 }
 
-__attribute__((weak)) void cTalkStateJobMaster::skillReleaseAnnounce(u32 job_id, const CReleaseElement* pElement) {
-    DDON_STUB("cTalkStateJobMaster::skillReleaseAnnounce")
-    /* stub */
+void cTalkStateJobMaster::skillReleaseAnnounce(u32 job_id, const CReleaseElement* pElement) {
+    if (pElement == nullptr) {
+        return;
+    }
+    const bool isSkill = pElement->m_ucReleaseType == 1;
+    const u32 type = isSkill ? uGUISkillLvUp::TYPE_CUSTOM_SKILL_RELEASE : uGUISkillLvUp::TYPE_ABILITY_RELEASE;
+    const u32 id = pElement->m_unReleaseID;
+    const u32 icon_id = isSkill ? static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillData(job_id)->getIconId(id) : static_cast<sGUIExt*>(sGUI::getInstance())->getAbilityParam(id).mIconId;
+    mpGUISkillLvUp = new (16u) uGUISkillLvUp();
+    mpGUISkillLvUp->setLvUpInfo(type, job_id, pElement->m_unReleaseID, icon_id, pElement->m_ucReleaseLv);
+    sUnit::getInstance()->addBottom(LINE_18, mpGUISkillLvUp, sUnitExt::GPT_UI_SUB);
+    requestSEJob(5);
+    MT_CTSTR name = isSkill ? static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillName(job_id, id) : static_cast<sGUIExt*>(sGUI::getInstance())->getAbilityName(id);
+    sChat::getInstance()->addMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 67), sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true, name, nullptr, 0, pElement->m_ucReleaseLv, 0, 0, nullptr, nullptr, nullptr, 0);
 }
 
 cTalkStateJobMaster::cTalkStateJobMaster() {
@@ -603,11 +500,7 @@ cTalkStateJobMaster::~cTalkStateJobMaster() {
 void cTalkStateJobMaster::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateJobMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateJobMaster::MyDTI cTalkStateJobMaster::DTI("cTalkStateJobMaster", &::cTalkState::DTI, 40ul, 0u, 0u);
-
-MtObject* cTalkStateJobMaster::MyDTI::newInstance() const {
-    return new (16u) cTalkStateJobMaster;
+const MtDTI& cTalkStateJobMaster::getDTI() const {
+    return cTalkStateJobMaster::DTI;
 }
 

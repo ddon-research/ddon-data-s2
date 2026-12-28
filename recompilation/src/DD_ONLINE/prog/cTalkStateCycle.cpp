@@ -25,8 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateCycle::getDTI() const {
-    return cTalkStateCycle::DTI;
+inline cTalkStateCycle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateCycle::MyDTI cTalkStateCycle::DTI("cTalkStateCycle", &::cTalkState::DTI, 32ul, 0u, 0u);
+
+MtObject* cTalkStateCycle::MyDTI::newInstance() const {
+    return new (16u) cTalkStateCycle;
 }
 
 void* cTalkStateCycle::operator new(size_t sz, u32 align) {
@@ -64,9 +68,33 @@ void cTalkStateCycle::update() {
     }
 }
 
-__attribute__((weak)) void cTalkStateCycle::routineCreate() {
-    DDON_STUB("cTalkStateCycle::routineCreate")
-    /* stub */
+void cTalkStateCycle::routineCreate() {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+    static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowInfo(pTalkCp->getName(), sTalkManager::getInstance()->getNpcSex(), 0, false);
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(mScheduleId);
+    if (pTask == nullptr) {
+        talkEnd();
+        return;
+    }
+    u32 dispGrpNo = 0;
+    cTalkMsgData* pMsgData = nullptr;
+    nQuest::cTalkData* pTalkData = pTask->getTalkData(pTalkCp->getNpcId());
+    if (pTalkData != nullptr) {
+        dispGrpNo = pTalkData->mGroupSerial;
+    }
+    pMsgData = sQuestManagerExt::getInstance()->getQuestMessageData(pTask->getQuestId());
+    if (pMsgData == nullptr) {
+        talkEnd();
+        return;
+    }
+    pMsgData->setDispGrpSerialNo(dispGrpNo);
+    sTalkManager::getInstance()->setNpcWindowText(*pMsgData);
+    setRno0(R0_DISP, 0);
 }
 
 void cTalkStateCycle::routineEnd() {
@@ -98,12 +126,7 @@ cTalkStateCycle::~cTalkStateCycle() {
 void cTalkStateCycle::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateCycle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateCycle::MyDTI cTalkStateCycle::DTI("cTalkStateCycle", &::cTalkState::DTI, 32ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cTalkStateCycle::MyDTI::newInstance() const {
-    DDON_STUB("cTalkStateCycle::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cTalkStateCycle::getDTI() const {
+    return cTalkStateCycle::DTI;
 }
 

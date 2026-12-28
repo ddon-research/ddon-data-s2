@@ -21,6 +21,7 @@
 #include "sEffect.h"
 #include "sGpuParticle.h"
 #include "sVibration.h"
+#include "uBaseEffect.h"
 #include "uCamera.h"
 #include "uEffect.h"
 #ifndef DDON_STUB
@@ -31,6 +32,7 @@ using u32 = unsigned int;
 void setMatFromAngle(MtMatrix* pMat, const MtVector3& Angle, u32 Order);
 using u32 = unsigned int;
 MtVector3 getAngleFromQuat(const MtQuaternion& Quat, u32 Order);
+namespace nEffect { MtVector3 getCameraPos(cDraw* pDraw); }
 using f32 = float;
 using u32 = unsigned int;
 namespace nEffect { f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, f32 Rate); }
@@ -39,49 +41,19 @@ using u32 = unsigned int;
 using u8 = unsigned char;
 namespace nEffect { f32 calcKeyframeF32(u32 KeyframeNum, u8* pKeyframeParam, u32 LoopFlag, u32 InpType, u32 Frame, f32 Rate); }
 using u32 = unsigned int;
+namespace nEffect { u32 calcKeyframeU32(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Random); }
+using u32 = unsigned int;
+namespace nEffect { u32 convertDrawPass(u32 EntryType); }
+using u32 = unsigned int;
 using u8 = unsigned char;
 namespace nEffect { MtColor calcKeyframeColor(u32 KeyframeNum, u8* pKeyframeParam, u32 LoopFlag, u32 InpType, u32 Frame, u32 Rate); }
 using u32 = unsigned int;
 using u8 = unsigned char;
 namespace nEffect { MtVector3 calcKeyframeVector3(u32 KeyframeNum, u8* pKeyframeParam, u32 LoopFlag, u32 InpType, u32 Frame, const MtFloat3& Rate, u32* pStatus); }
 
-void cEffectCulling::init(rEffectList::EFL_PARAM_CULLING* pCullingParam, const MtMatrix& Wmat) {
-    // Approximate from the ELF
-    f32 t0 = pCullingParam->CullingRot.x;
-    f32 t1 = pCullingParam->CullingRot.y;
-    f32 t2 = pCullingParam->CullingRot.z;
-    unsigned int t3 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pCullingParam) + 0);
-    MtVector3 frame72;
-    frame72.x = t0;
-    frame72.y = t1;
-    frame72.z = t2;
-    frame72.pad_ = 0.0f;
-    MtVector3 frame56(uEffect::calcDir(frame72, pCullingParam->CullingRotOrder, pCullingParam->CullingRotAxisType));
-    f32 t4 = frame56.x;
-    mLocalDir.x = t4;
-    f32 t5 = frame56.y;
-    mLocalDir.y = t5;
-    f32 t6 = frame56.z;
-    mLocalDir.z = t6;
-    mLocalDir.pad_ = 0.0f;
-    const f32 t7 = Wmat.m[0].x;
-    const f32 t8 = Wmat.m[1].x;
-    const f32 t9 = Wmat.m[2].x;
-    const f32 t10 = Wmat.m[0].y;
-    const f32 t11 = Wmat.m[1].y;
-    const f32 t12 = Wmat.m[2].y;
-    const f32 t13 = Wmat.m[0].z;
-    const f32 t14 = Wmat.m[1].z;
-    const f32 t15 = Wmat.m[2].z;
-    mCullingDir[1].x = ((t4 * t7) + (t5 * t8)) + (t6 * t9);
-    mCullingDir[1].y = ((t4 * t10) + (t5 * t11)) + (t6 * t12);
-    mCullingDir[1].z = ((t4 * t13) + (t5 * t14)) + (t6 * t15);
-    mCullingDir[1].pad_ = 0.0f;
-    mCullingDir[0].x = mCullingDir[1].x;
-    mCullingDir[0].y = mCullingDir[1].y;
-    mCullingDir[0].z = mCullingDir[1].z;
-    mCullingDir[0].pad_ = 0.0f;
-}
+inline cParticleManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleManager::MyDTI cParticleManager::DTI("cParticleManager", &::MtObject::DTI, 208ul, 0u, 1u);
 
 void cEffectJoint::constructParam(uEffect* pOwner) {
     mpOwner = pOwner;
@@ -116,9 +88,43 @@ void cEffectJoint::constructParam(uEffect* pOwner, u32 JointIndex, u32 JointNo) 
     mRno = JNT_RNO_INIT;
 }
 
-__attribute__((weak)) bool cEffectJoint::allocMemory() {
-    DDON_STUB("cEffectJoint::allocMemory")
-    return {};
+bool cEffectJoint::allocMemory() {
+    u32 keyframeBuffSize = 0;
+    u32 angleBuffSize = 0;
+    if (mpJointParam->KeyframeScaleParamOffset != 0) {
+        mStatus |= JNT_STATUS_KEYFRAME_SCALE;
+    }
+    if (mpJointParam->KeyframeOfsParamOffset != 0) {
+        mStatus |= JNT_STATUS_KEYFRAME_OFS;
+    }
+    if (mpJointParam->KeyframeAngleParamOffset != 0) {
+        mStatus |= JNT_STATUS_KEYFRAME_ANGLE;
+    }
+    if ((mStatus & (JNT_STATUS_KEYFRAME_OFS | JNT_STATUS_KEYFRAME_ANGLE)) != 0) {
+        keyframeBuffSize = sizeof(cEffectJointKeyframe);
+    }
+    if (mpJointParam->AngleRangeParamOffset != 0) {
+        mStatus |= JNT_STATUS_CONST;
+        angleBuffSize = sizeof(cEffectJointAngle);
+    }
+    const u32 extendedBuffSize = keyframeBuffSize + angleBuffSize;
+    if (extendedBuffSize != 0) {
+        mpExtendedBuff = static_cast<u8*>(MtMemoryAllocator::getAllocator(uEffect::DTI)->memAlloc(extendedBuffSize, 16));
+        if (mpExtendedBuff == nullptr) {
+            return false;
+        }
+        memset(mpExtendedBuff, 0, extendedBuffSize);
+        u8* pBuff = mpExtendedBuff;
+        if (keyframeBuffSize != 0) {
+            mpKeyframe = reinterpret_cast<cEffectJointKeyframe*>(pBuff);
+            pBuff += keyframeBuffSize;
+        }
+        if (angleBuffSize != 0) {
+            mpAngle = reinterpret_cast<cEffectJointAngle*>(pBuff);
+        }
+    }
+    mAllocBuffSize = extendedBuffSize;
+    return true;
 }
 
 void cEffectJoint::freeMemory() {
@@ -209,9 +215,21 @@ void cEffectJoint::move() {
     }
 }
 
-__attribute__((weak)) void cEffectJoint::updateLocalMatrix(MtMatrix& Lmat, MtVector3& Ofs) {
-    DDON_STUB("cEffectJoint::updateLocalMatrix")
-    /* stub */
+void cEffectJoint::updateLocalMatrix(MtMatrix& Lmat, MtVector3& Ofs) {
+    mScale = MtVector3(mScaleBase.x, mScaleBase.y, mScaleBase.z) * mpOwner->mScale;
+    mLargestScale = mScale.x > mScale.y ? mScale.x : mScale.y;
+    mLargestScale = mScale.z > mLargestScale ? mScale.z : mLargestScale;
+    
+    Ofs = MtVector3(mOfs.x, mOfs.y, mOfs.z);
+    
+    if (mSymmetryEnable) {
+        MtVector3 angle = ::getAngleFromQuat(mQuat, mOrder);
+        angle.y = -angle.y;
+        angle.z = -angle.z;
+        ::setMatFromAngle(&Lmat, angle, mOrder);
+    } else {
+        Lmat.setRotateQuaternion(mQuat);
+    }
 }
 
 void cEffectJoint::updateLocalMatrixExtended(MtMatrix& Lmat, MtVector3& Ofs, f32 InpRate) {
@@ -252,6 +270,17 @@ void cEffectJoint::updateLocalMatrixExtended(MtMatrix& Lmat, MtVector3& Ofs, f32
     }
 }
 
+MtVector3 cEffectJoint::calcJointKeyframeVector(nEffect::KEYFRAME_INDEX* pIndex, const MtFloat3& Rate) {
+    u32 frame = correctKeyframeTimer(pIndex);
+    if (pIndex->RefType == 2 && (mpOwner->getStatus() & uBaseEffect::STATUS_TIMER_CONTROL)) {
+        return ::nEffect::calcKeyframeVector3(pIndex->KeyframeNum, pIndex->getKeyframeParam(), pIndex->LoopFlag, pIndex->InpType, frame, Rate, nullptr);
+    }
+    frame += mpOwner->getLoopNum();
+    MtVector3 vec0 = ::nEffect::calcKeyframeVector3(pIndex->KeyframeNum, pIndex->getKeyframeParam(), pIndex->LoopFlag, pIndex->InpType, frame, Rate, nullptr);
+    MtVector3 vec1 = ::nEffect::calcKeyframeVector3(pIndex->KeyframeNum, pIndex->getKeyframeParam(), pIndex->LoopFlag, pIndex->InpType, frame + 1, Rate, nullptr);
+    return vec0 + (vec1 - vec0) * mpOwner->getTimeInterpolationRate();
+}
+
 void cEffectJoint::updateLocalSubMatrix(MtMatrix& Lmat, MtVector3& Ofs) {
     Ofs = MtVector3(mSubOfs);
     if (isSymmetryEnable()) {
@@ -287,19 +316,13 @@ void cEffectJoint::initRandCtr() {
     mRandCtr = mStartRandCtr;
 }
 
-MtVector3 cEffectJoint::calcJointKeyframeVector(nEffect::KEYFRAME_INDEX* pIndex, const MtFloat3& Rate) {
-    u32 frame = correctKeyframeTimer(pIndex);
-    if (pIndex->RefType == 2 && (mpOwner->getStatus() & uBaseEffect::STATUS_TIMER_CONTROL)) {
-        return ::nEffect::calcKeyframeVector3(pIndex->KeyframeNum, pIndex->getKeyframeParam(), pIndex->LoopFlag, pIndex->InpType, frame, Rate, nullptr);
-    }
-    frame += mpOwner->getLoopNum();
-    MtVector3 vec0 = ::nEffect::calcKeyframeVector3(pIndex->KeyframeNum, pIndex->getKeyframeParam(), pIndex->LoopFlag, pIndex->InpType, frame, Rate, nullptr);
-    MtVector3 vec1 = ::nEffect::calcKeyframeVector3(pIndex->KeyframeNum, pIndex->getKeyframeParam(), pIndex->LoopFlag, pIndex->InpType, frame + 1, Rate, nullptr);
-    return vec0 + (vec1 - vec0) * mpOwner->getTimeInterpolationRate();
+void cEffectCulling::init(rEffectList::EFL_PARAM_CULLING* pCullingParam, const MtMatrix& Wmat) {
+    mLocalDir = uEffect::calcDir(MtVector3(pCullingParam->CullingRot), pCullingParam->CullingRotOrder, pCullingParam->CullingRotAxisType);
+    mCullingDir[0] = mCullingDir[1] = mLocalDir.transformNormal(Wmat);
 }
 
-const MtDTI& cParticleManager::getDTI() const {
-    return cParticleManager::DTI;
+MtObject* cParticleManager::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cParticleManager::cParticleManager() {
@@ -354,44 +377,24 @@ cParticleManager::cParticleManager() {
 }
 
 cParticleManager::~cParticleManager() {
-    // Approximate from the ELF
-    if ((sEffect::mpInstance)->mVibrationEnable) {
-        if ((mStatus & 32u) != 0) {
-            (sVibration::mpInstance)->sVibration::stopVib(mVibrationId);
+    stopRequest();
+    if (mpContext != nullptr) {
+        sGpuParticle::getInstance()->destroyContext(mpContext);
+        mpContext = nullptr;
+    }
+}
+
+void cParticleManager::stopRequest() {
+    if (sEffect::getInstance()->mVibrationEnable) {
+        if ((mStatus & MAN_STATUS_REQUEST_VIB_STOP) != 0) {
+            sVibration::getInstance()->stopVib(mVibrationId);
             mVibrationId = -1;
-            u32 t0 = mStatus;
-            mStatus = t0 & 0xFFFFFFCFu;
-            if ((mStatus & 64u) != 0) {
-                mpOwner->stopSoundSe(this);
-                mStatus = mStatus & 0xFFFFFFBFu;
-            }
-            if (mpContext != nullptr) {
-                (sGpuParticle::mpInstance)->sGpuParticle::destroyContext(mpContext);
-                mpContext = nullptr;
-            }
-        } else {
-            u32 t0 = mStatus;
-            mStatus = t0 & 0xFFFFFFCFu;
-            if ((mStatus & 64u) != 0) {
-                mpOwner->stopSoundSe(this);
-                mStatus = mStatus & 0xFFFFFFBFu;
-            }
-            if (mpContext != nullptr) {
-                (sGpuParticle::mpInstance)->sGpuParticle::destroyContext(mpContext);
-                mpContext = nullptr;
-            }
         }
-    } else {
-        u32 t0 = mStatus;
-        mStatus = t0 & 0xFFFFFFCFu;
-        if ((mStatus & 64u) != 0) {
-            mpOwner->stopSoundSe(this);
-            mStatus = mStatus & 0xFFFFFFBFu;
-        }
-        if (mpContext != nullptr) {
-            (sGpuParticle::mpInstance)->sGpuParticle::destroyContext(mpContext);
-            mpContext = nullptr;
-        }
+    }
+    mStatus &= ~(MAN_STATUS_REQUEST_VIB | MAN_STATUS_REQUEST_VIB_STOP);
+    if ((mStatus & MAN_STATUS_REQUEST_SE) != 0) {
+        mpOwner->stopSoundSe(this);
+        mStatus &= ~MAN_STATUS_REQUEST_SE;
     }
 }
 
@@ -412,14 +415,45 @@ bool cParticleManager::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo
     return true;
 }
 
-bool cParticleManager::setParticleBuff(u8* pBuff) {
-    mpParticleBuff = pBuff;
-    return true;
-}
-
-__attribute__((weak)) void cParticleManager::initParam() {
-    DDON_STUB("cParticleManager::initParam")
-    /* stub */
+void cParticleManager::initParam() {
+    mStatus &= ~(MAN_STATUS_REQUEST | MAN_STATUS_KEYFRAME | MAN_STATUS_SETUP | MAN_STATUS_SETUP_WORLD_MATRIX);
+    mGeneratorOptionFlag = mpGeneratorParam->GeneratorOptionFlag;
+    if (!mpOwner->mBoundaryFlag) {
+        rEffectList::EFL_PARAM_BOUNDARY* pBoundaryParam = mpGeneratorParam->getBoundaryParam();
+        if (pBoundaryParam && mpGeneratorParam->BoundaryFlag) {
+            mBoundaryFlag = mpGeneratorParam->BoundaryFlag;
+            mBoundingRadius = pBoundaryParam->BoundingRadius;
+            mBoundingDistanceSQ = pBoundaryParam->BoundingDistanceSQ;
+            mBoundingBox = pBoundaryParam->BoundingBox;
+        } else {
+            mBoundaryFlag = 0;
+        }
+    } else {
+        mBoundaryFlag = 0;
+    }
+    mLifeRateCurveFlag = (mGeneratorOptionFlag & rEffectList::GENERATOR_OPTION_FLAG_LIFE_CURVE) || sEffect::getInstance()->mLifeRateCurveFlag;
+    mTimer = 0;
+    if (mpParticleParam) {
+        mDrawMode = mpParticleParam->DrawMode;
+        mDrawPass = ::nEffect::convertDrawPass(mpParticleParam->EntryType);
+        mColorCorrectType = mpParticleParam->ColorCorrectType;
+        mParticleOptionFlag = mpParticleParam->ParticleOptionFlag;
+        mPrimRotOptionFlag = mpParticleParam->RotOptionFlag;
+        mOtDepthBiasFlag = mpParticleParam->OtDepthBiasFlag;
+        if (!(mpOwner->mStatus & 128)) {
+            mLightGroupFlag = mpParticleParam->LightGroupFlag;
+        } else {
+            mLightGroupFlag = 0;
+        }
+    } else {
+        mParticleOptionFlag = 0;
+        mPrimRotOptionFlag = 0;
+        mDrawMode = 0;
+        mDrawPass = nDraw::PASS_TRANSPARENT;
+        mColorCorrectType = 0;
+        mOtDepthBiasFlag = 0;
+        mLightGroupFlag = 0;
+    }
 }
 
 void cParticleManager::resetParam() {
@@ -446,21 +480,38 @@ void cParticleManager::setup() {
     mIntTimeInterpolationRate = mpOwner->mIntTimeInterpolationRate;
 }
 
-u32 cParticleManager::getParticleNum() const {
-    return 0;
-}
-
-u32 cParticleManager::getParticleMoveNum() const {
-    return 0;
-}
-
-bool cParticleManager::allocMemory() {
-    return true;
-}
-
 bool cParticleManager::isDraw(cDraw* pDraw) const {
     if ((mStatus & MAN_STATUS_DRAW) && (mDrawMode & pDraw->getDrawMode())) {
         return !isCulling(pDraw);
+    }
+    return false;
+}
+
+bool cParticleManager::isCulling(cDraw* pDraw) const {
+    if (mpOwner->mCullingGroup != 8) {
+        if ((mpJoint->mWmat.pos() - ::nEffect::getCameraPos(pDraw)).lengthSq() > sEffect::getInstance()->getCullingDistSq(mpOwner->mCullingGroup)) {
+            return true;
+        }
+    }
+    if (((mBoundaryFlag & 1) || (mBoundaryFlag & 2) || (mBoundaryFlag & 4) || (mBoundaryFlag & 8)) && mpOwner->mBoundaryType != 2) {
+        if (mBoundaryFlag & 4) {
+            if (mBoundingDistanceSQ < (mpJoint->mWmat.pos() - ::nEffect::getCameraPos(pDraw)).lengthSq()) {
+                return true;
+            }
+        }
+        if (mBoundaryFlag & 1) {
+            if (pDraw->intersectSphere(MtSphere(mpJoint->mWmat.pos(), mBoundingRadius * mpJoint->mLargestScale)) >= 0) {
+                return false;
+            }
+        }
+        if (mBoundaryFlag & 2) {
+            MtAABB aabb(mBoundingBox.minpos * mpJoint->mLargestScale, mBoundingBox.maxpos * mpJoint->mLargestScale);
+            aabb += mpJoint->mWmat.pos();
+            if (pDraw->intersectAABB(aabb) >= 0) {
+                return false;
+            }
+        }
+        return (mBoundaryFlag & 3) != 0;
     }
     return false;
 }
@@ -484,38 +535,33 @@ void cParticleManager::initRandCtr() {
     mRandCtr = mParticleRandCtr = mStartRandCtr;
 }
 
-__attribute__((weak)) void cParticleManager::setRequest() {
-    DDON_STUB("cParticleManager::setRequest")
-    /* stub */
-}
-
-void cParticleManager::stopRequest() {
-    // Approximate from the ELF
-    if ((sEffect::mpInstance)->mVibrationEnable) {
-        if ((mStatus & 32u) != 0) {
-            (sVibration::mpInstance)->sVibration::stopVib(mVibrationId);
-            mVibrationId = -1;
-            u32 t0 = mStatus;
-            mStatus = t0 & 0xFFFFFFCFu;
-            if ((mStatus & 64u) != 0) {
-                mpOwner->stopSoundSe(this);
-                mStatus = mStatus & 0xFFFFFFBFu;
-            }
-        } else {
-            u32 t0 = mStatus;
-            mStatus = t0 & 0xFFFFFFCFu;
-            if ((mStatus & 64u) != 0) {
-                mpOwner->stopSoundSe(this);
-                mStatus = mStatus & 0xFFFFFFBFu;
+void cParticleManager::setRequest() {
+    if (sEffect::getInstance()->mVibrationEnable && mpGeneratorParam->VibReqType != rEffectList::VIB_REQ_TYPE_NONE) {
+        sVibration::VibFlag vibFlag(mpGeneratorParam->VibPad, mpGeneratorParam->VibCamera);
+        if (mpGeneratorParam->VibReqType == rEffectList::VIB_REQ_TYPE_DEFAULT) {
+            mVibrationId = sVibration::getInstance()->reqVib(mpGeneratorParam->VibListNo, mpGeneratorParam->VibPriority, vibFlag, mpResourceInfo->mpExtVibration);
+        } else if (mpGeneratorParam->VibReqType == rEffectList::VIB_REQ_TYPE_VIEWPORT_POS) {
+            mVibrationId = sVibration::getInstance()->reqVib(mpGeneratorParam->VibListNo, mpGeneratorParam->VibPriority, mpJoint->getWorldPos(), vibFlag, mpResourceInfo->mpExtVibration);
+        } else if (mpGeneratorParam->VibReqType == rEffectList::VIB_REQ_TYPE_VIEWPORT_PARENT) {
+            if (mpOwner->mpParent) {
+                mVibrationId = sVibration::getInstance()->reqVib(mpGeneratorParam->VibListNo, mpGeneratorParam->VibPriority, mpOwner->mpParent, mpJoint->getParentNo(), vibFlag, mpResourceInfo->mpExtVibration);
+            } else {
+                mVibrationId = sVibration::getInstance()->reqVib(mpGeneratorParam->VibListNo, mpGeneratorParam->VibPriority, mpJoint->getWorldPos(), vibFlag, mpResourceInfo->mpExtVibration);
             }
         }
-    } else {
-        u32 t0 = mStatus;
-        mStatus = t0 & 0xFFFFFFCFu;
-        if ((mStatus & 64u) != 0) {
-            mpOwner->stopSoundSe(this);
-            mStatus = mStatus & 0xFFFFFFBFu;
+        if (mVibrationId != -1) {
+            mStatus |= MAN_STATUS_REQUEST_VIB;
+            if (mpGeneratorParam->VibOptionFlag & rEffectList::VIB_OPTION_FLAG_SYNCHRO_STOP) {
+                mStatus |= MAN_STATUS_REQUEST_VIB_STOP;
+            }
         }
+    }
+    rSoundRequest* pSoundRequest = mpResourceInfo ? mpResourceInfo->mpSoundRequest : nullptr;
+    if (pSoundRequest) {
+        mStatus |= MAN_STATUS_REQUEST_SE;
+        mSeReqNo = mpGeneratorParam->SeReqNo;
+        mSeOptionFlag = mpGeneratorParam->SeOptionFlag;
+        mpOwner->requestSoundSe(this);
     }
 }
 
@@ -565,6 +611,19 @@ __attribute__((weak)) void cParticleManager::initParticleLifeFrame(cParticle* pP
     /* stub */
 }
 
+u32 cParticleManager::getKeyframeTimer(nEffect::KEYFRAME_INDEX* pIndex) const {
+    switch (pIndex->RefType) {
+    case 2:
+        return mpOwner->getTimer();
+    case 3:
+        return (mpOwner->mpParentGenerator != nullptr ? mpOwner->mpParentGenerator : mpOwner)->getTimer();
+    case 4:
+        return sEffect::getInstance()->getTimer();
+    default:
+        return mTimer;
+    }
+}
+
 void cParticleManager::initParticleLifeKeyframe(cParticle* pParticle, cParticleLifeKeyframe* pParticleLife) {
     rEffectList::EFL_LIFE_KEYFRAME* pLifeParam = reinterpret_cast<rEffectList::EFL_LIFE_KEYFRAME*>(mpLifeParam);
     pParticleLife->mVanishFrame = pLifeParam->VanishFrame.calcRange(getRand());
@@ -592,9 +651,49 @@ void cParticleManager::initParticleLifeKeyframe(cParticle* pParticle, cParticleL
     }
 }
 
-__attribute__((weak)) void cParticleManager::initParticleLifeHideframe(cParticle* pParticle, cParticleLifeFrame* pParticleLife) {
-    DDON_STUB("cParticleManager::initParticleLifeHideframe")
-    /* stub */
+u32 cParticleManager::getKeyframeTimer(nEffect::KEYFRAME_INDEX* pIndex, cParticle* pParticle) const {
+    switch (pIndex->RefType) {
+    case 1:
+        return getTimer();
+    case 2:
+        return mpOwner->getTimer();
+    case 3:
+        return mpOwner->getParentGeneratorTimer();
+    case 4:
+        return sEffect::getInstance()->getTimer();
+    default:
+        return pParticle->getTimer();
+    }
+}
+
+void cParticleManager::initParticleLifeHideframe(cParticle* pParticle, cParticleLifeFrame* pParticleLife) {
+    rEffectList::EFL_LIFE_HIDEFRAME* pLifeParam = static_cast<rEffectList::EFL_LIFE_HIDEFRAME*>(mpLifeParam);
+    pParticleLife->mAppearFrame = pLifeParam->AppearFrame.calcRange(getRand());
+    nEffect::KEYFRAME_INDEX* pIndex = pLifeParam->getKeyframeKeepFrameParam();
+    if (pIndex != nullptr) {
+        pParticleLife->mKeepFrame = ::nEffect::calcKeyframeU32(pIndex, getKeyframeTimer(pIndex), getRand());
+    } else {
+        pParticleLife->mKeepFrame = pLifeParam->KeepFrame.calcRange(getRand());
+    }
+    pParticleLife->mVanishFrame = pLifeParam->VanishFrame.calcRange(getRand());
+    switch (mpOwner->getLifeFrameVolume()) {
+    case 0:
+        pParticleLife->reductionLifeFrame(2);
+        break;
+    case 2:
+        break;
+    default:
+        pParticleLife->reductionLifeFrame(1);
+        break;
+    }
+    pParticleLife->mKeepHoldTimer = pLifeParam->KeepHoldFrame;
+    pParticleLife->mKeepHoldFlag = mKeepHoldFlag;
+    pParticleLife->mLifeTimer = pLifeParam->HideFrame.calcRange(getRand());
+    if (!pParticleLife->mLifeTimer) {
+        pParticleLife->mLifeTimer = 1;
+    }
+    pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_HIDE;
+    pParticleLife->mLifeRate = 0.0f;
 }
 
 void cParticleManager::initParticleLifeCurveframe(cParticle* pParticle, cParticleLifeCurveframe* pParticleLife) {
@@ -618,14 +717,132 @@ void cParticleManager::initParticleLifeCurveframe(cParticle* pParticle, cParticl
     pParticleLife->mLifeRate = pParticleLife->mLifeRateCurve.getValue(0.0f);
 }
 
-__attribute__((weak)) bool cParticleManager::moveParticleLifeFrame(cParticle* pParticle, cParticleLifeFrame* pParticleLife) {
-    DDON_STUB("cParticleManager::moveParticleLifeFrame")
-    return {};
+bool cParticleManager::moveParticleLifeFrame(cParticle* pParticle, cParticleLifeFrame* pParticleLife) {
+    u32 particleFlag = pParticle->getFlag();
+    if ((particleFlag & cParticle::PTCL_FLAG_KEEP_HOLD_OFF) != 0) {
+        pParticleLife->mKeepHoldFlag = 0;
+    }
+    switch (pParticleLife->mLifeRno) {
+        case cParticle::PTCL_LIFE_RNO_APPEAR:
+            pParticleLife->mLifeTimer++;
+            if (pParticleLife->mLifeTimer < pParticleLife->mAppearFrame) {
+                pParticleLife->mLifeRate = static_cast<f32>(pParticleLife->mLifeTimer + 1) / (pParticleLife->mAppearFrame + 1);
+            } else {
+                pParticleLife->mLifeRate = 1.0f;
+                if (pParticleLife->mKeepFrame != 0) {
+                    pParticleLife->mLifeTimer = pParticleLife->mKeepFrame;
+                    pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_KEEP;
+                } else if (isKeepHold() && pParticleLife->mKeepHoldFlag) {
+                    pParticleLife->mLifeTimer = 1;
+                    pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_KEEP;
+                } else if (pParticleLife->mVanishFrame != 0) {
+                    pParticleLife->mLifeTimer = pParticleLife->mVanishFrame;
+                    pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_VANISH;
+                } else {
+                    pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_FINISH;
+                }
+            }
+            if ((mStatus & MAN_STATUS_VANISH) != 0) {
+                if (pParticleLife->mVanishFrame != 0) {
+                    pParticleLife->mLifeTimer = pParticleLife->mVanishFrame;
+                    pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_VANISH;
+                } else {
+                    pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_FINISH;
+                }
+            }
+            particleFlag |= cParticle::PTCL_FLAG_UPDATE_LIFE;
+            break;
+        case cParticle::PTCL_LIFE_RNO_KEEP:
+            if (isKeepHold() && pParticleLife->mKeepHoldFlag) {
+                if (pParticleLife->mKeepHoldTimer != 0) {
+                    pParticleLife->mKeepHoldTimer--;
+                    if (pParticleLife->mKeepHoldTimer == 0) {
+                        pParticleLife->mLifeTimer = 0;
+                    }
+                }
+            } else {
+                pParticleLife->mLifeTimer--;
+            }
+            if (pParticleLife->mLifeTimer == 0 || (mStatus & MAN_STATUS_VANISH) != 0) {
+                if (pParticleLife->mVanishFrame != 0) {
+                    pParticleLife->mLifeTimer = pParticleLife->mVanishFrame;
+                    pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_VANISH;
+                } else {
+                    pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_FINISH;
+                }
+            }
+            break;
+        case cParticle::PTCL_LIFE_RNO_VANISH:
+            pParticleLife->mLifeTimer--;
+            if (pParticleLife->mLifeTimer != 0) {
+                pParticleLife->mLifeRate = static_cast<f32>(pParticleLife->mLifeTimer) / pParticleLife->mVanishFrame;
+                particleFlag |= cParticle::PTCL_FLAG_UPDATE_LIFE;
+                break;
+            }
+            pParticleLife->mLifeRate = 0.0f;
+            pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_FINISH;
+        case cParticle::PTCL_LIFE_RNO_FINISH:
+            particleFlag |= cParticle::PTCL_FLAG_KILL;
+            break;
+    }
+    if ((particleFlag & cParticle::PTCL_FLAG_KILL) != 0) {
+        return false;
+    }
+    pParticle->addFlag(particleFlag);
+    return true;
 }
 
-__attribute__((weak)) bool cParticleManager::moveParticleLifeKeyframe(cParticle* pParticle, cParticleLifeKeyframe* pParticleLife) {
-    DDON_STUB("cParticleManager::moveParticleLifeKeyframe")
-    return {};
+bool cParticleManager::moveParticleLifeKeyframe(cParticle* pParticle, cParticleLifeKeyframe* pParticleLife) {
+    u32 particleFlag = pParticle->getFlag();
+    f32 vanishRate = 1.0f;
+    switch (pParticleLife->mLifeRno) {
+    case cParticle::PTCL_LIFE_RNO_KEEP:
+        if (!isKeepHold() || (particleFlag & cParticle::PTCL_FLAG_KEEP_HOLD_OFF) != 0) {
+            if (pParticleLife->mVanishFrame != 0) {
+                pParticleLife->mLifeTimer = pParticleLife->mVanishFrame;
+                pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_VANISH;
+            } else {
+                pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_FINISH;
+            }
+        }
+        break;
+    case cParticle::PTCL_LIFE_RNO_VANISH:
+        --pParticleLife->mLifeTimer;
+        if (pParticleLife->mLifeTimer != 0) {
+            vanishRate = static_cast<f32>(pParticleLife->mLifeTimer) / static_cast<f32>(pParticleLife->mVanishFrame);
+            particleFlag |= cParticle::PTCL_FLAG_UPDATE_LIFE;
+            break;
+        }
+        pParticleLife->mLifeRno = cParticle::PTCL_LIFE_RNO_FINISH;
+    case cParticle::PTCL_LIFE_RNO_FINISH:
+        particleFlag |= cParticle::PTCL_FLAG_KILL;
+        vanishRate = 0.0f;
+        break;
+    }
+    nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<rEffectList::EFL_LIFE_KEYFRAME*>(mpLifeParam)->getKeyframeLifeRateParam();
+    if (pIndex != nullptr) {
+        if ((pParticle->getStatus() & cParticle::PTCL_STATUS_KEYFRAME_LIFE_RATE) != 0) {
+            u32 frame = getKeyframeTimer(pIndex, pParticle);
+            pParticleLife->mLifeRate = vanishRate * ::nEffect::calcKeyframeF32(pIndex, frame, pParticleLife->mLifeRateKeyframeRate);
+            if (pParticleLife->mLifeRate < 0.0f) {
+                pParticleLife->mLifeRate = 0.0f;
+            }
+            particleFlag |= cParticle::PTCL_FLAG_UPDATE_LIFE;
+            if (!pIndex->LoopFlag) {
+                if (frame >= pIndex->getKeyframeFrame(sizeof(nEffect::KEYFRAME_F32), pIndex->KeyframeNum - 1) && pParticleLife->mLifeRate == 0.0f) {
+                    particleFlag |= cParticle::PTCL_FLAG_KILL;
+                }
+            }
+        }
+    } else {
+        pParticleLife->mLifeRate = 0.0f;
+        particleFlag |= cParticle::PTCL_FLAG_KILL;
+    }
+    if ((particleFlag & cParticle::PTCL_FLAG_KILL) != 0) {
+        return false;
+    }
+    pParticle->addFlag(particleFlag);
+    return true;
 }
 
 bool cParticleManager::moveParticleLifeHideframe(cParticle* pParticle, cParticleLifeFrame* pParticleLife) {
@@ -812,6 +1029,32 @@ u32 cParticleManager::getRemainderLifeFrame(cParticleLifeCommon* pParticleLifeCo
     return frame;
 }
 
+void cParticleManager::updateLevelCorrection() {
+    if (mpParticleParam == nullptr) {
+        return;
+    }
+    rEffectList::EFL_PARAM_LEVEL_CORRECTION* pLevelCorrectionParam = mpParticleParam->getLevelCorrectionParam();
+    if (pLevelCorrectionParam == nullptr) {
+        return;
+    }
+    nEffect::KEYFRAME_INDEX* pIndex = pLevelCorrectionParam->KeyframeRangeParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLevelCorrectionParam->KeyframeRangeParamOffset) : nullptr;
+    if (pIndex != nullptr) {
+        u32 frame = correctKeyframeTimer(pIndex);
+        pLevelCorrectionParam->LevelMin = ::nEffect::calcKeyframeF32(pIndex, frame, 0.0f);
+        pLevelCorrectionParam->LevelMax = ::nEffect::calcKeyframeF32(pIndex, frame, 1.0f);
+        if (pLevelCorrectionParam->LevelMin < 0.0f) {
+            pLevelCorrectionParam->LevelMin = 0.0f;
+        } else if (pLevelCorrectionParam->LevelMin > 1.0f) {
+            pLevelCorrectionParam->LevelMin = 1.0f;
+        }
+        if (pLevelCorrectionParam->LevelMax < pLevelCorrectionParam->LevelMin) {
+            pLevelCorrectionParam->LevelMax = pLevelCorrectionParam->LevelMin;
+        } else if (pLevelCorrectionParam->LevelMax > 1.0f) {
+            pLevelCorrectionParam->LevelMax = 1.0f;
+        }
+    }
+}
+
 u32 cParticleManager::updateBoundaryControl() {
     if (mBoundaryFlag && mpOwner->getBoundaryType() && !(mpOwner->getStatus() & uBaseEffect::STATUS_INIT)) {
         bool clipFlag = true;
@@ -858,35 +1101,28 @@ u32 cParticleManager::updateBoundaryControl() {
     return 4;
 }
 
-void cParticleManager::updateLevelCorrection() {
-    if (mpParticleParam == nullptr) {
-        return;
-    }
-    rEffectList::EFL_PARAM_LEVEL_CORRECTION* pLevelCorrectionParam = mpParticleParam->getLevelCorrectionParam();
-    if (pLevelCorrectionParam == nullptr) {
-        return;
-    }
-    nEffect::KEYFRAME_INDEX* pIndex = pLevelCorrectionParam->KeyframeRangeParamOffset != 0 ? reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLevelCorrectionParam->KeyframeRangeParamOffset) : nullptr;
-    if (pIndex != nullptr) {
-        u32 frame = correctKeyframeTimer(pIndex);
-        pLevelCorrectionParam->LevelMin = ::nEffect::calcKeyframeF32(pIndex, frame, 0.0f);
-        pLevelCorrectionParam->LevelMax = ::nEffect::calcKeyframeF32(pIndex, frame, 1.0f);
-        if (pLevelCorrectionParam->LevelMin < 0.0f) {
-            pLevelCorrectionParam->LevelMin = 0.0f;
-        } else if (pLevelCorrectionParam->LevelMin > 1.0f) {
-            pLevelCorrectionParam->LevelMin = 1.0f;
-        }
-        if (pLevelCorrectionParam->LevelMax < pLevelCorrectionParam->LevelMin) {
-            pLevelCorrectionParam->LevelMax = pLevelCorrectionParam->LevelMin;
-        } else if (pLevelCorrectionParam->LevelMax > 1.0f) {
-            pLevelCorrectionParam->LevelMax = 1.0f;
+bool cParticleManager::isBoundaryCulling(u32 ViewportNo) const {
+    if (mBoundaryFlag & rEffectList::BOUNDARY_DIST) {
+        uCamera* pCamera = sCamera::getInstance()->getCamera(static_cast<sCamera::VIEWPORT_NO>(ViewportNo));
+        if (pCamera != nullptr) {
+            if ((getWorldPos() - pCamera->getWorldPosFast()).lengthSq() > mBoundingDistanceSQ) {
+                return true;
+            }
         }
     }
-}
-
-__attribute__((weak)) bool cParticleManager::isCulling(cDraw* pDraw) const {
-    DDON_STUB("cParticleManager::isCulling")
-    return {};
+    if (mBoundaryFlag & rEffectList::BOUNDARY_SPHERE) {
+        if (sCamera::getInstance()->isDispSphere(static_cast<sCamera::VIEWPORT_NO>(ViewportNo), MtSphere(getWorldPos(), mBoundingRadius * getLargestScale()))) {
+            return false;
+        }
+    }
+    if (mBoundaryFlag & rEffectList::BOUNDARY_AABB) {
+        MtAABB aabb(mBoundingBox.minpos * getLargestScale(), mBoundingBox.maxpos * getLargestScale());
+        aabb += getWorldPos();
+        if (sCamera::getInstance()->isDispAABB(static_cast<sCamera::VIEWPORT_NO>(ViewportNo), aabb)) {
+            return false;
+        }
+    }
+    return (mBoundaryFlag & (rEffectList::BOUNDARY_SPHERE | rEffectList::BOUNDARY_AABB)) != 0;
 }
 
 s32 cParticleManager::setPrimEnv(cDraw* pDraw, cPrim* pPrim) {
@@ -974,34 +1210,6 @@ bool cParticleManager::setCullingParam(rEffectList::EFL_PARAM_CULLING* pDesParam
     return true;
 }
 
-u32 cParticleManager::getKeyframeTimer(nEffect::KEYFRAME_INDEX* pIndex) const {
-    switch (pIndex->RefType) {
-    case 2:
-        return mpOwner->getTimer();
-    case 3:
-        return (mpOwner->mpParentGenerator != nullptr ? mpOwner->mpParentGenerator : mpOwner)->getTimer();
-    case 4:
-        return sEffect::getInstance()->getTimer();
-    default:
-        return mTimer;
-    }
-}
-
-u32 cParticleManager::getKeyframeTimer(nEffect::KEYFRAME_INDEX* pIndex, cParticle* pParticle) const {
-    switch (pIndex->RefType) {
-    case 1:
-        return getTimer();
-    case 2:
-        return mpOwner->getTimer();
-    case 3:
-        return mpOwner->getParentGeneratorTimer();
-    case 4:
-        return sEffect::getInstance()->getTimer();
-    default:
-        return pParticle->getTimer();
-    }
-}
-
 u32 cParticleManager::correctKeyframeTimer(nEffect::KEYFRAME_INDEX* pIndex, cParticle* pParticle) const {
     u32 frame = getKeyframeTimer(pIndex, pParticle);
     if (frame != 0 && pIndex->RefType != 0) {
@@ -1043,36 +1251,25 @@ f32 cParticleManager::calcGeneratorKeyframeF32(nEffect::KEYFRAME_INDEX* pIndex, 
     return v0 + (v1 - v0) * mpOwner->getTimeInterpolationRate();
 }
 
-bool cParticleManager::isBoundaryCulling(u32 ViewportNo) const {
-    if (mBoundaryFlag & rEffectList::BOUNDARY_DIST) {
-        uCamera* pCamera = sCamera::getInstance()->getCamera(static_cast<sCamera::VIEWPORT_NO>(ViewportNo));
-        if (pCamera != nullptr) {
-            if ((getWorldPos() - pCamera->getWorldPosFast()).lengthSq() > mBoundingDistanceSQ) {
-                return true;
-            }
-        }
-    }
-    if (mBoundaryFlag & rEffectList::BOUNDARY_SPHERE) {
-        if (sCamera::getInstance()->isDispSphere(static_cast<sCamera::VIEWPORT_NO>(ViewportNo), MtSphere(getWorldPos(), mBoundingRadius * getLargestScale()))) {
-            return false;
-        }
-    }
-    if (mBoundaryFlag & rEffectList::BOUNDARY_AABB) {
-        MtAABB aabb(mBoundingBox.minpos * getLargestScale(), mBoundingBox.maxpos * getLargestScale());
-        aabb += getWorldPos();
-        if (sCamera::getInstance()->isDispAABB(static_cast<sCamera::VIEWPORT_NO>(ViewportNo), aabb)) {
-            return false;
-        }
-    }
-    return (mBoundaryFlag & (rEffectList::BOUNDARY_SPHERE | rEffectList::BOUNDARY_AABB)) != 0;
+const MtDTI& cParticleManager::getDTI() const {
+    return cParticleManager::DTI;
 }
 
-inline cParticleManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool cParticleManager::setParticleBuff(u8* pBuff) {
+    mpParticleBuff = pBuff;
+    return true;
+}
 
-cParticleManager::MyDTI cParticleManager::DTI("cParticleManager", &::MtObject::DTI, 208ul, 0u, 1u);
+u32 cParticleManager::getParticleNum() const {
+    return 0;
+}
 
-MtObject* cParticleManager::MyDTI::newInstance() const {
-    return nullptr;
+u32 cParticleManager::getParticleMoveNum() const {
+    return 0;
+}
+
+bool cParticleManager::allocMemory() {
+    return true;
 }
 
 inline u32 cEffectJoint::correctKeyframeTimer(nEffect::KEYFRAME_INDEX* pIndex) const {

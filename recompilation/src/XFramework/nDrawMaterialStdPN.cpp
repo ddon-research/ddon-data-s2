@@ -9,11 +9,18 @@
 #define DDON_STUB(name)
 #endif
 
+inline nDraw::MaterialStdPN::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::MaterialStdPN::MyDTI nDraw::MaterialStdPN::DTI("nDraw::MaterialStdPN", &::nDraw::MaterialStd::DTI, 208ul, 0u, 0u);
+
+MtObject* nDraw::MaterialStdPN::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::MaterialStdPN;
+}
+
 void nDraw::MaterialStdPN::usage() {
 }
 
-const MtDTI& nDraw::MaterialStdPN::getDTI() const {
-    return nDraw::MaterialStdPN::DTI;
+nDraw::MaterialStdPN::~MaterialStdPN() {
 }
 
 void nDraw::MaterialStdPN::createProperty(MtPropertyList& s) {
@@ -24,14 +31,7 @@ MtUI* nDraw::MaterialStdPN::createUI(MtProperty& prop) {
     return this->::nDraw::Material::createUI(prop);
 }
 
-nDraw::MaterialStdPN::~MaterialStdPN() {
-}
-
-inline nDraw::MaterialStdPN::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nDraw::MaterialStdPN::MyDTI nDraw::MaterialStdPN::DTI("nDraw::MaterialStdPN", &::nDraw::MaterialStd::DTI, 208ul, 0u, 0u);
-
-MtObject* nDraw::MaterialStdPN::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::MaterialStdPN;
+const MtDTI& nDraw::MaterialStdPN::getDTI() const {
+    return nDraw::MaterialStdPN::DTI;
 }
 

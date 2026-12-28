@@ -35,14 +35,91 @@ u32 sCollision::originalScrCollision(const MtGeometry& CheckArea, const sCollisi
     return originalScrCollision(CheckArea, param, pCallbackOwnerObj, ScrHitCallback, nullptr, CallbackParam);
 }
 
-__attribute__((weak)) u32 sCollision::originalScrCollision(const MtGeometry& CheckArea, const sCollision::Param& param, MtObject* pCallbackOwnerObj, sCollision::CONTACT_CALLBACK_ORGFUNC ScrHitCallback, sCollision::CONTACT_CALLBACK_ORGFUNC_PARTS ScrPartsHitCallback, uintptr CallbackParam) {
-    DDON_STUB("sCollision::originalScrCollision")
-    return {};
+u32 sCollision::originalScrCollision(const MtGeometry& CheckArea, const sCollision::Param& param, MtObject* pCallbackOwnerObj, sCollision::CONTACT_CALLBACK_ORGFUNC ScrHitCallback, sCollision::CONTACT_CALLBACK_ORGFUNC_PARTS ScrPartsHitCallback, uintptr CallbackParam) {
+    setUseMvFuncForDebugDraw(false);
+    ScrCollisionInfoOriginal MyCollisionInfo(pCallbackOwnerObj, ScrHitCallback, ScrPartsHitCallback, CallbackParam);
+    TraverseInfo MyTraverseInfo;
+    MyTraverseInfo.initialize(this, param, false);
+    MyTraverseInfo.registCollisionInfo(MyCollisionInfo);
+    switch (CheckArea.mType) {
+    case MtGeometry::TYPE_AABB:
+        MyTraverseInfo.registCallbackHit(&sCollision::originalScrCollisionConvexFuncForAABB);
+        MyTraverseInfo.registerCallbackMove(&sCollision::originalScrCollisionConvexMoveFuncForAABB);
+        break;
+    default:
+        MyTraverseInfo.registCallbackHit(&sCollision::originalScrCollisionConvexFunc);
+        MyTraverseInfo.registerCallbackMove(&sCollision::originalScrCollisionConvexMoveFunc);
+        break;
+    }
+    MyTraverseInfo.registCallbackReset(&sCollision::originalScrCollisionConvexResetFunc);
+    MyTraverseInfo.registCallbackHitBasicScr(&sCollision::enumNodeContactOrgScrCollision);
+    const u32 ret = originalScrCollisionCore(CheckArea, MyTraverseInfo, MyCollisionInfo, param, static_cast<CONTACT_CALLBACK_ENUM>(&sCollision::enumContactPolygonNormal), false);
+    return ret;
 }
 
-__attribute__((weak)) u32 sCollision::originalScrCollisionCore(const MtGeometry& CheckArea, sCollision::TraverseInfo& MyTraverseInfo, sCollision::ScrCollisionInfoOriginal& MyCollisionInfo, const sCollision::Param& param, sCollision::CONTACT_CALLBACK_ENUM pEnumContactPolygonFunc, bool FlgUseSpeed) {
-    DDON_STUB("sCollision::originalScrCollisionCore")
-    return {};
+u32 sCollision::originalScrCollisionCore(const MtGeometry& CheckArea, sCollision::TraverseInfo& MyTraverseInfo, sCollision::ScrCollisionInfoOriginal& MyCollisionInfo, const sCollision::Param& param, sCollision::CONTACT_CALLBACK_ENUM pEnumContactPolygonFunc, bool FlgUseSpeed) {
+    MyCollisionInfo.registTraverseInfo(MyTraverseInfo);
+    MyTraverseInfo.registCollisionInfo(MyCollisionInfo);
+    setUseMvFuncForDebugDraw(false);
+    drawDbgIntersectionInfo(CheckArea, MtColor::Gray, 7, true);
+    MtGeomAABB aabbDefault;
+    MtGeomLineSegment lsOriginal;
+    MtGeomLineSegment lsOriginal_Traverse;
+    MtGeomLineSegment lsTransform;
+    MtGeomLineSegment lsTransform_Traverse;
+    MtGeomRayY rayYOriginal;
+    MtGeomRayY rayYOriginal_Traverse;
+    MtGeomRay rayTransform;
+    MtGeomRay rayTransform_Traverse;
+    switch (CheckArea.mType) {
+    case MtGeometry::TYPE_RAY_Y: {
+        rayYOriginal.mRayY = static_cast<const MtGeomRayY&>(CheckArea).mRayY;
+        MyCollisionInfo.setConvex(&rayYOriginal, &rayTransform);
+        const MtRayY& rayY = static_cast<const MtGeomRayY&>(CheckArea).mRayY;
+        rayYOriginal_Traverse.mRayY = rayY;
+        MyTraverseInfo.setEnableExtendTraverseGeometry(&rayYOriginal_Traverse, &rayTransform_Traverse);
+        if (FlgUseSpeed) {
+            MyCollisionInfo.workVec[0] = rayY.getDir();
+        }
+        break;
+    }
+    case MtGeometry::TYPE_LINE_SEGMENT: {
+        lsOriginal.mLineSegment = static_cast<const MtGeomLineSegment&>(CheckArea).mLineSegment;
+        MyCollisionInfo.setConvex(&lsOriginal, &lsTransform);
+        const MtLineSegment& ls = static_cast<const MtGeomLineSegment&>(CheckArea).mLineSegment;
+        const MtVector3 lsDir = ls.getDirNoNormalize();
+        const f32 lsLenSq = lsDir.lengthSq();
+        if (lsLenSq >= mTraverseThresholdRayLengthSq) {
+            lsTransform_Traverse.mLineSegment = ls;
+            MyTraverseInfo.setEnableExtendTraverseGeometry(&lsTransform_Traverse, &lsTransform_Traverse);
+        } else {
+            ls.getBoundingAABB(aabbDefault.mAABB);
+            aabbDefault.mAABB.minpos -= MtVector3::One;
+            aabbDefault.mAABB.maxpos += MtVector3::One;
+            drawDbgIntersectionInfo(aabbDefault, MtColor::Pink, 7, true);
+        }
+        if (FlgUseSpeed) {
+            MyCollisionInfo.workVec[0] = ls.getDir();
+        }
+        break;
+    }
+    default: {
+        MtGeometry* pGeomCopy = getCloneGeometry(CheckArea, 1, MtVector3::Zero);
+        MtGeometry* pGeomCopy2 = getCloneGeometry(CheckArea, 2, MtVector3::Zero);
+        MyCollisionInfo.setConvex(pGeomCopy, pGeomCopy2);
+        CheckArea.getBoundingAABB(aabbDefault.mAABB);
+        if (FlgUseSpeed) {
+            MyCollisionInfo.workVec[0] = MyCollisionInfo.cspeed.normalize();
+            MtAABB aabbAfter = aabbDefault.mAABB + MyCollisionInfo.cspeed;
+            aabbDefault.mAABB.inflate(aabbAfter);
+        }
+        aabbDefault.mAABB.minpos -= MtVector3::One;
+        aabbDefault.mAABB.maxpos += MtVector3::One;
+        drawDbgIntersectionInfo(aabbDefault, MtColor::Pink, 7, true);
+        break;
+    }
+    }
+    return (this->*pEnumContactPolygonFunc)(&aabbDefault, MyTraverseInfo);
 }
 
 u32 sCollision::originalScrCollisionConvexFuncForAABB(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
@@ -105,9 +182,18 @@ u32 sCollision::originalScrCollisionConvexFuncForAABB(const sCollision::SbcInfo&
     return MyCollisionInfo.runCallback(info, 0);
 }
 
-__attribute__((weak)) u32 sCollision::originalScrCollisionConvexMoveFuncForAABB(MtGeometry& DefaultTraverseGeometry, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
-    DDON_STUB("sCollision::originalScrCollisionConvexMoveFuncForAABB")
-    return {};
+u32 sCollision::originalScrCollisionConvexMoveFuncForAABB(MtGeometry& DefaultTraverseGeometry, const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
+    ScrCollisionInfoOriginal& MyCollisionInfo = static_cast<ScrCollisionInfoOriginal&>(CollisionInfo);
+    const MtMatrix& matI = *info.pMoveMatrixInverse;
+    MtAABB& TraverseAABB = static_cast<MtGeomAABB&>(DefaultTraverseGeometry).mAABB;
+    MtAABB& UseAABB = static_cast<MtGeomAABB*>(MyCollisionInfo.pGeomOrg)->mAABB;
+    MtOBB obb;
+    UseAABB.convertOBB(obb);
+    obb.coord *= matI;
+    obb.getBoundingAABB(TraverseAABB);
+    MyCollisionInfo.pGeomUse = MyCollisionInfo.pGeomOrg;
+    MyCollisionInfo.runCallbackParts(info);
+    return 0;
 }
 
 u32 sCollision::originalScrCollisionConvexFunc(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
@@ -179,6 +265,15 @@ bool sCollision::enumNodeContactOrgScrCollisionCore(sCollision::TraverseInfo& My
         return false;
     }
     return false;
+}
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
 }
 
 inline sCollision::ScrCollisionInfo::ScrCollisionInfo() {

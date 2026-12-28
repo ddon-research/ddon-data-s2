@@ -20,8 +20,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundBossBgm::getDTI() const {
-    return rSoundBossBgm::DTI;
+MtObject* rSoundBossBgm::cSoundBossBgm::MyDTI::newInstance() const {
+    return new (16u) rSoundBossBgm::cSoundBossBgm;
+}
+
+rSoundBossBgm::cSoundBossBgm::~cSoundBossBgm() {
+}
+
+void rSoundBossBgm::cSoundBossBgm::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mEnemyId", &mEnemyId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBgmNo", &mBgmNo, 0u, 0u);
+}
+
+MtObject* rSoundBossBgm::MyDTI::newInstance() const {
+    return new (16u) rSoundBossBgm;
 }
 
 rSoundBossBgm::~rSoundBossBgm() {
@@ -37,24 +49,39 @@ rSoundBossBgm::~rSoundBossBgm() {
     mArrayDataNum = 0;
 }
 
+rSoundBossBgm::cSoundBossBgm* rSoundBossBgm::getBossBgmInfo(u32 enemyId) {
+    u32 listNum = getListNum();
+    cSoundBossBgm* pData;
+    for (u32 i = 0; i < listNum; i++) {
+        pData = &mpArrayData[i];
+        if (pData->mEnemyId == enemyId) {
+            return pData;
+        }
+    }
+    return nullptr;
+}
+
 bool rSoundBossBgm::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
-    u32 magic = r.readU32();
-    u32 version = r.readU32();
-    if (magic != static_cast<u32>(NativeFileMagic) || version != static_cast<u32>(NativeVersion)) {
+    u32 magic;
+    u32 version;
+    nDDOIO::readData(r, magic);
+    nDDOIO::readData(r, version);
+    if (magic != NativeFileMagic || version != NativeVersion) {
         return false;
     }
-    u32 nArrayNum = r.readU32();
+    u32 nArrayNum;
+    nDDOIO::readData(r, nArrayNum);
     void* pArrayData = nullptr;
     if (nArrayNum != 0) {
-        pArrayData = MtMemoryAllocator::getAllocator(rSoundBossBgm::DTI)->memAlloc(sizeof(cSoundBossBgm) * nArrayNum, 16u);
+        pArrayData = getAllocator()->memAlloc(sizeof(cSoundBossBgm) * nArrayNum, 16u);
         for (u32 i = 0; i < nArrayNum; i++) {
-            cSoundBossBgm* pData = new (&static_cast<cSoundBossBgm*>(pArrayData)[i]) cSoundBossBgm();
+            cSoundBossBgm* pData = new (static_cast<cSoundBossBgm*>(pArrayData) + i) cSoundBossBgm();
             pData->load(r);
         }
     }
-    this->mpArrayData = static_cast<cSoundBossBgm*>(pArrayData);
-    this->mArrayDataNum = nArrayNum;
+    mpArrayData = static_cast<cSoundBossBgm*>(pArrayData);
+    mArrayDataNum = nArrayNum;
     return true;
 }
 
@@ -79,40 +106,16 @@ bool rSoundBossBgm::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rSoundBossBgm::getExt() const {
-    return "sbb";
-}
-
-rSoundBossBgm::cSoundBossBgm* rSoundBossBgm::getBossBgmInfo(u32 enemyId) {
-    u32 listNum = getListNum();
-    cSoundBossBgm* pData;
-    for (u32 i = 0; i < listNum; i++) {
-        pData = &mpArrayData[i];
-        if (pData->mEnemyId == enemyId) {
-            return pData;
-        }
-    }
-    return nullptr;
-}
-
-MtObject* rSoundBossBgm::MyDTI::newInstance() const {
-    return new (16u) rSoundBossBgm;
-}
-
 const MtDTI& rSoundBossBgm::cSoundBossBgm::getDTI() const {
     return rSoundBossBgm::cSoundBossBgm::DTI;
 }
 
-rSoundBossBgm::cSoundBossBgm::~cSoundBossBgm() {
+const MtDTI& rSoundBossBgm::getDTI() const {
+    return rSoundBossBgm::DTI;
 }
 
-void rSoundBossBgm::cSoundBossBgm::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mEnemyId", &mEnemyId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBgmNo", &mBgmNo, 0u, 0u);
-}
-
-MtObject* rSoundBossBgm::cSoundBossBgm::MyDTI::newInstance() const {
-    return new (16u) rSoundBossBgm::cSoundBossBgm;
+MT_CTSTR rSoundBossBgm::getExt() const {
+    return "sbb";
 }
 
 inline rSoundBossBgm::cSoundBossBgm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

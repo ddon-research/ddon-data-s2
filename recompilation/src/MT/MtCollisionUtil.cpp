@@ -21,8 +21,74 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtCollisionUtil::MtArrayEx::getDTI() const {
-    return MtCollisionUtil::MtArrayEx::DTI;
+MtObject* MtCollisionUtil::MtDtiObject::MyDTI::newInstance() const {
+    // workaround
+    void* t0 = MtMemoryAllocator::getAllocator(MtCollisionUtil::MtDtiObject::DTI)->memAlloc(sizeof(MtCollisionUtil::MtDtiObject), 16, MtCollisionUtil::MtDtiObject::DTI.getID());
+    return new(t0) MtCollisionUtil::MtDtiObject(nullptr);
+}
+
+MtCollisionUtil::MtDtiObject::MtDtiObject(const MtDTI* pDTI) {
+    mpRegistDTI = pDTI;
+}
+
+MtCollisionUtil::MtDtiObject::~MtDtiObject() {
+}
+
+MtUI* MtCollisionUtil::MtDtiObject::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
+}
+
+void MtCollisionUtil::MtDtiObject::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_STRING, "DtiName", reinterpret_cast<MT_MFUNC>(&::MtCollisionUtil::MtDtiObject::getRegistDTIName), reinterpret_cast<MT_MFUNC>(&::MtCollisionUtil::MtDtiObject::registDTIName), 1409u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "DtiID", reinterpret_cast<MT_MFUNC>(&::MtCollisionUtil::MtDtiObject::getRegistDTI_ID), reinterpret_cast<MT_MFUNC>(&::MtCollisionUtil::MtDtiObject::registDTI_ID), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+MT_CTSTR MtCollisionUtil::MtDtiObject::getRegistDTIName() const {
+    if (mpRegistDTI != nullptr) {
+        return mpRegistDTI->mName;
+    } else {
+        return "";
+    }
+}
+
+void MtCollisionUtil::MtDtiObject::registDTIName(MtString& NewDTIName) {
+    mpRegistDTI = ::MtDTI::from(NewDTIName.ptr(), ::MtDTI::mDTI);
+}
+
+u32 MtCollisionUtil::MtDtiObject::getRegistDTI_ID() const {
+    if (mpRegistDTI != nullptr) {
+        return mpRegistDTI->mID;
+    } else {
+        return 0;
+    }
+}
+
+void MtCollisionUtil::MtDtiObject::registDTI_ID(u32 NewDTI_ID) {
+    mpRegistDTI = ::MtDTI::from(NewDTI_ID);
+}
+
+const MtDTI* MtCollisionUtil::MtDtiObject::getRegistDTI() const {
+    return mpRegistDTI;
+}
+
+void MtCollisionUtil::MtDtiObject::registDTI(const MtDTI* pRegistDTI) {
+    mpRegistDTI = pRegistDTI;
+}
+
+MtObject* MtCollisionUtil::MtDtiSelecterIntermediate::MyDTI::newInstance() const {
+    return new (16u) ::MtCollisionUtil::MtDtiSelecterIntermediate;
+}
+
+MtObject* MtCollisionUtil::MtDtiSelecter::MyDTI::newInstance() const {
+    return new (16u) ::MtCollisionUtil::MtDtiSelecter;
+}
+
+void MtCollisionUtil::MtDtiSelecter::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtDtiSelecter::DTI)->memFree(p_addr);
+}
+
+MtObject* MtCollisionUtil::MtArrayEx::MyDTI::newInstance() const {
+    return new (16) MtCollisionUtil::MtArrayEx;
 }
 
 void* MtCollisionUtil::MtArrayEx::operator new(size_t sz, u32 align) {
@@ -143,6 +209,18 @@ void MtCollisionUtil::MtArrayEx::resize(u32 siz) {
     this->::MtArray::resize(siz);
 }
 
+MT_CTSTR MtCollisionUtil::MtArrayEx::getElementDtiName() {
+    if (mLength != 0) {
+        if ((*mpArray) != nullptr) {
+            return (*mpArray)->getDTI().mName;
+        }
+    }
+    return "";
+}
+
+void MtCollisionUtil::MtArrayEx::setDummyString(MtString) {
+}
+
 void MtCollisionUtil::MtArrayEx::setClass(MtObject* pObj, u32 index) {
     if (index < mBufsiz) {
         mpArray[index] = pObj;
@@ -157,102 +235,8 @@ MtObject* MtCollisionUtil::MtArrayEx::getClass(u32 index) {
     }
 }
 
-MT_CTSTR MtCollisionUtil::MtArrayEx::getElementDtiName() {
-    if (mLength != 0) {
-        if ((*mpArray) != nullptr) {
-            return (*mpArray)->getDTI().mName;
-        }
-    }
-    return "";
-}
-
-void MtCollisionUtil::MtArrayEx::setDummyString(MtString) {
-}
-
-MtObject* MtCollisionUtil::MtArrayEx::MyDTI::newInstance() const {
-    return new (16) MtCollisionUtil::MtArrayEx;
-}
-
-const MtDTI& MtCollisionUtil::MtDtiObject::getDTI() const {
-    return MtCollisionUtil::MtDtiObject::DTI;
-}
-
-MtCollisionUtil::MtDtiObject::MtDtiObject(const MtDTI* pDTI) {
-    mpRegistDTI = pDTI;
-}
-
-MtCollisionUtil::MtDtiObject::~MtDtiObject() {
-}
-
-MtUI* MtCollisionUtil::MtDtiObject::createUI(MtProperty& prop) {
-    return this->::MtObject::createUI(prop);
-}
-
-void MtCollisionUtil::MtDtiObject::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_STRING, "DtiName", reinterpret_cast<MT_MFUNC>(&::MtCollisionUtil::MtDtiObject::getRegistDTIName), reinterpret_cast<MT_MFUNC>(&::MtCollisionUtil::MtDtiObject::registDTIName), 1409u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "DtiID", reinterpret_cast<MT_MFUNC>(&::MtCollisionUtil::MtDtiObject::getRegistDTI_ID), reinterpret_cast<MT_MFUNC>(&::MtCollisionUtil::MtDtiObject::registDTI_ID), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-const MtDTI* MtCollisionUtil::MtDtiObject::getRegistDTI() const {
-    return mpRegistDTI;
-}
-
-void MtCollisionUtil::MtDtiObject::registDTI(const MtDTI* pRegistDTI) {
-    mpRegistDTI = pRegistDTI;
-}
-
-MT_CTSTR MtCollisionUtil::MtDtiObject::getRegistDTIName() const {
-    if (mpRegistDTI != nullptr) {
-        return mpRegistDTI->mName;
-    } else {
-        return "";
-    }
-}
-
-void MtCollisionUtil::MtDtiObject::registDTIName(MtString& NewDTIName) {
-    mpRegistDTI = ::MtDTI::from(NewDTIName.ptr(), ::MtDTI::mDTI);
-}
-
-u32 MtCollisionUtil::MtDtiObject::getRegistDTI_ID() const {
-    if (mpRegistDTI != nullptr) {
-        return mpRegistDTI->mID;
-    } else {
-        return 0;
-    }
-}
-
-void MtCollisionUtil::MtDtiObject::registDTI_ID(u32 NewDTI_ID) {
-    mpRegistDTI = ::MtDTI::from(NewDTI_ID);
-}
-
-MtObject* MtCollisionUtil::MtDtiObject::MyDTI::newInstance() const {
-    // workaround
-    void* t0 = MtMemoryAllocator::getAllocator(MtCollisionUtil::MtDtiObject::DTI)->memAlloc(sizeof(MtCollisionUtil::MtDtiObject), 16, MtCollisionUtil::MtDtiObject::DTI.getID());
-    return new(t0) MtCollisionUtil::MtDtiObject(nullptr);
-}
-
-const MtDTI& MtCollisionUtil::MtDtiSelecter::getDTI() const {
-    return MtCollisionUtil::MtDtiSelecter::DTI;
-}
-
-void MtCollisionUtil::MtDtiSelecter::operator delete(void* p_addr) {
-    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtDtiSelecter::DTI)->memFree(p_addr);
-}
-
-MtObject* MtCollisionUtil::MtDtiSelecter::MyDTI::newInstance() const {
-    return new (16u) ::MtCollisionUtil::MtDtiSelecter;
-}
-
-const MtDTI& MtCollisionUtil::MtDtiSelecterIntermediate::getDTI() const {
-    return MtCollisionUtil::MtDtiSelecterIntermediate::DTI;
-}
-
-MtObject* MtCollisionUtil::MtDtiSelecterIntermediate::MyDTI::newInstance() const {
-    return new (16u) ::MtCollisionUtil::MtDtiSelecterIntermediate;
-}
-
-const MtDTI& MtCollisionUtil::MtFuncBase::getDTI() const {
-    return MtCollisionUtil::MtFuncBase::DTI;
+MtObject* MtCollisionUtil::MtFuncBase::MyDTI::newInstance() const {
+    return new (16u) ::MtCollisionUtil::MtFuncBase;
 }
 
 void MtCollisionUtil::MtFuncBase::createProperty(MtPropertyList& s) {
@@ -268,8 +252,24 @@ void MtCollisionUtil::MtFuncBase::setNameForIO(MtString& str) {
     setName(str);
 }
 
-MtObject* MtCollisionUtil::MtFuncBase::MyDTI::newInstance() const {
-    return new (16u) ::MtCollisionUtil::MtFuncBase;
+const MtDTI& MtCollisionUtil::MtDtiObject::getDTI() const {
+    return MtCollisionUtil::MtDtiObject::DTI;
+}
+
+const MtDTI& MtCollisionUtil::MtArrayEx::getDTI() const {
+    return MtCollisionUtil::MtArrayEx::DTI;
+}
+
+const MtDTI& MtCollisionUtil::MtFuncBase::getDTI() const {
+    return MtCollisionUtil::MtFuncBase::DTI;
+}
+
+const MtDTI& MtCollisionUtil::MtDtiSelecter::getDTI() const {
+    return MtCollisionUtil::MtDtiSelecter::DTI;
+}
+
+const MtDTI& MtCollisionUtil::MtDtiSelecterIntermediate::getDTI() const {
+    return MtCollisionUtil::MtDtiSelecterIntermediate::DTI;
 }
 
 inline MtCollisionUtil::MtDtiObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

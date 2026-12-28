@@ -368,9 +368,12 @@ inline rSoundRequest* cpErosionSuperEnemy::getErosionSuperSoundRes() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
+#include "cpHpDamageCtrl.h"
 #include "cpObjCollision.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
+#include "../../XFramework/sSound.h"
+#include "sSoundExt.h"
 #include "uCharacter.h"
 #include "uEnemy.h"
 
@@ -380,6 +383,111 @@ inline bool cTentacleInfo::isTentacleActive() const {
 
 inline void cTentacleInfo::setOwner(uEnemy* pEnemy) {
     this->mpEnemy = pEnemy;
+}
+
+inline void cpErosionEnemy::changeErosionLevelEffect(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    if (mpEnemy->mpEffectStatusManager == nullptr) {
+        return;
+    }
+    if (getLinpunEvpIndex() == -1) {
+        return;
+    }
+    bool isEffect = true;
+    u64 syncBit = 0x200000ul;
+    sEffectExt::EFC_END_TYPE endType = sEffectExt::EFC_END_TYPE_FINISH;
+    u32 epvElement = 0;
+    s32 jointNo = 1;
+    MtVector3 offset(MtVector3::Zero);
+    switch (level) {
+    case nErosionEnemyBase::EROSION_LEVEL_1:
+        syncBit = 0x200000ul; epvElement = 0; break;
+    case nErosionEnemyBase::EROSION_LEVEL_2:
+        syncBit = 0x400000ul; epvElement = 1; break;
+    case nErosionEnemyBase::EROSION_LEVEL_3:
+        syncBit = 0x800000ul; epvElement = 2; break;
+    case nErosionEnemyBase::EROSION_LEVEL_4:
+        syncBit = 0x1000000ul; epvElement = 3; break;
+    default:
+        isEffect = false; break;
+    }
+    if (isEffect) {
+        reqSetSynchronizeEffect(syncBit, endType, getLinpunEvpIndex(), epvElement, jointNo, offset);
+        reqOnSyncFlag(syncBit);
+    }
+}
+
+inline void cpErosionEnemy::changeErosionLevelSound(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    if (oldLevel == nErosionEnemyBase::EROSION_LEVEL_NONE && level != nErosionEnemyBase::EROSION_LEVEL_NONE) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 0x168, mpEnemy, mpEnemy, 1);
+    }
+    if (oldLevel != nErosionEnemyBase::EROSION_LEVEL_NONE && level == nErosionEnemyBase::EROSION_LEVEL_NONE) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 0x1f9, mpEnemy, mpEnemy, 1);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(getErosionSoundRes(), 0x1fb, mpEnemy, mpEnemy, 1);
+    }
+}
+
+inline void cpErosionEnemy::changeErosionLevelTimer(nErosionEnemyBase::EROSION_LEVEL level, nErosionEnemyBase::EROSION_LEVEL oldLevel, bool initSet) {
+    if (mpErosionInfoRes == nullptr) {
+        return;
+    }
+    bool isRegenerateUpdate = true;
+    if (mErosionRealLevelMax == level) {
+        changeErosionTimerState(nErosionEnemy::EROSION_TIMER_STATE_MAX);
+        isRegenerateUpdate = false;
+    }
+    s32 dataNum = mpErosionInfoRes->getDataNum();
+    if (dataNum <= static_cast<s32>(mErosionProgression)) {
+        return;
+    }
+    const cErosionInfoRes* pData = mpErosionInfoRes->getData(mErosionProgression);
+    if (pData == nullptr) {
+        return;
+    }
+    if (isRegenerateUpdate) {
+        changeErosionTimerState(nErosionEnemy::EROSION_TIMER_STATE_WAIT);
+        mErosionRegenerateTimer = pData->getRegenerateTimer(level);
+    }
+    if (level != nErosionEnemyBase::EROSION_LEVEL_NONE) {
+        mErosionCancelTime = pData->getCancelTimer(level);
+    } else {
+        mErosionCancelTime = 0.0f;
+    }
+}
+
+inline void cpErosionEnemy::changeErosionTimerState(nErosionEnemy::EROSION_TIMER_STATE state) {
+    mErosionTimerState = state;
+}
+
+inline void cpErosionEnemy::registErosionRegion(const cErosionRegionRes& data, u32 index) {
+    mErosionRegionArray[index].setErosionRes(data);
+    u32 length = mpEnemy->getHpDamageCtrlPtr()->getParentRegionNum();
+    for (u32 j = 0; j < length; j++) {
+        const cParentRegionStatus* pRegion = mpEnemy->getHpDamageCtrlPtr()->getParentRegion(j);
+        if (pRegion != nullptr) {
+            if (pRegion->getRegionCategory() == data.getRegionCategory()) {
+                mErosionRegionArray[index].setParentRegionNo(static_cast<nRegionStatus::P_REGION_TYPE>(pRegion->getNo()));
+            }
+        }
+    }
+    mErosionRegionNum++;
+}
+
+inline s32 cpErosionEnemy::stRegenerateOrder::getIndex() const {
+    return mRegionIndex;
+}
+
+inline nRegionStatus::REGION_REGENERATE_PRIORITY cpErosionEnemy::stRegenerateOrder::getPriority() const {
+    return mPriority;
+}
+
+inline void cpErosionEnemy::stRegenerateOrder::setInfo(s32 index, nRegionStatus::REGION_REGENERATE_PRIORITY priority) {
+    mRegionIndex = index;
+    mPriority = priority;
+    mIsSeted = true;
+}
+
+inline void cpErosionEnemy::stRegenerateOrder::setInfo(const cpErosionEnemy::stRegenerateOrder& src) {
+    setInfo(src.mRegionIndex, src.mPriority);
 }
 
 inline cpErosionEnemy::stRegenerateOrder::stRegenerateOrder() : mRegionIndex(0), mPriority(static_cast<nRegionStatus::REGION_REGENERATE_PRIORITY>(10)), mIsSeted(false) {

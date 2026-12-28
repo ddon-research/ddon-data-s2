@@ -697,6 +697,53 @@ inline cAIWayPathTrace::cAIWayPathTrace() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+#include <float.h>
+inline cAIFieldPathTrace::cAIFieldPathTrace() {
+    mpField = nullptr;
+    mWorldOffset = MtVector3::Zero;
+    mEnableWorldOffset = false;
+    mReload = 0;
+}
+
+inline MtAllocator* cAIFieldPathTrace::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIFieldPathTrace::DTI);
+}
+
+inline cAIFieldPathTrace::FieldTracePoint::FieldTracePoint() {
+    mParent = 0;
+    mPlace = 0;
+}
+
+inline MtAllocator* cAIFieldPathTrace::FieldTracePoint::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIFieldPathTrace::FieldTracePoint::DTI);
+}
+
+inline MtAllocator* cAINavMultiPathTrace::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAINavMultiPathTrace::DTI);
+}
+
+inline cAINavMultiPathTrace::MultiTracePoint::MultiTracePoint() {
+    mPartsIndex = 0;
+    mAttribute = 0;
+}
+
+inline MtAllocator* cAINavMultiPathTrace::MultiTracePoint::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAINavMultiPathTrace::MultiTracePoint::DTI);
+}
+
+inline cAISvPathFinding* cAIPathTrace::getPathFinding() {
+    return this->mpPath;
+}
+
+inline void cAIPathTrace::setLinkEvaluationFunc(cAIPathTrace::LINK_CALLBACK func, MtObject* obj) {
+    mpLinkCallback = func;
+    mpLCOwner = obj;
+}
+
 inline void cAIFieldPathTrace::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIFieldPathTrace::DTI)->memFree(p_addr);
 }

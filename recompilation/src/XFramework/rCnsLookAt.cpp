@@ -12,15 +12,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsLookAt::getDTI() const {
-    return rCnsLookAt::DTI;
+inline rCnsLookAt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsLookAt::MyDTI rCnsLookAt::DTI("rCnsLookAt", &::rConstraint::DTI, 136ul, 0u, 0u);
+
+MtObject* rCnsLookAt::MyDTI::newInstance() const {
+    return new (16u) rCnsLookAt;
 }
 
 rCnsLookAt::~rCnsLookAt() {
-}
-
-MT_CTSTR rCnsLookAt::getExt() const {
-    return "lat";
 }
 
 void rCnsLookAt::createProperty(MtPropertyList& s) {
@@ -61,11 +61,11 @@ void rCnsLookAt::clear() {
     mData.targetPos.x = 0.0f;
 }
 
-inline rCnsLookAt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCnsLookAt::getDTI() const {
+    return rCnsLookAt::DTI;
+}
 
-rCnsLookAt::MyDTI rCnsLookAt::DTI("rCnsLookAt", &::rConstraint::DTI, 136ul, 0u, 0u);
-
-MtObject* rCnsLookAt::MyDTI::newInstance() const {
-    return new (16u) rCnsLookAt;
+MT_CTSTR rCnsLookAt::getExt() const {
+    return "lat";
 }
 

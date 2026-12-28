@@ -141,12 +141,35 @@ inline nCaplink::UserProfileContentListGetReqCtx::UserProfileContentListGetReqCt
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
 
 __attribute__((used)) inline void nCaplink::UserProfileContentListGetAns::init() {
     nCaplink::ContextListener::init();
     mUserContentTagInfoTbl.setAutoDelete(true);
     mUserContentTagInfoTbl.deleteAll(true);
     mTotal = 0;
+}
+
+inline void nCaplink::UserProfileContentListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline void nCaplink::UserProfileContentListGetAns::setUserContentTagInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cUserContentInfo* info = new (16u) nCaplink::cUserContentInfo(*static_cast<nCaplink::cUserContentInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mUserContentTagInfoTbl.add(info);
+        }
+    }
+}
+
+inline nCaplink::UserProfileContentListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::UserProfileContentListGetReqCtx::JsonParser::setParent(nCaplink::UserProfileContentListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
 }
 
 inline void nCaplink::UserProfileContentListGetReqCtx::operator delete(void* p_addr) {

@@ -14,291 +14,196 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtCipherStream::getDTI() const {
-    return MtCipherStream::DTI;
+MtMemoryCachedStream* MtClipboardStream::mMCStream;
+
+MtObject* MtStream::MyDTI::newInstance() const {
+    return new (16u) MtStream;
 }
 
-MtCipherStream::~MtCipherStream() {
-    if (mpStream != nullptr) {
-        this->MtCipherStream::flush();
-        mpStream->close();
-    }
-    if (mpBuffer != nullptr) {
-        MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mpBuffer));
-        mpBuffer = nullptr;
-    }
-    mCurrentPos = 0;
-    mEndPos = 0;
-    mWindowPos = 0;
+void* MtStream::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(MtStream::DTI)->memAlloc(sz, align, MtStream::DTI.mID);
 }
 
-bool MtCipherStream::isReadable() {
-    if ((mMode & 1u) != 0) {
-        if ((mpStream != nullptr) && mpStream->isReadable()) {
+void MtStream::operator delete(void* p_addr) {
+    MtMemoryAllocator::getAllocator(MtStream::DTI)->memFree(p_addr);
+}
+
+void MtStream::skip(u32 size) {
+    s32 ssize = size;
+    if (ssize <= 0) {
+        return;
+    }
+    if (isSeekable()) {
+        seek(ssize, ORG_CURRENT);
+        return;
+    }
+    u32 temp[256];
+    while (ssize > 0) {
+        read(temp, ssize > sizeof(temp) ? sizeof(temp) : ssize);
+        ssize -= sizeof(temp);
+    }
+}
+
+MtObject* MtFileStream::MyDTI::newInstance() const {
+    return new (16u) MtFileStream;
+}
+
+void* MtFileStream::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(MtFileStream::DTI)->memAlloc(sz, align, MtFileStream::DTI.mID);
+}
+
+void* MtFileStream::operator new[](size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(MtFileStream::DTI)->memAlloc(sz, align, MtFileStream::DTI.mID);
+}
+
+void MtFileStream::operator delete[](void* p_addr) {
+    MtMemoryAllocator::getAllocator(MtFileStream::DTI)->memFree(p_addr);
+}
+
+MtFileStream::MtFileStream() {
+    mpFile = nullptr;
+}
+
+MtFileStream::MtFileStream(MtFile& file) {
+    mpFile = &file;
+}
+
+MtFileStream::~MtFileStream() {
+}
+
+void MtFileStream::open(MtFile& file) {
+    mpFile = &file;
+}
+
+bool MtFileStream::isReadable() {
+    if (mpFile != nullptr) {
+        return mpFile->isReadable();
+    } else {
+        return false;
+    }
+}
+
+u32 MtFileStream::readAsync(void* buf, u32 bufsize) {
+    if (mpFile != nullptr) {
+        return mpFile->readAsync(buf, bufsize);
+    } else {
+        return 0;
+    }
+}
+
+void MtFileStream::readWait() {
+    if (mpFile == nullptr) {
+        return;
+    }
+    mpFile->readWait();
+}
+
+bool MtFileStream::isAsyncReading() const {
+    if (mpFile != nullptr) {
+        return mpFile->isAsyncReading();
+    } else {
+        return false;
+    }
+}
+
+bool MtFileStream::isAsyncReadable() {
+    if (mpFile != nullptr) {
+        return mpFile->isAsyncReadable();
+    } else {
+        return false;
+    }
+}
+
+bool MtFileStream::isWritable() {
+    if (mpFile != nullptr) {
+        return mpFile->isWritable();
+    } else {
+        return false;
+    }
+}
+
+bool MtFileStream::isSeekable() {
+    if (mpFile != nullptr) {
+        if (!mpFile->isReadable()) {
+            return mpFile->isWritable();
+        } else {
             return true;
         }
+    } else {
+        return false;
     }
-    return false;
 }
 
-bool MtCipherStream::isWritable() {
-    if ((mMode & 2u) != 0) {
-        if ((mpStream != nullptr) && mpStream->isWritable()) {
-            return true;
-        }
+u32 MtFileStream::getPosition() {
+    if (mpFile != nullptr) {
+        return mpFile->getPosition();
+    } else {
+        return 0;
     }
-    return false;
 }
 
-bool MtCipherStream::isSeekable() {
-    if ((mpStream != nullptr) && mpStream->isSeekable()) {
-        return true;
-    }
-    return false;
-}
-
-bool MtCipherStream::isAsyncReadable() {
-    return false;
-}
-
-u32 MtCipherStream::getPosition() {
-    return mCurrentPos;
-}
-
-void MtCipherStream::close() {
-    if (mpStream != nullptr) {
-        flush();
-        mpStream->close();
-    }
-    if (mpBuffer != nullptr) {
-        MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mpBuffer));
-        mpBuffer = nullptr;
-    }
-    mCurrentPos = 0;
-    mEndPos = 0;
-    mWindowPos = 0;
-}
-
-void MtCipherStream::flush() {
-    // Approximate from the ELF
-    if (!isWritable()) {
+void MtFileStream::close() {
+    if (mpFile == nullptr) {
         return;
     }
-    if (mpStream == nullptr) {
-        return;
+    mpFile->close();
+    mpFile = nullptr;
+}
+
+void MtFileStream::flush() {
+}
+
+u32 MtFileStream::read(void* buf, u32 bufsiz) {
+    if (mpFile != nullptr) {
+        if (isReadable()) {
+            return mpFile->read(buf, bufsiz);
+        }
     }
-    if (mWindowPos < mEndPos) {
-        if ((((mWindowPos + mWindowSize) < mEndPos) ? mWindowSize : (mEndPos - mWindowPos)) != 0) {
-            if (mpBuffer != nullptr) {
-                u32 encrypted_size = mCipher.encryptBF(mpBuffer, mpBuffer, ((mWindowPos + mWindowSize) < mEndPos) ? mWindowSize : (mEndPos - mWindowPos));
-                mpStream->write(static_cast<const void*>(mpBuffer), encrypted_size);
-                if (mpBuffer != nullptr) {
-                    MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mpBuffer));
-                    mpBuffer = nullptr;
-                    mpStream->flush();
-                    u32 t0 = mpStream->getPosition();
-                    mCurrentPos = t0;
-                    mWindowPos = mCurrentPos;
-                    mCipher.initializeBF();
-                } else {
-                    mpStream->flush();
-                    u32 t0 = mpStream->getPosition();
-                    mCurrentPos = t0;
-                    mWindowPos = mCurrentPos;
-                    mCipher.initializeBF();
-                }
+    return 0;
+}
+
+u32 MtFileStream::write(const void* buf, u32 bufsiz) {
+    if (mpFile != nullptr) {
+        if (isWritable()) {
+            return mpFile->write(buf, bufsiz);
+        }
+    }
+    return 0;
+}
+
+void MtFileStream::setLength(u32) {
+}
+
+u32 MtFileStream::getLength() {
+    if (mpFile != nullptr) {
+        return mpFile->length();
+    } else {
+        return 0;
+    }
+}
+
+u32 MtFileStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
+    if (mpFile != nullptr) {
+        if (origin != ORG_END) {
+            if (origin == ORG_CURRENT) {
+                return mpFile->seek(offset, MtFile::SEEKBASE_CUR);
             } else {
-                if (mpBuffer != nullptr) {
-                    MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mpBuffer));
-                    mpBuffer = nullptr;
-                    mpStream->flush();
-                    u32 t0 = mpStream->getPosition();
-                    mCurrentPos = t0;
-                    mWindowPos = mCurrentPos;
-                    mCipher.initializeBF();
+                if (origin == ORG_BEGIN) {
+                    return mpFile->seek(offset, MtFile::SEEKBASE_SET);
                 } else {
-                    mpStream->flush();
-                    u32 t0 = mpStream->getPosition();
-                    mCurrentPos = t0;
-                    mWindowPos = mCurrentPos;
-                    mCipher.initializeBF();
+                    return 0;
                 }
             }
         } else {
-            if (mpBuffer != nullptr) {
-                MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mpBuffer));
-                mpBuffer = nullptr;
-                mpStream->flush();
-                u32 t0 = mpStream->getPosition();
-                mCurrentPos = t0;
-                mWindowPos = mCurrentPos;
-                mCipher.initializeBF();
-            } else {
-                mpStream->flush();
-                u32 t0 = mpStream->getPosition();
-                mCurrentPos = t0;
-                mWindowPos = mCurrentPos;
-                mCipher.initializeBF();
-            }
+            return mpFile->seek(offset, MtFile::SEEKBASE_END);
         }
     } else {
-        if (mpBuffer != nullptr) {
-            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mpBuffer));
-            mpBuffer = nullptr;
-            mpStream->flush();
-            u32 t0 = mpStream->getPosition();
-            mCurrentPos = t0;
-            mWindowPos = mCurrentPos;
-            mCipher.initializeBF();
-        } else {
-            mpStream->flush();
-            u32 t0 = mpStream->getPosition();
-            mCurrentPos = t0;
-            mWindowPos = mCurrentPos;
-            mCipher.initializeBF();
-        }
+        return 0;
     }
 }
 
-u32 MtCipherStream::read(void* buf, u32 bufsize) {
-    // Approximate from the ELF
-    u32 v2_0;
-    if (!isReadable()) {
-        v2_0 = 0;
-    } else {
-        if (mpStream == nullptr) {
-            v2_0 = 0;
-        } else {
-            if (mpBuffer == nullptr) {
-                void* t0 = MtMemory::mpAllocatorType[7]->memAlloc(mWindowSize, 16u);
-                mpBuffer = static_cast<u8*>(t0);
-                u32 t1 = mpStream->read(t0, mWindowSize);
-                mCipher.decryptBF(mpBuffer, mpBuffer, t1);
-            }
-            u32 v1_0;
-            u32 v1_4;
-            u32 v1_11;
-            void* v1_12;
-            if ((mCurrentPos + ((mEndPos < (bufsize + mCurrentPos)) ? (mEndPos - mCurrentPos) : bufsize)) < (mWindowPos + mWindowSize)) {
-                v1_0 = mWindowPos;
-                v1_4 = mCurrentPos;
-                v1_11 = (mEndPos < (bufsize + mCurrentPos)) ? (mEndPos - mCurrentPos) : bufsize;
-                v1_12 = buf;
-            } else {
-                u32 v0_0 = mWindowPos;
-                u32 v0_3 = mWindowSize;
-                u32 v0_4 = mCurrentPos;
-                u32 v0_10 = (mEndPos < (bufsize + mCurrentPos)) ? (mEndPos - mCurrentPos) : bufsize;
-                for (void* v0_11 = buf;;) {
-                    memcpy(v0_11, static_cast<const void*>(&mpBuffer[v0_4 - v0_0]), ((v0_0 * 1u) + v0_3) - v0_4);
-                    mCurrentPos = ((v0_0 + v0_3) - v0_4) + mCurrentPos;
-                    mWindowPos = mWindowSize + mWindowPos;
-                    u32 t2 = mpStream->read(static_cast<void*>(mpBuffer), mWindowSize);
-                    mCipher.decryptBF(mpBuffer, mpBuffer, t2);
-                    if (((((v0_4 - v0_0) - v0_3) + v0_10) + mCurrentPos) >= (mWindowPos + mWindowSize)) {
-                        v0_10 = (((v0_4 * 1u) - v0_0) - v0_3) + v0_10;
-                        v0_11 = static_cast<char*>(v0_11) + (((v0_0 * 1u) + v0_3) - v0_4);
-                        v0_0 = mWindowPos;
-                        v0_3 = mWindowSize;
-                        v0_4 = mCurrentPos;
-                    } else {
-                        v1_0 = mWindowPos;
-                        v1_4 = mCurrentPos;
-                        v1_11 = (((v0_4 * 1u) - v0_0) - v0_3) + v0_10;
-                        v1_12 = static_cast<char*>(v0_11) + (((v0_0 * 1u) + v0_3) - v0_4);
-                        break;
-                    }
-                }
-            }
-            if (v1_11 != 0) {
-                memcpy(v1_12, static_cast<const void*>(&mpBuffer[v1_4 - v1_0]), v1_11);
-                mCurrentPos = v1_11 + mCurrentPos;
-            }
-            v2_0 = (mEndPos < (bufsize + mCurrentPos)) ? (mEndPos - mCurrentPos) : bufsize;
-        }
-    }
-    return v2_0;
-}
-
-u32 MtCipherStream::readAsync(void* buf, u32 bufsize) {
-    return read(buf, bufsize);
-}
-
-void MtCipherStream::readWait() {
-}
-
-__attribute__((weak)) u32 MtCipherStream::write(const void* buf, u32 bufsize) {
-    DDON_STUB("MtCipherStream::write")
-    return {};
-}
-
-void MtCipherStream::setLength(u32 length) {
-    if (length < mEndPos) {
-        mEndPos = length;
-        if (mpStream != nullptr) {
-            mpStream->setLength(length);
-        }
-    } else {
-        if (mpStream != nullptr) {
-            mpStream->setLength(mEndPos);
-        }
-    }
-}
-
-u32 MtCipherStream::getLength() {
-    return mEndPos;
-}
-
-__attribute__((weak)) u32 MtCipherStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
-    DDON_STUB("MtCipherStream::seek")
-    return {};
-}
-
-void MtCipherStream::skip(u32 size) {
-    // Approximate from the ELF
-    if (mpStream == nullptr) {
-        return;
-    }
-    u32 t0 = mCurrentPos;
-    if ((mWindowSize + mWindowPos) < (size + t0)) {
-        if (mMode == 2) {
-            flush();
-            u32 t1 = mWindowSize;
-            mWindowPos = (size + t0) - ((size + t0) % t1);
-            MtStream* t2 = mpStream;
-            t2->skip(((size + t0) - t2->getPosition()) - ((size + t0) % t1));
-        } else {
-            if (mMode == 1) {
-                if (mpBuffer != nullptr) {
-                    MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mpBuffer));
-                    mpBuffer = nullptr;
-                    u32 t1 = mWindowSize;
-                    mWindowPos = (size + t0) - ((size + t0) % t1);
-                    MtStream* t2 = mpStream;
-                    t2->skip(((size + t0) - t2->getPosition()) - ((size + t0) % t1));
-                } else {
-                    u32 t1 = mWindowSize;
-                    mWindowPos = (size + t0) - ((size + t0) % t1);
-                    MtStream* t2 = mpStream;
-                    t2->skip(((size + t0) - t2->getPosition()) - ((size + t0) % t1));
-                }
-            } else {
-                u32 t1 = mWindowSize;
-                mWindowPos = (size + t0) - ((size + t0) % t1);
-                MtStream* t2 = mpStream;
-                t2->skip(((size + t0) - t2->getPosition()) - ((size + t0) % t1));
-            }
-        }
-    }
-    mCurrentPos = size + t0;
-}
-
-MtObject* MtCipherStream::MyDTI::newInstance() const {
-    return new (16u) MtCipherStream;
-}
-
-const MtDTI& MtClipboardStream::getDTI() const {
-    return MtClipboardStream::DTI;
+MtObject* MtClipboardStream::MyDTI::newInstance() const {
+    return new (16u) MtClipboardStream;
 }
 
 MtClipboardStream::~MtClipboardStream() {
@@ -356,354 +261,8 @@ u32 MtClipboardStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
     return (MtClipboardStream::mMCStream)->seek(offset, origin);
 }
 
-MtMemoryCachedStream* MtClipboardStream::mMCStream;
-
-MtObject* MtClipboardStream::MyDTI::newInstance() const {
-    return new (16u) MtClipboardStream;
-}
-
-const MtDTI& MtFileStream::getDTI() const {
-    return MtFileStream::DTI;
-}
-
-void* MtFileStream::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(MtFileStream::DTI)->memAlloc(sz, align, MtFileStream::DTI.mID);
-}
-
-void* MtFileStream::operator new[](size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(MtFileStream::DTI)->memAlloc(sz, align, MtFileStream::DTI.mID);
-}
-
-void MtFileStream::operator delete[](void* p_addr) {
-    MtMemoryAllocator::getAllocator(MtFileStream::DTI)->memFree(p_addr);
-}
-
-MtFileStream::MtFileStream() {
-    mpFile = nullptr;
-}
-
-MtFileStream::MtFileStream(MtFile& file) {
-    mpFile = &file;
-}
-
-MtFileStream::~MtFileStream() {
-}
-
-void MtFileStream::open(MtFile& file) {
-    mpFile = &file;
-}
-
-bool MtFileStream::isReadable() {
-    if (mpFile != nullptr) {
-        return mpFile->isReadable();
-    } else {
-        return false;
-    }
-}
-
-bool MtFileStream::isWritable() {
-    if (mpFile != nullptr) {
-        return mpFile->isWritable();
-    } else {
-        return false;
-    }
-}
-
-bool MtFileStream::isSeekable() {
-    if (mpFile != nullptr) {
-        if (!mpFile->isReadable()) {
-            return mpFile->isWritable();
-        } else {
-            return true;
-        }
-    } else {
-        return false;
-    }
-}
-
-bool MtFileStream::isAsyncReadable() {
-    if (mpFile != nullptr) {
-        return mpFile->isAsyncReadable();
-    } else {
-        return false;
-    }
-}
-
-u32 MtFileStream::getPosition() {
-    if (mpFile != nullptr) {
-        return mpFile->getPosition();
-    } else {
-        return 0;
-    }
-}
-
-void MtFileStream::close() {
-    if (mpFile == nullptr) {
-        return;
-    }
-    mpFile->close();
-    mpFile = nullptr;
-}
-
-void MtFileStream::flush() {
-}
-
-u32 MtFileStream::read(void* buf, u32 bufsiz) {
-    if (mpFile != nullptr) {
-        if (isReadable()) {
-            return mpFile->read(buf, bufsiz);
-        }
-    }
-    return 0;
-}
-
-u32 MtFileStream::readAsync(void* buf, u32 bufsize) {
-    if (mpFile != nullptr) {
-        return mpFile->readAsync(buf, bufsize);
-    } else {
-        return 0;
-    }
-}
-
-void MtFileStream::readWait() {
-    if (mpFile == nullptr) {
-        return;
-    }
-    mpFile->readWait();
-}
-
-bool MtFileStream::isAsyncReading() const {
-    if (mpFile != nullptr) {
-        return mpFile->isAsyncReading();
-    } else {
-        return false;
-    }
-}
-
-u32 MtFileStream::write(const void* buf, u32 bufsiz) {
-    if (mpFile != nullptr) {
-        if (isWritable()) {
-            return mpFile->write(buf, bufsiz);
-        }
-    }
-    return 0;
-}
-
-void MtFileStream::setLength(u32) {
-}
-
-u32 MtFileStream::getLength() {
-    if (mpFile != nullptr) {
-        return mpFile->length();
-    } else {
-        return 0;
-    }
-}
-
-u32 MtFileStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
-    if (mpFile != nullptr) {
-        if (origin != ORG_END) {
-            if (origin == ORG_CURRENT) {
-                return mpFile->seek(offset, MtFile::SEEKBASE_CUR);
-            } else {
-                if (origin == ORG_BEGIN) {
-                    return mpFile->seek(offset, MtFile::SEEKBASE_SET);
-                } else {
-                    return 0;
-                }
-            }
-        } else {
-            return mpFile->seek(offset, MtFile::SEEKBASE_END);
-        }
-    } else {
-        return 0;
-    }
-}
-
-MtObject* MtFileStream::MyDTI::newInstance() const {
-    return new (16u) MtFileStream;
-}
-
-const MtDTI& MtMemoryCachedStream::getDTI() const {
-    return MtMemoryCachedStream::DTI;
-}
-
-MtMemoryCachedStream::~MtMemoryCachedStream() {
-    this->MtMemoryCachedStream::flush();
-    MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mBuffer));
-    if (mpFile != nullptr) {
-        delete mpFile;
-    }
-    mBuffer = nullptr;
-    mSeekPt = 0;
-    mWindowPos = 0;
-    mEndPos = 0;
-}
-
-bool MtMemoryCachedStream::isReadable() {
-    if (mpFile != nullptr) {
-        return mpFile->isReadable();
-    } else {
-        return true;
-    }
-}
-
-bool MtMemoryCachedStream::isWritable() {
-    if (mpFile != nullptr) {
-        return mpFile->isWritable();
-    } else {
-        return true;
-    }
-}
-
-bool MtMemoryCachedStream::isSeekable() {
-    if (mpFile != nullptr) {
-        return mpFile->isReadable();
-    } else {
-        return true;
-    }
-}
-
-u32 MtMemoryCachedStream::getPosition() {
-    return mSeekPt;
-}
-
-void MtMemoryCachedStream::close() {
-    flush();
-    MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mBuffer));
-    if (mpFile != nullptr) {
-        delete mpFile;
-    }
-    mBuffer = nullptr;
-    mSeekPt = 0;
-    mWindowPos = 0;
-    mEndPos = 0;
-}
-
-__attribute__((weak)) void MtMemoryCachedStream::flush() {
-    DDON_STUB("MtMemoryCachedStream::flush")
-    /* stub */
-}
-
-u32 MtMemoryCachedStream::read(void* ptr, u32 bytes) {
-    // Approximate from the ELF
-    u32 v2_0;
-    if (!isReadable()) {
-        v2_0 = 0;
-    } else {
-        if (mBuffer == nullptr) {
-            v2_0 = 0;
-        } else {
-            u32 remains;
-            u32 v1_0;
-            u32 v1_4;
-            void* v1_10;
-            u32 v1_11;
-            if ((mSeekPt + ((mEndPos < (bytes + mSeekPt)) ? (mEndPos - mSeekPt) : bytes)) >= (mLength + mWindowPos)) {
-                u32 v0_0 = mWindowPos;
-                u8* v0_1 = mBuffer;
-                u32 v0_3 = mLength;
-                u32 v0_4 = mSeekPt;
-                void* v0_10 = ptr;
-                u32 v0_11 = (mEndPos < (bytes + mSeekPt)) ? (mEndPos - mSeekPt) : bytes;
-                remains = (mEndPos < (bytes + mSeekPt)) ? (mEndPos - mSeekPt) : bytes;
-                for (;;) {
-                    memcpy(v0_10, static_cast<const void*>(&v0_1[v0_4 - v0_0]), ((v0_0 * 1u) + v0_3) - v0_4);
-                    seek(static_cast<s32>((v0_0 + v0_3) - v0_4), ORG_CURRENT);
-                    if (((((v0_4 - v0_0) - v0_3) + v0_11) + mSeekPt) < (mLength + mWindowPos)) {
-                        v1_0 = mWindowPos;
-                        v1_4 = mSeekPt;
-                        v1_10 = static_cast<char*>(v0_10) + (((v0_0 * 1u) + v0_3) - v0_4);
-                        v1_11 = (((v0_4 * 1u) - v0_0) - v0_3) + v0_11;
-                        break;
-                    } else {
-                        v0_1 = mBuffer;
-                        v0_10 = static_cast<char*>(v0_10) + (((v0_0 * 1u) + v0_3) - v0_4);
-                        v0_11 = (((v0_4 * 1u) - v0_0) - v0_3) + v0_11;
-                        v0_0 = mWindowPos;
-                        v0_3 = mLength;
-                        v0_4 = mSeekPt;
-                    }
-                }
-            } else {
-                v1_0 = mWindowPos;
-                v1_4 = mSeekPt;
-                v1_10 = ptr;
-                v1_11 = (mEndPos < (bytes + mSeekPt)) ? (mEndPos - mSeekPt) : bytes;
-                remains = (mEndPos < (bytes + mSeekPt)) ? (mEndPos - mSeekPt) : bytes;
-            }
-            if (v1_11 != 0) {
-                memcpy(v1_10, static_cast<const void*>(&mBuffer[v1_4 - v1_0]), v1_11);
-                seek(static_cast<s32>(v1_11), ORG_CURRENT);
-            }
-            v2_0 = remains;
-        }
-    }
-    return v2_0;
-}
-
-u32 MtMemoryCachedStream::write(const void* ptr, u32 bytes) {
-    // Approximate from the ELF
-    u32 v2_0;
-    if (!isWritable()) {
-        v2_0 = 0;
-    } else {
-        if (mBuffer == nullptr) {
-            mBuffer = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(mLength, 16u));
-            seek(0, ORG_CURRENT);
-        }
-        u32 v0_0 = mWindowPos;
-        u32 v0_1 = bytes + mSeekPt;
-        u32 v0_2 = mLength + mWindowPos;
-        u32 v0_3 = mLength;
-        u32 v0_5 = mSeekPt;
-        u32 v0_10 = bytes;
-        const void* v0_11 = ptr;
-        for (;;) {
-            if (v0_1 < v0_2) {
-                break;
-            } else {
-                memcpy(static_cast<void*>(&mBuffer[v0_5 - v0_0]), v0_11, ((v0_0 * 1u) + v0_3) - v0_5);
-                mEndPos = (mEndPos < (((v0_0 + v0_3) - v0_5) + mSeekPt)) ? (((v0_0 + v0_3) - v0_5) + mSeekPt) : mEndPos;
-                seek(static_cast<s32>((v0_0 + v0_3) - v0_5), ORG_CURRENT);
-                v0_1 = (((v0_5 - v0_0) - v0_3) + v0_10) + mSeekPt;
-                v0_2 = mLength + mWindowPos;
-                v0_10 = (((v0_5 * 1u) - v0_0) - v0_3) + v0_10;
-                v0_11 = static_cast<const char*>(v0_11) + (((v0_0 * 1u) + v0_3) - v0_5);
-                v0_0 = mWindowPos;
-                v0_3 = mLength;
-                v0_5 = mSeekPt;
-            }
-        }
-        if (v0_10 != 0) {
-            memcpy(static_cast<void*>(&mBuffer[v0_5 - v0_0]), v0_11, v0_10);
-            mEndPos = (mEndPos < (v0_10 + mSeekPt)) ? (v0_10 + mSeekPt) : mEndPos;
-            seek(static_cast<s32>(v0_10), ORG_CURRENT);
-        }
-        v2_0 = bytes;
-    }
-    return v2_0;
-}
-
-__attribute__((weak)) u32 MtMemoryCachedStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
-    DDON_STUB("MtMemoryCachedStream::seek")
-    return {};
-}
-
-void MtMemoryCachedStream::setLength(u32 length) {
-    mEndPos = (mEndPos < length) ? mEndPos : length;
-}
-
-u32 MtMemoryCachedStream::getLength() {
-    return mEndPos;
-}
-
-MtObject* MtMemoryCachedStream::MyDTI::newInstance() const {
-    return new (16u) MtMemoryCachedStream;
-}
-
-const MtDTI& MtMemoryStream::getDTI() const {
-    return MtMemoryStream::DTI;
+MtObject* MtMemoryStream::MyDTI::newInstance() const {
+    return new (16u) MtMemoryStream(4096u, MODE_WRITE | MODE_EXPAND, nullptr);
 }
 
 void* MtMemoryStream::operator new(size_t sz, u32 align) {
@@ -850,14 +409,6 @@ void MtMemoryStream::setLength(u32 length) {
     }
 }
 
-u32 MtMemoryStream::getLength() {
-    return mLength;
-}
-
-void* MtMemoryStream::getBuffer() {
-    return static_cast<void*>(mBuffer);
-}
-
 u32 MtMemoryStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
     if (origin != ORG_END) {
         if (origin == ORG_CURRENT) {
@@ -877,24 +428,432 @@ u32 MtMemoryStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
     }
 }
 
-bool MtMemoryStream::isBufferOverflowed() const {
-    return static_cast<bool>((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 28)) & 1u);
+MtObject* MtMemoryCachedStream::MyDTI::newInstance() const {
+    return new (16u) MtMemoryCachedStream;
 }
 
-MtObject* MtMemoryStream::MyDTI::newInstance() const {
-    return new (16u) MtMemoryStream(4096u, MODE_WRITE | MODE_EXPAND, nullptr);
+MtMemoryCachedStream::~MtMemoryCachedStream() {
+    this->MtMemoryCachedStream::flush();
+    MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mBuffer));
+    if (mpFile != nullptr) {
+        delete mpFile;
+    }
+    mBuffer = nullptr;
+    mSeekPt = 0;
+    mWindowPos = 0;
+    mEndPos = 0;
+}
+
+bool MtMemoryCachedStream::isReadable() {
+    if (mpFile != nullptr) {
+        return mpFile->isReadable();
+    } else {
+        return true;
+    }
+}
+
+bool MtMemoryCachedStream::isWritable() {
+    if (mpFile != nullptr) {
+        return mpFile->isWritable();
+    } else {
+        return true;
+    }
+}
+
+bool MtMemoryCachedStream::isSeekable() {
+    if (mpFile != nullptr) {
+        return mpFile->isReadable();
+    } else {
+        return true;
+    }
+}
+
+u32 MtMemoryCachedStream::getPosition() {
+    return mSeekPt;
+}
+
+void MtMemoryCachedStream::close() {
+    flush();
+    MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mBuffer));
+    if (mpFile != nullptr) {
+        delete mpFile;
+    }
+    mBuffer = nullptr;
+    mSeekPt = 0;
+    mWindowPos = 0;
+    mEndPos = 0;
+}
+
+u32 MtMemoryCachedStream::read(void* ptr, u32 bytes) {
+    if (!isReadable()) {
+        return 0;
+    }
+    if (mBuffer == nullptr) {
+        return 0;
+    }
+    bytes = (mSeekPt + bytes > mEndPos) ? mEndPos - mSeekPt : bytes;
+    u8* dst = static_cast<u8*>(ptr);
+    u32 remains = bytes;
+    while (mSeekPt + remains >= mWindowPos + mLength) {
+        u32 pos = mSeekPt - mWindowPos;
+        u32 size = mLength - pos;
+        memcpy(dst, mBuffer + pos, size);
+        dst += size;
+        remains -= size;
+        seek(size, ORG_CURRENT);
+    }
+    if (remains != 0) {
+        memcpy(dst, mBuffer + (mSeekPt - mWindowPos), remains);
+        seek(remains, ORG_CURRENT);
+    }
+    return bytes;
+}
+
+u32 MtMemoryCachedStream::write(const void* ptr, u32 bytes) {
+    if (!isWritable()) {
+        return 0;
+    }
+    if (mBuffer == nullptr) {
+        mBuffer = static_cast<u8*>(MtMemory::getAllocator(MtMemoryAllocator::TEMPORARY)->memAlloc(mLength, 16u));
+        seek(0, ORG_CURRENT);
+    }
+    u8* src = static_cast<u8*>(const_cast<void*>(ptr));
+    u32 remains = bytes;
+    while (mSeekPt + remains >= mWindowPos + mLength) {
+        u32 pos = mSeekPt - mWindowPos;
+        u32 size = mLength - pos;
+        memcpy(mBuffer + pos, src, size);
+        src += size;
+        remains -= size;
+        mEndPos = (mSeekPt + size > mEndPos) ? mSeekPt + size : mEndPos;
+        seek(size, ORG_CURRENT);
+    }
+    if (remains != 0) {
+        memcpy(mBuffer + (mSeekPt - mWindowPos), src, remains);
+        mEndPos = (mSeekPt + remains > mEndPos) ? mSeekPt + remains : mEndPos;
+        seek(remains, ORG_CURRENT);
+    }
+    return bytes;
+}
+
+__attribute__((weak)) void MtMemoryCachedStream::flush() {
+    if (!isWritable()) {
+        return;
+    }
+    if (mBuffer == nullptr) {
+        return;
+    }
+    if (mpFile == nullptr) {
+        mpFile = new (16u) MtFile(mFilename, MtFile::MODE_READ_WRITE);
+        if (!mpFile->isWritable()) {
+            return;
+        }
+    }
+    mpFile->seek(mWindowPos, MtFile::SEEKBASE_SET);
+    mpFile->write(mBuffer, mLength);
+}
+
+u32 MtMemoryCachedStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
+    if (!isSeekable()) {
+        return 0;
+    }
+    u32 new_pos = 0;
+    switch (origin) {
+    case ORG_BEGIN:
+        new_pos = offset;
+        break;
+    case ORG_END:
+        new_pos = mEndPos - offset;
+        break;
+    case ORG_CURRENT:
+        new_pos = mSeekPt + offset;
+        break;
+    }
+    if (new_pos <= mEndPos) {
+        if (new_pos < mWindowPos || new_pos >= mWindowPos + mLength) {
+            if (mpFile == nullptr) {
+                mpFile = new (16u) MtFile(mFilename, MtFile::MODE_READ_WRITE);
+                if (!mpFile->isWritable()) {
+                    return 0;
+                }
+            }
+            mpFile->seek(mWindowPos, MtFile::SEEKBASE_SET);
+            mpFile->write(mBuffer, mLength);
+            mWindowPos = new_pos - new_pos % mLength;
+            mpFile->seek(mWindowPos, MtFile::SEEKBASE_SET);
+            u32 remains = mpFile->length() - mWindowPos;
+            mpFile->read(mBuffer, mLength < remains ? mLength : remains);
+        }
+        mSeekPt = new_pos;
+        return new_pos;
+    }
+    return mSeekPt;
+}
+
+void MtMemoryCachedStream::setLength(u32 length) {
+    mEndPos = (mEndPos < length) ? mEndPos : length;
+}
+
+u32 MtMemoryCachedStream::getLength() {
+    return mEndPos;
+}
+
+MtObject* MtCipherStream::MyDTI::newInstance() const {
+    return new (16u) MtCipherStream;
+}
+
+MtCipherStream::~MtCipherStream() {
+    if (mpStream != nullptr) {
+        this->MtCipherStream::flush();
+        mpStream->close();
+    }
+    if (mpBuffer != nullptr) {
+        MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mpBuffer));
+        mpBuffer = nullptr;
+    }
+    mCurrentPos = 0;
+    mEndPos = 0;
+    mWindowPos = 0;
+}
+
+bool MtCipherStream::isReadable() {
+    if ((mMode & 1u) != 0) {
+        if ((mpStream != nullptr) && mpStream->isReadable()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool MtCipherStream::isWritable() {
+    if ((mMode & 2u) != 0) {
+        if ((mpStream != nullptr) && mpStream->isWritable()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool MtCipherStream::isSeekable() {
+    if ((mpStream != nullptr) && mpStream->isSeekable()) {
+        return true;
+    }
+    return false;
+}
+
+bool MtCipherStream::isAsyncReadable() {
+    return false;
+}
+
+u32 MtCipherStream::getPosition() {
+    return mCurrentPos;
+}
+
+void MtCipherStream::close() {
+    if (mpStream != nullptr) {
+        flush();
+        mpStream->close();
+    }
+    if (mpBuffer != nullptr) {
+        MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(mpBuffer));
+        mpBuffer = nullptr;
+    }
+    mCurrentPos = 0;
+    mEndPos = 0;
+    mWindowPos = 0;
+}
+
+void MtCipherStream::flush() {
+    if (!isWritable()) {
+        return;
+    }
+    if (mpStream == nullptr) {
+        return;
+    }
+    if (mWindowPos < mEndPos) {
+        u32 local_size = (mEndPos > mWindowPos + mWindowSize) ? mWindowSize : (mEndPos - mWindowPos);
+        if (local_size != 0 && mpBuffer != nullptr) {
+            u32 encrypted_size = mCipher.encryptBF(mpBuffer, mpBuffer, local_size);
+            mpStream->write(mpBuffer, encrypted_size);
+        }
+    }
+    if (mpBuffer != nullptr) {
+        MtMemory::mpAllocatorType[7]->memFree(mpBuffer);
+        mpBuffer = nullptr;
+    }
+    mpStream->flush();
+    mCurrentPos = mpStream->getPosition();
+    mWindowPos = mCurrentPos;
+    mCipher.initializeBF();
+}
+
+u32 MtCipherStream::read(void* buf, u32 bufsize) {
+    if (!isReadable()) {
+        return 0;
+    }
+    if (mpStream == nullptr) {
+        return 0;
+    }
+    if (mpBuffer == nullptr) {
+        mpBuffer = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(mWindowSize, 16u));
+        u32 rsz = mpStream->read(mpBuffer, mWindowSize);
+        mCipher.decryptBF(mpBuffer, mpBuffer, rsz);
+    }
+    u8* dst = static_cast<u8*>(buf);
+    u32 read_size = mEndPos < bufsize + mCurrentPos ? mEndPos - mCurrentPos : bufsize;
+    u32 remains = read_size;
+    while (mCurrentPos + remains >= mWindowPos + mWindowSize) {
+        u32 local_pos = mCurrentPos - mWindowPos;
+        u32 local_remains = mWindowSize - local_pos;
+        memcpy(dst, mpBuffer + local_pos, local_remains);
+        dst += local_remains;
+        remains -= local_remains;
+        mCurrentPos += local_remains;
+        mWindowPos += mWindowSize;
+        u32 rsz = mpStream->read(mpBuffer, mWindowSize);
+        mCipher.decryptBF(mpBuffer, mpBuffer, rsz);
+    }
+    if (remains != 0) {
+        memcpy(dst, mpBuffer + (mCurrentPos - mWindowPos), remains);
+        mCurrentPos += remains;
+    }
+    return read_size;
+}
+
+u32 MtCipherStream::readAsync(void* buf, u32 bufsize) {
+    return read(buf, bufsize);
+}
+
+void MtCipherStream::readWait() {
+}
+
+u32 MtCipherStream::write(const void* buf, u32 bufsize) {
+    if (!isWritable()) {
+        return 0;
+    }
+    if (mpStream == nullptr) {
+        return 0;
+    }
+    if (mpBuffer == nullptr) {
+        mpBuffer = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(mWindowSize, 16u));
+        memset(mpBuffer, 0, mWindowSize);
+        if (mWindowPos < mEndPos && mpStream->isReadable() && mpStream->isSeekable()) {
+            u32 rsz = mpStream->read(mpBuffer, mWindowSize);
+            mCipher.decryptBF(mpBuffer, mpBuffer, rsz);
+            mpStream->seek(-static_cast<s32>(rsz), ORG_CURRENT);
+        }
+    }
+    u8* src = static_cast<u8*>(const_cast<void*>(buf));
+    u32 remains = bufsize;
+    u32 local_pos = mCurrentPos - mWindowPos;
+    u32 local_remains = mWindowSize - local_pos;
+    while (remains >= local_remains) {
+        memcpy(mpBuffer + local_pos, src, local_remains);
+        mCipher.encryptBF(mpBuffer, mpBuffer, mWindowSize);
+        mpStream->write(mpBuffer, mWindowSize);
+        src += local_remains;
+        remains -= local_remains;
+        mCurrentPos += local_remains;
+        mWindowPos += mWindowSize;
+        memset(mpBuffer, 0, mWindowSize);
+        if (mWindowPos < mEndPos && mpStream->isReadable() && mpStream->isSeekable()) {
+            u32 rsz = mpStream->read(mpBuffer, mWindowSize);
+            mCipher.decryptBF(mpBuffer, mpBuffer, rsz);
+            mpStream->seek(-static_cast<s32>(rsz), ORG_CURRENT);
+        }
+        local_pos = mCurrentPos - mWindowPos;
+        local_remains = mWindowSize - local_pos;
+    }
+    if (remains != 0) {
+        memcpy(mpBuffer + local_pos, src, remains);
+        mCurrentPos += remains;
+    }
+    if (mCurrentPos > mEndPos) {
+        mEndPos = mCurrentPos;
+    }
+    return bufsize;
+}
+
+void MtCipherStream::setLength(u32 length) {
+    if (length < mEndPos) {
+        mEndPos = length;
+        if (mpStream != nullptr) {
+            mpStream->setLength(length);
+        }
+    } else {
+        if (mpStream != nullptr) {
+            mpStream->setLength(mEndPos);
+        }
+    }
+}
+
+u32 MtCipherStream::getLength() {
+    return mEndPos;
+}
+
+u32 MtCipherStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
+    if (!isSeekable()) {
+        return 0;
+    }
+    if (!mpStream) {
+        return 0;
+    }
+    s32 new_pos = 0;
+    switch (origin) {
+    case ORG_BEGIN:
+        new_pos = offset;
+        break;
+    case ORG_END:
+        new_pos = mEndPos - offset;
+        break;
+    case ORG_CURRENT:
+        new_pos = mCurrentPos + offset;
+        break;
+    }
+    if (new_pos < 0) {
+        new_pos = 0;
+    }
+    if (static_cast<u32>(new_pos) >= mWindowPos && mWindowPos + mWindowSize > static_cast<u32>(new_pos)) {
+        mCurrentPos = new_pos;
+        return new_pos;
+    } else {
+        if (mMode == MODE_READ) {
+            if (mpBuffer) {
+                MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpBuffer);
+                mpBuffer = nullptr;
+            }
+        } else if (mMode == MODE_WRITE) {
+            flush();
+        }
+        mWindowPos = new_pos - static_cast<u32>(new_pos) % mWindowSize;
+        mpStream->seek(mWindowPos, ORG_BEGIN);
+    }
+    mCurrentPos = new_pos;
+    return new_pos;
+}
+
+void MtCipherStream::skip(u32 size) {
+    if (mpStream == nullptr) {
+        return;
+    }
+    u32 new_pos = size + mCurrentPos;
+    if (mWindowPos + mWindowSize < new_pos) {
+        if (mMode == MODE_READ) {
+            if (mpBuffer != nullptr) {
+                MtMemory::mpAllocatorType[7]->memFree(mpBuffer);
+                mpBuffer = nullptr;
+            }
+        } else if (mMode == MODE_WRITE) {
+            flush();
+        }
+        mWindowPos = new_pos - (new_pos % mWindowSize);
+        mpStream->skip(mWindowPos - mpStream->getPosition());
+    }
+    mCurrentPos = new_pos;
 }
 
 const MtDTI& MtStream::getDTI() const {
     return MtStream::DTI;
-}
-
-void* MtStream::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(MtStream::DTI)->memAlloc(sz, align, MtStream::DTI.mID);
-}
-
-void MtStream::operator delete(void* p_addr) {
-    MtMemoryAllocator::getAllocator(MtStream::DTI)->memFree(p_addr);
 }
 
 bool MtStream::isReadable() {
@@ -941,28 +900,36 @@ u32 MtStream::seek(s32, MtStream::SEEK_ORIGIN) {
     return 0;
 }
 
-void MtStream::skip(u32 size) {
-    s32 ssize = size;
-    if (ssize <= 0) {
-        return;
-    }
-    if (isSeekable()) {
-        seek(ssize, ORG_CURRENT);
-        return;
-    }
-    u32 temp[256];
-    while (ssize > 0) {
-        read(temp, ssize > sizeof(temp) ? sizeof(temp) : ssize);
-        ssize -= sizeof(temp);
-    }
-}
-
 bool MtStream::isAsyncOperationSucceeded() const {
     return true;
 }
 
-MtObject* MtStream::MyDTI::newInstance() const {
-    return new (16u) MtStream;
+const MtDTI& MtClipboardStream::getDTI() const {
+    return MtClipboardStream::DTI;
+}
+
+const MtDTI& MtCipherStream::getDTI() const {
+    return MtCipherStream::DTI;
+}
+
+const MtDTI& MtFileStream::getDTI() const {
+    return MtFileStream::DTI;
+}
+
+const MtDTI& MtMemoryCachedStream::getDTI() const {
+    return MtMemoryCachedStream::DTI;
+}
+
+const MtDTI& MtMemoryStream::getDTI() const {
+    return MtMemoryStream::DTI;
+}
+
+u32 MtMemoryStream::getLength() {
+    return mLength;
+}
+
+bool MtMemoryStream::isBufferOverflowed() const {
+    return static_cast<bool>((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 28)) & 1u);
 }
 
 inline MtStream::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

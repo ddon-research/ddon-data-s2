@@ -17,8 +17,16 @@
 extern template __attribute__((noinline)) void rTbl2<cMyRoomActParam>::allocData(unsigned int);
 #endif
 
-const MtDTI& cMyRoomActParam::getDTI() const {
-    return cMyRoomActParam::DTI;
+inline cMyRoomActParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMyRoomActParam::MyDTI cMyRoomActParam::DTI("cMyRoomActParam", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline rMyRoomActParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMyRoomActParam::MyDTI rMyRoomActParam::DTI("rMyRoomActParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cMyRoomActParam::MyDTI::newInstance() const {
+    return new (16u) cMyRoomActParam;
 }
 
 void cMyRoomActParam::createProperty(MtPropertyList& s) {
@@ -42,16 +50,8 @@ void cMyRoomActParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "IsSingle", &mIsSingle, 0u, 0u);
 }
 
-inline cMyRoomActParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMyRoomActParam::MyDTI cMyRoomActParam::DTI("cMyRoomActParam", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* cMyRoomActParam::MyDTI::newInstance() const {
-    return new (16u) cMyRoomActParam;
-}
-
-const MtDTI& rMyRoomActParam::getDTI() const {
-    return rMyRoomActParam::DTI;
+MtObject* rMyRoomActParam::MyDTI::newInstance() const {
+    return new (16u) rMyRoomActParam;
 }
 
 bool rMyRoomActParam::loadData(MtDataReader& in, cMyRoomActParam* pData) {
@@ -78,20 +78,20 @@ bool rMyRoomActParam::loadData(MtDataReader& in, cMyRoomActParam* pData) {
     return true;
 }
 
+const MtDTI& cMyRoomActParam::getDTI() const {
+    return cMyRoomActParam::DTI;
+}
+
+const MtDTI& rMyRoomActParam::getDTI() const {
+    return rMyRoomActParam::DTI;
+}
+
 MT_CTSTR rMyRoomActParam::getExt() const {
     return "mra";
 }
 
 u32 rMyRoomActParam::getDataVersion() const {
     return 14;
-}
-
-inline rMyRoomActParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMyRoomActParam::MyDTI rMyRoomActParam::DTI("rMyRoomActParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rMyRoomActParam::MyDTI::newInstance() const {
-    return new (16u) rMyRoomActParam;
 }
 
 template cMyRoomActParam* rTbl2<cMyRoomActParam>::getData(unsigned int);

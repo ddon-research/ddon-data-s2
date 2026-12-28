@@ -29,6 +29,7 @@ class cpJob10;
 class sGrass;
 class sVibration;
 class uDOFFilter;
+class uEffect;
 class uEffectEmitter;
 class uHuman;
 class uOfsMotionCamera;
@@ -58,6 +59,7 @@ class uCamera : public cUnit
     friend class sGrass;
     friend class sVibration;
     friend class uDOFFilter;
+    friend class uEffect;
     friend class uEffectEmitter;
     friend class uHuman;
     friend class uOfsMotionCamera;
@@ -135,9 +137,19 @@ inline void* uCamera::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline f32 uCamera::getAspect() const {
+    // unproven
+    return mAspect;
+}
+
 inline const MtVector3& uCamera::getCameraPos() const {
     // unproven
     return this->mCameraPos;
+}
+
+inline f32 uCamera::getFarPlane() const {
+    // unproven
+    return mFarPlane;
 }
 
 inline f32 uCamera::getFov() const {
@@ -154,12 +166,17 @@ inline const MtVector3& uCamera::getTargetPos() const {
 }
 
 inline MtVector3 uCamera::getWorldPos() {
+    // unproven
     return getViewMat().inverseFast().m[3];
 }
 
 inline MtVector3 uCamera::getWorldPosFast() const {
     // unproven
     return mWorldCameraPos;
+}
+
+inline MtVector3 uCamera::getWorldTargetPosFast() const {
+    return mWorldTargetPos;
 }
 
 inline void uCamera::setAspect(f32 a) {

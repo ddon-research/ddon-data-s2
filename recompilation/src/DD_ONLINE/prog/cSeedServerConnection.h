@@ -293,6 +293,11 @@ inline void* cSeedServerStream::operator new(size_t sz, void* p_addr) {
 
 #include <sce_atomic.h>
 #include <string.h>
+inline void cSeedServerConnection::clearCommonKey() {
+    char init[49] = {};
+    setCommonKeyPrivate(init);
+}
+
 inline void cSeedServerConnection::getCommonKey(char* output) {
     getCommonKeyPrivate(output);
 }
@@ -325,8 +330,18 @@ inline cSeedServerConnection::cCalcBps::cCalcBps() {
 inline cSeedServerStream::cSeedServerStream(u32 bufsiz, u32 mode, MtAllocator* pallocator) : MtMemoryStream(bufsiz, mode, pallocator) {
 }
 
+inline MtAllocator* cSeedServerStream::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cSeedServerStream::DTI);
+}
+
 inline void* cSeedServerStream::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSeedServerStream::DTI)->memAlloc(sz, align, ::cSeedServerStream::DTI.getID());
+}
+
+inline cSeedServerStream& cSeedServerStream::seekp(s32 aPos) {
+    seek(aPos, MtStream::ORG_BEGIN);
+    return *this;
 }
 
 inline seedResolverThread::seedResolverThread(cSeedServerConnection* pConnection, MT_CTSTR hostName) : MtThread(4096u, nullptr, nullptr) {

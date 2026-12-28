@@ -1,6 +1,5 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <sce_atomic.h>
 #include <string.h>
 #include "cCaplinkChatSend.h"
 #include "../MT/MtAllocator.h"
@@ -18,23 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ChatSendAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mChatId = 0;
-    if (mChatMessage.value == nullptr) {
-        return;
-    }
-    if ("" == mChatMessage.ptr()) {
-        return;
-    }
-    if (::sceAtomicAdd32Relaxed(&mChatMessage.value->ref, -1) == 1) {
-        (::MtString::mpAllocator)->memFree(static_cast<void*>(mChatMessage.value));
-    }
-    mChatMessage.value = nullptr;
-}
+inline nCaplink::ChatSendReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ChatSendReqCtx::getDTI() const {
-    return nCaplink::ChatSendReqCtx::DTI;
+nCaplink::ChatSendReqCtx::MyDTI nCaplink::ChatSendReqCtx::DTI("ChatSendReqCtx", &::nCaplink::HttpRequestContext::DTI, 168ul, 0u, 0u);
+
+MtObject* nCaplink::ChatSendReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatSendReqCtx;
 }
 
 void* nCaplink::ChatSendReqCtx::operator new(size_t sz, u32 align) {
@@ -135,14 +123,6 @@ void nCaplink::ChatSendReqCtx::request() {
     }
 }
 
-inline nCaplink::ChatSendReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ChatSendReqCtx::MyDTI nCaplink::ChatSendReqCtx::DTI("ChatSendReqCtx", &::nCaplink::HttpRequestContext::DTI, 168ul, 0u, 0u);
-
-MtObject* nCaplink::ChatSendReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ChatSendReqCtx;
-}
-
 void nCaplink::ChatSendReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "chat_id") != 0) {
         if (::strcmp(chars, "message") != 0) {
@@ -201,5 +181,9 @@ void nCaplink::ChatSendReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ChatSendReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ChatSendReqCtx::getDTI() const {
+    return nCaplink::ChatSendReqCtx::DTI;
 }
 

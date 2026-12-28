@@ -57,9 +57,15 @@
 
 using u32 = unsigned int;
 void setMatFromAngle(MtMatrix* pMat, const MtVector3& Angle, u32 Order);
+namespace nEffect { void calcLookAtWorldMat(MtMatrix* pWorldMat, const MtVector3& CamPos, const MtVector3& CamUp); }
 
-const MtDTI& uEffect::getDTI() const {
-    return uEffect::DTI;
+inline uEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEffect::MyDTI uEffect::DTI("uEffect", &::uBaseEffect::DTI, 608ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* uEffect::MyDTI::newInstance() const {
+    DDON_STUB("uEffect::MyDTI::newInstance")
+    return nullptr;
 }
 
 __attribute__((weak)) void* uEffect::operator new(size_t sz, u32 align) {
@@ -116,6 +122,74 @@ void uEffect::sync() {
 
 __attribute__((weak)) void uEffect::moveAfter() {
     DDON_STUB("uEffect::moveAfter")
+    /* stub */
+}
+
+static auto ddon_emit_0x01b659a0 __attribute__((used)) = &uEffect::setParticleScale;
+
+static auto ddon_emit_0x01b659b0 __attribute__((used)) = &uEffect::getParticleScale;
+
+void uEffect::moveJointAfter() {
+    mJointMoveNum = 0;
+    for (u32 ctr = 0; ctr < mJointNum; ++ctr) {
+        cEffectJoint* pJoint = &mJoint[ctr];
+        if (pJoint->isEnable()) {
+            pJoint->setPrevWorldPos(pJoint->getWorldPos());
+            if (checkJointContinue(ctr)) {
+                ++mJointMoveNum;
+            } else {
+                pJoint->setDisable();
+            }
+        }
+    }
+}
+
+void uEffect::moveChildUnit() {
+    cEffectUnitGenerator* pUnitGenerator = mpParentGenerator->getEffectUnitGenerator();
+    if (pUnitGenerator == nullptr) {
+        return;
+    }
+    cParticle* pParticle = reinterpret_cast<cParticle*>(mpChildUnitBuff);
+    cParticleMoveCommon* pParticleMoveCommon = reinterpret_cast<cParticleMoveCommon*>(pParticle + 1);
+    mLoopCtr = 0;
+    if (mStatus & STATUS_CHILD_UNIT_INIT) {
+        pParticle->start(mSetNo, 0);
+        pUnitGenerator->initChildUnitParticle(pParticle, pParticleMoveCommon, static_cast<f32>(mChildSetRate) * (1.0f / 256.0f), this);
+        mStatus &= ~STATUS_CHILD_UNIT_INIT;
+        mStatus |= STATUS_CHILD_UNIT_MOVE;
+    }
+    for (; mLoopCtr < mLoopNum; mLoopCtr++) {
+        pUnitGenerator->moveChildUnitParticle(pParticle, pParticleMoveCommon);
+    }
+    if (pParticle->isKill() || (pUnitGenerator->getStatus() & cParticleManager::MAN_STATUS_VANISH)) {
+        if (mStatus & STATUS_CHILD_UNIT_MOVE) {
+            doFinish();
+            mStatus &= ~STATUS_CHILD_UNIT_MOVE;
+        }
+    } else if (pUnitGenerator->getStatus() & cParticleManager::MAN_STATUS_CHILD_KEEP_HOLD_OFF) {
+        doKeepHoldOff();
+    }
+    mPos = pParticle->interpolatePos(mTimeInterpolationRate);
+    if (mAxisType != 6) {
+        u32 flag = pParticle->getFlag();
+        if (flag & cParticle::PTCL_FLAG_CALC_DIR) {
+            MtVector3 dir = pParticleMoveCommon->mCurDir.normalize();
+            if (!(flag & cParticle::PTCL_FLAG_CALC_WORLD_DIR)) {
+                dir = dir.transformNormal(pUnitGenerator->getJoint()->getWorldMatrix());
+            }
+            setDir(dir);
+        }
+        mWmatBase.setRotateQuaternion(mQuat);
+    }
+    mWmatBase.m[3] = MtVector4(mPos, 1.0f);
+    mWmat.m[0] = mWmatBase.m[0] * mScale.x;
+    mWmat.m[1] = mWmatBase.m[1] * mScale.y;
+    mWmat.m[2] = mWmatBase.m[2] * mScale.z;
+    mWmat.m[3] = mWmatBase.m[3];
+}
+
+__attribute__((weak)) void uEffect::setSerialEffect(u32 LoopFrame) {
+    DDON_STUB("uEffect::setSerialEffect")
     /* stub */
 }
 
@@ -233,16 +307,109 @@ void uEffect::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mGroupFlag", &mGroupFlag, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMaterialFlag", &mMaterialFlag, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpEffectList", "resource", reinterpret_cast<MT_MFUNC>(&::uBaseEffect::getEffectList), reinterpret_cast<MT_MFUNC>(&::uEffect::setEffectList), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "Finish", static_cast<MT_MFUNC>(&::uEffect::doFinish), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Restart", static_cast<MT_MFUNC>(&::uEffect::doRestart), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Clear", static_cast<MT_MFUNC>(&::uEffect::doClear), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "KeepHoldOff", static_cast<MT_MFUNC>(&::uEffect::doKeepHoldOff), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "Finish", static_cast<MT_MFUNC>(&::uEffect::doFinish), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Restart", static_cast<MT_MFUNC>(&::uEffect::doRestart), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Clear", static_cast<MT_MFUNC>(&::uEffect::doClear), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "KeepHoldOff", static_cast<MT_MFUNC>(&::uEffect::doKeepHoldOff), 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mGeneratorNum", reinterpret_cast<MT_MFUNC>(&::uEffect::getGeneratorNum), reinterpret_cast<MT_MFUNC>(&::uBaseEffect::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mGeneratorMoveNum", reinterpret_cast<MT_MFUNC>(&::uEffect::getGeneratorMoveNum), reinterpret_cast<MT_MFUNC>(&::uBaseEffect::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mJointNum", reinterpret_cast<MT_MFUNC>(&::uEffect::getJointNum), reinterpret_cast<MT_MFUNC>(&::uBaseEffect::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mJointMoveNum", reinterpret_cast<MT_MFUNC>(&::uEffect::getJointMoveNum), reinterpret_cast<MT_MFUNC>(&::uBaseEffect::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mGeneratorBuffSize", reinterpret_cast<MT_MFUNC>(&::uEffect::getGeneratorBuffSize), reinterpret_cast<MT_MFUNC>(&::uBaseEffect::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
+
+bool uEffect::getUGInvalidMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 2) >> 1);
+}
+
+static auto ddon_emit_0x01b65a70 __attribute__((used)) = &uEffect::setUGInvalidMode;
+
+bool uEffect::getConstUpdateMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 4) >> 2);
+}
+
+void uEffect::setConstUpdateMode(bool Mode) {
+    if (Mode) {
+        mStatus |= STATUS_CONST_UPDATE;
+    } else {
+        mStatus &= ~STATUS_CONST_UPDATE;
+    }
+    updateConstUpdateFlag();
+}
+
+bool uEffect::getSeStopMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 64) >> 6);
+}
+
+static auto ddon_emit_0x01b65ab0 __attribute__((used)) = &uEffect::setSeStopMode;
+
+static auto ddon_emit_0x01b65b70 __attribute__((used)) = &uEffect::setParentSymmetryMode;
+
+bool uEffect::getJointFixMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 64) >> 6);
+}
+
+static auto ddon_emit_0x01b65ba0 __attribute__((used)) = &uEffect::setJointFixMode;
+
+bool uEffect::getChainResetFlag() const {
+    return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 1);
+}
+
+static auto ddon_emit_0x01b65bd0 __attribute__((used)) = &uEffect::setChainResetFlag;
+
+bool uEffect::getJointUpdateFlag() const {
+    return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) >> 7);
+}
+
+static auto ddon_emit_0x01b65c00 __attribute__((used)) = &uEffect::setJointUpdateFlag;
+
+static auto ddon_emit_0x01b65cd0 __attribute__((used)) = &uEffect::getParticle3DScale;
+
+static auto ddon_emit_0x01b65d80 __attribute__((used)) = &uEffect::getLifeFrame;
+
+static auto ddon_emit_0x01b65dd0 __attribute__((used)) = &uEffect::getWaitFrame;
+
+static auto ddon_emit_0x01b65de0 __attribute__((used)) = &uEffect::setWaitFrame;
+
+static auto ddon_emit_0x01b65df0 __attribute__((used)) = &uEffect::getChildLoopFrame;
+
+static auto ddon_emit_0x01b65e00 __attribute__((used)) = &uEffect::setChildLoopFrame;
+
+static auto ddon_emit_0x01b65e10 __attribute__((used)) = &uEffect::getChildLifeFrame;
+
+static auto ddon_emit_0x01b65e20 __attribute__((used)) = &uEffect::setChildLifeFrame;
+
+static auto ddon_emit_0x01b65e30 __attribute__((used)) = &uEffect::getChildWaitFrame;
+
+static auto ddon_emit_0x01b65e40 __attribute__((used)) = &uEffect::setChildWaitFrame;
+
+static auto ddon_emit_0x01b66030 __attribute__((used)) = &uEffect::getLightPriority;
+
+static auto ddon_emit_0x01b66040 __attribute__((used)) = &uEffect::setLightPriority;
+
+static auto ddon_emit_0x01b66050 __attribute__((used)) = &uEffect::getWaitFrameCoef;
+
+static auto ddon_emit_0x01b66060 __attribute__((used)) = &uEffect::setWaitFrameCoef;
+
+static auto ddon_emit_0x01b66110 __attribute__((used)) = &uEffect::setGroupFlagBit;
+
+static auto ddon_emit_0x01b66140 __attribute__((used)) = &uEffect::getFlagBitNum;
+
+bool uEffect::getMaterialFlagBit(u32 No) const {
+    return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
+}
+
+static auto ddon_emit_0x01b66180 __attribute__((used)) = &uEffect::setMaterialFlagBit;
+
+static auto ddon_emit_0x01b661c0 __attribute__((used)) = &uEffect::getGeneratorNum;
+
+static auto ddon_emit_0x01b661d0 __attribute__((used)) = &uEffect::getGeneratorMoveNum;
+
+static auto ddon_emit_0x01b661e0 __attribute__((used)) = &uEffect::getJointNum;
+
+static auto ddon_emit_0x01b661f0 __attribute__((used)) = &uEffect::getJointMoveNum;
+
+static auto ddon_emit_0x01b66200 __attribute__((used)) = &uEffect::getGeneratorBuffSize;
 
 MtUI* uEffect::createUI(MtProperty& prop) {
     return this->uBaseEffect::createUI(prop);
@@ -361,107 +528,6 @@ void uEffect::doKeepHoldOff() {
         }
     }
 }
-
-bool uEffect::getUGInvalidMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 2) >> 1);
-}
-
-static auto ddon_emit_0x01b65a70 __attribute__((used)) = &uEffect::setUGInvalidMode;
-
-bool uEffect::getConstUpdateMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 4) >> 2);
-}
-
-void uEffect::setConstUpdateMode(bool Mode) {
-    if (Mode) {
-        mStatus |= STATUS_CONST_UPDATE;
-    } else {
-        mStatus &= ~STATUS_CONST_UPDATE;
-    }
-    updateConstUpdateFlag();
-}
-
-bool uEffect::getSeStopMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 64) >> 6);
-}
-
-static auto ddon_emit_0x01b65ab0 __attribute__((used)) = &uEffect::setSeStopMode;
-
-static auto ddon_emit_0x01b65b70 __attribute__((used)) = &uEffect::setParentSymmetryMode;
-
-bool uEffect::getJointFixMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 64) >> 6);
-}
-
-static auto ddon_emit_0x01b65ba0 __attribute__((used)) = &uEffect::setJointFixMode;
-
-bool uEffect::getChainResetFlag() const {
-    return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 1);
-}
-
-static auto ddon_emit_0x01b65bd0 __attribute__((used)) = &uEffect::setChainResetFlag;
-
-bool uEffect::getJointUpdateFlag() const {
-    return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) >> 7);
-}
-
-static auto ddon_emit_0x01b65c00 __attribute__((used)) = &uEffect::setJointUpdateFlag;
-
-static auto ddon_emit_0x01b659b0 __attribute__((used)) = &uEffect::getParticleScale;
-
-static auto ddon_emit_0x01b659a0 __attribute__((used)) = &uEffect::setParticleScale;
-
-static auto ddon_emit_0x01b65cd0 __attribute__((used)) = &uEffect::getParticle3DScale;
-
-static auto ddon_emit_0x01b65d80 __attribute__((used)) = &uEffect::getLifeFrame;
-
-static auto ddon_emit_0x01b65dd0 __attribute__((used)) = &uEffect::getWaitFrame;
-
-static auto ddon_emit_0x01b65de0 __attribute__((used)) = &uEffect::setWaitFrame;
-
-static auto ddon_emit_0x01b65df0 __attribute__((used)) = &uEffect::getChildLoopFrame;
-
-static auto ddon_emit_0x01b65e00 __attribute__((used)) = &uEffect::setChildLoopFrame;
-
-static auto ddon_emit_0x01b65e10 __attribute__((used)) = &uEffect::getChildLifeFrame;
-
-static auto ddon_emit_0x01b65e20 __attribute__((used)) = &uEffect::setChildLifeFrame;
-
-static auto ddon_emit_0x01b65e30 __attribute__((used)) = &uEffect::getChildWaitFrame;
-
-static auto ddon_emit_0x01b65e40 __attribute__((used)) = &uEffect::setChildWaitFrame;
-
-static auto ddon_emit_0x01b66030 __attribute__((used)) = &uEffect::getLightPriority;
-
-static auto ddon_emit_0x01b66040 __attribute__((used)) = &uEffect::setLightPriority;
-
-static auto ddon_emit_0x01b66050 __attribute__((used)) = &uEffect::getWaitFrameCoef;
-
-static auto ddon_emit_0x01b66060 __attribute__((used)) = &uEffect::setWaitFrameCoef;
-
-static auto ddon_emit_0x01b66140 __attribute__((used)) = &uEffect::getFlagBitNum;
-
-bool uEffect::getGroupFlagBit(u32 No) const {
-    return ((static_cast<unsigned long>(mGroupFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
-}
-
-static auto ddon_emit_0x01b66110 __attribute__((used)) = &uEffect::setGroupFlagBit;
-
-bool uEffect::getMaterialFlagBit(u32 No) const {
-    return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
-}
-
-static auto ddon_emit_0x01b66180 __attribute__((used)) = &uEffect::setMaterialFlagBit;
-
-static auto ddon_emit_0x01b66200 __attribute__((used)) = &uEffect::getGeneratorBuffSize;
-
-static auto ddon_emit_0x01b661c0 __attribute__((used)) = &uEffect::getGeneratorNum;
-
-static auto ddon_emit_0x01b661d0 __attribute__((used)) = &uEffect::getGeneratorMoveNum;
-
-static auto ddon_emit_0x01b661e0 __attribute__((used)) = &uEffect::getJointNum;
-
-static auto ddon_emit_0x01b661f0 __attribute__((used)) = &uEffect::getJointMoveNum;
 
 void uEffect::setResourceParam(rEffectList* pEffectList, u32 GroupFlag, u32 MaterialFlag) {
     mGroupFlag = GroupFlag;
@@ -630,38 +696,6 @@ MtVector3 uEffect::correctLightColor(cParticleGenerator* pGenerator, const MtVec
     return OrgColor;
 }
 
-u32 uEffect::getSynchroFilterDrawView() const {
-    return mDrawView;
-}
-
-u32 uEffect::getSynchroLightDrawView() const {
-    return mDrawView;
-}
-
-u32 uEffect::getParticleCustomPosSize(rEffectList::EFL_PARTICLE_CUSTOM* pCustomParam) const {
-    return 0;
-}
-
-u32 uEffect::getParticleCustomDrawBuffSize(rEffectList::EFL_PARTICLE_CUSTOM* pCustomParam) const {
-    return 0;
-}
-
-bool uEffect::moveParticleCustom(cParticleGenerator* pGenerator, cParticle* pParticle) {
-    return false;
-}
-
-bool uEffect::moveParticleMoveCustom(cParticleGenerator* pGenerator, cParticle* pParticle, cParticleMoveCustom* pParticleMove, bool ConstUpdateMode) {
-    return true;
-}
-
-bool uEffect::isCreateChildUnit() const {
-    return mChildUnitLevel < (sEffect::mpInstance)->mChildUnitLevel;
-}
-
-MT_CTSTR uEffect::getEffectListPath() const {
-    return (mpEffectList == nullptr) ? "No Resource!" : (&mpEffectList->mPath[0]);
-}
-
 MtVector3 uEffect::calcDir(const MtVector3& Rot, u32 Order, u32 AxisType) {
     MtMatrix mat;
     ::setMatFromAngle(&mat, Rot, Order);
@@ -693,8 +727,12 @@ MtVector3 uEffect::calcDir(const MtVector3& Rot, u32 Order, u32 AxisType) {
     return axis.transformNormal(mat);
 }
 
-uEffect* uEffect::openEffect() {
-    return new (16u) uEffect;
+bool uEffect::isCreateChildUnit() const {
+    return mChildUnitLevel < (sEffect::mpInstance)->mChildUnitLevel;
+}
+
+MT_CTSTR uEffect::getEffectListPath() const {
+    return (mpEffectList == nullptr) ? "No Resource!" : (&mpEffectList->mPath[0]);
 }
 
 void uEffect::restart() {
@@ -730,34 +768,124 @@ bool uEffect::createGenerator() {
     return true;
 }
 
-void uEffect::releaseGenerator() {
-    // Approximate from the ELF
-    if (mpManager != nullptr) {
-        for (cParticleManager* v0_5 = mpManager;;) {
-            cParticleManager* t0 = v0_5->mpNext;
-            delete v0_5;
-            if (t0 != nullptr) {
-                v0_5 = t0;
-            } else {
-                break;
+__attribute__((weak)) bool uEffect::createParticleManager() {
+    DDON_STUB("uEffect::createParticleManager")
+    return {};
+}
+
+bool uEffect::allocGeneratorBuff() {
+    if (isUnitGenerator()) {
+        const u32 buffSize = sizeof(cEffectJoint);
+        mJoint = static_cast<cEffectJoint*>(MtMemoryAllocator::getAllocator(uEffect::DTI)->memAlloc(buffSize, 16));
+        if (mJoint == nullptr) {
+            mJointNum = 0;
+            mJointMoveNum = 0;
+            mGeneratorBuffSize = 0;
+            addStatus(STATUS_MALLOC_ERROR);
+            return false;
+        }
+        memset(mJoint, 0, buffSize);
+        mGeneratorBuffSize = buffSize;
+        mJointNum = 1;
+        mJointMoveNum = 1;
+        mJoint->constructParam(this);
+        mpManager->setJointNo(0);
+        mpManager->setJoint(mJoint);
+    } else {
+        const u32 jointIndexNum = mpEffectList->getJointNum();
+        const u32 jointIndexSize = jointIndexNum * sizeof(s32);
+        s32* jointNo = reinterpret_cast<s32*>(sEffect::getInstance()->getTempBuff(sMain::getInstance()->getJobThreadIndex(), jointIndexSize));
+        if (jointNo == nullptr) {
+            addStatus(STATUS_IMPROPER_RESOURCE);
+            return false;
+        }
+        u32 childUnitBuffSize = 0;
+        if (mpParentGenerator != nullptr) {
+            childUnitBuffSize = sizeof(cParticle) + cParticleGenerator::getParticleMoveSize(mpEffectList->mUnitMoveType);
+        }
+        for (u32 jointCtr = 0; jointCtr < jointIndexNum; jointCtr++) {
+            jointNo[jointCtr] = -1;
+        }
+        u32 particleBuffSize = 0;
+        u32 jointNum = 0;
+        for (cParticleManager* pManager = mpManager; pManager != nullptr; pManager = pManager->getNext()) {
+            const u32 index = pManager->getJointIndex();
+            if (jointNo[index] == -1) {
+                jointNo[index] = jointNum;
+                jointNum++;
             }
+            pManager->setJointNo(jointNo[index]);
+            particleBuffSize += pManager->getParticleBuffSize();
+        }
+        const u32 jointBuffSize = sizeof(cEffectJoint) * jointNum;
+        const u32 buffSize = jointBuffSize + particleBuffSize + childUnitBuffSize;
+        u8* pBuff = static_cast<u8*>(MtMemoryAllocator::getAllocator(uEffect::DTI)->memAlloc(buffSize, 16));
+        if (pBuff == nullptr) {
+            mJointNum = 0;
+            mJointMoveNum = 0;
+            mGeneratorBuffSize = 0;
+            addStatus(STATUS_MALLOC_ERROR);
+            return false;
+        }
+        memset(pBuff, 0, buffSize);
+        mGeneratorBuffSize = buffSize;
+        mJoint = reinterpret_cast<cEffectJoint*>(pBuff);
+        mJointNum = jointNum;
+        mJointMoveNum = jointNum;
+        for (u32 jointCtr = 0; jointCtr < jointIndexNum; jointCtr++) {
+            const s32 no = jointNo[jointCtr];
+            if (no != -1) {
+                mJoint[no].constructParam(this, jointCtr, no);
+            }
+        }
+        u8* pParticleBuff = pBuff + jointBuffSize;
+        for (cParticleManager* pManager = mpManager; pManager != nullptr; pManager = pManager->getNext()) {
+            pManager->setJoint(&mJoint[pManager->getJointNo()]);
+            const u32 size = pManager->getParticleBuffSize();
+            if (size != 0) {
+                pManager->setParticleBuff(pParticleBuff);
+                pParticleBuff += size;
+            }
+        }
+        if (childUnitBuffSize != 0) {
+            mpChildUnitBuff = pBuff + (jointBuffSize + particleBuffSize);
+        } else {
+            mpChildUnitBuff = nullptr;
+        }
+    }
+    return true;
+}
+
+bool uEffect::initJoint() {
+    for (u32 ctr = 0; ctr < mJointNum; ++ctr) {
+        cEffectJoint* pJoint = &mJoint[ctr];
+        if (!pJoint->allocMemory()) {
+            mStatus |= STATUS_MALLOC_ERROR;
+            return false;
+        }
+        addGeneratorBuffSize(pJoint->getAllocBuffSize());
+        initJointParam(pJoint);
+    }
+    return true;
+}
+
+__attribute__((weak)) void uEffect::releaseGenerator() {
+    if (mpManager != nullptr) {
+        cParticleManager* pManager = mpManager;
+        while (pManager != nullptr) {
+            cParticleManager* pNext = pManager->getNext();
+            delete pManager;
+            pManager = pNext;
         }
         mpManager = nullptr;
     }
     if (mJoint != nullptr) {
-        if (mJointNum != 0) {
-            cEffectJoint* v3_0 = mJoint;
-            for (unsigned int i3_3 = 0;;) {
-                v3_0[i3_3].freeMemory();
-                if ((i3_3 + 1u) >= mJointNum) {
-                    break;
-                } else {
-                    v3_0 = mJoint;
-                    i3_3 += 1u;
-                }
-            }
+        u32 ctr = 0;
+        while (ctr < mJointNum) {
+            mJoint[ctr].freeMemory();
+            ctr++;
         }
-        MtMemoryAllocator::getAllocator(uEffect::DTI)->memFree(static_cast<void*>(mJoint));
+        MtMemoryAllocator::getAllocator(uEffect::DTI)->memFree(mJoint);
         mpChildUnitBuff = nullptr;
         mJoint = nullptr;
     }
@@ -848,65 +976,6 @@ void uEffect::setupUnit() {
         } else {
             pManager->setup();
             pManager = pManager->mpNext;
-        }
-    }
-}
-
-void uEffect::moveChildUnit() {
-    cEffectUnitGenerator* pUnitGenerator = mpParentGenerator->getEffectUnitGenerator();
-    if (pUnitGenerator == nullptr) {
-        return;
-    }
-    cParticle* pParticle = reinterpret_cast<cParticle*>(mpChildUnitBuff);
-    cParticleMoveCommon* pParticleMoveCommon = reinterpret_cast<cParticleMoveCommon*>(pParticle + 1);
-    mLoopCtr = 0;
-    if (mStatus & STATUS_CHILD_UNIT_INIT) {
-        pParticle->start(mSetNo, 0);
-        pUnitGenerator->initChildUnitParticle(pParticle, pParticleMoveCommon, static_cast<f32>(mChildSetRate) * (1.0f / 256.0f), this);
-        mStatus &= ~STATUS_CHILD_UNIT_INIT;
-        mStatus |= STATUS_CHILD_UNIT_MOVE;
-    }
-    for (; mLoopCtr < mLoopNum; mLoopCtr++) {
-        pUnitGenerator->moveChildUnitParticle(pParticle, pParticleMoveCommon);
-    }
-    if (pParticle->isKill() || (pUnitGenerator->getStatus() & cParticleManager::MAN_STATUS_VANISH)) {
-        if (mStatus & STATUS_CHILD_UNIT_MOVE) {
-            doFinish();
-            mStatus &= ~STATUS_CHILD_UNIT_MOVE;
-        }
-    } else if (pUnitGenerator->getStatus() & cParticleManager::MAN_STATUS_CHILD_KEEP_HOLD_OFF) {
-        doKeepHoldOff();
-    }
-    mPos = pParticle->interpolatePos(mTimeInterpolationRate);
-    if (mAxisType != 6) {
-        u32 flag = pParticle->getFlag();
-        if (flag & cParticle::PTCL_FLAG_CALC_DIR) {
-            MtVector3 dir = pParticleMoveCommon->mCurDir.normalize();
-            if (!(flag & cParticle::PTCL_FLAG_CALC_WORLD_DIR)) {
-                dir = dir.transformNormal(pUnitGenerator->getJoint()->getWorldMatrix());
-            }
-            setDir(dir);
-        }
-        mWmatBase.setRotateQuaternion(mQuat);
-    }
-    mWmatBase.m[3] = MtVector4(mPos, 1.0f);
-    mWmat.m[0] = mWmatBase.m[0] * mScale.x;
-    mWmat.m[1] = mWmatBase.m[1] * mScale.y;
-    mWmat.m[2] = mWmatBase.m[2] * mScale.z;
-    mWmat.m[3] = mWmatBase.m[3];
-}
-
-void uEffect::moveJointAfter() {
-    mJointMoveNum = 0;
-    for (u32 ctr = 0; ctr < mJointNum; ++ctr) {
-        cEffectJoint* pJoint = &mJoint[ctr];
-        if (pJoint->isEnable()) {
-            pJoint->setPrevWorldPos(pJoint->getWorldPos());
-            if (checkJointContinue(ctr)) {
-                ++mJointMoveNum;
-            } else {
-                pJoint->setDisable();
-            }
         }
     }
 }
@@ -1025,6 +1094,47 @@ void uEffect::updateJointWorldMatrix(cEffectJoint* pJoint) {
     }
 }
 
+void uEffect::applyBillboardMatrix(cEffectJoint* pJoint) {
+    uCamera* pCamera = nullptr;
+    for (u32 ctr = 0; ctr < 8; ctr++) {
+        if (mDrawView & (1 << ctr)) {
+            pCamera = sCamera::getInstance()->getCamera(static_cast<sCamera::VIEWPORT_NO>(ctr));
+            if (pCamera) {
+                break;
+            }
+        }
+    }
+    if (!pCamera) {
+        return;
+    }
+    if (pJoint->mBillboardLookAt) {
+        MtMatrix wmat = pJoint->getWorldMatrix();
+        MtVector3 camPos = pCamera->getWorldPosFast();
+        MtVector3 camUp = pCamera->mCameraUp;
+        ::nEffect::calcLookAtWorldMat(&wmat, camPos, camUp);
+        pJoint->setWorldMatrix(wmat);
+        if (pJoint->getSubWmatFlag()) {
+            wmat = pJoint->getSubWorldMatrix();
+            ::nEffect::calcLookAtWorldMat(&wmat, camPos, camUp);
+        }
+        pJoint->setSubWorldMatrix(wmat);
+    } else {
+        MtMatrix viewInvMat = pCamera->getViewMat().inverse();
+        MtMatrix wmat = pJoint->getWorldMatrix();
+        MtVector4 pos = wmat.m[3];
+        wmat *= viewInvMat;
+        wmat.m[3] = pos;
+        pJoint->setWorldMatrix(wmat);
+        if (pJoint->getSubWmatFlag()) {
+            wmat = pJoint->getSubWorldMatrix();
+            pos = wmat.m[3];
+            wmat *= viewInvMat;
+            wmat.m[3] = pos;
+        }
+        pJoint->setSubWorldMatrix(wmat);
+    }
+}
+
 const MtMatrix& uEffect::getGeneratorParentWorldMatrix(s32 ParentNo, bool ParentSymmetry) const {
     if (mpParent == nullptr || ParentNo < 0) {
         return mWmatBase;
@@ -1051,11 +1161,6 @@ const MtMatrix& uEffect::getGeneratorSubParentWorldMatrix(s32 ParentNo, bool Par
         }
     }
     return mpParent->getWorldMatrix(ParentNo);
-}
-
-__attribute__((weak)) void uEffect::applyBillboardMatrix(cEffectJoint* pJoint) {
-    DDON_STUB("uEffect::applyBillboardMatrix")
-    /* stub */
 }
 
 void uEffect::setupGenerator(cParticleGenerator* pGenerator) {
@@ -1154,123 +1259,40 @@ void uEffect::stopSoundSe(cParticleManager* pManager) {
     }
 }
 
-__attribute__((weak)) bool uEffect::createParticleManager() {
-    DDON_STUB("uEffect::createParticleManager")
-    return {};
+const MtDTI& uEffect::getDTI() const {
+    return uEffect::DTI;
 }
 
-bool uEffect::allocGeneratorBuff() {
-    if (isUnitGenerator()) {
-        const u32 buffSize = sizeof(cEffectJoint);
-        mJoint = static_cast<cEffectJoint*>(MtMemoryAllocator::getAllocator(uEffect::DTI)->memAlloc(buffSize, 16));
-        if (mJoint == nullptr) {
-            mJointNum = 0;
-            mJointMoveNum = 0;
-            mGeneratorBuffSize = 0;
-            addStatus(STATUS_MALLOC_ERROR);
-            return false;
-        }
-        memset(mJoint, 0, buffSize);
-        mGeneratorBuffSize = buffSize;
-        mJointNum = 1;
-        mJointMoveNum = 1;
-        mJoint->constructParam(this);
-        mpManager->setJointNo(0);
-        mpManager->setJoint(mJoint);
-    } else {
-        const u32 jointIndexNum = mpEffectList->getJointNum();
-        const u32 jointIndexSize = jointIndexNum * sizeof(s32);
-        s32* jointNo = reinterpret_cast<s32*>(sEffect::getInstance()->getTempBuff(sMain::getInstance()->getJobThreadIndex(), jointIndexSize));
-        if (jointNo == nullptr) {
-            addStatus(STATUS_IMPROPER_RESOURCE);
-            return false;
-        }
-        u32 childUnitBuffSize = 0;
-        if (mpParentGenerator != nullptr) {
-            childUnitBuffSize = sizeof(cParticle) + cParticleGenerator::getParticleMoveSize(mpEffectList->mUnitMoveType);
-        }
-        for (u32 jointCtr = 0; jointCtr < jointIndexNum; jointCtr++) {
-            jointNo[jointCtr] = -1;
-        }
-        u32 particleBuffSize = 0;
-        u32 jointNum = 0;
-        for (cParticleManager* pManager = mpManager; pManager != nullptr; pManager = pManager->getNext()) {
-            const u32 index = pManager->getJointIndex();
-            if (jointNo[index] == -1) {
-                jointNo[index] = jointNum;
-                jointNum++;
-            }
-            pManager->setJointNo(jointNo[index]);
-            particleBuffSize += pManager->getParticleBuffSize();
-        }
-        const u32 jointBuffSize = sizeof(cEffectJoint) * jointNum;
-        const u32 buffSize = jointBuffSize + particleBuffSize + childUnitBuffSize;
-        u8* pBuff = static_cast<u8*>(MtMemoryAllocator::getAllocator(uEffect::DTI)->memAlloc(buffSize, 16));
-        if (pBuff == nullptr) {
-            mJointNum = 0;
-            mJointMoveNum = 0;
-            mGeneratorBuffSize = 0;
-            addStatus(STATUS_MALLOC_ERROR);
-            return false;
-        }
-        memset(pBuff, 0, buffSize);
-        mGeneratorBuffSize = buffSize;
-        mJoint = reinterpret_cast<cEffectJoint*>(pBuff);
-        mJointNum = jointNum;
-        mJointMoveNum = jointNum;
-        for (u32 jointCtr = 0; jointCtr < jointIndexNum; jointCtr++) {
-            const s32 no = jointNo[jointCtr];
-            if (no != -1) {
-                mJoint[no].constructParam(this, jointCtr, no);
-            }
-        }
-        u8* pParticleBuff = pBuff + jointBuffSize;
-        for (cParticleManager* pManager = mpManager; pManager != nullptr; pManager = pManager->getNext()) {
-            pManager->setJoint(&mJoint[pManager->getJointNo()]);
-            const u32 size = pManager->getParticleBuffSize();
-            if (size != 0) {
-                pManager->setParticleBuff(pParticleBuff);
-                pParticleBuff += size;
-            }
-        }
-        if (childUnitBuffSize != 0) {
-            mpChildUnitBuff = pBuff + (jointBuffSize + particleBuffSize);
-        } else {
-            mpChildUnitBuff = nullptr;
-        }
-    }
+u32 uEffect::getSynchroFilterDrawView() const {
+    return mDrawView;
+}
+
+u32 uEffect::getSynchroLightDrawView() const {
+    return mDrawView;
+}
+
+u32 uEffect::getParticleCustomPosSize(rEffectList::EFL_PARTICLE_CUSTOM* pCustomParam) const {
+    return 0;
+}
+
+u32 uEffect::getParticleCustomDrawBuffSize(rEffectList::EFL_PARTICLE_CUSTOM* pCustomParam) const {
+    return 0;
+}
+
+bool uEffect::moveParticleCustom(cParticleGenerator* pGenerator, cParticle* pParticle) {
+    return false;
+}
+
+bool uEffect::moveParticleMoveCustom(cParticleGenerator* pGenerator, cParticle* pParticle, cParticleMoveCustom* pParticleMove, bool ConstUpdateMode) {
     return true;
 }
 
-bool uEffect::initJoint() {
-    for (u32 ctr = 0; ctr < mJointNum; ++ctr) {
-        cEffectJoint* pJoint = &mJoint[ctr];
-        if (!pJoint->allocMemory()) {
-            mStatus |= STATUS_MALLOC_ERROR;
-            return false;
-        }
-        addGeneratorBuffSize(pJoint->getAllocBuffSize());
-        initJointParam(pJoint);
-    }
-    return true;
-}
-
-__attribute__((weak)) void uEffect::setSerialEffect(u32 LoopFrame) {
-    DDON_STUB("uEffect::setSerialEffect")
-    /* stub */
+uEffect* uEffect::openEffect() {
+    return new (16u) uEffect;
 }
 
 bool uEffect::isEffectSt() {
     return false;
-}
-
-inline uEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uEffect::MyDTI uEffect::DTI("uEffect", &::uBaseEffect::DTI, 608ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uEffect::MyDTI::newInstance() const {
-    DDON_STUB("uEffect::MyDTI::newInstance")
-    return nullptr;
 }
 
 inline void uEffect::applyUnitParam() {

@@ -14,16 +14,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtNetObject::getDTI() const {
-    return MtNetObject::DTI;
-}
+inline MtNetObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-void MtNetObject::operator delete(void* p_addr) {
-    MtMemoryAllocator::getAllocator(MtNetObject::DTI)->memFree(p_addr);
+MtNetObject::MyDTI MtNetObject::DTI("MtNetObject", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* MtNetObject::MyDTI::newInstance() const {
+    return new (16u) MtNetObject;
 }
 
 void* MtNetObject::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(MtNetObject::DTI)->memAlloc(sz, align, MtNetObject::DTI.mID);
+}
+
+void MtNetObject::operator delete(void* p_addr) {
+    MtMemoryAllocator::getAllocator(MtNetObject::DTI)->memFree(p_addr);
 }
 
 MtNetObject::MtNetObject() {
@@ -43,10 +47,6 @@ void MtNetObject::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFatal.mNo", &mFatal.mNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mFatal.mCause", &mFatal.mCause, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mFatal.mNative", &mFatal.mNative, 0u, 0u);
-}
-
-bool MtNetObject::isFatal() const {
-    return mFatal.mNo != 0;
 }
 
 void MtNetObject::getFatal(MtNetError* err) {
@@ -135,11 +135,11 @@ void MtNetObject::setFatal(s32 no, s32 cause, s32 native) {
     }
 }
 
-inline MtNetObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& MtNetObject::getDTI() const {
+    return MtNetObject::DTI;
+}
 
-MtNetObject::MyDTI MtNetObject::DTI("MtNetObject", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* MtNetObject::MyDTI::newInstance() const {
-    return new (16u) MtNetObject;
+bool MtNetObject::isFatal() const {
+    return mFatal.mNo != 0;
 }
 

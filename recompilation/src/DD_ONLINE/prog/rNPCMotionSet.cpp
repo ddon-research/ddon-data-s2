@@ -13,8 +13,142 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rNPCMotionSet::getDTI() const {
-    return rNPCMotionSet::DTI;
+MtObject* rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
+    return new (16u) rNPCMotionSet::InfoBinary::MotDataBinary;
+}
+
+MtObject* rNPCMotionSet::InfoBinary::MyDTI::newInstance() const {
+    return new (16u) rNPCMotionSet::InfoBinary;
+}
+
+rNPCMotionSet::InfoBinary::~InfoBinary() {
+    for (u32 i = 0; i < mMotListNum; ++i) {
+        mpMotList[i].~MotDataBinary();
+    }
+    mpMotList = nullptr;
+    mMotListNum = 0;
+}
+
+u32 rNPCMotionSet::InfoBinary::getMotionNo(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            if (data->mMotionNo > -1) {
+                return static_cast<u32>((data->mBankNo * 256) | data->mMotionNo);
+            }
+        }
+        return 0xFFFFFFFF;
+    } else {
+        return 0xFFFFFFFF;
+    }
+}
+
+u8 rNPCMotionSet::InfoBinary::getProbability(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mProbability;
+        } else {
+            return 100;
+        }
+    } else {
+        return 100;
+    }
+}
+
+s8 rNPCMotionSet::InfoBinary::getNext(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mNext;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s16 rNPCMotionSet::InfoBinary::getWait(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mWait;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s16 rNPCMotionSet::InfoBinary::getRandomWait(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mRandWait;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s8 rNPCMotionSet::InfoBinary::getFrame(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mFrame;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s16 rNPCMotionSet::InfoBinary::getStartFrame(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mStartFrame;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+bool rNPCMotionSet::InfoBinary::getDispItem(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mDispItem;
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+bool rNPCMotionSet::InfoBinary::getDisableCancel(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mDisableCancel;
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+MtObject* rNPCMotionSet::MyDTI::newInstance() const {
+    return new (16u) rNPCMotionSet;
 }
 
 rNPCMotionSet::~rNPCMotionSet() {
@@ -98,7 +232,7 @@ bool rNPCMotionSet::save(MtStream& out) {
     MtDataWriter w(out, 4096, 4096);
     w.writeU32(0x736d6e);
     w.writeU32(DATA_VERSION);
-    for (u32 type = 0; type < 8; ++type) {
+    for (u32 type = 0; type != 8; ++type) {
         const u32 nInfoNum = rNPCMotionSet::getInfoNum(type);
         w.writeU32(nInfoNum);
         u32 nSizeBinary = nInfoNum * sizeof(InfoBinary);
@@ -149,10 +283,6 @@ bool rNPCMotionSet::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rNPCMotionSet::getExt() const {
-    return "nms";
-}
-
 u32 rNPCMotionSet::getInfoNum(s32 type) const {
     if (static_cast<unsigned int>(type) <= 7) {
         return mArrayNum[type];
@@ -170,138 +300,8 @@ rNPCMotionSet::InfoBinary* rNPCMotionSet::getInfo(s32 type, u32 index) const {
     return nullptr;
 }
 
-MtObject* rNPCMotionSet::MyDTI::newInstance() const {
-    return new (16u) rNPCMotionSet;
-}
-
 const MtDTI& rNPCMotionSet::InfoBinary::getDTI() const {
     return rNPCMotionSet::InfoBinary::DTI;
-}
-
-rNPCMotionSet::InfoBinary::~InfoBinary() {
-    for (u32 i = 0; i < mMotListNum; ++i) {
-        mpMotList[i].~MotDataBinary();
-    }
-    mpMotList = nullptr;
-    mMotListNum = 0;
-}
-
-u32 rNPCMotionSet::InfoBinary::getMotionNo(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            if (data->mMotionNo > -1) {
-                return static_cast<u32>((data->mBankNo * 256) | data->mMotionNo);
-            }
-        }
-        return 0xFFFFFFFF;
-    } else {
-        return 0xFFFFFFFF;
-    }
-}
-
-u8 rNPCMotionSet::InfoBinary::getProbability(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mProbability;
-        } else {
-            return 100;
-        }
-    } else {
-        return 100;
-    }
-}
-
-s8 rNPCMotionSet::InfoBinary::getNext(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mNext;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-bool rNPCMotionSet::InfoBinary::getDispItem(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mDispItem;
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
-}
-
-bool rNPCMotionSet::InfoBinary::getDisableCancel(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mDisableCancel;
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
-}
-
-s16 rNPCMotionSet::InfoBinary::getWait(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mWait;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s16 rNPCMotionSet::InfoBinary::getStartFrame(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mStartFrame;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s16 rNPCMotionSet::InfoBinary::getRandomWait(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mRandWait;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s8 rNPCMotionSet::InfoBinary::getFrame(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mFrame;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
 }
 
 rNPCMotionSet::InfoBinary::MotDataBinary* rNPCMotionSet::InfoBinary::getMotList(u32 index) {
@@ -312,16 +312,16 @@ u32 rNPCMotionSet::InfoBinary::getMotListNum() {
     return mMotListNum;
 }
 
-MtObject* rNPCMotionSet::InfoBinary::MyDTI::newInstance() const {
-    return new (16u) rNPCMotionSet::InfoBinary;
+const MtDTI& rNPCMotionSet::getDTI() const {
+    return rNPCMotionSet::DTI;
+}
+
+MT_CTSTR rNPCMotionSet::getExt() const {
+    return "nms";
 }
 
 const MtDTI& rNPCMotionSet::InfoBinary::MotDataBinary::getDTI() const {
     return rNPCMotionSet::InfoBinary::MotDataBinary::DTI;
-}
-
-MtObject* rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
-    return new (16u) rNPCMotionSet::InfoBinary::MotDataBinary;
 }
 
 inline rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

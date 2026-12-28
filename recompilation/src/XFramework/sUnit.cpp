@@ -28,8 +28,152 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sUnit::getDTI() const {
-    return sUnit::DTI;
+sUnit* sUnit::mpInstance;
+
+MtObject* sUnit::UnitGroup::MyDTI::newInstance() const {
+    return new (16u) sUnit::UnitGroup;
+}
+
+void sUnit::UnitGroup::createProperty(MtPropertyList& s) {
+}
+
+MtUI* sUnit::UnitGroup::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* sUnit::MoveLine::MyDTI::newInstance() const {
+    return new (16u) sUnit::MoveLine;
+}
+
+static auto ddon_emit_0x01ba9260 __attribute__((used)) = &sUnit::MoveLine::setDeltaTime;
+
+void sUnit::MoveLine::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mParallel", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::isParallel), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setParallel), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mPause", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::isPause), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setPause), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mDraw", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::isDraw), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setDraw), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mDeltaTime", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getDeltaTime), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setDeltaTime), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "UnitNum", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getCount), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setCount), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "Unit", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getUnit), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setUnit), 161u, reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getCount), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setCount));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mCastDraw", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getCastDraw), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setCastDraw), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mRecvDraw", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getRecvDraw), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setRecvDraw), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+static auto ddon_emit_0x01ba9270 __attribute__((used)) = &sUnit::MoveLine::isParallel;
+
+static auto ddon_emit_0x01ba9280 __attribute__((used)) = &sUnit::MoveLine::setParallel;
+
+static auto ddon_emit_0x01ba9290 __attribute__((used)) = &sUnit::MoveLine::isPause;
+
+static auto ddon_emit_0x01ba92a0 __attribute__((used)) = &sUnit::MoveLine::setPause;
+
+static auto ddon_emit_0x01ba92c0 __attribute__((used)) = &sUnit::MoveLine::isDraw;
+
+static auto ddon_emit_0x01ba92d0 __attribute__((used)) = &sUnit::MoveLine::setDraw;
+
+static auto ddon_emit_0x01ba92f0 __attribute__((used)) = &sUnit::MoveLine::getDeltaTime;
+
+u32 sUnit::MoveLine::getCount() {
+    unsigned int i0_0 = 0;
+    for (cUnit* punit = mpTop;;) {
+        if (punit == nullptr) {
+            break;
+        } else {
+            i0_0 += 1u;
+            punit = punit->mpNextUnit;
+        }
+    }
+    return i0_0;
+}
+
+void sUnit::MoveLine::setCount(u32) {
+}
+
+cUnit* sUnit::MoveLine::getUnit(u32 index) {
+    u32 i = 0;
+    for (cUnit* punit = mpTop; punit != nullptr; punit = punit->mpNextUnit) {
+        if (i == index) {
+            return punit;
+        }
+        i++;
+    }
+    return nullptr;
+}
+
+void sUnit::MoveLine::setUnit(cUnit* punit, u32 i) {
+    if (punit == nullptr) {
+        return;
+    }
+    (sUnit::mpInstance)->sUnit::addBottom(static_cast<MOVE_LINE>(mLineType), punit, u64(0));
+}
+
+static auto ddon_emit_0x01ba9310 __attribute__((used)) = &sUnit::MoveLine::getCastDraw;
+
+static auto ddon_emit_0x01ba9320 __attribute__((used)) = &sUnit::MoveLine::setCastDraw;
+
+static auto ddon_emit_0x01ba9340 __attribute__((used)) = &sUnit::MoveLine::getRecvDraw;
+
+static auto ddon_emit_0x01ba9350 __attribute__((used)) = &sUnit::MoveLine::setRecvDraw;
+
+MtUI* sUnit::MoveLine::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool sUnit::addBottom(MOVE_LINE n, cUnit* punit, u64 groupbit) {
+    if (punit != nullptr) {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+            }
+            cUnit* t0 = mMoveLine[n].mpBottom;
+            if (t0 != nullptr) {
+                t0->mpNextUnit = punit;
+            }
+            punit->mpNextUnit = nullptr;
+            punit->mpPrevUnit = t0;
+            mMoveLine[n].mpBottom = punit;
+            if (mMoveLine[n].mpTop == nullptr) {
+                mMoveLine[n].mpTop = punit;
+                punit->mpPrevUnit = nullptr;
+            }
+            punit->mMoveLine = n;
+            setUnitGroupBit(punit, groupbit);
+            evAddUnit(*punit);
+            if (mThreadSafe || (cSystem::mJobSafe)) {
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+            return true;
+        } else {
+            cUnit* t0 = mMoveLine[n].mpBottom;
+            if (t0 != nullptr) {
+                t0->mpNextUnit = punit;
+            }
+            punit->mpNextUnit = nullptr;
+            punit->mpPrevUnit = t0;
+            mMoveLine[n].mpBottom = punit;
+            if (mMoveLine[n].mpTop == nullptr) {
+                mMoveLine[n].mpTop = punit;
+                punit->mpPrevUnit = nullptr;
+            }
+            punit->mMoveLine = n;
+            setUnitGroupBit(punit, groupbit);
+            evAddUnit(*punit);
+            if (mThreadSafe || (cSystem::mJobSafe)) {
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+            return true;
+        }
+    } else {
+        return false;
+    }
+}
+
+MtObject* sUnit::MyDTI::newInstance() const {
+    return new (16u) sUnit(32u, 64u);
 }
 
 sUnit::sUnit(u32 line_num, u32 group_num) {
@@ -54,6 +198,84 @@ sUnit::~sUnit() {
     mpInstance = nullptr;
 }
 
+void sUnit::draw(cDraw* pdraw) {
+    nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_DRAW);
+    u32 num = sMain::getInstance()->getJobThreadNum();
+    u32 mode = pdraw->mContext.drawmode;
+    u32 view = 1u << pdraw->mContext.view;
+    if (mJobSafe || num == 1) {
+        nPrim::beginBranch(pdraw, nullptr, 0, true);
+        for (u32 i = 0; i < sUnit::getInstance()->mLineNum; i++) {
+            u32 moveLineId = getMoveLineId(i);
+            if (!mMoveLine[moveLineId].isDraw()) { continue; }
+            if (mbLimitCastReceiver) {
+                const u32 draw_mode = pdraw->mContext.drawmode;
+                if ((draw_mode & (nDraw::MODE_SHADOW0_CAST | nDraw::MODE_SHADOW1_CAST)) && !mMoveLine[moveLineId].getCastDraw()) { continue; }
+                if ((draw_mode & (nDraw::MODE_SHADOW0_RECV | nDraw::MODE_SHADOW1_RECV)) && !mMoveLine[moveLineId].getRecvDraw()) { continue; }
+            }
+            cUnit* punit = sUnit::getInstance()->mMoveLine[moveLineId].mpTop;
+            while (punit) {
+                cUnit* pnext = punit->getNextUnit();
+                u32 um = punit->getDrawMode();
+                if (punit->isDraw() && (um & mode) && (um & pdraw->mContext.drawmask_and) == pdraw->mContext.drawmask_equal && (punit->mDrawView & view) && !(punit->mUnitGroup & ~mGroupDrawFlag)) {
+                    punit->draw(pdraw);
+                }
+                punit = pnext;
+            }
+        }
+        if (pdraw->mContext.pscene == sRender::getInstance()->getPrimaryScene()) {
+            MtObject* inst = sUnit::getInstance()->mpDrawHookInstance;
+            MT_MFUNCPTRU32 func = sUnit::getInstance()->mpDrawHookCallBack;
+            if (inst && func) {
+                (inst->*func)(pdraw, 0);
+            }
+        }
+        nPrim::endBranch(pdraw, nullptr, 0);
+    } else {
+        pdraw->scatterCommand(mSubDraw, num);
+        nPrim::beginBranch(pdraw, mSubDraw, num, true);
+        for (u32 i = 0; i < 6; i++) {
+            sMain::getInstance()->mJobThread[i].job_id = reinterpret_cast<uintptr>(&mSubDraw[i]);
+        }
+        for (u32 i = 0; i < sUnit::getInstance()->mLineNum; i++) {
+            u32 moveLineId = getMoveLineId(i);
+            if (!mMoveLine[moveLineId].isDraw()) { continue; }
+            if (mbLimitCastReceiver) {
+                const u32 draw_mode = pdraw->mContext.drawmode;
+                if ((draw_mode & (nDraw::MODE_SHADOW0_CAST | nDraw::MODE_SHADOW1_CAST)) && !mMoveLine[moveLineId].getCastDraw()) { continue; }
+                if ((draw_mode & (nDraw::MODE_SHADOW0_RECV | nDraw::MODE_SHADOW1_RECV)) && !mMoveLine[moveLineId].getRecvDraw()) { continue; }
+            }
+            cUnit* punit = sUnit::getInstance()->mMoveLine[moveLineId].mpTop;
+            while (punit) {
+                cUnit* pnext = punit->getNextUnit();
+                u32 um = punit->getDrawMode();
+                if (punit->isDraw() && (um & mode) && (um & pdraw->mContext.drawmask_and) == pdraw->mContext.drawmask_equal && (punit->mDrawView & view) && !(punit->mUnitGroup & ~mGroupDrawFlag)) {
+                    sMain::getInstance()->addJob(punit, reinterpret_cast<MT_MFUNC>(&cUnit::draw));
+                }
+                punit = pnext;
+            }
+        }
+        sMain::getInstance()->executeJob(sMain::JOB_DYNAMICID);
+        if (pdraw->mContext.pscene == sRender::getInstance()->getPrimaryScene()) {
+            MtObject* inst = sUnit::getInstance()->mpDrawHookInstance;
+            MT_MFUNCPTRU32 func = sUnit::getInstance()->mpDrawHookCallBack;
+            if (inst && func) {
+                (inst->*func)(pdraw, 0);
+            }
+        }
+        nPrim::endBranch(pdraw, mSubDraw, num);
+        pdraw->gatherCommand(mSubDraw, num);
+    }
+}
+
+bool sUnit::isGroupDraw(const cUnit* punit) const {
+    if (punit != nullptr) {
+        return (punit->mUnitGroup & (~mGroupDrawFlag)) == 0;
+    } else {
+        return false;
+    }
+}
+
 void sUnit::reset() {
     for (u32 i = 0; i < ::sUnit::getInstance()->mLineNum; i++) {
         MoveLine* pl = &mMoveLine[getMoveLineId(i)];
@@ -65,72 +287,6 @@ void sUnit::reset() {
             punit = pnext;
         }
         pl->mpTop = pl->mpBottom = nullptr;
-    }
-}
-
-void sUnit::move() {
-    nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_MOVE);
-    if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
-        return;
-    }
-    if ((sUnit::mpInstance)->mLineNum == 0) {
-        return;
-    }
-    u32 i = 0;
-    do {
-        move(static_cast<MOVE_LINE>(getMoveLineId(i)));
-        i += 1u;
-    } while (i < (sUnit::mpInstance)->mLineNum);
-}
-
-void sUnit::moveAfter() {
-    nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_MOVEAFTER);
-    if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
-        return;
-    }
-    if ((sUnit::mpInstance)->mLineNum == 0) {
-        return;
-    }
-    u32 i = 0;
-    do {
-        moveAfter(static_cast<MOVE_LINE>(getMoveLineId(i)));
-        i += 1u;
-    } while (i < (sUnit::mpInstance)->mLineNum);
-}
-
-void sUnit::sync() {
-    nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_SYNC);
-    if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
-        return;
-    }
-    if ((sUnit::mpInstance)->mLineNum == 0) {
-        return;
-    }
-    u32 i = 0;
-    do {
-        sync(static_cast<MOVE_LINE>(getMoveLineId(i)));
-        i += 1u;
-    } while (i < (sUnit::mpInstance)->mLineNum);
-}
-
-MtUI* sUnit::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
-}
-
-void sUnit::createProperty(MtPropertyList& s) {
-    this->cSystem::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "Draw Command Cache Enable", &mbDrawCommandCacheEnableUpdate, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Flush Draw Command Cache All Unit", static_cast<MT_MFUNC>(&::sUnit::forceFlushDrawCommandCache), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMoveLine", static_cast<MtObject*>(&mMoveLine[0]), 32u, (sUnit::mpInstance)->mLineNum);
-}
-
-void sUnit::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    u32 i = 0;
-    if ((sUnit::mpInstance)->mLineNum != 0) {
-        do {
-            applyWorldOffset(offset, static_cast<MOVE_LINE>(i), absolute_offset);
-            i += 1u;
-        } while (i < (sUnit::mpInstance)->mLineNum);
     }
 }
 
@@ -208,14 +364,150 @@ MT_CTSTR sUnit::getLineName(MOVE_LINE n) {
     }
 }
 
-__attribute__((weak)) void sUnit::draw(cDraw* pdraw) {
-    DDON_STUB("sUnit::draw")
-    /* stub */
+void sUnit::move() {
+    nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_MOVE);
+    if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
+        return;
+    }
+    if ((sUnit::mpInstance)->mLineNum == 0) {
+        return;
+    }
+    u32 i = 0;
+    do {
+        move(static_cast<MOVE_LINE>(getMoveLineId(i)));
+        i += 1u;
+    } while (i < (sUnit::mpInstance)->mLineNum);
 }
 
-__attribute__((weak)) void sUnit::move(MOVE_LINE n) {
-    DDON_STUB("sUnit::move")
-    /* stub */
+void sUnit::moveAfter() {
+    nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_MOVEAFTER);
+    if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
+        return;
+    }
+    if ((sUnit::mpInstance)->mLineNum == 0) {
+        return;
+    }
+    u32 i = 0;
+    do {
+        moveAfter(static_cast<MOVE_LINE>(getMoveLineId(i)));
+        i += 1u;
+    } while (i < (sUnit::mpInstance)->mLineNum);
+}
+
+void sUnit::sync() {
+    nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_SYNC);
+    if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
+        return;
+    }
+    if ((sUnit::mpInstance)->mLineNum == 0) {
+        return;
+    }
+    u32 i = 0;
+    do {
+        sync(static_cast<MOVE_LINE>(getMoveLineId(i)));
+        i += 1u;
+    } while (i < (sUnit::mpInstance)->mLineNum);
+}
+
+void sUnit::move(MOVE_LINE n) {
+    if (::sMain::getInstance()->isPause()) {
+        return;
+    }
+    if (mMoveLine[n].isPause()) {
+        return;
+    }
+    f32 dt = ::sMain::getInstance()->getDeltaTime() * mMoveLine[n].getDeltaTime();
+    cUnit* punit = mMoveLine[n].mpTop;
+    if (punit == nullptr) {
+        return;
+    }
+    bool parallel = mMoveLine[n].isParallel();
+    MT_CTSTR linename = getLineName(n);
+    u64 groupMoveFlag = mGroupMoveFlag;
+    while (punit != nullptr) {
+        cUnit* pnext = punit->getNextUnit();
+        __builtin_prefetch(pnext, 0, 3);
+        if ((punit->mUnitGroup & ~groupMoveFlag) == 0) {
+            punit->setDeltaTime(dt);
+            u32 bf = punit->mBeFlag;
+            switch (bf) {
+            case cUnit::BEFLAG_PRE_MOVE:
+                punit->mBeFlag = cUnit::BEFLAG_MOVE;
+                punit->setup();
+                break;
+            case cUnit::BEFLAG_PRE_DELETE:
+                punit->mBeFlag = cUnit::BEFLAG_DELETE;
+                punit = pnext;
+                continue;
+            case cUnit::BEFLAG_DELETE:
+                punit->mBeFlag = cUnit::BEFLAG_DISABLE;
+                remove(punit);
+                delete punit;
+                punit = pnext;
+                continue;
+            }
+            if (punit->mBeFlag == cUnit::BEFLAG_MOVE && (punit->mUnitAttr & cUnit::UATTR_MOVE)) {
+                if (parallel) {
+                    ::sMain::getInstance()->addJob(punit, static_cast<MT_MFUNC>(&cUnit::move));
+                } else {
+                    punit->move();
+                }
+            }
+        }
+        punit = pnext;
+    }
+    if (parallel) {
+        ::sMain::getInstance()->executeJob(::sMain::JOB_DYNAMIC);
+    }
+}
+
+bool sUnit::remove(cUnit* punit) {
+    if (punit != nullptr) {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+        if (punit->mMoveLine == 127) {
+            if (mThreadSafe || (cSystem::mJobSafe)) {
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+            return false;
+        } else {
+            cUnit* t0 = punit->mpNextUnit;
+            cUnit* t1 = punit->mpPrevUnit;
+            if (t1 != nullptr) {
+                t1->mpNextUnit = t0;
+                if (punit->mpNextUnit != nullptr) {
+                    punit->mpNextUnit->mpPrevUnit = t1;
+                } else {
+                    mMoveLine[punit->mMoveLine].mpBottom = t1;
+                }
+            } else {
+                mMoveLine[punit->mMoveLine].mpTop = t0;
+                if (t0 != nullptr) {
+                    t0->mpPrevUnit = t1;
+                } else {
+                    mMoveLine[punit->mMoveLine].mpBottom = t1;
+                }
+            }
+            punit->mpPrevUnit = nullptr;
+            punit->mpNextUnit = nullptr;
+            punit->mMoveLine = 127;
+            removeUnitGroupAll(punit);
+            evRemoveUnit(*punit);
+            if (mThreadSafe || (cSystem::mJobSafe)) {
+                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+            return true;
+        }
+    } else {
+        return false;
+    }
 }
 
 void sUnit::moveAfter(MOVE_LINE n) {
@@ -312,52 +604,24 @@ void sUnit::applyWorldOffset(const MtVector3& offset, MOVE_LINE n, const MtVecto
     }
 }
 
-bool sUnit::remove(cUnit* punit) {
-    if (punit != nullptr) {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-            }
-        }
-        if (punit->mMoveLine == 127) {
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return false;
-        } else {
-            cUnit* t0 = punit->mpNextUnit;
-            cUnit* t1 = punit->mpPrevUnit;
-            if (t1 != nullptr) {
-                t1->mpNextUnit = t0;
-                if (punit->mpNextUnit != nullptr) {
-                    punit->mpNextUnit->mpPrevUnit = t1;
-                } else {
-                    mMoveLine[punit->mMoveLine].mpBottom = t1;
-                }
-            } else {
-                mMoveLine[punit->mMoveLine].mpTop = t0;
-                if (t0 != nullptr) {
-                    t0->mpPrevUnit = t1;
-                } else {
-                    mMoveLine[punit->mMoveLine].mpBottom = t1;
-                }
-            }
-            punit->mpPrevUnit = nullptr;
-            punit->mpNextUnit = nullptr;
-            punit->mMoveLine = 127;
-            removeUnitGroupAll(punit);
-            evRemoveUnit(*punit);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return true;
-        }
-    } else {
-        return false;
+MtUI* sUnit::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
+}
+
+void sUnit::createProperty(MtPropertyList& s) {
+    this->cSystem::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "Draw Command Cache Enable", &mbDrawCommandCacheEnableUpdate, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Flush Draw Command Cache All Unit", static_cast<MT_MFUNC>(&::sUnit::forceFlushDrawCommandCache), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMoveLine", static_cast<MtObject*>(&mMoveLine[0]), 32u, (sUnit::mpInstance)->mLineNum);
+}
+
+void sUnit::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    u32 i = 0;
+    if ((sUnit::mpInstance)->mLineNum != 0) {
+        do {
+            applyWorldOffset(offset, static_cast<MOVE_LINE>(i), absolute_offset);
+            i += 1u;
+        } while (i < (sUnit::mpInstance)->mLineNum);
     }
 }
 
@@ -414,56 +678,27 @@ bool sUnit::addTop(MOVE_LINE n, cUnit* punit, u64 groupbit) {
     }
 }
 
-bool sUnit::addBottom(MOVE_LINE n, cUnit* punit, u64 groupbit) {
-    if (punit != nullptr) {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-            }
-            cUnit* t0 = mMoveLine[n].mpBottom;
-            if (t0 != nullptr) {
-                t0->mpNextUnit = punit;
-            }
-            punit->mpNextUnit = nullptr;
-            punit->mpPrevUnit = t0;
-            mMoveLine[n].mpBottom = punit;
-            if (mMoveLine[n].mpTop == nullptr) {
-                mMoveLine[n].mpTop = punit;
-                punit->mpPrevUnit = nullptr;
-            }
-            punit->mMoveLine = n;
-            setUnitGroupBit(punit, groupbit);
-            evAddUnit(*punit);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return true;
-        } else {
-            cUnit* t0 = mMoveLine[n].mpBottom;
-            if (t0 != nullptr) {
-                t0->mpNextUnit = punit;
-            }
-            punit->mpNextUnit = nullptr;
-            punit->mpPrevUnit = t0;
-            mMoveLine[n].mpBottom = punit;
-            if (mMoveLine[n].mpTop == nullptr) {
-                mMoveLine[n].mpTop = punit;
-                punit->mpPrevUnit = nullptr;
-            }
-            punit->mMoveLine = n;
-            setUnitGroupBit(punit, groupbit);
-            evAddUnit(*punit);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return true;
-        }
+void sUnit::setUnitGroupBit(cUnit* punit, u64 groupbit) {
+    if (punit == nullptr) {
+        return;
+    }
+    if (mGroupCount == 0) {
+        return;
+    }
+    cAutoCriticalSection cs(this);
+    removeUnitGroupAll(punit);
+    if (groupbit == 0) {
+        setDefaultUnitGroup(punit);
     } else {
-        return false;
+        punit->mUnitGroup = groupbit;
+    }
+    punit->mUnitGroup |= punit->getSystemUnitGroup();
+    u64 group = punit->mUnitGroup;
+    for (u32 i = 0; i < mGroupCount; i++) {
+        if (group & 1) {
+            mUnitGroup[i].mUnits.add(punit);
+        }
+        group >>= 1;
     }
 }
 
@@ -473,6 +708,22 @@ bool sUnit::addBottom(MOVE_LINE n, cUnit* punit, const cUnit* pSrcUnit) {
     } else {
         return addBottom(n, punit, u64(0));
     }
+}
+
+void sUnit::removeUnitGroupAll(cUnit* punit) {
+    if (punit == nullptr) {
+        return;
+    }
+    lock();
+    u64 group = punit->mUnitGroup;
+    for (u32 i = 0; i < mGroupCount; i++) {
+        if (group & 1) {
+            mUnitGroup[i].mUnits.erase(punit);
+        }
+        group >>= 1;
+    }
+    unlock();
+    punit->mUnitGroup = 0;
 }
 
 s32 sUnit::getUnitNum(MOVE_LINE n) {
@@ -570,60 +821,6 @@ bool sUnit::isDrawUnit(const cUnit* punit) const {
     return false;
 }
 
-void sUnit::forceFlushDrawCommandCache() {
-    if ((sUnit::mpInstance)->mLineNum != 0) {
-        sUnit* v0_0 = sUnit::mpInstance;
-        unsigned int i0_8 = 0;
-        cUnit* v1_3;
-        const MtDTI* v2_0;
-        sUnit* v5_0;
-        for (;;) {
-            if (mMoveLine[i0_8].mpTop == nullptr) {
-                v5_0 = v0_0;
-            } else {
-                v1_3 = mMoveLine[i0_8].mpTop;
-                for (;;) {
-                    cUnit* pnext = v1_3->mpNextUnit;
-                    const MtDTI& t0 = v1_3->getDTI();
-                    MT_CTSTR v2_1 = uBaseModel::DTI.mName;
-                    v2_0 = &t0;
-                    for (;;) {
-                        if (v2_1 != v2_0->mName) {
-                            if (v2_0->mpParent != nullptr) {
-                                v2_0 = v2_0->mpParent;
-                            } else {
-                                break;
-                            }
-                        } else {
-                            static_cast<uBaseModel*>(v1_3)->clearCommandCache();
-                            break;
-                        }
-                    }
-                    if (pnext != nullptr) {
-                        v1_3 = pnext;
-                    } else {
-                        break;
-                    }
-                }
-                v5_0 = sUnit::mpInstance;
-            }
-            if ((i0_8 + 1u) < v5_0->mLineNum) {
-                v0_0 = v5_0;
-                i0_8 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-void sUnit::updateDrawCommandCache() {
-    if (mbDrawCommandCacheEnableUpdate != mbDrawCommandCacheEnable) {
-        mbDrawCommandCacheEnable = mbDrawCommandCacheEnableUpdate;
-        forceFlushDrawCommandCache();
-    }
-}
-
 void sUnit::setUnitGroupMove(u32 group, bool flag) {
     if (group < mGroupCount) {
         const u64 t1 = static_cast<u64>(1) << static_cast<unsigned char>(group);
@@ -643,6 +840,22 @@ void sUnit::setUnitGroupDraw(u32 group, bool flag) {
         } else {
             mGroupDrawFlag &= ~t1;
         }
+    }
+}
+
+bool sUnit::isGroupMove(const cUnit* punit) const {
+    if (punit != nullptr) {
+        return (punit->mUnitGroup & (~mGroupMoveFlag)) == 0;
+    } else {
+        return false;
+    }
+}
+
+bool sUnit::isGroupMove(u32 group) const {
+    if (group < mGroupCount) {
+        return ((mGroupMoveFlag >> (group & 63u)) & 1ul) != 0;
+    } else {
+        return false;
     }
 }
 
@@ -720,30 +933,6 @@ MT_CTSTR sUnit::getGroupName(u32 group) {
     }
 }
 
-void sUnit::setUnitGroupBit(cUnit* punit, u64 groupbit) {
-    if (punit == nullptr) {
-        return;
-    }
-    if (mGroupCount == 0) {
-        return;
-    }
-    cAutoCriticalSection cs(this);
-    removeUnitGroupAll(punit);
-    if (groupbit == 0) {
-        setDefaultUnitGroup(punit);
-    } else {
-        punit->mUnitGroup = groupbit;
-    }
-    punit->mUnitGroup |= punit->getSystemUnitGroup();
-    u64 group = punit->mUnitGroup;
-    for (u32 i = 0; i < mGroupCount; i++) {
-        if (group & 1) {
-            mUnitGroup[i].mUnits.add(punit);
-        }
-        group >>= 1;
-    }
-}
-
 void sUnit::setDefaultUnitGroup(cUnit* punit) {
     if (punit == nullptr) {
         return;
@@ -779,30 +968,6 @@ void sUnit::removeUnitGroup(cUnit* punit, u32 group) {
     }
 }
 
-bool sUnit::isGroupDraw(const cUnit* punit) const {
-    if (punit != nullptr) {
-        return (punit->mUnitGroup & (~mGroupDrawFlag)) == 0;
-    } else {
-        return false;
-    }
-}
-
-bool sUnit::isGroupMove(const cUnit* punit) const {
-    if (punit != nullptr) {
-        return (punit->mUnitGroup & (~mGroupMoveFlag)) == 0;
-    } else {
-        return false;
-    }
-}
-
-bool sUnit::isGroupMove(u32 group) const {
-    if (group < mGroupCount) {
-        return ((mGroupMoveFlag >> (group & 63u)) & 1ul) != 0;
-    } else {
-        return false;
-    }
-}
-
 const MtArray* sUnit::getGroupArray(u32 group) const {
     if (group < mGroupCount) {
         return &mUnitGroup[group].mUnits;
@@ -811,20 +976,51 @@ const MtArray* sUnit::getGroupArray(u32 group) const {
     }
 }
 
-void sUnit::removeUnitGroupAll(cUnit* punit) {
-    if (punit == nullptr) {
-        return;
-    }
-    lock();
-    u64 group = punit->mUnitGroup;
-    for (u32 i = 0; i < mGroupCount; i++) {
-        if (group & 1) {
-            mUnitGroup[i].mUnits.erase(punit);
+void sUnit::forceFlushDrawCommandCache() {
+    if ((sUnit::mpInstance)->mLineNum != 0) {
+        sUnit* v0_0 = sUnit::mpInstance;
+        unsigned int i0_8 = 0;
+        cUnit* v1_3;
+        const MtDTI* v2_0;
+        sUnit* v5_0;
+        for (;;) {
+            if (mMoveLine[i0_8].mpTop == nullptr) {
+                v5_0 = v0_0;
+            } else {
+                v1_3 = mMoveLine[i0_8].mpTop;
+                for (;;) {
+                    cUnit* pnext = v1_3->mpNextUnit;
+                    const MtDTI& t0 = v1_3->getDTI();
+                    MT_CTSTR v2_1 = uBaseModel::DTI.mName;
+                    v2_0 = &t0;
+                    for (;;) {
+                        if (v2_1 != v2_0->mName) {
+                            if (v2_0->mpParent != nullptr) {
+                                v2_0 = v2_0->mpParent;
+                            } else {
+                                break;
+                            }
+                        } else {
+                            static_cast<uBaseModel*>(v1_3)->clearCommandCache();
+                            break;
+                        }
+                    }
+                    if (pnext != nullptr) {
+                        v1_3 = pnext;
+                    } else {
+                        break;
+                    }
+                }
+                v5_0 = sUnit::mpInstance;
+            }
+            if ((i0_8 + 1u) < v5_0->mLineNum) {
+                v0_0 = v5_0;
+                i0_8 += 1u;
+            } else {
+                break;
+            }
         }
-        group >>= 1;
     }
-    unlock();
-    punit->mUnitGroup = 0;
 }
 
 void sUnit::resetDrawCommandCacheCount() {
@@ -833,9 +1029,52 @@ void sUnit::resetDrawCommandCacheCount() {
 void sUnit::calcDrawCommandCacheRate() {
 }
 
-__attribute__((weak)) u32 sUnit::getInvolveSphereUnits(cDraw* pDraw, cUnit* * pUnitArray, u32 maxUnitNum, MtSphere& sphere) {
-    DDON_STUB("sUnit::getInvolveSphereUnits")
-    return {};
+void sUnit::updateDrawCommandCache() {
+    if (mbDrawCommandCacheEnableUpdate != mbDrawCommandCacheEnable) {
+        mbDrawCommandCacheEnable = mbDrawCommandCacheEnableUpdate;
+        forceFlushDrawCommandCache();
+    }
+}
+
+u32 sUnit::getInvolveSphereUnits(cDraw* pDraw, cUnit* * pUnitArray, u32 maxUnitNum, MtSphere& sphere) {
+    const u32 nLine = mLineNum;
+    u32 num = 0;
+    u32 mode = pDraw->mContext.drawmode;
+    u32 view = 1u << pDraw->mContext.view;
+    for (u32 i = 0; i < nLine; i++) {
+        if (!mMoveLine[i].isDraw()) {
+            continue;
+        }
+        if ((mode & (nDraw::MODE_SHADOW0_CAST | nDraw::MODE_SHADOW1_CAST)) && !mMoveLine[i].getCastDraw()) {
+            continue;
+        }
+        if ((mode & (nDraw::MODE_SHADOW0_RECV | nDraw::MODE_SHADOW1_RECV)) && !mMoveLine[i].getRecvDraw()) {
+            continue;
+        }
+        cUnit* pUnit = mMoveLine[i].mpTop;
+        while (pUnit != nullptr) {
+            cUnit* pnext = pUnit->getNextUnit();
+            u32 um = pUnit->getDrawMode();
+            if (pUnit->isDraw() && (um & mode) && ((um & pDraw->mContext.drawmask_and) == pDraw->mContext.drawmask_equal) && (pUnit->getDrawView() & view) && ((pUnit->getUnitGroup() & ~mGroupDrawFlag) == 0)) {
+                MtSphere unit_sphere;
+                if (pUnit->getBoundary(&unit_sphere)) {
+                    bool including = false;
+                    if (strstr(pUnit->getDTI().getName(), "Instancing") != nullptr) {
+                        including = true;
+                    } else {
+                        including = MtCollision::intersect(unit_sphere, sphere);
+                    }
+                    if (including) {
+                        if (num < maxUnitNum) {
+                            pUnitArray[num++] = pUnit;
+                        }
+                    }
+                }
+            }
+            pUnit = pnext;
+        }
+    }
+    return num;
 }
 
 void sUnit::drawInvolvingArray(cDraw* pdraw, cUnit* * pUnitArray, u32 unit_num) {
@@ -845,26 +1084,6 @@ void sUnit::drawInvolvingArray(cDraw* pdraw, cUnit* * pUnitArray, u32 unit_num) 
         punit->draw(pdraw);
     }
     nPrim::endBranch(pdraw, nullptr, 0);
-}
-
-u32 sUnit::getMoveLineId(u32 i) {
-    return i;
-}
-
-u32 sUnit::getNextMoveLineId(u32 i) {
-    return i + 1u;
-}
-
-u32 sUnit::getPrevMoveLineId(u32 i) {
-    return i - 1u;
-}
-
-u32 sUnit::getLastMoveLineId() {
-    return mLineNum - 1u;
-}
-
-u32 sUnit::getMoveLineOrder(u32 i) {
-    return i;
 }
 
 void sUnit::updateHardwareDispCtrl() {
@@ -893,107 +1112,36 @@ void sUnit::updateHardwareDispCtrl() {
     }
 }
 
-sUnit* sUnit::mpInstance;
-
-MtObject* sUnit::MyDTI::newInstance() const {
-    return new (16u) sUnit(32u, 64u);
+const MtDTI& sUnit::UnitGroup::getDTI() const {
+    return sUnit::UnitGroup::DTI;
 }
 
 const MtDTI& sUnit::MoveLine::getDTI() const {
     return sUnit::MoveLine::DTI;
 }
 
-void sUnit::MoveLine::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mParallel", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::isParallel), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setParallel), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mPause", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::isPause), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setPause), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mDraw", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::isDraw), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setDraw), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mDeltaTime", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getDeltaTime), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setDeltaTime), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "UnitNum", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getCount), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setCount), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "Unit", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getUnit), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setUnit), 161u, reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getCount), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setCount));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mCastDraw", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getCastDraw), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setCastDraw), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "mRecvDraw", reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::getRecvDraw), reinterpret_cast<MT_MFUNC>(&::sUnit::MoveLine::setRecvDraw), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+const MtDTI& sUnit::getDTI() const {
+    return sUnit::DTI;
 }
 
-MtUI* sUnit::MoveLine::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+u32 sUnit::getMoveLineId(u32 i) {
+    return i;
 }
 
-cUnit* sUnit::MoveLine::getUnit(u32 index) {
-    u32 i = 0;
-    for (cUnit* punit = mpTop; punit != nullptr; punit = punit->mpNextUnit) {
-        if (i == index) {
-            return punit;
-        }
-        i++;
-    }
-    return nullptr;
+u32 sUnit::getNextMoveLineId(u32 i) {
+    return i + 1u;
 }
 
-void sUnit::MoveLine::setUnit(cUnit* punit, u32 i) {
-    if (punit == nullptr) {
-        return;
-    }
-    (sUnit::mpInstance)->sUnit::addBottom(static_cast<MOVE_LINE>(mLineType), punit, u64(0));
+u32 sUnit::getPrevMoveLineId(u32 i) {
+    return i - 1u;
 }
 
-u32 sUnit::MoveLine::getCount() {
-    unsigned int i0_0 = 0;
-    for (cUnit* punit = mpTop;;) {
-        if (punit == nullptr) {
-            break;
-        } else {
-            i0_0 += 1u;
-            punit = punit->mpNextUnit;
-        }
-    }
-    return i0_0;
+u32 sUnit::getLastMoveLineId() {
+    return mLineNum - 1u;
 }
 
-void sUnit::MoveLine::setCount(u32) {
-}
-
-static auto ddon_emit_0x01ba9270 __attribute__((used)) = &sUnit::MoveLine::isParallel;
-
-static auto ddon_emit_0x01ba9280 __attribute__((used)) = &sUnit::MoveLine::setParallel;
-
-static auto ddon_emit_0x01ba9290 __attribute__((used)) = &sUnit::MoveLine::isPause;
-
-static auto ddon_emit_0x01ba92a0 __attribute__((used)) = &sUnit::MoveLine::setPause;
-
-static auto ddon_emit_0x01ba92c0 __attribute__((used)) = &sUnit::MoveLine::isDraw;
-
-static auto ddon_emit_0x01ba92d0 __attribute__((used)) = &sUnit::MoveLine::setDraw;
-
-static auto ddon_emit_0x01ba92f0 __attribute__((used)) = &sUnit::MoveLine::getDeltaTime;
-
-static auto ddon_emit_0x01ba9260 __attribute__((used)) = &sUnit::MoveLine::setDeltaTime;
-
-static auto ddon_emit_0x01ba9320 __attribute__((used)) = &sUnit::MoveLine::setCastDraw;
-
-static auto ddon_emit_0x01ba9310 __attribute__((used)) = &sUnit::MoveLine::getCastDraw;
-
-static auto ddon_emit_0x01ba9350 __attribute__((used)) = &sUnit::MoveLine::setRecvDraw;
-
-static auto ddon_emit_0x01ba9340 __attribute__((used)) = &sUnit::MoveLine::getRecvDraw;
-
-MtObject* sUnit::MoveLine::MyDTI::newInstance() const {
-    return new (16u) sUnit::MoveLine;
-}
-
-const MtDTI& sUnit::UnitGroup::getDTI() const {
-    return sUnit::UnitGroup::DTI;
-}
-
-void sUnit::UnitGroup::createProperty(MtPropertyList& s) {
-}
-
-MtUI* sUnit::UnitGroup::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* sUnit::UnitGroup::MyDTI::newInstance() const {
-    return new (16u) sUnit::UnitGroup;
+u32 sUnit::getMoveLineOrder(u32 i) {
+    return i;
 }
 
 inline sUnit::UnitGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

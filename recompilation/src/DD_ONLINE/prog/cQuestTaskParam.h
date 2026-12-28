@@ -273,6 +273,7 @@ inline cQuestTaskParam::cQuestPoint::cQuestPoint() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "Protocol/PacketData/Quest.h"
 
 inline MtAllocator* cQuestTaskParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cQuestTaskParam::DTI);
@@ -280,6 +281,24 @@ inline MtAllocator* cQuestTaskParam::getAllocator() {
 
 inline void* cQuestTaskParam::operator new(size_t sz, u32 align) {
     return cQuestTaskParam::getAllocator()->memAlloc(sz, align, cQuestTaskParam::DTI.getID());
+}
+
+inline cQuestTaskParam& cQuestTaskParam::setFixReward(const RewardItemVec& itemList) {
+    const u32 nodeNum = itemList.length();
+    for (u32 i = 0; i < nodeNum; i++) {
+        CDataRewardItem* pReward = itemList[i];
+        mFixReward[i].setItemId(pReward->m_unItemId).setItemNum(pReward->m_usNum);
+    }
+    return *this;
+}
+
+inline cQuestTaskParam& cQuestTaskParam::setSelectReward(const RewardItemVec& itemList) {
+    const u32 nodeNum = itemList.length();
+    for (u32 i = 0; i < nodeNum; i++) {
+        CDataRewardItem* pReward = itemList[i];
+        mSelectReward[0].setRewardData(i, nQuest::cRewardData(pReward->m_unItemId, pReward->m_usNum));
+    }
+    return *this;
 }
 
 inline cQuestTaskParam::cQuestPoint::cQuestPoint(u32 idx, s32 value) {

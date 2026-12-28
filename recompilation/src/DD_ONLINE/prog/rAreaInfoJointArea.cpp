@@ -16,12 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rAreaInfoJointArea::getDTI() const {
-    return rAreaInfoJointArea::DTI;
-}
+inline rAreaInfoJointArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rAreaInfoJointArea::getExt() const {
-    return "arj";
+rAreaInfoJointArea::MyDTI rAreaInfoJointArea::DTI("rAreaInfoJointArea", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rAreaInfoJointArea::cAreaInfoJointArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAreaInfoJointArea::cAreaInfoJointArea::MyDTI rAreaInfoJointArea::cAreaInfoJointArea::DTI("rAreaInfoJointArea::cAreaInfoJointArea", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* rAreaInfoJointArea::MyDTI::newInstance() const {
+    return new (16u) rAreaInfoJointArea;
 }
 
 rAreaInfoJointArea::~rAreaInfoJointArea() {
@@ -87,16 +91,8 @@ bool rAreaInfoJointArea::load(MtStream& in) {
     return false;
 }
 
-inline rAreaInfoJointArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAreaInfoJointArea::MyDTI rAreaInfoJointArea::DTI("rAreaInfoJointArea", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rAreaInfoJointArea::MyDTI::newInstance() const {
-    return new (16u) rAreaInfoJointArea;
-}
-
-const MtDTI& rAreaInfoJointArea::cAreaInfoJointArea::getDTI() const {
-    return rAreaInfoJointArea::cAreaInfoJointArea::DTI;
+MtObject* rAreaInfoJointArea::cAreaInfoJointArea::MyDTI::newInstance() const {
+    return new (16u) rAreaInfoJointArea::cAreaInfoJointArea;
 }
 
 rAreaInfoJointArea::cAreaInfoJointArea::~cAreaInfoJointArea() {
@@ -107,12 +103,16 @@ void rAreaInfoJointArea::cAreaInfoJointArea::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMAJAId", &mMAJAId, 0u, 0u);
 }
 
-inline rAreaInfoJointArea::cAreaInfoJointArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rAreaInfoJointArea::getDTI() const {
+    return rAreaInfoJointArea::DTI;
+}
 
-rAreaInfoJointArea::cAreaInfoJointArea::MyDTI rAreaInfoJointArea::cAreaInfoJointArea::DTI("rAreaInfoJointArea::cAreaInfoJointArea", &::MtObject::DTI, 16ul, 0u, 0u);
+MT_CTSTR rAreaInfoJointArea::getExt() const {
+    return "arj";
+}
 
-MtObject* rAreaInfoJointArea::cAreaInfoJointArea::MyDTI::newInstance() const {
-    return new (16u) rAreaInfoJointArea::cAreaInfoJointArea;
+const MtDTI& rAreaInfoJointArea::cAreaInfoJointArea::getDTI() const {
+    return rAreaInfoJointArea::cAreaInfoJointArea::DTI;
 }
 
 template MtTypedArray<rAreaInfoJointArea::cAreaInfoJointArea>::~MtTypedArray();

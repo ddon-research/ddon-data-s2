@@ -98,6 +98,16 @@ inline void* rEquipPartsInfo::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s16 rEquipPartsInfo::getPartsID(s32 parts, s32 index) {
+    s16* pParts = mpHeader->parts;
+    pParts += pParts[parts];
+    return pParts[index];
+}
+
+inline s32 rEquipPartsInfo::getPartsNum() {
+    return mpHeader->parts_num;
+}
+
 inline MtAllocator* rEquipPartsInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::rEquipPartsInfo::DTI);
 }

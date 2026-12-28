@@ -358,9 +358,100 @@ inline void* uGUIOption::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rTblMenuOption.h"
+#include "sInputManager.h"
+
+inline bool uGUIOption::checkInputMode() {
+    if (sInputManager::getInstance() != nullptr) {
+        if (mIsInputModePadOk != sInputManager::getInstance()->isConnectPad() ||
+            mIsInputModeKeyboardOk != sInputManager::getInstance()->isConnectKeyboard() ||
+            mIsDirectChatOld != mOptionSysTmp.mIsDirectChat ||
+            mActPltTypeOld != mOptionSysTmp.mActPltType) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool uGUIOption::execSubWindow() {
+    if (mpGUISubWindow) {
+        if (mpGUISubWindow->getResult() == RESULT_EXIT) {
+            mpGUISubWindow->exitGUI();
+            mpGUISubWindow = nullptr;
+            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+        }
+        return true;
+    }
+    return false;
+}
+
+inline nPCGraphicOption::LIGHT_HARDWARE_MODE uGUIOption::getLightHardWareModeFromIndex(u32 index) const {
+    if (index < 2) { return lightHardwareModeTbl[index]; }
+    return nPCGraphicOption::LIGHT_HARDWARE_MODE_PS3;
+}
+
+inline sEffectExt::OPTION_OTHERS_EFC_TYPE uGUIOption::getOthersEfcTypeFromIndex(u32 index) const {
+    if (index < 4) { return othersEfcTypeTbl[index]; }
+    return sEffectExt::OOET_PERCANT_100;
+}
+
+inline nNet::PAWN_SHARE_RANGE uGUIOption::getShareRangeFromIndex(u32 index) const {
+    if (index < 5) { return shareRangeTblId[index]; }
+    return nNet::PAWN_SHARE_RANGE_ANYONE;
+}
+
+inline bool uGUIOption::isDecideCalibration(s32 sPosCtgr, s32 sPosTab, u32 uCaptionNum) {
+    u32 uRefCnt = 0;
+    u32 uButtonNum = 0;
+    for (u32 i = 0; i < uCaptionNum; i++) {
+        u32 uDataNum = mpTblMORes->mCtgr[sPosCtgr]->mTab[sPosTab]->mCaption[i]->mData.length();
+        for (u32 j = 0; j < uDataNum; j++) {
+            u32 uDataId = mpTblMORes->mCtgr[sPosCtgr]->mTab[sPosTab]->mCaption[i]->mData[j]->mDataId;
+            u32 uCtrlType = mpTblMORes->mCtgr[sPosCtgr]->mTab[sPosTab]->mCaption[i]->mData[j]->mCtrlType;
+            if (uCtrlType == 3) {
+                if (uButtonNum > 15) {
+                    break;
+                }
+                if (uRefCnt == static_cast<u32>(mpVLData != nullptr ? mpVLData->getCurrentPos() : 0)) {
+                    if (mButton[uButtonNum].mDataId == 0xd6) {
+                        return true;
+                    }
+                }
+                uButtonNum++;
+            }
+            uRefCnt++;
+        }
+    }
+    return false;
+}
+
+inline void uGUIOption::selectChatFilterColor(uGUIOption::stSpDataTypeWork& work, const cCharacterData::stOptionData& optionData) {
+    extern const u8 ChatFilterParams[24] __asm__("_ZL16ChatFilterParams");
+    if (work.mChatFilter00 < 12) {
+        const u8 chat_filter = ChatFilterParams[work.mChatFilter00 * 2];
+        work.mChatFilterColor = optionData.mChatChFilterColor[chat_filter];
+    }
+}
+
+inline void uGUIOption::selectChatFilterSE(uGUIOption::stSpDataTypeWork& work, const cCharacterData::stOptionData& optionData) {
+    extern const u8 ChatFilterParams[24] __asm__("_ZL16ChatFilterParams");
+    if (work.mChatFilter01 < 12) {
+        const u8 chat_filter = ChatFilterParams[work.mChatFilter01 * 2];
+        work.mChatFilterSE = optionData.mChatChFilterSE[chat_filter];
+    }
+}
 
 inline void uGUIOption::setOptionType(u32 uType) {
     mOptionType = uType;
+}
+
+inline void uGUIOption::updateCurrentInputMode() {
+    if (sInputManager::getInstance() != nullptr && sSavedata::getInstance() != nullptr) {
+        mIsInputModePadOk = sInputManager::getInstance()->isConnectPad();
+        mIsInputModeKeyboardOk = sInputManager::getInstance()->isConnectKeyboard();
+        mIsDirectChatOld = mOptionSysTmp.mIsDirectChat;
+        mActPltTypeOld = mOptionSysTmp.mActPltType;
+    }
 }
 
 inline MtAllocator* uGUIOption::getAllocator() {

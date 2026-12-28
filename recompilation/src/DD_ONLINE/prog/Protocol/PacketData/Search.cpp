@@ -12,67 +12,67 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataCharacterSearchParameter::getDTI() const {
-    return CDataCharacterSearchParameter::DTI;
+inline CDataCharacterSearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataCharacterSearchParameter::MyDTI CDataCharacterSearchParameter::DTI("CDataCharacterSearchParameter", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+inline CDataPartySearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataPartySearchParameter::MyDTI CDataPartySearchParameter::DTI("CDataPartySearchParameter", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+inline CDataPawnSearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataPawnSearchParameter::MyDTI CDataPawnSearchParameter::DTI("CDataPawnSearchParameter", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
+
+inline CDataQuickMatchSearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataQuickMatchSearchParameter::MyDTI CDataQuickMatchSearchParameter::DTI("CDataQuickMatchSearchParameter", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+MtObject* CDataCharacterSearchParameter::MyDTI::newInstance() const {
+    return new (16u) CDataCharacterSearchParameter;
 }
 
 void CDataCharacterSearchParameter::operator delete(void* p_addr) {
     CDataCharacterSearchParameter::getAllocator()->memFree(p_addr);
 }
 
-inline CDataCharacterSearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataCharacterSearchParameter::MyDTI CDataCharacterSearchParameter::DTI("CDataCharacterSearchParameter", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
-
-MtObject* CDataCharacterSearchParameter::MyDTI::newInstance() const {
-    return new (16u) CDataCharacterSearchParameter;
-}
-
-const MtDTI& CDataPartySearchParameter::getDTI() const {
-    return CDataPartySearchParameter::DTI;
+MtObject* CDataPartySearchParameter::MyDTI::newInstance() const {
+    return new (16u) CDataPartySearchParameter;
 }
 
 void CDataPartySearchParameter::operator delete(void* p_addr) {
     CDataPartySearchParameter::getAllocator()->memFree(p_addr);
 }
 
-inline CDataPartySearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataPartySearchParameter::MyDTI CDataPartySearchParameter::DTI("CDataPartySearchParameter", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
-
-MtObject* CDataPartySearchParameter::MyDTI::newInstance() const {
-    return new (16u) CDataPartySearchParameter;
-}
-
-const MtDTI& CDataPawnSearchParameter::getDTI() const {
-    return CDataPawnSearchParameter::DTI;
+MtObject* CDataPawnSearchParameter::MyDTI::newInstance() const {
+    return new (16u) CDataPawnSearchParameter;
 }
 
 void CDataPawnSearchParameter::operator delete(void* p_addr) {
     CDataPawnSearchParameter::getAllocator()->memFree(p_addr);
 }
 
-inline CDataPawnSearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataPawnSearchParameter::MyDTI CDataPawnSearchParameter::DTI("CDataPawnSearchParameter", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
-
-MtObject* CDataPawnSearchParameter::MyDTI::newInstance() const {
-    return new (16u) CDataPawnSearchParameter;
-}
-
-const MtDTI& CDataQuickMatchSearchParameter::getDTI() const {
-    return CDataQuickMatchSearchParameter::DTI;
+MtObject* CDataQuickMatchSearchParameter::MyDTI::newInstance() const {
+    return new (16u) CDataQuickMatchSearchParameter;
 }
 
 void CDataQuickMatchSearchParameter::operator delete(void* p_addr) {
     CDataQuickMatchSearchParameter::getAllocator()->memFree(p_addr);
 }
 
-inline CDataQuickMatchSearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& CDataQuickMatchSearchParameter::getDTI() const {
+    return CDataQuickMatchSearchParameter::DTI;
+}
 
-CDataQuickMatchSearchParameter::MyDTI CDataQuickMatchSearchParameter::DTI("CDataQuickMatchSearchParameter", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+const MtDTI& CDataPawnSearchParameter::getDTI() const {
+    return CDataPawnSearchParameter::DTI;
+}
 
-MtObject* CDataQuickMatchSearchParameter::MyDTI::newInstance() const {
-    return new (16u) CDataQuickMatchSearchParameter;
+const MtDTI& CDataPartySearchParameter::getDTI() const {
+    return CDataPartySearchParameter::DTI;
+}
+
+const MtDTI& CDataCharacterSearchParameter::getDTI() const {
+    return CDataCharacterSearchParameter::DTI;
 }
 

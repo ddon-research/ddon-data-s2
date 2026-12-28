@@ -44,6 +44,7 @@ class cGUIObjPolygon;
 class cGUIObjTexture;
 class cGUIObjTextureSet;
 class cItemParam;
+class cMenuMyPawnList;
 class cMenuPawnReqMenu;
 class cPawnListParam;
 class rEffectProvider;
@@ -79,6 +80,7 @@ using u8 = unsigned char;
 
 class uGUICraft : public uGUIBase
 {
+    friend class cMenuMyPawnList;
     friend class cMenuPawnReqMenu;
 public:
     enum
@@ -1278,9 +1280,6 @@ inline void* uGUICraft::operator new(size_t sz, void* p_addr) {
 inline uGUICraft::stMain::stMain() : mpObjMsgHeader03(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader02(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader01(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader00(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgGuide(static_cast<cGUIObjMessage*>(nullptr)), mpObjNullHeader(static_cast<cGUIObjNull*>(nullptr)), mpInstAnimHeader(static_cast<cGUIInstAnimation*>(nullptr)), mpInstAnimWindowFrame(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
 }
 
-inline uGUICraft::stCategoryListItem::stCategoryListItem() {
-}
-
 inline void* uGUICraft::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1365,10 +1364,44 @@ inline uGUICraft::cAddListInfo::~cAddListInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cCraftRecipe.h"
+#include "cNetGameServer.h"
 #include "rCraftRecipe.h"
 #include "sCraftManager.h"
 #include "sItemManager.h"
 #include "uGUIPopDetail01.h"
+
+#include <string.h>
+inline void uGUICraft::addPawnPoint() {
+    const u32 select = getListPos();
+    if (select < sizeof(mPoint.mItem) / sizeof(mPoint.mItem[0])) {
+        mPoint.mItem[select].mNumBox.pushRArrow(1);
+        setupPawnPoint();
+    }
+}
+
+inline void uGUICraft::adjustMakeCategoryTab() {
+    const u32 select = getTabPos();
+    if (select < 5) {
+        mMakeItem.mMakeTab.setFocus(select, true, true);
+    }
+    mTempTabPos = select;
+}
+
+inline void uGUICraft::adjustMakeResultCursor() {
+    const bool isFocus = mpButtonCtrl != nullptr ? mpButtonCtrl->getFocus() : false;
+    const u32 select = getButtonPos();
+    for (u32 i = 0; i < 2; i++) {
+        const bool isSelect = isFocus && select == i;
+        mResult.mButton[i].setFocus(isSelect);
+    }
+}
+
+inline void uGUICraft::adjustPawnListTab() {
+    const u32 select = getTabPos();
+    if (select < 2) {
+        mPawnSel.mTab.setFocus(select, true, true);
+    }
+}
 
 inline void uGUICraft::adjustUpGradeCategoryTab() {
     const u32 t1 = getTabPos();
@@ -1378,8 +1411,79 @@ inline void uGUICraft::adjustUpGradeCategoryTab() {
     mTempTabPos = t1;
 }
 
+inline u32 uGUICraft::calcCrestHaveNum(const cItemParam* pParam) {
+    u32 num = pParam->getItemNum();
+    if (!num || !*pParam->getUID()) {
+        return 0;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        MT_CTSTR select_uid = sCraftManager::getInstance()->getCraftCtrl()->getCraftElementUID(i);
+        if (select_uid && strcmp(pParam->getUID(), select_uid) == 0) {
+            if (--num == 0) {
+                break;
+            }
+        }
+    }
+    return num;
+}
+
+inline bool uGUICraft::checkListInfoHeader(s32 index) {
+    cListInfo* pInfo = static_cast<cListInfo*>(mMakeItem.mListCtrl.getInfo(index));
+    if (pInfo != nullptr && pInfo->mIsHeader) {
+        if (mMakeItem.mListCtrl.getCtrl() != nullptr) {
+            mMakeItem.mListCtrl.getCtrl()->setCurrentPos(index, false);
+        }
+        return true;
+    }
+    return false;
+}
+
+inline void uGUICraft::eventAnalyze() {
+    mReturnFlowId = mFlowNow;
+    setFlowId(FLOW_ANALYZE);
+}
+
+inline void uGUICraft::eventClose() {
+    mSMENUcancel = true;
+}
+
+inline void uGUICraft::eventCreateNumSelect() {
+    mReturnFlowId = mFlowNow;
+    setFlowId(FLOW_CREATE_NUM_SELECT);
+}
+
+inline void uGUICraft::eventGetChest() {
+    mReturnFlowId = mFlowNow;
+    setFlowId(FLOW_GET_CHEST);
+}
+
+inline void uGUICraft::eventLeft() {
+    if (mFlowNow == FLOW_POINT) {
+        subPawnPoint();
+    }
+}
+
+inline void uGUICraft::eventRight() {
+    if (mFlowNow == FLOW_POINT) {
+        addPawnPoint();
+    }
+}
+
+inline void uGUICraft::eventSubMenu() {
+    mReturnFlowId = mFlowNow;
+    if (getTopMenuPos() == 0) {
+        setFlowId(FLOW_SUB_MENU);
+    } else {
+        setFlowId(FLOW_CHARA_SELECT);
+    }
+}
+
 inline MtAllocator* uGUICraft::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUICraft::DTI);
+}
+
+inline u32 uGUICraft::getButtonPos() {
+    return mpButtonCtrl != nullptr ? mpButtonCtrl->getCurrentPos() : 0;
 }
 
 inline u32 uGUICraft::getCategoryPos() {
@@ -1390,6 +1494,21 @@ inline MT_CTSTR uGUICraft::getCmnMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
 }
 
+inline u32 uGUICraft::getColorNo(rItemList::rItemParam* pItemParam) {
+    if (pItemParam != nullptr && pItemParam->mCategory == rItemList::CATEGORY_MATERIAL_ITEM && pItemParam->mCategory2.mMaterialCategory == rItemList::MATERIAL_CATEGORY_COLOR && pItemParam->mParamNum != 0) {
+        rItemList::rParam* pParam = pItemParam->getItemParam(0U);
+        if (pParam != nullptr) {
+            return pParam->mParam.mParam1;
+        }
+    }
+    return 0;
+}
+
+inline u32 uGUICraft::getFlowId() {
+    // unproven
+    return mFlowNow;
+}
+
 inline MT_CTSTR uGUICraft::getMenuMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuRes, index);
 }
@@ -1398,16 +1517,140 @@ inline MT_CTSTR uGUICraft::getMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
 }
 
+inline const CCraftPawnList* uGUICraft::getPawnCraftParam(u32 pawn_id) {
+    const nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket();
+    if (pData != nullptr) {
+        const MtTypedArray<CDataCraftPawnList>& list = pData->m_CraftMyPawnList;
+        for (u32 i = 0; i < list.length(); i++) {
+            const CCraftPawnList* pParam = list[i];
+            if (pParam != nullptr && pParam->m_unPawnID == pawn_id) {
+                return pParam;
+            }
+        }
+    }
+    return nullptr;
+}
+
+inline const CCraftProgress* uGUICraft::getProgressFromPawnId(u32 pawn_id) {
+    nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket();
+    if (pData != nullptr) {
+        const MtTypedArray<CDataCraftProgress>& list = pData->m_CraftProgressList;
+        for (u32 i = 0; i < list.length(); i++) {
+            const CCraftProgress* pProgress = list[i];
+            if (pProgress != nullptr) {
+                if (pProgress->m_CraftMainPawnInfo.m_unPawnID == pawn_id) {
+                    return pProgress;
+                }
+                const MtTypedArray<CDataCraftPawnInfo>& support = pProgress->m_CraftSupportPawnInfoList;
+                for (u32 j = 0; j < support.length(); j++) {
+                    const CCraftPawnInfo* pSupport = support[j];
+                    if (pSupport != nullptr && pSupport->m_unPawnID == pawn_id) {
+                        return pProgress;
+                    }
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+
+inline s32 uGUICraft::getProgressTime(u32 pawn_id) {
+    for (u32 i = 0; i < stWatchTime::pawn_num; i++) {
+        stWatchTime& watch = mWatchTime[i];
+        if (watch.mPawnId == pawn_id) {
+            return static_cast<s64>(watch.mTime / sMain::getInstance()->getFps());
+        }
+        for (u32 j = 0; j < stWatchTime::support_num; j++) {
+            if (watch.mSupportId[j] == pawn_id) {
+                return static_cast<s64>(watch.mTime / sMain::getInstance()->getFps());
+            }
+        }
+    }
+    return 0;
+}
+
+inline const cPawnListParam* uGUICraft::getSelectedPawnParam() {
+    const cPawnListVec& param_list = getTabPos() == 1 ? static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRentalPawnListRef() : static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    const u32 select = getListPos();
+    if (select < param_list.length()) {
+        return param_list[select];
+    }
+    return nullptr;
+}
+
+inline u32 uGUICraft::getSelectedProgressPawnId() {
+    nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* pProgressListRes = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket();
+    if (pProgressListRes != nullptr) {
+        const u32 select = getListPos();
+        if (select < static_cast<const nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES*>(pProgressListRes)->CraftProgressList().length()) {
+            if (static_cast<const nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES*>(pProgressListRes)->CraftProgressList()[select] != nullptr) {
+                return static_cast<const nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES*>(pProgressListRes)->CraftProgressList()[select]->m_CraftMainPawnInfo.m_unPawnID;
+            }
+        }
+    }
+    return 0;
+}
+
 inline u32 uGUICraft::getTabPos() {
     return mpTabCtrl != nullptr ? mpTabCtrl->mCurrentPos : 0;
+}
+
+inline MT_CTSTR uGUICraft::getWepCategoryName(u32 wep_cate_id) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getWeaponCtgrName(wep_cate_id);
+}
+
+inline bool uGUICraft::isChargeProgress(u32 pawn_id) {
+    const CCraftProgress* pProgress = getProgressFromPawnId(pawn_id);
+    if (pProgress != nullptr && pProgress->m_bExpBonus) {
+        return true;
+    }
+    return false;
+}
+
+inline bool uGUICraft::isDisableCrestSlot(cItemParam* pParam, u32 slot_no) {
+    const EquipElementParamVec* pDisableList = sCraftManager::getInstance()->isCraftElementRelease(pParam);
+    if (pDisableList) {
+        for (u32 i = 0; i < pDisableList->length(); i++) {
+            const CDataEquipElementParam* pDisableSlot = pDisableList->at(i);
+            if (pDisableSlot && pDisableSlot->m_ucSlotNo == slot_no) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 inline void* uGUICraft::operator new(size_t sz, u32 align) {
     return uGUICraft::getAllocator()->memAlloc(sz, align, uGUICraft::DTI.getID());
 }
 
+inline void uGUICraft::setupResultExp() {
+    sCraftManager::cCraftRankUp* pRankUp = sCraftManager::getInstance()->getCraftRankUp();
+    setupResultExp(pRankUp->getAddExp(), pRankUp->getBonusExp());
+}
+
+inline void uGUICraft::setupUpGradeResultGauge(u32 point) {
+    setMsgAnalyzerWork(0, point);
+    setMsgAnalyzerWork(1, mResult.mMaxPoint);
+    setObjectMessage(mResult.mpObjMsgPtVal, getMenuMsg(18), 0, false);
+    setStatusGauge(mResult.mpObjTexGauge, nullptr, static_cast<f32>(point), static_cast<f32>(mResult.mMaxPoint), false);
+}
+
+inline void uGUICraft::subPawnPoint() {
+    const u32 select = getListPos();
+    if (select < sizeof(mPoint.mItem) / sizeof(mPoint.mItem[0])) {
+        mPoint.mItem[select].mNumBox.pushLArrow(-1);
+        setupPawnPoint();
+    }
+}
+
 inline void uGUICraft::updateRequest() {
     mIsUpdateReq = true;
+}
+
+inline MtAllocator* uGUICraft::cAddListInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUICraft::cAddListInfo::DTI);
 }
 
 inline uGUICraft::cAddListItem::cAddListItem() : mpObjMsgName(nullptr), mpObjMsgNum(nullptr) {
@@ -1454,6 +1697,25 @@ inline void* uGUICraft::cListItem::operator new(size_t sz, u32 align) {
 }
 
 inline uGUICraft::stAnalyzeButton::stAnalyzeButton() : mpInstAnim(nullptr), mpObjNullPointer(nullptr), mpObjMsg(nullptr) {
+}
+
+inline uGUICraft::stCategoryListItem::stCategoryListItem() : mpInstAnim(nullptr), mpInstAnimColor(nullptr), mpObjMsg(nullptr), mpObjTexColor(nullptr), mpObjPolyCollision(nullptr) {
+    // unproven
+}
+
+inline void uGUICraft::stFilter::reset() {
+    mJobBit = 0;
+    for (u32 i = 1; i < 11; i++) {
+        mJobBit |= 1 << i;
+    }
+    mItemRankMin = 1;
+    mItemRankMax = 99;
+    mEquipLevelMin = 1;
+    mEquipLevelMax = 99;
+    mSex = 0;
+    mIsModify = false;
+    mUseItemRank = false;
+    mUseEquipLevel = false;
 }
 
 inline uGUICraft::stListHeader::stListHeader() : mpInstAnim(nullptr), mpObjMsgCraft(nullptr), mpObjMsgLvVal(nullptr), mpObjMsgExam(nullptr) {

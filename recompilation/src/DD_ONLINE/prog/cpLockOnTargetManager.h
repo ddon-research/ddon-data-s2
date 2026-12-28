@@ -118,9 +118,30 @@ inline void cpLockOnTargetManager::setEffectiveDist(f32 d) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sGUI.h"
+#include "sGUIExt.h"
+#include "uDDOModel.h"
+
+inline u32 cpLockOnTargetManager::getMax() const {
+    return mMaxNum;
+}
 
 inline const cpLockOn::cLockOnTarget* cpLockOnTargetManager::getPtr(u32 index) const {
     return mPtrs[index].get();
+}
+
+inline bool cpLockOnTargetManager::isInit() const {
+    // unproven
+    return mIsInit;
+}
+
+inline void cpLockOnTargetManager::setLockOnEffect(u32 index, const cpLockOn::cLockOnTarget* p) {
+    extern void GUIAIM_TARGET_MARKER_SAFE_END(u32& targetMarkerId);
+    uDDOModel* p_mode = mpModel;
+    if (p_mode && p_mode->isMyPlayer() && mLockOnType != nDDOModel::TYPE_NO_EFF) {
+        GUIAIM_TARGET_MARKER_SAFE_END(mTargetMarkerIds[index]);
+        mTargetMarkerIds[index] = static_cast<sGUIExt*>(sGUI::getInstance())->setAimTargetMarker(mTargetMarkerType, mLockOnType, p->mPos);
+    }
 }
 
 inline MtAllocator* cpLockOnTargetManager::getAllocator() {

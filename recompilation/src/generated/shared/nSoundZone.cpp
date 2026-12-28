@@ -11,6 +11,17 @@
 #define DDON_STUB(name)
 #endif
 
+nSoundZoneBase::cSoundZoneContents* nSoundZone::getContentsFromZoneLayout(cZoneLayout* pZone, u32 index, u32 contentsId) {
+    if (pZone == nullptr) {
+        return nullptr;
+    }
+    nZone::cLayoutElement* pLayout = pZone->getLayoutElement(index);
+    if (pLayout == nullptr) {
+        return nullptr;
+    }
+    return getContentsFromLayout(pLayout, contentsId);
+}
+
 nSoundZoneBase::cSoundZoneContents* nSoundZone::getContentsFromLayout(const nZone::cLayoutElement* pLayout, u32 contentsId) {
     if (pLayout != nullptr) {
         cSoundLayoutInfo* pSoundLayoutInfo = static_cast<cSoundLayoutInfo*>(pLayout->getExtendObj());
@@ -27,17 +38,6 @@ nSoundZoneBase::cSoundZoneContents* nSoundZone::getContentsFromLayout(const nZon
     } else {
         return nullptr;
     }
-}
-
-nSoundZoneBase::cSoundZoneContents* nSoundZone::getContentsFromZoneLayout(cZoneLayout* pZone, u32 index, u32 contentsId) {
-    if (pZone == nullptr) {
-        return nullptr;
-    }
-    nZone::cLayoutElement* pLayout = pZone->getLayoutElement(index);
-    if (pLayout == nullptr) {
-        return nullptr;
-    }
-    return getContentsFromLayout(pLayout, contentsId);
 }
 
 cSoundLayoutInfo* nSoundZone::getLayoutInfoFromZoneLayout(cZoneLayout* pZone, u32 index) {

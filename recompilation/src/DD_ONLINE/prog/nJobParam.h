@@ -14,6 +14,7 @@ class BitWriter;
 class MtAllocator;
 class MtDTI;
 class MtPropertyList;
+class sContextManager;
 
 // Declarations
 namespace nJobParam { class cHumanBaseInfo; }
@@ -36,6 +37,7 @@ using u8 = unsigned char;
 namespace nJobParam {
     class cHumanBaseInfo : public ::MtObject
     {
+        friend class ::sContextManager;
     public:
         enum
         {
@@ -720,8 +722,46 @@ inline MtAllocator* nJobParam::cHumanBaseInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nJobParam::cHumanBaseInfo::DTI);
 }
 
+inline f32 nJobParam::cHumanBaseInfo::getLogInHpWhite() const {
+    return mLogInHpWhite_pri;
+}
+
 inline void* nJobParam::cHumanBaseInfo::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::nJobParam::cHumanBaseInfo::DTI.getID());
+}
+
+inline void nJobParam::cHumanBaseInfo::setAbilityCapaLv(u16 NewValue) {
+    // unproven
+    mAbilityCapaLv_pri = NewValue;
+}
+
+inline void nJobParam::cHumanBaseInfo::setAbilityCapacity(s32 NewValue) {
+    // unproven
+    mAbilityCapacity_pri = NewValue;
+}
+
+inline void nJobParam::cHumanBaseInfo::setFinalMaxStamina(f32 NewValue) {
+    mFinalMaxStamina_pri = NewValue;
+}
+
+inline void nJobParam::cHumanBaseInfo::setLogInHpWhite(f32 NewValue) {
+    
+    // unproven
+    mLogInHpWhite_pri = NewValue;
+}
+
+inline void nJobParam::cHumanBaseInfo::setLostPower(u32 NewValue) {
+    mLostPower_pri = NewValue;
+}
+
+inline void nJobParam::cHumanBaseInfo::setMaxHP(f32 NewValue) {
+    // unproven
+    mMaxHP_pri = NewValue;
+}
+
+inline void nJobParam::cHumanBaseInfo::setMaxStamina(f32 NewValue) {
+    // unproven
+    mMaxStamina_pri = NewValue;
 }
 
 inline void nJobParam::cJobInfo::operator delete[](void* p_addr) {
@@ -783,6 +823,7 @@ inline void nJobParam::cJobInfo::setErosionResist(u8 NewValue) {
 }
 
 inline void nJobParam::cJobInfo::setExp(u64 NewValue) {
+    // unproven
     mExp_pri = NewValue;
 }
 

@@ -32,65 +32,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUITutorialAnnounce::getDTI() const {
-    return uGUITutorialAnnounce::DTI;
+inline uGUITutorialAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUITutorialAnnounce::MyDTI uGUITutorialAnnounce::DTI("uGUITutorialAnnounce", &::uGUIBase::DTI, 2560ul, 0u, 0u);
+
+MtObject* uGUITutorialAnnounce::MyDTI::newInstance() const {
+    return new (16u) uGUITutorialAnnounce;
 }
 
 void* uGUITutorialAnnounce::operator new(size_t sz, u32 align) {
     return uGUITutorialAnnounce::getAllocator()->memAlloc(sz, align, uGUITutorialAnnounce::DTI.getID());
-}
-
-void uGUITutorialAnnounce::ctrlVisible() {
-    if (mpObj_Null_icon != nullptr) {
-        mpObj_Null_icon->setVisible(mDispObjIcon);
-    }
-    if (mpObj_Null_icon_pt != nullptr) {
-        mpObj_Null_icon_pt->setVisible(mDispObjIconPt);
-    }
-    if (mpObj_Null_icon_entry != nullptr) {
-        mpObj_Null_icon_entry->setVisible(mDispObjIconEntry);
-    }
-    if (mpObj_Null_icon_matching != nullptr) {
-        mpObj_Null_icon_matching->setVisible(mDispObjIconMatching);
-    }
-    if (mpObj_Null_msg != nullptr) {
-        mpObj_Null_msg->setVisible(mDispObjMsg);
-    }
-    if (mpObj_Null_msg_pt != nullptr) {
-        mpObj_Null_msg_pt->setVisible(mDispObjMsgPt);
-    }
-    if (mpObj_Null_entry != nullptr) {
-        mpObj_Null_entry->setVisible(mDispObjMsgEntry);
-    }
-    setLineFrame(mLineFrame);
-}
-
-void uGUITutorialAnnounce::setLineFrame(f32 frame) {
-    if (mpObj_line_top00 != nullptr) {
-        mpObj_line_top00->setCurrentFrame(frame, true);
-    }
-    if (mpObj_line_top01 != nullptr) {
-        mpObj_line_top01->setCurrentFrame(frame, true);
-    }
-    if (mpObj_line_top02 != nullptr) {
-        mpObj_line_top02->setCurrentFrame(frame, true);
-    }
-    if (mpObj_line_top03 != nullptr) {
-        mpObj_line_top03->setCurrentFrame(frame, true);
-    }
-    if (mpObj_line_top10 != nullptr) {
-        mpObj_line_top10->setCurrentFrame(frame, true);
-    }
-    if (mpObj_line_top11 != nullptr) {
-        mpObj_line_top11->setCurrentFrame(frame, true);
-    }
-    if (mpObj_line_top12 != nullptr) {
-        mpObj_line_top12->setCurrentFrame(frame, true);
-    }
-    if (mpObj_line_top13 == nullptr) {
-        return;
-    }
-    mpObj_line_top13->setCurrentFrame(frame, true);
 }
 
 uGUITutorialAnnounce::uGUITutorialAnnounce() : uGUIBase(0u, false) {
@@ -132,6 +83,35 @@ __attribute__((weak)) void uGUITutorialAnnounce::setup() {
     /* stub */
 }
 
+void uGUITutorialAnnounce::ctrlVisible() {
+    if (mpObj_Null_icon != nullptr) {
+        mpObj_Null_icon->setVisible(mDispObjIcon);
+    }
+    if (mpObj_Null_icon_pt != nullptr) {
+        mpObj_Null_icon_pt->setVisible(mDispObjIconPt);
+    }
+    if (mpObj_Null_icon_entry != nullptr) {
+        mpObj_Null_icon_entry->setVisible(mDispObjIconEntry);
+    }
+    if (mpObj_Null_icon_matching != nullptr) {
+        mpObj_Null_icon_matching->setVisible(mDispObjIconMatching);
+    }
+    if (mpObj_Null_msg != nullptr) {
+        mpObj_Null_msg->setVisible(mDispObjMsg);
+    }
+    if (mpObj_Null_msg_pt != nullptr) {
+        mpObj_Null_msg_pt->setVisible(mDispObjMsgPt);
+    }
+    if (mpObj_Null_entry != nullptr) {
+        mpObj_Null_entry->setVisible(mDispObjMsgEntry);
+    }
+    setLineFrame(mLineFrame);
+}
+
+void uGUITutorialAnnounce::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITutorialAnnounce::updateWait);
+}
+
 void uGUITutorialAnnounce::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -153,10 +133,6 @@ void uGUITutorialAnnounce::move() {
     }
 }
 
-void uGUITutorialAnnounce::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITutorialAnnounce::updateWait);
-}
-
 void uGUITutorialAnnounce::updateWait() {
     bool bDrawOld = isDraw();
     bool bDraw = static_cast<sGUIExt*>(sGUI::getInstance())->isGameMenuOpenEnable(true);
@@ -174,11 +150,35 @@ void uGUITutorialAnnounce::updateWait() {
     }
 }
 
-inline uGUITutorialAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUITutorialAnnounce::setLineFrame(f32 frame) {
+    if (mpObj_line_top00 != nullptr) {
+        mpObj_line_top00->setCurrentFrame(frame, true);
+    }
+    if (mpObj_line_top01 != nullptr) {
+        mpObj_line_top01->setCurrentFrame(frame, true);
+    }
+    if (mpObj_line_top02 != nullptr) {
+        mpObj_line_top02->setCurrentFrame(frame, true);
+    }
+    if (mpObj_line_top03 != nullptr) {
+        mpObj_line_top03->setCurrentFrame(frame, true);
+    }
+    if (mpObj_line_top10 != nullptr) {
+        mpObj_line_top10->setCurrentFrame(frame, true);
+    }
+    if (mpObj_line_top11 != nullptr) {
+        mpObj_line_top11->setCurrentFrame(frame, true);
+    }
+    if (mpObj_line_top12 != nullptr) {
+        mpObj_line_top12->setCurrentFrame(frame, true);
+    }
+    if (mpObj_line_top13 == nullptr) {
+        return;
+    }
+    mpObj_line_top13->setCurrentFrame(frame, true);
+}
 
-uGUITutorialAnnounce::MyDTI uGUITutorialAnnounce::DTI("uGUITutorialAnnounce", &::uGUIBase::DTI, 2560ul, 0u, 0u);
-
-MtObject* uGUITutorialAnnounce::MyDTI::newInstance() const {
-    return new (16u) uGUITutorialAnnounce;
+const MtDTI& uGUITutorialAnnounce::getDTI() const {
+    return uGUITutorialAnnounce::DTI;
 }
 

@@ -172,6 +172,23 @@ inline u32 nCaplink::ChatGroupMemberListGetAns::getUserInfoCount() const {
     return mUserInfoTbl.length();
 }
 
+inline s32 nCaplink::ChatGroupMemberListGetAns::getUserInfoTotal() const {
+    return mTotal;
+}
+
+inline void nCaplink::ChatGroupMemberListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline void nCaplink::ChatGroupMemberListGetAns::setUserInfoTbl(MtArray* user_list) {
+    for (u32 i = 0; i < user_list->length(); i++) {
+        nCaplink::cUserBaseInfo* info = new (16u) nCaplink::cUserBaseInfo(*static_cast<nCaplink::cUserBaseInfo*>((*user_list)[i]));
+        if (info != nullptr) {
+            mUserInfoTbl.add(info);
+        }
+    }
+}
+
 inline void nCaplink::ChatGroupMemberListGetReqCtx::setGroupName(MT_CTSTR group_name) {
     mGroupName = group_name;
 }
@@ -186,6 +203,15 @@ inline void nCaplink::ChatGroupMemberListGetReqCtx::setOwnerNickname(MT_CTSTR ow
 
 inline void nCaplink::ChatGroupMemberListGetReqCtx::setOwnerUniqueId(MT_CTSTR owner_unique_id) {
     mOwnerUniqueId = owner_unique_id;
+}
+
+inline nCaplink::ChatGroupMemberListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ChatGroupMemberListGetReqCtx::JsonParser::setParent(nCaplink::ChatGroupMemberListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
 }
 
 inline void nCaplink::ChatGroupMemberListGetReqCtx::operator delete(void* p_addr) {

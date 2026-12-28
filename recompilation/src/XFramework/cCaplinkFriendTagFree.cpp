@@ -19,14 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::FriendTagFreeAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mTotal = 0;
-    mLimmit = 0;
-}
+inline nCaplink::FriendTagFreeReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::FriendTagFreeReqCtx::getDTI() const {
-    return nCaplink::FriendTagFreeReqCtx::DTI;
+nCaplink::FriendTagFreeReqCtx::MyDTI nCaplink::FriendTagFreeReqCtx::DTI("FriendTagFreeReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
+
+MtObject* nCaplink::FriendTagFreeReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendTagFreeReqCtx;
 }
 
 void* nCaplink::FriendTagFreeReqCtx::operator new(size_t sz, u32 align) {
@@ -119,14 +117,6 @@ void nCaplink::FriendTagFreeReqCtx::request() {
     }
 }
 
-inline nCaplink::FriendTagFreeReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::FriendTagFreeReqCtx::MyDTI nCaplink::FriendTagFreeReqCtx::DTI("FriendTagFreeReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
-
-MtObject* nCaplink::FriendTagFreeReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::FriendTagFreeReqCtx;
-}
-
 void nCaplink::FriendTagFreeReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "total") != 0) {
         if (::strcmp(chars, "limit") != 0) {
@@ -187,5 +177,9 @@ void nCaplink::FriendTagFreeReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::FriendTagFreeReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::FriendTagFreeReqCtx::getDTI() const {
+    return nCaplink::FriendTagFreeReqCtx::DTI;
 }
 

@@ -300,6 +300,14 @@ inline u32 sKeyboard::getTrigger(u32 kb, sKeyboard::TYPE type) const {
     return mState[type].trg[kb / 32] & (1 << (kb % 32));
 }
 
+inline bool sKeyboard::isSystemIntercepted() {
+    return mIsSystemIntercepted;
+}
+
+inline void sKeyboard::setActive(bool v) {
+    mActive = v;
+}
+
 inline void sKeyboard::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sKeyboard::DTI)->memFree(p_addr);
 }

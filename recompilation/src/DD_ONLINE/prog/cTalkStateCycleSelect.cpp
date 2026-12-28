@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateCycleSelect::getDTI() const {
-    return cTalkStateCycleSelect::DTI;
+inline cTalkStateCycleSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateCycleSelect::MyDTI cTalkStateCycleSelect::DTI("cTalkStateCycleSelect", &::cTalkState::DTI, 32ul, 0u, 0u);
+
+MtObject* cTalkStateCycleSelect::MyDTI::newInstance() const {
+    return new (16u) cTalkStateCycleSelect;
 }
 
 void* cTalkStateCycleSelect::operator new(size_t sz, u32 align) {
@@ -69,19 +73,64 @@ void cTalkStateCycleSelect::update() {
     }
 }
 
-__attribute__((weak)) void cTalkStateCycleSelect::routineCreate() {
-    DDON_STUB("cTalkStateCycleSelect::routineCreate")
-    /* stub */
+void cTalkStateCycleSelect::routineCreate() {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
+        return;
+    }
+    
+    u32 cycle01TalkNum = sQuestManagerExt::getInstance()->getHaveQuestTalkNum(nQuest::QUEST_TYPE_CYCLE_01, pTalkCp->getNpcId());
+    u32 cycle04TalkNum = sQuestManagerExt::getInstance()->getHaveQuestTalkNum(nQuest::QUEST_TYPE_CYCLE_04, pTalkCp->getNpcId());
+    u32 totalTalkNum = cycle01TalkNum + cycle04TalkNum;
+    
+    if (totalTalkNum == 0) {
+        talkEnd();
+        return;
+    } else if (totalTalkNum == 1) {
+        if (cycle01TalkNum > 0) {
+            mSelectScheduleId = sQuestManagerExt::getInstance()->getHaveQuestTalkScheduleId(nQuest::QUEST_TYPE_CYCLE_01, pTalkCp->getNpcId());
+        } else if (cycle04TalkNum > 0) {
+            mSelectScheduleId = sQuestManagerExt::getInstance()->getHaveQuestTalkScheduleId(nQuest::QUEST_TYPE_CYCLE_04, pTalkCp->getNpcId());
+        }
+        setRno0(R0_END, 0);
+    } else {
+        static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+        static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowInfo(pTalkCp->getName(), sTalkManager::getInstance()->getNpcSex(), 0, false);
+    
+        cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+        MsgData.setDispGrpNoFromGrpType(1, false, true);
+        sTalkManager::getInstance()->setNpcWindowText(MsgData);
+    
+        u32 uFinalPageIdx = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowFinalPageIdx();
+        static_cast<sGUIExt*>(sGUI::getInstance())->setNpcWindowChoiceTitle(sTalkManager::getInstance()->getTalkItemName(3), uFinalPageIdx);
+    
+        addQuestTalk(nQuest::QUEST_TYPE_CYCLE_01, pTalkCp->getNpcId(), nQuest::QUEST_ID(pTalkCp->getOwnerUnitQuestId()));
+        addQuestTalk(nQuest::QUEST_TYPE_CYCLE_04, pTalkCp->getNpcId(), nQuest::QUEST_ID(pTalkCp->getOwnerUnitQuestId()));
+    
+        setRno0(R0_DISP, 0);
+    }
 }
 
-__attribute__((weak)) void cTalkStateCycleSelect::routineDisp() {
-    DDON_STUB("cTalkStateCycleSelect::routineDisp")
-    /* stub */
+void cTalkStateCycleSelect::routineDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        u32 selectPos = static_cast<sGUIExt*>(sGUI::getInstance())->getNpcWindowChoiceSelectedPos(-1);
+        const nTalk::cSelectData* pData = sTalkManager::getInstance()->getSelectData(selectPos);
+        if (pData != nullptr) {
+            mSelectScheduleId = nQuest::SCHEDULE_ID(pData->getParam0());
+        }
+        setRno0(R0_DISP, 0);
+    }
 }
 
-__attribute__((weak)) void cTalkStateCycleSelect::callbackAddQuestTalk(const cQuestTask* pTask, const nQuest::cTalkData* pTalkData) {
-    DDON_STUB("cTalkStateCycleSelect::callbackAddQuestTalk")
-    /* stub */
+void cTalkStateCycleSelect::callbackAddQuestTalk(const cQuestTask* pTask, const nQuest::cTalkData* pTalkData) {
+    if (pTask == nullptr || pTalkData == nullptr) {
+        return;
+    }
+    MtString questName;
+    questName.format("%s", sQuestManagerExt::getInstance()->getQuestName(pTask->getQuestId()));
+    static_cast<sGUIExt*>(sGUI::getInstance())->addNpcWindowChoiceInfo(questName, pTask->getScheduleId(), nHuman::JOB_ID_NONE, 0, true);
+    sTalkManager::getInstance()->addSelectData(nTalk::cSelectData::SELECT_TYPE_QUEST, pTask->getScheduleId(), 0);
 }
 
 cTalkStateCycleSelect::cTalkStateCycleSelect() : mSelectScheduleId(::nQuest::INVALID_SCHEDULE_ID) {
@@ -93,11 +142,7 @@ cTalkStateCycleSelect::~cTalkStateCycleSelect() {
 void cTalkStateCycleSelect::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateCycleSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateCycleSelect::MyDTI cTalkStateCycleSelect::DTI("cTalkStateCycleSelect", &::cTalkState::DTI, 32ul, 0u, 0u);
-
-MtObject* cTalkStateCycleSelect::MyDTI::newInstance() const {
-    return new (16u) cTalkStateCycleSelect;
+const MtDTI& cTalkStateCycleSelect::getDTI() const {
+    return cTalkStateCycleSelect::DTI;
 }
 

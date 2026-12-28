@@ -13,8 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTbl2ClanEmblemTextureId::getDTI() const {
-    return cTbl2ClanEmblemTextureId::DTI;
+inline cTbl2ClanEmblemTextureId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTbl2ClanEmblemTextureId::MyDTI cTbl2ClanEmblemTextureId::DTI("cTbl2ClanEmblemTextureId", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rTbl2ClanEmblemTextureId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTbl2ClanEmblemTextureId::MyDTI rTbl2ClanEmblemTextureId::DTI("rTbl2ClanEmblemTextureId", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cTbl2ClanEmblemTextureId::MyDTI::newInstance() const {
+    return new (16u) cTbl2ClanEmblemTextureId;
 }
 
 void cTbl2ClanEmblemTextureId::createProperty(MtPropertyList& s) {
@@ -22,21 +30,24 @@ void cTbl2ClanEmblemTextureId::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 0u, 0u);
 }
 
-inline cTbl2ClanEmblemTextureId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+bool rTbl2ClanEmblemTextureId::loadData(MtDataReader& in, cTbl2ClanEmblemTextureId* pData) {
+    pData->mId = in.readU32();
+    MT_CHAR str[64] = {0};
+    in.readString(str, 63);
+    pData->mName = str;
+    return true;
+}
 
-cTbl2ClanEmblemTextureId::MyDTI cTbl2ClanEmblemTextureId::DTI("cTbl2ClanEmblemTextureId", &::MtObject::DTI, 24ul, 0u, 0u);
+MtObject* rTbl2ClanEmblemTextureId::MyDTI::newInstance() const {
+    return new (16u) rTbl2ClanEmblemTextureId;
+}
 
-MtObject* cTbl2ClanEmblemTextureId::MyDTI::newInstance() const {
-    return new (16u) cTbl2ClanEmblemTextureId;
+const MtDTI& cTbl2ClanEmblemTextureId::getDTI() const {
+    return cTbl2ClanEmblemTextureId::DTI;
 }
 
 const MtDTI& rTbl2ClanEmblemTextureId::getDTI() const {
     return rTbl2ClanEmblemTextureId::DTI;
-}
-
-__attribute__((weak)) bool rTbl2ClanEmblemTextureId::loadData(MtDataReader& in, cTbl2ClanEmblemTextureId* pData) {
-    DDON_STUB("rTbl2ClanEmblemTextureId::loadData")
-    return {};
 }
 
 MT_CTSTR rTbl2ClanEmblemTextureId::getExt() const {
@@ -45,14 +56,6 @@ MT_CTSTR rTbl2ClanEmblemTextureId::getExt() const {
 
 u32 rTbl2ClanEmblemTextureId::getDataVersion() const {
     return 256;
-}
-
-inline rTbl2ClanEmblemTextureId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTbl2ClanEmblemTextureId::MyDTI rTbl2ClanEmblemTextureId::DTI("rTbl2ClanEmblemTextureId", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rTbl2ClanEmblemTextureId::MyDTI::newInstance() const {
-    return new (16u) rTbl2ClanEmblemTextureId;
 }
 
 template cTbl2ClanEmblemTextureId* rTbl2<cTbl2ClanEmblemTextureId>::getData(unsigned int);

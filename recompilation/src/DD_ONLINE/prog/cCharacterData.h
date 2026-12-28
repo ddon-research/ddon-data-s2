@@ -32,8 +32,10 @@ class MtUI;
 class aStage;
 class cEquipData;
 class cGUIUtility;
+class cMenuGetItemBaggageListToServer;
 class cMenuGetItemListToServer;
 class cNetGameServer;
+class cQuestTask;
 class cSeedGameSvConnection;
 class cTalkStateAppraise;
 class cTalkStateAreaMaster;
@@ -48,20 +50,30 @@ namespace nJobParam { class cJobInfo; }
 namespace nNet { struct stClanEmblem; }
 namespace nSessionManager { class cNetSessionManager; }
 class sCameraExt;
+class sContextManager;
 class sGUIExt;
 class sGame;
 class sNetworkExt;
 class sQuestManagerExt;
 class sSoundManager;
 class sTutorialGuide;
+class uCharacterEdit;
 class uCharacterSelect;
 class uGUIArisenCard;
+class uGUIBase;
+class uGUIBoughtBox;
 class uGUICharacterSelect;
+class uGUIClock;
 class uGUICraft;
 class uGUIEngageInfo;
 class uGUIMapMini;
+class uGUIMenuAreaInfo;
 class uGUIMenuComm;
+class uGUIMissionResult;
 class uGUIOption;
+class uGUIPopCraftDetail;
+class uGUIQuestActive;
+class uGUIRimWarp;
 
 // Declarations
 class cCharacterData;
@@ -87,8 +99,10 @@ class cCharacterData : public MtObject
 {
     friend class aStage;
     friend class cGUIUtility;
+    friend class cMenuGetItemBaggageListToServer;
     friend class cMenuGetItemListToServer;
     friend class cNetGameServer;
+    friend class cQuestTask;
     friend class cSeedGameSvConnection;
     friend class cTalkStateAppraise;
     friend class cTalkStateAreaMaster;
@@ -96,20 +110,30 @@ class cCharacterData : public MtObject
     friend class cpJob02;
     friend class nSessionManager::cNetSessionManager;
     friend class sCameraExt;
+    friend class sContextManager;
     friend class sGUIExt;
     friend class sGame;
     friend class sNetworkExt;
     friend class sQuestManagerExt;
     friend class sSoundManager;
     friend class sTutorialGuide;
+    friend class uCharacterEdit;
     friend class uCharacterSelect;
     friend class uGUIArisenCard;
+    friend class uGUIBase;
+    friend class uGUIBoughtBox;
     friend class uGUICharacterSelect;
+    friend class uGUIClock;
     friend class uGUICraft;
     friend class uGUIEngageInfo;
     friend class uGUIMapMini;
+    friend class uGUIMenuAreaInfo;
     friend class uGUIMenuComm;
+    friend class uGUIMissionResult;
     friend class uGUIOption;
+    friend class uGUIPopCraftDetail;
+    friend class uGUIQuestActive;
+    friend class uGUIRimWarp;
 public:
     enum
     {
@@ -1133,6 +1157,28 @@ inline void cCharacterData::stPawnData::setLv(u16 lv) {
 #include "nHumanMsg.h"
 
 #include <string.h>
+inline void cCharacterData::deserializeQuestEtcF(BitReader& r, u32 Version) {
+    if (Version >= 5) {
+        mCharData.mQuestEtcF = r.readU32();
+    }
+}
+
+inline cCharacterData::stCardClan& cCharacterData::getCardClan() {
+    return mCharData.mCardClan;
+}
+
+inline const cCharacterData::stCardDogmaOrb& cCharacterData::getCardDogmaOrbConst() const {
+    return mCharData.mCardDogmaOrb;
+}
+
+inline const cCharacterData::stCardJobOrbTree& cCharacterData::getCardJobOrbTreeConst() const {
+    return mCharData.mCardJobOrbTree;
+}
+
+inline cCharacterData::stCharacterEdit& cCharacterData::getCharacterEdit() {
+    return mCharData.mCharacterEdit;
+}
+
 inline u8 cCharacterData::getCurrentJob() {
     return mCharData.mCurrentJob;
 }
@@ -1155,6 +1201,10 @@ inline bool cCharacterData::getInviteWait() const {
 
 inline const nJobParam::cJobInfo& cCharacterData::getJobInfo(u32 job) const {
     return mCharData.mJobInfo[nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job))];
+}
+
+inline MT_CTSTR cCharacterData::getLastName() const {
+    return mCharData.mCharacterEdit.mName.getLastName();
 }
 
 inline cCharacterData::stMatchProfile& cCharacterData::getMatchProfile() {
@@ -1197,16 +1247,44 @@ inline u8 cCharacterData::getSex() const {
     return mCharData.mCharacterEdit.mSex;
 }
 
+inline bool cCharacterData::isQuestEtcF(u32 uFlag) {
+    return (mCharData.mQuestEtcF & uFlag) != 0;
+}
+
 inline void* cCharacterData::operator new(size_t sz, u32 align) {
     return cCharacterData::getAllocator()->memAlloc(sz, align, cCharacterData::DTI.getID());
+}
+
+inline void cCharacterData::setCurrentJob(u8 job) {
+    mCharData.mCurrentJob = job;
 }
 
 inline void cCharacterData::setJobInfo(const nJobParam::cJobInfo& info, u32 job) {
     mCharData.mJobInfo[nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job))] = info;
 }
 
+inline void cCharacterData::setName(const CHAR_NAME& name) {
+    mCharData.mCharacterEdit.mName.setName(name);
+}
+
+inline void cCharacterData::setOnlineID(MT_CTSTR pSrc) {
+    mCharData.mOnlineID = pSrc;
+}
+
+inline void cCharacterData::setRefPawnHistry(u32 pawnId, u64 date) {
+    stCheckPawnHistoryData* pData = getPawnHistryData(pawnId);
+    if (pData != nullptr) {
+        pData->mPawnId = pawnId;
+        pData->mCheckDate = date;
+    }
+}
+
 inline void cCharacterData::setServerMatchProfile() {
     mCharData.mMatchProfile.setServer();
+}
+
+inline void cCharacterData::setShaRangePlCard(u8 range) {
+    mCharData.mOption.mPlCardOnView = range;
 }
 
 inline void cCharacterData::setValidInfo(cCharacterData::stCharacterData::VALID_INFO validBit) {
@@ -1225,6 +1303,22 @@ inline cCharacterData::SCM::stSCCPlt::stSCCPlt() {
 
 inline cCharacterData::SCM::stSCMPlt::stSCMPlt() {
     init();
+}
+
+inline bool cCharacterData::stAreaMasterInfo::isAreaMasterTalked(u32 AreaId) {
+    return (mAreaMasterTalked[AreaId / 32] & (1 << (AreaId % 32))) != 0;
+}
+
+inline void cCharacterData::stAreaMasterInfo::onAreaMasterTalked(u32 AreaId) {
+    mAreaMasterTalked[AreaId / 32] |= 1 << (AreaId % 32);
+}
+
+inline void cCharacterData::stAreaMasterInfo::readData(BitReader& r, u32 CurrentVersion, u32 LoadVersion) {
+    if (LoadVersion >= AREAMASTER_TALK_INIT_VERSION) {
+        for (u32 i = 0; i < AREAMASTER_TALK_WORK_NUM; i++) {
+            mAreaMasterTalked[i] = r.readU32();
+        }
+    }
 }
 
 inline void cCharacterData::stCardAchievement::setDefaultData() {
@@ -1358,9 +1452,31 @@ inline void cCharacterData::stCharacterEdit::init() {
     mMotionFilter = 0.0f;
 }
 
+inline bool cCharacterData::stCheckPawnHistoryData::deserialize(BitReader& r, u32 version) {
+    mPawnId = r.readU32();
+    mCheckDate = r.readU64();
+    return true;
+}
+
 inline void cCharacterData::stCheckPawnHistoryData::setDefaultData() {
     memset(&mPawnId, 0, sizeof(mPawnId));
     memset(&mCheckDate, 0, sizeof(mCheckDate));
+}
+
+inline void cCharacterData::stEnteredLandInfo::enterLand(u32 LandId) {
+    mEnteredLand[LandId / 32] |= 1 << (LandId % 32);
+}
+
+inline bool cCharacterData::stEnteredLandInfo::isEnteredLand(u32 LandId) {
+    return (mEnteredLand[LandId / 32u] & (1u << (LandId % 32u))) != 0u;
+}
+
+inline void cCharacterData::stEnteredLandInfo::readData(BitReader& r, u32 CurrentVersion, u32 LoadVersion) {
+    if (LoadVersion >= LAND_ENTERED_INIT_VERSION) {
+        for (u32 i = 0; i < LAND_ENTERED_WORK_NUM; i++) {
+            mEnteredLand[i] = r.readU32();
+        }
+    }
 }
 
 inline bool cCharacterData::stJobMasterInfo::isJobMasterSkillTalked(u32 JobId) {
@@ -1372,10 +1488,45 @@ inline bool cCharacterData::stJobMasterInfo::isJobMasterTalked(u32 JobId) {
     return (mJobMasterTalked[JobId / 32u] & (1u << (JobId % 32u))) != 0u;
 }
 
+inline void cCharacterData::stJobMasterInfo::onJobMasterSkillTalked(u32 JobId) {
+    mJobMasterSkillTalked[JobId >> 5] |= 1U << (JobId & 31);
+}
+
+inline void cCharacterData::stJobMasterInfo::onJobMasterTalked(u32 JobId) {
+    mJobMasterTalked[JobId / 32] |= 1 << (JobId % 32);
+}
+
+inline void cCharacterData::stJobMasterInfo::readData(BitReader& r, u32 CurrentVersion, u32 LoadVersion) {
+    if (LoadVersion >= JOBMASTER_INIT_VERSION) {
+        for (u32 i = 0; i < JOBMASTER_TALK_WORK_NUM; i++) {
+            mJobMasterTalked[i] = r.readU32();
+        }
+    }
+    if (LoadVersion >= JOBMASTER_SKILL_TALK_INIT_VERSION) {
+        for (u32 i = 0; i < JOBMASTER_SKILL_TALK_WORK_NUM; i++) {
+            mJobMasterSkillTalked[i] = r.readU32();
+        }
+    }
+}
+
 inline bool cCharacterData::stOptionData::stNameDisp::deserialize(BitReader& r, u32 version) {
     mType = r.readU8();
     mClanName = r.readBool();
     return true;
+}
+
+inline bool cCharacterData::stOptionData::stNameDisp::serialize(BitWriter& w) const {
+    w.writeU8(mType);
+    w.writeBool(mClanName);
+    return true;
+}
+
+inline u16 cCharacterData::stPawnData::getAutoMotion(u32 situation) const {
+    return mAutoMotion.elems[situation];
+}
+
+inline u8 cCharacterData::stPawnData::getCurrentJob() const {
+    return mCurrentJob;
 }
 
 inline MT_CTSTR cCharacterData::stPawnData::getFirstName() const {
@@ -1383,8 +1534,52 @@ inline MT_CTSTR cCharacterData::stPawnData::getFirstName() const {
     return mCharacterEdit.mName.getFirstName();
 }
 
+inline const nJobParam::cJobInfo* cCharacterData::stPawnData::getJobInfo(u32 JobId) const {
+    u32 idx = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(JobId));
+    if (idx < 10) {
+        return &mJobInfo[idx];
+    }
+    return nullptr;
+}
+
+inline u32 cCharacterData::stPawnData::getMaxAbilityCost() const {
+    return mMaxAbilityCost;
+}
+
+inline const CHAR_NAME& cCharacterData::stPawnData::getName() const {
+    return mCharacterEdit.mName;
+}
+
+inline void cCharacterData::stPawnData::setAutoMotion(u32 situation, u16 val) {
+    mAutoMotion.elems[situation] = val;
+}
+
 inline void cCharacterData::stPawnData::setValidInfo(cCharacterData::stPawnData::VALID_INFO validBit) {
     mValidInfoBit |= validBit;
+}
+
+inline void cCharacterData::stSearchFilterSetting::clearJobSetting(s32 job) {
+    mJob &= ~(1 << job);
+}
+
+inline bool cCharacterData::stSearchFilterSetting::getJobSetting(s32 job) const {
+    return (mJob & (1 << job)) != 0;
+}
+
+inline void cCharacterData::stSearchFilterSetting::reverseJobSetting(s32 job) {
+    setJobSetting(job, !getJobSetting(job));
+}
+
+inline void cCharacterData::stSearchFilterSetting::setJobSetting(s32 job) {
+    mJob |= 1 << job;
+}
+
+inline void cCharacterData::stSearchFilterSetting::setJobSetting(s32 job, bool b) {
+    if (b) {
+        setJobSetting(job);
+    } else {
+        clearJobSetting(job);
+    }
 }
 
 inline MtAllocator* cCharacterData::getAllocator() {

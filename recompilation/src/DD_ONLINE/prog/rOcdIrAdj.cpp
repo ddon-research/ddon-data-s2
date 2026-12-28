@@ -15,8 +15,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdIrAdj::getDTI() const {
-    return cOcdIrAdj::DTI;
+MtObject* cOcdIrAdj::MyDTI::newInstance() const {
+    return new (16u) cOcdIrAdj;
 }
 
 void cOcdIrAdj::createProperty(MtPropertyList& s) {
@@ -24,12 +24,18 @@ void cOcdIrAdj::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "ランク値", &mOcdRank, 0u, 0u);
 }
 
-MtObject* cOcdIrAdj::MyDTI::newInstance() const {
-    return new (16u) cOcdIrAdj;
+MtObject* rOcdIrAdj::MyDTI::newInstance() const {
+    return new (16u) rOcdIrAdj;
 }
 
-const MtDTI& cOcdIrAdjPL::getDTI() const {
-    return cOcdIrAdjPL::DTI;
+bool rOcdIrAdj::loadData(MtDataReader& in, cOcdIrAdj* pData) {
+    nDDOIO::readData(in, pData->mLv);
+    nDDOIO::readData(in, pData->mOcdRank);
+    return true;
+}
+
+MtObject* cOcdIrAdjPL::MyDTI::newInstance() const {
+    return new (16u) cOcdIrAdjPL;
 }
 
 void cOcdIrAdjPL::createProperty(MtPropertyList& s) {
@@ -37,18 +43,22 @@ void cOcdIrAdjPL::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "計算式で使うランク", &mOcdRank, 0u, 0u);
 }
 
-MtObject* cOcdIrAdjPL::MyDTI::newInstance() const {
-    return new (16u) cOcdIrAdjPL;
+MtObject* rOcdIrAdjPL::MyDTI::newInstance() const {
+    return new (16u) rOcdIrAdjPL;
+}
+
+bool rOcdIrAdjPL::loadData(MtDataReader& in, cOcdIrAdjPL* pData) {
+    nDDOIO::readData(in, pData->mItemLank);
+    nDDOIO::readData(in, pData->mOcdRank);
+    return true;
+}
+
+const MtDTI& cOcdIrAdj::getDTI() const {
+    return cOcdIrAdj::DTI;
 }
 
 const MtDTI& rOcdIrAdj::getDTI() const {
     return rOcdIrAdj::DTI;
-}
-
-bool rOcdIrAdj::loadData(MtDataReader& in, cOcdIrAdj* pData) {
-    nDDOIO::readData(in, pData->mLv);
-    nDDOIO::readData(in, pData->mOcdRank);
-    return true;
 }
 
 MT_CTSTR rOcdIrAdj::getExt() const {
@@ -59,18 +69,12 @@ u32 rOcdIrAdj::getDataVersion() const {
     return 1;
 }
 
-MtObject* rOcdIrAdj::MyDTI::newInstance() const {
-    return new (16u) rOcdIrAdj;
+const MtDTI& cOcdIrAdjPL::getDTI() const {
+    return cOcdIrAdjPL::DTI;
 }
 
 const MtDTI& rOcdIrAdjPL::getDTI() const {
     return rOcdIrAdjPL::DTI;
-}
-
-bool rOcdIrAdjPL::loadData(MtDataReader& in, cOcdIrAdjPL* pData) {
-    nDDOIO::readData(in, pData->mItemLank);
-    nDDOIO::readData(in, pData->mOcdRank);
-    return true;
 }
 
 MT_CTSTR rOcdIrAdjPL::getExt() const {
@@ -79,10 +83,6 @@ MT_CTSTR rOcdIrAdjPL::getExt() const {
 
 u32 rOcdIrAdjPL::getDataVersion() const {
     return 1;
-}
-
-MtObject* rOcdIrAdjPL::MyDTI::newInstance() const {
-    return new (16u) rOcdIrAdjPL;
 }
 
 inline cOcdIrAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -121,7 +121,7 @@ template unsigned int rTbl2<cOcdIrAdj>::getDataNum() const;
 
 template unsigned int rTbl2<cOcdIrAdjPL>::getDataNum() const;
 
-template rTbl2<cOcdIrAdj>::~rTbl2();
-
 template rTbl2<cOcdIrAdjPL>::~rTbl2();
+
+template rTbl2<cOcdIrAdj>::~rTbl2();
 

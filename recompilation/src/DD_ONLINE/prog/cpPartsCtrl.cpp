@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpPartsCtrl::getDTI() const {
-    return cpPartsCtrl::DTI;
+inline cpPartsCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpPartsCtrl::MyDTI cpPartsCtrl::DTI("cpPartsCtrl", &::cpComponent::DTI, 104ul, 0u, 0u);
+
+MtObject* cpPartsCtrl::MyDTI::newInstance() const {
+    return new (16u) cpPartsCtrl;
 }
 
 void* cpPartsCtrl::operator new(size_t sz, u32 align) {
@@ -64,17 +68,6 @@ void cpPartsCtrl::before() {
 void cpPartsCtrl::update() {
 }
 
-void cpPartsCtrl::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        return;
-    }
-    mpModel = nullptr;
-}
-
 void cpPartsCtrl::changePartsBit(u32 index, u32 commandSet) {
     if (mpModel == nullptr) {
         return;
@@ -88,9 +81,25 @@ void cpPartsCtrl::changePartsBit(u32 index, u32 commandSet) {
     setPartsBit(mpBitCtrl->doBitCommand(index, commandSet));
 }
 
-__attribute__((weak)) void cpPartsCtrl::setPartsBit(u64 data) {
-    DDON_STUB("cpPartsCtrl::setPartsBit")
-    /* stub */
+void cpPartsCtrl::setPartsBit(u64 data) {
+    if (mpModel == nullptr || mpBitCtrl == nullptr || mpPartsCrtlTableRes == nullptr) {
+        return;
+    }
+    mpModel->setPartsDispAll(false);
+    for (u32 i = 0; i < 64; i++) {
+        if ((data & (1ULL << i)) != 0) {
+            cPartsCtrlTable* pData = findPartsDataFromKey(i);
+            if (pData != nullptr) {
+                u32 num = pData->getPartsNum();
+                for (u32 j = 0; j < num; j++) {
+                    if (pData->isPartsDisp(j)) {
+                        mpModel->setPartsDisp(true, j);
+                    }
+                }
+            }
+        }
+    }
+    mpModel->callbackChangePartsBit(data);
 }
 
 void cpPartsCtrl::setBitTableRes(rBitTable* pRes) {
@@ -115,11 +124,18 @@ void cpPartsCtrl::setPartsCrtlTableRes(rPartsCtrlTable* pRes) {
     pRes->addRef();
 }
 
-inline cpPartsCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpPartsCtrl::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
+}
 
-cpPartsCtrl::MyDTI cpPartsCtrl::DTI("cpPartsCtrl", &::cpComponent::DTI, 104ul, 0u, 0u);
-
-MtObject* cpPartsCtrl::MyDTI::newInstance() const {
-    return new (16u) cpPartsCtrl;
+const MtDTI& cpPartsCtrl::getDTI() const {
+    return cpPartsCtrl::DTI;
 }
 

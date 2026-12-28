@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <algorithm>
 #include <stdlib.h>
 #include <string.h>
 #include "nDrawTexture.h"
@@ -25,8 +26,35 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::DepthStencilView::getDTI() const {
-    return nDraw::DepthStencilView::DTI;
+__attribute__((weak)) MtObject* nDraw::RenderTargetView::MyDTI::newInstance() const {
+    DDON_STUB("nDraw::RenderTargetView::MyDTI::newInstance")
+    return nullptr;
+}
+
+static auto ddon_emit_0x01b82e80 __attribute__((used)) = &nDraw::Texture::getLevelCount;
+
+static auto ddon_emit_0x01b82e90 __attribute__((used)) = &nDraw::Texture::getWidth;
+
+static auto ddon_emit_0x01b82ea0 __attribute__((used)) = &nDraw::Texture::getHeight;
+
+static auto ddon_emit_0x01b82eb0 __attribute__((used)) = &nDraw::Texture::getMiscFlags;
+
+static auto ddon_emit_0x01b82ec0 __attribute__((used)) = &nDraw::Texture::isSRGB;
+
+nDraw::GPUFORMAT_TYPE nDraw::Texture::getGPUFormat() const {
+    return mGPUFormatType;
+}
+
+nDraw::RenderTargetView::~RenderTargetView() {
+    if (mpHandle == nullptr) {
+        return;
+    }
+    mpSurfaceAddress = nullptr;
+    mpHandle = nullptr;
+}
+
+MtObject* nDraw::DepthStencilView::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::DepthStencilView(static_cast<nDraw::Texture*>(nullptr), 0u);
 }
 
 nDraw::DepthStencilView::~DepthStencilView() {
@@ -41,33 +69,8 @@ nDraw::DepthStencilView::~DepthStencilView() {
     mpHandle = nullptr;
 }
 
-static auto ddon_emit_0x01bbc9a0 __attribute__((used)) = &nDraw::DepthStencilView::getHandle;
-
-MtObject* nDraw::DepthStencilView::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::DepthStencilView(static_cast<nDraw::Texture*>(nullptr), 0u);
-}
-
-const MtDTI& nDraw::RenderTargetView::getDTI() const {
-    return nDraw::RenderTargetView::DTI;
-}
-
-nDraw::RenderTargetView::~RenderTargetView() {
-    if (mpHandle == nullptr) {
-        return;
-    }
-    mpSurfaceAddress = nullptr;
-    mpHandle = nullptr;
-}
-
-static auto ddon_emit_0x01bbc850 __attribute__((used)) = &nDraw::RenderTargetView::getHandle;
-
-__attribute__((weak)) MtObject* nDraw::RenderTargetView::MyDTI::newInstance() const {
-    DDON_STUB("nDraw::RenderTargetView::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& nDraw::Texture::getDTI() const {
-    return nDraw::Texture::DTI;
+MtObject* nDraw::Texture::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::Texture;
 }
 
 void* nDraw::Texture::operator new(size_t sz, u32 align) {
@@ -77,492 +80,6 @@ void* nDraw::Texture::operator new(size_t sz, u32 align) {
 nDraw::Texture::Texture(u32 w, u32 miplevels, u32 arraysize, nDraw::FORMAT_TYPE fmt, nDraw::USAGE_TYPE usage, u32 misc_flags, nDraw::Texture* psharedtex, u32 share_offset, void* pinitvalues, nDraw::TEXMEMORY_TYPE memtype) : nDraw::Buffer(usage) {
     init(static_cast<u32>((arraysize <= 1u) ? 1 : 4), w, 1u, 1u, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
     create(psharedtex, u32(), pinitvalues);
-}
-
-nDraw::Texture::Texture(u32 w, u32 h, u32 miplevels, u32 arraysize, nDraw::FORMAT_TYPE fmt, nDraw::USAGE_TYPE usage, u32 misc_flags, nDraw::Texture* psharedtex, u32 share_offset, void* pinitvalues, nDraw::TEXMEMORY_TYPE memtype) : nDraw::Buffer(usage) {
-    if (((misc_flags >> 8) & 15u) != 0) {
-        init(static_cast<u32>(static_cast<unsigned long>(arraysize > 1u) | 8), w, h, 1u, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
-    } else {
-        if ((misc_flags & 8u) == 0) {
-            init(static_cast<u32>((arraysize <= 1u) ? 2 : 5), w, h, 1u, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
-        } else {
-            init(6u, w, h, 1u, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
-        }
-    }
-    create(psharedtex, u32(), pinitvalues);
-}
-
-nDraw::Texture::Texture(u32 w, u32 h, u32 d, u32 miplevels, u32 arraysize, nDraw::FORMAT_TYPE fmt, nDraw::USAGE_TYPE usage, u32 misc_flags, nDraw::Texture* psharedtex, u32 share_offset, void* pinitvalues) : nDraw::Buffer(usage) {
-    init(3u, w, h, d, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
-    create(psharedtex, u32(), pinitvalues);
-}
-
-void nDraw::Texture::release() {
-    s32 ref = decRefCount();
-    if (ref > 1) {
-        return;
-    }
-    if (mScratch != 0) {
-        if (ref != 1) {
-            return;
-        }
-        if (!terminate(1)) {
-            return;
-        }
-        sRender::getInstance()->removeScratchTexture(this);
-    } else {
-        if (ref != 0) {
-            return;
-        }
-    }
-    if (isProtect()) {
-        sRender::getInstance()->addProtectResource(this);
-    } else {
-        delete this;
-    }
-}
-
-void nDraw::Texture::suspend() {
-}
-
-void nDraw::Texture::resume() {
-    this->::nDraw::Buffer::resume();
-}
-
-nDraw::MAPPED_TEXTURE nDraw::Texture::map(u32 subresource, nDraw::MAP_TYPE type, const MtRect* prect) {
-        u32 levelIndex = subresource % mLevelCount;
-        u32 arrayIndex = subresource / mLevelCount;
-        void* pdata = nullptr;
-        u32 pitch = 0;
-        nDraw::MAPPED_TEXTURE mt;
-        if (mpTexture->getTileMode() == sce::Gnm::kTileModeDisplay_LinearAligned) {
-            u64 ofs;
-            u64 siz;
-            sce::GpuAddress::computeTextureSurfaceOffsetAndSize(&ofs, &siz, mpTexture, levelIndex, arrayIndex);
-            pdata = static_cast<u8*>(mpBuffer) + ofs;
-            pitch = mpTexture->getPitch() * (calcBitCount(static_cast<nDraw::FORMAT_TYPE>(mFormatType)) >> 3);
-        } else {
-            if (mpMappingAddresses == nullptr) {
-                const size_t alloc_size = static_cast<size_t>(mArrayCount) * mLevelCount * sizeof(void*);
-                mpMappingAddresses = static_cast<void**>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(alloc_size, 16));
-                memset(mpMappingAddresses, 0, alloc_size);
-            }
-            if (mpMappingAddresses[subresource] == nullptr) {
-                sce::GpuAddress::TilingParameters tileParams;
-                tileParams.initFromTexture(mpTexture, levelIndex, arrayIndex);
-                u64 mapSize;
-                sce::Gnm::AlignmentType mapAlign;
-                sce::GpuAddress::computeUntiledSurfaceSize(&mapSize, &mapAlign, &tileParams);
-                void* pdst = MtMemory::mpAllocatorType[MtMemoryAllocator::ONION]->memAlloc(mapSize, mapAlign);
-                u64 ofs;
-                u64 siz;
-                sce::GpuAddress::computeTextureSurfaceOffsetAndSize(&ofs, &siz, mpTexture, levelIndex, arrayIndex);
-                void* psrc = static_cast<u8*>(mpBuffer) + ofs;
-                sce::GpuAddress::detileSurface(pdst, psrc, &tileParams);
-                mpMappingAddresses[subresource] = pdst;
-            }
-            pdata = mpMappingAddresses[subresource];
-            pitch = mpTexture->getWidth() * (calcBitCount(static_cast<nDraw::FORMAT_TYPE>(mFormatType)) >> 3);
-        }
-        mt.pdata = pdata;
-        mt.pitch = pitch >> levelIndex;
-        mt.depth = mt.pitch * (mpTexture->getHeight() >> levelIndex);
-        return mt;
-}
-
-void nDraw::Texture::unmap(u32 subresource) {
-    if (mpMappingAddresses != nullptr && mpMappingAddresses[subresource] != nullptr) {
-        u32 levelIndex = subresource % mLevelCount;
-        u32 arrayIndex = subresource / mLevelCount;
-        sce::GpuAddress::TilingParameters tileParams;
-        tileParams.initFromTexture(mpTexture, levelIndex, arrayIndex);
-        u64 ofs;
-        u64 siz;
-        sce::GpuAddress::computeTextureSurfaceOffsetAndSize(&ofs, &siz, mpTexture, levelIndex, arrayIndex);
-        void* pdst = static_cast<u8*>(mpBuffer) + ofs;
-        void* psrc = mpMappingAddresses[subresource];
-        sce::GpuAddress::tileSurface(pdst, psrc, &tileParams);
-    }
-}
-
-static auto ddon_emit_0x01b82e90 __attribute__((used)) = &nDraw::Texture::getWidth;
-
-static auto ddon_emit_0x01b82ea0 __attribute__((used)) = &nDraw::Texture::getHeight;
-
-static auto ddon_emit_0x01b82f00 __attribute__((used)) = &nDraw::Texture::getDepth;
-
-static auto ddon_emit_0x01b82f10 __attribute__((used)) = &nDraw::Texture::getArrayCount;
-
-static auto ddon_emit_0x01b82e80 __attribute__((used)) = &nDraw::Texture::getLevelCount;
-
-static auto ddon_emit_0x01b82f20 __attribute__((used)) = &nDraw::Texture::getFormat;
-
-nDraw::GPUFORMAT_TYPE nDraw::Texture::getGPUFormat() const {
-    return mGPUFormatType;
-}
-
-__attribute__((weak)) void nDraw::Texture::setTextureData(const u32& w, const u32& h, const nDraw::GPUFORMAT_TYPE format, void* pbin) {
-    DDON_STUB("nDraw::Texture::setTextureData")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b82ec0 __attribute__((used)) = &nDraw::Texture::isSRGB;
-
-static auto ddon_emit_0x01b82eb0 __attribute__((used)) = &nDraw::Texture::getMiscFlags;
-
-static auto ddon_emit_0x01bbca80 __attribute__((used)) = &nDraw::Texture::getHandle;
-
-static auto ddon_emit_0x01bbc820 __attribute__((used)) = &nDraw::Texture::getViewNum;
-
-nDraw::DepthStencilView* nDraw::Texture::getDepthStencilView(u32 subresource) const {
-    return mpDSView[subresource];
-}
-
-u32 nDraw::Texture::calcBitCount(nDraw::FORMAT_TYPE fmt) {
-    switch (static_cast<unsigned int>(fmt - 1)) {
-        case 0:
-        {
-            return 128;
-        }
-        case 1:
-        {
-            return 64;
-        }
-        case 2:
-        {
-            return 64;
-        }
-        case 3:
-        {
-            return 64;
-        }
-        case 4:
-        {
-            return 64;
-        }
-        case 9:
-        {
-            return 16;
-        }
-        case 15:
-        {
-            return 16;
-        }
-        case 16:
-        {
-            return 16;
-        }
-        case 17:
-        {
-            return 8;
-        }
-        case 18:
-        {
-            return 4;
-        }
-        case 19:
-        {
-            return 4;
-        }
-        case 20:
-        {
-            return 8;
-        }
-        case 21:
-        {
-            return 8;
-        }
-        case 22:
-        {
-            return 8;
-        }
-        case 23:
-        {
-            return 8;
-        }
-        case 24:
-        {
-            return 4;
-        }
-        case 25:
-        {
-            return 4;
-        }
-        case 26:
-        {
-            return 8;
-        }
-        case 27:
-        {
-            return 16;
-        }
-        case 28:
-        {
-            return 16;
-        }
-        case 29:
-        {
-            return 4;
-        }
-        case 30:
-        {
-            return 8;
-        }
-        case 31:
-        {
-            return 8;
-        }
-        case 32:
-        {
-            return 8;
-        }
-        case 34:
-        {
-            return 8;
-        }
-        case 35:
-        {
-            return 8;
-        }
-        case 36:
-        {
-            return 8;
-        }
-        case 40:
-        {
-            return 4;
-        }
-        case 41:
-        {
-            return 8;
-        }
-        case 42:
-        {
-            return 8;
-        }
-        case 43:
-        {
-            return 8;
-        }
-        case 46:
-        {
-            return 8;
-        }
-        case 47:
-        {
-            return 8;
-        }
-        case 48:
-        {
-            return 8;
-        }
-        case 52:
-        {
-            return 16;
-        }
-        case 53:
-        {
-            return 8;
-        }
-        default:
-        {
-            return 32;
-        }
-    }
-}
-
-MtSize nDraw::Texture::calcBufferSize(u32 w, u32 h, u32 level, nDraw::FORMAT_TYPE fmt) {
-    MtSize dz;
-    MtSize sz;
-    w >>= level;
-    if (w == 0) w = 1;
-    h >>= level;
-    if (h == 0) h = 1;
-    switch (fmt) {
-    case FORMAT_BC2_UNORM:
-    case FORMAT_BC2_UNORM_SRGB:
-    case FORMAT_BC3_UNORM:
-    case FORMAT_BC3_UNORM_SRGB:
-    case FORMAT_BC5_SNORM:
-    case FORMAT_BCX_NM2:
-    case FORMAT_BCX_RGBI:
-    case FORMAT_BCX_RGBY:
-    case FORMAT_BCX_RGBI_SRGB:
-    case FORMAT_BCX_RGBY_SRGB:
-    case FORMAT_BCX_NH:
-    case FORMAT_BCX_YCCA:
-    case FORMAT_BCX_YCCA_SRGB:
-    case FORMAT_BCX_SRGBA:
-    case FORMAT_BC7_UNORM:
-    case FORMAT_BC7_UNORM_SRGB: {
-        s32 bw = (static_cast<s32>(w) + 3) / 4;
-        sz.w = (static_cast<s32>(w) + 3 < 4) ? 16 : (bw * 16);
-        s32 bh = (static_cast<s32>(h) + 3) / 4;
-        sz.h = (bh > 0) ? bh : 1;
-        break;
-    }
-    case FORMAT_BC1_UNORM:
-    case FORMAT_BC1_UNORM_SRGB:
-    case FORMAT_BCX_GRAYSCALE:
-    case FORMAT_BCX_ALPHA:
-    case FORMAT_BCX_NM1:
-    case FORMAT_BCX_RGBNL: {
-        s32 bw = (static_cast<s32>(w) + 3) / 4;
-        sz.w = (static_cast<s32>(w) + 3 < 4) ? 8 : (bw * 8);
-        s32 bh = (static_cast<s32>(h) + 3) / 4;
-        sz.h = (bh > 0) ? bh : 1;
-        break;
-    }
-    case FORMAT_YVU420P2_CSC1:
-        sz.w = (static_cast<s32>(w) * 12) / 8;
-        sz.h = h;
-        break;
-    default:
-        sz.w = (((w * calcBitCount(fmt)) / 8) + 3) / 4 * 4;
-        sz.h = h;
-        break;
-    }
-    return sz;
-}
-
-u32 nDraw::Texture::calcMipLevelCount(u32 size) {
-    u32 n = 0;
-    while ((1u << n) <= size) {
-        n++;
-    }
-    return n;
-}
-
-sce::Gnm::DataFormat nDraw::Texture::getGPUFormatType(const nDraw::FORMAT_TYPE fmt) {
-    static const sce::Gnm::DataFormat customDataFormatA8UnormWhite = {{0x01, 0x0, 0x1, 0x1, 0x1, 0x4, 0x0}};
-    static const sce::Gnm::DataFormat d3dfmt[55] = {
-        {{0x00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}},
-        {{0x0e, 0x7, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x0c, 0x7, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x0c, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x0c, 0x1, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x0b, 0x7, 0x4, 0x5, 0x0, 0x1, 0x0}},
-        {{0x09, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x0a, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x0a, 0x1, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x0a, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x13, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x05, 0x7, 0x4, 0x5, 0x0, 0x1, 0x0}},
-        {{0x05, 0x0, 0x4, 0x5, 0x0, 0x1, 0x0}},
-        {{0x05, 0x1, 0x4, 0x5, 0x0, 0x1, 0x0}},
-        {{0x04, 0x7, 0x4, 0x0, 0x0, 0x1, 0x0}},
-        sce::Gnm::DataFormat::build(sce::Gnm::kZFormat32Float),
-        {{0x02, 0x7, 0x4, 0x0, 0x0, 0x1, 0x0}},
-        {{0x02, 0x0, 0x4, 0x0, 0x0, 0x1, 0x0}},
-        {{0x01, 0x0, 0x0, 0x0, 0x0, 0x4, 0x0}},
-        {{0x23, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x23, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x24, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x24, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x26, 0x0, 0x4, 0x0, 0x0, 0x1, 0x0}},
-        {{0x26, 0x1, 0x4, 0x0, 0x0, 0x1, 0x0}},
-        {{0x27, 0x1, 0x4, 0x5, 0x0, 0x1, 0x0}},
-        {{0x10, 0x0, 0x6, 0x5, 0x4, 0x1, 0x0}},
-        {{0x11, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
-        {{0x23, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x27, 0x0, 0x4, 0x5, 0x0, 0x1, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x0a, 0x0, 0x6, 0x5, 0x4, 0x1, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x06, 0x7, 0x4, 0x5, 0x6, 0x1, 0x0}},
-        {{0x0a, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
-        {{0x0a, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
-        {{0x23, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x01, 0x0, 0x4, 0x0, 0x0, 0x1, 0x0}},
-        {{0x0a, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
-        {{0x09, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
-        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x29, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x29, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
-        {{0x22, 0x7, 0x4, 0x5, 0x6, 0x1, 0x0}},
-        {{0x00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}},
-        {{0x00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}},
-        {{0x00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}},
-        customDataFormatA8UnormWhite,
-    };
-    return d3dfmt[fmt];
-}
-
-MtUI* nDraw::Texture::createUI(MtProperty& prop) {
-    return this->::nDraw::Buffer::createUI(prop);
-}
-
-void nDraw::Texture::createProperty(MtPropertyList& s) {
-    this->::nDraw::Buffer::createProperty(s);
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Width", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getWidth), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Height", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getHeight), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Depth", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getDepth), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "LevelCount", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getLevelCount), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "ArrayCount", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getArrayCount), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Format", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getFormat), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "GPUFormat", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getGPUFormat), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_BOOL, "SRGB", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::isSRGB), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyBool), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "MiscFlags", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getMiscFlags), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "EncodeMode", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getEncodeMode), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setEncodeMode), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "DecodeMode", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getDecodeMode), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDecodeMode), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "MSAAMode", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getMSAAMode), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setMSAAMode), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-void nDraw::Texture::registerScratchTexture() {
-    addRef();
-}
-
-void nDraw::Texture::unregisterScratchTexture() {
-}
-
-nDraw::Texture::~Texture() {
-        if (mpRTView != nullptr) {
-            for (u32 i = 0; i < mViewNum; ++i) {
-                if (mpRTView[i] != nullptr) {
-                    mpRTView[i]->release();
-                    mpRTView[i] = nullptr;
-                }
-            }
-            MtMemoryAllocator::getAllocator(DTI)->memFree(mpRTView);
-            mpRTView = nullptr;
-        }
-        if (mpDSView != nullptr) {
-            for (u32 i = 0; i < mViewNum; ++i) {
-                if (mpDSView[i] != nullptr) {
-                    mpDSView[i]->release();
-                    mpDSView[i] = nullptr;
-                }
-            }
-            MtMemoryAllocator::getAllocator(DTI)->memFree(mpDSView);
-            mpDSView = nullptr;
-        }
-        mViewNum = 0;
-        if (mpSharedTexture != nullptr) {
-            mpSharedTexture->release();
-            mpSharedTexture = nullptr;
-        } else if (mpBuffer != nullptr) {
-            MtMemory::mpAllocatorType[MtMemoryAllocator::GARLIC]->memFree(mpBuffer);
-        }
-        mpBuffer = nullptr;
-        if (mpMappingAddresses != nullptr) {
-            u32 subresourceNum = mArrayCount * mLevelCount;
-            if (subresourceNum != 0) {
-                for (u32 i = 0; i < subresourceNum; ++i) {
-                    if (mpMappingAddresses[i] != nullptr) {
-                        MtMemory::mpAllocatorType[MtMemoryAllocator::ONION]->memFree(mpMappingAddresses[i]);
-                    }
-                }
-            }
-            MtMemoryAllocator::getAllocator(DTI)->memFree(mpMappingAddresses);
-            mpMappingAddresses = nullptr;
-        }
 }
 
 void nDraw::Texture::init(u32 type, u32 width, u32 height, u32 depth, u32 miplevel, u32 arraysize, nDraw::FORMAT_TYPE fmt, u32 misc_flags, MT_CTSTR pool, MT_CTSTR name) {
@@ -754,6 +271,125 @@ void nDraw::Texture::create(nDraw::Texture* psharedtex, u32 offset, void* pinitv
         }
 }
 
+nDraw::Texture::Texture(u32 w, u32 h, u32 miplevels, u32 arraysize, nDraw::FORMAT_TYPE fmt, nDraw::USAGE_TYPE usage, u32 misc_flags, nDraw::Texture* psharedtex, u32 share_offset, void* pinitvalues, nDraw::TEXMEMORY_TYPE memtype) : nDraw::Buffer(usage) {
+    if (((misc_flags >> 8) & 15u) != 0) {
+        init(static_cast<u32>(static_cast<unsigned long>(arraysize > 1u) | 8), w, h, 1u, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
+    } else {
+        if ((misc_flags & 8u) == 0) {
+            init(static_cast<u32>((arraysize <= 1u) ? 2 : 5), w, h, 1u, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
+        } else {
+            init(6u, w, h, 1u, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
+        }
+    }
+    create(psharedtex, u32(), pinitvalues);
+}
+
+nDraw::Texture::Texture(u32 w, u32 h, u32 d, u32 miplevels, u32 arraysize, nDraw::FORMAT_TYPE fmt, nDraw::USAGE_TYPE usage, u32 misc_flags, nDraw::Texture* psharedtex, u32 share_offset, void* pinitvalues) : nDraw::Buffer(usage) {
+    init(3u, w, h, d, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
+    create(psharedtex, u32(), pinitvalues);
+}
+
+nDraw::Texture::~Texture() {
+        if (mpRTView != nullptr) {
+            for (u32 i = 0; i < mViewNum; ++i) {
+                if (mpRTView[i] != nullptr) {
+                    mpRTView[i]->release();
+                    mpRTView[i] = nullptr;
+                }
+            }
+            MtMemoryAllocator::getAllocator(DTI)->memFree(mpRTView);
+            mpRTView = nullptr;
+        }
+        if (mpDSView != nullptr) {
+            for (u32 i = 0; i < mViewNum; ++i) {
+                if (mpDSView[i] != nullptr) {
+                    mpDSView[i]->release();
+                    mpDSView[i] = nullptr;
+                }
+            }
+            MtMemoryAllocator::getAllocator(DTI)->memFree(mpDSView);
+            mpDSView = nullptr;
+        }
+        mViewNum = 0;
+        if (mpSharedTexture != nullptr) {
+            mpSharedTexture->release();
+            mpSharedTexture = nullptr;
+        } else if (mpBuffer != nullptr) {
+            MtMemory::mpAllocatorType[MtMemoryAllocator::GARLIC]->memFree(mpBuffer);
+        }
+        mpBuffer = nullptr;
+        if (mpMappingAddresses != nullptr) {
+            u32 subresourceNum = mArrayCount * mLevelCount;
+            if (subresourceNum != 0) {
+                for (u32 i = 0; i < subresourceNum; ++i) {
+                    if (mpMappingAddresses[i] != nullptr) {
+                        MtMemory::mpAllocatorType[MtMemoryAllocator::ONION]->memFree(mpMappingAddresses[i]);
+                    }
+                }
+            }
+            MtMemoryAllocator::getAllocator(DTI)->memFree(mpMappingAddresses);
+            mpMappingAddresses = nullptr;
+        }
+}
+
+void nDraw::Texture::release() {
+    s32 ref = decRefCount();
+    if (ref > 1) {
+        return;
+    }
+    if (mScratch != 0) {
+        if (ref != 1) {
+            return;
+        }
+        if (!terminate(1)) {
+            return;
+        }
+        sRender::getInstance()->removeScratchTexture(this);
+    } else {
+        if (ref != 0) {
+            return;
+        }
+    }
+    if (isProtect()) {
+        sRender::getInstance()->addProtectResource(this);
+    } else {
+        delete this;
+    }
+}
+
+void nDraw::Texture::registerScratchTexture() {
+    addRef();
+}
+
+void nDraw::Texture::unregisterScratchTexture() {
+}
+
+MtUI* nDraw::Texture::createUI(MtProperty& prop) {
+    return this->::nDraw::Buffer::createUI(prop);
+}
+
+void nDraw::Texture::createProperty(MtPropertyList& s) {
+    this->::nDraw::Buffer::createProperty(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Width", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getWidth), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Height", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getHeight), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Depth", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getDepth), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "LevelCount", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getLevelCount), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "ArrayCount", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getArrayCount), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "Format", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getFormat), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "GPUFormat", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getGPUFormat), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_BOOL, "SRGB", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::isSRGB), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyBool), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "MiscFlags", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getMiscFlags), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDmyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "EncodeMode", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getEncodeMode), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setEncodeMode), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "DecodeMode", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getDecodeMode), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setDecodeMode), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << ::MtProperty(static_cast<MtObject*>(this), ::MtProperty::TYPE_U32, "MSAAMode", reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::getMSAAMode), reinterpret_cast<MT_MFUNC>(&::nDraw::Texture::setMSAAMode), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+static auto ddon_emit_0x01b82f00 __attribute__((used)) = &nDraw::Texture::getDepth;
+
+static auto ddon_emit_0x01b82f10 __attribute__((used)) = &nDraw::Texture::getArrayCount;
+
+static auto ddon_emit_0x01b82f20 __attribute__((used)) = &nDraw::Texture::getFormat;
+
 u32 nDraw::Texture::getEncodeMode() {
     return mMiscFlags & 0xF00000u;
 }
@@ -778,9 +414,368 @@ void nDraw::Texture::setMSAAMode(u32 v) {
     mMiscFlags = v | (mMiscFlags & 0xFFFFF0FFu);
 }
 
-MtObject* nDraw::Texture::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::Texture;
+void nDraw::Texture::suspend() {
 }
+
+void nDraw::Texture::resume() {
+    this->::nDraw::Buffer::resume();
+}
+
+u32 nDraw::Texture::calcMipLevelCount(u32 size) {
+    u32 n = 0;
+    while ((1u << n) <= size) {
+        n++;
+    }
+    return n;
+}
+
+u32 nDraw::Texture::calcBitCount(nDraw::FORMAT_TYPE fmt) {
+    switch (static_cast<unsigned int>(fmt - 1)) {
+        case 0:
+        {
+            return 128;
+        }
+        case 1:
+        {
+            return 64;
+        }
+        case 2:
+        {
+            return 64;
+        }
+        case 3:
+        {
+            return 64;
+        }
+        case 4:
+        {
+            return 64;
+        }
+        case 9:
+        {
+            return 16;
+        }
+        case 15:
+        {
+            return 16;
+        }
+        case 16:
+        {
+            return 16;
+        }
+        case 17:
+        {
+            return 8;
+        }
+        case 18:
+        {
+            return 4;
+        }
+        case 19:
+        {
+            return 4;
+        }
+        case 20:
+        {
+            return 8;
+        }
+        case 21:
+        {
+            return 8;
+        }
+        case 22:
+        {
+            return 8;
+        }
+        case 23:
+        {
+            return 8;
+        }
+        case 24:
+        {
+            return 4;
+        }
+        case 25:
+        {
+            return 4;
+        }
+        case 26:
+        {
+            return 8;
+        }
+        case 27:
+        {
+            return 16;
+        }
+        case 28:
+        {
+            return 16;
+        }
+        case 29:
+        {
+            return 4;
+        }
+        case 30:
+        {
+            return 8;
+        }
+        case 31:
+        {
+            return 8;
+        }
+        case 32:
+        {
+            return 8;
+        }
+        case 34:
+        {
+            return 8;
+        }
+        case 35:
+        {
+            return 8;
+        }
+        case 36:
+        {
+            return 8;
+        }
+        case 40:
+        {
+            return 4;
+        }
+        case 41:
+        {
+            return 8;
+        }
+        case 42:
+        {
+            return 8;
+        }
+        case 43:
+        {
+            return 8;
+        }
+        case 46:
+        {
+            return 8;
+        }
+        case 47:
+        {
+            return 8;
+        }
+        case 48:
+        {
+            return 8;
+        }
+        case 52:
+        {
+            return 16;
+        }
+        case 53:
+        {
+            return 8;
+        }
+        default:
+        {
+            return 32;
+        }
+    }
+}
+
+MtSize nDraw::Texture::calcBufferSize(u32 w, u32 h, u32 level, nDraw::FORMAT_TYPE fmt) {
+    MtSize sz;
+    sz.w = w >> level;
+    if (sz.w == 0) sz.w = 1;
+    sz.h = h >> level;
+    if (sz.h == 0) sz.h = 1;
+    MtSize dz;
+    switch (fmt) {
+    case FORMAT_BC2_UNORM:
+    case FORMAT_BC2_UNORM_SRGB:
+    case FORMAT_BC3_UNORM:
+    case FORMAT_BC3_UNORM_SRGB:
+    case FORMAT_BC5_SNORM:
+    case FORMAT_BCX_NM2:
+    case FORMAT_BCX_RGBI:
+    case FORMAT_BCX_RGBY:
+    case FORMAT_BCX_RGBI_SRGB:
+    case FORMAT_BCX_RGBY_SRGB:
+    case FORMAT_BCX_NH:
+    case FORMAT_BCX_YCCA:
+    case FORMAT_BCX_YCCA_SRGB:
+    case FORMAT_BCX_SRGBA:
+    case FORMAT_BC7_UNORM:
+    case FORMAT_BC7_UNORM_SRGB:
+        dz.w = std::max<s32>((sz.w + 3) / 4, 1) * 16;
+        dz.h = std::max<s32>((sz.h + 3) / 4, 1);
+        break;
+    case FORMAT_BC1_UNORM:
+    case FORMAT_BC1_UNORM_SRGB:
+    case FORMAT_BCX_GRAYSCALE:
+    case FORMAT_BCX_ALPHA:
+    case FORMAT_BCX_NM1:
+    case FORMAT_BCX_RGBNL:
+        dz.w = std::max<s32>((sz.w + 3) / 4, 1) * 8;
+        dz.h = std::max<s32>((sz.h + 3) / 4, 1);
+        break;
+    case FORMAT_YVU420P2_CSC1:
+        dz.w = sz.w * 12 / 8;
+        dz.h = sz.h;
+        break;
+    default:
+        dz.w = (sz.w * calcBitCount(fmt) / 8 + 3) / 4 * 4;
+        dz.h = sz.h;
+        break;
+    }
+    return dz;
+}
+
+nDraw::MAPPED_TEXTURE nDraw::Texture::map(u32 subresource, nDraw::MAP_TYPE type, const MtRect* prect) {
+        u32 levelIndex = subresource % mLevelCount;
+        u32 arrayIndex = subresource / mLevelCount;
+        void* pdata = nullptr;
+        u32 pitch = 0;
+        nDraw::MAPPED_TEXTURE mt;
+        if (mpTexture->getTileMode() == sce::Gnm::kTileModeDisplay_LinearAligned) {
+            u64 ofs;
+            u64 siz;
+            sce::GpuAddress::computeTextureSurfaceOffsetAndSize(&ofs, &siz, mpTexture, levelIndex, arrayIndex);
+            pdata = static_cast<u8*>(mpBuffer) + ofs;
+            pitch = mpTexture->getPitch() * (calcBitCount(static_cast<nDraw::FORMAT_TYPE>(mFormatType)) >> 3);
+        } else {
+            if (mpMappingAddresses == nullptr) {
+                const size_t alloc_size = static_cast<size_t>(mArrayCount) * mLevelCount * sizeof(void*);
+                mpMappingAddresses = static_cast<void**>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(alloc_size, 16));
+                memset(mpMappingAddresses, 0, alloc_size);
+            }
+            if (mpMappingAddresses[subresource] == nullptr) {
+                sce::GpuAddress::TilingParameters tileParams;
+                tileParams.initFromTexture(mpTexture, levelIndex, arrayIndex);
+                u64 mapSize;
+                sce::Gnm::AlignmentType mapAlign;
+                sce::GpuAddress::computeUntiledSurfaceSize(&mapSize, &mapAlign, &tileParams);
+                void* pdst = MtMemory::mpAllocatorType[MtMemoryAllocator::ONION]->memAlloc(mapSize, mapAlign);
+                u64 ofs;
+                u64 siz;
+                sce::GpuAddress::computeTextureSurfaceOffsetAndSize(&ofs, &siz, mpTexture, levelIndex, arrayIndex);
+                void* psrc = static_cast<u8*>(mpBuffer) + ofs;
+                sce::GpuAddress::detileSurface(pdst, psrc, &tileParams);
+                mpMappingAddresses[subresource] = pdst;
+            }
+            pdata = mpMappingAddresses[subresource];
+            pitch = mpTexture->getWidth() * (calcBitCount(static_cast<nDraw::FORMAT_TYPE>(mFormatType)) >> 3);
+        }
+        mt.pdata = pdata;
+        mt.pitch = pitch >> levelIndex;
+        mt.depth = mt.pitch * (mpTexture->getHeight() >> levelIndex);
+        return mt;
+}
+
+void nDraw::Texture::unmap(u32 subresource) {
+    if (mpMappingAddresses != nullptr && mpMappingAddresses[subresource] != nullptr) {
+        u32 levelIndex = subresource % mLevelCount;
+        u32 arrayIndex = subresource / mLevelCount;
+        sce::GpuAddress::TilingParameters tileParams;
+        tileParams.initFromTexture(mpTexture, levelIndex, arrayIndex);
+        u64 ofs;
+        u64 siz;
+        sce::GpuAddress::computeTextureSurfaceOffsetAndSize(&ofs, &siz, mpTexture, levelIndex, arrayIndex);
+        void* pdst = static_cast<u8*>(mpBuffer) + ofs;
+        void* psrc = mpMappingAddresses[subresource];
+        sce::GpuAddress::tileSurface(pdst, psrc, &tileParams);
+    }
+}
+
+sce::Gnm::DataFormat nDraw::Texture::getGPUFormatType(const nDraw::FORMAT_TYPE fmt) {
+    static const sce::Gnm::DataFormat customDataFormatA8UnormWhite = {{0x01, 0x0, 0x1, 0x1, 0x1, 0x4, 0x0}};
+    static const sce::Gnm::DataFormat d3dfmt[55] = {
+        {{0x00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}},
+        {{0x0e, 0x7, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x0c, 0x7, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x0c, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x0c, 0x1, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x0b, 0x7, 0x4, 0x5, 0x0, 0x1, 0x0}},
+        {{0x09, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x0a, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x0a, 0x1, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x0a, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x13, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x05, 0x7, 0x4, 0x5, 0x0, 0x1, 0x0}},
+        {{0x05, 0x0, 0x4, 0x5, 0x0, 0x1, 0x0}},
+        {{0x05, 0x1, 0x4, 0x5, 0x0, 0x1, 0x0}},
+        {{0x04, 0x7, 0x4, 0x0, 0x0, 0x1, 0x0}},
+        sce::Gnm::DataFormat::build(sce::Gnm::kZFormat32Float),
+        {{0x02, 0x7, 0x4, 0x0, 0x0, 0x1, 0x0}},
+        {{0x02, 0x0, 0x4, 0x0, 0x0, 0x1, 0x0}},
+        {{0x01, 0x0, 0x0, 0x0, 0x0, 0x4, 0x0}},
+        {{0x23, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x23, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x24, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x24, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x26, 0x0, 0x4, 0x0, 0x0, 0x1, 0x0}},
+        {{0x26, 0x1, 0x4, 0x0, 0x0, 0x1, 0x0}},
+        {{0x27, 0x1, 0x4, 0x5, 0x0, 0x1, 0x0}},
+        {{0x10, 0x0, 0x6, 0x5, 0x4, 0x1, 0x0}},
+        {{0x11, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
+        {{0x23, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x27, 0x0, 0x4, 0x5, 0x0, 0x1, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x0a, 0x0, 0x6, 0x5, 0x4, 0x1, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x06, 0x7, 0x4, 0x5, 0x6, 0x1, 0x0}},
+        {{0x0a, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
+        {{0x0a, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
+        {{0x23, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x01, 0x0, 0x4, 0x0, 0x0, 0x1, 0x0}},
+        {{0x0a, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
+        {{0x09, 0x0, 0x6, 0x5, 0x4, 0x7, 0x0}},
+        {{0x25, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x29, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x29, 0x0, 0x4, 0x5, 0x6, 0x7, 0x0}},
+        {{0x22, 0x7, 0x4, 0x5, 0x6, 0x1, 0x0}},
+        {{0x00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}},
+        {{0x00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}},
+        {{0x00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}},
+        customDataFormatA8UnormWhite,
+    };
+    return d3dfmt[fmt];
+}
+
+__attribute__((weak)) void nDraw::Texture::setTextureData(const u32& w, const u32& h, const nDraw::GPUFORMAT_TYPE format, void* pbin) {
+    DDON_STUB("nDraw::Texture::setTextureData")
+    /* stub */
+}
+
+const MtDTI& nDraw::Texture::getDTI() const {
+    return nDraw::Texture::DTI;
+}
+
+const MtDTI& nDraw::RenderTargetView::getDTI() const {
+    return nDraw::RenderTargetView::DTI;
+}
+
+const MtDTI& nDraw::DepthStencilView::getDTI() const {
+    return nDraw::DepthStencilView::DTI;
+}
+
+static auto ddon_emit_0x01bbc820 __attribute__((used)) = &nDraw::Texture::getViewNum;
+
+static auto ddon_emit_0x01bbc850 __attribute__((used)) = &nDraw::RenderTargetView::getHandle;
+
+nDraw::DepthStencilView* nDraw::Texture::getDepthStencilView(u32 subresource) const {
+    return mpDSView[subresource];
+}
+
+static auto ddon_emit_0x01bbc9a0 __attribute__((used)) = &nDraw::DepthStencilView::getHandle;
+
+static auto ddon_emit_0x01bbca80 __attribute__((used)) = &nDraw::Texture::getHandle;
 
 inline nDraw::RenderTargetView::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 

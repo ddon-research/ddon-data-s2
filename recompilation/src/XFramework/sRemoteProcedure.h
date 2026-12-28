@@ -230,6 +230,19 @@ inline sRemoteProcedure::cTemporaryRemoteCall::cTemporaryRemoteCall() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+template <typename Func>
+void sRemoteProcedure::TCallForAny(Func func, bool isParallel, u32 frameIndex) {
+    DGroupMap::iterator itr = mGroupMap.begin();
+    DGroupMap::iterator itr_end = mGroupMap.end();
+    for (; itr != itr_end; ++itr) {
+        TCallForAnyInGroup(itr->second, func, isParallel, frameIndex);
+    }
+}
+
+inline sRemoteProcedure::SNode::SNode(cRemoteProcedure* object, u32 nextEmpty) : mpObj(object), mNextEmpty(nextEmpty) {
+    // unproven
+}
+
 inline void* sRemoteProcedure::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sRemoteProcedure::DTI)->memAlloc(sz, align, ::sRemoteProcedure::DTI.::MtDTI::mID);
 }

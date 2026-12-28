@@ -47,8 +47,37 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIShop::getDTI() const {
-    return uGUIShop::DTI;
+inline uGUIShop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIShop::MyDTI uGUIShop::DTI("uGUIShop", &::uGUIBase::DTI, 27664ul, 0u, 0u);
+
+inline uGUIShop::cScrollDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIShop::cScrollDispList::MyDTI uGUIShop::cScrollDispList::DTI("uGUIShop::cScrollDispList", &::uGUIBase::cScrollListItemBase::DTI, 528ul, 0u, 0u);
+
+inline uGUIShop::cScrollItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIShop::cScrollItemList::MyDTI uGUIShop::cScrollItemList::DTI("uGUIShop::cScrollItemList", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
+
+MtObject* uGUIShop::MyDTI::newInstance() const {
+    return new (16u) uGUIShop;
+}
+
+MtObject* uGUIShop::cScrollDispList::MyDTI::newInstance() const {
+    return new (16u) uGUIShop::cScrollDispList;
+}
+
+MtObject* uGUIShop::cScrollItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIShop::cScrollItemList;
+}
+
+uGUIShop::uGUIShop() : uGUIBase(1u, false), mpGUIRes(nullptr), mpCtrl(nullptr), mpGMDRes(nullptr), mpShopBuyRes(nullptr), mpItem01Res(nullptr), mpBuy(nullptr), mpItemDetail(nullptr), mpItem(nullptr), mpSystemMsg(nullptr), mType(sItemManager::cShop::SHOP_TYPE_GENERAL), mShopID(0u), mCompPawnId(0u), mIsUpdatePawnData(false), mItemListNum(0), mpGoods(nullptr), mIsEndInit(false), mListCursorNum(0), mSaveMoney(0u) {
+    for (u32 i = 0; i < SHOP_BIT_MAX; i++) {
+        memset(&mTblGuide[i], 0, sizeof(mTblGuide[i]));
+    }
+    orBaseF(BASEF_USE_ITEM_INFO);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIShop"), 0, false);
 }
 
 uGUIShop::~uGUIShop() {
@@ -129,65 +158,214 @@ void uGUIShop::updatePtr() {
     }
 }
 
-__attribute__((weak)) void uGUIShop::setup() {
-    DDON_STUB("uGUIShop::setup")
+void uGUIShop::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(sGUIExt::PRIOGRP_MENU), true);
+    setPlay(true);
+    initCommon();
+    initItemList();
+    initItem();
+    initBuy();
+    initItemDetail();
+    deleteControl(mpCtrl);
+    mpCtrl = createControl<uGUIBase::cHorizontalList>(1, nullptr, 1);
+    if (mpCtrl != nullptr) {
+        mpCtrl->setMessageEvent(&uGUIShop::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShop::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShop::evCtrlStartMockUp, nGUIExt::TRG_CHKOUT, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShop::evCtrlStartSell, nGUIExt::TRG_START, nullptr);
+        mpCtrl->setMessageEvent(&uGUIShop::evCtrlMouseClick, nGUIExt::MOUSE_LCLICK, nullptr);
+        mpCtrl->setUsePresetSE(true);
+        mpCtrl->setCurrentPos(0, false);
+        mpCtrl->setFocus(true);
+        if (mpInstWindow != nullptr) {
+            mpCtrl->addMouseTouchList(mpInstWindow, nullptr, 0, nullptr, 0, 1, -1);
+        }
+    }
+    setNextFunc(&uGUIShop::updateWait);
+    if (mType < sItemManager::cShop::SHOP_TYPE_DOGMA01 || mType > sItemManager::cShop::SHOP_TYPE_DOGMA03) {
+        mSaveMoney = sItemManager::getInstance()->getGold();
+    } else {
+        mSaveMoney = sItemManager::getInstance()->getDogma();
+    }
+    mIsEndInit = false;
+    initShopList();
+}
+
+void uGUIShop::initCommon() {
+    setPlayingFlow(getFlow(4), true);
+    play(0.0f);
+    setWindowTitle(4, 2, 6, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 29), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 24));
+    cGUIInstAnimation* pinst;
+    getCastInstance(pinst, 243);
+    mClose.setup(this, pinst, static_cast<uGUIBase::cReferenceUICloseBtn::CloseFunc>(&uGUIShop::evCtrlCancel));
+    getCastInstance(mpInstWindow, 220);
+    setActiveBar(225);
+    getCastInstance(pinst, 249);
+    if (pinst != nullptr) {
+        cGUIObjMessage* pmsg = static_cast<cGUIObjMessage*>(pinst->getObjectFromId(17));
+        if (pmsg != nullptr) {
+            setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 16), 0, false);
+        }
+        pmsg = static_cast<cGUIObjMessage*>(pinst->getObjectFromId(18));
+        if (pmsg != nullptr) {
+            setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 1), 0, false);
+        }
+    }
+    mGuide.setup(this, getInstance(268, false), 0.0f);
+    const uGUIBase::cReferenceUIBtnGuide::stGuideBtnData tblSHOPGuide[3] = {
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_X, false, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 31), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(nKeyCustom::KEY_CUSTOM_UI_START, false, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 15), "", nGUIExt::ICONTAGKB_2WAY),
+        uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_CHANGE_INFO_RU)
+    };
+    for (u32 i = 0; i < 3; ++i) {
+        mTblGuide[i].copy(tblSHOPGuide[i]);
+    }
+    mGuide.setGuideTable(mTblGuide);
+    updateGuide();
+    getCastInstance(pinst, 271);
+    if (pinst != nullptr) {
+        pinst->setExecute(false);
+    }
+    getCastInstance(pinst, 272);
+    if (pinst != nullptr) {
+        pinst->setExecute(false);
+    }
+    getCastInstance(mpDetailNull, 208);
+    getCastInstance(mpItemDetailNull, 274);
+    getCastInstance(mpDialogNull, 242);
+    getCastInstance(mpItemNull, 273);
+}
+
+__attribute__((weak)) void uGUIShop::initItemList() {
+    DDON_STUB("uGUIShop::initItemList")
     /* stub */
 }
 
-void uGUIShop::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes != nullptr) {
-        mpGUIRes->release();
-        mpGUIRes = nullptr;
+void uGUIShop::initItem() {
+    if (!isGoldType()) {
+        return;
     }
-    if (mpGMDRes != nullptr) {
-        mpGMDRes->release();
-        mpGMDRes = nullptr;
+    mpItem = new (16u) uGUIShopItem;
+    if (mpItem == nullptr) {
+        return;
     }
-    if (mpShopBuyRes != nullptr) {
-        mpShopBuyRes->release();
-        mpShopBuyRes = nullptr;
+    MtVector4 pos = getInstancePositionRoot(mpItemNull, nullptr);
+    mpItem->setPos(MtVector3(pos.x, pos.y, pos.z));
+    pos = getInstancePositionRoot(mpItemDetailNull, nullptr);
+    mpItem->setDetailPos(MtVector3(pos.x, pos.y, pos.z));
+    sUnit* pUnit = sUnit::getInstance();
+    pUnit->addBottom(static_cast<MOVE_LINE>(pUnit->getNextMoveLineId(getMoveLine())), mpItem, getUnitGroup());
+}
+
+void uGUIShop::initBuy() {
+    uGUIShopBuy* t0 = mpBuy;
+    if (t0 != nullptr) {
+        return;
     }
-    if (mpItem01Res != nullptr) {
-        mpItem01Res->release();
-        mpItem01Res = nullptr;
+    uGUIShopBuy* t1 = new (16u) uGUIShopBuy;
+    if ((mpBuy = t1) == nullptr) {
+        return;
     }
-    if (mpBuy != nullptr) {
-        mpBuy->mEndType = 0;
-        mpBuy->end();
+    sItemManager::cShop::ShopType t4 = mType;
+    t1->setupBuy(t4);
+    cGUIInstNull* t6 = mpDialogNull;
+    MtVector4 frame56(getInstancePositionRoot(static_cast<cGUIInstance*>(t6), static_cast<MtVector3*>(nullptr)));
+    uGUIShopBuy* t7 = mpBuy;
+    f32 t8 = frame56.x;
+    f32 t9 = frame56.y;
+    f32 t10 = frame56.z;
+    t7->mPos.x = t8;
+    t7->mPos.y = t9;
+    t7->mPos.z = t10;
+    t7->mPos.pad_ = 0.0f;
+    sUnit* t11 = sUnit::getInstance();
+    unsigned int t12 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    u32 t13 = t11->getNextMoveLineId(mMoveLine);
+    uGUIShopBuy* t15 = mpBuy;
+    u64 t16 = getUnitGroup();
+    t11->addBottom(static_cast<MOVE_LINE>(t13), static_cast<cUnit*>(t15), t16);
+}
+
+void uGUIShop::initItemDetail() {
+    uGUIPopDetail01* t0 = mpItemDetail;
+    if (t0 != nullptr) {
+        return;
     }
-    mpBuy = nullptr;
-    if (mpItemDetail != nullptr) {
-        mpItemDetail->mEndType = 0;
-        mpItemDetail->end();
+    if ((mpItemDetail = new (16u) uGUIPopDetail01(static_cast<uGUIBase*>(this), false)) == nullptr) {
+        return;
     }
-    mpItemDetail = nullptr;
+    cGUIInstNull* t4 = mpDetailNull;
+    MtVector4 frame56(getInstancePositionRoot(static_cast<cGUIInstance*>(t4), static_cast<MtVector3*>(nullptr)));
+    uGUIPopDetail01* t5 = mpItemDetail;
+    f32 t6 = frame56.x;
+    f32 t7 = frame56.y;
+    f32 t8 = frame56.z;
+    t5->mPos.x = t6;
+    t5->mPos.y = t7;
+    t5->mPos.z = t8;
+    t5->mPos.pad_ = 0.0f;
+    unsigned char t9 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t5) + 5320);
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t5) + 5320) = t9 & 251;
+    sContextManager* t10 = sContextManager::getInstance();
+    cContextInstHm* pContext = t10->getContextMyPlayer();
+    if (pContext != nullptr) {
+        uGUIPopDetail01* t12 = mpItemDetail;
+        cEquipData& t13 = cContextInterface::getContextEquip(pContext);
+        t12->setCompereEquipData(t13);
+        sUnit* t16 = sUnit::getInstance();
+        unsigned int t17 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        u32 t18 = t16->getNextMoveLineId(mMoveLine);
+        uGUIPopDetail01* t20 = mpItemDetail;
+        u64 t21 = getUnitGroup();
+        t16->addBottom(static_cast<MOVE_LINE>(t18), static_cast<cUnit*>(t20), t21);
+    } else {
+        sUnit* t16 = sUnit::getInstance();
+        unsigned int t17 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        u32 t18 = t16->getNextMoveLineId(mMoveLine);
+        uGUIPopDetail01* t20 = mpItemDetail;
+        u64 t21 = getUnitGroup();
+        t16->addBottom(static_cast<MOVE_LINE>(t18), static_cast<cUnit*>(t20), t21);
+    }
+}
+
+u32 uGUIShop::evCtrlCancel(cControl::Message* pMsg) {
+    setInputEvent(74u);
+    return 1;
+}
+
+u32 uGUIShop::evCtrlDecide(cControl::Message* pMsg) {
+    cScrollItemList* pinfo = getSelectedItemInfo();
+    if (pinfo != nullptr) {
+        if (getIsBuy(pinfo->mPrice)) {
+            setInputEvent(INPUTEVENT_BUY);
+        }
+    }
+    return 0;
+}
+
+u32 uGUIShop::evCtrlStartMockUp(cControl::Message* pMsg) {
+    if (mType == sItemManager::cShop::SHOP_TYPE_ARMS) {
+        setInputEvent(69u);
+    }
+    return 0;
+}
+
+u32 uGUIShop::evCtrlStartSell(cControl::Message* pMsg) {
     if (mpItem != nullptr) {
-        mpItem->mEndType = 0;
-        mpItem->end();
+        setInputEvent(72u);
+        return 1;
+    } else {
+        return 0;
     }
-    mpItem = nullptr;
-    if (mpSystemMsg != nullptr) {
-        mpSystemMsg->mEndType = 0;
-        mpSystemMsg->end();
-    }
-    mpSystemMsg = nullptr;
-    static_cast<sGUIExt*>(sGUI::getInstance())->clearRequestPawnContext();
 }
 
-__attribute__((weak)) void uGUIShop::adjustScale() {
-    DDON_STUB("uGUIShop::adjustScale")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIShop::moveInput() {
-    DDON_STUB("uGUIShop::moveInput")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIShop::moveEvent() {
-    DDON_STUB("uGUIShop::moveEvent")
-    /* stub */
+u32 uGUIShop::evCtrlMouseClick(cControl::Message* pMsg) {
+    setInputEvent(75u);
+    return 1;
 }
 
 void uGUIShop::updateWait() {
@@ -286,157 +464,171 @@ void uGUIShop::updateWait() {
     }
 }
 
-u32 uGUIShop::evCtrlCancel(cControl::Message* pMsg) {
-    setInputEvent(74u);
-    return 1;
-}
-
-__attribute__((weak)) u32 uGUIShop::evCtrlDecide(cControl::Message* pMsg) {
-    DDON_STUB("uGUIShop::evCtrlDecide")
-    return {};
-}
-
-u32 uGUIShop::evCtrlStartMockUp(cControl::Message* pMsg) {
-    if (mType == sItemManager::cShop::SHOP_TYPE_ARMS) {
-        setInputEvent(69u);
+void uGUIShop::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
     }
-    return 0;
-}
-
-u32 uGUIShop::evCtrlStartSell(cControl::Message* pMsg) {
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+    if (mpShopBuyRes != nullptr) {
+        mpShopBuyRes->release();
+        mpShopBuyRes = nullptr;
+    }
+    if (mpItem01Res != nullptr) {
+        mpItem01Res->release();
+        mpItem01Res = nullptr;
+    }
+    if (mpBuy != nullptr) {
+        mpBuy->mEndType = 0;
+        mpBuy->end();
+    }
+    mpBuy = nullptr;
+    if (mpItemDetail != nullptr) {
+        mpItemDetail->mEndType = 0;
+        mpItemDetail->end();
+    }
+    mpItemDetail = nullptr;
     if (mpItem != nullptr) {
-        setInputEvent(72u);
-        return 1;
+        mpItem->mEndType = 0;
+        mpItem->end();
+    }
+    mpItem = nullptr;
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+    }
+    mpSystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->clearRequestPawnContext();
+}
+
+void uGUIShop::adjustScale() {
+    uGUIBase::adjustScale();
+    if (mpBuy != nullptr) {
+        MtVector3 pos(getInstancePositionRoot(mpDialogNull, nullptr));
+        mpBuy->setPos(pos);
+    }
+    if (mpItemDetail != nullptr) {
+        MtVector3 pos(getInstancePositionRoot(mpDetailNull, nullptr));
+        mpItemDetail->setPos(pos);
+    }
+    if (mpItem != nullptr) {
+        MtVector3 pos(getInstancePositionRoot(mpItemNull, nullptr));
+        mpItem->setPos(pos);
+        pos = getInstancePositionRoot(mpItemDetailNull, nullptr);
+        mpItem->setDetailPos(pos);
+    }
+}
+
+void uGUIShop::moveInput() {
+    if (isChangeMoney()) {
+        setInputEvent(INPUTEVENT_UPDATEDISP);
+        return;
+    }
+    updateGuide();
+    if (mgrOtherWindow()) {
+        return;
+    }
+    mClose.execute();
+    if (!mIsEndInit) {
+        return;
+    }
+    mList.executeCtrl();
+    if (mpCtrl != nullptr) {
+        mpCtrl->execute();
+    }
+}
+
+void uGUIShop::moveEvent() {
+    if (mList.moveEvent()) {
+        reactive();
+        updateListPage();
+        if (mList.getInputEvent() == INPUTEVENT_SCROLLLIST_MOUSE_DECIDE) {
+            evBuy();
+        }
     } else {
-        return 0;
+        switch (getInputEvent()) {
+        case INPUTEVENT_INITLISTDISP:
+            initShopList();
+            break;
+        case INPUTEVENT_UPDATECURSOR:
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2);
+        case INPUTEVENT_UPDATEDISP:
+            updateListPage();
+            break;
+        case INPUTEVENT_BUY:
+            evBuy();
+            break;
+        case INPUTEVENT_SCROLLLIST_MOUSE_DECIDE:
+            mList.moveEvent();
+            reactive();
+            evBuy();
+            break;
+        case INPUTEVENT_STARTMOCKUP:
+            if (mpSystemMsg != nullptr) {
+                mpSystemMsg->exitGUI();
+            }
+            mpSystemMsg = nullptr;
+            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+            mpSystemMsg = cGUIUtility::createPawnSelectDialog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 34), mCompPawnId);
+            sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpSystemMsg, getUnitGroup());
+            mpSystemMsg->setBasePointerPriority(getNextBasePointerPriority(), 0);
+            setReactiveWindowFunc(&uGUIShop::endMockupCallBack);
+            nodispItemDetail();
+            if (mpItem != nullptr) {
+                mpItem->offFlag(uGUIShopItem::FLAG_CHANGE_BOX_OK);
+            }
+            break;
+        case INPUTEVENT_STARTITEMDETAIL:
+            resetItemDetail();
+            dispItemDetail();
+            break;
+        case INPUTEVENT_NODISPITEMDETAIL:
+            nodispItemDetail();
+            break;
+        case INPUTEVENT_STARTSELL:
+            setupSell();
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 6);
+            break;
+        case INPUTEVENT_END:
+            end();
+            break;
+        case INPUTEVENT_ACTIVESHOP:
+            reactive();
+            break;
+        }
     }
 }
 
-u32 uGUIShop::evCtrlMouseClick(cControl::Message* pMsg) {
-    setInputEvent(75u);
-    return 1;
-}
-
-__attribute__((weak)) void uGUIShop::evBuy() {
-    DDON_STUB("uGUIShop::evBuy")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIShop::initCommon() {
-    DDON_STUB("uGUIShop::initCommon")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIShop::initItemList() {
-    DDON_STUB("uGUIShop::initItemList")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIShop::initScroll() {
-    DDON_STUB("uGUIShop::initScroll")
-    /* stub */
-}
-
-void uGUIShop::initBuy() {
-    uGUIShopBuy* t0 = mpBuy;
-    if (t0 != nullptr) {
-        return;
-    }
-    uGUIShopBuy* t1 = new (16u) uGUIShopBuy;
-    if ((mpBuy = t1) == nullptr) {
-        return;
-    }
-    sItemManager::cShop::ShopType t4 = mType;
-    t1->setupBuy(t4);
-    cGUIInstNull* t6 = mpDialogNull;
-    MtVector4 frame56(getInstancePositionRoot(static_cast<cGUIInstance*>(t6), static_cast<MtVector3*>(nullptr)));
-    uGUIShopBuy* t7 = mpBuy;
-    f32 t8 = frame56.x;
-    f32 t9 = frame56.y;
-    f32 t10 = frame56.z;
-    t7->mPos.x = t8;
-    t7->mPos.y = t9;
-    t7->mPos.z = t10;
-    t7->mPos.pad_ = 0.0f;
-    sUnit* t11 = sUnit::getInstance();
-    unsigned int t12 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-    u32 t13 = t11->getNextMoveLineId(mMoveLine);
-    uGUIShopBuy* t15 = mpBuy;
-    u64 t16 = getUnitGroup();
-    t11->addBottom(static_cast<MOVE_LINE>(t13), static_cast<cUnit*>(t15), t16);
-}
-
-void uGUIShop::initItem() {
-    if (isGoldType()) {
-        return;
-    }
-    mpItem = new (16u) uGUIShopItem;
-    if (mpItem == nullptr) {
-        return;
-    }
-    MtVector4 pos = getInstancePositionRoot(mpItemNull, nullptr);
-    mpItem->setPos(MtVector3(pos.x, pos.y, pos.z));
-    pos = getInstancePositionRoot(mpItemDetailNull, nullptr);
-    mpItem->setDetailPos(MtVector3(pos.x, pos.y, pos.z));
-    sUnit* pUnit = sUnit::getInstance();
-    pUnit->addBottom(static_cast<MOVE_LINE>(pUnit->getNextMoveLineId(getMoveLine())), mpItem, getUnitGroup());
-}
-
-void uGUIShop::initItemDetail() {
-    uGUIPopDetail01* t0 = mpItemDetail;
-    if (t0 != nullptr) {
-        return;
-    }
-    if ((mpItemDetail = new (16u) uGUIPopDetail01(static_cast<uGUIBase*>(this), false)) == nullptr) {
-        return;
-    }
-    cGUIInstNull* t4 = mpDetailNull;
-    MtVector4 frame56(getInstancePositionRoot(static_cast<cGUIInstance*>(t4), static_cast<MtVector3*>(nullptr)));
-    uGUIPopDetail01* t5 = mpItemDetail;
-    f32 t6 = frame56.x;
-    f32 t7 = frame56.y;
-    f32 t8 = frame56.z;
-    t5->mPos.x = t6;
-    t5->mPos.y = t7;
-    t5->mPos.z = t8;
-    t5->mPos.pad_ = 0.0f;
-    unsigned char t9 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t5) + 5320);
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t5) + 5320) = t9 & 251;
-    sContextManager* t10 = sContextManager::getInstance();
-    cContextInstHm* pContext = t10->getContextMyPlayer();
-    if (pContext != nullptr) {
-        uGUIPopDetail01* t12 = mpItemDetail;
-        cEquipData& t13 = cContextInterface::getContextEquip(pContext);
-        t12->setCompereEquipData(t13);
-        sUnit* t16 = sUnit::getInstance();
-        unsigned int t17 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-        u32 t18 = t16->getNextMoveLineId(mMoveLine);
-        uGUIPopDetail01* t20 = mpItemDetail;
-        u64 t21 = getUnitGroup();
-        t16->addBottom(static_cast<MOVE_LINE>(t18), static_cast<cUnit*>(t20), t21);
-    } else {
-        sUnit* t16 = sUnit::getInstance();
-        unsigned int t17 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-        u32 t18 = t16->getNextMoveLineId(mMoveLine);
-        uGUIPopDetail01* t20 = mpItemDetail;
-        u64 t21 = getUnitGroup();
-        t16->addBottom(static_cast<MOVE_LINE>(t18), static_cast<cUnit*>(t20), t21);
+void uGUIShop::evBuy() {
+    cScrollItemList* pinfo = getSelectedItemInfo();
+    if (pinfo != nullptr && mpBuy != nullptr) {
+        mpBuy->setInfoBuy(pinfo->mGoodsIndex, pinfo->mpItemParam, pinfo->mPrice);
+        saveMoney();
+        setReactiveWindowFunc(&uGUIShop::endBuyCallBack);
+        switch (mType) {
+        case sItemManager::cShop::SHOP_TYPE_DOGMA01:
+        case sItemManager::cShop::SHOP_TYPE_DOGMA02:
+        case sItemManager::cShop::SHOP_TYPE_DOGMA03:
+            mpBuy->setBOType();
+            break;
+        default:
+            break;
+        }
+        if (mpItem != nullptr) {
+            mpItem->offFlag(uGUIShopItem::FLAG_CHANGE_BOX_OK);
+        }
     }
 }
 
-__attribute__((weak)) void uGUIShop::initCallBack(void* pParam) {
-    DDON_STUB("uGUIShop::initCallBack")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIShop::updateListInfoDisp() {
-    DDON_STUB("uGUIShop::updateListInfoDisp")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIShop::setupSellStatus() {
-    DDON_STUB("uGUIShop::setupSellStatus")
-    /* stub */
+void uGUIShop::endMockupCallBack() {
+    if (mpItem != nullptr) {
+        mpItem->onFlag(0u);
+    }
+    mpReactiveWindowFunc = static_cast<void(uGUIBase::*)()>(0);
 }
 
 void uGUIShop::resetItemDetail() {
@@ -477,11 +669,134 @@ void uGUIShop::endBuyCallBack() {
     mpReactiveWindowFunc = static_cast<void(uGUIBase::*)()>(0);
 }
 
-void uGUIShop::endMockupCallBack() {
-    if (mpItem != nullptr) {
-        mpItem->onFlag(0u);
+void uGUIShop::initScroll() {
+    mList.setup(this, getInstance(0x9e, false), getInstance(0x107, false), getObjectFromId(0xf1, 0x11), &uGUIShop::updateScrollListDisp, &uGUIShop::updateScrollListHide);
+    f32 top = 0.0f;
+    for (s32 idx = 0; idx < mItemListNum; idx++) {
+        cScrollItemList* plist;
+        u32 itemid = mpGoods->at(idx)->mID;
+        rItemList::rItemParam* pitem = sItemManager::getInstance()->getItemParam(itemid);
+        if (pitem) {
+            plist = new (16u) cScrollItemList(top, top + mListOfsH, pitem, itemid, mpGoods->at(idx)->mGoodsIndex, mpGoods->at(idx)->mPrice);
+        } else {
+            plist = new (16u) cScrollItemList(top, top + mListOfsH, nullptr, -1, -1, 0);
+        }
+        mList.addInfo(plist);
+        top += mListOfsH;
     }
-    mpReactiveWindowFunc = static_cast<void(uGUIBase::*)()>(0);
+    for (s32 idx = 0; idx < 14; idx++) {
+        mList.addItem(&mDispList[idx]);
+    }
+    f32 sizeh = 100.0f;
+    cGUIObjPolygon* ppoly;
+    getCastObject(ppoly, 0xf1, 0x11);
+    if (ppoly) {
+        sizeh = ppoly->getSize().y;
+    }
+    f32 barh = getVariableInitParamU32FromId(10);
+    mList.setupList(barh, mListCursorNum * mListOfsH, 0.0f, sizeh, 0, 0.0f, true);
+    cGUIInstNull* pinst = static_cast<cGUIInstNull*>(getInstance(12, false));
+    cGUIInstAnimation* pcur;
+    getCastInstance(pcur, 0xf6);
+    if (pinst && pcur) {
+        pcur->setPositionX(pinst->getPositionX() + getVariableInitParamU32FromId(8));
+        pcur->setPositionY(mListBaseH);
+        f32 curh = getVariableInitParamS32FromId(9);
+        MtFloat2 size;
+        size.x = getVariableInitParamU32FromId(5);
+        size.y = curh - 12.0f;
+        mList.setupCursor(pcur, size, curh);
+        uGUIBase::cReferenceUIVlCursor* pCursor = mList.getCursor();
+        pCursor->setPointerPosOfs(MtVector2(-30.0f, -4.0f));
+    }
+}
+
+void uGUIShop::updateScrollListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    if (pListItem == nullptr || pDispItem == nullptr) {
+        return;
+    }
+    cScrollDispList* pdisp = static_cast<cScrollDispList*>(pDispItem);
+    cScrollItemList* pinfo = static_cast<cScrollItemList*>(pListItem);
+    pdisp->mInfoIndex = Index;
+    if (pdisp->mpInstance != nullptr) {
+        pdisp->mpInstance->setVisible(true);
+        pdisp->mpInstance->setExecute(true);
+        pdisp->mpInstance->setPositionY(static_cast<f32>(Index) * mListOfsH + mListBaseH);
+    }
+    if (pinfo->mpItem != nullptr) {
+        if (pdisp->mpNameText != nullptr) {
+            setObjectMessage(pdisp->mpNameText, pinfo->mpItemParam->getItemName(), 0u, false);
+        }
+        setListNameSequence(pdisp, pinfo);
+        if (pdisp->mpPriceText != nullptr) {
+            MtString str;
+            str.format("%d", pinfo->mPrice);
+            setObjectMessage(pdisp->mpPriceText, str, 0u, false);
+        }
+        pdisp->mIcon.setIconFromParam(pinfo->mpItemParam);
+        pdisp->mIcon.setSize(static_cast<uGUIBase::cReferenceUIIconItem::SIZE>(38));
+    } else {
+        if (pdisp->mpNameText != nullptr) {
+            setObjectMessage(pdisp->mpNameText, "", 0u, false);
+        }
+        if (pdisp->mpNameInstance != nullptr) {
+            pdisp->mpNameInstance->setSequenceId(1000017u);
+        }
+        if (pdisp->mpPriceText != nullptr) {
+            setObjectMessage(pdisp->mpPriceText, "", 0u, false);
+        }
+        pdisp->mIcon.setEmpty();
+        pdisp->mIcon.setSize(static_cast<uGUIBase::cReferenceUIIconItem::SIZE>(38));
+    }
+}
+
+void uGUIShop::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
+    if (pDispItem == nullptr) {
+        return;
+    }
+    cScrollDispList* pdisp = static_cast<cScrollDispList*>(pDispItem);
+    if (pdisp->mpInstance == nullptr) {
+        return;
+    }
+    pdisp->mpInstance->setVisible(false);
+    pdisp->mpInstance->setExecute(false);
+}
+
+void uGUIShop::initCallBack(void* pParam) {
+    mIsEndInit = true;
+    sItemManager::stRequest* preq = static_cast<sItemManager::stRequest*>(pParam);
+    if (preq->mErrCode < 0) {
+        end();
+        return;
+    }
+    sItemManager::cShop* pshop = sItemManager::getInstance()->getActiveShop();
+    if (pshop != nullptr) {
+        mpGoods = pshop->getGoodsList();
+    } else {
+        mpGoods = nullptr;
+    }
+    if (mpGoods != nullptr) {
+        mItemListNum = mpGoods->size();
+    } else {
+        mItemListNum = 0;
+    }
+    if (mItemListNum == 0) {
+        end();
+        return;
+    }
+    initScroll();
+    resetItemDetail();
+    dispItemDetail();
+    updateListDisp();
+    updateGuide();
+}
+
+void uGUIShop::setupSellStatus() {
+    mpItem->setDetailVisible(true);
+    nodispItemDetail();
+    saveMoney();
+    updateGuide();
+    setReactiveWindowFunc(&uGUIShop::endSellCallBack);
 }
 
 void uGUIShop::endSellCallBack() {
@@ -614,52 +929,26 @@ void uGUIShop::endSellCallBack() {
     mpReactiveWindowFunc = static_cast<void(uGUIBase::*)()>(0);
 }
 
-__attribute__((weak)) void uGUIShop::updateScrollListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    DDON_STUB("uGUIShop::updateScrollListDisp")
-    /* stub */
-}
-
-void uGUIShop::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
-    if (pDispItem == nullptr) {
-        return;
+void uGUIShop::updateListInfoDisp() {
+    for (s32 idx = 0; idx < LIST_MAX; idx++) {
+        cScrollDispList* pdisp = &mDispList[idx];
+        if (pdisp->mIsVisible) {
+            setListNameSequence(pdisp, static_cast<cScrollItemList*>(mList.getInfo(pdisp->mInfoIndex)));
+        }
     }
-    cScrollDispList* pdisp = static_cast<cScrollDispList*>(pDispItem);
-    if (pdisp->mpInstance == nullptr) {
-        return;
-    }
-    pdisp->mpInstance->setVisible(false);
-    pdisp->mpInstance->setExecute(false);
 }
 
-inline uGUIShop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIShop::MyDTI uGUIShop::DTI("uGUIShop", &::uGUIBase::DTI, 27664ul, 0u, 0u);
-
-MtObject* uGUIShop::MyDTI::newInstance() const {
-    return new (16u) uGUIShop;
-}
-
-const MtDTI& uGUIShop::cScrollDispList::getDTI() const {
-    return uGUIShop::cScrollDispList::DTI;
-}
-
-inline uGUIShop::cScrollDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIShop::cScrollDispList::MyDTI uGUIShop::cScrollDispList::DTI("uGUIShop::cScrollDispList", &::uGUIBase::cScrollListItemBase::DTI, 528ul, 0u, 0u);
-
-MtObject* uGUIShop::cScrollDispList::MyDTI::newInstance() const {
-    return new (16u) uGUIShop::cScrollDispList;
+const MtDTI& uGUIShop::getDTI() const {
+    return uGUIShop::DTI;
 }
 
 const MtDTI& uGUIShop::cScrollItemList::getDTI() const {
     return uGUIShop::cScrollItemList::DTI;
 }
 
-inline uGUIShop::cScrollItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIShop::cScrollItemList::MyDTI uGUIShop::cScrollItemList::DTI("uGUIShop::cScrollItemList", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
-
-MtObject* uGUIShop::cScrollItemList::MyDTI::newInstance() const {
-    return new (16u) uGUIShop::cScrollItemList;
+const MtDTI& uGUIShop::cScrollDispList::getDTI() const {
+    return uGUIShop::cScrollDispList::DTI;
 }
+
+template sItemManager::stRequest* sItemManager::cShop::getGoodsListReq<uGUIShop>(unsigned int, void(uGUIShop::*)(void*), void*);
 

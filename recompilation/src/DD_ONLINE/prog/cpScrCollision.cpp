@@ -23,24 +23,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGroundAttrInfo::getDTI() const {
-    return cGroundAttrInfo::DTI;
-}
-
-void cGroundAttrInfo::createProperty(MtPropertyList& s) {
-}
-
-__attribute__((weak)) void cGroundAttrInfo::update(uDDOModel* pParent) {
-    DDON_STUB("cGroundAttrInfo::update")
-    /* stub */
-}
-
-MtObject* cGroundAttrInfo::MyDTI::newInstance() const {
-    return new (16u) cGroundAttrInfo;
-}
-
-const MtDTI& cpScrCollision::getDTI() const {
-    return cpScrCollision::DTI;
+MtObject* cpScrCollision::MyDTI::newInstance() const {
+    return new (16u) cpScrCollision;
 }
 
 void* cpScrCollision::operator new(size_t sz, u32 align) {
@@ -93,6 +77,11 @@ __attribute__((weak)) void cpScrCollision::setup() {
     /* stub */
 }
 
+__attribute__((weak)) u32 cpScrCollision::scrAdjust(MtVector3& NewPos, MtVector3& OldPos) {
+    DDON_STUB("cpScrCollision::scrAdjust")
+    return {};
+}
+
 void cpScrCollision::move() {
 }
 
@@ -108,11 +97,6 @@ void cpScrCollision::updatePtr() {
         return;
     }
     mpModel = nullptr;
-}
-
-__attribute__((weak)) u32 cpScrCollision::scrAdjust(MtVector3& NewPos, MtVector3& OldPos) {
-    DDON_STUB("cpScrCollision::scrAdjust")
-    return {};
 }
 
 u32 cpScrCollision::callbackAdjustPosition(const sCollision::ScrCollisionInfo& NowScrCollisionInfo, const sCollision::SbcInfo& info, u32 param) {
@@ -169,12 +153,6 @@ u32 cpScrCollision::callbackAdjustPosition(const sCollision::ScrCollisionInfo& N
     }
 }
 
-void cpScrCollision::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mAdjustPos.x = offset.x + mAdjustPos.x;
-    mAdjustPos.y = offset.y + mAdjustPos.y;
-    mAdjustPos.z = offset.z + mAdjustPos.z;
-}
-
 void cpScrCollision::updateGroundInfo() {
     mGroundAttrInfoEff.update(mpModel);
     if (mpModel != nullptr) {
@@ -186,8 +164,40 @@ void cpScrCollision::updateGroundInfo() {
     mGroundAttrInfoWaterDepth.update(mpModel);
 }
 
-MtObject* cpScrCollision::MyDTI::newInstance() const {
-    return new (16u) cpScrCollision;
+__attribute__((weak)) void cGroundAttrInfo::update(uDDOModel* pParent) {
+    mTriangle.clearHitInfo();
+    mHitFlag = 0;
+    if (pParent && mEnable) {
+        MtLineSegment Seg;
+        MtVector3 top(mTop);
+        MtVector3 bottom(mBottom);
+        sCollision::Param Param(0x7fffffff, 0x3fffffff, nullptr, 0, 10, nullptr, true, 1, 0, true);
+        Param.setCollisionTarget(mType, mFilter, 1, true);
+        Seg.p0 = top.transformCoord(pParent->getWorldMatrix(-1));
+        Seg.p1 = bottom.transformCoord(pParent->getWorldMatrix(-1));
+        mHitFlag = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(Seg, false, &mTriangle, Param);
+    }
+}
+
+void cpScrCollision::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mAdjustPos.x = offset.x + mAdjustPos.x;
+    mAdjustPos.y = offset.y + mAdjustPos.y;
+    mAdjustPos.z = offset.z + mAdjustPos.z;
+}
+
+MtObject* cGroundAttrInfo::MyDTI::newInstance() const {
+    return new (16u) cGroundAttrInfo;
+}
+
+void cGroundAttrInfo::createProperty(MtPropertyList& s) {
+}
+
+const MtDTI& cGroundAttrInfo::getDTI() const {
+    return cGroundAttrInfo::DTI;
+}
+
+const MtDTI& cpScrCollision::getDTI() const {
+    return cpScrCollision::DTI;
 }
 
 inline cpScrCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -19,8 +19,16 @@
 extern template __attribute__((noinline)) void rTbl2<cEmLvUpParam>::allocData(unsigned int);
 #endif
 
-const MtDTI& cEmLvUpParam::getDTI() const {
-    return cEmLvUpParam::DTI;
+inline cEmLvUpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmLvUpParam::MyDTI cEmLvUpParam::DTI("cEmLvUpParam", &::MtObject::DTI, 192ul, 0u, 0u);
+
+inline rEmLvUpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmLvUpParam::MyDTI rEmLvUpParam::DTI("rEmLvUpParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cEmLvUpParam::MyDTI::newInstance() const {
+    return new (16u) cEmLvUpParam;
 }
 
 void* cEmLvUpParam::operator new(size_t sz, u32 align) {
@@ -99,16 +107,8 @@ void cEmLvUpParam::copy(const cEmLvUpParam* pParam) {
     mShakeP_Cor = pParam->mShakeP_Cor;
 }
 
-inline cEmLvUpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEmLvUpParam::MyDTI cEmLvUpParam::DTI("cEmLvUpParam", &::MtObject::DTI, 192ul, 0u, 0u);
-
-MtObject* cEmLvUpParam::MyDTI::newInstance() const {
-    return new (16u) cEmLvUpParam;
-}
-
-const MtDTI& rEmLvUpParam::getDTI() const {
-    return rEmLvUpParam::DTI;
+MtObject* rEmLvUpParam::MyDTI::newInstance() const {
+    return new (16u) rEmLvUpParam;
 }
 
 bool rEmLvUpParam::loadData(MtDataReader& in, cEmLvUpParam* pData) {
@@ -136,6 +136,10 @@ bool rEmLvUpParam::loadData(MtDataReader& in, cEmLvUpParam* pData) {
     return true;
 }
 
+const MtDTI& rEmLvUpParam::getDTI() const {
+    return rEmLvUpParam::DTI;
+}
+
 MT_CTSTR rEmLvUpParam::getExt() const {
     return "lup";
 }
@@ -144,12 +148,8 @@ u32 rEmLvUpParam::getDataVersion() const {
     return 7;
 }
 
-inline rEmLvUpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmLvUpParam::MyDTI rEmLvUpParam::DTI("rEmLvUpParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmLvUpParam::MyDTI::newInstance() const {
-    return new (16u) rEmLvUpParam;
+const MtDTI& cEmLvUpParam::getDTI() const {
+    return cEmLvUpParam::DTI;
 }
 
 template cEmLvUpParam* rTbl2<cEmLvUpParam>::getData(unsigned int);

@@ -15,6 +15,7 @@ namespace nPS4 {
     class BufferObject
     {
     public:
+        virtual ~BufferObject() {}
         virtual void Release();  // vtable slot 2
         virtual void* GetBufferPointer();  // vtable slot 3
         virtual u32 GetBufferSize();  // vtable slot 4

@@ -245,6 +245,35 @@ inline bool cpJob07::IsCanAttitudeOfFury() {
     return this->mIsCanAttitudeOfFury;
 }
 
+inline u8 cpJob07::getOldFuryLevel_Gi() const {
+    return mOldFuryLevel_Gi;
+}
+
+inline void cpJob07::setActiveEndure(bool flg) {
+    // unproven
+    mActiveEndure = flg;
+}
+
+inline void cpJob07::setCanAttackL(bool flg) {
+    mIsCanAttackL = flg;
+}
+
+inline void cpJob07::setFuryLevel_Gi(u8 NewValue) {
+    mFuryLevel_Gi = NewValue;
+}
+
+inline void cpJob07::setIsChargeJust(bool flg) {
+    mIsChargeJust = flg;
+}
+
+inline void cpJob07::setMemoryChargeLv(s32 lv) {
+    mMemoryChargeLv = lv;
+}
+
+inline void cpJob07::setOldFuryLevel_Gi(u8 NewValue) {
+    mOldFuryLevel_Gi = NewValue;
+}
+
 inline MtAllocator* cpJob07::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob07::DTI);
 }

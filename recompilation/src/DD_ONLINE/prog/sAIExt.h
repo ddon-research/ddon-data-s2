@@ -112,12 +112,20 @@ inline sAIExt::~sAIExt() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cAISvPathFinding.h"
 
 inline bool sAIExt::isNavMeshIntersect(const MtAABB& aabb, const MtVector3& pos) const {
     if (aabb.minpos.x > pos.x || pos.x > aabb.maxpos.x || aabb.minpos.z > pos.z || pos.z > aabb.maxpos.z) {
         return false;
     }
     return true;
+}
+
+inline void sAIExt::setNaviMeshMatrix(cAISvNavPathFinding* pSvNav, const MtVector3& ofsPos) {
+    MtMatrix mat;
+    mat.setTranslate(ofsPos);
+    pSvNav->setMatrix(mat);
+    pSvNav->setMovement(true);
 }
 
 inline sAIExt::cSvNav::cSvNav() {

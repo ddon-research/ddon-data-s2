@@ -24,58 +24,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamFriendSupport::getDTI() const {
-    return cShlParamFriendSupport::DTI;
-}
-
 inline void cShlParamFriendSupport::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamFriendSupport::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamFriendSupport::getShlDTI() const {
-    return uShlFriendSupport::DTI;
-}
-
-cShlParamFriendSupport::~cShlParamFriendSupport() {
-}
-
-void cShlParamFriendSupport::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mCheckShl", &mCheckShl, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mConstInterval", &mConstInterval, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpeedInit", &mSpeedInit, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAccel", &mAccel, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpeedLimit", &mSpeedLimit, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDistanceLimit", &mDistanceLimit, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFlgStopArrive", &mFlgStopArrive, 0u, 0u);
-}
-
-void cShlParamFriendSupport::createPropertyEffect(MtPropertyList& s) {
-    this->cShlParamBase::createPropertyEffect(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mJobCommonEffectIndex", &mJobCommonEffectIndex, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mJobCommonEffectNo", &mJobCommonEffectNo, 0u, 0u);
-}
-
-void cShlParamFriendSupport::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamFriendSupport* pParam = static_cast<const cShlParamFriendSupport*>(pParamBase);
-    mCheckShl = pParam->mCheckShl;
-    mConstInterval = pParam->mConstInterval;
-    mSpeedInit = pParam->mSpeedInit;
-    mAccel = pParam->mAccel;
-    mSpeedLimit = pParam->mSpeedLimit;
-    mDistanceLimit = pParam->mDistanceLimit;
-    mFlgStopArrive = pParam->mFlgStopArrive;
-    mJobCommonEffectIndex = pParam->mJobCommonEffectIndex;
-    mJobCommonEffectNo = pParam->mJobCommonEffectNo;
+MtObject* uShlFriendSupport::MyDTI::newInstance() const {
+    return new (16u) uShlFriendSupport;
 }
 
 MtObject* cShlParamFriendSupport::MyDTI::newInstance() const {
     return new (16u) cShlParamFriendSupport;
-}
-
-const MtDTI& uShlFriendSupport::getDTI() const {
-    return uShlFriendSupport::DTI;
 }
 
 const cShlParamFriendSupport* uShlFriendSupport::getShlParam() const {
@@ -104,9 +62,9 @@ void uShlFriendSupport::callbackCheck(cHitInfo* pHitInfo) {
     this->uShlBase::callbackCheck(pHitInfo);
 }
 
-__attribute__((weak)) void uShlFriendSupport::updateSub() {
-    DDON_STUB("uShlFriendSupport::updateSub")
-    /* stub */
+void uShlFriendSupport::updateSub() {
+    uShlBase::updateSub();
+    movePos();
 }
 
 void uShlFriendSupport::updateEfcHandle() {
@@ -130,8 +88,50 @@ void uShlFriendSupport::kill() {
     mpJobCommonEfcHandle = nullptr;
 }
 
-MtObject* uShlFriendSupport::MyDTI::newInstance() const {
-    return new (16u) uShlFriendSupport;
+cShlParamFriendSupport::~cShlParamFriendSupport() {
+}
+
+void cShlParamFriendSupport::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCheckShl", &mCheckShl, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mConstInterval", &mConstInterval, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpeedInit", &mSpeedInit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAccel", &mAccel, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpeedLimit", &mSpeedLimit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDistanceLimit", &mDistanceLimit, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFlgStopArrive", &mFlgStopArrive, 0u, 0u);
+}
+
+void cShlParamFriendSupport::createPropertyEffect(MtPropertyList& s) {
+    this->cShlParamBase::createPropertyEffect(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mJobCommonEffectIndex", &mJobCommonEffectIndex, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mJobCommonEffectNo", &mJobCommonEffectNo, 0u, 0u);
+}
+
+const MtDTI& cShlParamFriendSupport::getDTI() const {
+    return cShlParamFriendSupport::DTI;
+}
+
+MtDTI& cShlParamFriendSupport::getShlDTI() const {
+    return uShlFriendSupport::DTI;
+}
+
+void cShlParamFriendSupport::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamFriendSupport* pParam = static_cast<const cShlParamFriendSupport*>(pParamBase);
+    mCheckShl = pParam->mCheckShl;
+    mConstInterval = pParam->mConstInterval;
+    mSpeedInit = pParam->mSpeedInit;
+    mAccel = pParam->mAccel;
+    mSpeedLimit = pParam->mSpeedLimit;
+    mDistanceLimit = pParam->mDistanceLimit;
+    mFlgStopArrive = pParam->mFlgStopArrive;
+    mJobCommonEffectIndex = pParam->mJobCommonEffectIndex;
+    mJobCommonEffectNo = pParam->mJobCommonEffectNo;
+}
+
+const MtDTI& uShlFriendSupport::getDTI() const {
+    return uShlFriendSupport::DTI;
 }
 
 inline uShlFriendSupport::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

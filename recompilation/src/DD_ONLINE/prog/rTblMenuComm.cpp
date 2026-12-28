@@ -18,8 +18,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rTblMenuComm::getDTI() const {
-    return rTblMenuComm::DTI;
+MtObject* rTblMenuComm::MyDTI::newInstance() const {
+    return new (16u) rTblMenuComm;
 }
 
 rTblMenuComm::~rTblMenuComm() {
@@ -48,14 +48,6 @@ rTblMenuComm::~rTblMenuComm() {
     mArray.mpArray = nullptr;
     mArray.mBufsiz = 0;
     mArray.mLength = 0;
-}
-
-MT_CTSTR rTblMenuComm::getExt() const {
-    return "tmc";
-}
-
-MT_CTSTR rTblMenuComm::getName() const {
-    return "rTblMenuComm";
 }
 
 void rTblMenuComm::createProperty(MtPropertyList& s) {
@@ -191,12 +183,38 @@ u32 rTblMenuComm::getMsgNum(u32 uCtgrIdx) {
     }
 }
 
-MtObject* rTblMenuComm::MyDTI::newInstance() const {
-    return new (16u) rTblMenuComm;
+MtObject* rTblMenuComm::cData::MyDTI::newInstance() const {
+    return new (16u) rTblMenuComm::cData;
 }
 
-const MtDTI& rTblMenuComm::cDataList::getDTI() const {
-    return rTblMenuComm::cDataList::DTI;
+rTblMenuComm::cData::~cData() {
+}
+
+void rTblMenuComm::cData::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mId2", &mId2, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVoiceId", &mVoiceId, 0u, 0u);
+}
+
+bool rTblMenuComm::cData::load(MtDataReader& r) {
+    return true;
+}
+
+bool rTblMenuComm::cData::save(MtDataWriter& w) {
+    return true;
+}
+
+void rTblMenuComm::cData::copy(rTblMenuComm::cData* pSrc, bool isXml) {
+    if (pSrc == nullptr) {
+        return;
+    }
+    mId = pSrc->mId;
+    mId2 = pSrc->mId2;
+    mVoiceId = pSrc->mVoiceId;
+}
+
+MtObject* rTblMenuComm::cDataList::MyDTI::newInstance() const {
+    return new (16u) rTblMenuComm::cDataList;
 }
 
 rTblMenuComm::cDataList::~cDataList() {
@@ -240,42 +258,24 @@ bool rTblMenuComm::cDataList::save(MtDataWriter& w) {
     return true;
 }
 
-MtObject* rTblMenuComm::cDataList::MyDTI::newInstance() const {
-    return new (16u) rTblMenuComm::cDataList;
+const MtDTI& rTblMenuComm::getDTI() const {
+    return rTblMenuComm::DTI;
+}
+
+MT_CTSTR rTblMenuComm::getExt() const {
+    return "tmc";
+}
+
+MT_CTSTR rTblMenuComm::getName() const {
+    return "rTblMenuComm";
 }
 
 const MtDTI& rTblMenuComm::cData::getDTI() const {
     return rTblMenuComm::cData::DTI;
 }
 
-rTblMenuComm::cData::~cData() {
-}
-
-void rTblMenuComm::cData::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mId2", &mId2, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVoiceId", &mVoiceId, 0u, 0u);
-}
-
-bool rTblMenuComm::cData::load(MtDataReader& r) {
-    return true;
-}
-
-bool rTblMenuComm::cData::save(MtDataWriter& w) {
-    return true;
-}
-
-void rTblMenuComm::cData::copy(rTblMenuComm::cData* pSrc, bool isXml) {
-    if (pSrc == nullptr) {
-        return;
-    }
-    mId = pSrc->mId;
-    mId2 = pSrc->mId2;
-    mVoiceId = pSrc->mVoiceId;
-}
-
-MtObject* rTblMenuComm::cData::MyDTI::newInstance() const {
-    return new (16u) rTblMenuComm::cData;
+const MtDTI& rTblMenuComm::cDataList::getDTI() const {
+    return rTblMenuComm::cDataList::DTI;
 }
 
 inline rTblMenuComm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -290,7 +290,7 @@ inline rTblMenuComm::cDataList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 rTblMenuComm::cDataList::MyDTI rTblMenuComm::cDataList::DTI("rTblMenuComm::cDataList", &::MtObject::DTI, 48ul, 0u, 0u);
 
-template MtTypedArray<rTblMenuComm::cData>::~MtTypedArray();
-
 template MtTypedArray<rTblMenuComm::cDataList>::~MtTypedArray();
+
+template MtTypedArray<rTblMenuComm::cData>::~MtTypedArray();
 

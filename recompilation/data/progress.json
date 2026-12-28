@@ -4,17 +4,17 @@
     "functions": 81692
   },
   "classes": {
-    "complete": 9343,
-    "left": 1386,
-    "partial": 4194,
+    "complete": 9265,
+    "left": 1412,
+    "partial": 4246,
     "with_methods": 14923
   },
   "functions": {
-    "missing": 1444,
+    "missing": 838,
     "no_debug_info": 34048,
-    "proven": 70771,
-    "stub": 8317,
-    "written": 1160
+    "proven": 77631,
+    "stub": 3069,
+    "written": 154
   },
   "library": {
     "command": "cmake --build --preset windows --target record-game-files",
@@ -30,20 +30,20 @@
     }
   },
   "methods": {
-    "approximate": 8580,
-    "defined": 107223,
-    "empty": 3056,
-    "no_code": 36150,
-    "not_written": 252,
-    "proven": 38679,
-    "recorded": 12167,
+    "approximate": 7575,
+    "defined": 114252,
+    "empty": 3042,
+    "no_code": 42954,
+    "not_written": 61,
+    "proven": 38646,
+    "recorded": 18881,
     "recorded_by_source": {
-      "by_load": 134,
-      "generic": 926,
-      "inline": 80,
-      "proven": 11027
+      "by_load": 91,
+      "generic": 1184,
+      "inline": 151,
+      "proven": 17455
     },
-    "rendered": 98632,
+    "rendered": 111098,
     "rendered_sums": [
       "proven",
       "approximate",
@@ -51,8 +51,8 @@
       "empty",
       "no_code"
     ],
-    "stubs": 8339,
-    "without_body": 8591
+    "stubs": 3093,
+    "without_body": 3154
   },
   "resources": {
     "derived_round_trips": 185696,

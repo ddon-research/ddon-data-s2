@@ -15,8 +15,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomPlane::getDTI() const {
-    return MtGeomPlane::DTI;
+inline MtGeomPlane::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomPlane::MyDTI MtGeomPlane::DTI("MtGeomPlane", &::MtGeometry::DTI, 32ul, 0u, 0u);
+
+inline MtGeomPlaneXZ::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomPlaneXZ::MyDTI MtGeomPlaneXZ::DTI("MtGeomPlaneXZ", &::MtGeometry::DTI, 16ul, 0u, 0u);
+
+MtObject* MtGeomPlane::MyDTI::newInstance() const {
+    return new (16) MtGeomPlane;
 }
 
 void* MtGeomPlane::operator new(size_t sz, u32 align) {
@@ -42,20 +50,8 @@ void MtGeomPlane::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPlane", &mPlane, 0u, 0u);
 }
 
-void MtGeomPlane::copy(const MtGeometry& input) {
-    mPlane = static_cast<const MtGeomPlane&>(input).mPlane;
-}
-
-inline MtGeomPlane::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomPlane::MyDTI MtGeomPlane::DTI("MtGeomPlane", &::MtGeometry::DTI, 32ul, 0u, 0u);
-
-MtObject* MtGeomPlane::MyDTI::newInstance() const {
-    return new (16) MtGeomPlane;
-}
-
-const MtDTI& MtGeomPlaneXZ::getDTI() const {
-    return MtGeomPlaneXZ::DTI;
+MtObject* MtGeomPlaneXZ::MyDTI::newInstance() const {
+    return new (16) MtGeomPlaneXZ;
 }
 
 void MtGeomPlaneXZ::load(MtDataReader& fin) {
@@ -71,16 +67,20 @@ void MtGeomPlaneXZ::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPlaneXZ", &mPlaneXZ, 0u, 0u);
 }
 
-void MtGeomPlaneXZ::copy(const MtGeometry& input) {
-    mPlaneXZ.dist = static_cast<const MtGeomPlaneXZ&>(input).mPlaneXZ.dist;
+const MtDTI& MtGeomPlane::getDTI() const {
+    return MtGeomPlane::DTI;
 }
 
-inline MtGeomPlaneXZ::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void MtGeomPlane::copy(const MtGeometry& input) {
+    mPlane = static_cast<const MtGeomPlane&>(input).mPlane;
+}
 
-MtGeomPlaneXZ::MyDTI MtGeomPlaneXZ::DTI("MtGeomPlaneXZ", &::MtGeometry::DTI, 16ul, 0u, 0u);
+const MtDTI& MtGeomPlaneXZ::getDTI() const {
+    return MtGeomPlaneXZ::DTI;
+}
 
-MtObject* MtGeomPlaneXZ::MyDTI::newInstance() const {
-    return new (16) MtGeomPlaneXZ;
+void MtGeomPlaneXZ::copy(const MtGeometry& input) {
+    mPlaneXZ.dist = static_cast<const MtGeomPlaneXZ&>(input).mPlaneXZ.dist;
 }
 
 inline void* MtGeomPlaneXZ::operator new(size_t sz, u32 align) {

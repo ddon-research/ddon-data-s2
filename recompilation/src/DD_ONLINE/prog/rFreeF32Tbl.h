@@ -138,6 +138,10 @@ inline f32* rFreeF32Tbl::getIndexTop(u32 idx) {
     return nullptr;
 }
 
+inline f32 rFreeF32Tbl::getTagF32(MT_CTSTR tag, f32 def) {
+    return getTagF32(MtCRC::getCRC(tag, 0xffffffff), def);
+}
+
 inline MtVector4 rFreeF32Tbl::getTagVec4(MT_CTSTR tag, const MtVector4& def) {
     return getTagVec4(MtCRC::getCRC(tag, 0xffffffff), def);
 }

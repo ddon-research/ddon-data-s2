@@ -10,8 +10,21 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::OcclusionQuery::getDTI() const {
-    return nDraw::OcclusionQuery::DTI;
+MtObject* nDraw::Query::MyDTI::newInstance() const {
+    return new (16u) Query(TYPE_OCCLUSION);
+}
+
+nDraw::Query::~Query() {
+}
+
+void nDraw::Query::suspend() {
+}
+
+void nDraw::Query::resume() {
+}
+
+MtObject* nDraw::OcclusionQuery::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::OcclusionQuery;
 }
 
 void* nDraw::OcclusionQuery::operator new(size_t sz, u32 align) {
@@ -21,32 +34,19 @@ void* nDraw::OcclusionQuery::operator new(size_t sz, u32 align) {
 nDraw::OcclusionQuery::OcclusionQuery() : nDraw::Query(nDraw::Query::TYPE_OCCLUSION) {
 }
 
-u32 nDraw::OcclusionQuery::get(s32* frame) {
-    return 0xFFFFFFFF;
+nDraw::OcclusionQuery::~OcclusionQuery() {
 }
 
-MtObject* nDraw::OcclusionQuery::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::OcclusionQuery;
+u32 nDraw::OcclusionQuery::get(s32* frame) {
+    return 0xFFFFFFFF;
 }
 
 const MtDTI& nDraw::Query::getDTI() const {
     return nDraw::Query::DTI;
 }
 
-void nDraw::Query::suspend() {
-}
-
-void nDraw::Query::resume() {
-}
-
-nDraw::Query::~Query() {
-}
-
-MtObject* nDraw::Query::MyDTI::newInstance() const {
-    return new (16u) Query(TYPE_OCCLUSION);
-}
-
-nDraw::OcclusionQuery::~OcclusionQuery() {
+const MtDTI& nDraw::OcclusionQuery::getDTI() const {
+    return nDraw::OcclusionQuery::DTI;
 }
 
 inline nDraw::Query::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

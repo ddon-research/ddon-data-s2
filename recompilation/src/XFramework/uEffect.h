@@ -35,6 +35,7 @@ class cParticleManager;
 class cParticleMoveCustom;
 class cParticleNode;
 class rEffectList;
+class sEffectExt;
 class uCoord;
 
 // Declarations
@@ -56,6 +57,7 @@ class uEffect : public uBaseEffect
     friend class cParticleGenerator;
     friend class cParticleManager;
     friend class cParticleNode;
+    friend class sEffectExt;
 public:
     enum STATUS
     {
@@ -459,8 +461,22 @@ inline u32 uEffect::getChildUnitMoveNum() const {
     return mChildUnitMoveNum;
 }
 
+inline s32 uEffect::getDrawDepthBias() const {
+    // unproven
+    return mDrawDepthBias;
+}
+
+inline f32 uEffect::getGravityCoef() const {
+    return mGravityCoef;
+}
+
 inline u32 uEffect::getGroupFlag() const {
     return mGroupFlag;
+}
+
+__attribute__((used)) inline bool uEffect::getGroupFlagBit(u32 No) const {
+    // unproven
+    return (mGroupFlag & (static_cast<size_t>(1) << (No & 31))) != 0;
 }
 
 inline u32 uEffect::getLoopCtr() const {
@@ -478,6 +494,11 @@ inline u32 uEffect::getParentGeneratorTimer() const {
 __attribute__((used)) inline bool uEffect::getParentSymmetryMode() const {
     // unproven
     return (mStatus & STATUS_PARENT_SYMMETRY) != 0;
+}
+
+inline u32 uEffect::getRand() {
+    ++mRandCtr;
+    return MtMath::randomT(mRandCtr);
 }
 
 inline f32 uEffect::getRandF() {

@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCameraParamList::getDTI() const {
-    return rCameraParamList::DTI;
+inline rCameraParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCameraParamList::MyDTI rCameraParamList::DTI("rCameraParamList", &::cResource::DTI, 160ul, 0u, 0u);
+
+MtObject* rCameraParamList::MyDTI::newInstance() const {
+    return new(16u) rCameraParamList();
 }
 
 rCameraParamList::~rCameraParamList() {
@@ -65,10 +69,6 @@ bool rCameraParamList::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(6), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rCameraParamList::DTI));
 }
 
-MT_CTSTR rCameraParamList::getExt() const {
-    return "cpl";
-}
-
 const cCamExParam* rCameraParamList::getParam(u32 index) const {
     if (index < mParamList.mLength) {
         return static_cast<const cCamExParam*>(mParamList.mpArray[index]);
@@ -78,29 +78,19 @@ const cCamExParam* rCameraParamList::getParam(u32 index) const {
 }
 
 void rCameraParamList::addPriority(u32 add) {
-    // Approximate from the ELF
-    u32 v0_0 = mParamList.mLength;
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = mParamList.mpArray;
-        for (u32 i = 0;;) {
-            cCamExParam* pParam = static_cast<cCamExParam*>(v0_1[i]);
-            if (pParam != nullptr) {
-                pParam->mPriority = static_cast<s32>(add + pParam->mPriority);
-            }
-            if ((i + 1u) < v0_0) {
-                i = i + 1u;
-            } else {
-                break;
-            }
+    for (u32 i = 0; i < mParamList.length(); i++) {
+        cCamExParam* pParam = static_cast<cCamExParam*>(mParamList[i]);
+        if (pParam != nullptr) {
+            pParam->mPriority += add;
         }
     }
 }
 
-inline rCameraParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCameraParamList::getDTI() const {
+    return rCameraParamList::DTI;
+}
 
-rCameraParamList::MyDTI rCameraParamList::DTI("rCameraParamList", &::cResource::DTI, 160ul, 0u, 0u);
-
-MtObject* rCameraParamList::MyDTI::newInstance() const {
-    return new(16u) rCameraParamList();
+MT_CTSTR rCameraParamList::getExt() const {
+    return "cpl";
 }
 

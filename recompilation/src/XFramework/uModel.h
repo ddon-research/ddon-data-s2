@@ -34,6 +34,7 @@ class cAction;
 class cBakeModel;
 class cBakeModelEx;
 class cDraw;
+class cEfcMotSync;
 class cEm010820ActDead;
 class cEmAct015850AtkDashEnd;
 class cEmAct015850AtkDashFinish;
@@ -79,12 +80,14 @@ class cJob05Custom02_Shot;
 class cJob05ElementalGuard;
 class cJob06ClimbEnemyAttack;
 class cJob06ClimbEnemyAttackCancel;
+class cJob06ProminentSphereBegin;
 class cJob07Custom14End;
 class cJob09AttackS;
 class cMockActWait;
 class cPlActWpnBow;
 class cPlActWpnBowBase;
 class cpBakeJoint;
+class cpEnemyReact;
 class cpJob09;
 class cpJobBase;
 class cpMotionHistory;
@@ -92,6 +95,7 @@ class cpMotionRate;
 class cpOmBase;
 class cpOmFell;
 class cpOmMine;
+class cpPivotCtrl;
 class cpReaction;
 class cpSequenceCtrl;
 class cpShakeCtrl;
@@ -109,6 +113,7 @@ class rMotionList;
 class sOmManager;
 class uActorModel;
 class uArmor;
+class uChain;
 class uCharacter;
 class uCharacterEditBase;
 class uCnsChain;
@@ -116,6 +121,7 @@ class uCnsDDOIK;
 class uCnsIK;
 class uCnsLookAt;
 class uCnsLookAtEyeball;
+class uCnsMatrix;
 class uCnsParent;
 class uCnsParentN;
 class uCnsRagdoll;
@@ -125,9 +131,12 @@ class uConstraint;
 class uDDOModel;
 class uDynamicSbc;
 class uEnemy;
+class uFacial;
 class uHuman;
 class uISC;
 class uJointAnimator;
+class uRagdoll;
+class uScrollCollisionSbc;
 class uSimSoftBody;
 class uSoundMotionSe;
 
@@ -165,6 +174,7 @@ class uModel : public uBaseModel
     friend class cAction;
     friend class cBakeModel;
     friend class cBakeModelEx;
+    friend class cEfcMotSync;
     friend class cEm010820ActDead;
     friend class cEmAct015850AtkDashEnd;
     friend class cEmAct015850AtkDashFinish;
@@ -209,11 +219,13 @@ class uModel : public uBaseModel
     friend class cJob05ElementalGuard;
     friend class cJob06ClimbEnemyAttack;
     friend class cJob06ClimbEnemyAttackCancel;
+    friend class cJob06ProminentSphereBegin;
     friend class cJob07Custom14End;
     friend class cJob09AttackS;
     friend class cMockActWait;
     friend class cPlActWpnBow;
     friend class cpBakeJoint;
+    friend class cpEnemyReact;
     friend class cpJob09;
     friend class cpJobBase;
     friend class cpMotionHistory;
@@ -221,6 +233,7 @@ class uModel : public uBaseModel
     friend class cpOmBase;
     friend class cpOmFell;
     friend class cpOmMine;
+    friend class cpPivotCtrl;
     friend class cpReaction;
     friend class cpSequenceCtrl;
     friend class cpShakeCtrl;
@@ -229,12 +242,14 @@ class uModel : public uBaseModel
     friend class sOmManager;
     friend class uActorModel;
     friend class uArmor;
+    friend class uChain;
     friend class uCharacterEditBase;
     friend class uCnsChain;
     friend class uCnsDDOIK;
     friend class uCnsIK;
     friend class uCnsLookAt;
     friend class uCnsLookAtEyeball;
+    friend class uCnsMatrix;
     friend class uCnsParent;
     friend class uCnsParentN;
     friend class uCnsRagdoll;
@@ -242,9 +257,12 @@ class uModel : public uBaseModel
     friend class uCnsTinyIK;
     friend class uConstraint;
     friend class uDynamicSbc;
+    friend class uFacial;
     friend class uHuman;
     friend class uISC;
     friend class uJointAnimator;
+    friend class uRagdoll;
+    friend class uScrollCollisionSbc;
     friend class uSimSoftBody;
     friend class uSoundMotionSe;
 public:
@@ -1143,6 +1161,11 @@ inline uModel::Joint* uModel::getJointFromIndex(u32 index) {
     return &this->mJoint[index];
 }
 
+inline const uModel::Joint* uModel::getJointFromIndex(u32 index) const {
+    // unproven
+    return &this->mJoint[index];
+}
+
 inline uModel::Joint* uModel::getJointFromNo(u32 no) {
     u32 index = getJointIndexFromNo(no);
     if (index == 255) {
@@ -1151,8 +1174,17 @@ inline uModel::Joint* uModel::getJointFromNo(u32 no) {
     return getJointFromIndex(index);
 }
 
+inline const uModel::Joint* uModel::getJointFromNo(u32 no) const {
+    // unproven
+    u32 index = getJointIndexFromNo(no);
+    if (index == 255) {
+        return nullptr;
+    }
+    return getJointFromIndex(index);
+}
+
 inline u32 uModel::getJointIndexFromNo(u32 no) const {
-    return mJointTable[no & 0xff];
+    return this->mJointTable[no & 0xFF];
 }
 
 inline f32 uModel::getKeyFrameF32(u32 idx, MOT_TYPE s) const {
@@ -1161,6 +1193,10 @@ inline f32 uModel::getKeyFrameF32(u32 idx, MOT_TYPE s) const {
 
 inline u16 uModel::getKeyFrameWork(u32 idx, MOT_TYPE s) const {
     return getMotion(s)->getKeyFrameWork(idx);
+}
+
+inline u32 uModel::getModelStatus() {
+    return mModelStatus;
 }
 
 inline uModel::Motion* uModel::getMotion(MOT_TYPE s) {
@@ -1172,7 +1208,13 @@ inline const uModel::Motion* uModel::getMotion(MOT_TYPE s) const {
 }
 
 inline rMotionList* uModel::getMotionList(u32 bank) {
+    // unproven
     return mpMotionList[bank];
+}
+
+inline u32 uModel::getPrevSequence(u32 page, MOT_TYPE s) const {
+    // unproven
+    return mMotion[s].getPrevSequence(page);
 }
 
 inline u32 uModel::getSequence(u32 page, MOT_TYPE s) const {
@@ -1230,10 +1272,44 @@ inline MtVector3 uModel::Joint::getWorldPos() const {
     return MtVector3(this->mWmat.m[3]);
 }
 
+inline u32 uModel::Joint::isAttr(u32 attr) const {
+    return mAttr & attr;
+}
+
+inline bool uModel::Joint::isPreUpdate() {
+    return mPreUpdate;
+}
+
+inline void uModel::Joint::setWorldMat(const MtMatrix& mat) {
+    mWmat = mat;
+}
+
 inline uModel::JointDAGNode::JointDAGNode() : mLink(4) {
     mpJnt = nullptr;
     mDepth = 0u;
     mVisit = false;
+}
+
+inline f32 uModel::Motion::getFramePrivate() const {
+    // unproven
+    return mFrame;
+}
+
+inline f32 uModel::Motion::getLoopFrame() const {
+    return mLoopFrame;
+}
+
+inline u16 uModel::Motion::getMotionNoPrivate() const {
+    // unproven
+    return mMotionNo;
+}
+
+inline u32 uModel::Motion::getPrevSequence(u32 page) const {
+    return mPrevSequence[page];
+}
+
+inline const MtVector3& uModel::Motion::getPrevTrans() const {
+    return mPrevTrans;
 }
 
 inline u32 uModel::Motion::getSequence(u32 page) const {
@@ -1247,9 +1323,17 @@ inline u32 uModel::Motion::getSequenceWork(u32 page, u32 index) const {
     return 0;
 }
 
+inline u32 uModel::Motion::getState() const {
+    return mState;
+}
+
 inline void uModel::Motion::setAttr(u32 attr) {
     // unproven
     mAttr = attr;
+}
+
+inline void uModel::Motion::setLoopFrame(f32 frame) {
+    mLoopFrame = frame;
 }
 
 inline void uModel::Motion::setSequence(u32 page, u32 seq) {

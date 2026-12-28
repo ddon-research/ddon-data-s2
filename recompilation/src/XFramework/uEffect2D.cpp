@@ -37,8 +37,12 @@
 
 namespace nEffect { MtVector4 getViewInversePos(cDraw* pDraw); }
 
-const MtDTI& uEffect2D::getDTI() const {
-    return uEffect2D::DTI;
+inline uEffect2D::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEffect2D::MyDTI uEffect2D::DTI("uEffect2D", &::uCoord::DTI, 448ul, 0u, 0u);
+
+MtObject* uEffect2D::MyDTI::newInstance() const {
+    return new (16u) uEffect2D;
 }
 
 void* uEffect2D::operator new(size_t sz, u32 align) {
@@ -189,6 +193,21 @@ __attribute__((weak)) void uEffect2D::moveAfter() {
     /* stub */
 }
 
+void uEffect2D::doRestart() {
+    u32 ctr = 0;
+    while (ctr < mGeneratorNum) {
+        mGenerator[ctr].restart();
+        mGenerator[ctr].closeParticleAll();
+        ctr++;
+    }
+    mGeneratorMoveNum = mGeneratorNum;
+    restart();
+}
+
+bool uEffect2D::getTimerControlMode() const {
+    return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 1);
+}
+
 void uEffect2D::draw(cDraw* pDraw) {
     if (mpEffect2D == nullptr) {
         return;
@@ -202,6 +221,27 @@ void uEffect2D::draw(cDraw* pDraw) {
         }
     } else {
         drawScene(pDraw);
+    }
+}
+
+__attribute__((weak)) void uEffect2D::drawSubScene(cDraw* pDraw) {
+    DDON_STUB("uEffect2D::drawSubScene")
+    /* stub */
+}
+
+void uEffect2D::drawScene(cDraw* pDraw) {
+    s32 intAlphaRate = getDrawAlphaRate(pDraw);
+    if (intAlphaRate != 0) {
+        cPrim* pPrim = sPrimitive::getInstance()->getCPrim(pDraw, static_cast<nDraw::PASS_TYPE>(mDrawPass), this);
+        u8* pDrawBuff = nullptr;
+        if (mDrawBuffSize != 0) {
+            pDrawBuff = sEffect::getInstance()->getTempBuff(pDraw->getJobThreadIndex(), mDrawBuffSize);
+        }
+        u32 generatorCtr = 0;
+        while (generatorCtr < mGeneratorNum) {
+            mGenerator[generatorCtr].draw(pDraw, pPrim, intAlphaRate, 0, pDrawBuff);
+            generatorCtr++;
+        }
     }
 }
 
@@ -235,89 +275,16 @@ void uEffect2D::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mGroupFlag", &mGroupFlag, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMaterialFlag", &mMaterialFlag, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpEffect2D", "resource", reinterpret_cast<MT_MFUNC>(&::uEffect2D::getEffect2D), reinterpret_cast<MT_MFUNC>(&::uEffect2D::setEffect2D), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "Finish", static_cast<MT_MFUNC>(&::uEffect2D::doFinish), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Restart", static_cast<MT_MFUNC>(&::uEffect2D::doRestart), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Clear", static_cast<MT_MFUNC>(&::uEffect2D::doClear), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "KeepHoldOff", static_cast<MT_MFUNC>(&::uEffect2D::doKeepHoldOff), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "Finish", static_cast<MT_MFUNC>(&::uEffect2D::doFinish), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Restart", static_cast<MT_MFUNC>(&::uEffect2D::doRestart), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Clear", static_cast<MT_MFUNC>(&::uEffect2D::doClear), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "KeepHoldOff", static_cast<MT_MFUNC>(&::uEffect2D::doKeepHoldOff), 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mGeneratorNum", reinterpret_cast<MT_MFUNC>(&::uEffect2D::getGeneratorNum), reinterpret_cast<MT_MFUNC>(&::uEffect2D::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mGeneratorMoveNum", reinterpret_cast<MT_MFUNC>(&::uEffect2D::getGeneratorMoveNum), reinterpret_cast<MT_MFUNC>(&::uEffect2D::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mGeneratorBuffSize", reinterpret_cast<MT_MFUNC>(&::uEffect2D::getGeneratorBuffSize), reinterpret_cast<MT_MFUNC>(&::uEffect2D::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mRTBaseMapColor", &mRTBaseMapColor, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mRTNormalMapColor", &mRTNormalMapColor, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mRTMaskMapAlpha", reinterpret_cast<MT_MFUNC>(&::uEffect2D::getRTMaskMapAlpha), reinterpret_cast<MT_MFUNC>(&::uEffect2D::setRTMaskMapAlpha), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* uEffect2D::createUI(MtProperty& prop) {
-    return this->uCoord::createUI(prop);
-}
-
-u64 uEffect2D::getSystemUnitGroup() const {
-    return 16;
-}
-
-bool uEffect2D::getBoundary(MtSphere* pdst) {
-    pdst->pos.x = mPos.x;
-    pdst->pos.y = mPos.y;
-    pdst->pos.z = mPos.z;
-    pdst->r = 100.0f;
-    return true;
-}
-
-MT_CTSTR uEffect2D::getName() {
-    rEffect2D* v0_0 = mpEffect2D;
-    unsigned int i0_1;
-    unsigned int v0_3;
-    if (v0_0 == nullptr) {
-        return this->cUnit::getName();
-    } else {
-        i0_1 = 0;
-        v0_3 = 0;
-    }
-    for (;;) {
-        if (v0_0->mPath[i0_1] == 0) {
-            break;
-        } else {
-            if (v0_0->mPath[i0_1] == 92) {
-                v0_3 = i0_1 + 1u;
-            }
-            i0_1 += 1u;
-        }
-    }
-    return &v0_0->mPath[v0_3];
-}
-
-__attribute__((weak)) void uEffect2D::updateWorldMatrix() {
-    DDON_STUB("uEffect2D::updateWorldMatrix")
-    /* stub */
-}
-
-void uEffect2D::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mWmat.m[3] += MtVector4(offset, 0.0f);
-    mPos += offset;
-    for (u32 ctr = 0; ctr < mGeneratorNum; ++ctr) {
-        mGenerator[ctr].applyWorldOffset(offset);
-    }
-}
-
-void uEffect2D::setEffectParent(uCoord* pParent) {
-    if (pParent != nullptr) {
-        mpParent = pParent;
-        mStatus = mStatus | 512u;
-    } else {
-        mpParent = nullptr;
-    }
-}
-
-bool uEffect2D::getSleepMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 2) >> 1);
-}
-
-void uEffect2D::setSleepMode(bool Mode) {
-    if (Mode) {
-        mStatus = mStatus | 2u;
-    } else {
-        mStatus = mStatus & 65533u;
-    }
 }
 
 bool uEffect2D::getSchedulerMode() const {
@@ -332,10 +299,6 @@ bool uEffect2D::getEventMode() const {
 
 static auto ddon_emit_0x01b66290 __attribute__((used)) = &uEffect2D::setEventMode;
 
-bool uEffect2D::getTimerControlMode() const {
-    return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 1);
-}
-
 static auto ddon_emit_0x01b662b0 __attribute__((used)) = &uEffect2D::setTimerControlMode;
 
 bool uEffect2D::getWorldPosMode() const {
@@ -344,17 +307,17 @@ bool uEffect2D::getWorldPosMode() const {
 
 static auto ddon_emit_0x01b662e0 __attribute__((used)) = &uEffect2D::setWorldPosMode;
 
-bool uEffect2D::getRestartFlag() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 16) >> 4);
-}
+static auto ddon_emit_0x01b66300 __attribute__((used)) = &uEffect2D::getDeltaTimeCoef;
 
-void uEffect2D::setRestartFlag(bool Flag) {
-    if (Flag) {
-        mStatus = mStatus | 16u;
-    } else {
-        mStatus = mStatus & 65519u;
-    }
-}
+static auto ddon_emit_0x01b66310 __attribute__((used)) = &uEffect2D::setDeltaTimeCoef;
+
+static auto ddon_emit_0x01b66320 __attribute__((used)) = &uEffect2D::getEndType;
+
+static auto ddon_emit_0x01b66330 __attribute__((used)) = &uEffect2D::setEndType;
+
+static auto ddon_emit_0x01b66350 __attribute__((used)) = &uEffect2D::getTimer;
+
+static auto ddon_emit_0x01b66360 __attribute__((used)) = &uEffect2D::setTimer;
 
 static auto ddon_emit_0x01b66370 __attribute__((used)) = &uEffect2D::getLoopFrame;
 
@@ -376,36 +339,30 @@ static auto ddon_emit_0x01b66430 __attribute__((used)) = &uEffect2D::getWaitFram
 
 static auto ddon_emit_0x01b66440 __attribute__((used)) = &uEffect2D::setWaitFrame;
 
-static auto ddon_emit_0x01b66350 __attribute__((used)) = &uEffect2D::getTimer;
-
-static auto ddon_emit_0x01b66360 __attribute__((used)) = &uEffect2D::setTimer;
-
-static auto ddon_emit_0x01b66300 __attribute__((used)) = &uEffect2D::getDeltaTimeCoef;
-
-static auto ddon_emit_0x01b66310 __attribute__((used)) = &uEffect2D::setDeltaTimeCoef;
-
 static auto ddon_emit_0x01b66450 __attribute__((used)) = &uEffect2D::getKillNo;
 
 static auto ddon_emit_0x01b66460 __attribute__((used)) = &uEffect2D::setKillNo;
 
-void uEffect2D::setAlphaRate(f32 AlphaRate) {
-    mAlphaRate = AlphaRate;
-    if (0.0f > AlphaRate) {
-        mAlphaRate = 0.0f;
-    } else {
-        if (AlphaRate > 1.0f) {
-            mAlphaRate = 1.0f;
-        }
-    }
-}
-
-static auto ddon_emit_0x01b66320 __attribute__((used)) = &uEffect2D::getEndType;
-
-static auto ddon_emit_0x01b66330 __attribute__((used)) = &uEffect2D::setEndType;
-
 static auto ddon_emit_0x01b66470 __attribute__((used)) = &uEffect2D::getSizeAdjustType;
 
 static auto ddon_emit_0x01b66480 __attribute__((used)) = &uEffect2D::setSizeAdjustType;
+
+bool uEffect2D::getGroupFlagBit(u32 No) const {
+    return ((static_cast<unsigned long>(mGroupFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
+}
+
+static auto ddon_emit_0x01b664c0 __attribute__((used)) = &uEffect2D::setGroupFlagBit;
+
+static auto ddon_emit_0x01b664f0 __attribute__((used)) = &uEffect2D::getFlagBitNum;
+
+void uEffect2D::setDummyU32(u32) {
+}
+
+bool uEffect2D::getMaterialFlagBit(u32 No) const {
+    return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
+}
+
+static auto ddon_emit_0x01b66530 __attribute__((used)) = &uEffect2D::setMaterialFlagBit;
 
 static auto ddon_emit_0x01b66560 __attribute__((used)) = &uEffect2D::getEffect2D;
 
@@ -438,71 +395,11 @@ void uEffect2D::setEffect2D(rEffect2D* pEffect2D) {
     }
 }
 
-static auto ddon_emit_0x01b664f0 __attribute__((used)) = &uEffect2D::getFlagBitNum;
-
-bool uEffect2D::getGroupFlagBit(u32 No) const {
-    return ((static_cast<unsigned long>(mGroupFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
-}
-
-static auto ddon_emit_0x01b664c0 __attribute__((used)) = &uEffect2D::setGroupFlagBit;
-
-bool uEffect2D::getMaterialFlagBit(u32 No) const {
-    return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
-}
-
-static auto ddon_emit_0x01b66530 __attribute__((used)) = &uEffect2D::setMaterialFlagBit;
-
-static auto ddon_emit_0x01b665a0 __attribute__((used)) = &uEffect2D::getRTMaskMapAlpha;
-
-static auto ddon_emit_0x01b665b0 __attribute__((used)) = &uEffect2D::setRTMaskMapAlpha;
-
-static auto ddon_emit_0x01b66590 __attribute__((used)) = &uEffect2D::getGeneratorBuffSize;
-
-static auto ddon_emit_0x01b66570 __attribute__((used)) = &uEffect2D::getGeneratorNum;
-
-static auto ddon_emit_0x01b66580 __attribute__((used)) = &uEffect2D::getGeneratorMoveNum;
-
-void uEffect2D::setDummyU32(u32) {
-}
-
-void uEffect2D::setResourceParam(rEffect2D* pEffect2D, u32 GroupFlag, u32 MaterialFlag) {
-    mGroupFlag = GroupFlag;
-    mMaterialFlag = MaterialFlag;
-    setEffect2D(pEffect2D);
-}
-
 void uEffect2D::doFinish() {
     for (u32 ctr = 0; ctr < mGeneratorNum; ++ctr) {
         mGenerator[ctr].finish();
         mGenerator[ctr].setKeepHoldFlag(0);
     }
-}
-
-void uEffect2D::doRestart() {
-    // Approximate from the ELF
-    if (mGeneratorNum == 0) {
-        mStatus = (mStatus & 36812u) | 1u;
-        mTimeInterpolationRate = 1.0f;
-        mIntTimeInterpolationRate = 256;
-        mTimer = 0;
-        mGeneratorNum = mGeneratorNum;
-        mGeneratorMoveNum = mGeneratorNum;
-        mLifeTimer = (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 304)) >> 32;
-        return;
-    }
-    u32 ctr = 0;
-    do {
-        mGenerator[ctr].restart();
-        mGenerator[ctr].closeParticleAll();
-        ctr += 1u;
-    } while (ctr < mGeneratorNum);
-    mStatus = (mStatus & 36812u) | 1u;
-    mTimeInterpolationRate = 1.0f;
-    mIntTimeInterpolationRate = 256;
-    mTimer = 0;
-    mGeneratorNum = mGeneratorNum;
-    mGeneratorMoveNum = mGeneratorNum;
-    mLifeTimer = (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 304)) >> 32;
 }
 
 void uEffect2D::doClear() {
@@ -555,6 +452,142 @@ void uEffect2D::doKeepHoldOff() {
     }
 }
 
+static auto ddon_emit_0x01b66570 __attribute__((used)) = &uEffect2D::getGeneratorNum;
+
+static auto ddon_emit_0x01b66580 __attribute__((used)) = &uEffect2D::getGeneratorMoveNum;
+
+static auto ddon_emit_0x01b66590 __attribute__((used)) = &uEffect2D::getGeneratorBuffSize;
+
+static auto ddon_emit_0x01b665a0 __attribute__((used)) = &uEffect2D::getRTMaskMapAlpha;
+
+static auto ddon_emit_0x01b665b0 __attribute__((used)) = &uEffect2D::setRTMaskMapAlpha;
+
+MtUI* uEffect2D::createUI(MtProperty& prop) {
+    return this->uCoord::createUI(prop);
+}
+
+u64 uEffect2D::getSystemUnitGroup() const {
+    return 16;
+}
+
+bool uEffect2D::getBoundary(MtSphere* pdst) {
+    pdst->pos.x = mPos.x;
+    pdst->pos.y = mPos.y;
+    pdst->pos.z = mPos.z;
+    pdst->r = 100.0f;
+    return true;
+}
+
+MT_CTSTR uEffect2D::getName() {
+    rEffect2D* v0_0 = mpEffect2D;
+    unsigned int i0_1;
+    unsigned int v0_3;
+    if (v0_0 == nullptr) {
+        return this->cUnit::getName();
+    } else {
+        i0_1 = 0;
+        v0_3 = 0;
+    }
+    for (;;) {
+        if (v0_0->mPath[i0_1] == 0) {
+            break;
+        } else {
+            if (v0_0->mPath[i0_1] == 92) {
+                v0_3 = i0_1 + 1u;
+            }
+            i0_1 += 1u;
+        }
+    }
+    return &v0_0->mPath[v0_3];
+}
+
+void uEffect2D::updateWorldMatrix() {
+    if (mpParent != nullptr) {
+        if (mpParent->isEnable()) {
+            if (mParentNo < 0) {
+                mWmat = mpParent->mWmat;
+            } else {
+                mWmat = mpParent->getWorldMatrix(mParentNo);
+            }
+            mPos = MtVector3(mWmat.m[3].x, mWmat.m[3].y, mWmat.m[3].z);
+            if (!checkRelation()) {
+                switch (mEndType) {
+                    case 2:
+                        for (u32 ctr = 0; ctr < mGeneratorNum; ++ctr) {
+                            mGenerator[ctr].setKeepHoldFlag(0);
+                        }
+                        break;
+                    case 1:
+                        mStatus |= STATUS_FINISH;
+                        break;
+                    case 0:
+                        for (u32 ctr = 0; ctr < mGeneratorNum; ++ctr) {
+                            mGenerator[ctr].finish();
+                            mGenerator[ctr].setKeepHoldFlag(0);
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        } else {
+            setEffectParent(nullptr);
+            switch (mEndType) {
+                case 2:
+                    for (u32 ctr = 0; ctr < mGeneratorNum; ++ctr) {
+                        mGenerator[ctr].setKeepHoldFlag(0);
+                    }
+                    break;
+                case 1:
+                    mStatus |= STATUS_FINISH;
+                    break;
+                case 0:
+                    for (u32 ctr = 0; ctr < mGeneratorNum; ++ctr) {
+                        mGenerator[ctr].finish();
+                        mGenerator[ctr].setKeepHoldFlag(0);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+}
+
+void uEffect2D::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mWmat.m[3] += MtVector4(offset, 0.0f);
+    mPos += offset;
+    for (u32 ctr = 0; ctr < mGeneratorNum; ++ctr) {
+        mGenerator[ctr].applyWorldOffset(offset);
+    }
+}
+
+void uEffect2D::setEffectParent(uCoord* pParent) {
+    if (pParent != nullptr) {
+        mpParent = pParent;
+        mStatus = mStatus | 512u;
+    } else {
+        mpParent = nullptr;
+    }
+}
+
+void uEffect2D::setAlphaRate(f32 AlphaRate) {
+    mAlphaRate = AlphaRate;
+    if (0.0f > AlphaRate) {
+        mAlphaRate = 0.0f;
+    } else {
+        if (AlphaRate > 1.0f) {
+            mAlphaRate = 1.0f;
+        }
+    }
+}
+
+void uEffect2D::setResourceParam(rEffect2D* pEffect2D, u32 GroupFlag, u32 MaterialFlag) {
+    mGroupFlag = GroupFlag;
+    mMaterialFlag = MaterialFlag;
+    setEffect2D(pEffect2D);
+}
+
 bool uEffect2D::checkRelation() {
     return true;
 }
@@ -567,6 +600,25 @@ __attribute__((weak)) bool uEffect2D::initUnitParam() {
 __attribute__((weak)) bool uEffect2D::createGenerator() {
     DDON_STUB("uEffect2D::createGenerator")
     return {};
+}
+
+bool uEffect2D::getParticleTotalSize(u32 ListNo, cEffectValueU32& Value) {
+    rEffect2D::E2D_INDEX* pIndex = reinterpret_cast<rEffect2D::E2D_INDEX*>(mpEffect2D->getE2DUnit() + 1) + ListNo;
+    rEffect2D::E2D_PARTICLE_COMMON* pParticleParam = pIndex->ParticleParamOffset != 0 ? reinterpret_cast<rEffect2D::E2D_PARTICLE_COMMON*>(mpEffect2D->mpParamBuff + pIndex->ParticleParamOffset) : nullptr;
+    u32 particleSize = getParticleSize(pIndex->ParticleType);
+    if (particleSize == 0) {
+        return false;
+    }
+    particleSize += getParticlePosSize(pIndex->ParticleType, pParticleParam);
+    particleSize += getParticleLifeSize(pIndex->LifeType);
+    particleSize += getParticleMoveSize(pIndex->MoveType);
+    rEffect2D::E2D_GENERATOR* pGeneratorParam = pIndex->GeneratorParamOffset != 0 ? reinterpret_cast<rEffect2D::E2D_GENERATOR*>(mpEffect2D->mpParamBuff + pIndex->GeneratorParamOffset) : nullptr;
+    if (pGeneratorParam == nullptr) {
+        return false;
+    }
+    Value.mValue0 = pGeneratorParam->ParticleNum;
+    Value.mValue1 = particleSize;
+    return true;
 }
 
 void uEffect2D::releaseGenerator() {
@@ -600,59 +652,6 @@ bool uEffect2D::moveParticleMoveCustom(cParticle2DGenerator* pGenerator, cPartic
     return true;
 }
 
-void uEffect2D::drawScene(cDraw* pDraw) {
-    // Approximate from the ELF
-    s32 intAlphaRate = getDrawAlphaRate(pDraw);
-    u8* v0_0;
-    cPrim* pPrim;
-    unsigned int i0_10;
-    if (intAlphaRate != 0) {
-        sPrimitive* t1 = sPrimitive::mpInstance;
-        u32 t2 = mDrawPass;
-        pPrim = t1->getCPrim(pDraw, static_cast<nDraw::PASS_TYPE>(t2), static_cast<cUnit*>(this));
-        u32 t4 = mDrawBuffSize;
-        if (t4 != 0) {
-            sEffect* t5 = sEffect::mpInstance;
-            u32 t6 = pDraw->mJobThreadIndex;
-            u8* t7 = t5->getTempBuff(t6, t4);
-            if (mGeneratorNum != 0) {
-                v0_0 = t7;
-                i0_10 = 0;
-            } else {
-                return;
-            }
-        } else {
-            if (mGeneratorNum != 0) {
-                v0_0 = nullptr;
-                i0_10 = 0;
-            } else {
-                return;
-            }
-        }
-    } else {
-        return;
-    }
-    for (;;) {
-        cParticle2DGenerator* t9 = mGenerator;
-        t9[i0_10].draw(pDraw, pPrim, intAlphaRate, 0u, v0_0);
-        if ((i0_10 + 1u) < mGeneratorNum) {
-            i0_10 += 1u;
-        } else {
-            break;
-        }
-    }
-}
-
-bool uEffect2D::isSubSceneDraw(cDraw* pDraw) const {
-    // Approximate from the ELF
-    return static_cast<bool>(((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pDraw) + 560)) & 0x1000000000000ul) >> 48);
-}
-
-__attribute__((weak)) void uEffect2D::drawSubScene(cDraw* pDraw) {
-    DDON_STUB("uEffect2D::drawSubScene")
-    /* stub */
-}
-
 s32 uEffect2D::getDrawAlphaRate(cDraw* pDraw) const {
     f32 alphaRate = mAlphaRate;
     rEffect2D::E2D_UNIT* pUnitParam = mpEffect2D->getE2DUnit();
@@ -678,9 +677,8 @@ s32 uEffect2D::getDrawAlphaRate(cDraw* pDraw) const {
     return static_cast<s32>(alphaRate * 256.0f);
 }
 
-__attribute__((weak)) bool uEffect2D::getParticleTotalSize(u32 ListNo, cEffectValueU32& Value) {
-    DDON_STUB("uEffect2D::getParticleTotalSize")
-    return {};
+bool uEffect2D::isSubSceneDraw(cDraw* pDraw) const {
+    return (pDraw->mContext.drawmode & nDraw::MODE_DEFAULT) != 0;
 }
 
 u32 uEffect2D::getParticleSize(u32 ParticleType) {
@@ -827,11 +825,31 @@ u32 uEffect2D::getParticleMoveSize(u32 MoveType) {
     }
 }
 
-inline uEffect2D::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uEffect2D::getDTI() const {
+    return uEffect2D::DTI;
+}
 
-uEffect2D::MyDTI uEffect2D::DTI("uEffect2D", &::uCoord::DTI, 448ul, 0u, 0u);
+bool uEffect2D::getSleepMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 2) >> 1);
+}
 
-MtObject* uEffect2D::MyDTI::newInstance() const {
-    return new (16u) uEffect2D;
+void uEffect2D::setSleepMode(bool Mode) {
+    if (Mode) {
+        mStatus = mStatus | 2u;
+    } else {
+        mStatus = mStatus & 65533u;
+    }
+}
+
+bool uEffect2D::getRestartFlag() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 16) >> 4);
+}
+
+void uEffect2D::setRestartFlag(bool Flag) {
+    if (Flag) {
+        mStatus = mStatus | 16u;
+    } else {
+        mStatus = mStatus & 65519u;
+    }
 }
 

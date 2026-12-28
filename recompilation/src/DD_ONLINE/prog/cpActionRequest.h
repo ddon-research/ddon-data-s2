@@ -508,6 +508,11 @@ inline void cpActionRequest::reqFallAction() {
     mFallActionReq = mFallAction;
 }
 
+inline void cpActionRequest::reqTouchAction() {
+    // unproven
+    mTouchActionReq = mTouchAction;
+}
+
 inline void cpActionRequest::requestAction(u32 ActNo) {
     mRequestActionReq = ActNo;
 }
@@ -543,6 +548,11 @@ inline void cpActionRequest::setLandAction(u32 ActNo) {
 
 inline void cpActionRequest::setRequestActionNoSend(bool isSend) {
     mRequestActionNoSend = isSend;
+}
+
+inline void cpActionRequest::setTouchAction(u32 ActNo) {
+    // unproven
+    mTouchAction = ActNo;
 }
 
 inline MtAllocator* cpActionRequest::getAllocator() {

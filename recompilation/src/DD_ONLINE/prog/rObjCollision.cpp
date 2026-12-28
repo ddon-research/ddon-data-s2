@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rObjCollision::getDTI() const {
-    return rObjCollision::DTI;
+inline rObjCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rObjCollision::MyDTI rObjCollision::DTI("rObjCollision", &::cResource::DTI, 136ul, 0u, 0u);
+
+MtObject* rObjCollision::MyDTI::newInstance() const {
+    return new (16u) rObjCollision;
 }
 
 rObjCollision::~rObjCollision() {
@@ -36,10 +40,6 @@ rObjCollision::~rObjCollision() {
     }
     mpAttackParam->release();
     mpAttackParam = nullptr;
-}
-
-MT_CTSTR rObjCollision::getExt() const {
-    return "col";
 }
 
 void rObjCollision::createProperty(MtPropertyList& s) {
@@ -97,11 +97,11 @@ bool rObjCollision::save(MtStream& out) {
     return true;
 }
 
-inline rObjCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rObjCollision::getDTI() const {
+    return rObjCollision::DTI;
+}
 
-rObjCollision::MyDTI rObjCollision::DTI("rObjCollision", &::cResource::DTI, 136ul, 0u, 0u);
-
-MtObject* rObjCollision::MyDTI::newInstance() const {
-    return new (16u) rObjCollision;
+MT_CTSTR rObjCollision::getExt() const {
+    return "col";
 }
 

@@ -25,22 +25,20 @@
 #define DDON_STUB(name)
 #endif
 
-rTextureMemory::~rTextureMemory() {
-    if (mpTexture != nullptr) {
-        mpTexture->release();
-        mpTexture = nullptr;
-    }
-}
+inline rTexture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-rTexturePNG::~rTexturePNG() {
-    if (mpTexture != nullptr) {
-        mpTexture->release();
-        mpTexture = nullptr;
-    }
-}
+rTexture::MyDTI rTexture::DTI("rTexture", &::cResource::DTI, 264ul, 0u, 0u);
 
-const MtDTI& rTexture::getDTI() const {
-    return rTexture::DTI;
+inline rTextureMemory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTextureMemory::MyDTI rTextureMemory::DTI("rTextureMemory", &::rTexture::DTI, 264ul, 0u, 0u);
+
+inline rTexturePNG::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTexturePNG::MyDTI rTexturePNG::DTI("rTexturePNG", &::rTexture::DTI, 264ul, 0u, 0u);
+
+MtObject* rTexture::MyDTI::newInstance() const {
+    return new (16u) rTexture;
 }
 
 rTexture::rTexture() {
@@ -52,6 +50,14 @@ rTexture::rTexture() {
     mOrgHeight = 0;
     mOrgInvWidth = 0.0f;
     mOrgInvHeight = 0.0f;
+    mpTexture = nullptr;
+}
+
+rTexture::~rTexture() {
+    if (mpTexture == nullptr) {
+        return;
+    }
+    mpTexture->release();
     mpTexture = nullptr;
 }
 
@@ -218,24 +224,19 @@ bool rTexture::load(MtStream& r) {
     return phandle != nullptr;
 }
 
+void rTexture::setHandle(nDraw::Texture* ptex) {
+    if (mpTexture != nullptr) {
+        clear();
+    }
+    mpTexture = ptex;
+}
+
 bool rTexture::compact(MtStream& out) {
     return false;
 }
 
-void rTexture::clear() {
-    if (mpTexture == nullptr) {
-        return;
-    }
-    mpTexture->release();
-    mpTexture = nullptr;
-}
-
 MtUI* rTexture::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
-}
-
-MT_CTSTR rTexture::getExt() const {
-    return "tex";
 }
 
 void rTexture::createProperty(MtPropertyList& s) {
@@ -247,7 +248,7 @@ void rTexture::createProperty(MtPropertyList& s) {
     mpTexture->createProperty(s);
 }
 
-rTexture::~rTexture() {
+void rTexture::clear() {
     if (mpTexture == nullptr) {
         return;
     }
@@ -255,23 +256,8 @@ rTexture::~rTexture() {
     mpTexture = nullptr;
 }
 
-void rTexture::setHandle(nDraw::Texture* ptex) {
-    if (mpTexture != nullptr) {
-        clear();
-    }
-    mpTexture = ptex;
-}
-
-inline rTexture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTexture::MyDTI rTexture::DTI("rTexture", &::cResource::DTI, 264ul, 0u, 0u);
-
-MtObject* rTexture::MyDTI::newInstance() const {
-    return new (16u) rTexture;
-}
-
-const MtDTI& rTextureMemory::getDTI() const {
-    return rTextureMemory::DTI;
+MtObject* rTextureMemory::MyDTI::newInstance() const {
+    return new (16u) rTextureMemory;
 }
 
 void* rTextureMemory::operator new(size_t sz, u32 align) {
@@ -291,16 +277,15 @@ rTextureMemory::rTextureMemory(nDraw::Texture* ptex) {
     }
 }
 
-inline rTextureMemory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTextureMemory::MyDTI rTextureMemory::DTI("rTextureMemory", &::rTexture::DTI, 264ul, 0u, 0u);
-
-MtObject* rTextureMemory::MyDTI::newInstance() const {
-    return new (16u) rTextureMemory;
+rTextureMemory::~rTextureMemory() {
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
 }
 
-const MtDTI& rTexturePNG::getDTI() const {
-    return rTexturePNG::DTI;
+MtObject* rTexturePNG::MyDTI::newInstance() const {
+    return new (16u) rTexturePNG;
 }
 
 void* rTexturePNG::operator new(size_t sz, u32 align) {
@@ -316,12 +301,27 @@ __attribute__((weak)) bool rTexturePNG::loadPngOnMemory(void* ppng, size_t size)
     return {};
 }
 
-inline rTexturePNG::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+rTexturePNG::~rTexturePNG() {
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
+}
 
-rTexturePNG::MyDTI rTexturePNG::DTI("rTexturePNG", &::rTexture::DTI, 264ul, 0u, 0u);
+const MtDTI& rTexture::getDTI() const {
+    return rTexture::DTI;
+}
 
-MtObject* rTexturePNG::MyDTI::newInstance() const {
-    return new (16u) rTexturePNG;
+MT_CTSTR rTexture::getExt() const {
+    return "tex";
+}
+
+const MtDTI& rTextureMemory::getDTI() const {
+    return rTextureMemory::DTI;
+}
+
+const MtDTI& rTexturePNG::getDTI() const {
+    return rTexturePNG::DTI;
 }
 
 inline rTextureMemory::rTextureMemory() {

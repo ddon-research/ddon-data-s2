@@ -821,6 +821,16 @@ inline f32 MtCollisionUtil::calcF32Reciprocal(f32 v) {
     return 1.0f / v;
 }
 
+inline MtVector3 MtCollisionUtil::calcVec3MAdd(const MtVector3& _base, const MtVector3& _mul, const MtVector3& _add) {
+    // unproven
+    MtVector4 ret;
+    ret.x = _base.x * _mul.x + _add.x;
+    ret.y = _base.y * _mul.y + _add.y;
+    ret.z = _base.z * _mul.z + _add.z;
+    ret.w = reinterpret_cast<const MtVector4&>(_base).w * reinterpret_cast<const MtVector4&>(_mul).w + reinterpret_cast<const MtVector4&>(_add).w;
+    return ret;
+}
+
 inline MtVector3 MtCollisionUtil::calcVec3MtxTransformPos(const MtVector3& v, const MtMatrix& m) {
     // unproven
     return MtVector3(m[0] * v.x + m[4] * v.y + m[8] * v.z + m[12],

@@ -32,3 +32,38 @@ namespace MtCollisionUtil {
         MtVector3 mLastSupportB;  // offset: 0x20
     };
 }  // namespace MtCollisionUtil
+
+template <typename TYPE0, typename TYPE1>
+MtVector3 MtCollisionUtil::MtMinkowskiDiffBase<TYPE0, TYPE1>::getSupportMargin(const MtVector3& v) {
+    const f32 DEFAULT_MARGIN = 0.04f;
+    getSupportCore(v);
+    const f32 margin = DEFAULT_MARGIN * 2.0f;
+    const MtVector3 support = mLastSupportA - mLastSupportB;
+    return support + v * margin;
+}
+
+template <typename TYPE0, typename TYPE1>
+inline MtCollisionUtil::MtMinkowskiDiffBase<TYPE0, TYPE1>::MtMinkowskiDiffBase(const TYPE0* pA, const TYPE1* pB) {
+    mpConvexA = pA;
+    mpConvexB = pB;
+}
+
+template <typename TYPE0, typename TYPE1>
+inline const MtVector3& MtCollisionUtil::MtMinkowskiDiffBase<TYPE0, TYPE1>::getLastSupportA() {
+    return mLastSupportA;
+}
+
+template <typename TYPE0, typename TYPE1>
+inline const MtVector3& MtCollisionUtil::MtMinkowskiDiffBase<TYPE0, TYPE1>::getLastSupportB() {
+    return mLastSupportB;
+}
+
+template <typename TYPE0, typename TYPE1>
+inline void MtCollisionUtil::MtMinkowskiDiffBase<TYPE0, TYPE1>::getSupportCore(const MtVector3& v) {
+    mLastSupportA = mpConvexA->getSupportConst(v);
+    mLastSupportB = mpConvexB->getSupportConst(-v);
+}
+
+template <typename TYPE0, typename TYPE1>
+inline MtCollisionUtil::MtMinkowskiDiffBase<TYPE0, TYPE1>::~MtMinkowskiDiffBase() {
+}

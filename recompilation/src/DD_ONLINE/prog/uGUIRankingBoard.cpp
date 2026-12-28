@@ -61,8 +61,24 @@ namespace {
 static bool my_rank_debug;
 }
 
-const MtDTI& uGUIRankingBoard::getDTI() const {
-    return uGUIRankingBoard::DTI;
+MtObject* uGUIRankingBoard::MyDTI::newInstance() const {
+    return new (16u) uGUIRankingBoard;
+}
+
+MtObject* uGUIRankingBoard::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUIRankingBoard::cListItem;
+}
+
+MtObject* uGUIRankingBoard::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIRankingBoard::cListInfo;
+}
+
+MtObject* uGUIRankingBoard::cRankingItem::MyDTI::newInstance() const {
+    return new (16u) uGUIRankingBoard::cRankingItem;
+}
+
+MtObject* uGUIRankingBoard::cRankingInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIRankingBoard::cRankingInfo;
 }
 
 uGUIRankingBoard::~uGUIRankingBoard() {
@@ -81,7 +97,12 @@ void uGUIRankingBoard::createProperty(MtPropertyList& s) {
     this->uGUI::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "my_rank_debug", &my_rank_debug, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "num", &num, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ランキング更新", static_cast<MT_MFUNC>(&::uGUIRankingBoard::createRank), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "ランキング更新", static_cast<MT_MFUNC>(&::uGUIRankingBoard::createRank), 0u);
+}
+
+__attribute__((weak)) void uGUIRankingBoard::createRank() {
+    DDON_STUB("uGUIRankingBoard::createRank")
+    /* stub */
 }
 
 bool uGUIRankingBoard::loadResource() {
@@ -89,11 +110,6 @@ bool uGUIRankingBoard::loadResource() {
         return false;
     }
     return loadGMDarc(getArcTag(0u), "RES_ID_GMD", 0u);
-}
-
-__attribute__((weak)) void uGUIRankingBoard::setup() {
-    DDON_STUB("uGUIRankingBoard::setup")
-    /* stub */
 }
 
 void uGUIRankingBoard::kill() {
@@ -106,9 +122,44 @@ void uGUIRankingBoard::kill() {
 void uGUIRankingBoard::updatePtr() {
 }
 
-__attribute__((weak)) void uGUIRankingBoard::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    DDON_STUB("uGUIRankingBoard::setupListItem")
+__attribute__((weak)) void uGUIRankingBoard::setup() {
+    DDON_STUB("uGUIRankingBoard::setup")
     /* stub */
+}
+
+void uGUIRankingBoard::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pItemBase == nullptr || pInfoBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    cListInfo* pInfo = static_cast<cListInfo*>(pInfoBase);
+    pItem->mpInstNull->setVisible(true);
+    pItem->mpInstNull->setExecute(true);
+    pItem->mpInstNull->setPositionY(mList.mListTop + pInfo->mTopPos);
+    const bool isHolding = pInfo->mState == 1 || pInfo->mState == 2 || pInfo->mState == 3;
+    const f32 frame = isHolding ? 1.0f : 2.0f;
+    pItem->mpObjTexIcon->setCurrentFrame(frame, true);
+    if (cGUIUtility::getPastTime(pInfo->mEndTime) < 1209600ull) {
+        cGUIUtility::setVisible(pItem->mpInstAnimNewIcon, true);
+    } else {
+        cGUIUtility::setVisible(pItem->mpInstAnimNewIcon, false);
+    }
+    if (isHolding) {
+        setObjectMessage(pItem->mpObjMsgState, getGMDMsg(20, 0), 0, false);
+    } else {
+        setObjectMessage(pItem->mpObjMsgState, getGMDMsg(21, 0), 0, false);
+    }
+    if (sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(nQuest::QUEST_ID(pInfo->mQuestId))) {
+        mTempStr = sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(pInfo->mQuestId));
+        pInfo->mIsLoadQuestName = false;
+    } else {
+        mTempStr.format("");
+        pInfo->mIsLoadQuestName = true;
+        sQuestManagerExt::getInstance()->loadQuestResource(nQuest::QUEST_ID(pInfo->mQuestId));
+    }
+    setObjectMessage(pItem->mpObjMsgTitle, mTempStr, 0, false);
+    setupTimeStr(pInfo->mBeginTime, pInfo->mEndTime);
+    setObjectMessage(pItem->mpObjMsgPeriod, getGMDMsg(19, 0), 0, false);
 }
 
 void uGUIRankingBoard::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
@@ -120,9 +171,42 @@ void uGUIRankingBoard::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
     pItem->mpInstNull->setExecute(false);
 }
 
-__attribute__((weak)) void uGUIRankingBoard::setupRankingItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    DDON_STUB("uGUIRankingBoard::setupRankingItem")
-    /* stub */
+u32 uGUIRankingBoard::evCtrlCancelForce(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+void uGUIRankingBoard::setupRankingItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    const CRankingData* pData = getRankData(index);
+    if (pData != nullptr) {
+        if (pItemBase == nullptr || pInfoBase == nullptr) {
+            return;
+        }
+        cRankingItem* pItem = static_cast<cRankingItem*>(pItemBase);
+        cRankingInfo* pInfo = static_cast<cRankingInfo*>(pInfoBase);
+        pItem->mpInstNull->setVisible(true);
+        pItem->mpInstNull->setExecute(true);
+        pItem->mpInstNull->setPositionY(mRank.mListTop + pInfo->mTopPos);
+        MtString charName;
+        cGUIUtility::makeCharName(charName, nGUIExt::NAME_TYPE_FULL_FULL, pData->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName.ptr(), pData->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName.ptr(), nullptr);
+        setObjectMessage(pItem->mpObjMsgName, charName, 0, false);
+        setObjectMessage(pItem->mpObjMsgClanName, pData->m_CommunityCharacterBaseInfo.m_wstrClanName, 0, false);
+        setObjectMessage(pItem->mpObjMsgRanking, getGMDMsgValNum(24, 0, pData->m_unRank, -1, -1), 0, false);
+        setObjectMessage(pItem->mpObjMsgRankingUnit, getGMDMsg(4, 0), 0, false);
+        setObjectMessage(pItem->mpObjMsgPt, getGMDMsgValNum(18, 0, pData->m_llScore, -1, -1), 0, false);
+        setObjectMessage(pItem->mpObjMsgPtUnit, getCmnMsg(18), 0, false);
+        setObjectMessage(pItem->mpObjNullSortRank, getGMDMsgValNum(18, 0, pData->m_unSerial, -1, -1), 0, false);
+        setObjectMessage(pItem->mpObjMsgSortRank, mTempStr, 0, false);
+        pInfo->mRank = pData->m_unRank;
+        setObjFrame(pItem->mpObjTexIcon, pData->m_unRank <= 3 ? rank_icon_frame[pData->m_unRank] : 0.0f);
+        if (index % 2 == 0) {
+            cGUIUtility::setVisible(pItem->mpObjTexBase, true);
+        } else {
+            cGUIUtility::setVisible(pItem->mpObjTexBase, false);
+        }
+    } else {
+        hideRankingItem(pItemBase);
+    }
 }
 
 void uGUIRankingBoard::hideRankingItem(uGUIBase::cScrollListItemBase* pItemBase) {
@@ -132,6 +216,116 @@ void uGUIRankingBoard::hideRankingItem(uGUIBase::cScrollListItemBase* pItemBase)
     cRankingItem* pItem = static_cast<cRankingItem*>(pItemBase);
     pItem->mpInstNull->setVisible(false);
     pItem->mpInstNull->setExecute(false);
+}
+
+u32 uGUIRankingBoard::evCtrlDecide(cControl::Message* msg) {
+    if (mFlowId != 6) {
+        if (mFlowId != 4) {
+            return 0;
+        } else {
+            s32 v1_0;
+            if (mList.mListCtrl.getCtrl() == nullptr) {
+                v1_0 = 0;
+            } else {
+                v1_0 = mList.mListCtrl.getCtrl()->getCurrentPos();
+            }
+            if (static_cast<unsigned int>(v1_0) >= (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 3864))) {
+                return 0;
+            }
+            unsigned long v3_0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 3880)) + (static_cast<long>(v1_0) * 8)) + 0);
+            if (v3_0 == 0) {
+                return 0;
+            }
+            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_0) + 48)) != 3) {
+                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_0) + 48)) != 5) {
+                    return 0;
+                }
+            }
+            if (mRank.mTotalNum == 0) {
+                return 0;
+            }
+        }
+    }
+    setInputEvent(66u);
+    return 0;
+}
+
+u32 uGUIRankingBoard::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIRankingBoard::evCtrlChangeType(cControl::Message* msg) {
+    setInputEvent(69u);
+    return 0;
+}
+
+u32 uGUIRankingBoard::evCtrlPage(cControl::Message* msg) {
+    setInputEvent(70u);
+    return 0;
+}
+
+void uGUIRankingBoard::requestServer() {
+    mIsCompleteRequest = false;
+    if (isRequest(1)) {
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetBoardList);
+            mServerCommandStatusRsv = 0x1aa;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetBoardList);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetBoardList);
+            mServerCommandStatus = 0x1aa;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetBoardList);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(8)) {
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetClanMember);
+            mServerCommandStatusRsv = 0x121;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetClanMember);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetClanMember);
+            mServerCommandStatus = 0x121;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetClanMember);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(4)) {
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetDataCharId);
+            mServerCommandStatusRsv = 0x1ad;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetDataCharId);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetDataCharId);
+            mServerCommandStatus = 0x1ad;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetDataCharId);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(2)) {
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetDataRank);
+            mServerCommandStatusRsv = 0x1ab;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetDataRank);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetDataRank);
+            mServerCommandStatus = 0x1ab;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetDataRank);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else {
+        mIsCompleteRequest = true;
+    }
 }
 
 void uGUIRankingBoard::setFlowId(u32 flow_id) {
@@ -169,685 +363,168 @@ void uGUIRankingBoard::setFlowId(u32 flow_id) {
     }
 }
 
-void uGUIRankingBoard::moveInput() {
-    if (mIsUpdateNextFrame) {
-        setupPointerDefaultPos();
-        adjustListCursor();
-        mIsUpdateNextFrame = false;
-    }
-    if (mFlowId == FLOW_STATUS) {
-        return;
-    }
-    mList.mClose.execute();
-    mRank.mClose.execute();
-    mRank.mListCtrl.executeCtrl();
-    mList.mListCtrl.executeCtrl();
-    if (mpTypeCtrl != nullptr) {
-        mpTypeCtrl->execute();
-    }
-    if (mpTabCtrl != nullptr) {
-        mpTabCtrl->execute();
-    }
-    if (mFlowId == FLOW_RANK) {
-        if (mReqType != TYPE_MYRANK) {
-            mRank.mPage.execute();
-            if (mpPageCtrl != nullptr) {
-                mpPageCtrl->execute();
-            }
-        }
-    }
-    if (mpDecideCtrl != nullptr) {
-        mpDecideCtrl->execute();
-    }
-    if (mpCancelCtrl != nullptr) {
-        mpCancelCtrl->execute();
-    }
-}
-
-void uGUIRankingBoard::moveEvent() {
-    if (mFlowId == FLOW_LIST || mFlowId == FLOW_RANK) {
-        if (mList.mListCtrl.moveEvent()) {
-            if (mFlowId == FLOW_RANK) {
-                cancelRank();
-            }
-            eventAdjustCursor();
-            if (mList.mListCtrl.getInputEvent() == INPUTEVENT_SCROLLLIST_MOUSE_DECIDE) {
-                if (mFlowId == FLOW_LIST) {
-                    decideList();
-                }
-            }
-        } else if (mRank.mListCtrl.moveEvent()) {
-            if (mFlowId == FLOW_LIST) {
-                setFlowId(FLOW_RANK);
-            }
-            eventAdjustCursor();
-            if (mRank.mListCtrl.getInputEvent() == INPUTEVENT_SCROLLLIST_MOUSE_DECIDE) {
-                eventDecide();
-            }
-        }
-    }
-    switch (getInputEvent()) {
-    case INPUTEVENT_DECIDE:
-        eventDecide();
-        break;
-    case INPUTEVENT_CANCEL:
-        eventCancel();
-        break;
-    case INPUTEVENT_CANCEL_FORCE:
-        setFlowId(FLOW_END);
-        break;
-    case INPUTEVENT_CHANGE_TYPE:
-        eventChangeType();
-        break;
-    case INPUTEVENT_NUMPAGER_CLICK_L:
-    case INPUTEVENT_NUMPAGER_CLICK_R:
-    case INPUTEVENT_PAGE:
-        eventPage();
-        break;
-    case INPUTEVENT_ADJUST_TAB:
-        eventAdjustTab();
-        break;
-    }
-}
-
 void uGUIRankingBoard::updateMove() {
-    // Approximate from the ELF
-    if (mFlowId != 5) {
-        if (mFlowId != 2) {
-            if (mFlowId != 1) {
-                if (mFlowId != 7) {
-                    if (mFlowId == 6) {
-                        mRank.mPage.uGUIBase::cReferenceUINumPager::update();
-                        mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                    } else {
-                        if (mFlowId == 4) {
-                            if (mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime())) {
-                                if (mFlowId == 6) {
-                                    adjustRankCursor();
-                                } else {
-                                    if (mFlowId == 4) {
-                                        adjustListCursor();
-                                        setupRankBase();
-                                        resetList();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    updateQuestName();
-                    if (mFlowId != 6) {
-                        if ((mFlowId - 3u) <= 1u) {
-                            mList.mListCtrl.setEnableKey(true);
-                            mRank.mListCtrl.setEnableKey(false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                        }
-                    } else {
-                        mList.mListCtrl.setEnableKey(false);
-                        mRank.mListCtrl.setEnableKey(true);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                    }
-                } else {
-                    mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                    if (sMenu::getInstance()->mMenuDispStatus.moveDispStatus() != nMenu::MENU_RET_EXIT) {
-                        mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        updateQuestName();
-                        if (mFlowId != 6) {
-                            if ((mFlowId - 3u) <= 1u) {
-                                mList.mListCtrl.setEnableKey(true);
-                                mRank.mListCtrl.setEnableKey(false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                            }
-                        } else {
-                            mList.mListCtrl.setEnableKey(false);
-                            mRank.mListCtrl.setEnableKey(true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                        }
-                    } else {
-                        setFlowId(6u);
-                        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
-                        if ((t0 & 18439u) == 18434) {
-                            if (((t0 | 2048u) & 18439u) != 18434) {
-                                callbackChangeVisibleTrueToFalse();
-                            }
-                        }
-                        mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        updateQuestName();
-                        if (mFlowId != 6) {
-                            if ((mFlowId - 3u) <= 1u) {
-                                mList.mListCtrl.setEnableKey(true);
-                                mRank.mListCtrl.setEnableKey(false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                            }
-                        } else {
-                            mList.mListCtrl.setEnableKey(false);
-                            mRank.mListCtrl.setEnableKey(true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                        }
-                    }
-                }
-            } else {
-                if (!isCompleteRequest()) {
-                    if (mFlowId != 7) {
-                        if (mFlowId == 6) {
-                            mRank.mPage.uGUIBase::cReferenceUINumPager::update();
-                            mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                        } else {
-                            if (mFlowId == 4) {
-                                if (mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime())) {
-                                    if (mFlowId == 6) {
-                                        adjustRankCursor();
-                                    } else {
-                                        if (mFlowId == 4) {
-                                            adjustListCursor();
-                                            setupRankBase();
-                                            resetList();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        updateQuestName();
-                        if (mFlowId != 6) {
-                            if ((mFlowId - 3u) <= 1u) {
-                                mList.mListCtrl.setEnableKey(true);
-                                mRank.mListCtrl.setEnableKey(false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                            }
-                        } else {
-                            mList.mListCtrl.setEnableKey(false);
-                            mRank.mListCtrl.setEnableKey(true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                        }
-                    } else {
-                        mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                        if (sMenu::getInstance()->mMenuDispStatus.moveDispStatus() != nMenu::MENU_RET_EXIT) {
-                            mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                            mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                            updateQuestName();
-                            if (mFlowId != 6) {
-                                if ((mFlowId - 3u) <= 1u) {
-                                    mList.mListCtrl.setEnableKey(true);
-                                    mRank.mListCtrl.setEnableKey(false);
-                                    setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                    setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                                }
-                            } else {
-                                mList.mListCtrl.setEnableKey(false);
-                                mRank.mListCtrl.setEnableKey(true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                            }
-                        } else {
-                            setFlowId(6u);
-                            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
-                            if ((t0 & 18439u) == 18434) {
-                                if (((t0 | 2048u) & 18439u) != 18434) {
-                                    callbackChangeVisibleTrueToFalse();
-                                }
-                            }
-                            mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                            mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                            updateQuestName();
-                            if (mFlowId != 6) {
-                                if ((mFlowId - 3u) <= 1u) {
-                                    mList.mListCtrl.setEnableKey(true);
-                                    mRank.mListCtrl.setEnableKey(false);
-                                    setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                    setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                                }
-                            } else {
-                                mList.mListCtrl.setEnableKey(false);
-                                mRank.mListCtrl.setEnableKey(true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                            }
-                        }
-                    }
-                } else {
-                    setFlowId(3u);
-                    if (mFlowId != 7) {
-                        if (mFlowId != 6) {
-                            if (mFlowId == 4) {
-                                if (mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime())) {
-                                    if (mFlowId != 6) {
-                                        if (mFlowId == 4) {
-                                            adjustListCursor();
-                                            setupRankBase();
-                                            resetList();
-                                        }
-                                    } else {
-                                        adjustRankCursor();
-                                    }
-                                }
-                            }
-                        } else {
-                            mRank.mPage.uGUIBase::cReferenceUINumPager::update();
-                            mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                        }
-                        mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        updateQuestName();
-                        if (mFlowId != 6) {
-                            if ((mFlowId - 3u) <= 1u) {
-                                mList.mListCtrl.setEnableKey(true);
-                                mRank.mListCtrl.setEnableKey(false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                            }
-                        } else {
-                            mList.mListCtrl.setEnableKey(false);
-                            mRank.mListCtrl.setEnableKey(true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                        }
-                    } else {
-                        mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                        if (sMenu::getInstance()->mMenuDispStatus.moveDispStatus() == nMenu::MENU_RET_EXIT) {
-                            setFlowId(6u);
-                            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
-                            if ((t0 & 18439u) == 18434) {
-                                if (((t0 | 2048u) & 18439u) != 18434) {
-                                    callbackChangeVisibleTrueToFalse();
-                                }
-                            }
-                            mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                            mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                            updateQuestName();
-                            if (mFlowId != 6) {
-                                if ((mFlowId - 3u) <= 1u) {
-                                    mList.mListCtrl.setEnableKey(true);
-                                    mRank.mListCtrl.setEnableKey(false);
-                                    setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                    setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                                }
-                            } else {
-                                mList.mListCtrl.setEnableKey(false);
-                                mRank.mListCtrl.setEnableKey(true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                            }
-                        } else {
-                            mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                            mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                            updateQuestName();
-                            if (mFlowId != 6) {
-                                if ((mFlowId - 3u) <= 1u) {
-                                    mList.mListCtrl.setEnableKey(true);
-                                    mRank.mListCtrl.setEnableKey(false);
-                                    setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                    setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                                }
-                            } else {
-                                mList.mListCtrl.setEnableKey(false);
-                                mRank.mListCtrl.setEnableKey(true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            if (!isCompleteRequest()) {
-                if (mFlowId != 7) {
-                    if (mFlowId == 6) {
-                        mRank.mPage.uGUIBase::cReferenceUINumPager::update();
-                        mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                    } else {
-                        if (mFlowId == 4) {
-                            if (mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime())) {
-                                if (mFlowId == 6) {
-                                    adjustRankCursor();
-                                } else {
-                                    if (mFlowId == 4) {
-                                        adjustListCursor();
-                                        setupRankBase();
-                                        resetList();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    updateQuestName();
-                    if (mFlowId != 6) {
-                        if ((mFlowId - 3u) <= 1u) {
-                            mList.mListCtrl.setEnableKey(true);
-                            mRank.mListCtrl.setEnableKey(false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                        }
-                    } else {
-                        mList.mListCtrl.setEnableKey(false);
-                        mRank.mListCtrl.setEnableKey(true);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                    }
-                } else {
-                    mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                    if (sMenu::getInstance()->mMenuDispStatus.moveDispStatus() != nMenu::MENU_RET_EXIT) {
-                        mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        updateQuestName();
-                        if (mFlowId != 6) {
-                            if ((mFlowId - 3u) <= 1u) {
-                                mList.mListCtrl.setEnableKey(true);
-                                mRank.mListCtrl.setEnableKey(false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                            }
-                        } else {
-                            mList.mListCtrl.setEnableKey(false);
-                            mRank.mListCtrl.setEnableKey(true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                        }
-                    } else {
-                        setFlowId(6u);
-                        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
-                        if ((t0 & 18439u) == 18434) {
-                            if (((t0 | 2048u) & 18439u) != 18434) {
-                                callbackChangeVisibleTrueToFalse();
-                            }
-                        }
-                        mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        updateQuestName();
-                        if (mFlowId != 6) {
-                            if ((mFlowId - 3u) <= 1u) {
-                                mList.mListCtrl.setEnableKey(true);
-                                mRank.mListCtrl.setEnableKey(false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                            }
-                        } else {
-                            mList.mListCtrl.setEnableKey(false);
-                            mRank.mListCtrl.setEnableKey(true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                        }
-                    }
-                }
-            } else {
-                updateList();
-                u32 flow = mSaveFlowId;
-                mSaveFlowId = 0;
-                setFlowId(flow);
-                resetList();
-                if (mFlowId != 7) {
-                    if (mFlowId == 6) {
-                        mRank.mPage.uGUIBase::cReferenceUINumPager::update();
-                        mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                    } else {
-                        if (mFlowId == 4) {
-                            if (mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime())) {
-                                if (mFlowId == 6) {
-                                    adjustRankCursor();
-                                } else {
-                                    if (mFlowId == 4) {
-                                        adjustListCursor();
-                                        setupRankBase();
-                                        resetList();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    updateQuestName();
-                    if (mFlowId != 6) {
-                        if ((mFlowId - 3u) <= 1u) {
-                            mList.mListCtrl.setEnableKey(true);
-                            mRank.mListCtrl.setEnableKey(false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                        }
-                    } else {
-                        mList.mListCtrl.setEnableKey(false);
-                        mRank.mListCtrl.setEnableKey(true);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                    }
-                } else {
-                    mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                    if (sMenu::getInstance()->mMenuDispStatus.moveDispStatus() != nMenu::MENU_RET_EXIT) {
-                        mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        updateQuestName();
-                        if (mFlowId != 6) {
-                            if ((mFlowId - 3u) <= 1u) {
-                                mList.mListCtrl.setEnableKey(true);
-                                mRank.mListCtrl.setEnableKey(false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                            }
-                        } else {
-                            mList.mListCtrl.setEnableKey(false);
-                            mRank.mListCtrl.setEnableKey(true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                        }
-                    } else {
-                        setFlowId(6u);
-                        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
-                        if ((t0 & 18439u) == 18434) {
-                            if (((t0 | 2048u) & 18439u) != 18434) {
-                                callbackChangeVisibleTrueToFalse();
-                            }
-                        }
-                        mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                        updateQuestName();
-                        if (mFlowId != 6) {
-                            if ((mFlowId - 3u) <= 1u) {
-                                mList.mListCtrl.setEnableKey(true);
-                                mRank.mListCtrl.setEnableKey(false);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                                setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                            }
-                        } else {
-                            mList.mListCtrl.setEnableKey(false);
-                            mRank.mListCtrl.setEnableKey(true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                        }
-                    }
-                }
-            }
+    switch (mFlowId) {
+    case FLOW_GET_LIST:
+        if (isCompleteRequest()) {
+            setFlowId(FLOW_INIT);
         }
-    } else {
-        if (!isCompleteRequest()) {
-            if (mFlowId != 7) {
-                if (mFlowId == 6) {
-                    mRank.mPage.uGUIBase::cReferenceUINumPager::update();
-                    mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                } else {
-                    if (mFlowId == 4) {
-                        if (mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime())) {
-                            if (mFlowId == 6) {
-                                adjustRankCursor();
-                            } else {
-                                if (mFlowId == 4) {
-                                    adjustListCursor();
-                                    setupRankBase();
-                                    resetList();
-                                }
-                            }
-                        }
-                    }
-                }
-                mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                updateQuestName();
-                if (mFlowId != 6) {
-                    if ((mFlowId - 3u) <= 1u) {
-                        mList.mListCtrl.setEnableKey(true);
-                        mRank.mListCtrl.setEnableKey(false);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                    }
-                } else {
-                    mList.mListCtrl.setEnableKey(false);
-                    mRank.mListCtrl.setEnableKey(true);
-                    setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                    setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                }
-            } else {
-                mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                if (sMenu::getInstance()->mMenuDispStatus.moveDispStatus() != nMenu::MENU_RET_EXIT) {
-                    mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    updateQuestName();
-                    if (mFlowId != 6) {
-                        if ((mFlowId - 3u) <= 1u) {
-                            mList.mListCtrl.setEnableKey(true);
-                            mRank.mListCtrl.setEnableKey(false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                        }
-                    } else {
-                        mList.mListCtrl.setEnableKey(false);
-                        mRank.mListCtrl.setEnableKey(true);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                    }
-                } else {
-                    setFlowId(6u);
-                    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
-                    if ((t0 & 18439u) == 18434) {
-                        if (((t0 | 2048u) & 18439u) != 18434) {
-                            callbackChangeVisibleTrueToFalse();
-                        }
-                    }
-                    mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    updateQuestName();
-                    if (mFlowId != 6) {
-                        if ((mFlowId - 3u) <= 1u) {
-                            mList.mListCtrl.setEnableKey(true);
-                            mRank.mListCtrl.setEnableKey(false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                        }
-                    } else {
-                        mList.mListCtrl.setEnableKey(false);
-                        mRank.mListCtrl.setEnableKey(true);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                    }
-                }
-            }
-        } else {
-            setFlowId(6u);
-            if (mFlowId != 7) {
-                if (mFlowId != 6) {
-                    if (mFlowId == 4) {
-                        if (mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime())) {
-                            if (mFlowId != 6) {
-                                if (mFlowId == 4) {
-                                    adjustListCursor();
-                                    setupRankBase();
-                                    resetList();
-                                }
-                            } else {
-                                adjustRankCursor();
-                            }
-                        }
-                    }
-                } else {
-                    mRank.mPage.uGUIBase::cReferenceUINumPager::update();
-                    mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                }
-                mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                updateQuestName();
-                if (mFlowId != 6) {
-                    if ((mFlowId - 3u) <= 1u) {
-                        mList.mListCtrl.setEnableKey(true);
-                        mRank.mListCtrl.setEnableKey(false);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                    }
-                } else {
-                    mList.mListCtrl.setEnableKey(false);
-                    mRank.mListCtrl.setEnableKey(true);
-                    setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                    setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                }
-            } else {
-                mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
-                if (sMenu::getInstance()->mMenuDispStatus.moveDispStatus() == nMenu::MENU_RET_EXIT) {
-                    setFlowId(6u);
-                    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
-                    if ((t0 & 18439u) == 18434) {
-                        if (((t0 | 2048u) & 18439u) != 18434) {
-                            callbackChangeVisibleTrueToFalse();
-                        }
-                    }
-                    mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    updateQuestName();
-                    if (mFlowId != 6) {
-                        if ((mFlowId - 3u) <= 1u) {
-                            mList.mListCtrl.setEnableKey(true);
-                            mRank.mListCtrl.setEnableKey(false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                        }
-                    } else {
-                        mList.mListCtrl.setEnableKey(false);
-                        mRank.mListCtrl.setEnableKey(true);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                    }
-                } else {
-                    mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
-                    updateQuestName();
-                    if (mFlowId != 6) {
-                        if ((mFlowId - 3u) <= 1u) {
-                            mList.mListCtrl.setEnableKey(true);
-                            mRank.mListCtrl.setEnableKey(false);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), true);
-                            setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), false);
-                        }
-                    } else {
-                        mList.mListCtrl.setEnableKey(false);
-                        mRank.mListCtrl.setEnableKey(true);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-                        setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-                    }
-                }
-            }
+        break;
+    case FLOW_GET_RANK:
+        if (isCompleteRequest()) {
+            setFlowId(FLOW_RANK);
         }
+        break;
+    case FLOW_UPDATE_LIST:
+        if (isCompleteRequest()) {
+            updateList();
+            u32 flow = mSaveFlowId;
+            mSaveFlowId = 0;
+            setFlowId(flow);
+            resetList();
+        }
+        break;
+    }
+    switch (mFlowId) {
+    case FLOW_LIST:
+        if (mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime())) {
+            eventAdjustCursor();
+        }
+        break;
+    case FLOW_RANK:
+        mRank.mPage.uGUIBase::cReferenceUINumPager::update();
+        mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+        break;
+    case FLOW_STATUS:
+        mRank.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
+        if (sMenu::getInstance()->getMenuDispStatus()->moveDispStatus() == nMenu::MENU_RET_EXIT) {
+            setFlowId(FLOW_RANK);
+            setDraw(true);
+        }
+        break;
+    }
+    mList.mClose.uGUIBase::cReferenceUICloseBtn::update();
+    mRank.mClose.uGUIBase::cReferenceUICloseBtn::update();
+    updateQuestName();
+    switch (mFlowId) {
+    case FLOW_INIT:
+    case FLOW_LIST:
+        mList.mListCtrl.setEnableKey(true);
+        mRank.mListCtrl.setEnableKey(false);
+        setInstanceVisible(mList.mpInstAnimFrame, true);
+        setInstanceVisible(mRank.mpInstAnimFrame, false);
+        break;
+    case FLOW_RANK:
+        mList.mListCtrl.setEnableKey(false);
+        mRank.mListCtrl.setEnableKey(true);
+        setInstanceVisible(mList.mpInstAnimFrame, false);
+        setInstanceVisible(mRank.mpInstAnimFrame, true);
+        break;
     }
 }
 
 void uGUIRankingBoard::updateExit() {
     end();
+}
+
+void uGUIRankingBoard::updateList() {
+    const nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRankingBoardListPacket();
+    if (pData == nullptr) {
+        return;
+    }
+    const u32 listNum = mList.mListCtrl.getInfoNum();
+    const MtTypedArray<CDataRankingBoard>& rankData = pData->RankingBoardList();
+    const CDataRankingBoard* pParam;
+    u32 rankDataNum = rankData.length();
+    for (u32 idx = 0; idx < listNum; idx++) {
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(idx));
+        if (pInfo == nullptr) {
+            continue;
+        }
+        const u32 boarId = pInfo->mBoardId;
+        u32 updateRegisterdNum = 0;
+        s64 updateModified = 0;
+        u8 updateState = 0;
+        for (u32 idx_rankList = 0; idx_rankList < rankDataNum; idx_rankList++) {
+            pParam = rankData[idx_rankList];
+            if (pParam != nullptr && boarId == pParam->m_unId) {
+                updateRegisterdNum = pParam->m_unRegisterdNum;
+                updateModified = pParam->m_llModified;
+                updateState = pParam->m_ucState;
+            }
+        }
+        pInfo->mRegisterdNum = updateRegisterdNum;
+        pInfo->mModifiedTime = updateModified;
+        if (updateState != 0) {
+            pInfo->mState = updateState;
+        }
+    }
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearRankingBoardListPacket();
+}
+
+void uGUIRankingBoard::resetList() {
+    const u32 index = getCtrlPos(mList.mListCtrl.getCtrl());
+    if (index == mReqIndex) {
+        bool isReq = false;
+        if (mReqTab != TAB_WHOLE || mReqType != TYPE_DEFAULT || mReqPage != 0) {
+            isReq = true;
+        }
+        mReqPage = 0;
+        mReqType = TYPE_DEFAULT;
+        mReqTab = TAB_WHOLE;
+        setCtrlPos(mpTabCtrl, 0);
+        setCtrlPos(mpTypeCtrl, 0);
+        setCtrlPos(mpPageCtrl, 0);
+        adjustRankTab();
+        if (isReq) {
+            setRequest(REQ_FLAG_GET_DATA_RANK);
+            requestServer();
+        } else {
+            setCtrlPos(mRank.mListCtrl.getCtrl(), 0);
+        }
+    } else {
+        mReqIndex = index;
+        if (isDispRanking()) {
+            stopRequestServerMove();
+            setRequest(REQ_FLAG_GET_DATA_CHARACTER_ID);
+            setRequest(REQ_FLAG_GET_DATA_RANK);
+            mReqNo = getCtrlPos(mList.mListCtrl.getCtrl());
+            requestServer();
+            mIsRankReq = true;
+        } else {
+            mIsRankReq = false;
+            mRank.mListCtrl.clear();
+        }
+        clearMyRankSpace();
+        mRank.mPage.setVisible(false);
+    }
+}
+
+void uGUIRankingBoard::updateQuestName() {
+    for (u32 i = 0; i < mList.mListCtrl.getInfoNum(); i++) {
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(i));
+        if (pInfo == nullptr || !pInfo->mIsLoadQuestName) {
+            continue;
+        }
+        cListItem* pItem = static_cast<cListItem*>(pInfo->mpItem);
+        if (pItem == nullptr) {
+            continue;
+        }
+        if (sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(nQuest::QUEST_ID(pInfo->mQuestId))) {
+            pInfo->mIsLoadQuestName = false;
+            if (pItem->mpObjMsgTitle != nullptr) {
+                setObjectMessage(pItem->mpObjMsgTitle, sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(pInfo->mQuestId)), 0, false);
+            }
+        }
+    }
+    if (mRank.mIsLoadQuestName) {
+        if (sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(nQuest::QUEST_ID(mRank.mQuestId))) {
+            mTempStr = sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(mRank.mQuestId));
+            setObjectMessage(mRank.mpObjMsgContentsTitle, mTempStr, 0, false);
+            mRank.mIsLoadQuestName = false;
+            mRank.mQuestId = 0;
+        }
+    }
 }
 
 void uGUIRankingBoard::createList() {
@@ -943,41 +620,6 @@ void uGUIRankingBoard::adjustListCursor() {
     }
 }
 
-void uGUIRankingBoard::updateList() {
-    const nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRankingBoardListPacket();
-    if (pData == nullptr) {
-        return;
-    }
-    const u32 listNum = mList.mListCtrl.getInfoNum();
-    const MtTypedArray<CDataRankingBoard>& rankData = pData->RankingBoardList();
-    const CDataRankingBoard* pParam;
-    u32 rankDataNum = rankData.length();
-    for (u32 idx = 0; idx < listNum; idx++) {
-        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(idx));
-        if (pInfo == nullptr) {
-            continue;
-        }
-        const u32 boarId = pInfo->mBoardId;
-        u32 updateRegisterdNum = 0;
-        s64 updateModified = 0;
-        u8 updateState = 0;
-        for (u32 idx_rankList = 0; idx_rankList < rankDataNum; idx_rankList++) {
-            pParam = rankData[idx_rankList];
-            if (pParam != nullptr && boarId == pParam->m_unId) {
-                updateRegisterdNum = pParam->m_unRegisterdNum;
-                updateModified = pParam->m_llModified;
-                updateState = pParam->m_ucState;
-            }
-        }
-        pInfo->mRegisterdNum = updateRegisterdNum;
-        pInfo->mModifiedTime = updateModified;
-        if (updateState != 0) {
-            pInfo->mState = updateState;
-        }
-    }
-    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearRankingBoardListPacket();
-}
-
 void uGUIRankingBoard::setupRankBase() {
     cListInfo* pInfo = getListInfo();
     if (pInfo == nullptr) {
@@ -1025,6 +667,246 @@ void uGUIRankingBoard::setupRankBase() {
     if (mRank.mTotalNum == 0 && (pInfo->mState == 3 || pInfo->mState == 5)) {
         setObjectMessage(mRank.mpObjMsgNotice, getGMDMsg(13, 0), 0, false);
     }
+}
+
+void uGUIRankingBoard::setupRank() {
+    setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
+    setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->setFocus(true);
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->setFocus(true);
+    }
+    if (mpTypeCtrl != nullptr) {
+        mpTypeCtrl->setFocus(true);
+    }
+    if (mpPageCtrl != nullptr) {
+        mpPageCtrl->setFocus(true);
+    }
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->setFocus(true);
+    }
+    mList.mListCtrl.setFocus(true);
+    if (mRank.mListCtrl.mInfoArray.mLength != 0) {
+        mRank.mListCtrl.setFocus(true);
+        mRank.mListCtrl.setEnableKey(true);
+    } else {
+        mRank.mListCtrl.setFocus(false);
+    }
+}
+
+void uGUIRankingBoard::adjustRankCursor() {
+    for (u32 i = 0; i < mRank.mListCtrl.getInfoNum(); i++) {
+        cRankingInfo* pInfo = static_cast<cRankingInfo*>(mRank.mListCtrl.getInfo(i));
+        if (pInfo != nullptr) {
+            cRankingItem* pItem = static_cast<cRankingItem*>(pInfo->mpItem);
+            if (pItem != nullptr) {
+                setObjFrame(pItem->mpObjTexIcon, pInfo->mRank <= 3 ? rank_icon_frame[pInfo->mRank] : 0.0f);
+                if ((i & 1) != 0) {
+                    cGUIUtility::setVisible(pItem->mpObjTexBase, false);
+                } else {
+                    cGUIUtility::setVisible(pItem->mpObjTexBase, true);
+                }
+            }
+        }
+    }
+}
+
+void uGUIRankingBoard::moveInput() {
+    if (mIsUpdateNextFrame) {
+        setupPointerDefaultPos();
+        adjustListCursor();
+        mIsUpdateNextFrame = false;
+    }
+    if (mFlowId == FLOW_STATUS) {
+        return;
+    }
+    mList.mClose.execute();
+    mRank.mClose.execute();
+    mRank.mListCtrl.executeCtrl();
+    mList.mListCtrl.executeCtrl();
+    if (mpTypeCtrl != nullptr) {
+        mpTypeCtrl->execute();
+    }
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->execute();
+    }
+    if (mFlowId == FLOW_RANK) {
+        if (mReqType != TYPE_MYRANK) {
+            mRank.mPage.execute();
+            if (mpPageCtrl != nullptr) {
+                mpPageCtrl->execute();
+            }
+        }
+    }
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->execute();
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->execute();
+    }
+}
+
+void uGUIRankingBoard::moveEvent() {
+    if (mFlowId == FLOW_LIST || mFlowId == FLOW_RANK) {
+        if (mList.mListCtrl.moveEvent()) {
+            if (mFlowId == FLOW_RANK) {
+                cancelRank();
+            }
+            eventAdjustCursor();
+            if (mList.mListCtrl.getInputEvent() == INPUTEVENT_SCROLLLIST_MOUSE_DECIDE) {
+                if (mFlowId == FLOW_LIST) {
+                    decideList();
+                }
+            }
+        } else if (mRank.mListCtrl.moveEvent()) {
+            if (mFlowId == FLOW_LIST) {
+                setFlowId(FLOW_RANK);
+            }
+            eventAdjustCursor();
+            if (mRank.mListCtrl.getInputEvent() == INPUTEVENT_SCROLLLIST_MOUSE_DECIDE) {
+                eventDecide();
+            }
+        }
+    }
+    switch (getInputEvent()) {
+    case INPUTEVENT_DECIDE:
+        eventDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        eventCancel();
+        break;
+    case INPUTEVENT_CANCEL_FORCE:
+        setFlowId(FLOW_END);
+        break;
+    case INPUTEVENT_CHANGE_TYPE:
+        eventChangeType();
+        break;
+    case INPUTEVENT_NUMPAGER_CLICK_L:
+    case INPUTEVENT_NUMPAGER_CLICK_R:
+    case INPUTEVENT_PAGE:
+        eventPage();
+        break;
+    case INPUTEVENT_ADJUST_TAB:
+        eventAdjustTab();
+        break;
+    }
+}
+
+void uGUIRankingBoard::cancelRank() {
+    resetList();
+    mRank.mListCtrl.clearCursorFocus();
+    mRank.mListCtrl.setSliderPos(0.0f, true);
+    mRank.mListCtrl.setListPos(true);
+    setFlowId(4u);
+    adjustRankCursor();
+    if (mFlowId == 6) {
+        adjustRankCursor();
+    } else {
+        if (mFlowId == 4) {
+            adjustListCursor();
+            setupRankBase();
+            resetList();
+        }
+    }
+}
+
+void uGUIRankingBoard::eventChangeType() {
+    if (mFlowId == FLOW_RANK) {
+        switch (mpTypeCtrl->getCurrentPos()) {
+        case 0: {
+            u32 my_id = 0;
+            if (my_rank_debug) {
+                my_id = num;
+            } else {
+                my_id = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId();
+            }
+            const u32 list_num = mpMyRankList != nullptr ? mpMyRankList->length() : 0;
+            const CRankingData* pData = nullptr;
+            for (u32 i = 0; i < list_num; i++) {
+                const CRankingData* t1 = mpMyRankList->at(i);
+                if (t1 != nullptr && t1->m_CommunityCharacterBaseInfo.m_unCharacterID == my_id) {
+                    pData = t1;
+                    break;
+                }
+            }
+            if (pData != nullptr) {
+                mSaveRankPos = mRank.mListCtrl.getCurrentPos();
+                changeType(TYPE_MYRANK);
+                setFlowId(FLOW_GET_RANK);
+            }
+            break;
+        }
+        case 1:
+            changeType(TYPE_DEFAULT);
+            setFlowId(FLOW_GET_RANK);
+            break;
+        }
+    }
+}
+
+void uGUIRankingBoard::eventAdjustTab() {
+    if (mFlowId != FLOW_RANK) {
+        return;
+    }
+    adjustRankTab();
+    changeTab(getCtrlPos(mpTabCtrl));
+    setFlowId(FLOW_GET_RANK);
+}
+
+void uGUIRankingBoard::changeType(u32 in_type) {
+    if (mReqType != in_type) {
+        mReqType = in_type;
+        setCtrlPos(mpTypeCtrl, mReqType);
+        switch (mReqType) {
+        case TYPE_DEFAULT:
+            mReqPage = getCtrlPos(mpPageCtrl);
+            break;
+        case TYPE_MYRANK: {
+            u32 my_id = 0;
+            if (my_rank_debug) {
+                my_id = num;
+            } else {
+                my_id = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId();
+            }
+            const u32 list_num = mpMyRankList != nullptr ? mpMyRankList->length() : 0;
+            const CRankingData* pData = nullptr;
+            for (u32 i = 0; i < list_num; i++) {
+                const CRankingData* t1 = mpMyRankList->at(i);
+                if (t1 != nullptr && t1->m_CommunityCharacterBaseInfo.m_unCharacterID == my_id) {
+                    pData = t1;
+                    break;
+                }
+            }
+            if (pData == nullptr) {
+                return;
+            }
+            s32 serial = pData->m_unSerial;
+            serial--;
+            if (serial == 0) {
+                mReqPage = 0;
+            } else {
+                mReqPage = serial / 50u;
+            }
+            break;
+        }
+        }
+        mIsRankReq = true;
+        setRequest(REQ_FLAG_GET_DATA_RANK);
+        requestServer();
+    }
+}
+
+void uGUIRankingBoard::setupTimeStr(s64 in_begin, s64 in_end) {
+    MtTime begin(in_begin);
+    MtTime end(in_end);
+    MtString sstr;
+    MtString estr;
+    cGUIUtility::makeDateTimeString(begin, sstr, 0x38u);
+    cGUIUtility::makeDateTimeString(end, estr, 0x38u);
+    setMsgAnalyzerWork(0u, sstr);
+    setMsgAnalyzerWork(1u, estr);
 }
 
 void uGUIRankingBoard::setPlInfoPanel(u32 period, bool isJoin) {
@@ -1096,17 +978,6 @@ void uGUIRankingBoard::setPlInfoPanel(u32 period, bool isJoin) {
     }
 }
 
-void uGUIRankingBoard::setupTimeStr(s64 in_begin, s64 in_end) {
-    MtTime begin(in_begin);
-    MtTime end(in_end);
-    MtString sstr;
-    MtString estr;
-    cGUIUtility::makeDateTimeString(begin, sstr, 0x38u);
-    cGUIUtility::makeDateTimeString(end, estr, 0x38u);
-    setMsgAnalyzerWork(0u, sstr);
-    setMsgAnalyzerWork(1u, estr);
-}
-
 void uGUIRankingBoard::clearMyRankSpace() {
     setObjectMessage(static_cast<cGUIObject*>(mMyRank.mpObjMsgSortRank), "", 0u, false);
     setObjectMessage(static_cast<cGUIObject*>(mMyRank.mpObjMsgRanking), "", 0u, false);
@@ -1124,228 +995,6 @@ void uGUIRankingBoard::clearMyRankSpace() {
     mMyRank.mpObjNullState->setVisible(false);
 }
 
-__attribute__((weak)) void uGUIRankingBoard::createRank() {
-    DDON_STUB("uGUIRankingBoard::createRank")
-    /* stub */
-}
-
-void uGUIRankingBoard::setupRank() {
-    setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimFrame), false);
-    setInstanceVisible(static_cast<cGUIInstance*>(mRank.mpInstAnimFrame), true);
-    if (mpDecideCtrl != nullptr) {
-        mpDecideCtrl->setFocus(true);
-    }
-    if (mpCancelCtrl != nullptr) {
-        mpCancelCtrl->setFocus(true);
-    }
-    if (mpTypeCtrl != nullptr) {
-        mpTypeCtrl->setFocus(true);
-    }
-    if (mpPageCtrl != nullptr) {
-        mpPageCtrl->setFocus(true);
-    }
-    if (mpTabCtrl != nullptr) {
-        mpTabCtrl->setFocus(true);
-    }
-    mList.mListCtrl.setFocus(true);
-    if (mRank.mListCtrl.mInfoArray.mLength != 0) {
-        mRank.mListCtrl.setFocus(true);
-        mRank.mListCtrl.setEnableKey(true);
-    } else {
-        mRank.mListCtrl.setFocus(false);
-    }
-}
-
-void uGUIRankingBoard::adjustRankCursor() {
-    // Approximate from the ELF
-    u32 i = 0;
-    if (mRank.mListCtrl.mInfoArray.mLength != 0) {
-        do {
-            MtObject* * t0 = mRank.mListCtrl.mInfoArray.mpArray;
-            MtObject* t1 = t0[static_cast<int>(i)];
-            if (t1 != nullptr) {
-                cRankingItem* pItem = reinterpret_cast<cRankingItem*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 8));
-                if (pItem != nullptr) {
-                    cGUIObjTexture* t2 = pItem->mpObjTexIcon;
-                    cRankingInfo* pInfo = static_cast<cRankingInfo*>(t1);
-                    s32 t3 = pInfo->mRank;
-                    if (t3 <= 3) {
-                        const float t4 = rank_icon_frame[t3];
-                        if (t2 != nullptr) {
-                            t2->setCurrentFrame(t4, true);
-                            cGUIObjTexture* t7 = pItem->mpObjTexBase;
-                            if ((i & 1u) != 0) {
-                                if (t7 != nullptr) {
-                                    t7->setVisible(false);
-                                }
-                            } else {
-                                if (t7 != nullptr) {
-                                    t7->setVisible(true);
-                                }
-                            }
-                        } else {
-                            cGUIObjTexture* t7 = pItem->mpObjTexBase;
-                            if ((i & 1u) != 0) {
-                                if (t7 != nullptr) {
-                                    t7->setVisible(false);
-                                }
-                            } else {
-                                if (t7 != nullptr) {
-                                    t7->setVisible(true);
-                                }
-                            }
-                        }
-                    } else {
-                        if (t2 != nullptr) {
-                            t2->setCurrentFrame(0.0f, true);
-                            cGUIObjTexture* t7 = pItem->mpObjTexBase;
-                            if ((i & 1u) != 0) {
-                                if (t7 != nullptr) {
-                                    t7->setVisible(false);
-                                }
-                            } else {
-                                if (t7 != nullptr) {
-                                    t7->setVisible(true);
-                                }
-                            }
-                        } else {
-                            cGUIObjTexture* t7 = pItem->mpObjTexBase;
-                            if ((i & 1u) != 0) {
-                                if (t7 != nullptr) {
-                                    t7->setVisible(false);
-                                }
-                            } else {
-                                if (t7 != nullptr) {
-                                    t7->setVisible(true);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            i += 1u;
-        } while (i < mRank.mListCtrl.mInfoArray.mLength);
-    }
-}
-
-void uGUIRankingBoard::cancelRank() {
-    resetList();
-    mRank.mListCtrl.clearCursorFocus();
-    mRank.mListCtrl.setSliderPos(0.0f, true);
-    mRank.mListCtrl.setListPos(true);
-    setFlowId(4u);
-    adjustRankCursor();
-    if (mFlowId == 6) {
-        adjustRankCursor();
-    } else {
-        if (mFlowId == 4) {
-            adjustListCursor();
-            setupRankBase();
-            resetList();
-        }
-    }
-}
-
-void uGUIRankingBoard::updateQuestName() {
-    for (u32 i = 0; i < mList.mListCtrl.getInfoNum(); i++) {
-        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(i));
-        if (pInfo == nullptr || !pInfo->mIsLoadQuestName) {
-            continue;
-        }
-        cListItem* pItem = static_cast<cListItem*>(pInfo->mpItem);
-        if (pItem == nullptr) {
-            continue;
-        }
-        if (sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(nQuest::QUEST_ID(pInfo->mQuestId))) {
-            pInfo->mIsLoadQuestName = false;
-            if (pItem->mpObjMsgTitle != nullptr) {
-                setObjectMessage(pItem->mpObjMsgTitle, sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(pInfo->mQuestId)), 0, false);
-            }
-        }
-    }
-    if (mRank.mIsLoadQuestName) {
-        if (sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(nQuest::QUEST_ID(mRank.mQuestId))) {
-            mTempStr = sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(mRank.mQuestId));
-            setObjectMessage(mRank.mpObjMsgContentsTitle, mTempStr, 0, false);
-            mRank.mIsLoadQuestName = false;
-            mRank.mQuestId = 0;
-        }
-    }
-}
-
-__attribute__((weak)) void uGUIRankingBoard::changeType(u32 in_type) {
-    DDON_STUB("uGUIRankingBoard::changeType")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIRankingBoard::resetList() {
-    DDON_STUB("uGUIRankingBoard::resetList")
-    /* stub */
-}
-
-void uGUIRankingBoard::requestServer() {
-    mIsCompleteRequest = false;
-    if (isRequest(1)) {
-        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
-            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetBoardList);
-            mServerCommandStatusRsv = 0x1aa;
-            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetBoardList);
-            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
-        } else {
-            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetBoardList);
-            mServerCommandStatus = 0x1aa;
-            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetBoardList);
-            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
-            mServerRno = 0;
-            mServerResult = 0;
-        }
-    } else if (isRequest(8)) {
-        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
-            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetClanMember);
-            mServerCommandStatusRsv = 0x121;
-            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetClanMember);
-            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
-        } else {
-            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetClanMember);
-            mServerCommandStatus = 0x121;
-            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetClanMember);
-            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
-            mServerRno = 0;
-            mServerResult = 0;
-        }
-    } else if (isRequest(4)) {
-        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
-            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetDataCharId);
-            mServerCommandStatusRsv = 0x1ad;
-            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetDataCharId);
-            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
-        } else {
-            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetDataCharId);
-            mServerCommandStatus = 0x1ad;
-            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetDataCharId);
-            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
-            mServerRno = 0;
-            mServerResult = 0;
-        }
-    } else if (isRequest(2)) {
-        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
-            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetDataRank);
-            mServerCommandStatusRsv = 0x1ab;
-            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetDataRank);
-            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
-        } else {
-            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIRankingBoard::requestGetDataRank);
-            mServerCommandStatus = 0x1ab;
-            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIRankingBoard::callbackGetDataRank);
-            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
-            mServerRno = 0;
-            mServerResult = 0;
-        }
-    } else {
-        mIsCompleteRequest = true;
-    }
-}
-
 bool uGUIRankingBoard::requestGetBoardList() {
     return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRankingBoardList();
 }
@@ -1353,6 +1002,76 @@ bool uGUIRankingBoard::requestGetBoardList() {
 void uGUIRankingBoard::callbackGetBoardList() {
     mRequestFlag = mRequestFlag & 0xFFFFFFFEu;
     requestServer();
+}
+
+bool uGUIRankingBoard::requestGetClanMember() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isBelongClan()) {
+        cNetGameServer* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+        return t0->getClanMemberList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyClanId());
+    } else {
+        return false;
+    }
+}
+
+void uGUIRankingBoard::callbackGetClanMember() {
+    const ClanMemberInfoVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanMemberInfoListRef();
+    const u32 list_num = list.length();
+    u32 my_id = 0;
+    if (my_rank_debug) {
+        my_id = num;
+    } else {
+        my_id = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId();
+    }
+    bool isFindMyId = false;
+    mCharIdList.deleteAll(true);
+    for (u32 i = 0; i < list_num; i++) {
+        if (list[i] != nullptr) {
+            const u32 id = list[i]->m_CharacterListElement.m_BaseInfo.m_unCharacterID;
+            mCharIdList.add(new (16u) CDataCommonU32(id));
+            if (id == my_id) {
+                isFindMyId = true;
+            }
+        }
+    }
+    if (!isFindMyId) {
+        mCharIdList.add(new (16u) CDataCommonU32(my_id));
+    }
+    clearRequest(REQ_FLAG_GET_CLAN_MEMBER);
+    requestServer();
+}
+
+bool uGUIRankingBoard::requestGetDataCharId() {
+    s32 v0_0;
+    if (mList.mListCtrl.getCtrl() == nullptr) {
+        v0_0 = 0;
+    } else {
+        v0_0 = mList.mListCtrl.getCtrl()->getCurrentPos();
+    }
+    bool v1_0;
+    if (static_cast<unsigned int>(v0_0) < mList.mListCtrl.mInfoArray.mLength) {
+        MtObject* t0 = mList.mListCtrl.mInfoArray.mpArray[v0_0];
+        if (t0 != nullptr) {
+            mpMyRankList = nullptr;
+            mpRankList = nullptr;
+            mRank.mListCtrl.clear();
+            cListInfo* pInfo = static_cast<cListInfo*>(t0);
+            v1_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRankingDataCharacterId(pInfo->mBoardId, mCharIdList);
+        } else {
+            v1_0 = false;
+        }
+    } else {
+        v1_0 = false;
+    }
+    return v1_0;
+}
+
+void uGUIRankingBoard::callbackGetDataCharId() {
+    mRequestFlag = mRequestFlag & 0xFFFFFFFBu;
+    requestServer();
+    if (!isCompleteRequest()) {
+        return;
+    }
+    createRank();
 }
 
 bool uGUIRankingBoard::requestGetDataRank() {
@@ -1418,240 +1137,27 @@ void uGUIRankingBoard::callbackGetDataRank() {
     }
 }
 
-bool uGUIRankingBoard::requestGetDataCharId() {
-    s32 v0_0;
-    if (mList.mListCtrl.getCtrl() == nullptr) {
-        v0_0 = 0;
-    } else {
-        v0_0 = mList.mListCtrl.getCtrl()->getCurrentPos();
-    }
-    bool v1_0;
-    if (static_cast<unsigned int>(v0_0) < mList.mListCtrl.mInfoArray.mLength) {
-        MtObject* t0 = mList.mListCtrl.mInfoArray.mpArray[v0_0];
-        if (t0 != nullptr) {
-            mpMyRankList = nullptr;
-            mpRankList = nullptr;
-            mRank.mListCtrl.clear();
-            cListInfo* pInfo = static_cast<cListInfo*>(t0);
-            v1_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getRankingDataCharacterId(pInfo->mBoardId, mCharIdList);
-        } else {
-            v1_0 = false;
-        }
-    } else {
-        v1_0 = false;
-    }
-    return v1_0;
+const MtDTI& uGUIRankingBoard::getDTI() const {
+    return uGUIRankingBoard::DTI;
 }
 
-void uGUIRankingBoard::callbackGetDataCharId() {
-    mRequestFlag = mRequestFlag & 0xFFFFFFFBu;
-    requestServer();
-    if (!isCompleteRequest()) {
-        return;
-    }
-    createRank();
-}
-
-bool uGUIRankingBoard::requestGetClanMember() {
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isBelongClan()) {
-        cNetGameServer* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
-        return t0->getClanMemberList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyClanId());
-    } else {
-        return false;
-    }
-}
-
-__attribute__((weak)) void uGUIRankingBoard::callbackGetClanMember() {
-    DDON_STUB("uGUIRankingBoard::callbackGetClanMember")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIRankingBoard::eventChangeType() {
-    DDON_STUB("uGUIRankingBoard::eventChangeType")
-    /* stub */
-}
-
-void uGUIRankingBoard::eventAdjustTab() {
-    // Approximate from the ELF
-    if (mFlowId != 6) {
-        return;
-    }
-    cHorizontalList* t0 = mpTabCtrl;
-    if (t0 != nullptr) {
-        if (static_cast<unsigned int>(t0->getCurrentPos()) <= 1) {
-            mRank.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t0->getCurrentPos()), true, true);
-            if (mpTabCtrl != nullptr) {
-                if (mpTabCtrl->getCurrentPos() != static_cast<int>(mReqTab)) {
-                    mReqTab = static_cast<u32>(mpTabCtrl->getCurrentPos());
-                    mReqPage = 0;
-                    if (mpPageCtrl != nullptr) {
-                        mpPageCtrl->setCurrentPos(0, false);
-                    }
-                    mRank.mListCtrl.setSliderPos(0.0f, true);
-                    if (mReqTab == 0) {
-                        mRequestFlag = mRequestFlag | 2u;
-                        requestServer();
-                    }
-                }
-            } else {
-                if (mReqTab != 0) {
-                    mReqTab = 0;
-                    mReqPage = 0;
-                    if (mpPageCtrl != nullptr) {
-                        mpPageCtrl->setCurrentPos(0, false);
-                    }
-                    mRank.mListCtrl.setSliderPos(0.0f, true);
-                    if (mReqTab == 0) {
-                        mRequestFlag = mRequestFlag | 2u;
-                        requestServer();
-                    }
-                }
-            }
-        } else {
-            if (mpTabCtrl->getCurrentPos() != static_cast<int>(mReqTab)) {
-                mReqTab = static_cast<u32>(mpTabCtrl->getCurrentPos());
-                mReqPage = 0;
-                if (mpPageCtrl != nullptr) {
-                    mpPageCtrl->setCurrentPos(0, false);
-                }
-                mRank.mListCtrl.setSliderPos(0.0f, true);
-                if (mReqTab == 0) {
-                    mRequestFlag = mRequestFlag | 2u;
-                    requestServer();
-                }
-            }
-        }
-    } else {
-        mRank.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
-        if (mpTabCtrl != nullptr) {
-            if (mpTabCtrl->getCurrentPos() != static_cast<int>(mReqTab)) {
-                mReqTab = static_cast<u32>(mpTabCtrl->getCurrentPos());
-                mReqPage = 0;
-                if (mpPageCtrl != nullptr) {
-                    mpPageCtrl->setCurrentPos(0, false);
-                }
-                mRank.mListCtrl.setSliderPos(0.0f, true);
-                if (mReqTab == 0) {
-                    mRequestFlag = mRequestFlag | 2u;
-                    requestServer();
-                }
-            }
-        } else {
-            if (mReqTab != 0) {
-                mReqTab = 0;
-                mReqPage = 0;
-                if (mpPageCtrl != nullptr) {
-                    mpPageCtrl->setCurrentPos(0, false);
-                }
-                mRank.mListCtrl.setSliderPos(0.0f, true);
-                if (mReqTab == 0) {
-                    mRequestFlag = mRequestFlag | 2u;
-                    requestServer();
-                }
-            }
-        }
-    }
-    setFlowId(5u);
-}
-
-u32 uGUIRankingBoard::evCtrlDecide(cControl::Message* msg) {
-    if (mFlowId != 6) {
-        if (mFlowId != 4) {
-            return 0;
-        } else {
-            s32 v1_0;
-            if (mList.mListCtrl.getCtrl() == nullptr) {
-                v1_0 = 0;
-            } else {
-                v1_0 = mList.mListCtrl.getCtrl()->getCurrentPos();
-            }
-            if (static_cast<unsigned int>(v1_0) >= (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 3864))) {
-                return 0;
-            }
-            unsigned long v3_0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 3880)) + (static_cast<long>(v1_0) * 8)) + 0);
-            if (v3_0 == 0) {
-                return 0;
-            }
-            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_0) + 48)) != 3) {
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v3_0) + 48)) != 5) {
-                    return 0;
-                }
-            }
-            if (mRank.mTotalNum == 0) {
-                return 0;
-            }
-        }
-    }
-    setInputEvent(66u);
-    return 0;
-}
-
-u32 uGUIRankingBoard::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIRankingBoard::evCtrlCancelForce(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-u32 uGUIRankingBoard::evCtrlChangeType(cControl::Message* msg) {
-    setInputEvent(69u);
-    return 0;
-}
-
-u32 uGUIRankingBoard::evCtrlPage(cControl::Message* msg) {
-    setInputEvent(70u);
-    return 0;
-}
-
-MtObject* uGUIRankingBoard::MyDTI::newInstance() const {
-    return new (16u) uGUIRankingBoard;
-}
-
-uGUIRankingBoard::stList::stList() : mpObjPolyMaskBottom(static_cast<cGUIObjPolygon*>(nullptr)), mpObjPolyMaskCenter(static_cast<cGUIObjPolygon*>(nullptr)), mpObjPolyMaskTop(static_cast<cGUIObjPolygon*>(nullptr)), mpObjMsgNotice(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitleSub(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnimFrame(static_cast<cGUIInstAnimation*>(nullptr)) {
-    mPointerPos.x = MtVector2::Zero.x;
-    mPointerPos.y = MtVector2::Zero.y;
-    mListTop = 0.0f;
-    mListOffset = 0.0f;
-}
-
-const MtDTI& uGUIRankingBoard::cListItem::getDTI() const {
-    return uGUIRankingBoard::cListItem::DTI;
-}
-
-MtObject* uGUIRankingBoard::cListItem::MyDTI::newInstance() const {
-    return new (16u) uGUIRankingBoard::cListItem;
-}
-
-uGUIRankingBoard::stRanking::stRanking() {
-    DDON_STUB("uGUIRankingBoard::stRanking::stRanking")
-    /* stub */
-}
-
-const MtDTI& uGUIRankingBoard::cRankingItem::getDTI() const {
-    return uGUIRankingBoard::cRankingItem::DTI;
-}
-
-MtObject* uGUIRankingBoard::cRankingItem::MyDTI::newInstance() const {
-    return new (16u) uGUIRankingBoard::cRankingItem;
-}
-
-const MtDTI& uGUIRankingBoard::cListInfo::getDTI() const {
-    return uGUIRankingBoard::cListInfo::DTI;
-}
-
-MtObject* uGUIRankingBoard::cListInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIRankingBoard::cListInfo;
+uGUIRankingBoard::stRanking::stRanking() : mpInstNull(nullptr), mpInstAnimFrame(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgContentsTitle(nullptr), mpObjMsgPeriod(nullptr), mpObjMsgUpdate(nullptr), mpObjMsgNotice(nullptr), mpObjMsgRank(nullptr), mpObjMsgName(nullptr), mpObjMsgClan(nullptr), mpObjMsgPoint(nullptr), mpObjPolyMaskTop(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr), mPointerPos(MtVector2::Zero), mDispTab(0), mType(0), mTotalNum(0), mListTop(0.0f), mListOffset(0.0f), mQuestId(0), mIsLoadQuestName(false) {
 }
 
 const MtDTI& uGUIRankingBoard::cRankingInfo::getDTI() const {
     return uGUIRankingBoard::cRankingInfo::DTI;
 }
 
-MtObject* uGUIRankingBoard::cRankingInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIRankingBoard::cRankingInfo;
+const MtDTI& uGUIRankingBoard::cRankingItem::getDTI() const {
+    return uGUIRankingBoard::cRankingItem::DTI;
+}
+
+const MtDTI& uGUIRankingBoard::cListInfo::getDTI() const {
+    return uGUIRankingBoard::cListInfo::DTI;
+}
+
+const MtDTI& uGUIRankingBoard::cListItem::getDTI() const {
+    return uGUIRankingBoard::cListItem::DTI;
 }
 
 inline uGUIRankingBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

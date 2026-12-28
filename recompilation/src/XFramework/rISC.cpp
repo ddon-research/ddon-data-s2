@@ -13,11 +13,18 @@
 #define DDON_STUB(name)
 #endif
 
+inline rISC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rISC::MyDTI rISC::DTI("rISC", &::cResource::DTI, 336ul, 0u, 0u);
+
+MtObject* rISC::MyDTI::newInstance() const {
+    return new (16u) rISC;
+}
+
 void rISC::usage() {
 }
 
-const MtDTI& rISC::getDTI() const {
-    return rISC::DTI;
+rISC::~rISC() {
 }
 
 bool rISC::load(MtStream& in) {
@@ -52,19 +59,33 @@ bool rISC::save(MtStream& out) {
     return true;
 }
 
+const MtDTI& rISC::getDTI() const {
+    return rISC::DTI;
+}
+
 MT_CTSTR rISC::getExt() const {
     return "isc";
 }
 
-rISC::~rISC() {
+inline void rISC::init() {
+    // unproven
+    mIscID = 0;
+    mJoint = 0;
+    mEnableBack = false;
+    mCam = MtOBB(MtVector3(100.0f, 100.0f, 100.0f), MtMatrix::Identity);
+    mJointInvMat = MtMatrix::Identity;
+    for (u32 i = 0; i < 16; i++) {
+        mClusterDisp[i] = 0xffffffff;
+    }
 }
 
-inline rISC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+inline void* rISC::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::rISC::DTI.::MtDTI::getID());
+}
 
-rISC::MyDTI rISC::DTI("rISC", &::cResource::DTI, 336ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* rISC::MyDTI::newInstance() const {
-    DDON_STUB("rISC::MyDTI::newInstance")
-    return nullptr;
+inline rISC::rISC() {
+    setAttribute(ATTR_NATIVE);
+    init();
 }
 

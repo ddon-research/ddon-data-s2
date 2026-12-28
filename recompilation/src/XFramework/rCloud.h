@@ -147,6 +147,63 @@ inline void* rCloud::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rCloud::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rCloud::DTI);
+}
+
+inline f32 rCloud::getAspectRatio(u32 index) const {
+    return mAspectRatio[index];
+}
+
+inline u8 rCloud::getAttribute() const {
+    return mAttribute;
+}
+
+inline MtVector3 rCloud::getGeneratePoint(u32 index) const {
+    return mGeneratePoint[index];
+}
+
+inline f32 rCloud::getGenerateSize(u32 index) const {
+    return mGenerateSize[index];
+}
+
+inline MtVector3 rCloud::getGenerateVelocity(u32 index) const {
+    return mGenerateVelocity[index];
+}
+
+inline u8 rCloud::getParticleNum() const {
+    return mParticleNum;
+}
+
+inline f32 rCloud::getPointFluctuation() const {
+    return mPointFluctuation;
+}
+
+inline s16 rCloud::getRandomSeed() const {
+    return mRandomSeed;
+}
+
+inline f32 rCloud::getSizeFluctuation() const {
+    return mSizeFluctuation;
+}
+
+inline const u16* rCloud::getTexcoord(u32 index) const {
+    return &mTexcoord[index * 4];
+}
+
+inline f32 rCloud::getVelocityFluctuation() const {
+    return mVelocityFluctuation;
+}
+
+inline u16 rCloud::getWaitTime(u32 index) const {
+    return mWaitTime[index];
+}
+
+inline u16 rCloud::getWaitTimeFluctuation() const {
+    return mWaitTimeFluctuation;
+}
+
 inline void rCloud::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rCloud::DTI)->memFree(p_addr);
 }

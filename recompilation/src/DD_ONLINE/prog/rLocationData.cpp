@@ -17,65 +17,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rLocationData::getDTI() const {
-    return rLocationData::DTI;
-}
-
-rLocationData::~rLocationData() {
-    unsigned int i3 = 0;
-    if (mArrayNum != 0) {
-        do {
-            mpArray[i3].~Data();
-            i3 += 1u;
-        } while (i3 < mArrayNum);
-    }
-    MtMemoryAllocator::getAllocator(rLocationData::DTI)->memFree(static_cast<void*>(mpArray));
-    mpArray = nullptr;
-    mArrayNum = 0;
-}
-
-MT_CTSTR rLocationData::getExt() const {
-    return "lcd";
-}
-
-MT_CTSTR rLocationData::getName() const {
-    return "rLocationData";
-}
-
-bool rLocationData::load(MtStream& in) {
-    MtDataReader r(in, 4096u);
-    if (r.readU32() != 0x64636c) {
-        return false;
-    }
-    u32 ver = r.readU32();
-    if (ver != 16) {
-        return false;
-    }
-    const u32 nArray = r.readU32();
-    void* pArray = MtMemoryAllocator::getAllocator(rLocationData::DTI)->memAlloc(nArray * sizeof(Data), 16);
-    for (u32 i = 0; i < nArray; i++) {
-        Data* pData = new (&static_cast<Data*>(pArray)[i]) Data;
-        pData->load(r);
-    }
-    this->mpArray = static_cast<Data*>(pArray);
-    this->mArrayNum = nArray;
-    return true;
-}
-
-rLocationData::Data* rLocationData::getData(u32 index) const {
-    return &mpArray[index];
-}
-
-u32 rLocationData::getDataNum() const {
-    return mArrayNum;
-}
-
-MtObject* rLocationData::MyDTI::newInstance() const {
-    return new (16u) rLocationData;
-}
-
-const MtDTI& rLocationData::Data::getDTI() const {
-    return rLocationData::Data::DTI;
+MtObject* rLocationData::Data::MyDTI::newInstance() const {
+    return new (16u) rLocationData::Data;
 }
 
 void rLocationData::Data::createProperty(MtPropertyList& s) {
@@ -131,8 +74,65 @@ bool rLocationData::Data::hitcheck(MtVector3& pl_pos) {
     return !(__builtin_sqrtf((((pl_pos.x - frame56.x) * (pl_pos.x - frame56.x)) + ((pl_pos.y - frame56.y) * (pl_pos.y - frame56.y))) + ((pl_pos.z - frame56.z) * (pl_pos.z - frame56.z))) > mRadius);
 }
 
-MtObject* rLocationData::Data::MyDTI::newInstance() const {
-    return new (16u) rLocationData::Data;
+MtObject* rLocationData::MyDTI::newInstance() const {
+    return new (16u) rLocationData;
+}
+
+rLocationData::~rLocationData() {
+    unsigned int i3 = 0;
+    if (mArrayNum != 0) {
+        do {
+            mpArray[i3].~Data();
+            i3 += 1u;
+        } while (i3 < mArrayNum);
+    }
+    MtMemoryAllocator::getAllocator(rLocationData::DTI)->memFree(static_cast<void*>(mpArray));
+    mpArray = nullptr;
+    mArrayNum = 0;
+}
+
+bool rLocationData::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    if (r.readU32() != 0x64636c) {
+        return false;
+    }
+    u32 ver = r.readU32();
+    if (ver != 16) {
+        return false;
+    }
+    const u32 nArray = r.readU32();
+    void* pArray = MtMemoryAllocator::getAllocator(rLocationData::DTI)->memAlloc(nArray * sizeof(Data), 16);
+    for (u32 i = 0; i < nArray; i++) {
+        Data* pData = new (&static_cast<Data*>(pArray)[i]) Data;
+        pData->load(r);
+    }
+    this->mpArray = static_cast<Data*>(pArray);
+    this->mArrayNum = nArray;
+    return true;
+}
+
+const MtDTI& rLocationData::Data::getDTI() const {
+    return rLocationData::Data::DTI;
+}
+
+const MtDTI& rLocationData::getDTI() const {
+    return rLocationData::DTI;
+}
+
+MT_CTSTR rLocationData::getExt() const {
+    return "lcd";
+}
+
+MT_CTSTR rLocationData::getName() const {
+    return "rLocationData";
+}
+
+rLocationData::Data* rLocationData::getData(u32 index) const {
+    return &mpArray[index];
+}
+
+u32 rLocationData::getDataNum() const {
+    return mArrayNum;
 }
 
 inline rLocationData::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

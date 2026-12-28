@@ -29,11 +29,15 @@ static const f32 FrustumVertices[4][4] = {
     {0x1p+0f, 0x1p+0f, 0x0p+0f, 0x1p+0f},
 };
 
-void uAdhesion::usage() {
+inline uAdhesion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uAdhesion::MyDTI uAdhesion::DTI("uAdhesion", &::cUnit::DTI, 168ul, 0u, 0u);
+
+MtObject* uAdhesion::MyDTI::newInstance() const {
+    return new (16u) uAdhesion;
 }
 
-const MtDTI& uAdhesion::getDTI() const {
-    return uAdhesion::DTI;
+void uAdhesion::usage() {
 }
 
 uAdhesion::uAdhesion() {
@@ -82,6 +86,11 @@ MtUI* uAdhesion::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
+__attribute__((weak)) void uAdhesion::drawTriangleProjection(cDraw* pdraw, s32 Transparency) {
+    DDON_STUB("uAdhesion::drawTriangleProjection")
+    /* stub */
+}
+
 void uAdhesion::draw(cDraw* pdraw) {
     if (mpAdhesionTriangleList == nullptr) {
         return;
@@ -89,24 +98,140 @@ void uAdhesion::draw(cDraw* pdraw) {
     drawTriangleProjection(pdraw, 256);
 }
 
-__attribute__((weak)) void uAdhesion::drawTriangleProjection(cDraw* pdraw, s32 Transparency) {
-    DDON_STUB("uAdhesion::drawTriangleProjection")
-    /* stub */
+bool uAdhesion::setAdhesionNumber(u32 ai_num, u32 at_num) {
+    memFree(mpAdhesionInfoArray);
+    memFree(mpAdhesionInfoStack);
+    memFree(mpAdhesionTriangleNodeArray);
+    memFree(mpAdhesionTriangleStack);
+    mAdhesionNumber = 0;
+    mAdhesionTriangleNumber = 0;
+    mpAdhesionInfoStack = nullptr;
+    mpAdhesionInfoArray = nullptr;
+    mpAdhesionTriangleStack = nullptr;
+    mpAdhesionTriangleNodeArray = nullptr;
+    if (ai_num != 0) {
+        mpAdhesionInfoArray = static_cast<ADHESION_INFO*>(memAlloc(static_cast<u32>(sizeof(ADHESION_INFO) * ai_num)));
+        mpAdhesionInfoStack = static_cast<ADHESION_INFO**>(memAlloc(static_cast<u32>(sizeof(ADHESION_INFO*) * ai_num)));
+        if ((mpAdhesionInfoArray == nullptr) || (mpAdhesionInfoStack == nullptr)) {
+            memFree(mpAdhesionInfoArray);
+            memFree(mpAdhesionInfoStack);
+            memFree(mpAdhesionTriangleNodeArray);
+            memFree(mpAdhesionTriangleStack);
+            mAdhesionNumber = 0;
+            mAdhesionTriangleNumber = 0;
+            mpAdhesionInfoStack = nullptr;
+            mpAdhesionInfoArray = nullptr;
+            mpAdhesionTriangleStack = nullptr;
+            mpAdhesionTriangleNodeArray = nullptr;
+            return false;
+        }
+        mpAdhesionInfoStackPtr = mpAdhesionInfoStack;
+        mAdhesionNumber = ai_num;
+        for (u32 i = 0; i < ai_num; ++i) {
+            *mpAdhesionInfoStackPtr++ = &mpAdhesionInfoArray[i];
+        }
+    }
+    if (at_num != 0) {
+        mpAdhesionTriangleNodeArray = static_cast<ADHESION_NODE*>(memAlloc(static_cast<u32>(sizeof(ADHESION_NODE) * at_num)));
+        mpAdhesionTriangleStack = static_cast<ADHESION_NODE**>(memAlloc(static_cast<u32>(sizeof(ADHESION_NODE*) * at_num)));
+        if ((mpAdhesionTriangleNodeArray == nullptr) || (mpAdhesionTriangleStack == nullptr)) {
+            memFree(mpAdhesionInfoArray);
+            memFree(mpAdhesionInfoStack);
+            memFree(mpAdhesionTriangleNodeArray);
+            memFree(mpAdhesionTriangleStack);
+            mAdhesionNumber = 0;
+            mAdhesionTriangleNumber = 0;
+            mpAdhesionInfoStack = nullptr;
+            mpAdhesionInfoArray = nullptr;
+            mpAdhesionTriangleStack = nullptr;
+            mpAdhesionTriangleNodeArray = nullptr;
+            return false;
+        }
+        mpAdhesionTriangleStackPtr = mpAdhesionTriangleStack;
+        mAdhesionTriangleNumber = at_num;
+        for (u32 i = 0; i < at_num; ++i) {
+            *mpAdhesionTriangleStackPtr++ = &mpAdhesionTriangleNodeArray[i];
+        }
+    }
+    return true;
 }
 
-__attribute__((weak)) bool uAdhesion::setAdhesionNumber(u32 ai_num, u32 at_num) {
-    DDON_STUB("uAdhesion::setAdhesionNumber")
-    return {};
+u32 uAdhesion::addAdhesionInfo() {
+    if (mpAdhesionInfoArray == nullptr) {
+        return 0xffffffff;
+    }
+    ADHESION_INFO* ai = popAdhesionInfo();
+    if (ai == nullptr) {
+        return 0xffffffff;
+    }
+    ai->texture = ai->ntexture = ai->mtexture = nullptr;
+    ai->col = MtColor::White;
+    ai->uv_lt = MtFloat2(0.0f, 0.0f);
+    ai->uv_rb = MtFloat2(1.0f, 1.0f);
+    ai->envmap_intensity = 0.0f;
+    ai->envmap_factor = 1;
+    ai->specular_pow = 16;
+    ai->fresnel_scale = 0.0f;
+    ai->fresnel_bias = 0.0f;
+    ai->fresnel_exponent = 5.0f;
+    ai->light_group = 0xffffffff;
+    ai->sbc_handle = 0xffffffff;
+    ai->parts_id = 0xffffffff;
+    ai->prim_volume = 0;
+    ai->prim_intensity = 256;
+    ai->prim_zofs = 0;
+    ai->prim_material = 0x8000000020;
+    ai->uvclamp = 0;
+    ai->uvclamp_range = MtVector4(0.0f, 0.0f, 1.0f, 1.0f);
+    ai->binormal_flag = 0;
+    ai->tangent_flag = 0;
+    return ai - mpAdhesionInfoArray;
 }
 
-__attribute__((weak)) u32 uAdhesion::addAdhesionInfo() {
-    DDON_STUB("uAdhesion::addAdhesionInfo")
-    return {};
-}
-
-__attribute__((weak)) u32 uAdhesion::addAdhesionTriangle(u32 info_id) {
-    DDON_STUB("uAdhesion::addAdhesionTriangle")
-    return {};
+u32 uAdhesion::addAdhesionTriangle(u32 info_id) {
+    if (mpAdhesionTriangleNodeArray == nullptr) {
+        return 0xffffffff;
+    }
+    ADHESION_INFO* ai = &mpAdhesionInfoArray[info_id];
+    ADHESION_NODE* at_node = *--mpAdhesionTriangleStackPtr;
+    if (mpAdhesionTriangleStackPtr < mpAdhesionTriangleStack) {
+        mpAdhesionTriangleStackPtr = mpAdhesionTriangleStack;
+        return 0xffffffff;
+    }
+    if (mpAdhesionTriangleList == nullptr) {
+        at_node->next = nullptr;
+        at_node->previous = nullptr;
+        mpAdhesionTriangleList = at_node;
+    } else {
+        ADHESION_NODE* t_node = findAdhesionNodeWithTexture(ai->texture, mpAdhesionTriangleList);
+        if (t_node != nullptr) {
+            ADHESION_NODE* i_node = findAdhesionNodeWithInfo(ai, t_node);
+            if (i_node == nullptr) {
+                at_node->next = t_node;
+                at_node->previous = t_node->previous;
+                if (t_node->previous != nullptr) {
+                    t_node->previous->next = at_node;
+                } else {
+                    mpAdhesionTriangleList = at_node;
+                }
+                t_node->previous = at_node;
+            } else {
+                at_node->previous = i_node;
+                at_node->next = i_node->next;
+                if (i_node->next != nullptr) {
+                    i_node->next->previous = at_node;
+                }
+                i_node->next = at_node;
+            }
+        } else {
+            at_node->next = mpAdhesionTriangleList;
+            at_node->previous = nullptr;
+            mpAdhesionTriangleList->previous = at_node;
+            mpAdhesionTriangleList = at_node;
+        }
+    }
+    at_node->adhesion_info = ai;
+    return at_node - mpAdhesionTriangleNodeArray;
 }
 
 __attribute__((weak)) bool uAdhesion::addAdhesionOptimizedTriangle(u32 info_id, const MtMatrix& view_proj, const MtVector3* vertices, const MtVector3& normal, f32 bias) {
@@ -114,9 +239,31 @@ __attribute__((weak)) bool uAdhesion::addAdhesionOptimizedTriangle(u32 info_id, 
     return {};
 }
 
-__attribute__((weak)) void uAdhesion::setAdhesionProjection(u32 id, const MtMatrix& view_proj, const MtVector3& dir) {
-    DDON_STUB("uAdhesion::setAdhesionProjection")
-    /* stub */
+void uAdhesion::removeAllAdhesion() {
+    removeAllAdhesionTriangle();
+    if (mpAdhesionInfoArray != nullptr) {
+        mpAdhesionInfoStackPtr = mpAdhesionInfoStack;
+        for (u32 i = 0; i < mAdhesionNumber; i++) {
+            pushAdhesionInfo(&mpAdhesionInfoArray[i]);
+        }
+    }
+}
+
+void uAdhesion::setAdhesionProjection(u32 id, const MtMatrix& view_proj, const MtVector3& dir) {
+    MtMatrix reverse = MtMatrix::Identity;
+    reverse.m[0].x = 0.5f;
+    reverse.m[1].y = -0.5f;
+    reverse.m[3].x = 0.5f;
+    reverse.m[3].y = 0.5f;
+    MtMatrix mat = view_proj * reverse;
+    
+    ADHESION_INFO* ai = &mpAdhesionInfoArray[id];
+    ai->projection = mat;
+    ai->dir = -dir.normalize();
+    
+    MtVector4 tangent = MtVector3(1.0f, 0.0f, 0.0f).transform(view_proj);
+    tangent *= 1.0f / tangent.w;
+    ai->tangent = tangent;
 }
 
 void uAdhesion::setAdhesionUVRect(u32 id, const MtFloat2& lt, const MtFloat2& rb) {
@@ -143,10 +290,9 @@ void uAdhesion::setAdhesionNormal(u32 id, u32 binormal_flag, u32 tangent_flag) {
 }
 
 void uAdhesion::setAdhesionSpecular(u32 id, f32 i, u32 ef, f32 p, f32 fresnel_scale, f32 fresnel_bias, f32 fresnel_exponent) {
-    // Approximate from the ELF
     mpAdhesionInfoArray[id].envmap_intensity = i;
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mpAdhesionInfoArray[id]) + 172) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mpAdhesionInfoArray[id]) + 172)) & 0xFFFFFFF0u) | ((ef <= 3u) ? (ef & 15u) : 3u);
-    mpAdhesionInfoArray[id].specular_pow = static_cast<unsigned int>(static_cast<long>(p));
+    mpAdhesionInfoArray[id].envmap_factor = ef <= 3 ? ef : 3;
+    mpAdhesionInfoArray[id].specular_pow = static_cast<u32>(p);
     mpAdhesionInfoArray[id].fresnel_scale = fresnel_scale;
     mpAdhesionInfoArray[id].fresnel_bias = fresnel_bias;
     mpAdhesionInfoArray[id].fresnel_exponent = fresnel_exponent;
@@ -168,67 +314,84 @@ void uAdhesion::setAdhesionPrimZofs(u32 id, s32 zofs) {
     mpAdhesionInfoArray[id].prim_zofs = zofs;
 }
 
-void uAdhesion::removeAllAdhesion() {
-    // Approximate from the ELF
-    if (mpAdhesionTriangleNodeArray != nullptr) {
-        mpAdhesionTriangleStackPtr = mpAdhesionTriangleStack;
-        if (mAdhesionTriangleNumber != 0) {
-            mpAdhesionTriangleStackPtr = &mpAdhesionTriangleStack[1];
-            *mpAdhesionTriangleStack = mpAdhesionTriangleNodeArray;
-            if (mAdhesionTriangleNumber > 1u) {
-                u32 v0_0 = mAdhesionTriangleNumber - 1u;
-                for (unsigned int i0_1 = 112;;) {
-                    ADHESION_NODE* * t0 = mpAdhesionTriangleStackPtr;
-                    mpAdhesionTriangleStackPtr = &t0[1];
-                    *t0 = reinterpret_cast<ADHESION_NODE*>(reinterpret_cast<char*>(mpAdhesionTriangleNodeArray) + i0_1);
-                    if ((v0_0 - 1u) != 0) {
-                        v0_0 += 0xFFFFFFFFu;
-                        i0_1 = i0_1 + 112u;
-                    } else {
-                        break;
-                    }
-                }
-            }
-        }
-        mpAdhesionTriangleList = nullptr;
+MtVector3 uAdhesion::computeActualPositionWithRotation(const MtVector4& dest_eq, const MtVector4& src_eq, const MtVector3& src_position) {
+    MtVector3 n0 = MtVector3(src_eq).normalize();
+    MtVector3 n1 = MtVector3(dest_eq).normalize();
+    f32 cos_theta = n0.innerProduct(n1);
+    if (cos_theta > 0.9999f || cos_theta < -0.9999f) {
+        return src_position;
     }
-    if (mpAdhesionInfoArray != nullptr) {
-        mpAdhesionInfoStackPtr = mpAdhesionInfoStack;
-        u32 v3_4 = mAdhesionNumber;
-        if (v3_4 != 0) {
-            ADHESION_INFO* * v3_0 = mpAdhesionInfoStack;
-            unsigned int i3_1 = 0;
-            ADHESION_INFO* v3_2 = mpAdhesionInfoArray;
-            for (unsigned int i3_5 = 0;;) {
-                mpAdhesionInfoStackPtr = &v3_0[1];
-                *v3_0 = reinterpret_cast<ADHESION_INFO*>(reinterpret_cast<char*>(v3_2) + i3_5);
-                if ((i3_1 + 1u) >= v3_4) {
-                    break;
-                } else {
-                    v3_0 = mpAdhesionInfoStackPtr;
-                    i3_1 += 1u;
-                    v3_2 = mpAdhesionInfoArray;
-                    i3_5 = i3_5 + 208u;
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) MtVector3 uAdhesion::computeActualPositionWithRotation(const MtVector4& dest_eq, const MtVector4& src_eq, const MtVector3& src_position) {
-    DDON_STUB("uAdhesion::computeActualPositionWithRotation")
-    __builtin_unreachable();
+    f32 theta = acosf(cos_theta);
+    MtVector3 axis = n0.outerProduct(n1);
+    MtVector3 l = n0.outerProduct(axis);
+    f32 t = -(n1.innerProduct(src_position) + dest_eq.w) / n1.innerProduct(l);
+    MtVector3 point = src_position + l * t;
+    MtMatrix mat;
+    mat.setRotateAxis(axis, theta);
+    MtVector3 pos = src_position - point;
+    pos = MtVector3(pos.transform(mat));
+    pos += point;
+    return pos;
 }
 
 void uAdhesion::setLightGroup(u32 g) {
     mLightGroup = g;
 }
 
-inline uAdhesion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uAdhesion::getDTI() const {
+    return uAdhesion::DTI;
+}
 
-uAdhesion::MyDTI uAdhesion::DTI("uAdhesion", &::cUnit::DTI, 168ul, 0u, 0u);
+inline uAdhesion::ADHESION_NODE* uAdhesion::findAdhesionNodeWithInfo(const uAdhesion::ADHESION_INFO* ai, uAdhesion::ADHESION_NODE* start_node) const {
+    ADHESION_NODE* c_node = start_node;
+    ADHESION_NODE* r_node = nullptr;
+    while (c_node != nullptr) {
+        if (c_node->adhesion_info > ai) {
+            break;
+        }
+        r_node = c_node;
+        if (c_node->adhesion_info == ai) {
+            break;
+        }
+        c_node = c_node->next;
+    }
+    return r_node;
+}
 
-MtObject* uAdhesion::MyDTI::newInstance() const {
-    return new (16u) uAdhesion;
+inline uAdhesion::ADHESION_NODE* uAdhesion::findAdhesionNodeWithTexture(const rTexture* tex, uAdhesion::ADHESION_NODE* start_node) const {
+    ADHESION_NODE* c_node = start_node;
+    ADHESION_NODE* r_node = nullptr;
+    while (c_node != nullptr) {
+        if (c_node->adhesion_info->texture > tex) {
+            break;
+        }
+        r_node = c_node;
+        if (c_node->adhesion_info->texture == tex) {
+            break;
+        }
+        c_node = c_node->next;
+    }
+    return r_node;
+}
+
+inline uAdhesion::ADHESION_INFO* uAdhesion::popAdhesionInfo() {
+    if (mpAdhesionInfoStackPtr > mpAdhesionInfoStack) {
+        return *--mpAdhesionInfoStackPtr;
+    }
+    return nullptr;
+}
+
+inline void uAdhesion::pushAdhesionInfo(uAdhesion::ADHESION_INFO* ai) {
+    *mpAdhesionInfoStackPtr++ = ai;
+}
+
+inline void uAdhesion::removeAllAdhesionTriangle() {
+    if (mpAdhesionTriangleNodeArray != nullptr) {
+        mpAdhesionTriangleStackPtr = mpAdhesionTriangleStack;
+        for (u32 i = 0; i < mAdhesionTriangleNumber; i++) {
+            *mpAdhesionTriangleStackPtr++ = &mpAdhesionTriangleNodeArray[i];
+        }
+        mpAdhesionTriangleList = nullptr;
+    }
 }
 

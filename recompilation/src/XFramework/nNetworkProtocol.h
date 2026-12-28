@@ -450,6 +450,16 @@ inline MtAllocator* nNetwork::ProtocolBroadcast::getAllocator() {
     return MtMemoryAllocator::getAllocator(DTI);
 }
 
+inline MtAllocator* nNetwork::ProtocolMinimum::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::ProtocolMinimum::DTI);
+}
+
+inline void nNetwork::ProtocolMinimum::Buffer::clear() {
+    // unproven
+    mLength = 0;
+}
+
 inline nNetwork::ProtocolStandard::Buffer::Buffer() {
     // unproven
     mFatal = false;

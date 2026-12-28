@@ -168,6 +168,19 @@ inline cUIResource::cUIResource() {
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rTexture.h"
 
+inline s32 cTexturePNG::getId() {
+    return this->mId;
+}
+
+inline rTexturePNG* cTexturePNG::getTexture() {
+    return this->mpTex;
+}
+
+inline void cTexturePNG::setURL(MT_CTSTR url, s32 id) {
+    this->mURL = url;
+    this->mId = id;
+}
+
 inline MtAllocator* cTexturePNG::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTexturePNG::DTI);
 }

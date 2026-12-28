@@ -26,6 +26,7 @@ class cQuestTask;
 namespace nLayout { class cGameDataCache; }
 namespace nSessionManager { class cNetSessionManager; }
 class sEventManager;
+class sGUIExt;
 class sTalkManager;
 class uCharacterEdit;
 class uCharacterSelect;
@@ -58,6 +59,7 @@ class sFlag : public cSystem
     friend class nLayout::cGameDataCache;
     friend class nSessionManager::cNetSessionManager;
     friend class sEventManager;
+    friend class sGUIExt;
     friend class sTalkManager;
     friend class uCharacterEdit;
     friend class uCharacterSelect;
@@ -196,6 +198,18 @@ inline sFlag* sFlag::getInstance() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+template <unsigned int BIT_NUM>
+void sFlag::setFlagNoSync(nDDOUtility::cBitSet<BIT_NUM>& Flag, u32 FlagNo, bool Set) {
+    if (FlagNo >= BIT_NUM) {
+        return;
+    }
+    if (Set) {
+        Flag.set(FlagNo);
+    } else {
+        Flag.off(FlagNo);
+    }
+}
+
 inline bool sFlag::chkFlag_DemoCtrl(s32 FlagNo) {
     return mDemoCtrlFlag.check(FlagNo);
 }
@@ -218,6 +232,7 @@ inline bool sFlag::chkFlag_Status(s32 FlagNo) {
 }
 
 inline bool sFlag::chkFlag_SystemFix(s32 FlagNo) {
+    // unproven
     return mSystemFixFlag.check(FlagNo);
 }
 

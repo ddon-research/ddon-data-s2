@@ -690,6 +690,13 @@ void cControl::setMessageEvent(u32(T::*ptr)(cControl::Message*), nGUIExt::MSG_RE
     mAutoDispatch = true;
 }
 
+template <typename T>
+void cControl::setMessageEventOOMT(u32(T::*ptr)(cControl::Message*), nGUIExt::MSG_REASON mr, void* pData) {
+    messageEventOOMT[mr] = static_cast<u32(MtObject::*)(Message*)>(ptr);
+    mpMessageEventDataOOMT[mr] = pData;
+    mAutoDispatch = true;
+}
+
 inline void cControl::clrCtrlF(u32 uFlag) {
     mCtrlF &= ~uFlag;
 }
@@ -698,8 +705,25 @@ inline void cControl::clrMouseTouchListFlg(u32 uIdx, u32 uFlag) {
     mMouseExec.mMTI[uIdx]->mFlg &= ~uFlag;
 }
 
+inline cControl::Message* cControl::dispatchMessage() {
+    while (mQueueReadIndex != mQueueWriteIndex) {
+        Message* pmsg = &mMessageQueue[mQueueReadIndex];
+        mQueueReadIndex++;
+        mQueueReadIndex &= 7;
+        if (pmsg->reason >= nGUIExt::BTN_START && pmsg->reason < nGUIExt::MESSAGE_REASON_MAX) {
+            return pmsg;
+        }
+    }
+    return nullptr;
+}
+
 inline u32 cControl::getCurrentTag() const {
     return mTags != nullptr ? mTags[mCurrentPos] : mCurrentPos;
+}
+
+inline cControl* cControl::getNext() {
+    // unproven
+    return mpNext;
 }
 
 inline bool cControl::isBottomLimit() {
@@ -715,8 +739,39 @@ inline bool cControl::isDiifPos() {
     return mOldPos != mCurrentPos;
 }
 
+inline bool cControl::isSetKeyInfo(nGUIExt::MSG_REASON Reason) {
+    return (mReserveAddKey & (1 << Reason)) != 0;
+}
+
 inline bool cControl::isSetKeyInfo() {
     return mReserveAddKey != 0;
+}
+
+inline bool cControl::isTrgLoop() {
+    return mEnableTrgLoop;
+}
+
+inline void cControl::moveChild() {
+    cControl* pchild = mpChild;
+    while (pchild != nullptr) {
+        moveChildCore(pchild);
+        pchild = pchild->getNext();
+    }
+}
+
+inline void cControl::moveChildCore(cControl* pChild) {
+    if (mCurrentPos != mOldPos) {
+        if (pChild->getBindPos() != -1) {
+            if (mCurrentPos - pChild->getBindPos() == 0) {
+                pChild->setFocus(true);
+            } else if (abs(mCurrentPos - pChild->getBindPos()) == 1) {
+                if (pChild->getFocus()) {
+                    pChild->setFocus(false);
+                }
+            }
+        }
+    }
+    pChild->execute();
 }
 
 inline void cControl::orCtrlF(u32 uFlag) {
@@ -745,8 +800,26 @@ inline void cControl::setCtrlF(u32 uFlag) {
     mCtrlF = uFlag;
 }
 
+inline void cControl::setMouseTouchListFlg(u32 uIdx, u32 uFlag) {
+    if (uIdx < mMouseExec.mMTI.length()) {
+        mMouseExec.mMTI[uIdx]->mFlg = uFlag;
+    }
+}
+
+inline void cControl::setName(MT_CTSTR name) {
+    mName = name;
+}
+
 inline void cControl::setParent(uGUIBase* parent) {
     mpParentGUI = parent;
+}
+
+inline void cControl::setSpdUpAddAdd(s32 sValue) {
+    mSpdUpAddAdd = sValue;
+}
+
+inline void cControl::setSpdUpAddMax(s32 sValue) {
+    mSpdUpAddMax = sValue;
 }
 
 inline bool cControl::setkeyinfo(nGUIExt::MSG_REASON Reason, u32 Keyon) {

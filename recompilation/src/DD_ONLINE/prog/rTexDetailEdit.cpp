@@ -15,8 +15,34 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rTexDetailEdit::getDTI() const {
-    return rTexDetailEdit::DTI;
+MtObject* rTexDetailEdit::DetailParam::MyDTI::newInstance() const {
+    return new (16u) rTexDetailEdit::DetailParam;
+}
+
+MtObject* rTexDetailEdit::MyDTI::newInstance() const {
+    return new (16u) rTexDetailEdit;
+}
+
+void rTexDetailEdit::DetailParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mPath", reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::getPath), reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::setPath), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mForm", reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::getForm), reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::setForm), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mType", reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::getType), reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::setType), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+void rTexDetailEdit::DetailParam::setPath(const MtString& n) {
+    mPath = n;
+}
+
+static auto ddon_emit_0x01ab6120 __attribute__((used)) = &rTexDetailEdit::DetailParam::getForm;
+
+static auto ddon_emit_0x01ab6130 __attribute__((used)) = &rTexDetailEdit::DetailParam::setForm;
+
+static auto ddon_emit_0x01ab6140 __attribute__((used)) = &rTexDetailEdit::DetailParam::getType;
+
+static auto ddon_emit_0x01ab6150 __attribute__((used)) = &rTexDetailEdit::DetailParam::setType;
+
+MtUI* rTexDetailEdit::DetailParam::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 rTexDetailEdit::~rTexDetailEdit() {
@@ -45,15 +71,6 @@ rTexDetailEdit::~rTexDetailEdit() {
     mEditList.mpArray = nullptr;
     mEditList.mBufsiz = 0;
     mEditList.mLength = 0;
-}
-
-void rTexDetailEdit::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mEditList", static_cast<MtObject*>(&mEditList), 0u, 0u);
-}
-
-MtUI* rTexDetailEdit::createUI(MtProperty& prop) {
-    return this->cResource::createUI(prop);
 }
 
 bool rTexDetailEdit::create() {
@@ -89,18 +106,23 @@ void rTexDetailEdit::clear() {
     mEditList.mLength = 0;
 }
 
-bool rTexDetailEdit::load(MtStream& in) {
-    MtSerializer sz(65536);
-    return sz.deserializeBinary(in, static_cast<u16>(6), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
-}
-
 bool rTexDetailEdit::save(MtStream& out) {
     MtSerializer sz(65536);
     return sz.serializeBinary(out, static_cast<u16>(6), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rTexDetailEdit::DTI));
 }
 
-MT_CTSTR rTexDetailEdit::getExt() const {
-    return "tde";
+bool rTexDetailEdit::load(MtStream& in) {
+    MtSerializer sz(65536);
+    return sz.deserializeBinary(in, static_cast<u16>(6), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
+}
+
+void rTexDetailEdit::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mEditList", static_cast<MtObject*>(&mEditList), 0u, 0u);
+}
+
+MtUI* rTexDetailEdit::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
 }
 
 rTexDetailEdit::DetailParam* rTexDetailEdit::getEditWork(u32 idx) {
@@ -111,42 +133,16 @@ rTexDetailEdit::DetailParam* rTexDetailEdit::getEditWork(u32 idx) {
     }
 }
 
-MtObject* rTexDetailEdit::MyDTI::newInstance() const {
-    return new (16u) rTexDetailEdit;
-}
-
 const MtDTI& rTexDetailEdit::DetailParam::getDTI() const {
     return rTexDetailEdit::DetailParam::DTI;
 }
 
-void rTexDetailEdit::DetailParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mPath", reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::getPath), reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::setPath), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mForm", reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::getForm), reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::setForm), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mType", reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::getType), reinterpret_cast<MT_MFUNC>(&::rTexDetailEdit::DetailParam::setType), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+const MtDTI& rTexDetailEdit::getDTI() const {
+    return rTexDetailEdit::DTI;
 }
 
-MtUI* rTexDetailEdit::DetailParam::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MT_CTSTR rTexDetailEdit::DetailParam::getPath() {
-    return mPath.ptr();
-}
-
-void rTexDetailEdit::DetailParam::setPath(const MtString& n) {
-    mPath = n;
-}
-
-static auto ddon_emit_0x01ab6120 __attribute__((used)) = &rTexDetailEdit::DetailParam::getForm;
-
-static auto ddon_emit_0x01ab6130 __attribute__((used)) = &rTexDetailEdit::DetailParam::setForm;
-
-static auto ddon_emit_0x01ab6140 __attribute__((used)) = &rTexDetailEdit::DetailParam::getType;
-
-static auto ddon_emit_0x01ab6150 __attribute__((used)) = &rTexDetailEdit::DetailParam::setType;
-
-MtObject* rTexDetailEdit::DetailParam::MyDTI::newInstance() const {
-    return new (16u) rTexDetailEdit::DetailParam;
+MT_CTSTR rTexDetailEdit::getExt() const {
+    return "tde";
 }
 
 inline rTexDetailEdit::DetailParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

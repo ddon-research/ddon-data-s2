@@ -133,6 +133,18 @@ inline uGUIPopPartyMember::uGUIPopPartyMember() : uGUIsMenuBase(0, false), mpGUI
     setArcTag(rArchiveListArray::convTagId("uGUIPopPartyMember"), 0, false);
 }
 
+inline void uGUIPopPartyMember::updatePointerPos() {
+    for (u32 i = 0; i < mRefrenceUIArray.size(); i++) {
+        uGUIBase::cReferenceUIBase* pRef = mRefrenceUIArray[i];
+        if (pRef) {
+            if (pRef->isFocus()) {
+                setPointerPosReq(pRef->getPointerPos());
+                break;
+            }
+        }
+    }
+}
+
 inline void uGUIPopPartyMember::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopPartyMember::DTI)->memFree(p_addr);
 }

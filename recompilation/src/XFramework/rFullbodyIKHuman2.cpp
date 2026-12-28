@@ -15,11 +15,26 @@
 #define DDON_STUB(name)
 #endif
 
-void rFullbodyIKHuman2::usage() {
+MtObject* rFullbodyIKHuman2::JointAssign::MyDTI::newInstance() const {
+    return new (16u) rFullbodyIKHuman2::JointAssign;
 }
 
-const MtDTI& rFullbodyIKHuman2::getDTI() const {
-    return rFullbodyIKHuman2::DTI;
+void rFullbodyIKHuman2::JointAssign::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mFBIKJntNo", &mFBIKJntNo, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetJntNo", &mTargetJntNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEffOffset", &mEffOffset, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRotate", &mRotate, 0u, 0u);
+}
+
+MtUI* rFullbodyIKHuman2::JointAssign::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* rFullbodyIKHuman2::MyDTI::newInstance() const {
+    return new (16u) rFullbodyIKHuman2;
+}
+
+void rFullbodyIKHuman2::usage() {
 }
 
 rFullbodyIKHuman2::rFullbodyIKHuman2() {
@@ -61,8 +76,17 @@ rFullbodyIKHuman2::rFullbodyIKHuman2() {
     mJointAssign[uFullbodyIKHuman2::IDX_LEFT_FOOT].mRotate = true;
 }
 
-MT_CTSTR rFullbodyIKHuman2::getExt() const {
-    return "fbik_human2";
+rFullbodyIKHuman2::~rFullbodyIKHuman2() {
+}
+
+bool rFullbodyIKHuman2::load(MtStream& in) {
+    MtSerializer sz(65536);
+    return sz.deserializeBinary(in, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
+}
+
+bool rFullbodyIKHuman2::save(MtStream& out) {
+    MtSerializer sz(65536);
+    return sz.serializeBinary(out, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rFullbodyIKHuman2::DTI));
 }
 
 void rFullbodyIKHuman2::createProperty(MtPropertyList& s) {
@@ -98,15 +122,6 @@ void rFullbodyIKHuman2::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASS, "JointAssign", reinterpret_cast<MT_MFUNC>(&::rFullbodyIKHuman2::getAssignedJoint), reinterpret_cast<MT_MFUNC>(&::rFullbodyIKHuman2::setAssignedJoint), 160u, reinterpret_cast<MT_MFUNC>(&::rFullbodyIKHuman2::getAssignedJointNum), reinterpret_cast<MT_MFUNC>(&::rFullbodyIKHuman2::setAssignedJointNum));
 }
 
-MtUI* rFullbodyIKHuman2::createUI(MtProperty& prop) {
-    return this->cResource::createUI(prop);
-}
-
-static auto ddon_emit_0x01b5b790 __attribute__((used)) = &rFullbodyIKHuman2::getAssignedJointNum;
-
-void rFullbodyIKHuman2::setAssignedJointNum(u32 Num) {
-}
-
 rFullbodyIKHuman2::JointAssign* rFullbodyIKHuman2::getAssignedJoint(u32 idx) {
     return &mJointAssign[idx];
 }
@@ -116,40 +131,25 @@ void rFullbodyIKHuman2::setAssignedJoint(rFullbodyIKHuman2::JointAssign* pJointA
     mJointAssign[idx].mTargetJntNo = pJointAssign->mTargetJntNo;
 }
 
-rFullbodyIKHuman2::~rFullbodyIKHuman2() {
+static auto ddon_emit_0x01b5b790 __attribute__((used)) = &rFullbodyIKHuman2::getAssignedJointNum;
+
+void rFullbodyIKHuman2::setAssignedJointNum(u32 Num) {
 }
 
-bool rFullbodyIKHuman2::load(MtStream& in) {
-    MtSerializer sz(65536);
-    return sz.deserializeBinary(in, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
-}
-
-bool rFullbodyIKHuman2::save(MtStream& out) {
-    MtSerializer sz(65536);
-    return sz.serializeBinary(out, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rFullbodyIKHuman2::DTI));
-}
-
-MtObject* rFullbodyIKHuman2::MyDTI::newInstance() const {
-    return new (16u) rFullbodyIKHuman2;
+MtUI* rFullbodyIKHuman2::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
 }
 
 const MtDTI& rFullbodyIKHuman2::JointAssign::getDTI() const {
     return rFullbodyIKHuman2::JointAssign::DTI;
 }
 
-void rFullbodyIKHuman2::JointAssign::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mFBIKJntNo", &mFBIKJntNo, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetJntNo", &mTargetJntNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEffOffset", &mEffOffset, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRotate", &mRotate, 0u, 0u);
+const MtDTI& rFullbodyIKHuman2::getDTI() const {
+    return rFullbodyIKHuman2::DTI;
 }
 
-MtUI* rFullbodyIKHuman2::JointAssign::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* rFullbodyIKHuman2::JointAssign::MyDTI::newInstance() const {
-    return new (16u) rFullbodyIKHuman2::JointAssign;
+MT_CTSTR rFullbodyIKHuman2::getExt() const {
+    return "fbik_human2";
 }
 
 inline rFullbodyIKHuman2::JointAssign::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

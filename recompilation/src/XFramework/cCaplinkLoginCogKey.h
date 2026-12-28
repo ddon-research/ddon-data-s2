@@ -142,6 +142,13 @@ inline nCaplink::LoginCogKeyReqCtx::LoginCogKeyReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+__attribute__((used)) inline void nCaplink::LoginCogKeyAns::init() {
+    nCaplink::ContextListener::init();
+    mIsLogin = false;
+    MtMemory::set(&mMyInfo, 0, sizeof(mMyInfo));
+    mMessage = "";
+}
+
 inline void nCaplink::LoginCogKeyReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::LoginCogKeyReqCtx::DTI)->memFree(p_addr);
 }

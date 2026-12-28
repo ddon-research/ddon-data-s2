@@ -120,6 +120,7 @@ public:
 
 class uMockUpModel : public uDDOModel
 {
+    friend class cpCharacterEdit;
 public:
     class MyDTI;
     struct stRequest;
@@ -347,6 +348,10 @@ inline uMockUpModel::stItemData::stItemData() {
 
 inline uMockUpModel::stItemData::stItemData(u32 id, s32 color, const cItemParam* pParam) {
     this->setData(id, color, pParam);
+}
+
+inline uMockUpModel::stItemData::stItemData(const uMockUpModel::stItemData& data) {
+    copy(data);
 }
 
 inline void* cMockActPauseStop::operator new(size_t sz, u32 align) {

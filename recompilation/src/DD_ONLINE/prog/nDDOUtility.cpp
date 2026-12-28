@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <float.h>
 #include <string.h>
 #include <system_error>
 #include "nDDOUtility.h"
@@ -51,43 +52,8 @@ MtObject* nDDOUtility::cKeyFrameValue<float, MtObject>::MyDTI::newInstance() con
 #define DDON_STUB(name)
 #endif
 
-void nDDOUtility::requestOnTutorialFlg(s32 questTarget) {
-    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) != 550) {
-        return;
-    }
-    sFlag::getInstance()->setFlag(10u, static_cast<u32>(questTarget), true, true, false);
-}
-
-void nDDOUtility::arraySuffle(MtArray& dst, s32 begin, s32 end) {
-    // Approximate from the ELF
-    unsigned int i0_3;
-    u32 v0_8;
-    if (end <= 0) {
-        if (begin >= static_cast<int>(dst.mLength)) {
-            return;
-        } else {
-            i0_3 = 0;
-            v0_8 = dst.mLength - begin;
-        }
-    } else {
-        if (begin >= end) {
-            return;
-        } else {
-            i0_3 = 0;
-            v0_8 = end - begin;
-        }
-    }
-    for (;;) {
-        u32 t0 = MtRandom::instance.nrand();
-        MtObject* t1 = dst.mpArray[begin + i0_3];
-        dst.mpArray[begin + i0_3] = dst.mpArray[begin + (t0 % (i0_3 + 1u))];
-        dst.mpArray[begin + (t0 % (i0_3 + 1u))] = t1;
-        if (v0_8 != (i0_3 + 1u)) {
-            i0_3 += 1u;
-        } else {
-            break;
-        }
-    }
+void nDDOUtility::cKeyFrameValue<float, MtObject>::operator delete(void* p_addr) {
+    ::nDDOUtility::cKeyFrameValue<float, MtObject>::getAllocator()->memFree(p_addr);
 }
 
 nDDOUtility::cRNSplineBase::cRNSplineBase() {
@@ -134,9 +100,14 @@ void nDDOUtility::cRNSplineBase::addNode(const MtVector3& pos) {
     t12[j0].position.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void nDDOUtility::cRNSplineBase::buildSpline() {
-    DDON_STUB("nDDOUtility::cRNSplineBase::buildSpline")
-    /* stub */
+void nDDOUtility::cRNSplineBase::buildSpline() {
+    for (s32 i = 1; i < mNodeCount - 1; i++) {
+        getNodePtr()[i].velocity = ((getNodePtr()[i + 1].position - getNodePtr()[i].position) - (getNodePtr()[i - 1].position - getNodePtr()[i].position)).normalize();
+    }
+    getNodePtr()[0].velocity = getStartVelocity(0);
+    if (mNodeCount > 0) {
+        getNodePtr()[mNodeCount - 1].velocity = getEndVelocity(mNodeCount - 1);
+    }
 }
 
 __attribute__((weak)) MtVector3 nDDOUtility::cRNSplineBase::getPosition(f32 time) {
@@ -144,11 +115,28 @@ __attribute__((weak)) MtVector3 nDDOUtility::cRNSplineBase::getPosition(f32 time
     __builtin_unreachable();
 }
 
-const MtDTI& nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::getDTI() const {
-    return nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::DTI;
+void nDDOUtility::requestOnTutorialFlg(s32 questTarget) {
+    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) != 550) {
+        return;
+    }
+    sFlag::getInstance()->setFlag(10u, static_cast<u32>(questTarget), true, true, false);
 }
 
-void nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::createProperty(MtPropertyList& s) {
+void nDDOUtility::arraySuffle(MtArray& dst, s32 begin, s32 end) {
+    if (end <= 0) {
+        end = dst.length();
+    }
+    MtObject* p_tmp;
+    for (s32 i = begin; i < end; i++) {
+        s32 lot = MtRandom::getInstance().randomU32() % (i - begin + 1);
+        s32 rnd = begin + lot;
+        p_tmp = dst[i];
+        dst[i] = dst[rnd];
+        dst[rnd] = p_tmp;
+    }
+}
+
+void nDDOUtility::cKeyFrameValue<float, MtObject>::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "keyNum", &this->keyNum, 2048u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "value[0].key", &this->value[0].key, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "value[0].value", &this->value[0].value, 0u, 0u);
@@ -172,11 +160,7 @@ const MtDTI& nDDOUtility::cKeyFrameValue<float, MtObject>::getDTI() const {
     return nDDOUtility::cKeyFrameValue<float, MtObject>::DTI;
 }
 
-void nDDOUtility::cKeyFrameValue<float, MtObject>::operator delete(void* p_addr) {
-    ::nDDOUtility::cKeyFrameValue<float, MtObject>::getAllocator()->memFree(p_addr);
-}
-
-void nDDOUtility::cKeyFrameValue<float, MtObject>::createProperty(MtPropertyList& s) {
+void nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "keyNum", &this->keyNum, 2048u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "value[0].key", &this->value[0].key, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "value[0].value", &this->value[0].value, 0u, 0u);
@@ -194,5 +178,9 @@ void nDDOUtility::cKeyFrameValue<float, MtObject>::createProperty(MtPropertyList
     s << ::MtProperty(static_cast<MtObject*>(this), "value[6].value", &this->value[6].value, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "value[7].key", &this->value[7].key, 0u, 0u);
     s << ::MtProperty(static_cast<MtObject*>(this), "value[7].value", &this->value[7].value, 0u, 0u);
+}
+
+const MtDTI& nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::getDTI() const {
+    return nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::DTI;
 }
 

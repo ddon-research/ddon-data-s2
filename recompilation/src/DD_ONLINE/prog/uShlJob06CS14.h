@@ -141,6 +141,49 @@ inline uShlJob06CS14::uShlJob06CS14() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uShlJob06CS14::reqAnchorEfType(uShlJob06CS14::ICE_BARRETT_TYPE type) {
+    switch (type) {
+    case ANCHOR_FIRST:
+        if (mFirstEfcHnd == nullptr) {
+            mFirstEfcHnd = reqAnchorEffect(mPos, 0);
+        }
+        break;
+    case ANCHOR_ACTIVE_AFTER:
+        if (mShotAfterEfcHnd == nullptr) {
+            mShotAfterEfcHnd = reqAnchorEffect(mPos, 1);
+        }
+        break;
+    case ANCHOR_ACTIVE:
+        if (mChargeEfcHnd == nullptr) {
+            mChargeEfcHnd = reqAnchorEffect(mPos, 3);
+        }
+        break;
+    case ANCHOR_ACTIVE_LV2:
+        if (mChargeShotEfcHnd == nullptr) {
+            mChargeShotEfcHnd = reqAnchorEffect(mPos, 4);
+        }
+        break;
+    default:
+        break;
+    }
+    if (type != ANCHOR_FIRST && mFirstEfcHnd != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, sEffectExt::EFC_END_TYPE_FINISH);
+        mFirstEfcHnd = nullptr;
+    }
+    if (type != ANCHOR_ACTIVE_AFTER && mShotAfterEfcHnd != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, sEffectExt::EFC_END_TYPE_FINISH);
+        mShotAfterEfcHnd = nullptr;
+    }
+    if (type != ANCHOR_ACTIVE && mChargeEfcHnd != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeEfcHnd, sEffectExt::EFC_END_TYPE_FINISH);
+        mChargeEfcHnd = nullptr;
+    }
+    if (type != ANCHOR_ACTIVE_LV2 && mChargeShotEfcHnd != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mChargeShotEfcHnd, sEffectExt::EFC_END_TYPE_FINISH);
+        mChargeShotEfcHnd = nullptr;
+    }
+}
+
 inline void* cShlParamJob06CS14::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamJob06CS14::DTI)->memAlloc(sz, align, ::cShlParamJob06CS14::DTI.::MtDTI::getID());
 }

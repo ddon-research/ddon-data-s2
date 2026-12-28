@@ -27,52 +27,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEfcWeaponAfterimage::getDTI() const {
-    return cpEfcWeaponAfterimage::DTI;
+inline cpEfcWeaponAfterimage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEfcWeaponAfterimage::MyDTI cpEfcWeaponAfterimage::DTI("cpEfcWeaponAfterimage", &::cpComponent::DTI, 160ul, 0u, 0u);
+
+MtObject* cpEfcWeaponAfterimage::MyDTI::newInstance() const {
+    return new (16u) cpEfcWeaponAfterimage;
 }
 
 void* cpEfcWeaponAfterimage::operator new(size_t sz, u32 align) {
     return cpEfcWeaponAfterimage::getAllocator()->memAlloc(sz, align, cpEfcWeaponAfterimage::DTI.getID());
-}
-
-cpEfcWeaponAfterimage::cpEfcWeaponAfterimage() {
-    mpWeaponRight = nullptr;
-    mpWeaponLeft = nullptr;
-    mEfcHandleRight.deleteAll(true);
-    mEfcHandleLeft.deleteAll(true);
-}
-
-cpEfcWeaponAfterimage::~cpEfcWeaponAfterimage() {
-}
-
-void cpEfcWeaponAfterimage::move() {
-    if (mpWeaponRight == nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleRight, 3u);
-    }
-    if (mpWeaponLeft == nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleLeft, 3u);
-    }
-}
-
-void cpEfcWeaponAfterimage::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpWeaponRight != nullptr) {
-        if (!mpWeaponRight->isEnable()) {
-            mpWeaponRight = nullptr;
-        }
-    }
-    if (mpWeaponLeft == nullptr) {
-        return;
-    }
-    if (mpWeaponLeft->isEnable()) {
-        return;
-    }
-    mpWeaponLeft = nullptr;
-}
-
-void cpEfcWeaponAfterimage::updateEfcHandle() {
-    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandleRight);
-    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandleLeft);
 }
 
 void cpEfcWeaponAfterimage::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
@@ -119,9 +83,37 @@ void cpEfcWeaponAfterimage::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u3
     }
 }
 
-__attribute__((weak)) void cpEfcWeaponAfterimage::callbackSequenceRelease(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
-    DDON_STUB("cpEfcWeaponAfterimage::callbackSequenceRelease")
-    /* stub */
+void cpEfcWeaponAfterimage::callbackSequenceRelease(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
+    if (page != nMotion::SEQ_PAGE02) {
+        return;
+    }
+    uDDOModel* pParent = static_cast<uDDOModel*>(getOwner());
+    cpEquip* pCpEquip = static_cast<cpEquip*>(pParent->getRootComponent()->find(cpEquip::DTI, true, true));
+    if (pCpEquip == nullptr) {
+        return;
+    }
+    switch (bit) {
+    case nMotion::SEQ_WORK00: {
+        const cpEquip::cEquipInfo* pEquipInfo = pCpEquip->getWeaponInfo(cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_WEP_SUB));
+        u32 EnchantElemType = static_cast<sEffectExt*>(sEffect::getInstance())->getEnchantAttributeBit(pParent);
+        u32 ElemType = static_cast<sEffectExt*>(sEffect::getInstance())->convertEpvMaterialGroupToElementType(EnchantElemType);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestEnchantSe(ElemType, pEquipInfo->mWepCategory, pParent, true, 0);
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleRight, 1);
+        break;
+    }
+    case nMotion::SEQ_WORK01: {
+        bool isDagger = false;
+        const cpEquip::cEquipInfo* pEquipInfo = pCpEquip->getWeaponInfo(cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_WEP_MAIN));
+        isDagger = pEquipInfo->mWepCategory == nWeapon::DAGGER;
+        u32 index = cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_WEP_SUB) + isDagger;
+        pEquipInfo = pCpEquip->getWeaponInfo(index);
+        u32 EnchantElemType = static_cast<sEffectExt*>(sEffect::getInstance())->getEnchantAttributeBit(pParent);
+        u32 ElemType = static_cast<sEffectExt*>(sEffect::getInstance())->convertEpvMaterialGroupToElementType(EnchantElemType);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestEnchantSe(ElemType, pEquipInfo->mWepCategory, pParent, true, 1);
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleLeft, 1);
+        break;
+    }
+    }
 }
 
 void cpEfcWeaponAfterimage::callbackSetMotion(u32 blend, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
@@ -129,11 +121,47 @@ void cpEfcWeaponAfterimage::callbackSetMotion(u32 blend, u32 mot_no, f32 hokan, 
     static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleLeft, 1u);
 }
 
-inline cpEfcWeaponAfterimage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpEfcWeaponAfterimage::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpWeaponRight != nullptr) {
+        if (!mpWeaponRight->isEnable()) {
+            mpWeaponRight = nullptr;
+        }
+    }
+    if (mpWeaponLeft == nullptr) {
+        return;
+    }
+    if (mpWeaponLeft->isEnable()) {
+        return;
+    }
+    mpWeaponLeft = nullptr;
+}
 
-cpEfcWeaponAfterimage::MyDTI cpEfcWeaponAfterimage::DTI("cpEfcWeaponAfterimage", &::cpComponent::DTI, 160ul, 0u, 0u);
+void cpEfcWeaponAfterimage::updateEfcHandle() {
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandleRight);
+    static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtrArray(&mEfcHandleLeft);
+}
 
-MtObject* cpEfcWeaponAfterimage::MyDTI::newInstance() const {
-    return new (16u) cpEfcWeaponAfterimage;
+void cpEfcWeaponAfterimage::move() {
+    if (mpWeaponRight == nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleRight, 3u);
+    }
+    if (mpWeaponLeft == nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mEfcHandleLeft, 3u);
+    }
+}
+
+cpEfcWeaponAfterimage::cpEfcWeaponAfterimage() {
+    mpWeaponRight = nullptr;
+    mpWeaponLeft = nullptr;
+    mEfcHandleRight.deleteAll(true);
+    mEfcHandleLeft.deleteAll(true);
+}
+
+cpEfcWeaponAfterimage::~cpEfcWeaponAfterimage() {
+}
+
+const MtDTI& cpEfcWeaponAfterimage::getDTI() const {
+    return cpEfcWeaponAfterimage::DTI;
 }
 

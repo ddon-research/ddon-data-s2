@@ -125,8 +125,48 @@ static u8 iv[16] = {
 };
 }
 
-const MtDTI& nCaplink::Object::getDTI() const {
-    return nCaplink::Object::DTI;
+inline nCaplink::Object::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::Object::MyDTI nCaplink::Object::DTI("Object", &::MtObject::DTI, 96ul, 0u, 0u);
+
+nCaplink::HttpRequestContext* nCaplink::Object::sReqCtxList[16];
+
+s32 nCaplink::Object::sPlatformId;
+
+MtString nCaplink::Object::getTempKey() {
+    return sTempKey;
+}
+
+void nCaplink::Object::setTempKey(MT_CTSTR NewValue) {
+    sTempKey = NewValue;
+}
+
+MtString nCaplink::Object::getCommonKey() {
+    return sCommonKey;
+}
+
+void nCaplink::Object::setCommonKey(MT_CTSTR NewValue) {
+    sCommonKey = NewValue;
+}
+
+MtString nCaplink::Object::getAccessKey() {
+    return sAccessKey;
+}
+
+void nCaplink::Object::setAccessKey(MT_CTSTR NewValue) {
+    sAccessKey = NewValue;
+}
+
+MtString nCaplink::Object::getCogKey() {
+    return sCogKey;
+}
+
+void nCaplink::Object::setCogKey(MT_CTSTR NewValue) {
+    sCogKey = NewValue;
+}
+
+MtObject* nCaplink::Object::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::Object;
 }
 
 void* nCaplink::Object::operator new(size_t sz, u32 align) {
@@ -204,97 +244,6 @@ void nCaplink::Object::final() {
     sAccessKey = "";
 }
 
-void nCaplink::Object::update() {
-    for (int i = 0; i < 16; i++) {
-        if (sReqCtxList[i] != nullptr) {
-            if (sReqCtxList[i]->mIsInProgress) {
-                sReqCtxList[i]->update();
-            } else {
-                sReqCtxList[i]->end();
-                if (sReqCtxList[i] != nullptr) {
-                    delete sReqCtxList[i];
-                    sReqCtxList[i] = nullptr;
-                }
-            }
-        }
-    }
-    if (mpWsClient != nullptr) {
-        mpWsClient->move();
-        if (mHeartbeat) {
-            sendHeartbeat();
-        }
-        if (mpWsClient != nullptr && mRetry && mpWsClient->getState() == cWebsocketClient::WS_STATE_NONE) {
-            if (mElapsedTime >= 5.0f) {
-                mpWsClient->openHandshake(mUrl, WebsocketKey);
-                mRetryTime++;
-                mElapsedTime = 0.0f;
-            }
-            mElapsedTime += sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
-        }
-    }
-}
-
-void nCaplink::Object::wsInit() {
-    if (mpWsClient != nullptr) {
-        mpWsClient->removeListener(static_cast<cWebsocketClient::cListener*>(&mWscListener));
-        if (mpWsClient != nullptr) {
-            delete mpWsClient;
-            mpWsClient = nullptr;
-        }
-    }
-    mpWebsocketListener = nullptr;
-    mRetry = false;
-    mRetryTime = 0;
-    mElapsedTime = 5.0f;
-}
-
-bool nCaplink::Object::wsSetup(MT_CTSTR pUrl, nCaplink::WebsocketListener* listener) {
-    if (mpWebsocketListener != listener) {
-        mpWebsocketListener = listener;
-    }
-    if (mpWsClient != nullptr) {
-        return false;
-    }
-    mpWsClient = new (16u) cWebsocketClient;
-    if (mpWsClient == nullptr) {
-        return false;
-    }
-    mUrl = pUrl;
-    if (!mpWsClient->openHandshake(pUrl, WebsocketKey)) {
-        if (mpWsClient != nullptr) {
-            delete mpWsClient;
-            mpWsClient = nullptr;
-        }
-        return false;
-    }
-    mWscListener.init(mpWsClient, this);
-    mpWsClient->addListener(&mWscListener);
-    return true;
-}
-
-bool nCaplink::Object::wsRegistDevice() {
-    if (mpWsClient == nullptr) {
-        return false;
-    }
-    MtString body;
-    body.format("api=/device/register&key=%s", getAccessKey().ptr());
-    return mpWsClient->send(const_cast<char*>(body.ptr()), body.length(), cWebsocketClient::WS_TEXT_FRAME);
-}
-
-void nCaplink::Object::wsClose() {
-    if (mpWsClient == nullptr) {
-        return;
-    }
-    mpWsClient->close();
-}
-
-void nCaplink::Object::sendHeartbeat() {
-    MtString body;
-    body.format("api=/heartbeat&key=%s", getAccessKey().ptr());
-    mpWsClient->send(const_cast<char*>(body.ptr()), body.length(), cWebsocketClient::WS_TEXT_FRAME);
-    mHeartbeat = false;
-}
-
 bool nCaplink::Object::reqLoginCogKey(nCaplink::ContextListener* listener, MT_CTSTR content_user_id, s32 platform_id) {
     nCaplink::LoginCogKeyReqCtx* v0_3 = new (16u) ::nCaplink::LoginCogKeyReqCtx(content_user_id, platform_id);
     nCaplink::HttpRequestContext* * p0_0 = ::nCaplink::Object::sReqCtxList;
@@ -325,21 +274,6 @@ bool nCaplink::Object::reqUserProfileGet(nCaplink::ContextListener* listener, MT
     return false;
 }
 
-bool nCaplink::Object::reqUserProfileModify(nCaplink::ContextListener* listener, MT_CTSTR nickname, s32 icon_id, MT_CTSTR comment, s32 timeline_skin_id, s32 profile_skin_id, s8 timeline_privacy, s8 profile_privacy, s8 captalk_privacy, s8 find_search) {
-    nCaplink::UserProfileModifyReqCtx* v0_3 = new (16u) ::nCaplink::UserProfileModifyReqCtx(nickname, icon_id, comment, timeline_skin_id, profile_skin_id, timeline_privacy, profile_privacy, captalk_privacy, find_search);
-    nCaplink::HttpRequestContext* * p0_0 = ::nCaplink::Object::sReqCtxList;
-    for (int i0_1 = 0; i0_1 <= 15; p0_0 += 1, i0_1 += 1) {
-        if ((*p0_0) == nullptr) {
-            listener->mStatus = 1;
-            *p0_0 = static_cast<nCaplink::HttpRequestContext*>(v0_3);
-            v0_3->start(listener, mpWsClient);
-            v0_3->request();
-            return true;
-        }
-    }
-    return false;
-}
-
 bool nCaplink::Object::reqUserProfileContentListGet(nCaplink::ContextListener* listener, MT_CTSTR unique_id, s32 offset, s32 count) {
     nCaplink::UserProfileContentListGetReqCtx* v0_3 = new (16u) ::nCaplink::UserProfileContentListGetReqCtx(unique_id, offset, count);
     nCaplink::HttpRequestContext* * p0_0 = ::nCaplink::Object::sReqCtxList;
@@ -357,6 +291,21 @@ bool nCaplink::Object::reqUserProfileContentListGet(nCaplink::ContextListener* l
 
 bool nCaplink::Object::reqUserProfileContentModify(nCaplink::ContextListener* listener, MT_CTSTR content_id, MT_CTSTR character_name, MT_CTSTR comment, s8 online_privacy, s8 visible) {
     nCaplink::UserProfileContentModifyReqCtx* v0_3 = new (16u) ::nCaplink::UserProfileContentModifyReqCtx(content_id, character_name, comment, static_cast<s8>(static_cast<unsigned int>(online_privacy)), visible);
+    nCaplink::HttpRequestContext* * p0_0 = ::nCaplink::Object::sReqCtxList;
+    for (int i0_1 = 0; i0_1 <= 15; p0_0 += 1, i0_1 += 1) {
+        if ((*p0_0) == nullptr) {
+            listener->mStatus = 1;
+            *p0_0 = static_cast<nCaplink::HttpRequestContext*>(v0_3);
+            v0_3->start(listener, mpWsClient);
+            v0_3->request();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool nCaplink::Object::reqUserProfileModify(nCaplink::ContextListener* listener, MT_CTSTR nickname, s32 icon_id, MT_CTSTR comment, s32 timeline_skin_id, s32 profile_skin_id, s8 timeline_privacy, s8 profile_privacy, s8 captalk_privacy, s8 find_search) {
+    nCaplink::UserProfileModifyReqCtx* v0_3 = new (16u) ::nCaplink::UserProfileModifyReqCtx(nickname, icon_id, comment, timeline_skin_id, profile_skin_id, timeline_privacy, profile_privacy, captalk_privacy, find_search);
     nCaplink::HttpRequestContext* * p0_0 = ::nCaplink::Object::sReqCtxList;
     for (int i0_1 = 0; i0_1 <= 15; p0_0 += 1, i0_1 += 1) {
         if ((*p0_0) == nullptr) {
@@ -1068,6 +1017,97 @@ bool nCaplink::Object::reqWebsocketServerListGet(nCaplink::ContextListener* list
     return false;
 }
 
+void nCaplink::Object::update() {
+    for (int i = 0; i < 16; i++) {
+        if (sReqCtxList[i] != nullptr) {
+            if (sReqCtxList[i]->mIsInProgress) {
+                sReqCtxList[i]->update();
+            } else {
+                sReqCtxList[i]->end();
+                if (sReqCtxList[i] != nullptr) {
+                    delete sReqCtxList[i];
+                    sReqCtxList[i] = nullptr;
+                }
+            }
+        }
+    }
+    if (mpWsClient != nullptr) {
+        mpWsClient->move();
+        if (mHeartbeat) {
+            sendHeartbeat();
+        }
+        if (mpWsClient != nullptr && mRetry && mpWsClient->getState() == cWebsocketClient::WS_STATE_NONE) {
+            if (mElapsedTime >= 5.0f) {
+                mpWsClient->openHandshake(mUrl, WebsocketKey);
+                mRetryTime++;
+                mElapsedTime = 0.0f;
+            }
+            mElapsedTime += sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+        }
+    }
+}
+
+void nCaplink::Object::sendHeartbeat() {
+    MtString body;
+    body.format("api=/heartbeat&key=%s", getAccessKey().ptr());
+    mpWsClient->send(const_cast<char*>(body.ptr()), body.length(), cWebsocketClient::WS_TEXT_FRAME);
+    mHeartbeat = false;
+}
+
+void nCaplink::Object::wsInit() {
+    if (mpWsClient != nullptr) {
+        mpWsClient->removeListener(static_cast<cWebsocketClient::cListener*>(&mWscListener));
+        if (mpWsClient != nullptr) {
+            delete mpWsClient;
+            mpWsClient = nullptr;
+        }
+    }
+    mpWebsocketListener = nullptr;
+    mRetry = false;
+    mRetryTime = 0;
+    mElapsedTime = 5.0f;
+}
+
+bool nCaplink::Object::wsSetup(MT_CTSTR pUrl, nCaplink::WebsocketListener* listener) {
+    if (mpWebsocketListener != listener) {
+        mpWebsocketListener = listener;
+    }
+    if (mpWsClient != nullptr) {
+        return false;
+    }
+    mpWsClient = new (16u) cWebsocketClient;
+    if (mpWsClient == nullptr) {
+        return false;
+    }
+    mUrl = pUrl;
+    if (!mpWsClient->openHandshake(pUrl, WebsocketKey)) {
+        if (mpWsClient != nullptr) {
+            delete mpWsClient;
+            mpWsClient = nullptr;
+        }
+        return false;
+    }
+    mWscListener.init(mpWsClient, this);
+    mpWsClient->addListener(&mWscListener);
+    return true;
+}
+
+bool nCaplink::Object::wsRegistDevice() {
+    if (mpWsClient == nullptr) {
+        return false;
+    }
+    MtString body;
+    body.format("api=/device/register&key=%s", getAccessKey().ptr());
+    return mpWsClient->send(const_cast<char*>(body.ptr()), body.length(), cWebsocketClient::WS_TEXT_FRAME);
+}
+
+void nCaplink::Object::wsClose() {
+    if (mpWsClient == nullptr) {
+        return;
+    }
+    mpWsClient->close();
+}
+
 __attribute__((weak)) s32 nCaplink::Object::encryptString(MtString& outStr, MtString dataStr, MtString commonKeyStr) {
     DDON_STUB("nCaplink::Object::encryptString")
     return {};
@@ -1076,88 +1116,6 @@ __attribute__((weak)) s32 nCaplink::Object::encryptString(MtString& outStr, MtSt
 __attribute__((weak)) s32 nCaplink::Object::decryptString(MtString& outStr, MtString dataStr, MtString commonKeyStr) {
     DDON_STUB("nCaplink::Object::decryptString")
     return {};
-}
-
-MtString nCaplink::Object::getTempKey() {
-    return sTempKey;
-}
-
-void nCaplink::Object::setTempKey(MT_CTSTR NewValue) {
-    sTempKey = NewValue;
-}
-
-MtString nCaplink::Object::getCommonKey() {
-    return sCommonKey;
-}
-
-void nCaplink::Object::setCommonKey(MT_CTSTR NewValue) {
-    sCommonKey = NewValue;
-}
-
-MtString nCaplink::Object::getAccessKey() {
-    return sAccessKey;
-}
-
-void nCaplink::Object::setAccessKey(MT_CTSTR NewValue) {
-    sAccessKey = NewValue;
-}
-
-MtString nCaplink::Object::getCogKey() {
-    return sCogKey;
-}
-
-void nCaplink::Object::setCogKey(MT_CTSTR NewValue) {
-    sCogKey = NewValue;
-}
-
-inline nCaplink::Object::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::Object::MyDTI nCaplink::Object::DTI("Object", &::MtObject::DTI, 96ul, 0u, 0u);
-
-nCaplink::HttpRequestContext* nCaplink::Object::sReqCtxList[16];
-
-s32 nCaplink::Object::sPlatformId;
-
-MtObject* nCaplink::Object::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::Object;
-}
-
-void nCaplink::Object::cWebsocketClientListener::onOpen(cWebsocketClient::Handshake handshake) {
-}
-
-__attribute__((weak)) void nCaplink::Object::cWebsocketClientListener::onMessage(MtString result) {
-    DDON_STUB("nCaplink::Object::cWebsocketClientListener::onMessage")
-    /* stub */
-}
-
-void nCaplink::Object::cWebsocketClientListener::onError(s32 code) {
-    nCaplink::Object* t0 = mpParent;
-    if (t0->mRetry) {
-        if (t0->mRetryTime > 10) {
-            t0->mRetry = false;
-            if (t0->mpWebsocketListener != nullptr) {
-                t0->mpWebsocketListener->onError(code);
-            }
-        } else {
-            if (t0->mpWsClient != nullptr) {
-                t0->mpWsClient->close();
-            }
-        }
-    } else {
-        t0->mRetry = true;
-        t0->mRetryTime = 0;
-        t0->mElapsedTime = 5.0f;
-        if (t0->mpWsClient != nullptr) {
-            t0->mpWsClient->close();
-        }
-    }
-}
-
-void nCaplink::Object::cWebsocketClientListener::onClose() {
-    if (mpParent->mpWebsocketListener == nullptr) {
-        return;
-    }
-    mpParent->mpWebsocketListener->onClose();
 }
 
 void nCaplink::Object::cWebsocketClientListener::JsonParser::beginArray() {
@@ -1777,6 +1735,48 @@ void nCaplink::Object::cWebsocketClientListener::JsonParser::number(s64 value) {
 }
 
 void nCaplink::Object::cWebsocketClientListener::JsonParser::number(f64 value) {
+}
+
+void nCaplink::Object::cWebsocketClientListener::onOpen(cWebsocketClient::Handshake handshake) {
+}
+
+__attribute__((weak)) void nCaplink::Object::cWebsocketClientListener::onMessage(MtString result) {
+    DDON_STUB("nCaplink::Object::cWebsocketClientListener::onMessage")
+    /* stub */
+}
+
+void nCaplink::Object::cWebsocketClientListener::onError(s32 code) {
+    nCaplink::Object* t0 = mpParent;
+    if (t0->mRetry) {
+        if (t0->mRetryTime > 10) {
+            t0->mRetry = false;
+            if (t0->mpWebsocketListener != nullptr) {
+                t0->mpWebsocketListener->onError(code);
+            }
+        } else {
+            if (t0->mpWsClient != nullptr) {
+                t0->mpWsClient->close();
+            }
+        }
+    } else {
+        t0->mRetry = true;
+        t0->mRetryTime = 0;
+        t0->mElapsedTime = 5.0f;
+        if (t0->mpWsClient != nullptr) {
+            t0->mpWsClient->close();
+        }
+    }
+}
+
+void nCaplink::Object::cWebsocketClientListener::onClose() {
+    if (mpParent->mpWebsocketListener == nullptr) {
+        return;
+    }
+    mpParent->mpWebsocketListener->onClose();
+}
+
+const MtDTI& nCaplink::Object::getDTI() const {
+    return nCaplink::Object::DTI;
 }
 
 inline void nCaplink::Object::generateDeviceId() {

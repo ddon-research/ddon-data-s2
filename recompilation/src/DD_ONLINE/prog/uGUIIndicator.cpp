@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIIndicator::getDTI() const {
-    return uGUIIndicator::DTI;
+inline uGUIIndicator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIIndicator::MyDTI uGUIIndicator::DTI("uGUIIndicator", &::uGUIBase::DTI, 2288ul, 0u, 0u);
+
+MtObject* uGUIIndicator::MyDTI::newInstance() const {
+    return new (16u) uGUIIndicator;
 }
 
 void* uGUIIndicator::operator new(size_t sz, u32 align) {
@@ -61,9 +65,32 @@ bool uGUIIndicator::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIIndicator::setup() {
-    DDON_STUB("uGUIIndicator::setup")
-    /* stub */
+void uGUIIndicator::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(mType == TYPE_NETWORK ? sGUIExt::PRIOGRP_NET_INDICATOR : sGUIExt::PRIOGRP_ONFADE), true);
+    setPlay(true);
+    setInstNull(static_cast<cGUIInstNull*>(getInstance(20u, false)), true);
+    if (mType == TYPE_NETWORK) {
+        mpColAdjust = static_cast<cGUIObjColorAdjust*>(getObjectFromId(45u, 17u));
+        mpColAdjust->setColorScale(MtVector4(1.0f, 0.6f, 0.4f, 1.0f));
+        mpColAdjust->setAmbientColor(MtColor(200, 30, 0, 0));
+        cGUIObjNull* pObj = static_cast<cGUIObjNull*>(getObjectFromId(45u, 29u));
+        if (pObj != nullptr) {
+            pObj->setVisible(false);
+        }
+    } else {
+        mMessage = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 68u);
+    }
+    mpObjMsg = static_cast<cGUIObjMessage*>(getObjectFromId(45u, 8u));
+    setObjectMessage(mpObjMsg, mMessage, 0u, false);
+    setNextFunc(&uGUIIndicator::updateInit);
+}
+
+void uGUIIndicator::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIIndicator::updateWait);
 }
 
 void uGUIIndicator::kill() {
@@ -82,18 +109,10 @@ void uGUIIndicator::draw(cDraw* pDraw) {
     this->uGUIBase::draw(pDraw);
 }
 
-void uGUIIndicator::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIIndicator::updateWait);
-}
-
 void uGUIIndicator::updateWait() {
 }
 
-inline uGUIIndicator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIIndicator::MyDTI uGUIIndicator::DTI("uGUIIndicator", &::uGUIBase::DTI, 2288ul, 0u, 0u);
-
-MtObject* uGUIIndicator::MyDTI::newInstance() const {
-    return new (16u) uGUIIndicator;
+const MtDTI& uGUIIndicator::getDTI() const {
+    return uGUIIndicator::DTI;
 }
 

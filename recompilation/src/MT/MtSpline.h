@@ -83,8 +83,38 @@ private:
     static const MtMatrix SplineMatrix;
 };
 
+inline MtBezier::MtBezier() {
+    // unproven
+}
+
+inline MtVector4 MtBezier::calcVector4(f32 Ratio) {
+    // unproven
+    return ((mParam[0] * Ratio + mParam[1]) * Ratio + mParam[2]) * Ratio + mParam[3];
+}
+
+inline void MtBezier::setVector4(const MtVector4* pv) {
+    // unproven
+    MtVector4 vec;
+    for (u32 ctr = 0; ctr < 4; ctr++) {
+        vec = MtVector4(pv[0][ctr], pv[1][ctr], pv[2][ctr], pv[3][ctr]).transform(BezierMatrix);
+        mParam[0][ctr] = vec.x;
+        mParam[1][ctr] = vec.y;
+        mParam[2][ctr] = vec.z;
+        mParam[3][ctr] = vec.w;
+    }
+}
+
+__attribute__((used)) inline MtBezier::~MtBezier() {
+    // unproven
+}
+
 inline MtSpline::MtSpline() {
     // unproven
+}
+
+inline f32 MtSpline::calcF32(f32 Ratio) {
+    f32 t = Ratio * 3.0f;
+    return mParam[0].x + (mParam[0].y + (mParam[0].z + mParam[0].w * t) * t) * t;
 }
 
 inline MtFloat2 MtSpline::calcFloat2(f32 Ratio) {
@@ -95,6 +125,12 @@ inline MtFloat2 MtSpline::calcFloat2(f32 Ratio) {
 inline MtVector3 MtSpline::calcVector3(f32 Ratio) {
     f32 t = Ratio * 3.0f;
     return MtVector3(mParam[0] + (mParam[1] + (mParam[2] + mParam[3] * t) * t) * t);
+}
+
+inline MtVector4 MtSpline::calcVector4(f32 Ratio) {
+    // unproven
+    f32 ratio = Ratio * 3.0f;
+    return ((mParam[3] * ratio + mParam[2]) * ratio + mParam[1]) * ratio + mParam[0];
 }
 
 inline void MtSpline::setFloat2(const MtFloat2* pv) {
@@ -136,6 +172,18 @@ inline void MtSpline::setVector3(const MtVector3& v0, const MtVector3& v1, const
     mParam[2].z = v.z;
     mParam[3].z = v.w;
     mParam[0].w = mParam[1].w = mParam[2].w = mParam[3].w = 0.0f;
+}
+
+inline void MtSpline::setVector4(const MtVector4* pv) {
+    // unproven
+    MtVector4 vec;
+    for (u32 ctr = 0; ctr < 4; ctr++) {
+        vec = MtVector4(pv[0][ctr], pv[1][ctr], pv[2][ctr], pv[3][ctr]).transform(SplineMatrix);
+        mParam[0][ctr] = vec.x;
+        mParam[1][ctr] = vec.y;
+        mParam[2][ctr] = vec.z;
+        mParam[3][ctr] = vec.w;
+    }
 }
 
 __attribute__((used)) inline MtSpline::~MtSpline() {

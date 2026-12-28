@@ -21,8 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEmWarpCtrl::getDTI() const {
-    return cpEmWarpCtrl::DTI;
+inline cpEmWarpCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEmWarpCtrl::MyDTI cpEmWarpCtrl::DTI("cpEmWarpCtrl", &::cpComponent::DTI, 272ul, 0u, 0u);
+
+MtObject* cpEmWarpCtrl::MyDTI::newInstance() const {
+    return new (16u) cpEmWarpCtrl;
 }
 
 void* cpEmWarpCtrl::operator new(size_t sz, u32 align) {
@@ -45,11 +49,6 @@ cpEmWarpCtrl::~cpEmWarpCtrl() {
     }
     mprEmWarpParam->release();
     mprEmWarpParam = nullptr;
-}
-
-void cpEmWarpCtrl::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
 void cpEmWarpCtrl::setResource(rEmWarpParam* pRes) {
@@ -104,11 +103,12 @@ __attribute__((weak)) MtVector3 cpEmWarpCtrl::searchWarpPoint(u32 index, u32 ran
     __builtin_unreachable();
 }
 
-inline cpEmWarpCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cpEmWarpCtrl::getDTI() const {
+    return cpEmWarpCtrl::DTI;
+}
 
-cpEmWarpCtrl::MyDTI cpEmWarpCtrl::DTI("cpEmWarpCtrl", &::cpComponent::DTI, 272ul, 0u, 0u);
-
-MtObject* cpEmWarpCtrl::MyDTI::newInstance() const {
-    return new (16u) cpEmWarpCtrl;
+void cpEmWarpCtrl::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

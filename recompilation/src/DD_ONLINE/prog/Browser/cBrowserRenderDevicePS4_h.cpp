@@ -821,8 +821,12 @@ sce::Gnmx::VsShader* mpVs;
 
 sce::Gnmx::PsShader* mpPs;
 
-const MtDTI& cBrowserRenderDevicePS4::getDTI() const {
-    return cBrowserRenderDevicePS4::DTI;
+inline cBrowserRenderDevicePS4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBrowserRenderDevicePS4::MyDTI cBrowserRenderDevicePS4::DTI("cBrowserRenderDevicePS4", &::MtObject::DTI, 1632ul, 0u, 0u);
+
+MtObject* cBrowserRenderDevicePS4::MyDTI::newInstance() const {
+    return new (16u) cBrowserRenderDevicePS4;
 }
 
 void* cBrowserRenderDevicePS4::operator new(size_t sz, u32 align) {
@@ -836,16 +840,24 @@ cBrowserRenderDevicePS4::cBrowserRenderDevicePS4() {
     }
 }
 
-__attribute__((weak)) int cBrowserRenderDevicePS4::initialize(SNJ_BROWSER_PS4_RENDERDEVICE& dev) {
-    DDON_STUB("cBrowserRenderDevicePS4::initialize")
-    return {};
+int cBrowserRenderDevicePS4::initialize(SNJ_BROWSER_PS4_RENDERDEVICE& dev) {
+    mTextureNum = 0;
+    dev.CreateTexture = CreateTexture;
+    dev.ReleaseTexture = ReleaseTexture;
+    dev.CreateVertexShader = CreateVertexShader;
+    dev.CreateFragmentShader = CreateFragmentShader;
+    dev.ReleaseVertexShader = ReleaseVertexShader;
+    dev.ReleaseFragmentShader = ReleaseFragmentShader;
+    dev.SetVertexShader = SetVertexShader;
+    dev.SetFragmentShader = SetFragmentShader;
+    return 1;
 }
 
-static auto ddon_emit_0x0001b320 __attribute__((used)) = &cBrowserRenderDevicePS4::finalize;
-
-__attribute__((weak)) bool cBrowserRenderDevicePS4::CreateTexture(int width, int height, SNJ_BROWSER_D3DFORMAT fmt, SNJ_BROWSER_TEXTURE* * pTex) {
-    DDON_STUB("cBrowserRenderDevicePS4::CreateTexture")
-    return {};
+bool cBrowserRenderDevicePS4::CreateTexture(int width, int height, SNJ_BROWSER_D3DFORMAT fmt, SNJ_BROWSER_TEXTURE* * pTex) {
+    if (sBrowser::getInstance()->getBrowser() != nullptr) {
+        return sBrowser::getInstance()->getBrowser()->getRenderDevice()->createTexture(width, height, fmt, pTex);
+    }
+    return false;
 }
 
 void cBrowserRenderDevicePS4::ReleaseTexture(sce::Gnm::Texture* pTex) {
@@ -908,9 +920,40 @@ void cBrowserRenderDevicePS4::SetFragmentShader() {
     elf_v_ZN3sce4Gnmx39LightweightGraphicsConstantUpdateEngine11setPsShaderEPKNS0_8PsShaderEPKNS0_20InputResourceOffsetsE(&(sRender::mpInstance)->mpDeviceContext->m_lwcue, mpPs, &mPsInputResourceOffsets);
 }
 
-__attribute__((weak)) bool cBrowserRenderDevicePS4::createTexture(int width, int height, SNJ_BROWSER_D3DFORMAT fmt, SNJ_BROWSER_TEXTURE* * pTex) {
-    DDON_STUB("cBrowserRenderDevicePS4::createTexture")
-    return {};
+static auto ddon_emit_0x0001b320 __attribute__((used)) = &cBrowserRenderDevicePS4::finalize;
+
+bool cBrowserRenderDevicePS4::createTexture(int width, int height, SNJ_BROWSER_D3DFORMAT fmt, SNJ_BROWSER_TEXTURE* * pTex) {
+    if (pTex == nullptr) {
+        return false;
+    }
+    *pTex = nullptr;
+    if (mTextureNum >= TEXTURE_MAX) {
+        return false;
+    }
+    int i;
+    for (i = 0; i < TEXTURE_MAX; i++) {
+        if (mTextureManage[i] == nullptr) {
+            break;
+        }
+    }
+    if (i >= TEXTURE_MAX) {
+        return false;
+    }
+    nDraw::FORMAT_TYPE fmt_type = nDraw::FORMAT_B5G5R5A1_UNORM;
+    if (fmt.m_bits.m_surfaceFormat == sce::Gnm::kSurfaceFormat8_8_8_8) {
+        fmt_type = nDraw::FORMAT_B8G8R8A8_UNORM;
+    }
+    sce::Gnm::Texture* ptex = new sce::Gnm::Texture();
+    u32 bpp = nDraw::Texture::calcBitCount(fmt_type) / 8;
+    u32 size = width * height * bpp;
+    void* paddr = MtMemory::getAllocator(MtMemoryAllocator::ONION)->memAlloc(size, 0x1000);
+    ptex->setBaseAddress(paddr);
+    ptex->setWidthMinus1(width - 1);
+    ptex->setHeightMinus1(height - 1);
+    ptex->setPitchMinus1(width * bpp - 1);
+    *pTex = ptex;
+    mTextureNum++;
+    return true;
 }
 
 __attribute__((weak)) bool cBrowserRenderDevicePS4::createVertexShader(void* src) {
@@ -918,12 +961,7 @@ __attribute__((weak)) bool cBrowserRenderDevicePS4::createVertexShader(void* src
     return {};
 }
 
-inline cBrowserRenderDevicePS4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cBrowserRenderDevicePS4::MyDTI cBrowserRenderDevicePS4::DTI("cBrowserRenderDevicePS4", &::MtObject::DTI, 1632ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cBrowserRenderDevicePS4::MyDTI::newInstance() const {
-    DDON_STUB("cBrowserRenderDevicePS4::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cBrowserRenderDevicePS4::getDTI() const {
+    return cBrowserRenderDevicePS4::DTI;
 }
 

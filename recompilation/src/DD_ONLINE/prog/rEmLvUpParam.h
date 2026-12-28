@@ -13,6 +13,7 @@ class MtAllocator;
 class MtDTI;
 class MtDataReader;
 class MtObject;
+class cpEmLvUpCtrl;
 class cpEmParamCtrl;
 
 // Declarations
@@ -29,6 +30,7 @@ using u32 = unsigned int;
 
 class cEmLvUpParam : public MtObject
 {
+    friend class cpEmLvUpCtrl;
     friend class cpEmParamCtrl;
     friend class rEmLvUpParam;
 public:

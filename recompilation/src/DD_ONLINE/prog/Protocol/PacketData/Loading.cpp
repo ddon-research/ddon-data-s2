@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataLoadingInfoSchedule::getDTI() const {
-    return CDataLoadingInfoSchedule::DTI;
+inline CDataLoadingInfoSchedule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataLoadingInfoSchedule::MyDTI CDataLoadingInfoSchedule::DTI("CDataLoadingInfoSchedule", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+inline CDataLoadingInfoSchedules::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataLoadingInfoSchedules::MyDTI CDataLoadingInfoSchedules::DTI("CDataLoadingInfoSchedules", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+MtObject* CDataLoadingInfoSchedule::MyDTI::newInstance() const {
+    return new (16u) CDataLoadingInfoSchedule;
 }
 
 void* CDataLoadingInfoSchedule::operator new(size_t sz, u32 align) {
@@ -23,27 +31,19 @@ void CDataLoadingInfoSchedule::operator delete(void* p_addr) {
     CDataLoadingInfoSchedule::getAllocator()->memFree(p_addr);
 }
 
-inline CDataLoadingInfoSchedule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-CDataLoadingInfoSchedule::MyDTI CDataLoadingInfoSchedule::DTI("CDataLoadingInfoSchedule", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
-
-MtObject* CDataLoadingInfoSchedule::MyDTI::newInstance() const {
-    return new (16u) CDataLoadingInfoSchedule;
-}
-
-const MtDTI& CDataLoadingInfoSchedules::getDTI() const {
-    return CDataLoadingInfoSchedules::DTI;
+MtObject* CDataLoadingInfoSchedules::MyDTI::newInstance() const {
+    return new (16u) CDataLoadingInfoSchedules;
 }
 
 void CDataLoadingInfoSchedules::operator delete(void* p_addr) {
     CDataLoadingInfoSchedules::getAllocator()->memFree(p_addr);
 }
 
-inline CDataLoadingInfoSchedules::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& CDataLoadingInfoSchedules::getDTI() const {
+    return CDataLoadingInfoSchedules::DTI;
+}
 
-CDataLoadingInfoSchedules::MyDTI CDataLoadingInfoSchedules::DTI("CDataLoadingInfoSchedules", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
-
-MtObject* CDataLoadingInfoSchedules::MyDTI::newInstance() const {
-    return new (16u) CDataLoadingInfoSchedules;
+const MtDTI& CDataLoadingInfoSchedule::getDTI() const {
+    return CDataLoadingInfoSchedule::DTI;
 }
 

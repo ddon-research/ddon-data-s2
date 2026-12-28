@@ -426,12 +426,6 @@ inline bool uGUIQuestInfo::isCleared() {
     return this->mIsCleared;
 }
 
-inline uGUIQuestInfo::stPoint::stPoint() {
-}
-
-inline uGUIQuestInfo::stRewardBase::stRewardBase() {
-}
-
 inline void* uGUIQuestInfo::cRewardItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -449,6 +443,40 @@ inline uGUIQuestInfo::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUIPopDetail01.h"
+#include "uGUIPopRmcQuestInfo.h"
+
+inline void uGUIQuestInfo::eventAdjustCursor() {
+    if (mFlowId == 2) {
+        adjustCursor();
+    }
+}
+
+inline void uGUIQuestInfo::eventCancel() {
+    if (mFlowId == 2) {
+        if (mIsWaitOrderProgress) {
+            mIsWaitOrderProgress = false;
+            sQuestManagerExt::getInstance()->cancelReqQuestOrder(mIndexData.getScheduleId());
+        }
+        cancelInfo();
+    }
+}
+
+inline const nQuest::cGUIInfoData& uGUIQuestInfo::getIndexData() {
+    return mIndexData;
+}
+
+inline void uGUIQuestInfo::hideItemDetail() {
+    if (mpPopDetail) {
+        mpPopDetail->setDraw(false);
+        mMain.mGuide.setDispBit(0);
+    }
+    mDrawItemId = 0;
+    mSelectItemId = 0;
+    if (mpPopBonus) {
+        mpPopBonus->setDraw(true);
+    }
+}
 
 inline void uGUIQuestInfo::setDispPos(const MtVector3& pos) {
     mDispPos = pos;
@@ -456,6 +484,21 @@ inline void uGUIQuestInfo::setDispPos(const MtVector3& pos) {
 
 inline void uGUIQuestInfo::setMode(nGUIExt::QUEST_DISP_MODE mode) {
     mMode = mode;
+}
+
+inline void uGUIQuestInfo::updateOrderWait() {
+    if (sQuestManagerExt::getInstance()->isFinishedOrderLightQuest()) {
+        setFlowId(1);
+    }
+}
+
+inline void uGUIQuestInfo::updateWait() {
+    if (mIsUpdateDetail) {
+        setupDetail();
+    }
+    if (!mIsUpdateDetail && mIsMove) {
+        setFlowId(2);
+    }
 }
 
 inline uGUIQuestInfo::cRewardItem::cRewardItem() : mRewardIndex(0), mRewardNum(0) {
@@ -469,7 +512,15 @@ inline void* uGUIQuestInfo::cRewardItem::operator new(size_t sz, u32 align) {
 inline uGUIQuestInfo::stMain::stMain() : mpInstNullCmd(nullptr), mpInstNullBonus(nullptr), mpInstNullDetail(nullptr), mpInstAnimWindowFrame(nullptr), mpInstAnimEmblem(nullptr), mpInstAnimPeriod(nullptr), mpObjMsgTitle(nullptr), mpObjMsgPeriod(nullptr), mpObjTexPeriod(nullptr) {
 }
 
+inline uGUIQuestInfo::stPoint::stPoint() : mpInstAnim(nullptr), mpObjMsgPt(nullptr), mpObjMsgVal(nullptr) {
+    // unproven
+}
+
 inline uGUIQuestInfo::stReward::stReward() : mpInstNull(nullptr) {
+}
+
+inline uGUIQuestInfo::stRewardBase::stRewardBase() : mpInstAnim(nullptr), mpObjMsg(nullptr) {
+    // unproven
 }
 
 inline uGUIQuestInfo::stVariable::stVariable() {

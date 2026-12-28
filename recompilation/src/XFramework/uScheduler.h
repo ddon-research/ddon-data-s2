@@ -217,8 +217,22 @@ inline void* uSchedulerEdit::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline bool uScheduler::isPause() {
+    // unproven
+    return mPause;
+}
+
 inline void uScheduler::memFree(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uScheduler::DTI)->memFree(p_addr);
+}
+
+inline void uScheduler::setLoop(bool loop) {
+    mLoop = loop;
+}
+
+inline MtAllocator* uSchedulerEdit::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uSchedulerEdit::DTI);
 }
 
 inline void uScheduler::operator delete(void* p_addr) {

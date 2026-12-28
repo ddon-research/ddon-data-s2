@@ -203,6 +203,15 @@ inline void* uShlAlchemyObj::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlAlchemyObj::DTI)->memAlloc(sz, align, ::uShlAlchemyObj::DTI.getID());
 }
 
+inline void uShlAlchemyObj::requestActiveEffect() {
+    mFlgRequestActiveEffect = true;
+}
+
+inline void uShlAlchemyObj::requestActiveSe(uDDOModel* pTarget) {
+    mFlgRequestActiveSe = true;
+    mpRequestActiveSeTarget = pTarget;
+}
+
 inline void uShlAlchemyObj::setAddCollision(s32 index) {
     if (index < 0) {
         return;

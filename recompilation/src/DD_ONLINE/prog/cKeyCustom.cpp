@@ -46,8 +46,16 @@ static const bool overlapGruopRuleTbl[22][22] = {
     {true, false, false, true, false, true, true, true, true, true, true, false, true, true, true, true, true, true, true, true, true, false},
 };
 
-const MtDTI& cKeyCustom::getDTI() const {
-    return cKeyCustom::DTI;
+MtObject* cKeyCustomManager::MyDTI::newInstance() const {
+    return new (16u) cKeyCustomManager;
+}
+
+void* cKeyCustomManager::operator new(size_t sz, u32 align) {
+    return cKeyCustomManager::getAllocator()->memAlloc(sz, align, cKeyCustomManager::DTI.getID());
+}
+
+MtObject* cKeyCustom::MyDTI::newInstance() const {
+    return new (16u) cKeyCustom;
 }
 
 cKeyCustom::cKeyCustom(const cKeyCustomParam* pRes) {
@@ -118,20 +126,39 @@ void cKeyCustom::setKbmBlank() {
     mSt.mTab = 0;
 }
 
-MtObject* cKeyCustom::MyDTI::newInstance() const {
-    return new (16u) cKeyCustom;
-}
-
-const MtDTI& cKeyCustomManager::getDTI() const {
-    return cKeyCustomManager::DTI;
-}
-
-void* cKeyCustomManager::operator new(size_t sz, u32 align) {
-    return cKeyCustomManager::getAllocator()->memAlloc(sz, align, cKeyCustomManager::DTI.getID());
-}
-
 cKeyCustomManager::cKeyCustomManager() {
     mCustomArray.mAutoDelete = true;
+}
+
+void cKeyCustomManager::setResourceKeyCustomParam(rKeyCustomParam* pRes, nHuman::JOB_ENUM jobId, nKeyCustom::KB_CUSTOM top, nKeyCustom::KB_CUSTOM end) {
+    mCustomArray.deleteAll(static_cast<size_t>(-1));
+    u32 indexMax = 0;
+    if (pRes) {
+        indexMax = pRes->getDataNum();
+    }
+    for (u32 i = top; i < end; i++) {
+        bool isFind = false;
+        u32 findIndex = 0;
+        for (u32 j = 0; j < indexMax; j++) {
+            cKeyCustomParam* pParam = pRes ? pRes->getData(j) : nullptr;
+            if (pParam && pParam->mKbc == i) {
+                isFind = true;
+                findIndex = j;
+                break;
+            }
+        }
+        if (isFind && pRes) {
+            cKeyCustom* pKc = new (16u) cKeyCustom(pRes->getData(findIndex));
+            if (pKc) {
+                mCustomArray.add(pKc);
+            }
+        } else {
+            cKeyCustom* pKc = new (16u) cKeyCustom();
+            if (pKc) {
+                mCustomArray.add(pKc);
+            }
+        }
+    }
 }
 
 cKeyCustomManager::~cKeyCustomManager() {
@@ -140,9 +167,18 @@ cKeyCustomManager::~cKeyCustomManager() {
 void cKeyCustomManager::createProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) cKeyCustomManager& cKeyCustomManager::operator=(const cKeyCustomManager& custom) {
-    DDON_STUB("cKeyCustomManager::operator=")
-    __builtin_unreachable();
+cKeyCustomManager& cKeyCustomManager::operator=(const cKeyCustomManager& custom) {
+    mCustomArray.deleteAll(true);
+    mUserName = custom.mUserName;
+    u32 num = custom.mCustomArray.length();
+    for (u32 i = 0; i < num; i++) {
+        cKeyCustom* pKey = new (16u) cKeyCustom();
+        if (pKey != nullptr) {
+            *pKey = *custom.mCustomArray.at(i);
+            mCustomArray.add(pKey);
+        }
+    }
+    return *this;
 }
 
 __attribute__((weak)) bool cKeyCustomManager::isEqual(const cKeyCustomManager& custom, bool isCheckName) const {
@@ -150,19 +186,30 @@ __attribute__((weak)) bool cKeyCustomManager::isEqual(const cKeyCustomManager& c
     return {};
 }
 
-__attribute__((weak)) void cKeyCustomManager::dataWrite(u8 jobId, MtDataWriter& dw) {
-    DDON_STUB("cKeyCustomManager::dataWrite")
-    /* stub */
-}
-
-__attribute__((weak)) void cKeyCustomManager::dataRead(MtDataReader& rd, s32 subVersion) {
-    DDON_STUB("cKeyCustomManager::dataRead")
-    /* stub */
-}
-
-__attribute__((weak)) void cKeyCustomManager::setResourceKeyCustomParam(rKeyCustomParam* pRes, nHuman::JOB_ENUM jobId, nKeyCustom::KB_CUSTOM top, nKeyCustom::KB_CUSTOM end) {
-    DDON_STUB("cKeyCustomManager::setResourceKeyCustomParam")
-    /* stub */
+void cKeyCustomManager::setSoloExcludeModifierKey() {
+    u32 num = mCustomArray.length();
+    for (u32 i = 0; i < num; i++) {
+        cKeyCustom* pSrc = mCustomArray.at(i);
+        pSrc->clrSoloExcludeModifierKey();
+        for (u32 j = 0; j < num; j++) {
+            cKeyCustom* pDst = mCustomArray.at(j);
+            if (i == j) {
+                continue;
+            }
+            if (pSrc->isValidKey() && pDst->isValidKey() && pSrc->mSt.mKey == pDst->mSt.mKey && !pSrc->isCtrl() && !pSrc->isShift() && !pSrc->isAlt() && !pSrc->isTab()) {
+                if (pDst->isCtrl()) { pSrc->onSoloExcludeModifierKey(nKeyCustom::EXCLUDE_CTRL); }
+                if (pDst->isShift()) { pSrc->onSoloExcludeModifierKey(nKeyCustom::EXCLUDE_SHIFT); }
+                if (pDst->isAlt()) { pSrc->onSoloExcludeModifierKey(nKeyCustom::EXCLUDE_ALT); }
+                if (pDst->isTab()) { pSrc->onSoloExcludeModifierKey(nKeyCustom::EXCLUDE_TAB); }
+            }
+            if (pSrc->isValidBtn() && pDst->isValidBtn() && pSrc->mSt.mBtn == pDst->mSt.mBtn && !pSrc->isCtrl() && !pSrc->isShift() && !pSrc->isAlt() && !pSrc->isTab()) {
+                if (pDst->isCtrl()) { pSrc->onSoloExcludeModifierKey(nKeyCustom::EXCLUDE_CTRL); }
+                if (pDst->isShift()) { pSrc->onSoloExcludeModifierKey(nKeyCustom::EXCLUDE_SHIFT); }
+                if (pDst->isAlt()) { pSrc->onSoloExcludeModifierKey(nKeyCustom::EXCLUDE_ALT); }
+                if (pDst->isTab()) { pSrc->onSoloExcludeModifierKey(nKeyCustom::EXCLUDE_TAB); }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cKeyCustomManager::checkOverlap() {
@@ -184,13 +231,54 @@ bool cKeyCustomManager::isExistOverlap() {
     return false;
 }
 
-__attribute__((weak)) void cKeyCustomManager::setSoloExcludeModifierKey() {
-    DDON_STUB("cKeyCustomManager::setSoloExcludeModifierKey")
-    /* stub */
+void cKeyCustomManager::dataWrite(u8 jobId, MtDataWriter& dw) {
+    dw.writeU8(jobId);
+    char str[49];
+    strncpy(str, mUserName.ptr(), 48);
+    dw.writeString(str);
+    u32 len = mCustomArray.length();
+    dw.writeU8(len);
+    for (u32 i = 0; i < len; i++) {
+        cKeyCustom* pKc = mCustomArray.at(i);
+        if (pKc) {
+            pKc->dataWrite(dw);
+        }
+    }
 }
 
-MtObject* cKeyCustomManager::MyDTI::newInstance() const {
-    return new (16u) cKeyCustomManager;
+void cKeyCustomManager::dataRead(MtDataReader& rd, s32 subVersion) {
+    u8 jobId = rd.readU8();
+    (void)jobId;
+    char str[49];
+    rd.readString(str, sizeof(str));
+    mUserName = str;
+    u32 len = rd.readU8();
+    u32 newLen = mCustomArray.length();
+    for (u32 i = 0; i < len; i++) {
+        cKeyCustom tmp;
+        tmp.dataRead(rd);
+        bool isSwap = false;
+        for (u32 j = 0; j < newLen; j++) {
+            cKeyCustom* pKc = mCustomArray.at(j);
+            if (pKc == nullptr) {
+                continue;
+            }
+            if (pKc->getKbcIndex() == tmp.getKbcIndex()) {
+                *pKc = tmp.mSt;
+                isSwap = true;
+                break;
+            }
+        }
+        (void)isSwap;
+    }
+}
+
+const MtDTI& cKeyCustom::getDTI() const {
+    return cKeyCustom::DTI;
+}
+
+const MtDTI& cKeyCustomManager::getDTI() const {
+    return cKeyCustomManager::DTI;
 }
 
 inline cKeyCustomManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

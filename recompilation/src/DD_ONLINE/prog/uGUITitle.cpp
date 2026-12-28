@@ -49,8 +49,21 @@ extern bool isRunLauncher;
 
 MT_CHAR gResourceVersion[64];
 
-const MtDTI& uGUITitle::getDTI() const {
-    return uGUITitle::DTI;
+static const MtFloat4 mMenuUVTable[6] = {
+    MtFloat4(0.0f, 760.0f, 390.0f, 808.0f),
+    MtFloat4(0.0f, 760.0f, 390.0f, 808.0f),
+    MtFloat4(0.0f, 808.0f, 390.0f, 856.0f),
+    MtFloat4(0.0f, 856.0f, 390.0f, 904.0f),
+    MtFloat4(0.0f, 904.0f, 390.0f, 952.0f),
+    MtFloat4(646.0f, 760.0f, 1024.0f, 808.0f),
+};
+
+inline uGUITitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUITitle::MyDTI uGUITitle::DTI("uGUITitle", &::uGUIBase::DTI, 2640ul, 0u, 0u);
+
+MtObject* uGUITitle::MyDTI::newInstance() const {
+    return new (16u) uGUITitle;
 }
 
 void* uGUITitle::operator new(size_t sz, u32 align) {
@@ -145,6 +158,156 @@ __attribute__((weak)) void uGUITitle::setup() {
     /* stub */
 }
 
+void uGUITitle::createMenu() {
+        static const u32 mMenuTable[2][5] = {
+            { SEL_START, SEL_CREDITS, SEL_CONFIG, SEL_EXIT, SEL_NONE },
+            { SEL_START, SEL_OPENING_MOVIE, SEL_CREDITS, SEL_CONFIG, SEL_EXIT },
+        };
+        u32 menuTableIdx = sGame::getInstance()->isOpeningMovieLook();
+    if (menuTableIdx != 0) {
+        mMenuNum = 5;
+    } else {
+        mMenuNum = 4;
+    }
+    cGUIObjTexture* pTex00;
+        cGUIObjTexture* pTex01;
+        cGUIObjTexture* pTex02;
+        for (s32 i = 0; i < mMenuNum; i++) {
+            mMenuTag[i] = mMenuTable[menuTableIdx][i];
+            mpInstMenu[i] = ManageDuplicateAuto(getInstance(20, false));
+            copyInstanceExecuteTree(getInstance(20, false), mpInstMenu[i]);
+            setInstanceVisibleTree(mpInstMenu[i], true);
+            static_cast<cGUIInstNull*>(mpInstMenu[i])->setPositionY(mDistCursor * i);
+            pTex00 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[i], 4));
+            pTex01 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[i], 5));
+            pTex02 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[i], 2));
+            if (pTex00 != nullptr && pTex01 != nullptr && pTex02 != nullptr) {
+                pTex00->setTextureRect(::elf_mMenuUVTable_25b54b0[mMenuTag[i]]);
+                pTex01->setTextureRect(::elf_mMenuUVTable_25b54b0[mMenuTag[i]]);
+                pTex02->setTextureRect(::elf_mMenuUVTable_25b54b0[mMenuTag[i]]);
+            }
+        }
+        setInstanceVisibleTree(getInstance(20, false), false);
+        setInstanceExecuteTree(getInstance(20, false), false);
+}
+
+u32 uGUITitle::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        switch (msg->pSender->getCurrentTag()) {
+        case 1:
+            setSequenceIdWithTexRect(msg->pSender->getCurrentPos(), 1000000);
+            setNextFunc(&uGUITitle::updateOut);
+            setFlowAndInit(4, false);
+            mpInstAnimFixLogo->setSequenceId(3);
+            mpInstAnimLogoBack->setSequenceId(3);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mpSoundRes, 1, reinterpret_cast<uintptr>(this), nullptr, nullptr);
+            break;
+        case 2:
+            setSequenceIdWithTexRect(msg->pSender->getCurrentPos(), 1000000);
+            setFlowAndInit(11, false);
+            mpInstAnimFixLogo->setSequenceId(3);
+            mpInstAnimLogoBack->setSequenceId(3);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mpSoundRes, 2, reinterpret_cast<uintptr>(this), nullptr, nullptr);
+            mRno = 1;
+            setNextFunc(&uGUITitle::updateMovie);
+            break;
+        case 3:
+        case 4:
+            setSequenceIdWithTexRect(msg->pSender->getCurrentPos(), 1000000);
+            mRno = 7;
+            setNextFunc(&uGUITitle::updateCredit);
+            setFlowAndInit(7, false);
+            mpInstAnimFixLogo->setSequenceId(1000003);
+            mpInstAnimLogoBack->setSequenceId(1000003);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 2, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+            break;
+        case 5:
+            setSequenceIdWithTexRect(msg->pSender->getCurrentPos(), 1000000);
+            setNextFunc(&uGUITitle::updateGameExit);
+            setFlowAndInit(4, false);
+            mpInstAnimFixLogo->setSequenceId(3);
+            mpInstAnimLogoBack->setSequenceId(3);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 2, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+            break;
+        }
+        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+            evCtrlMove(msg);
+        } else {
+            updateDisp();
+        }
+    }
+    return 0;
+}
+
+u32 uGUITitle::evCtrlMove(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->reason != nGUIExt::MOUSE_OVER && msg->reason != nGUIExt::MOUSE_DECIDE) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 1, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+        }
+        mPosYCursorTgt = mPosYCursorInit + mDistCursor * msg->pSender->getCurrentPos();
+        for (s32 i = 0; i < mMenuNum; i++) {
+            if (i == msg->pSender->getCurrentPos()) {
+                setSequenceIdWithTexRect(i, 4);
+            } else {
+                setSequenceIdWithTexRect(i, 1);
+            }
+        }
+        updateDisp();
+    }
+    return 0;
+}
+
+void uGUITitle::updateDisp() {
+    if (mpCtrl == nullptr) {
+        return;
+    }
+    if (mpInstNull == nullptr || mpInstNull->getDTI() != cGUIInstNull::DTI) {
+        return;
+    }
+    if (mpInstScr == nullptr || mpInstScr->getDTI() != cGUIInstNull::DTI) {
+        return;
+    }
+    if (mpGUIMenuChild != nullptr) {
+        if (mpCtrl->getCurrentTag() != SEL_CREDITS) {
+            mAlpha -= sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+            if (mAlpha < 0.5f) {
+                mAlpha = 0.5f;
+            }
+        }
+    } else {
+        mAlpha += sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+        if (mAlpha > 1.0f) {
+            mAlpha = 1.0f;
+        }
+    }
+    static_cast<cGUIInstNull*>(mpInstNull)->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
+    f32 fMove = mPosYCursorTgt - static_cast<cGUIInstNull*>(mpInstScr)->getPositionY();
+    if (fabsf(fMove) > 1.0f) {
+        fMove *= 0.5f;
+        static_cast<cGUIInstNull*>(mpInstScr)->setPositionY(static_cast<cGUIInstNull*>(mpInstScr)->getPositionY() + fMove);
+    } else {
+        static_cast<cGUIInstNull*>(mpInstScr)->setPositionY(mPosYCursorTgt);
+    }
+}
+
+void uGUITitle::updateInit() {
+    MtSize DefaultSize;
+    MtSize size;
+    DefaultSize = MtSizeF(mpObjWindows[1]->getSize());
+    applyCast(mpObjMsg, getObjectFromId(getInstance(42, false), 2));
+    size.h = DefaultSize.h * mpObjMsg->getLineNum(0);
+    size.w = mpObjMsg->mMsgWidth;
+    MtSize tmpSize = size - DefaultSize;
+    MtFloat2 ofs;
+    ofs.x = tmpSize.w;
+    mpObjWindows[0]->setPositionX(mpObjWindows[0]->getPositionX() - ofs.x);
+    size.w = floor(static_cast<f32>(size.w));
+    size.h = floor(static_cast<f32>(size.h));
+    mpObjWindows[1]->setSize(MtFloat2(size.w, size.h));
+    sGame::getInstance()->fadeIn(0.0f, 0);
+    setNextFunc(&uGUITitle::updateIn);
+}
+
 void uGUITitle::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
@@ -180,30 +343,32 @@ void uGUITitle::kill() {
 void uGUITitle::updatePtr() {
 }
 
-void uGUITitle::updateInit() {
-    MtSize DefaultSize;
-    MtSize size;
-    DefaultSize = MtSizeF(mpObjWindows[1]->getSize());
-    applyCast(mpObjMsg, getObjectFromId(getInstance(42, false), 2));
-    size.h = DefaultSize.h * mpObjMsg->getLineNum(0);
-    size.w = mpObjMsg->mMsgWidth;
-    MtSize tmpSize = size - DefaultSize;
-    MtFloat2 ofs;
-    ofs.x = tmpSize.w;
-    mpObjWindows[0]->setPositionX(mpObjWindows[0]->getPositionX() - ofs.x);
-    size.w = floor(static_cast<f32>(size.w));
-    size.h = floor(static_cast<f32>(size.h));
-    mpObjWindows[1]->setSize(MtFloat2(size.w, size.h));
-    sGame::getInstance()->fadeIn(0.0f, 0);
-    setNextFunc(&uGUITitle::updateIn);
-}
-
 void uGUITitle::updateIn() {
     if (!mIsFlowEnd) {
         return;
     }
     setSequenceIdWithTexRect(mpCtrl->getCurrentPos(), 4u);
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateWait);
+}
+
+void uGUITitle::setSequenceIdWithTexRect(s32 index, u32 seqId) {
+    if (index > -1) {
+        if (index < mMenuNum) {
+            setSequenceId(static_cast<cGUIInstAnimation*>(mpInstMenu[index]), seqId, false);
+            cGUIObjTexture* pTex00 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[index], 4u));
+            cGUIObjTexture* pTex01 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[index], 5u));
+            cGUIObjTexture* pTex02 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[index], 2u));
+            if (pTex00 != nullptr) {
+                if (pTex01 != nullptr) {
+                    if (pTex02 != nullptr) {
+                        pTex00->setTextureRect(elf_mMenuUVTable_25b54b0[mMenuTag[index]]);
+                        pTex01->setTextureRect(elf_mMenuUVTable_25b54b0[mMenuTag[index]]);
+                        pTex02->setTextureRect(elf_mMenuUVTable_25b54b0[mMenuTag[index]]);
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uGUITitle::updateWait() {
@@ -219,16 +384,6 @@ void uGUITitle::updateWait() {
             mpCtrl->execute();
         }
     }
-}
-
-void uGUITitle::updateOut() {
-    updateDisp();
-    if (!mIsFlowEnd) {
-        return;
-    }
-    mIsEffectOff = true;
-    sGame::getInstance()->fadeOut(0.0f, 0u);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateExit);
 }
 
 void uGUITitle::updateMovie() {
@@ -442,6 +597,16 @@ void uGUITitle::updateCredit() {
     }
 }
 
+void uGUITitle::updateOut() {
+    updateDisp();
+    if (!mIsFlowEnd) {
+        return;
+    }
+    mIsEffectOff = true;
+    sGame::getInstance()->fadeOut(0.0f, 0u);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateExit);
+}
+
 void uGUITitle::updateExit() {
     mIsEffectOff = true;
     end();
@@ -458,300 +623,7 @@ void uGUITitle::updateGameExit() {
     sMain::getInstance()->exit();
 }
 
-u32 uGUITitle::evCtrlDecide(cControl::Message* msg) {
-    // Approximate from the ELF
-    if (msg != nullptr) {
-        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
-            switch ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) - 1u) {
-                case 0:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateOut);
-                    setFlowAndInit(4u, false);
-                    mpInstAnimFixLogo->setSequenceId(3u);
-                    mpInstAnimLogoBack->setSequenceId(3u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mpSoundRes, 1u, reinterpret_cast<const uintptr>(this), static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                case 1:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    setFlowAndInit(11u, false);
-                    mpInstAnimFixLogo->setSequenceId(3u);
-                    mpInstAnimLogoBack->setSequenceId(3u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mpSoundRes, 2u, reinterpret_cast<const uintptr>(this), static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    mRno = 1;
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateMovie);
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                case 2:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    mRno = 7;
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateCredit);
-                    setFlowAndInit(7u, false);
-                    mpInstAnimFixLogo->setSequenceId(0xF4243u);
-                    mpInstAnimLogoBack->setSequenceId(0xF4243u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 2u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                case 3:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    mRno = 7;
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateCredit);
-                    setFlowAndInit(7u, false);
-                    mpInstAnimFixLogo->setSequenceId(0xF4243u);
-                    mpInstAnimLogoBack->setSequenceId(0xF4243u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 2u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                case 4:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateGameExit);
-                    setFlowAndInit(4u, false);
-                    mpInstAnimFixLogo->setSequenceId(3u);
-                    mpInstAnimLogoBack->setSequenceId(3u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 2u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                default:
-                {
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-            }
-        } else {
-            switch (msg->pSender->getCurrentTag() - 1u) {
-                case 0:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateOut);
-                    setFlowAndInit(4u, false);
-                    mpInstAnimFixLogo->setSequenceId(3u);
-                    mpInstAnimLogoBack->setSequenceId(3u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mpSoundRes, 1u, reinterpret_cast<const uintptr>(this), static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                case 1:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    setFlowAndInit(11u, false);
-                    mpInstAnimFixLogo->setSequenceId(3u);
-                    mpInstAnimLogoBack->setSequenceId(3u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mpSoundRes, 2u, reinterpret_cast<const uintptr>(this), static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    mRno = 1;
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateMovie);
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                case 2:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    mRno = 7;
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateCredit);
-                    setFlowAndInit(7u, false);
-                    mpInstAnimFixLogo->setSequenceId(0xF4243u);
-                    mpInstAnimLogoBack->setSequenceId(0xF4243u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 2u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                case 3:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    mRno = 7;
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateCredit);
-                    setFlowAndInit(7u, false);
-                    mpInstAnimFixLogo->setSequenceId(0xF4243u);
-                    mpInstAnimLogoBack->setSequenceId(0xF4243u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 2u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                case 4:
-                {
-                    setSequenceIdWithTexRect(static_cast<s32>(msg->pSender->getCurrentTag()), 0xF4240u);
-                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateGameExit);
-                    setFlowAndInit(4u, false);
-                    mpInstAnimFixLogo->setSequenceId(3u);
-                    mpInstAnimLogoBack->setSequenceId(3u);
-                    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 2u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-                default:
-                {
-                    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                        evCtrlMove(msg);
-                        return 0;
-                    } else {
-                        updateDisp();
-                        return 0;
-                    }
-                    break;
-                }
-            }
-        }
-    } else {
-        return 0;
-    }
-}
-
-u32 uGUITitle::evCtrlMove(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (msg->reason != nGUIExt::MOUSE_OVER && msg->reason != nGUIExt::MOUSE_DECIDE) {
-            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 1, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
-        }
-        mPosYCursorTgt = mPosYCursorInit + mDistCursor * msg->pSender->getCurrentPos();
-        for (s32 i = 0; i < mMenuNum; i++) {
-            if (i == msg->pSender->getCurrentPos()) {
-                setSequenceIdWithTexRect(i, 4);
-            } else {
-                setSequenceIdWithTexRect(i, 1);
-            }
-        }
-        updateDisp();
-    }
-    return 0;
-}
-
-void uGUITitle::updateDisp() {
-    if (mpCtrl == nullptr) {
-        return;
-    }
-    if (mpInstNull == nullptr || mpInstNull->getDTI() != cGUIInstNull::DTI) {
-        return;
-    }
-    if (mpInstScr == nullptr || mpInstScr->getDTI() != cGUIInstNull::DTI) {
-        return;
-    }
-    if (mpGUIMenuChild != nullptr) {
-        if (mpCtrl->getCurrentTag() != SEL_CREDITS) {
-            mAlpha -= sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
-            if (mAlpha < 0.5f) {
-                mAlpha = 0.5f;
-            }
-        }
-    } else {
-        mAlpha += sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
-        if (mAlpha > 1.0f) {
-            mAlpha = 1.0f;
-        }
-    }
-    static_cast<cGUIInstNull*>(mpInstNull)->setColorScale(MtVector4(1.0f, 1.0f, 1.0f, mAlpha));
-    f32 fMove = mPosYCursorTgt - static_cast<cGUIInstNull*>(mpInstScr)->getPositionY();
-    if (fabsf(fMove) > 1.0f) {
-        fMove *= 0.5f;
-        static_cast<cGUIInstNull*>(mpInstScr)->setPositionY(static_cast<cGUIInstNull*>(mpInstScr)->getPositionY() + fMove);
-    } else {
-        static_cast<cGUIInstNull*>(mpInstScr)->setPositionY(mPosYCursorTgt);
-    }
-}
-
-__attribute__((weak)) void uGUITitle::createMenu() {
-    DDON_STUB("uGUITitle::createMenu")
-    /* stub */
-}
-
-void uGUITitle::setSequenceIdWithTexRect(s32 index, u32 seqId) {
-    if (index > -1) {
-        if (index < mMenuNum) {
-            setSequenceId(static_cast<cGUIInstAnimation*>(mpInstMenu[index]), seqId, false);
-            cGUIObjTexture* pTex00 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[index], 4u));
-            cGUIObjTexture* pTex01 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[index], 5u));
-            cGUIObjTexture* pTex02 = static_cast<cGUIObjTexture*>(getObjectFromId(mpInstMenu[index], 2u));
-            if (pTex00 != nullptr) {
-                if (pTex01 != nullptr) {
-                    if (pTex02 != nullptr) {
-                        pTex00->setTextureRect(elf_mMenuUVTable_25b54b0[mMenuTag[index]]);
-                        pTex01->setTextureRect(elf_mMenuUVTable_25b54b0[mMenuTag[index]]);
-                        pTex02->setTextureRect(elf_mMenuUVTable_25b54b0[mMenuTag[index]]);
-                    }
-                }
-            }
-        }
-    }
-}
-
-inline uGUITitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUITitle::MyDTI uGUITitle::DTI("uGUITitle", &::uGUIBase::DTI, 2640ul, 0u, 0u);
-
-MtObject* uGUITitle::MyDTI::newInstance() const {
-    return new (16u) uGUITitle;
+const MtDTI& uGUITitle::getDTI() const {
+    return uGUITitle::DTI;
 }
 

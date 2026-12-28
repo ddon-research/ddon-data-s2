@@ -27,8 +27,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIArisenCardPopPawn::getDTI() const {
-    return uGUIArisenCardPopPawn::DTI;
+inline uGUIArisenCardPopPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIArisenCardPopPawn::MyDTI uGUIArisenCardPopPawn::DTI("uGUIArisenCardPopPawn", &::uGUIBase::DTI, 3456ul, 0u, 0u);
+
+MtObject* uGUIArisenCardPopPawn::MyDTI::newInstance() const {
+    return new (16u) uGUIArisenCardPopPawn;
 }
 
 void* uGUIArisenCardPopPawn::operator new(size_t sz, u32 align) {
@@ -85,6 +89,60 @@ void uGUIArisenCardPopPawn::setup() {
     initCommon();
     updateLineDisp();
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIArisenCardPopPawn::updateWait);
+}
+
+void uGUIArisenCardPopPawn::initCommon() {
+    cGUIObjMessage* pmsg;
+    pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(245, 4));
+    if (pmsg != nullptr) {
+        setObjectMessage(pmsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 0), 0, false);
+    }
+    deleteControl(mpCtrl);
+    mpCtrl = createControl<cVerticalList>(2, nullptr, 1);
+    if (mpCtrl != nullptr) {
+        mpCtrl->setMessageEvent(&uGUIArisenCardPopPawn::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        mpCtrl->setMessageEvent(&uGUIArisenCardPopPawn::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        mpCtrl->setMessageEvent(&uGUIArisenCardPopPawn::evCtrlCursorUD, nGUIExt::TRG_UP, nullptr);
+        mpCtrl->setMessageEvent(&uGUIArisenCardPopPawn::evCtrlCursorUD, nGUIExt::TRG_DOWN, nullptr);
+        mpCtrl->setMessageEvent(&uGUIArisenCardPopPawn::evCtrlCursorLR, nGUIExt::TRG_LEFT, nullptr);
+        mpCtrl->setMessageEvent(&uGUIArisenCardPopPawn::evCtrlCursorLR, nGUIExt::TRG_RIGHT, nullptr);
+        mpCtrl->setMessageEvent(&uGUIArisenCardPopPawn::evCtrlMouseClick, nGUIExt::MOUSE_LCLICK, nullptr);
+        mpCtrl->setTrgLoop(true);
+        mpCtrl->setCurrentPos(0, false);
+        mpCtrl->setFocus(true);
+    }
+    MtFloat2 size;
+    size.x = static_cast<f32>(getVariableInitParamS32FromId(12));
+    size.y = static_cast<f32>(getVariableInitParamS32FromId(13));
+    mTextBox.setup(this, getInstance(247, false), size, mInitComment.ptr(), COMMENT_STR_MAX, true);
+    mTextBox.addMouseTouchList(mpCtrl, 0, -1, true);
+    mButtonOK.setup(this, getInstance(248, false), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 1), -1.0f);
+    mButtonOK.addMouseTouchList(mpCtrl, 1, 0, true);
+    mButtonNG.setup(this, getInstance(249, false), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 2), -1.0f);
+    mButtonNG.addMouseTouchList(mpCtrl, 1, 1, true);
+}
+
+void uGUIArisenCardPopPawn::updateLineDisp() {
+    if (mpCtrl == nullptr) {
+        return;
+    }
+    if (mpCtrl->getCurrentPos() == 1) {
+        mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
+        mButtonOK.uGUIBase::cReferenceUIButton::setFocus(mSelectButton == 0);
+        mButtonNG.uGUIBase::cReferenceUIButton::setFocus(mSelectButton == 1);
+    } else {
+        if (mpCtrl->getCurrentPos() == 0) {
+            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
+            mButtonOK.uGUIBase::cReferenceUIButton::setFocus(false);
+            mButtonNG.uGUIBase::cReferenceUIButton::setFocus(false);
+        }
+    }
+}
+
+void uGUIArisenCardPopPawn::updateWait() {
+    (&mButtonOK)->update();
+    (&mButtonNG)->update();
+    mTextBox.uGUIBase::cReferenceUITextBox::update();
 }
 
 void uGUIArisenCardPopPawn::kill() {
@@ -157,12 +215,6 @@ void uGUIArisenCardPopPawn::moveEvent() {
     }
 }
 
-void uGUIArisenCardPopPawn::updateWait() {
-    (&mButtonOK)->update();
-    (&mButtonNG)->update();
-    mTextBox.uGUIBase::cReferenceUITextBox::update();
-}
-
 u32 uGUIArisenCardPopPawn::evCtrlCancel(cControl::Message* pMsg) {
     mSelectButton = 1;
     setInputEvent(66u);
@@ -217,33 +269,7 @@ u32 uGUIArisenCardPopPawn::evCtrlMouseClick(cControl::Message* pMsg) {
     return 0;
 }
 
-__attribute__((weak)) void uGUIArisenCardPopPawn::initCommon() {
-    DDON_STUB("uGUIArisenCardPopPawn::initCommon")
-    /* stub */
-}
-
-void uGUIArisenCardPopPawn::updateLineDisp() {
-    if (mpCtrl == nullptr) {
-        return;
-    }
-    if (mpCtrl->getCurrentPos() == 1) {
-        mTextBox.uGUIBase::cReferenceUITextBox::setFocus(false);
-        mButtonOK.uGUIBase::cReferenceUIButton::setFocus(mSelectButton == 0);
-        mButtonNG.uGUIBase::cReferenceUIButton::setFocus(mSelectButton == 1);
-    } else {
-        if (mpCtrl->getCurrentPos() == 0) {
-            mTextBox.uGUIBase::cReferenceUITextBox::setFocus(true);
-            mButtonOK.uGUIBase::cReferenceUIButton::setFocus(false);
-            mButtonNG.uGUIBase::cReferenceUIButton::setFocus(false);
-        }
-    }
-}
-
-inline uGUIArisenCardPopPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIArisenCardPopPawn::MyDTI uGUIArisenCardPopPawn::DTI("uGUIArisenCardPopPawn", &::uGUIBase::DTI, 3456ul, 0u, 0u);
-
-MtObject* uGUIArisenCardPopPawn::MyDTI::newInstance() const {
-    return new (16u) uGUIArisenCardPopPawn;
+const MtDTI& uGUIArisenCardPopPawn::getDTI() const {
+    return uGUIArisenCardPopPawn::DTI;
 }
 

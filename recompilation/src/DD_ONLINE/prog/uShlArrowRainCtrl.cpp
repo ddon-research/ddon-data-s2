@@ -25,16 +25,109 @@
 #define DDON_STUB(name)
 #endif
 
+MtObject* uShlArrowRainCtrl::MyDTI::newInstance() const {
+    return new (16u) uShlArrowRainCtrl;
+}
+
+MtObject* cShlParamArrowRainCtrl::MyDTI::newInstance() const {
+    return new (16u) cShlParamArrowRainCtrl;
+}
+
+MtObject* cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI)->memAlloc(sizeof(cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl), 16u, cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI.getID())) cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl;
+}
+
+uShlArrowRainCtrl::~uShlArrowRainCtrl() {
+}
+
+void uShlArrowRainCtrl::setup() {
+    this->uShlGenerator::setup();
+    uDDOModel* t0 = mpOwner;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->isEnable()) {
+        if (t0->mIsHuman) {
+            if (t0->getOcdCtrlPtr()->isOcdActive(12292u)) {
+                unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376);
+                if (t1 != 0) {
+                    if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)) + 255) > 9) {
+                        mIsExplosion = false;
+                    } else {
+                        u32 t2 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)));
+                        mIsExplosion = static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t1 + (static_cast<unsigned long>(t2) * 80)) + (static_cast<unsigned long>(nHuman::getCustomSkillIdArrayIndex(nHuman::CUSTOM_SKILL_ID_07)) * 4)) + 2376)) > 0;
+                    }
+                } else {
+                    mIsExplosion = false;
+                }
+            }
+        }
+    }
+}
+
+void uShlArrowRainCtrl::initSub() {
+}
+
+void uShlArrowRainCtrl::updateEfcHandle() {
+    this->uShlBase::updateEfcHandle();
+}
+
+void uShlArrowRainCtrl::updateSub() {
+    if (mShlSetNum >= getShlParam()->shlList.length()) {
+        requestKill();
+        return;
+    }
+    
+    while (true) {
+        const cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl* pParam = static_cast<const cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl*>(getShlParam()->shlList[mShlSetNum]);
+        if (mShlSetFrame >= pParam->waitFrame) {
+            MtVector3 realOffset(pParam->offset);
+            if (getShlParam()->isOwnerScaleOffset) {
+                if (getOwner() != nullptr) {
+                    realOffset *= getOwner()->mScale.x;
+                }
+            }
+            MtVector3 pos(realOffset);
+            pos.x += nDDOMath::random(-pParam->offsetRnd.x, pParam->offsetRnd.x);
+            pos.y += nDDOMath::random(-pParam->offsetRnd.y, pParam->offsetRnd.y);
+            pos.z += nDDOMath::random(-pParam->offsetRnd.z, pParam->offsetRnd.z);
+            u32 shlNo = mIsExplosion ? pParam->getExplodeShlNo() : pParam->shlNo;
+            setShl(shlNo, pos,
+                   pParam->degX + nDDOMath::random(-pParam->degRndX, pParam->degRndX),
+                   pParam->degY + nDDOMath::random(-pParam->degRndY, pParam->degRndY));
+            mShlSetNum++;
+            if (mShlSetNum >= getShlParam()->shlList.length()) {
+                requestKill();
+                mIsKillReq = true;
+                break;
+            }
+        } else {
+            mShlSetFrame += getDeltaTime();
+            break;
+        }
+    }
+}
+
+void uShlArrowRainCtrl::setShl(u32 shlNo, const MtVector3& offset, f32 degX, f32 degY) {
+    if (static_cast<const cShlParamArrowRainCtrl*>(mpShlParam2)->shlList.mpArray[mShlSetNum] == nullptr) {
+        return;
+    }
+    if (mUseArrowNum < static_cast<cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl*>(static_cast<const cShlParamArrowRainCtrl*>(mpShlParam2)->shlList.mpArray[mShlSetNum])->getUnderArrowNum()) {
+    } else {
+        this->uShlGenerator::setShl(shlNo, offset, degX, degY);
+    }
+}
+
+void cShlParamArrowRainCtrl::createProperty(MtPropertyList& s) {
+    this->cShlParamGenerator::createProperty(s);
+}
+
 const MtDTI& cShlParamArrowRainCtrl::getDTI() const {
     return cShlParamArrowRainCtrl::DTI;
 }
 
 MtDTI& cShlParamArrowRainCtrl::getShlDTI() const {
     return uShlArrowRainCtrl::DTI;
-}
-
-void cShlParamArrowRainCtrl::createProperty(MtPropertyList& s) {
-    this->cShlParamGenerator::createProperty(s);
 }
 
 void cShlParamArrowRainCtrl::copy(const cShlParamBase* pParamBase) {
@@ -78,12 +171,8 @@ void cShlParamArrowRainCtrl::addShlList(const cShlParamGenerator* pParam) {
     }
 }
 
-MtObject* cShlParamArrowRainCtrl::MyDTI::newInstance() const {
-    return new (16u) cShlParamArrowRainCtrl;
-}
-
-const MtDTI& cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::getDTI() const {
-    return cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI;
+const MtDTI& uShlArrowRainCtrl::getDTI() const {
+    return uShlArrowRainCtrl::DTI;
 }
 
 void cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::createProperty(MtPropertyList& s) {
@@ -93,66 +182,8 @@ void cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::createProperty(MtProp
     s << MtProperty(static_cast<MtObject*>(this), "radiusRate", &radiusRate, 0u, 0u);
 }
 
-MtObject* cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI)->memAlloc(sizeof(cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl), 16u, cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI.getID())) cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl;
-}
-
-const MtDTI& uShlArrowRainCtrl::getDTI() const {
-    return uShlArrowRainCtrl::DTI;
-}
-
-uShlArrowRainCtrl::~uShlArrowRainCtrl() {
-}
-
-void uShlArrowRainCtrl::setup() {
-    this->uShlGenerator::setup();
-    uDDOModel* t0 = mpOwner;
-    if (t0 == nullptr) {
-        return;
-    }
-    if (t0->isEnable()) {
-        if (t0->mIsHuman) {
-            if (t0->getOcdCtrlPtr()->isOcdActive(12292u)) {
-                unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376);
-                if (t1 != 0) {
-                    if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)) + 255) > 9) {
-                        mIsExplosion = false;
-                    } else {
-                        u32 t2 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)));
-                        mIsExplosion = static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t1 + (static_cast<unsigned long>(t2) * 80)) + (static_cast<unsigned long>(nHuman::getCustomSkillIdArrayIndex(nHuman::CUSTOM_SKILL_ID_07)) * 4)) + 2376)) > 0;
-                    }
-                } else {
-                    mIsExplosion = false;
-                }
-            }
-        }
-    }
-}
-
-void uShlArrowRainCtrl::initSub() {
-}
-
-__attribute__((weak)) void uShlArrowRainCtrl::updateSub() {
-    DDON_STUB("uShlArrowRainCtrl::updateSub")
-    /* stub */
-}
-
-void uShlArrowRainCtrl::updateEfcHandle() {
-    this->uShlBase::updateEfcHandle();
-}
-
-void uShlArrowRainCtrl::setShl(u32 shlNo, const MtVector3& offset, f32 degX, f32 degY) {
-    if (static_cast<const cShlParamArrowRainCtrl*>(mpShlParam2)->shlList.mpArray[mShlSetNum] == nullptr) {
-        return;
-    }
-    if (mUseArrowNum < static_cast<cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl*>(static_cast<const cShlParamArrowRainCtrl*>(mpShlParam2)->shlList.mpArray[mShlSetNum])->getUnderArrowNum()) {
-    } else {
-        this->uShlGenerator::setShl(shlNo, offset, degX, degY);
-    }
-}
-
-MtObject* uShlArrowRainCtrl::MyDTI::newInstance() const {
-    return new (16u) uShlArrowRainCtrl;
+const MtDTI& cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::getDTI() const {
+    return cShlParamArrowRainCtrl::cShootCtrlParamArrowRainCtrl::DTI;
 }
 
 inline uShlArrowRainCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

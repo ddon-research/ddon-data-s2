@@ -32,8 +32,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpInputKeyboard::getDTI() const {
-    return cpInputKeyboard::DTI;
+inline cpInputKeyboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpInputKeyboard::MyDTI cpInputKeyboard::DTI("cpInputKeyboard", &::cpComponent::DTI, 104ul, 0u, 0u);
+
+MtObject* cpInputKeyboard::MyDTI::newInstance() const {
+    return new (16u) cpInputKeyboard;
 }
 
 void* cpInputKeyboard::operator new(size_t sz, u32 align) {
@@ -67,13 +71,13 @@ void cpInputKeyboard::setup() {
     }
 }
 
-void cpInputKeyboard::updatePtr() {
-    this->cpComponent::updatePtr();
-}
-
 __attribute__((weak)) void cpInputKeyboard::updateInputInfo(cpInput* pInput) {
     DDON_STUB("cpInputKeyboard::updateInputInfo")
     /* stub */
+}
+
+void cpInputKeyboard::updatePtr() {
+    this->cpComponent::updatePtr();
 }
 
 __attribute__((weak)) void cpInputKeyboard::checkDash(cpInput::unBtnInfo trg) {
@@ -81,11 +85,7 @@ __attribute__((weak)) void cpInputKeyboard::checkDash(cpInput::unBtnInfo trg) {
     /* stub */
 }
 
-inline cpInputKeyboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpInputKeyboard::MyDTI cpInputKeyboard::DTI("cpInputKeyboard", &::cpComponent::DTI, 104ul, 0u, 0u);
-
-MtObject* cpInputKeyboard::MyDTI::newInstance() const {
-    return new (16u) cpInputKeyboard;
+const MtDTI& cpInputKeyboard::getDTI() const {
+    return cpInputKeyboard::DTI;
 }
 

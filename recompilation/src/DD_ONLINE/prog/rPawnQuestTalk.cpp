@@ -18,17 +18,54 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rPawnQuestTalk::getDTI() const {
-    return rPawnQuestTalk::DTI;
+inline rPawnQuestTalk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPawnQuestTalk::MyDTI rPawnQuestTalk::DTI("rPawnQuestTalk", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rPawnQuestTalk::cTalkData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rPawnQuestTalk::cTalkData::MyDTI rPawnQuestTalk::cTalkData::DTI("rPawnQuestTalk::cTalkData", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* rPawnQuestTalk::MyDTI::newInstance() const {
+    return new (16u) rPawnQuestTalk;
 }
 
-__attribute__((weak)) bool rPawnQuestTalk::getTalkData(rPawnQuestTalk::MSGTYPE msgType, u32 personality, u32& groupSerial, rPawnQuestTalk::RESTYPE& resType) const {
-    DDON_STUB("rPawnQuestTalk::getTalkData")
-    return {};
+bool rPawnQuestTalk::getTalkData(rPawnQuestTalk::MSGTYPE msgType, u32 personality, u32& groupSerial, rPawnQuestTalk::RESTYPE& resType) const {
+    groupSerial = 0;
+    resType = RESTYPE_PAWN_STAGE;
+    u32 msgNum = 0;
+    const u32 dataNum = mTalkDataList.length();
+    for (u32 i = 0; i < dataNum; i++) {
+        cTalkData* pData = mTalkDataList[i];
+        if (pData->getMsgType() == msgType) {
+            if (pData->mParsonality == personality) {
+                msgNum++;
+            }
+        }
+    }
+    if (msgNum == 0) {
+        return false;
+    }
+    const u32 index = MtRandom::getInstance().randomU32() % msgNum;
+    u32 index_cnt = 0;
+    for (u32 i = 0; i < dataNum; i++) {
+        cTalkData* pData = mTalkDataList[i];
+        if (pData->getMsgType() == msgType) {
+            if (pData->mParsonality == personality) {
+                if (index == index_cnt) {
+                    groupSerial = pData->getGroupSerial();
+                    resType = pData->getResType();
+                    break;
+                }
+                index_cnt++;
+            }
+        }
+    }
+    return true;
 }
 
-MT_CTSTR rPawnQuestTalk::getExt() const {
-    return "pqt";
+rPawnQuestTalk::MSGTYPE rPawnQuestTalk::cTalkData::getMsgType() const {
+    return static_cast<MSGTYPE>(mMsgType);
 }
 
 rPawnQuestTalk::~rPawnQuestTalk() {
@@ -89,20 +126,8 @@ bool rPawnQuestTalk::save(MtStream& out) {
     return true;
 }
 
-inline rPawnQuestTalk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rPawnQuestTalk::MyDTI rPawnQuestTalk::DTI("rPawnQuestTalk", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rPawnQuestTalk::MyDTI::newInstance() const {
-    return new (16u) rPawnQuestTalk;
-}
-
-const MtDTI& rPawnQuestTalk::cTalkData::getDTI() const {
-    return rPawnQuestTalk::cTalkData::DTI;
-}
-
-rPawnQuestTalk::MSGTYPE rPawnQuestTalk::cTalkData::getMsgType() const {
-    return static_cast<MSGTYPE>(mMsgType);
+MtObject* rPawnQuestTalk::cTalkData::MyDTI::newInstance() const {
+    return new (16u) rPawnQuestTalk::cTalkData;
 }
 
 void rPawnQuestTalk::cTalkData::setMsgType(u8 msgType) {
@@ -135,11 +160,10 @@ void rPawnQuestTalk::cTalkData::setMsgType(u8 msgType) {
 }
 
 void rPawnQuestTalk::cTalkData::load(MtDataReader& r) {
-    // Approximate from the ELF
     nDDOIO::readData(r, mGroupSerial);
     nDDOIO::readData(r, mMsgType);
-    mResType = r.readU8();
-    mParsonality = r.readU8();
+    nDDOIO::readData(r, mResType);
+    nDDOIO::readData(r, mParsonality);
 }
 
 rPawnQuestTalk::cTalkData::~cTalkData() {
@@ -156,12 +180,16 @@ MtUI* rPawnQuestTalk::cTalkData::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline rPawnQuestTalk::cTalkData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rPawnQuestTalk::getDTI() const {
+    return rPawnQuestTalk::DTI;
+}
 
-rPawnQuestTalk::cTalkData::MyDTI rPawnQuestTalk::cTalkData::DTI("rPawnQuestTalk::cTalkData", &::MtObject::DTI, 16ul, 0u, 0u);
+MT_CTSTR rPawnQuestTalk::getExt() const {
+    return "pqt";
+}
 
-MtObject* rPawnQuestTalk::cTalkData::MyDTI::newInstance() const {
-    return new (16u) rPawnQuestTalk::cTalkData;
+const MtDTI& rPawnQuestTalk::cTalkData::getDTI() const {
+    return rPawnQuestTalk::cTalkData::DTI;
 }
 
 template MtTypedArray<rPawnQuestTalk::cTalkData>::~MtTypedArray();

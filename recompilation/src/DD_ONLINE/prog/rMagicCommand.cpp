@@ -22,17 +22,6 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cMagicCommand::getDTI() const {
-    return cMagicCommand::DTI;
-}
-
-cMagicCommand::~cMagicCommand() {
-}
-
-void cMagicCommand::createProperty(MtPropertyList& proplist) {
-    proplist << MtProperty(static_cast<MtObject*>(this), "mDegree", &mDegree, 0u, 0u);
-}
-
 inline bool cMagicCommand::importBinary(MtDataReader& reader) {
     nDDOIO::readData(reader, mDegree);
     return true;
@@ -47,19 +36,31 @@ inline cMagicCommand::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cMagicCommand::MyDTI cMagicCommand::DTI("cMagicCommand", &::MtObject::DTI, 16ul, 0u, 0u);
 
+inline cMagicCommandList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMagicCommandList::MyDTI cMagicCommandList::DTI("cMagicCommandList", &::MtObject::DTI, 104ul, 0u, 0u);
+
+inline rMagicCommandList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMagicCommandList::MyDTI rMagicCommandList::DTI("rMagicCommandList", &::cResource::DTI, 144ul, 0u, 0u);
+
 MtObject* cMagicCommand::MyDTI::newInstance() const {
     return new (16u) cMagicCommand;
 }
 
-const MtDTI& cMagicCommandList::getDTI() const {
-    return cMagicCommandList::DTI;
+cMagicCommand::~cMagicCommand() {
+}
+
+void cMagicCommand::createProperty(MtPropertyList& proplist) {
+    proplist << MtProperty(static_cast<MtObject*>(this), "mDegree", &mDegree, 0u, 0u);
+}
+
+MtObject* cMagicCommandList::MyDTI::newInstance() const {
+    return new (16u) cMagicCommandList;
 }
 
 cMagicCommandList::~cMagicCommandList() {
     clear();
-}
-
-void cMagicCommandList::createProperty(MtPropertyList& proplist) {
 }
 
 void cMagicCommandList::clear() {
@@ -140,6 +141,9 @@ void cMagicCommandList::clear() {
     mMagicCommandListHard.mLength = 0;
 }
 
+void cMagicCommandList::createProperty(MtPropertyList& proplist) {
+}
+
 bool cMagicCommandList::importBinary(MtDataReader& reader) {
     mMagicCommandListEasy.deleteAll(true);
     mMagicCommandListNormal.deleteAll(true);
@@ -212,16 +216,8 @@ bool cMagicCommandList::exportBinary(MtDataWriter& writer) {
     return true;
 }
 
-inline cMagicCommandList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMagicCommandList::MyDTI cMagicCommandList::DTI("cMagicCommandList", &::MtObject::DTI, 104ul, 0u, 0u);
-
-MtObject* cMagicCommandList::MyDTI::newInstance() const {
-    return new (16u) cMagicCommandList;
-}
-
-const MtDTI& rMagicCommandList::getDTI() const {
-    return rMagicCommandList::DTI;
+MtObject* rMagicCommandList::MyDTI::newInstance() const {
+    return new (16u) rMagicCommandList;
 }
 
 rMagicCommandList::~rMagicCommandList() {
@@ -290,6 +286,26 @@ bool rMagicCommandList::save(MtStream& out) {
     return true;
 }
 
+cMagicCommandList* rMagicCommandList::getMagicCommandList(u32 tblIndex) const {
+    if (tblIndex < mMagicCommandList.mLength) {
+        return static_cast<cMagicCommandList*>(mMagicCommandList.mpArray[tblIndex]);
+    } else {
+        return nullptr;
+    }
+}
+
+const MtDTI& cMagicCommand::getDTI() const {
+    return cMagicCommand::DTI;
+}
+
+const MtDTI& cMagicCommandList::getDTI() const {
+    return cMagicCommandList::DTI;
+}
+
+const MtDTI& rMagicCommandList::getDTI() const {
+    return rMagicCommandList::DTI;
+}
+
 MT_CTSTR rMagicCommandList::getExt() const {
     return "mgcc";
 }
@@ -320,22 +336,6 @@ void rMagicCommandList::clear() {
     mMagicCommandList.mpArray = nullptr;
     mMagicCommandList.mBufsiz = 0;
     mMagicCommandList.mLength = 0;
-}
-
-cMagicCommandList* rMagicCommandList::getMagicCommandList(u32 tblIndex) const {
-    if (tblIndex < mMagicCommandList.mLength) {
-        return static_cast<cMagicCommandList*>(mMagicCommandList.mpArray[tblIndex]);
-    } else {
-        return nullptr;
-    }
-}
-
-inline rMagicCommandList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMagicCommandList::MyDTI rMagicCommandList::DTI("rMagicCommandList", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rMagicCommandList::MyDTI::newInstance() const {
-    return new (16u) rMagicCommandList;
 }
 
 template MtTypedArray<cMagicCommand>::~MtTypedArray();

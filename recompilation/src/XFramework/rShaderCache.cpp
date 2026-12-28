@@ -14,16 +14,44 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rShaderCache::getDTI() const {
-    return rShaderCache::DTI;
-}
+inline rShaderCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rShaderCache::getExt() const {
-    return "sch";
+rShaderCache::MyDTI rShaderCache::DTI("rShaderCache", &::cResource::DTI, 120ul, 0u, 0u);
+
+MtObject* rShaderCache::MyDTI::newInstance() const {
+    return new (16u) rShaderCache;
 }
 
 rShaderCache::~rShaderCache() {
     MtMemoryAllocator::getAllocator(rShaderCache::DTI)->memFree(static_cast<void*>(mpHeader));
+}
+
+bool rShaderCache::load(MtStream& in) {
+    u32 bufsize = in.getLength();
+    HEADER* phdr = static_cast<HEADER*>(MtMemoryAllocator::getAllocator(rShaderCache::DTI)->memAlloc(bufsize, 16));
+    in.read(phdr, bufsize);
+    if (phdr->magic == 0x484353 && phdr->major_version == 0x4035 && phdr->minor_version == MINOR_VERSION) {
+        phdr->vs.pcode = phdr->vs.pcode ? reinterpret_cast<char*>(phdr) + reinterpret_cast<uintptr>(phdr->vs.pcode) : nullptr;
+        phdr->ps.pcode = phdr->ps.pcode ? reinterpret_cast<char*>(phdr) + reinterpret_cast<uintptr>(phdr->ps.pcode) : nullptr;
+        phdr->gs.pcode = phdr->gs.pcode ? reinterpret_cast<char*>(phdr) + reinterpret_cast<uintptr>(phdr->gs.pcode) : nullptr;
+        phdr->hs.pcode = phdr->hs.pcode ? reinterpret_cast<char*>(phdr) + reinterpret_cast<uintptr>(phdr->hs.pcode) : nullptr;
+        phdr->ds.pcode = phdr->ds.pcode ? reinterpret_cast<char*>(phdr) + reinterpret_cast<uintptr>(phdr->ds.pcode) : nullptr;
+        phdr->cs.pcode = phdr->cs.pcode ? reinterpret_cast<char*>(phdr) + reinterpret_cast<uintptr>(phdr->cs.pcode) : nullptr;
+        for (u32 i = 0; i < 4; i++) {
+            phdr->ia.layouts[i] = sShader2::getInstance()->remapObjectHandle(phdr->ia.layouts[i]);
+        }
+        if (remappingShaderKey(&phdr->shader_key)) {
+            nDraw::FEATURE_LV flv = sShader2::getInstance() ? sShader2::getInstance()->getFeatureLevel() : nDraw::FEATURE_LV_9_3;
+            u32 hash[5];
+            sShader2::getInstance()->calcShaderVersion(&phdr->shader_key, hash, flv);
+            if (hash[0] == phdr->hash[0] && hash[1] == phdr->hash[1] && hash[2] == phdr->hash[2] && hash[3] == phdr->hash[3] && hash[4] == phdr->hash[4]) {
+                mpHeader = phdr;
+                return true;
+            }
+        }
+    }
+    MtMemoryAllocator::getAllocator(rShaderCache::DTI)->memFree(phdr);
+    return false;
 }
 
 bool rShaderCache::remappingShaderKey(nDraw::SHADER_KEY* pskey) {
@@ -73,16 +101,11 @@ bool rShaderCache::remappingShaderKey(nDraw::SHADER_KEY* pskey) {
     return true;
 }
 
-__attribute__((weak)) bool rShaderCache::load(MtStream& in) {
-    DDON_STUB("rShaderCache::load")
-    return {};
+const MtDTI& rShaderCache::getDTI() const {
+    return rShaderCache::DTI;
 }
 
-inline rShaderCache::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rShaderCache::MyDTI rShaderCache::DTI("rShaderCache", &::cResource::DTI, 120ul, 0u, 0u);
-
-MtObject* rShaderCache::MyDTI::newInstance() const {
-    return new (16u) rShaderCache;
+MT_CTSTR rShaderCache::getExt() const {
+    return "sch";
 }
 

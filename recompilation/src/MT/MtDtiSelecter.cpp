@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtDtiSelecter::getDTI() const {
-    return MtDtiSelecter::DTI;
+inline MtDtiSelecter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtDtiSelecter::MyDTI MtDtiSelecter::DTI("MtDtiSelecter", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* MtDtiSelecter::MyDTI::newInstance() const {
+    return new (16u) MtDtiSelecter;
 }
 
 MtDtiSelecter::MtDtiSelecter() {
@@ -31,22 +35,6 @@ void MtDtiSelecter::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "EditDtiID", reinterpret_cast<MT_MFUNC>(&::MtDtiSelecter::getSelectDtiID), reinterpret_cast<MT_MFUNC>(&::MtDtiSelecter::setSelectDtiID), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-MT_CTSTR MtDtiSelecter::getSelectDtiName() const {
-    if (mpUseDTI != nullptr) {
-        return mpUseDTI->mName;
-    } else {
-        return "-";
-    }
-}
-
-void MtDtiSelecter::setSelectDtiName(const MtString& NewDtiName) {
-    const MtDTI* t0 = MtDTI::from(NewDtiName.ptr(), MtDTI::mDTI);
-    if (mpUseDTI == t0) {
-        return;
-    }
-    mpUseDTI = t0;
-}
-
 u32 MtDtiSelecter::getSelectDtiID() const {
     if (mpUseDTI != nullptr) {
         return mpUseDTI->mID;
@@ -63,6 +51,22 @@ void MtDtiSelecter::setSelectDtiID(u32 NewDtiID) {
     mpUseDTI = t0;
 }
 
+MT_CTSTR MtDtiSelecter::getSelectDtiName() const {
+    if (mpUseDTI != nullptr) {
+        return mpUseDTI->mName;
+    } else {
+        return "-";
+    }
+}
+
+void MtDtiSelecter::setSelectDtiName(const MtString& NewDtiName) {
+    const MtDTI* t0 = MtDTI::from(NewDtiName.ptr(), MtDTI::mDTI);
+    if (mpUseDTI == t0) {
+        return;
+    }
+    mpUseDTI = t0;
+}
+
 void MtDtiSelecter::setSelectDti(const MtDTI* pNewDti) {
     if (pNewDti == mpUseDTI) {
         return;
@@ -70,11 +74,7 @@ void MtDtiSelecter::setSelectDti(const MtDTI* pNewDti) {
     mpUseDTI = pNewDti;
 }
 
-inline MtDtiSelecter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtDtiSelecter::MyDTI MtDtiSelecter::DTI("MtDtiSelecter", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* MtDtiSelecter::MyDTI::newInstance() const {
-    return new (16u) MtDtiSelecter;
+const MtDTI& MtDtiSelecter::getDTI() const {
+    return MtDtiSelecter::DTI;
 }
 

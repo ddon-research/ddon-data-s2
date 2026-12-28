@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStartPosArea::getDTI() const {
-    return cStartPosArea::DTI;
+inline cStartPosArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStartPosArea::MyDTI cStartPosArea::DTI("cStartPosArea", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rStartPosArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStartPosArea::MyDTI rStartPosArea::DTI("rStartPosArea", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cStartPosArea::MyDTI::newInstance() const {
+    return new (16u) cStartPosArea;
 }
 
 void cStartPosArea::createProperty(MtPropertyList& s) {
@@ -24,22 +32,22 @@ MtUI* cStartPosArea::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cStartPosArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStartPosArea::MyDTI cStartPosArea::DTI("cStartPosArea", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cStartPosArea::MyDTI::newInstance() const {
-    return new (16u) cStartPosArea;
-}
-
-const MtDTI& rStartPosArea::getDTI() const {
-    return rStartPosArea::DTI;
-}
-
 bool rStartPosArea::loadData(MtDataReader& in, cStartPosArea* pData) {
     nDDOIO::readData(in, pData->mStartPosNo);
     nDDOIO::readData(in, pData->mAreaId);
     return true;
+}
+
+MtObject* rStartPosArea::MyDTI::newInstance() const {
+    return new (16u) rStartPosArea;
+}
+
+const MtDTI& cStartPosArea::getDTI() const {
+    return cStartPosArea::DTI;
+}
+
+const MtDTI& rStartPosArea::getDTI() const {
+    return rStartPosArea::DTI;
 }
 
 MT_CTSTR rStartPosArea::getExt() const {
@@ -48,14 +56,6 @@ MT_CTSTR rStartPosArea::getExt() const {
 
 u32 rStartPosArea::getDataVersion() const {
     return 0;
-}
-
-inline rStartPosArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStartPosArea::MyDTI rStartPosArea::DTI("rStartPosArea", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rStartPosArea::MyDTI::newInstance() const {
-    return new (16u) rStartPosArea;
 }
 
 template cStartPosArea* rTbl2<cStartPosArea>::getData(unsigned int);

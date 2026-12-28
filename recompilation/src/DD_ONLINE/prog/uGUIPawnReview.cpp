@@ -81,8 +81,12 @@ static const char COUNT_FORMAT[6] = {
     0,
 };
 
-const MtDTI& uGUIPawnReview::getDTI() const {
-    return uGUIPawnReview::DTI;
+inline uGUIPawnReview::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPawnReview::MyDTI uGUIPawnReview::DTI("uGUIPawnReview", &::uGUIBase::DTI, 5104ul, 0u, 0u);
+
+MtObject* uGUIPawnReview::MyDTI::newInstance() const {
+    return new (16u) uGUIPawnReview;
 }
 
 uGUIPawnReview::uGUIPawnReview() : uGUIBase(1u, false), mpGUIRes(nullptr), mValidPosVNum(0), mpMockUp(nullptr) {
@@ -172,6 +176,114 @@ void uGUIPawnReview::setup() {
     }
 }
 
+void uGUIPawnReview::initMockUp() {
+    if (!sMenu::getInstance()->mPawnManager.isMove()) {
+        return;
+    }
+    if ((mpMockUp = new (16u) uUIMockUp) == nullptr) {
+        return;
+    }
+    sUnit* t1 = sUnit::getInstance();
+    t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpMockUp), getUnitGroup());
+    if (mpGUIRes != nullptr) {
+        nGUI::TEXTURE* const tex = mpGUIRes->getTextureFromId(4u);
+        if (tex != nullptr) {
+            mpMockUp->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(tex->pTexture));
+        }
+        mpMockUp->mCamDistDef = 300.0f;
+        mpMockUp->mCamYOfsDef = 105.0f;
+        mpMockUp->mIsHideEnable = true;
+    } else {
+        mpMockUp->mCamDistDef = 300.0f;
+        mpMockUp->mCamYOfsDef = 105.0f;
+        mpMockUp->mIsHideEnable = true;
+    }
+}
+
+void uGUIPawnReview::feedbackItemSetup() {
+    for (u8 feedback_type = 0; feedback_type < 3; feedback_type++) {
+        FeedbackItem& feedback_item = mFeedbackItems[feedback_type];
+        getCastInstance(feedback_item.mpINST_Null_reviewlist, FeedbackItemNullInstanceIds[feedback_type]);
+        const u32 inst_fix_stars_id = FeedbackItemStarsInstanceIds[feedback_type];
+        getCastInstance(feedback_item.mpINST_fix_star, inst_fix_stars_id);
+        for (u8 star_index = 0; star_index < 5; star_index++) {
+            getCastObject(feedback_item.mpOBJ_fix_star_f_stars[star_index], inst_fix_stars_id, star_index == 0 ? 2 : star_index + 3);
+        }
+        const u32 inst_msg_review_id = FeedbackItemMessagesInstanceIds[feedback_type];
+        getCastObject(feedback_item.mpOBJ_msg_review_m_review, inst_msg_review_id, 16);
+        getCastObjectMessage(feedback_item.mpOBJ_msg_review_m_header, inst_msg_review_id, 17, getGMDMsg(REVIEW_TITLE_MSG_IDS[feedback_type], 0));
+        if (feedback_type != 0) {
+            getCastObjectMessage(feedback_item.mpOBJ_msg_review_m_use, inst_msg_review_id, 18, getGMDMsg(COUNT_TITLE_MSG_IDS[feedback_type], 0));
+        }
+        getCastObject(feedback_item.mpOBJ_msg_review_m_num, inst_msg_review_id, 19);
+    }
+}
+
+u32 uGUIPawnReview::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(5u);
+    return 0;
+}
+
+void uGUIPawnReview::updateInit() {
+    if (sMenu::getInstance()->mPawnManager.isMove()) {
+        const nNet::stPawnFeedback& pawn_feedback = sMenu::getInstance()->mPawnReturn.mPawnFeedback;
+        const u32 pawn_id = sMenu::getInstance()->mPawnReturn.mPawnId;
+        const cPawnListParam* const pawn_param = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnListParamRentalPawn(pawn_id);
+        if (pawn_param != nullptr) {
+            mPawnParam.mName = pawn_param->m_wstrName;
+            mPawnParam.mJobId = pawn_param->m_PawnListData.m_ucJob;
+            mPawnParam.mJobLv = pawn_param->m_PawnListData.m_unLevel;
+            mPawnParam.mCraftRank = pawn_param->m_PawnListData.m_unCraftRank;
+            for (u8 feedback_type = 0; feedback_type < 3; feedback_type++) {
+                const nNet::stFeedbackData& feedback_data = pawn_feedback.mFeedbackData[feedback_type];
+                PawnFeedbackParam& pawn_feedback_param = mPawnParam.mFeedbackParams[feedback_type];
+                if (feedback_data.mIsValid) {
+                    pawn_feedback_param.mStarNum = feedback_data.mRank;
+                    pawn_feedback_param.mCommentNo = feedback_data.mComment;
+                } else {
+                    pawn_feedback_param.mStarNum = 0;
+                    pawn_feedback_param.mCommentNo = 0;
+                }
+                pawn_feedback_param.mCount = 0;
+                pawn_feedback_param.mCountMax = 0;
+            }
+            const nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES* const rented_cache_data = pawn_param->mpRentedCacheData;
+            if (rented_cache_data != nullptr) {
+                const CPawnInfo& pawn_info = rented_cache_data->m_PawnInfo;
+                {
+                    PawnFeedbackParam& pawn_feedback_param = mPawnParam.mFeedbackParams[1];
+                    const u8 count_max = pawn_info.m_ucMaxAdventureCount;
+                    const u8 count_rest = pawn_info.m_ucAdventureCount;
+                    if (count_max > count_rest) {
+                        pawn_feedback_param.mCount = count_max - count_rest;
+                    } else {
+                        pawn_feedback_param.mStarNum = 0xff;
+                        pawn_feedback_param.mCommentNo = 0;
+                    }
+                    pawn_feedback_param.mCountMax = count_max;
+                }
+                {
+                    PawnFeedbackParam& pawn_feedback_param = mPawnParam.mFeedbackParams[2];
+                    const u8 count_max = pawn_info.m_ucMaxCraftCount;
+                    const u8 count_rest = pawn_info.m_ucCraftCount;
+                    if (count_max > count_rest) {
+                        pawn_feedback_param.mCount = count_max - count_rest;
+                    } else {
+                        pawn_feedback_param.mStarNum = 0xff;
+                        pawn_feedback_param.mCommentNo = 0;
+                    }
+                    pawn_feedback_param.mCountMax = count_max;
+                }
+            }
+        }
+    }
+    applyPawnParam();
+    setupControls();
+    cGUIUtility::setVisible(mData.mpINST_Null_all, true);
+    updateWait();
+    setNextFunc(&uGUIPawnReview::updateWait);
+}
+
 void uGUIPawnReview::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -195,28 +307,32 @@ void uGUIPawnReview::updatePtr() {
     mpMockUp = nullptr;
 }
 
-__attribute__((weak)) s32 uGUIPawnReview::getSMenuCursorY() {
-    DDON_STUB("uGUIPawnReview::getSMenuCursorY")
-    return {};
-}
-
-bool uGUIPawnReview::show() {
-    if (mIsSetup) {
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPawnReview::updateInit);
-        return true;
-    } else {
-        return false;
+s32 uGUIPawnReview::getSMenuCursorY() {
+    s32 cursor_y = 4;
+    if (cmpCurrentFunc(&uGUIPawnReview::updateWait)) {
+        const s32 pos_v_index = mControlMgr.getCurrentPos(CONTROL_V);
+        const POS_V pos_v = mValidPosVs[pos_v_index];
+        switch (pos_v) {
+        case POS_V_BUTTON: {
+            const s32 button_id = mControlMgr.getCurrentPos(CONTROL_BUTTON);
+            switch (button_id) {
+            case BUTTON_ID_DECIDE:
+                cursor_y = 3;
+                break;
+            case BUTTON_ID_CANCEL:
+                cursor_y = 4;
+                break;
+            }
+            break;
+        }
+        default:
+            if (pos_v >= POS_V_FEEDBACK_START && pos_v <= POS_V_FEEDBACK_END) {
+                cursor_y = pos_v;
+            }
+            break;
+        }
     }
-}
-
-__attribute__((weak)) void uGUIPawnReview::updateFeedback(nNet::FEEDBACK_TYPE feedbackType, const nNet::stFeedbackData* feedbackData) {
-    DDON_STUB("uGUIPawnReview::updateFeedback")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPawnReview::updateInit() {
-    DDON_STUB("uGUIPawnReview::updateInit")
-    /* stub */
+    return cursor_y;
 }
 
 void uGUIPawnReview::updateWait() {
@@ -243,26 +359,69 @@ void uGUIPawnReview::updateWait() {
     } while (i < mRefrenceUIArray.mLength);
 }
 
-void uGUIPawnReview::moveInput() {
-    if (!isWindowActive()) {
-        return;
+bool uGUIPawnReview::show() {
+    if (mIsSetup) {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPawnReview::updateInit);
+        return true;
+    } else {
+        return false;
     }
-    if (!sMenu::getInstance()->mPawnManager.isMove()) {
-        return;
-    }
-    if (!sMenu::getInstance()->mPawnReturn.isUpdateCursor()) {
-        return;
-    }
-    mControlMgr.moveInput();
-    mCloseButton.execute();
 }
 
-void uGUIPawnReview::moveEvent() {
+void uGUIPawnReview::updateFeedback(nNet::FEEDBACK_TYPE feedbackType, const nNet::stFeedbackData* feedbackData) {
+    if (!mIsSetup || feedbackData == nullptr) {
+        return;
+    }
+    PawnFeedbackParam& pawn_feedback_param = mPawnParam.mFeedbackParams[feedbackType];
+    if (feedbackData->mIsValid) {
+        pawn_feedback_param.mStarNum = feedbackData->mRank;
+        pawn_feedback_param.mCommentNo = feedbackData->mComment;
+    } else {
+        pawn_feedback_param.mStarNum = 0;
+        pawn_feedback_param.mCommentNo = 0;
+    }
+    feedbackItemSetStarNum(feedbackType, pawn_feedback_param.mStarNum);
+    feedbackItemSetComment(feedbackType, pawn_feedback_param.mStarNum, pawn_feedback_param.mCommentNo);
 }
 
-__attribute__((weak)) void uGUIPawnReview::setupControls() {
-    DDON_STUB("uGUIPawnReview::setupControls")
+__attribute__((weak)) void uGUIPawnReview::applyPawnParam() {
+    DDON_STUB("uGUIPawnReview::applyPawnParam")
     /* stub */
+}
+
+void uGUIPawnReview::setupControls() {
+    mControlMgr.setup(this);
+    mControlMgr.offChildPosTransfar();
+    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, 0, 0, mValidPosVNum, 0);
+    mControlMgr.setEvent<uGUIPawnReview>(0, &uGUIPawnReview::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+    mControlMgr.setEvent<uGUIPawnReview>(0, &uGUIPawnReview::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+    mControlMgr.setEvent<uGUIPawnReview>(0, &uGUIPawnReview::evCtrlMoveFocus, nGUIExt::BTN_START, nullptr);
+    mControlMgr.setEvent<uGUIPawnReview>(0, &uGUIPawnReview::evCtrlMoveFocus, nGUIExt::TRG_DOWN, nullptr);
+    mControlMgr.setEvent<uGUIPawnReview>(0, &uGUIPawnReview::evCtrlDecide, nGUIExt::MOUSE_LCLICK, 4);
+    cControl *const control_v = mControlMgr.getControl(0);
+    if (control_v != nullptr && mValidPosVNum > 0) {
+        for (s32 i = 0; i < mValidPosVNum; i++) {
+            const s32 pos_v = mValidPosVs[i];
+            if (static_cast<u32>(pos_v) <= POS_V_FEEDBACK_END) {
+                const s32 edit_button_index = pos_v - POS_V_FEEDBACK_START;
+                uGUIBase::cReferenceUIEditBtn & edit_button = mEditButtons[edit_button_index];
+                edit_button.addMouseTouchListDefault(control_v, i, -1);
+            }
+        }
+    }
+    const s32 button_pos = mValidPosVNum - 1;
+    mControlMgr.addChildControl(0, button_pos, 0, cGUIControlMgr::KIND_HLIST, 1, 2, 0);
+    mControlMgr.setEvent<uGUIPawnReview>(1, &uGUIPawnReview::evCtrlMoveFocus, nGUIExt::TRG_LEFT, nullptr);
+    mControlMgr.setEvent<uGUIPawnReview>(1, &uGUIPawnReview::evCtrlMoveFocus, nGUIExt::TRG_RIGHT, nullptr);
+    mControlMgr.setEvent<uGUIPawnReview>(1, &uGUIPawnReview::evCtrlDecide, nGUIExt::MOUSE_LCLICK, nullptr);
+    cControl *const control_button = mControlMgr.getControl(1);
+    if (control_button != nullptr) {
+        for (u32 i = 0; i < 2; i++) {
+            uGUIBase::cReferenceUIButton & button = mButtons[i];
+            button.addMouseTouchList(control_button, i, button_pos, false);
+        }
+    }
+    mControlMgr.setCategoryFocus(0, true);
 }
 
 void uGUIPawnReview::updateFocus() {
@@ -280,9 +439,21 @@ void uGUIPawnReview::updateFocus() {
     }
 }
 
-u32 uGUIPawnReview::evCtrlMoveFocus(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
+void uGUIPawnReview::moveInput() {
+    if (!isWindowActive()) {
+        return;
+    }
+    if (!sMenu::getInstance()->mPawnManager.isMove()) {
+        return;
+    }
+    if (!sMenu::getInstance()->mPawnReturn.isUpdateCursor()) {
+        return;
+    }
+    mControlMgr.moveInput();
+    mCloseButton.execute();
+}
+
+void uGUIPawnReview::moveEvent() {
 }
 
 u32 uGUIPawnReview::evCtrlDecide(cControl::Message* msg) {
@@ -297,50 +468,12 @@ u32 uGUIPawnReview::evCtrlDecide(cControl::Message* msg) {
     return 0;
 }
 
-u32 uGUIPawnReview::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(5u);
+u32 uGUIPawnReview::evCtrlMoveFocus(cControl::Message* msg) {
+    setInputEvent(66u);
     return 0;
 }
 
-void uGUIPawnReview::initMockUp() {
-    if (!sMenu::getInstance()->mPawnManager.isMove()) {
-        return;
-    }
-    if ((mpMockUp = new (16u) uUIMockUp) == nullptr) {
-        return;
-    }
-    sUnit* t1 = sUnit::getInstance();
-    t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpMockUp), getUnitGroup());
-    if (mpGUIRes != nullptr) {
-        nGUI::TEXTURE* const tex = mpGUIRes->getTextureFromId(4u);
-        if (tex != nullptr) {
-            mpMockUp->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(tex->pTexture));
-        }
-        mpMockUp->mCamDistDef = 300.0f;
-        mpMockUp->mCamYOfsDef = 105.0f;
-        mpMockUp->mIsHideEnable = true;
-    } else {
-        mpMockUp->mCamDistDef = 300.0f;
-        mpMockUp->mCamYOfsDef = 105.0f;
-        mpMockUp->mIsHideEnable = true;
-    }
-}
-
-__attribute__((weak)) void uGUIPawnReview::applyPawnParam() {
-    DDON_STUB("uGUIPawnReview::applyPawnParam")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPawnReview::feedbackItemSetup() {
-    DDON_STUB("uGUIPawnReview::feedbackItemSetup")
-    /* stub */
-}
-
-inline uGUIPawnReview::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPawnReview::MyDTI uGUIPawnReview::DTI("uGUIPawnReview", &::uGUIBase::DTI, 5104ul, 0u, 0u);
-
-MtObject* uGUIPawnReview::MyDTI::newInstance() const {
-    return new (16u) uGUIPawnReview;
+const MtDTI& uGUIPawnReview::getDTI() const {
+    return uGUIPawnReview::DTI;
 }
 

@@ -26,12 +26,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIMouseOverCursor::getDTI() const {
-    return uGUIMouseOverCursor::DTI;
+inline uGUIMouseOverCursor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMouseOverCursor::MyDTI uGUIMouseOverCursor::DTI("uGUIMouseOverCursor", &::uGUIBase::DTI, 2368ul, 0u, 0u);
+
+inline uGUIMouseOverCursor::cMOC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMouseOverCursor::cMOC::MyDTI uGUIMouseOverCursor::cMOC::DTI("uGUIMouseOverCursor::cMOC", &::MtObject::DTI, 112ul, 0u, 0u);
+
+MtObject* uGUIMouseOverCursor::MyDTI::newInstance() const {
+    return new (16u) uGUIMouseOverCursor;
 }
 
 void* uGUIMouseOverCursor::operator new(size_t sz, u32 align) {
     return uGUIMouseOverCursor::getAllocator()->memAlloc(sz, align, uGUIMouseOverCursor::DTI.getID());
+}
+
+MtObject* uGUIMouseOverCursor::cMOC::MyDTI::newInstance() const {
+    return new (16u) uGUIMouseOverCursor::cMOC;
 }
 
 uGUIMouseOverCursor::uGUIMouseOverCursor() : uGUIBase(0u, false) {
@@ -119,6 +131,10 @@ void uGUIMouseOverCursor::setup() {
     setNextFunc(&uGUIMouseOverCursor::updateInit);
 }
 
+void uGUIMouseOverCursor::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMouseOverCursor::updateWait);
+}
+
 void uGUIMouseOverCursor::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
@@ -163,41 +179,32 @@ void uGUIMouseOverCursor::draw(cDraw* pDraw) {
     this->uGUIBase::draw(pDraw);
 }
 
-__attribute__((weak)) void uGUIMouseOverCursor::reqMouseOverCursor(MtRect rect, u32 uType) {
-    DDON_STUB("uGUIMouseOverCursor::reqMouseOverCursor")
-    /* stub */
-}
-
-void uGUIMouseOverCursor::beginMouseOverCursor() {
-    for (s32 i = 0; i < static_cast<s32>(mMOC.length()); i++) {
-        mMOC[i]->mFadeStartCnt += getDeltaTime();
-        if (mMOC[i]->mFadeStartCnt > 0.0f) {
-            mMOC[i]->setAlpha(0);
-            mMOC.erase(i);
-            i--;
-        } else {
-            mMOC[i]->setAlpha(255);
+void uGUIMouseOverCursor::reqMouseOverCursor(MtRect rect, u32 uType) {
+    if (uType == 0) {
+        return;
+    }
+    for (u32 i = 0; i < mMOC.length(); i++) {
+        if (rect == mMOC[i]->mRect) {
+            mMOC[i]->setFadeStartCnt(0.0f);
+            return;
         }
     }
-}
-
-void uGUIMouseOverCursor::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMouseOverCursor::updateWait);
-}
-
-void uGUIMouseOverCursor::updateWait() {
-}
-
-inline uGUIMouseOverCursor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMouseOverCursor::MyDTI uGUIMouseOverCursor::DTI("uGUIMouseOverCursor", &::uGUIBase::DTI, 2368ul, 0u, 0u);
-
-MtObject* uGUIMouseOverCursor::MyDTI::newInstance() const {
-    return new (16u) uGUIMouseOverCursor;
-}
-
-const MtDTI& uGUIMouseOverCursor::cMOC::getDTI() const {
-    return uGUIMouseOverCursor::cMOC::DTI;
+    if (mMOC.length() >= DUPLI_MAX) {
+        return;
+    }
+    u32 uIdx = mMOC.length();
+    cMOC* pMOC = new (16u) cMOC();
+    if (pMOC == nullptr) {
+        return;
+    }
+    mMOC.add(pMOC);
+    pMOC->mpInst = mpInstDupli[uIdx];
+    for (u32 i = 0; i < CELL_MAX; i++) {
+        pMOC->mpObjTbl[i] = mpObjDupli[uIdx][i];
+    }
+    pMOC->setAlpha(255);
+    pMOC->setRect(rect);
+    pMOC->setFadeStartCnt(0.0f);
 }
 
 void uGUIMouseOverCursor::cMOC::setAlpha(u8 uAlpha) {
@@ -249,12 +256,28 @@ void uGUIMouseOverCursor::cMOC::setRect(MtRect rect) {
     mpObjTbl[8]->setPositionY(fPosY);
 }
 
-inline uGUIMouseOverCursor::cMOC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIMouseOverCursor::beginMouseOverCursor() {
+    for (s32 i = 0; i < static_cast<s32>(mMOC.length()); i++) {
+        mMOC[i]->mFadeStartCnt += getDeltaTime();
+        if (mMOC[i]->mFadeStartCnt > 0.0f) {
+            mMOC[i]->setAlpha(0);
+            mMOC.erase(i);
+            i--;
+        } else {
+            mMOC[i]->setAlpha(255);
+        }
+    }
+}
 
-uGUIMouseOverCursor::cMOC::MyDTI uGUIMouseOverCursor::cMOC::DTI("uGUIMouseOverCursor::cMOC", &::MtObject::DTI, 112ul, 0u, 0u);
+void uGUIMouseOverCursor::updateWait() {
+}
 
-MtObject* uGUIMouseOverCursor::cMOC::MyDTI::newInstance() const {
-    return new (16u) uGUIMouseOverCursor::cMOC;
+const MtDTI& uGUIMouseOverCursor::getDTI() const {
+    return uGUIMouseOverCursor::DTI;
+}
+
+const MtDTI& uGUIMouseOverCursor::cMOC::getDTI() const {
+    return uGUIMouseOverCursor::cMOC::DTI;
 }
 
 template MtTypedArray<uGUIMouseOverCursor::cMOC>::~MtTypedArray();

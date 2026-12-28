@@ -9,8 +9,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cBrowserApplicationTask::getDTI() const {
-    return cBrowserApplicationTask::DTI;
+inline cBrowserApplicationTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cBrowserApplicationTask::MyDTI cBrowserApplicationTask::DTI("cBrowserApplicationTask", &::MtObject::DTI, 40ul, 0u, 0u);
+
+MtObject* cBrowserApplicationTask::MyDTI::newInstance() const {
+    return new (16u) cBrowserApplicationTask;
 }
 
 void* cBrowserApplicationTask::operator new(size_t sz, u32 align) {
@@ -23,6 +27,20 @@ cBrowserApplicationTask::cBrowserApplicationTask(cBrowserPS4* brw) {
 }
 
 cBrowserApplicationTask::~cBrowserApplicationTask() {
+    if (m_tskidx != 0) {
+        m_tskidx = 0;
+        m_rno0 = 0;
+        m_prm = nullptr;
+        m_brw->pause_end();
+    }
+    m_brw->pause_end();
+    m_ini = 0;
+    m_rno0 = 0;
+    m_tskidx = 0;
+    m_prm = nullptr;
+}
+
+void cBrowserApplicationTask::finalize() {
     if (m_tskidx != 0) {
         m_tskidx = 0;
         m_rno0 = 0;
@@ -54,20 +72,6 @@ int cBrowserApplicationTask::initialize() {
     return 1;
 }
 
-void cBrowserApplicationTask::finalize() {
-    if (m_tskidx != 0) {
-        m_tskidx = 0;
-        m_rno0 = 0;
-        m_prm = nullptr;
-        m_brw->pause_end();
-    }
-    m_brw->pause_end();
-    m_ini = 0;
-    m_rno0 = 0;
-    m_tskidx = 0;
-    m_prm = nullptr;
-}
-
 void cBrowserApplicationTask::move() {
     if (m_ini == 0) {
         return;
@@ -97,11 +101,7 @@ void cBrowserApplicationTask::move() {
 void cBrowserApplicationTask::draw() {
 }
 
-inline cBrowserApplicationTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cBrowserApplicationTask::MyDTI cBrowserApplicationTask::DTI("cBrowserApplicationTask", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* cBrowserApplicationTask::MyDTI::newInstance() const {
-    return new (16u) cBrowserApplicationTask;
+const MtDTI& cBrowserApplicationTask::getDTI() const {
+    return cBrowserApplicationTask::DTI;
 }
 

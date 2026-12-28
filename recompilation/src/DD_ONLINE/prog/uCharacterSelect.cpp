@@ -32,8 +32,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCharacterSelect::getDTI() const {
-    return uCharacterSelect::DTI;
+inline uCharacterSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCharacterSelect::MyDTI uCharacterSelect::DTI("uCharacterSelect", &::uCharacterEditBase::DTI, 5392ul, 0u, 0u);
+
+inline uCharacterSelectCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCharacterSelectCamera::MyDTI uCharacterSelectCamera::DTI("uCharacterSelectCamera", &::uCharacterEditCameraBase::DTI, 768ul, 0u, 0u);
+
+MtObject* uCharacterSelect::MyDTI::newInstance() const {
+    return new (16u) uCharacterSelect;
 }
 
 void* uCharacterSelect::operator new(size_t sz, u32 align) {
@@ -50,21 +58,137 @@ uCharacterSelect::uCharacterSelect() : mMotionWaits() {
 }
 
 uCharacterSelect::~uCharacterSelect() {
-    // Approximate from the ELF
-    this->uCharacterEditBase::release();
+    release();
+}
+
+bool uCharacterSelect::moveLoadArc() {
+    bool t0 = this->uCharacterEditBase::moveLoadArc();
+    mLoadingTimer = mLoadingTimer - sMain::getInstance()->mDeltaTime;
+    if (0.0f > mLoadingTimer) {
+        sFlag::getInstance()->setFlag(6u, 12u, true, true, false);
+    }
+    return t0;
+}
+
+void uCharacterSelect::moveLoadUnit() {
+    switch (mProc) {
+    case LOAD_UNIT_INIT:
+        if (mpGUI != nullptr) {
+            mpGUI->kill();
+            mpGUI = nullptr;
+        }
+        mpGUI = new (16u) uGUICharacterSelect;
+        sUnit::getInstance()->addBottom(LINE_18, mpGUI, sUnitExt::GPT_UI_SUB);
+        wakeup();
+        break;
+    case LOAD_UNIT_MODEL:
+        if (mpModel != nullptr) {
+            mpModel->setDisp(false);
+            mpModel->updateBody(true);
+            cResource* pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("character_edit_select"), rArchiveListArray::convSearchId("RES_ID_CHARACTER_EDIT_LMT"), 1, false);
+            if (pRes != nullptr) {
+                mpModel->setMotionList(static_cast<rMotionList*>(pRes), 0);
+                pRes->release();
+            }
+        }
+        setAction(isMale() ? 0 : 5, true);
+        break;
+    case LOAD_UNIT_END:
+        if (mpCamera != nullptr) {
+            mpCamera->setCameraRiviseSpeed(0.25f);
+        }
+        sGame::getInstance()->fadeIn(30.0f, sGame::FADE_BLACK);
+        break;
+    }
+    uCharacterEditBase::moveLoadUnit();
+}
+
+void uCharacterSelect::wakeup() {
+    if (mpGUI != nullptr) {
+        mpGUI->setCharacterData(mppCharData);
+        mpGUI->setCharacterDataNum(mpCharaNum);
+        mpGUI->setIsWakeup(true);
+        mpGUI->wakeup();
+    }
+}
+
+void uCharacterSelect::moveMain() {
+    mStageEpvCtrl.move();
+    mDisableCameraMove = false;
+    u32 select = getSelectCharaIndex();
+    bool isInvisible = false;
+    switch (mProc) {
+    case MOVE_MAIN_SELECT:
+        if (mpModel != nullptr) {
+            if (mppCharData != nullptr && mpCharaNum != nullptr && (mCharaNumOld != *mpCharaNum || mSelectIndex != select)) {
+                if (isSafeCharacterData()) {
+                    mSelectIndex = getSelectCharaIndex();
+                    mCharaNumOld = *mpCharaNum;
+                    if (static_cast<s32>(mSelectIndex) < *mpCharaNum) {
+                        updateModel();
+                        mProc = MOVE_MAIN_LOAD_WEP;
+                        for (u32 i = 0; i < 15; i++) {
+                            const u8 category = cEquipData::convIndexToEquipCate(i);
+                            mpModel->removeEquip(category);
+                        }
+                        isInvisible = true;
+                    }
+                }
+            }
+            mMotionWaits[MOTION_FACE] += sMain::getInstance()->getDeltaTime();
+            if (mMotionWaits[MOTION_FACE] >= sMain::getInstance()->getFps() * 10.0f) {
+                mMotionWaits[MOTION_FACE] = 0.0f;
+                setFaceAnime(100, true);
+            }
+        }
+        break;
+    case MOVE_MAIN_LOAD_WEP_REMOVE:
+        mProc = MOVE_MAIN_LOAD_WEP;
+        break;
+    case MOVE_MAIN_LOAD_WEP:
+        if (mpModel != nullptr && isSafeCharacterData()) {
+            cCharacterData* pCharaData = &(*mppCharData)[mSelectIndex];
+            mEquipData.setEquipFromCharacterData(pCharaData->getEquip());
+            if (mpModel != nullptr) {
+                mpModel->setEquipFromEquipData(mEquipData);
+            }
+        }
+        mProc = MOVE_MAIN_SELECT;
+        break;
+    }
+    if (mpModel != nullptr) {
+        mpModel->setDisp(!isInvisible && mpModel->isComplete());
+    }
+    if (mpModel != nullptr && mpCharaNum != nullptr && static_cast<s32>(mSelectIndex) >= *mpCharaNum) {
+        mpModel->setDisp(false);
+    }
+    if (mpGUI != nullptr && mpModel != nullptr) {
+        mpGUI->mIsLoading = mpModel->isComplete();
+    }
+}
+
+void uCharacterSelect::updateModel() {
+    if (mpModel != nullptr && isSafeCharacterData()) {
+        cCharacterData* pCharaData = &(*mppCharData)[mSelectIndex];
+        mpModel->setupEdit(&pCharaData->getCharacterEdit());
+        if (mpModel != nullptr) {
+            mpModel->updateBody(true);
+            cResource* pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("character_edit_select"), rArchiveListArray::convSearchId("RES_ID_CHARACTER_EDIT_LMT"), 1, false);
+            if (pRes != nullptr) {
+                mpModel->setMotionList(static_cast<rMotionList*>(pRes), 0);
+                pRes->release();
+            }
+        }
+        setAction(isMale() ? 0 : 5, true);
+        mIsComplete = false;
+    }
+}
+
+void uCharacterSelect::setIsWakeup(bool flg) {
     if (mpGUI == nullptr) {
         return;
     }
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUI) + 16);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUI) + 16) = t0 & 0xFFFFBFFFu;
-    if ((t0 & 18439u) == 18434) {
-        mpGUI->callbackChangeVisibleTrueToFalse();
-    }
-    if (mpGUI == nullptr) {
-        return;
-    }
-    mpGUI->kill();
-    mpGUI = nullptr;
+    mpGUI->mIsWakeup = flg;
 }
 
 void uCharacterSelect::setup() {
@@ -102,142 +226,8 @@ void uCharacterSelect::release() {
     }
 }
 
-bool uCharacterSelect::moveLoadArc() {
-    bool t0 = this->uCharacterEditBase::moveLoadArc();
-    mLoadingTimer = mLoadingTimer - sMain::getInstance()->mDeltaTime;
-    if (0.0f > mLoadingTimer) {
-        sFlag::getInstance()->setFlag(6u, 12u, true, true, false);
-    }
-    return t0;
-}
-
-void uCharacterSelect::moveLoadUnit() {
-    // Approximate from the ELF
-    if (mProc != 2) {
-        if (mProc == 1) {
-            if (mpModel != nullptr) {
-                mpModel->setDisp(false);
-                mpModel->updateBody(true);
-                sArchiveManager* t0 = sArchiveManager::getInstance();
-                ARC_TAGID t1 = rArchiveListArray::convTagId("character_edit_select");
-                cResource* pRes = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_CHARACTER_EDIT_LMT"), 1u, false);
-                if (pRes != nullptr) {
-                    mpModel->setMotionList(static_cast<rMotionList*>(pRes), 0u);
-                    pRes->release();
-                }
-                setAction(static_cast<u32>(!isMale() * 5), true);
-                this->uCharacterEditBase::moveLoadUnit();
-            } else {
-                setAction(static_cast<u32>(!isMale() * 5), true);
-                this->uCharacterEditBase::moveLoadUnit();
-            }
-        } else {
-            if (mProc == 0) {
-                if (mpGUI != nullptr) {
-                    mpGUI->kill();
-                    mpGUI = nullptr;
-                    uGUICharacterSelect* t2 = new (16u) uGUICharacterSelect;
-                    mpGUI = t2;
-                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
-                    uGUICharacterSelect* t3 = mpGUI;
-                    if (t3 != nullptr) {
-                        t3->mppCharacterData = mppCharData;
-                        t3->mpCharacterDataNum = mpCharaNum;
-                        t3->mIsWakeup = true;
-                        t3->wakeup();
-                    }
-                    this->uCharacterEditBase::moveLoadUnit();
-                } else {
-                    uGUICharacterSelect* t2 = new (16u) uGUICharacterSelect;
-                    mpGUI = t2;
-                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
-                    uGUICharacterSelect* t3 = mpGUI;
-                    if (t3 != nullptr) {
-                        t3->mppCharacterData = mppCharData;
-                        t3->mpCharacterDataNum = mpCharaNum;
-                        t3->mIsWakeup = true;
-                        t3->wakeup();
-                    }
-                    this->uCharacterEditBase::moveLoadUnit();
-                }
-            } else {
-                this->uCharacterEditBase::moveLoadUnit();
-            }
-        }
-    } else {
-        if (mpCamera != nullptr) {
-            mpCamera->mCameraRiviseSpeed = 0.25f;
-        }
-        sGame::getInstance()->fadeIn(30.0f, 0u);
-        this->uCharacterEditBase::moveLoadUnit();
-    }
-}
-
-__attribute__((weak)) void uCharacterSelect::moveMain() {
-    DDON_STUB("uCharacterSelect::moveMain")
-    /* stub */
-}
-
-void uCharacterSelect::wakeup() {
-    uGUICharacterSelect* t0 = mpGUI;
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->mppCharacterData = mppCharData;
-    t0->mpCharacterDataNum = mpCharaNum;
-    t0->mIsWakeup = true;
-    t0->wakeup();
-}
-
-void uCharacterSelect::updateModel() {
-    // Approximate from the ELF
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpGUI == nullptr) {
-        return;
-    }
-    if (!mpGUI->isSafeCharacterData()) {
-        return;
-    }
-    mpModel->setupEdit(&(*mppCharData)[mSelectIndex].mCharData.mCharacterEdit);
-    if (mpModel != nullptr) {
-        mpModel->updateBody(true);
-        sArchiveManager* t0 = sArchiveManager::getInstance();
-        ARC_TAGID t1 = rArchiveListArray::convTagId("character_edit_select");
-        cResource* pRes = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_CHARACTER_EDIT_LMT"), 1u, false);
-        if (pRes != nullptr) {
-            mpModel->setMotionList(static_cast<rMotionList*>(pRes), 0u);
-            pRes->release();
-        }
-        setAction(static_cast<u32>(!isMale() * 5), true);
-    } else {
-        setAction(static_cast<u32>(!isMale() * 5), true);
-    }
-    mIsComplete = false;
-}
-
-void uCharacterSelect::setIsWakeup(bool flg) {
-    if (mpGUI == nullptr) {
-        return;
-    }
-    mpGUI->mIsWakeup = flg;
-}
-
-uCharacterEditCameraBase* uCharacterSelect::createCamera() {
+MtObject* uCharacterSelectCamera::MyDTI::newInstance() const {
     return new (16u) uCharacterSelectCamera;
-}
-
-inline uCharacterSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCharacterSelect::MyDTI uCharacterSelect::DTI("uCharacterSelect", &::uCharacterEditBase::DTI, 5392ul, 0u, 0u);
-
-MtObject* uCharacterSelect::MyDTI::newInstance() const {
-    return new (16u) uCharacterSelect;
-}
-
-const MtDTI& uCharacterSelectCamera::getDTI() const {
-    return uCharacterSelectCamera::DTI;
 }
 
 uCharacterSelectCamera::~uCharacterSelectCamera() {
@@ -255,11 +245,15 @@ void uCharacterSelectCamera::updateCameraParam() {
     mLength = t0->mDefaultLength;
 }
 
-inline uCharacterSelectCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uCharacterSelect::getDTI() const {
+    return uCharacterSelect::DTI;
+}
 
-uCharacterSelectCamera::MyDTI uCharacterSelectCamera::DTI("uCharacterSelectCamera", &::uCharacterEditCameraBase::DTI, 768ul, 0u, 0u);
-
-MtObject* uCharacterSelectCamera::MyDTI::newInstance() const {
+uCharacterEditCameraBase* uCharacterSelect::createCamera() {
     return new (16u) uCharacterSelectCamera;
+}
+
+const MtDTI& uCharacterSelectCamera::getDTI() const {
+    return uCharacterSelectCamera::DTI;
 }
 

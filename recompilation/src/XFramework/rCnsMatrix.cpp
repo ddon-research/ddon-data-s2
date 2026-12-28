@@ -14,15 +14,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsMatrix::getDTI() const {
-    return rCnsMatrix::DTI;
+inline rCnsMatrix::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsMatrix::MyDTI rCnsMatrix::DTI("rCnsMatrix", &::rConstraint::DTI, 192ul, 0u, 0u);
+
+MtObject* rCnsMatrix::MyDTI::newInstance() const {
+    return new (16u) rCnsMatrix;
 }
 
 rCnsMatrix::~rCnsMatrix() {
-}
-
-MT_CTSTR rCnsMatrix::getExt() const {
-    return "mtx";
 }
 
 MtUI* rCnsMatrix::createUI(MtProperty& prop) {
@@ -35,6 +35,9 @@ void rCnsMatrix::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMat", &mMat, 0u, 0u);
 }
 
+void rCnsMatrix::copyUnitProperty(uConstraint* pSrcUnit) {
+}
+
 bool rCnsMatrix::load(MtStream& in) {
     MtSerializer sz(65536);
     return sz.deserializeBinary(in, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
@@ -45,14 +48,11 @@ bool rCnsMatrix::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rCnsMatrix::DTI));
 }
 
-void rCnsMatrix::copyUnitProperty(uConstraint* pSrcUnit) {
+const MtDTI& rCnsMatrix::getDTI() const {
+    return rCnsMatrix::DTI;
 }
 
-inline rCnsMatrix::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCnsMatrix::MyDTI rCnsMatrix::DTI("rCnsMatrix", &::rConstraint::DTI, 192ul, 0u, 0u);
-
-MtObject* rCnsMatrix::MyDTI::newInstance() const {
-    return new (16u) rCnsMatrix;
+MT_CTSTR rCnsMatrix::getExt() const {
+    return "mtx";
 }
 

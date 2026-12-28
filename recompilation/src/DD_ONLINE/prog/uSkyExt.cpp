@@ -32,12 +32,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uSkyExt::getDTI() const {
-    return uSkyExt::DTI;
+inline uSkyExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSkyExt::MyDTI uSkyExt::DTI("uSkyExt", &::uSky::DTI, 1344ul, 0u, 0u);
+
+inline uSkyReflection::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSkyReflection::MyDTI uSkyReflection::DTI("uSkyReflection", &::uSkyExt::DTI, 1344ul, 0u, 0u);
+
+MtObject* uSkyExt::MyDTI::newInstance() const {
+    return new (16u) uSkyExt(256u, 256u);
 }
 
 void* uSkyExt::operator new(size_t sz, u32 align) {
     return uSkyExt::getAllocator()->memAlloc(sz, align, uSkyExt::DTI.getID());
+}
+
+MtObject* uSkyReflection::MyDTI::newInstance() const {
+    return new (16u) uSkyReflection;
 }
 
 uSkyExt::uSkyExt(u32 depth_x, u32 depth_y) : uSky(depth_x, depth_y) {
@@ -88,37 +100,32 @@ void uSkyExt::move() {
     mSunDirforMoon = vec;
 }
 
-void uSkyExt::setStarTexture(rTexture* pRes) {
-    this->uSky::setStarTexture(pRes);
+void uSkyExt::updateWeather() {
+    if (sWeatherManager::getInstance() != nullptr) {
+        const cWeatherParam& src = sWeatherManager::getInstance()->getWeatherParamResult();
+        setCloudiness(src.mCloudiness);
+        setCloudHeight(src.mCloudHeight);
+        setCloudThickness(src.mCloudThickness);
+        setCloudScattering(src.mCloudScattering);
+        setCloudEccentricity(src.mCloudEccentricity);
+        setBaseSunColor(src.mSunColor);
+        setMieScattering(src.mMieScattering);
+        setMieDensity(src.mMieDensity);
+        u32 weather_time = sWeatherManager::getInstance()->getWeatherTime();
+        setTime(weather_time);
+    }
 }
 
-void uSkyExt::setStarIntensity(f32 starIntensity) {
-    this->uSky::setStarIntensity(starIntensity);
-}
-
-void uSkyExt::setStarSize(f32 starSize) {
-    this->uSky::setStarSize(starSize);
-}
-
-void uSkyExt::setStarrySkyIntensity(f32 starrySkyIntensity) {
-    this->uSky::setStarrySkyIntensity(starrySkyIntensity);
-}
-
-void uSkyExt::setStarTwinkleAmplitude(f32 starTwinkleAmplitude) {
-    this->uSky::setStarTwinkleAmplitude(starTwinkleAmplitude);
-}
-
-void uSkyExt::setStarCount(u32 cnt) {
-    this->uSky::setStarCount(cnt);
+void uSkyExt::createProperty(MtPropertyList& s) {
+    this->uSky::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBaseSunColor", &mBaseSunColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRotX", &mRotX, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRotZ", &mRotZ, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMoonScale", &mMoonScale, 0u, 0u);
 }
 
 MtVector3 uSkyExt::getBaseSunColor() const {
     return mBaseSunColor;
-}
-
-__attribute__((weak)) void uSkyExt::updateWeather() {
-    DDON_STUB("uSkyExt::updateWeather")
-    /* stub */
 }
 
 void uSkyExt::drawSun(cDraw* pdraw) {
@@ -194,39 +201,42 @@ MtVector3 uSkyExt::getSunDirforMoon() {
     return mSunDirforMoon;
 }
 
-void uSkyExt::createProperty(MtPropertyList& s) {
-    this->uSky::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mBaseSunColor", &mBaseSunColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRotX", &mRotX, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRotZ", &mRotZ, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMoonScale", &mMoonScale, 0u, 0u);
+void uSkyExt::setStarTexture(rTexture* pRes) {
+    this->uSky::setStarTexture(pRes);
+}
+
+void uSkyExt::setStarIntensity(f32 starIntensity) {
+    this->uSky::setStarIntensity(starIntensity);
+}
+
+void uSkyExt::setStarSize(f32 starSize) {
+    this->uSky::setStarSize(starSize);
+}
+
+void uSkyExt::setStarrySkyIntensity(f32 starrySkyIntensity) {
+    this->uSky::setStarrySkyIntensity(starrySkyIntensity);
+}
+
+void uSkyExt::setStarTwinkleAmplitude(f32 starTwinkleAmplitude) {
+    this->uSky::setStarTwinkleAmplitude(starTwinkleAmplitude);
+}
+
+void uSkyExt::setStarCount(u32 cnt) {
+    this->uSky::setStarCount(cnt);
 }
 
 MtVector3 uSkyExt::getMoonDirection() {
     return mMoonDirection;
 }
 
-inline uSkyExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+uSkyReflection::~uSkyReflection() {
+}
 
-uSkyExt::MyDTI uSkyExt::DTI("uSkyExt", &::uSky::DTI, 1344ul, 0u, 0u);
-
-MtObject* uSkyExt::MyDTI::newInstance() const {
-    return new (16u) uSkyExt(256u, 256u);
+const MtDTI& uSkyExt::getDTI() const {
+    return uSkyExt::DTI;
 }
 
 const MtDTI& uSkyReflection::getDTI() const {
     return uSkyReflection::DTI;
-}
-
-uSkyReflection::~uSkyReflection() {
-}
-
-inline uSkyReflection::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSkyReflection::MyDTI uSkyReflection::DTI("uSkyReflection", &::uSkyExt::DTI, 1344ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uSkyReflection::MyDTI::newInstance() const {
-    DDON_STUB("uSkyReflection::MyDTI::newInstance")
-    return nullptr;
 }
 

@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uJointAnimator::getDTI() const {
-    return uJointAnimator::DTI;
+inline uJointAnimator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uJointAnimator::MyDTI uJointAnimator::DTI("uJointAnimator", &::cUnit::DTI, 152ul, 0u, 1u);
+
+MtObject* uJointAnimator::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 uJointAnimator::uJointAnimator() {
@@ -37,32 +41,6 @@ uJointAnimator::uJointAnimator() {
 
 uJointAnimator::~uJointAnimator() {
     releaseBuffer();
-}
-
-__attribute__((weak)) void uJointAnimator::moveAfter() {
-    DDON_STUB("uJointAnimator::moveAfter")
-    /* stub */
-}
-
-MtUI* uJointAnimator::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-void uJointAnimator::createProperty(MtPropertyList& s) {
-    this->cUnit::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlendRatio", &mBlendRatio, 0u, 0u);
-}
-
-void uJointAnimator::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    if (mpTargetModel == nullptr) {
-        return;
-    }
-    for (u32 i = 0; i < mJointNum; i++) {
-        mpCloneBuff[i].joint_wmat.m[3] += MtVector4(offset, 0.0f);
-        mpWBBuff[i].joint_wmat.m[3] += MtVector4(offset, 0.0f);
-        mpCloneBuff[i].joint_trans += offset;
-        mpWBBuff[i].joint_trans += offset;
-    }
 }
 
 void uJointAnimator::releaseBuffer() {
@@ -89,53 +67,141 @@ void uJointAnimator::releaseBuffer() {
     mpJointNoTag = nullptr;
 }
 
-__attribute__((weak)) void uJointAnimator::setupJointBuff(uModel* ref_model) {
-    DDON_STUB("uJointAnimator::setupJointBuff")
-    /* stub */
+void uJointAnimator::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    if (mpTargetModel == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < mJointNum; i++) {
+        mpCloneBuff[i].joint_wmat.m[3] += MtVector4(offset, 0.0f);
+        mpWBBuff[i].joint_wmat.m[3] += MtVector4(offset, 0.0f);
+        mpCloneBuff[i].joint_trans += offset;
+        mpWBBuff[i].joint_trans += offset;
+    }
 }
 
-__attribute__((weak)) void uJointAnimator::blendRotationByWMat() {
-    DDON_STUB("uJointAnimator::blendRotationByWMat")
-    /* stub */
+void uJointAnimator::moveAfter() {
+    mAvailable = false;
+    if (mForcedInvalid) {
+        return;
+    }
+    if (mpTargetModel == nullptr) {
+        return;
+    }
+    u32 attr = 0;
+    bool scale_calc = true;
+    for (u32 i = 0; i < mpTargetModel->getBlendNum(); i++) {
+        uModel::Motion* mot = mpTargetModel->getMotion(static_cast<MOT_TYPE>(i));
+        attr |= mot->getAttr();
+    }
+    if (attr & 0x40) {
+        scale_calc = false;
+    }
+    if (mpTargetModel->isEnable()) {
+        for (u32 i = 0; i < mJointNum; i++) {
+            uModel::Joint* jnt = mpTargetModel->getJointFromIndex(i);
+            mpWBBuff[i].joint_wmat = jnt->getWorldMat();
+            mpCloneBuff[i].joint_wmat = mpWBBuff[i].joint_wmat;
+            if (scale_calc) {
+                mpCloneBuff[i].joint_scale = MtVector3::One;
+            } else {
+                f32 x = sqrtf(mpCloneBuff[i].joint_wmat.m[0].x * mpCloneBuff[i].joint_wmat.m[0].x +
+                              mpCloneBuff[i].joint_wmat.m[0].y * mpCloneBuff[i].joint_wmat.m[0].y +
+                              mpCloneBuff[i].joint_wmat.m[0].z * mpCloneBuff[i].joint_wmat.m[0].z +
+                              mpCloneBuff[i].joint_wmat.m[0].w * mpCloneBuff[i].joint_wmat.m[0].w);
+                f32 y = sqrtf(mpCloneBuff[i].joint_wmat.m[1].x * mpCloneBuff[i].joint_wmat.m[1].x +
+                              mpCloneBuff[i].joint_wmat.m[1].y * mpCloneBuff[i].joint_wmat.m[1].y +
+                              mpCloneBuff[i].joint_wmat.m[1].z * mpCloneBuff[i].joint_wmat.m[1].z +
+                              mpCloneBuff[i].joint_wmat.m[1].w * mpCloneBuff[i].joint_wmat.m[1].w);
+                f32 z = sqrtf(mpCloneBuff[i].joint_wmat.m[2].x * mpCloneBuff[i].joint_wmat.m[2].x +
+                              mpCloneBuff[i].joint_wmat.m[2].y * mpCloneBuff[i].joint_wmat.m[2].y +
+                              mpCloneBuff[i].joint_wmat.m[2].z * mpCloneBuff[i].joint_wmat.m[2].z +
+                              mpCloneBuff[i].joint_wmat.m[2].w * mpCloneBuff[i].joint_wmat.m[2].w);
+                mpCloneBuff[i].joint_scale = MtVector3(x, y, z);
+            }
+            mpCloneBuff[i].joint_quat = jnt->getQuat();
+            mpCloneBuff[i].joint_trans = jnt->getWorldPos();
+        }
+        mAvailable = true;
+    }
 }
 
-__attribute__((weak)) void uJointAnimator::blendRotationByQuat() {
-    DDON_STUB("uJointAnimator::blendRotationByQuat")
-    /* stub */
+MtUI* uJointAnimator::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uJointAnimator::createProperty(MtPropertyList& s) {
+    this->cUnit::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlendRatio", &mBlendRatio, 0u, 0u);
+}
+
+void uJointAnimator::setupJointBuff(uModel* ref_model) {
+    mpTargetModel = ref_model;
+    releaseBuffer();
+    if (!ref_model) {
+        mJointNum = 0;
+        return;
+    }
+    
+    mJointNum = ref_model->mJointNum;
+    mpCloneBuff = static_cast<nJointAnimator::JA_JOINT_BUFF*>(MtMemoryAllocator::getAllocator(uJointAnimator::DTI)->memAlloc(sizeof(nJointAnimator::JA_JOINT_BUFF) * mJointNum, 16));
+    mpWBBuff = static_cast<nJointAnimator::JA_JOINT_BUFF*>(MtMemoryAllocator::getAllocator(uJointAnimator::DTI)->memAlloc(sizeof(nJointAnimator::JA_JOINT_BUFF) * mJointNum, 16));
+    mpJointBaseMatrix = static_cast<MtMatrix*>(MtMemoryAllocator::getAllocator(uJointAnimator::DTI)->memAlloc(sizeof(MtMatrix) * mJointNum, 16));
+    mpJointInvBaseMatrix = static_cast<MtMatrix*>(MtMemoryAllocator::getAllocator(uJointAnimator::DTI)->memAlloc(sizeof(MtMatrix) * mJointNum, 16));
+    mpJointNoTag = static_cast<u8*>(MtMemoryAllocator::getAllocator(uJointAnimator::DTI)->memAlloc(256, 16));
+    
+    if (!mpCloneBuff || !mpWBBuff || !mpJointBaseMatrix || !mpJointInvBaseMatrix || !mpJointNoTag) {
+        mForcedInvalid = true;
+        return;
+    }
+    
+    for (s32 i = 0; i < 256; i++) {
+        mpJointNoTag[i] = ref_model->mJointTable[i];
+    }
+    
+    for (u32 i = 0; i < mJointNum; i++) {
+        mpJointBaseMatrix[i] = ref_model->getModel() ? ref_model->getModel()->mLmat[i] : MtMatrix::Identity;
+        mpJointInvBaseMatrix[i] = ref_model->getModel() ? ref_model->getModel()->mImat[i] : MtMatrix::Identity;
+    }
+}
+
+void uJointAnimator::blendRotationByWMat() {
+    if (mAvailable) {
+        MtMatrix rot;
+        for (u32 i = 0; i < mJointNum; i++) {
+            MtMatrix isc_mtx;
+            isc_mtx.setScale(mpCloneBuff[i].joint_scale);
+            rot = isc_mtx * mpJointInvBaseMatrix[i] * mpWBBuff[i].joint_wmat;
+            mpWBBuff[i].joint_quat.setRotationMatrix(rot);
+        }
+        blendRotationByQuat();
+    }
+}
+
+void uJointAnimator::blendRotationByQuat() {
+    if (!mAvailable) {
+        return;
+    }
+    MtQuaternion qt;
+    MtMatrix rot;
+    for (u32 i = 0; i < mJointNum; ++i) {
+        qt = MtQuaternion::slerp(mpWBBuff[i].joint_quat, MtQuaternion::Identity, mBlendRatio);
+        mpWBBuff[i].joint_quat = qt * mpCloneBuff[i].joint_quat;
+        rot.setRotateQuaternion(qt);
+        mpWBBuff[i].joint_wmat.setMulMatrix(mpCloneBuff[i].joint_wmat, rot);
+    }
 }
 
 void uJointAnimator::writeBackWMat() {
-    // Approximate from the ELF
     if (mAvailable) {
-        u32 v0_0 = mJointNum;
-        if (v0_0 != 0) {
-            nJointAnimator::JA_JOINT_BUFF* p0_1 = mpWBBuff;
-            uModel::Joint* p0_2 = mpTargetModel->mJoint;
-            for (unsigned int i0_3 = 0;;) {
-                p0_2->mWmat.m[0].x = p0_1->joint_wmat.m[0].x;
-                p0_2->mWmat.m[0].y = p0_1->joint_wmat.m[0].y;
-                p0_2->mWmat.m[0].z = p0_1->joint_wmat.m[0].z;
-                p0_2->mWmat.m[0].w = p0_1->joint_wmat.m[0].w;
-                p0_2->mWmat.m[1] = p0_1->joint_wmat.m[1];
-                p0_2->mWmat.m[2] = p0_1->joint_wmat.m[2];
-                p0_2->mWmat.m[3] = p0_1->joint_wmat.m[3];
-                if ((i0_3 + 1u) < v0_0) {
-                    p0_1 += 1;
-                    p0_2 += 1;
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
+        uModel::Joint* jnt;
+        for (u32 i = 0; i < mJointNum; i++) {
+            jnt = mpTargetModel->getJointFromIndex(i);
+            jnt->mWmat = mpWBBuff[i].joint_wmat;
         }
     }
 }
 
-inline uJointAnimator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uJointAnimator::MyDTI uJointAnimator::DTI("uJointAnimator", &::cUnit::DTI, 152ul, 0u, 1u);
-
-MtObject* uJointAnimator::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& uJointAnimator::getDTI() const {
+    return uJointAnimator::DTI;
 }
 

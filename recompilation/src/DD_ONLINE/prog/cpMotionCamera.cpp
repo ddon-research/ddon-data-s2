@@ -30,8 +30,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpMotionCamera::getDTI() const {
-    return cpMotionCamera::DTI;
+inline cpMotionCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpMotionCamera::MyDTI cpMotionCamera::DTI("cpMotionCamera", &::cpComponent::DTI, 96ul, 0u, 0u);
+
+MtObject* cpMotionCamera::MyDTI::newInstance() const {
+    return new (16u) cpMotionCamera;
 }
 
 void* cpMotionCamera::operator new(size_t sz, u32 align) {
@@ -65,19 +69,6 @@ void cpMotionCamera::setup() {
             pModel->updateMotion.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpMotionCamera::updateMotion, "");
         }
     }
-}
-
-void cpMotionCamera::updatePtr() {
-    this->cpComponent::updatePtr();
-}
-
-void cpMotionCamera::setCameraParamList(rCameraParamList* pCameraParamList) {
-    if (mprCameraParamList != nullptr) {
-        mprCameraParamList->release();
-        mprCameraParamList = nullptr;
-    }
-    mprCameraParamList = pCameraParamList;
-    pCameraParamList->addRef();
 }
 
 void cpMotionCamera::updateMotion() {
@@ -173,11 +164,20 @@ void cpMotionCamera::updateMotion() {
         }
 }
 
-inline cpMotionCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpMotionCamera::updatePtr() {
+    this->cpComponent::updatePtr();
+}
 
-cpMotionCamera::MyDTI cpMotionCamera::DTI("cpMotionCamera", &::cpComponent::DTI, 96ul, 0u, 0u);
+void cpMotionCamera::setCameraParamList(rCameraParamList* pCameraParamList) {
+    if (mprCameraParamList != nullptr) {
+        mprCameraParamList->release();
+        mprCameraParamList = nullptr;
+    }
+    mprCameraParamList = pCameraParamList;
+    pCameraParamList->addRef();
+}
 
-MtObject* cpMotionCamera::MyDTI::newInstance() const {
-    return new (16u) cpMotionCamera;
+const MtDTI& cpMotionCamera::getDTI() const {
+    return cpMotionCamera::DTI;
 }
 

@@ -153,6 +153,10 @@ inline bool cGeneralPoint::isActive() const {
     return mIsActive;
 }
 
+inline bool cGeneralPoint::isGpEnable() const {
+    return mKillReq;
+}
+
 inline bool cGeneralPoint::isRefEnable() const {
     return mIsRefEnable;
 }
@@ -163,6 +167,20 @@ inline void* cGeneralPoint::operator new(size_t sz, u32 align) {
 
 inline void cGeneralPoint::setReqCategory(s32 category) {
     mCategoryReq = category;
+}
+
+inline cGeneralPointLifeArea::cGeneralPointLifeArea() {
+    mCategoryReq = 4;
+    mCategory = 4;
+    mGroup = -1;
+}
+
+inline MtAllocator* cGeneralPointLifeArea::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cGeneralPointLifeArea::DTI);
+}
+
+inline void* cGeneralPointLifeArea::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cGeneralPointLifeArea::DTI.::MtDTI::getID());
 }
 
 inline void cGeneralPoint::operator delete(void* p_addr) {

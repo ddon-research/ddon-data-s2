@@ -138,6 +138,38 @@ inline void cpJob08::setLockOnChrgeTime(f32 time) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cpJob08::addAirHealCnt() {
+    this->mAirHealCnt++;
+}
+
+inline u32 cpJob08::getAirHealCnt() const {
+    return this->mAirHealCnt;
+}
+
+inline u32 cpJob08::getLockOnRange() const {
+    return mLockOnRange;
+}
+
+inline void cpJob08::setCs12Stamina(f32 stamina) {
+    mCs12Stamina = stamina;
+}
+
+inline void cpJob08::setIsLockChargeMax(bool flg) {
+    mIsLockChargeFinish = flg;
+}
+
+inline void cpJob08::setIsLockOnJust(bool flg) {
+    mIsJustLockOn = flg;
+}
+
+inline void cpJob08::setLockOnCharge1Max(f32 time) {
+    mLockOnCharge1Max = time;
+}
+
+inline void cpJob08::setLockOnRange(u32 timer) {
+    mLockOnRange = timer;
+}
+
 inline MtAllocator* cpJob08::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpJob08::DTI);
 }

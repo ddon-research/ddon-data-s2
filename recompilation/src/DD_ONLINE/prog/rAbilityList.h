@@ -307,6 +307,10 @@ inline void* rAbilityList::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rAbilityList::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline void* cAbilityData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAbilityData::DTI)->memAlloc(sz, align, ::cAbilityData::DTI.::MtDTI::getID());
 }

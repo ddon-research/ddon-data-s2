@@ -439,12 +439,30 @@ inline void* uGrassWindPoint::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline u32 uGrassWind::getGroup() const {
+    return mWindGroup;
+}
+
+inline u32 uGrassWind::getType() {
+    return mType;
+}
+
 inline void uGrassWind::setGroup(u32 value) {
     mWindGroup = value;
 }
 
 inline void uGrassWindDirection::setDirection(const MtVector3& direction) {
     mDirection = direction;
+}
+
+inline MtAllocator* uGrassWindGlobal::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGrassWindGlobal::DTI);
+}
+
+inline MtAllocator* uGrassWindLine::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGrassWindLine::DTI);
 }
 
 inline void uGrassWindLine::setHeadPoint(const MtVector3& point) {
@@ -457,6 +475,11 @@ inline void uGrassWindLine::setTailPoint(const MtVector3& point) {
 
 inline void uGrassWindPoint::setPoint(const MtVector3& point) {
     mPoint = point;
+}
+
+inline uGrassWindPoint::uGrassWindPoint(MtFloat3 point, f32 attenuation) : uGrassWind(100.0f, 1.0f, 1.0f, 127), mPoint(point), mAttenuation(attenuation), mpParent(nullptr), mParentNo(-1) {
+    // unproven
+    mType = GWT_POINT;
 }
 
 inline void uGrassWind::operator delete(void* p_addr) {

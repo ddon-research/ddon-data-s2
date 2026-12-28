@@ -29,8 +29,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUICaplinkMailNotice::getDTI() const {
-    return uGUICaplinkMailNotice::DTI;
+inline uGUICaplinkMailNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkMailNotice::MyDTI uGUICaplinkMailNotice::DTI("uGUICaplinkMailNotice", &::uGUIBase::DTI, 4592ul, 0u, 0u);
+
+MtObject* uGUICaplinkMailNotice::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkMailNotice;
 }
 
 void* uGUICaplinkMailNotice::operator new(size_t sz, u32 align) {
@@ -60,6 +64,21 @@ bool uGUICaplinkMailNotice::loadResource() {
         return false;
     }
     return loadGMDarc(getArcTag(0u), "RES_ID_CAPLINK_RES_GMD", 0u);
+}
+
+void uGUICaplinkMailNotice::kill() {
+    this->uGUIBase::kill();
+}
+
+void uGUICaplinkMailNotice::move() {
+    this->uGUIBase::move();
+}
+
+void uGUICaplinkMailNotice::updatePtr() {
+}
+
+void uGUICaplinkMailNotice::draw(cDraw* pDraw) {
+    this->uGUIBase::draw(pDraw);
 }
 
 void uGUICaplinkMailNotice::setup() {
@@ -101,24 +120,74 @@ void uGUICaplinkMailNotice::setup() {
     }
 }
 
-void uGUICaplinkMailNotice::kill() {
-    this->uGUIBase::kill();
+void uGUICaplinkMailNotice::setupElement() {
+    applyCast(mTop.mpInstNull, getInstance(3, false));
+    applyCast(mTop.mpInstAnimTitle, getInstance(6, false));
+    applyCast(mTop.mpObjMsgTitle, getObjectFromId(mTop.mpInstAnimTitle, 9));
+    mTop.mBtn[BTN_OK].setup(this, getInstance(108, false), "", -1.0f);
+    mTop.mBtn[BTN_CANCEL].setup(this, getInstance(113, false), "", -1.0f);
+    const s32 offset = getVariableInitParamS32FromId(1);
+    for (u32 cnt = 0; cnt < LIST_MAX; cnt++) {
+        stCheckList& item = mTop.mCheckItem[cnt];
+        if (cnt == 0) {
+            applyCast(item.mpInstNull, getInstance(18, false));
+            applyCast(item.mpInstAnim, getInstance(11, false));
+            item.mCheck.setup(this, static_cast<cGUIInstAnimation*>(getInstance(112, false)));
+        } else {
+            stCheckList& org = mTop.mCheckItem[0];
+            applyCast(item.mpInstNull, org.mpInstNull != nullptr ? ManageDuplicateAuto(org.mpInstNull) : nullptr);
+            if (item.mpInstNull != nullptr) {
+                setInstanceExecuteTree(item.mpInstNull, true);
+                setInstanceVisible(item.mpInstNull, false);
+                cGUIUtility::setPosY(item.mpInstNull, cGUIUtility::getPosY(org.mpInstNull) + cnt * offset);
+                applyCast(item.mpInstAnim, item.mpInstNull->getDuplicateInstanceFromId(11));
+                item.mCheck.setup(this, static_cast<cGUIInstAnimation*>(item.mpInstNull->getDuplicateInstanceFromId(112)));
+            }
+        }
+        applyCast(item.mpObjMsg, getObjectFromId(item.mpInstAnim, 2));
+    }
 }
 
-void uGUICaplinkMailNotice::move() {
-    this->uGUIBase::move();
+u32 uGUICaplinkMailNotice::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 4;
+    }
+    setInputEvent(66u);
+    return 0;
 }
 
-void uGUICaplinkMailNotice::updatePtr() {
+u32 uGUICaplinkMailNotice::evCtrlCancel(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 5;
+    }
+    setInputEvent(67u);
+    return 1;
 }
 
-void uGUICaplinkMailNotice::draw(cDraw* pDraw) {
-    this->uGUIBase::draw(pDraw);
+u32 uGUICaplinkMailNotice::evCtrlAdjustCursor(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 2;
+    }
+    setInputEvent(68u);
+    return 0;
 }
 
-__attribute__((weak)) void uGUICaplinkMailNotice::setupElement() {
-    DDON_STUB("uGUICaplinkMailNotice::setupElement")
-    /* stub */
+u32 uGUICaplinkMailNotice::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->pSender != nullptr) {
+            if (msg->pSender == mpBtnCtrl) {
+                if (mpListCtrl != nullptr) {
+                    mpListCtrl->setCurrentPos(mpListCtrl->getItemNum() - 1, false);
+                }
+            }
+        }
+        adjustCursor();
+        msg->changeSE = 4;
+    } else {
+        adjustCursor();
+    }
+    setInputEvent(66u);
+    return 0;
 }
 
 void uGUICaplinkMailNotice::setFlowId(u32 flow_id) {
@@ -195,62 +264,6 @@ void uGUICaplinkMailNotice::setFlowId(u32 flow_id) {
     }
 }
 
-void uGUICaplinkMailNotice::moveInput() {
-    if ((mFlowId - 1u) <= 1u) {
-        if (mpCancelCtrl != nullptr) {
-            mpCancelCtrl->execute();
-        }
-        if (mpDecideCtrl != nullptr) {
-            mpDecideCtrl->execute();
-        }
-        if (mpListCtrl != nullptr) {
-            mpListCtrl->execute();
-        }
-        if (mpBtnCtrl != nullptr) {
-            mpBtnCtrl->execute();
-        }
-    }
-}
-
-void uGUICaplinkMailNotice::moveEvent() {
-    if (getInputEvent() != 68) {
-        if (getInputEvent() == 67) {
-            mFlowId = 3;
-            if (mpDecideCtrl != nullptr) {
-                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
-            }
-            if (mpCancelCtrl != nullptr) {
-                mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF | 8u;
-            }
-            if (mpListCtrl != nullptr) {
-                mpListCtrl->mCtrlF = mpListCtrl->mCtrlF | 8u;
-            }
-            if (mpBtnCtrl != nullptr) {
-                mpBtnCtrl->mCtrlF = mpBtnCtrl->mCtrlF | 8u;
-                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-                if ((t0 & 18439u) == 18434) {
-                    callbackChangeVisibleTrueToFalse();
-                }
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkMailNotice::updateExit);
-            } else {
-                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-                if ((t0 & 18439u) == 18434) {
-                    callbackChangeVisibleTrueToFalse();
-                }
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkMailNotice::updateExit);
-            }
-        } else {
-            if (getInputEvent() == 66) {
-                eventDecide();
-            }
-        }
-    } else {
-        adjustCursor();
-    }
-}
-
 void uGUICaplinkMailNotice::updateMove() {
     mTop.mCheckItem[0].mCheck.uGUIBase::cReferenceUICheckbox::update();
     mTop.mCheckItem[1].mCheck.uGUIBase::cReferenceUICheckbox::update();
@@ -259,10 +272,6 @@ void uGUICaplinkMailNotice::updateMove() {
     mTop.mCheckItem[4].mCheck.uGUIBase::cReferenceUICheckbox::update();
     (&mTop.mBtn[0])->update();
     (&mTop.mBtn[1])->update();
-}
-
-void uGUICaplinkMailNotice::updateExit() {
-    end();
 }
 
 void uGUICaplinkMailNotice::initMail() {
@@ -330,6 +339,10 @@ void uGUICaplinkMailNotice::initTime() {
     }
 }
 
+void uGUICaplinkMailNotice::updateExit() {
+    end();
+}
+
 void uGUICaplinkMailNotice::adjustCursor() {
     for (u32 i = 0; i < MAIL_NUM; i++) {
         mTop.mCheckItem[i].mCheck.setFocus(false);
@@ -358,58 +371,91 @@ void uGUICaplinkMailNotice::adjustCursor() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkMailNotice::eventDecide() {
-    DDON_STUB("uGUICaplinkMailNotice::eventDecide")
-    /* stub */
-}
-
-u32 uGUICaplinkMailNotice::evCtrlDecide(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 4;
+void uGUICaplinkMailNotice::moveInput() {
+    if ((mFlowId - 1u) <= 1u) {
+        if (mpCancelCtrl != nullptr) {
+            mpCancelCtrl->execute();
+        }
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->execute();
+        }
+        if (mpListCtrl != nullptr) {
+            mpListCtrl->execute();
+        }
+        if (mpBtnCtrl != nullptr) {
+            mpBtnCtrl->execute();
+        }
     }
-    setInputEvent(66u);
-    return 0;
 }
 
-u32 uGUICaplinkMailNotice::evCtrlCancel(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 5;
-    }
-    setInputEvent(67u);
-    return 1;
-}
-
-u32 uGUICaplinkMailNotice::evCtrlAdjustCursor(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 2;
-    }
-    setInputEvent(68u);
-    return 0;
-}
-
-u32 uGUICaplinkMailNotice::evCtrlMouseClick(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (msg->pSender != nullptr) {
-            if (msg->pSender == mpBtnCtrl) {
-                if (mpListCtrl != nullptr) {
-                    mpListCtrl->setCurrentPos(mpListCtrl->getItemNum() - 1, false);
+void uGUICaplinkMailNotice::moveEvent() {
+    if (getInputEvent() != 68) {
+        if (getInputEvent() == 67) {
+            mFlowId = 3;
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
+            }
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF | 8u;
+            }
+            if (mpListCtrl != nullptr) {
+                mpListCtrl->mCtrlF = mpListCtrl->mCtrlF | 8u;
+            }
+            if (mpBtnCtrl != nullptr) {
+                mpBtnCtrl->mCtrlF = mpBtnCtrl->mCtrlF | 8u;
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+                if ((t0 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
                 }
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkMailNotice::updateExit);
+            } else {
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+                if ((t0 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkMailNotice::updateExit);
+            }
+        } else {
+            if (getInputEvent() == 66) {
+                eventDecide();
             }
         }
-        adjustCursor();
-        msg->changeSE = 4;
     } else {
         adjustCursor();
     }
-    setInputEvent(66u);
-    return 0;
 }
 
-inline uGUICaplinkMailNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUICaplinkMailNotice::eventDecide() {
+    const bool isMail = mFlowId == FLOW_MAIL;
+    if (mpListCtrl != nullptr) {
+        if (mpListCtrl->isBottomLimit()) {
+            if (mpBtnCtrl == nullptr || mpBtnCtrl->getCurrentPos() == BTN_OK) {
+                if (isMail) {
+                    setFlowId(FLOW_TIME);
+                } else {
+                    mIsDecide = true;
+                    setFlowId(FLOW_END);
+                }
+            } else {
+                setFlowId(FLOW_END);
+            }
+        } else {
+            const u32 select = mpListCtrl->getCurrentPos();
+            if (select < MAIL_NUM) {
+                mTop.mCheckItem[select].mCheck.reverseCheck();
+                if (isMail) {
+                    mTop.mIsMailFlag[select] = mTop.mCheckItem[select].mCheck.isCheck();
+                } else if (select < TIME_NUM) {
+                    mTop.mIsTimeFlag[select] = mTop.mCheckItem[select].mCheck.isCheck();
+                }
+            }
+        }
+    }
+}
 
-uGUICaplinkMailNotice::MyDTI uGUICaplinkMailNotice::DTI("uGUICaplinkMailNotice", &::uGUIBase::DTI, 4592ul, 0u, 0u);
-
-MtObject* uGUICaplinkMailNotice::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkMailNotice;
+const MtDTI& uGUICaplinkMailNotice::getDTI() const {
+    return uGUICaplinkMailNotice::DTI;
 }
 

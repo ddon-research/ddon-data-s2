@@ -12,8 +12,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCraftCapPassData::getDTI() const {
-    return cCraftCapPassData::DTI;
+inline cCraftCapPassData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCraftCapPassData::MyDTI cCraftCapPassData::DTI("cCraftCapPassData", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rCraftCapPass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCraftCapPass::MyDTI rCraftCapPass::DTI("rCraftCapPass", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCraftCapPassData::MyDTI::newInstance() const {
+    return new (16u) cCraftCapPassData;
 }
 
 void cCraftCapPassData::createProperty(MtPropertyList& s) {
@@ -25,16 +33,8 @@ void cCraftCapPassData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
 }
 
-inline cCraftCapPassData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCraftCapPassData::MyDTI cCraftCapPassData::DTI("cCraftCapPassData", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cCraftCapPassData::MyDTI::newInstance() const {
-    return new (16u) cCraftCapPassData;
-}
-
-const MtDTI& rCraftCapPass::getDTI() const {
-    return rCraftCapPass::DTI;
+MtObject* rCraftCapPass::MyDTI::newInstance() const {
+    return new (16u) rCraftCapPass;
 }
 
 bool rCraftCapPass::loadData(MtDataReader& in, cCraftCapPassData* pData) {
@@ -47,20 +47,20 @@ bool rCraftCapPass::loadData(MtDataReader& in, cCraftCapPassData* pData) {
     return true;
 }
 
+const MtDTI& cCraftCapPassData::getDTI() const {
+    return cCraftCapPassData::DTI;
+}
+
+const MtDTI& rCraftCapPass::getDTI() const {
+    return rCraftCapPass::DTI;
+}
+
 MT_CTSTR rCraftCapPass::getExt() const {
     return "ccp";
 }
 
 u32 rCraftCapPass::getDataVersion() const {
     return 2;
-}
-
-inline rCraftCapPass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCraftCapPass::MyDTI rCraftCapPass::DTI("rCraftCapPass", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCraftCapPass::MyDTI::newInstance() const {
-    return new (16u) rCraftCapPass;
 }
 
 template cCraftCapPassData* rTbl2<cCraftCapPassData>::getData(unsigned int);

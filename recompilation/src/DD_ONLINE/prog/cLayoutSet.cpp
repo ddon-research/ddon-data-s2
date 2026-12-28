@@ -36,8 +36,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cLayoutSet::getDTI() const {
-    return cLayoutSet::DTI;
+inline cLayoutSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cLayoutSet::MyDTI cLayoutSet::DTI("cLayoutSet", &::MtObject::DTI, 136ul, 0u, 0u);
+
+inline cLayoutSet::cUnitData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cLayoutSet::cUnitData::MyDTI cLayoutSet::cUnitData::DTI("cLayoutSet::cUnitData", &::MtObject::DTI, 56ul, 0u, 0u);
+
+MtObject* cLayoutSet::MyDTI::newInstance() const {
+    return new (16u) cLayoutSet;
 }
 
 cLayoutSet::cLayoutSet() {
@@ -62,16 +70,6 @@ cLayoutSet::cLayoutSet() {
 
 cLayoutSet::~cLayoutSet() {
     kill();
-}
-
-__attribute__((weak)) void cLayoutSet::init(MT_CTSTR path, bool isBlocking) {
-    DDON_STUB("cLayoutSet::init")
-    /* stub */
-}
-
-__attribute__((weak)) void cLayoutSet::update() {
-    DDON_STUB("cLayoutSet::update")
-    /* stub */
 }
 
 void cLayoutSet::kill() {
@@ -111,6 +109,72 @@ void cLayoutSet::kill() {
     mUnitScrollSbcComplete = false;
 }
 
+void cLayoutSet::init(MT_CTSTR path, bool isBlocking) {
+    if (mpRsrc != nullptr) {
+        mpRsrc->release();
+        mpRsrc = nullptr;
+    }
+    u32 mode = 129;
+    mpRsrc = static_cast<rLayout*>(sArchiveManager::getInstance()->createRes(rLayout::DTI, path, mode, false));
+    if (mpRsrc != nullptr && !mIsRsrcUsage) {
+        if (mpRsrc->isUsage()) {
+            getUnitArray().resize(mpRsrc->getSetInfoNum());
+            if (isUseUnitData()) {
+                mUnitDataArray.deleteAll(true);
+                for (u32 i = 0; i < mpRsrc->getSetInfoNum(); i++) {
+                    cUnitData* pUnitData = new (16u) cUnitData();
+                    mUnitDataArray.add(pUnitData);
+                }
+            }
+            mIsRsrcUsage = true;
+            mUnitSetResourceComplete = false;
+            mUnitScrollSbcComplete = false;
+            setup();
+        }
+    } else {
+        mUnitSetResourceComplete = true;
+        mUnitScrollSbcComplete = true;
+    }
+    mIsBlocking = isBlocking;
+    mIsRsrcUsage = false;
+    mIsAutoSetComplete = false;
+}
+
+void cLayoutSet::update() {
+    if (mIsNoSet) {
+        return;
+    }
+    if (mpRsrc != nullptr && !mIsRsrcUsage) {
+        if (!mpRsrc->isUsage()) {
+            return;
+        }
+        getUnitArray().resize(mpRsrc->getSetInfoNum());
+        if (isUseUnitData()) {
+            mUnitDataArray.deleteAll(true);
+            for (u32 i = 0; i < mpRsrc->getSetInfoNum(); i++) {
+                cUnitData* pUnitData = new (16u) cUnitData();
+                mUnitDataArray.add(pUnitData);
+            }
+        }
+        mIsRsrcUsage = true;
+    }
+    if (mIsRsrcUsage) {
+        if (mpRsrc != nullptr) {
+            if (!mIsSetup) {
+                setup();
+            }
+            if (isUseUnitData()) {
+                for (u32 i = 0; i < mUnitDataArray.length(); i++) {
+                    mUnitDataArray[i]->update();
+                }
+            }
+            move();
+            mAreaHitBit = 0;
+        }
+        updateUnitPtrArray(false);
+    }
+}
+
 void cLayoutSet::setup() {
     mIsSetup = true;
 }
@@ -120,87 +184,12 @@ __attribute__((weak)) void cLayoutSet::move() {
     /* stub */
 }
 
-void cLayoutSet::setRequest() {
-    if (mIsNoSet) {
-        return;
-    }
-    if (!mIsSetup) {
-        return;
-    }
-    moveSetUnit();
-}
-
-MtObject* cLayoutSet::getUnit(u32 id) {
-    u32 i = 0;
-    if (mUnitArray.mLength != 0) {
-        do {
-            uDDOModel* pCB = static_cast<uDDOModel*>(mUnitArray.mpArray[i]);
-            if (pCB != nullptr) {
-                if (id == static_cast<unsigned int>(pCB->getSetNo())) {
-                    return pCB;
-                }
-            }
-            i += 1u;
-        } while (i < mUnitArray.mLength);
-    }
-    return nullptr;
-}
-
-bool cLayoutSet::deleteAllUnit() {
-    return true;
-}
-
-__attribute__((weak)) void cLayoutSet::updateUnitPtrArray(bool isErase) {
-    DDON_STUB("cLayoutSet::updateUnitPtrArray")
-    /* stub */
-}
-
-__attribute__((weak)) bool cLayoutSet::canSetUnit() const {
-    DDON_STUB("cLayoutSet::canSetUnit")
-    return {};
-}
-
-bool cLayoutSet::isSplitSbc(s32 areaNo) {
-    if (areaNo > -1) {
-        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl() != nullptr) {
-            return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl()->isSbc(areaNo);
-        } else {
-            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageFieldCtrl() != nullptr) {
-                return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageFieldCtrl()->isSetup();
-            } else {
-                return true;
-            }
-        }
+bool cLayoutSet::isUnitDataEmpty(u32 no) {
+    if (isUseUnitData()) {
+        return static_cast<cUnitData*>(mUnitDataArray.getBuffer()[static_cast<int>(no)])->mState == STATE_EMPTY;
     } else {
         return true;
     }
-}
-
-bool cLayoutSet::isUpdateArea() {
-    s32 old_area = mAreaNo;
-    uStageJointCtrl* pjnt = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl();
-    if (pjnt != nullptr) {
-        s32 t0 = pjnt->getPlayerCurrentAreaNo();
-        mAreaNo = t0;
-        return old_area != t0;
-    } else {
-        uStagePartsCtrl* ppts = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStagePartsCtrl();
-        if (ppts != nullptr) {
-            s32 t1 = ppts->getNowZ();
-            mAreaNo = t1;
-            return old_area != t1;
-        } else {
-            return false;
-        }
-    }
-}
-
-bool cLayoutSet::isUseUnitData() const {
-    return true;
-}
-
-bool cLayoutSet::isLoadAreaChangeSet() const {
-    return false;
 }
 
 void cLayoutSet::moveSetUnit() {
@@ -262,16 +251,98 @@ void cLayoutSet::moveSetUnit() {
     }
 }
 
-MtObject* cLayoutSet::setLayoutUnit(rLayout* pLayout, u32 no, bool isFroceSet, u32 mode) {
-    return nullptr;
+void cLayoutSet::setRequest() {
+    if (mIsNoSet) {
+        return;
+    }
+    if (!mIsSetup) {
+        return;
+    }
+    moveSetUnit();
 }
 
-bool cLayoutSet::isUnitDataEmpty(u32 no) {
-    if (isUseUnitData()) {
-        return static_cast<cUnitData*>(mUnitDataArray.getBuffer()[static_cast<int>(no)])->mState == STATE_EMPTY;
+__attribute__((weak)) bool cLayoutSet::canSetUnit() const {
+    DDON_STUB("cLayoutSet::canSetUnit")
+    return {};
+}
+
+bool cLayoutSet::isSplitSbc(s32 areaNo) {
+    if (areaNo > -1) {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl() != nullptr) {
+            return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl()->isSbc(areaNo);
+        } else {
+            if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageFieldCtrl() != nullptr) {
+                return static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageFieldCtrl()->isSetup();
+            } else {
+                return true;
+            }
+        }
     } else {
         return true;
     }
+}
+
+bool cLayoutSet::isUpdateArea() {
+    s32 old_area = mAreaNo;
+    uStageJointCtrl* pjnt = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl();
+    if (pjnt != nullptr) {
+        s32 t0 = pjnt->getPlayerCurrentAreaNo();
+        mAreaNo = t0;
+        return old_area != t0;
+    } else {
+        uStagePartsCtrl* ppts = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStagePartsCtrl();
+        if (ppts != nullptr) {
+            s32 t1 = ppts->getNowZ();
+            mAreaNo = t1;
+            return old_area != t1;
+        } else {
+            return false;
+        }
+    }
+}
+
+void cLayoutSet::updateUnitPtrArray(bool isErase) {
+    u32 i = 0;
+    cUnit* pUnit = nullptr;
+    while (i < mUnitArray.length()) {
+        pUnit = static_cast<cUnit*>(mUnitArray[i]);
+        if (pUnit != nullptr) {
+            nDDOUtility::updateUnitPtr<cUnit>(&pUnit);
+            if (pUnit == nullptr) {
+                mUnitArray[i] = nullptr;
+                if (isUseUnitData()) {
+                    if (mUnitDataArray[i]->isReserve()) {
+                        sSetManager::getInstance()->reserveCancelUnitDataEnemy(
+                            mUnitDataArray[i]->getUnitID(),
+                            getLayoutID(),
+                            mUnitDataArray[i]->getSetInfo()->mID);
+                    }
+                    mUnitDataArray.at(i)->empty();
+                }
+            }
+        }
+        if (isErase && mUnitArray[i] == nullptr) {
+            mUnitArray.erase(i);
+            continue;
+        }
+        i++;
+    }
+}
+
+MtObject* cLayoutSet::getUnit(u32 id) {
+    u32 i = 0;
+    if (mUnitArray.mLength != 0) {
+        do {
+            uDDOModel* pCB = static_cast<uDDOModel*>(mUnitArray.mpArray[i]);
+            if (pCB != nullptr) {
+                if (id == static_cast<unsigned int>(pCB->getSetNo())) {
+                    return pCB;
+                }
+            }
+            i += 1u;
+        } while (i < mUnitArray.mLength);
+    }
+    return nullptr;
 }
 
 bool cLayoutSet::isValid() const {
@@ -291,24 +362,32 @@ bool cLayoutSet::isValid() const {
     return false;
 }
 
-inline cLayoutSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtObject* cLayoutSet::cUnitData::MyDTI::newInstance() const {
+    return new (16u) cLayoutSet::cUnitData;
+}
 
-cLayoutSet::MyDTI cLayoutSet::DTI("cLayoutSet", &::MtObject::DTI, 136ul, 0u, 0u);
+const MtDTI& cLayoutSet::getDTI() const {
+    return cLayoutSet::DTI;
+}
 
-MtObject* cLayoutSet::MyDTI::newInstance() const {
-    return new (16u) cLayoutSet;
+bool cLayoutSet::deleteAllUnit() {
+    return true;
+}
+
+bool cLayoutSet::isUseUnitData() const {
+    return true;
+}
+
+bool cLayoutSet::isLoadAreaChangeSet() const {
+    return false;
+}
+
+MtObject* cLayoutSet::setLayoutUnit(rLayout* pLayout, u32 no, bool isFroceSet, u32 mode) {
+    return nullptr;
 }
 
 const MtDTI& cLayoutSet::cUnitData::getDTI() const {
     return cLayoutSet::cUnitData::DTI;
-}
-
-inline cLayoutSet::cUnitData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cLayoutSet::cUnitData::MyDTI cLayoutSet::cUnitData::DTI("cLayoutSet::cUnitData", &::MtObject::DTI, 56ul, 0u, 0u);
-
-MtObject* cLayoutSet::cUnitData::MyDTI::newInstance() const {
-    return new (16u) cLayoutSet::cUnitData;
 }
 
 template MtTypedArray<cLayoutSet::cUnitData>::~MtTypedArray();

@@ -1812,6 +1812,17 @@ inline cEmActDead::cEmActDead() {
     mCallEffectTimer = 0.0f;
 }
 
+inline cEmActSwayed::cEmActSwayed() : mIsContinueShake(false) {
+}
+
+inline MtAllocator* cEmActSwayed::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cEmActSwayed::DTI);
+}
+
+inline void* cEmActSwayed::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cEmActSwayed::DTI.::MtDTI::getID());
+}
+
 inline void* cEmActAirShrink::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cEmActAirShrink::DTI)->memAlloc(sz, align, ::cEmActAirShrink::DTI.::MtDTI::getID());
 }

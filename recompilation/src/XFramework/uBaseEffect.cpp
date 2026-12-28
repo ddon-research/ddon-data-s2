@@ -22,8 +22,127 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uBaseEffect::getDTI() const {
-    return uBaseEffect::DTI;
+inline uBaseEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uBaseEffect::MyDTI uBaseEffect::DTI("uBaseEffect", &::uCoord::DTI, 464ul, 0u, 1u);
+
+static auto ddon_emit_0x01b65980 __attribute__((used)) = &uBaseEffect::setDeltaTimeCoef;
+
+static auto ddon_emit_0x01b65990 __attribute__((used)) = &uBaseEffect::getDeltaTimeCoef;
+
+bool uBaseEffect::getTimerControlMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 64) >> 6);
+}
+
+bool uBaseEffect::getSchedulerMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 4) >> 2);
+}
+
+static auto ddon_emit_0x01b659f0 __attribute__((used)) = &uBaseEffect::setSchedulerMode;
+
+bool uBaseEffect::getEventMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 8) >> 3);
+}
+
+static auto ddon_emit_0x01b65a20 __attribute__((used)) = &uBaseEffect::setEventMode;
+
+static auto ddon_emit_0x01b65a40 __attribute__((used)) = &uBaseEffect::setTimerControlMode;
+
+bool uBaseEffect::getTextureOmitMode() const {
+    return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) >> 7);
+}
+
+static auto ddon_emit_0x01b65ae0 __attribute__((used)) = &uBaseEffect::setTextureOmitMode;
+
+bool uBaseEffect::getVBInvalidMode() const {
+    return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 1);
+}
+
+static auto ddon_emit_0x01b65b10 __attribute__((used)) = &uBaseEffect::setVBInvalidMode;
+
+bool uBaseEffect::getNoFogMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 2) >> 1);
+}
+
+static auto ddon_emit_0x01b65b40 __attribute__((used)) = &uBaseEffect::setNoFogMode;
+
+static auto ddon_emit_0x01b65c20 __attribute__((used)) = &uBaseEffect::getAxisType;
+
+static auto ddon_emit_0x01b65c30 __attribute__((used)) = &uBaseEffect::getRelationType;
+
+static auto ddon_emit_0x01b65c40 __attribute__((used)) = &uBaseEffect::setRelationType;
+
+static auto ddon_emit_0x01b65c70 __attribute__((used)) = &uBaseEffect::getEndType;
+
+static auto ddon_emit_0x01b65c80 __attribute__((used)) = &uBaseEffect::setEndType;
+
+static auto ddon_emit_0x01b65cb0 __attribute__((used)) = &uBaseEffect::getTimer;
+
+static auto ddon_emit_0x01b65cc0 __attribute__((used)) = &uBaseEffect::setTimer;
+
+static auto ddon_emit_0x01b65d50 __attribute__((used)) = &uBaseEffect::getLoopFrame;
+
+static auto ddon_emit_0x01b65e50 __attribute__((used)) = &uBaseEffect::getOfs;
+
+static auto ddon_emit_0x01b65ed0 __attribute__((used)) = &uBaseEffect::getDir;
+
+static auto ddon_emit_0x01b65f10 __attribute__((used)) = &uBaseEffect::getKillNo;
+
+static auto ddon_emit_0x01b65f20 __attribute__((used)) = &uBaseEffect::setKillNo;
+
+static auto ddon_emit_0x01b65f30 __attribute__((used)) = &uBaseEffect::getExclusionTrait;
+
+static auto ddon_emit_0x01b65f40 __attribute__((used)) = &uBaseEffect::setExclusionTrait;
+
+static auto ddon_emit_0x01b65f50 __attribute__((used)) = &uBaseEffect::getParticleVolume;
+
+static auto ddon_emit_0x01b65f60 __attribute__((used)) = &uBaseEffect::getFilterVolume;
+
+static auto ddon_emit_0x01b65f70 __attribute__((used)) = &uBaseEffect::setFilterVolume;
+
+static auto ddon_emit_0x01b65fa0 __attribute__((used)) = &uBaseEffect::getLifeFrameVolume;
+
+static auto ddon_emit_0x01b65fb0 __attribute__((used)) = &uBaseEffect::setLifeFrameVolume;
+
+static auto ddon_emit_0x01b65ff0 __attribute__((used)) = &uBaseEffect::getCullingGroup;
+
+static auto ddon_emit_0x01b66000 __attribute__((used)) = &uBaseEffect::setCullingGroup;
+
+static auto ddon_emit_0x01b66070 __attribute__((used)) = &uBaseEffect::getBoundaryType;
+
+static auto ddon_emit_0x01b66080 __attribute__((used)) = &uBaseEffect::setBoundaryType;
+
+static auto ddon_emit_0x01b660c0 __attribute__((used)) = &uBaseEffect::getTransparency;
+
+void uBaseEffect::setTransparency(f32 Rate) {
+    for (u32 t1 = 0; t1 < 8u; t1++) {
+        mTransparencyParam.mTransparency[t1] = Rate;
+    }
+}
+
+void uBaseEffect::setDummyU32(u32) {
+}
+
+static auto ddon_emit_0x01b661b0 __attribute__((used)) = &uBaseEffect::getEffectList;
+
+bool uBaseEffect::getSleepMode() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 2) >> 1);
+}
+
+void uBaseEffect::setSleepMode(bool Mode) {
+    mStatus = !Mode ? (mStatus & 0xFFFFFFFDu) : (mStatus | 2u);
+}
+
+bool uBaseEffect::getRestartFlag() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 16) >> 4);
+}
+
+void uBaseEffect::setRestartFlag(bool Flag) {
+    mStatus = !Flag ? (mStatus & 0xFFFFFFEFu) : (mStatus | 16u);
+}
+
+MtObject* uBaseEffect::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 uBaseEffect::uBaseEffect() {
@@ -117,6 +236,22 @@ void uBaseEffect::updateWorldMatrix() {
     mWmat.m[3] = mWmatBase.m[3];
 }
 
+bool uBaseEffect::checkEnd() {
+    if ((mEndType & 15u) != 2) {
+        if ((mEndType & 15u) != 1) {
+            if ((mEndType & 15u) == 0) {
+                doFinish();
+            }
+            return false;
+        } else {
+            return true;
+        }
+    } else {
+        doKeepHoldOff();
+        return false;
+    }
+}
+
 void uBaseEffect::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
     mWmat.m[3] += MtVector4(offset, 0.0f);
     mWmatBase.m[3] += MtVector4(offset, 0.0f);
@@ -127,104 +262,6 @@ void uBaseEffect::setParent(uCoord* pParent, s32 ParentNo) {
     setEffectParent(pParent);
     mParentNo = ParentNo;
 }
-
-void uBaseEffect::setEffectParent(uCoord* pParent) {
-    mpParent = pParent;
-    mParentDisableFlag = 0;
-}
-
-bool uBaseEffect::getSleepMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 2) >> 1);
-}
-
-void uBaseEffect::setSleepMode(bool Mode) {
-    mStatus = !Mode ? (mStatus & 0xFFFFFFFDu) : (mStatus | 2u);
-}
-
-bool uBaseEffect::getSchedulerMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 4) >> 2);
-}
-
-static auto ddon_emit_0x01b659f0 __attribute__((used)) = &uBaseEffect::setSchedulerMode;
-
-bool uBaseEffect::getEventMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 8) >> 3);
-}
-
-static auto ddon_emit_0x01b65a20 __attribute__((used)) = &uBaseEffect::setEventMode;
-
-bool uBaseEffect::getTimerControlMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 64) >> 6);
-}
-
-static auto ddon_emit_0x01b65a40 __attribute__((used)) = &uBaseEffect::setTimerControlMode;
-
-bool uBaseEffect::getTextureOmitMode() const {
-    return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) >> 7);
-}
-
-static auto ddon_emit_0x01b65ae0 __attribute__((used)) = &uBaseEffect::setTextureOmitMode;
-
-bool uBaseEffect::getVBInvalidMode() const {
-    return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 1);
-}
-
-static auto ddon_emit_0x01b65b10 __attribute__((used)) = &uBaseEffect::setVBInvalidMode;
-
-bool uBaseEffect::getNoFogMode() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 2) >> 1);
-}
-
-static auto ddon_emit_0x01b65b40 __attribute__((used)) = &uBaseEffect::setNoFogMode;
-
-bool uBaseEffect::getRestartFlag() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 16) >> 4);
-}
-
-void uBaseEffect::setRestartFlag(bool Flag) {
-    mStatus = !Flag ? (mStatus & 0xFFFFFFEFu) : (mStatus | 16u);
-}
-
-static auto ddon_emit_0x01b65990 __attribute__((used)) = &uBaseEffect::getDeltaTimeCoef;
-
-static auto ddon_emit_0x01b65980 __attribute__((used)) = &uBaseEffect::setDeltaTimeCoef;
-
-static auto ddon_emit_0x01b65cb0 __attribute__((used)) = &uBaseEffect::getTimer;
-
-static auto ddon_emit_0x01b65cc0 __attribute__((used)) = &uBaseEffect::setTimer;
-
-static auto ddon_emit_0x01b65d50 __attribute__((used)) = &uBaseEffect::getLoopFrame;
-
-static auto ddon_emit_0x01b65f10 __attribute__((used)) = &uBaseEffect::getKillNo;
-
-static auto ddon_emit_0x01b65f20 __attribute__((used)) = &uBaseEffect::setKillNo;
-
-static auto ddon_emit_0x01b65f30 __attribute__((used)) = &uBaseEffect::getExclusionTrait;
-
-static auto ddon_emit_0x01b65f40 __attribute__((used)) = &uBaseEffect::setExclusionTrait;
-
-static auto ddon_emit_0x01b65ff0 __attribute__((used)) = &uBaseEffect::getCullingGroup;
-
-static auto ddon_emit_0x01b66000 __attribute__((used)) = &uBaseEffect::setCullingGroup;
-
-static auto ddon_emit_0x01b65c20 __attribute__((used)) = &uBaseEffect::getAxisType;
-
-void uBaseEffect::setAxisType(u32 AxisType) {
-    mAxisType = AxisType;
-    if ((AxisType & 15u) != 6) {
-        setDir(mDir);
-    }
-}
-
-static auto ddon_emit_0x01b65c30 __attribute__((used)) = &uBaseEffect::getRelationType;
-
-static auto ddon_emit_0x01b65c40 __attribute__((used)) = &uBaseEffect::setRelationType;
-
-static auto ddon_emit_0x01b65c70 __attribute__((used)) = &uBaseEffect::getEndType;
-
-static auto ddon_emit_0x01b65c80 __attribute__((used)) = &uBaseEffect::setEndType;
-
-static auto ddon_emit_0x01b661b0 __attribute__((used)) = &uBaseEffect::getEffectList;
 
 void uBaseEffect::setEffectList(rEffectList* pEffectList) {
     if (mpEffectList != nullptr) {
@@ -244,13 +281,39 @@ void uBaseEffect::setEffectList(rEffectList* pEffectList) {
     mDrawMode = 0;
 }
 
-static auto ddon_emit_0x01b65e50 __attribute__((used)) = &uBaseEffect::getOfs;
+void uBaseEffect::setAxisType(u32 AxisType) {
+    mAxisType = AxisType;
+    if ((AxisType & 15u) != 6) {
+        setDir(mDir);
+    }
+}
 
-static auto ddon_emit_0x01b65ed0 __attribute__((used)) = &uBaseEffect::getDir;
-
-__attribute__((weak)) void uBaseEffect::setDir(const MtVector3& Dir) {
-    DDON_STUB("uBaseEffect::setDir")
-    /* stub */
+void uBaseEffect::setDir(const MtVector3& Dir) {
+    mDir = Dir;
+    if (mDir == MtVector3::Zero) {
+        return;
+    }
+    MtVector3 localDir;
+    if (mpParent != nullptr && (mpParent->getBeFlag() == cUnit::BEFLAG_PRE_MOVE || mpParent->getBeFlag() == cUnit::BEFLAG_MOVE) && mRelationType < 2) {
+        MtMatrix wmat;
+        if (mParentNo < 0) {
+            wmat = mpParent->mWmat;
+        } else {
+            wmat = mpParent->getWorldMatrix(mParentNo);
+        }
+        localDir = mDir.transformNormal(wmat.inverse()).normalize();
+    } else {
+        localDir = mDir;
+    }
+    mQuat.setRotationArc(
+        mAxisType == 0 ? MtVector3::AxisX :
+        mAxisType == 1 ? MtVector3(-1.0f, 0.0f, 0.0f) :
+        mAxisType == 2 ? MtVector3::AxisY :
+        mAxisType == 3 ? MtVector3(0.0f, -1.0f, 0.0f) :
+        (mAxisType == 4 || mAxisType == 6) ? MtVector3::AxisZ :
+        mAxisType == 5 ? MtVector3(0.0f, 0.0f, -1.0f) :
+        MtVector3::Zero,
+        localDir);
 }
 
 void uBaseEffect::setQuatParentOfs(const MtQuaternion& Quat, uCoord* pParent, s32 ParentNo, const MtVector3& Ofs, u32 Order) {
@@ -327,29 +390,12 @@ void uBaseEffect::setDirPos(const MtVector3& Dir, const MtVector3& Pos, u32 Orde
     setDir(Dir);
 }
 
-static auto ddon_emit_0x01b65f50 __attribute__((used)) = &uBaseEffect::getParticleVolume;
-
 void uBaseEffect::setParticleVolume(u32 Volume) {
     if (Volume == 3) {
         mParticleVolume = 3;
     } else {
         mParticleVolume = ((sEffect::mpInstance)->mParticleVolume < Volume) ? (sEffect::mpInstance)->mParticleVolume : Volume;
     }
-}
-
-static auto ddon_emit_0x01b65f60 __attribute__((used)) = &uBaseEffect::getFilterVolume;
-
-static auto ddon_emit_0x01b65f70 __attribute__((used)) = &uBaseEffect::setFilterVolume;
-
-static auto ddon_emit_0x01b65fa0 __attribute__((used)) = &uBaseEffect::getLifeFrameVolume;
-
-static auto ddon_emit_0x01b65fb0 __attribute__((used)) = &uBaseEffect::setLifeFrameVolume;
-
-static auto ddon_emit_0x01b66070 __attribute__((used)) = &uBaseEffect::getBoundaryType;
-
-static auto ddon_emit_0x01b66080 __attribute__((used)) = &uBaseEffect::setBoundaryType;
-
-void uBaseEffect::setDummyU32(u32) {
 }
 
 void uBaseEffect::doFinish() {
@@ -371,14 +417,6 @@ void uBaseEffect::doClear() {
 }
 
 void uBaseEffect::doKeepHoldOff() {
-}
-
-static auto ddon_emit_0x01b660c0 __attribute__((used)) = &uBaseEffect::getTransparency;
-
-void uBaseEffect::setTransparency(f32 Rate) {
-    for (u32 t1 = 0; t1 < 8u; t1++) {
-        mTransparencyParam.mTransparency[t1] = Rate;
-    }
 }
 
 __attribute__((weak)) u32 uBaseEffect::getPrimAttribute(rEffectList::EFL_PARTICLE_COMMON* pParticleParam) const {
@@ -579,22 +617,6 @@ bool uBaseEffect::checkRelation() {
     return true;
 }
 
-bool uBaseEffect::checkEnd() {
-    if ((mEndType & 15u) != 2) {
-        if ((mEndType & 15u) != 1) {
-            if ((mEndType & 15u) == 0) {
-                doFinish();
-            }
-            return false;
-        } else {
-            return true;
-        }
-    } else {
-        doKeepHoldOff();
-        return false;
-    }
-}
-
 u32 uBaseEffect::updateBoundaryControl() {
     mBoundaryResult = 4;
     if (isBoundaryEnable()) {
@@ -634,6 +656,55 @@ u32 uBaseEffect::updateBoundaryControl() {
         }
     }
     return mBoundaryResult;
+}
+
+bool uBaseEffect::isBoundaryCulling(u32 ViewportNo) const {
+    rEffectList::EFL_UNIT* pUnitParam = mpEffectList->getUnitParam();
+    rEffectList::EFL_PARAM_BOUNDARY* pBoundaryParam = pUnitParam->getBoundaryParam();
+    if (pBoundaryParam) {
+        f32 largestScale;
+        if (pUnitParam->UnitOptionFlag & rEffectList::UNIT_OPTION_FLAG_BOUNDARY_LOCAL_SCALE) {
+            largestScale = mScale.x > mScale.y ? mScale.x : mScale.y;
+            largestScale = mScale.z > largestScale ? mScale.z : largestScale;
+        } else {
+            MtVector3 scale(
+                mWmatBase.m[0].lengthSq(),
+                mWmatBase.m[1].lengthSq(),
+                mWmatBase.m[2].lengthSq()
+            );
+            largestScale = scale.x > scale.y ? scale.x : scale.y;
+            largestScale = scale.z > largestScale ? scale.z : largestScale;
+            largestScale = sqrtf(largestScale);
+        }
+        u32 boundaryFlag = pUnitParam->BoundaryFlag;
+        if (boundaryFlag & rEffectList::BOUNDARY_DIST) {
+            uCamera* pCamera = sCamera::getInstance()->getCamera(static_cast<sCamera::VIEWPORT_NO>(ViewportNo));
+            if (pCamera != nullptr) {
+                if ((mPos - pCamera->getWorldPosFast()).lengthSq() > pBoundaryParam->BoundingDistanceSQ) {
+                    return true;
+                }
+            }
+        }
+        if (boundaryFlag & rEffectList::BOUNDARY_SPHERE) {
+            if (sCamera::getInstance()->isDispSphere(
+                    static_cast<sCamera::VIEWPORT_NO>(ViewportNo),
+                    MtSphere(mPos, pBoundaryParam->BoundingRadius * largestScale))) {
+                return false;
+            }
+        }
+        if (boundaryFlag & rEffectList::BOUNDARY_AABB) {
+            MtAABB aabb(pBoundaryParam->BoundingBox.minpos * largestScale,
+                        pBoundaryParam->BoundingBox.maxpos * largestScale);
+            aabb += mPos;
+            if (sCamera::getInstance()->isDispAABB(static_cast<sCamera::VIEWPORT_NO>(ViewportNo), aabb)) {
+                return false;
+            }
+        }
+        if (boundaryFlag & (rEffectList::BOUNDARY_SPHERE | rEffectList::BOUNDARY_AABB)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool uBaseEffect::isCulling(cDraw* pDraw) const {
@@ -712,17 +783,13 @@ MtColor uBaseEffect::calcSrcColor(MtColor* pResColor, u32 ColorFlag, u32* pRandC
     return pResColor[0];
 }
 
-__attribute__((weak)) bool uBaseEffect::isBoundaryCulling(u32 ViewportNo) const {
-    DDON_STUB("uBaseEffect::isBoundaryCulling")
-    return {};
+const MtDTI& uBaseEffect::getDTI() const {
+    return uBaseEffect::DTI;
 }
 
-inline uBaseEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uBaseEffect::MyDTI uBaseEffect::DTI("uBaseEffect", &::uCoord::DTI, 464ul, 0u, 1u);
-
-MtObject* uBaseEffect::MyDTI::newInstance() const {
-    return nullptr;
+void uBaseEffect::setEffectParent(uCoord* pParent) {
+    mpParent = pParent;
+    mParentDisableFlag = 0;
 }
 
 inline void uBaseEffect::applyUnitParam() {

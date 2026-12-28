@@ -31,8 +31,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& Bind::getDTI() const {
-    return Bind::DTI;
+MtObject* Bind::MyDTI::newInstance() const {
+    return new (16u) Bind;
 }
 
 Bind::~Bind() {
@@ -47,112 +47,8 @@ MtUI* Bind::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-MtObject* Bind::MyDTI::newInstance() const {
-    return new (16u) Bind;
-}
-
-const MtDTI& uBlinkPointLight::getDTI() const {
-    return uBlinkPointLight::DTI;
-}
-
-void uBlinkPointLight::createProperty(MtPropertyList& s) {
-    this->uPointLightExt::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkEnable", &mBlinkEnable, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "LightColor", reinterpret_cast<MT_MFUNC>(&::uBlinkPointLight::getLightColor), reinterpret_cast<MT_MFUNC>(&::uBlinkPointLight::setLightColor), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkIntensityMax", &mBlinkIntensityMax, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkIntensityMin", &mBlinkIntensityMin, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeed", &mBlinkSpeed, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkAmpRandom", &mBlinkAmpRandom, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeedRandom", &mBlinkSpeedRandom, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkTimer", &mBlinkTimer, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkAmpScale", &mBlinkAmpScale, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeedScale", &mBlinkSpeedScale, 1u, 0u);
-}
-
-MtUI* uBlinkPointLight::createUI(MtProperty& prop) {
-    return this->uPointLight::createUI(prop);
-}
-
-__attribute__((weak)) void uBlinkPointLight::move() {
-    DDON_STUB("uBlinkPointLight::move")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b08c90 __attribute__((used)) = &uBlinkPointLight::getLightColor;
-
-void uBlinkPointLight::setLightColor(const MtVector3& v) {
-    mLightColor = v;
-}
-
-MtObject* uBlinkPointLight::MyDTI::newInstance() const {
-    return new (16u) uBlinkPointLight;
-}
-
-const MtDTI& uBlinkSpotLight::getDTI() const {
-    return uBlinkSpotLight::DTI;
-}
-
-void uBlinkSpotLight::createProperty(MtPropertyList& s) {
-    this->uSpotLightExt::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkEnable", &mBlinkEnable, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "LightColor", reinterpret_cast<MT_MFUNC>(&::uBlinkSpotLight::getLightColor), reinterpret_cast<MT_MFUNC>(&::uBlinkSpotLight::setLightColor), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkIntensityMax", &mBlinkIntensityMax, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkIntensityMin", &mBlinkIntensityMin, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeed", &mBlinkSpeed, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkAmpRandom", &mBlinkAmpRandom, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeedRandom", &mBlinkSpeedRandom, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkTimer", &mBlinkTimer, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkAmpScale", &mBlinkAmpScale, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeedScale", &mBlinkSpeedScale, 1u, 0u);
-}
-
-MtUI* uBlinkSpotLight::createUI(MtProperty& prop) {
-    return this->uSpotLight::createUI(prop);
-}
-
-__attribute__((weak)) void uBlinkSpotLight::move() {
-    DDON_STUB("uBlinkSpotLight::move")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b08d20 __attribute__((used)) = &uBlinkSpotLight::getLightColor;
-
-void uBlinkSpotLight::setLightColor(const MtVector3& v) {
-    mLightColor = v;
-}
-
-MtObject* uBlinkSpotLight::MyDTI::newInstance() const {
-    return new (16u) uBlinkSpotLight;
-}
-
-const MtDTI& uEventPrioInfiniteLight::getDTI() const {
-    return uEventPrioInfiniteLight::DTI;
-}
-
-MtObject* uEventPrioInfiniteLight::MyDTI::newInstance() const {
-    return new (16u) uEventPrioInfiniteLight;
-}
-
-const MtDTI& uHemiSphereLightExt::getDTI() const {
-    return uHemiSphereLightExt::DTI;
-}
-
-uHemiSphereLightExt::uHemiSphereLightExt() {
-}
-
-uHemiSphereLightExt::~uHemiSphereLightExt() {
-}
-
-void uHemiSphereLightExt::moveAfter() {
-    this->uLight::moveAfter();
-}
-
-MtObject* uHemiSphereLightExt::MyDTI::newInstance() const {
-    return new (16u) uHemiSphereLightExt;
-}
-
-const MtDTI& uInfiniteLightExt::getDTI() const {
-    return uInfiniteLightExt::DTI;
+MtObject* uInfiniteLightExt::MyDTI::newInstance() const {
+    return new (16u) uInfiniteLightExt;
 }
 
 void* uInfiniteLightExt::operator new(size_t sz, u32 align) {
@@ -178,30 +74,8 @@ void uInfiniteLightExt::moveAfter() {
     this->uInfiniteLight::moveAfter();
 }
 
-MtObject* uInfiniteLightExt::MyDTI::newInstance() const {
-    return new (16u) uInfiniteLightExt;
-}
-
-const MtDTI& uLanternLight::getDTI() const {
-    return uLanternLight::DTI;
-}
-
-void* uLanternLight::operator new(size_t sz, u32 align) {
-    return uLanternLight::getAllocator()->memAlloc(sz, align, uLanternLight::DTI.getID());
-}
-
-uLanternLight::uLanternLight() {
-}
-
-uLanternLight::~uLanternLight() {
-}
-
-MtObject* uLanternLight::MyDTI::newInstance() const {
-    return new (16u) uLanternLight;
-}
-
-const MtDTI& uPointLightExt::getDTI() const {
-    return uPointLightExt::DTI;
+MtObject* uPointLightExt::MyDTI::newInstance() const {
+    return new (16u) uPointLightExt;
 }
 
 void* uPointLightExt::operator new(size_t sz, u32 align) {
@@ -214,24 +88,6 @@ uPointLightExt::uPointLightExt() : mDisableZone(false), mEnableSchedulerWorldOff
 }
 
 uPointLightExt::~uPointLightExt() {
-}
-
-void uPointLightExt::setup() {
-    this->cUnit::setup();
-    mBaseLightColor.x = mColor.x;
-    mBaseLightColor.y = mColor.y;
-    mBaseLightColor.z = mColor.z;
-    mBaseLightColor.pad_ = 0.0f;
-}
-
-__attribute__((weak)) void uPointLightExt::move() {
-    DDON_STUB("uPointLightExt::move")
-    /* stub */
-}
-
-__attribute__((weak)) void uPointLightExt::moveAfter() {
-    DDON_STUB("uPointLightExt::moveAfter")
-    /* stub */
 }
 
 void uPointLightExt::createProperty(MtPropertyList& s) {
@@ -248,6 +104,56 @@ void uPointLightExt::setOffset(const MtVector3& ofs) {
     }
     mOffset = ofs;
     mMoveSkip = false;
+}
+
+void uPointLightExt::setup() {
+    this->cUnit::setup();
+    mBaseLightColor.x = mColor.x;
+    mBaseLightColor.y = mColor.y;
+    mBaseLightColor.z = mColor.z;
+    mBaseLightColor.pad_ = 0.0f;
+}
+
+void uPointLightExt::move() {
+    if (mMoveSkip) {
+        if (mPos.isNearEqual(mWPos, MtVector3::Epsilon)) {
+            return;
+        }
+        mMoveSkip = false;
+    }
+    if (mEnableSchedulerWorldOffset) {
+        if (sWorldOffset::getInstance() && sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
+            applyWorldOffset(sWorldOffset::getInstance()->getWorldAbsoluteOffset(), MtVector3::Zero);
+        }
+    }
+    bool enable_draw = true;
+    if (!mDisableZone) {
+        if (!mRnoPLE) {
+            mZoneUnitCtrl.initZoneUnitCtrl(mPos + mOffset, ZONE_UNIT_CTRL_TYPE_LIGHT, cZoneUnitCtrl::CKZONE_TYPE_OM);
+            bool zone = mZoneUnitCtrl.checkZone();
+            mZoneIntensityBlend = zone ? 1.0f : 0.0f;
+            mRnoPLE = true;
+            enable_draw = false;
+        } else {
+            bool zone = mZoneUnitCtrl.checkZone();
+            f32 add_rate = sLightExt::getInstance()->getZoneFadeRate() * getDeltaTime();
+            f32 blend = mZoneIntensityBlend;
+            if (zone) {
+                blend += add_rate;
+                blend = blend < 1.0f ? blend : 1.0f;
+            } else {
+                blend -= add_rate;
+                blend = blend > 0.0f ? blend : 0.0f;
+            }
+            enable_draw = blend > 1.1920929e-07f;
+            mZoneIntensityBlend = blend;
+        }
+    }
+    setDraw(enable_draw);
+    if (enable_draw) {
+        uLight::move();
+    }
+    mEnableMoveDraw = enable_draw;
 }
 
 void uPointLightExt::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -271,6 +177,11 @@ void uPointLightExt::applyWorldOffset(const MtVector3& offset, const MtVector3& 
     }
 }
 
+__attribute__((weak)) void uPointLightExt::moveAfter() {
+    DDON_STUB("uPointLightExt::moveAfter")
+    /* stub */
+}
+
 void uPointLightExt::resetZoneUnitCtrl() {
     MtVector3 frame40;
     frame40.x = mPos.x + mOffset.x;
@@ -280,15 +191,22 @@ void uPointLightExt::resetZoneUnitCtrl() {
     mZoneUnitCtrl.initZoneUnitCtrl(frame40, ZONE_UNIT_CTRL_TYPE_LIGHT, 1u);
 }
 
-MtObject* uPointLightExt::MyDTI::newInstance() const {
-    return new (16u) uPointLightExt;
+MtObject* uLanternLight::MyDTI::newInstance() const {
+    return new (16u) uLanternLight;
 }
 
-uBlinkPointLight::~uBlinkPointLight() {
+void* uLanternLight::operator new(size_t sz, u32 align) {
+    return uLanternLight::getAllocator()->memAlloc(sz, align, uLanternLight::DTI.getID());
 }
 
-const MtDTI& uSpotLightExt::getDTI() const {
-    return uSpotLightExt::DTI;
+uLanternLight::uLanternLight() {
+}
+
+uLanternLight::~uLanternLight() {
+}
+
+MtObject* uSpotLightExt::MyDTI::newInstance() const {
+    return new (16u) uSpotLightExt;
 }
 
 uSpotLightExt::uSpotLightExt() : mDisableZone(false), mEnableSchedulerWorldOffset(false), mEnableMoveDraw(false), mRnoSLE(false), mZoneIntensityBlend(1.0f) {
@@ -297,29 +215,6 @@ uSpotLightExt::uSpotLightExt() : mDisableZone(false), mEnableSchedulerWorldOffse
 }
 
 uSpotLightExt::~uSpotLightExt() {
-}
-
-void uSpotLightExt::setup() {
-    this->cUnit::setup();
-    mBaseLightColor.x = mColor.x;
-    mBaseLightColor.y = mColor.y;
-    mBaseLightColor.z = mColor.z;
-    mBaseLightColor.pad_ = 0.0f;
-}
-
-__attribute__((weak)) void uSpotLightExt::move() {
-    DDON_STUB("uSpotLightExt::move")
-    /* stub */
-}
-
-__attribute__((weak)) void uSpotLightExt::moveAfter() {
-    DDON_STUB("uSpotLightExt::moveAfter")
-    /* stub */
-}
-
-void uSpotLightExt::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    this->uSpotLight::applyWorldOffset(offset, absolute_offset);
-    mMoveSkip = false;
 }
 
 void uSpotLightExt::createProperty(MtPropertyList& s) {
@@ -338,6 +233,66 @@ void uSpotLightExt::setOffset(const MtVector3& ofs) {
     mMoveSkip = false;
 }
 
+void uSpotLightExt::setup() {
+    this->cUnit::setup();
+    mBaseLightColor.x = mColor.x;
+    mBaseLightColor.y = mColor.y;
+    mBaseLightColor.z = mColor.z;
+    mBaseLightColor.pad_ = 0.0f;
+}
+
+void uSpotLightExt::move() {
+    if (mMoveSkip) {
+        if (mPos.isNearEqual(mWPos, MtVector3::Epsilon)) {
+            return;
+        }
+        mMoveSkip = false;
+    }
+    if (mEnableSchedulerWorldOffset) {
+        if (sWorldOffset::getInstance() && sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
+            applyWorldOffset(sWorldOffset::getInstance()->getWorldAbsoluteOffset(), MtVector3::Zero);
+        }
+    }
+    bool enable_draw = true;
+    if (!mDisableZone) {
+        if (!mRnoSLE) {
+            mZoneUnitCtrl.initZoneUnitCtrl(mPos + mOffset, ZONE_UNIT_CTRL_TYPE_LIGHT, 1);
+            bool zone = mZoneUnitCtrl.checkZone();
+            mZoneIntensityBlend = zone ? 1.0f : 0.0f;
+            mRnoSLE = true;
+            enable_draw = false;
+        } else {
+            bool zone = mZoneUnitCtrl.checkZone();
+            f32 add_rate = sLightExt::getInstance()->getZoneFadeRate() * getDeltaTime();
+            f32 blend = mZoneIntensityBlend;
+            if (zone) {
+                blend += add_rate;
+                blend = blend < 1.0f ? blend : 1.0f;
+            } else {
+                blend -= add_rate;
+                blend = blend > 0.0f ? blend : 0.0f;
+            }
+            enable_draw = blend > 1.1920929e-07f;
+            mZoneIntensityBlend = blend;
+        }
+    }
+    setDraw(enable_draw);
+    if (enable_draw) {
+        uLight::move();
+    }
+    mEnableMoveDraw = enable_draw;
+}
+
+__attribute__((weak)) void uSpotLightExt::moveAfter() {
+    DDON_STUB("uSpotLightExt::moveAfter")
+    /* stub */
+}
+
+void uSpotLightExt::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    this->uSpotLight::applyWorldOffset(offset, absolute_offset);
+    mMoveSkip = false;
+}
+
 void uSpotLightExt::resetZoneUnitCtrl() {
     MtVector3 frame40;
     frame40.x = mPos.x + mOffset.x;
@@ -347,11 +302,168 @@ void uSpotLightExt::resetZoneUnitCtrl() {
     mZoneUnitCtrl.initZoneUnitCtrl(frame40, ZONE_UNIT_CTRL_TYPE_LIGHT, 1u);
 }
 
-MtObject* uSpotLightExt::MyDTI::newInstance() const {
-    return new (16u) uSpotLightExt;
+MtObject* uHemiSphereLightExt::MyDTI::newInstance() const {
+    return new (16u) uHemiSphereLightExt;
+}
+
+uHemiSphereLightExt::uHemiSphereLightExt() {
+}
+
+uHemiSphereLightExt::~uHemiSphereLightExt() {
+}
+
+void uHemiSphereLightExt::moveAfter() {
+    this->uLight::moveAfter();
+}
+
+MtObject* uBlinkPointLight::MyDTI::newInstance() const {
+    return new (16u) uBlinkPointLight;
+}
+
+uBlinkPointLight::~uBlinkPointLight() {
+}
+
+void uBlinkPointLight::move() {
+    uPointLightExt::move();
+    if (!mBlinkEnable) {
+        return;
+    }
+    f32 speed = mBlinkSpeed * mBlinkSpeedScale;
+    mBlinkTimer += speed * sMain::getInstance()->getDeltaTime();
+    if (mBlinkTimer > 360.0f) {
+        mBlinkTimer -= 360.0f;
+        mBlinkAmpScale = 1.0f - MtRandom::instance.randomF32() * mBlinkAmpRandom;
+        mBlinkSpeedScale = 1.0f - MtRandom::instance.randomF32() * mBlinkSpeedRandom;
+    }
+    f32 amp = (mBlinkIntensityMax - mBlinkIntensityMin) * 0.5f;
+    amp *= mBlinkAmpScale;
+    f32 intensity = amp * sinf(mBlinkTimer * 0.0174532942f) + (mBlinkIntensityMin + amp);
+    if (intensity > mBlinkIntensityMax) {
+        intensity = mBlinkIntensityMax;
+    }
+    if (intensity < mBlinkIntensityMin) {
+        intensity = mBlinkIntensityMin;
+    }
+    setBaseLightColor(mLightColor * intensity);
+}
+
+void uBlinkPointLight::createProperty(MtPropertyList& s) {
+    this->uPointLightExt::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkEnable", &mBlinkEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "LightColor", reinterpret_cast<MT_MFUNC>(&::uBlinkPointLight::getLightColor), reinterpret_cast<MT_MFUNC>(&::uBlinkPointLight::setLightColor), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkIntensityMax", &mBlinkIntensityMax, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkIntensityMin", &mBlinkIntensityMin, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeed", &mBlinkSpeed, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkAmpRandom", &mBlinkAmpRandom, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeedRandom", &mBlinkSpeedRandom, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkTimer", &mBlinkTimer, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkAmpScale", &mBlinkAmpScale, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeedScale", &mBlinkSpeedScale, 1u, 0u);
+}
+
+static auto ddon_emit_0x01b08c90 __attribute__((used)) = &uBlinkPointLight::getLightColor;
+
+void uBlinkPointLight::setLightColor(const MtVector3& v) {
+    mLightColor = v;
+}
+
+MtUI* uBlinkPointLight::createUI(MtProperty& prop) {
+    return this->uPointLight::createUI(prop);
+}
+
+MtObject* uBlinkSpotLight::MyDTI::newInstance() const {
+    return new (16u) uBlinkSpotLight;
 }
 
 uBlinkSpotLight::~uBlinkSpotLight() {
+}
+
+void uBlinkSpotLight::move() {
+    uSpotLightExt::move();
+    if (!mBlinkEnable) {
+        return;
+    }
+    f32 speed = mBlinkSpeed * mBlinkSpeedScale;
+    mBlinkTimer += speed * sMain::getInstance()->getDeltaTime();
+    if (mBlinkTimer > 360.0f) {
+        mBlinkTimer -= 360.0f;
+        mBlinkAmpScale = 1.0f - MtRandom::instance.randomF32() * mBlinkAmpRandom;
+        mBlinkSpeedScale = 1.0f - MtRandom::instance.randomF32() * mBlinkSpeedRandom;
+    }
+    f32 amp = (mBlinkIntensityMax - mBlinkIntensityMin) * 0.5f;
+    amp *= mBlinkAmpScale;
+    f32 intensity = amp * sinf(mBlinkTimer * 0.0174532942f) + (mBlinkIntensityMin + amp);
+    if (intensity > mBlinkIntensityMax) {
+        intensity = mBlinkIntensityMax;
+    }
+    if (intensity < mBlinkIntensityMin) {
+        intensity = mBlinkIntensityMin;
+    }
+    setBaseLightColor(mLightColor * intensity);
+}
+
+void uBlinkSpotLight::createProperty(MtPropertyList& s) {
+    this->uSpotLightExt::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkEnable", &mBlinkEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "LightColor", reinterpret_cast<MT_MFUNC>(&::uBlinkSpotLight::getLightColor), reinterpret_cast<MT_MFUNC>(&::uBlinkSpotLight::setLightColor), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkIntensityMax", &mBlinkIntensityMax, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkIntensityMin", &mBlinkIntensityMin, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeed", &mBlinkSpeed, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkAmpRandom", &mBlinkAmpRandom, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeedRandom", &mBlinkSpeedRandom, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkTimer", &mBlinkTimer, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkAmpScale", &mBlinkAmpScale, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlinkSpeedScale", &mBlinkSpeedScale, 1u, 0u);
+}
+
+static auto ddon_emit_0x01b08d20 __attribute__((used)) = &uBlinkSpotLight::getLightColor;
+
+void uBlinkSpotLight::setLightColor(const MtVector3& v) {
+    mLightColor = v;
+}
+
+MtUI* uBlinkSpotLight::createUI(MtProperty& prop) {
+    return this->uSpotLight::createUI(prop);
+}
+
+MtObject* uEventPrioInfiniteLight::MyDTI::newInstance() const {
+    return new (16u) uEventPrioInfiniteLight;
+}
+
+const MtDTI& uPointLightExt::getDTI() const {
+    return uPointLightExt::DTI;
+}
+
+const MtDTI& uSpotLightExt::getDTI() const {
+    return uSpotLightExt::DTI;
+}
+
+const MtDTI& uInfiniteLightExt::getDTI() const {
+    return uInfiniteLightExt::DTI;
+}
+
+const MtDTI& uHemiSphereLightExt::getDTI() const {
+    return uHemiSphereLightExt::DTI;
+}
+
+const MtDTI& Bind::getDTI() const {
+    return Bind::DTI;
+}
+
+const MtDTI& uLanternLight::getDTI() const {
+    return uLanternLight::DTI;
+}
+
+const MtDTI& uBlinkPointLight::getDTI() const {
+    return uBlinkPointLight::DTI;
+}
+
+const MtDTI& uBlinkSpotLight::getDTI() const {
+    return uBlinkSpotLight::DTI;
+}
+
+const MtDTI& uEventPrioInfiniteLight::getDTI() const {
+    return uEventPrioInfiniteLight::DTI;
 }
 
 inline Bind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -18,12 +18,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rQuestMarkerInfo::getDTI() const {
-    return rQuestMarkerInfo::DTI;
-}
+inline rQuestMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rQuestMarkerInfo::getExt() const {
-    return "qmi";
+rQuestMarkerInfo::MyDTI rQuestMarkerInfo::DTI("rQuestMarkerInfo", &::cResource::DTI, 152ul, 0u, 0u);
+
+inline rQuestMarkerInfo::cInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rQuestMarkerInfo::cInfo::MyDTI rQuestMarkerInfo::cInfo::DTI("rQuestMarkerInfo::cInfo", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* rQuestMarkerInfo::MyDTI::newInstance() const {
+    return new (16u) rQuestMarkerInfo;
 }
 
 rQuestMarkerInfo::~rQuestMarkerInfo() {
@@ -84,16 +88,8 @@ bool rQuestMarkerInfo::save(MtStream& out) {
     return true;
 }
 
-inline rQuestMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rQuestMarkerInfo::MyDTI rQuestMarkerInfo::DTI("rQuestMarkerInfo", &::cResource::DTI, 152ul, 0u, 0u);
-
-MtObject* rQuestMarkerInfo::MyDTI::newInstance() const {
-    return new (16u) rQuestMarkerInfo;
-}
-
-const MtDTI& rQuestMarkerInfo::cInfo::getDTI() const {
-    return rQuestMarkerInfo::cInfo::DTI;
+MtObject* rQuestMarkerInfo::cInfo::MyDTI::newInstance() const {
+    return new (16u) rQuestMarkerInfo::cInfo;
 }
 
 rQuestMarkerInfo::cInfo::~cInfo() {
@@ -121,12 +117,16 @@ void rQuestMarkerInfo::cInfo::save(MtDataWriter& w) {
     w.writeU32(mUniqueId);
 }
 
-inline rQuestMarkerInfo::cInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rQuestMarkerInfo::getDTI() const {
+    return rQuestMarkerInfo::DTI;
+}
 
-rQuestMarkerInfo::cInfo::MyDTI rQuestMarkerInfo::cInfo::DTI("rQuestMarkerInfo::cInfo", &::MtObject::DTI, 32ul, 0u, 0u);
+MT_CTSTR rQuestMarkerInfo::getExt() const {
+    return "qmi";
+}
 
-MtObject* rQuestMarkerInfo::cInfo::MyDTI::newInstance() const {
-    return new (16u) rQuestMarkerInfo::cInfo;
+const MtDTI& rQuestMarkerInfo::cInfo::getDTI() const {
+    return rQuestMarkerInfo::cInfo::DTI;
 }
 
 template MtTypedArray<rQuestMarkerInfo::cInfo>::~MtTypedArray();

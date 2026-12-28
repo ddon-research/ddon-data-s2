@@ -26,6 +26,7 @@ class cGUIObjMessage;
 class cGUIObjPolygon;
 class cMenuKeyConfigSubMenuCategoryList;
 class cMenuKeyConfigSubMenuKeyList;
+class cMenuSubMenu;
 class rGUI;
 class uGUIArisenCard;
 class uGUIBase;
@@ -49,6 +50,7 @@ class uGUIPopCmd01 : public uGUIPopBase
 {
     friend class cMenuKeyConfigSubMenuCategoryList;
     friend class cMenuKeyConfigSubMenuKeyList;
+    friend class cMenuSubMenu;
     friend class uGUIArisenCard;
     friend class uGUICharacter;
     friend class uGUIItemBaggageEx;
@@ -254,8 +256,49 @@ void uGUIPopCmd01::addItem(uGUIBase* pUnit, MT_CTSTR title, T pFunc, MtObject* p
     _addItem(pUnit, title, static_cast<uGUIPopBase::DATA_FUNC>(pFunc), pParam, mode, errMsg);
 }
 
+inline void uGUIPopCmd01::evCancel() {
+    mPopEndType = POP_END_TYPE_CANCEL;
+    MtObject* pObj = mEndEvent.mpObj;
+    END_FUNC pFunc = mEndEvent.mpFunc;
+    if (pObj != nullptr && pFunc != nullptr) {
+        (pObj->*pFunc)(POP_END_TYPE_CANCEL);
+    }
+    if (mIsAutoKill) {
+        setNextFunc(&uGUIPopCmd01::updateAutoKill);
+    }
+}
+
+inline void uGUIPopCmd01::evDecide() {
+    cItem* pItem = mItems[mpCtrl != nullptr ? mpCtrl->getCurrentPos() : 0];
+    if (pItem != nullptr) {
+        if (pItem->mpFuncUnit != nullptr && pItem->mpFunc != nullptr) {
+            (pItem->mpFuncUnit->*pItem->mpFunc)(this, pItem->mpParam);
+            MtObject* pObj = mEndEvent.mpObj;
+            END_FUNC pFunc = mEndEvent.mpFunc;
+            if (pObj != nullptr && pFunc != nullptr) {
+                (pObj->*pFunc)(POP_END_TYPE_DECIDE);
+            }
+        }
+    }
+    mPopEndType = POP_END_TYPE_DECIDE;
+    if (mIsAutoKill) {
+        setNextFunc(&uGUIPopCmd01::updateAutoKill);
+    }
+}
+
 inline void uGUIPopCmd01::setPosReserve(const MtVector3& vPos) {
     mPosReserve = vPos;
+}
+
+inline void uGUIPopCmd01::setReserveCursorIndex(s32 idx) {
+    mReserveCursorIdx = idx;
+}
+
+inline void uGUIPopCmd01::updateWindowSize() {
+    s32 num = mItems.size() - 1;
+    const s32 value = getVariableInitParamS32FromId(1);
+    mWindow.setWindowSizeDefaultPlus(uGUIBase::cAdjustableWindow::CELL_CT, MtSize(0, value * num), MtFloat2::Zero, uGUIBase::cAdjustableWindow::CELL_CC);
+    mItemNum = mItems.size();
 }
 
 inline uGUIPopCmd01::cItem::cItem() {
@@ -276,6 +319,12 @@ inline MtAllocator* uGUIPopCmd01::cItem::getAllocator() {
 
 inline void* uGUIPopCmd01::cItem::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uGUIPopCmd01::cItem::DTI.getID());
+}
+
+inline void uGUIPopCmd01::cItem::setEnable(bool b) {
+    if (mpINST_selected_box00 != nullptr) {
+        mpINST_selected_box00->setVisible(b);
+    }
 }
 
 inline MtAllocator* uGUIPopCmd01::getAllocator() {

@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpComponent::getDTI() const {
-    return cpComponent::DTI;
+inline cpComponent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpComponent::MyDTI cpComponent::DTI("cpComponent", &::MtObject::DTI, 80ul, 0u, 0u);
+
+MtObject* cpComponent::MyDTI::newInstance() const {
+    return new (16u) cpComponent;
 }
 
 cpComponent::cpComponent() {
@@ -30,39 +34,11 @@ cpComponent::cpComponent() {
 cpComponent::~cpComponent() {
 }
 
-void cpComponent::setup() {
-    getDTI();
-}
-
 void cpComponent::updatePtr() {
 }
 
-void cpComponent::setActive(bool active) {
-    mActive = active;
-}
-
-void cpComponent::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mActive", &mActive, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mName", reinterpret_cast<MT_MFUNC>(&::cpComponent::getName), reinterpret_cast<MT_MFUNC>(&::cpComponent::setName), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpChildTop", reinterpret_cast<MtObject* *>(&mpChildTop), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpChildBottom", reinterpret_cast<MtObject* *>(&mpChildBottom), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpNext", reinterpret_cast<MtObject* *>(&mpNext), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpPrev", reinterpret_cast<MtObject* *>(&mpPrev), 0u, 0u);
-}
-
-__attribute__((weak)) cpComponent* cpComponent::find(const MtDTI& DTI, bool IsKindOf, bool from_root) {
-    DDON_STUB("cpComponent::find")
-    return nullptr;
-}
-
-__attribute__((weak)) cpComponent* cpComponent::find(MT_CTSTR name, bool from_root) {
-    DDON_STUB("cpComponent::find")
-    return nullptr;
-}
-
-MT_CTSTR cpComponent::getName() {
-    return mName.ptr();
+void cpComponent::setup() {
+    getDTI();
 }
 
 void cpComponent::setParent(cpComponent* pParent) {
@@ -115,20 +91,8 @@ void cpComponent::setParent(cpComponent* pParent) {
     }
 }
 
-inline cpComponent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpComponent::MyDTI cpComponent::DTI("cpComponent", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* cpComponent::MyDTI::newInstance() const {
-    return new (16u) cpComponent;
-}
-
-void cpComponent::Iterator::begin(cpComponent* pBegin) {
-    mpRoot = pBegin;
-    mpCurrent = pBegin;
-    mEnd = false;
-    mDepth = 0;
-    mIndex = 0;
+bool cpComponent::Iterator::isEnd() {
+    return mEnd;
 }
 
 void cpComponent::Iterator::next() {
@@ -166,7 +130,55 @@ void cpComponent::Iterator::next() {
     }
 }
 
-bool cpComponent::Iterator::isEnd() {
-    return mEnd;
+cpComponent* cpComponent::find(const MtDTI& DTI, bool IsKindOf, bool from_root) {
+    cpComponent* pComp = this;
+    if (from_root) {
+        pComp = getRootComponent();
+    }
+    for (Iterator Itr(pComp); !Itr.isEnd(); Itr.next()) {
+        if (Itr.getComponent() != nullptr && Itr.getComponent()->getDTI() == DTI) {
+            return Itr.getComponent();
+        }
+    }
+    return nullptr;
+}
+
+cpComponent* cpComponent::find(MT_CTSTR name, bool from_root) {
+    cpComponent* pComp = this;
+    if (from_root) {
+        pComp = getRootComponent();
+    }
+    for (Iterator Itr(pComp); !Itr.isEnd(); Itr.next()) {
+        if (MtString::compare(Itr.getComponent()->getName(), name) == 0) {
+            return Itr.getComponent();
+        }
+    }
+    return nullptr;
+}
+
+MT_CTSTR cpComponent::getName() {
+    return mName.ptr();
+}
+
+void cpComponent::Iterator::begin(cpComponent* pBegin) {
+    mpRoot = pBegin;
+    mpCurrent = pBegin;
+    mEnd = false;
+    mDepth = 0;
+    mIndex = 0;
+}
+
+void cpComponent::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mActive", &mActive, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mName", reinterpret_cast<MT_MFUNC>(&::cpComponent::getName), reinterpret_cast<MT_MFUNC>(&::cpComponent::setName), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpChildTop", reinterpret_cast<MtObject* *>(&mpChildTop), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpChildBottom", reinterpret_cast<MtObject* *>(&mpChildBottom), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpNext", reinterpret_cast<MtObject* *>(&mpNext), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpPrev", reinterpret_cast<MtObject* *>(&mpPrev), 0u, 0u);
+}
+
+const MtDTI& cpComponent::getDTI() const {
+    return cpComponent::DTI;
 }
 

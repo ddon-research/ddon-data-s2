@@ -461,9 +461,18 @@ inline u32 cResource::getSize() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cResource::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline bool cResource::isFailed() const {
     // unproven
     return (this->mState & STATE_FAILED) != 0;
+}
+
+inline bool cResource::isUpdate() const {
+    // unproven
+    return (mState & (STATE_UPDATE | STATE_UPDATEQUERY)) != 0;
 }
 
 inline void cResource::setUsage(bool f) {

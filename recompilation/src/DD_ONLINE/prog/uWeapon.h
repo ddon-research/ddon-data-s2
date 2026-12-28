@@ -42,6 +42,7 @@ using u8 = unsigned char;
 
 class uWeapon : public uDDOModel
 {
+    friend class uCnsWeapon;
 public:
     enum WPN_MODE
     {
@@ -166,6 +167,11 @@ inline uModel* uWeapon::getOwner() {
 #include "rDDOModelMontage.h"
 #include "sArchiveManager.h"
 
+inline MtAllocator* uWeapon::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uWeapon::DTI);
+}
+
 inline nWeapon::WEAPON_CATEGORY uWeapon::getWepCategory() {
     return mWepCategory;
 }
@@ -206,54 +212,37 @@ inline void uWeapon::setWeaponMode(uWeapon::WPN_MODE mode) {
     mMode = mode;
 }
 
+inline uWeapon::uWeapon() {
+    mpOwner = nullptr;
+    mCnsJointNo[0] = mCnsJointNo[1] = -1;
+    mCnsRot[0] = MtVector3::Zero;
+    mCnsTrans[0] = mCnsTrans[1] = MtVector3::Zero;
+    mMode = WPN_MODE_DEFAULT;
+    mStatus = WPN_MODE_NORMAL;
+    mWepCategory = nWeapon::HAND;
+    mpWepResData = nullptr;
+    mOffsetRot.identity();
+    mOffsetTrans = MtVector3::Zero;
+    mCnsJntNo = 255;
+    mWeaponScale = 1.0f;
+    mFatRate = 1.0f;
+    mOffsetNo = 0;
+    mConstType = CONST_OFFSET;
+    mPartsPatern = 0;
+    mColorPatern = -1;
+    mModelType = 10;
+    mOtherInfo = 0;
+    mHideInfo = 0;
+    mpMontage = nullptr;
+    mMontageType = 0;
+    mpModelRes = nullptr;
+    mDisp = true;
+}
+
 inline void* uWeapon::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uWeapon::DTI)->memAlloc(sz, align, ::uWeapon::DTI.::MtDTI::getID());
 }
 
 inline void uWeapon::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uWeapon::DTI)->memFree(p_addr);
-}
-
-inline uWeapon::uWeapon() {
-    this->mpOwner = nullptr;
-    this->mCnsJointNo[0] = -1;
-    this->mCnsJointNo[1] = -1;
-    this->mCnsRot[0].x = ::MtVector3::Zero.x;
-    this->mCnsRot[0].y = ::MtVector3::Zero.y;
-    this->mCnsRot[0].z = ::MtVector3::Zero.z;
-    this->mCnsRot[0].pad_ = 0.0f;
-    this->mCnsTrans[1].x = ::MtVector3::Zero.x;
-    this->mCnsTrans[1].y = ::MtVector3::Zero.y;
-    this->mCnsTrans[1].z = ::MtVector3::Zero.z;
-    this->mCnsTrans[1].pad_ = 0.0f;
-    this->mCnsTrans[0].x = this->mCnsTrans[1].x;
-    this->mCnsTrans[0].y = this->mCnsTrans[1].y;
-    this->mCnsTrans[0].z = this->mCnsTrans[1].z;
-    this->mCnsTrans[0].pad_ = 0.0f;
-    this->mMode = static_cast<uWeapon::WPN_MODE>(0);
-    this->mStatus = static_cast<uWeapon::WPN_MODE>(2);
-    this->mWepCategory = static_cast<nWeapon::WEAPON_CATEGORY>(0);
-    this->mpWepResData = nullptr;
-    this->mOffsetRot.m[0].x = ::MtMatrix::Identity.m[0].x;
-    this->mOffsetRot.m[0].y = ::MtMatrix::Identity.m[0].y;
-    this->mOffsetRot.m[0].z = ::MtMatrix::Identity.m[0].z;
-    this->mOffsetRot.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mOffsetRot.m[1] = ::MtMatrix::Identity.m[1];
-    this->mOffsetRot.m[2] = ::MtMatrix::Identity.m[2];
-    this->mOffsetRot.m[3] = ::MtMatrix::Identity.m[3];
-    this->mOffsetTrans = ::MtVector3::Zero;
-    this->mCnsJntNo = 255;
-    this->mWeaponScale = 1.0f;
-    this->mFatRate = 1.0f;
-    this->mOffsetNo = 0;
-    this->mConstType = 0;
-    this->mPartsPatern = 0;
-    this->mColorPatern = -1;
-    this->mModelType = 10;
-    this->mOtherInfo = 0;
-    this->mHideInfo = 0;
-    this->mpMontage = nullptr;
-    this->mMontageType = 0;
-    this->mpModelRes = nullptr;
-    this->mDisp = true;
 }

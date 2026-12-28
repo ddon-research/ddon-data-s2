@@ -24,16 +24,169 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFSMOrderParam::getDTI() const {
-    return cFSMOrderParam::DTI;
-}
-
 MtObject* cFSMOrderParam::MyDTI::newInstance() const {
     return new (16u) cFSMOrderParam;
 }
 
-const MtDTI& cFSMOrderParamAreaHit::getDTI() const {
-    return cFSMOrderParamAreaHit::DTI;
+MtObject* cFSMOrderParamFlagCommon::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamFlagCommon;
+}
+
+void cFSMOrderParamFlagCommon::createProperty(MtPropertyList& s) {
+    this->cAIResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mFlagNo", &mFlagNo, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamFlagCommon::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamFlagQuest::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamFlagQuest;
+}
+
+void cFSMOrderParamFlagQuest::createProperty(MtPropertyList& s) {
+    this->cAIResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestNo", &mQuestNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFlagNo", &mFlagNo, 0u, 0u);
+}
+
+MtObject* cFSMOrderParamJumpArea::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamJumpArea;
+}
+
+void cFSMOrderParamJumpArea::createProperty(MtPropertyList& s) {
+    this->cAIResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mJumpStageNo", &mJumpStageNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mJumpStagePosNo", &mJumpStagePosNo, 0u, 0u);
+}
+
+MtObject* cFSMOrderParamJumpPos::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cFSMOrderParamJumpPos::DTI)->memAlloc(sizeof(cFSMOrderParamJumpPos), 16u, cFSMOrderParamJumpPos::DTI.getID())) cFSMOrderParamJumpPos;
+}
+
+cFSMOrderParamJumpPos::~cFSMOrderParamJumpPos() {
+}
+
+void cFSMOrderParamJumpPos::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mJumpType", &mJumpType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mJumpStagePosNo", &mJumpStagePosNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFadeOutTime", &mFadeOutTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFadeInTime", &mFadeInTime, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamJumpPos::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamBGMCommon::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamBGMCommon;
+}
+
+void cFSMOrderParamBGMCommon::createProperty(MtPropertyList& s) {
+    this->cAIResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mRequestNo", &mRequestNo, 0u, 0u);
+}
+
+MtObject* cFSMOrderParamCamera::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamCamera;
+}
+
+void cFSMOrderParamCamera::createProperty(MtPropertyList& s) {
+    this->cAIResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "Camera:ActType", &mActType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Camera:CamRes", &mCamRes, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCamId", &mCamId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCamId", &mCamId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "CameraEnemy:ActType", &mActType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCantActPl", &mCantActPl, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCamId", &mCamId, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamCamera::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamSetLayout::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamSetLayout;
+}
+
+void cFSMOrderParamSetLayout::createProperty(MtPropertyList& s) {
+    this->cAIResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mActType", &mActType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFlagNo", &mFlagNo, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamSetLayout::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamCallEvent::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamCallEvent;
+}
+
+MtObject* cFSMOrderParamCallEvent::cNpcId::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamCallEvent::cNpcId;
+}
+
+cFSMOrderParamCallEvent::~cFSMOrderParamCallEvent() {
+    if (mNpcArray.mLength != 0) {
+        u32 v0_0 = mNpcArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mNpcArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mNpcArray.mpArray[i0_3];
+                v1_0 = mNpcArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mNpcArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mNpcArray.mpArray));
+    }
+    mNpcArray.mpArray = nullptr;
+    mNpcArray.mBufsiz = 0;
+    mNpcArray.mLength = 0;
+}
+
+void cFSMOrderParamCallEvent::createProperty(MtPropertyList& s) {
+    this->cAIResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEventNo", &mEventNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNpcArray", static_cast<MtObject*>(&mNpcArray), 0u, 0u);
+}
+
+MtUI* cFSMOrderParamCallEvent::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+void cFSMOrderParamCallEvent::copy(cAICopiableParameter* pParam) {
+    cFSMOrderParamCallEvent* pSrc = static_cast<cFSMOrderParamCallEvent*>(pParam);
+    mStageNo = pSrc->mStageNo;
+    mEventNo = pSrc->mEventNo;
+    mNpcArray.deleteAll(true);
+    mNpcArray.clear(true);
+    for (u32 i = 0; i < pSrc->mNpcArray.length(); i++) {
+        cNpcId* pNpcId = new (16) cNpcId;
+        if (pSrc->mNpcArray[i] != nullptr) {
+            pNpcId->mNpcId = pSrc->mNpcArray[i]->mNpcId;
+        }
+        mNpcArray.add(pNpcId);
+    }
+}
+
+MtObject* cFSMOrderParamAreaHit::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamAreaHit;
 }
 
 cScenario* cFSMOrderParamAreaHit::getScenario() const {
@@ -58,25 +211,250 @@ MtUI* cFSMOrderParamAreaHit::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-MtObject* cFSMOrderParamAreaHit::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamAreaHit;
+MtObject* cFSMOrderParamQuestInfo::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamQuestInfo;
 }
 
-const MtDTI& cFSMOrderParamBGMCommon::getDTI() const {
-    return cFSMOrderParamBGMCommon::DTI;
+cFSMOrderParamQuestInfo::~cFSMOrderParamQuestInfo() {
 }
 
-void cFSMOrderParamBGMCommon::createProperty(MtPropertyList& s) {
+void cFSMOrderParamQuestInfo::createProperty(MtPropertyList& s) {
     this->cAIResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mRequestNo", &mRequestNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestType", &mQuestType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
 }
 
-MtObject* cFSMOrderParamBGMCommon::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamBGMCommon;
+MtUI* cFSMOrderParamQuestInfo::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
 }
 
-const MtDTI& cFSMOrderParamBGMRequest::getDTI() const {
-    return cFSMOrderParamBGMRequest::DTI;
+MtObject* cFSMOrderParamIsMyQuestFlag::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamIsMyQuestFlag;
+}
+
+cFSMOrderParamIsMyQuestFlag::~cFSMOrderParamIsMyQuestFlag() {
+}
+
+void cFSMOrderParamIsMyQuestFlag::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFlagNo", &mFlagNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mArrayIdx", &mArrayIdx, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamIsMyQuestFlag::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamCallAnnounce::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamCallAnnounce;
+}
+
+cFSMOrderParamCallAnnounce::~cFSMOrderParamCallAnnounce() {
+}
+
+void cFSMOrderParamCallAnnounce::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMsgNo", &mMsgNo, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamCallAnnounce::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamStartQuake::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamStartQuake;
+}
+
+cFSMOrderParamStartQuake::~cFSMOrderParamStartQuake() {
+}
+
+void cFSMOrderParamStartQuake::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetType", &mTargetType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetGroup", &mTargetGroup, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetId", &mTargetId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeadTime", &mHeadTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMainTime", &mMainTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTailTime", &mTailTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMagnitude", &mMagnitude, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRadius", &mRadius, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpread", &mSpread, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDamping", &mDamping, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPeriod", &mPeriod, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRoll", &mRoll, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBalance", &mBalance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsAsync", &mIsAsync, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCamera1QuakeTime", &mCamera1QuakeTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTarget1QuakeTime", &mTarget1QuakeTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRoll1QuakeTime", &mRoll1QuakeTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRandDrop", &mRandDrop, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeadCurve", &mHeadCurve, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTailCurve", &mTailCurve, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamStartQuake::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamStopQuake::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamStopQuake;
+}
+
+cFSMOrderParamStopQuake::~cFSMOrderParamStopQuake() {
+}
+
+void cFSMOrderParamStopQuake::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mIsForceStop", &mIsForceStop, 0u, 0u);
+}
+
+MtObject* cFSMOrderParamCheckLayout::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamCheckLayout;
+}
+
+cFSMOrderParamCheckLayout::~cFSMOrderParamCheckLayout() {
+}
+
+void cFSMOrderParamCheckLayout::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mActType", &mActType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLotNo", &mLotNo, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamCheckLayout::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamSetEnemy::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamSetEnemy;
+}
+
+MtObject* cFSMOrderParamSetEnemy::cSetEmInfo::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cFSMOrderParamSetEnemy::cSetEmInfo::DTI)->memAlloc(sizeof(cFSMOrderParamSetEnemy::cSetEmInfo), 16u, cFSMOrderParamSetEnemy::cSetEmInfo::DTI.getID())) cFSMOrderParamSetEnemy::cSetEmInfo;
+}
+
+u32 cFSMOrderParamSetEnemy::cSetEmInfo::getEnemyId() const {
+    u32 enumEnemyId = nEnemy::findEnemyEnumID(mEnemyId);
+    if (enumEnemyId == 0xFFFFFFFFu) {
+        return mEnemyId;
+    } else {
+        return enumEnemyId;
+    }
+}
+
+const MtVector3 cFSMOrderParamSetEnemy::cSetEmInfo::getPos() const {
+    return mMat.m[3];
+}
+
+const MtVector3 cFSMOrderParamSetEnemy::cSetEmInfo::getAngleZXY() const {
+    return mMat.eulerAngleZXY();
+}
+
+void cFSMOrderParamSetEnemy::cSetEmInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mEnemyId", &mEnemyId, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMat", &mMat, 0u, 0u);
+    mFsmPath.cFSMRelate::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mErosionLv", &mErosionLv, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroupId", &mGroupId, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSetId", &mSetId, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "Pos", reinterpret_cast<MT_MFUNC>(&::cFSMOrderParamSetEnemy::cSetEmInfo::getPos), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "Angle", reinterpret_cast<MT_MFUNC>(&::cFSMOrderParamSetEnemy::cSetEmInfo::getAngleZXY), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+MtUI* cFSMOrderParamSetEnemy::cSetEmInfo::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+cFSMOrderParamSetEnemy::~cFSMOrderParamSetEnemy() {
+    if (mSetEnemyInfo.mLength != 0) {
+        u32 v0_0 = mSetEnemyInfo.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mSetEnemyInfo.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mSetEnemyInfo.mpArray[i0_3];
+                v1_0 = mSetEnemyInfo.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mSetEnemyInfo.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSetEnemyInfo.mpArray));
+    }
+    mSetEnemyInfo.mpArray = nullptr;
+    mSetEnemyInfo.mBufsiz = 0;
+    mSetEnemyInfo.mLength = 0;
+}
+
+void cFSMOrderParamSetEnemy::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mSetEnemyInfo", static_cast<MtObject*>(&mSetEnemyInfo), 0u, 0u);
+}
+
+MtUI* cFSMOrderParamSetEnemy::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+void cFSMOrderParamSetEnemy::copy(cAICopiableParameter* pParam) {
+    cFSMOrderParamSetEnemy* pSrc = static_cast<cFSMOrderParamSetEnemy*>(pParam->cast(cFSMOrderParamSetEnemy::DTI));
+    mSetEnemyInfo.deleteAll(true);
+    for (u32 i = 0; i < pSrc->mSetEnemyInfo.length(); i++) {
+        cSetEmInfo* pSetEmInfo = new (16u) cSetEmInfo(0, 0, 0);
+        if (pSrc->mSetEnemyInfo[i] != nullptr) {
+            pSetEmInfo->mEnemyId = pSrc->mSetEnemyInfo[i]->mEnemyId;
+            pSetEmInfo->mMat = pSrc->mSetEnemyInfo[i]->mMat;
+            pSetEmInfo->mFsmPath = pSrc->mSetEnemyInfo[i]->mFsmPath;
+            pSetEmInfo->mGroupId = pSrc->mSetEnemyInfo[i]->mGroupId;
+            pSetEmInfo->mSetId = pSrc->mSetEnemyInfo[i]->mSetId;
+            pSetEmInfo->mErosionLv = pSrc->mSetEnemyInfo[i]->mErosionLv;
+        }
+        mSetEnemyInfo.add(pSetEmInfo);
+    }
+    mGroupId = pSrc->mGroupId;
+    mLayoutId = pSrc->mLayoutId;
+}
+
+MtObject* cFSMOrderParamSetDispUnit::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamSetDispUnit;
+}
+
+void* cFSMOrderParamSetDispUnit::operator new(size_t sz, u32 align) {
+    return cFSMOrderParamSetDispUnit::getAllocator()->memAlloc(sz, align, cFSMOrderParamSetDispUnit::DTI.getID());
+}
+
+cFSMOrderParamSetDispUnit::cFSMOrderParamSetDispUnit() {
+    mAct = 1;
+    mIsStopMove = false;
+    mSetId = 0;
+    mQstId = 0;
+    mTarget = 0;
+    mGroupNo = 0;
+}
+
+cFSMOrderParamSetDispUnit::~cFSMOrderParamSetDispUnit() {
+}
+
+void cFSMOrderParamSetDispUnit::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mAct", &mAct, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTarget", &mTarget, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSetId", &mSetId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQstId", &mQstId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsStopMove", &mIsStopMove, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamSetDispUnit::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamBGMRequest::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamBGMRequest;
 }
 
 void cFSMOrderParamBGMRequest::setRequestEditType(u32 editType) {
@@ -257,8 +635,6 @@ void cFSMOrderParamBGMRequest::setRequestEditType(u32 editType) {
     }
 }
 
-static auto ddon_emit_0x01988c20 __attribute__((used)) = &cFSMOrderParamBGMRequest::getRequestEditType;
-
 cFSMOrderParamBGMRequest::~cFSMOrderParamBGMRequest() {
 }
 
@@ -268,150 +644,18 @@ void cFSMOrderParamBGMRequest::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mBgmRequestNo", &mBgmRequestNo, 0u, 0u);
 }
 
+static auto ddon_emit_0x01988c20 __attribute__((used)) = &cFSMOrderParamBGMRequest::getRequestEditType;
+
 MtUI* cFSMOrderParamBGMRequest::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamBGMRequest::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamBGMRequest;
-}
-
-const MtDTI& cFSMOrderParamBGMStop::getDTI() const {
-    return cFSMOrderParamBGMStop::DTI;
 }
 
 MtObject* cFSMOrderParamBGMStop::MyDTI::newInstance() const {
     return new (16u) cFSMOrderParamBGMStop;
 }
 
-const MtDTI& cFSMOrderParamCallAnnounce::getDTI() const {
-    return cFSMOrderParamCallAnnounce::DTI;
-}
-
-cFSMOrderParamCallAnnounce::~cFSMOrderParamCallAnnounce() {
-}
-
-void cFSMOrderParamCallAnnounce::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMsgNo", &mMsgNo, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamCallAnnounce::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamCallAnnounce::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamCallAnnounce;
-}
-
-const MtDTI& cFSMOrderParamCallEvent::getDTI() const {
-    return cFSMOrderParamCallEvent::DTI;
-}
-
-cFSMOrderParamCallEvent::~cFSMOrderParamCallEvent() {
-    if (mNpcArray.mLength != 0) {
-        u32 v0_0 = mNpcArray.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mNpcArray.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mNpcArray.mpArray[i0_3];
-                v1_0 = mNpcArray.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mNpcArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mNpcArray.mpArray));
-    }
-    mNpcArray.mpArray = nullptr;
-    mNpcArray.mBufsiz = 0;
-    mNpcArray.mLength = 0;
-}
-
-void cFSMOrderParamCallEvent::createProperty(MtPropertyList& s) {
-    this->cAIResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEventNo", &mEventNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNpcArray", static_cast<MtObject*>(&mNpcArray), 0u, 0u);
-}
-
-MtUI* cFSMOrderParamCallEvent::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-void cFSMOrderParamCallEvent::copy(cAICopiableParameter* pParam) {
-    cFSMOrderParamCallEvent* pSrc = static_cast<cFSMOrderParamCallEvent*>(pParam);
-    mStageNo = pSrc->mStageNo;
-    mEventNo = pSrc->mEventNo;
-    mNpcArray.deleteAll(true);
-    mNpcArray.clear(true);
-    for (u32 i = 0; i < pSrc->mNpcArray.length(); i++) {
-        cNpcId* pNpcId = new (16) cNpcId;
-        if (pSrc->mNpcArray[i] != nullptr) {
-            pNpcId->mNpcId = pSrc->mNpcArray[i]->mNpcId;
-        }
-        mNpcArray.add(pNpcId);
-    }
-}
-
-MtObject* cFSMOrderParamCallEvent::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamCallEvent;
-}
-
-const MtDTI& cFSMOrderParamCallEvent::cNpcId::getDTI() const {
-    return cFSMOrderParamCallEvent::cNpcId::DTI;
-}
-
-void cFSMOrderParamCallEvent::cNpcId::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mNpcId", &mNpcId, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamCallEvent::cNpcId::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void cFSMOrderParamCallEvent::cNpcId::copy(cFSMOrderParamCallEvent::cNpcId* pSrc) {
-    mNpcId = pSrc->mNpcId;
-}
-
-MtObject* cFSMOrderParamCallEvent::cNpcId::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamCallEvent::cNpcId;
-}
-
-const MtDTI& cFSMOrderParamCamera::getDTI() const {
-    return cFSMOrderParamCamera::DTI;
-}
-
-void cFSMOrderParamCamera::createProperty(MtPropertyList& s) {
-    this->cAIResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "Camera:ActType", &mActType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Camera:CamRes", &mCamRes, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCamId", &mCamId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCamId", &mCamId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "CameraEnemy:ActType", &mActType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCantActPl", &mCantActPl, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCamId", &mCamId, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamCamera::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamCamera::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamCamera;
-}
-
-const MtDTI& cFSMOrderParamChangeBattleThink::getDTI() const {
-    return cFSMOrderParamChangeBattleThink::DTI;
+MtObject* cFSMOrderParamChangeBattleThink::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamChangeBattleThink;
 }
 
 void cFSMOrderParamChangeBattleThink::createProperty(MtPropertyList& s) {
@@ -424,220 +668,8 @@ MtUI* cFSMOrderParamChangeBattleThink::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-MtObject* cFSMOrderParamChangeBattleThink::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamChangeBattleThink;
-}
-
-const MtDTI& cFSMOrderParamCheckLayout::getDTI() const {
-    return cFSMOrderParamCheckLayout::DTI;
-}
-
-cFSMOrderParamCheckLayout::~cFSMOrderParamCheckLayout() {
-}
-
-void cFSMOrderParamCheckLayout::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mActType", &mActType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLotNo", &mLotNo, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamCheckLayout::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamCheckLayout::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamCheckLayout;
-}
-
-const MtDTI& cFSMOrderParamCtrlSubSdl::getDTI() const {
-    return cFSMOrderParamCtrlSubSdl::DTI;
-}
-
-void cFSMOrderParamCtrlSubSdl::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mCtrl", &mCtrl, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSdlNo", &mSdlNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsLoop", &mIsLoop, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamCtrlSubSdl::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamCtrlSubSdl::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamCtrlSubSdl;
-}
-
-const MtDTI& cFSMOrderParamFlagCommon::getDTI() const {
-    return cFSMOrderParamFlagCommon::DTI;
-}
-
-void cFSMOrderParamFlagCommon::createProperty(MtPropertyList& s) {
-    this->cAIResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mFlagNo", &mFlagNo, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamFlagCommon::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamFlagCommon::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamFlagCommon;
-}
-
-const MtDTI& cFSMOrderParamFlagQuest::getDTI() const {
-    return cFSMOrderParamFlagQuest::DTI;
-}
-
-void cFSMOrderParamFlagQuest::createProperty(MtPropertyList& s) {
-    this->cAIResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestNo", &mQuestNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFlagNo", &mFlagNo, 0u, 0u);
-}
-
-MtObject* cFSMOrderParamFlagQuest::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamFlagQuest;
-}
-
-const MtDTI& cFSMOrderParamIsMyQuestFlag::getDTI() const {
-    return cFSMOrderParamIsMyQuestFlag::DTI;
-}
-
-cFSMOrderParamIsMyQuestFlag::~cFSMOrderParamIsMyQuestFlag() {
-}
-
-void cFSMOrderParamIsMyQuestFlag::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFlagNo", &mFlagNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mArrayIdx", &mArrayIdx, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamIsMyQuestFlag::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamIsMyQuestFlag::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamIsMyQuestFlag;
-}
-
-const MtDTI& cFSMOrderParamJumpArea::getDTI() const {
-    return cFSMOrderParamJumpArea::DTI;
-}
-
-void cFSMOrderParamJumpArea::createProperty(MtPropertyList& s) {
-    this->cAIResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mJumpStageNo", &mJumpStageNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mJumpStagePosNo", &mJumpStagePosNo, 0u, 0u);
-}
-
-MtObject* cFSMOrderParamJumpArea::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamJumpArea;
-}
-
-const MtDTI& cFSMOrderParamJumpPos::getDTI() const {
-    return cFSMOrderParamJumpPos::DTI;
-}
-
-cFSMOrderParamJumpPos::~cFSMOrderParamJumpPos() {
-}
-
-void cFSMOrderParamJumpPos::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mJumpType", &mJumpType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mJumpStagePosNo", &mJumpStagePosNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFadeOutTime", &mFadeOutTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFadeInTime", &mFadeInTime, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamJumpPos::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamJumpPos::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cFSMOrderParamJumpPos::DTI)->memAlloc(sizeof(cFSMOrderParamJumpPos), 16u, cFSMOrderParamJumpPos::DTI.getID())) cFSMOrderParamJumpPos;
-}
-
-const MtDTI& cFSMOrderParamQuestInfo::getDTI() const {
-    return cFSMOrderParamQuestInfo::DTI;
-}
-
-cFSMOrderParamQuestInfo::~cFSMOrderParamQuestInfo() {
-}
-
-void cFSMOrderParamQuestInfo::createProperty(MtPropertyList& s) {
-    this->cAIResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestType", &mQuestType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamQuestInfo::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamQuestInfo::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamQuestInfo;
-}
-
-const MtDTI& cFSMOrderParamSetCallSe::getDTI() const {
-    return cFSMOrderParamSetCallSe::DTI;
-}
-
-void cFSMOrderParamSetCallSe::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mSeId", &mSeId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTarget", &mTarget, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroup", &mGroup, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mJointNo", &mJointNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDelayFrame", &mDelayFrame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 1024u, 0u);
-}
-
-MtUI* cFSMOrderParamSetCallSe::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamSetCallSe::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cFSMOrderParamSetCallSe::DTI)->memAlloc(sizeof(cFSMOrderParamSetCallSe), 16u, cFSMOrderParamSetCallSe::DTI.getID())) cFSMOrderParamSetCallSe;
-}
-
-const MtDTI& cFSMOrderParamSetDispUnit::getDTI() const {
-    return cFSMOrderParamSetDispUnit::DTI;
-}
-
-void* cFSMOrderParamSetDispUnit::operator new(size_t sz, u32 align) {
-    return cFSMOrderParamSetDispUnit::getAllocator()->memAlloc(sz, align, cFSMOrderParamSetDispUnit::DTI.getID());
-}
-
-cFSMOrderParamSetDispUnit::cFSMOrderParamSetDispUnit() {
-    mAct = 1;
-    mIsStopMove = false;
-    mSetId = 0;
-    mQstId = 0;
-    mTarget = 0;
-    mGroupNo = 0;
-}
-
-cFSMOrderParamSetDispUnit::~cFSMOrderParamSetDispUnit() {
-}
-
-void cFSMOrderParamSetDispUnit::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mAct", &mAct, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTarget", &mTarget, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSetId", &mSetId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQstId", &mQstId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsStopMove", &mIsStopMove, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamSetDispUnit::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamSetDispUnit::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamSetDispUnit;
-}
-
-const MtDTI& cFSMOrderParamSetEffect::getDTI() const {
-    return cFSMOrderParamSetEffect::DTI;
+MtObject* cFSMOrderParamSetEffect::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cFSMOrderParamSetEffect::DTI)->memAlloc(sizeof(cFSMOrderParamSetEffect), 16u, cFSMOrderParamSetEffect::DTI.getID())) cFSMOrderParamSetEffect;
 }
 
 void cFSMOrderParamSetEffect::createProperty(MtPropertyList& s) {
@@ -660,101 +692,8 @@ MtUI* cFSMOrderParamSetEffect::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-MtObject* cFSMOrderParamSetEffect::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cFSMOrderParamSetEffect::DTI)->memAlloc(sizeof(cFSMOrderParamSetEffect), 16u, cFSMOrderParamSetEffect::DTI.getID())) cFSMOrderParamSetEffect;
-}
-
-const MtDTI& cFSMOrderParamSetEnemy::getDTI() const {
-    return cFSMOrderParamSetEnemy::DTI;
-}
-
-cFSMOrderParamSetEnemy::~cFSMOrderParamSetEnemy() {
-    if (mSetEnemyInfo.mLength != 0) {
-        u32 v0_0 = mSetEnemyInfo.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mSetEnemyInfo.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mSetEnemyInfo.mpArray[i0_3];
-                v1_0 = mSetEnemyInfo.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mSetEnemyInfo.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSetEnemyInfo.mpArray));
-    }
-    mSetEnemyInfo.mpArray = nullptr;
-    mSetEnemyInfo.mBufsiz = 0;
-    mSetEnemyInfo.mLength = 0;
-}
-
-void cFSMOrderParamSetEnemy::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mSetEnemyInfo", static_cast<MtObject*>(&mSetEnemyInfo), 0u, 0u);
-}
-
-MtUI* cFSMOrderParamSetEnemy::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-__attribute__((weak)) void cFSMOrderParamSetEnemy::copy(cAICopiableParameter* pParam) {
-    DDON_STUB("cFSMOrderParamSetEnemy::copy")
-    /* stub */
-}
-
-MtObject* cFSMOrderParamSetEnemy::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamSetEnemy;
-}
-
-const MtDTI& cFSMOrderParamSetEnemy::cSetEmInfo::getDTI() const {
-    return cFSMOrderParamSetEnemy::cSetEmInfo::DTI;
-}
-
-u32 cFSMOrderParamSetEnemy::cSetEmInfo::getEnemyId() const {
-    u32 enumEnemyId = nEnemy::findEnemyEnumID(mEnemyId);
-    if (enumEnemyId == 0xFFFFFFFFu) {
-        return mEnemyId;
-    } else {
-        return enumEnemyId;
-    }
-}
-
-const MtVector3 cFSMOrderParamSetEnemy::cSetEmInfo::getPos() const {
-    return mMat.m[3];
-}
-
-const MtVector3 cFSMOrderParamSetEnemy::cSetEmInfo::getAngleZXY() const {
-    return mMat.eulerAngleZXY();
-}
-
-void cFSMOrderParamSetEnemy::cSetEmInfo::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mEnemyId", &mEnemyId, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMat", &mMat, 0u, 0u);
-    mFsmPath.cFSMRelate::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mErosionLv", &mErosionLv, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroupId", &mGroupId, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSetId", &mSetId, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "Pos", reinterpret_cast<MT_MFUNC>(&::cFSMOrderParamSetEnemy::cSetEmInfo::getPos), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR3, "Angle", reinterpret_cast<MT_MFUNC>(&::cFSMOrderParamSetEnemy::cSetEmInfo::getAngleZXY), static_cast<MT_MFUNC>(0), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* cFSMOrderParamSetEnemy::cSetEmInfo::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* cFSMOrderParamSetEnemy::cSetEmInfo::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cFSMOrderParamSetEnemy::cSetEmInfo::DTI)->memAlloc(sizeof(cFSMOrderParamSetEnemy::cSetEmInfo), 16u, cFSMOrderParamSetEnemy::cSetEmInfo::DTI.getID())) cFSMOrderParamSetEnemy::cSetEmInfo;
-}
-
-const MtDTI& cFSMOrderParamSetFade::getDTI() const {
-    return cFSMOrderParamSetFade::DTI;
+MtObject* cFSMOrderParamSetFade::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamSetFade;
 }
 
 void cFSMOrderParamSetFade::createProperty(MtPropertyList& s) {
@@ -766,43 +705,16 @@ MtUI* cFSMOrderParamSetFade::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-MtObject* cFSMOrderParamSetFade::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamSetFade;
-}
-
-const MtDTI& cFSMOrderParamSetLayout::getDTI() const {
-    return cFSMOrderParamSetLayout::DTI;
-}
-
-void cFSMOrderParamSetLayout::createProperty(MtPropertyList& s) {
-    this->cAIResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mActType", &mActType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFlagNo", &mFlagNo, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamSetLayout::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamSetLayout::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamSetLayout;
-}
-
-const MtDTI& cFSMOrderParamSetLocationName::getDTI() const {
-    return cFSMOrderParamSetLocationName::DTI;
+MtObject* cFSMOrderParamSetLocationName::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamSetLocationName;
 }
 
 void cFSMOrderParamSetLocationName::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mStageNo", &mStageNo, 0u, 0u);
 }
 
-MtObject* cFSMOrderParamSetLocationName::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamSetLocationName;
-}
-
-const MtDTI& cFSMOrderParamSetOpenDoor::getDTI() const {
-    return cFSMOrderParamSetOpenDoor::DTI;
+MtObject* cFSMOrderParamSetOpenDoor::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamSetOpenDoor;
 }
 
 void cFSMOrderParamSetOpenDoor::createProperty(MtPropertyList& s) {
@@ -816,12 +728,26 @@ MtUI* cFSMOrderParamSetOpenDoor::createUI(MtProperty& prop) {
     return this->cAIResource::createUI(prop);
 }
 
-MtObject* cFSMOrderParamSetOpenDoor::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamSetOpenDoor;
+MtObject* cFSMOrderParamSetCallSe::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cFSMOrderParamSetCallSe::DTI)->memAlloc(sizeof(cFSMOrderParamSetCallSe), 16u, cFSMOrderParamSetCallSe::DTI.getID())) cFSMOrderParamSetCallSe;
 }
 
-const MtDTI& cFSMOrderParamSetVib::getDTI() const {
-    return cFSMOrderParamSetVib::DTI;
+void cFSMOrderParamSetCallSe::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mSeId", &mSeId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTarget", &mTarget, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroup", &mGroup, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mId", &mId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mJointNo", &mJointNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDelayFrame", &mDelayFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 1024u, 0u);
+}
+
+MtUI* cFSMOrderParamSetCallSe::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+MtObject* cFSMOrderParamSetVib::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamSetVib;
 }
 
 void cFSMOrderParamSetVib::createProperty(MtPropertyList& s) {
@@ -830,63 +756,150 @@ void cFSMOrderParamSetVib::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mWaitSec", &mWaitSec, 0u, 0u);
 }
 
-MtObject* cFSMOrderParamSetVib::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamSetVib;
+MtObject* cFSMOrderParamCtrlSubSdl::MyDTI::newInstance() const {
+    return new (16u) cFSMOrderParamCtrlSubSdl;
+}
+
+void cFSMOrderParamCtrlSubSdl::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mCtrl", &mCtrl, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSdlNo", &mSdlNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsLoop", &mIsLoop, 0u, 0u);
+}
+
+MtUI* cFSMOrderParamCtrlSubSdl::createUI(MtProperty& prop) {
+    return this->cAIResource::createUI(prop);
+}
+
+const MtDTI& cFSMOrderParamFlagCommon::getDTI() const {
+    return cFSMOrderParamFlagCommon::DTI;
+}
+
+const MtDTI& cFSMOrderParamFlagQuest::getDTI() const {
+    return cFSMOrderParamFlagQuest::DTI;
+}
+
+const MtDTI& cFSMOrderParamJumpArea::getDTI() const {
+    return cFSMOrderParamJumpArea::DTI;
+}
+
+const MtDTI& cFSMOrderParamJumpPos::getDTI() const {
+    return cFSMOrderParamJumpPos::DTI;
+}
+
+const MtDTI& cFSMOrderParamBGMCommon::getDTI() const {
+    return cFSMOrderParamBGMCommon::DTI;
+}
+
+const MtDTI& cFSMOrderParamCamera::getDTI() const {
+    return cFSMOrderParamCamera::DTI;
+}
+
+const MtDTI& cFSMOrderParamSetLayout::getDTI() const {
+    return cFSMOrderParamSetLayout::DTI;
+}
+
+const MtDTI& cFSMOrderParamCallEvent::getDTI() const {
+    return cFSMOrderParamCallEvent::DTI;
+}
+
+const MtDTI& cFSMOrderParamAreaHit::getDTI() const {
+    return cFSMOrderParamAreaHit::DTI;
+}
+
+const MtDTI& cFSMOrderParamQuestInfo::getDTI() const {
+    return cFSMOrderParamQuestInfo::DTI;
+}
+
+const MtDTI& cFSMOrderParamIsMyQuestFlag::getDTI() const {
+    return cFSMOrderParamIsMyQuestFlag::DTI;
+}
+
+const MtDTI& cFSMOrderParamCallAnnounce::getDTI() const {
+    return cFSMOrderParamCallAnnounce::DTI;
 }
 
 const MtDTI& cFSMOrderParamStartQuake::getDTI() const {
     return cFSMOrderParamStartQuake::DTI;
 }
 
-cFSMOrderParamStartQuake::~cFSMOrderParamStartQuake() {
-}
-
-void cFSMOrderParamStartQuake::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetType", &mTargetType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetGroup", &mTargetGroup, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetId", &mTargetId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeadTime", &mHeadTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMainTime", &mMainTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTailTime", &mTailTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMagnitude", &mMagnitude, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRadius", &mRadius, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpread", &mSpread, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDamping", &mDamping, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPeriod", &mPeriod, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRoll", &mRoll, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBalance", &mBalance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsAsync", &mIsAsync, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCamera1QuakeTime", &mCamera1QuakeTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTarget1QuakeTime", &mTarget1QuakeTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRoll1QuakeTime", &mRoll1QuakeTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRandDrop", &mRandDrop, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeadCurve", &mHeadCurve, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTailCurve", &mTailCurve, 0u, 0u);
-}
-
-MtUI* cFSMOrderParamStartQuake::createUI(MtProperty& prop) {
-    return this->cAIResource::createUI(prop);
-}
-
-MtObject* cFSMOrderParamStartQuake::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cFSMOrderParamStartQuake;
-}
-
 const MtDTI& cFSMOrderParamStopQuake::getDTI() const {
     return cFSMOrderParamStopQuake::DTI;
 }
 
-cFSMOrderParamStopQuake::~cFSMOrderParamStopQuake() {
+const MtDTI& cFSMOrderParamCheckLayout::getDTI() const {
+    return cFSMOrderParamCheckLayout::DTI;
 }
 
-void cFSMOrderParamStopQuake::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mIsForceStop", &mIsForceStop, 0u, 0u);
+const MtDTI& cFSMOrderParamSetEnemy::cSetEmInfo::getDTI() const {
+    return cFSMOrderParamSetEnemy::cSetEmInfo::DTI;
 }
 
-MtObject* cFSMOrderParamStopQuake::MyDTI::newInstance() const {
-    return new (16u) cFSMOrderParamStopQuake;
+const MtDTI& cFSMOrderParamSetEnemy::getDTI() const {
+    return cFSMOrderParamSetEnemy::DTI;
+}
+
+const MtDTI& cFSMOrderParamSetDispUnit::getDTI() const {
+    return cFSMOrderParamSetDispUnit::DTI;
+}
+
+const MtDTI& cFSMOrderParamBGMRequest::getDTI() const {
+    return cFSMOrderParamBGMRequest::DTI;
+}
+
+const MtDTI& cFSMOrderParamChangeBattleThink::getDTI() const {
+    return cFSMOrderParamChangeBattleThink::DTI;
+}
+
+const MtDTI& cFSMOrderParamSetEffect::getDTI() const {
+    return cFSMOrderParamSetEffect::DTI;
+}
+
+const MtDTI& cFSMOrderParamSetFade::getDTI() const {
+    return cFSMOrderParamSetFade::DTI;
+}
+
+const MtDTI& cFSMOrderParamSetLocationName::getDTI() const {
+    return cFSMOrderParamSetLocationName::DTI;
+}
+
+const MtDTI& cFSMOrderParamSetOpenDoor::getDTI() const {
+    return cFSMOrderParamSetOpenDoor::DTI;
+}
+
+const MtDTI& cFSMOrderParamSetCallSe::getDTI() const {
+    return cFSMOrderParamSetCallSe::DTI;
+}
+
+const MtDTI& cFSMOrderParamSetVib::getDTI() const {
+    return cFSMOrderParamSetVib::DTI;
+}
+
+const MtDTI& cFSMOrderParamCtrlSubSdl::getDTI() const {
+    return cFSMOrderParamCtrlSubSdl::DTI;
+}
+
+const MtDTI& cFSMOrderParamBGMStop::getDTI() const {
+    return cFSMOrderParamBGMStop::DTI;
+}
+
+MtUI* cFSMOrderParamCallEvent::cNpcId::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void cFSMOrderParamCallEvent::cNpcId::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mNpcId", &mNpcId, 0u, 0u);
+}
+
+const MtDTI& cFSMOrderParamCallEvent::cNpcId::getDTI() const {
+    return cFSMOrderParamCallEvent::cNpcId::DTI;
+}
+
+void cFSMOrderParamCallEvent::cNpcId::copy(cFSMOrderParamCallEvent::cNpcId* pSrc) {
+    mNpcId = pSrc->mNpcId;
+}
+
+const MtDTI& cFSMOrderParam::getDTI() const {
+    return cFSMOrderParam::DTI;
 }
 
 inline cFSMOrderParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

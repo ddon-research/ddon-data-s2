@@ -94,6 +94,7 @@ public:
 public:
     class cMaterialAnimationRequestData : public MtObject
     {
+        friend class cpDDMrlMgr;
     public:
         class MyDTI;
     public:
@@ -284,13 +285,113 @@ inline cpDDMrlMgr::cMaterialAnimationRequestData::~cMaterialAnimationRequestData
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/nDrawMaterial.h"
+
+#include <string.h>
+inline bool cpDDMrlMgr::isActionDeadMaterialAnimation() {
+    return isExistSameDataFromOld(ANIM_NAME_TBL[ANIM_NUM_DEATH], 0);
+}
+
+inline bool cpDDMrlMgr::isActionSomethingAnimation() {
+    uBaseModel* bm = static_cast<uBaseModel*>(getOwner());
+    if (bm != nullptr) {
+        u32 MaterialNum = bm->getMaterialNum();
+        for (u32 MaterialIndex = 0; MaterialIndex < MaterialNum; MaterialIndex++) {
+            nDraw::Material* mate = bm->getMaterial(MaterialIndex);
+            for (u32 SlotIndex = 0; SlotIndex < nDraw::Material::MAX_SLOT; SlotIndex++) {
+                s32 animId = mate->getAnimation(static_cast<nDraw::Material::SLOT_TYPE>(SlotIndex));
+                if (animId != -1) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+inline bool cpDDMrlMgr::isExistAnimation(MT_CTSTR name) {
+    uBaseModel* pOwner = static_cast<uBaseModel*>(getOwner());
+    if (pOwner == nullptr) {
+        return false;
+    }
+    for (u32 MaterialIndex = 0; MaterialIndex < pOwner->getMaterialNum(); MaterialIndex++) {
+        nDraw::Material* mate = pOwner->getMaterial(MaterialIndex);
+        nDraw::Animation* anim = mate->getAnimationData();
+        if (anim != nullptr) {
+            s32 animIndex = anim->getNo(name);
+            if (animIndex != -1) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
 inline void cpDDMrlMgr::requestDefaultShader(u32 prio) {
     requestAilmentShader(0, prio);
 }
 
+inline void cpDDMrlMgr::requestGoldShader(u32 prio) {
+    requestAilmentShader(6, prio);
+}
+
 inline void cpDDMrlMgr::requestMaterialAnimationAngry() {
     requestMaterialAnimation(ANIM_NAME_TBL[ANIM_NUM_ANGRY], 0, nullptr);
+}
+
+inline void cpDDMrlMgr::requestMaterialAnimationDead() {
+    requestMaterialAnimation("Death", 0, nullptr);
+}
+
+inline MtAllocator* cpDDMrlMgr::cMaterialAnimationRequestData::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline u32 cpDDMrlMgr::cMaterialAnimationRequestData::getMaterialId() {
+    return mMaterialId;
+}
+
+inline MT_CTSTR cpDDMrlMgr::cMaterialAnimationRequestData::getName() {
+    return mName;
+}
+
+inline f32 cpDDMrlMgr::cMaterialAnimationRequestData::getReqFrame() {
+    return mReqFrame;
+}
+
+inline f32 cpDDMrlMgr::cMaterialAnimationRequestData::getSupFrame() {
+    return mSupFrame;
+}
+
+inline void cpDDMrlMgr::cMaterialAnimationRequestData::init() {
+    // unproven
+    setName("");
+    mMaterialId = 0;
+    mIsMaintenance = false;
+    mSupFrame = 60.0f;
+    mReqFrame = 0.0f;
+}
+
+inline bool cpDDMrlMgr::cMaterialAnimationRequestData::isSameData(MT_CTSTR name, u32 MaterialId) {
+    return mMaterialId == MaterialId && strcmp(getName(), name) == 0;
+}
+
+inline void cpDDMrlMgr::cMaterialAnimationRequestData::setIsMaintenance(bool set) {
+    mIsMaintenance = set;
+}
+
+inline void cpDDMrlMgr::cMaterialAnimationRequestData::setMaterialId(u32 set) {
+    mMaterialId = set;
+}
+
+inline void cpDDMrlMgr::cMaterialAnimationRequestData::setName(MT_CTSTR set) {
+    // unproven
+    mName.format(set);
+}
+
+inline void cpDDMrlMgr::cMaterialAnimationRequestData::setSupFrame(f32 set) {
+    mSupFrame = set;
 }
 
 inline MtAllocator* cpDDMrlMgr::getAllocator() {

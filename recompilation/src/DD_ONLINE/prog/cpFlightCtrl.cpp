@@ -27,8 +27,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpFlightCtrl::getDTI() const {
-    return cpFlightCtrl::DTI;
+MtObject* cpFlightCtrl::cSpeedCtrl::MyDTI::newInstance() const {
+    return new (16u) cpFlightCtrl::cSpeedCtrl;
+}
+
+cpFlightCtrl::cSpeedCtrl::~cSpeedCtrl() {
+}
+
+MtObject* cpFlightCtrl::MyDTI::newInstance() const {
+    return new (16u) cpFlightCtrl;
 }
 
 void* cpFlightCtrl::operator new(size_t sz, u32 align) {
@@ -74,9 +81,48 @@ void cpFlightCtrl::setup() {
     }
 }
 
-__attribute__((weak)) void cpFlightCtrl::update() {
-    DDON_STUB("cpFlightCtrl::update")
-    /* stub */
+void cpFlightCtrl::update() {
+    if (mActive) {
+        contextInstanceCustomWork();
+        if (mpModel != nullptr && mpModel->isEnable()) {
+            if (mpModel->mObjStatusOld & 1) {
+                resetHoveringLevel();
+            }
+            if (!(mpModel->mObjStatusOld & 0x1800) || (mpModel->mObjStatus & 0x2004)) {
+                mAltitude.reset();
+                return;
+            }
+            if ((mpModel->mObjStatus & 0x20000000) || mpModel->getOcdCtrlPtr()->isOcdActive(0x100d) || mpModel->getOcdCtrlPtr()->isOcdActive(0x100b) || mpModel->getOcdCtrlPtr()->isOcdActive(0x100a)) {
+                mAltitude.reset();
+                return;
+            }
+            mGroundHeight = static_cast<sCollisionExt*>(sCollision::getInstance())->checkHeight(mpModel->getPos(), 1, 0x20070000, 5000.0f);
+            MtVector3 tgtPos(MtVector3::Zero);
+            u32 filter = 0x20070000;
+            uDDOModel* pTgt;
+            if (mpModel->getTarget() != nullptr && mpModel->getTarget()->isEnable() && (pTgt = mpModel->getTarget()) != nullptr) {
+                tgtPos = pTgt->getWorldPos();
+                if (pTgt->getScrCollisionPtr() != nullptr) {
+                    filter = pTgt->getScrCollisionPtr()->getFilter();
+                }
+            } else {
+                tgtPos = mpModel->getTargetPos();
+            }
+            mTargetHeight = static_cast<sCollisionExt*>(sCollision::getInstance())->checkHeight(tgtPos, 1, filter, 1000.0f);
+            if (mTargetHeight < 0.0f) {
+                mTargetHeight = 1000.0f;
+            }
+            if (mEnableFlight) {
+                controlFlight();
+            }
+            if (mEnableAltitude) {
+                controlAltitude();
+            }
+            if (mEnableCircle) {
+                controlCircle();
+            }
+        }
+    }
 }
 
 void cpFlightCtrl::setOwner(MtObject* pOwner) {
@@ -113,11 +159,6 @@ void cpFlightCtrl::setCharParamEnemyFly(cCharParamEnemy* pParam) {
     mHoveringLevelRange = static_cast<float>(ptr->mHoverLevelRange);
     mBaseFlySpeed = ptr->mFlySpeed;
     mBaseFlyAltitude = ptr->mFlyAltitude;
-}
-
-__attribute__((weak)) void cpFlightCtrl::controlAltitude() {
-    DDON_STUB("cpFlightCtrl::controlAltitude")
-    /* stub */
 }
 
 void cpFlightCtrl::contextInstanceCustomWork() {
@@ -164,19 +205,54 @@ void cpFlightCtrl::contextInstanceCustomWork() {
     }
 }
 
-MtObject* cpFlightCtrl::MyDTI::newInstance() const {
-    return new (16u) cpFlightCtrl;
+void cpFlightCtrl::controlAltitude() {
+    f32 targetAltitude;
+    f32 baseAltitude = 200.0f;
+    if (mpModel->mObjStatusOld & 0x800) {
+        baseAltitude = mBaseHoverAltitude[mHoveringLevel];
+    }
+    if (mpModel->mObjStatusOld & 0x1000) {
+        baseAltitude = mBaseFlyAltitude;
+    }
+    
+    uDDOModel* pTgt = mpModel->getTarget();
+    if (pTgt != nullptr && pTgt->isEnable()) {
+        targetAltitude = baseAltitude + pTgt->mWmat.m[3].y;
+        if (mHoveringBaseMode == HOVERING_GROUND_BASE_MODE) {
+            targetAltitude -= mTargetHeight;
+        }
+        if (pTgt->isHuman()) {
+            if (pTgt->getStateActionPtr() != nullptr && pTgt->getStateActionPtr()->getStateNo() == 0x104) {
+                if (static_cast<uHuman*>(pTgt)->getClimbEnemyUId() == mpModel->getUnitParam()) {
+                    targetAltitude = baseAltitude + (mpModel->mWmat.m[3].y - mGroundHeight);
+                }
+            }
+        }
+    } else {
+        targetAltitude = baseAltitude + mpModel->getTargetPos().y;
+        if (mHoveringBaseMode == HOVERING_GROUND_BASE_MODE) {
+            targetAltitude -= mTargetHeight;
+        }
+    }
+    
+    if (targetAltitude + mHoveringLevelRange < mpModel->mWmat.m[3].y) {
+        mAltitude.set(0.0f, -0.1f, 15.0f, 3.0f);
+    } else if (targetAltitude - mHoveringLevelRange > mpModel->mWmat.m[3].y) {
+        mAltitude.set(0.0f, 0.1f, 15.0f, 3.0f);
+    } else {
+        mAltitude.reset();
+    }
+    
+    mAltitude.move();
+    mpModel->mVelocity.y = mAltitude.getSpeed();
 }
 
 const MtDTI& cpFlightCtrl::cSpeedCtrl::getDTI() const {
     return cpFlightCtrl::cSpeedCtrl::DTI;
 }
 
-cpFlightCtrl::cSpeedCtrl::~cSpeedCtrl() {
-}
-
-MtObject* cpFlightCtrl::cSpeedCtrl::MyDTI::newInstance() const {
-    return new (16u) cpFlightCtrl::cSpeedCtrl;
+const MtDTI& cpFlightCtrl::getDTI() const {
+    return cpFlightCtrl::DTI;
 }
 
 inline cpFlightCtrl::cSpeedCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

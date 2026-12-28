@@ -9,8 +9,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestEventArg::getDTI() const {
-    return cQuestEventArg::DTI;
+inline cQuestEventArg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestEventArg::MyDTI cQuestEventArg::DTI("cQuestEventArg", &::MtObject::DTI, 8ul, 0u, 0u);
+
+inline cQuestEventArgEntryParty::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestEventArgEntryParty::MyDTI cQuestEventArgEntryParty::DTI("cQuestEventArgEntryParty", &::cQuestEventArg::DTI, 16ul, 0u, 0u);
+
+inline cQuestEventArgLeaveParty::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestEventArgLeaveParty::MyDTI cQuestEventArgLeaveParty::DTI("cQuestEventArgLeaveParty", &::cQuestEventArg::DTI, 16ul, 0u, 0u);
+
+MtObject* cQuestEventArg::MyDTI::newInstance() const {
+    return new (16u) cQuestEventArg;
 }
 
 cQuestEventArg::cQuestEventArg() {
@@ -19,16 +31,8 @@ cQuestEventArg::cQuestEventArg() {
 cQuestEventArg::~cQuestEventArg() {
 }
 
-inline cQuestEventArg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestEventArg::MyDTI cQuestEventArg::DTI("cQuestEventArg", &::MtObject::DTI, 8ul, 0u, 0u);
-
-MtObject* cQuestEventArg::MyDTI::newInstance() const {
-    return new (16u) cQuestEventArg;
-}
-
-const MtDTI& cQuestEventArgEntryParty::getDTI() const {
-    return cQuestEventArgEntryParty::DTI;
+MtObject* cQuestEventArgEntryParty::MyDTI::newInstance() const {
+    return new (16u) cQuestEventArgEntryParty;
 }
 
 u32 cQuestEventArgEntryParty::getCharacterId() const {
@@ -45,16 +49,8 @@ cQuestEventArgEntryParty::cQuestEventArgEntryParty(u32 characterId, bool isPawn)
 cQuestEventArgEntryParty::~cQuestEventArgEntryParty() {
 }
 
-inline cQuestEventArgEntryParty::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestEventArgEntryParty::MyDTI cQuestEventArgEntryParty::DTI("cQuestEventArgEntryParty", &::cQuestEventArg::DTI, 16ul, 0u, 0u);
-
-MtObject* cQuestEventArgEntryParty::MyDTI::newInstance() const {
-    return new (16u) cQuestEventArgEntryParty;
-}
-
-const MtDTI& cQuestEventArgLeaveParty::getDTI() const {
-    return cQuestEventArgLeaveParty::DTI;
+MtObject* cQuestEventArgLeaveParty::MyDTI::newInstance() const {
+    return new (16u) cQuestEventArgLeaveParty;
 }
 
 u32 cQuestEventArgLeaveParty::getCharacterId() const {
@@ -71,11 +67,15 @@ cQuestEventArgLeaveParty::cQuestEventArgLeaveParty(u32 characterId, bool isPawn)
 cQuestEventArgLeaveParty::~cQuestEventArgLeaveParty() {
 }
 
-inline cQuestEventArgLeaveParty::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cQuestEventArg::getDTI() const {
+    return cQuestEventArg::DTI;
+}
 
-cQuestEventArgLeaveParty::MyDTI cQuestEventArgLeaveParty::DTI("cQuestEventArgLeaveParty", &::cQuestEventArg::DTI, 16ul, 0u, 0u);
+const MtDTI& cQuestEventArgEntryParty::getDTI() const {
+    return cQuestEventArgEntryParty::DTI;
+}
 
-MtObject* cQuestEventArgLeaveParty::MyDTI::newInstance() const {
-    return new (16u) cQuestEventArgLeaveParty;
+const MtDTI& cQuestEventArgLeaveParty::getDTI() const {
+    return cQuestEventArgLeaveParty::DTI;
 }
 

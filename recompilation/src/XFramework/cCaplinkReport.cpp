@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::ReportAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::ReportReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::ReportReqCtx::getDTI() const {
-    return nCaplink::ReportReqCtx::DTI;
+nCaplink::ReportReqCtx::MyDTI nCaplink::ReportReqCtx::DTI("ReportReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
+
+MtObject* nCaplink::ReportReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ReportReqCtx;
 }
 
 void* nCaplink::ReportReqCtx::operator new(size_t sz, u32 align) {
@@ -110,14 +110,6 @@ void nCaplink::ReportReqCtx::request() {
     }
 }
 
-inline nCaplink::ReportReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ReportReqCtx::MyDTI nCaplink::ReportReqCtx::DTI("ReportReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
-
-MtObject* nCaplink::ReportReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ReportReqCtx;
-}
-
 void nCaplink::ReportReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "code") != 0) {
         int t0 = ::strcmp(chars, "detail_message");
@@ -153,5 +145,13 @@ void nCaplink::ReportReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ReportReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ReportReqCtx::getDTI() const {
+    return nCaplink::ReportReqCtx::DTI;
+}
+
+void nCaplink::ReportAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

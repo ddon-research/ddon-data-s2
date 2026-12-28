@@ -26,45 +26,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamShiftCircleBit::getDTI() const {
-    return cShlParamShiftCircleBit::DTI;
-}
-
 inline void cShlParamShiftCircleBit::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamShiftCircleBit::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamShiftCircleBit::getShlDTI() const {
-    return uShlShiftCircleBit::DTI;
-}
-
-void cShlParamShiftCircleBit::createProperty(MtPropertyList& proplist) {
-    this->cShlParamBase::createProperty(proplist);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mShiftCircleBitDistance", &mShiftCircleBitDistance, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mShiftCircleBitPos", &mShiftCircleBitPos, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mTransparencyDistance", &mTransparencyDistance, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mTransparencyDistanceMax", &mTransparencyDistanceMax, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mTransparencyMax", &mTransparencyMax, 0u, 0u);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mTransparencyMin", &mTransparencyMin, 0u, 0u);
-}
-
-void cShlParamShiftCircleBit::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamShiftCircleBit* pParam = static_cast<const cShlParamShiftCircleBit*>(pParamBase);
-    mShiftCircleBitDistance = pParam->mShiftCircleBitDistance;
-    mShiftCircleBitPos = pParam->mShiftCircleBitPos;
-    mTransparencyDistance = pParam->mTransparencyDistance;
-    mTransparencyDistanceMax = pParam->mTransparencyDistanceMax;
-    mTransparencyMax = pParam->mTransparencyMax;
-    mTransparencyMin = pParam->mTransparencyMin;
-}
-
-MtObject* cShlParamShiftCircleBit::MyDTI::newInstance() const {
-    return new (16u) cShlParamShiftCircleBit;
-}
-
-const MtDTI& uShlShiftCircleBit::getDTI() const {
-    return uShlShiftCircleBit::DTI;
+MtObject* uShlShiftCircleBit::MyDTI::newInstance() const {
+    return new (16u) uShlShiftCircleBit;
 }
 
 void uShlShiftCircleBit::setup() {
@@ -128,8 +95,41 @@ void uShlShiftCircleBit::update() {
     }
 }
 
-MtObject* uShlShiftCircleBit::MyDTI::newInstance() const {
-    return new (16u) uShlShiftCircleBit;
+MtObject* cShlParamShiftCircleBit::MyDTI::newInstance() const {
+    return new (16u) cShlParamShiftCircleBit;
+}
+
+void cShlParamShiftCircleBit::createProperty(MtPropertyList& proplist) {
+    this->cShlParamBase::createProperty(proplist);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mShiftCircleBitDistance", &mShiftCircleBitDistance, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mShiftCircleBitPos", &mShiftCircleBitPos, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mTransparencyDistance", &mTransparencyDistance, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mTransparencyDistanceMax", &mTransparencyDistanceMax, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mTransparencyMax", &mTransparencyMax, 0u, 0u);
+    proplist << MtProperty(static_cast<MtObject*>(this), "mTransparencyMin", &mTransparencyMin, 0u, 0u);
+}
+
+const MtDTI& uShlShiftCircleBit::getDTI() const {
+    return uShlShiftCircleBit::DTI;
+}
+
+const MtDTI& cShlParamShiftCircleBit::getDTI() const {
+    return cShlParamShiftCircleBit::DTI;
+}
+
+MtDTI& cShlParamShiftCircleBit::getShlDTI() const {
+    return uShlShiftCircleBit::DTI;
+}
+
+void cShlParamShiftCircleBit::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamShiftCircleBit* pParam = static_cast<const cShlParamShiftCircleBit*>(pParamBase);
+    mShiftCircleBitDistance = pParam->mShiftCircleBitDistance;
+    mShiftCircleBitPos = pParam->mShiftCircleBitPos;
+    mTransparencyDistance = pParam->mTransparencyDistance;
+    mTransparencyDistanceMax = pParam->mTransparencyDistanceMax;
+    mTransparencyMax = pParam->mTransparencyMax;
+    mTransparencyMin = pParam->mTransparencyMin;
 }
 
 inline uShlShiftCircleBit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -239,6 +239,7 @@ public:
 public:
     class uCnsFBIKMatrix : public uConstraint
     {
+        friend class uFullbodyIKHumanDDO;
     public:
         class MyDTI;
     public:
@@ -541,6 +542,71 @@ inline uFullbodyIKHumanDDO::FBIK_JOINT_IDX uFullbodyIKHumanDDO::getFBIKJointInde
         default: JntIdx = IDX_NULL; break;
     }
     return JntIdx;
+}
+
+inline uFullbodyIKHumanDDO::FBIK_JOINT uFullbodyIKHumanDDO::getFBIKJointNoFromIndex(uFullbodyIKHumanDDO::FBIK_JOINT_IDX FBIKJntIdx) {
+    switch (FBIKJntIdx) {
+        case IDX_CENTER:
+        return JT_CENTER;
+        case IDX_RIGHT_SHOULDER:
+        return JT_RIGHT_SHOULDER;
+        case IDX_RIGHT_ELBOW:
+        return JT_RIGHT_ELBOW;
+        case IDX_RIGHT_HAND:
+        return JT_RIGHT_HAND;
+        case IDX_LEFT_SHOULDER:
+        return JT_LEFT_SHOULDER;
+        case IDX_LEFT_ELBOW:
+        return JT_LEFT_ELBOW;
+        case IDX_LEFT_HAND:
+        return JT_LEFT_HAND;
+        case IDX_RIGHT_THIGH:
+        return JT_RIGHT_THIGH;
+        case IDX_RIGHT_KNEE:
+        return JT_RIGHT_KNEE;
+        case IDX_RIGHT_FOOT:
+        return JT_RIGHT_FOOT;
+        case IDX_LEFT_THIGH:
+        return JT_LEFT_THIGH;
+        case IDX_LEFT_KNEE:
+        return JT_LEFT_KNEE;
+        case IDX_LEFT_FOOT:
+        return JT_LEFT_FOOT;
+        case IDX_HEAD:
+        return JT_HEAD;
+        case IDX_NECK:
+        return JT_NECK;
+        case IDX_RIGHT_COLLAR:
+        return JT_RIGHT_COLLAR;
+        case IDX_LEFT_COLLAR:
+        return JT_LEFT_COLLAR;
+        case IDX_SPINE0:
+        return JT_SPINE0;
+        case IDX_SPINE1:
+        return JT_SPINE1;
+        case IDX_SPINE2:
+        return JT_SPINE2;
+        case IDX_SPINE3:
+        return JT_SPINE3;
+        case IDX_SPINE4:
+        return JT_SPINE4;
+        case IDX_UPPER_BODY:
+        return JT_UPPER_BODY;
+        case IDX_LOWER_BODY:
+        return JT_LOWER_BODY;
+        case IDX_CHEST:
+        return JT_CHEST;
+        case IDX_LOOK_AT:
+        return JT_LOOK_AT;
+        case IDX_NULL:
+        return JT_NULL;
+        default:
+        return JT_NULL;
+    }
+}
+
+inline uFullbodyIKHumanDDO::Node* uFullbodyIKHumanDDO::getNode(uFullbodyIKHumanDDO::FBIK_JOINT_IDX idx) {
+    return &mNode[static_cast<u32>(idx)];
 }
 
 inline void uFullbodyIKHumanDDO::uCnsFBIKMatrix::set(uModel* pModel, u32 DstJntNo, uModel* pFBIKModel, u32 SrcJntNo, u32 Pri) {

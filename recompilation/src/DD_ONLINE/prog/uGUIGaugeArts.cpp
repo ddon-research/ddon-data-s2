@@ -41,29 +41,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIGaugeArts::getDTI() const {
-    return uGUIGaugeArts::DTI;
+inline uGUIGaugeArts::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGaugeArts::MyDTI uGUIGaugeArts::DTI("uGUIGaugeArts", &::uGUIBase::DTI, 2880ul, 0u, 0u);
+
+MtObject* uGUIGaugeArts::MyDTI::newInstance() const {
+    return new (16u) uGUIGaugeArts;
 }
 
 void* uGUIGaugeArts::operator new(size_t sz, u32 align) {
     return uGUIGaugeArts::getAllocator()->memAlloc(sz, align, uGUIGaugeArts::DTI.getID());
-}
-
-const MtVector2 uGUIGaugeArts::getGaugeMouseChantInfo() {
-    if (getGaugeMouseInputMode()) {
-        MtVector2 vec = sInputManager::getInstance()->getMouseMove();
-        addGaugeCursorOffset(vec);
-        MtVector2 offset = getGaugeCursorOffset();
-        if (mGaugeLimitLength != 0.0f) {
-            f32 mvX = offset.x / mGaugeLimitLength;
-            f32 mvY = -offset.y / mGaugeLimitLength;
-            const MtVector2 v(mvX, mvY);
-            if (v.length() > 0.4f) {
-                return v;
-            }
-        }
-    }
-    return MtVector2::Zero;
 }
 
 uGUIGaugeArts::uGUIGaugeArts() : uGUIBase(0u, false) {
@@ -126,6 +113,13 @@ __attribute__((weak)) void uGUIGaugeArts::setup() {
     /* stub */
 }
 
+void uGUIGaugeArts::updateInit() {
+    if (mpOBJ_fix_element_elms.elems[0] != nullptr) {
+        mGaugeLimitLength = __builtin_sqrtf(((mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.x * mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.x) + (mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.y * mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.y)) + (mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.z * mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.z));
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGaugeArts::updateWait);
+}
+
 void uGUIGaugeArts::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -135,23 +129,29 @@ void uGUIGaugeArts::kill() {
     mpGUIRes = nullptr;
 }
 
-void uGUIGaugeArts::updateInit() {
-    if (mpOBJ_fix_element_elms.elems[0] != nullptr) {
-        mGaugeLimitLength = __builtin_sqrtf(((mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.x * mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.x) + (mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.y * mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.y)) + (mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.z * mpOBJ_fix_element_elms.elems[0]->::cGUIObj2D::mPosition.z));
-    }
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGaugeArts::updateWait);
-}
-
 __attribute__((weak)) void uGUIGaugeArts::updateWait() {
     DDON_STUB("uGUIGaugeArts::updateWait")
     /* stub */
 }
 
-inline uGUIGaugeArts::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtVector2 uGUIGaugeArts::getGaugeMouseChantInfo() {
+    if (getGaugeMouseInputMode()) {
+        MtVector2 vec = sInputManager::getInstance()->getMouseMove();
+        addGaugeCursorOffset(vec);
+        MtVector2 offset = getGaugeCursorOffset();
+        if (mGaugeLimitLength != 0.0f) {
+            f32 mvX = offset.x / mGaugeLimitLength;
+            f32 mvY = -offset.y / mGaugeLimitLength;
+            const MtVector2 v(mvX, mvY);
+            if (v.length() > 0.4f) {
+                return v;
+            }
+        }
+    }
+    return MtVector2::Zero;
+}
 
-uGUIGaugeArts::MyDTI uGUIGaugeArts::DTI("uGUIGaugeArts", &::uGUIBase::DTI, 2880ul, 0u, 0u);
-
-MtObject* uGUIGaugeArts::MyDTI::newInstance() const {
-    return new (16u) uGUIGaugeArts;
+const MtDTI& uGUIGaugeArts::getDTI() const {
+    return uGUIGaugeArts::DTI;
 }
 

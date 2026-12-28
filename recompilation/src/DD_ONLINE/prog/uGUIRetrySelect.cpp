@@ -42,8 +42,12 @@ extern const u32 elf_seq_id_1bf994c[3] __asm__("_ZZN15uGUIRetrySelect8turnLeftEv
 using u32 = unsigned int;
 extern const u32 elf_seq_id_1bf9958[3] __asm__("_ZZN15uGUIRetrySelect9turnRightEvE6seq_id") __attribute__((visibility("hidden")));
 
-const MtDTI& uGUIRetrySelect::getDTI() const {
-    return uGUIRetrySelect::DTI;
+inline uGUIRetrySelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIRetrySelect::MyDTI uGUIRetrySelect::DTI("uGUIRetrySelect", &::uGUIBase::DTI, 2592ul, 0u, 0u);
+
+MtObject* uGUIRetrySelect::MyDTI::newInstance() const {
+    return new (16u) uGUIRetrySelect;
 }
 
 void* uGUIRetrySelect::operator new(size_t sz, u32 align) {
@@ -81,11 +85,6 @@ bool uGUIRetrySelect::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIRetrySelect::setup() {
-    DDON_STUB("uGUIRetrySelect::setup")
-    /* stub */
-}
-
 void uGUIRetrySelect::kill() {
     this->uGUIBase::kill();
 }
@@ -94,40 +93,92 @@ void uGUIRetrySelect::move() {
     this->uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUIRetrySelect::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUIRetrySelect::setFlowId")
-    /* stub */
-}
-
-void uGUIRetrySelect::moveInput() {
-    mIsDecide = false;
-    if ((static_cast<sGUIExt*>(sGUI::getInstance())->mMenuUIF & sGUIExt::MENUIF_SCM) != 0) {
+void uGUIRetrySelect::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
         return;
     }
-    if (mFlowId != 2) {
-        return;
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11), true);
+    setPlay(true);
+    setDraw(false);
+    applyCast(mpInstNull, getInstance(2, false));
+    setInstNull(mpInstNull, true);
+    applyCast(mObj.mpInstNull, getInstance(62, false));
+    applyCast(mObj.mpInstAnimImage, getInstance(55, false));
+    applyCast(mObj.mpInstAnimBase, getInstance(56, false));
+    applyCast(mObj.mpInstAnimArrow, getInstance(58, false));
+    applyCast(mObj.mpInstAnimText, getInstance(60, false));
+    applyCast(mObj.mpInstAnimAnnounce, getInstance(61, false));
+    applyCast(mObj.mpObjMsgAnnounce, getObjectFromId(mObj.mpInstAnimAnnounce, 2));
+    applyCast(mObj.mpObjMsgExp, getObjectFromId(mObj.mpInstAnimBase, 5));
+    applyCast(mObj.mpObjMsgNum, getObjectFromId(mObj.mpInstAnimBase, 6));
+    applyCast(mObj.mpObjMsgPlace, getObjectFromId(mObj.mpInstAnimBase, 10));
+    applyCast(mObj.mpObjMsgGoldStoneNum, getObjectFromId(mObj.mpInstAnimImage, 13));
+    applyCast(mObj.mpObjMsgReviveNum, getObjectFromId(mObj.mpInstAnimImage, 15));
+    applyCast(mObj.mpObjTexArrowL, getObjectFromId(mObj.mpInstAnimArrow, 4));
+    applyCast(mObj.mpObjTexArrowR, getObjectFromId(mObj.mpInstAnimArrow, 2));
+    applyCast(mObj.mpObjPolyMouseCollisionLeft, getObjectFromId(mObj.mpInstAnimArrow, 3));
+    applyCast(mObj.mpObjPolyMouseCollisionRight, getObjectFromId(mObj.mpInstAnimArrow, 9));
+    applyCast(mObj.mpObjPolyMouseCollisionCenter, getObjectFromId(mObj.mpInstAnimText, 8));
+    mpDecideCtrl = createControl<cControl>(1, nullptr, 1);
+    if (mpDecideCtrl) {
+        mpDecideCtrl->setMessageEvent(&uGUIRetrySelect::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        mpDecideCtrl->setFocus(true);
     }
-    if (mpListCtrl != nullptr) {
-        mpListCtrl->execute();
+    mpMouseCtrl = createControl<cControl>(3, nullptr, 3);
+    if (mpMouseCtrl) {
+        mpMouseCtrl->setMessageEvent(&uGUIRetrySelect::evCtrlMouseClick, static_cast<nGUIExt::MSG_REASON>(37), nullptr);
+        mpMouseCtrl->addMouseTouchListLight(mObj.mpInstAnimArrow, mObj.mpObjPolyMouseCollisionLeft, 0, -1);
+        mpMouseCtrl->addMouseTouchListLight(mObj.mpInstAnimArrow, mObj.mpObjPolyMouseCollisionRight, 1, -1);
+        mpMouseCtrl->addMouseTouchListLight(mObj.mpInstAnimText, mObj.mpObjPolyMouseCollisionCenter, 2, -1);
+        mpMouseCtrl->setFocus(true);
+        mpMouseCtrl->setUsePresetSE(true);
     }
-    if (mpDecideCtrl != nullptr) {
-        mpDecideCtrl->execute();
+    mpListCtrl = createControl<cHorizontalList>(3, nullptr, 3);
+    if (mpListCtrl) {
+        mpListCtrl->setMessageEvent(&uGUIRetrySelect::evCtrlAdjustCursor, nGUIExt::TRG_LEFT, nullptr);
+        mpListCtrl->setMessageEvent(&uGUIRetrySelect::evCtrlAdjustCursor, nGUIExt::TRG_RIGHT, nullptr);
+        mpListCtrl->setLoop(true);
+        mpListCtrl->setFocus(true);
+        mpListCtrl->setUsePresetSE(true);
     }
-    if (mpMouseCtrl != nullptr) {
-        mpMouseCtrl->execute();
-    }
+    setNextFunc(&uGUIRetrySelect::updateInit);
 }
 
-void uGUIRetrySelect::moveEvent() {
-    if (getInputEvent() == 67) {
-        eventAdjustCursor();
-    } else {
-        if (getInputEvent() == 66) {
-            if (mFlowId == 2) {
-                mIsDecide = true;
+u32 uGUIRetrySelect::evCtrlDecide(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
+}
+
+u32 uGUIRetrySelect::evCtrlMouseClick(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->current != 2) {
+            if (msg->current == 1) {
+                if (mpListCtrl != nullptr) {
+                    mpListCtrl->setCurrentPos((mpListCtrl->getCurrentPos() + (((mpListCtrl->getCurrentPos() + 1) / 3) * -3)) + 1, false);
+                }
+            } else {
+                if (msg->current == 0) {
+                    if (mpListCtrl != nullptr) {
+                        mpListCtrl->setCurrentPos((mpListCtrl->getCurrentPos() + (((mpListCtrl->getCurrentPos() + 2) / 3) * -3)) + 2, false);
+                    }
+                }
             }
+            msg->changeSE = 2;
+            setInputEvent(67u);
+        } else {
+            setInputEvent(66u);
         }
     }
+    return 0;
+}
+
+u32 uGUIRetrySelect::evCtrlAdjustCursor(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 2;
+    }
+    setInputEvent(67u);
+    return 0;
 }
 
 void uGUIRetrySelect::updateInit() {
@@ -178,6 +229,48 @@ void uGUIRetrySelect::updateInit() {
     mIsBegin = false;
 }
 
+void uGUIRetrySelect::setFlowId(u32 flow_id) {
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->orCtrlF(8);
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->orCtrlF(8);
+    }
+    switch (flow_id) {
+    case 1:
+        setDraw(true);
+        break;
+    case 2:
+        setDraw(true);
+        setWindowActive(true);
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->clrCtrlF(8);
+        }
+        if (mpListCtrl != nullptr) {
+            mpListCtrl->clrCtrlF(8);
+        }
+        setupSelect();
+        break;
+    case 3:
+        setDraw(true);
+        setupFinish();
+        break;
+    case 4:
+        setDraw(false);
+        setNextFunc<uGUIRetrySelect>(&uGUIRetrySelect::updateExit);
+    }
+}
+
+void uGUIRetrySelect::updateExit() {
+    end();
+}
+
+__attribute__((weak)) void uGUIRetrySelect::updateText() {
+    DDON_STUB("uGUIRetrySelect::updateText")
+    /* stub */
+}
+
 void uGUIRetrySelect::updateFinish() {
     nGUI::FLOW* pFlow = getPlayingFlow();
     if (pFlow == nullptr) {
@@ -208,10 +301,6 @@ void uGUIRetrySelect::updateFinish() {
     }
 }
 
-void uGUIRetrySelect::updateExit() {
-    end();
-}
-
 void uGUIRetrySelect::setupSelect() {
     s32 v0_0;
     if (mpListCtrl != nullptr) {
@@ -234,9 +323,35 @@ void uGUIRetrySelect::setupSelect() {
     setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 1u), 0u, false);
 }
 
-__attribute__((weak)) void uGUIRetrySelect::updateText() {
-    DDON_STUB("uGUIRetrySelect::updateText")
-    /* stub */
+void uGUIRetrySelect::moveInput() {
+    mIsDecide = false;
+    if ((static_cast<sGUIExt*>(sGUI::getInstance())->mMenuUIF & sGUIExt::MENUIF_SCM) != 0) {
+        return;
+    }
+    if (mFlowId != 2) {
+        return;
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->execute();
+    }
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->execute();
+    }
+    if (mpMouseCtrl != nullptr) {
+        mpMouseCtrl->execute();
+    }
+}
+
+void uGUIRetrySelect::moveEvent() {
+    if (getInputEvent() == 67) {
+        eventAdjustCursor();
+    } else {
+        if (getInputEvent() == 66) {
+            if (mFlowId == 2) {
+                mIsDecide = true;
+            }
+        }
+    }
 }
 
 void uGUIRetrySelect::eventAdjustCursor() {
@@ -281,47 +396,7 @@ void uGUIRetrySelect::eventAdjustCursor() {
     }
 }
 
-u32 uGUIRetrySelect::evCtrlDecide(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
-}
-
-u32 uGUIRetrySelect::evCtrlAdjustCursor(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 2;
-    }
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIRetrySelect::evCtrlMouseClick(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (msg->current != 2) {
-            if (msg->current == 1) {
-                if (mpListCtrl != nullptr) {
-                    mpListCtrl->setCurrentPos((mpListCtrl->getCurrentPos() + (((mpListCtrl->getCurrentPos() + 1) / 3) * -3)) + 1, false);
-                }
-            } else {
-                if (msg->current == 0) {
-                    if (mpListCtrl != nullptr) {
-                        mpListCtrl->setCurrentPos((mpListCtrl->getCurrentPos() + (((mpListCtrl->getCurrentPos() + 2) / 3) * -3)) + 2, false);
-                    }
-                }
-            }
-            msg->changeSE = 2;
-            setInputEvent(67u);
-        } else {
-            setInputEvent(66u);
-        }
-    }
-    return 0;
-}
-
-inline uGUIRetrySelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIRetrySelect::MyDTI uGUIRetrySelect::DTI("uGUIRetrySelect", &::uGUIBase::DTI, 2592ul, 0u, 0u);
-
-MtObject* uGUIRetrySelect::MyDTI::newInstance() const {
-    return new (16u) uGUIRetrySelect;
+const MtDTI& uGUIRetrySelect::getDTI() const {
+    return uGUIRetrySelect::DTI;
 }
 

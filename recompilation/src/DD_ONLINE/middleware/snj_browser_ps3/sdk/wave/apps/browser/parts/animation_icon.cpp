@@ -44,57 +44,44 @@ extern "C" slim_opaque TAnimationIconWnd_UserData(TWnd self);
 using TAnimationIconContext = TAnimationIconContext_;
 using slim_int = int;
 static TAnimationIconContext* AnimationIconContext_New(slim_int* in_bmprsc_ids, slim_int in_frame_num) __asm__("AnimationIconContext_New");
-static __attribute__((used)) TAnimationIconContext* AnimationIconContext_New(slim_int* in_bmprsc_ids, slim_int in_frame_num) {
-    DDON_STUB("AnimationIconContext_New")
-    return nullptr;
-}
-
 using TEvent = TEvent_;
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_bool = unsigned int;
 static slim_bool AnimationIconWnd_WBP(TWnd self, TEvent* in_event) __asm__("AnimationIconWnd_WBP");
-static __attribute__((used)) slim_bool AnimationIconWnd_WBP(TWnd self, TEvent* in_event) {
-    DDON_STUB("AnimationIconWnd_WBP")
-    return {};
-}
-
 using TAnimationIconContext = TAnimationIconContext_;
 static void TAnimationIconContext_Delete(TAnimationIconContext* self) __asm__("TAnimationIconContext_Delete");
-static __attribute__((used)) void TAnimationIconContext_Delete(TAnimationIconContext* self) {
-    DDON_STUB("TAnimationIconContext_Delete")
-    /* stub */
-}
-
 using TAnimationIconContext = TAnimationIconContext_;
 using slim_handle = slim_handle_*;
 static slim_handle TAnimationIconContext_CurrentPixelMap(TAnimationIconContext* self) __asm__("TAnimationIconContext_CurrentPixelMap");
-static __attribute__((used)) slim_handle TAnimationIconContext_CurrentPixelMap(TAnimationIconContext* self) {
-    return self->fPixelMapArray[self->fCurrentFrameNum];
-}
-
 using slim_object = void*;
 using TWnd = slim_object;
 using slim_opaque = slim_opaque_*;
 static void TAnimationIconWnd_NextFrameProc(TWnd self, slim_opaque in_ctx) __asm__("TAnimationIconWnd_NextFrameProc");
-static __attribute__((used)) void TAnimationIconWnd_NextFrameProc(TWnd self, slim_opaque in_ctx) {
-    DDON_STUB("TAnimationIconWnd_NextFrameProc")
-    /* stub */
-}
-
 using TAnimationIconContext = TAnimationIconContext_;
 static void TAnimationIconContext_IncrementFrame(TAnimationIconContext* self) __asm__("TAnimationIconContext_IncrementFrame");
-static __attribute__((used)) void TAnimationIconContext_IncrementFrame(TAnimationIconContext* self) {
-    self->fCurrentFrameNum = (self->fCurrentFrameNum + 1) % self->fFrameNum;
-}
-
 __attribute__((weak)) slim_bool TAnimationIconWnd_Initialize(TWnd self, slim_int* in_bmprsc_ids, slim_int in_frame_num) {
     DDON_STUB("TAnimationIconWnd_Initialize")
     return {};
 }
 
+static __attribute__((used)) TAnimationIconContext* AnimationIconContext_New(slim_int* in_bmprsc_ids, slim_int in_frame_num) {
+    DDON_STUB("AnimationIconContext_New")
+    return nullptr;
+}
+
+static __attribute__((used)) slim_bool AnimationIconWnd_WBP(TWnd self, TEvent* in_event) {
+    DDON_STUB("AnimationIconWnd_WBP")
+    return {};
+}
+
 __attribute__((weak)) void TAnimationIconWnd_Finalize(TWnd self) {
     DDON_STUB("TAnimationIconWnd_Finalize")
+    /* stub */
+}
+
+static __attribute__((used)) void TAnimationIconContext_Delete(TAnimationIconContext* self) {
+    DDON_STUB("TAnimationIconContext_Delete")
     /* stub */
 }
 
@@ -123,13 +110,26 @@ __attribute__((weak)) void TAnimationIconWnd_UpdateFrame(TWnd self) {
     /* stub */
 }
 
+static __attribute__((used)) slim_handle TAnimationIconContext_CurrentPixelMap(TAnimationIconContext* self) {
+    return self->fPixelMapArray[self->fCurrentFrameNum];
+}
+
 __attribute__((weak)) void TAnimationIconWnd_StartAnimation(TWnd self) {
     DDON_STUB("TAnimationIconWnd_StartAnimation")
+    /* stub */
+}
+
+static __attribute__((used)) void TAnimationIconWnd_NextFrameProc(TWnd self, slim_opaque in_ctx) {
+    DDON_STUB("TAnimationIconWnd_NextFrameProc")
     /* stub */
 }
 
 __attribute__((weak)) void TAnimationIconWnd_StopAnimation(TWnd self) {
     DDON_STUB("TAnimationIconWnd_StopAnimation")
     /* stub */
+}
+
+static __attribute__((used)) void TAnimationIconContext_IncrementFrame(TAnimationIconContext* self) {
+    self->fCurrentFrameNum = (self->fCurrentFrameNum + 1) % self->fFrameNum;
 }
 

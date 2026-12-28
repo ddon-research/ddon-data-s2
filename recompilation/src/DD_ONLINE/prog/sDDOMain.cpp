@@ -126,13 +126,225 @@ MT_CHAR cCmdLineLoginInfo::oneTimeToken[64];
 
 MT_CHAR cCmdLineLoginInfo::downloadServerURL[256];
 
-const MtDTI& sDDOMain::getDTI() const {
-    return sDDOMain::DTI;
+inline sDDOMain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sDDOMain::MyDTI sDDOMain::DTI("sDDOMain", &::sMain::DTI, 0x57FB0ul, 0u, 0u);
+
+MtObject* sDDOMain::MyDTI::newInstance() const {
+    return new (16u) sDDOMain;
+}
+
+void sDDOMain::inBackGroundCallback(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {
+    if (call_type == nPlatformUtil::nSystemService::CALL_TYPE::END) {
+        mIsExecDynamicMenu = false;
+    } else {
+        if (call_type == nPlatformUtil::nSystemService::CALL_TYPE::BEGIN) {
+            mIsExecDynamicMenu = true;
+        }
+    }
+}
+
+void sDDOMain::resumeCallback(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {
 }
 
 __attribute__((noinline)) sDDOMain::~sDDOMain() {
     DDON_STUB("sDDOMain::~sDDOMain")
     /* stub */
+}
+
+void sDDOMain::reset() {
+    mSystemTimer = static_cast<float>(sMain::getInstance()->mFrameTimer);
+    mpPlatformUtil->reset();
+    mpGpuParticle->reset();
+    mpArea->reset();
+    mpCapture->reset();
+    mpRender->reset();
+    mpCaplink->reset();
+    mpHttpPatch->reset();
+    mpHttpClient->reset();
+    mpRPC->reset();
+    mpNetwork->reset();
+    mpGuide->reset();
+    mpTool->reset();
+    mpCamera->reset();
+    mpPad->reset();
+    mpMouse->reset();
+    mpKeyboard->reset();
+    mpInputManager->reset();
+    mpEffect->reset();
+    mpCollision->reset();
+    mpResource->reset();
+    mpShader2->reset();
+    mpScene->reset();
+    mpSound->reset();
+    mpGUI->reset();
+    mpIME->reset();
+    mpGrass->reset();
+    mpOccluder->reset();
+    mpVibration->reset();
+    mpBenchmark->reset();
+    mpAI->reset();
+    mpZone->reset();
+    mpObjCollision->reset();
+    mpObjCondition->reset();
+    mpLockOnManager->reset();
+    mpUnit->reset();
+    mpLight->reset();
+    mpPhysics2->reset();
+    mpZoneUnitCtrl->reset();
+    mpZoneStatus->reset();
+    mpShadow->reset();
+    mpKbInterface->reset();
+    mpChat->reset();
+    mpArchiveManager->reset();
+    mpSetManager->reset();
+    mpContextManager->reset();
+    mpGame->reset();
+    mpDialog->reset();
+    mpAreaHit->reset();
+    mpScenario->reset();
+    mpWeatherManager->reset();
+    mpWorldOffset->reset();
+    mpPlayerManager->reset();
+    mpEnemyManager->reset();
+    mpCtrlManager->reset();
+    mpNpcManager->reset();
+    mpFlag->reset();
+    mpOmManager->reset();
+    mpClanKyoten->reset();
+    mpItemManager->reset();
+    mpShlManager->reset();
+    mpGeneralPoint->reset();
+    mpSoundManager->reset();
+    mpEventManager->reset();
+    mpTalkManager->reset();
+    mpAIPawnTalkMgr->reset();
+    mpCraftManager->reset();
+    mpBazaarManager->reset();
+    mpMenu->reset();
+    mpAIPawnNotice->reset();
+    mpAIPawnSys->reset();
+    mpInputText->reset();
+    mpMovie->reset();
+    mpBrowser->reset();
+    mpScreenShot->reset();
+}
+
+__attribute__((weak)) void sDDOMain::move() {
+    DDON_STUB("sDDOMain::move")
+    /* stub */
+}
+
+bool sDDOMain::close() {
+    return this->sMain::close();
+}
+
+void sDDOMain::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mpGpuParticle->applyWorldOffset(offset, MtVector3::Zero);
+    mpArea->applyWorldOffset(offset, MtVector3::Zero);
+    mpCapture->applyWorldOffset(offset, MtVector3::Zero);
+    mpRender->applyWorldOffset(offset, MtVector3::Zero);
+    mpTool->applyWorldOffset(offset, MtVector3::Zero);
+    mpCamera->applyWorldOffset(offset, MtVector3::Zero);
+    mpPad->applyWorldOffset(offset, MtVector3::Zero);
+    mpMouse->applyWorldOffset(offset, MtVector3::Zero);
+    mpKeyboard->applyWorldOffset(offset, MtVector3::Zero);
+    mpEffect->applyWorldOffset(offset, MtVector3::Zero);
+    mpCollision->applyWorldOffset(offset, MtVector3::Zero);
+    mpResource->applyWorldOffset(offset, MtVector3::Zero);
+    mpShader2->applyWorldOffset(offset, MtVector3::Zero);
+    mpScene->applyWorldOffset(offset, MtVector3::Zero);
+    mpSound->applyWorldOffset(offset, MtVector3::Zero);
+    mpGUI->applyWorldOffset(offset, MtVector3::Zero);
+    mpIME->applyWorldOffset(offset, MtVector3::Zero);
+    mpGrass->applyWorldOffset(offset, absolute_offset);
+    mpOccluder->applyWorldOffset(offset, absolute_offset);
+    mpVibration->applyWorldOffset(offset, MtVector3::Zero);
+    mpBenchmark->applyWorldOffset(offset, MtVector3::Zero);
+    mpAI->applyWorldOffset(offset, absolute_offset);
+    mpAreaHit->applyWorldOffset(offset, MtVector3::Zero);
+    mpZone->applyWorldOffset(offset, MtVector3::Zero);
+    mpObjCollision->applyWorldOffset(offset, MtVector3::Zero);
+    mpObjCondition->applyWorldOffset(offset, MtVector3::Zero);
+    mpUnit->applyWorldOffset(offset, absolute_offset);
+    mpLight->applyWorldOffset(offset, absolute_offset);
+    mpOmManager->applyWorldOffset(offset, MtVector3::Zero);
+    mpClanKyoten->applyWorldOffset(offset, MtVector3::Zero);
+    mpLockOnManager->applyWorldOffset(offset, MtVector3::Zero);
+    mpPhysics2->applyWorldOffset(offset, MtVector3::Zero);
+    mpGeneralPoint->applyWorldOffset(offset, absolute_offset);
+}
+
+void sDDOMain::createMenu(MtPropertyList& s) {
+    mpGpuParticle->createMenu(s);
+    mpTool->createMenu(s);
+    mpArea->createMenu(s);
+    mpResource->createMenu(s);
+    mpRender->createMenu(s);
+    this->sMain::createMenu(s);
+    mpPlatformUtil->createMenu(s);
+    mpBenchmark->createMenu(s);
+    mpObjCollision->createMenu(s);
+    mpObjCondition->createMenu(s);
+    mpUnit->createMenu(s);
+    mpLight->createMenu(s);
+    mpLockOnManager->createMenu(s);
+    mpZoneUnitCtrl->createMenu(s);
+    mpZoneStatus->createMenu(s);
+    mpCamera->createMenu(s);
+    mpPad->createMenu(s);
+    mpMouse->createMenu(s);
+    mpKeyboard->createMenu(s);
+    mpInputManager->createMenu(s);
+    mpEffect->createMenu(s);
+    mpCollision->createMenu(s);
+    mpShader2->createMenu(s);
+    mpSound->createMenu(s);
+    mpCapture->createMenu(s);
+    mpVibration->createMenu(s);
+    mpPhysics2->createMenu(s);
+    mpAI->createMenu(s);
+    mpAreaHit->createMenu(s);
+    mpZone->createMenu(s);
+    mpHttpClient->createMenu(s);
+    mpHttpPatch->createMenu(s);
+    mpRPC->createMenu(s);
+    mpNetwork->createMenu(s);
+    mpCaplink->createMenu(s);
+    mpFile->createMenu(s);
+    mpPrimitive->createMenu(s);
+    sGrass::getInstance()->createMenu(s);
+    mpOccluder->createMenu(s);
+    mpSyncPoint->createMenu(s);
+    mpShadow->createMenu(s);
+    mpWeatherManager->createMenu(s);
+    mpEnvmap->createMenu(s);
+    mpArchiveManager->createMenu(s);
+    mpSetManager->createMenu(s);
+    mpContextManager->createMenu(s);
+    mpKbInterface->createMenu(s);
+    mpChat->createMenu(s);
+    mpScenario->createMenu(s);
+    mpWorldOffset->createMenu(s);
+    mpPlayerManager->createMenu(s);
+    mpEnemyManager->createMenu(s);
+    mpCtrlManager->createMenu(s);
+    mpNpcManager->createMenu(s);
+    mpFlag->createMenu(s);
+    mpOmManager->createMenu(s);
+    mpClanKyoten->createMenu(s);
+    mpGeneralPoint->createMenu(s);
+    mpItemManager->createMenu(s);
+    mpShlManager->createMenu(s);
+    mpSoundManager->createMenu(s);
+    mpEventManager->createMenu(s);
+    mpCraftManager->createMenu(s);
+    mpBazaarManager->createMenu(s);
+    mpMenu->createMenu(s);
+    mpAIPawnNotice->createMenu(s);
+    mpAIPawnSys->createMenu(s);
+    mpBJOrder->createMenu(s);
+    mpScreenShot->createMenu(s);
 }
 
 void sDDOMain::createProperty(MtPropertyList& s) {
@@ -225,233 +437,26 @@ MtUI* sDDOMain::createUI(MtProperty& prop) {
     return this->sMain::createUI(prop);
 }
 
-void sDDOMain::reset() {
-    mSystemTimer = static_cast<float>(sMain::getInstance()->mFrameTimer);
-    mpPlatformUtil->reset();
-    mpGpuParticle->reset();
-    mpArea->reset();
-    mpCapture->reset();
-    mpRender->reset();
-    mpCaplink->reset();
-    mpHttpPatch->reset();
-    mpHttpClient->reset();
-    mpRPC->reset();
-    mpNetwork->reset();
-    mpGuide->reset();
-    mpTool->reset();
-    mpCamera->reset();
-    mpPad->reset();
-    mpMouse->reset();
-    mpKeyboard->reset();
-    mpInputManager->reset();
-    mpEffect->reset();
-    mpCollision->reset();
-    mpResource->reset();
-    mpShader2->reset();
-    mpScene->reset();
-    mpSound->reset();
-    mpGUI->reset();
-    mpIME->reset();
-    mpGrass->reset();
-    mpOccluder->reset();
-    mpVibration->reset();
-    mpBenchmark->reset();
-    mpAI->reset();
-    mpZone->reset();
-    mpObjCollision->reset();
-    mpObjCondition->reset();
-    mpLockOnManager->reset();
-    mpUnit->reset();
-    mpLight->reset();
-    mpPhysics2->reset();
-    mpZoneUnitCtrl->reset();
-    mpZoneStatus->reset();
-    mpShadow->reset();
-    mpKbInterface->reset();
-    mpChat->reset();
-    mpArchiveManager->reset();
-    mpSetManager->reset();
-    mpContextManager->reset();
-    mpGame->reset();
-    mpDialog->reset();
-    mpAreaHit->reset();
-    mpScenario->reset();
-    mpWeatherManager->reset();
-    mpWorldOffset->reset();
-    mpPlayerManager->reset();
-    mpEnemyManager->reset();
-    mpCtrlManager->reset();
-    mpNpcManager->reset();
-    mpFlag->reset();
-    mpOmManager->reset();
-    mpClanKyoten->reset();
-    mpItemManager->reset();
-    mpShlManager->reset();
-    mpGeneralPoint->reset();
-    mpSoundManager->reset();
-    mpEventManager->reset();
-    mpTalkManager->reset();
-    mpAIPawnTalkMgr->reset();
-    mpCraftManager->reset();
-    mpBazaarManager->reset();
-    mpMenu->reset();
-    mpAIPawnNotice->reset();
-    mpAIPawnSys->reset();
-    mpInputText->reset();
-    mpMovie->reset();
-    mpBrowser->reset();
-    mpScreenShot->reset();
-}
-
-__attribute__((weak)) void sDDOMain::move() {
-    DDON_STUB("sDDOMain::move")
-    /* stub */
-}
-
-bool sDDOMain::close() {
-    return this->sMain::close();
-}
-
-void sDDOMain::createMenu(MtPropertyList& s) {
-    mpGpuParticle->createMenu(s);
-    mpTool->createMenu(s);
-    mpArea->createMenu(s);
-    mpResource->createMenu(s);
-    mpRender->createMenu(s);
-    this->sMain::createMenu(s);
-    mpPlatformUtil->createMenu(s);
-    mpBenchmark->createMenu(s);
-    mpObjCollision->createMenu(s);
-    mpObjCondition->createMenu(s);
-    mpUnit->createMenu(s);
-    mpLight->createMenu(s);
-    mpLockOnManager->createMenu(s);
-    mpZoneUnitCtrl->createMenu(s);
-    mpZoneStatus->createMenu(s);
-    mpCamera->createMenu(s);
-    mpPad->createMenu(s);
-    mpMouse->createMenu(s);
-    mpKeyboard->createMenu(s);
-    mpInputManager->createMenu(s);
-    mpEffect->createMenu(s);
-    mpCollision->createMenu(s);
-    mpShader2->createMenu(s);
-    mpSound->createMenu(s);
-    mpCapture->createMenu(s);
-    mpVibration->createMenu(s);
-    mpPhysics2->createMenu(s);
-    mpAI->createMenu(s);
-    mpAreaHit->createMenu(s);
-    mpZone->createMenu(s);
-    mpHttpClient->createMenu(s);
-    mpHttpPatch->createMenu(s);
-    mpRPC->createMenu(s);
-    mpNetwork->createMenu(s);
-    mpCaplink->createMenu(s);
-    mpFile->createMenu(s);
-    mpPrimitive->createMenu(s);
-    sGrass::getInstance()->createMenu(s);
-    mpOccluder->createMenu(s);
-    mpSyncPoint->createMenu(s);
-    mpShadow->createMenu(s);
-    mpWeatherManager->createMenu(s);
-    mpEnvmap->createMenu(s);
-    mpArchiveManager->createMenu(s);
-    mpSetManager->createMenu(s);
-    mpContextManager->createMenu(s);
-    mpKbInterface->createMenu(s);
-    mpChat->createMenu(s);
-    mpScenario->createMenu(s);
-    mpWorldOffset->createMenu(s);
-    mpPlayerManager->createMenu(s);
-    mpEnemyManager->createMenu(s);
-    mpCtrlManager->createMenu(s);
-    mpNpcManager->createMenu(s);
-    mpFlag->createMenu(s);
-    mpOmManager->createMenu(s);
-    mpClanKyoten->createMenu(s);
-    mpGeneralPoint->createMenu(s);
-    mpItemManager->createMenu(s);
-    mpShlManager->createMenu(s);
-    mpSoundManager->createMenu(s);
-    mpEventManager->createMenu(s);
-    mpCraftManager->createMenu(s);
-    mpBazaarManager->createMenu(s);
-    mpMenu->createMenu(s);
-    mpAIPawnNotice->createMenu(s);
-    mpAIPawnSys->createMenu(s);
-    mpBJOrder->createMenu(s);
-    mpScreenShot->createMenu(s);
-}
-
-void sDDOMain::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mpGpuParticle->applyWorldOffset(offset, MtVector3::Zero);
-    mpArea->applyWorldOffset(offset, MtVector3::Zero);
-    mpCapture->applyWorldOffset(offset, MtVector3::Zero);
-    mpRender->applyWorldOffset(offset, MtVector3::Zero);
-    mpTool->applyWorldOffset(offset, MtVector3::Zero);
-    mpCamera->applyWorldOffset(offset, MtVector3::Zero);
-    mpPad->applyWorldOffset(offset, MtVector3::Zero);
-    mpMouse->applyWorldOffset(offset, MtVector3::Zero);
-    mpKeyboard->applyWorldOffset(offset, MtVector3::Zero);
-    mpEffect->applyWorldOffset(offset, MtVector3::Zero);
-    mpCollision->applyWorldOffset(offset, MtVector3::Zero);
-    mpResource->applyWorldOffset(offset, MtVector3::Zero);
-    mpShader2->applyWorldOffset(offset, MtVector3::Zero);
-    mpScene->applyWorldOffset(offset, MtVector3::Zero);
-    mpSound->applyWorldOffset(offset, MtVector3::Zero);
-    mpGUI->applyWorldOffset(offset, MtVector3::Zero);
-    mpIME->applyWorldOffset(offset, MtVector3::Zero);
-    mpGrass->applyWorldOffset(offset, absolute_offset);
-    mpOccluder->applyWorldOffset(offset, absolute_offset);
-    mpVibration->applyWorldOffset(offset, MtVector3::Zero);
-    mpBenchmark->applyWorldOffset(offset, MtVector3::Zero);
-    mpAI->applyWorldOffset(offset, absolute_offset);
-    mpAreaHit->applyWorldOffset(offset, MtVector3::Zero);
-    mpZone->applyWorldOffset(offset, MtVector3::Zero);
-    mpObjCollision->applyWorldOffset(offset, MtVector3::Zero);
-    mpObjCondition->applyWorldOffset(offset, MtVector3::Zero);
-    mpUnit->applyWorldOffset(offset, absolute_offset);
-    mpLight->applyWorldOffset(offset, absolute_offset);
-    mpOmManager->applyWorldOffset(offset, MtVector3::Zero);
-    mpClanKyoten->applyWorldOffset(offset, MtVector3::Zero);
-    mpLockOnManager->applyWorldOffset(offset, MtVector3::Zero);
-    mpPhysics2->applyWorldOffset(offset, MtVector3::Zero);
-    mpGeneralPoint->applyWorldOffset(offset, absolute_offset);
-}
-
-void sDDOMain::inBackGroundCallback(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {
-    if (call_type == nPlatformUtil::nSystemService::CALL_TYPE::END) {
-        mIsExecDynamicMenu = false;
-    } else {
-        if (call_type == nPlatformUtil::nSystemService::CALL_TYPE::BEGIN) {
-            mIsExecDynamicMenu = true;
-        }
-    }
-}
-
-void sDDOMain::resumeCallback(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {
+void sDDOMain::AsyncThread::execute(void* pcontext) {
+    static_cast<sDDOMain*>(sMain::getInstance())->updatePtrProc();
 }
 
 bool sDDOMain::isFromLauncher() {
     return (cCmdLineLoginInfo::loginServerPort) != 0;
 }
 
-inline sDDOMain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sDDOMain::MyDTI sDDOMain::DTI("sDDOMain", &::sMain::DTI, 0x57FB0ul, 0u, 0u);
-
-MtObject* sDDOMain::MyDTI::newInstance() const {
-    return new (16u) sDDOMain;
-}
-
-__attribute__((weak)) void sDDOMain::AsyncThread::execute(void* pcontext) {
-    DDON_STUB("sDDOMain::AsyncThread::execute")
-    /* stub */
-}
-
-__attribute__((weak)) void* browser_main(void* arg) {
-    DDON_STUB("browser_main")
+void* browser_main(void* arg) {
+    sBrowser* browser = static_cast<sBrowser*>(arg);
+    sDDOMain* main = static_cast<sDDOMain*>(arg);
+    while (main->mBrowserThreadAlive) {
+        main->mpBrowserSemaphore->wait(0);
+        (main->mpBrowserObject->*main->mBrowserFunction)();
+        main->mbWait = false;
+    }
     return nullptr;
+}
+
+const MtDTI& sDDOMain::getDTI() const {
+    return sDDOMain::DTI;
 }
 

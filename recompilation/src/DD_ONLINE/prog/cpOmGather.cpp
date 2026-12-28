@@ -52,20 +52,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& ItemGetInfo::getDTI() const {
-    return ItemGetInfo::DTI;
-}
-
-MtObject* ItemGetInfo::MyDTI::newInstance() const {
-    return new (16u) ItemGetInfo;
-}
-
-const MtDTI& cGatherItemList::getDTI() const {
-    return cGatherItemList::DTI;
+MtObject* cGatherItemList::MyDTI::newInstance() const {
+    return new (16u) cGatherItemList;
 }
 
 void cGatherItemList::operator delete(void* p_addr) {
     cGatherItemList::getAllocator()->memFree(p_addr);
+}
+
+MtObject* ItemGetInfo::MyDTI::newInstance() const {
+    return new (16u) ItemGetInfo;
 }
 
 cGatherItemList::cGatherItemList() : mRno(0), mError(false), mAppearEnemy(false), mGatherType(0), mGroupId(0), mLayerNo(0), mPosId(0) {
@@ -92,6 +88,26 @@ bool cGatherItemList::move() {
         break;
     }
     return true;
+}
+
+bool cGatherItemList::getItemList(u32 groupId, u32 layerNo, u32 posId, MT_CTSTR UID) {
+    clearItemGetInfo();
+    CDataStageLayoutID SLID = nLayout::createStageLayoutId(sGame::getInstance()->getStageNo(), layerNo, groupId);
+    bool ret = false;
+    if (sGame::getInstance()->isParty()) {
+        switch (mGatherType) {
+        case GATHER_SET:
+            ret = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGatheringItemList(SLID, posId, UID);
+            break;
+        case GATHER_DROP:
+            ret = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getDropItemList(SLID, posId);
+            break;
+        case GATHER_PAWN_EXPEDITION:
+            ret = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionRewardDropItemList(sGame::getInstance()->getStageNo(), groupId, posId);
+            break;
+        }
+    }
+    return ret;
 }
 
 void cGatherItemList::reqGather(u32 groupId, u32 layerNo, u32 posId, u32 type) {
@@ -213,9 +229,26 @@ ItemGetInfo* cGatherItemList::getItemGetInfo(u32 idx) {
     }
 }
 
-__attribute__((weak)) void cGatherItemList::setItemGetList(const GatheringItemElementVec& list) {
-    DDON_STUB("cGatherItemList::setItemGetList")
-    /* stub */
+void cGatherItemList::setItemGetList(const GatheringItemElementVec& list) {
+    clearItemGetInfo();
+    if (!isAppearEnemy()) {
+        for (u32 i = 0; i < list.length(); i++) {
+            if (list[i]->m_ulItemId >= 7795 && list[i]->m_ulItemId <= 7797) {
+                continue;
+            }
+            if (list[i]->m_ulNum == 0) {
+                continue;
+            }
+            rItemList::rItemParam* prItemParam = sItemManager::getInstance()->getItemParam(list[i]->m_ulItemId);
+            if (prItemParam == nullptr) {
+                continue;
+            }
+            if (!addItemGetInfo(list[i]->m_ulID, list[i]->m_ulItemId, list[i]->m_ulNum)) {
+                break;
+            }
+        }
+    }
+    mRno = GATHER_END;
 }
 
 u32 cGatherItemList::getItemListGroupId() {
@@ -265,64 +298,8 @@ u32 cGatherItemList::getItemListPosId() {
     }
 }
 
-bool cGatherItemList::getItemList(u32 groupId, u32 layerNo, u32 posId, MT_CTSTR UID) {
-    // Approximate from the ELF
-    mItemGetInfo[0].mID = 0;
-    mItemGetInfo[0].mItemID = 0;
-    mItemGetInfo[0].mNum = 0;
-    mItemGetInfo[1].mID = 0;
-    mItemGetInfo[1].mItemID = 0;
-    mItemGetInfo[1].mNum = 0;
-    mItemGetInfo[2].mID = 0;
-    mItemGetInfo[2].mItemID = 0;
-    mItemGetInfo[2].mNum = 0;
-    mItemGetInfo[3].mID = 0;
-    mItemGetInfo[3].mItemID = 0;
-    mItemGetInfo[3].mNum = 0;
-    mItemGetInfo[4].mID = 0;
-    mItemGetInfo[4].mItemID = 0;
-    mItemGetInfo[4].mNum = 0;
-    mItemGetInfo[5].mID = 0;
-    mItemGetInfo[5].mItemID = 0;
-    mItemGetInfo[5].mNum = 0;
-    mItemGetInfo[6].mID = 0;
-    mItemGetInfo[6].mItemID = 0;
-    mItemGetInfo[6].mNum = 0;
-    mItemGetInfo[7].mID = 0;
-    mItemGetInfo[7].mItemID = 0;
-    mItemGetInfo[7].mNum = 0;
-    mItemGetInfo[8].mID = 0;
-    mItemGetInfo[8].mItemID = 0;
-    mItemGetInfo[8].mNum = 0;
-    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 264) = 0;
-    mItemGetInfo[9].mNum = 0;
-    CDataStageLayoutID frame80(nLayout::createStageLayoutId(static_cast<u32>(sGame::getInstance()->getStageNo()), layerNo, groupId));
-    sGame* t0 = sGame::getInstance();
-    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(reinterpret_cast<char*>(t0) + t0->getSelfMemberIndex()) + 216)) != 0) {
-        if (mGatherType != 2) {
-            if (mGatherType == 1) {
-                return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getDropItemList(frame80, posId);
-            } else {
-                if (mGatherType == 0) {
-                    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGatheringItemList(frame80, posId, UID);
-                } else {
-                    return false;
-                }
-            }
-        } else {
-            return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionRewardDropItemList(sGame::getInstance()->getStageNo(), static_cast<s32>(groupId), static_cast<s32>(posId));
-        }
-    } else {
-        return false;
-    }
-}
-
-MtObject* cGatherItemList::MyDTI::newInstance() const {
-    return new (16u) cGatherItemList;
-}
-
-const MtDTI& cpOmGather::getDTI() const {
-    return cpOmGather::DTI;
+MtObject* cpOmGather::MyDTI::newInstance() const {
+    return new (16u) cpOmGather;
 }
 
 void* cpOmGather::operator new(size_t sz, u32 align) {
@@ -369,9 +346,70 @@ void cpOmGather::setup() {
     setGatherEmpty();
 }
 
+u32 cpOmGather::getGatherStatus() {
+    if (mpModel != nullptr) {
+        if (mpModel->mOmComp.mpOmControl != nullptr) {
+            return mpModel->mOmComp.mpOmControl->mLot.mListStat;
+        }
+    }
+    return 0;
+}
+
+void cpOmGather::setGatherEmpty() {
+    uOmModel* puom = mpModel;
+    if (puom == nullptr) {
+        return;
+    }
+    cOmControl* pctrl = puom->mOmComp.mpOmControl;
+    if (pctrl == nullptr) {
+        return;
+    }
+    puom->mPartsDisp[0] = puom->mPartsDisp[0] & 0xFFFFF7FFu;
+    puom->setObjCollisionLayerOn(0u, false);
+    if (puom->mComponentMgr.getRootComponent() != nullptr) {
+        cpOmBlink* p_blink = static_cast<cpOmBlink*>(puom->mComponentMgr.getRootComponent()->find(cpOmBlink::DTI, true, true));
+        if (p_blink != nullptr) {
+            p_blink->setBlinkOff();
+        }
+        puom->mOmComp.finishFx(0, puom);
+        puom->mOmComp.finishFx(1, puom);
+        puom->mOmComp.keyOffSe();
+        puom->mOmComp.mpOmControl->mbMapNone = true;
+        if (pctrl->mOmID == 520171) {
+            puom->mOmComp.setEffect(6, puom);
+        }
+    } else {
+        puom->mOmComp.finishFx(0, puom);
+        puom->mOmComp.finishFx(1, puom);
+        puom->mOmComp.keyOffSe();
+        puom->mOmComp.mpOmControl->mbMapNone = true;
+        if (pctrl->mOmID == 520171) {
+            puom->mOmComp.setEffect(6, puom);
+        }
+    }
+}
+
 __attribute__((weak)) void cpOmGather::move() {
     DDON_STUB("cpOmGather::move")
     /* stub */
+}
+
+void cpOmGather::setGatherStatus(u32 status) {
+    uOmModel* t0 = mpModel;
+    if (t0 == nullptr) {
+        return;
+    }
+    cOmControl* t1 = t0->mOmComp.mpOmControl;
+    if (t1 == nullptr) {
+        return;
+    }
+    t1->mLot.mListStat = status;
+    sSetManager* t2 = sSetManager::getInstance();
+    nLayout::stLayoutID frame64(t0->getLayoutId());
+    u32 t4 = frame64.mLayoutID;
+    uOmModel* t5 = mpModel;
+    s32 t6 = t5->getSetNo();
+    t2->setGatherItemStatus(t4 >> 10, static_cast<const u32>(t6), status);
 }
 
 void cpOmGather::updatePtr() {
@@ -467,76 +505,6 @@ void cpOmGather::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
     mpTouchUnit = nullptr;
 }
 
-void cpOmGather::cancelTouch() {
-    deleteGUISingleton();
-    mpTouchUnit = nullptr;
-}
-
-u32 cpOmGather::getGatherStatus() {
-    if (mpModel != nullptr) {
-        if (mpModel->mOmComp.mpOmControl != nullptr) {
-            return mpModel->mOmComp.mpOmControl->mLot.mListStat;
-        }
-    }
-    return 0;
-}
-
-void cpOmGather::setGatherStatus(u32 status) {
-    uOmModel* t0 = mpModel;
-    if (t0 == nullptr) {
-        return;
-    }
-    cOmControl* t1 = t0->mOmComp.mpOmControl;
-    if (t1 == nullptr) {
-        return;
-    }
-    t1->mLot.mListStat = status;
-    sSetManager* t2 = sSetManager::getInstance();
-    nLayout::stLayoutID frame64(t0->getLayoutId());
-    u32 t4 = frame64.mLayoutID;
-    uOmModel* t5 = mpModel;
-    s32 t6 = t5->getSetNo();
-    t2->setGatherItemStatus(t4 >> 10, static_cast<const u32>(t6), status);
-}
-
-void cpOmGather::setGatherEmpty() {
-    uOmModel* puom = mpModel;
-    if (puom == nullptr) {
-        return;
-    }
-    cOmControl* pctrl = puom->mOmComp.mpOmControl;
-    if (pctrl == nullptr) {
-        return;
-    }
-    puom->mPartsDisp[0] = puom->mPartsDisp[0] & 0xFFFFF7FFu;
-    puom->setObjCollisionLayerOn(0u, false);
-    if (puom->mComponentMgr.getRootComponent() != nullptr) {
-        cpOmBlink* p_blink = static_cast<cpOmBlink*>(puom->mComponentMgr.getRootComponent()->find(cpOmBlink::DTI, true, true));
-        if (p_blink != nullptr) {
-            p_blink->setBlinkOff();
-        }
-        puom->mOmComp.finishFx(0, puom);
-        puom->mOmComp.finishFx(1, puom);
-        puom->mOmComp.keyOffSe();
-        puom->mOmComp.mpOmControl->mbMapNone = true;
-        if (pctrl->mOmID == 520171) {
-            puom->mOmComp.setEffect(6, puom);
-        }
-    } else {
-        puom->mOmComp.finishFx(0, puom);
-        puom->mOmComp.finishFx(1, puom);
-        puom->mOmComp.keyOffSe();
-        puom->mOmComp.mpOmControl->mbMapNone = true;
-        if (pctrl->mOmID == 520171) {
-            puom->mOmComp.setEffect(6, puom);
-        }
-    }
-}
-
-void cpOmGather::requestGatherAgain() {
-    mIsRquestItemList = true;
-}
-
 void cpOmGather::reqGatherEnd() {
     if (mpTouchUnit == nullptr) {
         return;
@@ -553,12 +521,17 @@ void cpOmGather::reqGatherEnd() {
     static_cast<uHuman*>(mpTouchUnit)->callbackGatherEnd();
 }
 
-MtObject* cpOmGather::MyDTI::newInstance() const {
-    return new (16u) cpOmGather;
+void cpOmGather::cancelTouch() {
+    deleteGUISingleton();
+    mpTouchUnit = nullptr;
 }
 
-const MtDTI& cpOmPawnDrop::getDTI() const {
-    return cpOmPawnDrop::DTI;
+void cpOmGather::requestGatherAgain() {
+    mIsRquestItemList = true;
+}
+
+MtObject* cpOmPawnDrop::MyDTI::newInstance() const {
+    return new (16u) cpOmPawnDrop;
 }
 
 void* cpOmPawnDrop::operator new(size_t sz, u32 align) {
@@ -576,6 +549,26 @@ cpOmPawnDrop::cpOmPawnDrop() {
 }
 
 cpOmPawnDrop::~cpOmPawnDrop() {
+}
+
+void cpOmPawnDrop::updatePtr() {
+    this->cpOmBase::updatePtr();
+    if (mpTouchUnit != nullptr) {
+        if (!mpTouchUnit->isEnable()) {
+            mpTouchUnit = nullptr;
+        }
+    }
+    if (mpGUIPick == nullptr) {
+        return;
+    }
+    if (mpGUIPick->isEnable()) {
+        return;
+    }
+    mpGUIPick = nullptr;
+}
+
+void cpOmPawnDrop::createProperty(MtPropertyList& s) {
+    this->cpOmBase::createProperty(s);
 }
 
 void cpOmPawnDrop::setup() {
@@ -603,26 +596,6 @@ void cpOmPawnDrop::setup() {
 __attribute__((weak)) void cpOmPawnDrop::move() {
     DDON_STUB("cpOmPawnDrop::move")
     /* stub */
-}
-
-void cpOmPawnDrop::updatePtr() {
-    this->cpOmBase::updatePtr();
-    if (mpTouchUnit != nullptr) {
-        if (!mpTouchUnit->isEnable()) {
-            mpTouchUnit = nullptr;
-        }
-    }
-    if (mpGUIPick == nullptr) {
-        return;
-    }
-    if (mpGUIPick->isEnable()) {
-        return;
-    }
-    mpGUIPick = nullptr;
-}
-
-void cpOmPawnDrop::createProperty(MtPropertyList& s) {
-    this->cpOmBase::createProperty(s);
 }
 
 void cpOmPawnDrop::setTouch(uDDOModel* pUnit) {
@@ -752,8 +725,20 @@ void cpOmPawnDrop::cancelTouch() {
     mpTouchUnit = nullptr;
 }
 
-MtObject* cpOmPawnDrop::MyDTI::newInstance() const {
-    return new (16u) cpOmPawnDrop;
+const MtDTI& cpOmGather::getDTI() const {
+    return cpOmGather::DTI;
+}
+
+const MtDTI& cpOmPawnDrop::getDTI() const {
+    return cpOmPawnDrop::DTI;
+}
+
+const MtDTI& cGatherItemList::getDTI() const {
+    return cGatherItemList::DTI;
+}
+
+const MtDTI& ItemGetInfo::getDTI() const {
+    return ItemGetInfo::DTI;
 }
 
 inline cGatherItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

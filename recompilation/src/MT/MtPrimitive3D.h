@@ -1010,6 +1010,7 @@ inline bool MtTriangle::isDegeneracy() const {
 
 #include <algorithm>
 #include <math.h>
+#include <xmmintrin.h>
 inline MtAABB::MtAABB(const MtVector3* pvertex_list, u32 vertex_num) {
     // unproven
     minpos = MtVector3::Max;
@@ -1068,6 +1069,11 @@ inline MtAABB MtAABB::getInflateAABB(const MtAABB& plus) const {
     return MtAABB(minpos.minimize(plus.minpos), maxpos.maximize(plus.maxpos));
 }
 
+inline MtVector3 MtAABB::getInternalPos() const {
+    // unproven
+    return (minpos + maxpos) * 0.5f;
+}
+
 inline MtAABB MtAABB::getMergeAABB(const MtAABB& aabbA, const MtAABB& aabbB) {
     return MtAABB(aabbA.minpos.minimize(aabbB.minpos), aabbA.maxpos.maximize(aabbB.maxpos));
 }
@@ -1121,6 +1127,12 @@ inline void MtAABB::inflate(const MtAABB& a) {
     maxpos = maxpos.maximize(a.maxpos);
 }
 
+inline void MtAABB::initialize(const MtVector3& _min, const MtVector3& _max) {
+    // unproven
+    minpos = _min;
+    maxpos = _max;
+}
+
 inline MtAABB MtAABB::operator+(const MtVector3& s) const {
     // unproven
     return MtAABB(minpos + s, maxpos + s);
@@ -1158,12 +1170,8 @@ inline void MtAABB::setEmpty() {
 
 inline MtAABB MtAABB4::getAABB(u32 id) const {
     MtAABB aabb;
-    aabb.minpos.x = (&minpos4.x.v.x)[id];
-    aabb.maxpos.x = (&maxpos4.x.v.x)[id];
-    aabb.minpos.y = (&minpos4.y.v.x)[id];
-    aabb.maxpos.y = (&maxpos4.y.v.x)[id];
-    aabb.minpos.z = (&minpos4.z.v.x)[id];
-    aabb.maxpos.z = (&maxpos4.z.v.x)[id];
+    aabb.minpos = minpos4.getColumn(id);
+    aabb.maxpos = maxpos4.getColumn(id);
     return aabb;
 }
 
@@ -1208,6 +1216,10 @@ inline void MtCapsule::getBoundingSphere(MtSphere& sphere) const {
     sphere.r = r + axis.length() * 0.5f;
 }
 
+inline MtVector3 MtCapsule::getRadiusByVector3() const {
+    return MtVector3(r, r, r);
+}
+
 inline MtSphere MtCapsule::getSpherePoint0() const {
     return MtSphere(p0, r);
 }
@@ -1224,6 +1236,11 @@ inline MtVector3 MtCapsule::getSupport(const MtVector3& v) const {
         p = p1;
     }
     return v * r + p;
+}
+
+inline MtVector3 MtCapsule::getSupportConst(const MtVector3& v) const {
+    // unproven
+    return getSupport(v);
 }
 
 inline void MtCapsule::initialize(const MtVector3& ip0, const MtVector3& ip1, const f32 ir) {
@@ -1267,6 +1284,9 @@ inline MtCylinder::MtCylinder(const MtVector3& ip0, const MtVector3& ip1, const 
     r = ir;
 }
 
+inline MtCylinder::MtCylinder(const MtVector3& ip0, const f32 ir, const f32 ih) : p0(ip0), p1(ip0 + MtVector3(0.0f, ih, 0.0f)), r(ir) {
+}
+
 inline const MtLineSegment& MtCylinder::getAxisFast() const {
     return *reinterpret_cast<const MtLineSegment*>(this);
 }
@@ -1279,9 +1299,41 @@ inline void MtCylinder::getBoundingSphere(MtSphere& sphere) const {
     sphere.r = r + axis.length() * 0.5f;
 }
 
+inline MtVector3 MtCylinder::getInternalPos() const {
+    // unproven
+    return p0 + (p1 - p0) * 0.5f;
+}
+
+inline MtVector3 MtCylinder::getSupport(const MtVector3& v) const {
+    // unproven
+    f32 d0 = v.innerProduct(p0);
+    f32 d1 = v.innerProduct(p1);
+    MtVector3 p;
+    if (d0 > d1) {
+        p = p0;
+    } else {
+        p = p1;
+    }
+    MtVector3 a = (p1 - p0).normalize();
+    a = v - a * a.innerProduct(v);
+    return p + a.normalize() * r;
+}
+
+inline MtVector3 MtCylinder::getSupportConst(const MtVector3& v) const {
+    // unproven
+    return getSupport(v);
+}
+
 inline MtCylinder MtCylinder::operator+(const MtVector3& s) const {
     // unproven
     return MtCylinder(p0 + s, p1 + s, r);
+}
+
+inline MtCylinder& MtCylinder::operator+=(const MtVector3& s) {
+    // unproven
+    p0 = p0 + s;
+    p1 = p1 + s;
+    return *this;
 }
 
 inline MtLine::MtLine() {
@@ -1338,6 +1390,11 @@ inline void MtLineSegment::initialize(const MtVector3& start, const MtVector3& e
 inline bool MtLineSegment::isDegeneracy(f32 epsilon) const {
     // unproven
     return (p1 - p0).lengthSq() < epsilon;
+}
+
+inline MtLineSegment::operator const MtVector3 *() const {
+    // unproven
+    return &p0;
 }
 
 inline MtLineSegment MtLineSegment::operator+(const MtVector3& s) const {
@@ -1406,6 +1463,24 @@ inline void MtOBB::getEdge(MtLineSegment* edge_out, MtVector3* v) const {
     edge_out[10].p1 = v[5];
     edge_out[11].p0 = v[7];
     edge_out[11].p1 = v[6];
+}
+
+inline const MtVector3& MtOBB::getExtent() const {
+    return extent;
+}
+
+inline MtVector3 MtOBB::getInternalPos() const {
+    // unproven
+    return MtVector3(coord.m[3].x, coord.m[3].y, coord.m[3].z);
+}
+
+inline const MtMatrix& MtOBB::getMatrix() const {
+    return coord;
+}
+
+inline const MtVector3& MtOBB::getPos() const {
+    // unproven
+    return *reinterpret_cast<const MtVector3*>(&coord.m[3]);
 }
 
 inline MtVector3 MtOBB::getSupportConst(const MtVector3& v) const {
@@ -1490,7 +1565,8 @@ inline const MtVector3& MtPlane::getNormalFast() const {
 }
 
 inline void MtPlane::initialize(const MtVector3& inormal, const MtVector3& p0) {
-    const f32 product = inormal.innerProduct(p0);
+    // unproven
+    const f32 product = p0.innerProduct(inormal);
     normal = inormal;
     dist = -product;
 }
@@ -1589,6 +1665,23 @@ inline f32 MtRect3D_XZ::getRight() const {
     return rt.x;
 }
 
+inline MtVector3 MtRect3D_XZ::getSupport(const MtVector3& v) const {
+    // unproven
+    MtVector2 p = lt;
+    if (v.x > 0.0f) {
+        p.x = rt.x;
+    }
+    if (v.z > 0.0f) {
+        p.y = rb.y;
+    }
+    return MtVector3(p.x, height, p.y);
+}
+
+inline MtVector3 MtRect3D_XZ::getSupportConst(const MtVector3& v) const {
+    // unproven
+    return getSupport(v);
+}
+
 inline f32 MtRect3D_XZ::getTop() const {
     // unproven
     return lt.y;
@@ -1645,8 +1738,18 @@ inline const MtVector3& MtSphere::getPosFast() const {
     return *reinterpret_cast<const MtVector3*>(&pos);
 }
 
+inline MtVector3 MtSphere::getSupport(const MtVector3& v) const {
+    // unproven
+    const MtVector3 spos = pos;
+    const MtVector3 r4(r, r, r);
+    MtVector4 ret;
+    _mm_storeu_ps(&ret.x, _mm_add_ps(_mm_loadu_ps(&spos.x), _mm_mul_ps(_mm_loadu_ps(&v.x), _mm_loadu_ps(&r4.x))));
+    return MtVector3(ret);
+}
+
 inline MtVector3 MtSphere::getSupportConst(const MtVector3& v) const {
-    return MtVector3(MtVector4(pos.x, pos.y, pos.z, 0.0f) + MtVector4(v.x, v.y, v.z, v.pad_) * MtVector4(r, r, r, 0.0f));
+    // unproven
+    return getSupport(v);
 }
 
 inline void MtSphere::initialize(const MtVector3& ipos, const f32 ir) {
@@ -1726,6 +1829,35 @@ inline bool MtTriangle::getEdgeFromVID(MtLineSegment& edge_out, u32 vid) const {
 
 inline const MtVector3 MtTriangle::getNormal() const {
     return (p1 - p0).outerProduct(p2 - p0).normalize();
+}
+
+inline MtVector3 MtTriangle::getSupport(const MtVector3& v) const {
+    // unproven
+    MtVector3 vec = v;
+    if (vec.lengthSq() == 0.0f) {
+        vec = MtVector3(1.0f);
+    }
+    const f32 d0 = vec.innerProduct(p0);
+    const f32 d1 = vec.innerProduct(p1);
+    const f32 d2 = vec.innerProduct(p2);
+    MtVector3 p;
+    f32 max_d;
+    if (d0 > d1) {
+        p = p0;
+        max_d = d0;
+    } else {
+        p = p1;
+        max_d = d1;
+    }
+    if (d2 > max_d) {
+        p = p2;
+    }
+    return p;
+}
+
+inline MtVector3 MtTriangle::getSupportConst(const MtVector3& v) const {
+    // unproven
+    return getSupport(v);
 }
 
 inline bool MtTriangle::getVertexFromVID(MtVector3& vertex_out, const u32 vid) const {

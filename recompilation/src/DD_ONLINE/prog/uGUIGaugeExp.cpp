@@ -37,8 +37,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIGaugeExp::getDTI() const {
-    return uGUIGaugeExp::DTI;
+inline uGUIGaugeExp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGaugeExp::MyDTI uGUIGaugeExp::DTI("uGUIGaugeExp", &::uGUIBase::DTI, 2368ul, 0u, 0u);
+
+inline uGUIGaugeExp::cGaugeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGaugeExp::cGaugeInfo::MyDTI uGUIGaugeExp::cGaugeInfo::DTI("uGUIGaugeExp::cGaugeInfo", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* uGUIGaugeExp::MyDTI::newInstance() const {
+    return new (16u) uGUIGaugeExp;
 }
 
 void* uGUIGaugeExp::operator new(size_t sz, u32 align) {
@@ -109,15 +117,6 @@ void uGUIGaugeExp::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGaugeExp::updateInit);
 }
 
-void uGUIGaugeExp::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
 void uGUIGaugeExp::updateInit() {
     mGaugeType = 0;
     mGaugeInfo.mExpLatest = 0xFFFFFFFFFFFFFFFFul;
@@ -125,6 +124,15 @@ void uGUIGaugeExp::updateInit() {
     mGaugeInfo.mJobIdLatest = 0xFF;
     mGaugeInfo.mPlayPointLatest = 0xFFFFFFFF;
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGaugeExp::updateWait);
+}
+
+void uGUIGaugeExp::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
 }
 
 void uGUIGaugeExp::updateWait() {
@@ -151,6 +159,94 @@ void uGUIGaugeExp::updateWait() {
     if (mpInstNull != nullptr) {
         mpInstNull->setColorScale(color_scale);
     }
+}
+
+void uGUIGaugeExp::updateGaugeType() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isSpUIF(sGUIExt::SPUIF_DOGMAORB)) {
+        mGaugeType = GAUGE_TYPE_NONE;
+        return;
+    }
+    cPlayPointInfo* pInfo = sGame::getInstance()->getPlayPointInfo();
+    if (!pInfo) {
+        return;
+    }
+    cPlayPointInfo::cPlayPoint* pMyPP = pInfo->getMyPlayPoint();
+    if (!pMyPP) {
+        return;
+    }
+    u16 lv = 0;
+    const cContextInstHm* const context = sContextManager::getInstance()->getContextMyPlayer();
+    if (context) {
+        const cContextPlayerInfo* const player_info = cContextInterface::getContextPlayerInfo(const_cast<cContextInstHm*>(context));
+        if (player_info) {
+            const u8 job_id = cContextInterface::getJob(context);
+            const nJobParam::cJobInfo& job_info = player_info->getJobInfo(job_id);
+            lv = job_info.getLv();
+        }
+    }
+    bool isEnablePP = sQuestManagerExt::getInstance()->isEnablePlayPoint() && lv >= pInfo->getPlayPointJobLevel();
+    mIsLevelMax = lv >= sGame::getInstance()->getPlayerLvMax();
+    switch (mGaugeType) {
+    case GAUGE_TYPE_EXP_DISABLE_PP:
+        if (pMyPP->mExpMode == 2) {
+            setupType(GAUGE_TYPE_PP);
+        } else if (isEnablePP) {
+            setupType(GAUGE_TYPE_EXP_ENABLE_PP);
+        }
+        break;
+    case GAUGE_TYPE_EXP_ENABLE_PP:
+        if (pMyPP->mExpMode == 2) {
+            setupType(GAUGE_TYPE_PP);
+        } else if (!isEnablePP) {
+            setupType(GAUGE_TYPE_EXP_DISABLE_PP);
+        }
+        break;
+    case GAUGE_TYPE_PP:
+        if (pMyPP->mExpMode == 1) {
+            setupType(GAUGE_TYPE_EXP_DISABLE_PP);
+        }
+        break;
+    case GAUGE_TYPE_NONE:
+        if (pMyPP->mExpMode == 1) {
+            if (isEnablePP) {
+                setupType(GAUGE_TYPE_EXP_ENABLE_PP);
+            } else {
+                setupType(GAUGE_TYPE_EXP_DISABLE_PP);
+            }
+        } else if (pMyPP->mExpMode == 2) {
+            setupType(GAUGE_TYPE_PP);
+        }
+        break;
+    }
+}
+
+void uGUIGaugeExp::updatePp() {
+    if (mpOBJ_msg_fix_gauge_f_exp == nullptr) {
+        return;
+    }
+    cPlayPointInfo* pInfo = sGame::getInstance()->getPlayPointInfo();
+    if (pInfo == nullptr) {
+        return;
+    }
+    cPlayPointInfo::cPlayPoint* pPlayPoint = pInfo->getMyPlayPoint();
+    if (pPlayPoint == nullptr) {
+        return;
+    }
+    u32 limit = pInfo->getPlayPointLimit();
+    u32 point = pPlayPoint->mPlayPoint;
+    if (mGaugeInfo.mJobIdLatest == pPlayPoint->mJobId && mGaugeInfo.mPlayPointLatest == point) {
+        return;
+    }
+    if (point >= limit) {
+        point = limit;
+    }
+    const f32 frame = static_cast<f32>(point) / static_cast<f32>(limit) * 99.0f;
+    cGUIUtility::setCurrentFrame(mpOBJ_msg_fix_gauge_f_exp, frame, true);
+    MtStringEx<16> str;
+    str.format("%u/%u", point, limit);
+    setObjectMessage(mpOBJ_msg_fix_gauge_m_num02, str, 0, false);
+    mGaugeInfo.mJobIdLatest = pPlayPoint->mJobId;
+    mGaugeInfo.mPlayPointLatest = pPlayPoint->mPlayPoint;
 }
 
 void uGUIGaugeExp::setupExpEnablePP() {
@@ -221,55 +317,53 @@ void uGUIGaugeExp::setupPp() {
     }
 }
 
-__attribute__((weak)) void uGUIGaugeExp::updateGaugeType() {
-    DDON_STUB("uGUIGaugeExp::updateGaugeType")
-    /* stub */
-}
-
-void uGUIGaugeExp::updatePp() {
+void uGUIGaugeExp::updateExpGauge() {
     if (mpOBJ_msg_fix_gauge_f_exp == nullptr) {
         return;
     }
-    cPlayPointInfo* pInfo = sGame::getInstance()->getPlayPointInfo();
-    if (pInfo == nullptr) {
+    const cContextInstHm *const context = sContextManager::getInstance()->getContextMyPlayer();
+    if (context == nullptr) {
         return;
     }
-    cPlayPointInfo::cPlayPoint* pPlayPoint = pInfo->getMyPlayPoint();
-    if (pPlayPoint == nullptr) {
+    const cContextPlayerInfo *const player_info = cContextInterface::getContextPlayerInfo(const_cast<cContextInstHm*>(context));
+    if (player_info == nullptr) {
         return;
     }
-    u32 limit = pInfo->getPlayPointLimit();
-    u32 point = pPlayPoint->mPlayPoint;
-    if (mGaugeInfo.mJobIdLatest == pPlayPoint->mJobId && mGaugeInfo.mPlayPointLatest == point) {
+    const u8 job_id = cContextInterface::getJob(context);
+    const nJobParam::cJobInfo &job_info = player_info->getJobInfo(job_id);
+    const u64 exp = job_info.getExp();
+    const u16 lv = job_info.getLv();
+    if (mGaugeInfo.mExpLatest == exp && mGaugeInfo.mLvLatest == lv && mGaugeInfo.mJobIdLatest == job_id) {
         return;
     }
-    if (point >= limit) {
-        point = limit;
+    setExpGauge(mpOBJ_msg_fix_gauge_f_exp, nullptr, &job_info, false);
+    bool is_visible_next = false;
+    if (!mIsLevelMax) {
+        if (mpOBJ_msg_fix_gauge_m_num01 != nullptr) {
+            MtStringEx<64> str;
+            const u32 exp_need = cContextPlayerInfo::getNeedExp(job_info.getLv());
+            const u32 exp_next = exp_need > exp ? exp_need - exp : 0;
+            if (exp_next != 0) {
+                str.format("%u", exp_next);
+                setObjectMessage(mpOBJ_msg_fix_gauge_m_num01, str, 0, false);
+                is_visible_next = true;
+                if (mpOBJ_msg_fix_gauge_m_lv != nullptr) {
+                    const f32 num_width = mpOBJ_msg_fix_gauge_m_num01->getMessageWidth();
+                    const f32 lv_x = mpOBJ_msg_fix_gauge_m_num01->getPositionX() - num_width;
+                    mpOBJ_msg_fix_gauge_m_lv->setPositionX(lv_x);
+                }
+            }
+        }
     }
-    const f32 frame = static_cast<f32>(point) / static_cast<f32>(limit) * 99.0f;
-    cGUIUtility::setCurrentFrame(mpOBJ_msg_fix_gauge_f_exp, frame, true);
-    MtStringEx<16> str;
-    str.format("%u/%u", point, limit);
-    setObjectMessage(mpOBJ_msg_fix_gauge_m_num02, str, 0, false);
-    mGaugeInfo.mJobIdLatest = pPlayPoint->mJobId;
-    mGaugeInfo.mPlayPointLatest = pPlayPoint->mPlayPoint;
+    cGUIUtility::setVisible(mpOBJ_msg_fix_gauge_m_lv, is_visible_next);
+    cGUIUtility::setVisible(mpOBJ_msg_fix_gauge_m_num01, is_visible_next);
+    mGaugeInfo.mExpLatest = exp;
+    mGaugeInfo.mLvLatest = lv;
+    mGaugeInfo.mJobIdLatest = job_id;
 }
 
-__attribute__((weak)) void uGUIGaugeExp::updateExpGauge() {
-    DDON_STUB("uGUIGaugeExp::updateExpGauge")
-    /* stub */
-}
-
-inline uGUIGaugeExp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGaugeExp::MyDTI uGUIGaugeExp::DTI("uGUIGaugeExp", &::uGUIBase::DTI, 2368ul, 0u, 0u);
-
-MtObject* uGUIGaugeExp::MyDTI::newInstance() const {
-    return new (16u) uGUIGaugeExp;
-}
-
-const MtDTI& uGUIGaugeExp::cGaugeInfo::getDTI() const {
-    return uGUIGaugeExp::cGaugeInfo::DTI;
+MtObject* uGUIGaugeExp::cGaugeInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIGaugeExp::cGaugeInfo;
 }
 
 void uGUIGaugeExp::cGaugeInfo::createProperty(MtPropertyList& s) {
@@ -278,11 +372,11 @@ void uGUIGaugeExp::cGaugeInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mJobIdLatest", &mJobIdLatest, 0u, 0u);
 }
 
-inline uGUIGaugeExp::cGaugeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uGUIGaugeExp::cGaugeInfo::getDTI() const {
+    return uGUIGaugeExp::cGaugeInfo::DTI;
+}
 
-uGUIGaugeExp::cGaugeInfo::MyDTI uGUIGaugeExp::cGaugeInfo::DTI("uGUIGaugeExp::cGaugeInfo", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* uGUIGaugeExp::cGaugeInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIGaugeExp::cGaugeInfo;
+const MtDTI& uGUIGaugeExp::getDTI() const {
+    return uGUIGaugeExp::DTI;
 }
 

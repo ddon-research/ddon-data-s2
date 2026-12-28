@@ -232,6 +232,77 @@ inline bool rSoundAttributeSe::cSoundAttributeSeData::getUseFindIntersect() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 rSoundAttributeSe::cSoundAttributeSeData::getSeReqID(u32 se_id) {
+    switch (se_id) {
+    case 0:
+        return mSeReqID_00;
+    case 1:
+        return mSeReqID_01;
+    case 2:
+        return mSeReqID_02;
+    case 3:
+        return mSeReqID_03;
+    case 4:
+        return mSeReqID_04;
+    case 5:
+        return mSeReqID_05;
+    case 6:
+        return mSeReqID_06;
+    case 7:
+        return mSeReqID_07;
+    case 8:
+        return mSeReqID_08;
+    case 9:
+        return mSeReqID_09;
+    case 10:
+        return mSeReqID_10;
+    case 11:
+        return mSeReqID_11;
+    case 12:
+        return mSeReqID_12;
+    case 13:
+        return mSeReqID_13;
+    case 14:
+        return mSeReqID_14;
+    case 15:
+        return mSeReqID_15;
+    case 16:
+        return mSeReqID_16;
+    case 17:
+        return mSeReqID_17;
+    case 18:
+        return mSeReqID_18;
+    case 19:
+        return mSeReqID_19;
+    case 20:
+        return mSeReqID_20;
+    case 21:
+        return mSeReqID_21;
+    case 22:
+        return mSeReqID_22;
+    case 23:
+        return mSeReqID_23;
+    case 24:
+        return mSeReqID_24;
+    case 25:
+        return mSeReqID_25;
+    case 26:
+        return mSeReqID_26;
+    case 27:
+        return mSeReqID_27;
+    case 28:
+        return mSeReqID_28;
+    case 29:
+        return mSeReqID_29;
+    case 30:
+        return mSeReqID_30;
+    case 31:
+        return mSeReqID_31;
+    default:
+        return mSeReqID_00;
+    }
+}
+
 inline void* rSoundAttributeSe::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rSoundAttributeSe::DTI)->memAlloc(sz, align, ::rSoundAttributeSe::DTI.::MtDTI::getID());
 }

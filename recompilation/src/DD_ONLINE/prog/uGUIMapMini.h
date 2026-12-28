@@ -142,6 +142,54 @@ inline void* uGUIMapMini::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sInputManager.h"
+
+inline u32 uGUIMapMini::evCtrlLock(cControl::Message* msg) {
+    if (mPointerCursor.mFocusMarkerId != 0xFFFFFFFFu) {
+        if ((mPointerCursor.mFocusMarkerId < mMarker.mLength) && (static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini() == 1)) {
+            return 1;
+        }
+    }
+    setInputEvent(INPUTEVENT_LOCK);
+    return 0;
+}
+
+inline void uGUIMapMini::evLock() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->mMap.setStayPlPos(!static_cast<sGUIExt*>(sGUI::getInstance())->mMap.isStayPlPos());
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mMap.isStayPlPos() == true) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSECmn(15u);
+    } else {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSECmn(16u);
+    }
+}
+
+inline void uGUIMapMini::evSizeMove() {
+    cCharacterData* pData = &sGame::getInstance()->mCharData;
+    if (pData->mCharData.mOption.mIsMiniMapAutoScale) {
+        if (mScaleLock) {
+            mScaleLock = false;
+        } else {
+            mScaleLock = true;
+        }
+    } else {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->getMapModeMini() == 1) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setMapModeMini(0u);
+        } else {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setMapModeMini(1u);
+        }
+        clearUpdFrm();
+        mSkipUpdateDisp = true;
+    }
+}
+
+inline void uGUIMapMini::lockInput() {
+    if (!isEnableControlExecution()) {
+        return;
+    }
+    if (sInputManager::getInstance()->getCustomKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_MINIMAP_LOCK, 0u)) {
+        evCtrlLock(nullptr);
+    }
+}
 
 inline MtAllocator* uGUIMapMini::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMapMini::DTI);

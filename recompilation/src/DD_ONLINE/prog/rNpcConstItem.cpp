@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cNpcConstItem::getDTI() const {
-    return cNpcConstItem::DTI;
+inline cNpcConstItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cNpcConstItem::MyDTI cNpcConstItem::DTI("cNpcConstItem", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rNpcConstItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNpcConstItem::MyDTI rNpcConstItem::DTI("rNpcConstItem", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cNpcConstItem::MyDTI::newInstance() const {
+    return new (16u) cNpcConstItem;
 }
 
 cNpcConstItem::~cNpcConstItem() {
@@ -23,16 +31,8 @@ void cNpcConstItem::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "Offset", &mOffset, 0u, 0u);
 }
 
-inline cNpcConstItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cNpcConstItem::MyDTI cNpcConstItem::DTI("cNpcConstItem", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cNpcConstItem::MyDTI::newInstance() const {
-    return new (16u) cNpcConstItem;
-}
-
-const MtDTI& rNpcConstItem::getDTI() const {
-    return rNpcConstItem::DTI;
+MtObject* rNpcConstItem::MyDTI::newInstance() const {
+    return new (16u) rNpcConstItem;
 }
 
 bool rNpcConstItem::loadData(MtDataReader& in, cNpcConstItem* pData) {
@@ -41,20 +41,20 @@ bool rNpcConstItem::loadData(MtDataReader& in, cNpcConstItem* pData) {
     return true;
 }
 
+const MtDTI& cNpcConstItem::getDTI() const {
+    return cNpcConstItem::DTI;
+}
+
+const MtDTI& rNpcConstItem::getDTI() const {
+    return rNpcConstItem::DTI;
+}
+
 MT_CTSTR rNpcConstItem::getExt() const {
     return "nci";
 }
 
 u32 rNpcConstItem::getDataVersion() const {
     return 2;
-}
-
-inline rNpcConstItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNpcConstItem::MyDTI rNpcConstItem::DTI("rNpcConstItem", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rNpcConstItem::MyDTI::newInstance() const {
-    return new (16u) rNpcConstItem;
 }
 
 template cNpcConstItem* rTbl2<cNpcConstItem>::getData(unsigned int);

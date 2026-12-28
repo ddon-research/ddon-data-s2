@@ -187,6 +187,16 @@ inline rSoundCurveXml::Element::Element() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rSoundCurveXml::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rSoundCurveXml::DTI);
+}
+
+inline MtAllocator* rSoundCurveXml::Curve::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rSoundCurveXml::Curve::DTI);
+}
+
 inline void rSoundCurveXml::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundCurveXml::DTI)->memFree(p_addr);
 }

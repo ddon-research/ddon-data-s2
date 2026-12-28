@@ -11,40 +11,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataActiveJobOrder::getDTI() const {
-    return CDataActiveJobOrder::DTI;
-}
-
-void* CDataActiveJobOrder::operator new(size_t sz, u32 align) {
-    return CDataActiveJobOrder::getAllocator()->memAlloc(sz, align, CDataActiveJobOrder::DTI.getID());
-}
-
-void CDataActiveJobOrder::operator delete(void* p_addr) {
-    CDataActiveJobOrder::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataActiveJobOrder::MyDTI::newInstance() const {
-    return new (16u) CDataActiveJobOrder;
-}
-
-const MtDTI& CDataJobChangeInfo::getDTI() const {
-    return CDataJobChangeInfo::DTI;
-}
-
-void* CDataJobChangeInfo::operator new(size_t sz, u32 align) {
-    return CDataJobChangeInfo::getAllocator()->memAlloc(sz, align, CDataJobChangeInfo::DTI.getID());
-}
-
-void CDataJobChangeInfo::operator delete(void* p_addr) {
-    CDataJobChangeInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataJobChangeInfo::MyDTI::newInstance() const {
-    return new (16u) CDataJobChangeInfo;
-}
-
-const MtDTI& CDataJobOrderProgress::getDTI() const {
-    return CDataJobOrderProgress::DTI;
+MtObject* CDataJobOrderProgress::MyDTI::newInstance() const {
+    return new (16u) CDataJobOrderProgress;
 }
 
 void* CDataJobOrderProgress::operator new(size_t sz, u32 align) {
@@ -55,28 +23,8 @@ void CDataJobOrderProgress::operator delete(void* p_addr) {
     CDataJobOrderProgress::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataJobOrderProgress::MyDTI::newInstance() const {
-    return new (16u) CDataJobOrderProgress;
-}
-
-const MtDTI& CDataPawnJobChangeInfo::getDTI() const {
-    return CDataPawnJobChangeInfo::DTI;
-}
-
-void* CDataPawnJobChangeInfo::operator new(size_t sz, u32 align) {
-    return CDataPawnJobChangeInfo::getAllocator()->memAlloc(sz, align, CDataPawnJobChangeInfo::DTI.getID());
-}
-
-void CDataPawnJobChangeInfo::operator delete(void* p_addr) {
-    CDataPawnJobChangeInfo::getAllocator()->memFree(p_addr);
-}
-
-MtObject* CDataPawnJobChangeInfo::MyDTI::newInstance() const {
-    return new (16u) CDataPawnJobChangeInfo;
-}
-
-const MtDTI& CDataReleaseElement::getDTI() const {
-    return CDataReleaseElement::DTI;
+MtObject* CDataReleaseElement::MyDTI::newInstance() const {
+    return new (16u) CDataReleaseElement;
 }
 
 void* CDataReleaseElement::operator new(size_t sz, u32 align) {
@@ -87,8 +35,60 @@ void CDataReleaseElement::operator delete(void* p_addr) {
     CDataReleaseElement::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataReleaseElement::MyDTI::newInstance() const {
-    return new (16u) CDataReleaseElement;
+MtObject* CDataActiveJobOrder::MyDTI::newInstance() const {
+    return new (16u) CDataActiveJobOrder;
+}
+
+void* CDataActiveJobOrder::operator new(size_t sz, u32 align) {
+    return CDataActiveJobOrder::getAllocator()->memAlloc(sz, align, CDataActiveJobOrder::DTI.getID());
+}
+
+void CDataActiveJobOrder::operator delete(void* p_addr) {
+    CDataActiveJobOrder::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataJobChangeInfo::MyDTI::newInstance() const {
+    return new (16u) CDataJobChangeInfo;
+}
+
+void* CDataJobChangeInfo::operator new(size_t sz, u32 align) {
+    return CDataJobChangeInfo::getAllocator()->memAlloc(sz, align, CDataJobChangeInfo::DTI.getID());
+}
+
+void CDataJobChangeInfo::operator delete(void* p_addr) {
+    CDataJobChangeInfo::getAllocator()->memFree(p_addr);
+}
+
+MtObject* CDataPawnJobChangeInfo::MyDTI::newInstance() const {
+    return new (16u) CDataPawnJobChangeInfo;
+}
+
+void* CDataPawnJobChangeInfo::operator new(size_t sz, u32 align) {
+    return CDataPawnJobChangeInfo::getAllocator()->memAlloc(sz, align, CDataPawnJobChangeInfo::DTI.getID());
+}
+
+void CDataPawnJobChangeInfo::operator delete(void* p_addr) {
+    CDataPawnJobChangeInfo::getAllocator()->memFree(p_addr);
+}
+
+const MtDTI& CDataPawnJobChangeInfo::getDTI() const {
+    return CDataPawnJobChangeInfo::DTI;
+}
+
+const MtDTI& CDataJobChangeInfo::getDTI() const {
+    return CDataJobChangeInfo::DTI;
+}
+
+const MtDTI& CDataActiveJobOrder::getDTI() const {
+    return CDataActiveJobOrder::DTI;
+}
+
+const MtDTI& CDataReleaseElement::getDTI() const {
+    return CDataReleaseElement::DTI;
+}
+
+const MtDTI& CDataJobOrderProgress::getDTI() const {
+    return CDataJobOrderProgress::DTI;
 }
 
 inline CDataJobOrderProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

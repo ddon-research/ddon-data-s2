@@ -16,37 +16,16 @@ namespace nEffect { MtVector3 getCameraPos(cDraw* pDraw); }
 namespace nEffect { MtMatrix getViewInverseMat(cDraw* pDraw); }
 namespace nEffect { MtVector4 getViewInversePos(cDraw* pDraw); }
 
-bool cSynchronization::isRelation() const {
-    if (mpParent != nullptr) {
-        if ((mpParent->mBeFlag - 1u) > 1u) {
-            return false;
-        } else {
-            return true;
-        }
-    } else {
-        return false;
-    }
+MtMatrix nEffect::getViewInverseMat(cDraw* pDraw) {
+    return pDraw->getViewInverseMat();
 }
 
-void cSynchronization::updateDraw(cUnit* pUnit) {
-    if (mpParent->isDraw() && sUnit::getInstance()->mMoveLine[mpParent->mMoveLine].mDraw) {
-        pUnit->setDraw(true);
-    } else {
-        pUnit->setDraw(false);
-    }
-    pUnit->setDrawMode(mDrawMode);
-    u32 drawView = mDrawView;
-    if (mCullingFlag) {
-        for (u32 ctr = 0; ctr < 8; ctr++) {
-            if (drawView & (1u << ctr)) {
-                uCamera* pCamera = sCamera::getInstance()->getViewport(static_cast<sCamera::VIEWPORT_NO>(ctr))->getCamera();
-                if (pCamera == nullptr || (mCullingPos - pCamera->mWorldCameraPos).lengthSq() > mCullingDistSq) {
-                    drawView &= ~(1u << ctr);
-                }
-            }
-        }
-    }
-    pUnit->setDrawView(mBoundaryParam.updateDrawView(drawView));
+MtVector4 nEffect::getViewInversePos(cDraw* pDraw) {
+    return pDraw->getViewInverseMat().m[3];
+}
+
+MtVector3 nEffect::getCameraPos(cDraw* pDraw) {
+    return MtVector3(pDraw->getCameraPos());
 }
 
 u32 cSynchronization::BoundaryParam::updateDrawView(u32 DrawView) {
@@ -89,17 +68,36 @@ bool cSynchronization::BoundaryParam::isBoundaryCulling(u32 ViewportNo) {
     return false;
 }
 
-__attribute__((weak)) MtMatrix nEffect::getViewInverseMat(cDraw* pDraw) {
-    DDON_STUB("nEffect::getViewInverseMat")
-    __builtin_unreachable();
+bool cSynchronization::isRelation() const {
+    if (mpParent != nullptr) {
+        if ((mpParent->mBeFlag - 1u) > 1u) {
+            return false;
+        } else {
+            return true;
+        }
+    } else {
+        return false;
+    }
 }
 
-MtVector4 nEffect::getViewInversePos(cDraw* pDraw) {
-    return pDraw->getViewInverseMat().m[3];
-}
-
-__attribute__((weak)) MtVector3 nEffect::getCameraPos(cDraw* pDraw) {
-    DDON_STUB("nEffect::getCameraPos")
-    __builtin_unreachable();
+void cSynchronization::updateDraw(cUnit* pUnit) {
+    if (mpParent->isDraw() && sUnit::getInstance()->mMoveLine[mpParent->mMoveLine].mDraw) {
+        pUnit->setDraw(true);
+    } else {
+        pUnit->setDraw(false);
+    }
+    pUnit->setDrawMode(mDrawMode);
+    u32 drawView = mDrawView;
+    if (mCullingFlag) {
+        for (u32 ctr = 0; ctr < 8; ctr++) {
+            if (drawView & (1u << ctr)) {
+                uCamera* pCamera = sCamera::getInstance()->getViewport(static_cast<sCamera::VIEWPORT_NO>(ctr))->getCamera();
+                if (pCamera == nullptr || (mCullingPos - pCamera->mWorldCameraPos).lengthSq() > mCullingDistSq) {
+                    drawView &= ~(1u << ctr);
+                }
+            }
+        }
+    }
+    pUnit->setDrawView(mBoundaryParam.updateDrawView(drawView));
 }
 

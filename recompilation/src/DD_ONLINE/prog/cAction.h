@@ -130,6 +130,32 @@ inline void* cAction::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uDDOModel.h"
+
+inline bool cAction::isBlendCtrlEnable(MOT_TYPE type) {
+    bool result = false;
+    if (mpModel != nullptr && mpModel->isEnable()) {
+        uModel::Motion* pMot = mpModel->getMotion(type);
+        result = (pMot->getSequence(0) & 0x80000000) != 0;
+    }
+    return result;
+}
+
+inline bool cAction::isFrameEnd(MOT_TYPE type) {
+    bool result = false;
+    if (mpModel != nullptr && mpModel->isEnable()) {
+        uModel::Motion* pMot = mpModel->getMotion(type);
+        result = pMot->isMotionNextEnd();
+    }
+    return result;
+}
+
+inline void cAction::setup(cpActionManager* pActMgr, cpActionRequest* pActReq, uDDOModel* pModel) {
+    // unproven
+    mpActMgr = pActMgr;
+    mpActReq = pActReq;
+    mpModel = pModel;
+}
 
 inline void* cAction::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAction::DTI)->memAlloc(sz, align, ::cAction::DTI.::MtDTI::getID());

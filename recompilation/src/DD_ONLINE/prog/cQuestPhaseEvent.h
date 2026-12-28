@@ -148,8 +148,61 @@ inline cQuestPhaseEvent::cParam::cParam() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cQuestPhaseState.h"
+
+inline u32 cQuestPhaseEvent::getParamValue(const cQuestPhaseEvent::ParamArray& paramList, u32 type, u32 index) {
+    const u32 num = paramList.length();
+    for (u32 i = 0; i < num; i++) {
+        if (paramList[i]->getType() == type && paramList[i]->getIndex() == index) {
+            return paramList[i]->getValue();
+        }
+    }
+    return 0;
+}
+
+inline bool cQuestPhaseEvent::isValidParam(const cQuestPhaseEvent::ParamArray& paramList, u32 type, u32 index) {
+    const u32 num = paramList.length();
+    for (u32 i = 0; i < num; i++) {
+        if (paramList[i]->getType() == type && paramList[i]->getIndex() == index) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline bool cQuestPhaseEvent::phaseEventEnemyAddGoodOcd(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
+    bool isComplete = true;
+    cQuestPhaseState::setAddEnemyGcd(pState);
+    return isComplete;
+}
+
+inline bool cQuestPhaseEvent::phaseEventEnemyResetGoodOcd(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
+    bool isComplete = true;
+    cQuestPhaseState::resetAddEnemyGcd(pState);
+    return isComplete;
+}
+
+inline bool cQuestPhaseEvent::phaseEventExistDividePlayer(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
+    bool isComplete = false;
+    if (isValidParam(paramList, 2, 0)) {
+        cQuestPhaseState::setExistDividePlayer(pState, getParamValue(paramList, 2, 0) == 1);
+        isComplete = true;
+    }
+    return isComplete;
+}
+
+inline bool cQuestPhaseEvent::phaseEventSetupDividePlayer(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
+    bool isComplete = true;
+    cQuestPhaseState::setDivideSetup(pState);
+    return isComplete;
+}
 
 inline cQuestPhaseEvent::cParam::cParam(u32 type, u32 idx, u32 value) : mType(type), mIdx(idx), mValue(value) {
+}
+
+inline MtAllocator* cQuestPhaseEvent::cParam::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cQuestPhaseEvent::cParam::DTI);
 }
 
 inline MtAllocator* cQuestPhaseEvent::getAllocator() {

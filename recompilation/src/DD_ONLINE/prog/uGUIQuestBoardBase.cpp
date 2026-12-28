@@ -32,8 +32,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIQuestBoardBase::getDTI() const {
-    return uGUIQuestBoardBase::DTI;
+inline uGUIQuestBoardBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuestBoardBase::MyDTI uGUIQuestBoardBase::DTI("uGUIQuestBoardBase", &::uGUIBase::DTI, 8064ul, 0u, 0u);
+
+inline uGUIQuestBoardBase::cListHeader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuestBoardBase::cListHeader::MyDTI uGUIQuestBoardBase::cListHeader::DTI("uGUIQuestBoardBase::cListHeader", &::uGUIBase::cScrollListItemBase::DTI, 136ul, 0u, 0u);
+
+inline uGUIQuestBoardBase::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIQuestBoardBase::cListItem::MyDTI uGUIQuestBoardBase::cListItem::DTI("uGUIQuestBoardBase::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 144ul, 0u, 0u);
+
+MtObject* uGUIQuestBoardBase::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestBoardBase(0u);
+}
+
+MtObject* uGUIQuestBoardBase::cListHeader::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestBoardBase::cListHeader;
+}
+
+MtObject* uGUIQuestBoardBase::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestBoardBase::cListItem;
 }
 
 uGUIQuestBoardBase::uGUIQuestBoardBase(u32 initFlags) : uGUIBase(initFlags | 1u, false), mpGUIRes(nullptr), mpGMDQuest(nullptr), mpInstNull(nullptr), mVar() {
@@ -67,13 +87,18 @@ bool uGUIQuestBoardBase::loadResource() {
     return true;
 }
 
+void uGUIQuestBoardBase::kill() {
+    this->uGUIBase::kill();
+}
+
 __attribute__((weak)) void uGUIQuestBoardBase::setup() {
     DDON_STUB("uGUIQuestBoardBase::setup")
     /* stub */
 }
 
-void uGUIQuestBoardBase::kill() {
-    this->uGUIBase::kill();
+u32 uGUIQuestBoardBase::evCtrlClose(cControl::Message* msg) {
+    setInputEvent(86u);
+    return 1;
 }
 
 void uGUIQuestBoardBase::updateExit() {
@@ -136,47 +161,15 @@ void uGUIQuestBoardBase::setupQuestOrderNum() {
     setObjectMessageColor(mMain.mpObjMsgOrderVal, mTempStr.ptr(), color, 0u, false);
 }
 
-u32 uGUIQuestBoardBase::evCtrlClose(cControl::Message* msg) {
-    setInputEvent(86u);
-    return 1;
-}
-
-inline uGUIQuestBoardBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQuestBoardBase::MyDTI uGUIQuestBoardBase::DTI("uGUIQuestBoardBase", &::uGUIBase::DTI, 8064ul, 0u, 0u);
-
-MtObject* uGUIQuestBoardBase::MyDTI::newInstance() const {
-    return new (16u) uGUIQuestBoardBase(0u);
-}
-
-uGUIQuestBoardBase::stList::stList() : mpObjPolyMaskTop(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr) {
-    mItemBasePos = 0.0f;
-    mCursorBasePos = 0.0f;
-    mHeaderBasePos = 0.0f;
-    mHeaderBaseBasePos = 0.0f;
-}
-
-const MtDTI& uGUIQuestBoardBase::cListHeader::getDTI() const {
-    return uGUIQuestBoardBase::cListHeader::DTI;
-}
-
-inline uGUIQuestBoardBase::cListHeader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQuestBoardBase::cListHeader::MyDTI uGUIQuestBoardBase::cListHeader::DTI("uGUIQuestBoardBase::cListHeader", &::uGUIBase::cScrollListItemBase::DTI, 136ul, 0u, 0u);
-
-MtObject* uGUIQuestBoardBase::cListHeader::MyDTI::newInstance() const {
-    return new (16u) uGUIQuestBoardBase::cListHeader;
+const MtDTI& uGUIQuestBoardBase::getDTI() const {
+    return uGUIQuestBoardBase::DTI;
 }
 
 const MtDTI& uGUIQuestBoardBase::cListItem::getDTI() const {
     return uGUIQuestBoardBase::cListItem::DTI;
 }
 
-inline uGUIQuestBoardBase::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIQuestBoardBase::cListItem::MyDTI uGUIQuestBoardBase::cListItem::DTI("uGUIQuestBoardBase::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 144ul, 0u, 0u);
-
-MtObject* uGUIQuestBoardBase::cListItem::MyDTI::newInstance() const {
-    return new (16u) uGUIQuestBoardBase::cListItem;
+const MtDTI& uGUIQuestBoardBase::cListHeader::getDTI() const {
+    return uGUIQuestBoardBase::cListHeader::DTI;
 }
 

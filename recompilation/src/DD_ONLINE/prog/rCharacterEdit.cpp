@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCharacterEdit::getDTI() const {
-    return rCharacterEdit::DTI;
+inline rCharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCharacterEdit::MyDTI rCharacterEdit::DTI("rCharacterEdit", &::cResource::DTI, 120ul, 0u, 0u);
+
+MtObject* rCharacterEdit::MyDTI::newInstance() const {
+    return new (16u) rCharacterEdit;
 }
 
 void* rCharacterEdit::operator new(size_t sz, u32 align) {
@@ -39,10 +43,6 @@ rCharacterEdit::~rCharacterEdit() {
     }
     delete mpEditParam;
     mpEditParam = nullptr;
-}
-
-MT_CTSTR rCharacterEdit::getExt() const {
-    return "edt";
 }
 
 void rCharacterEdit::createProperty(MtPropertyList& s) {
@@ -115,11 +115,11 @@ f32 rCharacterEdit::fromSliderEx(u32 x, f32 min, f32 max, u32 div) {
     return ret;
 }
 
-inline rCharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCharacterEdit::getDTI() const {
+    return rCharacterEdit::DTI;
+}
 
-rCharacterEdit::MyDTI rCharacterEdit::DTI("rCharacterEdit", &::cResource::DTI, 120ul, 0u, 0u);
-
-MtObject* rCharacterEdit::MyDTI::newInstance() const {
-    return new (16u) rCharacterEdit;
+MT_CTSTR rCharacterEdit::getExt() const {
+    return "edt";
 }
 

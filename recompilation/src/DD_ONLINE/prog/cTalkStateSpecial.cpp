@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateSpecial::getDTI() const {
-    return cTalkStateSpecial::DTI;
+inline cTalkStateSpecial::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateSpecial::MyDTI cTalkStateSpecial::DTI("cTalkStateSpecial", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateSpecial::MyDTI::newInstance() const {
+    return new (16u) cTalkStateSpecial;
 }
 
 void* cTalkStateSpecial::operator new(size_t sz, u32 align) {
@@ -86,11 +90,7 @@ cTalkStateSpecial::~cTalkStateSpecial() {
 void cTalkStateSpecial::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateSpecial::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateSpecial::MyDTI cTalkStateSpecial::DTI("cTalkStateSpecial", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateSpecial::MyDTI::newInstance() const {
-    return new (16u) cTalkStateSpecial;
+const MtDTI& cTalkStateSpecial::getDTI() const {
+    return cTalkStateSpecial::DTI;
 }
 

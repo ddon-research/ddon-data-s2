@@ -650,6 +650,10 @@ void uInstancing<_T, _I>::sync() {
 }
 
 template <typename _T, typename _I>
+uInstancing<_T, _I>::~uInstancing() {
+}
+
+template <typename _T, typename _I>
 inline uInstancing<_T, _I>::uInstancing() {
     this->mVFCullLevel = 0;
     this->mCacheMode = 0;
@@ -672,6 +676,10 @@ inline cInstancing::cInstancing() {
     mUseLodFade = false;
     mUseCamFade = false;
     mDebug = false;
+}
+
+inline void cInstancing::setCamFadeEnable(bool enable) {
+    mUseCamFade = enable;
 }
 
 inline void cInstancing::setOwner(MtObject* p_owner) {
@@ -705,6 +713,19 @@ inline void cInstancingDynamic::Instance::operator delete[](void* pObj) {
     ::MtMemoryAllocator::getAllocator(::cInstancingDynamic::DTI)->memFree(pObj);
 }
 
+inline void* cInstancingDynamic::Instance::operator new[](size_t s) {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cInstancingDynamic::DTI)->memAlloc(s, 16u);
+}
+
+inline void cInstancingFromMatrices::setFadeInFrame(f32 fadein_frame) {
+    mFadeInFrame = fadein_frame;
+}
+
+inline void cInstancingFromMatrices::setFadeOutFrame(f32 fadeout_frame) {
+    mFadeOutFrame = fadeout_frame;
+}
+
 inline cInstancingFromMatrices::Area::Area() {
     // unproven
     mEmpty = true;
@@ -724,6 +745,13 @@ inline u32 cInstancingFromMatrices::Area::getInstanceNum() const {
 
 inline void cInstancingFromMatrices::Area::setFadeParam(f32 fade) {
     mFade = fade;
+}
+
+inline cInstancingFromMatrices::Area::~Area() {
+    if (mpInstanceMatrices != nullptr) {
+        delete[] mpInstanceMatrices;
+        mpInstanceMatrices = nullptr;
+    }
 }
 
 inline void cInstancingCulling::operator delete(void* p_addr) {

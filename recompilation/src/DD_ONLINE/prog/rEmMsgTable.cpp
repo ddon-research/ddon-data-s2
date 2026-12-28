@@ -17,8 +17,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmMsgTable::getDTI() const {
-    return cEmMsgTable::DTI;
+inline cEmMsgTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmMsgTable::MyDTI cEmMsgTable::DTI("cEmMsgTable", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rEmMsgTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmMsgTable::MyDTI rEmMsgTable::DTI("rEmMsgTable", &::rTable::DTI, 176ul, 0u, 0u);
+
+MtObject* cEmMsgTable::MyDTI::newInstance() const {
+    return new (16u) cEmMsgTable;
 }
 
 void cEmMsgTable::createProperty(MtPropertyList& s) {
@@ -30,52 +38,25 @@ MtUI* cEmMsgTable::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cEmMsgTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtObject* rEmMsgTable::MyDTI::newInstance() const {
+    return new (16u) rEmMsgTable;
+}
 
-cEmMsgTable::MyDTI cEmMsgTable::DTI("cEmMsgTable", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cEmMsgTable::MyDTI::newInstance() const {
-    return new (16u) cEmMsgTable;
+const MtDTI& cEmMsgTable::getDTI() const {
+    return cEmMsgTable::DTI;
 }
 
 const MtDTI& rEmMsgTable::getDTI() const {
     return rEmMsgTable::DTI;
 }
 
-const MtDTI& rEmMsgTable::getDataDTI() {
-    return cEmMsgTable::DTI;
-}
-
 MT_CTSTR rEmMsgTable::getExt() const {
     return "emt";
-}
-
-u16 rEmMsgTable::getDataVersion() {
-    return 0;
 }
 
 bool rEmMsgTable::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     return loadData(r);
-}
-
-bool rEmMsgTable::loadData(MtDataReader& in) {
-    u32 magic = in.readU32();
-    u32 version = in.readU16();
-    if (magic != mMagic || version != cEmMsgTable::DATA_VERSION) {
-        return false;
-    }
-    u32 dmy = in.readU16();
-    u32 Num = in.readU32();
-    bool ret = true;
-    for (u32 i = 0; i < Num; i++) {
-        cEmMsgTable* pObj = new (16u) cEmMsgTable;
-        if (pObj != nullptr) {
-            ret &= loadData(in, pObj);
-            mArray.add(pObj);
-        }
-    }
-    return ret;
 }
 
 bool rEmMsgTable::save(MtStream& out) {
@@ -108,11 +89,30 @@ bool rEmMsgTable::save(MtStream& out) {
     return true;
 }
 
-inline rEmMsgTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rEmMsgTable::getDataDTI() {
+    return cEmMsgTable::DTI;
+}
 
-rEmMsgTable::MyDTI rEmMsgTable::DTI("rEmMsgTable", &::rTable::DTI, 176ul, 0u, 0u);
+u16 rEmMsgTable::getDataVersion() {
+    return 0;
+}
 
-MtObject* rEmMsgTable::MyDTI::newInstance() const {
-    return new (16u) rEmMsgTable;
+bool rEmMsgTable::loadData(MtDataReader& in) {
+    u32 magic = in.readU32();
+    u32 version = in.readU16();
+    if (magic != mMagic || version != cEmMsgTable::DATA_VERSION) {
+        return false;
+    }
+    u32 dmy = in.readU16();
+    u32 Num = in.readU32();
+    bool ret = true;
+    for (u32 i = 0; i < Num; i++) {
+        cEmMsgTable* pObj = new (16u) cEmMsgTable;
+        if (pObj != nullptr) {
+            ret &= loadData(in, pObj);
+            mArray.add(pObj);
+        }
+    }
+    return ret;
 }
 

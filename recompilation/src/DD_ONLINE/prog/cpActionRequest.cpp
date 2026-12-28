@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpActionRequest::getDTI() const {
-    return cpActionRequest::DTI;
+inline cpActionRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpActionRequest::MyDTI cpActionRequest::DTI("cpActionRequest", &::cpComponent::DTI, 200ul, 0u, 0u);
+
+MtObject* cpActionRequest::MyDTI::newInstance() const {
+    return new (16u) cpActionRequest;
 }
 
 void* cpActionRequest::operator new(size_t sz, u32 align) {
@@ -63,12 +67,19 @@ cpActionRequest::cpActionRequest() {
     mSetActionType = RESULT_NONE;
 }
 
-cpActionRequest::~cpActionRequest() {
+void cpActionRequest::resetNoSendFlag() {
+    mRequestActionNoSend = false;
+    mEndActionNoSend = false;
+    mLandActionNoSend = true;
+    mFallActionNoSend = true;
+    mDamageActionNoSend = false;
+    mTouchActionNoSend = false;
+    mShrinkActionNoSend = false;
+    mBlowActionNoSend = false;
+    mSetActionType = RESULT_NONE;
 }
 
-void cpActionRequest::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
+cpActionRequest::~cpActionRequest() {
 }
 
 void cpActionRequest::setup() {
@@ -86,17 +97,6 @@ void cpActionRequest::setup() {
     mpModel->getActionSelectPtr()->callbackGetEndAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionRequest::callbackGetEndAction, "");
     mpModel->getActionSelectPtr()->callbackGetRequestAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionRequest::callbackGetRequestAction, "");
     mpModel->getActionSelectPtr()->callbackGetHighPriorityAction.cDelegateCore<unsigned int, unsigned int (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionRequest::callbackGetHighPriorityAction, "");
-}
-
-void cpActionRequest::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        return;
-    }
-    mpModel = nullptr;
 }
 
 u32 cpActionRequest::callbackGetAutoAction() {
@@ -204,6 +204,22 @@ u32 cpActionRequest::callbackGetHighPriorityAction() {
     }
 }
 
+void cpActionRequest::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
+}
+
+void cpActionRequest::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
+}
+
 void cpActionRequest::clearReqestActionAll() {
     mHighPriorityActionReq = 0xFFFFFFFF;
     mShrinkActionReq = 0xFFFFFFFF;
@@ -223,18 +239,6 @@ void cpActionRequest::clearReqestActionAll() {
     mUparam3 = 0;
     mUparam0 = 0;
     mUparam1 = 0;
-}
-
-void cpActionRequest::resetNoSendFlag() {
-    mRequestActionNoSend = false;
-    mEndActionNoSend = false;
-    mLandActionNoSend = true;
-    mFallActionNoSend = true;
-    mDamageActionNoSend = false;
-    mTouchActionNoSend = false;
-    mShrinkActionNoSend = false;
-    mBlowActionNoSend = false;
-    mSetActionType = RESULT_NONE;
 }
 
 bool cpActionRequest::checkNoSendFlag() {
@@ -282,11 +286,7 @@ bool cpActionRequest::checkNoSendFlag() {
     }
 }
 
-inline cpActionRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpActionRequest::MyDTI cpActionRequest::DTI("cpActionRequest", &::cpComponent::DTI, 200ul, 0u, 0u);
-
-MtObject* cpActionRequest::MyDTI::newInstance() const {
-    return new (16u) cpActionRequest;
+const MtDTI& cpActionRequest::getDTI() const {
+    return cpActionRequest::DTI;
 }
 

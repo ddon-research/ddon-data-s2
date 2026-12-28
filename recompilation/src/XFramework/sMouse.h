@@ -19,6 +19,7 @@ class MtPropertyList;
 class MtUI;
 struct SceMouseData;
 class cBrowserPS4;
+class sInputManager;
 class uGUICredit;
 
 // Declarations
@@ -38,6 +39,7 @@ using u64 = __uint64_t;
 class sMouse : public cSystem
 {
     friend class cBrowserPS4;
+    friend class sInputManager;
     friend class uGUICredit;
 public:
     enum TYPE
@@ -180,8 +182,22 @@ inline s32 sMouse::getAxisZ(sMouse::TYPE type) const {
     return mState[type].az;
 }
 
+inline u32 sMouse::getOn(sMouse::TYPE type) const {
+    // unproven
+    return mState[type].on;
+}
+
 inline MtPoint sMouse::getPosition(sMouse::TYPE type) {
     return mState[type].pos;
+}
+
+inline u32 sMouse::getRelease(sMouse::TYPE type) const {
+    // unproven
+    return mState[type].release;
+}
+
+inline bool sMouse::isSystemIntercepted() {
+    return mIsSystemIntercepted;
 }
 
 inline void* sMouse::operator new(size_t sz, u32 align) {

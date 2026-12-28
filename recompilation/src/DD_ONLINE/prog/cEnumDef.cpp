@@ -9,26 +9,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEnumDef::getDTI() const {
-    return cEnumDef::DTI;
-}
-
 inline cEnumDef::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEnumDef::MyDTI cEnumDef::DTI("cEnumDef", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rEnumDef::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEnumDef::MyDTI rEnumDef::DTI("rEnumDef", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEnumDef::MyDTI::newInstance() const {
     return new (16u) cEnumDef;
 }
 
-const MtDTI& rEnumDef::getDTI() const {
-    return rEnumDef::DTI;
+MtObject* rEnumDef::MyDTI::newInstance() const {
+    return new (16u) rEnumDef;
 }
 
 bool rEnumDef::loadData(MtDataReader& in, cEnumDef* pData) {
     nDDOIO::readData(in, pData->mNameID);
     nDDOIO::readData(in, pData->mValue);
     return true;
+}
+
+const MtDTI& rEnumDef::getDTI() const {
+    return rEnumDef::DTI;
 }
 
 MT_CTSTR rEnumDef::getExt() const {
@@ -39,12 +43,8 @@ u32 rEnumDef::getDataVersion() const {
     return 4;
 }
 
-inline rEnumDef::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEnumDef::MyDTI rEnumDef::DTI("rEnumDef", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEnumDef::MyDTI::newInstance() const {
-    return new (16u) rEnumDef;
+const MtDTI& cEnumDef::getDTI() const {
+    return cEnumDef::DTI;
 }
 
 template cEnumDef* rTbl2<cEnumDef>::getData(unsigned int);

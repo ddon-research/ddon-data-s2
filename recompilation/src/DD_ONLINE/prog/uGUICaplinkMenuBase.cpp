@@ -43,8 +43,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUICaplinkMenuBase::getDTI() const {
-    return uGUICaplinkMenuBase::DTI;
+inline uGUICaplinkMenuBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkMenuBase::MyDTI uGUICaplinkMenuBase::DTI("uGUICaplinkMenuBase", &::uGUIBase::DTI, 2432ul, 0u, 0u);
+
+inline uGUICaplinkMenuBase::cCmdVal::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUICaplinkMenuBase::cCmdVal::MyDTI uGUICaplinkMenuBase::cCmdVal::DTI("uGUICaplinkMenuBase::cCmdVal", &::cUIObject::DTI, 16ul, 0u, 0u);
+
+MtObject* uGUICaplinkMenuBase::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkMenuBase(0u);
+}
+
+MtObject* uGUICaplinkMenuBase::cCmdVal::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkMenuBase::cCmdVal;
 }
 
 uGUICaplinkMenuBase::uGUICaplinkMenuBase(u32 initFlags) : uGUIBase(initFlags | 1u, false), mRnoSubMenu(0u), mCmdSelect(0u), mSubResult(SUB_RESULT_NONE), mSubMenuPos(MtVector3::Zero), mpInstNullPointer(nullptr), mpObjNullPointer(nullptr), mpOwner(nullptr), mpGUITextBox(nullptr), mpGUISystemMsg(nullptr), mpGUIPopCmd(nullptr), mpGUICaplinkProfile(nullptr), mpGUICaplinkMessage(nullptr), mpGUICaplinkFilter(nullptr) {
@@ -522,6 +534,146 @@ void uGUICaplinkMenuBase::updateFriendRequest() {
             break;
         case RNO_NOTICE:
             reqNotice(getGMDMsg(11, 0), mName.ptr(), nullptr);
+            mRnoSubMenu = RNO_NOTICE_WAIT;
+            break;
+        case RNO_NOTICE_WAIT:
+            if (isEndNotice()) {
+                mSubResult = SUB_RESULT_SUCCESS;
+                mRnoSubMenu = RNO_END;
+            }
+            break;
+        default:
+            clearString();
+            returnFlow();
+            break;
+    }
+}
+
+void uGUICaplinkMenuBase::reqMessageDialog(MT_CTSTR title, MT_CTSTR msg, MT_CTSTR text, MT_CTSTR text_analyze, MT_CTSTR decide, MT_CTSTR cancel, bool isInput) {
+    if (mpGUICaplinkMessage != nullptr) {
+        mpGUICaplinkMessage->exitGUI();
+    }
+    mpGUICaplinkMessage = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    mpGUICaplinkMessage = new (16u) uGUICaplinkMessage();
+    if (mpGUICaplinkMessage != nullptr) {
+        MtString temp;
+        if (text != nullptr) {
+            if (text_analyze != nullptr) {
+                temp.format(text, text_analyze);
+            } else {
+                temp = text;
+            }
+        }
+        mpGUICaplinkMessage->setData(title, msg, temp.ptr(), decide != nullptr ? decide : static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 3u), cancel != nullptr ? cancel : static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), isInput);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUICaplinkMessage, getUnitGroup());
+        mpGUICaplinkMessage->setBasePointerPriority(getNextBasePointerPriority(), 0u);
+    }
+}
+
+s32 uGUICaplinkMenuBase::updateMessageDialog() {
+    if (mpGUICaplinkMessage == nullptr) {
+        return 1;
+    }
+    if (mpGUICaplinkMessage->getResult() != RESULT_EXIT) {
+        return -1;
+    }
+    const s32 select = mpGUICaplinkMessage->isDecide();
+    if (select) {
+        MT_CHAR buf[513];
+        cGUIUtility::convSJIStoUTF8(mpGUICaplinkMessage->getMessage(), buf, sizeof(buf));
+        mMessage = buf;
+    }
+    if (mpGUICaplinkMessage != nullptr) {
+        mpGUICaplinkMessage->exitGUI();
+    }
+    mpGUICaplinkMessage = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    return !select;
+}
+
+void uGUICaplinkMenuBase::reqNotice(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1) {
+    if (msg == nullptr) {
+        return;
+    }
+    if ((*msg) == 0) {
+        return;
+    }
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+    }
+    mpGUISystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+    if ((mpGUISystemMsg = new (16u) uGUISystemMsg(0u, 0u, false)) == nullptr) {
+        return;
+    }
+    setSystemMsgText(msg, analyze0, analyze1);
+    sUnit* t1 = sUnit::getInstance();
+    t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+    mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+}
+
+bool uGUICaplinkMenuBase::isEndNotice() {
+    if (mpGUISystemMsg != nullptr && mpGUISystemMsg->getResult() == RESULT_EXIT) {
+        mpGUISystemMsg->exitGUI();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    }
+    return mpGUISystemMsg == nullptr;
+}
+
+void uGUICaplinkMenuBase::initReport(MT_CTSTR unique_id, s32 place) {
+    mUniqueId = unique_id;
+    mVal[0] = place;
+    mRnoSubMenu = 0;
+}
+
+void uGUICaplinkMenuBase::updateReport() {
+    enum {
+        RNO_MESSAGE = 0,
+        RNO_MESSAGE_INPUT = 1,
+        RNO_REQ_WAIT = 2,
+        RNO_NOTICE = 3,
+        RNO_NOTICE_WAIT = 4,
+        RNO_END = 5,
+    };
+    switch (mRnoSubMenu) {
+        case RNO_MESSAGE:
+            mRnoSubMenu = RNO_END;
+            if (mUniqueId.length() == 0) {
+                break;
+            }
+            reqMessageDialog(getGMDMsg(73, 0), "", getGMDMsg(83, 0), "",
+                             static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 3u), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), true);
+            mRnoSubMenu = RNO_MESSAGE_INPUT;
+            break;
+        case RNO_MESSAGE_INPUT:
+            switch (updateMessageDialog()) {
+                case 0:
+                    sCaplinkManager::getInstance()->report(mUniqueId.ptr(), mVal[0], mMessage.ptr());
+                    mRnoSubMenu = RNO_REQ_WAIT;
+                    break;
+                case 1:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        case RNO_REQ_WAIT: {
+            const nCaplink::ReportAns& listener = sCaplinkManager::getInstance()->getReportAns();
+            switch (listener.getStatus()) {
+                case nCaplink::ContextListener::STATUS_FINISH:
+                    mRnoSubMenu = RNO_NOTICE;
+                    break;
+                case nCaplink::ContextListener::STATUS_NONE:
+                case nCaplink::ContextListener::STATUS_ERROR:
+                    mRnoSubMenu = RNO_END;
+                    break;
+            }
+            break;
+        }
+        case RNO_NOTICE:
+            reqNotice(getGMDMsg(84, 0), nullptr, nullptr);
             mRnoSubMenu = RNO_NOTICE_WAIT;
             break;
         case RNO_NOTICE_WAIT:
@@ -1083,72 +1235,6 @@ void uGUICaplinkMenuBase::updateInvite() {
     }
 }
 
-void uGUICaplinkMenuBase::initReport(MT_CTSTR unique_id, s32 place) {
-    mUniqueId = unique_id;
-    mVal[0] = place;
-    mRnoSubMenu = 0;
-}
-
-void uGUICaplinkMenuBase::updateReport() {
-    enum {
-        RNO_MESSAGE = 0,
-        RNO_MESSAGE_INPUT = 1,
-        RNO_REQ_WAIT = 2,
-        RNO_NOTICE = 3,
-        RNO_NOTICE_WAIT = 4,
-        RNO_END = 5,
-    };
-    switch (mRnoSubMenu) {
-        case RNO_MESSAGE:
-            mRnoSubMenu = RNO_END;
-            if (mUniqueId.length() == 0) {
-                break;
-            }
-            reqMessageDialog(getGMDMsg(73, 0), "", getGMDMsg(83, 0), "",
-                             static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 3u), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), true);
-            mRnoSubMenu = RNO_MESSAGE_INPUT;
-            break;
-        case RNO_MESSAGE_INPUT:
-            switch (updateMessageDialog()) {
-                case 0:
-                    sCaplinkManager::getInstance()->report(mUniqueId.ptr(), mVal[0], mMessage.ptr());
-                    mRnoSubMenu = RNO_REQ_WAIT;
-                    break;
-                case 1:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        case RNO_REQ_WAIT: {
-            const nCaplink::ReportAns& listener = sCaplinkManager::getInstance()->getReportAns();
-            switch (listener.getStatus()) {
-                case nCaplink::ContextListener::STATUS_FINISH:
-                    mRnoSubMenu = RNO_NOTICE;
-                    break;
-                case nCaplink::ContextListener::STATUS_NONE:
-                case nCaplink::ContextListener::STATUS_ERROR:
-                    mRnoSubMenu = RNO_END;
-                    break;
-            }
-            break;
-        }
-        case RNO_NOTICE:
-            reqNotice(getGMDMsg(84, 0), nullptr, nullptr);
-            mRnoSubMenu = RNO_NOTICE_WAIT;
-            break;
-        case RNO_NOTICE_WAIT:
-            if (isEndNotice()) {
-                mSubResult = SUB_RESULT_SUCCESS;
-                mRnoSubMenu = RNO_END;
-            }
-            break;
-        default:
-            clearString();
-            returnFlow();
-            break;
-    }
-}
-
 void uGUICaplinkMenuBase::initBeginTalk() {
     mRnoSubMenu = 0;
 }
@@ -1156,6 +1242,13 @@ void uGUICaplinkMenuBase::initBeginTalk() {
 __attribute__((weak)) bool uGUICaplinkMenuBase::updateBeginTalk() {
     DDON_STUB("uGUICaplinkMenuBase::updateBeginTalk")
     return {};
+}
+
+void uGUICaplinkMenuBase::setOwnerChatInfo(s32 id_type, MT_CTSTR id) {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    mpOwner->setChatInfo(id_type, id);
 }
 
 void uGUICaplinkMenuBase::initAddTalk(s32 id_type, MT_CTSTR id) {
@@ -1497,314 +1590,124 @@ void uGUICaplinkMenuBase::initRelease(MT_CTSTR unique_id, MT_CTSTR name) {
 }
 
 bool uGUICaplinkMenuBase::updateRelease() {
-    // Approximate from the ELF
+    enum
+    {
+        RNO_DIALOG = 0,
+        RNO_DIALOG_WAIT = 1,
+        RNO_REQ = 2,
+        RNO_REQ_WAIT = 3,
+        RNO_NOTICE = 4,
+        RNO_NOTICE_WAIT = 5,
+        RNO_END = 6,
+    };
     switch (mRnoSubMenu) {
+    case RNO_DIALOG:
+        mRnoSubMenu = RNO_END;
+        if (mUniqueId.length() == 0) {
+            break;
+        }
+        reqDialog(getGMDMsg(81, 0), mName.ptr(), nullptr, 1);
+        mRnoSubMenu = RNO_DIALOG_WAIT;
+        break;
+    case RNO_DIALOG_WAIT:
+        switch (updateDialog()) {
         case 0:
-        {
-            mRnoSubMenu = 6;
-            if (mUniqueId.value == nullptr) {
-                return true;
-            } else {
-                if (mUniqueId.value->length == 0) {
-                    return true;
-                } else {
-                    reqDialog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 81u), mName.ptr(), static_cast<MT_CTSTR>(nullptr), 1);
-                    mRnoSubMenu = 1;
-                    return true;
-                }
-            }
+            mRnoSubMenu = RNO_REQ;
             break;
-        }
         case 1:
-        {
+            mRnoSubMenu = RNO_END;
+            break;
+        }
+        break;
+    case RNO_REQ:
+        sCaplinkManager::getInstance()->friendRelease(mUniqueId.ptr());
+        mRnoSubMenu = RNO_REQ_WAIT;
+        break;
+    case RNO_REQ_WAIT:
+        switch (sCaplinkManager::getInstance()->mFriendReleaseAns.getStatus()) {
+        case nCaplink::ContextListener::STATUS_FINISH:
+            sCaplinkManager::getInstance()->deleteFriendData(mUniqueId.ptr());
+            mRnoSubMenu = RNO_NOTICE;
+            break;
+        case nCaplink::ContextListener::STATUS_NONE:
+        case nCaplink::ContextListener::STATUS_ERROR:
+            mRnoSubMenu = RNO_END;
+            break;
+        }
+        break;
+    case RNO_NOTICE:
+        reqNotice(getGMDMsg(82, 0), mName.ptr(), nullptr);
+        mRnoSubMenu = RNO_NOTICE_WAIT;
+        break;
+    case RNO_NOTICE_WAIT:
+        if (isEndNotice()) {
+            mSubResult = SUB_RESULT_SUCCESS;
+            mRnoSubMenu = RNO_END;
+        }
+        break;
+    default:
+        clearString();
+        return false;
+    }
+    return true;
+}
+
+void uGUICaplinkMenuBase::reqDialog(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1, s32 def_pos) {
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 2;
+            setSystemMsgText(msg, analyze0, analyze1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(def_pos, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    } else {
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 2;
+            setSystemMsgText(msg, analyze0, analyze1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(def_pos, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    }
+}
+
+s32 uGUICaplinkMenuBase::updateDialog() {
+    if (mpGUISystemMsg != nullptr) {
+        if (mpGUISystemMsg->mResult == RESULT_EXIT) {
+            const s32 select = mpGUISystemMsg->getChoicePos(-1);
             if (mpGUISystemMsg != nullptr) {
-                if (mpGUISystemMsg->mResult != RESULT_EXIT) {
-                    return true;
-                } else {
-                    s32 t0 = mpGUISystemMsg->getChoicePos(-1);
-                    if (mpGUISystemMsg == nullptr) {
-                        mpGUISystemMsg = nullptr;
-                        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-                        if (t0 != 1) {
-                            if (t0 != 0) {
-                                return true;
-                            } else {
-                                mRnoSubMenu = 2;
-                                return true;
-                            }
-                        } else {
-                            mRnoSubMenu = 6;
-                            return true;
-                        }
-                    } else {
-                        mpGUISystemMsg->mEndType = 0;
-                        mpGUISystemMsg->end();
-                        mpGUISystemMsg = nullptr;
-                        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-                        if (t0 != 1) {
-                            if (t0 != 0) {
-                                return true;
-                            } else {
-                                mRnoSubMenu = 2;
-                                return true;
-                            }
-                        } else {
-                            mRnoSubMenu = 6;
-                            return true;
-                        }
-                    }
-                }
-            } else {
-                mRnoSubMenu = 6;
-                return true;
+                mpGUISystemMsg->mEndType = 0;
+                mpGUISystemMsg->end();
             }
-            break;
+            mpGUISystemMsg = nullptr;
+            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+            return select;
+        } else {
+            return -1;
         }
-        case 2:
-        {
-            sCaplinkManager::getInstance()->friendRelease(mUniqueId.ptr());
-            mRnoSubMenu = 3;
-            return true;
-        }
-        case 3:
-        {
-            if (sCaplinkManager::getInstance()->mFriendReleaseAns.getStatus() != 0) {
-                if (sCaplinkManager::getInstance()->mFriendReleaseAns.getStatus() != 3) {
-                    if (sCaplinkManager::getInstance()->mFriendReleaseAns.getStatus() != 2) {
-                        return true;
-                    } else {
-                        sCaplinkManager::getInstance()->deleteFriendData(mUniqueId.ptr());
-                        mRnoSubMenu = 4;
-                        return true;
-                    }
-                } else {
-                    mRnoSubMenu = 6;
-                    return true;
-                }
-            } else {
-                mRnoSubMenu = 6;
-                return true;
-            }
-            break;
-        }
-        case 4:
-        {
-            reqNotice(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 82u), mName.ptr(), static_cast<MT_CTSTR>(nullptr));
-            mRnoSubMenu = 5;
-            return true;
-        }
-        case 5:
-        {
-            if (mpGUISystemMsg != nullptr) {
-                if (mpGUISystemMsg->mResult != RESULT_EXIT) {
-                    return true;
-                } else {
-                    mpGUISystemMsg->mEndType = 0;
-                    mpGUISystemMsg->end();
-                    mpGUISystemMsg = nullptr;
-                    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-                    if (mpGUISystemMsg != nullptr) {
-                        return true;
-                    } else {
-                        mSubResult = 1;
-                        mRnoSubMenu = 6;
-                        return true;
-                    }
-                }
-            } else {
-                mSubResult = 1;
-                mRnoSubMenu = 6;
-                return true;
-            }
-            break;
-        }
-        default:
-        {
-            if (mUniqueId.value == nullptr) {
-                mUniqueId.value = nullptr;
-                if (mName.value == nullptr) {
-                    mName.value = nullptr;
-                    if (mMessage.value == nullptr) {
-                        mMessage.value = nullptr;
-                        return false;
-                    } else {
-                        if (sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) != 1) {
-                            mMessage.value = nullptr;
-                            mMessage.value = nullptr;
-                            return false;
-                        } else {
-                            (MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-                            mMessage.value = nullptr;
-                            mMessage.value = nullptr;
-                            return false;
-                        }
-                    }
-                } else {
-                    if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) != 1) {
-                        mName.value = nullptr;
-                        mName.value = nullptr;
-                        if (mMessage.value == nullptr) {
-                            mMessage.value = nullptr;
-                            return false;
-                        } else {
-                            if (sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) != 1) {
-                                mMessage.value = nullptr;
-                                mMessage.value = nullptr;
-                                return false;
-                            } else {
-                                (MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-                                mMessage.value = nullptr;
-                                mMessage.value = nullptr;
-                                return false;
-                            }
-                        }
-                    } else {
-                        (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
-                        mName.value = nullptr;
-                        mName.value = nullptr;
-                        if (mMessage.value == nullptr) {
-                            mMessage.value = nullptr;
-                            return false;
-                        } else {
-                            if (sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) != 1) {
-                                mMessage.value = nullptr;
-                                mMessage.value = nullptr;
-                                return false;
-                            } else {
-                                (MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-                                mMessage.value = nullptr;
-                                mMessage.value = nullptr;
-                                return false;
-                            }
-                        }
-                    }
-                }
-            } else {
-                if (sceAtomicAdd32Relaxed(&mUniqueId.value->ref, -1) != 1) {
-                    mUniqueId.value = nullptr;
-                    mUniqueId.value = nullptr;
-                    if (mName.value == nullptr) {
-                        mName.value = nullptr;
-                        if (mMessage.value == nullptr) {
-                            mMessage.value = nullptr;
-                            return false;
-                        } else {
-                            if (sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) != 1) {
-                                mMessage.value = nullptr;
-                                mMessage.value = nullptr;
-                                return false;
-                            } else {
-                                (MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-                                mMessage.value = nullptr;
-                                mMessage.value = nullptr;
-                                return false;
-                            }
-                        }
-                    } else {
-                        if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) != 1) {
-                            mName.value = nullptr;
-                            mName.value = nullptr;
-                            if (mMessage.value == nullptr) {
-                                mMessage.value = nullptr;
-                                return false;
-                            } else {
-                                if (sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) != 1) {
-                                    mMessage.value = nullptr;
-                                    mMessage.value = nullptr;
-                                    return false;
-                                } else {
-                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-                                    mMessage.value = nullptr;
-                                    mMessage.value = nullptr;
-                                    return false;
-                                }
-                            }
-                        } else {
-                            (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
-                            mName.value = nullptr;
-                            mName.value = nullptr;
-                            if (mMessage.value == nullptr) {
-                                mMessage.value = nullptr;
-                                return false;
-                            } else {
-                                if (sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) != 1) {
-                                    mMessage.value = nullptr;
-                                    mMessage.value = nullptr;
-                                    return false;
-                                } else {
-                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-                                    mMessage.value = nullptr;
-                                    mMessage.value = nullptr;
-                                    return false;
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    (MtString::mpAllocator)->memFree(static_cast<void*>(mUniqueId.value));
-                    mUniqueId.value = nullptr;
-                    mUniqueId.value = nullptr;
-                    if (mName.value == nullptr) {
-                        mName.value = nullptr;
-                        if (mMessage.value == nullptr) {
-                            mMessage.value = nullptr;
-                            return false;
-                        } else {
-                            if (sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) != 1) {
-                                mMessage.value = nullptr;
-                                mMessage.value = nullptr;
-                                return false;
-                            } else {
-                                (MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-                                mMessage.value = nullptr;
-                                mMessage.value = nullptr;
-                                return false;
-                            }
-                        }
-                    } else {
-                        if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) != 1) {
-                            mName.value = nullptr;
-                            mName.value = nullptr;
-                            if (mMessage.value == nullptr) {
-                                mMessage.value = nullptr;
-                                return false;
-                            } else {
-                                if (sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) != 1) {
-                                    mMessage.value = nullptr;
-                                    mMessage.value = nullptr;
-                                    return false;
-                                } else {
-                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-                                    mMessage.value = nullptr;
-                                    mMessage.value = nullptr;
-                                    return false;
-                                }
-                            }
-                        } else {
-                            (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
-                            mName.value = nullptr;
-                            mName.value = nullptr;
-                            if (mMessage.value == nullptr) {
-                                mMessage.value = nullptr;
-                                return false;
-                            } else {
-                                if (sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) != 1) {
-                                    mMessage.value = nullptr;
-                                    mMessage.value = nullptr;
-                                    return false;
-                                } else {
-                                    (MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
-                                    mMessage.value = nullptr;
-                                    mMessage.value = nullptr;
-                                    return false;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            break;
-        }
+    } else {
+        return 1;
     }
 }
 
@@ -3106,28 +3009,6 @@ bool uGUICaplinkMenuBase::updateDelete() {
     return true;
 }
 
-void uGUICaplinkMenuBase::reqNotice(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1) {
-    if (msg == nullptr) {
-        return;
-    }
-    if ((*msg) == 0) {
-        return;
-    }
-    if (mpGUISystemMsg != nullptr) {
-        mpGUISystemMsg->mEndType = 0;
-        mpGUISystemMsg->end();
-    }
-    mpGUISystemMsg = nullptr;
-    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-    if ((mpGUISystemMsg = new (16u) uGUISystemMsg(0u, 0u, false)) == nullptr) {
-        return;
-    }
-    setSystemMsgText(msg, analyze0, analyze1);
-    sUnit* t1 = sUnit::getInstance();
-    t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
-    mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-}
-
 void uGUICaplinkMenuBase::setSystemMsgText(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1) {
     if (mpGUISystemMsg == nullptr) {
         return;
@@ -3145,84 +3026,6 @@ void uGUICaplinkMenuBase::setSystemMsgText(MT_CTSTR msg, MT_CTSTR analyze0, MT_C
     } else {
         mpGUISystemMsg->setText(msg, -1);
     }
-}
-
-bool uGUICaplinkMenuBase::isEndNotice() {
-    if (mpGUISystemMsg != nullptr && mpGUISystemMsg->getResult() == RESULT_EXIT) {
-        mpGUISystemMsg->exitGUI();
-        mpGUISystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
-    }
-    return mpGUISystemMsg == nullptr;
-}
-
-void uGUICaplinkMenuBase::reqDialog(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1, s32 def_pos) {
-    if (mpGUISystemMsg != nullptr) {
-        mpGUISystemMsg->mEndType = 0;
-        mpGUISystemMsg->end();
-        mpGUISystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
-        if ((mpGUISystemMsg = t0) != nullptr) {
-            t0->mMode = 2;
-            setSystemMsgText(msg, analyze0, analyze1);
-            uGUISystemMsg* t1 = mpGUISystemMsg;
-            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
-            uGUISystemMsg* t2 = mpGUISystemMsg;
-            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
-            mpGUISystemMsg->setDefaultChoicePos(def_pos, -1);
-            mpGUISystemMsg->setCancelChoicePos(1, -1);
-            sUnit* t3 = sUnit::getInstance();
-            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
-            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-        }
-    } else {
-        mpGUISystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
-        if ((mpGUISystemMsg = t0) != nullptr) {
-            t0->mMode = 2;
-            setSystemMsgText(msg, analyze0, analyze1);
-            uGUISystemMsg* t1 = mpGUISystemMsg;
-            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
-            uGUISystemMsg* t2 = mpGUISystemMsg;
-            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
-            mpGUISystemMsg->setDefaultChoicePos(def_pos, -1);
-            mpGUISystemMsg->setCancelChoicePos(1, -1);
-            sUnit* t3 = sUnit::getInstance();
-            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
-            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
-        }
-    }
-}
-
-s32 uGUICaplinkMenuBase::updateDialog() {
-    if (mpGUISystemMsg != nullptr) {
-        if (mpGUISystemMsg->mResult == RESULT_EXIT) {
-            const s32 select = mpGUISystemMsg->getChoicePos(-1);
-            if (mpGUISystemMsg != nullptr) {
-                mpGUISystemMsg->mEndType = 0;
-                mpGUISystemMsg->end();
-            }
-            mpGUISystemMsg = nullptr;
-            static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
-            return select;
-        } else {
-            return -1;
-        }
-    } else {
-        return 1;
-    }
-}
-
-__attribute__((weak)) void uGUICaplinkMenuBase::reqMessageDialog(MT_CTSTR title, MT_CTSTR msg, MT_CTSTR text, MT_CTSTR text_analyze, MT_CTSTR decide, MT_CTSTR cancel, bool isInput) {
-    DDON_STUB("uGUICaplinkMenuBase::reqMessageDialog")
-    /* stub */
-}
-
-__attribute__((weak)) s32 uGUICaplinkMenuBase::updateMessageDialog() {
-    DDON_STUB("uGUICaplinkMenuBase::updateMessageDialog")
-    return {};
 }
 
 void uGUICaplinkMenuBase::createSubMenu() {
@@ -3249,46 +3052,6 @@ void uGUICaplinkMenuBase::addSubMenu(MT_CTSTR pMsg, bool isEnable, u32 index) {
     }
 }
 
-bool uGUICaplinkMenuBase::isEndSubMenu() {
-    // Approximate from the ELF
-    unsigned int v3_3;
-    if (mpGUIPopCmd != nullptr) {
-        v3_3 = 0;
-    } else {
-        unsigned int v2_3;
-        if (mCmdVal.mLength == 0) {
-            v2_3 = 0;
-        } else {
-            u32 v0_0 = mCmdVal.mLength;
-            unsigned int i0_3 = 0;
-            u32 v1_0;
-            for (;;) {
-                if (mCmdVal.mpArray[i0_3] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    delete mCmdVal.mpArray[i0_3];
-                    v1_0 = mCmdVal.mLength;
-                }
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                } else {
-                    v2_3 = i0_3 + 1u;
-                    break;
-                }
-            }
-        }
-        if (mCmdVal.mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mCmdVal.mpArray));
-        }
-        mCmdVal.mpArray = nullptr;
-        mCmdVal.mBufsiz = 0;
-        mCmdVal.mLength = 0;
-        v3_3 = (v2_3 & 0xFFFFFF00u) | 1u;
-    }
-    return static_cast<bool>(static_cast<unsigned char>(v3_3));
-}
-
 u32 uGUICaplinkMenuBase::callbackCmd(MtObject* pCaller, MtObject* pVal) {
     if (pVal != nullptr) {
         const MtDTI& t0 = pVal->getDTI();
@@ -3309,11 +3072,20 @@ u32 uGUICaplinkMenuBase::callbackCmd(MtObject* pCaller, MtObject* pVal) {
     return 0;
 }
 
-void uGUICaplinkMenuBase::setOwnerChatInfo(s32 id_type, MT_CTSTR id) {
-    if (mpOwner == nullptr) {
-        return;
+bool uGUICaplinkMenuBase::isEndSubMenu() {
+    if (mpGUIPopCmd != nullptr) {
+        return false;
     }
-    mpOwner->setChatInfo(id_type, id);
+    mCmdVal.deleteAll(true);
+    return true;
+}
+
+const MtDTI& uGUICaplinkMenuBase::getDTI() const {
+    return uGUICaplinkMenuBase::DTI;
+}
+
+const MtDTI& uGUICaplinkMenuBase::cCmdVal::getDTI() const {
+    return uGUICaplinkMenuBase::cCmdVal::DTI;
 }
 
 void uGUICaplinkMenuBase::callPointer() {
@@ -3331,26 +3103,6 @@ void uGUICaplinkMenuBase::callPointer() {
             static_cast<sGUIExt*>(t2)->setPointerPosReq(static_cast<uGUIBase*>(this), frame72, t3, static_cast<sGUIExt*>(sGUI::getInstance())->getPrioGrpFromIssueIdx(mPrioIssueIdx), static_cast<const MtVector2*>(nullptr));
         }
     }
-}
-
-inline uGUICaplinkMenuBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkMenuBase::MyDTI uGUICaplinkMenuBase::DTI("uGUICaplinkMenuBase", &::uGUIBase::DTI, 2432ul, 0u, 0u);
-
-MtObject* uGUICaplinkMenuBase::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkMenuBase(0u);
-}
-
-const MtDTI& uGUICaplinkMenuBase::cCmdVal::getDTI() const {
-    return uGUICaplinkMenuBase::cCmdVal::DTI;
-}
-
-inline uGUICaplinkMenuBase::cCmdVal::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUICaplinkMenuBase::cCmdVal::MyDTI uGUICaplinkMenuBase::cCmdVal::DTI("uGUICaplinkMenuBase::cCmdVal", &::cUIObject::DTI, 16ul, 0u, 0u);
-
-MtObject* uGUICaplinkMenuBase::cCmdVal::MyDTI::newInstance() const {
-    return new (16u) uGUICaplinkMenuBase::cCmdVal;
 }
 
 template MtTypedArray<uGUICaplinkMenuBase::cCmdVal>::~MtTypedArray();

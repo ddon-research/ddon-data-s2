@@ -20,76 +20,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuakeParam::getDTI() const {
-    return cQuakeParam::DTI;
-}
-
-cQuakeParam::~cQuakeParam() {
-}
-
-MtUI* cQuakeParam::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void cQuakeParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeadTime", &mHeadTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMainTime", &mMainTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTailTime", &mTailTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMagnitude", &mMagnitude, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRadius", &mRadius, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpread", &mSpread, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDamping", &mDamping, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPeriod", &mPeriod, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRoll", &mRoll, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBalance", &mBalance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mbAsync", &mbAsync, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCamera1QuakeTime", &mCamera1QuakeTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTarget1QuakeTime", &mTarget1QuakeTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRoll1QuakeTime", &mRoll1QuakeTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRandDrop", &mRandDrop, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeadCurve", &mHeadCurve, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTailCurve", &mTailCurve, 0u, 0u);
-}
-
-void cQuakeParam::createPropertyTool(MtPropertyList& s) {
-    createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "Start", reinterpret_cast<MT_MFUNC32>(&::cQuakeParam::QuakeStart), 0u, 15u);
-    s << MtProperty(static_cast<MtObject*>(this), "Cancel", reinterpret_cast<MT_MFUNC32>(&::cQuakeParam::QuakeCancel), 0u, 15u);
-}
-
-void cQuakeParam::QuakeStart(uintptr task) const {
-    uCameraGame* t0 = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
-    if (t0 == nullptr) {
-        return;
-    }
-    t0->mQuake.set(task, mHeadTime, mMainTime, mTailTime, mMagnitude, mPos, mRadius, mSpread, mDamping, mPeriod, mCamera1QuakeTime, mTarget1QuakeTime, mRoll1QuakeTime, mRandDrop, static_cast<cCameraQuake::EASE_TYPE>(mHeadCurve), static_cast<cCameraQuake::EASE_TYPE>(mTailCurve), mRoll, mBalance, mbAsync);
-}
-
-void cQuakeParam::QuakeStartPos(uintptr task, const MtVector3& pos) const {
-    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
-    if (pCam == nullptr) {
-        return;
-    }
-    pCam->mQuake.set(task, mHeadTime, mMainTime, mTailTime, mMagnitude, pos, mRadius, mSpread, mDamping, mPeriod, mCamera1QuakeTime, mTarget1QuakeTime, mRoll1QuakeTime, mRandDrop, static_cast<cCameraQuake::EASE_TYPE>(mHeadCurve), static_cast<cCameraQuake::EASE_TYPE>(mTailCurve), mRoll, mBalance, mbAsync);
-}
-
-void cQuakeParam::QuakeCancel(uintptr task) const {
-    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
-    if (pCam == nullptr) {
-        return;
-    }
-    pCam->mQuake.del(task, false);
-}
-
-MtObject* cQuakeParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) cQuakeParam;
-}
-
-const MtDTI& rCameraQuakeList::getDTI() const {
-    return rCameraQuakeList::DTI;
+MtObject* rCameraQuakeList::MyDTI::newInstance() const {
+    return new (16u) rCameraQuakeList;
 }
 
 rCameraQuakeList::~rCameraQuakeList() {
@@ -138,12 +70,79 @@ bool rCameraQuakeList::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rCameraQuakeList::DTI));
 }
 
+MtObject* cQuakeParam::MyDTI::newInstance() const {
+    return new (16u) cQuakeParam;
+}
+
+cQuakeParam::~cQuakeParam() {
+}
+
+void cQuakeParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeadTime", &mHeadTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMainTime", &mMainTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTailTime", &mTailTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMagnitude", &mMagnitude, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRadius", &mRadius, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpread", &mSpread, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDamping", &mDamping, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPeriod", &mPeriod, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRoll", &mRoll, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBalance", &mBalance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mbAsync", &mbAsync, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCamera1QuakeTime", &mCamera1QuakeTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTarget1QuakeTime", &mTarget1QuakeTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRoll1QuakeTime", &mRoll1QuakeTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRandDrop", &mRandDrop, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeadCurve", &mHeadCurve, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTailCurve", &mTailCurve, 0u, 0u);
+}
+
+void cQuakeParam::createPropertyTool(MtPropertyList& s) {
+    createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "Start", reinterpret_cast<MT_MFUNC32>(&::cQuakeParam::QuakeStart), 0u, 15u);
+    s << MtProperty(static_cast<MtObject*>(this), "Cancel", reinterpret_cast<MT_MFUNC32>(&::cQuakeParam::QuakeCancel), 0u, 15u);
+}
+
+void cQuakeParam::QuakeStart(uintptr task) const {
+    uCameraGame* t0 = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->mQuake.set(task, mHeadTime, mMainTime, mTailTime, mMagnitude, mPos, mRadius, mSpread, mDamping, mPeriod, mCamera1QuakeTime, mTarget1QuakeTime, mRoll1QuakeTime, mRandDrop, static_cast<cCameraQuake::EASE_TYPE>(mHeadCurve), static_cast<cCameraQuake::EASE_TYPE>(mTailCurve), mRoll, mBalance, mbAsync);
+}
+
+void cQuakeParam::QuakeCancel(uintptr task) const {
+    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+    if (pCam == nullptr) {
+        return;
+    }
+    pCam->mQuake.del(task, false);
+}
+
+MtUI* cQuakeParam::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void cQuakeParam::QuakeStartPos(uintptr task, const MtVector3& pos) const {
+    uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
+    if (pCam == nullptr) {
+        return;
+    }
+    pCam->mQuake.set(task, mHeadTime, mMainTime, mTailTime, mMagnitude, pos, mRadius, mSpread, mDamping, mPeriod, mCamera1QuakeTime, mTarget1QuakeTime, mRoll1QuakeTime, mRandDrop, static_cast<cCameraQuake::EASE_TYPE>(mHeadCurve), static_cast<cCameraQuake::EASE_TYPE>(mTailCurve), mRoll, mBalance, mbAsync);
+}
+
+const MtDTI& rCameraQuakeList::getDTI() const {
+    return rCameraQuakeList::DTI;
+}
+
 MT_CTSTR rCameraQuakeList::getExt() const {
     return "cql";
 }
 
-MtObject* rCameraQuakeList::MyDTI::newInstance() const {
-    return new (16u) rCameraQuakeList;
+const MtDTI& cQuakeParam::getDTI() const {
+    return cQuakeParam::DTI;
 }
 
 inline rCameraQuakeList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

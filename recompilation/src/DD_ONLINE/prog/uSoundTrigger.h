@@ -204,6 +204,7 @@ namespace nSoundTrigger {
 namespace nSoundTrigger {
     class cCurveSetContents : public nSoundTrigger::cCategory
     {
+        friend class ::cSoundTriggerLayoutInfo;
     public:
         class MyDTI;
     public:
@@ -248,6 +249,7 @@ namespace nSoundTrigger {
 namespace nSoundTrigger {
     class cDirectionalSetContents : public nSoundTrigger::cCategory
     {
+        friend class ::cSoundTriggerLayoutInfo;
     public:
         class MyDTI;
     public:
@@ -292,6 +294,7 @@ namespace nSoundTrigger {
 namespace nSoundTrigger {
     class cEQContents : public nSoundTrigger::cCategory
     {
+        friend class ::cSoundTriggerLayoutInfo;
     public:
         class MyDTI;
     public:
@@ -348,6 +351,7 @@ namespace nSoundTrigger {
 namespace nSoundTrigger {
     class cFreeWorkContents : public nSoundTrigger::cCategory
     {
+        friend class ::cSoundTriggerLayoutInfo;
     public:
         class MyDTI;
     public:
@@ -394,6 +398,7 @@ namespace nSoundTrigger {
 namespace nSoundTrigger {
     class cPlaySeqSeContents : public nSoundTrigger::cCategory
     {
+        friend class ::cSoundTriggerLayoutInfo;
     public:
         class MyDTI;
     public:
@@ -438,6 +443,7 @@ namespace nSoundTrigger {
 namespace nSoundTrigger {
     class cReverbContents : public nSoundTrigger::cCategory
     {
+        friend class ::cSoundTriggerLayoutInfo;
     public:
         class MyDTI;
     public:
@@ -500,6 +506,7 @@ namespace nSoundTrigger {
 namespace nSoundTrigger {
     class cSeContents : public nSoundTrigger::cCategory
     {
+        friend class ::cSoundTriggerLayoutInfo;
     public:
         class MyDTI;
     public:
@@ -594,6 +601,7 @@ namespace nSoundTrigger {
 namespace nSoundTrigger {
     class cStreamContents : public nSoundTrigger::cCategory
     {
+        friend class ::cSoundTriggerLayoutInfo;
     public:
         class MyDTI;
     public:
@@ -644,6 +652,7 @@ namespace nSoundTrigger {
 namespace nSoundTrigger {
     class cSubMixerContents : public nSoundTrigger::cCategory
     {
+        friend class ::cSoundTriggerLayoutInfo;
     public:
         class MyDTI;
     public:
@@ -909,6 +918,19 @@ inline uSoundTrigger::cTriggerGroupManager::cTriggerGroupManager() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cZoneContents.h"
+#include "sPlayerManager.h"
+#include "../../XFramework/sSound.h"
+#include "sSoundExt.h"
+#include "uPlayer.h"
+#include "uSoundSequenceSe.h"
+
+inline uSoundSequenceSe* cSoundTriggerLayoutInfo::getSequenceSeUnit(cSoundTriggerLayoutInfo::SEQSE_TYPE type) {
+    return mpUSequenceSe[type];
+}
+
+inline void cSoundTriggerLayoutInfo::setSequenceSeUnit(uSoundSequenceSe* pUnit, cSoundTriggerLayoutInfo::SEQSE_TYPE type) {
+    mpUSequenceSe[type] = pUnit;
+}
 
 inline u32 nSoundTrigger::cBaseContents::getOption() const {
     return mOption;
@@ -920,6 +942,14 @@ inline nSoundTrigger::cCurveSetContents::cCurveSetContents() {
     mpCurveSetA = nullptr;
 }
 
+inline rSoundCurveSet* nSoundTrigger::cCurveSetContents::getCurveSetResourceA() const {
+    return mpCurveSetA;
+}
+
+inline rSoundCurveSet* nSoundTrigger::cCurveSetContents::getCurveSetResourceB() const {
+    return mpCurveSetB;
+}
+
 inline void* nSoundTrigger::cCurveSetContents::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cCurveSetContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cCurveSetContents::DTI.::MtDTI::getID());
 }
@@ -928,6 +958,14 @@ inline nSoundTrigger::cDirectionalSetContents::cDirectionalSetContents() {
     cZoneContents::setContentsName("DirectionalSet");
     mpDirectionalSetB = nullptr;
     mpDirectionalSetA = nullptr;
+}
+
+inline rSoundDirectionalSet* nSoundTrigger::cDirectionalSetContents::getDirectionalSetResourceA() const {
+    return mpDirectionalSetA;
+}
+
+inline rSoundDirectionalSet* nSoundTrigger::cDirectionalSetContents::getDirectionalSetResourceB() const {
+    return mpDirectionalSetB;
 }
 
 inline void* nSoundTrigger::cDirectionalSetContents::operator new(size_t sz, u32 align) {
@@ -944,8 +982,40 @@ inline nSoundTrigger::cEQContents::cEQContents() {
     mpEQA = nullptr;
 }
 
+inline u32 nSoundTrigger::cEQContents::getEQIdA() const {
+    return mEQIdA;
+}
+
+inline u32 nSoundTrigger::cEQContents::getEQIdB() const {
+    return mEQIdB;
+}
+
+inline rSoundEQ* nSoundTrigger::cEQContents::getEQResourceA() const {
+    return mpEQA;
+}
+
+inline rSoundEQ* nSoundTrigger::cEQContents::getEQResourceB() const {
+    return mpEQB;
+}
+
+inline u32 nSoundTrigger::cEQContents::getFadeTimeA() const {
+    return mFadeTimeA;
+}
+
+inline u32 nSoundTrigger::cEQContents::getFadeTimeB() const {
+    return mFadeTimeB;
+}
+
 inline void* nSoundTrigger::cEQContents::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cEQContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cEQContents::DTI.::MtDTI::getID());
+}
+
+inline s32 nSoundTrigger::cFreeWorkContents::getFreeWorkA(u32 TargetIndex) const {
+    return mFreeWorkA[TargetIndex];
+}
+
+inline s32 nSoundTrigger::cFreeWorkContents::getFreeWorkB(u32 TargetIndex) const {
+    return mFreeWorkB[TargetIndex];
 }
 
 inline nSoundTrigger::cPlaySeqSeContents::cPlaySeqSeContents() {
@@ -954,8 +1024,64 @@ inline nSoundTrigger::cPlaySeqSeContents::cPlaySeqSeContents() {
     mpSequenceSeA = nullptr;
 }
 
+inline rSoundSequenceSe* nSoundTrigger::cPlaySeqSeContents::getSequenceSeResourceA() const {
+    return mpSequenceSeA;
+}
+
+inline rSoundSequenceSe* nSoundTrigger::cPlaySeqSeContents::getSequenceSeResourceB() const {
+    return mpSequenceSeB;
+}
+
 inline void* nSoundTrigger::cPlaySeqSeContents::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cPlaySeqSeContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cPlaySeqSeContents::DTI.::MtDTI::getID());
+}
+
+inline u32 nSoundTrigger::cReverbContents::getEffectNoA() const {
+    return mEffectNoA;
+}
+
+inline u32 nSoundTrigger::cReverbContents::getEffectNoB() const {
+    return mEffectNoB;
+}
+
+inline u32 nSoundTrigger::cReverbContents::getFadeTimeA() const {
+    return mFadeTimeA;
+}
+
+inline u32 nSoundTrigger::cReverbContents::getFadeTimeB() const {
+    return mFadeTimeB;
+}
+
+inline u32 nSoundTrigger::cReverbContents::getReverbIdA() const {
+    return mReverbIdA;
+}
+
+inline u32 nSoundTrigger::cReverbContents::getReverbIdB() const {
+    return mReverbIdB;
+}
+
+inline rSoundReverb* nSoundTrigger::cReverbContents::getRevervbResourceA() const {
+    return mpReverbA;
+}
+
+inline rSoundReverb* nSoundTrigger::cReverbContents::getRevervbResourceB() const {
+    return mpReverbB;
+}
+
+inline u32 nSoundTrigger::cSeContents::getRequestNoA() const {
+    return mRequestNoA;
+}
+
+inline u32 nSoundTrigger::cSeContents::getRequestNoB() const {
+    return mRequestNoB;
+}
+
+inline rSoundRequest* nSoundTrigger::cSeContents::getRequestResourceA() const {
+    return mpRequestA;
+}
+
+inline rSoundRequest* nSoundTrigger::cSeContents::getRequestResourceB() const {
+    return mpRequestB;
 }
 
 inline nSoundTrigger::cStopSeqSeContents::cStopSeqSeContents() {
@@ -970,8 +1096,28 @@ inline nSoundTrigger::cStopSeqSeContents::cStopSeqSeContents() {
     mStopGroupId[0][3] = -1;
 }
 
+inline s16 nSoundTrigger::cStopSeqSeContents::getStopGroupId(nSoundTrigger::ARRAY_TYPE type, u32 TargetIndex) const {
+    return mStopGroupId[type][TargetIndex];
+}
+
 inline void* nSoundTrigger::cStopSeqSeContents::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cStopSeqSeContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cStopSeqSeContents::DTI.::MtDTI::getID());
+}
+
+inline u32 nSoundTrigger::cStreamContents::getStreamRequestNoA() const {
+    return mStreamRequestNoA;
+}
+
+inline u32 nSoundTrigger::cStreamContents::getStreamRequestNoB() const {
+    return mStreamRequestNoB;
+}
+
+inline rSoundStreamRequest* nSoundTrigger::cStreamContents::getStreamRequestResourceA() const {
+    return mpStreamRequestA;
+}
+
+inline rSoundStreamRequest* nSoundTrigger::cStreamContents::getStreamRequestResourceB() const {
+    return mpStreamRequestB;
 }
 
 inline nSoundTrigger::cSubMixerContents::cSubMixerContents() {
@@ -984,6 +1130,87 @@ inline nSoundTrigger::cSubMixerContents::cSubMixerContents() {
 
 inline void* nSoundTrigger::cSubMixerContents::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nSoundTrigger::cSubMixerContents::DTI)->memAlloc(sz, align, ::nSoundTrigger::cSubMixerContents::DTI.::MtDTI::getID());
+}
+
+inline void uSoundTrigger::playSequenceSe(cSoundTriggerLayoutInfo* pLayoutInfo, rSoundSequenceSe* pSequenceSe, cSoundTriggerLayoutInfo::SEQSE_TYPE seqType) {
+    uSoundSequenceSe* pUnit = pLayoutInfo->getSequenceSeUnit(seqType);
+    if (!pUnit) {
+        pUnit = new (16u) uSoundSequenceSe;
+        pLayoutInfo->setSequenceSeUnit(pUnit, seqType);
+        sUnit::getInstance()->addBottom(LINE_16, pUnit, static_cast<u64>(0));
+    }
+    if (pUnit) {
+        pUnit->setSequenceSe(pSequenceSe);
+        pUnit->setSeqState(uSoundSequenceSe::STATE_PLAY);
+        pUnit->setRequestMode(uSoundSequenceSe::MODE_JOINT_ATTACH);
+        pUnit->setTgtModel(nullptr);
+        pUnit->setJointNo(255);
+    }
+}
+
+inline void uSoundTrigger::requestSe(rSoundRequest* pRequest, u32 reqNo) {
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(pRequest, reqNo, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+}
+
+inline void uSoundTrigger::setDirectionalSet(rSoundDirectionalSet* pDirectionalSet) {
+    sSound::getInstance()->setSoundDirectionalSet(pDirectionalSet);
+}
+
+inline void uSoundTrigger::setEQ(rSoundEQ* pEQ, u32 eqId, u32 fadeTime) {
+    sSound::getInstance()->setEQ(pEQ); sSound::getInstance()->setEQId(eqId, fadeTime);
+}
+
+inline void uSoundTrigger::setReverb(rSoundReverb* pReverb, u32 resId, u32 effectNo, u32 fadeTime) {
+    sSound::getInstance()->setReverb(pReverb); sSound::getInstance()->setReverbId(resId, effectNo, fadeTime);
+}
+
+inline void uSoundTrigger::setSoundCurveSet(rSoundCurveSet* pCurveSet) {
+    sSound::getInstance()->setSoundCurveSet(pCurveSet);
+}
+
+inline void uSoundTrigger::setZoneListener() {
+    cSoundZoneListener* pListener = getZoneListener();
+    if (pListener) {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer) {
+            pListener->setMyPos(pPlayer->getPos());
+        }
+    }
+}
+
+inline void uSoundTrigger::stopSequenceSe(cSoundTriggerLayoutInfo* pLayoutInfo) {
+    if (pLayoutInfo == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < cSoundTriggerLayoutInfo::SEQSE_NUM; i++) {
+        uSoundSequenceSe* pUnit = pLayoutInfo->getSequenceSeUnit(static_cast<cSoundTriggerLayoutInfo::SEQSE_TYPE>(i));
+        if (pUnit != nullptr) {
+            pUnit->setSeqState(uSoundSequenceSe::STATE_STOP);
+        }
+    }
+}
+
+inline void uSoundTrigger::updatePanel() {
+    cZoneLayout* pZone = getZoneLayout();
+    if (!pZone) {
+        return;
+    }
+    if (!mpParentModel) {
+        return;
+    }
+    const u32 layoutNum = pZone->getLayoutElementNum();
+    for (u32 i = 0; i < layoutNum; i++) {
+        nZone::cLayoutElement* pLayout = pZone->getLayoutElement(i);
+        if (!pLayout) {
+            continue;
+        }
+        nZone::ShapeInfoBase* pShape = pLayout->getShapeInfo();
+        if (!pShape || pShape->getShapeType() != nZone::ShapeInfoBase::SHAPE_TYPE_PANEL) {
+            continue;
+        }
+        cSoundTriggerLayoutInfo* pLayoutInfo = static_cast<cSoundTriggerLayoutInfo*>(pLayout->getExtendObj());
+        pLayoutInfo->calcPanelNormal(static_cast<nZone::ShapeInfoPanel*>(pShape));
+    }
 }
 
 inline void* cSoundTriggerLayoutInfo::operator new(size_t sz, u32 align) {

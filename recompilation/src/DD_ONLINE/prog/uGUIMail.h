@@ -458,6 +458,11 @@ inline void uGUIMail::setListInfoTab(uGUIMail::cTabData* pTabData) {
     }
 }
 
+inline MtAllocator* uGUIMail::cScrollItemList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 __attribute__((used)) inline uGUIMail::cTabData::cTabData() : mpMailListCtrl(nullptr) {
     // unproven
 }

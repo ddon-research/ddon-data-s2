@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rGeometry3::getDTI() const {
-    return rGeometry3::DTI;
+inline rGeometry3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGeometry3::MyDTI rGeometry3::DTI("rGeometry3", &::cResource::DTI, 160ul, 0u, 0u);
+
+MtObject* rGeometry3::MyDTI::newInstance() const {
+    return new (16u) rGeometry3;
 }
 
 rGeometry3::~rGeometry3() {
@@ -34,6 +38,28 @@ void rGeometry3::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mGroupArray", static_cast<MtObject*>(&mGroupArray), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "UniqueIDTable", reinterpret_cast<MT_MFUNC>(&::rGeometry3::getGroupUniqueIDForIO), reinterpret_cast<MT_MFUNC>(&::rGeometry3::setGroupUniqueIDForIO), 161u, reinterpret_cast<MT_MFUNC>(&::rGeometry3::getGroupUniqueIDNumForIO), reinterpret_cast<MT_MFUNC>(&::rGeometry3::setGroupUniqueIDNumForIO));
     s << MtProperty(static_cast<MtObject*>(this), "mFlgEnableMotionSequence", &mFlgEnableMotionSequence, 1u, 0u);
+}
+
+u32 rGeometry3::getGroupUniqueIDForIO(u32 UniqueIDIndex) {
+    return mpUniqueIDTable[UniqueIDIndex];
+}
+
+void rGeometry3::setGroupUniqueIDForIO(u32 UniqueID, u32 UniqueIDIndex) {
+    mpUniqueIDTable[UniqueIDIndex] = UniqueID;
+}
+
+u32 rGeometry3::getGroupUniqueIDNumForIO() {
+    return mUniqueIDNum;
+}
+
+void rGeometry3::setGroupUniqueIDNumForIO(u32 UniqueIDNum) {
+    u32* t0 = mpUniqueIDTable;
+    if (t0 != nullptr) {
+        MtMemoryAllocator::getAllocator(rGeometry3::DTI)->memFree(static_cast<void*>(t0));
+        mpUniqueIDTable = nullptr;
+    }
+    mpUniqueIDTable = static_cast<u32*>(MtMemoryAllocator::getAllocator(rGeometry3::DTI)->memAlloc(UniqueIDNum * 4u, 16u));
+    mUniqueIDNum = UniqueIDNum;
 }
 
 void rGeometry3::clear() {
@@ -100,6 +126,10 @@ nCollision::cGeometryJointGroup* rGeometry3::getGeometryGroupFromIndex(u32 Targe
     }
 }
 
+u32 rGeometry3::getGeometryGroupNum() const {
+    return mGroupArray.mLength;
+}
+
 nCollision::cGeometryJointGroup* rGeometry3::getGeometryGroupFromID(u32 TargetID) {
     if (TargetID < mUniqueIDNum) {
         if (mpUniqueIDTable[TargetID] < mGroupArray.mLength) {
@@ -109,38 +139,8 @@ nCollision::cGeometryJointGroup* rGeometry3::getGeometryGroupFromID(u32 TargetID
     return nullptr;
 }
 
-u32 rGeometry3::getGeometryGroupNum() const {
-    return mGroupArray.mLength;
-}
-
-u32 rGeometry3::getGroupUniqueIDForIO(u32 UniqueIDIndex) {
-    return mpUniqueIDTable[UniqueIDIndex];
-}
-
-void rGeometry3::setGroupUniqueIDForIO(u32 UniqueID, u32 UniqueIDIndex) {
-    mpUniqueIDTable[UniqueIDIndex] = UniqueID;
-}
-
-u32 rGeometry3::getGroupUniqueIDNumForIO() {
-    return mUniqueIDNum;
-}
-
-void rGeometry3::setGroupUniqueIDNumForIO(u32 UniqueIDNum) {
-    u32* t0 = mpUniqueIDTable;
-    if (t0 != nullptr) {
-        MtMemoryAllocator::getAllocator(rGeometry3::DTI)->memFree(static_cast<void*>(t0));
-        mpUniqueIDTable = nullptr;
-    }
-    mpUniqueIDTable = static_cast<u32*>(MtMemoryAllocator::getAllocator(rGeometry3::DTI)->memAlloc(UniqueIDNum * 4u, 16u));
-    mUniqueIDNum = UniqueIDNum;
-}
-
-inline rGeometry3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGeometry3::MyDTI rGeometry3::DTI("rGeometry3", &::cResource::DTI, 160ul, 0u, 0u);
-
-MtObject* rGeometry3::MyDTI::newInstance() const {
-    return new (16u) rGeometry3;
+const MtDTI& rGeometry3::getDTI() const {
+    return rGeometry3::DTI;
 }
 
 inline void* rGeometry3::operator new(size_t sz, u32 align) {

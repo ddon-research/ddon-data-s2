@@ -13,41 +13,53 @@
 #define DDON_STUB(name)
 #endif
 
-void cSoundPicolaPitchShift::executeFundamentalPeriod() {
-    u32 samples = mSamples;
-    for (u32 j = 0; j < mPeriodNum - 1; j++) {
-        if (mpPeriod[j].samples <= samples && samples <= mpPeriod[j + 1].samples) {
-            mFundamentalPeriod = mpPeriod[j].period;
-            break;
+cSoundPicolaPitchShift::Resample::~Resample() {
+}
+
+void cSoundPicolaPitchShift::Resample::initFIR() {
+    mUnit = static_cast<f32>(mOutputSamples) / static_cast<f32>(mInputSamples);
+    if (mDegree % 2 != 0) {
+        return;
+    }
+    memset(mFIR, 0, sizeof(mFIR));
+    memset(mKaiser, 0, sizeof(mKaiser));
+    u32 count = 1;
+    mFIR[mDegree / 2] = 1.0f;
+    for (u32 i = mDegree / 2 + 1; i < mDegree + 1; i++) {
+        mFIR[i] = sin(3.14159265358979323846f * (static_cast<f32>(count) / mUnit)) / (3.14159265358979323846f * (static_cast<f32>(count) / mUnit));
+        mFIR[mDegree / 2 - count] = mFIR[i];
+        count++;
+    }
+    f32 numerator = 1.0f;
+    f32 denominator = 1.0f;
+    f32 tmp = 0.0f;
+    f32 M = static_cast<f32>(mDegree) * 0.5f;
+    f32 factorial = 0.0f;
+    for (u32 i = 0; i < mDegree / 2 + 1; i++) {
+        tmp = static_cast<f32>(i) / M;
+        tmp = mAlpha * sqrtf(1.0f - tmp * tmp);
+        numerator = 1.0f;
+        denominator = 1.0f;
+        for (u32 j = 1; j < mR; j++) {
+            factorial = static_cast<f32>(j);
+            for (u32 k = j - 1; k > 0; k--) {
+                factorial *= static_cast<f32>(k);
+            }
+            numerator += powf(powf(tmp * 0.5f, static_cast<f32>(j)) / factorial, 2.0f);
+            denominator += powf(powf(mAlpha * 0.5f, static_cast<f32>(j)) / factorial, 2.0f);
         }
+        mKaiser[mDegree / 2 + i] = numerator / denominator;
+        mKaiser[mDegree / 2 - i] = mKaiser[mDegree / 2 + i];
     }
-    if (mMinPeriod > mFundamentalPeriod) {
-        mFundamentalPeriod = mMinPeriod;
-    } else if (mFundamentalPeriod > mMaxPeriod) {
-        mFundamentalPeriod = mMaxPeriod;
+    for (u32 i = 0; i < mFIRSize; i++) {
+        mFIR[i] = mFIR[i] * mKaiser[i];
     }
-    if (mFundamentalPeriod != 0) {
-        mFundamentalFrequency = static_cast<f32>(DEFAULT_FS) / mFundamentalPeriod;
+    f32 norm = 0.0f;
+    for (u32 i = 0; i < mFIRSize; i++) {
+        norm += mFIR[i];
     }
-    mTp = mFundamentalPeriod;
-    if (mRatio > 1.0f) {
-        mL = floorf(mTp / (mRatio - 1.0f) + 0.5f);
-        mResidueSamples = mTp / (mRatio - 1.0f) - mL;
-    } else {
-        mL = floorf(mRatio * mTp / (1.0f - mRatio) + 0.5f);
-        mResidueSamples = mRatio * mTp / (1.0f - mRatio) - mL;
-    }
-}
-
-__attribute__((weak)) void cSoundPicolaPitchShift::executePitchShift() {
-    DDON_STUB("cSoundPicolaPitchShift::executePitchShift")
-    /* stub */
-}
-
-void cSoundPicolaPitchShift::executeResample() {
-    if (mpResample) {
-        mpResample->setInputData(&mShiftedBuffer[mSamplesPerFrameForResample]);
-        mpResample->executeResample();
+    for (u32 i = 0; i < mFIRSize; i++) {
+        mFIR[i] /= norm;
     }
 }
 
@@ -110,48 +122,6 @@ cSoundPicolaPitchShift::~cSoundPicolaPitchShift() {
     }
 }
 
-void cSoundPicolaPitchShift::executeProcess(f32* pData, const u32 frames, const u32 channels) {
-    mProcessSection.lock();
-    mChannels = channels;
-    mSamplesPerFrame = frames;
-    if (mLoopCounter == 0) {
-        memset(mInputBuffer, 0, sizeof(mInputBuffer) + sizeof(mShiftedBuffer));
-        mIsProcess = true;
-    }
-    setInputBuffer(pData);
-    if (mLoopCounter == 1) {
-        executeFundamentalPeriod();
-    }
-    if (mLoopCounter < PITCH_SHIFT_LATENCY_FLAMES) {
-        mProcessSection.unlock();
-        return;
-    }
-    executePitchShift();
-    if (mLoopCounter < PITCH_SHIFT_LATENCY_FLAMES + 1) {
-        mProcessSection.unlock();
-        return;
-    }
-    executeResample();
-    setOutputBuffer(pData);
-    mProcessSection.unlock();
-}
-
-void cSoundPicolaPitchShift::initBuffer() {
-    mFundamentalPeriod = 0;
-    mFundamentalFrequency = 0.0f;
-    mLoopCounter = 0;
-    memset(static_cast<void*>(&mInputBuffer[0]), 0, 24576ul);
-    mStackingResidueSamples = 0.0f;
-    mCrossCount = 0;
-    mResidueSamples = 0.0f;
-    mGap = 0;
-    mCount = 0;
-    mL_Shift = 0;
-    mTp_Shift = 0;
-    mL = 0;
-    mTp = 0;
-}
-
 void cSoundPicolaPitchShift::setCent(s32 cent) {
     if (cent >= -CENT_PER_OCTAVE && cent <= CENT_PER_OCTAVE) {
         mCent = cent / 100 * 100;
@@ -180,12 +150,84 @@ void cSoundPicolaPitchShift::setCent(s32 cent) {
     }
 }
 
-cSoundPicolaPitchShift::Resample::~Resample() {
+void cSoundPicolaPitchShift::executeProcess(f32* pData, const u32 frames, const u32 channels) {
+    mProcessSection.lock();
+    mChannels = channels;
+    mSamplesPerFrame = frames;
+    if (mLoopCounter == 0) {
+        memset(mInputBuffer, 0, sizeof(mInputBuffer) + sizeof(mShiftedBuffer));
+        mIsProcess = true;
+    }
+    setInputBuffer(pData);
+    if (mLoopCounter == 1) {
+        executeFundamentalPeriod();
+    }
+    if (mLoopCounter < PITCH_SHIFT_LATENCY_FLAMES) {
+        mProcessSection.unlock();
+        return;
+    }
+    executePitchShift();
+    if (mLoopCounter < PITCH_SHIFT_LATENCY_FLAMES + 1) {
+        mProcessSection.unlock();
+        return;
+    }
+    executeResample();
+    setOutputBuffer(pData);
+    mProcessSection.unlock();
 }
 
-__attribute__((weak)) void cSoundPicolaPitchShift::Resample::initFIR() {
-    DDON_STUB("cSoundPicolaPitchShift::Resample::initFIR")
+void cSoundPicolaPitchShift::executeFundamentalPeriod() {
+    u32 samples = mSamples;
+    for (u32 j = 0; j < mPeriodNum - 1; j++) {
+        if (mpPeriod[j].samples <= samples && samples <= mpPeriod[j + 1].samples) {
+            mFundamentalPeriod = mpPeriod[j].period;
+            break;
+        }
+    }
+    if (mMinPeriod > mFundamentalPeriod) {
+        mFundamentalPeriod = mMinPeriod;
+    } else if (mFundamentalPeriod > mMaxPeriod) {
+        mFundamentalPeriod = mMaxPeriod;
+    }
+    if (mFundamentalPeriod != 0) {
+        mFundamentalFrequency = static_cast<f32>(DEFAULT_FS) / mFundamentalPeriod;
+    }
+    mTp = mFundamentalPeriod;
+    if (mRatio > 1.0f) {
+        mL = floorf(mTp / (mRatio - 1.0f) + 0.5f);
+        mResidueSamples = mTp / (mRatio - 1.0f) - mL;
+    } else {
+        mL = floorf(mRatio * mTp / (1.0f - mRatio) + 0.5f);
+        mResidueSamples = mRatio * mTp / (1.0f - mRatio) - mL;
+    }
+}
+
+__attribute__((weak)) void cSoundPicolaPitchShift::executePitchShift() {
+    DDON_STUB("cSoundPicolaPitchShift::executePitchShift")
     /* stub */
+}
+
+void cSoundPicolaPitchShift::executeResample() {
+    if (mpResample) {
+        mpResample->setInputData(&mShiftedBuffer[mSamplesPerFrameForResample]);
+        mpResample->executeResample();
+    }
+}
+
+void cSoundPicolaPitchShift::initBuffer() {
+    mFundamentalPeriod = 0;
+    mFundamentalFrequency = 0.0f;
+    mLoopCounter = 0;
+    memset(static_cast<void*>(&mInputBuffer[0]), 0, 24576ul);
+    mStackingResidueSamples = 0.0f;
+    mCrossCount = 0;
+    mResidueSamples = 0.0f;
+    mGap = 0;
+    mCount = 0;
+    mL_Shift = 0;
+    mTp_Shift = 0;
+    mL = 0;
+    mTp = 0;
 }
 
 inline void cSoundPicolaPitchShift::setInputBuffer(f32* pData) {

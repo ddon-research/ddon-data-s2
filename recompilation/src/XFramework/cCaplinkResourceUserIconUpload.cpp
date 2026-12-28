@@ -15,26 +15,85 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::ResourceUserIconUploadReqCtx::getDTI() const {
-    return nCaplink::ResourceUserIconUploadReqCtx::DTI;
-}
-
-__attribute__((weak)) void nCaplink::ResourceUserIconUploadReqCtx::update() {
-    DDON_STUB("nCaplink::ResourceUserIconUploadReqCtx::update")
-    /* stub */
-}
-
-__attribute__((weak)) void nCaplink::ResourceUserIconUploadReqCtx::request() {
-    DDON_STUB("nCaplink::ResourceUserIconUploadReqCtx::request")
-    /* stub */
-}
-
 inline nCaplink::ResourceUserIconUploadReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nCaplink::ResourceUserIconUploadReqCtx::MyDTI nCaplink::ResourceUserIconUploadReqCtx::DTI("ResourceUserIconUploadReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::ResourceUserIconUploadReqCtx::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::ResourceUserIconUploadReqCtx;
+}
+
+void nCaplink::ResourceUserIconUploadReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::ResourceUserIconUploadAns* pListener = static_cast<nCaplink::ResourceUserIconUploadAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::ResourceUserIconUploadAns* pListener = static_cast<nCaplink::ResourceUserIconUploadAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setIconId(mIconId);
+                    pListener->setIconUrl(mIconUrl.ptr());
+                    pListener->setIcon_s_Id(mIcon_s_Id);
+                    pListener->setIcon_s_Url(mIcon_s_Url.ptr());
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::ResourceUserIconUploadAns* pListener = static_cast<nCaplink::ResourceUserIconUploadAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::ResourceUserIconUploadAns* pListener = static_cast<nCaplink::ResourceUserIconUploadAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
+}
+
+void nCaplink::ResourceUserIconUploadReqCtx::request() {
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        data.format("data=%s&data_s=%s", mData.ptr(), mData_s.ptr());
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/resource/user/upload/icon", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::ResourceUserIconUploadAns* pListener = static_cast<nCaplink::ResourceUserIconUploadAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 void nCaplink::ResourceUserIconUploadReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -124,5 +183,9 @@ void nCaplink::ResourceUserIconUploadReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ResourceUserIconUploadReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ResourceUserIconUploadReqCtx::getDTI() const {
+    return nCaplink::ResourceUserIconUploadReqCtx::DTI;
 }
 

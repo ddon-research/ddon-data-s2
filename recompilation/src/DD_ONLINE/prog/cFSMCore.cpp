@@ -21,8 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFSMCore::getDTI() const {
-    return cFSMCore::DTI;
+inline cFSMCore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMCore::MyDTI cFSMCore::DTI("cFSMCore", &::cAIObject::DTI, 144ul, 0u, 0u);
+
+MtObject* cFSMCore::MyDTI::newInstance() const {
+    return new (16u) cFSMCore;
 }
 
 void cFSMCore::move() {
@@ -68,9 +72,8 @@ u32 cFSMCore::stateUpdateFinish(MtObject* pParam, MtObject* pCaller) {
     return 0;
 }
 
-__attribute__((weak)) void cFSMCore::addFSMAction(MT_CTSTR toolName, MT_CTSTR name, const MtDTI* pOwner, const MtDTI* pParam, cFSMCore::PROCESS_FUNC updateFunc, cFSMCore::PROCESS_FUNC stateFunc) {
-    DDON_STUB("cFSMCore::addFSMAction")
-    /* stub */
+void cFSMCore::addFSMAction(MT_CTSTR toolName, MT_CTSTR name, const MtDTI* pOwner, const MtDTI* pParam, cFSMCore::PROCESS_FUNC updateFunc, cFSMCore::PROCESS_FUNC stateFunc) {
+    cAISvUserProcess::getInstance(nullptr)->addContainer(new (16) cAIFSMProcessContainer(name, toolName, pOwner, nullptr, pParam, updateFunc, stateFunc, nullptr, nullptr, nullptr, nullptr));
 }
 
 void cFSMCore::addFSMAction(MT_CTSTR name, const MtDTI* pOwner, const MtDTI* pParam, cFSMCore::PROCESS_FUNC updateFunc, cFSMCore::PROCESS_FUNC stateFunc) {
@@ -79,11 +82,6 @@ void cFSMCore::addFSMAction(MT_CTSTR name, const MtDTI* pOwner, const MtDTI* pPa
 
 void cFSMCore::addFSMAction(MT_CTSTR name, const MtDTI* pOwner, const MtDTI* pParam, cFSMCore::PROCESS_FUNC updateFunc, cFSMCore::PROCESS_FUNC stateFunc, cFSMCore::PROCESS_FUNC exitFunc) {
     cAISvUserProcess::getInstance(nullptr)->addContainer(new (16) cAIFSMProcessContainer(name, pOwner, updateFunc, stateFunc, exitFunc, pParam, nullptr));
-}
-
-f32 cFSMCore::getCountState() {
-    mChangeCountState = mCountState;
-    return mChangeCountState;
 }
 
 cFSMCore::cFSMCore() {
@@ -113,11 +111,12 @@ void cFSMCore::createPropertyFSM(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "CountFSM", &mCountFSM, 0u, 0u);
 }
 
-inline cFSMCore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+f32 cFSMCore::getCountState() {
+    mChangeCountState = mCountState;
+    return mChangeCountState;
+}
 
-cFSMCore::MyDTI cFSMCore::DTI("cFSMCore", &::cAIObject::DTI, 144ul, 0u, 0u);
-
-MtObject* cFSMCore::MyDTI::newInstance() const {
-    return new (16u) cFSMCore;
+const MtDTI& cFSMCore::getDTI() const {
+    return cFSMCore::DTI;
 }
 

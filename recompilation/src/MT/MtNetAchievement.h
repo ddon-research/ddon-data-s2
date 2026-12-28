@@ -241,6 +241,26 @@ inline void MtNetAchievement::cbAnsGetInfoList(MtNetRequest* req, s32 user_index
     }
 }
 
+inline void MtNetAchievement::cbAnsInitSucceed(MtNetRequest* req, u64 option) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            mpListener->onAnsInitSucceed(req->getSequence(), option);
+        }
+        unlock();
+    }
+}
+
+inline void MtNetAchievement::cbAnsStartSucceed(MtNetRequest* req) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            mpListener->onAnsStartSucceed(req->getSequence());
+        }
+        unlock();
+    }
+}
+
 inline void MtNetAchievement::cbNtcAwardListFail(MtNetError* net_err, s32 user_index, s32 id) {
     lock();
     if (mpListener != nullptr) {
@@ -278,6 +298,9 @@ inline MtNetAchievement* MtNetAchievement::getInstance() {
 }
 
 inline MtNetAchievement::cTrophyReadThread::cTrophyReadThread(void* pcontext) : MtThread(0x40000, pcontext, "Trophy read thread") {
+}
+
+inline MtNetAchievement::cTrophyRegisterContextThread::cTrophyRegisterContextThread(void* pcontext) : MtThread(0x40000, pcontext, "Trophy register context thread") {
 }
 
 inline MtNetAchievement::cTrophyWriteThread::cTrophyWriteThread(void* pcontext) : MtThread(0x40000, pcontext, "Trophy write thread") {

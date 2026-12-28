@@ -33,8 +33,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uSoundMotionSe::getDTI() const {
-    return uSoundMotionSe::DTI;
+alignas(4) unsigned char uSoundMotionSe_mMotSpdTbl_bytes[120] __asm__("_ZN14uSoundMotionSe10mMotSpdTblE") = {0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f};
+
+inline uSoundMotionSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSoundMotionSe::MyDTI uSoundMotionSe::DTI("uSoundMotionSe", &::cUnit::DTI, 376ul, 0u, 0u);
+
+MtObject* uSoundMotionSe::MyDTI::newInstance() const {
+    return new (16u) uSoundMotionSe;
 }
 
 uSoundMotionSe::uSoundMotionSe() {
@@ -109,6 +115,8 @@ uSoundMotionSe::uSoundMotionSe() {
     mFilterSeq = 0;
 }
 
+static auto ddon_emit_0x01b23360 __attribute__((used)) = &uSoundMotionSe::getAttributeRequestNum;
+
 uSoundMotionSe::~uSoundMotionSe() {
     for (unsigned int i0_3 = 0; i0_3 != 16; i0_3 = i0_3 + 1u) {
         if (mpRequest[i0_3] != nullptr) {
@@ -139,30 +147,6 @@ uSoundMotionSe::~uSoundMotionSe() {
     }
 }
 
-void uSoundMotionSe::createProperty(MtPropertyList& s) {
-    this->cUnit::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpTarModel", reinterpret_cast<MtObject* *>(&mpTarModel), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "MotionSe", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getMotionSe), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setMotionSe), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "Req", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getRequest), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setRequest), 32u, reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getRequestNum), static_cast<MT_MFUNC>(&::uSoundMotionSe::setRequestNum));
-    s << MtProperty(static_cast<MtObject*>(this), "Stream", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getStreamRequest), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setStreamRequest), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "AttributeSe", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getAttributeSe), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setAttributeSe), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "AttributeReq", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getAttributeRequest), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setAttributeRequest), 32u, reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getAttributeRequestNum), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setDummyU32));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U8, "MotSeSeqPageNo", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getMotSeSeqPageNo), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setMotSeSeqPageNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U8, "MotSeSeqStartIndex", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getMotSeSeqStartIndex), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setMotSeSeqStartIndex), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U8, "MotSeSeqNum", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getMotSeSeqNum), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setMotSeSeqNum), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* uSoundMotionSe::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-void uSoundMotionSe::move() {
-    updateMotSeq();
-    moveMotionSe();
-}
-
-static auto ddon_emit_0x01b23370 __attribute__((used)) = &uSoundMotionSe::getMotionSe;
-
 void uSoundMotionSe::setMotionSe(rSoundMotionSe* pMotionSe) {
     if (mpMotionSe != nullptr) {
         mpMotionSe->release();
@@ -174,8 +158,6 @@ void uSoundMotionSe::setMotionSe(rSoundMotionSe* pMotionSe) {
     mpMotionSe = pMotionSe;
     pMotionSe->addRef();
 }
-
-static auto ddon_emit_0x01b233a0 __attribute__((used)) = &uSoundMotionSe::getAttributeSe;
 
 void uSoundMotionSe::setAttributeSe(rSoundAttributeSe* pAttributeSe) {
     if (pAttributeSe == mpAttributeSe) {
@@ -191,8 +173,6 @@ void uSoundMotionSe::setAttributeSe(rSoundAttributeSe* pAttributeSe) {
     mpAttributeSe = pAttributeSe;
     pAttributeSe->addRef();
 }
-
-static auto ddon_emit_0x01b233b0 __attribute__((used)) = &uSoundMotionSe::getAttributeRequest;
 
 void uSoundMotionSe::setAttributeRequest(rSoundRequest* pReq, u32 index, bool isClear) {
     if (index <= 25u) {
@@ -215,9 +195,6 @@ void uSoundMotionSe::setAttributeRequest(rSoundRequest* pReq, u32 index, bool is
             }
         }
     }
-}
-
-void uSoundMotionSe::setRequestNum() {
 }
 
 void uSoundMotionSe::setRequest(rSoundRequest* pReq, u32 type) {
@@ -244,8 +221,6 @@ rSoundRequest* uSoundMotionSe::getRequest(u32 type) {
     }
 }
 
-static auto ddon_emit_0x01b23380 __attribute__((used)) = &uSoundMotionSe::getRequestNum;
-
 void uSoundMotionSe::setStreamRequest(rSoundStreamRequest* pReq) {
     if (pReq == mpStreamRequest) {
         return;
@@ -265,9 +240,67 @@ rSoundStreamRequest* uSoundMotionSe::getStreamRequest() {
     return mpStreamRequest;
 }
 
-void uSoundMotionSe::setMotionSeCallFlag(u32 index, bool flag) {
-    if (index <= 15u) {
-        mRequestAllow[index] = flag;
+void uSoundMotionSe::createProperty(MtPropertyList& s) {
+    this->cUnit::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTarModel", reinterpret_cast<MtObject* *>(&mpTarModel), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "MotionSe", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getMotionSe), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setMotionSe), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "Req", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getRequest), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setRequest), 32u, reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getRequestNum), static_cast<MT_MFUNC>(&::uSoundMotionSe::setRequestNum));
+    s << MtProperty(static_cast<MtObject*>(this), "Stream", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getStreamRequest), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setStreamRequest), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "AttributeSe", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getAttributeSe), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setAttributeSe), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "AttributeReq", "resource", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getAttributeRequest), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setAttributeRequest), 32u, reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getAttributeRequestNum), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setDummyU32));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U8, "MotSeSeqPageNo", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getMotSeSeqPageNo), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setMotSeSeqPageNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U8, "MotSeSeqStartIndex", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getMotSeSeqStartIndex), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setMotSeSeqStartIndex), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U8, "MotSeSeqNum", reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::getMotSeSeqNum), reinterpret_cast<MT_MFUNC>(&::uSoundMotionSe::setMotSeSeqNum), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+static auto ddon_emit_0x01b23370 __attribute__((used)) = &uSoundMotionSe::getMotionSe;
+
+static auto ddon_emit_0x01b23380 __attribute__((used)) = &uSoundMotionSe::getRequestNum;
+
+void uSoundMotionSe::setRequestNum() {
+}
+
+static auto ddon_emit_0x01b233a0 __attribute__((used)) = &uSoundMotionSe::getAttributeSe;
+
+static auto ddon_emit_0x01b233b0 __attribute__((used)) = &uSoundMotionSe::getAttributeRequest;
+
+MtUI* uSoundMotionSe::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+void uSoundMotionSe::move() {
+    updateMotSeq();
+    moveMotionSe();
+}
+
+__attribute__((weak)) void uSoundMotionSe::updateMotSeq() {
+    DDON_STUB("uSoundMotionSe::updateMotSeq")
+    /* stub */
+}
+
+void uSoundMotionSe::moveMotionSe() {
+    UpdatePtr(&mpTarModel);
+    if (mpTarModel == nullptr || mpMotionSe == nullptr) {
+        return;
+    }
+    u32 motSeSeqEndIndex = mMotSeSeqStartIndex + mMotSeSeqNum - 1;
+    if (static_cast<s32>(motSeSeqEndIndex) > 31) {
+        motSeSeqEndIndex = 31;
+    }
+    if (static_cast<s32>(motSeSeqEndIndex) > 0) {
+        for (u8 ctr = 0; ctr < 8; ctr++) {
+            if (mMotType & (1 << ctr)) {
+                u32 tempSeq = mMotSeqTri[ctr] & ~mFilterSeq;
+                for (u32 i = mMotSeSeqStartIndex; i <= motSeSeqEndIndex; i++) {
+                    u32 seq = 1 << i;
+                    if (tempSeq & seq) {
+                        u16 work = mpTarModel->getSequenceWork(mMotSeSeqPageNo, i, static_cast<MOT_TYPE>(ctr));
+                        u8 motType = ctr;
+                        requestMotionSebyWork(work, motType);
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -297,11 +330,84 @@ void uSoundMotionSe::requestMotionSebyWork(u16 work, u8 motType) {
     }
 }
 
-static auto ddon_emit_0x01b23360 __attribute__((used)) = &uSoundMotionSe::getAttributeRequestNum;
+__attribute__((weak)) void uSoundMotionSe::requestAttributeSe(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* pMotSeData, s32 jointID) {
+    DDON_STUB("uSoundMotionSe::requestAttributeSe")
+    /* stub */
+}
 
-__attribute__((weak)) u32 uSoundMotionSe::checkDeepWater(sCollision::TriangleInfo& info) {
-    DDON_STUB("uSoundMotionSe::checkDeepWater")
-    return {};
+__attribute__((weak)) void uSoundMotionSe::requestMotionSe(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* pMotionSeData, u32 reqNo, s32 jointNo) {
+    DDON_STUB("uSoundMotionSe::requestMotionSe")
+    /* stub */
+}
+
+u32 uSoundMotionSe::getReqId(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* p) {
+    u32 reqId = 0;
+    if (p == nullptr) {
+        return reqId;
+    }
+    if (p->mFreeArea[0] == 0 && p->mFreeArea[1] == 0) {
+        return p->mSeReqNo_1;
+    }
+    if (mpTarModel == nullptr) {
+        return reqId;
+    }
+    if (p->mFreeArea[1] != 0) {
+        if (mpTarModel->isKindOf(uHuman::DTI)) {
+            if (static_cast<uHuman*>(mpTarModel)->isMyPlayer()) {
+                reqId = p->mSeReqNo_1;
+            } else {
+                reqId = p->mSeReqNo_2;
+            }
+        } else {
+            reqId = p->mSeReqNo_1;
+        }
+    } else {
+        f32 motSpd = mpTarModel->getMotion(MOT_BASE)->getSpeed();
+        u32 index = 0;
+        if (p->mFreeArea[0] != 0) {
+            index = p->mFreeArea[0] < 10 ? p->mFreeArea[0] : 0;
+            if (motSpd < mMotSpdTbl[index].reqSpdMin) {
+                reqId = 0;
+            } else if (motSpd >= mMotSpdTbl[index].reqSpdMin && motSpd < mMotSpdTbl[index].reqSpdMiddle) {
+                reqId = p->mSeReqNo_1;
+            } else if (motSpd >= mMotSpdTbl[index].reqSpdMiddle && motSpd < mMotSpdTbl[index].reqSpdMax) {
+                reqId = p->mSeReqNo_2;
+            } else {
+                reqId = p->mSeReqNo_3;
+            }
+        } else {
+            reqId = p->mSeReqNo_1;
+        }
+    }
+    return reqId;
+}
+
+u32 uSoundMotionSe::checkDeepWater(sCollision::TriangleInfo& info) {
+    static const u32 jointTbl[2] = {14, 18};
+    u32 attributeResIndex = static_cast<sSoundExt*>(sSound::getInstance())->getSoundAttSeIndex(&info);
+    for (u32 i = 0; i < 2; i++) {
+        sCollision::TriangleInfo Triangle;
+        uModel::Joint* pJnt = mpTarModel->getJointFromNo(jointTbl[i]);
+        if (pJnt) {
+            MtVector3 waterJudgePos(pJnt->mWmat.m[3]);
+            MtVector3 hitPos(info.hit_pos);
+            if (hitPos.y > waterJudgePos.y) {
+                switch (attributeResIndex) {
+                case rSoundAttributeSe::ATTR_TYPE_BOG:
+                    return rSoundAttributeSe::ATTR_TYPE_DEEPBOG;
+                case rSoundAttributeSe::ATTR_TYPE_WATER:
+                    return rSoundAttributeSe::ATTR_TYPE_DEEPWATER;
+                case rSoundAttributeSe::ATTR_TYPE_MAGICSPA:
+                    return rSoundAttributeSe::ATTR_TYPE_DEEPMAGICSPA;
+                case rSoundAttributeSe::ATTR_TYPE_POISONBOG:
+                    return rSoundAttributeSe::ATTR_TYPE_DEEPPOISONBOG;
+                case rSoundAttributeSe::ATTR_TYPE_TAR:
+                    return rSoundAttributeSe::ATTR_TYPE_DEEPTAR;
+                }
+            }
+        }
+    }
+    return attributeResIndex;
 }
 
 void uSoundMotionSe::requestSe(rSoundRequest* pRequest, u32 reqNo, MtObject* thisId) {
@@ -458,20 +564,12 @@ void uSoundMotionSe::setMotSeSeqPageNo(u8 pageNo) {
     }
 }
 
-u8 uSoundMotionSe::getMotSeSeqPageNo() {
-    return mMotSeSeqPageNo;
-}
-
 void uSoundMotionSe::setMotSeSeqStartIndex(u8 startIndex) {
     if (startIndex <= 32) {
         mMotSeSeqStartIndex = startIndex;
     } else {
         mMotSeSeqStartIndex = 32;
     }
-}
-
-u8 uSoundMotionSe::getMotSeSeqStartIndex() {
-    return mMotSeSeqStartIndex;
 }
 
 void uSoundMotionSe::setMotSeSeqNum(u8 seqNum) {
@@ -482,8 +580,10 @@ void uSoundMotionSe::setMotSeSeqNum(u8 seqNum) {
     }
 }
 
-u8 uSoundMotionSe::getMotSeSeqNum() {
-    return mMotSeSeqNum;
+void uSoundMotionSe::setMotionSeCallFlag(u32 index, bool flag) {
+    if (index <= 15u) {
+        mRequestAllow[index] = flag;
+    }
 }
 
 s16 uSoundMotionSe::getReqNo(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* pMotionSeData) {
@@ -522,75 +622,19 @@ void uSoundMotionSe::setStreamPositionOffset(rSoundStreamRequest* pRequest, cons
     sSound::getInstance()->setStreamPositionOffset(pRequest, reqNo, thisId, offset, isLink);
 }
 
-__attribute__((weak)) void uSoundMotionSe::moveMotionSe() {
-    DDON_STUB("uSoundMotionSe::moveMotionSe")
-    /* stub */
+const MtDTI& uSoundMotionSe::getDTI() const {
+    return uSoundMotionSe::DTI;
 }
 
-__attribute__((weak)) void uSoundMotionSe::updateMotSeq() {
-    DDON_STUB("uSoundMotionSe::updateMotSeq")
-    /* stub */
+u8 uSoundMotionSe::getMotSeSeqPageNo() {
+    return mMotSeSeqPageNo;
 }
 
-__attribute__((weak)) void uSoundMotionSe::requestMotionSe(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* pMotionSeData, u32 reqNo, s32 jointNo) {
-    DDON_STUB("uSoundMotionSe::requestMotionSe")
-    /* stub */
+u8 uSoundMotionSe::getMotSeSeqStartIndex() {
+    return mMotSeSeqStartIndex;
 }
 
-__attribute__((weak)) void uSoundMotionSe::requestAttributeSe(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* pMotSeData, s32 jointID) {
-    DDON_STUB("uSoundMotionSe::requestAttributeSe")
-    /* stub */
-}
-
-u32 uSoundMotionSe::getReqId(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* p) {
-    u32 reqId = 0;
-    if (p == nullptr) {
-        return reqId;
-    }
-    if (p->mFreeArea[0] == 0 && p->mFreeArea[1] == 0) {
-        return p->mSeReqNo_1;
-    }
-    if (mpTarModel == nullptr) {
-        return reqId;
-    }
-    if (p->mFreeArea[1] != 0) {
-        if (mpTarModel->isKindOf(uHuman::DTI)) {
-            if (static_cast<uHuman*>(mpTarModel)->isMyPlayer()) {
-                reqId = p->mSeReqNo_1;
-            } else {
-                reqId = p->mSeReqNo_2;
-            }
-        } else {
-            reqId = p->mSeReqNo_1;
-        }
-    } else {
-        f32 motSpd = mpTarModel->getMotion(MOT_BASE)->getSpeed();
-        u32 index = 0;
-        if (p->mFreeArea[0] != 0) {
-            index = p->mFreeArea[0] < 10 ? p->mFreeArea[0] : 0;
-            if (motSpd < mMotSpdTbl[index].reqSpdMin) {
-                reqId = 0;
-            } else if (motSpd >= mMotSpdTbl[index].reqSpdMin && motSpd < mMotSpdTbl[index].reqSpdMiddle) {
-                reqId = p->mSeReqNo_1;
-            } else if (motSpd >= mMotSpdTbl[index].reqSpdMiddle && motSpd < mMotSpdTbl[index].reqSpdMax) {
-                reqId = p->mSeReqNo_2;
-            } else {
-                reqId = p->mSeReqNo_3;
-            }
-        } else {
-            reqId = p->mSeReqNo_1;
-        }
-    }
-    return reqId;
-}
-
-alignas(4) unsigned char uSoundMotionSe_mMotSpdTbl_bytes[120] __asm__("_ZN14uSoundMotionSe10mMotSpdTblE") = {0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f, 0xcd, 0xcc, 0x4c, 0x3e, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x80, 0x3f};
-
-inline uSoundMotionSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uSoundMotionSe::MyDTI uSoundMotionSe::DTI("uSoundMotionSe", &::cUnit::DTI, 376ul, 0u, 0u);
-
-MtObject* uSoundMotionSe::MyDTI::newInstance() const {
-    return new (16u) uSoundMotionSe;
+u8 uSoundMotionSe::getMotSeSeqNum() {
+    return mMotSeSeqNum;
 }
 

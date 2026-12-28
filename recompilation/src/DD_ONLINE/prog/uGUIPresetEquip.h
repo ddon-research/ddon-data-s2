@@ -427,6 +427,10 @@ inline void uGUIPresetEquip::adjustRenameCursor() {
     }
 }
 
+inline void uGUIPresetEquip::clearRequest(u32 flag) {
+    mRequestFlag &= ~(1u << flag);
+}
+
 inline s32 uGUIPresetEquip::getCtrlPos(cControl* pCtrl) {
     return pCtrl != nullptr ? pCtrl->getCurrentPos() : 0;
 }
@@ -437,6 +441,31 @@ inline uGUIPresetEquip::cListInfo* uGUIPresetEquip::getListInfo(u32 index) {
 
 inline uGUIPresetEquip::cListInfo* uGUIPresetEquip::getListInfo() {
     return getListInfo(mList.mListCtrl.getListPos());
+}
+
+inline MT_CTSTR uGUIPresetEquip::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline bool uGUIPresetEquip::isEquipEnable(u32 preset_no) {
+    const cContextInstHm* pContext = mpContext;
+    if (pContext == nullptr) {
+        return false;
+    }
+    const cGUIExtNetMgr::PresetEquipInfo& info = static_cast<sGUIExt*>(sGUI::getInstance())->getPresetEquipInfo(preset_no);
+    return info.JobId != 0;
+}
+
+inline bool uGUIPresetEquip::isMoveList() {
+    return mIsMoveList;
+}
+
+inline bool uGUIPresetEquip::isRequest(u32 flag) {
+    return (mRequestFlag & (1u << flag)) != 0;
+}
+
+inline void uGUIPresetEquip::setLoading(bool isLoading) {
+    mIsLoading = isLoading;
 }
 
 inline void uGUIPresetEquip::setRequest(u32 flag) {
@@ -481,6 +510,11 @@ inline void uGUIPresetEquip::updateCmd() {
 }
 
 inline uGUIPresetEquip::stEquipItem::stEquipItem() : mpInstNull(nullptr) {
+}
+
+__attribute__((used)) inline uGUIPresetEquip::stList::stList() : mpInstAnimMask(nullptr) {
+    // unproven
+    mListOffset = 0;
 }
 
 inline uGUIPresetEquip::stMain::stMain() : mpInstNull(nullptr), mpInstAnimFrame(nullptr), mpObjMsgTitle(nullptr) {

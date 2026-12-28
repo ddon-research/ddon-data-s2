@@ -148,6 +148,7 @@ public:
 public:
     class VibFlag
     {
+        friend class sVibration;
     public:
         VibFlag();
         VibFlag(u32 Pad1P, u32 Pad2P, u32 Pad3P, u32 Pad4P);
@@ -459,6 +460,10 @@ inline sVibration::VibFlag::VibFlag() : mFlag(0) {
 }
 
 inline sVibration::VibFlag::VibFlag(u32 PadFlag, u32 ViewFlag) : mFlag(PadFlag | (ViewFlag << 16)) {
+}
+
+__attribute__((used)) inline sVibration::VibFlag::~VibFlag() {
+    // unproven
 }
 
 inline void* sVibration::operator new(size_t sz, u32 align) {

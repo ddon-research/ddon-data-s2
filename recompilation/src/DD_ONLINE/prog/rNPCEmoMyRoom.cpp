@@ -13,8 +13,69 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rNPCEmoMyRoom::getDTI() const {
-    return rNPCEmoMyRoom::DTI;
+MtObject* rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
+    return new (16u) rNPCEmoMyRoom::InfoBinary::MotDataBinary;
+}
+
+MtObject* rNPCEmoMyRoom::InfoBinary::MyDTI::newInstance() const {
+    return new (16u) rNPCEmoMyRoom::InfoBinary;
+}
+
+rNPCEmoMyRoom::InfoBinary::~InfoBinary() {
+    for (u32 i = 0; i < mMotListNum; ++i) {
+        mpMotList[i].~MotDataBinary();
+    }
+    mpMotList = nullptr;
+    mMotListNum = 0;
+}
+
+u32 rNPCEmoMyRoom::InfoBinary::getMotionNo(u32 idx, u8 sex) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            if (data->mMotNoM > -1) {
+                if (sex != 0) {
+                    if (data->mMotNoW > -1) {
+                        return static_cast<u32>(data->mMotNoW | 1536);
+                    }
+                }
+                return static_cast<u32>(data->mMotNoM | 1536);
+            }
+        }
+        return 0xFFFFFFFF;
+    } else {
+        return 0xFFFFFFFF;
+    }
+}
+
+s16 rNPCEmoMyRoom::InfoBinary::getFinger(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mFinger;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+s16 rNPCEmoMyRoom::InfoBinary::getLoop(u32 idx) {
+    if (idx < getMotListNum()) {
+        MotDataBinary* data = getMotList(idx);
+        if (data != nullptr) {
+            return data->mLoop;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+MtObject* rNPCEmoMyRoom::MyDTI::newInstance() const {
+    return new (16u) rNPCEmoMyRoom;
 }
 
 rNPCEmoMyRoom::~rNPCEmoMyRoom() {
@@ -100,10 +161,6 @@ bool rNPCEmoMyRoom::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rNPCEmoMyRoom::getExt() const {
-    return "nem";
-}
-
 u32 rNPCEmoMyRoom::getInfoNum() const {
     return mArrayNum;
 }
@@ -116,65 +173,8 @@ rNPCEmoMyRoom::InfoBinary* rNPCEmoMyRoom::getInfo(u32 index) const {
     }
 }
 
-MtObject* rNPCEmoMyRoom::MyDTI::newInstance() const {
-    return new (16u) rNPCEmoMyRoom;
-}
-
 const MtDTI& rNPCEmoMyRoom::InfoBinary::getDTI() const {
     return rNPCEmoMyRoom::InfoBinary::DTI;
-}
-
-rNPCEmoMyRoom::InfoBinary::~InfoBinary() {
-    for (u32 i = 0; i < mMotListNum; ++i) {
-        mpMotList[i].~MotDataBinary();
-    }
-    mpMotList = nullptr;
-    mMotListNum = 0;
-}
-
-u32 rNPCEmoMyRoom::InfoBinary::getMotionNo(u32 idx, u8 sex) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            if (data->mMotNoM > -1) {
-                if (sex != 0) {
-                    if (data->mMotNoW > -1) {
-                        return static_cast<u32>(data->mMotNoW | 1536);
-                    }
-                }
-                return static_cast<u32>(data->mMotNoM | 1536);
-            }
-        }
-        return 0xFFFFFFFF;
-    } else {
-        return 0xFFFFFFFF;
-    }
-}
-
-s16 rNPCEmoMyRoom::InfoBinary::getFinger(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mFinger;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-s16 rNPCEmoMyRoom::InfoBinary::getLoop(u32 idx) {
-    if (idx < getMotListNum()) {
-        MotDataBinary* data = getMotList(idx);
-        if (data != nullptr) {
-            return data->mLoop;
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
 }
 
 rNPCEmoMyRoom::InfoBinary::MotDataBinary* rNPCEmoMyRoom::InfoBinary::getMotList(u32 index) {
@@ -185,16 +185,16 @@ u32 rNPCEmoMyRoom::InfoBinary::getMotListNum() {
     return mMotListNum;
 }
 
-MtObject* rNPCEmoMyRoom::InfoBinary::MyDTI::newInstance() const {
-    return new (16u) rNPCEmoMyRoom::InfoBinary;
+const MtDTI& rNPCEmoMyRoom::getDTI() const {
+    return rNPCEmoMyRoom::DTI;
+}
+
+MT_CTSTR rNPCEmoMyRoom::getExt() const {
+    return "nem";
 }
 
 const MtDTI& rNPCEmoMyRoom::InfoBinary::MotDataBinary::getDTI() const {
     return rNPCEmoMyRoom::InfoBinary::MotDataBinary::DTI;
-}
-
-MtObject* rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI::newInstance() const {
-    return new (16u) rNPCEmoMyRoom::InfoBinary::MotDataBinary;
 }
 
 inline rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

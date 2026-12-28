@@ -28,9 +28,12 @@ class MtVector4;
 class cEffectAnim;
 class cEffectUnitGenerator;
 class cParticleGenerator;
+class cParticleGeneratorClothPolygon;
 class cParticleGeneratorCustom;
 class cParticleGeneratorFilter;
 class cParticleGeneratorHit;
+class cParticleGeneratorLensFlare;
+class cParticleGeneratorLiteBillboard;
 class cParticleGeneratorPolygon;
 class cParticleGeneratorPolygonStrip;
 class cParticleGeneratorTrail;
@@ -336,8 +339,10 @@ class cParticle
 {
     friend class cEffectUnitGenerator;
     friend class cParticleGenerator;
+    friend class cParticleGeneratorClothPolygon;
     friend class cParticleGeneratorCustom;
     friend class cParticleGeneratorHit;
+    friend class cParticleGeneratorLiteBillboard;
     friend class cParticleGeneratorPolygonStrip;
     friend class cParticleGeneratorTrail;
 public:
@@ -805,6 +810,7 @@ protected:
 
 class cTrail : public cParticle
 {
+    friend class cParticleGeneratorTrail;
 public:
     void initTrail(rEffectList::EFL_PARTICLE_TRAIL* pTrailParam);
     void initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
@@ -1116,6 +1122,7 @@ protected:
 
 class cLensFlare : public cParticle
 {
+    friend class cParticleGeneratorLensFlare;
 public:
     void initLifeRate(f32 LifeRate);
     void initDir(const MtVector3& Dir, const MtMatrix& Wmat);
@@ -1255,6 +1262,8 @@ protected:
 
 class cMatrixParticle : public cParticle
 {
+    friend class cParticleGenerator;
+    friend class cParticleGeneratorClothPolygon;
 public:
     void initRot(const MtVector3& Rot, const MtVector3& RotAdd);
     void initDir(const MtVector3& Dir);
@@ -1423,6 +1432,7 @@ public:
 
 class cPolygon : public cMatrixParticle
 {
+    friend class cParticleGeneratorClothPolygon;
     friend class cParticleGeneratorPolygon;
 public:
     struct CLOTH_POLYGON_PARAM;
@@ -1519,6 +1529,7 @@ protected:
 
 class cPolygonStrip : public cLineParticle
 {
+    friend class cParticleGeneratorPolygonStrip;
 public:
     void initPolygonStrip(rEffectList::EFL_PARTICLE_POLYGON_STRIP* pPolygonStripParam);
     void initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
@@ -1839,12 +1850,32 @@ inline void cAxisPolygon::updateModelScale() {
     mModelScale[mCurDataIndex] = mModelScale[mOldDataIndex] + mModelScaleAdd;
 }
 
+inline f32 cBillboard::getAngleAdd() const {
+    return mAngleAdd;
+}
+
+inline cEffectAnim* cBillboard::getAnim() {
+    return &mAnim;
+}
+
 inline const MtColor& cBillboard::getCurColor() const {
     return mColor[mCurDataIndex];
 }
 
 inline MtColor* cBillboard::getCurColorPtr() {
     return &mColor[mCurDataIndex];
+}
+
+inline f32 cBillboard::getOldAngle() const {
+    return mParam[mOldDataIndex].y;
+}
+
+inline f32 cBillboard::getPatNoKeyframeRate() const {
+    return mPatNoKeyframeRate;
+}
+
+inline const MtColor& cBillboard::getSrcColor() const {
+    return mSrcColor;
 }
 
 inline void cBillboard::initAngle(f32 Angle, f32 AngleAdd) {
@@ -1882,6 +1913,30 @@ inline void cBillboard::initSrcColorKeyframeRate(u32 Rate) {
     mSrcColorKeyframeRate = Rate;
 }
 
+inline void cBillboard::setAngleAdd(f32 AngleAdd) {
+    mAngleAdd = AngleAdd;
+}
+
+inline void cBillboard::setCurAngle(f32 Angle) {
+    mParam[mCurDataIndex].y = Angle;
+}
+
+inline void cBillboard::setCurColor(const MtColor& Color) {
+    mColor[mCurDataIndex] = Color;
+}
+
+inline void cBillboard::setCurSize(f32 Size) {
+    mParam[mCurDataIndex].x = Size;
+}
+
+inline void cBillboard::updateCurColor() {
+    mColor[mCurDataIndex] = mSrcColor;
+}
+
+inline void cBillboard::updatePatNoRate() {
+    mParam[mCurDataIndex].w = mAnim.getPatNoRate();
+}
+
 inline f32 cBillboardStrip::getAngleAdd() const {
     // unproven
     return mAngleAdd;
@@ -1910,6 +1965,42 @@ inline f32 cBillboardStrip::getOldAspectRatio() const {
 inline f32 cBillboardStrip::getPatNoKeyframeRate() const {
     // unproven
     return mPatNoKeyframeRate;
+}
+
+inline nPrim::Rect cBillboardStrip::getSeqPatRect(rEffectAnim* pAnim, f32 InpRate) const {
+    return mAnim.getSeqPat(pAnim, mParam[mOldDataIndex].w, mParam[mCurDataIndex].w, InpRate)->Rect;
+}
+
+inline void cBillboardStrip::initAngle(f32 Angle, f32 AngleAdd) {
+    if ((getStatus() & PTCL_STATUS_SYMMETRY) != 0) {
+        mParam[0].y = mParam[1].y = -Angle;
+        if ((getStatus() & PTCL_STATUS_CALC_ANGLE) != 0) {
+            mAngleAdd = -AngleAdd;
+        } else {
+            mAngleAdd = AngleAdd;
+        }
+    } else {
+        mParam[0].y = mParam[1].y = Angle;
+        mAngleAdd = AngleAdd;
+    }
+}
+
+inline void cBillboardStrip::initAspectRatio(f32 AspectRatio, f32 AspectRatioAdd) {
+    mParam[0].z = mParam[1].z = AspectRatio;
+    mAspectRatioAdd = AspectRatioAdd;
+}
+
+inline void cBillboardStrip::initBillboardStrip(rEffectList::EFL_PARTICLE_BILLBOARD_STRIP* pBillboardStripParam) {
+    mLineType = pBillboardStripParam->LineType;
+    mLineOfsNum = pBillboardStripParam->LineOfsNum;
+    mColorPlaceNo = pBillboardStripParam->ColorPlaceNo;
+    mColorPlaceType = pBillboardStripParam->ColorPlaceType;
+    mClothType = 4;
+    mVertexInterpolateNum = pBillboardStripParam->VertexInterpolateNum;
+}
+
+inline void cBillboardStrip::initSize(f32 Size) {
+    mParam[0].x = mParam[1].x = Size;
 }
 
 inline void cBillboardStrip::setAngleAdd(f32 AngleAdd) {
@@ -1969,6 +2060,22 @@ inline MtVector3 cEffectChain::blendChainVector(const MtVector3& Vec0, const MtV
         rate0 = 1.0f - rate1;
     }
     return Vec0 * rate0 + Vec1 * rate1;
+}
+
+inline MtVector3* cEffectChain::getChainOfs(u32 DataIndex) const {
+    return getChainSpd() + mOfsNum * (DataIndex + 1);
+}
+
+inline MtVector3* cEffectChain::getChainSpd() const {
+    return reinterpret_cast<MtVector3*>(reinterpret_cast<u8*>(const_cast<cEffectChain*>(this)) + sizeof(cEffectChain));
+}
+
+inline MtVector3* cEffectClothPolygon::getClothPolygonOfs(u32 ChainNo) const {
+    return reinterpret_cast<MtVector3*>(reinterpret_cast<uintptr>(this + 1) + ChainNo * mVertexBuffSize) + mOfsNum;
+}
+
+inline MtVector3* cEffectClothPolygon::getClothPolygonSpd(u32 ChainNo) const {
+    return reinterpret_cast<MtVector3*>(reinterpret_cast<uintptr>(this + 1) + ChainNo * mVertexBuffSize);
 }
 
 inline MtVector3* cEffectClothPolygon::getClothPolygonWorldPos(u32 ChainNo) const {
@@ -2093,12 +2200,28 @@ inline u32 cForceParticle::getGrassWindType() const {
     return mGrassWindType;
 }
 
+inline void cForceParticle::initForce(rEffectList::EFL_PARTICLE_FORCE* pForceParam) {
+    // unproven
+    mGrassWindType = pForceParam->GrassWindType;
+    mGrassDelayOfsNum = pForceParam->DelayOfsNum;
+    mGrassWindGroup = pForceParam->GrassWindGroup;
+}
+
 inline f32 cHitParticle::interpolateHitRadius(f32 InpRate) const {
     return (mHitRadius[getCurDataIndex()] - mHitRadius[getOldDataIndex()]) * InpRate + mHitRadius[getOldDataIndex()];
 }
 
 inline const MtFloat3& cLensFlare::getRotKeyframeRate() const {
     return mRotKeyframeRate;
+}
+
+inline void cLensFlare::initDir(const MtVector3& Dir, const MtMatrix& Wmat) {
+    mLocalDir[0] = mLocalDir[1] = Dir;
+    mDir[0] = mDir[1] = Dir.transformNormal(Wmat);
+}
+
+inline void cLensFlare::initRotKeyframeRate(const MtFloat3 KeyframeRate) {
+    mRotKeyframeRate = KeyframeRate;
 }
 
 inline MtVector3 cLensFlare::interpolateDir(f32 InpRate) const {
@@ -2289,6 +2412,11 @@ inline u32 cLineParticle::getLineOfsNum() const {
     return mLineOfsNum;
 }
 
+inline u32 cLineParticle::getLineType() const {
+    // unproven
+    return mLineType;
+}
+
 inline const MtColor& cLineParticle::getSrcHeadColor() const {
     return mSrcHeadColor;
 }
@@ -2361,6 +2489,11 @@ inline cEffectAnim* cMassBillboard::getAnim() {
     return &mAnim;
 }
 
+inline const MtColor& cMassBillboard::getCurColor() const {
+    // unproven
+    return mColor[mCurDataIndex];
+}
+
 inline MtColor* cMassBillboard::getCurColorPtr() {
     return &mColor[mCurDataIndex];
 }
@@ -2378,9 +2511,29 @@ inline u32 cMassBillboard::getSrcColorKeyframeRate() const {
     return mSrcColorKeyframeRate;
 }
 
+inline void cMassBillboard::initColor(const MtColor& Color) {
+    // unproven
+    mColor[0] = mColor[1] = Color;
+}
+
 inline void cMassBillboard::initPatNoKeyframeRate(f32 Rate) {
     // workaround
     *reinterpret_cast<f32*>(&mMaterial) = Rate;
+}
+
+inline void cMassBillboard::initSize(f32 Size) {
+    // unproven
+    mSize[0] = mSize[1] = Size;
+}
+
+inline void cMassBillboard::initSrcColor(const MtColor& Color) {
+    // unproven
+    mSrcColor = Color;
+}
+
+inline void cMassBillboard::initSrcColorKeyframeRate(u32 Rate) {
+    // unproven
+    mSrcColorKeyframeRate = Rate;
 }
 
 inline void cMassBillboard::setCurColor(const MtColor& Color) {
@@ -2493,6 +2646,18 @@ inline u32 cModelParticle::getSrcColorKeyframeRate() const {
     return mSrcColorKeyframeRate;
 }
 
+inline u32 cModelParticle::getSubTexScrollWorkNum() const {
+    return mSubTexScrollWorkNum;
+}
+
+inline u32 cModelParticle::getSubTexScrollWorkOffset() const {
+    return mSubTexScrollWorkOffset;
+}
+
+inline u32 cModelParticle::getTexScrollWorkOffset() const {
+    return mTexScrollWorkOffset;
+}
+
 inline void cModelParticle::initColor(const MtColor& Color) {
     mColor[0] = mColor[1] = Color;
 }
@@ -2536,6 +2701,10 @@ inline void cModelParticle::initTexScrollWorkOffset(u32 Offset) {
 
 inline bool cModelParticle::isPatAnim() const {
     return mPatAnimFlag != 0;
+}
+
+inline bool cModelParticle::isSubTexScroll() const {
+    return mSubTexScrollWorkOffset != 0;
 }
 
 inline bool cModelParticle::isTexScroll() const {
@@ -2845,6 +3014,10 @@ inline void cParticle::setNext(cParticle* pNext) {
     mpNext = pNext;
 }
 
+inline void cParticle::setOldPos(const MtVector3& Pos) {
+    mPos[mOldDataIndex] = Pos;
+}
+
 inline void cParticle::setPrev(cParticle* pPrev) {
     mpPrev = pPrev;
 }
@@ -2911,6 +3084,16 @@ inline const MtVector3& cParticleDirForce::getRotAdd() const {
     return mRotAdd;
 }
 
+inline void cParticleDirForce::initDir(const MtVector3& Dir) {
+    mDir[0] = mDir[1] = Dir;
+}
+
+inline void cParticleDirForce::initRot(const MtVector3& Rot, const MtVector3& RotAdd) {
+    // unproven
+    mRot[0] = mRot[1] = Rot;
+    mRotAdd = RotAdd;
+}
+
 inline MtVector3 cParticleDirForce::interpolateDir(u32 DataIndex, f32 InpRate) const {
     const MtVector3& oldDir = mDir[DataIndex ^ 1];
     const MtVector3& curDir = mDir[DataIndex];
@@ -2954,6 +3137,28 @@ inline void cParticleLifeCurveframe::reductionLifeFrame(u32 Shift) {
         mCurveFrame >>= Shift;
         if (mCurveFrame == 0) {
             mCurveFrame = 1;
+        }
+    }
+    if (mVanishFrame) {
+        mVanishFrame >>= Shift;
+        if (mVanishFrame == 0) {
+            mVanishFrame = 1;
+        }
+    }
+}
+
+inline void cParticleLifeFrame::reductionLifeFrame(u32 Shift) {
+    // unproven
+    if (mAppearFrame) {
+        mAppearFrame >>= Shift;
+        if (mAppearFrame == 0) {
+            mAppearFrame = 1;
+        }
+    }
+    if (mKeepFrame) {
+        mKeepFrame >>= Shift;
+        if (mKeepFrame == 0) {
+            mKeepFrame = 1;
         }
     }
     if (mVanishFrame) {
@@ -3239,6 +3444,15 @@ inline cPolygonDrawParam::cPolygonDrawParam(rEffectList::ResourceInfo* pResource
     mColor = MtColor::Black;
 }
 
+inline void cPolygonStrip::applyWorldOffsetStripPos(const MtVector3& Offset) {
+    // unproven
+    for (u32 i = 0; i < 2; i++) {
+        for (u32 j = 0; j < 2; j++) {
+            mStripPos[i][j] += Offset;
+        }
+    }
+}
+
 inline cEffectAnim* cPolygonStrip::getAnim() {
     return &mAnim;
 }
@@ -3444,6 +3658,10 @@ inline f32 cPrimModel::getPatNoKeyframeRate() const {
     return mPatNoKeyframeRate;
 }
 
+inline rEffectAnim::SEQ_PAT* cPrimModel::getSeqPat(rEffectAnim* pAnim, f32 InpRate) const {
+    return mAnim.getSeqPat(pAnim, mPatNoRate[mOldDataIndex], mPatNoRate[mCurDataIndex], InpRate);
+}
+
 inline const MtColor& cPrimModel::getSrcHeadColor() const {
     // unproven
     return mSrcHeadColor;
@@ -3477,6 +3695,10 @@ inline f32 cPrimModel::getUpperHeightKeyframeRate() const {
 inline f32 cPrimModel::getUpperRadiusKeyframeRate() const {
     // unproven
     return mRadiusAdd[0];
+}
+
+inline MtFloat2 cPrimModel::interpolateTexScrollOffset(f32 InpRate) const {
+    return static_cast<const cTextureScroll*>(calcOffset(mTexScrollWorkOffset))->interpolateTexOffset(getCurDataIndex(), InpRate, MtFloat2::Zero);
 }
 
 inline bool cPrimModel::isColorPlace() const {
@@ -3730,8 +3952,10 @@ inline MtColor* cTrail::getCurColorPtr() {
 }
 
 inline u32 cTrail::getCurrentSamplingNum() const {
-    u32 num = mSamplingTimer / mSamplingInterval + 2;
-    return num < mTrailMaxOfsNum ? num : mTrailMaxOfsNum;
+    // unproven
+    u32 ofsNum = mTrailMaxOfsNum;
+    u32 sampleNum = mSamplingTimer / mSamplingInterval + 2;
+    return sampleNum < ofsNum ? sampleNum : ofsNum;
 }
 
 inline u32 cTrail::getLastSamplingTimer() const {

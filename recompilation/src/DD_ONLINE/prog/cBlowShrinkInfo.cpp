@@ -9,8 +9,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cBlowShrinkInfo::getDTI() const {
-    return cBlowShrinkInfo::DTI;
+MtObject* cDurableInfoBase::MyDTI::newInstance() const {
+    return nullptr;
+}
+
+MtObject* cBlowShrinkInfo::MyDTI::newInstance() const {
+    return new (16u) cBlowShrinkInfo;
 }
 
 cBlowShrinkInfo::cBlowShrinkInfo() {
@@ -57,6 +61,12 @@ void cBlowShrinkInfo::update(f32 deltaTime) {
     }
 }
 
+void cBlowShrinkInfo::reset() {
+    mEndurance = mEnduranceMax;
+    mIsTimerActive = false;
+    mResetTimer = 0.0f;
+}
+
 void cBlowShrinkInfo::updateEndurance(f32 attackValue) {
     if (0.0f >= (mEndurance - attackValue)) {
         mIsActive = true;
@@ -87,12 +97,6 @@ void cBlowShrinkInfo::addRateDamage(f32 rate, bool isReaction) {
     }
 }
 
-void cBlowShrinkInfo::reset() {
-    mEndurance = mEnduranceMax;
-    mIsTimerActive = false;
-    mResetTimer = 0.0f;
-}
-
 bool cBlowShrinkInfo::holdOneEndurance() {
     if (mIsActive) {
         if (1.0f > mEndurance) {
@@ -113,12 +117,8 @@ void cBlowShrinkInfo::reCalcCureSpeedRate() {
     mCureSpeedRateResult = mCureSpeedRate[2] * (mCureSpeedRate[0] * mCureSpeedRate[1]);
 }
 
-MtObject* cBlowShrinkInfo::MyDTI::newInstance() const {
-    return new (16u) cBlowShrinkInfo;
-}
-
-MtObject* cDurableInfoBase::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& cBlowShrinkInfo::getDTI() const {
+    return cBlowShrinkInfo::DTI;
 }
 
 inline cDurableInfoBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

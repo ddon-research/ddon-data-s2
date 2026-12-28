@@ -85,6 +85,24 @@ inline void* cPartsGroupList::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cPartsGroupList::getAreaNo() const {
+    // unproven
+    return mAreaNo;
+}
+
+inline bool cPartsGroupList::isEnable() {
+    // unproven
+    return mpGroupParamList != nullptr;
+}
+
+inline void cPartsGroupList::setGroupTop(u32 group) {
+    mGroupTop = group;
+}
+
+inline void cPartsGroupList::setOffset(MtVector3& ofs) {
+    mOffset = ofs;
+}
+
 inline MtAllocator* cPartsGroupList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cPartsGroupList::DTI);
 }

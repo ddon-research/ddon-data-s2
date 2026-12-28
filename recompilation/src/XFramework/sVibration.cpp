@@ -19,8 +19,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sVibration::getDTI() const {
-    return sVibration::DTI;
+inline sVibration::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sVibration::MyDTI sVibration::DTI("sVibration", &::cSystem::DTI, 2288ul, 0u, 0u);
+
+sVibration* sVibration::mpInstance;
+
+MtObject* sVibration::MyDTI::newInstance() const {
+    return new (16u) sVibration;
 }
 
 sVibration::sVibration() {
@@ -46,9 +52,26 @@ sVibration::~sVibration() {
     }
 }
 
-__attribute__((weak)) void sVibration::reset() {
-    DDON_STUB("sVibration::reset")
-    /* stub */
+sVibration::CameraVibration::~CameraVibration() {
+}
+
+sVibration::PadVibration::~PadVibration() {
+}
+
+void sVibration::reset() {
+    if (mpVibration != nullptr) {
+        mpVibration->release();
+        mpVibration = nullptr;
+    }
+    for (u32 ctr = 0; ctr < VIB_CONTROL_NUM; ctr++) {
+        if (mVibControl[ctr].mpVibration != nullptr) {
+            mVibControl[ctr].mpVibration->release();
+            mVibControl[ctr].mpVibration = nullptr;
+        }
+        mVibControl[ctr].mEnableFlag = 0;
+    }
+    mVibrationId = 0;
+    clearVibParam();
 }
 
 void sVibration::move() {
@@ -99,228 +122,6 @@ void sVibration::move() {
     }
 }
 
-void sVibration::createProperty(MtPropertyList& s) {
-    this->cSystem::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mPadVibrationEnable", &mPadVibrationEnable, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCameraVibrationEnable", &mCameraVibrationEnable, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpVibration", "resource", reinterpret_cast<MT_MFUNC>(&::sVibration::getVibration), reinterpret_cast<MT_MFUNC>(&::sVibration::setVibration), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mVibrationId", &mVibrationId, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mPadVibrationNum", reinterpret_cast<MT_MFUNC>(&::sVibration::getPadVibrationNum), reinterpret_cast<MT_MFUNC>(&::sVibration::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mCameraVibrationNum", reinterpret_cast<MT_MFUNC>(&::sVibration::getCameraVibrationNum), reinterpret_cast<MT_MFUNC>(&::sVibration::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mDeltaTime", &mDeltaTime, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDeltaTimeScale", &mDeltaTimeScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mPadViewportNo", reinterpret_cast<MT_MFUNC>(&::sVibration::getPadViewportNo), reinterpret_cast<MT_MFUNC>(&::sVibration::setPadViewportNo), 160u, reinterpret_cast<MT_MFUNC>(&::sVibration::getPadNum), reinterpret_cast<MT_MFUNC>(&::sVibration::setDummyU32));
-    s << MtProperty(static_cast<MtObject*>(this), "mVibReqType", &mVibReqType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVibListNo", &mVibListNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVibPriority", &mVibPriority, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVibPad", &mVibPad, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVibCamera", &mVibCamera, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVibPos", &mVibPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpVibUnit", reinterpret_cast<MtObject* *>(&mpVibUnit), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVibUnitParentNo", &mVibUnitParentNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVibFinishTime", &mVibFinishTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Request", static_cast<MT_MFUNC>(&::sVibration::doRequest), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Stop", static_cast<MT_MFUNC>(&::sVibration::stopVibAll), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Finish", static_cast<MT_MFUNC>(&::sVibration::doFinish), 10u);
-}
-
-MtUI* sVibration::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
-}
-
-static auto ddon_emit_0x01ba9540 __attribute__((used)) = &sVibration::getVibration;
-
-void sVibration::setVibration(rVibration* pVibration) {
-    if (mpVibration != nullptr) {
-        mpVibration->release();
-        mpVibration = nullptr;
-    }
-    mpVibration = pVibration;
-    if (pVibration == nullptr) {
-        return;
-    }
-    pVibration->addRef();
-}
-
-u32 sVibration::getPadVibrationNum() const {
-    return static_cast<unsigned int>(((((((static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 158)) & 1) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 350)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 542)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 734)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 926)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 1118)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 1310)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 1502)) & 1));
-}
-
-u32 sVibration::getCameraVibrationNum() const {
-    return (((((((((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 156)) >> 17) & 1u) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 348)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 540)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 732)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 924)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 1116)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 1308)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 1500)) >> 17) & 1u);
-}
-
-void sVibration::setDummyU32(u32) {
-}
-
-s32 sVibration::reqVib(u32 ListNo, u32 Priority, sVibration::VibFlag Flag, rVibration* pExtVibration) {
-    s32 id = -1;
-    lock();
-    VibControl* pVibControl = openVibControl(ListNo, Priority, Flag, pExtVibration);
-    if (pVibControl != nullptr) {
-        id = pVibControl->getVibrationId();
-    }
-    unlock();
-    return id;
-}
-
-s32 sVibration::reqVib(u32 ListNo, u32 Priority, const MtVector3& VibPos, sVibration::VibFlag Flag, rVibration* pExtVibration) {
-    s32 id = -1;
-    lock();
-    VibControl* pVibControl = openVibControl(ListNo, Priority, Flag, pExtVibration);
-    if (pVibControl != nullptr) {
-        id = pVibControl->setFadeParam(VibPos);
-    }
-    unlock();
-    return id;
-}
-
-s32 sVibration::reqVib(u32 ListNo, u32 Priority, uCoord* pVibUnit, s32 VibUnitParentNo, sVibration::VibFlag Flag, rVibration* pExtVibration) {
-    s32 id = -1;
-    lock();
-    VibControl* pVibControl = openVibControl(ListNo, Priority, Flag, pExtVibration);
-    if (pVibControl != nullptr) {
-        id = pVibControl->setFadeParam(pVibUnit, VibUnitParentNo);
-    }
-    unlock();
-    return id;
-}
-
-__attribute__((weak)) s32 sVibration::reqVib(u32 ListNo, u32 Priority, const MtVector3& ViewPos, uCoord* pVibUnit, s32 VibUnitParentNo, sVibration::VibFlag Flag, rVibration* pExtVibration) {
-    DDON_STUB("sVibration::reqVib")
-    return {};
-}
-
-void sVibration::finishVibAll(f32 Time) {
-    for (u32 ctr = 0; ctr < VIB_CONTROL_NUM; ctr++) {
-        if (mVibControl[ctr].isEnable()) {
-            mVibControl[ctr].finish(Time);
-        }
-    }
-}
-
-void sVibration::stopVib(s32 Id) {
-    if (Id > -1) {
-        for (unsigned int i0_0 = 0; i0_0 <= 7u; i0_0 = i0_0 + 1u) {
-            if ((mVibControl[i0_0].mEnableFlag & 255u) != 0) {
-                if (mVibControl[i0_0].mVibrationId == static_cast<unsigned int>(Id)) {
-                    if (mVibControl[i0_0].mpVibration != nullptr) {
-                        mVibControl[i0_0].mpVibration->release();
-                        mVibControl[i0_0].mpVibration = nullptr;
-                    }
-                    mVibControl[i0_0].mEnableFlag = 0;
-                    return;
-                }
-            }
-        }
-    }
-}
-
-void sVibration::stopVibAll() {
-    for (unsigned int i0_3 = 0;;) {
-        if ((mVibControl[i0_3].mEnableFlag & 255u) != 0) {
-            if (mVibControl[i0_3].mpVibration != nullptr) {
-                mVibControl[i0_3].mpVibration->release();
-                mVibControl[i0_3].mpVibration = nullptr;
-            }
-            mVibControl[i0_3].mEnableFlag = 0;
-        }
-        if (i0_3 != 7) {
-            i0_3 = i0_3 + 1u;
-        } else {
-            break;
-        }
-    }
-}
-
-u32 sVibration::getPadHighVibration(u32 PadNo, u32 VibValue) const {
-    return (VibValue < static_cast<unsigned int>(static_cast<long>(mPadVibration[PadNo].mHighVibRate * 65535.0f))) ? static_cast<unsigned int>(static_cast<long>(mPadVibration[PadNo].mHighVibRate * 65535.0f)) : VibValue;
-}
-
-u32 sVibration::getPadLowVibration(u32 PadNo, u32 VibValue) const {
-    return (VibValue < static_cast<unsigned int>(static_cast<long>(mPadVibration[PadNo].mLowVibRate * 65535.0f))) ? static_cast<unsigned int>(static_cast<long>(mPadVibration[PadNo].mLowVibRate * 65535.0f)) : VibValue;
-}
-
-MtMatrix sVibration::getCameraVibrationViewMatrix(u32 ViewportNo, uCamera* pCamera) const {
-    MtMatrix vmat = pCamera->getViewMat().inverseFast();
-    MtVector3 camPos = mCameraVibration[ViewportNo].mVibVec.transformNormal(vmat) + pCamera->mWorldCameraPos;
-    MtVector3 tgtPos = mCameraVibration[ViewportNo].mVibTargetVec.transformNormal(vmat) + pCamera->mWorldTargetPos;
-    vmat.setLookAtRH(camPos, tgtPos, pCamera->mCameraUp);
-    return vmat;
-}
-
-static auto ddon_emit_0x01ba9560 __attribute__((used)) = &sVibration::getPadViewportNo;
-
-void sVibration::setPadViewportNo(u32 ViewportNo, u32 No) {
-    if (ViewportNo <= 7u) {
-        mPadViewportNo[No] = ViewportNo;
-    } else {
-        if (mPadViewportNo[No] != 0) {
-            mPadViewportNo[No] = 0;
-        } else {
-            mPadViewportNo[No] = 7;
-        }
-    }
-}
-
-static auto ddon_emit_0x01ba9570 __attribute__((used)) = &sVibration::getPadNum;
-
-u32 sVibration::getDefaultVibPad() const {
-    return 1;
-}
-
-u32 sVibration::getDefaultVibCamera() const {
-    return 1;
-}
-
-void sVibration::doRequest() {
-    if (mpVibration == nullptr) {
-        return;
-    }
-    switch (mVibReqType) {
-    case VIB_REQ_TYPE_DEFAULT:
-        reqVib(mVibListNo, mVibPriority, VibFlag(mVibPad, mVibCamera), nullptr);
-        break;
-    case VIB_REQ_TYPE_POS:
-        reqVib(mVibListNo, mVibPriority, mVibPos, VibFlag(mVibPad, mVibCamera), nullptr);
-        break;
-    case VIB_REQ_TYPE_UNIT:
-        reqVib(mVibListNo, mVibPriority, mpVibUnit, mVibUnitParentNo, VibFlag(mVibPad, mVibCamera), nullptr);
-        break;
-    }
-}
-
-void sVibration::doFinish() {
-    finishVibAll(mVibFinishTime);
-}
-
-u64 sVibration::getTimer() const {
-    return (sMain::mpInstance)->mTimer;
-}
-
-inline sVibration::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sVibration::MyDTI sVibration::DTI("sVibration", &::cSystem::DTI, 2288ul, 0u, 0u);
-
-sVibration* sVibration::mpInstance;
-
-MtObject* sVibration::MyDTI::newInstance() const {
-    return new (16u) sVibration;
-}
-
-sVibration::VibControl::~VibControl() {
-    if (mpVibration == nullptr) {
-        return;
-    }
-    mpVibration->release();
-    mpVibration = nullptr;
-}
-
-__attribute__((weak)) void sVibration::VibControl::start(rVibration* pVibration, u32 ListNo, u32 Priority, sVibration::VibFlag Flag, u32 VibrationId) {
-    DDON_STUB("sVibration::VibControl::start")
-    /* stub */
-}
-
 bool sVibration::VibControl::move(u32 DeltaTime) {
     if (!sMain::getInstance()->isPause()) {
         u32 deltaTime = static_cast<u32>(static_cast<f32>(DeltaTime) * (mpVibration->getBaseFps() / sMain::getInstance()->getFps()));
@@ -364,6 +165,278 @@ bool sVibration::VibControl::move(u32 DeltaTime) {
     }
     updateFadeParam();
     return true;
+}
+
+void sVibration::createProperty(MtPropertyList& s) {
+    this->cSystem::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mPadVibrationEnable", &mPadVibrationEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCameraVibrationEnable", &mCameraVibrationEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpVibration", "resource", reinterpret_cast<MT_MFUNC>(&::sVibration::getVibration), reinterpret_cast<MT_MFUNC>(&::sVibration::setVibration), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mVibrationId", &mVibrationId, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mPadVibrationNum", reinterpret_cast<MT_MFUNC>(&::sVibration::getPadVibrationNum), reinterpret_cast<MT_MFUNC>(&::sVibration::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mCameraVibrationNum", reinterpret_cast<MT_MFUNC>(&::sVibration::getCameraVibrationNum), reinterpret_cast<MT_MFUNC>(&::sVibration::setDummyU32), 129u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mDeltaTime", &mDeltaTime, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDeltaTimeScale", &mDeltaTimeScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mPadViewportNo", reinterpret_cast<MT_MFUNC>(&::sVibration::getPadViewportNo), reinterpret_cast<MT_MFUNC>(&::sVibration::setPadViewportNo), 160u, reinterpret_cast<MT_MFUNC>(&::sVibration::getPadNum), reinterpret_cast<MT_MFUNC>(&::sVibration::setDummyU32));
+    s << MtProperty(static_cast<MtObject*>(this), "mVibReqType", &mVibReqType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVibListNo", &mVibListNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVibPriority", &mVibPriority, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVibPad", &mVibPad, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVibCamera", &mVibCamera, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVibPos", &mVibPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpVibUnit", reinterpret_cast<MtObject* *>(&mpVibUnit), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVibUnitParentNo", &mVibUnitParentNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVibFinishTime", &mVibFinishTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Request", static_cast<MT_MFUNC>(&::sVibration::doRequest), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Stop", static_cast<MT_MFUNC>(&::sVibration::stopVibAll), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Finish", static_cast<MT_MFUNC>(&::sVibration::doFinish), 0u);
+}
+
+static auto ddon_emit_0x01ba9540 __attribute__((used)) = &sVibration::getVibration;
+
+void sVibration::setVibration(rVibration* pVibration) {
+    if (mpVibration != nullptr) {
+        mpVibration->release();
+        mpVibration = nullptr;
+    }
+    mpVibration = pVibration;
+    if (pVibration == nullptr) {
+        return;
+    }
+    pVibration->addRef();
+}
+
+u32 sVibration::getPadVibrationNum() const {
+    return static_cast<unsigned int>(((((((static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 158)) & 1) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 350)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 542)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 734)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 926)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 1118)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 1310)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 1502)) & 1));
+}
+
+void sVibration::setDummyU32(u32) {
+}
+
+u32 sVibration::getCameraVibrationNum() const {
+    return (((((((((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 156)) >> 17) & 1u) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 348)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 540)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 732)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 924)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 1116)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 1308)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 1500)) >> 17) & 1u);
+}
+
+static auto ddon_emit_0x01ba9560 __attribute__((used)) = &sVibration::getPadViewportNo;
+
+void sVibration::setPadViewportNo(u32 ViewportNo, u32 No) {
+    if (ViewportNo <= 7u) {
+        mPadViewportNo[No] = ViewportNo;
+    } else {
+        if (mPadViewportNo[No] != 0) {
+            mPadViewportNo[No] = 0;
+        } else {
+            mPadViewportNo[No] = 7;
+        }
+    }
+}
+
+static auto ddon_emit_0x01ba9570 __attribute__((used)) = &sVibration::getPadNum;
+
+void sVibration::doRequest() {
+    if (mpVibration == nullptr) {
+        return;
+    }
+    switch (mVibReqType) {
+    case VIB_REQ_TYPE_DEFAULT:
+        reqVib(mVibListNo, mVibPriority, VibFlag(mVibPad, mVibCamera), nullptr);
+        break;
+    case VIB_REQ_TYPE_POS:
+        reqVib(mVibListNo, mVibPriority, mVibPos, VibFlag(mVibPad, mVibCamera), nullptr);
+        break;
+    case VIB_REQ_TYPE_UNIT:
+        reqVib(mVibListNo, mVibPriority, mpVibUnit, mVibUnitParentNo, VibFlag(mVibPad, mVibCamera), nullptr);
+        break;
+    }
+}
+
+void sVibration::stopVibAll() {
+    for (unsigned int i0_3 = 0;;) {
+        if ((mVibControl[i0_3].mEnableFlag & 255u) != 0) {
+            if (mVibControl[i0_3].mpVibration != nullptr) {
+                mVibControl[i0_3].mpVibration->release();
+                mVibControl[i0_3].mpVibration = nullptr;
+            }
+            mVibControl[i0_3].mEnableFlag = 0;
+        }
+        if (i0_3 != 7) {
+            i0_3 = i0_3 + 1u;
+        } else {
+            break;
+        }
+    }
+}
+
+void sVibration::doFinish() {
+    finishVibAll(mVibFinishTime);
+}
+
+MtUI* sVibration::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
+}
+
+s32 sVibration::reqVib(u32 ListNo, u32 Priority, sVibration::VibFlag Flag, rVibration* pExtVibration) {
+    s32 id = -1;
+    lock();
+    VibControl* pVibControl = openVibControl(ListNo, Priority, Flag, pExtVibration);
+    if (pVibControl != nullptr) {
+        id = pVibControl->getVibrationId();
+    }
+    unlock();
+    return id;
+}
+
+s32 sVibration::reqVib(u32 ListNo, u32 Priority, const MtVector3& VibPos, sVibration::VibFlag Flag, rVibration* pExtVibration) {
+    s32 id = -1;
+    lock();
+    VibControl* pVibControl = openVibControl(ListNo, Priority, Flag, pExtVibration);
+    if (pVibControl != nullptr) {
+        id = pVibControl->setFadeParam(VibPos);
+    }
+    unlock();
+    return id;
+}
+
+s32 sVibration::reqVib(u32 ListNo, u32 Priority, uCoord* pVibUnit, s32 VibUnitParentNo, sVibration::VibFlag Flag, rVibration* pExtVibration) {
+    s32 id = -1;
+    lock();
+    VibControl* pVibControl = openVibControl(ListNo, Priority, Flag, pExtVibration);
+    if (pVibControl != nullptr) {
+        id = pVibControl->setFadeParam(pVibUnit, VibUnitParentNo);
+    }
+    unlock();
+    return id;
+}
+
+s32 sVibration::reqVib(u32 ListNo, u32 Priority, const MtVector3& ViewPos, uCoord* pVibUnit, s32 VibUnitParentNo, sVibration::VibFlag Flag, rVibration* pExtVibration) {
+    s32 id = -1;
+    lock();
+    VibControl* pVibControl = openVibControl(ListNo, Priority, Flag, pExtVibration);
+    if (pVibControl != nullptr) {
+        id = pVibControl->setFadeParam(ViewPos, pVibUnit, VibUnitParentNo);
+    }
+    unlock();
+    return id;
+}
+
+void sVibration::finishVibAll(f32 Time) {
+    for (u32 ctr = 0; ctr < VIB_CONTROL_NUM; ctr++) {
+        if (mVibControl[ctr].isEnable()) {
+            mVibControl[ctr].finish(Time);
+        }
+    }
+}
+
+void sVibration::stopVib(s32 Id) {
+    if (Id > -1) {
+        for (unsigned int i0_0 = 0; i0_0 <= 7u; i0_0 = i0_0 + 1u) {
+            if ((mVibControl[i0_0].mEnableFlag & 255u) != 0) {
+                if (mVibControl[i0_0].mVibrationId == static_cast<unsigned int>(Id)) {
+                    if (mVibControl[i0_0].mpVibration != nullptr) {
+                        mVibControl[i0_0].mpVibration->release();
+                        mVibControl[i0_0].mpVibration = nullptr;
+                    }
+                    mVibControl[i0_0].mEnableFlag = 0;
+                    return;
+                }
+            }
+        }
+    }
+}
+
+u32 sVibration::getPadHighVibration(u32 PadNo, u32 VibValue) const {
+    return (VibValue < static_cast<unsigned int>(static_cast<long>(mPadVibration[PadNo].mHighVibRate * 65535.0f))) ? static_cast<unsigned int>(static_cast<long>(mPadVibration[PadNo].mHighVibRate * 65535.0f)) : VibValue;
+}
+
+u32 sVibration::getPadLowVibration(u32 PadNo, u32 VibValue) const {
+    return (VibValue < static_cast<unsigned int>(static_cast<long>(mPadVibration[PadNo].mLowVibRate * 65535.0f))) ? static_cast<unsigned int>(static_cast<long>(mPadVibration[PadNo].mLowVibRate * 65535.0f)) : VibValue;
+}
+
+MtMatrix sVibration::getCameraVibrationViewMatrix(u32 ViewportNo, uCamera* pCamera) const {
+    MtMatrix vmat = pCamera->getViewMat().inverseFast();
+    MtVector3 camPos = mCameraVibration[ViewportNo].mVibVec.transformNormal(vmat) + pCamera->mWorldCameraPos;
+    MtVector3 tgtPos = mCameraVibration[ViewportNo].mVibTargetVec.transformNormal(vmat) + pCamera->mWorldTargetPos;
+    vmat.setLookAtRH(camPos, tgtPos, pCamera->mCameraUp);
+    return vmat;
+}
+
+u32 sVibration::getDefaultVibPad() const {
+    return 1;
+}
+
+u32 sVibration::getDefaultVibCamera() const {
+    return 1;
+}
+
+u64 sVibration::getTimer() const {
+    return (sMain::mpInstance)->mTimer;
+}
+
+void sVibration::VibControl::start(rVibration* pVibration, u32 ListNo, u32 Priority, sVibration::VibFlag Flag, u32 VibrationId) {
+    if (mpVibration != nullptr) {
+        mpVibration->release();
+        mpVibration = nullptr;
+    }
+    mpVibration = pVibration;
+    pVibration->addRef();
+    mListNo = ListNo;
+    mPriority = Priority;
+    mVibrationId = VibrationId;
+    rVibration::VIB_INDEX* pIndex = mpVibration->getVIBIndex(ListNo);
+    mEnableFlag = 0;
+    if (pIndex != nullptr) {
+        if (pIndex->PadVibType == rVibration::VIB_TYPE_NONE) {
+            mPadVibFlag = 0;
+            mPadHighVibRno = VIB_RNO_KILL;
+            mPadLowVibRno = VIB_RNO_KILL;
+        } else {
+            mEnableFlag |= ENABLE_FLAG_PADVIB;
+            mPadVibFlag = Flag.mFlag & 0xFF;
+            mPadHighVibRno = VIB_RNO_MOVE;
+            mPadLowVibRno = VIB_RNO_MOVE;
+        }
+        if (pIndex->CamVibType == rVibration::VIB_TYPE_NONE) {
+            mCamVibFlag = 0;
+            mCamVibRno = VIB_RNO_KILL;
+        } else {
+            mEnableFlag |= ENABLE_FLAG_CAMVIB;
+            mCamVibFlag = (Flag.mFlag >> 16) & 0xFF;
+            mCamVibRno = VIB_RNO_MOVE;
+        }
+    } else {
+        mPadVibFlag = 0;
+        mPadHighVibRno = VIB_RNO_KILL;
+        mPadLowVibRno = VIB_RNO_KILL;
+        mCamVibFlag = 0;
+        mCamVibRno = VIB_RNO_KILL;
+    }
+    mVibTimer = 0;
+    mFinishTime = 0;
+    mFinishTimer = 0;
+    mFinishRno = VIB_RNO_WAIT;
+    for (u32 ctr = 0; ctr < sVibration::PAD_VIB_NUM; ++ctr) {
+        mPadVibFadeRate[ctr] = 1.0f;
+    }
+    for (u32 ctr = 0; ctr < sVibration::CAM_VIB_NUM; ++ctr) {
+        mCamVibFadeRate[ctr] = 1.0f;
+    }
+    mPadHighVibRate = 0.0f;
+    mPadLowVibRate = 0.0f;
+    mCamVibTargetScale = 0.0f;
+    mCamVibVec = MtVector3::Zero;
+    mViewFadeType = sVibration::FADE_TYPE_NONE;
+    mVibFadeType = sVibration::FADE_TYPE_NONE;
+    mViewPos = mVibPos = MtVector3::Zero;
+    mpViewUnit = mpVibUnit = nullptr;
+    mViewUnitParentNo = mVibUnitParentNo = -1;
+}
+
+sVibration::VibControl::~VibControl() {
+    if (mpVibration == nullptr) {
+        return;
+    }
+    mpVibration->release();
+    mpVibration = nullptr;
 }
 
 void sVibration::VibControl::movePadVibSingle(f32 Rate) {
@@ -488,13 +561,8 @@ void sVibration::VibControl::updateFadeParam() {
     }
 }
 
-sVibration::VibFlag::~VibFlag() {
-}
-
-sVibration::PadVibration::~PadVibration() {
-}
-
-sVibration::CameraVibration::~CameraVibration() {
+const MtDTI& sVibration::getDTI() const {
+    return sVibration::DTI;
 }
 
 inline void sVibration::initVibRequestParam() {
@@ -578,5 +646,20 @@ inline s32 sVibration::VibControl::setFadeParam(uCoord* pVibUnit, s32 VibUnitPar
     mVibFadeType = FADE_TYPE_UNIT;
     updateFadeParam();
     return mVibrationId;
+}
+
+inline s32 sVibration::VibControl::setFadeParam(const MtVector3& ViewPos, uCoord* pVibUnit, s32 VibUnitParentNo) {
+    if (pVibUnit != nullptr && pVibUnit->isEnable()) {
+        mViewPos = ViewPos;
+        mViewFadeType = FADE_TYPE_POS;
+        mpVibUnit = pVibUnit;
+        mVibUnitParentNo = VibUnitParentNo;
+        mVibFadeType = FADE_TYPE_UNIT;
+        updateFadeParam();
+        return mVibrationId;
+    } else {
+        kill();
+        return -1;
+    }
 }
 

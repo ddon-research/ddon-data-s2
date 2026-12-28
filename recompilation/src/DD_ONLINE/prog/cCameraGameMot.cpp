@@ -39,71 +39,54 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCamExParamMot::getDTI() const {
-    return cCamExParamMot::DTI;
-}
-
-void* cCamExParamMot::operator new(size_t sz, u32 align) {
-    return cCamExParamMot::getAllocator()->memAlloc(sz, align, cCamExParamMot::DTI.getID());
-}
-
 inline void cCamExParamMot::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cCamExParamMot::DTI)->memFree(p_addr);
-}
-
-void cCamExParamMot::createProperty(MtPropertyList& s) {
-    createPropertyCommon(s);
-    createPropertyCameraTarget(s);
-    createPropertyCoord(s);
-    createPropertyInterporate(s);
-    createPropertyCtrl(s);
-    createPropertyChangeInterporate(s);
-    createPropertyAdjust(s);
-    createPropertyEx(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mCutNo", &mCutNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStartFrame", &mStartFrame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOptionFlag", &mOptionFlag, 0u, 0u);
-}
-
-cCamImpBase* cCamExParamMot::createCamImpInstance(uCameraGame* pCamera) const {
-    // workaround
-    cCamImpBase* pImp = new (::MtMemoryAllocator::getAllocator(::cCamImpMot::DTI)->memAlloc(sizeof(cCamImpMot), 16u, ::cCamImpMot::DTI.getID())) cCamImpMot();
-    // workaround
-    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<char*>(pImp) + 0x20) = this;
-    // workaround
-    *reinterpret_cast<uCameraGame**>(reinterpret_cast<char*>(pImp) + 0x8) = pCamera;
-    return pImp;
-}
-
-void cCamExParamMot::copy(const cCamExParam* pParam) {
-    this->cCamExParam::copy(pParam);
-    const cCamExParamMot* pParamMot = static_cast<const cCamExParamMot*>(pParam);
-    mCutNo = pParamMot->mCutNo;
-    mStartFrame = pParamMot->mStartFrame;
-    mOptionFlag = pParamMot->mOptionFlag;
 }
 
 inline cCamExParamMot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCamExParamMot::MyDTI cCamExParamMot::DTI("cCamExParamMot", &::cCamExParam::DTI, 480ul, 0u, 0u);
 
+inline cCamImpMot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCamImpMot::MyDTI cCamImpMot::DTI("cCamImpMot", &::cCamImpBase::DTI, 704ul, 0u, 0u);
+
+inline cCamImpMotTar::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCamImpMotTar::MyDTI cCamImpMotTar::DTI("cCamImpMotTar", &::cCamImpMot::DTI, 832ul, 0u, 0u);
+
 __attribute__((weak)) MtObject* cCamExParamMot::MyDTI::newInstance() const {
     DDON_STUB("cCamExParamMot::MyDTI::newInstance")
     return nullptr;
 }
 
-cCamImpMotTar::~cCamImpMotTar() {
+void* cCamExParamMot::operator new(size_t sz, u32 align) {
+    return cCamExParamMot::getAllocator()->memAlloc(sz, align, cCamExParamMot::DTI.getID());
 }
 
-const MtDTI& cCamImpMot::getDTI() const {
-    return cCamImpMot::DTI;
+MtObject* cCamImpMot::MyDTI::newInstance() const {
+    return new (16u) cCamImpMot;
 }
 
 cCamImpMot::~cCamImpMot() {
 }
 
-void cCamImpMot::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mInitMat.m[3] += MtVector4(offset, 0.0f);
+void cCamImpMot::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
+    mpParamMot = static_cast<const cCamExParamMot*>(getParam());
+    updateInitMat(true);
+    uHuman* pPlayerBase = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayerBase != nullptr) {
+        if (mpParamMot->mOptionFlag & cCamExParamMot::OP_PL_EDIT_ADJ_CAM) {
+            calcHumanEditAdjustVec(pPlayerBase, mAdjVecCam);
+        }
+        if (mpParamMot->mOptionFlag & cCamExParamMot::OP_PL_EDIT_ADJ_TAR) {
+            calcHumanEditAdjustVec(pPlayerBase, mAdjVecTar);
+        }
+    }
+    mMotCamera.setCameraList(mpParamMot->mprCameraParamList->getCameraListResource());
+    mMotCamera.setCutNo(mpParamMot->mCutNo);
+    mMotCamera.setFrame(mpParamMot->mStartFrame);
+    moveSub(cameraPos, targetPos, angX, angY);
 }
 
 void cCamImpMot::updateInitMat(bool isRotate) {
@@ -134,11 +117,6 @@ void cCamImpMot::updateInitMat(bool isRotate) {
         } else {
             mInitMat = MtMatrix::Identity;
         }
-}
-
-__attribute__((weak)) void cCamImpMot::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
-    DDON_STUB("cCamImpMot::initSub")
-    /* stub */
 }
 
 void cCamImpMot::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
@@ -208,26 +186,15 @@ void cCamImpMot::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVector3
 void cCamImpMot::finalSub() {
 }
 
-nCameraGame::CAMERA_TYPE cCamImpMot::getType() const {
-    return nCameraGame::TYPE_MOT;
+void cCamImpMot::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mInitMat.m[3] += MtVector4(offset, 0.0f);
 }
 
-inline cCamImpMot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCamImpMot::MyDTI cCamImpMot::DTI("cCamImpMot", &::cCamImpBase::DTI, 704ul, 0u, 0u);
-
-MtObject* cCamImpMot::MyDTI::newInstance() const {
-    return new (16u) cCamImpMot;
+MtObject* cCamImpMotTar::MyDTI::newInstance() const {
+    return new (16u) cCamImpMotTar;
 }
 
-const MtDTI& cCamImpMotTar::getDTI() const {
-    return cCamImpMotTar::DTI;
-}
-
-void cCamImpMotTar::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mInterLockPos.mNow.x = offset.x + mInterLockPos.mNow.x;
-    mInterLockPos.mNow.y = offset.y + mInterLockPos.mNow.y;
-    mInterLockPos.mNow.z = offset.z + mInterLockPos.mNow.z;
+cCamImpMotTar::~cCamImpMotTar() {
 }
 
 __attribute__((weak)) void cCamImpMotTar::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
@@ -256,15 +223,61 @@ void cCamImpMotTar::adjustSub(MtVector3& cameraPos, MtVector3& targetPos, MtVect
 void cCamImpMotTar::finalSub() {
 }
 
-nCameraGame::CAMERA_TYPE cCamImpMotTar::getType() const {
-    return nCameraGame::TYPE_MOT_T;
+void cCamImpMotTar::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mInterLockPos.mNow.x = offset.x + mInterLockPos.mNow.x;
+    mInterLockPos.mNow.y = offset.y + mInterLockPos.mNow.y;
+    mInterLockPos.mNow.z = offset.z + mInterLockPos.mNow.z;
 }
 
-inline cCamImpMotTar::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cCamExParamMot::copy(const cCamExParam* pParam) {
+    this->cCamExParam::copy(pParam);
+    const cCamExParamMot* pParamMot = static_cast<const cCamExParamMot*>(pParam);
+    mCutNo = pParamMot->mCutNo;
+    mStartFrame = pParamMot->mStartFrame;
+    mOptionFlag = pParamMot->mOptionFlag;
+}
 
-cCamImpMotTar::MyDTI cCamImpMotTar::DTI("cCamImpMotTar", &::cCamImpMot::DTI, 832ul, 0u, 0u);
+void cCamExParamMot::createProperty(MtPropertyList& s) {
+    createPropertyCommon(s);
+    createPropertyCameraTarget(s);
+    createPropertyCoord(s);
+    createPropertyInterporate(s);
+    createPropertyCtrl(s);
+    createPropertyChangeInterporate(s);
+    createPropertyAdjust(s);
+    createPropertyEx(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCutNo", &mCutNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStartFrame", &mStartFrame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOptionFlag", &mOptionFlag, 0u, 0u);
+}
 
-MtObject* cCamImpMotTar::MyDTI::newInstance() const {
-    return new (16u) cCamImpMotTar;
+const MtDTI& cCamExParamMot::getDTI() const {
+    return cCamExParamMot::DTI;
+}
+
+cCamImpBase* cCamExParamMot::createCamImpInstance(uCameraGame* pCamera) const {
+    // workaround
+    cCamImpBase* pImp = new (::MtMemoryAllocator::getAllocator(::cCamImpMot::DTI)->memAlloc(sizeof(cCamImpMot), 16u, ::cCamImpMot::DTI.getID())) cCamImpMot();
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<char*>(pImp) + 0x20) = this;
+    // workaround
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<char*>(pImp) + 0x8) = pCamera;
+    return pImp;
+}
+
+const MtDTI& cCamImpMot::getDTI() const {
+    return cCamImpMot::DTI;
+}
+
+nCameraGame::CAMERA_TYPE cCamImpMot::getType() const {
+    return nCameraGame::TYPE_MOT;
+}
+
+const MtDTI& cCamImpMotTar::getDTI() const {
+    return cCamImpMotTar::DTI;
+}
+
+nCameraGame::CAMERA_TYPE cCamImpMotTar::getType() const {
+    return nCameraGame::TYPE_MOT_T;
 }
 

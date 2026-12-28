@@ -155,6 +155,32 @@ inline cActiveQuestManager::cActiveQuestData::cActiveQuestData() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "sNetworkExt.h"
+
+inline cActiveQuestManager::cActiveQuestData* cActiveQuestManager::getActiveQuestData(u32 characterId) const {
+    for (u32 i = 0; i < 8; i++) {
+        if (mpActiveQuestList[i].mCharacterId == characterId) {
+            return &mpActiveQuestList[i];
+        }
+    }
+    return nullptr;
+}
+
+inline cActiveQuestManager::cActiveQuestData* cActiveQuestManager::getActiveQuestDataFromType(nQuest::ACTIVE_QUEST_TYPE dispType) const {
+    u32 characterId = 0;
+    switch (dispType) {
+    case nQuest::ACTIVE_QUEST_TYPE_MYSELF:
+        characterId = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId();
+        break;
+    case nQuest::ACTIVE_QUEST_TYPE_PARTY:
+        characterId = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderCharacterId();
+        break;
+    default:
+        break;
+    }
+    return getActiveQuestData(characterId);
+}
 
 inline cActiveQuestManager::cActiveQuestData* cActiveQuestManager::getBlankActiveQuestData() const {
     for (u32 i = 0; i < 8; i++) {
@@ -167,6 +193,10 @@ inline cActiveQuestManager::cActiveQuestData* cActiveQuestManager::getBlankActiv
 
 inline MtAllocator* cActiveQuestManager::cActiveQuestData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cActiveQuestManager::cActiveQuestData::DTI);
+}
+
+inline nQuest::SCHEDULE_ID cActiveQuestManager::cActiveQuestData::getScheduleId(u32 idx) const {
+    return nQuest::SCHEDULE_ID(mScheduleId[idx]);
 }
 
 inline void cActiveQuestManager::cActiveQuestData::init(u32 characterId) {

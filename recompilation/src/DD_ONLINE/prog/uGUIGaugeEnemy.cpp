@@ -58,17 +58,48 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIGaugeEnemy::getDTI() const {
-    return uGUIGaugeEnemy::DTI;
+inline uGUIGaugeEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGaugeEnemy::MyDTI uGUIGaugeEnemy::DTI("uGUIGaugeEnemy", &::uGUIBase::DTI, 3488ul, 0u, 0u);
+
+MtObject* uGUIGaugeEnemy::MyDTI::newInstance() const {
+    return new (16u) uGUIGaugeEnemy;
 }
 
 void* uGUIGaugeEnemy::operator new(size_t sz, u32 align) {
     return uGUIGaugeEnemy::getAllocator()->memAlloc(sz, align, uGUIGaugeEnemy::DTI.getID());
 }
 
-__attribute__((weak)) void uGUIGaugeEnemy::SetTargetIcons(uGUIGaugeEnemy::TargetIcons& targetIcons, uCharacter* character) {
-    DDON_STUB("uGUIGaugeEnemy::SetTargetIcons")
-    /* stub */
+void uGUIGaugeEnemy::SetTargetIcons(uGUIGaugeEnemy::TargetIcons& targetIcons, uCharacter* character) {
+    u32 icon_num = 0;
+    if (character != nullptr) {
+        if (sAIPawnSys::getInstance()->getPawnOrderTarget() == character && sAIPawnSys::getInstance()->getIsDispPawnTargetUi()) {
+            TargetIcon& target_icon = targetIcons[icon_num];
+            target_icon.set(TargetIcon::TYPE_PAWN);
+            ++icon_num;
+        }
+        uDDOModel* const target = character->getTarget();
+        if (target != nullptr) {
+            for (u32 i = 0; i < 8; ++i) {
+                const cContextInstHm* const context = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+                if (context != nullptr) {
+                    uHuman* const player = sPlayerManager::getInstance()->getPlayer(context);
+                    if (target == player) {
+                        const nHuman::JOB_ENUM job_id = player->getJob();
+                        if (job_id == nHuman::JOB_ID_05 || job_id == nHuman::JOB_ID_09) {
+                            TargetIcon& target_icon = targetIcons[icon_num];
+                            target_icon.set(TargetIcon::TYPE_TANKER);
+                            ++icon_num;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for (u32 i = icon_num; i < 2; ++i) {
+        targetIcons[icon_num].set(TargetIcon::TYPE_NONE);
+    }
 }
 
 void uGUIGaugeEnemy::SetQuestIcon(cGUIInstAnimation* pINST_fix_icon, s32 omCtrledType, uGUIBase::cReferenceUIIconQuest& questIcon, uCharacter* character) {
@@ -144,6 +175,27 @@ void uGUIGaugeEnemy::CenteringName(cGUIObjMessage* pOBJ_msg_name_m_lang, cGUIObj
     }
 }
 
+uGUIGaugeEnemy::uGUIGaugeEnemy() : uGUIBase(0u, false) {
+    mpGUIRes = nullptr;
+    memset(&mData, 0, sizeof(mData));
+    mpCharacter = nullptr;
+    memset(&mGaugeInfo, 0, sizeof(mGaugeInfo));
+    mFarLength = 4000.0f;
+    mHeadLength = 0.0f;
+    mWorldOffset = MtVector3::Zero;
+    mPrioPos = MtVector3::Zero;
+    mSpacingLvAndLvNum = 0.0f;
+    mSpacingLvNumAndName = 0.0f;
+    mOmCtrledType = -1;
+    mForceUpdate = false;
+    mForceVisible = false;
+    mIsInitDisp = true;
+    mForceDispTime = 0.0f;
+    orBaseF(BASEF_HUD);
+    setEndType(ENDTYPE_EXIT);
+    setArcTag(rArchiveListArray::convTagId("uGUIGaugeEnemy"), 0, false);
+}
+
 uGUIGaugeEnemy::~uGUIGaugeEnemy() {
     if (mpGUIRes == nullptr) {
         return;
@@ -159,9 +211,152 @@ bool uGUIGaugeEnemy::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIGaugeEnemy::setup() {
-    DDON_STUB("uGUIGaugeEnemy::setup")
-    /* stub */
+void uGUIGaugeEnemy::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(2u), true);
+    setPlay(true);
+    setFlowAndInit(3u, false);
+    getCastInstance(mData.mpINST_Null, 6u);
+    getCastInstance(mData.mpINST_Null_enemy, 22u);
+    getCastInstance(mData.mpINST_msg_name, 4u);
+    getCastObject(mData.mpOBJ_msg_name_m_name, 4u, 2u);
+    getCastObjectMessage(mData.mpOBJ_msg_name_m_lang, 4u, 7u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgHud(), 1u));
+    getCastObject(mData.mpOBJ_msg_name_m_lv, 4u, 4u);
+    getCastInstance(mData.mpINST_fix_icon, 19u);
+    getCastInstance(mData.mpINST_fix_icon_quest, 37u);
+    const u32 inst_ids[2] = { 14u, 33u };
+    for (u32 i = 0u; i < 2u; ++i) {
+        mData.mTargetIcons[i].setup(this, inst_ids[i], 1000006u);
+    }
+    getCastInstance(mData.mHateIcon.mpINST_fix_hate, 38u);
+    getCastInstance(mData.mHateIcon.mpINST_hate_anim00, 41u);
+    cGUIUtility::setVisible(mData.mHateIcon.mpINST_hate_anim00, false);
+    cGUIUtility::setExecute(mData.mHateIcon.mpINST_hate_anim00, false);
+    mData.mHateIcon.resetEvaluationPoint();
+    getCastInstance(mData.mpINST_fix_gauge, 2u);
+    getCastObject(mData.mpOBJ_fix_gauge_f_life, 2u, 4u);
+    getCastObject(mData.mpOBJ_fix_gauge_f_anger, 2u, 26u);
+    setSequenceId(mData.mpINST_fix_gauge, 1u, false);
+    cGUIInstNull* inst_null_jyoutai = nullptr;
+    getCastInstance(inst_null_jyoutai, 8u);
+    cGUIInstNull* inst_null_jyoutai_copy = nullptr;
+    getCastDupliInstance(inst_null_jyoutai_copy, inst_null_jyoutai);
+    mData.mpINST_Null_jyoutais[0] = inst_null_jyoutai;
+    mData.mpINST_Null_jyoutais[1] = inst_null_jyoutai_copy;
+    if (inst_null_jyoutai_copy != nullptr) {
+        const f32 x_offset = static_cast<f32>(getVariableInitParamS32FromId(5u));
+        inst_null_jyoutai_copy->setPositionX(inst_null_jyoutai_copy->getPositionX() + x_offset);
+        inst_null_jyoutai_copy->setExecuteTree(true);
+    }
+    for (u32 i = 0u; i < 2u; ++i) {
+        cGUIInstNull* const inst_null = mData.mpINST_Null_jyoutais[i];
+        if (inst_null != nullptr) {
+            cGUIInstance* inst_fix_status = nullptr;
+            if (inst_null->getDuplicateId() == 0xffffffffu) {
+                inst_fix_status = inst_null->getInstanceFromId(7u);
+            } else {
+                inst_fix_status = inst_null->getDuplicateInstanceFromId(7u);
+            }
+            mStatusIcons[i].setup(inst_fix_status);
+        }
+    }
+    mQuestIcon.setup(this, mData.mpINST_fix_icon_quest);
+    mShakeIcon.setup(this, getInstance(35u, false), getInstance(36u, false));
+    mSpacingLvAndLvNum = static_cast<f32>(getVariableInitParamS32FromId(2u));
+    mSpacingLvNumAndName = static_cast<f32>(getVariableInitParamS32FromId(1u));
+    getCastInstance(mRageShrinkIcon.mpINST_Null_angericon, 42u);
+    getCastInstance(mRageShrinkIcon.mpINST_angericon, 43u);
+    getCastObject(mRageShrinkIcon.mpOBJ_fix_angericon_f_gauge, mRageShrinkIcon.mpINST_angericon, 8u);
+    mRageShrinkIcon.mState = RageShrinkIcon::STATE_OFF;
+    cGUIUtility::setVisible(mRageShrinkIcon.mpINST_Null_angericon, false);
+    cGUIUtility::setExecute(mRageShrinkIcon.mpINST_Null_angericon, false);
+    if (mData.mpINST_Null_enemy != nullptr) {
+        mData.mpINST_Null_enemy->setColorScale(MtVector4(mData.mpINST_Null_enemy->getColorScale().x, mData.mpINST_Null_enemy->getColorScale().y, mData.mpINST_Null_enemy->getColorScale().z, 0.0f));
+    }
+    cGUIUtility::setVisible(mData.mpINST_Null_enemy, false);
+    cGUIUtility::setExecute(mData.mpINST_Null_enemy, false);
+    setNextFunc(&uGUIGaugeEnemy::updateInit);
+}
+
+void uGUIGaugeEnemy::TargetIcon::setup(uGUIBase* base, u32 instId, u32 pawnIconSeqId) {
+    if (base == nullptr) {
+        return;
+    }
+    cGUIInstance* t0 = base->getInstance(instId, false);
+    mpINST_fix_target = static_cast<cGUIInstAnimation*>(t0);
+    mType = TYPE_NONE;
+    mPawnIconSeqId = pawnIconSeqId;
+    if (mpINST_fix_target == nullptr) {
+        return;
+    }
+    t0->setVisible(false);
+    if (mpINST_fix_target == nullptr) {
+        return;
+    }
+    mpINST_fix_target->setExecute(false);
+}
+
+void uGUIGaugeEnemy::HateIcon::setup(uGUIBase* base, u32 instId_fix_hate, u32 instId_hate_anim00) {
+    if (base != nullptr) {
+        mpINST_fix_hate = static_cast<cGUIInstAnimation*>(base->getInstance(instId_fix_hate, false));
+        cGUIInstance* t0 = base->getInstance(instId_hate_anim00, false);
+        if ((mpINST_hate_anim00 = static_cast<cGUIInstAnimation*>(t0)) != nullptr) {
+            t0->setVisible(false);
+            if (mpINST_hate_anim00 != nullptr) {
+                mpINST_hate_anim00->setExecute(false);
+            }
+        }
+        mLastEvaluationPercent = 0.0f;
+        mEvaluationPercent = 0.0f;
+        mFrame = 0.0f;
+    } else {
+        mLastEvaluationPercent = 0.0f;
+        mEvaluationPercent = 0.0f;
+        mFrame = 0.0f;
+    }
+}
+
+void uGUIGaugeEnemy::RageShrinkIcon::setup(uGUIBase* base, u32 instId_null_angericon, u32 instId_angericon) {
+    if (base != nullptr) {
+        mpINST_Null_angericon = static_cast<cGUIInstNull*>(base->getInstance(instId_null_angericon, false));
+        cGUIInstance* t0 = base->getInstance(instId_angericon, false);
+        mpINST_angericon = static_cast<cGUIInstAnimation*>(t0);
+        mpOBJ_fix_angericon_f_gauge = static_cast<cGUIObjPolygon*>(base->getObjectFromId(t0, 8u));
+        mState = STATE_OFF;
+        if (mpINST_Null_angericon != nullptr) {
+            mpINST_Null_angericon->setVisible(false);
+            if (mpINST_Null_angericon != nullptr) {
+                mpINST_Null_angericon->setExecute(false);
+            }
+        }
+    } else {
+        mState = STATE_OFF;
+        if (mpINST_Null_angericon != nullptr) {
+            mpINST_Null_angericon->setVisible(false);
+            if (mpINST_Null_angericon != nullptr) {
+                mpINST_Null_angericon->setExecute(false);
+            }
+        }
+    }
+}
+
+void uGUIGaugeEnemy::updateInit() {
+    updateDisp();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGaugeEnemy::updateWait);
+}
+
+void uGUIGaugeEnemy::setCharacter(uCharacter* pCharacter) {
+    if (pCharacter != nullptr) {
+        if ((pCharacter->uDDOModel::mUnitId & 1026u) != 0) {
+            mOmCtrledType = sOmManager::getInstance()->isCtrledEM(pCharacter);
+            mpCharacter = pCharacter;
+        }
+    } else {
+        mpCharacter = pCharacter;
+    }
 }
 
 void uGUIGaugeEnemy::kill() {
@@ -209,19 +404,135 @@ void uGUIGaugeEnemy::applyWorldOffset(const MtVector3& offset, const MtVector3& 
     mWorldOffset = offset;
 }
 
-void uGUIGaugeEnemy::setCharacter(uCharacter* pCharacter) {
-    if (pCharacter != nullptr) {
-        if ((pCharacter->uDDOModel::mUnitId & 1026u) != 0) {
-            mOmCtrledType = sOmManager::getInstance()->isCtrledEM(pCharacter);
-            mpCharacter = pCharacter;
+void uGUIGaugeEnemy::startForceDisp() {
+    mForceDispTime = 8.0f;
+}
+
+void uGUIGaugeEnemy::updateExit() {
+    end();
+}
+
+__attribute__((weak)) void uGUIGaugeEnemy::updateDisp() {
+    DDON_STUB("uGUIGaugeEnemy::updateDisp")
+    /* stub */
+}
+
+void uGUIGaugeEnemy::updateWait() {
+    if (mpCharacter == nullptr || !mpCharacter->isEnable()) {
+        setDispState(false, -1.0f);
+        setNextFunc(&uGUIGaugeEnemy::updateExit);
+        return;
+    }
+    uGUIGaugeEnemyBoss* pBoss = static_cast<sGUIExt*>(sGUI::getInstance())->getGaugeEnemyBoss();
+    if (pBoss != nullptr && pBoss->mpCharacter == mpCharacter) {
+        setDispState(false, -1.0f);
+        mIsInitDisp = true;
+        return;
+    }
+    bool is_visible = false;
+    bool is_update_disp = false;
+    bool isOcdDark = false;
+    uHuman* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl != nullptr) {
+        if (pPl->getOcdCtrlPtr() != nullptr) {
+            isOcdDark = pPl->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_BLIND);
+        }
+    }
+    f32 z = -1.0f;
+    if (!isInvisibleEnemy() && mpCharacter->getThinkMode() == 1 && !mpCharacter->isReturnTerritoryFlag() && !isOcdDark) {
+        mForceDispTime -= getDeltaTime() / sMain::getInstance()->getFps();
+        if (mForceDispTime < 0.0f) {
+            mForceDispTime = 0.0f;
+        }
+        mData.mHateIcon.updateEvaluationPoint(mpCharacter);
+        updatePosition();
+        if (updateScaling()) {
+            f32 alpha;
+            nGUIExt::HeadUiInfo head_ui_info;
+            cGUIUtility::GetHeadUiInfo(head_ui_info, nGUIExt::HEAD_UI_TYPE_ENEMY);
+            if (mForceDispTime <= 0.0f) {
+                f32 size_rate = 1.0f;
+                if (mpCharacter->isEnemy()) {
+                    uEnemy* const enemy = static_cast<uEnemy*>(mpCharacter);
+                    size_rate = enemy->getEnemyGuiDispRate();
+                }
+                alpha = cGUIUtility::CalcHeadUiAlpha(head_ui_info, mpCharacter->getWorldPos(), mPrioPos, sPlayerManager::getInstance()->getMyPlayer(), size_rate);
+            } else {
+                alpha = 1.0f;
+            }
+            if (mpCharacter->getHp(0) != 0 && alpha > 0.0f) {
+                if (mData.mpINST_Null_enemy != nullptr) {
+                    MtVector4 color_scacle = mData.mpINST_Null_enemy->getColorScale();
+                    color_scacle.w = alpha;
+                    mData.mpINST_Null_enemy->setColorScale(color_scacle);
+                    nGUI::DEPTH_STATE depth_state = nGUI::DEPTH_TEST;
+                    if ((head_ui_info.mFlags & nGUIExt::HeadUiInfo::FLAG_DEPTH_OFF_ALWAYS) != 0) {
+                        depth_state = nGUI::DEPTH_DISABLE;
+                        z = 0.0f;
+                    } else {
+                        z = cGUIUtility::getPos(mData.mpINST_Null).z;
+                    }
+                    mData.mpINST_Null_enemy->setDepthState(depth_state);
+                }
+                is_visible = true;
+                is_update_disp = true;
+            } else {
+                if (mData.mpINST_Null_enemy != nullptr) {
+                    MtVector4 color_scacle = mData.mpINST_Null_enemy->getColorScale();
+                    f32 alpha = color_scacle.w * 0.6f;
+                    if (alpha > 0.01f) {
+                        is_visible = true;
+                    } else {
+                        alpha = 0.0f;
+                    }
+                    color_scacle.w = alpha;
+                    mData.mpINST_Null_enemy->setColorScale(color_scacle);
+                }
+            }
         }
     } else {
-        mpCharacter = pCharacter;
+        mForceDispTime = 0.0f;
+    }
+    if (!is_visible) {
+        setDispState(false, z);
+    } else {
+        setDispState(true, z);
+        if (is_update_disp) {
+            updateDisp();
+        }
     }
 }
 
-void uGUIGaugeEnemy::startForceDisp() {
-    mForceDispTime = 8.0f;
+void uGUIGaugeEnemy::setDispState(bool isVisible, f32 z) {
+    if (!isVisible) {
+        z = -1.0f;
+        if (mData.mpINST_Null_enemy != nullptr) {
+            MtVector4 colorScale = mData.mpINST_Null_enemy->getColorScale();
+            colorScale.w = 0.0f;
+            mData.mpINST_Null_enemy->setColorScale(colorScale);
+        }
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->setPrioHandleDistCam(mPrioIssueIdx, z);
+    cGUIUtility::setVisible(mData.mpINST_Null_enemy, isVisible);
+    cGUIUtility::setExecute(mData.mpINST_Null_enemy, isVisible);
+    setDraw(isVisible);
+}
+
+void uGUIGaugeEnemy::HateIcon::updateEvaluationPoint(uCharacter* character) {
+    f32 evaluation_percent = 0.0f;
+    uHuman* const player = sPlayerManager::getInstance()->getMyPlayer();
+    if (character != nullptr && player != nullptr) {
+        cEvaluationName::cEvaluation* const evaluation = character->getEvaluation();
+        if (evaluation != nullptr) {
+            const f32 max_evaluation_point = cEvaluationName::cEvaluation::getCategoryMax(evaluation->getResource(), cEvaluationName::cEvaluationPoint::CAT_PROVO);
+            if (max_evaluation_point > 0.0f) {
+                const f32 evaluation_point = evaluation->getUnitEvaPoint(player, cEvaluationName::cEvaluationPoint::CAT_PROVO);
+                evaluation_percent = evaluation_point * 100.0f / max_evaluation_point;
+            }
+        }
+    }
+    mLastEvaluationPercent = mEvaluationPercent;
+    mEvaluationPercent = evaluation_percent;
 }
 
 bool uGUIGaugeEnemy::updateScaling() {
@@ -296,103 +607,9 @@ void uGUIGaugeEnemy::updateName() {
                   mData.mpOBJ_msg_name_m_name, mSpacingLvAndLvNum, mSpacingLvNumAndName);
 }
 
-void uGUIGaugeEnemy::updateExit() {
-    end();
-}
-
-void uGUIGaugeEnemy::updateInit() {
-    updateDisp();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGaugeEnemy::updateWait);
-}
-
-__attribute__((weak)) void uGUIGaugeEnemy::updateWait() {
-    DDON_STUB("uGUIGaugeEnemy::updateWait")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIGaugeEnemy::updateDisp() {
-    DDON_STUB("uGUIGaugeEnemy::updateDisp")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIGaugeEnemy::setDispState(bool isVisible, f32 z) {
-    DDON_STUB("uGUIGaugeEnemy::setDispState")
-    /* stub */
-}
-
-inline uGUIGaugeEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGaugeEnemy::MyDTI uGUIGaugeEnemy::DTI("uGUIGaugeEnemy", &::uGUIBase::DTI, 3488ul, 0u, 0u);
-
-MtObject* uGUIGaugeEnemy::MyDTI::newInstance() const {
-    return new (16u) uGUIGaugeEnemy;
-}
-
-void uGUIGaugeEnemy::TargetIcon::setup(uGUIBase* base, u32 instId, u32 pawnIconSeqId) {
-    if (base == nullptr) {
-        return;
-    }
-    cGUIInstance* t0 = base->getInstance(instId, false);
-    mpINST_fix_target = static_cast<cGUIInstAnimation*>(t0);
-    mType = TYPE_NONE;
-    mPawnIconSeqId = pawnIconSeqId;
-    if (mpINST_fix_target == nullptr) {
-        return;
-    }
-    t0->setVisible(false);
-    if (mpINST_fix_target == nullptr) {
-        return;
-    }
-    mpINST_fix_target->setExecute(false);
-}
-
-void uGUIGaugeEnemy::HateIcon::setup(uGUIBase* base, u32 instId_fix_hate, u32 instId_hate_anim00) {
-    if (base != nullptr) {
-        mpINST_fix_hate = static_cast<cGUIInstAnimation*>(base->getInstance(instId_fix_hate, false));
-        cGUIInstance* t0 = base->getInstance(instId_hate_anim00, false);
-        if ((mpINST_hate_anim00 = static_cast<cGUIInstAnimation*>(t0)) != nullptr) {
-            t0->setVisible(false);
-            if (mpINST_hate_anim00 != nullptr) {
-                mpINST_hate_anim00->setExecute(false);
-            }
-        }
-        mLastEvaluationPercent = 0.0f;
-        mEvaluationPercent = 0.0f;
-        mFrame = 0.0f;
-    } else {
-        mLastEvaluationPercent = 0.0f;
-        mEvaluationPercent = 0.0f;
-        mFrame = 0.0f;
-    }
-}
-
-void uGUIGaugeEnemy::HateIcon::updateEvaluationPoint(uCharacter* character) {
-    if (character != nullptr) {
-        uPlayer* t0 = sPlayerManager::getInstance()->getMyPlayer();
-        if (t0 != nullptr) {
-            cEvaluationName::cEvaluation* const evaluation = character->getEvaluation();
-            if (evaluation != nullptr) {
-                const f32 max_evaluation_point = cEvaluationName::cEvaluation::getCategoryMax(evaluation->getResource(), 5u);
-                if (max_evaluation_point > 0.0f) {
-                    const f32 evaluation_point = evaluation->getUnitEvaPoint(static_cast<uDDOModel*>(t0), 5u);
-                    mLastEvaluationPercent = mEvaluationPercent;
-                    mEvaluationPercent = (100.0f * evaluation_point) / max_evaluation_point;
-                } else {
-                    mLastEvaluationPercent = mEvaluationPercent;
-                    mEvaluationPercent = 0.0f;
-                }
-            } else {
-                mLastEvaluationPercent = mEvaluationPercent;
-                mEvaluationPercent = 0.0f;
-            }
-        } else {
-            mLastEvaluationPercent = mEvaluationPercent;
-            mEvaluationPercent = 0.0f;
-        }
-    } else {
-        mLastEvaluationPercent = mEvaluationPercent;
-        mEvaluationPercent = 0.0f;
-    }
+__attribute__((weak)) bool uGUIGaugeEnemy::RageShrinkIcon::update(const uCharacter* character, bool isInit, bool isAngerDamage) {
+    DDON_STUB("uGUIGaugeEnemy::RageShrinkIcon::update")
+    return {};
 }
 
 void uGUIGaugeEnemy::HateIcon::resetEvaluationPoint() {
@@ -406,35 +623,6 @@ uGUIGaugeEnemy::RageShrinkIcon::RageShrinkIcon() {
     mpOBJ_fix_angericon_f_gauge = nullptr;
     mpINST_angericon = nullptr;
     mpINST_Null_angericon = nullptr;
-}
-
-void uGUIGaugeEnemy::RageShrinkIcon::setup(uGUIBase* base, u32 instId_null_angericon, u32 instId_angericon) {
-    if (base != nullptr) {
-        mpINST_Null_angericon = static_cast<cGUIInstNull*>(base->getInstance(instId_null_angericon, false));
-        cGUIInstance* t0 = base->getInstance(instId_angericon, false);
-        mpINST_angericon = static_cast<cGUIInstAnimation*>(t0);
-        mpOBJ_fix_angericon_f_gauge = static_cast<cGUIObjPolygon*>(base->getObjectFromId(t0, 8u));
-        mState = STATE_OFF;
-        if (mpINST_Null_angericon != nullptr) {
-            mpINST_Null_angericon->setVisible(false);
-            if (mpINST_Null_angericon != nullptr) {
-                mpINST_Null_angericon->setExecute(false);
-            }
-        }
-    } else {
-        mState = STATE_OFF;
-        if (mpINST_Null_angericon != nullptr) {
-            mpINST_Null_angericon->setVisible(false);
-            if (mpINST_Null_angericon != nullptr) {
-                mpINST_Null_angericon->setExecute(false);
-            }
-        }
-    }
-}
-
-__attribute__((weak)) bool uGUIGaugeEnemy::RageShrinkIcon::update(const uCharacter* character, bool isInit, bool isAngerDamage) {
-    DDON_STUB("uGUIGaugeEnemy::RageShrinkIcon::update")
-    return {};
 }
 
 uGUIGaugeEnemy::RageShrinkIcon::STATE uGUIGaugeEnemy::RageShrinkIcon::checkState(const uCharacter* character, bool isAngerDamage) const {
@@ -490,8 +678,22 @@ bool uGUIGaugeEnemy::IOcdIcon::isOcdAccumulating(u32 ocdId) const {
     return false;
 }
 
-__attribute__((weak)) void uGUIGaugeEnemy::IOcdIcon::setOcdIcon(u32 iconIndex, u32 ocdId, nGUIExt::OCD_ICON_ANIM iconAnim, f32 animFrame) {
-    DDON_STUB("uGUIGaugeEnemy::IOcdIcon::setOcdIcon")
-    /* stub */
+void uGUIGaugeEnemy::IOcdIcon::setOcdIcon(u32 iconIndex, u32 ocdId, nGUIExt::OCD_ICON_ANIM iconAnim, f32 animFrame) {
+    cGUIInstNull* const inst_null = mOwner.mData.mpINST_Null_jyoutais[iconIndex];
+    if (inst_null == nullptr) {
+        return;
+    }
+    inst_null->setVisible(true);
+    inst_null->setExecute(true);
+    
+    const f32 icon_alpha = iconAnim == nGUIExt::OCD_ICON_ANIM_ACCUMULATING ? 0.5f : 1.0f;
+    const MtVector4 icon_color_scale(1.0f, 1.0f, 1.0f, icon_alpha);
+    cGUIUtility::setColorScale(inst_null, icon_color_scale);
+    
+    uGUIGaugeEnemy::SetStatusIcon(mOwner.mStatusIcons[iconIndex], ocdId, iconAnim, animFrame, mCharacter);
+}
+
+const MtDTI& uGUIGaugeEnemy::getDTI() const {
+    return uGUIGaugeEnemy::DTI;
 }
 

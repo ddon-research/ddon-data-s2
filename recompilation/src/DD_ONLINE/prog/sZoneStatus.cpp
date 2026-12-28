@@ -25,6 +25,7 @@
 #include "sNpcManager.h"
 #include "sPlayerManager.h"
 #include "sUnitManager.h"
+#include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
@@ -33,8 +34,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sZoneStatus::getDTI() const {
-    return sZoneStatus::DTI;
+inline sZoneStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sZoneStatus::MyDTI sZoneStatus::DTI("sZoneStatus", &::cSystem::DTI, 72ul, 0u, 0u);
+
+sZoneStatus* sZoneStatus::mpInstance;
+
+MtObject* sZoneStatus::MyDTI::newInstance() const {
+    return new (16u) sZoneStatus;
 }
 
 void* sZoneStatus::operator new(size_t sz, u32 align) {
@@ -52,127 +59,22 @@ sZoneStatus::~sZoneStatus() {
 }
 
 void sZoneStatus::move() {
-    // Approximate from the ELF
     u32 num = sPlayerManager::getInstance()->getUnitNum();
-    if (num != 0) {
-        sPlayerManager* v0_0 = sPlayerManager::getInstance();
-        u32 v0_1 = num;
-        unsigned int i0_3 = 0;
-        const MtDTI* v1_0;
-        MtObject* v1_9;
-        for (;;) {
-            if (v0_1 == 0) {
-                goto region_875020;
-            } else {
-                if (i0_3 >= v0_1) {
-                    goto region_875020;
-                } else {
-                    v1_9 = v0_0->mRefArray.mpArray[static_cast<int>(i0_3)];
-                    if (v1_9 == nullptr) {
-                        goto region_875020;
-                    } else {
-                        const MtDTI& t0 = v1_9->getDTI();
-                        MT_CTSTR v1_1 = uHuman::DTI.mName;
-                        if (v1_1 != t0.mName) {
-                            v1_0 = &t0;
-                            for (;;) {
-                                if (v1_0->mpParent == nullptr) {
-                                    goto region_875020;
-                                } else {
-                                    if (v1_1 != v1_0->mpParent->mName) {
-                                        v1_0 = v1_0->mpParent;
-                                    } else {
-                                        break;
-                                    }
-                                }
-                            }
-                            if (v1_9 == nullptr) {
-                                goto region_875020;
-                            }
-                        }
-                    }
-                }
-            }
-            updateZoneStatus(static_cast<uHuman*>(v1_9));
-            region_875020:;
-            if (num == (i0_3 + 1u)) {
-                break;
-            } else {
-                v0_0 = sPlayerManager::getInstance();
-                v0_1 = sPlayerManager::getInstance()->mRefArray.mLength;
-                i0_3 += 1u;
-            }
+    for (u32 i = 0; i < num; i++) {
+        uHuman* p_pl = sPlayerManager::getInstance()->getUnit<uHuman>(i);
+        if (p_pl == nullptr) {
+            continue;
         }
+        updateZoneStatus(p_pl);
     }
-    if (sNpcManager::getInstance()->getUnitNum() != 0) {
-        sNpcManager* v6_0 = sNpcManager::getInstance();
-        u32 v6_1 = sNpcManager::getInstance()->getUnitNum();
-        unsigned int i6_3 = 0;
-        num = sNpcManager::getInstance()->getUnitNum();
-        const MtDTI* v7_0;
-        MtObject* v7_9;
-        for (;;) {
-            if (v6_1 == 0) {
-                goto region_8750c0;
-            } else {
-                if (i6_3 >= v6_1) {
-                    goto region_8750c0;
-                } else {
-                    v7_9 = v6_0->mRefArray.mpArray[static_cast<int>(i6_3)];
-                    if (v7_9 == nullptr) {
-                        goto region_8750c0;
-                    } else {
-                        const MtDTI& t2 = v7_9->getDTI();
-                        MT_CTSTR v7_1 = uNpc::DTI.mName;
-                        if (v7_1 != t2.mName) {
-                            v7_0 = &t2;
-                            for (;;) {
-                                if (v7_0->mpParent == nullptr) {
-                                    goto region_8750c0;
-                                } else {
-                                    if (v7_1 != v7_0->mpParent->mName) {
-                                        v7_0 = v7_0->mpParent;
-                                    } else {
-                                        break;
-                                    }
-                                }
-                            }
-                            if (v7_9 == nullptr) {
-                                goto region_8750c0;
-                            }
-                        }
-                    }
-                }
-            }
-            if (static_cast<uNpc*>(v7_9)->isAttend()) {
-                updateZoneStatus(static_cast<uHuman*>(v7_9));
-            }
-            region_8750c0:;
-            if (num == (i6_3 + 1u)) {
-                break;
-            } else {
-                v6_0 = sNpcManager::getInstance();
-                v6_1 = sNpcManager::getInstance()->mRefArray.mLength;
-                i6_3 += 1u;
-            }
+    num = sNpcManager::getInstance()->getUnitNum();
+    for (u32 i = 0; i < num; i++) {
+        uNpc* p_npc = sNpcManager::getInstance()->getUnit<uNpc>(i);
+        if (p_npc == nullptr || !p_npc->isAttend()) {
+            continue;
         }
+        updateZoneStatus(p_npc);
     }
-}
-
-void sZoneStatus::reset() {
-    mZoneStatusStack.releaseZoneAll();
-}
-
-u32 sZoneStatus::addZoneStatus(rZone* pZone, const MtVector3& pos) {
-    return mZoneStatusStack.addZone(pZone, pos);
-}
-
-void sZoneStatus::eraseZoneStatus(u32 handle) {
-    mZoneStatusStack.releaseZone(handle);
-}
-
-void sZoneStatus::releaseZoneStatus() {
-    mZoneStatusStack.releaseZoneAll();
 }
 
 bool sZoneStatus::updateZoneStatus(uHuman* pChar) {
@@ -192,6 +94,22 @@ bool sZoneStatus::updateZoneStatus(uHuman* pChar) {
         }
     }
     return ret;
+}
+
+void sZoneStatus::reset() {
+    mZoneStatusStack.releaseZoneAll();
+}
+
+void sZoneStatus::releaseZoneStatus() {
+    mZoneStatusStack.releaseZoneAll();
+}
+
+u32 sZoneStatus::addZoneStatus(rZone* pZone, const MtVector3& pos) {
+    return mZoneStatusStack.addZone(pZone, pos);
+}
+
+void sZoneStatus::eraseZoneStatus(u32 handle) {
+    mZoneStatusStack.releaseZone(handle);
 }
 
 bool sZoneStatus::callbackNotified(uHuman* pChar, const nZone::cLayoutElement& e) {
@@ -218,13 +136,7 @@ bool sZoneStatus::callbackNotified(uHuman* pChar, const nZone::cLayoutElement& e
     return ret;
 }
 
-inline sZoneStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sZoneStatus::MyDTI sZoneStatus::DTI("sZoneStatus", &::cSystem::DTI, 72ul, 0u, 0u);
-
-sZoneStatus* sZoneStatus::mpInstance;
-
-MtObject* sZoneStatus::MyDTI::newInstance() const {
-    return new (16u) sZoneStatus;
+const MtDTI& sZoneStatus::getDTI() const {
+    return sZoneStatus::DTI;
 }
 

@@ -1181,15 +1181,6 @@ inline uGUIAreaMaster::cSuppliesItem::cSuppliesItem() : mpObjMsg(static_cast<cGU
 inline uGUIAreaMaster::cSuppliesItem::~cSuppliesItem() {
 }
 
-inline uGUIAreaMaster::stMonsterItem::stMonsterItem() {
-}
-
-inline uGUIAreaMaster::stDeliverItem::stDeliverItem() {
-}
-
-inline uGUIAreaMaster::stMoneyItem::stMoneyItem() {
-}
-
 inline uGUIAreaMaster::stQuickPartyItem::stQuickPartyItem() {
     this->mpObjNullPointer = nullptr;
     this->mpInstAnimIcon = nullptr;
@@ -1280,12 +1271,37 @@ inline uGUIAreaMaster::cSuppliesInfo::cSuppliesInfo() : uGUIBase::cScrollListInf
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cMenuBase.h"
+#include "cNetSessionManager.h"
 #include "rAreaMasterSpotData.h"
 #include "sMenu.h"
 #include "uGUIGiveAndTake.h"
 #include "uGUIPopDetail01.h"
 #include "uGUIPopTopSel.h"
 #include "uGUISystemMsg.h"
+
+inline void uGUIAreaMaster::cancelSuppliesReceive() {
+    if (mpGUIGiveAndTake != nullptr) {
+        mpGUIGiveAndTake->resetItemInfo();
+        mpGUIGiveAndTake->setSleep(true);
+    }
+    if (mMode == MODE_NORMAL) {
+        setFlowId(FLOW_TOP);
+    } else {
+        setFlowId(FLOW_END);
+    }
+}
+
+inline void uGUIAreaMaster::cancelToTop() {
+    setFlowId(FLOW_TOP);
+}
+
+inline void uGUIAreaMaster::clearQuestInfo() {
+    clearInfoVisible();
+    setInstanceVisible(mQuestInfo.mpInstAnimEmblem, false);
+    setObjectMessage(mQuestInfo.mpObjMsgQuestTitle, "", 0, false);
+    setInstanceVisible(mQuestInfo.mScrollCtrl.getInstNullScroll(), false);
+    mQuestInfo.mNowScheduleId = nQuest::INVALID_SCHEDULE_ID;
+}
 
 inline void uGUIAreaMaster::drawDetail(u32 item_id) {
     switch (mFlowId) {
@@ -1310,8 +1326,72 @@ inline void uGUIAreaMaster::drawDetail(u32 item_id) {
     }
 }
 
+inline void uGUIAreaMaster::eventCheck() {
+    switch (mFlowId) {
+    case FLOW_QUEST_LIST:
+    case FLOW_QUEST_INFO:
+        setFlowId(FLOW_QUEST_MAP);
+        break;
+    case FLOW_SPOT_LIST:
+    case FLOW_SPOT_INFO:
+        setFlowId(FLOW_SPOT_MAP);
+        break;
+    }
+}
+
+inline void uGUIAreaMaster::eventClose() {
+    switch (mFlowId) {
+    case FLOW_QUEST_LIST:
+    case FLOW_QUEST_INFO_WAIT:
+    case FLOW_QUEST_INFO:
+        cancelToTop();
+        break;
+    case FLOW_SPOT_LIST:
+    case FLOW_SPOT_INFO:
+    case FLOW_HISTORY:
+    case FLOW_SUPPLIES_LIST:
+        if (mMode == MODE_NORMAL) {
+            setFlowId(FLOW_TOP);
+        } else {
+            setFlowId(FLOW_END);
+        }
+        break;
+    }
+}
+
 inline MT_CTSTR uGUIAreaMaster::getCmnMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
+
+inline u32 uGUIAreaMaster::getFlowType(u32 flow_id) {
+    switch (flow_id) {
+    case FLOW_TOP:
+        return FLOW_TYPE_TOP;
+    case FLOW_QUEST_LIST:
+    case FLOW_QUEST_INFO_WAIT:
+    case FLOW_QUEST_INFO:
+    case FLOW_QUEST_CONFIRM:
+    case FLOW_QUEST_CONFIRM_WAIT:
+    case FLOW_QUEST_MAP:
+        return FLOW_TYPE_QUEST;
+    case FLOW_SPOT_LIST:
+    case FLOW_SPOT_INFO:
+    case FLOW_SPOT_MAP:
+    case FLOW_QUICK_PARTY:
+    case FLOW_QUICK_PARTY_CANCEL:
+    case FLOW_PAWN_EXPEDITION:
+        return FLOW_TYPE_SPOT;
+    case FLOW_HISTORY:
+    case FLOW_SUPPLIES_LIST:
+        return FLOW_TYPE_HISTORY;
+    case FLOW_SUPPLIES_TALK:
+    case FLOW_SUPPLIES_RECEIVE:
+        return FLOW_TYPE_SUPPLIES;
+    case FLOW_END:
+        return FLOW_TYPE_END;
+    default:
+        return FLOW_TYPE_NONE;
+    }
 }
 
 inline uGUIAreaMaster::cListInfo* uGUIAreaMaster::getListInfo(u32 index) {
@@ -1435,6 +1515,14 @@ inline void uGUIAreaMaster::inputTop() {
     }
 }
 
+inline bool uGUIAreaMaster::isPawnExpeditionReqSuccess() {
+    return mIsPawnExpeditionReqSuccess;
+}
+
+inline bool uGUIAreaMaster::isPawnExpeditionSally() {
+    return mIsPawnExpeditionSally;
+}
+
 inline bool uGUIAreaMaster::isPawnHotSpot(u32 spot_id) {
     const nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_INFO_RES* pData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionSallyInfoPacket();
     if (pData == nullptr) {
@@ -1463,6 +1551,21 @@ inline void uGUIAreaMaster::setMapScheduleId(u32 schedule_id) {
     }
 }
 
+inline void uGUIAreaMaster::setRequest(u32 flag) {
+    mRequestFlag |= 1u << flag;
+}
+
+inline void uGUIAreaMaster::updateDialog() {
+    if (mpGUISystemMsg != nullptr) {
+        if (mpGUISystemMsg->getResult() != RESULT_EXIT) {
+            return;
+        }
+        mpGUISystemMsg->exitGUI();
+    }
+    mpGUISystemMsg = nullptr;
+    setFlowId(FLOW_TOP);
+}
+
 inline void uGUIAreaMaster::updateQuestConfirm() {
     if (mpGUISystemMsg != nullptr) {
         if (mpGUISystemMsg->mResult != RESULT_EXIT) {
@@ -1483,6 +1586,28 @@ inline void uGUIAreaMaster::updateQuestConfirm() {
     static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
 }
 
+inline void uGUIAreaMaster::updateQuestInfoWait() {
+    if (!mQuestInfo.mIsUpdate) {
+        setFlowId(FLOW_QUEST_INFO);
+    }
+}
+
+inline void uGUIAreaMaster::updateQuickParty() {
+    if (sMenu::getInstance()->getMenuQuickMatch()->moveQuickMatch() != nMenu::MENU_RET_CONTINUE) {
+        setFlowId(FLOW_SPOT_INFO);
+    }
+}
+
+inline void uGUIAreaMaster::updateQuickPartyCancel() {
+    if (sMenu::getInstance()->getMenuQuickMatchCancel()->moveQuickMatchCancel() != nMenu::MENU_RET_CONTINUE) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isNowQuickMatchFlow()) {
+            setFlowId(FLOW_SPOT_INFO);
+        } else {
+            setFlowId(FLOW_QUICK_PARTY);
+        }
+    }
+}
+
 inline void uGUIAreaMaster::updateSuppliesReceive() {
     if (mpGUIGiveAndTake != nullptr) {
         if (mpGUIGiveAndTake->mResult == RESULT_EXIT) {
@@ -1500,7 +1625,66 @@ inline void uGUIAreaMaster::updateSuppliesReceive() {
     }
 }
 
+inline void uGUIAreaMaster::updateSuppliesReceiveWait() {
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isItemCBF(sGUIExt::ITEMCBF_SUPPLIES) && !static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+        if (mMode == MODE_NORMAL) {
+            setRequest(0);
+            requestServer(FLOW_TOP);
+        } else {
+            setFlowId(FLOW_END);
+        }
+    }
+}
+
+inline void uGUIAreaMaster::updateSuppliesTalk() {
+    if (mSuppliesTalkNo < 0 && static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->finishNpcWindow();
+        setFlowId(FLOW_SUPPLIES_RECEIVE);
+    }
+}
+
+inline MtAllocator* uGUIAreaMaster::cListInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUIAreaMaster::cListInfo::DTI);
+}
+
+inline MtAllocator* uGUIAreaMaster::cPointInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUIAreaMaster::cPointInfo::DTI);
+}
+
+inline uGUIAreaMaster::cSpotTexLoader::cSpotTexLoader() : mSpotId(0) {
+}
+
+inline MtAllocator* uGUIAreaMaster::cSuppliesHeaderInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUIAreaMaster::cSuppliesHeaderInfo::DTI);
+}
+
+inline MtAllocator* uGUIAreaMaster::cSuppliesInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUIAreaMaster::cSuppliesInfo::DTI);
+}
+
+inline uGUIAreaMaster::stDeliverItem::stDeliverItem() : mpInstAnim(nullptr), mpObjNullPointer(nullptr), mpObjMsgName(nullptr) {
+    // unproven
+}
+
+inline uGUIAreaMaster::stMoneyItem::stMoneyItem() : mpInstAnim(nullptr), mpObjMsgVal(nullptr), mpObjMsgUnit(nullptr), mpObjMsgUnknown(nullptr) {
+    // unproven
+}
+
+inline uGUIAreaMaster::stMonsterItem::stMonsterItem() : mpInstAnim(nullptr), mpObjNullPointer(nullptr), mpObjMsgLv(nullptr), mpObjMsgLvVal(nullptr), mpObjMsgName(nullptr) {
+    // unproven
+}
+
 inline uGUIAreaMaster::stPointInfo::stPointInfo() : mpInstNull(nullptr), mpObjMsgTitle(nullptr), mpObjMsgPreWeek(nullptr), mpObjMsgPrePt(nullptr), mpObjMsgPrePtVal(nullptr), mpObjMsgThisWeek(nullptr), mpObjMsgThisPt(nullptr), mpObjMsgThisPtVal(nullptr) {
+}
+
+inline uGUIAreaMaster::stQuestBonusItem::stQuestBonusItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgTitle(nullptr), mpObjMsgCaption(nullptr), mpObjMsgTerm(nullptr), mpObjPolyLine(nullptr) {
+}
+
+inline uGUIAreaMaster::stRewardItem::stRewardItem() : mpInstNull(nullptr), mpInstAnimSpecial(nullptr) {
 }
 
 inline uGUIAreaMaster::stVariable::stVariable() : mParam_questlist(0), mParam_questheader(0), mParam_reward(0), mParam_cr_list00_x(0), mParam_tab00(0), mParam_cr_list01_x(0), mParam_monsterlist(0), mParam_list_goods(0), mParam_spacing_reward(0), mParam_size_questlv(0), mParam_size_condition(0), mParam_ofst_condition(0), mParam_size_caption(0), mParam_ofst_caption(0), mParam_size_monster(0), mParam_size_rewardheader(0), mParam_size_reward(0), mParam_size_reward01(0), mParam_size_spotimg(0), mParam_size_specialtyheader(0), mParam_size_selectreward(0), mParam_size_specialty(0), mParam_charges_size_x(0), mParam_size_suppliesheader(0), mParam_size_supplieslist(0), mParam_tooltip_y(0), mParam_size_bonuslist(0), mParam_ofst_bonuslist(0) {

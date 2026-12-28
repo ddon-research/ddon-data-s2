@@ -161,6 +161,21 @@ inline uFSMTask::uFSMTask() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cFSMTaskCtrl::deleteAllFSMTask() {
+    const u32 size = mFSMTaskList.size();
+    for (u32 i = 0; i < size; i++) {
+        uFSMTask* pTask = static_cast<uFSMTask*>(mFSMTaskList[i]);
+        if (pTask == nullptr) {
+            continue;
+        }
+        if (!pTask->isEnable()) {
+            continue;
+        }
+        pTask->kill();
+    }
+    mFSMTaskList.clear(true);
+}
+
 inline void uFSMTask::setFSMOrder(cFSMCore* pCore, u32 taskType) {
     mpCore = pCore;
     mType = taskType;

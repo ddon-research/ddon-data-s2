@@ -32,178 +32,124 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpFsmCtrl::getDTI() const {
-    return cpFsmCtrl::DTI;
+inline cpFsmCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpFsmCtrl::MyDTI cpFsmCtrl::DTI("cpFsmCtrl", &::cpComponent::DTI, 224ul, 0u, 0u);
+
+MtObject* cpFsmCtrl::MyDTI::newInstance() const {
+    return new (16u) cpFsmCtrl;
 }
 
 void* cpFsmCtrl::operator new(size_t sz, u32 align) {
     return cpFsmCtrl::getAllocator()->memAlloc(sz, align, cpFsmCtrl::DTI.getID());
 }
 
-__attribute__((weak)) bool cpFsmCtrl::setupFSM(MT_CTSTR filePath) {
-    DDON_STUB("cpFsmCtrl::setupFSM")
-    return {};
+bool cpFsmCtrl::setupFSM(MT_CTSTR filePath) {
+    if (filePath == nullptr) {
+        return false;
+    }
+    if (mpFSMUnit != nullptr) {
+        delete mpFSMUnit;
+        mpFSMUnit = nullptr;
+    }
+    mpFSMUnit = new (16u) cFSMUnit;
+    if (mpFSMUnit == nullptr) {
+        return false;
+    }
+    mpFSMUnit->setOwner(this);
+    mpFSMUnit->setupFSM(filePath);
+    mIsPlayOK = true;
+    if (getOwner() != nullptr) {
+        uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner()->cast(uDDOModel::DTI));
+        if (pOwner != nullptr) {
+            if (pOwner->isNpc()) {
+                uControlNpc* pCtrl = static_cast<uControlNpc*>(pOwner->getCtrl()->cast(uControlNpc::DTI));
+                if (pCtrl != nullptr) {
+                    if (pCtrl->isFsmEventNpc()) {
+                        mIsPlayOK = false;
+                    }
+                }
+            }
+            if (pOwner->isEnemy()) {
+                uControlEnemy* pCtrl = static_cast<uControlEnemy*>(pOwner->getCtrl()->cast(uControlEnemy::DTI));
+                if (pCtrl != nullptr) {
+                    if (pCtrl->isFsmEvent()) {
+                        mIsPlayOK = false;
+                        uEnemy* pEnemy = static_cast<uEnemy*>(pOwner);
+                        pEnemy->getScrCollisionPtr()->setActive(false);
+                        pEnemy->setMotionSpeed(0, 0.0f);
+                    }
+                }
+            }
+        }
+    }
+    return true;
 }
 
 void cpFsmCtrl::move() {
-    // Approximate from the ELF
-    if (mpFSMUnit == nullptr) {
+    if (!(mpFSMUnit != nullptr && mpFSMUnit->isEnable())) {
         return;
-    } else {
-        if (!mpFSMUnit->isEnable()) {
+    }
+    if (!mIsPlayOK) {
+        if (sArea::getInstance()->getArea(2) != nullptr && !static_cast<aStage*>(sArea::getInstance()->getArea(2))->isFsmEventPlay()) {
             return;
-        } else {
-            if (!mIsPlayOK) {
-                if (sArea::getInstance()->mpArea[2] != nullptr) {
-                    if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isFsmEventPlay()) {
-                        return;
+        }
+        mIsPlayOK = true;
+        if (getOwner() != nullptr) {
+            uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner()->cast(uDDOModel::DTI));
+            if (pOwner != nullptr) {
+                uControlEnemy* pCtrl = static_cast<uControlEnemy*>(pOwner->getCtrl()->cast(uControlEnemy::DTI));
+                if (pCtrl != nullptr && pCtrl->isFsmEvent()) {
+                    uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner()->cast(uDDOModel::DTI));
+                    if (pOwner != nullptr && pOwner->isEnemy()) {
+                        pOwner->getScrCollisionPtr()->setActive(true);
+                        pOwner->setMotionSpeed(0u, 1.0f);
                     }
-                }
-                mIsPlayOK = true;
-                MtObject* v0_3 = getOwner();
-                if (v0_3 != nullptr) {
-                    const MtDTI& t4 = v0_3->getDTI();
-                    MT_CTSTR v0_1 = uDDOModel::DTI.mName;
-                    const MtDTI* v0_0 = &t4;
-                    const MtDTI* v1_0;
-                    const MtDTI* v2_0;
-                    for (;;) {
-                        if (v0_1 != v0_0->mName) {
-                            if (v0_0->mpParent != nullptr) {
-                                v0_0 = v0_0->mpParent;
-                            } else {
-                                break;
-                            }
-                        } else {
-                            uDDOModel* pOwner = static_cast<uDDOModel*>(v0_3);
-                            uControl* v1_3 = pOwner->getCtrl();
-                            const MtDTI& t6 = v1_3->getDTI();
-                            MT_CTSTR v1_1 = uControlEnemy::DTI.mName;
-                            v1_0 = &t6;
-                            for (;;) {
-                                if (v1_1 != v1_0->mName) {
-                                    if (v1_0->mpParent != nullptr) {
-                                        v1_0 = v1_0->mpParent;
-                                    } else {
-                                        goto loop_47fb74_end;
-                                    }
-                                } else {
-                                    if (v1_3 == nullptr) {
-                                        goto loop_47fb74_end;
-                                    } else {
-                                        uControlEnemy* pCtrl = static_cast<uControlEnemy*>(v1_3);
-                                        if (!pCtrl->isFsmEvent()) {
-                                            goto loop_47fb74_end;
-                                        } else {
-                                            MtObject* v2_3 = getOwner();
-                                            const MtDTI& t7 = v2_3->getDTI();
-                                            MT_CTSTR v2_1 = uDDOModel::DTI.mName;
-                                            v2_0 = &t7;
-                                            for (;;) {
-                                                if (v2_1 != v2_0->mName) {
-                                                    if (v2_0->mpParent != nullptr) {
-                                                        v2_0 = v2_0->mpParent;
-                                                    } else {
-                                                        goto loop_47fba3_end;
-                                                    }
-                                                } else {
-                                                    if (v2_3 != nullptr) {
-                                                        if (static_cast<uDDOModel*>(v2_3)->isEnemy()) {
-                                                            static_cast<uDDOModel*>(v2_3)->getScrCollisionPtr()->setActive(true);
-                                                            static_cast<uDDOModel*>(v2_3)->setMotionSpeed(0u, 1.0f);
-                                                        }
-                                                    }
-                                                    goto loop_47fba3_end;
-                                                }
-                                            }
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                            loop_47fba3_end:;
-                            break;
-                        }
-                    }
-                    loop_47fb74_end:;
                 }
             }
         }
     }
-    MtObject* v4_3 = getOwner();
-    const MtDTI* v4_0;
-    MT_CTSTR v4_1;
-    if (v4_3 == nullptr) {
+    if (getOwner() == nullptr) {
         return;
-    } else {
-        const MtDTI& t0 = v4_3->getDTI();
-        v4_1 = uDDOModel::DTI.mName;
-        v4_0 = &t0;
     }
-    for (;;) {
-        if (v4_1 == v4_0->mName) {
-            uDDOModel* pOwner = static_cast<uDDOModel*>(v4_3);
-            if (pOwner->getCtrl() != nullptr) {
-                bool t1 = pOwner->getCtrl()->mIsCommunicate;
-                bool t2 = pOwner->isMaster();
-                if (t1) {
-                    if (!t2) {
-                        if (pOwner->getCtrl()->mCtrlType == 16) {
-                            if (!mpFSMUnit->isChangeMaster()) {
-                                mpFSMUnit->mIsChangeMaster = true;
-                                uHuman* pHuman = static_cast<uHuman*>(v4_3);
-                                if (pHuman->mpKeyCommand != nullptr) {
-                                    pHuman->mpKeyCommand->setActiveCheckCommand(true, cpKeyCommand::CHECK_CMD_PRI_OCD);
-                                }
-                            }
-                        }
-                    } else {
-                        if (pOwner->isEnemy()) {
-                            if (v4_3->getDTI().MtDTI::operator==(uEnemy::DTI)) {
-                                if (v4_3 != nullptr) {
-                                    if (pOwner->mComponentMgr.mpRootComponent != nullptr) {
-                                        cpComponent* t9 = pOwner->mComponentMgr.mpRootComponent->find(cpEnemyThink::DTI, true, true);
-                                        if (t9 != nullptr) {
-                                            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t9) + 4992) = 1;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        mpFSMUnit->move();
-                        mIsEndSetMotion = false;
-                    }
-                } else {
-                    if (pOwner->isEnemy()) {
-                        if (v4_3->getDTI().MtDTI::operator==(uEnemy::DTI)) {
-                            if (v4_3 != nullptr) {
-                                if (pOwner->mComponentMgr.mpRootComponent != nullptr) {
-                                    cpComponent* t9 = pOwner->mComponentMgr.mpRootComponent->find(cpEnemyThink::DTI, true, true);
-                                    if (t9 != nullptr) {
-                                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t9) + 4992) = 1;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    mpFSMUnit->move();
-                    mIsEndSetMotion = false;
+    uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner()->cast(uDDOModel::DTI));
+    if (pOwner == nullptr || pOwner->getCtrl() == nullptr) {
+        return;
+    }
+    const bool isCommunicate = pOwner->getCtrl()->mIsCommunicate;
+    const bool isMaster = pOwner->isMaster();
+    if (isCommunicate && !isMaster) {
+        if (pOwner->getCtrl()->mCtrlType == 16) {
+            if (!mpFSMUnit->isChangeMaster()) {
+                mpFSMUnit->setChangeMaster();
+                uHuman* pHuman = static_cast<uHuman*>(pOwner);
+                if (pHuman->mpKeyCommand != nullptr) {
+                    pHuman->mpKeyCommand->setActiveCheckCommand(true, cpKeyCommand::CHECK_CMD_PRI_OCD);
                 }
             }
-            return;
-        } else {
-            if (v4_0->mpParent != nullptr) {
-                v4_0 = v4_0->mpParent;
-            } else {
-                break;
-            }
         }
+        return;
     }
+    if (pOwner->isEnemy()) {
+        stopEnemyThink(static_cast<uEnemy*>(pOwner->cast(uEnemy::DTI)));
+    }
+    mpFSMUnit->move();
+    mIsEndSetMotion = false;
 }
 
-__attribute__((weak)) bool cpFsmCtrl::createConstraint(u32 jointL, u32 jointR, u32 pri) {
-    DDON_STUB("cpFsmCtrl::createConstraint")
-    return {};
+bool cpFsmCtrl::createConstraint(u32 jointL, u32 jointR, u32 pri) {
+    if (getOwner() == nullptr) {
+        return false;
+    }
+    uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner()->cast(uDDOModel::DTI));
+    if (pOwner == nullptr || pOwner->getCtrl() == nullptr) {
+        return false;
+    }
+    if (!mCnsEyeBallCtrl.create()) {
+        return false;
+    }
+    mCnsEyeBallCtrl.set(pOwner, jointL, jointR, pri);
+    return true;
 }
 
 void cpFsmCtrl::updateEyeBallRot(u32 nowFrame, u32 hokanFrame) {
@@ -248,11 +194,7 @@ cpFsmCtrl::~cpFsmCtrl() {
     mpFSMUnit = nullptr;
 }
 
-inline cpFsmCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpFsmCtrl::MyDTI cpFsmCtrl::DTI("cpFsmCtrl", &::cpComponent::DTI, 224ul, 0u, 0u);
-
-MtObject* cpFsmCtrl::MyDTI::newInstance() const {
-    return new (16u) cpFsmCtrl;
+const MtDTI& cpFsmCtrl::getDTI() const {
+    return cpFsmCtrl::DTI;
 }
 

@@ -29,8 +29,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpInputPad::getDTI() const {
-    return cpInputPad::DTI;
+inline cpInputPad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpInputPad::MyDTI cpInputPad::DTI("cpInputPad", &::cpComponent::DTI, 80ul, 0u, 0u);
+
+MtObject* cpInputPad::MyDTI::newInstance() const {
+    return new (16u) cpInputPad;
 }
 
 void* cpInputPad::operator new(size_t sz, u32 align) {
@@ -58,20 +62,16 @@ void cpInputPad::setup() {
     }
 }
 
-void cpInputPad::updatePtr() {
-    this->cpComponent::updatePtr();
-}
-
 __attribute__((weak)) void cpInputPad::updateInputInfo(cpInput* pInput) {
     DDON_STUB("cpInputPad::updateInputInfo")
     /* stub */
 }
 
-inline cpInputPad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpInputPad::updatePtr() {
+    this->cpComponent::updatePtr();
+}
 
-cpInputPad::MyDTI cpInputPad::DTI("cpInputPad", &::cpComponent::DTI, 80ul, 0u, 0u);
-
-MtObject* cpInputPad::MyDTI::newInstance() const {
-    return new (16u) cpInputPad;
+const MtDTI& cpInputPad::getDTI() const {
+    return cpInputPad::DTI;
 }
 

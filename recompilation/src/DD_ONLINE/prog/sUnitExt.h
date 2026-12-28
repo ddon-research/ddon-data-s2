@@ -352,6 +352,13 @@ inline sUnitExt::cCommandCacheResetFromUsageDifference::~cCommandCacheResetFromU
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/sMain.h"
 
+inline void sUnitExt::cCommandCacheResetFromUsageDifference::init() {
+    // unproven
+    mInterval = 120.0f;
+    mUseNum = 0;
+    mMaxNum = 0;
+}
+
 inline void sUnitExt::cCommandCacheResetFromUsageDifference::move() {
     mInterval -= sMain::getInstance()->getDeltaTime();
     if (mInterval < 0.0f) {

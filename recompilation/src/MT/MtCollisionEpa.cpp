@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <float.h>
 #include <ymath.h>
 #include "MtCollisionEpa.h"
 #include "MtCollisionMinkowskiDiff.h"

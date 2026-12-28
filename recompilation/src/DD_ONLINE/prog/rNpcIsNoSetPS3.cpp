@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cNpcIsNoSetPS3::getDTI() const {
-    return cNpcIsNoSetPS3::DTI;
+inline cNpcIsNoSetPS3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cNpcIsNoSetPS3::MyDTI cNpcIsNoSetPS3::DTI("cNpcIsNoSetPS3", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rNpcIsNoSetPS3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rNpcIsNoSetPS3::MyDTI rNpcIsNoSetPS3::DTI("rNpcIsNoSetPS3", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cNpcIsNoSetPS3::MyDTI::newInstance() const {
+    return new (16u) cNpcIsNoSetPS3;
 }
 
 void cNpcIsNoSetPS3::createProperty(MtPropertyList& s) {
@@ -20,18 +28,6 @@ void cNpcIsNoSetPS3::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mUnitNo", &mUnitNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
-}
-
-inline cNpcIsNoSetPS3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cNpcIsNoSetPS3::MyDTI cNpcIsNoSetPS3::DTI("cNpcIsNoSetPS3", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cNpcIsNoSetPS3::MyDTI::newInstance() const {
-    return new (16u) cNpcIsNoSetPS3;
-}
-
-const MtDTI& rNpcIsNoSetPS3::getDTI() const {
-    return rNpcIsNoSetPS3::DTI;
 }
 
 bool rNpcIsNoSetPS3::loadData(MtDataReader& in, cNpcIsNoSetPS3* pData) {
@@ -46,20 +42,24 @@ bool rNpcIsNoSetPS3::loadData(MtDataReader& in, cNpcIsNoSetPS3* pData) {
     }
 }
 
+MtObject* rNpcIsNoSetPS3::MyDTI::newInstance() const {
+    return new (16u) rNpcIsNoSetPS3;
+}
+
+const MtDTI& cNpcIsNoSetPS3::getDTI() const {
+    return cNpcIsNoSetPS3::DTI;
+}
+
+const MtDTI& rNpcIsNoSetPS3::getDTI() const {
+    return rNpcIsNoSetPS3::DTI;
+}
+
 MT_CTSTR rNpcIsNoSetPS3::getExt() const {
     return "nsp";
 }
 
 u32 rNpcIsNoSetPS3::getDataVersion() const {
     return 1;
-}
-
-inline rNpcIsNoSetPS3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rNpcIsNoSetPS3::MyDTI rNpcIsNoSetPS3::DTI("rNpcIsNoSetPS3", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rNpcIsNoSetPS3::MyDTI::newInstance() const {
-    return new (16u) rNpcIsNoSetPS3;
 }
 
 template cNpcIsNoSetPS3* rTbl2<cNpcIsNoSetPS3>::getData(unsigned int);

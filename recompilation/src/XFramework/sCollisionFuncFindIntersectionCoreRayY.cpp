@@ -39,39 +39,6 @@ void sCollision::findIntersection_BeforeFuncRayY(sCollision::TraverseInfo& MyTra
     MyTraverseInfo.mCallbackStack[MyTraverseInfo.mRegistCallbackNum].mpNodeFunc = reinterpret_cast<sCollision::CONTACT_CALLBACK_BASIC_SCR>(&sCollision::enumNodeContactFindRayY);
 }
 
-u32 sCollision::findIntersectionCore(const MtRayY& rayY, sCollision::TriangleInfo& HirResultOutput, sCollision::TraverseInfo& MyTraverseInfo, sCollision::CONTACT_CALLBACK_ENUM pCheckFunc) {
-    MtGeomRayY GeometryOriginal(rayY);
-    MtGeomRay GeometryTransform;
-    ScrCollisionInfoFind MyCollisionInfo(MtVector3::Zero, MtVector3::Zero, &GeometryOriginal, &GeometryTransform, &HirResultOutput);
-    MtGeomRayY TraverseDefaultRayY(rayY);
-    MtGeomRay TraverseTransformRay;
-    MyTraverseInfo.setEnableExtendTraverseGeometry(&TraverseDefaultRayY, &TraverseTransformRay);
-    MyTraverseInfo.registCollisionInfo(MyCollisionInfo);
-    static_cast<ScrCollisionInfo&>(MyCollisionInfo).registTraverseInfo(MyTraverseInfo);
-    const u32 ret = (this->*pCheckFunc)(nullptr, MyTraverseInfo);
-    if (ret == 0) {
-        return CONTACT_NONE;
-    }
-    SbcInfo& info = MyCollisionInfo.info;
-    MyTraverseInfo.mpCollisionParam->startCallback(MyCollisionInfo, info);
-    HirResultOutput = info;
-    if (info.isMove()) {
-        const MtMatrix& MoveMatrix = *info.pMoveMatrix;
-        const MtVector3 hplaneNormalL = MyCollisionInfo.hitPlane;
-        const MtVector3 hposW = MtVector3(MyCollisionInfo.hitPos).transform(MoveMatrix);
-        const MtVector3 hplaneNormalW = hplaneNormalL.transformNormal(MoveMatrix);
-        HirResultOutput.hit_pos = hposW;
-        HirResultOutput.hit_normal = MyCollisionInfo.hitNormal.transformNormal(MoveMatrix);
-        HirResultOutput.hit_plane.initialize(hplaneNormalW, hposW);
-    } else {
-        HirResultOutput.hit_pos = MyCollisionInfo.hitPos;
-        HirResultOutput.hit_normal = MyCollisionInfo.hitNormal;
-        HirResultOutput.hit_plane = MyCollisionInfo.hitPlane;
-    }
-    HirResultOutput.t = MyCollisionInfo.NearestToi;
-    return getAdjustContactTypeWithForceAttribute(MODE_AUTO, MyCollisionInfo.hitPlane.y, info.getAttribute());
-}
-
 __attribute__((weak)) u32 sCollision::enumRayYTriangleFunc(const sCollision::SbcInfo& info, sCollision::ScrCollisionInfoBase& CollisionInfo) {
     DDON_STUB("sCollision::enumRayYTriangleFunc")
     return {};
@@ -107,9 +74,66 @@ bool sCollision::enumNodeContactFindRayY(const MtGeometry* pTraverseGeometry, sC
     return enumNodeContactCommon(pTraverseGeometry, MyTraverseInfo, ScrGeometry, CollisionInfo, static_cast<MtObject*>(this), static_cast<ENUMNODECONTACTCOMMON_CALLBACK>(&::sCollision::enumNodeContactFindRayYCore));
 }
 
-__attribute__((weak)) bool sCollision::enumNodeContactFindRayYCore(sCollision::TraverseInfo& MyTraverseInfo, sCollision::SbcInfo& info, const MtGeomConvex& TargetConvex, sCollision::ScrCollisionInfoBase& CollisionInfo, uScrollCollisionGeometry& ScrGeometry, u32 GeometryIndex) {
-    DDON_STUB("sCollision::enumNodeContactFindRayYCore")
-    return {};
+u32 sCollision::findIntersectionCore(const MtRayY& rayY, sCollision::TriangleInfo& HirResultOutput, sCollision::TraverseInfo& MyTraverseInfo, sCollision::CONTACT_CALLBACK_ENUM pCheckFunc) {
+    MtGeomRayY GeometryOriginal(rayY);
+    MtGeomRay GeometryTransform;
+    ScrCollisionInfoFind MyCollisionInfo(MtVector3::Zero, MtVector3::Zero, &GeometryOriginal, &GeometryTransform, &HirResultOutput);
+    MtGeomRayY TraverseDefaultRayY(rayY);
+    MtGeomRay TraverseTransformRay;
+    MyTraverseInfo.setEnableExtendTraverseGeometry(&TraverseDefaultRayY, &TraverseTransformRay);
+    MyTraverseInfo.registCollisionInfo(MyCollisionInfo);
+    static_cast<ScrCollisionInfo&>(MyCollisionInfo).registTraverseInfo(MyTraverseInfo);
+    const u32 ret = (this->*pCheckFunc)(nullptr, MyTraverseInfo);
+    if (ret == 0) {
+        return CONTACT_NONE;
+    }
+    SbcInfo& info = MyCollisionInfo.info;
+    MyTraverseInfo.mpCollisionParam->startCallback(MyCollisionInfo, info);
+    HirResultOutput = info;
+    if (info.isMove()) {
+        const MtMatrix& MoveMatrix = *info.pMoveMatrix;
+        const MtVector3 hplaneNormalL = MyCollisionInfo.hitPlane;
+        const MtVector3 hposW = MtVector3(MyCollisionInfo.hitPos).transform(MoveMatrix);
+        const MtVector3 hplaneNormalW = hplaneNormalL.transformNormal(MoveMatrix);
+        HirResultOutput.hit_pos = hposW;
+        HirResultOutput.hit_normal = MyCollisionInfo.hitNormal.transformNormal(MoveMatrix);
+        HirResultOutput.hit_plane.initialize(hplaneNormalW, hposW);
+    } else {
+        HirResultOutput.hit_pos = MyCollisionInfo.hitPos;
+        HirResultOutput.hit_normal = MyCollisionInfo.hitNormal;
+        HirResultOutput.hit_plane = MyCollisionInfo.hitPlane;
+    }
+    HirResultOutput.t = MyCollisionInfo.NearestToi;
+    return getAdjustContactTypeWithForceAttribute(MODE_AUTO, MyCollisionInfo.hitPlane.y, info.getAttribute());
+}
+
+bool sCollision::enumNodeContactFindRayYCore(sCollision::TraverseInfo& MyTraverseInfo, sCollision::SbcInfo& info, const MtGeomConvex& TargetConvex, sCollision::ScrCollisionInfoBase& CollisionInfo, uScrollCollisionGeometry& ScrGeometry, u32 GeometryIndex) {
+    ScrCollisionInfoFind& ColInfoF = static_cast<ScrCollisionInfoFind&>(*MyTraverseInfo.mpCollisionInfo);
+    MtGeomConvex& convex0 = static_cast<MtGeomConvex&>(*ColInfoF.pGeomUse);
+    MtVector3& cspeed = *ColInfoF.pcspeedUse;
+    MtContact contactTmp;
+    if (!convex0.isFind(TargetConvex, cspeed, &contactTmp)) {
+        return false;
+    }
+    contactTmp.normal = -contactTmp.normal;
+    const f32 NearestToiTmp = contactTmp.toi;
+    if (!isSetHitNodeResult(ColInfoF.deepestDistance, ColInfoF.NearestToi, contactTmp.distance, NearestToiTmp)) {
+        return false;
+    }
+    ColInfoF.NearestToi = NearestToiTmp;
+    contactTmp.bFind = true;
+    ColInfoF.cposHited = ColInfoF.cposTrans;
+    ColInfoF.cspeedHited = ColInfoF.cspeedTrans;
+    ColInfoF.FlgObjHited = true;
+    ColInfoF.info.copy(info);
+    const MtPlane SetPlane(contactTmp.normal, contactTmp.pos);
+    ColInfoF.hitPos = contactTmp.pos;
+    ColInfoF.hitNormal = contactTmp.normal;
+    ColInfoF.hitPlane = SetPlane;
+    ColInfoF.deepestDistance = contactTmp.distance;
+    ColInfoF.work = contactTmp.toi;
+    ColInfoF.FlgFind = contactTmp.bFind;
+    return true;
 }
 
 inline void sCollision::ActiveNodeInfo::startCallback(sCollision::CALLBACK_MODE mode, sCollision::Node* pNode, MtContact* pContact, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
@@ -117,6 +141,15 @@ inline void sCollision::ActiveNodeInfo::startCallback(sCollision::CALLBACK_MODE 
         return;
     }
     (mpCallbackOwner->*mpCallbackFunc)(mode, mpActiveNode, pNode, pContact, mCallbackParam, pTriInfo, HitGeomThisID, HitGeomID, Hited);
+}
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
 }
 
 inline sCollision::ScrCollisionInfo::ScrCollisionInfo() {

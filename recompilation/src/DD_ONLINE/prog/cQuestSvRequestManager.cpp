@@ -30,8 +30,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestSvRequestManager::getDTI() const {
-    return cQuestSvRequestManager::DTI;
+inline cQuestSvRequestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvRequestManager::MyDTI cQuestSvRequestManager::DTI("cQuestSvRequestManager", &::cQuestFunctionManagerBase::DTI, 56ul, 0u, 0u);
+
+MtObject* cQuestSvRequestManager::MyDTI::newInstance() const {
+    return new (16u) cQuestSvRequestManager;
 }
 
 void* cQuestSvRequestManager::operator new(size_t sz, u32 align) {
@@ -46,11 +50,92 @@ cQuestSvRequest* cQuestSvRequestManager::pushRequest(const MtDTI& requestClassDt
     return pRequestClass;
 }
 
+cQuestSvRequestManager& cQuestSvRequestManager::pushRequest(cQuestSvRequest* pSvReq) {
+    if (pSvReq != nullptr) {
+        const MtDTI& t0 = pSvReq->getDTI();
+        MT_CTSTR v0_1 = cQuestSvReqQuestProgress::DTI.mName;
+        const MtDTI* v0_0 = &t0;
+        const MtDTI* v1_0;
+        cQuestSvRequest* v2_2;
+        for (;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                const MtDTI& t1 = pSvReq->getDTI();
+                MT_CTSTR v1_1 = cQuestSvReqQuestProgress::DTI.mName;
+                v1_0 = &t1;
+                for (;;) {
+                    if (v1_1 == v1_0->mName) {
+                        v2_2 = pSvReq;
+                        break;
+                    } else {
+                        if (v1_0->mpParent != nullptr) {
+                            v1_0 = v1_0->mpParent;
+                        } else {
+                            v2_2 = nullptr;
+                            break;
+                        }
+                    }
+                }
+                mpQuestProgressReq = static_cast<cQuestSvReqQuestProgress*>(v2_2);
+                break;
+            }
+        }
+        u32 t2 = mQuestSvRequestQueue.mLength;
+        u32 t3 = mQuestSvRequestQueue.mBufsiz;
+        if (t2 < t3) {
+            mQuestSvRequestQueue.mLength = t2 + 1u;
+            mQuestSvRequestQueue.mpArray[t2] = static_cast<MtObject*>(pSvReq);
+        } else {
+            void* t4 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
+            memset(t4, 0, static_cast<size_t>(t3 + 32u) * 8);
+            memcpy(t4, static_cast<const void*>(mQuestSvRequestQueue.mpArray), static_cast<size_t>(mQuestSvRequestQueue.mLength) * 8);
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mQuestSvRequestQueue.mpArray));
+            mQuestSvRequestQueue.mpArray = static_cast<MtObject* *>(t4);
+            mQuestSvRequestQueue.mBufsiz = t3 + 32u;
+            u32 t5 = mQuestSvRequestQueue.mLength;
+            mQuestSvRequestQueue.mLength = t5 + 1u;
+            mQuestSvRequestQueue.mpArray[t5] = static_cast<MtObject*>(pSvReq);
+        }
+    }
+    return *this;
+}
+
 void cQuestSvRequestManager::popRequest(const MtObject* pFromClass) {
     sQuestManagerExt::getInstance()->csLock();
     sQuestManagerExt::getInstance()->getQuestSvRequestMgr()->removeRequest(pFromClass);
     sQuestManagerExt::getInstance()->getQuestResourceLoadMgr()->removeTask(pFromClass);
     sQuestManagerExt::getInstance()->csUnlock();
+}
+
+cQuestSvRequestManager& cQuestSvRequestManager::removeRequest(const MtObject* pFromClass) {
+    u32 num = mQuestSvRequestQueue.length();
+    for (u32 i = 0; i < num; i++) {
+        cQuestSvRequest* pReq = mQuestSvRequestQueue[i];
+        if (pReq == nullptr) {
+            continue;
+        }
+        if (pReq->getFromClass() != pFromClass) {
+            continue;
+        }
+        if (i == 0) {
+            pReq->setFromClass(nullptr);
+        } else {
+            pReq->setFromClass(nullptr);
+            if (pReq == mpQuestProgressReq) {
+                mpQuestProgressReq = nullptr;
+            }
+            pReq->resetParam();
+            mQuestSvRequestQueue.erase(pReq);
+            num--;
+            i--;
+        }
+    }
+    return *this;
 }
 
 bool cQuestSvRequestManager::hasRequest(const MtObject* pFromClass) {
@@ -128,89 +213,9 @@ bool cQuestSvRequestManager::isEmpty() const {
 }
 
 bool cQuestSvRequestManager::canReqQuestProgres() const {
-    // Approximate from the ELF
-    return (mpQuestProgressReq == nullptr) && (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[43] != sNetworkExt::NET_STAT_REQ);
-}
-
-cQuestSvRequestManager& cQuestSvRequestManager::pushRequest(cQuestSvRequest* pSvReq) {
-    if (pSvReq != nullptr) {
-        const MtDTI& t0 = pSvReq->getDTI();
-        MT_CTSTR v0_1 = cQuestSvReqQuestProgress::DTI.mName;
-        const MtDTI* v0_0 = &t0;
-        const MtDTI* v1_0;
-        cQuestSvRequest* v2_2;
-        for (;;) {
-            if (v0_1 != v0_0->mName) {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            } else {
-                const MtDTI& t1 = pSvReq->getDTI();
-                MT_CTSTR v1_1 = cQuestSvReqQuestProgress::DTI.mName;
-                v1_0 = &t1;
-                for (;;) {
-                    if (v1_1 == v1_0->mName) {
-                        v2_2 = pSvReq;
-                        break;
-                    } else {
-                        if (v1_0->mpParent != nullptr) {
-                            v1_0 = v1_0->mpParent;
-                        } else {
-                            v2_2 = nullptr;
-                            break;
-                        }
-                    }
-                }
-                mpQuestProgressReq = static_cast<cQuestSvReqQuestProgress*>(v2_2);
-                break;
-            }
-        }
-        u32 t2 = mQuestSvRequestQueue.mLength;
-        u32 t3 = mQuestSvRequestQueue.mBufsiz;
-        if (t2 < t3) {
-            mQuestSvRequestQueue.mLength = t2 + 1u;
-            mQuestSvRequestQueue.mpArray[t2] = static_cast<MtObject*>(pSvReq);
-        } else {
-            void* t4 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
-            memset(t4, 0, static_cast<size_t>(t3 + 32u) * 8);
-            memcpy(t4, static_cast<const void*>(mQuestSvRequestQueue.mpArray), static_cast<size_t>(mQuestSvRequestQueue.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mQuestSvRequestQueue.mpArray));
-            mQuestSvRequestQueue.mpArray = static_cast<MtObject* *>(t4);
-            mQuestSvRequestQueue.mBufsiz = t3 + 32u;
-            u32 t5 = mQuestSvRequestQueue.mLength;
-            mQuestSvRequestQueue.mLength = t5 + 1u;
-            mQuestSvRequestQueue.mpArray[t5] = static_cast<MtObject*>(pSvReq);
-        }
-    }
-    return *this;
-}
-
-cQuestSvRequestManager& cQuestSvRequestManager::removeRequest(const MtObject* pFromClass) {
-    u32 num = mQuestSvRequestQueue.length();
-    for (u32 i = 0; i < num; i++) {
-        cQuestSvRequest* pReq = mQuestSvRequestQueue[i];
-        if (pReq == nullptr) {
-            continue;
-        }
-        if (pReq->getFromClass() != pFromClass) {
-            continue;
-        }
-        if (i == 0) {
-            pReq->setFromClass(nullptr);
-        } else {
-            pReq->setFromClass(nullptr);
-            if (pReq == mpQuestProgressReq) {
-                mpQuestProgressReq = nullptr;
-            }
-            pReq->resetParam();
-            mQuestSvRequestQueue.erase(pReq);
-            num--;
-            i--;
-        }
-    }
-    return *this;
+    const bool isProgress = mpQuestProgressReq != nullptr;
+    const bool isReqChangeLeader = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[cNetGameServer::COM_LEADER_CHANGE] == sNetworkExt::NET_STAT_REQ;
+    return !(isProgress | isReqChangeLeader);
 }
 
 void cQuestSvRequestManager::updateRequest() {
@@ -281,59 +286,15 @@ void cQuestSvRequestManager::release() {
 }
 
 void cQuestSvRequestManager::cancelQuestProgress() {
-    // Approximate from the ELF
-    if (mpQuestProgressReq != nullptr) {
-        if (!mpQuestProgressReq->waitsResult()) {
-            mpQuestProgressReq->resetParam();
-            u32 v0_0 = mQuestSvRequestQueue.mLength;
-            if (v0_0 != 0) {
-                cQuestSvReqQuestProgress* v0_5 = mpQuestProgressReq;
-                MtObject* * v0_1 = mQuestSvRequestQueue.mpArray;
-                unsigned int i0_3 = 0;
-                u32 v3_0;
-                unsigned int v4_1;
-                u32 v4_2;
-                unsigned int v4_3;
-                for (;;) {
-                    if (v0_5 == v0_1[i0_3]) {
-                        if (!mQuestSvRequestQueue.mAutoDelete) {
-                            v3_0 = v0_0;
-                        } else {
-                            if (v0_5 == nullptr) {
-                                v3_0 = v0_0;
-                            } else {
-                                delete v0_5;
-                                v3_0 = mQuestSvRequestQueue.mLength;
-                            }
-                        }
-                        if ((i0_3 + 1u) < v3_0) {
-                            v4_1 = i0_3 + 1u;
-                            v4_2 = v3_0;
-                            v4_3 = i0_3;
-                            for (;;) {
-                                mQuestSvRequestQueue.mpArray[v4_3] = mQuestSvRequestQueue.mpArray[v4_1];
-                                if (v4_2 != (v4_1 + 1u)) {
-                                    v4_3 = v4_1;
-                                    v4_1 = v4_1 + 1u;
-                                } else {
-                                    break;
-                                }
-                            }
-                        }
-                        mQuestSvRequestQueue.mLength = v3_0 - 1u;
-                        break;
-                    } else {
-                        if ((i0_3 + 1u) < v0_0) {
-                            i0_3 = i0_3 + 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-            mpQuestProgressReq = nullptr;
-        }
+    if (mpQuestProgressReq == nullptr) {
+        return;
     }
+    if (mpQuestProgressReq->waitsResult()) {
+        return;
+    }
+    mpQuestProgressReq->resetParam();
+    mQuestSvRequestQueue.erase(mpQuestProgressReq);
+    mpQuestProgressReq = nullptr;
 }
 
 cQuestSvRequestManager::cQuestSvRequestManager() : mQuesetRequestElapsedTime(0.0f) {
@@ -377,12 +338,8 @@ MtUI* cQuestSvRequestManager::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cQuestSvRequestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestSvRequestManager::MyDTI cQuestSvRequestManager::DTI("cQuestSvRequestManager", &::cQuestFunctionManagerBase::DTI, 56ul, 0u, 0u);
-
-MtObject* cQuestSvRequestManager::MyDTI::newInstance() const {
-    return new (16u) cQuestSvRequestManager;
+const MtDTI& cQuestSvRequestManager::getDTI() const {
+    return cQuestSvRequestManager::DTI;
 }
 
 template MtTypedArray<cQuestSvRequest>::~MtTypedArray();

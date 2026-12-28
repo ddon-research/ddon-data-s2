@@ -306,7 +306,30 @@ inline void* rSoundSource::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rSoundSource::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline bool rSoundSource::isLoop() const {
+    return mDescriptor.mLoopStart != mDescriptor.mLoopEnd;
+}
+
+inline void* rSoundSource::memAlloc(u32 size, u32 align) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI)->memAlloc(size, align, DTI.getID());
+}
+
 inline rSoundSource::SoundFile::SoundFile() : mFile(nullptr, MtFile::MODE_UNDEFINED) {
+    // unproven
+}
+
+inline void* rSoundSource::SoundFile::operator new(size_t size) {
+    // unproven
+    return MtMemoryAllocator::getAllocator(rSoundSource::DTI)->memAlloc(size, 16);
+}
+
+__attribute__((used)) inline rSoundSource::SoundFile::~SoundFile() {
     // unproven
 }
 

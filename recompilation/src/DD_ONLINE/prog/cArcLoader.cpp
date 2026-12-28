@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cArcLoaderBase::getDTI() const {
-    return cArcLoaderBase::DTI;
+inline cArcLoaderBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cArcLoaderBase::MyDTI cArcLoaderBase::DTI("cArcLoaderBase", &::MtObject::DTI, 48ul, 0u, 0u);
+
+MtObject* cArcLoaderBase::MyDTI::newInstance() const {
+    return new (16u) cArcLoaderBase;
 }
 
 void* cArcLoaderBase::operator new(size_t sz, u32 align) {
@@ -63,9 +67,77 @@ cArcLoaderBase::~cArcLoaderBase() {
     mTicketEnable = 0;
 }
 
-__attribute__((weak)) bool cArcLoaderBase::loadReqTag(ARC_TAGID t, s16 pri) {
-    DDON_STUB("cArcLoaderBase::loadReqTag")
-    return {};
+void cArcLoaderBase::clear() {
+    if ((sArchiveManager::mpInstance) != nullptr) {
+        (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(this);
+    }
+    u8 v0_8 = mNum;
+    if (v0_8 != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            if (mppArc[i0_3] != nullptr) {
+                mppArc[i0_3]->cResource::release();
+                mppArc[i0_3] = nullptr;
+            }
+            if (v0_8 != (i0_3 + 1u)) {
+                i0_3 = i0_3 + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    mNum = 0;
+    mTicketEnable = 0;
+}
+
+void cArcLoaderBase::addTag(ARC_TAGID t) {
+    if (mState != 0 || mHandle != -1) {
+        if (sArchiveManager::getInstance() != nullptr) {
+            sArchiveManager::getInstance()->eraseArcLoader(this);
+        }
+        const u32 t0 = mNum;
+        for (u32 i = 0; i < t0; i++) {
+            if (mppArc[i] != nullptr) {
+                mppArc[i]->release();
+                mppArc[i] = nullptr;
+            }
+        }
+        mNum = 0;
+        mTicketEnable = 0;
+    }
+    if (mNum < mMaxNum) {
+        mpTag[mNum] = t;
+        mNum = static_cast<u8>(mNum + 1);
+    }
+}
+
+void cArcLoaderBase::releaseArc() {
+    if ((sArchiveManager::mpInstance) != nullptr) {
+        (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(this);
+    }
+    u8 v0_8 = mNum;
+    if (v0_8 != 0) {
+        for (u32 i = 0;;) {
+            if (mppArc[i] != nullptr) {
+                mppArc[i]->cResource::release();
+                mppArc[i] = nullptr;
+            }
+            if (v0_8 != (i + 1u)) {
+                i = i + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+bool cArcLoaderBase::loadReqTag(ARC_TAGID t, s16 pri) {
+    if (mHandle == -1) {
+        if (mNum == 0) {
+            addTag(t);
+            setPrio(pri);
+        }
+    }
+    return loadReqTag();
 }
 
 bool cArcLoaderBase::loadReqTag() {
@@ -101,48 +173,6 @@ bool cArcLoaderBase::loadReqTag() {
     return false;
 }
 
-void cArcLoaderBase::clear() {
-    if ((sArchiveManager::mpInstance) != nullptr) {
-        (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(this);
-    }
-    u8 v0_8 = mNum;
-    if (v0_8 != 0) {
-        for (unsigned int i0_3 = 0;;) {
-            if (mppArc[i0_3] != nullptr) {
-                mppArc[i0_3]->cResource::release();
-                mppArc[i0_3] = nullptr;
-            }
-            if (v0_8 != (i0_3 + 1u)) {
-                i0_3 = i0_3 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    mNum = 0;
-    mTicketEnable = 0;
-}
-
-void cArcLoaderBase::releaseArc() {
-    if ((sArchiveManager::mpInstance) != nullptr) {
-        (sArchiveManager::mpInstance)->sArchiveManager::eraseArcLoader(this);
-    }
-    u8 v0_8 = mNum;
-    if (v0_8 != 0) {
-        for (u32 i = 0;;) {
-            if (mppArc[i] != nullptr) {
-                mppArc[i]->cResource::release();
-                mppArc[i] = nullptr;
-            }
-            if (v0_8 != (i + 1u)) {
-                i = i + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
 bool cArcLoaderBase::isArcLoad() const {
     if (mHandle != -1) {
         return true;
@@ -151,62 +181,8 @@ bool cArcLoaderBase::isArcLoad() const {
     }
 }
 
-rArchive* cArcLoaderBase::getArcPtr(u32 index) {
-    if (index < mNum) {
-        return mppArc[index];
-    } else {
-        return nullptr;
-    }
-}
-
-ARC_TAGID cArcLoaderBase::getArcTag(u32 index) {
-    if (index < mNum) {
-        return mpTag[index];
-    } else {
-        return 0;
-    }
-}
-
-void cArcLoaderBase::addTag(ARC_TAGID t) {
-    if (mState != 0 || mHandle != -1) {
-        if (sArchiveManager::getInstance() != nullptr) {
-            sArchiveManager::getInstance()->eraseArcLoader(this);
-        }
-        const u32 t0 = mNum;
-        for (u32 i = 0; i < t0; i++) {
-            if (mppArc[i] != nullptr) {
-                mppArc[i]->release();
-                mppArc[i] = nullptr;
-            }
-        }
-        mNum = 0;
-        mTicketEnable = 0;
-    }
-    if (mNum < mMaxNum) {
-        mpTag[mNum] = t;
-        mNum = static_cast<u8>(mNum + 1);
-    }
-}
-
 bool cArcLoaderBase::isLoadFinish() const {
     return mState == 3;
-}
-
-void cArcLoaderBase::setArcPtr(rArchive* pArc, ARC_TAGID t, u32 index) {
-    if (index >= mMaxNum) {
-        return;
-    }
-    rArchive* p_arc = mppArc[index];
-    if (p_arc == pArc) {
-        return;
-    }
-    if (p_arc != nullptr) {
-        p_arc->release();
-    }
-    mppArc[index] = pArc;
-    mpTag[index] = t;
-    pArc->addRef();
-    mNum = index + 1 > mNum ? index + 1 : mNum;
 }
 
 void cArcLoaderBase::updateLoadFilish() {
@@ -261,6 +237,39 @@ void cArcLoaderBase::setArcPtrIndex(rArchive* pArc, u32 index) {
     }
 }
 
+rArchive* cArcLoaderBase::getArcPtr(u32 index) {
+    if (index < mNum) {
+        return mppArc[index];
+    } else {
+        return nullptr;
+    }
+}
+
+ARC_TAGID cArcLoaderBase::getArcTag(u32 index) {
+    if (index < mNum) {
+        return mpTag[index];
+    } else {
+        return 0;
+    }
+}
+
+void cArcLoaderBase::setArcPtr(rArchive* pArc, ARC_TAGID t, u32 index) {
+    if (index >= mMaxNum) {
+        return;
+    }
+    rArchive* p_arc = mppArc[index];
+    if (p_arc == pArc) {
+        return;
+    }
+    if (p_arc != nullptr) {
+        p_arc->release();
+    }
+    mppArc[index] = pArc;
+    mpTag[index] = t;
+    pArc->addRef();
+    mNum = index + 1 > mNum ? index + 1 : mNum;
+}
+
 u8 cArcLoaderBase::getStateArcLoader() const {
     return mState;
 }
@@ -298,14 +307,6 @@ void cArcLoaderBase::setRetFlagArcLoader(bool isCancel, bool isFailed) {
             mRetFlag = mRetFlag | 2;
         }
     }
-}
-
-inline cArcLoaderBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cArcLoaderBase::MyDTI cArcLoaderBase::DTI("cArcLoaderBase", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cArcLoaderBase::MyDTI::newInstance() const {
-    return new (16u) cArcLoaderBase;
 }
 
 void cAsyncArc::releaseArc() {
@@ -364,8 +365,11 @@ void cTagArcLoad::setArcTagEx(ARC_TAGID tag) {
 void cTagArcLoad::startArcLoad() {
 }
 
-__attribute__((weak)) bool cTagArcLoad::moveArcTag() {
-    DDON_STUB("cTagArcLoad::moveArcTag")
-    return {};
+bool cTagArcLoad::moveArcTag() {
+    return loadReqTag();
+}
+
+const MtDTI& cArcLoaderBase::getDTI() const {
+    return cArcLoaderBase::DTI;
 }
 

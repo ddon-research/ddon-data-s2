@@ -460,6 +460,14 @@ inline void* rErosionSuperInfoRes::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 cErosionInfoRes::getCancelTimer(nErosionEnemyBase::EROSION_LEVEL level) const {
+    return mCancelTimer[level];
+}
+
+inline f32 cErosionInfoRes::getRegenerateTimer(nErosionEnemyBase::EROSION_LEVEL level) const {
+    return mRegenerateTimer[level];
+}
+
 inline void cErosionInfoRes::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cErosionInfoRes::DTI)->memFree(p_addr);
 }

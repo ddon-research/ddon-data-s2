@@ -433,6 +433,75 @@ inline uGUICaplinkTopMenu::stListItem::stListItem() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sCaplinkManager.h"
+#include "../../XFramework/sRender.h"
+#include "uGUICaplinkProfile.h"
+#include "uGUICaplinkProfileEdit.h"
+#include "uGUICaplinkTrophyList.h"
+#include "uGUICaplinkTrophyReceive.h"
+#include "uGUICaplinkTrophyTop.h"
+
+inline void uGUICaplinkTopMenu::deleteProf() {
+    if (mpGUICaplinkProfile != nullptr) { mpGUICaplinkProfile->kill(); mpGUICaplinkProfile = nullptr; }
+}
+
+inline MtTypedArray<cCaptrophyData>& uGUICaplinkTopMenu::getCaptrophyData() {
+    return mCaptrophyData;
+}
+
+inline MT_CTSTR uGUICaplinkTopMenu::getContentId() {
+    return mContentId.ptr();
+}
+
+inline MT_CTSTR uGUICaplinkTopMenu::getDDOIconUrl() {
+    return this->mDDOIconUrl.ptr();
+}
+
+inline void uGUICaplinkTopMenu::setupAbout() {
+    const MtSize screen_size = sRender::getInstance()->getScreenSize();
+    const s32 def_size_x = 850;
+    const s32 def_size_y = 416;
+    const s32 margin = 64;
+    const s32 size_x = screen_size.w <= def_size_x + margin ? screen_size.w - margin : def_size_x;
+    const s32 size_y = screen_size.h <= def_size_y + margin ? screen_size.h - margin : def_size_y;
+    const s32 pos_x = (screen_size.w - size_x) / 2 + size_x;
+    static_cast<sGUIExt*>(sGUI::getInstance())->startBrowser(sCaplinkManager::getInstance()->getHpUrl(), static_cast<f32>(pos_x), 128.0f, static_cast<f32>(size_x), static_cast<f32>(size_y), true, true, 0);
+}
+
+inline void uGUICaplinkTopMenu::setupLoadIcon() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->loadCaplinkProfileIcon();
+}
+
+inline void uGUICaplinkTopMenu::setupProfile() {
+    if (mpGUICaplinkProfileEdit != nullptr) { mpGUICaplinkProfileEdit->kill(); mpGUICaplinkProfileEdit = nullptr; }
+    mpGUICaplinkProfileEdit = new (16u) uGUICaplinkProfileEdit;
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUICaplinkProfileEdit, getUnitGroup());
+    mpGUICaplinkProfileEdit->setBasePointerPriority(getNextBasePointerPriority(), 0);
+}
+
+inline void uGUICaplinkTopMenu::setupTrophy() {
+    if (mpGUICaplinkTrophyTop != nullptr) { mpGUICaplinkTrophyTop->kill(); mpGUICaplinkTrophyTop = nullptr; }
+    mpGUICaplinkTrophyTop = new (16u) uGUICaplinkTrophyTop;
+    mpGUICaplinkTrophyTop->setOwner(this);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUICaplinkTrophyTop, getUnitGroup());
+    mpGUICaplinkTrophyTop->setBasePointerPriority(getNextBasePointerPriority(), 0);
+}
+
+inline void uGUICaplinkTopMenu::setupTrophyGet() {
+    if (mpGUICaplinkTrophyReceive != nullptr) { mpGUICaplinkTrophyReceive->kill(); mpGUICaplinkTrophyReceive = nullptr; }
+    mpGUICaplinkTrophyReceive = new (16u) uGUICaplinkTrophyReceive;
+    mpGUICaplinkTrophyReceive->setOwner(this);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUICaplinkTrophyReceive, getUnitGroup());
+    mpGUICaplinkTrophyReceive->setBasePointerPriority(getNextBasePointerPriority(), 0);
+}
+
+inline void uGUICaplinkTopMenu::setupTrophyList() {
+    if (mpGUICaplinkTrophyList != nullptr) { mpGUICaplinkTrophyList->kill(); mpGUICaplinkTrophyList = nullptr; }
+    mpGUICaplinkTrophyList = new (16u) uGUICaplinkTrophyList;
+    mpGUICaplinkTrophyList->setOwner(this);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUICaplinkTrophyList, getUnitGroup());
+    mpGUICaplinkTrophyList->setBasePointerPriority(getNextBasePointerPriority(), 0);
+}
 
 inline void* cCaptrophyContentData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCaptrophyContentData::DTI)->memAlloc(sz, align, ::cCaptrophyContentData::DTI.::MtDTI::getID());

@@ -47,8 +47,12 @@ static u8 iv[16] = {
     65,
 };
 
-const MtDTI& cSeedServerConnection::getDTI() const {
-    return cSeedServerConnection::DTI;
+MtObject* cSeedServerStream::MyDTI::newInstance() const {
+    return new (16u) cSeedServerStream(4096u, MODE_WRITE | MODE_EXPAND, nullptr);
+}
+
+MtObject* cSeedServerConnection::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cSeedServerConnection::cSeedServerConnection() : mIsExit(false), mIsReadStreamHalf(false), mReadStreamHalfTimer(0.0f), mpSocket(nullptr), mpReadStream(nullptr), mPendingStream(32768u, MtMemoryStream::MODE_WRITE | MtMemoryStream::MODE_EXPAND, nullptr), mpResolver(nullptr), mPeerAddress(), mConnStatus(CONN_NONE), mSendBlockStartTime(0u) {
@@ -73,9 +77,26 @@ cSeedServerConnection::~cSeedServerConnection() {
     }
 }
 
-__attribute__((weak)) void cSeedServerConnection::initialize() {
-    DDON_STUB("cSeedServerConnection::initialize")
-    /* stub */
+void cSeedServerConnection::initialize() {
+    if (mpSocket != nullptr) {
+        delete mpSocket;
+        mpSocket = nullptr;
+    }
+    mpSocket = MtNetCore::getInstance()->newSocket(MtNetCore::SOCKET_LIB_PS4_PSN, MtNetSocket::TYPE_TCP, MtNetSocket::OPTION_TCP_NO_DELAY);
+    if (mpReadStream != nullptr) {
+        delete mpReadStream;
+        mpReadStream = nullptr;
+    }
+    mpReadStream = new (16u) cSeedServerStream(4096, MtMemoryStream::MODE_WRITE | MtMemoryStream::MODE_EXPAND, nullptr);
+    mpReadStream->seekp(0);
+    mPendingStream.seekp(0);
+    if (mpResolver != nullptr) {
+        delete mpResolver;
+        mpResolver = nullptr;
+    }
+    memset(&mPeerAddress, 0, sizeof(mPeerAddress));
+    setStatus(CONN_NONE);
+    clearCommonKey();
 }
 
 void cSeedServerConnection::connect(MT_CTSTR peerAddr, u16 port) {
@@ -92,6 +113,25 @@ void cSeedServerConnection::disconnect(cSeedServerConnection::eConnStatus aNextS
         mpSocket = nullptr;
     }
     setStatus(aNextStatus);
+}
+
+__attribute__((weak)) void cSeedServerConnection::onResolved(bool result, MtNetIpAddress& ipAddress) {
+    MtAutoCriticalSection scopedLock(&mCS);
+    mPeerAddress.mIpAddress = ipAddress;
+    if (result) {
+        s32 ans = mpSocket->startConnect(&mPeerAddress);
+        if (ans >= 0) {
+            setStatus(CONN_CONNECTING);
+            return;
+        }
+        onHandshakeDone(false);
+        onConnected(false);
+        if (mpSocket->isFatal()) {
+            MtNetError err;
+            mpSocket->getFatal(&err);
+        }
+    }
+    disconnect(CONN_ERROR);
 }
 
 void cSeedServerConnection::move() {
@@ -170,42 +210,9 @@ void cSeedServerConnection::moveHandShaking() {
     sceAtomicExchange32(reinterpret_cast<s32*>(&mConnStatus), CONN_CONNECTED);
 }
 
-__attribute__((weak)) void cSeedServerConnection::moveConnected() {
-    DDON_STUB("cSeedServerConnection::moveConnected")
-    /* stub */
-}
-
-cSeedServerStream* cSeedServerConnection::moveConnected_decrypt(u32 aReadSize) {
-    return mpReadStream;
-}
-
-void cSeedServerConnection::moveDisconnecting() {
-}
-
-void cSeedServerConnection::moveDisconnected() {
-    if (mpReadStream->getLength() > 4096u) {
-        garbageReadStream(false);
-    }
-}
-
-void cSeedServerConnection::moveError() {
-    mSendBlockStartTime = 0;
-    if (mpReadStream->getLength() > 4096u) {
-        garbageReadStream(false);
-    }
-}
-
 __attribute__((weak)) s32 cSeedServerConnection::analyzePacket(s32 totalRead) {
     DDON_STUB("cSeedServerConnection::analyzePacket")
     return {};
-}
-
-BOOL cSeedServerConnection::callOnPacketFunc(u32 index, CPacket* pPacket) {
-    return 0;
-}
-
-u32 cSeedServerConnection::getOnPacketFuncNum() {
-    return 0;
 }
 
 void cSeedServerConnection::sendBuffer() {
@@ -309,20 +316,35 @@ void cSeedServerConnection::sendBuffer() {
     }
 }
 
-__attribute__((weak)) void cSeedServerConnection::onResolved(bool result, MtNetIpAddress& ipAddress) {
-    DDON_STUB("cSeedServerConnection::onResolved")
+void cSeedServerConnection::cCalcBps::update(s32 byte, s32 sec) {
+    mTime = mTime - sMain::getInstance()->mDeltaTime;
+    if (0.0f > mTime) {
+        mTime = sMain::getInstance()->mFps * static_cast<float>(sec);
+        s32 t0 = mCurrentIndex;
+        mCurrentIndex = static_cast<s32>((t0 <= 8) ? static_cast<unsigned int>(t0 + 1) : 0u);
+        mTotalByte[static_cast<int>((t0 <= 8) ? static_cast<unsigned int>(t0 + 1) : 0u)] = 0;
+        mTotalByte[mCurrentIndex] = byte + mTotalByte[mCurrentIndex];
+    } else {
+        mTotalByte[mCurrentIndex] = byte + mTotalByte[mCurrentIndex];
+    }
+}
+
+__attribute__((weak)) void cSeedServerConnection::moveConnected() {
+    DDON_STUB("cSeedServerConnection::moveConnected")
     /* stub */
 }
 
-void cSeedServerConnection::onConnected(bool result) {
+cSeedServerStream* cSeedServerConnection::moveConnected_decrypt(u32 aReadSize) {
+    return mpReadStream;
 }
 
-void cSeedServerConnection::onHandshakeDone(bool result) {
+void cSeedServerConnection::moveDisconnecting() {
 }
 
-__attribute__((weak)) void cSeedServerConnection::Send(char* pBuf, DWORD dwSize) {
-    DDON_STUB("cSeedServerConnection::Send")
-    /* stub */
+void cSeedServerConnection::moveDisconnected() {
+    if (mpReadStream->getLength() > 4096u) {
+        garbageReadStream(false);
+    }
 }
 
 bool cSeedServerConnection::garbageReadStream(bool isHalf) {
@@ -345,9 +367,39 @@ bool cSeedServerConnection::garbageReadStream(bool isHalf) {
     return true;
 }
 
+void cSeedServerConnection::moveError() {
+    mSendBlockStartTime = 0;
+    if (mpReadStream->getLength() > 4096u) {
+        garbageReadStream(false);
+    }
+}
+
+__attribute__((weak)) void cSeedServerConnection::Send(char* pBuf, DWORD dwSize) {
+    DDON_STUB("cSeedServerConnection::Send")
+    /* stub */
+}
+
 __attribute__((weak)) u32 cSeedServerConnection::cryptCamellia(u8* dst, u8* src, u32 size, char* pKey) {
     DDON_STUB("cSeedServerConnection::cryptCamellia")
     return {};
+}
+
+void cSeedServerConnection::onConnected(bool result) {
+}
+
+void cSeedServerConnection::onHandshakeDone(bool result) {
+}
+
+const MtDTI& cSeedServerConnection::getDTI() const {
+    return cSeedServerConnection::DTI;
+}
+
+BOOL cSeedServerConnection::callOnPacketFunc(u32 index, CPacket* pPacket) {
+    return 0;
+}
+
+u32 cSeedServerConnection::getOnPacketFuncNum() {
+    return 0;
 }
 
 bool cSeedServerConnection::isNoCipher(u16 command) {
@@ -370,8 +422,16 @@ bool cSeedServerConnection::isCarryOver(u32 command) {
     return false;
 }
 
-MtObject* cSeedServerConnection::MyDTI::newInstance() const {
-    return nullptr;
+void seedResolverThread::execute(void* pcontext) {
+    MtNetResolver resolver(&mHostname[0]);
+    if (resolver.check() > 0) {
+        resolver.get(0, &mIpAddress);
+        mResult = true;
+        mpConnection->onResolved(true, mIpAddress);
+    } else {
+        mResult = false;
+        mpConnection->onResolved(false, mIpAddress);
+    }
 }
 
 void cSeedServerConnection::cCalcBps::init() {
@@ -389,19 +449,6 @@ void cSeedServerConnection::cCalcBps::init() {
     mTime = -1.0f;
 }
 
-void cSeedServerConnection::cCalcBps::update(s32 byte, s32 sec) {
-    mTime = mTime - sMain::getInstance()->mDeltaTime;
-    if (0.0f > mTime) {
-        mTime = sMain::getInstance()->mFps * static_cast<float>(sec);
-        s32 t0 = mCurrentIndex;
-        mCurrentIndex = static_cast<s32>((t0 <= 8) ? static_cast<unsigned int>(t0 + 1) : 0u);
-        mTotalByte[static_cast<int>((t0 <= 8) ? static_cast<unsigned int>(t0 + 1) : 0u)] = 0;
-        mTotalByte[mCurrentIndex] = byte + mTotalByte[mCurrentIndex];
-    } else {
-        mTotalByte[mCurrentIndex] = byte + mTotalByte[mCurrentIndex];
-    }
-}
-
 s32 cSeedServerConnection::cCalcBps::getBps(s32 value) {
     return (value * (((((((((mTotalByte[1] + mTotalByte[0]) + mTotalByte[2]) + mTotalByte[3]) + mTotalByte[4]) + mTotalByte[5]) + mTotalByte[6]) + mTotalByte[7]) + mTotalByte[8]) + mTotalByte[9])) / 10;
 }
@@ -412,22 +459,6 @@ s32 cSeedServerConnection::cCalcBps::getNowSize() {
 
 const MtDTI& cSeedServerStream::getDTI() const {
     return cSeedServerStream::DTI;
-}
-
-MtObject* cSeedServerStream::MyDTI::newInstance() const {
-    return new (16u) cSeedServerStream(4096u, MODE_WRITE | MODE_EXPAND, nullptr);
-}
-
-void seedResolverThread::execute(void* pcontext) {
-    MtNetResolver resolver(&mHostname[0]);
-    if (resolver.check() > 0) {
-        resolver.get(0, &mIpAddress);
-        mResult = true;
-        mpConnection->onResolved(true, mIpAddress);
-    } else {
-        mResult = false;
-        mpConnection->onResolved(false, mIpAddress);
-    }
 }
 
 inline cSeedServerStream::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

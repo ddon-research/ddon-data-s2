@@ -11,20 +11,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTargetCursorOffset::getDTI() const {
-    return cTargetCursorOffset::DTI;
-}
-
 inline cTargetCursorOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cTargetCursorOffset::MyDTI cTargetCursorOffset::DTI("cTargetCursorOffset", &::cUIResource::DTI, 32ul, 0u, 0u);
+
+inline rTargetCursorOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTargetCursorOffset::MyDTI rTargetCursorOffset::DTI("rTargetCursorOffset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cTargetCursorOffset::MyDTI::newInstance() const {
     return new (16u) cTargetCursorOffset;
 }
 
-const MtDTI& rTargetCursorOffset::getDTI() const {
-    return rTargetCursorOffset::DTI;
+MtObject* rTargetCursorOffset::MyDTI::newInstance() const {
+    return new (16u) rTargetCursorOffset;
 }
 
 bool rTargetCursorOffset::loadData(MtDataReader& in, cTargetCursorOffset* pData) {
@@ -32,6 +32,10 @@ bool rTargetCursorOffset::loadData(MtDataReader& in, cTargetCursorOffset* pData)
     pData->mJointNo = in.readS32();
     pData->mOffsetFromJoint = in.readV3();
     return true;
+}
+
+const MtDTI& rTargetCursorOffset::getDTI() const {
+    return rTargetCursorOffset::DTI;
 }
 
 MT_CTSTR rTargetCursorOffset::getExt() const {
@@ -42,12 +46,8 @@ u32 rTargetCursorOffset::getDataVersion() const {
     return 272;
 }
 
-inline rTargetCursorOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTargetCursorOffset::MyDTI rTargetCursorOffset::DTI("rTargetCursorOffset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rTargetCursorOffset::MyDTI::newInstance() const {
-    return new (16u) rTargetCursorOffset;
+const MtDTI& cTargetCursorOffset::getDTI() const {
+    return cTargetCursorOffset::DTI;
 }
 
 template cTargetCursorOffset* rTbl2<cTargetCursorOffset>::getData(unsigned int);

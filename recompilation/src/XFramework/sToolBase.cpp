@@ -12,8 +12,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sToolBase::getDTI() const {
-    return sToolBase::DTI;
+inline sToolBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sToolBase::MyDTI sToolBase::DTI("sToolBase", &::cSystem::DTI, 24ul, 0u, 0u);
+
+sToolBase* sToolBase::mpInstance;
+
+MtObject* sToolBase::MyDTI::newInstance() const {
+    return new (16u) sToolBase(0u);
 }
 
 sToolBase::sToolBase(u32 buf_size) {
@@ -24,14 +30,8 @@ sToolBase::~sToolBase() {
     sToolBase::mpInstance = nullptr;
 }
 
-inline sToolBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sToolBase::MyDTI sToolBase::DTI("sToolBase", &::cSystem::DTI, 24ul, 0u, 0u);
-
-sToolBase* sToolBase::mpInstance;
-
-MtObject* sToolBase::MyDTI::newInstance() const {
-    return new (16u) sToolBase(0u);
+const MtDTI& sToolBase::getDTI() const {
+    return sToolBase::DTI;
 }
 
 inline void* sToolBase::operator new(size_t sz, u32 align) {

@@ -38,8 +38,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIClanList::getDTI() const {
-    return uGUIClanList::DTI;
+inline uGUIClanList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClanList::MyDTI uGUIClanList::DTI("uGUIClanList", &::uGUIBase::DTI, 5040ul, 0u, 0u);
+
+inline uGUIClanList::cList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIClanList::cList::MyDTI uGUIClanList::cList::DTI("uGUIClanList::cList", &::cGUIPageList::DTI, 80ul, 0u, 0u);
+
+MtObject* uGUIClanList::MyDTI::newInstance() const {
+    return new (16u) uGUIClanList;
 }
 
 void* uGUIClanList::operator new(size_t sz, u32 align) {
@@ -121,6 +129,58 @@ void uGUIClanList::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanList::updateInit);
 }
 
+void uGUIClanList::setupRefrenceUIs() {
+    mCloseButton.setup(this, getInstance(97, false), static_cast<uGUIBase::cReferenceUICloseBtn::CloseFunc>(&uGUIClanList::evCtrlCancel));
+    mButtonGuide.setup(this, getInstance(9, false), 0.0f);
+    mButtonGuide.setVisible(false);
+    const f32 tab_width = getTabWidth(4, 11);
+    mTab.setup(this, getInstance(124, false), mTabNum, tab_width, uGUIBase::cReferenceUITab::ALIGN_CENTER);
+    mTab.setFocus(mInitTabIndex, true, true);
+    const s32 cursor_spacing = getVariableInitParamS32FromId(3);
+    const s32 cursor_w = getVariableInitParamS32FromId(7);
+    const s32 cursor_h = getVariableInitParamS32FromId(8);
+    const MtFloat2 cursor_size(cursor_w, cursor_h);
+    mCursor.setup(this, getInstance(47, false), cursor_size, cursor_spacing);
+    mNumPager.setup(this, getInstance(54, false), 0, 1, uGUIBase::cReferenceUITab::ALIGN_LEFT);
+    mNumPager.addMouseWheelTouchListInstAnimation(32);
+    cGUIInstNull* inst_null_list;
+    getCastInstance(inst_null_list, 33);
+    if (inst_null_list != nullptr) {
+        const f32 inst_null_list_y = cGUIUtility::getPosY(inst_null_list);
+        for (u32 i = 0; i < 11; ++i) {
+            const f32 y = inst_null_list_y + i * cursor_spacing;
+            mListItems[i].setup(this, inst_null_list, y);
+        }
+        setInstanceExecute(inst_null_list, false);
+        setInstanceVisible(inst_null_list, false);
+    }
+    mList.setup(this, &mControlMgr, &mCursor, &mNumPager);
+    mList.setFlag(cGUIPageList::FLAG_SMENU, true);
+}
+
+void uGUIClanList::setupControls() {
+    mControlMgr.setup(this);
+    mControlMgr.offChildPosTransfar();
+    mControlMgr.addControl(cGUIControlMgr::KIND_TAB, CONTROL_TAB, CONTROL_CATEGORY_DEFAULT, mTabNum, mInitTabIndex);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIClanList::evCtrlTabMove, nGUIExt::TRG_LB, nullptr);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIClanList::evCtrlTabMove, nGUIExt::TRG_RB, nullptr);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIClanList::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIClanList::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+    mControlMgr.setEvent(CONTROL_TAB, &uGUIClanList::evCtrlTabMove, nGUIExt::MOUSE_DECIDE, 4);
+    cControl *const control_tab = mControlMgr.getControl(CONTROL_TAB);
+    if (control_tab) {
+        mTab.setupMouseTouchList(control_tab, -1);
+    }
+    mList.setupControlList(CONTROL_LIST, CONTROL_CATEGORY_DEFAULT, 1);
+    mList.setupControlPage(CONTROL_PAGE, CONTROL_CATEGORY_DEFAULT, 1);
+}
+
+void uGUIClanList::updateInit() {
+    initMode();
+    updateWait();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanList::updateWait);
+}
+
 void uGUIClanList::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -132,6 +192,79 @@ void uGUIClanList::kill() {
 
 void uGUIClanList::move() {
     this->uGUIBase::move();
+}
+
+void uGUIClanList::moveInput() {
+    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIClanList::updateWait))) {
+        return;
+    }
+    updateMode(false);
+    if (!isWindowActive()) {
+        return;
+    }
+    if (!sMenu::getInstance()->mClanApplyManager.mBusyFlag) {
+        mControlMgr.offAllFocus();
+        mControlMgr.setCategoryFocus(0u, true);
+        mControlMgr.moveInput();
+        if (mNumPager.mpInstance != nullptr) {
+            if ((mNumPager.mpInstance->mAttr & 1u) != 0) {
+                mNumPager.execute();
+            }
+        }
+        mCloseButton.execute();
+    }
+}
+
+void uGUIClanList::updateWait() {
+    // workaround
+    extern const u32 TabParams[5][4] __asm__("_ZL9TabParams");
+    if (!isWindowActive()) {
+        return;
+    }
+    const bool is_visible_list = (mMode == MODE_LIST_DISP);
+    mCursor.setVisible(is_visible_list);
+    mNumPager.setVisible(is_visible_list);
+    mList.setFlag(cGUIPageList::FLAG_VISIBLE, is_visible_list);
+    mList.update();
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->update();
+    }
+    mCursor.update();
+    bool is_visible_no_list_text = false;
+    if (mMode == MODE_LIST_NONE) {
+        const s32 tab_index = mControlMgr.getCurrentPos(CONTROL_TAB);
+        if (tab_index >= 0 && tab_index < mTabNum) {
+            const s32 tab_id = mTabIds[tab_index];
+            const u32 (&tab_param)[4] = TabParams[tab_id];
+            setObjectMessage(mpOBJ_msg_nolist_m_nolist, getGMDMsg(tab_param[3], 0), 0, false);
+            is_visible_no_list_text = true;
+        }
+    }
+    cGUIUtility::setVisible(mpOBJ_msg_nolist_m_nolist, is_visible_no_list_text);
+}
+
+__attribute__((weak)) void uGUIClanList::updateMode(bool isTabChanged) {
+    DDON_STUB("uGUIClanList::updateMode")
+    /* stub */
+}
+
+void uGUIClanList::moveEvent() {
+    const u32 input_event_id = getInputEvent();
+    if (input_event_id == 0) {
+        return;
+    }
+    if (mList.moveEvent(input_event_id)) {
+        return;
+    }
+    switch (input_event_id) {
+    case INPUTEVENT_TAB_MOVE:
+        evTabMove();
+        break;
+    case INPUTEVENT_NUMPAGER_CLICK_L:
+    case INPUTEVENT_NUMPAGER_CLICK_R:
+        mList.evMovePage();
+        break;
+    }
 }
 
 s32 uGUIClanList::getSMenuCursorX() {
@@ -165,100 +298,9 @@ s32 uGUIClanList::getSMenuTab() {
     }
 }
 
-__attribute__((weak)) void uGUIClanList::setupRefrenceUIs() {
-    DDON_STUB("uGUIClanList::setupRefrenceUIs")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIClanList::setupControls() {
-    DDON_STUB("uGUIClanList::setupControls")
-    /* stub */
-}
-
-void uGUIClanList::moveInput() {
-    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIClanList::updateWait))) {
-        return;
-    }
-    updateMode(false);
-    if (!isWindowActive()) {
-        return;
-    }
-    if (!sMenu::getInstance()->mClanApplyManager.mBusyFlag) {
-        mControlMgr.offAllFocus();
-        mControlMgr.setCategoryFocus(0u, true);
-        mControlMgr.moveInput();
-        if (mNumPager.mpInstance != nullptr) {
-            if ((mNumPager.mpInstance->mAttr & 1u) != 0) {
-                mNumPager.execute();
-            }
-        }
-        mCloseButton.execute();
-    }
-}
-
-void uGUIClanList::moveEvent() {
-    // Approximate from the ELF
-    const u32 input_event_id = getInputEvent();
-    if (input_event_id == 0) {
-        return;
-    }
-    if (mList.moveEvent(input_event_id)) {
-        return;
-    }
-    if ((input_event_id - 52u) <= 1u) {
-        (&mList)->evMovePage();
-    } else {
-        if (input_event_id == 66) {
-            mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mControlMgr.getCurrentPos(0u)), true, true);
-            updateMode(true);
-        }
-    }
-}
-
-u32 uGUIClanList::evCtrlTabMove(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
-}
-
-u32 uGUIClanList::evCtrlDecide(cControl::Message* msg) {
-    if (mMode == MODE_LIST_DISP) {
-        setInputEvent(4u);
-    }
-    return 0;
-}
-
 u32 uGUIClanList::evCtrlCancel(cControl::Message* msg) {
     setInputEvent(5u);
     return 0;
-}
-
-void uGUIClanList::updateInit() {
-    initMode();
-    updateWait();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanList::updateWait);
-}
-
-__attribute__((weak)) void uGUIClanList::updateWait() {
-    DDON_STUB("uGUIClanList::updateWait")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIClanList::initMode() {
-    DDON_STUB("uGUIClanList::initMode")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIClanList::updateMode(bool isTabChanged) {
-    DDON_STUB("uGUIClanList::updateMode")
-    /* stub */
-}
-
-inline uGUIClanList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIClanList::MyDTI uGUIClanList::DTI("uGUIClanList", &::uGUIBase::DTI, 5040ul, 0u, 0u);
-
-MtObject* uGUIClanList::MyDTI::newInstance() const {
-    return new (16u) uGUIClanList;
 }
 
 void uGUIClanList::cListItem::setup(uGUIClanList* owner, cGUIInstNull* inst_null_list, f32 y) {
@@ -301,14 +343,44 @@ void uGUIClanList::cListItem::setup(uGUIClanList* owner, cGUIInstNull* inst_null
     }
 }
 
-__attribute__((weak)) void uGUIClanList::cListItem::setClanInfo(MT_CTSTR clanName, u64 date) {
-    DDON_STUB("uGUIClanList::cListItem::setClanInfo")
-    /* stub */
+u32 uGUIClanList::evCtrlTabMove(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
 }
 
-__attribute__((weak)) void uGUIClanList::cListItem::setCharacterName(const CDataCharacterName& characterName) {
-    DDON_STUB("uGUIClanList::cListItem::setCharacterName")
-    /* stub */
+u32 uGUIClanList::evCtrlDecide(cControl::Message* msg) {
+    if (mMode == MODE_LIST_DISP) {
+        setInputEvent(4u);
+    }
+    return 0;
+}
+
+void uGUIClanList::initMode() {
+    // workaround
+    extern const u32 TabParams[5][4] __asm__("_ZL9TabParams");
+    for (s32 tab_index = 0; tab_index < mTabNum; tab_index++) {
+        const s32 tab_id = mTabIds[tab_index];
+        const u32 (&tab_param)[4] = TabParams[tab_id];
+        mTab.setTabMessage(tab_index, getGMDMsg(tab_param[2], 0));
+    }
+    for (u32 i = 0; i < LIST_DISP_NUM; i++) {
+        mListItems[i].init();
+    }
+    updateMode(true);
+}
+
+void uGUIClanList::cListItem::setCharacterName(const CDataCharacterName& characterName) {
+    if (mOwner == nullptr) {
+        return;
+    }
+    MtStringEx<64> char_name;
+    cGUIUtility::makeCharName(char_name, characterName);
+    mOwner->setObjectMessage(mpOBJ_msg_list_m_name, char_name, 0, false);
+}
+
+void uGUIClanList::cListItem::setClanInfo(MT_CTSTR clanName, u64 date) {
+    setClanName(clanName);
+    setDate(date);
 }
 
 s32 uGUIClanList::cListDelegateJoinReq::getItemNum() const {
@@ -319,9 +391,19 @@ s32 uGUIClanList::cListDelegateJoinReq::getItemNum() const {
     }
 }
 
-__attribute__((weak)) void uGUIClanList::cListDelegateJoinReq::setListItem(uGUIClanList::cListItem& listItem, s32 itemIndex) {
-    DDON_STUB("uGUIClanList::cListDelegateJoinReq::setListItem")
-    /* stub */
+void uGUIClanList::cListDelegateJoinReq::setListItem(uGUIClanList::cListItem& listItem, s32 itemIndex) {
+    if (itemIndex >= 0 && itemIndex < getItemNum()) {
+        const s32 index = sMenu::getInstance()->mMenuClanJoinReqList.getSortIndex(itemIndex);
+        const ClanJoinRequestVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanJoinRequestListRef();
+        const u32 list_size = list.length();
+        if (index >= 0 && static_cast<u32>(index) < list_size) {
+            const CClanJoinRequest* const data = list[index];
+            if (data != nullptr) {
+                const CCharacterName& char_name = data->m_CommunityCharacterBaseInfo.m_CharacterName;
+                listItem.setCharacterInfo(char_name, data->m_llCreated);
+            }
+        }
+    }
 }
 
 s32 uGUIClanList::cListDelegateInvite::getItemNum() const {
@@ -332,9 +414,19 @@ s32 uGUIClanList::cListDelegateInvite::getItemNum() const {
     }
 }
 
-__attribute__((weak)) void uGUIClanList::cListDelegateInvite::setListItem(uGUIClanList::cListItem& listItem, s32 itemIndex) {
-    DDON_STUB("uGUIClanList::cListDelegateInvite::setListItem")
-    /* stub */
+void uGUIClanList::cListDelegateInvite::setListItem(uGUIClanList::cListItem& listItem, s32 itemIndex) {
+    if (itemIndex >= 0 && itemIndex < getItemNum()) {
+        s32 index = sMenu::getInstance()->mMenuClanInviteList.getSortIndex(itemIndex);
+        const ClanScoutEntryInviteInfoVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInviteListRef();
+        const u32 list_size = list.length();
+        if (index >= 0 && static_cast<u32>(index) < list_size) {
+            const CClanScoutEntryInviteInfo* const data = list[index];
+            if (data != nullptr) {
+                const CCharacterName& char_name = data->m_BaseInfo.m_CharacterName;
+                listItem.setCharacterInfo(char_name, data->m_llCreated);
+            }
+        }
+    }
 }
 
 s32 uGUIClanList::cListDelegateApply::getItemNum() const {
@@ -360,9 +452,19 @@ s32 uGUIClanList::cListDelegateInvited::getItemNum() const {
     }
 }
 
-__attribute__((weak)) void uGUIClanList::cListDelegateInvited::setListItem(uGUIClanList::cListItem& listItem, s32 itemIndex) {
-    DDON_STUB("uGUIClanList::cListDelegateInvited::setListItem")
-    /* stub */
+void uGUIClanList::cListDelegateInvited::setListItem(uGUIClanList::cListItem& listItem, s32 itemIndex) {
+    if (itemIndex < 0 || itemIndex >= getItemNum()) {
+        return;
+    }
+    s32 index = sMenu::getInstance()->mMenuClanInvitedList.getSortIndex(itemIndex);
+    const ClanScoutEntryInviteInfoVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanInvitedListRef();
+    const u32 list_size = list.length();
+    if (index >= 0 && index < list_size) {
+        const CClanScoutEntryInviteInfo* const data = list[index];
+        if (data != nullptr) {
+            listItem.setClanInfo(data->m_wstrClanName, data->m_llCreated);
+        }
+    }
 }
 
 s32 uGUIClanList::cListDelegateDirectInvited::getItemNum() const {
@@ -374,29 +476,22 @@ s32 uGUIClanList::cListDelegateDirectInvited::getItemNum() const {
 }
 
 void uGUIClanList::cListDelegateDirectInvited::setListItem(uGUIClanList::cListItem& listItem, s32 itemIndex) {
-    // Approximate from the ELF
-    if (itemIndex > -1) {
-        if (itemIndex < getItemNum()) {
-            s32 v0_0;
-            if (sMenu::getInstance()->mMenuClanDirectInvitedList.mpList == nullptr) {
-                v0_0 = -1;
-            } else {
-                v0_0 = sMenu::getInstance()->mMenuClanDirectInvitedList.mpList->getBaseListIndex(static_cast<u32>(itemIndex));
-            }
-            if (v0_0 > -1) {
-                if (static_cast<unsigned int>(v0_0) < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mLength) {
-                    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mpArray[static_cast<unsigned int>(v0_0)] != nullptr) {
-                        listItem.setClanInfo(static_cast<CDataClanScoutEntryInviteInfo*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mpArray[static_cast<unsigned int>(v0_0)])->m_wstrClanName.ptr(), static_cast<u64>(static_cast<CDataClanScoutEntryInviteInfo*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mClanDirectInvitedList.mpArray[static_cast<unsigned int>(v0_0)])->m_llCreated));
-                        return;
-                    }
-                }
-            }
+    if (itemIndex < 0 || itemIndex >= getItemNum()) {
+        return;
+    }
+    s32 index = sMenu::getInstance()->mMenuClanDirectInvitedList.getSortIndex(itemIndex);
+    const ClanScoutEntryInviteInfoVec& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanDirectInvitedListRef();
+    const u32 list_size = list.length();
+    if (index >= 0 && index < list_size) {
+        const CClanScoutEntryInviteInfo* const data = list[index];
+        if (data != nullptr) {
+            listItem.setClanInfo(data->m_wstrClanName, data->m_llCreated);
         }
     }
 }
 
-const MtDTI& uGUIClanList::cList::getDTI() const {
-    return uGUIClanList::cList::DTI;
+MtObject* uGUIClanList::cList::MyDTI::newInstance() const {
+    return new (16u) uGUIClanList::cList;
 }
 
 s32 uGUIClanList::cList::getItemNum() const {
@@ -411,26 +506,46 @@ s32 uGUIClanList::cList::getPageItemNum() const {
     return 11;
 }
 
-__attribute__((weak)) void uGUIClanList::cList::getMouseCollision(cGUIInstance* & instance, cGUIObject* & object, s32 dispItemIndex) const {
-    DDON_STUB("uGUIClanList::cList::getMouseCollision")
-    /* stub */
+void uGUIClanList::cList::getMouseCollision(cGUIInstance* & instance, cGUIObject* & object, s32 dispItemIndex) const {
+    uGUIClanList* const owner = static_cast<uGUIClanList*>(mOwner);
+    if (owner != nullptr) {
+        cListItem& list_item = owner->mListItems[dispItemIndex];
+        instance = list_item.mpINST_Null_list;
+        object = list_item.mpOBJ_msg_list_mouseover;
+    }
 }
 
-__attribute__((weak)) void uGUIClanList::cList::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
-    DDON_STUB("uGUIClanList::cList::callbackShowItem")
-    /* stub */
+void uGUIClanList::cList::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
+    uGUIClanList* const owner = static_cast<uGUIClanList*>(mOwner);
+    if (owner == nullptr) {
+        return;
+    }
+    bool is_visible = false;
+    cListItem& list_item = owner->mListItems[dispItemIndex];
+    if (mpListDelegate != nullptr) {
+        mpListDelegate->setListItem(list_item, itemIndex);
+        is_visible = true;
+    }
+    cGUIUtility::setSequenceId(list_item.mpINST_msg_list, cGUIUtility::getSequenceId(owner->mpINST_msg_list), false);
+    cGUIUtility::setVisible(list_item.mpINST_Null_list, is_visible);
+    cGUIUtility::setExecute(list_item.mpINST_Null_list, is_visible);
 }
 
-__attribute__((weak)) void uGUIClanList::cList::callbackHideItem(s32 dispItemIndex) {
-    DDON_STUB("uGUIClanList::cList::callbackHideItem")
-    /* stub */
+void uGUIClanList::cList::callbackHideItem(s32 dispItemIndex) {
+    uGUIClanList* const owner = static_cast<uGUIClanList*>(mOwner);
+    if (owner == nullptr) {
+        return;
+    }
+    cListItem& list_item = owner->mListItems[dispItemIndex];
+    cGUIUtility::setVisible(list_item.mpINST_Null_list, false);
+    cGUIUtility::setExecute(list_item.mpINST_Null_list, false);
 }
 
-inline uGUIClanList::cList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uGUIClanList::cList::getDTI() const {
+    return uGUIClanList::cList::DTI;
+}
 
-uGUIClanList::cList::MyDTI uGUIClanList::cList::DTI("uGUIClanList::cList", &::cGUIPageList::DTI, 80ul, 0u, 0u);
-
-MtObject* uGUIClanList::cList::MyDTI::newInstance() const {
-    return new (16u) uGUIClanList::cList;
+const MtDTI& uGUIClanList::getDTI() const {
+    return uGUIClanList::DTI;
 }
 

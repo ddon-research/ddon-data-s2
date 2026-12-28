@@ -449,8 +449,12 @@ static u8 SBOX[256] = {
     158,
 };
 
-const MtDTI& cCamellia::getDTI() const {
-    return cCamellia::DTI;
+inline cCamellia::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCamellia::MyDTI cCamellia::DTI("cCamellia", &::MtObject::DTI, 288ul, 0u, 0u);
+
+MtObject* cCamellia::MyDTI::newInstance() const {
+    return new (16u) cCamellia;
 }
 
 cCamellia::cCamellia() {
@@ -458,6 +462,14 @@ cCamellia::cCamellia() {
 }
 
 cCamellia::~cCamellia() {
+}
+
+u32 cCamellia::getOutputLength(u32 lInputLong) const {
+    if ((lInputLong & 15u) != 0) {
+        return (lInputLong - (lInputLong & 15u)) + 16u;
+    } else {
+        return lInputLong;
+    }
 }
 
 void cCamellia::setKeyBytes(const u8* key, const s32 keyBitLength) {
@@ -474,14 +486,6 @@ void cCamellia::setKeyBytes(const u8* key, const s32 keyBitLength) {
     } else {
         ekeygen(keyBitLength, key, &mKeyTable[0]);
         mKeyBitLength = keyBitLength;
-    }
-}
-
-u32 cCamellia::getOutputLength(u32 lInputLong) const {
-    if ((lInputLong & 15u) != 0) {
-        return (lInputLong - (lInputLong & 15u)) + 16u;
-    } else {
-        return lInputLong;
     }
 }
 
@@ -520,11 +524,7 @@ void cCamellia::feistel(const u8* x, const u8* k, u8* y) const {
     y[7] ^= t[0] ^ t[3] ^ t[4] ^ t[5] ^ t[6];
 }
 
-inline cCamellia::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCamellia::MyDTI cCamellia::DTI("cCamellia", &::MtObject::DTI, 288ul, 0u, 0u);
-
-MtObject* cCamellia::MyDTI::newInstance() const {
-    return new (16u) cCamellia;
+const MtDTI& cCamellia::getDTI() const {
+    return cCamellia::DTI;
 }
 

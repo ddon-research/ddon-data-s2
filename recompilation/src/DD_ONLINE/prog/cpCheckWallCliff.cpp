@@ -35,8 +35,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpCheckWallCliff::getDTI() const {
-    return cpCheckWallCliff::DTI;
+inline cpCheckWallCliff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpCheckWallCliff::MyDTI cpCheckWallCliff::DTI("cpCheckWallCliff", &::cpComponent::DTI, 432ul, 0u, 0u);
+
+MtObject* cpCheckWallCliff::MyDTI::newInstance() const {
+    return new (16u) cpCheckWallCliff;
 }
 
 void* cpCheckWallCliff::operator new(size_t sz, u32 align) {
@@ -56,9 +60,18 @@ __attribute__((noinline)) cpCheckWallCliff::~cpCheckWallCliff() {
     /* stub */
 }
 
-__attribute__((weak)) void cpCheckWallCliff::setup() {
-    DDON_STUB("cpCheckWallCliff::setup")
-    /* stub */
+void cpCheckWallCliff::setup() {
+    cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(mpOwner);
+    mpModel->update.add(this, &cpCheckWallCliff::update, "");
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent != nullptr) {
+        pRootComponent->compMoveAfter.add(this, &cpCheckWallCliff::compMoveAfter, "");
+    }
+    for (u32 i = 0; i < 4; i++) {
+        mFallPreventionPosList.elems[i] = mpModel->getWorldPos();
+    }
+    mFallPreventionCorrectPos = mpModel->getWorldPos();
 }
 
 void cpCheckWallCliff::update() {
@@ -80,6 +93,39 @@ void cpCheckWallCliff::compMoveAfter() {
     mFallPreventionPosList.elems[0] = MtVector3(t1.x, t1.y, t1.z);
 }
 
+void cpCheckWallCliff::moveCheckWall() {
+    if (!mIsWallCheckEnable) {
+        return;
+    }
+    MtLineSegment sg;
+    MtVector3 basePos = mpModel->getWorldPos();
+    if (mWallCheckCnsJnt >= 0) {
+        uModel::Joint* pjnt = mpModel->getJointFromNo(static_cast<u8>(mWallCheckCnsJnt));
+        if (pjnt != nullptr) {
+            basePos = pjnt->getWorldPos();
+        }
+    }
+    MtMatrix mat;
+    sg.p0 = sg.p1 = mWallCheckOffset;
+    sg.p1.z += mWallCheckRange;
+    mat.setRotateQuaternion(mpModel->mQuat);
+    mat.m[3] = MtVector4(basePos, 1.0f);
+    sg.p0 = sg.p0.transformCoord(mat);
+    sg.p1 = sg.p1.transformCoord(mat);
+    sCollision::Param Param(sCollision::TYPE_ALL, sCollision::FILTER_ALL, nullptr, 0, 10, nullptr, true, 1, 0, true);
+    Param.setCollisionTarget(1, mWallCheckFilter, 1, true);
+    sCollision::TriangleInfo info;
+    u32 hitType = static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(sg, false, &info, Param);
+    if ((hitType & sCollision::HIT_WALL) != 0) {
+        callbackfindwall(info);
+    }
+}
+
+__attribute__((weak)) void cpCheckWallCliff::moveCheckCliff2() {
+    DDON_STUB("cpCheckWallCliff::moveCheckCliff2")
+    /* stub */
+}
+
 void cpCheckWallCliff::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
     mFallPreventionPosList.elems[0].x = offset.x + mFallPreventionPosList.elems[0].x;
     mFallPreventionPosList.elems[0].y = offset.y + mFallPreventionPosList.elems[0].y;
@@ -98,19 +144,42 @@ void cpCheckWallCliff::applyWorldOffset(const MtVector3& offset, const MtVector3
     mFallPreventionCorrectPos.z = offset.z + mFallPreventionCorrectPos.z;
 }
 
-__attribute__((weak)) void cpCheckWallCliff::moveCheckWall() {
-    DDON_STUB("cpCheckWallCliff::moveCheckWall")
-    /* stub */
-}
-
-__attribute__((weak)) void cpCheckWallCliff::moveCheckCliff2() {
-    DDON_STUB("cpCheckWallCliff::moveCheckCliff2")
-    /* stub */
-}
-
-__attribute__((weak)) cpCheckWallCliff::PREVENTION_TYPE cpCheckWallCliff::getPreventionType() {
-    DDON_STUB("cpCheckWallCliff::getPreventionType")
-    return {};
+cpCheckWallCliff::PREVENTION_TYPE cpCheckWallCliff::getPreventionType() {
+    if (mpModel == nullptr || mpModel->getActMgrPtr() == nullptr || mpModel->getActMgrPtr()->getActParam() == nullptr) {
+        return PREVENT_TYPE_NONE;
+    }
+    cpPawnThink* p_pw(mpModel->getPawnThinkPtr());
+    if (p_pw != nullptr) {
+        if (p_pw->isActive()) {
+            if (!p_pw->isEnableFall()) {
+                return PREVENT_TYPE_CORRECT_ATTACK;
+            }
+        }
+    }
+    if (mpModel->isNpc()) {
+        uNpc* pNpc = static_cast<uNpc*>(mpModel);
+        if (pNpc != nullptr && pNpc->getFsmCtrl() != nullptr) {
+            if (pNpc->getFsmCtrl()->isEnableNoFall()) {
+                return PREVENT_TYPE_CORRECT_ONLY;
+            }
+        }
+    }
+    const cActParam* pParam = mpModel->getActMgrPtr()->getActParam();
+    if (mpModel->isPlayer()) {
+        if (pParam->getBitWork() & 1) {
+            return PREVENT_TYPE_TRANS_ACT;
+        }
+    }
+    if (pParam->getBitWork() & 2) {
+        return mpModel->isObjStatus(0x2000) ? PREVENT_TYPE_CORRECT_ATTACK : PREVENT_TYPE_CORRECT_ONLY;
+    }
+    if ((sGame::getInstance()->getStageNo() == 435 || sGame::getInstance()->getStageNo() == 436) && mpModel->isHuman()) {
+        uHuman* pHuman = static_cast<uHuman*>(mpModel);
+        if (pHuman->isBowAim()) {
+            return PREVENT_TYPE_CORRECT_ONLY;
+        }
+    }
+    return PREVENT_TYPE_NONE;
 }
 
 __attribute__((weak)) bool cpCheckWallCliff::checkFallPreventionGround(cpCheckWallCliff::PREVENTION_TYPE type) {
@@ -136,11 +205,7 @@ void cpCheckWallCliff::setCliffCheckDate(s32 jnt, f32 forword, f32 height, u32 f
     mCliffCheckFilter = filter;
 }
 
-inline cpCheckWallCliff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpCheckWallCliff::MyDTI cpCheckWallCliff::DTI("cpCheckWallCliff", &::cpComponent::DTI, 432ul, 0u, 0u);
-
-MtObject* cpCheckWallCliff::MyDTI::newInstance() const {
-    return new (16u) cpCheckWallCliff;
+const MtDTI& cpCheckWallCliff::getDTI() const {
+    return cpCheckWallCliff::DTI;
 }
 

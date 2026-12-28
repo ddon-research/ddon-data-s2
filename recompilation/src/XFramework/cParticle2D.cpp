@@ -21,6 +21,11 @@
 #define DDON_STUB(name)
 #endif
 
+using f32 = float;
+using u32 = unsigned int;
+namespace nEffect { f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, f32 Rate); }
+using u32 = unsigned int;
+namespace nEffect { u32 calcKeyframeU32(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Random); }
 using u32 = unsigned int;
 namespace nEffect { MtFloat2 calcKeyframeVector2(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, const MtFloat2& Rate); }
 
@@ -58,9 +63,97 @@ void cParticle2DGenerator::constructParam(uEffect2D* pOwner, u32 ParticleNum, u3
     }
 }
 
-__attribute__((weak)) bool cParticle2DGenerator::setResourceParam(u32 ListNo, u32 GeneratorNo) {
-    DDON_STUB("cParticle2DGenerator::setResourceParam")
-    return {};
+bool cParticle2DGenerator::setResourceParam(u32 ListNo, u32 GeneratorNo) {
+    rEffect2D* pEffect2D = this->mpOwner->mpEffect2D;
+    rEffect2D::E2D_INDEX* pIndex = reinterpret_cast<rEffect2D::E2D_INDEX*>(pEffect2D->mpParamBuff + sizeof(rEffect2D::E2D_UNIT)) + ListNo;
+    this->mpResourceInfo = &pEffect2D->mResourceInfo[ListNo];
+    if (!this->mpResourceInfo->checkCreate()) {
+        return false;
+    }
+    this->mListNo = ListNo;
+    this->mGeneratorNo = GeneratorNo;
+    this->mGeneratorType = pIndex->GeneratorType;
+    this->mParticleType = pIndex->ParticleType;
+    this->mLifeType = pIndex->LifeType;
+    this->mMoveType = pIndex->MoveType;
+    this->mpGeneratorParam = pIndex->GeneratorParamOffset ? reinterpret_cast<rEffect2D::E2D_GENERATOR*>(pEffect2D->mpParamBuff + pIndex->GeneratorParamOffset) : nullptr;
+    this->mpParticleParam = pIndex->ParticleParamOffset ? reinterpret_cast<rEffect2D::E2D_PARTICLE_COMMON*>(pEffect2D->mpParamBuff + pIndex->ParticleParamOffset) : nullptr;
+    this->mpLifeParam = pIndex->LifeParamOffset ? reinterpret_cast<rEffect2D::E2D_LIFE_FRAME*>(pEffect2D->mpParamBuff + pIndex->LifeParamOffset) : nullptr;
+    this->mpMoveParam = pIndex->MoveParamOffset ? reinterpret_cast<rEffect2D::E2D_MOVE_COMMON*>(pEffect2D->mpParamBuff + pIndex->MoveParamOffset) : nullptr;
+    if (this->mpGeneratorParam == nullptr || this->mpParticleParam == nullptr) {
+        return false;
+    }
+    if (this->mParticleType == rEffect2D::PARTICLE_TYPE_MODEL) {
+        rModel* pModel = this->mpResourceInfo->getModel();
+        u32 materialNum = pModel->getMaterialNum();
+        for (u32 materialCtr = 0; materialCtr < materialNum; materialCtr++) {
+            if (!sEffect::getInstance()->isValidMaterial(pModel->getMaterial(materialCtr))) {
+                return false;
+            }
+        }
+    }
+    this->mGeneratorOptionFlag = this->mpGeneratorParam->GeneratorOptionFlag;
+    u32 offset = uEffect2D::getParticleSize(this->mParticleType);
+    u32 particlePosSize = uEffect2D::getParticlePosSize(this->mParticleType, this->mpParticleParam);
+    u32 particleLifeSize = uEffect2D::getParticleLifeSize(this->mLifeType);
+    u32 particleMoveSize = uEffect2D::getParticleMoveSize(this->mMoveType);
+    if (particlePosSize != 0) {
+        this->mParticlePosOffset = offset;
+        offset += particlePosSize;
+    } else {
+        this->mParticlePosOffset = 0;
+    }
+    if (particleLifeSize != 0) {
+        this->mParticleLifeOffset = offset;
+        offset += particleLifeSize;
+    } else {
+        this->mParticleLifeOffset = 0;
+    }
+    this->mParticleMoveOffset = offset;
+    this->initParam();
+    u32 vertexNum = 0;
+    u32 drawBuffSize = 0;
+    switch (this->mParticleType) {
+    case rEffect2D::PARTICLE_TYPE_POLYLINE:
+        {
+            rEffect2D::E2D_PARTICLE_TEXLINE* pTexlineParam = static_cast<rEffect2D::E2D_PARTICLE_TEXLINE*>(this->mpParticleParam);
+            vertexNum = pTexlineParam->LineOfsNum;
+            if (pTexlineParam->LineDivideNum != 0) {
+                drawBuffSize = ((vertexNum * sizeof(MtFloat2)) + 15u) & ~15u;
+                vertexNum += (vertexNum - 1) * pTexlineParam->LineDivideNum;
+            }
+        }
+        break;
+    case rEffect2D::PARTICLE_TYPE_TEXLINE:
+        {
+            rEffect2D::E2D_PARTICLE_TEXLINE* pTexlineParam = static_cast<rEffect2D::E2D_PARTICLE_TEXLINE*>(this->mpParticleParam);
+            vertexNum = pTexlineParam->LineOfsNum;
+            if (pTexlineParam->LineDivideNum != 0) {
+                drawBuffSize = ((vertexNum * sizeof(MtFloat2)) + 15u) & ~15u;
+                vertexNum += (vertexNum - 1) * pTexlineParam->LineDivideNum;
+            }
+        }
+        break;
+    case rEffect2D::PARTICLE_TYPE_LINE:
+        {
+            rEffect2D::E2D_PARTICLE_LINE* pLineParam = static_cast<rEffect2D::E2D_PARTICLE_LINE*>(this->mpParticleParam);
+            vertexNum = pLineParam->LineOfsNum;
+            if (pLineParam->LineDivideNum != 0) {
+                drawBuffSize = ((vertexNum * sizeof(MtFloat2)) + 15u) & ~15u;
+                vertexNum += (vertexNum - 1) * pLineParam->LineDivideNum;
+            }
+        }
+        break;
+    default:
+        break;
+    }
+    if (vertexNum != 0) {
+        drawBuffSize += (vertexNum * 64) + (((vertexNum * sizeof(MtFloat2)) + 15u) & ~15u);
+    }
+    if (this->mpOwner->mDrawBuffSize < drawBuffSize) {
+        this->mpOwner->mDrawBuffSize = drawBuffSize;
+    }
+    return true;
 }
 
 __attribute__((weak)) void cParticle2DGenerator::initParam() {
@@ -134,91 +227,6 @@ bool cParticle2DGenerator::move() {
         return false;
     }
     return true;
-}
-
-void cParticle2DGenerator::draw(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo, u8* pDrawBuff) {
-    if ((mStatus & GEN_STATUS_DRAW) == 0) {
-        return;
-    }
-    if (mpMoveTopParticle == nullptr) {
-        return;
-    }
-    if (mpParticleParam->LevelCorrectionParamOffset != 0 && (mPrimAttribute[DrawTargetNo] & (nPrim::Material::ATTR_LV_CORRECTION | nPrim::Material::ATTR_ALPHA_CORRECTION)) != 0) {
-        rEffect2D::E2D_PARAM_LEVEL_CORRECTION* pLevelCorrectionParam = mpParticleParam->getLevelCorrectionParam();
-        pPrim->setLvCorrection(pLevelCorrectionParam->LevelMin, pLevelCorrectionParam->LevelMax, pLevelCorrectionParam->Attenuation, pLevelCorrectionParam->Color);
-    }
-    switch (getParticleType()) {
-    case rEffect2D::PARTICLE_TYPE_SPRITE:
-        drawParticleSpriteLoop(pDraw, pPrim, Transparency, DrawTargetNo);
-        break;
-    case rEffect2D::PARTICLE_TYPE_POLYLINE:
-        drawParticlePolylineLoop(pDraw, pPrim, Transparency, DrawTargetNo, pDrawBuff);
-        break;
-    case rEffect2D::PARTICLE_TYPE_TEXLINE:
-        drawParticleTexlineLoop(pDraw, pPrim, Transparency, DrawTargetNo, pDrawBuff);
-        break;
-    case rEffect2D::PARTICLE_TYPE_LINE:
-        drawParticleLineLoop(pDraw, pPrim, Transparency, DrawTargetNo, pDrawBuff);
-        break;
-    case rEffect2D::PARTICLE_TYPE_MODEL:
-        drawParticleModelLoop(pDraw, pPrim, Transparency, DrawTargetNo);
-        break;
-    }
-}
-
-void cParticle2DGenerator::closeParticleAll() {
-    cParticle2D* pParticle = mpMoveTopParticle;
-    if (pParticle != nullptr) {
-        cParticle2D* v0_0 = pParticle;
-        cParticle2D* v1_0;
-        cParticle2D* v2_0;
-        for (;;) {
-            unsigned char t0 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_0) + 22);
-            v0_0->mEnableFlag = 0;
-            cParticle2D* t1 = v0_0->mpPrev;
-            cParticle2D* t2 = v0_0->mpNext;
-            if (t1 != nullptr) {
-                t1->mpNext = t2;
-                cParticle2D* t3 = v0_0->mpNext;
-                if (t3 != nullptr) {
-                    t3->mpPrev = t1;
-                    v1_0 = t3;
-                } else {
-                    mpMoveBotParticle = t1;
-                    v1_0 = nullptr;
-                }
-            } else {
-                mpMoveTopParticle = t2;
-                if (mpMoveTopParticle != nullptr) {
-                    t2->mpPrev = nullptr;
-                    v1_0 = t2;
-                } else {
-                    mpMoveBotParticle = nullptr;
-                    v1_0 = nullptr;
-                }
-            }
-            cParticle2D* t4 = mpStockTopParticle;
-            if (t4 != nullptr) {
-                cParticle2D* t5 = mpStockBotParticle;
-                v0_0->mpPrev = t5;
-                t5->mpNext = v0_0;
-                mpStockBotParticle = v0_0;
-                cParticle2D* t6 = v0_0->mpNext;
-                v2_0 = t6;
-            } else {
-                v0_0->mpPrev = nullptr;
-                mpStockBotParticle = v0_0;
-                mpStockTopParticle = v0_0;
-                v2_0 = v1_0;
-            }
-            v0_0->mpNext = nullptr;
-            if (v2_0 != nullptr) {
-                v0_0 = v2_0;
-            } else {
-                break;
-            }
-        }
-    }
 }
 
 u32 cParticle2DGenerator::updateGenerator() {
@@ -330,37 +338,6 @@ u32 cParticle2DGenerator::updateGenerator() {
     return setNum;
 }
 
-void cParticle2DGenerator::updateLevelCorrection() {
-    // workaround
-    extern f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX*, u32, f32) __asm__("_ZN7nEffect15calcKeyframeF32EPNS_14KEYFRAME_INDEXEjf");
-    if (mpParticleParam == nullptr) {
-        return;
-    }
-    rEffect2D::E2D_PARAM_LEVEL_CORRECTION* pLevelCorrectionParam = mpParticleParam->getLevelCorrectionParam();
-    if (pLevelCorrectionParam == nullptr) {
-        return;
-    }
-    if (pLevelCorrectionParam->KeyframeRangeParamOffset != 0) {
-        nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLevelCorrectionParam->KeyframeRangeParamOffset);
-        u32 frame = getKeyframeTimer(pIndex);
-        if (frame != 0 && pIndex->RefType != 1) {
-            --frame;
-        }
-        pLevelCorrectionParam->LevelMin = calcKeyframeF32(pIndex, frame, 0.0f);
-        pLevelCorrectionParam->LevelMax = calcKeyframeF32(pIndex, frame, 1.0f);
-        if (pLevelCorrectionParam->LevelMin < 0.0f) {
-            pLevelCorrectionParam->LevelMin = 0.0f;
-        } else if (pLevelCorrectionParam->LevelMin > 1.0f) {
-            pLevelCorrectionParam->LevelMin = 1.0f;
-        }
-        if (pLevelCorrectionParam->LevelMax < pLevelCorrectionParam->LevelMin) {
-            pLevelCorrectionParam->LevelMax = pLevelCorrectionParam->LevelMin;
-        } else if (pLevelCorrectionParam->LevelMax > 1.0f) {
-            pLevelCorrectionParam->LevelMax = 1.0f;
-        }
-    }
-}
-
 bool cParticle2DGenerator::initParticle(cParticle2D* pParticle) {
     cParticle2DGenerator::ParticleParam param;
     initParticlePos(pParticle, param);
@@ -416,6 +393,217 @@ bool cParticle2DGenerator::initParticle(cParticle2D* pParticle) {
         break;
     }
     return true;
+}
+
+void cParticle2DGenerator::moveParticleSpriteLoop() {
+    cParticle2D* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch3();
+        pParticle->update(0);
+        if (moveParticleSprite(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+}
+
+void cParticle2DGenerator::moveParticlePolylineLoop() {
+    cParticle2D* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch4();
+        pParticle->update(0);
+        if (moveParticlePolyline(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+}
+
+void cParticle2DGenerator::moveParticleTexlineLoop() {
+    cParticle2D* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch4();
+        pParticle->update(0);
+        if (moveParticleTexline(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+}
+
+void cParticle2DGenerator::moveParticleLineLoop() {
+    cParticle2D* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch4();
+        pParticle->update(0);
+        if (moveParticleLine(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+}
+
+void cParticle2DGenerator::moveParticleModelLoop() {
+    cParticle2D* pParticle = mpMoveTopParticle;
+    while (pParticle != nullptr) {
+        pParticle->prefetch3();
+        pParticle->update(0);
+        if (moveParticleModel(pParticle)) {
+            pParticle = pParticle->getNext();
+        } else {
+            pParticle = closeParticle(pParticle);
+        }
+        mParticleMoveNum++;
+    }
+}
+
+void cParticle2DGenerator::updateLevelCorrection() {
+    // workaround
+    extern f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX*, u32, f32) __asm__("_ZN7nEffect15calcKeyframeF32EPNS_14KEYFRAME_INDEXEjf");
+    if (mpParticleParam == nullptr) {
+        return;
+    }
+    rEffect2D::E2D_PARAM_LEVEL_CORRECTION* pLevelCorrectionParam = mpParticleParam->getLevelCorrectionParam();
+    if (pLevelCorrectionParam == nullptr) {
+        return;
+    }
+    if (pLevelCorrectionParam->KeyframeRangeParamOffset != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLevelCorrectionParam->KeyframeRangeParamOffset);
+        u32 frame = getKeyframeTimer(pIndex);
+        if (frame != 0 && pIndex->RefType != 1) {
+            --frame;
+        }
+        pLevelCorrectionParam->LevelMin = calcKeyframeF32(pIndex, frame, 0.0f);
+        pLevelCorrectionParam->LevelMax = calcKeyframeF32(pIndex, frame, 1.0f);
+        if (pLevelCorrectionParam->LevelMin < 0.0f) {
+            pLevelCorrectionParam->LevelMin = 0.0f;
+        } else if (pLevelCorrectionParam->LevelMin > 1.0f) {
+            pLevelCorrectionParam->LevelMin = 1.0f;
+        }
+        if (pLevelCorrectionParam->LevelMax < pLevelCorrectionParam->LevelMin) {
+            pLevelCorrectionParam->LevelMax = pLevelCorrectionParam->LevelMin;
+        } else if (pLevelCorrectionParam->LevelMax > 1.0f) {
+            pLevelCorrectionParam->LevelMax = 1.0f;
+        }
+    }
+}
+
+void cParticle2DGenerator::draw(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo, u8* pDrawBuff) {
+    if ((mStatus & GEN_STATUS_DRAW) == 0) {
+        return;
+    }
+    if (mpMoveTopParticle == nullptr) {
+        return;
+    }
+    if (mpParticleParam->LevelCorrectionParamOffset != 0 && (mPrimAttribute[DrawTargetNo] & (nPrim::Material::ATTR_LV_CORRECTION | nPrim::Material::ATTR_ALPHA_CORRECTION)) != 0) {
+        rEffect2D::E2D_PARAM_LEVEL_CORRECTION* pLevelCorrectionParam = mpParticleParam->getLevelCorrectionParam();
+        pPrim->setLvCorrection(pLevelCorrectionParam->LevelMin, pLevelCorrectionParam->LevelMax, pLevelCorrectionParam->Attenuation, pLevelCorrectionParam->Color);
+    }
+    switch (getParticleType()) {
+    case rEffect2D::PARTICLE_TYPE_SPRITE:
+        drawParticleSpriteLoop(pDraw, pPrim, Transparency, DrawTargetNo);
+        break;
+    case rEffect2D::PARTICLE_TYPE_POLYLINE:
+        drawParticlePolylineLoop(pDraw, pPrim, Transparency, DrawTargetNo, pDrawBuff);
+        break;
+    case rEffect2D::PARTICLE_TYPE_TEXLINE:
+        drawParticleTexlineLoop(pDraw, pPrim, Transparency, DrawTargetNo, pDrawBuff);
+        break;
+    case rEffect2D::PARTICLE_TYPE_LINE:
+        drawParticleLineLoop(pDraw, pPrim, Transparency, DrawTargetNo, pDrawBuff);
+        break;
+    case rEffect2D::PARTICLE_TYPE_MODEL:
+        drawParticleModelLoop(pDraw, pPrim, Transparency, DrawTargetNo);
+        break;
+    }
+}
+
+__attribute__((weak)) void cParticle2DGenerator::drawParticleSpriteLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo) {
+    DDON_STUB("cParticle2DGenerator::drawParticleSpriteLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticle2DGenerator::drawParticlePolylineLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo, u8* pDrawBuff) {
+    DDON_STUB("cParticle2DGenerator::drawParticlePolylineLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticle2DGenerator::drawParticleTexlineLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo, u8* pDrawBuff) {
+    DDON_STUB("cParticle2DGenerator::drawParticleTexlineLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticle2DGenerator::drawParticleLineLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo, u8* pDrawBuff) {
+    DDON_STUB("cParticle2DGenerator::drawParticleLineLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticle2DGenerator::drawParticleModelLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo) {
+    DDON_STUB("cParticle2DGenerator::drawParticleModelLoop")
+    /* stub */
+}
+
+void cParticle2DGenerator::closeParticleAll() {
+    cParticle2D* pParticle = mpMoveTopParticle;
+    if (pParticle != nullptr) {
+        cParticle2D* v0_0 = pParticle;
+        cParticle2D* v1_0;
+        cParticle2D* v2_0;
+        for (;;) {
+            unsigned char t0 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_0) + 22);
+            v0_0->mEnableFlag = 0;
+            cParticle2D* t1 = v0_0->mpPrev;
+            cParticle2D* t2 = v0_0->mpNext;
+            if (t1 != nullptr) {
+                t1->mpNext = t2;
+                cParticle2D* t3 = v0_0->mpNext;
+                if (t3 != nullptr) {
+                    t3->mpPrev = t1;
+                    v1_0 = t3;
+                } else {
+                    mpMoveBotParticle = t1;
+                    v1_0 = nullptr;
+                }
+            } else {
+                mpMoveTopParticle = t2;
+                if (mpMoveTopParticle != nullptr) {
+                    t2->mpPrev = nullptr;
+                    v1_0 = t2;
+                } else {
+                    mpMoveBotParticle = nullptr;
+                    v1_0 = nullptr;
+                }
+            }
+            cParticle2D* t4 = mpStockTopParticle;
+            if (t4 != nullptr) {
+                cParticle2D* t5 = mpStockBotParticle;
+                v0_0->mpPrev = t5;
+                t5->mpNext = v0_0;
+                mpStockBotParticle = v0_0;
+                cParticle2D* t6 = v0_0->mpNext;
+                v2_0 = t6;
+            } else {
+                v0_0->mpPrev = nullptr;
+                mpStockBotParticle = v0_0;
+                mpStockTopParticle = v0_0;
+                v2_0 = v1_0;
+            }
+            v0_0->mpNext = nullptr;
+            if (v2_0 != nullptr) {
+                v0_0 = v2_0;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 void cParticle2DGenerator::initParticlePos(cParticle2D* pParticle, cParticle2DGenerator::ParticleParam& Param) {
@@ -492,9 +680,36 @@ void cParticle2DGenerator::initParticlePos(cParticle2D* pParticle, cParticle2DGe
     Param.mOfs = MtFloat2(ofs.x, ofs.y);
 }
 
-__attribute__((weak)) void cParticle2DGenerator::initParticleLifeFrame(cParticle2D* pParticle) {
-    DDON_STUB("cParticle2DGenerator::initParticleLifeFrame")
-    /* stub */
+void cParticle2DGenerator::initParticleLifeFrame(cParticle2D* pParticle) {
+    cParticle2DLifeFrame* pParticleLife = static_cast<cParticle2DLifeFrame*>(pParticle->calcOffset(mParticleLifeOffset));
+    pParticleLife->mAppearFrame = mpLifeParam->AppearFrame.calcRange(getRand());
+    nEffect::KEYFRAME_INDEX* pIndex = mpLifeParam->getKeyframeKeepFrameParam();
+    if (pIndex != nullptr) {
+        pParticleLife->mKeepFrame = ::nEffect::calcKeyframeU32(pIndex, getKeyframeTimer(pIndex, pParticle), getRand());
+    } else {
+        pParticleLife->mKeepFrame = mpLifeParam->KeepFrame.calcRange(getRand());
+    }
+    pParticleLife->mVanishFrame = mpLifeParam->VanishFrame.calcRange(getRand());
+    pParticleLife->mKeepHoldTimer = mpLifeParam->KeepHoldFrame;
+    pParticleLife->mKeepHoldFlag = mKeepHoldFlag;
+    if (pParticleLife->mAppearFrame != 0) {
+        pParticleLife->mLifeTimer = 0;
+        pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_APPEAR;
+        pParticleLife->mLifeRate = 1.0f / static_cast<f32>(pParticleLife->mAppearFrame + 1);
+    } else {
+        if (pParticleLife->mKeepFrame != 0) {
+            pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_KEEP;
+            pParticleLife->mLifeTimer = pParticleLife->mKeepFrame;
+        } else {
+            pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_VANISH;
+            pParticleLife->mLifeTimer = pParticleLife->mVanishFrame;
+            if (pParticleLife->mLifeTimer == 0) {
+                pParticleLife->mLifeTimer = 1;
+            }
+        }
+        pParticleLife->mLifeRate = 1.0f;
+    }
+    pParticle->setLifeRate(pParticleLife->mLifeRate);
 }
 
 void cParticle2DGenerator::initParticleLifeKeyframe(cParticle2D* pParticle) {
@@ -521,9 +736,27 @@ void cParticle2DGenerator::initParticleLifeKeyframe(cParticle2D* pParticle) {
     pParticle->setLifeRate(pParticleLife->mLifeRate);
 }
 
-__attribute__((weak)) void cParticle2DGenerator::initParticleLifeHideframe(cParticle2D* pParticle) {
-    DDON_STUB("cParticle2DGenerator::initParticleLifeHideframe")
-    /* stub */
+void cParticle2DGenerator::initParticleLifeHideframe(cParticle2D* pParticle) {
+    extern u32 calcKeyframeU32(nEffect::KEYFRAME_INDEX*, u32, u32);
+    rEffect2D::E2D_LIFE_HIDEFRAME* pLifeParam = reinterpret_cast<rEffect2D::E2D_LIFE_HIDEFRAME*>(mpLifeParam);
+    cParticle2DLifeFrame* pParticleLife = static_cast<cParticle2DLifeFrame*>(pParticle->calcOffset(mParticleLifeOffset));
+    pParticleLife->mAppearFrame = pLifeParam->AppearFrame.calcRange(getRand());
+    nEffect::KEYFRAME_INDEX* pIndex = pLifeParam->getKeyframeKeepFrameParam();
+    if (pIndex != nullptr) {
+        pParticleLife->mKeepFrame = calcKeyframeU32(pIndex, getKeyframeTimer(pIndex, pParticle), getRand());
+    } else {
+        pParticleLife->mKeepFrame = pLifeParam->KeepFrame.calcRange(getRand());
+    }
+    pParticleLife->mVanishFrame = pLifeParam->VanishFrame.calcRange(getRand());
+    pParticleLife->mKeepHoldTimer = pLifeParam->KeepHoldFrame;
+    pParticleLife->mKeepHoldFlag = mKeepHoldFlag;
+    pParticleLife->mLifeTimer = pLifeParam->HideFrame.calcRange(getRand());
+    if (pParticleLife->mLifeTimer == 0) {
+        pParticleLife->mLifeTimer = 1;
+    }
+    pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_HIDE;
+    pParticleLife->mLifeRate = 0.0f;
+    pParticle->setLifeRate(pParticleLife->mLifeRate);
 }
 
 void cParticle2DGenerator::initParticleLifeCurveframe(cParticle2D* pParticle) {
@@ -539,9 +772,54 @@ void cParticle2DGenerator::initParticleLifeCurveframe(cParticle2D* pParticle) {
     pParticle->setLifeRate(pParticleLife->mLifeRate);
 }
 
-__attribute__((weak)) void cParticle2DGenerator::initParticleMoveAdd(cParticle2D* pParticle, const cParticle2DGenerator::ParticleParam& Param) {
-    DDON_STUB("cParticle2DGenerator::initParticleMoveAdd")
-    /* stub */
+void cParticle2DGenerator::initParticleMoveAdd(cParticle2D* pParticle, const cParticle2DGenerator::ParticleParam& Param) {
+    cParticle2DMoveAdd* pParticleMove = static_cast<cParticle2DMoveAdd*>(pParticle->calcOffset(mParticleMoveOffset));
+    rEffect2D::E2D_MOVE_ADD* pMoveAddParam = static_cast<rEffect2D::E2D_MOVE_ADD*>(mpMoveParam);
+    nEffect::KEYFRAME_INDEX* pIndex = pMoveAddParam->getKeyframeRotParam();
+    bool calcDirFlag = (pParticle->getFlag() & cParticle2D::PTCL_FLAG_CALC_DIR) != 0;
+    f32 rot;
+    if (pIndex != nullptr) {
+        pParticleMove->mRotKeyframeRate = getRandF();
+        rot = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pParticleMove->mRotKeyframeRate);
+        if (pIndex->InitOnlyFlag == 0) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_MOVE_ROT);
+            calcDirFlag = false;
+        }
+    } else {
+        rot = pMoveAddParam->Rot.calcRange(getRandF());
+    }
+    MtVector3 dirVec(MtMath::cosT(rot), MtMath::sinT(rot), 0.0f);
+    if (calcDirFlag) {
+        f32 blendRate = mpGeneratorParam->RangeDirBlendRate.calcRange(getRandF());
+        dirVec = dirVec * (1.0f - blendRate) + MtVector3(Param.mDir, 0.0f) * blendRate;
+    }
+    pIndex = pMoveAddParam->getKeyframeSpeedParam();
+    if (pIndex != nullptr) {
+        pParticleMove->mSpeedKeyframeRate = getRandF();
+        pParticleMove->mSpeed = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pParticleMove->mSpeedKeyframeRate);
+        if (pIndex->InitOnlyFlag == 0) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_MOVE_SPEED);
+        }
+    } else {
+        pParticleMove->mSpeed = pMoveAddParam->Speed.calcRange(getRandF());
+    }
+    pParticleMove->mAcceleration = pMoveAddParam->Acceleration.calcRange(getRandF());
+    pParticleMove->mGravity.x = pMoveAddParam->GravityX.calcRange(getRandF());
+    pParticleMove->mGravity.y = pMoveAddParam->GravityY.calcRange(getRandF());
+    pParticleMove->mSpeedVec = MtFloat2(dirVec * pParticleMove->mSpeed);
+    pParticleMove->mAccelerationVec = MtFloat2(dirVec * pParticleMove->mAcceleration);
+    pIndex = pMoveAddParam->getKeyframeFallSpeedParam();
+    if (pIndex != nullptr) {
+        pParticleMove->mGravitySpeedKeyframeRate = MtFloat2(getRandF(), getRandF());
+        pParticleMove->mGravitySpeed = ::nEffect::calcKeyframeVector2(pIndex, getKeyframeTimer(pIndex, pParticle), pParticleMove->mGravitySpeedKeyframeRate);
+        if (pIndex->InitOnlyFlag == 0) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_MOVE_GRV_SPEED);
+        }
+    } else {
+        pParticleMove->mGravitySpeed = MtFloat2(0.0f, 0.0f);
+    }
+    pParticleMove->setDir(MtFloat2(dirVec));
+    pParticle->addFlag(cParticle2D::PTCL_FLAG_CALC_DIR);
 }
 
 void cParticle2DGenerator::initParticleMoveMul(cParticle2D* pParticle, const cParticle2DGenerator::ParticleParam& Param) {
@@ -776,9 +1054,49 @@ __attribute__((weak)) void cParticle2DGenerator::initParticleModel(cParticle2D* 
     /* stub */
 }
 
-__attribute__((weak)) u32 cParticle2DGenerator::initAnim(cAnimParticle2D* pAnimParticle, u32 AnimFlag) {
-    DDON_STUB("cParticle2DGenerator::initAnim")
-    return {};
+u32 cParticle2DGenerator::initAnim(cAnimParticle2D* pAnimParticle, u32 AnimFlag) {
+    rEffect2D::E2D_PARTICLE_PAT_COMMON* pParticlePatCommon = static_cast<rEffect2D::E2D_PARTICLE_PAT_COMMON*>(mpParticleParam);
+    nEffect::KEYFRAME_INDEX* pIndex = pParticlePatCommon->getKeyframePatNoParam();
+    u32 animFlag = AnimFlag;
+    if ((animFlag & rEffectAnim::ANIM_FLAG_REVERSE_RAND) != 0) {
+        animFlag |= (getRand() & 1) != 0 ? rEffectAnim::ANIM_FLAG_REVERSE : 0;
+    }
+    if ((animFlag & rEffectAnim::ANIM_FLAG_VFLIP_RAND) != 0) {
+        animFlag |= (getRand() & 1) != 0 ? rEffectAnim::ANIM_FLAG_VFLIP : 0;
+    }
+    if ((animFlag & rEffectAnim::ANIM_FLAG_HFLIP_RAND) != 0) {
+        animFlag |= (getRand() & 16) != 0 ? rEffectAnim::ANIM_FLAG_HFLIP : 0;
+    }
+    f32 patNo;
+    f32 patSpeed;
+    if (pIndex != nullptr) {
+        pAnimParticle->initPatNoKeyframeRate(getRandF());
+        if (pParticlePatCommon->KeyframePatSpeedParamFlag != 0) {
+            patNo = static_cast<f32>(pParticlePatCommon->getPatNo(getRand()));
+            patSpeed = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pAnimParticle), pAnimParticle->getPatNoKeyframeRate());
+            if (patSpeed < 0.0f) {
+                patSpeed = 0.0f;
+            }
+        } else {
+            patNo = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pAnimParticle), pAnimParticle->getPatNoKeyframeRate());
+            if (patNo < 0.0f) {
+                patNo = 0.0f;
+            } else if (patNo > pParticlePatCommon->PatNoMax) {
+                patNo = pParticlePatCommon->PatNoMax;
+            }
+            patSpeed = pParticlePatCommon->PatSpeed;
+        }
+        if (pIndex->InitOnlyFlag == 0) {
+            pAnimParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_PAT_NO);
+            animFlag |= rEffectAnim::ANIM_FLAG_KEYFRAME | rEffectAnim::ANIM_FLAG_MOVE;
+        }
+    } else {
+        patNo = static_cast<f32>(pParticlePatCommon->getPatNo(getRand()));
+        patSpeed = pParticlePatCommon->PatSpeed;
+    }
+    pAnimParticle->getAnim()->init(mpResourceInfo->getAnim(), pParticlePatCommon->getSeqNo(getRand()), patNo, animFlag, patSpeed);
+    pAnimParticle->initPatNoRate(patNo);
+    return animFlag;
 }
 
 void cParticle2DGenerator::initIntensity(cParticle2D* pParticle) {
@@ -802,6 +1120,21 @@ void cParticle2DGenerator::initIntensity(cParticle2D* pParticle) {
         intensity = mpParticleParam->Intensity.calcRange(getRandF());
     }
     pParticle->initIntensity(static_cast<u32>(intensity * 256.0f));
+}
+
+MtColor cParticle2DGenerator::calcBaseColor() {
+    if ((mColorFlag & 0xf) != 0) {
+        if ((mColorFlag & 0x10) != 0) {
+            return MtColor::lerp(mColor[0], mColor[1], MtVector4(getRandF(), getRandF(), getRandF(), getRandF()));
+        }
+        return MtColor::lerp(mColor[0], mColor[1], getRandF());
+    }
+    if ((mColorFlag & 0x20) != 0) {
+        if ((getRand() & 1) == 0) {
+            return mColor[1];
+        }
+    }
+    return mColor[0];
 }
 
 void cParticle2DGenerator::initBaseScale(cParticle2D* pParticle) {
@@ -835,21 +1168,6 @@ void cParticle2DGenerator::initBaseScale(cParticle2D* pParticle) {
     }
 }
 
-MtColor cParticle2DGenerator::calcBaseColor() {
-    if ((mColorFlag & 0xf) != 0) {
-        if ((mColorFlag & 0x10) != 0) {
-            return MtColor::lerp(mColor[0], mColor[1], MtVector4(getRandF(), getRandF(), getRandF(), getRandF()));
-        }
-        return MtColor::lerp(mColor[0], mColor[1], getRandF());
-    }
-    if ((mColorFlag & 0x20) != 0) {
-        if ((getRand() & 1) == 0) {
-            return mColor[1];
-        }
-    }
-    return mColor[0];
-}
-
 MtColor cParticle2DGenerator::calcBasePlaceColor() {
     if ((mColorFlag & 0xf) != 0) {
         if ((mColorFlag & 0x10) != 0) {
@@ -880,91 +1198,6 @@ void cParticle2DGenerator::initParticleLineOfs(cParticle2D* pParticle, void* pPa
         initParticleLineFollowOfs(pParticle);
         break;
     }
-}
-
-void cParticle2DGenerator::initParticleLineFixOfs(cParticle2D* pParticle, rEffect2D::E2D_PARAM_LINE_FIX* pLineFixParam) {
-    extern MtFloat2 calcKeyframeVector2(nEffect::KEYFRAME_INDEX*, u32, const MtFloat2&) __asm__("_ZN7nEffect19calcKeyframeVector2EPNS_14KEYFRAME_INDEXEjRK8MtFloat2");
-    extern f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX*, u32, f32) __asm__("_ZN7nEffect15calcKeyframeF32EPNS_14KEYFRAME_INDEXEjf");
-    u32 ofsNum = pParticle->getLineOfsNum();
-    cEffectLineFix2D* pLineFix = static_cast<cEffectLineFix2D*>(pParticle->calcOffset(mParticlePosOffset + ofsNum * 2 * sizeof(MtFloat2)));
-    if (pLineFixParam->KeyframeScaleXYParamOffset != 0) {
-        nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLineFixParam->KeyframeScaleXYParamOffset);
-        MtFloat2 keyframeRate(getRandF(), getRandF());
-        MtFloat2 vec = calcKeyframeVector2(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate);
-        if (vec.x < 0.0f) {
-            vec.x = 0.0f;
-        }
-        if (vec.y < 0.0f) {
-            vec.y = 0.0f;
-        }
-        pLineFix->mBaseScaleXY = vec;
-        if (pIndex->InitOnlyFlag == 0) {
-            pLineFix->mBaseScaleXYAdd = keyframeRate;
-            pParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_SCALE_XY);
-        } else {
-            pLineFix->mBaseScaleXYAdd = MtFloat2(pLineFixParam->ScaleAddX.calcRange(getRandF()), pLineFixParam->ScaleAddY.calcRange(getRandF()));
-            if (pLineFix->mBaseScaleXYAdd != MtFloat2::Zero) {
-                pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_SCALE_XY);
-            }
-        }
-    } else {
-        pLineFix->mBaseScaleXY = MtFloat2(pLineFixParam->ScaleX.calcRange(getRandF()), pLineFixParam->ScaleY.calcRange(getRandF()));
-        pLineFix->mBaseScaleXYAdd = MtFloat2(pLineFixParam->ScaleAddX.calcRange(getRandF()), pLineFixParam->ScaleAddY.calcRange(getRandF()));
-        if (pLineFix->mBaseScaleXYAdd != MtFloat2::Zero) {
-            pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_SCALE_XY);
-        }
-    }
-    if (pLineFixParam->KeyframeAngleParamOffset != 0) {
-        nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLineFixParam->KeyframeAngleParamOffset);
-        f32 keyframeRate = getRandF();
-        pLineFix->mBaseAngle = calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate);
-        if (pIndex->InitOnlyFlag == 0) {
-            pParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_ANGLE);
-            pLineFix->mBaseAngleAdd = keyframeRate;
-        } else {
-            pLineFix->mBaseAngleAdd = pLineFixParam->AngleAdd.calcRange(getRandF());
-            if (pLineFix->mBaseAngleAdd != 0.0f) {
-                pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_ANGLE);
-                if (pLineFixParam->AngleAddRandomReverse != 0) {
-                    if ((getRand() & 1) != 0) {
-                        pLineFix->mBaseAngleAdd = -pLineFix->mBaseAngleAdd;
-                    }
-                }
-            }
-        }
-    } else {
-        pLineFix->mBaseAngle = pLineFixParam->Angle.calcRange(getRandF());
-        pLineFix->mBaseAngleAdd = pLineFixParam->AngleAdd.calcRange(getRandF());
-        if (pLineFix->mBaseAngleAdd != 0.0f) {
-            pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_ANGLE);
-            if (pLineFixParam->AngleAddRandomReverse != 0) {
-                if ((getRand() & 1) != 0) {
-                    pLineFix->mBaseAngleAdd = -pLineFix->mBaseAngleAdd;
-                }
-            }
-        }
-    }
-    calcParticleLineFixOfs(pParticle, pLineFixParam, true);
-}
-
-__attribute__((weak)) void cParticle2DGenerator::initParticleLineLengthOfs(cParticle2D* pParticle, rEffect2D::E2D_PARAM_LINE_LENGTH* pLineLengthParam) {
-    DDON_STUB("cParticle2DGenerator::initParticleLineLengthOfs")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticle2DGenerator::calcParticleLineFixOfs(cParticle2D* pParticle, rEffect2D::E2D_PARAM_LINE_FIX* pLineFixParam, bool UpdateOldFlag) {
-    DDON_STUB("cParticle2DGenerator::calcParticleLineFixOfs")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticle2DGenerator::calcParticleLineLengthOfs(cParticle2D* pParticle, rEffect2D::E2D_PARAM_LINE_LENGTH* pLineLengthParam, bool UpdateOldFlag) {
-    DDON_STUB("cParticle2DGenerator::calcParticleLineLengthOfs")
-    /* stub */
-}
-
-__attribute__((weak)) MtMatrix cParticle2DGenerator::calcParticleMatrix(f32 Angle, const MtFloat2& Dir, u32 ParticleFlag) {
-    DDON_STUB("cParticle2DGenerator::calcParticleMatrix")
-    __builtin_unreachable();
 }
 
 void cParticle2DGenerator::initParticleModelTexScroll(cModel2D* pModel) {
@@ -1045,74 +1278,188 @@ void cParticle2DGenerator::initParticleModelTexScroll(cModel2D* pModel) {
     pTexScroll->mSpeedCoef = pTexScrollParam->TexScrollSpeedCoef;
 }
 
-void cParticle2DGenerator::moveParticleSpriteLoop() {
-    cParticle2D* pParticle = mpMoveTopParticle;
-    while (pParticle != nullptr) {
-        pParticle->prefetch3();
-        pParticle->update(0);
-        if (moveParticleSprite(pParticle)) {
-            pParticle = pParticle->getNext();
-        } else {
-            pParticle = closeParticle(pParticle);
+void cParticle2DGenerator::initParticleLineFixOfs(cParticle2D* pParticle, rEffect2D::E2D_PARAM_LINE_FIX* pLineFixParam) {
+    extern MtFloat2 calcKeyframeVector2(nEffect::KEYFRAME_INDEX*, u32, const MtFloat2&) __asm__("_ZN7nEffect19calcKeyframeVector2EPNS_14KEYFRAME_INDEXEjRK8MtFloat2");
+    extern f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX*, u32, f32) __asm__("_ZN7nEffect15calcKeyframeF32EPNS_14KEYFRAME_INDEXEjf");
+    u32 ofsNum = pParticle->getLineOfsNum();
+    cEffectLineFix2D* pLineFix = static_cast<cEffectLineFix2D*>(pParticle->calcOffset(mParticlePosOffset + ofsNum * 2 * sizeof(MtFloat2)));
+    if (pLineFixParam->KeyframeScaleXYParamOffset != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLineFixParam->KeyframeScaleXYParamOffset);
+        MtFloat2 keyframeRate(getRandF(), getRandF());
+        MtFloat2 vec = calcKeyframeVector2(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate);
+        if (vec.x < 0.0f) {
+            vec.x = 0.0f;
         }
-        mParticleMoveNum++;
+        if (vec.y < 0.0f) {
+            vec.y = 0.0f;
+        }
+        pLineFix->mBaseScaleXY = vec;
+        if (pIndex->InitOnlyFlag == 0) {
+            pLineFix->mBaseScaleXYAdd = keyframeRate;
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_SCALE_XY);
+        } else {
+            pLineFix->mBaseScaleXYAdd = MtFloat2(pLineFixParam->ScaleAddX.calcRange(getRandF()), pLineFixParam->ScaleAddY.calcRange(getRandF()));
+            if (pLineFix->mBaseScaleXYAdd != MtFloat2::Zero) {
+                pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_SCALE_XY);
+            }
+        }
+    } else {
+        pLineFix->mBaseScaleXY = MtFloat2(pLineFixParam->ScaleX.calcRange(getRandF()), pLineFixParam->ScaleY.calcRange(getRandF()));
+        pLineFix->mBaseScaleXYAdd = MtFloat2(pLineFixParam->ScaleAddX.calcRange(getRandF()), pLineFixParam->ScaleAddY.calcRange(getRandF()));
+        if (pLineFix->mBaseScaleXYAdd != MtFloat2::Zero) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_SCALE_XY);
+        }
+    }
+    if (pLineFixParam->KeyframeAngleParamOffset != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLineFixParam->KeyframeAngleParamOffset);
+        f32 keyframeRate = getRandF();
+        pLineFix->mBaseAngle = calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate);
+        if (pIndex->InitOnlyFlag == 0) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_ANGLE);
+            pLineFix->mBaseAngleAdd = keyframeRate;
+        } else {
+            pLineFix->mBaseAngleAdd = pLineFixParam->AngleAdd.calcRange(getRandF());
+            if (pLineFix->mBaseAngleAdd != 0.0f) {
+                pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_ANGLE);
+                if (pLineFixParam->AngleAddRandomReverse != 0) {
+                    if ((getRand() & 1) != 0) {
+                        pLineFix->mBaseAngleAdd = -pLineFix->mBaseAngleAdd;
+                    }
+                }
+            }
+        }
+    } else {
+        pLineFix->mBaseAngle = pLineFixParam->Angle.calcRange(getRandF());
+        pLineFix->mBaseAngleAdd = pLineFixParam->AngleAdd.calcRange(getRandF());
+        if (pLineFix->mBaseAngleAdd != 0.0f) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_ANGLE);
+            if (pLineFixParam->AngleAddRandomReverse != 0) {
+                if ((getRand() & 1) != 0) {
+                    pLineFix->mBaseAngleAdd = -pLineFix->mBaseAngleAdd;
+                }
+            }
+        }
+    }
+    calcParticleLineFixOfs(pParticle, pLineFixParam, true);
+}
+
+void cParticle2DGenerator::initParticleLineLengthOfs(cParticle2D* pParticle, rEffect2D::E2D_PARAM_LINE_LENGTH* pLineLengthParam) {
+    u32 ofsNum = pParticle->getLineOfsNum();
+    cEffectLineLength2D* pLineLength = static_cast<cEffectLineLength2D*>(pParticle->calcOffset(mParticlePosOffset + ofsNum * 2 * sizeof(MtFloat2)));
+    if (pLineLengthParam->KeyframeLengthParamOffset != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLineLengthParam->KeyframeLengthParamOffset);
+        f32 keyframeRate = getRandF();
+        pLineLength->mBaseLength = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate);
+        if (pIndex->InitOnlyFlag == 0) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_LENGTH);
+            pLineLength->mBaseLengthAdd = keyframeRate;
+        } else {
+            pLineLength->mBaseLengthAdd = pLineLengthParam->LengthAdd.calcRange(getRandF());
+            if (pLineLength->mBaseLengthAdd != 0.0f) {
+                pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_LENGTH);
+            }
+        }
+    } else {
+        pLineLength->mBaseLength = pLineLengthParam->Length.calcRange(getRandF());
+        pLineLength->mBaseLengthAdd = pLineLengthParam->LengthAdd.calcRange(getRandF());
+        if (pLineLength->mBaseLengthAdd != 0.0f) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_LENGTH);
+        }
+    }
+    if (pLineLengthParam->KeyframeAngleParamOffset != 0) {
+        nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pLineLengthParam->KeyframeAngleParamOffset);
+        f32 keyframeRate = getRandF();
+        pLineLength->mBaseAngle = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate);
+        if (pIndex->InitOnlyFlag == 0) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_KEYFRAME_ANGLE);
+            pLineLength->mBaseAngleAdd = keyframeRate;
+        } else {
+            pLineLength->mBaseAngleAdd = pLineLengthParam->AngleAdd.calcRange(getRandF());
+            if (pLineLength->mBaseAngleAdd != 0.0f) {
+                pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_ANGLE);
+                if (pLineLengthParam->AngleAddRandomReverse != 0) {
+                    if ((getRand() & 1) != 0) {
+                        pLineLength->mBaseAngleAdd = -pLineLength->mBaseAngleAdd;
+                    }
+                }
+            }
+        }
+    } else {
+        pLineLength->mBaseAngle = pLineLengthParam->Angle.calcRange(getRandF());
+        pLineLength->mBaseAngleAdd = pLineLengthParam->AngleAdd.calcRange(getRandF());
+        if (pLineLength->mBaseAngleAdd != 0.0f) {
+            pParticle->enableStatus(cParticle2D::PTCL_STATUS_CALC_ANGLE);
+            if (pLineLengthParam->AngleAddRandomReverse != 0) {
+                if ((getRand() & 1) != 0) {
+                    pLineLength->mBaseAngleAdd = -pLineLength->mBaseAngleAdd;
+                }
+            }
+        }
+    }
+    calcParticleLineLengthOfs(pParticle, pLineLengthParam, true);
+}
+
+void cParticle2DGenerator::calcParticleLineFixOfs(cParticle2D* pParticle, rEffect2D::E2D_PARAM_LINE_FIX* pLineFixParam, bool UpdateOldFlag) {
+    u32 ofsNum = pParticle->getLineOfsNum();
+    cParticle2DMoveCommon* pParticleMove = static_cast<cParticle2DMoveCommon*>(pParticle->calcOffset(mParticleMoveOffset));
+    cEffectLineFix2D* pLineFix = static_cast<cEffectLineFix2D*>(pParticle->calcOffset(mParticlePosOffset + ofsNum * 2 * sizeof(MtFloat2)));
+    MtFloat2* pOfsArray = static_cast<MtFloat2*>(pParticle->calcOffset(mParticlePosOffset));
+    MtFloat2* pLineOfs = pLineFixParam->getLineOfs();
+    MtMatrix wmat = calcParticleMatrix(pLineFix->mBaseAngle, pParticleMove->getDir(), pParticle->getFlag());
+    f32 scaleX = pParticle->getBaseScale() * pLineFix->mBaseScaleXY.x;
+    f32 scaleY = pParticle->getBaseScale() * pLineFix->mBaseScaleXY.y;
+    if (UpdateOldFlag) {
+        for (u32 ctr = 0; ctr < ofsNum; ++ctr) {
+            MtVector3 ofs = MtVector3(pLineOfs[ctr].x * scaleX, pLineOfs[ctr].y * scaleY, 0.0f).transformNormal(wmat);
+            pOfsArray[ctr] = pOfsArray[ofsNum + ctr] = MtFloat2(ofs.x, ofs.y);
+        }
+    } else {
+        if (pParticle->getCurDataIndex() != 0) {
+            pOfsArray += ofsNum;
+        }
+        for (u32 ctr = 0; ctr < ofsNum; ++ctr) {
+            MtVector3 ofs = MtVector3(pLineOfs[ctr].x * scaleX, pLineOfs[ctr].y * scaleY, 0.0f).transformNormal(wmat);
+            pOfsArray[ctr] = MtFloat2(ofs.x, ofs.y);
+        }
     }
 }
 
-void cParticle2DGenerator::moveParticlePolylineLoop() {
-    cParticle2D* pParticle = mpMoveTopParticle;
-    while (pParticle != nullptr) {
-        pParticle->prefetch4();
-        pParticle->update(0);
-        if (moveParticlePolyline(pParticle)) {
-            pParticle = pParticle->getNext();
-        } else {
-            pParticle = closeParticle(pParticle);
+void cParticle2DGenerator::calcParticleLineLengthOfs(cParticle2D* pParticle, rEffect2D::E2D_PARAM_LINE_LENGTH* pLineLengthParam, bool UpdateOldFlag) {
+    u32 ofsNum = pParticle->getLineOfsNum();
+    cParticle2DMoveCommon* pParticleMove = static_cast<cParticle2DMoveCommon*>(pParticle->calcOffset(mParticleMoveOffset));
+    cEffectLineLength2D* pLineLength = static_cast<cEffectLineLength2D*>(pParticle->calcOffset(mParticlePosOffset + ofsNum * 2 * sizeof(MtFloat2)));
+    MtFloat2* pOfsArray = static_cast<MtFloat2*>(pParticle->calcOffset(mParticlePosOffset));
+    MtMatrix wmat = calcParticleMatrix(pLineLength->mBaseAngle, pParticleMove->getDir(), pParticle->getFlag());
+    f32 length = (pLineLength->mBaseLength * pParticle->getBaseScale()) / static_cast<f32>(ofsNum - 1);
+    if (UpdateOldFlag) {
+        for (u32 ctr = 0; ctr < ofsNum; ctr++) {
+            MtVector3 ofs = (MtVector3::AxisX * (length * ctr)).transformNormal(wmat);
+            pOfsArray[ctr] = pOfsArray[ofsNum + ctr] = MtFloat2(ofs.x, ofs.y);
         }
-        mParticleMoveNum++;
+    } else {
+        if (pParticle->getCurDataIndex() != 0) {
+            pOfsArray += ofsNum;
+        }
+        for (u32 ctr = 0; ctr < ofsNum; ctr++) {
+            MtVector3 ofs = (MtVector3::AxisX * (length * ctr)).transformNormal(wmat);
+            pOfsArray[ctr] = MtFloat2(ofs.x, ofs.y);
+        }
     }
 }
 
-void cParticle2DGenerator::moveParticleTexlineLoop() {
-    cParticle2D* pParticle = mpMoveTopParticle;
-    while (pParticle != nullptr) {
-        pParticle->prefetch4();
-        pParticle->update(0);
-        if (moveParticleTexline(pParticle)) {
-            pParticle = pParticle->getNext();
-        } else {
-            pParticle = closeParticle(pParticle);
-        }
-        mParticleMoveNum++;
+MtMatrix cParticle2DGenerator::calcParticleMatrix(f32 Angle, const MtFloat2& Dir, u32 ParticleFlag) {
+    MtMatrix wmat = MtMatrix::Identity;
+    wmat.setRotateZ(Angle);
+    if (ParticleFlag & cParticle2D::PTCL_FLAG_CALC_DIR) {
+        MtVector3 dir(Dir.x, Dir.y, 0.0f);
+        MtQuaternion quat;
+        MtMatrix subMat;
+        quat.setRotationArc(MtVector3::AxisX, dir);
+        subMat.setRotateQuaternion(quat);
+        wmat *= subMat;
     }
-}
-
-void cParticle2DGenerator::moveParticleLineLoop() {
-    cParticle2D* pParticle = mpMoveTopParticle;
-    while (pParticle != nullptr) {
-        pParticle->prefetch4();
-        pParticle->update(0);
-        if (moveParticleLine(pParticle)) {
-            pParticle = pParticle->getNext();
-        } else {
-            pParticle = closeParticle(pParticle);
-        }
-        mParticleMoveNum++;
-    }
-}
-
-void cParticle2DGenerator::moveParticleModelLoop() {
-    cParticle2D* pParticle = mpMoveTopParticle;
-    while (pParticle != nullptr) {
-        pParticle->prefetch3();
-        pParticle->update(0);
-        if (moveParticleModel(pParticle)) {
-            pParticle = pParticle->getNext();
-        } else {
-            pParticle = closeParticle(pParticle);
-        }
-        mParticleMoveNum++;
-    }
+    wmat.m[3] = MtVector4::Zero;
+    return wmat;
 }
 
 bool cParticle2DGenerator::moveParticleSprite(cParticle2D* pParticle) {
@@ -1351,9 +1698,150 @@ bool cParticle2DGenerator::moveParticleCommon(cParticle2D* pParticle) {
     return true;
 }
 
-__attribute__((weak)) bool cParticle2DGenerator::moveParticleMoveAdd(cParticle2D* pParticle) {
-    DDON_STUB("cParticle2DGenerator::moveParticleMoveAdd")
-    return {};
+bool cParticle2DGenerator::moveAnim(cAnimParticle2D* pAnimParticle) {
+    if ((pAnimParticle->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_PAT_NO) != 0) {
+        rEffect2D::E2D_PARTICLE_PAT_COMMON* pParticlePatCommon = static_cast<rEffect2D::E2D_PARTICLE_PAT_COMMON*>(mpParticleParam);
+        nEffect::KEYFRAME_INDEX* pIndex = pParticlePatCommon->getKeyframePatNoParam();
+        u32 timer;
+        switch (pIndex->RefType) {
+        case 1:
+            timer = mTimer;
+            break;
+        case 2:
+        case 3:
+            timer = mpOwner->mTimer;
+            break;
+        case 4:
+            timer = sEffect::getInstance()->getTimer();
+            break;
+        default:
+            timer = pAnimParticle->getTimer();
+            break;
+        }
+        extern f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, f32 Rate);
+        f32 param = calcKeyframeF32(pIndex, timer, pAnimParticle->getPatNoKeyframeRate());
+        if (pParticlePatCommon->KeyframePatSpeedParamFlag != 0) {
+            param = param < 0.0f ? 0.0f : param;
+            pAnimParticle->getAnim()->setPatSpeedEx(param);
+            if (!pAnimParticle->getAnim()->move()) {
+                return false;
+            }
+        } else {
+            if (param < 0.0f) {
+                param = 0.0f;
+            } else if (param > pParticlePatCommon->PatNoMax) {
+                param = pParticlePatCommon->PatNoMax;
+            }
+            if (!pAnimParticle->getAnim()->move(param)) {
+                return false;
+            }
+        }
+    } else {
+        if (!pAnimParticle->getAnim()->move()) {
+            return false;
+        }
+    }
+    pAnimParticle->setCurPatNoRate(pAnimParticle->getAnim()->getPatNoRate());
+    return true;
+}
+
+void cParticle2DGenerator::moveParticleModelTexScroll(cModel2D* pModel) {
+    extern f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX*, u32, f32) __asm__("_ZN7nEffect15calcKeyframeF32EPNS_14KEYFRAME_INDEXEjf");
+    rEffect2D::E2D_PARAM_TEX_SCROLL* pTexScrollParam = static_cast<rEffect2D::E2D_PARTICLE_MODEL*>(mpParticleParam)->getTexScrollParam();
+    cTextureScroll* pTexScroll = static_cast<cTextureScroll*>(pModel->calcOffset(mParticlePosOffset));
+    u32 curDataIndex = pModel->getCurDataIndex();
+    u32 oldDataIndex = pModel->getOldDataIndex();
+    {
+        bool correctFlag = false;
+        if ((pModel->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_TEX_SCRL_U) != 0) {
+            nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pTexScrollParam->KeyframeTexScrollUParamOffset);
+            f32 param = calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pModel), pTexScroll->mSpeedU);
+            if (pTexScrollParam->KeyframeTexScrollSpeedUParamFlag != 0) {
+                pTexScroll->mOffset[curDataIndex].x = pTexScroll->mOffset[oldDataIndex].x + param;
+                correctFlag = true;
+            } else {
+                pTexScroll->mOffset[curDataIndex].x = param;
+            }
+        } else if ((pModel->getStatus() & cParticle2D::PTCL_STATUS_CALC_TEX_SCRL_U) != 0) {
+            pTexScroll->mOffset[curDataIndex].x = pTexScroll->mOffset[oldDataIndex].x + pTexScroll->mSpeedU;
+            pTexScroll->mSpeedU *= pTexScroll->mSpeedCoef;
+            correctFlag = true;
+        }
+        if (correctFlag) {
+            if (pTexScroll->mOffset[0].x > 2.0f && pTexScroll->mOffset[1].x > 2.0f) {
+                pTexScroll->mOffset[0].x -= 2.0f;
+                pTexScroll->mOffset[1].x -= 2.0f;
+            } else if (pTexScroll->mOffset[0].x < -2.0f && pTexScroll->mOffset[1].x < -2.0f) {
+                pTexScroll->mOffset[0].x += 2.0f;
+                pTexScroll->mOffset[1].x += 2.0f;
+            }
+        }
+    }
+    {
+        bool correctFlag = false;
+        if ((pModel->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_TEX_SCRL_V) != 0) {
+            nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pTexScrollParam->KeyframeTexScrollVParamOffset);
+            f32 param = calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pModel), pTexScroll->mSpeedV);
+            if (pTexScrollParam->KeyframeTexScrollSpeedVParamFlag != 0) {
+                pTexScroll->mOffset[curDataIndex].y = pTexScroll->mOffset[oldDataIndex].y + param;
+                correctFlag = true;
+            } else {
+                pTexScroll->mOffset[curDataIndex].y = param;
+            }
+        } else if ((pModel->getStatus() & cParticle2D::PTCL_STATUS_CALC_TEX_SCRL_V) != 0) {
+            pTexScroll->mOffset[curDataIndex].y = pTexScroll->mOffset[oldDataIndex].y + pTexScroll->mSpeedV;
+            pTexScroll->mSpeedV *= pTexScroll->mSpeedCoef;
+            correctFlag = true;
+        }
+        if (correctFlag) {
+            if (pTexScroll->mOffset[0].y > 2.0f && pTexScroll->mOffset[1].y > 2.0f) {
+                pTexScroll->mOffset[0].y -= 2.0f;
+                pTexScroll->mOffset[1].y -= 2.0f;
+            } else if (pTexScroll->mOffset[0].y < -2.0f && pTexScroll->mOffset[1].y < -2.0f) {
+                pTexScroll->mOffset[0].y += 2.0f;
+                pTexScroll->mOffset[1].y += 2.0f;
+            }
+        }
+    }
+}
+
+bool cParticle2DGenerator::moveParticleMoveAdd(cParticle2D* pParticle) {
+    cParticle2DMoveAdd* pParticleMove = static_cast<cParticle2DMoveAdd*>(pParticle->calcOffset(mParticleMoveOffset));
+    MtVector3 pos(pParticle->getCurPos(), 0.0f);
+    MtVector3 speedVec(pParticleMove->mSpeedVec, 0.0f);
+    MtVector3 grvSpeedVec(pParticleMove->mGravitySpeed, 0.0f);
+    MtVector3 vec = speedVec + grvSpeedVec;
+    pos += vec;
+    pParticleMove->setDir(vec.normalize());
+    rEffect2D::E2D_MOVE_ADD* pMoveAddParam = static_cast<rEffect2D::E2D_MOVE_ADD*>(mpMoveParam);
+    nEffect::KEYFRAME_INDEX* pIndex;
+    if ((pParticle->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_MOVE_ROT) != 0) {
+        pIndex = pMoveAddParam->getKeyframeRotParam();
+        f32 rot = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pParticleMove->mRotKeyframeRate);
+        MtVector3 dirVec(MtMath::cosT(rot), MtMath::sinT(rot), 0.0f);
+        if ((pParticle->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_MOVE_SPEED) != 0) {
+            pIndex = pMoveAddParam->getKeyframeSpeedParam();
+            pParticleMove->mSpeed = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pParticleMove->mSpeedKeyframeRate);
+        }
+        pParticleMove->mSpeedVec = MtFloat2(dirVec * pParticleMove->mSpeed);
+    } else {
+        if ((pParticle->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_MOVE_SPEED) != 0) {
+            pIndex = pMoveAddParam->getKeyframeSpeedParam();
+            pParticleMove->mSpeed = ::nEffect::calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pParticle), pParticleMove->mSpeedKeyframeRate);
+            pParticleMove->mSpeedVec = MtFloat2(speedVec.normalize() * pParticleMove->mSpeed);
+        }
+    }
+    if ((pParticle->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_MOVE_GRV_SPEED) != 0) {
+        pIndex = pMoveAddParam->getKeyframeFallSpeedParam();
+        pParticleMove->mGravitySpeed = ::nEffect::calcKeyframeVector2(pIndex, getKeyframeTimer(pIndex, pParticle), pParticleMove->mGravitySpeedKeyframeRate);
+    }
+    pParticleMove->mSpeedVec.x += pParticleMove->mAccelerationVec.x;
+    pParticleMove->mSpeedVec.y += pParticleMove->mAccelerationVec.y;
+    pParticleMove->mGravitySpeed.x += pParticleMove->mGravity.x;
+    pParticleMove->mGravitySpeed.y += pParticleMove->mGravity.y;
+    pParticle->setCurPos(pos);
+    pParticle->addFlag(cParticle2D::PTCL_FLAG_CALC_DIR);
+    return true;
 }
 
 bool cParticle2DGenerator::moveParticleMoveMul(cParticle2D* pParticle) {
@@ -1373,14 +1861,122 @@ bool cParticle2DGenerator::moveParticleMoveMul(cParticle2D* pParticle) {
     return true;
 }
 
-__attribute__((weak)) bool cParticle2DGenerator::moveParticleLifeFrame(cParticle2D* pParticle) {
-    DDON_STUB("cParticle2DGenerator::moveParticleLifeFrame")
-    return {};
+bool cParticle2DGenerator::moveParticleLifeFrame(cParticle2D* pParticle) {
+    cParticle2DLifeFrame* pParticleLife = reinterpret_cast<cParticle2DLifeFrame*>(reinterpret_cast<u8*>(pParticle) + mParticleLifeOffset);
+    if (pParticle->mFlag & cParticle2D::PTCL_FLAG_KEEP_HOLD_OFF) {
+        pParticleLife->mKeepHoldFlag = 0;
+    }
+    switch (pParticleLife->mLifeRno) {
+    case cParticle2D::PTCL_LIFE_RNO_APPEAR:
+        pParticleLife->mLifeTimer++;
+        if (pParticleLife->mLifeTimer < pParticleLife->mAppearFrame) {
+            pParticleLife->mLifeRate = static_cast<f32>(pParticleLife->mLifeTimer + 1) / static_cast<f32>(pParticleLife->mAppearFrame + 1);
+        } else {
+            pParticleLife->mLifeRate = 1.0f;
+            if (pParticleLife->mKeepFrame > 0) {
+                pParticleLife->mLifeTimer = pParticleLife->mKeepFrame;
+                pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_KEEP;
+            } else if (mKeepHoldFlag && pParticleLife->mKeepHoldFlag) {
+                pParticleLife->mLifeTimer = 1;
+                pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_KEEP;
+            } else if (pParticleLife->mVanishFrame > 0) {
+                pParticleLife->mLifeTimer = pParticleLife->mVanishFrame;
+                pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_VANISH;
+            } else {
+                pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_FINISH;
+            }
+        }
+        pParticle->mFlag |= cParticle2D::PTCL_FLAG_UPDATE_LIFE;
+        break;
+    case cParticle2D::PTCL_LIFE_RNO_KEEP:
+        if (mKeepHoldFlag && pParticleLife->mKeepHoldFlag) {
+            if (pParticleLife->mKeepHoldTimer > 0) {
+                pParticleLife->mKeepHoldTimer--;
+                if (pParticleLife->mKeepHoldTimer == 0) {
+                    pParticleLife->mLifeTimer = 0;
+                }
+            }
+        } else {
+            pParticleLife->mLifeTimer--;
+        }
+        if (pParticleLife->mLifeTimer == 0) {
+            if (pParticleLife->mVanishFrame > 0) {
+                pParticleLife->mLifeTimer = pParticleLife->mVanishFrame;
+                pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_VANISH;
+            } else {
+                pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_FINISH;
+            }
+        }
+        break;
+    case cParticle2D::PTCL_LIFE_RNO_VANISH:
+        pParticleLife->mLifeTimer--;
+        if (pParticleLife->mLifeTimer > 0) {
+            pParticleLife->mLifeRate = static_cast<f32>(pParticleLife->mLifeTimer) / static_cast<f32>(pParticleLife->mVanishFrame);
+            pParticle->mFlag |= cParticle2D::PTCL_FLAG_UPDATE_LIFE;
+            break;
+        } else {
+            pParticleLife->mLifeRate = 0.0f;
+            pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_FINISH;
+        }
+    case cParticle2D::PTCL_LIFE_RNO_FINISH:
+        pParticle->mFlag |= cParticle2D::PTCL_FLAG_KILL;
+        break;
+    default:
+        break;
+    }
+    pParticle->mLifeRate = pParticleLife->mLifeRate;
+    return (pParticle->mFlag & cParticle2D::PTCL_FLAG_KILL) == 0;
 }
 
-__attribute__((weak)) bool cParticle2DGenerator::moveParticleLifeKeyframe(cParticle2D* pParticle) {
-    DDON_STUB("cParticle2DGenerator::moveParticleLifeKeyframe")
-    return {};
+bool cParticle2DGenerator::moveParticleLifeKeyframe(cParticle2D* pParticle) {
+    cParticle2DLifeKeyframe* pParticleLife = static_cast<cParticle2DLifeKeyframe*>(pParticle->calcOffset(mParticleLifeOffset));
+    f32 vanishRate = 1.0f;
+    switch (pParticleLife->mLifeRno) {
+    case cParticle2D::PTCL_LIFE_RNO_KEEP:
+        if (mKeepHoldFlag == 0 || (pParticle->getFlag() & cParticle2D::PTCL_FLAG_KEEP_HOLD_OFF) != 0) {
+            if (pParticleLife->mVanishFrame != 0) {
+                pParticleLife->mLifeTimer = pParticleLife->mVanishFrame;
+                pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_VANISH;
+            } else {
+                pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_FINISH;
+            }
+        }
+        break;
+    case cParticle2D::PTCL_LIFE_RNO_VANISH:
+        --pParticleLife->mLifeTimer;
+        if (pParticleLife->mLifeTimer != 0) {
+            vanishRate = static_cast<f32>(pParticleLife->mLifeTimer) / static_cast<f32>(pParticleLife->mVanishFrame);
+            pParticle->addFlag(cParticle2D::PTCL_FLAG_UPDATE_LIFE);
+        } else {
+            pParticleLife->mLifeRno = cParticle2D::PTCL_LIFE_RNO_FINISH;
+            vanishRate = 0.0f;
+            pParticle->addFlag(cParticle2D::PTCL_FLAG_KILL);
+        }
+        break;
+    case cParticle2D::PTCL_LIFE_RNO_FINISH:
+        vanishRate = 0.0f;
+        pParticle->addFlag(cParticle2D::PTCL_FLAG_KILL);
+        break;
+    }
+    nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<rEffect2D::E2D_LIFE_KEYFRAME*>(mpLifeParam)->getKeyframeLifeRateParam();
+    if (pIndex != nullptr) {
+        if ((pParticle->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_LIFE_RATE) != 0) {
+            u32 frame = getKeyframeTimer(pIndex, pParticle);
+            pParticleLife->mLifeRate = vanishRate * ::nEffect::calcKeyframeF32(pIndex, frame, pParticleLife->mLifeRateKeyframeRate);
+            if (pParticleLife->mLifeRate < 0.0f) {
+                pParticleLife->mLifeRate = 0.0f;
+            }
+            pParticle->addFlag(cParticle2D::PTCL_FLAG_UPDATE_LIFE);
+            if (pIndex->LoopFlag == 0 && frame >= pIndex->getKeyframeFrame(sizeof(nEffect::KEYFRAME_F32), pIndex->KeyframeNum - 1) && pParticleLife->mLifeRate == 0.0f) {
+                pParticle->addFlag(cParticle2D::PTCL_FLAG_KILL);
+            }
+        }
+    } else {
+        pParticleLife->mLifeRate = 0.0f;
+        pParticle->addFlag(cParticle2D::PTCL_FLAG_KILL);
+    }
+    pParticle->setLifeRate(pParticleLife->mLifeRate);
+    return (pParticle->getFlag() & cParticle2D::PTCL_FLAG_KILL) == 0;
 }
 
 bool cParticle2DGenerator::moveParticleLifeHideframe(cParticle2D* pParticle) {
@@ -1516,11 +2112,6 @@ bool cParticle2DGenerator::moveParticleLifeCurveframe(cParticle2D* pParticle) {
     return (pParticle->getFlag() & cParticle2D::PTCL_FLAG_KILL) == 0;
 }
 
-__attribute__((weak)) bool cParticle2DGenerator::moveAnim(cAnimParticle2D* pAnimParticle) {
-    DDON_STUB("cParticle2DGenerator::moveAnim")
-    return {};
-}
-
 void cParticle2DGenerator::moveParticleLineFollowOfs(cParticle2D* pParticle) {
     u32 ofsNum = pParticle->getLineOfsNum();
     MtFloat2* pOfsArray = static_cast<MtFloat2*>(pParticle->calcOffset(mParticlePosOffset));
@@ -1588,94 +2179,45 @@ bool cParticle2DGenerator::moveParticleLineLengthOfs(cParticle2D* pParticle, rEf
     return true;
 }
 
-void cParticle2DGenerator::moveParticleModelTexScroll(cModel2D* pModel) {
-    extern f32 calcKeyframeF32(nEffect::KEYFRAME_INDEX*, u32, f32) __asm__("_ZN7nEffect15calcKeyframeF32EPNS_14KEYFRAME_INDEXEjf");
-    rEffect2D::E2D_PARAM_TEX_SCROLL* pTexScrollParam = static_cast<rEffect2D::E2D_PARTICLE_MODEL*>(mpParticleParam)->getTexScrollParam();
-    cTextureScroll* pTexScroll = static_cast<cTextureScroll*>(pModel->calcOffset(mParticlePosOffset));
-    u32 curDataIndex = pModel->getCurDataIndex();
-    u32 oldDataIndex = pModel->getOldDataIndex();
-    {
-        bool correctFlag = false;
-        if ((pModel->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_TEX_SCRL_U) != 0) {
-            nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pTexScrollParam->KeyframeTexScrollUParamOffset);
-            f32 param = calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pModel), pTexScroll->mSpeedU);
-            if (pTexScrollParam->KeyframeTexScrollSpeedUParamFlag != 0) {
-                pTexScroll->mOffset[curDataIndex].x = pTexScroll->mOffset[oldDataIndex].x + param;
-                correctFlag = true;
-            } else {
-                pTexScroll->mOffset[curDataIndex].x = param;
-            }
-        } else if ((pModel->getStatus() & cParticle2D::PTCL_STATUS_CALC_TEX_SCRL_U) != 0) {
-            pTexScroll->mOffset[curDataIndex].x = pTexScroll->mOffset[oldDataIndex].x + pTexScroll->mSpeedU;
-            pTexScroll->mSpeedU *= pTexScroll->mSpeedCoef;
-            correctFlag = true;
+MtVector4 cParticle2DGenerator::calcParticleSpriteRange(const MtFloat2& Pos, const MtFloat2& Scale, const MtPoint& PatCenter, rEffectAnim::SEQ_PAT* pSeqPat, u32 FixAngle) {
+    MtVector4 xvec;
+    MtVector4 yvec;
+    MtVector4 xvsin;
+    MtVector4 xvcos;
+    MtVector4 yvsin;
+    MtVector4 yvcos;
+    f32 ofsW = static_cast<f32>(PatCenter.x) * Scale.x;
+    f32 ofsH = static_cast<f32>(PatCenter.y) * Scale.y;
+    xvec.x = xvec.z = -ofsW;
+    xvec.y = xvec.w = static_cast<f32>(pSeqPat->W) * Scale.x - ofsW;
+    yvec.x = yvec.y = -ofsH;
+    yvec.z = yvec.w = static_cast<f32>(pSeqPat->H) * Scale.y - ofsH;
+    f32 angle = static_cast<f32>(FixAngle & 0xfff) * 0.00153398083f;
+    f32 sint = MtMath::sinT(-angle);
+    f32 cost = MtMath::cosT(-angle);
+    xvsin = xvec * sint;
+    xvcos = xvec * cost;
+    yvsin = yvec * sint;
+    yvcos = yvec * cost;
+    xvec = yvsin + xvcos;
+    yvec = yvcos - xvsin;
+    f32 xmin = 0.0f;
+    f32 xmax = 0.0f;
+    f32 ymin = 0.0f;
+    f32 ymax = 0.0f;
+    for (u32 ctr = 0; ctr < 4; ctr++) {
+        if (xmin > xvec[ctr]) {
+            xmin = xvec[ctr];
+        } else if (xvec[ctr] > xmax) {
+            xmax = xvec[ctr];
         }
-        if (correctFlag) {
-            if (pTexScroll->mOffset[0].x > 2.0f && pTexScroll->mOffset[1].x > 2.0f) {
-                pTexScroll->mOffset[0].x -= 2.0f;
-                pTexScroll->mOffset[1].x -= 2.0f;
-            } else if (pTexScroll->mOffset[0].x < -2.0f && pTexScroll->mOffset[1].x < -2.0f) {
-                pTexScroll->mOffset[0].x += 2.0f;
-                pTexScroll->mOffset[1].x += 2.0f;
-            }
-        }
-    }
-    {
-        bool correctFlag = false;
-        if ((pModel->getStatus() & cParticle2D::PTCL_STATUS_KEYFRAME_TEX_SCRL_V) != 0) {
-            nEffect::KEYFRAME_INDEX* pIndex = reinterpret_cast<nEffect::KEYFRAME_INDEX*>(reinterpret_cast<u8*>(mpParticleParam) + pTexScrollParam->KeyframeTexScrollVParamOffset);
-            f32 param = calcKeyframeF32(pIndex, getKeyframeTimer(pIndex, pModel), pTexScroll->mSpeedV);
-            if (pTexScrollParam->KeyframeTexScrollSpeedVParamFlag != 0) {
-                pTexScroll->mOffset[curDataIndex].y = pTexScroll->mOffset[oldDataIndex].y + param;
-                correctFlag = true;
-            } else {
-                pTexScroll->mOffset[curDataIndex].y = param;
-            }
-        } else if ((pModel->getStatus() & cParticle2D::PTCL_STATUS_CALC_TEX_SCRL_V) != 0) {
-            pTexScroll->mOffset[curDataIndex].y = pTexScroll->mOffset[oldDataIndex].y + pTexScroll->mSpeedV;
-            pTexScroll->mSpeedV *= pTexScroll->mSpeedCoef;
-            correctFlag = true;
-        }
-        if (correctFlag) {
-            if (pTexScroll->mOffset[0].y > 2.0f && pTexScroll->mOffset[1].y > 2.0f) {
-                pTexScroll->mOffset[0].y -= 2.0f;
-                pTexScroll->mOffset[1].y -= 2.0f;
-            } else if (pTexScroll->mOffset[0].y < -2.0f && pTexScroll->mOffset[1].y < -2.0f) {
-                pTexScroll->mOffset[0].y += 2.0f;
-                pTexScroll->mOffset[1].y += 2.0f;
-            }
+        if (ymin > yvec[ctr]) {
+            ymin = yvec[ctr];
+        } else if (yvec[ctr] > ymax) {
+            ymax = yvec[ctr];
         }
     }
-}
-
-__attribute__((weak)) void cParticle2DGenerator::drawParticleSpriteLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo) {
-    DDON_STUB("cParticle2DGenerator::drawParticleSpriteLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticle2DGenerator::drawParticlePolylineLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo, u8* pDrawBuff) {
-    DDON_STUB("cParticle2DGenerator::drawParticlePolylineLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticle2DGenerator::drawParticleTexlineLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo, u8* pDrawBuff) {
-    DDON_STUB("cParticle2DGenerator::drawParticleTexlineLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticle2DGenerator::drawParticleLineLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo, u8* pDrawBuff) {
-    DDON_STUB("cParticle2DGenerator::drawParticleLineLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticle2DGenerator::drawParticleModelLoop(cDraw* pDraw, cPrim* pPrim, s32 Transparency, u32 DrawTargetNo) {
-    DDON_STUB("cParticle2DGenerator::drawParticleModelLoop")
-    /* stub */
-}
-
-__attribute__((weak)) MtVector4 cParticle2DGenerator::calcParticleSpriteRange(const MtFloat2& Pos, const MtFloat2& Scale, const MtPoint& PatCenter, rEffectAnim::SEQ_PAT* pSeqPat, u32 FixAngle) {
-    DDON_STUB("cParticle2DGenerator::calcParticleSpriteRange")
-    __builtin_unreachable();
+    return MtVector4(xmin + Pos.x, ymin + Pos.y, xmax + Pos.x, ymax + Pos.y);
 }
 
 u32 cParticle2DGenerator::calcParticleRepeat(MtFloat2* pPosArray, const MtFloat2& Pos, const MtFloat2& Ofs, const MtSize& Size, const MtVector4& Range) {
@@ -1745,44 +2287,6 @@ u32 cParticle2DGenerator::calcParticleRepeat(MtFloat2* pPosArray, const MtFloat2
     return drawNum;
 }
 
-u32 cParticle2DGenerator::setVertexOfsExt(cParticle2D* pParticle, MtFloat2* pOfsBuff, u32 OfsNum, const MtVector4& DrawScale) {
-    MtFloat2* pOldOfsArray = static_cast<MtFloat2*>(pParticle->calcOffset(mParticlePosOffset));
-    MtFloat2* pCurOfsArray = pOldOfsArray;
-    if (pParticle->getCurDataIndex() != 0) {
-        pCurOfsArray += OfsNum;
-    } else {
-        pOldOfsArray += OfsNum;
-    }
-    f32 inpRate = mpOwner->getTimeInterpolationRate();
-    u32 ctr;
-    for (ctr = 0; ctr < OfsNum; ++ctr) {
-        MtVector3 ofs = MtVector3::lerp(MtVector3(pOldOfsArray[ctr], 0.0f), MtVector3(pCurOfsArray[ctr], 0.0f), inpRate) * DrawScale;
-        pOfsBuff[ctr] = MtFloat2(ofs);
-    }
-    cEffectValueU32 line;
-    if (!extractLineOfs(pOfsBuff, OfsNum - 1, line)) {
-        return 0;
-    }
-    u32 vnum = line.mValue1 - line.mValue0 + 1;
-    if (line.mValue0 != 0) {
-        for (ctr = 0; ctr < vnum; ++ctr) {
-            pOfsBuff[ctr] = pOfsBuff[line.mValue0 + ctr];
-        }
-    }
-    return vnum;
-}
-
-u32 cParticle2DGenerator::setVertexOfsDiv(cParticle2D* pParticle, MtFloat2* pOfsBuff, u32 OfsNum, u32 DivNum, const MtVector4& DrawScale) {
-    if (OfsNum < 4) {
-        setVertexOfs(pParticle, pOfsBuff, OfsNum, DrawScale);
-        return OfsNum;
-    }
-    u32 vertexNum = (OfsNum - 1) * DivNum + OfsNum;
-    MtFloat2* pBaseOfsBuff = reinterpret_cast<MtFloat2*>(reinterpret_cast<u8*>(pOfsBuff) + ((vertexNum * sizeof(MtFloat2) + 15) & ~size_t(15)));
-    setVertexOfs(pParticle, pBaseOfsBuff, OfsNum, DrawScale);
-    return calcVertexOfsDiv(pOfsBuff, pBaseOfsBuff, OfsNum, DivNum);
-}
-
 u32 cParticle2DGenerator::setVertexOfsDivExt(cParticle2D* pParticle, MtFloat2* pOfsBuff, u32 OfsNum, u32 DivNum, const MtVector4& DrawScale) {
     if (OfsNum <= 3) {
         return setVertexOfsExt(pParticle, pOfsBuff, OfsNum, DrawScale);
@@ -1824,6 +2328,85 @@ u32 cParticle2DGenerator::setVertexOfsDivExt(cParticle2D* pParticle, MtFloat2* p
     return calcVertexOfsDiv(pOfsBuff, pBaseOfsBuff, ofsNum, DivNum);
 }
 
+u32 cParticle2DGenerator::setVertexOfsDiv(cParticle2D* pParticle, MtFloat2* pOfsBuff, u32 OfsNum, u32 DivNum, const MtVector4& DrawScale) {
+    if (OfsNum < 4) {
+        setVertexOfs(pParticle, pOfsBuff, OfsNum, DrawScale);
+        return OfsNum;
+    }
+    u32 vertexNum = (OfsNum - 1) * DivNum + OfsNum;
+    MtFloat2* pBaseOfsBuff = reinterpret_cast<MtFloat2*>(reinterpret_cast<u8*>(pOfsBuff) + ((vertexNum * sizeof(MtFloat2) + 15) & ~size_t(15)));
+    setVertexOfs(pParticle, pBaseOfsBuff, OfsNum, DrawScale);
+    return calcVertexOfsDiv(pOfsBuff, pBaseOfsBuff, OfsNum, DivNum);
+}
+
+u32 cParticle2DGenerator::setVertexOfsExt(cParticle2D* pParticle, MtFloat2* pOfsBuff, u32 OfsNum, const MtVector4& DrawScale) {
+    MtFloat2* pOldOfsArray = static_cast<MtFloat2*>(pParticle->calcOffset(mParticlePosOffset));
+    MtFloat2* pCurOfsArray = pOldOfsArray;
+    if (pParticle->getCurDataIndex() != 0) {
+        pCurOfsArray += OfsNum;
+    } else {
+        pOldOfsArray += OfsNum;
+    }
+    f32 inpRate = mpOwner->getTimeInterpolationRate();
+    u32 ctr;
+    for (ctr = 0; ctr < OfsNum; ++ctr) {
+        MtVector3 ofs = MtVector3::lerp(MtVector3(pOldOfsArray[ctr], 0.0f), MtVector3(pCurOfsArray[ctr], 0.0f), inpRate) * DrawScale;
+        pOfsBuff[ctr] = MtFloat2(ofs);
+    }
+    cEffectValueU32 line;
+    if (!extractLineOfs(pOfsBuff, OfsNum - 1, line)) {
+        return 0;
+    }
+    u32 vnum = line.mValue1 - line.mValue0 + 1;
+    if (line.mValue0 != 0) {
+        for (ctr = 0; ctr < vnum; ++ctr) {
+            pOfsBuff[ctr] = pOfsBuff[line.mValue0 + ctr];
+        }
+    }
+    return vnum;
+}
+
+__attribute__((weak)) bool cParticle2DGenerator::setPolylineVertexParamExt(cPolyline2D* pPolyline, nPrim::Vertex* pVertex, nPrim::Rect& Rect, const MtVector4& Param, s32 Transparency, u32 VertexNum) {
+    DDON_STUB("cParticle2DGenerator::setPolylineVertexParamExt")
+    return {};
+}
+
+__attribute__((weak)) bool cParticle2DGenerator::setPolylineVertexParam(cPolyline2D* pPolyline, nPrim::Vertex* pVertex, nPrim::Rect& Rect, const MtVector4& Param, s32 Transparency) {
+    DDON_STUB("cParticle2DGenerator::setPolylineVertexParam")
+    return {};
+}
+
+__attribute__((weak)) bool cParticle2DGenerator::setTexlineVertexParamExt(cTexline2D* pTexline, nPrim::Vertex* pVertex, s32 Transparency, u32 VertexNum) {
+    DDON_STUB("cParticle2DGenerator::setTexlineVertexParamExt")
+    return {};
+}
+
+__attribute__((weak)) bool cParticle2DGenerator::setTexlineVertexParam(cTexline2D* pTexline, nPrim::Vertex* pVertex, s32 Transparency) {
+    DDON_STUB("cParticle2DGenerator::setTexlineVertexParam")
+    return {};
+}
+
+__attribute__((weak)) bool cParticle2DGenerator::setLineVertexParamExt(cLine2D* pLine, nPrim::Vertex* pVertex, s32 Transparency, u32 VertexNum) {
+    DDON_STUB("cParticle2DGenerator::setLineVertexParamExt")
+    return {};
+}
+
+__attribute__((weak)) bool cParticle2DGenerator::setLineVertexParam(cLine2D* pLine, nPrim::Vertex* pVertex, s32 Transparency) {
+    DDON_STUB("cParticle2DGenerator::setLineVertexParam")
+    return {};
+}
+
+MtMatrix cParticle2DGenerator::calcParticleModelDrawMatrix(const MtVector3& Scale, const MtVector3& Rot, u32 RotOrder) {
+    void setMatFromAngle(MtMatrix* pMat, const MtVector3& Angle, u32 Order);
+    MtMatrix mat;
+    mat.identity();
+    mat.mulScale(Scale);
+    MtMatrix subMat;
+    setMatFromAngle(&subMat, Rot, RotOrder);
+    mat *= subMat;
+    return mat;
+}
+
 u32 cParticle2DGenerator::calcVertexOfsDiv(MtFloat2* pOfsBuff, MtFloat2* pBaseOfsBuff, u32 OfsNum, u32 DivNum) {
     u32 primNum = OfsNum - 1;
     u32 vertexNum = primNum * DivNum + OfsNum;
@@ -1859,44 +2442,45 @@ u32 cParticle2DGenerator::calcVertexOfsDiv(MtFloat2* pOfsBuff, MtFloat2* pBaseOf
     return vertexNum;
 }
 
-__attribute__((weak)) bool cParticle2DGenerator::setPolylineVertexParam(cPolyline2D* pPolyline, nPrim::Vertex* pVertex, nPrim::Rect& Rect, const MtVector4& Param, s32 Transparency) {
-    DDON_STUB("cParticle2DGenerator::setPolylineVertexParam")
-    return {};
-}
-
-__attribute__((weak)) bool cParticle2DGenerator::setPolylineVertexParamExt(cPolyline2D* pPolyline, nPrim::Vertex* pVertex, nPrim::Rect& Rect, const MtVector4& Param, s32 Transparency, u32 VertexNum) {
-    DDON_STUB("cParticle2DGenerator::setPolylineVertexParamExt")
-    return {};
-}
-
-__attribute__((weak)) bool cParticle2DGenerator::setTexlineVertexParam(cTexline2D* pTexline, nPrim::Vertex* pVertex, s32 Transparency) {
-    DDON_STUB("cParticle2DGenerator::setTexlineVertexParam")
-    return {};
-}
-
-__attribute__((weak)) bool cParticle2DGenerator::setTexlineVertexParamExt(cTexline2D* pTexline, nPrim::Vertex* pVertex, s32 Transparency, u32 VertexNum) {
-    DDON_STUB("cParticle2DGenerator::setTexlineVertexParamExt")
-    return {};
-}
-
-__attribute__((weak)) void cParticle2DGenerator::setTexlineVertexPattern(cTexline2D* pTexline, nPrim::Vertex* pVertex, u32 VertexNum) {
-    DDON_STUB("cParticle2DGenerator::setTexlineVertexPattern")
-    /* stub */
-}
-
-__attribute__((weak)) bool cParticle2DGenerator::setLineVertexParam(cLine2D* pLine, nPrim::Vertex* pVertex, s32 Transparency) {
-    DDON_STUB("cParticle2DGenerator::setLineVertexParam")
-    return {};
-}
-
-__attribute__((weak)) bool cParticle2DGenerator::setLineVertexParamExt(cLine2D* pLine, nPrim::Vertex* pVertex, s32 Transparency, u32 VertexNum) {
-    DDON_STUB("cParticle2DGenerator::setLineVertexParamExt")
-    return {};
-}
-
-__attribute__((weak)) MtMatrix cParticle2DGenerator::calcParticleModelDrawMatrix(const MtVector3& Scale, const MtVector3& Rot, u32 RotOrder) {
-    DDON_STUB("cParticle2DGenerator::calcParticleModelDrawMatrix")
-    __builtin_unreachable();
+void cParticle2DGenerator::setTexlineVertexPattern(cTexline2D* pTexline, nPrim::Vertex* pVertex, u32 VertexNum) {
+    rEffectAnim::SEQ_PAT* pSeqPat = pTexline->getSeqPat(mpResourceInfo->getAnim(), mpOwner->getTimeInterpolationRate());
+    u32 animFlag = pTexline->getAnim()->getAnimFlag();
+    f32 u0;
+    f32 v0;
+    f32 u1;
+    f32 v1;
+    if ((animFlag & rEffectAnim::ANIM_FLAG_ROT) != 0) {
+        u0 = pSeqPat->U0;
+        v0 = pSeqPat->V1;
+        u1 = pSeqPat->U1;
+        v1 = pSeqPat->V1;
+        if ((animFlag & rEffectAnim::ANIM_FLAG_HFLIP) != 0) {
+            f32 tmp = u0;
+            u0 = u1;
+            u1 = tmp;
+        }
+    } else {
+        u0 = pSeqPat->U0;
+        v0 = pSeqPat->V0;
+        u1 = pSeqPat->U0;
+        v1 = pSeqPat->V1;
+        if ((animFlag & rEffectAnim::ANIM_FLAG_VFLIP) != 0) {
+            f32 tmp = v0;
+            v0 = v1;
+            v1 = tmp;
+        }
+    }
+    f32 coef = 1.0f / static_cast<f32>(VertexNum);
+    f32 rate = coef;
+    u32 max = VertexNum - 1;
+    u32 ctr = 1;
+    while (ctr < max) {
+        pVertex[ctr].tex_coord = nPrim::TexCoord(u0 + (u1 - u0) * rate, v0 + (v1 - v0) * rate);
+        rate += coef;
+        ctr++;
+    }
+    pVertex[0].tex_coord = nPrim::TexCoord(u0, v0);
+    pVertex[max].tex_coord = nPrim::TexCoord(u1, v1);
 }
 
 inline cParticle2D* cParticle2DGenerator::closeParticle(cParticle2D* pParticle) {

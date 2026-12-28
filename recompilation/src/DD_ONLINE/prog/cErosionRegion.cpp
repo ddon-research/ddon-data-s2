@@ -29,8 +29,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cErosionRegion::getDTI() const {
-    return cErosionRegion::DTI;
+inline cErosionRegion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cErosionRegion::MyDTI cErosionRegion::DTI("cErosionRegion", &::MtObject::DTI, 112ul, 0u, 0u);
+
+MtObject* cErosionRegion::MyDTI::newInstance() const {
+    return new (16u) cErosionRegion;
 }
 
 cErosionRegion::cErosionRegion() {
@@ -51,20 +55,6 @@ void cErosionRegion::updatePtr() {
         return;
     }
     mpEnemy = nullptr;
-}
-
-void cErosionRegion::beforeErosionRegion() {
-    if (mChangeStateReq == CHANGE_STATE_REQ_GENERATE) {
-        changeStateGenerate(false);
-    } else {
-        if (mChangeStateReq == CHANGE_STATE_REQ_BREAK) {
-            changeStateBreak(false);
-        }
-    }
-    mChangeStateReq = CHANGE_STATE_REQ_NONE;
-}
-
-void cErosionRegion::updateErosionRegion() {
 }
 
 void cErosionRegion::setErosionRes(const cErosionRegionRes& data) {
@@ -92,6 +82,116 @@ nRegionStatus::P_REGION_CATEGORY cErosionRegion::getRegionCategory() const {
 
 nRegionStatus::P_REGION_TYPE cErosionRegion::getRegionNo() const {
     return mRegionNo;
+}
+
+void cErosionRegion::setupContextErosion(bool recvFlag, bool initSet) {
+    if (initSet) {
+        if (mInitState != nErosionEnemy::EROSION_REGION_INIT_STATE_INACTIVE) {
+            if (mpErosionEnemy->mErosionInitType == nErosionEnemy::EROSION_INIT_ZERO) {
+                changeStateBreak(!recvFlag);
+            } else {
+                changeStateGenerate(!recvFlag);
+            }
+        } else {
+            changeStateBreak(!recvFlag);
+        }
+    } else {
+        if (mpEnemy->isDead(static_cast<u32>(mRegionNo))) {
+            changeStateBreak(!recvFlag);
+        } else {
+            changeStateGenerate(!recvFlag);
+        }
+    }
+}
+
+void cErosionRegion::changeStateBreak(bool isSetup) {
+    mErosionMode = nErosionEnemy::EROSION_MODE_WAIT;
+    cpStatusChange* pCpStatusChange = mpEnemy->getStatusChangePtr();
+    if (pCpStatusChange == nullptr) {
+        return;
+    }
+    if (!mpEnemy->isMaster()) {
+        return;
+    }
+    switch (static_cast<unsigned int>(mErosionRegionRes.getRegionCategory() - 1)) {
+        case 0:
+        {
+            pCpStatusChange->changeCollisionBitProg(33u, false, !isSetup);
+            pCpStatusChange->changeCollisionBitProg(32u, true, !isSetup);
+            pCpStatusChange->changeMontageBitProg(40u, false, !isSetup);
+            break;
+        }
+        case 1:
+        {
+            pCpStatusChange->changeCollisionBitProg(35u, false, !isSetup);
+            pCpStatusChange->changeCollisionBitProg(34u, true, !isSetup);
+            pCpStatusChange->changeMontageBitProg(41u, false, !isSetup);
+            break;
+        }
+        case 2:
+        {
+            pCpStatusChange->changeCollisionBitProg(37u, false, !isSetup);
+            pCpStatusChange->changeCollisionBitProg(36u, true, !isSetup);
+            pCpStatusChange->changeMontageBitProg(42u, false, !isSetup);
+            break;
+        }
+        case 3:
+        {
+            pCpStatusChange->changeCollisionBitProg(39u, false, !isSetup);
+            pCpStatusChange->changeCollisionBitProg(38u, true, !isSetup);
+            pCpStatusChange->changeMontageBitProg(43u, false, !isSetup);
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
+}
+
+void cErosionRegion::changeStateGenerate(bool isSetup) {
+    mErosionMode = nErosionEnemy::EROSION_MODE_ACTIVE;
+    cpStatusChange* pCpStatusChange = mpEnemy->getStatusChangePtr();
+    if (pCpStatusChange == nullptr) {
+        return;
+    }
+    if (!mpEnemy->isMaster()) {
+        return;
+    }
+    switch (static_cast<unsigned int>(mErosionRegionRes.getRegionCategory() - 1)) {
+        case 0:
+        {
+            pCpStatusChange->changeCollisionBitProg(33u, true, !isSetup);
+            pCpStatusChange->changeCollisionBitProg(32u, false, !isSetup);
+            pCpStatusChange->changeMontageBitProg(40u, true, !isSetup);
+            break;
+        }
+        case 1:
+        {
+            pCpStatusChange->changeCollisionBitProg(35u, true, !isSetup);
+            pCpStatusChange->changeCollisionBitProg(34u, false, !isSetup);
+            pCpStatusChange->changeMontageBitProg(41u, true, !isSetup);
+            break;
+        }
+        case 2:
+        {
+            pCpStatusChange->changeCollisionBitProg(37u, true, !isSetup);
+            pCpStatusChange->changeCollisionBitProg(36u, false, !isSetup);
+            pCpStatusChange->changeMontageBitProg(42u, true, !isSetup);
+            break;
+        }
+        case 3:
+        {
+            pCpStatusChange->changeCollisionBitProg(39u, true, !isSetup);
+            pCpStatusChange->changeCollisionBitProg(38u, false, !isSetup);
+            pCpStatusChange->changeMontageBitProg(43u, true, !isSetup);
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
 bool cErosionRegion::isActiveErosion() const {
@@ -230,121 +330,21 @@ void cErosionRegion::breakErosion() {
     static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpErosionEnemy->getErosionSoundRes(), 506u, mpEnemy, mpEnemy, shlMinIndexJoint);
 }
 
-void cErosionRegion::setupContextErosion(bool recvFlag, bool initSet) {
-    if (initSet) {
-        if (mInitState != nErosionEnemy::EROSION_REGION_INIT_STATE_INACTIVE) {
-            if (mpErosionEnemy->mErosionInitType == nErosionEnemy::EROSION_INIT_ZERO) {
-                changeStateBreak(!recvFlag);
-            } else {
-                changeStateGenerate(!recvFlag);
-            }
-        } else {
-            changeStateBreak(!recvFlag);
-        }
+void cErosionRegion::beforeErosionRegion() {
+    if (mChangeStateReq == CHANGE_STATE_REQ_GENERATE) {
+        changeStateGenerate(false);
     } else {
-        if (mpEnemy->isDead(static_cast<u32>(mRegionNo))) {
-            changeStateBreak(!recvFlag);
-        } else {
-            changeStateGenerate(!recvFlag);
+        if (mChangeStateReq == CHANGE_STATE_REQ_BREAK) {
+            changeStateBreak(false);
         }
     }
+    mChangeStateReq = CHANGE_STATE_REQ_NONE;
 }
 
-void cErosionRegion::changeStateGenerate(bool isSetup) {
-    mErosionMode = nErosionEnemy::EROSION_MODE_ACTIVE;
-    cpStatusChange* pCpStatusChange = mpEnemy->getStatusChangePtr();
-    if (pCpStatusChange == nullptr) {
-        return;
-    }
-    if (!mpEnemy->isMaster()) {
-        return;
-    }
-    switch (static_cast<unsigned int>(mErosionRegionRes.getRegionCategory() - 1)) {
-        case 0:
-        {
-            pCpStatusChange->changeCollisionBitProg(33u, true, !isSetup);
-            pCpStatusChange->changeCollisionBitProg(32u, false, !isSetup);
-            pCpStatusChange->changeMontageBitProg(40u, true, !isSetup);
-            break;
-        }
-        case 1:
-        {
-            pCpStatusChange->changeCollisionBitProg(35u, true, !isSetup);
-            pCpStatusChange->changeCollisionBitProg(34u, false, !isSetup);
-            pCpStatusChange->changeMontageBitProg(41u, true, !isSetup);
-            break;
-        }
-        case 2:
-        {
-            pCpStatusChange->changeCollisionBitProg(37u, true, !isSetup);
-            pCpStatusChange->changeCollisionBitProg(36u, false, !isSetup);
-            pCpStatusChange->changeMontageBitProg(42u, true, !isSetup);
-            break;
-        }
-        case 3:
-        {
-            pCpStatusChange->changeCollisionBitProg(39u, true, !isSetup);
-            pCpStatusChange->changeCollisionBitProg(38u, false, !isSetup);
-            pCpStatusChange->changeMontageBitProg(43u, true, !isSetup);
-            break;
-        }
-        default:
-        {
-            break;
-        }
-    }
+void cErosionRegion::updateErosionRegion() {
 }
 
-void cErosionRegion::changeStateBreak(bool isSetup) {
-    mErosionMode = nErosionEnemy::EROSION_MODE_WAIT;
-    cpStatusChange* pCpStatusChange = mpEnemy->getStatusChangePtr();
-    if (pCpStatusChange == nullptr) {
-        return;
-    }
-    if (!mpEnemy->isMaster()) {
-        return;
-    }
-    switch (static_cast<unsigned int>(mErosionRegionRes.getRegionCategory() - 1)) {
-        case 0:
-        {
-            pCpStatusChange->changeCollisionBitProg(33u, false, !isSetup);
-            pCpStatusChange->changeCollisionBitProg(32u, true, !isSetup);
-            pCpStatusChange->changeMontageBitProg(40u, false, !isSetup);
-            break;
-        }
-        case 1:
-        {
-            pCpStatusChange->changeCollisionBitProg(35u, false, !isSetup);
-            pCpStatusChange->changeCollisionBitProg(34u, true, !isSetup);
-            pCpStatusChange->changeMontageBitProg(41u, false, !isSetup);
-            break;
-        }
-        case 2:
-        {
-            pCpStatusChange->changeCollisionBitProg(37u, false, !isSetup);
-            pCpStatusChange->changeCollisionBitProg(36u, true, !isSetup);
-            pCpStatusChange->changeMontageBitProg(42u, false, !isSetup);
-            break;
-        }
-        case 3:
-        {
-            pCpStatusChange->changeCollisionBitProg(39u, false, !isSetup);
-            pCpStatusChange->changeCollisionBitProg(38u, true, !isSetup);
-            pCpStatusChange->changeMontageBitProg(43u, false, !isSetup);
-            break;
-        }
-        default:
-        {
-            break;
-        }
-    }
-}
-
-inline cErosionRegion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cErosionRegion::MyDTI cErosionRegion::DTI("cErosionRegion", &::MtObject::DTI, 112ul, 0u, 0u);
-
-MtObject* cErosionRegion::MyDTI::newInstance() const {
-    return new (16u) cErosionRegion;
+const MtDTI& cErosionRegion::getDTI() const {
+    return cErosionRegion::DTI;
 }
 

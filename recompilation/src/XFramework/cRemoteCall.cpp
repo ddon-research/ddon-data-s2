@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cRemoteCall::getDTI() const {
-    return cRemoteCall::DTI;
+inline cRemoteCall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cRemoteCall::MyDTI cRemoteCall::DTI("cRemoteCall", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* cRemoteCall::MyDTI::newInstance() const {
+    return new (16u) cRemoteCall;
 }
 
 cRemoteCall::cRemoteCall() {
@@ -79,12 +83,8 @@ cRemoteCall* cRemoteCall::newInstance(MtStream& in) {
     return pRpc;
 }
 
-inline cRemoteCall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cRemoteCall::MyDTI cRemoteCall::DTI("cRemoteCall", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cRemoteCall::MyDTI::newInstance() const {
-    return new (16u) cRemoteCall;
+const MtDTI& cRemoteCall::getDTI() const {
+    return cRemoteCall::DTI;
 }
 
 inline void cRemoteCall::deadcopy(MtStream& dst, cRemoteCall& src) {

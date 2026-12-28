@@ -11,14 +11,23 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../MT/MtStream.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "rTable.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cRegionStatusCtrlTable::getDTI() const {
-    return cRegionStatusCtrlTable::DTI;
+inline cRegionStatusCtrlTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cRegionStatusCtrlTable::MyDTI cRegionStatusCtrlTable::DTI("cRegionStatusCtrlTable", &::MtObject::DTI, 80ul, 0u, 0u);
+
+inline rRegionStatusCtrlTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rRegionStatusCtrlTable::MyDTI rRegionStatusCtrlTable::DTI("rRegionStatusCtrlTable", &::rTable::DTI, 176ul, 0u, 0u);
+
+MtObject* cRegionStatusCtrlTable::MyDTI::newInstance() const {
+    return new (16u) cRegionStatusCtrlTable;
 }
 
 void cRegionStatusCtrlTable::createProperty(MtPropertyList& s) {
@@ -39,33 +48,38 @@ static auto ddon_emit_0x01aaf2e0 __attribute__((used)) = &cRegionStatusCtrlTable
 void cRegionStatusCtrlTable::setRegionStatusNum(u32) {
 }
 
-inline cRegionStatusCtrlTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtObject* rRegionStatusCtrlTable::MyDTI::newInstance() const {
+    return new (16u) rRegionStatusCtrlTable;
+}
 
-cRegionStatusCtrlTable::MyDTI cRegionStatusCtrlTable::DTI("cRegionStatusCtrlTable", &::MtObject::DTI, 80ul, 0u, 0u);
-
-MtObject* cRegionStatusCtrlTable::MyDTI::newInstance() const {
-    return new (16u) cRegionStatusCtrlTable;
+const MtDTI& cRegionStatusCtrlTable::getDTI() const {
+    return cRegionStatusCtrlTable::DTI;
 }
 
 const MtDTI& rRegionStatusCtrlTable::getDTI() const {
     return rRegionStatusCtrlTable::DTI;
 }
 
-const MtDTI& rRegionStatusCtrlTable::getDataDTI() {
-    return cRegionStatusCtrlTable::DTI;
-}
-
 MT_CTSTR rRegionStatusCtrlTable::getExt() const {
     return "rsc";
-}
-
-u16 rRegionStatusCtrlTable::getDataVersion() {
-    return 256;
 }
 
 bool rRegionStatusCtrlTable::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     return loadData(r);
+}
+
+bool rRegionStatusCtrlTable::save(MtStream& out) {
+    MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
+    return saveData(w);
+}
+
+const MtDTI& rRegionStatusCtrlTable::getDataDTI() {
+    return cRegionStatusCtrlTable::DTI;
+}
+
+u16 rRegionStatusCtrlTable::getDataVersion() {
+    return 256;
 }
 
 bool rRegionStatusCtrlTable::loadData(MtDataReader& in) {
@@ -85,53 +99,5 @@ bool rRegionStatusCtrlTable::loadData(MtDataReader& in) {
         }
     }
     return ret;
-}
-
-bool rRegionStatusCtrlTable::save(MtStream& out) {
-    // Approximate from the ELF
-    MtDataWriter w(out, 4096u, 4096u);
-    (&w)->writeU32(0x4C4254u);
-    (&w)->writeU16(static_cast<u16>(256));
-    (&w)->writeU16(static_cast<u16>(0));
-    (&w)->writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 152));
-    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 152)) != 0) {
-        unsigned int v0_0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 152);
-        unsigned int i0_9 = 0;
-        unsigned int i1_10;
-        unsigned int v3_0;
-        for (;;) {
-            unsigned long v1_3 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 168)) + (static_cast<unsigned long>(i0_9) * 8)) + 0);
-            if (v1_3 == 0) {
-                v3_0 = v0_0;
-            } else {
-                (&w)->writeS32(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_3) + 8)));
-                i1_10 = 0;
-                for (;;) {
-                    (&w)->writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_3 + static_cast<unsigned long>(i1_10 * 4u)) + 12));
-                    if ((i1_10 + 1u) != 16) {
-                        i1_10 = i1_10 + 1u;
-                    } else {
-                        break;
-                    }
-                }
-                v3_0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 152);
-            }
-            if ((i0_9 + 1u) < v3_0) {
-                v0_0 = v3_0;
-                i0_9 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return true;
-}
-
-inline rRegionStatusCtrlTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rRegionStatusCtrlTable::MyDTI rRegionStatusCtrlTable::DTI("rRegionStatusCtrlTable", &::rTable::DTI, 176ul, 0u, 0u);
-
-MtObject* rRegionStatusCtrlTable::MyDTI::newInstance() const {
-    return new (16u) rRegionStatusCtrlTable;
 }
 

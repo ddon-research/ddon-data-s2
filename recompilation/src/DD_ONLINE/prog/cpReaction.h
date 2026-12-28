@@ -304,8 +304,64 @@ inline bool cpReaction::checkCondRegionBreak(cReaction::cCondition& cond) {
     return result;
 }
 
+inline bool cpReaction::checkForceReaction(cHitInfoAfter& hitInfo, cReaction* pReact, nAction::REACT_TRG trg) {
+    bool result = false;
+    if (trg == nAction::REACT_TRG_REGION_BREAK || trg == nAction::REACT_TRG_ALL_REGION_BREAK || trg == nAction::REACT_TRG_EROSION_BREAK || trg == nAction::REACT_TRG_ALL_EROSION_BREAK) {
+        if (pReact->mForceReaction & 1) {
+            if (hitInfo.mCommonInfo.mpAttackParam != nullptr) {
+                hitInfo.mCommonInfo.mpAttackParam->mShrinkType2 = 1;
+            }
+            hitInfo.mBlowShrinkDmInfo.setForceShrinkType(nObjCollision::FORCE_REACTION_COMPONENT);
+            result = true;
+        }
+        if (pReact->mForceReaction & 2) {
+            if (hitInfo.mCommonInfo.mpAttackParam != nullptr) {
+                hitInfo.mCommonInfo.mpAttackParam->mBlowType2 = 1;
+            }
+            hitInfo.mBlowShrinkDmInfo.setForceBlowType(nObjCollision::FORCE_REACTION_COMPONENT);
+            result = true;
+        }
+        if (pReact->mForceReaction & 4) {
+            hitInfo.mBlowShrinkDmInfo.setForceDownType(nObjCollision::FORCE_REACTION_COMPONENT);
+            result = true;
+        }
+        if (pReact->mForceReaction & 8) {
+            hitInfo.mBlowShrinkDmInfo.setForceShakeType(nObjCollision::FORCE_REACTION_COMPONENT);
+            result = true;
+        }
+    }
+    return result;
+}
+
 inline bool cpReaction::isChoiceOptionFlgOr(u32 flg) {
     return (mChoiceOptionFlg & flg) != 0;
+}
+
+inline u32 cpReaction::requestReaction(cReaction* pReact, u32 index) {
+    u32 reqActNo = 0xffffffff;
+    for (u32 i = 0; i < 4; i++) {
+        cReaction::cAction& react = pReact->mReactAction[i];
+        if (MtRandom::getInstance().randomU32() % 100 < react.mPercent) {
+            if (mpModel->isObjStatus(512)) {
+                reqActNo = react.mActNoDown;
+            } else if (mpModel->isObjStatus(2)) {
+                reqActNo = react.mActNoAir;
+            } else {
+                reqActNo = react.mActNoLand;
+            }
+            if (reqActNo != 0xffffffff) {
+                if (pReact->mReactTrigger.mTrigger == nAction::REACT_TRG_CONTINUE_DAMAGE || pReact->mReactTrigger.mTrigger == nAction::REACT_TRG_GUARD) {
+                    cTriggerFree* pFree = mTriggerFreeWorkArray.at(i);
+                    if (pFree != nullptr) {
+                        pFree->mF32Free = 0;
+                        pFree->mU32Free = 0;
+                    }
+                }
+                break;
+            }
+        }
+    }
+    return reqActNo;
 }
 
 inline MtAllocator* cpReaction::getAllocator() {

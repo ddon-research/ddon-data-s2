@@ -640,12 +640,52 @@ inline uGUIClanStatusBase::cScrollListInfoMember::cScrollListInfoMember() : uGUI
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+template <long unsigned int N>
+void uGUIClanStatusBase::setColumnNames(const uGUIClanStatusBase::ColumnParam(&columnParam)[N]) {
+    for (size_t i = 0; i < N; ++i) {
+        setColumnName(columnParam[i]);
+    }
+}
+
+inline MtAllocator* uGUIClanMemberSelect::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanMemberSelect::DTI);
+}
+
+inline void* uGUIClanMemberSelect::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIClanMemberSelect::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* uGUIClanStatus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIClanStatus::DTI);
 }
 
+inline s32 uGUIClanStatus::getTabNum() const {
+    return mIsMyClan ? MY_CLAN_TAB_NUM : DEFAULT_TAB_NUM;
+}
+
 inline void* uGUIClanStatus::operator new(size_t sz, u32 align) {
     return uGUIClanStatus::getAllocator()->memAlloc(sz, align, uGUIClanStatus::DTI.getID());
+}
+
+inline void uGUIClanStatus::cHistoryItem::setup(uGUIClanStatus& owner, cGUIInstNull* inst_null_list) {
+    cGUIInstNull* inst_copy = nullptr;
+    owner.getCastDupliInstance(inst_copy, inst_null_list);
+    if (inst_copy != nullptr) {
+        mpINST_Null_list = inst_copy;
+        cGUIUtility::setExecuteTree(inst_copy, true);
+        cGUIInstAnimation* inst_msg_list = static_cast<cGUIInstAnimation*>(inst_copy->getDuplicateInstanceFromId(311u));
+        if (inst_msg_list != nullptr) {
+            owner.getCastObject(mpOBJ_msg_list_m_date, inst_msg_list, 18u);
+            owner.getCastObject(mpOBJ_msg_list_m_history, inst_msg_list, 17u);
+        }
+    }
+}
+
+inline uGUIClanStatus::cHistoryList::cHistoryList() : mMaskHeight(0.0f), mItemSpacing(0.0f), mItemMargin(0.0f) {
+}
+
+inline void uGUIClanStatus::cHistoryList::reset(s32 currentPos) {
+    mScrollList.setupList(mMaskHeight, mMaskHeight, 0.0f, mMaskHeight, currentPos, 0.0f, true);
 }
 
 inline bool uGUIClanStatusBase::Show(uGUIBase* gui) {
@@ -662,6 +702,35 @@ inline MtAllocator* uGUIClanStatusBase::getAllocator() {
 
 inline void* uGUIClanStatusBase::operator new(size_t sz, u32 align) {
     return uGUIClanStatusBase::getAllocator()->memAlloc(sz, align, uGUIClanStatusBase::DTI.getID());
+}
+
+inline void uGUIClanStatusBase::prepareScrollListMember() {
+    const f32 disp_range = cGUIUtility::getSize(mpOBJ_mask_center).y;
+    const f32 visible_top = -cGUIUtility::getSize(mpOBJ_mask_top).y;
+    const f32 visible_bottom = disp_range + cGUIUtility::getSize(mpOBJ_mask_bottom).y;
+    const f32 bar_length = disp_range;
+    mScrollListMember.setupList(bar_length, disp_range, visible_top, visible_bottom, 0, 0.0f, true);
+    mIsVisibleScrollBar = cGUIUtility::isVisible(mpINST_scr_bar);
+}
+
+inline void uGUIClanStatusBase::setColumnName(const uGUIClanStatusBase::ColumnParam& columnParam) {
+    const u32 column_id = columnParam.mColumnId;
+    if (column_id < COLUMN_NUM) {
+        const u32 msg_id = columnParam.mMsgId;
+        MT_CTSTR msg = "";
+        rGUIMessage* const msg_res = columnParam.mMsgRes;
+        if (msg_res != nullptr) {
+            msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(msg_res, msg_id);
+        } else if (msg_id < 34) {
+            msg = getGMDMsg(msg_id, 0);
+        }
+        setObjectMessage(mpOBJ_msg_select_m_sections[column_id], msg, 0, false);
+    }
+}
+
+inline MtAllocator* uGUIClanStatusBase::cScrollListInfoMember::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline void uGUIClanMemberSelect::operator delete(void* p_addr) {

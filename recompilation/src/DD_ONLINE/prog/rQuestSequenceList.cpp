@@ -11,21 +11,17 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestSequence::getDTI() const {
-    return cQuestSequence::DTI;
-}
-
-void cQuestSequence::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mSeqNo", &mSeqNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQstId", &mQstId, 0u, 0u);
+MtObject* rQuestSequenceList::MyDTI::newInstance() const {
+    return new (16u) rQuestSequenceList;
 }
 
 MtObject* cQuestSequence::MyDTI::newInstance() const {
     return new (16u) cQuestSequence;
 }
 
-const MtDTI& rQuestSequenceList::getDTI() const {
-    return rQuestSequenceList::DTI;
+void cQuestSequence::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mSeqNo", &mSeqNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQstId", &mQstId, 0u, 0u);
 }
 
 rQuestSequenceList::~rQuestSequenceList() {
@@ -43,16 +39,20 @@ bool rQuestSequenceList::saveData(MtDataWriter& w, cQuestSequence* pData) {
     return true;
 }
 
+const MtDTI& cQuestSequence::getDTI() const {
+    return cQuestSequence::DTI;
+}
+
+const MtDTI& rQuestSequenceList::getDTI() const {
+    return rQuestSequenceList::DTI;
+}
+
 MT_CTSTR rQuestSequenceList::getExt() const {
     return "qsq";
 }
 
 u32 rQuestSequenceList::getDataVersion() const {
     return 256;
-}
-
-MtObject* rQuestSequenceList::MyDTI::newInstance() const {
-    return new (16u) rQuestSequenceList;
 }
 
 inline rQuestSequenceList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

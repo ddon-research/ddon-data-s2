@@ -14,8 +14,34 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rOmKey::getDTI() const {
-    return rOmKey::DTI;
+MtObject* rOmKey::cOmKey::MyDTI::newInstance() const {
+    return new (16u) rOmKey::cOmKey;
+}
+
+rOmKey::cOmKey::~cOmKey() {
+}
+
+void rOmKey::cOmKey::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mOmID", &mOmID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mKeyType", &mKeyType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mbHorizontal", &mbHorizontal, 0u, 0u);
+}
+
+MtObject* rOmKey::cItem::MyDTI::newInstance() const {
+    return new (16u) rOmKey::cItem;
+}
+
+rOmKey::cItem::~cItem() {
+}
+
+void rOmKey::cItem::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mItemIndex", &mItemIndex, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
+}
+
+MtObject* rOmKey::MyDTI::newInstance() const {
+    return new (16u) rOmKey;
 }
 
 rOmKey::~rOmKey() {
@@ -85,10 +111,6 @@ MtUI* rOmKey::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-MT_CTSTR rOmKey::getExt() const {
-    return "omk";
-}
-
 bool rOmKey::load(MtStream& in) {
     MtSerializer sz(65536);
     if (sz.deserializeBinary(in, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr) {
@@ -105,42 +127,20 @@ bool rOmKey::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(0), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(nullptr));
 }
 
-MtObject* rOmKey::MyDTI::newInstance() const {
-    return new (16u) rOmKey;
-}
-
 const MtDTI& rOmKey::cOmKey::getDTI() const {
     return rOmKey::cOmKey::DTI;
-}
-
-rOmKey::cOmKey::~cOmKey() {
-}
-
-void rOmKey::cOmKey::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mOmID", &mOmID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mKeyType", &mKeyType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mbHorizontal", &mbHorizontal, 0u, 0u);
-}
-
-MtObject* rOmKey::cOmKey::MyDTI::newInstance() const {
-    return new (16u) rOmKey::cOmKey;
 }
 
 const MtDTI& rOmKey::cItem::getDTI() const {
     return rOmKey::cItem::DTI;
 }
 
-rOmKey::cItem::~cItem() {
+const MtDTI& rOmKey::getDTI() const {
+    return rOmKey::DTI;
 }
 
-void rOmKey::cItem::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mItemIndex", &mItemIndex, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
-}
-
-MtObject* rOmKey::cItem::MyDTI::newInstance() const {
-    return new (16u) rOmKey::cItem;
+MT_CTSTR rOmKey::getExt() const {
+    return "omk";
 }
 
 inline rOmKey::cOmKey::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

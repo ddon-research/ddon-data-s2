@@ -19,20 +19,20 @@
 extern template __attribute__((noinline)) void rTbl2<cCharacterEditModelPalette>::allocData(unsigned int);
 #endif
 
-const MtDTI& cCharacterEditModelPalette::getDTI() const {
-    return cCharacterEditModelPalette::DTI;
-}
-
 inline cCharacterEditModelPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCharacterEditModelPalette::MyDTI cCharacterEditModelPalette::DTI("cCharacterEditModelPalette", &::cCharacterEditPaletteBase::DTI, 40ul, 0u, 0u);
+
+inline rCharacterEditModelPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCharacterEditModelPalette::MyDTI rCharacterEditModelPalette::DTI("rCharacterEditModelPalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cCharacterEditModelPalette::MyDTI::newInstance() const {
     return new (16u) cCharacterEditModelPalette;
 }
 
-const MtDTI& rCharacterEditModelPalette::getDTI() const {
-    return rCharacterEditModelPalette::DTI;
+MtObject* rCharacterEditModelPalette::MyDTI::newInstance() const {
+    return new (16u) rCharacterEditModelPalette;
 }
 
 bool rCharacterEditModelPalette::loadData(MtDataReader& r, cCharacterEditModelPalette* pData) {
@@ -41,14 +41,6 @@ bool rCharacterEditModelPalette::loadData(MtDataReader& r, cCharacterEditModelPa
     nDDOIO::readData(r, pData->mPath);
     nDDOIO::readData(r, pData->mRandom);
     return true;
-}
-
-MT_CTSTR rCharacterEditModelPalette::getExt() const {
-    return "edt_mod_pal";
-}
-
-u32 rCharacterEditModelPalette::getDataVersion() const {
-    return 34;
 }
 
 bool rCharacterEditModelPalette::loadCore(MtDataReader& r) {
@@ -79,12 +71,20 @@ bool rCharacterEditModelPalette::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rCharacterEditModelPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCharacterEditModelPalette::getDTI() const {
+    return rCharacterEditModelPalette::DTI;
+}
 
-rCharacterEditModelPalette::MyDTI rCharacterEditModelPalette::DTI("rCharacterEditModelPalette", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+MT_CTSTR rCharacterEditModelPalette::getExt() const {
+    return "edt_mod_pal";
+}
 
-MtObject* rCharacterEditModelPalette::MyDTI::newInstance() const {
-    return new (16u) rCharacterEditModelPalette;
+u32 rCharacterEditModelPalette::getDataVersion() const {
+    return 34;
+}
+
+const MtDTI& cCharacterEditModelPalette::getDTI() const {
+    return cCharacterEditModelPalette::DTI;
 }
 
 template cCharacterEditModelPalette* rTbl2<cCharacterEditModelPalette>::getData(unsigned int);

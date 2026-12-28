@@ -143,6 +143,10 @@ inline void cOcdDamageInfo::clear() {
     mOcdIrAdj = 1.0f;
 }
 
+inline cOcdDamageInfo::ELEMENT_FINAL_TYPE cOcdDamageInfo::getElementFinalType() const {
+    return mElementFinalType;
+}
+
 inline void* cOcdDamageInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cOcdDamageInfo::DTI)->memAlloc(sz, align, ::cOcdDamageInfo::DTI.getID());
 }

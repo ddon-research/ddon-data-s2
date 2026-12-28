@@ -30,8 +30,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpActionManager::getDTI() const {
-    return cpActionManager::DTI;
+inline cpActionManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpActionManager::MyDTI cpActionManager::DTI("cpActionManager", &::cpComponent::DTI, 568ul, 0u, 0u);
+
+MtObject* cpActionManager::MyDTI::newInstance() const {
+    return new (16u) cpActionManager;
 }
 
 void* cpActionManager::operator new(size_t sz, u32 align) {
@@ -77,11 +81,6 @@ cpActionManager::~cpActionManager() {
     /* stub */
 }
 
-void cpActionManager::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
-}
-
 void cpActionManager::setID(s32 id) {
     if (static_cast<unsigned int>(id) <= 7) {
         mID = static_cast<u32>(id);
@@ -105,9 +104,17 @@ cpActionManager* cpActionManager::getActionManager(u32 id) {
     return nullptr;
 }
 
-__attribute__((weak)) void cpActionManager::setup() {
-    DDON_STUB("cpActionManager::setup")
-    /* stub */
+void cpActionManager::setup() {
+    this->cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpModel != nullptr) {
+        mpModel->update.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionManager::update, "");
+    }
+    cpRootComponent* pRootComponent = static_cast<cpRootComponent*>(getRootComponent());
+    if (pRootComponent == nullptr) {
+        return;
+    }
+    pRootComponent->compMoveAfter.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(this), &::cpActionManager::compMoveAfter, "");
 }
 
 __attribute__((weak)) void cpActionManager::update() {
@@ -115,11 +122,14 @@ __attribute__((weak)) void cpActionManager::update() {
     /* stub */
 }
 
-void cpActionManager::kill() {
+void cpActionManager::compMoveAfter() {
     if (mpAction == nullptr) {
         return;
     }
-    mpAction->final();
+    if (!mpAction->checkMoveAfter()) {
+        return;
+    }
+    mpAction->moveAfter();
 }
 
 void cpActionManager::updatePtr() {
@@ -149,14 +159,19 @@ void cpActionManager::applyWorldOffset(const MtVector3& offset, const MtVector3&
     mpAction->applyWorldOffset(offset, absolute_offset);
 }
 
-void cpActionManager::compMoveAfter() {
+const cActNetParam* cpActionManager::getActNetParam() {
+    if (mActNo != 0xFFFFFFFFu) {
+        return &mpActList[(mActNo >> 12) & 15u][mActNo & 0xFFFF0FFFu].mNetParam;
+    } else {
+        return nullptr;
+    }
+}
+
+void cpActionManager::kill() {
     if (mpAction == nullptr) {
         return;
     }
-    if (!mpAction->checkMoveAfter()) {
-        return;
-    }
-    mpAction->moveAfter();
+    mpAction->final();
 }
 
 void cpActionManager::setActionList(u32 bank, const cActList* pTbl, rActionParam* pActionParamRes) {
@@ -189,107 +204,6 @@ void cpActionManager::callPreInit(u32 actNo) {
     mIsPreinit = false;
     mActNo_PreInit = 0xFFFFFFFF;
     mActNoOld_PreInit = 0xFFFFFFFF;
-}
-
-__attribute__((weak)) void cpActionManager::setAction(u32 ActNo, bool replace_act_param, u32 uparam0, u32 uparam1, u32 uparam2, u32 uparam3, f32 fparam0, f32 fparam1, f32 fparam2, f32 fparam3) {
-    DDON_STUB("cpActionManager::setAction")
-    /* stub */
-}
-
-cAction* cpActionManager::getAction() {
-    return mpAction;
-}
-
-u32 cpActionManager::getActionNo() {
-    return mActNo;
-}
-
-u32 cpActionManager::getActionNoOld() {
-    return mActNoOld;
-}
-
-const cActParam* cpActionManager::getActParam() {
-    if (mActNo != 0xFFFFFFFFu) {
-        if (mActExParam.mReplaceActParam) {
-            mActExParamActList.mParam0 = mActExParam.mUParam[0];
-            mActExParamActList.mParam1 = mActExParam.mUParam[1];
-            mActExParamActList.mParam2 = mActExParam.mUParam[2];
-            mActExParamActList.mParam3 = mActExParam.mUParam[3];
-            mActExParamActList.mParam4 = mActExParam.mFParam[0];
-            mActExParamActList.mParam5 = mActExParam.mFParam[1];
-            mActExParamActList.mParam6 = mActExParam.mFParam[2];
-            mActExParamActList.mParam7 = mActExParam.mFParam[3];
-            return &mActExParamActList;
-        } else {
-            return &mpActList[(mActNo >> 12) & 15u][mActNo & 0xFFFF0FFFu].mParam;
-        }
-    } else {
-        return nullptr;
-    }
-}
-
-const cActParam* cpActionManager::getActParam(u32 ActNo) {
-    if (ActNo == 0xFFFFFFFFu) {
-        return nullptr;
-    }
-    if (mActExParam.mReplaceActParam) {
-        // workaround
-        reinterpret_cast<u32*>(&mActExParamActList)[0] = mActExParam.mUParam[0];
-        reinterpret_cast<u32*>(&mActExParamActList)[1] = mActExParam.mUParam[1];
-        reinterpret_cast<u32*>(&mActExParamActList)[2] = mActExParam.mUParam[2];
-        reinterpret_cast<u32*>(&mActExParamActList)[3] = mActExParam.mUParam[3];
-        reinterpret_cast<f32*>(&mActExParamActList)[4] = mActExParam.mFParam[0];
-        reinterpret_cast<f32*>(&mActExParamActList)[5] = mActExParam.mFParam[1];
-        reinterpret_cast<f32*>(&mActExParamActList)[6] = mActExParam.mFParam[2];
-        reinterpret_cast<f32*>(&mActExParamActList)[7] = mActExParam.mFParam[3];
-        return &mActExParamActList;
-    }
-    u32 bank = (ActNo >> 12) & 15u;
-    u32 index = ActNo & 0xFFFF0FFFu;
-    return &mpActList[bank][index].mParam;
-}
-
-const cActNetParam* cpActionManager::getActNetParam() {
-    if (mActNo != 0xFFFFFFFFu) {
-        return &mpActList[(mActNo >> 12) & 15u][mActNo & 0xFFFF0FFFu].mNetParam;
-    } else {
-        return nullptr;
-    }
-}
-
-const cActNetParam* cpActionManager::getActNetParam(u32 ActNo) {
-    if (ActNo != 0xFFFFFFFFu) {
-        if (mpActList[(ActNo >> 12) & 15u] != nullptr) {
-            return &mpActList[(ActNo >> 12) & 15u][ActNo & 0xFFFF0FFFu].mNetParam;
-        }
-    }
-    return nullptr;
-}
-
-u32 cpActionManager::getActionNo_PreInit() const {
-    return mActNo_PreInit;
-}
-
-const cActParam* cpActionManager::getActParam_PreInit() {
-    u32 ActNo = mActNo_PreInit;
-    if (ActNo == 0xFFFFFFFFu) {
-        return nullptr;
-    }
-    if (mActExParam.mReplaceActParam) {
-        // workaround
-        reinterpret_cast<u32*>(&mActExParamActList)[0] = mActExParam.mUParam[0];
-        reinterpret_cast<u32*>(&mActExParamActList)[1] = mActExParam.mUParam[1];
-        reinterpret_cast<u32*>(&mActExParamActList)[2] = mActExParam.mUParam[2];
-        reinterpret_cast<u32*>(&mActExParamActList)[3] = mActExParam.mUParam[3];
-        reinterpret_cast<f32*>(&mActExParamActList)[4] = mActExParam.mFParam[0];
-        reinterpret_cast<f32*>(&mActExParamActList)[5] = mActExParam.mFParam[1];
-        reinterpret_cast<f32*>(&mActExParamActList)[6] = mActExParam.mFParam[2];
-        reinterpret_cast<f32*>(&mActExParamActList)[7] = mActExParam.mFParam[3];
-        return &mActExParamActList;
-    }
-    u32 bank = (ActNo >> 12) & 15u;
-    u32 index = ActNo & 0xFFFF0FFFu;
-    return &mpActList[bank][index].mParam;
 }
 
 bool cpActionManager::checkPriority(nAction::ACT_PRIO prio, cHitInfoAfter* pHitInfo, bool eqFaild) {
@@ -352,16 +266,128 @@ bool cpActionManager::checkPriority(nAction::ACT_PRIO prio, cHitInfoAfter* pHitI
     return true;
 }
 
+const cActNetParam* cpActionManager::getActNetParam(u32 ActNo) {
+    if (ActNo != 0xFFFFFFFFu) {
+        if (mpActList[(ActNo >> 12) & 15u] != nullptr) {
+            return &mpActList[(ActNo >> 12) & 15u][ActNo & 0xFFFF0FFFu].mNetParam;
+        }
+    }
+    return nullptr;
+}
+
+void cpActionManager::setAction(u32 ActNo, bool replace_act_param, u32 uparam0, u32 uparam1, u32 uparam2, u32 uparam3, f32 fparam0, f32 fparam1, f32 fparam2, f32 fparam3) {
+    mRequestActNo = ActNo;
+    mEndAction = false;
+    mIsSetAction = true;
+    mActExParam.mReplaceActParam = replace_act_param;
+    mActExParam.mUParam[0] = uparam0;
+    mActExParam.mUParam[1] = uparam1;
+    mActExParam.mUParam[2] = uparam2;
+    mActExParam.mUParam[3] = uparam3;
+    mActExParam.mFParam[0] = fparam0;
+    mActExParam.mFParam[1] = fparam1;
+    mActExParam.mFParam[2] = fparam2;
+    mActExParam.mFParam[3] = fparam3;
+    if (mpModel->isMaster() || !isCommuAction(mRequestActNo)) {
+        callPreInit(mRequestActNo);
+    }
+    if (!mpModel->isMaster() && mpModel->getActionRequestPtr() != nullptr) {
+        if (mpModel->getActionRequestPtr()->checkNoSendFlag()) {
+            callPreInit(mRequestActNo);
+        }
+    }
+}
+
+cAction* cpActionManager::getAction() {
+    return mpAction;
+}
+
+u32 cpActionManager::getActionNo() {
+    return mActNo;
+}
+
+u32 cpActionManager::getActionNoOld() {
+    return mActNoOld;
+}
+
+const cActParam* cpActionManager::getActParam() {
+    if (mActNo != 0xFFFFFFFFu) {
+        if (mActExParam.mReplaceActParam) {
+            mActExParamActList.mParam0 = mActExParam.mUParam[0];
+            mActExParamActList.mParam1 = mActExParam.mUParam[1];
+            mActExParamActList.mParam2 = mActExParam.mUParam[2];
+            mActExParamActList.mParam3 = mActExParam.mUParam[3];
+            mActExParamActList.mParam4 = mActExParam.mFParam[0];
+            mActExParamActList.mParam5 = mActExParam.mFParam[1];
+            mActExParamActList.mParam6 = mActExParam.mFParam[2];
+            mActExParamActList.mParam7 = mActExParam.mFParam[3];
+            return &mActExParamActList;
+        } else {
+            return &mpActList[(mActNo >> 12) & 15u][mActNo & 0xFFFF0FFFu].mParam;
+        }
+    } else {
+        return nullptr;
+    }
+}
+
+const cActParam* cpActionManager::getActParam(u32 ActNo) {
+    if (ActNo == 0xFFFFFFFFu) {
+        return nullptr;
+    }
+    if (mActExParam.mReplaceActParam) {
+        // workaround
+        reinterpret_cast<u32*>(&mActExParamActList)[0] = mActExParam.mUParam[0];
+        reinterpret_cast<u32*>(&mActExParamActList)[1] = mActExParam.mUParam[1];
+        reinterpret_cast<u32*>(&mActExParamActList)[2] = mActExParam.mUParam[2];
+        reinterpret_cast<u32*>(&mActExParamActList)[3] = mActExParam.mUParam[3];
+        reinterpret_cast<f32*>(&mActExParamActList)[4] = mActExParam.mFParam[0];
+        reinterpret_cast<f32*>(&mActExParamActList)[5] = mActExParam.mFParam[1];
+        reinterpret_cast<f32*>(&mActExParamActList)[6] = mActExParam.mFParam[2];
+        reinterpret_cast<f32*>(&mActExParamActList)[7] = mActExParam.mFParam[3];
+        return &mActExParamActList;
+    }
+    u32 bank = (ActNo >> 12) & 15u;
+    u32 index = ActNo & 0xFFFF0FFFu;
+    return &mpActList[bank][index].mParam;
+}
+
 __attribute__((weak)) void cpActionManager::endActionNoSend() {
     DDON_STUB("cpActionManager::endActionNoSend")
     /* stub */
 }
 
-inline cpActionManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+u32 cpActionManager::getActionNo_PreInit() const {
+    return mActNo_PreInit;
+}
 
-cpActionManager::MyDTI cpActionManager::DTI("cpActionManager", &::cpComponent::DTI, 568ul, 0u, 0u);
+const cActParam* cpActionManager::getActParam_PreInit() {
+    u32 ActNo = mActNo_PreInit;
+    if (ActNo == 0xFFFFFFFFu) {
+        return nullptr;
+    }
+    if (mActExParam.mReplaceActParam) {
+        // workaround
+        reinterpret_cast<u32*>(&mActExParamActList)[0] = mActExParam.mUParam[0];
+        reinterpret_cast<u32*>(&mActExParamActList)[1] = mActExParam.mUParam[1];
+        reinterpret_cast<u32*>(&mActExParamActList)[2] = mActExParam.mUParam[2];
+        reinterpret_cast<u32*>(&mActExParamActList)[3] = mActExParam.mUParam[3];
+        reinterpret_cast<f32*>(&mActExParamActList)[4] = mActExParam.mFParam[0];
+        reinterpret_cast<f32*>(&mActExParamActList)[5] = mActExParam.mFParam[1];
+        reinterpret_cast<f32*>(&mActExParamActList)[6] = mActExParam.mFParam[2];
+        reinterpret_cast<f32*>(&mActExParamActList)[7] = mActExParam.mFParam[3];
+        return &mActExParamActList;
+    }
+    u32 bank = (ActNo >> 12) & 15u;
+    u32 index = ActNo & 0xFFFF0FFFu;
+    return &mpActList[bank][index].mParam;
+}
 
-MtObject* cpActionManager::MyDTI::newInstance() const {
-    return new (16u) cpActionManager;
+const MtDTI& cpActionManager::getDTI() const {
+    return cpActionManager::DTI;
+}
+
+void cpActionManager::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

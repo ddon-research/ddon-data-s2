@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::VertexBuffer::getDTI() const {
-    return nDraw::VertexBuffer::DTI;
+inline nDraw::VertexBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::VertexBuffer::MyDTI nDraw::VertexBuffer::DTI("nDraw::VertexBuffer", &::nDraw::Buffer::DTI, 56ul, 0u, 0u);
+
+MtObject* nDraw::VertexBuffer::MyDTI::newInstance() const {
+    return new (16u) nDraw::VertexBuffer(0u, nDraw::USAGE_DEFAULT, nullptr);
 }
 
 void* nDraw::VertexBuffer::operator new(size_t sz, u32 align) {
@@ -28,12 +32,6 @@ nDraw::VertexBuffer::VertexBuffer(u32 size, nDraw::USAGE_TYPE usage, const void*
         return;
     }
     ::memcpy(t0, pinitvalues, size);
-}
-
-void nDraw::VertexBuffer::suspend() {
-}
-
-void nDraw::VertexBuffer::resume() {
 }
 
 void* nDraw::VertexBuffer::map(nDraw::MAP_TYPE type) {
@@ -51,11 +49,13 @@ nDraw::VertexBuffer::~VertexBuffer() {
     mpVertexBuffer = nullptr;
 }
 
-inline nDraw::VertexBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void nDraw::VertexBuffer::suspend() {
+}
 
-nDraw::VertexBuffer::MyDTI nDraw::VertexBuffer::DTI("nDraw::VertexBuffer", &::nDraw::Buffer::DTI, 56ul, 0u, 0u);
+void nDraw::VertexBuffer::resume() {
+}
 
-MtObject* nDraw::VertexBuffer::MyDTI::newInstance() const {
-    return new (16u) nDraw::VertexBuffer(0u, nDraw::USAGE_DEFAULT, nullptr);
+const MtDTI& nDraw::VertexBuffer::getDTI() const {
+    return nDraw::VertexBuffer::DTI;
 }
 

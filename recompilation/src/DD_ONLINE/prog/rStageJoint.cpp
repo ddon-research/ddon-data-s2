@@ -23,249 +23,96 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rStageJoint::getDTI() const {
-    return rStageJoint::DTI;
+MtObject* rStageJoint::Info::MyDTI::newInstance() const {
+    return new (16u) rStageJoint::Info;
 }
 
-rStageJoint::~rStageJoint() {
-    destruct();
-}
-
-MT_CTSTR rStageJoint::getExt() const {
-    return "sja";
-}
-
-bool rStageJoint::load(MtStream& in) {
-    MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
-    if (r.readU32() != 0x616a73u) {
-        return false;
-    }
-    u32 ver = r.readU32();
-    if (ver != DATA_VERSION) {
-        return false;
-    }
-    mParam.load(r);
-    const u32 nArrayInfo = r.readU32();
-    void* pArrayInfo = nullptr;
-    if (nArrayInfo != 0) {
-        pArrayInfo = getAllocator()->memAlloc(sizeof(Info) * nArrayInfo, 16u);
-        for (u32 i = 0; i < nArrayInfo; i++) {
-            Info* pInfo = new (static_cast<Info*>(pArrayInfo) + i) Info();
-            pInfo->load(r);
-        }
-    }
-    mPersistentInfo.load(r);
-    mpArrayInfo = static_cast<Info*>(pArrayInfo);
-    mArrayInfoNum = nArrayInfo;
-    return true;
-}
-
-rStageJoint::Info* rStageJoint::getInfo(u32 index) const {
-    if (index < getInfoNum()) {
-        return &mpArrayInfo[index];
+u64 rStageJoint::Info::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) const {
+    if (static_cast<unsigned int>(type) <= 2) {
+        return mZoneUnitCtrl[type].getResId();
     } else {
-        return nullptr;
+        return 0;
     }
 }
 
-u32 rStageJoint::getInfoNum() const {
-    return mArrayInfoNum;
-}
-
-MtObject* rStageJoint::MyDTI::newInstance() const {
-    return new (16u) rStageJoint();
-}
-
-const MtDTI& rStageJoint::Param::getDTI() const {
-    return rStageJoint::Param::DTI;
-}
-
-rStageJoint::Param::~Param() {
-    if (mpArea != nullptr) {
-        for (u32 i = 0; i < mAreaNumZ; i++) {
-            getAllocator()->memFree(mpArea[i]);
-        }
-        getAllocator()->memFree(mpArea);
-    }
-    mpArea = nullptr;
-    mAreaNumX = 0;
-    mAreaNumZ = 0;
-}
-
-void rStageJoint::Param::createProperty(MtPropertyList& s) {
-    s << MtProperty(this, "mStartX", &mStartX, 0, 0);
-    s << MtProperty(this, "mStartZ", &mStartZ, 0, 0);
-    s << MtProperty(this, "mDeltaX", &mDeltaX, 0, 0);
-    s << MtProperty(this, "mDeltaZ", &mDeltaZ, 0, 0);
-    s << MtProperty(this, MtProperty::TYPE_U32, "mAreaNumX", reinterpret_cast<MT_MFUNC>(&Param::getAreaNumX), reinterpret_cast<MT_MFUNC>(&Param::setAreaNumX), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
-    s << MtProperty(this, MtProperty::TYPE_U32, "mAreaNumZ", reinterpret_cast<MT_MFUNC>(&Param::getAreaNumZ), reinterpret_cast<MT_MFUNC>(&Param::setAreaNumZ), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
-    s << MtProperty(this, MtProperty::TYPE_S8, "mpArea",
-                    reinterpret_cast<MT_MFUNC>(static_cast<s8 (Param::*)(u32) const>(&Param::getAreaData)),
-                    reinterpret_cast<MT_MFUNC>(static_cast<void (Param::*)(s8, u32)>(&Param::setAreaData)), MtProperty::ATTR_DYNAMIC | MtProperty::ATTR_ARRAY,
-                    reinterpret_cast<MT_MFUNC>(&Param::getAreaNum), reinterpret_cast<MT_MFUNC>(&Param::setAreaNum));
-}
-
-MtUI* rStageJoint::Param::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-bool rStageJoint::Param::load(MtDataReader& r) {
-    u32 oldNumZ = mAreaNumZ;
-    nDDOIO::readData(r, mStartX);
-    nDDOIO::readData(r, mStartZ);
-    nDDOIO::readData(r, mDeltaX);
-    nDDOIO::readData(r, mDeltaZ);
-    nDDOIO::readData(r, mAreaNumX);
-    nDDOIO::readData(r, mAreaNumZ);
-    // workaround
-    u32 grid_size = mAreaNumX * mAreaNumX;
-    if (grid_size != 0) {
-        if (mpArea != nullptr) {
-            for (u32 i = 0; i < oldNumZ; i++) {
-                getAllocator()->memFree(mpArea[i]);
-            }
-            getAllocator()->memFree(mpArea);
-        }
-        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * mAreaNumZ, 16u));
-        for (u32 i = 0; i < mAreaNumZ; i++) {
-            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(sizeof(s8) * mAreaNumX, 16u));
-            memset(mpArea[i], -1, mAreaNumX);
-        }
-        for (u32 i = 0; i < mAreaNumZ; i++) {
-            for (u32 j = 0; j < mAreaNumX; j++) {
-                s8& t1 = mpArea[i][j];
-                // workaround
-                t1 = static_cast<s8>(r.readU8());
-            }
-        }
-    } else {
-        mpArea = nullptr;
-    }
-    return true;
-}
-
-void rStageJoint::Param::clear() {
-    mStartX = 0.0f;
-    mStartZ = 0.0f;
-    mDeltaX = 100.0f;
-    mDeltaZ = 100.0f;
-    mAreaNumX = 1;
-    mAreaNumZ = 1;
-    if (mpArea != nullptr) {
-        for (u32 i = 0; i < mAreaNumZ; i++) {
-            getAllocator()->memFree(mpArea[i]);
-        }
-        getAllocator()->memFree(mpArea);
-    }
-    u32 size = mAreaNumX * mAreaNumZ;
-    if (size != 0) {
-        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * mAreaNumZ, 16u));
-        for (u32 i = 0; i < mAreaNumZ; i++) {
-            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(sizeof(s8) * mAreaNumX, 16u));
-            memset(mpArea[i], -1, mAreaNumX);
-        }
-    } else {
-        mpArea = nullptr;
-    }
-}
-
-void rStageJoint::Param::setAreaNumX(u32 numX) {
-    if (mAreaNumX == numX) {
-        return;
-    }
-    s8** oldArea = mpArea;
-    if (numX != 0) {
-        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * mAreaNumZ, 16));
-        for (u32 i = 0; i < mAreaNumZ; i++) {
-            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(numX, 16));
-            memset(mpArea[i], 0xff, numX);
-        }
-        for (u32 i = 0; i < mAreaNumZ; i++) {
-            for (u32 j = 0; j < mAreaNumX && j < numX; j++) {
-                mpArea[i][j] = oldArea[i][j];
-            }
+bool rStageJoint::Info::hasInfo() const {
+    for (u32 scrSbcIdx = 0; scrSbcIdx < 3; scrSbcIdx++) {
+        if (mScrSbc[scrSbcIdx][0] != '\0') {
+            return true;
         }
     }
-    if (oldArea != nullptr) {
-        for (u32 i = 0; i < mAreaNumZ; i++) {
-            getAllocator()->memFree(oldArea[i]);
-        }
-        getAllocator()->memFree(oldArea);
-    }
-    mAreaNumX = numX;
-}
-
-static auto ddon_emit_0x01ab3180 __attribute__((used)) = &rStageJoint::Param::getAreaNumX;
-
-void rStageJoint::Param::setAreaNumZ(u32 numZ) {
-    if (mAreaNumZ == numZ) {
-        return;
-    }
-    s8** oldArea = mpArea;
-    if (numZ != 0) {
-        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * numZ, 16));
-        for (u32 i = 0; i < numZ; i++) {
-            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(mAreaNumX, 16));
-            memset(mpArea[i], 0xff, mAreaNumX);
-        }
-        for (u32 i = 0; i < mAreaNumZ && i < numZ; i++) {
-            for (u32 j = 0; j < mAreaNumX; j++) {
-                mpArea[i][j] = oldArea[i][j];
-            }
+    for (u32 effSbcIdx = 0; effSbcIdx < 3; effSbcIdx++) {
+        if (mEffSbc[effSbcIdx][0] != '\0') {
+            return true;
         }
     }
-    if (oldArea != nullptr) {
-        for (u32 i = 0; i < mAreaNumZ; i++) {
-            getAllocator()->memFree(oldArea[i]);
+    if (mModel[0] != '\0') {
+        return true;
+    }
+    if (mLight[0] != '\0') {
+        return true;
+    }
+    if (mNaviMesh[0] != '\0') {
+        return true;
+    }
+    if (mPlantTree[0] != '\0') {
+        return true;
+    }
+    if (mEpv[0] != '\0') {
+        return true;
+    }
+    if (mSndInfo[0] != '\0') {
+        return true;
+    }
+    if (getEfcColorZone() != 0) {
+        return true;
+    }
+    if (getEfcCtrlZone() != 0) {
+        return true;
+    }
+    if (getIndoorZoneScr() != 0) {
+        return true;
+    }
+    if (getIndoorZoneEfc() != 0) {
+        return true;
+    }
+    if (getLightAndFogZone() != 0) {
+        return true;
+    }
+    if (getZoneStatus() != 0) {
+        return true;
+    }
+    for (u32 zoneTypeIdx = 0; zoneTypeIdx < 3; zoneTypeIdx++) {
+        if (getZoneUnitCtrl(static_cast<ZONE_UNIT_CTRL_TYPE>(zoneTypeIdx)) != 0) {
+            return true;
         }
-        getAllocator()->memFree(oldArea);
     }
-    mAreaNumZ = numZ;
+    return false;
 }
 
-static auto ddon_emit_0x01ab3190 __attribute__((used)) = &rStageJoint::Param::getAreaNumZ;
+static auto ddon_emit_0x01ab30b0 __attribute__((used)) = &rStageJoint::Info::getScrSbcNameNum;
 
-void rStageJoint::Param::setAreaData(s8 val, u32 idx) {
-    if (mpArea == nullptr) {
-        return;
-    }
-    if ((idx / mAreaNumX) < mAreaNumZ) {
-        mpArea[idx / mAreaNumX][idx % mAreaNumX] = val;
-    }
+MT_CTSTR rStageJoint::Info::getScrSbcName(u32 idx) const {
+    return &mScrSbc[idx][0];
 }
 
-s8 rStageJoint::Param::getAreaData(u32 idx) const {
-    if (mpArea != nullptr) {
-        if ((idx / mAreaNumX) < mAreaNumZ) {
-            return mpArea[idx / mAreaNumX][idx % mAreaNumX];
-        }
-    }
-    return -1;
+static auto ddon_emit_0x01ab30d0 __attribute__((used)) = &rStageJoint::Info::getEffSbcNameNum;
+
+MT_CTSTR rStageJoint::Info::getEffSbcName(u32 idx) const {
+    return &mEffSbc[idx][0];
 }
 
-s8 rStageJoint::Param::getAreaData(u32 z, u32 x) const {
-    if (mpArea != nullptr) {
-        if (z < mAreaNumZ) {
-            if (x < mAreaNumX) {
-                return mpArea[z][x];
-            }
-        }
-    }
-    return -1;
-}
+static auto ddon_emit_0x01ab30f0 __attribute__((used)) = &rStageJoint::Info::getModelName;
 
-void rStageJoint::Param::setAreaNum(u32) {
-}
+static auto ddon_emit_0x01ab3100 __attribute__((used)) = &rStageJoint::Info::getLightName;
 
-static auto ddon_emit_0x01ab31a0 __attribute__((used)) = &rStageJoint::Param::getAreaNum;
+static auto ddon_emit_0x01ab3110 __attribute__((used)) = &rStageJoint::Info::getNaviMeshName;
 
-MtObject* rStageJoint::Param::MyDTI::newInstance() const {
-    return new (16u) rStageJoint::Param;
-}
+static auto ddon_emit_0x01ab3120 __attribute__((used)) = &rStageJoint::Info::getPlantTreeName;
 
-const MtDTI& rStageJoint::Info::getDTI() const {
-    return rStageJoint::Info::DTI;
-}
+static auto ddon_emit_0x01ab3130 __attribute__((used)) = &rStageJoint::Info::getEpvName;
+
+static auto ddon_emit_0x01ab3140 __attribute__((used)) = &rStageJoint::Info::getSndInfoName;
 
 void rStageJoint::Info::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mModel", reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::getModelName), reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::setModelName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -283,6 +130,44 @@ void rStageJoint::Info::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mSndInfo", reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::getSndInfoName), reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::setSndInfoName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mVersion", &mVersion, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+}
+
+void rStageJoint::Info::setModelName(const MtString& name) {
+    snprintf(&mModel[0], 64ul, "%s", name.ptr());
+}
+
+void rStageJoint::Info::setScrSbcName(const MtString& name, u32 idx) {
+    snprintf(&mScrSbc[idx][0], 64ul, "%s", name.ptr());
+}
+
+void rStageJoint::Info::setScrSbcNameNum(u32) {
+}
+
+void rStageJoint::Info::setEffSbcName(const MtString& name, u32 idx) {
+    snprintf(&mEffSbc[idx][0], 64ul, "%s", name.ptr());
+}
+
+void rStageJoint::Info::setEffSbcNameNum(u32) {
+}
+
+void rStageJoint::Info::setLightName(const MtString& name) {
+    snprintf(&mLight[0], 64ul, "%s", name.ptr());
+}
+
+void rStageJoint::Info::setNaviMeshName(const MtString& name) {
+    snprintf(&mNaviMesh[0], 64ul, "%s", name.ptr());
+}
+
+void rStageJoint::Info::setPlantTreeName(const MtString& name) {
+    snprintf(&mPlantTree[0], 64ul, "%s", name.ptr());
+}
+
+void rStageJoint::Info::setEpvName(const MtString& name) {
+    snprintf(&mEpv[0], 64ul, "%s", name.ptr());
+}
+
+void rStageJoint::Info::setSndInfoName(const MtString& name) {
+    snprintf(&mSndInfo[0], 64ul, "%s", name.ptr());
 }
 
 MtUI* rStageJoint::Info::createUI(MtProperty& prop) {
@@ -323,137 +208,248 @@ bool rStageJoint::Info::load(MtDataReader& r) {
     return true;
 }
 
-void rStageJoint::Info::setModelName(const MtString& name) {
-    snprintf(&mModel[0], 64ul, "%s", name.ptr());
+MtObject* rStageJoint::Param::MyDTI::newInstance() const {
+    return new (16u) rStageJoint::Param;
 }
 
-static auto ddon_emit_0x01ab30f0 __attribute__((used)) = &rStageJoint::Info::getModelName;
-
-void rStageJoint::Info::setScrSbcName(const MtString& name, u32 idx) {
-    snprintf(&mScrSbc[idx][0], 64ul, "%s", name.ptr());
-}
-
-MT_CTSTR rStageJoint::Info::getScrSbcName(u32 idx) const {
-    return &mScrSbc[idx][0];
-}
-
-void rStageJoint::Info::setScrSbcNameNum(u32) {
-}
-
-static auto ddon_emit_0x01ab30b0 __attribute__((used)) = &rStageJoint::Info::getScrSbcNameNum;
-
-void rStageJoint::Info::setEffSbcName(const MtString& name, u32 idx) {
-    snprintf(&mEffSbc[idx][0], 64ul, "%s", name.ptr());
-}
-
-MT_CTSTR rStageJoint::Info::getEffSbcName(u32 idx) const {
-    return &mEffSbc[idx][0];
-}
-
-void rStageJoint::Info::setEffSbcNameNum(u32) {
-}
-
-static auto ddon_emit_0x01ab30d0 __attribute__((used)) = &rStageJoint::Info::getEffSbcNameNum;
-
-void rStageJoint::Info::setLightName(const MtString& name) {
-    snprintf(&mLight[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab3100 __attribute__((used)) = &rStageJoint::Info::getLightName;
-
-void rStageJoint::Info::setNaviMeshName(const MtString& name) {
-    snprintf(&mNaviMesh[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab3110 __attribute__((used)) = &rStageJoint::Info::getNaviMeshName;
-
-void rStageJoint::Info::setPlantTreeName(const MtString& name) {
-    snprintf(&mPlantTree[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab3120 __attribute__((used)) = &rStageJoint::Info::getPlantTreeName;
-
-void rStageJoint::Info::setEpvName(const MtString& name) {
-    snprintf(&mEpv[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab3130 __attribute__((used)) = &rStageJoint::Info::getEpvName;
-
-void rStageJoint::Info::setSndInfoName(const MtString& name) {
-    snprintf(&mSndInfo[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab3140 __attribute__((used)) = &rStageJoint::Info::getSndInfoName;
-
-u64 rStageJoint::Info::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) const {
-    if (static_cast<unsigned int>(type) <= 2) {
-        return mZoneUnitCtrl[type].getResId();
+void rStageJoint::Param::clear() {
+    mStartX = 0.0f;
+    mStartZ = 0.0f;
+    mDeltaX = 100.0f;
+    mDeltaZ = 100.0f;
+    mAreaNumX = 1;
+    mAreaNumZ = 1;
+    if (mpArea != nullptr) {
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            getAllocator()->memFree(mpArea[i]);
+        }
+        getAllocator()->memFree(mpArea);
+    }
+    u32 size = mAreaNumX * mAreaNumZ;
+    if (size != 0) {
+        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * mAreaNumZ, 16u));
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(sizeof(s8) * mAreaNumX, 16u));
+            memset(mpArea[i], -1, mAreaNumX);
+        }
     } else {
-        return 0;
+        mpArea = nullptr;
     }
 }
 
-bool rStageJoint::Info::hasInfo() const {
-    // Approximate from the ELF
-    const char* v0_1 = &mScrSbc[0][0];
-    unsigned int i0_2 = 0;
-    bool b1_0;
-    for (;;) {
-        if ((*v0_1) != 0) {
-            b1_0 = true;
-            return b1_0;
-        } else {
-            if ((i0_2 + 1u) <= 2u) {
-                v0_1 += 64;
-                i0_2 += 1u;
-            } else {
-                b1_0 = true;
-                break;
-            }
+rStageJoint::Param::~Param() {
+    if (mpArea != nullptr) {
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            getAllocator()->memFree(mpArea[i]);
         }
+        getAllocator()->memFree(mpArea);
     }
-    const char* v2_1 = &mEffSbc[0][0];
-    for (unsigned int i2_2 = 0; i2_2 <= 2u; v2_1 += 64, i2_2 += 1u) {
-        if ((*v2_1) != 0) {
-            return b1_0;
-        }
-    }
-    if (mModel[0] == 0) {
-        if (mLight[0] == 0) {
-            if (mNaviMesh[0] == 0) {
-                if (mPlantTree[0] == 0) {
-                    if (mEpv[0] == 0) {
-                        if (mSndInfo[0] == 0) {
-                            if (mEfcColorZone.mId == 0) {
-                                if (mEfcCtrlZone.mId == 0) {
-                                    if (mIndoorZoneScr.mId == 0) {
-                                        if (mIndoorZoneEfc.mId == 0) {
-                                            if (mLightAndFogZone.mId == 0) {
-                                                if (mZoneStatus.mId == 0) {
-                                                    unsigned int i4_1 = 0;
-                                                    for (const cResPathEx* p4_3 = &mZoneUnitCtrl[0]; i4_1 <= 2u; i4_1 += 1u, p4_3 += 1) {
-                                                        if (p4_3->mId != 0) {
-                                                            return b1_0;
-                                                        }
-                                                    }
-                                                    b1_0 = false;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return b1_0;
+    mpArea = nullptr;
+    mAreaNumX = 0;
+    mAreaNumZ = 0;
 }
 
-MtObject* rStageJoint::Info::MyDTI::newInstance() const {
-    return new (16u) rStageJoint::Info;
+void rStageJoint::Param::createProperty(MtPropertyList& s) {
+    s << MtProperty(this, "mStartX", &mStartX, 0, 0);
+    s << MtProperty(this, "mStartZ", &mStartZ, 0, 0);
+    s << MtProperty(this, "mDeltaX", &mDeltaX, 0, 0);
+    s << MtProperty(this, "mDeltaZ", &mDeltaZ, 0, 0);
+    s << MtProperty(this, MtProperty::TYPE_U32, "mAreaNumX", reinterpret_cast<MT_MFUNC>(&Param::getAreaNumX), reinterpret_cast<MT_MFUNC>(&Param::setAreaNumX), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_U32, "mAreaNumZ", reinterpret_cast<MT_MFUNC>(&Param::getAreaNumZ), reinterpret_cast<MT_MFUNC>(&Param::setAreaNumZ), MtProperty::ATTR_DYNAMIC, nullptr, nullptr);
+    s << MtProperty(this, MtProperty::TYPE_S8, "mpArea",
+                    reinterpret_cast<MT_MFUNC>(static_cast<s8 (Param::*)(u32) const>(&Param::getAreaData)),
+                    reinterpret_cast<MT_MFUNC>(static_cast<void (Param::*)(s8, u32)>(&Param::setAreaData)), MtProperty::ATTR_DYNAMIC | MtProperty::ATTR_ARRAY,
+                    reinterpret_cast<MT_MFUNC>(&Param::getAreaNum), reinterpret_cast<MT_MFUNC>(&Param::setAreaNum));
+}
+
+static auto ddon_emit_0x01ab3180 __attribute__((used)) = &rStageJoint::Param::getAreaNumX;
+
+void rStageJoint::Param::setAreaNumX(u32 numX) {
+    if (mAreaNumX == numX) {
+        return;
+    }
+    s8** oldArea = mpArea;
+    if (numX != 0) {
+        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * mAreaNumZ, 16));
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(numX, 16));
+            memset(mpArea[i], 0xff, numX);
+        }
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            for (u32 j = 0; j < mAreaNumX && j < numX; j++) {
+                mpArea[i][j] = oldArea[i][j];
+            }
+        }
+    }
+    if (oldArea != nullptr) {
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            getAllocator()->memFree(oldArea[i]);
+        }
+        getAllocator()->memFree(oldArea);
+    }
+    mAreaNumX = numX;
+}
+
+static auto ddon_emit_0x01ab3190 __attribute__((used)) = &rStageJoint::Param::getAreaNumZ;
+
+void rStageJoint::Param::setAreaNumZ(u32 numZ) {
+    if (mAreaNumZ == numZ) {
+        return;
+    }
+    s8** oldArea = mpArea;
+    if (numZ != 0) {
+        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * numZ, 16));
+        for (u32 i = 0; i < numZ; i++) {
+            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(mAreaNumX, 16));
+            memset(mpArea[i], 0xff, mAreaNumX);
+        }
+        for (u32 i = 0; i < mAreaNumZ && i < numZ; i++) {
+            for (u32 j = 0; j < mAreaNumX; j++) {
+                mpArea[i][j] = oldArea[i][j];
+            }
+        }
+    }
+    if (oldArea != nullptr) {
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            getAllocator()->memFree(oldArea[i]);
+        }
+        getAllocator()->memFree(oldArea);
+    }
+    mAreaNumZ = numZ;
+}
+
+s8 rStageJoint::Param::getAreaData(u32 idx) const {
+    if (mpArea != nullptr) {
+        if ((idx / mAreaNumX) < mAreaNumZ) {
+            return mpArea[idx / mAreaNumX][idx % mAreaNumX];
+        }
+    }
+    return -1;
+}
+
+void rStageJoint::Param::setAreaData(s8 val, u32 idx) {
+    if (mpArea == nullptr) {
+        return;
+    }
+    if ((idx / mAreaNumX) < mAreaNumZ) {
+        mpArea[idx / mAreaNumX][idx % mAreaNumX] = val;
+    }
+}
+
+static auto ddon_emit_0x01ab31a0 __attribute__((used)) = &rStageJoint::Param::getAreaNum;
+
+void rStageJoint::Param::setAreaNum(u32) {
+}
+
+MtUI* rStageJoint::Param::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+s8 rStageJoint::Param::getAreaData(u32 z, u32 x) const {
+    if (mpArea != nullptr) {
+        if (z < mAreaNumZ) {
+            if (x < mAreaNumX) {
+                return mpArea[z][x];
+            }
+        }
+    }
+    return -1;
+}
+
+bool rStageJoint::Param::load(MtDataReader& r) {
+    u32 oldNumZ = mAreaNumZ;
+    nDDOIO::readData(r, mStartX);
+    nDDOIO::readData(r, mStartZ);
+    nDDOIO::readData(r, mDeltaX);
+    nDDOIO::readData(r, mDeltaZ);
+    nDDOIO::readData(r, mAreaNumX);
+    nDDOIO::readData(r, mAreaNumZ);
+    // workaround
+    u32 grid_size = mAreaNumX * mAreaNumX;
+    if (grid_size != 0) {
+        if (mpArea != nullptr) {
+            for (u32 i = 0; i < oldNumZ; i++) {
+                getAllocator()->memFree(mpArea[i]);
+            }
+            getAllocator()->memFree(mpArea);
+        }
+        mpArea = static_cast<s8**>(getAllocator()->memAlloc(sizeof(s8*) * mAreaNumZ, 16u));
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            mpArea[i] = static_cast<s8*>(getAllocator()->memAlloc(sizeof(s8) * mAreaNumX, 16u));
+            memset(mpArea[i], -1, mAreaNumX);
+        }
+        for (u32 i = 0; i < mAreaNumZ; i++) {
+            for (u32 j = 0; j < mAreaNumX; j++) {
+                s8& t1 = mpArea[i][j];
+                // workaround
+                t1 = static_cast<s8>(r.readU8());
+            }
+        }
+    } else {
+        mpArea = nullptr;
+    }
+    return true;
+}
+
+MtObject* rStageJoint::MyDTI::newInstance() const {
+    return new (16u) rStageJoint();
+}
+
+rStageJoint::~rStageJoint() {
+    destruct();
+}
+
+bool rStageJoint::load(MtStream& in) {
+    MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
+    if (r.readU32() != 0x616a73u) {
+        return false;
+    }
+    u32 ver = r.readU32();
+    if (ver != DATA_VERSION) {
+        return false;
+    }
+    mParam.load(r);
+    const u32 nArrayInfo = r.readU32();
+    void* pArrayInfo = nullptr;
+    if (nArrayInfo != 0) {
+        pArrayInfo = getAllocator()->memAlloc(sizeof(Info) * nArrayInfo, 16u);
+        for (u32 i = 0; i < nArrayInfo; i++) {
+            Info* pInfo = new (static_cast<Info*>(pArrayInfo) + i) Info();
+            pInfo->load(r);
+        }
+    }
+    mPersistentInfo.load(r);
+    mpArrayInfo = static_cast<Info*>(pArrayInfo);
+    mArrayInfoNum = nArrayInfo;
+    return true;
+}
+
+const MtDTI& rStageJoint::getDTI() const {
+    return rStageJoint::DTI;
+}
+
+MT_CTSTR rStageJoint::getExt() const {
+    return "sja";
+}
+
+rStageJoint::Info* rStageJoint::getInfo(u32 index) const {
+    if (index < getInfoNum()) {
+        return &mpArrayInfo[index];
+    } else {
+        return nullptr;
+    }
+}
+
+u32 rStageJoint::getInfoNum() const {
+    return mArrayInfoNum;
+}
+
+const MtDTI& rStageJoint::Info::getDTI() const {
+    return rStageJoint::Info::DTI;
+}
+
+const MtDTI& rStageJoint::Param::getDTI() const {
+    return rStageJoint::Param::DTI;
 }
 
 inline rStageJoint::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

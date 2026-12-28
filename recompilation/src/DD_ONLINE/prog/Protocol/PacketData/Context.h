@@ -1024,6 +1024,9 @@ inline void* CDataContextBase::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataContextBase::DTI)->memAlloc(sz, align, ::CDataContextBase::DTI.::MtDTI::getID());
 }
 
+inline CDataContextEquipData::CDataContextEquipData() : m_usItemID(0u), m_ucColorNo(0u), m_unQualityParam(0u), m_CrestDataList(0) {
+}
+
 inline CDataContextPlayerInfo::CDataContextPlayerInfo() : m_ucJob(0), m_fHP(0.0f), m_fMaxHP(0.0f), m_fWhiteHP(0.0f), m_fStamina(0.0f), m_fMaxStamina(0.0f), m_fWeight(0.0f), m_usLv(0), m_ullExp(0), m_unAtk(0), m_unDef(0), m_unMAtk(0), m_unMDef(0), m_unStrength(0), m_unDownPower(0), m_unShakePower(0), m_unStanPower(0), m_unConstitution(0), m_unGuts(0), m_ullJobPoint(0), m_unGainHp(0), m_unGainStamina(0), m_unGainAttack(0), m_unGainDefense(0), m_unGainMagicAttack(0), m_unGainMagicDefense(0), m_unActNo(0), m_ucRevivePoint(0), m_ucCustomSkillGroup(0), m_JobList(), m_ChargeEffectList(), m_OcdActiveList(), m_CliffPos(), m_CliffNormal(), m_CliffStartPos(), m_CliffStartOldPos(), m_ucCatchType(0), m_ucCatchJointNo(0), m_unCatchTargetUID(0), m_usCustomWork(0) {
 }
 

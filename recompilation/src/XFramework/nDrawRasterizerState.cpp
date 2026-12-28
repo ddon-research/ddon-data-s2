@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nDraw::RasterizerState::getDTI() const {
-    return nDraw::RasterizerState::DTI;
+inline nDraw::RasterizerState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::RasterizerState::MyDTI nDraw::RasterizerState::DTI("nDraw::RasterizerState", &::nDraw::Resource::DTI, 104ul, 0u, 0u);
+
+MtObject* nDraw::RasterizerState::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::RasterizerState(static_cast<const nDraw::RASTERIZER_DESC*>(nullptr));
 }
 
 void* nDraw::RasterizerState::operator new(size_t sz, u32 align) {
@@ -60,11 +64,7 @@ nDraw::RasterizerState::RasterizerState(const nDraw::RASTERIZER_DESC* pdesc) {
 nDraw::RasterizerState::~RasterizerState() {
 }
 
-inline nDraw::RasterizerState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nDraw::RasterizerState::MyDTI nDraw::RasterizerState::DTI("nDraw::RasterizerState", &::nDraw::Resource::DTI, 104ul, 0u, 0u);
-
-MtObject* nDraw::RasterizerState::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::RasterizerState(static_cast<const nDraw::RASTERIZER_DESC*>(nullptr));
+const MtDTI& nDraw::RasterizerState::getDTI() const {
+    return nDraw::RasterizerState::DTI;
 }
 

@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtGeomTriangle::getDTI() const {
-    return MtGeomTriangle::DTI;
+inline MtGeomTriangle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtGeomTriangle::MyDTI MtGeomTriangle::DTI("MtGeomTriangle", &::MtGeomConvex::DTI, 64ul, 0u, 0u);
+
+MtObject* MtGeomTriangle::MyDTI::newInstance() const {
+    return new (16) MtGeomTriangle;
 }
 
 void* MtGeomTriangle::operator new(size_t sz, u32 align) {
@@ -63,6 +67,15 @@ void MtGeomTriangle::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mTriangle", &mTriangle, 0u, 0u);
 }
 
+void MtGeomTriangle::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
+    const MtGeomTriangle& triG = static_cast<const MtGeomTriangle&>(input);
+    mTriangle = triG.mTriangle.transform(transform_matrix);
+}
+
+const MtDTI& MtGeomTriangle::getDTI() const {
+    return MtGeomTriangle::DTI;
+}
+
 void MtGeomTriangle::getBoundingAABB(MtAABB& aabb) const {
     mTriangle.getBoundingAABB(aabb);
 }
@@ -73,11 +86,6 @@ void MtGeomTriangle::getBoundingSphere(MtSphere& sphere) const {
 
 bool MtGeomTriangle::isDegeneracy() const {
     return static_cast<const MtTriangle&>(mTriangle).isDegeneracy();
-}
-
-void MtGeomTriangle::transform(const MtGeometry& input, const MtMatrix& transform_matrix) {
-    const MtGeomTriangle& triG = static_cast<const MtGeomTriangle&>(input);
-    mTriangle = triG.mTriangle.transform(transform_matrix);
 }
 
 void MtGeomTriangle::copy(const MtGeometry& input) {
@@ -220,13 +228,5 @@ void MtGeomTriangle::addPos(const MtVector3& pos) {
     mTriangle.p2.x = pos.x + mTriangle.p2.x;
     mTriangle.p2.y = pos.y + mTriangle.p2.y;
     mTriangle.p2.z = pos.z + mTriangle.p2.z;
-}
-
-inline MtGeomTriangle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtGeomTriangle::MyDTI MtGeomTriangle::DTI("MtGeomTriangle", &::MtGeomConvex::DTI, 64ul, 0u, 0u);
-
-MtObject* MtGeomTriangle::MyDTI::newInstance() const {
-    return new (16) MtGeomTriangle;
 }
 

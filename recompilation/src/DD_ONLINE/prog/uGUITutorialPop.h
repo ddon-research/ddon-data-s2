@@ -118,6 +118,16 @@ inline void uGUITutorialPop::evPageExit() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sTutorialGuide.h"
+
+inline void uGUITutorialPop::setGuideNo(u32 uNo) {
+    mGuideNo = uNo;
+}
+
+inline void uGUITutorialPop::updateDisp() {
+    setObjectMessage(mpObjMsg, sTutorialGuide::getInstance()->getGuideMsg(mPageNo), 0, false);
+    mPager.setNum(mPageNo);
+}
 
 inline MtAllocator* uGUITutorialPop::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUITutorialPop::DTI);

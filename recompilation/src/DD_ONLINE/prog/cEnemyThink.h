@@ -162,13 +162,52 @@ inline cEnemyThinkName::cEnemyThink::~cEnemyThink() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpEnemyThink.h"
+#include "cpPawnThink.h"
+#include "uCharacter.h"
 #include "uEnemy.h"
+#include "uHuman.h"
+
+inline uCharacter* cEnemyThinkName::cEnemyThink::castObjCharacter(MtObject* pMtObj) {
+    if (pMtObj == nullptr) {
+        return nullptr;
+    }
+    return static_cast<uCharacter*>(pMtObj->cast(uCharacter::DTI));
+}
 
 inline uEnemy* cEnemyThinkName::cEnemyThink::castObjEnemy(MtObject* pMtObj) {
     if (pMtObj == nullptr) {
         return nullptr;
     }
     return static_cast<uEnemy*>(pMtObj->cast(uEnemy::DTI));
+}
+
+inline uHuman* cEnemyThinkName::cEnemyThink::castObjHuman(MtObject* pMtObj) {
+    if (pMtObj == nullptr) {
+        return nullptr;
+    }
+    return static_cast<uHuman*>(pMtObj->cast(uHuman::DTI));
+}
+
+inline uDDOModel* cEnemyThinkName::cEnemyThink::getObjNewTarget(MtObject* pMtObj) {
+    uCharacter* p_char = castObjCharacter(pMtObj);
+    if (p_char == nullptr) {
+        return nullptr;
+    }
+    uDDOModel* p_ret = nullptr;
+    if (p_char->isEnemy()) {
+        uEnemy* p_em = static_cast<uEnemy*>(p_char);
+        cpEnemyThink* p_em_thk = p_em->mpEnemyThink;
+        if (p_em_thk != nullptr) {
+            p_ret = p_em_thk->getNewTarget();
+        }
+    } else if (p_char->isHuman()) {
+        cpPawnThink* p_pw_think = p_char->getPawnThinkPtr();
+        if (p_pw_think != nullptr) {
+            p_ret = p_pw_think->getThinkMgrNewTarget();
+        }
+    }
+    return p_ret;
 }
 
 inline void* cEnemyThinkName::cEnemyThink::operator new(size_t sz, u32 align) {

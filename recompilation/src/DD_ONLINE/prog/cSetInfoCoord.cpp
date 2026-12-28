@@ -25,8 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSetInfoCoord::getDTI() const {
-    return cSetInfoCoord::DTI;
+inline cSetInfoCoord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoCoord::MyDTI cSetInfoCoord::DTI("cSetInfoCoord", &::cSetInfo::DTI, 72ul, 0u, 0u);
+
+MtObject* cSetInfoCoord::MyDTI::newInstance() const {
+    return new (16u) cSetInfoCoord;
 }
 
 cSetInfoCoord::cSetInfoCoord() {
@@ -48,6 +52,14 @@ cSetInfoCoord::cSetInfoCoord() {
 cSetInfoCoord::~cSetInfoCoord() {
 }
 
+void cSetInfoCoord::setcSetName(const MtString& name) {
+    mName = name;
+}
+
+void cSetInfoCoord::setUnitID(s32 id) {
+    mUnitID = id;
+}
+
 void cSetInfoCoord::createProperty(MtPropertyList& s) {
     this->cSetInfo::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mName", reinterpret_cast<MT_MFUNC>(&::cSetInfoCoord::getcSetName), reinterpret_cast<MT_MFUNC>(&::cSetInfoCoord::setcSetName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
@@ -60,95 +72,11 @@ void cSetInfoCoord::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_MATRIX, "Matrix", reinterpret_cast<MT_MFUNC>(&::cSetInfoCoord::getMatrix), reinterpret_cast<MT_MFUNC>(&::cSetInfoCoord::setMatrix), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-bool cSetInfoCoord::load(MtDataReader& r) {
-    char t0[256];
-    r.readString(t0, 256u);
-    mName = t0;
-    mUnitID = r.readS32();
-    MtVector3 pos;
-    MtVector3 angle;
-    MtVector3 scale;
-    pos = r.readV3();
-    angle = r.readV3();
-    scale = r.readV3();
-    mPosition.x = pos.x;
-    mPosition.y = pos.y;
-    mPosition.z = pos.z;
-    mAngle.x = angle.x;
-    mAngle.y = angle.y;
-    mAngle.z = angle.z;
-    mScale.x = scale.x;
-    mScale.y = scale.y;
-    mScale.z = scale.z;
-    mAreaHitNo = r.readS32();
-    return true;
-}
-
-bool cSetInfoCoord::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mName);
-    nDDOIO::writeData(w, mUnitID);
-    MtVector3 pos(mPosition.x, mPosition.y, mPosition.z);
-    MtVector3 angle(mAngle.x, mAngle.y, mAngle.z);
-    MtVector3 scale(mScale.x, mScale.y, mScale.z);
-    nDDOIO::writeData(w, pos);
-    nDDOIO::writeData(w, angle);
-    nDDOIO::writeData(w, scale);
-    nDDOIO::writeData(w, mAreaHitNo);
-    return true;
-}
-
-void cSetInfoCoord::createToolProperty(MtPropertyList& s) {
-}
-
-MtUI* cSetInfoCoord::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-__attribute__((weak)) bool cSetInfoCoord::applyInfo(cUnit* pu) const {
-    DDON_STUB("cSetInfoCoord::applyInfo")
-    return {};
-}
-
-__attribute__((weak)) void cSetInfoCoord::copy(cSetInfo* p) {
-    DDON_STUB("cSetInfoCoord::copy")
-    /* stub */
-}
-
 MT_CTSTR cSetInfoCoord::getcSetName() const {
     return mName.ptr();
 }
 
-void cSetInfoCoord::setcSetName(const MtString& name) {
-    mName = name;
-}
-
 static auto ddon_emit_0x01a60bf0 __attribute__((used)) = &cSetInfoCoord::getUnitID;
-
-void cSetInfoCoord::setUnitID(s32 id) {
-    mUnitID = id;
-}
-
-void cSetInfoCoord::setPosition(const MtVector3& pos) {
-    mPosition.x = pos.x;
-    mPosition.y = pos.y;
-    mPosition.z = pos.z;
-}
-
-void cSetInfoCoord::setAngle(const MtVector3& ang) {
-    mAngle.x = ang.x;
-    mAngle.y = ang.y;
-    mAngle.z = ang.z;
-}
-
-__attribute__((weak)) MtMatrix cSetInfoCoord::getMatrix() {
-    DDON_STUB("cSetInfoCoord::getMatrix")
-    __builtin_unreachable();
-}
-
-void cSetInfoCoord::setMatrix(MtMatrix& mat) {
-    mPosition = MtVector3(mat.m[3]);
-    mAngle = mat.eulerAngleZXY();
-}
 
 MtVector3 cSetInfoCoord::getPositionForProperty() const {
     MtVector3 result;
@@ -195,11 +123,112 @@ void cSetInfoCoord::setScaleForProperty(const MtVector3& scale) {
     mScale.z = scale.z;
 }
 
-inline cSetInfoCoord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtMatrix cSetInfoCoord::getMatrix() {
+    MtMatrix mat;
+    mat.setRotateZXY(MtVector3(mAngle));
+    mat.m[3] = MtVector4(mPosition, 1.0f);
+    return mat;
+}
 
-cSetInfoCoord::MyDTI cSetInfoCoord::DTI("cSetInfoCoord", &::cSetInfo::DTI, 72ul, 0u, 0u);
+void cSetInfoCoord::setMatrix(MtMatrix& mat) {
+    mPosition = MtVector3(mat.m[3]);
+    mAngle = mat.eulerAngleZXY();
+}
 
-MtObject* cSetInfoCoord::MyDTI::newInstance() const {
-    return new (16u) cSetInfoCoord;
+void cSetInfoCoord::createToolProperty(MtPropertyList& s) {
+}
+
+bool cSetInfoCoord::load(MtDataReader& r) {
+    char t0[256];
+    r.readString(t0, 256u);
+    mName = t0;
+    mUnitID = r.readS32();
+    MtVector3 pos;
+    MtVector3 angle;
+    MtVector3 scale;
+    pos = r.readV3();
+    angle = r.readV3();
+    scale = r.readV3();
+    mPosition.x = pos.x;
+    mPosition.y = pos.y;
+    mPosition.z = pos.z;
+    mAngle.x = angle.x;
+    mAngle.y = angle.y;
+    mAngle.z = angle.z;
+    mScale.x = scale.x;
+    mScale.y = scale.y;
+    mScale.z = scale.z;
+    mAreaHitNo = r.readS32();
+    return true;
+}
+
+bool cSetInfoCoord::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mName);
+    nDDOIO::writeData(w, mUnitID);
+    MtVector3 pos(mPosition.x, mPosition.y, mPosition.z);
+    MtVector3 angle(mAngle.x, mAngle.y, mAngle.z);
+    MtVector3 scale(mScale.x, mScale.y, mScale.z);
+    nDDOIO::writeData(w, pos);
+    nDDOIO::writeData(w, angle);
+    nDDOIO::writeData(w, scale);
+    nDDOIO::writeData(w, mAreaHitNo);
+    return true;
+}
+
+MtUI* cSetInfoCoord::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool cSetInfoCoord::applyInfo(cUnit* pu) const {
+    bool isValidUnitToApplyInfo = cSetInfo::applyInfo(pu);
+    if (!isValidUnitToApplyInfo) {
+        return false;
+    }
+    if (pu->isKindOf(uControl::DTI)) {
+        uControl* pCtrl = static_cast<uControl*>(pu);
+        pCtrl->setSetPos(sWorldOffset::getInstance()->getOffsetPos(mPosition));
+    } else if (pu->isKindOf(uCoord::DTI)) {
+        uCoord* pCoord = static_cast<uCoord*>(pu);
+        pCoord->setPos(mPosition);
+        pCoord->setAngle(MtVector3(mAngle));
+        pCoord->setScale(mScale);
+        pCoord->updateLocalMatrix();
+        pCoord->updateWorldMatrix();
+    } else {
+        return false;
+    }
+    return true;
+}
+
+void cSetInfoCoord::copy(cSetInfo* p) {
+    if (p->isKindOf(cSetInfoCoord::DTI)) {
+        cSetInfoCoord* pSic = static_cast<cSetInfoCoord*>(p);
+        mName = pSic->mName;
+        mUnitID = pSic->mUnitID;
+        mPosition = pSic->mPosition;
+        mAngle = pSic->mAngle;
+        mScale = pSic->mScale;
+        mAreaHitNo = pSic->getAreaHitNo();
+        mVersion = pSic->getVersion() & 0x7fffffff;
+        if ((pSic->mVersion & 0x80000000) != 0) {
+            mVersion |= 0x80000000;
+        }
+    }
+}
+
+const MtDTI& cSetInfoCoord::getDTI() const {
+    return cSetInfoCoord::DTI;
+}
+
+void cSetInfoCoord::setPosition(const MtVector3& pos) {
+    mPosition.x = pos.x;
+    mPosition.y = pos.y;
+    mPosition.z = pos.z;
+}
+
+void cSetInfoCoord::setAngle(const MtVector3& ang) {
+    mAngle.x = ang.x;
+    mAngle.y = ang.y;
+    mAngle.z = ang.z;
 }
 

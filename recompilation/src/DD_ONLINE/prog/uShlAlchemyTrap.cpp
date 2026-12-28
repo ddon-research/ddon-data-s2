@@ -12,6 +12,7 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
+#include "cContextPlayerInfo.h"
 #include "cpObjCollision.h"
 #include "../../generated/shared/nGUIExt.constants.h"
 #include "../../generated/shared/nGUIItem.constants.h"
@@ -19,174 +20,43 @@
 #include "../../generated/shared/nSound.constants.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uShlAlchemyObj.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamAlchemyTrap::getDTI() const {
-    return cShlParamAlchemyTrap::DTI;
-}
-
-MtDTI& cShlParamAlchemyTrap::getShlDTI() const {
-    return uShlAlchemyTrap::DTI;
-}
-
-cShlParamAlchemyTrap::~cShlParamAlchemyTrap() {
-    for (u32 i = 0; i < mCreateShlInfoArray.mLength; i++) {
-        delete mCreateShlInfoArray.mpArray[i];
-    }
-    if (mCreateShlInfoArray.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mCreateShlInfoArray.mpArray));
-    }
-    mCreateShlInfoArray.mpArray = nullptr;
-    mCreateShlInfoArray.mBufsiz = 0;
-    mCreateShlInfoArray.mLength = 0;
-}
-
-void cShlParamAlchemyTrap::createProperty(MtPropertyList& s) {
-    this->cShlParamAlchemyObj::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mCheckShlIntervalTime", &mCheckShlIntervalTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCustomSkillNo", &mCustomSkillNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCheckCount", &mCheckCount[0], 32u, 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTurnTarget", &mTurnTarget, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCreateShlInfoArray", static_cast<MtObject*>(&mCreateShlInfoArray), 0u, 0u);
-}
-
-void cShlParamAlchemyTrap::copy(const cShlParamBase* pParamBase) {
-    // Approximate from the ELF
-    this->cShlParamBase::copy(pParamBase);
-    mHp = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 356);
-    mPushCollisionNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 360);
-    mPushGroup = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 364);
-    mActiveEffect = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 368);
-    const cShlParamAlchemyTrap* pParam = static_cast<const cShlParamAlchemyTrap*>(pParamBase);
-    mActiveSe = pParam->mActiveSe;
-    mDamageActive = pParam->mDamageActive;
-    isFuwaMove = pParam->isFuwaMove;
-    fuwaPeriod = pParam->fuwaPeriod;
-    fuwaScale = pParam->fuwaScale;
-    fuwaRandom = pParam->fuwaRandom;
-    mIsWaitForKill = pParam->mIsWaitForKill;
-    mWaitForKillFrame = pParam->mWaitForKillFrame;
-    mKillDistance = pParam->mKillDistance;
-    mFlgUseAreaEffect = pParam->mFlgUseAreaEffect;
-    mAreaEffectTime = pParam->mAreaEffectTime;
-    mDamageCameraShake = pParam->mDamageCameraShake;
-    mDamageCameraShake2 = pParam->mDamageCameraShake2;
-    mLimitHeight = pParam->mLimitHeight;
-    mLimitHeightSpeed = pParam->mLimitHeightSpeed;
-    mCheckShlIntervalTime = pParam->mCheckShlIntervalTime;
-    mCustomSkillNo = pParam->mCustomSkillNo;
-    mCheckCount[0] = pParam->mCheckCount[0];
-    mCheckCount[1] = pParam->mCheckCount[1];
-    mCheckCount[2] = pParam->mCheckCount[2];
-    mCheckCount[3] = pParam->mCheckCount[3];
-    mCheckCount[4] = pParam->mCheckCount[4];
-    mCheckCount[5] = pParam->mCheckCount[5];
-    mCheckCount[6] = pParam->mCheckCount[6];
-    mCheckCount[7] = pParam->mCheckCount[7];
-    mCheckCount[8] = pParam->mCheckCount[8];
-    mCheckCount[9] = pParam->mCheckCount[9];
-    mTurnTarget = pParam->mTurnTarget;
-    copyList(pParam);
-}
-
-void cShlParamAlchemyTrap::copyList(const cShlParamAlchemyTrap* pParam) {
-    mCreateShlInfoArray.deleteAll(true);
-    for (u32 i = 0; i < pParam->mCreateShlInfoArray.length(); i++) {
-        cTrapAttackShlInfo* pDest = new (16) cTrapAttackShlInfo;
-        cTrapAttackShlInfo* pBase = pParam->mCreateShlInfoArray.at(i);
-        if (pDest != nullptr && pBase != nullptr) {
-            pDest->copyData(*pBase);
-            mCreateShlInfoArray.add(pDest);
-        }
-    }
+MtObject* uShlAlchemyTrap::MyDTI::newInstance() const {
+    return new (16u) uShlAlchemyTrap;
 }
 
 MtObject* cShlParamAlchemyTrap::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamAlchemyTrap::DTI)->memAlloc(sizeof(cShlParamAlchemyTrap), 16u, cShlParamAlchemyTrap::DTI.getID())) cShlParamAlchemyTrap;
-}
-
-const MtDTI& cShlParamAlchemyTrap::cTrapAttackShlInfo::getDTI() const {
-    return cShlParamAlchemyTrap::cTrapAttackShlInfo::DTI;
-}
-
-void cShlParamAlchemyTrap::cTrapAttackShlInfo::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mCheckDisMin", &mCheckDisMin, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCheckDisMax", &mCheckDisMax, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCreateShlNo", &mCreateShlNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUseKnockBack", &mUseKnockBack, 0u, 0u);
+    return new (16u) cShlParamAlchemyTrap;
 }
 
 MtObject* cShlParamAlchemyTrap::cTrapAttackShlInfo::MyDTI::newInstance() const {
     return new (16u) cShlParamAlchemyTrap::cTrapAttackShlInfo;
 }
 
-const MtDTI& cShlParamAlchemyTrapAttack::getDTI() const {
-    return cShlParamAlchemyTrapAttack::DTI;
-}
-
-MtDTI& cShlParamAlchemyTrapAttack::getShlDTI() const {
-    return uShlAlchemyTrapAttack::DTI;
-}
-
-cShlParamAlchemyTrapAttack::cShlParamAlchemyTrapAttack() {
-}
-
-cShlParamAlchemyTrapAttack::~cShlParamAlchemyTrapAttack() {
-}
-
-void cShlParamAlchemyTrapAttack::createProperty(MtPropertyList& s) {
-    this->cShlParamBase::createProperty(s);
-}
-
-void cShlParamAlchemyTrapAttack::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
+MtObject* uShlAlchemyTrapAttack::MyDTI::newInstance() const {
+    return new (16u) uShlAlchemyTrapAttack;
 }
 
 MtObject* cShlParamAlchemyTrapAttack::MyDTI::newInstance() const {
     return new (16u) cShlParamAlchemyTrapAttack;
 }
 
-const MtDTI& uShlAlchemyTrap::getDTI() const {
-    return uShlAlchemyTrap::DTI;
-}
-
 uShlAlchemyTrap::~uShlAlchemyTrap() {
 }
 
 void uShlAlchemyTrap::setup() {
-    // Approximate from the ELF
-    this->uShlAlchemyObj::setup();
-    const cShlParamAlchemyTrap* t0 = static_cast<const cShlParamAlchemyTrap*>(mpShlParam2);
-    if (t0 == nullptr) {
-        return;
-    }
-    s32 t1 = t0->getCustomSkillId();
-    if (static_cast<unsigned int>(t1) <= 20) {
-        if (mpOwner->mIsHuman) {
-            if (mpOwner != nullptr) {
-                unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpOwner) + 13376);
-                if (t2 != 0) {
-                    if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)) + 255) <= 9) {
-                        u32 t3 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 40)));
-                        u32 t4 = nHuman::getCustomSkillIdArrayIndex(static_cast<nHuman::CUSTOM_SKILL_ENUM>(t1));
-                        if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t2 + (static_cast<unsigned long>(t3) * 80)) + (static_cast<unsigned long>(t4) * 4)) + 2376)) - 1u) <= 9u) {
-                            mMaxCount = t0->mCheckCount[(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t2 + (static_cast<unsigned long>(t3) * 80)) + (static_cast<unsigned long>(t4) * 4)) + 2376)) - 1u];
-                        } else {
-                            mMaxCount = 0;
-                        }
-                    } else {
-                        mMaxCount = 0;
-                    }
-                } else {
-                    mMaxCount = 0;
-                }
-            }
-        }
-    }
+    uShlAlchemyObj::setup();
+    setupSubMaxCount();
+}
+
+void uShlAlchemyTrap::updatePtr() {
+    this->uShlAlchemyObj::updatePtr();
 }
 
 void uShlAlchemyTrap::updateSub() {
@@ -194,10 +64,6 @@ void uShlAlchemyTrap::updateSub() {
     if (mCheckShlIntervalTime > 0.0f) {
         mCheckShlIntervalTime = mCheckShlIntervalTime - mDeltaTime;
     }
-}
-
-void uShlAlchemyTrap::updatePtr() {
-    this->uShlAlchemyObj::updatePtr();
 }
 
 void uShlAlchemyTrap::callbackAttackTest(cHitInfo* pHitInfo) {
@@ -208,17 +74,65 @@ void uShlAlchemyTrap::callbackAttackTest(cHitInfo* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void uShlAlchemyTrap::createAttackShl(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlAlchemyTrap::createAttackShl")
-    /* stub */
+void uShlAlchemyTrap::createAttackShl(cHitInfo* pHitInfo) {
+    if (mKillWaitFrame > 0.0f) {
+        return;
+    }
+    if (pHitInfo->mpAtkModel == nullptr || pHitInfo->mpDfdModel == nullptr) {
+        return;
+    }
+    bool IsFriend = cpObjCollisionBase::isFriendHitAttr(pHitInfo->mpAtkModel->getObjCollisionPtr()->getHitGroup(), pHitInfo->mpDfdModel->getObjCollisionPtr()->getHitGroup());
+    if (IsFriend) {
+        return;
+    }
+    const cShlParamAlchemyTrap* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return;
+    }
+    bool use_knock_back = false;
+    f32 dis_sq = (mpOwner->getPos() - pHitInfo->mpDfdModel->getWorldPos()).lengthSq();
+    s32 shl_no = getAttackShlNo(dis_sq, use_knock_back);
+    if (shl_no < 0) {
+        return;
+    }
+    uShlBase* pShl = createNextShl(shl_no, 0, true);
+    if (pShl == nullptr) {
+        return;
+    }
+    MtVector3 vec = (pHitInfo->mHitPos - getPos()).normalizeFast();
+    MtQuaternion quat;
+    quat.setRotationArc(MtVector3::AxisZ, vec);
+    MtQuaternion savedQuat = quat;
+    pShl->setQuat(quat.normalize());
+    mCheckShlIntervalTime = pParam->mCheckShlIntervalTime;
+    if (mMaxCount != 0) {
+        --mMaxCount;
+    }
+    if (mMaxCount == 0) {
+        progKillRequest();
+    }
+    if (use_knock_back && pShl->isKindOf(uShlAlchemyTrapAttack::DTI)) {
+        uShlAlchemyTrapAttack* pShlAttack = static_cast<uShlAlchemyTrapAttack*>(pShl);
+        pShlAttack->setKnockBackPos(mpOwner->getWorldPos());
+    }
+    if (pParam->mTurnTarget) {
+        setQuat(savedQuat);
+    }
+    requestActiveEffect();
+    requestActiveSe(pHitInfo->mpDfdModel);
 }
 
-MtObject* uShlAlchemyTrap::MyDTI::newInstance() const {
-    return new (16u) uShlAlchemyTrap;
+cShlParamAlchemyTrap::~cShlParamAlchemyTrap() {
+    mCreateShlInfoArray.deleteAll(true);
 }
 
-const MtDTI& uShlAlchemyTrapAttack::getDTI() const {
-    return uShlAlchemyTrapAttack::DTI;
+void cShlParamAlchemyTrap::createProperty(MtPropertyList& s) {
+    this->cShlParamAlchemyObj::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCheckShlIntervalTime", &mCheckShlIntervalTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCustomSkillNo", &mCustomSkillNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCheckCount", &mCheckCount[0], 32u, 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTurnTarget", &mTurnTarget, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCreateShlInfoArray", static_cast<MtObject*>(&mCreateShlInfoArray), 0u, 0u);
 }
 
 uShlAlchemyTrapAttack::uShlAlchemyTrapAttack() {
@@ -267,8 +181,96 @@ void uShlAlchemyTrapAttack::applyWorldOffset(const MtVector3& offset, const MtVe
     mKnockBackPos.z = offset.z + mKnockBackPos.z;
 }
 
-MtObject* uShlAlchemyTrapAttack::MyDTI::newInstance() const {
-    return new (16u) uShlAlchemyTrapAttack;
+cShlParamAlchemyTrapAttack::cShlParamAlchemyTrapAttack() {
+}
+
+cShlParamAlchemyTrapAttack::~cShlParamAlchemyTrapAttack() {
+}
+
+void cShlParamAlchemyTrapAttack::createProperty(MtPropertyList& s) {
+    this->cShlParamBase::createProperty(s);
+}
+
+const MtDTI& cShlParamAlchemyTrap::getDTI() const {
+    return cShlParamAlchemyTrap::DTI;
+}
+
+MtDTI& cShlParamAlchemyTrap::getShlDTI() const {
+    return uShlAlchemyTrap::DTI;
+}
+
+void cShlParamAlchemyTrap::copy(const cShlParamBase* pParamBase) {
+    cShlParamBase::copy(pParamBase);
+    const cShlParamAlchemyTrap* pParam = static_cast<const cShlParamAlchemyTrap*>(pParamBase);
+    mHp = pParam->mHp;
+    mPushCollisionNo = pParam->mPushCollisionNo;
+    mPushGroup = pParam->mPushGroup;
+    mActiveEffect = pParam->mActiveEffect;
+    mActiveSe = pParam->mActiveSe;
+    mDamageActive = pParam->mDamageActive;
+    isFuwaMove = pParam->isFuwaMove;
+    fuwaPeriod = pParam->fuwaPeriod;
+    fuwaScale = pParam->fuwaScale;
+    fuwaRandom = pParam->fuwaRandom;
+    mIsWaitForKill = pParam->mIsWaitForKill;
+    mWaitForKillFrame = pParam->mWaitForKillFrame;
+    mKillDistance = pParam->mKillDistance;
+    mFlgUseAreaEffect = pParam->mFlgUseAreaEffect;
+    mAreaEffectTime = pParam->mAreaEffectTime;
+    mDamageCameraShake = pParam->mDamageCameraShake;
+    mDamageCameraShake2 = pParam->mDamageCameraShake2;
+    mLimitHeight = pParam->mLimitHeight;
+    mLimitHeightSpeed = pParam->mLimitHeightSpeed;
+    mCheckShlIntervalTime = pParam->mCheckShlIntervalTime;
+    mCustomSkillNo = pParam->mCustomSkillNo;
+    for (u32 i = 0; i < 10; i++) {
+        mCheckCount[i] = pParam->mCheckCount[i];
+    }
+    mTurnTarget = pParam->mTurnTarget;
+    copyList(pParam);
+}
+
+const MtDTI& cShlParamAlchemyTrapAttack::getDTI() const {
+    return cShlParamAlchemyTrapAttack::DTI;
+}
+
+MtDTI& cShlParamAlchemyTrapAttack::getShlDTI() const {
+    return uShlAlchemyTrapAttack::DTI;
+}
+
+void cShlParamAlchemyTrapAttack::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+}
+
+const MtDTI& uShlAlchemyTrap::getDTI() const {
+    return uShlAlchemyTrap::DTI;
+}
+
+const MtDTI& uShlAlchemyTrapAttack::getDTI() const {
+    return uShlAlchemyTrapAttack::DTI;
+}
+
+void cShlParamAlchemyTrap::copyList(const cShlParamAlchemyTrap* pParam) {
+    mCreateShlInfoArray.deleteAll(true);
+    for (u32 i = 0; i < pParam->mCreateShlInfoArray.length(); i++) {
+        cTrapAttackShlInfo* pDest = new (16) cTrapAttackShlInfo;
+        cTrapAttackShlInfo* pBase = pParam->mCreateShlInfoArray.at(i);
+        if (pDest != nullptr && pBase != nullptr) {
+            pDest->copyData(*pBase);
+            mCreateShlInfoArray.add(pDest);
+        }
+    }
+}
+
+void cShlParamAlchemyTrap::cTrapAttackShlInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mCheckDisMin", &mCheckDisMin, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCheckDisMax", &mCheckDisMax, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCreateShlNo", &mCreateShlNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUseKnockBack", &mUseKnockBack, 0u, 0u);
+}
+
+const MtDTI& cShlParamAlchemyTrap::cTrapAttackShlInfo::getDTI() const {
+    return cShlParamAlchemyTrap::cTrapAttackShlInfo::DTI;
 }
 
 inline uShlAlchemyTrap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

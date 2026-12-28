@@ -44,6 +44,7 @@
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 #include "../../XFramework/sUnit.h"
+#include "sUnitExt.h"
 #include "../../XFramework/uCoord.h"
 #include "uGUIBase.h"
 #include "uGUICommunityList.h"
@@ -104,71 +105,50 @@ static const u32 tblAddCh[12] = {
     65536,
 };
 
-static __attribute__((used)) void ClearLogSubMenuParam(uGUIChat::LogSubMenuParam& logSubMenuParam) {
-    DDON_STUB("ClearLogSubMenuParam")
-    /* stub */
+static void ClearLogSubMenuParam(uGUIChat::LogSubMenuParam& logSubMenuParam);
+
+uGUIChat::cPopWndwAddress::cPopWndwAddress() {
+    mCursorWidth = 0.0f;
+    memset(static_cast<void*>(&mpParentGUI), 0, 304ul);
 }
 
-const MtDTI& uGUIChat::getDTI() const {
-    return uGUIChat::DTI;
+MtObject* uGUIChat::MyDTI::newInstance() const {
+    return new (16u) uGUIChat;
 }
 
 void* uGUIChat::operator new(size_t sz, u32 align) {
     return uGUIChat::getAllocator()->memAlloc(sz, align, uGUIChat::DTI.getID());
 }
 
-void uGUIChat::showLogItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    if (pItemBase != nullptr && pInfoBase != nullptr) {
-        static_cast<uGUIChat::cLogItem*>(pItemBase)->show(*this, *static_cast<uGUIChat::cLogInfo*>(pInfoBase));
-    }
+MtObject* uGUIChat::cWindow::MyDTI::newInstance() const {
+    return new (16u) uGUIChat::cWindow;
 }
 
-void uGUIChat::hideLogItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    if (pItemBase == nullptr) {
-        return;
-    }
-    cLogItem* const item = static_cast<cLogItem*>(pItemBase);
-    if (item->mpOBJ_msg_id_m_id != nullptr) {
-        item->mpOBJ_msg_id_m_id->clearMessage();
-    }
-    if (item->mpINST_Null_log_item == nullptr) {
-        return;
-    }
-    item->mpINST_Null_log_item->setVisible(false);
-    if (item->mpINST_Null_log_item == nullptr) {
-        return;
-    }
-    item->mpINST_Null_log_item->setExecute(false);
+MtObject* uGUIChat::cPopWndwChSubCmd::MyDTI::newInstance() const {
+    return new (16u) uGUIChat::cPopWndwChSubCmd;
 }
 
-__attribute__((weak)) bool uGUIChat::evCtrlLogDecideCheck() {
-    DDON_STUB("uGUIChat::evCtrlLogDecideCheck")
-    return {};
+MtObject* uGUIChat::cPopWndwAddress::MyDTI::newInstance() const {
+    return new (16u) uGUIChat::cPopWndwAddress;
 }
 
-bool uGUIChat::evCtrlScrollList(cControl::Message* msg) {
-    if (msg != nullptr) {
-        cControl* const sender = msg->pSender;
-        if (sender != nullptr) {
-            if (msg->reason != nGUIExt::MOUSE_LCLICK) {
-                if (static_cast<unsigned int>(msg->reason) <= 1) {
-                    return sender->getCurrentPos() != sender->mOldPos;
-                }
-            } else {
-                if (!evCtrlLogDecideCheck()) {
-                    msg->changeSE = sender->getPresetSEId(nGUIExt::CLICK_NOT_SELECT);
-                }
-            }
-        }
-        return true;
-    } else {
-        return true;
-    }
+MtObject* uGUIChat::cPopWndwYoN::MyDTI::newInstance() const {
+    return new (16u) uGUIChat::cPopWndwYoN;
 }
 
-__attribute__((weak)) bool uGUIChat::setLog(cGUIObjMessage* objMessage, sChat::stMsgQueue& msgQueue, uGUIChat::LogCursorInfo* logCursorInfo) {
-    DDON_STUB("uGUIChat::setLog")
-    return {};
+MtObject* uGUIChat::cPopWndwAddCh::MyDTI::newInstance() const {
+    return new (16u) uGUIChat::cPopWndwAddCh;
+}
+
+MtObject* uGUIChat::cCheckList::MyDTI::newInstance() const {
+    return new (16u) uGUIChat::cCheckList;
+}
+
+static __attribute__((used)) void ClearLogSubMenuParam(uGUIChat::LogSubMenuParam& logSubMenuParam) {
+    logSubMenuParam.characterId = 0;
+    logSubMenuParam.mFirstName = "";
+    logSubMenuParam.mLastName = "";
+    logSubMenuParam.mClanName = "";
 }
 
 uGUIChat::~uGUIChat() {
@@ -180,6 +160,9 @@ uGUIChat::~uGUIChat() {
         mpGUICList->kill();
         mpGUICList = nullptr;
     }
+}
+
+uGUIChat::cLogList::~cLogList() {
 }
 
 bool uGUIChat::loadResource() {
@@ -202,331 +185,217 @@ __attribute__((weak)) void uGUIChat::setup() {
     /* stub */
 }
 
-void uGUIChat::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes != nullptr) {
-        mpGUIRes->release();
-        mpGUIRes = nullptr;
+void uGUIChat::cLogList::setup(uGUIChat& owner) {
+    cGUIObjPolygon* obj_mask = nullptr;
+    owner.getCastObject(obj_mask, 424, 4);
+    cGUIInstAnimation* inst_scr_bar = nullptr;
+    owner.getCastInstance(inst_scr_bar, 421);
+    cGUIInstNull* inst_null_list = nullptr;
+    owner.getCastInstance(inst_null_list, 425);
+    if (obj_mask != nullptr && inst_scr_bar != nullptr && inst_null_list != nullptr) {
+        mScrollList.mpOwner = &owner;
+        mScrollList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIChat::showLogItem);
+        mScrollList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIChat::hideLogItem);
+        mScrollList.cScrollCtrl::setup(&owner, inst_scr_bar, inst_null_list, obj_mask);
+        if (inst_scr_bar != nullptr) {
+            inst_scr_bar->setVisible(false);
+        }
+        mScrollList.setAutoDeleteInfo(false);
+        mScrollList.setDirectPosSet(true);
+        mScrollList.setAutoUpdateMouseOperation(false);
     }
-    if (mpGUICList == nullptr) {
+    {
+        cGUIInstAnimation* inst_cursor = nullptr;
+        owner.getCastInstance(inst_cursor, 426);
+        const s32 cursor_h = owner.getVariableInitParamS32FromId(28);
+        const s32 cursor_w = owner.getVariableInitParamS32FromId(8);
+        MtFloat2 cursor_size(cursor_w, cursor_h);
+        mScrollList.setupCursor(inst_cursor, cursor_size, cursor_h);
+    }
+    {
+        cGUIInstNull* inst_null_item = nullptr;
+        owner.getCastInstance(inst_null_item, 428);
+        if (inst_null_item != nullptr) {
+            for (u32 i = 0; i < 29; i++) {
+                cLogItem& item = owner.mLogItems[i];
+                item.setup(owner, inst_null_item);
+                mScrollList.addItem(&item);
+            }
+            cGUIUtility::setVisible(inst_null_item, false);
+            cGUIUtility::setExecute(inst_null_item, false);
+        }
+    }
+    owner.getCastInstance(mpINST_Null_log_adjust, 431);
+    owner.getCastInstance(mpINST_Null_cursor_log, 432);
+}
+
+void uGUIChat::cLogItem::setup(uGUIChat& owner, cGUIInstNull* inst_null_log_item) {
+    if (inst_null_log_item == nullptr) {
         return;
     }
-    mpGUICList->kill();
-    mpGUICList = nullptr;
-}
-
-__attribute__((weak)) void uGUIChat::move() {
-    DDON_STUB("uGUIChat::move")
-    /* stub */
-}
-
-void uGUIChat::draw(cDraw* pDraw) {
-    if (static_cast<sGUIExt*>(sGUI::getInstance())->getCharacterEditMode() == 0) {
-        this->uGUIBase::draw(pDraw);
-    }
-}
-
-void uGUIChat::replacePriority(u32 uPrioGrp) {
-    if (mPriorityGroup == uPrioGrp) {
+    cGUIInstNull* inst_copy = static_cast<cGUIInstNull*>(owner.ManageDuplicate(static_cast<cGUIInstance*>(inst_null_log_item), inst_null_log_item->getParent()));
+    if (inst_copy == nullptr) {
         return;
     }
-    this->uGUIBase::replacePriority(uPrioGrp);
-    mPriorityGroup = uPrioGrp;
-}
-
-void uGUIChat::finish() {
-    mBootUp = false;
-    mAlpha = 0.0f;
-    disableMenu(true);
-    updateDisp();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateHide);
-    setButtonGuide(true);
-}
-
-__attribute__((weak)) void uGUIChat::noticeLogReset() {
-    DDON_STUB("uGUIChat::noticeLogReset")
-    /* stub */
-}
-
-__attribute__((weak)) bool uGUIChat::noticeLogAdd(s32 sFiterGrp) {
-    DDON_STUB("uGUIChat::noticeLogAdd")
-    return {};
-}
-
-__attribute__((weak)) void uGUIChat::updateFilter() {
-    DDON_STUB("uGUIChat::updateFilter")
-    /* stub */
-}
-
-bool uGUIChat::isMenuUI() const {
-    bool is_menu_ui = cmpCurrentFunc(&uGUIChat::updateWaitMenu)
-        | cmpCurrentFunc(&uGUIChat::updateWaitInput)
-        | cmpCurrentFunc(&uGUIChat::updateWaitAddCh)
-        | cmpCurrentFunc(&uGUIChat::updateWaitAddress)
-        | cmpCurrentFunc(&uGUIChat::updateWaitAddressCL)
-        | cmpCurrentFunc(&uGUIChat::updateWaitLog)
-        | cmpCurrentFunc(&uGUIChat::updateWaitLogSubCmd)
-        | cmpCurrentFunc(&uGUIChat::updateWaitFilterSubCmd)
-        | cmpCurrentFunc(&uGUIChat::updateWaitFilterSubCmdDelete)
-        | cmpCurrentFunc(&uGUIChat::updateWaitFrame);
-    return is_menu_ui;
-}
-
-bool uGUIChat::isChatInput() const {
-    return mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateWaitInput);
-}
-
-__attribute__((weak)) MtRectF uGUIChat::getFormSize() const {
-    DDON_STUB("uGUIChat::getFormSize")
-    __builtin_unreachable();
-}
-
-__attribute__((weak)) void uGUIChat::moveInput() {
-    DDON_STUB("uGUIChat::moveInput")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIChat::moveEvent() {
-    DDON_STUB("uGUIChat::moveEvent")
-    /* stub */
-}
-
-void uGUIChat::updateInit() {
-    // Approximate from the ELF
-    mBootUpReq = true;
-    if (mpCtrl != nullptr) {
-        mpCtrl->setFocus(true);
-    }
-    s32 v0_1 = static_cast<sGUIExt*>(sGUI::getInstance())->getChatArea();
-    unsigned int i0_0 = 0;
-    const unsigned int* p0_2 = tblAddress;
-    unsigned int v1_3;
-    for (;;) {
-        if ((*p0_2) != static_cast<unsigned int>(v0_1)) {
-            if ((i0_0 + 1u) <= 6u) {
-                i0_0 += 1u;
-                p0_2 += 1;
-            } else {
-                v1_3 = 0;
-                break;
-            }
-        } else {
-            v1_3 = i0_0;
-            break;
-        }
-    }
-    if (mpCtrlAddress != nullptr) {
-        mpCtrlAddress->setCurrentPos(static_cast<s32>(v1_3), false);
-    }
-    mAddressOld = v1_3;
-    mUpdF = mUpdF | 16u;
-    updateFilter();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateHide);
-    setButtonGuide(true);
-}
-
-void uGUIChat::updateHide() {
-    f32 v0_1;
-    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isChatDefaultBoot()) {
-        v0_1 = 0.0f;
+    mpINST_Null_log_item = inst_copy;
+    cGUIInstAnimation* inst_msg_log_item = static_cast<cGUIInstAnimation*>(inst_copy->getDuplicateInstanceFromId(429u));
+    if (inst_msg_log_item != nullptr) {
+        mpINST_msg_log_item = inst_msg_log_item;
+        mpOBJ_msg_id_m_id = static_cast<cGUIObjMessage*>(owner.getObjectFromId(static_cast<cGUIInstance*>(inst_msg_log_item), 94u));
+        cGUIObject* t0 = owner.getObjectFromId(static_cast<cGUIInstance*>(inst_msg_log_item), 11u);
+        mpOBJ_msg_id_mouseover = static_cast<cGUIObjPolygon*>(t0);
+        mpInstMouseCollision = static_cast<cGUIInstance*>(inst_msg_log_item);
+        mpObjMouseCollision = t0;
+        inst_msg_log_item->setVisible(true);
+        inst_msg_log_item->setExecute(true);
+        inst_copy->setVisible(false);
+        inst_copy->setExecute(false);
     } else {
-        v0_1 = mFrmNoneCtrl;
+        inst_copy->setVisible(false);
+        inst_copy->setExecute(false);
     }
-    mFrmCntNoneCtrl = v0_1;
-    mAlpha = 0.0f;
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
-    u32 v1_0;
-    if (!mBootUpReq) {
+}
+
+void uGUIChat::cWindow::setup(uGUIChat* pParentGUI) {
+    mpParentGUI = pParentGUI;
+    if (mpParentGUI == nullptr) {
         return;
-    } else {
-        execDirectChat();
-        v1_0 = mUpdF;
-        if ((mUpdF & 7u) == 0) {
-            if (mFrmCntNoneCtrl > 0.0f) {
-            } else {
-                goto region_a27550;
+    }
+    mpInstWndw = mpParentGUI->getInstance(0x1ab, false);
+    if (mpInstWndw == nullptr) {
+        return;
+    }
+    mpParentGUI->getCastObject(mpObjWndwL, mpInstWndw, 9);
+    mpParentGUI->getCastObject(mpObjWndwC, mpInstWndw, 11);
+    mpParentGUI->getCastObject(mpObjWndwR, mpInstWndw, 10);
+    if (mpObjWndwL == nullptr || mpObjWndwC == nullptr || mpObjWndwR == nullptr) {
+        return;
+    }
+    mpParentGUI->getCastObject(mpObjWndwLT, mpInstWndw, 17);
+    mpParentGUI->getCastObject(mpObjWndwCT, mpInstWndw, 19);
+    mpParentGUI->getCastObject(mpObjWndwRT, mpInstWndw, 18);
+    if (mpObjWndwLT == nullptr || mpObjWndwCT == nullptr || mpObjWndwRT == nullptr) {
+        return;
+    }
+    mpParentGUI->getCastObject(mpOBJ_window00_mouseover, mpInstWndw, 26);
+    mpInstMask = mpParentGUI->getInstance(0x1a8, false);
+    if (mpInstMask == nullptr) {
+        return;
+    }
+    mpParentGUI->getCastObject(mpObjMaskT, mpInstMask, 2);
+    mpParentGUI->getCastObject(mpObjMaskC, mpInstMask, 4);
+    if (mpObjMaskT == nullptr || mpObjMaskC == nullptr) {
+        return;
+    }
+    mDefaultWindowHeightCenter = cGUIUtility::getSize(mpObjWndwC).y;
+    mDefaultWindowHeightTop = cGUIUtility::getSize(mpObjWndwCT).y;
+    mDefaultMaskHeightCenter = cGUIUtility::getSize(mpObjMaskC).y;
+    mDefaultMaskHeightTop = mpObjMaskT->getSize().y;
+    mLargeWindowHeightCenter = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(23));
+    mLargeWindowHeightTop = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(22));
+    mLargeMaskHeightCenter = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(21));
+    mLargeMaskHeightTop = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(20));
+}
+
+void uGUIChat::cPopWndwChSubCmd::setup() {
+    if (mpParentGUI == nullptr) {
+        return;
+    }
+    const f32 fCsrW = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(8));
+    const f32 fCsrH = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(9));
+    const f32 mouse_over_w = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(30));
+    cGUIInstAnimation* pInst = static_cast<cGUIInstAnimation*>(mpParentGUI->getInstance(256, false));
+    if (pInst != nullptr) {
+        pInst->setVisible(false);
+        for (u32 i = 0; i < DISPLIST_MAX; i++) {
+            mpInstMsg[i] = static_cast<cGUIInstAnimation*>(mpParentGUI->ManageDuplicate(pInst, pInst->getParent()));
+            if (mpInstMsg[i] != nullptr) {
+                mpInstMsg[i]->setVisible(true);
+                mpInstMsg[i]->setExecute(true);
+                mpObjMsg[i] = static_cast<cGUIObjMessage*>(mpParentGUI->getObjectFromId(mpInstMsg[i], 9));
+                cGUIUtility::setSizeX(mpObjMsg[i], fCsrW);
+                mpParentGUI->getCastObject(mpObjMouseOver[i], mpInstMsg[i], 15);
+                cGUIUtility::setSizeX(mpObjMouseOver[i], mouse_over_w);
             }
         }
     }
-    mBootUp = true;
-    mBootUpReq = false;
-    mUpdF = v1_0 | 31u;
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateIn);
-    setButtonGuide(true);
-    region_a27550:;
-    updateDisp();
+    u32 chat_window20_ObjectIdTable[] = {1, 11, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    mWindow._setup9(mpParentGUI, mpParentGUI->getInstance(255, false), chat_window20_ObjectIdTable, sizeof(chat_window20_ObjectIdTable) / sizeof(chat_window20_ObjectIdTable[0]), 2);
+    mCursor.setup(mpParentGUI, mpParentGUI->getInstance(374, false), MtFloat2(fCsrW, fCsrH), fCsrH);
+    mCursorWidth = mouse_over_w;
 }
 
-void uGUIChat::updateIn() {
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
-    execDirectChat();
-    mAlpha = mAlpha + (sMain::getInstance()->mDeltaTime * 0.5f);
-    if (mAlpha >= 1.0f) {
-        mAlpha = 1.0f;
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateWait);
-        setButtonGuide(true);
+void uGUIChat::cPopWndwChSubCmd::clearList() {
+    if (mpParentGUI == nullptr) {
+        return;
     }
-    updateDisp();
+    if (mpInstMsg[0] != nullptr) {
+        mpInstMsg[0]->cGUIInstance::setVisible(false);
+        mpParentGUI->setObjectMessage(static_cast<cGUIObject*>(mpObjMsg[0]), "", 0u, false);
+    }
+    if (mpInstMsg[1] != nullptr) {
+        mpInstMsg[1]->cGUIInstance::setVisible(false);
+        mpParentGUI->setObjectMessage(static_cast<cGUIObject*>(mpObjMsg[1]), "", 0u, false);
+    }
+    if (mpInstMsg[2] != nullptr) {
+        mpInstMsg[2]->cGUIInstance::setVisible(false);
+        mpParentGUI->setObjectMessage(static_cast<cGUIObject*>(mpObjMsg[2]), "", 0u, false);
+    }
+    if (mpInstMsg[3] != nullptr) {
+        mpInstMsg[3]->cGUIInstance::setVisible(false);
+        mpParentGUI->setObjectMessage(static_cast<cGUIObject*>(mpObjMsg[3]), "", 0u, false);
+    }
+    mListCount = 0;
 }
 
-void uGUIChat::updateWait() {
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
-    if (mIsReqTellState) {
-        enableMenu();
-    } else {
-        execDirectChat();
-        if (!static_cast<sGUIExt*>(sGUI::getInstance())->mChat.mIsDefaultBoot) {
-            mFrmCntNoneCtrl = sMain::getInstance()->mDeltaTime + mFrmCntNoneCtrl;
-            if (mFrmCntNoneCtrl >= mFrmNoneCtrl) {
-                mFrmCntNoneCtrl = 0.0f;
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateOutToHide);
-                setButtonGuide(true);
-            } else {
-                updateDisp();
-            }
-        } else {
-            updateDisp();
+void uGUIChat::cPopWndwAddress::setupList(cGUIInstance* pInst, u32 uNum) {
+    if (mpParentGUI == nullptr || pInst == nullptr) {
+        return;
+    }
+    pInst->setVisible(false);
+    cGUIInstAnimation* const inst = static_cast<cGUIInstAnimation*>(pInst);
+    if (uNum >= 8) {
+        return;
+    }
+    const f32 fCsrW = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(27));
+    const f32 fCsrH = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(9));
+    const f32 inst_y = cGUIUtility::getPosY(inst);
+    const f32 top_item_y = inst_y - static_cast<f32>(uNum - 1) * fCsrH;
+    for (u32 i = 0; i < uNum; i++) {
+        mpInstList[i] = static_cast<cGUIInstAnimation*>(mpParentGUI->ManageDuplicate(pInst, pInst->getParent()));
+        if (mpInstList[i] == nullptr) {
+            continue;
         }
-    }
-}
-
-void uGUIChat::updateWaitMenu() {
-    // Approximate from the ELF
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
-    if (mIsReqTellState) {
-        if (mpCtrlMenu != nullptr) {
-            mpCtrlMenu->setCurrentPos(2, false);
+        mpInstList[i]->setVisible(true);
+        mpObjMsgList[i] = static_cast<cGUIObjMessage*>(mpParentGUI->getObjectFromId(mpInstList[i], 9));
+        if (mpObjMsgList[i] == nullptr) {
+            continue;
         }
-        s32 v0_1 = static_cast<sGUIExt*>(sGUI::getInstance())->getChatArea();
-        unsigned int i0_0 = 0;
-        const unsigned int* p0_2 = tblAddress;
-        unsigned int v1_3;
-        for (;;) {
-            if ((*p0_2) != static_cast<unsigned int>(v0_1)) {
-                if ((i0_0 + 1u) <= 6u) {
-                    i0_0 += 1u;
-                    p0_2 += 1;
-                } else {
-                    v1_3 = 0;
-                    break;
-                }
-            } else {
-                v1_3 = i0_0;
-                break;
-            }
-        }
-        if (mpCtrlAddress != nullptr) {
-            mpCtrlAddress->setCurrentPos(static_cast<s32>(v1_3), false);
-        }
-        mAddressOld = v1_3;
-        mIsReqTellState = false;
-    } else {
-        execDirectChat();
+        mpParentGUI->getCastObject(mpObjMouseOver[i], mpInstList[i], 15);
+        cGUIUtility::setSizeX(mpObjMouseOver[i], fCsrW);
+        mpInstList[i]->setPositionY(top_item_y + fCsrH * static_cast<f32>(i));
+        mpParentGUI->setObjectMessage(mpObjMsgList[i], "", 0, false);
+        cGUIUtility::setSizeX(mpObjMsgList[i], fCsrW);
+        mpParentGUI->setInstanceExecuteTree(mpInstList[i], true);
     }
-    updateDisp();
-    if (mpCtrlMenu != nullptr) {
-        setMenuPointerPos(mpCtrlMenu->getCurrentPos());
-    } else {
-        setMenuPointerPos(0);
+    mCursor.setup(mpParentGUI, mpParentGUI->getInstance(379, false), MtFloat2(fCsrW, fCsrH), fCsrH);
+    if (mpInstList[0] != nullptr) {
+        MtVector4 v4Pos = mCursor.getPosition();
+        v4Pos.y = mpInstList[0]->getPositionY() - fCsrH * 0.5f;
+        mCursor.setPosInit(v4Pos);
     }
-}
-
-__attribute__((weak)) void uGUIChat::updateWaitInput() {
-    DDON_STUB("uGUIChat::updateWaitInput")
-    /* stub */
-}
-
-void uGUIChat::updateWaitAddCh() {
-    mBtnGuide.update();
-    switch (mRno0) {
-    case 0:
-        if (mpCtrlAddChVl != nullptr) {
-            mpCtrlAddChVl->setCurrentPos(0, false);
-        }
-        if (mpCtrlYoN != nullptr) {
-            mpCtrlYoN->setCurrentPos(0, false);
-        }
-        mPopWndwAddCh.mTextBox.setFocus(true);
-        mPopWndwAddCh.mBtnDecide.setFocus(false);
-        mPopWndwAddCh.mBtnCancel.setFocus(false);
-        mRno0 = 1;
-        break;
-    case 2:
-        if (mPopWndwAddCh.mTextBox.isEndKeyboard()) {
-            mRno0 = 1;
-        }
-        break;
-    }
-    updateDisp();
-    if (mRno0 != 3) {
-        mPopWndwAddCh.mTextBox.update();
-        mPopWndwAddCh.mBtnDecide.update();
-        mPopWndwAddCh.mBtnCancel.update();
-    } else {
-        mPopWndwAddChFilter.update();
-    }
-}
-
-__attribute__((weak)) void uGUIChat::updateWaitAddress() {
-    DDON_STUB("uGUIChat::updateWaitAddress")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIChat::updateWaitAddressCL() {
-    DDON_STUB("uGUIChat::updateWaitAddressCL")
-    /* stub */
-}
-
-void uGUIChat::updateWaitLog() {
-    static_cast<sGUIExt*>(sGUI::getInstance())->hidePointer(getBasePointerPriority() + 1u);
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
-    updateDisp();
-}
-
-__attribute__((weak)) void uGUIChat::updateWaitLogSubCmd() {
-    DDON_STUB("uGUIChat::updateWaitLogSubCmd")
-    /* stub */
-}
-
-void uGUIChat::updateWaitFilterSubCmd() {
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
-    updateDisp();
-    mPopWndwChSubCmd.update();
-}
-
-void uGUIChat::updateWaitFilterSubCmdDelete() {
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
-    updateDisp();
-    (&mPopWndwYoN.mBtnDecide)->update();
-    (&mPopWndwYoN.mBtnCancel)->update();
-}
-
-void uGUIChat::updateOutToHide() {
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
-    execDirectChat();
-    mAlpha = mAlpha + (sMain::getInstance()->mDeltaTime * -0.5f);
-    if (0.0f >= mAlpha) {
-        mAlpha = 0.0f;
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateHide);
-        setButtonGuide(true);
-    }
-    updateDisp();
-}
-
-void uGUIChat::updateWaitFrame() {
-    if (mWaitFrame > 0) {
-        mWaitFrame = mWaitFrame - 1;
-    } else {
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(mpNextFunc);
-        setButtonGuide(true);
-        mpNextFunc = static_cast<void(uGUIChat::*)()>(0);
-    }
-    updateDisp();
-}
-
-void uGUIChat::updateDisableMenu() {
-    disableMenu(true);
-    updateDisp();
+    mCursorWidth = fCsrW;
+    u32 chat_window20_ObjectIdTable[] = {1, 11, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        mWindow._setup9(mpParentGUI, mpParentGUI->getInstance(375, false), chat_window20_ObjectIdTable, sizeof(chat_window20_ObjectIdTable) / sizeof(chat_window20_ObjectIdTable[0]), 2);
+    cGUIObjMessage* obj_message = nullptr;
+    mpParentGUI->getCastObject(obj_message, pInst, 9);
+    const f32 obj_message_height = cGUIUtility::getSize(obj_message).y;
+    cGUIObjPolygon* const cell_lb = mWindow.getObj(uGUIBase::cAdjustableWindow::CELL_LB);
+    const MtFloat2 size_cell_lb = cGUIUtility::getSize(cell_lb);
+    const f32 margin_b = inst_y + size_cell_lb.y - obj_message_height * 0.5f;
+    MtSizeF default_window_size(mWindow.getDefaultWindowSize());
+    MtSizeF size(default_window_size.w, margin_b * 2.0f + static_cast<f32>(uNum - 1) * fCsrH);
+    ::elf_d_ZL13FixWindowSizeRN8uGUIBase17cAdjustableWindowERK7MtSizeF(mWindow, size);
 }
 
 u32 uGUIChat::evCtrlStart(cControl::Message* msg) {
@@ -551,25 +420,23 @@ u32 uGUIChat::evCtrlStart(cControl::Message* msg) {
     return 0;
 }
 
-u32 uGUIChat::evCtrlMenuMoveV(cControl::Message* msg) {
+u32 uGUIChat::evCtrlMenuMoveH(cControl::Message* msg) {
+    u32 ret = 0;
     if (msg != nullptr) {
         msg->changeSE = 1;
     }
-    if (mpCtrlMenu != nullptr) {
-        if (mpCtrlMenu->mCurrentPos != 0) {
-            setInputEvent(68u);
-        } else {
-            setInputEvent(74u);
-        }
-    } else {
-        setInputEvent(74u);
+    const s32 ctrl_menu_pos = mpCtrlMenu != nullptr ? mpCtrlMenu->getCurrentPos() : 0;
+    switch (ctrl_menu_pos) {
+    case MENU_IF_ADDRESS:
+        evCtrlMenuSpecialKeyMoveAddress(msg);
+        break;
+    case MENU_IF_INPUT:
+        evCtrlMenuMoveSendRec(msg);
+        break;
+    default:
+        break;
     }
-    return 0;
-}
-
-__attribute__((weak)) u32 uGUIChat::evCtrlMenuMoveH(cControl::Message* msg) {
-    DDON_STUB("uGUIChat::evCtrlMenuMoveH")
-    return {};
+    return ret;
 }
 
 u32 uGUIChat::evCtrlMenuDecide(cControl::Message* msg) {
@@ -678,40 +545,29 @@ u32 uGUIChat::evCtrlMenuMouseSelect(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIChat::evCtrlMenuSpecialKeyMoveAddress(cControl::Message* msg) {
-    DDON_STUB("uGUIChat::evCtrlMenuSpecialKeyMoveAddress")
-    return {};
-}
-
-u32 uGUIChat::evCtrlMenuSpecialKeyMoveFilter(cControl::Message* msg) {
-    const nGUIExt::MSG_REASON msg_reason = msg != nullptr ? msg->reason : nGUIExt::MESSAGE_REASON_MAX;
-    if (mpCtrlFilter == nullptr) {
+u32 uGUIChat::evCtrlFilterMove(cControl::Message* msg) {
+    if (msg == nullptr) {
         return 0;
     }
-    const s32 filter_num = mpCtrlFilter->getItemNum();
-    if (filter_num < 2) {
-        return 0;
+    if (msg->reason == nGUIExt::MOUSE_LCLICK || msg->reason == nGUIExt::MOUSE_MCLICK) {
+        const bool is_move_pos = msg->pSender != nullptr ? msg->pSender->getCurrentPos() != msg->pSender->getOldPos() : false;
+        if (mpCtrlMenu != nullptr && mpCtrlMenu->getCurrentPos() == MENU_IF_FILTER) {
+            if (!is_move_pos) {
+                return 0;
+            }
+        } else {
+            if (mpCtrlMenu != nullptr) {
+                mpCtrlMenu->setCurrentPos(MENU_IF_FILTER, false);
+            }
+            if (!is_move_pos) {
+                evCtrlMenuMoveV(msg);
+                return 0;
+            }
+        }
     }
-    const s32 current_pos = mpCtrlFilter->getCurrentPos();
-    s32 next_pos;
-    if (msg_reason == nGUIExt::KEYBOARD_CHAT_CHANNEL_NEXT) {
-        next_pos = (current_pos + 1) % filter_num;
-    } else if (msg_reason == nGUIExt::KEYBOARD_CHAT_CHANNEL_BACK) {
-        next_pos = (filter_num + current_pos - 1) % filter_num;
-    } else {
-        return 0;
-    }
-    if (next_pos == current_pos) {
-        return 0;
-    }
-    mpCtrlFilter->setCurrentPos(next_pos, false);
-    if (mpCtrlFilterLR != nullptr) {
-        mpCtrlFilterLR->setCurrentPos(next_pos, false);
-    }
-    if (msg != nullptr) {
-        msg->changeSE = 3;
-    }
-    setInputEvent(76);
+    syncCtrlFilter(msg->pSender);
+    msg->changeSE = 3;
+    setInputEvent(INPUTEVENT_FILTER_MOVE);
     return 0;
 }
 
@@ -726,79 +582,24 @@ u32 uGUIChat::evCtrlFilterToMenu(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIChat::evCtrlFilterMove(cControl::Message* msg) {
-    DDON_STUB("uGUIChat::evCtrlFilterMove")
-    return {};
-}
-
 u32 uGUIChat::evCtrlFilterDecide(cControl::Message* msg) {
-    // Approximate from the ELF
     if (msg != nullptr) {
-        cControl* t0 = msg->pSender;
-        if (t0 != nullptr) {
-            if (static_cast<unsigned int>(t0->mCurrentPos) <= 1) {
-                evCtrlFilterMove(msg);
-                return 0;
-            } else {
-                if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-                    if (mpCtrlMenu != nullptr) {
-                        mpCtrlMenu->setCurrentPos(3, false);
-                        if (msg->pSender != mpCtrlFilter) {
-                            if (msg->pSender == mpCtrlFilterLR) {
-                                if (mpCtrlFilter != nullptr) {
-                                    if (msg->pSender != nullptr) {
-                                        mpCtrlFilter->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
-                                    } else {
-                                        mpCtrlFilter->resetItemNum(0, static_cast<const u32*>(nullptr), 0);
-                                    }
-                                }
-                            }
-                        } else {
-                            if (mpCtrlFilterLR != nullptr) {
-                                if (msg->pSender != nullptr) {
-                                    mpCtrlFilterLR->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
-                                } else {
-                                    mpCtrlFilterLR->resetItemNum(0, static_cast<const u32*>(nullptr), 0);
-                                }
-                            }
-                        }
-                    } else {
-                        if (t0 != mpCtrlFilter) {
-                            if (t0 == mpCtrlFilterLR) {
-                                if (mpCtrlFilter != nullptr) {
-                                    mpCtrlFilter->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
-                                }
-                            }
-                        } else {
-                            if (mpCtrlFilterLR != nullptr) {
-                                mpCtrlFilterLR->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
-                            }
-                        }
-                    }
-                } else {
-                    if (t0 != mpCtrlFilter) {
-                        if (t0 == mpCtrlFilterLR) {
-                            if (mpCtrlFilter != nullptr) {
-                                mpCtrlFilter->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
-                            }
-                        }
-                    } else {
-                        if (mpCtrlFilterLR != nullptr) {
-                            mpCtrlFilterLR->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
-                        }
-                    }
-                }
-                msg->changeSE = 4;
-                setInputEvent(77u);
-                return 1;
-            }
-        } else {
+        const u32 ctrl_filter_pos = msg->pSender != nullptr ? msg->pSender->getCurrentPos() : 0;
+        if (ctrl_filter_pos <= 1) {
             evCtrlFilterMove(msg);
             return 0;
         }
-    } else {
-        return 0;
+        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+            if (mpCtrlMenu != nullptr) {
+                mpCtrlMenu->setCurrentPos(MENU_IF_FILTER, false);
+            }
+        }
+        syncCtrlFilter(msg->pSender);
+        msg->changeSE = 4;
+        setInputEvent(INPUTEVENT_FILTER_DECIDE);
+        return 1;
     }
+    return 0;
 }
 
 u32 uGUIChat::evCtrlLogCancel(cControl::Message* msg) {
@@ -1013,6 +814,14 @@ u32 uGUIChat::evCtrlYoNDelMove(cControl::Message* msg) {
     return 0;
 }
 
+u32 uGUIChat::evCtrlYoNDelCancel(cControl::Message* msg) {
+    if (msg != nullptr) {
+        msg->changeSE = 5;
+    }
+    setInputEvent(93u);
+    return 1;
+}
+
 u32 uGUIChat::evCtrlYoNDelDecide(cControl::Message* msg) {
     if (msg != nullptr) {
         if (mpCtrlFilter != nullptr) {
@@ -1024,14 +833,6 @@ u32 uGUIChat::evCtrlYoNDelDecide(cControl::Message* msg) {
         }
     }
     return 0;
-}
-
-u32 uGUIChat::evCtrlYoNDelCancel(cControl::Message* msg) {
-    if (msg != nullptr) {
-        msg->changeSE = 5;
-    }
-    setInputEvent(93u);
-    return 1;
 }
 
 u32 uGUIChat::evCtrlYoNDelClick(cControl::Message* msg) {
@@ -1075,18 +876,499 @@ u32 uGUIChat::evCtrlFormLCancel(cControl::Message* msg) {
     return 1;
 }
 
+__attribute__((weak)) u32 uGUIChat::evCtrlMenuSpecialKeyMoveAddress(cControl::Message* msg) {
+    DDON_STUB("uGUIChat::evCtrlMenuSpecialKeyMoveAddress")
+    return {};
+}
+
+u32 uGUIChat::evCtrlMenuSpecialKeyMoveFilter(cControl::Message* msg) {
+    const nGUIExt::MSG_REASON msg_reason = msg != nullptr ? msg->reason : nGUIExt::MESSAGE_REASON_MAX;
+    if (mpCtrlFilter == nullptr) {
+        return 0;
+    }
+    const s32 filter_num = mpCtrlFilter->getItemNum();
+    if (filter_num < 2) {
+        return 0;
+    }
+    const s32 current_pos = mpCtrlFilter->getCurrentPos();
+    s32 next_pos;
+    if (msg_reason == nGUIExt::KEYBOARD_CHAT_CHANNEL_NEXT) {
+        next_pos = (current_pos + 1) % filter_num;
+    } else if (msg_reason == nGUIExt::KEYBOARD_CHAT_CHANNEL_BACK) {
+        next_pos = (filter_num + current_pos - 1) % filter_num;
+    } else {
+        return 0;
+    }
+    if (next_pos == current_pos) {
+        return 0;
+    }
+    mpCtrlFilter->setCurrentPos(next_pos, false);
+    if (mpCtrlFilterLR != nullptr) {
+        mpCtrlFilterLR->setCurrentPos(next_pos, false);
+    }
+    if (msg != nullptr) {
+        msg->changeSE = 3;
+    }
+    setInputEvent(76);
+    return 0;
+}
+
+void uGUIChat::updateFilter() {
+    u32 uChNum = static_cast<sGUIExt*>(sGUI::getInstance())->getChatEnableChNum();
+    if (uChNum == 0) {
+        return;
+    }
+    u32 visible_tab_num = uChNum;
+    if (uChNum < sGUIExt::cChat::CH_MAX) {
+        visible_tab_num++;
+    }
+    mTab.setVisibleTabMax(visible_tab_num);
+    for (u32 i = 0; i < visible_tab_num; i++) {
+        const MT_CTSTR tab_name = i < uChNum ? static_cast<sGUIExt*>(sGUI::getInstance())->getChatCh(i).mName : static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 42);
+        mTab.setTabMessage(i, tab_name);
+    }
+    if (mpCtrlFilter != nullptr) {
+        u32 uFocusIdx = mpCtrlFilter->getCurrentPos();
+        if (uFocusIdx >= visible_tab_num) {
+            uFocusIdx = visible_tab_num - 1;
+            mpCtrlFilter->setCurrentPos(uFocusIdx, false);
+        }
+        mpCtrlFilter->resetItemNum(visible_tab_num, nullptr, uFocusIdx);
+        syncCtrlFilter(mpCtrlFilter);
+        mTab.setupMouseTouchList(mpCtrlFilter, -1);
+        mTab.setFocus(uFocusIdx, true, true);
+    }
+    orUpdF(UPDF_LOG_RESET | UPDF_FILTER);
+}
+
 __attribute__((weak)) void uGUIChat::updateDisp() {
     DDON_STUB("uGUIChat::updateDisp")
     /* stub */
 }
 
-__attribute__((weak)) void uGUIChat::setMenuPointerPos(s32 menuPos) {
-    DDON_STUB("uGUIChat::setMenuPointerPos")
+void uGUIChat::updateInit() {
+    bootup();
+}
+
+void uGUIChat::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGUICList == nullptr) {
+        return;
+    }
+    mpGUICList->kill();
+    mpGUICList = nullptr;
+}
+
+void uGUIChat::move() {
+    mIsMenuUISubMenu = false;
+    const bool is_button_guide_enable = !mIsForbid && mBootUp && sChat::getInstance()->checkChatOk();
+    mBtnGuide.setFocusCtrl(is_button_guide_enable);
+    uGUIBase::move();
+    if (mReqNActive != REQNACT_NONE) {
+        disableMenu(true);
+        if (mReqNActive == REQNACT_DISPOFF) {
+            mAlpha = 0.0f;
+        }
+        mReqNActive = REQNACT_NONE;
+    }
+    const u32 uPrioDefault = isMenuUI() || sFlag::getInstance()->chkFlag_Status(8) ? sGUIExt::PRIOGRP_ONFADE : sGUIExt::PRIOGRP_HUD;
+    replacePriority(uPrioDefault);
+    if (!cmpCurrentFunc(&uGUIChat::updateWaitAddressCL) && mpGUICList != nullptr) {
+        mpGUICList->kill();
+        mpGUICList = nullptr;
+    }
+    if (mChatLogWork.mpInstNull != nullptr) {
+        f32 fPosY = mChatLogWork.mpInstNull->getPositionY();
+        f32 fPosYSet = fPosY + (mChatLogWork.mPosYTgt - fPosY) * 0.5f;
+        if (fabs(fPosYSet) < 1.0f) {
+            fPosYSet = 0.0f;
+        }
+        mChatLogWork.mpInstNull->setPositionY(fPosYSet);
+    }
+    mIsLoadingStateOld = sFlag::getInstance()->chkFlag_Status(8);
+}
+
+void uGUIChat::disableMenu(bool bClearInputForm) {
+    if (bClearInputForm) {
+        mInputString = "";
+    }
+    if (mpCtrlMenu != nullptr) {
+        mpCtrlMenu->setFocus(false);
+    }
+    mPosSendMsgRec = -1;
+    mRno = 0;
+    mIsEditCh = false;
+    orUpdF(UPDF_ALL);
+    mPopWndwAddCh.mTextBox.closeKeyboard(true);
+    if (cmpCurrentFunc(&uGUIChat::updateWaitInput)) {
+        sKeyboardInterface::getInstance()->requestClose(true);
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->cancelStopBrowserOperate();
+    setNextFunc(&uGUIChat::updateWait);
+    static_cast<sGUIExt*>(sGUI::getInstance())->moveMenuUIF();
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isSpUIF(sGUIExt::SPUIF_DOGMAORB)) {
+        mAlpha = 0.0f;
+    }
+}
+
+bool uGUIChat::isMenuUI() const {
+    bool is_menu_ui = cmpCurrentFunc(&uGUIChat::updateWaitMenu)
+        | cmpCurrentFunc(&uGUIChat::updateWaitInput)
+        | cmpCurrentFunc(&uGUIChat::updateWaitAddCh)
+        | cmpCurrentFunc(&uGUIChat::updateWaitAddress)
+        | cmpCurrentFunc(&uGUIChat::updateWaitAddressCL)
+        | cmpCurrentFunc(&uGUIChat::updateWaitLog)
+        | cmpCurrentFunc(&uGUIChat::updateWaitLogSubCmd)
+        | cmpCurrentFunc(&uGUIChat::updateWaitFilterSubCmd)
+        | cmpCurrentFunc(&uGUIChat::updateWaitFilterSubCmdDelete)
+        | cmpCurrentFunc(&uGUIChat::updateWaitFrame);
+    return is_menu_ui;
+}
+
+void uGUIChat::updateWaitAddressCL() {
+    mBtnGuide.update();
+    bool bNext = false;
+    switch (mRnoTell) {
+    case TELL_RNO_COMMUNITY_OPEN_WAIT:
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->mpGUICommunityList == nullptr) {
+            mpGUICList = new (16u) uGUICommunityList(uGUICommunityList::ACTIVE_LIST, uGUICommunityList::ACTIVE_LIST_BIT, uGUICommunityList::TELL_ONLY_BIT | uGUICommunityList::CTRL_CHAT_BIT, true);
+            if (mpGUICList != nullptr) {
+                sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_PMNT), mpGUICList, getUnitGroup());
+            }
+            mRnoTell = TELL_RNO_MOVE;
+        }
+        break;
+    case TELL_RNO_MOVE:
+        if (mpGUICList != nullptr) {
+            if (mpGUICList->getResult() == RESULT_EXIT) {
+                if (mpGUICList->getExEndType() == uGUICommunityList::NORMAL) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->setChatArea(sChat::CHAT_AREA_TELL);
+                    bNext = true;
+                } else {
+                    if (mpCtrlAddress != nullptr) {
+                        mpCtrlAddress->setCurrentPos(mAddressOld, false);
+                    }
+                    mPopWndwAddress.mCursor.setCtrlPos(mAddressOld, true);
+                }
+                if (mpGUICList != nullptr) {
+                    mpGUICList->kill();
+                    mpGUICList = nullptr;
+                }
+                orUpdF(UPDF_FORM);
+            } else if (!mpGUICList->isWindowActive()) {
+                mpGUICList->setWindowActive(true);
+            }
+        }
+        if (mpGUICList == nullptr) {
+            if (bNext) {
+                setNextFunc(&uGUIChat::updateWaitMenu);
+            } else {
+                setNextFunc(&uGUIChat::updateWaitAddress);
+            }
+        }
+        break;
+    }
+    updateDisp();
+}
+
+void uGUIChat::draw(cDraw* pDraw) {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->getCharacterEditMode() == 0) {
+        this->uGUIBase::draw(pDraw);
+    }
+}
+
+void uGUIChat::replacePriority(u32 uPrioGrp) {
+    if (mPriorityGroup == uPrioGrp) {
+        return;
+    }
+    this->uGUIBase::replacePriority(uPrioGrp);
+    mPriorityGroup = uPrioGrp;
+}
+
+void uGUIChat::moveInput() {
+    if (!isOperable()) {
+        return;
+    }
+    if (cmpCurrentFunc(&uGUIChat::updateHide)) {
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+        }
+    } else if (cmpCurrentFunc(&uGUIChat::updateIn)) {
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+        }
+    } else if (cmpCurrentFunc(&uGUIChat::updateWait)) {
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+        }
+    } else if (cmpCurrentFunc(&uGUIChat::updateWaitMenu)) {
+        if (mIsReqTellState) {
+            return;
+        }
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+        }
+        if (mpCtrlSpecialKey != nullptr) {
+            mpCtrlSpecialKey->execute();
+        }
+        if (mpCtrlFilterLR != nullptr) {
+            mpCtrlFilterLR->execute();
+        }
+        mChatWindow.clearMouseTouchListFlg(mpCtrlMenu, cControl::cMouseExecution::cMouseTouchInfo::MTIF_DISABLE);
+        const s32 ctrl_menu_pos = (mpCtrlMenu != nullptr) ? mpCtrlMenu->getCurrentPos() : -1;
+        if (ctrl_menu_pos == MENU_IF_FILTER) {
+            if (mpCtrlMenu != nullptr) {
+                mpCtrlMenu->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpCtrlFilter != nullptr) {
+                mpCtrlFilter->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+        } else {
+            if (mpCtrlMenu != nullptr) {
+                mpCtrlMenu->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpCtrlFilter != nullptr) {
+                mpCtrlFilter->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+        }
+        if (mpCtrlMenu != nullptr) {
+            mpCtrlMenu->execute();
+        }
+        if (mpCtrlFilter != nullptr) {
+            mpCtrlFilter->execute();
+        }
+    } else if (cmpCurrentFunc(&uGUIChat::updateWaitInput)) {
+        if (mpCtrlForm != nullptr) {
+            mpCtrlForm->execute();
+        }
+        if (mpCtrlSpecialKey != nullptr) {
+            mpCtrlSpecialKey->execute();
+        }
+    } else if (cmpCurrentFunc(&uGUIChat::updateWaitAddCh)) {
+        switch (mRno0) {
+            case RNO_CHADD_SETNAME:
+                if (mpCtrl != nullptr) {
+                    mpCtrl->execute();
+                }
+                if (mpCtrlAddChVl != nullptr) {
+                    mpCtrlAddChVl->execute();
+                }
+                {
+                    const bool isSelectButton = (mpCtrlAddChVl != nullptr && mpCtrlAddChVl->getCurrentPos() == 1);
+                    if (mpCtrlYoN != nullptr) {
+                        if (isSelectButton) {
+                            mpCtrlYoN->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+                        } else {
+                            mpCtrlYoN->orCtrlF(cControl::CTRLF_DISABLEKEY);
+                        }
+                        mpCtrlYoN->execute();
+                    }
+                }
+                break;
+            case RNO_CHADD_SETNAMEWAIT:
+                mPopWndwAddCh.mTextBox.execute();
+                break;
+            case RNO_CHADD_SETFILTER:
+                if (mpCtrl != nullptr) {
+                    mpCtrl->execute();
+                }
+                mPopWndwAddChFilter.execute();
+                break;
+            default:
+                break;
+        }
+    } else if (cmpCurrentFunc(&uGUIChat::updateWaitAddress)) {
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+        }
+        if (mpCtrlAddress != nullptr) {
+            mpCtrlAddress->execute();
+        }
+    } else if (cmpCurrentFunc(&uGUIChat::updateWaitLog)) {
+        mLogList.moveInput();
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+        }
+        if (mpCtrlLog != nullptr) {
+            mpCtrlLog->execute();
+        }
+        mChatWindow.orMouseTouchListFlg(mpCtrlMenu, cControl::cMouseExecution::cMouseTouchInfo::MTIF_DISABLE);
+        if (mpCtrlMenu != nullptr) {
+            mpCtrlMenu->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            mpCtrlMenu->execute();
+        }
+        if (mpCtrlFilter != nullptr) {
+            mpCtrlFilter->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            mpCtrlFilter->execute();
+        }
+    } else if (cmpCurrentFunc(&uGUIChat::updateWaitFilterSubCmd)) {
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+        }
+        if (mpCtrlFilterSubCmd != nullptr) {
+            mpCtrlFilterSubCmd->execute();
+        }
+    } else if (cmpCurrentFunc(&uGUIChat::updateWaitFilterSubCmdDelete)) {
+        if (mpCtrl != nullptr) {
+            mpCtrl->execute();
+        }
+        if (mpCtrlYoNDel != nullptr) {
+            mpCtrlYoNDel->execute();
+        }
+    }
+}
+
+void uGUIChat::updateHide() {
+    f32 v0_1;
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isChatDefaultBoot()) {
+        v0_1 = 0.0f;
+    } else {
+        v0_1 = mFrmNoneCtrl;
+    }
+    mFrmCntNoneCtrl = v0_1;
+    mAlpha = 0.0f;
+    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
+    u32 v1_0;
+    if (!mBootUpReq) {
+        return;
+    } else {
+        execDirectChat();
+        v1_0 = mUpdF;
+        if ((mUpdF & 7u) == 0) {
+            if (mFrmCntNoneCtrl > 0.0f) {
+            } else {
+                goto region_a27550;
+            }
+        }
+    }
+    mBootUp = true;
+    mBootUpReq = false;
+    mUpdF = v1_0 | 31u;
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateIn);
+    setButtonGuide(true);
+    region_a27550:;
+    updateDisp();
+}
+
+void uGUIChat::updateIn() {
+    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
+    execDirectChat();
+    mAlpha = mAlpha + (sMain::getInstance()->mDeltaTime * 0.5f);
+    if (mAlpha >= 1.0f) {
+        mAlpha = 1.0f;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateWait);
+        setButtonGuide(true);
+    }
+    updateDisp();
+}
+
+void uGUIChat::updateWait() {
+    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
+    if (mIsReqTellState) {
+        enableMenu();
+    } else {
+        execDirectChat();
+        if (!static_cast<sGUIExt*>(sGUI::getInstance())->mChat.mIsDefaultBoot) {
+            mFrmCntNoneCtrl = sMain::getInstance()->mDeltaTime + mFrmCntNoneCtrl;
+            if (mFrmCntNoneCtrl >= mFrmNoneCtrl) {
+                mFrmCntNoneCtrl = 0.0f;
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateOutToHide);
+                setButtonGuide(true);
+            } else {
+                updateDisp();
+            }
+        } else {
+            updateDisp();
+        }
+    }
+}
+
+void uGUIChat::updateWaitMenu() {
+    mBtnGuide.update();
+    if (mIsReqTellState) {
+        if (mpCtrlMenu != nullptr) {
+            mpCtrlMenu->setCurrentPos(MENU_IF_INPUT, false);
+        }
+        const u32 address_pos = getAddressFromChatArea(static_cast<sGUIExt*>(sGUI::getInstance())->getChatArea());
+        if (mpCtrlAddress != nullptr) {
+            mpCtrlAddress->setCurrentPos(address_pos, false);
+        }
+        mAddressOld = address_pos;
+        mIsReqTellState = false;
+    } else {
+        execDirectChat();
+    }
+    updateDisp();
+    setMenuPointerPos(mpCtrlMenu != nullptr ? mpCtrlMenu->getCurrentPos() : 0);
+}
+
+__attribute__((weak)) void uGUIChat::updateWaitInput() {
+    DDON_STUB("uGUIChat::updateWaitInput")
     /* stub */
 }
 
-__attribute__((weak)) void uGUIChat::execDirectChat() {
-    DDON_STUB("uGUIChat::execDirectChat")
+void uGUIChat::updateWaitAddCh() {
+    mBtnGuide.update();
+    switch (mRno0) {
+    case 0:
+        if (mpCtrlAddChVl != nullptr) {
+            mpCtrlAddChVl->setCurrentPos(0, false);
+        }
+        if (mpCtrlYoN != nullptr) {
+            mpCtrlYoN->setCurrentPos(0, false);
+        }
+        mPopWndwAddCh.mTextBox.setFocus(true);
+        mPopWndwAddCh.mBtnDecide.setFocus(false);
+        mPopWndwAddCh.mBtnCancel.setFocus(false);
+        mRno0 = 1;
+        break;
+    case 2:
+        if (mPopWndwAddCh.mTextBox.isEndKeyboard()) {
+            mRno0 = 1;
+        }
+        break;
+    }
+    updateDisp();
+    if (mRno0 != 3) {
+        mPopWndwAddCh.mTextBox.update();
+        mPopWndwAddCh.mBtnDecide.update();
+        mPopWndwAddCh.mBtnCancel.update();
+    } else {
+        mPopWndwAddChFilter.update();
+    }
+}
+
+void uGUIChat::updateWaitAddress() {
+    mPopWndwAddress.update();
+    mBtnGuide.update();
+    updateDisp();
+}
+
+void uGUIChat::updateWaitLog() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->hidePointer(getBasePointerPriority() + 1u);
+    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
+    updateDisp();
+}
+
+void uGUIChat::updateWaitFilterSubCmd() {
+    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
+    updateDisp();
+    mPopWndwChSubCmd.update();
+}
+
+void uGUIChat::updateWaitFilterSubCmdDelete() {
+    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
+    updateDisp();
+    (&mPopWndwYoN.mBtnDecide)->update();
+    (&mPopWndwYoN.mBtnCancel)->update();
+}
+
+__attribute__((weak)) void uGUIChat::moveEvent() {
+    DDON_STUB("uGUIChat::moveEvent")
     /* stub */
 }
 
@@ -1115,11 +1397,6 @@ void uGUIChat::enableMenu() {
     mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIChat::updateWaitMenu);
     setButtonGuide(true);
     static_cast<sGUIExt*>(sGUI::getInstance())->moveMenuUIF();
-}
-
-__attribute__((weak)) void uGUIChat::disableMenu(bool bClearInputForm) {
-    DDON_STUB("uGUIChat::disableMenu")
-    /* stub */
 }
 
 void uGUIChat::setButtonGuide(bool bReset) {
@@ -1229,26 +1506,233 @@ bool uGUIChat::startInput(bool bPad, bool bSendMsgAtInputEnd) {
     return true;
 }
 
-__attribute__((weak)) void uGUIChat::evFilterDecide() {
-    DDON_STUB("uGUIChat::evFilterDecide")
+void uGUIChat::evFilterDecide() {
+    if (cmpCurrentFunc(&uGUIChat::updateWaitLog)) {
+        setNextFunc(&uGUIChat::updateWaitMenu);
+        orUpdF(UPDF_LOG_RESIZE);
+    }
+    if (mpCtrlFilter) {
+        const u32 ctrl_filter_pos = mpCtrlFilter->getCurrentPos();
+        if (ctrl_filter_pos == sGUIExt::cChat::CH_CUSTOM0 || ctrl_filter_pos == sGUIExt::cChat::CH_CUSTOM1) {
+            const u32 chat_channel_num = static_cast<sGUIExt*>(sGUI::getInstance())->getChatEnableChNum();
+            if (ctrl_filter_pos < chat_channel_num) {
+                mPopWndwChSubCmd.clearList();
+                mPopWndwChSubCmd.addList(getGMDMsg(5, 0));
+                mPopWndwChSubCmd.addList(getGMDMsg(7, 0));
+                if (mpCtrlFilterSubCmd) {
+                    mpCtrlFilterSubCmd->setCurrentPos(0, false);
+                    mPopWndwChSubCmd.mCursor.setCtrlPos(mpCtrlFilterSubCmd->getCurrentPos(), true);
+                }
+                setNextFunc(&uGUIChat::updateWaitFilterSubCmd);
+            } else {
+                mIsEditCh = false;
+                mRno0 = 0;
+                mPopWndwAddCh.mTextBox.setMessage("");
+                setNextFunc(&uGUIChat::updateWaitAddCh);
+            }
+        }
+    }
+    if (mpCtrlFilter && mpCtrlFilter->getCurrentPos() != mpCtrlFilter->getOldPos()) {
+        setButtonGuide(true);
+        orUpdF(UPDF_LOG_RESET);
+    }
+    orUpdF(UPDF_FILTER | UPDF_FORM);
+}
+
+__attribute__((weak)) void uGUIChat::updateWaitLogSubCmd() {
+    DDON_STUB("uGUIChat::updateWaitLogSubCmd")
     /* stub */
 }
 
-bool uGUIChat::onKeyEvent(const nInputTextKeyboardHook::Keycode& keycode) {
-    return this->uGUIBase::onKeyEvent(keycode);
+void uGUIChat::execDirectChat() {
+    if (!isOperable()) {
+        return;
+    }
+    u32 direct_chat_key = 0;
+    u32 modifier = 0;
+    sInputManager::getInstance()->getCustomKeySetting(nKeyCustom::KEY_CUSTOM_UI_DIRECT_CHAT, direct_chat_key, modifier);
+    if (!sKeyboard::getInstance()->getTrigger(direct_chat_key, sKeyboard::TYPE_DEFAULT)) {
+        bool bDirectChatOk = cGUIUtility::IsDirectChat();
+        if (!bDirectChatOk) {
+            return;
+        }
+        struct KeyData {
+            u32 mKeyType;
+            MT_CTSTR mChar;
+        };
+        static const KeyData key_datas[] = {
+                { sKeyboard::KB_SPACE, " " },
+                { sKeyboard::KB_0, "0" },
+                { sKeyboard::KB_1, "1" },
+                { sKeyboard::KB_2, "2" },
+                { sKeyboard::KB_3, "3" },
+                { sKeyboard::KB_4, "4" },
+                { sKeyboard::KB_5, "5" },
+                { sKeyboard::KB_6, "6" },
+                { sKeyboard::KB_7, "7" },
+                { sKeyboard::KB_8, "8" },
+                { sKeyboard::KB_9, "9" },
+                { sKeyboard::KB_A, "a" },
+                { sKeyboard::KB_B, "b" },
+                { sKeyboard::KB_C, "c" },
+                { sKeyboard::KB_D, "d" },
+                { sKeyboard::KB_E, "e" },
+                { sKeyboard::KB_F, "f" },
+                { sKeyboard::KB_G, "g" },
+                { sKeyboard::KB_H, "h" },
+                { sKeyboard::KB_I, "i" },
+                { sKeyboard::KB_J, "j" },
+                { sKeyboard::KB_K, "k" },
+                { sKeyboard::KB_L, "l" },
+                { sKeyboard::KB_M, "m" },
+                { sKeyboard::KB_N, "n" },
+                { sKeyboard::KB_O, "o" },
+                { sKeyboard::KB_P, "p" },
+                { sKeyboard::KB_Q, "q" },
+                { sKeyboard::KB_R, "r" },
+                { sKeyboard::KB_S, "s" },
+                { sKeyboard::KB_T, "t" },
+                { sKeyboard::KB_U, "u" },
+                { sKeyboard::KB_V, "v" },
+                { sKeyboard::KB_W, "w" },
+                { sKeyboard::KB_X, "x" },
+                { sKeyboard::KB_Y, "y" },
+                { sKeyboard::KB_Z, "z" },
+                { sKeyboard::KB_NUMPAD0, "0" },
+                { sKeyboard::KB_NUMPAD1, "1" },
+                { sKeyboard::KB_NUMPAD2, "2" },
+                { sKeyboard::KB_NUMPAD3, "3" },
+                { sKeyboard::KB_NUMPAD4, "4" },
+                { sKeyboard::KB_NUMPAD5, "5" },
+                { sKeyboard::KB_NUMPAD6, "6" },
+                { sKeyboard::KB_NUMPAD7, "7" },
+                { sKeyboard::KB_NUMPAD8, "8" },
+                { sKeyboard::KB_NUMPAD9, "9" },
+                { sKeyboard::KB_MULTIPLY, "*" },
+                { sKeyboard::KB_ADD, "+" },
+                { sKeyboard::KB_SEPARATOR, "|" },
+                { sKeyboard::KB_SUBTRACT, "-" },
+                { sKeyboard::KB_DECIMAL, "." },
+                { sKeyboard::KB_DIVIDE, "/" },
+                { sKeyboard::KB_OEM_PLUS, ":" },
+                { sKeyboard::KB_OEM_COMMA, "," },
+                { sKeyboard::KB_OEM_MINUS, "-" },
+                { sKeyboard::KB_OEM_PERIOD, "." },
+                { sKeyboard::KB_OEM_1, ":" },
+                { sKeyboard::KB_OEM_2, "/" },
+                { sKeyboard::KB_OEM_3, "@" },
+                { sKeyboard::KB_OEM_4, "[" },
+                { sKeyboard::KB_OEM_5, "\\" },
+                { sKeyboard::KB_OEM_6, "]" },
+        };
+        bool is_char_key_on = false;
+        if (!sKeyboard::getInstance()->getOn(sKeyboard::KB_CONTROL, sKeyboard::TYPE_DEFAULT) && !sKeyboard::getInstance()->getOn(sKeyboard::KB_MENU, sKeyboard::TYPE_DEFAULT)) {
+            for (u32 i = 0; i < 63; i++) {
+                const KeyData& key_data = key_datas[i];
+                if (sKeyboard::getInstance()->getTrigger(key_data.mKeyType, sKeyboard::TYPE_DEFAULT)) {
+                    is_char_key_on = true;
+                    break;
+                }
+            }
+        }
+        if (!is_char_key_on) {
+            return;
+        }
+    }
+    mIsDirectInput = true;
+    if (cmpCurrentFunc(&uGUIChat::updateWaitMenu)) {
+        if (mpCtrlMenu != nullptr) {
+            mpCtrlMenu->setCurrentPos(MENU_IF_INPUT, false);
+        }
+        orUpdF(UPDF_FORM);
+    } else {
+        enableMenu();
+    }
+    startInput(false, true);
 }
 
-MtObject* uGUIChat::MyDTI::newInstance() const {
-    return new (16u) uGUIChat;
+void uGUIChat::updateOutToHide() {
+    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
+    execDirectChat();
+    mAlpha = mAlpha + (sMain::getInstance()->mDeltaTime * -0.5f);
+    if (0.0f >= mAlpha) {
+        mAlpha = 0.0f;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateHide);
+        setButtonGuide(true);
+    }
+    updateDisp();
 }
 
-const MtDTI& uGUIChat::cWindow::getDTI() const {
-    return uGUIChat::cWindow::DTI;
+void uGUIChat::setMenuPointerPos(s32 menuPos) {
+    switch (menuPos) {
+    case MENU_IF_INPUT:
+        if (mpObjNullPointerPosForm != nullptr) {
+            MtVector2 vPos(mpObjNullPointerPosForm->getMatrix().pos().x, mpObjNullPointerPosForm->getMatrix().pos().y);
+            setPointerPosReq(vPos, getBasePointerPriority());
+        }
+        break;
+    case MENU_IF_FILTER: {
+        const u32 ctrl_filter_pos = mpCtrlFilter != nullptr ? mpCtrlFilter->getCurrentPos() : 0;
+        cGUIObjNull* const null_pointer_obj = mTab.getNullPointerObj(ctrl_filter_pos);
+        if (null_pointer_obj != nullptr) {
+            MtVector2 vPos(null_pointer_obj->getMatrix().pos());
+            setPointerPosReq(vPos, getBasePointerPriority());
+        }
+        break;
+    }
+    case MENU_IF_ADDRESS:
+        if (mpObjNullPointerPosAddress != nullptr) {
+            MtVector2 vPos(mpObjNullPointerPosAddress->getMatrix().pos().x, mpObjNullPointerPosAddress->getMatrix().pos().y);
+            setPointerPosReq(vPos, getBasePointerPriority());
+        }
+        break;
+    }
 }
 
-__attribute__((weak)) void uGUIChat::cWindow::setup(uGUIChat* pParentGUI) {
-    DDON_STUB("uGUIChat::cWindow::setup")
-    /* stub */
+void uGUIChat::cPopWndwChSubCmd::update() {
+    mCursor.update();
+    if (mpParentGUI != nullptr) {
+        const s32 pos = mpParentGUI->mpCtrlFilterSubCmd != nullptr ? mpParentGUI->mpCtrlFilterSubCmd->getCurrentPos() : 0;
+        for (s32 i = 0; i < static_cast<s32>(mListCount); i++) {
+            const u32 seq_id = (pos == i) ? 4 : 1;
+            cGUIUtility::setSequenceId(mpInstMsg[i], seq_id, true);
+            cGUIUtility::setSizeX(mpObjMouseOver[i], mCursorWidth);
+        }
+    }
+}
+
+void uGUIChat::updateWaitFrame() {
+    if (mWaitFrame > 0) {
+        mWaitFrame = mWaitFrame - 1;
+    } else {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(mpNextFunc);
+        setButtonGuide(true);
+        mpNextFunc = static_cast<void(uGUIChat::*)()>(0);
+    }
+    updateDisp();
+}
+
+void uGUIChat::updateDisableMenu() {
+    disableMenu(true);
+    updateDisp();
+}
+
+bool uGUIChat::evCtrlLogDecideCheck() {
+    bool is_decide = false;
+    const sChat::stMsgQueue* const msg_queue = mLogList.getCurrentMsgQueue();
+    if (msg_queue != nullptr) {
+        if (msg_queue->filterGroup < sChat::CHAT_FILTER_GROUP_PAWN || msg_queue->filterGroup >= sChat::CHAT_FILTER_GROUP_MAX) {
+            const u32 character_id = msg_queue->characterId;
+            if (character_id != 0 && character_id != static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId()) {
+                mLogSubMenuParam.characterId = msg_queue->characterId;
+                mLogSubMenuParam.mFirstName = msg_queue->mFirstName;
+                mLogSubMenuParam.mLastName = msg_queue->mLastName;
+                mLogSubMenuParam.mClanName = msg_queue->mClanName;
+                is_decide = true;
+            }
+        }
+    }
+    return is_decide;
 }
 
 void uGUIChat::cWindow::setWindowSizeH(bool isLarge, bool isLogMode) {
@@ -1280,115 +1764,90 @@ void uGUIChat::cWindow::setWindowSizeH(bool isLarge, bool isLogMode) {
     mIsLarge = isLarge;
 }
 
-MtObject* uGUIChat::cWindow::MyDTI::newInstance() const {
-    return new (16u) uGUIChat::cWindow;
-}
-
-const MtDTI& uGUIChat::cPopWndwChSubCmd::getDTI() const {
-    return uGUIChat::cPopWndwChSubCmd::DTI;
-}
-
-void uGUIChat::cPopWndwChSubCmd::setup() {
-    if (mpParentGUI == nullptr) {
-        return;
-    }
-    const f32 fCsrW = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(8));
-    const f32 fCsrH = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(9));
-    const f32 mouse_over_w = static_cast<f32>(mpParentGUI->getVariableInitParamS32FromId(30));
-    cGUIInstAnimation* pInst = static_cast<cGUIInstAnimation*>(mpParentGUI->getInstance(256, false));
-    if (pInst != nullptr) {
-        pInst->setVisible(false);
-        for (u32 i = 0; i < DISPLIST_MAX; i++) {
-            mpInstMsg[i] = static_cast<cGUIInstAnimation*>(mpParentGUI->ManageDuplicate(pInst, pInst->getParent()));
-            if (mpInstMsg[i] != nullptr) {
-                mpInstMsg[i]->setVisible(true);
-                mpInstMsg[i]->setExecute(true);
-                mpObjMsg[i] = static_cast<cGUIObjMessage*>(mpParentGUI->getObjectFromId(mpInstMsg[i], 9));
-                cGUIUtility::setSizeX(mpObjMsg[i], fCsrW);
-                mpParentGUI->getCastObject(mpObjMouseOver[i], mpInstMsg[i], 15);
-                cGUIUtility::setSizeX(mpObjMouseOver[i], mouse_over_w);
-            }
+void uGUIChat::cPopWndwChSubCmd::adjustWindow() {
+    cGUIInstAnimation* mpINST_msg_dialog_b01;
+    mpParentGUI->getCastInstance(mpINST_msg_dialog_b01, 351);
+    cGUIObjMessage* mpOBJ_msg_dialog_b01_m_dialog_b;
+    mpParentGUI->getCastObject(mpOBJ_msg_dialog_b01_m_dialog_b, 351, 9);
+    const f32 INST_msg_dialog_b01_x = cGUIUtility::getPosX(mpINST_msg_dialog_b01);
+    const f32 INST_msg_dialog_b01_y = cGUIUtility::getPosY(mpINST_msg_dialog_b01);
+    const f32 obj_message_height = cGUIUtility::getSize(mpOBJ_msg_dialog_b01_m_dialog_b).y;
+    cGUIObjPolygon* const cell_lb = mWindow.getObj(uGUIBase::cAdjustableWindow::CELL_LB);
+    const MtFloat2 size_cell_lb = cGUIUtility::getSize(cell_lb);
+    const f32 margin_l = INST_msg_dialog_b01_x + size_cell_lb.x;
+    const f32 margin_b = size_cell_lb.y - INST_msg_dialog_b01_y - obj_message_height * 0.5f;
+    const f32 cursor_height = mCursor.getDistY();
+    MtSizeF window_size(mCursor.getSize().x + margin_l * 2.0f, cursor_height * mListCount + margin_b * 2.0f);
+    ::elf_d_ZL13FixWindowSizeRN8uGUIBase17cAdjustableWindowERK7MtSizeF(mWindow, window_size);
+    const f32 fPosYOfs = INST_msg_dialog_b01_y - (mListCount - 1) * cursor_height;
+    for (u32 i = 0; i < mListCount; i++) {
+        if (mpInstMsg[i] != nullptr) {
+            mpInstMsg[i]->setPositionY(fPosYOfs + i * cursor_height);
         }
     }
-    u32 chat_window20_ObjectIdTable[] = {1, 11, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-    mWindow._setup9(mpParentGUI, mpParentGUI->getInstance(255, false), chat_window20_ObjectIdTable, sizeof(chat_window20_ObjectIdTable) / sizeof(chat_window20_ObjectIdTable[0]), 2);
-    mCursor.setup(mpParentGUI, mpParentGUI->getInstance(374, false), MtFloat2(fCsrW, fCsrH), fCsrH);
-    mCursorWidth = mouse_over_w;
-}
-
-void uGUIChat::cPopWndwChSubCmd::clearList() {
-    if (mpParentGUI == nullptr) {
-        return;
-    }
     if (mpInstMsg[0] != nullptr) {
-        mpInstMsg[0]->cGUIInstance::setVisible(false);
-        mpParentGUI->setObjectMessage(static_cast<cGUIObject*>(mpObjMsg[0]), "", 0u, false);
+        MtVector4 v4Pos = mCursor.getPosition();
+        v4Pos.y = INST_msg_dialog_b01_y + obj_message_height * 0.5f - mListCount * cursor_height;
+        mCursor.setPosInit(v4Pos);
+        mCursor.setCtrlPos(0, false);
     }
-    if (mpInstMsg[1] != nullptr) {
-        mpInstMsg[1]->cGUIInstance::setVisible(false);
-        mpParentGUI->setObjectMessage(static_cast<cGUIObject*>(mpObjMsg[1]), "", 0u, false);
+}
+
+bool uGUIChat::isChatInput() const {
+    return mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateWaitInput);
+}
+
+MtRectF uGUIChat::getFormSize() const {
+    MtPointF point(0.0f, 0.0f);
+    MtSizeF size(0.0f, 0.0f);
+    cGUIObjTexture* const obj_tex_form_left = mpObjTexFormLeft;
+    if (obj_tex_form_left != nullptr) {
+        size = MtSize(MtSizeF(obj_tex_form_left->getSize()));
+        const MtVector3 p = obj_tex_form_left->getMatrix().pos();
+        point.x = p.x;
+        point.y = p.y - size.h * 0.5f;
     }
-    if (mpInstMsg[2] != nullptr) {
-        mpInstMsg[2]->cGUIInstance::setVisible(false);
-        mpParentGUI->setObjectMessage(static_cast<cGUIObject*>(mpObjMsg[2]), "", 0u, false);
+    size.w += cGUIUtility::getSize(mpObjTexFormCenter).x;
+    size.w += cGUIUtility::getSize(mpObjTexFormRight).x;
+    size *= cGUIUtility::getScaleForDefaultResolution(1.0f);
+    return MtRectF(point, size);
+}
+
+void uGUIChat::finish() {
+    mBootUp = false;
+    mAlpha = 0.0f;
+    disableMenu(true);
+    updateDisp();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChat::updateHide);
+    setButtonGuide(true);
+}
+
+void uGUIChat::noticeLogReset() {
+    if (!mIsForbid && !static_cast<sGUIExt*>(sGUI::getInstance())->isSpUIF(sGUIExt::SPUIF_DOGMAORB)) {
+        mAlpha = 1.0f;
     }
-    if (mpInstMsg[3] != nullptr) {
-        mpInstMsg[3]->cGUIInstance::setVisible(false);
-        mpParentGUI->setObjectMessage(static_cast<cGUIObject*>(mpObjMsg[3]), "", 0u, false);
+    orUpdF(UPDF_LOG_RESET);
+}
+
+bool uGUIChat::noticeLogAdd(s32 sFiterGrp) {
+    if (cmpCurrentFunc(&uGUIChat::updateHide)) {
+        return false;
     }
-    mListCount = 0;
+    if (sFiterGrp >= 0 && sFiterGrp < sChat::CHAT_FILTER_GROUP_MAX) {
+        sGUIExt::cChat::stChannel& ch = static_cast<sGUIExt*>(sGUI::getInstance())->getChatCh(mpCtrlFilter != nullptr ? mpCtrlFilter->getCurrentPos() : 0);
+        if (!sChat::getInstance()->checkFilter(sFiterGrp, ch.mFilterBit)) {
+            return false;
+        }
+    }
+    if (!mIsForbid && !static_cast<sGUIExt*>(sGUI::getInstance())->isSpUIF(sGUIExt::SPUIF_DOGMAORB)) {
+        mAlpha = 1.0f;
+    }
+    orUpdF(UPDF_LOG_ADD);
+    return true;
 }
 
-__attribute__((weak)) void uGUIChat::cPopWndwChSubCmd::adjustWindow() {
-    DDON_STUB("uGUIChat::cPopWndwChSubCmd::adjustWindow")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIChat::cPopWndwChSubCmd::update() {
-    DDON_STUB("uGUIChat::cPopWndwChSubCmd::update")
-    /* stub */
-}
-
-MtObject* uGUIChat::cPopWndwChSubCmd::MyDTI::newInstance() const {
-    return new (16u) uGUIChat::cPopWndwChSubCmd;
-}
-
-const MtDTI& uGUIChat::cPopWndwAddress::getDTI() const {
-    return uGUIChat::cPopWndwAddress::DTI;
-}
-
-uGUIChat::cPopWndwAddress::cPopWndwAddress() {
-    mCursorWidth = 0.0f;
-    memset(static_cast<void*>(&mpParentGUI), 0, 304ul);
-}
-
-__attribute__((weak)) void uGUIChat::cPopWndwAddress::setupList(cGUIInstance* pInst, u32 uNum) {
-    DDON_STUB("uGUIChat::cPopWndwAddress::setupList")
-    /* stub */
-}
-
-MtObject* uGUIChat::cPopWndwAddress::MyDTI::newInstance() const {
-    return new (16u) uGUIChat::cPopWndwAddress;
-}
-
-const MtDTI& uGUIChat::cPopWndwYoN::getDTI() const {
-    return uGUIChat::cPopWndwYoN::DTI;
-}
-
-MtObject* uGUIChat::cPopWndwYoN::MyDTI::newInstance() const {
-    return new (16u) uGUIChat::cPopWndwYoN;
-}
-
-const MtDTI& uGUIChat::cPopWndwAddCh::getDTI() const {
-    return uGUIChat::cPopWndwAddCh::DTI;
-}
-
-MtObject* uGUIChat::cPopWndwAddCh::MyDTI::newInstance() const {
-    return new (16u) uGUIChat::cPopWndwAddCh;
-}
-
-const MtDTI& uGUIChat::cCheckList::getDTI() const {
-    return uGUIChat::cCheckList::DTI;
+bool uGUIChat::onKeyEvent(const nInputTextKeyboardHook::Keycode& keycode) {
+    return this->uGUIBase::onKeyEvent(keycode);
 }
 
 MtSizeF uGUIChat::cCheckList::calcWindowSize(f32 totalWidth, f32 rowHeight, s32 rowNum, MtFloat2& outWindowFrameOffset, MtFloat2& outTitleOffset, MtFloat2& outCheckboxOffset, MtFloat2& outButtonOffset) {
@@ -1416,39 +1875,115 @@ void uGUIChat::cCheckList::setWindowSize(uGUIBase::cAdjustableWindow& window, co
     elf_d_ZL13FixWindowSizeRN8uGUIBase17cAdjustableWindowERK7MtSizeF(window, frame32);
 }
 
-MtObject* uGUIChat::cCheckList::MyDTI::newInstance() const {
-    return new (16u) uGUIChat::cCheckList;
+MtObject* uGUIChat::cLogInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIChat::cLogInfo;
 }
 
-const MtDTI& uGUIChat::cLogItem::getDTI() const {
-    return uGUIChat::cLogItem::DTI;
-}
-
-void uGUIChat::cLogItem::setup(uGUIChat& owner, cGUIInstNull* inst_null_log_item) {
-    if (inst_null_log_item == nullptr) {
-        return;
+bool uGUIChat::setLog(cGUIObjMessage* objMessage, sChat::stMsgQueue& msgQueue, uGUIChat::LogCursorInfo* logCursorInfo) {
+    cCharacterData* const char_data = sGame::getInstance()->getCharData();
+    if (objMessage == nullptr) {
+        return false;
     }
-    cGUIInstNull* inst_copy = static_cast<cGUIInstNull*>(owner.ManageDuplicate(static_cast<cGUIInstance*>(inst_null_log_item), inst_null_log_item->getParent()));
-    if (inst_copy == nullptr) {
-        return;
+    
+    MtString strName;
+    const s32 filter_group = msgQueue.filterGroup;
+    switch (filter_group) {
+    case sChat::CHAT_FILTER_GROUP_CLAN_NTC:
+    case sChat::CHAT_FILTER_GROUP_SERVER_SYSTEM:
+    case sChat::CHAT_FILTER_GROUP_SERVER_ALERT:
+    case sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM:
+    case sChat::CHAT_FILTER_GROUP_OHTER:
+    case sChat::CHAT_FILTER_GROUP_NONE:
+        break;
+    case sChat::CHAT_FILTER_GROUP_PAWN:
+    case sChat::CHAT_FILTER_GROUP_QUEST:
+        strName = msgQueue.mFirstName;
+        break;
+    default: {
+        const nGUIExt::NAME_TYPE nameType = cGUIUtility::ConvertNameDispToNameType(
+            char_data->getOptionData().mChatLogNameDisp.mType,
+            char_data->getOptionData().mChatLogNameDisp.mClanName);
+        cGUIUtility::makeCharName(
+            strName,
+            nameType,
+            msgQueue.mFirstName,
+            msgQueue.mLastName,
+            msgQueue.mClanName);
+        break;
     }
-    mpINST_Null_log_item = inst_copy;
-    cGUIInstAnimation* inst_msg_log_item = static_cast<cGUIInstAnimation*>(inst_copy->getDuplicateInstanceFromId(429u));
-    if (inst_msg_log_item != nullptr) {
-        mpINST_msg_log_item = inst_msg_log_item;
-        mpOBJ_msg_id_m_id = static_cast<cGUIObjMessage*>(owner.getObjectFromId(static_cast<cGUIInstance*>(inst_msg_log_item), 94u));
-        cGUIObject* t0 = owner.getObjectFromId(static_cast<cGUIInstance*>(inst_msg_log_item), 11u);
-        mpOBJ_msg_id_mouseover = static_cast<cGUIObjPolygon*>(t0);
-        mpInstMouseCollision = static_cast<cGUIInstance*>(inst_msg_log_item);
-        mpObjMouseCollision = t0;
-        inst_msg_log_item->setVisible(true);
-        inst_msg_log_item->setExecute(true);
-        inst_copy->setVisible(false);
-        inst_copy->setExecute(false);
+    }
+    
+    if (strName.length() > 0) {
+        switch (filter_group) {
+        case sChat::CHAT_FILTER_GROUP_PARTY:
+        case sChat::CHAT_FILTER_GROUP_PARTY_L:
+            strName.format("(%s) ", static_cast<const char*>(strName));
+            break;
+        case sChat::CHAT_FILTER_GROUP_TELL:
+            if ((msgQueue.attr & sChat::MSG_ATTR_MY_TELL) != 0) {
+                strName.format(">> %s : ", static_cast<const char*>(strName));
+            } else {
+                strName.format("%s >> ", static_cast<const char*>(strName));
+            }
+            break;
+        default:
+            strName.format("%s : ", static_cast<const char*>(strName));
+            break;
+        }
+    }
+    
+    f32 name_x = 0.0f;
+    MtString strTime;
+    if (char_data->getOptionData().mIsChatLogTimeStamp) {
+        cGUIUtility::makeDateTimeString(msgQueue.mTime, strTime, 6u);
+        strTime.format("[%s] ", static_cast<const char*>(strTime));
+        name_x = cGUIUtility::GetStringWidth(strTime, objMessage);
+    }
+    
+    f32 name_width = 0.0f;
+    if (strName.length() > 0) {
+        name_width = cGUIUtility::GetStringWidth(strName, objMessage);
+    }
+    
+    bool isAnalyze = false;
+    if ((msgQueue.attr & sChat::MSG_ATTR_ERROR) != 0) {
+        isAnalyze = true;
     } else {
-        inst_copy->setVisible(false);
-        inst_copy->setExecute(false);
+        switch (filter_group) {
+        case sChat::CHAT_FILTER_GROUP_CLAN_NTC:
+        case sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM:
+        case sChat::CHAT_FILTER_GROUP_QUEST:
+            isAnalyze = true;
+            break;
+        default:
+            break;
+        }
     }
+    if (isAnalyze) {
+        for (u32 j = 0; j < 3; j++) {
+            if (msgQueue.mAnalyzerMsg[j].length() > 0) {
+                setMsgAnalyzerWork(j, msgQueue.mAnalyzerMsg[j].ptr());
+            } else {
+                setMsgAnalyzerWork(j, msgQueue.mAnalyzerNum[j]);
+            }
+        }
+    }
+    
+    MtString str_log;
+    str_log.format("%s%s%s", strTime.ptr(), strName.ptr(), msgQueue.msg);
+    objMessage->setAnalyzeTag(isAnalyze);
+    setObjectMessage(objMessage, str_log, 0u, false);
+    
+    if (logCursorInfo != nullptr) {
+        logCursorInfo->x = name_x;
+        logCursorInfo->width = name_width;
+    }
+    
+    return true;
+}
+
+MtObject* uGUIChat::cLogItem::MyDTI::newInstance() const {
+    return new (16u) uGUIChat::cLogItem;
 }
 
 void uGUIChat::cLogItem::show(uGUIChat& owner, uGUIChat::cLogInfo& logInfo) {
@@ -1492,63 +2027,84 @@ void uGUIChat::cLogItem::show(uGUIChat& owner, uGUIChat::cLogInfo& logInfo) {
     }
 }
 
-MtObject* uGUIChat::cLogItem::MyDTI::newInstance() const {
-    return new (16u) uGUIChat::cLogItem;
+void uGUIChat::showLogItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pItemBase != nullptr && pInfoBase != nullptr) {
+        static_cast<uGUIChat::cLogItem*>(pItemBase)->show(*this, *static_cast<uGUIChat::cLogInfo*>(pInfoBase));
+    }
+}
+
+void uGUIChat::hideLogItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    cLogItem* const item = static_cast<cLogItem*>(pItemBase);
+    if (item->mpOBJ_msg_id_m_id != nullptr) {
+        item->mpOBJ_msg_id_m_id->clearMessage();
+    }
+    if (item->mpINST_Null_log_item == nullptr) {
+        return;
+    }
+    item->mpINST_Null_log_item->setVisible(false);
+    if (item->mpINST_Null_log_item == nullptr) {
+        return;
+    }
+    item->mpINST_Null_log_item->setExecute(false);
+}
+
+bool uGUIChat::evCtrlScrollList(cControl::Message* msg) {
+    if (msg != nullptr) {
+        cControl* const sender = msg->pSender;
+        if (sender != nullptr) {
+            if (msg->reason != nGUIExt::MOUSE_LCLICK) {
+                if (static_cast<unsigned int>(msg->reason) <= 1) {
+                    return sender->getCurrentPos() != sender->mOldPos;
+                }
+            } else {
+                if (!evCtrlLogDecideCheck()) {
+                    msg->changeSE = sender->getPresetSEId(nGUIExt::CLICK_NOT_SELECT);
+                }
+            }
+        }
+        return true;
+    } else {
+        return true;
+    }
+}
+
+const MtDTI& uGUIChat::cCheckList::getDTI() const {
+    return uGUIChat::cCheckList::DTI;
+}
+
+const MtDTI& uGUIChat::getDTI() const {
+    return uGUIChat::DTI;
+}
+
+const MtDTI& uGUIChat::cWindow::getDTI() const {
+    return uGUIChat::cWindow::DTI;
+}
+
+const MtDTI& uGUIChat::cPopWndwChSubCmd::getDTI() const {
+    return uGUIChat::cPopWndwChSubCmd::DTI;
+}
+
+const MtDTI& uGUIChat::cPopWndwAddress::getDTI() const {
+    return uGUIChat::cPopWndwAddress::DTI;
+}
+
+const MtDTI& uGUIChat::cPopWndwYoN::getDTI() const {
+    return uGUIChat::cPopWndwYoN::DTI;
+}
+
+const MtDTI& uGUIChat::cPopWndwAddCh::getDTI() const {
+    return uGUIChat::cPopWndwAddCh::DTI;
 }
 
 const MtDTI& uGUIChat::cLogInfo::getDTI() const {
     return uGUIChat::cLogInfo::DTI;
 }
 
-MtObject* uGUIChat::cLogInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIChat::cLogInfo;
-}
-
-uGUIChat::cLogList::~cLogList() {
-}
-
-void uGUIChat::cLogList::setup(uGUIChat& owner) {
-    cGUIObjPolygon* obj_mask = nullptr;
-    owner.getCastObject(obj_mask, 424, 4);
-    cGUIInstAnimation* inst_scr_bar = nullptr;
-    owner.getCastInstance(inst_scr_bar, 421);
-    cGUIInstNull* inst_null_list = nullptr;
-    owner.getCastInstance(inst_null_list, 425);
-    if (obj_mask != nullptr && inst_scr_bar != nullptr && inst_null_list != nullptr) {
-        mScrollList.mpOwner = &owner;
-        mScrollList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIChat::showLogItem);
-        mScrollList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIChat::hideLogItem);
-        mScrollList.cScrollCtrl::setup(&owner, inst_scr_bar, inst_null_list, obj_mask);
-        if (inst_scr_bar != nullptr) {
-            inst_scr_bar->setVisible(false);
-        }
-        mScrollList.setAutoDeleteInfo(false);
-        mScrollList.setDirectPosSet(true);
-        mScrollList.setAutoUpdateMouseOperation(false);
-    }
-    {
-        cGUIInstAnimation* inst_cursor = nullptr;
-        owner.getCastInstance(inst_cursor, 426);
-        const s32 cursor_h = owner.getVariableInitParamS32FromId(28);
-        const s32 cursor_w = owner.getVariableInitParamS32FromId(8);
-        MtFloat2 cursor_size(cursor_w, cursor_h);
-        mScrollList.setupCursor(inst_cursor, cursor_size, cursor_h);
-    }
-    {
-        cGUIInstNull* inst_null_item = nullptr;
-        owner.getCastInstance(inst_null_item, 428);
-        if (inst_null_item != nullptr) {
-            for (u32 i = 0; i < 29; i++) {
-                cLogItem& item = owner.mLogItems[i];
-                item.setup(owner, inst_null_item);
-                mScrollList.addItem(&item);
-            }
-            cGUIUtility::setVisible(inst_null_item, false);
-            cGUIUtility::setExecute(inst_null_item, false);
-        }
-    }
-    owner.getCastInstance(mpINST_Null_log_adjust, 431);
-    owner.getCastInstance(mpINST_Null_cursor_log, 432);
+const MtDTI& uGUIChat::cLogItem::getDTI() const {
+    return uGUIChat::cLogItem::DTI;
 }
 
 inline uGUIChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1586,4 +2142,9 @@ uGUIChat::cLogInfo::MyDTI uGUIChat::cLogInfo::DTI("uGUIChat::cLogInfo", &::uGUIB
 inline uGUIChat::cLogItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIChat::cLogItem::MyDTI uGUIChat::cLogItem::DTI("uGUIChat::cLogItem", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
+
+inline s32 uGUIChat::cLogList::getInfoNum() const {
+    // unproven
+    return this->mScrollList.getInfoNum();
+}
 

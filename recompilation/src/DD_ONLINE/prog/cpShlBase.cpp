@@ -11,24 +11,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamComponent::getDTI() const {
-    return cShlParamComponent::DTI;
-}
-
-const MtDTI& cShlParamComponent::getComponentDTI() const {
-    return cpShlBase::DTI;
-}
-
-void cShlParamComponent::copy(const cShlParamComponent* pParam) {
-}
-
-MtObject* cShlParamComponent::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cShlParamComponent::DTI)->memAlloc(sizeof(cShlParamComponent), 16u, cShlParamComponent::DTI.getID())) cShlParamComponent;
-}
-
-const MtDTI& cpShlBase::getDTI() const {
-    return cpShlBase::DTI;
+MtObject* cpShlBase::MyDTI::newInstance() const {
+    return new (16u) cpShlBase;
 }
 
 void cpShlBase::initSub() {
@@ -41,8 +25,24 @@ void cpShlBase::setParam(cShlParamComponent* pParam) {
     mpParam = pParam;
 }
 
-MtObject* cpShlBase::MyDTI::newInstance() const {
-    return new (16u) cpShlBase;
+MtObject* cShlParamComponent::MyDTI::newInstance() const {
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cShlParamComponent::DTI)->memAlloc(sizeof(cShlParamComponent), 16u, cShlParamComponent::DTI.getID())) cShlParamComponent;
+}
+
+void cShlParamComponent::copy(const cShlParamComponent* pParam) {
+}
+
+const MtDTI& cShlParamComponent::getDTI() const {
+    return cShlParamComponent::DTI;
+}
+
+const MtDTI& cShlParamComponent::getComponentDTI() const {
+    return cpShlBase::DTI;
+}
+
+const MtDTI& cpShlBase::getDTI() const {
+    return cpShlBase::DTI;
 }
 
 inline cpShlBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

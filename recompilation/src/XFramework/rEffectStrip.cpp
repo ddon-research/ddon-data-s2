@@ -20,15 +20,23 @@
 #define DDON_STUB(name)
 #endif
 
+inline rEffectStrip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEffectStrip::MyDTI rEffectStrip::DTI("rEffectStrip", &::cResource::DTI, 144ul, 0u, 0u);
+
+MtObject* rEffectStrip::MyDTI::newInstance() const {
+    return new (16u) rEffectStrip;
+}
+
 void rEffectStrip::usage() {
 }
 
-const MtDTI& rEffectStrip::getDTI() const {
-    return rEffectStrip::DTI;
-}
-
-MT_CTSTR rEffectStrip::getExt() const {
-    return "efs";
+rEffectStrip::~rEffectStrip() {
+    if (mpParamBuff == nullptr) {
+        return;
+    }
+    MtMemoryAllocator::getAllocator(rEffectStrip::DTI)->memFree(static_cast<void*>(mpParamBuff));
+    mpParamBuff = nullptr;
 }
 
 bool rEffectStrip::load(MtStream& in) {
@@ -187,9 +195,38 @@ bool rEffectStrip::calcVertex(u32 PartsNo, u32 VertexNo, MtVector3* pPos, MtVect
     return calcFlag;
 }
 
-__attribute__((weak)) bool rEffectStrip::calcVertex(u32 PartsNo, u32 VertexNo, MtVector3* pPos, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
-    DDON_STUB("rEffectStrip::calcVertex")
-    return {};
+__attribute__((weak)) MtMatrix rEffectStrip::calcBlendVertexWorldMatrix(uModel* pModelUnit, const MtMatrix* pImat, const u8* pJointIndexTbl, rEffectStrip::VERTEX_PARAM* pVertexParam, const MtVector3& Scale) {
+    DDON_STUB("rEffectStrip::calcBlendVertexWorldMatrix")
+    __builtin_unreachable();
+}
+
+bool rEffectStrip::calcVertex(u32 PartsNo, u32 VertexNo, MtVector3* pPos, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
+    bool calcFlag = false;
+    VERTEX_PARAM* pVertexParam = reinterpret_cast<VERTEX_PARAM*>(reinterpret_cast<PARTS_PARAM*>(mpParamBuff + reinterpret_cast<u32*>(mpParamBuff)[PartsNo]) + 1) + VertexNo;
+    if (pModelUnit != nullptr) {
+        if (mJointNum != 0 && mJointNum <= pModelUnit->getJointNum()) {
+            rModel* pModel = pModelUnit->getModel();
+            rEffectStrip* strip;
+            MtMatrix wmat = strip->calcBlendVertexWorldMatrix(pModelUnit, pModel->getJointInverseMatrix(), pModel->getJointTable(), pVertexParam, Scale);
+            MtVector3 quantPosOffset = pModel->getQuantPosOffset();
+            f32 quantPosInvScale = 1.0f / pModel->getQuantPosScale();
+            MtVector3 ofs = (MtVector3(pVertexParam->Pos) - quantPosOffset) * quantPosInvScale;
+            *pPos = ofs.transform(wmat);
+        } else {
+            const MtMatrix* pWmat;
+            u32 jointIndex = pModelUnit->getJointIndexFromNo(static_cast<u8>(ModelJointNo));
+            if (jointIndex != 0xff) {
+                pWmat = &pModelUnit->mJoint[jointIndex].mWmat;
+            } else {
+                pWmat = &pModelUnit->getWorldMatrix(-1);
+            }
+            *pPos = (MtVector3(pVertexParam->Pos) * Scale).transform(*pWmat);
+        }
+        calcFlag = true;
+    } else {
+        *pPos = MtVector3(pVertexParam->Pos) * Scale;
+    }
+    return calcFlag;
 }
 
 bool rEffectStrip::calcPathLinearVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, f32 Rate, MtVector3* pPos, MtVector3* pNorm, const MtVector3& Ofs, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
@@ -203,74 +240,6 @@ bool rEffectStrip::calcPathLinearVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo
     norm[0] = norm[0] + (norm[1] - norm[0]) * Rate;
     *pNorm = norm[0].normalize();
     return calcFlag;
-}
-
-bool rEffectStrip::calcPathLinearVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, f32 Rate, MtVector3* pPos, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
-    MtVector3 pos[2];
-    u32 vertexNo[2] = {VertexNo0, VertexNo1};
-    bool calcFlag = calcVertices(PartsNo, pos, vertexNo, 2, pModelUnit, ModelJointNo, Scale);
-    
-    f32 t1 = pos[1].x - pos[0].x;
-    f32 t2 = pos[1].y - pos[0].y;
-    f32 t3 = pos[1].z - pos[0].z;
-    t1 *= Rate;
-    t2 *= Rate;
-    t3 *= Rate;
-    
-    *pPos = MtVector3(pos[0].x + t1, pos[0].y + t2, pos[0].z + t3);
-    return calcFlag;
-}
-
-__attribute__((weak)) bool rEffectStrip::calcPathHermiteVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, u32 VertexNo2, f32 Rate, MtVector3* pPos, MtVector3* pNorm, const MtVector3& Ofs, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
-    DDON_STUB("rEffectStrip::calcPathHermiteVertex")
-    return {};
-}
-
-__attribute__((weak)) bool rEffectStrip::calcPathHermiteVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, u32 VertexNo2, f32 Rate, MtVector3* pPos, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
-    DDON_STUB("rEffectStrip::calcPathHermiteVertex")
-    return {};
-}
-
-bool rEffectStrip::calcPathSplineVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, u32 VertexNo2, u32 VertexNo3, u32 Node, f32 Rate, MtVector3* pPos, MtVector3* pNorm, const MtVector3& Ofs, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
-    MtVector3 pos[4];
-    MtVector3 norm[4];
-    u32 vertexNo[4];
-    vertexNo[0] = VertexNo0;
-    vertexNo[1] = VertexNo1;
-    vertexNo[2] = VertexNo2;
-    vertexNo[3] = VertexNo3;
-    bool calcFlag = calcVertices(PartsNo, pos, norm, vertexNo, 4, Ofs, pModelUnit, ModelJointNo, Scale);
-    f32 rate = Node * (1.0f / 3.0f) + Rate * (1.0f / 3.0f);
-    MtSpline spline;
-    spline.setVector3(pos);
-    *pPos = spline.calcVector3(rate);
-    spline.setVector3(norm);
-    norm[0] = spline.calcVector3(rate);
-    *pNorm = norm[0].normalize();
-    return calcFlag;
-}
-
-bool rEffectStrip::calcPathSplineVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, u32 VertexNo2, u32 VertexNo3, u32 Node, f32 Rate, MtVector3* pPos, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
-    MtVector3 pos[4];
-    u32 vertexNo[4];
-    vertexNo[0] = VertexNo0;
-    vertexNo[1] = VertexNo1;
-    vertexNo[2] = VertexNo2;
-    vertexNo[3] = VertexNo3;
-    bool calcFlag = calcVertices(PartsNo, pos, vertexNo, 4, pModelUnit, ModelJointNo, Scale);
-    MtSpline spline(pos);
-    *pPos = spline.calcVector3(Node * (1.0f / 3.0f) + Rate * (1.0f / 3.0f));
-    return calcFlag;
-}
-
-__attribute__((weak)) bool rEffectStrip::calcModelVertex(u32 PartsNo, u32 IndexNo, f32 Rate0, f32 Rate1, f32 Rate2, MtVector3* pPos, MtVector3* pNorm, const MtVector3& Ofs, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
-    DDON_STUB("rEffectStrip::calcModelVertex")
-    return {};
-}
-
-__attribute__((weak)) bool rEffectStrip::calcVertices(u32 PartsNo, MtVector3* PosArray, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
-    DDON_STUB("rEffectStrip::calcVertices")
-    return {};
 }
 
 bool rEffectStrip::calcVertices(u32 PartsNo, MtVector3* PosArray, MtVector3* NormArray, u32* VertexNoArray, u32 ArrayNum, const MtVector3& Ofs, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
@@ -323,7 +292,125 @@ bool rEffectStrip::calcVertices(u32 PartsNo, MtVector3* PosArray, MtVector3* Nor
     return calcFlag;
 }
 
-__attribute__((weak)) bool rEffectStrip::calcVertices(u32 PartsNo, MtVector3* PosArray, u32* VertexNoArray, u32 ArrayNum, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
+bool rEffectStrip::calcPathLinearVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, f32 Rate, MtVector3* pPos, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
+    MtVector3 pos[2];
+    u32 vertexNo[2] = {VertexNo0, VertexNo1};
+    bool calcFlag = calcVertices(PartsNo, pos, vertexNo, 2, pModelUnit, ModelJointNo, Scale);
+    
+    f32 t1 = pos[1].x - pos[0].x;
+    f32 t2 = pos[1].y - pos[0].y;
+    f32 t3 = pos[1].z - pos[0].z;
+    t1 *= Rate;
+    t2 *= Rate;
+    t3 *= Rate;
+    
+    *pPos = MtVector3(pos[0].x + t1, pos[0].y + t2, pos[0].z + t3);
+    return calcFlag;
+}
+
+bool rEffectStrip::calcVertices(u32 PartsNo, MtVector3* PosArray, u32* VertexNoArray, u32 ArrayNum, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
+    bool calcFlag = false;
+    PARTS_PARAM* pPartsParam = reinterpret_cast<PARTS_PARAM*>(mpParamBuff + reinterpret_cast<u32*>(mpParamBuff)[PartsNo]);
+    VERTEX_PARAM* pVertexParamTop = reinterpret_cast<VERTEX_PARAM*>(pPartsParam + 1);
+    VERTEX_PARAM* pVertexParam;
+    MtVector3 scale = Scale;
+    u32 ctr = 0;
+    if (pModelUnit != nullptr) {
+        u32 modelJointNum = pModelUnit->getJointNum();
+        if (mJointNum - 1u < modelJointNum) {
+            rModel* pModel = pModelUnit->getModel();
+            const MtMatrix* pImat = pModel->getJointInverseMatrix();
+            const u8* pJointIndexTbl = pModel->getJointTable();
+            MtVector3 quantPosOffset = pModel->getQuantPosOffset();
+            f32 quantPosInvScale = 1.0f / pModel->getQuantPosScale();
+            for (; ctr < ArrayNum; ctr++) {
+                pVertexParam = &pVertexParamTop[VertexNoArray[ctr]];
+                rEffectStrip* t0;
+                MtMatrix wmat = t0->calcBlendVertexWorldMatrix(pModelUnit, pImat, pJointIndexTbl, pVertexParam, scale);
+                MtVector3 ofs = (MtVector3(pVertexParam->Pos) - quantPosOffset) * quantPosInvScale;
+                PosArray[ctr] = ofs.transform(wmat);
+            }
+        } else {
+            const MtMatrix* pWmat;
+            u32 jointIndex = pModelUnit->getJointIndexFromNo(static_cast<u8>(ModelJointNo));
+            if (jointIndex != 255) {
+                pWmat = &pModelUnit->getJointFromIndex(jointIndex)->getWorldMat();
+            } else {
+                pWmat = &pModelUnit->getWorldMatrix(-1);
+            }
+            for (; ctr < ArrayNum; ctr++) {
+                pVertexParam = &pVertexParamTop[VertexNoArray[ctr]];
+                PosArray[ctr] = (MtVector3(pVertexParam->Pos) * scale).transform(*pWmat);
+            }
+        }
+        calcFlag = true;
+    } else {
+        for (; ctr < ArrayNum; ctr++) {
+            pVertexParam = &pVertexParamTop[VertexNoArray[ctr]];
+            PosArray[ctr] = MtVector3(pVertexParam->Pos) * scale;
+        }
+    }
+    return calcFlag;
+}
+
+__attribute__((weak)) bool rEffectStrip::calcPathHermiteVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, u32 VertexNo2, f32 Rate, MtVector3* pPos, MtVector3* pNorm, const MtVector3& Ofs, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
+    DDON_STUB("rEffectStrip::calcPathHermiteVertex")
+    return {};
+}
+
+__attribute__((weak)) bool rEffectStrip::calcPathHermiteVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, u32 VertexNo2, f32 Rate, MtVector3* pPos, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
+    DDON_STUB("rEffectStrip::calcPathHermiteVertex")
+    return {};
+}
+
+bool rEffectStrip::calcPathSplineVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, u32 VertexNo2, u32 VertexNo3, u32 Node, f32 Rate, MtVector3* pPos, MtVector3* pNorm, const MtVector3& Ofs, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
+    MtVector3 pos[4];
+    MtVector3 norm[4];
+    u32 vertexNo[4];
+    vertexNo[0] = VertexNo0;
+    vertexNo[1] = VertexNo1;
+    vertexNo[2] = VertexNo2;
+    vertexNo[3] = VertexNo3;
+    bool calcFlag = calcVertices(PartsNo, pos, norm, vertexNo, 4, Ofs, pModelUnit, ModelJointNo, Scale);
+    f32 rate = Node * (1.0f / 3.0f) + Rate * (1.0f / 3.0f);
+    MtSpline spline;
+    spline.setVector3(pos);
+    *pPos = spline.calcVector3(rate);
+    spline.setVector3(norm);
+    norm[0] = spline.calcVector3(rate);
+    *pNorm = norm[0].normalize();
+    return calcFlag;
+}
+
+bool rEffectStrip::calcPathSplineVertex(u32 PartsNo, u32 VertexNo0, u32 VertexNo1, u32 VertexNo2, u32 VertexNo3, u32 Node, f32 Rate, MtVector3* pPos, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
+    MtVector3 pos[4];
+    u32 vertexNo[4];
+    vertexNo[0] = VertexNo0;
+    vertexNo[1] = VertexNo1;
+    vertexNo[2] = VertexNo2;
+    vertexNo[3] = VertexNo3;
+    bool calcFlag = calcVertices(PartsNo, pos, vertexNo, 4, pModelUnit, ModelJointNo, Scale);
+    MtSpline spline(pos);
+    *pPos = spline.calcVector3(Node * (1.0f / 3.0f) + Rate * (1.0f / 3.0f));
+    return calcFlag;
+}
+
+bool rEffectStrip::calcModelVertex(u32 PartsNo, u32 IndexNo, f32 Rate0, f32 Rate1, f32 Rate2, MtVector3* pPos, MtVector3* pNorm, const MtVector3& Ofs, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
+    INDEX_PARAM* pIndexParam = getIndexParamTop(PartsNo) + IndexNo;
+    MtVector3 pos[3];
+    MtVector3 norm[3];
+    u32 vertexNo[3];
+    vertexNo[0] = pIndexParam->VertexNo0;
+    vertexNo[1] = pIndexParam->VertexNo1;
+    vertexNo[2] = pIndexParam->VertexNo2;
+    bool calcFlag = calcVertices(PartsNo, pos, norm, vertexNo, 3, Ofs, pModelUnit, ModelJointNo, Scale);
+    *pPos = pos[0] * Rate0 + pos[1] * Rate1 + pos[2] * Rate2;
+    norm[0] = norm[0] * Rate0 + norm[1] * Rate1 + norm[2] * Rate2;
+    *pNorm = norm[0].normalize();
+    return calcFlag;
+}
+
+__attribute__((weak)) bool rEffectStrip::calcVertices(u32 PartsNo, MtVector3* PosArray, uModel* pModelUnit, u32 ModelJointNo, const MtVector3& Scale) {
     DDON_STUB("rEffectStrip::calcVertices")
     return {};
 }
@@ -384,25 +471,12 @@ void rEffectStrip::getModelVertex(u32 PartsNo, u32 IndexNo, f32 Rate0, f32 Rate1
     *pNorm = norm[0].normalize();
 }
 
-rEffectStrip::~rEffectStrip() {
-    if (mpParamBuff == nullptr) {
-        return;
-    }
-    MtMemoryAllocator::getAllocator(rEffectStrip::DTI)->memFree(static_cast<void*>(mpParamBuff));
-    mpParamBuff = nullptr;
+const MtDTI& rEffectStrip::getDTI() const {
+    return rEffectStrip::DTI;
 }
 
-__attribute__((weak)) MtMatrix rEffectStrip::calcBlendVertexWorldMatrix(uModel* pModelUnit, const MtMatrix* pImat, const u8* pJointIndexTbl, rEffectStrip::VERTEX_PARAM* pVertexParam, const MtVector3& Scale) {
-    DDON_STUB("rEffectStrip::calcBlendVertexWorldMatrix")
-    __builtin_unreachable();
-}
-
-inline rEffectStrip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEffectStrip::MyDTI rEffectStrip::DTI("rEffectStrip", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rEffectStrip::MyDTI::newInstance() const {
-    return new (16u) rEffectStrip;
+MT_CTSTR rEffectStrip::getExt() const {
+    return "efs";
 }
 
 inline void rEffectStrip::getVertices(u32 PartsNo, MtVector3* PosArray, MtVector3* NormArray, u32* VertexNoArray, u32 ArrayNum, const MtVector3& Scale) {

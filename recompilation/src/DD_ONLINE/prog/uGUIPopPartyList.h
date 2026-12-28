@@ -305,6 +305,31 @@ inline void* uGUIQuickPartyCancel::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sMenu.h"
+
+inline void uGUIPopPartyList::onChangeNumBox(u32 numboxIndex) {
+    uGUIBase::cReferenceUINumBox &numbox_level_low = mRefNumBoxs[NUMBOX_ID_LEVEL_LOW];
+    uGUIBase::cReferenceUINumBox &numbox_level_high = mRefNumBoxs[NUMBOX_ID_LEVEL_HIGH];
+    const s32 level_low = numbox_level_low.getNum();
+    const s32 level_high = numbox_level_high.getNum();
+    if (numboxIndex == NUMBOX_ID_LEVEL_HIGH) {
+        if (level_low > level_high) {
+            numbox_level_low.setNum(level_high);
+        }
+    } else if (numboxIndex == NUMBOX_ID_LEVEL_LOW) {
+        if (level_low > level_high) {
+            numbox_level_high.setNum(level_low);
+        }
+    }
+    cCharacterData::stSearchFilterSetting &setting = refSetting();
+    setting.mRankMin = numbox_level_low.getNum();
+    setting.mRankMax = numbox_level_high.getNum();
+}
+
+inline cCharacterData::stSearchFilterSetting& uGUIPopPartyList::refSetting() {
+    cCharacterData::stSearchFilterSetting *const setting = sMenu::getInstance()->mSearchFilter.getSetting();
+    return setting ? *setting : mSettingDummy;
+}
 
 inline uGUIPopPartyList::cPulldown::cPulldown() {
     // unproven

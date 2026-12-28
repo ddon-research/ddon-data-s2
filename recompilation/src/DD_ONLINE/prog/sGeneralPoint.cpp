@@ -16,68 +16,14 @@
 #define DDON_STUB(name)
 #endif
 
-void cGeneralPointIterator::toBegin() {
-    mCurIdx = 0;
-    findCurrent();
-}
+inline sGeneralPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-void cGeneralPointIterator::toNext() {
-    mCurIdx = mCurIdx + 1;
-    findCurrent();
-}
+sGeneralPoint::MyDTI sGeneralPoint::DTI("sGeneralPoint", &::cSystem::DTI, 0x100B0ul, 0u, 0u);
 
-bool cGeneralPointIterator::isEnd() const {
-    return mCurIdx >= sGeneralPoint::getInstance()->mPointRefNum;
-}
+sGeneralPoint* sGeneralPoint::mpInstance;
 
-cGeneralPoint* cGeneralPointIterator::getGeneralPoint() {
-    if (mCurIdx < sGeneralPoint::getInstance()->mPointRefNum) {
-        return sGeneralPoint::getInstance()->mPointRefArray.elems[static_cast<unsigned int>((static_cast<unsigned int>(mCurIdx) <= 2047) ? mCurIdx : 0)];
-    } else {
-        return nullptr;
-    }
-}
-
-void cGeneralPointIterator::findCurrent() {
-    s32 ref_num = sGeneralPoint::getInstance()->getGeneralPointNum();
-    s32 idx = mCurIdx;
-    const MtObject* p_ck_owner = mpOwner;
-    const MtDTI* p_ck_owner_dti = mpOwnerDTI;
-    s32 object_id = mObjectID;
-    for (; idx < ref_num; idx++) {
-        cGeneralPoint* p_cur = sGeneralPoint::getInstance()->getGeneralPoint(idx);
-        if (p_cur == nullptr) {
-            continue;
-        }
-        s32 category = p_cur->getCategory();
-        if (!mCategoryFlag.check(category)) {
-            s32 end_idx = sGeneralPoint::getInstance()->getCategoryEndIdx(category);
-            idx = end_idx;
-            continue;
-        }
-        if (!p_cur->isRefEnable()) {
-            continue;
-        }
-        if (object_id != 0 && p_cur->mObjectID != object_id) {
-            continue;
-        }
-        if (p_ck_owner != nullptr) {
-            if (p_ck_owner != p_cur->mpOwner) {
-                continue;
-            }
-        } else if (p_ck_owner_dti != nullptr) {
-            MtObject* p_owner = p_cur->mpOwner;
-            if (p_owner == nullptr || !p_owner->isKindOf(*p_ck_owner_dti)) {
-                continue;
-            }
-        }
-        break;
-    }
-    mCurIdx = idx;
-}
-
-const MtDTI& sGeneralPoint::getDTI() const {
-    return sGeneralPoint::DTI;
+MtObject* sGeneralPoint::MyDTI::newInstance() const {
+    return new (16u) sGeneralPoint;
 }
 
 void* sGeneralPoint::operator new(size_t sz, u32 align) {
@@ -174,27 +120,118 @@ sGeneralPoint::~sGeneralPoint() {
     mPointRefEnd.elems[1] = -1;
 }
 
-__attribute__((weak)) void sGeneralPoint::move() {
-    DDON_STUB("sGeneralPoint::move")
-    /* stub */
+void sGeneralPoint::move() {
+    updateGeneralPointPtr();
+    mPointRefNum = mPointRefStackIdx < 2048 ? mPointRefStackIdx : 2048;
+    updateGeneralPointDelete();
+    updateGeneralPointStack();
+    updateGeneralPointSort();
+}
+
+void sGeneralPoint::updateGeneralPointPtr() {
+    mPointPtrNum = mPointPtrStackIdx < 6144 ? mPointPtrStackIdx : 6144;
+    if (mPointPtrEraseReq) {
+        s32 del_idx = findEnableGeneralPointPtr(0, false);
+        s32 begin_idx = del_idx + 1;
+        while (del_idx >= 0) {
+            s32 enable_idx = findEnableGeneralPointPtr(begin_idx, true);
+            if (enable_idx < 0) {
+                break;
+            }
+            cGeneralPointPtr* p_ptr = mPointPtrArray[enable_idx];
+            mPointPtrArray[del_idx] = p_ptr;
+            p_ptr->mRefIdx = del_idx;
+            mPointPtrArray[enable_idx] = nullptr;
+            begin_idx = enable_idx + 1;
+            del_idx = findEnableGeneralPointPtr(del_idx + 1, false);
+        }
+        s32 ref_num = mPointPtrNum;
+        for (s32 i = 0; i < ref_num; i++) {
+            if (mPointPtrArray[i] == nullptr) {
+                mPointPtrNum = i;
+                break;
+            }
+        }
+        mPointPtrStackIdx = mPointPtrNum;
+        mPointPtrEraseReq = false;
+    }
+    s32 ref_num = mPointPtrNum;
+    for (s32 i = 0; i < ref_num; i++) {
+        cGeneralPointPtr* p_gp_ptr = mPointPtrArray[i];
+        if (p_gp_ptr != nullptr) {
+            cGeneralPoint* p_ptr = p_gp_ptr->mpPtr;
+            if (p_ptr != nullptr && p_ptr->isGpEnable()) {
+                p_gp_ptr->mpPtr = nullptr;
+            }
+        }
+    }
+}
+
+void sGeneralPoint::updateGeneralPointStack() {
+    s32 del_idx = findEnableGeneralPoint(0, false);
+    s32 begin_idx = del_idx + 1;
+    while (del_idx >= 0) {
+        s32 enable_idx = findEnableGeneralPoint(begin_idx, true);
+        if (enable_idx < 0) {
+            break;
+        }
+        mPointRefArray[del_idx] = mPointRefArray[enable_idx];
+        mPointRefArray[enable_idx] = nullptr;
+        begin_idx = enable_idx + 1;
+        del_idx = findEnableGeneralPoint(del_idx + 1, false);
+    }
+    s32 ref_num = mPointRefNum;
+    for (s32 i = 0; i < ref_num; i++) {
+        cGeneralPoint* p_gp = mPointRefArray[i];
+        if (p_gp != nullptr) {
+            p_gp->updatePoint();
+        } else {
+            mPointRefNum = i;
+            break;
+        }
+    }
+    mPointRefStackIdx = mPointRefNum;
+}
+
+void sGeneralPoint::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    cGeneralPointIterator itr;
+    itr.categoryFlag().set(1);
+    itr.categoryFlag().set(2);
+    itr.categoryFlag().set(3);
+    itr.categoryFlag().set(4);
+    itr.categoryFlag().set(5);
+    itr.categoryFlag().set(6);
+    for (itr.toBegin(); !itr.isEnd(); itr.toNext()) {
+        cGeneralPoint* p_gp = itr.getGeneralPoint();
+        if (p_gp != nullptr) {
+            p_gp->applyWorldOffset(offset, absolute_offset);
+        }
+    }
+}
+
+void cGeneralPointIterator::toBegin() {
+    mCurIdx = 0;
+    findCurrent();
+}
+
+bool cGeneralPointIterator::isEnd() const {
+    return mCurIdx >= sGeneralPoint::getInstance()->mPointRefNum;
+}
+
+cGeneralPoint* cGeneralPointIterator::getGeneralPoint() {
+    if (mCurIdx < sGeneralPoint::getInstance()->mPointRefNum) {
+        return sGeneralPoint::getInstance()->mPointRefArray.elems[static_cast<unsigned int>((static_cast<unsigned int>(mCurIdx) <= 2047) ? mCurIdx : 0)];
+    } else {
+        return nullptr;
+    }
+}
+
+void cGeneralPointIterator::toNext() {
+    mCurIdx = mCurIdx + 1;
+    findCurrent();
 }
 
 void sGeneralPoint::reset() {
-}
-
-__attribute__((weak)) void sGeneralPoint::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("sGeneralPoint::applyWorldOffset")
-    /* stub */
-}
-
-__attribute__((weak)) void sGeneralPoint::updateGeneralPointPtr() {
-    DDON_STUB("sGeneralPoint::updateGeneralPointPtr")
-    /* stub */
-}
-
-__attribute__((weak)) void sGeneralPoint::updateGeneralPointStack() {
-    DDON_STUB("sGeneralPoint::updateGeneralPointStack")
-    /* stub */
 }
 
 int sGeneralPoint::sortDataFunc(const void* a, const void* b) {
@@ -248,13 +285,45 @@ void sGeneralPoint::erasePtr(cGeneralPointPtr* pPtr) {
     }
 }
 
-inline sGeneralPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cGeneralPointIterator::findCurrent() {
+    s32 ref_num = sGeneralPoint::getInstance()->getGeneralPointNum();
+    s32 idx = mCurIdx;
+    const MtObject* p_ck_owner = mpOwner;
+    const MtDTI* p_ck_owner_dti = mpOwnerDTI;
+    s32 object_id = mObjectID;
+    for (; idx < ref_num; idx++) {
+        cGeneralPoint* p_cur = sGeneralPoint::getInstance()->getGeneralPoint(idx);
+        if (p_cur == nullptr) {
+            continue;
+        }
+        s32 category = p_cur->getCategory();
+        if (!mCategoryFlag.check(category)) {
+            s32 end_idx = sGeneralPoint::getInstance()->getCategoryEndIdx(category);
+            idx = end_idx;
+            continue;
+        }
+        if (!p_cur->isRefEnable()) {
+            continue;
+        }
+        if (object_id != 0 && p_cur->mObjectID != object_id) {
+            continue;
+        }
+        if (p_ck_owner != nullptr) {
+            if (p_ck_owner != p_cur->mpOwner) {
+                continue;
+            }
+        } else if (p_ck_owner_dti != nullptr) {
+            MtObject* p_owner = p_cur->mpOwner;
+            if (p_owner == nullptr || !p_owner->isKindOf(*p_ck_owner_dti)) {
+                continue;
+            }
+        }
+        break;
+    }
+    mCurIdx = idx;
+}
 
-sGeneralPoint::MyDTI sGeneralPoint::DTI("sGeneralPoint", &::cSystem::DTI, 0x100B0ul, 0u, 0u);
-
-sGeneralPoint* sGeneralPoint::mpInstance;
-
-MtObject* sGeneralPoint::MyDTI::newInstance() const {
-    return new (16u) sGeneralPoint;
+const MtDTI& sGeneralPoint::getDTI() const {
+    return sGeneralPoint::DTI;
 }
 

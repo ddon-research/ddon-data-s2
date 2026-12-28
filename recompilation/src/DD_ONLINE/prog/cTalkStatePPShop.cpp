@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStatePPShop::getDTI() const {
-    return cTalkStatePPShop::DTI;
+inline cTalkStatePPShop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStatePPShop::MyDTI cTalkStatePPShop::DTI("cTalkStatePPShop", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStatePPShop::MyDTI::newInstance() const {
+    return new (16u) cTalkStatePPShop;
 }
 
 void* cTalkStatePPShop::operator new(size_t sz, u32 align) {
@@ -70,11 +74,7 @@ cTalkStatePPShop::~cTalkStatePPShop() {
 void cTalkStatePPShop::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStatePPShop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStatePPShop::MyDTI cTalkStatePPShop::DTI("cTalkStatePPShop", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStatePPShop::MyDTI::newInstance() const {
-    return new (16u) cTalkStatePPShop;
+const MtDTI& cTalkStatePPShop::getDTI() const {
+    return cTalkStatePPShop::DTI;
 }
 

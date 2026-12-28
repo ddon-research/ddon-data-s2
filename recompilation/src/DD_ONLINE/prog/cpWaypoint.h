@@ -184,6 +184,11 @@ inline bool cpWaypoint::isGoalGotoPointNo() const {
     return this->mIsGoal;
 }
 
+inline MtAllocator* cpWaypoint::cWork::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(cpWaypoint::cWork::DTI);
+}
+
 inline MtAllocator* cpWaypoint::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpWaypoint::DTI);
 }

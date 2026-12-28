@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSetInfoCharacter::getDTI() const {
-    return cSetInfoCharacter::DTI;
+inline cSetInfoCharacter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSetInfoCharacter::MyDTI cSetInfoCharacter::DTI("cSetInfoCharacter", &::cSetInfoCoord::DTI, 72ul, 0u, 0u);
+
+MtObject* cSetInfoCharacter::MyDTI::newInstance() const {
+    return new (16u) cSetInfoCharacter;
 }
 
 cSetInfoCharacter::cSetInfoCharacter() {
@@ -47,36 +51,11 @@ MtUI* cSetInfoCharacter::createUI(MtProperty& prop) {
 }
 
 bool cSetInfoCharacter::applyInfo(cUnit* pu) const {
-    // Approximate from the ELF
-    if (this->cSetInfoCoord::applyInfo(pu)) {
-        const MtDTI& t0 = pu->getDTI();
-        MT_CTSTR v0_1 = uControl::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                return true;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-        const MtDTI& t1 = pu->getDTI();
-        MT_CTSTR v2_1 = uCharacter::DTI.mName;
-        for (const MtDTI* v2_0 = &t1;;) {
-            if (v2_1 == v2_0->mName) {
-                return true;
-            } else {
-                if (v2_0->mpParent != nullptr) {
-                    v2_0 = v2_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
+    bool isValidUnitToApplyInfo = cSetInfoCoord::applyInfo(pu);
+    if (!isValidUnitToApplyInfo) {
+        return false;
     }
-    return false;
+    return pu->isKindOf(uControl::DTI) || pu->isKindOf(uCharacter::DTI);
 }
 
 void cSetInfoCharacter::copy(cSetInfo* p) {
@@ -96,11 +75,7 @@ void cSetInfoCharacter::copy(cSetInfo* p) {
     }
 }
 
-inline cSetInfoCharacter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSetInfoCharacter::MyDTI cSetInfoCharacter::DTI("cSetInfoCharacter", &::cSetInfoCoord::DTI, 72ul, 0u, 0u);
-
-MtObject* cSetInfoCharacter::MyDTI::newInstance() const {
-    return new (16u) cSetInfoCharacter;
+const MtDTI& cSetInfoCharacter::getDTI() const {
+    return cSetInfoCharacter::DTI;
 }
 

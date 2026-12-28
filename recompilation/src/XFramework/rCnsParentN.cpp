@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "rCnsParentN.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -14,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCnsParentN::getDTI() const {
-    return rCnsParentN::DTI;
+inline rCnsParentN::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCnsParentN::MyDTI rCnsParentN::DTI("rCnsParentN", &::rConstraint::DTI, 136ul, 0u, 0u);
+
+MtObject* rCnsParentN::MyDTI::newInstance() const {
+    return new (16u) rCnsParentN;
 }
 
 rCnsParentN::~rCnsParentN() {
@@ -23,10 +28,6 @@ rCnsParentN::~rCnsParentN() {
         return;
     }
     MtMemoryAllocator::getAllocator(rCnsParentN::DTI)->memFree(static_cast<void*>(mpJointNo));
-}
-
-MT_CTSTR rCnsParentN::getExt() const {
-    return "pan";
 }
 
 MtUI* rCnsParentN::createUI(MtProperty& prop) {
@@ -70,16 +71,19 @@ bool rCnsParentN::save(MtStream& out) {
     return false;
 }
 
-__attribute__((weak)) void rCnsParentN::clear() {
-    DDON_STUB("rCnsParentN::clear")
-    /* stub */
+void rCnsParentN::clear() {
+    if (mpJointNo != nullptr) {
+        getAllocator()->memFree(mpJointNo);
+        mpJointNo = nullptr;
+    }
+    memset(&mData, 0, sizeof(mData));
 }
 
-inline rCnsParentN::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rCnsParentN::getDTI() const {
+    return rCnsParentN::DTI;
+}
 
-rCnsParentN::MyDTI rCnsParentN::DTI("rCnsParentN", &::rConstraint::DTI, 136ul, 0u, 0u);
-
-MtObject* rCnsParentN::MyDTI::newInstance() const {
-    return new (16u) rCnsParentN;
+MT_CTSTR rCnsParentN::getExt() const {
+    return "pan";
 }
 

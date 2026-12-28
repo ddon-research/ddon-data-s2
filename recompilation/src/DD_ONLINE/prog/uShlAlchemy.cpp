@@ -43,128 +43,28 @@
 #define DDON_STUB(name)
 #endif
 
-cShlParamAlchemyCS03::~cShlParamAlchemyCS03() {
-    for (u32 i = 0; i < mArrDamageAlchemyInfo.mLength; i++) {
-        delete mArrDamageAlchemyInfo.mpArray[i];
-    }
-    if (mArrDamageAlchemyInfo.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mArrDamageAlchemyInfo.mpArray));
-    }
-    mArrDamageAlchemyInfo.mpArray = nullptr;
-    mArrDamageAlchemyInfo.mBufsiz = 0;
-    mArrDamageAlchemyInfo.mLength = 0;
-}
-
-const MtDTI& cShlParamAlchemy::getDTI() const {
-    return cShlParamAlchemy::DTI;
-}
-
 inline void cShlParamAlchemy::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamAlchemy::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamAlchemy::getShlDTI() const {
-    return uShlAlchemy::DTI;
-}
-
-void cShlParamAlchemy::createProperty(MtPropertyList& s) {
-    this->cShlParamStick::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mReduceAlchemyValueTime", &mReduceAlchemyValueTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSubAlchemyValueOnce", &mSubAlchemyValueOnce, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSubAlchemyValueTime", &mSubAlchemyValueTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAlchemyEvaRate", &mAlchemyEvaRate, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAlchemyType", &mAlchemyType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mChipScale", &mChipScale[0], 32u, 4u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCheckedCollsiionIndexForCS13", &mCheckedCollsiionIndexForCS13, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAlchemyEvaMin", &mAlchemyEvaMin, 0u, 0u);
-}
-
-void cShlParamAlchemy::createPropertySE(MtPropertyList& s) {
-    this->cShlParamBase::createPropertySE(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxValueRequestSe", &mMaxValueRequestSe, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxValueLoopSe", &mMaxValueLoopSe, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxValueLoopStopSe", &mMaxValueLoopStopSe, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxPartsDownSe", &mMaxPartsDownSe, 0u, 0u);
-}
-
-void cShlParamAlchemy::copy(const cShlParamBase* pParamBase) {
-    this->cShlParamBase::copy(pParamBase);
-    const cShlParamAlchemy* pParam = static_cast<const cShlParamAlchemy*>(pParamBase);
-    stickOption = pParam->stickOption;
-    mReduceAlchemyValueTime = pParam->mReduceAlchemyValueTime;
-    mSubAlchemyValueOnce = pParam->mSubAlchemyValueOnce;
-    mSubAlchemyValueTime = pParam->mSubAlchemyValueTime;
-    mAlchemyEvaRate = pParam->mAlchemyEvaRate;
-    mAlchemyType = pParam->mAlchemyType;
-    mChipScale[0] = pParam->mChipScale[0];
-    mChipScale[1] = pParam->mChipScale[1];
-    mChipScale[2] = pParam->mChipScale[2];
-    mChipScale[3] = pParam->mChipScale[3];
-    mMaxValueRequestSe = pParam->mMaxValueRequestSe;
-    mMaxValueLoopSe = pParam->mMaxValueLoopSe;
-    mMaxValueLoopStopSe = pParam->mMaxValueLoopStopSe;
-    mMaxPartsDownSe = pParam->mMaxPartsDownSe;
-    mCheckedCollsiionIndexForCS13 = pParam->mCheckedCollsiionIndexForCS13;
-    mAlchemyEvaMin = pParam->mAlchemyEvaMin;
+MtObject* uShlAlchemy::MyDTI::newInstance() const {
+    return new (16u) uShlAlchemy;
 }
 
 MtObject* cShlParamAlchemy::MyDTI::newInstance() const {
     return new (16u) cShlParamAlchemy;
 }
 
-const MtDTI& cShlParamAlchemyCS03::getDTI() const {
-    return cShlParamAlchemyCS03::DTI;
-}
-
-MtDTI& cShlParamAlchemyCS03::getShlDTI() const {
-    return uShlAlchemyCS03::DTI;
-}
-
-void cShlParamAlchemyCS03::copy(const cShlParamBase* pParamBase) {
-    cShlParamAlchemy::copy(pParamBase);
-    const cShlParamAlchemyCS03* pParam = static_cast<const cShlParamAlchemyCS03*>(pParamBase);
-    mDamageAlchemyMaxTimer = pParam->mDamageAlchemyMaxTimer;
-    mSlaveDispOffTimer = pParam->mSlaveDispOffTimer;
-    mArrDamageAlchemyInfo.deleteAll(true);
-    for (u32 i = 0; i < pParam->mArrDamageAlchemyInfo.length(); i++) {
-        cDamageAlchemyValueInfo* pOrg = pParam->mArrDamageAlchemyInfo.at(i);
-        if (pOrg != nullptr) {
-            cDamageAlchemyValueInfo* pDest = new (16) cDamageAlchemyValueInfo;
-            if (pDest != nullptr) {
-                pDest->copy(pOrg);
-                mArrDamageAlchemyInfo.add(pDest);
-            }
-        }
-    }
-}
-
-void cShlParamAlchemyCS03::createProperty(MtPropertyList& s) {
-    this->cShlParamAlchemy::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mDamageAlchemyMaxTimer", &mDamageAlchemyMaxTimer, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSlaveDispOffTimer", &mSlaveDispOffTimer, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mArrDamageAlchemyInfo", static_cast<MtObject*>(&mArrDamageAlchemyInfo), 0u, 0u);
+MtObject* uShlAlchemyCS03::MyDTI::newInstance() const {
+    return new (16u) uShlAlchemyCS03;
 }
 
 MtObject* cShlParamAlchemyCS03::MyDTI::newInstance() const {
     return new (16u) cShlParamAlchemyCS03;
 }
 
-const MtDTI& cShlParamAlchemyCS03::cDamageAlchemyValueInfo::getDTI() const {
-    return cShlParamAlchemyCS03::cDamageAlchemyValueInfo::DTI;
-}
-
-void cShlParamAlchemyCS03::cDamageAlchemyValueInfo::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mMinRate", &mMinRate, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMaxRate", &mMaxRate, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAlchemyValue", &mAlchemyValue, 0u, 0u);
-}
-
 MtObject* cShlParamAlchemyCS03::cDamageAlchemyValueInfo::MyDTI::newInstance() const {
     return new (16u) cShlParamAlchemyCS03::cDamageAlchemyValueInfo;
-}
-
-const MtDTI& uShlAlchemy::getDTI() const {
-    return uShlAlchemy::DTI;
 }
 
 const cShlParamAlchemy* uShlAlchemy::getShlParam() const {
@@ -278,11 +178,6 @@ void uShlAlchemy::setup() {
     }
 }
 
-__attribute__((weak)) void uShlAlchemy::updateSub() {
-    DDON_STUB("uShlAlchemy::updateSub")
-    /* stub */
-}
-
 void uShlAlchemy::initSub() {
     this->uShlStick::initSub();
     if (!mMaxLvGrow) {
@@ -311,6 +206,15 @@ void uShlAlchemy::initSub() {
     }
 }
 
+void uShlAlchemy::updateSub() {
+    uShlStick::updateSub();
+    if (!mFlgSetInfo) {
+        setupInfo();
+        mFlgSetInfo = true;
+    }
+    updateAlchemyValue();
+}
+
 void uShlAlchemy::updateEfcHandle() {
     this->uShlBase::updateEfcHandle();
     if (mpAlchemyMaxEfcHandle == nullptr) {
@@ -337,26 +241,12 @@ void uShlAlchemy::kill() {
     this->uShlBase::kill();
 }
 
-__attribute__((weak)) void uShlAlchemy::addAlchemyValue(f32 value, bool flg_add_value) {
-    DDON_STUB("uShlAlchemy::addAlchemyValue")
-    /* stub */
-}
-
 void uShlAlchemy::resetReduceTime() {
     const cShlParamAlchemy* pShlParam = static_cast<const cShlParamAlchemy*>(getShlParamBase());
     if (pShlParam == nullptr) {
         return;
     }
     mAlchemyReduceTime = pShlParam->mReduceAlchemyValueTime;
-}
-
-void uShlAlchemy::evAlchemyValueZero() {
-    requestKill();
-}
-
-__attribute__((weak)) void uShlAlchemy::updateStickAngle() {
-    DDON_STUB("uShlAlchemy::updateStickAngle")
-    /* stub */
 }
 
 void uShlAlchemy::updateAlchemyModel(bool flg_add_value) {
@@ -425,17 +315,114 @@ void uShlAlchemy::eventMaxLvGrow() {
     }
 }
 
-__attribute__((weak)) void uShlAlchemy::callbackChecked(cHitInfo* pHitInfo) {
-    DDON_STUB("uShlAlchemy::callbackChecked")
+void uShlAlchemy::addAlchemyValue(f32 value, bool flg_add_value) {
+    f32 value_old = mAlchemyValue;
+    if (flg_add_value) {
+        checkAbility(value);
+    }
+    mAlchemyValue += value;
+    if (mAlchemyValue > 1000.0f) {
+        mAlchemyValue = 1001.0f;
+    }
+    updateAlchemyModel(flg_add_value);
+    if (!flg_add_value) {
+        if (mAlchemyValue <= 0.0f) {
+            mAlchemyValue = 0.0f;
+            if (value_old > 0.0f) {
+                evAlchemyValueZero();
+            }
+        } else if (value_old >= 1001.0f) {
+            requestStopLoopSe();
+            if (mpAlchemyMaxEfcHandle != nullptr) {
+                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpAlchemyMaxEfcHandle, 4);
+                mpAlchemyMaxEfcHandle = nullptr;
+            }
+            mMaxLvGrow = false;
+        }
+    } else {
+        resetReduceTime();
+    }
+}
+
+void uShlAlchemy::evAlchemyValueZero() {
+    requestKill();
+}
+
+__attribute__((weak)) void uShlAlchemy::updateStickAngle() {
+    DDON_STUB("uShlAlchemy::updateStickAngle")
     /* stub */
 }
 
-MtObject* uShlAlchemy::MyDTI::newInstance() const {
-    return new (16u) uShlAlchemy;
+void uShlAlchemy::callbackChecked(cHitInfo* pHitInfo) {
+    uDDOModel::callbackChecked(pHitInfo);
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (mpOwner == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpAtkNode == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpAtkNode->getCollNode() == nullptr) {
+        return;
+    }
+    u16 nodeID = pHitInfo->mpAtkNode->getCollNode()->mNodeID;
+    if (nodeID != 16) {
+        return;
+    }
+    if (pHitInfo->getAttackerUnitPtr() != mpOwner && mpOwner != nullptr) {
+        return;
+    }
+    if (!mpOwner->isHuman()) {
+        return;
+    }
+    if (pHitInfo->mpAtkNode->mGeomArray.mLength == 0) {
+        return;
+    }
+    MtVector3 HitCenterPos;
+    const MtCapsule* pCap = pHitInfo->mpAtkNode->getCapsule(0);
+    if (pCap != nullptr) {
+        MtVector3 n = (pCap->p1 - pCap->p0).normalizeFast();
+        MtVector3 Dir = getWorldPos() - pCap->p0;
+        f32 ip = n.innerProduct(Dir);
+        if (ip >= 0.0f && ip < (pCap->p1 - pCap->p0).length()) {
+            HitCenterPos = pCap->p0 + n * ip;
+        } else if (ip < 0.0f) {
+            HitCenterPos = pCap->p0;
+        } else {
+            HitCenterPos = pCap->p1;
+        }
+    } else {
+        const MtSphere* pSphere = pHitInfo->mpAtkNode->getSphere(0);
+        if (pSphere != nullptr) {
+            HitCenterPos = pSphere->getPos();
+        }
+    }
+    uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+    if (pHuman != nullptr && pHuman->getJob() == nHuman::JOB_ID_09 && pHuman->mpJob09 != nullptr) {
+        pHuman->mpJob09->requestStateBurst(this, HitCenterPos);
+    }
 }
 
-const MtDTI& uShlAlchemyCS03::getDTI() const {
-    return uShlAlchemyCS03::DTI;
+void cShlParamAlchemy::createProperty(MtPropertyList& s) {
+    this->cShlParamStick::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mReduceAlchemyValueTime", &mReduceAlchemyValueTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSubAlchemyValueOnce", &mSubAlchemyValueOnce, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSubAlchemyValueTime", &mSubAlchemyValueTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAlchemyEvaRate", &mAlchemyEvaRate, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAlchemyType", &mAlchemyType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mChipScale", &mChipScale[0], 32u, 4u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCheckedCollsiionIndexForCS13", &mCheckedCollsiionIndexForCS13, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAlchemyEvaMin", &mAlchemyEvaMin, 0u, 0u);
+}
+
+void cShlParamAlchemy::createPropertySE(MtPropertyList& s) {
+    this->cShlParamBase::createPropertySE(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxValueRequestSe", &mMaxValueRequestSe, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxValueLoopSe", &mMaxValueLoopSe, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxValueLoopStopSe", &mMaxValueLoopStopSe, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxPartsDownSe", &mMaxPartsDownSe, 0u, 0u);
 }
 
 void uShlAlchemyCS03::setup() {
@@ -451,9 +438,60 @@ void uShlAlchemyCS03::setup() {
     mRno1 = 0;
 }
 
-__attribute__((weak)) void uShlAlchemyCS03::updateSub() {
-    DDON_STUB("uShlAlchemyCS03::updateSub")
-    /* stub */
+void uShlAlchemyCS03::updateSub() {
+    uShlAlchemy::updateSub();
+    const cShlParamAlchemyCS03* pParam = getShlParam();
+    if (pParam == nullptr) {
+        return;
+    }
+    if (mRno0 == 0) {
+        if (!mFlgDamageAlchemy) {
+            mRno++;
+        } else if (!(mTimer <= pParam->mDamageAlchemyMaxTimer)) {
+            requestDeleteDamageAlchemy();
+            mRno0++;
+        }
+    }
+    switch (mRno1) {
+    case 0:
+        if (!(mSlaveDispOffTimer <= 0.0f)) {
+            if (mpOwner != nullptr && !mpOwner->isMyPlayer()) {
+                mRno1 = 1;
+            } else {
+                mRno1 = 10;
+            }
+        } else {
+            break;
+        }
+    case 1:
+        if ((getShlParam()->shlOption & cShlParamBase::SO_BIT_PARENT_DELTA_TIME) && mpOwner != nullptr) {
+            mSlaveDispOffTimer -= getDeltaTime() * mpOwner->getDeltaTime();
+        } else {
+            mSlaveDispOffTimer -= getDeltaTime();
+        }
+        if (mSlaveDispOffTimer > 0.0f) {
+            break;
+        }
+        mRno1++;
+        mCS3TransparencyRate = 1.0f;
+    case 2:
+        mCS3TransparencyRate -= 0.1;
+        if (mCS3TransparencyRate > 0.0f) {
+            setTransparency(mCS3TransparencyRate * mCS3BaseTransparencyRate);
+        } else {
+            setDraw(false);
+            requestStopLoopSe();
+            mRno1 = 10;
+        }
+        break;
+    }
+    if (!mFlgDamageAlchemy && getAlchemyValue() <= 0.0f) {
+        requestKill();
+    }
+    if (mRequestDeleteDamageAlchemy) {
+        deleteDamageAlchemy();
+        mRequestDeleteDamageAlchemy = false;
+    }
 }
 
 void uShlAlchemyCS03::callbackDamage(cHitInfo* pHitInfo) {
@@ -497,8 +535,96 @@ void uShlAlchemyCS03::initSub() {
     }
 }
 
-MtObject* uShlAlchemyCS03::MyDTI::newInstance() const {
-    return new (16u) uShlAlchemyCS03;
+void cShlParamAlchemyCS03::createProperty(MtPropertyList& s) {
+    this->cShlParamAlchemy::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mDamageAlchemyMaxTimer", &mDamageAlchemyMaxTimer, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSlaveDispOffTimer", &mSlaveDispOffTimer, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mArrDamageAlchemyInfo", static_cast<MtObject*>(&mArrDamageAlchemyInfo), 0u, 0u);
+}
+
+const MtDTI& cShlParamAlchemy::getDTI() const {
+    return cShlParamAlchemy::DTI;
+}
+
+MtDTI& cShlParamAlchemy::getShlDTI() const {
+    return uShlAlchemy::DTI;
+}
+
+void cShlParamAlchemy::copy(const cShlParamBase* pParamBase) {
+    this->cShlParamBase::copy(pParamBase);
+    const cShlParamAlchemy* pParam = static_cast<const cShlParamAlchemy*>(pParamBase);
+    stickOption = pParam->stickOption;
+    mReduceAlchemyValueTime = pParam->mReduceAlchemyValueTime;
+    mSubAlchemyValueOnce = pParam->mSubAlchemyValueOnce;
+    mSubAlchemyValueTime = pParam->mSubAlchemyValueTime;
+    mAlchemyEvaRate = pParam->mAlchemyEvaRate;
+    mAlchemyType = pParam->mAlchemyType;
+    mChipScale[0] = pParam->mChipScale[0];
+    mChipScale[1] = pParam->mChipScale[1];
+    mChipScale[2] = pParam->mChipScale[2];
+    mChipScale[3] = pParam->mChipScale[3];
+    mMaxValueRequestSe = pParam->mMaxValueRequestSe;
+    mMaxValueLoopSe = pParam->mMaxValueLoopSe;
+    mMaxValueLoopStopSe = pParam->mMaxValueLoopStopSe;
+    mMaxPartsDownSe = pParam->mMaxPartsDownSe;
+    mCheckedCollsiionIndexForCS13 = pParam->mCheckedCollsiionIndexForCS13;
+    mAlchemyEvaMin = pParam->mAlchemyEvaMin;
+}
+
+cShlParamAlchemyCS03::~cShlParamAlchemyCS03() {
+    for (u32 i = 0; i < mArrDamageAlchemyInfo.mLength; i++) {
+        delete mArrDamageAlchemyInfo.mpArray[i];
+    }
+    if (mArrDamageAlchemyInfo.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mArrDamageAlchemyInfo.mpArray));
+    }
+    mArrDamageAlchemyInfo.mpArray = nullptr;
+    mArrDamageAlchemyInfo.mBufsiz = 0;
+    mArrDamageAlchemyInfo.mLength = 0;
+}
+
+const MtDTI& cShlParamAlchemyCS03::getDTI() const {
+    return cShlParamAlchemyCS03::DTI;
+}
+
+MtDTI& cShlParamAlchemyCS03::getShlDTI() const {
+    return uShlAlchemyCS03::DTI;
+}
+
+void cShlParamAlchemyCS03::copy(const cShlParamBase* pParamBase) {
+    cShlParamAlchemy::copy(pParamBase);
+    const cShlParamAlchemyCS03* pParam = static_cast<const cShlParamAlchemyCS03*>(pParamBase);
+    mDamageAlchemyMaxTimer = pParam->mDamageAlchemyMaxTimer;
+    mSlaveDispOffTimer = pParam->mSlaveDispOffTimer;
+    mArrDamageAlchemyInfo.deleteAll(true);
+    for (u32 i = 0; i < pParam->mArrDamageAlchemyInfo.length(); i++) {
+        cDamageAlchemyValueInfo* pOrg = pParam->mArrDamageAlchemyInfo.at(i);
+        if (pOrg != nullptr) {
+            cDamageAlchemyValueInfo* pDest = new (16) cDamageAlchemyValueInfo;
+            if (pDest != nullptr) {
+                pDest->copy(pOrg);
+                mArrDamageAlchemyInfo.add(pDest);
+            }
+        }
+    }
+}
+
+const MtDTI& uShlAlchemy::getDTI() const {
+    return uShlAlchemy::DTI;
+}
+
+const MtDTI& uShlAlchemyCS03::getDTI() const {
+    return uShlAlchemyCS03::DTI;
+}
+
+void cShlParamAlchemyCS03::cDamageAlchemyValueInfo::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mMinRate", &mMinRate, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMaxRate", &mMaxRate, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAlchemyValue", &mAlchemyValue, 0u, 0u);
+}
+
+const MtDTI& cShlParamAlchemyCS03::cDamageAlchemyValueInfo::getDTI() const {
+    return cShlParamAlchemyCS03::cDamageAlchemyValueInfo::DTI;
 }
 
 inline uShlAlchemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

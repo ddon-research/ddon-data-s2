@@ -234,6 +234,21 @@ inline void* rMovieOnMemoryInterMediate::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rMovieOnDiskInterMediate::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rMovieOnDiskInterMediate::DTI);
+}
+
+inline MtAllocator* rMovieOnMemory::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rMovieOnMemory::DTI);
+}
+
+inline MtAllocator* rMovieOnMemoryInterMediate::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rMovieOnMemoryInterMediate::DTI);
+}
+
 inline void rMovieOnDisk::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rMovieOnDisk::DTI)->memFree(p_addr);
 }

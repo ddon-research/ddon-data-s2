@@ -85,6 +85,10 @@ inline void* uRagdollExt::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 uRagdollExt::getNumRigidBody() {
+    return getRigidBodyResource()->getNumRigidBody();
+}
+
 inline MtAllocator* uRagdollExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uRagdollExt::DTI);
 }

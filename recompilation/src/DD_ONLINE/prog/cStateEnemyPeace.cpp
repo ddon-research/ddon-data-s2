@@ -13,16 +13,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStateEnemyPeaceActAir::getDTI() const {
-    return cStateEnemyPeaceActAir::DTI;
+MtObject* cStateEnemyPeaceActGround::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyPeaceActGround;
 }
 
 MtObject* cStateEnemyPeaceActAir::MyDTI::newInstance() const {
     return new (16u) cStateEnemyPeaceActAir;
 }
 
-const MtDTI& cStateEnemyPeaceActDead::getDTI() const {
-    return cStateEnemyPeaceActDead::DTI;
+MtObject* cStateEnemyPeaceActDead::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyPeaceActDead;
+}
+
+MtObject* cStateEnemyPeaceLActGround::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyPeaceLActGround;
+}
+
+MtObject* cStateEnemyPeaceLActAir::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyPeaceLActAir;
+}
+
+MtObject* cStateEnemyPeaceLActDead::MyDTI::newInstance() const {
+    return new (16u) cStateEnemyPeaceLActDead;
 }
 
 void cStateEnemyPeaceActDead::init() {
@@ -37,30 +49,6 @@ void cStateEnemyPeaceActDead::final() {
     this->cStateEnemyActDead::final();
 }
 
-MtObject* cStateEnemyPeaceActDead::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyPeaceActDead;
-}
-
-const MtDTI& cStateEnemyPeaceActGround::getDTI() const {
-    return cStateEnemyPeaceActGround::DTI;
-}
-
-MtObject* cStateEnemyPeaceActGround::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyPeaceActGround;
-}
-
-const MtDTI& cStateEnemyPeaceLActAir::getDTI() const {
-    return cStateEnemyPeaceLActAir::DTI;
-}
-
-MtObject* cStateEnemyPeaceLActAir::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyPeaceLActAir;
-}
-
-const MtDTI& cStateEnemyPeaceLActDead::getDTI() const {
-    return cStateEnemyPeaceLActDead::DTI;
-}
-
 void cStateEnemyPeaceLActDead::init() {
     this->cStateEnemyActDead::init();
 }
@@ -73,16 +61,28 @@ void cStateEnemyPeaceLActDead::final() {
     this->cStateEnemyActDead::final();
 }
 
-MtObject* cStateEnemyPeaceLActDead::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyPeaceLActDead;
+const MtDTI& cStateEnemyPeaceActDead::getDTI() const {
+    return cStateEnemyPeaceActDead::DTI;
+}
+
+const MtDTI& cStateEnemyPeaceLActDead::getDTI() const {
+    return cStateEnemyPeaceLActDead::DTI;
+}
+
+const MtDTI& cStateEnemyPeaceActGround::getDTI() const {
+    return cStateEnemyPeaceActGround::DTI;
+}
+
+const MtDTI& cStateEnemyPeaceActAir::getDTI() const {
+    return cStateEnemyPeaceActAir::DTI;
 }
 
 const MtDTI& cStateEnemyPeaceLActGround::getDTI() const {
     return cStateEnemyPeaceLActGround::DTI;
 }
 
-MtObject* cStateEnemyPeaceLActGround::MyDTI::newInstance() const {
-    return new (16u) cStateEnemyPeaceLActGround;
+const MtDTI& cStateEnemyPeaceLActAir::getDTI() const {
+    return cStateEnemyPeaceLActAir::DTI;
 }
 
 inline cStateEnemyPeaceActGround::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

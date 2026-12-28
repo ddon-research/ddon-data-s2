@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rRigidBody::getDTI() const {
-    return rRigidBody::DTI;
+inline rRigidBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rRigidBody::MyDTI rRigidBody::DTI("rRigidBody", &::cResource::DTI, 176ul, 0u, 0u);
+
+MtObject* rRigidBody::MyDTI::newInstance() const {
+    return new (16u) rRigidBody;
 }
 
 rRigidBody::rRigidBody() {
@@ -31,24 +35,10 @@ rRigidBody::~rRigidBody() {
     clear();
 }
 
-MT_CTSTR rRigidBody::getExt() const {
-    return "rbd";
-}
-
 bool rRigidBody::save(MtStream& output) {
     MtDataWriter writer(output, 4096u, 4096u);
     saveCore(writer);
     return true;
-}
-
-bool rRigidBody::load(MtStream& input) {
-    clear();
-    if (input.getLength() != 0) {
-        MtDataReader reader(input, 4096u);
-        return loadCore(reader);
-    } else {
-        return false;
-    }
 }
 
 bool rRigidBody::saveCore(MtDataWriter& writer) {
@@ -72,6 +62,16 @@ bool rRigidBody::saveCore(MtDataWriter& writer) {
     }
     MtMemoryAllocator::getAllocator(rRigidBody::DTI)->memFree(buffer);
     return true;
+}
+
+bool rRigidBody::load(MtStream& input) {
+    clear();
+    if (input.getLength() != 0) {
+        MtDataReader reader(input, 4096u);
+        return loadCore(reader);
+    } else {
+        return false;
+    }
 }
 
 bool rRigidBody::loadCore(MtDataReader& reader) {
@@ -127,14 +127,6 @@ void rRigidBody::clear() {
     mRigidBody = nullptr;
 }
 
-inline rRigidBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rRigidBody::MyDTI rRigidBody::DTI("rRigidBody", &::cResource::DTI, 176ul, 0u, 0u);
-
-MtObject* rRigidBody::MyDTI::newInstance() const {
-    return new (16u) rRigidBody;
-}
-
 MtSphere rRigidBody::GEOMETRY::getSphere() const {
     MtSphere sphere;
     sphere.pos.x = Parameter[0];
@@ -180,5 +172,13 @@ MtCylinder rRigidBody::GEOMETRY::getCylinder() const {
     cylinder.p1.z = Parameter[5];
     cylinder.r = Parameter[6];
     return cylinder;
+}
+
+const MtDTI& rRigidBody::getDTI() const {
+    return rRigidBody::DTI;
+}
+
+MT_CTSTR rRigidBody::getExt() const {
+    return "rbd";
 }
 

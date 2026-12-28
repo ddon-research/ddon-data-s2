@@ -136,6 +136,59 @@ inline f32 cpAltitudeFallCtrl::getLastFallDistance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cContextPlayerInfo.h"
+#include "uDDOModel.h"
+#include "uHuman.h"
+
+inline f32 cpAltitudeFallCtrl::getDamageHeight() {
+    return mDamageHeight;
+}
+
+inline f32 cpAltitudeFallCtrl::getDamageHeightWithAbility() {
+    f32 damageHeight = mDamageHeight;
+    if (mpModel->isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(mpModel);
+        if (pHm != nullptr) {
+            cContextPlayerInfo* pInfo = pHm->getContextPlayerInfo();
+            if (pInfo != nullptr) {
+                bool isUseAbility = false;
+                f32 useParam = 0.0f;
+                s32 level = 0;
+                s32 param = 0;
+                if (pInfo->checkAbility(nAbility::ABILITY_0234, level, param, 0)) {
+                    useParam = static_cast<f32>(param);
+                    isUseAbility = true;
+                }
+                s32 level2 = 0;
+                s32 param2 = 0;
+                if (pInfo->checkAbility(nAbility::ABILITY_0459, level2, param2, 0)) {
+                    if (level < level2) {
+                        useParam = static_cast<f32>(param2);
+                        isUseAbility = true;
+                    }
+                }
+                if (isUseAbility) {
+                    damageHeight -= useParam;
+                }
+            }
+        }
+    }
+    return damageHeight;
+}
+
+inline s8 cpAltitudeFallCtrl::getLastHeigthLevel(f32 low, f32 middle) {
+    if (mLastFallDistance > low) {
+        return HEIGHT_LEVEL_1;
+    }
+    if (mLastFallDistance > middle) {
+        return HEIGHT_LEVEL_2;
+    }
+    return HEIGHT_LEVEL_3;
+}
+
+inline MtVector3 cpAltitudeFallCtrl::getPos() {
+    return mpModel->getParent() != nullptr ? mpModel->getWorldPos() : mpModel->getPos();
+}
 
 inline MtAllocator* cpAltitudeFallCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpAltitudeFallCtrl::DTI);

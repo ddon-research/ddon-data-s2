@@ -38,27 +38,35 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOmParam::getDTI() const {
-    return cOmParam::DTI;
-}
+inline cOmParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-void cOmParam::createProperty(MtPropertyList& s) {
-}
+cOmParam::MyDTI cOmParam::DTI("cOmParam", &::MtObject::DTI, 416ul, 0u, 0u);
 
-u32 cOmParam::getOmUnitID() const {
-    return mUnitDTIID;
+inline rOmParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rOmParam::MyDTI rOmParam::DTI("rOmParam", &::rTable::DTI, 176ul, 0u, 0u);
+
+bool cOmParam::isReqSeFlag(u32 flag) const {
+    return true;
 }
 
 u32 cOmParam::getOmFlag() const {
     return mUseComponent;
 }
 
+u32 cOmParam::getOmUnitID() const {
+    return mUnitDTIID;
+}
+
 bool cOmParam::isOmStatus(u32 flag) const {
     return (flag & mDetailBehavior) != 0;
 }
 
-bool cOmParam::isReqSeFlag(u32 flag) const {
-    return true;
+MtObject* cOmParam::MyDTI::newInstance() const {
+    return new (16u) cOmParam;
+}
+
+void cOmParam::createProperty(MtPropertyList& s) {
 }
 
 bool cOmParam::chkVersion() const {
@@ -69,57 +77,8 @@ bool cOmParam::chkVersion(u32 targetVersion) const {
     return targetVersion >= mVersion;
 }
 
-inline cOmParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOmParam::MyDTI cOmParam::DTI("cOmParam", &::MtObject::DTI, 416ul, 0u, 0u);
-
-MtObject* cOmParam::MyDTI::newInstance() const {
-    return new (16u) cOmParam;
-}
-
-const MtDTI& rOmParam::getDTI() const {
-    return rOmParam::DTI;
-}
-
-const MtDTI& rOmParam::getDataDTI() {
-    return cOmParam::DTI;
-}
-
-MT_CTSTR rOmParam::getExt() const {
-    return "omp";
-}
-
-u16 rOmParam::getDataVersion() {
-    return 56;
-}
-
-bool rOmParam::load(MtStream& in) {
-    MtDataReader r(in, 4096u);
-    return loadData(r);
-}
-
-bool rOmParam::loadData(MtDataReader& in) {
-    u32 magic = in.readU32();
-    u32 version = in.readU16();
-    if (magic != mMagic || version != cOmParam::DATA_VERSION) {
-        return false;
-    }
-    u32 dmy = in.readU16();
-    u32 Num = in.readU32();
-    bool ret = true;
-    for (u32 i = 0; i < Num; i++) {
-        cOmParam* pObj = new (16u) cOmParam;
-        if (pObj != nullptr) {
-            loadData(in, pObj);
-            mArray.add(pObj);
-        }
-    }
-    return ret;
-}
-
-bool rOmParam::save(MtStream& out) {
-    MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
-    return saveData(w);
+MtObject* rOmParam::MyDTI::newInstance() const {
+    return new (16u) rOmParam;
 }
 
 bool rOmParam::loadData(MtDataReader& in, cOmParam* pData) {
@@ -250,11 +209,52 @@ bool rOmParam::saveData(MtDataWriter& out, cOmParam* pData) {
     return true;
 }
 
-inline rOmParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cOmParam::getDTI() const {
+    return cOmParam::DTI;
+}
 
-rOmParam::MyDTI rOmParam::DTI("rOmParam", &::rTable::DTI, 176ul, 0u, 0u);
+const MtDTI& rOmParam::getDTI() const {
+    return rOmParam::DTI;
+}
 
-MtObject* rOmParam::MyDTI::newInstance() const {
-    return new (16u) rOmParam;
+MT_CTSTR rOmParam::getExt() const {
+    return "omp";
+}
+
+bool rOmParam::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    return loadData(r);
+}
+
+bool rOmParam::save(MtStream& out) {
+    MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
+    return saveData(w);
+}
+
+const MtDTI& rOmParam::getDataDTI() {
+    return cOmParam::DTI;
+}
+
+u16 rOmParam::getDataVersion() {
+    return 56;
+}
+
+bool rOmParam::loadData(MtDataReader& in) {
+    u32 magic = in.readU32();
+    u32 version = in.readU16();
+    if (magic != mMagic || version != cOmParam::DATA_VERSION) {
+        return false;
+    }
+    u32 dmy = in.readU16();
+    u32 Num = in.readU32();
+    bool ret = true;
+    for (u32 i = 0; i < Num; i++) {
+        cOmParam* pObj = new (16u) cOmParam;
+        if (pObj != nullptr) {
+            loadData(in, pObj);
+            mArray.add(pObj);
+        }
+    }
+    return ret;
 }
 

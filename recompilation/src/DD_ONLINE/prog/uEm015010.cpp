@@ -28,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uEm015010::getDTI() const {
-    return uEm015010::DTI;
+inline uEm015010::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uEm015010::MyDTI uEm015010::DTI("uEm015010", &::uEm2LegL::DTI, 23808ul, 0u, 0u);
+
+MtObject* uEm015010::MyDTI::newInstance() const {
+    return new (16u) uEm015010;
 }
 
 void uEm015010::setup() {
@@ -151,11 +155,7 @@ void uEm015010::makeBlowShrinkDefenceInfo(cHitInfoAfter* pHitInfo) {
     pHitInfo->mBlowShrinkDmInfo.mShakeDefenceAdj[3] = pHitInfo->mBlowShrinkDmInfo.mShakeDefenceAdj[3] + adj;
 }
 
-inline uEm015010::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uEm015010::MyDTI uEm015010::DTI("uEm015010", &::uEm2LegL::DTI, 23808ul, 0u, 0u);
-
-MtObject* uEm015010::MyDTI::newInstance() const {
-    return new (16u) uEm015010;
+const MtDTI& uEm015010::getDTI() const {
+    return uEm015010::DTI;
 }
 

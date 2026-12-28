@@ -30,599 +30,91 @@
 #include "uCnsGroup.h"
 #include "uConstraint.h"
 #include "uCoord.h"
+#include "uGrassWind.h"
 #include "uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-void uCnsTinyChain::usage() {
+MtObject* uCnsTinyChain::cChainNode::MyDTI::newInstance() const {
+    return new (16u) uCnsTinyChain::cChainNode(static_cast<uCnsTinyChain::cChainGroup*>(nullptr), 0u);
 }
 
-const MtDTI& uCnsTinyChain::getDTI() const {
-    return uCnsTinyChain::DTI;
+uCnsTinyChain::cChainNode::cChainNode(uCnsTinyChain::cChainGroup* pChainGroup, u32 idx) : mAttr(0), mAttach(ATTACH_NONE), mRotMode(ROT_CHILD), mAngleMode(LIMIT_MODE_3D), mRefJntNo(0), mShapeObject(SHAPE_SPHERE), mShapeScroll(SHAPE_SPHERE), mR(5.0f), mAngleLimit(0.7853982f), mAngleAxis(MtMatrix::Identity), mMass(1.0f), mElasticCoef(1.0f), mWindCoef(1.0f), mpChainGroup(pChainGroup), mMat(MtMatrix::Identity), mOld(MtVector3::Zero), mCollAdjust(MtVector3::Zero), mPrevPos(MtVector3::Zero), mQuat(MtQuaternion::Identity), mMotPos(MtVector3::Zero), mDir(MtVector3::Zero), mLen(0.0f), mCLen(0.0f), mLimitD(0.0f), mLimitR(0.0f), mCalc(0), mHit(0) {
+    if (idx == 0) {
+        mAttach = ATTACH_CONST;
+    }
+    mJointScale = MtVector3(1.0f, 1.0f, 1.0f);
 }
 
-void* uCnsTinyChain::operator new(size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(uCnsTinyChain::DTI)->memAlloc(sz, align, uCnsTinyChain::DTI.mID);
+uCnsTinyChain::cChainNode::~cChainNode() {
 }
 
-uCnsTinyChain::uCnsTinyChain() : mAttr(ATTR_DEFAULT), mStepTime(0.016666f), mGravityScaling(1.0f), mGlobalTransForceCoef(1.0f), mGlobalDamping(0.0f), mSpringScaling(1.0f), mWindScaling(1.0f), mReflectScaling(1.0f), mSolveStrNum(1), mSolveAngNum(1), mSolveMdlColNum(1), mSolveSelColNum(1), mSolveScrColNum(1), mSolveChnColNum(1), mpResource(nullptr), mppChainGroups(nullptr), mStabilizeNum(0), mpModelColRes(nullptr), mpModelCol(nullptr), mModelColScale(1.0f), mpTransParent(nullptr), mTransParentMat(MtMatrix::Identity), mTransParentMatOld(MtMatrix::Identity), mTransParentBlend(1.0f), mSbcParam(0x7fffffffu, 0x3fffffffu, nullptr, 0, 10, nullptr, true, 1, 0, true), mGroundLevel(0.0f), mTimeScale(1.0f), mTimeScaleOld(1.0f), mTimeCoef(1.0f), mLocalWind(0.0f, 0.0f, 0.0f), mWindNum(0), mActTime(0.0f), mCalcStepTime(0.0f), mCalcStepTimeOld(1.0f), mSolveMaxNum(0), mCostStr(0.0f), mCostAng(0.0f), mCostObj(0.0f), mCostSel(0.0f), mCostScr(0.0f), mCostChn(0.0f), mDependJointNum(0), mpDependJoints(nullptr), mScale(1.0f), mPrevModelNullMat(MtMatrix::Identity), mRestart(0), mAfterEnable(false), mIsScale(false), mIsNScale(false), mWarpFlag(false) {
-    memset(mWindAmp, 0, sizeof(mWindAmp));
-    memset(mWindCycle, 0, sizeof(mWindCycle));
-    mPrevEnable = mEnable;
-    mCalcCounter = 0;
+void uCnsTinyChain::cChainNode::createProperty(MtPropertyList& s) {
+    this->uCnsGroup::cNode::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAttach", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getAttach), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setAttach), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mRotMode", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getRotMode), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setRotMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mRefJntNo", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getRefJointNo), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setRefJointNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mMat", &mMat, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAttr", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getAttr), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setAttr), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mMass", &mMass, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mElasticCoef", &mElasticCoef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWindCoef", &mWindCoef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ShapeObject", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getShapeObject), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setShapeObject), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ShapeScroll", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getShapeScroll), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setShapeScroll), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mR", &mR, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAngleMode", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getAngleMode), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setAngleMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mAngleLimit", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getAngleLimit), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setAngleLimit), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mAngleAxis", &mAngleAxis, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mJointScale", &mJointScale, 1u, 0u);
 }
 
-uCnsTinyChain::~uCnsTinyChain() {
-    if (mpResource != nullptr) {
-        mpResource->release();
-        mpResource = nullptr;
-    }
-    if (mpModelColRes != nullptr) {
-        mpModelColRes->release();
-        mpModelColRes = nullptr;
-    }
-    if (mpDependJoints == nullptr) {
-        return;
-    }
-    MtMemoryAllocator::getAllocator(uCnsTinyChain::DTI)->memFree(static_cast<void*>(mpDependJoints));
+static auto ddon_emit_0x01b68070 __attribute__((used)) = &uCnsTinyChain::cChainNode::getAttach;
+
+static auto ddon_emit_0x01b68080 __attribute__((used)) = &uCnsTinyChain::cChainNode::setAttach;
+
+static auto ddon_emit_0x01b68090 __attribute__((used)) = &uCnsTinyChain::cChainNode::getRotMode;
+
+static auto ddon_emit_0x01b680a0 __attribute__((used)) = &uCnsTinyChain::cChainNode::setRotMode;
+
+static auto ddon_emit_0x01b680b0 __attribute__((used)) = &uCnsTinyChain::cChainNode::getRefJointNo;
+
+static auto ddon_emit_0x01b680c0 __attribute__((used)) = &uCnsTinyChain::cChainNode::setRefJointNo;
+
+static auto ddon_emit_0x01b680d0 __attribute__((used)) = &uCnsTinyChain::cChainNode::getAttr;
+
+static auto ddon_emit_0x01b680e0 __attribute__((used)) = &uCnsTinyChain::cChainNode::setAttr;
+
+static auto ddon_emit_0x01b680f0 __attribute__((used)) = &uCnsTinyChain::cChainNode::getShapeObject;
+
+void uCnsTinyChain::cChainNode::setShapeObject(u32 shape) {
+    mShapeObject = shape;
+    mpChainGroup->mResetColliderNode = true;
 }
 
-void uCnsTinyChain::createProperty(MtPropertyList& s) {
-    this->uCnsGroup::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mAttr", &mAttr, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGravityScaling", &mGravityScaling, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGlobalDamping", &mGlobalDamping, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGlobalTransForceCoef", &mGlobalTransForceCoef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSpringScaling", &mSpringScaling, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWindScaling", &mWindScaling, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mReflectScaling", &mReflectScaling, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroundLevel", &mGroundLevel, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Restart", static_cast<MT_MFUNC>(&::uCnsTinyChain::restart), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Warp", static_cast<MT_MFUNC>(&::uCnsTinyChain::warpChain), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "Reset Param", static_cast<MT_MFUNC>(&::uCnsTinyChain::resetChainParam), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStabilizeNum", &mStabilizeNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mStepTime", &mStepTime, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSolveStrNum", &mSolveStrNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSolveAngNum", &mSolveAngNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSolveSelColNum", &mSolveSelColNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSolveChnColNum", &mSolveChnColNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSolveMdlColNum", &mSolveMdlColNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSolveScrColNum", &mSolveScrColNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Reset Depned", static_cast<MT_MFUNC>(&::uCnsTinyChain::reset), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpModelCol", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::getModelCol), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::setModelCol), 144u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mpModelColRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::getModelColRes), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::setModelColRes), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpTransParent", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::getTransParent), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::setTransParent), 144u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mTransParentMat", &mTransParentMat, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTransParentBlend", &mTransParentBlend, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mLocalWind", &mLocalWind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWindNum", &mWindNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWindCycle", &mWindCycle[0], 32u, 5u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWindAmp", &mWindAmp[0], 32u, 5u);
+static auto ddon_emit_0x01b68110 __attribute__((used)) = &uCnsTinyChain::cChainNode::getShapeScroll;
+
+static auto ddon_emit_0x01b68120 __attribute__((used)) = &uCnsTinyChain::cChainNode::setShapeScroll;
+
+static auto ddon_emit_0x01b68130 __attribute__((used)) = &uCnsTinyChain::cChainNode::getAngleMode;
+
+static auto ddon_emit_0x01b68140 __attribute__((used)) = &uCnsTinyChain::cChainNode::setAngleMode;
+
+static auto ddon_emit_0x01b68150 __attribute__((used)) = &uCnsTinyChain::cChainNode::getAngleLimit;
+
+void uCnsTinyChain::cChainNode::setAngleLimit(f32 lim) {
+    f32 t0 = lim * 0.017453294f;
+    mAngleLimit = 6.28318548f < t0 ? 6.28318548f : t0;
+    mLimitD = MtMath::cosT(mAngleLimit * 0.5f);
+    mLimitR = MtMath::sinT(mAngleLimit * 0.5f);
 }
 
-MtUI* uCnsTinyChain::createUI(MtProperty& prop) {
-    return this->uCnsGroup::createUI(prop);
+MtUI* uCnsTinyChain::cChainNode::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
-void uCnsTinyChain::move() {
-    if ((mAttr & 0x800000u) == 0) {
-        this->uCnsGroup::move();
-        if (mpModelCol != nullptr) {
-            if ((mpModelCol->mBeFlag - 1u) > 1u) {
-                mpModelCol = nullptr;
-            }
-        }
-        if (mpTransParent != nullptr) {
-            if ((mpTransParent->mBeFlag - 1u) > 1u) {
-                mpTransParent = nullptr;
-            }
-        }
-        if (mRestart == 2) {
-            setConstraintEnable(true);
-            mRestart = 0;
-        } else {
-            if (mRestart == 1) {
-                setConstraintEnable(false);
-                mRestart = 2;
-            }
-        }
-        mPrevEnable = mEnable;
-        registCollider();
-    }
-}
-
-void uCnsTinyChain::moveAfter() {
-    if (mpModel == nullptr) {
-        return;
-    }
-    if ((mAttr & 0x10000000u) == 0) {
-        return;
-    }
-    mAfterEnable = true;
-    mpModel->updateWorldMatrix();
-    mAfterEnable = false;
-}
-
-void uCnsTinyChain::draw(cDraw* pDraw) {
-}
-
-void uCnsTinyChain::applyWorldOffset(const MtVector3& offset, const MtVector3& abusolute_offset) {
-    for (u32 i = 0; i < mGroupNum; ++i) {
-        mppChainGroups[i]->applyWorldOffset(offset);
-    }
-    mTransParentMat.m[3] += MtVector4(offset, 0.0f);
-}
-
-void uCnsTinyChain::setResource(cResource* pRes) {
-    if (pRes != nullptr) {
-        const MtDTI& t0 = pRes->getDTI();
-        MT_CTSTR v0_1 = rCnsTinyChain::DTI.mName;
-        for (const MtDTI* v0_0 = &t0;;) {
-            if (v0_1 == v0_0->mName) {
-                setCnsTinyChainRes(static_cast<rCnsTinyChain*>(pRes));
-                return;
-            } else {
-                if (v0_0->mpParent != nullptr) {
-                    v0_0 = v0_0->mpParent;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (mpResource != nullptr) {
-        mpResource->release();
-        mpResource = nullptr;
-    }
-}
-
-cResource* uCnsTinyChain::getResource() {
-    return mpResource;
-}
-
-void uCnsTinyChain::setCnsTinyChainRes(rCnsTinyChain* pRes) {
-    if (mpResource == pRes) {
-        return;
-    }
-    if (mpResource != nullptr) {
-        mpResource->release();
-        mpResource = nullptr;
-    }
-    mpResource = pRes;
-    if (mpResource != nullptr) {
-        mpResource->addRef();
-        uConstraint::setResource(pRes);
-        u32 srcNodeIdx = 0;
-        mAttr = pRes->mData.Attr;
-        mStepTime = pRes->mData.StepTime;
-        mGravityScaling = pRes->mData.GravityScaling;
-        mGlobalDamping = pRes->mData.GlobalDamping;
-        mGlobalTransForceCoef = pRes->mData.GlobalTransForceCoef;
-        mSpringScaling = pRes->mData.SpringScaling;
-        mWindScaling = pRes->mData.WindScaling;
-        mSolveStrNum = pRes->mData.SolveStrNum;
-        mSolveAngNum = pRes->mData.SolveAngNum;
-        mSolveMdlColNum = pRes->mData.SolveMdlColNum;
-        mSolveScrColNum = pRes->mData.SolveScrColNum;
-        mSolveSelColNum = pRes->mData.SolveSelColNum;
-        mSolveChnColNum = pRes->mData.SolveChnColNum;
-        setGroupNum(pRes->mData.ChainGroupNum);
-        for (u32 i = 0; i < mGroupNum; ++i) {
-            uCnsTinyChain::cChainGroup* pDestUnit = mppChainGroups[i];
-            const rCnsTinyChain::ChainGroup* pSrcUnit = &pRes->mpChainGroup[i];
-            pDestUnit->setNodeNum(pSrcUnit->NodeNum);
-            pDestUnit->mAttr = pSrcUnit->Attr;
-            pDestUnit->mColAttribute = pSrcUnit->ColAttribute;
-            pDestUnit->mColGroup = pSrcUnit->ColGroup;
-            pDestUnit->mColType = pSrcUnit->ColType;
-            pDestUnit->mGravity = pSrcUnit->Gravity;
-            pDestUnit->mDamping = pSrcUnit->Damping;
-            pDestUnit->mTransForceCoef = pSrcUnit->TransForceCoef;
-            pDestUnit->mSpringCoef = pSrcUnit->SpringCoef;
-            pDestUnit->mWindCoef = pSrcUnit->WindCoef;
-            pDestUnit->mLimitForce = pSrcUnit->LimitForce;
-            pDestUnit->mFrictionCoef = pSrcUnit->FrictionCoef;
-            pDestUnit->mReflectCoef = pSrcUnit->ReflectCoef;
-            for (u32 j = 0; j < pSrcUnit->NodeNum; ++j) {
-                uCnsTinyChain::cChainNode* pDestNode = pDestUnit->mppChainNodes[j];
-                const rCnsTinyChain::ChainNode* pSrcNode = &pRes->mpChainNode[srcNodeIdx++];
-                pDestNode->mJointNo = pSrcNode->JointNo;
-                pDestNode->mAttr = pSrcNode->Attr;
-                pDestNode->mAttach = pSrcNode->Attach;
-                pDestNode->mRotMode = pSrcNode->RotMode;
-                pDestNode->mAngleMode = pSrcNode->AngleMode;
-                pDestNode->mRefJntNo = pSrcNode->RefJntNo;
-                pDestNode->mShapeObject = pSrcNode->ShapeObject;
-                pDestNode->mShapeScroll = pSrcNode->ShapeScroll;
-                pDestNode->mR = pSrcNode->R * mScale;
-                pDestNode->mAngleAxis = pSrcNode->AngleAxis;
-                pDestNode->setAngleLimitRad(pSrcNode->AngleLimit);
-                pDestNode->mMass = pSrcNode->Mass;
-                pDestNode->mElasticCoef = pSrcNode->ElasticCoef;
-                if ((pDestNode->mAttr & 2u) != 0) {
-                    pDestNode->mAngleMode = 0u;
-                }
-            }
-        }
-    }
-}
-
-u32 uCnsTinyChain::getDependentJointNum() {
-    return mDependJointNum;
-}
-
-uModel::Joint* uCnsTinyChain::getDependentJoint(u32 idx) {
-    if (mpDependJoints[idx] != 0xFF) {
-        uModel* t0 = getModel();
-        return &t0->mJoint[mpDependJoints[idx]];
-    } else {
-        return nullptr;
-    }
-}
-
-bool uCnsTinyChain::preupdate() {
-    mIsScale = mIsNScale = false;
-    uModel* pModel = getModel();
-    if (pModel == nullptr) {
-        return false;
-    }
-    MtVector3 scale = pModel->mScale;
-    uCoord* pParent = pModel->mpParent;
-    while (pParent != nullptr) {
-        const MtVector3& scl = pParent->mScale;
-        scale.x *= scl.x;
-        scale.y *= scl.y;
-        scale.z *= scl.z;
-        pParent = pParent->mpParent;
-    }
-    if (scale.x != scale.y || scale.y != scale.z) {
-        mScale = scale.y > scale.x ? scale.y : scale.x;
-        mScale = scale.z > mScale ? scale.z : mScale;
-        mIsScale = mIsNScale = true;
-    } else {
-        mScale = scale.x;
-        if (mScale != 1.0f) {
-            mIsScale = true;
-            mIsNScale = false;
-        } else {
-            mIsScale = mIsNScale = false;
-        }
-    }
-    if (mScale == 0.0f) {
-        return false;
-    }
-    mPrevModelNullMat = pModel->mWmat;
-    return true;
-}
-
-void uCnsTinyChain::reset() {
-    uModel* pModel = getModel();
-    if (pModel == nullptr) {
-        return;
-    }
-    const u32 JointMax = 256;
-    pModel->mUpdateJointDependencyReq = true;
-    for (u32 i = 0; i < mGroupNum; ++i) {
-        const cChainGroup& list = *mppChainGroups[i];
-        bool calcFlg = false;
-        for (s32 i = static_cast<s32>(list.mNodeNum) - 1; i >= 0; --i) {
-            cChainNode* node = list.mppChainNodes[i];
-            if (calcFlg) {
-                node->mCalc = cChainNode::CALC_MATRIX;
-            } else if (node->getAttach() == cChainNode::ATTACH_CONST) {
-                node->mCalc = cChainNode::CALC_MATRIX;
-                calcFlg = true;
-            }
-        }
-    }
-    bool dependJoints[JointMax] = {};
-    for (u32 i = 0; i < mGroupNum; ++i) {
-        cChainGroup& list = *mppChainGroups[i];
-        if (list.mNodeNum == 0) {
-            continue;
-        }
-        uModel::Joint* pJnt = pModel->getJointFromNo(static_cast<u8>(list.mppChainNodes[0]->mJointNo));
-        if (pJnt != nullptr && pJnt->mParentIndex != 255) {
-            const u32 idx = pJnt->mParentIndex;
-            dependJoints[idx] = true;
-        }
-        for (u32 i = 0; i < list.mNodeNum; ++i) {
-            if (list.mppChainNodes[i]->getAttach() == cChainNode::ATTACH_REFJOINT
-                && pModel->getJointFromNo(static_cast<u8>(list.mppChainNodes[i]->mJointNo)) != nullptr) {
-                const u32 idx = list.mppChainNodes[i]->mRefJntNo;
-                dependJoints[pModel->getJointIndexFromNo(idx)] = true;
-            }
-        }
-    }
-    if (mpModelColRes != nullptr) {
-        const u32 num = mpModelColRes->getColInfoNum();
-        for (u32 i = 0; i < num; ++i) {
-            if (mpModelColRes->getColInfo(i)->shape == nChain::ColInfo::SHAPE_CAPSULE) {
-                const u32 idx = static_cast<u8>(mpModelColRes->getColInfo(i)->pair_joint_no);
-                dependJoints[pModel->getJointIndexFromNo(idx)] = true;
-            }
-            const u32 idx = static_cast<u8>(mpModelColRes->getColInfo(i)->ref_joint_no);
-            dependJoints[pModel->getJointIndexFromNo(idx)] = true;
-        }
-    }
-    mDependJointNum = 0;
-    for (u32 i = 0; i < JointMax; ++i) {
-        if (dependJoints[i]) {
-            ++mDependJointNum;
-        }
-    }
-    if (mpDependJoints != nullptr) {
-        MtMemoryAllocator::getAllocator(DTI)->memFree(mpDependJoints);
-    }
-    if (mDependJointNum != 0) {
-        const u32 size = mDependJointNum * sizeof(u8);
-        mpDependJoints = static_cast<u8*>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(size, 16));
-        u32 c = 0;
-        for (u32 i = 0; i < JointMax; ++i) {
-            if (dependJoints[i]) {
-                mpDependJoints[c++] = i;
-            }
-        }
-    } else {
-        mpDependJoints = nullptr;
-    }
-}
-
-__attribute__((weak)) void uCnsTinyChain::adjustChain(uModel::Joint* pjnt, uModel* pmod) {
-    DDON_STUB("uCnsTinyChain::adjustChain")
-    /* stub */
-}
-
-void uCnsTinyChain::warp(const MtMatrix& before, const MtMatrix& after) {
-    const MtMatrix rmat = before.inverseFast() * after;
-    const MtVector3 oldPos = before.pos();
-    const MtVector3 newPos = after.pos();
-    for (u32 i = 0; i < mGroupNum; i++) {
-        cChainGroup* pGroup = mppChainGroups[i];
-        for (u32 j = 0; j < pGroup->mNodeNum; j++) {
-            MtVector3 v = pGroup->mppChainNodes[j]->mOld;
-            v -= oldPos;
-            v = v.transformNormal(rmat);
-            v += newPos;
-            pGroup->mppChainNodes[j]->mOld = v;
-    
-            v = pGroup->mppChainNodes[j]->mMat.pos();
-            v -= oldPos;
-            v = v.transformNormal(rmat);
-            v += newPos;
-            pGroup->mppChainNodes[j]->mMat.setPos(v);
-        }
-    }
-}
-
-void uCnsTinyChain::warpChain() {
-    mWarpFlag = true;
-}
-
-void uCnsTinyChain::restart() {
-    mRestart = 1;
-}
-
-void uCnsTinyChain::setConstraintEnable(bool flg) {
-    mEnable = flg;
-    for (u32 t0 = 0; t0 < mGroupNum; t0++) {
-        mppChainGroups[t0]->resetParam();
-    }
-    if (mEnable) {
-        if (!mPrevEnable) {
-            mPrevEnable = true;
-        }
-    }
-    uModel* t1 = getModel();
-    if (t1 != nullptr) {
-        mPrevModelNullMat = t1->mWmat;
-    }
-}
-
-void uCnsTinyChain::resetChainParam() {
-    for (u32 i = 0; i < mGroupNum; i++) {
-        mppChainGroups[i]->resetParam();
-    }
-    if (mEnable && !mPrevEnable) {
-        mPrevEnable = true;
-    }
-    uModel* pmod = getModel();
-    if (pmod != nullptr) {
-        mPrevModelNullMat = pmod->mWmat;
-    }
-}
-
-void uCnsTinyChain::setModelColRes(rChainCol* pres) {
-    if (mpModelColRes != nullptr) {
-        mpModelColRes->release();
-        mpModelColRes = nullptr;
-    }
-    mpModelColRes = pres;
-    if (pres == nullptr) {
-        return;
-    }
-    pres->addRef();
-}
-
-static auto ddon_emit_0x01b681e0 __attribute__((used)) = &uCnsTinyChain::getModelColRes;
-
-void uCnsTinyChain::setModelCol(uModel* pModel) {
-    mpModelCol = pModel;
-    if (pModel != nullptr) {
-        mModelColScale = pModel->mScale.y;
-    } else {
-        mModelColScale = 1.0f;
-    }
-}
-
-static auto ddon_emit_0x01b681d0 __attribute__((used)) = &uCnsTinyChain::getModelCol;
-
-void uCnsTinyChain::setTransParent(uModel* parent_model_ptr) {
-    if (parent_model_ptr == mpTransParent) {
-        return;
-    }
-    mpTransParent = parent_model_ptr;
-    if (parent_model_ptr == nullptr) {
-        return;
-    }
-    mTransParentMatOld.m[0].x = parent_model_ptr->mWmat.m[0].x;
-    mTransParentMatOld.m[0].y = parent_model_ptr->mWmat.m[0].y;
-    mTransParentMatOld.m[0].z = parent_model_ptr->mWmat.m[0].z;
-    mTransParentMatOld.m[0].w = parent_model_ptr->mWmat.m[0].w;
-    mTransParentMatOld.m[1] = parent_model_ptr->mWmat.m[1];
-    mTransParentMatOld.m[2] = parent_model_ptr->mWmat.m[2];
-    mTransParentMatOld.m[3] = parent_model_ptr->mWmat.m[3];
-}
-
-static auto ddon_emit_0x01b681f0 __attribute__((used)) = &uCnsTinyChain::getTransParent;
-
-uCnsGroup::cGroup* uCnsTinyChain::createGroup(u32 idx) {
-    return new (16u) cChainGroup(this, idx);
-}
-
-void uCnsTinyChain::resetGroupRef() {
-    mppChainGroups = reinterpret_cast<uCnsTinyChain::cChainGroup**>(mppGroups);
-}
-
-void uCnsTinyChain::calcCost() {
-    mSolveMaxNum = mSolveStrNum > mSolveMdlColNum ? mSolveStrNum : mSolveMdlColNum;
-    if (mSolveMaxNum < mSolveAngNum) {
-        mSolveMaxNum = mSolveAngNum;
-    }
-    if (mSolveMaxNum < mSolveSelColNum) {
-        mSolveMaxNum = mSolveSelColNum;
-    }
-    if (mSolveMaxNum < mSolveScrColNum) {
-        mSolveMaxNum = mSolveScrColNum;
-    }
-    if (mSolveMaxNum < mSolveChnColNum) {
-        mSolveMaxNum = mSolveChnColNum;
-    }
-    mCostStr = mSolveStrNum != 0 ? 1.0f / (static_cast<f32>(mSolveStrNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
-    mCostObj = mSolveMdlColNum != 0 ? 1.0f / (static_cast<f32>(mSolveMdlColNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
-    mCostAng = mSolveAngNum != 0 ? 1.0f / (static_cast<f32>(mSolveAngNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
-    mCostSel = mSolveSelColNum != 0 ? 1.0f / (static_cast<f32>(mSolveSelColNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
-    mCostScr = mSolveScrColNum != 0 ? 1.0f / (static_cast<f32>(mSolveScrColNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
-    mCostChn = mSolveChnColNum != 0 ? 1.0f / (static_cast<f32>(mSolveChnColNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
-}
-
-const MtCapsule uCnsTinyChain::getCapsule(const nChain::ColInfo& data) {
-    uModel* pModel;
-    f32 scale;
-    if (mpModelCol != nullptr) {
-        pModel = mpModelCol;
-        scale = mModelColScale;
-    } else {
-        pModel = mpModel;
-        scale = mScale;
-    }
-    const uModel::Joint* pRefJnt = pModel->getJointFromNo(static_cast<u8>(data.ref_joint_no));
-    const uModel::Joint* pPairJoint = pModel->getJointFromNo(static_cast<u8>(data.pair_joint_no));
-    MtCapsule capsule(data.position, data.extent, data.radius);
-    capsule.p0 *= scale;
-    capsule.p1 *= scale;
-    capsule.r *= scale;
-    if (pRefJnt != nullptr) {
-        capsule.p0 = MtVector3(capsule.p0.transform(pRefJnt->mWmat));
-    } else {
-        capsule.p0 = MtVector3(capsule.p0.transform(pModel->getWorldMatrix(-1)));
-    }
-    if (pPairJoint != nullptr) {
-        capsule.p1 = MtVector3(capsule.p1.transform(pPairJoint->mWmat));
-    } else {
-        capsule.p1 = MtVector3(capsule.p1.transform(pModel->getWorldMatrix(-1)));
-    }
-    return capsule;
-}
-
-const MtOBB uCnsTinyChain::getOBB(const nChain::ColInfo& data) {
-    uModel* pModel;
-    f32 scale;
-    if (mpModelCol != nullptr) {
-        pModel = mpModelCol;
-        scale = mModelColScale;
-    } else {
-        pModel = mpModel;
-        scale = mScale;
-    }
-    const uModel::Joint* pRefJnt = pModel->getJointFromNo(static_cast<u8>(data.ref_joint_no));
-    MtMatrix coord;
-    coord.setRotateXYZ(data.angle);
-    coord.m[3] = MtVector4(data.position, 0.0f);
-    coord.m[3] *= scale;
-    if (pRefJnt != nullptr) {
-        coord *= pRefJnt->mWmat;
-    }
-    return MtOBB(data.extent, coord);
-}
-
-void uCnsTinyChain::registCollider() {
-    if (mGroupNum != 0) {
-        u32 v0_0 = mGroupNum;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            cChainGroup* t0 = mppChainGroups[i0_3];
-            if (!t0->mIsReady) {
-                v1_0 = v0_0;
-            } else {
-                if ((t0->mAttr & 32u) == 0) {
-                    v1_0 = v0_0;
-                } else {
-                    t0->updateColliderNode();
-                    (sCollision::mpInstance)->mCollider.sCollision::Collider::entryNode(&t0->mColNode, t0->mColType);
-                    v1_0 = mGroupNum;
-                }
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-void uCnsTinyChain::callBackObjectCollision(sCollision::CALLBACK_MODE Mode, sCollision::Node* pThisNode, sCollision::Node* pNode, MtContact* pContact, uintptr Param, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
-    if (Mode != sCollision::PHASE_ENUM) {
-        return;
-    }
-    cChainGroup* group = static_cast<cChainGroup*>(pThisNode->mpUserDataPtr);
-    if (HitGeomThisID < group->mNodeNum) {
-        cChainNode* * t0 = group->mppChainNodes;
-        cChainNode* node0 = t0[HitGeomThisID];
-        node0->mHit = node0->mHit | 32u;
-        f32 t1 = pContact->distance;
-        f32 t2 = pContact->normal.x;
-        f32 t3 = pContact->normal.y;
-        f32 t4 = pContact->normal.z;
-        if (node0->mShapeObject != 1) {
-            if (node0->mShapeObject == 2) {
-                cChainNode* node1 = t0[HitGeomThisID + 1u];
-                node1->mCollAdjust.x = node1->mCollAdjust.x - (t1 * t2);
-                node1->mCollAdjust.y = node1->mCollAdjust.y - (t1 * t3);
-                node1->mCollAdjust.z = node1->mCollAdjust.z - (t1 * t4);
-                node1->mHit = node1->mHit | 32u;
-                node0->mCollAdjust.x = node0->mCollAdjust.x - (t1 * t2);
-                node0->mCollAdjust.y = node0->mCollAdjust.y - (t1 * t3);
-                node0->mCollAdjust.z = node0->mCollAdjust.z - (t1 * t4);
-            }
-        } else {
-            node0->mCollAdjust.x = node0->mCollAdjust.x - (t1 * t2);
-            node0->mCollAdjust.y = node0->mCollAdjust.y - (t1 * t3);
-            node0->mCollAdjust.z = node0->mCollAdjust.z - (t1 * t4);
-        }
-    }
-}
-
-MtObject* uCnsTinyChain::MyDTI::newInstance() const {
-    return new (16u) uCnsTinyChain;
-}
-
-const MtDTI& uCnsTinyChain::cChainGroup::getDTI() const {
-    return uCnsTinyChain::cChainGroup::DTI;
+MtObject* uCnsTinyChain::cChainGroup::MyDTI::newInstance() const {
+    return new (16u) cChainGroup(nullptr, 0u);
 }
 
 void uCnsTinyChain::cChainGroup::createProperty(MtPropertyList& s) {
@@ -641,6 +133,18 @@ void uCnsTinyChain::cChainGroup::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mColGroup", &mColGroup, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mColType", &mColType, 0u, 0u);
 }
+
+u32 uCnsTinyChain::cChainGroup::getAttrCollision() {
+    return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 44);
+}
+
+void uCnsTinyChain::cChainGroup::setAttrCollision(u32 attr) {
+    mAttr = (mAttr & 0xffffff00) | (attr & 0xff);
+}
+
+static auto ddon_emit_0x01b68190 __attribute__((used)) = &uCnsTinyChain::cChainGroup::getAttrForce;
+
+static auto ddon_emit_0x01b681a0 __attribute__((used)) = &uCnsTinyChain::cChainGroup::setAttrForce;
 
 MtUI* uCnsTinyChain::cChainGroup::createUI(MtProperty& prop) {
     return this->uCnsGroup::cGroup::createUI(prop);
@@ -685,21 +189,41 @@ void uCnsTinyChain::cChainGroup::init() {
     }
 }
 
-void uCnsTinyChain::cChainGroup::reset() {
-    mpCnsChain->reset();
-}
-
-u32 uCnsTinyChain::cChainGroup::getDependentJointNum(u32 idx) {
-    if (idx != 0) {
-        return 0;
-    } else {
-        return mpCnsGroup->getDependentJointNum();
-    }
-}
-
 __attribute__((weak)) void uCnsTinyChain::cChainGroup::adjust(u32 idx, uModel::Joint* pJnt, uModel* pMod) {
     DDON_STUB("uCnsTinyChain::cChainGroup::adjust")
     /* stub */
+}
+
+__attribute__((weak)) void uCnsTinyChain::adjustChain(uModel::Joint* pjnt, uModel* pmod) {
+    DDON_STUB("uCnsTinyChain::adjustChain")
+    /* stub */
+}
+
+void uCnsTinyChain::cChainGroup::resetParam() {
+    if (mIsReady) {
+        uModel* pModel = mpCnsChain->getModel();
+        if (pModel == nullptr) {
+            return;
+        }
+        if (mpCnsChain->mIsNScale && (mpCnsChain->mAttr & ATTR_SCALE_EX)) {
+            init();
+            return;
+        }
+        if (!(mpCnsChain->mAttr & ATTR_UPPARAM_AT_DISABLE)) {
+            for (u32 i = 0; i < mNodeNum; i++) {
+                cChainNode* pc = mppChainNodes[i];
+                uModel::Joint* pJnt = pModel->getJointFromNo(static_cast<u8>(pc->mJointNo));
+                if (pJnt != nullptr) {
+                    pc->mMat = pJnt->mWmat;
+                    pc->mOld = pJnt->mWmat.m[3];
+                    pc->mPrevPos = pc->mOld;
+                    pc->mQuat = MtQuaternion::Identity;
+                    pc->mMotPos = pc->mOld;
+                    pc->mHit = 0;
+                }
+            }
+        }
+    }
 }
 
 void uCnsTinyChain::cChainGroup::calcOffset() {
@@ -849,44 +373,134 @@ void uCnsTinyChain::cChainGroup::updateRotate() {
     }
 }
 
-void uCnsTinyChain::cChainGroup::resetParam() {
-    if (mIsReady) {
-        uModel* pModel = mpCnsChain->getModel();
-        if (pModel == nullptr) {
-            return;
+void uCnsTinyChain::cChainGroup::accumulateForce() {
+    if (!isReady() || (mAttr & ATTR_NO_FORCE)) {
+        return;
+    }
+    const bool enableTimeScale = (mpCnsChain->getAttr() & uCnsTinyChain::ATTR_ENABLE_TIMESCALE) != 0;
+    const uModel* pModel = mpCnsChain->getModel();
+    const f32 stepTime = getStepTime();
+    const f32 stepTimeSq = stepTime * stepTime;
+    const f32 prevStepScale = stepTime / mpCnsChain->mCalcStepTimeOld;
+    const f32 stepScale = stepTime / mpCnsChain->mStepTime;
+    const MtVector3 Gravity = mGravity * (stepTimeSq * mpCnsChain->mGravityScaling);
+    const f32 WindCoef = mpCnsChain->mWindScaling * mWindCoef;
+    const f32 Spring = mSpringCoef * mpCnsChain->mSpringScaling;
+    f32 Damping;
+    if (enableTimeScale) {
+        Damping = (1.0f - (1.0f - mDamping) * (1.0f - mpCnsChain->mGlobalDamping)) * stepScale * 0.5f;
+    } else {
+        Damping = (1.0f - mDamping) * (1.0f - mpCnsChain->mGlobalDamping);
+    }
+    f32 LimitForce = 0.0f, LimitForceSq = 0.0f;
+    if (mAttr & ATTR_FORCE_LIMIT) {
+        LimitForce = mLimitForce * stepTime;
+        LimitForceSq = LimitForce * LimitForce;
+    }
+    MtMatrix parent_mat_old_inverse = MtMatrix::Zero;
+    MtVector3 sub_trans = MtVector3::Zero;
+    MtMatrix tMat = mRootMat;
+    for (u32 idx = 0; idx != mNodeNum; idx++) {
+        cChainNode& cnode = *mppChainNodes[idx];
+        cnode.mPrevPos = cnode.mMat.m[3];
+        if (cnode.mAttach != cChainNode::ATTACH_NONE) {
+            continue;
         }
-        if (mpCnsChain->mIsNScale && (mpCnsChain->mAttr & ATTR_SCALE_EX)) {
-            init();
-            return;
-        }
-        if (!(mpCnsChain->mAttr & ATTR_UPPARAM_AT_DISABLE)) {
-            for (u32 i = 0; i < mNodeNum; i++) {
-                cChainNode* pc = mppChainNodes[i];
-                uModel::Joint* pJnt = pModel->getJointFromNo(static_cast<u8>(pc->mJointNo));
-                if (pJnt != nullptr) {
-                    pc->mMat = pJnt->mWmat;
-                    pc->mOld = pJnt->mWmat.m[3];
-                    pc->mPrevPos = pc->mOld;
-                    pc->mQuat = MtQuaternion::Identity;
-                    pc->mMotPos = pc->mOld;
-                    pc->mHit = 0;
+        if ((mpCnsChain->getAttr() & uCnsTinyChain::ATTR_SCROLL_TRANS) && mpCnsChain->mCalcCounter == 1) {
+            if (mpCnsChain->getAttr() & uCnsTinyChain::ATTR_SCROLL_ROT) {
+                MtVector3 vec;
+                if (idx == 1) {
+                    if (isScale()) {
+                        parent_mat_old_inverse = mpCnsChain->mTransParentMatOld.inverse();
+                    } else {
+                        parent_mat_old_inverse = mpCnsChain->mTransParentMatOld.inverseFast();
+                    }
                 }
+                vec = cnode.mMat.m[3].transform(parent_mat_old_inverse);
+                vec = vec.transform(mpCnsChain->mTransParentMat);
+                cnode.mMat.m[3] = MtVector4(vec * mpCnsChain->mTransParentBlend + MtVector3(cnode.mMat.m[3] * (1.0f - mpCnsChain->mTransParentBlend)), 1.0f);
+                vec = cnode.mOld.transform(parent_mat_old_inverse);
+                vec = vec.transform(mpCnsChain->mTransParentMat);
+                            cnode.mOld = vec * mpCnsChain->mTransParentBlend + cnode.mOld * (1.0f - mpCnsChain->mTransParentBlend);
+            } else {
+                const MtVector3 d = (mpCnsChain->mTransParentMat.m[3] - mpCnsChain->mTransParentMatOld.m[3]) * mpCnsChain->mTransParentBlend;
+                cnode.mMat.m[3] += MtVector4(d, 0.0f);
+                cnode.mOld += d;
             }
         }
+        if (idx == 1 && mppChainNodes[0]->mAttach != cChainNode::ATTACH_NONE) {
+            if ((mpCnsChain->getAttr() & uCnsTinyChain::ATTR_SCROLL_TRANS) && mpCnsChain->mCalcCounter == 1) {
+                MtVector3 old_vec = mppChainNodes[0]->mOld;
+                if (mpCnsChain->getAttr() & uCnsTinyChain::ATTR_SCROLL_ROT) {
+                    MtVector3 vec;
+                    vec = old_vec.transform(parent_mat_old_inverse);
+                    vec = vec.transform(mpCnsChain->mTransParentMat);
+                                    old_vec = vec * mpCnsChain->mTransParentBlend + old_vec * (1.0f - mpCnsChain->mTransParentBlend);
+                } else {
+                    const MtVector3 d = (MtVector3(mpCnsChain->mTransParentMat.m[3]) - MtVector3(mpCnsChain->mTransParentMatOld.m[3])) * mpCnsChain->mTransParentBlend;
+                    old_vec += d;
+                }
+                sub_trans = MtVector3(mppChainNodes[0]->mMat.m[3]) - old_vec;
+                mppChainNodes[0]->mOld = mppChainNodes[0]->mMat.m[3];
+            } else {
+                sub_trans = MtVector3(mppChainNodes[0]->mMat.m[3]) - mppChainNodes[0]->mOld;
+            }
+            sub_trans *= 1.0f - mTransForceCoef * mpCnsChain->mGlobalTransForceCoef;
+            mppChainNodes[0]->mOld = mppChainNodes[0]->mMat.m[3];
+        }
+        cnode.mMat.m[3] += MtVector4(sub_trans, 0.0f);
+        cnode.mOld += sub_trans;
+    
+        MtVector3 Trans = MtVector3::Zero;
+        const uModel::Joint* pCJnt = pModel->getJointFromNo(cnode.mJointNo);
+        if ((mAttr & ATTR_FORCE_SPRING) && idx != 0 && Spring != 0.0f) {
+            if (mAttr & ATTR_FORCE_SPRING2) {
+                if (!(cnode.mAttr & cChainNode::ATTR_SPRING_DISABLE)) {
+                    MtVector3 spf = cnode.mMotPos - MtVector3(cnode.mMat.m[3]);
+                    spf *= Spring;
+                    Trans += spf;
+                }
+            } else {
+                MtMatrix lmat(pCJnt->mQuat, pCJnt->mTrans);
+                if (!(cnode.mAttr & cChainNode::ATTR_SPRING_DISABLE)) {
+                    MtVector3 spf = lmat.m[3].transform(tMat) - cnode.mMat.m[3];
+                    spf *= Spring;
+                    Trans += spf;
+                }
+                cChainNode& pnode = *mppChainNodes[idx - 1];
+                tMat = lmat * pnode.mMat;
+            }
+        }
+        if (WindCoef != 0.0f) {
+            if (mpCnsChain->getAttr() & uCnsTinyChain::ATTR_SCENE_WIND) {
+                uGrassWind* p_wind[8];
+                u32 found_wind;
+                MtSphere sphere(MtVector3(cnode.mMat.m[3]), cnode.mR);
+                MtAABB aabb;
+                sphere.getBoundingAABB(aabb);
+                found_wind = sScene::getInstance()->getWind(8, aabb, reinterpret_cast<cUnit**>(p_wind), 0xFFFFFFFFu, 0xFFFFFFFFu);
+                for (u32 i = 0; i < found_wind; i++) {
+                    MtVector3 lwind = p_wind[i]->getForce(MtVector3(cnode.mMat.m[3]));
+                    lwind *= stepTimeSq * (WindCoef * cnode.mWindCoef);
+                    Trans += lwind;
+                }
+            }
+            Trans += mpCnsChain->mLocalWind * (stepTimeSq * (WindCoef * cnode.mWindCoef) * 0.5f);
+        }
+        if (enableTimeScale) {
+            Trans += (Gravity + (MtVector3(cnode.mMat.m[3]) - cnode.mOld) * (1.0f - Damping) * (getStepTime() / mpCnsChain->mCalcStepTimeOld)) * (1.0f / (Damping + 1.0f));
+        } else {
+            Trans += Gravity + (MtVector3(cnode.mMat.m[3]) - cnode.mOld) * prevStepScale * Damping;
+        }
+        cnode.mOld = cnode.mMat.m[3];
+        if (mAttr & ATTR_FORCE_LIMIT) {
+            const f32 lsq = Trans.lengthSq();
+            if (lsq != 0.0f && lsq > LimitForceSq) {
+                Trans *= LimitForce / sqrt(lsq);
+            }
+        }
+        cnode.mMat.m[3] += MtVector4(Trans, 0.0f);
     }
-}
-
-uCnsGroup::cNode* uCnsTinyChain::cChainGroup::createNode(u32 idx) {
-    return new (16u) uCnsTinyChain::cChainNode(this, idx);
-}
-
-void uCnsTinyChain::cChainGroup::resetNodeRef() {
-    mppChainNodes = reinterpret_cast<cChainNode**>(mppNodes);
-}
-
-__attribute__((weak)) void uCnsTinyChain::cChainGroup::accumulateForce() {
-    DDON_STUB("uCnsTinyChain::cChainGroup::accumulateForce")
-    /* stub */
 }
 
 void uCnsTinyChain::cChainGroup::solveFriction(const MtVector3& pos, MtVector3& old, const MtVector3& v) {
@@ -1098,6 +712,44 @@ void uCnsTinyChain::cChainGroup::solveAngleLimit2() {
     }
 }
 
+void uCnsTinyChain::cChainGroup::dragCapsuleEx(uCnsTinyChain::cChainNode& node0, uCnsTinyChain::cChainNode& node1, f32 rsq, const MtVector3& drag, const MtVector3* pContactPos) {
+    f32 dA = 1.0f;
+    f32 dB = 1.0f;
+    if (pContactPos != nullptr) {
+        dA = (*pContactPos - node0.mMat.pos()).lengthSq() - rsq;
+        dB = (*pContactPos - node1.mMat.pos()).lengthSq() - rsq;
+        if (dA < 0.0f) {
+            dA = 0.0f;
+        }
+        if (dB < 0.0f) {
+            dB = 0.0f;
+        }
+        if (dA == 0.0f && dB == 0.0f) {
+            return;
+        }
+        if (dA > 1.0f) {
+            dA = 1.0f;
+        }
+        if (dB > 1.0f) {
+            dB = 1.0f;
+        }
+    }
+    if (node0.mAttach == uCnsTinyChain::cChainNode::ATTACH_NONE) {
+        const f32 d = dB / (dA + dB);
+        const MtVector3 v = drag * d;
+        solveReflect(node0.mMat.pos(), node0.mOld, v);
+        node0.mMat.m[3] += MtVector4(v, 0.0f);
+        solveFriction(node0.mMat.pos(), node0.mOld, v);
+    }
+    if (node1.mAttach == uCnsTinyChain::cChainNode::ATTACH_NONE) {
+        const f32 d = dA / (dA + dB);
+        const MtVector3 v = drag * d;
+        solveReflect(node1.mMat.pos(), node1.mOld, v);
+        node1.mMat.m[3] += MtVector4(v, 0.0f);
+        solveFriction(node1.mMat.pos(), node1.mOld, v);
+    }
+}
+
 void uCnsTinyChain::cChainGroup::subChainColSphere(uCnsTinyChain::cChainNode& node, uCnsTinyChain::cChainNode* * ppChainNodes, u32 startIdx, u32 num) {
     const u32 lastIdx = num - 1;
     const f32 scale = mpCnsChain->mScale;
@@ -1262,6 +914,56 @@ void uCnsTinyChain::cChainGroup::modelColCapsule(u32 idx) {
     }
 }
 
+const MtCapsule uCnsTinyChain::getCapsule(const nChain::ColInfo& data) {
+    uModel* pModel;
+    f32 scale;
+    if (mpModelCol != nullptr) {
+        pModel = mpModelCol;
+        scale = mModelColScale;
+    } else {
+        pModel = mpModel;
+        scale = mScale;
+    }
+    const uModel::Joint* pRefJnt = pModel->getJointFromNo(static_cast<u8>(data.ref_joint_no));
+    const uModel::Joint* pPairJoint = pModel->getJointFromNo(static_cast<u8>(data.pair_joint_no));
+    MtCapsule capsule(data.position, data.extent, data.radius);
+    capsule.p0 *= scale;
+    capsule.p1 *= scale;
+    capsule.r *= scale;
+    if (pRefJnt != nullptr) {
+        capsule.p0 = MtVector3(capsule.p0.transform(pRefJnt->mWmat));
+    } else {
+        capsule.p0 = MtVector3(capsule.p0.transform(pModel->getWorldMatrix(-1)));
+    }
+    if (pPairJoint != nullptr) {
+        capsule.p1 = MtVector3(capsule.p1.transform(pPairJoint->mWmat));
+    } else {
+        capsule.p1 = MtVector3(capsule.p1.transform(pModel->getWorldMatrix(-1)));
+    }
+    return capsule;
+}
+
+const MtOBB uCnsTinyChain::getOBB(const nChain::ColInfo& data) {
+    uModel* pModel;
+    f32 scale;
+    if (mpModelCol != nullptr) {
+        pModel = mpModelCol;
+        scale = mModelColScale;
+    } else {
+        pModel = mpModel;
+        scale = mScale;
+    }
+    const uModel::Joint* pRefJnt = pModel->getJointFromNo(static_cast<u8>(data.ref_joint_no));
+    MtMatrix coord;
+    coord.setRotateXYZ(data.angle);
+    coord.m[3] = MtVector4(data.position, 0.0f);
+    coord.m[3] *= scale;
+    if (pRefJnt != nullptr) {
+        coord *= pRefJnt->mWmat;
+    }
+    return MtOBB(data.extent, coord);
+}
+
 void uCnsTinyChain::cChainGroup::solveScrollCollision() {
     if (mpCnsChain->mAttr & uCnsTinyChain::ATTR_VIRTUAL_GROUND) {
         const f32 GroundLevel = mpCnsChain->mGroundLevel;
@@ -1394,144 +1096,605 @@ void uCnsTinyChain::cChainGroup::solveColliderCollision() {
     }
 }
 
-void uCnsTinyChain::cChainGroup::dragCapsuleEx(uCnsTinyChain::cChainNode& node0, uCnsTinyChain::cChainNode& node1, f32 rsq, const MtVector3& drag, const MtVector3* pContactPos) {
-    f32 dA = 1.0f;
-    f32 dB = 1.0f;
-    if (pContactPos != nullptr) {
-        dA = (*pContactPos - node0.mMat.pos()).lengthSq() - rsq;
-        dB = (*pContactPos - node1.mMat.pos()).lengthSq() - rsq;
-        if (dA < 0.0f) {
-            dA = 0.0f;
-        }
-        if (dB < 0.0f) {
-            dB = 0.0f;
-        }
-        if (dA == 0.0f && dB == 0.0f) {
-            return;
-        }
-        if (dA > 1.0f) {
-            dA = 1.0f;
-        }
-        if (dB > 1.0f) {
-            dB = 1.0f;
+void uCnsTinyChain::cChainGroup::updateColliderNode() {
+    if ((this->mAttr & (ATTR_COLLISION_COLLIDER | ATTR_ENTRY_COLLIDER)) == 0) {
+        return;
+    }
+    if (this->mResetColliderNode) {
+        this->mResetColliderNode = false;
+        this->mColNode.eraseGeometryAll();
+        for (u32 i = 0; i < this->mNodeNum; i++) {
+            cChainNode& node0 = *this->mppChainNodes[i];
+            if (node0.mShapeObject == SHAPE_SPHERE) {
+                this->mColNode.addGeometry(&node0.mGeomSphere, 0xffffffffu, 0xffffffffu, nullptr, false, false);
+            } else if (node0.mShapeObject == SHAPE_CAPSULE) {
+                if (i != this->mNodeNum - 1) {
+                    this->mColNode.addGeometry(&node0.mGeomCapsule, 0xffffffffu, 0xffffffffu, nullptr, false, false);
+                }
+            } else {
+                this->mColNode.addGeometry(nullptr, 0xffffffffu, 0xffffffffu, nullptr, false, false);
+            }
         }
     }
-    if (node0.mAttach == uCnsTinyChain::cChainNode::ATTACH_NONE) {
-        const f32 d = dB / (dA + dB);
-        const MtVector3 v = drag * d;
-        solveReflect(node0.mMat.pos(), node0.mOld, v);
-        node0.mMat.m[3] += MtVector4(v, 0.0f);
-        solveFriction(node0.mMat.pos(), node0.mOld, v);
+    this->mColNode.setAttribute(this->mColAttribute);
+    this->mColNode.setGroup(this->mColGroup);
+    this->mColNode.setUserDataPtr(this);
+    for (u32 i = 0; i < this->mNodeNum; i++) {
+        cChainNode& node0 = *this->mppChainNodes[i];
+        if (node0.mShapeObject == SHAPE_SPHERE) {
+            node0.mCollAdjust = MtVector3::Zero;
+            node0.mGeomSphere.mSphere.pos = node0.mMat.m[3];
+            node0.mGeomSphere.mSphere.r = node0.mR;
+        } else if (node0.mShapeObject == SHAPE_CAPSULE) {
+            if (i != this->mNodeNum - 1) {
+                cChainNode& node1 = *this->mppChainNodes[i + 1];
+                node0.mCollAdjust = MtVector3::Zero;
+                node1.mCollAdjust = MtVector3::Zero;
+                node0.mGeomCapsule.mCapsule.p0 = node0.mMat.m[3];
+                node0.mGeomCapsule.mCapsule.p1 = node1.mMat.m[3];
+                node0.mGeomCapsule.mCapsule.r = node0.mR;
+            }
+        }
     }
-    if (node1.mAttach == uCnsTinyChain::cChainNode::ATTACH_NONE) {
-        const f32 d = dA / (dA + dB);
-        const MtVector3 v = drag * d;
-        solveReflect(node1.mMat.pos(), node1.mOld, v);
-        node1.mMat.m[3] += MtVector4(v, 0.0f);
-        solveFriction(node1.mMat.pos(), node1.mOld, v);
+}
+
+MtObject* uCnsTinyChain::MyDTI::newInstance() const {
+    return new (16u) uCnsTinyChain;
+}
+
+void* uCnsTinyChain::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uCnsTinyChain::DTI)->memAlloc(sz, align, uCnsTinyChain::DTI.mID);
+}
+
+void uCnsTinyChain::usage() {
+}
+
+uCnsTinyChain::uCnsTinyChain() : mAttr(ATTR_DEFAULT), mStepTime(0.016666f), mGravityScaling(1.0f), mGlobalTransForceCoef(1.0f), mGlobalDamping(0.0f), mSpringScaling(1.0f), mWindScaling(1.0f), mReflectScaling(1.0f), mSolveStrNum(1), mSolveAngNum(1), mSolveMdlColNum(1), mSolveSelColNum(1), mSolveScrColNum(1), mSolveChnColNum(1), mpResource(nullptr), mppChainGroups(nullptr), mStabilizeNum(0), mpModelColRes(nullptr), mpModelCol(nullptr), mModelColScale(1.0f), mpTransParent(nullptr), mTransParentMat(MtMatrix::Identity), mTransParentMatOld(MtMatrix::Identity), mTransParentBlend(1.0f), mSbcParam(0x7fffffffu, 0x3fffffffu, nullptr, 0, 10, nullptr, true, 1, 0, true), mGroundLevel(0.0f), mTimeScale(1.0f), mTimeScaleOld(1.0f), mTimeCoef(1.0f), mLocalWind(0.0f, 0.0f, 0.0f), mWindNum(0), mActTime(0.0f), mCalcStepTime(0.0f), mCalcStepTimeOld(1.0f), mSolveMaxNum(0), mCostStr(0.0f), mCostAng(0.0f), mCostObj(0.0f), mCostSel(0.0f), mCostScr(0.0f), mCostChn(0.0f), mDependJointNum(0), mpDependJoints(nullptr), mScale(1.0f), mPrevModelNullMat(MtMatrix::Identity), mRestart(0), mAfterEnable(false), mIsScale(false), mIsNScale(false), mWarpFlag(false) {
+    memset(mWindAmp, 0, sizeof(mWindAmp));
+    memset(mWindCycle, 0, sizeof(mWindCycle));
+    mPrevEnable = mEnable;
+    mCalcCounter = 0;
+}
+
+uCnsTinyChain::~uCnsTinyChain() {
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+    if (mpModelColRes != nullptr) {
+        mpModelColRes->release();
+        mpModelColRes = nullptr;
+    }
+    if (mpDependJoints == nullptr) {
+        return;
+    }
+    MtMemoryAllocator::getAllocator(uCnsTinyChain::DTI)->memFree(static_cast<void*>(mpDependJoints));
+}
+
+void uCnsTinyChain::createProperty(MtPropertyList& s) {
+    this->uCnsGroup::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mAttr", &mAttr, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGravityScaling", &mGravityScaling, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGlobalDamping", &mGlobalDamping, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGlobalTransForceCoef", &mGlobalTransForceCoef, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpringScaling", &mSpringScaling, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWindScaling", &mWindScaling, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mReflectScaling", &mReflectScaling, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroundLevel", &mGroundLevel, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Restart", static_cast<MT_MFUNC>(&::uCnsTinyChain::restart), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Warp", static_cast<MT_MFUNC>(&::uCnsTinyChain::warpChain), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Reset Param", static_cast<MT_MFUNC>(&::uCnsTinyChain::resetChainParam), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStabilizeNum", &mStabilizeNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStepTime", &mStepTime, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSolveStrNum", &mSolveStrNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSolveAngNum", &mSolveAngNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSolveSelColNum", &mSolveSelColNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSolveChnColNum", &mSolveChnColNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSolveMdlColNum", &mSolveMdlColNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSolveScrColNum", &mSolveScrColNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Reset Depned", static_cast<MT_MFUNC>(&::uCnsTinyChain::reset), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpModelCol", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::getModelCol), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::setModelCol), 144u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mpModelColRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::getModelColRes), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::setModelColRes), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpTransParent", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::getTransParent), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::setTransParent), 144u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mTransParentMat", &mTransParentMat, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTransParentBlend", &mTransParentBlend, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLocalWind", &mLocalWind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWindNum", &mWindNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWindCycle", &mWindCycle[0], 32u, 5u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWindAmp", &mWindAmp[0], 32u, 5u);
+}
+
+void uCnsTinyChain::restart() {
+    mRestart = 1;
+}
+
+void uCnsTinyChain::warpChain() {
+    mWarpFlag = true;
+}
+
+void uCnsTinyChain::resetChainParam() {
+    for (u32 i = 0; i < mGroupNum; i++) {
+        mppChainGroups[i]->resetParam();
+    }
+    if (mEnable && !mPrevEnable) {
+        mPrevEnable = true;
+    }
+    uModel* pmod = getModel();
+    if (pmod != nullptr) {
+        mPrevModelNullMat = pmod->mWmat;
     }
 }
 
-__attribute__((weak)) void uCnsTinyChain::cChainGroup::updateColliderNode() {
-    DDON_STUB("uCnsTinyChain::cChainGroup::updateColliderNode")
-    /* stub */
+static auto ddon_emit_0x01b681d0 __attribute__((used)) = &uCnsTinyChain::getModelCol;
+
+void uCnsTinyChain::setModelCol(uModel* pModel) {
+    mpModelCol = pModel;
+    if (pModel != nullptr) {
+        mModelColScale = pModel->mScale.y;
+    } else {
+        mModelColScale = 1.0f;
+    }
 }
 
-static auto ddon_emit_0x01b68190 __attribute__((used)) = &uCnsTinyChain::cChainGroup::getAttrForce;
+static auto ddon_emit_0x01b681e0 __attribute__((used)) = &uCnsTinyChain::getModelColRes;
 
-static auto ddon_emit_0x01b681a0 __attribute__((used)) = &uCnsTinyChain::cChainGroup::setAttrForce;
-
-u32 uCnsTinyChain::cChainGroup::getAttrCollision() {
-    return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 44);
+void uCnsTinyChain::setModelColRes(rChainCol* pres) {
+    if (mpModelColRes != nullptr) {
+        mpModelColRes->release();
+        mpModelColRes = nullptr;
+    }
+    mpModelColRes = pres;
+    if (pres == nullptr) {
+        return;
+    }
+    pres->addRef();
 }
 
-void uCnsTinyChain::cChainGroup::setAttrCollision(u32 attr) {
-    mAttr = (mAttr & 0xffffff00) | (attr & 0xff);
+static auto ddon_emit_0x01b681f0 __attribute__((used)) = &uCnsTinyChain::getTransParent;
+
+void uCnsTinyChain::setTransParent(uModel* parent_model_ptr) {
+    if (parent_model_ptr == mpTransParent) {
+        return;
+    }
+    mpTransParent = parent_model_ptr;
+    if (parent_model_ptr == nullptr) {
+        return;
+    }
+    mTransParentMatOld.m[0].x = parent_model_ptr->mWmat.m[0].x;
+    mTransParentMatOld.m[0].y = parent_model_ptr->mWmat.m[0].y;
+    mTransParentMatOld.m[0].z = parent_model_ptr->mWmat.m[0].z;
+    mTransParentMatOld.m[0].w = parent_model_ptr->mWmat.m[0].w;
+    mTransParentMatOld.m[1] = parent_model_ptr->mWmat.m[1];
+    mTransParentMatOld.m[2] = parent_model_ptr->mWmat.m[2];
+    mTransParentMatOld.m[3] = parent_model_ptr->mWmat.m[3];
 }
 
-MtObject* uCnsTinyChain::cChainGroup::MyDTI::newInstance() const {
-    return new (16u) cChainGroup(nullptr, 0u);
+MtUI* uCnsTinyChain::createUI(MtProperty& prop) {
+    return this->uCnsGroup::createUI(prop);
+}
+
+void uCnsTinyChain::move() {
+    if ((mAttr & 0x800000u) == 0) {
+        this->uCnsGroup::move();
+        if (mpModelCol != nullptr) {
+            if ((mpModelCol->mBeFlag - 1u) > 1u) {
+                mpModelCol = nullptr;
+            }
+        }
+        if (mpTransParent != nullptr) {
+            if ((mpTransParent->mBeFlag - 1u) > 1u) {
+                mpTransParent = nullptr;
+            }
+        }
+        if (mRestart == 2) {
+            setConstraintEnable(true);
+            mRestart = 0;
+        } else {
+            if (mRestart == 1) {
+                setConstraintEnable(false);
+                mRestart = 2;
+            }
+        }
+        mPrevEnable = mEnable;
+        registCollider();
+    }
+}
+
+void uCnsTinyChain::moveAfter() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if ((mAttr & 0x10000000u) == 0) {
+        return;
+    }
+    mAfterEnable = true;
+    mpModel->updateWorldMatrix();
+    mAfterEnable = false;
+}
+
+void uCnsTinyChain::draw(cDraw* pDraw) {
+}
+
+void uCnsTinyChain::applyWorldOffset(const MtVector3& offset, const MtVector3& abusolute_offset) {
+    for (u32 i = 0; i < mGroupNum; ++i) {
+        mppChainGroups[i]->applyWorldOffset(offset);
+    }
+    mTransParentMat.m[3] += MtVector4(offset, 0.0f);
+}
+
+void uCnsTinyChain::warp(const MtMatrix& before, const MtMatrix& after) {
+    const MtMatrix rmat = before.inverseFast() * after;
+    const MtVector3 oldPos = before.pos();
+    const MtVector3 newPos = after.pos();
+    for (u32 i = 0; i < mGroupNum; i++) {
+        cChainGroup* pGroup = mppChainGroups[i];
+        for (u32 j = 0; j < pGroup->mNodeNum; j++) {
+            MtVector3 v = pGroup->mppChainNodes[j]->mOld;
+            v -= oldPos;
+            v = v.transformNormal(rmat);
+            v += newPos;
+            pGroup->mppChainNodes[j]->mOld = v;
+    
+            v = pGroup->mppChainNodes[j]->mMat.pos();
+            v -= oldPos;
+            v = v.transformNormal(rmat);
+            v += newPos;
+            pGroup->mppChainNodes[j]->mMat.setPos(v);
+        }
+    }
+}
+
+void uCnsTinyChain::calcCost() {
+    mSolveMaxNum = mSolveStrNum > mSolveMdlColNum ? mSolveStrNum : mSolveMdlColNum;
+    if (mSolveMaxNum < mSolveAngNum) {
+        mSolveMaxNum = mSolveAngNum;
+    }
+    if (mSolveMaxNum < mSolveSelColNum) {
+        mSolveMaxNum = mSolveSelColNum;
+    }
+    if (mSolveMaxNum < mSolveScrColNum) {
+        mSolveMaxNum = mSolveScrColNum;
+    }
+    if (mSolveMaxNum < mSolveChnColNum) {
+        mSolveMaxNum = mSolveChnColNum;
+    }
+    mCostStr = mSolveStrNum != 0 ? 1.0f / (static_cast<f32>(mSolveStrNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
+    mCostObj = mSolveMdlColNum != 0 ? 1.0f / (static_cast<f32>(mSolveMdlColNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
+    mCostAng = mSolveAngNum != 0 ? 1.0f / (static_cast<f32>(mSolveAngNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
+    mCostSel = mSolveSelColNum != 0 ? 1.0f / (static_cast<f32>(mSolveSelColNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
+    mCostScr = mSolveScrColNum != 0 ? 1.0f / (static_cast<f32>(mSolveScrColNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
+    mCostChn = mSolveChnColNum != 0 ? 1.0f / (static_cast<f32>(mSolveChnColNum) / static_cast<f32>(mSolveMaxNum)) : 0.0f;
+}
+
+bool uCnsTinyChain::preupdate() {
+    mIsScale = mIsNScale = false;
+    uModel* pModel = getModel();
+    if (pModel == nullptr) {
+        return false;
+    }
+    MtVector3 scale = pModel->mScale;
+    uCoord* pParent = pModel->mpParent;
+    while (pParent != nullptr) {
+        const MtVector3& scl = pParent->mScale;
+        scale.x *= scl.x;
+        scale.y *= scl.y;
+        scale.z *= scl.z;
+        pParent = pParent->mpParent;
+    }
+    if (scale.x != scale.y || scale.y != scale.z) {
+        mScale = scale.y > scale.x ? scale.y : scale.x;
+        mScale = scale.z > mScale ? scale.z : mScale;
+        mIsScale = mIsNScale = true;
+    } else {
+        mScale = scale.x;
+        if (mScale != 1.0f) {
+            mIsScale = true;
+            mIsNScale = false;
+        } else {
+            mIsScale = mIsNScale = false;
+        }
+    }
+    if (mScale == 0.0f) {
+        return false;
+    }
+    mPrevModelNullMat = pModel->mWmat;
+    return true;
+}
+
+void uCnsTinyChain::reset() {
+    uModel* pModel = getModel();
+    if (pModel == nullptr) {
+        return;
+    }
+    const u32 JointMax = 256;
+    pModel->mUpdateJointDependencyReq = true;
+    for (u32 i = 0; i < mGroupNum; ++i) {
+        const cChainGroup& list = *mppChainGroups[i];
+        bool calcFlg = false;
+        for (s32 i = static_cast<s32>(list.mNodeNum) - 1; i >= 0; --i) {
+            cChainNode* node = list.mppChainNodes[i];
+            if (calcFlg) {
+                node->mCalc = cChainNode::CALC_MATRIX;
+            } else if (node->getAttach() == cChainNode::ATTACH_CONST) {
+                node->mCalc = cChainNode::CALC_MATRIX;
+                calcFlg = true;
+            }
+        }
+    }
+    bool dependJoints[JointMax] = {};
+    for (u32 i = 0; i < mGroupNum; ++i) {
+        cChainGroup& list = *mppChainGroups[i];
+        if (list.mNodeNum == 0) {
+            continue;
+        }
+        uModel::Joint* pJnt = pModel->getJointFromNo(static_cast<u8>(list.mppChainNodes[0]->mJointNo));
+        if (pJnt != nullptr && pJnt->mParentIndex != 255) {
+            const u32 idx = pJnt->mParentIndex;
+            dependJoints[idx] = true;
+        }
+        for (u32 i = 0; i < list.mNodeNum; ++i) {
+            if (list.mppChainNodes[i]->getAttach() == cChainNode::ATTACH_REFJOINT
+                && pModel->getJointFromNo(static_cast<u8>(list.mppChainNodes[i]->mJointNo)) != nullptr) {
+                const u32 idx = list.mppChainNodes[i]->mRefJntNo;
+                dependJoints[pModel->getJointIndexFromNo(idx)] = true;
+            }
+        }
+    }
+    if (mpModelColRes != nullptr) {
+        const u32 num = mpModelColRes->getColInfoNum();
+        for (u32 i = 0; i < num; ++i) {
+            if (mpModelColRes->getColInfo(i)->shape == nChain::ColInfo::SHAPE_CAPSULE) {
+                const u32 idx = static_cast<u8>(mpModelColRes->getColInfo(i)->pair_joint_no);
+                dependJoints[pModel->getJointIndexFromNo(idx)] = true;
+            }
+            const u32 idx = static_cast<u8>(mpModelColRes->getColInfo(i)->ref_joint_no);
+            dependJoints[pModel->getJointIndexFromNo(idx)] = true;
+        }
+    }
+    mDependJointNum = 0;
+    for (u32 i = 0; i < JointMax; ++i) {
+        if (dependJoints[i]) {
+            ++mDependJointNum;
+        }
+    }
+    if (mpDependJoints != nullptr) {
+        MtMemoryAllocator::getAllocator(DTI)->memFree(mpDependJoints);
+    }
+    if (mDependJointNum != 0) {
+        const u32 size = mDependJointNum * sizeof(u8);
+        mpDependJoints = static_cast<u8*>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(size, 16));
+        u32 c = 0;
+        for (u32 i = 0; i < JointMax; ++i) {
+            if (dependJoints[i]) {
+                mpDependJoints[c++] = i;
+            }
+        }
+    } else {
+        mpDependJoints = nullptr;
+    }
+}
+
+void uCnsTinyChain::setResource(cResource* pRes) {
+    if (pRes != nullptr) {
+        const MtDTI& t0 = pRes->getDTI();
+        MT_CTSTR v0_1 = rCnsTinyChain::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                setCnsTinyChainRes(static_cast<rCnsTinyChain*>(pRes));
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+}
+
+void uCnsTinyChain::setCnsTinyChainRes(rCnsTinyChain* pRes) {
+    if (mpResource == pRes) {
+        return;
+    }
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+    mpResource = pRes;
+    if (mpResource != nullptr) {
+        mpResource->addRef();
+        uConstraint::setResource(pRes);
+        u32 srcNodeIdx = 0;
+        mAttr = pRes->mData.Attr;
+        mStepTime = pRes->mData.StepTime;
+        mGravityScaling = pRes->mData.GravityScaling;
+        mGlobalDamping = pRes->mData.GlobalDamping;
+        mGlobalTransForceCoef = pRes->mData.GlobalTransForceCoef;
+        mSpringScaling = pRes->mData.SpringScaling;
+        mWindScaling = pRes->mData.WindScaling;
+        mSolveStrNum = pRes->mData.SolveStrNum;
+        mSolveAngNum = pRes->mData.SolveAngNum;
+        mSolveMdlColNum = pRes->mData.SolveMdlColNum;
+        mSolveScrColNum = pRes->mData.SolveScrColNum;
+        mSolveSelColNum = pRes->mData.SolveSelColNum;
+        mSolveChnColNum = pRes->mData.SolveChnColNum;
+        setGroupNum(pRes->mData.ChainGroupNum);
+        for (u32 i = 0; i < mGroupNum; ++i) {
+            uCnsTinyChain::cChainGroup* pDestUnit = mppChainGroups[i];
+            const rCnsTinyChain::ChainGroup* pSrcUnit = &pRes->mpChainGroup[i];
+            pDestUnit->setNodeNum(pSrcUnit->NodeNum);
+            pDestUnit->mAttr = pSrcUnit->Attr;
+            pDestUnit->mColAttribute = pSrcUnit->ColAttribute;
+            pDestUnit->mColGroup = pSrcUnit->ColGroup;
+            pDestUnit->mColType = pSrcUnit->ColType;
+            pDestUnit->mGravity = pSrcUnit->Gravity;
+            pDestUnit->mDamping = pSrcUnit->Damping;
+            pDestUnit->mTransForceCoef = pSrcUnit->TransForceCoef;
+            pDestUnit->mSpringCoef = pSrcUnit->SpringCoef;
+            pDestUnit->mWindCoef = pSrcUnit->WindCoef;
+            pDestUnit->mLimitForce = pSrcUnit->LimitForce;
+            pDestUnit->mFrictionCoef = pSrcUnit->FrictionCoef;
+            pDestUnit->mReflectCoef = pSrcUnit->ReflectCoef;
+            for (u32 j = 0; j < pSrcUnit->NodeNum; ++j) {
+                uCnsTinyChain::cChainNode* pDestNode = pDestUnit->mppChainNodes[j];
+                const rCnsTinyChain::ChainNode* pSrcNode = &pRes->mpChainNode[srcNodeIdx++];
+                pDestNode->mJointNo = pSrcNode->JointNo;
+                pDestNode->mAttr = pSrcNode->Attr;
+                pDestNode->mAttach = pSrcNode->Attach;
+                pDestNode->mRotMode = pSrcNode->RotMode;
+                pDestNode->mAngleMode = pSrcNode->AngleMode;
+                pDestNode->mRefJntNo = pSrcNode->RefJntNo;
+                pDestNode->mShapeObject = pSrcNode->ShapeObject;
+                pDestNode->mShapeScroll = pSrcNode->ShapeScroll;
+                pDestNode->mR = pSrcNode->R * mScale;
+                pDestNode->mAngleAxis = pSrcNode->AngleAxis;
+                pDestNode->setAngleLimitRad(pSrcNode->AngleLimit);
+                pDestNode->mMass = pSrcNode->Mass;
+                pDestNode->mElasticCoef = pSrcNode->ElasticCoef;
+                if ((pDestNode->mAttr & 2u) != 0) {
+                    pDestNode->mAngleMode = 0u;
+                }
+            }
+        }
+    }
+}
+
+cResource* uCnsTinyChain::getResource() {
+    return mpResource;
+}
+
+void uCnsTinyChain::registCollider() {
+    if (mGroupNum != 0) {
+        u32 v0_0 = mGroupNum;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            cChainGroup* t0 = mppChainGroups[i0_3];
+            if (!t0->mIsReady) {
+                v1_0 = v0_0;
+            } else {
+                if ((t0->mAttr & 32u) == 0) {
+                    v1_0 = v0_0;
+                } else {
+                    t0->updateColliderNode();
+                    (sCollision::mpInstance)->mCollider.sCollision::Collider::entryNode(&t0->mColNode, t0->mColType);
+                    v1_0 = mGroupNum;
+                }
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+void uCnsTinyChain::callBackObjectCollision(sCollision::CALLBACK_MODE Mode, sCollision::Node* pThisNode, sCollision::Node* pNode, MtContact* pContact, uintptr Param, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
+    if (Mode != sCollision::PHASE_ENUM) {
+        return;
+    }
+    cChainGroup* group = static_cast<cChainGroup*>(pThisNode->mpUserDataPtr);
+    if (HitGeomThisID < group->mNodeNum) {
+        cChainNode* * t0 = group->mppChainNodes;
+        cChainNode* node0 = t0[HitGeomThisID];
+        node0->mHit = node0->mHit | 32u;
+        f32 t1 = pContact->distance;
+        f32 t2 = pContact->normal.x;
+        f32 t3 = pContact->normal.y;
+        f32 t4 = pContact->normal.z;
+        if (node0->mShapeObject != 1) {
+            if (node0->mShapeObject == 2) {
+                cChainNode* node1 = t0[HitGeomThisID + 1u];
+                node1->mCollAdjust.x = node1->mCollAdjust.x - (t1 * t2);
+                node1->mCollAdjust.y = node1->mCollAdjust.y - (t1 * t3);
+                node1->mCollAdjust.z = node1->mCollAdjust.z - (t1 * t4);
+                node1->mHit = node1->mHit | 32u;
+                node0->mCollAdjust.x = node0->mCollAdjust.x - (t1 * t2);
+                node0->mCollAdjust.y = node0->mCollAdjust.y - (t1 * t3);
+                node0->mCollAdjust.z = node0->mCollAdjust.z - (t1 * t4);
+            }
+        } else {
+            node0->mCollAdjust.x = node0->mCollAdjust.x - (t1 * t2);
+            node0->mCollAdjust.y = node0->mCollAdjust.y - (t1 * t3);
+            node0->mCollAdjust.z = node0->mCollAdjust.z - (t1 * t4);
+        }
+    }
+}
+
+const MtDTI& uCnsTinyChain::getDTI() const {
+    return uCnsTinyChain::DTI;
+}
+
+void uCnsTinyChain::setConstraintEnable(bool flg) {
+    mEnable = flg;
+    for (u32 t0 = 0; t0 < mGroupNum; t0++) {
+        mppChainGroups[t0]->resetParam();
+    }
+    if (mEnable) {
+        if (!mPrevEnable) {
+            mPrevEnable = true;
+        }
+    }
+    uModel* t1 = getModel();
+    if (t1 != nullptr) {
+        mPrevModelNullMat = t1->mWmat;
+    }
+}
+
+u32 uCnsTinyChain::getDependentJointNum() {
+    return mDependJointNum;
+}
+
+uModel::Joint* uCnsTinyChain::getDependentJoint(u32 idx) {
+    if (mpDependJoints[idx] != 0xFF) {
+        uModel* t0 = getModel();
+        return &t0->mJoint[mpDependJoints[idx]];
+    } else {
+        return nullptr;
+    }
+}
+
+uCnsGroup::cGroup* uCnsTinyChain::createGroup(u32 idx) {
+    return new (16u) cChainGroup(this, idx);
+}
+
+void uCnsTinyChain::resetGroupRef() {
+    mppChainGroups = reinterpret_cast<uCnsTinyChain::cChainGroup**>(mppGroups);
+}
+
+const MtDTI& uCnsTinyChain::cChainGroup::getDTI() const {
+    return uCnsTinyChain::cChainGroup::DTI;
+}
+
+u32 uCnsTinyChain::cChainGroup::getDependentJointNum(u32 idx) {
+    if (idx != 0) {
+        return 0;
+    } else {
+        return mpCnsGroup->getDependentJointNum();
+    }
+}
+
+void uCnsTinyChain::cChainGroup::reset() {
+    mpCnsChain->reset();
+}
+
+uCnsGroup::cNode* uCnsTinyChain::cChainGroup::createNode(u32 idx) {
+    return new (16u) uCnsTinyChain::cChainNode(this, idx);
+}
+
+void uCnsTinyChain::cChainGroup::resetNodeRef() {
+    mppChainNodes = reinterpret_cast<cChainNode**>(mppNodes);
 }
 
 const MtDTI& uCnsTinyChain::cChainNode::getDTI() const {
     return uCnsTinyChain::cChainNode::DTI;
-}
-
-uCnsTinyChain::cChainNode::cChainNode(uCnsTinyChain::cChainGroup* pChainGroup, u32 idx) : mAttr(0), mAttach(ATTACH_NONE), mRotMode(ROT_CHILD), mAngleMode(LIMIT_MODE_3D), mRefJntNo(0), mShapeObject(SHAPE_SPHERE), mShapeScroll(SHAPE_SPHERE), mR(5.0f), mAngleLimit(0.7853982f), mAngleAxis(MtMatrix::Identity), mMass(1.0f), mElasticCoef(1.0f), mWindCoef(1.0f), mpChainGroup(pChainGroup), mMat(MtMatrix::Identity), mOld(MtVector3::Zero), mCollAdjust(MtVector3::Zero), mPrevPos(MtVector3::Zero), mQuat(MtQuaternion::Identity), mMotPos(MtVector3::Zero), mDir(MtVector3::Zero), mLen(0.0f), mCLen(0.0f), mLimitD(0.0f), mLimitR(0.0f), mCalc(0), mHit(0) {
-    if (idx == 0) {
-        mAttach = ATTACH_CONST;
-    }
-    mJointScale = MtVector3(1.0f, 1.0f, 1.0f);
-}
-
-uCnsTinyChain::cChainNode::~cChainNode() {
-}
-
-void uCnsTinyChain::cChainNode::createProperty(MtPropertyList& s) {
-    this->uCnsGroup::cNode::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAttach", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getAttach), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setAttach), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mRotMode", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getRotMode), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setRotMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mRefJntNo", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getRefJointNo), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setRefJointNo), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mMat", &mMat, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAttr", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getAttr), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setAttr), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mMass", &mMass, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mElasticCoef", &mElasticCoef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWindCoef", &mWindCoef, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ShapeObject", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getShapeObject), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setShapeObject), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ShapeScroll", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getShapeScroll), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setShapeScroll), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mR", &mR, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mAngleMode", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getAngleMode), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setAngleMode), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "mAngleLimit", reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::getAngleLimit), reinterpret_cast<MT_MFUNC>(&::uCnsTinyChain::cChainNode::setAngleLimit), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mAngleAxis", &mAngleAxis, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mJointScale", &mJointScale, 1u, 0u);
-}
-
-MtUI* uCnsTinyChain::cChainNode::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-static auto ddon_emit_0x01b680e0 __attribute__((used)) = &uCnsTinyChain::cChainNode::setAttr;
-
-static auto ddon_emit_0x01b680d0 __attribute__((used)) = &uCnsTinyChain::cChainNode::getAttr;
-
-static auto ddon_emit_0x01b68080 __attribute__((used)) = &uCnsTinyChain::cChainNode::setAttach;
-
-static auto ddon_emit_0x01b68070 __attribute__((used)) = &uCnsTinyChain::cChainNode::getAttach;
-
-static auto ddon_emit_0x01b680a0 __attribute__((used)) = &uCnsTinyChain::cChainNode::setRotMode;
-
-static auto ddon_emit_0x01b68090 __attribute__((used)) = &uCnsTinyChain::cChainNode::getRotMode;
-
-static auto ddon_emit_0x01b680c0 __attribute__((used)) = &uCnsTinyChain::cChainNode::setRefJointNo;
-
-static auto ddon_emit_0x01b680b0 __attribute__((used)) = &uCnsTinyChain::cChainNode::getRefJointNo;
-
-static auto ddon_emit_0x01b68140 __attribute__((used)) = &uCnsTinyChain::cChainNode::setAngleMode;
-
-static auto ddon_emit_0x01b68130 __attribute__((used)) = &uCnsTinyChain::cChainNode::getAngleMode;
-
-void uCnsTinyChain::cChainNode::setAngleLimit(f32 lim) {
-    f32 t0 = lim * 0.017453294f;
-    mAngleLimit = 6.28318548f < t0 ? 6.28318548f : t0;
-    mLimitD = MtMath::cosT(mAngleLimit * 0.5f);
-    mLimitR = MtMath::sinT(mAngleLimit * 0.5f);
-}
-
-static auto ddon_emit_0x01b68150 __attribute__((used)) = &uCnsTinyChain::cChainNode::getAngleLimit;
-
-void uCnsTinyChain::cChainNode::setShapeObject(u32 shape) {
-    mShapeObject = shape;
-    mpChainGroup->mResetColliderNode = true;
-}
-
-static auto ddon_emit_0x01b680f0 __attribute__((used)) = &uCnsTinyChain::cChainNode::getShapeObject;
-
-static auto ddon_emit_0x01b68120 __attribute__((used)) = &uCnsTinyChain::cChainNode::setShapeScroll;
-
-static auto ddon_emit_0x01b68110 __attribute__((used)) = &uCnsTinyChain::cChainNode::getShapeScroll;
-
-MtObject* uCnsTinyChain::cChainNode::MyDTI::newInstance() const {
-    return new (16u) uCnsTinyChain::cChainNode(static_cast<uCnsTinyChain::cChainGroup*>(nullptr), 0u);
 }
 
 inline uCnsTinyChain::cChainNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

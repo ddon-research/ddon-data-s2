@@ -307,6 +307,39 @@ inline void uGUICaplinkTalk::initAdd() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUICaplinkProfileEdit.h"
+
+inline void uGUICaplinkTalk::adjustListCursor() {
+    // unproven
+    if (mFlowId == 2) {
+        adjustTalkListCursor();
+    } else if (mFlowId == 10) {
+        adjustMemberListCursor();
+    }
+}
+
+inline void uGUICaplinkTalk::eventAdjustCursor() {
+    adjustListCursor();
+}
+
+inline void uGUICaplinkTalk::eventAdjustPage() {
+    if (mFlowId == 2 || mFlowId == 10) {
+        mMain.mPage.setNum(mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() : 0);
+        adjustListPage();
+    }
+}
+
+inline void uGUICaplinkTalk::eventCancel() {
+    if (mFlowId == 2) {
+        setFlowId(25, true);
+    } else if (mFlowId == 10) {
+        if (mMode == 0) {
+            setFlowId(2, true);
+        } else {
+            setFlowId(25, true);
+        }
+    }
+}
 
 inline u32 uGUICaplinkTalk::getListIndex() {
     return getListOffset() + (mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0);
@@ -355,6 +388,46 @@ inline u32 uGUICaplinkTalk::getTopFlow() {
 
 inline void uGUICaplinkTalk::setTopFlow(bool isInit) {
     setFlowId(getTopFlow(), isInit);
+}
+
+inline void uGUICaplinkTalk::updateInit() {
+    if (sCaplinkManager::getInstance()->isCompleteRequest()) {
+        if (mMode == MODE_TALK) {
+            setFlowId(FLOW_TALK_LIST, true);
+        } else {
+            setFlowId(FLOW_MEMBER_LIST, true);
+        }
+    }
+}
+
+inline void uGUICaplinkTalk::updateMemberListSubMenu() {
+    if (isEndSubMenu()) {
+        if (getSubMenuSelect() >= FLOW_MEMBER_PROF && getSubMenuSelect() <= FLOW_MEMBER_LEAVE) {
+            setFlowId(getSubMenuSelect(), true);
+        } else {
+            setFlowId(FLOW_MEMBER_LIST, false);
+        }
+    }
+}
+
+inline void uGUICaplinkTalk::updateProfEdit() {
+    if (mpGUICaplinkProfileEdit && mpGUICaplinkProfileEdit->getResult() != RESULT_EXIT) { return; }
+    if (mpGUICaplinkProfileEdit) { mpGUICaplinkProfileEdit->requestExit(); }
+    mpGUICaplinkProfileEdit = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    setTopFlow(false);
+}
+
+inline void uGUICaplinkTalk::updateTalkListSubMenu() {
+    if (isEndSubMenu()) {
+        switch (getSubMenuSelect()) {
+        case FLOW_TALK_LOG: case FLOW_TALK_LEAVE: case FLOW_TALK_RENAME:
+        case FLOW_TALK_RESIGN: case FLOW_TALK_DELETE: case FLOW_MEMBER_LIST:
+            setFlowId(getSubMenuSelect(), true);
+            break;
+        default: setFlowId(FLOW_TALK_LIST, false); break;
+        }
+    }
 }
 
 inline uGUICaplinkTalk::stMemberItem::stMemberItem() : mpInstNull(nullptr), mpInstNullPointer(nullptr), mpInstNullSubMenu(nullptr), mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgPass(nullptr), mpObjMsgDate(nullptr), mpObjNullMouseCollision(nullptr) {

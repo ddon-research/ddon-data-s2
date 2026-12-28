@@ -13,6 +13,26 @@
 #define DDON_STUB(name)
 #endif
 
+inline cStateMachineBase::StateBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cStateMachineBase::StateBase::MyDTI cStateMachineBase::StateBase::DTI("cStateMachineBase::StateBase", &::MtObject::DTI, 64ul, 0u, 0u);
+
+bool cStateMachineBase::StateBase::processRemoteCallBoth(cRemoteCall& call, s32 member_id) {
+    return false;
+}
+
+bool cStateMachineBase::StateBase::processRemoteCall(cRemoteCall& call, bool isParallel, s32 member_id) {
+    return false;
+}
+
+bool cStateMachineBase::StateBase::processRemoteCallDefault(cRemoteCall& call, bool isParallel, s32 member_id) {
+    return false;
+}
+
+MtObject* cStateMachineBase::StateBase::MyDTI::newInstance() const {
+    return new (16u) cStateMachineBase::StateBase;
+}
+
 cStateMachineBase::cStateMachineBase() : mpContext(nullptr), mStateTime(0.0f) {
     mStateStackNum = 0;
     mIsStateInterrupt = false;
@@ -148,27 +168,23 @@ void cStateMachineBase::clearStateFactory() {
     mStateFactoryMap.clear();
 }
 
-bool cStateMachineBase::StateBase::processRemoteCallBoth(cRemoteCall& call, s32 member_id) {
-    return false;
-}
-
-bool cStateMachineBase::StateBase::processRemoteCall(cRemoteCall& call, bool isParallel, s32 member_id) {
-    return false;
-}
-
-bool cStateMachineBase::StateBase::processRemoteCallDefault(cRemoteCall& call, bool isParallel, s32 member_id) {
-    return false;
-}
-
-const MtDTI& cStateMachineBase::StateBase::getDTI() const {
-    return cStateMachineBase::StateBase::DTI;
-}
-
 cStateMachineBase::StateBase::StateBase() {
     mIsEnd = false;
     mFrameIndex = 0;
     mpStateMachine = nullptr;
     mpContext = nullptr;
+}
+
+cStateMachineBase::StateBase* cStateMachineBase::StateBase::change(cStateMachineBase::StateKey key, f32 easeTime) {
+    return mpStateMachine->changeState(key, easeTime);
+}
+
+s32 cStateMachineBase::StateBase::getId() const {
+    return mId;
+}
+
+void* cStateMachineBase::StateBase::getContextBase() const {
+    return mpContext;
 }
 
 cStateMachineBase::StateBase::~StateBase() {
@@ -193,24 +209,8 @@ void cStateMachineBase::StateBase::onSuspend() {
 void cStateMachineBase::StateBase::onResume() {
 }
 
-cStateMachineBase::StateBase* cStateMachineBase::StateBase::change(cStateMachineBase::StateKey key, f32 easeTime) {
-    return mpStateMachine->changeState(key, easeTime);
-}
-
-s32 cStateMachineBase::StateBase::getId() const {
-    return mId;
-}
-
-void* cStateMachineBase::StateBase::getContextBase() const {
-    return mpContext;
-}
-
-inline cStateMachineBase::StateBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cStateMachineBase::StateBase::MyDTI cStateMachineBase::StateBase::DTI("cStateMachineBase::StateBase", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* cStateMachineBase::StateBase::MyDTI::newInstance() const {
-    return new (16u) cStateMachineBase::StateBase;
+const MtDTI& cStateMachineBase::StateBase::getDTI() const {
+    return cStateMachineBase::StateBase::DTI;
 }
 
 inline cStateMachineBase::StateBase* cStateMachineBase::makeStateFromKey(cStateMachineBase::StateKey key) {

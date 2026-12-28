@@ -28,6 +28,7 @@ class cBVHCollision;
 class cBrowserRenderDevicePS4;
 class cGUIUtility;
 class cGeneralPointPtr;
+class cpChain;
 namespace nDraw { class DepthStencilView; }
 
 namespace nDraw { class Texture; }
@@ -48,6 +49,7 @@ class rEffect2D;
 class rEffectAnim;
 class rEffectList;
 class rEffectStrip;
+class rFacialAnimation;
 class rMetaSetXml;
 class rVertices;
 class rVibration;
@@ -106,6 +108,7 @@ class MtMemory
     friend class cBrowserRenderDevicePS4;
     friend class cGUIUtility;
     friend class cGeneralPointPtr;
+    friend class cpChain;
     friend class nDraw::DepthStencilView;
 
     friend class nDraw::Texture;
@@ -128,6 +131,7 @@ class MtMemory
     friend class rEffectAnim;
     friend class rEffectList;
     friend class rEffectStrip;
+    friend class rFacialAnimation;
     friend class rMetaSetXml;
     friend class rVertices;
 

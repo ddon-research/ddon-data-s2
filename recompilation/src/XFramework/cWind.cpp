@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cWind::getDTI() const {
-    return cWind::DTI;
+inline cWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWind::MyDTI cWind::DTI("cWind", &::MtObject::DTI, 128ul, 0u, 0u);
+
+MtObject* cWind::MyDTI::newInstance() const {
+    return new (16u) cWind;
 }
 
 cWind::cWind() : mWindVec(MtVector3::Zero), mBaseDir(MtVector3::AxisZ) {
@@ -58,15 +62,6 @@ void cWind::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_RANGEF, "mSpeedParam", reinterpret_cast<MT_MFUNC>(&::cWind::getSpeedParam), reinterpret_cast<MT_MFUNC>(&::cWind::setSpeedParam), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-MtUI* cWind::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-__attribute__((weak)) MtVector3 cWind::move(f32 DeltaTime) {
-    DDON_STUB("cWind::move")
-    __builtin_unreachable();
-}
-
 MtVector3 cWind::getWindDir() const {
     if (1.1920929e-7f > __builtin_sqrtf(((mWindVec.x * mWindVec.x) + (mWindVec.y * mWindVec.y)) + (mWindVec.z * mWindVec.z))) {
         return MtVector3(mWindVec.x, mWindVec.y, mWindVec.z);
@@ -80,11 +75,19 @@ void cWind::setDummyVec(const MtVector3&) {
 
 static auto ddon_emit_0x01bc6bf0 __attribute__((used)) = &cWind::getDirPitchCycle;
 
+static auto ddon_emit_0x01bc6c00 __attribute__((used)) = &cWind::setDirPitchCycle;
+
 static auto ddon_emit_0x01bc6c10 __attribute__((used)) = &cWind::getDirPitchCycleAdd;
+
+static auto ddon_emit_0x01bc6c20 __attribute__((used)) = &cWind::setDirPitchCycleAdd;
 
 static auto ddon_emit_0x01bc6c30 __attribute__((used)) = &cWind::getDirPitchAmpValue;
 
+static auto ddon_emit_0x01bc6c40 __attribute__((used)) = &cWind::setDirPitchAmpValue;
+
 static auto ddon_emit_0x01bc6c70 __attribute__((used)) = &cWind::getDirPitchAmpRate;
+
+static auto ddon_emit_0x01bc6c80 __attribute__((used)) = &cWind::setDirPitchAmpRate;
 
 MtRangeF cWind::getDirPitchParam() const {
     MtRangeF param;
@@ -99,21 +102,21 @@ MtRangeF cWind::getDirPitchParam() const {
     return param;
 }
 
-static auto ddon_emit_0x01bc6c00 __attribute__((used)) = &cWind::setDirPitchCycle;
-
-static auto ddon_emit_0x01bc6c20 __attribute__((used)) = &cWind::setDirPitchCycleAdd;
-
-static auto ddon_emit_0x01bc6c40 __attribute__((used)) = &cWind::setDirPitchAmpValue;
-
-static auto ddon_emit_0x01bc6c80 __attribute__((used)) = &cWind::setDirPitchAmpRate;
-
 static auto ddon_emit_0x01bc6d10 __attribute__((used)) = &cWind::getDirYawCycle;
+
+static auto ddon_emit_0x01bc6d20 __attribute__((used)) = &cWind::setDirYawCycle;
 
 static auto ddon_emit_0x01bc6d30 __attribute__((used)) = &cWind::getDirYawCycleAdd;
 
+static auto ddon_emit_0x01bc6d40 __attribute__((used)) = &cWind::setDirYawCycleAdd;
+
 static auto ddon_emit_0x01bc6d50 __attribute__((used)) = &cWind::getDirYawAmpValue;
 
+static auto ddon_emit_0x01bc6d60 __attribute__((used)) = &cWind::setDirYawAmpValue;
+
 static auto ddon_emit_0x01bc6d90 __attribute__((used)) = &cWind::getDirYawAmpRate;
+
+static auto ddon_emit_0x01bc6da0 __attribute__((used)) = &cWind::setDirYawAmpRate;
 
 MtRangeF cWind::getDirYawParam() const {
     MtRangeF param;
@@ -128,21 +131,21 @@ MtRangeF cWind::getDirYawParam() const {
     return param;
 }
 
-static auto ddon_emit_0x01bc6d20 __attribute__((used)) = &cWind::setDirYawCycle;
-
-static auto ddon_emit_0x01bc6d40 __attribute__((used)) = &cWind::setDirYawCycleAdd;
-
-static auto ddon_emit_0x01bc6d60 __attribute__((used)) = &cWind::setDirYawAmpValue;
-
-static auto ddon_emit_0x01bc6da0 __attribute__((used)) = &cWind::setDirYawAmpRate;
-
 static auto ddon_emit_0x01bc6e30 __attribute__((used)) = &cWind::getSpeedCycle;
+
+static auto ddon_emit_0x01bc6e40 __attribute__((used)) = &cWind::setSpeedCycle;
 
 static auto ddon_emit_0x01bc6e50 __attribute__((used)) = &cWind::getSpeedCycleAdd;
 
+static auto ddon_emit_0x01bc6e60 __attribute__((used)) = &cWind::setSpeedCycleAdd;
+
 static auto ddon_emit_0x01bc6e70 __attribute__((used)) = &cWind::getSpeedAmpValue;
 
+static auto ddon_emit_0x01bc6e80 __attribute__((used)) = &cWind::setSpeedAmpValue;
+
 static auto ddon_emit_0x01bc6eb0 __attribute__((used)) = &cWind::getSpeedAmpRate;
+
+static auto ddon_emit_0x01bc6ec0 __attribute__((used)) = &cWind::setSpeedAmpRate;
 
 MtRangeF cWind::getSpeedParam() const {
     MtRangeF param;
@@ -157,19 +160,26 @@ MtRangeF cWind::getSpeedParam() const {
     return param;
 }
 
-static auto ddon_emit_0x01bc6e40 __attribute__((used)) = &cWind::setSpeedCycle;
+MtUI* cWind::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
 
-static auto ddon_emit_0x01bc6e60 __attribute__((used)) = &cWind::setSpeedCycleAdd;
+MtVector3 cWind::move(f32 DeltaTime) {
+    f32 pitch = mDirPitchParamBase + mDirPitchParamAmp * mDirPitch.update(DeltaTime);
+    f32 yaw = mDirYawParamBase + mDirYawParamAmp * mDirYaw.update(DeltaTime);
+    f32 speed = mSpeedParamBase + mSpeedParamAmp * mSpeed.update(DeltaTime);
+    MtVector3 vec(pitch * 0.0174532942f, yaw * 0.0174532942f, 0.0f);
+    MtMatrix mat;
+    mat.setRotateZYX(vec);
+    vec = MtVector3::AxisZ.transformNormal(mat);
+    MtQuaternion quat;
+    quat.setRotationArc(MtVector3::AxisZ, mBaseDir);
+    mat.setRotateQuaternion(quat);
+    mWindVec = vec.transformNormal(mat) * speed;
+    return mWindVec;
+}
 
-static auto ddon_emit_0x01bc6e80 __attribute__((used)) = &cWind::setSpeedAmpValue;
-
-static auto ddon_emit_0x01bc6ec0 __attribute__((used)) = &cWind::setSpeedAmpRate;
-
-inline cWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWind::MyDTI cWind::DTI("cWind", &::MtObject::DTI, 128ul, 0u, 0u);
-
-MtObject* cWind::MyDTI::newInstance() const {
-    return new (16u) cWind;
+const MtDTI& cWind::getDTI() const {
+    return cWind::DTI;
 }
 

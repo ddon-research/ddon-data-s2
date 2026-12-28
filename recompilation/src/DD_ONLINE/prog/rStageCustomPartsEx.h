@@ -575,6 +575,22 @@ inline void* rStageCustomPartsEx::ColorFog::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::rStageCustomPartsEx::ColorFog::DTI.getID());
 }
 
+inline rStageCustomPartsEx::HemiSphLight::HemiSphLight() : mLightColor(MtVector3::One), mRevColor(MtVector3::Zero), mNightColor(MtVector3::One), mNightRevColor(MtVector3::Zero) {
+}
+
+inline MtAllocator* rStageCustomPartsEx::HemiSphLight::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::HemiSphLight::DTI);
+}
+
+inline rStageCustomPartsEx::InfiLight::InfiLight() : mLightColor(MtVector3::One), mNightColor(MtVector3::One) {
+}
+
+inline MtAllocator* rStageCustomPartsEx::InfiLight::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::InfiLight::DTI);
+}
+
 inline void* rStageCustomPartsEx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::DTI)->memAlloc(sz, align, ::rStageCustomPartsEx::DTI.::MtDTI::getID());
 }
@@ -603,42 +619,12 @@ inline void rStageCustomPartsEx::HemiSphLight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::HemiSphLight::DTI)->memFree(p_addr);
 }
 
-inline rStageCustomPartsEx::HemiSphLight::HemiSphLight() {
-    this->mLightColor.x = ::MtVector3::One.x;
-    this->mLightColor.y = ::MtVector3::One.y;
-    this->mLightColor.z = ::MtVector3::One.z;
-    this->mLightColor.pad_ = 0.0f;
-    this->mRevColor.x = ::MtVector3::Zero.x;
-    this->mRevColor.y = ::MtVector3::Zero.y;
-    this->mRevColor.z = ::MtVector3::Zero.z;
-    this->mRevColor.pad_ = 0.0f;
-    this->mNightColor.x = ::MtVector3::One.x;
-    this->mNightColor.y = ::MtVector3::One.y;
-    this->mNightColor.z = ::MtVector3::One.z;
-    this->mNightColor.pad_ = 0.0f;
-    this->mNightRevColor.x = ::MtVector3::Zero.x;
-    this->mNightRevColor.y = ::MtVector3::Zero.y;
-    this->mNightRevColor.z = ::MtVector3::Zero.z;
-    this->mNightRevColor.pad_ = 0.0f;
-}
-
 inline void* rStageCustomPartsEx::InfiLight::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::InfiLight::DTI)->memAlloc(sz, align, ::rStageCustomPartsEx::InfiLight::DTI.::MtDTI::getID());
 }
 
 inline void rStageCustomPartsEx::InfiLight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rStageCustomPartsEx::InfiLight::DTI)->memFree(p_addr);
-}
-
-inline rStageCustomPartsEx::InfiLight::InfiLight() {
-    this->mLightColor.x = ::MtVector3::One.x;
-    this->mLightColor.y = ::MtVector3::One.y;
-    this->mLightColor.z = ::MtVector3::One.z;
-    this->mLightColor.pad_ = 0.0f;
-    this->mNightColor.x = ::MtVector3::One.x;
-    this->mNightColor.y = ::MtVector3::One.y;
-    this->mNightColor.z = ::MtVector3::One.z;
-    this->mNightColor.pad_ = 0.0f;
 }
 
 inline void* rStageCustomPartsEx::AreaParam::operator new(size_t sz, u32 align) {

@@ -18,8 +18,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rFieldAreaAdjoinList::getDTI() const {
-    return rFieldAreaAdjoinList::DTI;
+inline rFieldAreaAdjoinList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFieldAreaAdjoinList::MyDTI rFieldAreaAdjoinList::DTI("rFieldAreaAdjoinList", &::cResource::DTI, 128ul, 0u, 0u);
+
+inline rFieldAreaAdjoinList::cAdjoinInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFieldAreaAdjoinList::cAdjoinInfo::MyDTI rFieldAreaAdjoinList::cAdjoinInfo::DTI("rFieldAreaAdjoinList::cAdjoinInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI rFieldAreaAdjoinList::cAdjoinInfo::cVector3::DTI("rFieldAreaAdjoinList::cAdjoinInfo::cVector3", &::MtObject::DTI, 48ul, 0u, 0u);
+
+MtObject* rFieldAreaAdjoinList::MyDTI::newInstance() const {
+    return new (16u) rFieldAreaAdjoinList;
 }
 
 s16 rFieldAreaAdjoinList::getFieldAreaId() const {
@@ -27,31 +39,14 @@ s16 rFieldAreaAdjoinList::getFieldAreaId() const {
 }
 
 rFieldAreaAdjoinList::cAdjoinInfo* rFieldAreaAdjoinList::getNextStageAdjoinInfo(s32 destinationStageNo, u8 priority) const {
-    // Approximate from the ELF
-    u32 v0_4 = mArrayNum;
-    cAdjoinInfo* v3_0;
-    if (v0_4 == 0) {
-        v3_0 = nullptr;
-    } else {
-        cAdjoinInfo* v0_3 = mpArray;
-        u32 i = 0;
-        for (cAdjoinInfo* p0_2 = v0_3;;) {
-            if (destinationStageNo == static_cast<int>(p0_2->mDestinationStageNo)) {
-                if (p0_2->mPriority == priority) {
-                    v3_0 = &v0_3[i];
-                    return v3_0;
-                }
-            }
-            if ((i + 1u) < v0_4) {
-                i = i + 1u;
-                p0_2 += 1;
-            } else {
-                break;
+    for (u32 i = 0; i < mArrayNum; i++) {
+        if (mpArray[i].mDestinationStageNo == destinationStageNo) {
+            if (mpArray[i].mPriority == priority) {
+                return &mpArray[i];
             }
         }
-        v3_0 = nullptr;
     }
-    return v3_0;
+    return nullptr;
 }
 
 u32 rFieldAreaAdjoinList::getNextStageAdjoinInfoNum(s32 destinationStageNo) const {
@@ -64,55 +59,31 @@ u32 rFieldAreaAdjoinList::getNextStageAdjoinInfoNum(s32 destinationStageNo) cons
     return num;
 }
 
-MT_CTSTR rFieldAreaAdjoinList::getExt() const {
-    return "faa";
-}
-
 rFieldAreaAdjoinList::~rFieldAreaAdjoinList() {
-    // Approximate from the ELF
-    if (mpArray == nullptr) {
-        return;
-    }
-    if (mArrayNum == 0) {
-        MtMemoryAllocator::getAllocator(rFieldAreaAdjoinList::DTI)->memFree(static_cast<void*>(mpArray));
-        mpArray = nullptr;
-        mArrayNum = 0;
-        return;
-    }
-    mpArray->~cAdjoinInfo();
-    if (mArrayNum <= 1u) {
-        MtMemoryAllocator::getAllocator(rFieldAreaAdjoinList::DTI)->memFree(static_cast<void*>(mpArray));
-        mpArray = nullptr;
-        mArrayNum = 0;
-        return;
-    }
-    unsigned int i3 = 1;
-    do {
-        mpArray[i3].~cAdjoinInfo();
-        i3 += 1u;
-    } while (i3 < mArrayNum);
-    MtMemoryAllocator::getAllocator(rFieldAreaAdjoinList::DTI)->memFree(static_cast<void*>(mpArray));
-    mpArray = nullptr;
-    mArrayNum = 0;
+    destruct();
 }
 
 bool rFieldAreaAdjoinList::load(MtStream& in) {
     MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
-    u32 header = r.readU32();
+    u32 header;
+    nDDOIO::readData(r, header);
     if (header != 0x414146u) {
         return false;
     }
-    u32 dataVersion = r.readU32();
+    u32 dataVersion;
+    nDDOIO::readData(r, dataVersion);
     if (dataVersion != 2u) {
         return false;
     }
-    mFieldAreaId = r.readS16();
-    u32 nArray = r.readU32();
+    nDDOIO::readData(r, mFieldAreaId);
+    u32 nArray;
+    nDDOIO::readData(r, nArray);
     void* pArray = MtMemoryAllocator::getAllocator(rFieldAreaAdjoinList::DTI)->memAlloc(sizeof(cAdjoinInfo) * nArray, 16u);
     for (u32 i = 0; i < nArray; ++i) {
-        cAdjoinInfo* pInfo = new (static_cast<cAdjoinInfo*>(pArray) + i) cAdjoinInfo;
-        pInfo->mDestinationStageNo = r.readS16();
-        pInfo->mNextStageNo = r.readS16();
+        cAdjoinInfo* pInfo = static_cast<cAdjoinInfo*>(pArray) + i;
+        new (pInfo) cAdjoinInfo;
+        nDDOIO::readData(r, pInfo->mDestinationStageNo);
+        nDDOIO::readData(r, pInfo->mNextStageNo);
         nDDOIO::readMtArray(r, pInfo->mPositions);
         pInfo->mPriority = r.readU8();
     }
@@ -137,16 +108,18 @@ bool rFieldAreaAdjoinList::save(MtStream& out) {
     return true;
 }
 
-inline rFieldAreaAdjoinList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFieldAreaAdjoinList::MyDTI rFieldAreaAdjoinList::DTI("rFieldAreaAdjoinList", &::cResource::DTI, 128ul, 0u, 0u);
-
-MtObject* rFieldAreaAdjoinList::MyDTI::newInstance() const {
-    return new (16u) rFieldAreaAdjoinList;
+MtObject* rFieldAreaAdjoinList::cAdjoinInfo::MyDTI::newInstance() const {
+    return new (16u) rFieldAreaAdjoinList::cAdjoinInfo;
 }
 
-const MtDTI& rFieldAreaAdjoinList::cAdjoinInfo::getDTI() const {
-    return rFieldAreaAdjoinList::cAdjoinInfo::DTI;
+MtObject* rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI::newInstance() const {
+    return new (16u) rFieldAreaAdjoinList::cAdjoinInfo::cVector3;
+}
+
+void rFieldAreaAdjoinList::cAdjoinInfo::cVector3::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFlagId", &mFlagId, 0u, 0u);
 }
 
 rFieldAreaAdjoinList::cAdjoinInfo::~cAdjoinInfo() {
@@ -184,30 +157,20 @@ void rFieldAreaAdjoinList::cAdjoinInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mPriority", &mPriority, 0u, 0u);
 }
 
-inline rFieldAreaAdjoinList::cAdjoinInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rFieldAreaAdjoinList::getDTI() const {
+    return rFieldAreaAdjoinList::DTI;
+}
 
-rFieldAreaAdjoinList::cAdjoinInfo::MyDTI rFieldAreaAdjoinList::cAdjoinInfo::DTI("rFieldAreaAdjoinList::cAdjoinInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+MT_CTSTR rFieldAreaAdjoinList::getExt() const {
+    return "faa";
+}
 
-MtObject* rFieldAreaAdjoinList::cAdjoinInfo::MyDTI::newInstance() const {
-    return new (16u) rFieldAreaAdjoinList::cAdjoinInfo;
+const MtDTI& rFieldAreaAdjoinList::cAdjoinInfo::getDTI() const {
+    return rFieldAreaAdjoinList::cAdjoinInfo::DTI;
 }
 
 const MtDTI& rFieldAreaAdjoinList::cAdjoinInfo::cVector3::getDTI() const {
     return rFieldAreaAdjoinList::cAdjoinInfo::cVector3::DTI;
-}
-
-void rFieldAreaAdjoinList::cAdjoinInfo::cVector3::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFlagId", &mFlagId, 0u, 0u);
-}
-
-inline rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI rFieldAreaAdjoinList::cAdjoinInfo::cVector3::DTI("rFieldAreaAdjoinList::cAdjoinInfo::cVector3", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI::newInstance() const {
-    return new (16u) rFieldAreaAdjoinList::cAdjoinInfo::cVector3;
 }
 
 template MtTypedArray<rFieldAreaAdjoinList::cAdjoinInfo::cVector3>::~MtTypedArray();

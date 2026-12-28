@@ -33,8 +33,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPPShopBuy::getDTI() const {
-    return uGUIPPShopBuy::DTI;
+inline uGUIPPShopBuy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPPShopBuy::MyDTI uGUIPPShopBuy::DTI("uGUIPPShopBuy", &::uGUIBase::DTI, 3936ul, 0u, 0u);
+
+MtObject* uGUIPPShopBuy::MyDTI::newInstance() const {
+    return new (16u) uGUIPPShopBuy;
 }
 
 void* uGUIPPShopBuy::operator new(size_t sz, u32 align) {
@@ -63,6 +67,93 @@ uGUIPPShopBuy::~uGUIPPShopBuy() {
     mpGUIRes = nullptr;
 }
 
+void uGUIPPShopBuy::setup() {
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(12u), true);
+    setPlay(true);
+    initBuy();
+}
+
+void uGUIPPShopBuy::initBuy() {
+    cGUIInstAnimation* pInst;
+    cGUIObjMessage* pMsg;
+    setPlayingFlow(getFlow(4), true);
+    play(0.0f);
+    getCastObject<cGUIObjMessage*>(pMsg, 4, 3);
+    if (pMsg != nullptr) {
+        setObjectMessage(pMsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 9), 0, false);
+    }
+    getCastInstance<cGUIInstAnimation*>(pInst, 238);
+    if (pInst != nullptr) {
+        cGUIUtility::setCurrentFrame(pInst, 2.0f, true);
+        getCastObject<cGUIObjMessage*>(pMsg, pInst, 12);
+        if (pMsg != nullptr) {
+            setObjectMessage(pMsg, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 118), 0, false);
+        }
+        getCastObject<cGUIObjMessage*>(mpMoney, pInst, 8);
+    }
+    getCastInstance<cGUIInstAnimation*>(pInst, 253);
+    if (pInst != nullptr) {
+        mBagBox.setup(this, pInst, 0, 99, 0);
+        mBagBox.useComma();
+    }
+    getCastInstance<cGUIInstAnimation*>(pInst, 255);
+    if (pInst != nullptr) {
+        mStorageBox.setup(this, pInst, 0, 99, 0);
+        mStorageBox.useComma();
+    }
+    const f32 btnSize = static_cast<f32>(getVariableInitParamS32FromId(6));
+    getCastInstance<cGUIInstAnimation*>(pInst, 248);
+    mDecide.setup(this, pInst, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 6), btnSize);
+    mDecide.setBtnSize(btnSize, true);
+    getCastInstance<cGUIInstAnimation*>(pInst, 249);
+    mCancel.setup(this, pInst, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 8), btnSize);
+    mCancel.setBtnSize(btnSize, true);
+    getCastInstance<cGUIInstAnimation*>(pInst, 273);
+    mGuide.setup(this, pInst, 0.0f);
+    const uGUIBase::cReferenceUIBtnGuide::stGuideBtnData tblGuide[1] = { uGUIBase::cReferenceUIBtnGuide::stGuideBtnData(uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_INPUT_NUM) };
+    for (u32 i = 0; i < 1; i++) {
+        mTblGuide[i].copy(tblGuide[i]);
+    }
+    mGuide.setGuideTable(mTblGuide);
+    deleteControl(mpCtrl);
+    mpCtrl = static_cast<uGUIBase::cVerticalList*>(createControl<uGUIBase::cVerticalList>(3, nullptr, 1));
+    if (mpCtrl != nullptr) {
+        mpCtrl->setMessageEvent<uGUIPPShopBuy>(&uGUIPPShopBuy::evCtrlCancel, nGUIExt::TRG_CANCEL, nullptr);
+        mpCtrl->setMessageEvent<uGUIPPShopBuy>(&uGUIPPShopBuy::evCtrlDecide, nGUIExt::TRG_DECIDE, nullptr);
+        mpCtrl->setMessageEvent<uGUIPPShopBuy>(&uGUIPPShopBuy::evCtrlCursorUD, nGUIExt::BTN_START, nullptr);
+        mpCtrl->setMessageEvent<uGUIPPShopBuy>(&uGUIPPShopBuy::evCtrlCursorUD, nGUIExt::TRG_DOWN, nullptr);
+        mpCtrl->setMessageEvent<uGUIPPShopBuy>(&uGUIPPShopBuy::evCtrlCursorLR, nGUIExt::TRG_LEFT, nullptr);
+        mpCtrl->setMessageEvent<uGUIPPShopBuy>(&uGUIPPShopBuy::evCtrlCursorLR, nGUIExt::TRG_RIGHT, nullptr);
+        mpCtrl->setMessageEvent<uGUIPPShopBuy>(&uGUIPPShopBuy::evCtrlStartNumEdit, nGUIExt::TRG_START, nullptr);
+        mpCtrl->setMessageEvent<uGUIPPShopBuy>(&uGUIPPShopBuy::evCtrlMouseClick, nGUIExt::MOUSE_LCLICK, nullptr);
+        mpCtrl->setTrgLoop(true);
+        mpCtrl->setCurrentPos(0, false);
+        mpCtrl->setFocus(true);
+        mDecide.addMouseTouchList(mpCtrl, 2, 0, true);
+        mCancel.addMouseTouchList(mpCtrl, 2, 1, true);
+        mBagBox.addMouseTouchList(mpCtrl, 0);
+        mStorageBox.addMouseTouchList(mpCtrl, 1);
+    }
+    mIsActive = false;
+    mIsFocus = false;
+    if (mpCtrl != nullptr) {
+        mpCtrl->orCtrlF(8u);
+        mpCtrl->setFocus(false);
+    }
+    setWindowActive(false);
+    setVisible(false);
+    setDraw(false);
+    setNextFunc(&uGUIPPShopBuy::updateWait);
+}
+
+void uGUIPPShopBuy::kill() {
+    this->uGUIBase::kill();
+}
+
 bool uGUIPPShopBuy::loadResource() {
     if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_SHOP_BUY_GUI"), 129u, 1469516269l))) == nullptr)) {
         return false;
@@ -74,39 +165,6 @@ bool uGUIPPShopBuy::loadResource() {
 }
 
 void uGUIPPShopBuy::updatePtr() {
-}
-
-void uGUIPPShopBuy::setup() {
-    this->uGUIBase::setup();
-    if (!mIsEndLoadResource) {
-        return;
-    }
-    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(12u), true);
-    setPlay(true);
-    initBuy();
-}
-
-void uGUIPPShopBuy::kill() {
-    this->uGUIBase::kill();
-}
-
-void uGUIPPShopBuy::beginBuy(u32 itemId, u64 price, u64 savePrice, s32 limit) {
-    mIsActive = true;
-    mItemId = itemId;
-    mItemPrice = price;
-    mSavePrice = savePrice;
-    mBuyLimit = static_cast<u32>(limit);
-    mBagNum = 0;
-    mStorageNum = 0;
-    mIsDecide = false;
-    mIsCancel = false;
-    mButtonPos = 0;
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPPShopBuy::updateInit);
-}
-
-__attribute__((weak)) void uGUIPPShopBuy::endBuy() {
-    DDON_STUB("uGUIPPShopBuy::endBuy")
-    /* stub */
 }
 
 void uGUIPPShopBuy::moveInput() {
@@ -226,81 +284,69 @@ void uGUIPPShopBuy::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIPPShopBuy::initBuy() {
-    DDON_STUB("uGUIPPShopBuy::initBuy")
-    /* stub */
-}
-
-void uGUIPPShopBuy::setupBuy() {
-    if (mItemPrice != 0) {
-        mBuyLimit = (mBuyLimit < (mSavePrice / mItemPrice)) ? mBuyLimit : static_cast<unsigned int>(mSavePrice / mItemPrice);
-        calcBagHaveNum();
-        u32 t0 = mBuyLimit;
-        unsigned int t1 = mLimit[0];
-        mBagBox.resetInputRange(0, static_cast<s32>((mLimit[1] < t0) ? mLimit[1] : t0));
-        mStorageBox.resetInputRange(0, static_cast<s32>((t1 < t0) ? t1 : t0));
-        mBagBox.setNum(0);
-        mStorageBox.setNum(0);
-        updateItem();
-        if (mpCtrl != nullptr) {
-            mpCtrl->setCurrentPos(0, false);
+void uGUIPPShopBuy::updateItem() {
+    mBagNum = mBagBox.getNum();
+    mStorageNum = mStorageBox.getNum();
+    if (mBagNum + mStorageNum > mBuyLimit) {
+        if (mpCtrl == nullptr || mpCtrl->getCurrentPos() == LIST_V_BUY_MYBAG) {
+            mStorageNum = mBuyLimit - mBagNum;
+        } else if (mpCtrl->getCurrentPos() == LIST_V_BUY_BOX) {
+            mBagNum = mBuyLimit - mStorageNum;
         }
-        updateCursor();
+        mBagBox.setNum(mBagNum);
+        mStorageBox.setNum(mStorageNum);
+    }
+    if (mpMoney != nullptr) {
+        MtString str;
+        cGUIUtility::makeNumberString(str, (mBagNum + mStorageNum) * mItemPrice, false);
+        setObjectMessage(mpMoney, str.ptr(), 0u, false);
+    }
+    if (isBuyCheck()) {
+        mDecide.setEnable(true);
     } else {
-        calcBagHaveNum();
-        u32 t0 = mBuyLimit;
-        unsigned int t1 = mLimit[0];
-        mBagBox.resetInputRange(0, static_cast<s32>((mLimit[1] < t0) ? mLimit[1] : t0));
-        mStorageBox.resetInputRange(0, static_cast<s32>((t1 < t0) ? t1 : t0));
-        mBagBox.setNum(0);
-        mStorageBox.setNum(0);
-        updateItem();
-        if (mpCtrl != nullptr) {
-            mpCtrl->setCurrentPos(0, false);
-        }
-        updateCursor();
+        mDecide.setEnable(false);
     }
 }
 
-__attribute__((weak)) void uGUIPPShopBuy::updateInit() {
-    DDON_STUB("uGUIPPShopBuy::updateInit")
-    /* stub */
-}
-
-void uGUIPPShopBuy::updateWait() {
-}
-
-void uGUIPPShopBuy::updateMove() {
-    mBagBox.uGUIBase::cReferenceUINumBox::update();
-    mStorageBox.uGUIBase::cReferenceUINumBox::update();
-    if (mpDialog == nullptr) {
-        return;
-    }
-    if (mpDialog->mResult != RESULT_EXIT) {
-        return;
-    }
-    if (mpDialog->getChoicePos(-1) != 0) {
-        mIsFocus = true;
-        cVerticalList* t0 = mpCtrl;
-        if (t0 != nullptr) {
-            t0->mCtrlF = t0->mCtrlF & 0xFFFFFFF7u;
-            t0->setFocus(true);
+void uGUIPPShopBuy::updateCursor() {
+    if (mpCtrl != nullptr) {
+        if (mpCtrl->getCurrentPos() != 2) {
+            if (mpCtrl->getCurrentPos() == 1) {
+                mBagBox.uGUIBase::cReferenceUINumBox::setFocus(false);
+                mStorageBox.uGUIBase::cReferenceUINumBox::setFocus(true);
+                mDecide.uGUIBase::cReferenceUIButton::setFocus(false);
+                mCancel.uGUIBase::cReferenceUIButton::setFocus(false);
+                mGuide.setDispBit(1u);
+            } else {
+                if (mpCtrl->getCurrentPos() == 0) {
+                    mBagBox.uGUIBase::cReferenceUINumBox::setFocus(true);
+                    mStorageBox.uGUIBase::cReferenceUINumBox::setFocus(false);
+                    mDecide.uGUIBase::cReferenceUIButton::setFocus(false);
+                    mCancel.uGUIBase::cReferenceUIButton::setFocus(false);
+                    mGuide.setDispBit(1u);
+                } else {
+                    mGuide.setDispBit(0u);
+                }
+            }
+        } else {
+            u32 t0 = mButtonPos;
+            mBagBox.uGUIBase::cReferenceUINumBox::setFocus(false);
+            mStorageBox.uGUIBase::cReferenceUINumBox::setFocus(false);
+            if (t0 != 0) {
+                mDecide.uGUIBase::cReferenceUIButton::setFocus(false);
+                mCancel.uGUIBase::cReferenceUIButton::setFocus(true);
+            } else {
+                mDecide.uGUIBase::cReferenceUIButton::setFocus(true);
+                mCancel.uGUIBase::cReferenceUIButton::setFocus(false);
+            }
+            mGuide.setDispBit(0u);
         }
-        setWindowActive(true);
-        if (mpDialog != nullptr) {
-            mpDialog->mEndType = 0;
-            mpDialog->end();
-        }
-        mpDialog = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
     } else {
-        mIsDecide = true;
-        if (mpDialog != nullptr) {
-            mpDialog->mEndType = 0;
-            mpDialog->end();
-        }
-        mpDialog = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        mBagBox.uGUIBase::cReferenceUINumBox::setFocus(true);
+        mStorageBox.uGUIBase::cReferenceUINumBox::setFocus(false);
+        mDecide.uGUIBase::cReferenceUIButton::setFocus(false);
+        mCancel.uGUIBase::cReferenceUIButton::setFocus(false);
+        mGuide.setDispBit(1u);
     }
 }
 
@@ -350,85 +396,34 @@ void uGUIPPShopBuy::openDialog() {
     mpDialog->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
-__attribute__((weak)) void uGUIPPShopBuy::updateItem() {
-    DDON_STUB("uGUIPPShopBuy::updateItem")
+void uGUIPPShopBuy::beginBuy(u32 itemId, u64 price, u64 savePrice, s32 limit) {
+    mIsActive = true;
+    mItemId = itemId;
+    mItemPrice = price;
+    mSavePrice = savePrice;
+    mBuyLimit = static_cast<u32>(limit);
+    mBagNum = 0;
+    mStorageNum = 0;
+    mIsDecide = false;
+    mIsCancel = false;
+    mButtonPos = 0;
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPPShopBuy::updateInit);
+}
+
+void uGUIPPShopBuy::updateInit() {
+    setupBuy();
+    setFocusBuy(true);
+    setVisible(true);
+    setDraw(true);
+    setNextFunc(&uGUIPPShopBuy::updateMove);
+}
+
+__attribute__((weak)) void uGUIPPShopBuy::endBuy() {
+    DDON_STUB("uGUIPPShopBuy::endBuy")
     /* stub */
 }
 
-void uGUIPPShopBuy::updateCursor() {
-    if (mpCtrl != nullptr) {
-        if (mpCtrl->getCurrentPos() != 2) {
-            if (mpCtrl->getCurrentPos() == 1) {
-                mBagBox.uGUIBase::cReferenceUINumBox::setFocus(false);
-                mStorageBox.uGUIBase::cReferenceUINumBox::setFocus(true);
-                mDecide.uGUIBase::cReferenceUIButton::setFocus(false);
-                mCancel.uGUIBase::cReferenceUIButton::setFocus(false);
-                mGuide.setDispBit(1u);
-            } else {
-                if (mpCtrl->getCurrentPos() == 0) {
-                    mBagBox.uGUIBase::cReferenceUINumBox::setFocus(true);
-                    mStorageBox.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mDecide.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mCancel.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mGuide.setDispBit(1u);
-                } else {
-                    mGuide.setDispBit(0u);
-                }
-            }
-        } else {
-            u32 t0 = mButtonPos;
-            mBagBox.uGUIBase::cReferenceUINumBox::setFocus(false);
-            mStorageBox.uGUIBase::cReferenceUINumBox::setFocus(false);
-            if (t0 != 0) {
-                mDecide.uGUIBase::cReferenceUIButton::setFocus(false);
-                mCancel.uGUIBase::cReferenceUIButton::setFocus(true);
-            } else {
-                mDecide.uGUIBase::cReferenceUIButton::setFocus(true);
-                mCancel.uGUIBase::cReferenceUIButton::setFocus(false);
-            }
-            mGuide.setDispBit(0u);
-        }
-    } else {
-        mBagBox.uGUIBase::cReferenceUINumBox::setFocus(true);
-        mStorageBox.uGUIBase::cReferenceUINumBox::setFocus(false);
-        mDecide.uGUIBase::cReferenceUIButton::setFocus(false);
-        mCancel.uGUIBase::cReferenceUIButton::setFocus(false);
-        mGuide.setDispBit(1u);
-    }
-}
-
-void uGUIPPShopBuy::calcBagHaveNum() {
-    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
-    if (pBag != nullptr) {
-        mLimit[0] = pBag->getItemAddMaxNum(mItemId);
-        sItemManager::cItemBag* t0 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
-        if (t0 != nullptr) {
-            mLimit[1] = t0->getItemAddMaxNum(mItemId);
-            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
-            if (t1 != nullptr) {
-                mLimit[2] = t1->getItemAddMaxNum(mItemId);
-            }
-        } else {
-            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
-            if (t1 != nullptr) {
-                mLimit[2] = t1->getItemAddMaxNum(mItemId);
-            }
-        }
-    } else {
-        sItemManager::cItemBag* t0 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
-        if (t0 != nullptr) {
-            mLimit[1] = t0->getItemAddMaxNum(mItemId);
-            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
-            if (t1 != nullptr) {
-                mLimit[2] = t1->getItemAddMaxNum(mItemId);
-            }
-        } else {
-            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
-            if (t1 != nullptr) {
-                mLimit[2] = t1->getItemAddMaxNum(mItemId);
-            }
-        }
-    }
+void uGUIPPShopBuy::updateWait() {
 }
 
 u32 uGUIPPShopBuy::evCtrlCancel(cControl::Message* pMsg) {
@@ -462,75 +457,6 @@ u32 uGUIPPShopBuy::evCtrlDecide(cControl::Message* pMsg) {
     } else {
         mButtonPos = 0;
         setInputEvent(71u);
-    }
-    return 1;
-}
-
-u32 uGUIPPShopBuy::evCtrlStartNumEdit(cControl::Message* pMsg) {
-    if (mpCtrl != nullptr) {
-        if (mpCtrl->mCurrentPos != 2) {
-            setInputEvent(77u);
-        }
-    } else {
-        setInputEvent(77u);
-    }
-    return 1;
-}
-
-u32 uGUIPPShopBuy::evCtrlMouseClick(cControl::Message* pMsg) {
-    // Approximate from the ELF
-    if (mpCtrl != nullptr) {
-        if (mpCtrl->getCurrentPos() != 2) {
-            if (static_cast<unsigned int>(mpCtrl->getCurrentPos()) <= 1) {
-                if (pMsg->click_vol != 2) {
-                    if (pMsg->click_vol == 1) {
-                        if (mpCtrl->mCurrentPos != 0) {
-                            setInputEvent(70u);
-                        } else {
-                            setInputEvent(68u);
-                        }
-                    } else {
-                        if (pMsg->click_vol == 0) {
-                            if (mpCtrl->mCurrentPos != 0) {
-                                setInputEvent(69u);
-                            } else {
-                                setInputEvent(67u);
-                            }
-                        }
-                    }
-                } else {
-                    setInputEvent(77u);
-                }
-            }
-        } else {
-            if (pMsg->click_vol != 0) {
-                mButtonPos = 1;
-                setInputEvent(66u);
-            } else {
-                mButtonPos = 0;
-                if ((getItemNum() + mBagNum) != 0) {
-                    if (mSavePrice < (getItemPrice() * (getItemNum() + mBagNum))) {
-                        setInputEvent(75u);
-                    } else {
-                        setInputEvent(72u);
-                    }
-                } else {
-                    setInputEvent(75u);
-                }
-            }
-        }
-    } else {
-        if (pMsg->click_vol != 2) {
-            if (pMsg->click_vol == 1) {
-                setInputEvent(68u);
-            } else {
-                if (pMsg->click_vol == 0) {
-                    setInputEvent(67u);
-                }
-            }
-        } else {
-            setInputEvent(77u);
-        }
     }
     return 1;
 }
@@ -578,11 +504,158 @@ u32 uGUIPPShopBuy::evCtrlCursorLR(cControl::Message* pMsg) {
     return 1;
 }
 
-inline uGUIPPShopBuy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+u32 uGUIPPShopBuy::evCtrlStartNumEdit(cControl::Message* pMsg) {
+    if (mpCtrl != nullptr) {
+        if (mpCtrl->mCurrentPos != 2) {
+            setInputEvent(77u);
+        }
+    } else {
+        setInputEvent(77u);
+    }
+    return 1;
+}
 
-uGUIPPShopBuy::MyDTI uGUIPPShopBuy::DTI("uGUIPPShopBuy", &::uGUIBase::DTI, 3936ul, 0u, 0u);
+u32 uGUIPPShopBuy::evCtrlMouseClick(cControl::Message* pMsg) {
+    switch (mpCtrl != nullptr ? mpCtrl->getCurrentPos() : 0) {
+    case LIST_V_BUY_MYBAG:
+    case LIST_V_BUY_BOX:
+        switch (pMsg->click_vol) {
+        case 0:
+            if ((mpCtrl != nullptr ? mpCtrl->getCurrentPos() : 0) == LIST_V_BUY_MYBAG) {
+                setInputEvent(INPUTEVENT_PUSH0_LARROW);
+            } else {
+                setInputEvent(INPUTEVENT_PUSH1_LARROW);
+            }
+            break;
+        case 1:
+            if ((mpCtrl != nullptr ? mpCtrl->getCurrentPos() : 0) == LIST_V_BUY_MYBAG) {
+                setInputEvent(INPUTEVENT_PUSH0_RARROW);
+            } else {
+                setInputEvent(INPUTEVENT_PUSH1_RARROW);
+            }
+            break;
+        case 2:
+            setInputEvent(INPUTEVENT_STARTEDIT);
+            break;
+        }
+        break;
+    case LIST_V_BUY_BUTTON:
+        if (pMsg->click_vol == CLICK_OK) {
+            mButtonPos = BUTTON_POS_OK;
+            if (isBuyCheck()) {
+                setInputEvent(INPUTEVENT_DECIDE);
+            } else {
+                setInputEvent(INPUTEVENT_DENY);
+            }
+        } else {
+            mButtonPos = BUTTON_POS_NG;
+            setInputEvent(INPUTEVENT_END);
+        }
+        break;
+    }
+    return 1;
+}
 
-MtObject* uGUIPPShopBuy::MyDTI::newInstance() const {
-    return new (16u) uGUIPPShopBuy;
+void uGUIPPShopBuy::setupBuy() {
+    if (mItemPrice != 0) {
+        mBuyLimit = (mBuyLimit < (mSavePrice / mItemPrice)) ? mBuyLimit : static_cast<unsigned int>(mSavePrice / mItemPrice);
+        calcBagHaveNum();
+        u32 t0 = mBuyLimit;
+        unsigned int t1 = mLimit[0];
+        mBagBox.resetInputRange(0, static_cast<s32>((mLimit[1] < t0) ? mLimit[1] : t0));
+        mStorageBox.resetInputRange(0, static_cast<s32>((t1 < t0) ? t1 : t0));
+        mBagBox.setNum(0);
+        mStorageBox.setNum(0);
+        updateItem();
+        if (mpCtrl != nullptr) {
+            mpCtrl->setCurrentPos(0, false);
+        }
+        updateCursor();
+    } else {
+        calcBagHaveNum();
+        u32 t0 = mBuyLimit;
+        unsigned int t1 = mLimit[0];
+        mBagBox.resetInputRange(0, static_cast<s32>((mLimit[1] < t0) ? mLimit[1] : t0));
+        mStorageBox.resetInputRange(0, static_cast<s32>((t1 < t0) ? t1 : t0));
+        mBagBox.setNum(0);
+        mStorageBox.setNum(0);
+        updateItem();
+        if (mpCtrl != nullptr) {
+            mpCtrl->setCurrentPos(0, false);
+        }
+        updateCursor();
+    }
+}
+
+void uGUIPPShopBuy::calcBagHaveNum() {
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
+    if (pBag != nullptr) {
+        mLimit[0] = pBag->getItemAddMaxNum(mItemId);
+        sItemManager::cItemBag* t0 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
+        if (t0 != nullptr) {
+            mLimit[1] = t0->getItemAddMaxNum(mItemId);
+            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
+            if (t1 != nullptr) {
+                mLimit[2] = t1->getItemAddMaxNum(mItemId);
+            }
+        } else {
+            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
+            if (t1 != nullptr) {
+                mLimit[2] = t1->getItemAddMaxNum(mItemId);
+            }
+        }
+    } else {
+        sItemManager::cItemBag* t0 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
+        if (t0 != nullptr) {
+            mLimit[1] = t0->getItemAddMaxNum(mItemId);
+            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
+            if (t1 != nullptr) {
+                mLimit[2] = t1->getItemAddMaxNum(mItemId);
+            }
+        } else {
+            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
+            if (t1 != nullptr) {
+                mLimit[2] = t1->getItemAddMaxNum(mItemId);
+            }
+        }
+    }
+}
+
+void uGUIPPShopBuy::updateMove() {
+    mBagBox.uGUIBase::cReferenceUINumBox::update();
+    mStorageBox.uGUIBase::cReferenceUINumBox::update();
+    if (mpDialog == nullptr) {
+        return;
+    }
+    if (mpDialog->mResult != RESULT_EXIT) {
+        return;
+    }
+    if (mpDialog->getChoicePos(-1) != 0) {
+        mIsFocus = true;
+        cVerticalList* t0 = mpCtrl;
+        if (t0 != nullptr) {
+            t0->mCtrlF = t0->mCtrlF & 0xFFFFFFF7u;
+            t0->setFocus(true);
+        }
+        setWindowActive(true);
+        if (mpDialog != nullptr) {
+            mpDialog->mEndType = 0;
+            mpDialog->end();
+        }
+        mpDialog = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+    } else {
+        mIsDecide = true;
+        if (mpDialog != nullptr) {
+            mpDialog->mEndType = 0;
+            mpDialog->end();
+        }
+        mpDialog = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+    }
+}
+
+const MtDTI& uGUIPPShopBuy::getDTI() const {
+    return uGUIPPShopBuy::DTI;
 }
 

@@ -25,6 +25,7 @@ class cItemParam;
 class cNetGameServer;
 class cSeedGameSvConnection;
 class cTalkStatePartnerPawn;
+class cpPartnerPawn;
 class rAnimalData;
 class rFurnitureData;
 class rFurnitureGroup;
@@ -53,6 +54,7 @@ class uStageMyRoom : public cUnit
     friend class cNetGameServer;
     friend class cSeedGameSvConnection;
     friend class cTalkStatePartnerPawn;
+    friend class cpPartnerPawn;
     friend class sNpcManager;
 public:
     enum
@@ -254,6 +256,42 @@ inline rFurnitureItem* uStageMyRoom::getFurnitureItem() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtRandom.h"
+#include "sControlManager.h"
+#include "uControlNpc.h"
+
+inline void uStageMyRoom::createAnimal() {
+    if (mpAnimalData == nullptr) {
+        return;
+    }
+    clearAnimal();
+    s32 pattern_id = -1;
+    s32 total_rate = 0;
+    s32 rnd = MtRandom::getInstance().randomU32() % 100u;
+    for (s32 i = 0; i < 6; i++) {
+        if (rnd < mAnimalPatternTbl[i].rate) {
+            pattern_id = i;
+            break;
+        }
+        rnd -= mAnimalPatternTbl[i].rate;
+    }
+    if (pattern_id >= 0) {
+        createAnimalPtn(static_cast<u32>(pattern_id));
+    }
+}
+
+inline uControlNpc* uStageMyRoom::getCtrlPartner() {
+    for (u32 i = 0; i < sControlManager::getInstance()->getUnitNum(); i++) {
+        uControl* pCtrl = sControlManager::getInstance()->getUnitDirect(i);
+        if (pCtrl && pCtrl->isNpc()) {
+            uControlNpc* pCtrlNpc = static_cast<uControlNpc*>(pCtrl);
+            if (pCtrlNpc->getNpcId() == 7100) {
+                return pCtrlNpc;
+            }
+        }
+    }
+    return nullptr;
+}
 
 inline u8 uStageMyRoom::getPawnEva() {
     return this->mPawnEva;
@@ -262,6 +300,10 @@ inline u8 uStageMyRoom::getPawnEva() {
 inline bool uStageMyRoom::isCraftFurniture() {
     // unproven
     return mIsCraftFurniture;
+}
+
+inline bool uStageMyRoom::isLayoutFurniture() {
+    return mIsLayoutFurniture;
 }
 
 inline bool uStageMyRoom::isPawnInParty() {
@@ -278,6 +320,10 @@ inline void uStageMyRoom::setAlreadyPass(bool isAlreadyPass) {
 
 inline void uStageMyRoom::setCraftFurniture(bool isCraftFurniture) {
     mIsCraftFurniture = isCraftFurniture;
+}
+
+inline void uStageMyRoom::setLayoutFurniture(bool isLayoutFurniture) {
+    mIsLayoutFurniture = isLayoutFurniture;
 }
 
 inline void uStageMyRoom::setLikabilityMax(bool isLikabilityMax) {

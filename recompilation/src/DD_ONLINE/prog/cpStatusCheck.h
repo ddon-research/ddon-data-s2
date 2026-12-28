@@ -92,6 +92,24 @@ inline cpStatusCheck::cResult_info::cResult_info() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 cpStatusCheck::getResult(u32 resultIdx) {
+    if (resultIdx < RESULT_NUM) {
+        return mResult[resultIdx];
+    }
+    return 0;
+}
+
+inline u32 cpStatusCheck::getResultCount() {
+    return mResultCount;
+}
+
+inline void cpStatusCheck::result_init() {
+    mResultCount = 0;
+    for (u32 i = 0; i < RESULT_NUM; i++) {
+        mResult[i] = -1;
+    }
+}
+
 inline MtAllocator* cpStatusCheck::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpStatusCheck::DTI);
 }

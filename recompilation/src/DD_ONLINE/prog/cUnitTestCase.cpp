@@ -7,8 +7,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cUnitTestCase::getDTI() const {
-    return cUnitTestCase::DTI;
+inline cUnitTestCase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cUnitTestCase::MyDTI cUnitTestCase::DTI("cUnitTestCase", &::cUnitTest::DTI, 24ul, 0u, 1u);
+
+MtObject* cUnitTestCase::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cUnitTestCase::cUnitTestCase(MT_CTSTR testName) {
@@ -34,19 +38,15 @@ void cUnitTestCase::run() {
     mIsTestFinished = true;
 }
 
+const MtDTI& cUnitTestCase::getDTI() const {
+    return cUnitTestCase::DTI;
+}
+
 bool cUnitTestCase::isTestFinished() {
     return mIsTestFinished;
 }
 
 bool cUnitTestCase::move() {
     return true;
-}
-
-inline cUnitTestCase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cUnitTestCase::MyDTI cUnitTestCase::DTI("cUnitTestCase", &::cUnitTest::DTI, 24ul, 0u, 1u);
-
-MtObject* cUnitTestCase::MyDTI::newInstance() const {
-    return nullptr;
 }
 

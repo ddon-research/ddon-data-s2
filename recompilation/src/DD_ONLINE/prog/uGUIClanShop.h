@@ -358,6 +358,46 @@ inline uGUIClanShop::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+
+inline void uGUIClanShop::adjustListCursor(bool is_immediate) {
+    mDetail.mListSelectIndex = mList.mListCtrl.getCtrl() != nullptr ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0;
+    mList.mListCtrl.setListPos(mDetail.mListSelectIndex, is_immediate);
+    const f32 frame = mMode == MODE_FUNCTION ? 0.0f : (mMode == MODE_BUFF ? 1.0f : 2.0f);
+    for (u32 i = 0; i < stList::list_num; ++i) {
+        cGUIUtility::setCurrentFrame(mList.mList[i].mpInstFocus, frame, true);
+    }
+}
+
+inline void uGUIClanShop::eventAdjustCursor() {
+    if (mFlowId == FLOW_LIST) {
+        adjustListCursor(false);
+    }
+}
+
+inline void uGUIClanShop::eventDecide() {
+    if (mFlowId == FLOW_LIST) {
+        setFlowId(FLOW_CONFIRM, true);
+    }
+}
+
+inline u32 uGUIClanShop::getClanLevel() {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyClanParamRef().m_ClanServerParam.m_usLv;
+}
+
+inline s32 uGUIClanShop::getIconFrame(uGUIClanShop::cListInfo* pInfo) {
+    switch (pInfo->mIconId) {
+    case 1:
+        return 0;
+    case 2:
+        return 20;
+    case 3:
+        return 40;
+    case 4:
+        return 1;
+    }
+    return 0;
+}
 
 inline uGUIClanShop::cListInfo* uGUIClanShop::getListInfo() {
     return getListInfo(mList.mListCtrl.getCtrl() != nullptr ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0);
@@ -367,8 +407,64 @@ inline uGUIClanShop::cListInfo* uGUIClanShop::getListInfo(u32 index) {
     return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
 }
 
+inline const CClanShopInfo* uGUIClanShop::getShopInfo() {
+    if (mMode == 0) {
+        const nUserSession::CPacket_S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES* pPacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanShopGetFunctionItemListPacket();
+        if (pPacket) {
+            return &pPacket->ShopInfo();
+        }
+    } else {
+        const nUserSession::CPacket_S2C_CLAN_SHOP_GET_BUFF_ITEM_LIST_RES* pPacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanShopGetBuffItemListPacket();
+        if (pPacket) {
+            return &pPacket->ShopInfo();
+        }
+    }
+    return nullptr;
+}
+
+inline bool uGUIClanShop::isHaveLineup(u32 lineup_id) {
+    const CClanShopInfo* pShopInfo = getShopInfo();
+    if (!pShopInfo) {
+        return false;
+    }
+    for (u32 i = 0; i < pShopInfo->m_CurrentFunctionList.length(); i++) {
+        const CDataCommonU32* pLineupId = pShopInfo->m_CurrentFunctionList[i];
+        if (pLineupId && pLineupId->m_unvalue == lineup_id) {
+            return true;
+        }
+    }
+    for (u32 i = 0; i < pShopInfo->m_CurrentBuffList.length(); i++) {
+        const CDataCommonU32* pLineupId = pShopInfo->m_CurrentBuffList[i];
+        if (pLineupId && pLineupId->m_unvalue == lineup_id) {
+            return true;
+        }
+    }
+    return false;
+}
+
 inline bool uGUIClanShop::isRequest(u32 flag) {
     return (mRequestFlag & (1u << flag)) != 0;
+}
+
+inline void uGUIClanShop::requestServer(u32 next_flow_id) {
+    mNextFlowId = next_flow_id;
+    if (mFlowId != 1) {
+        setFlowId(1, true);
+        requestNext();
+    }
+}
+
+inline void uGUIClanShop::setRequest(u32 flag) {
+    mRequestFlag |= 1 << flag;
+}
+
+inline uGUIClanShop::stList::stList() : mpObjMsgHeaderItem(nullptr), mpObjMsgHeaderPrice(nullptr), mpObjPolyMaskCenter(nullptr) {
+}
+
+inline uGUIClanShop::stMain::stMain() : mpObjMsgTitle(nullptr), mpObjMsgSubTitle(nullptr) {
+}
+
+inline uGUIClanShop::stVariable::stVariable() : mParam_list_y(0) {
 }
 
 inline MtAllocator* uGUIClanShop::getAllocator() {

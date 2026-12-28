@@ -16,6 +16,18 @@
 #define DDON_STUB(name)
 #endif
 
+inline nNetwork::Match::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nNetwork::Match::MyDTI nNetwork::Match::DTI("nNetwork::Match", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* nNetwork::Match::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::Match;
+}
+
+void* nNetwork::Match::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::Match::DTI)->memAlloc(sz, align, ::nNetwork::Match::DTI.mID);
+}
+
 nNetwork::Match::Match() {
     mTerminate = false;
     mEntry = false;
@@ -23,12 +35,14 @@ nNetwork::Match::Match() {
     mpSession = nullptr;
 }
 
-const MtDTI& nNetwork::Match::getDTI() const {
-    return nNetwork::Match::DTI;
+void nNetwork::Match::clear() {
+    mEntry = false;
+    mMatch = false;
+    mTerminate = false;
 }
 
-void* nNetwork::Match::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::nNetwork::Match::DTI)->memAlloc(sz, align, ::nNetwork::Match::DTI.mID);
+void nNetwork::Match::setup(nNetwork::Session* ps) {
+    mpSession = ps;
 }
 
 void nNetwork::Match::move() {
@@ -58,68 +72,6 @@ void nNetwork::Match::move() {
         rpc.init(pdb);
         rpc.mTerminate = true;
         mpSession->sendMessage(Session::SEND_ALL, rpc);
-    }
-}
-
-void nNetwork::Match::setup(nNetwork::Session* ps) {
-    mpSession = ps;
-}
-
-void nNetwork::Match::process(s32 src, cRemoteCall* prpc) {
-    if (prpc == nullptr) {
-        return;
-    }
-    u32 dti = prpc->getDTI().getID();
-    if (dti == nNetwork::RpcNetSystem_Entry::DTI.getID()) {
-        procEntry(static_cast<nNetwork::RpcNetSystem_Entry&>(*prpc), src);
-    } else if (dti == nNetwork::RpcNetSystem_Match::DTI.getID()) {
-        procMatch(static_cast<nNetwork::RpcNetSystem_Match&>(*prpc), src);
-    } else if (dti == nNetwork::RpcNetSystem_Terminate::DTI.getID()) {
-        procTerminate(static_cast<nNetwork::RpcNetSystem_Terminate&>(*prpc), src);
-    }
-}
-
-void nNetwork::Match::clear() {
-    mEntry = false;
-    mMatch = false;
-    mTerminate = false;
-}
-
-void nNetwork::Match::onJoinMember(s32 index, MtNetSession::Member* member) {
-    const SessionDatabase* pdb = mpSession->mpDatabase;
-    if (pdb->mSelfIndex != index) {
-        if ((pdb->mAttribute & SessionDatabase::SESSION_ONLINE) != 0 && (pdb->mMemberList[pdb->mSelfIndex].mAttribute & Member::ATTR_ENTRY) != 0) {
-            RpcNetSystem_Entry rpc(true);
-            mpSession->sendMessage(index, rpc);
-        }
-        if ((pdb->mAttribute & SessionDatabase::SESSION_ONLINE) != 0 && pdb->mHostIndex == pdb->mSelfIndex) {
-            {
-                RpcNetSystem_Match rpc;
-                rpc.init(pdb);
-                mpSession->sendMessage(index, rpc);
-            }
-            {
-                RpcNetSystem_Terminate rpc;
-                rpc.init(pdb);
-                mpSession->sendMessage(index, rpc);
-            }
-        }
-    }
-}
-
-void nNetwork::Match::onHostMemberChange(s32 index, MtNetSession::Member* member) {
-    const SessionDatabase* pdb = mpSession->mpDatabase;
-    if (pdb->mSelfIndex == index) {
-        {
-            RpcNetSystem_Match rpc;
-            rpc.init(pdb);
-            mpSession->sendMessage(Session::SEND_ALL, rpc);
-        }
-        {
-            RpcNetSystem_Terminate rpc;
-            rpc.init(pdb);
-            mpSession->sendMessage(Session::SEND_ALL, rpc);
-        }
     }
 }
 
@@ -193,6 +145,20 @@ bool nNetwork::Match::tryTerminate() {
     return false;
 }
 
+void nNetwork::Match::process(s32 src, cRemoteCall* prpc) {
+    if (prpc == nullptr) {
+        return;
+    }
+    u32 dti = prpc->getDTI().getID();
+    if (dti == nNetwork::RpcNetSystem_Entry::DTI.getID()) {
+        procEntry(static_cast<nNetwork::RpcNetSystem_Entry&>(*prpc), src);
+    } else if (dti == nNetwork::RpcNetSystem_Match::DTI.getID()) {
+        procMatch(static_cast<nNetwork::RpcNetSystem_Match&>(*prpc), src);
+    } else if (dti == nNetwork::RpcNetSystem_Terminate::DTI.getID()) {
+        procTerminate(static_cast<nNetwork::RpcNetSystem_Terminate&>(*prpc), src);
+    }
+}
+
 void nNetwork::Match::procMatch(nNetwork::RpcNetSystem_Match& call, s32 member_index) {
     const SessionDatabase* pdb = mpSession->mpDatabase;
     if (!call.mMatch) {
@@ -241,12 +207,46 @@ void nNetwork::Match::procTerminate(nNetwork::RpcNetSystem_Terminate& call, s32 
     }
 }
 
-inline nNetwork::Match::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void nNetwork::Match::onJoinMember(s32 index, MtNetSession::Member* member) {
+    const SessionDatabase* pdb = mpSession->mpDatabase;
+    if (pdb->mSelfIndex != index) {
+        if ((pdb->mAttribute & SessionDatabase::SESSION_ONLINE) != 0 && (pdb->mMemberList[pdb->mSelfIndex].mAttribute & Member::ATTR_ENTRY) != 0) {
+            RpcNetSystem_Entry rpc(true);
+            mpSession->sendMessage(index, rpc);
+        }
+        if ((pdb->mAttribute & SessionDatabase::SESSION_ONLINE) != 0 && pdb->mHostIndex == pdb->mSelfIndex) {
+            {
+                RpcNetSystem_Match rpc;
+                rpc.init(pdb);
+                mpSession->sendMessage(index, rpc);
+            }
+            {
+                RpcNetSystem_Terminate rpc;
+                rpc.init(pdb);
+                mpSession->sendMessage(index, rpc);
+            }
+        }
+    }
+}
 
-nNetwork::Match::MyDTI nNetwork::Match::DTI("nNetwork::Match", &::MtObject::DTI, 24ul, 0u, 0u);
+void nNetwork::Match::onHostMemberChange(s32 index, MtNetSession::Member* member) {
+    const SessionDatabase* pdb = mpSession->mpDatabase;
+    if (pdb->mSelfIndex == index) {
+        {
+            RpcNetSystem_Match rpc;
+            rpc.init(pdb);
+            mpSession->sendMessage(Session::SEND_ALL, rpc);
+        }
+        {
+            RpcNetSystem_Terminate rpc;
+            rpc.init(pdb);
+            mpSession->sendMessage(Session::SEND_ALL, rpc);
+        }
+    }
+}
 
-MtObject* nNetwork::Match::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::Match;
+const MtDTI& nNetwork::Match::getDTI() const {
+    return nNetwork::Match::DTI;
 }
 
 inline void nNetwork::Match::procEntry(nNetwork::RpcNetSystem_Entry& call, s32 member_index) {

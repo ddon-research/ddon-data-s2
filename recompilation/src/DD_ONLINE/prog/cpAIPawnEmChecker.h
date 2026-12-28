@@ -91,9 +91,24 @@ inline void* cpAIPawnEmChecker::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpCorePointCtrl.h"
+#include "uEnemy.h"
 
 inline void cpAIPawnEmChecker::setAIPawnEmParam(rAIPawnEmParam* pRes) {
     mpEmParam = pRes;
+}
+
+inline void cpAIPawnEmChecker::updateEnableSearchCore() {
+    mIsEnableSearchCore = false;
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (p_owner == nullptr) {
+        return;
+    }
+    if (!p_owner->isEnemy()) {
+        return;
+    }
+    cpCorePointCtrl* p_cp_ctrl = static_cast<uEnemy*>(p_owner)->mpCorePointCtrl;
+    mIsEnableSearchCore = p_cp_ctrl->getCorePointColNum(nRegionStatus::CORE_POINT_TYPE_ALL) != 0;
 }
 
 inline MtAllocator* cpAIPawnEmChecker::getAllocator() {

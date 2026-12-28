@@ -25,8 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cParentRegionStatus::getDTI() const {
-    return cParentRegionStatus::DTI;
+inline cParentRegionStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParentRegionStatus::MyDTI cParentRegionStatus::DTI("cParentRegionStatus", &::MtObject::DTI, 176ul, 0u, 0u);
+
+MtObject* cParentRegionStatus::MyDTI::newInstance() const {
+    return new (16u) cParentRegionStatus;
 }
 
 void* cParentRegionStatus::operator new(size_t sz, u32 align) {
@@ -65,6 +69,53 @@ void cParentRegionStatus::update(f32 deltaTime) {
     mpOwnerModel = nullptr;
 }
 
+void cParentRegionStatus::setHp(HP_DATATYPE hp) {
+    if (mpOwnerModel == nullptr) {
+        return;
+    }
+    cContextInterface::setHp(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, hp, mNo);
+}
+
+void cParentRegionStatus::setHpMax(HP_DATATYPE hpMax) {
+    if (mpOwnerModel == nullptr) {
+        return;
+    }
+    cContextInterface::setHpMax(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, hpMax, mNo);
+}
+
+HP_DATATYPE cParentRegionStatus::getHp() const {
+    if (mpOwnerModel == nullptr) {
+        return 0;
+    }
+    return mpOwnerModel->getContextInterface().getHp(mNo);
+}
+
+HP_DATATYPE cParentRegionStatus::getHpMax() const {
+    if (mpOwnerModel == nullptr) {
+        return 0;
+    }
+    return mpOwnerModel->getContextInterface().getHpMax(mNo);
+}
+
+bool cParentRegionStatus::isDead() const {
+    if (mpOwnerModel != nullptr) {
+        return cContextInterface::isDead(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, mNo);
+    } else {
+        return true;
+    }
+}
+
+bool cParentRegionStatus::isMainRegion() const {
+    return mNo == 0;
+}
+
+void cParentRegionStatus::setIsDead(bool flag) {
+    if (mpOwnerModel == nullptr) {
+        return;
+    }
+    cContextInterface::setIsDead(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, flag, mNo);
+}
+
 void cParentRegionStatus::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
     if (pHitInfo == nullptr || mpOwnerModel == nullptr) {
         return;
@@ -91,171 +142,81 @@ void cParentRegionStatus::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void cParentRegionStatus::addDamage(HP_DATATYPE damage, bool isNoDeath, nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType) {
-    DDON_STUB("cParentRegionStatus::addDamage")
-    /* stub */
+void cParentRegionStatus::addDamage(HP_DATATYPE damage, bool isNoDeath, nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType) {
+    if (isDead()) {
+        return;
+    }
+    if (mpOwnerHpDmageCtrl != nullptr) {
+        if (mpOwnerHpDmageCtrl->isRequestDie()) {
+            return;
+        }
+        mpOwnerHpDmageCtrl->addDamageCheatCheck(damage);
+    }
+    if (mpOwnerModel != nullptr && mpOwnerModel->isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_HP_INV, invThroughType)) {
+        return;
+    }
+    HP_DATATYPE hp = getHp();
+    HP_DATATYPE hpMax = getHpMax();
+    if (hp > damage) {
+        hp -= damage;
+    } else {
+        hp = 0;
+    }
+    if (hp > hpMax) {
+        hp = hpMax;
+    }
+    if (mNo == 0) {
+        if (mpOwnerModel != nullptr && mpOwnerModel->isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_DEATH, invThroughType)) {
+            isNoDeath = true;
+        }
+    } else {
+        if (mpOwnerModel != nullptr && mpOwnerModel->isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_REGION_BREAK, invThroughType)) {
+            isNoDeath = true;
+        }
+    }
+    if (hp == 0) {
+        if (isNoDeath) {
+            setHp(1);
+            return;
+        }
+        if (mpOwnerModel->isMaster()) {
+            if (isMainRegion()) {
+                if (mpOwnerHpDmageCtrl != nullptr) {
+                    mpOwnerHpDmageCtrl->setRequestDie(true);
+                }
+            } else {
+                setIsDead(true);
+            }
+        }
+    }
+    setHp(hp);
 }
 
 void cParentRegionStatus::setParamFromRes(cParentRegionStatusParam* paramRes, bool initSet) {
-    // Approximate from the ELF
     if (paramRes == nullptr) {
         return;
     }
-    u32 t0 = paramRes->mNo;
-    mNo = t0;
+    mNo = paramRes->mNo;
     mRegionCategory = static_cast<nRegionStatus::P_REGION_CATEGORY>(paramRes->mRegionCategory);
     mIsReGenerate = paramRes->mIsReGenerate;
     mRegenerateProprirty = static_cast<nRegionStatus::REGION_REGENERATE_PRIORITY>(paramRes->mRegenerateProprirty);
     mIsDamageToMain = paramRes->mIsDamageToMain;
     mBreakReactionNo = paramRes->mBreakReactionNo;
-    f32 t1 = paramRes->mShPMax;
-    mShrinkInfo.mEnduranceMax = t1;
+    mShrinkInfo.mEnduranceMax = paramRes->mShPMax;
     mShrinkInfo.mEndurance = mShrinkInfo.mEnduranceMax;
     mShrinkInfo.mCureSpeed = paramRes->mShPSpeed;
-    f32 t2 = paramRes->mShPResetTimerMax;
-    mShrinkInfo.mResetTimerMax = t2;
+    mShrinkInfo.mResetTimerMax = paramRes->mShPResetTimerMax;
     mShrinkInfo.mResetTimer = mShrinkInfo.mResetTimerMax;
-    f32 t3 = paramRes->mBlPMax;
-    mBlowInfo.mEnduranceMax = t3;
+    mBlowInfo.mEnduranceMax = paramRes->mBlPMax;
     mBlowInfo.mEndurance = mBlowInfo.mEnduranceMax;
     mBlowInfo.mCureSpeed = paramRes->mBlPSpeed;
-    f32 t4 = paramRes->mBlResetTimerMax;
-    mBlowInfo.mResetTimerMax = t4;
+    mBlowInfo.mResetTimerMax = paramRes->mBlResetTimerMax;
     mBlowInfo.mResetTimer = mBlowInfo.mResetTimerMax;
     if (initSet) {
-        if (mpOwnerModel != nullptr) {
-            cContextInterface::setHp(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, paramRes->mHpMax, t0);
-            if (mpOwnerModel != nullptr) {
-                cContextInterface::setHpMax(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, paramRes->mHpMax, mNo);
-                rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
-                if (t5 != mpRegionBreakInfo) {
-                    if (mpRegionBreakInfo != nullptr) {
-                        mpRegionBreakInfo->release();
-                        mpRegionBreakInfo = nullptr;
-                    }
-                    mpRegionBreakInfo = t5;
-                    if (mpRegionBreakInfo != nullptr) {
-                        t5->addRef();
-                    }
-                }
-            } else {
-                rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
-                if (t5 != mpRegionBreakInfo) {
-                    if (mpRegionBreakInfo != nullptr) {
-                        mpRegionBreakInfo->release();
-                        mpRegionBreakInfo = nullptr;
-                    }
-                    mpRegionBreakInfo = t5;
-                    if (mpRegionBreakInfo != nullptr) {
-                        t5->addRef();
-                    }
-                }
-            }
-        } else {
-            if (mpOwnerModel != nullptr) {
-                cContextInterface::setHpMax(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, paramRes->mHpMax, t0);
-                rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
-                if (t5 != mpRegionBreakInfo) {
-                    if (mpRegionBreakInfo != nullptr) {
-                        mpRegionBreakInfo->release();
-                        mpRegionBreakInfo = nullptr;
-                    }
-                    mpRegionBreakInfo = t5;
-                    if (mpRegionBreakInfo != nullptr) {
-                        t5->addRef();
-                    }
-                }
-            } else {
-                rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
-                if (t5 != mpRegionBreakInfo) {
-                    if (mpRegionBreakInfo != nullptr) {
-                        mpRegionBreakInfo->release();
-                        mpRegionBreakInfo = nullptr;
-                    }
-                    mpRegionBreakInfo = t5;
-                    if (mpRegionBreakInfo != nullptr) {
-                        t5->addRef();
-                    }
-                }
-            }
-        }
-    } else {
-        if (mpOwnerModel != nullptr) {
-            cContextInterface::setHpMax(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, paramRes->mHpMax, t0);
-            rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
-            if (t5 != mpRegionBreakInfo) {
-                if (mpRegionBreakInfo != nullptr) {
-                    mpRegionBreakInfo->release();
-                    mpRegionBreakInfo = nullptr;
-                }
-                mpRegionBreakInfo = t5;
-                if (mpRegionBreakInfo != nullptr) {
-                    t5->addRef();
-                }
-            }
-        } else {
-            rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
-            if (t5 != mpRegionBreakInfo) {
-                if (mpRegionBreakInfo != nullptr) {
-                    mpRegionBreakInfo->release();
-                    mpRegionBreakInfo = nullptr;
-                }
-                mpRegionBreakInfo = t5;
-                if (mpRegionBreakInfo != nullptr) {
-                    t5->addRef();
-                }
-            }
-        }
+        setHp(paramRes->mHpMax);
     }
-}
-
-void cParentRegionStatus::setHp(HP_DATATYPE hp) {
-    if (mpOwnerModel == nullptr) {
-        return;
-    }
-    cContextInterface::setHp(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, hp, mNo);
-}
-
-void cParentRegionStatus::setHpMax(HP_DATATYPE hpMax) {
-    if (mpOwnerModel == nullptr) {
-        return;
-    }
-    cContextInterface::setHpMax(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, hpMax, mNo);
-}
-
-void cParentRegionStatus::setIsDead(bool flag) {
-    if (mpOwnerModel == nullptr) {
-        return;
-    }
-    cContextInterface::setIsDead(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, flag, mNo);
-}
-
-HP_DATATYPE cParentRegionStatus::getHp() const {
-    if (mpOwnerModel != nullptr) {
-        return cContextInterface::getHp(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, mNo);
-    } else {
-        return 0;
-    }
-}
-
-HP_DATATYPE cParentRegionStatus::getHpMax() const {
-    if (mpOwnerModel != nullptr) {
-        return cContextInterface::getHpMax(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, mNo);
-    } else {
-        return 0;
-    }
-}
-
-bool cParentRegionStatus::isDead() const {
-    if (mpOwnerModel != nullptr) {
-        return cContextInterface::isDead(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, mNo);
-    } else {
-        return true;
-    }
-}
-
-bool cParentRegionStatus::isMainRegion() const {
-    return mNo == 0;
+    setHpMax(paramRes->mHpMax);
+    setRegionBreakInfo(paramRes->mpBreakInfo);
 }
 
 bool cParentRegionStatus::healHp(HP_DATATYPE addHp, bool isForce) {
@@ -333,9 +294,21 @@ bool cParentRegionStatus::healHp(HP_DATATYPE addHp, bool isForce) {
     }
 }
 
-__attribute__((weak)) f32 cParentRegionStatus::getHpRate() const {
-    DDON_STUB("cParentRegionStatus::getHpRate")
-    return {};
+bool cParentRegionStatus::isEnableRegenerate(bool isMaster) const {
+    if (mNo == 0) {
+        return false;
+    }
+    if (isMaster) {
+        if (mpOwnerHpDmageCtrl != nullptr) {
+            if (mpOwnerHpDmageCtrl->isDeadDying()) {
+                return false;
+            }
+        }
+        if (!isDead()) {
+            return false;
+        }
+    }
+    return true;
 }
 
 void cParentRegionStatus::regenerateMaster(HP_DATATYPE addHp) {
@@ -357,40 +330,14 @@ void cParentRegionStatus::regenerateMaster(HP_DATATYPE addHp) {
     }
 }
 
-void cParentRegionStatus::regenerateMasterSlave() {
-    if (mpOwnerModel == nullptr) {
-        return;
+f32 cParentRegionStatus::getHpRate() const {
+    f64 hp = getHp();
+    f64 hpMax = getHpMax();
+    if (hpMax < 1.1920928955078125e-07) {
+        return 0.0f;
     }
-    if (!mpOwnerModel->mIsEnemy) {
-        return;
-    }
-    static_cast<uEnemy*>(mpOwnerModel)->callbackRegionRegenerateMasterSlave(mNo, mRegionCategory);
-}
-
-bool cParentRegionStatus::isEnableRegenerate(bool isMaster) const {
-    // Approximate from the ELF
-    if (mNo != 0) {
-        if (isMaster) {
-            if (mpOwnerHpDmageCtrl != nullptr) {
-                if (mpOwnerHpDmageCtrl->isDeadDying()) {
-                    return false;
-                }
-            }
-            if (mpOwnerModel != nullptr) {
-                if (cContextInterface::isDead(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, mNo)) {
-                    return true;
-                } else {
-                    return false;
-                }
-            } else {
-                return true;
-            }
-        } else {
-            return true;
-        }
-    } else {
-        return false;
-    }
+    f32 rate = hp / hpMax;
+    return rate;
 }
 
 void cParentRegionStatus::updatePtr() {
@@ -449,11 +396,17 @@ void cParentRegionStatus::applyRegionBreakInfo() {
     }
 }
 
-inline cParentRegionStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cParentRegionStatus::regenerateMasterSlave() {
+    if (mpOwnerModel == nullptr) {
+        return;
+    }
+    if (!mpOwnerModel->mIsEnemy) {
+        return;
+    }
+    static_cast<uEnemy*>(mpOwnerModel)->callbackRegionRegenerateMasterSlave(mNo, mRegionCategory);
+}
 
-cParentRegionStatus::MyDTI cParentRegionStatus::DTI("cParentRegionStatus", &::MtObject::DTI, 176ul, 0u, 0u);
-
-MtObject* cParentRegionStatus::MyDTI::newInstance() const {
-    return new (16u) cParentRegionStatus;
+const MtDTI& cParentRegionStatus::getDTI() const {
+    return cParentRegionStatus::DTI;
 }
 

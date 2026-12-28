@@ -370,10 +370,6 @@ inline void* uGUIServerUITimeEvent::cScrollMenuDispList::operator new(size_t sz,
     return p_addr;
 }
 
-inline uGUIServerUITimeEvent::cScrollMenuDispList::cScrollMenuDispList() : mInst() {
-    this->mIndex = -1;
-}
-
 inline void* uGUIServerUITimeEvent::cScrollMenuItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -399,6 +395,110 @@ inline uGUIServerUITimeEvent::cScrollInfoDispList::cScrollInfoDispList() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sItemManager.h"
+#include "uGUIPopDetail01.h"
+
+#include <string.h>
+inline s32 uGUIServerUITimeEvent::getMenuListInstNo() {
+    for (u32 i = 0; i < MENU_LIST_MAX; i++) {
+        if (mMenuList[i].mIndex == mTimeEventControl.getCurrentPos(MGR_ID_MENU)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+inline void uGUIServerUITimeEvent::setupItemDetail(u32 ItemId) {
+    if (mpPopDetail != nullptr) {
+        mpPopDetail->setItemParam(nullptr, nullptr, nCharacterData::EQUIP_SLOT_TYPE_START);
+        mpPopDetail->setDraw(false);
+        rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(ItemId);
+        if (pParam != nullptr) {
+            mpPopDetail->setItemParam(nullptr, pParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+            mpPopDetail->setDraw(true);
+        }
+    }
+}
+
+inline void uGUIServerUITimeEvent::setupState(u32 state) {
+    switch (state) {
+    case TIME_EVENT_STATE_MENU:
+        mState = TIME_EVENT_STATE_MENU;
+        mTimeEventControl.enablePadControl(MGR_ID_MENU);
+        mTimeEventControl.enablePadControl(MGR_ID_CLOSE);
+        mTimeEventControl.disablePadControl(MGR_ID_INFO);
+        mTimeEventControl.setFocus(MGR_ID_MENU, true);
+        mTimeEventControl.setFocus(MGR_ID_INFO, true);
+        mTimeEventControl.setFocus(MGR_ID_CLOSE, true);
+        mMenuScrollbar.setFocusCursor(true);
+        break;
+    case TIME_EVENT_STATE_INFO:
+        mState = TIME_EVENT_STATE_INFO;
+        mTimeEventControl.enablePadControl(MGR_ID_INFO);
+        mTimeEventControl.disablePadControl(MGR_ID_CLOSE);
+        mTimeEventControl.disablePadControl(MGR_ID_MENU);
+        mTimeEventControl.setFocus(MGR_ID_MENU, true);
+        mTimeEventControl.setFocus(MGR_ID_INFO, true);
+        mTimeEventControl.setFocus(MGR_ID_CLOSE, true);
+        mMenuScrollbar.setFocusCursor(false);
+        break;
+    }
+}
+
+inline void uGUIServerUITimeEvent::updateInfoCursor(b8 isOperate) {
+    s32 idx = mTimeEventControl.getCurrentPos(MGR_ID_INFO);
+    mInfoScrollbar.setListPos(idx, false);
+}
+
+inline void uGUIServerUITimeEvent::updateMenuCursor(b8 isOperate) {
+    for (u32 i = 0; i < MENU_LIST_MAX; i++) {
+        if (mMenuList[i].mInst.pInst != nullptr) {
+            mMenuList[i].mInst.pInst->setSequenceId(1);
+        }
+    }
+    s32 idx = getMenuListInstNo();
+    if (idx >= 0) {
+        if (mMenuList[idx].mInst.pInst != nullptr) {
+            mMenuList[idx].mInst.pInst->setSequenceId(4);
+            mMenuScrollbar.setFocusCursor(true);
+        }
+    }
+}
+
+inline void uGUIServerUITimeEvent::updateTimeEventMenu() {
+    cControl* pCtrl = mTimeEventControl.getControl(MGR_ID_MENU);
+    if (pCtrl != nullptr && pCtrl->isMouseOver()) {
+        s32 idx = pCtrl->getMouseOverPos();
+        if (idx >= 0) {
+            setupInfo(idx);
+        }
+    } else {
+        s32 idx = mTimeEventControl.getCurrentPos(MGR_ID_MENU);
+        if (idx >= 0) {
+            setupInfo(idx);
+        }
+    }
+}
+
+inline void uGUIServerUITimeEvent::InfoData::clear() {
+    memset(this, 0, sizeof(*this));
+}
+
+inline void uGUIServerUITimeEvent::MenuList::clear() {
+    memset(this, 0, sizeof(*this));
+}
+
+inline uGUIServerUITimeEvent::cScrollInfoItemList::cScrollInfoItemList(f32 Top, f32 Bottom) : uGUIBase::cScrollListInfoBase(Top, Bottom) {
+}
+
+inline MtAllocator* uGUIServerUITimeEvent::cScrollInfoItemList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline uGUIServerUITimeEvent::cScrollMenuDispList::cScrollMenuDispList() : mIndex(-1) {
+    mInst.clear();
+}
 
 inline MtAllocator* uGUIServerUITimeEvent::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIServerUITimeEvent::DTI);

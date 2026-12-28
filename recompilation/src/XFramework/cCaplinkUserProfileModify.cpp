@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::UserProfileModifyAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::UserProfileModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::UserProfileModifyReqCtx::getDTI() const {
-    return nCaplink::UserProfileModifyReqCtx::DTI;
+nCaplink::UserProfileModifyReqCtx::MyDTI nCaplink::UserProfileModifyReqCtx::DTI("UserProfileModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
+
+MtObject* nCaplink::UserProfileModifyReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserProfileModifyReqCtx;
 }
 
 void* nCaplink::UserProfileModifyReqCtx::operator new(size_t sz, u32 align) {
@@ -93,17 +93,80 @@ void nCaplink::UserProfileModifyReqCtx::update() {
     }
 }
 
-__attribute__((weak)) void nCaplink::UserProfileModifyReqCtx::request() {
-    DDON_STUB("nCaplink::UserProfileModifyReqCtx::request")
-    /* stub */
-}
-
-inline nCaplink::UserProfileModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::UserProfileModifyReqCtx::MyDTI nCaplink::UserProfileModifyReqCtx::DTI("UserProfileModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
-
-MtObject* nCaplink::UserProfileModifyReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::UserProfileModifyReqCtx;
+void nCaplink::UserProfileModifyReqCtx::request() {
+    u32 index_num = 0;
+    mResultCode = 0;
+    if (mpHttpClient != nullptr) {
+        MtString data;
+        MtString tmp;
+        if (mNickname.length() != 0) {
+            data += tmp.format("nickname=%s", mNickname.ptr());
+            index_num++;
+        }
+        if (mIconId >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("icon_id=%d", mIconId);
+            index_num++;
+        }
+        if (index_num != 0) {
+            data += "&";
+        }
+        data += tmp.format("comment=%s", mComment.ptr());
+        index_num++;
+        if (mTimelineSkinId >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("timeline_skin_id=%d", mTimelineSkinId);
+            index_num++;
+        }
+        if (mProfileSkinId >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("profile_skin_id=%d", mProfileSkinId);
+            index_num++;
+        }
+        if (mTimelinePrivacy >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("timeline_privacy=%d", mTimelinePrivacy);
+            index_num++;
+        }
+        if (mProfilePrivacy >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("profile_privacy=%d", mProfilePrivacy);
+            index_num++;
+        }
+        if (mCaptalkPrivacy >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("captalk_privacy=%d", mCaptalkPrivacy);
+            index_num++;
+        }
+        if (mFindSearch >= 0) {
+            if (index_num != 0) {
+                data += "&";
+            }
+            data += tmp.format("find_search=%d", mFindSearch);
+            index_num++;
+        }
+        s32 ret = mpHttpClient->sendRequest(&mHttpClientListener, nCaplink::Object::sCaplinkUrl, makeRequestBody("/profile/modify", data), cHttpClient::METHOD_GET, nullptr, nullptr, 0);
+        if (ret != 0) {
+            nCaplink::UserProfileModifyAns* pListener = static_cast<nCaplink::UserProfileModifyAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(0, ret, "http send error.");
+            }
+            mIsInProgress = false;
+        }
+    }
 }
 
 void nCaplink::UserProfileModifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -141,5 +204,13 @@ void nCaplink::UserProfileModifyReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::UserProfileModifyReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::UserProfileModifyReqCtx::getDTI() const {
+    return nCaplink::UserProfileModifyReqCtx::DTI;
+}
+
+void nCaplink::UserProfileModifyAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

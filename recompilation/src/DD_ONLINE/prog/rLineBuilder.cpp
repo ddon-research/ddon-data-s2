@@ -20,8 +20,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rLineBuilder::getDTI() const {
-    return rLineBuilder::DTI;
+inline rLineBuilder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLineBuilder::MyDTI rLineBuilder::DTI("rLineBuilder", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rLineBuilder::MergedMoveLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLineBuilder::MergedMoveLine::MyDTI rLineBuilder::MergedMoveLine::DTI("rLineBuilder::MergedMoveLine", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rLineBuilder::MergedMoveLine::ChainLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLineBuilder::MergedMoveLine::ChainLine::MyDTI rLineBuilder::MergedMoveLine::ChainLine::DTI("rLineBuilder::MergedMoveLine::ChainLine", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* rLineBuilder::MyDTI::newInstance() const {
+    return new (16u) rLineBuilder;
+}
+
+MtObject* rLineBuilder::MergedMoveLine::MyDTI::newInstance() const {
+    return new (16u) rLineBuilder::MergedMoveLine;
+}
+
+MtObject* rLineBuilder::MergedMoveLine::ChainLine::MyDTI::newInstance() const {
+    return new (16u) rLineBuilder::MergedMoveLine::ChainLine;
 }
 
 rLineBuilder::~rLineBuilder() {
@@ -99,30 +119,10 @@ bool rLineBuilder::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<u16>(1), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(&rLineBuilder::DTI));
 }
 
-MT_CTSTR rLineBuilder::getExt() const {
-    return "mlb";
-}
-
-inline rLineBuilder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLineBuilder::MyDTI rLineBuilder::DTI("rLineBuilder", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rLineBuilder::MyDTI::newInstance() const {
-    return new (16u) rLineBuilder;
-}
-
-const MtDTI& rLineBuilder::MergedMoveLine::getDTI() const {
-    return rLineBuilder::MergedMoveLine::DTI;
-}
-
 void rLineBuilder::MergedMoveLine::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mBasis", &mBasis, 1u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mChain", static_cast<MtObject*>(&mChain), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mEntries", reinterpret_cast<MT_MFUNC>(&::rLineBuilder::MergedMoveLine::getNumEntries), reinterpret_cast<MT_MFUNC>(&::rLineBuilder::MergedMoveLine::setU32Dummy), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* rLineBuilder::MergedMoveLine::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
 }
 
 static auto ddon_emit_0x01a9b6f0 __attribute__((used)) = &rLineBuilder::MergedMoveLine::getNumEntries;
@@ -130,16 +130,8 @@ static auto ddon_emit_0x01a9b6f0 __attribute__((used)) = &rLineBuilder::MergedMo
 void rLineBuilder::MergedMoveLine::setU32Dummy(u32) {
 }
 
-inline rLineBuilder::MergedMoveLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLineBuilder::MergedMoveLine::MyDTI rLineBuilder::MergedMoveLine::DTI("rLineBuilder::MergedMoveLine", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* rLineBuilder::MergedMoveLine::MyDTI::newInstance() const {
-    return new (16u) rLineBuilder::MergedMoveLine;
-}
-
-const MtDTI& rLineBuilder::MergedMoveLine::ChainLine::getDTI() const {
-    return rLineBuilder::MergedMoveLine::ChainLine::DTI;
+MtUI* rLineBuilder::MergedMoveLine::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 void rLineBuilder::MergedMoveLine::ChainLine::createProperty(MtPropertyList& s) {
@@ -147,8 +139,8 @@ void rLineBuilder::MergedMoveLine::ChainLine::createProperty(MtPropertyList& s) 
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mDTI", reinterpret_cast<MT_MFUNC>(&::rLineBuilder::MergedMoveLine::ChainLine::getBaseDTIId), reinterpret_cast<MT_MFUNC>(&::rLineBuilder::MergedMoveLine::ChainLine::setBaseDTIId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-MtUI* rLineBuilder::MergedMoveLine::ChainLine::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+u32 rLineBuilder::MergedMoveLine::ChainLine::getBaseDTIId() const {
+    return (mpDTI != nullptr) ? mpDTI->getID() : cUnit::DTI.getID();
 }
 
 void rLineBuilder::MergedMoveLine::ChainLine::setBaseDTIId(u32 id) {
@@ -159,20 +151,27 @@ void rLineBuilder::MergedMoveLine::ChainLine::setBaseDTIId(u32 id) {
     mpDTI = p;
 }
 
-__attribute__((weak)) u32 rLineBuilder::MergedMoveLine::ChainLine::getBaseDTIId() const {
-    DDON_STUB("rLineBuilder::MergedMoveLine::ChainLine::getBaseDTIId")
-    return {};
+MtUI* rLineBuilder::MergedMoveLine::ChainLine::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
-inline rLineBuilder::MergedMoveLine::ChainLine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLineBuilder::MergedMoveLine::ChainLine::MyDTI rLineBuilder::MergedMoveLine::ChainLine::DTI("rLineBuilder::MergedMoveLine::ChainLine", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* rLineBuilder::MergedMoveLine::ChainLine::MyDTI::newInstance() const {
-    return new (16u) rLineBuilder::MergedMoveLine::ChainLine;
+const MtDTI& rLineBuilder::MergedMoveLine::getDTI() const {
+    return rLineBuilder::MergedMoveLine::DTI;
 }
 
-template MtTypedArray<rLineBuilder::MergedMoveLine::ChainLine>::~MtTypedArray();
+const MtDTI& rLineBuilder::getDTI() const {
+    return rLineBuilder::DTI;
+}
+
+MT_CTSTR rLineBuilder::getExt() const {
+    return "mlb";
+}
+
+const MtDTI& rLineBuilder::MergedMoveLine::ChainLine::getDTI() const {
+    return rLineBuilder::MergedMoveLine::ChainLine::DTI;
+}
 
 template MtTypedArray<rLineBuilder::MergedMoveLine>::~MtTypedArray();
+
+template MtTypedArray<rLineBuilder::MergedMoveLine::ChainLine>::~MtTypedArray();
 

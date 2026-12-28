@@ -165,6 +165,10 @@ inline rSoundStreamRequest* rSoundAreaInfo::getSndBgmRes() {
     return mpBgmSTQRes.getResPtr();
 }
 
+inline f32 rSoundAreaInfo::getSoundEqLengthNo(u32 no) {
+    return mEqLength[no];
+}
+
 inline void rSoundAreaInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundAreaInfo::DTI)->memFree(p_addr);
 }

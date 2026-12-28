@@ -140,6 +140,13 @@ inline void* uGUIEntryBoardPopRecruit::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIEntryBoardPopRecruit::setCtrlValid(bool flg) {
+    mbCtrlValid = flg;
+    if (!flg) {
+        clearCtrl();
+    }
+}
+
 inline void* uGUIEntryBoardPopRecruit::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIEntryBoardPopRecruit::DTI)->memAlloc(sz, align, ::uGUIEntryBoardPopRecruit::DTI.::MtDTI::getID());
 }

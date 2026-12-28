@@ -42,56 +42,50 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) bool uOmModel::isAQCDraw() {
-    DDON_STUB("uOmModel::isAQCDraw")
-    return {};
+inline uOmShell::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOmShell::MyDTI uOmShell::DTI("uOmShell", &::uModel::DTI, 8112ul, 0u, 0u);
+
+bool uOmModel::isAQCDraw() {
+    if (!sOmManager::getInstance()->mbAQCtrl) {
+        return true;
+    }
+    const cOmParam* pparam = getOmParam();
+    if (pparam == nullptr) {
+        return true;
+    }
+    f32 killLength = pparam->mKillLength * 100.0f;
+    if (sOmManager::getInstance()->mOMDispLimitLength * 100.0f > killLength) {
+        return true;
+    }
+    bool isLoadPos = false;
+    MtVector3 cpos;
+    if (sArea::getInstance()->getArea(2) != nullptr) {
+        isLoadPos = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getLoadPos(cpos);
+    }
+    if (!isLoadPos) {
+        return false;
+    }
+    killLength = killLength * (1.0f - sOmManager::getInstance()->mCameraYawPer) + sOmManager::getInstance()->mCameraYawPer * (sOmManager::getInstance()->mOMDispLength * 100.0f);
+    MtVector3 upos = mPos;
+    MtVector3 vec = upos - cpos;
+    f32 len = vec.length();
+    if (len > killLength) {
+        return false;
+    }
+    return true;
 }
 
-const MtDTI& uOmShell::getDTI() const {
-    return uOmShell::DTI;
+MtObject* uOmShell::MyDTI::newInstance() const {
+    return new (16u) uOmShell;
 }
 
 uOmShell::~uOmShell() {
 }
 
 void uOmShell::setup() {
-    // Approximate from the ELF
-    this->cUnit::setup();
-    u32 t1 = getHitLightToModel();
-    unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 312);
-    mMaxLightNum = t1;
-    sOmManager* v0_10 = sOmManager::getInstance();
-    cOmControl* v0_0 = nullptr;
-    unsigned int i0_3 = 0;
-    cOmControl* v1_11;
-    for (;;) {
-        cOmControl* t3 = v0_10->mpCtrl603000[i0_3];
-        if (t3 != nullptr) {
-            u32 t4 = MtRandom::instance.nrand();
-            float t5 = 2.3283064e-10f;
-            float t6 = 0.5f;
-            if (t6 > (t5 * static_cast<float>(t4))) {
-                if ((i0_3 + 1u) <= 3u) {
-                    v0_0 = t3;
-                    i0_3 = i0_3 + 1u;
-                } else {
-                    v1_11 = t3;
-                    break;
-                }
-            } else {
-                v1_11 = t3;
-                break;
-            }
-        } else {
-            if ((i0_3 + 1u) <= 3u) {
-                i0_3 = i0_3 + 1u;
-            } else {
-                v1_11 = v0_0;
-                break;
-            }
-        }
-    }
-    mpCtrl = v1_11;
+    uBaseModel::setup();
+    mpCtrl = sOmManager::getInstance()->get603000();
 }
 
 __attribute__((weak)) void uOmShell::move() {
@@ -136,15 +130,11 @@ void uOmShell::updatePtr() {
     mpCtrl = nullptr;
 }
 
-u32 uOmShell::getHitLightToModel() {
-    return 1;
+const MtDTI& uOmShell::getDTI() const {
+    return uOmShell::DTI;
 }
 
-inline uOmShell::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uOmShell::MyDTI uOmShell::DTI("uOmShell", &::uModel::DTI, 8112ul, 0u, 0u);
-
-MtObject* uOmShell::MyDTI::newInstance() const {
-    return new (16u) uOmShell;
+u32 uOmShell::getHitLightToModel() {
+    return 1;
 }
 

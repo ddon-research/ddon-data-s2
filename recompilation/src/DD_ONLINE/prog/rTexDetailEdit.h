@@ -185,6 +185,14 @@ inline u32 rTexDetailEdit::DetailParam::getIgnoreLimit() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 rTexDetailEdit::getEditListNum() {
+    return mEditList.size();
+}
+
+__attribute__((used)) inline MT_CTSTR rTexDetailEdit::DetailParam::getPath() {
+    return mPath;
+}
+
 inline void* rTexDetailEdit::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rTexDetailEdit::DTI)->memAlloc(sz, align, ::rTexDetailEdit::DTI.::MtDTI::getID());
 }

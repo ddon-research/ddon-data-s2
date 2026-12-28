@@ -172,12 +172,41 @@ inline uGUIJobExam::cTaskData::~cTaskData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIJobExam::activateJobOrder() {
+    mRoNo = 0;
+    mComSuccessBit = mComSuccessBit | 2u;
+    if (isRequestServerMove()) {
+        mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIJobExam::requestActivateJobOrder);
+        mServerCommandStatusRsv = 377;
+        mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIJobExam::callbackActivateJobOrder);
+        mpServerFailedFuncRsv = static_cast<ServerFailedCallBack>(0);
+    } else {
+        mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIJobExam::requestActivateJobOrder);
+        mServerCommandStatus = 377;
+        mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIJobExam::callbackActivateJobOrder);
+        mpServerFailedFunc = static_cast<ServerFailedCallBack>(0);
+        mServerRno = 0;
+        mServerResult = 0;
+    }
+}
+
 inline uGUIJobExam::cDispData::cDispData() {
     mpOwner = nullptr;
     mTaskNum = 0u;
 }
 
+inline void uGUIJobExam::cDispData::setJobOrderProgData(CDataActiveJobOrder* dajo) {
+    mTaskNum = dajo->m_JobOrderProgressList.length();
+    for (u32 i = 0; i < mTaskNum; i++) {
+        mTaskData[i].setJobOrderProgData(dajo->m_JobOrderProgressList.at(i));
+    }
+}
+
 inline uGUIJobExam::cTaskData::cTaskData() : mpOwner(nullptr), mComplateFlag(false), mProgressNum(0u), mComplateNum(1u), mTargetID(0u), mTargetRank(0u), mConditionType(0), mpInstFixTaskCheck(nullptr) {
+}
+
+inline MT_CTSTR uGUIJobExam::cTaskData::getGMDJobMasMessage(u32 GmdIdx) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpOwner->getJobMasMessageRes(), GmdIdx);
 }
 
 inline void uGUIJobExam::cTaskData::setDispFlag(bool set) {
@@ -186,6 +215,14 @@ inline void uGUIJobExam::cTaskData::setDispFlag(bool set) {
 
 inline void uGUIJobExam::cTaskData::setExecuteFlag(bool set) {
     mpInstFixTaskCheck->setExecute(set);
+}
+
+inline void uGUIJobExam::cTaskData::setJobOrderProgData(CDataJobOrderProgress* djop) {
+    mProgressNum = djop->m_unCurrentNum;
+    mComplateNum = djop->m_unTargetNum;
+    mConditionType = djop->m_ucConditionType;
+    mTargetID = djop->m_unTargetID;
+    mTargetRank = djop->m_unTargetRank;
 }
 
 inline MtAllocator* uGUIJobExam::getAllocator() {

@@ -20,20 +20,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAISensorNodeRes::getDTI() const {
-    return cAISensorNodeRes::DTI;
-}
-
 inline cAISensorNodeRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cAISensorNodeRes::MyDTI cAISensorNodeRes::DTI("cAISensorNodeRes", &::cAIResource::DTI, 80ul, 0u, 0u);
+
+inline rAISensor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAISensor::MyDTI rAISensor::DTI("rAISensor", &::cResource::DTI, 152ul, 0u, 0u);
 
 MtObject* cAISensorNodeRes::MyDTI::newInstance() const {
     return new (16u) cAISensorNodeRes;
 }
 
-const MtDTI& rAISensor::getDTI() const {
-    return rAISensor::DTI;
+MtObject* rAISensor::MyDTI::newInstance() const {
+    return new (16u) rAISensor;
 }
 
 rAISensor::~rAISensor() {
@@ -51,15 +51,6 @@ const cAISensorNodeRes* rAISensor::getNode(u32 idx) const {
     }
 }
 
-__attribute__((weak)) void rAISensor::calcMatrix(MtMatrix* pDst, MtObject* pOwner, const cAISensorNodeRes* pNode) {
-    DDON_STUB("rAISensor::calcMatrix")
-    /* stub */
-}
-
-MT_CTSTR rAISensor::getExt() const {
-    return "sn2";
-}
-
 bool rAISensor::load(MtStream& in) {
     MtDataReader r(in, 4096u);
     mMagic = (&r)->readU32();
@@ -73,12 +64,72 @@ bool rAISensor::load(MtStream& in) {
     return false;
 }
 
-inline rAISensor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void rAISensor::calcMatrix(MtMatrix* pDst, MtObject* pOwner, const cAISensorNodeRes* pNode) {
+    if (pNode == nullptr || pDst == nullptr) {
+        return;
+    }
+    
+    s32 jnt_no = pNode->mJntNo;
+    if (jnt_no == cAISensorNodeRes::JNT_NO_WORD || pOwner == nullptr) {
+        *pDst = MtMatrix::Identity;
+    } else {
+        if (jnt_no == cAISensorNodeRes::JNT_NO_NONE) {
+            uCoord* p_coord = static_cast<uCoord*>(pOwner);
+            *pDst = p_coord->mWmat;
+        } else {
+            uModel* p_model = static_cast<uModel*>(pOwner);
+            uModel::Joint* p_jnt = p_model->getJointFromNo(jnt_no);
+            if (p_jnt != nullptr) {
+                *pDst = p_jnt->mWmat;
+            } else {
+                *pDst = p_model->mWmat;
+            }
+        }
+        MtVector4 vec = pDst->m[0];
+        if (vec.lengthSq() > 1.1920929e-07f) {
+            pDst->m[0] = vec.normalizeFast();
+        } else {
+            pDst->m[0] = MtVector4::AxisX;
+        }
+        vec = pDst->m[1];
+        if (vec.lengthSq() > 1.1920929e-07f) {
+            pDst->m[1] = vec.normalizeFast();
+        } else {
+            pDst->m[1] = MtVector4::AxisY;
+        }
+        vec = pDst->m[2];
+        if (vec.lengthSq() > 1.1920929e-07f) {
+            pDst->m[2] = vec.normalizeFast();
+        } else {
+            pDst->m[2] = MtVector4::AxisZ;
+        }
+    }
+    
+    if (pNode->mStatusFlag & 0x8) {
+        MtVector3 dir(pDst->m[2]);
+        dir.y = 0.0f;
+        if (!(dir.lengthSq() > 1.1920929e-07f)) {
+            dir = MtVector3::AxisZ;
+        }
+        MtVector3 pos(pDst->m[3]);
+        nDDOMath::calcRotateVectorZYPos(*pDst, dir, MtVector3::AxisY, pos);
+    }
+    
+    MtMatrix mat;
+    nDDOMath::calcRotateVectorZYPos(mat, pNode->mDir, MtVector3::AxisY, MtVector3(pNode->mSphere.pos));
+    *pDst = mat * (*pDst);
+}
 
-rAISensor::MyDTI rAISensor::DTI("rAISensor", &::cResource::DTI, 152ul, 0u, 0u);
+const MtDTI& rAISensor::getDTI() const {
+    return rAISensor::DTI;
+}
 
-MtObject* rAISensor::MyDTI::newInstance() const {
-    return new (16u) rAISensor;
+MT_CTSTR rAISensor::getExt() const {
+    return "sn2";
+}
+
+const MtDTI& cAISensorNodeRes::getDTI() const {
+    return cAISensorNodeRes::DTI;
 }
 
 template MtTypedArray<cAISensorNodeRes>::~MtTypedArray();

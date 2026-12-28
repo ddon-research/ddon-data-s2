@@ -17,6 +17,7 @@
 #include "sEffectExt.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uShlBase.h"
 #include "uShlCustomSpline.h"
 #include "uShlSpline.h"
@@ -24,33 +25,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamJob04CS14::getDTI() const {
-    return cShlParamJob04CS14::DTI;
-}
-
-MtDTI& cShlParamJob04CS14::getShlDTI() const {
-    return uShlJob04CS14::DTI;
-}
-
-void cShlParamJob04CS14::createProperty(MtPropertyList& proplist) {
-    this->cShlParamCustomSpline::createProperty(proplist);
-}
-
-void cShlParamJob04CS14::copy(const cShlParamBase* pParamBase) {
-    cShlParamSpline::copy(pParamBase);
-    const cShlParamJob04CS14* pParam = static_cast<const cShlParamJob04CS14*>(pParamBase);
-    for (s8 i = 0; i < 10; i++) {
-        mCustomTime[i] = pParam->mCustomTime[i];
-    }
-    mMyCustomSkillId = pParam->mMyCustomSkillId;
+MtObject* uShlJob04CS14::MyDTI::newInstance() const {
+    return new (16u) uShlJob04CS14;
 }
 
 MtObject* cShlParamJob04CS14::MyDTI::newInstance() const {
     return new (16u) cShlParamJob04CS14;
-}
-
-const MtDTI& uShlJob04CS14::getDTI() const {
-    return uShlJob04CS14::DTI;
 }
 
 void uShlJob04CS14::setup() {
@@ -67,81 +47,39 @@ void uShlJob04CS14::setup() {
 }
 
 void uShlJob04CS14::updateSub() {
-    // Approximate from the ELF
-    this->uShlCustomSpline::updateSub();
-    if (mpOwner == nullptr) {
-        return;
+    uShlCustomSpline::updateSub();
+    u32 ActNo = 0;
+    if (mpOwner != nullptr && mpOwner->isHuman()) {
+        uHuman* pHu = static_cast<uHuman*>(mpOwner);
+        if (pHu->getActMgrPtr() != nullptr) {
+            ActNo = pHu->getActMgrPtr()->getActionNo();
+        }
     }
-    if (!mpOwner->mIsHuman) {
-        return;
-    }
-    if (mpOwner->getActMgrPtr() == nullptr) {
-        return;
-    }
-    u32 ActNo = mpOwner->getActMgrPtr()->getActionNo();
-    if ((ActNo - 8192u) <= 5u) {
-        if (((46u >> ((ActNo - 8192u) & 31u)) & 1u) != 0) {
-            if (mAlreadyShot) {
-                if (mIsNeedShotClear) {
-                    if (mShotAfterEfcHnd != nullptr) {
-                        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, 1u);
-                        mShotAfterEfcHnd = nullptr;
-                    }
-                    mShotAfterEfcHnd = reqBlastOptionEffect(mPos, 1);
-                    if (mFirstEfcHnd != nullptr) {
-                        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-                        mFirstEfcHnd = nullptr;
-                    }
-                    mIsNeedShotClear = false;
-                }
-            } else {
-                if (mShotAfterEfcHnd == nullptr) {
-                    mShotAfterEfcHnd = reqBlastOptionEffect(mPos, 1);
-                }
-                if (mFirstEfcHnd != nullptr) {
-                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-                    mFirstEfcHnd = nullptr;
-                }
+    switch (ActNo) {
+        case nHuman::ACT_JOB_04_BASE_S_LV1:
+        case nHuman::ACT_JOB_04_BASE_S_LV2:
+        case nHuman::ACT_JOB_04_BASE_S_LV3:
+        case nHuman::ACT_JOB_04_BASE_AIR_S:
+            if (!mAlreadyShot) {
+                reqBlastOptionEfType(BLAST_OPTION_SHOT_AFTER);
                 mAlreadyShot = true;
                 mIsNeedShotClear = false;
+            } else if (mIsNeedShotClear) {
+                if (mShotAfterEfcHnd != nullptr) {
+                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, sEffectExt::EFC_END_TYPE_FINISH);
+                    mShotAfterEfcHnd = nullptr;
+                }
+                reqBlastOptionEfType(BLAST_OPTION_SHOT_AFTER);
+                mIsNeedShotClear = false;
             }
-        } else {
-            if (((17u >> ((ActNo - 8192u) & 31u)) & 1u) != 0) {
-                mIsNeedShotClear = true;
-            }
-        }
+            break;
+        case nHuman::ACT_JOB_04_BASE_PRE_S:
+        case nHuman::ACT_JOB_04_BASE_AIR_PRE_S:
+            mIsNeedShotClear = true;
+            break;
+        default:
+            break;
     }
-}
-
-void uShlJob04CS14::kill() {
-    this->uShlBase::kill();
-    if (mFirstEfcHnd != nullptr) {
-        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
-        mFirstEfcHnd = nullptr;
-    }
-    if (mShotAfterEfcHnd == nullptr) {
-        return;
-    }
-    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, 1u);
-    mShotAfterEfcHnd = nullptr;
-}
-
-void uShlJob04CS14::updateEfcHandle() {
-    this->uShlBase::updateEfcHandle();
-    if (mFirstEfcHnd != nullptr) {
-        if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mFirstEfcHnd)) {
-            mFirstEfcHnd->mpOwner = nullptr;
-            mFirstEfcHnd = nullptr;
-        }
-    }
-    if (mShotAfterEfcHnd == nullptr) {
-        return;
-    }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mShotAfterEfcHnd)) {
-        return;
-    }
-    mShotAfterEfcHnd->mpOwner = nullptr;
-    mShotAfterEfcHnd = nullptr;
 }
 
 void uShlJob04CS14::movePos() {
@@ -233,8 +171,60 @@ cEfcHandle* uShlJob04CS14::reqBlastOptionEffect(const MtVector3& pos, s32 no) {
     return static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mprEpv, 0, no, param, pOrigin);
 }
 
-MtObject* uShlJob04CS14::MyDTI::newInstance() const {
-    return new (16u) uShlJob04CS14;
+void uShlJob04CS14::kill() {
+    this->uShlBase::kill();
+    if (mFirstEfcHnd != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mFirstEfcHnd, 1u);
+        mFirstEfcHnd = nullptr;
+    }
+    if (mShotAfterEfcHnd == nullptr) {
+        return;
+    }
+    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mShotAfterEfcHnd, 1u);
+    mShotAfterEfcHnd = nullptr;
+}
+
+void uShlJob04CS14::updateEfcHandle() {
+    this->uShlBase::updateEfcHandle();
+    if (mFirstEfcHnd != nullptr) {
+        if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mFirstEfcHnd)) {
+            mFirstEfcHnd->mpOwner = nullptr;
+            mFirstEfcHnd = nullptr;
+        }
+    }
+    if (mShotAfterEfcHnd == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mShotAfterEfcHnd)) {
+        return;
+    }
+    mShotAfterEfcHnd->mpOwner = nullptr;
+    mShotAfterEfcHnd = nullptr;
+}
+
+const MtDTI& uShlJob04CS14::getDTI() const {
+    return uShlJob04CS14::DTI;
+}
+
+void cShlParamJob04CS14::createProperty(MtPropertyList& proplist) {
+    this->cShlParamCustomSpline::createProperty(proplist);
+}
+
+const MtDTI& cShlParamJob04CS14::getDTI() const {
+    return cShlParamJob04CS14::DTI;
+}
+
+MtDTI& cShlParamJob04CS14::getShlDTI() const {
+    return uShlJob04CS14::DTI;
+}
+
+void cShlParamJob04CS14::copy(const cShlParamBase* pParamBase) {
+    cShlParamSpline::copy(pParamBase);
+    const cShlParamJob04CS14* pParam = static_cast<const cShlParamJob04CS14*>(pParamBase);
+    for (s8 i = 0; i < 10; i++) {
+        mCustomTime[i] = pParam->mCustomTime[i];
+    }
+    mMyCustomSkillId = pParam->mMyCustomSkillId;
 }
 
 inline uShlJob04CS14::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

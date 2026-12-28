@@ -11,6 +11,7 @@
 #include "cParticleGenerator.h"
 #include "cUnit.h"
 #include "rEffectList.h"
+#include "rGrassWind.h"
 #include "sEffect.h"
 #include "sUnit.h"
 #include "uEffect.h"
@@ -21,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cParticleGeneratorForce::getDTI() const {
-    return cParticleGeneratorForce::DTI;
+inline cParticleGeneratorForce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorForce::MyDTI cParticleGeneratorForce::DTI("cParticleGeneratorForce", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorForce::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorForce;
 }
 
 void* cParticleGeneratorForce::operator new(size_t sz, u32 align) {
@@ -71,9 +76,13 @@ void cParticleGeneratorForce::applyWorldOffset(const MtVector3& Offset) {
     applyParticleWorldOffsetLoop(Offset);
 }
 
-__attribute__((weak)) void cParticleGeneratorForce::updateConst() {
-    DDON_STUB("cParticleGeneratorForce::updateConst")
-    /* stub */
+void cParticleGeneratorForce::updateConst() {
+    cParticleGenerator::updateConst();
+    if (static_cast<rEffectList::EFL_PARTICLE_FORCE_COMMON*>(mpParticleParam)->GrassWindType == rEffectList::GRASS_WIND_TYPE_DIR) {
+        for (cForceParticle* pForce = static_cast<cForceParticle*>(mpMoveTopParticle); pForce != nullptr; pForce = static_cast<cForceParticle*>(pForce->getNext())) {
+            static_cast<cParticleDirForce*>(const_cast<void*>(pForce->calcOffset(mParticleSize)))->initDir(getParticleMoveCommon(pForce)->mCurDir.normalize());
+        }
+    }
 }
 
 void cParticleGeneratorForce::update() {
@@ -147,9 +156,59 @@ void cParticleGeneratorForce::update() {
     }
 }
 
-__attribute__((weak)) bool cParticleGeneratorForce::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
-    DDON_STUB("cParticleGeneratorForce::initParticle")
-    return {};
+bool cParticleGeneratorForce::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
+    if (!cParticleGenerator::initParticle(pParticle, Param)) {
+        return false;
+    }
+    rEffectList::EFL_PARTICLE_FORCE* pForceParam = static_cast<rEffectList::EFL_PARTICLE_FORCE*>(mpParticleParam);
+    cForceParticle* pForce = static_cast<cForceParticle*>(pParticle);
+    pForce->initForce(pForceParam);
+    cUnit* pSynchroUnit = nullptr;
+    switch (pForce->getGrassWindType()) {
+    case rEffectList::GRASS_WIND_TYPE_POINT:
+        pSynchroUnit = new (16u) uSynchroGrassWindPoint(mpOwner);
+        break;
+    case rEffectList::GRASS_WIND_TYPE_DIR:
+        pSynchroUnit = new (16u) uSynchroGrassWindDirection(mpOwner);
+        break;
+    case rEffectList::GRASS_WIND_TYPE_LINE:
+        pSynchroUnit = new (16u) uSynchroGrassWindLine(mpOwner);
+        break;
+    }
+    if (pSynchroUnit == nullptr) {
+        return false;
+    }
+    uGrassWind* pGrassWind = static_cast<uGrassWind*>(pSynchroUnit);
+    if ((mpOwner->getStatus() & uBaseEffect::STATUS_EVENT) != 0) {
+        sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectForceEventMoveLine(), pSynchroUnit, mpOwner);
+    } else {
+        sUnit::getInstance()->addBottom(sEffect::getInstance()->getEffectForceMoveLine(), pSynchroUnit, mpOwner);
+    }
+    pGrassWind->setResource(static_cast<rGrassWind*>(mpResourceInfo->getForce()));
+    pParticle->setSynchroUnit(pSynchroUnit);
+    switch (pForce->getGrassWindType()) {
+    case rEffectList::GRASS_WIND_TYPE_DIR: {
+        rEffectList::EFL_PARTICLE_DIR_FORCE* pDirForceParam = static_cast<rEffectList::EFL_PARTICLE_DIR_FORCE*>(static_cast<rEffectList::EFL_PARTICLE_FORCE_COMMON*>(pForceParam));
+        cParticleDirForce* pDirForce = static_cast<cParticleDirForce*>(const_cast<void*>(pParticle->calcOffset(mParticleSize)));
+        MtVector3 rot, rotAdd;
+        initParticleRot(pParticle, rot, rotAdd, pDirForceParam->Rot, pDirForceParam->RotAdd, pDirForceParam->KeyframeRotParamOffset);
+        pDirForce->initRot(rot, rotAdd);
+        pDirForce->initDir(getParticleMoveCommon(pParticle)->mCurDir.normalize());
+        break;
+    }
+    case rEffectList::GRASS_WIND_TYPE_LINE: {
+        u32 ofsNum = pForce->getGrassDelayOfsNum();
+        MtVector3* pOfsArray = static_cast<MtVector3*>(const_cast<void*>(pParticle->calcOffset(mParticleSize)));
+        MtVector3* pPosArray = pOfsArray + ofsNum * 2;
+        MtVector3 pos = pParticle->getCurPos();
+        for (u32 ctr = 0; ctr < ofsNum; ctr++) {
+            pOfsArray[ctr] = pOfsArray[ofsNum + ctr] = MtVector3::Zero;
+            pPosArray[ctr] = pos;
+        }
+        break;
+    }
+    }
+    return pParticle->isEnable();
 }
 
 bool cParticleGeneratorForce::moveParticleLoop() {
@@ -214,11 +273,7 @@ bool cParticleGeneratorForce::moveParticleForce(cParticle* pParticle) {
     return true;
 }
 
-inline cParticleGeneratorForce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorForce::MyDTI cParticleGeneratorForce::DTI("cParticleGeneratorForce", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorForce::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorForce;
+const MtDTI& cParticleGeneratorForce::getDTI() const {
+    return cParticleGeneratorForce::DTI;
 }
 

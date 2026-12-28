@@ -134,6 +134,11 @@ inline cQuestMemoryPool::cQuestMemoryCore::cQuestMemoryCore() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+template <typename _ManagedClass>
+inline _ManagedClass* cQuestMemoryPool::cQuestMemoryBlock<_ManagedClass>::getManagedClass() {
+    return &mManagedClass;
+}
+
 inline cQuestMemoryPool::cQuestMemoryCore& cQuestMemoryPool::cQuestMemoryCore::setUsed(bool isUsed) {
     mIsUsed = isUsed;
     return *this;

@@ -590,11 +590,42 @@ inline uGUIJobMaster::cListHeaderInfo::cListHeaderInfo() : uGUIBase::cScrollList
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIJobMaster::isEnableJob(u32 job_id) {
+    return (mEnableJobBit & (1 << job_id)) != 0;
+}
+
 inline bool uGUIJobMaster::isRequest(u32 flag) {
     return (mRequestFlag & (1 << flag)) != 0;
 }
 
+inline void uGUIJobMaster::setFlowFromTab(bool isInit) {
+    switch (mpTabCtrl != nullptr ? mpTabCtrl->getCurrentPos() : TAB_SKILL) {
+    case TAB_SKILL:
+        setFlowId(FLOW_SKILL, isInit);
+        break;
+    case TAB_ABILITY:
+        setFlowId(FLOW_ABILITY, isInit);
+        break;
+    case TAB_JOB:
+        setFlowId(FLOW_JOB, isInit);
+        break;
+    }
+}
+
+inline MtAllocator* uGUIJobMaster::cListInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIJobMaster::cListInfo::DTI);
+}
+
+inline MtAllocator* uGUIJobMaster::cOrder::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIJobMaster::cOrder::DTI);
+}
+
 inline uGUIJobMaster::stInfo::stInfo() : mpInstNull(nullptr), mpInstAnimHeader(nullptr), mpObjMsgJobName(nullptr), mpObjMsgJobCaption(nullptr), mpObjMsgSkillName(nullptr), mpObjMsgSkillLvVal(nullptr), mpObjMsgSkillLvUnit(nullptr), mpObjMsgSkillLvMax(nullptr), mpObjMsgSkillCaption(nullptr), mpObjMsgHeader(nullptr), mpObjMsgComplete(nullptr), mpObjMsgEmpty(nullptr), mpObjTexHeaderIcon(nullptr), mpObjTexStamp(nullptr) {
+}
+
+inline uGUIJobMaster::stProgress::stProgress() : mTargetID(0), mTargetRank(0), mTargetNum(0), mCurrentNum(0), mConditionType(0) {
 }
 
 inline uGUIJobMaster::stTask::stTask() : mpInstAnim(nullptr), mpObjMsgExp(nullptr), mpObjMsgNowNum(nullptr), mpObjMsgSlash(nullptr), mpObjMsgMaxNum(nullptr), mpObjTexCheck(nullptr) {

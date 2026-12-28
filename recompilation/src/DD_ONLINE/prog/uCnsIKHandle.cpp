@@ -14,8 +14,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCnsIKHandle::getDTI() const {
-    return uCnsIKHandle::DTI;
+inline uCnsIKHandle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsIKHandle::MyDTI uCnsIKHandle::DTI("uCnsIKHandle", &::uConstraint::DTI, 168ul, 0u, 0u);
+
+MtObject* uCnsIKHandle::MyDTI::newInstance() const {
+    return new (16u) uCnsIKHandle;
 }
 
 void* uCnsIKHandle::operator new(size_t sz, u32 align) {
@@ -28,24 +32,30 @@ uCnsIKHandle::uCnsIKHandle() : mJoint(0), mpIKHandle(nullptr), mpIKCtrl(nullptr)
 uCnsIKHandle::~uCnsIKHandle() {
 }
 
-void uCnsIKHandle::setResource(cResource* pRes) {
+void uCnsIKHandle::createProperty(MtPropertyList& s) {
+    this->uConstraint::createProperty(s);
 }
 
-cResource* uCnsIKHandle::getResource() {
-    return nullptr;
+MtUI* uCnsIKHandle::createUI(MtProperty& prop) {
+    return this->uConstraint::createUI(prop);
 }
 
-__attribute__((weak)) void uCnsIKHandle::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsIKHandle::adjust")
-    /* stub */
-}
-
-void uCnsIKHandle::remove() {
-    removeConstraint();
+void uCnsIKHandle::set(uModel* pModel, u32 JntNo, u32 Pri) {
+    setModel(pModel);
+    setPri(Pri);
+    mJoint = JntNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
 void uCnsIKHandle::update() {
     setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+void uCnsIKHandle::remove() {
+    removeConstraint();
 }
 
 void uCnsIKHandle::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
@@ -59,32 +69,22 @@ void uCnsIKHandle::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
-void uCnsIKHandle::createProperty(MtPropertyList& s) {
-    this->uConstraint::createProperty(s);
-}
-
-MtUI* uCnsIKHandle::createUI(MtProperty& prop) {
-    return this->uConstraint::createUI(prop);
+__attribute__((weak)) void uCnsIKHandle::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    DDON_STUB("uCnsIKHandle::adjust")
+    /* stub */
 }
 
 void uCnsIKHandle::draw(cDraw* pDraw) {
 }
 
-void uCnsIKHandle::set(uModel* pModel, u32 JntNo, u32 Pri) {
-    setModel(pModel);
-    setPri(Pri);
-    mJoint = JntNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
+void uCnsIKHandle::setResource(cResource* pRes) {
 }
 
-inline uCnsIKHandle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+cResource* uCnsIKHandle::getResource() {
+    return nullptr;
+}
 
-uCnsIKHandle::MyDTI uCnsIKHandle::DTI("uCnsIKHandle", &::uConstraint::DTI, 168ul, 0u, 0u);
-
-MtObject* uCnsIKHandle::MyDTI::newInstance() const {
-    return new (16u) uCnsIKHandle;
+const MtDTI& uCnsIKHandle::getDTI() const {
+    return uCnsIKHandle::DTI;
 }
 

@@ -59,6 +59,7 @@ class cpJob07;
 class cpJob10;
 class cpOmBaseEx;
 class cpOmMelgoda;
+class cpOmShip;
 class cpPartnerPawn;
 class cpReturnTerritory;
 class cpSlave;
@@ -72,6 +73,7 @@ namespace nSessionManager { class cNetSessionManager; }
 struct pthread;
 class sAI;
 class sAIPawnSys;
+class sAIPawnTalkMgr;
 class sApp;
 class sBenchmark;
 class sCapture;
@@ -80,6 +82,7 @@ class sCollision;
 class sContextManager;
 class sCraftManager;
 class sDDOMain;
+class sDialogBase;
 class sEffect;
 class sEffectExt;
 class sEventManager;
@@ -101,6 +104,7 @@ class sVibration;
 class sWeatherManager;
 class uAnimal;
 class uCameraBase;
+class uCharacterEdit;
 class uCharacterSelect;
 class uControl;
 class uEffect2DExt;
@@ -109,6 +113,7 @@ class uEm011400;
 class uEm015720;
 class uGUI;
 class uGUIChat;
+class uGUICraft;
 class uGUIPawnExpeditionResult;
 class uGUIPopBuffBonus;
 class uGUIQueueAnnounceCaution;
@@ -198,6 +203,7 @@ class sMain : public cSystem
     friend class cpJob10;
     friend class cpOmBaseEx;
     friend class cpOmMelgoda;
+    friend class cpOmShip;
     friend class cpPartnerPawn;
     friend class cpReturnTerritory;
     friend class cpSlave;
@@ -211,6 +217,7 @@ class sMain : public cSystem
     friend class nSessionManager::cNetSessionManager;
     friend class sAI;
     friend class sAIPawnSys;
+    friend class sAIPawnTalkMgr;
     friend class sApp;
     friend class sBenchmark;
     friend class sCapture;
@@ -219,6 +226,7 @@ class sMain : public cSystem
     friend class sContextManager;
     friend class sCraftManager;
     friend class sDDOMain;
+    friend class sDialogBase;
     friend class sEffect;
     friend class sEffectExt;
     friend class sEventManager;
@@ -240,6 +248,7 @@ class sMain : public cSystem
     friend class sWeatherManager;
     friend class uAnimal;
     friend class uCameraBase;
+    friend class uCharacterEdit;
     friend class uCharacterSelect;
     friend class uControl;
     friend class uEffect2DExt;
@@ -248,6 +257,7 @@ class sMain : public cSystem
     friend class uEm015720;
     friend class uGUI;
     friend class uGUIChat;
+    friend class uGUICraft;
     friend class uGUIPawnExpeditionResult;
     friend class uGUIPopBuffBonus;
     friend class uGUIQueueAnnounceCaution;
@@ -568,6 +578,15 @@ inline void sMain::addJob(MtObject* pthis, MT_MFUNC pfunc) {
     t0.pfunc = pfunc;
 }
 
+inline void sMain::addJob(MtObject* pthis, MT_MFUNC32 pfunc, u32 param) {
+    // unproven
+    JOB_WORK_PARAM* pjob = &reinterpret_cast<JOB_WORK_PARAM*>(mJob)[mJobNum++];
+    pjob->pobject = pthis;
+    pjob->pfunc32 = pfunc;
+    pjob->param32 = param;
+    pjob->functype = JOB_FUNCTYPE_32;
+}
+
 inline void sMain::addJob(MtObject* pthis, MT_MFUNC64 pfunc, u64 param) {
     // unproven
     JOB_WORK_PARAM* pjob = &reinterpret_cast<JOB_WORK_PARAM*>(mJob)[mJobNum++];
@@ -575,6 +594,15 @@ inline void sMain::addJob(MtObject* pthis, MT_MFUNC64 pfunc, u64 param) {
     pjob->pfunc64 = pfunc;
     pjob->param64 = param;
     pjob->functype = 2;
+}
+
+inline void sMain::addJob(MtObject* pthis, MT_MFUNC64X2 pfunc, u64 param) {
+    // unproven
+    JOB_WORK_PARAM* pwk = &reinterpret_cast<JOB_WORK_PARAM*>(mJob)[mJobNum++];
+    pwk->pobject = pthis;
+    pwk->pfunc64x2 = pfunc;
+    pwk->param64 = param;
+    pwk->functype = JOB_FUNCTYPE_64X2;
 }
 
 inline void sMain::blockJob(JOBHANDLE jobhandle) {

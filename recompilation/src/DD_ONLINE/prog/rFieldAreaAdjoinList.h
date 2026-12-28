@@ -176,6 +176,22 @@ inline void* rFieldAreaAdjoinList::cAdjoinInfo::cVector3::operator new(size_t sz
 #include "../../MT/MtDataReader.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void rFieldAreaAdjoinList::destruct() {
+    if (mpArray != nullptr) {
+        for (u32 i = 0; i < mArrayNum; i++) {
+            mpArray[i].~cAdjoinInfo();
+        }
+        getAllocator()->memFree(mpArray);
+        mpArray = nullptr;
+        mArrayNum = 0;
+    }
+}
+
+inline MtAllocator* rFieldAreaAdjoinList::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rFieldAreaAdjoinList::DTI);
+}
+
 inline void rFieldAreaAdjoinList::cAdjoinInfo::cVector3::load(MtDataReader& r) {
     mPos = r.readV3();
     mQuestId = r.readU32();

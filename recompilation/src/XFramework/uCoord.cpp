@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCoord::getDTI() const {
-    return uCoord::DTI;
+inline uCoord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCoord::MyDTI uCoord::DTI("uCoord", &::cUnit::DTI, 272ul, 0u, 1u);
+
+MtObject* uCoord::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 uCoord::uCoord() {
@@ -29,8 +33,8 @@ uCoord::uCoord() {
 uCoord::~uCoord() {
 }
 
-bool uCoord::getBoundary(MtSphere* pdst) {
-    return false;
+MtUI* uCoord::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
 }
 
 void uCoord::createProperty(MtPropertyList& s) {
@@ -43,39 +47,6 @@ void uCoord::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mOrder", reinterpret_cast<MT_MFUNC>(&::uCoord::getOrder), reinterpret_cast<MT_MFUNC>(&::uCoord::setOrder), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
-}
-
-MtUI* uCoord::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
-void uCoord::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mWmat.m[3] += MtVector4(offset, 0.0f);
-    if (mpParent == nullptr) {
-        mPos += offset;
-    }
-}
-
-void uCoord::setParent(uCoord* pparent, s32 parent_no) {
-    mpParent = pparent;
-    mParentNo = parent_no;
-}
-
-static auto ddon_emit_0x01b659d0 __attribute__((used)) = &uCoord::getParent;
-
-__attribute__((weak)) void uCoord::setAngle(const MtVector3& agl) {
-    DDON_STUB("uCoord::setAngle")
-    /* stub */
-}
-
-void uCoord::setAngleZXY(const MtVector4& v) {
-    setAngle(MtVector3(v));
-}
-
-void uCoord::setAngle(f32 a) {
-    MtVector3 agl = getAngle();
-    agl.y = a;
-    setAngle(agl);
 }
 
 MtVector3 uCoord::getAngle() const {
@@ -96,6 +67,48 @@ MtVector3 uCoord::getAngle() const {
             return mat.eulerAngleZYX();
     }
     return MtVector3::Zero;
+}
+
+static auto ddon_emit_0x01b5e600 __attribute__((used)) = &uCoord::getParentFlags;
+
+static auto ddon_emit_0x01b5e610 __attribute__((used)) = &uCoord::setParentFlags;
+
+static auto ddon_emit_0x01b5e620 __attribute__((used)) = &uCoord::getOrder;
+
+static auto ddon_emit_0x01b5e630 __attribute__((used)) = &uCoord::setOrder;
+
+void uCoord::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mWmat.m[3] += MtVector4(offset, 0.0f);
+    if (mpParent == nullptr) {
+        mPos += offset;
+    }
+}
+
+void uCoord::setAngle(const MtVector3& agl) {
+    MtMatrix mat;
+    switch (mOrder) {
+    case ORDER_XYZ: mat.setRotateXYZ(agl); break;
+    case ORDER_XZY: mat.setRotateXZY(agl); break;
+    case ORDER_YXZ: mat.setRotateYXZ(agl); break;
+    case ORDER_YZX: mat.setRotateYZX(agl); break;
+    case ORDER_ZXY: mat.setRotateZXY(agl); break;
+    case ORDER_ZYX: mat.setRotateZYX(agl); break;
+    default: mat = MtMatrix::Identity; break;
+    }
+    mQuat.setRotationMatrix(mat);
+    if (mQuat.w < 0.0f) {
+        mQuat = -mQuat;
+    }
+}
+
+void uCoord::setAngle(f32 a) {
+    MtVector3 agl = getAngle();
+    agl.y = a;
+    setAngle(agl);
+}
+
+bool uCoord::getBoundary(MtSphere* pdst) {
+    return false;
 }
 
 void uCoord::updateLocalMatrix() {
@@ -140,19 +153,14 @@ void uCoord::updateWorldMatrix() {
     mWmat.m[2] *= mScale.z;
 }
 
-static auto ddon_emit_0x01b5e630 __attribute__((used)) = &uCoord::setOrder;
-
-static auto ddon_emit_0x01b5e620 __attribute__((used)) = &uCoord::getOrder;
-
-static auto ddon_emit_0x01b5e610 __attribute__((used)) = &uCoord::setParentFlags;
-
-static auto ddon_emit_0x01b5e600 __attribute__((used)) = &uCoord::getParentFlags;
-
-inline uCoord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCoord::MyDTI uCoord::DTI("uCoord", &::cUnit::DTI, 272ul, 0u, 1u);
-
-MtObject* uCoord::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& uCoord::getDTI() const {
+    return uCoord::DTI;
 }
+
+void uCoord::setParent(uCoord* pparent, s32 parent_no) {
+    mpParent = pparent;
+    mParentNo = parent_no;
+}
+
+static auto ddon_emit_0x01b659d0 __attribute__((used)) = &uCoord::getParent;
 

@@ -23,13 +23,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmActFsmWait::getDTI() const {
-    return cEmActFsmWait::DTI;
+inline cEmActFsmWait::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmActFsmWait::MyDTI cEmActFsmWait::DTI("cEmActFsmWait", &::cEmActNormalBase::DTI, 80ul, 0u, 0u);
+
+MtObject* cEmActFsmWait::MyDTI::newInstance() const {
+    return new (16u) cEmActFsmWait;
 }
 
-__attribute__((weak)) void cEmActFsmWait::init() {
-    DDON_STUB("cEmActFsmWait::init")
-    /* stub */
+void cEmActFsmWait::init() {
+    cEmActNormalBase::init();
+    if (mpParam != nullptr) {
+        setMotion(mpParam->getMotNo0(), true, mpParam->getUParam2(), mpParam->getFParam2(), mpParam->getFParam0(), mpParam->getFParam3());
+    }
+    cpComponent* pRootCp = mpModel->getRootComponent();
+    if (pRootCp != nullptr) {
+        cpFsmCtrl* pFsmCtl = static_cast<cpFsmCtrl*>(pRootCp->find(cpFsmCtrl::DTI, true, true));
+        if (pFsmCtl != nullptr) {
+            if (pFsmCtl->isSetVelocity()) {
+                mpModel->mVelocity = pFsmCtl->getVelocity();
+                mpModel->mAcceleration = pFsmCtl->getAcceleration();
+                mpModel->getScrCollisionPtr()->setEnableFall(!pFsmCtl->isEnableNoFall());
+            }
+        }
+    }
 }
 
 void cEmActFsmWait::move() {
@@ -93,11 +110,7 @@ void cEmActFsmWait::final() {
     this->cEmActNormalBase::final();
 }
 
-inline cEmActFsmWait::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEmActFsmWait::MyDTI cEmActFsmWait::DTI("cEmActFsmWait", &::cEmActNormalBase::DTI, 80ul, 0u, 0u);
-
-MtObject* cEmActFsmWait::MyDTI::newInstance() const {
-    return new (16u) cEmActFsmWait;
+const MtDTI& cEmActFsmWait::getDTI() const {
+    return cEmActFsmWait::DTI;
 }
 

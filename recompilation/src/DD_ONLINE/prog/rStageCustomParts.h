@@ -345,6 +345,14 @@ inline MT_CTSTR rStageCustomParts::Filter::getFilterName() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 rStageCustomParts::getDelta() const {
+    return mParam.mDelta;
+}
+
+inline rStageCustomParts::Param* rStageCustomParts::getParam() {
+    return &mParam;
+}
+
 inline void* rStageCustomParts::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rStageCustomParts::DTI)->memAlloc(sz, align, ::rStageCustomParts::DTI.::MtDTI::getID());
 }

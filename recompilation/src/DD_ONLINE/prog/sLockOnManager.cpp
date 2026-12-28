@@ -34,8 +34,14 @@
 using u32 = unsigned int;
 u32 convTargetCategory(u32 myCategory);
 
-const MtDTI& sLockOnManager::getDTI() const {
-    return sLockOnManager::DTI;
+inline sLockOnManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sLockOnManager::MyDTI sLockOnManager::DTI("sLockOnManager", &::cSystem::DTI, 80ul, 0u, 0u);
+
+sLockOnManager* sLockOnManager::mpInstance;
+
+MtObject* sLockOnManager::MyDTI::newInstance() const {
+    return new (16u) sLockOnManager;
 }
 
 void* sLockOnManager::operator new(size_t sz, u32 align) {
@@ -66,91 +72,174 @@ void sLockOnManager::reset() {
     mTargetArray.mBufsiz = 0;
 }
 
-__attribute__((weak)) void sLockOnManager::sync() {
-    DDON_STUB("sLockOnManager::sync")
-    /* stub */
+void sLockOnManager::sync() {
+    mTargetArray.clear(true);
+    callbackRegisterLockOnTarget();
+}
+
+void sLockOnManager::registerLockOn(cpLockOn* pLockOn) {
+    lock();
+    callbackRegisterLockOnTarget.cDelegateCore<void, void (MtObject::*)()>::add(static_cast<MtObject*>(pLockOn), &cpLockOn::callbackRegisterLockOnTarget, "");
+    unlock();
+}
+
+void sLockOnManager::unregisterLockOn(cpLockOn* pLockOn) {
+    lock();
+    callbackRegisterLockOnTarget.remove(pLockOn, &cpLockOn::callbackRegisterLockOnTarget);
+    unlock();
+}
+
+cpLockOn::cLockOnTarget* sLockOnManager::searchLockOnTarget(uDDOModel* pModel, cpLockOn::FIND_MODE mode, f32 dist, f32 range, s32 category, f32 height, uDDOModel* pTagOnly) {
+    if (category == 0) {
+        category = convTargetCategory(pModel->getGpCategory());
+    }
+    lock();
+    f32 angY;
+    MtVector3 OrgPos = pModel->getWorldPos();
+    bool CheckLever = false;
+    if (pModel->getInputPtr() != nullptr) {
+        if (pModel->getInputPtr()->mMoveInfo.type != 0) {
+            angY = pModel->getInputPtr()->mMoveInfo.angle;
+            CheckLever = true;
+        } else {
+            angY = pModel->getAngle().y;
+        }
+    } else {
+        angY = pModel->getAngle().y;
+    }
+    f32 lineDist = dist;
+    f32 distSq = dist * dist;
+    cpLockOn::cLockOnTarget* pLockOnTarget = nullptr;
+    for (u32 i = 0; i < mTargetArray.length(); i++) {
+        cpLockOn::cLockOnTarget* pTmpTgt = mTargetArray[i];
+        if (pTmpTgt != nullptr) {
+            MtVector3 v;
+            if (!pTmpTgt->isActive()) {
+                continue;
+            }
+            if (!(pTmpTgt->getCategory() & category)) {
+                continue;
+            }
+            if (pTagOnly != nullptr && pTmpTgt->mpOwner != pTagOnly) {
+                continue;
+            }
+            MtVector3 tagPos = pTmpTgt->mPos;
+            MtVector3 myPos = OrgPos;
+            tagPos.y = myPos.y = 0.0f;
+            if ((tagPos - myPos).lengthSq() > distSq) {
+                continue;
+            }
+            if (height > 0.0f) {
+                f32 sabunY = fabsf(tagPos.y - OrgPos.y);
+                if (sabunY > height) {
+                    continue;
+                }
+            }
+            if (range >= 0.0f) {
+                f32 ang = nDDOMath::getTargetRadianY(pTmpTgt->mPos, pModel->getWorldPos());
+                if (fabs(nDDOMath::getRadianDifference(ang, angY)) > range) {
+                    continue;
+                }
+            }
+            switch (mode) {
+            case cpLockOn::MODE_DEFAULT:
+                if (CheckLever) {
+                    f32 line = calcLineLength(OrgPos, angY, pTmpTgt->mPos);
+                    if (lineDist > line) {
+                        lineDist = line;
+                        pLockOnTarget = pTmpTgt;
+                    }
+                } else {
+                    v = pTmpTgt->mPos - OrgPos;
+                    if (distSq > v.lengthSq()) {
+                        distSq = v.lengthSq();
+                        pLockOnTarget = pTmpTgt;
+                    }
+                }
+                break;
+            case cpLockOn::MODE_NEAREST:
+                v = pTmpTgt->mPos - OrgPos;
+                if (distSq > v.lengthSq()) {
+                    distSq = v.lengthSq();
+                    pLockOnTarget = pTmpTgt;
+                }
+                break;
+            }
+        }
+    }
+    unlock();
+    return pLockOnTarget;
+}
+
+f32 sLockOnManager::calcLineLength(const MtVector3& BasePos, f32 AngleY, const MtVector3& TargetPos) {
+    MtMatrix mat;
+    MtVector3 vec0;
+    MtVector3 vec1;
+    MtVector3 vec2;
+    f32 dist;
+    mat.setRotateY(AngleY);
+    vec0 = MtVector3(0.0f, 0.0f, 1.0f);
+    vec0 = vec0.transformCoord(mat);
+    vec1 = TargetPos - BasePos;
+    if (vec1.lengthSq() > 0.01f) {
+        vec1.setLength(1.0f);
+        vec2 = vec1.outerProduct(vec0);
+        dist = vec2.length();
+    } else {
+        dist = 100000.0f;
+    }
+    return dist;
+}
+
+cpLockOn::cLockOnTarget* sLockOnManager::getLockOnTarget(uDDOModel* pTargetModel) {
+    MtObject* v2_3;
+    if (pTargetModel != nullptr) {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+        u32 v0_0 = mTargetArray.mLength;
+        if (v0_0 == 0) {
+            v2_3 = nullptr;
+        } else {
+            MtObject* * v0_2 = mTargetArray.getBuffer();
+            for (unsigned int i0_1 = 0;;) {
+                cpLockOn::cLockOnTarget* pLockOnTarget = static_cast<cpLockOn::cLockOnTarget*>(v0_2[static_cast<int>(i0_1)]);
+                if (pLockOnTarget != nullptr) {
+                    if (pTargetModel == pLockOnTarget->mpOwner) {
+                        v2_3 = pLockOnTarget;
+                        break;
+                    }
+                }
+                if ((i0_1 + 1u) < v0_0) {
+                    i0_1 += 1u;
+                } else {
+                    v2_3 = nullptr;
+                    break;
+                }
+            }
+        }
+    } else {
+        return nullptr;
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    return static_cast<cpLockOn::cLockOnTarget*>(v2_3);
+}
+
+void sLockOnManager::add(cpLockOn::cLockOnTarget* pLockOnTarget) {
+    lock();
+    mTargetArray.add(pLockOnTarget);
+    unlock();
 }
 
 void sLockOnManager::createProperty(MtPropertyList& s) {
     this->cSystem::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mTargetArray", static_cast<MtObject*>(&mTargetArray), 0u, 0u);
-}
-
-void sLockOnManager::add(cpLockOn::cLockOnTarget* pLockOnTarget) {
-    // Approximate from the ELF
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-        }
-        u32 t0 = mTargetArray.mLength;
-        u32 t1 = mTargetArray.mBufsiz;
-        if (t0 < t1) {
-            mTargetArray.mLength = t0 + 1u;
-            mTargetArray.mpArray[t0] = static_cast<MtObject*>(pLockOnTarget);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        } else {
-            void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-            memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
-            memcpy(t2, static_cast<const void*>(mTargetArray.mpArray), static_cast<size_t>(mTargetArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mTargetArray.mpArray));
-            mTargetArray.mpArray = static_cast<MtObject* *>(t2);
-            mTargetArray.mBufsiz = t1 + 32u;
-            u32 t3 = mTargetArray.mLength;
-            mTargetArray.mLength = t3 + 1u;
-            mTargetArray.mpArray[t3] = static_cast<MtObject*>(pLockOnTarget);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        }
-    } else {
-        u32 t0 = mTargetArray.mLength;
-        u32 t1 = mTargetArray.mBufsiz;
-        if (t0 < t1) {
-            mTargetArray.mLength = t0 + 1u;
-            mTargetArray.mpArray[t0] = static_cast<MtObject*>(pLockOnTarget);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        } else {
-            void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-            memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
-            memcpy(t2, static_cast<const void*>(mTargetArray.mpArray), static_cast<size_t>(mTargetArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mTargetArray.mpArray));
-            mTargetArray.mpArray = static_cast<MtObject* *>(t2);
-            mTargetArray.mBufsiz = t1 + 32u;
-            u32 t3 = mTargetArray.mLength;
-            mTargetArray.mLength = t3 + 1u;
-            mTargetArray.mpArray[t3] = static_cast<MtObject*>(pLockOnTarget);
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void sLockOnManager::registerLockOn(cpLockOn* pLockOn) {
-    DDON_STUB("sLockOnManager::registerLockOn")
-    /* stub */
-}
-
-__attribute__((weak)) void sLockOnManager::unregisterLockOn(cpLockOn* pLockOn) {
-    DDON_STUB("sLockOnManager::unregisterLockOn")
-    /* stub */
-}
-
-__attribute__((weak)) cpLockOn::cLockOnTarget* sLockOnManager::searchLockOnTarget(uDDOModel* pModel, cpLockOn::FIND_MODE mode, f32 dist, f32 range, s32 category, f32 height, uDDOModel* pTagOnly) {
-    DDON_STUB("sLockOnManager::searchLockOnTarget")
-    return nullptr;
 }
 
 const cpLockOn::cLockOnTarget* sLockOnManager::getShootTarget(uDDOModel* pMdl, const MtVector3& shootVec, const MtVector3& shootPos, f32 dist, f32 range, const uDDOModel* pCantLockTarget, MtTypedStorageArray<cpLockOn::cLockOnTarget, 16>* pAr, s32 category) {
@@ -223,46 +312,6 @@ const cpLockOn::cLockOnTarget* sLockOnManager::getShootTarget(uDDOModel* pMdl, c
         }
     }
     return rslt;
-}
-
-cpLockOn::cLockOnTarget* sLockOnManager::getLockOnTarget(uDDOModel* pTargetModel) {
-    MtObject* v2_3;
-    if (pTargetModel != nullptr) {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-            }
-        }
-        u32 v0_0 = mTargetArray.mLength;
-        if (v0_0 == 0) {
-            v2_3 = nullptr;
-        } else {
-            MtObject* * v0_2 = mTargetArray.getBuffer();
-            for (unsigned int i0_1 = 0;;) {
-                cpLockOn::cLockOnTarget* pLockOnTarget = static_cast<cpLockOn::cLockOnTarget*>(v0_2[static_cast<int>(i0_1)]);
-                if (pLockOnTarget != nullptr) {
-                    if (pTargetModel == pLockOnTarget->mpOwner) {
-                        v2_3 = pLockOnTarget;
-                        break;
-                    }
-                }
-                if ((i0_1 + 1u) < v0_0) {
-                    i0_1 += 1u;
-                } else {
-                    v2_3 = nullptr;
-                    break;
-                }
-            }
-        }
-    } else {
-        return nullptr;
-    }
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-            abort();
-        }
-    }
-    return static_cast<cpLockOn::cLockOnTarget*>(v2_3);
 }
 
 cpLockOn::cLockOnTarget* sLockOnManager::getMagicTarget(uDDOModel* pMdl, const MtVector3& shootVec, const MtVector3& shootPos, f32 dist, f32 range, const uDDOModel* pCantLockTarget, MtTypedStorageArray<cpLockOn::cLockOnTarget, 32>* pAr, s32 category) {
@@ -363,33 +412,7 @@ bool sLockOnManager::getAllLockOnTarget(uDDOModel* pTargetModel, MtTypedArray<cp
     return found;
 }
 
-f32 sLockOnManager::calcLineLength(const MtVector3& BasePos, f32 AngleY, const MtVector3& TargetPos) {
-    MtMatrix mat;
-    MtVector3 vec0;
-    MtVector3 vec1;
-    MtVector3 vec2;
-    f32 dist;
-    mat.setRotateY(AngleY);
-    vec0 = MtVector3(0.0f, 0.0f, 1.0f);
-    vec0 = vec0.transformCoord(mat);
-    vec1 = TargetPos - BasePos;
-    if (vec1.lengthSq() > 0.01f) {
-        vec1.setLength(1.0f);
-        vec2 = vec1.outerProduct(vec0);
-        dist = vec2.length();
-    } else {
-        dist = 100000.0f;
-    }
-    return dist;
-}
-
-inline sLockOnManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sLockOnManager::MyDTI sLockOnManager::DTI("sLockOnManager", &::cSystem::DTI, 80ul, 0u, 0u);
-
-sLockOnManager* sLockOnManager::mpInstance;
-
-MtObject* sLockOnManager::MyDTI::newInstance() const {
-    return new (16u) sLockOnManager;
+const MtDTI& sLockOnManager::getDTI() const {
+    return sLockOnManager::DTI;
 }
 

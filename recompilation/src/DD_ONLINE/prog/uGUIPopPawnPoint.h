@@ -255,12 +255,44 @@ inline void uGUIPopPawnPoint::setPawnId(u32 id) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIPopPawnPoint::checkAdjustPointSet(uGUIPopPawnPoint::stPointSet& set) {
+    if (set.mOld != set.mNow) {
+        set.mOld = set.mNow;
+        return true;
+    }
+    return false;
+}
+
 inline MtAllocator* uGUIPopPawnPoint::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIPopPawnPoint::DTI);
 }
 
 inline void* uGUIPopPawnPoint::operator new(size_t sz, u32 align) {
     return uGUIPopPawnPoint::getAllocator()->memAlloc(sz, align, uGUIPopPawnPoint::DTI.getID());
+}
+
+inline void uGUIPopPawnPoint::setProc(uGUIPopPawnPoint::PR proc) {
+    // unproven
+    if (mProc != proc) {
+        mProc = proc;
+        if (mpVCtrl != nullptr) {
+            mpVCtrl->clrCtrlF(16);
+        }
+    }
+}
+
+inline void uGUIPopPawnPoint::updateNumBox() {
+    u32 i = 1;
+    if (mReference.mNumBox[i].getMode() == uGUIBase::cReferenceUINumBox::MODE_EDIT && !mReference.mNumBox[i].isFocus()) {
+        mReference.mNumBox[i].setMode(uGUIBase::cReferenceUINumBox::MODE_DEFAULT);
+    } else if (mReference.mNumBox[i].getMode() == uGUIBase::cReferenceUINumBox::MODE_DEFAULT && mProc == PR_EDIT_JOBPOINT) {
+        setProc(PR_EDIT);
+    }
+    const uGUIBase::cReferenceUINumBox::MODE numbox_mode = mReference.mNumBox[i].getMode();
+    if (numbox_mode != mReference.mNumBox[i].getModeOld() && numbox_mode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
+        setProc(PR_EDIT);
+    }
+    mReference.mNumBox[i].update();
 }
 
 inline uGUIPopPawnPoint::stPointSet::stPointSet() : mNow(0u), mOld(0u) {

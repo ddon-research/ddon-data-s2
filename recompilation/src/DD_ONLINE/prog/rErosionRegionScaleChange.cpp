@@ -11,26 +11,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cErosionRegionScaleChange::getDTI() const {
-    return cErosionRegionScaleChange::DTI;
-}
-
 inline cErosionRegionScaleChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cErosionRegionScaleChange::MyDTI cErosionRegionScaleChange::DTI("cErosionRegionScaleChange", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rErosionRegionScaleChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rErosionRegionScaleChange::MyDTI rErosionRegionScaleChange::DTI("rErosionRegionScaleChange", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cErosionRegionScaleChange::MyDTI::newInstance() const {
     return new (16u) cErosionRegionScaleChange;
 }
 
-const MtDTI& rErosionRegionScaleChange::getDTI() const {
-    return rErosionRegionScaleChange::DTI;
+MtObject* rErosionRegionScaleChange::MyDTI::newInstance() const {
+    return new (16u) rErosionRegionScaleChange;
 }
 
 bool rErosionRegionScaleChange::loadData(MtDataReader& r, cErosionRegionScaleChange* pData) {
     pData->mInitScale = r.readV3();
     nDDOIO::readData(r, pData->mChangeFrame);
     return true;
+}
+
+const MtDTI& rErosionRegionScaleChange::getDTI() const {
+    return rErosionRegionScaleChange::DTI;
 }
 
 MT_CTSTR rErosionRegionScaleChange::getExt() const {
@@ -41,12 +45,8 @@ u32 rErosionRegionScaleChange::getDataVersion() const {
     return 1;
 }
 
-inline rErosionRegionScaleChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rErosionRegionScaleChange::MyDTI rErosionRegionScaleChange::DTI("rErosionRegionScaleChange", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rErosionRegionScaleChange::MyDTI::newInstance() const {
-    return new (16u) rErosionRegionScaleChange;
+const MtDTI& cErosionRegionScaleChange::getDTI() const {
+    return cErosionRegionScaleChange::DTI;
 }
 
 template cErosionRegionScaleChange* rTbl2<cErosionRegionScaleChange>::getData(unsigned int);

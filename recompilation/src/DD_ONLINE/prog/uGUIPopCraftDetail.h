@@ -265,6 +265,19 @@ inline bool uGUIPopCraftDetail::isEnoughGold() {
 #include "../../MT/MtMemoryAllocator.h"
 
 #include <string.h>
+inline MT_CTSTR uGUIPopCraftDetail::getCmnMsg(u32 index) {
+    sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+    return pGUI->getMsgFromIdxInfo(pGUI->getMsgCommonMessage(), index);
+}
+
+inline MT_CTSTR uGUIPopCraftDetail::getMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline MT_CTSTR uGUIPopCraftDetail::getParamMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDParamRes, index);
+}
+
 inline uGUIPopCraftDetail::stCrestResult::stCrestResult() : mpInstNull(nullptr), mpObjMsgName(nullptr), mpObjNullCost(nullptr), mpObjMsgCost(nullptr), mpObjMsgCostVal(nullptr), mpObjNullCostRise(nullptr), mpObjMsgCostRiseVal(nullptr), mpObjMsgCostUnit(nullptr), mpObjMsgExp(nullptr), mpObjMsgExpVal(nullptr), mpObjMsgExpUnit(nullptr) {
     // unproven
 }

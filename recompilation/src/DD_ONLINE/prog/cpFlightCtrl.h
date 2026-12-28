@@ -180,6 +180,74 @@ inline cpFlightCtrl::cSpeedCtrl::cSpeedCtrl() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uDDOModel.h"
+
+#include <math.h>
+inline bool cpFlightCtrl::checkAltitudeHoveringLevel(s32 level) {
+    bool result = false;
+    f32 targetAltitude;
+    if (level < 0) {
+        level = 0;
+    }
+    if (level >= mHoveringLevelMax) {
+        level = mHoveringLevelMax - 1;
+    }
+    uDDOModel* pTgt = mpModel->getTarget();
+    if (pTgt != nullptr && pTgt->isEnable()) {
+        targetAltitude = pTgt->mWmat.m[3].y + mBaseHoverAltitude[level];
+    } else {
+        targetAltitude = mpModel->getTargetPos().y + mBaseHoverAltitude[level];
+    }
+    f32 range = targetAltitude - mpModel->mWmat.m[3].y;
+    if (fabsf(range) < 50.0f) {
+        result = true;
+    }
+    return result;
+}
+
+inline void cpFlightCtrl::controlCircle() {
+    mCircle.move();
+}
+
+inline void cpFlightCtrl::controlFlight() {
+    mFlight.move();
+}
+
+inline f32 cpFlightCtrl::cSpeedCtrl::getSpeed() {
+    // unproven
+    return mSpeed;
+}
+
+inline void cpFlightCtrl::cSpeedCtrl::move() {
+    mSpeed += mRate;
+    if (fabsf(mSpeed) < mMin) {
+        if (mRate >= 0.0f) {
+            mSpeed = mMin;
+        } else {
+            mSpeed = -mMin;
+        }
+    }
+    if (fabsf(mSpeed) > mMax) {
+        if (mRate >= 0.0f) {
+            mSpeed = mMax;
+        } else {
+            mSpeed = -mMax;
+        }
+    }
+}
+
+inline void cpFlightCtrl::cSpeedCtrl::reset() {
+    mMax = 0.0f;
+    mMin = 0.0f;
+    mSpeed = 0.0f;
+    mRate = 0.0f;
+}
+
+inline void cpFlightCtrl::cSpeedCtrl::set(f32 speed, f32 rate, f32 max, f32 min) {
+    mRate = rate;
+    mMax = max;
+    mMin = min;
+}
 
 inline MtAllocator* cpFlightCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpFlightCtrl::DTI);

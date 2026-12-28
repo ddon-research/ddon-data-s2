@@ -1578,8 +1578,20 @@ inline void* cContextInterface::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cContextInstance.h"
 
+inline void cContextInterface::absorpNetFlagOn() {
+    absorpNetFlagOn(mpContextInstance, mpContextCharacter);
+}
+
 inline void cContextInterface::addCommonWork(u16 work) {
     addCommonWork(mpContextInstance, mpContextCharacter, work);
+}
+
+inline void cContextInterface::addCorePointMsg(const cCorePointMsg* pMsg) {
+    addCorePointMsg(mpContextInstance, mpContextCharacter, pMsg);
+}
+
+inline void cContextInterface::addCorePointSlaveMsg(const nRegionStatus::stCorePointSlaveMsg& src) {
+    addCorePointSlaveMsg(mpContextInstance, mpContextCharacter, src);
 }
 
 inline void cContextInterface::addCustomWork(u16 work) {
@@ -1590,6 +1602,10 @@ inline void cContextInterface::addDamageMsg(const cDamageMsg* pMsg) {
     addDamageMsg(mpContextInstance, mpContextCharacter, pMsg);
 }
 
+inline bool cContextInterface::addEnemyStatusGroup(u32 group, u32 subGroup) {
+    return addEnemyStatusGroup(mpContextInstance, mpContextCharacter, group, subGroup);
+}
+
 inline void cContextInterface::addServerDamageMsg(const cDamageMsg* pMsg) {
     addServerDamageMsg(mpContextInstance, mpContextCharacter, pMsg);
 }
@@ -1598,12 +1614,40 @@ inline void cContextInterface::addShlStickInfo(nShlBase::cShlStickContextInfo* p
     addShlStickInfo(mpContextInstance, mpContextCharacter, pinfo);
 }
 
+inline bool cContextInterface::checkId(const cContextInstHm* pCheckInst) const {
+    return checkId(mpContextInstance, pCheckInst);
+}
+
 inline void cContextInterface::clearShellRequestInfoTop() {
     clearShellRequestInfoTop(mpContextInstance, mpContextCharacter);
 }
 
+inline void cContextInterface::clrIsReqAction(u32 idx) {
+    clrIsReqAction(mpContextInstance, mpContextCharacter, idx);
+}
+
+inline void cContextInterface::eraseCorePointMsg(u32 index) {
+    eraseCorePointMsg(mpContextInstance, mpContextCharacter, index);
+}
+
+inline u16 cContextInterface::getActAtkAdjustUniqueId() const {
+    return getActAtkAdjustUniqueId(mpContextInstance, mpContextCharacter);
+}
+
 inline u32 cContextInterface::getActFreeWork() const {
     return getActFreeWork(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getActNo(u32 idx) const {
+    return getActNo(mpContextInstance, mpContextCharacter, idx);
+}
+
+inline u8 cContextInterface::getActReqPrio() const {
+    return getActReqPrio(mpContextInstance, mpContextCharacter);
+}
+
+inline f32 cContextInterface::getAilmentDamage() const {
+    return getAilmentDamage(mpContextInstance, mpContextCharacter);
 }
 
 inline u32 cContextInterface::getBodySize() const {
@@ -1630,16 +1674,56 @@ inline u8 cContextInterface::getCatchType() const {
     return getCatchType(mpContextInstance, mpContextCharacter);
 }
 
+inline rCharacterEdit* cContextInterface::getCharacterEdit() const {
+    return getCharacterEdit(mpContextInstance);
+}
+
 inline const rCharacterEdit* cContextInterface::getCharacterEditConst(const cContextInstHm* pInst) {
     return getCharacterEdit(pInst);
+}
+
+inline const MtVector3& cContextInterface::getCliffNormal() const {
+    return getCliffNormal(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getCliffPos() const {
+    return getCliffPos(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getCliffStartOldPos() const {
+    return getCliffStartOldPos(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getCliffStartPos() const {
+    return getCliffStartPos(mpContextInstance, mpContextCharacter);
+}
+
+inline u16 cContextInterface::getCommonWork() const {
+    return getCommonWork(mpContextInstance, mpContextCharacter);
 }
 
 inline cEquipData& cContextInterface::getContextEquip() {
     return getContextEquip(mpContextInstance);
 }
 
+inline const cEquipData& cContextInterface::getContextEquipConst() const {
+    return getContextEquip(mpContextInstance);
+}
+
+inline cContextInstance* cContextInterface::getContextInstance() {
+    return mpContextInstance;
+}
+
 inline cContextPlayerInfo* cContextInterface::getContextPlayerInfo() {
     return getContextPlayerInfo(this->mpContextInstance);
+}
+
+inline cCorePointMsg* cContextInterface::getCorePointMsg(u32 index) const {
+    return getCorePointMsg(mpContextInstance, mpContextCharacter, index);
+}
+
+inline u32 cContextInterface::getCorePointMsgNum() const {
+    return getCorePointMsgNum(mpContextInstance, mpContextCharacter);
 }
 
 inline u16 cContextInterface::getCustomWork() const {
@@ -1648,6 +1732,10 @@ inline u16 cContextInterface::getCustomWork() const {
 
 inline f32 cContextInterface::getElementGuardTime() const {
     return getElementGuardTime(mpContextInstance);
+}
+
+inline f32 cContextInterface::getEnchantRate() const {
+    return getEnchantRate(mpContextInstance, mpContextCharacter);
 }
 
 inline u64 cContextInterface::getEnemyBitCtrParts() const {
@@ -1706,6 +1794,10 @@ inline f32 cContextInterface::getFJobWork1() const {
     return getFJobWork1(mpContextInstance);
 }
 
+inline MT_CTSTR cContextInterface::getFirstName() const {
+    return getFirstName(mpContextInstance);
+}
+
 inline u32 cContextInterface::getHmEmId() const {
     return getHmEmId(mpContextInstance);
 }
@@ -1714,16 +1806,44 @@ inline u32 cContextInterface::getHmEmPresetId() const {
     return getHmEmPresetId(mpContextInstance);
 }
 
+inline HP_DATATYPE cContextInterface::getHp(u32 i) const {
+    return getHp(mpContextInstance, mpContextCharacter, i);
+}
+
+inline HP_DATATYPE cContextInterface::getHpCheatCheck(u32 i) const {
+    return getHpCheatCheck(mpContextInstance, mpContextCharacter, i);
+}
+
 inline HP_DATATYPE cContextInterface::getHpMax(u32 i) const {
     return getHpMax(mpContextInstance, mpContextCharacter, i);
+}
+
+inline HP_DATATYPE cContextInterface::getHpMaxCheatCheck(u32 i) const {
+    return getHpMaxCheatCheck(mpContextInstance, mpContextCharacter, i);
 }
 
 inline HP_DATATYPE cContextInterface::getHpWhite() const {
     return getHpWhite(mpContextInstance, mpContextCharacter);
 }
 
+inline u8 cContextInterface::getHumanType() const {
+    return getHumanType(mpContextInstance);
+}
+
+inline bool cContextInterface::getIsDeadCheatCheck(u32 i) const {
+    return getIsDeadCheatCheck(mpContextInstance, mpContextCharacter, i);
+}
+
+inline bool cContextInterface::getIsReqAction(u32 idx) const {
+    return getIsReqAction(mpContextInstance, mpContextCharacter, idx);
+}
+
 inline u8 cContextInterface::getJob() const {
     return getJob(this->mpContextInstance);
+}
+
+inline MT_CTSTR cContextInterface::getLastName() const {
+    return getLastName(mpContextInstance);
 }
 
 inline MtVector3 cContextInterface::getLastSafePos() const {
@@ -1738,8 +1858,28 @@ inline bool cContextInterface::getMasterChangeFlag() const {
     return getMasterChangeFlag(mpContextInstance);
 }
 
+inline s32 cContextInterface::getMasterIndex() {
+    return getMasterIndex(mpContextInstance);
+}
+
 inline s32 cContextInterface::getMemberIndex() const {
     return getMemberIndex(mpContextInstance);
+}
+
+inline u32 cContextInterface::getMontageRandom() const {
+    return getMontageRandom(mpContextInstance);
+}
+
+inline f32 cContextInterface::getMoveAngle() const {
+    return getMoveAngle(mpContextInstance, mpContextCharacter);
+}
+
+inline f32 cContextInterface::getMoveSpeed() const {
+    return getMoveSpeed(mpContextInstance, mpContextCharacter);
+}
+
+inline const CHAR_NAME& cContextInterface::getName() const {
+    return cContextInterface::getName(this->mpContextInstance);
 }
 
 inline f32 cContextInterface::getNetDir() const {
@@ -1750,8 +1890,44 @@ inline MtVector3 cContextInterface::getNetPos() const {
     return getNetPos(mpContextInstance, mpContextCharacter);
 }
 
+inline const nNetMsgData::stNetPos& cContextInterface::getNetRealPos() const {
+    return getNetRealPos(mpContextInstance, mpContextCharacter);
+}
+
 inline const nObjCondition::stOcdActiveData& cContextInterface::getOcdActiveData(u32 bank, u32 index) const {
     return getOcdActiveData(mpContextInstance, mpContextCharacter, bank, index);
+}
+
+inline const nObjCondition::stOcdActiveMsg& cContextInterface::getOcdActiveMsg(u32 index) const {
+    return getOcdActiveMsg(mpContextInstance, mpContextCharacter, index);
+}
+
+inline u32 cContextInterface::getOcdActiveMsgNum() const {
+    return getOcdActiveMsgNum(mpContextInstance, mpContextCharacter);
+}
+
+inline f32 cContextInterface::getOcdActiveTimer(u32 OcdUID) const {
+    return getOcdActiveTimer(mpContextInstance, mpContextCharacter, OcdUID);
+}
+
+inline f32 cContextInterface::getOmReleaseAngle() const {
+    return getOmReleaseAngle(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getOmReleasePos() const {
+    return getOmReleasePos(mpContextInstance, mpContextCharacter);
+}
+
+inline MtQuaternion cContextInterface::getOmReleaseQuat() const {
+    return getOmReleaseQuat(mpContextInstance, mpContextCharacter);
+}
+
+inline const nNetMsgData::stNetPos& cContextInterface::getOmReleaseRealPos() const {
+    return getOmReleaseRealPos(mpContextInstance, mpContextCharacter);
+}
+
+inline u16 cContextInterface::getPawnAutoMotion(u32 situation) const {
+    return getPawnAutoMotion(mpContextInstance, situation);
 }
 
 inline u16 cContextInterface::getPawnAutoMotion(const cContextInstHm* pInst, u32 situation) {
@@ -1765,16 +1941,44 @@ inline u32 cContextInterface::getPawnId() const {
     return cContextInterface::getPawnId(this->mpContextInstance);
 }
 
+inline u32 cContextInterface::getPawnOwnerCharacterId() const {
+    return getPawnOwnerCharacterId(mpContextInstance);
+}
+
 inline u16 cContextInterface::getPawnPersonality() const {
     return getPawnPersonality(mpContextInstance);
+}
+
+inline u32 cContextInterface::getPawnTalkCharId(u32 idx) const {
+    return getPawnTalkCharId(mpContextInstance, idx);
+}
+
+inline bool cContextInterface::getPawnTalkSituationFlag(u32 flag) const {
+    return getPawnTalkSituationFlag(mpContextInstance, flag);
 }
 
 inline bool cContextInterface::getPawnTalkSituationFlag(const cContextInstHm* pInst, u32 flag) {
     return pInst->getPawnTalkSituationFlag(flag);
 }
 
+inline u8 cContextInterface::getPawnType() const {
+    return getPawnType(mpContextInstance);
+}
+
+inline u32 cContextInterface::getPlCharacterId() const {
+    return cContextInterface::getPlCharacterId(mpContextInstance);
+}
+
+inline cPlayerLoadManager& cContextInterface::getPlayerLoadMgr() {
+    return getPlayerLoadMgr(mpContextInstance);
+}
+
 inline s32 cContextInterface::getPosReceiveInterval() const {
     return getPosReceiveInterval(mpContextInstance, mpContextCharacter);
+}
+
+inline u64 cContextInterface::getPosReceiveTime() const {
+    return getPosReceiveTime(mpContextInstance, mpContextCharacter);
 }
 
 inline f32 cContextInterface::getRageShrinkEndurance() const {
@@ -1801,20 +2005,153 @@ inline u8 cContextInterface::getSendBuffActReqPrio() const {
     return getSendBuffActReqPrio(mpContextCharacter);
 }
 
+inline u16 cContextInterface::getSendBuffCommonWork() const {
+    return getSendBuffCommonWork(mpContextCharacter);
+}
+
+inline u16 cContextInterface::getSendBuffCustomWork() const {
+    return getSendBuffCustomWork(mpContextCharacter);
+}
+
+inline f32 cContextInterface::getSendBuffHp(u32 i) const {
+    return getSendBuffHp(mpContextCharacter, i);
+}
+
+inline HP_DATATYPE cContextInterface::getSendBuffHpWhite() const {
+    return getSendBuffHpWhite(mpContextCharacter);
+}
+
+inline const nNetMsgData::stNetPos& cContextInterface::getSendBuffNetPos() const {
+    return getSendBuffNetPos(mpContextCharacter);
+}
+
+inline bool cContextInterface::getSetWaitFlag() const {
+    // unproven
+    return getSetWaitFlag(mpContextInstance);
+}
+
+inline u32 cContextInterface::getSex() const {
+    return getSex(mpContextInstance);
+}
+
+inline f32 cContextInterface::getShakeEndurance() const {
+    return getShakeEndurance(mpContextInstance, mpContextCharacter);
+}
+
 inline const nHuman::stShellRequestInfo& cContextInterface::getShellRequestInfoTop() const {
     return getShellRequestInfoTop(mpContextInstance, mpContextCharacter);
+}
+
+inline const MtVector3 cContextInterface::getShlDir(u32 index) const {
+    return getShlDir(mpContextInstance, mpContextCharacter, index);
+}
+
+inline s32 cContextInterface::getShlGroup(u32 index) const {
+    return getShlGroup(mpContextInstance, mpContextCharacter, index);
+}
+
+inline s32 cContextInterface::getShlIndex(u32 index) const {
+    return getShlIndex(mpContextInstance, mpContextCharacter, index);
+}
+
+inline u8 cContextInterface::getShlLockOnId(u32 index) const {
+    return getShlLockOnId(mpContextInstance, mpContextCharacter, index);
+}
+
+inline u32 cContextInterface::getShlNetSts(u32 index) const {
+    return getShlNetSts(mpContextInstance, mpContextCharacter, index);
 }
 
 inline MtVector3 cContextInterface::getShlPos(u32 index) const {
     return getShlPos(mpContextInstance, mpContextCharacter, index);
 }
 
+inline const nNetMsgData::stNetPos& cContextInterface::getShlRealPos(u32 index) const {
+    return getShlRealPos(mpContextInstance, mpContextCharacter, index);
+}
+
+inline MtVector3 cContextInterface::getShlTarget(u32 index) const {
+    return getShlTarget(mpContextInstance, mpContextCharacter, index);
+}
+
+inline const nNetMsgData::stNetPos& cContextInterface::getShlTargetRealPos(u32 index) const {
+    return getShlTargetRealPos(mpContextInstance, mpContextCharacter, index);
+}
+
+inline u32 cContextInterface::getShlTargetUId(u32 index) const {
+    return getShlTargetUId(mpContextInstance, mpContextCharacter, index);
+}
+
+inline u32 cContextInterface::getShlUniqueId(u32 index) const {
+    return getShlUniqueId(mpContextInstance, mpContextCharacter, index);
+}
+
+inline s32 cContextInterface::getStageNo() {
+    return getStageNo(this->mpContextInstance, this->mpContextCharacter);
+}
+
 inline u32 cContextInterface::getStateLive() const {
     return getStateLive(mpContextInstance, mpContextCharacter);
 }
 
+inline const MtVector3 cContextInterface::getStickDirection() const {
+    return getStickDirection(mpContextInstance, mpContextCharacter);
+}
+
+inline u8 cContextInterface::getStickJointNo() const {
+    return getStickJointNo(mpContextInstance, mpContextCharacter);
+}
+
+inline const MtVector3 cContextInterface::getStickJointOffset() const {
+    return getStickJointOffset(mpContextInstance, mpContextCharacter);
+}
+
+inline u8 cContextInterface::getStickShlGroup() const {
+    return getStickShlGroup(mpContextInstance, mpContextCharacter);
+}
+
+inline u8 cContextInterface::getStickShlIndex() const {
+    return getStickShlIndex(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getStickShlUniqueId() const {
+    return getStickShlUniqueId(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getStickUniqueId() const {
+    return getStickUniqueId(mpContextInstance, mpContextCharacter);
+}
+
 inline MtVector3 cContextInterface::getTargetPos() const {
     return getTargetPos(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getTargetUid() const {
+    return getTargetUid(mpContextInstance, mpContextCharacter);
+}
+
+inline u32 cContextInterface::getUnSendedCorePointMsgNum() const {
+    return getUnSendedCorePointMsgNum(mpContextInstance, mpContextCharacter);
+}
+
+inline cCorePointMsg* cContextInterface::getUnSendedTopCorePointMsg() const {
+    return getUnSendedTopCorePointMsg(mpContextInstance, mpContextCharacter);
+}
+
+inline u16 cContextInterface::getUseRegionBit() const {
+    return getUseRegionBit(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getWallClimbLandPos() const {
+    return getWallClimbLandPos(mpContextInstance, mpContextCharacter);
+}
+
+inline const MtVector3& cContextInterface::getWallClimbNormal() const {
+    return getWallClimbNormal(mpContextInstance, mpContextCharacter);
+}
+
+inline MtVector3 cContextInterface::getWallClimbPos() const {
+    return getWallClimbPos(mpContextInstance, mpContextCharacter);
 }
 
 inline bool cContextInterface::isCommonWork(u16 work) const {
@@ -1829,8 +2166,44 @@ inline bool cContextInterface::isDead(u32 i) const {
     return isDead(mpContextInstance, mpContextCharacter, i);
 }
 
+inline bool cContextInterface::isHpMax_calc() const {
+    return isHpMax_calc(mpContextInstance, mpContextCharacter);
+}
+
 inline bool cContextInterface::isInjured() const {
     return isInjured(mpContextInstance, mpContextCharacter);
+}
+
+inline bool cContextInterface::isIsInstantDead() const {
+    return isIsInstantDead(mpContextInstance, mpContextCharacter);
+}
+
+inline bool cContextInterface::isOcdAllTimerReset() const {
+    return isOcdAllTimerReset(mpContextInstance, mpContextCharacter);
+}
+
+inline bool cContextInterface::isOcdTimerReset(u32 OcdUID) const {
+    return isOcdTimerReset(mpContextInstance, mpContextCharacter, OcdUID);
+}
+
+inline bool cContextInterface::isSessionLost() const {
+    return isSessionLost(mpContextInstance);
+}
+
+inline bool cContextInterface::isShlNetSts(u32 sts, u32 index) const {
+    return isShlNetSts(mpContextInstance, mpContextCharacter, sts, index);
+}
+
+inline bool cContextInterface::isShlReqSlave(u32 index) const {
+    return isShlReqSlave(mpContextInstance, mpContextCharacter, index);
+}
+
+inline bool cContextInterface::isStickCreateControl() const {
+    return isStickCreateControl(mpContextInstance, mpContextCharacter);
+}
+
+inline void cContextInterface::makeOcdMsgArray() {
+    makeOcdMsgArray(mpContextInstance, mpContextCharacter);
 }
 
 inline const nHumanBow::stNetData& cContextInterface::popBowLowNetData() const {
@@ -1845,16 +2218,57 @@ inline const nHumanBow::stNetData& cContextInterface::popBowUpNetData() const {
     return popBowUpNetData(mpContextInstance, mpContextCharacter);
 }
 
+inline void cContextInterface::registAbsorpReqMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
+    registAbsorpReqMsg(mpContextInstance, mpContextCharacter, srcMsg);
+}
+
 inline void cContextInterface::registShellRequestMsg(const nHuman::stShellRequestMsg& srcMsg) {
     registShellRequestMsg(mpContextInstance, mpContextCharacter, srcMsg);
+}
+
+inline void cContextInterface::registSoulAbsorpReqMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
+    registSoulAbsorpReqMsg(mpContextInstance, mpContextCharacter, srcMsg);
+}
+
+inline void cContextInterface::resetOcdActiveDataAll(bool isImmuneReset) {
+    resetOcdActiveDataAll(mpContextInstance, mpContextCharacter, isImmuneReset);
+}
+
+inline void cContextInterface::resetOcdTimerReset() {
+    resetOcdTimerReset(mpContextInstance, mpContextCharacter);
 }
 
 inline void cContextInterface::setActFreeWork(u32 work) {
     setActFreeWork(mpContextInstance, mpContextCharacter, work);
 }
 
+inline void cContextInterface::setActNo(u32 idx, u32 no) {
+    // unproven
+    setActNo(mpContextInstance, mpContextCharacter, idx, no);
+}
+
 inline void cContextInterface::setAilmentDamage(f32 ailment) {
     setAilmentDamage(this->mpContextInstance, this->mpContextCharacter, ailment);
+}
+
+inline void cContextInterface::setAttackBaseMagic(f32 attack) {
+    // unproven
+    setAttackBaseMagic(mpContextInstance, mpContextCharacter, attack);
+}
+
+inline void cContextInterface::setAttackBasePhys(f32 attack) {
+    // unproven
+    setAttackBasePhys(mpContextInstance, mpContextCharacter, attack);
+}
+
+inline void cContextInterface::setAttackWepMagic(f32 attack) {
+    // unproven
+    setAttackWepMagic(mpContextInstance, mpContextCharacter, attack);
+}
+
+inline void cContextInterface::setAttackWepPhys(f32 attack) {
+    // unproven
+    setAttackWepPhys(mpContextInstance, mpContextCharacter, attack);
 }
 
 inline void cContextInterface::setBowNetUpdateFlag(u32 rad) {
@@ -1885,6 +2299,14 @@ inline void cContextInterface::setCliffPos(const MtVector3& pos) {
     setCliffPos(mpContextInstance, mpContextCharacter, pos);
 }
 
+inline void cContextInterface::setCliffStartOldPos(const MtVector3& pos) {
+    setCliffStartOldPos(mpContextInstance, mpContextCharacter, pos);
+}
+
+inline void cContextInterface::setCliffStartPos(const MtVector3& pos) {
+    setCliffStartPos(mpContextInstance, mpContextCharacter, pos);
+}
+
 inline void cContextInterface::setClimbEnemyJointNo(s32 no) {
     setClimbEnemyJointNo(mpContextInstance, mpContextCharacter, no);
 }
@@ -1897,6 +2319,18 @@ inline void cContextInterface::setClimbEnemyUId(u32 no) {
     setClimbEnemyUId(mpContextInstance, mpContextCharacter, no);
 }
 
+inline void cContextInterface::setClimbGeomIndex(u16 NodeIndex) {
+    setClimbGeomIndex(mpContextInstance, mpContextCharacter, NodeIndex);
+}
+
+inline void cContextInterface::setClimbNodeIndex(u16 NodeIndex) {
+    setClimbNodeIndex(mpContextInstance, mpContextCharacter, NodeIndex);
+}
+
+inline void cContextInterface::setCommonWork(u16 work) {
+    setCommonWork(mpContextInstance, mpContextCharacter, work);
+}
+
 inline void cContextInterface::setContextCharacter(cContextCharacter* pChara) {
     mpContextCharacter = pChara;
 }
@@ -1907,6 +2341,26 @@ inline void cContextInterface::setContextInstance(cContextInstance* pInst) {
 
 inline void cContextInterface::setCustomWork(u16 work) {
     setCustomWork(mpContextInstance, mpContextCharacter, work);
+}
+
+inline void cContextInterface::setDefenceBaseMagic(f32 deffence) {
+    // unproven
+    setDefenceBaseMagic(mpContextInstance, mpContextCharacter, deffence);
+}
+
+inline void cContextInterface::setDefenceBasePhys(f32 deffence) {
+    // unproven
+    setDefenceBasePhys(mpContextInstance, mpContextCharacter, deffence);
+}
+
+inline void cContextInterface::setDefenceWepMagic(f32 deffence) {
+    // unproven
+    setDefenceWepMagic(mpContextInstance, mpContextCharacter, deffence);
+}
+
+inline void cContextInterface::setDefenceWepPhys(f32 deffence) {
+    // unproven
+    setDefenceWepPhys(mpContextInstance, mpContextCharacter, deffence);
 }
 
 inline void cContextInterface::setElementGuardTime(f32 time) {
@@ -1925,6 +2379,14 @@ inline void cContextInterface::setEnemyStartWaitChange(bool enable) {
     setEnemyStartWaitChange(mpContextInstance, mpContextCharacter, enable);
 }
 
+inline void cContextInterface::setEnemyStatusChange(bool enable) {
+    setEnemyStatusChange(mpContextInstance, mpContextCharacter, enable);
+}
+
+inline void cContextInterface::setEnemyStatusSubGroup(u32 idx, u32 subGroup) {
+    setEnemyStatusSubGroup(mpContextInstance, mpContextCharacter, idx, subGroup);
+}
+
 inline void cContextInterface::setEnemyWaitting(bool enable) {
     setEnemyWaitting(mpContextInstance, mpContextCharacter, enable);
 }
@@ -1937,8 +2399,26 @@ inline void cContextInterface::setFJobWork0(f32 work) {
     setFJobWork0(mpContextInstance, work);
 }
 
+inline void cContextInterface::setFJobWork1(f32 work) {
+    setFJobWork1(mpContextInstance, work);
+}
+
+inline void cContextInterface::setGuardDefenceBase(f32 guard) {
+    // unproven
+    setGuardDefenceBase(mpContextInstance, mpContextCharacter, guard);
+}
+
 inline void cContextInterface::setHp(HP_DATATYPE hp, u32 i) {
     setHp(mpContextInstance, mpContextCharacter, hp, i);
+}
+
+inline void cContextInterface::setHpMax(HP_DATATYPE hp, u32 i) {
+    // unproven
+    setHpMax(mpContextInstance, mpContextCharacter, hp, i);
+}
+
+inline void cContextInterface::setHpMax_calc(bool flag) {
+    setHpMax_calc(mpContextInstance, mpContextCharacter, flag);
 }
 
 inline void cContextInterface::setHpWhite(HP_DATATYPE hp) {
@@ -1949,6 +2429,10 @@ inline void cContextInterface::setIsCatchHit() {
     setIsCatchHit(mpContextInstance, mpContextCharacter);
 }
 
+inline void cContextInterface::setIsCaughtResult() {
+    setIsCaughtResult(mpContextInstance, mpContextCharacter);
+}
+
 inline void cContextInterface::setIsDead(bool isDead, u32 i) {
     setIsDead(mpContextInstance, mpContextCharacter, isDead, i);
 }
@@ -1957,12 +2441,48 @@ inline void cContextInterface::setIsGutsDisable(bool flag) {
     setIsGutsDisable(mpContextInstance, flag);
 }
 
+inline void cContextInterface::setIsInjured(const bool flg) {
+    setIsInjured(mpContextInstance, mpContextCharacter, flg);
+}
+
+inline void cContextInterface::setIsInstantDead(bool b) {
+    setIsInstantDead(mpContextInstance, mpContextCharacter, b);
+}
+
+inline void cContextInterface::setIsLost(const bool flg) {
+    setIsLost(mpContextInstance, mpContextCharacter, flg);
+}
+
+inline void cContextInterface::setIsOmReleasePut(bool isOmReleasePut) {
+    setIsOmReleasePut(mpContextInstance, mpContextCharacter, isOmReleasePut);
+}
+
+inline void cContextInterface::setIsOmReleaseThrow(bool isOmReleaseThrow) {
+    setIsOmReleaseThrow(mpContextInstance, mpContextCharacter, isOmReleaseThrow);
+}
+
+inline void cContextInterface::setIsRescue(const bool flg) {
+    setIsRescue(mpContextInstance, mpContextCharacter, flg);
+}
+
 inline void cContextInterface::setIsServerDamage() {
     setIsServerDamage(mpContextInstance, mpContextCharacter);
 }
 
+inline void cContextInterface::setIsShlReqSlave(bool flg, u32 index) {
+    setIsShlReqSlave(mpContextInstance, mpContextCharacter, flg, index);
+}
+
+inline void cContextInterface::setIsShotReqNoAct(bool flg) {
+    setIsShotReqNoAct(mpContextInstance, mpContextCharacter, flg);
+}
+
 inline void cContextInterface::setIsSlaveDamage() {
     setIsSlaveDamage(mpContextInstance, mpContextCharacter);
+}
+
+inline void cContextInterface::setIsStickCreateControl(bool flg) {
+    setIsStickCreateControl(mpContextInstance, mpContextCharacter, flg);
 }
 
 inline void cContextInterface::setJob(u8 Job) {
@@ -1971,6 +2491,22 @@ inline void cContextInterface::setJob(u8 Job) {
 
 inline void cContextInterface::setLastSafePos(const MtVector3& pos) {
     setLastSafePos(mpContextInstance, pos);
+}
+
+inline void cContextInterface::setLostTimer(f32 time) {
+    setLostTimer(mpContextInstance, mpContextCharacter, time);
+}
+
+inline void cContextInterface::setMasterChangeFlag(bool flg) {
+    setMasterChangeFlag(mpContextInstance, flg);
+}
+
+inline void cContextInterface::setMoveAngle(f32 angle) {
+    setMoveAngle(mpContextInstance, mpContextCharacter, angle);
+}
+
+inline void cContextInterface::setMoveSpeed(f32 speed) {
+    setMoveSpeed(mpContextInstance, mpContextCharacter, speed);
 }
 
 inline void cContextInterface::setName(const CHAR_NAME& name) {
@@ -1985,30 +2521,173 @@ inline void cContextInterface::setNetPos(const MtVector3& pos) {
     setNetPos(mpContextInstance, mpContextCharacter, pos);
 }
 
+inline void cContextInterface::setOcdActiveData(u32 bank, u32 index, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
+    setOcdActiveData(mpContextInstance, mpContextCharacter, bank, index, data, isTimerReset);
+}
+
+inline void cContextInterface::setOcdActiveTimer(u32 OcdUID, f32 timer) {
+    setOcdActiveTimer(mpContextInstance, mpContextCharacter, OcdUID, timer);
+}
+
+inline void cContextInterface::setOcdActiveTimer(u32 bank, u32 index, f32 timer) {
+    setOcdActiveTimer(mpContextInstance, mpContextCharacter, bank, index, timer);
+}
+
+inline void cContextInterface::setOcdAllTimerResetFlag(bool flag) {
+    setOcdAllTimerResetFlag(mpContextInstance, mpContextCharacter, flag);
+}
+
+inline void cContextInterface::setOmReleaseAngle(f32 angle) {
+    setOmReleaseAngle(mpContextInstance, mpContextCharacter, angle);
+}
+
+inline void cContextInterface::setOmReleasePos(const MtVector3& pos) {
+    setOmReleasePos(mpContextInstance, mpContextCharacter, pos);
+}
+
+inline void cContextInterface::setOmReleaseQuat(const MtQuaternion& quat) {
+    setOmReleaseQuat(mpContextInstance, mpContextCharacter, quat);
+}
+
+inline void cContextInterface::setPawnTalkCharId(u32 idx, u32 charId) {
+    setPawnTalkCharId(mpContextInstance, idx, charId);
+}
+
 inline void cContextInterface::setPawnTalkCharId(cContextInstHm* pInst, u32 idx, u32 charId) {
     if (pInst != nullptr) {
         pInst->setPawnTalkCharId(idx, charId);
     }
 }
 
+inline void cContextInterface::setPawnTalkSituationFlag(u32 flag, bool on) {
+    setPawnTalkSituationFlag(mpContextInstance, flag, on);
+}
+
+inline void cContextInterface::setPawnTalkSituationFlag(cContextInstHm* pInst, u32 flag, bool on) {
+    if (pInst != nullptr) {
+        pInst->setPawnTalkSituationFlag(flag, on);
+    }
+}
+
+inline void cContextInterface::setPosReceiveInterval(s32 interval) {
+    setPosReceiveInterval(mpContextInstance, mpContextCharacter, interval);
+}
+
+inline void cContextInterface::setPosReceiveTime(u64 time) {
+    setPosReceiveTime(mpContextInstance, mpContextCharacter, time);
+}
+
+inline void cContextInterface::setPower(f32 power) {
+    // unproven
+    setPower(mpContextInstance, mpContextCharacter, power);
+}
+
+inline void cContextInterface::setRageShrinkEndurance(f32 endurance) {
+    setRageShrinkEndurance(mpContextInstance, mpContextCharacter, endurance);
+}
+
+inline void cContextInterface::setReviveType(s32 type) {
+    setReviveType(mpContextInstance, type);
+}
+
+inline void cContextInterface::setSetWaitFlag(bool flg) {
+    setSetWaitFlag(mpContextInstance, flg);
+}
+
 inline void cContextInterface::setSex(u32 sex) {
     setSex(this->mpContextInstance, sex);
+}
+
+inline void cContextInterface::setShakeEndurance(f32 endurance) {
+    setShakeEndurance(mpContextInstance, mpContextCharacter, endurance);
+}
+
+inline void cContextInterface::setShlDir(const MtVector3& dir, u32 index) {
+    setShlDir(mpContextInstance, mpContextCharacter, dir, index);
+}
+
+inline void cContextInterface::setShlGroup(s32 group, u32 index) {
+    setShlGroup(mpContextInstance, mpContextCharacter, group, index);
+}
+
+inline void cContextInterface::setShlIndex(s32 shl_index, u32 index) {
+    setShlIndex(mpContextInstance, mpContextCharacter, shl_index, index);
+}
+
+inline void cContextInterface::setShlLockOnId(u8 id, u32 index) {
+    setShlLockOnId(mpContextInstance, mpContextCharacter, id, index);
+}
+
+inline void cContextInterface::setShlNetSts(u32 sts, u32 index) {
+    setShlNetSts(mpContextInstance, mpContextCharacter, sts, index);
+}
+
+inline void cContextInterface::setShlPos(const MtVector3& pos, u32 index) {
+    setShlPos(mpContextInstance, mpContextCharacter, pos, index);
+}
+
+inline void cContextInterface::setShlShotReceiveNum(u8 num) {
+    setShlShotReceiveNum(mpContextInstance, mpContextCharacter, num);
+}
+
+inline void cContextInterface::setShlTarget(const MtVector3& pos, u32 index) {
+    setShlTarget(mpContextInstance, mpContextCharacter, pos, index);
+}
+
+inline void cContextInterface::setShlTargetUId(u32 uid, u32 index) {
+    setShlTargetUId(mpContextInstance, mpContextCharacter, uid, index);
+}
+
+inline void cContextInterface::setShlUniqueId(u32 uid, u32 index) {
+    setShlUniqueId(mpContextInstance, mpContextCharacter, uid, index);
+}
+
+inline void cContextInterface::setSlaveKillSyncSts(u8 bit) {
+    setSlaveKillSyncSts(mpContextInstance, mpContextCharacter, bit);
+}
+
+inline void cContextInterface::setStageNo(s32 StageNo) {
+    setStageNo(mpContextInstance, mpContextCharacter, StageNo);
+}
+
+inline void cContextInterface::setStamina(f32 stamina) {
+    setStamina(mpContextInstance, mpContextCharacter, stamina);
 }
 
 inline void cContextInterface::setStateLive(u32 state) {
     setStateLive(mpContextInstance, mpContextCharacter, state);
 }
 
+inline void cContextInterface::setStateLiveChange(bool flg) {
+    setStateLiveChange(mpContextInstance, mpContextCharacter, flg);
+}
+
 inline void cContextInterface::setTargetPos(const MtVector3& pos) {
     setTargetPos(mpContextInstance, mpContextCharacter, pos);
+}
+
+inline void cContextInterface::setTargetUid(const u32 uid) {
+    setTargetUid(mpContextInstance, mpContextCharacter, uid);
+}
+
+inline void cContextInterface::setUseRegionBit(u16 regionBit) {
+    setUseRegionBit(mpContextInstance, mpContextCharacter, regionBit);
 }
 
 inline void cContextInterface::shellRequestNetFlagOn() {
     shellRequestNetFlagOn(mpContextInstance, mpContextCharacter);
 }
 
+inline void cContextInterface::soulAbsorpNetFlagOn() {
+    soulAbsorpNetFlagOn(mpContextInstance, mpContextCharacter);
+}
+
 inline void cContextInterface::subCommonWork(u16 work) {
     subCommonWork(mpContextInstance, mpContextCharacter, work);
+}
+
+inline void cContextInterface::subCustomWork(u16 work) {
+    subCustomWork(mpContextInstance, mpContextCharacter, work);
 }
 
 inline void* cContextInterface::operator new(size_t sz, u32 align) {

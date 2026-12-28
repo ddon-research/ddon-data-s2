@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uSkyGrass::getDTI() const {
-    return uSkyGrass::DTI;
+inline uSkyGrass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSkyGrass::MyDTI uSkyGrass::DTI("uSkyGrass", &::uGrass::DTI, 416ul, 0u, 0u);
+
+MtObject* uSkyGrass::MyDTI::newInstance() const {
+    return new (16u) uSkyGrass;
 }
 
 uSkyGrass::~uSkyGrass() {
@@ -81,10 +85,6 @@ void uSkyGrass::move() {
     }
 }
 
-u32 uSkyGrass::getHitLightToModel() {
-    return 3;
-}
-
 void uSkyGrass::setFadeBeginDistance(f32 NewFadeBeginDistance) {
     this->uGrass::setFadeBeginDistance(NewFadeBeginDistance);
 }
@@ -93,12 +93,11 @@ void uSkyGrass::setFadeEndDistance(f32 NewFadeEndDistance) {
     this->uGrass::setFadeEndDistance(NewFadeEndDistance);
 }
 
-inline uSkyGrass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uSkyGrass::getDTI() const {
+    return uSkyGrass::DTI;
+}
 
-uSkyGrass::MyDTI uSkyGrass::DTI("uSkyGrass", &::uGrass::DTI, 416ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* uSkyGrass::MyDTI::newInstance() const {
-    DDON_STUB("uSkyGrass::MyDTI::newInstance")
-    return nullptr;
+u32 uSkyGrass::getHitLightToModel() {
+    return 3;
 }
 

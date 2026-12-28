@@ -11,20 +11,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmWeakSafe::getDTI() const {
-    return cEmWeakSafe::DTI;
-}
-
 inline cEmWeakSafe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cEmWeakSafe::MyDTI cEmWeakSafe::DTI("cEmWeakSafe", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rEmWeakSafe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmWeakSafe::MyDTI rEmWeakSafe::DTI("rEmWeakSafe", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cEmWeakSafe::MyDTI::newInstance() const {
     return new (16u) cEmWeakSafe;
 }
 
-const MtDTI& rEmWeakSafe::getDTI() const {
-    return rEmWeakSafe::DTI;
+MtObject* rEmWeakSafe::MyDTI::newInstance() const {
+    return new (16u) rEmWeakSafe;
 }
 
 bool rEmWeakSafe::loadData(MtDataReader& in, cEmWeakSafe* pData) {
@@ -37,6 +37,10 @@ bool rEmWeakSafe::loadData(MtDataReader& in, cEmWeakSafe* pData) {
     return true;
 }
 
+const MtDTI& rEmWeakSafe::getDTI() const {
+    return rEmWeakSafe::DTI;
+}
+
 MT_CTSTR rEmWeakSafe::getExt() const {
     return "wallmaria";
 }
@@ -45,12 +49,8 @@ u32 rEmWeakSafe::getDataVersion() const {
     return 1;
 }
 
-inline rEmWeakSafe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmWeakSafe::MyDTI rEmWeakSafe::DTI("rEmWeakSafe", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rEmWeakSafe::MyDTI::newInstance() const {
-    return new (16u) rEmWeakSafe;
+const MtDTI& cEmWeakSafe::getDTI() const {
+    return cEmWeakSafe::DTI;
 }
 
 template cEmWeakSafe* rTbl2<cEmWeakSafe>::getData(unsigned int);

@@ -21,6 +21,7 @@ class MtProperty;
 class MtPropertyList;
 class MtUI;
 class MtVector3;
+class sCollision;
 class sScene;
 
 // Declarations
@@ -37,6 +38,7 @@ using u32 = unsigned int;
 
 class cDynamicBVHCollision : public nCollision::cAllocaterIntermediate
 {
+    friend class sCollision;
 public:
     enum UPDATE_LEVEL
     {
@@ -211,12 +213,28 @@ inline void* cDynamicBVHCollision::Node::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
+#include "../MT/MtCollision.h"
+#include "../MT/MtGeomAABB.h"
+#include "../MT/MtGeomCapsule.h"
+#include "../MT/MtGeomLineSegment.h"
+#include "../MT/MtGeomOBB.h"
+#include "../MT/MtGeomRay.h"
+#include "../MT/MtGeomSphere.h"
+#include "../MT/MtGeometry3D.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "nPhysicsThread.h"
+#include "sMain.h"
 
 inline f32 cDynamicBVHCollision::getManhattanDistance(const MtAABB& aabbA, const MtAABB& aabbB) {
     const MtVector3 v = (aabbA.minpos + aabbA.maxpos) - (aabbB.minpos + aabbB.maxpos);
     const MtVector3 dist(__builtin_fabsf(v.x), __builtin_fabsf(v.y), __builtin_fabsf(v.z));
     return dist.x + dist.y + dist.z;
+}
+
+inline bool cDynamicBVHCollision::isIntersectXZ(const MtAABB& aabb0, const MtAABB& aabb1) {
+    // unproven
+    return !(aabb0.minpos.x > aabb1.maxpos.x || aabb0.maxpos.x < aabb1.minpos.x
+        || aabb0.minpos.z > aabb1.maxpos.z || aabb0.maxpos.z < aabb1.minpos.z);
 }
 
 inline void* cDynamicBVHCollision::memAlloc(size_t s) {

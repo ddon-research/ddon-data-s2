@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCnsEdit::getDTI() const {
-    return uCnsEdit::DTI;
+inline uCnsEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCnsEdit::MyDTI uCnsEdit::DTI("uCnsEdit", &::uConstraint::DTI, 336ul, 0u, 0u);
+
+MtObject* uCnsEdit::MyDTI::newInstance() const {
+    return new (16u) uCnsEdit;
 }
 
 void* uCnsEdit::operator new(size_t sz, u32 align) {
@@ -45,37 +49,6 @@ uCnsEdit::~uCnsEdit() {
     // Approximate from the ELF
 }
 
-void uCnsEdit::setResource(cResource* pRes) {
-}
-
-cResource* uCnsEdit::getResource() {
-    return nullptr;
-}
-
-__attribute__((weak)) void uCnsEdit::adjust(uModel::Joint* pJnt, uModel* pModel) {
-    DDON_STUB("uCnsEdit::adjust")
-    /* stub */
-}
-
-void uCnsEdit::remove() {
-    removeConstraint();
-}
-
-void uCnsEdit::update() {
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
-void uCnsEdit::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
-    if (Num == 0) {
-        return;
-    }
-    mJoint = (*pJnts)->mNo;
-    if (getModel() == nullptr) {
-        return;
-    }
-    setConstraint(getModel(), static_cast<s32>(mJoint));
-}
-
 void uCnsEdit::createProperty(MtPropertyList& s) {
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mTransFlag", &mTransFlag, 0u, 0u);
@@ -95,9 +68,6 @@ MtUI* uCnsEdit::createUI(MtProperty& prop) {
     return this->uConstraint::createUI(prop);
 }
 
-void uCnsEdit::draw(cDraw* pDraw) {
-}
-
 void uCnsEdit::set(uModel* pModel, u32 JntNo, u32 Pri) {
     setModel(pModel);
     setPri(Pri);
@@ -108,11 +78,41 @@ void uCnsEdit::set(uModel* pModel, u32 JntNo, u32 Pri) {
     setConstraint(getModel(), static_cast<s32>(mJoint));
 }
 
-inline uCnsEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uCnsEdit::update() {
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
 
-uCnsEdit::MyDTI uCnsEdit::DTI("uCnsEdit", &::uConstraint::DTI, 336ul, 0u, 0u);
+void uCnsEdit::remove() {
+    removeConstraint();
+}
 
-MtObject* uCnsEdit::MyDTI::newInstance() const {
-    return new (16u) uCnsEdit;
+void uCnsEdit::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    if (Num == 0) {
+        return;
+    }
+    mJoint = (*pJnts)->mNo;
+    if (getModel() == nullptr) {
+        return;
+    }
+    setConstraint(getModel(), static_cast<s32>(mJoint));
+}
+
+__attribute__((weak)) void uCnsEdit::adjust(uModel::Joint* pJnt, uModel* pModel) {
+    DDON_STUB("uCnsEdit::adjust")
+    /* stub */
+}
+
+void uCnsEdit::draw(cDraw* pDraw) {
+}
+
+void uCnsEdit::setResource(cResource* pRes) {
+}
+
+cResource* uCnsEdit::getResource() {
+    return nullptr;
+}
+
+const MtDTI& uCnsEdit::getDTI() const {
+    return uCnsEdit::DTI;
 }
 

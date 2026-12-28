@@ -142,17 +142,26 @@ class MtUI;
 namespace nDraw { struct MAPPED_TEXTURE; }
 namespace nDraw { class MaterialSSS; }
 namespace nDraw { class Scene; }
+class rRenderTargetTexture;
 class sCamera;
+class sRender;
 class rRenderTargetTexture;
 
 namespace sce { namespace Gnm { class DataFormat; } }
 namespace sce { namespace Gnm { class DepthRenderTarget; } }
 namespace sce { namespace Gnm { class RenderTarget; } }
 namespace sce { namespace Gnm { class Texture; } }
+class uGrassReceiver;
+class uMirage;
 class uPointShadow;
+class uProjectionEffect;
+class uReflectionMap;
+class uReflectiveShadowMap;
 class uShadow;
 class uSimSoftBody;
+class uSky;
 class uVtxDisplacementCtrl;
+class uWater;
 
 namespace nDraw {
     enum FORMAT_TYPE
@@ -313,6 +322,7 @@ namespace nDraw {
 namespace nDraw {
     class RenderTargetView : public nDraw::Resource
     {
+        friend class ::sRender;
     public:
         class MyDTI;
     public:
@@ -371,11 +381,19 @@ namespace nDraw {
     friend class ::rRenderTargetTexture;
         friend class nDraw::MaterialSSS;
         friend class nDraw::Scene;
+        friend class ::rRenderTargetTexture;
         friend class ::sCamera;
+        friend class ::uGrassReceiver;
+        friend class ::uMirage;
         friend class ::uPointShadow;
+        friend class ::uProjectionEffect;
+        friend class ::uReflectionMap;
+        friend class ::uReflectiveShadowMap;
         friend class ::uShadow;
         friend class ::uSimSoftBody;
+        friend class ::uSky;
         friend class ::uVtxDisplacementCtrl;
+        friend class ::uWater;
     public:
         class MyDTI;
     public:
@@ -560,9 +578,33 @@ inline u32 nDraw::Texture::getViewNum() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline u32 nDraw::DepthStencilView::getHeight() const {
+    // unproven
+    return mHeight;
+}
+
+inline nDraw::Texture* nDraw::DepthStencilView::getTexture() const {
+    // unproven
+    return mpTexture;
+}
+
+inline u32 nDraw::DepthStencilView::getWidth() const {
+    // unproven
+    return mWidth;
+}
+
 inline u32 nDraw::RenderTargetView::getHeight() const {
     // unproven
     return mHeight;
+}
+
+inline u32 nDraw::RenderTargetView::getMiscFlags() const {
+    return mMiscFlags;
+}
+
+inline nDraw::Texture* nDraw::RenderTargetView::getTexture() const {
+    // unproven
+    return mpTexture;
 }
 
 inline u32 nDraw::RenderTargetView::getWidth() const {

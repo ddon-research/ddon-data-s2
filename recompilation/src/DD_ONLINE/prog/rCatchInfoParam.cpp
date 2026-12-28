@@ -13,8 +13,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCatchInfoParam::getDTI() const {
-    return cCatchInfoParam::DTI;
+inline cCatchInfoParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCatchInfoParam::MyDTI cCatchInfoParam::DTI("cCatchInfoParam", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rCatchInfoParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCatchInfoParam::MyDTI rCatchInfoParam::DTI("rCatchInfoParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCatchInfoParam::MyDTI::newInstance() const {
+    return new (16u) cCatchInfoParam;
+}
+
+MtObject* rCatchInfoParam::MyDTI::newInstance() const {
+    return new (16u) rCatchInfoParam;
 }
 
 void cCatchInfoParam::createProperty(MtPropertyList& s) {
@@ -28,18 +40,6 @@ void cCatchInfoParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "レバガチャ点数", &mLeverGachaPoint, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "スレーブ側で距離チェックする", &mIsCheckSlaveDist, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "スレーブ側でのチェック距離", &mCheckSlaveDist, 0u, 0u);
-}
-
-inline cCatchInfoParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCatchInfoParam::MyDTI cCatchInfoParam::DTI("cCatchInfoParam", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* cCatchInfoParam::MyDTI::newInstance() const {
-    return new (16u) cCatchInfoParam;
-}
-
-const MtDTI& rCatchInfoParam::getDTI() const {
-    return rCatchInfoParam::DTI;
 }
 
 bool rCatchInfoParam::loadData(MtDataReader& in, cCatchInfoParam* pData) {
@@ -56,24 +56,24 @@ bool rCatchInfoParam::loadData(MtDataReader& in, cCatchInfoParam* pData) {
     return true;
 }
 
+void rCatchInfoParam::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+}
+
+const MtDTI& cCatchInfoParam::getDTI() const {
+    return cCatchInfoParam::DTI;
+}
+
+const MtDTI& rCatchInfoParam::getDTI() const {
+    return rCatchInfoParam::DTI;
+}
+
 MT_CTSTR rCatchInfoParam::getExt() const {
     return "cip";
 }
 
 u32 rCatchInfoParam::getDataVersion() const {
     return 18;
-}
-
-void rCatchInfoParam::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-}
-
-inline rCatchInfoParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCatchInfoParam::MyDTI rCatchInfoParam::DTI("rCatchInfoParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCatchInfoParam::MyDTI::newInstance() const {
-    return new (16u) rCatchInfoParam;
 }
 
 template cCatchInfoParam* rTbl2<cCatchInfoParam>::getData(unsigned int);

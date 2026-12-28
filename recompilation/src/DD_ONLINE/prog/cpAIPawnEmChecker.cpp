@@ -21,14 +21,19 @@
 #include "res_ptr.h"
 #include "sAIPawnTalkMgr.h"
 #include "sArchiveManager.h"
+#include "sEffectExt.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpAIPawnEmChecker::getDTI() const {
-    return cpAIPawnEmChecker::DTI;
+inline cpAIPawnEmChecker::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpAIPawnEmChecker::MyDTI cpAIPawnEmChecker::DTI("cpAIPawnEmChecker", &::cpComponent::DTI, 128ul, 0u, 0u);
+
+MtObject* cpAIPawnEmChecker::MyDTI::newInstance() const {
+    return new (16u) cpAIPawnEmChecker;
 }
 
 void* cpAIPawnEmChecker::operator new(size_t sz, u32 align) {
@@ -49,26 +54,84 @@ void cpAIPawnEmChecker::setup() {
     }
 }
 
-__attribute__((weak)) void cpAIPawnEmChecker::move() {
-    DDON_STUB("cpAIPawnEmChecker::move")
-    /* stub */
+void cpAIPawnEmChecker::move() {
+    updateActiveAIPawnEmPrmNode();
+    updateEnableSearchCore();
+}
+
+void cpAIPawnEmChecker::updateActiveAIPawnEmPrmNode() {
+    mActivePrmNode.erase();
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (p_owner == nullptr) {
+        return;
+    }
+    rAIPawnEmParam* p_prm = getAIPawnEmParam();
+    if (p_prm == nullptr) {
+        return;
+    }
+    cpRegionStatusCtrl* p_reg_st = p_owner->getRegionStatusCtrlPtr();
+    if (p_reg_st == nullptr) {
+        return;
+    }
+    cpCorePointCtrl* p_cp_ctrl = nullptr;
+    if (p_owner->isEnemy()) {
+        uEnemy* p_em = static_cast<uEnemy*>(p_owner);
+        p_cp_ctrl = p_em->mpCorePointCtrl;
+    }
+    u32 num = p_prm->getDataNum();
+    s32 status_no = p_reg_st->getStatusNo();
+    mActivePrmNode.reserve(num);
+    for (u32 i = 0; i < num; i++) {
+        cAIPawnEmNode* p_node = p_prm->getData(i);
+        s32 node_status = p_node->mEmStatusNo;
+        if (node_status >= 0 && status_no != node_status) {
+            continue;
+        }
+        s32 region_no = p_node->mActiveCoreRegionNo;
+        if (region_no >= 0) {
+            if (p_cp_ctrl == nullptr || !p_cp_ctrl->isCorePointActive(region_no, nRegionStatus::CORE_POINT_TYPE_CORE_POINT)) {
+                continue;
+            }
+            if (!sAIPawnTalkMgr::getInstance()->mIsSituationTargetCore && 0.0f >= sAIPawnTalkMgr::getInstance()->mPawnTalknTargetCoreTimer) {
+                sAIPawnTalkMgr::getInstance()->setIsSituationTargetCore(true);
+            }
+        }
+        region_no = p_node->mActiveMaskEffectResionNo;
+        if (region_no >= 0) {
+            if (p_cp_ctrl == nullptr || !p_cp_ctrl->isCorePointActive(region_no, nRegionStatus::CORE_POINT_TYPE_EROSION_ALL)) {
+                continue;
+            }
+        }
+        if (p_owner->isEnemy()) {
+            bool skip_flg = false;
+            uEnemy* p_em = static_cast<uEnemy*>(p_owner);
+            switch (p_node->mEmSpStatus) {
+            case cAIPawnEmNode::SP_STATE_YUSA_CHANGE_OCD:
+                skip_flg = !p_em->isActiveShakeChanceTime(nObjCollision::SHAKE_CHANCE_TYPE_SHRINK);
+                break;
+            case cAIPawnEmNode::SP_STATE_YUSA_CHANGE_SEQ:
+                skip_flg = !p_em->isActiveShakeChanceTime(nObjCollision::SHAKE_CHANCE_TYPE_SEQUENCE);
+                break;
+            case cAIPawnEmNode::SP_STATE_YUSA_CHANGE_ALL:
+                skip_flg = !p_em->isActiveShakeChanceTime();
+                break;
+            }
+            if (skip_flg) {
+                continue;
+            }
+        }
+        if (static_cast<u32>(p_node->mLayer) <= 63) {
+            cpObjCollisionBase* pObjCollision = p_owner->getObjCollisionPtr();
+            if (pObjCollision != nullptr && !pObjCollision->isLayerOn(p_node->mLayer)) {
+                continue;
+            }
+        }
+        mActivePrmNode.add(p_node);
+    }
 }
 
 void cpAIPawnEmChecker::updatePtr() {
     this->cpComponent::updatePtr();
-}
-
-__attribute__((weak)) void cpAIPawnEmChecker::updateActiveAIPawnEmPrmNode() {
-    DDON_STUB("cpAIPawnEmChecker::updateActiveAIPawnEmPrmNode")
-    /* stub */
-}
-
-u32 cpAIPawnEmChecker::getActivePrmNodeNum() const {
-    return mActivePrmNode.mLength;
-}
-
-const cAIPawnEmNode* cpAIPawnEmChecker::getActivePrmNode(u32 idx) const {
-    return static_cast<const cAIPawnEmNode*>(mActivePrmNode.mpArray[idx]);
 }
 
 f32 cpAIPawnEmChecker::getDistance() const {
@@ -101,44 +164,12 @@ bool cpAIPawnEmChecker::isEnableSearchCore() const {
     return mIsEnableSearchCore;
 }
 
-void cpAIPawnEmChecker::getActiveAIPawnEmPrmNode(MtTypedArray<cAIPawnEmNode>& dst) {
-    // Approximate from the ELF
-    u32 num = mActivePrmNode.mLength;
-    if (num != 0) {
-        u32 v0_0 = dst.mLength;
-        u32 v0_4 = dst.mBufsiz;
-        unsigned int i0_9 = 0;
-        u32 v1_0;
-        u32 v1_4;
-        for (;;) {
-            MtObject* t0 = mActivePrmNode.getBuffer()[static_cast<int>(i0_9)];
-            if (v0_0 < v0_4) {
-                dst.mLength = v0_0 + 1u;
-                dst.mpArray[v0_0] = t0;
-                v1_0 = v0_0 + 1u;
-                v1_4 = v0_4;
-            } else {
-                void* t1 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(v0_4 + 32u) * 8, 16u);
-                memset(t1, 0, static_cast<size_t>(v0_4 + 32u) * 8);
-                memcpy(t1, static_cast<const void*>(dst.mpArray), static_cast<size_t>(dst.mLength) * 8);
-                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(dst.mpArray));
-                dst.mpArray = static_cast<MtObject* *>(t1);
-                dst.mBufsiz = v0_4 + 32u;
-                u32 t2 = dst.mLength;
-                dst.mLength = t2 + 1u;
-                dst.mpArray[t2] = t0;
-                v1_0 = t2 + 1u;
-                v1_4 = v0_4 + 32u;
-            }
-            if (num != (i0_9 + 1u)) {
-                v0_0 = v1_0;
-                v0_4 = v1_4;
-                i0_9 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
+u32 cpAIPawnEmChecker::getActivePrmNodeNum() const {
+    return mActivePrmNode.mLength;
+}
+
+const cAIPawnEmNode* cpAIPawnEmChecker::getActivePrmNode(u32 idx) const {
+    return static_cast<const cAIPawnEmNode*>(mActivePrmNode.mpArray[idx]);
 }
 
 __attribute__((weak)) bool cpAIPawnEmChecker::isWeakAttr(u32 attr) const {
@@ -146,12 +177,15 @@ __attribute__((weak)) bool cpAIPawnEmChecker::isWeakAttr(u32 attr) const {
     return {};
 }
 
-inline cpAIPawnEmChecker::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpAIPawnEmChecker::getActiveAIPawnEmPrmNode(MtTypedArray<cAIPawnEmNode>& dst) {
+    u32 num = mActivePrmNode.length();
+    for (u32 i = 0; i < num; i++) {
+        dst.add(mActivePrmNode[i]);
+    }
+}
 
-cpAIPawnEmChecker::MyDTI cpAIPawnEmChecker::DTI("cpAIPawnEmChecker", &::cpComponent::DTI, 128ul, 0u, 0u);
-
-MtObject* cpAIPawnEmChecker::MyDTI::newInstance() const {
-    return new (16u) cpAIPawnEmChecker;
+const MtDTI& cpAIPawnEmChecker::getDTI() const {
+    return cpAIPawnEmChecker::DTI;
 }
 
 template MtTypedArray<cAIPawnEmNode>::~MtTypedArray();

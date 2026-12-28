@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sMouseExt::getDTI() const {
-    return sMouseExt::DTI;
+inline sMouseExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sMouseExt::MyDTI sMouseExt::DTI("sMouseExt", &::sMouse::DTI, 2768ul, 0u, 0u);
+
+MtObject* sMouseExt::MyDTI::newInstance() const {
+    return new (16u) sMouseExt;
 }
 
 void* sMouseExt::operator new(size_t sz, u32 align) {
@@ -79,11 +83,7 @@ bool sMouseExt::isConnect() {
     return isMouseConnected(0);
 }
 
-inline sMouseExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sMouseExt::MyDTI sMouseExt::DTI("sMouseExt", &::sMouse::DTI, 2768ul, 0u, 0u);
-
-MtObject* sMouseExt::MyDTI::newInstance() const {
-    return new (16u) sMouseExt;
+const MtDTI& sMouseExt::getDTI() const {
+    return sMouseExt::DTI;
 }
 

@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cIncreaseParam2::getDTI() const {
-    return cIncreaseParam2::DTI;
+inline cIncreaseParam2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cIncreaseParam2::MyDTI cIncreaseParam2::DTI("cIncreaseParam2", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rJobLevelUpTbl2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rJobLevelUpTbl2::MyDTI rJobLevelUpTbl2::DTI("rJobLevelUpTbl2", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cIncreaseParam2::MyDTI::newInstance() const {
+    return new (16u) cIncreaseParam2;
 }
 
 void cIncreaseParam2::createProperty(MtPropertyList& s) {
@@ -21,18 +29,6 @@ void cIncreaseParam2::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mDef", &mDef, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMAtk", &mMAtk, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mMDef", &mMDef, 0u, 0u);
-}
-
-inline cIncreaseParam2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cIncreaseParam2::MyDTI cIncreaseParam2::DTI("cIncreaseParam2", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cIncreaseParam2::MyDTI::newInstance() const {
-    return new (16u) cIncreaseParam2;
-}
-
-const MtDTI& rJobLevelUpTbl2::getDTI() const {
-    return rJobLevelUpTbl2::DTI;
 }
 
 bool rJobLevelUpTbl2::loadData(MtDataReader& in, cIncreaseParam2* pData) {
@@ -48,20 +44,24 @@ bool rJobLevelUpTbl2::loadData(MtDataReader& in, cIncreaseParam2* pData) {
     }
 }
 
+MtObject* rJobLevelUpTbl2::MyDTI::newInstance() const {
+    return new (16u) rJobLevelUpTbl2;
+}
+
+const MtDTI& cIncreaseParam2::getDTI() const {
+    return cIncreaseParam2::DTI;
+}
+
+const MtDTI& rJobLevelUpTbl2::getDTI() const {
+    return rJobLevelUpTbl2::DTI;
+}
+
 MT_CTSTR rJobLevelUpTbl2::getExt() const {
     return "jlt2";
 }
 
 u32 rJobLevelUpTbl2::getDataVersion() const {
     return 1;
-}
-
-inline rJobLevelUpTbl2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rJobLevelUpTbl2::MyDTI rJobLevelUpTbl2::DTI("rJobLevelUpTbl2", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rJobLevelUpTbl2::MyDTI::newInstance() const {
-    return new (16u) rJobLevelUpTbl2;
 }
 
 template cIncreaseParam2* rTbl2<cIncreaseParam2>::getData(unsigned int);

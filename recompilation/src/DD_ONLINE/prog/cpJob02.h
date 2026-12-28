@@ -348,6 +348,20 @@ inline cpJob02::cKaenKoromoInfo::cKaenKoromoInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uHuman.h"
+
+inline void cpJob02::checkCs03AvoidFlg() {
+    if (mpHuman->getActMgrPtr() != nullptr) {
+        u32 ActNo = mpHuman->getActMgrPtr()->getActionNo();
+        if (ActNo == nHuman::ACT_JOB02_CUSTOM03) {
+            mIsAvoid_CS03 = true;
+        }
+    }
+}
+
+inline void cpJob02::countupSecondJump() {
+    mSeocndJumpCount++;
+}
 
 inline u32 cpJob02::getCHeckPhase() const {
     // unproven
@@ -359,8 +373,36 @@ inline const cpJob02::cPullUpInfo& cpJob02::getPullUpInfo() const {
     return mPullUpInfo;
 }
 
+inline bool cpJob02::isCS12CounterLarge() const {
+    return mCS12CounterType == eCS12CounterLarge;
+}
+
+inline bool cpJob02::isCS12CounterSmall() const {
+    return mCS12CounterType == eCS12CounterSmall;
+}
+
 inline bool cpJob02::isEnableCustom06() const {
     return this->mCustom06WaitTime <= 0.0f;
+}
+
+inline bool cpJob02::isKaenKoromoEnable() const {
+    return mKaenkoromoInfo.isKaenKoromoEnable();
+}
+
+inline bool cpJob02::isLockOnMode() const {
+    return mIsLockOnMode;
+}
+
+inline void cpJob02::setCounterWait(bool flag) {
+    mIsCaounterWait = flag;
+}
+
+inline void cpJob02::setWireHitPos(const MtVector3& pos) {
+    mWireHitPos = pos;
+}
+
+inline bool cpJob02::cKaenKoromoInfo::isKaenKoromoEnable() const {
+    return mTimer > 0.0f;
 }
 
 inline cpJob02::cPullUpInfo::cPullUpInfo() {

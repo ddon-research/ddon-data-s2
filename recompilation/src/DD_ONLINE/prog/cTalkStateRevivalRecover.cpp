@@ -33,8 +33,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateRevivalRecover::getDTI() const {
-    return cTalkStateRevivalRecover::DTI;
+inline cTalkStateRevivalRecover::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateRevivalRecover::MyDTI cTalkStateRevivalRecover::DTI("cTalkStateRevivalRecover", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateRevivalRecover::MyDTI::newInstance() const {
+    return new (16u) cTalkStateRevivalRecover;
 }
 
 void* cTalkStateRevivalRecover::operator new(size_t sz, u32 align) {
@@ -183,11 +187,7 @@ cTalkStateRevivalRecover::~cTalkStateRevivalRecover() {
 void cTalkStateRevivalRecover::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateRevivalRecover::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateRevivalRecover::MyDTI cTalkStateRevivalRecover::DTI("cTalkStateRevivalRecover", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateRevivalRecover::MyDTI::newInstance() const {
-    return new (16u) cTalkStateRevivalRecover;
+const MtDTI& cTalkStateRevivalRecover::getDTI() const {
+    return cTalkStateRevivalRecover::DTI;
 }
 

@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::UserIgnoreListGetReqCtx::getDTI() const {
-    return nCaplink::UserIgnoreListGetReqCtx::DTI;
+inline nCaplink::UserIgnoreListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::UserIgnoreListGetReqCtx::MyDTI nCaplink::UserIgnoreListGetReqCtx::DTI("UserIgnoreListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
+
+MtObject* nCaplink::UserIgnoreListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserIgnoreListGetReqCtx;
 }
 
 void* nCaplink::UserIgnoreListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -111,14 +115,6 @@ void nCaplink::UserIgnoreListGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::UserIgnoreListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::UserIgnoreListGetReqCtx::MyDTI nCaplink::UserIgnoreListGetReqCtx::DTI("UserIgnoreListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
-
-MtObject* nCaplink::UserIgnoreListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::UserIgnoreListGetReqCtx;
 }
 
 void nCaplink::UserIgnoreListGetReqCtx::JsonParser::beginArray() {
@@ -260,5 +256,9 @@ void nCaplink::UserIgnoreListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::UserIgnoreListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::UserIgnoreListGetReqCtx::getDTI() const {
+    return nCaplink::UserIgnoreListGetReqCtx::DTI;
 }
 

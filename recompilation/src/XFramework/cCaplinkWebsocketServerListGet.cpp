@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::WebsocketServerListGetReqCtx::getDTI() const {
-    return nCaplink::WebsocketServerListGetReqCtx::DTI;
+inline nCaplink::WebsocketServerListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::WebsocketServerListGetReqCtx::MyDTI nCaplink::WebsocketServerListGetReqCtx::DTI("WebsocketServerListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
+
+MtObject* nCaplink::WebsocketServerListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::WebsocketServerListGetReqCtx;
 }
 
 void* nCaplink::WebsocketServerListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -31,9 +35,58 @@ nCaplink::WebsocketServerListGetReqCtx::WebsocketServerListGetReqCtx() : nCaplin
     mWebsocketServerInfoTbl.mAutoDelete = true;
 }
 
-__attribute__((weak)) void nCaplink::WebsocketServerListGetReqCtx::update() {
-    DDON_STUB("nCaplink::WebsocketServerListGetReqCtx::update")
-    /* stub */
+void nCaplink::WebsocketServerListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::WebsocketServerListGetAns* pListener = static_cast<nCaplink::WebsocketServerListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::WebsocketServerListGetAns* pListener = static_cast<nCaplink::WebsocketServerListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setTotal(mTotal);
+                    pListener->setWebsocketServerInfoTbl(&mWebsocketServerInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::WebsocketServerListGetAns* pListener = static_cast<nCaplink::WebsocketServerListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::WebsocketServerListGetAns* pListener = static_cast<nCaplink::WebsocketServerListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
 void nCaplink::WebsocketServerListGetReqCtx::request() {
@@ -50,14 +103,6 @@ void nCaplink::WebsocketServerListGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::WebsocketServerListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::WebsocketServerListGetReqCtx::MyDTI nCaplink::WebsocketServerListGetReqCtx::DTI("WebsocketServerListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
-
-MtObject* nCaplink::WebsocketServerListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::WebsocketServerListGetReqCtx;
 }
 
 void nCaplink::WebsocketServerListGetReqCtx::JsonParser::beginArray() {
@@ -231,5 +276,9 @@ void nCaplink::WebsocketServerListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::WebsocketServerListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::WebsocketServerListGetReqCtx::getDTI() const {
+    return nCaplink::WebsocketServerListGetReqCtx::DTI;
 }
 

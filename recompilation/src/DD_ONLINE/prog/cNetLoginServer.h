@@ -527,6 +527,20 @@ inline sNetworkExt::NET_STAT cNetLoginServer::getStatus(u32 comId) {
     return mStatus[comId];
 }
 
+inline bool cNetLoginServer::isWaitCreateCharacter() {
+    return mIsWaitCreateCharacter;
+}
+
+inline void cNetLoginServer::recvResult(u32 commandId, MT_CTSTR funcStr, MT_CTSTR logStr, s32 error, bool isSuccessLog, bool isErrorDialog) {
+    // unproven
+    mErrorCode[commandId] = static_cast<nError::ERROR_CODE>(error);
+    if (error == 0) {
+        mStatus[commandId] = sNetworkExt::NET_STAT_SUCCESS;
+    } else {
+        mStatus[commandId] = sNetworkExt::NET_STAT_ERROR;
+    }
+}
+
 inline void cNetLoginServer::reqSpecialFreeMsg(MT_CTSTR pMsg, bool isLogout, bool isReturnLauncher) {
     reqSpecialErrorCore(-1, pMsg, nullptr, isLogout, isReturnLauncher);
 }
@@ -569,6 +583,10 @@ inline void cNetLoginServer::setIsNgErrorDialog(u32 comId, bool flag) {
     mIsNgErrorDialog[comId] = flag;
 }
 
+inline void cNetLoginServer::setIsReceivedOpenKey(bool flag) {
+    mIsReceivedOpenKey = flag;
+}
+
 inline void cNetLoginServer::setIsWaitDecideCharacter(bool flag) {
     mIsWaitDecideCharacter = flag;
 }
@@ -590,6 +608,7 @@ inline void cNetLoginServer::startComTimer(u32 comId) {
 }
 
 inline void cNetLoginServer::cCtrlFlow::clear(bool isCallback) {
+    // unproven
     mRno0 = 0;
     mRno1 = 0;
     mCommand = 0;
@@ -618,6 +637,15 @@ inline s32 cSeedLoginSvConnection::Send_C2L_DECIDE_CHARACTER_ID_REQ(u32 in_Chara
         return 1;
     }
     return 0;
+}
+
+inline cSeedLoginSvConnection::cSeedLoginSvConnection() : mpManager(nullptr) {
+    MT_CHAR InitKey[64];
+    memset(InitKey, 0, sizeof(InitKey));
+    setSessionKeyPrivate(InitKey);
+    setLoginWithSessionKeyPrivate(false);
+    setLoginSuccessPrivate(false);
+    init();
 }
 
 inline cSeedLoginSvConnection::cSeedLoginSvConnection(cNetLoginServer* psvt) : mpManager(psvt) {

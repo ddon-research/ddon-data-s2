@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpActionSelect::getDTI() const {
-    return cpActionSelect::DTI;
+inline cpActionSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpActionSelect::MyDTI cpActionSelect::DTI("cpActionSelect", &::cpComponent::DTI, 360ul, 0u, 0u);
+
+MtObject* cpActionSelect::MyDTI::newInstance() const {
+    return new (16u) cpActionSelect;
 }
 
 void* cpActionSelect::operator new(size_t sz, u32 align) {
@@ -48,6 +52,12 @@ void cpActionSelect::setup() {
     this->cpComponent::setup();
 }
 
+void cpActionSelect::setupComponentPtr() {
+    mpKeyCommand = static_cast<cpKeyCommand*>(find(cpKeyCommand::DTI, true, true));
+    mpEnemy = static_cast<cpEnemyThink*>(find(cpEnemyThink::DTI, true, true));
+    mpSlave = static_cast<cpSlave*>(find(cpSlave::DTI, true, true));
+}
+
 void cpActionSelect::move() {
 }
 
@@ -63,12 +73,6 @@ void cpActionSelect::updatePtr() {
         return;
     }
     mpModel = nullptr;
-}
-
-void cpActionSelect::setupComponentPtr() {
-    mpKeyCommand = static_cast<cpKeyCommand*>(find(cpKeyCommand::DTI, true, true));
-    mpEnemy = static_cast<cpEnemyThink*>(find(cpEnemyThink::DTI, true, true));
-    mpSlave = static_cast<cpSlave*>(find(cpSlave::DTI, true, true));
 }
 
 u32 cpActionSelect::getDamageAction() {
@@ -115,21 +119,6 @@ u32 cpActionSelect::getTouchAction() {
     return ActNo;
 }
 
-u32 cpActionSelect::getAutoAction() {
-    u32 ActNo = -1;
-    for (u32 i = 0; i < callbackGetAutoAction.mArrayLength; i++) {
-        MtObject* pObj = callbackGetAutoAction.getObjectAt(i);
-        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
-            cpComponent* pComp = static_cast<cpComponent*>(pObj);
-            if (pComp->isActive()) {
-                ActNo = callbackGetAutoAction.executeAt(i);
-                break;
-            }
-        }
-    }
-    return ActNo;
-}
-
 u32 cpActionSelect::getEndAction() {
     u32 ActNo = -1;
     for (u32 i = 0; i < callbackGetEndAction.mArrayLength; i++) {
@@ -160,9 +149,19 @@ u32 cpActionSelect::getRequestAction() {
     return ActNo;
 }
 
-__attribute__((weak)) u32 cpActionSelect::getAction() {
-    DDON_STUB("cpActionSelect::getAction")
-    return {};
+u32 cpActionSelect::getAutoAction() {
+    u32 ActNo = -1;
+    for (u32 i = 0; i < callbackGetAutoAction.mArrayLength; i++) {
+        MtObject* pObj = callbackGetAutoAction.getObjectAt(i);
+        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
+            cpComponent* pComp = static_cast<cpComponent*>(pObj);
+            if (pComp->isActive()) {
+                ActNo = callbackGetAutoAction.executeAt(i);
+                break;
+            }
+        }
+    }
+    return ActNo;
 }
 
 void cpActionSelect::clearLocalRequestAction() {
@@ -181,9 +180,50 @@ void cpActionSelect::clearLocalRequestAction() {
     }
 }
 
-__attribute__((weak)) void cpActionSelect::clearReserveAction() {
-    DDON_STUB("cpActionSelect::clearReserveAction")
-    /* stub */
+void cpActionSelect::clearReserveAction() {
+    for (u32 i = 0; i < callbackClearReserveAct.length(); i++) {
+        MtObject* pObj = callbackClearReserveAct.getObjectAt(i);
+        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
+            cpComponent* pComp = static_cast<cpComponent*>(pObj);
+            if (pComp->isActive()) {
+                cDelegateBase::cNodeT<void (MtObject::*)()>* pNode = callbackClearReserveAct.getNodeAt(i);
+                if (pNode != nullptr) {
+                    (pNode->mpThis->*pNode->mpFunc)();
+                }
+            }
+        }
+    }
+}
+
+u32 cpActionSelect::getAction() {
+    u32 ActNo = -1;
+    for (u32 i = 0; i < callbackGetAction.mArrayLength; i++) {
+        MtObject* pObj = callbackGetAction.getObjectAt(i);
+        if (pObj != nullptr && pObj->isKindOf(cpComponent::DTI)) {
+            cpComponent* pComp = static_cast<cpComponent*>(pObj);
+            if (pComp->isActive()) {
+                ActNo = callbackGetAction.executeAt(i);
+                break;
+            }
+        }
+    }
+    return ActNo;
+}
+
+f32 cpActionSelect::getMoveSpeed() {
+    if (mpKeyCommand != nullptr) {
+        return mpKeyCommand->getMoveSpeed();
+    } else {
+        return 1.0f;
+    }
+}
+
+u32 cpActionSelect::getMoveType() {
+    if (mpKeyCommand != nullptr) {
+        return mpKeyCommand->getMoveType();
+    } else {
+        return 0;
+    }
 }
 
 f32 cpActionSelect::getAngleY() {
@@ -215,22 +255,6 @@ f32 cpActionSelect::getAngleYActBegin(u32 actNo) {
     return mpModel->getFinalAngleY();
 }
 
-f32 cpActionSelect::getMoveSpeed() {
-    if (mpKeyCommand != nullptr) {
-        return mpKeyCommand->getMoveSpeed();
-    } else {
-        return 1.0f;
-    }
-}
-
-u32 cpActionSelect::getMoveType() {
-    if (mpKeyCommand != nullptr) {
-        return mpKeyCommand->getMoveType();
-    } else {
-        return 0;
-    }
-}
-
 f32 cpActionSelect::getMoveLvLX() {
     if (mpKeyCommand != nullptr) {
         return mpKeyCommand->getMoveLvLX();
@@ -239,11 +263,7 @@ f32 cpActionSelect::getMoveLvLX() {
     }
 }
 
-inline cpActionSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpActionSelect::MyDTI cpActionSelect::DTI("cpActionSelect", &::cpComponent::DTI, 360ul, 0u, 0u);
-
-MtObject* cpActionSelect::MyDTI::newInstance() const {
-    return new (16u) cpActionSelect;
+const MtDTI& cpActionSelect::getDTI() const {
+    return cpActionSelect::DTI;
 }
 

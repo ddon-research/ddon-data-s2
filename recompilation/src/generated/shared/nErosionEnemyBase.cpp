@@ -11,12 +11,16 @@
 #endif
 
 u32 nErosionEnemyBase::getErosionColBank(uDDOModel* pOwner) {
-    // Approximate from the ELF
-    if (pOwner != nullptr) {
-        if (!pOwner->mIsEnemy) {
-            return static_cast<unsigned int>(14ul - (static_cast<unsigned long>((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pOwner) + 8040)) & 1024) >> 10));
-        }
+    u32 bank;
+    if (pOwner == nullptr) {
+        bank = nHuman::COL_BANK_HMEM_ATK;
+    } else if (pOwner->isEnemy()) {
+        bank = nHuman::COL_BANK_HMEM_ATK;
+    } else if (pOwner->isHumanEnemy()) {
+        bank = nHuman::COL_BANK_EROSION;
+    } else {
+        bank = nHuman::COL_BANK_HMEM_ATK;
     }
-    return 14;
+    return bank;
 }
 

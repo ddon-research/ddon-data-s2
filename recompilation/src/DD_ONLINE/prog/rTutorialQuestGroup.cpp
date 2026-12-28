@@ -18,8 +18,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rTutorialQuestGroup::getDTI() const {
-    return rTutorialQuestGroup::DTI;
+inline rTutorialQuestGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTutorialQuestGroup::MyDTI rTutorialQuestGroup::DTI("rTutorialQuestGroup", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rTutorialQuestGroup::cGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTutorialQuestGroup::cGroup::MyDTI rTutorialQuestGroup::cGroup::DTI("rTutorialQuestGroup::cGroup", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rTutorialQuestGroup::cGroup::cQuestId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTutorialQuestGroup::cGroup::cQuestId::MyDTI rTutorialQuestGroup::cGroup::cQuestId::DTI("rTutorialQuestGroup::cGroup::cQuestId", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* rTutorialQuestGroup::MyDTI::newInstance() const {
+    return new (16u) rTutorialQuestGroup;
 }
 
 const rTutorialQuestGroup::cGroup* rTutorialQuestGroup::getGroup(u32 groupId) const {
@@ -96,16 +108,8 @@ bool rTutorialQuestGroup::load(MtStream& in) {
     return false;
 }
 
-inline rTutorialQuestGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTutorialQuestGroup::MyDTI rTutorialQuestGroup::DTI("rTutorialQuestGroup", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rTutorialQuestGroup::MyDTI::newInstance() const {
-    return new (16u) rTutorialQuestGroup;
-}
-
-const MtDTI& rTutorialQuestGroup::cGroup::getDTI() const {
-    return rTutorialQuestGroup::cGroup::DTI;
+MtObject* rTutorialQuestGroup::cGroup::MyDTI::newInstance() const {
+    return new (16u) rTutorialQuestGroup::cGroup;
 }
 
 u32 rTutorialQuestGroup::cGroup::getQuestIdNum() const {
@@ -170,16 +174,8 @@ void rTutorialQuestGroup::cGroup::load(MtDataReader& r) {
     nDDOIO::readMtArray(r, mQuestIds);
 }
 
-inline rTutorialQuestGroup::cGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTutorialQuestGroup::cGroup::MyDTI rTutorialQuestGroup::cGroup::DTI("rTutorialQuestGroup::cGroup", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* rTutorialQuestGroup::cGroup::MyDTI::newInstance() const {
-    return new (16u) rTutorialQuestGroup::cGroup;
-}
-
-const MtDTI& rTutorialQuestGroup::cGroup::cQuestId::getDTI() const {
-    return rTutorialQuestGroup::cGroup::cQuestId::DTI;
+MtObject* rTutorialQuestGroup::cGroup::cQuestId::MyDTI::newInstance() const {
+    return new (16u) rTutorialQuestGroup::cGroup::cQuestId;
 }
 
 rTutorialQuestGroup::cGroup::cQuestId::~cQuestId() {
@@ -197,19 +193,23 @@ void rTutorialQuestGroup::cGroup::cQuestId::load(MtDataReader& r) {
     nDDOIO::readData(r, mId);
 }
 
-inline rTutorialQuestGroup::cGroup::cQuestId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTutorialQuestGroup::cGroup::cQuestId::MyDTI rTutorialQuestGroup::cGroup::cQuestId::DTI("rTutorialQuestGroup::cGroup::cQuestId", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* rTutorialQuestGroup::cGroup::cQuestId::MyDTI::newInstance() const {
-    return new (16u) rTutorialQuestGroup::cGroup::cQuestId;
+const MtDTI& rTutorialQuestGroup::getDTI() const {
+    return rTutorialQuestGroup::DTI;
 }
 
-template MtTypedArray<rTutorialQuestGroup::cGroup::cQuestId>::~MtTypedArray();
+const MtDTI& rTutorialQuestGroup::cGroup::getDTI() const {
+    return rTutorialQuestGroup::cGroup::DTI;
+}
+
+const MtDTI& rTutorialQuestGroup::cGroup::cQuestId::getDTI() const {
+    return rTutorialQuestGroup::cGroup::cQuestId::DTI;
+}
 
 template MtTypedArray<rTutorialQuestGroup::cGroup>::~MtTypedArray();
 
-template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<rTutorialQuestGroup::cGroup::cQuestId>&);
+template MtTypedArray<rTutorialQuestGroup::cGroup::cQuestId>::~MtTypedArray();
 
 template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<rTutorialQuestGroup::cGroup>&);
+
+template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<rTutorialQuestGroup::cGroup::cQuestId>&);
 

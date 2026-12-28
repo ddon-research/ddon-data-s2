@@ -21,6 +21,7 @@ class MtVector3;
 class cGeneralPoint;
 class cGeneralPointPtr;
 class cHumanCustomDodgeBeforeBase;
+class cJob01AttackL_Charge_Begin;
 class cJob02Custom01;
 class cJob02Custom01_attack01;
 class cJob05ProvokeLoop00;
@@ -1077,6 +1078,7 @@ public:
 
 class cStateActJob01AttackL : public cStateHumanBase
 {
+    friend class cJob01AttackL_Charge_Begin;
 public:
     class MyDTI;
 public:
@@ -1467,6 +1469,7 @@ public:
 
 class cStateChantBase : public cStateHumanBase
 {
+    friend class cStateJob04ChantCircle;
 public:
     class MyDTI;
 public:
@@ -1876,8 +1879,10 @@ inline cStateWallClimb::cStateWallClimb() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cpChantCommand.h"
+#include "sPlayerManager.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
+#include "uPlayer.h"
 
 inline bool cStateActCliff::checkIkEnable(bool isRight) {
     MtVector3 pos;
@@ -1910,8 +1915,52 @@ inline cStateActDodgeAction::cStateActDodgeAction() {
     // unproven
 }
 
+inline void cStateActDodgeAction::noticeDodgeSuccess() {
+    mIsDodgeSuccess = true;
+}
+
 inline void* cStateActDodgeAction::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cStateActDodgeAction::DTI)->memAlloc(sz, align, ::cStateActDodgeAction::DTI.::MtDTI::getID());
+}
+
+inline void cStateActSittingChair::invEtherHuman() {
+    if (mpHuman != nullptr && mpHuman->getCtrl() != nullptr) {
+        if (!mpHuman->getCtrl()->isDispEnable() || mpHuman->getCtrl()->mIsFadeOut) {
+            return;
+        }
+    }
+    if (!mpHuman->isMaster()) {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer != nullptr) {
+            if ((pPlayer->getWorldPos() - mpHuman->getWorldPos()).length() < 50.0f) {
+                mpHuman->startChangeTrp(0.0f, 15.0f);
+            } else {
+                mpHuman->startChangeTrp(1.0f, 15.0f);
+            }
+        }
+    }
+}
+
+inline void cStateJob02_CS01::decLoopNum() {
+    // unproven
+    mLoopNum--;
+}
+
+inline s32 cStateJob02_CS01::getLoopNum() const {
+    return mLoopNum;
+}
+
+inline bool cStateJob02_CS01::getRightFlag() const {
+    return mIsRight;
+}
+
+inline void cStateJob02_CS01::switch_LR() {
+    // unproven
+    mIsRight = !mIsRight;
+}
+
+inline bool cStateJob05Provoke::isHateUpEnable() const {
+    return mIsHateUpEnable;
 }
 
 inline void* cStateActBringOM::operator new(size_t sz, u32 align) {

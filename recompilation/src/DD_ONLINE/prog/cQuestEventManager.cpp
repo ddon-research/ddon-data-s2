@@ -14,17 +14,42 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestEventManager::getDTI() const {
-    return cQuestEventManager::DTI;
+inline cQuestEventManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestEventManager::MyDTI cQuestEventManager::DTI("cQuestEventManager", &::cQuestFunctionManagerBase::DTI, 72ul, 0u, 0u);
+
+inline cQuestEventManager::cEventListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestEventManager::cEventListener::MyDTI cQuestEventManager::cEventListener::DTI("cQuestEventManager::cEventListener", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline cQuestEventManager::cEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestEventManager::cEvent::MyDTI cQuestEventManager::cEvent::DTI("cQuestEventManager::cEvent", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cQuestEventManager::MyDTI::newInstance() const {
+    return new (16u) cQuestEventManager;
 }
 
 void* cQuestEventManager::operator new(size_t sz, u32 align) {
     return cQuestEventManager::getAllocator()->memAlloc(sz, align, cQuestEventManager::DTI.getID());
 }
 
-__attribute__((weak)) void cQuestEventManager::dispatch() {
-    DDON_STUB("cQuestEventManager::dispatch")
-    /* stub */
+void cQuestEventManager::dispatch() {
+    if (mQueue.length() == 0) {
+        return;
+    }
+    cEvent* pEv = mQueue[0];
+    mQueue.erase(pEv);
+    const u32 num = mListenerArray.length();
+    for (u32 i = 0; i < num; i++) {
+        cEventListener* pListener = mListenerArray[i];
+        if (pListener != nullptr) {
+            if (pListener->getEventNo() == pEv->mEventNo) {
+                pListener->callSubRoutine(pEv->getArg());
+            }
+        }
+    }
+    delete pEv;
 }
 
 void cQuestEventManager::addListener(u32 eventNo, MtObject* pClass, cQuestEventManager::PFUNC pFunc) {
@@ -141,31 +166,15 @@ cQuestEventManager::~cQuestEventManager() {
 void cQuestEventManager::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestEventManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestEventManager::MyDTI cQuestEventManager::DTI("cQuestEventManager", &::cQuestFunctionManagerBase::DTI, 72ul, 0u, 0u);
-
-MtObject* cQuestEventManager::MyDTI::newInstance() const {
-    return new (16u) cQuestEventManager;
-}
-
-const MtDTI& cQuestEventManager::cEventListener::getDTI() const {
-    return cQuestEventManager::cEventListener::DTI;
+MtObject* cQuestEventManager::cEventListener::MyDTI::newInstance() const {
+    return new (16u) cQuestEventManager::cEventListener;
 }
 
 cQuestEventManager::cEventListener::~cEventListener() {
 }
 
-inline cQuestEventManager::cEventListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestEventManager::cEventListener::MyDTI cQuestEventManager::cEventListener::DTI("cQuestEventManager::cEventListener", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* cQuestEventManager::cEventListener::MyDTI::newInstance() const {
-    return new (16u) cQuestEventManager::cEventListener;
-}
-
-const MtDTI& cQuestEventManager::cEvent::getDTI() const {
-    return cQuestEventManager::cEvent::DTI;
+MtObject* cQuestEventManager::cEvent::MyDTI::newInstance() const {
+    return new (16u) cQuestEventManager::cEvent;
 }
 
 cQuestEventManager::cEvent::~cEvent() {
@@ -176,12 +185,16 @@ cQuestEventManager::cEvent::~cEvent() {
     mpEventArg = nullptr;
 }
 
-inline cQuestEventManager::cEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cQuestEventManager::cEvent::getDTI() const {
+    return cQuestEventManager::cEvent::DTI;
+}
 
-cQuestEventManager::cEvent::MyDTI cQuestEventManager::cEvent::DTI("cQuestEventManager::cEvent", &::MtObject::DTI, 24ul, 0u, 0u);
+const MtDTI& cQuestEventManager::cEventListener::getDTI() const {
+    return cQuestEventManager::cEventListener::DTI;
+}
 
-MtObject* cQuestEventManager::cEvent::MyDTI::newInstance() const {
-    return new (16u) cQuestEventManager::cEvent;
+const MtDTI& cQuestEventManager::getDTI() const {
+    return cQuestEventManager::DTI;
 }
 
 template MtTypedArray<cQuestEventManager::cEvent>::~MtTypedArray();

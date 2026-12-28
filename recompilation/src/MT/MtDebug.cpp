@@ -8,6 +8,21 @@
 #define DDON_STUB(name)
 #endif
 
+void MtDebug::defaultTraceHandler(MT_CTSTR buf, void*) {
+}
+
+void MtDebug::defaultErrorHandler(MT_CTSTR buf, void*) {
+}
+
+void MtDebug::defaultWarningHandler(MT_CTSTR buf, void*) {
+}
+
+void MtDebug::defaultAbortHandler(MT_CTSTR buf, void*) {
+}
+
+void MtDebug::defaultInfoHandler(MT_CTSTR buf, void*) {
+}
+
 void MtDebug::setAbortHandler(void(*tout)(MT_CTSTR, void*), void* param) {
     mAbortHandler = (tout == nullptr) ? (&::MtDebug::defaultAbortHandler) : tout;
     mAbortParam = (tout == nullptr) ? static_cast<void*>(nullptr) : param;
@@ -22,20 +37,5 @@ void MtDebug::abort(MT_CTSTR format, ...) {
         mAbortHandler(buf, mAbortParam);
     }
     exit(1);
-}
-
-void MtDebug::defaultTraceHandler(MT_CTSTR buf, void*) {
-}
-
-void MtDebug::defaultWarningHandler(MT_CTSTR buf, void*) {
-}
-
-void MtDebug::defaultErrorHandler(MT_CTSTR buf, void*) {
-}
-
-void MtDebug::defaultAbortHandler(MT_CTSTR buf, void*) {
-}
-
-void MtDebug::defaultInfoHandler(MT_CTSTR buf, void*) {
 }
 

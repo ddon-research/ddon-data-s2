@@ -9,23 +9,23 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGUIDogmaOrbRes::getDTI() const {
-    return cGUIDogmaOrbRes::DTI;
-}
-
-cGUIDogmaOrbRes::~cGUIDogmaOrbRes() {
-}
-
 inline cGUIDogmaOrbRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cGUIDogmaOrbRes::MyDTI cGUIDogmaOrbRes::DTI("cGUIDogmaOrbRes", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rGUIDogmaOrb::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rGUIDogmaOrb::MyDTI rGUIDogmaOrb::DTI("rGUIDogmaOrb", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cGUIDogmaOrbRes::MyDTI::newInstance() const {
     return new (16u) cGUIDogmaOrbRes;
 }
 
-const MtDTI& rGUIDogmaOrb::getDTI() const {
-    return rGUIDogmaOrb::DTI;
+MtObject* rGUIDogmaOrb::MyDTI::newInstance() const {
+    return new (16u) rGUIDogmaOrb;
+}
+
+cGUIDogmaOrbRes::~cGUIDogmaOrbRes() {
 }
 
 bool rGUIDogmaOrb::loadData(MtDataReader& Reader, cGUIDogmaOrbRes* pData) {
@@ -38,6 +38,10 @@ bool rGUIDogmaOrb::loadData(MtDataReader& Reader, cGUIDogmaOrbRes* pData) {
     return true;
 }
 
+const MtDTI& rGUIDogmaOrb::getDTI() const {
+    return rGUIDogmaOrb::DTI;
+}
+
 MT_CTSTR rGUIDogmaOrb::getExt() const {
     return "dgm";
 }
@@ -46,12 +50,8 @@ u32 rGUIDogmaOrb::getDataVersion() const {
     return 1;
 }
 
-inline rGUIDogmaOrb::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rGUIDogmaOrb::MyDTI rGUIDogmaOrb::DTI("rGUIDogmaOrb", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rGUIDogmaOrb::MyDTI::newInstance() const {
-    return new (16u) rGUIDogmaOrb;
+const MtDTI& cGUIDogmaOrbRes::getDTI() const {
+    return cGUIDogmaOrbRes::DTI;
 }
 
 template cGUIDogmaOrbRes* rTbl2<cGUIDogmaOrbRes>::getData(unsigned int);

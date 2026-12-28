@@ -9,20 +9,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cMotionFilter::getDTI() const {
-    return cMotionFilter::DTI;
-}
-
 inline cMotionFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cMotionFilter::MyDTI cMotionFilter::DTI("cMotionFilter", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rMotionFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMotionFilter::MyDTI rMotionFilter::DTI("rMotionFilter", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cMotionFilter::MyDTI::newInstance() const {
     return new (16u) cMotionFilter;
 }
 
-const MtDTI& rMotionFilter::getDTI() const {
-    return rMotionFilter::DTI;
+MtObject* rMotionFilter::MyDTI::newInstance() const {
+    return new (16u) rMotionFilter;
 }
 
 bool rMotionFilter::loadData(MtDataReader& r, cMotionFilter* pData) {
@@ -30,6 +30,10 @@ bool rMotionFilter::loadData(MtDataReader& r, cMotionFilter* pData) {
     nDDOIO::readData(r, pData->mMiddle);
     nDDOIO::readData(r, pData->mMax);
     return true;
+}
+
+const MtDTI& rMotionFilter::getDTI() const {
+    return rMotionFilter::DTI;
 }
 
 MT_CTSTR rMotionFilter::getExt() const {
@@ -40,12 +44,8 @@ u32 rMotionFilter::getDataVersion() const {
     return 2;
 }
 
-inline rMotionFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMotionFilter::MyDTI rMotionFilter::DTI("rMotionFilter", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rMotionFilter::MyDTI::newInstance() const {
-    return new (16u) rMotionFilter;
+const MtDTI& cMotionFilter::getDTI() const {
+    return cMotionFilter::DTI;
 }
 
 template cMotionFilter* rTbl2<cMotionFilter>::getData(unsigned int);

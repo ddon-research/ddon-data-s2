@@ -33,11 +33,6 @@ extern "C" void TConnectionIconWnd_StartConnection(TWnd self);
 using slim_object = void*;
 using TWnd = slim_object;
 static void TConnectionIconWnd_Update(TWnd self) __asm__("TConnectionIconWnd_Update");
-static __attribute__((used)) void TConnectionIconWnd_Update(TWnd self) {
-    DDON_STUB("TConnectionIconWnd_Update")
-    /* stub */
-}
-
 __attribute__((weak)) slim_bool TConnectionIconWnd_Initialize(TWnd self) {
     DDON_STUB("TConnectionIconWnd_Initialize")
     return {};
@@ -56,6 +51,11 @@ __attribute__((weak)) void TConnectionIconWnd_EndConnection(TWnd self) {
 void TConnectionIconWnd_StartConnection(TWnd self) {
     TAnimationIconWnd_UserData(self)->fDummy = 1;
     TAnimationIconWnd_StartAnimation(self);
+}
+
+static __attribute__((used)) void TConnectionIconWnd_Update(TWnd self) {
+    DDON_STUB("TConnectionIconWnd_Update")
+    /* stub */
 }
 
 __attribute__((weak)) void TConnectionIconWnd_SetConnected(TWnd self, slim_bool in_connected) {

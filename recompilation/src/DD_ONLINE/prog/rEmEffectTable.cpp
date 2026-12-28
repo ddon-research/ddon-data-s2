@@ -23,8 +23,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmEffectTable::getDTI() const {
-    return cEmEffectTable::DTI;
+inline cEmEffectTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEmEffectTable::MyDTI cEmEffectTable::DTI("cEmEffectTable", &::MtObject::DTI, 64ul, 0u, 0u);
+
+inline rEmEffectTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rEmEffectTable::MyDTI rEmEffectTable::DTI("rEmEffectTable", &::rTable::DTI, 176ul, 0u, 0u);
+
+MtObject* cEmEffectTable::MyDTI::newInstance() const {
+    return new (16u) cEmEffectTable;
 }
 
 void cEmEffectTable::createProperty(MtPropertyList& s) {
@@ -37,60 +45,6 @@ void cEmEffectTable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEffectElementNo", &mEffectElementNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mBoneNo", &mBoneNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mOffsetPos", &mOffsetPos, 0u, 0u);
-}
-
-inline cEmEffectTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cEmEffectTable::MyDTI cEmEffectTable::DTI("cEmEffectTable", &::MtObject::DTI, 64ul, 0u, 0u);
-
-MtObject* cEmEffectTable::MyDTI::newInstance() const {
-    return new (16u) cEmEffectTable;
-}
-
-const MtDTI& rEmEffectTable::getDTI() const {
-    return rEmEffectTable::DTI;
-}
-
-const MtDTI& rEmEffectTable::getDataDTI() {
-    return cEmEffectTable::DTI;
-}
-
-MT_CTSTR rEmEffectTable::getExt() const {
-    return "eef";
-}
-
-u16 rEmEffectTable::getDataVersion() {
-    return 258;
-}
-
-bool rEmEffectTable::load(MtStream& in) {
-    MtDataReader r(in, 4096u);
-    return loadData(r);
-}
-
-bool rEmEffectTable::loadData(MtDataReader& in) {
-    bool ret = false;
-    u32 magic = in.readU32();
-    u32 version = in.readU16();
-    if (magic == rTable::mMagic && version == cEmEffectTable::DATA_VERSION) {
-        u32 dmy = in.readU16();
-        (void)dmy;
-        u32 Num = in.readU32();
-        for (u32 i = 0; i < Num; i++) {
-            cEmEffectTable* pObj = new (16u) cEmEffectTable;
-            if (pObj != nullptr) {
-                loadData(in, pObj);
-                mArray.add(pObj);
-            }
-        }
-        ret = true;
-    }
-    return ret;
-}
-
-bool rEmEffectTable::save(MtStream& out) {
-    MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
-    return saveData(w);
 }
 
 bool rEmEffectTable::loadData(MtDataReader& in, cEmEffectTable* pData) {
@@ -128,11 +82,57 @@ bool rEmEffectTable::saveData(MtDataWriter& out, cEmEffectTable* pData) {
     return true;
 }
 
-inline rEmEffectTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rEmEffectTable::MyDTI rEmEffectTable::DTI("rEmEffectTable", &::rTable::DTI, 176ul, 0u, 0u);
-
 MtObject* rEmEffectTable::MyDTI::newInstance() const {
     return new (16u) rEmEffectTable;
+}
+
+const MtDTI& cEmEffectTable::getDTI() const {
+    return cEmEffectTable::DTI;
+}
+
+const MtDTI& rEmEffectTable::getDTI() const {
+    return rEmEffectTable::DTI;
+}
+
+MT_CTSTR rEmEffectTable::getExt() const {
+    return "eef";
+}
+
+bool rEmEffectTable::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    return loadData(r);
+}
+
+bool rEmEffectTable::save(MtStream& out) {
+    MtDataWriter w(out, MtDataWriter::DEFAULT_BUFFERSIZE, MtDataWriter::DEFAULT_LABELSIZE);
+    return saveData(w);
+}
+
+const MtDTI& rEmEffectTable::getDataDTI() {
+    return cEmEffectTable::DTI;
+}
+
+u16 rEmEffectTable::getDataVersion() {
+    return 258;
+}
+
+bool rEmEffectTable::loadData(MtDataReader& in) {
+    bool ret = false;
+    u32 magic = in.readU32();
+    u32 version = in.readU16();
+    if (magic == rTable::mMagic && version == cEmEffectTable::DATA_VERSION) {
+        u32 dmy = in.readU16();
+        (void)dmy;
+        u32 Num = in.readU32();
+        for (u32 i = 0; i < Num; i++) {
+            cEmEffectTable* pObj = new (16u) cEmEffectTable;
+            if (pObj != nullptr) {
+                loadData(in, pObj);
+                mArray.add(pObj);
+            }
+        }
+        ret = true;
+    }
+    return ret;
 }
 

@@ -29,8 +29,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIGainInfo::getDTI() const {
-    return uGUIGainInfo::DTI;
+inline uGUIGainInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIGainInfo::MyDTI uGUIGainInfo::DTI("uGUIGainInfo", &::uGUIBase::DTI, 2336ul, 0u, 0u);
+
+MtObject* uGUIGainInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIGainInfo;
 }
 
 void* uGUIGainInfo::operator new(size_t sz, u32 align) {
@@ -88,6 +92,9 @@ void uGUIGainInfo::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGainInfo::updateSleep);
 }
 
+void uGUIGainInfo::updateSleep() {
+}
+
 void uGUIGainInfo::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -109,9 +116,6 @@ bool uGUIGainInfo::isEndAnimation() {
 __attribute__((weak)) void uGUIGainInfo::setSleep(bool bSleep) {
     DDON_STUB("uGUIGainInfo::setSleep")
     /* stub */
-}
-
-void uGUIGainInfo::updateSleep() {
 }
 
 void uGUIGainInfo::updateInit() {
@@ -160,11 +164,7 @@ void uGUIGainInfo::updateWait() {
 void uGUIGainInfo::updateOut() {
 }
 
-inline uGUIGainInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIGainInfo::MyDTI uGUIGainInfo::DTI("uGUIGainInfo", &::uGUIBase::DTI, 2336ul, 0u, 0u);
-
-MtObject* uGUIGainInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIGainInfo;
+const MtDTI& uGUIGainInfo::getDTI() const {
+    return uGUIGainInfo::DTI;
 }
 

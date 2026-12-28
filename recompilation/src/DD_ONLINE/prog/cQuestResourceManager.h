@@ -315,7 +315,11 @@ inline u32 cQuestResourceManager::cQuestContentResource::getContentSubCategory()
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/rGUIMessage.h"
+#include "rQuestTextData.h"
 #include "sArchiveManager.h"
+#include "../../XFramework/sNetwork.h"
+#include "sNetworkExt.h"
 
 inline void cQuestResourceManager::deleteInstanceQuestResource(cQuestResourceManager::cQuestResource* * pResource) {
     if (*pResource != nullptr) {
@@ -345,6 +349,74 @@ inline cQuestResourceManager::cQuestResource* cQuestResourceManager::getQuestRes
     return nullptr;
 }
 
+inline cQuestResourceManager::cQuestResource* cQuestResourceManager::getQuestResourceRewardBox(nQuest::QUEST_ID questId) const {
+    const u32 resNum = mRewardBoxResource.length();
+    for (u32 i = 0; i < resNum; i++) {
+        cQuestResource* pRes = mRewardBoxResource[i];
+        if (pRes == nullptr) {
+            continue;
+        }
+        if (pRes->getQuestId() != questId) {
+            continue;
+        }
+        return pRes;
+    }
+    return nullptr;
+}
+
+inline cQuestResourceManager::cQuestResource* cQuestResourceManager::newInstanceQuestResource(nQuest::QUEST_ID questId) {
+    cQuestResource* pRes = new (16u) cQuestResource(static_cast<sNetworkExt*>(sNetwork::getInstance())->getWorldServerTime().getTime());
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    pRes->init(questId);
+    mQuestResourceNum++;
+    return pRes;
+}
+
+inline void cQuestResourceManager::releaseContentResource() {
+    if (mIsOpenNews) {
+        return;
+    }
+    u32 contentResNum = mContentResource.length();
+    for (u32 idx = 0; idx < contentResNum; idx++) {
+        cQuestContentResource* pRes = mContentResource[idx];
+        if (!pRes->isContentRelease()) {
+            continue;
+        }
+        mContentResource.erase(idx);
+        contentResNum--;
+        idx--;
+        delete pRes;
+        if (contentResNum == 0) {
+            break;
+        }
+    }
+}
+
+inline bool cQuestResourceManager::cQuestContentResource::isContentRelease() const {
+    return mIsContentRelease;
+}
+
+inline bool cQuestResourceManager::cQuestContentResource::loadArchive() {
+    if (mIsFinishedLoading) {
+        return true;
+    }
+    if (mArcTicket == sArchiveManager::INVALID_TICKET) {
+        return false;
+    }
+    if (!sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket)) {
+        return false;
+    }
+    loadResource();
+    mIsFinishedLoading = true;
+    return true;
+}
+
+inline void cQuestResourceManager::cQuestContentResource::move() {
+    loadArchive();
+}
+
 inline void cQuestResourceManager::cQuestContentResource::setIsContentRelease(bool isContentRelease) {
     mIsContentRelease = isContentRelease;
 }
@@ -352,8 +424,86 @@ inline void cQuestResourceManager::cQuestContentResource::setIsContentRelease(bo
 inline cQuestResourceManager::cQuestResource::cQuestResource() : mArcTicket(sArchiveManager::INVALID_TICKET), mCreateTime(0), mpQuestText(nullptr), mpQuestTextDetail(nullptr), mpQuestMessageData(nullptr), mpQuestExmineData(nullptr), mpPawnQuestTalk(nullptr), mQuestId(0u), mIsFinishedLoading(false) {
 }
 
+inline cQuestResourceManager::cQuestResource::cQuestResource(u64 time) : mArcTicket(sArchiveManager::INVALID_TICKET), mCreateTime(time), mpQuestText(nullptr), mpQuestTextDetail(nullptr), mpQuestMessageData(nullptr), mpQuestExmineData(nullptr), mpPawnQuestTalk(nullptr), mQuestId(0u), mIsFinishedLoading(false) {
+}
+
+inline MtAllocator* cQuestResourceManager::cQuestResource::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline MT_CTSTR cQuestResourceManager::cQuestResource::getContentsDetailMsg() const {
+    if (!isFinishedLoading()) {
+        return "";
+    }
+    s32 gmdIdx = getGmdIdx(nQuest::QUEST_TEXT_TYPE_CONTENTS_DETAIL);
+    if (gmdIdx == -1) {
+        return "";
+    }
+    return mpQuestText->getMessage(gmdIdx);
+}
+
+inline MT_CTSTR cQuestResourceManager::cQuestResource::getCycleContentsDetailMsg() const {
+    if (!isFinishedLoading()) {
+        return "";
+    }
+    s32 gmdIdx = getGmdIdx(nQuest::QUEST_TEXT_TYPE_GM_INFO);
+    if (gmdIdx == -1) {
+        return "";
+    }
+    return mpQuestText->getMessage(gmdIdx);
+}
+
 inline cTalkMsgData* cQuestResourceManager::cQuestResource::getExmineData() const {
     return mpQuestExmineData;
+}
+
+inline MT_CTSTR cQuestResourceManager::cQuestResource::getFindInfoDetailMsg() const {
+    if (!isFinishedLoading()) {
+        return "";
+    }
+    s32 gmdIdx = getGmdIdx(nQuest::QUEST_TEXT_TYPE_FIND_INFO_DETAIL);
+    if (gmdIdx == -1) {
+        return "";
+    }
+    return mpQuestText->getMessage(gmdIdx);
+}
+
+inline MT_CTSTR cQuestResourceManager::cQuestResource::getFindInfoMsg() const {
+    if (!isFinishedLoading()) {
+        return "";
+    }
+    s32 gmdIdx = getGmdIdx(nQuest::QUEST_TEXT_TYPE_FIND_INFO);
+    if (gmdIdx == -1) {
+        return "";
+    }
+    return mpQuestText->getMessage(gmdIdx);
+}
+
+inline s32 cQuestResourceManager::cQuestResource::getGmdIdx(nQuest::QUEST_TEXT_TYPE textType) const {
+    return getGmdIdx(textType, 0);
+}
+
+inline s32 cQuestResourceManager::cQuestResource::getGmdIdx(nQuest::QUEST_TEXT_TYPE textType, s32 idx) const {
+    if (!hasQuestText()) {
+        return -1;
+    }
+    s32 count = 0;
+    const u32 nodeNum = mpQuestTextDetail->mArray.length();
+    for (u32 i = 0; i < nodeNum; i++) {
+        rQuestTextData::cTextData* pTextData = mpQuestTextDetail->mArray[i];
+        if (pTextData->mType != textType) {
+            continue;
+        }
+        count++;
+        if (count > idx) {
+            const u32 gmdIdx = pTextData->mMsgGmdIdx;
+            if (gmdIdx < mpQuestText->getMessageNum()) {
+                return gmdIdx;
+            }
+        }
+    }
+    return -1;
 }
 
 inline cTalkMsgData* cQuestResourceManager::cQuestResource::getMessageData() const {
@@ -364,16 +514,76 @@ inline rPawnQuestTalk* cQuestResourceManager::cQuestResource::getPawnQuestTalk()
     return mpPawnQuestTalk;
 }
 
+inline MT_CTSTR cQuestResourceManager::cQuestResource::getPurposeMsg(s32 purposeNo) const {
+    if (!isFinishedLoading()) {
+        return "";
+    }
+    s32 gmdIdx = getGmdIdx(nQuest::QUEST_TEXT_TYPE_PURPOSE, purposeNo);
+    if (gmdIdx == -1) {
+        return "";
+    }
+    return mpQuestText->getMessage(gmdIdx);
+}
+
 inline nQuest::QUEST_ID cQuestResourceManager::cQuestResource::getQuestId() const {
     return mQuestId;
+}
+
+inline MT_CTSTR cQuestResourceManager::cQuestResource::getQuestName() const {
+    if (!isFinishedLoading()) {
+        return "";
+    }
+    s32 gmdIdx = getGmdIdx(nQuest::QUEST_TEXT_TYPE_NAME);
+    if (gmdIdx == -1) {
+        return "";
+    }
+    return mpQuestText->getMessage(gmdIdx);
+}
+
+inline MT_CTSTR cQuestResourceManager::cQuestResource::getSayPatternMsg(s32 msgIdx) const {
+    if (!isFinishedLoading()) {
+        return "";
+    }
+    s32 gmdIdx = getGmdIdx(nQuest::QUEST_TEXT_TYPE_SAY_PATTERN, msgIdx);
+    if (gmdIdx == -1) {
+        return "";
+    }
+    return mpQuestText->getMessage(gmdIdx);
+}
+
+inline bool cQuestResourceManager::cQuestResource::hasQuestText() const {
+    return mpQuestText != nullptr && mpQuestTextDetail != nullptr;
 }
 
 inline bool cQuestResourceManager::cQuestResource::isFinishedLoading() const {
     return mIsFinishedLoading;
 }
 
+inline bool cQuestResourceManager::cQuestResource::loadArchive() {
+    if (mIsFinishedLoading) {
+        return true;
+    }
+    if (mArcTicket == sArchiveManager::INVALID_TICKET) {
+        return false;
+    }
+    if (!sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket)) {
+        return false;
+    }
+    loadResource();
+    mIsFinishedLoading = true;
+    return true;
+}
+
+inline void cQuestResourceManager::cQuestResource::move() {
+    loadArchive();
+}
+
 inline void* cQuestResourceManager::cQuestResource::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cQuestResourceManager::cQuestResource::DTI)->memAlloc(sz, align, ::cQuestResourceManager::cQuestResource::DTI.::MtDTI::getID());
+}
+
+inline void cQuestResourceManager::cQuestResource::setTimeStamp(u64 createTime) {
+    mCreateTime = createTime;
 }
 
 inline MtAllocator* cQuestResourceManager::getAllocator() {

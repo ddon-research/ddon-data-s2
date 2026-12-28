@@ -12,14 +12,14 @@ nPhysics::ISLAND::ISLAND() {
     mHash = 0;
 }
 
-nPhysics::ISLAND::~ISLAND() {
-}
-
 void nPhysics::ISLAND::clear() {
     mAggressiveSleepCount = 0;
     mStatus = 1;
     mStationaryCount = 0;
     mHash = 0;
+}
+
+nPhysics::ISLAND::~ISLAND() {
 }
 
 void nPhysics::ISLAND::increment_stationary_count() {

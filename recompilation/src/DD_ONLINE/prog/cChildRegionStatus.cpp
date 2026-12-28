@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cChildRegionStatus::getDTI() const {
-    return cChildRegionStatus::DTI;
+inline cChildRegionStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cChildRegionStatus::MyDTI cChildRegionStatus::DTI("cChildRegionStatus", &::MtObject::DTI, 352ul, 0u, 0u);
+
+MtObject* cChildRegionStatus::MyDTI::newInstance() const {
+    return new (16u) cChildRegionStatus;
 }
 
 void* cChildRegionStatus::operator new(size_t sz, u32 align) {
@@ -185,11 +189,7 @@ void cChildRegionStatus::setParamFromRes(cChildRegionStatusParam* paramRes) {
     mIsElementWeakRegion[6] = paramRes->mIsElementWeakRegion[6];
 }
 
-inline cChildRegionStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cChildRegionStatus::MyDTI cChildRegionStatus::DTI("cChildRegionStatus", &::MtObject::DTI, 352ul, 0u, 0u);
-
-MtObject* cChildRegionStatus::MyDTI::newInstance() const {
-    return new (16u) cChildRegionStatus;
+const MtDTI& cChildRegionStatus::getDTI() const {
+    return cChildRegionStatus::DTI;
 }
 

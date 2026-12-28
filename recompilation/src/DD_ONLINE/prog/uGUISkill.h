@@ -1048,9 +1048,6 @@ inline uGUISkill::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0
     this->mIsPPMode = false;
 }
 
-inline uGUISkill::stProf::stProf() {
-}
-
 inline void* uGUISkill::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1064,9 +1061,6 @@ inline uGUISkill::stSubSet::stSubSet() {
     this->mpObjMsgPresetTitle = nullptr;
     this->mpObjMsgTitle = nullptr;
     this->mpInstAnim = nullptr;
-}
-
-inline uGUISkill::stInfo::stInfo() {
 }
 
 inline uGUISkill::stPullDown::stPullDown() : mpObjMsgJpVal(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgJp(static_cast<cGUIObjMessage*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
@@ -1109,11 +1103,117 @@ inline uGUISkill::cJobData::cJobData() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
+#include "cPlayPointInfo.h"
 #include "sContextManager.h"
+#include "uGUIPopSkillInfo.h"
 #include "uUIMockUp.h"
+
+inline void uGUISkill::adjustSearchCost(bool isOver) {
+    if (isOver) {
+        if (mSearch.mCostOver.getNum() > mSearch.mCostUnder.getNum()) {
+            mSearch.mCostUnder.setNum(mSearch.mCostOver.getNum());
+        }
+    } else {
+        if (mSearch.mCostUnder.getNum() < mSearch.mCostOver.getNum()) {
+            mSearch.mCostOver.setNum(mSearch.mCostUnder.getNum());
+        }
+    }
+}
 
 inline void uGUISkill::clearRequest(u32 flag) {
     mRequestFlag &= ~(1u << flag);
+}
+
+inline void uGUISkill::decideAbilityJob() {
+    const u32 select = mPullDown.mPullDown.getIdx();
+    if (select < mJobList.length() && mJobList[select] != nullptr) { mJobId = mJobList[select]->mId; }
+    requestSkillData(); requestServer(FLOW_ABILITY_SELECT); mSearch.mIsSearch = false;
+}
+
+inline void uGUISkill::decideAbilityLvUp() {
+    if (mpDialogCtrl == nullptr || mpDialogCtrl->getCurrentPos() == 0) { mSkillLv++; setRequest(4); requestServer(FLOW_ABILITY_SELECT); mList.mIsKeepSelect = true; }
+    else { mList.mIsNoUpdate = true; setFlowId(FLOW_ABILITY_SELECT); }
+}
+
+inline void uGUISkill::decideAbilitySelect() {
+    if (mpPullDownCtrl == nullptr || mpPullDownCtrl->getCurrentPos() == 0) { setFlowId(FLOW_ABILITY_JOB); }
+    else {
+        switch (mpListLRCtrl != nullptr ? mpListLRCtrl->getCurrentPos() : 0) {
+        case 0: setFlowId(FLOW_ABILITY_SET); break;
+        case 1: setFlowId(FLOW_ABILITY_LVUP); break;
+        case 2: setFlowId(FLOW_ABILITY_SET_CMD); break;
+        }
+    }
+}
+
+inline void uGUISkill::decideAbilitySet() {
+    setRequest(6); requestServer(FLOW_ABILITY_SELECT);
+    static_cast<sGUIExt*>(sGUI::getInstance())->releasePointerItem();
+    if (mpListLRCtrl != nullptr) { mpListLRCtrl->setCurrentPos(0, false); }
+    setCustomListGrayOut(false); mList.mIsKeepSelect = true;
+}
+
+inline void uGUISkill::decideCustomJob() {
+    const u32 select = mPullDown.mPullDown.getIdx();
+    if (select < mJobList.length() && mJobList[select] != nullptr) { mJobId = mJobList[select]->mId; }
+    requestSkillData(); requestServer(FLOW_CUSTOM_SELECT);
+}
+
+inline void uGUISkill::decideCustomLvUp() {
+    if (mpDialogCtrl == nullptr || mpDialogCtrl->getCurrentPos() == 0) { mSkillLv++; setRequest(2); requestServer(FLOW_CUSTOM_SELECT); mList.mIsKeepSelect = true; }
+    else { mList.mIsNoUpdate = true; setFlowId(FLOW_CUSTOM_SELECT); }
+}
+
+inline void uGUISkill::decideCustomSelect() {
+    if (mpPullDownCtrl == nullptr || mpPullDownCtrl->getCurrentPos() == 0) { setFlowId(FLOW_CUSTOM_JOB); }
+    else {
+        switch (mpListLRCtrl != nullptr ? mpListLRCtrl->getCurrentPos() : 0) {
+        case 0: setFlowId(FLOW_CUSTOM_SET); break;
+        case 1: setFlowId(FLOW_CUSTOM_LVUP); break;
+        case 2: setFlowId(FLOW_CUSTOM_CMD); break;
+        }
+    }
+}
+
+inline void uGUISkill::decideCustomSet() {
+    const u32 select = mpSetCtrl != nullptr ? mpSetCtrl->getCurrentPos() : 0;
+    if (select > 3) { return; }
+    nHuman::CSGroupConvertInfo2CSMsg(mSkillGroup, select + 1, mSlotNo);
+    setRequest(5); requestServer(FLOW_CUSTOM_SELECT);
+    static_cast<sGUIExt*>(sGUI::getInstance())->releasePointerItem();
+    if (mpListLRCtrl != nullptr) { mpListLRCtrl->setCurrentPos(0, false); }
+    setCustomListGrayOut(false); mList.mIsKeepSelect = true;
+}
+
+inline void uGUISkill::decideJob() {
+    setFlowId(FLOW_JOB_CONFIRM);
+}
+
+inline void uGUISkill::decideJobConfirm() {
+    if (mpDialogCtrl == nullptr || mpDialogCtrl->getCurrentPos() == 0) { setFlowId(FLOW_JOB_QUEST_WAIT); }
+    else { setFlowId(FLOW_JOB); }
+}
+
+inline void uGUISkill::decideNormalJob() {
+    const u32 select = mPullDown.mPullDown.getIdx();
+    if (select < mJobList.length() && mJobList[select] != nullptr) { mJobId = mJobList[select]->mId; }
+    requestSkillData(); requestServer(FLOW_NORMAL_SELECT);
+}
+
+inline void uGUISkill::decideNormalLvUp() {
+    if (mpDialogCtrl == nullptr || mpDialogCtrl->getCurrentPos() == 0) { setRequest(3); requestServer(FLOW_NORMAL_SELECT); mList.mIsKeepSelect = true; }
+    else { mList.mIsNoUpdate = true; setFlowId(FLOW_NORMAL_SELECT); }
+}
+
+inline void uGUISkill::decideNormalSelect() {
+    if (mpPullDownCtrl == nullptr || mpPullDownCtrl->getCurrentPos() == 0) { setFlowId(FLOW_NORMAL_JOB); }
+    else { setFlowId(FLOW_NORMAL_LVUP); }
+}
+
+inline void uGUISkill::decidePresetRename() {
+    if (mpNameEditCtrl == nullptr || mpNameEditCtrl->getCurrentPos() == 0) { setFlowId(FLOW_PRESET_RENAME_EXEC); }
+    else if (mpDialogCtrl == nullptr || mpDialogCtrl->getCurrentPos() == 0) { setRequest(8); requestServer(FLOW_PRESET_SELECT); }
+    else { setFlowId(FLOW_PRESET_SELECT); }
 }
 
 inline MtAllocator* uGUISkill::getAllocator() {
@@ -1136,6 +1236,42 @@ inline const cContextInstHm* uGUISkill::getContext() {
     return sContextManager::getInstance()->getContextMyPlayer();
 }
 
+inline const nJobParam::cJobInfo* uGUISkill::getJobInfo(u32 job_id) {
+    if (job_id == 0) {
+        return nullptr;
+    }
+    const cContextInstHm* pContext = getContext();
+    const cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(const_cast<cContextInstHm*>(pContext));
+    if (pPlInfo != nullptr) {
+        return &pPlInfo->getJobInfo(job_id);
+    }
+    return nullptr;
+}
+
+inline u32 uGUISkill::getJobLevel(u32 job_id) {
+    if (job_id == 0) {
+        return mJobLevelMax;
+    }
+    const cContextInstHm* pContext = getContext();
+    const cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(const_cast<cContextInstHm*>(pContext));
+    if (pPlInfo == nullptr) {
+        return 0;
+    }
+    return pPlInfo->getJobInfo(job_id).getLv();
+}
+
+inline u32 uGUISkill::getJobPoint(u32 job_id) {
+    const cContextInstHm* pContext = getContext();
+    const cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(const_cast<cContextInstHm*>(pContext));
+    if (pPlInfo == nullptr) {
+        return 0;
+    }
+    if (job_id == 0) {
+        job_id = cContextInterface::getJob(pContext);
+    }
+    return pPlInfo->getJobInfo(job_id).getJobPoint();
+}
+
 inline uGUISkill::cListInfo* uGUISkill::getListInfo(u32 index) {
     return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
 }
@@ -1144,12 +1280,105 @@ inline uGUISkill::cListInfo* uGUISkill::getListInfo() {
     return getListInfo(mList.mListCtrl.getListPos());
 }
 
+inline MT_CTSTR uGUISkill::getMenuCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDMenuCmn, index);
+}
+
 inline MT_CTSTR uGUISkill::getMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
 }
 
+inline uGUISkill::cListInfo* uGUISkill::getNormalListInfo() {
+    const u32 ud_pos = mpListUDCtrl != nullptr ? mpListUDCtrl->getCurrentPos() : 0;
+    const bool isLeft = mpListLRCtrl == nullptr || mpListLRCtrl->getCurrentPos() < 2;
+    for (u32 i = 0; i < mList.mListCtrl.length(); i++) {
+        cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(i));
+        if (pInfo != nullptr && pInfo->mPosY == ud_pos && (pInfo->mPosX == 0) == isLeft) {
+            return pInfo;
+        }
+    }
+    return nullptr;
+}
+
+inline cGUIObjPolygon* uGUISkill::getObjPolyMask(u32 obj_id) {
+    return static_cast<cGUIObjPolygon*>(getObjectFromId(mList.mpInstAnimMask, obj_id));
+}
+
+inline u32 uGUISkill::getPP(u32 job_id) {
+    cPlayPointInfo* pPPInfo = sGame::getInstance()->getPlayPointInfo();
+    if (pPPInfo == nullptr) {
+        return 0;
+    }
+    cPlayPointInfo::cPlayPoint* pPoint = pPPInfo->getPlayPoint(static_cast<u8>(job_id));
+    if (pPoint == nullptr) {
+        return 0;
+    }
+    return pPoint->mPlayPoint;
+}
+
+inline const CPresetAbilityParam* uGUISkill::getPresetParam(u32 id) {
+    const PresetAbilityParamVec& list = static_cast<sGUIExt*>(sGUI::getInstance())->getPresetAbility();
+    for (u32 i = 0; i < list.length(); i++) {
+        if (list[i] != nullptr && list[i]->m_ucPresetNo == id) {
+            return list[i];
+        }
+    }
+    return nullptr;
+}
+
+inline void uGUISkill::hideCustomInfo() {
+    if (mpGUIPopSkillInfo != nullptr) {
+        mpGUIPopSkillInfo->setDraw(false);
+    }
+    mpSelectSkillInfo = nullptr;
+    mpDrawSkillInfo = nullptr;
+}
+
+inline bool uGUISkill::isPPMode(u32 job_id) {
+    cPlayPointInfo* pPPInfo = sGame::getInstance()->getPlayPointInfo();
+    if (pPPInfo == nullptr) { return false; }
+    cPlayPointInfo::cPlayPoint* pPoint = pPPInfo->getPlayPoint(static_cast<u8>(job_id));
+    return pPoint != nullptr && pPoint->mExpMode == 2;
+}
+
+inline bool uGUISkill::isPPRelease(u32 job_lv) {
+    if (mPawnId != 0) {
+        return false;
+    }
+    if (!sQuestManagerExt::getInstance()->isEnablePlayPoint()) {
+        return false;
+    }
+    cPlayPointInfo* pPPInfo = sGame::getInstance()->getPlayPointInfo();
+    if (pPPInfo == nullptr) {
+        return false;
+    }
+    return job_lv >= pPPInfo->getPlayPointJobLevel();
+}
+
+inline bool uGUISkill::isReleasedJob(u32 job_id) {
+    const JobChangeInfoVec& list = static_cast<sGUIExt*>(sGUI::getInstance())->getJobChangeList(mPawnId);
+    for (u32 i = 0; i < list.length(); ++i) {
+        const CDataJobChangeInfo* pJobChangeInfo = list[i];
+        if (pJobChangeInfo != nullptr && pJobChangeInfo->m_ucJobID == job_id) {
+            return true;
+        }
+    }
+    return false;
+}
+
 inline void* uGUISkill::operator new(size_t sz, u32 align) {
     return uGUISkill::getAllocator()->memAlloc(sz, align, uGUISkill::DTI.getID());
+}
+
+inline void uGUISkill::requestJobTex(u32 job_id, bool isImmediate) {
+    if (mTexJobId == job_id) {
+        return;
+    }
+    mTexJobId = job_id;
+    MtStringEx<64> arc_name;
+    arc_name.format("job_info_image_%02d_00", job_id);
+    const f32 wait_frame = isImmediate ? 0.0f : 6.0f;
+    mTexLoader.request(arc_name.ptr(), "RES_ID_TEX", wait_frame);
 }
 
 inline void uGUISkill::requestNext() {
@@ -1161,7 +1390,38 @@ inline void uGUISkill::setInputEvent(u32 eventId) {
     uGUIBase::setInputEvent(eventId);
 }
 
+inline void uGUISkill::setRequest(u32 flag) {
+    mRequestFlag |= 1 << flag;
+}
+
+inline MtAllocator* uGUISkill::cListInfo::getAllocator() {
+    
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUISkill::cListInfo::DTI);
+}
+
+inline bool uGUISkill::cListInfo::isDispButton() const {
+    return mLv != 0 || mIsEnableLv;
+}
+
+inline bool uGUISkill::cListInfo::isFocusEnable() const {
+    return isDispButton() && !mIsMaxLv;
+}
+
 inline uGUISkill::cListItem::cListItem() : mpInstNull(nullptr), mpInstAnimGauge(nullptr), mpObjMsgXp(nullptr), mpObjMsgXpVal(nullptr), mpObjTexGauge(nullptr), mMsg(), mButton() {
+}
+
+inline void uGUISkill::cListItem::clearMsg(cGUIObjMessage* pObj) {
+    if (pObj != nullptr) {
+        pObj->setMessage("");
+    }
+}
+
+inline void uGUISkill::cListItem::clearNextLv() {
+    clearMsg(mMsg.mpObjMsgNext);
+    clearMsg(mMsg.mpObjMsgJp);
+    clearMsg(mMsg.mpObjMsgJpVal);
+    cGUIUtility::setVisible(mMsg.mpObjTexArrow, false);
 }
 
 inline MtAllocator* uGUISkill::cListItem::getAllocator() {
@@ -1180,6 +1440,16 @@ inline uGUISkill::stGuide::stGuide() : mpInstAnim(nullptr), mpObjMsgGuide(nullpt
 
 inline uGUISkill::stHeader::stHeader() : mpInstAnim(nullptr), mpObjMsg00(nullptr), mpObjMsg01(nullptr), mpObjMsg02(nullptr), mpObjMsg03(nullptr) {
     // unproven
+}
+
+inline uGUISkill::stInfo::stInfo() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgTitle(nullptr), mpObjMsgCaptionTitle(nullptr), mpObjMsgCaption(nullptr), mpObjMsgArmsTitle(nullptr), mpObjMsgArms00(nullptr), mpObjMsgArms01(nullptr), mpObjTexJobImg(nullptr) {
+    // unproven
+}
+
+inline uGUISkill::stList::stList() : mpInstAnimMask(nullptr), mIsNoUpdate(false), mIsKeepSelect(false) {
+}
+
+inline uGUISkill::stListHeader::stListHeader() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsg(nullptr) {
 }
 
 inline uGUISkill::stListMsg::stListMsg() {
@@ -1212,7 +1482,20 @@ inline uGUISkill::stLvUpButton::stLvUpButton() {
     mpObjPointerPos = nullptr;
 }
 
+inline uGUISkill::stMouse::stMouse() : mpInstNullIcon(nullptr), mIsPick(false), mIsDecide(false) {
+}
+
+inline uGUISkill::stPresetLeft::stPresetLeft() : mpInstNull(nullptr), mpInstNullScroll(nullptr), mpInstAnimWindowFrame(nullptr), mpObjMsgTitle(nullptr), mPresetNum(0u) {
+}
+
+inline uGUISkill::stProf::stProf() : mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjTexEmblem(nullptr) {
+    // unproven
+}
+
 inline uGUISkill::stSetItem::stSetItem() : mpInstNull(nullptr), mpInfo(nullptr), mPointerPos(MtVector2::Zero) {
+}
+
+inline uGUISkill::stTop::stTop() : mpInstNull(nullptr), mpInstNullGuide(nullptr), mpInstAnimWindowFrame(nullptr), mpInstAnimLoad(nullptr), mpObjMsgTitle(nullptr), mpObjMsgSubTitle(nullptr), mpObjMsgJp(nullptr), mpObjMsgJpVal(nullptr), mpObjMsgTotalJobLv(nullptr), mpObjTexMockup(nullptr) {
 }
 
 inline void uGUISkill::operator delete(void* p_addr) {

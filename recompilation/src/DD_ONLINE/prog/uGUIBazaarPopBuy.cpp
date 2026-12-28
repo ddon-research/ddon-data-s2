@@ -31,8 +31,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIBazaarPopBuy::getDTI() const {
-    return uGUIBazaarPopBuy::DTI;
+inline uGUIBazaarPopBuy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarPopBuy::MyDTI uGUIBazaarPopBuy::DTI("uGUIBazaarPopBuy", &::uGUIBase::DTI, 3920ul, 0u, 0u);
+
+alignas(4) unsigned char uGUIBazaarPopBuy_mMenuTag_bytes[12] __asm__("_ZN16uGUIBazaarPopBuy8mMenuTagE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00};
+
+alignas(4) unsigned char uGUIBazaarPopBuy_mDecideTag_bytes[8] __asm__("_ZN16uGUIBazaarPopBuy10mDecideTagE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
+
+MtObject* uGUIBazaarPopBuy::MyDTI::newInstance() const {
+    return new (16u) uGUIBazaarPopBuy;
 }
 
 void* uGUIBazaarPopBuy::operator new(size_t sz, u32 align) {
@@ -98,6 +106,171 @@ __attribute__((weak)) void uGUIBazaarPopBuy::setup() {
     /* stub */
 }
 
+u32 uGUIBazaarPopBuy::evCtrlDecSelectMenu(cControl::Message* msg) {
+    setInputEvent(INPUT_EVENT_MOVE);
+    switch (msg->pSender->getCurrentTag()) {
+    case MENU_TAG_SELECT_DECIDE:
+        mDecideBtn.setFocus(true);
+        mCancelBtn.setFocus(false);
+        break;
+    case MENU_TAG_SELECT_CANCEL:
+        mDecideBtn.setFocus(false);
+        mCancelBtn.setFocus(true);
+        break;
+    }
+    return 0;
+}
+
+u32 uGUIBazaarPopBuy::evCtrlDecideMenu(cControl::Message* msg) {
+    if (msg->pSender == mpDecToCanCtrl) {
+        mpMenuCtrl->setFocus(false);
+        mpDecToCanCtrl->setFocus(false);
+        mpMenuCtrl->setCurrentPos(MENU_TAG_DEC_TO_CAN, false);
+        if (msg->pSender->getCurrentTag() == MENU_TAG_SELECT_DECIDE) {
+            setInputEvent(INPUT_EVENT_DECIDE);
+        } else {
+            setInputEvent(INPUT_EVENT_CANCEL);
+        }
+    } else if (msg->pSender == mpMenuCtrl) {
+        switch (msg->pSender->getCurrentTag()) {
+        case MENU_TAG_BAG_SELECT:
+        case MENU_TAG_STORAGE_SELECT:
+            msg->pSender->setCurrentPos(MENU_TAG_DEC_TO_CAN, false);
+            mBagBoxBtn.setFocus(false);
+            mStorageBoxBtn.setFocus(false);
+            mpDecToCanCtrl->setCurrentPos(MENU_TAG_SELECT_DECIDE, false);
+            if (mpDecToCanCtrl != nullptr) {
+                mpDecToCanCtrl->clrCtrlF(8);
+            }
+            mDecideBtn.setFocus(true);
+            mCancelBtn.setFocus(false);
+            break;
+        case MENU_TAG_DEC_TO_CAN:
+            mpMenuCtrl->setFocus(false);
+            mpDecToCanCtrl->setFocus(false);
+            if (mpDecToCanCtrl->getCurrentTag() == MENU_TAG_SELECT_DECIDE) {
+                setInputEvent(INPUT_EVENT_DECIDE);
+            } else {
+                setInputEvent(INPUT_EVENT_CANCEL);
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    return 0;
+}
+
+u32 uGUIBazaarPopBuy::evCtrlSelectMenu(cControl::Message* msg) {
+    if (msg->pSender != mpMenuCtrl) {
+        if (msg->pSender != mpBagNumBoxCtrl) {
+            if (msg->pSender == mpStorageNumBoxCtrl) {
+                setInputEvent(69u);
+                mpMenuCtrl->setCurrentPos(1, false);
+                if (msg->reason != nGUIExt::MOUSE_LCLICK) {
+                    if (msg->reason != nGUIExt::TRG_RIGHT) {
+                        if (msg->reason == nGUIExt::TRG_LEFT) {
+                            mStorageBoxBtn.pushLArrow(-1);
+                        }
+                    } else {
+                        mStorageBoxBtn.pushRArrow(1);
+                    }
+                } else {
+                    if (msg->click_vol != 2) {
+                        if (msg->click_vol == 1) {
+                            mStorageBoxBtn.pushRArrow(1);
+                        } else {
+                            if (msg->click_vol == 0) {
+                                mStorageBoxBtn.pushLArrow(-1);
+                            }
+                        }
+                    } else {
+                        setInputEvent(70u);
+                    }
+                }
+                if (mpItemData != nullptr) {
+                    mBagBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mStorageBoxBtn.mCurrentNum * 0xFFFF)));
+                    cHorizontalList* t2 = mpBagNumBoxCtrl;
+                    t2->resetItemNum(mBagBoxBtn.getMaxNum(), static_cast<const u32*>(nullptr), mBagBoxBtn.getNum());
+                    cHorizontalList* t3 = mpStorageNumBoxCtrl;
+                    t3->resetItemNum(mStorageBoxBtn.getMaxNum(), static_cast<const u32*>(nullptr), mStorageBoxBtn.getNum());
+                    mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+                    mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
+                    mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+                    mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+                    return 0;
+                }
+                mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+                mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
+                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+            }
+        } else {
+            setInputEvent(69u);
+            mpMenuCtrl->setCurrentPos(0, false);
+            if (msg->reason != nGUIExt::MOUSE_LCLICK) {
+                if (msg->reason != nGUIExt::TRG_RIGHT) {
+                    if (msg->reason == nGUIExt::TRG_LEFT) {
+                        mBagBoxBtn.pushLArrow(-1);
+                    }
+                } else {
+                    mBagBoxBtn.pushRArrow(1);
+                }
+            } else {
+                if (msg->click_vol != 2) {
+                    if (msg->click_vol == 1) {
+                        mBagBoxBtn.pushRArrow(1);
+                    } else {
+                        if (msg->click_vol == 0) {
+                            mBagBoxBtn.pushLArrow(-1);
+                        }
+                    }
+                } else {
+                    setInputEvent(70u);
+                }
+            }
+            if (mpItemData != nullptr) {
+                mStorageBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mBagBoxBtn.mCurrentNum * 0xFFFF)));
+                cHorizontalList* t0 = mpBagNumBoxCtrl;
+                t0->resetItemNum(mBagBoxBtn.getMaxNum(), static_cast<const u32*>(nullptr), mBagBoxBtn.getNum());
+                cHorizontalList* t1 = mpStorageNumBoxCtrl;
+                t1->resetItemNum(mStorageBoxBtn.getMaxNum(), static_cast<const u32*>(nullptr), mStorageBoxBtn.getNum());
+                mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
+                mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+                return 0;
+            }
+            mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
+            mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+            mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+            mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+        }
+    } else {
+        setInputEvent(69u);
+    }
+    return 0;
+}
+
+u32 uGUIBazaarPopBuy::evCtrlCancelMenu(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIBazaarPopBuy::evCtrlStartMenu(cControl::Message* msg) {
+    setInputEvent(70u);
+    return 0;
+}
+
+void uGUIBazaarPopBuy::updateInit() {
+    if (mIsBegin) {
+        initialize();
+        setVisible(true);
+        setDraw(true);
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarPopBuy::updateMove);
+    }
+}
+
 void uGUIBazaarPopBuy::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
@@ -109,90 +282,6 @@ void uGUIBazaarPopBuy::kill() {
     }
     mpGMDRes->release();
     mpGMDRes = nullptr;
-}
-
-void uGUIBazaarPopBuy::updatePtr() {
-}
-
-void uGUIBazaarPopBuy::begin(bool isSelect) {
-    replacePriority(11u);
-    setFocus(true);
-    mIsBegin = true;
-    mIsSelect = isSelect;
-    setWindowActive(true);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopBuy::updateInit);
-}
-
-void uGUIBazaarPopBuy::hide() {
-    mFocus = false;
-    mpMenuCtrl->setFocus(false);
-    mpDecToCanCtrl->setFocus(false);
-    mpBagNumBoxCtrl->setFocus(false);
-    mpStorageNumBoxCtrl->setFocus(false);
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-    if ((t0 & 18439u) == 18434) {
-        callbackChangeVisibleTrueToFalse();
-    }
-    mIsBegin = false;
-    mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-    mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-    mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-    mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-    setWindowActive(false);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopBuy::updateWait);
-}
-
-void uGUIBazaarPopBuy::setFocus(bool isFocus) {
-    mFocus = isFocus;
-    if (isFocus) {
-        mpMenuCtrl->resetItemNum(MENU_TAG_NUM, mMenuTag, 0);
-        mpDecToCanCtrl->resetItemNum(MENU_TAG_SELECT_NUM, mDecideTag, 0);
-        mpMenuCtrl->setFocus(true);
-        mpDecToCanCtrl->setFocus(true);
-        mpBagNumBoxCtrl->setFocus(true);
-        mpStorageNumBoxCtrl->setFocus(true);
-        switch (mpMenuCtrl->getCurrentTag()) {
-        case MENU_TAG_DEC_TO_CAN:
-            if (mpDecToCanCtrl != nullptr) {
-                mpDecToCanCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
-            }
-            if (mpBagNumBoxCtrl != nullptr) {
-                mpBagNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
-            }
-            if (mpStorageNumBoxCtrl != nullptr) {
-                mpStorageNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
-            }
-            break;
-        case MENU_TAG_STORAGE_SELECT:
-            if (mpDecToCanCtrl != nullptr) {
-                mpDecToCanCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
-            }
-            if (mpBagNumBoxCtrl != nullptr) {
-                mpBagNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
-            }
-            if (mpStorageNumBoxCtrl != nullptr) {
-                mpStorageNumBoxCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
-            }
-            break;
-        case MENU_TAG_BAG_SELECT:
-            if (mpDecToCanCtrl != nullptr) {
-                mpDecToCanCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
-            }
-            if (mpBagNumBoxCtrl != nullptr) {
-                mpBagNumBoxCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
-            }
-            if (mpStorageNumBoxCtrl != nullptr) {
-                mpStorageNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
-            }
-            break;
-        }
-    } else {
-        mpMenuCtrl->setFocus(false);
-        mpDecToCanCtrl->setFocus(false);
-        mpBagNumBoxCtrl->setFocus(false);
-        mpStorageNumBoxCtrl->setFocus(false);
-    }
 }
 
 void uGUIBazaarPopBuy::moveInput() {
@@ -288,56 +377,7 @@ void uGUIBazaarPopBuy::moveEvent() {
     mStorageBoxBtn.moveEvent();
 }
 
-void uGUIBazaarPopBuy::updateInit() {
-    if (mIsBegin) {
-        initialize();
-        setVisible(true);
-        setDraw(true);
-        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarPopBuy::updateMove);
-    }
-}
-
-void uGUIBazaarPopBuy::updateMove() {
-    if (mBagBoxBtn.uGUIBase::cReferenceUINumBox::isFocus()) {
-        if (mBagBoxBtn.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
-            mpMenuCtrl->setFocus(true);
-            mpBagNumBoxCtrl->setFocus(true);
-            mpStorageNumBoxCtrl->setFocus(true);
-            mpDecToCanCtrl->setFocus(true);
-        }
-        mStorageBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mBagBoxBtn.mCurrentNum * 0xFFFF)));
-        if (mStorageBoxBtn.uGUIBase::cReferenceUINumBox::isFocus()) {
-            if (mStorageBoxBtn.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
-                mpMenuCtrl->setFocus(true);
-                mpBagNumBoxCtrl->setFocus(true);
-                mpStorageNumBoxCtrl->setFocus(true);
-                mpDecToCanCtrl->setFocus(true);
-            }
-            mBagBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mStorageBoxBtn.mCurrentNum * 0xFFFF)));
-        }
-        mBtnGuide.setDispBit(1u);
-    } else {
-        if (mStorageBoxBtn.uGUIBase::cReferenceUINumBox::isFocus()) {
-            if (mStorageBoxBtn.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
-                mpMenuCtrl->setFocus(true);
-                mpBagNumBoxCtrl->setFocus(true);
-                mpStorageNumBoxCtrl->setFocus(true);
-                mpDecToCanCtrl->setFocus(true);
-            }
-            mBagBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mStorageBoxBtn.mCurrentNum * 0xFFFF)));
-            mBtnGuide.setDispBit(1u);
-        } else {
-            mBtnGuide.setDispBit(0u);
-        }
-    }
-    mBagBoxBtn.uGUIBase::cReferenceUINumBox::update();
-    mStorageBoxBtn.uGUIBase::cReferenceUINumBox::update();
-    (&mDecideBtn)->update();
-    (&mCancelBtn)->update();
-    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
-}
-
-void uGUIBazaarPopBuy::updateWait() {
+void uGUIBazaarPopBuy::updatePtr() {
 }
 
 void uGUIBazaarPopBuy::initialize() {
@@ -441,160 +481,44 @@ void uGUIBazaarPopBuy::initialize() {
     }
 }
 
-u32 uGUIBazaarPopBuy::evCtrlSelectMenu(cControl::Message* msg) {
-    if (msg->pSender != mpMenuCtrl) {
-        if (msg->pSender != mpBagNumBoxCtrl) {
-            if (msg->pSender == mpStorageNumBoxCtrl) {
-                setInputEvent(69u);
-                mpMenuCtrl->setCurrentPos(1, false);
-                if (msg->reason != nGUIExt::MOUSE_LCLICK) {
-                    if (msg->reason != nGUIExt::TRG_RIGHT) {
-                        if (msg->reason == nGUIExt::TRG_LEFT) {
-                            mStorageBoxBtn.pushLArrow(-1);
-                        }
-                    } else {
-                        mStorageBoxBtn.pushRArrow(1);
-                    }
-                } else {
-                    if (msg->click_vol != 2) {
-                        if (msg->click_vol == 1) {
-                            mStorageBoxBtn.pushRArrow(1);
-                        } else {
-                            if (msg->click_vol == 0) {
-                                mStorageBoxBtn.pushLArrow(-1);
-                            }
-                        }
-                    } else {
-                        setInputEvent(70u);
-                    }
-                }
-                if (mpItemData != nullptr) {
-                    mBagBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mStorageBoxBtn.mCurrentNum * 0xFFFF)));
-                    cHorizontalList* t2 = mpBagNumBoxCtrl;
-                    t2->resetItemNum(mBagBoxBtn.getMaxNum(), static_cast<const u32*>(nullptr), mBagBoxBtn.getNum());
-                    cHorizontalList* t3 = mpStorageNumBoxCtrl;
-                    t3->resetItemNum(mStorageBoxBtn.getMaxNum(), static_cast<const u32*>(nullptr), mStorageBoxBtn.getNum());
-                    mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                    mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-                    mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                    return 0;
-                }
-                mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-            }
-        } else {
-            setInputEvent(69u);
-            mpMenuCtrl->setCurrentPos(0, false);
-            if (msg->reason != nGUIExt::MOUSE_LCLICK) {
-                if (msg->reason != nGUIExt::TRG_RIGHT) {
-                    if (msg->reason == nGUIExt::TRG_LEFT) {
-                        mBagBoxBtn.pushLArrow(-1);
-                    }
-                } else {
-                    mBagBoxBtn.pushRArrow(1);
-                }
-            } else {
-                if (msg->click_vol != 2) {
-                    if (msg->click_vol == 1) {
-                        mBagBoxBtn.pushRArrow(1);
-                    } else {
-                        if (msg->click_vol == 0) {
-                            mBagBoxBtn.pushLArrow(-1);
-                        }
-                    }
-                } else {
-                    setInputEvent(70u);
-                }
-            }
-            if (mpItemData != nullptr) {
-                mStorageBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mBagBoxBtn.mCurrentNum * 0xFFFF)));
-                cHorizontalList* t0 = mpBagNumBoxCtrl;
-                t0->resetItemNum(mBagBoxBtn.getMaxNum(), static_cast<const u32*>(nullptr), mBagBoxBtn.getNum());
-                cHorizontalList* t1 = mpStorageNumBoxCtrl;
-                t1->resetItemNum(mStorageBoxBtn.getMaxNum(), static_cast<const u32*>(nullptr), mStorageBoxBtn.getNum());
-                mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-                mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-                mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-                return 0;
-            }
-            mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(true);
-            mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
-            mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-            mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+void uGUIBazaarPopBuy::updateMove() {
+    if (mBagBoxBtn.uGUIBase::cReferenceUINumBox::isFocus()) {
+        if (mBagBoxBtn.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
+            mpMenuCtrl->setFocus(true);
+            mpBagNumBoxCtrl->setFocus(true);
+            mpStorageNumBoxCtrl->setFocus(true);
+            mpDecToCanCtrl->setFocus(true);
         }
+        mStorageBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mBagBoxBtn.mCurrentNum * 0xFFFF)));
+        if (mStorageBoxBtn.uGUIBase::cReferenceUINumBox::isFocus()) {
+            if (mStorageBoxBtn.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
+                mpMenuCtrl->setFocus(true);
+                mpBagNumBoxCtrl->setFocus(true);
+                mpStorageNumBoxCtrl->setFocus(true);
+                mpDecToCanCtrl->setFocus(true);
+            }
+            mBagBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mStorageBoxBtn.mCurrentNum * 0xFFFF)));
+        }
+        mBtnGuide.setDispBit(1u);
     } else {
-        setInputEvent(69u);
-    }
-    return 0;
-}
-
-u32 uGUIBazaarPopBuy::evCtrlDecideMenu(cControl::Message* msg) {
-    if (msg->pSender == mpDecToCanCtrl) {
-        mpMenuCtrl->setFocus(false);
-        mpDecToCanCtrl->setFocus(false);
-        mpMenuCtrl->setCurrentPos(MENU_TAG_DEC_TO_CAN, false);
-        if (msg->pSender->getCurrentTag() == MENU_TAG_SELECT_DECIDE) {
-            setInputEvent(INPUT_EVENT_DECIDE);
+        if (mStorageBoxBtn.uGUIBase::cReferenceUINumBox::isFocus()) {
+            if (mStorageBoxBtn.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
+                mpMenuCtrl->setFocus(true);
+                mpBagNumBoxCtrl->setFocus(true);
+                mpStorageNumBoxCtrl->setFocus(true);
+                mpDecToCanCtrl->setFocus(true);
+            }
+            mBagBoxBtn.setNum(static_cast<unsigned short>(mpItemData->mNum + (mStorageBoxBtn.mCurrentNum * 0xFFFF)));
+            mBtnGuide.setDispBit(1u);
         } else {
-            setInputEvent(INPUT_EVENT_CANCEL);
-        }
-    } else if (msg->pSender == mpMenuCtrl) {
-        switch (msg->pSender->getCurrentTag()) {
-        case MENU_TAG_BAG_SELECT:
-        case MENU_TAG_STORAGE_SELECT:
-            msg->pSender->setCurrentPos(MENU_TAG_DEC_TO_CAN, false);
-            mBagBoxBtn.setFocus(false);
-            mStorageBoxBtn.setFocus(false);
-            mpDecToCanCtrl->setCurrentPos(MENU_TAG_SELECT_DECIDE, false);
-            if (mpDecToCanCtrl != nullptr) {
-                mpDecToCanCtrl->clrCtrlF(8);
-            }
-            mDecideBtn.setFocus(true);
-            mCancelBtn.setFocus(false);
-            break;
-        case MENU_TAG_DEC_TO_CAN:
-            mpMenuCtrl->setFocus(false);
-            mpDecToCanCtrl->setFocus(false);
-            if (mpDecToCanCtrl->getCurrentTag() == MENU_TAG_SELECT_DECIDE) {
-                setInputEvent(INPUT_EVENT_DECIDE);
-            } else {
-                setInputEvent(INPUT_EVENT_CANCEL);
-            }
-            break;
-        default:
-            break;
+            mBtnGuide.setDispBit(0u);
         }
     }
-    return 0;
-}
-
-u32 uGUIBazaarPopBuy::evCtrlCancelMenu(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIBazaarPopBuy::evCtrlStartMenu(cControl::Message* msg) {
-    setInputEvent(70u);
-    return 0;
-}
-
-u32 uGUIBazaarPopBuy::evCtrlDecSelectMenu(cControl::Message* msg) {
-    setInputEvent(INPUT_EVENT_MOVE);
-    switch (msg->pSender->getCurrentTag()) {
-    case MENU_TAG_SELECT_DECIDE:
-        mDecideBtn.setFocus(true);
-        mCancelBtn.setFocus(false);
-        break;
-    case MENU_TAG_SELECT_CANCEL:
-        mDecideBtn.setFocus(false);
-        mCancelBtn.setFocus(true);
-        break;
-    }
-    return 0;
+    mBagBoxBtn.uGUIBase::cReferenceUINumBox::update();
+    mStorageBoxBtn.uGUIBase::cReferenceUINumBox::update();
+    (&mDecideBtn)->update();
+    (&mCancelBtn)->update();
+    mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
 }
 
 void uGUIBazaarPopBuy::calcBagHaveNum(u32 itemNo) {
@@ -631,15 +555,91 @@ void uGUIBazaarPopBuy::calcBagHaveNum(u32 itemNo) {
     }
 }
 
-inline uGUIBazaarPopBuy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIBazaarPopBuy::begin(bool isSelect) {
+    replacePriority(11u);
+    setFocus(true);
+    mIsBegin = true;
+    mIsSelect = isSelect;
+    setWindowActive(true);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopBuy::updateInit);
+}
 
-uGUIBazaarPopBuy::MyDTI uGUIBazaarPopBuy::DTI("uGUIBazaarPopBuy", &::uGUIBase::DTI, 3920ul, 0u, 0u);
+void uGUIBazaarPopBuy::setFocus(bool isFocus) {
+    mFocus = isFocus;
+    if (isFocus) {
+        mpMenuCtrl->resetItemNum(MENU_TAG_NUM, mMenuTag, 0);
+        mpDecToCanCtrl->resetItemNum(MENU_TAG_SELECT_NUM, mDecideTag, 0);
+        mpMenuCtrl->setFocus(true);
+        mpDecToCanCtrl->setFocus(true);
+        mpBagNumBoxCtrl->setFocus(true);
+        mpStorageNumBoxCtrl->setFocus(true);
+        switch (mpMenuCtrl->getCurrentTag()) {
+        case MENU_TAG_DEC_TO_CAN:
+            if (mpDecToCanCtrl != nullptr) {
+                mpDecToCanCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpBagNumBoxCtrl != nullptr) {
+                mpBagNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpStorageNumBoxCtrl != nullptr) {
+                mpStorageNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            break;
+        case MENU_TAG_STORAGE_SELECT:
+            if (mpDecToCanCtrl != nullptr) {
+                mpDecToCanCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpBagNumBoxCtrl != nullptr) {
+                mpBagNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpStorageNumBoxCtrl != nullptr) {
+                mpStorageNumBoxCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            break;
+        case MENU_TAG_BAG_SELECT:
+            if (mpDecToCanCtrl != nullptr) {
+                mpDecToCanCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpBagNumBoxCtrl != nullptr) {
+                mpBagNumBoxCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            if (mpStorageNumBoxCtrl != nullptr) {
+                mpStorageNumBoxCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+            }
+            break;
+        }
+    } else {
+        mpMenuCtrl->setFocus(false);
+        mpDecToCanCtrl->setFocus(false);
+        mpBagNumBoxCtrl->setFocus(false);
+        mpStorageNumBoxCtrl->setFocus(false);
+    }
+}
 
-alignas(4) unsigned char uGUIBazaarPopBuy_mMenuTag_bytes[12] __asm__("_ZN16uGUIBazaarPopBuy8mMenuTagE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00};
+void uGUIBazaarPopBuy::hide() {
+    mFocus = false;
+    mpMenuCtrl->setFocus(false);
+    mpDecToCanCtrl->setFocus(false);
+    mpBagNumBoxCtrl->setFocus(false);
+    mpStorageNumBoxCtrl->setFocus(false);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    mIsBegin = false;
+    mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+    mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+    mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+    mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+    setWindowActive(false);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopBuy::updateWait);
+}
 
-alignas(4) unsigned char uGUIBazaarPopBuy_mDecideTag_bytes[8] __asm__("_ZN16uGUIBazaarPopBuy10mDecideTagE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
+void uGUIBazaarPopBuy::updateWait() {
+}
 
-MtObject* uGUIBazaarPopBuy::MyDTI::newInstance() const {
-    return new (16u) uGUIBazaarPopBuy;
+const MtDTI& uGUIBazaarPopBuy::getDTI() const {
+    return uGUIBazaarPopBuy::DTI;
 }
 

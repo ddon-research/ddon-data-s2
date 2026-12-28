@@ -41,6 +41,7 @@ class aStage;
 class aTitle;
 class cCharacterData;
 class cContextInterface;
+class cGUIClanExecutor;
 class cGatherItemList;
 class cMenuApproveInvitedClan;
 class cMenuClanInfoDisp;
@@ -49,6 +50,7 @@ class cMenuClanInvitedList;
 class cMenuClanJoinReqList;
 class cMenuClanScoutEntryList;
 class cMenuContentsExecutor;
+class cMenuEditCommentEntryBoardItem;
 class cMenuFriendList;
 class cMenuGroupChatMemberList;
 class cMenuInviteEntryBoardItem;
@@ -85,6 +87,7 @@ class uGUIClanEmblem;
 class uGUIClanStatus;
 class uGUICommunityList;
 class uGUIGPShop;
+class uGUIInfo;
 class uGUINewspaper;
 class uGUIRimWarp;
 
@@ -119,6 +122,7 @@ class sNetworkExt : public sNetwork
     friend class aStage;
     friend class aTitle;
     friend class cContextInterface;
+    friend class cGUIClanExecutor;
     friend class cGatherItemList;
     friend class cMenuApproveInvitedClan;
     friend class cMenuClanInfoDisp;
@@ -127,6 +131,7 @@ class sNetworkExt : public sNetwork
     friend class cMenuClanJoinReqList;
     friend class cMenuClanScoutEntryList;
     friend class cMenuContentsExecutor;
+    friend class cMenuEditCommentEntryBoardItem;
     friend class cMenuFriendList;
     friend class cMenuGroupChatMemberList;
     friend class cMenuInviteEntryBoardItem;
@@ -158,6 +163,7 @@ class sNetworkExt : public sNetwork
     friend class uGUIClanStatus;
     friend class uGUICommunityList;
     friend class uGUIGPShop;
+    friend class uGUIInfo;
     friend class uGUINewspaper;
     friend class uGUIRimWarp;
 public:
@@ -743,12 +749,86 @@ inline void sNetworkExt::setLeaveOnTheWayTimer(f32 timer) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/sMain.h"
 
+inline void sNetworkExt::clearEntryInviteInfoOld() {
+    clearEntryInviteInfo(mEntryInvitedList[0]);
+    compactEntryInviteList();
+}
+
 inline void sNetworkExt::clearPartyMatchType() {
     mPartyMatchType = MATCH_TYPE_UNKNOWN;
 }
 
 inline void sNetworkExt::clearReserveJob() {
     mReserveJob = -1;
+}
+
+inline void sNetworkExt::compactEntryInviteList() {
+    for (u32 i = 0; i < 4; i++) {
+        if (isEmptyEntryInviteInfo(mEntryInvitedList[i])) {
+            for (u32 j = i + 1; j < 5; j++) {
+                if (!isEmptyEntryInviteInfo(mEntryInvitedList[j])) {
+                    copyEntryInviteInfo(mEntryInvitedList[i], mEntryInvitedList[j]);
+                    clearEntryInviteInfo(mEntryInvitedList[j]);
+                    i++;
+                }
+            }
+        }
+    }
+}
+
+inline void sNetworkExt::copyEntryInviteInfo(sNetworkExt::stEntryInvitedInfo& dstInfo, const sNetworkExt::stEntryInvitedInfo& srcInfo) {
+    // workaround
+    extern CDataCommunityCharacterBaseInfo& assignBaseInfo(CDataCommunityCharacterBaseInfo*, const CDataCommunityCharacterBaseInfo&) __asm__("_ZN31CDataCommunityCharacterBaseInfoaSERKS_");
+    assignBaseInfo(&dstInfo.mHostInfo, srcInfo.mHostInfo);
+    dstInfo.mEntryId = srcInfo.mEntryId;
+    dstInfo.mEntryBoardId = srcInfo.mEntryBoardId;
+}
+
+inline u32 sNetworkExt::getClanApprovedNum() {
+    return mClanApprovedNum;
+}
+
+inline u32 sNetworkExt::getClanInvitedNum() {
+    return mClanInvitedNum;
+}
+
+inline sNetworkExt::stEntryInvitedInfo* sNetworkExt::getEmptyEntryInviteInfo() {
+    for (u32 i = 0; i < 5; i++) {
+        if (isEmptyEntryInviteInfo(mEntryInvitedList[i])) {
+            return &mEntryInvitedList[i];
+        }
+    }
+    return nullptr;
+}
+
+inline f32 sNetworkExt::getEntryBoardAliveTimer() {
+    return mEntryBoardAliveTimer;
+}
+
+inline sNetworkExt::stEntryInvitedInfo* sNetworkExt::getEntryInviteInfo(CCommunityCharacterBaseInfo& hostInfo) {
+    for (u32 i = 0; i < 5; i++) {
+        if (!isEmptyEntryInviteInfo(mEntryInvitedList[i]) &&
+            mEntryInvitedList[i].mHostInfo.m_unCharacterID == hostInfo.m_unCharacterID) {
+            return &mEntryInvitedList[i];
+        }
+    }
+    return nullptr;
+}
+
+inline t64 sNetworkExt::getLocalSystemTime() const {
+    return mLocalSystemTime;
+}
+
+inline nNet::stEntryBoardItemInfo& sNetworkExt::getMyBoardInfo() {
+    return mMyBoardInfo;
+}
+
+inline cNetStorage* sNetworkExt::getNetStorageCharInfo() {
+    return mpNetStorageCharInfo;
+}
+
+inline u32 sNetworkExt::getRentedPawnMaxNum() {
+    return mRentedPawnMaxNum;
 }
 
 inline const MtTime sNetworkExt::getWorldServerTime() const {
@@ -759,9 +839,77 @@ inline t64 sNetworkExt::getWorldServerTimeSec() const {
     return mWorldServerTime.getTime();
 }
 
+inline bool sNetworkExt::isAppliedFriend() {
+    return mIsAppliedFriend;
+}
+
+inline bool sNetworkExt::isAvailableDialog() {
+    return mIsAvailableDialog;
+}
+
+inline bool sNetworkExt::isEmptyEntryInviteInfo(const sNetworkExt::stEntryInvitedInfo& info) const {
+    return info.mHostInfo.m_unCharacterID == 0;
+}
+
+inline bool sNetworkExt::isEntryBoardReadyWaitAnnounce() {
+    return isEntryBoardReadyWait() && mEntryBoardReadyWaitAnnounce;
+}
+
+inline bool sNetworkExt::isEntryInviteAnnounce() {
+    return getEntryInviteNum() != 0 && mEntryInviteAnnounce;
+}
+
+inline bool sNetworkExt::isJoinPartyWait() {
+    return mJoinPartyWait;
+}
+
+inline bool sNetworkExt::isJoinPartyWaitAnnounce() {
+    return isJoinPartyWait() && mJoinPartyWaitAnnounce;
+}
+
+inline bool sNetworkExt::isLeaveOnTheWayResult() {
+    return mLeaveOnTheWayResult;
+}
+
+inline bool sNetworkExt::isQuickPartyJoin() {
+    return mIsQuickPartyJoin;
+}
+
+inline bool sNetworkExt::isSignOut() {
+    return mIsSignOut;
+}
+
+inline bool sNetworkExt::isUnlink() {
+    return mIsUnlink;
+}
+
+inline void sNetworkExt::moveErrorDispManager() {
+    
+    if (mErrorDispPhase == PHASE_IDLE) {
+        if (MtNetServiceError::getInstance()->isExist()) {
+            s32 index;
+            MtNetError err;
+            s32 level = MtNetServiceError::getInstance()->get(&err, &index);
+            if (setNetworkErrorDialog(level, err, index)) {
+                mErrorDispPhase = PHASE_SHOW;
+            } else {
+                closeErrorDisp();
+            }
+        }
+    }
+}
+
 inline void sNetworkExt::resetErrorDisp() {
     mErrorDispPhase = PHASE_IDLE;
     mErrorDialogHandle = 0xffffffffu;
+}
+
+inline void sNetworkExt::setAFKLogoutTime(u32 time) {
+    mAFKLogoutTime = time;
+}
+
+inline void sNetworkExt::setCharacterMaxNum(u32 num) {
+    mCharacterMaxNum = num;
 }
 
 inline void sNetworkExt::setClanApprovedNum(u32 num) {
@@ -784,16 +932,68 @@ inline void sNetworkExt::setEntryBoardReadyFlag(bool ready) {
     mEntryBoardReady = ready;
 }
 
+inline void sNetworkExt::setEntryInviteAnnounce(bool flag) {
+    mEntryInviteAnnounce = flag;
+}
+
+inline void sNetworkExt::setIsAppliedFriend(bool flag) {
+    mIsAppliedFriend = flag;
+}
+
 inline void sNetworkExt::setIsApplyClan(bool flag) {
+    // unproven
     mIsApplyClan = flag;
+}
+
+inline void sNetworkExt::setIsAvailableDialog(bool flag) {
+    mIsAvailableDialog = flag;
 }
 
 inline void sNetworkExt::setIsClanScoutEntry(bool flag) {
     mIsClanScoutEntry = flag;
 }
 
+inline void sNetworkExt::setIsClanUpdate(bool flag) {
+    mIsClanUpdate = flag;
+}
+
+inline void sNetworkExt::setIsEntryBoardItem(bool flag) {
+    mIsEntryBoardItem = flag;
+}
+
+inline void sNetworkExt::setIsSignOut(bool flag) {
+    mIsSignOut = flag;
+}
+
 inline void sNetworkExt::setIsToLauncher(bool flag) {
     mIsToLauncher = flag;
+}
+
+inline void sNetworkExt::setIsUnlink(bool flag) {
+    mIsUnlink = flag;
+}
+
+inline void sNetworkExt::setJoinPartyWait(bool wait) {
+    mJoinPartyWait = wait;
+    mJoinPartyWaitAnnounce = false;
+}
+
+inline void sNetworkExt::setLeaveOnTheWayAnswer(bool answer) {
+    mLeaveOnTheWayAnswer = answer;
+    mLeaveOnTheWayResult = answer;
+}
+
+inline void sNetworkExt::setLeaveOnTheWayBusy(bool busy) {
+    mLeaveOnTheWayBusy = busy;
+}
+
+inline void sNetworkExt::setReserveJoinParty(bool reserve, bool isQuick) {
+    mReserveJoinParty = reserve;
+    mIsQuickPartyJoin = isQuick;
+}
+
+inline void sNetworkExt::setSlot(s32 slot) {
+    mSlotNo = slot;
 }
 
 inline MtAllocator* sNetworkExt::getAllocator() {

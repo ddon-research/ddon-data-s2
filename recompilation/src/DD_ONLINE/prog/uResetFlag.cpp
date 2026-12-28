@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uResetFlag::getDTI() const {
-    return uResetFlag::DTI;
+inline uResetFlag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uResetFlag::MyDTI uResetFlag::DTI("uResetFlag", &::cUnit::DTI, 88ul, 0u, 0u);
+
+MtObject* uResetFlag::MyDTI::newInstance() const {
+    return new (16u) uResetFlag;
 }
 
 uResetFlag::~uResetFlag() {
@@ -44,11 +48,7 @@ void uResetFlag::moveAfter() {
     mResetSoftBody = false;
 }
 
-inline uResetFlag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uResetFlag::MyDTI uResetFlag::DTI("uResetFlag", &::cUnit::DTI, 88ul, 0u, 0u);
-
-MtObject* uResetFlag::MyDTI::newInstance() const {
-    return new (16u) uResetFlag;
+const MtDTI& uResetFlag::getDTI() const {
+    return uResetFlag::DTI;
 }
 

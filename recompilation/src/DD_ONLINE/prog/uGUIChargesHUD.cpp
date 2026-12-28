@@ -21,8 +21,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIChargesHUD::getDTI() const {
-    return uGUIChargesHUD::DTI;
+inline uGUIChargesHUD::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIChargesHUD::MyDTI uGUIChargesHUD::DTI("uGUIChargesHUD", &::uGUIBase::DTI, 2960ul, 0u, 0u);
+
+MtObject* uGUIChargesHUD::MyDTI::newInstance() const {
+    return new (16u) uGUIChargesHUD;
 }
 
 void* uGUIChargesHUD::operator new(size_t sz, u32 align) {
@@ -74,6 +78,10 @@ void uGUIChargesHUD::setup() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChargesHUD::updateInit);
 }
 
+void uGUIChargesHUD::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChargesHUD::updateWait);
+}
+
 void uGUIChargesHUD::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes == nullptr) {
@@ -88,6 +96,10 @@ void uGUIChargesHUD::draw(cDraw* pDraw) {
         return;
     }
     uGUIBase::draw(pDraw);
+}
+
+void uGUIChargesHUD::updateWait() {
+    (&mRefCharges[0])->update();
 }
 
 void uGUIChargesHUD::sync() {
@@ -129,19 +141,7 @@ void uGUIChargesHUD::deleteData() {
     mIsUseEffect = false;
 }
 
-void uGUIChargesHUD::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIChargesHUD::updateWait);
-}
-
-void uGUIChargesHUD::updateWait() {
-    (&mRefCharges[0])->update();
-}
-
-inline uGUIChargesHUD::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIChargesHUD::MyDTI uGUIChargesHUD::DTI("uGUIChargesHUD", &::uGUIBase::DTI, 2960ul, 0u, 0u);
-
-MtObject* uGUIChargesHUD::MyDTI::newInstance() const {
-    return new (16u) uGUIChargesHUD;
+const MtDTI& uGUIChargesHUD::getDTI() const {
+    return uGUIChargesHUD::DTI;
 }
 

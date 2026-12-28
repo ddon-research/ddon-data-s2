@@ -553,6 +553,7 @@ inline uGUICharacterSelect::cGUIUnderHelpMsg::cGUIUnderHelpMsg() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sCameraExt.h"
 
 inline cControl* uGUICharacterSelect::getCurrentVControl(uGUICharacterSelect::PR proc, bool force) {
     switch (proc) {
@@ -576,6 +577,11 @@ inline cControl* uGUICharacterSelect::getCurrentVControl(uGUICharacterSelect::PR
     return nullptr;
 }
 
+inline s32 uGUICharacterSelect::getCurrentVPos(bool force) {
+    cControl* pCtrl = getCurrentVControl(mProc, force);
+    return pCtrl != nullptr ? pCtrl->getCurrentPos() : 0;
+}
+
 inline cControl* uGUICharacterSelect::getPastVControl(uGUICharacterSelect::PR proc, bool force) {
     switch (proc) {
     case PR_CHARACTER_SELECT:
@@ -594,6 +600,51 @@ inline cControl* uGUICharacterSelect::getPastVControl(uGUICharacterSelect::PR pr
     return nullptr;
 }
 
+inline void uGUICharacterSelect::initUnderHelp() {
+    u32 length = mGUIUnderHelpMsgArray.length();
+    for (u32 i = 0; i < length; i++) {
+        mGUIUnderHelpMsgArray[i]->mInst.setVisible(false);
+    }
+}
+
+inline void uGUICharacterSelect::setCurrentVPos(s32 idx, uGUICharacterSelect::PR proc) {
+    cControl* pCtrl = getCurrentVControl(proc == PR_MAX ? mProc : proc, false);
+    if (pCtrl != nullptr) {
+        pCtrl->setCurrentPos(idx, false);
+    }
+}
+
+inline void uGUICharacterSelect::setIsWakeup(bool flg) {
+    mIsWakeup = flg;
+}
+
+inline void uGUICharacterSelect::setProc(uGUICharacterSelect::PR proc, uGUICharacterSelect::SW sw) {
+    mProc = proc;
+    setNextFunc(&uGUICharacterSelect::updateInit);
+    switch (proc) {
+    case PR_DELETE_SELECT_CHARACTER:
+        mpHCtrl->setFocus(false);
+    case PR_CHARACTER_SELECT:
+        if (sw == SW_NONE) {
+            sw = proc == PR_CHARACTER_SELECT ? SW_nostatus : SW_nostatus_del;
+        }
+        reserveFlow(sw, false);
+        break;
+    case PR_DELETE_INPUT_CODE:
+        mpHCtrl->setFocus(true);
+        reserveFlow(SW_popdel00, false);
+        break;
+    case PR_DELETE_WAIT:
+        reserveFlow(SW_popdel01, false);
+        break;
+    case PR_DELETE_COMPLETE:
+        reserveFlow(SW_popdel02, false);
+        break;
+    default:
+        break;
+    }
+}
+
 inline void uGUICharacterSelect::updateBonusData() {
     for (u32 i = 0; i < mRefChargesInfo.length(); i++) {
         if (mRefChargesInfo[i] != nullptr) {
@@ -604,6 +655,18 @@ inline void uGUICharacterSelect::updateBonusData() {
         setObjectMessage(mData.mpOBJ_msg_fix_status_m_ptxt04, getGMDMsg(17, 0), 0, false);
     } else {
         setObjectMessage(mData.mpOBJ_msg_fix_status_m_ptxt04, "", 0, false);
+    }
+}
+
+inline void uGUICharacterSelect::updateCameraForbit(bool isDisActive) {
+    bool isCameraForbit = false;
+    if (!isDisActive) {
+        isCameraForbit = isMouseOver();
+    }
+    if (isDisActive || isCameraForbit) {
+        static_cast<sCameraExt*>(sCamera::getInstance())->gcfOn(sCameraExt::GCF_NO_CTRL_EDIT);
+    } else {
+        static_cast<sCameraExt*>(sCamera::getInstance())->gcfOff(sCameraExt::GCF_NO_CTRL_EDIT);
     }
 }
 

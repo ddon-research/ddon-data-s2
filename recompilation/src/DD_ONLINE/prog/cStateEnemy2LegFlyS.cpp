@@ -13,16 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStateEnemy2LegFlySActAir::getDTI() const {
-    return cStateEnemy2LegFlySActAir::DTI;
+MtObject* cStateEnemy2LegFlySActGround::MyDTI::newInstance() const {
+    return new (16u) cStateEnemy2LegFlySActGround;
 }
 
 MtObject* cStateEnemy2LegFlySActAir::MyDTI::newInstance() const {
     return new (16u) cStateEnemy2LegFlySActAir;
 }
 
-const MtDTI& cStateEnemy2LegFlySActDead::getDTI() const {
-    return cStateEnemy2LegFlySActDead::DTI;
+MtObject* cStateEnemy2LegFlySActDead::MyDTI::newInstance() const {
+    return new (16u) cStateEnemy2LegFlySActDead;
 }
 
 void cStateEnemy2LegFlySActDead::init() {
@@ -37,16 +37,16 @@ void cStateEnemy2LegFlySActDead::final() {
     this->cStateEnemyActDead::final();
 }
 
-MtObject* cStateEnemy2LegFlySActDead::MyDTI::newInstance() const {
-    return new (16u) cStateEnemy2LegFlySActDead;
+const MtDTI& cStateEnemy2LegFlySActDead::getDTI() const {
+    return cStateEnemy2LegFlySActDead::DTI;
 }
 
 const MtDTI& cStateEnemy2LegFlySActGround::getDTI() const {
     return cStateEnemy2LegFlySActGround::DTI;
 }
 
-MtObject* cStateEnemy2LegFlySActGround::MyDTI::newInstance() const {
-    return new (16u) cStateEnemy2LegFlySActGround;
+const MtDTI& cStateEnemy2LegFlySActAir::getDTI() const {
+    return cStateEnemy2LegFlySActAir::DTI;
 }
 
 inline cStateEnemy2LegFlySActGround::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

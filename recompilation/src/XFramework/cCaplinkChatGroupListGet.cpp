@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::ChatGroupListGetReqCtx::getDTI() const {
-    return nCaplink::ChatGroupListGetReqCtx::DTI;
+inline nCaplink::ChatGroupListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::ChatGroupListGetReqCtx::MyDTI nCaplink::ChatGroupListGetReqCtx::DTI("ChatGroupListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 200ul, 0u, 0u);
+
+MtObject* nCaplink::ChatGroupListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatGroupListGetReqCtx;
 }
 
 void* nCaplink::ChatGroupListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -151,14 +155,6 @@ void nCaplink::ChatGroupListGetReqCtx::request() {
     }
 }
 
-inline nCaplink::ChatGroupListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::ChatGroupListGetReqCtx::MyDTI nCaplink::ChatGroupListGetReqCtx::DTI("ChatGroupListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 200ul, 0u, 0u);
-
-MtObject* nCaplink::ChatGroupListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::ChatGroupListGetReqCtx;
-}
-
 void nCaplink::ChatGroupListGetReqCtx::JsonParser::beginArray() {
     mbArray = true;
 }
@@ -179,9 +175,332 @@ void nCaplink::ChatGroupListGetReqCtx::JsonParser::endObject() {
     }
 }
 
-__attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ChatGroupListGetReqCtx::JsonParser::fieldName")
-    /* stub */
+void nCaplink::ChatGroupListGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
+    if (strcmp(chars, "total") == 0) {
+        mbTotal = true;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+        mbIdType = false;
+    } else if (strcmp(chars, "id_type") == 0) {
+        mbTotal = false;
+        mbIdType = true;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "id") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = true;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "status") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = true;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "visible") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = true;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "group_name") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = true;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "group_skin_id") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = true;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "owner_unique_id") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = true;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "owner_nickname") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = true;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "owner_icon") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = true;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "last_chat_id") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = true;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "read_chat_id") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = true;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "member_total") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = true;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "member_limit") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = true;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "updated_at") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = true;
+        mbCode = false;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "code") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = true;
+        mbDetailMessage = false;
+    } else if (strcmp(chars, "detail_message") == 0) {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = true;
+    } else {
+        mbTotal = false;
+        mbIdType = false;
+        mbId = false;
+        mbStatus = false;
+        mbVisible = false;
+        mbGroupName = false;
+        mbGroupSkinId = false;
+        mbOwnerUniqueId = false;
+        mbOwnerNickname = false;
+        mbOwnerIcon = false;
+        mbLastChatId = false;
+        mbReadChatId = false;
+        mbMemberTotal = false;
+        mbMemberLimit = false;
+        mbUpdatedAt = false;
+        mbCode = false;
+        mbDetailMessage = false;
+    }
 }
 
 void nCaplink::ChatGroupListGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
@@ -248,5 +567,9 @@ void nCaplink::ChatGroupListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::ChatGroupListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::ChatGroupListGetReqCtx::getDTI() const {
+    return nCaplink::ChatGroupListGetReqCtx::DTI;
 }
 

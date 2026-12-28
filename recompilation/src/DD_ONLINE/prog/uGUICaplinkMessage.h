@@ -199,6 +199,14 @@ inline void uGUICaplinkMessage::eventAdjustCursor() {
     adjustSelectCursor();
 }
 
+inline MT_CTSTR uGUICaplinkMessage::getMessage() {
+    return mMain.mTextBox.getMessage();
+}
+
+inline bool uGUICaplinkMessage::isDecide() {
+    return mIsDecide;
+}
+
 inline uGUICaplinkMessage::stData::stData() {
     mIsInputMode = false;
 }

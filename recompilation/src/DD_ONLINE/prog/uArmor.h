@@ -16,6 +16,7 @@ class MtPropertyList;
 class MtVector4;
 class cDraw;
 class cWeaponResTable;
+class cpBakeJointHuman;
 class rDDOModelMontage;
 class rDeformWeightMap;
 class rModel;
@@ -39,6 +40,7 @@ using u8 = unsigned char;
 
 class uArmor : public uDDOModel
 {
+    friend class cpBakeJointHuman;
 public:
     enum
     {
@@ -146,6 +148,10 @@ inline rModel* uArmor::getModelRes() {
 
 inline void* uArmor::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uArmor::DTI)->memAlloc(sz, align, ::uArmor::DTI.::MtDTI::getID());
+}
+
+inline void uArmor::setArchiveInfo(cWeaponResTable* pData) {
+    mpWepResData = pData;
 }
 
 inline void uArmor::setColor(ARC_TAGID ArcTagId, ARC_SEARCHID SearchId, s8 colorPatern) {

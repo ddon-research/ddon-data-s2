@@ -16,8 +16,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAITask::getDTI() const {
-    return cAITask::DTI;
+inline cAITask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAITask::MyDTI cAITask::DTI("cAITask", &::cAIObject::DTI, 136ul, 0u, 0u);
+
+inline cAITaskJobPrim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAITaskJobPrim::MyDTI cAITaskJobPrim::DTI("cAITaskJobPrim", &::cAIObject::DTI, 48ul, 0u, 0u);
+
+inline cAITaskJobPrimList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAITaskJobPrimList::MyDTI cAITaskJobPrimList::DTI("cAITaskJobPrimList", &::cAIObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cAITask::MyDTI::newInstance() const {
+    return new (16u) cAITask;
 }
 
 cAITask::cAITask() {
@@ -39,9 +51,11 @@ cAITask::cAITask() {
 }
 
 cAITask::~cAITask() {
-    if (sAI::getInstance() != nullptr) {
-        sAI::getInstance()->removeBackgroundTask(this);
-    }
+    sAI::getInstance()->removeBackgroundTask(this);
+}
+
+cAITaskJobPrimList::~cAITaskJobPrimList() {
+    destroyList();
 }
 
 MtUI* cAITask::createUI(MtProperty& prop) {
@@ -59,21 +73,83 @@ void cAITask::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpPerformanceInfo", reinterpret_cast<MtObject* *>(&mpPerformanceInfo), 1u, 0u);
 }
 
-__attribute__((weak)) bool cAITask::moveTask() {
-    DDON_STUB("cAITask::moveTask")
-    return {};
-}
-
-void cAITask::doneTask() {
-    mQuitTaskLoop = true;
-}
-
-void cAITask::nextJob() {
-    mpCurrentJobPrimitive = mpCurrentJobPrimitive->mpNext;
-    if (mpCurrentJobPrimitive != nullptr) {
-        return;
+bool cAITask::moveTask() {
+    mTaskStatus = TASK_ST_LAUNCH;
+    if (mJobList.getList() == nullptr) {
+        createJobList(mJobList);
     }
-    mQuitTaskLoop = true;
+    mpCurrentJobPrimitive = mJobList.getList();
+    mQuitTaskLoop = false;
+    mTaskStatus = TASK_ST_WORKING;
+    bool isDoneThisTime = false;
+    if (mLODLevel != -1) {
+        nAI::TaskPerformanceInfo::LOD* pLOD = mpPerformanceInfo->getLOD(mLODLevel);
+        if (pLOD != nullptr) {
+            mEnablePerformanceManage = pLOD->enablePerformanceManage();
+            mOverloadManageType = pLOD->getOverloadManageType();
+            mPerformanceIndicator = pLOD->getPerformanceIndicator();
+        }
+    }
+    if (!mEnablePerformanceManage) {
+        while (!mQuitTaskLoop) {
+            moveJob();
+        }
+    } else {
+        if (mpPerformanceInfo == nullptr) {
+            mpPerformanceInfo = sAI::getInstance()->searchTaskPerformanceInfo(&getDTI());
+        }
+        f32 indicator = sAI::getInstance()->getTaskPerformanceIndicator() * mpPerformanceInfo->getPerformanceIndicator() * mPerformanceIndicator;
+        mTaskAllowTime = indicator * mpPerformanceInfo->getAllowTime();
+        u32 overloadManageType = mOverloadManageType;
+        if (overloadManageType == 0) {
+            overloadManageType = mpPerformanceInfo->getOverloadManageType();
+        }
+        const u64 startPeformanceCount = MtPerformanceCounter::getCurrent();
+        const u64 allowCnt = static_cast<u64>(sAI::getInstance()->getPerformanceFrequency() * mTaskAllowTime);
+        if (!mQuitTaskLoop) {
+            do {
+                moveJob();
+                const u64 currentPeformanceCount = MtPerformanceCounter::getCurrent();
+                if (currentPeformanceCount - startPeformanceCount >= allowCnt) {
+                    break;
+                }
+            } while (!mQuitTaskLoop);
+        }
+        bool isDone = mQuitTaskLoop;
+        if (!isDone) {
+            if (overloadManageType == 1) {
+                mBackgroundJobType = BG_JOB_LOOP;
+                sAI::getInstance()->entryBackgroundTask(this);
+            } else if (overloadManageType == 2) {
+                mBackgroundJobType = BG_JOB_DELAY_JOB_WATCH;
+                sAI::getInstance()->entryBackgroundTask(this);
+                sMain::getInstance()->addDelayJob(this, static_cast<MT_MFUNC32>(&cAITask::moveJobOnDelayJob), 0);
+            } else if (overloadManageType == 3) {
+                cAITaskJobPrim* pPrim = mJobList.searchByType(cAITaskJobPrim::TYPE_STOP_JOB);
+                if (pPrim != nullptr) {
+                    pPrim->callJobFunc();
+                }
+                setTaskDone();
+            }
+            return false;
+        }
+    }
+    setTaskDone();
+    isDoneThisTime = true;
+    return isDoneThisTime;
+}
+
+void cAITask::moveJobOnDelayJob(u32 param) {
+    if (mpCurrentJobPrimitive != nullptr) {
+        if (mpCurrentJobPrimitive->mpOwner != nullptr) {
+            if (mpCurrentJobPrimitive->mJobFunc != static_cast<cAITaskJobPrim::JOB_FUNC>(0)) {
+                (mpCurrentJobPrimitive->mpOwner->*mpCurrentJobPrimitive->mJobFunc)();
+            }
+        }
+    }
+    if (!mQuitTaskLoop) {
+        (sMain::mpInstance)->sMain::addDelayJob(static_cast<MtObject*>(this), static_cast<MT_MFUNC32>(&::cAITask::moveJobOnDelayJob), param);
+    }
 }
 
 void cAITask::moveTaskBackground() {
@@ -105,29 +181,20 @@ void cAITask::moveTaskBackground() {
     }
 }
 
-void cAITask::moveJobOnDelayJob(u32 param) {
+void cAITask::doneTask() {
+    mQuitTaskLoop = true;
+}
+
+void cAITask::nextJob() {
+    mpCurrentJobPrimitive = mpCurrentJobPrimitive->mpNext;
     if (mpCurrentJobPrimitive != nullptr) {
-        if (mpCurrentJobPrimitive->mpOwner != nullptr) {
-            if (mpCurrentJobPrimitive->mJobFunc != static_cast<cAITaskJobPrim::JOB_FUNC>(0)) {
-                (mpCurrentJobPrimitive->mpOwner->*mpCurrentJobPrimitive->mJobFunc)();
-            }
-        }
+        return;
     }
-    if (!mQuitTaskLoop) {
-        (sMain::mpInstance)->sMain::addDelayJob(static_cast<MtObject*>(this), static_cast<MT_MFUNC32>(&::cAITask::moveJobOnDelayJob), param);
-    }
+    mQuitTaskLoop = true;
 }
 
-inline cAITask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAITask::MyDTI cAITask::DTI("cAITask", &::cAIObject::DTI, 136ul, 0u, 0u);
-
-MtObject* cAITask::MyDTI::newInstance() const {
-    return new (16u) cAITask;
-}
-
-const MtDTI& cAITaskJobPrim::getDTI() const {
-    return cAITaskJobPrim::DTI;
+MtObject* cAITaskJobPrim::MyDTI::newInstance() const {
+    return new (16u) cAITaskJobPrim(0u, 0u, nullptr, nullptr);
 }
 
 void* cAITaskJobPrim::operator new(size_t sz, u32 align) {
@@ -138,20 +205,8 @@ void cAITaskJobPrim::operator delete(void* p_addr) {
     MtMemoryAllocator::getAllocator(cAITaskJobPrim::DTI)->memFree(p_addr);
 }
 
-inline cAITaskJobPrim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAITaskJobPrim::MyDTI cAITaskJobPrim::DTI("cAITaskJobPrim", &::cAIObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cAITaskJobPrim::MyDTI::newInstance() const {
-    return new (16u) cAITaskJobPrim(0u, 0u, nullptr, nullptr);
-}
-
-const MtDTI& cAITaskJobPrimList::getDTI() const {
-    return cAITaskJobPrimList::DTI;
-}
-
-cAITaskJobPrimList::~cAITaskJobPrimList() {
-    destroyList();
+MtObject* cAITaskJobPrimList::MyDTI::newInstance() const {
+    return new (16u) cAITaskJobPrimList;
 }
 
 void cAITaskJobPrimList::add(cAITaskJobPrim* pPrim) {
@@ -170,12 +225,16 @@ void cAITaskJobPrimList::add(cAITaskJobPrim* pPrim) {
     mpListBottom = pPrim;
 }
 
-inline cAITaskJobPrimList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cAITask::getDTI() const {
+    return cAITask::DTI;
+}
 
-cAITaskJobPrimList::MyDTI cAITaskJobPrimList::DTI("cAITaskJobPrimList", &::cAIObject::DTI, 24ul, 0u, 0u);
+const MtDTI& cAITaskJobPrim::getDTI() const {
+    return cAITaskJobPrim::DTI;
+}
 
-MtObject* cAITaskJobPrimList::MyDTI::newInstance() const {
-    return new (16u) cAITaskJobPrimList;
+const MtDTI& cAITaskJobPrimList::getDTI() const {
+    return cAITaskJobPrimList::DTI;
 }
 
 inline void cAITask::callTaskDoneCallback() {
@@ -192,6 +251,11 @@ inline void cAITask::moveJob() {
     }
 }
 
+inline void cAITaskJobPrim::callJobFunc() {
+    // unproven
+    if (mpOwner != nullptr && mJobFunc != nullptr) { (mpOwner->*mJobFunc)(); }
+}
+
 inline void cAITaskJobPrimList::destroyList() {
     cAITaskJobPrim* pPrim = mpList;
     while (pPrim != nullptr) {
@@ -200,5 +264,15 @@ inline void cAITaskJobPrimList::destroyList() {
         delete pDelPrim;
     }
     mpList = nullptr;
+}
+
+inline cAITaskJobPrim* cAITaskJobPrimList::searchByType(u32 type) {
+    // unproven
+    cAITaskJobPrim* pPrim = mpList;
+    while (pPrim != nullptr) {
+        if (pPrim->mType == type) { return pPrim; }
+        pPrim = pPrim->mpNext;
+    }
+    return nullptr;
 }
 

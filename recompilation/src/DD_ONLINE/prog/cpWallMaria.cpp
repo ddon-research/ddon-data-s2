@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpWallMaria::getDTI() const {
-    return cpWallMaria::DTI;
+inline cpWallMaria::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpWallMaria::MyDTI cpWallMaria::DTI("cpWallMaria", &::cpComponent::DTI, 192ul, 0u, 0u);
+
+MtObject* cpWallMaria::MyDTI::newInstance() const {
+    return new (16u) cpWallMaria;
 }
 
 void* cpWallMaria::operator new(size_t sz, u32 align) {
@@ -33,14 +37,19 @@ cpWallMaria::cpWallMaria() : mIsEnableWallMaria(false), mIsOldPosEnable(false), 
     mSphereSafe = MtSphere(MtVector3::Zero, 1.0f);
 }
 
-void cpWallMaria::setup() {
-    this->cpComponent::setup();
-    mSphereSafe.r = 5.0f;
+void cpWallMaria::updatePtr() {
+    this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpWallMaria::after() {
-    DDON_STUB("cpWallMaria::after")
-    /* stub */
+void cpWallMaria::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
+}
+
+void cpWallMaria::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mOldPos.x = offset.x + mOldPos.x;
+    mOldPos.y = offset.y + mOldPos.y;
+    mOldPos.z = offset.z + mOldPos.z;
 }
 
 void cpWallMaria::kill() {
@@ -51,19 +60,9 @@ void cpWallMaria::kill() {
     mpWeakSafe = nullptr;
 }
 
-void cpWallMaria::updatePtr() {
-    this->cpComponent::updatePtr();
-}
-
-void cpWallMaria::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    mOldPos.x = offset.x + mOldPos.x;
-    mOldPos.y = offset.y + mOldPos.y;
-    mOldPos.z = offset.z + mOldPos.z;
-}
-
-void cpWallMaria::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
+void cpWallMaria::setup() {
+    this->cpComponent::setup();
+    mSphereSafe.r = 5.0f;
 }
 
 void cpWallMaria::setResource(rEmWeakSafe* pRes) {
@@ -85,11 +84,12 @@ void cpWallMaria::setResource(rEmWeakSafe* pRes) {
     }
 }
 
-inline cpWallMaria::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) void cpWallMaria::after() {
+    DDON_STUB("cpWallMaria::after")
+    /* stub */
+}
 
-cpWallMaria::MyDTI cpWallMaria::DTI("cpWallMaria", &::cpComponent::DTI, 192ul, 0u, 0u);
-
-MtObject* cpWallMaria::MyDTI::newInstance() const {
-    return new (16u) cpWallMaria;
+const MtDTI& cpWallMaria::getDTI() const {
+    return cpWallMaria::DTI;
 }
 

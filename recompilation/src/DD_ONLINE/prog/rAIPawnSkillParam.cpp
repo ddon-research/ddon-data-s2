@@ -26,8 +26,34 @@ extern template __attribute__((noinline)) void rTbl2<cAIPawnSkillParamNode>::all
 using f32 = float;
 bool isInSkilRange(const MtVector3& srcPos, const stSkillRangeXZY& scrRange, const MtVector3& targetPos, f32 targetSize);
 
-const MtDTI& cAIPawnSkillParamNode::getDTI() const {
-    return cAIPawnSkillParamNode::DTI;
+inline cAIPawnSkillParamNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIPawnSkillParamNode::MyDTI cAIPawnSkillParamNode::DTI("cAIPawnSkillParamNode", &::cAIResource::DTI, 112ul, 0u, 0u);
+
+inline rAIPawnSkillParamTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIPawnSkillParamTbl::MyDTI rAIPawnSkillParamTbl::DTI("rAIPawnSkillParamTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+bool isInSkilRange(const MtVector3& srcPos, const stSkillRangeXZY& scrRange, const MtVector3& targetPos, f32 targetSize) {
+    if (scrRange.MaxRangeY != scrRange.MinRangeY) {
+        f32 max_y = scrRange.MaxRangeY + srcPos.y + targetSize;
+        f32 min_y = scrRange.MinRangeY + srcPos.y - targetSize;
+        if (targetPos.y > max_y || targetPos.y < min_y) {
+            return false;
+        }
+    }
+    if (scrRange.MaxRangeXZ != scrRange.MinRangeXZ) {
+        f32 max_xz = scrRange.MaxRangeXZ + targetSize;
+        f32 min_xz = scrRange.MinRangeXZ - targetSize;
+        if (!nDDOMath::isInSideXZ(srcPos, targetPos, max_xz, min_xz)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+MtObject* cAIPawnSkillParamNode::MyDTI::newInstance() const {
+    return new (16u) cAIPawnSkillParamNode;
 }
 
 cAIPawnSkillParamNode::~cAIPawnSkillParamNode() {
@@ -77,16 +103,8 @@ s32 cAIPawnSkillParamNode::getActionNo() {
     return mActNo;
 }
 
-inline cAIPawnSkillParamNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIPawnSkillParamNode::MyDTI cAIPawnSkillParamNode::DTI("cAIPawnSkillParamNode", &::cAIResource::DTI, 112ul, 0u, 0u);
-
-MtObject* cAIPawnSkillParamNode::MyDTI::newInstance() const {
-    return new (16u) cAIPawnSkillParamNode;
-}
-
-const MtDTI& rAIPawnSkillParamTbl::getDTI() const {
-    return rAIPawnSkillParamTbl::DTI;
+MtObject* rAIPawnSkillParamTbl::MyDTI::newInstance() const {
+    return new (16u) rAIPawnSkillParamTbl;
 }
 
 rAIPawnSkillParamTbl::~rAIPawnSkillParamTbl() {
@@ -97,58 +115,25 @@ bool rAIPawnSkillParamTbl::loadCore(MtDataReader& r) {
     return this->rTbl2<cAIPawnSkillParamNode>::loadCore(r);
 }
 
-bool rAIPawnSkillParamTbl::loadData(MtDataReader& r, cAIPawnSkillParamNode* pData) {
-    pData->load(r);
-    return true;
+const MtDTI& cAIPawnSkillParamNode::getDTI() const {
+    return cAIPawnSkillParamNode::DTI;
+}
+
+const MtDTI& rAIPawnSkillParamTbl::getDTI() const {
+    return rAIPawnSkillParamTbl::DTI;
 }
 
 MT_CTSTR rAIPawnSkillParamTbl::getExt() const {
     return "aps";
 }
 
+bool rAIPawnSkillParamTbl::loadData(MtDataReader& r, cAIPawnSkillParamNode* pData) {
+    pData->load(r);
+    return true;
+}
+
 u32 rAIPawnSkillParamTbl::getDataVersion() const {
     return 6;
-}
-
-inline rAIPawnSkillParamTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIPawnSkillParamTbl::MyDTI rAIPawnSkillParamTbl::DTI("rAIPawnSkillParamTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rAIPawnSkillParamTbl::MyDTI::newInstance() const {
-    return new (16u) rAIPawnSkillParamTbl;
-}
-
-bool isInSkilRange(const MtVector3& srcPos, const stSkillRangeXZY& scrRange, const MtVector3& targetPos, f32 targetSize) {
-    // Approximate from the ELF
-    if (scrRange.MaxRangeY != scrRange.MinRangeY) {
-        if (targetPos.y > (targetSize + (scrRange.MaxRangeY + srcPos.y))) {
-            return false;
-        } else {
-            if (((scrRange.MinRangeY + srcPos.y) - targetSize) > targetPos.y) {
-                return false;
-            } else {
-                if (scrRange.MaxRangeXZ != scrRange.MinRangeXZ) {
-                    if (nDDOMath::isInSideXZ(srcPos, targetPos, scrRange.MaxRangeXZ + targetSize, scrRange.MinRangeXZ - targetSize)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                } else {
-                    return true;
-                }
-            }
-        }
-    } else {
-        if (scrRange.MaxRangeXZ != scrRange.MinRangeXZ) {
-            if (nDDOMath::isInSideXZ(srcPos, targetPos, scrRange.MaxRangeXZ + targetSize, scrRange.MinRangeXZ - targetSize)) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return true;
-        }
-    }
 }
 
 template cAIPawnSkillParamNode* rTbl2<cAIPawnSkillParamNode>::getData(unsigned int);

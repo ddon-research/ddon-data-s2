@@ -311,6 +311,11 @@ inline uWind::WindGenerator::WindGenerator() {
     mpParent = nullptr;
 }
 
+inline MtAllocator* uWind::WindGenerator::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uWind::WindGenerator::DTI);
+}
+
 inline void* uShallowWind::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShallowWind::DTI)->memAlloc(sz, align, ::uShallowWind::DTI.::MtDTI::mID);
 }

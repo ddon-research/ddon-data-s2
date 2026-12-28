@@ -11,19 +11,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rCraftRecipe::getDTI() const {
-    return rCraftRecipe::DTI;
+MtObject* rCraftRecipe::cMaterialData::MyDTI::newInstance() const {
+    return new (16u) rCraftRecipe::cMaterialData;
 }
 
-rCraftRecipe::~rCraftRecipe() {
+void* rCraftRecipe::cMaterialData::operator new(size_t sz, u32 align) {
+    return rCraftRecipe::cMaterialData::getAllocator()->memAlloc(sz, align, rCraftRecipe::cMaterialData::DTI.getID());
 }
 
-MtObject* rCraftRecipe::MyDTI::newInstance() const {
-    return new (16u) rCraftRecipe;
+rCraftRecipe::cMaterialData::cMaterialData() {
+    mItemId = 0;
+    mNum = 1;
+    mIsSp = false;
 }
 
-const MtDTI& rCraftRecipe::cCraftRecipe::getDTI() const {
-    return rCraftRecipe::cCraftRecipe::DTI;
+MtObject* rCraftRecipe::cCraftRecipe::MyDTI::newInstance() const {
+    return new (16u) rCraftRecipe::cCraftRecipe;
 }
 
 void* rCraftRecipe::cCraftRecipe::operator new(size_t sz, u32 align) {
@@ -50,47 +53,12 @@ rCraftRecipe::cCraftRecipe::~cCraftRecipe() {
 }
 
 void rCraftRecipe::cCraftRecipe::releaseWork() {
-    // Approximate from the ELF
-    if (mMaterialDataList.mLength != 0) {
-        u32 v0_0 = mMaterialDataList.mLength;
-        for (unsigned int i0_3 = 0;;) {
-            if (mMaterialDataList.mpArray[i0_3] != nullptr) {
-                delete mMaterialDataList.mpArray[i0_3];
-                if ((i0_3 + 1u) < mMaterialDataList.mLength) {
-                    v0_0 = mMaterialDataList.mLength;
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            } else {
-                if ((i0_3 + 1u) < v0_0) {
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (mMaterialDataList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mMaterialDataList.mpArray));
-    }
-    mMaterialDataList.mpArray = nullptr;
-    mMaterialDataList.mBufsiz = 0;
-    mMaterialDataList.mLength = 0;
+    mMaterialDataList.deleteAll(true);
     if (mpArrayData != nullptr) {
-        if (mMaterialDataListNum != 0) {
-            cMaterialData* v2_0 = mpArrayData;
-            for (unsigned int i2_3 = 0;;) {
-                v2_0[i2_3].~cMaterialData();
-                if ((i2_3 + 1u) >= mMaterialDataListNum) {
-                    break;
-                } else {
-                    v2_0 = mpArrayData;
-                    i2_3 += 1u;
-                }
-            }
+        for (u32 i = 0; i < mMaterialDataListNum; i++) {
+            mpArrayData[i].~cMaterialData();
         }
-        MtMemoryAllocator::getAllocator(rCraftRecipe::cCraftRecipe::DTI)->memFree(static_cast<void*>(mpArrayData));
+        getAllocator()->memFree(mpArrayData);
     }
     mpArrayData = nullptr;
     mMaterialDataListNum = 0;
@@ -104,26 +72,23 @@ rCraftRecipe::cMaterialData* rCraftRecipe::cCraftRecipe::getMaterialData(u32 ind
     }
 }
 
-MtObject* rCraftRecipe::cCraftRecipe::MyDTI::newInstance() const {
-    return new (16u) rCraftRecipe::cCraftRecipe;
+MtObject* rCraftRecipe::MyDTI::newInstance() const {
+    return new (16u) rCraftRecipe;
+}
+
+rCraftRecipe::~rCraftRecipe() {
+}
+
+const MtDTI& rCraftRecipe::cCraftRecipe::getDTI() const {
+    return rCraftRecipe::cCraftRecipe::DTI;
+}
+
+const MtDTI& rCraftRecipe::getDTI() const {
+    return rCraftRecipe::DTI;
 }
 
 const MtDTI& rCraftRecipe::cMaterialData::getDTI() const {
     return rCraftRecipe::cMaterialData::DTI;
-}
-
-void* rCraftRecipe::cMaterialData::operator new(size_t sz, u32 align) {
-    return rCraftRecipe::cMaterialData::getAllocator()->memAlloc(sz, align, rCraftRecipe::cMaterialData::DTI.getID());
-}
-
-rCraftRecipe::cMaterialData::cMaterialData() {
-    mItemId = 0;
-    mNum = 1;
-    mIsSp = false;
-}
-
-MtObject* rCraftRecipe::cMaterialData::MyDTI::newInstance() const {
-    return new (16u) rCraftRecipe::cMaterialData;
 }
 
 inline rCraftRecipe::cMaterialData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

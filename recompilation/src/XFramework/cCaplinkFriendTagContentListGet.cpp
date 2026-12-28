@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::FriendTagContentListGetReqCtx::getDTI() const {
-    return nCaplink::FriendTagContentListGetReqCtx::DTI;
+inline nCaplink::FriendTagContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::FriendTagContentListGetReqCtx::MyDTI nCaplink::FriendTagContentListGetReqCtx::DTI("FriendTagContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
+
+MtObject* nCaplink::FriendTagContentListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendTagContentListGetReqCtx;
 }
 
 void* nCaplink::FriendTagContentListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -60,9 +64,58 @@ nCaplink::FriendTagContentListGetReqCtx::FriendTagContentListGetReqCtx(MT_CTSTR 
     }
 }
 
-__attribute__((weak)) void nCaplink::FriendTagContentListGetReqCtx::update() {
-    DDON_STUB("nCaplink::FriendTagContentListGetReqCtx::update")
-    /* stub */
+void nCaplink::FriendTagContentListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::FriendTagContentListGetAns* pListener = static_cast<nCaplink::FriendTagContentListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::FriendTagContentListGetAns* pListener = static_cast<nCaplink::FriendTagContentListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setTotal(mTotal);
+                    pListener->setContentTagInfoTbl(mContentTagInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::FriendTagContentListGetAns* pListener = static_cast<nCaplink::FriendTagContentListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::FriendTagContentListGetAns* pListener = static_cast<nCaplink::FriendTagContentListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
 void nCaplink::FriendTagContentListGetReqCtx::request() {
@@ -98,14 +151,6 @@ void nCaplink::FriendTagContentListGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::FriendTagContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::FriendTagContentListGetReqCtx::MyDTI nCaplink::FriendTagContentListGetReqCtx::DTI("FriendTagContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
-
-MtObject* nCaplink::FriendTagContentListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::FriendTagContentListGetReqCtx;
 }
 
 void nCaplink::FriendTagContentListGetReqCtx::JsonParser::beginArray() {
@@ -279,5 +324,9 @@ void nCaplink::FriendTagContentListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::FriendTagContentListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::FriendTagContentListGetReqCtx::getDTI() const {
+    return nCaplink::FriendTagContentListGetReqCtx::DTI;
 }
 

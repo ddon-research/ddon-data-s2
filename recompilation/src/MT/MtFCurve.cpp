@@ -14,8 +14,31 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& MtFCurve::getDTI() const {
-    return MtFCurve::DTI;
+static const MtMatrix bezier_mat(-1.0f, 3.0f, -3.0f, 1.0f, 3.0f, -6.0f, 3.0f, 0.0f, -3.0f, 3.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f);
+
+static const MtMatrix hermite_mat(2.0f, -3.0f, 0.0f, 1.0f, 1.0f, -2.0f, 1.0f, 0.0f, -2.0f, 3.0f, 0.0f, 0.0f, 1.0f, -1.0f, 0.0f, 0.0f);
+
+MtObject* MtFCurve::Key::MyDTI::newInstance() const {
+    return new (16u) MtFCurve::Key;
+}
+
+MtFCurve::Key::~Key() {
+}
+
+void MtFCurve::Key::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "frame", &frame, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "interpolation", &interpolation, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "value", &value, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "rtany", &rtany, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ltany", &ltany, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "right", &right, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "left", &left, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "rtanx", &rtanx, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ltanx", &ltanx, 0u, 0u);
+}
+
+MtObject* MtFCurve::MyDTI::newInstance() const {
+    return new (16u) MtFCurve;
 }
 
 MtFCurve::MtFCurve() : mDefaultValue(0.0f) {
@@ -61,31 +84,12 @@ __attribute__((weak)) f32 MtFCurve::getValue(f32 frame, MtFCurve::DescKey* pKey,
     return {};
 }
 
-MtObject* MtFCurve::MyDTI::newInstance() const {
-    return new (16u) MtFCurve;
-}
-
 const MtDTI& MtFCurve::Key::getDTI() const {
     return MtFCurve::Key::DTI;
 }
 
-MtFCurve::Key::~Key() {
-}
-
-void MtFCurve::Key::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "frame", &frame, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "interpolation", &interpolation, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "value", &value, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "rtany", &rtany, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ltany", &ltany, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "right", &right, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "left", &left, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "rtanx", &rtanx, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ltanx", &ltanx, 0u, 0u);
-}
-
-MtObject* MtFCurve::Key::MyDTI::newInstance() const {
-    return new (16u) MtFCurve::Key;
+const MtDTI& MtFCurve::getDTI() const {
+    return MtFCurve::DTI;
 }
 
 inline MtFCurve::Key::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

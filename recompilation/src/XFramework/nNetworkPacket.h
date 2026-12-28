@@ -23,6 +23,7 @@ using u8 = unsigned char;
 namespace nNetwork {
     class PacketBase
     {
+        friend class nNetwork::PacketWriter;
     public:
         enum
         {

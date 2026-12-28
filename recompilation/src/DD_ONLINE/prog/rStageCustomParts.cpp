@@ -23,8 +23,272 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rStageCustomParts::getDTI() const {
-    return rStageCustomParts::DTI;
+MtObject* rStageCustomParts::Info::MyDTI::newInstance() const {
+    return new (16u) rStageCustomParts::Info;
+}
+
+rStageCustomParts::Info::Info() {
+    mModel[0] = 0;
+    mScrSbc[0][0] = 0;
+    mEffSbc[0][0] = 0;
+    mScrSbc[1][0] = 0;
+    mEffSbc[1][0] = 0;
+    mScrSbc[2][0] = 0;
+    mEffSbc[2][0] = 0;
+    mLight[0] = 0;
+    mNaviMesh[0] = 0;
+    mEpv[0] = 0;
+    mOccluder[0] = 0;
+    mAreaNo = 0;
+    mSize = 1;
+    mType = 0;
+    mOffsetZ = 0.0f;
+    mEpvIndexAlways = 0;
+    mEpvIndexDay = 1;
+    mEpvIndexNight = 2;
+    mColor.rgba = MtColor::White.rgba;
+}
+
+void rStageCustomParts::Info::clear() {
+    mModel[0] = 0;
+    mScrSbc[0][0] = 0;
+    mEffSbc[0][0] = 0;
+    mScrSbc[1][0] = 0;
+    mEffSbc[1][0] = 0;
+    mScrSbc[2][0] = 0;
+    mEffSbc[2][0] = 0;
+    mLight[0] = 0;
+    mNaviMesh[0] = 0;
+    mEpv[0] = 0;
+    mOccluder[0] = 0;
+    mAreaNo = 0;
+    mSize = 1;
+    mType = 0;
+    mOffsetZ = 0.0f;
+    mEpvIndexAlways = 0;
+    mEpvIndexDay = 1;
+    mEpvIndexNight = 2;
+    mColor.rgba = MtColor::White.rgba;
+    if (mComment.value == nullptr) {
+        return;
+    }
+    if ("" == mComment.ptr()) {
+        return;
+    }
+    if (sceAtomicAdd32Relaxed(&mComment.value->ref, -1) == 1) {
+        (MtString::mpAllocator)->memFree(static_cast<void*>(mComment.value));
+    }
+    mComment.value = nullptr;
+}
+
+u64 rStageCustomParts::Info::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) const {
+    if (static_cast<unsigned int>(type) <= 2) {
+        return mZoneUnitCtrl[type].getResId();
+    } else {
+        return 0;
+    }
+}
+
+void rStageCustomParts::Info::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mModel", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getModelName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setModelName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mScrSbc", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getScrSbcName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setScrSbcName), 160u, reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getScrSbcNameNum), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setScrSbcNameNum));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mEffSbc", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getEffSbcName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setEffSbcName), 160u, reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getEffSbcNameNum), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setEffSbcNameNum));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mLight", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getLightName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setLightName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mNaviMesh", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getNaviMeshName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setNaviMeshName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mEpv", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getEpvName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setEpvName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mOccluder", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getOccluderName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setOccluderName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mAreaNo", &mAreaNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSize", &mSize, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOffsetZ", &mOffsetZ, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEpvIndexAlways", &mEpvIndexAlways, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEpvIndexDay", &mEpvIndexDay, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEpvIndexNight", &mEpvIndexNight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+}
+
+static auto ddon_emit_0x01ab2cd0 __attribute__((used)) = &rStageCustomParts::Info::getModelName;
+
+MT_CTSTR rStageCustomParts::Info::getScrSbcName(u32 idx) const {
+    return &mScrSbc[idx][0];
+}
+
+static auto ddon_emit_0x01ab2cf0 __attribute__((used)) = &rStageCustomParts::Info::getScrSbcNameNum;
+
+void rStageCustomParts::Info::setScrSbcNameNum(u32) {
+}
+
+MT_CTSTR rStageCustomParts::Info::getEffSbcName(u32 idx) const {
+    return &mEffSbc[idx][0];
+}
+
+static auto ddon_emit_0x01ab2d20 __attribute__((used)) = &rStageCustomParts::Info::getEffSbcNameNum;
+
+void rStageCustomParts::Info::setEffSbcNameNum(u32) {
+}
+
+static auto ddon_emit_0x01ab2d40 __attribute__((used)) = &rStageCustomParts::Info::getLightName;
+
+static auto ddon_emit_0x01ab2d50 __attribute__((used)) = &rStageCustomParts::Info::getNaviMeshName;
+
+static auto ddon_emit_0x01ab2d60 __attribute__((used)) = &rStageCustomParts::Info::getEpvName;
+
+static auto ddon_emit_0x01ab2d70 __attribute__((used)) = &rStageCustomParts::Info::getOccluderName;
+
+MtUI* rStageCustomParts::Info::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void rStageCustomParts::Info::setModelName(const MtString& name) {
+    snprintf(&mModel[0], 64ul, "%s", name.ptr());
+}
+
+void rStageCustomParts::Info::setScrSbcName(const MtString& name, u32 idx) {
+    snprintf(&mScrSbc[idx][0], 64ul, "%s", name.ptr());
+}
+
+void rStageCustomParts::Info::setEffSbcName(const MtString& name, u32 idx) {
+    snprintf(&mEffSbc[idx][0], 64ul, "%s", name.ptr());
+}
+
+void rStageCustomParts::Info::setLightName(const MtString& name) {
+    snprintf(&mLight[0], 64ul, "%s", name.ptr());
+}
+
+void rStageCustomParts::Info::setNaviMeshName(const MtString& name) {
+    snprintf(&mNaviMesh[0], 64ul, "%s", name.ptr());
+}
+
+void rStageCustomParts::Info::setEpvName(const MtString& name) {
+    snprintf(&mEpv[0], 64ul, "%s", name.ptr());
+}
+
+void rStageCustomParts::Info::setOccluderName(const MtString& name) {
+    snprintf(&mOccluder[0], 64ul, "%s", name.ptr());
+}
+
+bool rStageCustomParts::Info::load(MtDataReader& r) {
+    r.readString(mModel, 64u);
+    for (u32 i = 0; i < 3; i++) {
+        r.readString(mScrSbc[i], 64u);
+        r.readString(mEffSbc[i], 64u);
+    }
+    r.readString(mLight, 64u);
+    r.readString(mNaviMesh, 64u);
+    r.readString(mEpv, 64u);
+    r.readString(mOccluder, 64u);
+    mAreaNo = r.readU16();
+    mType = r.readU16();
+    nDDOIO::readData(r, mSize);
+    mOffsetZ = r.readF32();
+    mEpvIndexAlways = r.readS32();
+    mEpvIndexDay = r.readS32();
+    mEpvIndexNight = r.readS32();
+    mColor.rgba = r.readU32();
+    nDDOIO::readData(r, mEfcColorZone);
+    nDDOIO::readData(r, mEfcCtrlZone);
+    nDDOIO::readData(r, mIndoorZoneScr);
+    nDDOIO::readData(r, mIndoorZoneEfc);
+    nDDOIO::readData(r, mLightAndFogZone);
+    nDDOIO::readData(r, mSoundAreaInfo);
+    for (u32 i = 0; i < 3; i++) {
+        nDDOIO::readData(r, mZoneUnitCtrl[i]);
+    }
+    nDDOIO::readData(r, mZoneStatus);
+    nDDOIO::readData(r, mComment);
+    return true;
+}
+
+bool rStageCustomParts::Info::save(MtDataWriter& w) {
+    w.writeString(&mModel[0]);
+    w.writeString(&mScrSbc[0][0]);
+    w.writeString(&mEffSbc[0][0]);
+    w.writeString(&mScrSbc[1][0]);
+    w.writeString(&mEffSbc[1][0]);
+    w.writeString(&mScrSbc[2][0]);
+    w.writeString(&mEffSbc[2][0]);
+    w.writeString(&mLight[0]);
+    w.writeString(&mNaviMesh[0]);
+    w.writeString(&mEpv[0]);
+    w.writeString(&mOccluder[0]);
+    w.writeU16(mAreaNo);
+    w.writeU16(mType);
+    nDDOIO::writeData(w, mSize);
+    w.writeF32(mOffsetZ);
+    w.writeS32(mEpvIndexAlways);
+    w.writeS32(mEpvIndexDay);
+    w.writeS32(mEpvIndexNight);
+    w.writeU32(mColor.rgba);
+    w.writeU64(mEfcColorZone.mId);
+    w.writeU64(mEfcCtrlZone.mId);
+    w.writeU64(mIndoorZoneScr.mId);
+    w.writeU64(mIndoorZoneEfc.mId);
+    w.writeU64(mLightAndFogZone.mId);
+    w.writeU64(mSoundAreaInfo.mId);
+    w.writeU64(mZoneUnitCtrl[0].mId);
+    w.writeU64(mZoneUnitCtrl[1].mId);
+    w.writeU64(mZoneUnitCtrl[2].mId);
+    nDDOIO::writeData(w, mZoneStatus);
+    w.writeString(mComment.ptr());
+    return true;
+}
+
+MtObject* rStageCustomParts::Filter::MyDTI::newInstance() const {
+    return new (16u) rStageCustomParts::Filter;
+}
+
+rStageCustomParts::Filter::Filter() {
+    clear();
+}
+
+void rStageCustomParts::Filter::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mFilter", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Filter::getFilterName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Filter::setFilterName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+static auto ddon_emit_0x01ab2d90 __attribute__((used)) = &rStageCustomParts::Filter::getFilterName;
+
+MtUI* rStageCustomParts::Filter::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void rStageCustomParts::Filter::setFilterName(const MtString& name) {
+    snprintf(&mFilter[0], 64ul, "%s", name.ptr());
+}
+
+bool rStageCustomParts::Filter::load(MtDataReader& r) {
+    r.readString(&mFilter[0], 64u);
+    return true;
+}
+
+bool rStageCustomParts::Filter::save(MtDataWriter& w) {
+    w.writeString(&mFilter[0]);
+    return true;
+}
+
+MtObject* rStageCustomParts::Param::MyDTI::newInstance() const {
+    return new (16u) rStageCustomParts::Param;
+}
+
+void rStageCustomParts::Param::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mDelta", &mDelta, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOffsetY", &mOffsetY, 0u, 0u);
+}
+
+bool rStageCustomParts::Param::load(MtDataReader& r) {
+    nDDOIO::readData(r, mDelta);
+    nDDOIO::readData(r, mOffsetY);
+    return true;
+}
+
+bool rStageCustomParts::Param::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mDelta);
+    nDDOIO::writeData(w, mOffsetY);
+    return true;
+}
+
+MtObject* rStageCustomParts::MyDTI::newInstance() const {
+    return new (16u) rStageCustomParts;
 }
 
 rStageCustomParts::rStageCustomParts() {
@@ -37,10 +301,6 @@ rStageCustomParts::rStageCustomParts() {
 
 rStageCustomParts::~rStageCustomParts() {
     destruct();
-}
-
-MT_CTSTR rStageCustomParts::getExt() const {
-    return "scp";
 }
 
 void rStageCustomParts::destruct() {
@@ -138,30 +398,6 @@ bool rStageCustomParts::save(MtStream& out) {
     return true;
 }
 
-rStageCustomParts::Info* rStageCustomParts::getInfo(u32 index) const {
-    if (index < getInfoNum()) {
-        return &mpArrayInfo[index];
-    } else {
-        return nullptr;
-    }
-}
-
-u32 rStageCustomParts::getInfoNum() const {
-    return mArrayInfoNum;
-}
-
-rStageCustomParts::Filter* rStageCustomParts::getFilter(u32 index) const {
-    if (index < getFilterNum()) {
-        return &mpArrayFilter[index];
-    } else {
-        return nullptr;
-    }
-}
-
-u32 rStageCustomParts::getFilterNum() const {
-    return mArrayFilterNum;
-}
-
 u32 rStageCustomParts::getAreaSize(u32 areaNo) {
     Info* pinfo = searchInfo(areaNo);
     if (pinfo != nullptr) {
@@ -196,284 +432,48 @@ rStageCustomParts::Info* rStageCustomParts::searchInfo(u32 areaNo) const {
     return nullptr;
 }
 
-MtObject* rStageCustomParts::MyDTI::newInstance() const {
-    return new (16u) rStageCustomParts;
+const MtDTI& rStageCustomParts::getDTI() const {
+    return rStageCustomParts::DTI;
 }
 
-const MtDTI& rStageCustomParts::Param::getDTI() const {
-    return rStageCustomParts::Param::DTI;
+MT_CTSTR rStageCustomParts::getExt() const {
+    return "scp";
 }
 
-void rStageCustomParts::Param::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mDelta", &mDelta, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOffsetY", &mOffsetY, 0u, 0u);
+rStageCustomParts::Info* rStageCustomParts::getInfo(u32 index) const {
+    if (index < getInfoNum()) {
+        return &mpArrayInfo[index];
+    } else {
+        return nullptr;
+    }
 }
 
-bool rStageCustomParts::Param::load(MtDataReader& r) {
-    nDDOIO::readData(r, mDelta);
-    nDDOIO::readData(r, mOffsetY);
-    return true;
+u32 rStageCustomParts::getInfoNum() const {
+    return mArrayInfoNum;
 }
 
-bool rStageCustomParts::Param::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mDelta);
-    nDDOIO::writeData(w, mOffsetY);
-    return true;
+rStageCustomParts::Filter* rStageCustomParts::getFilter(u32 index) const {
+    if (index < getFilterNum()) {
+        return &mpArrayFilter[index];
+    } else {
+        return nullptr;
+    }
 }
 
-MtObject* rStageCustomParts::Param::MyDTI::newInstance() const {
-    return new (16u) rStageCustomParts::Param;
+u32 rStageCustomParts::getFilterNum() const {
+    return mArrayFilterNum;
 }
 
 const MtDTI& rStageCustomParts::Info::getDTI() const {
     return rStageCustomParts::Info::DTI;
 }
 
-rStageCustomParts::Info::Info() {
-    mModel[0] = 0;
-    mScrSbc[0][0] = 0;
-    mEffSbc[0][0] = 0;
-    mScrSbc[1][0] = 0;
-    mEffSbc[1][0] = 0;
-    mScrSbc[2][0] = 0;
-    mEffSbc[2][0] = 0;
-    mLight[0] = 0;
-    mNaviMesh[0] = 0;
-    mEpv[0] = 0;
-    mOccluder[0] = 0;
-    mAreaNo = 0;
-    mSize = 1;
-    mType = 0;
-    mOffsetZ = 0.0f;
-    mEpvIndexAlways = 0;
-    mEpvIndexDay = 1;
-    mEpvIndexNight = 2;
-    mColor.rgba = MtColor::White.rgba;
-}
-
-void rStageCustomParts::Info::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mModel", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getModelName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setModelName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mScrSbc", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getScrSbcName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setScrSbcName), 160u, reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getScrSbcNameNum), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setScrSbcNameNum));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mEffSbc", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getEffSbcName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setEffSbcName), 160u, reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getEffSbcNameNum), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setEffSbcNameNum));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mLight", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getLightName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setLightName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mNaviMesh", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getNaviMeshName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setNaviMeshName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mEpv", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getEpvName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setEpvName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mOccluder", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::getOccluderName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Info::setOccluderName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mAreaNo", &mAreaNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSize", &mSize, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOffsetZ", &mOffsetZ, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEpvIndexAlways", &mEpvIndexAlways, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEpvIndexDay", &mEpvIndexDay, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEpvIndexNight", &mEpvIndexNight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mColor", &mColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
-}
-
-MtUI* rStageCustomParts::Info::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-bool rStageCustomParts::Info::load(MtDataReader& r) {
-    r.readString(mModel, 64u);
-    for (u32 i = 0; i < 3; i++) {
-        r.readString(mScrSbc[i], 64u);
-        r.readString(mEffSbc[i], 64u);
-    }
-    r.readString(mLight, 64u);
-    r.readString(mNaviMesh, 64u);
-    r.readString(mEpv, 64u);
-    r.readString(mOccluder, 64u);
-    mAreaNo = r.readU16();
-    mType = r.readU16();
-    nDDOIO::readData(r, mSize);
-    mOffsetZ = r.readF32();
-    mEpvIndexAlways = r.readS32();
-    mEpvIndexDay = r.readS32();
-    mEpvIndexNight = r.readS32();
-    mColor.rgba = r.readU32();
-    nDDOIO::readData(r, mEfcColorZone);
-    nDDOIO::readData(r, mEfcCtrlZone);
-    nDDOIO::readData(r, mIndoorZoneScr);
-    nDDOIO::readData(r, mIndoorZoneEfc);
-    nDDOIO::readData(r, mLightAndFogZone);
-    nDDOIO::readData(r, mSoundAreaInfo);
-    for (u32 i = 0; i < 3; i++) {
-        nDDOIO::readData(r, mZoneUnitCtrl[i]);
-    }
-    nDDOIO::readData(r, mZoneStatus);
-    nDDOIO::readData(r, mComment);
-    return true;
-}
-
-bool rStageCustomParts::Info::save(MtDataWriter& w) {
-    w.writeString(&mModel[0]);
-    w.writeString(&mScrSbc[0][0]);
-    w.writeString(&mEffSbc[0][0]);
-    w.writeString(&mScrSbc[1][0]);
-    w.writeString(&mEffSbc[1][0]);
-    w.writeString(&mScrSbc[2][0]);
-    w.writeString(&mEffSbc[2][0]);
-    w.writeString(&mLight[0]);
-    w.writeString(&mNaviMesh[0]);
-    w.writeString(&mEpv[0]);
-    w.writeString(&mOccluder[0]);
-    w.writeU16(mAreaNo);
-    w.writeU16(mType);
-    nDDOIO::writeData(w, mSize);
-    w.writeF32(mOffsetZ);
-    w.writeS32(mEpvIndexAlways);
-    w.writeS32(mEpvIndexDay);
-    w.writeS32(mEpvIndexNight);
-    w.writeU32(mColor.rgba);
-    w.writeU64(mEfcColorZone.mId);
-    w.writeU64(mEfcCtrlZone.mId);
-    w.writeU64(mIndoorZoneScr.mId);
-    w.writeU64(mIndoorZoneEfc.mId);
-    w.writeU64(mLightAndFogZone.mId);
-    w.writeU64(mSoundAreaInfo.mId);
-    w.writeU64(mZoneUnitCtrl[0].mId);
-    w.writeU64(mZoneUnitCtrl[1].mId);
-    w.writeU64(mZoneUnitCtrl[2].mId);
-    nDDOIO::writeData(w, mZoneStatus);
-    w.writeString(mComment.ptr());
-    return true;
-}
-
-void rStageCustomParts::Info::clear() {
-    mModel[0] = 0;
-    mScrSbc[0][0] = 0;
-    mEffSbc[0][0] = 0;
-    mScrSbc[1][0] = 0;
-    mEffSbc[1][0] = 0;
-    mScrSbc[2][0] = 0;
-    mEffSbc[2][0] = 0;
-    mLight[0] = 0;
-    mNaviMesh[0] = 0;
-    mEpv[0] = 0;
-    mOccluder[0] = 0;
-    mAreaNo = 0;
-    mSize = 1;
-    mType = 0;
-    mOffsetZ = 0.0f;
-    mEpvIndexAlways = 0;
-    mEpvIndexDay = 1;
-    mEpvIndexNight = 2;
-    mColor.rgba = MtColor::White.rgba;
-    if (mComment.value == nullptr) {
-        return;
-    }
-    if ("" == mComment.ptr()) {
-        return;
-    }
-    if (sceAtomicAdd32Relaxed(&mComment.value->ref, -1) == 1) {
-        (MtString::mpAllocator)->memFree(static_cast<void*>(mComment.value));
-    }
-    mComment.value = nullptr;
-}
-
-void rStageCustomParts::Info::setModelName(const MtString& name) {
-    snprintf(&mModel[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab2cd0 __attribute__((used)) = &rStageCustomParts::Info::getModelName;
-
-void rStageCustomParts::Info::setScrSbcName(const MtString& name, u32 idx) {
-    snprintf(&mScrSbc[idx][0], 64ul, "%s", name.ptr());
-}
-
-MT_CTSTR rStageCustomParts::Info::getScrSbcName(u32 idx) const {
-    return &mScrSbc[idx][0];
-}
-
-void rStageCustomParts::Info::setScrSbcNameNum(u32) {
-}
-
-static auto ddon_emit_0x01ab2cf0 __attribute__((used)) = &rStageCustomParts::Info::getScrSbcNameNum;
-
-void rStageCustomParts::Info::setEffSbcName(const MtString& name, u32 idx) {
-    snprintf(&mEffSbc[idx][0], 64ul, "%s", name.ptr());
-}
-
-MT_CTSTR rStageCustomParts::Info::getEffSbcName(u32 idx) const {
-    return &mEffSbc[idx][0];
-}
-
-void rStageCustomParts::Info::setEffSbcNameNum(u32) {
-}
-
-static auto ddon_emit_0x01ab2d20 __attribute__((used)) = &rStageCustomParts::Info::getEffSbcNameNum;
-
-void rStageCustomParts::Info::setLightName(const MtString& name) {
-    snprintf(&mLight[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab2d40 __attribute__((used)) = &rStageCustomParts::Info::getLightName;
-
-void rStageCustomParts::Info::setNaviMeshName(const MtString& name) {
-    snprintf(&mNaviMesh[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab2d50 __attribute__((used)) = &rStageCustomParts::Info::getNaviMeshName;
-
-void rStageCustomParts::Info::setEpvName(const MtString& name) {
-    snprintf(&mEpv[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab2d60 __attribute__((used)) = &rStageCustomParts::Info::getEpvName;
-
-void rStageCustomParts::Info::setOccluderName(const MtString& name) {
-    snprintf(&mOccluder[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab2d70 __attribute__((used)) = &rStageCustomParts::Info::getOccluderName;
-
-u64 rStageCustomParts::Info::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) const {
-    if (static_cast<unsigned int>(type) <= 2) {
-        return mZoneUnitCtrl[type].getResId();
-    } else {
-        return 0;
-    }
-}
-
-MtObject* rStageCustomParts::Info::MyDTI::newInstance() const {
-    return new (16u) rStageCustomParts::Info;
-}
-
 const MtDTI& rStageCustomParts::Filter::getDTI() const {
     return rStageCustomParts::Filter::DTI;
 }
 
-rStageCustomParts::Filter::Filter() {
-    clear();
-}
-
-void rStageCustomParts::Filter::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mFilter", reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Filter::getFilterName), reinterpret_cast<MT_MFUNC>(&::rStageCustomParts::Filter::setFilterName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* rStageCustomParts::Filter::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-bool rStageCustomParts::Filter::load(MtDataReader& r) {
-    r.readString(&mFilter[0], 64u);
-    return true;
-}
-
-bool rStageCustomParts::Filter::save(MtDataWriter& w) {
-    w.writeString(&mFilter[0]);
-    return true;
-}
-
-void rStageCustomParts::Filter::setFilterName(const MtString& name) {
-    snprintf(&mFilter[0], 64ul, "%s", name.ptr());
-}
-
-static auto ddon_emit_0x01ab2d90 __attribute__((used)) = &rStageCustomParts::Filter::getFilterName;
-
-MtObject* rStageCustomParts::Filter::MyDTI::newInstance() const {
-    return new (16u) rStageCustomParts::Filter;
+const MtDTI& rStageCustomParts::Param::getDTI() const {
+    return rStageCustomParts::Param::DTI;
 }
 
 inline rStageCustomParts::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

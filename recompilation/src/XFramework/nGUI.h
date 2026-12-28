@@ -1561,6 +1561,13 @@ inline void* nGUI::BlendState::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nGUI::BufferObject::BufferObject() {
+    this->valid = 0;
+    this->update = 0;
+    this->pNext = nullptr;
+    this->pBack = nullptr;
+}
+
 inline void* nGUI::SamplerState::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1615,7 +1622,15 @@ inline u32 nGUI::getUTF8ByteCount(MT_CTSTR pChar) {
     return 1;
 }
 
-inline nGUI::BufferObject::BufferObject() : valid(0), update(0), pBack(nullptr), pNext(nullptr) {
+inline const nGUI::BlendState::BLEND_DATA& nGUI::BlendState::getBlendData(nGUI::BlendState::BLEND_MODE mode) {
+    if (mode <= BLEND_AddInvColor) {
+        return BLEND_DATA_TABLE[mode];
+    }
+    return BLEND_DATA_TABLE[0];
+}
+
+inline bool nGUI::BufferObject::isValid() const {
+    return valid;
 }
 
 inline void nGUI::MessageDrawState::setColor(u32 col, u32 type) {
@@ -1631,6 +1646,16 @@ inline void nGUI::MessageDrawState::setColor(u32 col, u32 type) {
         iconColor = col;
         break;
     }
+}
+
+inline bool nGUI::WrapPoint::isStartNewLineAfterContdWrapPts() const {
+    // unproven
+    return mStartNewLineAfterContdWrapPts;
+}
+
+inline bool nGUI::WrapPoint::isValid() const {
+    // unproven
+    return mIsValid;
 }
 
 inline void nGUI::WrapPoint::operator delete(void* p_addr) {

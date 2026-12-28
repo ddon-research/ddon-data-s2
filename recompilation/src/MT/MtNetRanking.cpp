@@ -66,15 +66,53 @@ using __int32_t = int;
 using int32_t = __int32_t;
 extern "C" int sceNpScorePollAsync(int32_t, int32_t*);
 
-const MtDTI& MtNetRanking::getDTI() const {
-    return MtNetRanking::DTI;
+MtObject* MtNetRanking::Score::MyDTI::newInstance() const {
+    return new (16u) Score;
+}
+
+MtNetRanking::Score::~Score() {
+}
+
+void MtNetRanking::Score::createProperty(MtPropertyList& s) {
+    this->MtNetObject::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "UniqueId", static_cast<MtObject*>(&mUniqueId), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Rank", &mRank, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Score", &mValue, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "OptionNum", &mOptionNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[0].mKind", &mOption[0].mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[0].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 224))), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[1].mKind", &mOption[1].mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[1].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 240))), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[2].mKind", &mOption[2].mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[2].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 256))), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[3].mKind", &mOption[3].mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[3].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 272))), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[4].mKind", &mOption[4].mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[4].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 288))), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[5].mKind", &mOption[5].mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[5].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 304))), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[6].mKind", &mOption[6].mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[6].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 320))), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[7].mKind", &mOption[7].mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mOption[7].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 336))), 0u, 0u);
+}
+
+MtNetRanking::ScoreList::~ScoreList() {
+}
+
+void MtNetRanking::ScoreList::createProperty(MtPropertyList& s) {
+}
+
+MtUI* MtNetRanking::ScoreList::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* MtNetRanking::MyDTI::newInstance() const {
+    return new (16u) MtNetRanking;
 }
 
 void* MtNetRanking::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(MtNetRanking::DTI)->memAlloc(sz, align, MtNetRanking::DTI.mID);
-}
-
-MtNetRanking::MtNetRanking() {
 }
 
 MtNetRanking::MtNetRanking(MtNetContext* context) {
@@ -112,6 +150,54 @@ MtNetRanking::~MtNetRanking() {
     unlock();
     if (mpContext != nullptr) {
         mpContext->removeDependency(this);
+    }
+}
+
+void MtNetRanking::move() {
+    MtNetError err;
+    {
+        MtNetError err;
+        if (mpContext != nullptr) {
+            if (mpContext->isFatal() && !isFatal()) {
+                mpContext->getFatal(&err);
+                setFatal(&err);
+            }
+        } else if (!isFatal()) {
+            setFatal(MtNetError::METHOD_RANKING_MOVE | MtNetError::CAUSE_COMMON_NO_DEPENDENT_OBJECT, MtNetError::ECAUSE_NONE, MtNetError::GENERAL);
+        }
+    
+        if (isFatal() && mPhaseAutoFinalize == PHASE_AUTO_FINALIZE_NONE) {
+            mPhaseAutoFinalize = PHASE_AUTO_FINALIZE_DROP;
+        }
+        if (mPhaseAutoFinalize == PHASE_AUTO_FINALIZE_DROP) {
+            getFatal(&err);
+            MtNetServiceError::getInstance()->add(MtNetServiceError::LEVEL_SERVICE, &err, this);
+            MtNetServiceError::getInstance()->removeTarget(this);
+            lock();
+            if (mpListener != nullptr) {
+                mpListener->onNtcDrop(&err);
+            }
+            unlock();
+            mPhaseAutoFinalize = PHASE_AUTO_FINALIZE_WAIT;
+        }
+    }
+    
+    mRequestController.move();
+    
+    if (mpContext->isFatal() && !isFatal()) {
+        mpContext->getFatal(&err);
+        setFatal(&err);
+    }
+    
+    if (mPhaseAutoFinalize == PHASE_AUTO_FINALIZE_WAIT) {
+        if (!mRequestController.isExist()) {
+            lock();
+            if (mpListener != nullptr) {
+                mpListener->onNtcFinalize();
+            }
+            unlock();
+            mPhaseAutoFinalize = PHASE_AUTO_FINALIZE_END;
+        }
     }
 }
 
@@ -158,11 +244,6 @@ void MtNetRanking::removeListener(MtNetRanking::Listener* listener) {
     }
 }
 
-__attribute__((weak)) void MtNetRanking::move() {
-    DDON_STUB("MtNetRanking::move")
-    /* stub */
-}
-
 void MtNetRanking::reqUpdate(u32* req_seq, MtNetRanking::Updater* updater_list, s32 updater_num) {
     mRequestController.add(req_seq, REQUEST_ID_UPDATE, MtNetRequestController::TMPL_ATTR_NORMAL, 2, updater_list, updater_num);
 }
@@ -177,108 +258,6 @@ void MtNetRanking::reqGetScoreListByUniqueId(u32* req_seq, s32 board_id, MtNetUn
 
 void MtNetRanking::reqGetAttach(u32* req_seq, s32 board_id, MtNetUniqueId* uniq_id, void* buf_ptr, s32 buf_size) {
     mRequestController.add(req_seq, REQUEST_ID_GET_ATTACH, MtNetRequestController::TMPL_ATTR_NORMAL, 4, board_id, uniq_id, buf_ptr, buf_size);
-}
-
-void MtNetRanking::cbAnsUpdateSucceed(MtNetRequest* req) {
-    if (req->isNeedAnswer()) {
-        lock();
-        if (mpListener != nullptr) {
-            if (isFatal()) {
-                u32 sqn = req->getSequence();
-                MtNetError argerr;
-                getFatal(&argerr);
-                mpListener->onAnsUpdateFail(sqn, &argerr);
-            } else {
-                mpListener->onAnsUpdateSucceed(req->getSequence());
-            }
-        }
-        unlock();
-    }
-}
-
-void MtNetRanking::cbAnsUpdateFail(MtNetRequest* req, MtNetError* net_err) {
-    MtNetServiceError::getInstance()->add(MtNetServiceError::LEVEL_REQUEST, net_err, this);
-    if (req->isNeedAnswer()) {
-        lock();
-        if (mpListener != nullptr) {
-            MtNetError argerr;
-            if (isFatal()) {
-                getFatal(&argerr);
-            } else {
-                argerr = *net_err;
-            }
-            mpListener->onAnsUpdateFail(req->getSequence(), &argerr);
-        }
-        unlock();
-    }
-}
-
-void MtNetRanking::cbAnsGetScoreListSucceed(MtNetRequest* req, MtNetRanking::ScoreList* list) {
-    if (req->isNeedAnswer()) {
-        lock();
-        if (mpListener != nullptr) {
-            if (isFatal()) {
-                u32 sqn = req->getSequence();
-                MtNetError argerr;
-                getFatal(&argerr);
-                mpListener->onAnsGetScoreListFail(sqn, &argerr);
-            } else {
-                mpListener->onAnsGetScoreListSucceed(req->getSequence(), list);
-            }
-        }
-        unlock();
-    }
-}
-
-void MtNetRanking::cbAnsGetScoreListFail(MtNetRequest* req, MtNetError* net_err) {
-    MtNetServiceError::getInstance()->add(MtNetServiceError::LEVEL_REQUEST, net_err, this);
-    if (req->isNeedAnswer()) {
-        lock();
-        if (mpListener != nullptr) {
-            MtNetError argerr;
-            if (isFatal()) {
-                getFatal(&argerr);
-            } else {
-                argerr = *net_err;
-            }
-            mpListener->onAnsGetScoreListFail(req->getSequence(), &argerr);
-        }
-        unlock();
-    }
-}
-
-void MtNetRanking::cbAnsGetAttachSucceed(MtNetRequest* req, MtNetRanking::Attach* attach) {
-    if (req->isNeedAnswer()) {
-        lock();
-        if (mpListener != nullptr) {
-            if (isFatal()) {
-                u32 sqn = req->getSequence();
-                MtNetError argerr;
-                getFatal(&argerr);
-                mpListener->onAnsGetAttachFail(sqn, &argerr);
-            } else {
-                mpListener->onAnsGetAttachSucceed(req->getSequence(), attach);
-            }
-        }
-        unlock();
-    }
-}
-
-void MtNetRanking::cbAnsGetAttachFail(MtNetRequest* req, MtNetError* net_err) {
-    MtNetServiceError::getInstance()->add(MtNetServiceError::LEVEL_REQUEST, net_err, this);
-    if (req->isNeedAnswer()) {
-        lock();
-        if (mpListener != nullptr) {
-            MtNetError argerr;
-            if (isFatal()) {
-                getFatal(&argerr);
-            } else {
-                argerr = *net_err;
-            }
-            mpListener->onAnsGetAttachFail(req->getSequence(), &argerr);
-        }
-        unlock();
-    }
 }
 
 bool MtNetRanking::canMoveRequest(MtNetRequest* req) {
@@ -344,30 +323,6 @@ s32 MtNetRanking::moveRequest(MtNetRequest* req) {
         }
     } else {
         return 0;
-    }
-}
-
-void MtNetRanking::endRequest(MtNetRequest* req) {
-    if (req == nullptr) {
-        return;
-    }
-    req->getId();
-}
-
-void MtNetRanking::startFailRequest(MtNetRequest* req) {
-    MtNetError err;
-    req->getFatal(&err);
-    switch (req->getId()) {
-    case REQUEST_ID_UPDATE:
-        cbAnsUpdateFail(req, &err);
-        break;
-    case REQUEST_ID_GET_SCORE_LIST_BY_RANGE:
-    case REQUEST_ID_GET_SCORE_LIST_BY_UNIQUE_ID:
-        cbAnsGetScoreListFail(req, &err);
-        break;
-    case REQUEST_ID_GET_ATTACH:
-        cbAnsGetAttachFail(req, &err);
-        break;
     }
 }
 
@@ -675,6 +630,81 @@ s32 MtNetRanking::moveGetAttach(MtNetRequest* req) {
     return 0;
 }
 
+void MtNetRanking::endRequest(MtNetRequest* req) {
+    if (req == nullptr) {
+        return;
+    }
+    req->getId();
+}
+
+void MtNetRanking::startFailRequest(MtNetRequest* req) {
+    MtNetError err;
+    req->getFatal(&err);
+    switch (req->getId()) {
+    case REQUEST_ID_UPDATE:
+        cbAnsUpdateFail(req, &err);
+        break;
+    case REQUEST_ID_GET_SCORE_LIST_BY_RANGE:
+    case REQUEST_ID_GET_SCORE_LIST_BY_UNIQUE_ID:
+        cbAnsGetScoreListFail(req, &err);
+        break;
+    case REQUEST_ID_GET_ATTACH:
+        cbAnsGetAttachFail(req, &err);
+        break;
+    }
+}
+
+void MtNetRanking::cbAnsUpdateFail(MtNetRequest* req, MtNetError* net_err) {
+    MtNetServiceError::getInstance()->add(MtNetServiceError::LEVEL_REQUEST, net_err, this);
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            MtNetError argerr;
+            if (isFatal()) {
+                getFatal(&argerr);
+            } else {
+                argerr = *net_err;
+            }
+            mpListener->onAnsUpdateFail(req->getSequence(), &argerr);
+        }
+        unlock();
+    }
+}
+
+void MtNetRanking::cbAnsGetScoreListFail(MtNetRequest* req, MtNetError* net_err) {
+    MtNetServiceError::getInstance()->add(MtNetServiceError::LEVEL_REQUEST, net_err, this);
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            MtNetError argerr;
+            if (isFatal()) {
+                getFatal(&argerr);
+            } else {
+                argerr = *net_err;
+            }
+            mpListener->onAnsGetScoreListFail(req->getSequence(), &argerr);
+        }
+        unlock();
+    }
+}
+
+void MtNetRanking::cbAnsGetAttachFail(MtNetRequest* req, MtNetError* net_err) {
+    MtNetServiceError::getInstance()->add(MtNetServiceError::LEVEL_REQUEST, net_err, this);
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            MtNetError argerr;
+            if (isFatal()) {
+                getFatal(&argerr);
+            } else {
+                argerr = *net_err;
+            }
+            mpListener->onAnsGetAttachFail(req->getSequence(), &argerr);
+        }
+        unlock();
+    }
+}
+
 void MtNetRanking::serializeScoreOption(SceNpScoreGameInfo* info, MtNetRanking::ScoreOption* list, s32 num) {
     if (list == nullptr || info == nullptr) {
         return;
@@ -716,6 +746,23 @@ void MtNetRanking::serializeScoreOption(SceNpScoreGameInfo* info, MtNetRanking::
         }
     }
     info->infoSize = que.getDataLength();
+}
+
+void MtNetRanking::cbAnsUpdateSucceed(MtNetRequest* req) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            if (isFatal()) {
+                u32 sqn = req->getSequence();
+                MtNetError argerr;
+                getFatal(&argerr);
+                mpListener->onAnsUpdateFail(sqn, &argerr);
+            } else {
+                mpListener->onAnsUpdateSucceed(req->getSequence());
+            }
+        }
+        unlock();
+    }
 }
 
 void MtNetRanking::deserializeScoreOption(MtNetRanking::Score* score, SceNpScoreGameInfo* info) {
@@ -771,53 +818,49 @@ void MtNetRanking::deserializeScoreOption(MtNetRanking::Score* score, SceNpScore
     score->setOptionNum(num);
 }
 
-MtObject* MtNetRanking::MyDTI::newInstance() const {
-    return new (16u) MtNetRanking;
+void MtNetRanking::cbAnsGetScoreListSucceed(MtNetRequest* req, MtNetRanking::ScoreList* list) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            if (isFatal()) {
+                u32 sqn = req->getSequence();
+                MtNetError argerr;
+                getFatal(&argerr);
+                mpListener->onAnsGetScoreListFail(sqn, &argerr);
+            } else {
+                mpListener->onAnsGetScoreListSucceed(req->getSequence(), list);
+            }
+        }
+        unlock();
+    }
 }
 
-MtNetRanking::ScoreList::~ScoreList() {
+void MtNetRanking::cbAnsGetAttachSucceed(MtNetRequest* req, MtNetRanking::Attach* attach) {
+    if (req->isNeedAnswer()) {
+        lock();
+        if (mpListener != nullptr) {
+            if (isFatal()) {
+                u32 sqn = req->getSequence();
+                MtNetError argerr;
+                getFatal(&argerr);
+                mpListener->onAnsGetAttachFail(sqn, &argerr);
+            } else {
+                mpListener->onAnsGetAttachSucceed(req->getSequence(), attach);
+            }
+        }
+        unlock();
+    }
 }
 
-void MtNetRanking::ScoreList::createProperty(MtPropertyList& s) {
-}
-
-MtUI* MtNetRanking::ScoreList::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+const MtDTI& MtNetRanking::getDTI() const {
+    return MtNetRanking::DTI;
 }
 
 const MtDTI& MtNetRanking::Score::getDTI() const {
     return MtNetRanking::Score::DTI;
 }
 
-MtNetRanking::Score::~Score() {
-}
-
-void MtNetRanking::Score::createProperty(MtPropertyList& s) {
-    this->MtNetObject::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "UniqueId", static_cast<MtObject*>(&mUniqueId), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Rank", &mRank, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Score", &mValue, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "OptionNum", &mOptionNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[0].mKind", &mOption[0].mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[0].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 224))), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[1].mKind", &mOption[1].mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[1].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 240))), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[2].mKind", &mOption[2].mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[2].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 256))), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[3].mKind", &mOption[3].mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[3].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 272))), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[4].mKind", &mOption[4].mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[4].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 288))), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[5].mKind", &mOption[5].mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[5].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 304))), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[6].mKind", &mOption[6].mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[6].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 320))), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[7].mKind", &mOption[7].mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mOption[7].mInt64", reinterpret_cast<s64*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 336))), 0u, 0u);
-}
-
-MtObject* MtNetRanking::Score::MyDTI::newInstance() const {
-    return new (16u) Score;
+MtNetRanking::MtNetRanking() {
 }
 
 inline MtNetRanking::Score::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

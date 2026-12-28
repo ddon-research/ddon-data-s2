@@ -77,8 +77,12 @@ static const u32 tblSCCKey[8] = {
     2,
 };
 
-const MtDTI& uGUIFKeyPalette::getDTI() const {
-    return uGUIFKeyPalette::DTI;
+inline uGUIFKeyPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIFKeyPalette::MyDTI uGUIFKeyPalette::DTI("uGUIFKeyPalette", &::uGUIBase::DTI, 10144ul, 0u, 0u);
+
+MtObject* uGUIFKeyPalette::MyDTI::newInstance() const {
+    return new (16u) uGUIFKeyPalette;
 }
 
 void* uGUIFKeyPalette::operator new(size_t sz, u32 align) {
@@ -147,6 +151,100 @@ bool uGUIFKeyPalette::loadResource() {
 __attribute__((weak)) void uGUIFKeyPalette::setup() {
     DDON_STUB("uGUIFKeyPalette::setup")
     /* stub */
+}
+
+void uGUIFKeyPalette::setupKeyGuide(uGUIFKeyPalette::stKeyGuide& guide, u32 inst_id, bool isLeft) {
+    cGUIInstance* t0 = getInstance(inst_id, false);
+    guide.mpInstAnim = static_cast<cGUIInstAnimation*>(t0);
+    guide.mpObjMsgKey00 = static_cast<cGUIObjMessage*>(getObjectFromId(t0, 3u));
+    if (isLeft) {
+        guide.mpObjMsgKey01 = static_cast<cGUIObjMessage*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 10u));
+        guide.mpObjMsgAction = static_cast<cGUIObjMessage*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 7u));
+        guide.mpObjTexPlus = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 9u));
+        guide.mpObjTexSealRight = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 11u));
+        guide.mpObjTexSealCenter = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 12u));
+        guide.mpObjTexSealLeft = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 13u));
+    } else {
+        guide.mpObjMsgKey01 = static_cast<cGUIObjMessage*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 11u));
+        guide.mpObjMsgAction = static_cast<cGUIObjMessage*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 7u));
+        guide.mpObjTexPlus = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 9u));
+        guide.mpObjTexSealRight = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 12u));
+        guide.mpObjTexSealCenter = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 13u));
+        guide.mpObjTexSealLeft = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 14u));
+    }
+    guide.mIsLeft = isLeft;
+}
+
+void uGUIFKeyPalette::setSCMEditMode(u32 uMode) {
+    mEditMode = uMode;
+    if (uMode != 2) {
+        if (uMode == 1) {
+            replacePriority(11u);
+            setFlowAndInit(16u, false);
+            if (mpInstNullSCCRoot != nullptr) {
+                mpInstNullSCCRoot->setAlignment(9u);
+                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                if ((t1 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+                mPosYTargetSCC = mPosYInitSCC;
+            } else {
+                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                if ((t1 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+                mPosYTargetSCC = mPosYInitSCC;
+            }
+        } else {
+            if (uMode == 0) {
+                replacePriority(7u);
+                setFlowAndInit(3u, false);
+                if (mpInstNullSCCRoot != nullptr) {
+                    mpInstNullSCCRoot->setAlignment(9u);
+                    unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                    if ((t1 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                    }
+                    mPosYTargetSCC = mPosYInitSCC;
+                } else {
+                    unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                    if ((t1 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                    }
+                    mPosYTargetSCC = mPosYInitSCC;
+                }
+            }
+        }
+    } else {
+        replacePriority(11u);
+        setFlowAndInit(17u, false);
+        if (mpInstNullSCCRoot != nullptr) {
+            mpInstNullSCCRoot->setAlignment(8u);
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            mPosYTargetSCC = mPosYInitSCC + mMoveYSCCEdit;
+            mIsEditSCCGuide = false;
+        } else {
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            mPosYTargetSCC = mPosYInitSCC + mMoveYSCCEdit;
+            mIsEditSCCGuide = false;
+        }
+    }
+}
+
+void uGUIFKeyPalette::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIFKeyPalette::updateWait);
 }
 
 void uGUIFKeyPalette::kill() {
@@ -238,85 +336,51 @@ bool uGUIFKeyPalette::isForceSamplerLinear(cGUIObject* pObj) const {
     }
 }
 
-void uGUIFKeyPalette::setSCMEditMode(u32 uMode) {
-    mEditMode = uMode;
-    if (uMode != 2) {
-        if (uMode == 1) {
-            replacePriority(11u);
-            setFlowAndInit(16u, false);
-            if (mpInstNullSCCRoot != nullptr) {
-                mpInstNullSCCRoot->setAlignment(9u);
-                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
-                if ((t1 & 18439u) == 18434) {
-                    callbackChangeVisibleTrueToFalse();
-                }
-                mPosYTargetSCC = mPosYInitSCC;
-            } else {
-                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
-                if ((t1 & 18439u) == 18434) {
-                    callbackChangeVisibleTrueToFalse();
-                }
-                mPosYTargetSCC = mPosYInitSCC;
-            }
-        } else {
-            if (uMode == 0) {
-                replacePriority(7u);
-                setFlowAndInit(3u, false);
-                if (mpInstNullSCCRoot != nullptr) {
-                    mpInstNullSCCRoot->setAlignment(9u);
-                    unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
-                    if ((t1 & 18439u) == 18434) {
-                        callbackChangeVisibleTrueToFalse();
-                    }
-                    mPosYTargetSCC = mPosYInitSCC;
-                } else {
-                    unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
-                    if ((t1 & 18439u) == 18434) {
-                        callbackChangeVisibleTrueToFalse();
-                    }
-                    mPosYTargetSCC = mPosYInitSCC;
-                }
-            }
-        }
-    } else {
-        replacePriority(11u);
-        setFlowAndInit(17u, false);
-        if (mpInstNullSCCRoot != nullptr) {
-            mpInstNullSCCRoot->setAlignment(8u);
-            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-            if ((t0 & 18439u) == 18434) {
-                callbackChangeVisibleTrueToFalse();
-            }
-            mPosYTargetSCC = mPosYInitSCC + mMoveYSCCEdit;
-            mIsEditSCCGuide = false;
-        } else {
-            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-            if ((t0 & 18439u) == 18434) {
-                callbackChangeVisibleTrueToFalse();
-            }
-            mPosYTargetSCC = mPosYInitSCC + mMoveYSCCEdit;
-            mIsEditSCCGuide = false;
-        }
-    }
-}
-
-void uGUIFKeyPalette::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIFKeyPalette::updateWait);
-}
-
 void uGUIFKeyPalette::updateWait() {
     updateDisp();
 }
 
-__attribute__((weak)) void uGUIFKeyPalette::updateDisp() {
-    DDON_STUB("uGUIFKeyPalette::updateDisp")
-    /* stub */
+void uGUIFKeyPalette::updateDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getRno0() != sGUIExt::cSCM::RNO0_WATCH || static_cast<sGUIExt*>(sGUI::getInstance())->isChatMenuUI()) {
+        setDraw(false);
+        return;
+    }
+    if (mEditMode == 0) {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->isMenuUIF(sGUIExt::MENUIF_DEAD | sGUIExt::MENUIF_RESULT | sGUIExt::MENUIF_PHOTO)) {
+            if (mPrioGroup != sGUIExt::PRIOGRP_HIGH) {
+                replacePriority(sGUIExt::PRIOGRP_HIGH);
+            }
+        } else {
+            if (mPrioGroup != sGUIExt::PRIOGRP_HUD) {
+                replacePriority(sGUIExt::PRIOGRP_HUD);
+            }
+        }
+    }
+    u32 uDispType = sGUIExt::cSCM::DISPTYPEFKEYPLT_SCC;
+    if (mEditMode == 1) {
+        uDispType = sGUIExt::cSCM::DISPTYPEFKEYPLT_SCM;
+    } else if (mEditMode == 2) {
+        if (sInputManager::getInstance()->getCustomKeyTrigger(nKeyCustom::KEY_CUSTOM_UI_SC_COMMU, 0)) {
+            mIsEditSCCGuide = !mIsEditSCCGuide;
+            mPosYTargetSCC = mIsEditSCCGuide ? mPosYInitSCC : mPosYInitSCC + mMoveYSCCEdit;
+        }
+    } else {
+        uDispType = static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mDispTypeFKeyPlt;
+    }
+    if (uDispType == sGUIExt::cSCM::DISPTYPEFKEYPLT_SCM) {
+        updateDispSCM();
+    } else {
+        updateDispSCC();
+    }
+    bool bDraw = false;
+    if (static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType != 0) {
+        if (!static_cast<sGUIExt*>(sGUI::getInstance())->isEnableMenuUI() || static_cast<sGUIExt*>(sGUI::getInstance())->isMenuUIF(sGUIExt::MENUIF_SCM) || static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mModeEdit != 0) {
+            bDraw = true;
+        } else if (static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mDispTypeFKeyPlt == sGUIExt::cSCM::DISPTYPEFKEYPLT_SCC && static_cast<sGUIExt*>(sGUI::getInstance())->isMenuUIF(sGUIExt::MENUIF_DEAD | sGUIExt::MENUIF_RESULT | sGUIExt::MENUIF_PHOTO)) {
+            bDraw = !static_cast<sGUIExt*>(sGUI::getInstance())->isMenuUIF(sGUIExt::MENUIF_MAP_L);
+        }
+    }
+    setDraw(bDraw);
 }
 
 __attribute__((weak)) void uGUIFKeyPalette::updateDispSCM() {
@@ -327,28 +391,6 @@ __attribute__((weak)) void uGUIFKeyPalette::updateDispSCM() {
 __attribute__((weak)) void uGUIFKeyPalette::updateDispSCC() {
     DDON_STUB("uGUIFKeyPalette::updateDispSCC")
     /* stub */
-}
-
-void uGUIFKeyPalette::setupKeyGuide(uGUIFKeyPalette::stKeyGuide& guide, u32 inst_id, bool isLeft) {
-    cGUIInstance* t0 = getInstance(inst_id, false);
-    guide.mpInstAnim = static_cast<cGUIInstAnimation*>(t0);
-    guide.mpObjMsgKey00 = static_cast<cGUIObjMessage*>(getObjectFromId(t0, 3u));
-    if (isLeft) {
-        guide.mpObjMsgKey01 = static_cast<cGUIObjMessage*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 10u));
-        guide.mpObjMsgAction = static_cast<cGUIObjMessage*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 7u));
-        guide.mpObjTexPlus = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 9u));
-        guide.mpObjTexSealRight = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 11u));
-        guide.mpObjTexSealCenter = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 12u));
-        guide.mpObjTexSealLeft = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 13u));
-    } else {
-        guide.mpObjMsgKey01 = static_cast<cGUIObjMessage*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 11u));
-        guide.mpObjMsgAction = static_cast<cGUIObjMessage*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 7u));
-        guide.mpObjTexPlus = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 9u));
-        guide.mpObjTexSealRight = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 12u));
-        guide.mpObjTexSealCenter = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 13u));
-        guide.mpObjTexSealLeft = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(guide.mpInstAnim), 14u));
-    }
-    guide.mIsLeft = isLeft;
 }
 
 __attribute__((weak)) void uGUIFKeyPalette::updateKeyGuide() {
@@ -366,41 +408,162 @@ void uGUIFKeyPalette::clearKeyGuideMsg(uGUIFKeyPalette::stKeyGuide& guide) {
     setInstanceVisible(static_cast<cGUIInstance*>(guide.mpInstAnim), false);
 }
 
-__attribute__((weak)) void uGUIFKeyPalette::setKeyGuideMsg(uGUIFKeyPalette::stKeyGuide& guide, nKeyCustom::KB_CUSTOM keyCustom, MT_CTSTR pAct) {
-    DDON_STUB("uGUIFKeyPalette::setKeyGuideMsg")
-    /* stub */
+u32 uGUIFKeyPalette::getMsgIdxNormalSkill(const uHuman* pPlayer, u32 uMsgIdx) {
+    if (pPlayer == nullptr) {
+        return uMsgIdx;
+    }
+    switch (pPlayer->getJob()) {
+    case nHuman::JOB_ID_01:
+        if (uMsgIdx == 2 && pPlayer->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_02) > 0) {
+            return 3;
+        }
+        break;
+    case nHuman::JOB_ID_02:
+        switch (uMsgIdx) {
+        case 2:
+            if (pPlayer->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_02) > 0) {
+                return 3;
+            }
+            break;
+        case 12:
+            if (pPlayer->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_02) > 0) {
+                return 13;
+            }
+            break;
+        }
+        break;
+    case nHuman::JOB_ID_04:
+        switch (uMsgIdx) {
+        case 1:
+            if (pPlayer->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_01) > 0) {
+                return 2;
+            }
+            break;
+        case 3:
+            if (pPlayer->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_02) > 0) {
+                return 4;
+            }
+            break;
+        }
+        break;
+    case nHuman::JOB_ID_05:
+        switch (uMsgIdx) {
+        case 2:
+            if (pPlayer->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_01) > 0) {
+                return 3;
+            }
+            break;
+        case 8:
+            if (pPlayer->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_03) > 0) {
+                return 9;
+            }
+            break;
+        }
+        break;
+    case nHuman::JOB_ID_07:
+        if (uMsgIdx == 2 && pPlayer->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_02) > 0) {
+            return 3;
+        }
+        break;
+    case nHuman::JOB_ID_09: {
+        u32 lv = pPlayer->getNormalSkillLv(cHumanActId::getNormalSkillId(nHuman::ACT_JOB_09_SP_ALCHEMY_START, nHuman::JOB_ID_09));
+        if (uMsgIdx == 4 && lv > 0) {
+            return 5;
+        }
+        if (uMsgIdx == 10 && lv > 0) {
+            return 11;
+        }
+        break;
+    }
+    case nHuman::JOB_ID_10:
+        if (uMsgIdx == 4 && pPlayer->getNormalSkillLv(nHuman::GROW_NORMAL_SKILL_ID_02) > 0) {
+            return 5;
+        }
+        break;
+    default:
+        break;
+    }
+    return uMsgIdx;
 }
 
-__attribute__((weak)) void uGUIFKeyPalette::setKeyGuideMsg(uGUIFKeyPalette::stKeyGuide& guide, MT_CTSTR pKey00, MT_CTSTR pKey01, MT_CTSTR pAct) {
-    DDON_STUB("uGUIFKeyPalette::setKeyGuideMsg")
-    /* stub */
+void uGUIFKeyPalette::setKeyGuideMsg(uGUIFKeyPalette::stKeyGuide& guide, nKeyCustom::KB_CUSTOM keyCustom, MT_CTSTR pAct) {
+    nGUIExt::StringKeyCustomIconTag base_icon_tag;
+    nGUIExt::StringKeyCustomIconTag modifier_icon_tag;
+    if (keyCustom == nKeyCustom::KEY_CUSTOM_HOLD_BOW_TO_MAIN && sInputManager::getInstance()->isKeySettingEmpty(nKeyCustom::KEY_CUSTOM_HOLD_BOW_TO_MAIN)) {
+        base_icon_tag = cGUIUtility::getRawMouseIconTag(0x3000);
+    } else {
+        cGUIUtility::getKeyIconTag(&base_icon_tag, &modifier_icon_tag, keyCustom, true, false);
+    }
+    const MT_CTSTR modifier_icon_tag_ptr = modifier_icon_tag.length() != 0 ? modifier_icon_tag.ptr() : nullptr;
+    setKeyGuideMsg(guide, base_icon_tag.ptr(), modifier_icon_tag_ptr, pAct);
 }
 
-__attribute__((weak)) void uGUIFKeyPalette::setKeyGuideSeal(uGUIFKeyPalette::stKeyGuide& guide, bool isSeal) {
-    DDON_STUB("uGUIFKeyPalette::setKeyGuideSeal")
-    /* stub */
+void uGUIFKeyPalette::setKeyGuideSeal(uGUIFKeyPalette::stKeyGuide& guide, bool isSeal) {
+    if (isSeal) {
+        cGUIUtility::setPosX(guide.mpObjTexSealRight, cGUIUtility::getPosX(guide.mpObjMsgAction));
+        const f32 width = cGUIUtility::getMsgWidth(guide.mpObjMsgAction);
+        cGUIUtility::setSizeX(guide.mpObjTexSealCenter, width);
+        const f32 pos = guide.mIsLeft ? -width : width;
+        cGUIUtility::setPosX(guide.mpObjTexSealLeft, pos);
+    }
+    cGUIUtility::setVisible(guide.mpObjTexSealRight, isSeal);
+    forceUpdateMatrix();
 }
 
-__attribute__((weak)) u32 uGUIFKeyPalette::getMsgIdxNormalSkill(const uHuman* pPlayer, u32 uMsgIdx) {
-    DDON_STUB("uGUIFKeyPalette::getMsgIdxNormalSkill")
-    return {};
+void uGUIFKeyPalette::setKeyGuideMsg(uGUIFKeyPalette::stKeyGuide& guide, MT_CTSTR pKey00, MT_CTSTR pKey01, MT_CTSTR pAct) {
+    bool isPlus = false;
+    setObjectMessage(guide.mpObjMsgKey00, pKey00, 0, false);
+    if (pKey01 != nullptr) {
+        setObjectMessage(guide.mpObjMsgKey01, pKey01, 0, false);
+        isPlus = true;
+    }
+    if (pAct != nullptr) {
+        setObjectMessage(guide.mpObjMsgAction, pAct, 0, false);
+    }
+    if (isPlus) {
+        const f32 base_pos = cGUIUtility::getPosX(guide.mpObjMsgKey01);
+        const f32 msg_width = cGUIUtility::getMsgWidth(guide.mpObjMsgKey01);
+        if (guide.mIsLeft) {
+            cGUIUtility::setPosX(guide.mpObjMsgAction, base_pos - msg_width);
+        } else {
+            cGUIUtility::setPosX(guide.mpObjMsgAction, base_pos + msg_width);
+        }
+        cGUIUtility::setVisible(guide.mpObjTexPlus, true);
+    } else {
+        if (guide.mIsLeft) {
+            cGUIUtility::setPosX(guide.mpObjMsgAction, mKeyGuideDefaultPosLeft);
+        } else {
+            cGUIUtility::setPosX(guide.mpObjMsgAction, mKeyGuideDefaultPosRight);
+        }
+    }
+    setInstanceVisible(guide.mpInstAnim, true);
+}
+
+void uGUIFKeyPalette::updateButtonIconSCC() {
+    for (u32 i = 0; i < 8; ++i) {
+        const nKeyCustom::KB_CUSTOM key_custom = static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.getSCCKB(tblSCCKey[i]);
+        nGUIExt::StringKeyCustomIconTag icon_tag;
+        cGUIUtility::getKeyIconTag(icon_tag, key_custom, cGUIUtility::ICON_TAG_OUT_TYPE_ALL, cGUIUtility::ICON_TAG_JOINT_TYPE_PLUS, 0);
+        stSCCBtn& scc_btn = mSCCBtn[i];
+        cGUIUtility::setMessage(scc_btn.mpOBJ_msg_command_m_btn, icon_tag.ptr());
+    }
+    nGUIExt::StringKeyCustomIconTag icon_tag_page_l;
+    cGUIUtility::getKeyIconTag(icon_tag_page_l, nKeyCustom::KEY_CUSTOM_UI_MSC9, cGUIUtility::ICON_TAG_OUT_TYPE_ALL, cGUIUtility::ICON_TAG_JOINT_TYPE_PLUS, 0);
+    nGUIExt::StringKeyCustomIconTag icon_tag_page_r;
+    cGUIUtility::getKeyIconTag(icon_tag_page_r, nKeyCustom::KEY_CUSTOM_UI_MSC10, cGUIUtility::ICON_TAG_OUT_TYPE_ALL, cGUIUtility::ICON_TAG_JOINT_TYPE_PLUS, 0);
+    cGUIUtility::setMessage(mpOBJ_msg_commu_m_btn00, icon_tag_page_l.ptr());
+    cGUIUtility::setMessage(mpOBJ_msg_commu_m_btn10, icon_tag_page_r.ptr());
+    nGUIExt::StringKeyCustomIconTag icon_tag_regist_commu;
+    cGUIUtility::getKeyIconTag(icon_tag_regist_commu, nKeyCustom::KEY_CUSTOM_UI_SC_COMMU, cGUIUtility::ICON_TAG_OUT_TYPE_ALL, cGUIUtility::ICON_TAG_JOINT_TYPE_PLUS, 0);
+    cGUIUtility::setMessage(mpOBJ_msg_header_m_setkey, icon_tag_regist_commu.ptr());
+}
+
+const MtDTI& uGUIFKeyPalette::getDTI() const {
+    return uGUIFKeyPalette::DTI;
 }
 
 void uGUIFKeyPalette::replacePriority(u32 uPrioGrp) {
     mPrioGroup = uPrioGrp;
     this->uGUIBase::replacePriority(uPrioGrp);
-}
-
-__attribute__((weak)) void uGUIFKeyPalette::updateButtonIconSCC() {
-    DDON_STUB("uGUIFKeyPalette::updateButtonIconSCC")
-    /* stub */
-}
-
-inline uGUIFKeyPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIFKeyPalette::MyDTI uGUIFKeyPalette::DTI("uGUIFKeyPalette", &::uGUIBase::DTI, 10144ul, 0u, 0u);
-
-MtObject* uGUIFKeyPalette::MyDTI::newInstance() const {
-    return new (16u) uGUIFKeyPalette;
 }
 

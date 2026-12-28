@@ -51,8 +51,28 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPick01::getDTI() const {
-    return uGUIPick01::DTI;
+inline uGUIPick01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPick01::MyDTI uGUIPick01::DTI("uGUIPick01", &::uGUIUseItemBase::DTI, 5200ul, 0u, 0u);
+
+inline uGUIPick01::cGUIUseItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPick01::cGUIUseItem::MyDTI uGUIPick01::cGUIUseItem::DTI("uGUIPick01::cGUIUseItem", &::MtObject::DTI, 88ul, 0u, 0u);
+
+inline uGUIPick01::cGUIItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPick01::cGUIItem::MyDTI uGUIPick01::cGUIItem::DTI("uGUIPick01::cGUIItem", &::MtObject::DTI, 432ul, 0u, 0u);
+
+MtObject* uGUIPick01::MyDTI::newInstance() const {
+    return new (16u) uGUIPick01;
+}
+
+MtObject* uGUIPick01::cGUIUseItem::MyDTI::newInstance() const {
+    return new (16u) uGUIPick01::cGUIUseItem;
+}
+
+MtObject* uGUIPick01::cGUIItem::MyDTI::newInstance() const {
+    return new (16u) uGUIPick01::cGUIItem;
 }
 
 uGUIPick01::uGUIPick01() : uGUIUseItemBase(0u) {
@@ -107,6 +127,218 @@ __attribute__((weak)) void uGUIPick01::setup() {
     /* stub */
 }
 
+u32 uGUIPick01::evCtrlCancel(cControl::Message* msg) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+    if (mProc == PR_PICK) {
+        if (isCatchMode()) {
+            releaseGlobalItem(true);
+        } else {
+            setInputEvent(68u);
+            setFlowId(10u);
+        }
+    } else {
+        if (mProc == PR_ITEM) {
+            mBaseF = mBaseF | 4u;
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            setFlowId(10u);
+            return 0;
+        }
+    }
+    return 0;
+}
+
+__attribute__((weak)) u32 uGUIPick01::evCtrlDecide(cControl::Message* msg) {
+    DDON_STUB("uGUIPick01::evCtrlDecide")
+    return {};
+}
+
+u32 uGUIPick01::evCtrlMoveFocusCtrl(cControl::Message* msg) {
+    if (mProc != PR_PICK || msg == nullptr) {
+        return 0;
+    }
+    if (mpMatCtrl == nullptr) {
+        return 0;
+    }
+    if (mpVCtrlPick == nullptr) {
+        return 0;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+    switch (mCtrlFocus) {
+    case SW_ITEM:
+        mCtrlFocus = SW_PICK;
+        if (msg->reason == nGUIExt::TRG_UP) {
+            mpMatCtrl->setCurrentRow(mpMatCtrl->getRow() - 1);
+        } else if (msg->reason == nGUIExt::TRG_DOWN) {
+            mpMatCtrl->setCurrentRow(0);
+        }
+        mMatrixSelPos = mpMatCtrl->getCurrentPos();
+        changeFocusMatrix(mMatrixSelPos);
+        break;
+    case SW_PICK:
+        if ((msg->reason == nGUIExt::TRG_UP && mpMatCtrl->isUpperRow()) || (msg->reason == nGUIExt::TRG_DOWN && mpMatCtrl->isLastRow())) {
+            for (u32 i = 0; i < mGUIItemArray.length(); i++) {
+                mGUIItemArray[i]->mIcon.setFocus(false);
+            }
+            mCtrlFocus = SW_ITEM;
+        }
+        break;
+    }
+    return 0;
+}
+
+u32 uGUIPick01::evCtrlMouseDecide(cControl::Message* msg) {
+    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+        if (mProc == PR_PICK) {
+            if (mpMatCtrl != nullptr) {
+                if (mpVCtrlPick != nullptr) {
+                    if (msg->mouse_hit_id == 1) {
+                        mCtrlFocus = 1;
+                        (&mRefButton)->setFocus(false);
+                        s32 t0 = msg->click_vol;
+                        mMatrixSelPos = t0;
+                        mpMatCtrl->setCurrentPos(t0, false);
+                    } else {
+                        if (msg->mouse_hit_id == 0) {
+                            mCtrlFocus = 0;
+                            (&mRefButton)->setFocus(true);
+                            s32 v0_10 = msg->click_vol;
+                            mMatrixSelPos = v0_10;
+                            u32 v1_0;
+                            if (mGUIItemArray.mLength == 0) {
+                                v1_0 = 0;
+                            } else {
+                                for (unsigned int i0_3 = 0;;) {
+                                    static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i0_3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
+                                    if ((i0_3 + 1u) < mGUIItemArray.mLength) {
+                                        i0_3 += 1u;
+                                    } else {
+                                        v1_0 = mGUIItemArray.mLength;
+                                        break;
+                                    }
+                                }
+                            }
+                            if (v0_10 > -1) {
+                                if (v0_10 < static_cast<int>(v1_0)) {
+                                    static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[mMatrixSelPos])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        evCtrlDecide(msg);
+    }
+    return 0;
+}
+
+u32 uGUIPick01::evCtrlMouseOverBtn(cControl::Message* msg) {
+    if (msg == nullptr) {
+        return 0;
+    }
+    if (msg->mouse_hit_id == 1) {
+        mCtrlFocus = 1;
+        return 0;
+    }
+    if (msg->mouse_hit_id != 0) {
+        return 0;
+    }
+    mCtrlFocus = 0;
+    if (mGUIItemArray.mLength == 0) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+        return 0;
+    }
+    unsigned int i3 = 0;
+    do {
+        static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
+        i3 += 1u;
+    } while (i3 < mGUIItemArray.mLength);
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+    return 0;
+}
+
+u32 uGUIPick01::evCtrlMove(cControl::Message* msg) {
+    if (msg != nullptr) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+        s32 v0_11 = msg->current;
+        mMatrixSelPos = v0_11;
+        u32 v1_10;
+        if (mGUIItemArray.mLength == 0) {
+            v1_10 = 0;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i0_3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
+                if ((i0_3 + 1u) < mGUIItemArray.mLength) {
+                    i0_3 += 1u;
+                } else {
+                    v1_10 = mGUIItemArray.mLength;
+                    break;
+                }
+            }
+        }
+        if (v0_11 > -1) {
+            if (v0_11 < static_cast<int>(v1_10)) {
+                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[mMatrixSelPos])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
+            }
+        }
+    }
+    return 0;
+}
+
+u32 uGUIPick01::evCtrlMouseOver(cControl::Message* msg) {
+    if (msg != nullptr) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+        s32 v0_11 = msg->mouse_hit_id;
+        mMatrixSelPos = v0_11;
+        u32 v1_10;
+        if (mGUIItemArray.mLength == 0) {
+            v1_10 = 0;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i0_3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
+                if ((i0_3 + 1u) < mGUIItemArray.mLength) {
+                    i0_3 += 1u;
+                } else {
+                    v1_10 = mGUIItemArray.mLength;
+                    break;
+                }
+            }
+        }
+        if (v0_11 > -1) {
+            if (v0_11 < static_cast<int>(v1_10)) {
+                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[mMatrixSelPos])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
+            }
+        }
+        mCtrlFocus = 1;
+    }
+    return 0;
+}
+
+bool uGUIPick01::setProc(uGUIPick01::PR proc, bool force) {
+    if (mProc == proc && !force) {
+        return false;
+    }
+    mProc = proc;
+    setFlowId(1);
+    setVisible(true);
+    mResult = RESULT_NONE;
+    clrBaseF(4);
+    switch (mProc) {
+    case PR_PICK:
+        static_cast<sGUIExt*>(sGUI::getInstance())->setEnableMenuUI(true);
+        reserveFlow(PR_PICK, force);
+        break;
+    case PR_ITEM:
+        reserveFlow(PR_ITEM, force);
+        break;
+    }
+    return true;
+}
+
 void uGUIPick01::kill() {
     static_cast<sGUIExt*>(sGUI::getInstance())->deleteDataChargesHUD();
     this->uGUIUseItemBase::kill();
@@ -152,30 +384,54 @@ void uGUIPick01::moveInput() {
     }
 }
 
-__attribute__((weak)) void uGUIPick01::moveEvent() {
-    DDON_STUB("uGUIPick01::moveEvent")
-    /* stub */
-}
-
-bool uGUIPick01::setProc(uGUIPick01::PR proc, bool force) {
-    if (mProc == proc && !force) {
-        return false;
+void uGUIPick01::moveEvent() {
+    uGUIBase::moveEvent();
+    if (mProc == PR_ITEM) {
+        if (getInputEvent() == INPUT_EVENT_DECIDE) {
+            if (mpVCtrl->getCurrentTag() != 0) {
+                bool isSelectItem = false;
+                u32 sel = mpVCtrl->getCurrentTag() - 1;
+                u32 reqSe = 20;
+                if (mGUIUseItemArray[sel]->mItemNum > 0) {
+                    cpOmGather* pGather = mpOmCtrl->getcpOmGather();
+                    if (pGather != nullptr) {
+                        sItemManager::cItemBag* pItemBag = nullptr;
+                        if (sItemManager::getInstance()->isSwitchStorage()) {
+                            nItem::E_STORAGE_TYPE chageStorageType = sItemManager::getInstance()->getSwitchChangeStorage();
+                            nCharacterData::ITEM_BAG_TYPE changeStorageBag = sItemManager::getInstance()->getSwitchStorageType(chageStorageType);
+                            pItemBag = sItemManager::getInstance()->setLinkItem(changeStorageBag);
+                        } else {
+                            uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+                            if (pPl != nullptr) {
+                                pItemBag = pPl->mpItemBag;
+                            }
+                        }
+                        if (pItemBag != nullptr) {
+                            u32 idx;
+                            if (pItemBag->searchItemToNumLessIndex(mGUIUseItemArray[sel]->mItemId, &idx)) {
+                                cItemParam* pItemParam = pItemBag->getItemParam(idx);
+                                if (pItemParam != nullptr) {
+                                    pGather->getGatherItemList()->setItemUID(pItemParam->getUID());
+                                    isSelectItem = true;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (isSelectItem) {
+                    setFlowId(FLOW_EXIT);
+                    reqSe = 4;
+                }
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
+            } else {
+                setFlowId(FLOW_EXIT);
+            }
+        } else if (getInputEvent() == INPUT_EVENT_CANCEL) {
+            setCancelButtonEnd();
+            setVisible(false);
+            setFlowId(FLOW_EXIT);
+        }
     }
-    mProc = proc;
-    setFlowId(1);
-    setVisible(true);
-    mResult = RESULT_NONE;
-    clrBaseF(4);
-    switch (mProc) {
-    case PR_PICK:
-        static_cast<sGUIExt*>(sGUI::getInstance())->setEnableMenuUI(true);
-        reserveFlow(PR_PICK, force);
-        break;
-    case PR_ITEM:
-        reserveFlow(PR_ITEM, force);
-        break;
-    }
-    return true;
 }
 
 void uGUIPick01::setOM(cOmControl* pOmCtrl, u32 pick_type) {
@@ -283,46 +539,6 @@ void uGUIPick01::setFlowId(u32 flowId) {
     }
 }
 
-__attribute__((weak)) void uGUIPick01::updateInit() {
-    DDON_STUB("uGUIPick01::updateInit")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPick01::updateWait() {
-    DDON_STUB("uGUIPick01::updateWait")
-    /* stub */
-}
-
-void uGUIPick01::updateWaitPopup() {
-    this->uGUIUseItemBase::updateWaitPopup();
-    mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-}
-
-void uGUIPick01::updateWaitServer() {
-    if ((static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & mItemList.mWaitFlag) == 0) {
-        mItemList.mWaitFlag = 0;
-        if (mpOmCtrl != nullptr) {
-            if (mpOmCtrl->getGatherItemList() != nullptr) {
-                cGatherItemList* p = mpOmCtrl->getGatherItemList();
-                if (p != nullptr) {
-                    p->reqGatherAgain();
-                }
-                releaseGlobalItem(true);
-                setFlowId(3u);
-                mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-            } else {
-                releaseGlobalItem(true);
-                setFlowId(3u);
-                mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-            }
-        } else {
-            releaseGlobalItem(true);
-            setFlowId(3u);
-            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-        }
-    }
-}
-
 void uGUIPick01::updateWaitOM() {
     cOmControl* t0 = mpOmCtrl;
     if (t0 != nullptr) {
@@ -386,6 +602,109 @@ void uGUIPick01::updateWaitOM() {
     }
 }
 
+__attribute__((weak)) void uGUIPick01::updateInit() {
+    DDON_STUB("uGUIPick01::updateInit")
+    /* stub */
+}
+
+void uGUIPick01::updateWait() {
+    if (mpVCtrl == nullptr || mpVCtrlPick == nullptr || mpMatCtrl == nullptr || mpButtonCtrl == nullptr) {
+        return;
+    }
+    if (mProc == PR_ITEM) {
+        mRefCursor.setCtrlPos(mpVCtrl->getCurrentPos(), false);
+        mRefCursor.update();
+    } else if (mProc == PR_PICK) {
+        mRefButton.update();
+        mRefToggleBtn.update();
+        mRefToggleBtn.execute();
+        mRefCursor.update();
+        mCloseButton.update();
+        nGUIItem::cItem* pSelectItem = nullptr;
+        for (u32 i = 0; i < mGUIItemArray.length(); i++) {
+            mGUIItemArray[i]->mIcon.setEmpty();
+        }
+        s32 now = 0;
+        sItemManager::cItemBag::ITEM_CATEGORY nowCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
+        for (u32 i = 0; i < mItemList.size(nowCategory); i++) {
+            if (now < static_cast<s32>(mGUIItemArray.length())) {
+                cGUIItem* pGUIItem = mGUIItemArray[now];
+                nGUIItem::cItem* pItem = mItemList.getItem(nowCategory, i);
+                if (pGUIItem != nullptr && pItem != nullptr) {
+                    if (pItem->isSamePtr(static_cast<sGUIExt*>(sGUI::getInstance())->mSendItemParam.mItem)) {
+                        now++;
+                        continue;
+                    }
+                    pGUIItem->mIcon.setVisibleIcon(true);
+                    pGUIItem->mIcon.setVisibleInfo(true);
+                    pGUIItem->mIcon.setItem(pItem);
+                    pGUIItem->mIcon.setNum(pItem->getNum());
+                    if (now == mpMatCtrl->getCurrentPos()) {
+                        pSelectItem = pItem;
+                    }
+                    now++;
+                }
+            }
+        }
+        if (mCtrlFocus == CF_PICKALL) {
+            mRefButton.setFocus(true);
+            setPointerPosReq(mRefButton.getPointerPos());
+            static_cast<sGUIExt*>(sGUI::getInstance())->setPointerGuideMsg(getGMDMsg(5, 0), 0, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+            updatePointerGuide();
+            cGUIUtility::setVisible(mpDetail, false);
+        } else {
+            if (mpDetail != nullptr) {
+                mpDetail->setVisible(true);
+                mpDetail->setItemParam(getSelectItem(), nCharacterData::EQUIP_SLOT_TYPE_START);
+                mpDetail->setPos(cGUIUtility::toVector3(getInstanceScreenPos(getInstance(40, false), MtVector3::Zero)));
+            }
+            mRefButton.setFocus(false);
+            cGUIItem* pGUIItem = mGUIItemArray[mpMatCtrl->getCurrentPos()];
+            if (pGUIItem != nullptr) {
+                setPointerPosReq(pGUIItem->mInst.getScreenPos());
+                if (isCatchMode()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->setPointerGuideMsg(getGMDMsg(5, 0), 1, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                    updatePointerGuide();
+                } else if (pSelectItem != nullptr) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->setPointerGuideMsg(pSelectItem->getName(), 1, false, nKeyCustom::KEY_CUSTOM_NOTHING);
+                    updatePointerGuide();
+                }
+            }
+        }
+    }
+    mCtrlFocusOld = mCtrlFocus;
+}
+
+void uGUIPick01::updateWaitPopup() {
+    this->uGUIUseItemBase::updateWaitPopup();
+    mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
+}
+
+void uGUIPick01::updateWaitServer() {
+    if ((static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & mItemList.mWaitFlag) == 0) {
+        mItemList.mWaitFlag = 0;
+        if (mpOmCtrl != nullptr) {
+            if (mpOmCtrl->getGatherItemList() != nullptr) {
+                cGatherItemList* p = mpOmCtrl->getGatherItemList();
+                if (p != nullptr) {
+                    p->reqGatherAgain();
+                }
+                releaseGlobalItem(true);
+                setFlowId(3u);
+                mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
+            } else {
+                releaseGlobalItem(true);
+                setFlowId(3u);
+                mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
+            }
+        } else {
+            releaseGlobalItem(true);
+            setFlowId(3u);
+            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
+        }
+    }
+}
+
 void uGUIPick01::updateExit() {
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
@@ -399,274 +718,16 @@ void uGUIPick01::updateExit() {
     end();
 }
 
-__attribute__((weak)) u32 uGUIPick01::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIPick01::evCtrlDecide")
-    return {};
-}
-
-u32 uGUIPick01::evCtrlCancel(cControl::Message* msg) {
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
-    if (mProc == PR_PICK) {
-        if (isCatchMode()) {
-            releaseGlobalItem(true);
-        } else {
-            setInputEvent(68u);
-            setFlowId(10u);
-        }
-    } else {
-        if (mProc == PR_ITEM) {
-            mBaseF = mBaseF | 4u;
-            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
-            if ((t0 & 18439u) == 18434) {
-                callbackChangeVisibleTrueToFalse();
-            }
-            setFlowId(10u);
-            return 0;
-        }
-    }
-    return 0;
-}
-
-u32 uGUIPick01::evCtrlMoveFocusCtrl(cControl::Message* msg) {
-    // Approximate from the ELF
-    if (mProc != PR_PICK) {
-        return 0;
-    }
-    if (msg == nullptr) {
-        return 0;
-    }
-    if (mpMatCtrl == nullptr) {
-        return 0;
-    }
-    if (mpVCtrlPick == nullptr) {
-        return 0;
-    }
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-    if (mCtrlFocus == 1) {
-        if (msg->reason == nGUIExt::BTN_START) {
-            if (!mpMatCtrl->isUpperRow()) {
-                if (msg->reason != nGUIExt::TRG_DOWN) {
-                    return 0;
-                }
-                if (!mpMatCtrl->isLastRow()) {
-                    return 0;
-                }
-            }
-        } else {
-            if (msg->reason != nGUIExt::TRG_DOWN) {
-                return 0;
-            }
-            if (!mpMatCtrl->isLastRow()) {
-                return 0;
-            }
-        }
-        if (mGUIItemArray.mLength != 0) {
-            for (unsigned int i0_3 = 0;;) {
-                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i0_3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
-                if ((i0_3 + 1u) < mGUIItemArray.mLength) {
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-        mCtrlFocus = 0;
-    } else {
-        if (mCtrlFocus != 0) {
-            return 0;
-        }
-        mCtrlFocus = 1;
-        if (msg->reason == nGUIExt::TRG_DOWN) {
-            mpMatCtrl->setCurrentRow(0);
-        } else {
-            if (msg->reason == nGUIExt::BTN_START) {
-                mpMatCtrl->setCurrentRow(mpMatCtrl->getRow() - 1);
-            }
-        }
-        s32 v2_10 = mpMatCtrl->getCurrentPos();
-        mMatrixSelPos = v2_10;
-        u32 v3_0;
-        if (mGUIItemArray.mLength == 0) {
-            v3_0 = 0;
-        } else {
-            for (unsigned int i2_3 = 0;;) {
-                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i2_3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
-                if ((i2_3 + 1u) < mGUIItemArray.mLength) {
-                    i2_3 += 1u;
-                } else {
-                    v3_0 = mGUIItemArray.mLength;
-                    break;
-                }
-            }
-        }
-        if (v2_10 > -1) {
-            if (v2_10 < static_cast<int>(v3_0)) {
-                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[mMatrixSelPos])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
-            }
-        }
-    }
-    return 0;
-}
-
-u32 uGUIPick01::evCtrlMove(cControl::Message* msg) {
-    if (msg != nullptr) {
-        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-        s32 v0_11 = msg->current;
-        mMatrixSelPos = v0_11;
-        u32 v1_10;
-        if (mGUIItemArray.mLength == 0) {
-            v1_10 = 0;
-        } else {
-            for (unsigned int i0_3 = 0;;) {
-                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i0_3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
-                if ((i0_3 + 1u) < mGUIItemArray.mLength) {
-                    i0_3 += 1u;
-                } else {
-                    v1_10 = mGUIItemArray.mLength;
-                    break;
-                }
-            }
-        }
-        if (v0_11 > -1) {
-            if (v0_11 < static_cast<int>(v1_10)) {
-                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[mMatrixSelPos])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
-            }
-        }
-    }
-    return 0;
-}
-
-u32 uGUIPick01::evCtrlMouseOver(cControl::Message* msg) {
-    if (msg != nullptr) {
-        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-        s32 v0_11 = msg->mouse_hit_id;
-        mMatrixSelPos = v0_11;
-        u32 v1_10;
-        if (mGUIItemArray.mLength == 0) {
-            v1_10 = 0;
-        } else {
-            for (unsigned int i0_3 = 0;;) {
-                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i0_3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
-                if ((i0_3 + 1u) < mGUIItemArray.mLength) {
-                    i0_3 += 1u;
-                } else {
-                    v1_10 = mGUIItemArray.mLength;
-                    break;
-                }
-            }
-        }
-        if (v0_11 > -1) {
-            if (v0_11 < static_cast<int>(v1_10)) {
-                static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[mMatrixSelPos])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
-            }
-        }
-        mCtrlFocus = 1;
-    }
-    return 0;
-}
-
-u32 uGUIPick01::evCtrlMouseOverBtn(cControl::Message* msg) {
-    if (msg == nullptr) {
-        return 0;
-    }
-    if (msg->mouse_hit_id == 1) {
-        mCtrlFocus = 1;
-        return 0;
-    }
-    if (msg->mouse_hit_id != 0) {
-        return 0;
-    }
-    mCtrlFocus = 0;
-    if (mGUIItemArray.mLength == 0) {
-        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-        return 0;
-    }
-    unsigned int i3 = 0;
-    do {
-        static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
-        i3 += 1u;
-    } while (i3 < mGUIItemArray.mLength);
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-    return 0;
-}
-
-u32 uGUIPick01::evCtrlMouseDecide(cControl::Message* msg) {
-    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-        if (mProc == PR_PICK) {
-            if (mpMatCtrl != nullptr) {
-                if (mpVCtrlPick != nullptr) {
-                    if (msg->mouse_hit_id == 1) {
-                        mCtrlFocus = 1;
-                        (&mRefButton)->setFocus(false);
-                        s32 t0 = msg->click_vol;
-                        mMatrixSelPos = t0;
-                        mpMatCtrl->setCurrentPos(t0, false);
-                    } else {
-                        if (msg->mouse_hit_id == 0) {
-                            mCtrlFocus = 0;
-                            (&mRefButton)->setFocus(true);
-                            s32 v0_10 = msg->click_vol;
-                            mMatrixSelPos = v0_10;
-                            u32 v1_0;
-                            if (mGUIItemArray.mLength == 0) {
-                                v1_0 = 0;
-                            } else {
-                                for (unsigned int i0_3 = 0;;) {
-                                    static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[static_cast<int>(i0_3)])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
-                                    if ((i0_3 + 1u) < mGUIItemArray.mLength) {
-                                        i0_3 += 1u;
-                                    } else {
-                                        v1_0 = mGUIItemArray.mLength;
-                                        break;
-                                    }
-                                }
-                            }
-                            if (v0_10 > -1) {
-                                if (v0_10 < static_cast<int>(v1_0)) {
-                                    static_cast<cGUIItem*>(mGUIItemArray.getBuffer()[mMatrixSelPos])->mIcon.uGUIBase::cReferenceUIIconItem::setFocus(true);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        evCtrlDecide(msg);
-    }
-    return 0;
-}
-
-inline uGUIPick01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPick01::MyDTI uGUIPick01::DTI("uGUIPick01", &::uGUIUseItemBase::DTI, 5200ul, 0u, 0u);
-
-MtObject* uGUIPick01::MyDTI::newInstance() const {
-    return new (16u) uGUIPick01;
-}
-
-const MtDTI& uGUIPick01::cGUIUseItem::getDTI() const {
-    return uGUIPick01::cGUIUseItem::DTI;
-}
-
-inline uGUIPick01::cGUIUseItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPick01::cGUIUseItem::MyDTI uGUIPick01::cGUIUseItem::DTI("uGUIPick01::cGUIUseItem", &::MtObject::DTI, 88ul, 0u, 0u);
-
-MtObject* uGUIPick01::cGUIUseItem::MyDTI::newInstance() const {
-    return new (16u) uGUIPick01::cGUIUseItem;
+const MtDTI& uGUIPick01::getDTI() const {
+    return uGUIPick01::DTI;
 }
 
 const MtDTI& uGUIPick01::cGUIItem::getDTI() const {
     return uGUIPick01::cGUIItem::DTI;
 }
 
-inline uGUIPick01::cGUIItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPick01::cGUIItem::MyDTI uGUIPick01::cGUIItem::DTI("uGUIPick01::cGUIItem", &::MtObject::DTI, 432ul, 0u, 0u);
-
-MtObject* uGUIPick01::cGUIItem::MyDTI::newInstance() const {
-    return new (16u) uGUIPick01::cGUIItem;
+const MtDTI& uGUIPick01::cGUIUseItem::getDTI() const {
+    return uGUIPick01::cGUIUseItem::DTI;
 }
 
 template MtTypedArray<uGUIPick01::cGUIItem>::~MtTypedArray();

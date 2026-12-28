@@ -407,6 +407,10 @@ inline void* uWater::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uWater::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uWater::DTI);
+}
+
 inline void* uWater::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uWater::DTI)->memAlloc(sz, align, ::uWater::DTI.::MtDTI::mID);
 }

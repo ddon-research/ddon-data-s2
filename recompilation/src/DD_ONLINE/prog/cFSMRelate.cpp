@@ -14,8 +14,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cFSMRelate::getDTI() const {
-    return cFSMRelate::DTI;
+inline cFSMRelate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cFSMRelate::MyDTI cFSMRelate::DTI("cFSMRelate", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* cFSMRelate::MyDTI::newInstance() const {
+    return new (16u) cFSMRelate;
 }
 
 void* cFSMRelate::operator new(size_t sz, u32 align) {
@@ -35,10 +39,6 @@ void cFSMRelate::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "FSMResource", "resource", reinterpret_cast<MT_MFUNC>(&::cFSMRelate::getFSMResource), reinterpret_cast<MT_MFUNC>(&::cFSMRelate::setFSMResource), 2u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-MtUI* cFSMRelate::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
 rAIFSM* cFSMRelate::getFSMResource() {
     return nullptr;
 }
@@ -50,11 +50,11 @@ void cFSMRelate::setFSMResource(rAIFSM* pr) {
     mFSMName = pr->getPath();
 }
 
-inline cFSMRelate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtUI* cFSMRelate::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
 
-cFSMRelate::MyDTI cFSMRelate::DTI("cFSMRelate", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cFSMRelate::MyDTI::newInstance() const {
-    return new (16u) cFSMRelate;
+const MtDTI& cFSMRelate::getDTI() const {
+    return cFSMRelate::DTI;
 }
 

@@ -29,17 +29,17 @@ MtDataReader::~MtDataReader() {
     mStream.seek(static_cast<s32>(mSeekPt - mBufsiz), MtStream::ORG_CURRENT);
 }
 
-u32 MtDataReader::readString(MT_STR buf, u32 bufmax) {
-    u32 len = 0;
-    s8 c = static_cast<s8>(readU8());
-    while (c != 0) {
-        if (len < bufmax - 1) {
-            buf[len++] = c;
-        }
-        c = static_cast<s8>(readU8());
+bool MtDataReader::refill() {
+    u32 p = mBufsiz - mSeekPt;
+    if (mBufsiz == 0) {
+        mBufsiz = mBufsizMax;
     }
-    buf[len] = 0;
-    return len;
+    for (u32 i = 0; p != i; i += 1u) {
+        mBuffer[i] = mBuffer[i + mSeekPt];
+    }
+    mBufsiz = p + mStream.read(static_cast<void*>(&mBuffer[p]), mBufsiz - p);
+    mSeekPt = 0;
+    return mBufsiz != 0;
 }
 
 u16 MtDataReader::readU16() {
@@ -130,6 +130,72 @@ f64 MtDataReader::readF64() {
     return n;
 }
 
+u32 MtDataReader::readString(MT_STR buf, u32 bufmax) {
+    u32 len = 0;
+    s8 c = static_cast<s8>(readU8());
+    while (c != 0) {
+        if (len < bufmax - 1) {
+            buf[len++] = c;
+        }
+        c = static_cast<s8>(readU8());
+    }
+    buf[len] = 0;
+    return len;
+}
+
+void MtDataReader::align(u32 n) {
+    u32 pos = MtDataReader::getPosition() & (n - 1);
+    if (pos != 0) {
+        for (u32 i = 0; i < n - pos; i++) {
+            readU8();
+        }
+    }
+}
+
+u32 MtDataReader::getPosition() {
+    return (mStream.getPosition() - mBufsiz) + mSeekPt;
+}
+
+void MtDataReader::skip(u32 bytes) {
+    for (u32 i = 0; i < bytes; i++) {
+        readU8();
+    }
+}
+
+u32 MtDataReader::read(void* ptr, u32 bytes) {
+    u32 rb = bytes;
+    if ((bytes + mSeekPt) < mBufsiz) {
+        memcpy(ptr, static_cast<const void*>(&mBuffer[mSeekPt]), bytes);
+        mSeekPt = bytes + mSeekPt;
+    } else {
+        u32 p = mBufsiz - mSeekPt;
+        if (mBufsiz == 0) {
+            mBufsiz = mBufsizMax;
+        }
+        memcpy(ptr, static_cast<const void*>(&mBuffer[mSeekPt]), static_cast<size_t>(p));
+        rb = p + mStream.read(static_cast<char*>(ptr) + p, bytes - p);
+        mBufsiz = mStream.read(static_cast<void*>(mBuffer), mBufsiz);
+        mSeekPt = 0;
+    }
+    return rb;
+}
+
+u32 MtDataReader::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
+    u32 p;
+    if (origin == MtStream::ORG_CURRENT) {
+        p = mStream.seek(offset + mStream.getPosition() - (mBufsiz - mSeekPt), MtStream::ORG_BEGIN);
+    } else {
+        p = mStream.seek(offset, origin);
+    }
+    mBufsiz = 0;
+    mSeekPt = 0;
+    return p;
+}
+
+void MtDataReader::flush() {
+    mStream.flush();
+}
+
 MtFloat2 MtDataReader::readV2() {
     if (mSeekPt + 7u >= mBufsiz && !refill()) {
         return MtFloat2::Zero;
@@ -182,77 +248,5 @@ MtFloat4 MtDataReader::readV4() {
     v.w = ifu.f;
     mSeekPt += 4;
     return v;
-}
-
-u32 MtDataReader::read(void* ptr, u32 bytes) {
-    u32 rb = bytes;
-    if ((bytes + mSeekPt) < mBufsiz) {
-        memcpy(ptr, static_cast<const void*>(&mBuffer[mSeekPt]), bytes);
-        mSeekPt = bytes + mSeekPt;
-    } else {
-        u32 p = mBufsiz - mSeekPt;
-        if (mBufsiz == 0) {
-            mBufsiz = mBufsizMax;
-        }
-        memcpy(ptr, static_cast<const void*>(&mBuffer[mSeekPt]), static_cast<size_t>(p));
-        rb = p + mStream.read(static_cast<char*>(ptr) + p, bytes - p);
-        mBufsiz = mStream.read(static_cast<void*>(mBuffer), mBufsiz);
-        mSeekPt = 0;
-    }
-    return rb;
-}
-
-void MtDataReader::align(u32 n) {
-    u32 pos = MtDataReader::getPosition() & (n - 1);
-    if (pos != 0) {
-        for (u32 i = 0; i < n - pos; i++) {
-            readU8();
-        }
-    }
-}
-
-void MtDataReader::skip(u32 bytes) {
-    for (u32 i = 0; i < bytes; i++) {
-        readU8();
-    }
-}
-
-void MtDataReader::flush() {
-    mStream.flush();
-}
-
-u32 MtDataReader::getPosition() {
-    return (mStream.getPosition() - mBufsiz) + mSeekPt;
-}
-
-u32 MtDataReader::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
-    // Approximate from the ELF
-    MtStream& t0 = mStream;
-    unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&t0) + 0)) + 160);
-    if (origin == MtStream::ORG_CURRENT) {
-        u32 t2 = t0.getPosition();
-        u32 t3 = t0.seek(static_cast<s32>(((offset - mBufsiz) + mSeekPt) + t2), MtStream::ORG_BEGIN);
-        mBufsiz = 0;
-        mSeekPt = 0;
-        return t3;
-    } else {
-        u32 t4 = t0.seek(offset, origin);
-        mBufsiz = 0;
-        mSeekPt = 0;
-        return t4;
-    }
-}
-
-bool MtDataReader::refill() {
-    u32 p = mBufsiz - mSeekPt;
-    if (mBufsiz == 0) {
-        mBufsiz = mBufsizMax;
-    }
-    for (u32 i = 0; p != i; i += 1u) {
-        mBuffer[i] = mBuffer[i + mSeekPt];
-    }
-    mBufsiz = p + mStream.read(static_cast<void*>(&mBuffer[p]), mBufsiz - p);
-    mSeekPt = 0;
-    return mBufsiz != 0;
 }
 

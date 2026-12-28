@@ -103,9 +103,15 @@
 #endif
 
 uPlayer* getMyPlayerInit();
+using u32 = unsigned int;
+namespace nQuestScript { nQuest::MARKER_DISP_TYPE getMarkerTypeFromCheckCommand(u32 checkCmd); }
 
-const MtDTI& cQuestTask::cQuestProcess::getDTI() const {
-    return cQuestTask::cQuestProcess::DTI;
+inline cQuestTask::cQuestProcess::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestTask::cQuestProcess::MyDTI cQuestTask::cQuestProcess::DTI("cQuestTask::cQuestProcess", &::MtObject::DTI, 192ul, 0u, 0u);
+
+MtObject* cQuestTask::cQuestProcess::MyDTI::newInstance() const {
+    return new (16u) cQuestProcess(nullptr);
 }
 
 void* cQuestTask::cQuestProcess::operator new(size_t sz, u32 align) {
@@ -138,17 +144,6 @@ void cQuestTask::cQuestProcess::notifyKilledTargetEnemySetGroup(u32 flagNo, u32 
     pFindArray->add(new (16u) nQuest::cTargetEnemyInfo(stageNo, groupNo));
 }
 
-void cQuestTask::cQuestProcess::notifyFulfillDeliverItem(u32 npcId) {
-    if (mpDeliverTargetInfo == nullptr) {
-        return;
-    }
-    if (mpDeliverTargetInfo->getMsgGroupSerial() == 0) {
-        return;
-    }
-    cQuestTask* t0 = getQuestTask();
-    t0->addTalkData(npcId, mpDeliverTargetInfo->getMsgGroupSerial());
-}
-
 bool cQuestTask::cQuestProcess::removeKilledTargetEnemy(u32 flagNo, u32 stageNo, u32 groupNo) {
     bool isResult = false;
     const u32 infoArrayNum = mTargetEnemyInfo.length();
@@ -174,6 +169,21 @@ bool cQuestTask::cQuestProcess::removeKilledTargetEnemy(u32 flagNo, u32 stageNo,
     return isResult;
 }
 
+void cQuestTask::cQuestProcess::notifyFulfillDeliverItem(u32 npcId) {
+    if (mpDeliverTargetInfo == nullptr) {
+        return;
+    }
+    if (mpDeliverTargetInfo->getMsgGroupSerial() == 0) {
+        return;
+    }
+    cQuestTask* t0 = getQuestTask();
+    t0->addTalkData(npcId, mpDeliverTargetInfo->getMsgGroupSerial());
+}
+
+bool cQuestTask::cQuestProcess::checkKeyItemPointEq(s32 idx, s32 num, s32 param03, s32 param04) {
+    return num == static_cast<int>(getQuestTask()->getTaskParam().getKeyItemPoint(static_cast<u32>(idx)));
+}
+
 void cQuestTask::cQuestProcess::resetProgressParam() {
     getQuestTask()->mProgressProcessNo = -1;
     mStatus = 0;
@@ -183,9 +193,84 @@ u32 cQuestTask::cQuestProcess::getPrtUniqueId() const {
     return mPrtUniqueId;
 }
 
-__attribute__((weak)) void cQuestTask::cQuestProcess::move() {
-    DDON_STUB("cQuestTask::cQuestProcess::move")
-    /* stub */
+void cQuestTask::cQuestProcess::move() {
+    const bool progresses = getQuestTask()->mProgressProcessNo != -1;
+    const bool sameProcess = getQuestTask()->mProgressProcessNo == mProcessNo;
+    const bool isStatusError = mStatus == STATUS_ERROR;
+    if (progresses && !sameProcess && !isStatusError) {
+        mStatus = STATUS_EXECUTE_COMMAND;
+        return;
+    }
+    switch (mStatus) {
+    case STATUS_EXECUTE_COMMAND:
+        moveExecuteCommand();
+        break;
+    case STATUS_QUEST_PROGRESS:
+        moveQuestProgress();
+        break;
+    case STATUS_WAIT_PROGRESS:
+        moveWaitProgress();
+        break;
+    case STATUS_PROCESS_END:
+        break;
+    case STATUS_ERROR:
+        moveError();
+        break;
+    }
+}
+
+void cQuestTask::cQuestProcess::moveQuestProgress() {
+    if (!sQuestManagerExt::getInstance()->isJoinLeader()) {
+        mStatus = STATUS_EXECUTE_COMMAND;
+        return;
+    }
+    const bool isSoloParty = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionPlayerMemberNum(true) == 1 && static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader();
+    const bool isMainQuest = getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN;
+    const bool canProgress = isSoloParty ? true : (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader() || getQuestTask()->isSoloQuest());
+    const bool canLeaderProgress = nQuest::isPartyQuest(getQuestTask()->getQuestType());
+    const bool isProgressNow = getQuestTask()->mProgressProcessNo != -1 || !sQuestManagerExt::getInstance()->getQuestSvRequestMgr()->canReqQuestProgres();
+    if (canProgress && !isProgressNow) {
+        getQuestTask()->mProgressProcessNo = mProcessNo;
+        cQuestSvReqQuestProgress* pQuestProgress = static_cast<cQuestSvReqQuestProgress*>(cQuestSvRequestManager::pushRequest(cQuestSvReqQuestProgress::DTI));
+        if (!pQuestProgress) {
+            return;
+        }
+        pQuestProgress->setFromClass(this).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&cQuestTask::cQuestProcess::callbackProgress));
+        pQuestProgress->setScheduleId(getQuestTask()->getScheduleId()).setProcessNo(mProcessNo);
+    } else if (canLeaderProgress && !isProgressNow) {
+        cQuestSvReqLeaderQuestProgress* pLeaderQuestProgress = static_cast<cQuestSvReqLeaderQuestProgress*>(cQuestSvRequestManager::pushRequest(cQuestSvReqLeaderQuestProgress::DTI));
+        if (!pLeaderQuestProgress) {
+            return;
+        }
+        pLeaderQuestProgress->setFromClass(this);
+        pLeaderQuestProgress->setScheduleId(getQuestTask()->getScheduleId()).setProcessNo(mProcessNo).setBlockNo(mCurrentBlockNo);
+    }
+    if ((canProgress || canLeaderProgress) && !isProgressNow) {
+        mStatus = STATUS_WAIT_PROGRESS;
+        getQuestTask()->mBoolMember.onoff(BOOL_IS_LOGIN, false);
+    } else {
+        mStatus = STATUS_EXECUTE_COMMAND;
+    }
+}
+
+void cQuestTask::cQuestProcess::moveError() {
+    f32 t0 = getQuestTask()->mNextProgressTime;
+    f32 t1 = sMain::getInstance()->mDeltaTime;
+    getQuestTask()->mNextProgressTime = t0 - t1;
+    if (0.0f >= (t0 - t1)) {
+        getQuestTask()->mNextProgressTime = 0.0f;
+        cQuestManagerBase* t2 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01);
+        nQuest::CYCLE_CONTENTS_NOTICE_TYPE t4 = static_cast<cCycleQuestManagerBase*>(t2)->getNoticeType(getQuestTask()->getScheduleId());
+        if (static_cast<unsigned int>(t4 - 1) > 4) {
+            cQuestManagerBase* t5 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04);
+            nQuest::CYCLE_CONTENTS_NOTICE_TYPE t7 = static_cast<cCycleQuestManagerBase*>(t5)->getNoticeType(getQuestTask()->getScheduleId());
+            if (static_cast<unsigned int>(t7 - 1) > 4) {
+                getQuestTask()->mErrorCode = 0;
+                getQuestTask()->getTaskParam().offTaskState(cQuestTaskParam::TASK_STATE_ERROR);
+                mStatus = 0;
+            }
+        }
+    }
 }
 
 cQuestTask::cQuestProcess& cQuestTask::cQuestProcess::updateProcessState(const CQuestProcessState* pProcess) {
@@ -230,90 +315,43 @@ cQuestTask::cQuestProcess& cQuestTask::cQuestProcess::setupProcessState(const CQ
     return *this;
 }
 
-void cQuestTask::cQuestProcess::leaderQuestProgress(u32 characterId) {
-    executeResultCommand();
-    cQuestSvReqQuestProgress* pQuestProgress = static_cast<cQuestSvReqQuestProgress*>(cQuestSvRequestManager::pushRequest(cQuestSvReqQuestProgress::DTI));
-    if (pQuestProgress != nullptr) {
-        pQuestProgress->setFromClass(this).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&cQuestTask::cQuestProcess::callbackProgress));
-        pQuestProgress->setScheduleId(mpParent->getScheduleId()).setProcessNo(mProcessNo).setCharacterId(characterId);
-        mStatus = 2;
-    }
-}
-
-__attribute__((weak)) bool cQuestTask::cQuestProcess::createTargetEnemyInfo() {
-    DDON_STUB("cQuestTask::cQuestProcess::createTargetEnemyInfo")
-    return {};
-}
-
-__attribute__((weak)) void cQuestTask::cQuestProcess::moveQuestProgress() {
-    DDON_STUB("cQuestTask::cQuestProcess::moveQuestProgress")
-    /* stub */
-}
-
-void cQuestTask::cQuestProcess::moveError() {
-    f32 t0 = getQuestTask()->mNextProgressTime;
-    f32 t1 = sMain::getInstance()->mDeltaTime;
-    getQuestTask()->mNextProgressTime = t0 - t1;
-    if (0.0f >= (t0 - t1)) {
-        getQuestTask()->mNextProgressTime = 0.0f;
-        cQuestManagerBase* t2 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01);
-        nQuest::CYCLE_CONTENTS_NOTICE_TYPE t4 = static_cast<cCycleQuestManagerBase*>(t2)->getNoticeType(getQuestTask()->getScheduleId());
-        if (static_cast<unsigned int>(t4 - 1) > 4) {
-            cQuestManagerBase* t5 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_04);
-            nQuest::CYCLE_CONTENTS_NOTICE_TYPE t7 = static_cast<cCycleQuestManagerBase*>(t5)->getNoticeType(getQuestTask()->getScheduleId());
-            if (static_cast<unsigned int>(t7 - 1) > 4) {
-                getQuestTask()->mErrorCode = 0;
-                getQuestTask()->getTaskParam().offTaskState(cQuestTaskParam::TASK_STATE_ERROR);
-                mStatus = 0;
+void cQuestTask::cQuestProcess::setupProcessStateBefore() {
+    if (sQuestManagerExt::getInstance()->getPRTMgr()->getAdvanceFlag() || sQuestManagerExt::getInstance()->getPRTMgr()->getFinalAnswer()) {
+        u32 advanceType = sQuestManagerExt::getInstance()->getPRTMgr()->getAdvancePRTOMType();
+        if (mPrtUniqueId != 0 || advanceType == 1) {
+            sInputManager::getInstance()->setDisableInputGame(false);
+            if (advanceType == 0) {
+                sQuestManagerExt::getInstance()->getPRTMgr()->releasePRT(nullptr, 0);
             }
+            sQuestManagerExt::getInstance()->getPRTMgr()->clearPRTInfo();
         }
     }
-}
-
-__attribute__((weak)) void cQuestTask::cQuestProcess::setupProcessStateBefore() {
-    DDON_STUB("cQuestTask::cQuestProcess::setupProcessStateBefore")
-    /* stub */
-}
-
-__attribute__((weak)) void cQuestTask::cQuestProcess::initCommand(const nQuest::cQuestCommand* pCommand) {
-    DDON_STUB("cQuestTask::cQuestProcess::initCommand")
-    /* stub */
-}
-
-__attribute__((weak)) void cQuestTask::cQuestProcess::finalCommand(const nQuest::cQuestCommand* pCommand) {
-    DDON_STUB("cQuestTask::cQuestProcess::finalCommand")
-    /* stub */
+    mStatus = 0;
+    mPrtUniqueId = 0;
+    mIsFirst = true;
+    mIsReturnCheckPoint = false;
+    getQuestTask()->mBoolMember.onoff(BOOL_IS_DECIDE_DELIVER_ITEM, false);
+    getQuestTask()->getTaskParam().offTaskState(cQuestTaskParam::TASK_STATE_WAIT_DELIVER);
+    getQuestTask()->getTaskParam().offTaskState(cQuestTaskParam::TASK_STATE_CHECK_TOUCH_NPC);
+    getQuestTask()->resetDispOrderUI();
+    sQuestManagerExt::getInstance()->getQuestMarkerMgr()->removeMarker(getQuestTask()->getScheduleId(), mProcessNo);
+    deleteCommandList(mResultCommandList);
+    for (u32 i = 0; i < mCheckCommandGourpList.length(); i++) {
+        const u32 cmdNum = mCheckCommandGourpList[i]->length();
+        for (u32 j = 0; j < cmdNum; j++) {
+            finalCommand(mCheckCommandGourpList[i]->at(j));
+        }
+    }
+    deleteCommandList(mCheckCommandGourpList);
 }
 
 void cQuestTask::cQuestProcess::copyResultCommandList(const QuestCommandVec& resultCommandList) {
-    // Approximate from the ELF
-    if (resultCommandList.mLength != 0) {
-        for (u32 i = 0;;) {
-            nQuest::cQuestCommand* t0 = sQuestManagerExt::getInstance()->getQuestMemoryPool()->allocQuestCommand(mpParent);
-            if (t0 != nullptr) {
-                t0->copy(static_cast<const CDataQuestCommand*>(resultCommandList.mpArray[i]));
-                u32 t1 = mResultCommandList.mLength;
-                u32 t2 = mResultCommandList.mBufsiz;
-                if (t1 < t2) {
-                    mResultCommandList.mLength = t1 + 1u;
-                    mResultCommandList.mpArray[t1] = static_cast<MtObject*>(t0);
-                } else {
-                    void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
-                    memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
-                    memcpy(t3, static_cast<const void*>(mResultCommandList.mpArray), static_cast<size_t>(mResultCommandList.mLength) * 8);
-                    MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mResultCommandList.mpArray));
-                    mResultCommandList.mpArray = static_cast<MtObject* *>(t3);
-                    mResultCommandList.mBufsiz = t2 + 32u;
-                    u32 t4 = mResultCommandList.mLength;
-                    mResultCommandList.mLength = t4 + 1u;
-                    mResultCommandList.mpArray[t4] = static_cast<MtObject*>(t0);
-                }
-            }
-            if (resultCommandList.mLength != (i + 1u)) {
-                i = i + 1u;
-            } else {
-                break;
-            }
+    const u32 commandNum = resultCommandList.length();
+    for (u32 i = 0; i < commandNum; i++) {
+        nQuest::cQuestCommand* pNewCmd = sQuestManagerExt::getInstance()->getQuestMemoryPool()->allocQuestCommand(mpParent);
+        if (pNewCmd != nullptr) {
+            pNewCmd->copy(resultCommandList[i]);
+            mResultCommandList.add(pNewCmd);
         }
     }
 }
@@ -357,38 +395,15 @@ void cQuestTask::cQuestProcess::copyCheckCommandList(const QuestCommandVecVec& c
     }
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::executeProcess() {
-    DDON_STUB("cQuestTask::cQuestProcess::executeProcess")
-    return {};
-}
-
-__attribute__((weak)) void cQuestTask::cQuestProcess::callbackProgress(u32 errorCode) {
-    DDON_STUB("cQuestTask::cQuestProcess::callbackProgress")
-    /* stub */
-}
-
-void cQuestTask::cQuestProcess::addMarkerAtTargetEnemyInfo(nQuest::TargetEnemyInfoArray& targetEnemeyInfoArray) {
-    u32 markerDispType = 3;
-    switch (mTargetEnemyMarkerType) {
-    case 1:
+void cQuestTask::cQuestProcess::executeResultCommand() {
+    if (getQuestTask()->isDelete()) {
         return;
-    case 2:
-        markerDispType = 13;
-        break;
-    case 3:
-        markerDispType = 14;
-        break;
     }
-    const u32 infoNum = targetEnemeyInfoArray.length();
-    for (u32 i = 0; i < infoNum; i++) {
-        nQuest::cTargetEnemyInfo* pInfo = targetEnemeyInfoArray[i];
-        sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtReturnAreaPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, pInfo->getStageNo(), pInfo->getGroupNo(), markerDispType);
+    if (mResultCommandList.length() == 0) {
+        return;
     }
-}
-
-__attribute__((weak)) bool cQuestTask::cQuestProcess::checkNewTalkNpcCore(s32 stageNo, s32 groupNo, s32 setNo, s32 questId) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkNewTalkNpcCore")
-    return {};
+    executeCommandList(mResultCommandList, &cQuestTask::cQuestProcess::executeResultCommand);
+    deleteCommandList(mResultCommandList);
 }
 
 void cQuestTask::cQuestProcess::addMarker() {
@@ -411,34 +426,73 @@ void cQuestTask::cQuestProcess::addMarker() {
     }
 }
 
-__attribute__((weak)) void cQuestTask::cQuestProcess::executeResultCommand() {
-    DDON_STUB("cQuestTask::cQuestProcess::executeResultCommand")
-    /* stub */
+bool cQuestTask::cQuestProcess::createTargetEnemyInfo() {
+    const u32 infoArrayNum = mTargetEnemyInfo.length();
+    for (u32 i = 0; i < infoArrayNum; i++) {
+        nQuest::TargetEnemyInfoArray* pInfoArray = mTargetEnemyInfo[i];
+        pInfoArray->deleteAll(true);
+        bool isFailed = !getQuestTask()->createTargetEnemyInfo(pInfoArray->getFlagNo(), *pInfoArray);
+        if (isFailed) {
+            break;
+        }
+    }
+    const u32 preInfoArrayNum = mKilledTargetEnemyInfo.length();
+    for (u32 i = 0; i < preInfoArrayNum; i++) {
+        nQuest::TargetEnemyInfoArray* pInfoArray = mKilledTargetEnemyInfo[i];
+        const u32 infoNum = pInfoArray->length();
+        for (u32 j = 0; j < infoNum; j++) {
+            nQuest::cTargetEnemyInfo* pInfo = pInfoArray->at(j);
+            removeKilledTargetEnemy(pInfoArray->getFlagNo(), pInfo->getStageNo(), pInfo->getGroupNo());
+        }
+        pInfoArray->deleteAll(true);
+    }
+    mKilledTargetEnemyInfo.deleteAll(true);
+    return true;
 }
 
-__attribute__((weak)) void cQuestTask::cQuestProcess::addMarker(const nQuest::cQuestCommand* pCommand) const {
-    DDON_STUB("cQuestTask::cQuestProcess::addMarker")
-    /* stub */
+bool cQuestTask::cQuestProcess::executeProcess() {
+    const bool isWorldSetting = getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_WORLD_SETTING;
+    if (isWorldSetting && !getQuestTask()->isSoloQuest() && !static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+        return false;
+    }
+    bool isSucceeded = executeCheckCommand();
+    mIsFirst = false;
+    return isSucceeded;
 }
 
-__attribute__((weak)) void cQuestTask::cQuestProcess::addMarkerAtLayoutNpc(const nQuest::cQuestCommand* pCommand) const {
-    DDON_STUB("cQuestTask::cQuestProcess::addMarkerAtLayoutNpc")
-    /* stub */
-}
-
-void cQuestTask::cQuestProcess::addMarkerAtWarpPoint(const nQuest::cQuestCommand* pCommand) const {
-    u32 t0 = pCommand->m_usCommand;
-    cQuestMarkerManager* t1 = sQuestManagerExt::getInstance()->getQuestMarkerMgr();
-    nQuest::QUEST_TYPE t2 = mpParent->getQuestType();
-    if (t0 == 153) {
-        t1->addMarkerAtWarpPoint(t2, mpParent->getScheduleId(), mProcessNo, 2);
+void cQuestTask::cQuestProcess::callbackProgress(u32 errorCode) {
+    const bool isSucceeded = errorCode == nError::ERROR_CODE_SUCCESS;
+    if (getQuestTask()->mWaitOrderProcessNo == mProcessNo) {
+        getQuestTask()->mBoolMember.onoff(BOOL_IS_REQ_ORDER_WAIT_ORDER, false);
+    }
+    getQuestTask()->mProgressProcessNo = -1;
+    if (isSucceeded) {
+        mStatus = STATUS_PROCESS_END;
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestProcessStateList()) {
+            const u32 processNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestProcessStateList()->length();
+            for (u32 i = 0; i < processNum; i++) {
+                CQuestProcessState* pProcess = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestProcessStateList()->at(i);
+                getQuestTask()->addProcessState(pProcess, false);
+            }
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getQuestProcessStateList()->deleteAll(true);
+            getQuestTask()->mErrorNum = 0;
+            getQuestTask()->removeLeaderQuestProgress(mProcessNo, getCurrentBlockNo() - 1);
+        }
     } else {
-        t1->addMarkerAtWarpPoint(t2, mpParent->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01));
+        getQuestTask()->mErrorCode = errorCode;
+        getQuestTask()->getTaskParam().onTaskState(cQuestTaskParam::TASK_STATE_ERROR);
+        mStatus = STATUS_ERROR;
+        getQuestTask()->mErrorNum++;
+        getQuestTask()->mNextProgressTime = static_cast<f32>(1 << getQuestTask()->mErrorNum) * sMain::getInstance()->getFps();
+        getQuestTask()->removeLeaderQuestProgress(mProcessNo, getCurrentBlockNo());
+        if (getQuestTask()->isOrder()) {
+            sQuestManagerExt::getInstance()->addSystemLog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 233), getQuestTask()->getQuestId(), "", "", false, 20, false);
+        }
     }
 }
 
-__attribute__((weak)) void cQuestTask::cQuestProcess::updateDeliverItemInfo(u32 itemId, u32 itemNum) {
-    DDON_STUB("cQuestTask::cQuestProcess::updateDeliverItemInfo")
+__attribute__((weak)) void cQuestTask::cQuestProcess::finalCommand(const nQuest::cQuestCommand* pCommand) {
+    DDON_STUB("cQuestTask::cQuestProcess::finalCommand")
     /* stub */
 }
 
@@ -485,6 +539,234 @@ void cQuestTask::cQuestProcess::deleteCommandList(nQuest::QuestCommandGroupList&
         }
         commandListVec.mpArray = nullptr;
         *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&commandListVec) + 8) = 0;
+    }
+}
+
+void cQuestTask::cQuestProcess::leaderQuestProgress(u32 characterId) {
+    executeResultCommand();
+    cQuestSvReqQuestProgress* pQuestProgress = static_cast<cQuestSvReqQuestProgress*>(cQuestSvRequestManager::pushRequest(cQuestSvReqQuestProgress::DTI));
+    if (pQuestProgress != nullptr) {
+        pQuestProgress->setFromClass(this).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&cQuestTask::cQuestProcess::callbackProgress));
+        pQuestProgress->setScheduleId(mpParent->getScheduleId()).setProcessNo(mProcessNo).setCharacterId(characterId);
+        mStatus = 2;
+    }
+}
+
+__attribute__((weak)) void cQuestTask::cQuestProcess::initCommand(const nQuest::cQuestCommand* pCommand) {
+    DDON_STUB("cQuestTask::cQuestProcess::initCommand")
+    /* stub */
+}
+
+void cQuestTask::cQuestProcess::updateDeliverItemInfo(u32 itemId, u32 itemNum) {
+    if (mpDeliverRequestInfo == nullptr) {
+        mpDeliverRequestInfo = new (16u) nQuest::cQuestDeliverRequestInfo;
+        if (mpDeliverRequestInfo != nullptr) {
+            mpDeliverRequestInfo->mScheduleId = getQuestTask()->getScheduleId();
+            nQuest::cDeliverRequestItemInfo* pInfo = new (16u) nQuest::cDeliverRequestItemInfo;
+            if (pInfo != nullptr) {
+                pInfo->mItemId = itemId;
+                pInfo->mNeedItemNum = itemNum;
+                mpDeliverRequestInfo->mItemList.add(pInfo);
+            }
+        }
+    } else {
+        if (mpDeliverRequestInfo->mItemList.length() > 0) {
+            mpDeliverRequestInfo->mItemList[0]->mItemId = itemId;
+            mpDeliverRequestInfo->mItemList[0]->mNeedItemNum = itemNum;
+        }
+    }
+    switch (getQuestTask()->getQuestType()) {
+    case nQuest::QUEST_TYPE_LIGHT: {
+        cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(getQuestTask()->getScheduleId());
+        if (pInfo != nullptr) {
+            pInfo->mEnemyGroupId = 0;
+            pInfo->mEnemyLevel = 0;
+            pInfo->mItemId = itemId;
+            pInfo->mNum = itemNum;
+        }
+        break;
+    }
+    case nQuest::QUEST_TYPE_PAWN: {
+        cPawnQuestManager::cPawnQuestInfo* pInfo = static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->getPawnQuestInfo(getQuestTask()->getScheduleId());
+        if (pInfo != nullptr) {
+            pInfo->setDeliverInfo(itemId, itemNum);
+        }
+        break;
+    }
+    default: { break; }
+    }
+}
+
+void cQuestTask::cQuestProcess::addMarkerAtTargetEnemyInfo(nQuest::TargetEnemyInfoArray& targetEnemeyInfoArray) {
+    u32 markerDispType = 3;
+    switch (mTargetEnemyMarkerType) {
+    case 1:
+        return;
+    case 2:
+        markerDispType = 13;
+        break;
+    case 3:
+        markerDispType = 14;
+        break;
+    }
+    const u32 infoNum = targetEnemeyInfoArray.length();
+    for (u32 i = 0; i < infoNum; i++) {
+        nQuest::cTargetEnemyInfo* pInfo = targetEnemeyInfoArray[i];
+        sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtReturnAreaPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, pInfo->getStageNo(), pInfo->getGroupNo(), markerDispType);
+    }
+}
+
+bool cQuestTask::cQuestProcess::checkNewTalkNpcCore(s32 stageNo, s32 groupNo, s32 setNo, s32 questId) {
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() != stageNo) {
+        return false;
+    }
+    // workaround
+    auto getNpcId = [](u32 stageNo, u32 groupNo, u32 setNo, u32 questId) -> u32 {
+        u32 uniqueId = nLayout::createUniqueIDQuestSet(questId, stageNo, groupNo, setNo);
+        uControl* pCtrl = sControlManager::getInstance()->getUnitFromUniqueId(uniqueId);
+        if (pCtrl == nullptr) {
+            return 0;
+        }
+        return pCtrl->getNpcId();
+    };
+    u32 npcId = getNpcId(stageNo, groupNo, setNo, questId == 0 ? static_cast<u32>(getQuestTask()->getQuestId()) : questId);
+    if (npcId == 0) {
+        return false;
+    }
+    const bool isTalkExit = sTalkManager::getInstance()->isQuestTalkExited(getQuestTask()->getScheduleId());
+    if (!isTalkExit) {
+        return false;
+    }
+    const uDDOModel* pModel = sTalkManager::getInstance()->getTalkTarget();
+    if (pModel == nullptr) {
+        return false;
+    }
+    cpComponent* pRootCp = pModel->getRootComponent();
+    if (pRootCp == nullptr) {
+        return false;
+    }
+    const u32 uniqueId = pModel->getUnitParam();
+    if (nLayout::getUniqueIDKind(uniqueId) != nLayout::U_QUEST) {
+        return false;
+    }
+    cpLayout* pLayoutCp = static_cast<cpLayout*>(pRootCp->find(cpLayout::DTI, true, true));
+    if (pLayoutCp == nullptr) {
+        return false;
+    }
+    if (questId == 0) {
+        questId = getQuestTask()->getQuestId();
+    }
+    const bool isSameQuestSeq = pLayoutCp->getQuestId() == questId;
+    if (!isSameQuestSeq) {
+        return false;
+    }
+    const bool isSameStageNo = pLayoutCp->getLayoutIdArea() == stageNo;
+    if (!isSameStageNo) {
+        return false;
+    }
+    const bool isSameGroupNo = pLayoutCp->getLayoutIdGroup() == groupNo;
+    if (!isSameGroupNo) {
+        return false;
+    }
+    const bool isSameSetNo = pLayoutCp->getSetNo() == setNo;
+    return isSameSetNo;
+}
+
+void cQuestTask::cQuestProcess::addMarker(const nQuest::cQuestCommand* pCommand) const {
+    if (pCommand->m_usCommand == 5) {
+        if (mpDeliverTargetInfo != nullptr) {
+            if (mpDeliverTargetInfo->isQuestSet()) {
+                sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtNpcPosQuestSet(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, mpDeliverTargetInfo->getStageNo(), mpDeliverTargetInfo->getGroupNo(), mpDeliverTargetInfo->getSetNo(), getQuestTask()->getQuestId());
+            } else {
+                sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtNpcPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, mpDeliverTargetInfo->getStageNo(), mpDeliverTargetInfo->getNpcId());
+            }
+        }
+        return;
+    }
+    switch (::nQuestScript::getMarkerTypeFromCheckCommand(pCommand->m_usCommand)) {
+    case nQuest::MARKER_DISP_TYPE_LAYOUT_NPC:
+        addMarkerAtLayoutNpc(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_QUEST_NPC:
+        addMarkerAtQuestNpc(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_NPC_UNIT:
+        addMarkerAtNpcUnit(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA:
+        addMarkerAtEnemyEncountArea(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_MAIN:
+        addMarkerAtEnemyEncountAreaGmMain(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_ENEMY_ENCOUNT_AREA_GM_SUB:
+        addMarkerAtEnemyEncountAreaGmSub(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_SCENARIO:
+        addMarkerAtScenario(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_QUEST_OM:
+        addMarkerAtQuestOm(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_LAYOUT_OM:
+        addMarkerAtLayoutOm(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_STAGE:
+        addMarkerAtStage(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_PRT:
+    case nQuest::MARKER_DISP_TYPE_PHOTO:
+        addMarkerAtPrt(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_WHITE_DRAGON:
+        addMarkerAtWhiteDragon(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_QUEST_BOARD:
+        addMarkerAtQuestBoard(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_WARP_POINT:
+        addMarkerAtWarpPoint(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_ARCHIBALD:
+        addMarkerAtArchibald(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_WAREHOUSE:
+        addMarkerAtWarehouse(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_MYROOM_RIMSTONE:
+        addMarkerAtMyRoomRimStone(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_MYROOM_PARTERPAWN:
+        addMarkerAtMyRoomPartner(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_CLAN_QUEST_BOARD:
+        addMarkerAtClanQuestBoard(pCommand);
+        break;
+    case nQuest::MARKER_DISP_TYPE_RENTEN:
+        addMarkerAtRenten(pCommand);
+        break;
+    default:
+        break;
+    }
+}
+
+void cQuestTask::cQuestProcess::addMarkerAtLayoutNpc(const nQuest::cQuestCommand* pCommand) const {
+    const bool isWhiteDragon = pCommand->m_nParam01 == 201 && pCommand->m_nParam02 == 1;
+    if (isWhiteDragon) {
+        addMarkerAtWhiteDragon(pCommand);
+    } else {
+        sQuestManagerExt::getInstance()->getQuestMarkerMgr()->addMarkerAtNpcPos(getQuestTask()->getQuestType(), getQuestTask()->getScheduleId(), mProcessNo, pCommand->m_nParam01, pCommand->m_nParam02);
+    }
+}
+
+void cQuestTask::cQuestProcess::addMarkerAtWarpPoint(const nQuest::cQuestCommand* pCommand) const {
+    u32 t0 = pCommand->m_usCommand;
+    cQuestMarkerManager* t1 = sQuestManagerExt::getInstance()->getQuestMarkerMgr();
+    nQuest::QUEST_TYPE t2 = mpParent->getQuestType();
+    if (t0 == 153) {
+        t1->addMarkerAtWarpPoint(t2, mpParent->getScheduleId(), mProcessNo, 2);
+    } else {
+        t1->addMarkerAtWarpPoint(t2, mpParent->getScheduleId(), mProcessNo, static_cast<u32>(pCommand->m_nParam01));
     }
 }
 
@@ -586,9 +868,40 @@ cQuestTask::cQuestProcess::~cQuestProcess() {
 void cQuestTask::cQuestProcess::createProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::checkTalkNpc(s32 stageNo, s32 npcId, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkTalkNpc")
-    return {};
+bool cQuestTask::cQuestProcess::checkTalkNpc(s32 stageNo, s32 npcId, s32 param03, s32 param04) {
+    if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN) {
+        if (!static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->isSyncFlag()) {
+            if (sQuestManagerExt::getInstance()->isAutoPartyProgress(getQuestTask()->getScheduleId())) {
+                if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+                    static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->onSyncFlag();
+                    return false;
+                }
+            }
+        } else if (!sTalkManager::getInstance()->isTalkNow() && static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+            return true;
+        }
+    }
+    bool retDest = checkTalkNpcCore(stageNo, npcId);
+    if (!retDest) {
+        return false;
+    }
+    if (getQuestTask()->getQuestType() != nQuest::QUEST_TYPE_MAIN) {
+        return true;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyPlayerMemberNum(nParty::JOIN_STATE_NONE) < 2) {
+        return true;
+    }
+    nQuest::cTalkData* pTalkData = getQuestTask()->getTalkData(npcId);
+    if (pTalkData == nullptr) {
+        return false;
+    }
+    if (pTalkData->mIsDispOrderUI) {
+        return false;
+    }
+    if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+        static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->onSyncFlag();
+    }
+    return false;
 }
 
 bool cQuestTask::cQuestProcess::checkDieEnemy(s32 stageNo, s32 groupNo, s32 setNo, s32 param04) {
@@ -682,35 +995,84 @@ bool cQuestTask::cQuestProcess::checkHaveItem(s32 itemId, s32 itemNum, s32 param
     return false;
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::checkDeliverItem(s32 itemId, s32 itemNum, s32 npcId, s32 msgNo) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkDeliverItem")
-    return {};
+bool cQuestTask::cQuestProcess::checkDeliverItem(s32 itemId, s32 itemNum, s32 npcId, s32 msgNo) {
+    updateDeliverItemInfo(itemId, itemNum);
+    if (mpDeliverTargetInfo) {
+        u32 targetNpcId = mpDeliverTargetInfo->getNpcId();
+        if (mpDeliverTargetInfo->isQuestSet()) {
+            u32 uniqueId = nLayout::createUniqueIDQuestSet(getQuestTask()->getQuestId(), mpDeliverTargetInfo->getStageNo(), mpDeliverTargetInfo->getGroupNo(), mpDeliverTargetInfo->getSetNo());
+            const u32 stageNo = mpDeliverTargetInfo->getStageNo();
+            if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() == stageNo) {
+                const uDDOModel* pModel = sTalkManager::getInstance()->getTalkTarget();
+                if (pModel && pModel->getUnitParam() == uniqueId) {
+                    uControl* pCtrl = pModel->getCtrl();
+                    if (pCtrl && pCtrl->getCtrlType() == 16) {
+                        targetNpcId = pCtrl->getNpcId();
+                    }
+                }
+            }
+        }
+        if (targetNpcId && !getQuestTask()->getTalkData(targetNpcId)) {
+            getQuestTask()->addTalkData(targetNpcId, 0);
+        }
+    }
+    mDeliverNpcId = npcId;
+    const bool isSameNpcId = getQuestTask()->mDeliverDecideNpcId == npcId;
+    bool isTargetNpc = false;
+    if (mpDeliverTargetInfo) {
+        if (mpDeliverTargetInfo->isQuestSet()) {
+            u32 uniqueId = nLayout::createUniqueIDQuestSet(getQuestTask()->getQuestId(), mpDeliverTargetInfo->getStageNo(), mpDeliverTargetInfo->getGroupNo(), mpDeliverTargetInfo->getSetNo());
+            uControl* pCtrl = sControlManager::getInstance()->getUnitFromUniqueId(uniqueId);
+            if (pCtrl) {
+                isTargetNpc = pCtrl->getNpcId() == getQuestTask()->mDeliverDecideNpcId;
+            }
+        } else {
+            uControl* pCtrl;
+            for (u32 i = 0; i < sControlManager::getInstance()->getUnitNum(); i++) {
+                pCtrl = sControlManager::getInstance()->getUnitDirect(i);
+                if (pCtrl && pCtrl->getNpcId() == mpDeliverTargetInfo->getNpcId()) {
+                    isTargetNpc = true;
+                    break;
+                }
+            }
+        }
+    }
+    if (getQuestTask()->mBoolMember.check(cQuestTask::BOOL_IS_DECIDE_DELIVER_ITEM) && (isSameNpcId || isTargetNpc)) {
+        mDeliverNpcId = 0;
+        if (msgNo) {
+            getQuestTask()->addTalkData(getQuestTask()->mDeliverDecideNpcId, msgNo);
+        }
+        if (mpDeliverTargetInfo && mpDeliverTargetInfo->getMsgGroupSerial()) {
+            getQuestTask()->addTalkData(getQuestTask()->mDeliverDecideNpcId, mpDeliverTargetInfo->getMsgGroupSerial());
+        }
+        return true;
+    }
+    getQuestTask()->getTaskParam().onTaskState(cQuestTaskParam::TASK_STATE_WAIT_DELIVER);
+    return false;
 }
 
 bool cQuestTask::cQuestProcess::checkEmDieLight(s32 enemyId, s32 enemyLv, s32 enemyNum, s32 param04) {
-    // Approximate from the ELF
-    nQuest::QUEST_TYPE t0 = getQuestTask()->getQuestType();
-    if (t0 == nQuest::QUEST_TYPE_PAWN) {
-        cQuestManagerBase* t1 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN);
-        cPawnQuestManager::cPawnQuestInfo* t3 = static_cast<cPawnQuestManager*>(t1)->getPawnQuestInfo(getQuestTask()->getScheduleId());
-        if (t3 != nullptr) {
-            t3->setEnemyInfo(static_cast<u32>(enemyId), static_cast<u32>(enemyLv), static_cast<u32>(enemyNum));
+    switch (getQuestTask()->getQuestType()) {
+    case nQuest::QUEST_TYPE_LIGHT: {
+        cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(getQuestTask()->getScheduleId());
+        if (pInfo != nullptr) {
+            pInfo->mEnemyGroupId = enemyId;
+            pInfo->mEnemyLevel = enemyLv;
+            pInfo->mNum = enemyNum;
         }
-        return mDieEmNum >= static_cast<unsigned int>(enemyNum);
-    } else {
-        if (t0 == nQuest::QUEST_TYPE_LIGHT) {
-            cQuestManagerBase* t6 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT);
-            cLightQuestManager::cLightQuestInfo* t8 = static_cast<cLightQuestManager*>(t6)->getLightQuestInfo(getQuestTask()->getScheduleId());
-            if (t8 != nullptr) {
-                t8->mEnemyGroupId = static_cast<u32>(enemyId);
-                t8->mEnemyLevel = static_cast<u32>(enemyLv);
-                t8->mNum = static_cast<u32>(enemyNum);
-            }
-            return mDieEmNum >= static_cast<unsigned int>(enemyNum);
-        } else {
-            return mDieEmNum >= static_cast<unsigned int>(enemyNum);
-        }
+        break;
     }
+    case nQuest::QUEST_TYPE_PAWN: {
+        cPawnQuestManager::cPawnQuestInfo* pInfo = static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->getPawnQuestInfo(getQuestTask()->getScheduleId());
+        if (pInfo != nullptr) {
+            pInfo->setEnemyInfo(enemyId, enemyLv, enemyNum);
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    return mDieEmNum >= static_cast<u32>(enemyNum);
 }
 
 bool cQuestTask::cQuestProcess::checkQstFlagOn(s32 questId, s32 flagNo, s32 param03, s32 param04) {
@@ -795,131 +1157,31 @@ bool cQuestTask::cQuestProcess::checkStageNo(s32 stageNo, s32 param02, s32 param
 }
 
 bool cQuestTask::cQuestProcess::checkEventEnd(s32 stageNo, s32 eventNo, s32 param03, s32 param04) {
-    // Approximate from the ELF
-    bool b3_0;
-    if ((static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId != static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) && !getQuestTask()->isSoloQuest()) {
-        b3_0 = false;
-        return b3_0;
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader() && !getQuestTask()->isSoloQuest()) {
+        return false;
     }
-    u32 v0_0;
-    unsigned int i0_3;
-    sEventManager* v0_11;
-    u32 v2_0;
-    if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
-        if (sArea::getInstance()->mpArea[2]->cArea::isInit()) {
-            s32 t0 = sEventManager::getInstance()->mLastPlayEventNo;
-            if (t0 == sEventManager::getInstance()->getEventID(stageNo, eventNo)) {
-                if (nQuest::isContents(getQuestTask()->getQuestType())) {
-                    if (getQuestTask()->getQuestType() != nQuest::QUEST_TYPE_END_CONTENTS) {
-                        sQuestManagerExt* t1 = sQuestManagerExt::getInstance();
-                        if (static_cast<cCycleQuestManagerBase*>(t1->getQuestManager(getQuestTask()->getQuestType()))->getRno0() == 2) {
-                            b3_0 = false;
-                            return b3_0;
-                        } else {
-                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) == static_cast<unsigned int>(stageNo)) {
-                                if (sEventManager::getInstance()->mEventPlay) {
-                                    b3_0 = false;
-                                    return b3_0;
-                                } else {
-                                    if (!getQuestTask()->playsEvent()) {
-                                        if ((((stageNo == 101) && (eventNo == 0)) == false) && !nQuest::isContents(getQuestTask()->getQuestType())) {
-                                            b3_0 = false;
-                                            return b3_0;
-                                        }
-                                    }
-                                    v0_11 = sEventManager::getInstance();
-                                    if (v0_11->mFsmNpcList.mLength == 0) {
-                                        v2_0 = v0_11->mFsmNpcList.mLength;
-                                        goto region_1ae335;
-                                    } else {
-                                        v0_0 = v0_11->mFsmNpcList.mLength;
-                                        i0_3 = 0;
-                                    }
-                                }
-                            } else {
-                                b3_0 = false;
-                                return b3_0;
-                            }
-                        }
-                    } else {
-                        if (sEventManager::getInstance()->mEventPlay) {
-                            b3_0 = false;
-                            return b3_0;
-                        } else {
-                            if (!getQuestTask()->playsEvent()) {
-                                if ((((stageNo == 101) && (eventNo == 0)) == false) && !nQuest::isContents(getQuestTask()->getQuestType())) {
-                                    b3_0 = false;
-                                    return b3_0;
-                                }
-                            }
-                            v0_11 = sEventManager::getInstance();
-                            if (v0_11->mFsmNpcList.mLength == 0) {
-                                v2_0 = v0_11->mFsmNpcList.mLength;
-                                goto region_1ae335;
-                            } else {
-                                v0_0 = v0_11->mFsmNpcList.mLength;
-                                i0_3 = 0;
-                            }
-                        }
-                    }
-                } else {
-                    if (sEventManager::getInstance()->mEventPlay) {
-                        b3_0 = false;
-                        return b3_0;
-                    } else {
-                        if (!getQuestTask()->playsEvent()) {
-                            if ((((stageNo == 101) && (eventNo == 0)) == false) && !nQuest::isContents(getQuestTask()->getQuestType())) {
-                                b3_0 = false;
-                                return b3_0;
-                            }
-                        }
-                        v0_11 = sEventManager::getInstance();
-                        if (v0_11->mFsmNpcList.mLength == 0) {
-                            v2_0 = v0_11->mFsmNpcList.mLength;
-                            goto region_1ae335;
-                        } else {
-                            v0_0 = v0_11->mFsmNpcList.mLength;
-                            i0_3 = 0;
-                        }
-                    }
-                }
-            } else {
-                b3_0 = false;
-                return b3_0;
-            }
-        } else {
-            b3_0 = false;
-            return b3_0;
-        }
-    } else {
-        b3_0 = false;
-        return b3_0;
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage() || !sArea::getInstance()->getArea(2)->isInit()) {
+        return false;
     }
-    u32 v1_0;
-    for (;;) {
-        if (v0_11->mFsmNpcList.mpArray[i0_3] == nullptr) {
-            v1_0 = v0_0;
-        } else {
-            delete v0_11->mFsmNpcList.mpArray[i0_3];
-            v1_0 = v0_11->mFsmNpcList.mLength;
+    if (sEventManager::getInstance()->mLastPlayEventNo != sEventManager::getInstance()->getEventID(stageNo, eventNo)) {
+        return false;
+    }
+    if (nQuest::isContents(getQuestTask()->getQuestType()) && getQuestTask()->getQuestType() != nQuest::QUEST_TYPE_END_CONTENTS) {
+        cCycleQuestManagerBase* pMgr = static_cast<cCycleQuestManagerBase*>(sQuestManagerExt::getInstance()->getQuestManager(getQuestTask()->getQuestType()));
+        if (pMgr->getRno0() == 2) {
+            return false;
         }
-        if ((i0_3 + 1u) < v1_0) {
-            v0_0 = v1_0;
-            i0_3 += 1u;
-        } else {
-            v2_0 = v1_0;
-            break;
+        if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() != stageNo) {
+            return false;
         }
     }
-    region_1ae335:;
-    if (v0_11->mFsmNpcList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v0_11->mFsmNpcList.mpArray));
+    const bool isPrologue = stageNo == 101 && eventNo == 0;
+    const bool isPlayEnd = !sEventManager::getInstance()->mEventPlay && (getQuestTask()->playsEvent() || isPrologue || nQuest::isContents(getQuestTask()->getQuestType()));
+    if (isPlayEnd) {
+        sEventManager::getInstance()->clearFsmNpcList();
+        return true;
     }
-    v0_11->mFsmNpcList.mpArray = nullptr;
-    v0_11->mFsmNpcList.mBufsiz = 0;
-    v0_11->mFsmNpcList.mLength = 0;
-    b3_0 = true;
-    return b3_0;
+    return false;
 }
 
 bool cQuestTask::cQuestProcess::checkPrt(s32 stageNo, s32 x, s32 y, s32 z) {
@@ -1008,9 +1270,52 @@ bool cQuestTask::cQuestProcess::checkSceFlagOff(s32 flagNo, s32 param02, s32 par
     return false;
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::checkTouchActToNpc(s32 stageNo, s32 npcId, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkTouchActToNpc")
-    return {};
+bool cQuestTask::cQuestProcess::checkTouchActToNpc(s32 stageNo, s32 npcId, s32 param03, s32 param04) {
+    if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN) {
+        if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+            if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->isSyncFlag()) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+                    getQuestTask()->getTaskParam().offTaskState(cQuestTaskParam::TASK_STATE_CHECK_TOUCH_NPC);
+                    return true;
+                }
+            }
+        }
+    }
+    getQuestTask()->addTalkData(npcId, 0);
+    getQuestTask()->getTaskParam().onTaskState(cQuestTaskParam::TASK_STATE_CHECK_TOUCH_NPC);
+    if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN) {
+        if (sQuestManagerExt::getInstance()->isAutoPartyProgress(getQuestTask()->getScheduleId())) {
+            if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+                if (!static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->isSyncFlagMySelf()) {
+                    static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->onSyncFlag();
+                    return false;
+                }
+            }
+        }
+    }
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() != stageNo) {
+        return false;
+    }
+    const bool sameStage = sGame::getInstance()->mStageNo == stageNo;
+    if (!sameStage) {
+        return false;
+    }
+    const bool isTargetNpc = sTalkManager::getInstance()->getNpcId() == npcId;
+    if (!isTargetNpc) {
+        return false;
+    }
+    const bool isTalkExit = sTalkManager::getInstance()->isQuestTalkExited(getQuestTask()->getScheduleId());
+    if (!isTalkExit) {
+        return false;
+    }
+    if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN) {
+        if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+            static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->onSyncFlag();
+        }
+        return false;
+    }
+    getQuestTask()->getTaskParam().offTaskState(cQuestTaskParam::TASK_STATE_CHECK_TOUCH_NPC);
+    return true;
 }
 
 bool cQuestTask::cQuestProcess::checkOrderDecide(s32 npcId, s32 param02, s32 param03, s32 param04) {
@@ -1040,47 +1345,79 @@ bool cQuestTask::cQuestProcess::checkIsEndResult(s32 param01, s32 param02, s32 p
 }
 
 bool cQuestTask::cQuestProcess::checkNpcTalkAndOrderUi(s32 stageNo, s32 npcId, s32 noOrderGroupSerial, s32 param04) {
-    // Approximate from the ELF
-    nQuest::cTalkData* pTalkData = getQuestTask()->getTalkData(static_cast<u32>(npcId));
+    nQuest::cTalkData* pTalkData = getQuestTask()->getTalkData(npcId);
     if (pTalkData != nullptr) {
         pTalkData->mIsDispOrderUI = true;
-        pTalkData->mNoOrderGroupSerial = static_cast<u32>(noOrderGroupSerial);
-        if (checkTalkNpc(stageNo, npcId, s32(), s32())) {
-            if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) != static_cast<unsigned int>(stageNo))) {
-                return false;
-            }
-            sQuestManagerExt* t1 = sQuestManagerExt::getInstance();
-            bool t2 = t1->isOrderUIDecide(getQuestTask()->getScheduleId());
-            if (t2) {
-                pTalkData->mIsDispOrderUI = false;
-                return sQuestManagerExt::getInstance()->isBlankLeaderOrder();
-            } else {
-                return false;
-            }
-        } else {
-            return false;
-        }
-    } else {
-        if (checkTalkNpc(stageNo, npcId, s32(), s32())) {
-            if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) != static_cast<unsigned int>(stageNo))) {
-                return false;
-            }
-            sQuestManagerExt* t1 = sQuestManagerExt::getInstance();
-            bool t2 = t1->isOrderUIDecide(getQuestTask()->getScheduleId());
-            if (t2) {
-                return sQuestManagerExt::getInstance()->isBlankLeaderOrder();
-            } else {
-                return false;
-            }
-        } else {
-            return false;
-        }
+        pTalkData->mNoOrderGroupSerial = noOrderGroupSerial;
     }
+    const bool isTalkNpc = checkTalkNpc(stageNo, npcId, 0, 0);
+    if (!isTalkNpc) {
+        return false;
+    }
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() != stageNo) {
+        return false;
+    }
+    const bool isUIDecide = sQuestManagerExt::getInstance()->isOrderUIDecide(getQuestTask()->getScheduleId());
+    if (!isUIDecide) {
+        return false;
+    }
+    if (pTalkData != nullptr) {
+        pTalkData->mIsDispOrderUI = false;
+    }
+    return sQuestManagerExt::getInstance()->isBlankLeaderOrder();
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::checkNpcTouchAndOrderUi(s32 stageNo, s32 npcId, s32 noOrderGroupSerial, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkNpcTouchAndOrderUi")
-    return {};
+bool cQuestTask::cQuestProcess::checkNpcTouchAndOrderUi(s32 stageNo, s32 npcId, s32 noOrderGroupSerial, s32 param04) {
+    if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN) {
+        if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+                if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->isSyncFlag()) {
+                    return sQuestManagerExt::getInstance()->isBlankLeaderOrder();
+                }
+            }
+        }
+    }
+    getQuestTask()->addTalkData(npcId, 0);
+    if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN) {
+        if (sQuestManagerExt::getInstance()->isAutoPartyProgress(getQuestTask()->getScheduleId())) {
+            if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+                if (!static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->isSyncFlagMySelf()) {
+                    static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->onSyncFlag();
+                    return false;
+                }
+            }
+        }
+    }
+    if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() != stageNo) {
+        return false;
+    }
+    nQuest::cTalkData* pTalkData = getQuestTask()->getTalkData(npcId);
+    if (pTalkData != nullptr) {
+        pTalkData->mIsDispOrderUI = true;
+        pTalkData->mNoOrderGroupSerial = noOrderGroupSerial;
+    }
+    const bool sameStage = sGame::getInstance()->mStageNo == stageNo;
+    if (!sameStage) {
+        return false;
+    }
+    const bool isTargetNpc = sTalkManager::getInstance()->getNpcId() == npcId;
+    if (!isTargetNpc) {
+        return false;
+    }
+    const bool isUIDecide = sQuestManagerExt::getInstance()->isOrderUIDecide(getQuestTask()->getScheduleId());
+    if (!isUIDecide) {
+        return false;
+    }
+    if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN) {
+        if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+            static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->onSyncFlag();
+        }
+        return false;
+    }
+    if (pTalkData != nullptr) {
+        pTalkData->mIsDispOrderUI = false;
+    }
+    return sQuestManagerExt::getInstance()->isBlankLeaderOrder();
 }
 
 bool cQuestTask::cQuestProcess::checkStageNoNotEq(s32 stageNo, s32 param02, s32 param03, s32 param04) {
@@ -1641,9 +1978,28 @@ bool cQuestTask::cQuestProcess::checkIsMainQuestClear(s32 questId, s32 param02, 
     return sQuestManagerExt::getInstance()->isClearedMainQuest(nQuest::QUEST_ID(static_cast<u32>(questId)));
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::checkDogmaOrb(s32 param01, s32 param02, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkDogmaOrb")
-    return {};
+bool cQuestTask::cQuestProcess::checkDogmaOrb(s32 param01, s32 param02, s32 param03, s32 param04) {
+    bool isDogmaOrb = getQuestTask()->mNoticeInfo.check(8);
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isCompleteMaintenanceRequest()) {
+        for (u32 i = 0; i < 4; i++) {
+            if (static_cast<sGUIExt*>(sGUI::getInstance())->getDogmaOrbAllPageParcent(i) > 0) {
+                isDogmaOrb = true;
+                break;
+            }
+        }
+    }
+    if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN) {
+        if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+            if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->isSyncFlag()) {
+                return true;
+            }
+        }
+        if (isDogmaOrb || sQuestManagerExt::getInstance()->isAutoPartyProgress(getQuestTask()->getScheduleId())) {
+            static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->onSyncFlag();
+        }
+        return false;
+    }
+    return isDogmaOrb;
 }
 
 bool cQuestTask::cQuestProcess::checkIsEnemyFoundForOrder(s32 stageNo, s32 groupNo, s32 setNo, s32 param04) {
@@ -1902,50 +2258,19 @@ bool cQuestTask::cQuestProcess::checkDummyNotProgress(s32 param01, s32 param02, 
 }
 
 bool cQuestTask::cQuestProcess::checkDieRaidBoss(s32 param01, s32 param02, s32 param03, s32 param04) {
-    // Approximate from the ELF
-    if (!sQuestManagerExt::getInstance()->isCycleContentsTimerZero()) {
-        u32 num = sEnemyManager::getInstance()->getUnitNum();
-        if (num != 0) {
-            sEnemyManager* v0_0 = sEnemyManager::getInstance();
-            u32 v0_1 = num;
-            for (unsigned int i0_3 = 1;;) {
-                if ((i0_3 - 1u) < v0_1) {
-                    MtObject* t0 = v0_0->mRefArray.getBuffer()[static_cast<int>(i0_3 - 1u)];
-                    if (t0 != nullptr) {
-                        if (static_cast<uCharacter*>(t0)->isRaidBoss()) {
-                            if (static_cast<uDDOModel*>(t0)->isDead()) {
-                                return true;
-                            } else {
-                                break;
-                            }
-                        } else {
-                            if (i0_3 >= num) {
-                                break;
-                            } else {
-                                v0_0 = sEnemyManager::getInstance();
-                                v0_1 = sEnemyManager::getInstance()->getUnitNum();
-                                i0_3 += 1u;
-                            }
-                        }
-                    } else {
-                        if (i0_3 >= num) {
-                            break;
-                        } else {
-                            v0_0 = sEnemyManager::getInstance();
-                            v0_1 = sEnemyManager::getInstance()->getUnitNum();
-                            i0_3 += 1u;
-                        }
-                    }
-                } else {
-                    if (i0_3 >= num) {
-                        break;
-                    } else {
-                        v0_0 = sEnemyManager::getInstance();
-                        v0_1 = sEnemyManager::getInstance()->getUnitNum();
-                        i0_3 += 1u;
-                    }
-                }
+    if (sQuestManagerExt::getInstance()->isCycleContentsTimerZero()) {
+        return false;
+    }
+    u32 num = sEnemyManager::getInstance()->getUnitNum();
+    for (u32 i = 0; i < num; i++) {
+        estUnitType<uBaseModel, void> unit = sEnemyManager::getInstance()->getUnitDirect(i);
+        // workaround
+        uCharacter* pChara = static_cast<uCharacter*>(reinterpret_cast<uBaseModel*&>(unit));
+        if (pChara != nullptr && pChara->isRaidBoss()) {
+            if (pChara->isDead()) {
+                return true;
             }
+            break;
         }
     }
     return false;
@@ -2125,15 +2450,7 @@ bool cQuestTask::cQuestProcess::checkOmEndText(s32 stageNo, s32 groupNo, s32 set
 }
 
 bool cQuestTask::cQuestProcess::checkQuestOmEndText(s32 stageNo, s32 groupNo, s32 setNo, s32 param04) {
-    // Approximate from the ELF
-    sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
-    u32 t1 = t0->getQuestSeq(getQuestTask()->getQuestId());
-    if (t0->isEndTextOm(static_cast<u32>(stageNo), static_cast<u32>(groupNo), setNo, t1)) {
-        unsigned char t2 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 666);
-        return getQuestTask()->mNoticeInfo.check(18u);
-    } else {
-        return false;
-    }
+    return sQuestManagerExt::getInstance()->isEndTextOm(stageNo, groupNo, setNo, sQuestManagerExt::getInstance()->getQuestSeq(getQuestTask()->getQuestId())) && getQuestTask()->mNoticeInfo.check(nQuest::NOTICE_TYPE_END_TEXT_OM);
 }
 
 bool cQuestTask::cQuestProcess::checkOpenAreaMaster(s32 areaId, s32 param02, s32 param03, s32 param04) {
@@ -2144,26 +2461,17 @@ bool cQuestTask::cQuestProcess::checkOpenAreaMaster(s32 areaId, s32 param02, s32
 }
 
 bool cQuestTask::cQuestProcess::checkHaveItemAllBag(s32 itemId, s32 itemNum, s32 param03, s32 param04) {
-    // Approximate from the ELF
-    updateDeliverItemInfo(static_cast<u32>(itemId), static_cast<u32>(itemNum));
+    updateDeliverItemInfo(itemId, itemNum);
     if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_LIGHT) {
-        cQuestManagerBase* t0 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT);
-        cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(t0)->getLightQuestInfo(getQuestTask()->getScheduleId());
+        cLightQuestManager::cLightQuestInfo* pInfo = static_cast<cLightQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT))->getLightQuestInfo(getQuestTask()->getScheduleId());
         if (pInfo != nullptr) {
-            pInfo->mItemId = static_cast<u32>(itemId);
-            pInfo->mNum = static_cast<u32>(itemNum);
-            getQuestTask()->getTaskParam().onTaskState(cQuestTaskParam::TASK_STATE_PRE_WAIT_DELIVER);
-            u32 totalHaveNum = sItemManager::getInstance()->getItemNumAllBag(sItemManager::STORAGE_FILLTER_TYPE_DELIVER, static_cast<u32>(itemId));
-            return totalHaveNum >= static_cast<unsigned int>(itemNum);
-        } else {
-            getQuestTask()->getTaskParam().onTaskState(cQuestTaskParam::TASK_STATE_PRE_WAIT_DELIVER);
-            u32 totalHaveNum = sItemManager::getInstance()->getItemNumAllBag(sItemManager::STORAGE_FILLTER_TYPE_DELIVER, static_cast<u32>(itemId));
-            return totalHaveNum >= static_cast<unsigned int>(itemNum);
+            pInfo->mItemId = itemId;
+            pInfo->mNum = itemNum;
         }
-    } else {
-        u32 totalHaveNum = sItemManager::getInstance()->getItemNumAllBag(sItemManager::STORAGE_FILLTER_TYPE_DELIVER, static_cast<u32>(itemId));
-        return totalHaveNum >= static_cast<unsigned int>(itemNum);
+        getQuestTask()->getTaskParam().onTaskState(cQuestTaskParam::TASK_STATE_PRE_WAIT_DELIVER);
     }
+    u32 totalHaveNum = sItemManager::getInstance()->getItemNumAllBag(sItemManager::STORAGE_FILLTER_TYPE_DELIVER, itemId);
+    return totalHaveNum >= static_cast<u32>(itemNum);
 }
 
 bool cQuestTask::cQuestProcess::checkOpenNewspaper(s32 param01, s32 param02, s32 param03, s32 param04) {
@@ -2219,22 +2527,17 @@ bool cQuestTask::cQuestProcess::checkIsExistSecondPawn(s32 param01, s32 param02,
 }
 
 bool cQuestTask::cQuestProcess::checkIsOrderJobTutorialQuest(s32 param01, s32 param02, s32 param03, s32 param04) {
-    // Approximate from the ELF
     sQuestManagerExt::getInstance()->csLock();
-    u32 t0 = sQuestManagerExt::getInstance()->getJobTutorialQuestOrderNum();
-    if (t0 == 1) {
+    switch (sQuestManagerExt::getInstance()->getJobTutorialQuestOrderNum()) {
+    case 0:
         sQuestManagerExt::getInstance()->csUnlock();
-        sQuestManagerExt* t2 = sQuestManagerExt::getInstance();
-        bool t3 = t2->isOrderJobTutorialQuest(getQuestTask()->getQuestId());
-        return t3;
-    } else {
-        if (t0 == 0) {
-            sQuestManagerExt::getInstance()->csUnlock();
-            return true;
-        } else {
-            sQuestManagerExt::getInstance()->csUnlock();
-            return false;
-        }
+        return true;
+    case 1:
+        sQuestManagerExt::getInstance()->csUnlock();
+        return sQuestManagerExt::getInstance()->isOrderJobTutorialQuest(getQuestTask()->getQuestId());
+    default:
+        sQuestManagerExt::getInstance()->csUnlock();
+        return false;
     }
 }
 
@@ -2647,9 +2950,30 @@ bool cQuestTask::cQuestProcess::checkIsOpenAreaListUi(s32 param01, s32 param02, 
     return getQuestTask()->mNoticeInfo.check(41u);
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsReleaseWarpPointAnyone(s32 warpPointId, s32 param02, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkIsReleaseWarpPointAnyone")
-    return {};
+bool cQuestTask::cQuestProcess::checkIsReleaseWarpPointAnyone(s32 warpPointId, s32 param02, s32 param03, s32 param04) {
+    const cGUIExtNetMgr::WarpPoint& list = static_cast<sGUIExt*>(sGUI::getInstance())->getWarpPointList();
+    bool myDest = false;
+    for (u32 i = 0; i < list.Num; i++) {
+        if (list.Id[i] == warpPointId) {
+            myDest = true;
+            break;
+        }
+    }
+    if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_MAIN) {
+        if (!static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->isSyncFlag()) {
+            if (sQuestManagerExt::getInstance()->isAutoPartyProgress(getQuestTask()->getScheduleId()) || myDest) {
+                if (static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->checkSyncData(getQuestTask()->getScheduleIdU32(), mProcessNo, 0)) {
+                    static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->onSyncFlag();
+                    return false;
+                }
+            }
+        } else {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
+                return true;
+            }
+        }
+    }
+    return myDest;
 }
 
 bool cQuestTask::cQuestProcess::checkDevidePlayer(s32 param01, s32 param02, s32 param03, s32 param04) {
@@ -2822,9 +3146,41 @@ bool cQuestTask::cQuestProcess::checkIsOrderPawnQuest(s32 orderGroupSerial, s32 
     return getQuestTask()->mNoticeInfo.check(45u);
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsTakePictures(s32 param01, s32 param02, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkIsTakePictures")
-    return {};
+bool cQuestTask::cQuestProcess::checkIsTakePictures(s32 param01, s32 param02, s32 param03, s32 param04) {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return false;
+    }
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() != param01) {
+        return false;
+    }
+    if (!static_cast<sCameraExt*>(sCamera::getInstance())->isPhotoMode()) {
+        return false;
+    }
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return false;
+    }
+    uHuman* pPartnerPawn = sPlayerManager::getInstance()->getPlayerCharacterId(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId(), sGame::getInstance()->getPartnerPawnId());
+    bool isCheckPawn = pPartnerPawn != nullptr;
+    if (!isCheckPawn) {
+        return false;
+    }
+    const f32 length = 5000.0f;
+    MtVector3 targetPos = sWorldOffset::getInstance()->getOffsetPos(MtVector3(param02, param03, param04));
+    MtVector3 pos[4] = {targetPos, targetPos, targetPos, targetPos};
+    uModel::Joint* pJoint = pPl->getJointFromNo(4);
+    if (pJoint != nullptr) {
+        pos[1] = pJoint->getWorldPos();
+    }
+    uModel::Joint* pPartnerJoint = pPartnerPawn->getJointFromNo(4);
+    if (pPartnerJoint != nullptr) {
+        pos[2] = pPartnerJoint->getWorldPos();
+    }
+    const bool result = static_cast<sCameraExt*>(sCamera::getInstance())->isDispPoint4AndLength(length, pos);
+    if (!sScreenShot::getInstance()->isRequest()) {
+        return false;
+    }
+    return result;
 }
 
 bool cQuestTask::cQuestProcess::checkIsStageForMainQuest(s32 stageNo, s32 param02, s32 param03, s32 param04) {
@@ -2920,10 +3276,6 @@ bool cQuestTask::cQuestProcess::checkIsOmBrokenQuestNoMarker(s32 stageNo, s32 gr
     }
 }
 
-bool cQuestTask::cQuestProcess::checkKeyItemPointEq(s32 idx, s32 num, s32 param03, s32 param04) {
-    return num == static_cast<int>(getQuestTask()->getTaskParam().getKeyItemPoint(static_cast<u32>(idx)));
-}
-
 bool cQuestTask::cQuestProcess::checkIsEmotion(s32 actNo, s32 param02, s32 param03, s32 param04) {
     static const u32 ACT_NO[1] = {
         352,
@@ -3004,9 +3356,43 @@ bool cQuestTask::cQuestProcess::checkIsEquip(s32 itemId, s32 param02, s32 param0
     return false;
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsTakePicturesNpc(s32 stageNo, s32 npcId01, s32 npcId02, s32 npcId03) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkIsTakePicturesNpc")
-    return {};
+bool cQuestTask::cQuestProcess::checkIsTakePicturesNpc(s32 stageNo, s32 npcId01, s32 npcId02, s32 npcId03) {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return false;
+    }
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageNo() != stageNo) {
+        return false;
+    }
+    if (!static_cast<sCameraExt*>(sCamera::getInstance())->isPhotoMode()) {
+        return false;
+    }
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl == nullptr) {
+        return false;
+    }
+    const f32 length = 5000.0f;
+    MtVector3 pos[4] = {MtVector3::Zero, MtVector3::Zero, MtVector3::Zero, MtVector3::Zero};
+    for (u32 i = 0; i < 4; ++i) {
+        uModel::Joint* pJoint = pPl->getJointFromNo(4);
+        if (pJoint != nullptr) {
+            pos[i] = pJoint->getWorldPos();
+        }
+    }
+    s32 npcIdList[3] = {npcId01, npcId02, npcId03};
+    for (u32 i = 0; i < 3; ++i) {
+        uCharacter* pNpc = sNpcManager::getInstance()->getNpcUnit(npcIdList[i]);
+        if (pNpc != nullptr) {
+            uModel::Joint* pJoint = pNpc->getJointFromNo(4);
+            if (pJoint != nullptr) {
+                pos[i] = pJoint->getWorldPos();
+            }
+        }
+    }
+    const bool result = static_cast<sCameraExt*>(sCamera::getInstance())->isDispPoint4AndLength(length, pos);
+    if (!sScreenShot::getInstance()->isRequest()) {
+        return false;
+    }
+    return result;
 }
 
 bool cQuestTask::cQuestProcess::checkSayMessage(s32 param01, s32 param02, s32 param03, s32 param04) {
@@ -3079,9 +3465,24 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::resultSetAnnounce(s32 anno
     return {};
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::resultUpdateAnnounce(s32 type, s32 param02, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::resultUpdateAnnounce")
-    return {};
+bool cQuestTask::cQuestProcess::resultUpdateAnnounce(s32 type, s32 param02, s32 param03, s32 param04) {
+    static s32 announceTypeTbl[3] = {nQuest::QUEST_ANNOUNCE_TYPE_UPDATE, nQuest::QUEST_ANNOUNCE_TYPE_EX_UPDATE, nQuest::QUEST_ANNOUNCE_TYPE_CAUTION};
+    getQuestTask()->incrPurposeForParty();
+    sQuestManagerExt::getInstance()->callQuestAnnounce(getQuestTask(), announceTypeTbl[type], getQuestTask()->getPurposeForParty(), false, 1);
+    rGUIMessage* pGMD = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog();
+    if (pGMD != nullptr) {
+        bool isSkip = false;
+        MT_CTSTR message;
+        const bool sharesAnnounce = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyPlayerMemberNum(nParty::JOIN_STATE_NONE) > 1 && !nQuest::isSoloQuest(getQuestTask()->getQuestType());
+        if (sharesAnnounce) {
+            message = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMD, 343);
+            isSkip = true;
+        } else {
+            message = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMD, 346);
+        }
+        sQuestManagerExt::getInstance()->addSystemLog(message, getQuestTask()->getQuestId(), nullptr, nullptr, isSkip, sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, false);
+    }
+    return true;
 }
 
 bool cQuestTask::cQuestProcess::resultChangeMessage(s32 param01, s32 param02, s32 param03, s32 param04) {
@@ -3391,9 +3792,24 @@ bool cQuestTask::cQuestProcess::resultRemoveCyclePurpose(s32 announceNo, s32 par
     }
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::resultUpdateAnnounceDirect(s32 announceNo, s32 type, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::resultUpdateAnnounceDirect")
-    return {};
+bool cQuestTask::cQuestProcess::resultUpdateAnnounceDirect(s32 announceNo, s32 type, s32 param03, s32 param04) {
+    static s32 announceTypeTbl[3] = {nQuest::QUEST_ANNOUNCE_TYPE_UPDATE, nQuest::QUEST_ANNOUNCE_TYPE_EX_UPDATE, nQuest::QUEST_ANNOUNCE_TYPE_CAUTION};
+    getQuestTask()->pushPurposeAuto(announceNo);
+    sQuestManagerExt::getInstance()->callQuestAnnounce(getQuestTask(), announceTypeTbl[type], getQuestTask()->getPurposeForParty(), false, 1);
+    rGUIMessage* pGMD = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog();
+    if (pGMD != nullptr) {
+        bool isSkip = false;
+        MT_CTSTR message;
+        const bool sharesAnnounce = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPartyPlayerMemberNum(nParty::JOIN_STATE_NONE) > 1 && !nQuest::isSoloQuest(getQuestTask()->getQuestType());
+        if (sharesAnnounce) {
+            message = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMD, 343);
+            isSkip = true;
+        } else {
+            message = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(pGMD, 346);
+        }
+        sQuestManagerExt::getInstance()->addSystemLog(message, getQuestTask()->getQuestId(), nullptr, nullptr, isSkip, sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, false);
+    }
+    return true;
 }
 
 bool cQuestTask::cQuestProcess::resultSetCheckPoint(s32 param01, s32 param02, s32 param03, s32 param04) {
@@ -3484,21 +3900,21 @@ bool cQuestTask::cQuestProcess::resultReturnCheckPointEx(s32 processNo, s32 para
     return true;
 }
 
-bool cQuestTask::cQuestProcess::resultResetCheckPoint(s32 param01, s32 param02, s32 param03, s32 param04) {
-    return true;
-}
-
 bool cQuestTask::cQuestProcess::resultResetDiePlayerReturnPos(s32 stageNo, s32 startPos, s32 param03, s32 param04) {
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     t0->resetBarricade(getQuestTask()->getScheduleId());
     return true;
 }
 
-bool cQuestTask::cQuestProcess::resultSetBarricade(s32 param01, s32 param02, s32 param03, s32 param04) {
+bool cQuestTask::cQuestProcess::resultResetBarricade(s32 param01, s32 param02, s32 param03, s32 param04) {
     return true;
 }
 
-bool cQuestTask::cQuestProcess::resultResetBarricade(s32 param01, s32 param02, s32 param03, s32 param04) {
+bool cQuestTask::cQuestProcess::resultResetCheckPoint(s32 param01, s32 param02, s32 param03, s32 param04) {
+    return true;
+}
+
+bool cQuestTask::cQuestProcess::resultSetBarricade(s32 param01, s32 param02, s32 param03, s32 param04) {
     return true;
 }
 
@@ -3676,9 +4092,48 @@ bool cQuestTask::cQuestProcess::resultStageAnnounce(s32 type, s32 num, s32 param
     return true;
 }
 
-__attribute__((weak)) bool cQuestTask::cQuestProcess::resultReleaseAnnounce(s32 id, s32 param02, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::resultReleaseAnnounce")
-    return {};
+bool cQuestTask::cQuestProcess::resultReleaseAnnounce(s32 id, s32 param02, s32 param03, s32 param04) {
+    if (getQuestTask()->isHelper()) {
+        return true;
+    }
+    const bool isEnable = sQuestManagerExt::getInstance()->isEnableContents(id);
+    sQuestManagerExt::getInstance()->addReleaseContents(id);
+    if (isEnable) {
+        return true;
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog() == nullptr) {
+        return false;
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->getMsgReleaseContent() == nullptr) {
+        return false;
+    }
+    MT_CTSTR pMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 251);
+    if (pMsg == nullptr) {
+        return false;
+    }
+    MtString str;
+    str.format("RELEASE_CONTENT_%d", id);
+    u32 chkId = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgReleaseContent()->getIndexFromName(str.ptr());
+    if (chkId == 0xffffffff) {
+        return false;
+    }
+    MT_CTSTR pAnalyzerMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgReleaseContent(), chkId);
+    if (pAnalyzerMsg == nullptr) {
+        return false;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(pMsg, 0, pAnalyzerMsg, nullptr, 0, 0, true);
+    const u32 AREA_ID_KIREIMORI = 14;
+    const u32 AREA_ID_HEIGEN = 15;
+    if (id == 54) {
+        if (sGame::getInstance()->getArea(nullptr) == AREA_ID_KIREIMORI) {
+            sQuestManagerExt::getInstance()->forceGetSetQuestList();
+        }
+    } else if (id == 55) {
+        if (sGame::getInstance()->getArea(nullptr) == AREA_ID_HEIGEN) {
+            sQuestManagerExt::getInstance()->forceGetSetQuestList();
+        }
+    }
+    return true;
 }
 
 bool cQuestTask::cQuestProcess::resultButtonGuideFlagOn(s32 buttonGuideNo, s32 param02, s32 param03, s32 param04) {
@@ -3830,13 +4285,8 @@ bool cQuestTask::cQuestProcess::resultLinkageEnemyFlagOff(s32 stageNo, s32 group
     return false;
 }
 
-inline cQuestTask::cQuestProcess::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestTask::cQuestProcess::MyDTI cQuestTask::cQuestProcess::DTI("cQuestTask::cQuestProcess", &::MtObject::DTI, 192ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cQuestTask::cQuestProcess::MyDTI::newInstance() const {
-    DDON_STUB("cQuestTask::cQuestProcess::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cQuestTask::cQuestProcess::getDTI() const {
+    return cQuestTask::cQuestProcess::DTI;
 }
 
 template MtTypedArray<nQuest::QuestCommandList>::~MtTypedArray();

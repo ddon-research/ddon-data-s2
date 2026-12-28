@@ -29,6 +29,7 @@ class MtRay;
 class MtSphere;
 class MtTriangle;
 class MtVector3;
+class sCollision;
 
 // Declarations
 class MtGeomAABB;
@@ -43,6 +44,7 @@ using u32 = unsigned int;
 
 class MtGeomAABB : public MtGeomConvex
 {
+    friend class sCollision;
 public:
     enum AABB_VORONOI_ID
     {
@@ -200,6 +202,9 @@ inline void* MtGeomAABB::operator new(size_t sz, void* p_addr) {
 #include "MtMemoryAllocator.h"
 
 inline MtGeomAABB::MtGeomAABB() : MtGeomConvex(TYPE_AABB) {
+}
+
+inline MtGeomAABB::MtGeomAABB(const MtAABB& _aabb) : MtGeomConvex(TYPE_AABB), mAABB(_aabb) {
 }
 
 inline MtGeomAABB::MtGeomAABB(const MtVector3& _minpos, const MtVector3& _maxpos) : MtGeomConvex(TYPE_AABB), mAABB(_minpos, _maxpos) {

@@ -239,6 +239,16 @@ inline cCamImpTps::cCamImpTps() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 cCamImpTps::getDistance() {
+    f32 distance = mpParamTps->mDistance;
+    if (mpParamTps->mEnableLargeCorrect) {
+        if (mIsLargeCamera) {
+            distance += 150.0f;
+        }
+    }
+    return distance;
+}
+
 inline MtAllocator* cCamExParamTps::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamExParamTps::DTI);
 }

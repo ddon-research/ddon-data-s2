@@ -157,6 +157,10 @@ inline void* rMyRoomActParam::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s16 cMyRoomActParam::getMessage() {
+    return mMessage;
+}
+
 inline void cMyRoomActParam::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cMyRoomActParam::DTI)->memFree(p_addr);
 }

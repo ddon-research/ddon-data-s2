@@ -129,6 +129,7 @@ namespace nCollision {
 namespace nCollision {
     class cMotionSequenceSupport : public ::MtObject
     {
+        friend class nCollision::cGeometryJointGroup;
     public:
         enum RULE
         {
@@ -970,6 +971,10 @@ inline nCollision::cObjectBase::cObjectBase() {
 
 inline u32 nCollision::cCollisionNode::getGeometryNum() const {
     return mGeometryArray.size();
+}
+
+inline void nCollision::cCollisionNodeObject::registCallbackSetup(MT_MFUNC pSetupFunction) {
+    mpCallbackFuncSetup = pSetupFunction;
 }
 
 inline void nCollision::cCollisionNodeObject::setAttribute(u32 attribute) {

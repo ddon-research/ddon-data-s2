@@ -703,12 +703,6 @@ inline void* uGUIQuestList::cListItem::operator new(size_t sz, void* p_addr) {
 inline uGUIQuestList::cListItem::cListItem() : mpInstAnimIconClear(static_cast<cGUIInstAnimation*>(nullptr)), mpObjTexBonus(static_cast<cGUIObjTexture*>(nullptr)), mpObjMsgLvVal(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgLv(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)) {
 }
 
-inline uGUIQuestList::stRecommend::stRecommend() {
-}
-
-inline uGUIQuestList::stCaption::stCaption() {
-}
-
 inline uGUIQuestList::stVariable::stVariable() {
     this->param_charges_size_x = 0;
     this->param_bonus_line_y = 0;
@@ -764,7 +758,95 @@ inline uGUIQuestList::cDetailInfo::cDetailInfo() : uGUIBase::cScrollListInfoBase
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uGUIMap.h"
 #include "uGUIPopDetail01.h"
+#include "uGUISystemMsg.h"
+
+#include <string.h>
+inline void uGUIQuestList::callPointer(u32 prio) {
+    const MtVector2 pos = MtVector2(mPos) + mPointerPos;
+    setPointerPosReq(pos, prio);
+}
+
+inline void uGUIQuestList::decideInfo() {
+    decideMenuBtn();
+}
+
+inline void uGUIQuestList::decideList() {
+    setFlowId(FLOW_INFO_WAIT);
+}
+
+inline void uGUIQuestList::eventAdjustCursor() {
+    switch (mFlowId) {
+    case FLOW_MY_LIST:
+    case FLOW_PARTY_LIST:
+        adjustListCursor();
+        break;
+    case FLOW_DETAIL:
+    case FLOW_REWARD:
+    case FLOW_PROGRESS:
+        adjustInfoCursor();
+        break;
+    }
+}
+
+inline void uGUIQuestList::eventCancel() {
+    switch (mFlowId) {
+    case FLOW_NONE:
+    case FLOW_MY_LIST_WAIT:
+    case FLOW_MY_LIST:
+    case FLOW_PARTY_LIST_WAIT:
+    case FLOW_PARTY_LIST:
+        setFlowId(FLOW_END);
+        break;
+    case FLOW_INFO_WAIT:
+    case FLOW_DETAIL:
+    case FLOW_REWARD:
+    case FLOW_PROGRESS:
+        setFlowId(getSelectListFlowId() + 1);
+        break;
+    case FLOW_PRIO:
+    case FLOW_DESTROY:
+    case FLOW_ORDER:
+        setFlowId(getSelectInfoFlowId());
+        break;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+}
+
+inline void uGUIQuestList::eventCheckOff() {
+    setActiveQuest(false);
+}
+
+inline void uGUIQuestList::eventCheckOn() {
+    setActiveQuest(true);
+}
+
+inline void uGUIQuestList::eventDecide() {
+    switch (mFlowId) {
+    case FLOW_MY_LIST:
+    case FLOW_PARTY_LIST:
+        decideList();
+        break;
+    case FLOW_DETAIL:
+    case FLOW_REWARD:
+    case FLOW_PROGRESS:
+        decideInfo();
+        break;
+    }
+}
+
+inline void uGUIQuestList::eventToggle() {
+    if (mList.mToggle.getValue() == TOGGLE_MY_LIST) {
+        setFlowId(FLOW_MY_LIST_WAIT);
+    } else {
+        setFlowId(FLOW_PARTY_LIST_WAIT);
+    }
+}
+
+inline MT_CTSTR uGUIQuestList::getCmnMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
+}
 
 inline const nQuest::cGUIListData* uGUIQuestList::getIndexData() {
     cListInfo* pInfo = getListInfo();
@@ -785,6 +867,40 @@ inline MT_CTSTR uGUIQuestList::getMsg(u32 index) {
 
 inline u32 uGUIQuestList::getSelectInfoFlowId() {
     return mpTabCtrl != nullptr && mpTabCtrl->getCurrentPos() == TAB_REWARD ? FLOW_REWARD : FLOW_DETAIL;
+}
+
+inline u32 uGUIQuestList::getSelectListFlowId() {
+    return mList.mToggle.mValue == TOGGLE_PARTY_LIST ? FLOW_PARTY_LIST_WAIT : FLOW_MY_LIST_WAIT;
+}
+
+inline s32 uGUIQuestList::getStageNoQuestMap(nQuest::SCHEDULE_ID sdlId) {
+    s32 sStageNo = 200;
+    s32 index = static_cast<sGUIExt*>(sGUI::getInstance())->mMap.getQuestMarkerIndexFromSdlId(sdlId);
+    if (index >= 0 && index < static_cast<s32>(sQuestManagerExt::getInstance()->getQuestMarkerForMap().length())) {
+        sStageNo = sQuestManagerExt::getInstance()->getQuestMarkerForMap()[index]->getStageNo();
+    }
+    return sStageNo;
+}
+
+inline bool uGUIQuestList::isClanClear(const nQuest::cGUIListData* listData) const {
+    return listData->isClanClear();
+}
+
+inline bool uGUIQuestList::isClanMission(const nQuest::cGUIListData* listData) const {
+    return listData->isClanQuest();
+}
+
+inline bool uGUIQuestList::isLoadingInfo() {
+    const nQuest::cGUIListData* pIndexData = getIndexData();
+    if (pIndexData == nullptr) {
+        return false;
+    }
+    sQuestManagerExt::QUEST_RET ret = sQuestManagerExt::getInstance()->getQuestServerParam(pIndexData->getScheduleId());
+    return ret == sQuestManagerExt::RET_NONE || ret == sQuestManagerExt::RET_REQUEST;
+}
+
+inline bool uGUIQuestList::isUpdateAnyList() {
+    return sQuestManagerExt::getInstance()->isUpdateIndexListForOrder();
 }
 
 inline bool uGUIQuestList::isWaitOrderQuest() {
@@ -817,6 +933,172 @@ inline void uGUIQuestList::setInstAddPosY(cGUIInstNull* pInst, f32 add) {
 
 inline void uGUIQuestList::setListCursorPos(uGUIQuestList::cListInfo* pInfo, bool isImmediate) {
     mList.mCursor.setPosTargetY(pInfo->mBottomPos - static_cast<f32>(mList.mListHeight), isImmediate);
+}
+
+inline void uGUIQuestList::setScheduleId(u32 schedule_id, bool isParty) {
+    mRequestScheduleId = nQuest::SCHEDULE_ID(schedule_id);
+    mIsOpenPartyList = isParty;
+}
+
+inline void uGUIQuestList::setupMyListWait() {
+    mList.mToggle.setTxt(getMsg(18));
+    clearList();
+}
+
+inline void uGUIQuestList::setupPartyListHeader(uGUIQuestList::stListHead& head, s32 list_pos, MT_CTSTR msg) {
+    setInstanceVisible(head.mpInstNull, true);
+    cGUIUtility::setPosY(head.mpInstNull, static_cast<f32>(list_pos));
+    setSequenceId(head.mpInstAnim, 1, false);
+    setObjectMessage(head.mpObjMsg, msg, 0, false);
+}
+
+inline void uGUIQuestList::setupPartyListWait() {
+    mList.mToggle.setTxt(getMsg(19));
+    clearList();
+}
+
+inline void uGUIQuestList::setupWindowActive() {
+    switch (mFlowId) {
+    case FLOW_NONE:
+    case FLOW_DESTROY_WAIT:
+    case FLOW_ORDER_WAIT:
+    case FLOW_END:
+        break;
+    case FLOW_DESTROY:
+    case FLOW_ORDER:
+        if (mpSystemMsg != nullptr && !mpSystemMsg->isWindowActive()) {
+            mpSystemMsg->setWindowActive(true);
+        }
+        break;
+    case FLOW_MAP:
+        if (mpMap != nullptr && !mpMap->isWindowActive()) {
+            mpMap->setWindowActive(true);
+        }
+        break;
+    default:
+        setWindowActive(true);
+        break;
+    }
+}
+
+inline void uGUIQuestList::updateDestroyWait() {
+    if (sQuestManagerExt::getInstance()->isFinishedCancelQuest()) {
+        setFlowId(getSelectListFlowId());
+    }
+}
+
+inline void uGUIQuestList::updateInfoReq() {
+    if (!mInfo.mIsInfoReq) {
+        return;
+    }
+    if (!isLoadingInfo()) {
+        setupInfo();
+    }
+}
+
+inline void uGUIQuestList::updateListGuide() {
+    if (mFlowId != FLOW_MY_LIST && mFlowId != FLOW_PARTY_LIST) {
+        return;
+    }
+    mGuideBit = 0;
+    if (mpListCtrl == nullptr || mpListCtrl->getCurrentPos() == 0) {
+        mGuideBit |= (1 << GUIDE_TOGGLE);
+        return;
+    }
+    if (mList.mListCtrl.length() == 0) {
+        return;
+    }
+    mGuideBit |= (1 << GUIDE_DECIDE);
+    cListInfo* pInfo = getListInfo();
+    if (pInfo != nullptr && !pInfo->mIsWaitOrder && mInfo.mMenu[MENU_PRIO].mIsEnable) {
+        if (pInfo->mIsActive) {
+            mGuideBit |= (1 << GUIDE_ACTIVE_OFF);
+        } else {
+            mGuideBit |= (1 << GUIDE_ACTIVE_ON);
+        }
+    }
+}
+
+inline void uGUIQuestList::updateMap() {
+    if (mpMap != nullptr) {
+        if (mpMap->mResult != RESULT_EXIT) {
+            return;
+        }
+        mpMap->kill();
+        mpMap = nullptr;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->setFocusMap(nullptr);
+    setDraw(true);
+    setFlowId(getSelectInfoFlowId());
+}
+
+inline void uGUIQuestList::updateMyListWait() {
+    if (isUpdateAnyList()) {
+        return;
+    }
+    createMyList();
+    setFlowId(FLOW_MY_LIST);
+    if (mIsAutoOpen) {
+        setFlowId(FLOW_INFO_WAIT);
+        mIsAutoOpen = false;
+    }
+}
+
+inline void uGUIQuestList::updateOrderWait() {
+    if (sQuestManagerExt::getInstance()->isFinishedOrderWaitOrder()) {
+        setFlowId(getSelectListFlowId());
+    }
+}
+
+inline void uGUIQuestList::updatePartyListWait() {
+    if (isUpdateAnyList()) {
+        return;
+    }
+    createPartyList();
+    setFlowId(FLOW_PARTY_LIST);
+    if (mIsAutoOpen) {
+        setFlowId(FLOW_INFO_WAIT);
+        mIsAutoOpen = false;
+    }
+}
+
+inline MtAllocator* uGUIQuestList::cListInfo::getAllocator() {
+    
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUIQuestList::cListInfo::DTI);
+}
+
+inline uGUIQuestList::stBonus::stBonus() : mpObjMsgHeader(nullptr), mpObjTexIcon(nullptr) {
+}
+
+inline uGUIQuestList::stBonusItem::stBonusItem() : mpInstNull(nullptr), mpObjMsgTitle(nullptr), mpObjMsgCaption(nullptr), mpObjMsgLimit(nullptr), mpObjPolyLine(nullptr) {
+}
+
+inline uGUIQuestList::stCaption::stCaption() : mpInstAnim(nullptr), mpObjMsgClient(nullptr), mpObjMsg(nullptr), mpObjTexBg(nullptr), mpObjTexBottom(nullptr), mpObjNull(nullptr), mDefaultBgSize(0.0f), mDefaultBottomPos(0.0f) {
+    // unproven
+}
+
+inline uGUIQuestList::stImage::stImage() : mpInstAnim(nullptr), mpObjTex(nullptr) {
+}
+
+inline uGUIQuestList::stListHead::stListHead() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsg(nullptr) {
+}
+
+inline uGUIQuestList::stMenuIcon::stMenuIcon() : mpInstAnim(nullptr), mpObjTex(nullptr), mpObjTexFocus(nullptr), mpObjPolyMouseCollision(nullptr), mpObjNullPointer(nullptr), mIsEnable(false) {
+}
+
+inline uGUIQuestList::stProgress::stProgress() : mpInstAnim(nullptr), mpObjMsg(nullptr), mpObjMsgAdvance(nullptr), mpObjMsgHeader(nullptr), mpObjTexIcon(nullptr), mpObjNull(nullptr) {
+}
+
+inline uGUIQuestList::stRecommend::stRecommend() : mpInstAnim(nullptr), mpObjMsg(nullptr), mpObjMsgLv(nullptr), mpObjMsgLvVal(nullptr) {
+    // unproven
+}
+
+inline uGUIQuestList::stReward::stReward() : mpObjMsgAreaName(nullptr), mpObjMsgAreaPt(nullptr), mpObjMsgAreaPtVal(nullptr), mpObjMsgXP(nullptr), mpObjMsgXPVal(nullptr), mpObjMsgGold(nullptr), mpObjMsgGoldVal(nullptr), mpObjMsgRim(nullptr), mpObjMsgRimVal(nullptr), mpObjMsgSelectReward(nullptr), mpObjMsgRandomReward(nullptr), mpObjMsgHeader(nullptr), mpObjTexIcon(nullptr), mItemNum(0u), mpObjMsgClanPtLabel(nullptr), mpObjMsgClanPt(nullptr), mpObjMsgClanPtVal(nullptr), mpObjTexIconClanClearNum(nullptr), mpObjMsgClanClearNum(nullptr), mpObjMsgClanClearHeader(nullptr) {
+    memset(&mpInstAnimSelectBox[0], 0, sizeof(mpInstAnimSelectBox));
+}
+
+inline uGUIQuestList::stRewardItem::stRewardItem() : mpInstNull(nullptr) {
 }
 
 inline MtAllocator* uGUIQuestList::getAllocator() {

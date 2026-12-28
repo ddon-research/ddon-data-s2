@@ -19,13 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nPhysics::Constraint::Hinge::CalculateAxisAndError(nPhysics::CONSTRAINT& constraint, const nPhysics::RIGID_BODY_DATA& rigid_body1, const nPhysics::RIGID_BODY_DATA& rigid_body2, MtFloat4A& output_angle_error, MtFloat4A& output_velocity_error) {
-    DDON_STUB("nPhysics::Constraint::Hinge::CalculateAxisAndError")
-    /* stub */
-}
+inline nPhysics::Constraint::Hinge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nPhysics::Constraint::Hinge::getDTI() const {
-    return nPhysics::Constraint::Hinge::DTI;
+nPhysics::Constraint::Hinge::MyDTI nPhysics::Constraint::Hinge::DTI("nPhysics::Constraint::Hinge", &::nPhysics::Constraint::BallJoint::DTI, 120ul, 0u, 0u);
+
+MtObject* nPhysics::Constraint::Hinge::MyDTI::newInstance() const {
+    return new (16u) nPhysics::Constraint::Hinge;
 }
 
 nPhysics::Constraint::Hinge::~Hinge() {
@@ -51,12 +50,24 @@ u32 nPhysics::Constraint::Hinge::getStatus() const {
     return static_cast<const ::nPhysics::Constraint::BallJoint*>(this)->::nPhysics::Constraint::BallJoint::getStatus();
 }
 
-inline nPhysics::Constraint::Hinge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+__attribute__((weak)) void nPhysics::Constraint::Hinge::CalculateAxisAndError(nPhysics::CONSTRAINT& constraint, const nPhysics::RIGID_BODY_DATA& rigid_body1, const nPhysics::RIGID_BODY_DATA& rigid_body2, MtFloat4A& output_angle_error, MtFloat4A& output_velocity_error) {
+    DDON_STUB("nPhysics::Constraint::Hinge::CalculateAxisAndError")
+    /* stub */
+}
 
-nPhysics::Constraint::Hinge::MyDTI nPhysics::Constraint::Hinge::DTI("nPhysics::Constraint::Hinge", &::nPhysics::Constraint::BallJoint::DTI, 120ul, 0u, 0u);
+const MtDTI& nPhysics::Constraint::Hinge::getDTI() const {
+    return nPhysics::Constraint::Hinge::DTI;
+}
 
-__attribute__((weak)) MtObject* nPhysics::Constraint::Hinge::MyDTI::newInstance() const {
-    DDON_STUB("nPhysics::Constraint::Hinge::MyDTI::newInstance")
-    return nullptr;
+inline nPhysics::Constraint::Hinge::Hinge() : nPhysics::Constraint::BallJoint(nPhysics::CONSTRAINT::TYPE_HINGE) {
+    mHingeInstance = CreateConstraintInstance();
+    if (mHingeInstance == nullptr) {
+        setError();
+    }
+}
+
+inline void* nPhysics::Constraint::Hinge::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::nPhysics::Constraint::Hinge::DTI.::MtDTI::getID());
 }
 

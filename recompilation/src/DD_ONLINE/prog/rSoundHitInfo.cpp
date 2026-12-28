@@ -16,99 +16,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundHitInfo::getDTI() const {
-    return rSoundHitInfo::DTI;
-}
-
-rSoundHitInfo::~rSoundHitInfo() {
-    unsigned int i3 = 0;
-    if (mArrayDataNum != 0) {
-        do {
-            mpArrayData[i3].~cSoundHitInfo();
-            i3 += 1u;
-        } while (i3 < mArrayDataNum);
-    }
-    MtMemoryAllocator::getAllocator(rSoundHitInfo::DTI)->memFree(static_cast<void*>(mpArrayData));
-    mpArrayData = nullptr;
-    mArrayDataNum = 0;
-}
-
-bool rSoundHitInfo::load(MtStream& in) {
-    MtDataReader r(in, 4096u);
-    u32 magic = r.readU32();
-    mVersion = r.readU32();
-    if (magic != NativeFileMagic || mVersion != NativeVersion) {
-        return false;
-    }
-    u32 nArrayNum = r.readU32();
-    void* pArrayData = nullptr;
-    if (nArrayNum != 0) {
-        pArrayData = MtMemoryAllocator::getAllocator(rSoundHitInfo::DTI)->memAlloc(sizeof(cSoundHitInfo) * nArrayNum, 16u);
-        for (u32 i = 0; i < nArrayNum; i++) {
-            cSoundHitInfo* pData = new (&static_cast<cSoundHitInfo*>(pArrayData)[i]) cSoundHitInfo();
-            pData->load(r);
-        }
-    }
-    mpArrayData = static_cast<cSoundHitInfo*>(pArrayData);
-    mArrayDataNum = nArrayNum;
-    return true;
-}
-
-bool rSoundHitInfo::save(MtStream& out) {
-    MtDataWriter w(out, 4096u, 4096u);
-    (&w)->writeS32(4802643);
-    (&w)->writeU32(5u);
-    (&w)->writeU32(mArrayDataNum);
-    u32 i = 0;
-    if (mArrayDataNum != 0) {
-        do {
-            mpArrayData[i].save(w);
-            i += 1u;
-        } while (i < mArrayDataNum);
-    }
-    return true;
-}
-
-MT_CTSTR rSoundHitInfo::getExt() const {
-    return "shi";
-}
-
-rSoundHitInfo::cSoundHitInfo* rSoundHitInfo::getHitInfo(u32 AttackType, u32 AttackLevel, u32 AttackReaction, bool isThrust) {
-    u32 base = 26;
-    if (AttackType == 3) {
-        base = AttackReaction == 0 ? 25 : 24;
-    } else if (AttackReaction == 0 || AttackReaction == 1) {
-        if (AttackType == 0) {
-            base = isThrust ? 6 : 2;
-        } else if (AttackType == 1) {
-            base = isThrust ? 14 : 10;
-        } else if (AttackType == 2) {
-            base = 20;
-        }
-        if (AttackReaction == 0) {
-            base += 3;
-        } else {
-            base += AttackLevel < 5 ? AttackLevel : 0;
-        }
-    } else if (AttackReaction == 2) {
-        base = AttackType == 2 ? 19 : 1;
-    } else if (AttackReaction == 4) {
-        base = 0;
-    } else if (AttackReaction == 3) {
-        base = AttackType == 2 ? 18 : 0;
-    }
-    if (base < mArrayDataNum) {
-        return &mpArrayData[base];
-    }
-    return nullptr;
-}
-
-MtObject* rSoundHitInfo::MyDTI::newInstance() const {
-    return new (16u) rSoundHitInfo;
-}
-
-const MtDTI& rSoundHitInfo::cSoundHitInfo::getDTI() const {
-    return rSoundHitInfo::cSoundHitInfo::DTI;
+MtObject* rSoundHitInfo::cSoundHitInfo::MyDTI::newInstance() const {
+    return new (16u) rSoundHitInfo::cSoundHitInfo;
 }
 
 rSoundHitInfo::cSoundHitInfo::~cSoundHitInfo() {
@@ -183,8 +92,99 @@ bool rSoundHitInfo::cSoundHitInfo::save(MtDataWriter& out) {
     return true;
 }
 
-MtObject* rSoundHitInfo::cSoundHitInfo::MyDTI::newInstance() const {
-    return new (16u) rSoundHitInfo::cSoundHitInfo;
+MtObject* rSoundHitInfo::MyDTI::newInstance() const {
+    return new (16u) rSoundHitInfo;
+}
+
+rSoundHitInfo::~rSoundHitInfo() {
+    unsigned int i3 = 0;
+    if (mArrayDataNum != 0) {
+        do {
+            mpArrayData[i3].~cSoundHitInfo();
+            i3 += 1u;
+        } while (i3 < mArrayDataNum);
+    }
+    MtMemoryAllocator::getAllocator(rSoundHitInfo::DTI)->memFree(static_cast<void*>(mpArrayData));
+    mpArrayData = nullptr;
+    mArrayDataNum = 0;
+}
+
+bool rSoundHitInfo::load(MtStream& in) {
+    MtDataReader r(in, 4096u);
+    u32 magic = r.readU32();
+    mVersion = r.readU32();
+    if (magic != NativeFileMagic || mVersion != NativeVersion) {
+        return false;
+    }
+    u32 nArrayNum = r.readU32();
+    void* pArrayData = nullptr;
+    if (nArrayNum != 0) {
+        pArrayData = MtMemoryAllocator::getAllocator(rSoundHitInfo::DTI)->memAlloc(sizeof(cSoundHitInfo) * nArrayNum, 16u);
+        for (u32 i = 0; i < nArrayNum; i++) {
+            cSoundHitInfo* pData = new (&static_cast<cSoundHitInfo*>(pArrayData)[i]) cSoundHitInfo();
+            pData->load(r);
+        }
+    }
+    mpArrayData = static_cast<cSoundHitInfo*>(pArrayData);
+    mArrayDataNum = nArrayNum;
+    return true;
+}
+
+bool rSoundHitInfo::save(MtStream& out) {
+    MtDataWriter w(out, 4096u, 4096u);
+    (&w)->writeS32(4802643);
+    (&w)->writeU32(5u);
+    (&w)->writeU32(mArrayDataNum);
+    u32 i = 0;
+    if (mArrayDataNum != 0) {
+        do {
+            mpArrayData[i].save(w);
+            i += 1u;
+        } while (i < mArrayDataNum);
+    }
+    return true;
+}
+
+rSoundHitInfo::cSoundHitInfo* rSoundHitInfo::getHitInfo(u32 AttackType, u32 AttackLevel, u32 AttackReaction, bool isThrust) {
+    u32 base = 26;
+    if (AttackType == 3) {
+        base = AttackReaction == 0 ? 25 : 24;
+    } else if (AttackReaction == 0 || AttackReaction == 1) {
+        if (AttackType == 0) {
+            base = isThrust ? 6 : 2;
+        } else if (AttackType == 1) {
+            base = isThrust ? 14 : 10;
+        } else if (AttackType == 2) {
+            base = 20;
+        }
+        if (AttackReaction == 0) {
+            base += 3;
+        } else {
+            base += AttackLevel < 5 ? AttackLevel : 0;
+        }
+    } else if (AttackReaction == 2) {
+        base = AttackType == 2 ? 19 : 1;
+    } else if (AttackReaction == 4) {
+        base = 0;
+    } else if (AttackReaction == 3) {
+        base = AttackType == 2 ? 18 : 0;
+    }
+    if (base < mArrayDataNum) {
+        return &mpArrayData[base];
+    }
+    return nullptr;
+}
+
+const MtDTI& rSoundHitInfo::cSoundHitInfo::getDTI() const {
+    return rSoundHitInfo::cSoundHitInfo::DTI;
+}
+
+const MtDTI& rSoundHitInfo::getDTI() const {
+    return rSoundHitInfo::DTI;
+}
+
+MT_CTSTR rSoundHitInfo::getExt() const {
+    return "shi";
 }
 
 inline rSoundHitInfo::cSoundHitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -505,6 +505,47 @@ inline void uGUIMissionResult::hideDetail() {
     }
 }
 
+inline void uGUIMissionResult::unFocusRewardIcon() {
+    for (u32 i = 0; i < ITEMDISP_MAX; ++i) {
+        mRewardIcon[i].setFocus(false);
+        mRewardDestIcon[i].setFocus(false);
+    }
+}
+
+inline void uGUIMissionResult::updateScoreTabCursor() {
+    if (mpVLCmnCtrl == nullptr) {
+        return;
+    }
+    if (mpVLCmnCtrl->getCurrentPos() == SCORE_VLID_LIST) {
+        if (mpInstNullList != nullptr) {
+            setPointerPosReq(MtVector2(mpInstNullList->getMatrix().pos().x, mpInstNullList->getMatrix().pos().y));
+        }
+    }
+    mBtnFinish.setFocus(mpVLCmnCtrl->getCurrentPos() == SCORE_VLID_FINISH);
+}
+
+inline MtAllocator* uGUIMissionResult::cChargeEffectInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIMissionResult::cChargeEffectInfo::DTI);
+}
+
+inline MtAllocator* uGUIMissionResult::cItemList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline MtAllocator* uGUIMissionResult::cPointList::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+__attribute__((used)) inline uGUIMissionResult::cPointList::~cPointList() {
+    // unproven
+}
+
+inline uGUIMissionResult::stResultScore::stResultScore() : mpInst(nullptr), mpObjMsgNameLabel(nullptr), mpObjMsgPointLabel(nullptr), mpObjMsgUnitLabel(nullptr) {
+}
+
 inline MtAllocator* uGUIMissionResult::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIMissionResult::DTI);
 }

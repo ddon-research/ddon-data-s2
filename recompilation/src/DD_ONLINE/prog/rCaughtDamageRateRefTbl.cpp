@@ -11,24 +11,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCaughtDamageRateReference::getDTI() const {
-    return cCaughtDamageRateReference::DTI;
+inline cCaughtDamageRateReference::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cCaughtDamageRateReference::MyDTI cCaughtDamageRateReference::DTI("cCaughtDamageRateReference", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rCaughtDamageRateRefTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCaughtDamageRateRefTbl::MyDTI rCaughtDamageRateRefTbl::DTI("rCaughtDamageRateRefTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cCaughtDamageRateReference::MyDTI::newInstance() const {
+    return new (16u) cCaughtDamageRateReference;
 }
 
 void cCaughtDamageRateReference::createProperty(MtPropertyList& proplist) {
     proplist << MtProperty(static_cast<MtObject*>(this), "mReferenceIndex", &mReferenceIndex, 0u, 0u);
 }
 
-inline cCaughtDamageRateReference::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cCaughtDamageRateReference::MyDTI cCaughtDamageRateReference::DTI("cCaughtDamageRateReference", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cCaughtDamageRateReference::MyDTI::newInstance() const {
-    return new (16u) cCaughtDamageRateReference;
-}
-
-const MtDTI& rCaughtDamageRateRefTbl::getDTI() const {
-    return rCaughtDamageRateRefTbl::DTI;
+MtObject* rCaughtDamageRateRefTbl::MyDTI::newInstance() const {
+    return new (16u) rCaughtDamageRateRefTbl;
 }
 
 bool rCaughtDamageRateRefTbl::loadData(MtDataReader& in, cCaughtDamageRateReference* pData) {
@@ -40,20 +40,20 @@ bool rCaughtDamageRateRefTbl::loadData(MtDataReader& in, cCaughtDamageRateRefere
     }
 }
 
+const MtDTI& cCaughtDamageRateReference::getDTI() const {
+    return cCaughtDamageRateReference::DTI;
+}
+
+const MtDTI& rCaughtDamageRateRefTbl::getDTI() const {
+    return rCaughtDamageRateRefTbl::DTI;
+}
+
 MT_CTSTR rCaughtDamageRateRefTbl::getExt() const {
     return "cdrr";
 }
 
 u32 rCaughtDamageRateRefTbl::getDataVersion() const {
     return 1;
-}
-
-inline rCaughtDamageRateRefTbl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCaughtDamageRateRefTbl::MyDTI rCaughtDamageRateRefTbl::DTI("rCaughtDamageRateRefTbl", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCaughtDamageRateRefTbl::MyDTI::newInstance() const {
-    return new (16u) rCaughtDamageRateRefTbl;
 }
 
 template cCaughtDamageRateReference* rTbl2<cCaughtDamageRateReference>::getData(unsigned int);

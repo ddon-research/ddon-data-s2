@@ -93,9 +93,11 @@ class cHumanActCatchBase;
 class cHumanActCatchLadder;
 class cHumanActCaughtBase;
 class cHumanActChangeBattleModeAir;
+class cHumanActCliffHang;
 class cHumanActClimbLadder;
 class cHumanActClutched;
 class cHumanActCommonLand;
+class cHumanActCustomSkillChange;
 class cHumanActDashJump;
 class cHumanActDashStop;
 class cHumanActDashTurn;
@@ -132,6 +134,7 @@ class cHumanActFreezeRecovery;
 class cHumanActGetOffLadder;
 class cHumanActGetOffLadderSummit;
 class cHumanActGraspedLoop;
+class cHumanActHomingAutoRun;
 class cHumanActHugeble;
 class cHumanActHumitodomari;
 class cHumanActInjuredLoop;
@@ -188,6 +191,7 @@ class cHumanActVerticalJump;
 class cHumanActWakeUp;
 class cHumanActWalk;
 class cHumanActWallClimb;
+class cHumanActWallClimbBase;
 class cHumanActWallClimbDetach;
 class cHumanActWallClimbFastMove;
 class cHumanActWallClimbShrink;
@@ -220,6 +224,7 @@ class cJob02Custom14_Stop;
 class cJob02Custom14_UpperCut;
 class cJob02Custom14_ZentyuLandFnish;
 class cJob02Custom14_ZentyuLoop;
+class cJob02Evasion00;
 class cJob02WallJump;
 class cJob02WallJumpPre;
 class cJob03ArrowChange;
@@ -228,6 +233,7 @@ class cJob03ClimbBase;
 class cJob04AttackAirLEnd;
 class cJob04AttackAirS;
 class cJob04AttackLEnd;
+class cJob04AttackS;
 class cJob04Custom03Shot;
 class cJob04Custom04Shot;
 class cJob04Custom10Shot;
@@ -300,6 +306,7 @@ class cJob07Endure;
 class cJob07NormalBase;
 class cJob08Custom12;
 class cJob09AttackLClimbBase;
+class cJob09Custom03Attack;
 class cJob09Custom08Finish;
 class cJob09ReleaseAlchemy;
 class cJob10AirAttackS;
@@ -317,17 +324,23 @@ class cJob10ExecuteBoost;
 class cJob5ElementAttackAir;
 class cJumpParam;
 class cJumpParamCtrl;
+class cOcdBadErosionLvMAX;
 class cOcdDamageInfo;
 class cOcdEnchant;
 class cOcdInfo;
+class cOcdStoneHuman;
 class cPlActWpnBow;
 class cPlActWpnBowBase;
+class cPlDeadFlow;
 class cQuestTask;
 class cShlConditionInfo;
 class cShlNotifyInfo;
 class cStaminaCtrl;
 class cStaminaDecList;
 class cStateActCliff;
+class cStateActDead;
+class cStateActEnemyClimb;
+class cStateJob05Provoke;
 class cStateLiveInjured;
 class cStateLiveLost;
 class cStateMagicChant;
@@ -337,6 +350,7 @@ class cpBakeJointHuman;
 class cpChantCommand;
 class cpCharacterEdit;
 class cpChargeCtrl;
+class cpDDMrlMgr;
 class cpHmHeadCtrl;
 class cpHpDamageCtrl;
 class cpHumanWarpCtrl;
@@ -355,7 +369,9 @@ class cpJob10;
 class cpJobBase;
 class cpKeyCommand;
 class cpMotionFilter;
+class cpPawnThink;
 class cpShlSelectorJob10Cs08;
+class cpSlave;
 class cpTransparencyCtrl;
 namespace nHumanBow { struct stNetData; }
 namespace nKeyCommand { struct stGenericParam; }
@@ -371,12 +387,15 @@ class rMotionParam;
 class rObjCollision;
 class rSoundRequest;
 class rStaminaDecTbl;
+class sControlManager;
 class sGame;
+class uAimCheck;
 class uCnsBowUpper;
 class uCnsTurnUpper;
 class uDDOModel;
 class uGUIGaugeNpc;
 class uGUIGaugeSkill;
+class uGUIPhoto;
 class uJobEquip;
 class uModel;
 class uShlBase;
@@ -435,9 +454,11 @@ class uHuman : public uCharacter
     friend class cHumanActCatchLadder;
     friend class cHumanActCaughtBase;
     friend class cHumanActChangeBattleModeAir;
+    friend class cHumanActCliffHang;
     friend class cHumanActClimbLadder;
     friend class cHumanActClutched;
     friend class cHumanActCommonLand;
+    friend class cHumanActCustomSkillChange;
     friend class cHumanActDashJump;
     friend class cHumanActDashStop;
     friend class cHumanActDashTurn;
@@ -474,6 +495,7 @@ class uHuman : public uCharacter
     friend class cHumanActGetOffLadder;
     friend class cHumanActGetOffLadderSummit;
     friend class cHumanActGraspedLoop;
+    friend class cHumanActHomingAutoRun;
     friend class cHumanActHugeble;
     friend class cHumanActHumitodomari;
     friend class cHumanActInjuredLoop;
@@ -530,6 +552,7 @@ class uHuman : public uCharacter
     friend class cHumanActWakeUp;
     friend class cHumanActWalk;
     friend class cHumanActWallClimb;
+    friend class cHumanActWallClimbBase;
     friend class cHumanActWallClimbDetach;
     friend class cHumanActWallClimbFastMove;
     friend class cHumanActWallClimbShrink;
@@ -562,6 +585,7 @@ class uHuman : public uCharacter
     friend class cJob02Custom14_UpperCut;
     friend class cJob02Custom14_ZentyuLandFnish;
     friend class cJob02Custom14_ZentyuLoop;
+    friend class cJob02Evasion00;
     friend class cJob02WallJump;
     friend class cJob02WallJumpPre;
     friend class cJob03ArrowChange;
@@ -570,6 +594,7 @@ class uHuman : public uCharacter
     friend class cJob04AttackAirLEnd;
     friend class cJob04AttackAirS;
     friend class cJob04AttackLEnd;
+    friend class cJob04AttackS;
     friend class cJob04Custom03Shot;
     friend class cJob04Custom04Shot;
     friend class cJob04Custom10Shot;
@@ -642,6 +667,7 @@ class uHuman : public uCharacter
     friend class cJob07NormalBase;
     friend class cJob08Custom12;
     friend class cJob09AttackLClimbBase;
+    friend class cJob09Custom03Attack;
     friend class cJob09Custom08Finish;
     friend class cJob09ReleaseAlchemy;
     friend class cJob10AirAttackS;
@@ -658,16 +684,24 @@ class uHuman : public uCharacter
     friend class cJob10ExecuteBoost;
     friend class cJob5ElementAttackAir;
     friend class cJumpParamCtrl;
+    friend class cOcdBadErosionLvMAX;
     friend class cOcdEnchant;
+    friend class cOcdStoneHuman;
     friend class cPlActWpnBow;
     friend class cPlActWpnBowBase;
+    friend class cPlDeadFlow;
     friend class cQuestTask;
     friend class cStateActCliff;
+    friend class cStateActDead;
+    friend class cStateActEnemyClimb;
+    friend class cStateJob05Provoke;
     friend class cStateLiveInjured;
     friend class cStateLiveLost;
     friend class cStateMagicChant;
     friend class cStateMagicShot;
+    friend class cpBakeJointHuman;
     friend class cpChargeCtrl;
+    friend class cpDDMrlMgr;
     friend class cpHpDamageCtrl;
     friend class cpInput;
     friend class cpItemThrow;
@@ -678,11 +712,16 @@ class uHuman : public uCharacter
     friend class cpJob09;
     friend class cpJobBase;
     friend class cpKeyCommand;
+    friend class cpPawnThink;
     friend class cpShlSelectorJob10Cs08;
+    friend class cpSlave;
     friend class cpTransparencyCtrl;
+    friend class sControlManager;
     friend class sGame;
+    friend class uAimCheck;
     friend class uGUIGaugeNpc;
     friend class uGUIGaugeSkill;
+    friend class uGUIPhoto;
     friend class uShlBase;
     friend class uWeapon;
 public:
@@ -2316,6 +2355,10 @@ inline void uHuman::addZoneState(nHuman::HUMAN_ZONE_STATE state) {
     mZoneState |= state;
 }
 
+inline void uHuman::callVanishEffect(nHuman::VANISH_EFFECT effectType) {
+    if (effectType == nHuman::VANISH_EFFECT_SIMPLE) { requestVanishEffect(false); }
+}
+
 inline bool uHuman::cheackActiveCircleBit(u32 type) {
     return mActiveCircleCount[type] != 0;
 }
@@ -2357,6 +2400,39 @@ inline bool uHuman::checkClimbEndure() {
     return false;
 }
 
+inline void uHuman::checkEnableTransUkemi() {
+    if (mIsActivedUkemi) {
+        if (getActionRequestPtr()) { getActionRequestPtr()->reqLandActionNoSend(false); }
+        if (!(mObjStatus & 2)) { mIsActivedUkemi = false; }
+    }
+    if (mUkemiInfo.mIsActive) {
+        u32 actNo = getActMgrPtr()->getActionNo();
+        if (actNo != nHuman::ACT_BLOW && actNo != nHuman::ACT_BLOW_AIR) {
+            mUkemiInfo.mIsActive = false;
+        }
+        if (mUkemiInfo.mIsActive) {
+            if (mUkemiInfo.mTimer <= 0.0f) {
+                getActionRequestPtr()->setLandAction(nHuman::ACT_BLOW_LANDING);
+                mUkemiInfo.mIsActive = false;
+            }
+            mUkemiInfo.mTimer -= mDeltaTime;
+        }
+    }
+}
+
+inline bool uHuman::checkZoneState(nHuman::HUMAN_ZONE_STATE state) {
+    return (this->mZoneState & state) != 0;
+}
+
+inline void uHuman::clearTurnUpperInfo() {
+    // unproven
+    mCnsTurnUpper.resetRotInfo();
+}
+
+inline void uHuman::eraceSpecialEquipArray(uDDOModel* pMod) {
+    mSpecialEquipArray.erase(pMod);
+}
+
 inline u32 uHuman::getActionLoopNum() const {
     return mActionLoopNum;
 }
@@ -2365,8 +2441,20 @@ inline MtAllocator* uHuman::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uHuman::DTI);
 }
 
+inline uModel::Motion* uHuman::getBlendMotion() {
+    return this->mBlendMotionCtrl.getBlendMotion(*this);
+}
+
+inline bool uHuman::getBlendMotionParam(u32& motNo, u32& attr, f32& frame, f32& speed) {
+    return this->mBlendMotionCtrl.getMotionParam(*this, motNo, attr, frame, speed);
+}
+
 inline MtVector3 uHuman::getCameraExPos() const {
     return mCameraExPos;
+}
+
+inline f32 uHuman::getCheckCheatInvTime() const {
+    return mCheckCheatInvTime;
 }
 
 inline f32 uHuman::getCircleShiftTimer() {
@@ -2378,8 +2466,16 @@ inline u32 uHuman::getClimbEnemyUId() const {
     return mClimbEnemyUId;
 }
 
+inline u16 uHuman::getClimbGeomIndex() const {
+    return mClimbGeomIndex;
+}
+
 inline const MtVector3& uHuman::getClimbJointOffset() const {
     return mClimbJointOffset;
+}
+
+inline u16 uHuman::getClimbNodeIndex() const {
+    return mClimbNodeIndex;
 }
 
 inline nHuman::HM_SKILL_LV uHuman::getCustomSkillLv(const nHuman::CUSTOM_SKILL_ENUM id) const {
@@ -2410,6 +2506,14 @@ inline nHuman::CUSTOM_SKILL_ENUM uHuman::getCustomSkillPalletR(nHuman::CUSTOM_SK
     return nHuman::CUSTOM_SKILL_ID_NONE;
 }
 
+inline uJobEquip* uHuman::getEnchantEquipArray(u32 index) {
+    return mEnchantEquipArray.at(index);
+}
+
+inline u32 uHuman::getEnchantEquipArrayLength() {
+    return mEnchantEquipArray.length();
+}
+
 inline uHuman::cEnemyClimbInfo* uHuman::getEnemyClimbInfo() {
     // unproven
     return &this->mEnemyClimbInfo;
@@ -2425,6 +2529,14 @@ inline u16 uHuman::getEquipID(nCharacterData::EQUIP_SLOT_TYPE category, nCharact
     }
     u16 equipID = cContextInterface::getEquipData(static_cast<const cContextInstHm*>(pCtrl->getContextInst()), category, type);
     return equipID;
+}
+
+inline uShlBase* uHuman::getFrightBoard() const {
+    return mpFrightBoard;
+}
+
+inline const cpHumanWarpCtrl* uHuman::getHumanWarpCtrl() {
+    return mpHumanWarpCtrl;
 }
 
 inline bool uHuman::getIsOmTiming() {
@@ -2453,11 +2565,19 @@ inline cGeneralPointPtr uHuman::getMagicTarget() {
     return mMagicTarget;
 }
 
+inline f32 uHuman::getNeedErosionRespawnTime() {
+    return mNeedErosionRespawnTimer;
+}
+
 inline nHuman::HM_SKILL_LV uHuman::getNormalSkillLv(const nHuman::GROW_NORMAL_SKILL_ENUM id) const {
     if (this->mpContextPlayerInfo != nullptr) {
         return this->mpContextPlayerInfo->getNormalSkillLv(id);
     }
     return nHuman::HM_SKILL_LV_NONE;
+}
+
+inline uDDOModel* uHuman::getSpecialEquipArray(u32 index) {
+    return mSpecialEquipArray.at(index);
 }
 
 inline cStaminaCtrl& uHuman::getStaminaCtrl() {
@@ -2468,6 +2588,22 @@ inline u16 uHuman::getSubWepElementType() {
     cContextInterface& context = this->mContextInterface;
     cEquipData& equipData = context.getContextEquip();
     return equipData.getSubWepElement();
+}
+
+inline bool uHuman::getTankerIsTargetedByEnemy() {
+    return mTankerTargetedByEnemy;
+}
+
+inline bool uHuman::getTankerIsTargetedByEnemyOld() {
+    return mTankerTargetedByEnemyOld;
+}
+
+inline void uHuman::initBaphometWarp() {
+    mBaphometWarpRno = 0;
+    mBaphometWarpTime = 0.0f;
+    mBaphometWarpPos = MtVector3::Zero;
+    mBaphometWarpAng = 0.0f;
+    mFlgBaphmetWarpComeBack = false;
 }
 
 inline bool uHuman::isActDrawingSword() const {
@@ -2481,6 +2617,10 @@ inline bool uHuman::isActiveBitEffect(u32 i) {
     return false;
 }
 
+inline bool uHuman::isBlendMotionEnd() const {
+    return this->mBlendMotionCtrl.isMotionEnd();
+}
+
 inline bool uHuman::isBowAim() const {
     return mIsBowAim;
 }
@@ -2489,8 +2629,24 @@ inline bool uHuman::isBowAimUpWait() const {
     return mIsBowAimUpWait;
 }
 
+inline bool uHuman::isCanNowDash() {
+    return mIsCanDash;
+}
+
+inline bool uHuman::isCanRun() {
+    return mIsCanRunOld;
+}
+
 inline bool uHuman::isCanShlConst() const {
     return mIsCanShlConst;
+}
+
+inline bool uHuman::isDamage() const {
+    return mIsDamage;
+}
+
+inline bool uHuman::isDispAimSight() {
+    return mIsDispAimSight;
 }
 
 inline bool uHuman::isHittingShortCharge() {
@@ -2512,12 +2668,52 @@ inline bool uHuman::isNowJobCompEnable() const {
     return mJobCompArray[index] != nullptr;
 }
 
+inline bool uHuman::isOilPond() {
+    return mIsOilPond;
+}
+
+inline bool uHuman::isOldCustomWork(u16 work) {
+    return (mOldCustomWork & work) != 0;
+}
+
+inline bool uHuman::isPawnCanShot() const {
+    return this->mIsPawnCanShot;
+}
+
+inline bool uHuman::isPhotoModeDisable() const {
+    return mIsPhotoModeDisable;
+}
+
 inline bool uHuman::isReceiveErosionRescue() const {
     return mIsReceiveErosionRescue;
 }
 
+inline bool uHuman::isRecevedDamage() {
+    return this->mIsRecevedDamage;
+}
+
+inline bool uHuman::isRescuing() {
+    return mIsRescuing;
+}
+
+inline bool uHuman::isSafeZoneOld() const {
+    return mIsSafeZoneOld;
+}
+
+inline bool uHuman::isSlipSlope() const {
+    return mIsSlipSlope;
+}
+
+inline bool uHuman::isTiring() {
+    return mIsTiring;
+}
+
 inline bool uHuman::isTouchActStop() const {
     return this->mIsTouchActStop;
+}
+
+inline bool uHuman::isUseLockOn() {
+    return mIsUseLockOn;
 }
 
 inline bool uHuman::isUseMoveRateInWate() {
@@ -2526,6 +2722,10 @@ inline bool uHuman::isUseMoveRateInWate() {
 
 inline bool uHuman::isUseStaminaItem() const {
     return mIsUseStaminaItem;
+}
+
+inline void uHuman::offCanShlConst() {
+    mIsCanShlConst = false;
 }
 
 inline void* uHuman::operator new(size_t sz, u32 align) {
@@ -2560,6 +2760,26 @@ inline void uHuman::setCameraExPos(const MtVector3& pos) {
     mCameraExPos = pos;
 }
 
+inline void uHuman::setCheckCheatInvTime(f32 NewValue) {
+    mCheckCheatInvTime = NewValue;
+}
+
+inline void uHuman::setCliffDisableTimer(f32 time) {
+    mCliffDisableTimer = time;
+}
+
+inline void uHuman::setDamageProtectPercent(f32 per) {
+    mDamageProtectPercent = per;
+}
+
+inline void uHuman::setDashTurnDir(const MtVector3& dir) {
+    mDashTurnDir = dir;
+}
+
+inline void uHuman::setEnemyClimbJoltType(uHuman::CLIMB_JOLT_TYPE type) {
+    mClimbJoltType = type;
+}
+
 inline void uHuman::setErosionIsRescuing(bool flg) {
     mIsErosionRescuing = flg;
 }
@@ -2576,6 +2796,18 @@ inline void uHuman::setIsAgainDash(bool flag) {
     mIsAgainDash = flag;
 }
 
+inline void uHuman::setIsBeforeAttackHit(bool flg) {
+    mIsBeforeAttackHit = flg;
+}
+
+inline void uHuman::setIsBowAim(bool flg) {
+    mIsBowAim = flg;
+}
+
+inline void uHuman::setIsCanDash(bool flag) {
+    mIsCanDash = flag;
+}
+
 inline void uHuman::setIsCanNextCustmSkillLevel(bool flg) {
     mCanNextCustmSkillLevel = flg;
 }
@@ -2590,6 +2822,18 @@ inline void uHuman::setIsCliffCheckAct(bool flg) {
 
 inline void uHuman::setIsCliffCheckNoMove(bool flg) {
     mIsCliffCheckNoMove = flg;
+}
+
+inline void uHuman::setIsCliffClimb(bool flg) {
+    mIsCliffClimb = flg;
+}
+
+inline void uHuman::setIsDispAimSight(bool flg) {
+    mIsDispAimSight = flg;
+}
+
+inline void uHuman::setIsDispErosionIcon(bool flag) {
+    mIsDispErosionIcon = flag;
 }
 
 inline void uHuman::setIsForceEndTraceAutoRun(bool flg) {
@@ -2640,6 +2884,10 @@ inline void uHuman::setLimitedActInfo(s32 actID, bool isLimited) {
     mLimitActCtrl.setLimitedActInfo(actID, isLimited);
 }
 
+inline void uHuman::setMagicShotting(bool flg) {
+    mIsMagicShotting = flg;
+}
+
 inline void uHuman::setMagicTarget(cGeneralPointPtr tgt) {
     mMagicTarget = tgt;
 }
@@ -2652,8 +2900,32 @@ inline void uHuman::setStopStaminaRecoverFlg(bool flg) {
     mStopStaminaRecoverFlg = flg;
 }
 
+inline void uHuman::setTakeHealHPSpa(bool take) {
+    if (!mIsTakeHealHPSpaOld) {
+        mSpaHealInterval = 30.0f;
+    }
+    mIsTakeHealHPSpa = take;
+}
+
+inline void uHuman::setTakeSpa(bool take) {
+    mIsTakeSpa = take;
+}
+
+inline void uHuman::setTurnUpperEnable(const bool enable) {
+    // unproven
+    mCnsTurnUpper.setEnable(enable);
+}
+
+inline void uHuman::setTurnUpperSpeed(const f32 speed) {
+    mCnsTurnUpper.mTurnSpeed = speed;
+}
+
 inline void uHuman::setUseLockOn(bool flg) {
     mIsUseLockOn = flg;
+}
+
+inline void uHuman::setVanishEffect(nHuman::VANISH_EFFECT effectType) {
+    this->mVanishEffectType = effectType;
 }
 
 inline void uHuman::updateCsChangeSubKeyCommand() {
@@ -2681,12 +2953,54 @@ inline void uHuman::cAutoRunInfo::clearRequest() {
     this->mIsRequesetTimer = 0.0f;
 }
 
+inline bool uHuman::cBlendMotionCtrl::isMotionEnd() const {
+    return this->mIsMotionEnd;
+}
+
+inline void uHuman::cBlendMotionCtrl::update(uHuman& Owner) {
+    if (mIsMotionEnd) {
+        mIsMotionEnd = false;
+    }
+    if (mIsActive && Owner.getMotionNo(MOT_BLEND1) != 0xffff && Owner.isMotionEnd(MOT_BLEND1)) {
+        Owner.setDDOMotion(MOT_BLEND1, 0xffff, true, 0, mEndHokan, 0.0f, 1.0f);
+        mIsMotionEnd = true;
+        mIsActive = false;
+    }
+}
+
 inline uHuman::cEnemyClimbInfo::cEnemyClimbInfo() {
     init();
 }
 
 inline void* uHuman::cEnemyClimbInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uHuman::cEnemyClimbInfo::DTI)->memAlloc(sz, align, ::uHuman::cEnemyClimbInfo::DTI.::MtDTI::getID());
+}
+
+inline bool uHuman::cHealSeCaller::isHeal() const {
+    // unproven
+    return mIsHp;
+}
+
+inline void uHuman::cHealSeCaller::setIsHeal(bool flg) {
+    mIsHp = flg;
+}
+
+inline void uHuman::cHealSeCaller::setIsStamina(bool flg) {
+    mIsStamina = flg;
+}
+
+inline void uHuman::cReqIKInfo::clear() {
+    // unproven
+    mIsActive = false;
+}
+
+inline void uHuman::cWallJumpInfo::clear(uHuman& owner) {
+    // unproven
+    mIsChecked = false;
+    mContact = 0;
+    if (!(owner.getObjStatus() & 2)) {
+        mIsJumped = false;
+    }
 }
 
 inline void uHuman::operator delete(void* p_addr) {

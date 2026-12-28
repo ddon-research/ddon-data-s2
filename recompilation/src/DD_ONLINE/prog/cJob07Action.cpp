@@ -12,6 +12,7 @@
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cGeneralPoint.h"
+#include "cGeneralPointPtr.h"
 #include "cHumanActId.h"
 #include "cHumanAction.h"
 #include "cHumanActionClimb.h"
@@ -53,8 +54,196 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cJob07AttackAirL00::getDTI() const {
-    return cJob07AttackAirL00::DTI;
+MtObject* cJob07NormalBase::MyDTI::newInstance() const {
+    return new (16u) cJob07NormalBase;
+}
+
+void cJob07NormalBase::preInit() {
+    cAction::preInit();
+    const uHuman* pHu = static_cast<const uHuman*>(mpModel);
+    if (pHu->getJob() == nHuman::JOB_ID_07) {
+        cpJob07* pCpJob = static_cast<cpJob07*>(pHu->getJobComponent());
+        f32 AtkMagnification = 0.0f;
+        f32 BlowShrinkMagnification = 0.0f;
+        switch (pCpJob->getFuryLevel()) {
+        case cpJob07::FURY_LEVEL_1:
+            AtkMagnification += pHu->getJobAdjustParam(15);
+            BlowShrinkMagnification += pHu->getJobAdjustParam(17);
+            break;
+        case cpJob07::FURY_LEVEL_2:
+            AtkMagnification += pHu->getJobAdjustParam(16);
+            BlowShrinkMagnification += pHu->getJobAdjustParam(18);
+            break;
+        }
+        mpModel->setAtkAdjust(AtkMagnification, BlowShrinkMagnification, BlowShrinkMagnification);
+    }
+}
+
+void cJob07NormalBase::init() {
+    this->cHumanActBase::init();
+    if (mpHuman->mpContextPlayerInfo != nullptr) {
+        if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
+            mpHuman->mpJob07->mActiveEndure = true;
+        }
+    }
+    if (mpHuman->getActMgrPtr() == nullptr) {
+        return;
+    }
+    if ((mpHuman->getActMgrPtr()->getActionNo() - 8210u) <= 2u) {
+        if (mpHuman->getContextPlayerInfo() != nullptr) {
+            s32 ab_lv;
+            s32 ab_param;
+            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
+                mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_CMN, 23u, static_cast<u32>(ab_lv), false);
+            }
+        }
+    }
+}
+
+MtObject* cJob07CustomBase::MyDTI::newInstance() const {
+    return new (16u) cJob07CustomBase;
+}
+
+void cJob07CustomBase::preInit() {
+    cAction::preInit();
+    const uHuman* pHu = static_cast<const uHuman*>(mpModel);
+    if (pHu->getJob() == nHuman::JOB_ID_07) {
+        cpJob07* pCpJob = static_cast<cpJob07*>(pHu->getJobComponent());
+        f32 AtkMagnification = 0.0f;
+        f32 BlowShrinkMagnification = 0.0f;
+        switch (pCpJob->getFuryLevel()) {
+        case 1:
+            AtkMagnification += pHu->getJobAdjustParam(15);
+            BlowShrinkMagnification += pHu->getJobAdjustParam(17);
+            break;
+        case 2:
+            AtkMagnification += pHu->getJobAdjustParam(16);
+            BlowShrinkMagnification += pHu->getJobAdjustParam(18);
+            break;
+        default:
+            break;
+        }
+        mpModel->setAtkAdjust(AtkMagnification, BlowShrinkMagnification, BlowShrinkMagnification);
+    }
+}
+
+void cJob07CustomBase::init() {
+    this->cHumanCustomBase::init();
+    if (mpHuman->mpContextPlayerInfo != nullptr) {
+        if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
+            mpHuman->mpJob07->mActiveEndure = true;
+        }
+    }
+    mJustAction = false;
+    if (mpHuman->getActMgrPtr() == nullptr) {
+        return;
+    }
+    u32 act_no = mpHuman->getActMgrPtr()->getActionNo();
+    if ((act_no - 4109u) <= 26u) {
+        if (((0x5008003u >> ((act_no - 4109u) & 31u)) & 1u) != 0) {
+            mJustAction = true;
+        }
+    }
+}
+
+void cJob07CustomBase::move() {
+    this->cHumanCustomBase::move();
+    if (!mJustAction) {
+        return;
+    }
+    if (mpHuman->getContextPlayerInfo() == nullptr) {
+        return;
+    }
+    s32 ab_lv;
+    s32 ab_param;
+    if (!mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
+        return;
+    }
+    mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
+}
+
+MtObject* cJob07AttackS::MyDTI::newInstance() const {
+    return new (16u) cJob07AttackS;
+}
+
+void cJob07AttackS::init() {
+    this->cJob07NormalBase::init();
+    mpModel->setDDOMotion(MOT_BASE, mpParam->getMotNo0(), false, 0u, 9.0f, 0.0f, 1.0f);
+    if (mpHuman->getInputPtr()->mMoveInfo.type != 0) {
+        if (mpHuman->getActMgrPtr() != nullptr) {
+            if (mpHuman->getActMgrPtr()->getActionNo() == 8192) {
+                mpModel->setDDOMotion(MOT_BASE, 1033u, false, 0u, 9.0f, 0.0f, 1.0f);
+                this->cAction::mRno0 = 1;
+            } else {
+                this->cAction::mRno0 = 0;
+            }
+        } else {
+            this->cAction::mRno0 = 0;
+        }
+    } else {
+        this->cAction::mRno0 = 0;
+    }
+}
+
+void cJob07AttackS::move() {
+    mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
+    this->cHumanActBase::move();
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cJob07AttackS::final() {
+    this->cHumanActBase::final();
+}
+
+MtObject* cJob07AttackAirS00::MyDTI::newInstance() const {
+    return new (16u) cJob07AttackAirS00;
+}
+
+void cJob07AttackAirS00::init() {
+    this->cJob07NormalBase::init();
+    mIsOnJumpParam = false;
+    mpHuman->setDDOMotion(MOT_BASE, 1049u, false, 0u, 5.0f, 0.0f, 1.0f);
+    mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
+    mIsCanLand = false;
+    mpHuman->getActionRequestPtr()->mEndAction = 25;
+}
+
+void cJob07AttackAirS00::move() {
+    mpHuman->mObjStatus |= 2;
+    mpModel->mObjStatus |= 0x2000;
+    cHumanActBase::move();
+    if (!mIsOnJumpParam) {
+        if (nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_SEQ_CNT0, nHuman::SEQ_PAGE_SEQ_CNT, MOT_BASE)) {
+            mJumpParamCtrl.initializeY(mpHuman, nHuman::JPTB_BANK_JOB, 0);
+            mIsOnJumpParam = true;
+        }
+    } else {
+        mJumpParamCtrl.updateParam(mpHuman);
+    }
+    mJumpParamCtrl.updatePadAdjustPos(mpHuman);
+    if (!mIsCanLand) {
+        if (nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_SEQ_CNT1, nHuman::SEQ_PAGE_SEQ_CNT, MOT_BASE)) {
+            mpHuman->getActionRequestPtr()->setLandAction(nHuman::ACT_LAND);
+            mIsCanLand = true;
+        }
+    }
+    if (mIsCanLand) {
+        mpHuman->onLandActJudge();
+    }
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
+}
+
+void cJob07AttackAirS00::final() {
+    this->cHumanActBase::final();
+}
+
+MtObject* cJob07AttackAirL00::MyDTI::newInstance() const {
+    return new (16u) cJob07AttackAirL00;
 }
 
 void cJob07AttackAirL00::init() {
@@ -100,12 +289,8 @@ void cJob07AttackAirL00::final() {
     this->cHumanActBase::final();
 }
 
-MtObject* cJob07AttackAirL00::MyDTI::newInstance() const {
-    return new (16u) cJob07AttackAirL00;
-}
-
-const MtDTI& cJob07AttackAirL01::getDTI() const {
-    return cJob07AttackAirL01::DTI;
+MtObject* cJob07AttackAirL01::MyDTI::newInstance() const {
+    return new (16u) cJob07AttackAirL01;
 }
 
 void cJob07AttackAirL01::init() {
@@ -130,9 +315,27 @@ void cJob07AttackAirL01::init() {
     t3->mAcceleration.pad_ = 0.0f;
 }
 
-__attribute__((weak)) void cJob07AttackAirL01::move() {
-    DDON_STUB("cJob07AttackAirL01::move")
-    /* stub */
+void cJob07AttackAirL01::move() {
+    cHumanActBase::move();
+    mpHuman->mObjStatus |= 1;
+    mpModel->mObjStatus |= 0x2000;
+    f32 level1_height = mpHuman->getJobAdjustParam(26);
+    f32 level2_height = mpHuman->getJobAdjustParam(27);
+    mNowHeightPower = mpHuman->mpAltitudeFallCtrl->getLastHeigthLevel(-level1_height, -level2_height);
+    if (nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_SEQ_CNT0, nHuman::SEQ_PAGE_SEQ_CNT, MOT_BASE)) {
+        if (mIsHitOn) {
+            mpHuman->getObjCollisionPtr()->killNode(nHuman::COL_BANK_JOB_ATTACK, mSettingCollisionIndex);
+            mIsHitOn ^= true;
+            mHitCount = true;
+        } else if (!mHitCount) {
+            mSettingCollisionIndex = getCollisionIndex(mNowHeightPower);
+            mpHuman->getObjCollisionPtr()->createNodeFromIndex(nHuman::COL_BANK_JOB_ATTACK, mSettingCollisionIndex, false, 0xffffffff);
+            mIsHitOn = true;
+        }
+    }
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
 }
 
 void cJob07AttackAirL01::final() {
@@ -143,60 +346,8 @@ void cJob07AttackAirL01::final() {
     this->cHumanActBase::final();
 }
 
-MtObject* cJob07AttackAirL01::MyDTI::newInstance() const {
-    return new (16u) cJob07AttackAirL01;
-}
-
-const MtDTI& cJob07AttackAirS00::getDTI() const {
-    return cJob07AttackAirS00::DTI;
-}
-
-void cJob07AttackAirS00::init() {
-    this->cJob07NormalBase::init();
-    mIsOnJumpParam = false;
-    mpHuman->setDDOMotion(MOT_BASE, 1049u, false, 0u, 5.0f, 0.0f, 1.0f);
-    mpHuman->getActionRequestPtr()->mLandAction = 0xFFFFFFFF;
-    mIsCanLand = false;
-    mpHuman->getActionRequestPtr()->mEndAction = 25;
-}
-
-void cJob07AttackAirS00::move() {
-    mpHuman->mObjStatus |= 2;
-    mpModel->mObjStatus |= 0x2000;
-    cHumanActBase::move();
-    if (!mIsOnJumpParam) {
-        if (nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_SEQ_CNT0, nHuman::SEQ_PAGE_SEQ_CNT, MOT_BASE)) {
-            mJumpParamCtrl.initializeY(mpHuman, nHuman::JPTB_BANK_JOB, 0);
-            mIsOnJumpParam = true;
-        }
-    } else {
-        mJumpParamCtrl.updateParam(mpHuman);
-    }
-    mJumpParamCtrl.updatePadAdjustPos(mpHuman);
-    if (!mIsCanLand) {
-        if (nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_SEQ_CNT1, nHuman::SEQ_PAGE_SEQ_CNT, MOT_BASE)) {
-            mpHuman->getActionRequestPtr()->setLandAction(nHuman::ACT_LAND);
-            mIsCanLand = true;
-        }
-    }
-    if (mIsCanLand) {
-        mpHuman->onLandActJudge();
-    }
-    if (isActionMotionEnd(MOT_BASE)) {
-        endAction();
-    }
-}
-
-void cJob07AttackAirS00::final() {
-    this->cHumanActBase::final();
-}
-
-MtObject* cJob07AttackAirS00::MyDTI::newInstance() const {
-    return new (16u) cJob07AttackAirS00;
-}
-
-const MtDTI& cJob07AttackL_Charge::getDTI() const {
-    return cJob07AttackL_Charge::DTI;
+MtObject* cJob07AttackL_Charge::MyDTI::newInstance() const {
+    return new (16u) cJob07AttackL_Charge;
 }
 
 void cJob07AttackL_Charge::init() {
@@ -257,12 +408,8 @@ void cJob07AttackL_Charge::final() {
     this->cHumanActBase::final();
 }
 
-MtObject* cJob07AttackL_Charge::MyDTI::newInstance() const {
-    return new (16u) cJob07AttackL_Charge;
-}
-
-const MtDTI& cJob07AttackL_Release::getDTI() const {
-    return cJob07AttackL_Release::DTI;
+MtObject* cJob07AttackL_Release::MyDTI::newInstance() const {
+    return new (16u) cJob07AttackL_Release;
 }
 
 __attribute__((weak)) void cJob07AttackL_Release::init() {
@@ -271,162 +418,56 @@ __attribute__((weak)) void cJob07AttackL_Release::init() {
 }
 
 void cJob07AttackL_Release::move() {
-    // Approximate from the ELF
-    this->cHumanActBase::move();
-    uHuman* t0 = mpHuman;
-    t0->mpEffectStatusManager->mSyncFlag = t0->mpEffectStatusManager->mSyncFlag | 0x20000000000000ul;
-    t0->mObjStatus = t0->mObjStatus | 1ul;
-    mpModel->mObjStatus = mpModel->mObjStatus | 8192ul;
-    if (mHitCountBraid) {
-        if (mHitCountBraidFollow) {
-            if (mHitCountWind) {
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
-            } else {
-                bool t5 = mIsHitWind;
-                s32 t6 = mpHuman->getSequenceCtrlPtr()->getSequenceCount(1);
-                if (t5) {
-                    if (t6 > 1) {
-                        mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3());
-                        mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3() + 1u);
-                        mIsHitWind = !mIsHitWind;
-                        mHitCountWind = true;
-                    }
-                } else {
-                    if (t6 > 0) {
-                        mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3()), false, 0xFFFFFFFFu);
-                        mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3() + 1u), false, 0xFFFFFFFFu);
-                        mIsHitWind = true;
-                    }
-                }
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
-            }
-        } else {
-            bool t3 = mIsHitBraidFollow;
-            s32 t4 = mpHuman->getSequenceCtrlPtr()->getSequenceCount(0);
-            if (t3) {
-                if (t4 > 2) {
-                    mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam1() + 1u);
-                    mIsHitBraidFollow = !mIsHitBraidFollow;
-                    mHitCountBraidFollow = true;
-                }
-            } else {
-                if (t4 > 1) {
-                    mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam1() + 1u), false, 0xFFFFFFFFu);
-                    mIsHitBraidFollow = true;
-                }
-            }
-            if (mHitCountWind) {
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
-            } else {
-                bool t5 = mIsHitWind;
-                s32 t6 = mpHuman->getSequenceCtrlPtr()->getSequenceCount(1);
-                if (t5) {
-                    if (t6 > 1) {
-                        mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3());
-                        mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3() + 1u);
-                        mIsHitWind = !mIsHitWind;
-                        mHitCountWind = true;
-                    }
-                } else {
-                    if (t6 > 0) {
-                        mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3()), false, 0xFFFFFFFFu);
-                        mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3() + 1u), false, 0xFFFFFFFFu);
-                        mIsHitWind = true;
-                    }
-                }
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
-            }
-        }
-    } else {
-        bool t1 = mIsHitBraid;
-        s32 t2 = t0->getSequenceCtrlPtr()->getSequenceCount(0);
-        if (t1) {
-            if (t2 > 2) {
+    cHumanActBase::move();
+    mpHuman->mpEffectStatusManager->onSyncFlag(0x20000000000000ul);
+    mpHuman->mObjStatus |= 1ul;
+    mpModel->mObjStatus |= 0x2000ul;
+    if (!mHitCountBraid) {
+        if (mIsHitBraid) {
+            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) >= 3) {
                 mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam1());
                 mIsHitBraid = !mIsHitBraid;
                 mHitCountBraid = true;
             }
         } else {
-            if (t2 > 0) {
+            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) > 0) {
                 mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam1()), false, 0xFFFFFFFFu);
                 mIsHitBraid = true;
             }
         }
-        if (mHitCountBraidFollow) {
-            if (mHitCountWind) {
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
-            } else {
-                bool t5 = mIsHitWind;
-                s32 t6 = mpHuman->getSequenceCtrlPtr()->getSequenceCount(1);
-                if (t5) {
-                    if (t6 > 1) {
-                        mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3());
-                        mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3() + 1u);
-                        mIsHitWind = !mIsHitWind;
-                        mHitCountWind = true;
-                    }
-                } else {
-                    if (t6 > 0) {
-                        mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3()), false, 0xFFFFFFFFu);
-                        mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3() + 1u), false, 0xFFFFFFFFu);
-                        mIsHitWind = true;
-                    }
-                }
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
+    }
+    if (!mHitCountBraidFollow) {
+        if (mIsHitBraidFollow) {
+            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) >= 3) {
+                mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam1() + 1u);
+                mIsHitBraidFollow = !mIsHitBraidFollow;
+                mHitCountBraidFollow = true;
             }
         } else {
-            bool t3 = mIsHitBraidFollow;
-            s32 t4 = mpHuman->getSequenceCtrlPtr()->getSequenceCount(0);
-            if (t3) {
-                if (t4 > 2) {
-                    mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam1() + 1u);
-                    mIsHitBraidFollow = !mIsHitBraidFollow;
-                    mHitCountBraidFollow = true;
-                }
-            } else {
-                if (t4 > 1) {
-                    mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam1() + 1u), false, 0xFFFFFFFFu);
-                    mIsHitBraidFollow = true;
-                }
-            }
-            if (mHitCountWind) {
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
-            } else {
-                bool t5 = mIsHitWind;
-                s32 t6 = mpHuman->getSequenceCtrlPtr()->getSequenceCount(1);
-                if (t5) {
-                    if (t6 > 1) {
-                        mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3());
-                        mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3() + 1u);
-                        mIsHitWind = !mIsHitWind;
-                        mHitCountWind = true;
-                    }
-                } else {
-                    if (t6 > 0) {
-                        mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3()), false, 0xFFFFFFFFu);
-                        mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3() + 1u), false, 0xFFFFFFFFu);
-                        mIsHitWind = true;
-                    }
-                }
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
+            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) >= 2) {
+                mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam1() + 1u), false, 0xFFFFFFFFu);
+                mIsHitBraidFollow = true;
             }
         }
+    }
+    if (!mHitCountWind) {
+        if (mIsHitWind) {
+            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(1) >= 2) {
+                mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3());
+                mpHuman->getObjCollisionPtr()->killNode(1u, mpParam->getUParam3() + 1u);
+                mIsHitWind = !mIsHitWind;
+                mHitCountWind = true;
+            }
+        } else {
+            if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(1) > 0) {
+                mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3()), false, 0xFFFFFFFFu);
+                mpHuman->getObjCollisionPtr()->createNodeFromIndex(1u, static_cast<s32>(mpParam->getUParam3() + 1u), false, 0xFFFFFFFFu);
+                mIsHitWind = true;
+            }
+        }
+    }
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
     }
 }
 
@@ -454,35 +495,23 @@ void cJob07AttackL_Release::final() {
     this->cHumanActBase::final();
 }
 
-MtObject* cJob07AttackL_Release::MyDTI::newInstance() const {
-    return new (16u) cJob07AttackL_Release;
+MtObject* cJob07Endure::MyDTI::newInstance() const {
+    return new (16u) cJob07Endure;
 }
 
-const MtDTI& cJob07AttackS::getDTI() const {
-    return cJob07AttackS::DTI;
-}
-
-void cJob07AttackS::init() {
-    this->cJob07NormalBase::init();
-    mpModel->setDDOMotion(MOT_BASE, mpParam->getMotNo0(), false, 0u, 9.0f, 0.0f, 1.0f);
-    if (mpHuman->getInputPtr()->mMoveInfo.type != 0) {
-        if (mpHuman->getActMgrPtr() != nullptr) {
-            if (mpHuman->getActMgrPtr()->getActionNo() == 8192) {
-                mpModel->setDDOMotion(MOT_BASE, 1033u, false, 0u, 9.0f, 0.0f, 1.0f);
-                this->cAction::mRno0 = 1;
-            } else {
-                this->cAction::mRno0 = 0;
-            }
-        } else {
-            this->cAction::mRno0 = 0;
+void cJob07Endure::init() {
+    this->cHumanActBase::init();
+    if (mpHuman->mpContextPlayerInfo != nullptr) {
+        if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
+            mpHuman->mpJob07->mIsEndureSuccess = false;
+            mpHuman->mpJob07->mActiveEndure = true;
         }
-    } else {
-        this->cAction::mRno0 = 0;
     }
+    mpHuman->setDDOMotion(MOT_BASE, 1074u, true, 0u, 5.0f, 0.0f, 1.0f);
 }
 
-void cJob07AttackS::move() {
-    mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
+void cJob07Endure::move() {
+    mpHuman->mObjStatus = 1;
     this->cHumanActBase::move();
     if (!isActionMotionEnd(MOT_BASE)) {
         return;
@@ -490,16 +519,95 @@ void cJob07AttackS::move() {
     endAction();
 }
 
-void cJob07AttackS::final() {
+void cJob07Endure::final() {
     this->cHumanActBase::final();
+    if (mpHuman->mpContextPlayerInfo == nullptr) {
+        return;
+    }
+    if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri != 7) {
+        return;
+    }
+    mpHuman->mpJob07->mIsEndureSuccess = false;
 }
 
-MtObject* cJob07AttackS::MyDTI::newInstance() const {
-    return new (16u) cJob07AttackS;
+MtObject* cJob07ClimbEnemyAttackStart::MyDTI::newInstance() const {
+    return new (16u) cJob07ClimbEnemyAttackStart;
 }
 
-const MtDTI& cJob07ClimbEnemyAttack::getDTI() const {
-    return cJob07ClimbEnemyAttack::DTI;
+void cJob07ClimbEnemyAttackStart::init() {
+    this->cHumanActEnemyClimbBase::init();
+    u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
+    if (actNo == 8214) {
+        mpHuman->setDDOMotion(MOT_BASE, 1064u, false, 0u, 9.0f, 0.0f, 1.0f);
+        if (mpHuman->getChargeCtrlPtr() != nullptr) {
+            mpHuman->getChargeCtrlPtr()->setupChargeStart(static_cast<u8>(1), true, static_cast<u8>(0));
+            f32 ChargeFrame = mpHuman->getJobAdjustParam(2u);
+            mpHuman->getChargeCtrlPtr()->setChargeParm(static_cast<u8>(0), ChargeFrame, 1.0f, 7.0f);
+            mpHuman->getChargeCtrlPtr()->requestChargeStart();
+            setInterpolatePos4AtkAct(*mpHuman, 20.0f);
+        } else {
+            setInterpolatePos4AtkAct(*mpHuman, 20.0f);
+        }
+    } else {
+        f32 stframe = mpHuman->getJobAdjustParam(40u);
+        mpHuman->setDDOMotion(MOT_BASE, 1064u, false, 0u, 9.0f, stframe, 1.0f);
+        if (mpHuman->getChargeCtrlPtr() != nullptr) {
+            mpHuman->getChargeCtrlPtr()->setupChargeStart(static_cast<u8>(1), true, static_cast<u8>(0));
+            f32 ChargeFrame = mpHuman->getJobAdjustParam(2u);
+            mpHuman->getChargeCtrlPtr()->setChargeParm(static_cast<u8>(0), ChargeFrame, 1.0f, 7.0f);
+            mpHuman->getChargeCtrlPtr()->requestChargeStart();
+            setInterpolatePos4AtkAct(*mpHuman, 20.0f);
+        } else {
+            setInterpolatePos4AtkAct(*mpHuman, 20.0f);
+        }
+    }
+    mIsCharged = false;
+    mIsOnce = false;
+}
+
+void cJob07ClimbEnemyAttackStart::move() {
+    cHumanActBase::move();
+    mpModel->mObjStatus |= 0x20;
+    mpModel->mObjStatus |= 0x2000;
+    if (checkEscape()) {
+        return;
+    }
+    if (mpHuman->isMaster()) {
+        mIsCharged = mpHuman->getChargeCtrlPtr()->isChargeComplete();
+    } else {
+        cContextInterface& pCon = mpHuman->getContextInterface();
+        u16 work = pCon.getCustomWork();
+        if (work & 4) {
+            mIsCharged = true;
+        }
+    }
+    if (!mIsOnce && mIsCharged) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(3), 150, mpHuman, mpHuman, -1);
+        mpHuman->requestOutline(sEffectExt::OUTLINE_CHARGE_CMP);
+        mIsOnce = true;
+    }
+    debugDispTargetPos(*mpHuman);
+    updateClimbInterpolatePos(*mpHuman);
+    uHuman::cEnemyClimbInfo* climbInfo = mpHuman->getEnemyClimbInfo();
+    followCapsule(climbInfo, mpHuman);
+    if (!findClimbCapsuleError()) {
+        if (mpHuman->getActionRequestPtr() != nullptr) {
+            mpHuman->getActionRequestPtr()->requestAction(nHuman::ACT_FALL);
+        }
+    }
+}
+
+void cJob07ClimbEnemyAttackStart::final() {
+    this->cHumanActEnemyClimbBase::final();
+    mpHuman->setPivotActive(false);
+    if (mpModel->getChargeCtrlPtr() == nullptr) {
+        return;
+    }
+    mpModel->getChargeCtrlPtr()->endCharge();
+}
+
+MtObject* cJob07ClimbEnemyAttack::MyDTI::newInstance() const {
+    return new (16u) cJob07ClimbEnemyAttack;
 }
 
 void cJob07ClimbEnemyAttack::preInit() {
@@ -697,12 +805,8 @@ void cJob07ClimbEnemyAttack::final() {
     mpHuman->setPivotActive(false);
 }
 
-MtObject* cJob07ClimbEnemyAttack::MyDTI::newInstance() const {
-    return new (16u) cJob07ClimbEnemyAttack;
-}
-
-const MtDTI& cJob07ClimbEnemyAttackEnd::getDTI() const {
-    return cJob07ClimbEnemyAttackEnd::DTI;
+MtObject* cJob07ClimbEnemyAttackEnd::MyDTI::newInstance() const {
+    return new (16u) cJob07ClimbEnemyAttackEnd;
 }
 
 void cJob07ClimbEnemyAttackEnd::init() {
@@ -731,65 +835,8 @@ void cJob07ClimbEnemyAttackEnd::final() {
     mpHuman->setPivotActive(false);
 }
 
-MtObject* cJob07ClimbEnemyAttackEnd::MyDTI::newInstance() const {
-    return new (16u) cJob07ClimbEnemyAttackEnd;
-}
-
-const MtDTI& cJob07ClimbEnemyAttackStart::getDTI() const {
-    return cJob07ClimbEnemyAttackStart::DTI;
-}
-
-void cJob07ClimbEnemyAttackStart::init() {
-    this->cHumanActEnemyClimbBase::init();
-    u32 actNo = mpHuman->getActMgrPtr()->getActionNo();
-    if (actNo == 8214) {
-        mpHuman->setDDOMotion(MOT_BASE, 1064u, false, 0u, 9.0f, 0.0f, 1.0f);
-        if (mpHuman->getChargeCtrlPtr() != nullptr) {
-            mpHuman->getChargeCtrlPtr()->setupChargeStart(static_cast<u8>(1), true, static_cast<u8>(0));
-            f32 ChargeFrame = mpHuman->getJobAdjustParam(2u);
-            mpHuman->getChargeCtrlPtr()->setChargeParm(static_cast<u8>(0), ChargeFrame, 1.0f, 7.0f);
-            mpHuman->getChargeCtrlPtr()->requestChargeStart();
-            setInterpolatePos4AtkAct(*mpHuman, 20.0f);
-        } else {
-            setInterpolatePos4AtkAct(*mpHuman, 20.0f);
-        }
-    } else {
-        f32 stframe = mpHuman->getJobAdjustParam(40u);
-        mpHuman->setDDOMotion(MOT_BASE, 1064u, false, 0u, 9.0f, stframe, 1.0f);
-        if (mpHuman->getChargeCtrlPtr() != nullptr) {
-            mpHuman->getChargeCtrlPtr()->setupChargeStart(static_cast<u8>(1), true, static_cast<u8>(0));
-            f32 ChargeFrame = mpHuman->getJobAdjustParam(2u);
-            mpHuman->getChargeCtrlPtr()->setChargeParm(static_cast<u8>(0), ChargeFrame, 1.0f, 7.0f);
-            mpHuman->getChargeCtrlPtr()->requestChargeStart();
-            setInterpolatePos4AtkAct(*mpHuman, 20.0f);
-        } else {
-            setInterpolatePos4AtkAct(*mpHuman, 20.0f);
-        }
-    }
-    mIsCharged = false;
-    mIsOnce = false;
-}
-
-__attribute__((weak)) void cJob07ClimbEnemyAttackStart::move() {
-    DDON_STUB("cJob07ClimbEnemyAttackStart::move")
-    /* stub */
-}
-
-void cJob07ClimbEnemyAttackStart::final() {
-    this->cHumanActEnemyClimbBase::final();
-    mpHuman->setPivotActive(false);
-    if (mpModel->getChargeCtrlPtr() == nullptr) {
-        return;
-    }
-    mpModel->getChargeCtrlPtr()->endCharge();
-}
-
-MtObject* cJob07ClimbEnemyAttackStart::MyDTI::newInstance() const {
-    return new (16u) cJob07ClimbEnemyAttackStart;
-}
-
-const MtDTI& cJob07Custom01UpthrustChop::getDTI() const {
-    return cJob07Custom01UpthrustChop::DTI;
+MtObject* cJob07Custom01UpthrustChop::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom01UpthrustChop;
 }
 
 void cJob07Custom01UpthrustChop::init() {
@@ -848,61 +895,42 @@ void cJob07Custom01UpthrustChop::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom01UpthrustChop::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom01UpthrustChop;
-}
-
-const MtDTI& cJob07Custom02ShaftImpetus::getDTI() const {
-    return cJob07Custom02ShaftImpetus::DTI;
+MtObject* cJob07Custom02ShaftImpetus::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom02ShaftImpetus;
 }
 
 void cJob07Custom02ShaftImpetus::init() {
-    // Approximate from the ELF
-    this->cHumanCustomBase::init();
-    if (mpHuman->mpContextPlayerInfo != nullptr) {
-        if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
-            mpHuman->mpJob07->mActiveEndure = true;
-        }
+    cJob07CustomBase::init();
+    mIsMoving = false;
+    mpHuman->setCstmMotionList(mCustomSkillID);
+    u32 ActNo = nHuman::ACT_JOB07_CUSTOM02;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(mCustomSkillID);
+    nHuman::MOT_NO motNo = nHuman::MOT_JOB07_TSUKA_UCHI_00;
+    if (mSkillLv >= nHuman::HM_SKILL_LV_06) {
+        motNo = nHuman::MOT_JOB07_TSUKA_UCHI_01;
     }
-    mJustAction = false;
-    if (mpHuman->getActMgrPtr() != nullptr) {
-        u32 t0 = mpHuman->getActMgrPtr()->getActionNo();
-        if ((t0 - 4109u) <= 26u) {
-            if (((0x5008003u >> ((t0 - 4109u) & 31u)) & 1u) != 0) {
-                mJustAction = true;
-            }
-        }
-        mIsMoving = false;
-        mpHuman->setCstmMotionList(mCustomSkillID);
-        getCustomSkillIDAndLevelFromActNo(4097u);
-        setCstmResource(mCustomSkillID);
-        if (static_cast<int>(mSkillLv) <= 5) {
-            mpModel->setDDOMotion(MOT_BASE, 1129u, true, 0u, -1.0f, 0.0f, 1.0f);
-        } else {
-            mpModel->setDDOMotion(MOT_BASE, 1130u, true, 0u, -1.0f, 0.0f, 1.0f);
-        }
-        if (mpParam->mParam0 != 0) {
-            mIsMoving = true;
-        }
-    } else {
-        mIsMoving = false;
-        mpHuman->setCstmMotionList(mCustomSkillID);
-        getCustomSkillIDAndLevelFromActNo(4097u);
-        setCstmResource(mCustomSkillID);
-        if (static_cast<int>(mSkillLv) <= 5) {
-            mpModel->setDDOMotion(MOT_BASE, 1129u, true, 0u, -1.0f, 0.0f, 1.0f);
-        } else {
-            mpModel->setDDOMotion(MOT_BASE, 1130u, true, 0u, -1.0f, 0.0f, 1.0f);
-        }
-        if (mpParam->mParam0 != 0) {
-            mIsMoving = true;
-        }
+    mpModel->setDDOMotion(motNo, true, 0, -1.0f, 0.0f, 1.0f);
+    if (mpParam->getParam0() != 0) {
+        mIsMoving = true;
     }
 }
 
-__attribute__((weak)) void cJob07Custom02ShaftImpetus::move() {
-    DDON_STUB("cJob07Custom02ShaftImpetus::move")
-    /* stub */
+void cJob07Custom02ShaftImpetus::move() {
+    cJob07CustomBase::move();
+    mpModel->mObjStatus |= 1;
+    mpModel->mObjStatus |= 0x2000;
+    if (mIsMoving) {
+        if (nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_SEQ_CNT1, nHuman::SEQ_PAGE_SEQ_CNT, MOT_BASE)) {
+            f32 MoveMent = mpHuman->getJobAdjustParam(19);
+            mpHuman->mVelocity = mpModel->getWorldMatrix(-1).m[2].normalize() * MoveMent;
+        } else {
+            mpModel->mVelocity = MtVector3::Zero;
+        }
+    }
+    if (isActionMotionEnd(MOT_BASE)) {
+        endAction();
+    }
 }
 
 void cJob07Custom02ShaftImpetus::final() {
@@ -910,12 +938,8 @@ void cJob07Custom02ShaftImpetus::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom02ShaftImpetus::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom02ShaftImpetus;
-}
-
-const MtDTI& cJob07Custom03MajinStab::getDTI() const {
-    return cJob07Custom03MajinStab::DTI;
+MtObject* cJob07Custom03MajinStab::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom03MajinStab;
 }
 
 void cJob07Custom03MajinStab::init() {
@@ -965,9 +989,29 @@ void cJob07Custom03MajinStab::init() {
     maxRad = (3.1415927f * t3) / 180.0f;
 }
 
-__attribute__((weak)) void cJob07Custom03MajinStab::move() {
-    DDON_STUB("cJob07Custom03MajinStab::move")
-    /* stub */
+void cJob07Custom03MajinStab::move() {
+    cJob07CustomBase::move();
+    mpModel->mObjStatus |= 0x2001;
+    if (mRno0 == 0) {
+        if (mpHuman->isMaster() && !mpHuman->mIsNpc && mpHuman->getInputPtr()->mMoveInfo.type != 0 && nHumanActUtility::cheakSequence(*mpHuman, 9, 1, MOT_BASE)) {
+            MtVector3 vec = mpHuman->getInputPtr()->mMoveInfo.dir;
+            MtVector3 myvec = mpHuman->mQuat.getDirection();
+            f32 rad = nDDOMath::getTargetRadianY(myvec, vec);
+            if (MtMath::absf(rad) > maxRad) {
+                if (0.0f > mpHuman->getInputPtr()->mMoveInfo.lvLX) {
+                    rad = maxRad;
+                } else {
+                    rad = -maxRad;
+                }
+            }
+            mpHuman->setFinalAngleY(rad + mpHuman->getAngle().y, 1.0f);
+        }
+        if (checkRunDistance()) {
+            mRno0++;
+            mpHuman->getActionRequestPtr()->setEndAction(4100);
+            endAction();
+        }
+    }
 }
 
 void cJob07Custom03MajinStab::final() {
@@ -975,12 +1019,8 @@ void cJob07Custom03MajinStab::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom03MajinStab::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom03MajinStab;
-}
-
-const MtDTI& cJob07Custom03MajinStabEnd::getDTI() const {
-    return cJob07Custom03MajinStabEnd::DTI;
+MtObject* cJob07Custom03MajinStabEnd::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom03MajinStabEnd;
 }
 
 void cJob07Custom03MajinStabEnd::init() {
@@ -1039,12 +1079,8 @@ void cJob07Custom03MajinStabEnd::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom03MajinStabEnd::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom03MajinStabEnd;
-}
-
-const MtDTI& cJob07Custom04::getDTI() const {
-    return cJob07Custom04::DTI;
+MtObject* cJob07Custom04::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom04;
 }
 
 void cJob07Custom04::preInit() {
@@ -1103,12 +1139,8 @@ void cJob07Custom04::final() {
     resetCstmResource();
 }
 
-MtObject* cJob07Custom04::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom04;
-}
-
-const MtDTI& cJob07Custom04Pursuit::getDTI() const {
-    return cJob07Custom04Pursuit::DTI;
+MtObject* cJob07Custom04Pursuit::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom04Pursuit;
 }
 
 void cJob07Custom04Pursuit::preInit() {
@@ -1156,12 +1188,8 @@ void cJob07Custom04Pursuit::final() {
     resetCstmResource();
 }
 
-MtObject* cJob07Custom04Pursuit::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom04Pursuit;
-}
-
-const MtDTI& cJob07Custom05ColossalHelix::getDTI() const {
-    return cJob07Custom05ColossalHelix::DTI;
+MtObject* cJob07Custom05ColossalHelix::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom05ColossalHelix;
 }
 
 void cJob07Custom05ColossalHelix::init() {
@@ -1220,12 +1248,8 @@ void cJob07Custom05ColossalHelix::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom05ColossalHelix::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom05ColossalHelix;
-}
-
-const MtDTI& cJob07Custom06MajinBreakCharge::getDTI() const {
-    return cJob07Custom06MajinBreakCharge::DTI;
+MtObject* cJob07Custom06MajinBreakCharge::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom06MajinBreakCharge;
 }
 
 void cJob07Custom06MajinBreakCharge::init() {
@@ -1318,2635 +1342,46 @@ void cJob07Custom06MajinBreakCharge::final() {
     t1->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom06MajinBreakCharge::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom06MajinBreakCharge;
-}
-
-const MtDTI& cJob07Custom06MajinBreakRelease::getDTI() const {
-    return cJob07Custom06MajinBreakRelease::DTI;
+MtObject* cJob07Custom06MajinBreakRelease::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom06MajinBreakRelease;
 }
 
 void cJob07Custom06MajinBreakRelease::init() {
-    // Approximate from the ELF
-    this->cHumanCustomBase::init();
-    uHuman* t1 = mpHuman;
-    cContextPlayerInfo* t2 = t1->mpContextPlayerInfo;
-    if (t2 == nullptr) {
-        mJustAction = false;
-        cpActionManager* t5 = t1->getActMgrPtr();
-        if (t5 == nullptr) {
-            getCustomSkillIDAndLevelFromActNo(4105u);
-            setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-            uDDOModel* t9 = mpModel;
-            const cActParam* t10 = mpParam;
-            u32 t11 = t10->getMotNo0();
-            float t12 = 5.0f;
-            float t13 = 1.0f;
-            t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-            uHuman* t15 = mpHuman;
-            cpActionManager* t16 = t15->getActMgrPtr();
-            if (t16 == nullptr) {
-                mIsHitBraid = false;
-                mIsHitFollow = false;
-                mIsHitBraidEnd = false;
-                mIsHitFollowEnd = false;
-                uHuman* t36 = mpHuman;
-                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                uHuman* t39 = mpHuman;
-                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-            } else {
-                u32 nowAct = t16->getActionNo();
-                float t17 = 1.0f;
-                switch (nowAct - 4107u) {
-                    case 0:
-                    {
-                        uHuman* t18 = mpHuman;
-                        f32 t26 = t18->getJobAdjustParam(36u);
-                        uHuman* t27 = mpHuman;
-                        t27->setMotionSpeed(0u, t26);
-                        if ((nowAct - 4109u) > 1u) {
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        } else {
-                            sSound* t29 = sSound::getInstance();
-                            uHuman* t30 = mpHuman;
-                            cpMotionSe* t31 = t30->mpMotionSe;
-                            rSoundRequest* t32 = t31->getRequest(2u);
-                            uHuman* t34 = mpHuman;
-                            static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        }
-                        break;
-                    }
-                    case 1:
-                    {
-                        uHuman* t19 = mpHuman;
-                        f32 t26 = t19->getJobAdjustParam(38u);
-                        uHuman* t27 = mpHuman;
-                        t27->setMotionSpeed(0u, t26);
-                        if ((nowAct - 4109u) > 1u) {
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        } else {
-                            sSound* t29 = sSound::getInstance();
-                            uHuman* t30 = mpHuman;
-                            cpMotionSe* t31 = t30->mpMotionSe;
-                            rSoundRequest* t32 = t31->getRequest(2u);
-                            uHuman* t34 = mpHuman;
-                            static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        }
-                        break;
-                    }
-                    case 2:
-                    {
-                        uHuman* t20 = mpHuman;
-                        t20->requestJustEffect();
-                        uHuman* t22 = mpHuman;
-                        f32 t26 = t22->getJobAdjustParam(37u);
-                        uHuman* t27 = mpHuman;
-                        t27->setMotionSpeed(0u, t26);
-                        if ((nowAct - 4109u) > 1u) {
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        } else {
-                            sSound* t29 = sSound::getInstance();
-                            uHuman* t30 = mpHuman;
-                            cpMotionSe* t31 = t30->mpMotionSe;
-                            rSoundRequest* t32 = t31->getRequest(2u);
-                            uHuman* t34 = mpHuman;
-                            static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        }
-                        break;
-                    }
-                    case 3:
-                    {
-                        uHuman* t23 = mpHuman;
-                        t23->requestJustEffect();
-                        uHuman* t25 = mpHuman;
-                        f32 t26 = t25->getJobAdjustParam(39u);
-                        uHuman* t27 = mpHuman;
-                        t27->setMotionSpeed(0u, t26);
-                        if ((nowAct - 4109u) > 1u) {
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        } else {
-                            sSound* t29 = sSound::getInstance();
-                            uHuman* t30 = mpHuman;
-                            cpMotionSe* t31 = t30->mpMotionSe;
-                            rSoundRequest* t32 = t31->getRequest(2u);
-                            uHuman* t34 = mpHuman;
-                            static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        }
-                        break;
-                    }
-                    default:
-                    {
-                        uHuman* t27 = mpHuman;
-                        t27->setMotionSpeed(0u, t17);
-                        if ((nowAct - 4109u) > 1u) {
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        } else {
-                            sSound* t29 = sSound::getInstance();
-                            uHuman* t30 = mpHuman;
-                            cpMotionSe* t31 = t30->mpMotionSe;
-                            rSoundRequest* t32 = t31->getRequest(2u);
-                            uHuman* t34 = mpHuman;
-                            static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        }
-                        break;
-                    }
-                }
-            }
-        } else {
-            u32 t6 = t5->getActionNo();
-            if ((t6 - 4109u) > 26u) {
-                getCustomSkillIDAndLevelFromActNo(4105u);
-                setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                uDDOModel* t9 = mpModel;
-                const cActParam* t10 = mpParam;
-                u32 t11 = t10->getMotNo0();
-                float t12 = 5.0f;
-                float t13 = 1.0f;
-                t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                uHuman* t15 = mpHuman;
-                cpActionManager* t16 = t15->getActMgrPtr();
-                if (t16 == nullptr) {
-                    mIsHitBraid = false;
-                    mIsHitFollow = false;
-                    mIsHitBraidEnd = false;
-                    mIsHitFollowEnd = false;
-                    uHuman* t36 = mpHuman;
-                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                    uHuman* t39 = mpHuman;
-                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                } else {
-                    u32 nowAct = t16->getActionNo();
-                    float t17 = 1.0f;
-                    switch (nowAct - 4107u) {
-                        case 0:
-                        {
-                            uHuman* t18 = mpHuman;
-                            f32 t26 = t18->getJobAdjustParam(36u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        case 1:
-                        {
-                            uHuman* t19 = mpHuman;
-                            f32 t26 = t19->getJobAdjustParam(38u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        case 2:
-                        {
-                            uHuman* t20 = mpHuman;
-                            t20->requestJustEffect();
-                            uHuman* t22 = mpHuman;
-                            f32 t26 = t22->getJobAdjustParam(37u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        case 3:
-                        {
-                            uHuman* t23 = mpHuman;
-                            t23->requestJustEffect();
-                            uHuman* t25 = mpHuman;
-                            f32 t26 = t25->getJobAdjustParam(39u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        default:
-                        {
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t17);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                    }
-                }
-            } else {
-                if (((0x5008003u >> ((t6 - 4109u) & 31u)) & 1u) == 0) {
-                    getCustomSkillIDAndLevelFromActNo(4105u);
-                    setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                    uDDOModel* t9 = mpModel;
-                    const cActParam* t10 = mpParam;
-                    u32 t11 = t10->getMotNo0();
-                    float t12 = 5.0f;
-                    float t13 = 1.0f;
-                    t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                    uHuman* t15 = mpHuman;
-                    cpActionManager* t16 = t15->getActMgrPtr();
-                    if (t16 == nullptr) {
-                        mIsHitBraid = false;
-                        mIsHitFollow = false;
-                        mIsHitBraidEnd = false;
-                        mIsHitFollowEnd = false;
-                        uHuman* t36 = mpHuman;
-                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                        uHuman* t39 = mpHuman;
-                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                    } else {
-                        u32 nowAct = t16->getActionNo();
-                        float t17 = 1.0f;
-                        switch (nowAct - 4107u) {
-                            case 0:
-                            {
-                                uHuman* t18 = mpHuman;
-                                f32 t26 = t18->getJobAdjustParam(36u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 1:
-                            {
-                                uHuman* t19 = mpHuman;
-                                f32 t26 = t19->getJobAdjustParam(38u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 2:
-                            {
-                                uHuman* t20 = mpHuman;
-                                t20->requestJustEffect();
-                                uHuman* t22 = mpHuman;
-                                f32 t26 = t22->getJobAdjustParam(37u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 3:
-                            {
-                                uHuman* t23 = mpHuman;
-                                t23->requestJustEffect();
-                                uHuman* t25 = mpHuman;
-                                f32 t26 = t25->getJobAdjustParam(39u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            default:
-                            {
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t17);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    mJustAction = true;
-                    getCustomSkillIDAndLevelFromActNo(4105u);
-                    setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                    uDDOModel* t9 = mpModel;
-                    const cActParam* t10 = mpParam;
-                    u32 t11 = t10->getMotNo0();
-                    float t12 = 5.0f;
-                    float t13 = 1.0f;
-                    t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                    uHuman* t15 = mpHuman;
-                    cpActionManager* t16 = t15->getActMgrPtr();
-                    if (t16 == nullptr) {
-                        mIsHitBraid = false;
-                        mIsHitFollow = false;
-                        mIsHitBraidEnd = false;
-                        mIsHitFollowEnd = false;
-                        uHuman* t36 = mpHuman;
-                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                        uHuman* t39 = mpHuman;
-                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                    } else {
-                        u32 nowAct = t16->getActionNo();
-                        float t17 = 1.0f;
-                        switch (nowAct - 4107u) {
-                            case 0:
-                            {
-                                uHuman* t18 = mpHuman;
-                                f32 t26 = t18->getJobAdjustParam(36u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 1:
-                            {
-                                uHuman* t19 = mpHuman;
-                                f32 t26 = t19->getJobAdjustParam(38u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 2:
-                            {
-                                uHuman* t20 = mpHuman;
-                                t20->requestJustEffect();
-                                uHuman* t22 = mpHuman;
-                                f32 t26 = t22->getJobAdjustParam(37u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 3:
-                            {
-                                uHuman* t23 = mpHuman;
-                                t23->requestJustEffect();
-                                uHuman* t25 = mpHuman;
-                                f32 t26 = t25->getJobAdjustParam(39u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            default:
-                            {
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t17);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
+    cJob07CustomBase::init();
+    u32 ActNo = nHuman::ACT_JOB07_CUSTOM06;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
+    mpModel->setDDOMotion(mpParam->getMotNo0(), true, 0, 5.0f, 0.0f, 1.0f);
+    if (mpHuman->getActMgrPtr() != nullptr) {
+        u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
+        f32 motSpeed = 1.0f;
+        switch (nowAct) {
+        case nHuman::ACT_JOB07_CUSTOM06_RELEASE_LV1:
+            motSpeed = mpHuman->getJobAdjustParam(36);
+            break;
+        case nHuman::ACT_JOB07_CUSTOM06_RELEASE_LV2:
+            motSpeed = mpHuman->getJobAdjustParam(38);
+            break;
+        case nHuman::ACT_JOB07_CUSTOM06_RELEASE_LV1_JUST:
+            mpHuman->requestJustEffect();
+            motSpeed = mpHuman->getJobAdjustParam(37);
+            break;
+        case nHuman::ACT_JOB07_CUSTOM06_RELEASE_LV2_JUST:
+            mpHuman->requestJustEffect();
+            motSpeed = mpHuman->getJobAdjustParam(39);
+            break;
         }
-    } else {
-        u8 t3 = t2->mCurrentJob_pri;
-        if (t3 != 7) {
-            mJustAction = false;
-            cpActionManager* t5 = t1->getActMgrPtr();
-            if (t5 == nullptr) {
-                getCustomSkillIDAndLevelFromActNo(4105u);
-                setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                uDDOModel* t9 = mpModel;
-                const cActParam* t10 = mpParam;
-                u32 t11 = t10->getMotNo0();
-                float t12 = 5.0f;
-                float t13 = 1.0f;
-                t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                uHuman* t15 = mpHuman;
-                cpActionManager* t16 = t15->getActMgrPtr();
-                if (t16 == nullptr) {
-                    mIsHitBraid = false;
-                    mIsHitFollow = false;
-                    mIsHitBraidEnd = false;
-                    mIsHitFollowEnd = false;
-                    uHuman* t36 = mpHuman;
-                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                    uHuman* t39 = mpHuman;
-                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                } else {
-                    u32 nowAct = t16->getActionNo();
-                    float t17 = 1.0f;
-                    switch (nowAct - 4107u) {
-                        case 0:
-                        {
-                            uHuman* t18 = mpHuman;
-                            f32 t26 = t18->getJobAdjustParam(36u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        case 1:
-                        {
-                            uHuman* t19 = mpHuman;
-                            f32 t26 = t19->getJobAdjustParam(38u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        case 2:
-                        {
-                            uHuman* t20 = mpHuman;
-                            t20->requestJustEffect();
-                            uHuman* t22 = mpHuman;
-                            f32 t26 = t22->getJobAdjustParam(37u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        case 3:
-                        {
-                            uHuman* t23 = mpHuman;
-                            t23->requestJustEffect();
-                            uHuman* t25 = mpHuman;
-                            f32 t26 = t25->getJobAdjustParam(39u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        default:
-                        {
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t17);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                    }
-                }
-            } else {
-                u32 t6 = t5->getActionNo();
-                if ((t6 - 4109u) > 26u) {
-                    getCustomSkillIDAndLevelFromActNo(4105u);
-                    setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                    uDDOModel* t9 = mpModel;
-                    const cActParam* t10 = mpParam;
-                    u32 t11 = t10->getMotNo0();
-                    float t12 = 5.0f;
-                    float t13 = 1.0f;
-                    t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                    uHuman* t15 = mpHuman;
-                    cpActionManager* t16 = t15->getActMgrPtr();
-                    if (t16 == nullptr) {
-                        mIsHitBraid = false;
-                        mIsHitFollow = false;
-                        mIsHitBraidEnd = false;
-                        mIsHitFollowEnd = false;
-                        uHuman* t36 = mpHuman;
-                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                        uHuman* t39 = mpHuman;
-                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                    } else {
-                        u32 nowAct = t16->getActionNo();
-                        float t17 = 1.0f;
-                        switch (nowAct - 4107u) {
-                            case 0:
-                            {
-                                uHuman* t18 = mpHuman;
-                                f32 t26 = t18->getJobAdjustParam(36u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 1:
-                            {
-                                uHuman* t19 = mpHuman;
-                                f32 t26 = t19->getJobAdjustParam(38u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 2:
-                            {
-                                uHuman* t20 = mpHuman;
-                                t20->requestJustEffect();
-                                uHuman* t22 = mpHuman;
-                                f32 t26 = t22->getJobAdjustParam(37u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 3:
-                            {
-                                uHuman* t23 = mpHuman;
-                                t23->requestJustEffect();
-                                uHuman* t25 = mpHuman;
-                                f32 t26 = t25->getJobAdjustParam(39u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            default:
-                            {
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t17);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    if (((0x5008003u >> ((t6 - 4109u) & 31u)) & 1u) == 0) {
-                        getCustomSkillIDAndLevelFromActNo(4105u);
-                        setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                        uDDOModel* t9 = mpModel;
-                        const cActParam* t10 = mpParam;
-                        u32 t11 = t10->getMotNo0();
-                        float t12 = 5.0f;
-                        float t13 = 1.0f;
-                        t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                        uHuman* t15 = mpHuman;
-                        cpActionManager* t16 = t15->getActMgrPtr();
-                        if (t16 == nullptr) {
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        } else {
-                            u32 nowAct = t16->getActionNo();
-                            float t17 = 1.0f;
-                            switch (nowAct - 4107u) {
-                                case 0:
-                                {
-                                    uHuman* t18 = mpHuman;
-                                    f32 t26 = t18->getJobAdjustParam(36u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 1:
-                                {
-                                    uHuman* t19 = mpHuman;
-                                    f32 t26 = t19->getJobAdjustParam(38u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 2:
-                                {
-                                    uHuman* t20 = mpHuman;
-                                    t20->requestJustEffect();
-                                    uHuman* t22 = mpHuman;
-                                    f32 t26 = t22->getJobAdjustParam(37u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 3:
-                                {
-                                    uHuman* t23 = mpHuman;
-                                    t23->requestJustEffect();
-                                    uHuman* t25 = mpHuman;
-                                    f32 t26 = t25->getJobAdjustParam(39u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                default:
-                                {
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t17);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                            }
-                        }
-                    } else {
-                        mJustAction = true;
-                        getCustomSkillIDAndLevelFromActNo(4105u);
-                        setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                        uDDOModel* t9 = mpModel;
-                        const cActParam* t10 = mpParam;
-                        u32 t11 = t10->getMotNo0();
-                        float t12 = 5.0f;
-                        float t13 = 1.0f;
-                        t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                        uHuman* t15 = mpHuman;
-                        cpActionManager* t16 = t15->getActMgrPtr();
-                        if (t16 == nullptr) {
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        } else {
-                            u32 nowAct = t16->getActionNo();
-                            float t17 = 1.0f;
-                            switch (nowAct - 4107u) {
-                                case 0:
-                                {
-                                    uHuman* t18 = mpHuman;
-                                    f32 t26 = t18->getJobAdjustParam(36u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 1:
-                                {
-                                    uHuman* t19 = mpHuman;
-                                    f32 t26 = t19->getJobAdjustParam(38u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 2:
-                                {
-                                    uHuman* t20 = mpHuman;
-                                    t20->requestJustEffect();
-                                    uHuman* t22 = mpHuman;
-                                    f32 t26 = t22->getJobAdjustParam(37u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 3:
-                                {
-                                    uHuman* t23 = mpHuman;
-                                    t23->requestJustEffect();
-                                    uHuman* t25 = mpHuman;
-                                    f32 t26 = t25->getJobAdjustParam(39u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                default:
-                                {
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t17);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            cpJob07* t4 = t1->mpJob07;
-            t4->mActiveEndure = true;
-            mJustAction = false;
-            cpActionManager* t5 = t1->getActMgrPtr();
-            if (t5 == nullptr) {
-                getCustomSkillIDAndLevelFromActNo(4105u);
-                setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                uDDOModel* t9 = mpModel;
-                const cActParam* t10 = mpParam;
-                u32 t11 = t10->getMotNo0();
-                float t12 = 5.0f;
-                float t13 = 1.0f;
-                t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                uHuman* t15 = mpHuman;
-                cpActionManager* t16 = t15->getActMgrPtr();
-                if (t16 == nullptr) {
-                    mIsHitBraid = false;
-                    mIsHitFollow = false;
-                    mIsHitBraidEnd = false;
-                    mIsHitFollowEnd = false;
-                    uHuman* t36 = mpHuman;
-                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                    uHuman* t39 = mpHuman;
-                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                } else {
-                    u32 nowAct = t16->getActionNo();
-                    float t17 = 1.0f;
-                    switch (nowAct - 4107u) {
-                        case 0:
-                        {
-                            uHuman* t18 = mpHuman;
-                            f32 t26 = t18->getJobAdjustParam(36u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        case 1:
-                        {
-                            uHuman* t19 = mpHuman;
-                            f32 t26 = t19->getJobAdjustParam(38u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        case 2:
-                        {
-                            uHuman* t20 = mpHuman;
-                            t20->requestJustEffect();
-                            uHuman* t22 = mpHuman;
-                            f32 t26 = t22->getJobAdjustParam(37u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        case 3:
-                        {
-                            uHuman* t23 = mpHuman;
-                            t23->requestJustEffect();
-                            uHuman* t25 = mpHuman;
-                            f32 t26 = t25->getJobAdjustParam(39u);
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t26);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                        default:
-                        {
-                            uHuman* t27 = mpHuman;
-                            t27->setMotionSpeed(0u, t17);
-                            if ((nowAct - 4109u) > 1u) {
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            } else {
-                                sSound* t29 = sSound::getInstance();
-                                uHuman* t30 = mpHuman;
-                                cpMotionSe* t31 = t30->mpMotionSe;
-                                rSoundRequest* t32 = t31->getRequest(2u);
-                                uHuman* t34 = mpHuman;
-                                static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                mIsHitBraid = false;
-                                mIsHitFollow = false;
-                                mIsHitBraidEnd = false;
-                                mIsHitFollowEnd = false;
-                                uHuman* t36 = mpHuman;
-                                cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                uHuman* t39 = mpHuman;
-                                cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                            }
-                            break;
-                        }
-                    }
-                }
-            } else {
-                u32 t6 = t5->getActionNo();
-                if ((t6 - 4109u) > 26u) {
-                    getCustomSkillIDAndLevelFromActNo(4105u);
-                    setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                    uDDOModel* t9 = mpModel;
-                    const cActParam* t10 = mpParam;
-                    u32 t11 = t10->getMotNo0();
-                    float t12 = 5.0f;
-                    float t13 = 1.0f;
-                    t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                    uHuman* t15 = mpHuman;
-                    cpActionManager* t16 = t15->getActMgrPtr();
-                    if (t16 == nullptr) {
-                        mIsHitBraid = false;
-                        mIsHitFollow = false;
-                        mIsHitBraidEnd = false;
-                        mIsHitFollowEnd = false;
-                        uHuman* t36 = mpHuman;
-                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                        uHuman* t39 = mpHuman;
-                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                    } else {
-                        u32 nowAct = t16->getActionNo();
-                        float t17 = 1.0f;
-                        switch (nowAct - 4107u) {
-                            case 0:
-                            {
-                                uHuman* t18 = mpHuman;
-                                f32 t26 = t18->getJobAdjustParam(36u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 1:
-                            {
-                                uHuman* t19 = mpHuman;
-                                f32 t26 = t19->getJobAdjustParam(38u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 2:
-                            {
-                                uHuman* t20 = mpHuman;
-                                t20->requestJustEffect();
-                                uHuman* t22 = mpHuman;
-                                f32 t26 = t22->getJobAdjustParam(37u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            case 3:
-                            {
-                                uHuman* t23 = mpHuman;
-                                t23->requestJustEffect();
-                                uHuman* t25 = mpHuman;
-                                f32 t26 = t25->getJobAdjustParam(39u);
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t26);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                            default:
-                            {
-                                uHuman* t27 = mpHuman;
-                                t27->setMotionSpeed(0u, t17);
-                                if ((nowAct - 4109u) > 1u) {
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                } else {
-                                    sSound* t29 = sSound::getInstance();
-                                    uHuman* t30 = mpHuman;
-                                    cpMotionSe* t31 = t30->mpMotionSe;
-                                    rSoundRequest* t32 = t31->getRequest(2u);
-                                    uHuman* t34 = mpHuman;
-                                    static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                    mIsHitBraid = false;
-                                    mIsHitFollow = false;
-                                    mIsHitBraidEnd = false;
-                                    mIsHitFollowEnd = false;
-                                    uHuman* t36 = mpHuman;
-                                    cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                    t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                    uHuman* t39 = mpHuman;
-                                    cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                    t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                }
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    if (((0x5008003u >> ((t6 - 4109u) & 31u)) & 1u) == 0) {
-                        getCustomSkillIDAndLevelFromActNo(4105u);
-                        setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                        uDDOModel* t9 = mpModel;
-                        const cActParam* t10 = mpParam;
-                        u32 t11 = t10->getMotNo0();
-                        float t12 = 5.0f;
-                        float t13 = 1.0f;
-                        t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                        uHuman* t15 = mpHuman;
-                        cpActionManager* t16 = t15->getActMgrPtr();
-                        if (t16 == nullptr) {
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        } else {
-                            u32 nowAct = t16->getActionNo();
-                            float t17 = 1.0f;
-                            switch (nowAct - 4107u) {
-                                case 0:
-                                {
-                                    uHuman* t18 = mpHuman;
-                                    f32 t26 = t18->getJobAdjustParam(36u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 1:
-                                {
-                                    uHuman* t19 = mpHuman;
-                                    f32 t26 = t19->getJobAdjustParam(38u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 2:
-                                {
-                                    uHuman* t20 = mpHuman;
-                                    t20->requestJustEffect();
-                                    uHuman* t22 = mpHuman;
-                                    f32 t26 = t22->getJobAdjustParam(37u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 3:
-                                {
-                                    uHuman* t23 = mpHuman;
-                                    t23->requestJustEffect();
-                                    uHuman* t25 = mpHuman;
-                                    f32 t26 = t25->getJobAdjustParam(39u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                default:
-                                {
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t17);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                            }
-                        }
-                    } else {
-                        mJustAction = true;
-                        getCustomSkillIDAndLevelFromActNo(4105u);
-                        setCstmResource(nHuman::CUSTOM_SKILL_ID_06);
-                        uDDOModel* t9 = mpModel;
-                        const cActParam* t10 = mpParam;
-                        u32 t11 = t10->getMotNo0();
-                        float t12 = 5.0f;
-                        float t13 = 1.0f;
-                        t9->setDDOMotion(MOT_BASE, t11, true, 0u, t12, 0.0f, t13);
-                        uHuman* t15 = mpHuman;
-                        cpActionManager* t16 = t15->getActMgrPtr();
-                        if (t16 == nullptr) {
-                            mIsHitBraid = false;
-                            mIsHitFollow = false;
-                            mIsHitBraidEnd = false;
-                            mIsHitFollowEnd = false;
-                            uHuman* t36 = mpHuman;
-                            cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                            t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                            uHuman* t39 = mpHuman;
-                            cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                            t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                        } else {
-                            u32 nowAct = t16->getActionNo();
-                            float t17 = 1.0f;
-                            switch (nowAct - 4107u) {
-                                case 0:
-                                {
-                                    uHuman* t18 = mpHuman;
-                                    f32 t26 = t18->getJobAdjustParam(36u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 1:
-                                {
-                                    uHuman* t19 = mpHuman;
-                                    f32 t26 = t19->getJobAdjustParam(38u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 2:
-                                {
-                                    uHuman* t20 = mpHuman;
-                                    t20->requestJustEffect();
-                                    uHuman* t22 = mpHuman;
-                                    f32 t26 = t22->getJobAdjustParam(37u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                case 3:
-                                {
-                                    uHuman* t23 = mpHuman;
-                                    t23->requestJustEffect();
-                                    uHuman* t25 = mpHuman;
-                                    f32 t26 = t25->getJobAdjustParam(39u);
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t26);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                                default:
-                                {
-                                    uHuman* t27 = mpHuman;
-                                    t27->setMotionSpeed(0u, t17);
-                                    if ((nowAct - 4109u) > 1u) {
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    } else {
-                                        sSound* t29 = sSound::getInstance();
-                                        uHuman* t30 = mpHuman;
-                                        cpMotionSe* t31 = t30->mpMotionSe;
-                                        rSoundRequest* t32 = t31->getRequest(2u);
-                                        uHuman* t34 = mpHuman;
-                                        static_cast<sSoundExt*>(t29)->requestSeEx(t32, 101u, static_cast<MtObject*>(t34), static_cast<const uCoord*>(t34), -1);
-                                        mIsHitBraid = false;
-                                        mIsHitFollow = false;
-                                        mIsHitBraidEnd = false;
-                                        mIsHitFollowEnd = false;
-                                        uHuman* t36 = mpHuman;
-                                        cpSequenceCtrl* t37 = t36->getSequenceCtrlPtr();
-                                        t37->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
-                                        uHuman* t39 = mpHuman;
-                                        cpSequenceCtrl* t40 = t39->getSequenceCtrlPtr();
-                                        t40->setupSequenceCount(1, true, MOT_BASE, 1u, 17u);
-                                    }
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+        mpHuman->setMotionSpeed(MOT_BASE, motSpeed);
+        if (nowAct == nHuman::ACT_JOB07_CUSTOM06_RELEASE_LV1_JUST || nowAct == nHuman::ACT_JOB07_CUSTOM06_RELEASE_LV2_JUST) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(2), 101, mpHuman, mpHuman, -1);
         }
     }
+    mIsHitBraid = false;
+    mIsHitFollow = false;
+    mIsHitBraidEnd = false;
+    mIsHitFollowEnd = false;
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, nHuman::SEQ_PAGE_SEQ_CNT, nHuman::SEQ_SEQ_CNT0);
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(1, true, MOT_BASE, nHuman::SEQ_PAGE_SEQ_CNT, nHuman::SEQ_SEQ_CNT1);
 }
 
 void cJob07Custom06MajinBreakRelease::move() {
@@ -4018,12 +1453,8 @@ void cJob07Custom06MajinBreakRelease::final() {
     mpHuman->getObjCollisionPtr()->killNode(2u, mpParam->getUParam2());
 }
 
-MtObject* cJob07Custom06MajinBreakRelease::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom06MajinBreakRelease;
-}
-
-const MtDTI& cJob07Custom07DivineCounter00::getDTI() const {
-    return cJob07Custom07DivineCounter00::DTI;
+MtObject* cJob07Custom07DivineCounter00::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom07DivineCounter00;
 }
 
 void cJob07Custom07DivineCounter00::init() {
@@ -4073,180 +1504,34 @@ void cJob07Custom07DivineCounter00::init() {
 }
 
 void cJob07Custom07DivineCounter00::move() {
-    // Approximate from the ELF
-    this->cHumanCustomBase::move();
-    if (!mJustAction) {
-        mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
-        uHuman* t0 = mpHuman;
-        if (t0->mpJob07 == nullptr) {
-            if (this->cAction::mRno0 != 2) {
-                if (this->cAction::mRno0 == 1) {
-                    mpModel->setDDOMotion(MOT_BASE, 1166u, true, 0u, 5.0f, 0.0f, 1.0f);
-                    this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                } else {
-                    if (this->cAction::mRno0 == 0) {
-                        mNowTime = mpHuman->getDeltaTime() + mNowTime;
-                        if (mNowTime >= mWaitTime) {
-                            this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                        }
-                    }
-                }
-            } else {
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
+    cJob07CustomBase::move();
+    mpModel->mObjStatus |= 1;
+    mpModel->mObjStatus |= 0x2000;
+    if (mpHuman->mpJob07 != nullptr) {
+        if (mpHuman->mpJob07->checkCanDivineCounter()) {
+            if (mpHuman->isMyPlayer()) {
+                mpHuman->requestOutline(sEffectExt::OUTLINE_FT_CHARGE_CMP);
             }
-        } else {
-            if (!t0->mpJob07->checkCanDivineCounter()) {
-                if (this->cAction::mRno0 != 2) {
-                    if (this->cAction::mRno0 == 1) {
-                        mpModel->setDDOMotion(MOT_BASE, 1166u, true, 0u, 5.0f, 0.0f, 1.0f);
-                        this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                    } else {
-                        if (this->cAction::mRno0 == 0) {
-                            mNowTime = mpHuman->getDeltaTime() + mNowTime;
-                            if (mNowTime >= mWaitTime) {
-                                this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                            }
-                        }
-                    }
-                } else {
-                    if (isActionMotionEnd(MOT_BASE)) {
-                        endAction();
-                    }
-                }
-            } else {
-                if (t0->isMaster()) {
-                    if (t0->uDDOModel::mIsPlayer) {
-                        mpHuman->requestOutline(29u);
-                    }
-                }
-                mpHuman->getActionRequestPtr()->mEndAction = 4112;
-                endAction();
-                if (this->cAction::mRno0 != 2) {
-                    if (this->cAction::mRno0 == 1) {
-                        mpModel->setDDOMotion(MOT_BASE, 1166u, true, 0u, 5.0f, 0.0f, 1.0f);
-                        this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                    } else {
-                        if (this->cAction::mRno0 == 0) {
-                            mNowTime = mpHuman->getDeltaTime() + mNowTime;
-                            if (mNowTime >= mWaitTime) {
-                                this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                            }
-                        }
-                    }
-                } else {
-                    if (isActionMotionEnd(MOT_BASE)) {
-                        endAction();
-                    }
-                }
-            }
+            mpHuman->getActionRequestPtr()->setEndAction(nHuman::ACT_JOB07_CUSTOM07_SUCCESS);
+            endAction();
         }
-    } else {
-        if (mpHuman->getContextPlayerInfo() == nullptr) {
-            mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
-            uHuman* t0 = mpHuman;
-            if (t0->mpJob07 == nullptr) {
-                if (this->cAction::mRno0 != 2) {
-                    if (this->cAction::mRno0 == 1) {
-                        mpModel->setDDOMotion(MOT_BASE, 1166u, true, 0u, 5.0f, 0.0f, 1.0f);
-                        this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                    } else {
-                        if (this->cAction::mRno0 == 0) {
-                            mNowTime = mpHuman->getDeltaTime() + mNowTime;
-                            if (mNowTime >= mWaitTime) {
-                                this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                            }
-                        }
-                    }
-                } else {
-                    if (isActionMotionEnd(MOT_BASE)) {
-                        endAction();
-                    }
-                }
-            } else {
-                if (!t0->mpJob07->checkCanDivineCounter()) {
-                    if (this->cAction::mRno0 != 2) {
-                        if (this->cAction::mRno0 == 1) {
-                            mpModel->setDDOMotion(MOT_BASE, 1166u, true, 0u, 5.0f, 0.0f, 1.0f);
-                            this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                        } else {
-                            if (this->cAction::mRno0 == 0) {
-                                mNowTime = mpHuman->getDeltaTime() + mNowTime;
-                                if (mNowTime >= mWaitTime) {
-                                    this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                                }
-                            }
-                        }
-                    } else {
-                        if (isActionMotionEnd(MOT_BASE)) {
-                            endAction();
-                        }
-                    }
-                } else {
-                    if (t0->isMaster()) {
-                        if (t0->uDDOModel::mIsPlayer) {
-                            mpHuman->requestOutline(29u);
-                        }
-                    }
-                    mpHuman->getActionRequestPtr()->mEndAction = 4112;
-                    endAction();
-                    if (this->cAction::mRno0 != 2) {
-                        if (this->cAction::mRno0 == 1) {
-                            mpModel->setDDOMotion(MOT_BASE, 1166u, true, 0u, 5.0f, 0.0f, 1.0f);
-                            this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                        } else {
-                            if (this->cAction::mRno0 == 0) {
-                                mNowTime = mpHuman->getDeltaTime() + mNowTime;
-                                if (mNowTime >= mWaitTime) {
-                                    this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                                }
-                            }
-                        }
-                    } else {
-                        if (isActionMotionEnd(MOT_BASE)) {
-                            endAction();
-                        }
-                    }
-                }
-            }
-        } else {
-            s32 ab_lv;
-            s32 ab_param;
-            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
-                mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
-            }
-            mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
-            uHuman* t0 = mpHuman;
-            if (t0->mpJob07 != nullptr) {
-                if (t0->mpJob07->checkCanDivineCounter()) {
-                    if (t0->isMaster()) {
-                        if (t0->uDDOModel::mIsPlayer) {
-                            mpHuman->requestOutline(29u);
-                        }
-                    }
-                    mpHuman->getActionRequestPtr()->mEndAction = 4112;
-                    endAction();
-                }
-            }
-            if (this->cAction::mRno0 != 2) {
-                if (this->cAction::mRno0 == 1) {
-                    mpModel->setDDOMotion(MOT_BASE, 1166u, true, 0u, 5.0f, 0.0f, 1.0f);
-                    this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                } else {
-                    if (this->cAction::mRno0 == 0) {
-                        mNowTime = mpHuman->getDeltaTime() + mNowTime;
-                        if (mNowTime >= mWaitTime) {
-                            this->cAction::mRno0 = static_cast<unsigned char>(this->cAction::mRno0 + 1);
-                        }
-                    }
-                }
-            } else {
-                if (isActionMotionEnd(MOT_BASE)) {
-                    endAction();
-                }
-            }
+    }
+    switch (mRno0) {
+    case 0:
+        mNowTime += mpHuman->getDeltaTime();
+        if (mNowTime >= mWaitTime) {
+            mRno0++;
         }
+        break;
+    case 1:
+        mpModel->setDDOMotion(nHuman::MOT_JOB07_MUSHIN_GIRI_FAILED, true, 0, 5.0f, 0.0f, 1.0f);
+        mRno0++;
+        break;
+    case 2:
+        if (isActionMotionEnd(MOT_BASE)) {
+            endAction();
+        }
+        break;
     }
 }
 
@@ -4255,12 +1540,8 @@ void cJob07Custom07DivineCounter00::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom07DivineCounter00::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom07DivineCounter00;
-}
-
-const MtDTI& cJob07Custom07DivineCounter01::getDTI() const {
-    return cJob07Custom07DivineCounter01::DTI;
+MtObject* cJob07Custom07DivineCounter01::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom07DivineCounter01;
 }
 
 void cJob07Custom07DivineCounter01::init() {
@@ -4324,12 +1605,8 @@ void cJob07Custom07DivineCounter01::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom07DivineCounter01::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom07DivineCounter01;
-}
-
-const MtDTI& cJob07Custom08AirStrike::getDTI() const {
-    return cJob07Custom08AirStrike::DTI;
+MtObject* cJob07Custom08AirStrike::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom08AirStrike;
 }
 
 void cJob07Custom08AirStrike::init() {
@@ -4388,17 +1665,31 @@ void cJob07Custom08AirStrike::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom08AirStrike::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom08AirStrike;
+MtObject* cJob07Custom09AttitudeOfFury::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom09AttitudeOfFury;
 }
 
-const MtDTI& cJob07Custom09AttitudeOfFury::getDTI() const {
-    return cJob07Custom09AttitudeOfFury::DTI;
-}
-
-__attribute__((weak)) void cJob07Custom09AttitudeOfFury::init() {
-    DDON_STUB("cJob07Custom09AttitudeOfFury::init")
-    /* stub */
+void cJob07Custom09AttitudeOfFury::init() {
+    cJob07CustomBase::init();
+    mIsJumpInit = false;
+    u32 ActNo = nHuman::ACT_JOB07_CUSTOM09;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(nHuman::CUSTOM_SKILL_ID_09);
+    u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
+    if (nowAct == nHuman::ACT_JOB07_CUSTOM09) {
+        mpModel->mVelocity = MtVector3::AxisY * -10.0f;
+        mpModel->mAcceleration = MtVector3::Zero;
+        mpModel->setDDOMotion(nHuman::MOT_JOB07_ATTITUDE_OF_FURY, true, 0, -1.0f, 0.0f, 1.0f);
+    } else {
+        mpModel->setDDOMotion(nHuman::MOT_JOB07_ATTITUDE_OF_FURY_AIR, true, 0, 5.0f, 0.0f, 1.0f);
+        mpHuman->getActionRequestPtr()->setEndAction(nHuman::ACT_FALL);
+        mpHuman->getActionRequestPtr()->setLandAction(-1);
+    }
+    if (mpHuman->getJob() == nHuman::JOB_ID_07 && mpHuman->mpJob07 != nullptr) {
+        mpHuman->mpJob07->NoticeAttitudeOfFury();
+        mpHuman->mpJob07->resetIsEndureSuccess();
+        mpHuman->mpJob07->setActiveEndure(true);
+    }
 }
 
 void cJob07Custom09AttitudeOfFury::move() {
@@ -4445,12 +1736,8 @@ void cJob07Custom09AttitudeOfFury::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom09AttitudeOfFury::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom09AttitudeOfFury;
-}
-
-const MtDTI& cJob07Custom10WindmillSword::getDTI() const {
-    return cJob07Custom10WindmillSword::DTI;
+MtObject* cJob07Custom10WindmillSword::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom10WindmillSword;
 }
 
 void cJob07Custom10WindmillSword::init() {
@@ -4560,12 +1847,8 @@ void cJob07Custom10WindmillSword::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom10WindmillSword::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom10WindmillSword;
-}
-
-const MtDTI& cJob07Custom10WindmillSwordFinish::getDTI() const {
-    return cJob07Custom10WindmillSwordFinish::DTI;
+MtObject* cJob07Custom10WindmillSwordFinish::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom10WindmillSwordFinish;
 }
 
 void cJob07Custom10WindmillSwordFinish::init() {
@@ -4624,17 +1907,27 @@ void cJob07Custom10WindmillSwordFinish::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom10WindmillSwordFinish::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom10WindmillSwordFinish;
+MtObject* cJob07Custom11PurificationBringerBegin::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom11PurificationBringerBegin;
 }
 
-const MtDTI& cJob07Custom11PurificationBringerBegin::getDTI() const {
-    return cJob07Custom11PurificationBringerBegin::DTI;
-}
-
-__attribute__((weak)) void cJob07Custom11PurificationBringerBegin::init() {
-    DDON_STUB("cJob07Custom11PurificationBringerBegin::init")
-    /* stub */
+void cJob07Custom11PurificationBringerBegin::init() {
+    this->cJob07CustomBase::init();
+    u32 ActNo = 4118u;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(nHuman::CUSTOM_SKILL_ID_11);
+    if (mpParam->getParam0() != 0u) {
+        mpModel->setDDOMotion(1175u, true, 0u, -1.0f, 0.0f, 1.0f);
+        rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(static_cast<cpEffectProvider::EPV_TYPE>(mpHuman->getCustomEffectEpvIndex(mCustomSkillID)));
+        sEffectExt::EfcParam param;
+        rEffectProvider::EffectParam* pProParam = pEpv->getEffectInfo()->getEffectParam(2, 0);
+        if (pProParam != nullptr) {
+            param.setParent(mpHuman, pProParam->getJointNo());
+        }
+        mpHuman->mpEffectStatusManager->setSynchronizeEffect(0x40000000000000ul, sEffectExt::EFC_END_TYPE_FINISH, pEpv, 2, 0, param, mpHuman);
+    } else {
+        mpModel->setDDOMotion(1174u, true, 0u, -1.0f, 0.0f, 1.0f);
+    }
 }
 
 void cJob07Custom11PurificationBringerBegin::move() {
@@ -4676,84 +1969,8 @@ void cJob07Custom11PurificationBringerBegin::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom11PurificationBringerBegin::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom11PurificationBringerBegin;
-}
-
-const MtDTI& cJob07Custom11PurificationBringerFinish::getDTI() const {
-    return cJob07Custom11PurificationBringerFinish::DTI;
-}
-
-void cJob07Custom11PurificationBringerFinish::init() {
-    this->cHumanCustomBase::init();
-    if (mpHuman->mpContextPlayerInfo != nullptr) {
-        if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
-            mpHuman->mpJob07->mActiveEndure = true;
-        }
-    }
-    mJustAction = false;
-    if (mpHuman->getActMgrPtr() != nullptr) {
-        u32 t0 = mpHuman->getActMgrPtr()->getActionNo();
-        if ((t0 - 4109u) <= 26u) {
-            if (((0x5008003u >> ((t0 - 4109u) & 31u)) & 1u) != 0) {
-                mJustAction = true;
-            }
-        }
-        getCustomSkillIDAndLevelFromActNo(4118u);
-        setCstmResource(nHuman::CUSTOM_SKILL_ID_11);
-        if (mpParam->mParam0 != 0) {
-            if (static_cast<int>(mSkillLv) > 5) {
-                mpModel->setDDOMotion(MOT_BASE, 1180u, true, 0u, -1.0f, 0.0f, 1.0f);
-            } else {
-                mpModel->setDDOMotion(MOT_BASE, 1177u, true, 0u, -1.0f, 0.0f, 1.0f);
-            }
-        } else {
-            mpModel->setDDOMotion(MOT_BASE, 1176u, false, 0u, -1.0f, 0.0f, 1.0f);
-        }
-    } else {
-        getCustomSkillIDAndLevelFromActNo(4118u);
-        setCstmResource(nHuman::CUSTOM_SKILL_ID_11);
-        if (mpParam->mParam0 != 0) {
-            if (static_cast<int>(mSkillLv) > 5) {
-                mpModel->setDDOMotion(MOT_BASE, 1180u, true, 0u, -1.0f, 0.0f, 1.0f);
-            } else {
-                mpModel->setDDOMotion(MOT_BASE, 1177u, true, 0u, -1.0f, 0.0f, 1.0f);
-            }
-        } else {
-            mpModel->setDDOMotion(MOT_BASE, 1176u, false, 0u, -1.0f, 0.0f, 1.0f);
-        }
-    }
-}
-
-void cJob07Custom11PurificationBringerFinish::move() {
-    this->cHumanCustomBase::move();
-    if (mJustAction) {
-        if (mpHuman->getContextPlayerInfo() != nullptr) {
-            s32 ab_lv;
-            s32 ab_param;
-            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
-                mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
-            }
-        }
-    }
-    mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cJob07Custom11PurificationBringerFinish::final() {
-    this->cHumanActBase::final();
-    mpHuman->resetCstmMotionList();
-}
-
-MtObject* cJob07Custom11PurificationBringerFinish::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom11PurificationBringerFinish;
-}
-
-const MtDTI& cJob07Custom11PurificationBringerLoop::getDTI() const {
-    return cJob07Custom11PurificationBringerLoop::DTI;
+MtObject* cJob07Custom11PurificationBringerLoop::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom11PurificationBringerLoop;
 }
 
 void cJob07Custom11PurificationBringerLoop::init() {
@@ -4883,9 +2100,66 @@ void cJob07Custom11PurificationBringerLoop::init() {
     }
 }
 
-__attribute__((weak)) void cJob07Custom11PurificationBringerLoop::move() {
-    DDON_STUB("cJob07Custom11PurificationBringerLoop::move")
-    /* stub */
+void cJob07Custom11PurificationBringerLoop::move() {
+    cJob07CustomBase::move();
+    mpModel->mObjStatus |= 0x2001ul;
+    u32 MotNo = (mpParam->getParam0() != 0) ? 0x497 : 0x496;
+    if (mpParam->getParam0() != 0) {
+        nHumanActUtility::reqOnSyncFlag(mpHuman, 0x40000000000000ul);
+    }
+    f32 frame = 0.0f;
+    cpInput::stMoveInfo& moveInfo = mpHuman->getInputPtr()->mMoveInfo;
+    if (mpHuman->isMaster()) {
+        if (moveInfo.speed > 0.3f) {
+            mIsMove = true;
+        } else {
+            mIsMove = false;
+        }
+    } else {
+        MtVector3 targetPos = mpHuman->getContextInterface().getNetPos();
+        f32 lengthSq = (targetPos - mpModel->mPos).lengthSq();
+        if (mIsMove) {
+            if (lengthSq < 400.0f) {
+                mIsMove = false;
+            }
+        } else {
+            if (lengthSq >= 8100.0f) {
+                mIsMove = true;
+            }
+        }
+    }
+    if (mIsMove) {
+        f32 moveSpeed = 0.0f;
+        f32 targetAngle = 0.0f;
+        if (mpParam->getParam0() != 0) {
+            MotNo = 0x49b;
+        } else {
+            MotNo = 0x49a;
+        }
+        if (mpHuman->isMaster()) {
+            if (mpParam->getParam0() != 0) {
+                moveSpeed = mpHuman->getJobAdjustParam(0x3e);
+            } else {
+                moveSpeed = mpHuman->getJobAdjustParam(0x3d);
+            }
+            targetAngle = moveInfo.angle;
+            mpModel->mVelocity = nDDOMath::calcVelocityXZ(moveSpeed, targetAngle);
+            mpModel->mVelocity *= moveInfo.speed;
+            mpHuman->setMotionSpeed(0, moveInfo.speed);
+        } else {
+            MtVector3 targetPos = mpHuman->getContextInterface().getNetPos();
+            targetAngle = nDDOMath::getTargetRadianY(targetPos, mpModel->getWorldPos());
+        }
+        f32 limitAngle = mpHuman->getJobAdjustParam(0x3c);
+        nDDOMath::getDifference(targetAngle, mpHuman->getAngle().y);
+        mpHuman->setFinalAngleY(targetAngle, 0.2f);
+    } else {
+        mpModel->mVelocity = MtVector3::Zero;
+        frame = 30.0f;
+    }
+    if (MotNo != mpModel->getMotionNo(0)) {
+        mpModel->setDDOMotion(MotNo, false, 1u, 15.0f, frame, 1.0f);
+    }
 }
 
 void cJob07Custom11PurificationBringerLoop::final() {
@@ -4893,13 +2167,76 @@ void cJob07Custom11PurificationBringerLoop::final() {
     mpHuman->resetCstmMotionList();
 }
 
-__attribute__((weak)) MtObject* cJob07Custom11PurificationBringerLoop::MyDTI::newInstance() const {
-    DDON_STUB("cJob07Custom11PurificationBringerLoop::MyDTI::newInstance")
-    return nullptr;
+MtObject* cJob07Custom11PurificationBringerFinish::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom11PurificationBringerFinish;
 }
 
-const MtDTI& cJob07Custom12CaelumMitte::getDTI() const {
-    return cJob07Custom12CaelumMitte::DTI;
+void cJob07Custom11PurificationBringerFinish::init() {
+    this->cHumanCustomBase::init();
+    if (mpHuman->mpContextPlayerInfo != nullptr) {
+        if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
+            mpHuman->mpJob07->mActiveEndure = true;
+        }
+    }
+    mJustAction = false;
+    if (mpHuman->getActMgrPtr() != nullptr) {
+        u32 t0 = mpHuman->getActMgrPtr()->getActionNo();
+        if ((t0 - 4109u) <= 26u) {
+            if (((0x5008003u >> ((t0 - 4109u) & 31u)) & 1u) != 0) {
+                mJustAction = true;
+            }
+        }
+        getCustomSkillIDAndLevelFromActNo(4118u);
+        setCstmResource(nHuman::CUSTOM_SKILL_ID_11);
+        if (mpParam->mParam0 != 0) {
+            if (static_cast<int>(mSkillLv) > 5) {
+                mpModel->setDDOMotion(MOT_BASE, 1180u, true, 0u, -1.0f, 0.0f, 1.0f);
+            } else {
+                mpModel->setDDOMotion(MOT_BASE, 1177u, true, 0u, -1.0f, 0.0f, 1.0f);
+            }
+        } else {
+            mpModel->setDDOMotion(MOT_BASE, 1176u, false, 0u, -1.0f, 0.0f, 1.0f);
+        }
+    } else {
+        getCustomSkillIDAndLevelFromActNo(4118u);
+        setCstmResource(nHuman::CUSTOM_SKILL_ID_11);
+        if (mpParam->mParam0 != 0) {
+            if (static_cast<int>(mSkillLv) > 5) {
+                mpModel->setDDOMotion(MOT_BASE, 1180u, true, 0u, -1.0f, 0.0f, 1.0f);
+            } else {
+                mpModel->setDDOMotion(MOT_BASE, 1177u, true, 0u, -1.0f, 0.0f, 1.0f);
+            }
+        } else {
+            mpModel->setDDOMotion(MOT_BASE, 1176u, false, 0u, -1.0f, 0.0f, 1.0f);
+        }
+    }
+}
+
+void cJob07Custom11PurificationBringerFinish::move() {
+    this->cHumanCustomBase::move();
+    if (mJustAction) {
+        if (mpHuman->getContextPlayerInfo() != nullptr) {
+            s32 ab_lv;
+            s32 ab_param;
+            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
+                mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
+            }
+        }
+    }
+    mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        return;
+    }
+    endAction();
+}
+
+void cJob07Custom11PurificationBringerFinish::final() {
+    this->cHumanActBase::final();
+    mpHuman->resetCstmMotionList();
+}
+
+MtObject* cJob07Custom12CaelumMitte::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom12CaelumMitte;
 }
 
 void cJob07Custom12CaelumMitte::init() {
@@ -4937,64 +2274,20 @@ void cJob07Custom12CaelumMitte::init() {
 }
 
 void cJob07Custom12CaelumMitte::move() {
-    // Approximate from the ELF
-    this->cHumanCustomBase::move();
-    if (!mJustAction) {
-        mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
-        if (isActionMotionEnd(MOT_BASE)) {
-            mpHuman->getActionRequestPtr()->mEndAction = 4126;
-            endAction();
-        }
-        if (mpHuman->isMaster()) {
-            if (nHumanActUtility::cheakSequence(*mpHuman, 16u, 1u, MOT_BASE)) {
-                if (mpHuman->mpKeyCommand->mAttackLockOnTarget.mpPtr == nullptr) {
-                    if (mpHuman->getInputPtr()->mMoveInfo.type != 0) {
-                        mpHuman->setFinalAngleYByFrame(mpHuman->getInputPtr()->mMoveInfo.angle, 3.0f);
-                    }
-                } else {
-                    mpHuman->setFinalAimPosByFrame(mpHuman->mPos, mpHuman->mpKeyCommand->mAttackLockOnTarget.mpPtr->mPos, 3.0f);
-                }
-            }
-        }
-    } else {
-        if (mpHuman->getContextPlayerInfo() == nullptr) {
-            mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
-            if (isActionMotionEnd(MOT_BASE)) {
-                mpHuman->getActionRequestPtr()->mEndAction = 4126;
-                endAction();
-            }
-            if (mpHuman->isMaster()) {
-                if (nHumanActUtility::cheakSequence(*mpHuman, 16u, 1u, MOT_BASE)) {
-                    if (mpHuman->mpKeyCommand->mAttackLockOnTarget.mpPtr == nullptr) {
-                        if (mpHuman->getInputPtr()->mMoveInfo.type != 0) {
-                            mpHuman->setFinalAngleYByFrame(mpHuman->getInputPtr()->mMoveInfo.angle, 3.0f);
-                        }
-                    } else {
-                        mpHuman->setFinalAimPosByFrame(mpHuman->mPos, mpHuman->mpKeyCommand->mAttackLockOnTarget.mpPtr->mPos, 3.0f);
-                    }
-                }
-            }
-        } else {
-            s32 ab_lv;
-            s32 ab_param;
-            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
-                mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
-            }
-            mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
-            if (isActionMotionEnd(MOT_BASE)) {
-                mpHuman->getActionRequestPtr()->mEndAction = 4126;
-                endAction();
-            }
-            if (mpHuman->isMaster()) {
-                if (nHumanActUtility::cheakSequence(*mpHuman, 16u, 1u, MOT_BASE)) {
-                    if (mpHuman->mpKeyCommand->mAttackLockOnTarget.mpPtr != nullptr) {
-                        mpHuman->setFinalAimPosByFrame(mpHuman->mPos, mpHuman->mpKeyCommand->mAttackLockOnTarget.mpPtr->mPos, 3.0f);
-                    } else {
-                        if (mpHuman->getInputPtr()->mMoveInfo.type != 0) {
-                            mpHuman->setFinalAngleYByFrame(mpHuman->getInputPtr()->mMoveInfo.angle, 3.0f);
-                        }
-                    }
-                }
+    cJob07CustomBase::move();
+    mpModel->mObjStatus |= 1;
+    mpModel->mObjStatus |= 0x2000;
+    if (isActionMotionEnd(MOT_BASE)) {
+        mpHuman->getActionRequestPtr()->setEndAction(nHuman::ACT_JOB07_CUSTOM12_JUMP);
+        endAction();
+    }
+    if (mpHuman->isMaster()) {
+        if (nHumanActUtility::cheakSequence(*mpHuman, nHuman::SEQ_SEQ_CNT0, nHuman::SEQ_PAGE_SEQ_CNT, MOT_BASE)) {
+            cGeneralPoint* tgt = mpHuman->mpKeyCommand->mAttackLockOnTarget.get();
+            if (tgt != nullptr) {
+                mpHuman->setFinalAimPosByFrame(mpHuman->getPos(), tgt->mPos, 3.0f);
+            } else if (mpHuman->getInputPtr()->mMoveInfo.type != 0) {
+                mpHuman->setFinalAngleYByFrame(mpHuman->getInputPtr()->mMoveInfo.angle, 3.0f);
             }
         }
     }
@@ -5005,13 +2298,8 @@ void cJob07Custom12CaelumMitte::final() {
     mpHuman->resetCstmMotionList();
 }
 
-__attribute__((weak)) MtObject* cJob07Custom12CaelumMitte::MyDTI::newInstance() const {
-    DDON_STUB("cJob07Custom12CaelumMitte::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cJob07Custom12CaelumMitteJump::getDTI() const {
-    return cJob07Custom12CaelumMitteJump::DTI;
+MtObject* cJob07Custom12CaelumMitteJump::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom12CaelumMitteJump;
 }
 
 void cJob07Custom12CaelumMitteJump::init() {
@@ -5071,13 +2359,8 @@ void cJob07Custom12CaelumMitteJump::final() {
     mpHuman->resetCstmMotionList();
 }
 
-__attribute__((weak)) MtObject* cJob07Custom12CaelumMitteJump::MyDTI::newInstance() const {
-    DDON_STUB("cJob07Custom12CaelumMitteJump::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cJob07Custom12CaelumMitteLand::getDTI() const {
-    return cJob07Custom12CaelumMitteLand::DTI;
+MtObject* cJob07Custom12CaelumMitteLand::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom12CaelumMitteLand;
 }
 
 void cJob07Custom12CaelumMitteLand::init() {
@@ -5266,13 +2549,8 @@ void cJob07Custom12CaelumMitteLand::final() {
     mpHuman->resetCstmMotionList();
 }
 
-__attribute__((weak)) MtObject* cJob07Custom12CaelumMitteLand::MyDTI::newInstance() const {
-    DDON_STUB("cJob07Custom12CaelumMitteLand::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cJob07Custom13::getDTI() const {
-    return cJob07Custom13::DTI;
+MtObject* cJob07Custom13::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom13;
 }
 
 void cJob07Custom13::init() {
@@ -5304,9 +2582,120 @@ void cJob07Custom13::init() {
     setInterpolatePos4AtkAct(*mpHuman, 20.0f);
 }
 
-__attribute__((weak)) void cJob07Custom13::move() {
-    DDON_STUB("cJob07Custom13::move")
-    /* stub */
+void cJob07Custom13::move() {
+    cHumanActBase::move();
+    mpHuman->mObjStatus |= 0x2020;
+    if (checkEscape()) {
+        return;
+    }
+    updateClimbInterpolatePos(*mpHuman);
+    uHuman::cEnemyClimbInfo* climbInfo = mpHuman->getEnemyClimbInfo();
+    followCapsule(climbInfo, mpHuman);
+    if (!findClimbCapsuleError()) {
+        if (mpHuman->getActionRequestPtr() != nullptr) {
+            mpHuman->getActionRequestPtr()->requestAction(nHuman::ACT_FALL);
+        }
+        return;
+    }
+    switch (mRno) {
+    case 0:
+        if (isActionMotionEnd(MOT_BASE)) {
+            if (mIsRight) {
+                mpHuman->setDDOMotion(nHuman::MOT_JOB07_CUSTOM_13_ATTACK_RIGHT, true, 0, -1.0f, 0.0f, 1.0f);
+            } else {
+                mpHuman->setDDOMotion(nHuman::MOT_JOB07_CUSTOM_13_ATTACK_LEFT, true, 0, -1.0f, 0.0f, 1.0f);
+            }
+            mIsRight = !mIsRight;
+            if (mSkillLv >= nHuman::HM_SKILL_LV_06) {
+                f32 speedupCount = mpHuman->getJobAdjustParam(72);
+                f32 speedupRate = mpHuman->getJobAdjustParam(73);
+                if (mCount >= speedupCount) {
+                    mpHuman->setMotionSpeed(0, speedupRate);
+                }
+            }
+            mRno = 2;
+        }
+        break;
+    case 1: {
+        u32 MotNo;
+        if (mIsRight) {
+            MotNo = nHuman::MOT_JOB07_CUSTOM_13_ATTACK_RIGHT;
+        } else {
+            MotNo = nHuman::MOT_JOB07_CUSTOM_13_ATTACK_LEFT;
+        }
+        if (mSkillLv >= nHuman::HM_SKILL_LV_06) {
+            f32 speedupCount = mpHuman->getJobAdjustParam(72);
+            f32 speedupRate = mpHuman->getJobAdjustParam(73);
+            if (mCount >= speedupCount) {
+                mpHuman->setMotionSpeed(0, speedupRate);
+                if (!mIsPlayEffect) {
+                    mIsPlayEffect = true;
+                    mpHuman->requestOutline(12);
+                    rEffectProvider* pEpv = mpHuman->mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_COMMON);
+                    sEffectExt::EfcParam param;
+                    param.setParent(mpHuman, -1);
+                    static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 3, 6, param, mpHuman);
+                    static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(2), 101, mpHuman, mpHuman, -1);
+                    if (mIsRight) {
+                        MotNo = nHuman::MOT_JOB07_CUSTOM_13_ATTACK_RIGHT_SHOUT;
+                    } else {
+                        MotNo = nHuman::MOT_JOB07_CUSTOM_13_ATTACK_LEFT_SHOUT;
+                    }
+                }
+            }
+        }
+        mpHuman->setDDOMotion(MotNo, true, 0, -1.0f, 0.0f, 1.0f);
+        mIsRight = !mIsRight;
+        ++mRno;
+        break;
+    }
+    case 2:
+        if (mpModel->isMaster()) {
+            u32 needRendaCount = static_cast<u32>(mpHuman->getJobAdjustParam(67));
+            mpHuman->getInputPtr()->startRendaCheck(1000.0f, needRendaCount, mBtnInfo, 1.0f);
+        }
+        if (mSkillLv >= nHuman::HM_SKILL_LV_06) {
+            f32 speedupCount = mpHuman->getJobAdjustParam(72);
+            f32 speedupRate = mpHuman->getJobAdjustParam(73);
+            if (mCount >= speedupCount) {
+                mpHuman->setMotionSpeed(0, speedupRate);
+            }
+        }
+        ++mRno;
+    case 3:
+        if (isActionMotionEnd(MOT_BASE)) {
+            mIsLoop = true;
+            f32 maxCount = 5.0f;
+            f32 minCount = 2.0f;
+            if (mSkillLv >= nHuman::HM_SKILL_LV_06) {
+                maxCount = mpHuman->getJobAdjustParam(71) - 1.0f;
+                minCount = mpHuman->getJobAdjustParam(70) - 1.0f;
+            } else {
+                maxCount = mpHuman->getJobAdjustParam(69) - 1.0f;
+                minCount = mpHuman->getJobAdjustParam(68) - 1.0f;
+            }
+            if (mCount >= maxCount) {
+                ++mRno;
+            } else if (mpModel->isMaster() && !mpHuman->getInputPtr()->isRendaSuccess()) {
+                if (mCount < minCount) {
+                    mRno = 1;
+                } else {
+                    ++mRno;
+                }
+            } else {
+                mRno = 1;
+            }
+            mpHuman->getInputPtr()->endRendaCheck();
+            mCount += 1.0f;
+        }
+        break;
+    case 4:
+        if (isActionMotionEnd(MOT_BASE) && mpModel->isMaster()) {
+            mpHuman->getActionRequestPtr()->setEndAction(nHuman::ACT_JOB07_CUSTOM13_END);
+            endAction();
+        }
+        break;
+    }
 }
 
 void cJob07Custom13::final() {
@@ -5331,12 +2720,8 @@ void cJob07Custom13::final() {
     }
 }
 
-MtObject* cJob07Custom13::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom13;
-}
-
-const MtDTI& cJob07Custom13End::getDTI() const {
-    return cJob07Custom13End::DTI;
+MtObject* cJob07Custom13End::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom13End;
 }
 
 void cJob07Custom13End::init() {
@@ -5392,12 +2777,8 @@ void cJob07Custom13End::final() {
     mpHuman->resetCstmMotionSe();
 }
 
-MtObject* cJob07Custom13End::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom13End;
-}
-
-const MtDTI& cJob07Custom14::getDTI() const {
-    return cJob07Custom14::DTI;
+MtObject* cJob07Custom14::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom14;
 }
 
 void cJob07Custom14::init() {
@@ -5494,12 +2875,92 @@ void cJob07Custom14::final() {
     t1->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom14::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom14;
+MtObject* cJob07Custom14Release::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom14Release;
 }
 
-const MtDTI& cJob07Custom14Air::getDTI() const {
-    return cJob07Custom14Air::DTI;
+void cJob07Custom14Release::init() {
+    cJob07CustomBase::init();
+    u32 ActNo = nHuman::ACT_JOB07_CUSTOM14;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(nHuman::CUSTOM_SKILL_ID_14);
+    mpModel->setDDOMotion(mpParam->getUParam0(), true, 0, 5.0f, 0.0f, 1.0f);
+    if (mpHuman->getActMgrPtr() != nullptr) {
+        u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
+        f32 motSpeed = 1.0f;
+        switch (nowAct) {
+        case nHuman::ACT_JOB07_CUSTOM14_FINISH:
+            motSpeed = mpHuman->getJobAdjustParam(86);
+            break;
+        case nHuman::ACT_JOB07_CUSTOM14_FINISH_MIDDLE:
+            motSpeed = mpHuman->getJobAdjustParam(87);
+            break;
+        case nHuman::ACT_JOB07_CUSTOM14_FINISH_MIDDLE_JUST:
+            mpHuman->requestJustEffect();
+            motSpeed = mpHuman->getJobAdjustParam(88);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(2), 102, mpHuman, mpHuman, -1);
+            break;
+        case nHuman::ACT_JOB07_CUSTOM14_FINISH_BIG:
+            motSpeed = mpHuman->getJobAdjustParam(89);
+            break;
+        case nHuman::ACT_JOB07_CUSTOM14_FINISH_BIG_JUST:
+            mpHuman->requestJustEffect();
+            motSpeed = mpHuman->getJobAdjustParam(90);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(mpHuman->mpMotionSe->getRequest(2), 102, mpHuman, mpHuman, -1);
+            break;
+        }
+        mpHuman->setMotionSpeed(MOT_BASE, motSpeed);
+    }
+    if (mpHuman->mpJob07 != nullptr) {
+        mpHuman->mpJob07->setIsAttackHitDownEnemy(false);
+    }
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, nHuman::SEQ_PAGE_SEQ_CNT, nHuman::SEQ_SEQ_CNT0);
+}
+
+void cJob07Custom14Release::move() {
+    this->cHumanCustomBase::move();
+    if (mJustAction) {
+        if (mpHuman->getContextPlayerInfo() != nullptr) {
+            s32 ab_lv;
+            s32 ab_param;
+            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
+                mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
+            }
+        }
+    }
+    mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
+    cpJob07* v2_0;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) <= 0) {
+            return;
+        } else {
+            if (!mpHuman->mpJob07->isAttackHitDownEnemy()) {
+                return;
+            } else {
+                v2_0 = mpHuman->mpJob07;
+            }
+        }
+    } else {
+        v2_0 = mpHuman->mpJob07;
+    }
+    if (v2_0 != nullptr) {
+        if (v2_0->isAttackHitDownEnemy()) {
+            setEndAction(4136u);
+            endAction();
+            return;
+        }
+    }
+    setEndAction(4139u);
+    endAction();
+}
+
+void cJob07Custom14Release::final() {
+    this->cHumanActBase::final();
+    mpHuman->resetCstmMotionList();
+}
+
+MtObject* cJob07Custom14Air::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom14Air;
 }
 
 void cJob07Custom14Air::init() {
@@ -5561,12 +3022,82 @@ void cJob07Custom14Air::final() {
     mpHuman->resetCstmMotionList();
 }
 
-MtObject* cJob07Custom14Air::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom14Air;
+MtObject* cJob07Custom14Land::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom14Land;
 }
 
-const MtDTI& cJob07Custom14End::getDTI() const {
-    return cJob07Custom14End::DTI;
+void cJob07Custom14Land::init() {
+    cJob07CustomBase::init();
+    mpHuman->mVelocity.x = 0.0f;
+    mpHuman->mVelocity.z = 0.0f;
+    u32 ActNo = 4130;
+    getCustomSkillIDAndLevelFromActNo(ActNo);
+    setCstmResource(mCustomSkillID);
+    if (mpHuman->mpAltitudeFallCtrl != nullptr) {
+        f32 distance = mpHuman->mpAltitudeFallCtrl->getLastFallDistance();
+        bool isLv6 = mSkillLv >= nHuman::HM_SKILL_LV_06;
+        if (distance < -mpHuman->getJobAdjustParam(94) && isLv6) {
+            mpHuman->setDDOMotion(1162u, true, 0u, -1.0f, 0.0f, 1.0f);
+        } else if (distance < -mpHuman->getJobAdjustParam(93) && isLv6) {
+            mpHuman->setDDOMotion(1161u, true, 0u, -1.0f, 0.0f, 1.0f);
+        } else if (distance < -mpHuman->getJobAdjustParam(92)) {
+            mpHuman->setDDOMotion(1160u, true, 0u, -1.0f, 0.0f, 1.0f);
+        } else if (distance < -mpHuman->getJobAdjustParam(91)) {
+            mpHuman->setDDOMotion(1159u, true, 0u, -1.0f, 0.0f, 1.0f);
+        } else {
+            mpHuman->setDDOMotion(1154u, true, 0u, -1.0f, 0.0f, 1.0f);
+        }
+    }
+    if (mpHuman->mpJob07 != nullptr) {
+        mpHuman->mpJob07->setIsAttackHitDownEnemy(false);
+    }
+    mpHuman->getSequenceCtrlPtr()->setupSequenceCount(0, true, MOT_BASE, 1u, 16u);
+}
+
+void cJob07Custom14Land::move() {
+    this->cHumanCustomBase::move();
+    if (mJustAction) {
+        if (mpHuman->getContextPlayerInfo() != nullptr) {
+            s32 ab_lv;
+            s32 ab_param;
+            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
+                mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
+            }
+        }
+    }
+    mpHuman->mObjStatus = mpHuman->mObjStatus | 8193ul;
+    cpJob07* v2_0;
+    if (!isActionMotionEnd(MOT_BASE)) {
+        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) <= 0) {
+            return;
+        } else {
+            if (!mpHuman->mpJob07->isAttackHitDownEnemy()) {
+                return;
+            } else {
+                v2_0 = mpHuman->mpJob07;
+            }
+        }
+    } else {
+        v2_0 = mpHuman->mpJob07;
+    }
+    if (v2_0 != nullptr) {
+        if (v2_0->isAttackHitDownEnemy()) {
+            setEndAction(4136u);
+            endAction();
+            return;
+        }
+    }
+    setEndAction(4139u);
+    endAction();
+}
+
+void cJob07Custom14Land::final() {
+    this->cHumanActBase::final();
+    resetCstmResource();
+}
+
+MtObject* cJob07Custom14End::MyDTI::newInstance() const {
+    return new (16u) cJob07Custom14End;
 }
 
 void cJob07Custom14End::init() {
@@ -5652,273 +3183,164 @@ void cJob07Custom14End::final() {
     resetCstmResource();
 }
 
-MtObject* cJob07Custom14End::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom14End;
-}
-
-const MtDTI& cJob07Custom14Land::getDTI() const {
-    return cJob07Custom14Land::DTI;
-}
-
-__attribute__((weak)) void cJob07Custom14Land::init() {
-    DDON_STUB("cJob07Custom14Land::init")
-    /* stub */
-}
-
-void cJob07Custom14Land::move() {
-    this->cHumanCustomBase::move();
-    if (mJustAction) {
-        if (mpHuman->getContextPlayerInfo() != nullptr) {
-            s32 ab_lv;
-            s32 ab_param;
-            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
-                mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
-            }
-        }
-    }
-    mpHuman->mObjStatus = mpHuman->mObjStatus | 8193ul;
-    cpJob07* v2_0;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) <= 0) {
-            return;
-        } else {
-            if (!mpHuman->mpJob07->isAttackHitDownEnemy()) {
-                return;
-            } else {
-                v2_0 = mpHuman->mpJob07;
-            }
-        }
-    } else {
-        v2_0 = mpHuman->mpJob07;
-    }
-    if (v2_0 != nullptr) {
-        if (v2_0->isAttackHitDownEnemy()) {
-            setEndAction(4136u);
-            endAction();
-            return;
-        }
-    }
-    setEndAction(4139u);
-    endAction();
-}
-
-void cJob07Custom14Land::final() {
-    this->cHumanActBase::final();
-    resetCstmResource();
-}
-
-MtObject* cJob07Custom14Land::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom14Land;
-}
-
-const MtDTI& cJob07Custom14Release::getDTI() const {
-    return cJob07Custom14Release::DTI;
-}
-
-__attribute__((weak)) void cJob07Custom14Release::init() {
-    DDON_STUB("cJob07Custom14Release::init")
-    /* stub */
-}
-
-void cJob07Custom14Release::move() {
-    this->cHumanCustomBase::move();
-    if (mJustAction) {
-        if (mpHuman->getContextPlayerInfo() != nullptr) {
-            s32 ab_lv;
-            s32 ab_param;
-            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
-                mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
-            }
-        }
-    }
-    mpModel->mObjStatus = mpModel->mObjStatus | 8193ul;
-    cpJob07* v2_0;
-    if (!isActionMotionEnd(MOT_BASE)) {
-        if (mpHuman->getSequenceCtrlPtr()->getSequenceCount(0) <= 0) {
-            return;
-        } else {
-            if (!mpHuman->mpJob07->isAttackHitDownEnemy()) {
-                return;
-            } else {
-                v2_0 = mpHuman->mpJob07;
-            }
-        }
-    } else {
-        v2_0 = mpHuman->mpJob07;
-    }
-    if (v2_0 != nullptr) {
-        if (v2_0->isAttackHitDownEnemy()) {
-            setEndAction(4136u);
-            endAction();
-            return;
-        }
-    }
-    setEndAction(4139u);
-    endAction();
-}
-
-void cJob07Custom14Release::final() {
-    this->cHumanActBase::final();
-    mpHuman->resetCstmMotionList();
-}
-
-MtObject* cJob07Custom14Release::MyDTI::newInstance() const {
-    return new (16u) cJob07Custom14Release;
-}
-
 const MtDTI& cJob07CustomBase::getDTI() const {
     return cJob07CustomBase::DTI;
 }
 
-void cJob07CustomBase::preInit() {
-    cAction::preInit();
-    const uHuman* pHu = static_cast<const uHuman*>(mpModel);
-    if (pHu->getJob() == nHuman::JOB_ID_07) {
-        cpJob07* pCpJob = static_cast<cpJob07*>(pHu->getJobComponent());
-        f32 AtkMagnification = 0.0f;
-        f32 BlowShrinkMagnification = 0.0f;
-        switch (pCpJob->getFuryLevel()) {
-        case 1:
-            AtkMagnification += pHu->getJobAdjustParam(15);
-            BlowShrinkMagnification += pHu->getJobAdjustParam(17);
-            break;
-        case 2:
-            AtkMagnification += pHu->getJobAdjustParam(16);
-            BlowShrinkMagnification += pHu->getJobAdjustParam(18);
-            break;
-        default:
-            break;
-        }
-        mpModel->setAtkAdjust(AtkMagnification, BlowShrinkMagnification, BlowShrinkMagnification);
-    }
+const MtDTI& cJob07Custom11PurificationBringerLoop::getDTI() const {
+    return cJob07Custom11PurificationBringerLoop::DTI;
 }
 
-void cJob07CustomBase::init() {
-    this->cHumanCustomBase::init();
-    if (mpHuman->mpContextPlayerInfo != nullptr) {
-        if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
-            mpHuman->mpJob07->mActiveEndure = true;
-        }
-    }
-    mJustAction = false;
-    if (mpHuman->getActMgrPtr() == nullptr) {
-        return;
-    }
-    u32 act_no = mpHuman->getActMgrPtr()->getActionNo();
-    if ((act_no - 4109u) <= 26u) {
-        if (((0x5008003u >> ((act_no - 4109u) & 31u)) & 1u) != 0) {
-            mJustAction = true;
-        }
-    }
+const MtDTI& cJob07Custom12CaelumMitte::getDTI() const {
+    return cJob07Custom12CaelumMitte::DTI;
 }
 
-void cJob07CustomBase::move() {
-    this->cHumanCustomBase::move();
-    if (!mJustAction) {
-        return;
-    }
-    if (mpHuman->getContextPlayerInfo() == nullptr) {
-        return;
-    }
-    s32 ab_lv;
-    s32 ab_param;
-    if (!mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
-        return;
-    }
-    mpHuman->mStaminaCtrl.mExtDecreaseRate = mpHuman->mStaminaCtrl.mExtDecreaseRate * (static_cast<float>(ab_param) / 100.0f);
+const MtDTI& cJob07Custom12CaelumMitteJump::getDTI() const {
+    return cJob07Custom12CaelumMitteJump::DTI;
 }
 
-MtObject* cJob07CustomBase::MyDTI::newInstance() const {
-    return new (16u) cJob07CustomBase;
-}
-
-const MtDTI& cJob07Endure::getDTI() const {
-    return cJob07Endure::DTI;
-}
-
-void cJob07Endure::init() {
-    this->cHumanActBase::init();
-    if (mpHuman->mpContextPlayerInfo != nullptr) {
-        if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
-            mpHuman->mpJob07->mIsEndureSuccess = false;
-            mpHuman->mpJob07->mActiveEndure = true;
-        }
-    }
-    mpHuman->setDDOMotion(MOT_BASE, 1074u, true, 0u, 5.0f, 0.0f, 1.0f);
-}
-
-void cJob07Endure::move() {
-    mpHuman->mObjStatus = 1;
-    this->cHumanActBase::move();
-    if (!isActionMotionEnd(MOT_BASE)) {
-        return;
-    }
-    endAction();
-}
-
-void cJob07Endure::final() {
-    this->cHumanActBase::final();
-    if (mpHuman->mpContextPlayerInfo == nullptr) {
-        return;
-    }
-    if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri != 7) {
-        return;
-    }
-    mpHuman->mpJob07->mIsEndureSuccess = false;
-}
-
-MtObject* cJob07Endure::MyDTI::newInstance() const {
-    return new (16u) cJob07Endure;
+const MtDTI& cJob07Custom12CaelumMitteLand::getDTI() const {
+    return cJob07Custom12CaelumMitteLand::DTI;
 }
 
 const MtDTI& cJob07NormalBase::getDTI() const {
     return cJob07NormalBase::DTI;
 }
 
-void cJob07NormalBase::preInit() {
-    cAction::preInit();
-    const uHuman* pHu = static_cast<const uHuman*>(mpModel);
-    if (pHu->getJob() == nHuman::JOB_ID_07) {
-        cpJob07* pCpJob = static_cast<cpJob07*>(pHu->getJobComponent());
-        f32 AtkMagnification = 0.0f;
-        f32 BlowShrinkMagnification = 0.0f;
-        switch (pCpJob->getFuryLevel()) {
-        case cpJob07::FURY_LEVEL_1:
-            AtkMagnification += pHu->getJobAdjustParam(15);
-            BlowShrinkMagnification += pHu->getJobAdjustParam(17);
-            break;
-        case cpJob07::FURY_LEVEL_2:
-            AtkMagnification += pHu->getJobAdjustParam(16);
-            BlowShrinkMagnification += pHu->getJobAdjustParam(18);
-            break;
-        }
-        mpModel->setAtkAdjust(AtkMagnification, BlowShrinkMagnification, BlowShrinkMagnification);
-    }
+const MtDTI& cJob07AttackS::getDTI() const {
+    return cJob07AttackS::DTI;
 }
 
-void cJob07NormalBase::init() {
-    this->cHumanActBase::init();
-    if (mpHuman->mpContextPlayerInfo != nullptr) {
-        if (mpHuman->mpContextPlayerInfo->mCurrentJob_pri == 7) {
-            mpHuman->mpJob07->mActiveEndure = true;
-        }
-    }
-    if (mpHuman->getActMgrPtr() == nullptr) {
-        return;
-    }
-    if ((mpHuman->getActMgrPtr()->getActionNo() - 8210u) <= 2u) {
-        if (mpHuman->getContextPlayerInfo() != nullptr) {
-            s32 ab_lv;
-            s32 ab_param;
-            if (mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0382, ab_lv, ab_param, 0u)) {
-                mpHuman->requestStaminaUpdate(nHuman::STMN_BANK_CMN, 23u, static_cast<u32>(ab_lv), false);
-            }
-        }
-    }
+const MtDTI& cJob07AttackAirS00::getDTI() const {
+    return cJob07AttackAirS00::DTI;
 }
 
-MtObject* cJob07NormalBase::MyDTI::newInstance() const {
-    return new (16u) cJob07NormalBase;
+const MtDTI& cJob07AttackAirL00::getDTI() const {
+    return cJob07AttackAirL00::DTI;
+}
+
+const MtDTI& cJob07AttackAirL01::getDTI() const {
+    return cJob07AttackAirL01::DTI;
+}
+
+const MtDTI& cJob07AttackL_Charge::getDTI() const {
+    return cJob07AttackL_Charge::DTI;
+}
+
+const MtDTI& cJob07AttackL_Release::getDTI() const {
+    return cJob07AttackL_Release::DTI;
+}
+
+const MtDTI& cJob07Endure::getDTI() const {
+    return cJob07Endure::DTI;
+}
+
+const MtDTI& cJob07ClimbEnemyAttackStart::getDTI() const {
+    return cJob07ClimbEnemyAttackStart::DTI;
+}
+
+const MtDTI& cJob07ClimbEnemyAttack::getDTI() const {
+    return cJob07ClimbEnemyAttack::DTI;
+}
+
+const MtDTI& cJob07ClimbEnemyAttackEnd::getDTI() const {
+    return cJob07ClimbEnemyAttackEnd::DTI;
+}
+
+const MtDTI& cJob07Custom01UpthrustChop::getDTI() const {
+    return cJob07Custom01UpthrustChop::DTI;
+}
+
+const MtDTI& cJob07Custom02ShaftImpetus::getDTI() const {
+    return cJob07Custom02ShaftImpetus::DTI;
+}
+
+const MtDTI& cJob07Custom03MajinStab::getDTI() const {
+    return cJob07Custom03MajinStab::DTI;
+}
+
+const MtDTI& cJob07Custom03MajinStabEnd::getDTI() const {
+    return cJob07Custom03MajinStabEnd::DTI;
+}
+
+const MtDTI& cJob07Custom04::getDTI() const {
+    return cJob07Custom04::DTI;
+}
+
+const MtDTI& cJob07Custom04Pursuit::getDTI() const {
+    return cJob07Custom04Pursuit::DTI;
+}
+
+const MtDTI& cJob07Custom05ColossalHelix::getDTI() const {
+    return cJob07Custom05ColossalHelix::DTI;
+}
+
+const MtDTI& cJob07Custom06MajinBreakCharge::getDTI() const {
+    return cJob07Custom06MajinBreakCharge::DTI;
+}
+
+const MtDTI& cJob07Custom06MajinBreakRelease::getDTI() const {
+    return cJob07Custom06MajinBreakRelease::DTI;
+}
+
+const MtDTI& cJob07Custom07DivineCounter00::getDTI() const {
+    return cJob07Custom07DivineCounter00::DTI;
+}
+
+const MtDTI& cJob07Custom07DivineCounter01::getDTI() const {
+    return cJob07Custom07DivineCounter01::DTI;
+}
+
+const MtDTI& cJob07Custom08AirStrike::getDTI() const {
+    return cJob07Custom08AirStrike::DTI;
+}
+
+const MtDTI& cJob07Custom09AttitudeOfFury::getDTI() const {
+    return cJob07Custom09AttitudeOfFury::DTI;
+}
+
+const MtDTI& cJob07Custom10WindmillSword::getDTI() const {
+    return cJob07Custom10WindmillSword::DTI;
+}
+
+const MtDTI& cJob07Custom10WindmillSwordFinish::getDTI() const {
+    return cJob07Custom10WindmillSwordFinish::DTI;
+}
+
+const MtDTI& cJob07Custom11PurificationBringerBegin::getDTI() const {
+    return cJob07Custom11PurificationBringerBegin::DTI;
+}
+
+const MtDTI& cJob07Custom11PurificationBringerFinish::getDTI() const {
+    return cJob07Custom11PurificationBringerFinish::DTI;
+}
+
+const MtDTI& cJob07Custom13::getDTI() const {
+    return cJob07Custom13::DTI;
+}
+
+const MtDTI& cJob07Custom13End::getDTI() const {
+    return cJob07Custom13End::DTI;
+}
+
+const MtDTI& cJob07Custom14::getDTI() const {
+    return cJob07Custom14::DTI;
+}
+
+const MtDTI& cJob07Custom14Release::getDTI() const {
+    return cJob07Custom14Release::DTI;
+}
+
+const MtDTI& cJob07Custom14Air::getDTI() const {
+    return cJob07Custom14Air::DTI;
+}
+
+const MtDTI& cJob07Custom14Land::getDTI() const {
+    return cJob07Custom14Land::DTI;
+}
+
+const MtDTI& cJob07Custom14End::getDTI() const {
+    return cJob07Custom14End::DTI;
 }
 
 inline cJob07NormalBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

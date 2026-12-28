@@ -7,13 +7,18 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) MtString nStageSetUtility::getResPath_LayoutGroupParamList(u32 stageNo, u32 lotType, nStageSetUtility::PATH_FLAG pathFlags) {
-    DDON_STUB("nStageSetUtility::getResPath_LayoutGroupParamList")
-    __builtin_unreachable();
+MtString nStageSetUtility::getResPath_LayoutGroupParamList(u32 stageNo, u32 lotType, nStageSetUtility::PATH_FLAG pathFlags) {
+    MtString gplPath;
+    gplPath.format("%s\\st%04d%s%s", getStageFolderEtcPath(stageNo, pathFlags).ptr(), stageNo, rLayout::typeKeyWord[lotType], "");
+    return gplPath;
 }
 
-__attribute__((weak)) u32 nStageSetUtility::countBitsInU32MostlyZero(u32 number) {
-    DDON_STUB("nStageSetUtility::countBitsInU32MostlyZero")
-    return {};
+u32 nStageSetUtility::countBitsInU32MostlyZero(u32 number) {
+    u32 count = 0;
+    while (number != 0) {
+        number &= number - 1;
+        count++;
+    }
+    return count;
 }
 

@@ -37,8 +37,75 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cScenarioArg_AreaJump::getDTI() const {
-    return cScenarioArg_AreaJump::DTI;
+inline cScenarioArg_AreaJump::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cScenarioArg_AreaJump::MyDTI cScenarioArg_AreaJump::DTI("cScenarioArg_AreaJump", &::cScenarioArg::DTI, 64ul, 0u, 0u);
+
+inline cScenarioArg_BootFSM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cScenarioArg_BootFSM::MyDTI cScenarioArg_BootFSM::DTI("cScenarioArg_BootFSM", &::cScenarioArg::DTI, 96ul, 0u, 0u);
+
+SCENARIO_ACTION_FUNC_MAIN cScenarioElement::getActionMain(SCENARIO_TASK_ENUM task) {
+    if (task == SCENARIO_TASK_FSM) {
+        return &::cScenarioArg_BootFSM::actionMain;
+    } else {
+        if (task == SCENARIO_TASK_DOOR) {
+            return &::cScenarioArg_AreaJump::actionMain;
+        } else {
+            return nullptr;
+        }
+    }
+}
+
+SCENARIO_ACTION_RETURN cScenarioArg_AreaJump::actionMain(cScenarioArg* _pArg) {
+    if (_pArg == nullptr) {
+        return SCENARIO_ACTION_RETURN_FINISH;
+    }
+    cScenarioArg_AreaJump* pArg = static_cast<cScenarioArg_AreaJump*>(_pArg->cast(cScenarioArg_AreaJump::DTI));
+    if (pArg == nullptr) {
+        return SCENARIO_ACTION_RETURN_FINISH;
+    }
+    callback(pArg, 0, 0, 0, 0.0f);
+    return SCENARIO_ACTION_RETURN_CONTINUE;
+}
+
+SCENARIO_ACTION_RETURN cScenarioArg_BootFSM::actionMain(cScenarioArg* _pArg) {
+    if (_pArg == nullptr) {
+        return SCENARIO_ACTION_RETURN_FINISH;
+    }
+    cScenarioArg_BootFSM* pArg = static_cast<cScenarioArg_BootFSM*>(_pArg->cast(cScenarioArg_BootFSM::DTI));
+    if (pArg == nullptr) {
+        return SCENARIO_ACTION_RETURN_FINISH;
+    }
+    u32 starter = 1000;
+    cScenario* pSce = pArg->getScenario();
+    if (pSce != nullptr) {
+        cAreaHit* pArea = pSce->getArea();
+        if (pArea != nullptr) {
+            u32 detect = pArea->getDetectionInfo();
+            if (detect & 1) {
+                starter = 0;
+            } else if (detect & 2) {
+                starter = 1;
+            } else if (detect & 4) {
+                starter = 2;
+            } else if (detect & 8) {
+                starter = 3;
+            } else if (detect & 0x20) {
+                starter = 10;
+            }
+        }
+    }
+    callback(pArg, 0, starter, 0, 0.0f);
+    return SCENARIO_ACTION_RETURN_CONTINUE;
+}
+
+SCENARIO_ACTION_FUNC_END cScenarioElement::getActionEnd(SCENARIO_TASK_ENUM task) {
+    return nullptr;
+}
+
+MtObject* cScenarioArg_AreaJump::MyDTI::newInstance() const {
+    return new (16u) cScenarioArg_AreaJump(nullptr);
 }
 
 void* cScenarioArg_AreaJump::operator new(size_t sz, u32 align) {
@@ -127,21 +194,8 @@ void cScenarioArg_AreaJump::callback(MtObject* pOwner, s32 pl_no, u32, s32, f32)
     }
 }
 
-__attribute__((weak)) SCENARIO_ACTION_RETURN cScenarioArg_AreaJump::actionMain(cScenarioArg* _pArg) {
-    DDON_STUB("cScenarioArg_AreaJump::actionMain")
-    return {};
-}
-
-inline cScenarioArg_AreaJump::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cScenarioArg_AreaJump::MyDTI cScenarioArg_AreaJump::DTI("cScenarioArg_AreaJump", &::cScenarioArg::DTI, 64ul, 0u, 0u);
-
-MtObject* cScenarioArg_AreaJump::MyDTI::newInstance() const {
-    return new (16u) cScenarioArg_AreaJump(nullptr);
-}
-
-const MtDTI& cScenarioArg_BootFSM::getDTI() const {
-    return cScenarioArg_BootFSM::DTI;
+MtObject* cScenarioArg_BootFSM::MyDTI::newInstance() const {
+    return new (16u) cScenarioArg_BootFSM(nullptr);
 }
 
 void* cScenarioArg_BootFSM::operator new(size_t sz, u32 align) {
@@ -150,22 +204,6 @@ void* cScenarioArg_BootFSM::operator new(size_t sz, u32 align) {
 
 cScenarioArg_BootFSM::cScenarioArg_BootFSM(cScenario* pSce) : cScenarioArg(static_cast<cScenario*>(nullptr)) {
     mTouchType = 0;
-}
-
-cScenarioArg& cScenarioArg_BootFSM::operator=(const cScenarioArg& s) {
-    cScenarioArg_BootFSM& cs = static_cast<cScenarioArg_BootFSM&>(const_cast<cScenarioArg&>(s));
-    mTouchType = cs.mTouchType;
-    mFSMList.deleteAll(true);
-    for (u32 i = 0; i < cs.mFSMList.length(); i++) {
-        cFSMRelate* pRel = static_cast<cFSMRelate*>(cs.mFSMList[i]);
-        if (pRel == nullptr) {
-            continue;
-        }
-        cFSMRelate* pDst = new (16u) cFSMRelate();
-        *pDst = *pRel;
-        mFSMList.add(pDst);
-    }
-    return *this;
 }
 
 cScenarioArg_BootFSM::~cScenarioArg_BootFSM() {
@@ -196,6 +234,22 @@ cScenarioArg_BootFSM::~cScenarioArg_BootFSM() {
     mFSMList.mLength = 0;
 }
 
+cScenarioArg& cScenarioArg_BootFSM::operator=(const cScenarioArg& s) {
+    cScenarioArg_BootFSM& cs = static_cast<cScenarioArg_BootFSM&>(const_cast<cScenarioArg&>(s));
+    mTouchType = cs.mTouchType;
+    mFSMList.deleteAll(true);
+    for (u32 i = 0; i < cs.mFSMList.length(); i++) {
+        cFSMRelate* pRel = static_cast<cFSMRelate*>(cs.mFSMList[i]);
+        if (pRel == nullptr) {
+            continue;
+        }
+        cFSMRelate* pDst = new (16u) cFSMRelate();
+        *pDst = *pRel;
+        mFSMList.add(pDst);
+    }
+    return *this;
+}
+
 void cScenarioArg_BootFSM::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mTouchType", &mTouchType, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mFSMList", static_cast<MtObject*>(&mFSMList), 0u, 0u);
@@ -205,37 +259,37 @@ MtUI* cScenarioArg_BootFSM::createUI(MtProperty& prop) {
     return this->cScenarioArg::createUI(prop);
 }
 
-__attribute__((weak)) void cScenarioArg_BootFSM::callback(MtObject* pOwner, s32 pl_no, u32 starter, s32, f32) {
-    DDON_STUB("cScenarioArg_BootFSM::callback")
-    /* stub */
-}
-
-__attribute__((weak)) SCENARIO_ACTION_RETURN cScenarioArg_BootFSM::actionMain(cScenarioArg* _pArg) {
-    DDON_STUB("cScenarioArg_BootFSM::actionMain")
-    return {};
-}
-
-inline cScenarioArg_BootFSM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cScenarioArg_BootFSM::MyDTI cScenarioArg_BootFSM::DTI("cScenarioArg_BootFSM", &::cScenarioArg::DTI, 96ul, 0u, 0u);
-
-MtObject* cScenarioArg_BootFSM::MyDTI::newInstance() const {
-    return new (16u) cScenarioArg_BootFSM(nullptr);
-}
-
-SCENARIO_ACTION_FUNC_MAIN cScenarioElement::getActionMain(SCENARIO_TASK_ENUM task) {
-    if (task == SCENARIO_TASK_FSM) {
-        return &::cScenarioArg_BootFSM::actionMain;
-    } else {
-        if (task == SCENARIO_TASK_DOOR) {
-            return &::cScenarioArg_AreaJump::actionMain;
-        } else {
-            return nullptr;
+void cScenarioArg_BootFSM::callback(MtObject* pOwner, s32 pl_no, u32 starter, s32, f32) {
+    cScenarioArg_BootFSM* pFSM = static_cast<cScenarioArg_BootFSM*>(pOwner->cast(cScenarioArg_BootFSM::DTI));
+    if (pFSM == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < pFSM->mFSMList.length(); i++) {
+        if (pFSM->mFSMList[i] == nullptr) {
+            continue;
+        }
+        cFSMRelate* pRel = static_cast<cFSMRelate*>(pFSM->mFSMList[i]->cast(cFSMRelate::DTI));
+        if (pRel == nullptr) {
+            continue;
+        }
+        switch (pRel->getFSMType()) {
+        case 0:
+            if (sSoundManager::getInstance()->getBattleState() != 0) {
+                static_cast<aStage*>(sArea::getInstance()->getArea(2))->addFSMCamEvFromName(pRel->getName());
+            }
+            break;
+        case 1:
+            static_cast<aStage*>(sArea::getInstance()->getArea(2))->addFSMOrderFromName(pRel->getName(), starter);
+            break;
         }
     }
 }
 
-SCENARIO_ACTION_FUNC_END cScenarioElement::getActionEnd(SCENARIO_TASK_ENUM task) {
-    return nullptr;
+const MtDTI& cScenarioArg_AreaJump::getDTI() const {
+    return cScenarioArg_AreaJump::DTI;
+}
+
+const MtDTI& cScenarioArg_BootFSM::getDTI() const {
+    return cScenarioArg_BootFSM::DTI;
 }
 

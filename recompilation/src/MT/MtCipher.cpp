@@ -6,9 +6,53 @@
 #include "MtBigInt.h"
 #include "MtMemory.h"
 #include "MtRandom.h"
+
+template <int _n>
+u8 _gf(u8 x) {
+    return _gf<_n & 1>(x) ^ _gf<_n & 2>(x) ^ _gf<(_n >> 1) & 6>(_gf<2>(x));
+}
+
+template <>
+u8 _gf<0>(u8 x) {
+    return 0;
+}
+
+template <>
+u8 _gf<1>(u8 x) {
+    return x;
+}
+
+template <>
+u8 _gf<2>(u8 x) {
+    return (x & 0x80) ? (x << 1) ^ 0x1b : x << 1;
+}
+
+typedef u8 (*_mc_func)(u8);
+
+template <_mc_func (*_tbl)[4]>
+void MixColumns(u8* p) {
+    int i, j;
+    u8 _out[4][4];
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            _out[i][j] = _tbl[i][0](p[j * 4 + 0])
+                       ^ _tbl[i][1](p[j * 4 + 1])
+                       ^ _tbl[i][2](p[j * 4 + 2])
+                       ^ _tbl[i][3](p[j * 4 + 3]);
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            p[i * 4 + j] = _out[j][i];
+        }
+    }
+}
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+// Type aliases from DWARF
+using _mc_func = u8(*)(u8);
 
 static u32 bf_S[4][256] = {
     {3509652390, 2564797868, 805139163, 3491422135, 3101798381, 1780907670, 3128725573, 4046225305, 614570311, 3012652279, 134345442, 2240740374, 1667834072, 1901547113, 2757295779, 4103290238, 227898511, 1921955416, 1904987480, 2182433518, 2069144605, 3260701109, 2620446009, 720527379, 3318853667, 677414384, 3393288472, 3101374703, 2390351024, 1614419982, 1822297739, 2954791486, 3608508353, 3174124327, 2024746970, 1432378464, 3864339955, 2857741204, 1464375394, 1676153920, 1439316330, 715854006, 3033291828, 289532110, 2706671279, 2087905683, 3018724369, 1668267050, 732546397, 1947742710, 3462151702, 2609353502, 2950085171, 1814351708, 2050118529, 680887927, 999245976, 1800124847, 3300911131, 1713906067, 1641548236, 4213287313, 1216130144, 1575780402, 4018429277, 3917837745, 3693486850, 3949271944, 596196993, 3549867205, 258830323, 2213823033, 772490370, 2760122372, 1774776394, 2652871518, 566650946, 4142492826, 1728879713, 2882767088, 1783734482, 3629395816, 2517608232, 2874225571, 1861159788, 326777828, 3124490320, 2130389656, 2716951837, 967770486, 1724537150, 2185432712, 2364442137, 1164943284, 2105845187, 998989502, 3765401048, 2244026483, 1075463327, 1455516326, 1322494562, 910128902, 469688178, 1117454909, 936433444, 3490320968, 3675253459, 1240580251, 122909385, 2157517691, 634681816, 4142456567, 3825094682, 3061402683, 2540495037, 79693498, 3249098678, 1084186820, 1583128258, 426386531, 1761308591, 1047286709, 322548459, 995290223, 1845252383, 2603652396, 3431023940, 2942221577, 3202600964, 3727903485, 1712269319, 422464435, 3234572375, 1170764815, 3523960633, 3117677531, 1434042557, 442511882, 3600875718, 1076654713, 1738483198, 4213154764, 2393238008, 3677496056, 1014306527, 4251020053, 793779912, 2902807211, 842905082, 4246964064, 1395751752, 1040244610, 2656851899, 3396308128, 445077038, 3742853595, 3577915638, 679411651, 2892444358, 2354009459, 1767581616, 3150600392, 3791627101, 3102740896, 284835224, 4246832056, 1258075500, 768725851, 2589189241, 3069724005, 3532540348, 1274779536, 3789419226, 2764799539, 1660621633, 3471099624, 4011903706, 913787905, 3497959166, 737222580, 2514213453, 2928710040, 3937242737, 1804850592, 3499020752, 2949064160, 2386320175, 2390070455, 2415321851, 4061277028, 2290661394, 2416832540, 1336762016, 1754252060, 3520065937, 3014181293, 791618072, 3188594551, 3933548030, 2332172193, 3852520463, 3043980520, 413987798, 3465142937, 3030929376, 4245938359, 2093235073, 3534596313, 375366246, 2157278981, 2479649556, 555357303, 3870105701, 2008414854, 3344188149, 4221384143, 3956125452, 2067696032, 3594591187, 2921233993, 2428461, 544322398, 577241275, 1471733935, 610547355, 4027169054, 1432588573, 1507829418, 2025931657, 3646575487, 545086370, 48609733, 2200306550, 1653985193, 298326376, 1316178497, 3007786442, 2064951626, 458293330, 2589141269, 3591329599, 3164325604, 727753846, 2179363840, 146436021, 1461446943, 4069977195, 705550613, 3059967265, 3887724982, 4281599278, 3313849956, 1404054877, 2845806497, 146425753, 1854211946},
@@ -535,6 +579,20 @@ u8 isbox[256] = {
     125,
 };
 
+_mc_func _mc_tbl[4][4] = {
+    {&_gf<2>, &_gf<3>, &_gf<1>, &_gf<1>},
+    {&_gf<1>, &_gf<2>, &_gf<3>, &_gf<1>},
+    {&_gf<1>, &_gf<1>, &_gf<2>, &_gf<3>},
+    {&_gf<3>, &_gf<1>, &_gf<1>, &_gf<2>},
+};
+
+_mc_func _imc_tbl[4][4] = {
+    {&_gf<14>, &_gf<11>, &_gf<13>, &_gf<9>},
+    {&_gf<9>, &_gf<14>, &_gf<11>, &_gf<13>},
+    {&_gf<13>, &_gf<9>, &_gf<14>, &_gf<11>},
+    {&_gf<11>, &_gf<13>, &_gf<9>, &_gf<14>},
+};
+
 MtCipher::MtCipher() {
     mTransKey_Guard[8] = 32;
     mTransKey_Guard[9] = 99;
@@ -601,6 +659,11 @@ MtCipher::MtCipher() {
     mpPArray = nullptr;
 }
 
+void MtCipher::setKeyString(MT_CTSTR key_str) {
+    setTransKey_Private(key_str);
+    setKeyLength_Private(static_cast<u32>(__builtin_strlen(key_str)));
+}
+
 MtCipher::~MtCipher() {
     if (mpPArray != nullptr) {
         MtMemory::mpAllocatorType[1]->memFree(static_cast<void*>(mpPArray));
@@ -611,11 +674,6 @@ MtCipher::~MtCipher() {
     }
     MtMemory::mpAllocatorType[1]->memFree(static_cast<void*>(mpSBox));
     mpSBox = nullptr;
-}
-
-void MtCipher::setKeyString(MT_CTSTR key_str) {
-    setTransKey_Private(key_str);
-    setKeyLength_Private(static_cast<u32>(__builtin_strlen(key_str)));
 }
 
 void MtCipher::getSHA1(u8* in, size_t size, u32* hash_out) const {
@@ -653,13 +711,40 @@ void MtCipher::getSHA1(u8* in, size_t size, u32* hash_out) const {
     hash_out[4] = message_digest[4];
 }
 
-u32 MtCipher::getPlainBufferSizePKCS1v15() const {
-    return (mBlockSize_Guard <= 11u) ? 0u : (mBlockSize_Guard - 11u);
+void MtCipher::calcBlock(u8* block, u32* hash) const {
+    u32 work[80];
+    u32* block_ptr = reinterpret_cast<u32*>(block);
+    for (s32 i = 0; i < 16; i++) {
+        work[i] = __builtin_bswap32(block_ptr[i]);
+    }
+    for (s32 i = 16; i < 80; i++) {
+        u32 word = work[i - 3] ^ work[i - 8] ^ work[i - 14] ^ work[i - 16];
+        work[i] = (word << 1) | (word >> 31);
+    }
+    u32 a = hash[0];
+    u32 b = hash[1];
+    u32 c = hash[2];
+    u32 d = hash[3];
+    u32 e = hash[4];
+    u32 tmp;
+    for (s32 i = 0; i < 80; i++) {
+        tmp = ((a << 5) | (a >> 27)) + getf(i, b, c, d) + e + work[i] + getK(i);
+        e = d;
+        d = c;
+        c = (b << 30) | (b >> 2);
+        b = a;
+        a = tmp;
+    }
+    hash[0] += a;
+    hash[1] += b;
+    hash[2] += c;
+    hash[3] += d;
+    hash[4] += e;
 }
 
-__attribute__((weak)) u32 MtCipher::encryptRSA_PKCS1v15(const u8* in, u8* out, u32 size) const {
-    DDON_STUB("MtCipher::encryptRSA_PKCS1v15")
-    return {};
+__attribute__((weak)) MtBigInt MtCipher::getPoweredModEx(const MtBigInt& code, const MtBigInt& expo, const MtBigInt& modulo) const {
+    DDON_STUB("MtCipher::getPoweredModEx")
+    __builtin_unreachable();
 }
 
 void MtCipher::setKeys(const MtBigInt& modulo, const MtBigInt& expo) {
@@ -671,6 +756,78 @@ void MtCipher::setKeys(const MtBigInt& modulo, const MtBigInt& expo) {
     setBlockSize_Private(modulo.getUsedByteSize());
     setModuloPQ_1_Private(0);
     setModuloQP_1_Private(0);
+}
+
+__attribute__((weak)) void MtCipher::mont_init(const MtBigInt& modulo, MtBigInt& n, MtBigInt& r2) const {
+    DDON_STUB("MtCipher::mont_init")
+    /* stub */
+}
+
+MtBigInt MtCipher::mont_rdct(const MtBigInt& modulo, const MtBigInt& n, const MtBigInt& am) const {
+    // workaround
+    const auto subNum = [](MtBigInt& self, s64 num) { self.subBigInt(MtBigInt(num)); };
+    const auto subAssign = [](MtBigInt& self, const MtBigInt& num) { self.subBigInt(MtBigInt(num)); };
+    const auto mulAssign = [](MtBigInt& self, const MtBigInt& num) { self.mulBigInt(MtBigInt(num)); };
+    const auto addAssign = [](MtBigInt& self, const MtBigInt& num) { self.addBigInt(MtBigInt(num)); };
+    MtBigInt mask(1);
+    u32 size = modulo.getUsedBitSize();
+    mask <<= size;
+    subNum(mask, 1);
+    MtBigInt t = am & mask;
+    mulAssign(t, n);
+    t &= mask;
+    mulAssign(t, modulo);
+    addAssign(t, am);
+    t >>= size;
+    if (modulo <= t) {
+        subAssign(t, modulo);
+    }
+    return t;
+}
+
+MtBigInt MtCipher::getGcdEx(const MtBigInt& a, const MtBigInt& b) const {
+    // workaround
+    const auto subAssign = [](MtBigInt& self, const MtBigInt& num) { self.subBigInt(MtBigInt(num)); };
+    const auto div = [](const MtBigInt& self, MtBigInt num) -> MtBigInt { MtBigInt ret(self); ret.divBigInt(MtBigInt(num)); return ret; };
+    const auto mul = [](const MtBigInt& self, MtBigInt num) -> MtBigInt { MtBigInt ret(self); ret.mulBigInt(MtBigInt(num)); return ret; };
+    const auto add = [](const MtBigInt& self, MtBigInt num) -> MtBigInt { MtBigInt ret(self); ret.addBigInt(MtBigInt(num)); return ret; };
+    MtBigInt x1, y1, z1;
+    MtBigInt x2, y2, z2;
+    MtBigInt q, t;
+    x1 = MtBigInt(1);
+    y1 = MtBigInt(static_cast<s64>(0));
+    z1 = a;
+    x2 = MtBigInt(static_cast<s64>(0));
+    y2 = MtBigInt(1);
+    z2 = b;
+    while (!z2.isZero()) {
+        q = div(z1, z2);
+        subAssign(x1, mul(q, x2));
+        subAssign(y1, mul(q, y2));
+        subAssign(z1, mul(q, z2));
+        t = x1;
+        x1 = x2;
+        x2 = t;
+        t = y1;
+        y1 = y2;
+        y2 = t;
+        t = z1;
+        z1 = z2;
+        z2 = t;
+    }
+    if (y1.isMinus()) {
+        y1 = add(a, y1);
+    }
+    return y1;
+}
+
+u32 MtCipher::getPlainBufferSizePKCS1v15() const {
+    return (mBlockSize_Guard <= 11u) ? 0u : (mBlockSize_Guard - 11u);
+}
+
+__attribute__((weak)) u32 MtCipher::encryptRSA_PKCS1v15(const u8* in, u8* out, u32 size) const {
+    DDON_STUB("MtCipher::encryptRSA_PKCS1v15")
+    return {};
 }
 
 void MtCipher::initializeBF() {
@@ -737,6 +894,87 @@ void MtCipher::initializeBF() {
     }
 }
 
+void MtCipher::encodeBF_ForInitialize(u32* lx, u32* rx) const {
+    MtCipher::half_block Xl;
+    MtCipher::half_block Xr;
+    Xl.word = *lx;
+    Xr.word = *rx;
+    Xl.word ^= mpPArray[0];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[1];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[2];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[3];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[4];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[5];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[6];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[7];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[8];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[9];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[10];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[11];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[12];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[13];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[14];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[15];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[16];
+    Xr.word ^= mpPArray[17];
+    *rx = Xl.word;
+    *lx = Xr.word;
+}
+
+void MtCipher::encodeBF(u32* lx, u32* rx) const {
+    MtCipher::half_block Xl;
+    MtCipher::half_block Xr;
+    Xl.word = *lx;
+    Xr.word = *rx;
+    Xl.word ^= mpPArray[0];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[1];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[2];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[3];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[4];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[5];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[6];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[7];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[8];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[9];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[10];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[11];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[12];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[13];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[14];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[15];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[16];
+    Xr.word ^= mpPArray[17];
+    *rx = Xl.word;
+    *lx = Xr.word;
+}
+
+void MtCipher::decodeBF(u32* lx, u32* rx) const {
+    MtCipher::half_block Xl;
+    MtCipher::half_block Xr;
+    Xl.word = *lx;
+    Xr.word = *rx;
+    Xl.word ^= mpPArray[17];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[16];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[15];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[14];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[13];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[12];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[11];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[10];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[9];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[8];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[7];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[6];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[5];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[4];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[3];
+    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[2];
+    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[1];
+    Xr.word ^= mpPArray[0];
+    *rx = Xl.word;
+    *lx = Xr.word;
+}
+
 u32 MtCipher::encryptBF(u8* in, u8* out, u32 size) const {
     u32 remain_size = size;
     while (remain_size != 0) {
@@ -800,183 +1038,16 @@ __attribute__((weak)) void MtCipher::decryptAES(const u8* in, u8* out) const {
     /* stub */
 }
 
-void MtCipher::calcBlock(u8* block, u32* hash) const {
-    u32 work[80];
-    u32* block_ptr = reinterpret_cast<u32*>(block);
-    for (s32 i = 0; i < 16; i++) {
-        work[i] = __builtin_bswap32(block_ptr[i]);
-    }
-    for (s32 i = 16; i < 80; i++) {
-        u32 word = work[i - 3] ^ work[i - 8] ^ work[i - 14] ^ work[i - 16];
-        work[i] = (word << 1) | (word >> 31);
-    }
-    u32 a = hash[0];
-    u32 b = hash[1];
-    u32 c = hash[2];
-    u32 d = hash[3];
-    u32 e = hash[4];
-    u32 tmp;
-    for (s32 i = 0; i < 80; i++) {
-        tmp = ((a << 5) | (a >> 27)) + getf(i, b, c, d) + e + work[i] + getK(i);
-        e = d;
-        d = c;
-        c = (b << 30) | (b >> 2);
-        b = a;
-        a = tmp;
-    }
-    hash[0] += a;
-    hash[1] += b;
-    hash[2] += c;
-    hash[3] += d;
-    hash[4] += e;
-}
+template u8 _gf<3>(u8 x);
 
-__attribute__((weak)) MtBigInt MtCipher::getPoweredModEx(const MtBigInt& code, const MtBigInt& expo, const MtBigInt& modulo) const {
-    DDON_STUB("MtCipher::getPoweredModEx")
-    __builtin_unreachable();
-}
+template u8 _gf<14>(u8 x);
 
-MtBigInt MtCipher::getGcdEx(const MtBigInt& a, const MtBigInt& b) const {
-    // workaround
-    const auto subAssign = [](MtBigInt& self, const MtBigInt& num) { self.subBigInt(MtBigInt(num)); };
-    const auto div = [](const MtBigInt& self, MtBigInt num) -> MtBigInt { MtBigInt ret(self); ret.divBigInt(MtBigInt(num)); return ret; };
-    const auto mul = [](const MtBigInt& self, MtBigInt num) -> MtBigInt { MtBigInt ret(self); ret.mulBigInt(MtBigInt(num)); return ret; };
-    const auto add = [](const MtBigInt& self, MtBigInt num) -> MtBigInt { MtBigInt ret(self); ret.addBigInt(MtBigInt(num)); return ret; };
-    MtBigInt x1, y1, z1;
-    MtBigInt x2, y2, z2;
-    MtBigInt q, t;
-    x1 = MtBigInt(1);
-    y1 = MtBigInt(static_cast<s64>(0));
-    z1 = a;
-    x2 = MtBigInt(static_cast<s64>(0));
-    y2 = MtBigInt(1);
-    z2 = b;
-    while (!z2.isZero()) {
-        q = div(z1, z2);
-        subAssign(x1, mul(q, x2));
-        subAssign(y1, mul(q, y2));
-        subAssign(z1, mul(q, z2));
-        t = x1;
-        x1 = x2;
-        x2 = t;
-        t = y1;
-        y1 = y2;
-        y2 = t;
-        t = z1;
-        z1 = z2;
-        z2 = t;
-    }
-    if (y1.isMinus()) {
-        y1 = add(a, y1);
-    }
-    return y1;
-}
+template u8 _gf<11>(u8 x);
 
-__attribute__((weak)) void MtCipher::mont_init(const MtBigInt& modulo, MtBigInt& n, MtBigInt& r2) const {
-    DDON_STUB("MtCipher::mont_init")
-    /* stub */
-}
+template u8 _gf<13>(u8 x);
 
-MtBigInt MtCipher::mont_rdct(const MtBigInt& modulo, const MtBigInt& n, const MtBigInt& am) const {
-    // workaround
-    const auto subNum = [](MtBigInt& self, s64 num) { self.subBigInt(MtBigInt(num)); };
-    const auto subAssign = [](MtBigInt& self, const MtBigInt& num) { self.subBigInt(MtBigInt(num)); };
-    const auto mulAssign = [](MtBigInt& self, const MtBigInt& num) { self.mulBigInt(MtBigInt(num)); };
-    const auto addAssign = [](MtBigInt& self, const MtBigInt& num) { self.addBigInt(MtBigInt(num)); };
-    MtBigInt mask(1);
-    u32 size = modulo.getUsedBitSize();
-    mask <<= size;
-    subNum(mask, 1);
-    MtBigInt t = am & mask;
-    mulAssign(t, n);
-    t &= mask;
-    mulAssign(t, modulo);
-    addAssign(t, am);
-    t >>= size;
-    if (modulo <= t) {
-        subAssign(t, modulo);
-    }
-    return t;
-}
+template u8 _gf<9>(u8 x);
 
-void MtCipher::encodeBF(u32* lx, u32* rx) const {
-    MtCipher::half_block Xl;
-    MtCipher::half_block Xr;
-    Xl.word = *lx;
-    Xr.word = *rx;
-    Xl.word ^= mpPArray[0];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[1];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[2];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[3];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[4];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[5];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[6];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[7];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[8];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[9];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[10];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[11];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[12];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[13];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[14];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[15];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[16];
-    Xr.word ^= mpPArray[17];
-    *rx = Xl.word;
-    *lx = Xr.word;
-}
+template void MixColumns<_mc_tbl>(u8* p);
 
-void MtCipher::decodeBF(u32* lx, u32* rx) const {
-    MtCipher::half_block Xl;
-    MtCipher::half_block Xr;
-    Xl.word = *lx;
-    Xr.word = *rx;
-    Xl.word ^= mpPArray[17];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[16];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[15];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[14];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[13];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[12];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[11];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[10];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[9];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[8];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[7];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[6];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[5];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[4];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[3];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[2];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[1];
-    Xr.word ^= mpPArray[0];
-    *rx = Xl.word;
-    *lx = Xr.word;
-}
-
-void MtCipher::encodeBF_ForInitialize(u32* lx, u32* rx) const {
-    MtCipher::half_block Xl;
-    MtCipher::half_block Xr;
-    Xl.word = *lx;
-    Xr.word = *rx;
-    Xl.word ^= mpPArray[0];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[1];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[2];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[3];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[4];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[5];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[6];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[7];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[8];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[9];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[10];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[11];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[12];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[13];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[14];
-    Xr.word ^= (((mpSBox[Xl.w.byte0] + mpSBox[256 + Xl.w.byte1]) ^ mpSBox[512 + Xl.w.byte2]) + mpSBox[768 + Xl.w.byte3]) ^ mpPArray[15];
-    Xl.word ^= (((mpSBox[Xr.w.byte0] + mpSBox[256 + Xr.w.byte1]) ^ mpSBox[512 + Xr.w.byte2]) + mpSBox[768 + Xr.w.byte3]) ^ mpPArray[16];
-    Xr.word ^= mpPArray[17];
-    *rx = Xl.word;
-    *lx = Xr.word;
-}
-
+template void MixColumns<_imc_tbl>(u8* p);

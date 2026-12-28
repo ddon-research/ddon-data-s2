@@ -171,6 +171,8 @@ inline void* uGUIGaugeSorcery::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cGUIUtility.h"
+#include "sGUIExt.h"
 
 inline void uGUIGaugeSorcery::RemovePoints(uGUIGaugeSorcery::Points& points) {
     for (s32 i = 0; i < 32; i++) {
@@ -203,6 +205,21 @@ inline MtVector2& uGUIGaugeSorcery::getGaugeCursorOffset() {
 
 inline bool uGUIGaugeSorcery::getGaugeMouseInputMode() {
     return mGaugeMouseInputMode;
+}
+
+inline void uGUIGaugeSorcery::setBonusRateMessage(cGUIObjMessage* objMessage, f32 bonusRate) {
+    if (objMessage != nullptr) {
+        bool is_visible = bonusRate >= 0.0f;
+        if (is_visible) {
+            MtStringEx<16> str_bonus_rate;
+            str_bonus_rate.format("%.3f", bonusRate + 1.0f);
+            setMsgAnalyzerWork(0, str_bonus_rate);
+            const MT_CTSTR msg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgHud(), 30);
+            setObjectMessage(objMessage, msg, 0, false);
+        } else {
+            cGUIUtility::setMessage(objMessage, nullptr);
+        }
+    }
 }
 
 inline MtAllocator* uGUIGaugeSorcery::getAllocator() {

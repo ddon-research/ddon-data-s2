@@ -24,16 +24,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cWorldSettingQuestManager::getDTI() const {
-    return cWorldSettingQuestManager::DTI;
+inline cWorldSettingQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWorldSettingQuestManager::MyDTI cWorldSettingQuestManager::DTI("cWorldSettingQuestManager", &::cQuestManagerBase::DTI, 48ul, 0u, 0u);
+
+MtObject* cWorldSettingQuestManager::MyDTI::newInstance() const {
+    return new (16u) cWorldSettingQuestManager;
 }
 
 void* cWorldSettingQuestManager::operator new(size_t sz, u32 align) {
     return cWorldSettingQuestManager::getAllocator()->memAlloc(sz, align, cWorldSettingQuestManager::DTI.getID());
-}
-
-u32 cWorldSettingQuestManager::getQuestManagerType() const {
-    return 5;
 }
 
 void cWorldSettingQuestManager::onQuestLayoutFlag(nQuest::QUEST_ID questId, u32 flagNo) {
@@ -100,18 +100,9 @@ void cWorldSettingQuestManager::offMyQuestFlag(nQuest::QUEST_ID questId, u32 fla
     pTask->offMyFlag(flagNo);
 }
 
-void cWorldSettingQuestManager::getQuestList() {
-    this->cQuestManagerBase::getQuestList();
-    cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqGetWorldManageQuestList::DTI);
-    if (pReq == nullptr) {
-        return;
-    }
-    pReq->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::cWorldSettingQuestManager::callbackGetQuestList));
-}
-
-__attribute__((weak)) void cWorldSettingQuestManager::registQuestList() {
-    DDON_STUB("cWorldSettingQuestManager::registQuestList")
-    /* stub */
+void cWorldSettingQuestManager::registQuestList() {
+    registTask(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getWorldManageQuestListRef());
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getWorldManageQuestListRef().deleteAll(true);
 }
 
 void cWorldSettingQuestManager::registTask(const WorldManageQuestOrderListVec& list) {
@@ -124,6 +115,15 @@ void cWorldSettingQuestManager::registTask(const WorldManageQuestOrderListVec& l
             pTask->setTutorialGuide(pOrder->m_ucIsTutorialGuide);
         }
     }
+}
+
+void cWorldSettingQuestManager::getQuestList() {
+    this->cQuestManagerBase::getQuestList();
+    cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqGetWorldManageQuestList::DTI);
+    if (pReq == nullptr) {
+        return;
+    }
+    pReq->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::cWorldSettingQuestManager::callbackGetQuestList));
 }
 
 void cWorldSettingQuestManager::callbackGetWorldManageQuestList(void* pPacket) {
@@ -142,11 +142,11 @@ cWorldSettingQuestManager::cWorldSettingQuestManager() : cQuestManagerBase("Worl
 cWorldSettingQuestManager::~cWorldSettingQuestManager() {
 }
 
-inline cWorldSettingQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cWorldSettingQuestManager::getDTI() const {
+    return cWorldSettingQuestManager::DTI;
+}
 
-cWorldSettingQuestManager::MyDTI cWorldSettingQuestManager::DTI("cWorldSettingQuestManager", &::cQuestManagerBase::DTI, 48ul, 0u, 0u);
-
-MtObject* cWorldSettingQuestManager::MyDTI::newInstance() const {
-    return new (16u) cWorldSettingQuestManager;
+u32 cWorldSettingQuestManager::getQuestManagerType() const {
+    return 5;
 }
 

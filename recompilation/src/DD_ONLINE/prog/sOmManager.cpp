@@ -236,29 +236,74 @@ static u32 sOmManager__OmParamTblNum[64];
 
 static u32 sOmManager__OmParamTbl[64][64][2];
 
-const MtDTI& sOmManager::getDTI() const {
-    return sOmManager::DTI;
+sOmManager* sOmManager::mpInstance;
+
+void sOmManager::startCutscene(const MtTypedArray<cEventParam::cOmList>* pomlist) {
+    mbCutscene = true;
+    mpCutSceneOmList = pomlist;
+    mCutsceneLoadFrame = 0;
+    mCutsceneLoadOMIDNum = 0;
+    mCutsceneMoveOMIDNum = 0;
+    u32 cnt;
+    u32 num = pomlist->length();
+    for (cnt = 0; cnt < num; cnt++) {
+        cEventParam::cOmList* pom = (*mpCutSceneOmList)[cnt];
+        if (pom == nullptr) {
+            continue;
+        }
+        if (pom->mCtrlType != cEventParam::OM_CTRL_ARC_LOAD) {
+            continue;
+        }
+        s32 omID = pom->mOmId;
+        if (mCutsceneLoadOMIDNum >= 64) {
+            break;
+        }
+        mCutsceneLoadOMID[mCutsceneLoadOMIDNum] = omID;
+        addOmArcLoaderLock(omID, 1, 10000.0f, 0, false);
+        mCutsceneLoadOMIDNum++;
+    }
+    for (cnt = 0; cnt < num; cnt++) {
+        cEventParam::cOmList* pom = (*mpCutSceneOmList)[cnt];
+        if (pom == nullptr) {
+            continue;
+        }
+        if (pom->mCtrlType != cEventParam::OM_CTRL_UPDATE) {
+            continue;
+        }
+        s32 omID = pom->mOmId;
+        if (mCutsceneLoadOMIDNum >= 64) {
+            break;
+        }
+        mCutsceneMoveOMID[mCutsceneMoveOMIDNum] = omID;
+        mCutsceneMoveOMIDNum++;
+    }
 }
 
-void* sOmManager::operator new(size_t sz, u32 align) {
-    return sOmManager::getAllocator()->memAlloc(sz, align, sOmManager::DTI.getID());
+void sOmManager::addOmArcLoaderLock(s32 omID, u32 thisID, f32 len, u32 prio, bool bOmIns) {
+    lock();
+    if (addOmArcLoader(omID, thisID, len, prio, false)) {
+        mbSortLoader = true;
+    }
+    unlock();
 }
 
-bool sOmManager::addOmArcLoader(s32 omID, u32 thisID, f32 len, u32 prio, bool bOmIns) {
-    s32 index = findLoader(omID);
-    if (index < 0) {
-        cOmArcLoader* pload = new (16) cOmArcLoader;
-        pload->reqLoad(omID, len, prio);
-        pload->addRefCnt();
-        mArcLoader.add(pload);
-        return true;
+void sOmManager::endCutscene() {
+    mbCutscene = false;
+    mpCutSceneOmList = nullptr;
+    u32 cnt = 0;
+    if (mCutsceneLoadOMIDNum != 0) {
+        do {
+            releaseOmArcLoaderLock(mCutsceneLoadOMID[cnt], 1u);
+            cnt += 1u;
+        } while (cnt < mCutsceneLoadOMIDNum);
     }
-    cOmArcLoader* pload = mArcLoader[index];
-    pload->addRefCnt();
-    if (pload->mLoadLength > len) {
-        pload->mLoadLength = len;
-    }
-    return false;
+}
+
+void sOmManager::releaseOmArcLoaderLock(s32 omID, u32 thisID) {
+    lock();
+    releaseOmArcLoader(omID, thisID);
+    mbSortLoader = true;
+    unlock();
 }
 
 bool sOmManager::isEnableArc(s32 omID) {
@@ -277,77 +322,587 @@ bool sOmManager::isEnableArc(s32 omID) {
     return false;
 }
 
-void sOmManager::addOmArcLoaderLock(s32 omID, u32 thisID, f32 len, u32 prio, bool bOmIns) {
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
+MtObject* sOmManager::MyDTI::newInstance() const {
+    return new (16u) sOmManager;
+}
+
+void* sOmManager::operator new(size_t sz, u32 align) {
+    return sOmManager::getAllocator()->memAlloc(sz, align, sOmManager::DTI.getID());
+}
+
+MtObject* sOmManager::cOmArcLoader::MyDTI::newInstance() const {
+    return new (16u) cOmArcLoader;
+}
+
+sOmManager::cOmArcLoader::~cOmArcLoader() {
+    mArc.releaseArc();
+    mRnoArc = 0;
+}
+
+bool sOmManager::cOmArcLoader::isEnableArc() const {
+    return mRnoArc == 3;
+}
+
+void sOmManager::cOmArcLoader::move() {
+    switch (mRnoArc) {
+        case RNO_INIT: {
+            if (!sOmManager::getInstance()->mbLoadArc) {
+                break;
+            }
+            MT_CHAR tag_name[32];
+            snprintf(tag_name, sizeof(tag_name), "om%06d", mOmID);
+            if (!sArchiveManager::getInstance()->isEnableArcTag(rArchiveListArray::convTagId(tag_name))) {
+                mRnoArc = RNO_ARC_ENABLE;
+                break;
+            }
+            s16 prio = 4;
+            if (mLoadPrio != LOAD_PRIO_SYS) {
+                prio = (mLoadPrio == LOAD_PRIO_LOW) ? 0 : 1;
+            }
+            mArc.loadReqTag(rArchiveListArray::convTagId(tag_name), prio);
+            mRnoArc = RNO_MOVE;
+            break;
         }
-        if (addOmArcLoader(omID, u32(), len, prio, false)) {
-            mbSortLoader = true;
+        case RNO_MOVE: {
+            if (!mArc.loadReqTag()) {
+                break;
+            }
+            if (mArc.isResultFailed()) {
+                bool isOK = false;
+                switch (mOmID) {
+                    case 508100:
+                    case 511151:
+                    case 522540:
+                    case 522550:
+                    case 522640:
+                        isOK = true;
+                        break;
+                }
+                cOmParam* pparam = sOmManager::getInstance()->findOmParam(mOmID);
+                if (pparam != nullptr && pparam->chkVersion(0x2020)) {
+                                    if (isOK == false) {
+                        mRnoArc = RNO_FAILED;
+                        break;
+                    }
+                }
+            }
+            mRnoArc = RNO_ARC_ENABLE;
+            break;
         }
-    } else {
-        if (addOmArcLoader(omID, thisID, len, prio, false)) {
-            mbSortLoader = true;
-        }
-    }
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-        abort();
     }
 }
 
-void sOmManager::releaseOmArcLoaderLock(s32 omID, u32 thisID) {
+cOmParam* sOmManager::findOmParam(s32 omID) {
+    if (omID < 0) {
+        return nullptr;
+    }
+    rOmParam* pr = mprOmParam;
+    if (pr == nullptr) {
+        return nullptr;
+    }
+    u32 hash = omID % 64;
+    u32 num = sOmManager__OmParamTblNum[hash];
+    for (u32 cnt = 0; cnt < num; ++cnt) {
+        if (sOmManager__OmParamTbl[hash][cnt][0] == omID) {
+            u32 index = sOmManager__OmParamTbl[hash][cnt][1];
+            return pr->getData(index);
+        }
+    }
+    return nullptr;
+}
+
+void sOmManager::setOMPResource(rOmParam* pr) {
+    if (mprOmParam == pr) {
+        return;
+    }
+    if (mprOmParam != nullptr) {
+        mprOmParam->release();
+        mprOmParam = nullptr;
+    }
+    mprOmParam = pr;
+    if (pr != nullptr) {
+        pr->addRef();
+    }
     lock();
-    releaseOmArcLoader(omID, thisID);
-    mbSortLoader = true;
+    memset(sOmManager__OmParamTbl, 0, sizeof(sOmManager__OmParamTbl));
+    memset(sOmManager__OmParamTblNum, 0, sizeof(sOmManager__OmParamTblNum));
+    if (pr != nullptr) {
+        u32 num = pr->getDataNum();
+        for (u32 cnt = 0; cnt < num; ++cnt) {
+            cOmParam* t0 = pr->getData(cnt);
+            if (t0 == nullptr) {
+                continue;
+            }
+            if (t0->mOmID < 0) {
+                continue;
+            }
+            u32 hash = t0->mOmID % 64;
+            sOmManager__OmParamTbl[hash][sOmManager__OmParamTblNum[hash]][0] = t0->mOmID;
+            sOmManager__OmParamTbl[hash][sOmManager__OmParamTblNum[hash]][1] = cnt;
+            ++sOmManager__OmParamTblNum[hash];
+        }
+    }
+    u32 num = mRefOmCtrlArray.length();
+    for (u32 cnt = 0; cnt < num; ++cnt) {
+        cOmControl* pcontrol = mRefOmCtrlArray[cnt];
+        if (pcontrol == nullptr) {
+            continue;
+        }
+        pcontrol->mpOmParam = nullptr;
+        if (pcontrol->mOmID == 0) {
+            continue;
+        }
+        pcontrol->mpOmParam = findOmParam(pcontrol->mOmID);
+    }
+    num = mOmIns.length();
+    for (u32 cnt = 0; cnt < num; ++cnt) {
+        cOmControl* pcontrol = mOmIns[cnt];
+        if (pcontrol == nullptr) {
+            continue;
+        }
+        pcontrol->mpOmParam = nullptr;
+        if (pcontrol->mOmID == 0) {
+            continue;
+        }
+        pcontrol->mpOmParam = findOmParam(pcontrol->mOmID);
+    }
+    num = mTreeIns.length();
+    for (u32 cnt = 0; cnt < num; ++cnt) {
+        cOmTreeControl* pcontrol = mTreeIns[cnt];
+        if (pcontrol == nullptr) {
+            continue;
+        }
+        pcontrol->mpOmParam = nullptr;
+        if (pcontrol->mOmID == 0) {
+            continue;
+        }
+        pcontrol->mpOmParam = findOmParam(pcontrol->mOmID);
+    }
     unlock();
 }
 
-void sOmManager::releaseOmArcLoaderAll() {
-    if (mArcLoader.mAutoDelete) {
-        u32 v3_0;
-        if (mArcLoader.mLength != 0) {
-            u32 v0_0 = mArcLoader.mLength;
-            unsigned int i0_3 = 0;
-            u32 v1_0;
-            for (;;) {
-                if (mArcLoader.mpArray[i0_3] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    delete mArcLoader.mpArray[i0_3];
-                    v1_0 = mArcLoader.mLength;
-                }
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            v3_0 = v1_0;
+bool sOmManager::isQuestFlag(cOmControl* pctrl, u32 flagNo) const {
+    if (pctrl != nullptr) {
+        if (pctrl->mLot.mbMyQuest) {
+            return sQuestManagerExt::getInstance()->isMyQuestFlag(flagNo);
         } else {
-            v3_0 = 0;
+            return sQuestManagerExt::getInstance()->isQuestFlag(flagNo);
         }
-        memset(static_cast<void*>(mArcLoader.mpArray), 0, static_cast<size_t>(v3_0) * 8);
+    } else {
+        return false;
     }
-    mArcLoader.mLength = 0;
-    if (mbLoadNyoro) {
+}
+
+bool sOmManager::isQuestFlag(cOmControl* pctrl, u32 flagNo, nQuest::QUEST_ID questId) const {
+    if (pctrl != nullptr) {
+        if (pctrl->mLot.mbMyQuest) {
+            bool t0 = sQuestManagerExt::getInstance()->isMyQuestFlag(flagNo, questId);
+            return t0;
+        } else {
+            bool t1 = sQuestManagerExt::getInstance()->isQuestFlag(flagNo, questId);
+            return t1;
+        }
+    } else {
+        return false;
+    }
+}
+
+void sOmManager::loadCommonRes() {
+    rOmParam* promp = static_cast<rOmParam*>(sResource::getInstance()->create(rOmParam::DTI, "obj\\om\\pmparam", 1u));
+    setOMPResource(promp);
+    if (promp != nullptr) {
+        promp->release();
+    }
+    rShlParamList* prshl = static_cast<rShlParamList*>(sResource::getInstance()->create(rShlParamList::DTI, "obj\\om\\om_common", 1u));
+    setSHLResource(prshl);
+    if (prshl != nullptr) {
+        prshl->release();
+    }
+    for (u32 cnt = 0; cnt < 4; cnt++) {
+        MtString path;
+        path.format("obj\\om\\om522540\\collision\\om52254%01d_h00", cnt);
+        rCollision* prc = static_cast<rCollision*>(sResource::getInstance()->create(rCollision::DTI, path, 1u));
+        mprSbc[cnt] = prc;
+        if (prc != nullptr) {
+            prc->release();
+        }
+    }
+    {
+        MtString path;
+        path.format("sound\\se\\om\\om_keyopen\\om_keyopen");
+        rSoundRequest* pr = static_cast<rSoundRequest*>(sResource::getInstance()->create(rSoundRequest::DTI, path, 1u));
+        mprSRQR = pr;
+        if (pr != nullptr) {
+            pr->release();
+        }
+        path.format("sound\\se\\om\\om522500\\om522500");
+        pr = static_cast<rSoundRequest*>(sResource::getInstance()->create(rSoundRequest::DTI, path, 1u));
+        mprPRT = pr;
+        if (pr != nullptr) {
+            pr->release();
+        }
+        path.format("obj\\om\\om522500\\collision\\om522500");
+        rObjCollision* prCol = static_cast<rObjCollision*>(sResource::getInstance()->create(rObjCollision::DTI, path, 1u));
+        mprPRTCol = prCol;
+        if (prCol != nullptr) {
+            prCol->release();
+        }
+    }
+    mprGatheringItem = static_cast<rGatheringItem*>(sResource::getInstance()->create(rGatheringItem::DTI, "param\\gathering_item", 1u));
+    {
+        MtString path;
+        path.format("ps4_rom\\om\\om_game_common");
+    }
+    rOmKey* prkey = static_cast<rOmKey*>(sResource::getInstance()->create(rOmKey::DTI, "obj\\om\\omkey", 1u));
+    setOMKResource(prkey);
+    if (prkey != nullptr) {
+        prkey->release();
+    }
+    mpOmLoadList = static_cast<rOmLoadList*>(sArchiveManager::getInstance()->createRes(rOmLoadList::DTI, "etc\\om_load_list", 1u, false));
+}
+
+void sOmManager::releasCommonRes() {
+    if (mprOmParam != nullptr) {
+        mprOmParam->release();
+        mprOmParam = nullptr;
+    }
+    if (mprOmKey != nullptr) {
+        mprOmKey->release();
+        mprOmKey = nullptr;
+    }
+    if (mprShlParamList != nullptr) {
+        mprShlParamList->release();
+        mprShlParamList = nullptr;
+    }
+    if (mprGatheringItem != nullptr) {
+        mprGatheringItem->release();
+        mprGatheringItem = nullptr;
+    }
+    if (mprGameCommon != nullptr) {
+        mprGameCommon->release();
+        mprGameCommon = nullptr;
+    }
+    mprSbc[0].releasePtr();
+    mprSbc[1].releasePtr();
+    mprSbc[2].releasePtr();
+    mprSbc[3].releasePtr();
+    mprSRQR.releasePtr();
+    mprPRT.releasePtr();
+    mprPRTCol.releasePtr();
+    if (mpOmLoadList == nullptr) {
+        return;
+    }
+    mpOmLoadList->release();
+    mpOmLoadList = nullptr;
+}
+
+__attribute__((weak)) void sOmManager::getKeyTypeColor(s32 omID, u32 keyNo, u32& out_type, u32& out_color, MtVector3& out_ofs) {
+    DDON_STUB("sOmManager::getKeyTypeColor")
+    /* stub */
+}
+
+bool sOmManager::isCreatableUnit() {
+    return sPlayerManager::getInstance()->mpMyPlayer != nullptr;
+}
+
+void sOmManager::fadeIn(f32 frame) {
+    mbBell = false;
+    mRnoFade = 1;
+    mFadeFrame = frame;
+    mBellTimer = 450.0f;
+}
+
+cOmControl* sOmManager::createOmInsCtrl(s32 omID) {
+    cOmControl* pctrl = new (16u) cOmControl;
+    if (pctrl == nullptr) {
+        return nullptr;
+    }
+    
+    if (mThreadSafe | cSystem::mJobSafe) {
+        mCS.lock();
+    }
+    pctrl->mCtrlType = 1u;
+    mOmIns.add(pctrl);
+    if (mThreadSafe | cSystem::mJobSafe) {
+        mCS.unlock();
+    }
+    return pctrl;
+}
+
+void sOmManager::releaseOmInsCtrl(cOmControl* pctrl) {
+    if (pctrl != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
                 abort();
                 return;
             }
         }
-        mbLoadNyoro = false;
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
+        u32 v0_0 = mDelOmIns.mLength;
+        if (v0_0 != 0) {
+            MtObject* * v0_2 = mDelOmIns.mpArray;
+            unsigned int i0_1 = 0;
+            for (;;) {
+                if (pctrl == v0_2[i0_1]) {
+                    break;
+                } else {
+                    if ((i0_1 + 1u) < v0_0) {
+                        i0_1 = i0_1 + 1u;
+                    } else {
+                        returnTicket(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pctrl) + 224));
+                        u32 t0 = mDelOmIns.mLength;
+                        u32 t1 = mDelOmIns.mBufsiz;
+                        if (t0 < t1) {
+                            mDelOmIns.mLength = t0 + 1u;
+                            mDelOmIns.mpArray[t0] = static_cast<MtObject*>(pctrl);
+                        } else {
+                            void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
+                            memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
+                            memcpy(t2, static_cast<const void*>(mDelOmIns.mpArray), static_cast<size_t>(mDelOmIns.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDelOmIns.mpArray));
+                            mDelOmIns.mpArray = static_cast<MtObject* *>(t2);
+                            mDelOmIns.mBufsiz = t1 + 32u;
+                            u32 t3 = mDelOmIns.mLength;
+                            mDelOmIns.mLength = t3 + 1u;
+                            mDelOmIns.mpArray[t3] = static_cast<MtObject*>(pctrl);
+                        }
+                        pctrl->reqKillCtrl();
+                        if (mThreadSafe || (cSystem::mJobSafe)) {
+                            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                                abort();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                }
+            }
+            if (i0_1 != 0xFFFFFFFFu) {
+                if (mThreadSafe || (cSystem::mJobSafe)) {
+                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                        abort();
+                        return;
+                    }
+                }
                 return;
             }
         }
-        (sOmManager::mpInstance)->mArcNyoro.cArcLoaderBase::releaseArc();
+    } else {
+        return;
+    }
+    returnTicket(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pctrl) + 224));
+    u32 t0 = mDelOmIns.mLength;
+    u32 t1 = mDelOmIns.mBufsiz;
+    if (t0 < t1) {
+        mDelOmIns.mLength = t0 + 1u;
+        mDelOmIns.mpArray[t0] = static_cast<MtObject*>(pctrl);
+    } else {
+        void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
+        memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
+        memcpy(t2, static_cast<const void*>(mDelOmIns.mpArray), static_cast<size_t>(mDelOmIns.mLength) * 8);
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDelOmIns.mpArray));
+        mDelOmIns.mpArray = static_cast<MtObject* *>(t2);
+        mDelOmIns.mBufsiz = t1 + 32u;
+        u32 t3 = mDelOmIns.mLength;
+        mDelOmIns.mLength = t3 + 1u;
+        mDelOmIns.mpArray[t3] = static_cast<MtObject*>(pctrl);
+    }
+    pctrl->reqKillCtrl();
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
+}
+
+void sOmManager::deleteOmInsUnit(uOmSwingInstancing* puins) {
+    if (puins == nullptr) {
+        return;
+    }
+    lock();
+    mpuOmIns.erase(puins);
+    puins->kill();
+    unlock();
+}
+
+uOmSwingInstancing* sOmManager::createOmInsUnit(s32 omID) {
+    cOmParam* pparam = sOmManager::getInstance()->findOmParam(omID);
+    if (pparam == nullptr) {
+        return nullptr;
+    }
+    
+    uOmSwingInstancing* puins = new (16u) uOmSwingInstancing;
+    if (puins == nullptr) {
+        return nullptr;
+    }
+    
+    puins->mWorldOffset = sWorldOffset::getInstance()->getWorldOffset();
+    puins->mWorldAbsOffset = sWorldOffset::getInstance()->getWorldAbsoluteOffset();
+    if (sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
+        puins->applyWorldOffset(puins->mWorldAbsOffset, MtVector3::Zero);
+    }
+    
+    puins->mOmID = omID;
+    
+    lock();
+    mpuOmIns.add(puins);
+    unlock();
+    
+    if (pparam->isOmStatus(0x80u)) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_OBJ), puins, sUnitExt::GPT_OBJ);
+    } else {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_OBJ2), puins, sUnitExt::GPT_OBJ2);
+    }
+    
+    return puins;
+}
+
+uOmSwingInstancing* sOmManager::createTreeInsUnit(s32 omID) {
+    cOmParam* pparam = sOmManager::getInstance()->findOmParam(omID);
+    if (pparam == nullptr) {
+        return nullptr;
+    }
+    
+    uOmSwingInstancing* puins = new (16u) uOmSwingInstancing;
+    if (puins == nullptr) {
+        return nullptr;
+    }
+    
+    puins->mWorldOffset = sWorldOffset::getInstance()->getWorldOffset();
+    puins->mWorldAbsOffset = sWorldOffset::getInstance()->getWorldAbsoluteOffset();
+    if (sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
+        puins->applyWorldOffset(puins->mWorldAbsOffset, MtVector3::Zero);
+    }
+    
+    lock();
+    puins->mOmID = omID;
+    mpuTreeIns.add(puins);
+    unlock();
+    
+    if (pparam->isOmStatus(0x80u)) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_OBJ), puins, sUnitExt::GPT_OBJ);
+    } else {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_OBJ2), puins, sUnitExt::GPT_OBJ2);
+    }
+    
+    return puins;
+}
+
+uOmSwingInstancing* sOmManager::getTreeInsUnit(s32 omID) {
+    if (mpuTreeIns.mLength != 0) {
+        u32 ucnt = 0;
+        do {
+            uOmSwingInstancing* puins = static_cast<uOmSwingInstancing*>(mpuTreeIns.getBuffer()[static_cast<int>(ucnt)]);
+            if (puins != nullptr) {
+                if (puins->mOmID == omID) {
+                    return puins;
+                }
+            }
+            ucnt += 1u;
+        } while (ucnt < mpuTreeIns.mLength);
+    }
+    return nullptr;
+}
+
+uOmSwingInstancing* sOmManager::getOmInsUnit(s32 omID) {
+    if (mpuOmIns.mLength != 0) {
+        u32 ucnt = 0;
+        do {
+            uOmSwingInstancing* puins = static_cast<uOmSwingInstancing*>(mpuOmIns.getBuffer()[static_cast<int>(ucnt)]);
+            if (puins != nullptr) {
+                if (puins->mOmID == omID) {
+                    return puins;
+                }
+            }
+            ucnt += 1u;
+        } while (ucnt < mpuOmIns.mLength);
+    }
+    return nullptr;
+}
+
+cOmTreeControl* sOmManager::createTreeInsCtrl(s32 omID) {
+    if (omID <= 0) {
+        return nullptr;
+    }
+    
+    cOmParam* pparam = sOmManager::getInstance()->findOmParam(omID);
+    if (pparam == nullptr) {
+        return nullptr;
+    }
+    
+    cOmTreeControl* pctrl = new (16u) cOmTreeControl;
+    if (pctrl == nullptr) {
+        return nullptr;
+    }
+    
+    pctrl->mOmID = omID;
+    pctrl->mpOmParam = pparam;
+    pctrl->mUniqueId = reinterpret_cast<uintptr>(pctrl);
+    
+    lock();
+    mTreeIns.add(pctrl);
+    unlock();
+    
+    return pctrl;
+}
+
+void sOmManager::releaseTreeInsCtrl(cOmTreeControl* pctrl) {
+    if (pctrl == nullptr) {
+        return;
+    }
+    lock();
+    mTreeIns.erase(pctrl);
+    delete pctrl;
+    unlock();
+}
+
+void sOmManager::deleteTreeInsUnit(uOmSwingInstancing* puins) {
+    if (puins == nullptr) {
+        return;
+    }
+    lock();
+    mpuTreeIns.erase(puins);
+    puins->kill();
+    unlock();
+}
+
+void sOmManager::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    u32 num;
+    u32 cnt;
+    num = mRefOmCtrlArray.length();
+    for (cnt = 0; cnt < num; cnt++) {
+        cOmControl* pctrl = mRefOmCtrlArray[cnt];
+        if (pctrl != nullptr) {
+            const cOmParam* pparam = pctrl->getOmParam();
+            if (pparam != nullptr) {
+                if ((pparam->mUseComponent & 0xA040000u) == 0) {
+                    MtMatrix mat;
+                    mat.setRotateQuaternion(pctrl->mLot.mQuat);
+                    mat.m[3] = MtVector4(sWorldOffset::getInstance()->getOffsetPos(pctrl->mLot.mPos), 1.0f);
+                    pctrl->updateSbc(mat);
+                }
+            }
+        }
+    }
+    num = mTreeIns.length();
+    for (cnt = 0; cnt < num; cnt++) {
+        cOmTreeControl* pctrl = mTreeIns[cnt];
+        if (pctrl != nullptr) {
+            MtMatrix mat;
+            mat.setRotateQuaternion(pctrl->mQuat);
+            mat.m[3] = MtVector4(sWorldOffset::getInstance()->getOffsetPos(pctrl->mPos), 1.0f);
+            pctrl->updateSbc(mat);
+        }
+    }
+    num = mOmIns.length();
+    for (cnt = 0; cnt < num; cnt++) {
+        cOmControl* pctrl = mOmIns[cnt];
+        if (pctrl != nullptr) {
+            MtMatrix mat;
+            mat.setRotateQuaternion(pctrl->mLot.mQuat);
+            mat.m[3] = MtVector4(sWorldOffset::getInstance()->getOffsetPos(pctrl->mLot.mPos), 1.0f);
+            pctrl->updateSbc(mat);
+        }
     }
 }
 
@@ -478,33 +1033,218 @@ void sOmManager::releaseOmCtrl(cOmControl* pctrl) {
     abort();
 }
 
-cOmControl* sOmManager::getOmCtrl(u32 uniqueId) {
-    if (mRefOmCtrlArray.mLength != 0) {
-        u32 i = 0;
-        do {
-            cOmControl* p = static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(i)]);
-            if (p != nullptr) {
-                if (p->mLot.mUniqueId == uniqueId) {
-                    return p;
-                }
-            }
-            i += 1u;
-        } while (i < mRefOmCtrlArray.mLength);
+bool sOmManager::cOmArcLoader::sortFunc(const sOmManager::cOmArcLoader* pa, const sOmManager::cOmArcLoader* pb, u32) {
+    if (pb->mLoadPrio >= pa->mLoadPrio) {
+        return pa->mLoadLength > pb->mLoadLength;
+    } else {
+        return true;
     }
-    return nullptr;
 }
 
-cOmControl* sOmManager::getOmCtrlFromIndex(u32 index) {
-    if (index < mRefOmCtrlArray.mLength) {
-        return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)]);
-    } else {
-        return nullptr;
+__attribute__((weak)) void sOmManager::move() {
+    DDON_STUB("sOmManager::move")
+    /* stub */
+}
+
+void sOmManager::moveAQC() {
+    if (mbBaseArea) {
+        mAQCScale = 1.0f;
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isInBaseArea()) {
+            mAQCScale = 0.5f;
+        }
+        if (sGame::getInstance()->getStageNo() == 410) {
+            mAQCScale = 1.0f;
+        }
+    }
+    mCameraFrame = (mCameraFrame + 1) & 1;
+    uCamera* puc = static_cast<sCameraExt*>(sCamera::getInstance())->getMainCamera();
+    if (puc != nullptr) {
+        MtVector3 pos = puc->getWorldPosFast();
+        MtVector3 tar = puc->getWorldTargetPosFast();
+        pos.y = 0.0f;
+        tar.y = 0.0f;
+        MtVector3 dir = tar - pos;
+        if (dir.lengthSq() > 0.01f) {
+            mCameraYaw[mCameraFrame] = dir.normalizeFast();
+        }
+    }
+    mCameraYawDiff = mCameraYaw[(mCameraFrame + 1) & 1].innerProduct(mCameraYaw[mCameraFrame]);
+    if (mCameraYawDiffMin > mCameraYawDiff) {
+        mCameraYawDiffMin = mCameraYawDiff;
+    }
+    mCameraYawPer = (1.0f - mCameraYawDiff) / (1.0f - mCameraYawDiffMax);
+    if (mCameraYawPer > 1.0f) {
+        mCameraYawPer = 1.0f;
+    }
+}
+
+void sOmManager::moveParallel(uintptr interlockAddr) {
+    s32* p_interlock = reinterpret_cast<s32*>(interlockAddr);
+    for (;;) {
+        // workaround
+        s32 index = sceAtomicDecrement32(p_interlock) - 1;
+        if (index < 0) {
+            break;
+        }
+        cOmControl* pctrl = nullptr;
+        if (mbTimeSplit) {
+            switch (mMoveType) {
+            case 0: {
+                u32 cnt = index % mOmCtrlFreq;
+                if (cnt == mOmCtrlCnt) {
+                    pctrl = mRefOmCtrlArray[index];
+                }
+                break;
+            }
+            case 1: {
+                u32 cnt = index % mOmInsFreq;
+                if (cnt == mOmInsCnt) {
+                    pctrl = mOmIns[index];
+                }
+                break;
+            }
+            case 2: {
+                u32 cnt = index % mTreeInsFreq;
+                if (cnt == mTreeInsCnt) {
+                    cOmTreeControl* ptree = mTreeIns[index];
+                    if (ptree != nullptr) {
+                        ptree->move();
+                    }
+                }
+                break;
+            }
+            }
+        } else {
+            switch (mMoveType) {
+            case 0:
+                pctrl = mRefOmCtrlArray[index];
+                break;
+            case 1:
+                pctrl = mOmIns[index];
+                break;
+            case 2: {
+                cOmTreeControl* ptree = mTreeIns[index];
+                if (ptree != nullptr) {
+                    ptree->move();
+                }
+                break;
+            }
+            }
+        }
+        if (pctrl != nullptr) {
+            pctrl->move();
+        }
     }
 }
 
 __attribute__((weak)) void sOmManager::moveControl() {
     DDON_STUB("sOmManager::moveControl")
     /* stub */
+}
+
+void sOmManager::moveInsSync() {
+    u32 InsSyncNum = getInsSyncNum();
+    u32 InsSyncUID[2048];
+    for (u32 i = 0; i < InsSyncNum; i++) {
+        InsSyncUID[i] = mInstanceAreaData.mInsSyncUID[i];
+    }
+    for (u32 cnt = 0; cnt < InsSyncNum; cnt++) {
+        u32 uid = InsSyncUID[cnt];
+        cOmControl* pctrl = getOmCtrl(uid);
+        if (pctrl != nullptr) {
+            pctrl->setReceive(true);
+            pctrl->mPacket.setU32(mInsSyncVal[cnt]);
+        }
+    }
+    u32 nnum = 0;
+    for (u32 cnt = 0; cnt < InsSyncNum; cnt++) {
+        stInsValue::Data data;
+        data.mU32 = mInsSyncVal[cnt];
+        if (data.mOneTime == 0) {
+            InsSyncUID[nnum] = InsSyncUID[cnt];
+            mInsSyncVal[nnum] = data.mU32;
+            nnum++;
+        }
+    }
+    if (nnum > 1) {
+        for (s32 cnt = nnum - 1; cnt > 0; cnt--) {
+            u32 uid = InsSyncUID[cnt];
+            for (s32 cnt2 = cnt - 1; cnt2 >= 0; cnt2--) {
+                if (InsSyncUID[cnt2] == uid) {
+                    InsSyncUID[cnt2] = 0;
+                }
+            }
+        }
+        InsSyncNum = nnum;
+        nnum = 0;
+        for (s32 cnt = 0; cnt < static_cast<s32>(InsSyncNum); cnt++) {
+            if (InsSyncUID[cnt] != 0) {
+                InsSyncUID[nnum] = InsSyncUID[cnt];
+                mInsSyncVal[nnum] = mInsSyncVal[cnt];
+                nnum++;
+            }
+        }
+    }
+    setInsSyncNum(nnum);
+    for (u32 i = 0; i < nnum; i++) {
+        setInsSyncUID(InsSyncUID[i], i);
+    }
+}
+
+void sOmManager::moveWarpList() {
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return;
+    }
+    if (!sArea::getInstance()->getArea(2)->isInit()) {
+        return;
+    }
+    if (sGame::getInstance()->isFadeOutBusy() || sGame::getInstance()->isFadeIn()) {
+        return;
+    }
+    if (sPlayerManager::getInstance() == nullptr) {
+        return;
+    }
+    if (sPlayerManager::getInstance()->mpMyPlayer == nullptr) {
+        return;
+    }
+    
+    f32 min = 10000.0f;
+    cWarpData* near_data = nullptr;
+    MtVector3 pos;
+    for (u32 i = 0; i < mWarpList.length(); i++) {
+        cWarpData* data = mWarpList[i];
+        if (data != nullptr) {
+            f32 dist = getWarpDist(data, pos);
+            if (dist < min) {
+                min = dist;
+                near_data = data;
+            }
+        }
+    }
+    
+    if (mpWarpNearest != near_data) {
+        if (near_data != nullptr) {
+            decWarpArcLoader();
+            addWarpArcLoader(near_data->mNextStageNo, near_data->mNextStartPos);
+            eraseWarpArcLoader();
+            mpWarpNearest = near_data;
+        } else if (mpWarpNearest != nullptr && mWarpList.length() >= 2) {
+            f32 dist = getWarpDist(mpWarpNearest, pos);
+            if (dist > 15000.0f) {
+                mWarpArcLoader.deleteAll(-1);
+                mpWarpNearest = nullptr;
+            }
+        }
+    }
+    
+    if (mpWarpNearest != nullptr) {
+        for (u32 cnt = 0; cnt < mWarpArcLoader.length(); cnt++) {
+            cOmArcLoader* pload = mWarpArcLoader[cnt];
+            if (pload != nullptr) {
+                pload->move();
+            }
+        }
+    }
 }
 
 void sOmManager::linkControl(cOmControl* pctrl) {
@@ -587,6 +1327,14 @@ void sOmManager::linkControl(cOmControl* pctrl) {
     abort();
 }
 
+cOmControl* sOmManager::getOmCtrlFromIndex(u32 index) {
+    if (index < mRefOmCtrlArray.mLength) {
+        return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)]);
+    } else {
+        return nullptr;
+    }
+}
+
 void sOmManager::linkLink(cOmControl* pctrl) {
     if (pctrl == nullptr) {
         return;
@@ -661,365 +1409,6 @@ void sOmManager::linkLink(cOmControl* pctrl) {
     abort();
 }
 
-void sOmManager::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    u32 num;
-    u32 cnt;
-    num = mRefOmCtrlArray.length();
-    for (cnt = 0; cnt < num; cnt++) {
-        cOmControl* pctrl = mRefOmCtrlArray[cnt];
-        if (pctrl != nullptr) {
-            const cOmParam* pparam = pctrl->getOmParam();
-            if (pparam != nullptr) {
-                if ((pparam->mUseComponent & 0xA040000u) == 0) {
-                    MtMatrix mat;
-                    mat.setRotateQuaternion(pctrl->mLot.mQuat);
-                    mat.m[3] = MtVector4(sWorldOffset::getInstance()->getOffsetPos(pctrl->mLot.mPos), 1.0f);
-                    pctrl->updateSbc(mat);
-                }
-            }
-        }
-    }
-    num = mTreeIns.length();
-    for (cnt = 0; cnt < num; cnt++) {
-        cOmTreeControl* pctrl = mTreeIns[cnt];
-        if (pctrl != nullptr) {
-            MtMatrix mat;
-            mat.setRotateQuaternion(pctrl->mQuat);
-            mat.m[3] = MtVector4(sWorldOffset::getInstance()->getOffsetPos(pctrl->mPos), 1.0f);
-            pctrl->updateSbc(mat);
-        }
-    }
-    num = mOmIns.length();
-    for (cnt = 0; cnt < num; cnt++) {
-        cOmControl* pctrl = mOmIns[cnt];
-        if (pctrl != nullptr) {
-            MtMatrix mat;
-            mat.setRotateQuaternion(pctrl->mLot.mQuat);
-            mat.m[3] = MtVector4(sWorldOffset::getInstance()->getOffsetPos(pctrl->mLot.mPos), 1.0f);
-            pctrl->updateSbc(mat);
-        }
-    }
-}
-
-cOmControl* sOmManager::createOmInsCtrl(s32 omID) {
-    cOmControl* pctrl = new (16u) cOmControl;
-    if (pctrl == nullptr) {
-        return nullptr;
-    }
-    
-    if (mThreadSafe | cSystem::mJobSafe) {
-        mCS.lock();
-    }
-    pctrl->mCtrlType = 1u;
-    mOmIns.add(pctrl);
-    if (mThreadSafe | cSystem::mJobSafe) {
-        mCS.unlock();
-    }
-    return pctrl;
-}
-
-void sOmManager::releaseOmInsCtrl(cOmControl* pctrl) {
-    if (pctrl != nullptr) {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-                return;
-            }
-        }
-        u32 v0_0 = mDelOmIns.mLength;
-        if (v0_0 != 0) {
-            MtObject* * v0_2 = mDelOmIns.mpArray;
-            unsigned int i0_1 = 0;
-            for (;;) {
-                if (pctrl == v0_2[i0_1]) {
-                    break;
-                } else {
-                    if ((i0_1 + 1u) < v0_0) {
-                        i0_1 = i0_1 + 1u;
-                    } else {
-                        returnTicket(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pctrl) + 224));
-                        u32 t0 = mDelOmIns.mLength;
-                        u32 t1 = mDelOmIns.mBufsiz;
-                        if (t0 < t1) {
-                            mDelOmIns.mLength = t0 + 1u;
-                            mDelOmIns.mpArray[t0] = static_cast<MtObject*>(pctrl);
-                        } else {
-                            void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-                            memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
-                            memcpy(t2, static_cast<const void*>(mDelOmIns.mpArray), static_cast<size_t>(mDelOmIns.mLength) * 8);
-                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDelOmIns.mpArray));
-                            mDelOmIns.mpArray = static_cast<MtObject* *>(t2);
-                            mDelOmIns.mBufsiz = t1 + 32u;
-                            u32 t3 = mDelOmIns.mLength;
-                            mDelOmIns.mLength = t3 + 1u;
-                            mDelOmIns.mpArray[t3] = static_cast<MtObject*>(pctrl);
-                        }
-                        pctrl->reqKillCtrl();
-                        if (mThreadSafe || (cSystem::mJobSafe)) {
-                            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                                abort();
-                                return;
-                            }
-                        }
-                        return;
-                    }
-                }
-            }
-            if (i0_1 != 0xFFFFFFFFu) {
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                        return;
-                    }
-                }
-                return;
-            }
-        }
-    } else {
-        return;
-    }
-    returnTicket(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pctrl) + 224));
-    u32 t0 = mDelOmIns.mLength;
-    u32 t1 = mDelOmIns.mBufsiz;
-    if (t0 < t1) {
-        mDelOmIns.mLength = t0 + 1u;
-        mDelOmIns.mpArray[t0] = static_cast<MtObject*>(pctrl);
-    } else {
-        void* t2 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
-        memset(t2, 0, static_cast<size_t>(t1 + 32u) * 8);
-        memcpy(t2, static_cast<const void*>(mDelOmIns.mpArray), static_cast<size_t>(mDelOmIns.mLength) * 8);
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDelOmIns.mpArray));
-        mDelOmIns.mpArray = static_cast<MtObject* *>(t2);
-        mDelOmIns.mBufsiz = t1 + 32u;
-        u32 t3 = mDelOmIns.mLength;
-        mDelOmIns.mLength = t3 + 1u;
-        mDelOmIns.mpArray[t3] = static_cast<MtObject*>(pctrl);
-    }
-    pctrl->reqKillCtrl();
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-            abort();
-            return;
-        }
-    }
-}
-
-uOmSwingInstancing* sOmManager::getOmInsUnit(s32 omID) {
-    if (mpuOmIns.mLength != 0) {
-        u32 ucnt = 0;
-        do {
-            uOmSwingInstancing* puins = static_cast<uOmSwingInstancing*>(mpuOmIns.getBuffer()[static_cast<int>(ucnt)]);
-            if (puins != nullptr) {
-                if (puins->mOmID == omID) {
-                    return puins;
-                }
-            }
-            ucnt += 1u;
-        } while (ucnt < mpuOmIns.mLength);
-    }
-    return nullptr;
-}
-
-uOmSwingInstancing* sOmManager::createOmInsUnit(s32 omID) {
-    cOmParam* pparam = sOmManager::getInstance()->findOmParam(omID);
-    if (pparam == nullptr) {
-        return nullptr;
-    }
-    
-    uOmSwingInstancing* puins = new (16u) uOmSwingInstancing;
-    if (puins == nullptr) {
-        return nullptr;
-    }
-    
-    puins->mWorldOffset = sWorldOffset::getInstance()->getWorldOffset();
-    puins->mWorldAbsOffset = sWorldOffset::getInstance()->getWorldAbsoluteOffset();
-    if (sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
-        puins->applyWorldOffset(puins->mWorldAbsOffset, MtVector3::Zero);
-    }
-    
-    puins->mOmID = omID;
-    
-    lock();
-    mpuOmIns.add(puins);
-    unlock();
-    
-    if (pparam->isOmStatus(0x80u)) {
-        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_OBJ), puins, sUnitExt::GPT_OBJ);
-    } else {
-        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_OBJ2), puins, sUnitExt::GPT_OBJ2);
-    }
-    
-    return puins;
-}
-
-void sOmManager::deleteOmInsUnit(uOmSwingInstancing* puins) {
-    if (puins == nullptr) {
-        return;
-    }
-    lock();
-    mpuOmIns.erase(puins);
-    puins->kill();
-    unlock();
-}
-
-cOmTreeControl* sOmManager::createTreeInsCtrl(s32 omID) {
-    if (omID <= 0) {
-        return nullptr;
-    }
-    
-    cOmParam* pparam = sOmManager::getInstance()->findOmParam(omID);
-    if (pparam == nullptr) {
-        return nullptr;
-    }
-    
-    cOmTreeControl* pctrl = new (16u) cOmTreeControl;
-    if (pctrl == nullptr) {
-        return nullptr;
-    }
-    
-    pctrl->mOmID = omID;
-    pctrl->mpOmParam = pparam;
-    pctrl->mUniqueId = reinterpret_cast<uintptr>(pctrl);
-    
-    lock();
-    mTreeIns.add(pctrl);
-    unlock();
-    
-    return pctrl;
-}
-
-void sOmManager::releaseTreeInsCtrl(cOmTreeControl* pctrl) {
-    // Approximate from the ELF
-    if (pctrl == nullptr) {
-        return;
-    }
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-            return;
-        }
-    }
-    u32 v2_0 = mTreeIns.mLength;
-    if (v2_0 != 0) {
-        MtObject* * v2_1 = mTreeIns.mpArray;
-        unsigned int i2_3 = 0;
-        u32 v5_0;
-        unsigned int v5_8;
-        unsigned int v6_1;
-        u32 v6_2;
-        unsigned int v6_3;
-        for (;;) {
-            if (pctrl == v2_1[i2_3]) {
-                if (!mTreeIns.mAutoDelete) {
-                    v5_0 = v2_0;
-                } else {
-                    delete pctrl;
-                    v5_0 = mTreeIns.mLength;
-                }
-                v5_8 = i2_3 + 1u;
-                if (v5_8 < v5_0) {
-                    v6_1 = v5_8;
-                    v6_2 = v5_0;
-                    v6_3 = i2_3;
-                    for (;;) {
-                        mTreeIns.mpArray[v6_3] = mTreeIns.mpArray[v6_1];
-                        if (v6_2 != (v6_1 + 1u)) {
-                            v6_3 = v6_1;
-                            v6_1 = v6_1 + 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-                mTreeIns.mLength = v5_0 - 1u;
-                break;
-            } else {
-                if ((i2_3 + 1u) < v2_0) {
-                    i2_3 = i2_3 + 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    delete pctrl;
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
-        return;
-    }
-    abort();
-}
-
-uOmSwingInstancing* sOmManager::getTreeInsUnit(s32 omID) {
-    if (mpuTreeIns.mLength != 0) {
-        u32 ucnt = 0;
-        do {
-            uOmSwingInstancing* puins = static_cast<uOmSwingInstancing*>(mpuTreeIns.getBuffer()[static_cast<int>(ucnt)]);
-            if (puins != nullptr) {
-                if (puins->mOmID == omID) {
-                    return puins;
-                }
-            }
-            ucnt += 1u;
-        } while (ucnt < mpuTreeIns.mLength);
-    }
-    return nullptr;
-}
-
-uOmSwingInstancing* sOmManager::createTreeInsUnit(s32 omID) {
-    cOmParam* pparam = sOmManager::getInstance()->findOmParam(omID);
-    if (pparam == nullptr) {
-        return nullptr;
-    }
-    
-    uOmSwingInstancing* puins = new (16u) uOmSwingInstancing;
-    if (puins == nullptr) {
-        return nullptr;
-    }
-    
-    puins->mWorldOffset = sWorldOffset::getInstance()->getWorldOffset();
-    puins->mWorldAbsOffset = sWorldOffset::getInstance()->getWorldAbsoluteOffset();
-    if (sWorldOffset::getInstance()->getStatus() == sWorldOffset::ST_MOVE) {
-        puins->applyWorldOffset(puins->mWorldAbsOffset, MtVector3::Zero);
-    }
-    
-    lock();
-    puins->mOmID = omID;
-    mpuTreeIns.add(puins);
-    unlock();
-    
-    if (pparam->isOmStatus(0x80u)) {
-        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_OBJ), puins, sUnitExt::GPT_OBJ);
-    } else {
-        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_OBJ2), puins, sUnitExt::GPT_OBJ2);
-    }
-    
-    return puins;
-}
-
-void sOmManager::deleteTreeInsUnit(uOmSwingInstancing* puins) {
-    if (puins == nullptr) {
-        return;
-    }
-    lock();
-    mpuTreeIns.erase(puins);
-    puins->kill();
-    unlock();
-}
-
-bool sOmManager::isCreatableUnit() {
-    return sPlayerManager::getInstance()->mpMyPlayer != nullptr;
-}
-
-void sOmManager::fadeIn(f32 frame) {
-    mbBell = false;
-    mRnoFade = 1;
-    mFadeFrame = frame;
-    mBellTimer = 450.0f;
-}
-
 bool sOmManager::isDoor(u32 uniqueId) {
     if (mRefOmCtrlArray.mLength != 0) {
         unsigned int i0 = 0;
@@ -1037,6 +1426,20 @@ bool sOmManager::isDoor(u32 uniqueId) {
         } while (i0 < mRefOmCtrlArray.mLength);
     }
     return false;
+}
+
+cOmControl* sOmManager::getOmCtrl(u32 uniqueId) {
+    u32 num = mRefOmCtrlArray.length();
+    for (u32 i = 0; i < num; i++) {
+        cOmControl* p = mRefOmCtrlArray[i];
+        if (p == nullptr) {
+            continue;
+        }
+        if (uniqueId == p->mLot.mUniqueId) {
+            return p;
+        }
+    }
+    return nullptr;
 }
 
 bool sOmManager::isCanOpenDoor(u32 uniqueId) {
@@ -1256,107 +1659,47 @@ bool sOmManager::isOpenedElfSW(u32 uniqueId) {
 }
 
 bool sOmManager::isBreakable(u32 uniqueId) {
-    // Approximate from the ELF
-    u32 v0_1 = mRefOmCtrlArray.mLength;
-    bool b3_0;
-    if (v0_1 == 0) {
-        b3_0 = false;
-    } else {
-        MtObject* * v0_2 = mRefOmCtrlArray.getBuffer();
-        for (unsigned int i0_0 = 0;;) {
-            MtObject* t0 = v0_2[static_cast<int>(i0_0)];
-            if (t0 != nullptr) {
-                cOmControl* pctrl = static_cast<cOmControl*>(t0);
-                if (pctrl->mLot.mUniqueId == uniqueId) {
-                    uOmModel* puom = static_cast<uOmModel*>(pctrl->getUnit());
-                    if (puom != nullptr) {
-                        if (puom->mComponentMgr.getRootComponent() != nullptr) {
-                            cpComponent* t1 = puom->mComponentMgr.getRootComponent()->find(cpOmBreak::DTI, true, true);
-                            if (t1 != nullptr) {
-                                cpOmBreak* pcp = static_cast<cpOmBreak*>(t1);
-                                if (pcp->mbBroken) {
-                                    b3_0 = false;
-                                } else {
-                                    const cOmParam* t2 = pctrl->getOmParam();
-                                    if (t2 != nullptr) {
-                                        if (((t2->mUseComponent >> 8) & 2u) != 0) {
-                                            if ((t2->mUseComponent & 0x40000u) != 0) {
-                                                b3_0 = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) == 0x7F7D9;
-                                            } else {
-                                                if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) <= 522889) {
-                                                    if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) <= 502549) {
-                                                        if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) - 0x7AAC6u) <= 1u) {
-                                                            b3_0 = false;
-                                                        } else {
-                                                            b3_0 = pctrl->hasSBC();
-                                                        }
-                                                    } else {
-                                                        if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) <= 522369) {
-                                                            if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) - 0x7AB16u) <= 10u) {
-                                                                if (((1027u >> (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) - 0x7AB16u) & 31u)) & 1u) != 0) {
-                                                                    b3_0 = false;
-                                                                } else {
-                                                                    b3_0 = pctrl->hasSBC();
-                                                                }
-                                                            } else {
-                                                                b3_0 = pctrl->hasSBC();
-                                                            }
-                                                        } else {
-                                                            if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) <= 522729) {
-                                                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) == 0x7F882) {
-                                                                    b3_0 = false;
-                                                                } else {
-                                                                    b3_0 = pctrl->hasSBC();
-                                                                }
-                                                            } else {
-                                                                if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) - 0x7F9EAu) <= 20u) {
-                                                                    if (((0x100C01u >> (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) - 0x7F9EAu) & 31u)) & 1u) != 0) {
-                                                                        b3_0 = false;
-                                                                    } else {
-                                                                        b3_0 = pctrl->hasSBC();
-                                                                    }
-                                                                } else {
-                                                                    b3_0 = pctrl->hasSBC();
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                } else {
-                                                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 136)) == 0x7FA8A) {
-                                                        b3_0 = false;
-                                                    } else {
-                                                        b3_0 = pctrl->hasSBC();
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            b3_0 = false;
-                                        }
-                                    } else {
-                                        b3_0 = false;
-                                    }
-                                }
-                            } else {
-                                b3_0 = false;
-                            }
-                        } else {
-                            b3_0 = false;
-                        }
-                    } else {
-                        b3_0 = false;
-                    }
-                    return b3_0;
-                }
-            }
-            if ((i0_0 + 1u) < v0_1) {
-                i0_0 += 1u;
-            } else {
-                break;
-            }
-        }
-        b3_0 = false;
+    cOmControl* pctrl = getOmCtrl(uniqueId);
+    if (pctrl == nullptr) {
+        return false;
     }
-    return b3_0;
+    uBaseModel* pubm = pctrl->getUnit();
+    if (pubm == nullptr) {
+        return false;
+    }
+    uOmModel* puom = static_cast<uOmModel*>(pubm);
+    cpOmBreak* pcp = puom->getComponent<cpOmBreak>();
+    if (pcp == nullptr) {
+        return false;
+    }
+    if (pcp->mbBroken) {
+        return false;
+    }
+    const cOmParam* pparam = pctrl->getOmParam();
+    if (pparam == nullptr) {
+        return false;
+    }
+    if (!(pparam->mUseComponent & 0x200)) {
+        return false;
+    }
+    if (pparam->mUseComponent & 0x40000) {
+        return pctrl->mOmID == 522201;
+    }
+    switch (pctrl->mOmID) {
+        case 502470:
+        case 502471:
+        case 502550:
+        case 502551:
+        case 502560:
+        case 522370:
+        case 522730:
+        case 522740:
+        case 522741:
+        case 522750:
+        case 522890:
+            return false;
+    }
+    return pctrl->hasSBC();
 }
 
 bool sOmManager::isUseItem(u32 uniqueID) {
@@ -1403,6 +1746,867 @@ u32 sOmManager::getLadderHeight(u32 uniqueID) {
         } while (i3 < mRefOmCtrlArray.mLength);
     }
     return 0;
+}
+
+void sOmManager::loadNyoro() {
+    if (!mbLoadNyoro) {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+        mbLoadNyoro = true;
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+            sOmManager* t0 = sOmManager::getInstance();
+            t0->mArcNyoro.loadReqTag(rArchiveListArray::convTagId("EM011400"), static_cast<s16>(0));
+        } else {
+            sOmManager* t0 = sOmManager::getInstance();
+            t0->mArcNyoro.loadReqTag(rArchiveListArray::convTagId("EM011400"), static_cast<s16>(0));
+        }
+    }
+}
+
+void sOmManager::releaseNyoro() {
+    if (!mbLoadNyoro) {
+        return;
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    mbLoadNyoro = false;
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    (sOmManager::mpInstance)->mArcNyoro.cArcLoaderBase::releaseArc();
+}
+
+bool sOmManager::addBad(u32 omID, s32& pitch) {
+    lock();
+    if (mBadNum >= 5) {
+        unlock();
+        return false;
+    }
+    s32 bIndex = -1;
+    u32 bnum = 5;
+    for (u32 bcnt = 0; bcnt < bnum; bcnt++) {
+        if (mBadOmID[bcnt] == 0) {
+            bIndex = bcnt;
+            break;
+        }
+    }
+    if (bIndex == -1) {
+        unlock();
+        return false;
+    }
+    mBadOmID[bIndex] = omID;
+    pitch = sOmManager__BadPicth[bIndex];
+    mBadNum++;
+    unlock();
+    return true;
+}
+
+void sOmManager::deleteBad(u32 omID) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mBadOmID[0] == omID) {
+        mBadOmID[0] = 0;
+    }
+    if (mBadOmID[1] == omID) {
+        mBadOmID[1] = 0;
+    }
+    if (mBadOmID[2] == omID) {
+        mBadOmID[2] = 0;
+    }
+    if (mBadOmID[3] == omID) {
+        mBadOmID[3] = 0;
+    }
+    if (mBadOmID[4] == omID) {
+        mBadOmID[4] = 0;
+    }
+    mBadNum = mBadNum - 1u;
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
+        return;
+    }
+    abort();
+}
+
+MtVector3 sOmManager::getOmRealPos(u32 index) {
+    if (index < mRefOmCtrlArray.mLength) {
+        if (mRefOmCtrlArray.getBuffer()[static_cast<int>(index)] != nullptr) {
+            return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mPos;
+        }
+    }
+    return MtVector3::Zero;
+}
+
+u32 sOmManager::getOmMapIcon(u32 index) {
+    if (index < mRefOmCtrlArray.mLength) {
+        if (mRefOmCtrlArray.getBuffer()[static_cast<int>(index)] != nullptr) {
+            if (!static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mbMapNone) {
+                if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam != nullptr) {
+                    if ((static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mUseComponent & 2u) != 0) {
+                        return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                    } else {
+                        if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID <= 522231) {
+                            if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID <= 512123) {
+                                if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID <= 510469) {
+                                    switch (static_cast<unsigned int>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID - 510430)) {
+                                        case 0:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 1:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 2:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 11:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 12:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 13:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 14:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 15:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 16:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 17:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        case 18:
+                                        {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        }
+                                        default:
+                                        {
+                                            return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon;
+                                        }
+                                    }
+                                } else {
+                                    if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID != 510470) {
+                                        if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID == 510471) {
+                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                        } else {
+                                            return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon;
+                                        }
+                                    } else {
+                                        return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                    }
+                                }
+                            } else {
+                                if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID == 512124) {
+                                    return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                } else {
+                                    if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID == 512126) {
+                                        return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                                    } else {
+                                        return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon;
+                                    }
+                                }
+                            }
+                        } else {
+                            if (static_cast<unsigned int>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID - 522232) <= 4) {
+                                return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
+                            } else {
+                                return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon;
+                            }
+                        }
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+void sOmManager::getOmMapErase(u32 index, MtVector3& out_pos, MtVector3& out_rot, MtVector3& out_scale) {
+    if (index < mRefOmCtrlArray.mLength) {
+        MtObject* t0 = mRefOmCtrlArray.getBuffer()[static_cast<int>(index)];
+        if (t0 != nullptr) {
+            cOmControl* pctrl = static_cast<cOmControl*>(t0);
+            if (pctrl->mOmID == 522920) {
+                out_pos.x = pctrl->mLot.mPos.x;
+                out_pos.y = pctrl->mLot.mPos.y;
+                out_pos.z = pctrl->mLot.mPos.z;
+                out_pos.pad_ = 0.0f;
+                if (0.999999f > __builtin_fabsf(pctrl->mLot.mQuat.w)) {
+                    if ((((pctrl->mLot.mQuat.x * pctrl->mLot.mQuat.x) + (pctrl->mLot.mQuat.y * pctrl->mLot.mQuat.y)) + (pctrl->mLot.mQuat.z * pctrl->mLot.mQuat.z)) > 1.0000001e-6f) {
+                        float t1 = acosf(pctrl->mLot.mQuat.w);
+                        _FSin(t1, 0u, 0);
+                        out_rot.y = t1 + t1;
+                    } else {
+                        out_rot.y = 0.0f;
+                    }
+                } else {
+                    out_rot.y = 0.0f;
+                }
+                out_scale.x = pctrl->mLot.mScale.x;
+                out_scale.y = pctrl->mLot.mScale.y;
+                out_scale.z = pctrl->mLot.mScale.z;
+                out_scale.pad_ = 0.0f;
+            }
+        }
+    }
+}
+
+void sOmManager::getOmBadStatus(u32 index, MtVector3& out_pos, f32& out_radius, f32& out_height) {
+    if (index < mRefOmCtrlArray.mLength) {
+        if (mRefOmCtrlArray.getBuffer()[static_cast<int>(index)] != nullptr) {
+            if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam != nullptr) {
+                if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon == 37) {
+                    out_pos.x = static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadPos.x;
+                    out_pos.y = static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadPos.y;
+                    out_pos.z = static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadPos.z;
+                    out_pos.pad_ = 0.0f;
+                    out_radius = 100.0f * static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadRadius;
+                    out_height = 100.0f * static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadHeight;
+                }
+            }
+        }
+    }
+}
+
+bool sOmManager::isClosedByCtrl(cOmControl* pctrl) {
+    if (pctrl == nullptr) {
+        return false;
+    }
+    if (pctrl->mpOmParam == nullptr) {
+        return false;
+    }
+    bool isOK = false;
+    bool isDoor = false;
+    if (pctrl->mpOmParam->mUseComponent & 0x2) {
+        isOK = true;
+        isDoor = true;
+    }
+    if (!isOK) {
+        if (pctrl->mOmID == 512124 || pctrl->mOmID == 512126) {
+            isOK = true;
+        }
+    }
+    if (!isOK) {
+        return false;
+    }
+    if (pctrl->mCtrlRno == 2) {
+        return false;
+    }
+    if (isDoor) {
+        if (!isCloseDoor(pctrl->mLot.mUniqueId)) {
+            return false;
+        }
+    }
+    if (!isDoor) {
+        cOmControl* pBlockCtrl = getOmCtrl(pctrl->mLot.mUniqueId);
+        if (pBlockCtrl == nullptr) {
+            return false;
+        }
+        uBaseModel* pubm = pBlockCtrl->getUnit();
+        if (pubm == nullptr) {
+            return false;
+        }
+        uOmModel* puom = static_cast<uOmModel*>(pubm);
+        cpOmErosionBlock* pcp = puom->getComponent<cpOmErosionBlock>();
+        if (pcp == nullptr) {
+            return false;
+        }
+        if (!(pcp->mRno == cpOmErosionBlock::RNO_SETUP || pcp->mRno == cpOmErosionBlock::RNO_WAIT)) {
+            return false;
+        }
+    }
+    if (pctrl->mCtrlRno == 1) {
+        return true;
+    }
+    bool isCtrl = false;
+    u32 num = mRefOmCtrlArray.length();
+    for (u32 cnt = 0; cnt < num; cnt++) {
+        cOmControl* pctrl2 = mRefOmCtrlArray[cnt];
+        if (pctrl2 == nullptr) {
+            continue;
+        }
+        if (pctrl2->mbHasCtrl == false) {
+            continue;
+        }
+        if (pctrl2->mLot.mUID[0] == pctrl->mLot.mUniqueId) {
+            isCtrl = true;
+        }
+        if (pctrl2->mLot.mUID[1] == pctrl->mLot.mUniqueId) {
+            isCtrl = true;
+        }
+        if (pctrl2->mLot.mUID[2] == pctrl->mLot.mUniqueId) {
+            isCtrl = true;
+        }
+        if (pctrl2->mLot.mUID[3] == pctrl->mLot.mUniqueId) {
+            isCtrl = true;
+        }
+        if (isCtrl) {
+            break;
+        }
+    }
+    if (pctrl->mCtrlRno == 0) {
+        if (isCtrl) {
+            pctrl->mCtrlRno = 1;
+        } else {
+            pctrl->mCtrlRno = 2;
+        }
+    }
+    return isCtrl;
+}
+
+bool sOmManager::isCtrled(cOmControl* pctrl) {
+    if (pctrl == nullptr) {
+        return false;
+    }
+    if (pctrl->mpOmParam == nullptr) {
+        return false;
+    }
+    if (pctrl->mCtrlRno == 2) {
+        return false;
+    }
+    if (pctrl->mCtrlRno == 1) {
+        return true;
+    }
+    bool isCtrl = false;
+    u32 num = mRefOmCtrlArray.length();
+    for (u32 cnt = 0; cnt < num; ++cnt) {
+        cOmControl* pctrl2 = mRefOmCtrlArray[cnt];
+        if (pctrl2 == nullptr) {
+            continue;
+        }
+        if (!pctrl2->mbHasCtrl) {
+            continue;
+        }
+        if (pctrl2->mLot.mUID[0] == pctrl->mLot.mUniqueId) {
+            isCtrl = true;
+        }
+        if (pctrl2->mLot.mUID[1] == pctrl->mLot.mUniqueId) {
+            isCtrl = true;
+        }
+        if (pctrl2->mLot.mUID[2] == pctrl->mLot.mUniqueId) {
+            isCtrl = true;
+        }
+        if (pctrl2->mLot.mUID[3] == pctrl->mLot.mUniqueId) {
+            isCtrl = true;
+        }
+        if (isCtrl) {
+            break;
+        }
+    }
+    if (pctrl->mCtrlRno == 0) {
+        if (isCtrl) {
+            pctrl->mCtrlRno = 1;
+        } else {
+            pctrl->mCtrlRno = 2;
+        }
+    }
+    return isCtrl;
+}
+
+s32 sOmManager::isCtrledEM(uCharacter* puc) {
+    if (puc == nullptr) {
+        return -1;
+    }
+    if (!puc->isEnemy() && !puc->isHumanEnemy()) {
+        return -1;
+    }
+    u32 uid = puc->getUnitParam();
+    u32 grp = nLayout::getUniqueIDLayoutGroup(uid);
+    u32 num = mRefOmCtrlArray.length();
+    for (u32 cnt = 0; cnt < num; ++cnt) {
+        cOmControl* pctrl2 = mRefOmCtrlArray[cnt];
+        if (pctrl2 == nullptr) {
+            continue;
+        }
+        if (!pctrl2->mbHasCtrl) {
+            continue;
+        }
+        for (u32 ucnt = 0; ucnt < 4; ++ucnt) {
+            if (pctrl2->mLot.mUID[ucnt] == uid) {
+                if (pctrl2->mLot.mState[ucnt] == 5) {
+                    return 2;
+                }
+                return 1;
+            }
+            if (pctrl2->mLot.mTransition[ucnt] == 4) {
+                u32 grp2 = nLayout::getUniqueIDLayoutGroup(pctrl2->mLot.mUID[ucnt]);
+                if (grp2 == grp) {
+                    if (pctrl2->mLot.mState[ucnt] == 5) {
+                        return 2;
+                    }
+                    return 1;
+                }
+            }
+        }
+    }
+    return -1;
+}
+
+void sOmManager::callBackUseItemReq(void* param) {
+}
+
+u32 sOmManager::getGatherGrp(cOmControl* pctrl) {
+    if (pctrl != nullptr) {
+        const cOmParam* pparam = pctrl->getOmParam();
+        if (pparam != nullptr) {
+            if ((pparam->mUseComponent & 0x80000u) == 0) {
+                if ((pparam->mUseComponent & 0x100000u) != 0) {
+                    return 2;
+                } else {
+                    return ((pparam->mUseComponent & 8u) == 0) ? (pparam->mUseComponent & 4u) : 3u;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+void sOmManager::callBackInsSync(const COmData& data) {
+    mInstanceAreaData.mInsSyncUID[mInstanceAreaData.mInsSyncNum] = data.m_ulKey;
+    mInsSyncVal[mInstanceAreaData.mInsSyncNum] = data.m_ulValue;
+    mInstanceAreaData.mInsSyncNum = mInstanceAreaData.mInsSyncNum + 1u;
+}
+
+void sOmManager::callBackInsSyncExchange(const COmData& data, u32 valOld) {
+    setInsSyncUID(data.m_ulKey, getInsSyncNum());
+    InsValue pack;
+    pack.setU32(data.m_ulValue);
+    InsValue packOld;
+    packOld.setU32(valOld);
+    cOmControl* pctrl = getOmCtrl(data.m_ulKey);
+    if (pctrl != nullptr) {
+        if (!packOld.getUseItem()) {
+            pctrl->setUseItem(true);
+        }
+        if (!packOld.getGimmick()) {
+            pctrl->setWarpReq(true);
+            pctrl->setWarpOK(true);
+        } else {
+            pctrl->setWarpReq(true);
+            pctrl->setWarpOK(false);
+        }
+    }
+    mInsSyncVal[getInsSyncNum()] = pack.getU32();
+    setInsSyncNum(getInsSyncNum() + 1);
+}
+
+void sOmManager::callBackInsSyncAll(const MtTypedArray<CDataOmData>& omlist) {
+    u32 num = omlist.length();
+    setInsSyncNum(num);
+    for (u32 cnt = 0; cnt < num; cnt++) {
+        CDataOmData* pdata = omlist[cnt];
+        if (pdata != nullptr) {
+            setInsSyncUID(pdata->m_ulKey, cnt);
+            mInsSyncVal[cnt] = pdata->m_ulValue;
+        }
+    }
+}
+
+bool sOmManager::isDoneGimmick(u32 in_uid) {
+    u32 InsSyncNum = getInsSyncNum();
+    if (InsSyncNum) {
+        stInsValue::Data data;
+        for (s32 cnt = InsSyncNum - 1; cnt >= 0; --cnt) {
+            u32 uid = getInsSyncUID(cnt);
+            if (uid == in_uid) {
+                data.mU32 = mInsSyncVal[cnt];
+                return data.mGimmick;
+            }
+        }
+    }
+    return false;
+}
+
+void sOmManager::releaseAllOmCtrlDirect() {
+    mbDeleteAll = true;
+    u32 num = mpuOmIns.length();
+    for (u32 cnt = 0; cnt < num; cnt++) {
+        if (mpuOmIns[cnt] != nullptr) {
+            mpuOmIns[cnt]->kill();
+            mpuOmIns[cnt] = nullptr;
+        }
+    }
+    mpuOmIns.erase();
+    mDelOmIns.erase();
+    mOmIns.deleteAll(true);
+    num = mpuTreeIns.length();
+    for (u32 cnt = 0; cnt < num; cnt++) {
+        if (mpuTreeIns[cnt] != nullptr) {
+            mpuTreeIns[cnt]->kill();
+            mpuTreeIns[cnt] = nullptr;
+        }
+    }
+    mpuTreeIns.erase();
+    mTreeIns.deleteAll(true);
+    mRefOmCtrlArray.deleteAll(true);
+    mAddOmCtrlArray.deleteAll(true);
+    mDelOmCtrlArray.erase();
+    releaseOmArcLoaderAll();
+    mbDeleteAll = false;
+}
+
+void sOmManager::releaseOmArcLoaderAll() {
+    if (mArcLoader.mAutoDelete) {
+        u32 v3_0;
+        if (mArcLoader.mLength != 0) {
+            u32 v0_0 = mArcLoader.mLength;
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (mArcLoader.mpArray[i0_3] == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    delete mArcLoader.mpArray[i0_3];
+                    v1_0 = mArcLoader.mLength;
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_0 = v1_0;
+        } else {
+            v3_0 = 0;
+        }
+        memset(static_cast<void*>(mArcLoader.mpArray), 0, static_cast<size_t>(v3_0) * 8);
+    }
+    mArcLoader.mLength = 0;
+    if (mbLoadNyoro) {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        mbLoadNyoro = false;
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        (sOmManager::mpInstance)->mArcNyoro.cArcLoaderBase::releaseArc();
+    }
+}
+
+sOmManager::sOmManager() {
+    sOmManager::mpInstance = this;
+    mprOmParam = nullptr;
+    mprOmKey = nullptr;
+    mprShlParamList = nullptr;
+    mprGatheringItem = nullptr;
+    init();
+    mArcLoader.setAutoDelete(true);
+    initAQC();
+    setInsSyncNum(0u);
+    mFadeFrame = 0.0f;
+    mRnoFade = 0u;
+    mDiffuseTime = sMain::getInstance()->getFps();
+    mDiffuseIntensityMax = 5.0f;
+    mDiffuseIntensityMin = 1.0f;
+    initShell();
+    mbLoadEnd = false;
+    mbLoadArc = false;
+    mbLoadStart = false;
+    mLoadFrame = 0u;
+    mDelayCount = 0u;
+    mbSortLoader = false;
+    mLoadLength = 100.0f;
+    mbLoadStop = false;
+    mbPLStopEnable = true;
+    mbPLStop = false;
+    mPLStopLen = 4.0f;
+    mPLNoZoneLen = 10.0f;
+    mbTimeSplit = true;
+    mbDeleteAll = false;
+    mOmCtrlCnt = 0u;
+    mOmCtrlFreq = 30u;
+    mOmInsCnt = 0u;
+    mOmInsFreq = 30u;
+    mTreeInsCnt = 0u;
+    mTreeInsFreq = 30u;
+    mbBell = false;
+    mBellTimer = 0.0f;
+    mTorque = MtVector3(2000.0f, 2000.0f, 5000.0f);
+    mTorqueTime = 3.0f;
+    initWarpList();
+    mpCutSceneOmList = nullptr;
+    mprGameCommon = nullptr;
+    mbCutscene = false;
+    memset(mBadOmID, 0, sizeof(mBadOmID));
+    mBadNum = 0u;
+    mAtkOmPosNum = 0u;
+    memset(mAtkOmPos, 0, sizeof(mAtkOmPos));
+    memset(mbMoveFloor, 0, sizeof(mbMoveFloor));
+    mbMoveFloorReset = false;
+    mbMoveFloorNow = false;
+}
+
+sOmManager::~sOmManager() {
+    releaseAllOmCtrlDirect();
+    for (u32 cnt = 0; cnt < 64; cnt++) {
+        if (mpuShell[cnt] != nullptr) {
+            mpuShell[cnt]->kill();
+            mpuShell[cnt] = nullptr;
+        }
+    }
+    mpCtrl603000[0] = mpCtrl603000[1] = mpCtrl603000[2] = mpCtrl603000[3] = nullptr;
+    releaseWarpList();
+    mpInstance = nullptr;
+}
+
+void sOmManager::releaseWarpList() {
+    if (mWarpList.mLength != 0) {
+        u32 v0_0 = mWarpList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mWarpList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mWarpList.mpArray[i0_3];
+                v1_0 = mWarpList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mWarpList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mWarpList.mpArray));
+    }
+    mWarpList.mpArray = nullptr;
+    mWarpList.mBufsiz = 0;
+    mWarpList.mLength = 0;
+    if (mWarpArcLoader.mLength != 0) {
+        u32 v3_0 = mWarpArcLoader.mLength;
+        unsigned int i3_3 = 0;
+        u32 v4_0;
+        for (;;) {
+            if (mWarpArcLoader.mpArray[i3_3] == nullptr) {
+                v4_0 = v3_0;
+            } else {
+                delete mWarpArcLoader.mpArray[i3_3];
+                v4_0 = mWarpArcLoader.mLength;
+            }
+            if ((i3_3 + 1u) < v4_0) {
+                v3_0 = v4_0;
+                i3_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mWarpArcLoader.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mWarpArcLoader.mpArray));
+    }
+    mWarpArcLoader.mpArray = nullptr;
+    mWarpArcLoader.mBufsiz = 0;
+    mWarpArcLoader.mLength = 0;
+    mpWarpNearest = nullptr;
+    if (mpOmLoadList != nullptr) {
+        mpOmLoadList->release();
+        mpOmLoadList = nullptr;
+    }
+}
+
+sOmManager::cClanEmblemTextureCtrl::~cClanEmblemTextureCtrl() {
+    if (mpScreenSpace != nullptr) {
+        mpScreenSpace->kill();
+        mpScreenSpace = nullptr;
+    }
+    if (mpRenderTargetTexture == nullptr) {
+        return;
+    }
+    mpRenderTargetTexture->release();
+    mpRenderTargetTexture = nullptr;
+}
+
+void sOmManager::init() {
+    this->sUnitManager::init();
+}
+
+void sOmManager::reset() {
+    this->sUnitManager::reset();
+    mRnoFade = 0;
+    releaseAllOmCtrlDirect();
+    releaseWarpList();
+}
+
+void sOmManager::clear() {
+    this->sUnitManager::clear();
+    mRnoFade = 0;
+    mLoadFrame = 0;
+    mbLoadArc = false;
+    mbLoadStart = false;
+    mbLoadEnd = false;
+    mbMoveFloorNow = false;
+    mbMoveFloor[0] = false;
+    mbMoveFloor[1] = false;
+    mbMoveFloor[2] = false;
+    mbMoveFloorReset = false;
+    mBadOmID[3] = 0;
+    mBadOmID[4] = 0;
+    mBadOmID[1] = 0;
+    mBadOmID[2] = 0;
+    mBadNum = 0;
+    mBadOmID[0] = 0;
+    releaseAllOmCtrlDirect();
+}
+
+void sOmManager::startStageInit() {
+    mLoadFrame = 0;
+    mbLoadStart = true;
+    mbLoadEnd = false;
+    mbLoadArc = false;
+    mDelayCount = 0;
+}
+
+bool sOmManager::isStageInitOK() {
+    if (!mbLoadStart) {
+        return false;
+    }
+    if (mbLoadEnd) {
+        return true;
+    }
+    if (sPlayerManager::getInstance()->getMyPlayer() == nullptr) {
+        return false;
+    }
+    if (static_cast<sCameraExt*>(sCamera::getInstance())->getMainCamera() == nullptr) {
+        return false;
+    }
+    mLoadFrame++;
+    if (mLoadFrame < 5) {
+        return false;
+    }
+    if (mLoadFrame > 1800) {
+        mbLoadEnd = true;
+    }
+    mbLoadArc = true;
+    {
+        f32 loadlen = 10000.0f;
+        u32 num = mArcLoader.length();
+        for (u32 cnt = 0; cnt < num; cnt++) {
+            cOmArcLoader* pload = mArcLoader[cnt];
+            if (pload == nullptr) {
+                continue;
+            }
+            if (pload->mLoadLength > loadlen) {
+                continue;
+            }
+            if (!pload->isEnableArc() && !pload->isFailed()) {
+                return false;
+            }
+        }
+    }
+    {
+        u32 num = mRefOmCtrlArray.length();
+        for (u32 cnt = 0; cnt < num; cnt++) {
+            cOmControl* pctrl = mRefOmCtrlArray[cnt];
+            if (pctrl == nullptr) {
+                continue;
+            }
+            if (!pctrl->mbMoveArc) {
+                return false;
+            }
+            if (!pctrl->hasSBC()) {
+                continue;
+            }
+            if (!pctrl->mbEnableArc) {
+                continue;
+            }
+            if (!pctrl->mbEnableSBC) {
+                return false;
+            }
+            if (pctrl->mbDirty) {
+                return false;
+            }
+        }
+    }
+    mDelayCount++;
+    if (mDelayCount < 3) {
+        return false;
+    }
+    mbLoadEnd = true;
+    return true;
+}
+
+void sOmManager::add603000(cOmControl* pctrl) {
+    if (pctrl == nullptr) {
+        return;
+    }
+    if (m60300Num >= OM603000Max) {
+        return;
+    }
+    for (u32 cnt = 0; cnt < OM603000Max; cnt++) {
+        if (mpCtrl603000[cnt] == nullptr) {
+            mpCtrl603000[cnt] = pctrl;
+            m60300Num++;
+            return;
+        }
+    }
+}
+
+void sOmManager::remove603000(cOmControl* pctrl) {
+    cOmControl* * p0 = &mpCtrl603000[0];
+    u32 cnt = 0;
+    if (pctrl != nullptr) {
+        do {
+            if (pctrl == (*p0)) {
+                *p0 = nullptr;
+                m60300Num = m60300Num - 1u;
+                return;
+            }
+            p0 += static_cast<int>(1);
+            cnt += 1u;
+        } while (cnt <= 3u);
+    }
 }
 
 bool sOmManager::isInsideGrp(u32 group, const MtSphere& sh, bool isall) {
@@ -1550,11 +2754,6 @@ void sOmManager::setSBC(cOmControl* pctrl, bool sbc_on) {
     pctrl->setActiveAllSbcParts(sbc_on);
 }
 
-__attribute__((weak)) void sOmManager::setSBCPosAngle(cOmControl* pctrl, MtVector3& sbc_pos, MtVector3& sbc_angle) {
-    DDON_STUB("sOmManager::setSBCPosAngle")
-    /* stub */
-}
-
 bool sOmManager::getActiveSBC(cOmControl* pctrl, u32 partsNo) {
     if (pctrl == nullptr) {
         return false;
@@ -1576,590 +2775,18 @@ bool sOmManager::getActiveSBC(cOmControl* pctrl, u32 partsNo) {
     return false;
 }
 
+void sOmManager::setSBCPosAngle(cOmControl* pctrl, MtVector3& sbc_pos, MtVector3& sbc_angle) {
+    if (pctrl != nullptr) {
+        if (pctrl->mpuModel != nullptr) {
+            pctrl->mpuModel->setPos(sbc_pos);
+            MtVector4 angle(sbc_angle, 0.0f);
+            pctrl->mpuModel->setAngleZXY(angle);
+        }
+    }
+}
+
 bool sOmManager::isMoveFloorNow() {
     return mbMoveFloorNow;
-}
-
-MtVector3 sOmManager::getOmRealPos(u32 index) {
-    if (index < mRefOmCtrlArray.mLength) {
-        if (mRefOmCtrlArray.getBuffer()[static_cast<int>(index)] != nullptr) {
-            return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mPos;
-        }
-    }
-    return MtVector3::Zero;
-}
-
-u32 sOmManager::getOmMapIcon(u32 index) {
-    if (index < mRefOmCtrlArray.mLength) {
-        if (mRefOmCtrlArray.getBuffer()[static_cast<int>(index)] != nullptr) {
-            if (!static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mbMapNone) {
-                if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam != nullptr) {
-                    if ((static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mUseComponent & 2u) != 0) {
-                        return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                    } else {
-                        if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID <= 522231) {
-                            if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID <= 512123) {
-                                if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID <= 510469) {
-                                    switch (static_cast<unsigned int>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID - 510430)) {
-                                        case 0:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 1:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 2:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 11:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 12:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 13:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 14:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 15:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 16:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 17:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        case 18:
-                                        {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        }
-                                        default:
-                                        {
-                                            return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon;
-                                        }
-                                    }
-                                } else {
-                                    if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID != 510470) {
-                                        if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID == 510471) {
-                                            return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                        } else {
-                                            return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon;
-                                        }
-                                    } else {
-                                        return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                    }
-                                }
-                            } else {
-                                if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID == 512124) {
-                                    return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                } else {
-                                    if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID == 512126) {
-                                        return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                                    } else {
-                                        return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon;
-                                    }
-                                }
-                            }
-                        } else {
-                            if (static_cast<unsigned int>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mOmID - 522232) <= 4) {
-                                return static_cast<u32>(static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mMapIcon);
-                            } else {
-                                return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon;
-                            }
-                        }
-                    }
-                } else {
-                    return 0;
-                }
-            } else {
-                return 0;
-            }
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-__attribute__((weak)) bool sOmManager::isClosedByCtrl(cOmControl* pctrl) {
-    DDON_STUB("sOmManager::isClosedByCtrl")
-    return {};
-}
-
-bool sOmManager::isCtrled(cOmControl* pctrl) {
-    if (pctrl == nullptr) {
-        return false;
-    }
-    if (pctrl->mpOmParam == nullptr) {
-        return false;
-    }
-    if (pctrl->mCtrlRno == 2) {
-        return false;
-    }
-    if (pctrl->mCtrlRno == 1) {
-        return true;
-    }
-    bool isCtrl = false;
-    u32 num = mRefOmCtrlArray.length();
-    for (u32 cnt = 0; cnt < num; ++cnt) {
-        cOmControl* pctrl2 = mRefOmCtrlArray[cnt];
-        if (pctrl2 == nullptr) {
-            continue;
-        }
-        if (!pctrl2->mbHasCtrl) {
-            continue;
-        }
-        if (pctrl2->mLot.mUID[0] == pctrl->mLot.mUniqueId) {
-            isCtrl = true;
-        }
-        if (pctrl2->mLot.mUID[1] == pctrl->mLot.mUniqueId) {
-            isCtrl = true;
-        }
-        if (pctrl2->mLot.mUID[2] == pctrl->mLot.mUniqueId) {
-            isCtrl = true;
-        }
-        if (pctrl2->mLot.mUID[3] == pctrl->mLot.mUniqueId) {
-            isCtrl = true;
-        }
-        if (isCtrl) {
-            break;
-        }
-    }
-    if (pctrl->mCtrlRno == 0) {
-        if (isCtrl) {
-            pctrl->mCtrlRno = 1;
-        } else {
-            pctrl->mCtrlRno = 2;
-        }
-    }
-    return isCtrl;
-}
-
-s32 sOmManager::isCtrledEM(uCharacter* puc) {
-    if (puc == nullptr) {
-        return -1;
-    }
-    if (!puc->isEnemy() && !puc->isHumanEnemy()) {
-        return -1;
-    }
-    u32 uid = puc->getUnitParam();
-    u32 grp = nLayout::getUniqueIDLayoutGroup(uid);
-    u32 num = mRefOmCtrlArray.length();
-    for (u32 cnt = 0; cnt < num; ++cnt) {
-        cOmControl* pctrl2 = mRefOmCtrlArray[cnt];
-        if (pctrl2 == nullptr) {
-            continue;
-        }
-        if (!pctrl2->mbHasCtrl) {
-            continue;
-        }
-        for (u32 ucnt = 0; ucnt < 4; ++ucnt) {
-            if (pctrl2->mLot.mUID[ucnt] == uid) {
-                if (pctrl2->mLot.mState[ucnt] == 5) {
-                    return 2;
-                }
-                return 1;
-            }
-            if (pctrl2->mLot.mTransition[ucnt] == 4) {
-                u32 grp2 = nLayout::getUniqueIDLayoutGroup(pctrl2->mLot.mUID[ucnt]);
-                if (grp2 == grp) {
-                    if (pctrl2->mLot.mState[ucnt] == 5) {
-                        return 2;
-                    }
-                    return 1;
-                }
-            }
-        }
-    }
-    return -1;
-}
-
-void sOmManager::getOmMapErase(u32 index, MtVector3& out_pos, MtVector3& out_rot, MtVector3& out_scale) {
-    if (index < mRefOmCtrlArray.mLength) {
-        MtObject* t0 = mRefOmCtrlArray.getBuffer()[static_cast<int>(index)];
-        if (t0 != nullptr) {
-            cOmControl* pctrl = static_cast<cOmControl*>(t0);
-            if (pctrl->mOmID == 522920) {
-                out_pos.x = pctrl->mLot.mPos.x;
-                out_pos.y = pctrl->mLot.mPos.y;
-                out_pos.z = pctrl->mLot.mPos.z;
-                out_pos.pad_ = 0.0f;
-                if (0.999999f > __builtin_fabsf(pctrl->mLot.mQuat.w)) {
-                    if ((((pctrl->mLot.mQuat.x * pctrl->mLot.mQuat.x) + (pctrl->mLot.mQuat.y * pctrl->mLot.mQuat.y)) + (pctrl->mLot.mQuat.z * pctrl->mLot.mQuat.z)) > 1.0000001e-6f) {
-                        float t1 = acosf(pctrl->mLot.mQuat.w);
-                        _FSin(t1, 0u, 0);
-                        out_rot.y = t1 + t1;
-                    } else {
-                        out_rot.y = 0.0f;
-                    }
-                } else {
-                    out_rot.y = 0.0f;
-                }
-                out_scale.x = pctrl->mLot.mScale.x;
-                out_scale.y = pctrl->mLot.mScale.y;
-                out_scale.z = pctrl->mLot.mScale.z;
-                out_scale.pad_ = 0.0f;
-            }
-        }
-    }
-}
-
-void sOmManager::getOmBadStatus(u32 index, MtVector3& out_pos, f32& out_radius, f32& out_height) {
-    if (index < mRefOmCtrlArray.mLength) {
-        if (mRefOmCtrlArray.getBuffer()[static_cast<int>(index)] != nullptr) {
-            if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam != nullptr) {
-                if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam->mMapIcon == 37) {
-                    out_pos.x = static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadPos.x;
-                    out_pos.y = static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadPos.y;
-                    out_pos.z = static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadPos.z;
-                    out_pos.pad_ = 0.0f;
-                    out_radius = 100.0f * static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadRadius;
-                    out_height = 100.0f * static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mBadHeight;
-                }
-            }
-        }
-    }
-}
-
-void sOmManager::callBackUseItemReq(void* param) {
-}
-
-u32 sOmManager::getGatherGrp(cOmControl* pctrl) {
-    if (pctrl != nullptr) {
-        const cOmParam* pparam = pctrl->getOmParam();
-        if (pparam != nullptr) {
-            if ((pparam->mUseComponent & 0x80000u) == 0) {
-                if ((pparam->mUseComponent & 0x100000u) != 0) {
-                    return 2;
-                } else {
-                    return ((pparam->mUseComponent & 8u) == 0) ? (pparam->mUseComponent & 4u) : 3u;
-                }
-            } else {
-                return 1;
-            }
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-}
-
-void sOmManager::loadNyoro() {
-    if (!mbLoadNyoro) {
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-            }
-        }
-        mbLoadNyoro = true;
-        if (mThreadSafe || (cSystem::mJobSafe)) {
-            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                abort();
-            }
-            sOmManager* t0 = sOmManager::getInstance();
-            t0->mArcNyoro.loadReqTag(rArchiveListArray::convTagId("EM011400"), static_cast<s16>(0));
-        } else {
-            sOmManager* t0 = sOmManager::getInstance();
-            t0->mArcNyoro.loadReqTag(rArchiveListArray::convTagId("EM011400"), static_cast<s16>(0));
-        }
-    }
-}
-
-void sOmManager::releaseNyoro() {
-    if (!mbLoadNyoro) {
-        return;
-    }
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-        }
-    }
-    mbLoadNyoro = false;
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-            abort();
-        }
-    }
-    (sOmManager::mpInstance)->mArcNyoro.cArcLoaderBase::releaseArc();
-}
-
-bool sOmManager::addBad(u32 omID, s32& pitch) {
-    // Approximate from the ELF
-    unsigned int i0_0;
-    unsigned int* p0_1;
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) == 0) {
-            if (mBadNum > 4u) {
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return false;
-            } else {
-                i0_0 = 0;
-                p0_1 = &mBadOmID[0];
-            }
-        } else {
-            abort();
-        }
-    } else {
-        if (mBadNum > 4u) {
-            if (mThreadSafe || (cSystem::mJobSafe)) {
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return false;
-        } else {
-            i0_0 = 0;
-            p0_1 = &mBadOmID[0];
-        }
-    }
-    for (;;) {
-        if ((*p0_1) != 0) {
-            if ((i0_0 + 1u) > 4u) {
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return false;
-            } else {
-                i0_0 += 1u;
-                p0_1 += 1;
-            }
-        } else {
-            if (i0_0 != 0xFFFFFFFFu) {
-                mBadOmID[static_cast<int>(i0_0)] = omID;
-                pitch = sOmManager__BadPicth[static_cast<int>(i0_0)];
-                mBadNum = mBadNum + 1u;
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
-                        return true;
-                    } else {
-                        break;
-                    }
-                } else {
-                    return true;
-                }
-            } else {
-                if (mThreadSafe || (cSystem::mJobSafe)) {
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-                return false;
-            }
-        }
-    }
-    abort();
-}
-
-void sOmManager::deleteBad(u32 omID) {
-    if (mThreadSafe || (cSystem::mJobSafe)) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-        }
-    }
-    if (mBadOmID[0] == omID) {
-        mBadOmID[0] = 0;
-    }
-    if (mBadOmID[1] == omID) {
-        mBadOmID[1] = 0;
-    }
-    if (mBadOmID[2] == omID) {
-        mBadOmID[2] = 0;
-    }
-    if (mBadOmID[3] == omID) {
-        mBadOmID[3] = 0;
-    }
-    if (mBadOmID[4] == omID) {
-        mBadOmID[4] = 0;
-    }
-    mBadNum = mBadNum - 1u;
-    if (!(mThreadSafe || (cSystem::mJobSafe))) {
-        return;
-    }
-    if (scePthreadMutexUnlock(&mCS.mCSection) == 0) {
-        return;
-    }
-    abort();
-}
-
-void sOmManager::startCutscene(const MtTypedArray<cEventParam::cOmList>* pomlist) {
-    // Approximate from the ELF
-    mbCutscene = true;
-    mpCutSceneOmList = pomlist;
-    mCutsceneLoadFrame = 0;
-    mCutsceneLoadOMIDNum = 0;
-    mCutsceneMoveOMIDNum = 0;
-    u32 num = pomlist->mLength;
-    if (num != 0) {
-        u32 v0_0 = 0;
-        const MtTypedArray<cEventParam::cOmList>* v0_3 = pomlist;
-        for (unsigned int i0_8 = 0;;) {
-            MtObject* * t0 = v0_3->mpArray;
-            MtObject* t1 = t0[i0_8];
-            if (t1 != nullptr) {
-                cEventParam::cOmList* pom = static_cast<cEventParam::cOmList*>(t1);
-                u16 t2 = pom->mCtrlType;
-                if (t2 == 4) {
-                    if (v0_0 <= 63u) {
-                        u32 t3 = pom->mOmId;
-                        mCutsceneLoadOMID[v0_0] = static_cast<int>(t3);
-                        bool t4 = cSystem::mJobSafe;
-                        bool t5 = mThreadSafe;
-                        if (t4 || t5) {
-                            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                                abort();
-                                return;
-                            }
-                            float t7 = 10000.0f;
-                            if (addOmArcLoader(static_cast<s32>(t3), u32(), t7, 0u, false)) {
-                                mbSortLoader = true;
-                            }
-                        } else {
-                            float t7 = 10000.0f;
-                            if (addOmArcLoader(static_cast<s32>(t3), t2, t7, 0u, false)) {
-                                mbSortLoader = true;
-                            }
-                        }
-                        bool t9 = cSystem::mJobSafe;
-                        bool t10 = mThreadSafe;
-                        if (t9 || t10) {
-                            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                                abort();
-                                return;
-                            }
-                        }
-                        u32 t12 = mCutsceneLoadOMIDNum;
-                        mCutsceneLoadOMIDNum = t12 + 1u;
-                        if ((i0_8 + 1u) >= num) {
-                            break;
-                        } else {
-                            v0_0 = t12 + 1u;
-                            v0_3 = mpCutSceneOmList;
-                            i0_8 = i0_8 + 1u;
-                        }
-                    } else {
-                        break;
-                    }
-                } else {
-                    if ((i0_8 + 1u) >= num) {
-                        break;
-                    } else {
-                        v0_3 = mpCutSceneOmList;
-                        i0_8 = i0_8 + 1u;
-                    }
-                }
-            } else {
-                if ((i0_8 + 1u) >= num) {
-                    break;
-                } else {
-                    v0_3 = mpCutSceneOmList;
-                    i0_8 = i0_8 + 1u;
-                }
-            }
-        }
-        if (num != 0) {
-            for (unsigned int i2_0 = 0;;) {
-                const MtTypedArray<cEventParam::cOmList>* t13 = mpCutSceneOmList;
-                MtObject* * t14 = t13->mpArray;
-                MtObject* t15 = t14[i2_0];
-                if (t15 != nullptr) {
-                    cEventParam::cOmList* pom = static_cast<cEventParam::cOmList*>(t15);
-                    u16 t16 = pom->mCtrlType;
-                    if (t16 == 3) {
-                        u32 t17 = mCutsceneLoadOMIDNum;
-                        if (t17 > 63u) {
-                            break;
-                        } else {
-                            u32 t18 = pom->mOmId;
-                            u32 t19 = mCutsceneMoveOMIDNum;
-                            mCutsceneMoveOMID[t19] = static_cast<int>(t18);
-                            u32 t20 = mCutsceneMoveOMIDNum;
-                            mCutsceneMoveOMIDNum = t20 + 1u;
-                        }
-                    }
-                }
-                if ((i2_0 + 1u) < num) {
-                    i2_0 = i2_0 + 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-}
-
-void sOmManager::endCutscene() {
-    mbCutscene = false;
-    mpCutSceneOmList = nullptr;
-    u32 cnt = 0;
-    if (mCutsceneLoadOMIDNum != 0) {
-        do {
-            releaseOmArcLoaderLock(mCutsceneLoadOMID[cnt], 1u);
-            cnt += 1u;
-        } while (cnt < mCutsceneLoadOMIDNum);
-    }
-}
-
-void sOmManager::callBackInsSync(const COmData& data) {
-    mInstanceAreaData.mInsSyncUID[mInstanceAreaData.mInsSyncNum] = data.m_ulKey;
-    mInsSyncVal[mInstanceAreaData.mInsSyncNum] = data.m_ulValue;
-    mInstanceAreaData.mInsSyncNum = mInstanceAreaData.mInsSyncNum + 1u;
-}
-
-__attribute__((weak)) void sOmManager::callBackInsSyncExchange(const COmData& data, u32 valOld) {
-    DDON_STUB("sOmManager::callBackInsSyncExchange")
-    /* stub */
-}
-
-void sOmManager::callBackInsSyncAll(const MtTypedArray<CDataOmData>& omlist) {
-    u32 num = omlist.length();
-    setInsSyncNum(num);
-    for (u32 cnt = 0; cnt < num; cnt++) {
-        CDataOmData* pdata = omlist[cnt];
-        if (pdata != nullptr) {
-            setInsSyncUID(pdata->m_ulKey, cnt);
-            mInsSyncVal[cnt] = pdata->m_ulValue;
-        }
-    }
-}
-
-__attribute__((weak)) void sOmManager::moveInsSync() {
-    DDON_STUB("sOmManager::moveInsSync")
-    /* stub */
-}
-
-bool sOmManager::isDoneGimmick(u32 in_uid) {
-    u32 InsSyncNum = getInsSyncNum();
-    if (InsSyncNum) {
-        stInsValue::Data data;
-        for (s32 cnt = InsSyncNum - 1; cnt >= 0; --cnt) {
-            u32 uid = getInsSyncUID(cnt);
-            if (uid == in_uid) {
-                data.mU32 = mInsSyncVal[cnt];
-                return data.mGimmick;
-            }
-        }
-    }
-    return false;
 }
 
 uBaseModel* sOmManager::getLayoutUnit(u32 uniqueId) {
@@ -2177,9 +2804,21 @@ uBaseModel* sOmManager::getLayoutUnit(u32 uniqueId) {
     return nullptr;
 }
 
-__attribute__((weak)) void sOmManager::moveAQC() {
-    DDON_STUB("sOmManager::moveAQC")
-    /* stub */
+bool sOmManager::addOmArcLoader(s32 omID, u32 thisID, f32 len, u32 prio, bool bOmIns) {
+    s32 index = findLoader(omID);
+    if (index < 0) {
+        cOmArcLoader* pload = new (16) cOmArcLoader;
+        pload->reqLoad(omID, len, prio);
+        pload->addRefCnt();
+        mArcLoader.add(pload);
+        return true;
+    }
+    cOmArcLoader* pload = mArcLoader[index];
+    pload->addRefCnt();
+    if (pload->mLoadLength > len) {
+        pload->mLoadLength = len;
+    }
+    return false;
 }
 
 void sOmManager::setUnitGroup(bool flag, s32 omNo, u32 setGroup) {
@@ -2269,622 +2908,35 @@ void sOmManager::setUnitGroup(bool flag, uBaseModel* pMdl, u32 setGroup) {
     }
 }
 
-void sOmManager::setOMPResource(rOmParam* pr) {
-    if (mprOmParam == pr) {
+void sOmManager::setShell(const MtVector3& pos, uDDOModel* pudmg) {
+    if (get603000() == nullptr) {
         return;
     }
-    if (mprOmParam != nullptr) {
-        mprOmParam->release();
-        mprOmParam = nullptr;
-    }
-    mprOmParam = pr;
-    if (pr != nullptr) {
-        pr->addRef();
-    }
-    lock();
-    memset(sOmManager__OmParamTbl, 0, sizeof(sOmManager__OmParamTbl));
-    memset(sOmManager__OmParamTblNum, 0, sizeof(sOmManager__OmParamTblNum));
-    if (pr != nullptr) {
-        u32 num = pr->getDataNum();
-        for (u32 cnt = 0; cnt < num; ++cnt) {
-            cOmParam* t0 = pr->getData(cnt);
-            if (t0 == nullptr) {
-                continue;
-            }
-            if (t0->mOmID < 0) {
-                continue;
-            }
-            u32 hash = t0->mOmID % 64;
-            sOmManager__OmParamTbl[hash][sOmManager__OmParamTblNum[hash]][0] = t0->mOmID;
-            sOmManager__OmParamTbl[hash][sOmManager__OmParamTblNum[hash]][1] = cnt;
-            ++sOmManager__OmParamTblNum[hash];
-        }
-    }
-    u32 num = mRefOmCtrlArray.length();
-    for (u32 cnt = 0; cnt < num; ++cnt) {
-        cOmControl* pcontrol = mRefOmCtrlArray[cnt];
-        if (pcontrol == nullptr) {
-            continue;
-        }
-        pcontrol->mpOmParam = nullptr;
-        if (pcontrol->mOmID == 0) {
-            continue;
-        }
-        pcontrol->mpOmParam = findOmParam(pcontrol->mOmID);
-    }
-    num = mOmIns.length();
-    for (u32 cnt = 0; cnt < num; ++cnt) {
-        cOmControl* pcontrol = mOmIns[cnt];
-        if (pcontrol == nullptr) {
-            continue;
-        }
-        pcontrol->mpOmParam = nullptr;
-        if (pcontrol->mOmID == 0) {
-            continue;
-        }
-        pcontrol->mpOmParam = findOmParam(pcontrol->mOmID);
-    }
-    num = mTreeIns.length();
-    for (u32 cnt = 0; cnt < num; ++cnt) {
-        cOmTreeControl* pcontrol = mTreeIns[cnt];
-        if (pcontrol == nullptr) {
-            continue;
-        }
-        pcontrol->mpOmParam = nullptr;
-        if (pcontrol->mOmID == 0) {
-            continue;
-        }
-        pcontrol->mpOmParam = findOmParam(pcontrol->mOmID);
-    }
-    unlock();
-}
-
-__attribute__((weak)) void sOmManager::getKeyTypeColor(s32 omID, u32 keyNo, u32& out_type, u32& out_color, MtVector3& out_ofs) {
-    DDON_STUB("sOmManager::getKeyTypeColor")
-    /* stub */
-}
-
-void sOmManager::loadCommonRes() {
-    rOmParam* promp = static_cast<rOmParam*>(sResource::getInstance()->create(rOmParam::DTI, "obj\\om\\pmparam", 1u));
-    setOMPResource(promp);
-    if (promp != nullptr) {
-        promp->release();
-    }
-    rShlParamList* prshl = static_cast<rShlParamList*>(sResource::getInstance()->create(rShlParamList::DTI, "obj\\om\\om_common", 1u));
-    setSHLResource(prshl);
-    if (prshl != nullptr) {
-        prshl->release();
-    }
-    for (u32 cnt = 0; cnt < 4; cnt++) {
-        MtString path;
-        path.format("obj\\om\\om522540\\collision\\om52254%01d_h00", cnt);
-        rCollision* prc = static_cast<rCollision*>(sResource::getInstance()->create(rCollision::DTI, path, 1u));
-        mprSbc[cnt] = prc;
-        if (prc != nullptr) {
-            prc->release();
-        }
-    }
-    {
-        MtString path;
-        path.format("sound\\se\\om\\om_keyopen\\om_keyopen");
-        rSoundRequest* pr = static_cast<rSoundRequest*>(sResource::getInstance()->create(rSoundRequest::DTI, path, 1u));
-        mprSRQR = pr;
+    if (pudmg != nullptr) {
+        sEffectExt::EfcParam param;
+        param.setParent(pudmg, -1);
+        MtVector3 ofs = pos - pudmg->mPos;
+        param.setPos(ofs);
+        rEffectProvider* pr = static_cast<rEffectProvider*>(sResource::getInstance()->create(rEffectProvider::DTI, "effect\\epv\\om\\p_om603000", 1u));
+        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pr, 8, 0, param, pudmg);
         if (pr != nullptr) {
             pr->release();
         }
-        path.format("sound\\se\\om\\om522500\\om522500");
-        pr = static_cast<rSoundRequest*>(sResource::getInstance()->create(rSoundRequest::DTI, path, 1u));
-        mprPRT = pr;
-        if (pr != nullptr) {
-            pr->release();
-        }
-        path.format("obj\\om\\om522500\\collision\\om522500");
-        rObjCollision* prCol = static_cast<rObjCollision*>(sResource::getInstance()->create(rObjCollision::DTI, path, 1u));
-        mprPRTCol = prCol;
-        if (prCol != nullptr) {
-            prCol->release();
+        rSoundRequest* prsrq = static_cast<rSoundRequest*>(sResource::getInstance()->create(rSoundRequest::DTI, "sound\\se\\om\\om603000\\om603000", 1u));
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(prsrq, 75u, reinterpret_cast<uintptr>(this), pos, 0u, nullptr, nullptr);
+        if (prsrq != nullptr) {
+            prsrq->release();
         }
     }
-    mprGatheringItem = static_cast<rGatheringItem*>(sResource::getInstance()->create(rGatheringItem::DTI, "param\\gathering_item", 1u));
-    {
-        MtString path;
-        path.format("ps4_rom\\om\\om_game_common");
-    }
-    rOmKey* prkey = static_cast<rOmKey*>(sResource::getInstance()->create(rOmKey::DTI, "obj\\om\\omkey", 1u));
-    setOMKResource(prkey);
-    if (prkey != nullptr) {
-        prkey->release();
-    }
-    mpOmLoadList = static_cast<rOmLoadList*>(sArchiveManager::getInstance()->createRes(rOmLoadList::DTI, "etc\\om_load_list", 1u, false));
-}
-
-void sOmManager::releasCommonRes() {
-    if (mprOmParam != nullptr) {
-        mprOmParam->release();
-        mprOmParam = nullptr;
-    }
-    if (mprOmKey != nullptr) {
-        mprOmKey->release();
-        mprOmKey = nullptr;
-    }
-    if (mprShlParamList != nullptr) {
-        mprShlParamList->release();
-        mprShlParamList = nullptr;
-    }
-    if (mprGatheringItem != nullptr) {
-        mprGatheringItem->release();
-        mprGatheringItem = nullptr;
-    }
-    if (mprGameCommon != nullptr) {
-        mprGameCommon->release();
-        mprGameCommon = nullptr;
-    }
-    mprSbc[0].releasePtr();
-    mprSbc[1].releasePtr();
-    mprSbc[2].releasePtr();
-    mprSbc[3].releasePtr();
-    mprSRQR.releasePtr();
-    mprPRT.releasePtr();
-    mprPRTCol.releasePtr();
-    if (mpOmLoadList == nullptr) {
-        return;
-    }
-    mpOmLoadList->release();
-    mpOmLoadList = nullptr;
-}
-
-cOmParam* sOmManager::findOmParam(s32 omID) {
-    if (omID < 0) {
-        return nullptr;
-    }
-    rOmParam* pr = mprOmParam;
-    if (pr == nullptr) {
-        return nullptr;
-    }
-    u32 hash = omID % 64;
-    u32 num = sOmManager__OmParamTblNum[hash];
-    for (u32 cnt = 0; cnt < num; ++cnt) {
-        if (sOmManager__OmParamTbl[hash][cnt][0] == omID) {
-            u32 index = sOmManager__OmParamTbl[hash][cnt][1];
-            return pr->getData(index);
+    for (u32 scnt = 0; scnt < mHitShellNum; scnt++) {
+        uOmShell* pus = new (16u) uOmShell();
+        if (pus != nullptr) {
+            pus->mDelayTimer = static_cast<f32>(scnt) * sOmManager::getInstance()->mDelayTimeScale;
+            pus->mStartPos = pos;
+            pus->setPos(pos);
+            sUnit::getInstance()->addBottom(LINE_8, pus, static_cast<u64>(0u));
         }
     }
-    return nullptr;
-}
-
-sOmManager::sOmManager() {
-    sOmManager::mpInstance = this;
-    mprOmParam = nullptr;
-    mprOmKey = nullptr;
-    mprShlParamList = nullptr;
-    mprGatheringItem = nullptr;
-    init();
-    mArcLoader.setAutoDelete(true);
-    initAQC();
-    setInsSyncNum(0u);
-    mFadeFrame = 0.0f;
-    mRnoFade = 0u;
-    mDiffuseTime = sMain::getInstance()->getFps();
-    mDiffuseIntensityMax = 5.0f;
-    mDiffuseIntensityMin = 1.0f;
-    initShell();
-    mbLoadEnd = false;
-    mbLoadArc = false;
-    mbLoadStart = false;
-    mLoadFrame = 0u;
-    mDelayCount = 0u;
-    mbSortLoader = false;
-    mLoadLength = 100.0f;
-    mbLoadStop = false;
-    mbPLStopEnable = true;
-    mbPLStop = false;
-    mPLStopLen = 4.0f;
-    mPLNoZoneLen = 10.0f;
-    mbTimeSplit = true;
-    mbDeleteAll = false;
-    mOmCtrlCnt = 0u;
-    mOmCtrlFreq = 30u;
-    mOmInsCnt = 0u;
-    mOmInsFreq = 30u;
-    mTreeInsCnt = 0u;
-    mTreeInsFreq = 30u;
-    mbBell = false;
-    mBellTimer = 0.0f;
-    mTorque = MtVector3(2000.0f, 2000.0f, 5000.0f);
-    mTorqueTime = 3.0f;
-    initWarpList();
-    mpCutSceneOmList = nullptr;
-    mprGameCommon = nullptr;
-    mbCutscene = false;
-    memset(mBadOmID, 0, sizeof(mBadOmID));
-    mBadNum = 0u;
-    mAtkOmPosNum = 0u;
-    memset(mAtkOmPos, 0, sizeof(mAtkOmPos));
-    memset(mbMoveFloor, 0, sizeof(mbMoveFloor));
-    mbMoveFloorReset = false;
-    mbMoveFloorNow = false;
-}
-
-__attribute__((noinline)) sOmManager::~sOmManager() {
-    DDON_STUB("sOmManager::~sOmManager")
-    /* stub */
-}
-
-void sOmManager::init() {
-    this->sUnitManager::init();
-}
-
-void sOmManager::reset() {
-    this->sUnitManager::reset();
-    mRnoFade = 0;
-    releaseAllOmCtrlDirect();
-    releaseWarpList();
-}
-
-void sOmManager::clear() {
-    this->sUnitManager::clear();
-    mRnoFade = 0;
-    mLoadFrame = 0;
-    mbLoadArc = false;
-    mbLoadStart = false;
-    mbLoadEnd = false;
-    mbMoveFloorNow = false;
-    mbMoveFloor[0] = false;
-    mbMoveFloor[1] = false;
-    mbMoveFloor[2] = false;
-    mbMoveFloorReset = false;
-    mBadOmID[3] = 0;
-    mBadOmID[4] = 0;
-    mBadOmID[1] = 0;
-    mBadOmID[2] = 0;
-    mBadNum = 0;
-    mBadOmID[0] = 0;
-    releaseAllOmCtrlDirect();
-}
-
-__attribute__((weak)) void sOmManager::move() {
-    DDON_STUB("sOmManager::move")
-    /* stub */
-}
-
-void sOmManager::releaseAllOmCtrlDirect() {
-    // Approximate from the ELF
-    mbDeleteAll = true;
-    u32 num = mpuOmIns.mLength;
-    if (num != 0) {
-        for (unsigned int i0_3 = 0;;) {
-            if (mpuOmIns.getBuffer()[static_cast<int>(i0_3)] != nullptr) {
-                static_cast<uOmSwingInstancing*>(mpuOmIns.getBuffer()[static_cast<int>(i0_3)])->kill();
-                mpuOmIns.getBuffer()[static_cast<int>(i0_3)] = nullptr;
-            }
-            if (num != (i0_3 + 1u)) {
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mpuOmIns.mAutoDelete) {
-        u32 v4_0;
-        if (mpuOmIns.mLength != 0) {
-            u32 v2_0 = mpuOmIns.mLength;
-            unsigned int i2_3 = 0;
-            u32 v3_0;
-            for (;;) {
-                if (mpuOmIns.mpArray[i2_3] != nullptr) {
-                    delete mpuOmIns.mpArray[i2_3];
-                    if ((i2_3 + 1u) < mpuOmIns.mLength) {
-                        v2_0 = mpuOmIns.mLength;
-                        i2_3 += 1u;
-                    } else {
-                        v3_0 = mpuOmIns.mLength;
-                        break;
-                    }
-                } else {
-                    if ((i2_3 + 1u) < v2_0) {
-                        i2_3 += 1u;
-                    } else {
-                        v3_0 = v2_0;
-                        break;
-                    }
-                }
-            }
-            v4_0 = v3_0;
-        } else {
-            v4_0 = 0;
-        }
-        memset(static_cast<void*>(mpuOmIns.mpArray), 0, static_cast<size_t>(v4_0) * 8);
-    }
-    mpuOmIns.mLength = 0;
-    if (mDelOmIns.mAutoDelete) {
-        u32 v8_0;
-        if (mDelOmIns.mLength != 0) {
-            u32 v6_0 = mDelOmIns.mLength;
-            unsigned int i6_3 = 0;
-            u32 v7_0;
-            for (;;) {
-                if (mDelOmIns.mpArray[i6_3] != nullptr) {
-                    delete mDelOmIns.mpArray[i6_3];
-                    if ((i6_3 + 1u) < mDelOmIns.mLength) {
-                        v6_0 = mDelOmIns.mLength;
-                        i6_3 += 1u;
-                    } else {
-                        v7_0 = mDelOmIns.mLength;
-                        break;
-                    }
-                } else {
-                    if ((i6_3 + 1u) < v6_0) {
-                        i6_3 += 1u;
-                    } else {
-                        v7_0 = v6_0;
-                        break;
-                    }
-                }
-            }
-            v8_0 = v7_0;
-        } else {
-            v8_0 = 0;
-        }
-        memset(static_cast<void*>(mDelOmIns.mpArray), 0, static_cast<size_t>(v8_0) * 8);
-    }
-    mDelOmIns.mLength = 0;
-    if (mOmIns.mLength != 0) {
-        u32 v10_0 = mOmIns.mLength;
-        for (unsigned int i10_3 = 0;;) {
-            if (mOmIns.mpArray[i10_3] != nullptr) {
-                delete mOmIns.mpArray[i10_3];
-                if ((i10_3 + 1u) < mOmIns.mLength) {
-                    v10_0 = mOmIns.mLength;
-                    i10_3 += 1u;
-                } else {
-                    break;
-                }
-            } else {
-                if ((i10_3 + 1u) < v10_0) {
-                    i10_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (mOmIns.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mOmIns.mpArray));
-    }
-    mOmIns.mpArray = nullptr;
-    mOmIns.mBufsiz = 0;
-    mOmIns.mLength = 0;
-    if (mpuTreeIns.mLength != 0) {
-        unsigned int i12_3 = 0;
-        num = mpuTreeIns.mLength;
-        for (;;) {
-            if (mpuTreeIns.getBuffer()[static_cast<int>(i12_3)] != nullptr) {
-                static_cast<uOmSwingInstancing*>(mpuTreeIns.getBuffer()[static_cast<int>(i12_3)])->kill();
-                mpuTreeIns.getBuffer()[static_cast<int>(i12_3)] = nullptr;
-            }
-            if (num != (i12_3 + 1u)) {
-                i12_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mpuTreeIns.mAutoDelete) {
-        u32 v16_0;
-        if (mpuTreeIns.mLength != 0) {
-            u32 v14_0 = mpuTreeIns.mLength;
-            unsigned int i14_3 = 0;
-            u32 v15_0;
-            for (;;) {
-                if (mpuTreeIns.mpArray[i14_3] != nullptr) {
-                    delete mpuTreeIns.mpArray[i14_3];
-                    if ((i14_3 + 1u) < mpuTreeIns.mLength) {
-                        v14_0 = mpuTreeIns.mLength;
-                        i14_3 += 1u;
-                    } else {
-                        v15_0 = mpuTreeIns.mLength;
-                        break;
-                    }
-                } else {
-                    if ((i14_3 + 1u) < v14_0) {
-                        i14_3 += 1u;
-                    } else {
-                        v15_0 = v14_0;
-                        break;
-                    }
-                }
-            }
-            v16_0 = v15_0;
-        } else {
-            v16_0 = 0;
-        }
-        memset(static_cast<void*>(mpuTreeIns.mpArray), 0, static_cast<size_t>(v16_0) * 8);
-    }
-    mpuTreeIns.mLength = 0;
-    if (mTreeIns.mLength != 0) {
-        u32 v18_0 = mTreeIns.mLength;
-        for (unsigned int i18_3 = 0;;) {
-            if (mTreeIns.mpArray[i18_3] != nullptr) {
-                delete mTreeIns.mpArray[i18_3];
-                if ((i18_3 + 1u) < mTreeIns.mLength) {
-                    v18_0 = mTreeIns.mLength;
-                    i18_3 += 1u;
-                } else {
-                    break;
-                }
-            } else {
-                if ((i18_3 + 1u) < v18_0) {
-                    i18_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (mTreeIns.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mTreeIns.mpArray));
-    }
-    mTreeIns.mpArray = nullptr;
-    mTreeIns.mBufsiz = 0;
-    mTreeIns.mLength = 0;
-    if (mRefOmCtrlArray.mLength != 0) {
-        u32 v20_0 = mRefOmCtrlArray.mLength;
-        for (unsigned int i20_3 = 0;;) {
-            if (mRefOmCtrlArray.mpArray[i20_3] != nullptr) {
-                delete mRefOmCtrlArray.mpArray[i20_3];
-                if ((i20_3 + 1u) < mRefOmCtrlArray.mLength) {
-                    v20_0 = mRefOmCtrlArray.mLength;
-                    i20_3 += 1u;
-                } else {
-                    break;
-                }
-            } else {
-                if ((i20_3 + 1u) < v20_0) {
-                    i20_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (mRefOmCtrlArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mRefOmCtrlArray.mpArray));
-    }
-    mRefOmCtrlArray.mpArray = nullptr;
-    mRefOmCtrlArray.mBufsiz = 0;
-    mRefOmCtrlArray.mLength = 0;
-    if (mAddOmCtrlArray.mLength != 0) {
-        u32 v22_0 = mAddOmCtrlArray.mLength;
-        for (unsigned int i22_3 = 0;;) {
-            if (mAddOmCtrlArray.mpArray[i22_3] != nullptr) {
-                delete mAddOmCtrlArray.mpArray[i22_3];
-                if ((i22_3 + 1u) < mAddOmCtrlArray.mLength) {
-                    v22_0 = mAddOmCtrlArray.mLength;
-                    i22_3 += 1u;
-                } else {
-                    break;
-                }
-            } else {
-                if ((i22_3 + 1u) < v22_0) {
-                    i22_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (mAddOmCtrlArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAddOmCtrlArray.mpArray));
-    }
-    mAddOmCtrlArray.mpArray = nullptr;
-    mAddOmCtrlArray.mBufsiz = 0;
-    mAddOmCtrlArray.mLength = 0;
-    if (mDelOmCtrlArray.mAutoDelete) {
-        u32 v26_0;
-        if (mDelOmCtrlArray.mLength != 0) {
-            u32 v24_0 = mDelOmCtrlArray.mLength;
-            unsigned int i24_3 = 0;
-            u32 v25_0;
-            for (;;) {
-                if (mDelOmCtrlArray.mpArray[i24_3] != nullptr) {
-                    delete mDelOmCtrlArray.mpArray[i24_3];
-                    if ((i24_3 + 1u) < mDelOmCtrlArray.mLength) {
-                        v24_0 = mDelOmCtrlArray.mLength;
-                        i24_3 += 1u;
-                    } else {
-                        v25_0 = mDelOmCtrlArray.mLength;
-                        break;
-                    }
-                } else {
-                    if ((i24_3 + 1u) < v24_0) {
-                        i24_3 += 1u;
-                    } else {
-                        v25_0 = v24_0;
-                        break;
-                    }
-                }
-            }
-            v26_0 = v25_0;
-        } else {
-            v26_0 = 0;
-        }
-        memset(static_cast<void*>(mDelOmCtrlArray.mpArray), 0, static_cast<size_t>(v26_0) * 8);
-    }
-    mDelOmCtrlArray.mLength = 0;
-    releaseOmArcLoaderAll();
-    mbDeleteAll = false;
-}
-
-void sOmManager::moveParallel(uintptr interlockAddr) {
-    s32* p_interlock = reinterpret_cast<s32*>(interlockAddr);
-    for (;;) {
-        // workaround
-        s32 index = sceAtomicDecrement32(p_interlock) - 1;
-        if (index < 0) {
-            break;
-        }
-        cOmControl* pctrl = nullptr;
-        if (mbTimeSplit) {
-            switch (mMoveType) {
-            case 0: {
-                u32 cnt = index % mOmCtrlFreq;
-                if (cnt == mOmCtrlCnt) {
-                    pctrl = mRefOmCtrlArray[index];
-                }
-                break;
-            }
-            case 1: {
-                u32 cnt = index % mOmInsFreq;
-                if (cnt == mOmInsCnt) {
-                    pctrl = mOmIns[index];
-                }
-                break;
-            }
-            case 2: {
-                u32 cnt = index % mTreeInsFreq;
-                if (cnt == mTreeInsCnt) {
-                    cOmTreeControl* ptree = mTreeIns[index];
-                    if (ptree != nullptr) {
-                        ptree->move();
-                    }
-                }
-                break;
-            }
-            }
-        } else {
-            switch (mMoveType) {
-            case 0:
-                pctrl = mRefOmCtrlArray[index];
-                break;
-            case 1:
-                pctrl = mOmIns[index];
-                break;
-            case 2: {
-                cOmTreeControl* ptree = mTreeIns[index];
-                if (ptree != nullptr) {
-                    ptree->move();
-                }
-                break;
-            }
-            }
-        }
-        if (pctrl != nullptr) {
-            pctrl->move();
-        }
-    }
-}
-
-void sOmManager::startStageInit() {
-    mLoadFrame = 0;
-    mbLoadStart = true;
-    mbLoadEnd = false;
-    mbLoadArc = false;
-    mDelayCount = 0;
-}
-
-__attribute__((weak)) bool sOmManager::isStageInitOK() {
-    DDON_STUB("sOmManager::isStageInitOK")
-    return {};
 }
 
 u32 sOmManager::getGatheringItem(u32 type, u32* buff, u32 buff_size) {
@@ -2927,182 +2979,8 @@ u32 sOmManager::getGatheringItem(u32 type, u32* buff, u32 buff_size) {
     return v2_7;
 }
 
-bool sOmManager::isQuestFlag(cOmControl* pctrl, u32 flagNo) const {
-    if (pctrl != nullptr) {
-        if (pctrl->mLot.mbMyQuest) {
-            return sQuestManagerExt::getInstance()->isMyQuestFlag(flagNo);
-        } else {
-            return sQuestManagerExt::getInstance()->isQuestFlag(flagNo);
-        }
-    } else {
-        return false;
-    }
-}
-
-bool sOmManager::isQuestFlag(cOmControl* pctrl, u32 flagNo, nQuest::QUEST_ID questId) const {
-    if (pctrl != nullptr) {
-        if (pctrl->mLot.mbMyQuest) {
-            bool t0 = sQuestManagerExt::getInstance()->isMyQuestFlag(flagNo, questId);
-            return t0;
-        } else {
-            bool t1 = sQuestManagerExt::getInstance()->isQuestFlag(flagNo, questId);
-            return t1;
-        }
-    } else {
-        return false;
-    }
-}
-
-void sOmManager::setShell(const MtVector3& pos, uDDOModel* pudmg) {
-    if (get603000() == nullptr) {
-        return;
-    }
-    if (pudmg != nullptr) {
-        sEffectExt::EfcParam param;
-        param.setParent(pudmg, -1);
-        MtVector3 ofs = pos - pudmg->mPos;
-        param.setPos(ofs);
-        rEffectProvider* pr = static_cast<rEffectProvider*>(sResource::getInstance()->create(rEffectProvider::DTI, "effect\\epv\\om\\p_om603000", 1u));
-        static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pr, 8, 0, param, pudmg);
-        if (pr != nullptr) {
-            pr->release();
-        }
-        rSoundRequest* prsrq = static_cast<rSoundRequest*>(sResource::getInstance()->create(rSoundRequest::DTI, "sound\\se\\om\\om603000\\om603000", 1u));
-        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(prsrq, 75u, reinterpret_cast<uintptr>(this), pos, 0u, nullptr, nullptr);
-        if (prsrq != nullptr) {
-            prsrq->release();
-        }
-    }
-    for (u32 scnt = 0; scnt < mHitShellNum; scnt++) {
-        uOmShell* pus = new (16u) uOmShell();
-        if (pus != nullptr) {
-            pus->mDelayTimer = static_cast<f32>(scnt) * sOmManager::getInstance()->mDelayTimeScale;
-            pus->mStartPos = pos;
-            pus->setPos(pos);
-            sUnit::getInstance()->addBottom(LINE_8, pus, static_cast<u64>(0u));
-        }
-    }
-}
-
-void sOmManager::add603000(cOmControl* pctrl) {
-    // Approximate from the ELF
-    if (pctrl == nullptr) {
-        return;
-    }
-    if (m60300Num > 3u) {
-        return;
-    }
-    cOmControl* * p0 = &mpCtrl603000[0];
-    u32 cnt = 0;
-    do {
-        if ((*p0) == nullptr) {
-            *p0 = pctrl;
-            m60300Num = m60300Num + 1u;
-            return;
-        }
-        p0 += static_cast<int>(1);
-        cnt += 1u;
-    } while (cnt <= 3u);
-}
-
-void sOmManager::remove603000(cOmControl* pctrl) {
-    cOmControl* * p0 = &mpCtrl603000[0];
-    u32 cnt = 0;
-    if (pctrl != nullptr) {
-        do {
-            if (pctrl == (*p0)) {
-                *p0 = nullptr;
-                m60300Num = m60300Num - 1u;
-                return;
-            }
-            p0 += static_cast<int>(1);
-            cnt += 1u;
-        } while (cnt <= 3u);
-    }
-}
-
-void sOmManager::releaseWarpList() {
-    if (mWarpList.mLength != 0) {
-        u32 v0_0 = mWarpList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mWarpList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mWarpList.mpArray[i0_3];
-                v1_0 = mWarpList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mWarpList.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mWarpList.mpArray));
-    }
-    mWarpList.mpArray = nullptr;
-    mWarpList.mBufsiz = 0;
-    mWarpList.mLength = 0;
-    if (mWarpArcLoader.mLength != 0) {
-        u32 v3_0 = mWarpArcLoader.mLength;
-        unsigned int i3_3 = 0;
-        u32 v4_0;
-        for (;;) {
-            if (mWarpArcLoader.mpArray[i3_3] == nullptr) {
-                v4_0 = v3_0;
-            } else {
-                delete mWarpArcLoader.mpArray[i3_3];
-                v4_0 = mWarpArcLoader.mLength;
-            }
-            if ((i3_3 + 1u) < v4_0) {
-                v3_0 = v4_0;
-                i3_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mWarpArcLoader.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mWarpArcLoader.mpArray));
-    }
-    mWarpArcLoader.mpArray = nullptr;
-    mWarpArcLoader.mBufsiz = 0;
-    mWarpArcLoader.mLength = 0;
-    mpWarpNearest = nullptr;
-    if (mpOmLoadList != nullptr) {
-        mpOmLoadList->release();
-        mpOmLoadList = nullptr;
-    }
-}
-
-f32 sOmManager::getWarpDist(sOmManager::cWarpData* data, MtVector3& pos) {
-    f32 dist = 1000000.0f;
-    if (data != nullptr) {
-        MtVector3 pl_pos = sPlayerManager::getInstance()->getMyPlayer()->getWorldPos() + MtVector3(0.0f, 50.0f, 0.0f);
-        switch (data->mType) {
-        case 1: {
-            cOmControl* pCtrl = static_cast<cOmControl*>(data->mpOwner);
-            if (pCtrl != nullptr) {
-                pos = pCtrl->getWorldPos() + MtVector3(0.0f, 50.0f, 0.0f);
-                dist = (pl_pos - pos).length();
-            }
-            break;
-        }
-        case 2: {
-            cScenario* pSce = static_cast<cScenario*>(data->mpOwner);
-            if (pSce != nullptr && pSce->getArea() != nullptr) {
-                pos = pSce->getArea()->getCenter();
-                dist = (pl_pos - pos).length();
-            }
-            break;
-        }
-        }
-    }
-    return dist;
+MtObject* sOmManager::cWarpData::MyDTI::newInstance() const {
+    return new (16u) sOmManager::cWarpData;
 }
 
 void sOmManager::addWarpList(MtObject* owner) {
@@ -3183,9 +3061,30 @@ void sOmManager::deleteWarpList(MtObject* owner) {
     unlock();
 }
 
-__attribute__((weak)) void sOmManager::moveWarpList() {
-    DDON_STUB("sOmManager::moveWarpList")
-    /* stub */
+f32 sOmManager::getWarpDist(sOmManager::cWarpData* data, MtVector3& pos) {
+    f32 dist = 1000000.0f;
+    if (data != nullptr) {
+        MtVector3 pl_pos = sPlayerManager::getInstance()->getMyPlayer()->getWorldPos() + MtVector3(0.0f, 50.0f, 0.0f);
+        switch (data->mType) {
+        case 1: {
+            cOmControl* pCtrl = static_cast<cOmControl*>(data->mpOwner);
+            if (pCtrl != nullptr) {
+                pos = pCtrl->getWorldPos() + MtVector3(0.0f, 50.0f, 0.0f);
+                dist = (pl_pos - pos).length();
+            }
+            break;
+        }
+        case 2: {
+            cScenario* pSce = static_cast<cScenario*>(data->mpOwner);
+            if (pSce != nullptr && pSce->getArea() != nullptr) {
+                pos = pSce->getArea()->getCenter();
+                dist = (pl_pos - pos).length();
+            }
+            break;
+        }
+        }
+    }
+    return dist;
 }
 
 void sOmManager::addWarpArcLoader(s32 stageNo, s32 startPos) {
@@ -3242,6 +3141,18 @@ void sOmManager::addWarpArcLoader(s32 stageNo, s32 startPos) {
     }
 }
 
+void sOmManager::eraseWarpArcLoader() {
+    lock();
+    for (u32 cnt = 0; cnt < mWarpArcLoader.length(); cnt++) {
+        cOmArcLoader* pload = mWarpArcLoader[cnt];
+        if (pload != nullptr && pload->mRefCnt <= 0) {
+            mWarpArcLoader.erase(pload);
+            cnt--;
+        }
+    }
+    unlock();
+}
+
 void sOmManager::addWarpArcLoaderSub(u32 omID) {
     cOmArcLoader* find_pload = nullptr;
     u32 num = mWarpArcLoader.length();
@@ -3265,88 +3176,30 @@ void sOmManager::addWarpArcLoaderSub(u32 omID) {
     }
 }
 
-void sOmManager::eraseWarpArcLoader() {
-    lock();
-    for (u32 cnt = 0; cnt < mWarpArcLoader.length(); cnt++) {
-        cOmArcLoader* pload = mWarpArcLoader[cnt];
-        if (pload != nullptr && pload->mRefCnt <= 0) {
-            mWarpArcLoader.erase(pload);
-            cnt--;
-        }
-    }
-    unlock();
+MtObject* sOmManager::cClanEmblemTextureCtrl::MyDTI::newInstance() const {
+    return new (16u) sOmManager::cClanEmblemTextureCtrl;
 }
 
-inline sOmManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sOmManager::MyDTI sOmManager::DTI("sOmManager", &::sUnitManager::DTI, 20816ul, 0u, 0u);
-
-sOmManager* sOmManager::mpInstance;
-
-MtObject* sOmManager::MyDTI::newInstance() const {
-    return new (16u) sOmManager;
-}
-
-const MtDTI& sOmManager::cOmArcLoader::getDTI() const {
-    return sOmManager::cOmArcLoader::DTI;
-}
-
-sOmManager::cOmArcLoader::~cOmArcLoader() {
-    mArc.releaseArc();
-    mRnoArc = 0;
-}
-
-__attribute__((weak)) void sOmManager::cOmArcLoader::move() {
-    DDON_STUB("sOmManager::cOmArcLoader::move")
-    /* stub */
-}
-
-bool sOmManager::cOmArcLoader::sortFunc(const sOmManager::cOmArcLoader* pa, const sOmManager::cOmArcLoader* pb, u32) {
-    if (pb->mLoadPrio >= pa->mLoadPrio) {
-        return pa->mLoadLength > pb->mLoadLength;
-    } else {
-        return true;
-    }
-}
-
-bool sOmManager::cOmArcLoader::isEnableArc() const {
-    return mRnoArc == 3;
-}
-
-inline sOmManager::cOmArcLoader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sOmManager::cOmArcLoader::MyDTI sOmManager::cOmArcLoader::DTI("sOmManager::cOmArcLoader", &::MtObject::DTI, 96ul, 0u, 0u);
-
-MtObject* sOmManager::cOmArcLoader::MyDTI::newInstance() const {
-    return new (16u) cOmArcLoader;
-}
-
-const MtDTI& sOmManager::cWarpData::getDTI() const {
-    return sOmManager::cWarpData::DTI;
-}
-
-inline sOmManager::cWarpData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sOmManager::cWarpData::MyDTI sOmManager::cWarpData::DTI("sOmManager::cWarpData", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* sOmManager::cWarpData::MyDTI::newInstance() const {
-    return new (16u) sOmManager::cWarpData;
-}
-
-const MtDTI& sOmManager::cClanEmblemTextureCtrl::getDTI() const {
-    return sOmManager::cClanEmblemTextureCtrl::DTI;
-}
-
-sOmManager::cClanEmblemTextureCtrl::~cClanEmblemTextureCtrl() {
+bool sOmManager::cClanEmblemTextureCtrl::createScreenSpace() {
     if (mpScreenSpace != nullptr) {
-        mpScreenSpace->kill();
+        delete mpScreenSpace;
         mpScreenSpace = nullptr;
     }
-    if (mpRenderTargetTexture == nullptr) {
-        return;
+    bool Ret = false;
+    mpScreenSpace = new (16u) uScreenSpace;
+    if (mpScreenSpace != nullptr) {
+        mpScreenSpace->setDrawView(1);
+        mpScreenSpace->setSceneView(32);
+        mpScreenSpace->setScreenLayer(1);
+        mpScreenSpace->setPriority(0);
+        mpScreenSpace->setTextureSize(0);
+        mpScreenSpace->setDepthToAlpha(true);
+        mpScreenSpace->setDraw2D(false);
+        mpScreenSpace->setFXAA(false);
+        sUnit::getInstance()->addBottom(LINE_20, mpScreenSpace, sUnitExt::GPT_UI_SUB);
+        Ret = true;
     }
-    mpRenderTargetTexture->release();
-    mpRenderTargetTexture = nullptr;
+    return Ret;
 }
 
 void sOmManager::cClanEmblemTextureCtrl::setup() {
@@ -3410,41 +3263,6 @@ void sOmManager::cClanEmblemTextureCtrl::setup() {
     }
 }
 
-bool sOmManager::cClanEmblemTextureCtrl::createScreenSpace() {
-    // Approximate from the ELF
-    uScreenSpace* j0;
-    if (mpScreenSpace != nullptr) {
-        delete mpScreenSpace;
-        mpScreenSpace = nullptr;
-    }
-    uScreenSpace* t0 = new (16u) uScreenSpace;
-    if ((mpScreenSpace = t0) != nullptr) {
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16)) & 0xFC00FFFFu) | 0x10000u;
-        uScreenSpace* t1 = mpScreenSpace;
-        t1->mSceneView = 32;
-        t1->mLayer = 1;
-        t1->mPriority = 0;
-        if (t1->mTextureSize != 0) {
-            if (t1->mpRenderTarget == nullptr) {
-                t1->createTexture(0u);
-                uScreenSpace* t2 = mpScreenSpace;
-                j0 = t2;
-            } else {
-                j0 = t1;
-            }
-        } else {
-            j0 = t1;
-        }
-        j0->mDepthToAlpha = true;
-        j0->mDraw2D = false;
-        j0->mFXAA = false;
-        sUnit::getInstance()->addBottom(LINE_20, static_cast<cUnit*>(j0), sUnitExt::GPT_UI_SUB);
-        return true;
-    } else {
-        return false;
-    }
-}
-
 void sOmManager::cClanEmblemTextureCtrl::release() {
     if (mpScreenSpace != nullptr) {
         mpScreenSpace->kill();
@@ -3457,11 +3275,88 @@ void sOmManager::cClanEmblemTextureCtrl::release() {
     mpRenderTargetTexture = nullptr;
 }
 
+const MtDTI& sOmManager::cOmArcLoader::getDTI() const {
+    return sOmManager::cOmArcLoader::DTI;
+}
+
+const MtDTI& sOmManager::getDTI() const {
+    return sOmManager::DTI;
+}
+
+const MtDTI& sOmManager::cWarpData::getDTI() const {
+    return sOmManager::cWarpData::DTI;
+}
+
+const MtDTI& sOmManager::cClanEmblemTextureCtrl::getDTI() const {
+    return sOmManager::cClanEmblemTextureCtrl::DTI;
+}
+
+inline sOmManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sOmManager::MyDTI sOmManager::DTI("sOmManager", &::sUnitManager::DTI, 20816ul, 0u, 0u);
+
+inline sOmManager::cOmArcLoader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sOmManager::cOmArcLoader::MyDTI sOmManager::cOmArcLoader::DTI("sOmManager::cOmArcLoader", &::MtObject::DTI, 96ul, 0u, 0u);
+
+#ifndef DDON_SIGNATURE_PROBE
+static const MtFloat3 keyOfsTbl[43] = {
+    MtFloat3(0.0f, 125.0f, 120.0f),
+    MtFloat3(0.0f, 155.0f, -110.0f),
+    MtFloat3(-10.0f, 220.0f, 355.0f),
+    MtFloat3(0.0f, 150.0f, 15.0f),
+    MtFloat3(0.0f, 220.0f, 35.0f),
+    MtFloat3(0.0f, 150.0f, 0.0f),
+    MtFloat3(-100.0f, 230.0f, 5.0f),
+    MtFloat3(-100.0f, 230.0f, 5.0f),
+    MtFloat3(-100.0f, 180.0f, 5.0f),
+    MtFloat3(-12.0f, 240.0f, 203.0f),
+    MtFloat3(0.0f, 200.0f, 0.0f),
+    MtFloat3(25.0f, 10.0f, 50.0f),
+    MtFloat3(-370.0f, 210.0f, 720.0f),
+    MtFloat3(-440.0f, 900.0f, 1260.0f),
+    MtFloat3(-23.0f, 180.0f, 0.0f),
+    MtFloat3(132.0f, 156.81f, 0.0f),
+    MtFloat3(132.0f, 156.81f, 0.0f),
+    MtFloat3(232.7f, 167.05f, 0.0f),
+    MtFloat3(132.0f, 156.81f, 0.0f),
+    MtFloat3(-23.0f, 180.0f, 0.0f),
+    MtFloat3(232.7f, 167.05f, 0.0f),
+    MtFloat3(232.7f, 167.05f, 0.0f),
+    MtFloat3(-23.0f, 150.0f, -7.0f),
+    MtFloat3(-23.0f, 180.0f, 0.0f),
+    MtFloat3(120.0f, 150.0f, 0.0f),
+    MtFloat3(-15.0f, 150.0f, 0.0f),
+    MtFloat3(232.7f, 167.05f, 0.0f),
+    MtFloat3(-23.0f, 180.0f, 0.0f),
+    MtFloat3(132.0f, 156.81f, 0.0f),
+    MtFloat3(-15.443f, 161.07f, 0.0f),
+    MtFloat3(132.0f, 156.81f, 0.0f),
+    MtFloat3(-15.443f, 161.07f, 0.0f),
+    MtFloat3(232.7f, 167.05f, 0.0f),
+    MtFloat3(-23.0f, 180.0f, 0.0f),
+    MtFloat3(232.7f, 167.05f, 0.0f),
+    MtFloat3(-23.0f, 180.0f, 0.0f),
+    MtFloat3(232.7f, 167.05f, 0.0f),
+    MtFloat3(-23.0f, 180.0f, 0.0f),
+    MtFloat3(-15.0f, 180.0f, 28.0f),
+    MtFloat3(-60.0f, 380.0f, 620.0f),
+    MtFloat3(0.0f, 180.0f, -103.0f),
+    MtFloat3(0.0f, 180.0f, 175.0f),
+    MtFloat3(0.0f, 340.0f, 380.0f),
+};
+#endif
+
+inline sOmManager::cWarpData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sOmManager::cWarpData::MyDTI sOmManager::cWarpData::DTI("sOmManager::cWarpData", &::MtObject::DTI, 24ul, 0u, 0u);
+
 inline sOmManager::cClanEmblemTextureCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sOmManager::cClanEmblemTextureCtrl::MyDTI sOmManager::cClanEmblemTextureCtrl::DTI("sOmManager::cClanEmblemTextureCtrl", &::MtObject::DTI, 24ul, 0u, 0u);
 
-MtObject* sOmManager::cClanEmblemTextureCtrl::MyDTI::newInstance() const {
-    return new (16u) sOmManager::cClanEmblemTextureCtrl;
+inline s32 sOmManager::cOmArcLoader::getRefCnt() const {
+    // unproven
+    return mRefCnt;
 }
 

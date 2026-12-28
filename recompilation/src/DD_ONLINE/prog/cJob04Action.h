@@ -914,6 +914,26 @@ inline void* cJob04SoulImpact::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cJob04CircleShift::moveBot() {
+    mpHuman->setDDOMotion(MOT_BASE, mBotAct, false, 1, 15.0f, 0.0f, 1.0f);
+}
+
+inline void cJob04CircleShift::moveTop() {
+    mpHuman->setDDOMotion(MOT_BLEND1, mTopAct, false, 0, 15.0f, 0.0f, 1.0f);
+}
+
+inline cJob04ShortChargeShot::cJob04ShortChargeShot() {
+    mStaminaCount = 0.0f;
+}
+
+inline MtAllocator* cJob04ShortChargeShot::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob04ShortChargeShot::DTI);
+}
+
+inline void* cJob04ShortChargeShot::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob04ShortChargeShot::DTI.::MtDTI::getID());
+}
+
 inline void* cJob04AttackAirLEnd::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cJob04AttackAirLEnd::DTI)->memAlloc(sz, align, ::cJob04AttackAirLEnd::DTI.::MtDTI::getID());
 }

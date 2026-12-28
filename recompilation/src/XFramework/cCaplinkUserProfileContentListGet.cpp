@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::UserProfileContentListGetReqCtx::getDTI() const {
-    return nCaplink::UserProfileContentListGetReqCtx::DTI;
+inline nCaplink::UserProfileContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::UserProfileContentListGetReqCtx::MyDTI nCaplink::UserProfileContentListGetReqCtx::DTI("UserProfileContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
+
+MtObject* nCaplink::UserProfileContentListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserProfileContentListGetReqCtx;
 }
 
 void* nCaplink::UserProfileContentListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -60,9 +64,58 @@ nCaplink::UserProfileContentListGetReqCtx::UserProfileContentListGetReqCtx(MT_CT
     }
 }
 
-__attribute__((weak)) void nCaplink::UserProfileContentListGetReqCtx::update() {
-    DDON_STUB("nCaplink::UserProfileContentListGetReqCtx::update")
-    /* stub */
+void nCaplink::UserProfileContentListGetReqCtx::update() {
+    nCaplink::HttpRequestContext::update();
+    switch (mHttpClientListener.getStatus()) {
+    case HttpClientListener::STATUS_FIN: {
+        MtString str;
+        s32 ret = nCaplink::Object::decryptString(str, mHttpClientListener.getRecieveStr(), nCaplink::Object::getCommonKey());
+        if (ret != 0) {
+            nCaplink::UserProfileContentListGetAns* pListener = static_cast<nCaplink::UserProfileContentListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                pListener->setError(3, ret, "decryptString unknown error.");
+            }
+        } else {
+            MtMemoryStream stream(const_cast<char*>(str.ptr()), str.length(), 1);
+            MtJsonReader json_reader(stream);
+            JsonParser parser;
+            parser.setParent(this);
+            json_reader.parse(parser);
+            nCaplink::UserProfileContentListGetAns* pListener = static_cast<nCaplink::UserProfileContentListGetAns*>(mpListener);
+            if (pListener != nullptr) {
+                if (mCode == 20000) {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_FINISH);
+                    pListener->setTotal(mTotal);
+                    pListener->setUserContentTagInfoTbl(mUserContentTagInfoTbl);
+                } else {
+                    pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+                    pListener->setError(2, mCode, mDetailMessage.ptr());
+                }
+            }
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_ERROR: {
+        nCaplink::UserProfileContentListGetAns* pListener = static_cast<nCaplink::UserProfileContentListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(0, mHttpClientListener.getError(), "cHttpClient Error.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    case HttpClientListener::STATUS_MAINTENANCE: {
+        nCaplink::UserProfileContentListGetAns* pListener = static_cast<nCaplink::UserProfileContentListGetAns*>(mpListener);
+        if (pListener != nullptr) {
+            pListener->setStatus(nCaplink::ContextListener::STATUS_ERROR);
+            pListener->setError(2, 9000, "Caplink Maintenance.");
+        }
+        mIsInProgress = false;
+        break;
+    }
+    }
 }
 
 void nCaplink::UserProfileContentListGetReqCtx::request() {
@@ -97,14 +150,6 @@ void nCaplink::UserProfileContentListGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::UserProfileContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::UserProfileContentListGetReqCtx::MyDTI nCaplink::UserProfileContentListGetReqCtx::DTI("UserProfileContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
-
-MtObject* nCaplink::UserProfileContentListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::UserProfileContentListGetReqCtx;
 }
 
 void nCaplink::UserProfileContentListGetReqCtx::JsonParser::beginArray() {
@@ -278,5 +323,9 @@ void nCaplink::UserProfileContentListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::UserProfileContentListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::UserProfileContentListGetReqCtx::getDTI() const {
+    return nCaplink::UserProfileContentListGetReqCtx::DTI;
 }
 

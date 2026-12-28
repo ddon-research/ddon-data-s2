@@ -31,6 +31,7 @@
 #include "../../XFramework/rGUIMessage.h"
 #include "rKeyCustomParam.h"
 #include "sArchiveManager.h"
+#include "sDDOMain.h"
 #include "sFlag.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -66,8 +67,14 @@ static const MT_WCHAR DefaultUserNameFormat[8] = {
     0,
 };
 
-const MtDTI& sInputManager::getDTI() const {
-    return sInputManager::DTI;
+inline sInputManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sInputManager::MyDTI sInputManager::DTI("sInputManager", &::cSystem::DTI, 528ul, 0u, 0u);
+
+sInputManager* sInputManager::mpInstance;
+
+MtObject* sInputManager::MyDTI::newInstance() const {
+    return new (16u) sInputManager;
 }
 
 void* sInputManager::operator new(size_t sz, u32 align) {
@@ -109,27 +116,6 @@ sInputManager::sInputManager() {
 sInputManager::~sInputManager() {
     releaseResource();
     sInputManager::mpInstance = nullptr;
-}
-
-void sInputManager::reset() {
-    mDisableInputGame = false;
-    mDisableInputGameByPauseMenu = false;
-}
-
-__attribute__((weak)) void sInputManager::move() {
-    DDON_STUB("sInputManager::move")
-    /* stub */
-}
-
-void sInputManager::createProperty(MtPropertyList& s) {
-    this->cSystem::createProperty(s);
-}
-
-void sInputManager::loadResource() {
-    u32 tagId = rArchiveListArray::convTagId("key_custom");
-    u32 searchId = rArchiveListArray::convSearchId("RES_ID_KEY_CUSTOM_KCP");
-    mprCommonPresetKey = static_cast<rKeyCustomParam*>(sArchiveManager::getInstance()->createRes(tagId, searchId, 1u, false));
-    mArcLoadFinish = true;
 }
 
 void sInputManager::releaseResource() {
@@ -179,9 +165,20 @@ void sInputManager::releaseResource() {
     }
 }
 
-__attribute__((weak)) void sInputManager::init() {
-    DDON_STUB("sInputManager::init")
-    /* stub */
+void sInputManager::reset() {
+    mDisableInputGame = false;
+    mDisableInputGameByPauseMenu = false;
+}
+
+void sInputManager::createProperty(MtPropertyList& s) {
+    this->cSystem::createProperty(s);
+}
+
+void sInputManager::loadResource() {
+    u32 tagId = rArchiveListArray::convTagId("key_custom");
+    u32 searchId = rArchiveListArray::convSearchId("RES_ID_KEY_CUSTOM_KCP");
+    mprCommonPresetKey = static_cast<rKeyCustomParam*>(sArchiveManager::getInstance()->createRes(tagId, searchId, 1u, false));
+    mArcLoadFinish = true;
 }
 
 u32 sInputManager::getInputMode() {
@@ -192,17 +189,8 @@ void sInputManager::setInputMode(u32 mode) {
     mInputMode = static_cast<s32>(mode);
 }
 
-void sInputManager::setDisableInputGame(bool Disable) {
-    this->mDisableInputGame = Disable;
-    static_cast<sPadExt*>(sPad::getInstance())->getGamePad(0)->clear(true);
-}
-
 bool sInputManager::isDisableInputGame() const {
     return mDisableInputGame;
-}
-
-void sInputManager::setDisableInputGameByPauseMenu(bool Disable) {
-    mDisableInputGameByPauseMenu = Disable;
 }
 
 bool sInputManager::isDisableInputGameByPauseMenu() const {
@@ -226,13 +214,174 @@ bool sInputManager::isDisableInputGameByPauseMenu() const {
     }
 }
 
-__attribute__((weak)) void sInputManager::setJobId(nHuman::JOB_ENUM job) {
-    DDON_STUB("sInputManager::setJobId")
+void sInputManager::setDisableInputGame(bool Disable) {
+    this->mDisableInputGame = Disable;
+    static_cast<sPadExt*>(sPad::getInstance())->getGamePad(0)->clear(true);
+}
+
+void sInputManager::setDisableInputGameByPauseMenu(bool Disable) {
+    mDisableInputGameByPauseMenu = Disable;
+}
+
+void sInputManager::move() {
+    mKeyboardCurrentType = sKeyboard::getInstance()->getCurrentType();
+    mMouseCurrentType = static_cast<sMouseExt*>(sMouse::getInstance())->getCurrentType();
+    switch (mRno0) {
+    case 0:
+        init();
+        break;
+    case 1:
+        main();
+        break;
+    }
+}
+
+void sInputManager::init() {
+    switch (mRno1) {
+    case 0:
+        if (mArcLoadFinish) {
+            mRno1++;
+        }
+        break;
+    case 1:
+        {
+            char default_user_name_format_utf8[49];
+            nUnicode::ConvertUcs16toUtf8(default_user_name_format_utf8, DefaultUserNameFormat, 12);
+            mCommonKeyDefaultManager.setResourceKeyCustomParam(
+                mprCommonPresetKey,
+                nHuman::JOB_ID_NONE,
+                nKeyCustom::KEY_CUSTOM_NOTHING,
+                nKeyCustom::KEY_CUSTOM_END);
+            setSoloExcludeModifierKey(mCommonKeyDefaultManager);
+            for (u32 i = 0; i < 3; i++) {
+                mCommonKeyCustomManager[i].mUserName.format(default_user_name_format_utf8, i + 1);
+                mCommonKeyCustomManager[i].setResourceKeyCustomParam(
+                    mprCommonPresetKey,
+                    nHuman::JOB_ID_NONE,
+                    nKeyCustom::KEY_CUSTOM_NOTHING,
+                    nKeyCustom::KEY_CUSTOM_END);
+                setSoloExcludeModifierKey(mCommonKeyCustomManager[i]);
+            }
+            changeMouseWheelSeesawSwitchIndex();
+            mRno0++;
+            mRno1 = 0;
+        }
+        break;
+    }
+}
+
+void sInputManager::checkDetectInputDevice() {
+    if (!sGUI::getInstance()) {
+        return;
+    }
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isSpUIF(4) && !sFlag::getInstance()->chkFlag_SystemFix(10)) {
+        return;
+    }
+    if (static_cast<sDDOMain*>(sMain::getInstance())->mIsExecDynamicMenu) {
+        return;
+    }
+    if (mNoInputDevice) {
+        mNoDeviceTimer -= sMain::getInstance()->getDeltaTime();
+        if (mNoDeviceTimer <= 0.0f) {
+            mNoDeviceTimer = 150.0f;
+            switch (mInputMode) {
+            case 0:
+                if (!isConnectPad()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 309), 1, nullptr, nullptr, 0, 0, true);
+                }
+                break;
+            case 2:
+                if (!isConnectPad()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 309), 1, nullptr, nullptr, 0, 0, true);
+                }
+            case 1:
+                if (!isConnectKeyboard() || !isConnectMouse()) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 308), 1, nullptr, nullptr, 0, 0, true);
+                }
+                break;
+            }
+        }
+        if (mInputMode == 0 && isConnectPad()) {
+            mNoInputDevice = false;
+            mNoDeviceTimer = 0.0f;
+        }
+        if (mInputMode == 1 && isConnectKeyboard() && isConnectMouse()) {
+            mNoInputDevice = false;
+            mNoDeviceTimer = 0.0f;
+        }
+    } else {
+        switch (mInputMode) {
+        case 0:
+            if (!isConnectPad()) {
+                mNoInputDevice = true;
+                mNoDeviceTimer = 60.0f;
+            }
+            break;
+        case 2:
+            if (!isConnectPad()) {
+                mNoInputDevice = true;
+                mNoDeviceTimer = 60.0f;
+            }
+        case 1:
+            if (!isConnectKeyboard() || !isConnectMouse()) {
+                mNoInputDevice = true;
+                mNoDeviceTimer = 60.0f;
+            }
+            break;
+        }
+    }
+}
+
+void sInputManager::setJobId(nHuman::JOB_ENUM job) {
+    if (job >= nHuman::JOB_ID_TOP && job < nHuman::JOB_ID_END) {
+        cStorageData::stOptionDataSystem& option_data_system = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys;
+        const u32 key_job_link_index = job - nHuman::JOB_ID_TOP;
+        const u8 category_no = option_data_system.mKeyJobLinks[key_job_link_index];
+        if (category_no < 3) {
+            if (mCategoryNo != category_no) {
+                mCategoryNo = category_no;
+                const MT_CTSTR setting_name = mCommonKeyCustomManager[category_no].getUserName();
+                const MT_CTSTR announce_format = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 0x1f0);
+                MtStringEx<256> tmp;
+                tmp.format(announce_format, setting_name);
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounceAnalyzeOff(tmp, 0);
+                static_cast<sGUIExt*>(sGUI::getInstance())->updateFKeyPaletteGuide();
+                static_cast<sGUIExt*>(sGUI::getInstance())->noticeUpdateButtonGuide();
+            }
+        }
+    }
+    clearCustomKeyToggle();
+    changeMouseWheelSeesawSwitchIndex();
+}
+
+bool sInputManager::getCustomKeySetting(nKeyCustom::KB_CUSTOM kb, u32& key, u32& modifier) {
+    bool is_mouse = false;
+    modifier = 0;
+    key = 0;
+    nKeyCustom::MODE_TYPE mode = nKeyCustom::MODE_CUSTOM;
+    if (isValidKey(kb, mode) || isValidBtn(kb, mode)) {
+        if (isValidKey(kb, mode)) {
+            key = getCustomKey(kb);
+        } else if (isValidBtn(kb, mode)) {
+            key = getCustomBtn(kb);
+            is_mouse = true;
+        }
+        if (key) {
+            if (isCtrl(kb, mode)) { modifier = sKeyboard::KB_CONTROL; }
+            else if (isShift(kb, mode)) { modifier = sKeyboard::KB_SHIFT; }
+            else if (isAlt(kb, mode)) { modifier = sKeyboard::KB_MENU; }
+        }
+    }
+    return is_mouse;
+}
+
+__attribute__((weak)) void sInputManager::getCustomPadSetting(nKeyCustom::KB_CUSTOM kb, u32& pad, u32& modifier) {
+    DDON_STUB("sInputManager::getCustomPadSetting")
     /* stub */
 }
 
-__attribute__((weak)) bool sInputManager::checkModifierKeyKbm(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
-    DDON_STUB("sInputManager::checkModifierKeyKbm")
+__attribute__((weak)) u32 sInputManager::getKeyCommon(nKeyCustom::KB_CUSTOM kb, nKeyCustom::GET_TYPE type, nKeyCustom::MODE_TYPE mode, u32 padId) {
+    DDON_STUB("sInputManager::getKeyCommon")
     return {};
 }
 
@@ -246,14 +395,39 @@ __attribute__((weak)) bool sInputManager::checkModifierKeyPad2(nKeyCustom::KB_CU
     return {};
 }
 
-__attribute__((weak)) bool sInputManager::getCustomKeySetting(nKeyCustom::KB_CUSTOM kb, u32& key, u32& modifier) {
-    DDON_STUB("sInputManager::getCustomKeySetting")
-    return {};
-}
-
-__attribute__((weak)) void sInputManager::getCustomPadSetting(nKeyCustom::KB_CUSTOM kb, u32& pad, u32& modifier) {
-    DDON_STUB("sInputManager::getCustomPadSetting")
-    /* stub */
+bool sInputManager::checkModifierKeyKbm(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
+    if (!static_cast<sGUIExt*>(sGUI::getInstance())->isChatMenuUI()) {
+        if (sInputManager::getInstance()->isValidKeyboard() || isKbmBothMode(kb)) {
+            if (isCtrl(kb, mode) && !isCtrlKeyOn(kb)) { return false; }
+            if (isShift(kb, mode) && !isShiftKeyOn(kb)) { return false; }
+            if (isAlt(kb, mode) && !isAltKeyOn(kb)) { return false; }
+            if (isSoloExcludeModifierKey(kb, mode)) { return false; }
+        }
+        return true;
+    }
+    const sKeyboard::KB_TYPE kb_type = getCustomKey(kb);
+    if (kb_type != sKeyboard::KB_CONTROL) {
+        if (isCtrl(kb, mode)) {
+            if (!isCtrlKeyOn(kb)) { return false; }
+        } else {
+            if (isCtrlKeyOn(kb)) { return false; }
+        }
+    }
+    if (kb_type != sKeyboard::KB_SHIFT) {
+        if (isShift(kb, mode)) {
+            if (!isShiftKeyOn(kb)) { return false; }
+        } else {
+            if (isShiftKeyOn(kb)) { return false; }
+        }
+    }
+    if (kb_type != sKeyboard::KB_MENU) {
+        if (isAlt(kb, mode)) {
+            if (!isAltKeyOn(kb)) { return false; }
+        } else {
+            if (isAltKeyOn(kb)) { return false; }
+        }
+    }
+    return true;
 }
 
 nKeyCustom::KB_CUSTOM sInputManager::getCustomKeyIdFromTagParam(MT_CTSTR tagParam) const {
@@ -278,14 +452,75 @@ __attribute__((weak)) u32 sInputManager::getCustomKeySkillTrigger(nKeyCustom::KB
     return {};
 }
 
-__attribute__((weak)) u32 sInputManager::getCustomKeySkillOn(nKeyCustom::KB_CUSTOM kb) {
-    DDON_STUB("sInputManager::getCustomKeySkillOn")
-    return {};
+u32 sInputManager::getCustomKeySkillOn(nKeyCustom::KB_CUSTOM kb) {
+    if (checkDisableInputGame(kb)) {
+        return 0;
+    }
+    nKeyCustom::MODE_TYPE mode = nKeyCustom::MODE_CUSTOM;
+    if (isCtrl(kb, mode)) {
+        if (isChatMode()) {
+            return 0;
+        }
+        if (isCtrlKeyOn(kb)) {
+            return 1;
+        }
+    }
+    if (isShift(kb, mode)) {
+        if (isChatMode()) {
+            return 0;
+        }
+        if (isShiftKeyOn(kb)) {
+            return 1;
+        }
+    }
+    if (isAlt(kb, mode)) {
+        if (isChatMode()) {
+            return 0;
+        }
+        if (isAltKeyOn(kb)) {
+            return 1;
+        }
+    }
+    if (isValidKey(kb, mode)) {
+        if (isChatMode()) {
+            return 0;
+        }
+        return sKeyboard::getInstance()->getOn(getCustomKey(kb), mKeyboardCurrentType);
+    }
+    if (isValidBtn(kb, mode)) {
+        return (static_cast<sMouseExt*>(sMouse::getInstance())->getOn(mMouseCurrentType) & getCustomBtn(kb)) != 0;
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 sInputManager::getCustomKeySkillDerive(nKeyCustom::KB_CUSTOM kb, nKeyCustom::GET_TYPE type, u32 padId) {
     DDON_STUB("sInputManager::getCustomKeySkillDerive")
     return {};
+}
+
+bool sInputManager::isSoloExcludeModifierKey(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
+    if (mode != nKeyCustom::MODE_CUSTOM) {
+        if (mCommonKeyDefaultManager.isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_CTRL) && isCtrlKeyOn(kb)) {
+            return true;
+        }
+        if (mCommonKeyDefaultManager.isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_SHIFT) && isShiftKeyOn(kb)) {
+            return true;
+        }
+        if (mCommonKeyDefaultManager.isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_ALT) && isAltKeyOn(kb)) {
+            return true;
+        }
+    } else {
+        if (mCommonKeyCustomManager[mCategoryNo].isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_CTRL) && isCtrlKeyOn(kb)) {
+            return true;
+        }
+        if (mCommonKeyCustomManager[mCategoryNo].isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_SHIFT) && isShiftKeyOn(kb)) {
+            return true;
+        }
+        if (mCommonKeyCustomManager[mCategoryNo].isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_ALT) && isAltKeyOn(kb)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 void sInputManager::writeData(MtDataWriter& w, u32 SaveVersion) {
@@ -329,9 +564,27 @@ void sInputManager::writeData(MtDataWriter& w, u32 SaveVersion) {
     }
 }
 
-__attribute__((weak)) void sInputManager::readData(MtDataReader& r, u32 CurrentVersion, u32 LoadVersion) {
-    DDON_STUB("sInputManager::readData")
-    /* stub */
+void sInputManager::readData(MtDataReader& r, u32 CurrentVersion, u32 LoadVersion) {
+    if (LoadVersion < 0x1000005) {
+        return;
+    }
+    if (LoadVersion <= 0x1000011 && CurrentVersion > 0x1000011) {
+        return;
+    }
+    if (LoadVersion <= 0x1000019 && CurrentVersion > 0x1000019) {
+        return;
+    }
+    lock();
+    u32 headerSize = r.readU8();
+    r.read(&mHeader, headerSize);
+    s32 dataVersion = 21 - mHeader.version;
+    for (u32 i = 0; i < mHeader.settingNum; i++) {
+        mCommonKeyCustomManager[i].dataRead(r, dataVersion);
+        setSoloExcludeModifierKey(mCommonKeyCustomManager[i]);
+    }
+    mHeader.magic = 0x4d434b;
+    mHeader.version = 21;
+    unlock();
 }
 
 void sInputManager::editApply(cKeyCustomManager& cmn, u32 categoryNo) {
@@ -396,14 +649,25 @@ bool sInputManager::editCompare(cKeyCustomManager& cmn, u32 categoryNo, bool isC
     }
 }
 
-__attribute__((weak)) void sInputManager::editDefault(cKeyCustomManager& cmn) {
-    DDON_STUB("sInputManager::editDefault")
-    /* stub */
+void sInputManager::editDefault(cKeyCustomManager& cmn) {
+    lock();
+    MtString name(cmn.mUserName);
+    cmn = mCommonKeyDefaultManager;
+    cmn.setUserName(name);
+    unlock();
 }
 
-__attribute__((weak)) void sInputManager::editCancel(cKeyCustomManager& cmn, u32 categoryNo, nKeyCustom::KB_CUSTOM kb) {
-    DDON_STUB("sInputManager::editCancel")
-    /* stub */
+void sInputManager::editCancel(cKeyCustomManager& cmn, u32 categoryNo, nKeyCustom::KB_CUSTOM kb) {
+    lock();
+    cKeyCustomManager& src_manager = mCommonKeyCustomManager[categoryNo];
+    cKeyCustom* const src_data = src_manager.getData(kb);
+    if (src_data != nullptr) {
+        cKeyCustom* const dst_data = cmn.getData(kb);
+        if (dst_data != nullptr) {
+            *dst_data = *src_data;
+        }
+    }
+    unlock();
 }
 
 void sInputManager::editDefault(cKeyCustomManager& cmn, nKeyCustom::KB_CUSTOM kb) {
@@ -587,48 +851,7 @@ bool sInputManager::editCompareDefault(cKeyCustomManager& cmn, nKeyCustom::KB_CU
     }
 }
 
-__attribute__((weak)) void sInputManager::checkDetectInputDevice() {
-    DDON_STUB("sInputManager::checkDetectInputDevice")
-    /* stub */
-}
-
-bool sInputManager::isSoloExcludeModifierKey(nKeyCustom::KB_CUSTOM kb, nKeyCustom::MODE_TYPE mode) {
-    if (mode != nKeyCustom::MODE_CUSTOM) {
-        if (mCommonKeyDefaultManager.isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_CTRL) && isCtrlKeyOn(kb)) {
-            return true;
-        }
-        if (mCommonKeyDefaultManager.isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_SHIFT) && isShiftKeyOn(kb)) {
-            return true;
-        }
-        if (mCommonKeyDefaultManager.isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_ALT) && isAltKeyOn(kb)) {
-            return true;
-        }
-    } else {
-        if (mCommonKeyCustomManager[mCategoryNo].isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_CTRL) && isCtrlKeyOn(kb)) {
-            return true;
-        }
-        if (mCommonKeyCustomManager[mCategoryNo].isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_SHIFT) && isShiftKeyOn(kb)) {
-            return true;
-        }
-        if (mCommonKeyCustomManager[mCategoryNo].isSoloExcludeModifierKey(kb, nKeyCustom::EXCLUDE_ALT) && isAltKeyOn(kb)) {
-            return true;
-        }
-    }
-    return false;
-}
-
-__attribute__((weak)) u32 sInputManager::getKeyCommon(nKeyCustom::KB_CUSTOM kb, nKeyCustom::GET_TYPE type, nKeyCustom::MODE_TYPE mode, u32 padId) {
-    DDON_STUB("sInputManager::getKeyCommon")
-    return {};
-}
-
-inline sInputManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sInputManager::MyDTI sInputManager::DTI("sInputManager", &::cSystem::DTI, 528ul, 0u, 0u);
-
-sInputManager* sInputManager::mpInstance;
-
-MtObject* sInputManager::MyDTI::newInstance() const {
-    return new (16u) sInputManager;
+const MtDTI& sInputManager::getDTI() const {
+    return sInputManager::DTI;
 }
 

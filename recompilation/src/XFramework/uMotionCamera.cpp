@@ -16,11 +16,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uMotionCamera::usage() {
+inline uMotionCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uMotionCamera::MyDTI uMotionCamera::DTI("uMotionCamera", &::uCamera::DTI, 416ul, 0u, 0u);
+
+MtObject* uMotionCamera::MyDTI::newInstance() const {
+    return new (16u) uMotionCamera;
 }
 
-const MtDTI& uMotionCamera::getDTI() const {
-    return uMotionCamera::DTI;
+void uMotionCamera::usage() {
 }
 
 uMotionCamera::uMotionCamera() {
@@ -61,11 +65,6 @@ uMotionCamera::~uMotionCamera() {
     mpCameraList = nullptr;
 }
 
-__attribute__((weak)) void uMotionCamera::move() {
-    DDON_STUB("uMotionCamera::move")
-    /* stub */
-}
-
 void uMotionCamera::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
     if (mpParent != nullptr) {
         return;
@@ -89,8 +88,6 @@ void uMotionCamera::setCameraList(rCameraList* pcam) {
     }
     mPrevCut = 0xFFFFFFFF;
 }
-
-static auto ddon_emit_0x01b63880 __attribute__((used)) = &uMotionCamera::getCameraList;
 
 MtMatrix uMotionCamera::getViewMat() {
     MtVector3 pos = mCameraPos + mOffsetPos;
@@ -166,6 +163,8 @@ void uMotionCamera::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mShowLineOfSight", &mShowLineOfSight, 0u, 0u);
 }
 
+static auto ddon_emit_0x01b63880 __attribute__((used)) = &uMotionCamera::getCameraList;
+
 f32 uMotionCamera::getFrameMax() {
     if (mpCameraList == nullptr) {
         return 0.0f;
@@ -179,11 +178,65 @@ f32 uMotionCamera::getFrameMax() {
     return pcam->frame_num;
 }
 
-inline uMotionCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uMotionCamera::move() {
+    if (mpParent != nullptr) {
+        if (mpParent->getBeFlag() != 1 && mpParent->getBeFlag() != 2) {
+            mpParent = nullptr;
+        }
+    }
+    if (mpCameraList != nullptr && (mUnitAttr & 16) != 0) {
+        const rCameraList::CAMERA_INFO* pcam = mpCameraList->getCameraInfo(mCut);
+        if (pcam == nullptr) {
+            return;
+        }
+        const u32 frame_max = pcam->frame_num - 1;
+        if (frame_max == 0) {
+            return;
+        }
+        if (0.0f > mFrame) {
+            mFrame = 0.0f;
+        }
+        if (!mRepeat && mFrame > frame_max) {
+            mFrame = static_cast<f32>(frame_max);
+        }
+        if (mPrevCut != mCut) {
+            nMotion::setupParam(&mMot_work_pos, &pcam->mot_pos);
+            nMotion::setupParam(&mMot_work_target, &pcam->mot_target);
+            nMotion::setupParam(&mMot_work_quat, &pcam->mot_quat);
+            nMotion::setupCurveParam(&mMot_work_fov, &pcam->mot_fov);
+            mPrevCut = mCut;
+        }
+        const f32 frame = mFrame <= frame_max ? mFrame : static_cast<f32>(frame_max);
+        mCameraPos = nMotion::calcMotionKey(&mMot_work_pos, frame);
+        mTargetPos = nMotion::calcMotionKey(&mMot_work_target, frame);
+        const MtQuaternion quat = nMotion::calcMotionKey(&mMot_work_quat, frame);
+        const MtMatrix mat(quat);
+        mCameraUp = mat.m[1];
+        mFov = nMotion::calcCurveKey(&mMot_work_fov, frame);
+        mFovType = pcam->fovtype;
+        mFrame += mSpeed * getDeltaTime();
+        if (mFrame >= frame_max) {
+            if (mRepeat) {
+                mFrame = 0.0f;
+                if (mpCameraList != nullptr && !mCutRepeat) {
+                    if (mpCameraList->getCameraInfo(mCut + 1) != nullptr) {
+                        ++mCut;
+                    } else {
+                        mCut = 0;
+                    }
+                }
+            } else {
+                mFrame = static_cast<f32>(frame_max);
+            }
+        }
+    }
+    if (mTrackLink) {
+        mTrackTarget = mTrackPos;
+    }
+    uCamera::move();
+}
 
-uMotionCamera::MyDTI uMotionCamera::DTI("uMotionCamera", &::uCamera::DTI, 416ul, 0u, 0u);
-
-MtObject* uMotionCamera::MyDTI::newInstance() const {
-    return new (16u) uMotionCamera;
+const MtDTI& uMotionCamera::getDTI() const {
+    return uMotionCamera::DTI;
 }
 

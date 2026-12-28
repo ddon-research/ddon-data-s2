@@ -27,6 +27,7 @@ class cMenuSupportMenu;
 namespace nMenu { struct MENU_PARTS; }
 namespace nNet { struct stEntryBoardItemInfo; }
 class uGUIDialogTextBox;
+class uGUIEntryBoardPopRecruit;
 class uGUIEntryBoardRecruit;
 
 // Declarations
@@ -298,6 +299,7 @@ public:
 
 class cMenuEntryBoardItem : public cMenuBase
 {
+    friend class uGUIEntryBoardPopRecruit;
     friend class uGUIEntryBoardRecruit;
 public:
     enum TYPE
@@ -1220,6 +1222,75 @@ inline cMenuStartEntryBoardItem::cMenuStartEntryBoardItem() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline s32 cMenuEntryBoardItem::getJobLimitLvMax() {
+    return mJobLvMax;
+}
+
+inline s32 cMenuEntryBoardItem::getJobLimitLvMin() {
+    return mJobLvMin;
+}
+
+inline void cMenuEntryBoardItem::setRecruitNo(s32 n) {
+    mRecruitNo = n;
+}
+
+inline const MtVector3& cMenuEntryBoardItemList::getRecruitPos() {
+    return mRecruitPos;
+}
+
+inline const MtVector3& cMenuEntryBoardItemList::getSearchPos() {
+    // unproven
+    return mSearchPos;
+}
+
+inline void cMenuEntryBoardRecruit::activeCheck() {
+    if (mStartIndex != -1) {
+        if (!getGUI()->isGUIMove()) {
+            getGUI()->setGUIMove(true);
+        }
+    } else {
+        if (getGUI()->isGUIMove()) {
+            getGUI()->setGUIMove(false);
+        }
+    }
+}
+
+inline void cMenuEntryBoardRecruit::setJobBit(u32 no, u32 jobBit) {
+    u32 count = 0;
+    for (u32 i = 0; i < mRecruitData.length(); i++) {
+        if (mRecruitData[i]->m_usID == no) {
+            EntryRecruitJobVec& recruitJob = mRecruitData[i]->m_EnableJobList;
+            for (u32 j = 1; j <= 10; j++) {
+                if ((jobBit & (1u << j)) != 0) {
+                    if (count < recruitJob.length()) {
+                        if (recruitJob[count] != nullptr) {
+                            recruitJob[count]->m_ucjob = j;
+                        }
+                        count++;
+                    }
+                }
+            }
+            for (u32 j = count; j < recruitJob.length(); j++) {
+                if (recruitJob[j] != nullptr) {
+                    recruitJob[j]->m_ucjob = 0;
+                }
+            }
+            break;
+        }
+    }
+}
+
+inline void cMenuJoinEntryBoardItem::initJoinEntryBoardItem(u64 boardId, u32 itemId, bool isPassword) {
+    initMenu();
+    mMenuRno[JOIN_ENTRY_BOARD_ITEM_RNO_BASE] = RNO_DLG_FLOW;
+    mBoardId = boardId;
+    mBoardItemId = itemId;
+    mIsPassword = isPassword;
+    mPassword = "";
+    mpDlTextBox = nullptr;
+    setupDialogFlow(7);
+}
 
 inline void* cMenuContentsExecutor::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuContentsExecutor::DTI)->memAlloc(sz, align, ::cMenuContentsExecutor::DTI.::MtDTI::getID());

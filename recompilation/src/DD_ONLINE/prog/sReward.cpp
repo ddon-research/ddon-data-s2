@@ -24,12 +24,53 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sReward::getDTI() const {
-    return sReward::DTI;
+inline sReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sReward::MyDTI sReward::DTI("sReward", &::cSystem::DTI, 200ul, 0u, 0u);
+
+sReward* sReward::mpInstance;
+
+inline sReward::cAvailableReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sReward::cAvailableReward::MyDTI sReward::cAvailableReward::DTI("sReward::cAvailableReward", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline sReward::cReleaseReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sReward::cReleaseReward::MyDTI sReward::cReleaseReward::DTI("sReward::cReleaseReward", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline sReward::cReleaseRewardEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sReward::cReleaseRewardEdit::MyDTI sReward::cReleaseRewardEdit::DTI("sReward::cReleaseRewardEdit", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* sReward::MyDTI::newInstance() const {
+    return new (16u) sReward;
 }
 
 void* sReward::operator new(size_t sz, u32 align) {
     return sReward::getAllocator()->memAlloc(sz, align, sReward::DTI.getID());
+}
+
+MtObject* sReward::cAvailableReward::MyDTI::newInstance() const {
+    return new (16u) sReward::cAvailableReward;
+}
+
+MtObject* sReward::cReleaseReward::MyDTI::newInstance() const {
+    return new (16u) sReward::cReleaseReward;
+}
+
+MtObject* sReward::cReleaseRewardEdit::MyDTI::newInstance() const {
+    return new (16u) sReward::cReleaseRewardEdit;
+}
+
+sReward::sReward() {
+    setThreadSafe(true);
+    mAvailableReward.setAutoDelete(true);
+    mReleaseEmote.setAutoDelete(true);
+    mReleaseTalk.setAutoDelete(true);
+    mReleaseEdit.setAutoDelete(true);
+    mReleaseAbility.setAutoDelete(true);
+    reset();
+    mpInstance = this;
 }
 
 sReward::~sReward() {
@@ -266,6 +307,78 @@ void sReward::move() {
     }
 }
 
+void sReward::moveReceiveReward() {
+    switch (mStatusReceiveReward) {
+    case STATUS_REQUEST:
+    case STATUS_REQUEST_UPDATE: {
+        MtTypedArray<CDataPartnerPawnReward> rewardList;
+        rewardList.setAutoDelete(true);
+        CDataPartnerPawnReward* pParam = new (16u) CDataPartnerPawnReward;
+        if (pParam != nullptr) {
+            pParam->m_ucType = mAvailableReward[0]->mRewardType;
+            pParam->m_Value.m_unParamTypeId = mAvailableReward[0]->mParamTypeId;
+            pParam->m_Value.m_unUID = mAvailableReward[0]->mUid;
+            rewardList.add(pParam);
+            if (mStatusReceiveReward == STATUS_REQUEST_UPDATE) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnLikabilityReward(rewardList, mAvailableReward[0]->mUid);
+            } else {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnLikabilityReward(rewardList, 0);
+            }
+            mStatusReceiveReward = STATUS_BUSY;
+        }
+        break;
+    }
+    case STATUS_BUSY:
+        switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_PAWN_LIKABILITY_REWARD_GET)) {
+        case sNetworkExt::NET_STAT_SUCCESS:
+            mStatusReceiveReward = STATUS_SUCCESS;
+            if (mAvailableReward.length() > 0) {
+                switch (mAvailableReward[0]->mRewardType) {
+                case 1: {
+                    cReleaseRewardEdit* pParam = new (16u) cReleaseRewardEdit;
+                    if (pParam != nullptr) {
+                        pParam->mRewardNo = mAvailableReward[0]->mUid;
+                        pParam->mRewardType = mAvailableReward[0]->mParamTypeId;
+                        mReleaseEdit.add(pParam);
+                    }
+                    break;
+                }
+                case 2: {
+                    cReleaseReward* pParam = new (16u) cReleaseReward;
+                    if (pParam != nullptr) {
+                        pParam->mRewardNo = mAvailableReward[0]->mUid;
+                        mReleaseTalk.add(pParam);
+                    }
+                    break;
+                }
+                case 3: {
+                    cReleaseReward* pParam = new (16u) cReleaseReward;
+                    if (pParam != nullptr) {
+                        pParam->mRewardNo = mAvailableReward[0]->mUid;
+                        mReleaseEmote.add(pParam);
+                    }
+                    break;
+                }
+                case 4: {
+                    cReleaseReward* pParam = new (16u) cReleaseReward;
+                    if (pParam != nullptr) {
+                        pParam->mRewardNo = mAvailableReward[0]->mUid;
+                        mReleaseAbility.add(pParam);
+                    }
+                    break;
+                }
+                }
+                mAvailableReward.erase(0);
+            }
+            break;
+        case sNetworkExt::NET_STAT_ERROR:
+            mStatusReceiveReward = STATUS_ERROR;
+            break;
+        }
+        break;
+    }
+}
+
 bool sReward::isAvailableReward() {
     return mAvailableReward.mLength != 0;
 }
@@ -413,29 +526,6 @@ u32 sReward::getTalkReleaseLv() {
     return lv;
 }
 
-void sReward::setAvailableReward(const MtTypedArray<CDataPartnerPawnReward>& list) {
-    resetAvailableReward();
-    for (u32 i = 0; i < list.length(); i++) {
-        cAvailableReward* pParam = new (16) cAvailableReward;
-        if (pParam != nullptr) {
-            pParam->mRewardType = list[i]->m_ucType;
-            pParam->mParamTypeId = list[i]->m_Value.m_unParamTypeId;
-            pParam->mUid = list[i]->m_Value.m_unUID;
-            mAvailableReward.add(pParam);
-        }
-    }
-}
-
-__attribute__((weak)) void sReward::setReleaseReward(const MtTypedArray<CDataPartnerPawnReward>& list) {
-    DDON_STUB("sReward::setReleaseReward")
-    /* stub */
-}
-
-__attribute__((weak)) void sReward::moveReceiveReward() {
-    DDON_STUB("sReward::moveReceiveReward")
-    /* stub */
-}
-
 void sReward::resetReleaseReward() {
     if (mReleaseEmote.mLength != 0) {
         u32 v0_0 = mReleaseEmote.mLength;
@@ -539,18 +629,60 @@ void sReward::resetReleaseReward() {
     mReleaseAbility.mLength = 0;
 }
 
-inline sReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sReward::MyDTI sReward::DTI("sReward", &::cSystem::DTI, 200ul, 0u, 0u);
-
-sReward* sReward::mpInstance;
-
-MtObject* sReward::MyDTI::newInstance() const {
-    return new (16u) sReward;
+void sReward::setAvailableReward(const MtTypedArray<CDataPartnerPawnReward>& list) {
+    resetAvailableReward();
+    for (u32 i = 0; i < list.length(); i++) {
+        cAvailableReward* pParam = new (16) cAvailableReward;
+        if (pParam != nullptr) {
+            pParam->mRewardType = list[i]->m_ucType;
+            pParam->mParamTypeId = list[i]->m_Value.m_unParamTypeId;
+            pParam->mUid = list[i]->m_Value.m_unUID;
+            mAvailableReward.add(pParam);
+        }
+    }
 }
 
-const MtDTI& sReward::cAvailableReward::getDTI() const {
-    return sReward::cAvailableReward::DTI;
+void sReward::setReleaseReward(const MtTypedArray<CDataPartnerPawnReward>& list) {
+    resetReleaseReward();
+    for (u32 i = 0; i < list.length(); i++) {
+        switch (list[i]->m_ucType) {
+        case 1: {
+            cReleaseRewardEdit* pParam = new (16u) cReleaseRewardEdit();
+            if (pParam != nullptr) {
+                pParam->mRewardType = list[i]->m_Value.m_unParamTypeId;
+                pParam->mRewardNo = list[i]->m_Value.m_unUID;
+                mReleaseEdit.add(pParam);
+            }
+            break;
+        }
+        case 2: {
+            cReleaseReward* pParam = new (16u) cReleaseReward();
+            if (pParam != nullptr) {
+                pParam->mRewardNo = list[i]->m_Value.m_unUID;
+                mReleaseTalk.add(pParam);
+            }
+            break;
+        }
+        case 3: {
+            cReleaseReward* pParam = new (16u) cReleaseReward();
+            if (pParam != nullptr) {
+                pParam->mRewardNo = list[i]->m_Value.m_unUID;
+                mReleaseEmote.add(pParam);
+            }
+            break;
+        }
+        case 4: {
+            cReleaseReward* pParam = new (16u) cReleaseReward();
+            if (pParam != nullptr) {
+                pParam->mRewardNo = list[i]->m_Value.m_unUID;
+                mReleaseAbility.add(pParam);
+            }
+            break;
+        }
+        default:
+            break;
+        }
+    }
 }
 
 sReward::cAvailableReward::~cAvailableReward() {
@@ -562,35 +694,11 @@ void sReward::cAvailableReward::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mUid", &mUid, 0u, 0u);
 }
 
-inline sReward::cAvailableReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sReward::cAvailableReward::MyDTI sReward::cAvailableReward::DTI("sReward::cAvailableReward", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* sReward::cAvailableReward::MyDTI::newInstance() const {
-    return new (16u) sReward::cAvailableReward;
-}
-
-const MtDTI& sReward::cReleaseReward::getDTI() const {
-    return sReward::cReleaseReward::DTI;
-}
-
 sReward::cReleaseReward::~cReleaseReward() {
 }
 
 void sReward::cReleaseReward::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mRewardNo", &mRewardNo, 0u, 0u);
-}
-
-inline sReward::cReleaseReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sReward::cReleaseReward::MyDTI sReward::cReleaseReward::DTI("sReward::cReleaseReward", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* sReward::cReleaseReward::MyDTI::newInstance() const {
-    return new (16u) sReward::cReleaseReward;
-}
-
-const MtDTI& sReward::cReleaseRewardEdit::getDTI() const {
-    return sReward::cReleaseRewardEdit::DTI;
 }
 
 sReward::cReleaseRewardEdit::~cReleaseRewardEdit() {
@@ -601,17 +709,25 @@ void sReward::cReleaseRewardEdit::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mRewardNo", &mRewardNo, 0u, 0u);
 }
 
-inline sReward::cReleaseRewardEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sReward::cReleaseRewardEdit::MyDTI sReward::cReleaseRewardEdit::DTI("sReward::cReleaseRewardEdit", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* sReward::cReleaseRewardEdit::MyDTI::newInstance() const {
-    return new (16u) sReward::cReleaseRewardEdit;
+const MtDTI& sReward::getDTI() const {
+    return sReward::DTI;
 }
 
-template MtTypedArray<sReward::cAvailableReward>::~MtTypedArray();
+const MtDTI& sReward::cAvailableReward::getDTI() const {
+    return sReward::cAvailableReward::DTI;
+}
+
+const MtDTI& sReward::cReleaseReward::getDTI() const {
+    return sReward::cReleaseReward::DTI;
+}
+
+const MtDTI& sReward::cReleaseRewardEdit::getDTI() const {
+    return sReward::cReleaseRewardEdit::DTI;
+}
 
 template MtTypedArray<sReward::cReleaseReward>::~MtTypedArray();
 
 template MtTypedArray<sReward::cReleaseRewardEdit>::~MtTypedArray();
+
+template MtTypedArray<sReward::cAvailableReward>::~MtTypedArray();
 

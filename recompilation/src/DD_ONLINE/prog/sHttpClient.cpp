@@ -26,8 +26,51 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGameHttpClient::getDTI() const {
-    return cGameHttpClient::DTI;
+sHttpClient* sHttpClient::mpInstance;
+
+MtObject* sHttpClient::MyDTI::newInstance() const {
+    return new (16u) sHttpClient;
+}
+
+void* sHttpClient::operator new(size_t sz, u32 align) {
+    return sHttpClient::getAllocator()->memAlloc(sz, align, sHttpClient::DTI.getID());
+}
+
+MtObject* cGameHttpClient::MyDTI::newInstance() const {
+    return new (16u) cGameHttpClient;
+}
+
+MtObject* cGameHttpClient::cServerEnvironmentInfo::MyDTI::newInstance() const {
+    return new (16u) cGameHttpClient::cServerEnvironmentInfo;
+}
+
+MtObject* cGameHttpClient::cLoginBackDoorInfo::MyDTI::newInstance() const {
+    return new (16u) cLoginBackDoorInfo;
+}
+
+void cGameHttpClient::init() {
+    mUrn = "http://localhost";
+    mStsAppliesToUri = "";
+    mPort = 0;
+    mUrl = "/";
+    mVerb = 0;
+    mpAddHeader = nullptr;
+    mRequestData = "";
+    mIsUseToken = false;
+    mIsSaveToken = false;
+    mUserIndex = 0;
+    mStatusCode = 0;
+    mContentLength = 0;
+    mReqElapsedTime = 0.0f;
+    mReqStartTime = 0;
+    mUserAgent.format("DDO-Main HttpClient/%s", sMain::getBuildVersion());
+    mpCurrent = static_cast<MT_CTSTR>(mStream.getBuffer());
+    mRno = 8;
+    mAddHeader = "";
+    mListener.setOwner(this);
+    mpOutputSize = nullptr;
+    mpOutputPtr = nullptr;
+    pAnalyzeFunc = nullptr;
 }
 
 cGameHttpClient::~cGameHttpClient() {
@@ -40,8 +83,8 @@ MtUI* cGameHttpClient::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGameHttpClient::init() {
-    DDON_STUB("cGameHttpClient::init")
+__attribute__((weak)) void cGameHttpClient::openingServerFlow() {
+    DDON_STUB("cGameHttpClient::openingServerFlow")
     /* stub */
 }
 
@@ -49,64 +92,42 @@ void cGameHttpClient::abort() {
     mRno = 5;
 }
 
-__attribute__((weak)) void cGameHttpClient::sendReq() {
-    DDON_STUB("cGameHttpClient::sendReq")
-    /* stub */
-}
-
-void cGameHttpClient::separateURI(MT_CTSTR uri, MtString& urn, MtString& url) {
-    MT_STR ptr = const_cast<MT_STR>(MtString::strstr(uri, "//"));
-    if (ptr == nullptr) {
-        return;
-    }
-    ptr += 2;
-    ptr = const_cast<MT_STR>(MtString::strstr(ptr, "/"));
-    if (ptr == nullptr) {
-        return;
-    }
-    *ptr = '\0';
-    urn = uri;
-    *ptr = '/';
-    url = ptr;
-}
-
-__attribute__((weak)) void cGameHttpClient::openingServerFlow() {
-    DDON_STUB("cGameHttpClient::openingServerFlow")
-    /* stub */
-}
-
-__attribute__((weak)) void cGameHttpClient::setDownloadPic(MT_CTSTR addr, void* * ptr, u32* size) {
-    DDON_STUB("cGameHttpClient::setDownloadPic")
-    /* stub */
-}
-
-s32 cGameHttpClient::analyzeDownloadPic() {
-    if (mStream.MtMemoryStream::getPosition() <= 1u) {
-        if (mHandle <= 8u) {
-            sHttpClient::getInstance()->mClientList[mHandle].mErrorCode = 268435506;
-        }
-        return 4;
+void cGameHttpClient::sendReq() {
+    if (mPort != 0) {
+        mServerUrn.format("%s:%hd", static_cast<MT_CTSTR>(mUrn), mPort);
     } else {
-        *mpOutputSize = mStream.mLength;
-        void* t0 = MtMemoryAllocator::getAllocator(cResource::DTI)->memAlloc(mStream.mLength, 16u);
-        *mpOutputPtr = t0;
-        if ((*mpOutputPtr) != nullptr) {
-            memcpy(*mpOutputPtr, static_cast<const void*>(mStream.mBuffer), mStream.mLength);
-        }
-        return 2;
+        mServerUrn.format("%s", static_cast<MT_CTSTR>(mUrn));
+    }
+    setAllowInsecure(false);
+    setRedirectPolicy();
+    setUserAgent(mUserAgent);
+    setTimeout(30000);
+    s32 ret = sendRequest(&mListener, mServerUrn.ptr(), mUrl.ptr(), mVerb, mpAddHeader, mRequestData.ptr(), mRequestData.length());
+    if (ret < 0) {
+        mListener.getOwner()->setErrorCode(ret == -1 ? 268435508 : ret);
+    } else {
+        mRequestResult = "Succeed";
+        mReqStartTime = MtNetTime::getInstance()->getTotalTime();
+        mReqElapsedTime = 0.0f;
     }
 }
 
-MtObject* cGameHttpClient::MyDTI::newInstance() const {
-    return new (16u) cGameHttpClient;
-}
-
-const MtDTI& cGameHttpClient::cLoginBackDoorInfo::getDTI() const {
-    return cGameHttpClient::cLoginBackDoorInfo::DTI;
-}
-
-MtObject* cGameHttpClient::cLoginBackDoorInfo::MyDTI::newInstance() const {
-    return new (16u) cLoginBackDoorInfo;
+void cGameHttpClient::MyListener::onErrorEncounterd(s32 error) {
+    s32 code = 0x10000034;
+    switch (error) {
+    case -1:
+        break;
+    case 0:
+        return;
+    default:
+        if (error < 0) {
+            code = error;
+        } else {
+            code = error | 0x10000000;
+        }
+        break;
+    }
+    getOwner()->setErrorCode(code);
 }
 
 void cGameHttpClient::MyListener::onReceiveHeader(const cHttpClient::ResponseHeader* pHeader) {
@@ -129,35 +150,56 @@ void cGameHttpClient::MyListener::onReceiveData(void* pData, s32 cData) {
     }
 }
 
-void cGameHttpClient::MyListener::onErrorEncounterd(s32 error) {
-    // Approximate from the ELF
-    if (error != -1) {
-        if (error != 0) {
-            if (getOwner()->mHandle <= 8u) {
-                sHttpClient::getInstance()->mClientList[getOwner()->mHandle].mErrorCode = static_cast<s32>((error <= -1) ? static_cast<unsigned int>(error) : static_cast<unsigned int>(error | 268435456));
-            }
-        }
-    } else {
-        if (getOwner()->mHandle <= 8u) {
-            sHttpClient::getInstance()->mClientList[getOwner()->mHandle].mErrorCode = 268435508;
-        }
+void cGameHttpClient::separateURI(MT_CTSTR uri, MtString& urn, MtString& url) {
+    MT_STR ptr = const_cast<MT_STR>(MtString::strstr(uri, "//"));
+    if (ptr == nullptr) {
+        return;
+    }
+    ptr += 2;
+    ptr = const_cast<MT_STR>(MtString::strstr(ptr, "/"));
+    if (ptr == nullptr) {
+        return;
+    }
+    *ptr = '\0';
+    urn = uri;
+    *ptr = '/';
+    url = ptr;
+}
+
+void cGameHttpClient::setDownloadPic(MT_CTSTR addr, void* * ptr, u32* size) {
+    mStsAppliesToUri = "";
+    mPort = 0;
+    mUrn = "";
+    mUrl = "";
+    if (addr != nullptr) {
+        separateURI(addr, mUrn, mUrl);
+        mVerb = 0;
+        mpAddHeader = nullptr;
+        mRequestData = "";
+        mIsUseToken = false;
+        mIsSaveToken = false;
+        mUserIndex = 0;
+        mpOutputPtr = ptr;
+        mpOutputSize = size;
+        pAnalyzeFunc = &cGameHttpClient::analyzeDownloadPic;
     }
 }
 
-const MtDTI& cGameHttpClient::cServerEnvironmentInfo::getDTI() const {
-    return cGameHttpClient::cServerEnvironmentInfo::DTI;
-}
-
-MtObject* cGameHttpClient::cServerEnvironmentInfo::MyDTI::newInstance() const {
-    return new (16u) cGameHttpClient::cServerEnvironmentInfo;
-}
-
-const MtDTI& sHttpClient::getDTI() const {
-    return sHttpClient::DTI;
-}
-
-void* sHttpClient::operator new(size_t sz, u32 align) {
-    return sHttpClient::getAllocator()->memAlloc(sz, align, sHttpClient::DTI.getID());
+s32 cGameHttpClient::analyzeDownloadPic() {
+    if (mStream.MtMemoryStream::getPosition() <= 1u) {
+        if (mHandle <= 8u) {
+            sHttpClient::getInstance()->mClientList[mHandle].mErrorCode = 268435506;
+        }
+        return 4;
+    } else {
+        *mpOutputSize = mStream.mLength;
+        void* t0 = MtMemoryAllocator::getAllocator(cResource::DTI)->memAlloc(mStream.mLength, 16u);
+        *mpOutputPtr = t0;
+        if ((*mpOutputPtr) != nullptr) {
+            memcpy(*mpOutputPtr, static_cast<const void*>(mStream.mBuffer), mStream.mLength);
+        }
+        return 2;
+    }
 }
 
 sHttpClient::sHttpClient() {
@@ -201,20 +243,44 @@ u32 sHttpClient::getConnectServerNo() {
     return 1;
 }
 
-__attribute__((weak)) u32 sHttpClient::reqDownloadPic(MT_CTSTR addr, void* * ptr, u32* size) {
-    DDON_STUB("sHttpClient::reqDownloadPic")
-    return {};
+u32 sHttpClient::createClient() {
+    lock();
+    for (u32 i = 1; i < 9; i++) {
+        if (getClient(i) == nullptr) {
+            if (mClientList[i].createClient(i)) {
+                unlock();
+                return i;
+            }
+        }
+    }
+    unlock();
+    return 0;
 }
 
-__attribute__((weak)) u32 sHttpClient::createClient() {
-    DDON_STUB("sHttpClient::createClient")
-    return {};
+u32 sHttpClient::reqDownloadPic(MT_CTSTR addr, void* * ptr, u32* size) {
+    u32 handle = createClient();
+    if (handle - 1 < 8) {
+        if (getClient(handle)) {
+            getClient(handle)->reqDownloadPic(addr, ptr, size);
+        }
+    }
+    return handle;
 }
 
-sHttpClient* sHttpClient::mpInstance;
+const MtDTI& cGameHttpClient::getDTI() const {
+    return cGameHttpClient::DTI;
+}
 
-MtObject* sHttpClient::MyDTI::newInstance() const {
-    return new (16u) sHttpClient;
+const MtDTI& sHttpClient::getDTI() const {
+    return sHttpClient::DTI;
+}
+
+const MtDTI& cGameHttpClient::cLoginBackDoorInfo::getDTI() const {
+    return cGameHttpClient::cLoginBackDoorInfo::DTI;
+}
+
+const MtDTI& cGameHttpClient::cServerEnvironmentInfo::getDTI() const {
+    return cGameHttpClient::cServerEnvironmentInfo::DTI;
 }
 
 inline sHttpClient::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

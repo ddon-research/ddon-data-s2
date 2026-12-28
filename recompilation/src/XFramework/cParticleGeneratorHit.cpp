@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cParticleGeneratorHit::getDTI() const {
-    return cParticleGeneratorHit::DTI;
+inline cParticleGeneratorHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorHit::MyDTI cParticleGeneratorHit::DTI("cParticleGeneratorHit", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorHit::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorHit;
 }
 
 void* cParticleGeneratorHit::operator new(size_t sz, u32 align) {
@@ -122,11 +126,7 @@ bool cParticleGeneratorHit::moveParticleLoop() {
     return true;
 }
 
-inline cParticleGeneratorHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorHit::MyDTI cParticleGeneratorHit::DTI("cParticleGeneratorHit", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorHit::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorHit;
+const MtDTI& cParticleGeneratorHit::getDTI() const {
+    return cParticleGeneratorHit::DTI;
 }
 

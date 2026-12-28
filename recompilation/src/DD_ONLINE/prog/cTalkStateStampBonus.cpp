@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateStampBonus::getDTI() const {
-    return cTalkStateStampBonus::DTI;
+inline cTalkStateStampBonus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateStampBonus::MyDTI cTalkStateStampBonus::DTI("cTalkStateStampBonus", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateStampBonus::MyDTI::newInstance() const {
+    return new (16u) cTalkStateStampBonus;
 }
 
 void* cTalkStateStampBonus::operator new(size_t sz, u32 align) {
@@ -234,11 +238,7 @@ cTalkStateStampBonus::~cTalkStateStampBonus() {
 void cTalkStateStampBonus::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateStampBonus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateStampBonus::MyDTI cTalkStateStampBonus::DTI("cTalkStateStampBonus", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateStampBonus::MyDTI::newInstance() const {
-    return new (16u) cTalkStateStampBonus;
+const MtDTI& cTalkStateStampBonus::getDTI() const {
+    return cTalkStateStampBonus::DTI;
 }
 

@@ -16,12 +16,36 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sSyncPoint::getDTI() const {
-    return sSyncPoint::DTI;
+inline sSyncPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSyncPoint::MyDTI sSyncPoint::DTI("sSyncPoint", &::cSystem::DTI, 168ul, 0u, 0u);
+
+u32 sSyncPoint::MAX_CALLBACK_POOL;
+
+sSyncPoint* sSyncPoint::mpInstance;
+
+inline sSyncPoint::syncPointElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sSyncPoint::syncPointElement::MyDTI sSyncPoint::syncPointElement::DTI("sSyncPoint::syncPointElement", &::MtObject::DTI, 24ul, 0u, 0u);
+
+MtObject* sSyncPoint::MyDTI::newInstance() const {
+    return new (16u) sSyncPoint;
 }
 
 void* sSyncPoint::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sSyncPoint::DTI)->memAlloc(sz, align, sSyncPoint::DTI.mID);
+}
+
+MtObject* sSyncPoint::syncPointElement::MyDTI::newInstance() const {
+    return new (16u) sSyncPoint::syncPointElement;
+}
+
+sSyncPoint::syncPointElement::~syncPointElement() {
+}
+
+void sSyncPoint::syncPointElement::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mCallbackWPtr", &mCallbackWPtr, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCallbackRPtr", &mCallbackRPtr, 0u, 0u);
 }
 
 sSyncPoint::sSyncPoint() {
@@ -31,16 +55,6 @@ sSyncPoint::sSyncPoint() {
 sSyncPoint::~sSyncPoint() {
     callbackInfo* t1 = mCallbackInfo[0].mpCallbackPool;
     MtMemoryAllocator::getAllocator(sSyncPoint::DTI)->memFree(t1);
-}
-
-MtUI* sSyncPoint::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
-}
-
-void sSyncPoint::createProperty(MtPropertyList& s) {
-    this->cSystem::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "Pool size", &sSyncPoint::MAX_CALLBACK_POOL, 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCallbackInfo", static_cast<MtObject*>(&mCallbackInfo[0]), 35u, 6u);
 }
 
 bool sSyncPoint::init(u32 sizeBuffer) {
@@ -76,36 +90,22 @@ void sSyncPoint::updateStatus(nSyncPoint::eSyncPoint sp) {
     flushBuffer(sp);
 }
 
-inline sSyncPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtUI* sSyncPoint::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
+}
 
-sSyncPoint::MyDTI sSyncPoint::DTI("sSyncPoint", &::cSystem::DTI, 168ul, 0u, 0u);
+void sSyncPoint::createProperty(MtPropertyList& s) {
+    this->cSystem::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "Pool size", &sSyncPoint::MAX_CALLBACK_POOL, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCallbackInfo", static_cast<MtObject*>(&mCallbackInfo[0]), 35u, 6u);
+}
 
-u32 sSyncPoint::MAX_CALLBACK_POOL;
-
-sSyncPoint* sSyncPoint::mpInstance;
-
-MtObject* sSyncPoint::MyDTI::newInstance() const {
-    return new (16u) sSyncPoint;
+const MtDTI& sSyncPoint::getDTI() const {
+    return sSyncPoint::DTI;
 }
 
 const MtDTI& sSyncPoint::syncPointElement::getDTI() const {
     return sSyncPoint::syncPointElement::DTI;
-}
-
-sSyncPoint::syncPointElement::~syncPointElement() {
-}
-
-void sSyncPoint::syncPointElement::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mCallbackWPtr", &mCallbackWPtr, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCallbackRPtr", &mCallbackRPtr, 0u, 0u);
-}
-
-inline sSyncPoint::syncPointElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sSyncPoint::syncPointElement::MyDTI sSyncPoint::syncPointElement::DTI("sSyncPoint::syncPointElement", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* sSyncPoint::syncPointElement::MyDTI::newInstance() const {
-    return new (16u) sSyncPoint::syncPointElement;
 }
 
 inline void sSyncPoint::flushBuffer(nSyncPoint::eSyncPoint sp) {

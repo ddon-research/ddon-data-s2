@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cArea::getDTI() const {
-    return cArea::DTI;
+inline cArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cArea::MyDTI cArea::DTI("cArea", &::MtObject::DTI, 48ul, 0u, 1u);
+
+MtObject* cArea::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cArea::cArea() {
@@ -36,6 +40,19 @@ cArea::~cArea() {
         mpShaderArchive->release();
         mpShaderArchive = nullptr;
     }
+}
+
+void cArea::final() {
+    if (mpShaderArchive == nullptr) {
+        return;
+    }
+    mpShaderArchive->release();
+    mpShaderArchive = nullptr;
+}
+
+__attribute__((weak)) MT_CTSTR cArea::getShaderSegment() {
+    DDON_STUB("cArea::getShaderSegment")
+    return {};
 }
 
 bool cArea::load() {
@@ -57,25 +74,8 @@ bool cArea::load() {
     return false;
 }
 
-void cArea::final() {
-    if (mpShaderArchive == nullptr) {
-        return;
-    }
-    mpShaderArchive->release();
-    mpShaderArchive = nullptr;
-}
-
-const MtDTI& cArea::getParentType() {
-    return cArea::DTI;
-}
-
-MT_CTSTR cArea::getName() {
-    return getDTI().getName();
-}
-
-__attribute__((weak)) MT_CTSTR cArea::getShaderSegment() {
-    DDON_STUB("cArea::getShaderSegment")
-    return {};
+MtUI* cArea::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 void cArea::createProperty(MtPropertyList& s) {
@@ -85,15 +85,15 @@ void cArea::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpShaderArchive", "resource", static_cast<void*>(&mpShaderArchive), 2u, 0u);
 }
 
-MtUI* cArea::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+const MtDTI& cArea::getDTI() const {
+    return cArea::DTI;
 }
 
-inline cArea::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cArea::getParentType() {
+    return cArea::DTI;
+}
 
-cArea::MyDTI cArea::DTI("cArea", &::MtObject::DTI, 48ul, 0u, 1u);
-
-MtObject* cArea::MyDTI::newInstance() const {
-    return nullptr;
+MT_CTSTR cArea::getName() {
+    return getDTI().getName();
 }
 

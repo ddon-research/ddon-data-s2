@@ -36,12 +36,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPhotoUpload::getDTI() const {
-    return uGUIPhotoUpload::DTI;
+inline uGUIPhotoUpload::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPhotoUpload::MyDTI uGUIPhotoUpload::DTI("uGUIPhotoUpload", &::uGUIBase::DTI, 5728ul, 0u, 0u);
+
+inline uGUIPhotoUpload::cCate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIPhotoUpload::cCate::MyDTI uGUIPhotoUpload::cCate::DTI("uGUIPhotoUpload::cCate", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* uGUIPhotoUpload::MyDTI::newInstance() const {
+    return new (16u) uGUIPhotoUpload;
 }
 
 void* uGUIPhotoUpload::operator new(size_t sz, u32 align) {
     return uGUIPhotoUpload::getAllocator()->memAlloc(sz, align, uGUIPhotoUpload::DTI.getID());
+}
+
+MtObject* uGUIPhotoUpload::cCate::MyDTI::newInstance() const {
+    return new (16u) uGUIPhotoUpload::cCate(0);
 }
 
 uGUIPhotoUpload::uGUIPhotoUpload() : uGUIBase(0u, false) {
@@ -79,73 +91,46 @@ __attribute__((weak)) void uGUIPhotoUpload::setup() {
     /* stub */
 }
 
-void uGUIPhotoUpload::kill() {
-    this->uGUIBase::kill();
-    if (mpGUISystemMsg != nullptr) {
-        mpGUISystemMsg->kill();
-        mpGUISystemMsg = nullptr;
+u32 uGUIPhotoUpload::evCtrlDecide(cControl::Message* msg) {
+    s32 vPos = 0;
+    s32 hPos = 0;
+    if (mpVCtrl != nullptr) {
+        vPos = mpVCtrl->getCurrentPos();
     }
-    if (mpGUIRes == nullptr) {
-        return;
+    if (mpHCtrl != nullptr) {
+        hPos = mpHCtrl->getCurrentPos();
     }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
-void uGUIPhotoUpload::updatePtr() {
-    if (mpGUISystemMsg == nullptr) {
-        return;
-    }
-    if (mpGUISystemMsg->isEnable()) {
-        return;
-    }
-    mpGUISystemMsg = nullptr;
-}
-
-void uGUIPhotoUpload::updateInit() {
-    adjustCursor();
-    updateWait();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPhotoUpload::updateWait);
-}
-
-__attribute__((weak)) void uGUIPhotoUpload::updateWait() {
-    DDON_STUB("uGUIPhotoUpload::updateWait")
-    /* stub */
-}
-
-void uGUIPhotoUpload::updateExit() {
-    end();
-}
-
-void uGUIPhotoUpload::moveInput() {
-    if (static_cast<unsigned int>(mProc) <= 10) {
-        if (((12u >> (mProc & 31)) & 1u) == 0) {
-            if (((48u >> (mProc & 31)) & 1u) == 0) {
-                if (((1536u >> (mProc & 31)) & 1u) != 0) {
-                    if (mpButtonCtrl != nullptr) {
-                        mpButtonCtrl->execute();
-                    }
-                }
-            } else {
-                mReference.mPulldown.execute();
-                mReference.mComment.execute();
+    if (mProc == PR_EDIT) {
+        if (vPos == 2 && hPos == 1) {
+            if (msg != nullptr) {
+                msg->changeSE = 5;
             }
-        } else {
-            if (mpHCtrl != nullptr) {
-                mpHCtrl->execute();
-            }
-            if (mpVCtrl != nullptr) {
-                mpVCtrl->execute();
-            }
-            mReference.mPulldown.execute();
-            mReference.mComment.execute();
+            setInputEvent(67);
+            return 0;
         }
     }
+    setInputEvent(66);
+    return 0;
 }
 
-__attribute__((weak)) void uGUIPhotoUpload::moveEvent() {
-    DDON_STUB("uGUIPhotoUpload::moveEvent")
-    /* stub */
+u32 uGUIPhotoUpload::evCtrlAdjustCursorH(cControl::Message* msg) {
+    setInputEvent(69u);
+    return 0;
+}
+
+u32 uGUIPhotoUpload::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIPhotoUpload::evCtrlAdjustCursorV(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+__attribute__((weak)) u32 uGUIPhotoUpload::evCtrlMouse(cControl::Message* msg) {
+    DDON_STUB("uGUIPhotoUpload::evCtrlMouse")
+    return {};
 }
 
 void uGUIPhotoUpload::setProc(uGUIPhotoUpload::PR proc) {
@@ -217,172 +202,70 @@ void uGUIPhotoUpload::setProc(uGUIPhotoUpload::PR proc) {
     }
 }
 
-void uGUIPhotoUpload::adjustCursor() {
-    // Approximate from the ELF
-    unsigned int i0_3;
-    s32 v0_8;
-    s32 v0_9;
-    s32 v1_8;
-    s32 v1_9;
-    if (mpVCtrl != nullptr) {
-        if (mpHCtrl != nullptr) {
-            if (mRefrenceUIArray.mLength == 0) {
-                v1_8 = mpVCtrl->getCurrentPos();
-                v1_9 = mpHCtrl->getCurrentPos();
-                if (static_cast<unsigned int>(mProc - 9) > 1) {
-                    if (static_cast<unsigned int>(mProc - 2) <= 3) {
-                        if (v1_8 != 2) {
-                            if (v1_8 == 1) {
-                                mReference.mComment.uGUIBase::cReferenceUITextBox::setFocus(true);
-                            } else {
-                                if (v1_8 == 0) {
-                                    mReference.mPulldown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                                }
-                            }
-                        } else {
-                            if (v1_9 != 0) {
-                                mReference.mBtn01.uGUIBase::cReferenceUIButton::setFocus(true);
-                            } else {
-                                mReference.mBtn00.uGUIBase::cReferenceUIButton::setFocus(true);
-                            }
-                        }
-                    }
-                } else {
-                    mReference.mBtn02.uGUIBase::cReferenceUIButton::setFocus(true);
-                }
-                return;
-            } else {
-                i0_3 = 0;
-                v0_8 = mpVCtrl->getCurrentPos();
-                v0_9 = mpHCtrl->getCurrentPos();
-            }
-        } else {
-            if (mRefrenceUIArray.mLength == 0) {
-                v1_8 = mpVCtrl->getCurrentPos();
-                v1_9 = 0;
-                if (static_cast<unsigned int>(mProc - 9) > 1) {
-                    if (static_cast<unsigned int>(mProc - 2) <= 3) {
-                        if (v1_8 != 2) {
-                            if (v1_8 == 1) {
-                                mReference.mComment.uGUIBase::cReferenceUITextBox::setFocus(true);
-                            } else {
-                                if (v1_8 == 0) {
-                                    mReference.mPulldown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                                }
-                            }
-                        } else {
-                            if (v1_9 != 0) {
-                                mReference.mBtn01.uGUIBase::cReferenceUIButton::setFocus(true);
-                            } else {
-                                mReference.mBtn00.uGUIBase::cReferenceUIButton::setFocus(true);
-                            }
-                        }
-                    }
-                } else {
-                    mReference.mBtn02.uGUIBase::cReferenceUIButton::setFocus(true);
-                }
-                return;
-            } else {
-                i0_3 = 0;
-                v0_8 = mpVCtrl->getCurrentPos();
-                v0_9 = 0;
-            }
-        }
-    } else {
-        if (mpHCtrl != nullptr) {
-            if (mRefrenceUIArray.mLength == 0) {
-                v1_8 = 0;
-                v1_9 = mpHCtrl->getCurrentPos();
-                if (static_cast<unsigned int>(mProc - 9) > 1) {
-                    if (static_cast<unsigned int>(mProc - 2) <= 3) {
-                        if (v1_8 != 2) {
-                            if (v1_8 == 1) {
-                                mReference.mComment.uGUIBase::cReferenceUITextBox::setFocus(true);
-                            } else {
-                                if (v1_8 == 0) {
-                                    mReference.mPulldown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                                }
-                            }
-                        } else {
-                            if (v1_9 != 0) {
-                                mReference.mBtn01.uGUIBase::cReferenceUIButton::setFocus(true);
-                            } else {
-                                mReference.mBtn00.uGUIBase::cReferenceUIButton::setFocus(true);
-                            }
-                        }
-                    }
-                } else {
-                    mReference.mBtn02.uGUIBase::cReferenceUIButton::setFocus(true);
-                }
-                return;
-            } else {
-                i0_3 = 0;
-                v0_8 = 0;
-                v0_9 = mpHCtrl->getCurrentPos();
-            }
-        } else {
-            if (mRefrenceUIArray.mLength == 0) {
-                v1_8 = 0;
-                v1_9 = 0;
-                if (static_cast<unsigned int>(mProc - 9) > 1) {
-                    if (static_cast<unsigned int>(mProc - 2) <= 3) {
-                        if (v1_8 != 2) {
-                            if (v1_8 == 1) {
-                                mReference.mComment.uGUIBase::cReferenceUITextBox::setFocus(true);
-                            } else {
-                                if (v1_8 == 0) {
-                                    mReference.mPulldown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                                }
-                            }
-                        } else {
-                            if (v1_9 != 0) {
-                                mReference.mBtn01.uGUIBase::cReferenceUIButton::setFocus(true);
-                            } else {
-                                mReference.mBtn00.uGUIBase::cReferenceUIButton::setFocus(true);
-                            }
-                        }
-                    }
-                } else {
-                    mReference.mBtn02.uGUIBase::cReferenceUIButton::setFocus(true);
-                }
-                return;
-            } else {
-                i0_3 = 0;
-                v0_8 = 0;
-                v0_9 = 0;
-            }
-        }
+void uGUIPhotoUpload::updateInit() {
+    adjustCursor();
+    updateWait();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPhotoUpload::updateWait);
+}
+
+void uGUIPhotoUpload::kill() {
+    this->uGUIBase::kill();
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->kill();
+        mpGUISystemMsg = nullptr;
     }
-    for (;;) {
-        static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i0_3)])->setFocus(false);
-        if ((i0_3 + 1u) < mRefrenceUIArray.mLength) {
-            i0_3 += 1u;
-        } else {
-            v1_8 = v0_8;
-            v1_9 = v0_9;
-            break;
-        }
+    if (mpGUIRes == nullptr) {
+        return;
     }
-    if (static_cast<unsigned int>(mProc - 9) > 1) {
-        if (static_cast<unsigned int>(mProc - 2) <= 3) {
-            if (v1_8 != 2) {
-                if (v1_8 == 1) {
-                    mReference.mComment.uGUIBase::cReferenceUITextBox::setFocus(true);
-                } else {
-                    if (v1_8 == 0) {
-                        mReference.mPulldown.uGUIBase::cReferenceUIPullDown::setFocus(true);
-                    }
-                }
-            } else {
-                if (v1_9 != 0) {
-                    mReference.mBtn01.uGUIBase::cReferenceUIButton::setFocus(true);
-                } else {
-                    mReference.mBtn00.uGUIBase::cReferenceUIButton::setFocus(true);
-                }
-            }
-        }
-    } else {
-        mReference.mBtn02.uGUIBase::cReferenceUIButton::setFocus(true);
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
+}
+
+void uGUIPhotoUpload::updatePtr() {
+    if (mpGUISystemMsg == nullptr) {
+        return;
+    }
+    if (mpGUISystemMsg->isEnable()) {
+        return;
+    }
+    mpGUISystemMsg = nullptr;
+}
+
+void uGUIPhotoUpload::updateWait() {
+    mReference.mPulldown.update();
+    mReference.mComment.update();
+    switch (mProc) {
+    case PR_CATE_WAIT:
+        updateGetCategoryWait();
+        break;
+    case PR_INIT:
+        setProc(PR_EDIT);
+        break;
+    case PR_EDIT:
+        mReference.mBtn00.update();
+        mReference.mBtn01.update();
+        break;
+    case PR_EDIT_COMMENT:
+        updateInput();
+        break;
+    case PR_EDIT_CATEGORY:
+        updatePulldown();
+        break;
+    case PR_AUTH_ADDR_WAIT:
+        updateGetAuthAddrWait();
+        break;
+    case PR_UPLOAD_PRE_WAIT:
+        updatePreUploadWait();
+        break;
+    case PR_UPLOAD_WAIT:
+        updateSendScreenShotWait();
+        break;
+    case PR_UPLOAD_SUCCES:
+    case PR_UPLOAD_FAILED:
+        mReference.mBtn02.update();
+        break;
+    default:
+        break;
     }
 }
 
@@ -396,6 +279,171 @@ void uGUIPhotoUpload::updateInput() {
             0u);
         mReference.mComment.setMessage(replaceWord.ptr());
         setProc(PR_EDIT);
+    }
+}
+
+void uGUIPhotoUpload::updatePreUploadWait() {
+    if (!sScreenShot::getInstance()->isGetToken()) {
+        u32 ret = sScreenShot::getInstance()->getResult();
+        if (ret == sScreenShot::RESULT_COMPLETE) {
+            setProc(PR_UPLOAD_WAIT);
+        } else {
+            MtString str = sScreenShot::getInstance()->getResultMsg();
+            MT_CHAR out[512];
+            u32 index = 0;
+            for (u32 i = 0; i < str.length(); i++) {
+                s32 length = str.length() - 1;
+                if (static_cast<s32>(i) < length && str.ptr()[i] == '\\' && str.ptr()[i + 1] == 'n') {
+                    out[index++] = '\n';
+                    i++;
+                } else {
+                    out[index++] = str.ptr()[i];
+                }
+            }
+            out[index] = '\0';
+            if (strcmp(out, "error") != 0) {
+                setObjectMessage(mMain.msg_pop01_m_txt01, out, 0, false);
+            } else {
+                setObjectMessage(mMain.msg_pop01_m_txt01, getGMDMsg(6, 0), 0, false);
+            }
+            setProc(PR_UPLOAD_FAILED);
+        }
+    }
+}
+
+void uGUIPhotoUpload::updateSendScreenShotWait() {
+    mTimer -= sMain::getInstance()->getDeltaTime() / sMain::getInstance()->getFps();
+    if (mTimer > 0.0f) {
+        return;
+    }
+    if (!sScreenShot::getInstance()->isUpload()) {
+        u32 ret = sScreenShot::getInstance()->getResult();
+        if (ret == sScreenShot::RESULT_COMPLETE) {
+            setProc(PR_UPLOAD_SUCCES);
+        } else {
+            MtString str = sScreenShot::getInstance()->getResultMsg();
+            MT_CHAR out[512];
+            u32 index = 0;
+            for (u32 i = 0; i < str.length(); i++) {
+                s32 length = str.length() - 1;
+                if (static_cast<s32>(i) < length && str.ptr()[i] == '\\' && str.ptr()[i + 1] == 'n') {
+                    out[index++] = '\n';
+                    i++;
+                } else {
+                    out[index++] = str.ptr()[i];
+                }
+            }
+            out[index] = '\0';
+            if (strcmp(out, "error") != 0) {
+                setObjectMessage(mMain.msg_pop01_m_txt01, out, 0, false);
+            } else {
+                setObjectMessage(mMain.msg_pop01_m_txt01, getGMDMsg(6, 0), 0, false);
+            }
+            setProc(PR_UPLOAD_FAILED);
+        }
+    }
+}
+
+void uGUIPhotoUpload::updateExit() {
+    end();
+}
+
+void uGUIPhotoUpload::moveInput() {
+    if (static_cast<unsigned int>(mProc) <= 10) {
+        if (((12u >> (mProc & 31)) & 1u) == 0) {
+            if (((48u >> (mProc & 31)) & 1u) == 0) {
+                if (((1536u >> (mProc & 31)) & 1u) != 0) {
+                    if (mpButtonCtrl != nullptr) {
+                        mpButtonCtrl->execute();
+                    }
+                }
+            } else {
+                mReference.mPulldown.execute();
+                mReference.mComment.execute();
+            }
+        } else {
+            if (mpHCtrl != nullptr) {
+                mpHCtrl->execute();
+            }
+            if (mpVCtrl != nullptr) {
+                mpVCtrl->execute();
+            }
+            mReference.mPulldown.execute();
+            mReference.mComment.execute();
+        }
+    }
+}
+
+__attribute__((weak)) void uGUIPhotoUpload::moveEvent() {
+    DDON_STUB("uGUIPhotoUpload::moveEvent")
+    /* stub */
+}
+
+void uGUIPhotoUpload::adjustCursor() {
+    const s32 vPos = mpVCtrl != nullptr ? mpVCtrl->getCurrentPos() : 0;
+    const s32 hPos = mpHCtrl != nullptr ? mpHCtrl->getCurrentPos() : 0;
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    switch (mProc) {
+    case PR_INIT:
+    case PR_EDIT:
+    case PR_EDIT_COMMENT:
+    case PR_EDIT_CATEGORY:
+        switch (vPos) {
+        case 0:
+            mReference.mPulldown.setFocus(true);
+            break;
+        case 1:
+            mReference.mComment.setFocus(true);
+            break;
+        case 2:
+            if (hPos == 0) {
+                mReference.mBtn00.setFocus(true);
+            } else {
+                mReference.mBtn01.setFocus(true);
+            }
+            break;
+        }
+        break;
+    case PR_UPLOAD_SUCCES:
+    case PR_UPLOAD_FAILED:
+        mReference.mBtn02.setFocus(true);
+        break;
+    default:
+        break;
+    }
+}
+
+void uGUIPhotoUpload::upload() {
+    if (mReference.mPulldown.mCursorIdx < static_cast<s32>(mCateIdArray.length())) {
+        sScreenShot::getInstance()->setShotCategory(mCateIdArray.at(mReference.mPulldown.mCursorIdx)->id);
+    }
+    sScreenShot::getInstance()->setShotComment(mReference.mComment.getMessage());
+    u32 error = sScreenShot::getInstance()->uploadScreenShot();
+    switch (error) {
+    case sScreenShot::RET_NO_SSHOT:
+        setObjectMessage(mMain.msg_pop01_m_txt01, mErrMsg, 0, false);
+        setProc(PR_UPLOAD_FAILED);
+        break;
+    case sScreenShot::RET_UPLOAD_NOW:
+        setObjectMessage(mMain.msg_pop01_m_txt01, getGMDMsg(9, 0), 0, false);
+        setProc(PR_UPLOAD_FAILED);
+        break;
+    case sScreenShot::RET_FAILED:
+    case sScreenShot::RET_NOT_LOGIN:
+    case sScreenShot::RET_NOT_STAGE:
+    case sScreenShot::RET_NOT_GAME:
+    case sScreenShot::RET_NOT_CLIENT:
+    case sScreenShot::RET_NOT_BUFF:
+    case sScreenShot::RET_GET_TOKEN_NOW:
+    case sScreenShot::RET_NG_UPLOAD_URL:
+        setObjectMessage(mMain.msg_pop01_m_txt01, getGMDMsg(6, 0), 0, false);
+        setProc(PR_UPLOAD_FAILED);
+        break;
+    case sScreenShot::RET_NOT_GET_TOKEN:
+    default:
+        break;
     }
 }
 
@@ -420,81 +468,12 @@ bool uGUIPhotoUpload::setupCategory() {
     return true;
 }
 
-__attribute__((weak)) void uGUIPhotoUpload::upload() {
-    DDON_STUB("uGUIPhotoUpload::upload")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPhotoUpload::updatePreUploadWait() {
-    DDON_STUB("uGUIPhotoUpload::updatePreUploadWait")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIPhotoUpload::updateSendScreenShotWait() {
-    DDON_STUB("uGUIPhotoUpload::updateSendScreenShotWait")
-    /* stub */
-}
-
-u32 uGUIPhotoUpload::evCtrlDecide(cControl::Message* msg) {
-    s32 vPos = 0;
-    s32 hPos = 0;
-    if (mpVCtrl != nullptr) {
-        vPos = mpVCtrl->getCurrentPos();
-    }
-    if (mpHCtrl != nullptr) {
-        hPos = mpHCtrl->getCurrentPos();
-    }
-    if (mProc == PR_EDIT) {
-        if (vPos == 2 && hPos == 1) {
-            if (msg != nullptr) {
-                msg->changeSE = 5;
-            }
-            setInputEvent(67);
-            return 0;
-        }
-    }
-    setInputEvent(66);
-    return 0;
-}
-
-u32 uGUIPhotoUpload::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIPhotoUpload::evCtrlAdjustCursorV(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-u32 uGUIPhotoUpload::evCtrlAdjustCursorH(cControl::Message* msg) {
-    setInputEvent(69u);
-    return 0;
-}
-
-__attribute__((weak)) u32 uGUIPhotoUpload::evCtrlMouse(cControl::Message* msg) {
-    DDON_STUB("uGUIPhotoUpload::evCtrlMouse")
-    return {};
-}
-
-inline uGUIPhotoUpload::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPhotoUpload::MyDTI uGUIPhotoUpload::DTI("uGUIPhotoUpload", &::uGUIBase::DTI, 5728ul, 0u, 0u);
-
-MtObject* uGUIPhotoUpload::MyDTI::newInstance() const {
-    return new (16u) uGUIPhotoUpload;
+const MtDTI& uGUIPhotoUpload::getDTI() const {
+    return uGUIPhotoUpload::DTI;
 }
 
 const MtDTI& uGUIPhotoUpload::cCate::getDTI() const {
     return uGUIPhotoUpload::cCate::DTI;
-}
-
-inline uGUIPhotoUpload::cCate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIPhotoUpload::cCate::MyDTI uGUIPhotoUpload::cCate::DTI("uGUIPhotoUpload::cCate", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* uGUIPhotoUpload::cCate::MyDTI::newInstance() const {
-    return new (16u) uGUIPhotoUpload::cCate(0);
 }
 
 template MtTypedArray<uGUIPhotoUpload::cCate>::~MtTypedArray();

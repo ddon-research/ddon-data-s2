@@ -244,7 +244,7 @@ public:
         friend class uGUIKeyConfig;
     public:
         cList();
-        inline virtual ~cList();
+        virtual ~cList();
         uGUIBase::cScrollList& refScrollList();
         const uGUIBase::cScrollList& refScrollList() const;
         bool moveEvent();
@@ -329,7 +329,7 @@ public:
     {
     public:
         cKeyList();
-        inline virtual ~cKeyList();
+        virtual ~cKeyList();
         virtual void reset(s32 currentPos);  // vtable slot 2
         void setup(uGUIKeyConfig& owner, uGUIKeyConfig::KeySettingItems& keySettingItems);
         f32 getGroupItemHeight() const;
@@ -358,6 +358,7 @@ public:
 public:
     class cKeySettingInfo : public uGUIKeyConfig::cKeyInfo
     {
+        friend class uGUIKeyConfig;
     public:
         class MyDTI;
     public:
@@ -430,7 +431,7 @@ public:
     {
     public:
         cCategoryList();
-        inline virtual ~cCategoryList();
+        virtual ~cCategoryList();
         void setup(uGUIKeyConfig& owner, uGUIKeyConfig::CategoryItems& items);
         f32 getItemSpacing() const;
         void setName(u32 itemIndex, MT_CTSTR name);
@@ -708,6 +709,70 @@ inline uGUIKeyConfig::cKeySettingInfo::~cKeySettingInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIKeyConfig::cancelInputKey() {
+    setMode(MODE_WAIT);
+    mKeyList.setKey(mBackupKey);
+}
+
+inline void uGUIKeyConfig::evCancel() {
+    if (mMode == MODE_LEFT) {
+        evClose();
+    } else if (mMode == MODE_RIGHT) {
+        setMode(MODE_LEFT);
+    }
+}
+
+inline void uGUIKeyConfig::evClose() {
+    if (mInputEventHandler != nullptr) {
+        mInputEventHandler->onClose(*this);
+    }
+}
+
+inline void uGUIKeyConfig::evLayoutMoveToKeyListBottom() {
+    uGUIBase::cScrollList& scroll_list = mKeyList.refScrollList();
+    u32 last_item_index = 0;
+    const u32 item_num = scroll_list.length();
+    if (item_num > 0) {
+        last_item_index = item_num - 1;
+    }
+    scroll_list.setCurrentPos(last_item_index);
+    scroll_list.setListPos(true);
+}
+
+inline void uGUIKeyConfig::evLayoutMoveToKeyListTop() {
+    uGUIBase::cScrollList& scroll_list = mKeyList.refScrollList();
+    scroll_list.setCurrentPos(0);
+    scroll_list.setListPos(true);
+}
+
+inline void uGUIKeyConfig::evScrollListMoveCursor() {
+    uGUIBase::cScrollList& category_scroll_list = mCategoryList.refScrollList();
+    if (category_scroll_list.isInputEvent()) {
+        if (mInputEventHandler != nullptr) {
+            const s32 category_list_index = category_scroll_list.getCurrentPos();
+            mInputEventHandler->onChangeCategory(*this, category_list_index);
+        }
+    }
+}
+
+inline void uGUIKeyConfig::evSubMenuKeyList() {
+    if (mMode == MODE_LEFT) {
+        if (mInputEventHandler != nullptr) {
+            const u32 category_list_index = getCategoryListIndex();
+            mInputEventHandler->onCategoryListSubMenu(*this, category_list_index);
+        }
+    } else if (mMode == MODE_RIGHT) {
+        const s32 layout_index = mControlMgr.getCurrentPos(CONTROL_ID_LAYOUT);
+        if (layout_index == LAYOUT_KEY_LIST) {
+            if (mInputEventHandler != nullptr) {
+                const u32 category_list_index = getCategoryListIndex();
+                const u32 key_list_index = getKeyListIndex();
+                mInputEventHandler->onKeyListSubMenu(*this, category_list_index, key_list_index);
+            }
+        }
+    }
+}
+
 inline MtAllocator* uGUIKeyConfig::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIKeyConfig::DTI);
 }
@@ -720,14 +785,85 @@ inline void* uGUIKeyConfig::operator new(size_t sz, u32 align) {
     return uGUIKeyConfig::getAllocator()->memAlloc(sz, align, uGUIKeyConfig::DTI.getID());
 }
 
+inline void uGUIKeyConfig::startInputKey() {
+    setMode(MODE_INPUT);
+}
+
+inline void uGUIKeyConfig::updateButtonGuide() {
+    u32 disp_bits = 0;
+    switch (mMode) {
+    case MODE_LEFT:
+        disp_bits |= BUTTON_GUIDE_BIT_SUB_MENU;
+        break;
+    case MODE_RIGHT:
+        {
+            const LAYOUT_INDEX layout_index = static_cast<LAYOUT_INDEX>(mControlMgr.getCurrentPos(CONTROL_ID_LAYOUT));
+            if (layout_index == LAYOUT_KEY_LIST) {
+                disp_bits |= BUTTON_GUIDE_BIT_SUB_MENU;
+            }
+        }
+        break;
+    default:
+        break;
+    }
+    mButtonGuide.setDispBit(disp_bits);
+}
+
+inline void uGUIKeyConfig::updateRefrences() {
+    for (u32 i = 0; i < mRefrenceUIArray.length(); ++i) {
+        mRefrenceUIArray[i]->update();
+    }
+}
+
+inline uGUIKeyConfig::KeyHistory::KeyHistory() : mStartIndex(0u), mNum(0u) {
+}
+
 inline void uGUIKeyConfig::KeyHistory::clear() {
     mStartIndex = 0;
     mNum = 0;
     __builtin_memset(elems, 0, sizeof(elems));
 }
 
+inline u32 uGUIKeyConfig::KeyHistory::getNum() const {
+    return mNum;
+}
+
+inline bool uGUIKeyConfig::KeyHistory::pop(uGUIKeyConfig::KeyHistoryParam& keyHistoryParam) {
+    bool is_pop = false;
+    u32 n = mNum;
+    if (n > 0) {
+        --n;
+        const u32 i = 0;
+        keyHistoryParam = (*this)[i];
+        mNum = n;
+        is_pop = true;
+    }
+    return is_pop;
+}
+
+inline uGUIKeyConfig::KeyHistoryParam::KeyHistoryParam() : mKeyListIndex(0u) {
+}
+
 inline void uGUIKeyConfig::cButtons::addMouseTouchList(u32 index, cControl* control) {
     mArray[index].addMouseTouchList(control, index, LAYOUT_BUTTON, true);
+}
+
+inline uGUIKeyConfig::cButtons::cButtons() {
+    // unproven
+}
+
+inline void uGUIKeyConfig::cButtons::setEnable(u32 index, bool isEnable) {
+    if (index < BUTTON_NUM) {
+        uGUIBase::cReferenceUIButton& button = mArray[index];
+        button.setEnable(isEnable);
+    }
+}
+
+inline void uGUIKeyConfig::cButtons::setFocus(u32 index, bool isFocus) {
+    if (index < BUTTON_NUM) {
+        uGUIBase::cReferenceUIButton& button = mArray[index];
+        button.setFocus(isFocus);
+    }
 }
 
 inline uGUIKeyConfig::cCategoryInfo::cCategoryInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mName(), mState(nGUIKeyConfig::CATEGORY_STATE_NONE) {
@@ -739,6 +875,59 @@ inline MtAllocator* uGUIKeyConfig::cCategoryInfo::getAllocator() {
 
 inline void* uGUIKeyConfig::cCategoryInfo::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uGUIKeyConfig::cCategoryInfo::DTI.::MtDTI::getID());
+}
+
+inline void uGUIKeyConfig::cCategoryInfo::setName(MT_CTSTR name) {
+    // unproven
+    mName = name;
+}
+
+inline void uGUIKeyConfig::cCategoryInfo::setState(nGUIKeyConfig::CATEGORY_STATE state) {
+    mState = state;
+}
+
+inline void uGUIKeyConfig::cCategoryItem::setName(MT_CTSTR name) {
+    if (mpOBJ_msg_list_m_txt != nullptr && name != nullptr && name[0] != 0) {
+        mpOBJ_msg_list_m_txt->setMessage(name);
+    }
+}
+
+inline void uGUIKeyConfig::cCategoryItem::setState(nGUIKeyConfig::CATEGORY_STATE state) {
+    f32 fix_frame = 0.0f;
+    bool visible = true;
+    if (state == nGUIKeyConfig::CATEGORY_STATE_NO_OVERLAP) {
+        fix_frame = 0.0f;
+    } else if (state == nGUIKeyConfig::CATEGORY_STATE_OVERLAPPED) {
+        fix_frame = 1.0f;
+    } else {
+        visible = false;
+    }
+    if (visible) {
+        cGUIUtility::setCurrentFrame(mpOBJ_fix_check_f_check, fix_frame, true);
+    }
+    cGUIUtility::setVisible(mpOBJ_fix_check_f_check, visible);
+}
+
+inline uGUIKeyConfig::cCategoryList::cCategoryList() : mItemSpacing(0.0f) {
+}
+
+inline f32 uGUIKeyConfig::cCategoryList::getItemSpacing() const {
+    // unproven
+    return mItemSpacing;
+}
+
+inline void uGUIKeyConfig::cCategoryList::setState(u32 itemIndex, nGUIKeyConfig::CATEGORY_STATE state) {
+    cCategoryInfo* info = static_cast<cCategoryInfo*>(mScrollList.getInfo(itemIndex));
+    if (info != nullptr) {
+        info->setState(state);
+        cCategoryItem* item = static_cast<cCategoryItem*>(info->mpItem);
+        if (item != nullptr) {
+            item->setState(state);
+        }
+    }
+}
+
+inline uGUIKeyConfig::cKeyList::cKeyList() : mGroupItemHeight(0.0f), mSettingItemHeight(0.0f), mpINST_mask01(nullptr), mpINST_Null_scroll01(nullptr) {
 }
 
 inline const uGUIKeyConfig::cKeySettingInfo* uGUIKeyConfig::cKeyList::getInfo() const {
@@ -758,6 +947,47 @@ inline nGUIKeyConfig::Key uGUIKeyConfig::cKeyList::getKey() const {
     return nGUIKeyConfig::Key();
 }
 
+inline u32 uGUIKeyConfig::cKeyList::getOption() const {
+    u32 option = 0;
+    const cKeySettingInfo* const info = getInfo();
+    if (info != nullptr) {
+        option = info->getOption();
+    }
+    return option;
+}
+
+inline s32 uGUIKeyConfig::cKeyList::getOverlapSerialNumber() const {
+    s32 overlap_serial_number = -1;
+    const cKeySettingInfo* const info = getInfo();
+    if (info != nullptr) {
+        overlap_serial_number = info->getOverlapSerialNumber();
+    }
+    return overlap_serial_number;
+}
+
+inline nGUIKeyConfig::KEY_STATE uGUIKeyConfig::cKeyList::getState() const {
+    nGUIKeyConfig::KEY_STATE state = nGUIKeyConfig::KEY_STATE_POSSIBLE_OK;
+    const uGUIKeyConfig::cKeySettingInfo* const info = getInfo();
+    if (info != nullptr) {
+        state = info->getState();
+    }
+    return state;
+}
+
+inline bool uGUIKeyConfig::cKeyList::getToolTipPos(MtVector2& toolTipPos) const {
+    bool is_valid = false;
+    const cKeySettingInfo* const info = getInfo();
+    if (info != nullptr) {
+        MtVector2 tmp;
+        if (info->getToolTipPos(tmp)) {
+            toolTipPos = cGUIUtility::getPos(mpINST_mask01) + cGUIUtility::getPos(mpINST_Null_scroll01);
+            toolTipPos += tmp;
+            is_valid = true;
+        }
+    }
+    return is_valid;
+}
+
 inline void uGUIKeyConfig::cKeyList::setIsInput(bool isInput) {
     uGUIKeyConfig::cKeySettingInfo* const info = getInfo();
     if (info != nullptr) {
@@ -768,6 +998,19 @@ inline void uGUIKeyConfig::cKeyList::setIsInput(bool isInput) {
             item->setState(state, isInput);
         }
     }
+}
+
+inline void uGUIKeyConfig::cKeyList::setKey(u32 itemIndex, nGUIKeyConfig::Key key) {
+    cKeySettingInfo* info = static_cast<cKeySettingInfo*>(mScrollList.getInfo(itemIndex));
+    if (info != nullptr) {
+        info->setKey(key);
+    }
+}
+
+inline void uGUIKeyConfig::cKeyList::setKey(nGUIKeyConfig::Key key) {
+    // unproven
+    const s32 current_pos = mScrollList.getCurrentPos();
+    setKey(current_pos, key);
 }
 
 inline void uGUIKeyConfig::cKeyList::setOverlapSerialNumber(u32 itemIndex, s32 overlapSerialNumber) {
@@ -795,13 +1038,39 @@ inline MtAllocator* uGUIKeyConfig::cKeySettingInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIKeyConfig::cKeySettingInfo::DTI);
 }
 
+inline MT_CTSTR uGUIKeyConfig::cKeySettingInfo::getDetail() const {
+    return mDetail;
+}
+
+inline MT_CTSTR uGUIKeyConfig::cKeySettingInfo::getGroupName() const {
+    return mGroupName;
+}
+
 inline nGUIKeyConfig::Key uGUIKeyConfig::cKeySettingInfo::getKey() const {
     // unproven
     return mKey;
 }
 
+inline s32 uGUIKeyConfig::cKeySettingInfo::getOverlapSerialNumber() const {
+    return mOverlapSerialNumber;
+}
+
+inline s32 uGUIKeyConfig::cKeySettingInfo::getSerialNumber() const {
+    return mSerialNumber;
+}
+
 inline nGUIKeyConfig::KEY_STATE uGUIKeyConfig::cKeySettingInfo::getState() const {
     return mState;
+}
+
+inline bool uGUIKeyConfig::cKeySettingInfo::getToolTipPos(MtVector2& toolTipPos) const {
+    bool is_valid = false;
+    cKeySettingItem* const item = static_cast<cKeySettingItem*>(mpItem);
+    if (item != nullptr) {
+        item->getToolTipPos(toolTipPos);
+        is_valid = true;
+    }
+    return is_valid;
 }
 
 inline void* uGUIKeyConfig::cKeySettingInfo::operator new(size_t sz, u32 align) {
@@ -812,12 +1081,56 @@ inline void uGUIKeyConfig::cKeySettingInfo::setIsInput(bool isInput) {
     mIsInput = isInput;
 }
 
+inline void uGUIKeyConfig::cKeySettingInfo::setKey(nGUIKeyConfig::Key key) {
+    mKey = key;
+    if (mpItem != nullptr) {
+        if (mIsInput && key.mType == 0) {
+            static_cast<cKeySettingItem*>(mpItem)->emptyKey();
+        } else {
+            static_cast<cKeySettingItem*>(mpItem)->setKey(key);
+        }
+    }
+}
+
 inline void uGUIKeyConfig::cKeySettingInfo::setOverlapSerialNumber(s32 overlapSerialNumber) {
     mOverlapSerialNumber = overlapSerialNumber;
 }
 
 inline void uGUIKeyConfig::cKeySettingInfo::setState(nGUIKeyConfig::KEY_STATE state) {
     mState = state;
+}
+
+inline void uGUIKeyConfig::cKeySettingItem::emptyKey() {
+    cGUIUtility::setMessage(mpOBJ_msg_fix_key_icon_m_key, nullptr);
+}
+
+inline void uGUIKeyConfig::cKeySettingItem::getToolTipPos(MtVector2& toolTipPos) const {
+    MtVector4 tmp = cGUIUtility::getPos(mpINST_Null_keylist) + cGUIUtility::getPos(mpINST_msg_fix_key_icon) + cGUIUtility::getPos(mpINST_Null_tip);
+    toolTipPos = tmp;
+}
+
+inline void uGUIKeyConfig::cKeySettingItem::setDetail(MT_CTSTR detail) {
+    if (mpOBJ_msg_key_detail_m_key_detail != nullptr && detail != nullptr && detail[0] != 0) {
+        mpOBJ_msg_key_detail_m_key_detail->setMessage(detail);
+    }
+}
+
+inline void uGUIKeyConfig::cKeySettingItem::setGroup(s32 groupId, MT_CTSTR groupName) {
+    cGUIUtility::setCurrentFrame(mpOBJ_msg_fix_keycategory_f_base_frame, static_cast<f32>(groupId), true);
+    cGUIUtility::setCurrentFrame(mpOBJ_msg_fix_keycategory_f_base, static_cast<f32>(groupId), true);
+    if (mpOBJ_msg_fix_keycategory_m_keycategory != nullptr && groupName != nullptr && groupName[0] != 0) {
+        mpOBJ_msg_fix_keycategory_m_keycategory->setMessage(groupName);
+    }
+}
+
+inline void uGUIKeyConfig::cKeySettingItem::setSerialNumber(s32 serialNumber) {
+    if (serialNumber != -1) {
+        MtStringEx<16> tmp;
+        tmp.format("%d", serialNumber);
+        cGUIUtility::setMessage(mpOBJ_msg_number_m_number, tmp);
+    } else {
+        cGUIUtility::setMessage(mpOBJ_msg_number_m_number, nullptr);
+    }
 }
 
 inline void uGUIKeyConfig::cKeySettingItem::setState(nGUIKeyConfig::KEY_STATE state, bool isInput) {
@@ -833,6 +1146,32 @@ inline void uGUIKeyConfig::cKeySettingItem::setState(nGUIKeyConfig::KEY_STATE st
         fix_frame = 4.0f;
     }
     cGUIUtility::setCurrentFrame(mpOBJ_msg_fix_key_icon_f_basecolor, fix_frame, true);
+}
+
+inline uGUIKeyConfig::cList::cList() : mMaskHeight(0.0f), mIsFocus(false) {
+}
+
+inline bool uGUIKeyConfig::cList::isFocus() const {
+    // unproven
+    return mIsFocus;
+}
+
+inline bool uGUIKeyConfig::cList::moveEvent() {
+    return mScrollList.moveEvent();
+}
+
+inline uGUIBase::cScrollList& uGUIKeyConfig::cList::refScrollList() {
+    return mScrollList;
+}
+
+inline void uGUIKeyConfig::cList::setFocus(bool isFocus) {
+    mIsFocus = isFocus;
+}
+
+inline void uGUIKeyConfig::cList::update(f32 deltaTime) {
+    // unproven
+    applyFocusToScrollList(isFocus());
+    mScrollList.update(deltaTime);
 }
 
 inline void uGUIKeyConfig::operator delete(void* p_addr) {

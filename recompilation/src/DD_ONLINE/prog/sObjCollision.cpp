@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <float.h>
 #include <stdlib.h>
 #include <string.h>
 #include <system_error>
@@ -45,8 +46,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sObjCollision::getDTI() const {
-    return sObjCollision::DTI;
+inline sObjCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sObjCollision::MyDTI sObjCollision::DTI("sObjCollision", &::cSystem::DTI, 0x84128ul, 0u, 0u);
+
+sObjCollision* sObjCollision::mpInstance;
+
+MtObject* sObjCollision::MyDTI::newInstance() const {
+    return new (16u) sObjCollision;
 }
 
 void* sObjCollision::operator new(size_t sz, u32 align) {
@@ -97,6 +104,16 @@ sObjCollision::sObjCollision() {
     mSendInterval = 0.0f;
 }
 
+void sObjCollision::clearHitCache() {
+    for (u32 i = 0; i < 6; ++i) {
+        for (u32 j = 0; j < 1024; ++j) {
+            mHitCacheTempArray[i][j].clear();
+        }
+    }
+    
+    mCacheNum.fill(0);
+}
+
 sObjCollision::~sObjCollision() {
     if (mpAttackParamManager != nullptr) {
         delete mpAttackParamManager;
@@ -110,66 +127,98 @@ sObjCollision::~sObjCollision() {
     sObjCollision::mpInstance = nullptr;
 }
 
-void sObjCollision::move() {
-    if (!mIsReady) {
-        mIsReady = true;
+void sObjCollision::releaseResource() {
+    if (mpDmLvAdjRes != nullptr) {
+        mpDmLvAdjRes->release();
+        mpDmLvAdjRes = nullptr;
     }
-    cheatCheck();
-}
-
-void sObjCollision::setupBeforeUnitMove() {
-    clearHitCache();
+    if (mpDmAtdmAdjResHM != nullptr) {
+        mpDmAtdmAdjResHM->release();
+        mpDmAtdmAdjResHM = nullptr;
+    }
+    if (mpDmAtdmAdjResEM != nullptr) {
+        mpDmAtdmAdjResEM->release();
+        mpDmAtdmAdjResEM = nullptr;
+    }
+    if (mpDmAtdmAdjRateRes != nullptr) {
+        mpDmAtdmAdjRateRes->release();
+        mpDmAtdmAdjRateRes = nullptr;
+    }
+    if (mpShBlValue != nullptr) {
+        mpShBlValue->release();
+        mpShBlValue = nullptr;
+    }
+    if (mpJobAdjRes != nullptr) {
+        mpJobAdjRes->release();
+        mpJobAdjRes = nullptr;
+    }
+    if (mpEmDamageDirInfo != nullptr) {
+        mpEmDamageDirInfo->release();
+        mpEmDamageDirInfo = nullptr;
+    }
+    if (mpDmVecWeightParam != nullptr) {
+        mpDmVecWeightParam->release();
+        mpDmVecWeightParam = nullptr;
+    }
+    if (mpAdjLimitParamRes != nullptr) {
+        mpAdjLimitParamRes->release();
+        mpAdjLimitParamRes = nullptr;
+    }
+    if (mpJobPawnAdjParamRes != nullptr) {
+        mpJobPawnAdjParamRes->release();
+        mpJobPawnAdjParamRes = nullptr;
+    }
+    if (mpLvPawnAdjParamRes != nullptr) {
+        mpLvPawnAdjParamRes->release();
+        mpLvPawnAdjParamRes = nullptr;
+    }
+    if (mpDamageSaveEmLvParam != nullptr) {
+        mpDamageSaveEmLvParam->release();
+        mpDamageSaveEmLvParam = nullptr;
+    }
+    if (mpBlowSaveEmLvParam != nullptr) {
+        mpBlowSaveEmLvParam->release();
+        mpBlowSaveEmLvParam = nullptr;
+    }
+    if (mpDamageSpecialAdj != nullptr) {
+        mpDamageSpecialAdj->release();
+        mpDamageSpecialAdj = nullptr;
+    }
+    if (mpSystemParamRes != nullptr) {
+        mpSystemParamRes->release();
+        mpSystemParamRes = nullptr;
+    }
+    if (mpPawnConstantParamRes != nullptr) {
+        mpPawnConstantParamRes->release();
+        mpPawnConstantParamRes = nullptr;
+    }
+    if (mpPushRateMoveMove != nullptr) {
+        mpPushRateMoveMove->release();
+        mpPushRateMoveMove = nullptr;
+    }
+    if (mpPushRateStopMove != nullptr) {
+        mpPushRateStopMove->release();
+        mpPushRateStopMove = nullptr;
+    }
+    if (mpPushRateFix != nullptr) {
+        mpPushRateFix->release();
+        mpPushRateFix = nullptr;
+    }
+    if (mpCaughtDamageRateRefTbl != nullptr) {
+        mpCaughtDamageRateRefTbl->release();
+        mpCaughtDamageRateRefTbl = nullptr;
+    }
+    if (mpCaughtDamageRateTbl != nullptr) {
+        mpCaughtDamageRateTbl->release();
+        mpCaughtDamageRateTbl = nullptr;
+    }
+    if (mpErosionShakeConvert != nullptr) {
+        mpErosionShakeConvert->release();
+        mpErosionShakeConvert = nullptr;
+    }
 }
 
 void sObjCollision::reset() {
-}
-
-void sObjCollision::cheatCheck() {
-    mSendInterval = sMain::getInstance()->mDeltaTime + mSendInterval;
-    if (450.0f > mSendInterval) {
-    } else {
-        if (mCntCheatHpAlter_PL != 0) {
-            mCntCheatHpAlter_PL = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(3));
-        }
-        if (mCntCheatHpAlter_EM != 0) {
-            mCntCheatHpAlter_EM = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(4));
-        }
-        if (mCntCheatHpZero_EM != 0) {
-            mCntCheatHpZero_EM = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(1));
-        }
-        if (mCntCheatDead_EM != 0) {
-            mCntCheatDead_EM = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(1));
-        }
-        if (mCntCheatHpAlter_Other != 0) {
-            mCntCheatHpAlter_Other = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(4));
-        }
-        if (mCntCheatInvFlag_PL != 0) {
-            mCntCheatInvFlag_PL = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(11));
-        }
-        if (mCntCheatInvFlag_EM != 0) {
-            mCntCheatInvFlag_EM = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(12));
-        }
-        if (mCntCheatInvFlagGold_PL != 0) {
-            mCntCheatInvFlagGold_PL = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(13));
-        }
-        if (mCntCheatInvFlag_Other != 0) {
-            mCntCheatInvFlag_Other = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(14));
-        }
-        if (mCntCheatDamageBig != 0) {
-            mCntCheatDamageBig = 0;
-            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(2));
-        }
-        mSendInterval = 0.0f;
-    }
 }
 
 u16 sObjCollision::createUID() {
@@ -185,597 +234,6 @@ u16 sObjCollision::createUID() {
         }
     }
     return mUID;
-}
-
-cObjHitCache* sObjCollision::allocObjHitTempCache(nObjCollision::HIT_CACHE_HANDLE& handle) {
-    handle = 0xffffffffu;
-    u32 thread_index = sMain::getInstance()->getJobThreadIndex();
-    u16 cacheIndex = mCacheNum[thread_index]++;
-    if (cacheIndex < 1024) {
-        handle = (thread_index << 16) | cacheIndex;
-        return &mHitCacheTempArray[thread_index][cacheIndex];
-    }
-    return nullptr;
-}
-
-cObjHitCache* sObjCollision::getObjHitTempCache(const nObjCollision::HIT_CACHE_HANDLE handle) {
-    u32 thread_index = handle >> 16;
-    u16 cacheIndex = static_cast<u16>(handle);
-    return &this->mHitCacheTempArray[thread_index][cacheIndex];
-}
-
-void sObjCollision::clearHitCache() {
-    for (u32 i = 0; i < 6; ++i) {
-        for (u32 j = 0; j < 1024; ++j) {
-            mHitCacheTempArray[i][j].clear();
-        }
-    }
-    
-    mCacheNum.fill(0);
-}
-
-void sObjCollision::registResFromObjCol(rObjCollision* pObjCollision) {
-    if (pObjCollision == nullptr) {
-        return;
-    }
-    u32 pathID = getPathID(pObjCollision);
-    u64 t1 = pathID;
-    if (pObjCollision->mpAttackParam != nullptr) {
-        pObjCollision->mpAttackParam->mUParam64[0] = t1;
-        registAttackParamTable(pObjCollision->mpAttackParam, false);
-    }
-    if (pObjCollision->mpCollNode != nullptr) {
-        pObjCollision->mpCollNode->mUParam64[0] = t1;
-        registCollNodeTable(pObjCollision->mpCollNode, false);
-    }
-}
-
-void sObjCollision::releaseResFromObjCol(rObjCollision* pObjCollision) {
-    if (pObjCollision == nullptr) {
-        return;
-    }
-    rAttackParam* t0 = pObjCollision->mpAttackParam;
-    if (t0 != nullptr) {
-        if (mpAttackParamManager != nullptr) {
-            if (t0->getDataNum() != 0) {
-                mpAttackParamManager->releaseParam(t0->mUParam64[0]);
-                rCollNode* t1 = pObjCollision->mpCollNode;
-                if (t1 != nullptr) {
-                    if (mpCollNodeManager != nullptr) {
-                        if (t1->getDataNum() != 0) {
-                            mpCollNodeManager->releaseParam(t1->mUParam64[0]);
-                        }
-                    }
-                }
-            } else {
-                rCollNode* t1 = pObjCollision->mpCollNode;
-                if (t1 != nullptr) {
-                    if (mpCollNodeManager != nullptr) {
-                        if (t1->getDataNum() != 0) {
-                            mpCollNodeManager->releaseParam(t1->mUParam64[0]);
-                        }
-                    }
-                }
-            }
-        } else {
-            rCollNode* t1 = pObjCollision->mpCollNode;
-            if (t1 != nullptr) {
-                if (mpCollNodeManager != nullptr) {
-                    if (t1->getDataNum() != 0) {
-                        mpCollNodeManager->releaseParam(t1->mUParam64[0]);
-                    }
-                }
-            }
-        }
-    } else {
-        rCollNode* t1 = pObjCollision->mpCollNode;
-        if (t1 != nullptr) {
-            if (mpCollNodeManager != nullptr) {
-                if (t1->getDataNum() != 0) {
-                    mpCollNodeManager->releaseParam(t1->mUParam64[0]);
-                }
-            }
-        }
-    }
-}
-
-void sObjCollision::releaseResFromObjColPath(MT_CTSTR objColPath) {
-    // Approximate from the ELF
-    u64 uID = sResource::getInstance()->makeID(rObjCollision::DTI, objColPath);
-    if (mpAttackParamManager != nullptr) {
-        mpAttackParamManager->releaseParam(static_cast<unsigned int>(uID));
-    }
-    if (mpCollNodeManager == nullptr) {
-        return;
-    }
-    mpCollNodeManager->releaseParam(static_cast<unsigned int>(uID));
-}
-
-__attribute__((weak)) rAttackParam* sObjCollision::findAttackParamTable(u64 uID) const {
-    DDON_STUB("sObjCollision::findAttackParamTable")
-    return nullptr;
-}
-
-void sObjCollision::registAttackParamTable(rAttackParam* pTable, bool isUseResID) {
-    if (mpAttackParamManager == nullptr || pTable == nullptr) {
-        return;
-    }
-    if (pTable->getDataNum() == 0) {
-        return;
-    }
-    u64 uID;
-    {
-        s32 Num = pTable->getDataNum();
-        for (s32 i = 0; i < Num; ++i) {
-            cAttackParam* pAtk = pTable->getData(i);
-            if (pAtk != nullptr) {
-                pAtk->mIndex = i;
-            }
-        }
-    }
-    if (isUseResID) {
-        u32 pathID = getPathID(pTable);
-        uID = pathID;
-        pTable->mUParam64[0] = uID;
-    } else {
-        uID = pTable->mUParam64[0];
-    }
-    mpAttackParamManager->registParam(pTable, uID);
-}
-
-void sObjCollision::releaseAttackParamTable(rAttackParam* pTable) {
-    if (pTable == nullptr) {
-        return;
-    }
-    if (mpAttackParamManager == nullptr) {
-        return;
-    }
-    if (pTable->getDataNum() == 0) {
-        return;
-    }
-    mpAttackParamManager->releaseParam(pTable->mUParam64[0]);
-}
-
-__attribute__((weak)) const cCollNode* sObjCollision::findCollNode(u64 uID, s32 index) const {
-    DDON_STUB("sObjCollision::findCollNode")
-    return nullptr;
-}
-
-u64 sObjCollision::makeParamUID(u32 tableUID, u32 index) const {
-    // Approximate from the ELF
-    return static_cast<u64>((tableUID * 0u) | index);
-}
-
-u32 sObjCollision::extractTableUID(u64 paramUID) const {
-    return static_cast<u32>(paramUID >> 32);
-}
-
-u32 sObjCollision::extractParamIndex(u64 paramUID) const {
-    return static_cast<unsigned int>(paramUID);
-}
-
-bool sObjCollision::isDamageApply(uDDOModel* pAttacker, uDDOModel* pDefender, cHitInfoAfter* pHitInfo) const {
-    // Approximate from the ELF
-    if ((pDefender != nullptr) && pDefender->isMaster()) {
-        if (!pHitInfo->mIsReceiveInfo) {
-            if (sObjCollision::getInstance()->getCalcMode(pAttacker, pDefender, nObjCollision::KIND_CALC_DMAGE) != nObjCollision::MODE_LOCAL_ACT) {
-                return false;
-            }
-        }
-        return true;
-    }
-    if (!pHitInfo->mIsReceiveInfo) {
-        if (sObjCollision::getInstance()->getCalcMode(pAttacker, pDefender, nObjCollision::KIND_CALC_DMAGE) != nObjCollision::MODE_LOCAL_ACT) {
-        }
-    }
-    return false;
-}
-
-__attribute__((weak)) nObjCollision::CALC_DAMADE_MODE sObjCollision::getCalcMode(uDDOModel* pAttacker, uDDOModel* pDefender, nObjCollision::CALC_DAMADE_KIND kind) {
-    DDON_STUB("sObjCollision::getCalcMode")
-    return {};
-}
-
-const cCalcDamageLvAdj* sObjCollision::getLvAdjData(uDDOModel* pAttcker, uDDOModel* pDefender) const {
-    if (pAttcker == nullptr || pDefender == nullptr) {
-        return nullptr;
-    }
-    rCalcDamageLvAdj* pRes = getDmLvAdjRes();
-    if (pRes == nullptr) {
-        return nullptr;
-    }
-    u32 dataNum = pRes->getDataNum();
-    if (dataNum == 0) {
-        return nullptr;
-    }
-    s32 diff = pAttcker->getLv() - pDefender->getLv();
-    for (u32 i = 0; i < dataNum; ++i) {
-        const cCalcDamageLvAdj* pData = pRes->getData(i);
-        if (pData != nullptr) {
-            if (diff <= pData->mLvDiff) {
-                return pData;
-            }
-        }
-    }
-    const cCalcDamageLvAdj* pData = pRes->getData(dataNum - 1);
-    return pData;
-}
-
-const cDmJobAdjParam* sObjCollision::getDmJobAdjParam(nHuman::JOB_ENUM jobID) {
-    cDmJobAdjParam* v2_0;
-    if (mpJobAdjRes == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        u32 dataNum = mpJobAdjRes->getDataNum();
-        if (dataNum == 0) {
-            v2_0 = nullptr;
-        } else {
-            for (unsigned int i0_2 = 0;;) {
-                cDmJobAdjParam* t0 = mpJobAdjRes->getData(i0_2);
-                if (t0 != nullptr) {
-                    if (t0->mJobType == static_cast<unsigned int>(jobID)) {
-                        v2_0 = t0;
-                        break;
-                    }
-                }
-                if ((i0_2 + 1u) < dataNum) {
-                    i0_2 += 1u;
-                } else {
-                    v2_0 = nullptr;
-                    break;
-                }
-            }
-        }
-    }
-    return v2_0;
-}
-
-const cDmJobPawnAdjParam* sObjCollision::getDmJobPawnAdjParam(nHuman::JOB_ENUM jobID) {
-    cDmJobPawnAdjParam* v2_0;
-    if (mpJobPawnAdjParamRes == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        u32 dataNum = mpJobPawnAdjParamRes->getDataNum();
-        if (dataNum == 0) {
-            v2_0 = nullptr;
-        } else {
-            for (unsigned int i0_2 = 0;;) {
-                cDmJobPawnAdjParam* t0 = mpJobPawnAdjParamRes->getData(i0_2);
-                if (t0 != nullptr) {
-                    if (t0->mJobType == static_cast<unsigned int>(jobID)) {
-                        v2_0 = t0;
-                        break;
-                    }
-                }
-                if ((i0_2 + 1u) < dataNum) {
-                    i0_2 += 1u;
-                } else {
-                    v2_0 = nullptr;
-                    break;
-                }
-            }
-        }
-    }
-    return v2_0;
-}
-
-const cDmLvPawnAdjParam* sObjCollision::getDmLvPawnAdjParam(u32 keyLv) {
-    cDmLvPawnAdjParam* v2_0;
-    if (mpLvPawnAdjParamRes == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        u32 dataNum = mpLvPawnAdjParamRes->getDataNum();
-        if (dataNum == 0) {
-            v2_0 = nullptr;
-        } else {
-            for (unsigned int i0_2 = 0;;) {
-                cDmLvPawnAdjParam* t0 = mpLvPawnAdjParamRes->getData(i0_2);
-                if (t0 != nullptr) {
-                    if (t0->mKeyLv == keyLv) {
-                        v2_0 = t0;
-                        break;
-                    }
-                }
-                if ((i0_2 + 1u) < dataNum) {
-                    i0_2 += 1u;
-                } else {
-                    v2_0 = nullptr;
-                    break;
-                }
-            }
-        }
-    }
-    return v2_0;
-}
-
-const cDamageSaveEmLvParam* sObjCollision::getDamageSaveEmLvParam(u32 keyLv) {
-    cDamageSaveEmLvParam* v2_0;
-    if (mpDamageSaveEmLvParam == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        u32 dataNum = mpDamageSaveEmLvParam->getDataNum();
-        if (dataNum == 0) {
-            v2_0 = nullptr;
-        } else {
-            cDamageSaveEmLvParam* t0 = mpDamageSaveEmLvParam->getData(0u);
-            if (t0 == nullptr) {
-                v2_0 = nullptr;
-            } else {
-                if (keyLv < t0->mKeyLv) {
-                    v2_0 = nullptr;
-                } else {
-                    for (unsigned int i0_2 = 0;;) {
-                        cDamageSaveEmLvParam* t1 = mpDamageSaveEmLvParam->getData(i0_2);
-                        if (t1 != nullptr) {
-                            if (keyLv >= t1->mKeyLv) {
-                                v2_0 = t1;
-                                break;
-                            }
-                        }
-                        if ((i0_2 + 1u) < dataNum) {
-                            i0_2 += 1u;
-                        } else {
-                            v2_0 = nullptr;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return v2_0;
-}
-
-const cBlowSaveEmLvParam* sObjCollision::getBlowSaveEmLvParam(u32 keyLv) {
-    cBlowSaveEmLvParam* v2_0;
-    if (mpBlowSaveEmLvParam == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        u32 dataNum = mpBlowSaveEmLvParam->getDataNum();
-        if (dataNum == 0) {
-            v2_0 = nullptr;
-        } else {
-            cBlowSaveEmLvParam* t0 = mpBlowSaveEmLvParam->getData(0u);
-            if (t0 == nullptr) {
-                v2_0 = nullptr;
-            } else {
-                if (keyLv < t0->mKeyLv) {
-                    v2_0 = nullptr;
-                } else {
-                    for (unsigned int i0_2 = 0;;) {
-                        cBlowSaveEmLvParam* t1 = mpBlowSaveEmLvParam->getData(i0_2);
-                        if (t1 != nullptr) {
-                            if (keyLv >= t1->mKeyLv) {
-                                v2_0 = t1;
-                                break;
-                            }
-                        }
-                        if ((i0_2 + 1u) < dataNum) {
-                            i0_2 += 1u;
-                        } else {
-                            v2_0 = nullptr;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return v2_0;
-}
-
-const cDamageSpecialAdj* sObjCollision::getDamageSpecialAdj(nObjCollision::DAMAGE_SPECIAL_ADJ adjType) {
-    if (mpDamageSpecialAdj != nullptr) {
-        if (static_cast<unsigned int>(adjType) < mpDamageSpecialAdj->getDataNum()) {
-            return mpDamageSpecialAdj->getData(static_cast<u32>(adjType));
-        }
-    }
-    return nullptr;
-}
-
-const cShrinkBlowValue* sObjCollision::getShBlValue(nObjCollision::SHRINK_BLOW_TYPE type, u32 Lv) {
-    cShrinkBlowValue* v2_0;
-    if (mpShBlValue == nullptr) {
-        v2_0 = nullptr;
-    } else {
-        u32 dataNum = mpShBlValue->getDataNum();
-        if (dataNum == 0) {
-            v2_0 = nullptr;
-        } else {
-            for (unsigned int i0_2 = 0;;) {
-                cShrinkBlowValue* t0 = mpShBlValue->getData(i0_2);
-                if (t0 != nullptr) {
-                    if (t0->mDamageType == static_cast<unsigned int>(type)) {
-                        if (t0->mLv == Lv) {
-                            v2_0 = t0;
-                            break;
-                        }
-                    }
-                }
-                if ((i0_2 + 1u) < dataNum) {
-                    i0_2 += 1u;
-                } else {
-                    v2_0 = nullptr;
-                    break;
-                }
-            }
-        }
-    }
-    return v2_0;
-}
-
-const cEmDamageDirInfo* sObjCollision::getEmDamageDirShrinkInfo(nEnemy::EM_CLASS_TYPE emType, u32 shrinkType, bool isAir) {
-    nObjCollision::SHRINK_BLOW_TYPE shblType = getShrinkBlowTypeShrink(shrinkType, isAir);
-    return getEmDamageDirInfo(emType, shblType);
-}
-
-const cEmDamageDirInfo* sObjCollision::getEmDamageDirBlowInfo(nEnemy::EM_CLASS_TYPE emType, u32 blowType, bool isAir) {
-    unsigned int i0_2;
-    u32 v0_9;
-    unsigned int v0_10;
-    cEmDamageDirInfo* v2_0;
-    if ((blowType - 1u) <= 3u) {
-        unsigned int t0 = [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 2; case 1u: return 3; case 2u: return 4; case 3u: return 5; default: return 2; } }(blowType - 1u);
-        rEmDamageDirInfo* t1 = mpEmDamageDirInfo;
-        if (t1 == nullptr) {
-            v2_0 = nullptr;
-            return v2_0;
-        } else {
-            v0_9 = t1->getDataNum();
-            if (v0_9 == 0) {
-                v2_0 = nullptr;
-                return v2_0;
-            } else {
-                i0_2 = 0;
-                v0_10 = !isAir ? t0 : (t0 | 256u);
-            }
-        }
-    } else {
-        rEmDamageDirInfo* t1 = mpEmDamageDirInfo;
-        if (t1 == nullptr) {
-            v2_0 = nullptr;
-            return v2_0;
-        } else {
-            v0_9 = t1->getDataNum();
-            if (v0_9 == 0) {
-                v2_0 = nullptr;
-                return v2_0;
-            } else {
-                i0_2 = 0;
-                v0_10 = 263;
-            }
-        }
-    }
-    for (;;) {
-        rEmDamageDirInfo* t3 = mpEmDamageDirInfo;
-        cEmDamageDirInfo* t4 = t3->getData(i0_2);
-        if (t4 != nullptr) {
-            if (t4->mEmCategory == static_cast<unsigned int>(emType)) {
-                if (t4->mDmReactionType == v0_10) {
-                    v2_0 = t4;
-                    break;
-                }
-            }
-        }
-        if ((i0_2 + 1u) < v0_9) {
-            i0_2 += 1u;
-        } else {
-            v2_0 = nullptr;
-            break;
-        }
-    }
-    return v2_0;
-}
-
-const cEmDamageDirInfo* sObjCollision::getEmDamageDirStormInfo(nEnemy::EM_CLASS_TYPE emType, bool isAir) {
-    nObjCollision::SHRINK_BLOW_TYPE type = getShrinkBlowTypeWind(isAir);
-    return getEmDamageDirInfo(emType, type);
-}
-
-const cDmVecWeightParam* sObjCollision::getDmVecWeightParam(f32 weight) {
-    cDmVecWeightParam* v2_8;
-    if (mpDmVecWeightParam == nullptr) {
-        v2_8 = nullptr;
-    } else {
-        u32 dataNum = mpDmVecWeightParam->getDataNum();
-        if (dataNum == 0) {
-            v2_8 = nullptr;
-        } else {
-            unsigned int i0_3 = 0;
-            cDmVecWeightParam* v0_10 = nullptr;
-            cDmVecWeightParam* v1_0;
-            for (;;) {
-                cDmVecWeightParam* t0 = mpDmVecWeightParam->getData(i0_3);
-                if (t0 != nullptr) {
-                    if (weight > t0->mWeight) {
-                        v1_0 = t0;
-                    } else {
-                        v2_8 = v0_10;
-                        break;
-                    }
-                } else {
-                    v1_0 = v0_10;
-                }
-                if ((i0_3 + 1u) < dataNum) {
-                    i0_3 += 1u;
-                    v0_10 = v1_0;
-                } else {
-                    v2_8 = v1_0;
-                    break;
-                }
-            }
-        }
-    }
-    return v2_8;
-}
-
-f32 sObjCollision::getSystemParam(sObjCollision::SYS_PARAM_TYPE type) const {
-    if (mpSystemParamRes != nullptr) {
-        const cAdjustParam* pData = mpSystemParamRes->getData(static_cast<u32>(type));
-        if (pData != nullptr) {
-            return pData->mParam;
-        } else {
-            return 0.0f;
-        }
-    } else {
-        return 0.0f;
-    }
-}
-
-f32 sObjCollision::getPawnConstantParam(sObjCollision::PAWN_CONSTANT_PARAM type) const {
-    if (mpPawnConstantParamRes != nullptr) {
-        const cAdjustParam* pData = mpPawnConstantParamRes->getData(static_cast<u32>(type));
-        if (pData != nullptr) {
-            return pData->mParam;
-        } else {
-            return 0.0f;
-        }
-    } else {
-        return 0.0f;
-    }
-}
-
-nObjCollision::SHRINK_BLOW_TYPE sObjCollision::getShrinkBlowTypeShrink(u32 shrinkType, bool isAir) const {
-    u32 shblType = nObjCollision::SHRINK_BLOW_TYPE_NON;
-    switch (shrinkType) {
-    case 1:
-        shblType = nObjCollision::SHRINK_BLOW_TYPE_SHRINK_S;
-        break;
-    case 2:
-        shblType = nObjCollision::SHRINK_BLOW_TYPE_SHRINK_L;
-        break;
-    default:
-        return nObjCollision::SHRINK_BLOW_TYPE_NON;
-    }
-    if (isAir) {
-        shblType |= nObjCollision::SHTINK_BLOW_AIR_MASK;
-    }
-    return static_cast<nObjCollision::SHRINK_BLOW_TYPE>(shblType);
-}
-
-nObjCollision::SHRINK_BLOW_TYPE sObjCollision::getShrinkBlowTypeBlow(u32 blowType, bool isAir) const {
-    if ((blowType - 1u) <= 3u) {
-        return static_cast<nObjCollision::SHRINK_BLOW_TYPE>(!isAir ? [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 2; case 1u: return 3; case 2u: return 4; case 3u: return 5; default: return 2; } }(blowType - 1u) : ([](unsigned int x) -> unsigned int { switch (x) { case 0u: return 2; case 1u: return 3; case 2u: return 4; case 3u: return 5; default: return 2; } }(blowType - 1u) | 256u));
-    } else {
-        return nObjCollision::SHRINK_BLOW_TYPE_NON;
-    }
-}
-
-nObjCollision::SHRINK_BLOW_TYPE sObjCollision::getShrinkBlowTypeWind(bool isAir) const {
-    return !isAir ? nObjCollision::SHRINK_BLOW_TYPE_BLOW_WIND : nObjCollision::SHRINK_BLOW_TYPE_BLOW_WIND_AIR;
-}
-
-f32 sObjCollision::getCaughtDamageRate(nCatch::CATCH_TYPE type) const {
-    if (type < mpCaughtDamageRateRefTbl->getDataNum()) {
-        const cCaughtDamageRateReference* pRefData = mpCaughtDamageRateRefTbl->getData(type);
-        if (pRefData != nullptr && pRefData->mReferenceIndex < mpCaughtDamageRateTbl->getDataNum()) {
-            const cCaughtDamageRate* pDmRate = mpCaughtDamageRateTbl->getData(pRefData->mReferenceIndex);
-            if (pDmRate != nullptr) {
-                return pDmRate->mDamageRate;
-            }
-        }
-    }
-    return 1.0f;
 }
 
 void sObjCollision::createResource() {
@@ -1043,95 +501,419 @@ void sObjCollision::createResource() {
     pErosoinShakeConvert->release();
 }
 
-void sObjCollision::releaseResource() {
-    if (mpDmLvAdjRes != nullptr) {
-        mpDmLvAdjRes->release();
-        mpDmLvAdjRes = nullptr;
+void sObjCollision::move() {
+    if (!mIsReady) {
+        mIsReady = true;
     }
-    if (mpDmAtdmAdjResHM != nullptr) {
-        mpDmAtdmAdjResHM->release();
-        mpDmAtdmAdjResHM = nullptr;
+    cheatCheck();
+}
+
+void sObjCollision::cheatCheck() {
+    mSendInterval = sMain::getInstance()->mDeltaTime + mSendInterval;
+    if (450.0f > mSendInterval) {
+    } else {
+        if (mCntCheatHpAlter_PL != 0) {
+            mCntCheatHpAlter_PL = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(3));
+        }
+        if (mCntCheatHpAlter_EM != 0) {
+            mCntCheatHpAlter_EM = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(4));
+        }
+        if (mCntCheatHpZero_EM != 0) {
+            mCntCheatHpZero_EM = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(1));
+        }
+        if (mCntCheatDead_EM != 0) {
+            mCntCheatDead_EM = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(1));
+        }
+        if (mCntCheatHpAlter_Other != 0) {
+            mCntCheatHpAlter_Other = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(4));
+        }
+        if (mCntCheatInvFlag_PL != 0) {
+            mCntCheatInvFlag_PL = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(11));
+        }
+        if (mCntCheatInvFlag_EM != 0) {
+            mCntCheatInvFlag_EM = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(12));
+        }
+        if (mCntCheatInvFlagGold_PL != 0) {
+            mCntCheatInvFlagGold_PL = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(13));
+        }
+        if (mCntCheatInvFlag_Other != 0) {
+            mCntCheatInvFlag_Other = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(14));
+        }
+        if (mCntCheatDamageBig != 0) {
+            mCntCheatDamageBig = 0;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(static_cast<u8>(2));
+        }
+        mSendInterval = 0.0f;
     }
-    if (mpDmAtdmAdjResEM != nullptr) {
-        mpDmAtdmAdjResEM->release();
-        mpDmAtdmAdjResEM = nullptr;
+}
+
+void sObjCollision::setupBeforeUnitMove() {
+    clearHitCache();
+}
+
+cObjHitCache* sObjCollision::allocObjHitTempCache(nObjCollision::HIT_CACHE_HANDLE& handle) {
+    handle = 0xffffffffu;
+    u32 thread_index = sMain::getInstance()->getJobThreadIndex();
+    u16 cacheIndex = mCacheNum[thread_index]++;
+    if (cacheIndex < 1024) {
+        handle = (thread_index << 16) | cacheIndex;
+        return &mHitCacheTempArray[thread_index][cacheIndex];
     }
-    if (mpDmAtdmAdjRateRes != nullptr) {
-        mpDmAtdmAdjRateRes->release();
-        mpDmAtdmAdjRateRes = nullptr;
+    return nullptr;
+}
+
+cObjHitCache* sObjCollision::getObjHitTempCache(const nObjCollision::HIT_CACHE_HANDLE handle) {
+    u32 thread_index = handle >> 16;
+    u16 cacheIndex = static_cast<u16>(handle);
+    return &this->mHitCacheTempArray[thread_index][cacheIndex];
+}
+
+u64 sObjCollision::makeParamUID(u32 tableUID, u32 index) const {
+    u64 uID = (static_cast<u64>(tableUID) << 32) | index;
+    return uID;
+}
+
+u32 sObjCollision::extractTableUID(u64 paramUID) const {
+    return static_cast<u32>(paramUID >> 32);
+}
+
+u32 sObjCollision::extractParamIndex(u64 paramUID) const {
+    return static_cast<unsigned int>(paramUID);
+}
+
+void sObjCollision::registResFromObjCol(rObjCollision* pObjCollision) {
+    if (pObjCollision == nullptr) {
+        return;
     }
-    if (mpShBlValue != nullptr) {
-        mpShBlValue->release();
-        mpShBlValue = nullptr;
+    u32 pathID = getPathID(pObjCollision);
+    u64 t1 = pathID;
+    if (pObjCollision->mpAttackParam != nullptr) {
+        pObjCollision->mpAttackParam->mUParam64[0] = t1;
+        registAttackParamTable(pObjCollision->mpAttackParam, false);
     }
-    if (mpJobAdjRes != nullptr) {
-        mpJobAdjRes->release();
-        mpJobAdjRes = nullptr;
+    if (pObjCollision->mpCollNode != nullptr) {
+        pObjCollision->mpCollNode->mUParam64[0] = t1;
+        registCollNodeTable(pObjCollision->mpCollNode, false);
     }
-    if (mpEmDamageDirInfo != nullptr) {
-        mpEmDamageDirInfo->release();
-        mpEmDamageDirInfo = nullptr;
+}
+
+void sObjCollision::registAttackParamTable(rAttackParam* pTable, bool isUseResID) {
+    if (mpAttackParamManager == nullptr || pTable == nullptr) {
+        return;
     }
-    if (mpDmVecWeightParam != nullptr) {
-        mpDmVecWeightParam->release();
-        mpDmVecWeightParam = nullptr;
+    if (pTable->getDataNum() == 0) {
+        return;
     }
-    if (mpAdjLimitParamRes != nullptr) {
-        mpAdjLimitParamRes->release();
-        mpAdjLimitParamRes = nullptr;
+    u64 uID;
+    {
+        s32 Num = pTable->getDataNum();
+        for (s32 i = 0; i < Num; ++i) {
+            cAttackParam* pAtk = pTable->getData(i);
+            if (pAtk != nullptr) {
+                pAtk->mIndex = i;
+            }
+        }
     }
-    if (mpJobPawnAdjParamRes != nullptr) {
-        mpJobPawnAdjParamRes->release();
-        mpJobPawnAdjParamRes = nullptr;
+    if (isUseResID) {
+        u32 pathID = getPathID(pTable);
+        uID = pathID;
+        pTable->mUParam64[0] = uID;
+    } else {
+        uID = pTable->mUParam64[0];
     }
-    if (mpLvPawnAdjParamRes != nullptr) {
-        mpLvPawnAdjParamRes->release();
-        mpLvPawnAdjParamRes = nullptr;
+    mpAttackParamManager->registParam(pTable, uID);
+}
+
+void sObjCollision::releaseResFromObjCol(rObjCollision* pObjCollision) {
+    if (pObjCollision == nullptr) {
+        return;
     }
-    if (mpDamageSaveEmLvParam != nullptr) {
-        mpDamageSaveEmLvParam->release();
-        mpDamageSaveEmLvParam = nullptr;
+    rAttackParam* t0 = pObjCollision->mpAttackParam;
+    if (t0 != nullptr) {
+        if (mpAttackParamManager != nullptr) {
+            if (t0->getDataNum() != 0) {
+                mpAttackParamManager->releaseParam(t0->mUParam64[0]);
+                rCollNode* t1 = pObjCollision->mpCollNode;
+                if (t1 != nullptr) {
+                    if (mpCollNodeManager != nullptr) {
+                        if (t1->getDataNum() != 0) {
+                            mpCollNodeManager->releaseParam(t1->mUParam64[0]);
+                        }
+                    }
+                }
+            } else {
+                rCollNode* t1 = pObjCollision->mpCollNode;
+                if (t1 != nullptr) {
+                    if (mpCollNodeManager != nullptr) {
+                        if (t1->getDataNum() != 0) {
+                            mpCollNodeManager->releaseParam(t1->mUParam64[0]);
+                        }
+                    }
+                }
+            }
+        } else {
+            rCollNode* t1 = pObjCollision->mpCollNode;
+            if (t1 != nullptr) {
+                if (mpCollNodeManager != nullptr) {
+                    if (t1->getDataNum() != 0) {
+                        mpCollNodeManager->releaseParam(t1->mUParam64[0]);
+                    }
+                }
+            }
+        }
+    } else {
+        rCollNode* t1 = pObjCollision->mpCollNode;
+        if (t1 != nullptr) {
+            if (mpCollNodeManager != nullptr) {
+                if (t1->getDataNum() != 0) {
+                    mpCollNodeManager->releaseParam(t1->mUParam64[0]);
+                }
+            }
+        }
     }
-    if (mpBlowSaveEmLvParam != nullptr) {
-        mpBlowSaveEmLvParam->release();
-        mpBlowSaveEmLvParam = nullptr;
+}
+
+void sObjCollision::releaseAttackParamTable(rAttackParam* pTable) {
+    if (pTable == nullptr) {
+        return;
     }
-    if (mpDamageSpecialAdj != nullptr) {
-        mpDamageSpecialAdj->release();
-        mpDamageSpecialAdj = nullptr;
+    if (mpAttackParamManager == nullptr) {
+        return;
     }
-    if (mpSystemParamRes != nullptr) {
-        mpSystemParamRes->release();
-        mpSystemParamRes = nullptr;
+    if (pTable->getDataNum() == 0) {
+        return;
     }
-    if (mpPawnConstantParamRes != nullptr) {
-        mpPawnConstantParamRes->release();
-        mpPawnConstantParamRes = nullptr;
+    mpAttackParamManager->releaseParam(pTable->mUParam64[0]);
+}
+
+void sObjCollision::releaseResFromObjColPath(MT_CTSTR objColPath) {
+    u32 pathID = makePathID(objColPath);
+    u64 uID = pathID;
+    if (mpAttackParamManager != nullptr) {
+        mpAttackParamManager->releaseParam(uID);
     }
-    if (mpPushRateMoveMove != nullptr) {
-        mpPushRateMoveMove->release();
-        mpPushRateMoveMove = nullptr;
+    if (mpCollNodeManager != nullptr) {
+        mpCollNodeManager->releaseParam(uID);
     }
-    if (mpPushRateStopMove != nullptr) {
-        mpPushRateStopMove->release();
-        mpPushRateStopMove = nullptr;
+}
+
+bool sObjCollision::isDamageApply(uDDOModel* pAttacker, uDDOModel* pDefender, cHitInfoAfter* pHitInfo) const {
+        bool isApply = true;
+    if (pDefender == nullptr || !pDefender->isMaster()) {
+        isApply = false;
     }
-    if (mpPushRateFix != nullptr) {
-        mpPushRateFix->release();
-        mpPushRateFix = nullptr;
+        if (!pHitInfo->mIsReceiveInfo) {
+            nObjCollision::CALC_DAMADE_MODE calcMode = sObjCollision::getInstance()->getCalcMode(pAttacker, pDefender, nObjCollision::KIND_CALC_DMAGE);
+            if (calcMode != nObjCollision::MODE_LOCAL_ACT) {
+                isApply = false;
+            }
+        }
+        return isApply;
+}
+
+__attribute__((weak)) nObjCollision::CALC_DAMADE_MODE sObjCollision::getCalcMode(uDDOModel* pAttacker, uDDOModel* pDefender, nObjCollision::CALC_DAMADE_KIND kind) {
+    DDON_STUB("sObjCollision::getCalcMode")
+    return {};
+}
+
+const cShrinkBlowValue* sObjCollision::getShBlValue(nObjCollision::SHRINK_BLOW_TYPE type, u32 Lv) {
+    cShrinkBlowValue* v2_0;
+    if (mpShBlValue == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 dataNum = mpShBlValue->getDataNum();
+        if (dataNum == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                cShrinkBlowValue* t0 = mpShBlValue->getData(i0_2);
+                if (t0 != nullptr) {
+                    if (t0->mDamageType == static_cast<unsigned int>(type)) {
+                        if (t0->mLv == Lv) {
+                            v2_0 = t0;
+                            break;
+                        }
+                    }
+                }
+                if ((i0_2 + 1u) < dataNum) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
     }
-    if (mpCaughtDamageRateRefTbl != nullptr) {
-        mpCaughtDamageRateRefTbl->release();
-        mpCaughtDamageRateRefTbl = nullptr;
+    return v2_0;
+}
+
+const cEmDamageDirInfo* sObjCollision::getEmDamageDirShrinkInfo(nEnemy::EM_CLASS_TYPE emType, u32 shrinkType, bool isAir) {
+    nObjCollision::SHRINK_BLOW_TYPE shblType = getShrinkBlowTypeShrink(shrinkType, isAir);
+    return getEmDamageDirInfo(emType, shblType);
+}
+
+nObjCollision::SHRINK_BLOW_TYPE sObjCollision::getShrinkBlowTypeShrink(u32 shrinkType, bool isAir) const {
+    u32 shblType = nObjCollision::SHRINK_BLOW_TYPE_NON;
+    switch (shrinkType) {
+    case 1:
+        shblType = nObjCollision::SHRINK_BLOW_TYPE_SHRINK_S;
+        break;
+    case 2:
+        shblType = nObjCollision::SHRINK_BLOW_TYPE_SHRINK_L;
+        break;
+    default:
+        return nObjCollision::SHRINK_BLOW_TYPE_NON;
     }
-    if (mpCaughtDamageRateTbl != nullptr) {
-        mpCaughtDamageRateTbl->release();
-        mpCaughtDamageRateTbl = nullptr;
+    if (isAir) {
+        shblType |= nObjCollision::SHTINK_BLOW_AIR_MASK;
     }
-    if (mpErosionShakeConvert != nullptr) {
-        mpErosionShakeConvert->release();
-        mpErosionShakeConvert = nullptr;
+    return static_cast<nObjCollision::SHRINK_BLOW_TYPE>(shblType);
+}
+
+const cEmDamageDirInfo* sObjCollision::getEmDamageDirBlowInfo(nEnemy::EM_CLASS_TYPE emType, u32 blowType, bool isAir) {
+    unsigned int i0_2;
+    u32 v0_9;
+    unsigned int v0_10;
+    cEmDamageDirInfo* v2_0;
+    if ((blowType - 1u) <= 3u) {
+        unsigned int t0 = [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 2; case 1u: return 3; case 2u: return 4; case 3u: return 5; default: return 2; } }(blowType - 1u);
+        rEmDamageDirInfo* t1 = mpEmDamageDirInfo;
+        if (t1 == nullptr) {
+            v2_0 = nullptr;
+            return v2_0;
+        } else {
+            v0_9 = t1->getDataNum();
+            if (v0_9 == 0) {
+                v2_0 = nullptr;
+                return v2_0;
+            } else {
+                i0_2 = 0;
+                v0_10 = !isAir ? t0 : (t0 | 256u);
+            }
+        }
+    } else {
+        rEmDamageDirInfo* t1 = mpEmDamageDirInfo;
+        if (t1 == nullptr) {
+            v2_0 = nullptr;
+            return v2_0;
+        } else {
+            v0_9 = t1->getDataNum();
+            if (v0_9 == 0) {
+                v2_0 = nullptr;
+                return v2_0;
+            } else {
+                i0_2 = 0;
+                v0_10 = 263;
+            }
+        }
     }
+    for (;;) {
+        rEmDamageDirInfo* t3 = mpEmDamageDirInfo;
+        cEmDamageDirInfo* t4 = t3->getData(i0_2);
+        if (t4 != nullptr) {
+            if (t4->mEmCategory == static_cast<unsigned int>(emType)) {
+                if (t4->mDmReactionType == v0_10) {
+                    v2_0 = t4;
+                    break;
+                }
+            }
+        }
+        if ((i0_2 + 1u) < v0_9) {
+            i0_2 += 1u;
+        } else {
+            v2_0 = nullptr;
+            break;
+        }
+    }
+    return v2_0;
+}
+
+nObjCollision::SHRINK_BLOW_TYPE sObjCollision::getShrinkBlowTypeBlow(u32 blowType, bool isAir) const {
+    if ((blowType - 1u) <= 3u) {
+        return static_cast<nObjCollision::SHRINK_BLOW_TYPE>(!isAir ? [](unsigned int x) -> unsigned int { switch (x) { case 0u: return 2; case 1u: return 3; case 2u: return 4; case 3u: return 5; default: return 2; } }(blowType - 1u) : ([](unsigned int x) -> unsigned int { switch (x) { case 0u: return 2; case 1u: return 3; case 2u: return 4; case 3u: return 5; default: return 2; } }(blowType - 1u) | 256u));
+    } else {
+        return nObjCollision::SHRINK_BLOW_TYPE_NON;
+    }
+}
+
+const cEmDamageDirInfo* sObjCollision::getEmDamageDirStormInfo(nEnemy::EM_CLASS_TYPE emType, bool isAir) {
+    nObjCollision::SHRINK_BLOW_TYPE type = getShrinkBlowTypeWind(isAir);
+    return getEmDamageDirInfo(emType, type);
+}
+
+nObjCollision::SHRINK_BLOW_TYPE sObjCollision::getShrinkBlowTypeWind(bool isAir) const {
+    return !isAir ? nObjCollision::SHRINK_BLOW_TYPE_BLOW_WIND : nObjCollision::SHRINK_BLOW_TYPE_BLOW_WIND_AIR;
+}
+
+const cCalcDamageLvAdj* sObjCollision::getLvAdjData(uDDOModel* pAttcker, uDDOModel* pDefender) const {
+    if (pAttcker == nullptr || pDefender == nullptr) {
+        return nullptr;
+    }
+    rCalcDamageLvAdj* pRes = getDmLvAdjRes();
+    if (pRes == nullptr) {
+        return nullptr;
+    }
+    u32 dataNum = pRes->getDataNum();
+    if (dataNum == 0) {
+        return nullptr;
+    }
+    s32 diff = pAttcker->getLv() - pDefender->getLv();
+    for (u32 i = 0; i < dataNum; ++i) {
+        const cCalcDamageLvAdj* pData = pRes->getData(i);
+        if (pData != nullptr) {
+            if (diff <= pData->mLvDiff) {
+                return pData;
+            }
+        }
+    }
+    const cCalcDamageLvAdj* pData = pRes->getData(dataNum - 1);
+    return pData;
+}
+
+const cDmVecWeightParam* sObjCollision::getDmVecWeightParam(f32 weight) {
+    cDmVecWeightParam* v2_8;
+    if (mpDmVecWeightParam == nullptr) {
+        v2_8 = nullptr;
+    } else {
+        u32 dataNum = mpDmVecWeightParam->getDataNum();
+        if (dataNum == 0) {
+            v2_8 = nullptr;
+        } else {
+            unsigned int i0_3 = 0;
+            cDmVecWeightParam* v0_10 = nullptr;
+            cDmVecWeightParam* v1_0;
+            for (;;) {
+                cDmVecWeightParam* t0 = mpDmVecWeightParam->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (weight > t0->mWeight) {
+                        v1_0 = t0;
+                    } else {
+                        v2_8 = v0_10;
+                        break;
+                    }
+                } else {
+                    v1_0 = v0_10;
+                }
+                if ((i0_3 + 1u) < dataNum) {
+                    i0_3 += 1u;
+                    v0_10 = v1_0;
+                } else {
+                    v2_8 = v1_0;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_8;
 }
 
 f32 sObjCollision::getGuardAtkAdjMax(nObjCollision::GUARD_ATTACK_ADJ_TYPE type) const {
@@ -1438,27 +1220,6 @@ f32 sObjCollision::getStaminaHealDefAdjMin(nObjCollision::STAMINA_HEAL_DEFENCE_A
     }
 }
 
-f32 sObjCollision::getHolyAbsorpMax() const {
-    if (mpAdjLimitParamData != nullptr) {
-        return static_cast<float>(mpAdjLimitParamData->mHolyAbsorpMax);
-    } else {
-        return 0.0f;
-    }
-}
-
-f32 sObjCollision::getHolyAbsorpMin() const {
-    // Approximate from the ELF
-    if (mpAdjLimitParamData != nullptr) {
-        if (1.1920929e-7f > static_cast<float>(mpAdjLimitParamData->mHolyAbsorpMin)) {
-            return 0.0f;
-        } else {
-            return static_cast<float>(mpAdjLimitParamData->mHolyAbsorpMin);
-        }
-    } else {
-        return 0.0f;
-    }
-}
-
 f32 sObjCollision::getHpDamageMax() const {
     if (mpAdjLimitParamData != nullptr) {
         return mpAdjLimitParamData->mDamageMax;
@@ -1473,6 +1234,222 @@ f32 sObjCollision::getHpDamageMin() const {
     } else {
         return 0.0f;
     }
+}
+
+f32 sObjCollision::getHolyAbsorpMax() const {
+    if (mpAdjLimitParamData != nullptr) {
+        return static_cast<float>(mpAdjLimitParamData->mHolyAbsorpMax);
+    } else {
+        return 0.0f;
+    }
+}
+
+f32 sObjCollision::getHolyAbsorpMin() const {
+    if (mpAdjLimitParamData == nullptr) {
+        return 0.0f;
+    }
+    if (static_cast<f32>(static_cast<s32>(mpAdjLimitParamData->mHolyAbsorpMin)) < FLT_EPSILON) {
+        return 0.0f;
+    }
+    return static_cast<f32>(mpAdjLimitParamData->mHolyAbsorpMin);
+}
+
+f32 sObjCollision::getSystemParam(sObjCollision::SYS_PARAM_TYPE type) const {
+    if (mpSystemParamRes != nullptr) {
+        const cAdjustParam* pData = mpSystemParamRes->getData(static_cast<u32>(type));
+        if (pData != nullptr) {
+            return pData->mParam;
+        } else {
+            return 0.0f;
+        }
+    } else {
+        return 0.0f;
+    }
+}
+
+f32 sObjCollision::getPawnConstantParam(sObjCollision::PAWN_CONSTANT_PARAM type) const {
+    if (mpPawnConstantParamRes != nullptr) {
+        const cAdjustParam* pData = mpPawnConstantParamRes->getData(static_cast<u32>(type));
+        if (pData != nullptr) {
+            return pData->mParam;
+        } else {
+            return 0.0f;
+        }
+    } else {
+        return 0.0f;
+    }
+}
+
+const cDmJobAdjParam* sObjCollision::getDmJobAdjParam(nHuman::JOB_ENUM jobID) {
+    cDmJobAdjParam* v2_0;
+    if (mpJobAdjRes == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 dataNum = mpJobAdjRes->getDataNum();
+        if (dataNum == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                cDmJobAdjParam* t0 = mpJobAdjRes->getData(i0_2);
+                if (t0 != nullptr) {
+                    if (t0->mJobType == static_cast<unsigned int>(jobID)) {
+                        v2_0 = t0;
+                        break;
+                    }
+                }
+                if ((i0_2 + 1u) < dataNum) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
+}
+
+const cDmJobPawnAdjParam* sObjCollision::getDmJobPawnAdjParam(nHuman::JOB_ENUM jobID) {
+    cDmJobPawnAdjParam* v2_0;
+    if (mpJobPawnAdjParamRes == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 dataNum = mpJobPawnAdjParamRes->getDataNum();
+        if (dataNum == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                cDmJobPawnAdjParam* t0 = mpJobPawnAdjParamRes->getData(i0_2);
+                if (t0 != nullptr) {
+                    if (t0->mJobType == static_cast<unsigned int>(jobID)) {
+                        v2_0 = t0;
+                        break;
+                    }
+                }
+                if ((i0_2 + 1u) < dataNum) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
+}
+
+const cDmLvPawnAdjParam* sObjCollision::getDmLvPawnAdjParam(u32 keyLv) {
+    cDmLvPawnAdjParam* v2_0;
+    if (mpLvPawnAdjParamRes == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 dataNum = mpLvPawnAdjParamRes->getDataNum();
+        if (dataNum == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                cDmLvPawnAdjParam* t0 = mpLvPawnAdjParamRes->getData(i0_2);
+                if (t0 != nullptr) {
+                    if (t0->mKeyLv == keyLv) {
+                        v2_0 = t0;
+                        break;
+                    }
+                }
+                if ((i0_2 + 1u) < dataNum) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
+}
+
+const cDamageSaveEmLvParam* sObjCollision::getDamageSaveEmLvParam(u32 keyLv) {
+    cDamageSaveEmLvParam* v2_0;
+    if (mpDamageSaveEmLvParam == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 dataNum = mpDamageSaveEmLvParam->getDataNum();
+        if (dataNum == 0) {
+            v2_0 = nullptr;
+        } else {
+            cDamageSaveEmLvParam* t0 = mpDamageSaveEmLvParam->getData(0u);
+            if (t0 == nullptr) {
+                v2_0 = nullptr;
+            } else {
+                if (keyLv < t0->mKeyLv) {
+                    v2_0 = nullptr;
+                } else {
+                    for (unsigned int i0_2 = 0;;) {
+                        cDamageSaveEmLvParam* t1 = mpDamageSaveEmLvParam->getData(i0_2);
+                        if (t1 != nullptr) {
+                            if (keyLv >= t1->mKeyLv) {
+                                v2_0 = t1;
+                                break;
+                            }
+                        }
+                        if ((i0_2 + 1u) < dataNum) {
+                            i0_2 += 1u;
+                        } else {
+                            v2_0 = nullptr;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return v2_0;
+}
+
+const cBlowSaveEmLvParam* sObjCollision::getBlowSaveEmLvParam(u32 keyLv) {
+    cBlowSaveEmLvParam* v2_0;
+    if (mpBlowSaveEmLvParam == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 dataNum = mpBlowSaveEmLvParam->getDataNum();
+        if (dataNum == 0) {
+            v2_0 = nullptr;
+        } else {
+            cBlowSaveEmLvParam* t0 = mpBlowSaveEmLvParam->getData(0u);
+            if (t0 == nullptr) {
+                v2_0 = nullptr;
+            } else {
+                if (keyLv < t0->mKeyLv) {
+                    v2_0 = nullptr;
+                } else {
+                    for (unsigned int i0_2 = 0;;) {
+                        cBlowSaveEmLvParam* t1 = mpBlowSaveEmLvParam->getData(i0_2);
+                        if (t1 != nullptr) {
+                            if (keyLv >= t1->mKeyLv) {
+                                v2_0 = t1;
+                                break;
+                            }
+                        }
+                        if ((i0_2 + 1u) < dataNum) {
+                            i0_2 += 1u;
+                        } else {
+                            v2_0 = nullptr;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return v2_0;
+}
+
+const cDamageSpecialAdj* sObjCollision::getDamageSpecialAdj(nObjCollision::DAMAGE_SPECIAL_ADJ adjType) {
+    if (mpDamageSpecialAdj != nullptr) {
+        if (static_cast<unsigned int>(adjType) < mpDamageSpecialAdj->getDataNum()) {
+            return mpDamageSpecialAdj->getData(static_cast<u32>(adjType));
+        }
+    }
+    return nullptr;
 }
 
 f32 sObjCollision::findErosionCoreAddTime(f32 shakesRate) const {
@@ -1509,6 +1486,38 @@ f32 sObjCollision::findErosionCoreAddTime(f32 shakesRate) const {
         }
     }
     return v3_9;
+}
+
+f32 sObjCollision::getCaughtDamageRate(nCatch::CATCH_TYPE type) const {
+    if (type < mpCaughtDamageRateRefTbl->getDataNum()) {
+        const cCaughtDamageRateReference* pRefData = mpCaughtDamageRateRefTbl->getData(type);
+        if (pRefData != nullptr && pRefData->mReferenceIndex < mpCaughtDamageRateTbl->getDataNum()) {
+            const cCaughtDamageRate* pDmRate = mpCaughtDamageRateTbl->getData(pRefData->mReferenceIndex);
+            if (pDmRate != nullptr) {
+                return pDmRate->mDamageRate;
+            }
+        }
+    }
+    return 1.0f;
+}
+
+rAttackParam* sObjCollision::findAttackParamTable(u64 uID) const {
+    if (mpAttackParamManager == nullptr) {
+        return nullptr;
+    }
+    return mpAttackParamManager->findParam(uID);
+}
+
+const cCollNode* sObjCollision::findCollNode(u64 uID, s32 index) const {
+    if (mpCollNodeManager == nullptr) {
+        return nullptr;
+    }
+    rCollNode* pParamTable = mpCollNodeManager->findParam(uID);
+    if (pParamTable == nullptr) {
+        return nullptr;
+    }
+    cCollNode* pParam = pParamTable->getData(index);
+    return pParam;
 }
 
 void sObjCollision::addModelList(cModelList& ModelList, uDDOModel* pModel) {
@@ -1614,23 +1623,17 @@ void sObjCollision::clearModelList(cModelList& ModelList) {
     }
 }
 
-inline sObjCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sObjCollision::MyDTI sObjCollision::DTI("sObjCollision", &::cSystem::DTI, 0x84128ul, 0u, 0u);
-
-sObjCollision* sObjCollision::mpInstance;
-
-MtObject* sObjCollision::MyDTI::newInstance() const {
-    return new (16u) sObjCollision;
+const MtDTI& sObjCollision::getDTI() const {
+    return sObjCollision::DTI;
 }
-
-template MtTypedArray<sObjCollision::cParamInfo<rAttackParam> >::~MtTypedArray();
 
 template MtTypedArray<sObjCollision::cParamInfo<rCollNode> >::~MtTypedArray();
 
-template const MtDTI& sObjCollision::cParamInfo<rAttackParam>::getDTI() const;
+template MtTypedArray<sObjCollision::cParamInfo<rAttackParam> >::~MtTypedArray();
 
 template const MtDTI& sObjCollision::cParamInfo<rCollNode>::getDTI() const;
+
+template const MtDTI& sObjCollision::cParamInfo<rAttackParam>::getDTI() const;
 
 template <typename T>
 void sObjCollision::cParamInfo<T>::createProperty(MtPropertyList& s) {
@@ -1638,9 +1641,9 @@ void sObjCollision::cParamInfo<T>::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mUID", &this->mUID, 0u, 0u);
 }
 
-template void sObjCollision::cParamInfo<rAttackParam>::createProperty(MtPropertyList&);
-
 template void sObjCollision::cParamInfo<rCollNode>::createProperty(MtPropertyList&);
+
+template void sObjCollision::cParamInfo<rAttackParam>::createProperty(MtPropertyList&);
 
 template <typename T>
 sObjCollision::cParamInfo<T>::~cParamInfo() {
@@ -1651,9 +1654,9 @@ sObjCollision::cParamInfo<T>::~cParamInfo() {
     this->mpParam = nullptr;
 }
 
-template sObjCollision::cParamInfo<rAttackParam>::~cParamInfo();
-
 template sObjCollision::cParamInfo<rCollNode>::~cParamInfo();
+
+template sObjCollision::cParamInfo<rAttackParam>::~cParamInfo();
 
 template <typename T>
 MtObject* sObjCollision::cParamInfo<T>::MyDTI::newInstance() const {
@@ -1664,15 +1667,75 @@ template MtObject* sObjCollision::cParamInfo<rAttackParam>::MyDTI::newInstance()
 
 template MtObject* sObjCollision::cParamInfo<rCollNode>::MyDTI::newInstance() const;
 
-template const MtDTI& sObjCollision::cParamInfoManager<rAttackParam>::getDTI() const;
-
 template const MtDTI& sObjCollision::cParamInfoManager<rCollNode>::getDTI() const;
+
+template const MtDTI& sObjCollision::cParamInfoManager<rAttackParam>::getDTI() const;
 
 template <typename rParamType>
 sObjCollision::cParamInfoManager<rParamType>::~cParamInfoManager() {
 }
 
+template sObjCollision::cParamInfoManager<rCollNode>::~cParamInfoManager();
+
 template sObjCollision::cParamInfoManager<rAttackParam>::~cParamInfoManager();
 
-template sObjCollision::cParamInfoManager<rCollNode>::~cParamInfoManager();
+template <typename rParamType>
+void sObjCollision::cParamInfoManager<rParamType>::registParam(rParamType* pParam, u64 uID) {
+    if (pParam == nullptr) {
+        return;
+    }
+    sObjCollision::getInstance()->lock();
+    s32 index = findParamStoredIndex(uID);
+    cParamInfo<rParamType>* pInfo = nullptr;
+    if (index == INVALID_INDEX) {
+        pInfo = new (16u) cParamInfo<rParamType>(pParam, uID);
+        if (pInfo != nullptr) {
+            pInfo->addCount();
+            mTableInfoArray.add(pInfo);
+        }
+    } else {
+        pInfo = mTableInfoArray.at(index);
+        if (pInfo != nullptr) {
+            pInfo->addCount();
+        }
+    }
+    sObjCollision::getInstance()->unlock();
+}
+
+template void sObjCollision::cParamInfoManager<rAttackParam>::registParam(rAttackParam*, long unsigned int);
+
+template void sObjCollision::cParamInfoManager<rCollNode>::registParam(rCollNode*, long unsigned int);
+
+template <typename rParamType>
+void sObjCollision::cParamInfoManager<rParamType>::releaseParam(u64 id) {
+    sObjCollision::getInstance()->lock();
+    s32 index = findParamStoredIndex(id);
+    if (index == INVALID_INDEX) {
+        sObjCollision::getInstance()->unlock();
+        return;
+    }
+    cParamInfo<rParamType>* pInfo = mTableInfoArray.at(index);
+    if (pInfo == nullptr) {
+        sObjCollision::getInstance()->unlock();
+        return;
+    }
+    pInfo->subCount();
+    if (pInfo->getCount() == 0) {
+        mTableInfoArray.erase(index);
+    }
+    sObjCollision::getInstance()->unlock();
+}
+
+template void sObjCollision::cParamInfoManager<rAttackParam>::releaseParam(long unsigned int);
+
+template void sObjCollision::cParamInfoManager<rCollNode>::releaseParam(long unsigned int);
+
+template <typename rParamType>
+MtObject* sObjCollision::cParamInfoManager<rParamType>::MyDTI::newInstance() const {
+    return new (16u) cParamInfoManager;
+}
+
+template MtObject* sObjCollision::cParamInfoManager<rAttackParam>::MyDTI::newInstance() const;
+
+template MtObject* sObjCollision::cParamInfoManager<rCollNode>::MyDTI::newInstance() const;
 

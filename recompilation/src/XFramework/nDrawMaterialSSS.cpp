@@ -18,11 +18,67 @@
 #define DDON_STUB(name)
 #endif
 
+inline nDraw::MaterialSSS::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::MaterialSSS::MyDTI nDraw::MaterialSSS::DTI("nDraw::MaterialSSS", &::nDraw::Material::DTI, 384ul, 0u, 0u);
+
+MtObject* nDraw::MaterialSSS::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::MaterialSSS;
+}
+
 void nDraw::MaterialSSS::usage() {
 }
 
-const MtDTI& nDraw::MaterialSSS::getDTI() const {
-    return nDraw::MaterialSSS::DTI;
+nDraw::MaterialSSS::~MaterialSSS() {
+    releaseTexture();
+}
+
+void nDraw::MaterialSSS::releaseTexture() {
+    if (mpLightMaskTexture != nullptr) {
+        mpLightMaskTexture->release();
+        mpLightMaskTexture = nullptr;
+    }
+    if (mpDistortionTexture != nullptr) {
+        mpDistortionTexture->release();
+        mpDistortionTexture = nullptr;
+    }
+    if (mpTempTexture != nullptr) {
+        mpTempTexture->release();
+        mpTempTexture = nullptr;
+    }
+    if (mpDiffuseTexture[0] != nullptr) {
+        mpDiffuseTexture[0]->release();
+        mpDiffuseTexture[0] = nullptr;
+    }
+    if (mpDiffuseTexture[1] != nullptr) {
+        mpDiffuseTexture[1]->release();
+        mpDiffuseTexture[1] = nullptr;
+    }
+    if (mpDiffuseTexture[2] != nullptr) {
+        mpDiffuseTexture[2]->release();
+        mpDiffuseTexture[2] = nullptr;
+    }
+    if (mpDiffuseTexture[3] != nullptr) {
+        mpDiffuseTexture[3]->release();
+        mpDiffuseTexture[3] = nullptr;
+    }
+    if (mpDiffuseTexture[4] != nullptr) {
+        mpDiffuseTexture[4]->release();
+        mpDiffuseTexture[4] = nullptr;
+    }
+    if (mpDiffuseTexture[5] != nullptr) {
+        mpDiffuseTexture[5]->release();
+        mpDiffuseTexture[5] = nullptr;
+    }
+}
+
+void nDraw::MaterialSSS::createTexture() {
+    mpLightMaskTexture = new (16u) Texture(mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0u, nullptr, 0u, nullptr, TEXMEMORY_VRAM);
+    mpDistortionTexture = new (16u) Texture(getDTI().getName(), "Distortion texture", mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0u, TEXMEMORY_VRAM);
+    mpTempTexture = new (16u) Texture(getDTI().getName(), "Temp texture", mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0x408000u, TEXMEMORY_VRAM);
+    for (u32 i = 0; i < mLayerNum; i++) {
+        mpDiffuseTexture[i] = new (16u) Texture(mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0x408000u, nullptr, 0u, nullptr, TEXMEMORY_VRAM);
+    }
 }
 
 void nDraw::MaterialSSS::createProperty(MtPropertyList& s) {
@@ -55,9 +111,56 @@ void nDraw::MaterialSSS::update(f32 dt) {
     }
 }
 
-__attribute__((weak)) u32 nDraw::MaterialSSS::setDrawState(cDraw* pdraw, nDraw::PASS_TYPE overrideDrawPass) {
-    DDON_STUB("nDraw::MaterialSSS::setDrawState")
-    return {};
+u32 nDraw::MaterialSSS::setDrawState(cDraw* pdraw, nDraw::PASS_TYPE overrideDrawPass) {
+    u32 pass_num = Material::setDrawState(pdraw, overrideDrawPass);
+    if (mLayerNum == 0) {
+        return 0;
+    }
+    SO_HANDLE map_handle[6] = { 0x47a6439f, 0x34af23a0, 0xa1b483a1, 0xd2bde3a2, 0x9be7d3a3, 0xe8eeb3a4 };
+    for (u32 i = 0; i < 6; i++) {
+        pdraw->setTexture(map_handle[i], mpDiffuseTexture[i]);
+    }
+    static const SV_HANDLE weight_handle[6] = { 0xa2400801, 0xa2404801, 0xa2408801, 0xa240c801, 0xa2410801, 0xa2414801 };
+    if ((pdraw->getDrawMode() & 1) != 0) {
+        MtVector3 weights[6];
+        const nDraw::ConstantTable* pctb = pdraw->getConstantBuffer(0x289);
+        for (u32 i = 0; i < 6; i++) {
+            weights[i] = pctb->getVector3F(weight_handle[i]);
+        }
+        nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x289, false);
+        if (pct != nullptr) {
+            MtVector3 sum = MtVector4::Zero;
+            for (u32 i = 0; i < 6; i++) {
+                sum += weights[i];
+            }
+            sum.x = 1.0f / sum.x;
+            sum.y = 1.0f / sum.y;
+            sum.z = 1.0f / sum.z;
+            for (u32 i = 0; i < mLayerNum - 1; i++) {
+                MtVector3 weight = sum * weights[i];
+                pct->setVectorF(weight_handle[i], weight);
+            }
+            MtVector3 last_weight = MtVector3::Zero;
+            for (u32 i = mLayerNum - 1; i < 6; i++) {
+                last_weight += weights[i];
+            }
+            pct->setVectorF(weight_handle[mLayerNum - 1], sum * last_weight);
+            for (u32 i = mLayerNum; i < 6; i++) {
+                pct->setVectorF(weight_handle[i], MtVector3::Zero);
+            }
+        }
+        pdraw->endConstantBuffer(0x289);
+    }
+    if (pass_num != 0) {
+        u32 drawmode = pdraw->getDrawMode();
+        if ((drawmode & 1) != 0) {
+            pass_num += 2;
+        }
+        if ((drawmode & 0x104) != 0) {
+            pass_num += 1;
+        }
+    }
+    return pass_num;
 }
 
 bool nDraw::MaterialSSS::beginDraw(cDraw* pdraw, u32 pass) {
@@ -138,10 +241,6 @@ void nDraw::MaterialSSS::endDraw(cDraw* pdraw, u32 pass) {
         pdraw->setDrawPass(nDraw::PASS_END, false);
     }
     pdraw->endBranch();
-}
-
-nDraw::MaterialSSS::~MaterialSSS() {
-    releaseTexture();
 }
 
 void nDraw::MaterialSSS::fillMargin(cDraw* pdraw, nDraw::Texture* ptex) {
@@ -243,59 +342,7 @@ void nDraw::MaterialSSS::blurDiffuse(cDraw* pdraw, nDraw::Texture* pdst, nDraw::
     pdraw->endDraw();
 }
 
-void nDraw::MaterialSSS::releaseTexture() {
-    if (mpLightMaskTexture != nullptr) {
-        mpLightMaskTexture->release();
-        mpLightMaskTexture = nullptr;
-    }
-    if (mpDistortionTexture != nullptr) {
-        mpDistortionTexture->release();
-        mpDistortionTexture = nullptr;
-    }
-    if (mpTempTexture != nullptr) {
-        mpTempTexture->release();
-        mpTempTexture = nullptr;
-    }
-    if (mpDiffuseTexture[0] != nullptr) {
-        mpDiffuseTexture[0]->release();
-        mpDiffuseTexture[0] = nullptr;
-    }
-    if (mpDiffuseTexture[1] != nullptr) {
-        mpDiffuseTexture[1]->release();
-        mpDiffuseTexture[1] = nullptr;
-    }
-    if (mpDiffuseTexture[2] != nullptr) {
-        mpDiffuseTexture[2]->release();
-        mpDiffuseTexture[2] = nullptr;
-    }
-    if (mpDiffuseTexture[3] != nullptr) {
-        mpDiffuseTexture[3]->release();
-        mpDiffuseTexture[3] = nullptr;
-    }
-    if (mpDiffuseTexture[4] != nullptr) {
-        mpDiffuseTexture[4]->release();
-        mpDiffuseTexture[4] = nullptr;
-    }
-    if (mpDiffuseTexture[5] != nullptr) {
-        mpDiffuseTexture[5]->release();
-        mpDiffuseTexture[5] = nullptr;
-    }
-}
-
-void nDraw::MaterialSSS::createTexture() {
-    mpLightMaskTexture = new (16u) Texture(mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0u, nullptr, 0u, nullptr, TEXMEMORY_VRAM);
-    mpDistortionTexture = new (16u) Texture(getDTI().getName(), "Distortion texture", mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0u, TEXMEMORY_VRAM);
-    mpTempTexture = new (16u) Texture(getDTI().getName(), "Temp texture", mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0x408000u, TEXMEMORY_VRAM);
-    for (u32 i = 0; i < mLayerNum; i++) {
-        mpDiffuseTexture[i] = new (16u) Texture(mMapSize, mMapSize, 1u, 1u, FORMAT_B8G8R8A8_UNORM, USAGE_RENDERTARGET, 0x408000u, nullptr, 0u, nullptr, TEXMEMORY_VRAM);
-    }
-}
-
-inline nDraw::MaterialSSS::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nDraw::MaterialSSS::MyDTI nDraw::MaterialSSS::DTI("nDraw::MaterialSSS", &::nDraw::Material::DTI, 384ul, 0u, 0u);
-
-MtObject* nDraw::MaterialSSS::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::MaterialSSS;
+const MtDTI& nDraw::MaterialSSS::getDTI() const {
+    return nDraw::MaterialSSS::DTI;
 }
 

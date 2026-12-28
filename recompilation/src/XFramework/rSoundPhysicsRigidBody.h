@@ -64,6 +64,7 @@ public:
 public:
     class cSoundFirstRequestData : public MtObject
     {
+        friend class rSoundPhysicsRigidBody;
     public:
         class MyDTI;
         struct REQUEST_LIST;
@@ -113,6 +114,7 @@ public:
 public:
     class cSoundFinishRequestData : public MtObject
     {
+        friend class rSoundPhysicsRigidBody;
     public:
         class MyDTI;
         struct REQUEST_LIST;
@@ -472,6 +474,96 @@ inline rSoundRequest* rSoundPhysicsRigidBody::cSoundPhysicsRequestData::getSound
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* rSoundPhysicsRigidBody::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rSoundPhysicsRigidBody::DTI);
+}
+
+inline bool rSoundPhysicsRigidBody::getIsUsingMaterialNo(rSoundPhysicsRigidBody::SOUND_PHYSICAL_TYPE type) {
+    // unproven
+    return mIsUsingMaterialNo[type];
+}
+
+inline MtTypedArray<rSoundPhysicsRigidBody::cSoundFinishRequestData>& rSoundPhysicsRigidBody::getSoundFinishDataArray() {
+    // unproven
+    return mSoundFinishDataArray;
+}
+
+inline MtTypedArray<rSoundPhysicsRigidBody::cSoundFirstRequestData>& rSoundPhysicsRigidBody::getSoundFirstDataArray() {
+    // unproven
+    return mSoundFirstDataArray;
+}
+
+inline MtTypedArray<rSoundPhysicsRigidBody::cSoundPhysicsRequestData>& rSoundPhysicsRigidBody::getSoundPhysicsDataArray() {
+    // unproven
+    return mSoundPhysicsDataArray;
+}
+
+inline MtTypedArray<rSoundPhysicsRigidBody::cSoundRollRequestData>& rSoundPhysicsRigidBody::getSoundRollDataArray() {
+    // unproven
+    return mSoundRollDataArray;
+}
+
+inline MtTypedArray<rSoundPhysicsRigidBody::cSoundSlideRequestData>& rSoundPhysicsRigidBody::getSoundSlideDataArray() {
+    // unproven
+    return mSoundSlideDataArray;
+}
+
+inline u32 rSoundPhysicsRigidBody::cSoundFinishRequestData::getReqNo() const {
+    // unproven
+    return mData.ReqNo;
+}
+
+inline u32 rSoundPhysicsRigidBody::cSoundFirstRequestData::getReqNo() const {
+    // unproven
+    return mData.ReqNo;
+}
+
+inline f32 rSoundPhysicsRigidBody::cSoundPhysicsRequestData::getForce() const {
+    // unproven
+    return mData.Force;
+}
+
+inline s8 rSoundPhysicsRigidBody::cSoundPhysicsRequestData::getMaterialNo() const {
+    // unproven
+    return mData.TargetMaterialNo;
+}
+
+inline u32 rSoundPhysicsRigidBody::cSoundPhysicsRequestData::getReqNo() const {
+    // unproven
+    return mData.ReqNo;
+}
+
+inline s8 rSoundPhysicsRigidBody::cSoundRollRequestData::getMaterialNo() const {
+    // unproven
+    return mData.TargetMaterialNo;
+}
+
+inline u32 rSoundPhysicsRigidBody::cSoundRollRequestData::getReqNo() const {
+    // unproven
+    return mData.ReqNo;
+}
+
+inline f32 rSoundPhysicsRigidBody::cSoundRollRequestData::getRevolution() const {
+    // unproven
+    return mData.Revolution;
+}
+
+inline s8 rSoundPhysicsRigidBody::cSoundSlideRequestData::getMaterialNo() const {
+    // unproven
+    return mData.TargetMaterialNo;
+}
+
+inline u32 rSoundPhysicsRigidBody::cSoundSlideRequestData::getReqNo() const {
+    // unproven
+    return mData.ReqNo;
+}
+
+inline f32 rSoundPhysicsRigidBody::cSoundSlideRequestData::getSpeed() const {
+    // unproven
+    return mData.Speed;
+}
 
 inline void rSoundPhysicsRigidBody::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundPhysicsRigidBody::DTI)->memFree(p_addr);

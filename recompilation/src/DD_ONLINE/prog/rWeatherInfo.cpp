@@ -46,63 +46,8 @@ bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, rWeatherFogInfo* pRes, u32 ti
 using u32 = unsigned int;
 bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, cWeatherParamInfo* pRes, u32 time);
 
-const MtDTI& cWeatherCloudModel::getDTI() const {
-    return cWeatherCloudModel::DTI;
-}
-
-cWeatherCloudModel::~cWeatherCloudModel() {
-}
-
-void cWeatherCloudModel::load(MtDataReader& r) {
-    char t0[64];
-    const MtDTI* t1;
-    r.readString(t0, 64u);
-    if (t0[0] != '\0') {
-        t1 = MtDTI::from(t0, cResource::DTI);
-        r.readString(t0, 64u);
-        mpModel.mpPtr = static_cast<rModel*>(sResource::getInstance()->create(*t1, t0, 1u));
-    }
-    nDDOIO::readData(r, mColorType);
-    nDDOIO::readData(r, mSunColorScale);
-    nDDOIO::readData(r, mSaturationScale);
-    nDDOIO::readData(r, mIntensityScale);
-    nDDOIO::readData(r, mFogMulRate);
-    nDDOIO::readData(r, mFogAddRate);
-    nDDOIO::readData(r, mViewType);
-}
-
-MtObject* cWeatherCloudModel::MyDTI::newInstance() const {
-    return new (16u) cWeatherCloudModel;
-}
-
-const MtDTI& cWeatherFogInfo::getDTI() const {
-    return cWeatherFogInfo::DTI;
-}
-
-void cWeatherFogInfo::lerp(cWeatherFogInfo* pDst, const cWeatherFogInfo& a, const cWeatherFogInfo& b, f32 rate) {
-    if (pDst == nullptr) {
-        return;
-    }
-    pDst->mTime = nDDOMath::lerp(a.mTime, b.mTime, rate);
-    const f32 t0 = a.mColor.y;
-    const f32 t1 = b.mColor.y;
-    const f32 t2 = a.mColor.z;
-    const f32 t3 = b.mColor.z;
-    pDst->mColor.x = (a.mColor.x * (1.0f - rate)) + (b.mColor.x * rate);
-    pDst->mColor.y = (t0 * (1.0f - rate)) + (t1 * rate);
-    pDst->mColor.z = (t2 * (1.0f - rate)) + (t3 * rate);
-    pDst->mColor.pad_ = 0.0f;
-    pDst->mExponentDensity = nDDOMath::lerp(a.mExponentDensity, b.mExponentDensity, rate);
-    pDst->mStart = nDDOMath::lerp(a.mStart, b.mStart, rate);
-    pDst->mEnd = nDDOMath::lerp(a.mEnd, b.mEnd, rate);
-}
-
-MtObject* cWeatherFogInfo::MyDTI::newInstance() const {
-    return new (16u) cWeatherFogInfo;
-}
-
-const MtDTI& cWeatherInfo::getDTI() const {
-    return cWeatherInfo::DTI;
+MtObject* cWeatherInfo::MyDTI::newInstance() const {
+    return new (16u) cWeatherInfo;
 }
 
 cWeatherInfo::cWeatherInfo() {
@@ -111,12 +56,24 @@ cWeatherInfo::cWeatherInfo() {
     mWaterLRate = 1.0f;
 }
 
-MtObject* cWeatherInfo::MyDTI::newInstance() const {
-    return new (16u) cWeatherInfo;
+MtObject* rWeatherInfoTbl::MyDTI::newInstance() const {
+    return new (16u) rWeatherInfoTbl;
 }
 
-const MtDTI& cWeatherParam::getDTI() const {
-    return cWeatherParam::DTI;
+bool rWeatherInfoTbl::loadData(MtDataReader& in, cWeatherInfo* pData) {
+    pData->mID = in.readU16();
+    pData->mToFrame = in.readF32();
+    pData->mWaterLRate = in.readF32();
+    cWeatherAttrFlag* held0 = &pData->mWeatherAttrFlag;
+    u32 t0 = in.readU32();
+    in.read(static_cast<void*>(held0), t0 * 4u);
+    pData->mScriptsEfc.load(in);
+    pData->mScriptsSound.load(in);
+    return true;
+}
+
+MtObject* cWeatherParam::MyDTI::newInstance() const {
+    return new (16u) cWeatherParam;
 }
 
 cWeatherParam::cWeatherParam() {
@@ -138,74 +95,23 @@ cWeatherParam::cWeatherParam() {
 }
 
 void cWeatherParam::lerp(cWeatherParam* pDst, const cWeatherParam& a, const cWeatherParam& b, f32 rate) {
-    // Approximate from the ELF
     if (0.0f >= rate) {
-        pDst->mSunColor.x = a.mSunColor.x;
-        pDst->mSunColor.y = a.mSunColor.y;
-        pDst->mSunColor.z = a.mSunColor.z;
-        pDst->mSunColor.pad_ = 0.0f;
-        pDst->mMieScattering.x = a.mMieScattering.x;
-        pDst->mMieScattering.y = a.mMieScattering.y;
-        pDst->mMieScattering.z = a.mMieScattering.z;
-        pDst->mMieScattering.pad_ = 0.0f;
-        pDst->mMieDensity = a.mMieDensity;
-        pDst->mCloudHeight = a.mCloudHeight;
-        pDst->mCloudiness = a.mCloudiness;
-        pDst->mCloudThickness = a.mCloudThickness;
-        pDst->mEnvMapBaseScale = a.mEnvMapBaseScale;
-        pDst->mFogDensity = a.mFogDensity;
-        pDst->mCloudScattering = a.mCloudScattering;
-        pDst->mCloudEccentricity = a.mCloudEccentricity;
-        pDst->mMoonLRate = a.mMoonLRate;
-        pDst->mSunIntensityRate = a.mSunIntensityRate;
+        copy(pDst, a);
+    } else if (1.0f > rate) {
+        pDst->mSunColor = MtVector3::lerp(a.mSunColor, b.mSunColor, rate);
+        pDst->mMieScattering = MtVector3::lerp(a.mMieScattering, b.mMieScattering, rate);
+        pDst->mMieDensity = nDDOMath::lerp(a.mMieDensity, b.mMieDensity, rate);
+        pDst->mCloudHeight = nDDOMath::lerp(a.mCloudHeight, b.mCloudHeight, rate);
+        pDst->mCloudiness = nDDOMath::lerp(a.mCloudiness, b.mCloudiness, rate);
+        pDst->mCloudThickness = nDDOMath::lerp(a.mCloudThickness, b.mCloudThickness, rate);
+        pDst->mCloudScattering = nDDOMath::lerp(a.mCloudScattering, b.mCloudScattering, rate);
+        pDst->mCloudEccentricity = nDDOMath::lerp(a.mCloudEccentricity, b.mCloudEccentricity, rate);
+        pDst->mSunIntensityRate = nDDOMath::lerp(a.mSunIntensityRate, b.mSunIntensityRate, rate);
+        pDst->mEnvMapBaseScale = nDDOMath::lerp(a.mEnvMapBaseScale, b.mEnvMapBaseScale, rate);
+        pDst->mFogDensity = nDDOMath::lerp(a.mFogDensity, b.mFogDensity, rate);
+        pDst->mMoonLRate = nDDOMath::lerp(a.mMoonLRate, b.mMoonLRate, rate);
     } else {
-        if (1.0f > rate) {
-            const f32 t0 = a.mSunColor.y;
-            const f32 t1 = b.mSunColor.y;
-            const f32 t2 = a.mSunColor.z;
-            const f32 t3 = b.mSunColor.z;
-            pDst->mSunColor.x = (a.mSunColor.x * (1.0f - rate)) + (b.mSunColor.x * rate);
-            pDst->mSunColor.y = (t0 * (1.0f - rate)) + (t1 * rate);
-            pDst->mSunColor.z = (t2 * (1.0f - rate)) + (t3 * rate);
-            pDst->mSunColor.pad_ = 0.0f;
-            const f32 t4 = a.mMieScattering.y;
-            const f32 t5 = b.mMieScattering.y;
-            const f32 t6 = a.mMieScattering.z;
-            const f32 t7 = b.mMieScattering.z;
-            pDst->mMieScattering.x = (a.mMieScattering.x * (1.0f - rate)) + (b.mMieScattering.x * rate);
-            pDst->mMieScattering.y = (t4 * (1.0f - rate)) + (t5 * rate);
-            pDst->mMieScattering.z = (t6 * (1.0f - rate)) + (t7 * rate);
-            pDst->mMieScattering.pad_ = 0.0f;
-            pDst->mMieDensity = nDDOMath::lerp(a.mMieDensity, b.mMieDensity, rate);
-            pDst->mCloudHeight = nDDOMath::lerp(a.mCloudHeight, b.mCloudHeight, rate);
-            pDst->mCloudiness = nDDOMath::lerp(a.mCloudiness, b.mCloudiness, rate);
-            pDst->mCloudThickness = nDDOMath::lerp(a.mCloudThickness, b.mCloudThickness, rate);
-            pDst->mCloudScattering = nDDOMath::lerp(a.mCloudScattering, b.mCloudScattering, rate);
-            pDst->mCloudEccentricity = nDDOMath::lerp(a.mCloudEccentricity, b.mCloudEccentricity, rate);
-            pDst->mSunIntensityRate = nDDOMath::lerp(a.mSunIntensityRate, b.mSunIntensityRate, rate);
-            pDst->mEnvMapBaseScale = nDDOMath::lerp(a.mEnvMapBaseScale, b.mEnvMapBaseScale, rate);
-            pDst->mFogDensity = nDDOMath::lerp(a.mFogDensity, b.mFogDensity, rate);
-            pDst->mMoonLRate = nDDOMath::lerp(a.mMoonLRate, b.mMoonLRate, rate);
-        } else {
-            pDst->mSunColor.x = b.mSunColor.x;
-            pDst->mSunColor.y = b.mSunColor.y;
-            pDst->mSunColor.z = b.mSunColor.z;
-            pDst->mSunColor.pad_ = 0.0f;
-            pDst->mMieScattering.x = b.mMieScattering.x;
-            pDst->mMieScattering.y = b.mMieScattering.y;
-            pDst->mMieScattering.z = b.mMieScattering.z;
-            pDst->mMieScattering.pad_ = 0.0f;
-            pDst->mMieDensity = b.mMieDensity;
-            pDst->mCloudHeight = b.mCloudHeight;
-            pDst->mCloudiness = b.mCloudiness;
-            pDst->mCloudThickness = b.mCloudThickness;
-            pDst->mEnvMapBaseScale = b.mEnvMapBaseScale;
-            pDst->mFogDensity = b.mFogDensity;
-            pDst->mCloudScattering = b.mCloudScattering;
-            pDst->mCloudEccentricity = b.mCloudEccentricity;
-            pDst->mMoonLRate = b.mMoonLRate;
-            pDst->mSunIntensityRate = b.mSunIntensityRate;
-        }
+        copy(pDst, b);
     }
 }
 
@@ -230,116 +136,40 @@ void cWeatherParam::setupDefault(cWeatherParam* pDst) {
     pDst->mFogDensity = 1.0f;
 }
 
-MtObject* cWeatherParam::MyDTI::newInstance() const {
-    return new (16u) cWeatherParam;
+MtObject* cWeatherCloudModel::MyDTI::newInstance() const {
+    return new (16u) cWeatherCloudModel;
 }
 
-const MtDTI& cWeatherParamEfcInfo::getDTI() const {
-    return cWeatherParamEfcInfo::DTI;
+cWeatherCloudModel::~cWeatherCloudModel() {
 }
 
-cWeatherParamEfcInfo::~cWeatherParamEfcInfo() {
-}
-
-MtObject* cWeatherParamEfcInfo::MyDTI::newInstance() const {
-    return new (16u) cWeatherParamEfcInfo;
-}
-
-const MtDTI& cWeatherParamInfo::getDTI() const {
-    return cWeatherParamInfo::DTI;
-}
-
-cWeatherParamInfo::~cWeatherParamInfo() {
+void cWeatherCloudModel::load(MtDataReader& r) {
+    char t0[64];
+    const MtDTI* t1;
+    r.readString(t0, 64u);
+    if (t0[0] != '\0') {
+        t1 = MtDTI::from(t0, cResource::DTI);
+        r.readString(t0, 64u);
+        mpModel.mpPtr = static_cast<rModel*>(sResource::getInstance()->create(*t1, t0, 1u));
+    }
+    nDDOIO::readData(r, mColorType);
+    nDDOIO::readData(r, mSunColorScale);
+    nDDOIO::readData(r, mSaturationScale);
+    nDDOIO::readData(r, mIntensityScale);
+    nDDOIO::readData(r, mFogMulRate);
+    nDDOIO::readData(r, mFogAddRate);
+    nDDOIO::readData(r, mViewType);
 }
 
 MtObject* cWeatherParamInfo::MyDTI::newInstance() const {
     return new (16u) cWeatherParamInfo;
 }
 
-const MtDTI& rWeatherFogInfo::getDTI() const {
-    return rWeatherFogInfo::DTI;
+cWeatherParamInfo::~cWeatherParamInfo() {
 }
 
-bool rWeatherFogInfo::loadData(MtDataReader& in, cWeatherFogInfo* pData) {
-    pData->mTime = in.readU32();
-    pData->mStart = in.readF32();
-    pData->mEnd = in.readF32();
-    pData->mExponentDensity = in.readF32();
-    pData->mColor = in.readV3();
-    return true;
-}
-
-MT_CTSTR rWeatherFogInfo::getExt() const {
-    return "wtf";
-}
-
-u32 rWeatherFogInfo::getDataVersion() const {
-    return 3;
-}
-
-MtObject* rWeatherFogInfo::MyDTI::newInstance() const {
-    return new (16u) rWeatherFogInfo;
-}
-
-const MtDTI& rWeatherInfoTbl::getDTI() const {
-    return rWeatherInfoTbl::DTI;
-}
-
-bool rWeatherInfoTbl::loadData(MtDataReader& in, cWeatherInfo* pData) {
-    pData->mID = in.readU16();
-    pData->mToFrame = in.readF32();
-    pData->mWaterLRate = in.readF32();
-    cWeatherAttrFlag* held0 = &pData->mWeatherAttrFlag;
-    u32 t0 = in.readU32();
-    in.read(static_cast<void*>(held0), t0 * 4u);
-    pData->mScriptsEfc.load(in);
-    pData->mScriptsSound.load(in);
-    return true;
-}
-
-MT_CTSTR rWeatherInfoTbl::getExt() const {
-    return "wta";
-}
-
-u32 rWeatherInfoTbl::getDataVersion() const {
-    return 16;
-}
-
-MtObject* rWeatherInfoTbl::MyDTI::newInstance() const {
-    return new (16u) rWeatherInfoTbl;
-}
-
-const MtDTI& rWeatherParamEfcInfo::getDTI() const {
-    return rWeatherParamEfcInfo::DTI;
-}
-
-bool rWeatherParamEfcInfo::loadData(MtDataReader& in, cWeatherParamEfcInfo* pData) {
-    nDDOIO::readData(in, pData->mWeatherID);
-    char t0[64];
-    const MtDTI* t1;
-    in.readString(t0, 64u);
-    if (t0[0] != '\0') {
-        t1 = MtDTI::from(t0, cResource::DTI);
-        in.readString(t0, 64u);
-        pData->mpEfcParam.mpPtr = static_cast<rWeatherEffectParam*>(sResource::getInstance()->create(*t1, t0, 1u));
-    }
-    return true;
-}
-
-MT_CTSTR rWeatherParamEfcInfo::getExt() const {
-    return "wte";
-}
-
-u32 rWeatherParamEfcInfo::getDataVersion() const {
-    return 1;
-}
-
-MtObject* rWeatherParamEfcInfo::MyDTI::newInstance() const {
-    return new (16u) rWeatherParamEfcInfo;
-}
-
-const MtDTI& rWeatherParamInfoTbl::getDTI() const {
-    return rWeatherParamInfoTbl::DTI;
+MtObject* rWeatherParamInfoTbl::MyDTI::newInstance() const {
+    return new (16u) rWeatherParamInfoTbl;
 }
 
 bool rWeatherParamInfoTbl::loadData(MtDataReader& in, cWeatherParamInfo* pData) {
@@ -370,20 +200,132 @@ bool rWeatherParamInfoTbl::loadData(MtDataReader& in, cWeatherParamInfo* pData) 
     return true;
 }
 
-MT_CTSTR rWeatherParamInfoTbl::getExt() const {
-    return "wtl";
+MtObject* cWeatherParamEfcInfo::MyDTI::newInstance() const {
+    return new (16u) cWeatherParamEfcInfo;
 }
 
-u32 rWeatherParamInfoTbl::getDataVersion() const {
-    return 12;
+cWeatherParamEfcInfo::~cWeatherParamEfcInfo() {
 }
 
-MtObject* rWeatherParamInfoTbl::MyDTI::newInstance() const {
-    return new (16u) rWeatherParamInfoTbl;
+MtObject* rWeatherParamEfcInfo::MyDTI::newInstance() const {
+    return new (16u) rWeatherParamEfcInfo;
 }
 
-const MtDTI& rWeatherStageInfo::getDTI() const {
-    return rWeatherStageInfo::DTI;
+bool rWeatherParamEfcInfo::loadData(MtDataReader& in, cWeatherParamEfcInfo* pData) {
+    nDDOIO::readData(in, pData->mWeatherID);
+    char t0[64];
+    const MtDTI* t1;
+    in.readString(t0, 64u);
+    if (t0[0] != '\0') {
+        t1 = MtDTI::from(t0, cResource::DTI);
+        in.readString(t0, 64u);
+        pData->mpEfcParam.mpPtr = static_cast<rWeatherEffectParam*>(sResource::getInstance()->create(*t1, t0, 1u));
+    }
+    return true;
+}
+
+MtObject* cWeatherFogInfo::MyDTI::newInstance() const {
+    return new (16u) cWeatherFogInfo;
+}
+
+void cWeatherFogInfo::lerp(cWeatherFogInfo* pDst, const cWeatherFogInfo& a, const cWeatherFogInfo& b, f32 rate) {
+    if (pDst == nullptr) {
+        return;
+    }
+    pDst->mTime = nDDOMath::lerp(a.mTime, b.mTime, rate);
+    const f32 t0 = a.mColor.y;
+    const f32 t1 = b.mColor.y;
+    const f32 t2 = a.mColor.z;
+    const f32 t3 = b.mColor.z;
+    pDst->mColor.x = (a.mColor.x * (1.0f - rate)) + (b.mColor.x * rate);
+    pDst->mColor.y = (t0 * (1.0f - rate)) + (t1 * rate);
+    pDst->mColor.z = (t2 * (1.0f - rate)) + (t3 * rate);
+    pDst->mColor.pad_ = 0.0f;
+    pDst->mExponentDensity = nDDOMath::lerp(a.mExponentDensity, b.mExponentDensity, rate);
+    pDst->mStart = nDDOMath::lerp(a.mStart, b.mStart, rate);
+    pDst->mEnd = nDDOMath::lerp(a.mEnd, b.mEnd, rate);
+}
+
+MtObject* rWeatherFogInfo::MyDTI::newInstance() const {
+    return new (16u) rWeatherFogInfo;
+}
+
+bool rWeatherFogInfo::loadData(MtDataReader& in, cWeatherFogInfo* pData) {
+    pData->mTime = in.readU32();
+    pData->mStart = in.readF32();
+    pData->mEnd = in.readF32();
+    pData->mExponentDensity = in.readF32();
+    pData->mColor = in.readV3();
+    return true;
+}
+
+bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, rWeatherFogInfo* pRes, u32 time) {
+    // workaround
+    auto findWeatherFogParam = [](rWeatherFogInfo* pFogRes, u32 time, bool findAfter) -> cWeatherFogInfo* {
+        if (pFogRes == nullptr) {
+            return nullptr;
+        }
+        if (findAfter) {
+            s32 num = pFogRes->getDataNum();
+            cWeatherFogInfo* p_last_data = nullptr;
+            for (s32 i = 0; i < num; i++) {
+                cWeatherFogInfo* p_data = pFogRes->getData(i);
+                if (p_data == nullptr) {
+                    continue;
+                }
+                p_last_data = p_data;
+                if (p_data->mTime >= time) {
+                    break;
+                }
+            }
+            return p_last_data;
+        } else {
+            s32 num = pFogRes->getDataNum();
+            cWeatherFogInfo* p_last_data = nullptr;
+            for (s32 i = num; i-- > 0;) {
+                cWeatherFogInfo* p_data = pFogRes->getData(i);
+                if (p_data == nullptr) {
+                    continue;
+                }
+                p_last_data = p_data;
+                if (p_data->mTime <= time) {
+                    break;
+                }
+            }
+            return p_last_data;
+        }
+    };
+    cWeatherFogInfo* p_fog_bef = findWeatherFogParam(pRes, time, false);
+    cWeatherFogInfo* p_fog_aft = findWeatherFogParam(pRes, time, true);
+    if (p_fog_bef == nullptr && p_fog_aft == nullptr) {
+        return false;
+    }
+    if (p_fog_bef != nullptr && p_fog_aft != nullptr) {
+        f32 rate = 1.0f;
+        u32 base = static_cast<f32>(p_fog_aft->mTime - p_fog_bef->mTime);
+        if (base != 0) {
+            rate = static_cast<f32>(time - p_fog_bef->mTime) / static_cast<f32>(base);
+        }
+        pDst->blendModeA(*p_fog_bef, *p_fog_aft, rate);
+    } else if (p_fog_bef != nullptr) {
+        pDst->copy(*p_fog_bef);
+    } else {
+        pDst->copy(*p_fog_aft);
+    }
+    return true;
+}
+
+bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, cWeatherParamInfo* pRes, u32 time) {
+    if (pRes != nullptr) {
+        if (pRes->mpFogParam.mpPtr != nullptr) {
+            return ::calcWeatherFogInfoTime(pDst, pRes->mpFogParam.mpPtr, time);
+        }
+    }
+    return false;
+}
+
+MtObject* rWeatherStageInfo::MyDTI::newInstance() const {
+    return new (16u) rWeatherStageInfo;
 }
 
 void rWeatherStageInfo::createProperty(MtPropertyList& s) {
@@ -398,10 +340,6 @@ void rWeatherStageInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mStarTwinkleAmplitude", &mStarTwinkleAmplitude, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mEnvMapBaseColor", &mEnvMapBaseColor[0], 2080u, 2u);
     s << MtProperty(static_cast<MtObject*>(this), "mEnvMapBlendColorScale", &mEnvMapBlendColorScale[0], 2080u, 2u);
-}
-
-MT_CTSTR rWeatherStageInfo::getExt() const {
-    return "wsi";
 }
 
 bool rWeatherStageInfo::load(MtStream& in) {
@@ -528,22 +466,84 @@ bool rWeatherStageInfo::save(MtStream& out) {
     return true;
 }
 
-MtObject* rWeatherStageInfo::MyDTI::newInstance() const {
-    return new (16u) rWeatherStageInfo;
+const MtDTI& cWeatherParamInfo::getDTI() const {
+    return cWeatherParamInfo::DTI;
 }
 
-__attribute__((weak)) bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, rWeatherFogInfo* pRes, u32 time) {
-    DDON_STUB("calcWeatherFogInfoTime")
-    return {};
+const MtDTI& cWeatherParamEfcInfo::getDTI() const {
+    return cWeatherParamEfcInfo::DTI;
 }
 
-bool calcWeatherFogInfoTime(cWeatherFogInfo* pDst, cWeatherParamInfo* pRes, u32 time) {
-    if (pRes != nullptr) {
-        if (pRes->mpFogParam.mpPtr != nullptr) {
-            return ::calcWeatherFogInfoTime(pDst, pRes->mpFogParam.mpPtr, time);
-        }
-    }
-    return false;
+const MtDTI& rWeatherInfoTbl::getDTI() const {
+    return rWeatherInfoTbl::DTI;
+}
+
+MT_CTSTR rWeatherInfoTbl::getExt() const {
+    return "wta";
+}
+
+u32 rWeatherInfoTbl::getDataVersion() const {
+    return 16;
+}
+
+const MtDTI& cWeatherCloudModel::getDTI() const {
+    return cWeatherCloudModel::DTI;
+}
+
+const MtDTI& rWeatherParamInfoTbl::getDTI() const {
+    return rWeatherParamInfoTbl::DTI;
+}
+
+MT_CTSTR rWeatherParamInfoTbl::getExt() const {
+    return "wtl";
+}
+
+u32 rWeatherParamInfoTbl::getDataVersion() const {
+    return 12;
+}
+
+const MtDTI& rWeatherParamEfcInfo::getDTI() const {
+    return rWeatherParamEfcInfo::DTI;
+}
+
+MT_CTSTR rWeatherParamEfcInfo::getExt() const {
+    return "wte";
+}
+
+u32 rWeatherParamEfcInfo::getDataVersion() const {
+    return 1;
+}
+
+const MtDTI& rWeatherFogInfo::getDTI() const {
+    return rWeatherFogInfo::DTI;
+}
+
+MT_CTSTR rWeatherFogInfo::getExt() const {
+    return "wtf";
+}
+
+u32 rWeatherFogInfo::getDataVersion() const {
+    return 3;
+}
+
+const MtDTI& rWeatherStageInfo::getDTI() const {
+    return rWeatherStageInfo::DTI;
+}
+
+MT_CTSTR rWeatherStageInfo::getExt() const {
+    return "wsi";
+}
+
+const MtDTI& cWeatherInfo::getDTI() const {
+    return cWeatherInfo::DTI;
+}
+
+const MtDTI& cWeatherParam::getDTI() const {
+    return cWeatherParam::DTI;
+}
+
+const MtDTI& cWeatherFogInfo::getDTI() const {
+    return cWeatherFogInfo::DTI;
 }
 
 inline cWeatherInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -594,55 +594,55 @@ template MtTypedArray<cWeatherCloudModel>::~MtTypedArray();
 
 template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<cWeatherCloudModel>&);
 
-template cWeatherFogInfo* rTbl2<cWeatherFogInfo>::getData(unsigned int);
-
 template cWeatherInfo* rTbl2<cWeatherInfo>::getData(unsigned int);
-
-template cWeatherParamEfcInfo* rTbl2<cWeatherParamEfcInfo>::getData(unsigned int);
 
 template cWeatherParamInfo* rTbl2<cWeatherParamInfo>::getData(unsigned int);
 
-template bool rTbl2<cWeatherFogInfo>::load(MtStream&);
+template cWeatherParamEfcInfo* rTbl2<cWeatherParamEfcInfo>::getData(unsigned int);
+
+template cWeatherFogInfo* rTbl2<cWeatherFogInfo>::getData(unsigned int);
 
 template bool rTbl2<cWeatherInfo>::load(MtStream&);
 
-template bool rTbl2<cWeatherParamEfcInfo>::load(MtStream&);
-
 template bool rTbl2<cWeatherParamInfo>::load(MtStream&);
 
-template bool rTbl2<cWeatherFogInfo>::loadCore(MtDataReader&);
+template bool rTbl2<cWeatherParamEfcInfo>::load(MtStream&);
+
+template bool rTbl2<cWeatherFogInfo>::load(MtStream&);
 
 template bool rTbl2<cWeatherInfo>::loadCore(MtDataReader&);
 
-template bool rTbl2<cWeatherParamEfcInfo>::loadCore(MtDataReader&);
-
 template bool rTbl2<cWeatherParamInfo>::loadCore(MtDataReader&);
 
-template const cWeatherFogInfo* rTbl2<cWeatherFogInfo>::getData(unsigned int) const;
+template bool rTbl2<cWeatherParamEfcInfo>::loadCore(MtDataReader&);
+
+template bool rTbl2<cWeatherFogInfo>::loadCore(MtDataReader&);
 
 template const cWeatherInfo* rTbl2<cWeatherInfo>::getData(unsigned int) const;
 
-template const cWeatherParamEfcInfo* rTbl2<cWeatherParamEfcInfo>::getData(unsigned int) const;
-
 template const cWeatherParamInfo* rTbl2<cWeatherParamInfo>::getData(unsigned int) const;
 
-template unsigned int rTbl2<cWeatherFogInfo>::getDataNum() const;
+template const cWeatherParamEfcInfo* rTbl2<cWeatherParamEfcInfo>::getData(unsigned int) const;
+
+template const cWeatherFogInfo* rTbl2<cWeatherFogInfo>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cWeatherInfo>::getDataNum() const;
 
-template unsigned int rTbl2<cWeatherParamEfcInfo>::getDataNum() const;
-
 template unsigned int rTbl2<cWeatherParamInfo>::getDataNum() const;
 
-template rTbl2<cWeatherFogInfo>::~rTbl2();
+template unsigned int rTbl2<cWeatherParamEfcInfo>::getDataNum() const;
 
-template rTbl2<cWeatherInfo>::~rTbl2();
+template unsigned int rTbl2<cWeatherFogInfo>::getDataNum() const;
+
+template rTbl2<cWeatherFogInfo>::~rTbl2();
 
 template rTbl2<cWeatherParamEfcInfo>::~rTbl2();
 
 template rTbl2<cWeatherParamInfo>::~rTbl2();
 
-template void rTbl2<cWeatherInfo>::allocData(unsigned int);
+template rTbl2<cWeatherInfo>::~rTbl2();
 
 template void rTbl2<cWeatherParamEfcInfo>::allocData(unsigned int);
+
+template void rTbl2<cWeatherInfo>::allocData(unsigned int);
 

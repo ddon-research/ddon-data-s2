@@ -20,24 +20,16 @@
 #define DDON_STUB(name)
 #endif
 
-cSwingModel::~cSwingModel() {
-    if (mpSwing != nullptr) {
-        mpSwing->release();
-        mpSwing = nullptr;
-    }
-    if (mpAfterSwing != nullptr) {
-        mpAfterSwing->release();
-        mpAfterSwing = nullptr;
-    }
-    if (mpDepthBiasTexture == nullptr) {
-        return;
-    }
-    mpDepthBiasTexture->release();
-    mpDepthBiasTexture = nullptr;
-}
+inline cSwing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& cSwing::getDTI() const {
-    return cSwing::DTI;
+cSwing::MyDTI cSwing::DTI("cSwing", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline cSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSwingModel::MyDTI cSwingModel::DTI("cSwingModel", &::cSwing::DTI, 56ul, 0u, 0u);
+
+MtObject* cSwing::MyDTI::newInstance() const {
+    return new (16u) cSwing;
 }
 
 cSwing::cSwing() {
@@ -57,12 +49,28 @@ void cSwing::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mWeight", &mWeight, 0u, 0u);
 }
 
-MtUI* cSwing::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
+u32 cSwing::getWindMask() const {
+    return mWindMask;
+}
+
+void cSwing::setWindMask(u32 mask) {
+    mWindMask = mask;
+}
+
+u32 cSwing::getWindGroup() const {
+    return mWindGroup;
+}
+
+void cSwing::setWindGroup(u32 group) {
+    mWindGroup = group;
 }
 
 MtUI* cSwing::getUI(MtProperty& prop) {
     return nullptr;
+}
+
+MtUI* cSwing::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 void cSwing::applyWind(cDraw* p_draw, MtAABB& boundary, u32 max_wind) {
@@ -74,22 +82,6 @@ void cSwing::applyWind(cDraw* p_draw, MtAABB& boundary, u32 max_wind) {
     t0->setWindState(p_draw, max_wind, boundary, t1, t2, t3, t4, getWeight());
 }
 
-void cSwing::setWindMask(u32 mask) {
-    mWindMask = mask;
-}
-
-void cSwing::setWindGroup(u32 group) {
-    mWindGroup = group;
-}
-
-u32 cSwing::getWindMask() const {
-    return mWindMask;
-}
-
-u32 cSwing::getWindGroup() const {
-    return mWindGroup;
-}
-
 f32 cSwing::getFrequencyFactor() const {
     return mFrequencyFactor;
 }
@@ -98,22 +90,30 @@ f32 cSwing::getWeight() const {
     return mWeight;
 }
 
-inline cSwing::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSwing::MyDTI cSwing::DTI("cSwing", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cSwing::MyDTI::newInstance() const {
-    return new (16u) cSwing;
-}
-
-const MtDTI& cSwingModel::getDTI() const {
-    return cSwingModel::DTI;
+MtObject* cSwingModel::MyDTI::newInstance() const {
+    return new (16u) cSwingModel;
 }
 
 cSwingModel::cSwingModel() {
     mpAfterSwing = nullptr;
     mpSwing = nullptr;
     mShadowDepthBias = 1000.0f;
+    mpDepthBiasTexture = nullptr;
+}
+
+cSwingModel::~cSwingModel() {
+    if (mpSwing != nullptr) {
+        mpSwing->release();
+        mpSwing = nullptr;
+    }
+    if (mpAfterSwing != nullptr) {
+        mpAfterSwing->release();
+        mpAfterSwing = nullptr;
+    }
+    if (mpDepthBiasTexture == nullptr) {
+        return;
+    }
+    mpDepthBiasTexture->release();
     mpDepthBiasTexture = nullptr;
 }
 
@@ -125,28 +125,8 @@ void cSwingModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpDepthBiasTexture", "resource", static_cast<void*>(&mpDepthBiasTexture), 0u, 0u);
 }
 
-MtUI* cSwingModel::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtUI* cSwingModel::getUI(MtProperty& prop) {
-    return nullptr;
-}
-
-void cSwingModel::setDepthBias(f32 depth_bias) {
-    mShadowDepthBias = depth_bias;
-}
-
-void cSwingModel::setDepthBiasTexture(rTexture* p_depth_bias_texture) {
-    if (mpDepthBiasTexture != nullptr) {
-        mpDepthBiasTexture->release();
-        mpDepthBiasTexture = nullptr;
-    }
-    mpDepthBiasTexture = p_depth_bias_texture;
-    if (p_depth_bias_texture == nullptr) {
-        return;
-    }
-    p_depth_bias_texture->addRef();
+rSwingModel* cSwingModel::getSwing() {
+    return mpSwing;
 }
 
 void cSwingModel::setSwing(rSwingModel* p_resource) {
@@ -160,8 +140,8 @@ void cSwingModel::setSwing(rSwingModel* p_resource) {
     mpSwing = p_resource;
 }
 
-rSwingModel* cSwingModel::getSwing() {
-    return mpSwing;
+rSwingModel* cSwingModel::getAfterSwing() {
+    return mpAfterSwing;
 }
 
 void cSwingModel::setAfterSwing(rSwingModel* p_resource) {
@@ -175,13 +155,12 @@ void cSwingModel::setAfterSwing(rSwingModel* p_resource) {
     mpAfterSwing = p_resource;
 }
 
-rSwingModel* cSwingModel::getAfterSwing() {
-    return mpAfterSwing;
+MtUI* cSwingModel::getUI(MtProperty& prop) {
+    return nullptr;
 }
 
-__attribute__((weak)) void cSwingModel::setup(cDraw* pdraw, const MtAABB& aabb) {
-    DDON_STUB("cSwingModel::setup")
-    /* stub */
+MtUI* cSwingModel::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
 }
 
 void cSwingModel::initContext(cSwingModel::SWING_CONTEXT& context) {
@@ -278,6 +257,42 @@ void cSwingModel::apply(cDraw* p_draw, cSwingModel::SWING_CONTEXT& context) {
     setBillboardEnable(p_draw, p_pqi->billboard_flag, false, p_pqi->billboard_fix_axis, default_swing);
 }
 
+void cSwingModel::setBillboardEnable(cDraw* pdraw, bool use_billboard, bool rotation, bool fix_y_axis, bool default_swing) {
+    if (use_billboard) {
+        pdraw->setFunction(0x600u, 0xf9a1a603u);
+        if (fix_y_axis) {
+            pdraw->setFunction(0x601u, 0x3e83e602u);
+        } else {
+            pdraw->setFunction(0x601u, 0x601u);
+        }
+        if (default_swing) {
+            pdraw->setFunction(0x5fcu, 0x5fcu);
+        } else {
+            pdraw->setFunction(0x5fcu, 0x758a05fdu);
+        }
+        if (mpDepthBiasTexture != nullptr && pdraw->mContext.technique == 0x17e15b30u && (mShadowDepthBias < -1.1920929e-07f || mShadowDepthBias > 1.1920929e-07f)) {
+            pdraw->setTexture(0xeebd13a6u, mpDepthBiasTexture->mpTexture);
+            nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x25fu, false);
+            if (pct != nullptr) {
+                pct->setScalarF(0, mShadowDepthBias);
+                pdraw->endConstantBuffer(0x25fu);
+            }
+            switch (pdraw->mContext.pass) {
+            case nDraw::PASS_SOLID:
+                pdraw->setTechnique(0x17e15b30u, 2, 0x53e9bb1bu);
+                break;
+            case nDraw::PASS_ALPHA_MASK:
+            case nDraw::PASS_TRANSPARENT:
+                pdraw->setTechnique(0x17e15b30u, 3, 0x53e9bb1bu);
+                break;
+            }
+        }
+    } else {
+        pdraw->setFunction(0x600u, 0x600u);
+        pdraw->setTexture(0xeebd13a6u, nullptr);
+    }
+}
+
 void cSwingModel::applyWind(cDraw* p_draw, MtAABB& boundary, cSwingModel::SWING_CONTEXT& context) {
     rSwingModel::PRIMITIVE_QUANT_INFO* p_pqi = const_cast<rSwingModel::PRIMITIVE_QUANT_INFO*>(context.state[0].p_current_quant);
     rSwingModel::PRIMITIVE_QUANT_INFO* p_pqi2 = const_cast<rSwingModel::PRIMITIVE_QUANT_INFO*>(context.state[1].p_current_quant);
@@ -321,51 +336,26 @@ void cSwingModel::applyWind(cDraw* p_draw, MtAABB& boundary, cSwingModel::SWING_
     }
 }
 
-f32 cSwingModel::getFrequencyFactor() const {
-    if (mpSwing != nullptr) {
-        return mpSwing->mFrequencyFactor;
+void cSwingModel::setup(cDraw* pdraw, const MtAABB& aabb) {
+    static const SO_HANDLE swing_handles[5] = { 0x668b45f6u, 0xe35e5f7u, 0x8bd125f8u, 0xc26fd5f9u, 0x668b45f6u };
+    if (mpSwing == nullptr) {
+        return;
     }
-    return mFrequencyFactor;
-}
-
-f32 cSwingModel::getWeight() const {
-    return mWeight;
-}
-
-void cSwingModel::setBillboardEnable(cDraw* pdraw, bool use_billboard, bool rotation, bool fix_y_axis, bool default_swing) {
-    if (use_billboard) {
-        pdraw->setFunction(0x600u, 0xf9a1a603u);
-        if (fix_y_axis) {
-            pdraw->setFunction(0x601u, 0x3e83e602u);
-        } else {
-            pdraw->setFunction(0x601u, 0x601u);
-        }
-        if (default_swing) {
-            pdraw->setFunction(0x5fcu, 0x5fcu);
-        } else {
-            pdraw->setFunction(0x5fcu, 0x758a05fdu);
-        }
-        if (mpDepthBiasTexture != nullptr && pdraw->mContext.technique == 0x17e15b30u && (mShadowDepthBias < -1.1920929e-07f || mShadowDepthBias > 1.1920929e-07f)) {
-            pdraw->setTexture(0xeebd13a6u, mpDepthBiasTexture->mpTexture);
-            nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x25fu, false);
-            if (pct != nullptr) {
-                pct->setScalarF(0, mShadowDepthBias);
-                pdraw->endConstantBuffer(0x25fu);
-            }
-            switch (pdraw->mContext.pass) {
-            case nDraw::PASS_SOLID:
-                pdraw->setTechnique(0x17e15b30u, 2, 0x53e9bb1bu);
-                break;
-            case nDraw::PASS_ALPHA_MASK:
-            case nDraw::PASS_TRANSPARENT:
-                pdraw->setTechnique(0x17e15b30u, 3, 0x53e9bb1bu);
-                break;
-            }
-        }
-    } else {
-        pdraw->setFunction(0x600u, 0x600u);
-        pdraw->setTexture(0xeebd13a6u, nullptr);
-    }
+    SO_HANDLE adjustNormalTangent = mpSwing->mAdjustNormalTangent ? 0x73e6a5f4u : 0x48ad85f3u;
+    SO_HANDLE adjustPosition = mpSwing->mAdjustPosition ? 0x15d0f5f1u : 0x179275f2u;
+    SO_HANDLE swingOrigin = mpSwing->mUseWorldPosition ? 0x517e55fbu : 0xae6a55fau;
+    SO_HANDLE movingMode = swing_handles[mpSwing->mSwingMode];
+    
+    pdraw->setFunction(0x668b45f6u, movingMode);
+    pdraw->setFunction(0x73e6a5f4u, adjustNormalTangent);
+    pdraw->setFunction(0x15d0f5f1u, adjustPosition);
+    pdraw->setFunction(0xae6a55fau, swingOrigin);
+    
+    pdraw->setFunction(0x498u, 0x498u);
+    
+    setupBillboard(pdraw);
+    
+    sScene::getInstance()->setWindState(pdraw, 8, aabb, mWindMask, mWindGroup, mpSwing->mFrequencyFactor, 1.0f, 1.0f);
 }
 
 void cSwingModel::setupBillboard(cDraw* pdraw) {
@@ -420,11 +410,38 @@ void cSwingModel::setupBillboard(cDraw* pdraw) {
     }
 }
 
-inline cSwingModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cSwingModel::setDepthBias(f32 depth_bias) {
+    mShadowDepthBias = depth_bias;
+}
 
-cSwingModel::MyDTI cSwingModel::DTI("cSwingModel", &::cSwing::DTI, 56ul, 0u, 0u);
+void cSwingModel::setDepthBiasTexture(rTexture* p_depth_bias_texture) {
+    if (mpDepthBiasTexture != nullptr) {
+        mpDepthBiasTexture->release();
+        mpDepthBiasTexture = nullptr;
+    }
+    mpDepthBiasTexture = p_depth_bias_texture;
+    if (p_depth_bias_texture == nullptr) {
+        return;
+    }
+    p_depth_bias_texture->addRef();
+}
 
-MtObject* cSwingModel::MyDTI::newInstance() const {
-    return new (16u) cSwingModel;
+f32 cSwingModel::getFrequencyFactor() const {
+    if (mpSwing != nullptr) {
+        return mpSwing->mFrequencyFactor;
+    }
+    return mFrequencyFactor;
+}
+
+f32 cSwingModel::getWeight() const {
+    return mWeight;
+}
+
+const MtDTI& cSwingModel::getDTI() const {
+    return cSwingModel::DTI;
+}
+
+const MtDTI& cSwing::getDTI() const {
+    return cSwing::DTI;
 }
 

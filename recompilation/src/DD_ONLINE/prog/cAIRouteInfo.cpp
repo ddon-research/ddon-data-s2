@@ -20,8 +20,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAIRouteInfo::getDTI() const {
-    return cAIRouteInfo::DTI;
+MtObject* cAIRouteInfoParts::MyDTI::newInstance() const {
+    return new (16u) cAIRouteInfoParts;
+}
+
+cAIRouteInfoParts::~cAIRouteInfoParts() {
+}
+
+MtObject* cAIRouteInfo::MyDTI::newInstance() const {
+    return new (16u) cAIRouteInfo;
 }
 
 cAIRouteInfo::cAIRouteInfo() {
@@ -135,19 +142,12 @@ const cAIRouteInfoParts* cAIRouteInfo::searchTargetRoteInfo(u32 routeInfoID, u32
     return nullptr;
 }
 
-MtObject* cAIRouteInfo::MyDTI::newInstance() const {
-    return new (16u) cAIRouteInfo;
-}
-
 const MtDTI& cAIRouteInfoParts::getDTI() const {
     return cAIRouteInfoParts::DTI;
 }
 
-cAIRouteInfoParts::~cAIRouteInfoParts() {
-}
-
-MtObject* cAIRouteInfoParts::MyDTI::newInstance() const {
-    return new (16u) cAIRouteInfoParts;
+const MtDTI& cAIRouteInfo::getDTI() const {
+    return cAIRouteInfo::DTI;
 }
 
 inline cAIRouteInfoParts::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

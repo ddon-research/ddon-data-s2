@@ -945,6 +945,15 @@ inline rEffectProvider::EffectEventParam::EffectEventParam() {
 #include "../../XFramework/rEffect2D.h"
 #include "../../XFramework/sResource.h"
 
+inline u32 rEffectProvider::getE2DType(s32 index, s32 element) {
+    INFO_EFFECT* pEfcInfo = getEffectInfo();
+    EffectParam* pEfcParam = pEfcInfo->getEffectParam(index, element);
+    if (pEfcParam) {
+        return pEfcParam->getE2DType();
+    }
+    return 0;
+}
+
 inline rEffectProvider::INFO_EFFECT* rEffectProvider::getEffectInfo() {
     return &mInfo.mEffectInfo;
 }

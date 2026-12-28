@@ -46,8 +46,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateOrbPlPowerUp2::getDTI() const {
-    return cTalkStateOrbPlPowerUp2::DTI;
+inline cTalkStateOrbPlPowerUp2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateOrbPlPowerUp2::MyDTI cTalkStateOrbPlPowerUp2::DTI("cTalkStateOrbPlPowerUp2", &::cTalkState::DTI, 72ul, 0u, 0u);
+
+MtObject* cTalkStateOrbPlPowerUp2::MyDTI::newInstance() const {
+    return new (16u) cTalkStateOrbPlPowerUp2;
 }
 
 void* cTalkStateOrbPlPowerUp2::operator new(size_t sz, u32 align) {
@@ -189,55 +193,136 @@ void cTalkStateOrbPlPowerUp2::update() {
     }
 }
 
-void cTalkStateOrbPlPowerUp2::updateUnitPtr() {
-    if (mpPowerUpEfcHandle[2] == nullptr) {
+void cTalkStateOrbPlPowerUp2::routineEffectStart() {
+    if (mpPowerUpEfcPvd != nullptr) {
+        mpPowerUpEfcPvd->release();
+        mpPowerUpEfcPvd = nullptr;
+    }
+    rEffectProvider* pRes = static_cast<rEffectProvider*>(sResource::getInstance()->create(rEffectProvider::DTI, "effect\\epv\\ui\\p_ui002", 1));
+    if (pRes == nullptr) {
+        setRno0(R0_INIT, 0);
         return;
     }
-    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpPowerUpEfcHandle[2])) {
-        return;
+    mpPowerUpEfcPvd = pRes;
+    pRes->addRef();
+    pRes->release();
+    for (u32 i = 0; i < POWER_UP_EFC_NUM; ++i) {
+        mpPowerUpEfcHandle[i] = nullptr;
     }
-    mpPowerUpEfcHandle[2]->mpOwner = nullptr;
-    mpPowerUpEfcHandle[2] = nullptr;
-}
-
-__attribute__((weak)) void cTalkStateOrbPlPowerUp2::routineEffectStart() {
-    DDON_STUB("cTalkStateOrbPlPowerUp2::routineEffectStart")
-    /* stub */
+    sEffectExt::EfcParam efcParam;
+    mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_AURA] = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mpPowerUpEfcPvd, 0, 1, efcParam, sTalkManager::getInstance()->getTalkTarget());
+    mPowerUpEfcTimer = 0.0f;
+    if (mpSoundRes != nullptr) {
+        mpSoundRes->release();
+        mpSoundRes = nullptr;
+    }
+    rSoundRequest* pSnd = static_cast<rSoundRequest*>(sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("uGUIJobOrbTree"), rArchiveListArray::convSearchId("RES_ID_ID_ORB_SRQR"), 1, false));
+    if (pSnd != nullptr) {
+        mpSoundRes = pSnd;
+        pSnd->addRef();
+        pSnd->release();
+    }
+    if (mpSoundRes != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSoundRes, 30, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+    }
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp != nullptr) {
+        pTalkCp->callVoice(100 + MtRandom::getInstance().randomU32() % 2);
+    }
+    requestPowerUpCamera();
+    setRno0(R0_EFFECT_MOVE, 0);
 }
 
 void cTalkStateOrbPlPowerUp2::routineEffectMove() {
-    // Approximate from the ELF
-    mPowerUpEfcTimer = sMain::getInstance()->mDeltaTime + mPowerUpEfcTimer;
-    if (mPowerUpEfcTimer > sMain::getInstance()->mFps) {
+    mPowerUpEfcTimer += sMain::getInstance()->getDeltaTime();
+    if (mPowerUpEfcTimer > sMain::getInstance()->getFps()) {
         sEffectExt::EfcParam efcParam;
-        sEffect* t0 = sEffect::getInstance();
-        rEffectProvider* t1 = mpPowerUpEfcPvd;
-        mpPowerUpEfcHandle[0] = static_cast<sEffectExt*>(t0)->setEffect(t1, 0, 0, efcParam, sTalkManager::getInstance()->getTalkTarget());
+        mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_BACK] = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mpPowerUpEfcPvd, 0, 0, efcParam, sTalkManager::getInstance()->getTalkTarget());
         mPowerUpEfcTimer = 0.0f;
-        setRno0(static_cast<u8>(3), static_cast<u8>(0));
-        if ((sArea::mpInstance)->mpArea[2] != nullptr) {
-            static_cast<aStage*>((sArea::mpInstance)->mpArea[2])->requestCameraEvt(28u, static_cast<const uDDOModel*>(nullptr));
+        setRno0(R0_EFFECT_WAIT, 0);
+    }
+    requestPowerUpCamera();
+}
+
+void cTalkStateOrbPlPowerUp2::routineMain() {
+    bool end = sTalkManager::getInstance()->isEndGUISingleton();
+    if (end) {
+        mpWhiteFilter = new (16u) uImagePlaneFilter;
+        if (mpWhiteFilter != nullptr) {
+            mpWhiteFilter->setBlendType(uImagePlaneFilter::BLEND_ALPHA);
+            mpWhiteFilter->setColor(MtVector4(1.0f, 1.0f, 1.0f, 0.0f));
+            mpWhiteFilter->setPass(uFilter::PASS_SCREEN);
+            mpWhiteFilter->setPriority(1048574);
+            mpWhiteFilter->setScreenLayer(127);
+            sUnit::getInstance()->addBottom(LINE_3, mpWhiteFilter, static_cast<u64>(0));
+            rTexture* pTex = static_cast<rTexture*>(sResource::getInstance()->create(rTexture::DTI, "fade\\NullWhite", 1));
+            if (pTex != nullptr) {
+                mpWhiteFilter->setTexture(pTex);
+                pTex->release();
+            }
         }
-    } else {
-        if ((sArea::mpInstance)->mpArea[2] != nullptr) {
-            static_cast<aStage*>((sArea::mpInstance)->mpArea[2])->requestCameraEvt(28u, static_cast<const uDDOModel*>(nullptr));
+        mFadeTimer = 0.0f;
+        if (mpSoundRes != nullptr) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSoundRes, 35, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+        }
+        setRno0(R0_FADE, 0);
+    }
+    requestPowerUpCamera();
+}
+
+void cTalkStateOrbPlPowerUp2::routineFade() {
+    mFadeTimer += sMain::getInstance()->getDeltaTime();
+    bool isFadeEnd = false;
+    f32 rate = mFadeTimer / sMain::getInstance()->getFps();
+    if (rate > 1.0f) {
+        rate = 1.0f;
+        isFadeEnd = true;
+    }
+    if (mpWhiteFilter != nullptr) {
+        mpWhiteFilter->setColor(MtVector4(1.0f, 1.0f, 1.0f, rate));
+    }
+    if (isFadeEnd) {
+        if (mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_BACK] != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_BACK], sEffectExt::EFC_END_TYPE_KILL);
+            mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_BACK] = nullptr;
+        }
+        if (mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_AURA] != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_AURA], sEffectExt::EFC_END_TYPE_KILL);
+            mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_AURA] = nullptr;
+        }
+        mFadeTimer = sMain::getInstance()->getFps();
+        sTalkManager::getInstance()->deleteGUISingleton();
+        if (sQuestManagerExt::getInstance()->isDogmaOrb()) {
+            setRno0(R0_FADE_WAIT_EFF, 0);
+        } else {
+            setRno0(R0_FADE_WAIT, 0);
         }
     }
 }
 
-__attribute__((weak)) void cTalkStateOrbPlPowerUp2::routineMain() {
-    DDON_STUB("cTalkStateOrbPlPowerUp2::routineMain")
-    /* stub */
-}
-
-__attribute__((weak)) void cTalkStateOrbPlPowerUp2::routineFade() {
-    DDON_STUB("cTalkStateOrbPlPowerUp2::routineFade")
-    /* stub */
-}
-
-__attribute__((weak)) void cTalkStateOrbPlPowerUp2::routineFadeWait() {
-    DDON_STUB("cTalkStateOrbPlPowerUp2::routineFadeWait")
-    /* stub */
+void cTalkStateOrbPlPowerUp2::routineFadeWait() {
+    mFadeTimer -= sMain::getInstance()->mDeltaTime;
+    bool isFadeEnd = false;
+    f32 rate = mFadeTimer / sMain::getInstance()->mFps;
+    if (rate < 0.0f) {
+        isFadeEnd = true;
+    }
+    if (mpWhiteFilter) {
+        mpWhiteFilter->setColor(MtVector4(1.0f, 1.0f, 1.0f, rate < 0.0f ? 0.0f : rate));
+    }
+    if (isFadeEnd) {
+        if (getRno0() == R0_FADE_WAIT_EFF) {
+            sEffectExt::EfcParam efcParam;
+            efcParam.setParent(sPlayerManager::getInstance()->getMyPlayer(), -1);
+            mpPowerUpEfcHandle[POWER_UP_EFC_HANDLE_LIGHT] = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(mpPowerUpEfcPvd, 0, 2, efcParam, sTalkManager::getInstance()->getTalkTarget());
+            if (mpSoundRes) {
+                static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSoundRes, 50, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+            }
+            setRno0(R0_FINISH, 0);
+        } else {
+            setRno0(R0_EXIT, 0);
+        }
+    }
 }
 
 void cTalkStateOrbPlPowerUp2::routineExit() {
@@ -262,6 +347,17 @@ void cTalkStateOrbPlPowerUp2::routineExit() {
         mpSoundRes = nullptr;
     }
     talkEnd();
+}
+
+void cTalkStateOrbPlPowerUp2::updateUnitPtr() {
+    if (mpPowerUpEfcHandle[2] == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpPowerUpEfcHandle[2])) {
+        return;
+    }
+    mpPowerUpEfcHandle[2]->mpOwner = nullptr;
+    mpPowerUpEfcHandle[2] = nullptr;
 }
 
 cTalkStateOrbPlPowerUp2::cTalkStateOrbPlPowerUp2() {
@@ -306,11 +402,7 @@ cTalkStateOrbPlPowerUp2::~cTalkStateOrbPlPowerUp2() {
 void cTalkStateOrbPlPowerUp2::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateOrbPlPowerUp2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateOrbPlPowerUp2::MyDTI cTalkStateOrbPlPowerUp2::DTI("cTalkStateOrbPlPowerUp2", &::cTalkState::DTI, 72ul, 0u, 0u);
-
-MtObject* cTalkStateOrbPlPowerUp2::MyDTI::newInstance() const {
-    return new (16u) cTalkStateOrbPlPowerUp2;
+const MtDTI& cTalkStateOrbPlPowerUp2::getDTI() const {
+    return cTalkStateOrbPlPowerUp2::DTI;
 }
 

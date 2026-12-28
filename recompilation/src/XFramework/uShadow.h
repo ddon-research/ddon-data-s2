@@ -421,6 +421,7 @@ public:
 
 class uSpotShadow : public uShadow
 {
+    friend class sShadow;
 public:
     class MyDTI;
     struct DynamicState;
@@ -671,6 +672,7 @@ public:
 
 class uPointShadow : public uShadow
 {
+    friend class sShadow;
 public:
     class MyDTI;
     struct VERTEX;
@@ -833,15 +835,39 @@ inline void* uUniformShadow::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uLightSpaceShadow::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uLightSpaceShadow::DTI);
+}
+
 inline u32 uShadow::getShadowGroup() const {
     return mShadowGroup;
+}
+
+inline uShadow::cHardwareDispCtrlShadow::cHardwareDispCtrlShadow() {
+    // unproven
+    init();
 }
 
 inline uShadow::cHardwareDispCtrlShadow::cHardwareDispCtrlShadow(cUnit* pOwner) : cUnit::cHardwareDispCtrl(pOwner) {
 }
 
-inline void* uLightSpaceShadow::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::uLightSpaceShadow::DTI)->memAlloc(sz, align, ::uLightSpaceShadow::DTI.::MtDTI::mID);
+inline MtAllocator* uStableShadow::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uStableShadow::DTI);
+}
+
+inline void uStableShadow::setCascadeSmoothCascade(bool v) {
+    mSmoothCascade = v;
+}
+
+inline void uStableShadow::setLightDir(MtVector3& dir) {
+    mLightDir = dir;
+}
+
+inline MtAllocator* uUniformShadow::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uUniformShadow::DTI);
 }
 
 inline void uLightSpaceShadow::operator delete(void* p_addr) {
@@ -870,10 +896,6 @@ inline void* uSpotShadow::operator new(size_t sz, u32 align) {
 
 inline void uSpotShadow::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uSpotShadow::DTI)->memFree(p_addr);
-}
-
-inline void* uStableShadow::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::uStableShadow::DTI)->memAlloc(sz, align, ::uStableShadow::DTI.::MtDTI::mID);
 }
 
 inline void uStableShadow::operator delete(void* p_addr) {

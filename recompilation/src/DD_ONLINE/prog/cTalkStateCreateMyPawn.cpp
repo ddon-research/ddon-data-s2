@@ -27,8 +27,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateCreateMyPawn::getDTI() const {
-    return cTalkStateCreateMyPawn::DTI;
+inline cTalkStateCreateMyPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateCreateMyPawn::MyDTI cTalkStateCreateMyPawn::DTI("cTalkStateCreateMyPawn", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateCreateMyPawn::MyDTI::newInstance() const {
+    return new (16u) cTalkStateCreateMyPawn;
 }
 
 void* cTalkStateCreateMyPawn::operator new(size_t sz, u32 align) {
@@ -47,105 +51,67 @@ void cTalkStateCreateMyPawn::finalize() {
     this->cTalkState::finalize();
 }
 
-__attribute__((weak)) void cTalkStateCreateMyPawn::update() {
-    DDON_STUB("cTalkStateCreateMyPawn::update")
-    /* stub */
+void cTalkStateCreateMyPawn::update() {
+    cTalkState::update();
+    switch (getRno0()) {
+    case R0_INIT:
+        routineInit();
+        break;
+    case R0_CHECK:
+        routineCheck();
+        break;
+    case R0_MESSAGE:
+        routineMessage();
+        break;
+    case R0_SELECT:
+        routineSelect();
+        break;
+    case R0_END:
+        routineEnd();
+        break;
+    case R0_ERROR:
+        routineError();
+        break;
+    case R0_NET_ERR:
+        routineNetErr();
+        break;
+    }
 }
 
 void cTalkStateCreateMyPawn::routineCheck() {
-    // Approximate from the ELF
-    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[61] != sNetworkExt::NET_STAT_REQ) {
-        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[61] == sNetworkExt::NET_STAT_SUCCESS) {
-            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength < static_cast<unsigned int>(static_cast<sNetworkExt*>(sNetwork::getInstance())->mMyPawnMaxNum)) {
-                sItemManager::cItemBag* pItemBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
-                if (pItemBag != nullptr) {
-                    u32 t0 = pItemBag->getItemTotalNum(sGame::getInstance()->getPawnCreateItemID());
-                    sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
-                    if (t1 != nullptr) {
-                        u32 t2 = t1->getItemTotalNum(sGame::getInstance()->getPawnCreateItemID());
-                        sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
-                        if (t3 != nullptr) {
-                            u32 t4 = t3->getItemTotalNum(sGame::getInstance()->getPawnCreateItemID());
-                            if (((t0 + t2) + t4) < sGame::getInstance()->mPawnCreateItemNum) {
-                                sTalkManager::getInstance()->requestMessageFromGroupSerial(14306u);
-                                setRno0(static_cast<u8>(5), static_cast<u8>(1));
-                            } else {
-                                setRno0(static_cast<u8>(2), static_cast<u8>(0));
-                            }
-                        } else {
-                            if ((t0 + t2) < sGame::getInstance()->mPawnCreateItemNum) {
-                                sTalkManager::getInstance()->requestMessageFromGroupSerial(14306u);
-                                setRno0(static_cast<u8>(5), static_cast<u8>(1));
-                            } else {
-                                setRno0(static_cast<u8>(2), static_cast<u8>(0));
-                            }
-                        }
-                    } else {
-                        sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
-                        if (t3 != nullptr) {
-                            u32 t4 = t3->getItemTotalNum(sGame::getInstance()->getPawnCreateItemID());
-                            if ((t0 + t4) < sGame::getInstance()->mPawnCreateItemNum) {
-                                sTalkManager::getInstance()->requestMessageFromGroupSerial(14306u);
-                                setRno0(static_cast<u8>(5), static_cast<u8>(1));
-                            } else {
-                                setRno0(static_cast<u8>(2), static_cast<u8>(0));
-                            }
-                        } else {
-                            if (t0 < sGame::getInstance()->mPawnCreateItemNum) {
-                                sTalkManager::getInstance()->requestMessageFromGroupSerial(14306u);
-                                setRno0(static_cast<u8>(5), static_cast<u8>(1));
-                            } else {
-                                setRno0(static_cast<u8>(2), static_cast<u8>(0));
-                            }
-                        }
-                    }
-                } else {
-                    sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
-                    if (t1 != nullptr) {
-                        u32 t2 = t1->getItemTotalNum(sGame::getInstance()->getPawnCreateItemID());
-                        sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
-                        if (t3 != nullptr) {
-                            u32 t4 = t3->getItemTotalNum(sGame::getInstance()->getPawnCreateItemID());
-                            if ((t2 + t4) < sGame::getInstance()->mPawnCreateItemNum) {
-                                sTalkManager::getInstance()->requestMessageFromGroupSerial(14306u);
-                                setRno0(static_cast<u8>(5), static_cast<u8>(1));
-                            } else {
-                                setRno0(static_cast<u8>(2), static_cast<u8>(0));
-                            }
-                        } else {
-                            if (t2 < sGame::getInstance()->mPawnCreateItemNum) {
-                                sTalkManager::getInstance()->requestMessageFromGroupSerial(14306u);
-                                setRno0(static_cast<u8>(5), static_cast<u8>(1));
-                            } else {
-                                setRno0(static_cast<u8>(2), static_cast<u8>(0));
-                            }
-                        }
-                    } else {
-                        sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
-                        if (t3 != nullptr) {
-                            u32 t4 = t3->getItemTotalNum(sGame::getInstance()->getPawnCreateItemID());
-                            if (t4 < sGame::getInstance()->mPawnCreateItemNum) {
-                                sTalkManager::getInstance()->requestMessageFromGroupSerial(14306u);
-                                setRno0(static_cast<u8>(5), static_cast<u8>(1));
-                            } else {
-                                setRno0(static_cast<u8>(2), static_cast<u8>(0));
-                            }
-                        } else {
-                            if (sGame::getInstance()->mPawnCreateItemNum > 0u) {
-                                sTalkManager::getInstance()->requestMessageFromGroupSerial(14306u);
-                                setRno0(static_cast<u8>(5), static_cast<u8>(1));
-                            } else {
-                                setRno0(static_cast<u8>(2), static_cast<u8>(0));
-                            }
-                        }
-                    }
-                }
-            } else {
-                setRno0(static_cast<u8>(5), static_cast<u8>(0));
-            }
-        } else {
-            setRno0(static_cast<u8>(6), static_cast<u8>(0));
+    const nCharacterData::ITEM_BAG_TYPE itemBagTypeTbl[] = {
+        nCharacterData::ITEM_BAG_TYPE_PL,
+        nCharacterData::ITEM_BAG_TYPE_EX_STORAGE,
+        nCharacterData::ITEM_BAG_TYPE_STORAGE,
+    };
+    switch (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_GET_MYPAWN_LIST)) {
+    case sNetworkExt::NET_STAT_REQ:
+        break;
+    case sNetworkExt::NET_STAT_SUCCESS: {
+        const cPawnListVec& param_list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+        if (param_list.length() >= static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyPawnMaxNum()) {
+            setRno0(R0_ERROR, R1_NO_FRAME);
+            return;
         }
+        u32 itemNum = 0;
+        u32 typeNum = sizeof(itemBagTypeTbl) / sizeof(itemBagTypeTbl[0]);
+        for (u32 i = 0; i < typeNum; i++) {
+            sItemManager::cItemBag* pItemBag = sItemManager::getInstance()->setLinkItem(itemBagTypeTbl[i]);
+            if (pItemBag != nullptr) {
+                itemNum += pItemBag->getItemTotalNum(sGame::getInstance()->getPawnCreateItemID());
+            }
+        }
+        if (itemNum < sGame::getInstance()->getPawnCreateItemNum()) {
+            sTalkManager::getInstance()->requestMessageFromGroupSerial(14306);
+            setRno0(R0_ERROR, R1_NO_RIM);
+            return;
+        }
+        setRno0(R0_MESSAGE, 0);
+        break;
+    }
+    default:
+        setRno0(R0_NET_ERR, 0);
+        break;
     }
 }
 
@@ -227,11 +193,7 @@ cTalkStateCreateMyPawn::~cTalkStateCreateMyPawn() {
 void cTalkStateCreateMyPawn::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateCreateMyPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateCreateMyPawn::MyDTI cTalkStateCreateMyPawn::DTI("cTalkStateCreateMyPawn", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateCreateMyPawn::MyDTI::newInstance() const {
-    return new (16u) cTalkStateCreateMyPawn;
+const MtDTI& cTalkStateCreateMyPawn::getDTI() const {
+    return cTalkStateCreateMyPawn::DTI;
 }
 

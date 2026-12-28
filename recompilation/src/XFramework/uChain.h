@@ -177,6 +177,10 @@ inline bool uChain::getColliderCollision() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uChain::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline void* uChain::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uChain::DTI)->memAlloc(sz, align, ::uChain::DTI.::MtDTI::mID);
 }

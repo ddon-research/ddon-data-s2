@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uDDOBaseModel::getDTI() const {
-    return uDDOBaseModel::DTI;
+inline uDDOBaseModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uDDOBaseModel::MyDTI uDDOBaseModel::DTI("uDDOBaseModel", &::uBaseModel::DTI, 4560ul, 0u, 0u);
+
+MtObject* uDDOBaseModel::MyDTI::newInstance() const {
+    return new (16u) uDDOBaseModel;
 }
 
 void uDDOBaseModel::setup() {
@@ -36,10 +40,6 @@ void uDDOBaseModel::moveAfter() {
     this->uBaseModel::moveAfter();
 }
 
-void uDDOBaseModel::draw(cDraw* pDraw) {
-    this->uBaseModel::draw(pDraw);
-}
-
 void uDDOBaseModel::kill() {
     mComponentMgr.kill();
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
@@ -50,7 +50,8 @@ void uDDOBaseModel::kill() {
     }
 }
 
-void uDDOBaseModel::setupComponentPtr() {
+void uDDOBaseModel::draw(cDraw* pDraw) {
+    this->uBaseModel::draw(pDraw);
 }
 
 void uDDOBaseModel::createProperty(MtPropertyList& s) {
@@ -58,15 +59,14 @@ void uDDOBaseModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mComponentMgr", static_cast<MtObject*>(&mComponentMgr), 0u, 0u);
 }
 
-u32 uDDOBaseModel::getHitLightToModel() {
-    return 4;
+void uDDOBaseModel::setupComponentPtr() {
 }
 
-inline uDDOBaseModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& uDDOBaseModel::getDTI() const {
+    return uDDOBaseModel::DTI;
+}
 
-uDDOBaseModel::MyDTI uDDOBaseModel::DTI("uDDOBaseModel", &::uBaseModel::DTI, 4560ul, 0u, 0u);
-
-MtObject* uDDOBaseModel::MyDTI::newInstance() const {
-    return new (16u) uDDOBaseModel;
+u32 uDDOBaseModel::getHitLightToModel() {
+    return 4;
 }
 

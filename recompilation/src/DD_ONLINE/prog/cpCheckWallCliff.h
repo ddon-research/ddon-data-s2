@@ -133,6 +133,18 @@ inline void* cpCheckWallCliff::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool cpCheckWallCliff::isWallStop() const {
+    return mIsWallStop;
+}
+
+inline void cpCheckWallCliff::setCliffCheckTargetPss(const MtVector3& tag) {
+    mCliffCheckTarget = tag;
+}
+
+inline void cpCheckWallCliff::setIsCliffCheckTargetPos(bool flg) {
+    mIsCliffCheckTarget = flg;
+}
+
 inline MtAllocator* cpCheckWallCliff::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpCheckWallCliff::DTI);
 }

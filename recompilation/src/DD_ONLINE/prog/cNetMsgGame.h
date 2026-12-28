@@ -31,6 +31,7 @@ using u32 = unsigned int;
 namespace nNetMsg {
     class cNetMsgGameBase : public nNetMsg::cNetMsgBase
     {
+        friend class nNetMsg::cNetMsgGameNormal;
     public:
         class MyDTI;
     public:
@@ -182,6 +183,110 @@ inline nNetMsg::cNetMsgGameNormal::cNetMsgGameNormal() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cContextInterface.h"
+#include "sAIPawnSys.h"
+#include "sAIPawnTalkMgr.h"
+#include "sContextManager.h"
+#include "sSetManager.h"
+
+inline bool nNetMsg::cNetMsgGameBase::sendMessage(sGame& rfGame) {
+    return sendMessageCore();
+}
+
+inline nNetMsg::cNetMsgGameBase::~cNetMsgGameBase() {
+    // unproven
+}
+
+inline bool nNetMsg::cNetMsgGameNormal::receiveMsgGameFlag(sGame& rfGame) {
+    bool isHost = false;
+    u32 num = mpMsgGameNormalData->mFlagNum;
+    if (mpMsgGameNormalData->mpFlagData) {
+        for (u32 i = 0; i < num; i++) {
+            nLayout::cGameDataCache::setGameData(reinterpret_cast<u32*>(mpMsgGameNormalData->mpFlagData)[i], isHost);
+        }
+    }
+    return true;
+}
+
+inline bool nNetMsg::cNetMsgGameNormal::receiveMsgGamePawnMessage(sGame& rGame) {
+    u32 count = mpMsgGameNormalData->mPawnMsgNum;
+    for (u32 i = 0; i < count; i++) {
+        if (mpMsgGameNormalData->mpPawnMsg) {
+            sAIPawnTalkMgr::getInstance()->receivePawnTalk(mpMsgGameNormalData->mpPawnMsg[i].mMemberIndex, mpMsgGameNormalData->mpPawnMsg[i].mMsgNo);
+        }
+    }
+    return true;
+}
+
+inline bool nNetMsg::cNetMsgGameNormal::receiveMsgGamePawnOrder(sGame& rGame) {
+    if (sAIPawnSys::getInstance()) {
+        sAIPawnSys::getInstance()->receivePawnOrder(mpMsgGameNormalData->mPawnOrderMemberIndex, mpMsgGameNormalData->mPawnOrderNo);
+    }
+    return true;
+}
+
+inline bool nNetMsg::cNetMsgGameNormal::receiveMsgGameSetEmDie(sGame& rfGame) {
+    u32 num = mpMsgGameNormalData->mEmDieNum;
+    if (num && mpMsgGameNormalData->mpEmDieData) {
+      for (u32 i = 0; i < num; i++) {
+        u16 area = mpMsgGameNormalData->mpEmDieData[i].mArea;
+        u16 group = mpMsgGameNormalData->mpEmDieData[i].mGroup;
+        u16 setNo = mpMsgGameNormalData->mpEmDieData[i].mSetNo;
+        u16 emId = mpMsgGameNormalData->mpEmDieData[i].mEmId;
+        if (area <= 998 && group <= 511 && setNo <= 31 && emId <= 385) {
+            sSetManager::getInstance()->notifyEmKilledRcv(nLayout::stLayoutID(area, group), setNo, emId);
+        }
+      }
+    }
+    return true;
+}
+
+inline bool nNetMsg::cNetMsgGameNormal::sendMsgGameFlag(sGame& rfGame) {
+    u32 num = sSetManager::getInstance()->mGameDataCache.getNum();
+    push(num);
+    for (u32 i = 0; i < num; i++) {
+        u32 flag = sSetManager::getInstance()->mGameDataCache.getU32Data(i);
+        push(flag);
+    }
+    sSetManager::getInstance()->mGameDataCache.clear();
+    return true;
+}
+
+inline bool nNetMsg::cNetMsgGameNormal::sendMsgGamePawnMessage(sGame& rGame) {
+    if (sAIPawnTalkMgr::getInstance()) {
+        push(sAIPawnTalkMgr::getInstance()->mReqNum);
+        for (u32 i = 0; i < sAIPawnTalkMgr::getInstance()->mReqNum; i++) {
+            push(sAIPawnTalkMgr::getInstance()->mReqPartyIndexStack[i]);
+            push(sAIPawnTalkMgr::getInstance()->mReqMsgNoStack[i]);
+        }
+    }
+    return true;
+}
+
+inline bool nNetMsg::cNetMsgGameNormal::sendMsgGamePawnOrder(sGame& rGame) {
+    if (sAIPawnSys::getInstance()) {
+        push(sAIPawnSys::getInstance()->mNetMsgPawnPartyIndex);
+        push(sAIPawnSys::getInstance()->mNetMsgPawnOrder);
+    }
+    return true;
+}
+
+inline bool nNetMsg::cNetMsgGameNormal::sendMsgGameReviveStock(sGame& rfGame) {
+    cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+    u8 stock = cContextInterface::getReviveStock(pContext);
+    push(stock);
+    return true;
+}
+
+inline bool nNetMsg::cNetMsgGameNormal::sendMsgGameStage(sGame& rfGame) {
+    cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+    s32 stageNo = cContextInterface::getStageNo(pContext, nullptr);
+    s32 startPosNo = cContextInterface::getStartPosNo(pContext);
+    push(stageNo);
+    push(startPosNo);
+    cContextInterface::setSetWaitFlag(pContext, true);
+    return true;
+}
 
 inline void* nNetMsg::cNetMsgGameEasy::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetMsg::cNetMsgGameEasy::DTI)->memAlloc(sz, align, ::nNetMsg::cNetMsgGameEasy::DTI.::MtDTI::getID());

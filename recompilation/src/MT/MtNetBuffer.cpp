@@ -21,6 +21,10 @@
 #define DDON_STUB(name)
 #endif
 
+inline MtNetUniqueId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+MtNetUniqueId::MyDTI MtNetUniqueId::DTI("MtNetUniqueId", &::MtNetObject::DTI, 120ul, 0u, 0u);
+
 MtNetBuffer::MtNetBuffer() {
     mBufferSize = 0;
     mDataLength = 0;
@@ -215,270 +219,8 @@ u16 MtNetBuffer::getCRC16(u32 data_len) const {
 void MtNetBuffer::dump(u32 offset, u32 size) {
 }
 
-MtNetFriendList::MtNetFriendList() {
-    clear();
-}
-
-MtNetFriendList::~MtNetFriendList() {
-}
-
-void MtNetFriendList::createProperty(MtPropertyList& s) {
-    this->MtNetObject::createProperty(s);
-}
-
-MtUI* MtNetFriendList::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void MtNetFriendList::clear() {
-    lock();
-    mUserIndex = 0;
-    mValidNum = 0;
-    for (s32 i = 0; i < MAX_NUM_FRIEND; i++) {
-        mUniqueId[i].clear();
-    }
-    unlock();
-}
-
-MtNetFriendList& MtNetFriendList::operator=(const MtNetFriendList& src_list) {
-    if (mIsThreadSafe) {
-        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-            abort();
-        }
-        mLockCount = mLockCount + 1;
-    }
-    mUserIndex = src_list.mUserIndex;
-    mValidNum = src_list.mValidNum;
-    for (s32 i = 0;;) {
-        if (static_cast<unsigned char>(src_list.mUniqueId[i].mData[0] + 255) <= 20) {
-            if (mUniqueId[i].mpBuffer != nullptr) {
-                if (src_list.mUniqueId[i].mpBuffer != nullptr) {
-                    if ((src_list.mUniqueId[i].mDataLength - 1u) >= mUniqueId[i].mBufferSize) {
-                    } else {
-                        memcpy(static_cast<void*>(mUniqueId[i].mpBuffer), static_cast<const void*>(src_list.mUniqueId[i].mpBuffer), src_list.mUniqueId[i].mDataLength);
-                        mUniqueId[i].mDataLength = src_list.mUniqueId[i].mDataLength;
-                    }
-                }
-            }
-        } else {
-            mUniqueId[i].clear();
-        }
-        if (i != 1999) {
-            i = i + 1;
-        } else {
-            break;
-        }
-    }
-    if (mIsThreadSafe) {
-        mLockCount = mLockCount - 1;
-        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-            abort();
-        }
-    }
-    return *this;
-}
-
-s32 MtNetFriendList::getUniqueIdList(MtNetUniqueId* uniq_id_list, s32 uniq_id_max_num) {
-    unsigned int v1_8;
-    if (uniq_id_list != nullptr) {
-        if (uniq_id_max_num > 0) {
-            if (mIsThreadSafe) {
-                if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-                mLockCount = mLockCount + 1;
-            }
-            if (mValidNum <= 0) {
-                v1_8 = 0;
-            } else {
-                s32 i = 1;
-                MtNetUniqueId* p0_3 = &mUniqueId[0];
-                for (MtNetUniqueId* p0_9 = uniq_id_list;;) {
-                    if (static_cast<unsigned char>(p0_3->mData[0] + 255) <= 20) {
-                        if (p0_9->mpBuffer != nullptr) {
-                            if (p0_3->mpBuffer != nullptr) {
-                                if ((p0_3->mDataLength - 1u) < p0_9->mBufferSize) {
-                                    memcpy(static_cast<void*>(p0_9->mpBuffer), static_cast<const void*>(p0_3->mpBuffer), p0_3->mDataLength);
-                                    p0_9->mDataLength = p0_3->mDataLength;
-                                }
-                            }
-                        }
-                    }
-                    if (i >= uniq_id_max_num) {
-                        v1_8 = i;
-                        break;
-                    } else {
-                        if (i < mValidNum) {
-                            i += 1;
-                            p0_3 += 1;
-                            p0_9 += 1;
-                        } else {
-                            v1_8 = i;
-                            break;
-                        }
-                    }
-                }
-            }
-        } else {
-            return 0;
-        }
-    } else {
-        return 0;
-    }
-    if (mIsThreadSafe) {
-        mLockCount = mLockCount - 1;
-        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-            abort();
-        }
-    }
-    return static_cast<s32>(v1_8);
-}
-
-void MtNetFriendList::add(MtNetUniqueId* uniq_id) {
-    if (uniq_id == nullptr) {
-        return;
-    }
-    lock();
-    if (mValidNum < MAX_NUM_FRIEND && !inUniqueIdList(uniq_id)) {
-        mUniqueId[mValidNum] = *uniq_id;
-        mValidNum++;
-    }
-    unlock();
-}
-
-bool MtNetFriendList::inUniqueIdList(MtNetUniqueId* uniq_id) {
-    if (uniq_id == nullptr) {
-        return false;
-    }
-    bool ret = false;
-    lock();
-    for (s32 i = 0; i < mValidNum; i++) {
-        if (mUniqueId[i].equals(uniq_id)) {
-            ret = true;
-            break;
-        }
-    }
-    unlock();
-    return ret;
-}
-
-void MtNetQueue::createProperty(MtPropertyList& s) {
-    this->MtNetObject::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mBufferSize", &mBufferSize, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDataLength", &mDataLength, 1u, 0u);
-}
-
-u32 MtNetQueue::getDataLength() {
-    return mDataLength;
-}
-
-__attribute__((weak)) void MtNetQueue::operator<<(f32 val) {
-    DDON_STUB("MtNetQueue::operator<<")
-    /* stub */
-}
-
-__attribute__((weak)) void MtNetQueue::operator<<(f64 val) {
-    DDON_STUB("MtNetQueue::operator<<")
-    /* stub */
-}
-
-void MtNetQueue::operator<<(u64 val) {
-    // Approximate from the ELF
-    if (mBufferSize >= (static_cast<unsigned long>(mDataLength) + 8)) {
-        u64 n_u64 = MtNetByteOrder::hostToNet64(val);
-        [](unsigned long v, void* p) { typedef unsigned long t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(static_cast<unsigned long>(n_u64), &mpBuffer[mDataLength]);
-        mDataLength = mDataLength + 8u;
-    }
-}
-
-void MtNetQueue::operator<<(u32 val) {
-    if (mBufferSize >= (static_cast<unsigned long>(mDataLength) + 4)) {
-        u32 n_u32 = MtNetByteOrder::hostToNet32(val);
-        [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(n_u32, &mpBuffer[mDataLength]);
-        mDataLength = mDataLength + 4u;
-    }
-}
-
-void MtNetQueue::operator<<(u16 val) {
-    // Approximate from the ELF
-    if (mBufferSize >= (static_cast<unsigned long>(mDataLength) + 2)) {
-        u16 n_u16 = MtNetByteOrder::hostToNet16(val);
-        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(n_u16, &mpBuffer[mDataLength]);
-        mDataLength = mDataLength + 2u;
-    }
-}
-
-void MtNetQueue::operator<<(u8 val) {
-    if (mBufferSize >= (static_cast<unsigned long>(mDataLength) + 1)) {
-        mpBuffer[mDataLength] = val;
-        mDataLength = mDataLength + 1u;
-    }
-}
-
-void MtNetQueue::operator>>(f32& val) {
-    u32 u32buf = 0;
-    *this >> u32buf;
-    val = *reinterpret_cast<f32*>(&u32buf);
-}
-
-void MtNetQueue::operator>>(f64& val) {
-    u64 u64buf = 0;
-    *this >> u64buf;
-    val = *reinterpret_cast<f64*>(&u64buf);
-}
-
-void MtNetQueue::operator>>(u64& val) {
-    if (mDataLength > 7u) {
-        u64 n_u64;
-        __builtin_memcpy(&n_u64, &(*mpBuffer), 8);
-        val = MtNetByteOrder::netToHost64(n_u64);
-        u32 t0 = mDataLength;
-        mDataLength = t0 - 8u;
-        if (mDataLength != 0) {
-            memmove(static_cast<void*>(mpBuffer), static_cast<const void*>(&mpBuffer[8]), t0 - 8u);
-        }
-    }
-}
-
-void MtNetQueue::operator>>(u32& val) {
-    if (mDataLength > 3u) {
-        u32 n_u32;
-        __builtin_memcpy(&n_u32, &(*mpBuffer), 4);
-        val = MtNetByteOrder::netToHost32(n_u32);
-        u32 t0 = mDataLength;
-        mDataLength = t0 - 4u;
-        if (mDataLength != 0) {
-            memmove(static_cast<void*>(mpBuffer), static_cast<const void*>(&mpBuffer[4]), t0 - 4u);
-        }
-    }
-}
-
-void MtNetQueue::operator>>(u16& val) {
-    if (mDataLength > 1u) {
-        val = MtNetByteOrder::netToHost16([](const void* p) -> unsigned short { typedef const unsigned short t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*mpBuffer)));
-        u32 t0 = mDataLength;
-        mDataLength = t0 - 2u;
-        if (mDataLength != 0) {
-            memmove(static_cast<void*>(mpBuffer), static_cast<const void*>(&mpBuffer[2]), t0 - 2u);
-        }
-    }
-}
-
-void MtNetQueue::operator>>(u8& val) {
-    if (mDataLength == 0) {
-        return;
-    }
-    val = *mpBuffer;
-    u32 t0 = mDataLength;
-    mDataLength = t0 - 1u;
-    if (mDataLength == 0) {
-        return;
-    }
-    memmove(static_cast<void*>(mpBuffer), static_cast<const void*>(&mpBuffer[1]), t0 - 1u);
-}
-
-const MtDTI& MtNetUniqueId::getDTI() const {
-    return MtNetUniqueId::DTI;
+MtObject* MtNetUniqueId::MyDTI::newInstance() const {
+    return new (16u) MtNetUniqueId;
 }
 
 MtNetUniqueId::MtNetUniqueId() {
@@ -486,6 +228,20 @@ MtNetUniqueId::MtNetUniqueId() {
     mBufferSize = sizeof(mData);
     mDataLength = 0;
     memset(mData, 0, sizeof(mData));
+}
+
+MtNetUniqueId& MtNetUniqueId::operator=(const MtNetUniqueId& uniq_id) {
+    if (static_cast<unsigned char>(uniq_id.mData[0] + 255) <= 20) {
+        if (mpBuffer != nullptr) {
+            if (uniq_id.mpBuffer != nullptr) {
+                if ((uniq_id.mDataLength - 1u) < mBufferSize) {
+                    memcpy(static_cast<void*>(mpBuffer), static_cast<const void*>(uniq_id.mpBuffer), uniq_id.mDataLength);
+                    mDataLength = uniq_id.mDataLength;
+                }
+            }
+        }
+    }
+    return *this;
 }
 
 MtNetUniqueId::~MtNetUniqueId() {
@@ -590,18 +346,8 @@ void MtNetUniqueId::exportTo(MT_STR str, u32 size) const {
     }
 }
 
-MtNetUniqueId& MtNetUniqueId::operator=(const MtNetUniqueId& uniq_id) {
-    if (static_cast<unsigned char>(uniq_id.mData[0] + 255) <= 20) {
-        if (mpBuffer != nullptr) {
-            if (uniq_id.mpBuffer != nullptr) {
-                if ((uniq_id.mDataLength - 1u) < mBufferSize) {
-                    memcpy(static_cast<void*>(mpBuffer), static_cast<const void*>(uniq_id.mpBuffer), uniq_id.mDataLength);
-                    mDataLength = uniq_id.mDataLength;
-                }
-            }
-        }
-    }
-    return *this;
+bool MtNetUniqueId::equals(const MtNetBuffer* obj) const {
+    return MtNetBuffer::equals(obj);
 }
 
 __attribute__((weak)) bool MtNetUniqueId::equals(const MtNetUniqueId* uniq_id) const {
@@ -613,16 +359,280 @@ bool MtNetUniqueId::operator==(const MtNetUniqueId& uniq_id) const {
     return this->MtNetUniqueId::equals(&uniq_id);
 }
 
-bool MtNetUniqueId::equals(const MtNetBuffer* obj) const {
-    return MtNetBuffer::equals(obj);
+void MtNetQueue::createProperty(MtPropertyList& s) {
+    this->MtNetObject::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mBufferSize", &mBufferSize, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDataLength", &mDataLength, 1u, 0u);
 }
 
-inline MtNetUniqueId::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+u32 MtNetQueue::getDataLength() {
+    return mDataLength;
+}
 
-MtNetUniqueId::MyDTI MtNetUniqueId::DTI("MtNetUniqueId", &::MtNetObject::DTI, 120ul, 0u, 0u);
+void MtNetQueue::operator<<(u16 val) {
+    u16 n_u16;
+    if (mDataLength + sizeof(n_u16) <= mBufferSize) {
+        n_u16 = MtNetByteOrder::hostToNet16(val);
+        memcpy(&mpBuffer[mDataLength], &n_u16, sizeof(n_u16));
+        mDataLength += sizeof(n_u16);
+    }
+}
 
-MtObject* MtNetUniqueId::MyDTI::newInstance() const {
-    return new (16u) MtNetUniqueId;
+void MtNetQueue::operator<<(u8 val) {
+    if (mBufferSize >= (static_cast<unsigned long>(mDataLength) + 1)) {
+        mpBuffer[mDataLength] = val;
+        mDataLength = mDataLength + 1u;
+    }
+}
+
+void MtNetQueue::operator<<(f32 val) {
+    u32 u32buf;
+    if (mDataLength + sizeof(u32buf) <= mBufferSize) {
+        memcpy(&u32buf, &val, sizeof(u32buf));
+        u32buf = MtNetByteOrder::hostToNet32(u32buf);
+        memcpy(&mpBuffer[mDataLength], &u32buf, sizeof(u32buf));
+        mDataLength += sizeof(u32buf);
+    }
+}
+
+void MtNetQueue::operator<<(u32 val) {
+    if (mBufferSize >= (static_cast<unsigned long>(mDataLength) + 4)) {
+        u32 n_u32 = MtNetByteOrder::hostToNet32(val);
+        [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(n_u32, &mpBuffer[mDataLength]);
+        mDataLength = mDataLength + 4u;
+    }
+}
+
+void MtNetQueue::operator<<(f64 val) {
+    u64 u64buf;
+    if (mDataLength + sizeof(u64buf) <= mBufferSize) {
+        memcpy(&u64buf, &val, sizeof(u64buf));
+        u64buf = MtNetByteOrder::hostToNet64(u64buf);
+        memcpy(&mpBuffer[mDataLength], &u64buf, sizeof(u64buf));
+        mDataLength += sizeof(u64buf);
+    }
+}
+
+void MtNetQueue::operator<<(u64 val) {
+    u64 n_u64;
+    if (mDataLength + sizeof(n_u64) <= mBufferSize) {
+        n_u64 = MtNetByteOrder::hostToNet64(val);
+        memcpy(&mpBuffer[mDataLength], &n_u64, sizeof(n_u64));
+        mDataLength += sizeof(n_u64);
+    }
+}
+
+void MtNetQueue::operator>>(u16& val) {
+    if (mDataLength > 1u) {
+        val = MtNetByteOrder::netToHost16([](const void* p) -> unsigned short { typedef const unsigned short t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*mpBuffer)));
+        u32 t0 = mDataLength;
+        mDataLength = t0 - 2u;
+        if (mDataLength != 0) {
+            memmove(static_cast<void*>(mpBuffer), static_cast<const void*>(&mpBuffer[2]), t0 - 2u);
+        }
+    }
+}
+
+void MtNetQueue::operator>>(u8& val) {
+    if (mDataLength == 0) {
+        return;
+    }
+    val = *mpBuffer;
+    u32 t0 = mDataLength;
+    mDataLength = t0 - 1u;
+    if (mDataLength == 0) {
+        return;
+    }
+    memmove(static_cast<void*>(mpBuffer), static_cast<const void*>(&mpBuffer[1]), t0 - 1u);
+}
+
+void MtNetQueue::operator>>(f32& val) {
+    u32 u32buf = 0;
+    *this >> u32buf;
+    val = *reinterpret_cast<f32*>(&u32buf);
+}
+
+void MtNetQueue::operator>>(u32& val) {
+    if (mDataLength > 3u) {
+        u32 n_u32;
+        __builtin_memcpy(&n_u32, &(*mpBuffer), 4);
+        val = MtNetByteOrder::netToHost32(n_u32);
+        u32 t0 = mDataLength;
+        mDataLength = t0 - 4u;
+        if (mDataLength != 0) {
+            memmove(static_cast<void*>(mpBuffer), static_cast<const void*>(&mpBuffer[4]), t0 - 4u);
+        }
+    }
+}
+
+void MtNetQueue::operator>>(f64& val) {
+    u64 u64buf = 0;
+    *this >> u64buf;
+    val = *reinterpret_cast<f64*>(&u64buf);
+}
+
+void MtNetQueue::operator>>(u64& val) {
+    if (mDataLength > 7u) {
+        u64 n_u64;
+        __builtin_memcpy(&n_u64, &(*mpBuffer), 8);
+        val = MtNetByteOrder::netToHost64(n_u64);
+        u32 t0 = mDataLength;
+        mDataLength = t0 - 8u;
+        if (mDataLength != 0) {
+            memmove(static_cast<void*>(mpBuffer), static_cast<const void*>(&mpBuffer[8]), t0 - 8u);
+        }
+    }
+}
+
+MtNetFriendList::MtNetFriendList() {
+    clear();
+}
+
+void MtNetFriendList::clear() {
+    lock();
+    mUserIndex = 0;
+    mValidNum = 0;
+    for (s32 i = 0; i < MAX_NUM_FRIEND; i++) {
+        mUniqueId[i].clear();
+    }
+    unlock();
+}
+
+MtNetFriendList& MtNetFriendList::operator=(const MtNetFriendList& src_list) {
+    if (mIsThreadSafe) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+        mLockCount = mLockCount + 1;
+    }
+    mUserIndex = src_list.mUserIndex;
+    mValidNum = src_list.mValidNum;
+    for (s32 i = 0;;) {
+        if (static_cast<unsigned char>(src_list.mUniqueId[i].mData[0] + 255) <= 20) {
+            if (mUniqueId[i].mpBuffer != nullptr) {
+                if (src_list.mUniqueId[i].mpBuffer != nullptr) {
+                    if ((src_list.mUniqueId[i].mDataLength - 1u) >= mUniqueId[i].mBufferSize) {
+                    } else {
+                        memcpy(static_cast<void*>(mUniqueId[i].mpBuffer), static_cast<const void*>(src_list.mUniqueId[i].mpBuffer), src_list.mUniqueId[i].mDataLength);
+                        mUniqueId[i].mDataLength = src_list.mUniqueId[i].mDataLength;
+                    }
+                }
+            }
+        } else {
+            mUniqueId[i].clear();
+        }
+        if (i != 1999) {
+            i = i + 1;
+        } else {
+            break;
+        }
+    }
+    if (mIsThreadSafe) {
+        mLockCount = mLockCount - 1;
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    return *this;
+}
+
+MtNetFriendList::~MtNetFriendList() {
+}
+
+void MtNetFriendList::createProperty(MtPropertyList& s) {
+    this->MtNetObject::createProperty(s);
+}
+
+MtUI* MtNetFriendList::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+bool MtNetFriendList::inUniqueIdList(MtNetUniqueId* uniq_id) {
+    if (uniq_id == nullptr) {
+        return false;
+    }
+    bool ret = false;
+    lock();
+    for (s32 i = 0; i < mValidNum; i++) {
+        if (mUniqueId[i].equals(uniq_id)) {
+            ret = true;
+            break;
+        }
+    }
+    unlock();
+    return ret;
+}
+
+s32 MtNetFriendList::getUniqueIdList(MtNetUniqueId* uniq_id_list, s32 uniq_id_max_num) {
+    unsigned int v1_8;
+    if (uniq_id_list != nullptr) {
+        if (uniq_id_max_num > 0) {
+            if (mIsThreadSafe) {
+                if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                    abort();
+                }
+                mLockCount = mLockCount + 1;
+            }
+            if (mValidNum <= 0) {
+                v1_8 = 0;
+            } else {
+                s32 i = 1;
+                MtNetUniqueId* p0_3 = &mUniqueId[0];
+                for (MtNetUniqueId* p0_9 = uniq_id_list;;) {
+                    if (static_cast<unsigned char>(p0_3->mData[0] + 255) <= 20) {
+                        if (p0_9->mpBuffer != nullptr) {
+                            if (p0_3->mpBuffer != nullptr) {
+                                if ((p0_3->mDataLength - 1u) < p0_9->mBufferSize) {
+                                    memcpy(static_cast<void*>(p0_9->mpBuffer), static_cast<const void*>(p0_3->mpBuffer), p0_3->mDataLength);
+                                    p0_9->mDataLength = p0_3->mDataLength;
+                                }
+                            }
+                        }
+                    }
+                    if (i >= uniq_id_max_num) {
+                        v1_8 = i;
+                        break;
+                    } else {
+                        if (i < mValidNum) {
+                            i += 1;
+                            p0_3 += 1;
+                            p0_9 += 1;
+                        } else {
+                            v1_8 = i;
+                            break;
+                        }
+                    }
+                }
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+    if (mIsThreadSafe) {
+        mLockCount = mLockCount - 1;
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    return static_cast<s32>(v1_8);
+}
+
+void MtNetFriendList::add(MtNetUniqueId* uniq_id) {
+    if (uniq_id == nullptr) {
+        return;
+    }
+    lock();
+    if (mValidNum < MAX_NUM_FRIEND && !inUniqueIdList(uniq_id)) {
+        mUniqueId[mValidNum] = *uniq_id;
+        mValidNum++;
+    }
+    unlock();
+}
+
+const MtDTI& MtNetUniqueId::getDTI() const {
+    return MtNetUniqueId::DTI;
 }
 
 inline void* MtNetUniqueId::operator new(size_t sz, u32 align) {

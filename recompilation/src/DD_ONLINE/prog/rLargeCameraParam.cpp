@@ -11,8 +11,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cLargeCameraParam::getDTI() const {
-    return cLargeCameraParam::DTI;
+inline cLargeCameraParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cLargeCameraParam::MyDTI cLargeCameraParam::DTI("cLargeCameraParam", &::MtObject::DTI, 32ul, 0u, 0u);
+
+inline rLargeCameraParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLargeCameraParam::MyDTI rLargeCameraParam::DTI("rLargeCameraParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cLargeCameraParam::MyDTI::newInstance() const {
+    return new (16u) cLargeCameraParam;
 }
 
 void cLargeCameraParam::createProperty(MtPropertyList& s) {
@@ -23,16 +31,8 @@ void cLargeCameraParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "Group", &mGroup, 0u, 0u);
 }
 
-inline cLargeCameraParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cLargeCameraParam::MyDTI cLargeCameraParam::DTI("cLargeCameraParam", &::MtObject::DTI, 32ul, 0u, 0u);
-
-MtObject* cLargeCameraParam::MyDTI::newInstance() const {
-    return new (16u) cLargeCameraParam;
-}
-
-const MtDTI& rLargeCameraParam::getDTI() const {
-    return rLargeCameraParam::DTI;
+MtObject* rLargeCameraParam::MyDTI::newInstance() const {
+    return new (16u) rLargeCameraParam;
 }
 
 bool rLargeCameraParam::loadData(MtDataReader& in, cLargeCameraParam* pData) {
@@ -44,20 +44,20 @@ bool rLargeCameraParam::loadData(MtDataReader& in, cLargeCameraParam* pData) {
     return true;
 }
 
+const MtDTI& cLargeCameraParam::getDTI() const {
+    return cLargeCameraParam::DTI;
+}
+
+const MtDTI& rLargeCameraParam::getDTI() const {
+    return rLargeCameraParam::DTI;
+}
+
 MT_CTSTR rLargeCameraParam::getExt() const {
     return "lcp";
 }
 
 u32 rLargeCameraParam::getDataVersion() const {
     return 3;
-}
-
-inline rLargeCameraParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLargeCameraParam::MyDTI rLargeCameraParam::DTI("rLargeCameraParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rLargeCameraParam::MyDTI::newInstance() const {
-    return new (16u) rLargeCameraParam;
 }
 
 template cLargeCameraParam* rTbl2<cLargeCameraParam>::getData(unsigned int);

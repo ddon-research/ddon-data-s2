@@ -17,8 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpWallExitCtrl::getDTI() const {
-    return cpWallExitCtrl::DTI;
+inline cpWallExitCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpWallExitCtrl::MyDTI cpWallExitCtrl::DTI("cpWallExitCtrl", &::cpComponent::DTI, 120ul, 0u, 0u);
+
+MtObject* cpWallExitCtrl::MyDTI::newInstance() const {
+    return new (16u) cpWallExitCtrl;
 }
 
 void* cpWallExitCtrl::operator new(size_t sz, u32 align) {
@@ -147,11 +151,7 @@ void cpWallExitCtrl::callbackHitWall_Final(cWallHitInfo& hitInfo) {
     mExitSpeed = 0.0f;
 }
 
-inline cpWallExitCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpWallExitCtrl::MyDTI cpWallExitCtrl::DTI("cpWallExitCtrl", &::cpComponent::DTI, 120ul, 0u, 0u);
-
-MtObject* cpWallExitCtrl::MyDTI::newInstance() const {
-    return new (16u) cpWallExitCtrl;
+const MtDTI& cpWallExitCtrl::getDTI() const {
+    return cpWallExitCtrl::DTI;
 }
 

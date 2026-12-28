@@ -11,15 +11,19 @@
 #define DDON_STUB(name)
 #endif
 
-void MtRegistry::usage() {
-}
+inline MtRegistry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& MtRegistry::getDTI() const {
-    return MtRegistry::DTI;
+MtRegistry::MyDTI MtRegistry::DTI("MtRegistry", &::MtObject::DTI, 1040ul, 0u, 0u);
+
+MtObject* MtRegistry::MyDTI::newInstance() const {
+    return new (16u) MtRegistry;
 }
 
 void* MtRegistry::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(MtRegistry::DTI)->memAlloc(sz, align, MtRegistry::DTI.mID);
+}
+
+void MtRegistry::usage() {
 }
 
 void* MtRegistry::operator new[](size_t sz, u32 align) {
@@ -50,7 +54,20 @@ void MtRegistry::operator delete[](void* p_addr, u32 align) {
     MtMemoryAllocator::getAllocator(MtRegistry::DTI)->memFree(p_addr);
 }
 
-MtRegistry::~MtRegistry() {
+MtRegistry::MtRegistry() {
+    mStorageType = STORAGE_XMLFILE;
+    mStoragePath[0] = 92;
+    mStoragePath[1] = 99;
+    mStoragePath[2] = 111;
+    mStoragePath[3] = 110;
+    mStoragePath[4] = 102;
+    mStoragePath[5] = 105;
+    mStoragePath[6] = 103;
+    mStoragePath[7] = 46;
+    mStoragePath[8] = 120;
+    mStoragePath[9] = 109;
+    mStoragePath[10] = 108;
+    mStoragePath[11] = 0;
 }
 
 void MtRegistry::setStorage(MtRegistry::STORAGE_TYPE type, MT_CTSTR path, MtRegistry::ROOT_DIR root_dir) {
@@ -67,6 +84,9 @@ void MtRegistry::setStorage(MtRegistry::STORAGE_TYPE type, MT_CTSTR path, MtRegi
     mStoragePath[9] = 109;
     mStoragePath[10] = 108;
     mStoragePath[11] = 0;
+}
+
+MtRegistry::~MtRegistry() {
 }
 
 MtString MtRegistry::getString(MT_CTSTR group_name, MT_CTSTR name, MT_CTSTR default_value) {
@@ -106,27 +126,7 @@ void MtRegistry::deleteProfile(MT_CTSTR group_name, MT_CTSTR name) {
 void MtRegistry::deleteReadonlyProfileAll() {
 }
 
-MtRegistry::MtRegistry() {
-    mStorageType = STORAGE_XMLFILE;
-    mStoragePath[0] = 92;
-    mStoragePath[1] = 99;
-    mStoragePath[2] = 111;
-    mStoragePath[3] = 110;
-    mStoragePath[4] = 102;
-    mStoragePath[5] = 105;
-    mStoragePath[6] = 103;
-    mStoragePath[7] = 46;
-    mStoragePath[8] = 120;
-    mStoragePath[9] = 109;
-    mStoragePath[10] = 108;
-    mStoragePath[11] = 0;
-}
-
-inline MtRegistry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-MtRegistry::MyDTI MtRegistry::DTI("MtRegistry", &::MtObject::DTI, 1040ul, 0u, 0u);
-
-MtObject* MtRegistry::MyDTI::newInstance() const {
-    return new (16u) MtRegistry;
+const MtDTI& MtRegistry::getDTI() const {
+    return MtRegistry::DTI;
 }
 

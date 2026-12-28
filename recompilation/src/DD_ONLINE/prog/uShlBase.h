@@ -80,6 +80,7 @@ class uShlPadCtrl;
 class uShlReflectWall;
 class uShlRenmadanCtrl;
 class uShlSpeed;
+class uShlSpline;
 class uShlStateSurveillance;
 class uShlStick;
 class uShlStickCtrl;
@@ -102,8 +103,10 @@ using u8 = unsigned char;
 
 class cShlParamBase : public MtObject
 {
+    friend class cShlGroupParam;
     friend class uShlBase;
     friend class uShlMeteo;
+    friend class uShlSpline;
 public:
     enum SET_TYPE
     {
@@ -775,6 +778,10 @@ inline rSoundRequest* uShlBase::getSeResource() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cShlParamBase::setGroupParam(const cShlGroupParam* pGroup) {
+    pGroupParam = const_cast<cShlGroupParam*>(pGroup);
+}
+
 inline void uShlBase::addExtendDieTime(f32 frame) {
     mExtendDieTime += frame;
 }
@@ -817,8 +824,24 @@ inline u32 uShlBase::getMatIndexUp(u32 axis) {
     return axis > 2 ? 2 : axis;
 }
 
+inline s32 uShlBase::getOwnerSignal() const {
+    if (mOwnerSignalWait <= 0.0f) {
+        return mOwnerSignal;
+    }
+    return 0;
+}
+
 inline u32 uShlBase::getShlParamGroup() const {
     return mParamGroup;
+}
+
+inline u32 uShlBase::getShlParamIndex() const {
+    return mParamIndex;
+}
+
+inline const nShlStick::cStickObjectCtrl& uShlBase::getStickObjCtrl() const {
+    // unproven
+    return mStickObjCtrl;
 }
 
 inline bool uShlBase::isEffectiveLockOn() const {
@@ -827,6 +850,39 @@ inline bool uShlBase::isEffectiveLockOn() const {
 
 inline void* uShlBase::operator new(size_t sz, u32 align) {
     return uShlBase::getAllocator()->memAlloc(sz, align, uShlBase::DTI.getID());
+}
+
+inline void uShlBase::setAtkAdjustUniqueId(const u16 uniqueId) {
+    mAtkAdjustUniqueId = uniqueId;
+}
+
+inline void uShlBase::setDir(const MtVector3& dir) {
+    mShlMoveDir = dir;
+}
+
+inline void uShlBase::setOwner(uDDOModel* pOwner) {
+    mpOwner = pOwner;
+}
+
+inline void uShlBase::setOwnerSignal(s32 signal, f32 wait) {
+    mOwnerSignal = signal;
+    mOwnerSignalWait = wait;
+}
+
+inline void uShlBase::setShlParam(const cShlParamBase* pParam) {
+    mpShlParam2 = pParam;
+}
+
+inline void uShlBase::setShlParamGroup(u32 index) {
+    mParamGroup = index;
+}
+
+inline void uShlBase::setShlParamIndex(u32 index) {
+    mParamIndex = index;
+}
+
+inline void uShlBase::setShlParent(uDDOModel* pParent) {
+    mpParent = pParent;
 }
 
 inline void uShlBase::setSitckObjectData(const nShlStick::cStickObjectCtrl& ctrl) {

@@ -29,6 +29,7 @@ namespace nDraw { class Material; }
 namespace nDraw { class VertexBuffer; }
 class rDeformWeightMap;
 class rModel;
+class sBakingJointOrder;
 class uCustomSimSoftBody;
 class uModel;
 
@@ -57,6 +58,7 @@ namespace nCEnvelope {
 class cBakeModel : public MtObject
 {
     friend class cDDMaterialCtrl;
+    friend class sBakingJointOrder;
     friend class uCustomSimSoftBody;
 public:
     enum STAT
@@ -276,6 +278,11 @@ __attribute__((used)) inline void cBakeModel::initialize() {
 }
 
 inline cBakeModelEx::cBakeModelEx() : mpCallBack(nullptr), mpCallerUnit(nullptr), mDisableSoftBody(false), mpCustomSoftBody(nullptr), mpDeformWeightMap(nullptr) {
+}
+
+inline void cBakeModelEx::setCallBackModel(cpBakeJoint* pcallback, uModel* pcallerunit) {
+    mpCallBack = pcallback;
+    mpCallerUnit = pcallerunit;
 }
 
 inline void* cBakeModel::operator new(size_t sz, u32 align) {

@@ -11,31 +11,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rOcdImmuneParamRes::getDTI() const {
-    return rOcdImmuneParamRes::DTI;
-}
-
-bool rOcdImmuneParamRes::loadData(MtDataReader& in, cOcdImmuneParamRes* pData) {
-    nDDOIO::readData(in, pData->mOcdUID);
-    nDDOIO::readData(in, pData->mImmuneRate);
-    nDDOIO::readData(in, pData->mImmuneNum);
-    return true;
-}
-
-MT_CTSTR rOcdImmuneParamRes::getExt() const {
-    return "oIp";
-}
-
-u32 rOcdImmuneParamRes::getDataVersion() const {
-    return 23;
-}
-
-MtObject* rOcdImmuneParamRes::MyDTI::newInstance() const {
-    return new (16u) rOcdImmuneParamRes;
-}
-
-const MtDTI& rOcdStatusParamRes::getDTI() const {
-    return rOcdStatusParamRes::DTI;
+MtObject* rOcdStatusParamRes::MyDTI::newInstance() const {
+    return new (16u) rOcdStatusParamRes;
 }
 
 bool rOcdStatusParamRes::loadData(MtDataReader& in, cOcdStatusParamRes* pData) {
@@ -51,6 +28,21 @@ bool rOcdStatusParamRes::loadData(MtDataReader& in, cOcdStatusParamRes* pData) {
     return true;
 }
 
+MtObject* rOcdImmuneParamRes::MyDTI::newInstance() const {
+    return new (16u) rOcdImmuneParamRes;
+}
+
+bool rOcdImmuneParamRes::loadData(MtDataReader& in, cOcdImmuneParamRes* pData) {
+    nDDOIO::readData(in, pData->mOcdUID);
+    nDDOIO::readData(in, pData->mImmuneRate);
+    nDDOIO::readData(in, pData->mImmuneNum);
+    return true;
+}
+
+const MtDTI& rOcdStatusParamRes::getDTI() const {
+    return rOcdStatusParamRes::DTI;
+}
+
 MT_CTSTR rOcdStatusParamRes::getExt() const {
     return "osp";
 }
@@ -59,8 +51,16 @@ u32 rOcdStatusParamRes::getDataVersion() const {
     return 23;
 }
 
-MtObject* rOcdStatusParamRes::MyDTI::newInstance() const {
-    return new (16u) rOcdStatusParamRes;
+const MtDTI& rOcdImmuneParamRes::getDTI() const {
+    return rOcdImmuneParamRes::DTI;
+}
+
+MT_CTSTR rOcdImmuneParamRes::getExt() const {
+    return "oIp";
+}
+
+u32 rOcdImmuneParamRes::getDataVersion() const {
+    return 23;
 }
 
 inline rOcdStatusParamRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -71,25 +71,25 @@ inline rOcdImmuneParamRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 rOcdImmuneParamRes::MyDTI rOcdImmuneParamRes::DTI("rOcdImmuneParamRes", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
-template cOcdImmuneParamRes* rTbl2<cOcdImmuneParamRes>::getData(unsigned int);
-
 template cOcdStatusParamRes* rTbl2<cOcdStatusParamRes>::getData(unsigned int);
 
-template bool rTbl2<cOcdImmuneParamRes>::load(MtStream&);
+template cOcdImmuneParamRes* rTbl2<cOcdImmuneParamRes>::getData(unsigned int);
 
 template bool rTbl2<cOcdStatusParamRes>::load(MtStream&);
 
-template bool rTbl2<cOcdImmuneParamRes>::loadCore(MtDataReader&);
+template bool rTbl2<cOcdImmuneParamRes>::load(MtStream&);
 
 template bool rTbl2<cOcdStatusParamRes>::loadCore(MtDataReader&);
 
-template const cOcdImmuneParamRes* rTbl2<cOcdImmuneParamRes>::getData(unsigned int) const;
+template bool rTbl2<cOcdImmuneParamRes>::loadCore(MtDataReader&);
 
 template const cOcdStatusParamRes* rTbl2<cOcdStatusParamRes>::getData(unsigned int) const;
 
-template unsigned int rTbl2<cOcdImmuneParamRes>::getDataNum() const;
+template const cOcdImmuneParamRes* rTbl2<cOcdImmuneParamRes>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cOcdStatusParamRes>::getDataNum() const;
+
+template unsigned int rTbl2<cOcdImmuneParamRes>::getDataNum() const;
 
 template rTbl2<cOcdImmuneParamRes>::~rTbl2();
 

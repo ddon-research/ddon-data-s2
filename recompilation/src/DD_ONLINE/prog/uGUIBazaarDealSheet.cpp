@@ -37,12 +37,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIBazaarDealSheet::getDTI() const {
-    return uGUIBazaarDealSheet::DTI;
+inline uGUIBazaarDealSheet::cDealData::cDealData() : mpInstDealNull(static_cast<cGUIInstance*>(nullptr)) {
+    memset(static_cast<void*>(&mpInstAnimDealList), 0, 156ul);
+}
+
+MtObject* uGUIBazaarDealSheet::MyDTI::newInstance() const {
+    return new (16u) uGUIBazaarDealSheet;
 }
 
 void* uGUIBazaarDealSheet::operator new(size_t sz, u32 align) {
     return uGUIBazaarDealSheet::getAllocator()->memAlloc(sz, align, uGUIBazaarDealSheet::DTI.getID());
+}
+
+MtObject* uGUIBazaarDealSheet::cListData::MyDTI::newInstance() const {
+    return new (16u) uGUIBazaarDealSheet::cListData;
+}
+
+MtObject* uGUIBazaarDealSheet::cDealData::MyDTI::newInstance() const {
+    return new (16u) uGUIBazaarDealSheet::cDealData;
 }
 
 uGUIBazaarDealSheet::uGUIBazaarDealSheet() : uGUIBase(5u, false) {
@@ -116,96 +128,6 @@ __attribute__((weak)) void uGUIBazaarDealSheet::setup() {
     /* stub */
 }
 
-void uGUIBazaarDealSheet::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes != nullptr) {
-        mpGUIRes->release();
-        mpGUIRes = nullptr;
-    }
-    if (mpGMDRes == nullptr) {
-        return;
-    }
-    mpGMDRes->release();
-    mpGMDRes = nullptr;
-}
-
-void uGUIBazaarDealSheet::updatePtr() {
-}
-
-void uGUIBazaarDealSheet::begin() {
-    replacePriority(11u);
-    mIsBegin = true;
-    mIsShortCut = false;
-    setWindowActive(true);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateInit);
-}
-
-void uGUIBazaarDealSheet::hide() {
-    if (mpMenuCtrl != nullptr) {
-        mpMenuCtrl->setFocus(false);
-        setWindowActive(false);
-        mPageOld = 0;
-        mpPageCtrl->setCurrentPos(0, false);
-        mpMenuCtrl->setCurrentPos(0, false);
-        mNumPageBtn.mNum = 0;
-        mNumPageBtn.changeString();
-        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980)) | 1;
-        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-        if ((t0 & 18439u) == 18434) {
-            callbackChangeVisibleTrueToFalse();
-        }
-        mIsBegin = false;
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateWait);
-    } else {
-        setWindowActive(false);
-        mPageOld = 0;
-        mpPageCtrl->setCurrentPos(0, false);
-        mpMenuCtrl->setCurrentPos(0, false);
-        mNumPageBtn.mNum = 0;
-        mNumPageBtn.changeString();
-        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980)) | 1;
-        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-        if ((t0 & 18439u) == 18434) {
-            callbackChangeVisibleTrueToFalse();
-        }
-        mIsBegin = false;
-        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateWait);
-    }
-}
-
-void uGUIBazaarDealSheet::stay() {
-    if (mpMenuCtrl != nullptr) {
-        mpMenuCtrl->setFocus(false);
-    }
-    if (mpPageCtrl != nullptr) {
-        mpPageCtrl->setFocus(false);
-    }
-    setWindowActive(false);
-    mIsBegin = false;
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateWait);
-}
-
-u32 uGUIBazaarDealSheet::getSelectNo() {
-    u32 v0_1 = mCurrentOld;
-    unsigned int i0_2 = 0;
-    for (u32* v0_3 = &mDealData[0].mTag; i0_2 <= 4u; i0_2 += 1u, v0_3 += 140) {
-        if ((*v0_3) == v0_1) {
-            return i0_2;
-        }
-    }
-    return 0;
-}
-
-u32 uGUIBazaarDealSheet::getSelectTag() {
-    return mCurrentOld;
-}
-
-s32 uGUIBazaarDealSheet::getSelectBazaarListIdx() {
-    return static_cast<s32>((mCurrentOld == 10) ? 0xFFFFFFFFu : mCurrentOld);
-}
-
 void uGUIBazaarDealSheet::createMenuTag() {
     mTagList[0] = MENU_TAG_SALE;
     u32 listTop = mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() * 5 : 0;
@@ -270,17 +192,62 @@ void uGUIBazaarDealSheet::createMenuTag() {
     }
 }
 
-bool uGUIBazaarDealSheet::sortByCustomSort(const uGUIBazaarDealSheet::cListData* src, const uGUIBazaarDealSheet::cListData* dst, u32 param) {
-    if (param != 0) {
-        if (dst->mSortState < src->mSortState) {
-            return false;
+u32 uGUIBazaarDealSheet::evCtrlCancelMenu(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIBazaarDealSheet::evCtrlSelectMenu(cControl::Message* msg) {
+    setInputEvent(70u);
+    return 0;
+}
+
+u32 uGUIBazaarDealSheet::evCtrlDecideMenu(cControl::Message* msg) {
+    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+        if (msg->mouse_hit_id == 10) {
+            mpMenuCtrl->setCurrentPos(0, false);
+            setInputEvent(72u);
+        } else {
+            setInputEvent(66u);
         }
     } else {
-        if (src->mSortState < dst->mSortState) {
-            return false;
-        }
+        setInputEvent(66u);
     }
-    return true;
+    return 0;
+}
+
+u32 uGUIBazaarDealSheet::evCtrlShortCut(cControl::Message* msg) {
+    setInputEvent(71u);
+    return 0;
+}
+
+u32 uGUIBazaarDealSheet::evCtrlSelectPage(cControl::Message* msg) {
+    setInputEvent(69u);
+    return 0;
+}
+
+void uGUIBazaarDealSheet::updateInit() {
+    if (mIsBegin) {
+        setPlayingFlow(getFlow(8), true);
+        play(0.0f);
+        initialize();
+        setVisible(true);
+        setDraw(true);
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarDealSheet::updateMove);
+    }
+}
+
+void uGUIBazaarDealSheet::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGMDRes == nullptr) {
+        return;
+    }
+    mpGMDRes->release();
+    mpGMDRes = nullptr;
 }
 
 void uGUIBazaarDealSheet::moveInput() {
@@ -301,305 +268,145 @@ void uGUIBazaarDealSheet::moveInput() {
     setPointerPos();
 }
 
+void uGUIBazaarDealSheet::setPointerPos() {
+    if (mpMenuCtrl != nullptr) {
+        if (mpMenuCtrl->getFocus()) {
+            u32 tag = mpMenuCtrl->getCurrentTag();
+            switch (tag) {
+            case MENU_TAG_DEAL_00:
+            case MENU_TAG_DEAL_01:
+            case MENU_TAG_DEAL_02:
+            case MENU_TAG_DEAL_03:
+            case MENU_TAG_DEAL_04:
+            case MENU_TAG_DEAL_05:
+            case MENU_TAG_DEAL_06:
+            case MENU_TAG_DEAL_07:
+            case MENU_TAG_DEAL_08:
+            case MENU_TAG_DEAL_09:
+                for (u32 i = 0; i < 5; i++) {
+                    if (mDealData[i].mTag == tag) {
+                        setPointerPosReq(cGUIUtility::getScreenPos(mDealData[i].mpObjNullPointer));
+                        break;
+                    }
+                }
+                break;
+            default:
+                break;
+            }
+        }
+    }
+}
+
 void uGUIBazaarDealSheet::moveEvent() {
-    // Approximate from the ELF
-    u32 t0 = getInputEvent();
-    if (static_cast<int>(t0) <= 65) {
-        if ((t0 - 52u) > 1u) {
-            bool t11 = isBegin();
-            if (t11) {
-                mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                (&mSaleBtn)->update();
-            }
+    switch (getInputEvent()) {
+    case INPUT_EVENT_DECIDE:
+    case INPUT_EVENT_SALE_TOUCH_DECIDE:
+        eventListCursor();
+        eventDecide();
+        break;
+    case INPUT_EVENT_CANCEL: {
+        mpMenuCtrl->setFocus(false);
+        mIsCancel = true;
+        u32 reqSe = 5;
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
+        break;
+    }
+    case INPUT_EVENT_LIST_CURSOR:
+        eventListCursor();
+        break;
+    case INPUTEVENT_NUMPAGER_CLICK_L:
+    case INPUTEVENT_NUMPAGER_CLICK_R:
+    case INPUT_EVENT_PAGE:
+        mPageOld = mpPageCtrl->getCurrentPos();
+        resetMenuCtrl();
+        mFlag.onoff(FLAG_TYPE_UPDATE_LIST, true);
+        break;
+    case INPUT_EVENT_SHORTCUT: {
+        mpMenuCtrl->setFocus(false);
+        mIsCancel = true;
+        mIsShortCut = true;
+        u32 reqSe = 5;
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
+        break;
+    }
+    default:
+        break;
+    }
+    if (isBegin()) {
+        mCloseButton.update();
+        (&mSaleBtn)->update();
+    }
+}
+
+void uGUIBazaarDealSheet::eventDecide() {
+    bool isDecide = false;
+    u32 tag = mpMenuCtrl->getCurrentTag();
+    if (tag == MENU_TAG_SALE) {
+        if (mSaleBtn.isEnable()) {
+            isDecide = true;
         } else {
-            cHorizontalList* t6 = mpPageCtrl;
-            s32 t7 = t6->getCurrentPos();
-            mPageOld = static_cast<u32>(t7);
-            resetMenuCtrl();
-            unsigned char t10 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t10 | 1;
-            bool t11 = isBegin();
-            if (t11) {
-                mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                (&mSaleBtn)->update();
-            }
+            sGUIExt* pGUI = static_cast<sGUIExt*>(sGUI::getInstance());
+            pGUI->requestAnnounce(pGUI->getMsgFromIdxInfo(pGUI->getMsgCommonDialog(), 303), 1, nullptr, nullptr, 0, 0, true);
         }
     } else {
-        switch (t0 - 66u) {
-            case 0:
-            {
-                cVerticalList* t1 = mpMenuCtrl;
-                unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 3120);
-                u32 t3 = t1->getCurrentTag();
-                if (t2 != 0) {
-                    unsigned int t4 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t2 + (static_cast<long>(static_cast<int>(t3)) * 4)) + 0);
-                    if (t4 == 10) {
-                        unsigned long t5 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t29 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(true);
-                        unsigned char t30 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t30 | 1;
-                        eventDecide();
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    } else {
-                        sBazaarManager* t25 = sBazaarManager::getInstance();
-                        unsigned int t26 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t2 + (static_cast<long>(static_cast<int>(t3)) * 4)) + 0);
-                        t25->mCharInfoCtrl.mSelectNo = static_cast<s32>(t26);
-                        unsigned long t27 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t29 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(false);
-                        unsigned char t30 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t30 | 1;
-                        eventDecide();
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    }
-                } else {
-                    if (t3 == 10) {
-                        unsigned long t5 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t29 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(true);
-                        unsigned char t30 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t30 | 1;
-                        eventDecide();
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    } else {
-                        sBazaarManager* t25 = sBazaarManager::getInstance();
-                        t25->mCharInfoCtrl.mSelectNo = static_cast<s32>(t3);
-                        unsigned long t27 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t29 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(false);
-                        unsigned char t30 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t30 | 1;
-                        eventDecide();
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    }
-                }
+        sBazaarManager::cBazaarCharListData* pData = sBazaarManager::getInstance()->getBazaarCharListCtrl()->getBazaarCharListData(tag);
+        if (pData != nullptr) {
+            switch (pData->getState()) {
+            case sBazaarManager::cBazaarCharListData::STATE_EXHIBIT:
+            case sBazaarManager::cBazaarCharListData::STATE_TIMEOVER:
+                isDecide = true;
                 break;
-            }
-            case 1:
-            {
-                cVerticalList* t13 = mpMenuCtrl;
-                t13->setFocus(false);
-                mIsCancel = true;
-                sGUI* t22 = sGUI::getInstance();
-                static_cast<sGUIExt*>(t22)->requestSE(0u, 5u);
-                bool t11 = isBegin();
-                if (t11) {
-                    mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                    (&mSaleBtn)->update();
-                }
-                break;
-            }
-            case 3:
-            {
-                cHorizontalList* t6 = mpPageCtrl;
-                s32 t7 = t6->getCurrentPos();
-                mPageOld = static_cast<u32>(t7);
-                resetMenuCtrl();
-                unsigned char t10 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t10 | 1;
-                bool t11 = isBegin();
-                if (t11) {
-                    mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                    (&mSaleBtn)->update();
-                }
-                break;
-            }
-            case 4:
-            {
-                cVerticalList* t15 = mpMenuCtrl;
-                unsigned long t16 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t15) + 3120);
-                u32 t17 = t15->getCurrentTag();
-                if (t16 != 0) {
-                    unsigned int t18 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t16 + (static_cast<long>(static_cast<int>(t17)) * 4)) + 0);
-                    if (t18 == 10) {
-                        unsigned long t19 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t38 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(true);
-                        unsigned char t39 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t39 | 1;
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    } else {
-                        sBazaarManager* t33 = sBazaarManager::getInstance();
-                        unsigned int t34 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t16 + (static_cast<long>(static_cast<int>(t17)) * 4)) + 0);
-                        t33->mCharInfoCtrl.mSelectNo = static_cast<s32>(t34);
-                        unsigned long t35 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t38 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(false);
-                        unsigned char t39 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t39 | 1;
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    }
-                } else {
-                    if (t17 == 10) {
-                        unsigned long t19 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t38 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(true);
-                        unsigned char t39 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t39 | 1;
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    } else {
-                        sBazaarManager* t33 = sBazaarManager::getInstance();
-                        t33->mCharInfoCtrl.mSelectNo = static_cast<s32>(t17);
-                        unsigned long t35 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t38 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(false);
-                        unsigned char t39 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t39 | 1;
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    }
-                }
-                break;
-            }
-            case 5:
-            {
-                cVerticalList* t20 = mpMenuCtrl;
-                t20->setFocus(false);
-                mIsCancel = true;
-                mIsShortCut = true;
-                sGUI* t22 = sGUI::getInstance();
-                static_cast<sGUIExt*>(t22)->requestSE(0u, 5u);
-                bool t11 = isBegin();
-                if (t11) {
-                    mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                    (&mSaleBtn)->update();
-                }
-                break;
-            }
-            case 6:
-            {
-                cVerticalList* t1 = mpMenuCtrl;
-                unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 3120);
-                u32 t3 = t1->getCurrentTag();
-                if (t2 != 0) {
-                    unsigned int t4 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t2 + (static_cast<long>(static_cast<int>(t3)) * 4)) + 0);
-                    if (t4 == 10) {
-                        unsigned long t5 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t29 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(true);
-                        unsigned char t30 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t30 | 1;
-                        eventDecide();
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    } else {
-                        sBazaarManager* t25 = sBazaarManager::getInstance();
-                        unsigned int t26 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t2 + (static_cast<long>(static_cast<int>(t3)) * 4)) + 0);
-                        t25->mCharInfoCtrl.mSelectNo = static_cast<s32>(t26);
-                        unsigned long t27 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t29 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(false);
-                        unsigned char t30 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t30 | 1;
-                        eventDecide();
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    }
-                } else {
-                    if (t3 == 10) {
-                        unsigned long t5 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t29 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(true);
-                        unsigned char t30 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t30 | 1;
-                        eventDecide();
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    } else {
-                        sBazaarManager* t25 = sBazaarManager::getInstance();
-                        t25->mCharInfoCtrl.mSelectNo = static_cast<s32>(t3);
-                        unsigned long t27 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144);
-                        unsigned long t29 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 5144)) + 120);
-                        (&mSaleBtn)->setFocus(false);
-                        unsigned char t30 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980);
-                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = t30 | 1;
-                        eventDecide();
-                        bool t11 = isBegin();
-                        if (t11) {
-                            mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                            (&mSaleBtn)->update();
-                        }
-                    }
-                }
-                break;
-            }
             default:
-            {
-                bool t11 = isBegin();
-                if (t11) {
-                    mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-                    (&mSaleBtn)->update();
-                }
                 break;
             }
         }
     }
-}
-
-void uGUIBazaarDealSheet::updateInit() {
-    if (mIsBegin) {
-        setPlayingFlow(getFlow(8), true);
-        play(0.0f);
-        initialize();
-        setVisible(true);
-        setDraw(true);
-        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarDealSheet::updateMove);
+    if (isDecide) {
+        mpMenuCtrl->setFocus(false);
+        mIsDecide = true;
+        if (tag == MENU_TAG_SALE) {
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSNDRes, 1, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+        } else {
+            u32 reqSe = 4;
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
+        }
+    } else {
+        mpMenuCtrl->setFocus(true);
+        u32 reqSe = 20;
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
     }
 }
 
-void uGUIBazaarDealSheet::updateMove() {
-    updateDealList();
-    mDealData[0].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mDealData[1].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mDealData[2].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mDealData[3].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mDealData[4].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
-    mNumPageBtn.uGUIBase::cReferenceUINumPager::update();
-    mButtonGuide.uGUIBase::cReferenceUIBtnGuide::update();
+void uGUIBazaarDealSheet::resetMenuCtrl() {
+    createMenuTag();
+    for (u32 count = 0, i = 1; count < 5; count++, i++) {
+        mDealData[count].mTag = mTagList[i];
+    }
+    u32 pageNum = mListDataMax / 5;
+    if (mListDataMax % 5 != 0) {
+        pageNum++;
+    }
+    mpPageCtrl->resetItemNum(pageNum, nullptr, mPageOld);
+    if (sBazaarManager::getInstance()->mCharInfoCtrl.mData.mLength > 4u) {
+        s32 listTop = 0;
+        if (mpPageCtrl != nullptr) {
+            listTop = mpPageCtrl->getCurrentPos();
+        }
+        u32 listNum = 5;
+        if (listTop > 0) {
+            listNum = mListDataMax - listTop * 5;
+        }
+        s32 pos = mpMenuCtrl->getCurrentPos();
+        if (listNum < static_cast<u32>(pos)) {
+            pos = listNum;
+        }
+        mpMenuCtrl->resetItemNum(listNum + 1, mTagList, pos);
+    }
+    sBazaarManager::cBazaarCharListCtrl* pListCtrl = &sBazaarManager::getInstance()->mCharInfoCtrl;
+    pListCtrl->setSelectNo(mpMenuCtrl->getCurrentTag());
 }
 
-void uGUIBazaarDealSheet::updateWait() {
+void uGUIBazaarDealSheet::updatePtr() {
 }
 
 void uGUIBazaarDealSheet::initialize() {
@@ -667,106 +474,266 @@ void uGUIBazaarDealSheet::initialize() {
     updateDealList();
 }
 
-u32 uGUIBazaarDealSheet::evCtrlSelectMenu(cControl::Message* msg) {
-    setInputEvent(70u);
+void uGUIBazaarDealSheet::updateMove() {
+    updateDealList();
+    mDealData[0].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
+    mDealData[1].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
+    mDealData[2].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
+    mDealData[3].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
+    mDealData[4].mItemIcon.uGUIBase::cReferenceUIIconItem::update();
+    mNumPageBtn.uGUIBase::cReferenceUINumPager::update();
+    mButtonGuide.uGUIBase::cReferenceUIBtnGuide::update();
+}
+
+void uGUIBazaarDealSheet::updateDealList() {
+    if (!mFlag.check(FLAG_TYPE_UPDATE_LIST)) { return; }
+    if (mpMenuCtrl == nullptr) { return; }
+    mFlag.onoff(FLAG_TYPE_UPDATE_LIST, false);
+    s32 listTop = mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() : 0;
+    if (listTop > 0) { listTop *= 5; }
+    mCurrentOld = mpMenuCtrl->getCurrentTag();
+    u32 currentTag = mpMenuCtrl->getCurrentTag();
+    u32 currentPos = 0;
+    if (currentTag == MENU_TAG_SALE) { currentPos = 5; }
+    else {
+        u32 count = 0;
+        for (u32 i = 1; i < 6; i++, count++) {
+            if (currentTag == mTagList[i]) { currentPos = count; break; }
+        }
+    }
+    u32 listMax = mListDataMax;
+    u32 pageNum = listMax / 5;
+    if (listMax % 5 != 0) { pageNum++; }
+    mNumPageBtn.setVisible(true);
+    mpPageCtrl->resetItemNum(pageNum, nullptr, mPageOld);
+    mNumPageBtn.setOwnerCtrl(mpPageCtrl);
+    if (listTop >= static_cast<s32>(pageNum * 5)) { listTop = 0; }
+    for (u32 i = 0; i < 5; i++) {
+        sBazaarManager::cBazaarCharListData* pData = nullptr;
+        if (listTop + i < listMax) {
+            u32 listNo = mTagList[i + 1];
+            if (listNo < sBazaarManager::getInstance()->mCharInfoCtrl.mData.length()) {
+                pData = sBazaarManager::getInstance()->mCharInfoCtrl.mData.at(listNo);
+            }
+        }
+        u8 state = sBazaarManager::cBazaarCharListData::STATE_NONE;
+        rItemList::rItemParam* prItemParam = nullptr;
+        if (pData == nullptr) { setInstanceVisibleTree(mDealData[i].mpInstDealNull, false); }
+        else {
+            setInstanceVisibleTree(mDealData[i].mpInstDealNull, true);
+            prItemParam = pData->getItemParam();
+            state = pData->mState;
+            pData->calcElapsedTime();
+        }
+        if (currentPos == i) {
+            if (state == sBazaarManager::cBazaarCharListData::STATE_LOCK) { mDealData[i].mpInstAnimDealList->setSequenceId(1000006); }
+            else if (state == sBazaarManager::cBazaarCharListData::STATE_PROCEEDS) { mDealData[i].mpInstAnimDealList->setSequenceId(1000009); }
+            else if (state == sBazaarManager::cBazaarCharListData::STATE_NONE) { mDealData[i].mpInstAnimDealList->setSequenceId(1000011); }
+            else { mDealData[i].mpInstAnimDealList->setSequenceId(4); }
+        } else {
+            if (state == sBazaarManager::cBazaarCharListData::STATE_LOCK) { mDealData[i].mpInstAnimDealList->setSequenceId(7); }
+            else if (state == sBazaarManager::cBazaarCharListData::STATE_PROCEEDS) { mDealData[i].mpInstAnimDealList->setSequenceId(1000008); }
+            else if (state == sBazaarManager::cBazaarCharListData::STATE_NONE) { mDealData[i].mpInstAnimDealList->setSequenceId(1000010); }
+            else { mDealData[i].mpInstAnimDealList->setSequenceId(1); }
+        }
+        switch (state) {
+        case sBazaarManager::cBazaarCharListData::STATE_NONE:
+            setObjectMessage(mDealData[i].mpObjMsgInfoTxt, getMsg(66), 0, false);
+            mDealData[i].mItemIcon.uGUIBase::cReferenceUIIconItem::setVisible(false);
+            mDealData[i].mpObjMsgDate->setVisible(false);
+            mDealData[i].mpObjTexIcon->setVisible(false);
+            mDealData[i].mpObjNullItem->setVisible(false);
+            mDealData[i].mpObjNullSale->setVisible(false);
+            mDealData[i].mpObjNullInfo->setVisible(true);
+            mDealData[i].mpObjNullProfit->setVisible(false);
+            break;
+        case sBazaarManager::cBazaarCharListData::STATE_EXHIBIT: {
+            setObjectMessage(mDealData[i].mpObjMsgDate, pData->getElapsedTimeStr(), 0, false);
+            if (prItemParam != nullptr) {
+                mDealData[i].mItemIcon.setIconFromParam(prItemParam);
+                mDealData[i].mItemIcon.uGUIBase::cReferenceUIIconItem::setVisible(true);
+                setObjectMessage(mDealData[i].mpObjMsgCate, getMsg(getGmdToCategory(pData->getItemParam())), 0, false);
+                setObjectMessage(mDealData[i].mpObjMsgName, pData->getItemParam()->getItemName(), 0, false);
+            } else { mDealData[i].mItemIcon.uGUIBase::cReferenceUIIconItem::setVisible(false); }
+            MtString strNum; MtString strNum2; MtString strNum3;
+            cGUIUtility::makeNumberString(strNum2, pData->mNum, false);
+            cGUIUtility::makeNumberString(strNum3, pData->getPrice(), false);
+            strNum.format("%s:%sx%s", getMsg(54), strNum2.ptr(), strNum3.ptr());
+            setObjectMessage(mDealData[i].mpObjMsgSaleTxt, strNum.ptr(), 0, false);
+            setObjectMessage(mDealData[i].mpObjMsgSaleNum, getCmnMsg(10), 0, false);
+            MtString strGoldNum;
+            cGUIUtility::makeNumberString(strGoldNum, pData->mNum * pData->getPrice(), false);
+            setObjectMessage(mDealData[i].mpObjMsgGoldNum, strGoldNum.ptr(), 0, false);
+            setObjectMessage(mDealData[i].mpObjMsgGoldG, getCmnMsg(10), 0, false);
+            mDealData[i].mpObjMsgDate->setVisible(true);
+            setDateColor(mDealData[i].mpObjMsgDate, pData->getColorType());
+            mDealData[i].mpObjTexIcon->setCurrentFrame(1.0f, true);
+            mDealData[i].mpObjTexIcon->setVisible(true);
+            mDealData[i].mpObjNullItem->setVisible(true);
+            mDealData[i].mpObjNullSale->setVisible(true);
+            mDealData[i].mpObjNullInfo->setVisible(false);
+            mDealData[i].mpObjNullProfit->setVisible(false);
+            break;
+        }
+        case sBazaarManager::cBazaarCharListData::STATE_TIMEOVER: {
+            setObjectMessage(mDealData[i].mpObjMsgDate, pData->getElapsedTimeStr(), 0, false);
+            if (pData->getItemParam() != nullptr) {
+                mDealData[i].mItemIcon.setIconFromParam(prItemParam);
+                mDealData[i].mItemIcon.uGUIBase::cReferenceUIIconItem::setVisible(true);
+                setObjectMessage(mDealData[i].mpObjMsgCate, getMsg(getGmdToCategory(pData->getItemParam())), 0, false);
+                setObjectMessage(mDealData[i].mpObjMsgName, pData->getItemParam()->getItemName(), 0, false);
+            } else { mDealData[i].mItemIcon.uGUIBase::cReferenceUIIconItem::setVisible(false); }
+            MtString strNum; MtString strNum2; MtString strNum3;
+            cGUIUtility::makeNumberString(strNum2, pData->mNum, false);
+            cGUIUtility::makeNumberString(strNum3, pData->getPrice(), false);
+            strNum.format("%s:%sx%s", getMsg(54), strNum2.ptr(), strNum3.ptr());
+            setObjectMessage(mDealData[i].mpObjMsgSaleTxt, strNum.ptr(), 0, false);
+            setObjectMessage(mDealData[i].mpObjMsgSaleNum, getCmnMsg(10), 0, false);
+            MtString strGoldNum;
+            cGUIUtility::makeNumberString(strGoldNum, pData->mNum * pData->getPrice(), false);
+            setObjectMessage(mDealData[i].mpObjMsgGoldNum, strGoldNum.ptr(), 0, false);
+            setObjectMessage(mDealData[i].mpObjMsgGoldG, getCmnMsg(10), 0, false);
+            mDealData[i].mpObjMsgDate->setVisible(true);
+            setDateColor(mDealData[i].mpObjMsgDate, pData->getColorType());
+            mDealData[i].mpObjTexIcon->setCurrentFrame(2.0f, true);
+            mDealData[i].mpObjTexIcon->setVisible(true);
+            mDealData[i].mpObjNullItem->setVisible(true);
+            mDealData[i].mpObjNullSale->setVisible(true);
+            mDealData[i].mpObjNullInfo->setVisible(false);
+            mDealData[i].mpObjNullProfit->setVisible(false);
+            break;
+        }
+        case sBazaarManager::cBazaarCharListData::STATE_PROCEEDS: {
+            MtString strGoldNum;
+            setMsgAnalyzerWork(0, "");
+            setObjectMessage(mDealData[i].mpObjMsgProfitTxt, getMsg(70), 0, false);
+            cGUIUtility::makeNumberString(strGoldNum, pData->getProceeds(), false);
+            setObjectMessage(mDealData[i].mpObjMsgProfitNum, strGoldNum.ptr(), 0, false);
+            setObjectMessage(mDealData[i].mpObjMsgProfitNumG, getCmnMsg(10), 0, false);
+            mDealData[i].mItemIcon.uGUIBase::cReferenceUIIconItem::setVisible(false);
+            mDealData[i].mpObjMsgDate->setVisible(false);
+            mDealData[i].mpObjTexIcon->setVisible(false);
+            mDealData[i].mpObjNullItem->setVisible(false);
+            mDealData[i].mpObjNullSale->setVisible(false);
+            mDealData[i].mpObjNullInfo->setVisible(false);
+            mDealData[i].mpObjNullProfit->setVisible(true);
+            break;
+        }
+        case sBazaarManager::cBazaarCharListData::STATE_LOCK:
+            setMsgAnalyzerWork(0, pData->getElapsedTimeStr());
+            setObjectMessage(mDealData[i].mpObjMsgInfoTxt, getMsg(67), 0, false);
+            mDealData[i].mItemIcon.uGUIBase::cReferenceUIIconItem::setVisible(false);
+            mDealData[i].mpObjMsgDate->setCurrentFrame(0.0f, true);
+            mDealData[i].mpObjMsgDate->setVisible(false);
+            mDealData[i].mpObjNullItem->setVisible(false);
+            mDealData[i].mpObjNullSale->setVisible(false);
+            mDealData[i].mpObjNullInfo->setCurrentFrame(1.0f, true);
+            mDealData[i].mpObjNullProfit->setVisible(false);
+            break;
+        }
+    }
+}
+
+void uGUIBazaarDealSheet::begin() {
+    replacePriority(11u);
+    mIsBegin = true;
+    mIsShortCut = false;
+    setWindowActive(true);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateInit);
+}
+
+void uGUIBazaarDealSheet::hide() {
+    if (mpMenuCtrl != nullptr) {
+        mpMenuCtrl->setFocus(false);
+        setWindowActive(false);
+        mPageOld = 0;
+        mpPageCtrl->setCurrentPos(0, false);
+        mpMenuCtrl->setCurrentPos(0, false);
+        mNumPageBtn.mNum = 0;
+        mNumPageBtn.changeString();
+        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980)) | 1;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mIsBegin = false;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateWait);
+    } else {
+        setWindowActive(false);
+        mPageOld = 0;
+        mpPageCtrl->setCurrentPos(0, false);
+        mpMenuCtrl->setCurrentPos(0, false);
+        mNumPageBtn.mNum = 0;
+        mNumPageBtn.changeString();
+        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980)) | 1;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mIsBegin = false;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateWait);
+    }
+}
+
+void uGUIBazaarDealSheet::updateWait() {
+}
+
+void uGUIBazaarDealSheet::stay() {
+    if (mpMenuCtrl != nullptr) {
+        mpMenuCtrl->setFocus(false);
+    }
+    if (mpPageCtrl != nullptr) {
+        mpPageCtrl->setFocus(false);
+    }
+    setWindowActive(false);
+    mIsBegin = false;
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateWait);
+}
+
+u32 uGUIBazaarDealSheet::getSelectNo() {
+    u32 v0_1 = mCurrentOld;
+    unsigned int i0_2 = 0;
+    for (u32* v0_3 = &mDealData[0].mTag; i0_2 <= 4u; i0_2 += 1u, v0_3 += 140) {
+        if ((*v0_3) == v0_1) {
+            return i0_2;
+        }
+    }
     return 0;
 }
 
-u32 uGUIBazaarDealSheet::evCtrlDecideMenu(cControl::Message* msg) {
-    if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-        if (msg->mouse_hit_id == 10) {
-            mpMenuCtrl->setCurrentPos(0, false);
-            setInputEvent(72u);
-        } else {
-            setInputEvent(66u);
+u32 uGUIBazaarDealSheet::getSelectTag() {
+    return mCurrentOld;
+}
+
+s32 uGUIBazaarDealSheet::getSelectBazaarListIdx() {
+    return static_cast<s32>((mCurrentOld == 10) ? 0xFFFFFFFFu : mCurrentOld);
+}
+
+bool uGUIBazaarDealSheet::sortByCustomSort(const uGUIBazaarDealSheet::cListData* src, const uGUIBazaarDealSheet::cListData* dst, u32 param) {
+    if (param != 0) {
+        if (dst->mSortState < src->mSortState) {
+            return false;
         }
     } else {
-        setInputEvent(66u);
-    }
-    return 0;
-}
-
-u32 uGUIBazaarDealSheet::evCtrlCancelMenu(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIBazaarDealSheet::evCtrlShortCut(cControl::Message* msg) {
-    setInputEvent(71u);
-    return 0;
-}
-
-u32 uGUIBazaarDealSheet::evCtrlSelectPage(cControl::Message* msg) {
-    setInputEvent(69u);
-    return 0;
-}
-
-__attribute__((weak)) void uGUIBazaarDealSheet::updateDealList() {
-    DDON_STUB("uGUIBazaarDealSheet::updateDealList")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIBazaarDealSheet::setPointerPos() {
-    DDON_STUB("uGUIBazaarDealSheet::setPointerPos")
-    /* stub */
-}
-
-void uGUIBazaarDealSheet::resetMenuCtrl() {
-    createMenuTag();
-    for (u32 count = 0, i = 1; count < 5; count++, i++) {
-        mDealData[count].mTag = mTagList[i];
-    }
-    u32 pageNum = mListDataMax / 5;
-    if (mListDataMax % 5 != 0) {
-        pageNum++;
-    }
-    mpPageCtrl->resetItemNum(pageNum, nullptr, mPageOld);
-    if (sBazaarManager::getInstance()->mCharInfoCtrl.mData.mLength > 4u) {
-        s32 listTop = 0;
-        if (mpPageCtrl != nullptr) {
-            listTop = mpPageCtrl->getCurrentPos();
+        if (src->mSortState < dst->mSortState) {
+            return false;
         }
-        u32 listNum = 5;
-        if (listTop > 0) {
-            listNum = mListDataMax - listTop * 5;
-        }
-        s32 pos = mpMenuCtrl->getCurrentPos();
-        if (listNum < static_cast<u32>(pos)) {
-            pos = listNum;
-        }
-        mpMenuCtrl->resetItemNum(listNum + 1, mTagList, pos);
     }
-    sBazaarManager::cBazaarCharListCtrl* pListCtrl = &sBazaarManager::getInstance()->mCharInfoCtrl;
-    pListCtrl->setSelectNo(mpMenuCtrl->getCurrentTag());
+    return true;
 }
 
-__attribute__((weak)) void uGUIBazaarDealSheet::eventDecide() {
-    DDON_STUB("uGUIBazaarDealSheet::eventDecide")
-    /* stub */
-}
-
-MtObject* uGUIBazaarDealSheet::MyDTI::newInstance() const {
-    return new (16u) uGUIBazaarDealSheet;
+const MtDTI& uGUIBazaarDealSheet::getDTI() const {
+    return uGUIBazaarDealSheet::DTI;
 }
 
 const MtDTI& uGUIBazaarDealSheet::cDealData::getDTI() const {
     return uGUIBazaarDealSheet::cDealData::DTI;
 }
 
-inline uGUIBazaarDealSheet::cDealData::cDealData() : mpInstDealNull(static_cast<cGUIInstance*>(nullptr)) {
-    memset(static_cast<void*>(&mpInstAnimDealList), 0, 156ul);
-}
-
-MtObject* uGUIBazaarDealSheet::cDealData::MyDTI::newInstance() const {
-    return new (16u) uGUIBazaarDealSheet::cDealData;
-}
-
 const MtDTI& uGUIBazaarDealSheet::cListData::getDTI() const {
     return uGUIBazaarDealSheet::cListData::DTI;
-}
-
-MtObject* uGUIBazaarDealSheet::cListData::MyDTI::newInstance() const {
-    return new (16u) uGUIBazaarDealSheet::cListData;
 }
 
 inline uGUIBazaarDealSheet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

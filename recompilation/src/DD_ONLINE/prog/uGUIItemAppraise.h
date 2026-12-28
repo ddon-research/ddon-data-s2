@@ -815,9 +815,6 @@ inline void* uGUIItemAppraise::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline uGUIItemAppraise::stVariable::stVariable() {
-}
-
 inline void* uGUIItemAppraise::cCategoryItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -838,21 +835,6 @@ inline uGUIItemAppraise::cListItem::cListItem() {
 
 inline void* uGUIItemAppraise::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline uGUIItemAppraise::stCostItem::stCostItem() {
-}
-
-inline uGUIItemAppraise::stItemItem::stItemItem() {
-}
-
-inline uGUIItemAppraise::stTradeItem::stTradeItem() {
-}
-
-inline uGUIItemAppraise::stCrest::stCrest() {
-}
-
-inline uGUIItemAppraise::stCrestItem::stCrestItem() {
 }
 
 inline void* uGUIItemAppraise::cCostItem::operator new(size_t sz, void* p_addr) {
@@ -921,11 +903,70 @@ inline void* uGUIItemAppraise::cCostInfo::operator new(size_t sz, void* p_addr) 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
 #include "uGUIPopDetail01.h"
+#include "uGUIPopListDialog.h"
 
 inline void uGUIItemAppraise::adjustListCursor() {
     mList.mListCtrl.setListPos(mList.mListCtrl.getCtrl() != nullptr ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0, false);
     mList.mpSelectInfo = getListInfo();
+}
+
+inline void uGUIItemAppraise::clearCrestWindow() {
+    cGUIUtility::setVisible(mCrest.mpInstNull, false);
+    for (u32 i = 0; i < stCrest::crest_num; i++) {
+        stCrestItem& item = mCrest.mCrest[i];
+        setObjectMessage(item.mpObjMsgName, "", 0, false);
+        cGUIUtility::setExecuteTree(item.mpInstNull, false);
+    }
+}
+
+inline void uGUIItemAppraise::clearRequest(u32 flag) {
+    mRequestFlag &= ~(1u << flag);
+}
+
+inline void uGUIItemAppraise::clearTradeWindow() {
+    cGUIUtility::setVisible(mTrade.mpInstNull, false);
+    for (u32 i = 0; i < stTrade::item_num; i++) {
+        stTradeItem& item = mTrade.mItem[i];
+        setObjectMessage(item.mpObjMsgName, "", 0, false);
+        setObjectMessage(item.mpObjMsgNum, "", 0, false);
+        cGUIUtility::setExecuteTree(item.mpInstNull, false);
+    }
+}
+
+inline uGUIItemAppraise::cCategoryInfo* uGUIItemAppraise::getCategoryInfo() {
+    return getCategoryInfo(mList.mCategoryCtrl.getCtrl() != nullptr ? mList.mCategoryCtrl.getCtrl()->getCurrentPos() : 0);
+}
+
+inline uGUIItemAppraise::cCategoryInfo* uGUIItemAppraise::getCategoryInfo(u32 index) {
+    return static_cast<cCategoryInfo*>(mList.mCategoryCtrl.getInfo(index));
+}
+
+inline uGUIItemAppraise::cCategoryInfo* uGUIItemAppraise::getCategoryInfoFromId(u32 category_id) {
+    for (u32 i = 0; i < mList.mCategoryCtrl.length(); i++) {
+        cCategoryInfo* pInfo = getCategoryInfo(i);
+        if (pInfo != nullptr && pInfo->mpData->m_ucCategory == category_id) {
+            return pInfo;
+        }
+    }
+    return nullptr;
+}
+
+inline uGUIItemAppraise::cCrestInfo* uGUIItemAppraise::getCrestInfo() {
+    return getCrestInfo(mCrestDetail.mListCtrl.getCtrl() != nullptr ? mCrestDetail.mListCtrl.getCtrl()->getCurrentPos() : 0);
+}
+
+inline uGUIItemAppraise::cCrestInfo* uGUIItemAppraise::getCrestInfo(u32 index) {
+    return static_cast<cCrestInfo*>(mCrestDetail.mListCtrl.getInfo(index));
+}
+
+inline uGUIBase::cScrollListInfoBase* uGUIItemAppraise::getDetailInfo() {
+    return getDetailInfo(mDetail.mListCtrl.getCtrl() != nullptr ? mDetail.mListCtrl.getCtrl()->getCurrentPos() : 0);
+}
+
+inline uGUIBase::cScrollListInfoBase* uGUIItemAppraise::getDetailInfo(u32 index) {
+    return mDetail.mListCtrl.getInfo(index);
 }
 
 inline uGUIItemAppraise::cListInfo* uGUIItemAppraise::getListInfo() {
@@ -936,11 +977,249 @@ inline uGUIItemAppraise::cListInfo* uGUIItemAppraise::getListInfo(u32 index) {
     return static_cast<cListInfo*>(mList.mListCtrl.getInfo(index));
 }
 
+inline u64 uGUIItemAppraise::getWalletPoint(u32 wallet_type) {
+    switch (wallet_type) {
+    case nCharacter::WALLET_POINT_TYPE_GOLD:
+        return sItemManager::getInstance()->getGold();
+    case nCharacter::WALLET_POINT_TYPE_RIM:
+        return sItemManager::getInstance()->getRim();
+    case nCharacter::WALLET_POINT_TYPE_ORB:
+        return sItemManager::getInstance()->getDogma();
+    case nCharacter::WALLET_POINT_TYPE_TICKET:
+        return sItemManager::getInstance()->getTicket();
+    case nCharacter::WALLET_POINT_TYPE_SUPPORT:
+        return sItemManager::getInstance()->getSupportPt();
+    }
+    return 0;
+}
+
 inline void uGUIItemAppraise::hideItemDetail() {
     mpGUIDetail->setItemParam(nullptr, nullptr, nCharacterData::EQUIP_SLOT_TYPE_START);
     mDetail.mpDispInfo = nullptr;
     mCrestDetail.mpDispInfo = nullptr;
     mMain.mGuide.clearGuide();
+}
+
+inline bool uGUIItemAppraise::isRequest(u32 flag) {
+    return (mRequestFlag & (1 << flag)) != 0;
+}
+
+inline void uGUIItemAppraise::requestGetListFromCategory(u32 category_id) {
+    cCategoryInfo* pInfo = getCategoryInfoFromId(category_id);
+    if (pInfo != nullptr && !pInfo->mIsRequest) {
+        if (mRequestCategory == 0) {
+            mRequestCategory = category_id;
+            mRequestCategoryNext = 0;
+            if (isRequestServerMove()) {
+                mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIItemAppraise::requestGetList);
+                mServerCommandStatusRsv = cNetGameServer::COM_GET_DISPEL_ITEM_LIST;
+                mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIItemAppraise::callbackGetList);
+                mpServerFailedFuncRsv = nullptr;
+            } else {
+                mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIItemAppraise::requestGetList);
+                mServerCommandStatus = cNetGameServer::COM_GET_DISPEL_ITEM_LIST;
+                mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIItemAppraise::callbackGetList);
+                mpServerFailedFunc = nullptr;
+                mServerRno = 0;
+                mServerResult = 0;
+            }
+        } else {
+            mRequestCategoryNext = category_id;
+        }
+    }
+}
+
+inline void uGUIItemAppraise::requestNext() {
+    if (isRequest(REQ_FLAG_GET_CATEGORY)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIItemAppraise::requestGetCategory);
+            mServerCommandStatusRsv = 503;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIItemAppraise::callbackGetCategory);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIItemAppraise::requestGetCategory);
+            mServerCommandStatus = 503;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIItemAppraise::callbackGetCategory);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else if (isRequest(REQ_FLAG_APPRAISE)) {
+        if (isRequestServerMove()) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&uGUIItemAppraise::requestAppraise);
+            mServerCommandStatusRsv = 505;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&uGUIItemAppraise::callbackAppraise);
+            mpServerFailedFuncRsv = nullptr;
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&uGUIItemAppraise::requestAppraise);
+            mServerCommandStatus = 505;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&uGUIItemAppraise::callbackAppraise);
+            mpServerFailedFunc = nullptr;
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    } else {
+        setFlowId(mNextFlowId, true);
+    }
+}
+
+inline void uGUIItemAppraise::requestServer(u32 next_flow_id) {
+    mNextFlowId = next_flow_id;
+    if (mFlowId != FLOW_WAIT_SERVER) {
+        setFlowId(FLOW_WAIT_SERVER, true);
+        requestNext();
+    }
+}
+
+inline void uGUIItemAppraise::setRequest(u32 flag) {
+    mRequestFlag |= 1 << flag;
+}
+
+inline void uGUIItemAppraise::setupCrestItemDetail(uGUIItemAppraise::cCrestInfo* pInfo) {
+    if (mpGUIDetail != nullptr) {
+        if (pInfo != nullptr && !pInfo->mIsHide) {
+            mpGUIDetail->setItemParam(nullptr, sItemManager::getInstance()->getItemParam(pInfo->mItemId), nCharacterData::EQUIP_SLOT_TYPE_START);
+        } else {
+            hideItemDetail();
+        }
+    }
+}
+
+inline void uGUIItemAppraise::setupDetailListPos(u32 index, s32& list_pos, uGUIBase::cScrollListInfoBase* pInfo) {
+    if (index == 0) {
+        pInfo->mTopPos = list_pos;
+        pInfo->mBottomPos = list_pos + mVar.mParam_item_header + mVar.mParam_item_list;
+        pInfo->mMouseTopPos = list_pos + mVar.mParam_item_header;
+        pInfo->mMouseBottomPos = pInfo->mBottomPos;
+        list_pos += mVar.mParam_item_header + mVar.mParam_item_list;
+    } else {
+        pInfo->mTopPos = list_pos;
+        pInfo->mBottomPos = list_pos + mVar.mParam_item_list;
+        list_pos += mVar.mParam_item_list;
+    }
+}
+
+inline void uGUIItemAppraise::updateListWait() {
+    cCategoryInfo* pInfo = getCategoryInfo();
+    if (pInfo != nullptr && pInfo->mIsComplete) {
+        setFlowId(FLOW_LIST, true);
+    }
+}
+
+inline void uGUIItemAppraise::updateResult() {
+    if (mpGUIListDialog != nullptr) {
+        if (mpGUIListDialog->getResult() != RESULT_EXIT) {
+            return;
+        }
+        mpGUIListDialog->exitGUI();
+    }
+    mpGUIListDialog = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    cListInfo* pInfo = getListInfo();
+    if (pInfo != nullptr) {
+        pInfo->mIsCheck = false;
+    }
+    setFlowId(FLOW_DETAIL, false);
+}
+
+inline void uGUIItemAppraise::updateTradeWindow() {
+    cListInfo* pDispInfo = mList.mpSelectInfo;
+    cControl* pCtrl = mList.mListCtrl.getCtrl();
+    if (pCtrl != nullptr && pCtrl->isMouseOver()) {
+        pDispInfo = getListInfo(pCtrl->getMouseOverPos());
+    }
+    if (mList.mpDispInfo != pDispInfo) {
+        setupCostWindow(pDispInfo);
+        setupTradeWindow(pDispInfo);
+        mList.mpDispInfo = pDispInfo;
+    }
+}
+
+inline uGUIItemAppraise::cCategoryInfo::cCategoryInfo(CDispelCategoryInfo* pData) : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mpData(pData), mIsRequest(false), mIsComplete(false) {
+    mList.setAutoDelete(true);
+}
+
+inline MtAllocator* uGUIItemAppraise::cCategoryInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIItemAppraise::cCategoryInfo::DTI);
+}
+
+inline void* uGUIItemAppraise::cCategoryInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIItemAppraise::cCategoryInfo::DTI.::MtDTI::getID());
+}
+
+inline uGUIItemAppraise::cCostInfo::cCostInfo(const CWalletPoint* pData) : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mpData(pData), mIsEnough(false) {
+    mItemType = ITEM_TYPE_COST;
+}
+
+inline MtAllocator* uGUIItemAppraise::cCostInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIItemAppraise::cCostInfo::DTI);
+}
+
+inline void* uGUIItemAppraise::cCostInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIItemAppraise::cCostInfo::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* uGUIItemAppraise::cCrestInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline MtAllocator* uGUIItemAppraise::cItemInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(uGUIItemAppraise::cItemInfo::DTI);
+}
+
+inline uGUIItemAppraise::cListInfo::cListInfo(const CDispelBaseItem* pData) : uGUIBase::cScrollListInfoBase(0.0f, 0.0f), mpData(pData), mIsCheck(false), mIsAppraiseEnable(false), mIsEnableBag(false), mIsEnableBox(false) {
+}
+
+inline MtAllocator* uGUIItemAppraise::cListInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIItemAppraise::cListInfo::DTI);
+}
+
+inline void* uGUIItemAppraise::cListInfo::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIItemAppraise::cListInfo::DTI.::MtDTI::getID());
+}
+
+inline uGUIItemAppraise::stCost::stCost() : mpInstNull(nullptr), mpInstAnimCostHeader(nullptr), mpInstAnimItemHeader(nullptr), mpObjMsgCost(nullptr), mpObjMsgItem(nullptr), mpObjMsgNeed(nullptr) {
+}
+
+inline uGUIItemAppraise::stCostItem::stCostItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgNum(nullptr), mpObjMsgUnit(nullptr) {
+    // unproven
+}
+
+inline uGUIItemAppraise::stCrest::stCrest() : mpInstNull(nullptr), mpObjMsgHeader(nullptr) {
+    // unproven
+}
+
+inline uGUIItemAppraise::stCrestDetail::stCrestDetail() : mpDispInfo(nullptr) {
+}
+
+inline uGUIItemAppraise::stCrestItem::stCrestItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgName(nullptr) {
+    // unproven
+}
+
+inline uGUIItemAppraise::stDetailHeader::stDetailHeader() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgHeader(nullptr), mpObjMsgNum(nullptr) {
+}
+
+inline uGUIItemAppraise::stItemItem::stItemItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgNeed(nullptr), mpObjMsgHaveBag(nullptr), mpObjMsgHaveBox(nullptr) {
+    // unproven
+}
+
+inline uGUIItemAppraise::stList::stList() : mpObjMsgHeaderCategory(nullptr), mpObjMsgHeaderList(nullptr), mpObjMsgHeaderNum(nullptr), mpObjMsgHeaderLimit(nullptr), mpObjMsgNothing(nullptr), mpSelectInfo(nullptr), mpDispInfo(nullptr) {
+}
+
+inline uGUIItemAppraise::stMain::stMain() : mpInstNullCategory(nullptr), mpObjMsgTitle(nullptr), mpObjMsgSubTitle(nullptr), mpObjMsgNotice(nullptr) {
+}
+
+inline uGUIItemAppraise::stTrade::stTrade() : mpInstNull(nullptr), mpObjMsgNameHeader(nullptr), mpObjMsgNumHeader(nullptr) {
+}
+
+inline uGUIItemAppraise::stTradeItem::stTradeItem() : mpInstNull(nullptr), mpInstAnim(nullptr), mpObjMsgName(nullptr), mpObjMsgNum(nullptr) {
+    // unproven
+}
+
+inline uGUIItemAppraise::stVariable::stVariable() : mParam_window_margin(0), mParam_cr_item_list_y(0), mParam_cr_trade_list_x(0), mParam_cr_item_list_x(0), mParam_item_header(0), mParam_cr_cate_list_x(0), mParam_window_header(0), mParam_item_list(0), mParam_trade_list(0), mParam_window_list(0), mParam_cate_list(0) {
+    // unproven
 }
 
 inline void* uGUIItemAppraise::operator new(size_t sz, u32 align) {

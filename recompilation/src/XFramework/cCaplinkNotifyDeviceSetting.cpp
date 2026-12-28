@@ -17,12 +17,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::NotifyDeviceSettingAns::init() {
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::NotifyDeviceSettingReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::NotifyDeviceSettingReqCtx::getDTI() const {
-    return nCaplink::NotifyDeviceSettingReqCtx::DTI;
+nCaplink::NotifyDeviceSettingReqCtx::MyDTI nCaplink::NotifyDeviceSettingReqCtx::DTI("NotifyDeviceSettingReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
+
+MtObject* nCaplink::NotifyDeviceSettingReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::NotifyDeviceSettingReqCtx;
 }
 
 void* nCaplink::NotifyDeviceSettingReqCtx::operator new(size_t sz, u32 align) {
@@ -99,14 +99,6 @@ void nCaplink::NotifyDeviceSettingReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::NotifyDeviceSettingReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::NotifyDeviceSettingReqCtx::MyDTI nCaplink::NotifyDeviceSettingReqCtx::DTI("NotifyDeviceSettingReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
-
-MtObject* nCaplink::NotifyDeviceSettingReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::NotifyDeviceSettingReqCtx;
 }
 
 void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -245,5 +237,13 @@ void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::NotifyDeviceSettingReqCtx::getDTI() const {
+    return nCaplink::NotifyDeviceSettingReqCtx::DTI;
+}
+
+void nCaplink::NotifyDeviceSettingAns::init() {
+    this->::nCaplink::ContextListener::init();
 }
 

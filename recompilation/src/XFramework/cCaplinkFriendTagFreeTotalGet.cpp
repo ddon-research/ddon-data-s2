@@ -15,13 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::FriendTagFreeTotalGetAns::init() {
-    this->::nCaplink::ContextListener::init();
-    mTotal = 0;
-}
+inline nCaplink::FriendTagFreeTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::FriendTagFreeTotalGetReqCtx::getDTI() const {
-    return nCaplink::FriendTagFreeTotalGetReqCtx::DTI;
+nCaplink::FriendTagFreeTotalGetReqCtx::MyDTI nCaplink::FriendTagFreeTotalGetReqCtx::DTI("FriendTagFreeTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
+
+MtObject* nCaplink::FriendTagFreeTotalGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendTagFreeTotalGetReqCtx;
 }
 
 void nCaplink::FriendTagFreeTotalGetReqCtx::update() {
@@ -96,14 +95,6 @@ void nCaplink::FriendTagFreeTotalGetReqCtx::request() {
     }
 }
 
-inline nCaplink::FriendTagFreeTotalGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::FriendTagFreeTotalGetReqCtx::MyDTI nCaplink::FriendTagFreeTotalGetReqCtx::DTI("FriendTagFreeTotalGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
-
-MtObject* nCaplink::FriendTagFreeTotalGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::FriendTagFreeTotalGetReqCtx;
-}
-
 void nCaplink::FriendTagFreeTotalGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
     if (::strcmp(chars, "total") != 0) {
         if (::strcmp(chars, "code") != 0) {
@@ -147,5 +138,14 @@ void nCaplink::FriendTagFreeTotalGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::FriendTagFreeTotalGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::FriendTagFreeTotalGetReqCtx::getDTI() const {
+    return nCaplink::FriendTagFreeTotalGetReqCtx::DTI;
+}
+
+void nCaplink::FriendTagFreeTotalGetAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mTotal = 0;
 }
 

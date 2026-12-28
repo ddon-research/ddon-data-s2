@@ -29,11 +29,8 @@
 #define DDON_STUB(name)
 #endif
 
-cSetInfoOmCtrl::~cSetInfoOmCtrl() {
-}
-
-const MtDTI& cSetInfoOm::getDTI() const {
-    return cSetInfoOm::DTI;
+MtObject* cSetInfoOm::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOm;
 }
 
 void* cSetInfoOm::operator new(size_t sz, void* p_addr) {
@@ -464,122 +461,36 @@ void cSetInfoOm::copy(cSetInfo* p) {
     }
 }
 
-MtObject* cSetInfoOm::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOm;
+MtObject* cSetInfoOmEx::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmEx;
 }
 
-const MtDTI& cSetInfoOmBadStatus::getDTI() const {
-    return cSetInfoOmBadStatus::DTI;
+cSetInfoOmEx::~cSetInfoOmEx() {
 }
 
-cSetInfoOmBadStatus::~cSetInfoOmBadStatus() {
-}
-
-void cSetInfoOmBadStatus::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mBadRadius", &mBadRadius, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBadHeight", &mBadHeight, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBadPos", &mBadPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBreakHitNum", &mBreakHitNum, 0u, 0u);
-}
-
-void cSetInfoOmBadStatus::createToolProperty(MtPropertyList& s) {
-}
-
-bool cSetInfoOmBadStatus::load(MtDataReader& r) {
-    mBadRadius = r.readF32();
-    mBadHeight = r.readF32();
-    mBadPos = r.readV3();
-    nDDOIO::readData(r, mBreakHitNum);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmBadStatus::save(MtDataWriter& w) {
-    w.writeF32(mBadRadius);
-    w.writeF32(mBadHeight);
-    MtFloat3 frame56;
-    frame56.x = mBadPos.x;
-    frame56.y = mBadPos.y;
-    frame56.z = mBadPos.z;
-    w.writeV3(frame56);
-    w.writeU32(mBreakHitNum);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmBadStatus::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmBadStatus::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mBadRadius = mBadRadius;
-    param.mBadHeight = mBadHeight;
-    param.mBadPos = mBadPos;
-    param.mBreakHitNum = mBreakHitNum;
-    return true;
-}
-
-void cSetInfoOmBadStatus::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmBadStatus::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmBadStatus* pSic = static_cast<cSetInfoOmBadStatus*>(p);
-            mBadRadius = pSic->mBadRadius;
-            mBadHeight = pSic->mBadHeight;
-            mBadPos.x = pSic->mBadPos.x;
-            mBadPos.y = pSic->mBadPos.y;
-            mBadPos.z = pSic->mBadPos.z;
-            mBadPos.pad_ = 0.0f;
-            mBreakHitNum = pSic->mBreakHitNum;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmBadStatus::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmBadStatus;
-}
-
-const MtDTI& cSetInfoOmBlock::getDTI() const {
-    return cSetInfoOmBlock::DTI;
-}
-
-cSetInfoOmBlock::~cSetInfoOmBlock() {
-}
-
-void cSetInfoOmBlock::createProperty(MtPropertyList& s) {
+void cSetInfoOmEx::createProperty(MtPropertyList& s) {
     this->cSetInfoOm::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mQuestID", &mQuestID, 0u, 0u);
 }
 
-void cSetInfoOmBlock::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmEx::createToolProperty(MtPropertyList& s) {
 }
 
-bool cSetInfoOmBlock::load(MtDataReader& r) {
+MtUI* cSetInfoOmEx::createUI(MtProperty& prop) {
+    return this->cSetInfoCoord::createUI(prop);
+}
+
+bool cSetInfoOmEx::load(MtDataReader& r) {
     nDDOIO::readData(r, mQuestID);
     return this->cSetInfoOm::load(r);
 }
 
-bool cSetInfoOmBlock::save(MtDataWriter& w) {
+bool cSetInfoOmEx::save(MtDataWriter& w) {
     nDDOIO::writeData(w, mQuestID);
     return this->cSetInfoOm::save(w);
 }
 
-bool cSetInfoOmBlock::applyInfo(cUnit* pu) const {
+bool cSetInfoOmEx::applyInfo(cUnit* pu) const {
     if (!cSetInfoOm::applyInfo(pu)) {
         return false;
     }
@@ -589,19 +500,19 @@ bool cSetInfoOmBlock::applyInfo(cUnit* pu) const {
     return true;
 }
 
-bool cSetInfoOmBlock::applyParam(cOmControl::InputLot& param) const {
+bool cSetInfoOmEx::applyParam(cOmControl::InputLot& param) const {
     this->cSetInfoOm::applyParam(param);
     param.mQuestID = mQuestID;
     return true;
 }
 
-void cSetInfoOmBlock::copy(cSetInfo* p) {
+void cSetInfoOmEx::copy(cSetInfo* p) {
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmBlock::DTI.mName;
+    MT_CTSTR v0_1 = cSetInfoOmEx::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {
         if (v0_1 == v0_0->mName) {
-            cSetInfoOmBlock* pSic = static_cast<cSetInfoOmBlock*>(p);
+            cSetInfoOmEx* pSic = static_cast<cSetInfoOmEx*>(p);
             mQuestID = pSic->mQuestID;
             return;
         } else {
@@ -614,12 +525,770 @@ void cSetInfoOmBlock::copy(cSetInfo* p) {
     }
 }
 
-MtObject* cSetInfoOmBlock::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmBlock;
+MtObject* cSetInfoOmGather::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmGather;
 }
 
-const MtDTI& cSetInfoOmBoard::getDTI() const {
-    return cSetInfoOmBoard::DTI;
+void* cSetInfoOmGather::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmGather::cSetInfoOmGather() {
+    mItemListID = 0;
+    mGatheringType = 0;
+    mIsGatherEnemy = false;
+    mEnemyGroupNo = -1;
+}
+
+cSetInfoOmGather::~cSetInfoOmGather() {
+}
+
+void cSetInfoOmGather::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mItemListID", &mItemListID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGatheringType", &mGatheringType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsGatherEnemy", &mIsGatherEnemy, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnemyGroupNo", &mEnemyGroupNo, 0u, 0u);
+}
+
+void cSetInfoOmGather::createToolProperty(MtPropertyList& s) {
+}
+
+MtUI* cSetInfoOmGather::createUI(MtProperty& prop) {
+    return this->cSetInfoCoord::createUI(prop);
+}
+
+bool cSetInfoOmGather::load(MtDataReader& r) {
+    u32 t0 = r.readU32();
+    mItemListID = t0;
+    u32 t2 = r.readU32();
+    mGatheringType = t2;
+    u32 t4 = r.mSeekPt;
+    u32 t5 = r.mBufsiz;
+    if (t4 >= t5) {
+        if (r.refill()) {
+            u32 t7 = r.mSeekPt;
+            u8* t8 = r.mBuffer;
+            u8 t9 = t8[r.mSeekPt];
+            r.mSeekPt = t7 + 1u;
+            mIsGatherEnemy = t9 != 0;
+            return this->cSetInfoOm::load(r);
+        } else {
+            mIsGatherEnemy = false;
+            return this->cSetInfoOm::load(r);
+        }
+    } else {
+        u8* t8 = r.mBuffer;
+        u8 t9 = t8[r.mSeekPt];
+        r.mSeekPt = t4 + 1u;
+        mIsGatherEnemy = t9 != 0;
+        return this->cSetInfoOm::load(r);
+    }
+}
+
+bool cSetInfoOmGather::save(MtDataWriter& w) {
+    w.writeU32(mItemListID);
+    w.writeU32(mGatheringType);
+    bool t0 = mIsGatherEnemy;
+    if (w.mSeekPt >= w.mBufsiz) {
+        w.flush();
+    }
+    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
+    w.mSeekPt = w.mSeekPt + 1u;
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmGather::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmGather::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mGatheringType = mGatheringType;
+    param.mIsGatherEnemy = mIsGatherEnemy;
+    return true;
+}
+
+void cSetInfoOmGather::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmGather::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmGather* pSic = static_cast<cSetInfoOmGather*>(p);
+            mItemListID = pSic->mItemListID;
+            mGatheringType = pSic->mGatheringType;
+            mIsGatherEnemy = pSic->mIsGatherEnemy;
+            mEnemyGroupNo = pSic->mEnemyGroupNo;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmNav::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmNav;
+}
+
+void* cSetInfoOmNav::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmNav::cSetInfoOmNav() {
+    mNavOBBExtent.x = 50.0f;
+    mNavOBBExtent.y = 50.0f;
+    mNavOBBExtent.z = 50.0f;
+}
+
+cSetInfoOmNav::~cSetInfoOmNav() {
+}
+
+void cSetInfoOmNav::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mNavOBBExtent", &mNavOBBExtent, 0u, 0u);
+}
+
+void cSetInfoOmNav::createToolProperty(MtPropertyList& s) {
+}
+
+MtUI* cSetInfoOmNav::createUI(MtProperty& prop) {
+    return this->cSetInfoCoord::createUI(prop);
+}
+
+bool cSetInfoOmNav::load(MtDataReader& r) {
+    mNavOBBExtent = r.readV3();
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmNav::save(MtDataWriter& w) {
+    MtFloat3 frame56;
+    frame56.x = mNavOBBExtent.x;
+    frame56.y = mNavOBBExtent.y;
+    frame56.z = mNavOBBExtent.z;
+    w.writeV3(frame56);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmNav::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmNav::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mNavOBBExtent = mNavOBBExtent;
+    return true;
+}
+
+void cSetInfoOmNav::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmNav::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmNav* pSic = static_cast<cSetInfoOmNav*>(p);
+            mNavOBBExtent.x = pSic->mNavOBBExtent.x;
+            mNavOBBExtent.y = pSic->mNavOBBExtent.y;
+            mNavOBBExtent.z = pSic->mNavOBBExtent.z;
+            mNavOBBExtent.pad_ = 0.0f;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmHeal::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmHeal;
+}
+
+void* cSetInfoOmHeal::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmHeal::cSetInfoOmHeal() {
+    mHealType = 0;
+}
+
+cSetInfoOmHeal::~cSetInfoOmHeal() {
+}
+
+void cSetInfoOmHeal::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mHealType", &mHealType, 0u, 0u);
+}
+
+void cSetInfoOmHeal::createToolProperty(MtPropertyList& s) {
+}
+
+MtUI* cSetInfoOmHeal::createUI(MtProperty& prop) {
+    return this->cSetInfoCoord::createUI(prop);
+}
+
+bool cSetInfoOmHeal::load(MtDataReader& r) {
+    nDDOIO::readData(r, mHealType);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmHeal::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mHealType);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmHeal::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmHeal::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mHealType = mHealType;
+    return true;
+}
+
+void cSetInfoOmHeal::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmHeal::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmHeal* pSic = static_cast<cSetInfoOmHeal*>(p);
+            mHealType = pSic->mHealType;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmLadder::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmLadder;
+}
+
+void* cSetInfoOmLadder::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmLadder::cSetInfoOmLadder() {
+    mHeight = 5;
+}
+
+cSetInfoOmLadder::~cSetInfoOmLadder() {
+}
+
+void cSetInfoOmLadder::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mHeight", &mHeight, 0u, 0u);
+}
+
+void cSetInfoOmLadder::createToolProperty(MtPropertyList& s) {
+}
+
+MtUI* cSetInfoOmLadder::createUI(MtProperty& prop) {
+    return this->cSetInfoCoord::createUI(prop);
+}
+
+bool cSetInfoOmLadder::load(MtDataReader& r) {
+    nDDOIO::readData(r, mHeight);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmLadder::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mHeight);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmLadder::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmLadder::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mHeight = mHeight;
+    return true;
+}
+
+void cSetInfoOmLadder::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmLadder::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmLadder* pSic = static_cast<cSetInfoOmLadder*>(p);
+            mHeight = pSic->mHeight;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmDoor::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmDoor;
+}
+
+void* cSetInfoOmDoor::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmDoor::cSetInfoOmDoor() {
+    mbPRT = false;
+    mPRTPos = MtVector3::Zero;
+    mPRTScale = 1.0f;
+    mTextType = 0;
+    mTextQuestNo = 0;
+    mTextNo = 0;
+    mQuestID = 0;
+}
+
+cSetInfoOmDoor::~cSetInfoOmDoor() {
+}
+
+void cSetInfoOmDoor::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mbPRT", &mbPRT, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPRTPos", &mPRTPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPRTScale", &mPRTScale, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTextType", &mTextType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTextQuestNo", &mTextQuestNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTextNo", &mTextNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestID", &mQuestID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestFlag", &mQuestFlag, 0u, 0u);
+}
+
+void cSetInfoOmDoor::createToolProperty(MtPropertyList& s) {
+}
+
+MtUI* cSetInfoOmDoor::createUI(MtProperty& prop) {
+    return this->cSetInfoCoord::createUI(prop);
+}
+
+bool cSetInfoOmDoor::load(MtDataReader& r) {
+    nDDOIO::readData(r, mbPRT);
+    mPRTPos = r.readV3();
+    nDDOIO::readData(r, mPRTScale);
+    nDDOIO::readData(r, mTextType);
+    nDDOIO::readData(r, mTextQuestNo);
+    nDDOIO::readData(r, mTextNo);
+    nDDOIO::readData(r, mQuestID);
+    nDDOIO::readData(r, mQuestFlag);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmDoor::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mbPRT);
+    nDDOIO::writeData(w, mPRTPos);
+    nDDOIO::writeData(w, mPRTScale);
+    nDDOIO::writeData(w, mTextType);
+    nDDOIO::writeData(w, mTextQuestNo);
+    nDDOIO::writeData(w, mTextNo);
+    nDDOIO::writeData(w, mQuestID);
+    nDDOIO::writeData(w, mQuestFlag);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmDoor::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmDoor::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mbPRT = mbPRT;
+    param.mPRTPos = mPRTPos;
+    param.mPRTScale = mPRTScale;
+    param.mTextType = mTextType;
+    param.mTextQuestNo = mTextQuestNo;
+    param.mTextNo = mTextNo;
+    param.mQuestID = mQuestID;
+    param.mQuestFlag = mQuestFlag;
+    return true;
+}
+
+void cSetInfoOmDoor::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmDoor::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmDoor* pSic = static_cast<cSetInfoOmDoor*>(p);
+            mbPRT = pSic->mbPRT;
+            mPRTPos.x = pSic->mPRTPos.x;
+            mPRTPos.y = pSic->mPRTPos.y;
+            mPRTPos.z = pSic->mPRTPos.z;
+            mPRTPos.pad_ = 0.0f;
+            mPRTScale = pSic->mPRTScale;
+            mTextType = pSic->mTextType;
+            mTextQuestNo = pSic->mTextQuestNo;
+            mTextNo = pSic->mTextNo;
+            mQuestID = pSic->mQuestID;
+            mQuestFlag = pSic->mQuestFlag;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmOldDoor::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmOldDoor;
+}
+
+cSetInfoOmOldDoor::~cSetInfoOmOldDoor() {
+}
+
+void cSetInfoOmOldDoor::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsQuest", &mIsQuest, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mKind[0]", &mKind[0], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroup[0]", &mGroup[0], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mID[0]", &mID[0], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mKind[1]", &mKind[1], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroup[1]", &mGroup[1], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mID[1]", &mID[1], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mKind[2]", &mKind[2], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroup[2]", &mGroup[2], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mID[2]", &mID[2], 0u, 0u);
+}
+
+void cSetInfoOmOldDoor::createToolProperty(MtPropertyList& s) {
+}
+
+MtUI* cSetInfoOmOldDoor::createUI(MtProperty& prop) {
+    return this->cSetInfoCoord::createUI(prop);
+}
+
+bool cSetInfoOmOldDoor::load(MtDataReader& r) {
+    nDDOIO::readData(r, mIsQuest);
+    nDDOIO::readData(r, mQuestId);
+    nDDOIO::readData(r, mKind[0]);
+    nDDOIO::readData(r, mGroup[0]);
+    nDDOIO::readData(r, mID[0]);
+    nDDOIO::readData(r, mKind[1]);
+    nDDOIO::readData(r, mGroup[1]);
+    nDDOIO::readData(r, mID[1]);
+    nDDOIO::readData(r, mKind[2]);
+    nDDOIO::readData(r, mGroup[2]);
+    nDDOIO::readData(r, mID[2]);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmOldDoor::save(MtDataWriter& w) {
+    bool t0 = mIsQuest;
+    if (w.mSeekPt >= w.mBufsiz) {
+        w.flush();
+    }
+    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
+    w.mSeekPt = w.mSeekPt + 1u;
+    w.writeU32(mQuestId);
+    w.writeU16(mKind[0]);
+    w.writeU16(mGroup[0]);
+    w.writeU16(mID[0]);
+    w.writeU16(mKind[1]);
+    w.writeU16(mGroup[1]);
+    w.writeU16(mID[1]);
+    w.writeU16(mKind[2]);
+    w.writeU16(mGroup[2]);
+    w.writeU16(mID[2]);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmOldDoor::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmOldDoor::applyParam(cOmControl::InputLot& param) const {
+    cSetInfoOm::applyParam(param);
+    for (u32 i = 0; i < 3; i++) {
+        u32 group_id = mGroup[i];
+        if (param.mpGroupParam != nullptr && param.mpGroupParam->isParts()) {
+            group_id = param.mLayoutId.mLayoutID / 10240 * 10 + group_id % 10;
+        }
+        u32 inner_id = (mID[i] >> 5) & 31;
+        u32 uniqueId;
+        if (mIsQuest) {
+            uniqueId = nLayout::createUniqueIDQuestSet(mQuestId, sGame::getInstance()->getStageNo(), static_cast<u16>(group_id), mID[i]);
+            if (mQuestId == 0) {
+                uniqueId = 0;
+            }
+        } else {
+            uniqueId = nLayout::createUniqueID(static_cast<nLayout::U_KIND>(mKind[i]), static_cast<u16>(group_id), mID[i], inner_id, sGame::getInstance()->getStageNo());
+            if (mKind[i] == nLayout::U_NONE) {
+                uniqueId = 0;
+            }
+        }
+        param.mUID[i] = uniqueId;
+    }
+    return true;
+}
+
+void cSetInfoOmOldDoor::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmOldDoor::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmOldDoor* pSic = static_cast<cSetInfoOmOldDoor*>(p);
+            mIsQuest = pSic->mIsQuest;
+            mQuestId = pSic->mQuestId;
+            mKind[0] = pSic->mKind[0];
+            mGroup[0] = pSic->mGroup[0];
+            mID[0] = pSic->mID[0];
+            mKind[1] = pSic->mKind[1];
+            mGroup[1] = pSic->mGroup[1];
+            mID[1] = pSic->mID[1];
+            mKind[2] = pSic->mKind[2];
+            mGroup[2] = pSic->mGroup[2];
+            mID[2] = pSic->mID[2];
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmWarp::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmWarp;
+}
+
+void* cSetInfoOmWarp::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmWarp::cSetInfoOmWarp() {
+    for (u32 i = 0; i < 3; i++) {
+        mStageNo[i] = 0;
+        mStartPosNo[i] = 0;
+        mQuestNo[i] = 0;
+        mFlagNo[i] = 0;
+        mSpotId[i] = 0;
+    }
+    mTextType = 0;
+    mTextQuestNo = 0;
+    mTextNo = 0;
+}
+
+cSetInfoOmWarp::~cSetInfoOmWarp() {
+}
+
+void cSetInfoOmWarp::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mStageNo", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getStageNo), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setStageNo), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mStartPosNo", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getStartPosNo), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setStartPosNo), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mQuestNo", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getQuestNo), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setQuestNo), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mFlagNo", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getFlagNo), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setFlagNo), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mSpotId", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getSpotId), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setSpotId), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
+    s << MtProperty(static_cast<MtObject*>(this), "mTextType", &mTextType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTextQuestNo", &mTextQuestNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTextNo", &mTextNo, 0u, 0u);
+}
+
+static auto ddon_emit_0x01a60e30 __attribute__((used)) = &cSetInfoOmWarp::getStageNo;
+
+static auto ddon_emit_0x01a60e40 __attribute__((used)) = &cSetInfoOmWarp::setStageNo;
+
+static auto ddon_emit_0x01a60e50 __attribute__((used)) = &cSetInfoOmWarp::getDataNum;
+
+void cSetInfoOmWarp::setDataNum(u32) {
+}
+
+static auto ddon_emit_0x01a60e70 __attribute__((used)) = &cSetInfoOmWarp::getStartPosNo;
+
+static auto ddon_emit_0x01a60e80 __attribute__((used)) = &cSetInfoOmWarp::setStartPosNo;
+
+static auto ddon_emit_0x01a60e90 __attribute__((used)) = &cSetInfoOmWarp::getQuestNo;
+
+static auto ddon_emit_0x01a60ea0 __attribute__((used)) = &cSetInfoOmWarp::setQuestNo;
+
+static auto ddon_emit_0x01a60eb0 __attribute__((used)) = &cSetInfoOmWarp::getFlagNo;
+
+static auto ddon_emit_0x01a60ec0 __attribute__((used)) = &cSetInfoOmWarp::setFlagNo;
+
+static auto ddon_emit_0x01a60ed0 __attribute__((used)) = &cSetInfoOmWarp::getSpotId;
+
+static auto ddon_emit_0x01a60ee0 __attribute__((used)) = &cSetInfoOmWarp::setSpotId;
+
+void cSetInfoOmWarp::createToolProperty(MtPropertyList& s) {
+}
+
+MtUI* cSetInfoOmWarp::createUI(MtProperty& prop) {
+    return this->cSetInfoCoord::createUI(prop);
+}
+
+bool cSetInfoOmWarp::load(MtDataReader& r) {
+    unsigned int* held0 = &mStageNo[0];
+    u32 t0 = r.readU32();
+    unsigned int* held1 = &mStartPosNo[0];
+    r.read(static_cast<void*>(held0), t0 * 4u);
+    u32 t1 = r.readU32();
+    unsigned int* held2 = &mQuestNo[0];
+    r.read(static_cast<void*>(held1), t1 * 4u);
+    u32 t2 = r.readU32();
+    unsigned int* held3 = &mFlagNo[0];
+    r.read(static_cast<void*>(held2), t2 * 4u);
+    u32 t3 = r.readU32();
+    unsigned int* held4 = &mSpotId[0];
+    r.read(static_cast<void*>(held3), t3 * 4u);
+    u32 t4 = r.readU32();
+    r.read(static_cast<void*>(held4), t4 * 4u);
+    nDDOIO::readData(r, mTextType);
+    nDDOIO::readData(r, mTextQuestNo);
+    nDDOIO::readData(r, mTextNo);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmWarp::save(MtDataWriter& w) {
+    unsigned int* held0 = &mStageNo[0];
+    w.writeU32(3u);
+    unsigned int* held1 = &mStartPosNo[0];
+    w.write(static_cast<const void*>(held0), 12u);
+    w.writeU32(3u);
+    unsigned int* held2 = &mQuestNo[0];
+    w.write(static_cast<const void*>(held1), 12u);
+    w.writeU32(3u);
+    unsigned int* held3 = &mFlagNo[0];
+    w.write(static_cast<const void*>(held2), 12u);
+    w.writeU32(3u);
+    unsigned int* held4 = &mSpotId[0];
+    w.write(static_cast<const void*>(held3), 12u);
+    w.writeU32(3u);
+    w.write(static_cast<const void*>(held4), 12u);
+    nDDOIO::writeData(w, mTextType);
+    nDDOIO::writeData(w, mTextQuestNo);
+    nDDOIO::writeData(w, mTextNo);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmWarp::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmWarp::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mStageNo[0] = mStageNo[0];
+    param.mStartPosNo[0] = mStartPosNo[0];
+    param.mQuestNo[0] = mQuestNo[0];
+    param.mQuestFlagNo[0] = mFlagNo[0];
+    param.mSpotId[0] = mSpotId[0];
+    param.mStageNo[1] = mStageNo[1];
+    param.mStartPosNo[1] = mStartPosNo[1];
+    param.mQuestNo[1] = mQuestNo[1];
+    param.mQuestFlagNo[1] = mFlagNo[1];
+    param.mSpotId[1] = mSpotId[1];
+    param.mStageNo[2] = mStageNo[2];
+    param.mStartPosNo[2] = mStartPosNo[2];
+    param.mQuestNo[2] = mQuestNo[2];
+    param.mQuestFlagNo[2] = mFlagNo[2];
+    param.mSpotId[2] = mSpotId[2];
+    param.mTextType = mTextType;
+    param.mTextQuestNo = mTextQuestNo;
+    param.mTextNo = mTextNo;
+    return true;
+}
+
+void cSetInfoOmWarp::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmWarp::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmWarp* pSic = static_cast<cSetInfoOmWarp*>(p);
+            mStageNo[0] = pSic->mStageNo[0];
+            mStartPosNo[0] = pSic->mStartPosNo[0];
+            mQuestNo[0] = pSic->mQuestNo[0];
+            mFlagNo[0] = pSic->mFlagNo[0];
+            mSpotId[0] = pSic->mSpotId[0];
+            mStageNo[1] = pSic->mStageNo[1];
+            mStartPosNo[1] = pSic->mStartPosNo[1];
+            mQuestNo[1] = pSic->mQuestNo[1];
+            mFlagNo[1] = pSic->mFlagNo[1];
+            mSpotId[1] = pSic->mSpotId[1];
+            mStageNo[2] = pSic->mStageNo[2];
+            mStartPosNo[2] = pSic->mStartPosNo[2];
+            mQuestNo[2] = pSic->mQuestNo[2];
+            mFlagNo[2] = pSic->mFlagNo[2];
+            mSpotId[2] = pSic->mSpotId[2];
+            mTextType = pSic->mTextType;
+            mTextQuestNo = pSic->mTextQuestNo;
+            mTextNo = pSic->mTextNo;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmBoard::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmBoard;
 }
 
 void* cSetInfoOmBoard::operator new(size_t sz, void* p_addr) {
@@ -690,12 +1359,703 @@ void cSetInfoOmBoard::copy(cSetInfo* p) {
     }
 }
 
-MtObject* cSetInfoOmBoard::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmBoard;
+MtObject* cSetInfoOmTreasureBox::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmTreasureBox;
 }
 
-const MtDTI& cSetInfoOmBowlOfLife::getDTI() const {
-    return cSetInfoOmBowlOfLife::DTI;
+void* cSetInfoOmTreasureBox::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmTreasureBox::cSetInfoOmTreasureBox() {
+}
+
+cSetInfoOmTreasureBox::~cSetInfoOmTreasureBox() {
+}
+
+void cSetInfoOmTreasureBox::createProperty(MtPropertyList& s) {
+    this->cSetInfoOmGather::createProperty(s);
+}
+
+void cSetInfoOmTreasureBox::createToolProperty(MtPropertyList& s) {
+}
+
+bool cSetInfoOmTreasureBox::load(MtDataReader& r) {
+    u32 t0 = r.readU32();
+    mItemListID = t0;
+    u32 t2 = r.readU32();
+    mGatheringType = t2;
+    u32 t4 = r.mSeekPt;
+    u32 t5 = r.mBufsiz;
+    if (t4 >= t5) {
+        if (r.refill()) {
+            u32 t7 = r.mSeekPt;
+            u8* t8 = r.mBuffer;
+            u8 t9 = t8[r.mSeekPt];
+            r.mSeekPt = t7 + 1u;
+            mIsGatherEnemy = t9 != 0;
+            return this->cSetInfoOm::load(r);
+        } else {
+            mIsGatherEnemy = false;
+            return this->cSetInfoOm::load(r);
+        }
+    } else {
+        u8* t8 = r.mBuffer;
+        u8 t9 = t8[r.mSeekPt];
+        r.mSeekPt = t4 + 1u;
+        mIsGatherEnemy = t9 != 0;
+        return this->cSetInfoOm::load(r);
+    }
+}
+
+bool cSetInfoOmTreasureBox::save(MtDataWriter& w) {
+    w.writeU32(mItemListID);
+    w.writeU32(mGatheringType);
+    bool t0 = mIsGatherEnemy;
+    if (w.mSeekPt >= w.mBufsiz) {
+        w.flush();
+    }
+    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
+    w.mSeekPt = w.mSeekPt + 1u;
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmTreasureBox::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOmGather::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmTreasureBox::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mGatheringType = mGatheringType;
+    param.mIsGatherEnemy = mIsGatherEnemy;
+    return true;
+}
+
+void cSetInfoOmTreasureBox::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmGather::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            mItemListID = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 112);
+            mGatheringType = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 116);
+            mIsGatherEnemy = *reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(p) + 120));
+            mEnemyGroupNo = static_cast<s16>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(p) + 122));
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmElfSW::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmElfSW;
+}
+
+void* cSetInfoOmElfSW::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmElfSW::cSetInfoOmElfSW() {
+    mPLCount = 1;
+}
+
+cSetInfoOmElfSW::~cSetInfoOmElfSW() {
+}
+
+void cSetInfoOmElfSW::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mPLCount", &mPLCount, 0u, 0u);
+}
+
+void cSetInfoOmElfSW::createToolProperty(MtPropertyList& s) {
+}
+
+bool cSetInfoOmElfSW::load(MtDataReader& r) {
+    nDDOIO::readData(r, mPLCount);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmElfSW::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mPLCount);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmElfSW::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmElfSW::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mPLCount = mPLCount;
+    return true;
+}
+
+void cSetInfoOmElfSW::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmElfSW::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmElfSW* pSic = static_cast<cSetInfoOmElfSW*>(p);
+            mPLCount = pSic->mPLCount;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmFall::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmFall;
+}
+
+void* cSetInfoOmFall::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmFall::cSetInfoOmFall() {
+    mFallHeight = 800.0f;
+}
+
+cSetInfoOmFall::~cSetInfoOmFall() {
+}
+
+void cSetInfoOmFall::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mFallHeight", &mFallHeight, 0u, 0u);
+}
+
+void cSetInfoOmFall::createToolProperty(MtPropertyList& s) {
+}
+
+bool cSetInfoOmFall::load(MtDataReader& r) {
+    nDDOIO::readData(r, mFallHeight);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmFall::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mFallHeight);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmFall::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmFall::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mFallHeight = mFallHeight;
+    return true;
+}
+
+void cSetInfoOmFall::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmFall::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmFall* pSic = static_cast<cSetInfoOmFall*>(p);
+            mFallHeight = pSic->mFallHeight;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmRange::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmRange;
+}
+
+void* cSetInfoOmRange::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmRange::cSetInfoOmRange() {
+    mRange = 400.0f;
+    mGrp = 0;
+    mIsAll = true;
+    mIsOneTime = true;
+}
+
+cSetInfoOmRange::~cSetInfoOmRange() {
+}
+
+void cSetInfoOmRange::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mRange", &mRange, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGrp", &mGrp, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsAll", &mIsAll, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsOneTime", &mIsOneTime, 0u, 0u);
+}
+
+void cSetInfoOmRange::createToolProperty(MtPropertyList& s) {
+}
+
+bool cSetInfoOmRange::load(MtDataReader& r) {
+    nDDOIO::readData(r, mRange);
+    nDDOIO::readData(r, mGrp);
+    nDDOIO::readData(r, mIsAll);
+    nDDOIO::readData(r, mIsOneTime);
+    return cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmRange::save(MtDataWriter& w) {
+    w.writeF32(mRange);
+    w.writeU32(mGrp);
+    bool t0 = mIsAll;
+    if (w.mSeekPt >= w.mBufsiz) {
+        w.flush();
+        w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
+        u32 t1 = w.mSeekPt;
+        w.mSeekPt = t1 + 1u;
+        bool t2 = mIsOneTime;
+        if (w.mSeekPt >= w.mBufsiz) {
+            w.flush();
+            w.mBuffer[w.mSeekPt] = static_cast<u8>(t2);
+        } else {
+            w.mBuffer[t1 + 1u] = static_cast<u8>(t2);
+        }
+        w.mSeekPt = w.mSeekPt + 1u;
+        return this->cSetInfoOm::save(w);
+    } else {
+        w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
+        u32 t1 = w.mSeekPt;
+        w.mSeekPt = t1 + 1u;
+        bool t2 = mIsOneTime;
+        if (w.mSeekPt >= w.mBufsiz) {
+            w.flush();
+            w.mBuffer[w.mSeekPt] = static_cast<u8>(t2);
+        } else {
+            w.mBuffer[t1 + 1u] = static_cast<u8>(t2);
+        }
+        w.mSeekPt = w.mSeekPt + 1u;
+        return this->cSetInfoOm::save(w);
+    }
+}
+
+bool cSetInfoOmRange::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmRange::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mRange = mRange;
+    param.mGrp = mGrp;
+    param.mIsAll = mIsAll;
+    param.mIsOneTime = mIsOneTime;
+    return true;
+}
+
+void cSetInfoOmRange::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmRange::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmRange* pSic = static_cast<cSetInfoOmRange*>(p);
+            mRange = pSic->mRange;
+            mGrp = pSic->mGrp;
+            mIsAll = pSic->mIsAll;
+            mIsOneTime = pSic->mIsOneTime;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmText::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmText;
+}
+
+void* cSetInfoOmText::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmText::cSetInfoOmText() {
+    mTextNo = 0;
+    mTextQuestNo = 0;
+    mTextType = 0;
+}
+
+cSetInfoOmText::~cSetInfoOmText() {
+}
+
+void cSetInfoOmText::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mTextNo", &mTextNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTextQuestNo", &mTextQuestNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTextType", &mTextType, 0u, 0u);
+}
+
+void cSetInfoOmText::createToolProperty(MtPropertyList& s) {
+}
+
+MtUI* cSetInfoOmText::createUI(MtProperty& prop) {
+    return this->cSetInfoCoord::createUI(prop);
+}
+
+bool cSetInfoOmText::load(MtDataReader& r) {
+    nDDOIO::readData(r, mTextNo);
+    nDDOIO::readData(r, mTextQuestNo);
+    nDDOIO::readData(r, mTextType);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmText::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mTextNo);
+    nDDOIO::writeData(w, mTextQuestNo);
+    nDDOIO::writeData(w, mTextType);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmText::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmText::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mTextNo = mTextNo;
+    param.mTextQuestNo = mTextQuestNo;
+    param.mTextType = mTextType;
+    return true;
+}
+
+void cSetInfoOmText::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmText::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmText* pSic = static_cast<cSetInfoOmText*>(p);
+            mTextNo = pSic->mTextNo;
+            mTextQuestNo = pSic->mTextQuestNo;
+            mTextType = pSic->mTextType;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmWall::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmWall;
+}
+
+void* cSetInfoOmWall::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmWall::cSetInfoOmWall() {
+    mWallType = 0;
+    MtVector3 extent;
+    extent.x = 50.0f;
+    extent.y = 50.0f;
+    extent.z = 50.0f;
+    mNavOBB.extent = extent;
+    typedef float t0 __attribute__((vector_size(16), aligned(1)));
+    *reinterpret_cast<t0*>(&mNavOBB.coord.m[0]) = *reinterpret_cast<const t0*>(&MtMatrix::Identity.m[0]);
+    *reinterpret_cast<t0*>(&mNavOBB.coord.m[1]) = *reinterpret_cast<const t0*>(&MtMatrix::Identity.m[1]);
+    *reinterpret_cast<t0*>(&mNavOBB.coord.m[2]) = *reinterpret_cast<const t0*>(&MtMatrix::Identity.m[2]);
+    *reinterpret_cast<t0*>(&mNavOBB.coord.m[3]) = *reinterpret_cast<const t0*>(&MtMatrix::Identity.m[3]);
+}
+
+cSetInfoOmWall::~cSetInfoOmWall() {
+}
+
+void cSetInfoOmWall::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mWallType", &mWallType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mNavOBB", &mNavOBB, 0u, 0u);
+}
+
+void cSetInfoOmWall::createToolProperty(MtPropertyList& s) {
+}
+
+bool cSetInfoOmWall::load(MtDataReader& r) {
+    nDDOIO::readData(r, mWallType);
+    typedef float t0 __attribute__((vector_size(16), aligned(1)));
+    MtFloat4 t1 = r.readV4();
+    *reinterpret_cast<t0*>(&mNavOBB.coord.m[0]) = *reinterpret_cast<t0*>(&t1);
+    MtFloat4 t2 = r.readV4();
+    *reinterpret_cast<t0*>(&mNavOBB.coord.m[1]) = *reinterpret_cast<t0*>(&t2);
+    MtFloat4 t3 = r.readV4();
+    *reinterpret_cast<t0*>(&mNavOBB.coord.m[2]) = *reinterpret_cast<t0*>(&t3);
+    MtFloat4 t4 = r.readV4();
+    *reinterpret_cast<t0*>(&mNavOBB.coord.m[3]) = *reinterpret_cast<t0*>(&t4);
+    mNavOBB.extent = r.readV3();
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmWall::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mWallType);
+    nDDOIO::writeData(w, mNavOBB.coord);
+    nDDOIO::writeData(w, mNavOBB.extent);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmWall::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmWall::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mWallType = mWallType;
+    param.mNavOBB.extent.x = mNavOBB.extent.x;
+    param.mNavOBB.extent.y = mNavOBB.extent.y;
+    param.mNavOBB.extent.z = mNavOBB.extent.z;
+    param.mNavOBB.extent.pad_ = 0.0f;
+    param.mNavOBB.coord.m[0].x = mNavOBB.coord.m[0].x;
+    param.mNavOBB.coord.m[0].y = mNavOBB.coord.m[0].y;
+    param.mNavOBB.coord.m[0].z = mNavOBB.coord.m[0].z;
+    param.mNavOBB.coord.m[0].w = mNavOBB.coord.m[0].w;
+    param.mNavOBB.coord.m[1] = mNavOBB.coord.m[1];
+    param.mNavOBB.coord.m[2] = mNavOBB.coord.m[2];
+    param.mNavOBB.coord.m[3] = mNavOBB.coord.m[3];
+    return true;
+}
+
+void cSetInfoOmWall::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmWall::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmWall* pSic = static_cast<cSetInfoOmWall*>(p);
+            mWallType = pSic->mWallType;
+            mNavOBB.extent.x = pSic->mNavOBB.extent.x;
+            mNavOBB.extent.y = pSic->mNavOBB.extent.y;
+            mNavOBB.extent.z = pSic->mNavOBB.extent.z;
+            mNavOBB.extent.pad_ = 0.0f;
+            mNavOBB.coord.m[0].x = pSic->mNavOBB.coord.m[0].x;
+            mNavOBB.coord.m[0].y = pSic->mNavOBB.coord.m[0].y;
+            mNavOBB.coord.m[0].z = pSic->mNavOBB.coord.m[0].z;
+            mNavOBB.coord.m[0].w = pSic->mNavOBB.coord.m[0].w;
+            mNavOBB.coord.m[1] = pSic->mNavOBB.coord.m[1];
+            mNavOBB.coord.m[2] = pSic->mNavOBB.coord.m[2];
+            mNavOBB.coord.m[3] = pSic->mNavOBB.coord.m[3];
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmLever::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmLever;
+}
+
+void* cSetInfoOmLever::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmLever::cSetInfoOmLever() {
+    mbReqLever = false;
+    mCamEvNo = -1;
+}
+
+cSetInfoOmLever::~cSetInfoOmLever() {
+}
+
+void cSetInfoOmLever::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mbReqLever", &mbReqLever, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCamEvNo", &mCamEvNo, 0u, 0u);
+}
+
+void cSetInfoOmLever::createToolProperty(MtPropertyList& s) {
+}
+
+bool cSetInfoOmLever::load(MtDataReader& r) {
+    nDDOIO::readData(r, mbReqLever);
+    nDDOIO::readData(r, mCamEvNo);
+    nDDOIO::readData(r, mFSMCamEv);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmLever::save(MtDataWriter& w) {
+    bool t0 = mbReqLever;
+    if (w.mSeekPt >= w.mBufsiz) {
+        w.flush();
+    }
+    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
+    w.mSeekPt = w.mSeekPt + 1u;
+    w.writeS32(mCamEvNo);
+    w.writeU64(mFSMCamEv.mId);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmLever::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmLever::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mbReqLever = mbReqLever;
+    param.mLeverCamEvNo = mCamEvNo;
+    param.mFSMCamEv.mId = mFSMCamEv.mId;
+    return true;
+}
+
+void cSetInfoOmLever::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmLever::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmLever* pSic = static_cast<cSetInfoOmLever*>(p);
+            mbReqLever = pSic->mbReqLever;
+            mCamEvNo = pSic->mCamEvNo;
+            mFSMCamEv.mId = pSic->mFSMCamEv.mId;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmHakuryuu::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmHakuryuu;
+}
+
+void* cSetInfoOmHakuryuu::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+cSetInfoOmHakuryuu::cSetInfoOmHakuryuu() {
+    mStoneLevel = 0;
+}
+
+cSetInfoOmHakuryuu::~cSetInfoOmHakuryuu() {
+}
+
+void cSetInfoOmHakuryuu::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mStoneLevel", &mStoneLevel, 0u, 0u);
+}
+
+void cSetInfoOmHakuryuu::createToolProperty(MtPropertyList& s) {
+}
+
+bool cSetInfoOmHakuryuu::load(MtDataReader& r) {
+    nDDOIO::readData(r, mStoneLevel);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmHakuryuu::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mStoneLevel);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmHakuryuu::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmHakuryuu::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mStoneLevel = mStoneLevel;
+    return true;
+}
+
+void cSetInfoOmHakuryuu::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmHakuryuu::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmHakuryuu* pSic = static_cast<cSetInfoOmHakuryuu*>(p);
+            mStoneLevel = pSic->mStoneLevel;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmBowlOfLife::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmBowlOfLife;
 }
 
 void* cSetInfoOmBowlOfLife::operator new(size_t sz, void* p_addr) {
@@ -1217,80 +2577,16 @@ void cSetInfoOmBowlOfLife::copy(cSetInfo* p) {
     }
 }
 
-MtObject* cSetInfoOmBowlOfLife::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmBowlOfLife;
-}
-
-const MtDTI& cSetInfoOmBreakTarget::getDTI() const {
-    return cSetInfoOmBreakTarget::DTI;
-}
-
-cSetInfoOmBreakTarget::~cSetInfoOmBreakTarget() {
-}
-
-void cSetInfoOmBreakTarget::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mBreakHitNum", &mBreakHitNum, 0u, 0u);
-}
-
-void cSetInfoOmBreakTarget::createToolProperty(MtPropertyList& s) {
-}
-
-bool cSetInfoOmBreakTarget::load(MtDataReader& r) {
-    nDDOIO::readData(r, mBreakHitNum);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmBreakTarget::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mBreakHitNum);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmBreakTarget::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmBreakTarget::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mBreakHitNum = mBreakHitNum;
-    return true;
-}
-
-void cSetInfoOmBreakTarget::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmBreakTarget::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmBreakTarget* pSic = static_cast<cSetInfoOmBreakTarget*>(p);
-            mBreakHitNum = pSic->mBreakHitNum;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmBreakTarget::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmBreakTarget;
-}
-
-const MtDTI& cSetInfoOmCtrl::getDTI() const {
-    return cSetInfoOmCtrl::DTI;
+MtObject* cSetInfoOmCtrl::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmCtrl;
 }
 
 void* cSetInfoOmCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+MtObject* cSetInfoOmCtrl::cLinkParam::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmCtrl::cLinkParam;
 }
 
 cSetInfoOmCtrl::cSetInfoOmCtrl() {
@@ -1299,6 +2595,9 @@ cSetInfoOmCtrl::cSetInfoOmCtrl() {
     mQuestId = 0;
     mAddGroupNo = -1;
     mAddSubGroupNo = -1;
+}
+
+cSetInfoOmCtrl::~cSetInfoOmCtrl() {
 }
 
 void cSetInfoOmCtrl::createProperty(MtPropertyList& s) {
@@ -1448,830 +2747,45 @@ void cSetInfoOmCtrl::copy(cSetInfo* p) {
     }
 }
 
-MtObject* cSetInfoOmCtrl::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmCtrl;
+MtObject* cSetInfoOmBadStatus::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmBadStatus;
 }
 
-const MtDTI& cSetInfoOmCtrl::cLinkParam::getDTI() const {
-    return cSetInfoOmCtrl::cLinkParam::DTI;
+cSetInfoOmBadStatus::~cSetInfoOmBadStatus() {
 }
 
-void cSetInfoOmCtrl::cLinkParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mKind", &mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroup", &mGroup, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mID", &mID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTransition", &mTransition, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mState", &mState, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCamEvNo", &mCamEvNo, 0u, 0u);
-}
-
-MtObject* cSetInfoOmCtrl::cLinkParam::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmCtrl::cLinkParam;
-}
-
-const MtDTI& cSetInfoOmDoor::getDTI() const {
-    return cSetInfoOmDoor::DTI;
-}
-
-void* cSetInfoOmDoor::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmDoor::cSetInfoOmDoor() {
-    mbPRT = false;
-    mPRTPos = MtVector3::Zero;
-    mPRTScale = 1.0f;
-    mTextType = 0;
-    mTextQuestNo = 0;
-    mTextNo = 0;
-    mQuestID = 0;
-}
-
-cSetInfoOmDoor::~cSetInfoOmDoor() {
-}
-
-void cSetInfoOmDoor::createProperty(MtPropertyList& s) {
+void cSetInfoOmBadStatus::createProperty(MtPropertyList& s) {
     this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mbPRT", &mbPRT, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPRTPos", &mPRTPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPRTScale", &mPRTScale, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTextType", &mTextType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTextQuestNo", &mTextQuestNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTextNo", &mTextNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestID", &mQuestID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestFlag", &mQuestFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBadRadius", &mBadRadius, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBadHeight", &mBadHeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBadPos", &mBadPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBreakHitNum", &mBreakHitNum, 0u, 0u);
 }
 
-void cSetInfoOmDoor::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmBadStatus::createToolProperty(MtPropertyList& s) {
 }
 
-MtUI* cSetInfoOmDoor::createUI(MtProperty& prop) {
-    return this->cSetInfoCoord::createUI(prop);
-}
-
-bool cSetInfoOmDoor::load(MtDataReader& r) {
-    nDDOIO::readData(r, mbPRT);
-    mPRTPos = r.readV3();
-    nDDOIO::readData(r, mPRTScale);
-    nDDOIO::readData(r, mTextType);
-    nDDOIO::readData(r, mTextQuestNo);
-    nDDOIO::readData(r, mTextNo);
-    nDDOIO::readData(r, mQuestID);
-    nDDOIO::readData(r, mQuestFlag);
+bool cSetInfoOmBadStatus::load(MtDataReader& r) {
+    mBadRadius = r.readF32();
+    mBadHeight = r.readF32();
+    mBadPos = r.readV3();
+    nDDOIO::readData(r, mBreakHitNum);
     return this->cSetInfoOm::load(r);
 }
 
-bool cSetInfoOmDoor::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mbPRT);
-    nDDOIO::writeData(w, mPRTPos);
-    nDDOIO::writeData(w, mPRTScale);
-    nDDOIO::writeData(w, mTextType);
-    nDDOIO::writeData(w, mTextQuestNo);
-    nDDOIO::writeData(w, mTextNo);
-    nDDOIO::writeData(w, mQuestID);
-    nDDOIO::writeData(w, mQuestFlag);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmDoor::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmDoor::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mbPRT = mbPRT;
-    param.mPRTPos = mPRTPos;
-    param.mPRTScale = mPRTScale;
-    param.mTextType = mTextType;
-    param.mTextQuestNo = mTextQuestNo;
-    param.mTextNo = mTextNo;
-    param.mQuestID = mQuestID;
-    param.mQuestFlag = mQuestFlag;
-    return true;
-}
-
-void cSetInfoOmDoor::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmDoor::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmDoor* pSic = static_cast<cSetInfoOmDoor*>(p);
-            mbPRT = pSic->mbPRT;
-            mPRTPos.x = pSic->mPRTPos.x;
-            mPRTPos.y = pSic->mPRTPos.y;
-            mPRTPos.z = pSic->mPRTPos.z;
-            mPRTPos.pad_ = 0.0f;
-            mPRTScale = pSic->mPRTScale;
-            mTextType = pSic->mTextType;
-            mTextQuestNo = pSic->mTextQuestNo;
-            mTextNo = pSic->mTextNo;
-            mQuestID = pSic->mQuestID;
-            mQuestFlag = pSic->mQuestFlag;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmDoor::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmDoor;
-}
-
-const MtDTI& cSetInfoOmElfSW::getDTI() const {
-    return cSetInfoOmElfSW::DTI;
-}
-
-void* cSetInfoOmElfSW::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmElfSW::cSetInfoOmElfSW() {
-    mPLCount = 1;
-}
-
-cSetInfoOmElfSW::~cSetInfoOmElfSW() {
-}
-
-void cSetInfoOmElfSW::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mPLCount", &mPLCount, 0u, 0u);
-}
-
-void cSetInfoOmElfSW::createToolProperty(MtPropertyList& s) {
-}
-
-bool cSetInfoOmElfSW::load(MtDataReader& r) {
-    nDDOIO::readData(r, mPLCount);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmElfSW::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mPLCount);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmElfSW::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmElfSW::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mPLCount = mPLCount;
-    return true;
-}
-
-void cSetInfoOmElfSW::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmElfSW::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmElfSW* pSic = static_cast<cSetInfoOmElfSW*>(p);
-            mPLCount = pSic->mPLCount;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmElfSW::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmElfSW;
-}
-
-const MtDTI& cSetInfoOmEx::getDTI() const {
-    return cSetInfoOmEx::DTI;
-}
-
-cSetInfoOmEx::~cSetInfoOmEx() {
-}
-
-void cSetInfoOmEx::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestID", &mQuestID, 0u, 0u);
-}
-
-void cSetInfoOmEx::createToolProperty(MtPropertyList& s) {
-}
-
-MtUI* cSetInfoOmEx::createUI(MtProperty& prop) {
-    return this->cSetInfoCoord::createUI(prop);
-}
-
-bool cSetInfoOmEx::load(MtDataReader& r) {
-    nDDOIO::readData(r, mQuestID);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmEx::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mQuestID);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmEx::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmEx::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mQuestID = mQuestID;
-    return true;
-}
-
-void cSetInfoOmEx::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmEx::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmEx* pSic = static_cast<cSetInfoOmEx*>(p);
-            mQuestID = pSic->mQuestID;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmEx::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmEx;
-}
-
-const MtDTI& cSetInfoOmFall::getDTI() const {
-    return cSetInfoOmFall::DTI;
-}
-
-void* cSetInfoOmFall::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmFall::cSetInfoOmFall() {
-    mFallHeight = 800.0f;
-}
-
-cSetInfoOmFall::~cSetInfoOmFall() {
-}
-
-void cSetInfoOmFall::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mFallHeight", &mFallHeight, 0u, 0u);
-}
-
-void cSetInfoOmFall::createToolProperty(MtPropertyList& s) {
-}
-
-bool cSetInfoOmFall::load(MtDataReader& r) {
-    nDDOIO::readData(r, mFallHeight);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmFall::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mFallHeight);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmFall::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmFall::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mFallHeight = mFallHeight;
-    return true;
-}
-
-void cSetInfoOmFall::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmFall::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmFall* pSic = static_cast<cSetInfoOmFall*>(p);
-            mFallHeight = pSic->mFallHeight;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmFall::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmFall;
-}
-
-const MtDTI& cSetInfoOmGather::getDTI() const {
-    return cSetInfoOmGather::DTI;
-}
-
-void* cSetInfoOmGather::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmGather::cSetInfoOmGather() {
-    mItemListID = 0;
-    mGatheringType = 0;
-    mIsGatherEnemy = false;
-    mEnemyGroupNo = -1;
-}
-
-cSetInfoOmGather::~cSetInfoOmGather() {
-}
-
-void cSetInfoOmGather::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mItemListID", &mItemListID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGatheringType", &mGatheringType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsGatherEnemy", &mIsGatherEnemy, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnemyGroupNo", &mEnemyGroupNo, 0u, 0u);
-}
-
-void cSetInfoOmGather::createToolProperty(MtPropertyList& s) {
-}
-
-MtUI* cSetInfoOmGather::createUI(MtProperty& prop) {
-    return this->cSetInfoCoord::createUI(prop);
-}
-
-bool cSetInfoOmGather::load(MtDataReader& r) {
-    u32 t0 = r.readU32();
-    mItemListID = t0;
-    u32 t2 = r.readU32();
-    mGatheringType = t2;
-    u32 t4 = r.mSeekPt;
-    u32 t5 = r.mBufsiz;
-    if (t4 >= t5) {
-        if (r.refill()) {
-            u32 t7 = r.mSeekPt;
-            u8* t8 = r.mBuffer;
-            u8 t9 = t8[r.mSeekPt];
-            r.mSeekPt = t7 + 1u;
-            mIsGatherEnemy = t9 != 0;
-            return this->cSetInfoOm::load(r);
-        } else {
-            mIsGatherEnemy = false;
-            return this->cSetInfoOm::load(r);
-        }
-    } else {
-        u8* t8 = r.mBuffer;
-        u8 t9 = t8[r.mSeekPt];
-        r.mSeekPt = t4 + 1u;
-        mIsGatherEnemy = t9 != 0;
-        return this->cSetInfoOm::load(r);
-    }
-}
-
-bool cSetInfoOmGather::save(MtDataWriter& w) {
-    w.writeU32(mItemListID);
-    w.writeU32(mGatheringType);
-    bool t0 = mIsGatherEnemy;
-    if (w.mSeekPt >= w.mBufsiz) {
-        w.flush();
-    }
-    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
-    w.mSeekPt = w.mSeekPt + 1u;
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmGather::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmGather::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mGatheringType = mGatheringType;
-    param.mIsGatherEnemy = mIsGatherEnemy;
-    return true;
-}
-
-void cSetInfoOmGather::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmGather::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmGather* pSic = static_cast<cSetInfoOmGather*>(p);
-            mItemListID = pSic->mItemListID;
-            mGatheringType = pSic->mGatheringType;
-            mIsGatherEnemy = pSic->mIsGatherEnemy;
-            mEnemyGroupNo = pSic->mEnemyGroupNo;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmGather::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmGather;
-}
-
-const MtDTI& cSetInfoOmHakuryuu::getDTI() const {
-    return cSetInfoOmHakuryuu::DTI;
-}
-
-void* cSetInfoOmHakuryuu::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmHakuryuu::cSetInfoOmHakuryuu() {
-    mStoneLevel = 0;
-}
-
-cSetInfoOmHakuryuu::~cSetInfoOmHakuryuu() {
-}
-
-void cSetInfoOmHakuryuu::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mStoneLevel", &mStoneLevel, 0u, 0u);
-}
-
-void cSetInfoOmHakuryuu::createToolProperty(MtPropertyList& s) {
-}
-
-bool cSetInfoOmHakuryuu::load(MtDataReader& r) {
-    nDDOIO::readData(r, mStoneLevel);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmHakuryuu::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mStoneLevel);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmHakuryuu::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmHakuryuu::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mStoneLevel = mStoneLevel;
-    return true;
-}
-
-void cSetInfoOmHakuryuu::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmHakuryuu::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmHakuryuu* pSic = static_cast<cSetInfoOmHakuryuu*>(p);
-            mStoneLevel = pSic->mStoneLevel;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmHakuryuu::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmHakuryuu;
-}
-
-const MtDTI& cSetInfoOmHeal::getDTI() const {
-    return cSetInfoOmHeal::DTI;
-}
-
-void* cSetInfoOmHeal::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmHeal::cSetInfoOmHeal() {
-    mHealType = 0;
-}
-
-cSetInfoOmHeal::~cSetInfoOmHeal() {
-}
-
-void cSetInfoOmHeal::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mHealType", &mHealType, 0u, 0u);
-}
-
-void cSetInfoOmHeal::createToolProperty(MtPropertyList& s) {
-}
-
-MtUI* cSetInfoOmHeal::createUI(MtProperty& prop) {
-    return this->cSetInfoCoord::createUI(prop);
-}
-
-bool cSetInfoOmHeal::load(MtDataReader& r) {
-    nDDOIO::readData(r, mHealType);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmHeal::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mHealType);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmHeal::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmHeal::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mHealType = mHealType;
-    return true;
-}
-
-void cSetInfoOmHeal::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmHeal::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmHeal* pSic = static_cast<cSetInfoOmHeal*>(p);
-            mHealType = pSic->mHealType;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmHeal::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmHeal;
-}
-
-const MtDTI& cSetInfoOmLadder::getDTI() const {
-    return cSetInfoOmLadder::DTI;
-}
-
-void* cSetInfoOmLadder::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmLadder::cSetInfoOmLadder() {
-    mHeight = 5;
-}
-
-cSetInfoOmLadder::~cSetInfoOmLadder() {
-}
-
-void cSetInfoOmLadder::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mHeight", &mHeight, 0u, 0u);
-}
-
-void cSetInfoOmLadder::createToolProperty(MtPropertyList& s) {
-}
-
-MtUI* cSetInfoOmLadder::createUI(MtProperty& prop) {
-    return this->cSetInfoCoord::createUI(prop);
-}
-
-bool cSetInfoOmLadder::load(MtDataReader& r) {
-    nDDOIO::readData(r, mHeight);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmLadder::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mHeight);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmLadder::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmLadder::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mHeight = mHeight;
-    return true;
-}
-
-void cSetInfoOmLadder::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmLadder::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmLadder* pSic = static_cast<cSetInfoOmLadder*>(p);
-            mHeight = pSic->mHeight;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmLadder::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmLadder;
-}
-
-const MtDTI& cSetInfoOmLever::getDTI() const {
-    return cSetInfoOmLever::DTI;
-}
-
-void* cSetInfoOmLever::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmLever::cSetInfoOmLever() {
-    mbReqLever = false;
-    mCamEvNo = -1;
-}
-
-cSetInfoOmLever::~cSetInfoOmLever() {
-}
-
-void cSetInfoOmLever::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mbReqLever", &mbReqLever, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mCamEvNo", &mCamEvNo, 0u, 0u);
-}
-
-void cSetInfoOmLever::createToolProperty(MtPropertyList& s) {
-}
-
-bool cSetInfoOmLever::load(MtDataReader& r) {
-    nDDOIO::readData(r, mbReqLever);
-    nDDOIO::readData(r, mCamEvNo);
-    nDDOIO::readData(r, mFSMCamEv);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmLever::save(MtDataWriter& w) {
-    bool t0 = mbReqLever;
-    if (w.mSeekPt >= w.mBufsiz) {
-        w.flush();
-    }
-    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
-    w.mSeekPt = w.mSeekPt + 1u;
-    w.writeS32(mCamEvNo);
-    w.writeU64(mFSMCamEv.mId);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmLever::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmLever::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mbReqLever = mbReqLever;
-    param.mLeverCamEvNo = mCamEvNo;
-    param.mFSMCamEv.mId = mFSMCamEv.mId;
-    return true;
-}
-
-void cSetInfoOmLever::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmLever::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmLever* pSic = static_cast<cSetInfoOmLever*>(p);
-            mbReqLever = pSic->mbReqLever;
-            mCamEvNo = pSic->mCamEvNo;
-            mFSMCamEv.mId = pSic->mFSMCamEv.mId;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmLever::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmLever;
-}
-
-const MtDTI& cSetInfoOmNav::getDTI() const {
-    return cSetInfoOmNav::DTI;
-}
-
-void* cSetInfoOmNav::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmNav::cSetInfoOmNav() {
-    mNavOBBExtent.x = 50.0f;
-    mNavOBBExtent.y = 50.0f;
-    mNavOBBExtent.z = 50.0f;
-}
-
-cSetInfoOmNav::~cSetInfoOmNav() {
-}
-
-void cSetInfoOmNav::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mNavOBBExtent", &mNavOBBExtent, 0u, 0u);
-}
-
-void cSetInfoOmNav::createToolProperty(MtPropertyList& s) {
-}
-
-MtUI* cSetInfoOmNav::createUI(MtProperty& prop) {
-    return this->cSetInfoCoord::createUI(prop);
-}
-
-bool cSetInfoOmNav::load(MtDataReader& r) {
-    mNavOBBExtent = r.readV3();
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmNav::save(MtDataWriter& w) {
+bool cSetInfoOmBadStatus::save(MtDataWriter& w) {
+    w.writeF32(mBadRadius);
+    w.writeF32(mBadHeight);
     MtFloat3 frame56;
-    frame56.x = mNavOBBExtent.x;
-    frame56.y = mNavOBBExtent.y;
-    frame56.z = mNavOBBExtent.z;
+    frame56.x = mBadPos.x;
+    frame56.y = mBadPos.y;
+    frame56.z = mBadPos.z;
     w.writeV3(frame56);
+    w.writeU32(mBreakHitNum);
     return this->cSetInfoOm::save(w);
 }
 
-bool cSetInfoOmNav::applyInfo(cUnit* pu) const {
+bool cSetInfoOmBadStatus::applyInfo(cUnit* pu) const {
     if (!cSetInfoOm::applyInfo(pu)) {
         return false;
     }
@@ -2281,23 +2795,29 @@ bool cSetInfoOmNav::applyInfo(cUnit* pu) const {
     return true;
 }
 
-bool cSetInfoOmNav::applyParam(cOmControl::InputLot& param) const {
+bool cSetInfoOmBadStatus::applyParam(cOmControl::InputLot& param) const {
     this->cSetInfoOm::applyParam(param);
-    param.mNavOBBExtent = mNavOBBExtent;
+    param.mBadRadius = mBadRadius;
+    param.mBadHeight = mBadHeight;
+    param.mBadPos = mBadPos;
+    param.mBreakHitNum = mBreakHitNum;
     return true;
 }
 
-void cSetInfoOmNav::copy(cSetInfo* p) {
+void cSetInfoOmBadStatus::copy(cSetInfo* p) {
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmNav::DTI.mName;
+    MT_CTSTR v0_1 = cSetInfoOmBadStatus::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {
         if (v0_1 == v0_0->mName) {
-            cSetInfoOmNav* pSic = static_cast<cSetInfoOmNav*>(p);
-            mNavOBBExtent.x = pSic->mNavOBBExtent.x;
-            mNavOBBExtent.y = pSic->mNavOBBExtent.y;
-            mNavOBBExtent.z = pSic->mNavOBBExtent.z;
-            mNavOBBExtent.pad_ = 0.0f;
+            cSetInfoOmBadStatus* pSic = static_cast<cSetInfoOmBadStatus*>(p);
+            mBadRadius = pSic->mBadRadius;
+            mBadHeight = pSic->mBadHeight;
+            mBadPos.x = pSic->mBadPos.x;
+            mBadPos.y = pSic->mBadPos.y;
+            mBadPos.z = pSic->mBadPos.z;
+            mBadPos.pad_ = 0.0f;
+            mBreakHitNum = pSic->mBreakHitNum;
             return;
         } else {
             if (v0_0->mpParent != nullptr) {
@@ -2309,75 +2829,32 @@ void cSetInfoOmNav::copy(cSetInfo* p) {
     }
 }
 
-MtObject* cSetInfoOmNav::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmNav;
+MtObject* cSetInfoOmBreakTarget::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmBreakTarget;
 }
 
-const MtDTI& cSetInfoOmOldDoor::getDTI() const {
-    return cSetInfoOmOldDoor::DTI;
+cSetInfoOmBreakTarget::~cSetInfoOmBreakTarget() {
 }
 
-cSetInfoOmOldDoor::~cSetInfoOmOldDoor() {
-}
-
-void cSetInfoOmOldDoor::createProperty(MtPropertyList& s) {
+void cSetInfoOmBreakTarget::createProperty(MtPropertyList& s) {
     this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsQuest", &mIsQuest, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mQuestId", &mQuestId, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mKind[0]", &mKind[0], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroup[0]", &mGroup[0], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mID[0]", &mID[0], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mKind[1]", &mKind[1], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroup[1]", &mGroup[1], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mID[1]", &mID[1], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mKind[2]", &mKind[2], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroup[2]", &mGroup[2], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mID[2]", &mID[2], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBreakHitNum", &mBreakHitNum, 0u, 0u);
 }
 
-void cSetInfoOmOldDoor::createToolProperty(MtPropertyList& s) {
+void cSetInfoOmBreakTarget::createToolProperty(MtPropertyList& s) {
 }
 
-MtUI* cSetInfoOmOldDoor::createUI(MtProperty& prop) {
-    return this->cSetInfoCoord::createUI(prop);
-}
-
-bool cSetInfoOmOldDoor::load(MtDataReader& r) {
-    nDDOIO::readData(r, mIsQuest);
-    nDDOIO::readData(r, mQuestId);
-    nDDOIO::readData(r, mKind[0]);
-    nDDOIO::readData(r, mGroup[0]);
-    nDDOIO::readData(r, mID[0]);
-    nDDOIO::readData(r, mKind[1]);
-    nDDOIO::readData(r, mGroup[1]);
-    nDDOIO::readData(r, mID[1]);
-    nDDOIO::readData(r, mKind[2]);
-    nDDOIO::readData(r, mGroup[2]);
-    nDDOIO::readData(r, mID[2]);
+bool cSetInfoOmBreakTarget::load(MtDataReader& r) {
+    nDDOIO::readData(r, mBreakHitNum);
     return this->cSetInfoOm::load(r);
 }
 
-bool cSetInfoOmOldDoor::save(MtDataWriter& w) {
-    bool t0 = mIsQuest;
-    if (w.mSeekPt >= w.mBufsiz) {
-        w.flush();
-    }
-    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
-    w.mSeekPt = w.mSeekPt + 1u;
-    w.writeU32(mQuestId);
-    w.writeU16(mKind[0]);
-    w.writeU16(mGroup[0]);
-    w.writeU16(mID[0]);
-    w.writeU16(mKind[1]);
-    w.writeU16(mGroup[1]);
-    w.writeU16(mID[1]);
-    w.writeU16(mKind[2]);
-    w.writeU16(mGroup[2]);
-    w.writeU16(mID[2]);
+bool cSetInfoOmBreakTarget::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mBreakHitNum);
     return this->cSetInfoOm::save(w);
 }
 
-bool cSetInfoOmOldDoor::applyInfo(cUnit* pu) const {
+bool cSetInfoOmBreakTarget::applyInfo(cUnit* pu) const {
     if (!cSetInfoOm::applyInfo(pu)) {
         return false;
     }
@@ -2387,49 +2864,20 @@ bool cSetInfoOmOldDoor::applyInfo(cUnit* pu) const {
     return true;
 }
 
-bool cSetInfoOmOldDoor::applyParam(cOmControl::InputLot& param) const {
-    cSetInfoOm::applyParam(param);
-    for (u32 i = 0; i < 3; i++) {
-        u32 group_id = mGroup[i];
-        if (param.mpGroupParam != nullptr && param.mpGroupParam->isParts()) {
-            group_id = param.mLayoutId.mLayoutID / 10240 * 10 + group_id % 10;
-        }
-        u32 inner_id = (mID[i] >> 5) & 31;
-        u32 uniqueId;
-        if (mIsQuest) {
-            uniqueId = nLayout::createUniqueIDQuestSet(mQuestId, sGame::getInstance()->getStageNo(), static_cast<u16>(group_id), mID[i]);
-            if (mQuestId == 0) {
-                uniqueId = 0;
-            }
-        } else {
-            uniqueId = nLayout::createUniqueID(static_cast<nLayout::U_KIND>(mKind[i]), static_cast<u16>(group_id), mID[i], inner_id, sGame::getInstance()->getStageNo());
-            if (mKind[i] == nLayout::U_NONE) {
-                uniqueId = 0;
-            }
-        }
-        param.mUID[i] = uniqueId;
-    }
+bool cSetInfoOmBreakTarget::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mBreakHitNum = mBreakHitNum;
     return true;
 }
 
-void cSetInfoOmOldDoor::copy(cSetInfo* p) {
+void cSetInfoOmBreakTarget::copy(cSetInfo* p) {
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmOldDoor::DTI.mName;
+    MT_CTSTR v0_1 = cSetInfoOmBreakTarget::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {
         if (v0_1 == v0_0->mName) {
-            cSetInfoOmOldDoor* pSic = static_cast<cSetInfoOmOldDoor*>(p);
-            mIsQuest = pSic->mIsQuest;
-            mQuestId = pSic->mQuestId;
-            mKind[0] = pSic->mKind[0];
-            mGroup[0] = pSic->mGroup[0];
-            mID[0] = pSic->mID[0];
-            mKind[1] = pSic->mKind[1];
-            mGroup[1] = pSic->mGroup[1];
-            mID[1] = pSic->mID[1];
-            mKind[2] = pSic->mKind[2];
-            mGroup[2] = pSic->mGroup[2];
-            mID[2] = pSic->mID[2];
+            cSetInfoOmBreakTarget* pSic = static_cast<cSetInfoOmBreakTarget*>(p);
+            mBreakHitNum = pSic->mBreakHitNum;
             return;
         } else {
             if (v0_0->mpParent != nullptr) {
@@ -2441,12 +2889,68 @@ void cSetInfoOmOldDoor::copy(cSetInfo* p) {
     }
 }
 
-MtObject* cSetInfoOmOldDoor::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmOldDoor;
+MtObject* cSetInfoOmBlock::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmBlock;
 }
 
-const MtDTI& cSetInfoOmOneWay::getDTI() const {
-    return cSetInfoOmOneWay::DTI;
+cSetInfoOmBlock::~cSetInfoOmBlock() {
+}
+
+void cSetInfoOmBlock::createProperty(MtPropertyList& s) {
+    this->cSetInfoOm::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestID", &mQuestID, 0u, 0u);
+}
+
+void cSetInfoOmBlock::createToolProperty(MtPropertyList& s) {
+}
+
+bool cSetInfoOmBlock::load(MtDataReader& r) {
+    nDDOIO::readData(r, mQuestID);
+    return this->cSetInfoOm::load(r);
+}
+
+bool cSetInfoOmBlock::save(MtDataWriter& w) {
+    nDDOIO::writeData(w, mQuestID);
+    return this->cSetInfoOm::save(w);
+}
+
+bool cSetInfoOmBlock::applyInfo(cUnit* pu) const {
+    if (!cSetInfoOm::applyInfo(pu)) {
+        return false;
+    }
+    if (!pu->isKindOf(uOmModel::DTI)) {
+        return false;
+    }
+    return true;
+}
+
+bool cSetInfoOmBlock::applyParam(cOmControl::InputLot& param) const {
+    this->cSetInfoOm::applyParam(param);
+    param.mQuestID = mQuestID;
+    return true;
+}
+
+void cSetInfoOmBlock::copy(cSetInfo* p) {
+    this->cSetInfoOm::copy(p);
+    const MtDTI& t0 = p->getDTI();
+    MT_CTSTR v0_1 = cSetInfoOmBlock::DTI.mName;
+    for (const MtDTI* v0_0 = &t0;;) {
+        if (v0_1 == v0_0->mName) {
+            cSetInfoOmBlock* pSic = static_cast<cSetInfoOmBlock*>(p);
+            mQuestID = pSic->mQuestID;
+            return;
+        } else {
+            if (v0_0->mpParent != nullptr) {
+                v0_0 = v0_0->mpParent;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+MtObject* cSetInfoOmOneWay::MyDTI::newInstance() const {
+    return new (16u) cSetInfoOmOneWay;
 }
 
 cSetInfoOmOneWay::~cSetInfoOmOneWay() {
@@ -2549,617 +3053,113 @@ void cSetInfoOmOneWay::copy(cSetInfo* p) {
     }
 }
 
-MtObject* cSetInfoOmOneWay::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmOneWay;
+const MtDTI& cSetInfoOm::getDTI() const {
+    return cSetInfoOm::DTI;
 }
 
-const MtDTI& cSetInfoOmRange::getDTI() const {
-    return cSetInfoOmRange::DTI;
+const MtDTI& cSetInfoOmEx::getDTI() const {
+    return cSetInfoOmEx::DTI;
 }
 
-void* cSetInfoOmRange::operator new(size_t sz, void* p_addr) {
-    return p_addr;
+const MtDTI& cSetInfoOmGather::getDTI() const {
+    return cSetInfoOmGather::DTI;
 }
 
-cSetInfoOmRange::cSetInfoOmRange() {
-    mRange = 400.0f;
-    mGrp = 0;
-    mIsAll = true;
-    mIsOneTime = true;
+const MtDTI& cSetInfoOmNav::getDTI() const {
+    return cSetInfoOmNav::DTI;
 }
 
-cSetInfoOmRange::~cSetInfoOmRange() {
+const MtDTI& cSetInfoOmHeal::getDTI() const {
+    return cSetInfoOmHeal::DTI;
 }
 
-void cSetInfoOmRange::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mRange", &mRange, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGrp", &mGrp, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsAll", &mIsAll, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsOneTime", &mIsOneTime, 0u, 0u);
+const MtDTI& cSetInfoOmLadder::getDTI() const {
+    return cSetInfoOmLadder::DTI;
 }
 
-void cSetInfoOmRange::createToolProperty(MtPropertyList& s) {
+const MtDTI& cSetInfoOmDoor::getDTI() const {
+    return cSetInfoOmDoor::DTI;
 }
 
-bool cSetInfoOmRange::load(MtDataReader& r) {
-    nDDOIO::readData(r, mRange);
-    nDDOIO::readData(r, mGrp);
-    nDDOIO::readData(r, mIsAll);
-    nDDOIO::readData(r, mIsOneTime);
-    return cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmRange::save(MtDataWriter& w) {
-    w.writeF32(mRange);
-    w.writeU32(mGrp);
-    bool t0 = mIsAll;
-    if (w.mSeekPt >= w.mBufsiz) {
-        w.flush();
-        w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
-        u32 t1 = w.mSeekPt;
-        w.mSeekPt = t1 + 1u;
-        bool t2 = mIsOneTime;
-        if (w.mSeekPt >= w.mBufsiz) {
-            w.flush();
-            w.mBuffer[w.mSeekPt] = static_cast<u8>(t2);
-        } else {
-            w.mBuffer[t1 + 1u] = static_cast<u8>(t2);
-        }
-        w.mSeekPt = w.mSeekPt + 1u;
-        return this->cSetInfoOm::save(w);
-    } else {
-        w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
-        u32 t1 = w.mSeekPt;
-        w.mSeekPt = t1 + 1u;
-        bool t2 = mIsOneTime;
-        if (w.mSeekPt >= w.mBufsiz) {
-            w.flush();
-            w.mBuffer[w.mSeekPt] = static_cast<u8>(t2);
-        } else {
-            w.mBuffer[t1 + 1u] = static_cast<u8>(t2);
-        }
-        w.mSeekPt = w.mSeekPt + 1u;
-        return this->cSetInfoOm::save(w);
-    }
-}
-
-bool cSetInfoOmRange::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmRange::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mRange = mRange;
-    param.mGrp = mGrp;
-    param.mIsAll = mIsAll;
-    param.mIsOneTime = mIsOneTime;
-    return true;
-}
-
-void cSetInfoOmRange::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmRange::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmRange* pSic = static_cast<cSetInfoOmRange*>(p);
-            mRange = pSic->mRange;
-            mGrp = pSic->mGrp;
-            mIsAll = pSic->mIsAll;
-            mIsOneTime = pSic->mIsOneTime;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmRange::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmRange;
-}
-
-const MtDTI& cSetInfoOmText::getDTI() const {
-    return cSetInfoOmText::DTI;
-}
-
-void* cSetInfoOmText::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmText::cSetInfoOmText() {
-    mTextNo = 0;
-    mTextQuestNo = 0;
-    mTextType = 0;
-}
-
-cSetInfoOmText::~cSetInfoOmText() {
-}
-
-void cSetInfoOmText::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mTextNo", &mTextNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTextQuestNo", &mTextQuestNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTextType", &mTextType, 0u, 0u);
-}
-
-void cSetInfoOmText::createToolProperty(MtPropertyList& s) {
-}
-
-MtUI* cSetInfoOmText::createUI(MtProperty& prop) {
-    return this->cSetInfoCoord::createUI(prop);
-}
-
-bool cSetInfoOmText::load(MtDataReader& r) {
-    nDDOIO::readData(r, mTextNo);
-    nDDOIO::readData(r, mTextQuestNo);
-    nDDOIO::readData(r, mTextType);
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmText::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mTextNo);
-    nDDOIO::writeData(w, mTextQuestNo);
-    nDDOIO::writeData(w, mTextType);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmText::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmText::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mTextNo = mTextNo;
-    param.mTextQuestNo = mTextQuestNo;
-    param.mTextType = mTextType;
-    return true;
-}
-
-void cSetInfoOmText::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmText::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmText* pSic = static_cast<cSetInfoOmText*>(p);
-            mTextNo = pSic->mTextNo;
-            mTextQuestNo = pSic->mTextQuestNo;
-            mTextType = pSic->mTextType;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmText::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmText;
-}
-
-const MtDTI& cSetInfoOmTreasureBox::getDTI() const {
-    return cSetInfoOmTreasureBox::DTI;
-}
-
-void* cSetInfoOmTreasureBox::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmTreasureBox::cSetInfoOmTreasureBox() {
-}
-
-cSetInfoOmTreasureBox::~cSetInfoOmTreasureBox() {
-}
-
-void cSetInfoOmTreasureBox::createProperty(MtPropertyList& s) {
-    this->cSetInfoOmGather::createProperty(s);
-}
-
-void cSetInfoOmTreasureBox::createToolProperty(MtPropertyList& s) {
-}
-
-bool cSetInfoOmTreasureBox::load(MtDataReader& r) {
-    u32 t0 = r.readU32();
-    mItemListID = t0;
-    u32 t2 = r.readU32();
-    mGatheringType = t2;
-    u32 t4 = r.mSeekPt;
-    u32 t5 = r.mBufsiz;
-    if (t4 >= t5) {
-        if (r.refill()) {
-            u32 t7 = r.mSeekPt;
-            u8* t8 = r.mBuffer;
-            u8 t9 = t8[r.mSeekPt];
-            r.mSeekPt = t7 + 1u;
-            mIsGatherEnemy = t9 != 0;
-            return this->cSetInfoOm::load(r);
-        } else {
-            mIsGatherEnemy = false;
-            return this->cSetInfoOm::load(r);
-        }
-    } else {
-        u8* t8 = r.mBuffer;
-        u8 t9 = t8[r.mSeekPt];
-        r.mSeekPt = t4 + 1u;
-        mIsGatherEnemy = t9 != 0;
-        return this->cSetInfoOm::load(r);
-    }
-}
-
-bool cSetInfoOmTreasureBox::save(MtDataWriter& w) {
-    w.writeU32(mItemListID);
-    w.writeU32(mGatheringType);
-    bool t0 = mIsGatherEnemy;
-    if (w.mSeekPt >= w.mBufsiz) {
-        w.flush();
-    }
-    w.mBuffer[w.mSeekPt] = static_cast<u8>(t0);
-    w.mSeekPt = w.mSeekPt + 1u;
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmTreasureBox::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOmGather::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmTreasureBox::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mGatheringType = mGatheringType;
-    param.mIsGatherEnemy = mIsGatherEnemy;
-    return true;
-}
-
-void cSetInfoOmTreasureBox::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmGather::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            mItemListID = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 112);
-            mGatheringType = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 116);
-            mIsGatherEnemy = *reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(p) + 120));
-            mEnemyGroupNo = static_cast<s16>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(p) + 122));
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmTreasureBox::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmTreasureBox;
-}
-
-const MtDTI& cSetInfoOmWall::getDTI() const {
-    return cSetInfoOmWall::DTI;
-}
-
-void* cSetInfoOmWall::operator new(size_t sz, void* p_addr) {
-    return p_addr;
-}
-
-cSetInfoOmWall::cSetInfoOmWall() {
-    mWallType = 0;
-    MtVector3 extent;
-    extent.x = 50.0f;
-    extent.y = 50.0f;
-    extent.z = 50.0f;
-    mNavOBB.extent = extent;
-    typedef float t0 __attribute__((vector_size(16), aligned(1)));
-    *reinterpret_cast<t0*>(&mNavOBB.coord.m[0]) = *reinterpret_cast<const t0*>(&MtMatrix::Identity.m[0]);
-    *reinterpret_cast<t0*>(&mNavOBB.coord.m[1]) = *reinterpret_cast<const t0*>(&MtMatrix::Identity.m[1]);
-    *reinterpret_cast<t0*>(&mNavOBB.coord.m[2]) = *reinterpret_cast<const t0*>(&MtMatrix::Identity.m[2]);
-    *reinterpret_cast<t0*>(&mNavOBB.coord.m[3]) = *reinterpret_cast<const t0*>(&MtMatrix::Identity.m[3]);
-}
-
-cSetInfoOmWall::~cSetInfoOmWall() {
-}
-
-void cSetInfoOmWall::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mWallType", &mWallType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mNavOBB", &mNavOBB, 0u, 0u);
-}
-
-void cSetInfoOmWall::createToolProperty(MtPropertyList& s) {
-}
-
-bool cSetInfoOmWall::load(MtDataReader& r) {
-    nDDOIO::readData(r, mWallType);
-    typedef float t0 __attribute__((vector_size(16), aligned(1)));
-    MtFloat4 t1 = r.readV4();
-    *reinterpret_cast<t0*>(&mNavOBB.coord.m[0]) = *reinterpret_cast<t0*>(&t1);
-    MtFloat4 t2 = r.readV4();
-    *reinterpret_cast<t0*>(&mNavOBB.coord.m[1]) = *reinterpret_cast<t0*>(&t2);
-    MtFloat4 t3 = r.readV4();
-    *reinterpret_cast<t0*>(&mNavOBB.coord.m[2]) = *reinterpret_cast<t0*>(&t3);
-    MtFloat4 t4 = r.readV4();
-    *reinterpret_cast<t0*>(&mNavOBB.coord.m[3]) = *reinterpret_cast<t0*>(&t4);
-    mNavOBB.extent = r.readV3();
-    return this->cSetInfoOm::load(r);
-}
-
-bool cSetInfoOmWall::save(MtDataWriter& w) {
-    nDDOIO::writeData(w, mWallType);
-    nDDOIO::writeData(w, mNavOBB.coord);
-    nDDOIO::writeData(w, mNavOBB.extent);
-    return this->cSetInfoOm::save(w);
-}
-
-bool cSetInfoOmWall::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
-}
-
-bool cSetInfoOmWall::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mWallType = mWallType;
-    param.mNavOBB.extent.x = mNavOBB.extent.x;
-    param.mNavOBB.extent.y = mNavOBB.extent.y;
-    param.mNavOBB.extent.z = mNavOBB.extent.z;
-    param.mNavOBB.extent.pad_ = 0.0f;
-    param.mNavOBB.coord.m[0].x = mNavOBB.coord.m[0].x;
-    param.mNavOBB.coord.m[0].y = mNavOBB.coord.m[0].y;
-    param.mNavOBB.coord.m[0].z = mNavOBB.coord.m[0].z;
-    param.mNavOBB.coord.m[0].w = mNavOBB.coord.m[0].w;
-    param.mNavOBB.coord.m[1] = mNavOBB.coord.m[1];
-    param.mNavOBB.coord.m[2] = mNavOBB.coord.m[2];
-    param.mNavOBB.coord.m[3] = mNavOBB.coord.m[3];
-    return true;
-}
-
-void cSetInfoOmWall::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmWall::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmWall* pSic = static_cast<cSetInfoOmWall*>(p);
-            mWallType = pSic->mWallType;
-            mNavOBB.extent.x = pSic->mNavOBB.extent.x;
-            mNavOBB.extent.y = pSic->mNavOBB.extent.y;
-            mNavOBB.extent.z = pSic->mNavOBB.extent.z;
-            mNavOBB.extent.pad_ = 0.0f;
-            mNavOBB.coord.m[0].x = pSic->mNavOBB.coord.m[0].x;
-            mNavOBB.coord.m[0].y = pSic->mNavOBB.coord.m[0].y;
-            mNavOBB.coord.m[0].z = pSic->mNavOBB.coord.m[0].z;
-            mNavOBB.coord.m[0].w = pSic->mNavOBB.coord.m[0].w;
-            mNavOBB.coord.m[1] = pSic->mNavOBB.coord.m[1];
-            mNavOBB.coord.m[2] = pSic->mNavOBB.coord.m[2];
-            mNavOBB.coord.m[3] = pSic->mNavOBB.coord.m[3];
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-MtObject* cSetInfoOmWall::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmWall;
+const MtDTI& cSetInfoOmOldDoor::getDTI() const {
+    return cSetInfoOmOldDoor::DTI;
 }
 
 const MtDTI& cSetInfoOmWarp::getDTI() const {
     return cSetInfoOmWarp::DTI;
 }
 
-void* cSetInfoOmWarp::operator new(size_t sz, void* p_addr) {
-    return p_addr;
+const MtDTI& cSetInfoOmBoard::getDTI() const {
+    return cSetInfoOmBoard::DTI;
 }
 
-cSetInfoOmWarp::cSetInfoOmWarp() {
-    for (u32 i = 0; i < 3; i++) {
-        mStageNo[i] = 0;
-        mStartPosNo[i] = 0;
-        mQuestNo[i] = 0;
-        mFlagNo[i] = 0;
-        mSpotId[i] = 0;
-    }
-    mTextType = 0;
-    mTextQuestNo = 0;
-    mTextNo = 0;
+const MtDTI& cSetInfoOmTreasureBox::getDTI() const {
+    return cSetInfoOmTreasureBox::DTI;
 }
 
-cSetInfoOmWarp::~cSetInfoOmWarp() {
+const MtDTI& cSetInfoOmElfSW::getDTI() const {
+    return cSetInfoOmElfSW::DTI;
 }
 
-void cSetInfoOmWarp::createProperty(MtPropertyList& s) {
-    this->cSetInfoOm::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mStageNo", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getStageNo), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setStageNo), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mStartPosNo", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getStartPosNo), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setStartPosNo), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mQuestNo", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getQuestNo), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setQuestNo), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mFlagNo", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getFlagNo), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setFlagNo), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "mSpotId", reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getSpotId), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setSpotId), 160u, reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::getDataNum), reinterpret_cast<MT_MFUNC>(&::cSetInfoOmWarp::setDataNum));
-    s << MtProperty(static_cast<MtObject*>(this), "mTextType", &mTextType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTextQuestNo", &mTextQuestNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTextNo", &mTextNo, 0u, 0u);
+const MtDTI& cSetInfoOmFall::getDTI() const {
+    return cSetInfoOmFall::DTI;
 }
 
-void cSetInfoOmWarp::createToolProperty(MtPropertyList& s) {
+const MtDTI& cSetInfoOmRange::getDTI() const {
+    return cSetInfoOmRange::DTI;
 }
 
-MtUI* cSetInfoOmWarp::createUI(MtProperty& prop) {
-    return this->cSetInfoCoord::createUI(prop);
+const MtDTI& cSetInfoOmText::getDTI() const {
+    return cSetInfoOmText::DTI;
 }
 
-bool cSetInfoOmWarp::load(MtDataReader& r) {
-    unsigned int* held0 = &mStageNo[0];
-    u32 t0 = r.readU32();
-    unsigned int* held1 = &mStartPosNo[0];
-    r.read(static_cast<void*>(held0), t0 * 4u);
-    u32 t1 = r.readU32();
-    unsigned int* held2 = &mQuestNo[0];
-    r.read(static_cast<void*>(held1), t1 * 4u);
-    u32 t2 = r.readU32();
-    unsigned int* held3 = &mFlagNo[0];
-    r.read(static_cast<void*>(held2), t2 * 4u);
-    u32 t3 = r.readU32();
-    unsigned int* held4 = &mSpotId[0];
-    r.read(static_cast<void*>(held3), t3 * 4u);
-    u32 t4 = r.readU32();
-    r.read(static_cast<void*>(held4), t4 * 4u);
-    nDDOIO::readData(r, mTextType);
-    nDDOIO::readData(r, mTextQuestNo);
-    nDDOIO::readData(r, mTextNo);
-    return this->cSetInfoOm::load(r);
+const MtDTI& cSetInfoOmWall::getDTI() const {
+    return cSetInfoOmWall::DTI;
 }
 
-bool cSetInfoOmWarp::save(MtDataWriter& w) {
-    unsigned int* held0 = &mStageNo[0];
-    w.writeU32(3u);
-    unsigned int* held1 = &mStartPosNo[0];
-    w.write(static_cast<const void*>(held0), 12u);
-    w.writeU32(3u);
-    unsigned int* held2 = &mQuestNo[0];
-    w.write(static_cast<const void*>(held1), 12u);
-    w.writeU32(3u);
-    unsigned int* held3 = &mFlagNo[0];
-    w.write(static_cast<const void*>(held2), 12u);
-    w.writeU32(3u);
-    unsigned int* held4 = &mSpotId[0];
-    w.write(static_cast<const void*>(held3), 12u);
-    w.writeU32(3u);
-    w.write(static_cast<const void*>(held4), 12u);
-    nDDOIO::writeData(w, mTextType);
-    nDDOIO::writeData(w, mTextQuestNo);
-    nDDOIO::writeData(w, mTextNo);
-    return this->cSetInfoOm::save(w);
+const MtDTI& cSetInfoOmLever::getDTI() const {
+    return cSetInfoOmLever::DTI;
 }
 
-bool cSetInfoOmWarp::applyInfo(cUnit* pu) const {
-    if (!cSetInfoOm::applyInfo(pu)) {
-        return false;
-    }
-    if (!pu->isKindOf(uOmModel::DTI)) {
-        return false;
-    }
-    return true;
+const MtDTI& cSetInfoOmHakuryuu::getDTI() const {
+    return cSetInfoOmHakuryuu::DTI;
 }
 
-bool cSetInfoOmWarp::applyParam(cOmControl::InputLot& param) const {
-    this->cSetInfoOm::applyParam(param);
-    param.mStageNo[0] = mStageNo[0];
-    param.mStartPosNo[0] = mStartPosNo[0];
-    param.mQuestNo[0] = mQuestNo[0];
-    param.mQuestFlagNo[0] = mFlagNo[0];
-    param.mSpotId[0] = mSpotId[0];
-    param.mStageNo[1] = mStageNo[1];
-    param.mStartPosNo[1] = mStartPosNo[1];
-    param.mQuestNo[1] = mQuestNo[1];
-    param.mQuestFlagNo[1] = mFlagNo[1];
-    param.mSpotId[1] = mSpotId[1];
-    param.mStageNo[2] = mStageNo[2];
-    param.mStartPosNo[2] = mStartPosNo[2];
-    param.mQuestNo[2] = mQuestNo[2];
-    param.mQuestFlagNo[2] = mFlagNo[2];
-    param.mSpotId[2] = mSpotId[2];
-    param.mTextType = mTextType;
-    param.mTextQuestNo = mTextQuestNo;
-    param.mTextNo = mTextNo;
-    return true;
+const MtDTI& cSetInfoOmBowlOfLife::getDTI() const {
+    return cSetInfoOmBowlOfLife::DTI;
 }
 
-void cSetInfoOmWarp::copy(cSetInfo* p) {
-    this->cSetInfoOm::copy(p);
-    const MtDTI& t0 = p->getDTI();
-    MT_CTSTR v0_1 = cSetInfoOmWarp::DTI.mName;
-    for (const MtDTI* v0_0 = &t0;;) {
-        if (v0_1 == v0_0->mName) {
-            cSetInfoOmWarp* pSic = static_cast<cSetInfoOmWarp*>(p);
-            mStageNo[0] = pSic->mStageNo[0];
-            mStartPosNo[0] = pSic->mStartPosNo[0];
-            mQuestNo[0] = pSic->mQuestNo[0];
-            mFlagNo[0] = pSic->mFlagNo[0];
-            mSpotId[0] = pSic->mSpotId[0];
-            mStageNo[1] = pSic->mStageNo[1];
-            mStartPosNo[1] = pSic->mStartPosNo[1];
-            mQuestNo[1] = pSic->mQuestNo[1];
-            mFlagNo[1] = pSic->mFlagNo[1];
-            mSpotId[1] = pSic->mSpotId[1];
-            mStageNo[2] = pSic->mStageNo[2];
-            mStartPosNo[2] = pSic->mStartPosNo[2];
-            mQuestNo[2] = pSic->mQuestNo[2];
-            mFlagNo[2] = pSic->mFlagNo[2];
-            mSpotId[2] = pSic->mSpotId[2];
-            mTextType = pSic->mTextType;
-            mTextQuestNo = pSic->mTextQuestNo;
-            mTextNo = pSic->mTextNo;
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
+const MtDTI& cSetInfoOmCtrl::getDTI() const {
+    return cSetInfoOmCtrl::DTI;
 }
 
-static auto ddon_emit_0x01a60e30 __attribute__((used)) = &cSetInfoOmWarp::getStageNo;
-
-static auto ddon_emit_0x01a60e40 __attribute__((used)) = &cSetInfoOmWarp::setStageNo;
-
-static auto ddon_emit_0x01a60e70 __attribute__((used)) = &cSetInfoOmWarp::getStartPosNo;
-
-static auto ddon_emit_0x01a60e80 __attribute__((used)) = &cSetInfoOmWarp::setStartPosNo;
-
-static auto ddon_emit_0x01a60e90 __attribute__((used)) = &cSetInfoOmWarp::getQuestNo;
-
-static auto ddon_emit_0x01a60ea0 __attribute__((used)) = &cSetInfoOmWarp::setQuestNo;
-
-static auto ddon_emit_0x01a60eb0 __attribute__((used)) = &cSetInfoOmWarp::getFlagNo;
-
-static auto ddon_emit_0x01a60ec0 __attribute__((used)) = &cSetInfoOmWarp::setFlagNo;
-
-static auto ddon_emit_0x01a60ed0 __attribute__((used)) = &cSetInfoOmWarp::getSpotId;
-
-static auto ddon_emit_0x01a60ee0 __attribute__((used)) = &cSetInfoOmWarp::setSpotId;
-
-static auto ddon_emit_0x01a60e50 __attribute__((used)) = &cSetInfoOmWarp::getDataNum;
-
-void cSetInfoOmWarp::setDataNum(u32) {
+const MtDTI& cSetInfoOmBadStatus::getDTI() const {
+    return cSetInfoOmBadStatus::DTI;
 }
 
-MtObject* cSetInfoOmWarp::MyDTI::newInstance() const {
-    return new (16u) cSetInfoOmWarp;
+const MtDTI& cSetInfoOmBreakTarget::getDTI() const {
+    return cSetInfoOmBreakTarget::DTI;
+}
+
+const MtDTI& cSetInfoOmBlock::getDTI() const {
+    return cSetInfoOmBlock::DTI;
+}
+
+const MtDTI& cSetInfoOmOneWay::getDTI() const {
+    return cSetInfoOmOneWay::DTI;
+}
+
+void cSetInfoOmCtrl::cLinkParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mKind", &mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroup", &mGroup, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mID", &mID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTransition", &mTransition, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mState", &mState, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCamEvNo", &mCamEvNo, 0u, 0u);
+}
+
+const MtDTI& cSetInfoOmCtrl::cLinkParam::getDTI() const {
+    return cSetInfoOmCtrl::cLinkParam::DTI;
 }
 
 inline cSetInfoOm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

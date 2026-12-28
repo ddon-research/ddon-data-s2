@@ -24,13 +24,13 @@
 #define DDON_STUB(name)
 #endif
 
+MtObject* rMetaSet::MyDTI::newInstance() const {
+    return new (16u) rMetaSet;
+}
+
 rMetaSetXml::~rMetaSetXml() {
     DDON_STUB("rMetaSetXml::~rMetaSetXml")
     /* stub */
-}
-
-const MtDTI& rMetaSet::getDTI() const {
-    return rMetaSet::DTI;
 }
 
 rMetaSet::~rMetaSet() {
@@ -38,43 +38,22 @@ rMetaSet::~rMetaSet() {
 }
 
 bool rMetaSet::load(MtStream& in) {
-    // Approximate from the ELF
     if (mpRawData != nullptr) {
-        MtMemoryAllocator::getAllocator(rMetaSet::DTI)->memFree(mpRawData);
-        MtDataReader r(in, 4096u);
-        mDataSize = r.mStream.getLength();
-        void* t1 = MtMemoryAllocator::getAllocator(rMetaSet::DTI)->memAlloc(mDataSize, 16u);
-        mpRawData = t1;
-        r.MtDataReader::read(t1, mDataSize);
-        Header* pheader = static_cast<Header*>(mpRawData);
-        if (pheader->mVersion == 0) {
-            if (pheader->mMagic == 542397261) {
-                mObjectNum = pheader->mObjectNum;
-                return true;
-            }
-        }
-        MtMemoryAllocator::getAllocator(rMetaSet::DTI)->memFree(mpRawData);
-        mpRawData = nullptr;
-        mObjectNum = 0;
-        return false;
-    } else {
-        MtDataReader r(in, 4096u);
-        mDataSize = r.mStream.getLength();
-        void* t1 = MtMemoryAllocator::getAllocator(rMetaSet::DTI)->memAlloc(mDataSize, 16u);
-        mpRawData = t1;
-        r.MtDataReader::read(t1, mDataSize);
-        Header* pheader = static_cast<Header*>(mpRawData);
-        if (pheader->mVersion == 0) {
-            if (pheader->mMagic == 542397261) {
-                mObjectNum = pheader->mObjectNum;
-                return true;
-            }
-        }
-        MtMemoryAllocator::getAllocator(rMetaSet::DTI)->memFree(mpRawData);
+        ::MtMemoryAllocator::getAllocator(::rMetaSet::DTI)->memFree(mpRawData);
+    }
+    MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
+    mDataSize = r.getLength();
+    mpRawData = ::MtMemoryAllocator::getAllocator(::rMetaSet::DTI)->memAlloc(mDataSize, 16u);
+    r.read(mpRawData, mDataSize);
+    Header* pheader = static_cast<Header*>(mpRawData);
+    if (pheader->mVersion != NativeFileVersion || pheader->mMagic != NativeFileMagic) {
+        ::MtMemoryAllocator::getAllocator(::rMetaSet::DTI)->memFree(mpRawData);
         mpRawData = nullptr;
         mObjectNum = 0;
         return false;
     }
+    mObjectNum = pheader->mObjectNum;
+    return true;
 }
 
 bool rMetaSet::save(MtStream& out) {
@@ -87,45 +66,258 @@ bool rMetaSet::save(MtStream& out) {
     }
 }
 
-MT_CTSTR rMetaSet::getExt() const {
-    return "mst";
+void rMetaSet::createAllObject(MtArray* ppool) {
+    if (mpRawData == nullptr) {
+        return;
+    }
+    NativeObjectData** podt = reinterpret_cast<NativeObjectData**>(static_cast<Header*>(mpRawData) + 1);
+    ppool->reserve(mObjectNum);
+    for (u32 i = 0; i < mObjectNum; i++) {
+        NativeObjectData* pod = reinterpret_cast<NativeObjectData*>(reinterpret_cast<uintptr>(podt[i]) + static_cast<char*>(mpRawData));
+        if (pod->mAutoCreation) {
+            const MtDTI* pdti = MtDTI::from(pod->mDTI);
+            ppool->add(pdti ? pdti->newInstance() : nullptr);
+        } else {
+            ppool->add(nullptr);
+        }
+    }
+    for (u32 i = 0; i < mObjectNum; i++) {
+        NativeObjectData* pod = reinterpret_cast<NativeObjectData*>(static_cast<char*>(mpRawData) + reinterpret_cast<uintptr>(podt[i]));
+        if (pod->mAutoCreation) {
+            MtObject* pobj = ppool->at(i);
+            initObject(pobj, pod, ppool);
+            if (pobj->isKindOf(cUnit::DTI)) {
+                sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(pod->mMoveLine), static_cast<cUnit*>(pobj), u64(0));
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void rMetaSet::createAllObject(MtArray* ppool) {
-    DDON_STUB("rMetaSet::createAllObject")
-    /* stub */
+void rMetaSet::initObject(MtObject* pobj, rMetaSet::NativeObjectData* pod, MtArray* ppool) {
+    MtPropertyList plist;
+    pobj->createProperty(plist);
+    NativePropertyData** ppt = reinterpret_cast<NativePropertyData**>(pod + 1);
+    for (u32 i = 0; i < pod->mPropertyNum; i++) {
+        NativePropertyData* pp = ppt[i] != nullptr ? reinterpret_cast<NativePropertyData*>(static_cast<u8*>(mpRawData) + reinterpret_cast<uintptr_t>(ppt[i])) : nullptr;
+        initProperty(&plist, pp, ppool);
+    }
+    NativeObjectData** pict = reinterpret_cast<NativeObjectData**>(ppt + pod->mPropertyNum);
+    for (u32 i = 0; i < pod->mInnerClassNum; i++) {
+        NativeObjectData* pic = pict[i] != nullptr ? reinterpret_cast<NativeObjectData*>(static_cast<u8*>(mpRawData) + reinterpret_cast<uintptr_t>(pict[i])) : nullptr;
+        MtObject* pio = nullptr;
+        MtPropertyList::Iterator it = plist.begin();
+        while (it != nullptr) {
+            MtProperty* pprop = it;
+            if (pprop->getType() == MtProperty::TYPE_CLASS) {
+                u32 code = MtCRC::getCRC(pprop->getName(), 0xffffffff);
+                if (code == pic->mClassName) {
+                    pio = pprop->getClass();
+                    break;
+                }
+            }
+            it++;
+        }
+        if (pio != nullptr) {
+            initObject(pio, pic, ppool);
+        }
+    }
 }
 
-__attribute__((weak)) MtObject* rMetaSet::createObjectByID(u32 id, bool add_sunit) {
-    DDON_STUB("rMetaSet::createObjectByID")
+MtObject* rMetaSet::createObjectByID(u32 id, bool add_sunit) {
+    NativeObjectData** podt = reinterpret_cast<NativeObjectData**>(static_cast<Header*>(mpRawData) + 1);
+    for (u32 i = 0; i < mObjectNum; i++) {
+        NativeObjectData* pod = reinterpret_cast<NativeObjectData*>(podt[i] != nullptr ? reinterpret_cast<uintptr_t>(mpRawData) + reinterpret_cast<uintptr_t>(podt[i]) : 0);
+        if (pod->mID == id) {
+            MtObject* pobj = createObject(pod);
+            if (pobj != nullptr) {
+                initObject(pobj, pod, nullptr);
+                if (pobj->isKindOf(cUnit::DTI) && add_sunit) {
+                    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(pod->mMoveLine), static_cast<cUnit*>(pobj), u64(0));
+                }
+            }
+            return pobj;
+        }
+    }
     return nullptr;
 }
 
-__attribute__((weak)) void rMetaSet::createObjectByGroup(MtArray* parray, u32 group, bool add_sunit) {
-    DDON_STUB("rMetaSet::createObjectByGroup")
-    /* stub */
+void rMetaSet::createObjectByGroup(MtArray* parray, u32 group, bool add_sunit) {
+    NativeObjectData** podt = reinterpret_cast<NativeObjectData**>(static_cast<char*>(mpRawData) + sizeof(Header));
+    for (u32 i = 0; i < mObjectNum; i++) {
+        NativeObjectData* pod = podt[i];
+        if (pod != nullptr) {
+            pod = reinterpret_cast<NativeObjectData*>(reinterpret_cast<uintptr>(pod) + reinterpret_cast<uintptr>(mpRawData));
+        }
+        if (pod->mGroup == group) {
+            const MtDTI* dti = MtDTI::from(pod->mDTI);
+            MtObject* pobj = dti ? dti->newInstance() : nullptr;
+            if (pobj != nullptr) {
+                initObject(pobj, pod, nullptr);
+                if (pobj->isKindOf(cUnit::DTI) && add_sunit) {
+                    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(pod->mMoveLine), static_cast<cUnit*>(pobj), u64(0));
+                }
+                if (parray != nullptr) {
+                    parray->add(pobj);
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void rMetaSet::initObject(MtObject* pobj, rMetaSet::NativeObjectData* pod, MtArray* ppool) {
-    DDON_STUB("rMetaSet::initObject")
-    /* stub */
+void rMetaSet::initProperty(MtPropertyList* plist, rMetaSet::NativePropertyData* ppd, MtArray* ppool) {
+    MtPropertyList::Iterator it = plist->begin();
+    while (it != nullptr) {
+        MtProperty* pp = it;
+        if (pp->getType() == static_cast<MtProperty::TYPE>(ppd->mType)) {
+            if ((pp->isArray() && pp->getCount() == ppd->mCount) || (!pp->isArray() && ppd->mCount == 1)) {
+                if (MtCRC::getCRC(pp->getName(), 0xffffffff) == ppd->mNameHashCode) {
+                    cMetaSetPropertyData mspd(nullptr, static_cast<MtProperty::TYPE>(ppd->mType), ppd->mCount, ppd + 1, ppd->mDataSize);
+                    mspd.setObjectPool(ppool);
+                    mspd.pasteProperty(pp);
+                    break;
+                }
+            }
+        }
+        it++;
+    }
 }
 
-__attribute__((weak)) void rMetaSet::initProperty(MtPropertyList* plist, rMetaSet::NativePropertyData* ppd, MtArray* ppool) {
-    DDON_STUB("rMetaSet::initProperty")
-    /* stub */
+MtObject* rMetaSetXml::ObjectData::MyDTI::newInstance() const {
+    return new (16u) rMetaSetXml::ObjectData;
 }
 
-MtObject* rMetaSet::MyDTI::newInstance() const {
-    return new (16u) rMetaSet;
+rMetaSetXml::ObjectData::~ObjectData() {
 }
 
-const MtDTI& rMetaSetXml::getDTI() const {
-    return rMetaSetXml::DTI;
+void rMetaSetXml::ObjectData::initPropertyID() {
+    if (mPropertyID.length() != 0) {
+        return;
+    }
+    MtPropertyList s;
+    mpObject->createProperty(s);
+    for (MtPropertyList::Iterator it = s.begin(); it; it++) {
+        MtProperty* pp = it;
+        if (cMetaSetPropertyData::isValid(*pp)) {
+            mPropertyID.add(new PropertyID(this, pp->getType(), pp->getName()));
+        }
+    }
+    for (u32 i = 0; i < mInnerClass.length(); i++) {
+        rMetaSetXml::ObjectData* pobj = static_cast<rMetaSetXml::ObjectData*>(mInnerClass[i]);
+        pobj->initPropertyID();
+    }
 }
 
-MtUI* rMetaSetXml::createUI(MtProperty& prop) {
-    return this->cResource::createUI(prop);
+void rMetaSetXml::ObjectData::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mAutoCreation", &mAutoCreation, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mID", &mID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroup", &mGroup, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDTI", &mDTI, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "DTIName", reinterpret_cast<MT_MFUNC>(&::rMetaSetXml::ObjectData::getDTIName), reinterpret_cast<MT_MFUNC>(&::rMetaSetXml::ObjectData::setDTIName), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mInitPropertyList", static_cast<MtObject*>(&mInitPropertyList), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMoveLine", &mMoveLine, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInnerClass", static_cast<MtObject*>(&mInnerClass), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mClassName", &mClassName, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mClassIndex", &mClassIndex, 0u, 0u);
+}
+
+MT_CTSTR rMetaSetXml::ObjectData::getDTIName() const {
+    const MtDTI* pdti = MtDTI::from(mDTI);
+    if (pdti != nullptr) {
+        return pdti->mName;
+    } else {
+        return nullptr;
+    }
+}
+
+void rMetaSetXml::ObjectData::setDTIName(const MtString&) {
+}
+
+void rMetaSetXml::ObjectData::setObject(MtObject* pobj) {
+    mpObject = pobj;
+    for (u32 i = 0; i < mInitPropertyList.length(); i++) {
+        static_cast<cMetaSetPropertyData*>(mInitPropertyList[i])->setReferenceObject(mpObject);
+    }
+    if (mpObject != nullptr) {
+        MtPropertyList all;
+        mpObject->createProperty(all);
+        for (u32 i = 0; i < mInnerClass.length(); i++) {
+            ObjectData* pod = static_cast<ObjectData*>(mInnerClass[i]);
+            MtProperty* pp = all.find(MtProperty::TYPE_CLASS, pod->mClassName);
+            if (pp != nullptr) {
+                pod->setObject(pp->getClass());
+            }
+        }
+    } else {
+        for (u32 i = 0; i < mInnerClass.length(); i++) {
+            static_cast<ObjectData*>(mInnerClass[i])->setObject(nullptr);
+        }
+    }
+}
+
+void rMetaSetXml::ObjectData::syncObject() {
+    if (mpObject != nullptr) {
+        if (mInitPropertyList.mLength != 0) {
+            for (unsigned int i0_3 = 0;;) {
+                static_cast<cMetaSetPropertyData*>(mInitPropertyList.mpArray[i0_3])->syncReferenceObject();
+                if ((i0_3 + 1u) < mInitPropertyList.mLength) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    if (mInnerClass.mLength != 0) {
+        for (unsigned int i2_3 = 0;;) {
+            static_cast<rMetaSetXml::ObjectData*>(mInnerClass.mpArray[i2_3])->syncObject();
+            if ((i2_3 + 1u) < mInnerClass.mLength) {
+                i2_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+}
+
+void rMetaSetXml::ObjectData::setObjectPool(MtArray* ppool) {
+    mpObjectPool = ppool;
+    for (u32 i = 0; i < mInitPropertyList.length(); i++) {
+        cMetaSetPropertyData* ppd = static_cast<cMetaSetPropertyData*>(mInitPropertyList[i]);
+        ppd->setObjectPool(mpObjectPool);
+    }
+    for (u32 i = 0; i < mInnerClass.length(); i++) {
+        ObjectData* pod = static_cast<ObjectData*>(mInnerClass[i]);
+        pod->setObjectPool(mpObjectPool);
+    }
+}
+
+void rMetaSetXml::ObjectData::apply(MtObject* pobj) {
+    if (pobj->getDTI().getID() == mDTI) {
+        MtPropertyList pl;
+        pobj->createProperty(pl);
+        for (u32 i = 0; i < mInitPropertyList.length(); i++) {
+            cMetaSetPropertyData* ppd = static_cast<cMetaSetPropertyData*>(mInitPropertyList[i]);
+            MtProperty* pp = pl.find(ppd->getType(), ppd->getName());
+            if (pp != nullptr) {
+                ppd->pasteProperty(pp);
+            }
+        }
+    }
+    MtPropertyList all;
+    pobj->createProperty(all);
+    for (u32 i = 0; i < mInnerClass.length(); i++) {
+        ObjectData* pod = static_cast<ObjectData*>(mInnerClass[i]);
+        MtProperty* pp = all.find(MtProperty::TYPE_CLASS, pod->mClassName);
+        if (pp != nullptr) {
+            pp->setIndex(mClassIndex);
+            pod->apply(pp->getClass());
+        }
+    }
+}
+
+MtObject* rMetaSetXml::MyDTI::newInstance() const {
+    return new (16u) rMetaSetXml;
 }
 
 void rMetaSetXml::createProperty(MtPropertyList& s) {
@@ -133,69 +325,31 @@ void rMetaSetXml::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mObjectArray", static_cast<MtObject*>(&mObjectArray), 0u, 0u);
 }
 
-bool rMetaSetXml::load(MtStream& in) {
-    // Approximate from the ELF
-    MtSerializer sz(65536);
-    u32 v3_11;
-    if (sz.deserializeXML(in, "MetaSet", static_cast<MtObject*>(this), MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO) == nullptr) {
-        v3_11 = 0;
-    } else {
-        u32 v2_11;
-        if (mObjectArray.mLength == 0) {
-            v2_11 = 0;
-        } else {
-            u32 v0_0 = mObjectList.mLength;
-            u32 v0_4 = mObjectList.mBufsiz;
-            unsigned int i0_10 = 0;
-            u32 v0_11 = mObjectArray.mLength;
-            u32 v1_0;
-            u32 v1_4;
-            u32 v1_10;
-            for (;;) {
-                ObjectData* pd = static_cast<ObjectData*>(mObjectArray.mpArray[i0_10]);
-                pd->mManagementNo = i0_10;
-                if (v0_0 < v0_4) {
-                    mObjectList.mLength = v0_0 + 1u;
-                    mObjectList.mpArray[v0_0] = static_cast<MtObject*>(pd);
-                    v1_0 = v0_0 + 1u;
-                    v1_4 = v0_4;
-                    v1_10 = v0_11;
-                } else {
-                    ObjectData* spill952 = pd;
-                    const u32 spill944 = v0_4 + 32u;
-                    void* t0 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(spill944 * 8u), 16u);
-                    memset(t0, 0, static_cast<size_t>(spill944 * 8u));
-                    memcpy(t0, static_cast<const void*>(mObjectList.mpArray), static_cast<size_t>(mObjectList.mLength) * 8);
-                    MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mObjectList.mpArray));
-                    mObjectList.mpArray = static_cast<MtObject* *>(t0);
-                    mObjectList.mBufsiz = spill944;
-                    u32 t1 = mObjectList.mLength;
-                    mObjectList.mLength = t1 + 1u;
-                    mObjectList.mpArray[t1] = static_cast<MtObject*>(spill952);
-                    v1_0 = t1 + 1u;
-                    v1_4 = spill944;
-                    v1_10 = mObjectArray.mLength;
-                }
-                if ((i0_10 + 1u) < v1_10) {
-                    v0_0 = v1_0;
-                    v0_4 = v1_4;
-                    i0_10 += 1u;
-                    v0_11 = v1_10;
-                } else {
-                    v2_11 = v1_10;
-                    break;
-                }
-            }
-        }
-        mObjectDataCount = v2_11;
-        v3_11 = (v2_11 & 0xFFFFFF00u) | 1u;
-    }
-    return static_cast<bool>(static_cast<unsigned char>(v3_11));
+MtUI* rMetaSetXml::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
 }
 
-__attribute__((weak)) bool rMetaSetXml::save(MtStream& out) {
-    DDON_STUB("rMetaSetXml::save")
-    return {};
+bool rMetaSetXml::load(MtStream& in) {
+    MtSerializer sz(0x10000);
+    if (sz.deserializeXML(in, "MetaSet", this, MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO) == nullptr) {
+        return false;
+    }
+    for (u32 i = 0; i < mObjectArray.length(); i++) {
+        ObjectData* pd = static_cast<ObjectData*>(mObjectArray[i]);
+        pd->setManagementNo(i);
+        mObjectList.add(pd);
+    }
+    mObjectDataCount = mObjectArray.length();
+    return true;
+}
+
+bool rMetaSetXml::save(MtStream& out) {
+    for (u32 i = 0; i < mObjectArray.length(); i++) {
+        ObjectData* pd = static_cast<ObjectData*>(mObjectArray[i]);
+        pd->syncObject();
+    }
+    MtSerializer sz(0x10000);
+    return sz.serializeXML(out, "MetaSet", this, MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO);
 }
 
 bool rMetaSetXml::convert(MtStream& out) {
@@ -233,8 +387,48 @@ bool rMetaSetXml::convert(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rMetaSetXml::getExt() const {
-    return "mst.xml";
+void rMetaSetXml::convertObject(MtDataWriter& w, rMetaSetXml::ObjectData* pobj, bool root_class) {
+    MtArray& ip = pobj->mInitPropertyList;
+    MtArray* pic = &pobj->mInnerClass;
+    NativeObjectData od;
+    if (root_class) {
+        od.mAutoCreation = pobj->mAutoCreation;
+    } else {
+        od.mClassName = MtCRC::getCRC(pobj->mClassName.ptr(), 0xffffffff);
+    }
+    od.mID = pobj->mID;
+    od.mGroup = pobj->mGroup;
+    od.mDTI = MtDTI::from(pobj->mDTI)->getID();
+    od.mMoveLine = pobj->mMoveLine;
+    od.mPropertyNum = ip.length();
+    od.mInnerClassNum = pic->length();
+    w.write(&od, sizeof(od));
+    for (u32 i = 0; i < ip.length(); i++) {
+        cMetaSetPropertyData* ppd = static_cast<cMetaSetPropertyData*>(ip[i]);
+        w.writeLabel(ppd);
+    }
+    for (u32 i = 0; i < pic->length(); i++) {
+        ObjectData* po = static_cast<ObjectData*>((*pic)[i]);
+        w.writeLabel(po);
+    }
+    for (u32 i = 0; i < ip.length(); i++) {
+        w.align(16);
+        cMetaSetPropertyData* ppd = static_cast<cMetaSetPropertyData*>(ip[i]);
+        NativePropertyData pd;
+        pd.mNameHashCode = MtCRC::getCRC(ppd->getName(), 0xffffffff);
+        pd.mType = ppd->getType();
+        pd.mCount = ppd->getCount();
+        pd.mDataSize = ppd->getDataSize();
+        w.addLabel(ppd);
+        w.write(&pd, sizeof(pd));
+        w.write(ppd->getData(), pd.mDataSize);
+    }
+    w.align(4);
+    for (u32 i = 0; i < pic->length(); i++) {
+        ObjectData* po = static_cast<ObjectData*>((*pic)[i]);
+        w.addLabel(po);
+        convertObject(w, po, false);
+    }
 }
 
 void rMetaSetXml::createAllObject(MtArray* ppool) {
@@ -422,119 +616,24 @@ void rMetaSetXml::createObjectByGroup(MtArray* parray, u32 group, bool add_sunit
     }
 }
 
-__attribute__((weak)) void rMetaSetXml::convertObject(MtDataWriter& w, rMetaSetXml::ObjectData* pobj, bool root_class) {
-    DDON_STUB("rMetaSetXml::convertObject")
-    /* stub */
+const MtDTI& rMetaSet::getDTI() const {
+    return rMetaSet::DTI;
 }
 
-__attribute__((weak)) MtObject* rMetaSetXml::MyDTI::newInstance() const {
-    DDON_STUB("rMetaSetXml::MyDTI::newInstance")
-    return nullptr;
+MT_CTSTR rMetaSet::getExt() const {
+    return "mst";
 }
 
 const MtDTI& rMetaSetXml::ObjectData::getDTI() const {
     return rMetaSetXml::ObjectData::DTI;
 }
 
-rMetaSetXml::ObjectData::~ObjectData() {
+const MtDTI& rMetaSetXml::getDTI() const {
+    return rMetaSetXml::DTI;
 }
 
-__attribute__((weak)) void rMetaSetXml::ObjectData::initPropertyID() {
-    DDON_STUB("rMetaSetXml::ObjectData::initPropertyID")
-    /* stub */
-}
-
-void rMetaSetXml::ObjectData::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mAutoCreation", &mAutoCreation, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mID", &mID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroup", &mGroup, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDTI", &mDTI, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "DTIName", reinterpret_cast<MT_MFUNC>(&::rMetaSetXml::ObjectData::getDTIName), reinterpret_cast<MT_MFUNC>(&::rMetaSetXml::ObjectData::setDTIName), 131u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mInitPropertyList", static_cast<MtObject*>(&mInitPropertyList), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMoveLine", &mMoveLine, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mInnerClass", static_cast<MtObject*>(&mInnerClass), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mClassName", &mClassName, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mClassIndex", &mClassIndex, 0u, 0u);
-}
-
-__attribute__((weak)) void rMetaSetXml::ObjectData::setObject(MtObject* pobj) {
-    DDON_STUB("rMetaSetXml::ObjectData::setObject")
-    /* stub */
-}
-
-void rMetaSetXml::ObjectData::syncObject() {
-    if (mpObject != nullptr) {
-        if (mInitPropertyList.mLength != 0) {
-            for (unsigned int i0_3 = 0;;) {
-                static_cast<cMetaSetPropertyData*>(mInitPropertyList.mpArray[i0_3])->syncReferenceObject();
-                if ((i0_3 + 1u) < mInitPropertyList.mLength) {
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-    }
-    if (mInnerClass.mLength != 0) {
-        for (unsigned int i2_3 = 0;;) {
-            static_cast<rMetaSetXml::ObjectData*>(mInnerClass.mpArray[i2_3])->syncObject();
-            if ((i2_3 + 1u) < mInnerClass.mLength) {
-                i2_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-void rMetaSetXml::ObjectData::setObjectPool(MtArray* ppool) {
-    // Approximate from the ELF
-    mpObjectPool = ppool;
-    if (mInitPropertyList.mLength != 0) {
-        unsigned int i0_3 = 1;
-        for (MtArray* v0_4 = ppool;;) {
-            static_cast<cMetaSetPropertyData*>(mInitPropertyList.mpArray[i0_3 - 1u])->setObjectPool(v0_4);
-            if (i0_3 >= mInitPropertyList.mLength) {
-                break;
-            } else {
-                i0_3 += 1u;
-                v0_4 = mpObjectPool;
-            }
-        }
-    }
-    if (mInnerClass.mLength != 0) {
-        for (unsigned int i2_3 = 0;;) {
-            static_cast<rMetaSetXml::ObjectData*>(mInnerClass.mpArray[i2_3])->setObjectPool(mpObjectPool);
-            if ((i2_3 + 1u) < mInnerClass.mLength) {
-                i2_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-}
-
-__attribute__((weak)) void rMetaSetXml::ObjectData::apply(MtObject* pobj) {
-    DDON_STUB("rMetaSetXml::ObjectData::apply")
-    /* stub */
-}
-
-MT_CTSTR rMetaSetXml::ObjectData::getDTIName() const {
-    const MtDTI* pdti = MtDTI::from(mDTI);
-    if (pdti != nullptr) {
-        return pdti->mName;
-    } else {
-        return nullptr;
-    }
-}
-
-void rMetaSetXml::ObjectData::setDTIName(const MtString&) {
-}
-
-__attribute__((weak)) MtObject* rMetaSetXml::ObjectData::MyDTI::newInstance() const {
-    DDON_STUB("rMetaSetXml::ObjectData::MyDTI::newInstance")
-    return nullptr;
+MT_CTSTR rMetaSetXml::getExt() const {
+    return "mst.xml";
 }
 
 rMetaSetXml::ObjectData::PropertyID::~PropertyID() {
@@ -551,4 +650,47 @@ rMetaSetXml::ObjectData::MyDTI rMetaSetXml::ObjectData::DTI("rMetaSetXml::Object
 inline rMetaSetXml::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rMetaSetXml::MyDTI rMetaSetXml::DTI("rMetaSetXml", &::rMetaSet::DTI, 208ul, 0u, 0u);
+
+inline MtObject* rMetaSet::createObject(rMetaSet::NativeObjectData* pod) {
+    const MtDTI* pdti = MtDTI::from(pod->mDTI);
+    if (pdti == nullptr) {
+        return nullptr;
+    }
+    return pdti->newInstance();
+}
+
+inline void* rMetaSetXml::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::rMetaSetXml::DTI.::MtDTI::getID());
+}
+
+inline rMetaSetXml::rMetaSetXml() {
+    setAttribute(ATTR_INTERMEDIATE | ATTR_CREATABLE | ATTR_SAVEABLE);
+    mObjectArray.setAutoDelete(true);
+    mObjectDataCount = 0;
+}
+
+inline rMetaSetXml::ObjectData::ObjectData() {
+    mAutoCreation = true;
+    mManagementNo = 0xffffffff;
+    mID = 0xffffffff;
+    mGroup = 0xffffffff;
+    mMoveLine = 0;
+    mDTI = 0xffffffff;
+    mInitPropertyList.setAutoDelete(true);
+    mpObjectPool = nullptr;
+    mpObject = nullptr;
+    mInnerClass.setAutoDelete(true);
+    mClassIndex = 0;
+    mPropertyID.setAutoDelete(true);
+}
+
+inline void* rMetaSetXml::ObjectData::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::rMetaSetXml::ObjectData::DTI.::MtDTI::getID());
+}
+
+inline void rMetaSetXml::ObjectData::setManagementNo(u32 no) {
+    mManagementNo = no;
+}
 

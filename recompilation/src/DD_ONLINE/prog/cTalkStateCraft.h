@@ -85,6 +85,50 @@ inline void* cTalkStateCraft::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sGUIExt.h"
+#include "sMenu.h"
+#include "sQuestManagerExt.h"
+#include "sTalkManager.h"
+
+inline void cTalkStateCraft::routineCheck() {
+    if (sQuestManagerExt::getInstance()->isClearedMainQuest(nQuest::QUEST_ID(26))) {
+        setRno0(R0_CREATE, 0);
+    } else {
+        setRno0(R0_DISABLE_CREATE, 0);
+    }
+}
+
+inline void cTalkStateCraft::routineCreate() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->finishNpcWindow();
+    sMenu::getInstance()->getMenuCraftMenu()->initCraftMenu();
+    setRno0(R0_DISP, 0);
+}
+
+inline void cTalkStateCraft::routineDisableCreate() {
+    sTalkManager::getInstance()->requestMessageFromGroupType(59);
+    setRno0(R0_DISABLE_DISP, 0);
+}
+
+inline void cTalkStateCraft::routineDisableDisp() {
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->isNpcWindowEnd()) {
+        setRno0(R0_END, 0);
+    }
+}
+
+inline void cTalkStateCraft::routineDisp() {
+    switch (sMenu::getInstance()->getMenuCraftMenu()->moveCraftMenu()) {
+    case nMenu::MENU_RET_CANCEL:
+    case nMenu::MENU_RET_EXIT:
+        setRno0(R0_END, 0);
+        break;
+    default:
+        break;
+    }
+}
+
+inline void cTalkStateCraft::routineEnd() {
+    talkEnd();
+}
 
 inline MtAllocator* cTalkStateCraft::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStateCraft::DTI);

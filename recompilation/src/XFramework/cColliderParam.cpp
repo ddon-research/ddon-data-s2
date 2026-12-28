@@ -10,45 +10,11 @@
 #define DDON_STUB(name)
 #endif
 
-void cColliderGeometryParam::usage() {
-}
-
-const MtDTI& cColliderGeometryParam::getDTI() const {
-    return cColliderGeometryParam::DTI;
-}
-
-cColliderGeometryParam::~cColliderGeometryParam() {
-}
-
-MtUI* cColliderGeometryParam::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-void cColliderGeometryParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U16, "ver", reinterpret_cast<MT_MFUNC>(&::cColliderGeometryParam::getVersion), reinterpret_cast<MT_MFUNC>(&::cColliderGeometryParam::setDummyU16), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "Attribute", &mAttribute, 2u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAttribute", &mAttribute, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Attribute", &mAttribute, 2u, 0u);
-}
-
-static auto ddon_emit_0x01bd70d0 __attribute__((used)) = &cColliderGeometryParam::getVersion;
-
-u32 cColliderGeometryParam::getAttribute() const {
-    return mAttribute;
-}
-
-void cColliderGeometryParam::setDummyU16(u16) {
-}
-
-MtObject* cColliderGeometryParam::MyDTI::newInstance() const {
-    return new (16u) cColliderGeometryParam;
+MtObject* cColliderNodeParam::MyDTI::newInstance() const {
+    return new (16u) cColliderNodeParam;
 }
 
 void cColliderNodeParam::usage() {
-}
-
-const MtDTI& cColliderNodeParam::getDTI() const {
-    return cColliderNodeParam::DTI;
 }
 
 cColliderNodeParam::~cColliderNodeParam() {
@@ -86,6 +52,9 @@ void cColliderNodeParam::createProperty(MtPropertyList& s) {
 
 static auto ddon_emit_0x01bd70a0 __attribute__((used)) = &cColliderNodeParam::getVersion;
 
+void cColliderNodeParam::setDummyU16(u16) {
+}
+
 u32 cColliderNodeParam::getColliderGroup() const {
     return mGroup;
 }
@@ -114,11 +83,42 @@ u32 cColliderNodeParam::getActiveUseFunctionID() const {
     return mActiveUseFunctionID;
 }
 
-void cColliderNodeParam::setDummyU16(u16) {
+MtObject* cColliderGeometryParam::MyDTI::newInstance() const {
+    return new (16u) cColliderGeometryParam;
 }
 
-MtObject* cColliderNodeParam::MyDTI::newInstance() const {
-    return new (16u) cColliderNodeParam;
+void cColliderGeometryParam::usage() {
+}
+
+cColliderGeometryParam::~cColliderGeometryParam() {
+}
+
+MtUI* cColliderGeometryParam::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+void cColliderGeometryParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U16, "ver", reinterpret_cast<MT_MFUNC>(&::cColliderGeometryParam::getVersion), reinterpret_cast<MT_MFUNC>(&::cColliderGeometryParam::setDummyU16), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "Attribute", &mAttribute, 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAttribute", &mAttribute, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Attribute", &mAttribute, 2u, 0u);
+}
+
+static auto ddon_emit_0x01bd70d0 __attribute__((used)) = &cColliderGeometryParam::getVersion;
+
+void cColliderGeometryParam::setDummyU16(u16) {
+}
+
+u32 cColliderGeometryParam::getAttribute() const {
+    return mAttribute;
+}
+
+const MtDTI& cColliderNodeParam::getDTI() const {
+    return cColliderNodeParam::DTI;
+}
+
+const MtDTI& cColliderGeometryParam::getDTI() const {
+    return cColliderGeometryParam::DTI;
 }
 
 inline cColliderNodeParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -11,6 +11,7 @@
 #include "../../MT/MtObject.h"
 #include "cContextInterface.h"
 #include "cDelegate.h"
+#include "cEnemyThink.h"
 #include "cEvaluation.h"
 #include "cParentRegionStatus.h"
 #include "../../XFramework/cResource.h"
@@ -44,8 +45,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cRage::getDTI() const {
-    return cRage::DTI;
+MtObject* cpEnemyThink::MyDTI::newInstance() const {
+    return new (16u) cpEnemyThink;
+}
+
+void* cpEnemyThink::operator new(size_t sz, u32 align) {
+    return cpEnemyThink::getAllocator()->memAlloc(sz, align, cpEnemyThink::DTI.getID());
+}
+
+MtObject* cRage::MyDTI::newInstance() const {
+    return new (16u) cRage;
 }
 
 bool cRage::checkRageStatus(uDDOModel* pModel) {
@@ -87,16 +96,16 @@ bool cRage::checkRageStatus(uDDOModel* pModel) {
     return false;
 }
 
-MtObject* cRage::MyDTI::newInstance() const {
-    return new (16u) cRage;
+bool rRageTable::loadData(MtDataReader& in, cRage* pData) {
+    nDDOIO::readData(in, pData->mStatusStartHpPer);
+    nDDOIO::readData(in, pData->mStatusEndHpPer);
+    nDDOIO::readData(in, pData->mMindStatus);
+    nDDOIO::readData(in, pData->mMindStatusFrameMax);
+    return true;
 }
 
-const MtDTI& cpEnemyThink::getDTI() const {
-    return cpEnemyThink::DTI;
-}
-
-void* cpEnemyThink::operator new(size_t sz, u32 align) {
-    return cpEnemyThink::getAllocator()->memAlloc(sz, align, cpEnemyThink::DTI.getID());
+MtObject* rRageTable::MyDTI::newInstance() const {
+    return new (16u) rRageTable;
 }
 
 cpEnemyThink::cpEnemyThink() {
@@ -114,18 +123,32 @@ cpEnemyThink::cpEnemyThink() {
     mpModel = nullptr;
 }
 
-cpEnemyThink::~cpEnemyThink() {
-    // Approximate from the ELF
-    if (mpRageTable == nullptr) {
-        return;
+void cpEnemyThink::setup() {
+    this->cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(getOwner());
+    if (mpOwner != nullptr && mpOwner->isKindOf(uDDOModel::DTI)) {
+        uDDOModel* pModel = static_cast<uDDOModel*>(mpOwner);
+        if (pModel != nullptr) {
+            pModel->before.add(static_cast<MtObject*>(this), &cpEnemyThink::before, "");
+            if (pModel->getActionSelectPtr() != nullptr) {
+                pModel->getActionSelectPtr()->callbackGetAction.add(static_cast<MtObject*>(this), &cpEnemyThink::callbackGetAction, "");
+            }
+        }
     }
-    mpRageTable->release();
-    mpRageTable = nullptr;
-}
-
-__attribute__((weak)) void cpEnemyThink::setup() {
-    DDON_STUB("cpEnemyThink::setup")
-    /* stub */
+    mcThink.setMtObj(mpModel);
+    mcThink.m_pUserChkFunc = &cEnemyThinkName::cEnemyThink::castUserFunc;
+    mcThink.m_pUserFunc = &cEnemyThinkName::cEnemyThink::castUserFuncExec;
+    mcThink.m_pTargetFunc = &cpEnemyThink::setTargetThinkMgr;
+    if (mActive && mpModel->isEnemy()) {
+        uEnemy* pEnemy = static_cast<uEnemy*>(mpModel);
+        if (pEnemy->getThinkMode() == 1) {
+            mcThink.setUserFlg(0, false);
+            mcThink.setUserFlg(2, true);
+        } else {
+            mcThink.setUserFlg(0, true);
+            mcThink.setUserFlg(2, false);
+        }
+    }
 }
 
 void cpEnemyThink::before() {
@@ -133,94 +156,28 @@ void cpEnemyThink::before() {
 }
 
 u32 cpEnemyThink::callbackGetAction() {
-    // Approximate from the ELF
     if (mIsThinkStop) {
         mIsThinkStop = false;
-    } else {
-        if (mpModel != nullptr) {
-            if (mpModel->mGuardComponent.mpActMgr != nullptr) {
-                if (mActive) {
-                    if (!mpModel->isDead()) {
-                        u32 t0 = mpModel->getActMgrPtr()->getActionNo();
-                        if (((mpModel->getActMgrPtr()->getActionNo() >> 8) & 32u) == 0) {
-                            if ((mpModel->getActMgrPtr()->getActionNo() & 12288u) == 12288) {
-                                if ((mpModel->getActMgrPtr()->getActionNo() != 0xFFFFFFFFu) && !mpModel->getActMgrPtr()->isEndAction()) {
-                                    return 0xFFFFFFFF;
-                                }
-                            }
-                        } else {
-                            if ((mpModel->getActMgrPtr()->getActionNo() != 0xFFFFFFFFu) && !mpModel->getActMgrPtr()->isEndAction()) {
-                                return 0xFFFFFFFF;
-                            }
-                        }
-                        if (!mpModel->getActMgrPtr()->isEndAction()) {
-                            if (mcThink.isActTrue()) {
-                                mcThink.mbActEndFlg = mpModel->getActMgrPtr()->isEndAction();
-                            } else {
-                                mcThink.mbActEndFlg = mpModel->getActMgrPtr()->isEndAction();
-                                if (t0 != 0xFFFFFFFFu) {
-                                    return 0xFFFFFFFF;
-                                }
-                            }
-                        } else {
-                            mcThink.mbActEndFlg = mpModel->getActMgrPtr()->isEndAction();
-                        }
-                        return getActionNo();
-                    }
-                }
-            }
+        return 0xFFFFFFFFu;
+    }
+    if (mpModel == nullptr || mpModel->getActMgrPtr() == nullptr || !mActive || mpModel->isDead()) {
+        return 0xFFFFFFFFu;
+    }
+    bool isUpdate = mpModel->getActMgrPtr()->getActionNo() == 0xFFFFFFFFu;
+    if ((mpModel->getActMgrPtr()->getActionNo() & 0x2000u) != 0 ||
+        (mpModel->getActMgrPtr()->getActionNo() & 0x3000u) == 0x3000u) {
+        if (mpModel->getActMgrPtr()->getActionNo() != 0xFFFFFFFFu && !mpModel->getActMgrPtr()->isEndAction()) {
+            return 0xFFFFFFFFu;
         }
     }
-    return 0xFFFFFFFF;
-}
-
-void cpEnemyThink::updatePtr() {
-    this->cpComponent::updatePtr();
-    mcThink.mTargetMgr.updatePtr();
-    if (mpFsmTarget == nullptr) {
-        return;
+    if (mpModel->getActMgrPtr()->isEndAction() || mcThink.isActTrue()) {
+        isUpdate = true;
     }
-    if (mpFsmTarget->isEnable()) {
-        return;
+    mcThink.setActEnd(mpModel->getActMgrPtr()->isEndAction());
+    if (isUpdate) {
+        return getActionNo();
     }
-    mpFsmTarget = nullptr;
-}
-
-__attribute__((weak)) void cpEnemyThink::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("cpEnemyThink::applyWorldOffset")
-    /* stub */
-}
-
-__attribute__((weak)) u32 cpEnemyThink::getActionNo() {
-    DDON_STUB("cpEnemyThink::getActionNo")
-    return {};
-}
-
-bool cpEnemyThink::isChangeRage() {
-    bool result = false;
-    bool isRage = false;
-    for (u32 i = 0; i < mRage.size(); i++) {
-        if (mRage[i]->checkRageStatus(mpModel) && !isRage) {
-            isRage = true;
-        }
-    }
-    if (!mIsRage && isRage) {
-        result = true;
-    }
-    mIsRage = isRage;
-    return result;
-}
-
-uDDOModel* cpEnemyThink::getNewTarget() {
-    cThinkMgrName::cThinkMgrTargetData* pTargetData = mcThink.mTargetMgr.getpNewTarget();
-    if (pTargetData == nullptr) {
-        return nullptr;
-    }
-    uDDOModel* pObjModel = static_cast<uDDOModel*>(pTargetData->mpTargetChar);
-    if (pObjModel != nullptr && pObjModel->isEnable() && pObjModel->mIsDDOModel) {
-        return pObjModel;
-    }
-    return nullptr;
+    return 0xFFFFFFFFu;
 }
 
 bool cpEnemyThink::setTargetThinkMgr(const kTHINKDATA& tbl, MtObject* pMtObj, cThinkMgrName::cThinkMgr* pThinkmgr, u32 targetDataIdx) {
@@ -252,25 +209,76 @@ bool cpEnemyThink::setTargetThinkMgr(const kTHINKDATA& tbl, MtObject* pMtObj, cT
     }
 }
 
-__attribute__((weak)) void cpEnemyThink::setResourceRage(rRageTable* pRes) {
-    DDON_STUB("cpEnemyThink::setResourceRage")
-    /* stub */
+bool cpEnemyThink::isChangeRage() {
+    bool result = false;
+    bool isRage = false;
+    for (u32 i = 0; i < mRage.size(); i++) {
+        if (mRage[i]->checkRageStatus(mpModel) && !isRage) {
+            isRage = true;
+        }
+    }
+    if (!mIsRage && isRage) {
+        result = true;
+    }
+    mIsRage = isRage;
+    return result;
 }
 
-MtObject* cpEnemyThink::MyDTI::newInstance() const {
-    return new (16u) cpEnemyThink;
+uDDOModel* cpEnemyThink::getNewTarget() {
+    cThinkMgrName::cThinkMgrTargetData* pTargetData = mcThink.mTargetMgr.getpNewTarget();
+    if (pTargetData == nullptr) {
+        return nullptr;
+    }
+    uDDOModel* pObjModel = static_cast<uDDOModel*>(pTargetData->mpTargetChar);
+    if (pObjModel != nullptr && pObjModel->isEnable() && pObjModel->mIsDDOModel) {
+        return pObjModel;
+    }
+    return nullptr;
+}
+
+__attribute__((weak)) u32 cpEnemyThink::getActionNo() {
+    DDON_STUB("cpEnemyThink::getActionNo")
+    return {};
+}
+
+void cpEnemyThink::updatePtr() {
+    this->cpComponent::updatePtr();
+    mcThink.mTargetMgr.updatePtr();
+    if (mpFsmTarget == nullptr) {
+        return;
+    }
+    if (mpFsmTarget->isEnable()) {
+        return;
+    }
+    mpFsmTarget = nullptr;
+}
+
+void cpEnemyThink::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    mcThink.applyWorldOffset(offset, absolute_offset);
+    mVecFsmTarget += offset;
+}
+
+void cpEnemyThink::setResourceRage(rRageTable* pRes) {
+    if (mpRageTable != nullptr) {
+        mpRageTable->release();
+        mpRageTable = nullptr;
+    }
+    mpRageTable = pRes;
+    if (pRes != nullptr) {
+        pRes->addRef();
+        for (u32 i = 0; i < mpRageTable->getDataNum(); i++) {
+            cRage* pRage = mpRageTable->getData(i);
+            if (pRage != nullptr) {
+                cRage* pCopyRage = new (16u) cRage();
+                pCopyRage->copy(pRage);
+                mRage.add(pCopyRage);
+            }
+        }
+    }
 }
 
 const MtDTI& rRageTable::getDTI() const {
     return rRageTable::DTI;
-}
-
-bool rRageTable::loadData(MtDataReader& in, cRage* pData) {
-    nDDOIO::readData(in, pData->mStatusStartHpPer);
-    nDDOIO::readData(in, pData->mStatusEndHpPer);
-    nDDOIO::readData(in, pData->mMindStatus);
-    nDDOIO::readData(in, pData->mMindStatusFrameMax);
-    return true;
 }
 
 MT_CTSTR rRageTable::getExt() const {
@@ -281,8 +289,19 @@ u32 rRageTable::getDataVersion() const {
     return 257;
 }
 
-MtObject* rRageTable::MyDTI::newInstance() const {
-    return new (16u) rRageTable;
+cpEnemyThink::~cpEnemyThink() {
+    if (mpRageTable != nullptr) {
+        mpRageTable->release();
+        mpRageTable = nullptr;
+    }
+}
+
+const MtDTI& cpEnemyThink::getDTI() const {
+    return cpEnemyThink::DTI;
+}
+
+const MtDTI& cRage::getDTI() const {
+    return cRage::DTI;
 }
 
 inline cpEnemyThink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

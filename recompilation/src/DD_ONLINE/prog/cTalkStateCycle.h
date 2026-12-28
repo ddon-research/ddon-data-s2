@@ -86,6 +86,9 @@ inline void* cTalkStateCycle::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cTalkStateCycle::cTalkStateCycle() : mScheduleId(nQuest::INVALID_SCHEDULE_ID) {
+}
+
 inline MtAllocator* cTalkStateCycle::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStateCycle::DTI);
 }

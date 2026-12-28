@@ -157,6 +157,32 @@ inline uSimSoftBody* cpSoftBody::getSimSoftBody() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/uSimSoftBody.h"
+
+__attribute__((used)) inline void cpSoftBody::restartSimulation(u32 LoopNum) {
+    if (this->mpSimSoftBody == nullptr) {
+        return;
+    }
+    this->mpSimSoftBody->restartSimulation(LoopNum);
+}
+
+inline void cpSoftBody::setGrassWind(bool isFlag) {
+    this->mIsGrassWind = isFlag;
+}
+
+inline void cpSoftBody::setPause(bool isPause) {
+    mIsStop = isPause;
+    if (isPause) {
+        mIsResetRestartSave = mIsResetRestart;
+        mIsResetRestart = false;
+    } else {
+        mIsResetRestart = mIsResetRestartSave;
+    }
+}
+
+inline void cpSoftBody::setSimCulling(bool isSimCulling) {
+    this->mIsSimCulling = isSimCulling;
+}
 
 inline MtAllocator* cpSoftBody::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpSoftBody::DTI);

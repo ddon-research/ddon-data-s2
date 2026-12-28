@@ -17,15 +17,24 @@
 #define DDON_STUB(name)
 #endif
 
+inline rVibration::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rVibration::MyDTI rVibration::DTI("rVibration", &::cResource::DTI, 136ul, 0u, 0u);
+
+MtObject* rVibration::MyDTI::newInstance() const {
+    return new (16u) rVibration;
+}
+
 void rVibration::usage() {
 }
 
-const MtDTI& rVibration::getDTI() const {
-    return rVibration::DTI;
-}
-
-MT_CTSTR rVibration::getExt() const {
-    return "vib";
+rVibration::~rVibration() {
+    if (mpParamBuff != nullptr) {
+        MtMemoryAllocator::getAllocator(rVibration::DTI)->memFree(static_cast<void*>(mpParamBuff));
+        mpParamBuff = nullptr;
+    }
+    mParamBuffSize = 0;
+    mListNum = 0;
 }
 
 bool rVibration::load(MtStream& in) {
@@ -135,29 +144,20 @@ void rVibration::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mListNum", &mListNum, 1u, 0u);
 }
 
-MtUI* rVibration::createUI(MtProperty& prop) {
-    return this->cResource::createUI(prop);
-}
-
 static auto ddon_emit_0x01b958a0 __attribute__((used)) = &rVibration::getResourceSize;
 
 void rVibration::setDummyU32(u32) {
 }
 
-rVibration::~rVibration() {
-    if (mpParamBuff != nullptr) {
-        MtMemoryAllocator::getAllocator(rVibration::DTI)->memFree(static_cast<void*>(mpParamBuff));
-        mpParamBuff = nullptr;
-    }
-    mParamBuffSize = 0;
-    mListNum = 0;
+MtUI* rVibration::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
 }
 
-inline rVibration::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rVibration::getDTI() const {
+    return rVibration::DTI;
+}
 
-rVibration::MyDTI rVibration::DTI("rVibration", &::cResource::DTI, 136ul, 0u, 0u);
-
-MtObject* rVibration::MyDTI::newInstance() const {
-    return new (16u) rVibration;
+MT_CTSTR rVibration::getExt() const {
+    return "vib";
 }
 

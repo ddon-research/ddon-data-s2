@@ -14,23 +14,23 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cMagicChantParam::getDTI() const {
-    return cMagicChantParam::DTI;
-}
-
-void cMagicChantParam::createProperty(MtPropertyList& s) {
-}
-
 inline cMagicChantParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cMagicChantParam::MyDTI cMagicChantParam::DTI("cMagicChantParam", &::MtObject::DTI, 416ul, 0u, 0u);
+
+inline rMagicChantParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rMagicChantParam::MyDTI rMagicChantParam::DTI("rMagicChantParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cMagicChantParam::MyDTI::newInstance() const {
     return new (16u) cMagicChantParam;
 }
 
-const MtDTI& rMagicChantParam::getDTI() const {
-    return rMagicChantParam::DTI;
+MtObject* rMagicChantParam::MyDTI::newInstance() const {
+    return new (16u) rMagicChantParam;
+}
+
+void cMagicChantParam::createProperty(MtPropertyList& s) {
 }
 
 bool rMagicChantParam::loadData(MtDataReader& in, cMagicChantParam* pData) {
@@ -89,24 +89,24 @@ bool rMagicChantParam::loadData(MtDataReader& in, cMagicChantParam* pData) {
     return true;
 }
 
+void rMagicChantParam::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+}
+
+const MtDTI& cMagicChantParam::getDTI() const {
+    return cMagicChantParam::DTI;
+}
+
+const MtDTI& rMagicChantParam::getDTI() const {
+    return rMagicChantParam::DTI;
+}
+
 MT_CTSTR rMagicChantParam::getExt() const {
     return "chant";
 }
 
 u32 rMagicChantParam::getDataVersion() const {
     return 17;
-}
-
-void rMagicChantParam::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-}
-
-inline rMagicChantParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rMagicChantParam::MyDTI rMagicChantParam::DTI("rMagicChantParam", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rMagicChantParam::MyDTI::newInstance() const {
-    return new (16u) rMagicChantParam;
 }
 
 template cMagicChantParam* rTbl2<cMagicChantParam>::getData(unsigned int);

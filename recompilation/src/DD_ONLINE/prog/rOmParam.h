@@ -274,20 +274,6 @@ inline cOmParam::cOmParam()
     }
 }
 
-inline bool rOmParam::saveData(MtDataWriter& out) {
-    out.writeU32(mMagic);
-    out.writeU16(cOmParam::DATA_VERSION);
-    out.writeU16(0);
-    out.writeU32(mArray.length());
-    for (u32 i = 0; i < mArray.length(); i++) {
-        cOmParam* pData = getData(i);
-        if (pData != nullptr) {
-            saveData(out, pData);
-        }
-    }
-    return true;
-}
-
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -295,6 +281,20 @@ inline bool rOmParam::saveData(MtDataWriter& out) {
 
 inline cOmParam* rOmParam::getData(u32 Idx) {
     return static_cast<cOmParam*>(getDataBase(Idx));
+}
+
+inline bool rOmParam::saveData(MtDataWriter& out) {
+    out.writeU32(mMagic);
+    out.writeU16(cOmParam::DATA_VERSION);
+    out.writeU16(0);
+    out.writeU32(mArray.length());
+    for (u32 i = 0; i < mArray.length(); i++) {
+        cOmParam* pData = static_cast<cOmParam*>(mArray[i]);
+        if (pData != nullptr) {
+            saveData(out, pData);
+        }
+    }
+    return true;
 }
 
 inline void* rOmParam::operator new(size_t sz, u32 align) {

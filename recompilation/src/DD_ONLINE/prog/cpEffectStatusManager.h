@@ -194,6 +194,15 @@ inline cpEffectStatusManager::~cpEffectStatusManager() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cEffectStatus::deleteHandle() {
+    if (mpEfcHandle != nullptr) {
+        if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcHandle)) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, mEndType);
+        }
+        mpEfcHandle = nullptr;
+    }
+}
+
 inline void cEffectStatus::deleteHandle(u32 endType) {
     if (mpEfcHandle != nullptr) {
         if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcHandle)) {
@@ -203,10 +212,37 @@ inline void cEffectStatus::deleteHandle(u32 endType) {
     }
 }
 
+inline bool cEffectStatus::updateHandle() {
+    return static_cast<sEffectExt*>(sEffect::getInstance())->updateEffectHandlePtr(&mpEfcHandle);
+}
+
+inline void cEffectStatus::updateSyncFlag(u64 syncFlag) {
+    if (mpEfcHandle != nullptr) {
+        if (mSyncFlag != 0 && (mSyncFlag & syncFlag) == 0) {
+            if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcHandle)) {
+                static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, mEndType);
+                mpEfcHandle = nullptr;
+            }
+        }
+    }
+}
+
+inline void cpEffectStatusManager::clearSyncFlag() {
+    mSyncFlag = 0;
+}
+
+inline void cpEffectStatusManager::copySyncFlagtoOld() {
+    mSyncFlagOld = mSyncFlag;
+}
+
 inline cpEffectStatusManager::cpEffectStatusManager() {
     this->mSyncFlag = 0;
     this->mSyncFlagOld = 0;
     this->mEffectArray.mAutoDelete = true;
+}
+
+inline void cpEffectStatusManager::offSyncFlag(u64 flag) {
+    mSyncFlag &= ~flag;
 }
 
 inline void cpEffectStatusManager::onSyncFlag(u64 flag) {

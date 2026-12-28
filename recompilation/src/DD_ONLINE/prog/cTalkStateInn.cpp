@@ -44,8 +44,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateInn::getDTI() const {
-    return cTalkStateInn::DTI;
+inline cTalkStateInn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateInn::MyDTI cTalkStateInn::DTI("cTalkStateInn", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateInn::MyDTI::newInstance() const {
+    return new (16u) cTalkStateInn;
 }
 
 void* cTalkStateInn::operator new(size_t sz, u32 align) {
@@ -269,9 +273,36 @@ void cTalkStateInn::routineDisp() {
     }
 }
 
-__attribute__((weak)) void cTalkStateInn::routineStay() {
-    DDON_STUB("cTalkStateInn::routineStay")
-    /* stub */
+void cTalkStateInn::routineStay() {
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
+        return;
+    }
+    const u32 inn_id = sNpcManager::getInstance()->getFunctionParam(static_cast<u32>(pTalkCp->getNpcId()), 7u);
+    u32 maxHp = 0;
+    PawnHpVec pawnMaxHpList;
+    pawnMaxHpList.setAutoDelete(true);
+    if (sPlayerManager::getInstance()->getMyPlayer() != nullptr && sPlayerManager::getInstance()->getMyPlayer()->getContextPlayerInfo() != nullptr) {
+        maxHp = static_cast<u32>(sPlayerManager::getInstance()->getMyPlayer()->getContextPlayerInfo()->getFinalMaxHP());
+        u32 cur = 0;
+        cContextInstHm* p_pawn = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 0);
+        while (p_pawn != nullptr) {
+            cContextPlayerInfo* p_pl_info = cContextInterface::getContextPlayerInfo(p_pawn);
+            if (p_pl_info != nullptr) {
+                CDataPawnHp* pPawnHp = new (16u) CDataPawnHp(cContextInterface::getPawnId(p_pawn), static_cast<u32>(p_pl_info->getFinalMaxHP()));
+                if (pPawnHp != nullptr) {
+                    pawnMaxHpList.add(pPawnHp);
+                }
+            }
+            p_pawn = sContextManager::getInstance()->getMyPawnPartyContextSequential(cur, 0);
+        }
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->stayInn(inn_id, maxHp, pawnMaxHpList)) {
+        setRno0(R0_STAY_WAIT, 0);
+    } else {
+        setRno0(R0_END, 0);
+    }
 }
 
 cTalkStateInn::cTalkStateInn() {
@@ -283,12 +314,8 @@ cTalkStateInn::~cTalkStateInn() {
 void cTalkStateInn::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateInn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateInn::MyDTI cTalkStateInn::DTI("cTalkStateInn", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateInn::MyDTI::newInstance() const {
-    return new (16u) cTalkStateInn;
+const MtDTI& cTalkStateInn::getDTI() const {
+    return cTalkStateInn::DTI;
 }
 
 template MtTypedArray<CDataPawnHp>::~MtTypedArray();

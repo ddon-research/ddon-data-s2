@@ -12,16 +12,53 @@
 #define DDON_STUB(name)
 #endif
 
+void stl_replace(MtString& str, const MtString& from, const MtString& to);
+using MT_CHAR = char;
+using MT_CTSTR = const MT_CHAR*;
+MtString stl_substr_before(MtString& str, MT_CTSTR p);
 extern via::path::DrivePathInfo elf_DrivePaths_24fc7e0[2] __asm__("_ZN3via4pathL10DrivePathsE") __attribute__((visibility("hidden")));
 
-__attribute__((weak)) MtString via::path::getMtFitDirectory(MT_CTSTR path) {
-    DDON_STUB("via::path::getMtFitDirectory")
-    __builtin_unreachable();
+MtString via::path::getMtFitDirectory(MT_CTSTR path) {
+    u32 len = static_cast<u32>(strlen(path));
+    MT_STR ptr = new char[len + 1];
+    MT_STR tmp = ptr;
+    strcpy(ptr, path);
+    
+    MtString ret;
+    if (ptr[0] == '.') {
+        tmp += 2;
+    }
+    
+    if (ptr[len - 1] == '/' || ptr[len - 1] == '\\') {
+        ptr[len - 1] = '\0';
+    }
+    
+    ret = tmp;
+    
+    ::stl_replace(ret, "/", "\\");
+    ::stl_replace(ret, ":.\\", ":\\");
+    ::stl_replace(ret, ".\\", "");
+    
+    delete[] ptr;
+    
+    return ret;
 }
 
-__attribute__((weak)) MtString via::path::getDirectoryName(MT_CTSTR path) {
-    DDON_STUB("via::path::getDirectoryName")
-    __builtin_unreachable();
+MtString via::path::getDirectoryName(MT_CTSTR path) {
+    MtFilePath mfp(path);
+    MT_CTSTR dst = mfp.getDir();
+    MtString tmpStr(dst);
+    MtString dirStr(dst);
+    MT_CTSTR last = nullptr;
+    for (MT_CTSTR i = tmpStr.ptr(); i < tmpStr.ptr() + tmpStr.length(); i++) {
+        if (*i == '/') {
+            last = i;
+        }
+    }
+    if (last != nullptr) {
+        dirStr = ::stl_substr_before(tmpStr, last);
+    }
+    return dirStr;
 }
 
 __attribute__((weak)) u64 via::path::getMountPointAvailableSpace(via::path::DriveType mount_type, u32 mount_no) {

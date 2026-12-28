@@ -330,6 +330,11 @@ inline void* rParentRegionStatusParam::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "rRegionBreakInfo.h"
 
+inline MtAllocator* cChildRegionStatusParam::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cChildRegionStatusParam::DTI);
+}
+
 inline void cChildRegionStatusParam::operator delete[](void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cChildRegionStatusParam::DTI)->memFree(p_addr);
 }

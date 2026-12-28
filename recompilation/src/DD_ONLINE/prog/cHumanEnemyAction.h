@@ -288,6 +288,54 @@ inline void* cHumanActReturnTerritoryWarp::operator new(size_t sz, void* p_addr)
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 cHumanActAtkHerald::getMotAt() const {
+    switch (mpHuman->getContextInterface().getJob()) {
+    case nHuman::JOB_ID_01:
+        return nHuman::MOT_HUMAN_ENEMY_JOB01_ATK_HERALD_AT;
+    case nHuman::JOB_ID_02:
+        return nHuman::MOT_HUMAN_ENEMY_JOB02_ATK_HERALD_AT;
+    case nHuman::JOB_ID_03:
+        return nHuman::MOT_HUMAN_ENEMY_JOB03_ATK_HERALD_AT;
+    case nHuman::JOB_ID_04:
+        return nHuman::MOT_HUMAN_ENEMY_JOB04_ATK_HERALD_AT;
+    case nHuman::JOB_ID_05:
+        return nHuman::MOT_HUMAN_ENEMY_JOB05_ATK_HERALD_AT;
+    case nHuman::JOB_ID_06:
+        return nHuman::MOT_HUMAN_ENEMY_JOB06_ATK_HERALD_AT;
+    case nHuman::JOB_ID_07:
+        return nHuman::MOT_HUMAN_ENEMY_JOB07_ATK_HERALD_AT;
+    case nHuman::JOB_ID_08:
+        return nHuman::MOT_HUMAN_ENEMY_JOB08_ATK_HERALD_AT;
+    case nHuman::JOB_ID_09:
+        return nHuman::MOT_HUMAN_ENEMY_JOB09_ATK_HERALD_AT;
+    }
+    return nHuman::MOT_HUMAN_ENEMY_JOB01_ATK_HERALD_AT;
+}
+
+inline u32 cHumanActAtkHerald::getMotCm() const {
+    switch (mpHuman->getContextInterface().getJob()) {
+    case nHuman::JOB_ID_01:
+        return nHuman::MOT_HUMAN_ENEMY_JOB01_ATK_HERALD_CM;
+    case nHuman::JOB_ID_02:
+        return nHuman::MOT_HUMAN_ENEMY_JOB02_ATK_HERALD_CM;
+    case nHuman::JOB_ID_03:
+        return nHuman::MOT_HUMAN_ENEMY_JOB03_ATK_HERALD_CM;
+    case nHuman::JOB_ID_04:
+        return nHuman::MOT_HUMAN_ENEMY_JOB04_ATK_HERALD_CM;
+    case nHuman::JOB_ID_05:
+        return nHuman::MOT_HUMAN_ENEMY_JOB05_ATK_HERALD_CM;
+    case nHuman::JOB_ID_06:
+        return nHuman::MOT_HUMAN_ENEMY_JOB06_ATK_HERALD_CM;
+    case nHuman::JOB_ID_07:
+        return nHuman::MOT_HUMAN_ENEMY_JOB07_ATK_HERALD_CM;
+    case nHuman::JOB_ID_08:
+        return nHuman::MOT_HUMAN_ENEMY_JOB08_ATK_HERALD_CM;
+    case nHuman::JOB_ID_09:
+        return nHuman::MOT_HUMAN_ENEMY_JOB09_ATK_HERALD_CM;
+    }
+    return nHuman::MOT_HUMAN_ENEMY_JOB01_ATK_HERALD_CM;
+}
+
 inline void* cHumanActAtkHerald::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cHumanActAtkHerald::DTI)->memAlloc(sz, align, ::cHumanActAtkHerald::DTI.::MtDTI::getID());
 }

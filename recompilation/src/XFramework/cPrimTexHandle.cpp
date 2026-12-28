@@ -10,8 +10,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cPrimTexHandle::getDTI() const {
-    return cPrimTexHandle::DTI;
+inline cPrimTexHandle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cPrimTexHandle::MyDTI cPrimTexHandle::DTI("cPrimTexHandle", &::cPrimObj::DTI, 32ul, 0u, 0u);
+
+MtObject* cPrimTexHandle::MyDTI::newInstance() const {
+    return new (16u) cPrimTexHandle;
 }
 
 cPrimTexHandle::cPrimTexHandle() {
@@ -24,21 +28,17 @@ cPrimTexHandle::cPrimTexHandle() {
 cPrimTexHandle::~cPrimTexHandle() {
 }
 
-__attribute__((weak)) u32 cPrimTexHandle::registerTexHandle(const nPrim::Texture& tex) {
-    DDON_STUB("cPrimTexHandle::registerTexHandle")
-    return {};
-}
-
 void cPrimTexHandle::reserveTexture() {
     mTextureSize = (sPrimitive::mpInstance)->sPrimitive::reserveTex(&mpTexture, &mCurrentIdx, 64u);
     mTextureNum = 0;
 }
 
-inline cPrimTexHandle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cPrimTexHandle::getDTI() const {
+    return cPrimTexHandle::DTI;
+}
 
-cPrimTexHandle::MyDTI cPrimTexHandle::DTI("cPrimTexHandle", &::cPrimObj::DTI, 32ul, 0u, 0u);
-
-MtObject* cPrimTexHandle::MyDTI::newInstance() const {
-    return new (16u) cPrimTexHandle;
+__attribute__((weak)) u32 cPrimTexHandle::registerTexHandle(const nPrim::Texture& tex) {
+    DDON_STUB("cPrimTexHandle::registerTexHandle")
+    return {};
 }
 

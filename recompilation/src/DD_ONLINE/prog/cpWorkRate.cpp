@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpWorkRate::getDTI() const {
-    return cpWorkRate::DTI;
+inline cpWorkRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpWorkRate::MyDTI cpWorkRate::DTI("cpWorkRate", &::cpComponent::DTI, 144ul, 0u, 0u);
+
+MtObject* cpWorkRate::MyDTI::newInstance() const {
+    return new (16u) cpWorkRate;
 }
 
 void* cpWorkRate::operator new(size_t sz, u32 align) {
@@ -66,22 +70,6 @@ void cpWorkRate::updatePtr() {
     mpModel = nullptr;
 }
 
-void cpWorkRate::createProperty(MtPropertyList& s) {
-    this->cpComponent::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "HitStop", &mSpeed[0], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Slow", &mSpeed[1], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "RATE2", &mSpeed[2], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "RATE3", &mSpeed[3], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "ASSASSIN_FINISH", &mSpeed[4], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "状態異常の「遅延」による変化", &mSpeed[5], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "状態異常の停止系(黄金化,石化,凍結)による変化", &mSpeed[6], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "敵用。状態変化による効果", &mSpeed[7], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "STAMINA切れガードブレイク", &mSpeed[8], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "状態異常の「浸食」による変化", &mSpeed[9], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "状態異常の怒りのけぞりによる効果", &mSpeed[10], 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRate", &mRate, 0u, 0u);
-}
-
 void cpWorkRate::update() {
     f32 t0 = mpModel->getDeltaTime();
     f32 t1 = sWorkRate::getInstance()->calcRaw(mTypeBit);
@@ -105,8 +93,28 @@ void cpWorkRate::reUpdateRate() {
     mpModel->mDeltaTime = mRate;
 }
 
+void cpWorkRate::createProperty(MtPropertyList& s) {
+    this->cpComponent::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "HitStop", &mSpeed[0], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Slow", &mSpeed[1], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "RATE2", &mSpeed[2], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "RATE3", &mSpeed[3], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ASSASSIN_FINISH", &mSpeed[4], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "状態異常の「遅延」による変化", &mSpeed[5], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "状態異常の停止系(黄金化,石化,凍結)による変化", &mSpeed[6], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "敵用。状態変化による効果", &mSpeed[7], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "STAMINA切れガードブレイク", &mSpeed[8], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "状態異常の「浸食」による変化", &mSpeed[9], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "状態異常の怒りのけぞりによる効果", &mSpeed[10], 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRate", &mRate, 0u, 0u);
+}
+
 void cpWorkRate::setSpeed(f32 spd, cpWorkRate::RATE_INDEX Idx) {
     mSpeed[Idx] = spd;
+}
+
+f32 cpWorkRate::getSpeed(cpWorkRate::RATE_INDEX Idx) const {
+    return mSpeed[Idx];
 }
 
 void cpWorkRate::setTypeBit(u32 typeBit) {
@@ -125,15 +133,7 @@ f32 cpWorkRate::getSpeedAll() const {
     return mSpeed[10] * (mSpeed[9] * (mSpeed[8] * (mSpeed[7] * (mSpeed[6] * (mSpeed[5] * (mSpeed[4] * (mSpeed[3] * (mSpeed[2] * (mSpeed[0] * mSpeed[1])))))))));
 }
 
-f32 cpWorkRate::getSpeed(cpWorkRate::RATE_INDEX Idx) const {
-    return mSpeed[Idx];
-}
-
-inline cpWorkRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpWorkRate::MyDTI cpWorkRate::DTI("cpWorkRate", &::cpComponent::DTI, 144ul, 0u, 0u);
-
-MtObject* cpWorkRate::MyDTI::newInstance() const {
-    return new (16u) cpWorkRate;
+const MtDTI& cpWorkRate::getDTI() const {
+    return cpWorkRate::DTI;
 }
 

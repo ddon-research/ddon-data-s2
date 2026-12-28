@@ -27,20 +27,34 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rStageConnect::getDTI() const {
-    return rStageConnect::DTI;
+MtObject* rStageConnect::Data::MyDTI::newInstance() const {
+    return new (16u) rStageConnect::Data;
+}
+
+void rStageConnect::Data::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPartsNo", &mPartsNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMapGroup", &mMapGroup, 0u, 0u);
+}
+
+MtObject* rStageConnect::Connect::MyDTI::newInstance() const {
+    return new (16u) rStageConnect::Connect;
+}
+
+void rStageConnect::Connect::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGoal", &mGoal, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIndexNum", &mIndexNum, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex[0], 32u, 6u);
+}
+
+MtObject* rStageConnect::MyDTI::newInstance() const {
+    return new (16u) rStageConnect;
 }
 
 rStageConnect::~rStageConnect() {
     destruct();
-}
-
-MT_CTSTR rStageConnect::getExt() const {
-    return "scc";
-}
-
-MT_CTSTR rStageConnect::getName() const {
-    return "rStageConnect";
 }
 
 void rStageConnect::destruct() {
@@ -107,22 +121,6 @@ bool rStageConnect::load(MtStream& in) {
     return true;
 }
 
-rStageConnect::Data* rStageConnect::getConnector(u32 index) {
-    return &mpConnectorArray[index];
-}
-
-u32 rStageConnect::getConnectorNum() const {
-    return mConnectorNum;
-}
-
-rStageConnect::Connect* rStageConnect::getConnection(u32 index) {
-    return &mpConnectionArray[index];
-}
-
-u32 rStageConnect::getConnectionNum() const {
-    return mConnectionNum;
-}
-
 u32 rStageConnect::getMarKerPos(MtVector3& currentPos, MtVector3& targetPos, nMarker::cMarkerInfo& outputMarkersInfo) {
     if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
         return 0;
@@ -168,38 +166,40 @@ u32 rStageConnect::getMarKerPosSub(u32 currentPartNo, u32 targetPartNo, nMarker:
     return num;
 }
 
-MtObject* rStageConnect::MyDTI::newInstance() const {
-    return new (16u) rStageConnect;
-}
-
 const MtDTI& rStageConnect::Data::getDTI() const {
     return rStageConnect::Data::DTI;
-}
-
-void rStageConnect::Data::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mType", &mType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPartsNo", &mPartsNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMapGroup", &mMapGroup, 0u, 0u);
-}
-
-MtObject* rStageConnect::Data::MyDTI::newInstance() const {
-    return new (16u) rStageConnect::Data;
 }
 
 const MtDTI& rStageConnect::Connect::getDTI() const {
     return rStageConnect::Connect::DTI;
 }
 
-void rStageConnect::Connect::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGoal", &mGoal, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIndexNum", &mIndexNum, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex[0], 32u, 6u);
+const MtDTI& rStageConnect::getDTI() const {
+    return rStageConnect::DTI;
 }
 
-MtObject* rStageConnect::Connect::MyDTI::newInstance() const {
-    return new (16u) rStageConnect::Connect;
+MT_CTSTR rStageConnect::getExt() const {
+    return "scc";
+}
+
+MT_CTSTR rStageConnect::getName() const {
+    return "rStageConnect";
+}
+
+rStageConnect::Data* rStageConnect::getConnector(u32 index) {
+    return &mpConnectorArray[index];
+}
+
+u32 rStageConnect::getConnectorNum() const {
+    return mConnectorNum;
+}
+
+rStageConnect::Connect* rStageConnect::getConnection(u32 index) {
+    return &mpConnectionArray[index];
+}
+
+u32 rStageConnect::getConnectionNum() const {
+    return mConnectionNum;
 }
 
 inline rStageConnect::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

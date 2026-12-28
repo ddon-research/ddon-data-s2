@@ -18,13 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-void nCaplink::UserProfileGetAns::init() {
-    ::memset(static_cast<void*>(&mUserProfile), 0, 1704ul);
-    this->::nCaplink::ContextListener::init();
-}
+inline nCaplink::UserProfileGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& nCaplink::UserProfileGetReqCtx::getDTI() const {
-    return nCaplink::UserProfileGetReqCtx::DTI;
+nCaplink::UserProfileGetReqCtx::MyDTI nCaplink::UserProfileGetReqCtx::DTI("UserProfileGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 200ul, 0u, 0u);
+
+MtObject* nCaplink::UserProfileGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserProfileGetReqCtx;
 }
 
 void* nCaplink::UserProfileGetReqCtx::operator new(size_t sz, u32 align) {
@@ -129,14 +128,6 @@ void nCaplink::UserProfileGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::UserProfileGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::UserProfileGetReqCtx::MyDTI nCaplink::UserProfileGetReqCtx::DTI("UserProfileGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 200ul, 0u, 0u);
-
-MtObject* nCaplink::UserProfileGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::UserProfileGetReqCtx;
 }
 
 void nCaplink::UserProfileGetReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -658,5 +649,14 @@ void nCaplink::UserProfileGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::UserProfileGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::UserProfileGetReqCtx::getDTI() const {
+    return nCaplink::UserProfileGetReqCtx::DTI;
+}
+
+void nCaplink::UserProfileGetAns::init() {
+    ::memset(static_cast<void*>(&mUserProfile), 0, 1704ul);
+    this->::nCaplink::ContextListener::init();
 }
 

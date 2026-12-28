@@ -23,8 +23,12 @@
 using u32 = unsigned int;
 namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
 
-const MtDTI& cParticleGeneratorMassBillboard::getDTI() const {
-    return cParticleGeneratorMassBillboard::DTI;
+inline cParticleGeneratorMassBillboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorMassBillboard::MyDTI cParticleGeneratorMassBillboard::DTI("cParticleGeneratorMassBillboard", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorMassBillboard::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorMassBillboard;
 }
 
 void* cParticleGeneratorMassBillboard::operator new(size_t sz, u32 align) {
@@ -79,9 +83,54 @@ void cParticleGeneratorMassBillboard::draw(cDraw* pDraw, s32 Transparency, u8*) 
     }
 }
 
-__attribute__((weak)) bool cParticleGeneratorMassBillboard::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
-    DDON_STUB("cParticleGeneratorMassBillboard::initParticle")
-    return {};
+__attribute__((weak)) void cParticleGeneratorMassBillboard::drawParticleMassBillboardLoop(cDraw* pDraw, s32 Transparency) {
+    DDON_STUB("cParticleGeneratorMassBillboard::drawParticleMassBillboardLoop")
+    /* stub */
+}
+
+__attribute__((weak)) void cParticleGeneratorMassBillboard::drawParticleCullingMassBillboardLoop(cDraw* pDraw, s32 Transparency) {
+    DDON_STUB("cParticleGeneratorMassBillboard::drawParticleCullingMassBillboardLoop")
+    /* stub */
+}
+
+bool cParticleGeneratorMassBillboard::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
+    if (!cParticleGenerator::initParticle(pParticle, Param)) {
+        return false;
+    }
+    rEffectList::EFL_PARTICLE_MASS_BILLBOARD* pMassBillboardParam = static_cast<rEffectList::EFL_PARTICLE_MASS_BILLBOARD*>(mpParticleParam);
+    cMassBillboard* pMassBillboard = static_cast<cMassBillboard*>(pParticle);
+    cParticleAnimParam animParam;
+    initParticleAnimParam(pParticle, animParam);
+    pMassBillboard->initAnim(mpResourceInfo->getAnim(), animParam);
+    initParticleIntensity(pParticle);
+    nEffect::KEYFRAME_INDEX* pIndex = pMassBillboardParam->getKeyframeColorParam();
+    MtColor color;
+    if (pIndex != nullptr) {
+        u32 keyframeRate = getParticleRandFix8();
+        color = ::nEffect::calcKeyframeColor(pIndex, getKeyframeTimer(pIndex, pParticle), keyframeRate);
+        if (!pIndex->InitOnlyFlag) {
+            pParticle->enableStatus(cParticle::PTCL_STATUS_KEYFRAME_COLOR);
+        }
+        pMassBillboard->initSrcColorKeyframeRate(keyframeRate);
+    } else {
+        color = calcSrcColor();
+    }
+    pMassBillboard->initSrcColor(color);
+    pMassBillboard->initColor(calcLifeColor(pMassBillboard->getSrcColor(), Param.mLifeRate));
+    f32 scale = initParticleScale(pParticle, 0.0f);
+    pMassBillboard->initSize(scale * mParticleScale);
+    if (mParticleCullingOffset != 0) {
+        getParticleCulling(pParticle)->init(pMassBillboardParam->getCullingParam(), mpJoint->getWorldMatrix());
+    }
+    if (getColorCorrectType() != 0) {
+        MtColor color = pMassBillboard->getCurColor();
+        u32 intensity = pParticle->getCurIntIntensity();
+        mpOwner->correctColorIntensity(this, &color, 1, &intensity);
+        pMassBillboard->initColor(color);
+        pParticle->initIntIntensity(intensity);
+    }
+    setVolumeBlendRate(pParticle);
+    return pParticle->isEnable();
 }
 
 bool cParticleGeneratorMassBillboard::moveParticleLoop() {
@@ -135,21 +184,7 @@ bool cParticleGeneratorMassBillboard::moveParticleMassBillboard(cParticle* pPart
     return true;
 }
 
-__attribute__((weak)) void cParticleGeneratorMassBillboard::drawParticleMassBillboardLoop(cDraw* pDraw, s32 Transparency) {
-    DDON_STUB("cParticleGeneratorMassBillboard::drawParticleMassBillboardLoop")
-    /* stub */
-}
-
-__attribute__((weak)) void cParticleGeneratorMassBillboard::drawParticleCullingMassBillboardLoop(cDraw* pDraw, s32 Transparency) {
-    DDON_STUB("cParticleGeneratorMassBillboard::drawParticleCullingMassBillboardLoop")
-    /* stub */
-}
-
-inline cParticleGeneratorMassBillboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorMassBillboard::MyDTI cParticleGeneratorMassBillboard::DTI("cParticleGeneratorMassBillboard", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorMassBillboard::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorMassBillboard;
+const MtDTI& cParticleGeneratorMassBillboard::getDTI() const {
+    return cParticleGeneratorMassBillboard::DTI;
 }
 

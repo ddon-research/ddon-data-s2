@@ -17,12 +17,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rLandInfo::getDTI() const {
-    return rLandInfo::DTI;
-}
+inline rLandInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rLandInfo::getExt() const {
-    return "lai";
+rLandInfo::MyDTI rLandInfo::DTI("rLandInfo", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rLandInfo::cLandInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLandInfo::cLandInfo::MyDTI rLandInfo::cLandInfo::DTI("rLandInfo::cLandInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rLandInfo::cLandInfo::cLandAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLandInfo::cLandInfo::cLandAreaInfo::MyDTI rLandInfo::cLandInfo::cLandAreaInfo::DTI("rLandInfo::cLandInfo::cLandAreaInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* rLandInfo::MyDTI::newInstance() const {
+    return new (16u) rLandInfo;
 }
 
 rLandInfo::~rLandInfo() {
@@ -83,16 +91,8 @@ bool rLandInfo::load(MtStream& in) {
     return false;
 }
 
-inline rLandInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLandInfo::MyDTI rLandInfo::DTI("rLandInfo", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rLandInfo::MyDTI::newInstance() const {
-    return new (16u) rLandInfo;
-}
-
-const MtDTI& rLandInfo::cLandInfo::getDTI() const {
-    return rLandInfo::cLandInfo::DTI;
+MtObject* rLandInfo::cLandInfo::MyDTI::newInstance() const {
+    return new (16u) rLandInfo::cLandInfo;
 }
 
 rLandInfo::cLandInfo::~cLandInfo() {
@@ -128,16 +128,8 @@ void rLandInfo::cLandInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAreaArray", static_cast<MtObject*>(&mAreaArray), 0u, 0u);
 }
 
-inline rLandInfo::cLandInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLandInfo::cLandInfo::MyDTI rLandInfo::cLandInfo::DTI("rLandInfo::cLandInfo", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* rLandInfo::cLandInfo::MyDTI::newInstance() const {
-    return new (16u) rLandInfo::cLandInfo;
-}
-
-const MtDTI& rLandInfo::cLandInfo::cLandAreaInfo::getDTI() const {
-    return rLandInfo::cLandInfo::cLandAreaInfo::DTI;
+MtObject* rLandInfo::cLandInfo::cLandAreaInfo::MyDTI::newInstance() const {
+    return new (16u) rLandInfo::cLandInfo::cLandAreaInfo;
 }
 
 rLandInfo::cLandInfo::cLandAreaInfo::~cLandAreaInfo() {
@@ -147,17 +139,25 @@ void rLandInfo::cLandInfo::cLandAreaInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mAreaId", &mAreaId, 0u, 0u);
 }
 
-inline rLandInfo::cLandInfo::cLandAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLandInfo::cLandInfo::cLandAreaInfo::MyDTI rLandInfo::cLandInfo::cLandAreaInfo::DTI("rLandInfo::cLandInfo::cLandAreaInfo", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* rLandInfo::cLandInfo::cLandAreaInfo::MyDTI::newInstance() const {
-    return new (16u) rLandInfo::cLandInfo::cLandAreaInfo;
+const MtDTI& rLandInfo::getDTI() const {
+    return rLandInfo::DTI;
 }
 
-template MtTypedArray<rLandInfo::cLandInfo::cLandAreaInfo>::~MtTypedArray();
+MT_CTSTR rLandInfo::getExt() const {
+    return "lai";
+}
+
+const MtDTI& rLandInfo::cLandInfo::getDTI() const {
+    return rLandInfo::cLandInfo::DTI;
+}
+
+const MtDTI& rLandInfo::cLandInfo::cLandAreaInfo::getDTI() const {
+    return rLandInfo::cLandInfo::cLandAreaInfo::DTI;
+}
 
 template MtTypedArray<rLandInfo::cLandInfo>::~MtTypedArray();
+
+template MtTypedArray<rLandInfo::cLandInfo::cLandAreaInfo>::~MtTypedArray();
 
 template void nDDOIO::readMtArray(MtDataReader&, MtTypedArray<rLandInfo::cLandInfo>&);
 

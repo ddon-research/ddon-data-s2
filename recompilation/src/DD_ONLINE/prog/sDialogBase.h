@@ -168,7 +168,10 @@ inline sDialogBase* sDialogBase::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/sGUI.h"
+#include "sGUIExt.h"
 
+#include <stdio.h>
 inline void sDialogBase::clearStInfo(nDialog::stInfo& info) {
     info.handle = 0xffffffff;
     info.type = nDialog::DLOG_TYPE_DISPONLY;
@@ -202,6 +205,45 @@ inline void sDialogBase::deleteOrder(s32 info_id) {
     }
 }
 
+inline const nDialog::stInfo& sDialogBase::getCurrentInfo() {
+    // workaround
+    extern const nDialog::stInfo elf_DLOG_INVALID_INFO_1bf47a8 __asm__("_ZN7nDialogL17DLOG_INVALID_INFOE") __attribute__((visibility("hidden")));
+    s32 index = mInfoOrderTbl[0];
+    if (index >= 0) {
+        return mInfo[index];
+    }
+    return elf_DLOG_INVALID_INFO_1bf47a8;
+}
+
+inline MT_CTSTR sDialogBase::getMsg(nDialog::MSG_NO msgNo) {
+    if (sDialogBase::msgTbl[msgNo].msgId >= 0) {
+        return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemNetwork(), sDialogBase::msgTbl[msgNo].msgId);
+    }
+    return sDialogBase::msgTbl[msgNo].pStr;
+}
+
+inline nDialog::RESULT sDialogBase::getResult(u32 handle, bool auto_end) {
+    nDialog::stInfo* pInfo = getInfo(handle);
+    if (pInfo == nullptr || pInfo->state == nDialog::STATE_NONE) {
+        return nDialog::RLT_NONE;
+    }
+    if (pInfo->state != nDialog::STATE_END) {
+        return nDialog::RLT_CONTINUE;
+    }
+    nDialog::RESULT result = pInfo->result;
+    if (auto_end) {
+        pInfo->state = nDialog::STATE_NONE;
+    }
+    return result;
+}
+
+inline void sDialogBase::insertOrder(s32 orderId, s32 info_id) {
+    for (s32 i = 7; i > orderId; --i) {
+        mInfoOrderTbl[i] = mInfoOrderTbl[i - 1];
+    }
+    mInfoOrderTbl[orderId] = info_id;
+}
+
 __attribute__((used)) inline void sDialogBase::reset() {
     for (u32 i = 0; i < 8; i++) {
         mInfo[i].id = i;
@@ -212,12 +254,20 @@ __attribute__((used)) inline void sDialogBase::reset() {
     mAutoCloseTimer = 0.0f;
 }
 
+inline void sDialogBase::setFunction(nDialog::stInfo& info, nDialog::FUNC f) {
+    info.function = f;
+}
+
 inline void sDialogBase::setReqReturnLauncher(bool bFlg) {
     mIsReqReturnLauncher = bFlg;
 }
 
 inline void sDialogBase::setReqReturnTitle(bool bFlg) {
     mIsReqReturnTitle = bFlg;
+}
+
+inline void sDialogBase::setResult(nDialog::stInfo& info, nDialog::RESULT rlt) {
+    info.result = rlt;
 }
 
 inline MtAllocator* sDialogBase::getAllocator() {

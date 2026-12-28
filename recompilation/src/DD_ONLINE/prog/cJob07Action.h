@@ -1639,9 +1639,86 @@ inline void* cJob07NormalBase::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpAltitudeFallCtrl.h"
+
+inline u32 cJob07AttackAirL01::getCollisionIndex(u8 heightLevel) {
+    switch (heightLevel) {
+    case cpAltitudeFallCtrl::HEIGHT_LEVEL_1:
+        return 32;
+    case cpAltitudeFallCtrl::HEIGHT_LEVEL_2:
+        return 33;
+    case cpAltitudeFallCtrl::HEIGHT_LEVEL_3:
+        return 34;
+    }
+    return 0;
+}
+
+inline bool cJob07Custom03MajinStab::checkRunDistance() {
+    mRunDistance += mpHuman->mMoveVelocity.length() * mpHuman->getDeltaTime();
+    f32 endDistance;
+    if (mSkillLv >= nHuman::HM_SKILL_LV_06) {
+        endDistance = mpHuman->getJobAdjustParam(22);
+    } else {
+        endDistance = mpHuman->getJobAdjustParam(21);
+    }
+    return mRunDistance >= endDistance;
+}
 
 inline void* cJob07Custom10WindmillSword::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cJob07Custom10WindmillSword::DTI)->memAlloc(sz, align, ::cJob07Custom10WindmillSword::DTI.::MtDTI::getID());
+}
+
+inline cJob07Custom11PurificationBringerLoop::cJob07Custom11PurificationBringerLoop() {
+    mIsMove = false;
+    mIsCharge = false;
+}
+
+inline MtAllocator* cJob07Custom11PurificationBringerLoop::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob07Custom11PurificationBringerLoop::DTI);
+}
+
+inline void* cJob07Custom11PurificationBringerLoop::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob07Custom11PurificationBringerLoop::DTI.::MtDTI::getID());
+}
+
+inline cJob07Custom12CaelumMitte::cJob07Custom12CaelumMitte() {
+    // unproven
+}
+
+inline MtAllocator* cJob07Custom12CaelumMitte::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob07Custom12CaelumMitte::DTI);
+}
+
+inline void* cJob07Custom12CaelumMitte::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob07Custom12CaelumMitte::DTI.::MtDTI::getID());
+}
+
+inline cJob07Custom12CaelumMitteJump::cJob07Custom12CaelumMitteJump() {
+    // unproven
+}
+
+inline MtAllocator* cJob07Custom12CaelumMitteJump::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob07Custom12CaelumMitteJump::DTI);
+}
+
+inline void* cJob07Custom12CaelumMitteJump::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob07Custom12CaelumMitteJump::DTI.::MtDTI::getID());
+}
+
+inline cJob07Custom12CaelumMitteLand::cJob07Custom12CaelumMitteLand() {
+    mIsHitMain = false;
+    mIsHitMainEnd = false;
+    mHeightLevel = 0;
+    mMainIndex = 0;
+    mFollowIndex = 0;
+}
+
+inline MtAllocator* cJob07Custom12CaelumMitteLand::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob07Custom12CaelumMitteLand::DTI);
+}
+
+inline void* cJob07Custom12CaelumMitteLand::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob07Custom12CaelumMitteLand::DTI.::MtDTI::getID());
 }
 
 inline cJob07CustomBase::cJob07CustomBase() : mJustAction(false) {

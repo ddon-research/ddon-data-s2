@@ -65,12 +65,53 @@ static const u32 GACHA_INFO_FLOW[4] = {
 };
 }
 
-const MtDTI& uGUIBoxGachaInfo::getDTI() const {
-    return uGUIBoxGachaInfo::DTI;
+MtObject* uGUIBoxGachaInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIBoxGachaInfo;
 }
 
 void* uGUIBoxGachaInfo::operator new(size_t sz, u32 align) {
     return uGUIBoxGachaInfo::getAllocator()->memAlloc(sz, align, uGUIBoxGachaInfo::DTI.getID());
+}
+
+MtObject* uGUIBoxGachaInfo::cItemInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIBoxGachaInfo::cItemInfo;
+}
+
+MtObject* uGUIBoxGachaInfo::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUIBoxGachaInfo::cListItem;
+}
+
+MtObject* uGUIBoxGachaInfo::cLotList::MyDTI::newInstance() const {
+    return new (16u) uGUIBoxGachaInfo::cLotList;
+}
+
+MtObject* uGUIBoxGachaInfo::cListInfo::MyDTI::newInstance() const {
+    uGUIBoxGachaInfo::cListInfo* t1 = static_cast<uGUIBoxGachaInfo::cListInfo*>(MtMemoryAllocator::getAllocator(uGUIBoxGachaInfo::cListInfo::DTI)->memAlloc(sizeof(uGUIBoxGachaInfo::cListInfo), 16u, uGUIBoxGachaInfo::cListInfo::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    // workaround
+    new (t1) uGUIBoxGachaInfo::cListInfo(*t1);
+    new (&t1->mItemInfo) uGUIBoxGachaInfo::cItemInfo();
+    return t1;
+}
+
+MtObject* uGUIBoxGachaInfo::cLotInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIBoxGachaInfo::cLotInfo;
+}
+
+MtObject* uGUIBoxGachaInfo::cSumList::MyDTI::newInstance() const {
+    return new (16u) uGUIBoxGachaInfo::cSumList;
+}
+
+uGUIBoxGachaInfo::stList::stList() : mpObjPolyMaskTop(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr), mpInstBar(nullptr), mListTop(0.0f), mListOffset(0.0f), mCursorOffset(MtVector2::Zero) {
 }
 
 uGUIBoxGachaInfo::~uGUIBoxGachaInfo() {
@@ -104,6 +145,148 @@ __attribute__((weak)) void uGUIBoxGachaInfo::setup() {
     /* stub */
 }
 
+u32 uGUIBoxGachaInfo::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+void uGUIBoxGachaInfo::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    if (pInfoBase == nullptr) {
+        return;
+    }
+    setupListItem(static_cast<cListItem*>(pItemBase), static_cast<cListInfo*>(pInfoBase), index, false);
+}
+
+void uGUIBoxGachaInfo::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    cGUIUtility::setVisible(pItem->mpInstItemlistNull, false);
+    pItem->mpInstItemlistNull->setExecute(false);
+}
+
+void uGUIBoxGachaInfo::setupListLot(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    if (pInfoBase == nullptr) {
+        return;
+    }
+    setupListLot(static_cast<cLotList*>(pItemBase), static_cast<cLotInfo*>(pInfoBase), index, false);
+}
+
+void uGUIBoxGachaInfo::hideListLot(uGUIBase::cScrollListItemBase* pLotBase) {
+    if (pLotBase == nullptr) {
+        return;
+    }
+    cLotList* pLot = static_cast<cLotList*>(pLotBase);
+    if (pLot->mpInstNullLotlist == nullptr) {
+        return;
+    }
+    pLot->mpInstNullLotlist->setVisible(false);
+}
+
+u32 uGUIBoxGachaInfo::evCtrlDecide(cControl::Message* msg) {
+    if (mIsNowRequestBoughtItemNum) {
+        if (msg != nullptr) {
+            msg->changeSE = 0;
+        }
+    } else {
+        if (mCtrlType != 0) {
+            if (mFlowId <= 9u) {
+                if (((840u >> (mFlowId & 31u)) & 1u) != 0) {
+                    setInputEvent(66u);
+                }
+            }
+        } else {
+            setInputEvent(66u);
+        }
+    }
+    return 0;
+}
+
+u32 uGUIBoxGachaInfo::evCtrlUp(cControl::Message* msg) {
+    setInputEvent(71u);
+    return 0;
+}
+
+u32 uGUIBoxGachaInfo::evCtrlDown(cControl::Message* msg) {
+    setInputEvent(72u);
+    return 0;
+}
+
+u32 uGUIBoxGachaInfo::evCtrlStart(cControl::Message* msg) {
+    setInputEvent(70u);
+    return 0;
+}
+
+u32 uGUIBoxGachaInfo::evCtrlAdjustCursorH(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+u32 uGUIBoxGachaInfo::evCtrlBtnClick(cControl::Message* msg) {
+    if (msg->mouse_hit_id == 1) {
+        mGPBtn.uGUIBase::cReferenceUIButton::setFocus(true);
+        mResetBtn.uGUIBase::cReferenceUIButton::setFocus(true);
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->setCurrentPos(msg->mouse_hit_id, false);
+        }
+        setWindowActive(true);
+        mBtnCtrl = true;
+        if (mIsNowRequestBoughtItemNum) {
+            if (msg != nullptr) {
+                msg->changeSE = 0;
+            }
+        } else {
+            if (mCtrlType != 0) {
+                if (mFlowId <= 9u) {
+                    if (((840u >> (mFlowId & 31u)) & 1u) != 0) {
+                        setInputEvent(66u);
+                    }
+                }
+            } else {
+                setInputEvent(66u);
+            }
+        }
+    } else {
+        if (msg->mouse_hit_id == 0) {
+            mGPBtn.uGUIBase::cReferenceUIButton::setFocus(true);
+            mResetBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+            if (mpHCtrl != nullptr) {
+                mpHCtrl->setCurrentPos(msg->mouse_hit_id, false);
+            }
+            setWindowActive(true);
+            mBtnCtrl = true;
+            if (mIsNowRequestBoughtItemNum) {
+                if (msg != nullptr) {
+                    msg->changeSE = 0;
+                }
+            } else {
+                if (mCtrlType != 0) {
+                    if (mFlowId <= 9u) {
+                        if (((840u >> (mFlowId & 31u)) & 1u) != 0) {
+                            setInputEvent(66u);
+                        }
+                    }
+                } else {
+                    setInputEvent(66u);
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+u32 uGUIBoxGachaInfo::evCtrlTabLRMove(cControl::Message* msg) {
+    setInputEvent(69u);
+    return 0;
+}
+
 void uGUIBoxGachaInfo::kill() {
     this->uGUIBase::kill();
     if (mpDetail != nullptr) {
@@ -124,186 +307,6 @@ void uGUIBoxGachaInfo::kill() {
     }
     mpGUIRes->release();
     mpGUIRes = nullptr;
-}
-
-void uGUIBoxGachaInfo::setupListLot(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    if (pItemBase == nullptr) {
-        return;
-    }
-    if (pInfoBase == nullptr) {
-        return;
-    }
-    setupListLot(static_cast<cLotList*>(pItemBase), static_cast<cLotInfo*>(pInfoBase), index, false);
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::setupListLot(uGUIBoxGachaInfo::cLotList* pLot, uGUIBoxGachaInfo::cLotInfo* pInfo, u32 index, bool select) {
-    DDON_STUB("uGUIBoxGachaInfo::setupListLot")
-    /* stub */
-}
-
-void uGUIBoxGachaInfo::hideListLot(uGUIBase::cScrollListItemBase* pLotBase) {
-    if (pLotBase == nullptr) {
-        return;
-    }
-    cLotList* pLot = static_cast<cLotList*>(pLotBase);
-    if (pLot->mpInstNullLotlist == nullptr) {
-        return;
-    }
-    pLot->mpInstNullLotlist->setVisible(false);
-}
-
-void uGUIBoxGachaInfo::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    if (pItemBase == nullptr) {
-        return;
-    }
-    if (pInfoBase == nullptr) {
-        return;
-    }
-    setupListItem(static_cast<cListItem*>(pItemBase), static_cast<cListInfo*>(pInfoBase), index, false);
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::setupListItem(uGUIBoxGachaInfo::cListItem* pItem, uGUIBoxGachaInfo::cListInfo* pInfo, u32 index, bool select) {
-    DDON_STUB("uGUIBoxGachaInfo::setupListItem")
-    /* stub */
-}
-
-void uGUIBoxGachaInfo::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    if (pItemBase == nullptr) {
-        return;
-    }
-    cListItem* pItem = static_cast<cListItem*>(pItemBase);
-    cGUIUtility::setVisible(pItem->mpInstItemlistNull, false);
-    pItem->mpInstItemlistNull->setExecute(false);
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::refreshInfo() {
-    DDON_STUB("uGUIBoxGachaInfo::refreshInfo")
-    /* stub */
-}
-
-void uGUIBoxGachaInfo::restartFromBoughtBox() {
-    if (mIsBoughtBoxItemReqNow) {
-        mIsBoughtBoxItemReqReserv = true;
-    } else {
-        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
-            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIBoxGachaInfo::getBoughtBoxListRequestServer);
-            mServerCommandStatusRsv = 501;
-            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIBoxGachaInfo::getBoughtBoxListCallBack);
-            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
-        } else {
-            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIBoxGachaInfo::getBoughtBoxListRequestServer);
-            mServerCommandStatus = 501;
-            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIBoxGachaInfo::getBoughtBoxListCallBack);
-            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
-            mServerRno = 0;
-            mServerResult = 0;
-        }
-    }
-    mGetItemNum = 0;
-}
-
-void uGUIBoxGachaInfo::adjustCursor(bool isFocus) {
-    if (mCtrlType == 0) {
-        return;
-    }
-    if (!mBtnCtrl) {
-        mGPBtn.setFocus(false);
-        mResetBtn.setFocus(false);
-        return;
-    }
-    s32 t0;
-    if (mpHCtrl != nullptr) {
-        t0 = mpHCtrl->mCurrentPos;
-    } else {
-        t0 = 0;
-    }
-    mSummary.mbFocus[0] = t0 == 0;
-    mSummary.mbFocus[1] = t0 == 1;
-    if (isFocus) {
-        if (t0 != 0) {
-            mGPBtn.setFocus(false);
-            mResetBtn.setFocus(true);
-        } else {
-            mGPBtn.setFocus(true);
-            mResetBtn.setFocus(false);
-        }
-    }
-}
-
-void uGUIBoxGachaInfo::dlAbort() {
-    mSummary.mRefImageLoader.abort();
-}
-
-void uGUIBoxGachaInfo::setBoxFlag(bool flag) {
-    bool t0 = mBox;
-    mBox = flag;
-    if (t0 != flag) {
-        mInfoIndex = 0;
-    }
-    createLotList();
-    if (mpHCtrl != nullptr) {
-        if (!mBox) {
-            mpHCtrl->resetItemNum(1, static_cast<const u32*>(nullptr), 0);
-        } else {
-            mpHCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
-        }
-    }
-    if (mResetBtn.mpInstance != nullptr) {
-        mResetBtn.mpInstance->setVisible(mBox);
-    }
-    if (mBox) {
-        MT_CTSTR t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 54u);
-        cGUIObject* t2 = getObjectFromId(6u, 2u);
-        mCommon.mpObjMsgHeader = static_cast<cGUIObjMessage*>(t2);
-        setObjectMessage(t2, t1, 0u, false);
-        MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 55u);
-        cGUIObject* t6 = getObjectFromId(6u, 10u);
-        mCommon.mpObjMsgHeaderSub = static_cast<cGUIObjMessage*>(t6);
-        setObjectMessage(t6, t5, 0u, false);
-    } else {
-        MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 37u);
-        cGUIObject* t4 = getObjectFromId(6u, 2u);
-        mCommon.mpObjMsgHeader = static_cast<cGUIObjMessage*>(t4);
-        setObjectMessage(t4, t3, 0u, false);
-        MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 36u);
-        cGUIObject* t6 = getObjectFromId(6u, 10u);
-        mCommon.mpObjMsgHeaderSub = static_cast<cGUIObjMessage*>(t6);
-        setObjectMessage(t6, t5, 0u, false);
-    }
-    setMessageHorizontalInterval(static_cast<cGUIObj2D*>(mCommon.mpObjMsgHeader), static_cast<cGUIObj2D*>(mCommon.mpObjMsgHeaderSub), 8.0f, true);
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::createLotList() {
-    DDON_STUB("uGUIBoxGachaInfo::createLotList")
-    /* stub */
-}
-
-void uGUIBoxGachaInfo::gachaReset() {
-    sNetwork* t0 = sNetwork::getInstance();
-    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
-    nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES* t2 = t1->getBoxGachaListPacket();
-    s32 t4 = mInfoIndex;
-    MtObject* * t5 = t2->m_BoxGachaList.getBuffer();
-    MtObject* t6 = t5[t4];
-    sNetwork* t7 = sNetwork::getInstance();
-    cNetGameServer* t8 = static_cast<sNetworkExt*>(t7)->getGameServer();
-    const CDataBoxGachaInfo* pGachaInfo = static_cast<const CDataBoxGachaInfo*>(t6);
-    const u32 t9 = pGachaInfo->m_unId;
-    t8->getBoxGachaReset(t9);
-}
-
-bool uGUIBoxGachaInfo::getBoughtBoxListRequestServer() {
-    mIsBoughtBoxItemReqNow = true;
-    MtTypedArray<CDataGameItemStorage> storageArray;
-    storageArray.setAutoDelete(true);
-    CGameItemStorage* pStorage = new (16u) CDataGameItemStorage(15);
-    storageArray.add(pStorage);
-    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getItemStorageInfo(storageArray);
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::getBoughtBoxListCallBack() {
-    DDON_STUB("uGUIBoxGachaInfo::getBoughtBoxListCallBack")
-    /* stub */
 }
 
 void uGUIBoxGachaInfo::updatePtr() {
@@ -350,9 +353,360 @@ void uGUIBoxGachaInfo::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBoxGachaInfo::updateWait);
 }
 
-__attribute__((weak)) void uGUIBoxGachaInfo::updateWait() {
-    DDON_STUB("uGUIBoxGachaInfo::updateWait")
-    /* stub */
+void uGUIBoxGachaInfo::init() {
+    setObjectMessage(mSummary.mpObjImgMsg, getGMDMsg(39, 0), 0, false);
+    cGUIUtility::setVisible(mSummary.mpObjImgMsg, false);
+    for (u32 i = 0; i < 20; ++i) {
+        mList.mListCtrl.addItem(&mList.mList[i]);
+    }
+    for (u32 i = 0; i < 20; ++i) {
+        mResult.mListCtrl.addItem(&mResult.mList[i]);
+    }
+    for (u32 i = 0; i < 15; ++i) {
+        mLotList.mListCtrl.addItem(&mLotList.mList[i]);
+    }
+    createLotList();
+    adjustTabCursor(false);
+}
+
+void uGUIBoxGachaInfo::updateWait() {
+    if (mpGPShop == nullptr) {
+        if (isWindowActive()) {
+            listLotUpdate();
+            mLotList.mListCtrl.update(getDeltaTime());
+        }
+        mInfoIndex = getCtrlPos(mLotList.mListCtrl.getCtrl());
+        refreshInfo();
+        updatePriceInfo();
+        mCommon.mClose.update();
+        if (isWindowActive()) {
+            const INFO_GROUP gp = static_cast<INFO_GROUP>(mpTabCtrl->getCurrentPos());
+            switch (gp) {
+            case INFO_GROUP_SUMMARY:
+                mCommon.mScrollCtrl.update(getDeltaTime());
+                break;
+            case INFO_GROUP_ITEMLIST:
+            case INFO_GROUP_RESULT:
+                updateDetail();
+                updateItem();
+                break;
+            default:
+                break;
+            }
+        }
+        updateBtnGuide();
+        updateJpegLoader();
+        if (updateDialog()) {
+            mIsOpenDialog = true;
+        } else {
+            mIsOpenDialog = false;
+            if (!mIsValidCtrl) {
+                setItemDetailEnable(false);
+                setWindowActive(false);
+            }
+        }
+    }
+}
+
+void uGUIBoxGachaInfo::adjustTabCursor(bool isFocus) {
+    const u32 tCtrl = getCtrlPos(mpTabCtrl);
+    
+    for (u32 i = 0; i < 4; ++i) {
+        mCommon.mTab.setFocus(i, i == tCtrl, true);
+    }
+    selectFlow(GACHA_INFO_FLOW[tCtrl]);
+    
+    if (mCtrlType != 0) {
+        adjustCursor(isFocus);
+    }
+}
+
+void uGUIBoxGachaInfo::refreshInfo() {
+    mIsRefresh = false;
+    if (mInfoIndex == mInfoIndexOld && !mIsForceRefresh) {
+        return;
+    }
+    mIsForceRefresh = false;
+    mIsRefresh = true;
+    s32 num = 0;
+    if (mBox) {
+        num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBoxGachaListPacket()->m_BoxGachaList.size();
+    } else {
+        num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaListPacket()->m_GachaList.size();
+    }
+    if (mInfoIndex < 0 || mInfoIndex >= num) {
+        return;
+    }
+    mInfoIndexOld = mInfoIndex;
+    MtString imageAddr;
+    MT_CTSTR detail;
+    if (mBox) {
+        const CDataBoxGachaInfo* pGachaInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBoxGachaListPacket()->m_BoxGachaList[mInfoIndex];
+        imageAddr = pGachaInfo->m_wstrImageAddr;
+        detail = pGachaInfo->m_wstrDetail.ptr();
+    } else {
+        const CDataGachaInfo* pGachaInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaListPacket()->m_GachaList[mInfoIndex];
+        imageAddr = pGachaInfo->m_wstrImageAddr;
+        detail = pGachaInfo->m_wstrDetail.ptr();
+    }
+    createList();
+    createResultList();
+    setObjectMessage(mSummary.mpObjImgMsg, getGMDMsg(39, 0), 0, false);
+    mSummary.mRefImageLoader.request(imageAddr);
+    cGUIUtility::setVisible(mSummary.mpObjImgMsg, false);
+    updatePriceInfo();
+    createListSummary();
+    setObjectMessage(mDetail.mpObjDetailMsg, detail, 0, false);
+    if (mFlowId != 6) {
+        for (u32 i = 0; i < 20; ++i) {
+            mList.mList[i].mpInstItemlistNull->setVisible(false);
+        }
+    }
+    if (mFlowId != 3) {
+        for (u32 i = 0; i < 8; ++i) {
+            mSummary.mSumList[i].mpInstNull->setVisible(false);
+        }
+    }
+    if (mFlowId != 9) {
+        for (u32 i = 0; i < 20; ++i) {
+            mResult.mList[i].mpInstItemlistNull->setVisible(false);
+        }
+    }
+    if (mFlowId == 3 || mFlowId == 8 || mFlowId == 9) {
+        mCommon.mScrollBar.setVisible(false);
+    }
+    selectFlow(mFlowId);
+}
+
+void uGUIBoxGachaInfo::updatePriceInfo() {
+    if (mInfoIndex < 0) {
+        return;
+    }
+    s32 size = 0;
+    if (mBox) {
+        size = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBoxGachaListPacket()->m_BoxGachaList.size();
+    } else {
+        size = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaListPacket()->m_GachaList.size();
+    }
+    if (mInfoIndex >= size) {
+        return;
+    }
+    mBtnFlag = GACHA_BTN_NONE;
+    if (mBoughtItemNum >= 400) {
+        setBtnFlag(GACHA_BTN_BOUGHT_BOX_MAX);
+    }
+    if (mBox) {
+        u32 num = 0;
+        for (u32 i = 0; i < 5; ++i) {
+            num += mItemDraw[i];
+        }
+        if (num == 0) {
+            mResetBtn.setEnable(false);
+        } else {
+            mResetBtn.setEnable(true);
+        }
+    }
+    if (isBtnFlag(GACHA_BTN_BOUGHT_BOX_MAX)) {
+        mGPBtn.setEnable(false);
+    }
+}
+
+void uGUIBoxGachaInfo::updateDetail() {
+    if (mpDetail == nullptr) {
+        return;
+    }
+    if (mBtnCtrl != true && mCtrlType == 1) {
+        if (mFlowId == 6) {
+            if (mList.mListCtrl.length() != 0) {
+                u32 pos = mList.mListCtrl.getDetailPos();
+                cListInfo* info = static_cast<cListInfo*>(mList.mListCtrl.getInfo(pos));
+                if (info != nullptr) {
+                    u32 id = info->mItemInfo.mItemId;
+                    rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(id);
+                    if (pParam != nullptr) {
+                        mpDetail->setItemParam(nullptr, pParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+                        if (static_cast<s32>(mpDetail->mRefPageDot.getDispPageNum()) >= 2 && mpDetail->isVisible()) {
+                            mIsDetailMulti = true;
+                        }
+                        setItemDetailEnable(true);
+                        return;
+                    }
+                }
+            }
+        } else if (mFlowId == 9) {
+            if (mResult.mListCtrl.length() != 0) {
+                u32 pos = mResult.mListCtrl.getDetailPos();
+                cListInfo* info = static_cast<cListInfo*>(mResult.mListCtrl.getInfo(pos));
+                if (info != nullptr) {
+                    u32 id = info->mItemInfo.mItemId;
+                    rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(id);
+                    if (pParam != nullptr) {
+                        mpDetail->setItemParam(nullptr, pParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+                        if (static_cast<s32>(mpDetail->mRefPageDot.getDispPageNum()) >= 2 && mpDetail->isVisible()) {
+                            mIsDetailMulti = true;
+                        }
+                        setItemDetailEnable(true);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    setItemDetailEnable(false);
+}
+
+void uGUIBoxGachaInfo::updateItem() {
+    if (isWindowActive() && mCtrlType != 0) {
+        if (mFlowId == 6) {
+            mList.mListCtrl.update(getDeltaTime());
+        }
+        if (mFlowId == 9) {
+            mResult.mListCtrl.update(getDeltaTime());
+        }
+    } else {
+        mList.mListCtrl.clearCursorFocus();
+        mResult.mListCtrl.clearCursorFocus();
+    }
+    for (u32 i = 0; i < 20; i++) {
+        mList.mList[i].mIcon.update();
+        mResult.mList[i].mIcon.update();
+    }
+}
+
+void uGUIBoxGachaInfo::updateJpegLoader() {
+    mSummary.mRefImageLoader.update(getDeltaTime());
+    if (mSummary.mRefImageLoader.isReplaceTex()) {
+        if (mSummary.mRefImageLoader.isHaveTicket()) {
+            if (mSummary.mRefImageLoader.isFail()) {
+                if (mSummary.mpInstImgLoadAnm != nullptr) {
+                    mSummary.mpInstImgLoadAnm->setVisible(false);
+                }
+                if (mSummary.mpObjImgMsg != nullptr) {
+                    mSummary.mpObjImgMsg->setVisible(true);
+                }
+            } else {
+                if (mSummary.mpInstImgLoadAnm != nullptr) {
+                    mSummary.mpInstImgLoadAnm->setVisible(true);
+                }
+                if (mSummary.mpObjImgMsg != nullptr) {
+                    mSummary.mpObjImgMsg->setVisible(false);
+                }
+            }
+        } else {
+            if (mSummary.mpInstImgLoadAnm != nullptr) {
+                mSummary.mpInstImgLoadAnm->setVisible(false);
+            }
+            if (mSummary.mpObjImgMsg != nullptr) {
+                mSummary.mpObjImgMsg->setVisible(false);
+            }
+        }
+    } else {
+        if (mSummary.mRefImageLoader.isFail()) {
+            if (mSummary.mpInstImgLoadAnm != nullptr) {
+                mSummary.mpInstImgLoadAnm->setVisible(false);
+            }
+            if (mSummary.mpObjImgMsg != nullptr) {
+                mSummary.mpObjImgMsg->setVisible(true);
+            }
+        } else {
+            if (mSummary.mpInstImgLoadAnm != nullptr) {
+                mSummary.mpInstImgLoadAnm->setVisible(true);
+            }
+            if (mSummary.mpObjImgMsg != nullptr) {
+                mSummary.mpObjImgMsg->setVisible(false);
+            }
+        }
+    }
+}
+
+bool uGUIBoxGachaInfo::updateDialog() {
+    if (mpGUISystemMsg == nullptr || mIsDrawGacha) {
+        return false;
+    }
+    if (mpGUISystemMsg->mResult == RESULT_EXIT) {
+        switch (mpGUISystemMsg->getSerialNo()) {
+        case 0:
+            if (mpGUISystemMsg->getChoicePos(-1) == 0) {
+                mIsDrawGacha = true;
+                mpTabCtrl->setCurrentPos(3, false);
+                evAdjustTab();
+            }
+            break;
+        case 1: {
+            const cLotInfo* info = getLotInfo(mInfoIndex);
+            s32 pos = mpGUISystemMsg->getChoicePos(-1);
+            if (pos >= 0 && pos < static_cast<s32>(mChoice)) {
+                mPlay = pos;
+                setupDialogSettlement();
+                return true;
+            }
+            break;
+        }
+        case 5: {
+            const cLotInfo* info = getLotInfo(mInfoIndex);
+            s32 pos = mpGUISystemMsg->getChoicePos(-1);
+            if (pos >= 0 && pos < static_cast<s32>(mChoice)) {
+                u32 play;
+                u32 price = 0;
+                s32 drawid = -1;
+                s32 draw = -1;
+                if (mChoiceSettlement[pos] >= PRICE_MAX) {
+                    mSettlement = CT_SETTLEMENT;
+                    play = info->mPlay[mPlay].mType;
+                    price = info->mPlay[mPlay].mPriceCT[mChoiceSettlement[pos] - PRICE_MAX];
+                    drawid = info->mPlay[mPlay].mDrawIdCT[mChoiceSettlement[pos] - PRICE_MAX];
+                    draw = info->mPlay[mPlay].mDrawCT[mChoiceSettlement[pos] - PRICE_MAX];
+                } else {
+                    mSettlement = GP_SETTLEMENT;
+                    play = info->mPlay[mPlay].mType;
+                    price = info->mPlay[mPlay].mPriceGP[mChoiceSettlement[pos]];
+                    drawid = info->mPlay[mPlay].mDrawIdGP[mChoiceSettlement[pos]];
+                    draw = info->mPlay[mPlay].mDrawGP[mChoiceSettlement[pos]];
+                }
+                if (mpGUISystemMsg != nullptr) {
+                    mpGUISystemMsg->exitGUI();
+                }
+                mpGUISystemMsg = nullptr;
+                static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+                checkPriceInfo(mSettlement, price, play, draw);
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setGachaBuy(info->mId, mSettlement, price, play, drawid);
+                if (!dispError()) {
+                    if (mBox) {
+                        u32 num = 0;
+                        for (u32 i = 0; i < 5; i++) {
+                            num += mItemNum[i] - mItemDraw[i];
+                        }
+                        if (play > num) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(82, 0), 1, nullptr, nullptr, num, 0, true);
+                            return true;
+                        }
+                    }
+                    setupDialog();
+                }
+                return true;
+            }
+            break;
+        }
+        case 2:
+            if (mpGUISystemMsg->getChoicePos(-1) == 0) {
+                mIsResetGacha = true;
+            }
+            break;
+        case 4:
+            if (mpGUISystemMsg->getChoicePos(-1) == 0) {
+                mIsGPShop = true;
+            }
+            break;
+        }
+        if (mpGUISystemMsg != nullptr) {
+            mpGUISystemMsg->exitGUI();
+        }
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+        setWindowActive(true);
+        mIsValidCtrl = true;
+    }
+    return true;
 }
 
 void uGUIBoxGachaInfo::updateExit() {
@@ -545,208 +899,49 @@ void uGUIBoxGachaInfo::moveInput() {
     v35_3->executeCtrl();
 }
 
-__attribute__((weak)) void uGUIBoxGachaInfo::moveEvent() {
-    DDON_STUB("uGUIBoxGachaInfo::moveEvent")
-    /* stub */
-}
-
-void uGUIBoxGachaInfo::init() {
-    // Approximate from the ELF
-    cGUIObjMessage* t0 = mSummary.mpObjImgMsg;
-    setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 39u), 0u, false);
-    if (mSummary.mpObjImgMsg != nullptr) {
-        mSummary.mpObjImgMsg->setVisible(false);
-    }
-    u32 v0_0 = mList.mListCtrl.mItemArray.mLength;
-    u32 v0_3 = mList.mListCtrl.mItemArray.mBufsiz;
-    unsigned int i0_10 = 19968;
-    u32 v1_0;
-    u32 v1_3;
-    for (;;) {
-        if (v0_0 < v0_3) {
-            mList.mListCtrl.mItemArray.mLength = v0_0 + 1u;
-            mList.mListCtrl.mItemArray.mpArray[v0_0] = reinterpret_cast<MtObject*>(reinterpret_cast<char*>(this) + i0_10);
-            v1_0 = v0_0 + 1u;
-            v1_3 = v0_3;
-        } else {
-            void* t1 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(v0_3 + 32u) * 8, 16u);
-            memset(t1, 0, static_cast<size_t>(v0_3 + 32u) * 8);
-            memcpy(t1, static_cast<const void*>(mList.mListCtrl.mItemArray.mpArray), static_cast<size_t>(mList.mListCtrl.mItemArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mList.mListCtrl.mItemArray.mpArray));
-            mList.mListCtrl.mItemArray.mpArray = static_cast<MtObject* *>(t1);
-            mList.mListCtrl.mItemArray.mBufsiz = v0_3 + 32u;
-            u32 t2 = mList.mListCtrl.mItemArray.mLength;
-            mList.mListCtrl.mItemArray.mLength = t2 + 1u;
-            mList.mListCtrl.mItemArray.mpArray[t2] = reinterpret_cast<MtObject*>(reinterpret_cast<char*>(this) + i0_10);
-            v1_0 = t2 + 1u;
-            v1_3 = v0_3 + 32u;
-        }
-        if ((i0_10 + 560u) != 31168) {
-            v0_0 = v1_0;
-            v0_3 = v1_3;
-            i0_10 = i0_10 + 560u;
-        } else {
-            break;
-        }
-    }
-    u32 v3_0 = mResult.mListCtrl.mItemArray.mLength;
-    u32 v3_3 = mResult.mListCtrl.mItemArray.mBufsiz;
-    unsigned int i3_10 = 32352;
-    u32 v4_0;
-    u32 v4_3;
-    for (;;) {
-        if (v3_0 < v3_3) {
-            mResult.mListCtrl.mItemArray.mLength = v3_0 + 1u;
-            mResult.mListCtrl.mItemArray.mpArray[v3_0] = reinterpret_cast<MtObject*>(reinterpret_cast<char*>(this) + i3_10);
-            v4_0 = v3_0 + 1u;
-            v4_3 = v3_3;
-        } else {
-            void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(v3_3 + 32u) * 8, 16u);
-            memset(t3, 0, static_cast<size_t>(v3_3 + 32u) * 8);
-            memcpy(t3, static_cast<const void*>(mResult.mListCtrl.mItemArray.mpArray), static_cast<size_t>(mResult.mListCtrl.mItemArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mResult.mListCtrl.mItemArray.mpArray));
-            mResult.mListCtrl.mItemArray.mpArray = static_cast<MtObject* *>(t3);
-            mResult.mListCtrl.mItemArray.mBufsiz = v3_3 + 32u;
-            u32 t4 = mResult.mListCtrl.mItemArray.mLength;
-            mResult.mListCtrl.mItemArray.mLength = t4 + 1u;
-            mResult.mListCtrl.mItemArray.mpArray[t4] = reinterpret_cast<MtObject*>(reinterpret_cast<char*>(this) + i3_10);
-            v4_0 = t4 + 1u;
-            v4_3 = v3_3 + 32u;
-        }
-        if ((i3_10 + 560u) != 43552) {
-            v3_0 = v4_0;
-            v3_3 = v4_3;
-            i3_10 = i3_10 + 560u;
-        } else {
-            break;
-        }
-    }
-    u32 v6_0 = mLotList.mListCtrl.mItemArray.mLength;
-    u32 v6_3 = mLotList.mListCtrl.mItemArray.mBufsiz;
-    unsigned int i6_10 = 3496;
-    u32 v7_0;
-    u32 v7_3;
-    for (;;) {
-        if (v6_0 < v6_3) {
-            mLotList.mListCtrl.mItemArray.mLength = v6_0 + 1u;
-            mLotList.mListCtrl.mItemArray.mpArray[v6_0] = reinterpret_cast<MtObject*>(reinterpret_cast<char*>(this) + i6_10);
-            v7_0 = v6_0 + 1u;
-            v7_3 = v6_3;
-        } else {
-            void* t5 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(v6_3 + 32u) * 8, 16u);
-            memset(t5, 0, static_cast<size_t>(v6_3 + 32u) * 8);
-            memcpy(t5, static_cast<const void*>(mLotList.mListCtrl.mItemArray.mpArray), static_cast<size_t>(mLotList.mListCtrl.mItemArray.mLength) * 8);
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mLotList.mListCtrl.mItemArray.mpArray));
-            mLotList.mListCtrl.mItemArray.mpArray = static_cast<MtObject* *>(t5);
-            mLotList.mListCtrl.mItemArray.mBufsiz = v6_3 + 32u;
-            u32 t6 = mLotList.mListCtrl.mItemArray.mLength;
-            mLotList.mListCtrl.mItemArray.mLength = t6 + 1u;
-            mLotList.mListCtrl.mItemArray.mpArray[t6] = reinterpret_cast<MtObject*>(reinterpret_cast<char*>(this) + i6_10);
-            v7_0 = t6 + 1u;
-            v7_3 = v6_3 + 32u;
-        }
-        if ((i6_10 + 736u) != 14536) {
-            v6_0 = v7_0;
-            v6_3 = v7_3;
-            i6_10 = i6_10 + 736u;
-        } else {
-            break;
-        }
-    }
-    createLotList();
-    adjustTabCursor(false);
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::createList() {
-    DDON_STUB("uGUIBoxGachaInfo::createList")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::createListBox() {
-    DDON_STUB("uGUIBoxGachaInfo::createListBox")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::createListSummary() {
-    DDON_STUB("uGUIBoxGachaInfo::createListSummary")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::createResultList() {
-    DDON_STUB("uGUIBoxGachaInfo::createResultList")
-    /* stub */
-}
-
-void uGUIBoxGachaInfo::createFree(cGUIInstAnimation* pCaption, cGUIObjMessage* pText) {
-    bool t0 = mBox;
-    sNetwork* t1 = sNetwork::getInstance();
-    cNetGameServer* t2 = static_cast<sNetworkExt*>(t1)->getGameServer();
-    if (t0) {
-        nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES* t3 = t2->getBoxGachaListPacket();
-        s32 t5 = mInfoIndex;
-        MtObject* * t6 = t3->m_BoxGachaList.getBuffer();
-        MtObject* t7 = t6[t5];
-        const CDataBoxGachaInfo* pGachaInfo = static_cast<const CDataBoxGachaInfo*>(t7);
-        MtString::STRING* t8 = pGachaInfo->m_wstrFreeSpaceText.value;
-        setObjectMessage(static_cast<cGUIObject*>(pText), static_cast<CDataBoxGachaInfo*>(t7)->m_wstrFreeSpaceText.ptr(), 0u, false);
+void uGUIBoxGachaInfo::setupDialog() {
+    s32 num = 0;
+    if (mBox) {
+        num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBoxGachaListPacket()->m_BoxGachaList.size();
     } else {
-        nUserSession::CPacket_S2C_GACHA_LIST_RES* t9 = t2->getGachaListPacket();
-        s32 t11 = mInfoIndex;
-        MtObject* * t12 = t9->m_GachaList.getBuffer();
-        MtObject* t13 = t12[t11];
-        cGUIObject* t14 = getObjectFromId(static_cast<cGUIInstance*>(pCaption), 2u);
-        const CDataGachaInfo* pGachaInfo = static_cast<const CDataGachaInfo*>(t13);
-        MtString::STRING* t16 = pGachaInfo->m_wstrWeightDispTitle.value;
-        setObjectMessage(t14, static_cast<CDataGachaInfo*>(t13)->m_wstrWeightDispTitle.ptr(), 0u, false);
-        MtString::STRING* t18 = pGachaInfo->m_wstrWeightDispText.value;
-        setObjectMessage(static_cast<cGUIObject*>(pText), static_cast<CDataGachaInfo*>(t13)->m_wstrWeightDispText.ptr(), 0u, false);
+        num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaListPacket()->m_GachaList.size();
     }
-}
-
-void uGUIBoxGachaInfo::adjustTabCursor(bool isFocus) {
-    const u32 tCtrl = getCtrlPos(mpTabCtrl);
-    
-    for (u32 i = 0; i < 4; ++i) {
-        mCommon.mTab.setFocus(i, i == tCtrl, true);
-    }
-    selectFlow(GACHA_INFO_FLOW[tCtrl]);
-    
-    if (mCtrlType != 0) {
-        adjustCursor(isFocus);
-    }
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::selectFlow(u32 flowID) {
-    DDON_STUB("uGUIBoxGachaInfo::selectFlow")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::updateDetail() {
-    DDON_STUB("uGUIBoxGachaInfo::updateDetail")
-    /* stub */
-}
-
-void uGUIBoxGachaInfo::updateItem() {
-    if (isWindowActive() && mCtrlType != 0) {
-        if (mFlowId == 6) {
-            mList.mListCtrl.update(getDeltaTime());
+    if (mInfoIndex >= 0 && mInfoIndex < num) {
+        if (mpGUISystemMsg != nullptr) {
+            mpGUISystemMsg->exitGUI();
         }
-        if (mFlowId == 9) {
-            mResult.mListCtrl.update(getDeltaTime());
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+        mpGUISystemMsg = new (16u) uGUISystemMsg(0, 0, false);
+        if (mpGUISystemMsg != nullptr) {
+            mpGUISystemMsg->setSerialNo(0);
+            cLotInfo* info = getLotInfo(mInfoIndex);
+            u32 price = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaPrice();
+            u32 draw_num = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaDrawNum();
+            mpGUISystemMsg->setMsgAnalyzeWorkText(0, info->mGachaName.ptr(), -1);
+            MtStringEx<128> str("");
+            str.format(getGMDMsg(76, 0), draw_num);
+            mpGUISystemMsg->setMsgAnalyzeWorkText(1, str, -1);
+            if (price == 0) {
+                str.format(getGMDMsg(63, 0));
+            } else if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaSettlementId() == 1) {
+                str.format(getGMDMsg(78, 0), price);
+            } else {
+                str.format(getGMDMsg(79, 0), price);
+            }
+            mpGUISystemMsg->setMsgAnalyzeWorkText(2, str, -1);
+            mpGUISystemMsg->setText(getGMDMsg(75, 0), -1);
+            mpGUISystemMsg->setMode(2);
+            mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 9), 0, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4), 0, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(0, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            mpGUISystemMsg->setPointerPosPrio(8);
+            sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpGUISystemMsg, getUnitGroup());
+            mpGUISystemMsg->setBasePointerPriority(getNextBasePointerPriority(), 0);
+            mIsOpenDialog = true;
         }
-    } else {
-        mList.mListCtrl.clearCursorFocus();
-        mResult.mListCtrl.clearCursorFocus();
     }
-    for (u32 i = 0; i < 20; i++) {
-        mList.mList[i].mIcon.update();
-        mResult.mList[i].mIcon.update();
-    }
-}
-
-__attribute__((weak)) void uGUIBoxGachaInfo::setupDialog() {
-    DDON_STUB("uGUIBoxGachaInfo::setupDialog")
-    /* stub */
 }
 
 void uGUIBoxGachaInfo::setupDialogReset() {
@@ -876,155 +1071,6 @@ void uGUIBoxGachaInfo::setupDialogGPShop() {
             mIsOpenDialog = true;
         }
     }
-}
-
-void uGUIBoxGachaInfo::setupDialogSettlement() {
-    cLotInfo* info = getLotInfo(mInfoIndex);
-    if (info != nullptr) {
-        if (mpGUISystemMsg != nullptr) {
-            mpGUISystemMsg->exitGUI();
-        }
-        mpGUISystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
-        mpGUISystemMsg = new (16u) uGUISystemMsg(0, 0, false);
-        if (mpGUISystemMsg != nullptr) {
-            mpGUISystemMsg->setSerialNo(5);
-            mpGUISystemMsg->setMode(uGUISystemMsg::MODE_LIST);
-            mpGUISystemMsg->setText(getGMDMsg(92, 0), -1);
-            u32 cancel = 0;
-            for (u32 i = 0; i < PRICE_MAX; i++) {
-                if (info->mPlay[mPlay].mPriceGP[i] >= 0) {
-                    if (info->mPlay[mPlay].mPriceGP[i] == 0) {
-                        mpGUISystemMsg->addChoiceInfo(getGMDMsg(63, 0), 0, nHuman::JOB_ID_NONE, -1, true);
-                    } else {
-                        MtStringEx<128> str("");
-                        str.format(getGMDMsg(78, 0), info->mPlay[mPlay].mPriceGP[i]);
-                        mpGUISystemMsg->addChoiceInfo(str, 0, nHuman::JOB_ID_NONE, -1, true);
-                    }
-                    mChoiceSettlement[cancel] = i;
-                    cancel++;
-                    if (info->mPlay[mPlay].mSaleGP[i]) {
-                        break;
-                    }
-                }
-            }
-            for (u32 i = 0; i < PRICE_MAX; i++) {
-                if (info->mPlay[mPlay].mPriceCT[i] >= 0) {
-                    if (info->mPlay[mPlay].mPriceCT[i] == 0) {
-                        mpGUISystemMsg->addChoiceInfo(getGMDMsg(63, 0), 0, nHuman::JOB_ID_NONE, -1, true);
-                    } else {
-                        MtStringEx<128> str("");
-                        str.format(getGMDMsg(79, 0), info->mPlay[mPlay].mPriceCT[i]);
-                        mpGUISystemMsg->addChoiceInfo(str, 0, nHuman::JOB_ID_NONE, -1, true);
-                    }
-                    mChoiceSettlement[cancel] = i + PRICE_MAX;
-                    cancel++;
-                    if (info->mPlay[mPlay].mSaleCT[i]) {
-                        break;
-                    }
-                }
-            }
-            mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4), 0, nHuman::JOB_ID_NONE, -1, true);
-            mpGUISystemMsg->setDefaultChoicePos(0, -1);
-            mpGUISystemMsg->setCancelChoicePos(cancel, -1);
-            mpGUISystemMsg->setPointerPosPrio(8);
-            sUnit* pUnit = sUnit::getInstance();
-            pUnit->addBottom(static_cast<MOVE_LINE>(pUnit->getNextMoveLineId(getMoveLine())), mpGUISystemMsg, getUnitGroup());
-            mpGUISystemMsg->setBasePointerPriority(getNextBasePointerPriority(), 0);
-            mIsOpenDialog = true;
-            mChoice = cancel;
-        }
-    }
-}
-
-bool uGUIBoxGachaInfo::updateDialog() {
-    if (mpGUISystemMsg == nullptr || mIsDrawGacha) {
-        return false;
-    }
-    if (mpGUISystemMsg->mResult == RESULT_EXIT) {
-        switch (mpGUISystemMsg->getSerialNo()) {
-        case 0:
-            if (mpGUISystemMsg->getChoicePos(-1) == 0) {
-                mIsDrawGacha = true;
-                mpTabCtrl->setCurrentPos(3, false);
-                evAdjustTab();
-            }
-            break;
-        case 1: {
-            const cLotInfo* info = getLotInfo(mInfoIndex);
-            s32 pos = mpGUISystemMsg->getChoicePos(-1);
-            if (pos >= 0 && pos < static_cast<s32>(mChoice)) {
-                mPlay = pos;
-                setupDialogSettlement();
-                return true;
-            }
-            break;
-        }
-        case 5: {
-            const cLotInfo* info = getLotInfo(mInfoIndex);
-            s32 pos = mpGUISystemMsg->getChoicePos(-1);
-            if (pos >= 0 && pos < static_cast<s32>(mChoice)) {
-                u32 play;
-                u32 price = 0;
-                s32 drawid = -1;
-                s32 draw = -1;
-                if (mChoiceSettlement[pos] >= PRICE_MAX) {
-                    mSettlement = CT_SETTLEMENT;
-                    play = info->mPlay[mPlay].mType;
-                    price = info->mPlay[mPlay].mPriceCT[mChoiceSettlement[pos] - PRICE_MAX];
-                    drawid = info->mPlay[mPlay].mDrawIdCT[mChoiceSettlement[pos] - PRICE_MAX];
-                    draw = info->mPlay[mPlay].mDrawCT[mChoiceSettlement[pos] - PRICE_MAX];
-                } else {
-                    mSettlement = GP_SETTLEMENT;
-                    play = info->mPlay[mPlay].mType;
-                    price = info->mPlay[mPlay].mPriceGP[mChoiceSettlement[pos]];
-                    drawid = info->mPlay[mPlay].mDrawIdGP[mChoiceSettlement[pos]];
-                    draw = info->mPlay[mPlay].mDrawGP[mChoiceSettlement[pos]];
-                }
-                if (mpGUISystemMsg != nullptr) {
-                    mpGUISystemMsg->exitGUI();
-                }
-                mpGUISystemMsg = nullptr;
-                static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
-                checkPriceInfo(mSettlement, price, play, draw);
-                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setGachaBuy(info->mId, mSettlement, price, play, drawid);
-                if (!dispError()) {
-                    if (mBox) {
-                        u32 num = 0;
-                        for (u32 i = 0; i < 5; i++) {
-                            num += mItemNum[i] - mItemDraw[i];
-                        }
-                        if (play > num) {
-                            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(82, 0), 1, nullptr, nullptr, num, 0, true);
-                            return true;
-                        }
-                    }
-                    setupDialog();
-                }
-                return true;
-            }
-            break;
-        }
-        case 2:
-            if (mpGUISystemMsg->getChoicePos(-1) == 0) {
-                mIsResetGacha = true;
-            }
-            break;
-        case 4:
-            if (mpGUISystemMsg->getChoicePos(-1) == 0) {
-                mIsGPShop = true;
-            }
-            break;
-        }
-        if (mpGUISystemMsg != nullptr) {
-            mpGUISystemMsg->exitGUI();
-        }
-        mpGUISystemMsg = nullptr;
-        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
-        setWindowActive(true);
-        mIsValidCtrl = true;
-    }
-    return true;
 }
 
 void uGUIBoxGachaInfo::setupPlayDialog() {
@@ -1198,59 +1244,382 @@ void uGUIBoxGachaInfo::setupPlayDialog() {
     }
 }
 
-__attribute__((weak)) void uGUIBoxGachaInfo::updatePriceInfo() {
-    DDON_STUB("uGUIBoxGachaInfo::updatePriceInfo")
+void uGUIBoxGachaInfo::setupDialogSettlement() {
+    cLotInfo* info = getLotInfo(mInfoIndex);
+    if (info != nullptr) {
+        if (mpGUISystemMsg != nullptr) {
+            mpGUISystemMsg->exitGUI();
+        }
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+        mpGUISystemMsg = new (16u) uGUISystemMsg(0, 0, false);
+        if (mpGUISystemMsg != nullptr) {
+            mpGUISystemMsg->setSerialNo(5);
+            mpGUISystemMsg->setMode(uGUISystemMsg::MODE_LIST);
+            mpGUISystemMsg->setText(getGMDMsg(92, 0), -1);
+            u32 cancel = 0;
+            for (u32 i = 0; i < PRICE_MAX; i++) {
+                if (info->mPlay[mPlay].mPriceGP[i] >= 0) {
+                    if (info->mPlay[mPlay].mPriceGP[i] == 0) {
+                        mpGUISystemMsg->addChoiceInfo(getGMDMsg(63, 0), 0, nHuman::JOB_ID_NONE, -1, true);
+                    } else {
+                        MtStringEx<128> str("");
+                        str.format(getGMDMsg(78, 0), info->mPlay[mPlay].mPriceGP[i]);
+                        mpGUISystemMsg->addChoiceInfo(str, 0, nHuman::JOB_ID_NONE, -1, true);
+                    }
+                    mChoiceSettlement[cancel] = i;
+                    cancel++;
+                    if (info->mPlay[mPlay].mSaleGP[i]) {
+                        break;
+                    }
+                }
+            }
+            for (u32 i = 0; i < PRICE_MAX; i++) {
+                if (info->mPlay[mPlay].mPriceCT[i] >= 0) {
+                    if (info->mPlay[mPlay].mPriceCT[i] == 0) {
+                        mpGUISystemMsg->addChoiceInfo(getGMDMsg(63, 0), 0, nHuman::JOB_ID_NONE, -1, true);
+                    } else {
+                        MtStringEx<128> str("");
+                        str.format(getGMDMsg(79, 0), info->mPlay[mPlay].mPriceCT[i]);
+                        mpGUISystemMsg->addChoiceInfo(str, 0, nHuman::JOB_ID_NONE, -1, true);
+                    }
+                    mChoiceSettlement[cancel] = i + PRICE_MAX;
+                    cancel++;
+                    if (info->mPlay[mPlay].mSaleCT[i]) {
+                        break;
+                    }
+                }
+            }
+            mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4), 0, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(0, -1);
+            mpGUISystemMsg->setCancelChoicePos(cancel, -1);
+            mpGUISystemMsg->setPointerPosPrio(8);
+            sUnit* pUnit = sUnit::getInstance();
+            pUnit->addBottom(static_cast<MOVE_LINE>(pUnit->getNextMoveLineId(getMoveLine())), mpGUISystemMsg, getUnitGroup());
+            mpGUISystemMsg->setBasePointerPriority(getNextBasePointerPriority(), 0);
+            mIsOpenDialog = true;
+            mChoice = cancel;
+        }
+    }
+}
+
+void uGUIBoxGachaInfo::evAdjustTab() {
+    adjustTabCursor(true);
+    setWindowActive(true);
+    mIsForceRefresh = true;
+    mIsValidCtrl = true;
+    mBtnCtrl = true;
+    mList.mListCtrl.setEnableKey(false);
+    mResult.mListCtrl.setEnableKey(false);
+    mList.mListCtrl.clearCursorFocus();
+    mResult.mListCtrl.clearCursorFocus();
+    mList.mListCtrl.setAutoDispPointer(false);
+    mResult.mListCtrl.setAutoDispPointer(false);
+    adjustCursor(true);
+}
+
+bool uGUIBoxGachaInfo::dispError() {
+    if (isBtnFlag(GACHA_BTN_BOUGHT_BOX_MAX)) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(46, 0), 1, nullptr, nullptr, 0, 0, true);
+        return true;
+    }
+    if (isBtnFlag(GACHA_BTN_DRAW_FAIL)) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(93, 0), 1, nullptr, nullptr, 0, 0, true);
+        setInputEvent(INPUTEVENT_NOT_SELECT);
+        return true;
+    }
+    if (isBtnFlag(GACHA_BTN_GP_NOT_ENOUGH) && mSettlement == GP_SETTLEMENT) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(47, 0), 1, nullptr, nullptr, 0, 0, true);
+        setInputEvent(INPUTEVENT_NOT_SELECT);
+        setupDialogGPShop();
+        return true;
+    }
+    if (isBtnFlag(GACHA_BTN_CT_NOT_ENOUGH) && mSettlement == CT_SETTLEMENT) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(getGMDMsg(48, 0), 1, nullptr, nullptr, 0, 0, true);
+        setInputEvent(INPUTEVENT_NOT_SELECT);
+        return true;
+    }
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setGachaPrePrice(sItemManager::getInstance()->getGp(), sItemManager::getInstance()->getTicket());
+    return false;
+}
+
+__attribute__((weak)) void uGUIBoxGachaInfo::moveEvent() {
+    DDON_STUB("uGUIBoxGachaInfo::moveEvent")
     /* stub */
 }
 
-__attribute__((weak)) bool uGUIBoxGachaInfo::dispError() {
-    DDON_STUB("uGUIBoxGachaInfo::dispError")
-    return {};
+void uGUIBoxGachaInfo::evDecide() {
+    if (mCtrlType == CTRL_TYPE_LIST) {
+        mCtrlType = CTRL_TYPE_INFO;
+        mBtnCtrl = true;
+        resetItemNum(mpHCtrl, mBox ? 2 : 1, 0);
+        adjustCursor(true);
+        return;
+    }
+    if (mBtnCtrl != true) {
+        return;
+    }
+    const u32 hCtrl = getCtrlPos(mpHCtrl);
+    setWindowActive(true);
+    switch (mFlowId) {
+        case 3:
+        case 6:
+        case 8:
+        case 9:
+            if (hCtrl == BUY_BUTTON) {
+                setupPlayDialog();
+            } else if (mResetBtn.isEnable()) {
+                setupDialogReset();
+            }
+            mSelectResult = SELECT_DECIDE;
+            break;
+        default:
+            break;
+    }
 }
 
-void uGUIBoxGachaInfo::updateJpegLoader() {
-    mSummary.mRefImageLoader.update(getDeltaTime());
-    if (mSummary.mRefImageLoader.isReplaceTex()) {
-        if (mSummary.mRefImageLoader.isHaveTicket()) {
-            if (mSummary.mRefImageLoader.isFail()) {
-                if (mSummary.mpInstImgLoadAnm != nullptr) {
-                    mSummary.mpInstImgLoadAnm->setVisible(false);
-                }
-                if (mSummary.mpObjImgMsg != nullptr) {
-                    mSummary.mpObjImgMsg->setVisible(true);
-                }
-            } else {
-                if (mSummary.mpInstImgLoadAnm != nullptr) {
-                    mSummary.mpInstImgLoadAnm->setVisible(true);
-                }
-                if (mSummary.mpObjImgMsg != nullptr) {
-                    mSummary.mpObjImgMsg->setVisible(false);
-                }
-            }
-        } else {
-            if (mSummary.mpInstImgLoadAnm != nullptr) {
-                mSummary.mpInstImgLoadAnm->setVisible(false);
-            }
-            if (mSummary.mpObjImgMsg != nullptr) {
-                mSummary.mpObjImgMsg->setVisible(false);
-            }
-        }
+void uGUIBoxGachaInfo::evCancel() {
+    if (mCtrlType != 0) {
+        mCtrlType = 0;
+        mGPBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+        mResetBtn.uGUIBase::cReferenceUIButton::setFocus(false);
     } else {
-        if (mSummary.mRefImageLoader.isFail()) {
-            if (mSummary.mpInstImgLoadAnm != nullptr) {
-                mSummary.mpInstImgLoadAnm->setVisible(false);
+        if (mLotList.mListCtrl.getCtrl() != nullptr) {
+            mLotList.mListCtrl.getCtrl()->setCurrentPos(0, false);
+            mLotList.mListCtrl.setListPos(false);
+        }
+        mpTabCtrl->setCurrentPos(0, false);
+        selectFlow(3u);
+        adjustTabCursor(true);
+        mSelectResult = 2;
+    }
+}
+
+__attribute__((weak)) void uGUIBoxGachaInfo::createLotList() {
+    DDON_STUB("uGUIBoxGachaInfo::createLotList")
+    /* stub */
+}
+
+void uGUIBoxGachaInfo::createFree(cGUIInstAnimation* pCaption, cGUIObjMessage* pText) {
+    bool t0 = mBox;
+    sNetwork* t1 = sNetwork::getInstance();
+    cNetGameServer* t2 = static_cast<sNetworkExt*>(t1)->getGameServer();
+    if (t0) {
+        nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES* t3 = t2->getBoxGachaListPacket();
+        s32 t5 = mInfoIndex;
+        MtObject* * t6 = t3->m_BoxGachaList.getBuffer();
+        MtObject* t7 = t6[t5];
+        const CDataBoxGachaInfo* pGachaInfo = static_cast<const CDataBoxGachaInfo*>(t7);
+        MtString::STRING* t8 = pGachaInfo->m_wstrFreeSpaceText.value;
+        setObjectMessage(static_cast<cGUIObject*>(pText), static_cast<CDataBoxGachaInfo*>(t7)->m_wstrFreeSpaceText.ptr(), 0u, false);
+    } else {
+        nUserSession::CPacket_S2C_GACHA_LIST_RES* t9 = t2->getGachaListPacket();
+        s32 t11 = mInfoIndex;
+        MtObject* * t12 = t9->m_GachaList.getBuffer();
+        MtObject* t13 = t12[t11];
+        cGUIObject* t14 = getObjectFromId(static_cast<cGUIInstance*>(pCaption), 2u);
+        const CDataGachaInfo* pGachaInfo = static_cast<const CDataGachaInfo*>(t13);
+        MtString::STRING* t16 = pGachaInfo->m_wstrWeightDispTitle.value;
+        setObjectMessage(t14, static_cast<CDataGachaInfo*>(t13)->m_wstrWeightDispTitle.ptr(), 0u, false);
+        MtString::STRING* t18 = pGachaInfo->m_wstrWeightDispText.value;
+        setObjectMessage(static_cast<cGUIObject*>(pText), static_cast<CDataGachaInfo*>(t13)->m_wstrWeightDispText.ptr(), 0u, false);
+    }
+}
+
+__attribute__((weak)) void uGUIBoxGachaInfo::createList() {
+    DDON_STUB("uGUIBoxGachaInfo::createList")
+    /* stub */
+}
+
+__attribute__((weak)) void uGUIBoxGachaInfo::createListBox() {
+    DDON_STUB("uGUIBoxGachaInfo::createListBox")
+    /* stub */
+}
+
+void uGUIBoxGachaInfo::setupListItem(uGUIBoxGachaInfo::cListItem* pItem, uGUIBoxGachaInfo::cListInfo* pInfo, u32 index, bool select) {
+    if (pItem != nullptr && pInfo != nullptr) {
+        pItem->mpInstItemlistNull->setVisible(true);
+        pItem->mpInstItemlistNull->setExecute(true);
+        pItem->mpInstItemlistNull->setPositionY(mList.mListTop + pInfo->mMouseTopPos);
+        rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(pInfo->mItemInfo.mItemId);
+        if (pParam != nullptr) {
+            nCharacter::E_WALLET_POINT_TYPE walletType = sItemManager::getInstance()->isCurrency(pInfo->mItemInfo.mItemId);
+            MtStringEx<128> str;
+            if (walletType != nCharacter::WALLET_POINT_TYPE_INVALID) {
+                s32 point = sItemManager::getInstance()->getWalletItemToPoint(pInfo->mItemInfo.mItemId, pInfo->mItemInfo.mItemDrawOne, walletType);
+                MtString name;
+                cGUIUtility::makePointString(point, walletType, name, false);
+                setObjectMessage(pItem->mpObjItemlistMsg, name, 0, false);
+            } else {
+                setObjectMessage(pItem->mpObjItemlistMsg, pParam->getItemName(), 0, false);
             }
-            if (mSummary.mpObjImgMsg != nullptr) {
-                mSummary.mpObjImgMsg->setVisible(true);
+            if (mBox) {
+                str.format("%d", pInfo->mItemInfo.mItemNum);
+                setObjectMessage(pItem->mpObjItemNumMsg, str, 0, false);
+                cGUIUtility::setCurrentFrameTree(pItem->mpInstItemlistAnm, 1.0f, true);
+            } else {
+                cGUIUtility::setCurrentFrameTree(pItem->mpInstItemlistAnm, 0.0f, true);
             }
+            if (walletType != nCharacter::WALLET_POINT_TYPE_INVALID) {
+                setObjectMessage(pItem->mpObjItemNumMsg2, "", 0, false);
+            } else {
+                str.format("%d", pInfo->mItemInfo.mItemDrawOne);
+                setObjectMessage(pItem->mpObjItemNumMsg2, str, 0, false);
+            }
+            pItem->mIcon.setIconFromParam(pParam);
         } else {
-            if (mSummary.mpInstImgLoadAnm != nullptr) {
-                mSummary.mpInstImgLoadAnm->setVisible(true);
-            }
-            if (mSummary.mpObjImgMsg != nullptr) {
-                mSummary.mpObjImgMsg->setVisible(false);
+            setObjectMessage(pItem->mpObjItemlistMsg, "", 0, false);
+            setObjectMessage(pItem->mpObjItemNumMsg, "", 0, false);
+            pItem->mIcon.setEmpty();
+        }
+    }
+}
+
+__attribute__((weak)) void uGUIBoxGachaInfo::createResultList() {
+    DDON_STUB("uGUIBoxGachaInfo::createResultList")
+    /* stub */
+}
+
+__attribute__((weak)) void uGUIBoxGachaInfo::createListSummary() {
+    DDON_STUB("uGUIBoxGachaInfo::createListSummary")
+    /* stub */
+}
+
+void uGUIBoxGachaInfo::selectFlow(u32 flowID) {
+    mFlowId = flowID;
+    setPlayingFlow(getFlow(flowID), true);
+    for (u32 i = 0; i < 20; i++) {
+        cGUIUtility::setVisible(mList.mList[i].mpInstItemlistNull, false);
+    }
+    for (u32 i = 0; i < 20; i++) {
+        cGUIUtility::setVisible(mResult.mList[i].mpInstItemlistNull, false);
+    }
+    for (u32 i = 0; i < 8; i++) {
+        mSummary.mSumList[i].mpInstNull->setVisible(false);
+    }
+    for (u32 i = 0; i < 5; i++) {
+        cGUIUtility::setVisible(mGradeList[i].mpInstGradeNull, false);
+        cGUIUtility::setVisible(mItemlistRatio.mpInstRatio_Anm[i], false);
+    }
+    cGUIUtility::setVisible(mItemlistRatio.mpInstRatioNull, false);
+    cGUIUtility::setVisible(mResultlistRatio.mpInstRatioNull, false);
+    cGUIUtility::setVisible(mCommon.mpInstAnmHeader, false);
+    if (mFlowId != 6) {
+        cGUIUtility::setVisible(mList.mpInstBar, false);
+    }
+    if (mFlowId != 9) {
+        cGUIUtility::setVisible(mResult.mpInstBar, false);
+    }
+    cGUIUtility::setVisible(mSummary.mpInstBar, false);
+    if (mFlowId != 3) {
+        mCommon.mScrollCtrl.getBar().setVisible(false);
+    }
+    switch (mFlowId) {
+    case 3: {
+        mCommon.mScrollBar.setVisible(false);
+        setItemDetailEnable(false);
+        uGUIBase::cVerticalList* pCtrl = mList.mListCtrl.getCtrl();
+        if (pCtrl != nullptr) {
+            pCtrl->setCurrentPos(0, false);
+            mList.mListCtrl.setListPos(false);
+        }
+        pCtrl = mResult.mListCtrl.getCtrl();
+        if (pCtrl != nullptr) {
+            pCtrl->setCurrentPos(0, false);
+            mResult.mListCtrl.setListPos(false);
+        }
+        for (u32 i = 0; i < 8; i++) {
+            mSummary.mSumList[i].mpInstNull->setVisible(mSummary.mDraw[i]);
+        }
+        break;
+    }
+    case 6:
+        for (u32 i = 0; i < 5; i++) {
+            if (mIsValidGrdageList[i]) {
+                cGUIUtility::setVisible(mGradeList[i].mpInstGradeNull, true);
+                if (mIsFreeWord != true) {
+                    cGUIUtility::setVisible(mItemlistRatio.mpInstRatio_Anm[i], true);
+                }
             }
         }
+        for (u32 i = 0; i < 20; i++) {
+            if (i < mList.mListCtrl.length()) {
+                cGUIUtility::setVisible(mList.mList[i].mpInstItemlistNull, true);
+            }
+        }
+        cGUIUtility::setVisible(mItemlistRatio.mpInstRatioNull, true);
+        break;
+    case 8: {
+        uGUIBase::cVerticalList* pCtrl = mList.mListCtrl.getCtrl();
+        if (pCtrl != nullptr) {
+            pCtrl->setCurrentPos(0, false);
+            mList.mListCtrl.setListPos(false);
+        }
+        pCtrl = mResult.mListCtrl.getCtrl();
+        if (pCtrl != nullptr) {
+            pCtrl->setCurrentPos(0, false);
+            mResult.mListCtrl.setListPos(false);
+        }
+        mCommon.mScrollBar.setVisible(false);
+        setItemDetailEnable(false);
+        break;
+    }
+    case 9:
+        for (u32 i = 0; i < 20; i++) {
+            cGUIUtility::setVisible(mResult.mList[i].mpInstItemlistNull, true);
+        }
+        if (mResultDisp) {
+            cGUIUtility::setVisible(mResultlistRatio.mpInstRatioNull, true);
+            cGUIUtility::setVisible(mCommon.mpInstAnmHeader, true);
+        }
+        break;
+    }
+}
+
+void uGUIBoxGachaInfo::adjustCursor(bool isFocus) {
+    if (mCtrlType == 0) {
+        return;
+    }
+    if (!mBtnCtrl) {
+        mGPBtn.setFocus(false);
+        mResetBtn.setFocus(false);
+        return;
+    }
+    s32 t0;
+    if (mpHCtrl != nullptr) {
+        t0 = mpHCtrl->mCurrentPos;
+    } else {
+        t0 = 0;
+    }
+    mSummary.mbFocus[0] = t0 == 0;
+    mSummary.mbFocus[1] = t0 == 1;
+    if (isFocus) {
+        if (t0 != 0) {
+            mGPBtn.setFocus(false);
+            mResetBtn.setFocus(true);
+        } else {
+            mGPBtn.setFocus(true);
+            mResetBtn.setFocus(false);
+        }
+    }
+}
+
+void uGUIBoxGachaInfo::dlAbort() {
+    mSummary.mRefImageLoader.abort();
+}
+
+void uGUIBoxGachaInfo::setupListLot(uGUIBoxGachaInfo::cLotList* pLot, uGUIBoxGachaInfo::cLotInfo* pInfo, u32 index, bool select) {
+    if (pLot != nullptr && pInfo != nullptr) {
+        cGUIUtility::setVisible(pLot->mpInstNullLotlist, true);
+        pLot->mpInstNullLotlist->setExecute(true);
+        pLot->mpInstNullLotlist->setPositionY(mLotList.mListTop + pInfo->mMouseTopPos);
+        cGUIUtility::setVisible(pLot->mpObjNullIcon, true);
+        cGUIUtility::setVisible(pLot->mpObjMsgName, true);
+        cGUIUtility::setVisible(pLot->mpObjMsgComment, true);
+        cGUIUtility::setVisible(pLot->mpInstImgLoadAnm, false);
+        setObjectMessage(pLot->mpObjMsgName, pInfo->mGachaName.ptr(), 0, false);
+        setObjectMessage(pLot->mpObjMsgComment, pInfo->mGachaCaption.ptr(), 0, false);
+        pLot->mRefJpegDL.request(pInfo->mListAddr);
     }
 }
 
@@ -1309,265 +1678,139 @@ void uGUIBoxGachaInfo::listLotUpdate(uGUIBoxGachaInfo::cLotList* pLot, uGUIBoxGa
     }
 }
 
-void uGUIBoxGachaInfo::evDecide() {
-    if (mCtrlType == CTRL_TYPE_LIST) {
-        mCtrlType = CTRL_TYPE_INFO;
-        mBtnCtrl = true;
-        resetItemNum(mpHCtrl, mBox ? 2 : 1, 0);
-        adjustCursor(true);
-        return;
-    }
-    if (mBtnCtrl != true) {
-        return;
-    }
-    const u32 hCtrl = getCtrlPos(mpHCtrl);
-    setWindowActive(true);
-    switch (mFlowId) {
-        case 3:
-        case 6:
-        case 8:
-        case 9:
-            if (hCtrl == BUY_BUTTON) {
-                setupPlayDialog();
-            } else if (mResetBtn.isEnable()) {
-                setupDialogReset();
-            }
-            mSelectResult = SELECT_DECIDE;
-            break;
-        default:
-            break;
-    }
+void uGUIBoxGachaInfo::gachaReset() {
+    sNetwork* t0 = sNetwork::getInstance();
+    cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
+    nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES* t2 = t1->getBoxGachaListPacket();
+    s32 t4 = mInfoIndex;
+    MtObject* * t5 = t2->m_BoxGachaList.getBuffer();
+    MtObject* t6 = t5[t4];
+    sNetwork* t7 = sNetwork::getInstance();
+    cNetGameServer* t8 = static_cast<sNetworkExt*>(t7)->getGameServer();
+    const CDataBoxGachaInfo* pGachaInfo = static_cast<const CDataBoxGachaInfo*>(t6);
+    const u32 t9 = pGachaInfo->m_unId;
+    t8->getBoxGachaReset(t9);
 }
 
-void uGUIBoxGachaInfo::evCancel() {
-    if (mCtrlType != 0) {
-        mCtrlType = 0;
-        mGPBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-        mResetBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-    } else {
-        if (mLotList.mListCtrl.getCtrl() != nullptr) {
-            mLotList.mListCtrl.getCtrl()->setCurrentPos(0, false);
-            mLotList.mListCtrl.setListPos(false);
-        }
-        mpTabCtrl->setCurrentPos(0, false);
-        selectFlow(3u);
-        adjustTabCursor(true);
-        mSelectResult = 2;
+void uGUIBoxGachaInfo::setBoxFlag(bool flag) {
+    bool t0 = mBox;
+    mBox = flag;
+    if (t0 != flag) {
+        mInfoIndex = 0;
     }
-}
-
-void uGUIBoxGachaInfo::evAdjustTab() {
-    // Approximate from the ELF
-    adjustTabCursor(true);
-    setWindowActive(true);
-    mIsForceRefresh = true;
-    mIsValidCtrl = true;
-    mBtnCtrl = true;
-    mList.mListCtrl.setEnableKey(false);
-    mResult.mListCtrl.setEnableKey(false);
-    mList.mListCtrl.clearCursorFocus();
-    mResult.mListCtrl.clearCursorFocus();
-    if (mList.mListCtrl.mpOwner != nullptr) {
-        mList.mListCtrl.mIsAutoDispPointer = false;
-        mList.mListCtrl.mPointerPrio = mList.mListCtrl.mpOwner->getBasePointerPriority();
-    } else {
-        mList.mListCtrl.mIsAutoDispPointer = false;
-        mList.mListCtrl.mPointerPrio = 10;
-    }
-    if (mResult.mListCtrl.mpOwner != nullptr) {
-        mResult.mListCtrl.mIsAutoDispPointer = false;
-        mResult.mListCtrl.mPointerPrio = mResult.mListCtrl.mpOwner->getBasePointerPriority();
-    } else {
-        mResult.mListCtrl.mIsAutoDispPointer = false;
-        mResult.mListCtrl.mPointerPrio = 10;
-    }
-    adjustCursor(true);
-}
-
-u32 uGUIBoxGachaInfo::evCtrlDecide(cControl::Message* msg) {
-    if (mIsNowRequestBoughtItemNum) {
-        if (msg != nullptr) {
-            msg->changeSE = 0;
-        }
-    } else {
-        if (mCtrlType != 0) {
-            if (mFlowId <= 9u) {
-                if (((840u >> (mFlowId & 31u)) & 1u) != 0) {
-                    setInputEvent(66u);
-                }
-            }
+    createLotList();
+    if (mpHCtrl != nullptr) {
+        if (!mBox) {
+            mpHCtrl->resetItemNum(1, static_cast<const u32*>(nullptr), 0);
         } else {
-            setInputEvent(66u);
+            mpHCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
         }
     }
-    return 0;
-}
-
-u32 uGUIBoxGachaInfo::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIBoxGachaInfo::evCtrlAdjustCursorH(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-u32 uGUIBoxGachaInfo::evCtrlTabLRMove(cControl::Message* msg) {
-    setInputEvent(69u);
-    return 0;
-}
-
-u32 uGUIBoxGachaInfo::evCtrlBtnClick(cControl::Message* msg) {
-    if (msg->mouse_hit_id == 1) {
-        mGPBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-        mResetBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-        if (mpHCtrl != nullptr) {
-            mpHCtrl->setCurrentPos(msg->mouse_hit_id, false);
-        }
-        setWindowActive(true);
-        mBtnCtrl = true;
-        if (mIsNowRequestBoughtItemNum) {
-            if (msg != nullptr) {
-                msg->changeSE = 0;
-            }
-        } else {
-            if (mCtrlType != 0) {
-                if (mFlowId <= 9u) {
-                    if (((840u >> (mFlowId & 31u)) & 1u) != 0) {
-                        setInputEvent(66u);
-                    }
-                }
-            } else {
-                setInputEvent(66u);
-            }
-        }
+    if (mResetBtn.mpInstance != nullptr) {
+        mResetBtn.mpInstance->setVisible(mBox);
+    }
+    if (mBox) {
+        MT_CTSTR t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 54u);
+        cGUIObject* t2 = getObjectFromId(6u, 2u);
+        mCommon.mpObjMsgHeader = static_cast<cGUIObjMessage*>(t2);
+        setObjectMessage(t2, t1, 0u, false);
+        MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 55u);
+        cGUIObject* t6 = getObjectFromId(6u, 10u);
+        mCommon.mpObjMsgHeaderSub = static_cast<cGUIObjMessage*>(t6);
+        setObjectMessage(t6, t5, 0u, false);
     } else {
-        if (msg->mouse_hit_id == 0) {
-            mGPBtn.uGUIBase::cReferenceUIButton::setFocus(true);
-            mResetBtn.uGUIBase::cReferenceUIButton::setFocus(false);
-            if (mpHCtrl != nullptr) {
-                mpHCtrl->setCurrentPos(msg->mouse_hit_id, false);
-            }
-            setWindowActive(true);
-            mBtnCtrl = true;
-            if (mIsNowRequestBoughtItemNum) {
-                if (msg != nullptr) {
-                    msg->changeSE = 0;
-                }
-            } else {
-                if (mCtrlType != 0) {
-                    if (mFlowId <= 9u) {
-                        if (((840u >> (mFlowId & 31u)) & 1u) != 0) {
-                            setInputEvent(66u);
-                        }
-                    }
-                } else {
-                    setInputEvent(66u);
-                }
+        MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 37u);
+        cGUIObject* t4 = getObjectFromId(6u, 2u);
+        mCommon.mpObjMsgHeader = static_cast<cGUIObjMessage*>(t4);
+        setObjectMessage(t4, t3, 0u, false);
+        MT_CTSTR t5 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 36u);
+        cGUIObject* t6 = getObjectFromId(6u, 10u);
+        mCommon.mpObjMsgHeaderSub = static_cast<cGUIObjMessage*>(t6);
+        setObjectMessage(t6, t5, 0u, false);
+    }
+    setMessageHorizontalInterval(static_cast<cGUIObj2D*>(mCommon.mpObjMsgHeader), static_cast<cGUIObj2D*>(mCommon.mpObjMsgHeaderSub), 8.0f, true);
+}
+
+void uGUIBoxGachaInfo::restartFromBoughtBox() {
+    if (mIsBoughtBoxItemReqNow) {
+        mIsBoughtBoxItemReqReserv = true;
+    } else {
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUIBoxGachaInfo::getBoughtBoxListRequestServer);
+            mServerCommandStatusRsv = 501;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUIBoxGachaInfo::getBoughtBoxListCallBack);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUIBoxGachaInfo::getBoughtBoxListRequestServer);
+            mServerCommandStatus = 501;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUIBoxGachaInfo::getBoughtBoxListCallBack);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            mServerRno = 0;
+            mServerResult = 0;
+        }
+    }
+    mGetItemNum = 0;
+}
+
+bool uGUIBoxGachaInfo::getBoughtBoxListRequestServer() {
+    mIsBoughtBoxItemReqNow = true;
+    MtTypedArray<CDataGameItemStorage> storageArray;
+    storageArray.setAutoDelete(true);
+    CGameItemStorage* pStorage = new (16u) CDataGameItemStorage(15);
+    storageArray.add(pStorage);
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getItemStorageInfo(storageArray);
+}
+
+void uGUIBoxGachaInfo::getBoughtBoxListCallBack() {
+    bool isGet = false;
+    nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES* pRes = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getItemStorageInfoPacket();
+    u32 maxNum = 0;
+    if (pRes != nullptr) {
+        for (u32 i = 0; i < pRes->m_GameItemStorageInfoList.length(); i++) {
+            CDataGameItemStorageInfo* pInfo = pRes->m_GameItemStorageInfoList.at(i);
+            if (pInfo->m_GameItemStorage.m_ucStorageType == nItem::STORAGE_TYPE_POST) {
+                mBoughtItemNum = pInfo->m_usUsedSlotNum;
+                isGet = true;
             }
         }
     }
-    return 0;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->clearItemStorageInfo();
+    if (!isGet) {
+        setNextFunc(&uGUIBoxGachaInfo::updateExit);
+    }
+    mIsBoughtBoxItemReqNow = false;
+    if (mIsBoughtBoxItemReqReserv) {
+        mIsBoughtBoxItemReqReserv = false;
+        requestBoughtBoxList();
+    }
 }
 
-u32 uGUIBoxGachaInfo::evCtrlStart(cControl::Message* msg) {
-    setInputEvent(70u);
-    return 0;
-}
-
-u32 uGUIBoxGachaInfo::evCtrlUp(cControl::Message* msg) {
-    setInputEvent(71u);
-    return 0;
-}
-
-u32 uGUIBoxGachaInfo::evCtrlDown(cControl::Message* msg) {
-    setInputEvent(72u);
-    return 0;
-}
-
-MtObject* uGUIBoxGachaInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIBoxGachaInfo;
+const MtDTI& uGUIBoxGachaInfo::getDTI() const {
+    return uGUIBoxGachaInfo::DTI;
 }
 
 const MtDTI& uGUIBoxGachaInfo::cLotList::getDTI() const {
     return uGUIBoxGachaInfo::cLotList::DTI;
 }
 
-MtObject* uGUIBoxGachaInfo::cLotList::MyDTI::newInstance() const {
-    return new (16u) uGUIBoxGachaInfo::cLotList;
-}
-
-uGUIBoxGachaInfo::stSummary::stSummary() : mpInstImgAnm(nullptr), mpInstBar(nullptr), mpObjPolyMaskTop(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr), mpObjImgTex(nullptr), mpObjImgMsg(nullptr), mpInstImgLoadAnm(nullptr), mpInstBaseAnm(nullptr), mpObjBaseMsg(nullptr), mpInstGPCaptionAnm(nullptr), mpObjGPCaptionMsg(nullptr), mpInstCTCaptionAnm(nullptr), mpObjCTCaptionMsg(nullptr), mpObjCautionMsg(nullptr) {
-    mListTop = 0.0f;
-    mListBottom = 0.0f;
-    for (u32 i = 0; i < 8; ++i) {
-        mDraw[i] = false;
-    }
+const MtDTI& uGUIBoxGachaInfo::cListItem::getDTI() const {
+    return uGUIBoxGachaInfo::cListItem::DTI;
 }
 
 const MtDTI& uGUIBoxGachaInfo::cSumList::getDTI() const {
     return uGUIBoxGachaInfo::cSumList::DTI;
 }
 
-inline uGUIBoxGachaInfo::cSumList::cSumList() {
-    memset(static_cast<void*>(&mpInstNull), 0, 200ul);
-}
-
-MtObject* uGUIBoxGachaInfo::cSumList::MyDTI::newInstance() const {
-    return new (16u) uGUIBoxGachaInfo::cSumList;
-}
-
-uGUIBoxGachaInfo::stList::stList() {
-    DDON_STUB("uGUIBoxGachaInfo::stList::stList")
-    /* stub */
-}
-
-const MtDTI& uGUIBoxGachaInfo::cListItem::getDTI() const {
-    return uGUIBoxGachaInfo::cListItem::DTI;
-}
-
-MtObject* uGUIBoxGachaInfo::cListItem::MyDTI::newInstance() const {
-    return new (16u) uGUIBoxGachaInfo::cListItem;
-}
-
 const MtDTI& uGUIBoxGachaInfo::cLotInfo::getDTI() const {
     return uGUIBoxGachaInfo::cLotInfo::DTI;
-}
-
-__attribute__((weak)) MtObject* uGUIBoxGachaInfo::cLotInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBoxGachaInfo::cLotInfo::MyDTI::newInstance")
-    return nullptr;
 }
 
 const MtDTI& uGUIBoxGachaInfo::cListInfo::getDTI() const {
     return uGUIBoxGachaInfo::cListInfo::DTI;
 }
 
-MtObject* uGUIBoxGachaInfo::cListInfo::MyDTI::newInstance() const {
-    uGUIBoxGachaInfo::cListInfo* t1 = static_cast<uGUIBoxGachaInfo::cListInfo*>(MtMemoryAllocator::getAllocator(uGUIBoxGachaInfo::cListInfo::DTI)->memAlloc(sizeof(uGUIBoxGachaInfo::cListInfo), 16u, uGUIBoxGachaInfo::cListInfo::DTI.getID()));
-    t1->mIsMouseCheck = false;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mpItem = nullptr;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    // workaround
-    new (t1) uGUIBoxGachaInfo::cListInfo(*t1);
-    new (&t1->mItemInfo) uGUIBoxGachaInfo::cItemInfo();
-    return t1;
-}
-
 const MtDTI& uGUIBoxGachaInfo::cItemInfo::getDTI() const {
     return uGUIBoxGachaInfo::cItemInfo::DTI;
-}
-
-MtObject* uGUIBoxGachaInfo::cItemInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIBoxGachaInfo::cItemInfo;
 }
 
 inline uGUIBoxGachaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

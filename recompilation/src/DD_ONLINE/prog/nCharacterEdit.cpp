@@ -29,14 +29,6 @@ namespace nCharacterEdit { void getGuideIconTag(nCharacterEdit::GuideIconTag& gu
 using u32 = unsigned int;
 namespace nCharacterEdit { bool isRewardRelease(nCharacter::E_EDIT_PALETTE_PARAM_TYPE rewardType, u32 rewardID); }
 
-const MtDTI& nCharacterEdit::cPaletteParams::getDTI() const {
-    return nCharacterEdit::cPaletteParams::DTI;
-}
-
-void* nCharacterEdit::cPaletteParams::operator new(size_t sz, u32 align) {
-    return ::nCharacterEdit::cPaletteParams::getAllocator()->memAlloc(sz, align, ::nCharacterEdit::cPaletteParams::DTI.getID());
-}
-
 inline nCharacterEdit::cPaletteParams::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nCharacterEdit::cPaletteParams::MyDTI nCharacterEdit::cPaletteParams::DTI("cPaletteParams", &::MtObject::DTI, 24ul, 0u, 0u);
@@ -45,13 +37,29 @@ MtObject* nCharacterEdit::cPaletteParams::MyDTI::newInstance() const {
     return new (16u) ::nCharacterEdit::cPaletteParams;
 }
 
-__attribute__((weak)) bool nCharacterEdit::isRewardRelease(nCharacter::E_EDIT_PALETTE_PARAM_TYPE rewardType, u32 rewardID) {
-    DDON_STUB("nCharacterEdit::isRewardRelease")
-    return {};
+void* nCharacterEdit::cPaletteParams::operator new(size_t sz, u32 align) {
+    return ::nCharacterEdit::cPaletteParams::getAllocator()->memAlloc(sz, align, ::nCharacterEdit::cPaletteParams::DTI.getID());
+}
+
+bool nCharacterEdit::isRewardRelease(nCharacter::E_EDIT_PALETTE_PARAM_TYPE rewardType, u32 rewardID) {
+    const MtTypedArray<sReward::cReleaseRewardEdit>& rewardList = sReward::getInstance()->getReleaseEdit();
+    for (u32 i = 0; i < rewardList.size(); i++) {
+        const sReward::cReleaseRewardEdit* pInfo = rewardList[i];
+        if (pInfo) {
+            if (pInfo->mRewardType == rewardType && pInfo->mRewardNo == rewardID) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void nCharacterEdit::getGuideIconTag(nCharacterEdit::GuideIconTag& guideIconTag, nKeyCustom::KB_CUSTOM keyCustom) {
     DDON_STUB("nCharacterEdit::getGuideIconTag")
     /* stub */
+}
+
+const MtDTI& nCharacterEdit::cPaletteParams::getDTI() const {
+    return nCharacterEdit::cPaletteParams::DTI;
 }
 

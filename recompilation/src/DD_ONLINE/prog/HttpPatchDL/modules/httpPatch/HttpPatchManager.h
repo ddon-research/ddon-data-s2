@@ -213,11 +213,38 @@ inline bool via::module::http_patch::HttpPatchManager::isAbortFlag() const {
     return this->mAbortFlag;
 }
 
+// Included after the classes: the generic bodies below need these complete.
+#include "httpPatchResultCtrl.h"
+
+template <typename T>
+T* via::module::http_patch::HttpPatchManager::createResult() {
+    return new T;
+}
+
 template <typename T>
 void via::module::http_patch::HttpPatchManager::deleteResult(T* ptr) {
     if (ptr != nullptr) {
         delete ptr;
     }
+}
+
+inline void via::module::http_patch::HttpPatchManager::setPhase(via::module::http_patch::Phase phase) {
+    // unproven
+    if (mResultPtr != nullptr) {
+        mResultPtr->setPhase(phase);
+    }
+}
+
+inline via::module::http_patch::HttpPatchManager::RequestProcParam::RequestProcParam(via::module::http_patch::RequestType _type, via::module::http_patch::ResultBase* _result_ptr, const via::module::http_patch::RequestParamCore& rpc) : type(_type), result_ptr(_result_ptr) {
+    param.copy(rpc);
+}
+
+inline via::module::http_patch::HttpPatchManager::RequestProcParam::RequestProcParam(const via::module::http_patch::HttpPatchManager::RequestProcParam& rp_param) : type(rp_param.type), result_ptr(rp_param.result_ptr) {
+    param.copy(rp_param.param);
+}
+
+inline via::module::http_patch::MtThread_HttpPatchManager_calcNormalVersionProc::MtThread_HttpPatchManager_calcNormalVersionProc(u32 stack_size, void* context, MT_CTSTR name) : MtThread(stack_size, context, name) {
+    // unproven
 }
 
 inline void via::module::http_patch::HttpPatchManager::resetAppVersion() {

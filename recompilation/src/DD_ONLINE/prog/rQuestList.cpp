@@ -23,8 +23,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestGroup::getDTI() const {
-    return cQuestGroup::DTI;
+const u32 rQuestList::DATA_VERSION = rLayout::DATA_VERSION;
+
+MtObject* cQuestSet::MyDTI::newInstance() const {
+    return new (16u) cQuestSet;
+}
+
+cQuestSet::~cQuestSet() {
+    if (mpSetInfo == nullptr) {
+        return;
+    }
+    delete mpSetInfo;
+    mpSetInfo = nullptr;
+}
+
+void cQuestSet::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mOmID", &mOmID, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUnitNo", &mUnitNo, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mKind", &mKind, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpSetInfo", reinterpret_cast<MtObject* *>(&mpSetInfo), 0u, 0u);
+}
+
+MtObject* cQuestGroup::MyDTI::newInstance() const {
+    return new (16u) cQuestGroup;
 }
 
 cQuestGroup::~cQuestGroup() {
@@ -47,36 +69,8 @@ s32 cQuestGroup::getEraseCondition() const {
     return mEraseCondition;
 }
 
-MtObject* cQuestGroup::MyDTI::newInstance() const {
-    return new (16u) cQuestGroup;
-}
-
-const MtDTI& cQuestSet::getDTI() const {
-    return cQuestSet::DTI;
-}
-
-cQuestSet::~cQuestSet() {
-    if (mpSetInfo == nullptr) {
-        return;
-    }
-    delete mpSetInfo;
-    mpSetInfo = nullptr;
-}
-
-void cQuestSet::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mOmID", &mOmID, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUnitNo", &mUnitNo, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mKind", &mKind, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpSetInfo", reinterpret_cast<MtObject* *>(&mpSetInfo), 0u, 0u);
-}
-
-MtObject* cQuestSet::MyDTI::newInstance() const {
-    return new (16u) cQuestSet;
-}
-
-const MtDTI& cQuestStage::getDTI() const {
-    return cQuestStage::DTI;
+MtObject* cQuestStage::MyDTI::newInstance() const {
+    return new (16u) cQuestStage;
 }
 
 cQuestStage::~cQuestStage() {
@@ -112,12 +106,8 @@ void cQuestStage::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mQuestGrp", static_cast<MtObject*>(&mQuestGrp), 0u, 0u);
 }
 
-MtObject* cQuestStage::MyDTI::newInstance() const {
-    return new (16u) cQuestStage;
-}
-
-const MtDTI& rQuestList::getDTI() const {
-    return rQuestList::DTI;
+MtObject* rQuestList::MyDTI::newInstance() const {
+    return new (16u) rQuestList;
 }
 
 rQuestList::~rQuestList() {
@@ -159,10 +149,6 @@ MtUI* rQuestList::createUI(MtProperty& prop) {
     return this->cResource::createUI(prop);
 }
 
-MT_CTSTR rQuestList::getExt() const {
-    return "qst";
-}
-
 bool rQuestList::load(MtStream& in) {
     MtSerializer sz(65536);
     return sz.deserializeBinary(in, static_cast<unsigned short>(rQuestList::DATA_VERSION), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) != nullptr;
@@ -173,10 +159,24 @@ bool rQuestList::save(MtStream& out) {
     return sz.serializeBinary(out, static_cast<unsigned short>(rQuestList::DATA_VERSION), static_cast<MtObject*>(this), MtSerializer::MODE_STATE, static_cast<const MtDTI*>(nullptr));
 }
 
-const u32 rQuestList::DATA_VERSION = rLayout::DATA_VERSION;
+const MtDTI& cQuestSet::getDTI() const {
+    return cQuestSet::DTI;
+}
 
-MtObject* rQuestList::MyDTI::newInstance() const {
-    return new (16u) rQuestList;
+const MtDTI& cQuestGroup::getDTI() const {
+    return cQuestGroup::DTI;
+}
+
+const MtDTI& cQuestStage::getDTI() const {
+    return cQuestStage::DTI;
+}
+
+const MtDTI& rQuestList::getDTI() const {
+    return rQuestList::DTI;
+}
+
+MT_CTSTR rQuestList::getExt() const {
+    return "qst";
 }
 
 inline cQuestSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -195,9 +195,9 @@ inline rQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 rQuestList::MyDTI rQuestList::DTI("rQuestList", &::cResource::DTI, 152ul, 0u, 0u);
 
-template MtTypedArray<cQuestGroup>::~MtTypedArray();
-
 template MtTypedArray<cQuestSet>::~MtTypedArray();
+
+template MtTypedArray<cQuestGroup>::~MtTypedArray();
 
 template MtTypedArray<cQuestStage>::~MtTypedArray();
 

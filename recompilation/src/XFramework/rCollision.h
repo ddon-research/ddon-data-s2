@@ -427,6 +427,10 @@ inline rCollision::PartsInfo* rCollision::getPartsInfoPtr(u32 PartsIndex) {
     return &mpPartsInfo[PartsIndex];
 }
 
+inline u32 rCollision::getPartsInfoSize() const {
+    return mHeader.PartsInfoNum;
+}
+
 inline rCollision::Triangle* rCollision::getRootTrianglePtr(u32 PartsIndex) {
     return &mpTriangle[mpPartsInfo[PartsIndex].TriangleIndex];
 }

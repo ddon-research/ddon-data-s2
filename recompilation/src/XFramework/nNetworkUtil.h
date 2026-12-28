@@ -433,6 +433,15 @@ inline nNetwork::SessionInfoPtr::SessionInfoPtr() : mpSessionInfo(nullptr) {
     // unproven
 }
 
+inline nNetwork::UpdaterPtr::UpdaterPtr() : mpUpdater(nullptr) {
+    // unproven
+}
+
+inline MtAllocator* nNetwork::UpdaterPtr::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::UpdaterPtr::DTI);
+}
+
 inline void* nNetwork::ScoreOptionPtr::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::ScoreOptionPtr::DTI)->memAlloc(sz, align, ::nNetwork::ScoreOptionPtr::DTI.::MtDTI::mID);
 }

@@ -37,15 +37,92 @@
 #define DDON_STUB(name)
 #endif
 
-cContextInstHm::~cContextInstHm() {
-    if (mpCharacterEdit != nullptr) {
-        mpCharacterEdit->release();
-        mpCharacterEdit = nullptr;
-    }
+MtObject* cContextInstance::MyDTI::newInstance() const {
+    return new (16u) cContextInstance;
 }
 
-const MtDTI& cContextInstChar::getDTI() const {
-    return cContextInstChar::DTI;
+MtObject* cContextInstChar::MyDTI::newInstance() const {
+    return new (16u) cContextInstChar;
+}
+
+MtObject* cContextInstHm::MyDTI::newInstance() const {
+    return new (16u) cContextInstHm;
+}
+
+void* cContextInstHm::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+MtObject* cContextInstPl::MyDTI::newInstance() const {
+    return new (16u) cContextInstPl;
+}
+
+MtObject* cContextInstEm::MyDTI::newInstance() const {
+    return new (16u) cContextInstEm;
+}
+
+MtObject* cContextInstNpc::MyDTI::newInstance() const {
+    return new (16u) cContextInstNpc;
+}
+
+MtObject* cContextInstOm::MyDTI::newInstance() const {
+    return new (16u) cContextInstOm;
+}
+
+__attribute__((weak)) MtObject* cContextInstHmEm::MyDTI::newInstance() const {
+    DDON_STUB("cContextInstHmEm::MyDTI::newInstance")
+    return nullptr;
+}
+
+cContextInstance::~cContextInstance() {
+}
+
+void cContextInstance::createProperty(MtPropertyList& s) {
+    this->cContext::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mUniqueId", &mUniqueId, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "有効性", &mIsValid, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSetWaitFlag", &mSetWaitFlag, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "PosX", &mNetPos.x, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "PosY", &mNetPos.y, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "PosZ", &mNetPos.z, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Dir", &mNetDir, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Stage", &mStageNo, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMasterIndex", &mMasterIndex, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "エンカウントエリア", &mMainEncountArea, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "掴みタイプ", &mCatchType, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "掴み相手UID", &mCatchTargetUid, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "掴みコンスト関節", &mCatchJointNo, 1u, 0u);
+}
+
+MtUI* cContextInstance::createUI(MtProperty& prop) {
+    return this->cContext::createUI(prop);
+}
+
+void cContextInstance::reset() {
+    mIsValid = 0;
+    mNetPos.x = 0.0;
+    mNetPos.y = 0.0f;
+    mNetDir = 0.0f;
+    mStageNo = 0;
+    mNetPos.z = 0.0;
+    mMasterIndex = -1;
+    mMainEncountArea = -1;
+    mMasterChangeFlag = false;
+    mSendChangeMaster = false;
+    mSetWaitFlag = false;
+    mCatchType = 0;
+    mCatchTargetUid = 0;
+    mCatchJointNo = 0xFF;
+    mQuestId = 0;
+}
+
+MtVector3 cContextInstance::getNetPos() const {
+    return sWorldOffset::getInstance()->getOffsetNetPos(mNetPos);
+}
+
+void cContextInstance::setNetPos(const MtVector3& pos) {
+    nNetMsgData::stNetPos frame56(sWorldOffset::getInstance()->getRealNetPos(pos));
+    mNetPos = frame56;
 }
 
 cContextInstChar::~cContextInstChar() {
@@ -75,6 +152,30 @@ void cContextInstChar::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "モンタージュランダム値", &mMontageRandom, 1u, 0u);
 }
 
+bool cContextInstChar::isDead(u32 i) const {
+    return mIsDead_pri[i];
+}
+
+void cContextInstChar::setIsDead(bool isDead, u32 i) {
+    mIsDead_pri[i] = isDead;
+    mIsDeadCheatCheck_pri[i] = mIsDead_pri[i];
+}
+
+u32 cContextInstChar::getPRegionNum() const {
+    return 10;
+}
+
+void cContextInstChar::setDummyU32(u32) {
+}
+
+s32 cContextInstChar::getLv() const {
+    return mLv_pri;
+}
+
+void cContextInstChar::setLv(s32 lv) {
+    mLv_pri = lv;
+}
+
 MtUI* cContextInstChar::createUI(MtProperty& prop) {
     return this->cContext::createUI(prop);
 }
@@ -82,6 +183,34 @@ MtUI* cContextInstChar::createUI(MtProperty& prop) {
 __attribute__((weak)) void cContextInstChar::reset() {
     DDON_STUB("cContextInstChar::reset")
     /* stub */
+}
+
+void cContextInstChar::setHp(HP_DATATYPE hp, u32 i) {
+    mHp_pri[i] = hp;
+    mHpCheatCheck_pri[i] = ~hp;
+}
+
+void cContextInstChar::setHpMax(HP_DATATYPE hpMax, u32 i) {
+    mHpMax_pri[i] = hpMax;
+    mHpMaxCheatCheck_pri[i] = ~hpMax;
+}
+
+void cContextInstChar::resetOcdActiveDataAll(bool isImmuneReset) {
+    for (u32 i = 0; i < 7; i++) {
+        for (u32 j = 0; j < 32; j++) {
+            mOcdActiveData[i][j].reset(isImmuneReset);
+        }
+    }
+}
+
+void cContextInstChar::resetOcdTimerReset() {
+    mOcdTimerResetBit[6] = 0;
+    mOcdTimerResetBit[4] = 0;
+    mOcdTimerResetBit[5] = 0;
+    mOcdTimerResetBit[2] = 0;
+    mOcdTimerResetBit[3] = 0;
+    mOcdTimerResetBit[0] = 0;
+    mOcdTimerResetBit[1] = 0;
 }
 
 MtVector3 cContextInstChar::getCliffPos() const {
@@ -136,148 +265,6 @@ MtVector3 cContextInstChar::getWallClimbLandPos() const {
 void cContextInstChar::setWallClimbLandPos(const MtVector3& pos) {
     nNetMsgData::stNetPos frame56(sWorldOffset::getInstance()->getRealNetPos(pos));
     mWallClimbLandPos = frame56;
-}
-
-const nObjCondition::stOcdActiveMsg& cContextInstChar::getOcdActiveMsg(u32 index) const {
-    return mOcdActiveMsgArray[index];
-}
-
-__attribute__((weak)) void cContextInstChar::makeOcdMsgArray() {
-    DDON_STUB("cContextInstChar::makeOcdMsgArray")
-    /* stub */
-}
-
-const nObjCondition::stOcdActiveData& cContextInstChar::getOcdActiveData(u32 OcdUID) const {
-    u32 bank = (OcdUID >> 12) & 0xf;
-    u32 index = (OcdUID & 0xffff0fff) - 1;
-    return getOcdActiveData(bank, index);
-}
-
-const nObjCondition::stOcdActiveData& cContextInstChar::getOcdActiveData(u32 bank, u32 index) const {
-    return mOcdActiveData[bank][index];
-}
-
-void cContextInstChar::setOcdActiveData(u32 OcdUID, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
-    u32 bank = (OcdUID >> 12) & 0xF;
-    u32 index = (OcdUID & 0xffff0fff) - 1;
-    mOcdActiveData[bank][index].mActiveLv = data.mActiveLv;
-    mOcdActiveData[bank][index].mImmuneLv = data.mImmuneLv;
-    if (isTimerReset) {
-        mOcdTimerResetBit[bank] |= 1 << index;
-    } else {
-        mOcdTimerResetBit[bank] &= ~(1 << index);
-    }
-}
-
-void cContextInstChar::setOcdActiveData(u32 bank, u32 index, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
-    mOcdActiveData[bank][index].mActiveLv = data.mActiveLv;
-    mOcdActiveData[bank][index].mImmuneLv = data.mImmuneLv;
-    setOcdTimerResetFlag(bank, index, isTimerReset);
-}
-
-__attribute__((weak)) void cContextInstChar::resetOcdActiveDataAll(bool isImmuneReset) {
-    DDON_STUB("cContextInstChar::resetOcdActiveDataAll")
-    /* stub */
-}
-
-void cContextInstChar::resetOcdActiveDataGoodStatus() {
-    for (u32 i = 0; i < 32; i++) {
-        mOcdActiveData[0][i].mActiveLv = 0;
-    }
-    for (u32 i = 0; i < 32; i++) {
-        mOcdActiveData[2][i].mActiveLv = 0;
-    }
-    mOcdActiveData[3][0].mActiveLv = 0;
-    mOcdActiveData[3][1].mActiveLv = 0;
-    mOcdActiveData[3][3].mActiveLv = 0;
-    mOcdActiveData[3][4].mActiveLv = 0;
-    mOcdActiveData[3][6].mActiveLv = 0;
-    mOcdActiveData[3][7].mActiveLv = 0;
-    mOcdActiveData[3][8].mActiveLv = 0;
-}
-
-bool cContextInstChar::isOcdActive(u32 OcdUID) const {
-    const u32 bank = (OcdUID >> 12) & 0xf;
-    const u32 index = (OcdUID & 0xffff0fff) - 1;
-    return isOcdActive(bank, index);
-}
-
-f32 cContextInstChar::getOcdActiveTimer(u32 OcdUID) const {
-    const u32 bank = (OcdUID >> 12) & 0xf;
-    const u32 index = (OcdUID & 0xffff0fff) - 1;
-    return getOcdActiveTimer(bank, index);
-}
-
-void cContextInstChar::setOcdActiveTimer(u32 OcdUID, f32 timer) {
-    const u32 bank = (OcdUID >> 12) & 0xf;
-    const u32 index = (OcdUID & 0xffff0fff) - 1;
-    setOcdActiveTimer(bank, index, timer);
-}
-
-void cContextInstChar::setOcdActiveTimer(u32 bank, u32 index, f32 timer) {
-    mOcdActiveTimer[bank][index] = timer;
-}
-
-void cContextInstChar::setOcdAllTimerResetFlag(bool flag) {
-    mOcdAllTimerResetFlag = flag;
-}
-
-bool cContextInstChar::isOcdAllTimerReset() const {
-    return mOcdAllTimerResetFlag;
-}
-
-bool cContextInstChar::isOcdTimerReset(u32 OcdUID) const {
-    // Approximate from the ELF
-    return ((mOcdTimerResetBit[(OcdUID >> 12) & 15u] >> ((OcdUID - 1u) & 31u)) & 1u) != 0;
-}
-
-void cContextInstChar::resetOcdTimerReset() {
-    mOcdTimerResetBit[6] = 0;
-    mOcdTimerResetBit[4] = 0;
-    mOcdTimerResetBit[5] = 0;
-    mOcdTimerResetBit[2] = 0;
-    mOcdTimerResetBit[3] = 0;
-    mOcdTimerResetBit[0] = 0;
-    mOcdTimerResetBit[1] = 0;
-}
-
-bool cContextInstChar::isDead(u32 i) const {
-    return mIsDead_pri[i];
-}
-
-void cContextInstChar::setIsDead(bool isDead, u32 i) {
-    mIsDead_pri[i] = isDead;
-    mIsDeadCheatCheck_pri[i] = mIsDead_pri[i];
-}
-
-void cContextInstChar::setHp(HP_DATATYPE hp, u32 i) {
-    mHp_pri[i] = hp;
-    mHpCheatCheck_pri[i] = ~hp;
-}
-
-void cContextInstChar::setHpMax(HP_DATATYPE hpMax, u32 i) {
-    mHpMax_pri[i] = hpMax;
-    mHpMaxCheatCheck_pri[i] = ~hpMax;
-}
-
-bool cContextInstChar::getIsDeadCheatCheck(u32 i) const {
-    return mIsDeadCheatCheck_pri[i];
-}
-
-HP_DATATYPE cContextInstChar::getHpCheatCheck(u32 i) const {
-    return ~mHpCheatCheck_pri[i];
-}
-
-HP_DATATYPE cContextInstChar::getHpMaxCheatCheck(u32 i) const {
-    return ~mHpMaxCheatCheck_pri[i];
-}
-
-s32 cContextInstChar::getLv() const {
-    return mLv_pri;
-}
-
-void cContextInstChar::setLv(s32 lv) {
-    mLv_pri = lv;
 }
 
 void cContextInstChar::addCorePointMsg(const cCorePointMsg* pSrc) {
@@ -345,46 +332,118 @@ void cContextInstChar::eraseCorePointMsg(u32 index) {
     }
 }
 
-u32 cContextInstChar::getPRegionNum() const {
-    return 10;
+const nObjCondition::stOcdActiveMsg& cContextInstChar::getOcdActiveMsg(u32 index) const {
+    return mOcdActiveMsgArray[index];
 }
 
-void cContextInstChar::setDummyU32(u32) {
+const nObjCondition::stOcdActiveData& cContextInstChar::getOcdActiveData(u32 OcdUID) const {
+    u32 bank = (OcdUID >> 12) & 0xf;
+    u32 index = (OcdUID & 0xffff0fff) - 1;
+    return getOcdActiveData(bank, index);
 }
 
-MtObject* cContextInstChar::MyDTI::newInstance() const {
-    return new (16u) cContextInstChar;
+const nObjCondition::stOcdActiveData& cContextInstChar::getOcdActiveData(u32 bank, u32 index) const {
+    return mOcdActiveData[bank][index];
 }
 
-const MtDTI& cContextInstEm::getDTI() const {
-    return cContextInstEm::DTI;
+void cContextInstChar::setOcdActiveData(u32 OcdUID, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
+    u32 bank = (OcdUID >> 12) & 0xF;
+    u32 index = (OcdUID & 0xffff0fff) - 1;
+    mOcdActiveData[bank][index].mActiveLv = data.mActiveLv;
+    mOcdActiveData[bank][index].mImmuneLv = data.mImmuneLv;
+    if (isTimerReset) {
+        mOcdTimerResetBit[bank] |= 1 << index;
+    } else {
+        mOcdTimerResetBit[bank] &= ~(1 << index);
+    }
 }
 
-cContextInstEm::~cContextInstEm() {
+void cContextInstChar::setOcdActiveData(u32 bank, u32 index, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
+    mOcdActiveData[bank][index].mActiveLv = data.mActiveLv;
+    mOcdActiveData[bank][index].mImmuneLv = data.mImmuneLv;
+    setOcdTimerResetFlag(bank, index, isTimerReset);
 }
 
-void cContextInstEm::createProperty(MtPropertyList& s) {
-    this->cContextInstChar::createProperty(s);
+void cContextInstChar::resetOcdActiveDataGoodStatus() {
+    for (u32 i = 0; i < 32; i++) {
+        mOcdActiveData[0][i].mActiveLv = 0;
+    }
+    for (u32 i = 0; i < 32; i++) {
+        mOcdActiveData[2][i].mActiveLv = 0;
+    }
+    mOcdActiveData[3][0].mActiveLv = 0;
+    mOcdActiveData[3][1].mActiveLv = 0;
+    mOcdActiveData[3][3].mActiveLv = 0;
+    mOcdActiveData[3][4].mActiveLv = 0;
+    mOcdActiveData[3][6].mActiveLv = 0;
+    mOcdActiveData[3][7].mActiveLv = 0;
+    mOcdActiveData[3][8].mActiveLv = 0;
 }
 
-MtUI* cContextInstEm::createUI(MtProperty& prop) {
-    return this->cContext::createUI(prop);
+void cContextInstChar::makeOcdMsgArray() {
+    resetOcdMsgArray();
+    for (u32 bank = 0; bank < 7; bank++) {
+        for (u32 index = 0; index < 32; index++) {
+            if (isOcdActive(bank, index)) {
+                nObjCondition::stOcdActiveInfo info;
+                info.mBank = bank;
+                info.mIndex = index;
+                info.mActiveLv = mOcdActiveData[bank][index].mActiveLv;
+                info.mImmuneLv = mOcdActiveData[bank][index].mImmuneLv;
+                nObjCondition::stOcdActiveMsg msg;
+                sObjCondition::getInstance()->composeOcdActiveMsg(msg, info);
+                addOcdActiveMsg(msg);
+            }
+        }
+    }
 }
 
-void cContextInstEm::reset() {
-    this->cContextInstChar::reset();
+bool cContextInstChar::isOcdActive(u32 OcdUID) const {
+    const u32 bank = (OcdUID >> 12) & 0xf;
+    const u32 index = (OcdUID & 0xffff0fff) - 1;
+    return isOcdActive(bank, index);
 }
 
-MtObject* cContextInstEm::MyDTI::newInstance() const {
-    return new (16u) cContextInstEm;
+f32 cContextInstChar::getOcdActiveTimer(u32 OcdUID) const {
+    const u32 bank = (OcdUID >> 12) & 0xf;
+    const u32 index = (OcdUID & 0xffff0fff) - 1;
+    return getOcdActiveTimer(bank, index);
 }
 
-const MtDTI& cContextInstHm::getDTI() const {
-    return cContextInstHm::DTI;
+void cContextInstChar::setOcdActiveTimer(u32 OcdUID, f32 timer) {
+    const u32 bank = (OcdUID >> 12) & 0xf;
+    const u32 index = (OcdUID & 0xffff0fff) - 1;
+    setOcdActiveTimer(bank, index, timer);
 }
 
-void* cContextInstHm::operator new(size_t sz, void* p_addr) {
-    return p_addr;
+void cContextInstChar::setOcdActiveTimer(u32 bank, u32 index, f32 timer) {
+    mOcdActiveTimer[bank][index] = timer;
+}
+
+void cContextInstChar::setOcdAllTimerResetFlag(bool flag) {
+    mOcdAllTimerResetFlag = flag;
+}
+
+bool cContextInstChar::isOcdAllTimerReset() const {
+    return mOcdAllTimerResetFlag;
+}
+
+bool cContextInstChar::isOcdTimerReset(u32 OcdUID) const {
+    u32 bank = (OcdUID >> 12) & 0xf;
+    u32 index = (OcdUID & 0xffff0fff) - 1;
+    return isOcdTimerReset(bank, index);
+}
+
+bool cContextInstChar::getIsDeadCheatCheck(u32 i) const {
+    return mIsDeadCheatCheck_pri[i];
+}
+
+HP_DATATYPE cContextInstChar::getHpCheatCheck(u32 i) const {
+    return ~mHpCheatCheck_pri[i];
+}
+
+HP_DATATYPE cContextInstChar::getHpMaxCheatCheck(u32 i) const {
+    return ~mHpMaxCheatCheck_pri[i];
 }
 
 cContextInstHm::cContextInstHm() {
@@ -392,6 +451,13 @@ cContextInstHm::cContextInstHm() {
     mpCharacterEdit = new (16u) rCharacterEdit();
     mPlayerInfo.setOwnerContext(this);
     reset();
+}
+
+cContextInstHm::~cContextInstHm() {
+    if (mpCharacterEdit != nullptr) {
+        mpCharacterEdit->release();
+        mpCharacterEdit = nullptr;
+    }
 }
 
 void cContextInstHm::createProperty(MtPropertyList& s) {
@@ -427,9 +493,66 @@ MtUI* cContextInstHm::createUI(MtProperty& prop) {
     return this->cContext::createUI(prop);
 }
 
-__attribute__((weak)) void cContextInstHm::reset() {
-    DDON_STUB("cContextInstHm::reset")
-    /* stub */
+void cContextInstHm::reset() {
+    cContextInstChar::reset();
+    mOnlineStatus = 1;
+    mLostTime = 0.0f;
+    mSex = 0;
+    mColor = 0;
+    mStageNo = -1;
+    mFloorGroupNo = -1;
+    mStartPosNo = -1;
+    mName.clearName();
+    memset(mClanNickName, 0, sizeof(mClanNickName));
+    mJob = nHuman::JOB_ID_01;
+    mEquip.init();
+    mPlayerLoadWeapon = 0;
+    mPlayerLoadStatus = 0;
+    mWeaponArcTicket = sArchiveManager::INVALID_TICKET;
+    mLoadMgr.setLoadStatus(0);
+    mHumanType = 0;
+    mPawnType = 0;
+    mCharId = 0;
+    mPawnId = 0;
+    mMemberIndex = 0;
+    for (s32 i = 0; i < 3; i++) {
+        mEncountArea[i] = -1;
+    }
+    mSafePos.x = 0.0;
+    mSafePos.y = 0.0f;
+    mSafePos.z = 0.0;
+    mPawnAutoMotion.fill(1);
+    mPawnTalkCharId.fill(0);
+    mPawnTalkSituationFlag.clear();
+    mReviveStock = 0;
+    mReviveType = 0;
+    for (u32 i = 0; i < 3; i++) {
+        mPosFreeMarker[i] = MtVector3(0.0f, 0.0f, 0.0f);
+        mStageNoFreeMarker[i] = 0;
+        mGroupNoFreeMarker[i] = -1;
+    }
+    mFJobWork0 = 0.0f;
+    setFJobWork1(0.0f);
+    mSJobWork0 = 0;
+    mSJobWork1 = 0;
+    mElementGuardTime = 0.0f;
+    mElementCoverType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+    mElementCoverRate = 0.0f;
+    mElementCoverDamageRate = 0.0f;
+    mHmRandom = 0;
+    mHmEmEditType = 0;
+    mHmEmPresetId = 0;
+    mHmEmId = 0;
+    mIsReturnPrepare = false;
+    mIsAreaChangePrepare = false;
+    mReqSetLostAction = false;
+    mIsSyncCustomSkillGroup = false;
+    mSetWaitFlag = true;
+    mIsAbility098 = false;
+    mIsGutsDisable = false;
+    mIsAbility370 = false;
+    mOldGaugeContextType = 0;
+    mPlayerInfo.reset();
 }
 
 void cContextInstHm::entryParty() {
@@ -457,37 +580,92 @@ void cContextInstHm::setLastSafePos(const MtVector3& pos) {
     mSafePos = frame56;
 }
 
-MtObject* cContextInstHm::MyDTI::newInstance() const {
-    return new (16u) cContextInstHm;
+cContextInstPl::~cContextInstPl() {
 }
 
-const MtDTI& cContextInstHmEm::getDTI() const {
-    return cContextInstHmEm::DTI;
-}
-
-cContextInstHmEm::~cContextInstHmEm() {
-}
-
-void cContextInstHmEm::createProperty(MtPropertyList& s) {
+void cContextInstPl::createProperty(MtPropertyList& s) {
     this->cContextInstHm::createProperty(s);
 }
 
-MtUI* cContextInstHmEm::createUI(MtProperty& prop) {
+MtUI* cContextInstPl::createUI(MtProperty& prop) {
     return this->cContext::createUI(prop);
 }
 
-__attribute__((weak)) void cContextInstHmEm::reset() {
-    DDON_STUB("cContextInstHmEm::reset")
-    /* stub */
+void cContextInstPl::reset() {
+    cContextInstChar::reset();
+    mOnlineStatus = 1;
+    mLostTime = 0.0f;
+    mSex = 0;
+    mColor = 0;
+    mStageNo = -1;
+    mFloorGroupNo = -1;
+    mStartPosNo = -1;
+    mName.clearName();
+    memset(mClanNickName, 0, sizeof(mClanNickName));
+    mJob = nHuman::JOB_ID_01;
+    mEquip.init();
+    mPlayerLoadWeapon = 0;
+    mPlayerLoadStatus = 0;
+    mWeaponArcTicket = sArchiveManager::INVALID_TICKET;
+    mLoadMgr.setLoadStatus(0);
+    mHumanType = 0;
+    mPawnType = 0;
+    mCharId = 0;
+    mPawnId = 0;
+    mMemberIndex = 0;
+    for (s32 i = 0; i < 3; i++) {
+        mEncountArea[i] = -1;
+    }
+    mSafePos.x = 0.0;
+    mSafePos.y = 0.0f;
+    mSafePos.z = 0.0;
+    mPawnAutoMotion.fill(1);
+    mPawnTalkCharId.fill(0);
+    mPawnTalkSituationFlag.clear();
+    mReviveStock = 0;
+    mReviveType = 0;
+    for (u32 i = 0; i < 3; i++) {
+        mPosFreeMarker[i] = MtVector3(0.0f, 0.0f, 0.0f);
+        mStageNoFreeMarker[i] = 0;
+        mGroupNoFreeMarker[i] = -1;
+    }
+    mFJobWork0 = 0.0f;
+    setFJobWork1(0.0f);
+    mSJobWork0 = 0;
+    mSJobWork1 = 0;
+    mElementGuardTime = 0.0f;
+    mElementCoverType = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
+    mElementCoverRate = 0.0f;
+    mElementCoverDamageRate = 0.0f;
+    mHmRandom = 0;
+    mHmEmEditType = 0;
+    mHmEmPresetId = 0;
+    mHmEmId = 0;
+    mIsReturnPrepare = false;
+    mIsAreaChangePrepare = false;
+    mReqSetLostAction = false;
+    mIsSyncCustomSkillGroup = false;
+    mSetWaitFlag = true;
+    mIsAbility098 = false;
+    mIsGutsDisable = false;
+    mIsAbility370 = false;
+    mOldGaugeContextType = 0;
+    mPlayerInfo.reset();
 }
 
-__attribute__((weak)) MtObject* cContextInstHmEm::MyDTI::newInstance() const {
-    DDON_STUB("cContextInstHmEm::MyDTI::newInstance")
-    return nullptr;
+cContextInstEm::~cContextInstEm() {
 }
 
-const MtDTI& cContextInstNpc::getDTI() const {
-    return cContextInstNpc::DTI;
+void cContextInstEm::createProperty(MtPropertyList& s) {
+    this->cContextInstChar::createProperty(s);
+}
+
+MtUI* cContextInstEm::createUI(MtProperty& prop) {
+    return this->cContext::createUI(prop);
+}
+
+void cContextInstEm::reset() {
+    this->cContextInstChar::reset();
 }
 
 cContextInstNpc::~cContextInstNpc() {
@@ -506,12 +684,22 @@ __attribute__((weak)) void cContextInstNpc::reset() {
     /* stub */
 }
 
-MtObject* cContextInstNpc::MyDTI::newInstance() const {
-    return new (16u) cContextInstNpc;
+cContextInstHmEm::~cContextInstHmEm() {
 }
 
-const MtDTI& cContextInstOm::getDTI() const {
-    return cContextInstOm::DTI;
+void cContextInstHmEm::createProperty(MtPropertyList& s) {
+    this->cContextInstHm::createProperty(s);
+}
+
+MtUI* cContextInstHmEm::createUI(MtProperty& prop) {
+    return this->cContext::createUI(prop);
+}
+
+void cContextInstHmEm::reset() {
+    cContextInstHm::reset();
+}
+
+cContextInstOm::~cContextInstOm() {
 }
 
 void cContextInstOm::createProperty(MtPropertyList& s) {
@@ -540,95 +728,36 @@ void cContextInstOm::reset() {
     mQuestId = 0;
 }
 
-MtObject* cContextInstOm::MyDTI::newInstance() const {
-    return new (16u) cContextInstOm;
-}
-
-const MtDTI& cContextInstPl::getDTI() const {
-    return cContextInstPl::DTI;
-}
-
-cContextInstPl::~cContextInstPl() {
-}
-
-void cContextInstPl::createProperty(MtPropertyList& s) {
-    this->cContextInstHm::createProperty(s);
-}
-
-MtUI* cContextInstPl::createUI(MtProperty& prop) {
-    return this->cContext::createUI(prop);
-}
-
-__attribute__((weak)) void cContextInstPl::reset() {
-    DDON_STUB("cContextInstPl::reset")
-    /* stub */
-}
-
-__attribute__((weak)) MtObject* cContextInstPl::MyDTI::newInstance() const {
-    DDON_STUB("cContextInstPl::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cContextInstHm::getDTI() const {
+    return cContextInstHm::DTI;
 }
 
 const MtDTI& cContextInstance::getDTI() const {
     return cContextInstance::DTI;
 }
 
-cContextInstance::~cContextInstance() {
+const MtDTI& cContextInstChar::getDTI() const {
+    return cContextInstChar::DTI;
 }
 
-void cContextInstance::createProperty(MtPropertyList& s) {
-    this->cContext::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mUniqueId", &mUniqueId, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "有効性", &mIsValid, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSetWaitFlag", &mSetWaitFlag, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "PosX", &mNetPos.x, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "PosY", &mNetPos.y, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "PosZ", &mNetPos.z, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Dir", &mNetDir, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Stage", &mStageNo, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMasterIndex", &mMasterIndex, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "エンカウントエリア", &mMainEncountArea, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "掴みタイプ", &mCatchType, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "掴み相手UID", &mCatchTargetUid, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "掴みコンスト関節", &mCatchJointNo, 1u, 0u);
+const MtDTI& cContextInstPl::getDTI() const {
+    return cContextInstPl::DTI;
 }
 
-MtUI* cContextInstance::createUI(MtProperty& prop) {
-    return this->cContext::createUI(prop);
+const MtDTI& cContextInstEm::getDTI() const {
+    return cContextInstEm::DTI;
 }
 
-void cContextInstance::reset() {
-    mIsValid = 0;
-    mNetPos.x = 0.0;
-    mNetPos.y = 0.0f;
-    mNetDir = 0.0f;
-    mStageNo = 0;
-    mNetPos.z = 0.0;
-    mMasterIndex = -1;
-    mMainEncountArea = -1;
-    mMasterChangeFlag = false;
-    mSendChangeMaster = false;
-    mSetWaitFlag = false;
-    mCatchType = 0;
-    mCatchTargetUid = 0;
-    mCatchJointNo = 0xFF;
-    mQuestId = 0;
+const MtDTI& cContextInstNpc::getDTI() const {
+    return cContextInstNpc::DTI;
 }
 
-MtVector3 cContextInstance::getNetPos() const {
-    return sWorldOffset::getInstance()->getOffsetNetPos(mNetPos);
+const MtDTI& cContextInstHmEm::getDTI() const {
+    return cContextInstHmEm::DTI;
 }
 
-void cContextInstance::setNetPos(const MtVector3& pos) {
-    nNetMsgData::stNetPos frame56(sWorldOffset::getInstance()->getRealNetPos(pos));
-    mNetPos = frame56;
-}
-
-MtObject* cContextInstance::MyDTI::newInstance() const {
-    return new (16u) cContextInstance;
-}
-
-cContextInstOm::~cContextInstOm() {
+const MtDTI& cContextInstOm::getDTI() const {
+    return cContextInstOm::DTI;
 }
 
 inline cContextInstance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

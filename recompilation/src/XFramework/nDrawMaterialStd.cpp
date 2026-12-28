@@ -17,14 +17,21 @@
 #define DDON_STUB(name)
 #endif
 
+inline nDraw::MaterialStd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nDraw::MaterialStd::MyDTI nDraw::MaterialStd::DTI("nDraw::MaterialStd", &::nDraw::Material::DTI, 208ul, 0u, 0u);
+
+MtObject* nDraw::MaterialStd::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::MaterialStd;
+}
+
 void nDraw::MaterialStd::usage() {
 }
 
-const MtDTI& nDraw::MaterialStd::getDTI() const {
-    return nDraw::MaterialStd::DTI;
+nDraw::MaterialStd::MaterialStd() : nDraw::Material(0x25FCFB26u) {
 }
 
-nDraw::MaterialStd::MaterialStd() : nDraw::Material(0x25FCFB26u) {
+nDraw::MaterialStd::~MaterialStd() {
 }
 
 void nDraw::MaterialStd::createProperty(MtPropertyList& s) {
@@ -36,37 +43,29 @@ MtUI* nDraw::MaterialStd::createUI(MtProperty& prop) {
 }
 
 u32 nDraw::MaterialStd::setDrawState(cDraw* pdraw, nDraw::PASS_TYPE overrideDrawPass) {
-    // Approximate from the ELF
-    u32 pass_num = this->::nDraw::Material::setDrawState(pdraw, overrideDrawPass);
+    u32 pass_num = nDraw::Material::setDrawState(pdraw, overrideDrawPass);
     if (pass_num != 0) {
-        u32 t0 = setDeferredLightingState(pdraw, pass_num);
-        if ((mTangent & 1u) != 0) {
-            if ((((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 560)) & 30ul) ^ 12ul) == 0) {
-                if ((::sRender::mpInstance)->mTangentRendering) {
-                    nDraw::Scene* scene = pdraw->mContext.pscene;
-                    if (scene != nullptr) {
-                        return t0 + ((scene->mAttributes >> 20) & 1u);
-                    } else {
-                        return t0;
-                    }
-                } else {
-                    return t0;
-                }
-            } else {
-                return t0;
+        pass_num = setDeferredLightingState(pdraw, pass_num);
+        nDraw::Scene* scene = pdraw->getScene();
+        nDraw::PASS_TYPE passType = pdraw->getDrawPass();
+        if (mTangent && (passType == PASS_SOLID || passType == PASS_ALPHA_MASK)) {
+            if (sRender::getInstance()->isTangentRendering() && scene != nullptr) {
+                if (scene->getAttributes() & (1 << 20)) { pass_num++; }
             }
-        } else {
-            return t0;
         }
     } else {
-        if ((((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 560)) & 0x400000000000001Eul) ^ 0x400000000000000Cul) == 0) {
-            (::sScene::mpInstance)->::sScene::setFogState(pdraw, 0u);
-            setTechniqueState(pdraw, 3u);
-            return 1;
-        } else {
-            return 0;
+        if ((pdraw->getDrawPass() == PASS_SOLID || pdraw->getDrawPass() == PASS_ALPHA_MASK) && (pdraw->getDrawMode() & MODE_INDIRECT_LIGHT)) {
+            sScene::getInstance()->setFogState(pdraw, 0);
+            setTechniqueState(pdraw, 3);
+            pass_num = 1;
         }
     }
+    return pass_num;
+}
+
+__attribute__((weak)) u32 nDraw::MaterialStd::setDeferredLightingState(cDraw* pdraw, u32 pass) {
+    DDON_STUB("nDraw::MaterialStd::setDeferredLightingState")
+    return {};
 }
 
 __attribute__((weak)) bool nDraw::MaterialStd::beginDraw(cDraw* pdraw, u32 pass) {
@@ -100,19 +99,7 @@ void nDraw::MaterialStd::endDraw(cDraw* pdraw, u32 pass) {
     }
 }
 
-nDraw::MaterialStd::~MaterialStd() {
-}
-
-__attribute__((weak)) u32 nDraw::MaterialStd::setDeferredLightingState(cDraw* pdraw, u32 pass) {
-    DDON_STUB("nDraw::MaterialStd::setDeferredLightingState")
-    return {};
-}
-
-inline nDraw::MaterialStd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nDraw::MaterialStd::MyDTI nDraw::MaterialStd::DTI("nDraw::MaterialStd", &::nDraw::Material::DTI, 208ul, 0u, 0u);
-
-MtObject* nDraw::MaterialStd::MyDTI::newInstance() const {
-    return new (16u) ::nDraw::MaterialStd;
+const MtDTI& nDraw::MaterialStd::getDTI() const {
+    return nDraw::MaterialStd::DTI;
 }
 

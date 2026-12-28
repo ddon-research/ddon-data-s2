@@ -296,8 +296,20 @@ inline void uShlBakuensen::waitShot() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uShlBakuensen::killFireUnitDummy() {
+    if (mpFireUnitDummy != nullptr) {
+        mpFireUnitDummy->requestKill();
+    }
+}
+
 inline void* uShlBakuensen::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlBakuensen::DTI)->memAlloc(sz, align, ::uShlBakuensen::DTI.::MtDTI::getID());
+}
+
+inline void uShlBakuensen::requestShotBakuen() {
+    mBakuenPhase = nShlBakuensen::MODE_BAKUEN_SHOT_WAIT;
+    mShotWaitTimer = getShlParam()->mShotWaitTime;
+    killFireUnitDummy();
 }
 
 inline uShlBakuensen::uShlBakuensen() : mBakuenPhase(), mLimitTimer(0.0f), mReverseSpeed(10.0f), mGoalRange(50.0f), mShotWaitTimer(0.0f), mpBakuenEfcHandle(nullptr), mpFireUnitDummy(nullptr) {

@@ -21,8 +21,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sAIPawnNotice::getDTI() const {
-    return sAIPawnNotice::DTI;
+inline sAIPawnNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sAIPawnNotice::MyDTI sAIPawnNotice::DTI("sAIPawnNotice", &::cSystem::DTI, 2088ul, 0u, 0u);
+
+sAIPawnNotice* sAIPawnNotice::mpInstance;
+
+MtObject* sAIPawnNotice::MyDTI::newInstance() const {
+    return new (16u) sAIPawnNotice;
 }
 
 void* sAIPawnNotice::operator new(size_t sz, u32 align) {
@@ -68,6 +74,32 @@ void sAIPawnNotice::move() {
     }
 }
 
+void sAIPawnNotice::updateCheckNodeNotice() {
+    s32 stack_num = mRefNodeStackIdx < 256 ? mRefNodeStackIdx : 256;
+    for (s32 i = 0; i < stack_num; i++) {
+        if (mRefNodeStack[i] == nullptr) {
+            continue;
+        }
+        uDDOModel* pModel = mRefNodeStack[i]->getOwnerUnit();
+        if (pModel == nullptr) {
+            continue;
+        }
+        if (pModel->getOcdCtrlPtr() == nullptr) {
+            continue;
+        }
+        if (pModel->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_FREEZE)
+            || pModel->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_STONE)
+            || pModel->getOcdCtrlPtr()->isOcdActive(nObjCondition::OCD_BAD_GOLD)) {
+            const cCollNode* p_col_node = mRefNodeStack[i]->mpCollNode;
+            if (p_col_node == nullptr) {
+                break;
+            }
+            mRefNodeStack[i] = nullptr;
+            mReqDelete = true;
+        }
+    }
+}
+
 void sAIPawnNotice::reset() {
     mRefNodeStackIdx = 0;
     mRefNodeNum = 0;
@@ -76,19 +108,6 @@ void sAIPawnNotice::reset() {
 
 void sAIPawnNotice::initGame() {
     reset();
-}
-
-s32 sAIPawnNotice::getRefNodeNum() const {
-    return mRefNodeNum;
-}
-
-const cHitNode* sAIPawnNotice::getRefNode(s32 idx) const {
-    if (idx > -1) {
-        if (idx < mRefNodeNum) {
-            return mRefNodeStack.elems[(static_cast<unsigned int>(idx) <= 255) ? static_cast<unsigned int>(idx) : 0u];
-        }
-    }
-    return nullptr;
 }
 
 void sAIPawnNotice::reqAddHitNodeNotice(cHitNode* pNotice) {
@@ -120,60 +139,20 @@ void sAIPawnNotice::reqDelHitNodeNotice(cHitNode* pNotice) {
     }
 }
 
-void sAIPawnNotice::updateCheckNodeNotice() {
-    // Approximate from the ELF
-    if (((mRefNodeStackIdx <= 256) ? mRefNodeStackIdx : 256) > 0) {
-        s32 i = 0;
-        for (s32 stack_num = (mRefNodeStackIdx <= 256) ? mRefNodeStackIdx : 256;;) {
-            if (mRefNodeStack.elems[(static_cast<unsigned int>(i) <= 255) ? i : 0] != nullptr) {
-                uDDOModel* t0 = mRefNodeStack.elems[(static_cast<unsigned int>(i) <= 255) ? i : 0]->cHitNode::getOwnerUnit();
-                if (t0 != nullptr) {
-                    if (t0->getOcdCtrlPtr() != nullptr) {
-                        if (!t0->getOcdCtrlPtr()->isOcdActive(4109u)) {
-                            if (!t0->getOcdCtrlPtr()->isOcdActive(4106u)) {
-                                if (t0->getOcdCtrlPtr()->isOcdActive(4107u)) {
-                                    if (mRefNodeStack.elems[(static_cast<unsigned int>(i) <= 255) ? i : 0]->mpCollNode == nullptr) {
-                                        break;
-                                    } else {
-                                        mRefNodeStack.elems[(static_cast<unsigned int>(i) <= 255) ? i : 0] = nullptr;
-                                        mReqDelete = true;
-                                    }
-                                }
-                            } else {
-                                if (mRefNodeStack.elems[(static_cast<unsigned int>(i) <= 255) ? i : 0]->mpCollNode == nullptr) {
-                                    break;
-                                } else {
-                                    mRefNodeStack.elems[(static_cast<unsigned int>(i) <= 255) ? i : 0] = nullptr;
-                                    mReqDelete = true;
-                                }
-                            }
-                        } else {
-                            if (mRefNodeStack.elems[(static_cast<unsigned int>(i) <= 255) ? i : 0]->mpCollNode == nullptr) {
-                                break;
-                            } else {
-                                mRefNodeStack.elems[(static_cast<unsigned int>(i) <= 255) ? i : 0] = nullptr;
-                                mReqDelete = true;
-                            }
-                        }
-                    }
-                }
-            }
-            if ((i + 1) < stack_num) {
-                i = i + 1;
-            } else {
-                break;
-            }
-        }
-    }
+s32 sAIPawnNotice::getRefNodeNum() const {
+    return mRefNodeNum;
 }
 
-inline sAIPawnNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const cHitNode* sAIPawnNotice::getRefNode(s32 idx) const {
+    if (idx > -1) {
+        if (idx < mRefNodeNum) {
+            return mRefNodeStack.elems[(static_cast<unsigned int>(idx) <= 255) ? static_cast<unsigned int>(idx) : 0u];
+        }
+    }
+    return nullptr;
+}
 
-sAIPawnNotice::MyDTI sAIPawnNotice::DTI("sAIPawnNotice", &::cSystem::DTI, 2088ul, 0u, 0u);
-
-sAIPawnNotice* sAIPawnNotice::mpInstance;
-
-MtObject* sAIPawnNotice::MyDTI::newInstance() const {
-    return new (16u) sAIPawnNotice;
+const MtDTI& sAIPawnNotice::getDTI() const {
+    return sAIPawnNotice::DTI;
 }
 

@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGUIObjFreePolygonDDO::getDTI() const {
-    return cGUIObjFreePolygonDDO::DTI;
+inline cGUIObjFreePolygonDDO::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIObjFreePolygonDDO::MyDTI cGUIObjFreePolygonDDO::DTI("cGUIObjFreePolygonDDO", &::cGUIObj2D::DTI, 256ul, 0u, 0u);
+
+MtObject* cGUIObjFreePolygonDDO::MyDTI::newInstance() const {
+    return new (16u) cGUIObjFreePolygonDDO;
 }
 
 cGUIObjFreePolygonDDO::~cGUIObjFreePolygonDDO() {
@@ -45,14 +49,16 @@ void cGUIObjFreePolygonDDO::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_COLOR, "RGB", reinterpret_cast<MT_MFUNC>(&::cGUIObjFreePolygonDDO::getRGB), reinterpret_cast<MT_MFUNC>(&::cGUIObjFreePolygonDDO::setRGB), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-bool cGUIObjFreePolygonDDO::isDrawableStatic() const {
-    return true;
+u32 cGUIObjFreePolygonDDO::getBlendState() const {
+    return ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 240)) >> 8) & 255u;
 }
 
 static auto ddon_emit_0x0196ef80 __attribute__((used)) = &cGUIObjFreePolygonDDO::setBlendState;
 
-u32 cGUIObjFreePolygonDDO::getBlendState() const {
-    return ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 240)) >> 8) & 255u;
+const MtColor cGUIObjFreePolygonDDO::getColor() const {
+    MtColor result;
+    result.rgba = mColor.rgba;
+    return result;
 }
 
 void cGUIObjFreePolygonDDO::setColor(const MtColor& value) {
@@ -76,19 +82,23 @@ void cGUIObjFreePolygonDDO::setColor(const MtColor& value) {
     }
 }
 
-const MtColor cGUIObjFreePolygonDDO::getColor() const {
+u8 cGUIObjFreePolygonDDO::getAlpha() const {
+    return static_cast<u8>(mColor.a);
+}
+
+void cGUIObjFreePolygonDDO::setAlpha(u8 value) {
+    if (mColor.a == value) {
+        return;
+    }
+    mColor.a = value;
+    updateDrawable();
+    setUpdateDraw();
+}
+
+MtColor cGUIObjFreePolygonDDO::getRGB() const {
     MtColor result;
     result.rgba = mColor.rgba;
     return result;
-}
-
-__attribute__((weak)) void cGUIObjFreePolygonDDO::setAlpha(u8 value) {
-    DDON_STUB("cGUIObjFreePolygonDDO::setAlpha")
-    /* stub */
-}
-
-u8 cGUIObjFreePolygonDDO::getAlpha() const {
-    return static_cast<u8>(mColor.a);
 }
 
 void cGUIObjFreePolygonDDO::setRGB(const MtColor& value) {
@@ -99,24 +109,56 @@ void cGUIObjFreePolygonDDO::setRGB(const MtColor& value) {
     }
 }
 
-MtColor cGUIObjFreePolygonDDO::getRGB() const {
-    MtColor result;
-    result.rgba = mColor.rgba;
-    return result;
-}
-
-__attribute__((weak)) nGUI::FreePolygonPoint* cGUIObjFreePolygonDDO::createPolygon(u32 num) {
-    DDON_STUB("cGUIObjFreePolygonDDO::createPolygon")
-    return nullptr;
+nGUI::FreePolygonPoint* cGUIObjFreePolygonDDO::createPolygon(u32 num) {
+    if (mPointNum != num) {
+        if (mPoints != nullptr) {
+            memFree(mPoints);
+            mPoints = nullptr;
+        }
+        if (num != 0) {
+            mPoints = static_cast<nGUI::FreePolygonPoint*>(memAlloc(sizeof(nGUI::FreePolygonPoint) * num));
+        }
+        mPointNum = num;
+    }
+    updateDrawable();
+    freeDrawBuffer();
+    return mPoints;
 }
 
 MtAABB cGUIObjFreePolygonDDO::calcBoundingBox() const {
     return MtAABB::Zero;
 }
 
-__attribute__((weak)) void cGUIObjFreePolygonDDO::draw(nGUI::Draw& drawObj) {
-    DDON_STUB("cGUIObjFreePolygonDDO::draw")
-    /* stub */
+void cGUIObjFreePolygonDDO::draw(nGUI::Draw& drawObj) {
+    if (!mVertexObject.isValid()) {
+        if (!sGUI::getInstance()->allocVertexBuffer(mVertexObject, mPointNum * sizeof(nGUI::VERTEX))) {
+            return;
+        }
+    }
+    if (sGUI::getInstance()->isUpdateBuffer(mVertexObject)) {
+        updateDrawBuffer();
+        sGUI::getInstance()->resetUpdateBuffer(mVertexObject);
+    }
+    if (is3D()) {
+        drawObj.setMatrix3D(mMat);
+    } else {
+        drawObj.setMatrix2D(mMat);
+    }
+    drawObj.setBlendState(static_cast<nGUI::BlendState::BLEND_MODE>(getBlendState()));
+    drawObj.setTechnique(0);
+    drawObj.setVertexBuffer(sGUI::getInstance()->getVertexBuffer(), mVertexObject.pos);
+    cDraw* pDraw = drawObj.getDraw();
+    pDraw->beginDraw();
+    pDraw->draw(mPointNum, 0);
+    pDraw->endDraw();
+}
+
+const MtDTI& cGUIObjFreePolygonDDO::getDTI() const {
+    return cGUIObjFreePolygonDDO::DTI;
+}
+
+bool cGUIObjFreePolygonDDO::isDrawableStatic() const {
+    return true;
 }
 
 bool cGUIObjFreePolygonDDO::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay) const {
@@ -125,14 +167,5 @@ bool cGUIObjFreePolygonDDO::checkHit(const MtVector3& pt, f32 ratio, const MtRay
 
 void cGUIObjFreePolygonDDO::setUpdateDraw() {
     mVertexObject.update = sGUI::getInstance()->getBufferUpdateFlag();
-}
-
-inline cGUIObjFreePolygonDDO::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIObjFreePolygonDDO::MyDTI cGUIObjFreePolygonDDO::DTI("cGUIObjFreePolygonDDO", &::cGUIObj2D::DTI, 256ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cGUIObjFreePolygonDDO::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjFreePolygonDDO::MyDTI::newInstance")
-    return nullptr;
 }
 

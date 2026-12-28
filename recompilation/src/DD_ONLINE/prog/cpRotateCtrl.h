@@ -22,6 +22,7 @@ class cHumanActBlow;
 class cHumanActShrinkBase;
 class cJob01Custom01;
 class cJob02Custom01;
+class cJob02Evasion00;
 class cJob09DelayAttack;
 class cJob10Custom02;
 class uDDOModel;
@@ -46,6 +47,7 @@ class cpRotateCtrl : public cpComponent
     friend class cHumanActShrinkBase;
     friend class cJob01Custom01;
     friend class cJob02Custom01;
+    friend class cJob02Evasion00;
     friend class cJob09DelayAttack;
     friend class cJob10Custom02;
     friend class uDDOModel;

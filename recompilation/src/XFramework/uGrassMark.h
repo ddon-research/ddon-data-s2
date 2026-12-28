@@ -215,6 +215,20 @@ inline uGrassMarkPoint::~uGrassMarkPoint() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGrassMarkLine::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGrassMarkLine::DTI);
+}
+
+inline MtAllocator* uGrassMarkPoint::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGrassMarkPoint::DTI);
+}
+
+inline uGrassMarkPoint::uGrassMarkPoint(MtFloat3 point, f32 attenuation) : uGrassMark(1.0f, 0.0f, 0.0f, 127), mPoint(point), mAttenuation(attenuation), mpParent(nullptr), mParentNo(-1) {
+    mType = GMT_POINT;
+}
+
 inline void uGrassMark::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGrassMark::DTI)->memFree(p_addr);
 }

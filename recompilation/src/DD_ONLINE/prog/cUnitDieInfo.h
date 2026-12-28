@@ -65,6 +65,10 @@ inline void* cUnitDieInfo::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cUnitDieInfo::setHitInfo(cHitInfoAfter* pInfo) {
+    mpHitInfo = pInfo;
+}
+
 inline void* cUnitDieInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cUnitDieInfo::DTI)->memAlloc(sz, align, ::cUnitDieInfo::DTI.::MtDTI::getID());
 }

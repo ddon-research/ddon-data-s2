@@ -18,12 +18,17 @@
 #include "sUnitExt.h"
 #include "uDDOModel.h"
 #include "uGUIGaugeNpc.h"
+#include "uOmModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpUIOnHead::getDTI() const {
-    return cpUIOnHead::DTI;
+inline cpUIOnHead::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpUIOnHead::MyDTI cpUIOnHead::DTI("cpUIOnHead", &::cpComponent::DTI, 104ul, 0u, 0u);
+
+MtObject* cpUIOnHead::MyDTI::newInstance() const {
+    return new (16u) cpUIOnHead;
 }
 
 void* cpUIOnHead::operator new(size_t sz, u32 align) {
@@ -53,9 +58,19 @@ void cpUIOnHead::kill() {
     mpGUI = nullptr;
 }
 
-__attribute__((weak)) void cpUIOnHead::move() {
-    DDON_STUB("cpUIOnHead::move")
-    /* stub */
+void cpUIOnHead::move() {
+    if (mIsCreateGUI) {
+        setupGUI(false);
+    }
+    if (mpGUI == nullptr && mpModel != nullptr && mpModel->isOmModel()) {
+        cOmComponent& omComp = static_cast<uOmModel*>(mpModel)->mOmComp;
+        cOmControl* pOmCtrl = omComp.mpOmControl;
+        if (omComp.isOnFlag(2)) {
+            if (sOmManager::getInstance()->isClosedByCtrl(pOmCtrl)) {
+                setupGUI(true);
+            }
+        }
+    }
 }
 
 void cpUIOnHead::updatePtr() {
@@ -108,11 +123,7 @@ void cpUIOnHead::setupOmUI(MT_CTSTR title) {
     }
 }
 
-inline cpUIOnHead::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpUIOnHead::MyDTI cpUIOnHead::DTI("cpUIOnHead", &::cpComponent::DTI, 104ul, 0u, 0u);
-
-MtObject* cpUIOnHead::MyDTI::newInstance() const {
-    return new (16u) cpUIOnHead;
+const MtDTI& cpUIOnHead::getDTI() const {
+    return cpUIOnHead::DTI;
 }
 

@@ -10,8 +10,22 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cMethodConstantTimeName::cMethodConstantBase::getDTI() const {
-    return cMethodConstantTimeName::cMethodConstantBase::DTI;
+inline cMethodConstantTimeName::cMethodConstantBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMethodConstantTimeName::cMethodConstantBase::MyDTI cMethodConstantTimeName::cMethodConstantBase::DTI("cMethodConstantBase", &::MtObject::DTI, 160ul, 0u, 0u);
+
+inline cMethodConstantTimeName::cMethodConstantManagerBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cMethodConstantTimeName::cMethodConstantManagerBase::MyDTI cMethodConstantTimeName::cMethodConstantManagerBase::DTI("cMethodConstantManagerBase", &::MtObject::DTI, 5152ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cMethodConstantTimeName::cMethodConstantBase::MyDTI::newInstance() const {
+    DDON_STUB("cMethodConstantTimeName::cMethodConstantBase::MyDTI::newInstance")
+    return nullptr;
+}
+
+__attribute__((weak)) MtObject* cMethodConstantTimeName::cMethodConstantManagerBase::MyDTI::newInstance() const {
+    DDON_STUB("cMethodConstantTimeName::cMethodConstantManagerBase::MyDTI::newInstance")
+    return nullptr;
 }
 
 __attribute__((noinline)) cMethodConstantTimeName::cMethodConstantBase::cMethodConstantBase() {
@@ -92,23 +106,6 @@ bool cMethodConstantTimeName::cMethodConstantBase::update(MtObject* pObject) {
     return false;
 }
 
-inline cMethodConstantTimeName::cMethodConstantBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cMethodConstantTimeName::cMethodConstantBase::MyDTI cMethodConstantTimeName::cMethodConstantBase::DTI("cMethodConstantBase", &::MtObject::DTI, 160ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cMethodConstantTimeName::cMethodConstantBase::MyDTI::newInstance() const {
-    DDON_STUB("cMethodConstantTimeName::cMethodConstantBase::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& cMethodConstantTimeName::cMethodConstantManagerBase::getDTI() const {
-    return cMethodConstantTimeName::cMethodConstantManagerBase::DTI;
-}
-
-cMethodConstantTimeName::cMethodConstantManagerBase::cMethodConstantManagerBase() {
-    mSyncCheck = 0;
-}
-
 void cMethodConstantTimeName::cMethodConstantManagerBase::after() {
     u32 v0_0 = mSyncCheck;
     for (u32 i = 0;;) {
@@ -133,17 +130,26 @@ void cMethodConstantTimeName::cMethodConstantManagerBase::update(MtObject* pObje
     }
 }
 
-__attribute__((weak)) cMethodConstantTimeName::cMethodConstantBase* cMethodConstantTimeName::cMethodConstantManagerBase::setRepeatMethd(u32 index, cMethodConstantTimeName::cMethodConstantBase::REPEAT_CALLBACK_PARAM_STATUS repMethodRunParam, u32 repCount, f32 repTimer, bool fastmethdRun, u32 syncKeep) {
-    DDON_STUB("cMethodConstantTimeName::cMethodConstantManagerBase::setRepeatMethd")
+cMethodConstantTimeName::cMethodConstantBase* cMethodConstantTimeName::cMethodConstantManagerBase::setRepeatMethd(u32 index, cMethodConstantTimeName::cMethodConstantBase::REPEAT_CALLBACK_PARAM_STATUS repMethodRunParam, u32 repCount, f32 repTimer, bool fastmethdRun, u32 syncKeep) {
+    for (u32 i = 0; i < METHODREPEAT_MAX; i++) {
+        if (!mMethodRepeat[i].isUse()) {
+            mMethodRepeat[i].init();
+            mMethodRepeat[i].setRepeatMethd(index, repMethodRunParam, repCount, repTimer, fastmethdRun, syncKeep);
+            return &mMethodRepeat[i];
+        }
+    }
     return nullptr;
 }
 
-inline cMethodConstantTimeName::cMethodConstantManagerBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cMethodConstantTimeName::cMethodConstantBase::getDTI() const {
+    return cMethodConstantTimeName::cMethodConstantBase::DTI;
+}
 
-cMethodConstantTimeName::cMethodConstantManagerBase::MyDTI cMethodConstantTimeName::cMethodConstantManagerBase::DTI("cMethodConstantManagerBase", &::MtObject::DTI, 5152ul, 0u, 0u);
+const MtDTI& cMethodConstantTimeName::cMethodConstantManagerBase::getDTI() const {
+    return cMethodConstantTimeName::cMethodConstantManagerBase::DTI;
+}
 
-__attribute__((weak)) MtObject* cMethodConstantTimeName::cMethodConstantManagerBase::MyDTI::newInstance() const {
-    DDON_STUB("cMethodConstantTimeName::cMethodConstantManagerBase::MyDTI::newInstance")
-    return nullptr;
+cMethodConstantTimeName::cMethodConstantManagerBase::cMethodConstantManagerBase() {
+    mSyncCheck = 0;
 }
 

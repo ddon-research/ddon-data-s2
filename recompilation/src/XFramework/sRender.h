@@ -33,6 +33,7 @@ struct _SceKernelEventFlag;
 struct _SceKernelSema;
 class cBrowserRenderDevicePS4;
 class cDraw;
+class cLightVolumePolyhedron;
 class cLightVolumeRectangle;
 class cStorageData;
 class cUnit;
@@ -69,12 +70,15 @@ class uColorCorrectFilter;
 class uColorFog;
 class uCrossFadeFilter;
 class uDOFFilter;
+class uFishEyeFilter;
 class uFog;
 class uGUIGameMenu;
+class uGUIMap;
 class uGUIOption;
 class uGUIPhoto;
 class uLightScatteringFog;
 class uMotionBlurFilter;
+class uTangentBlurFilter;
 
 // Declarations
 class sRender;
@@ -116,6 +120,7 @@ class sRender : public cSystem
 {
     friend class cBrowserRenderDevicePS4;
     friend class cDraw;
+    friend class cLightVolumePolyhedron;
     friend class cLightVolumeRectangle;
     friend class cStorageData;
     friend class cUnit;
@@ -139,12 +144,15 @@ class sRender : public cSystem
     friend class uColorFog;
     friend class uCrossFadeFilter;
     friend class uDOFFilter;
+    friend class uFishEyeFilter;
     friend class uFog;
     friend class uGUIGameMenu;
+    friend class uGUIMap;
     friend class uGUIOption;
     friend class uGUIPhoto;
     friend class uLightScatteringFog;
     friend class uMotionBlurFilter;
+    friend class uTangentBlurFilter;
 public:
     enum FRAME_CACHE_STATE
     {
@@ -971,6 +979,11 @@ inline bool sRender::getRenderDetailControl() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* sRender::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sRender::DTI);
+}
+
 inline const sRender::CAPS& sRender::getCaps() {
     return mCaps;
 }
@@ -979,8 +992,21 @@ inline u32 sRender::getFrameCount() const {
     return mFrameCount;
 }
 
+inline nDraw::IndexBuffer* sRender::getIndexBuffer() {
+    return mpTempIndexBuf[mFrameCount % MAX_TEMPBUF];
+}
+
+inline void* sRender::getIndexBufferTop() {
+    return mpTempIndexBufTop;
+}
+
 inline f32 sRender::getMipLODBias() const {
     return mMipLODBias;
+}
+
+inline cDraw::TAG* sRender::getNextTag(sRender::RENDER_STATE& rs) {
+    // unproven
+    return rs.cs[rs.cs_pt].ptag < rs.cs[rs.cs_pt].ptag_end ? rs.cs[rs.cs_pt].ptag : nullptr;
 }
 
 inline MtRect sRender::getPresentRect() const {
@@ -993,6 +1019,14 @@ inline nDraw::Scene* sRender::getPrimaryScene() {
 
 inline MtSize sRender::getScreenSize() {
     return mScreenSize;
+}
+
+inline nDraw::VertexBuffer* sRender::getVertexBuffer() {
+    return mpTempVertexBuf[mFrameCount % MAX_TEMPBUF];
+}
+
+inline void* sRender::getVertexBufferTop() {
+    return mpTempVertexBufTop;
 }
 
 inline bool sRender::isDeferredLightingHybridLighting() const {
@@ -1010,6 +1044,25 @@ inline bool sRender::isParallelRendering() {
 
 inline bool sRender::isSRGBEnable() const {
     return mSRGBEnable;
+}
+
+inline bool sRender::isTangentRendering() const {
+    return mTangentRendering;
+}
+
+inline cDraw::TAG* sRender::nextTag(sRender::RENDER_STATE& rs) {
+    // unproven
+    cDraw::TAG* ptag = rs.cs[rs.cs_pt].ptag++;
+    if (ptag < rs.cs[rs.cs_pt].ptag_end) {
+        return ptag;
+    }
+    while (rs.cs_pt > 0) {
+        rs.cs_pt--;
+        if (rs.cs[rs.cs_pt].ptag < rs.cs[rs.cs_pt].ptag_end) {
+            return rs.cs[rs.cs_pt].ptag++;
+        }
+    }
+    return nullptr;
 }
 
 inline void sRender::setMipLODBias(f32 v) {

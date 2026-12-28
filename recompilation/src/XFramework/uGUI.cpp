@@ -39,21 +39,11 @@
 #define DDON_STUB(name)
 #endif
 
-uGUIScheduler::~uGUIScheduler() {
-    DDON_STUB("uGUIScheduler::~uGUIScheduler")
-    /* stub */
-}
-
-uGUISubtitles::~uGUISubtitles() {
-    DDON_STUB("uGUISubtitles::~uGUISubtitles")
-    /* stub */
+MtObject* uGUI::MyDTI::newInstance() const {
+    return new (16u) uGUI;
 }
 
 void uGUI::usage() {
-}
-
-const MtDTI& uGUI::getDTI() const {
-    return uGUI::DTI;
 }
 
 uGUI::uGUI() : mpResource(nullptr), mpInstanceRoot(nullptr), mpInstanceList(nullptr), mProcessWorkNum(0), mpProcessWork(nullptr), mpProcessParamWork(nullptr), mpInstExeParam(nullptr), mPlayTime(0.0f), mPlayTimeOld(0.0f), mFlowFrame(0.0f), mFlowFrameOld(-1.0f), mpPlayingFlow(nullptr), mStackCount(0), mAttr(0), mPriority(0), mScreenLayer(0), mStencilRef(0), mInstanceId(1), mFlowId(1), mVariableId(1), mProcessVariable(0) {
@@ -110,9 +100,8 @@ uGUI::uGUI() : mpResource(nullptr), mpInstanceRoot(nullptr), mpInstanceList(null
     mIsPlacementNewMode = false;
 }
 
-__attribute__((noinline)) uGUI::~uGUI() {
-    DDON_STUB("uGUI::~uGUI")
-    /* stub */
+uGUI::~uGUI() {
+    clear();
 }
 
 void uGUI::setup() {
@@ -125,9 +114,119 @@ void uGUI::moveAfter() {
     play((mDeltaTime * mFramerate) / (sMain::mpInstance)->mFps);
 }
 
+void uGUI::play(f32 delta) {
+    if (!(mAttr & ATTR_PLAY)) {
+        return;
+    }
+    if (mpResource == nullptr || getPlayingFlow() != mpResource->getStartFlow()) {
+        mPlayTimeOld = mPlayTime;
+        mPlayTime += delta;
+        if (mPlayTime >= 2592000.0f) {
+            mPlayTimeOld = mPlayTime - 2592000.0f;
+            mPlayTime = mPlayTimeOld + delta;
+        }
+    }
+    mFlowFrameOld = mFlowFrame;
+    mFlowFrame += delta;
+    bool next = true;
+    u32 flowSwitchId = -1;
+    while (true) {
+        if (mAttr & ATTR_CHANGEFLOW) {
+            mFlowFrame = 0.0f;
+            mFlowFrameOld = -1.0f;
+            mAttr &= ~ATTR_CHANGEFLOW;
+        }
+        nGUI::FLOW* pFlow = getPlayingFlow();
+        if (pFlow == nullptr) {
+            break;
+        }
+        switch (pFlow->type) {
+        case nGUI::FLOW_TYPE_START:
+            next = moveFlowStart(pFlow);
+            break;
+        case nGUI::FLOW_TYPE_END:
+            next = moveFlowEnd(pFlow);
+            break;
+        case nGUI::FLOW_TYPE_PROCESS:
+            next = moveFlowProcess(pFlow);
+            break;
+        case nGUI::FLOW_TYPE_INPUT:
+            next = moveFlowInput(pFlow);
+            break;
+        case nGUI::FLOW_TYPE_SWITCH:
+            next = moveFlowSwitch(pFlow);
+            break;
+        case nGUI::FLOW_TYPE_FUNCTION:
+            next = moveFlowFunction(pFlow);
+            break;
+        default:
+            setPlay(false);
+            break;
+        }
+        if (!next) {
+            break;
+        }
+        if (pFlow->type != nGUI::FLOW_TYPE_START) {
+            nGUI::FLOW* pNextFlow = getPlayingFlow();
+            if (pNextFlow == nullptr || (pNextFlow->type != nGUI::FLOW_TYPE_FUNCTION && (pNextFlow->type != nGUI::FLOW_TYPE_SWITCH || pNextFlow->id == flowSwitchId))) {
+                break;
+            }
+            if (pFlow->type == nGUI::FLOW_TYPE_SWITCH) {
+                flowSwitchId = pFlow->id;
+            }
+        }
+    }
+    if (mpInstanceRoot != nullptr) {
+        f32 d = mPlayTime - mPlayTimeOld;
+        mpInstanceRoot->msgPlay(d);
+        for (u32 i = 0; i < mVariableArray.length(); i++) {
+            if (mVariableArray[i] != nullptr) {
+                static_cast<cGUIVariable*>(mVariableArray[i])->setUpdateFlag(false);
+            }
+        }
+    }
+}
+
 __attribute__((weak)) void uGUI::draw(cDraw* pDraw) {
     DDON_STUB("uGUI::draw")
     /* stub */
+}
+
+void uGUI::calcMatrix(const MtRect& viewport) {
+    if (mpInstanceRoot == nullptr) {
+        return;
+    }
+    if ((mAttr & 0x400) != 0) {
+        if ((mAttr & 0x800) != 0) {
+            updateLocalMatrix();
+            updateWorldMatrix();
+        }
+        mpInstanceRoot->msgCalcMatrix(MtMatrix::Identity);
+    } else {
+        MtRect rect;
+        if (mpResource != nullptr && (mAttr & 4) != 0) {
+            rect = MtRect(MtPoint(0, 0), MtSize(mpResource->mViewSize));
+        } else {
+            rect = viewport;
+            rect = MtRect(MtPoint::Zero, rect.size());
+        }
+        if (rect != mViewSize) {
+            updateAlignmentPosition(rect);
+            MtSize defaultSize = mpResource != nullptr ? mpResource->mViewSize : rect.size();
+            updateResolutionAdjustScale(defaultSize, rect.size());
+            updateInstanceMatrix(mpInstanceRoot);
+            mViewSize = MtRect(rect);
+        }
+        mpInstanceRoot->msgCalcMatrix(MtMatrix::Identity);
+    }
+}
+
+bool uGUI::isDrawStencil() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 16) >> 4);
+}
+
+u8 uGUI::getStencilRef() const {
+    return static_cast<u8>(mStencilRef);
 }
 
 void uGUI::draw3D(nGUI::Draw& drawObj) {
@@ -143,9 +242,67 @@ void uGUI::draw3D(nGUI::Draw& drawObj) {
     mpInstanceRoot->msgDraw(drawObj);
 }
 
-__attribute__((weak)) void uGUI::draw2D(nGUI::Draw& drawObj) {
-    DDON_STUB("uGUI::draw2D")
-    /* stub */
+bool uGUI::isPlay() const {
+    return static_cast<bool>(mAttr & 1u);
+}
+
+bool uGUI::isManual3DPriority() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 834)) & 16) >> 4);
+}
+
+void uGUI::draw2D(nGUI::Draw& drawObj) {
+    cDraw* pDraw = drawObj.getDraw();
+    u32 baseZType;
+    MtVector2 scale = MtVector2::One;
+    MtVector2 offset;
+    MtRect view = pDraw->getViewport();
+    MtRect virtualViewPort(MtPoint::Zero, view.size());
+    offset.x = mPos.x;
+    offset.y = mPos.y;
+    scale.x *= mScale.x;
+    scale.y *= mScale.y;
+    if (mpResource != nullptr) {
+        baseZType = mpResource->getBaseZ();
+        virtualViewPort = MtRect(mpResource->getViewSize());
+    } else {
+        baseZType = 2;
+    }
+    if (mAttr & ATTR_VIRTUAL_SCREEN) {
+        scale.x *= static_cast<f32>(view.w()) / static_cast<f32>(virtualViewPort.w());
+        scale.y *= static_cast<f32>(view.h()) / static_cast<f32>(virtualViewPort.h());
+    }
+    nDraw::ConstantTable* pct = pDraw->beginConstantBuffer(0x2d0u, false);
+    if (pct != nullptr) {
+        f32 ivs[4];
+        ivs[0] = 2.0f / static_cast<f32>(view.w());
+        ivs[1] = -2.0f / static_cast<f32>(view.h());
+        ivs[2] = offset.x * ivs[0] - 1.0f;
+        ivs[3] = offset.y * ivs[1] + 1.0f;
+        ivs[0] *= scale.x;
+        ivs[1] *= scale.y;
+        pct->setVectorF(0xc00u, ivs);
+        pDraw->endConstantBuffer(0x2d0u);
+    }
+    drawObj.setOffset(offset);
+    drawObj.setScale(scale);
+    f32 baseZ = 0.0f;
+    if (baseZType == 1) {
+        baseZ = pDraw->getCameraTargetDist();
+    } else if (baseZType == 2) {
+        baseZ = pDraw->getCameraNearClip();
+        if (pDraw->getDrawView() > 7 || sCamera::getInstance()->getCamera(static_cast<sCamera::VIEWPORT_NO>(pDraw->getDrawView())) != nullptr) {
+            baseZ += 0.25f;
+        }
+    }
+    drawObj.setBaseZ(baseZ);
+    if ((mAttr & ATTR_PLAY) && mpInstanceRoot != nullptr) {
+        pDraw->setDrawPriority((mScreenLayer << 20) + mPriority);
+        mpInstanceRoot->msgDraw(drawObj);
+    }
+}
+
+bool uGUI::isVirtualScreen() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 4) >> 2);
 }
 
 MtUI* uGUI::createUI(MtProperty& prop) {
@@ -167,6 +324,36 @@ void uGUI::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U8, "StencilRef", reinterpret_cast<MT_MFUNC>(&::uGUI::getStencilRef), reinterpret_cast<MT_MFUNC>(&::uGUI::setStencilRef), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
+static auto ddon_emit_0x01b61a30 __attribute__((used)) = &uGUI::getResource;
+
+static auto ddon_emit_0x01b61a40 __attribute__((used)) = &uGUI::setVirtualScreen;
+
+bool uGUI::isUseViewInstance() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 8) >> 3);
+}
+
+static auto ddon_emit_0x01b61a70 __attribute__((used)) = &uGUI::setUseViewInstance;
+
+static auto ddon_emit_0x01b61a90 __attribute__((used)) = &uGUI::setManual3DPriority;
+
+bool uGUI::isWait() const {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 2) >> 1);
+}
+
+static auto ddon_emit_0x01b61ac0 __attribute__((used)) = &uGUI::setWait;
+
+static auto ddon_emit_0x01b61ae0 __attribute__((used)) = &uGUI::getPriority;
+
+static auto ddon_emit_0x01b61af0 __attribute__((used)) = &uGUI::setPriority;
+
+static auto ddon_emit_0x01b61b10 __attribute__((used)) = &uGUI::getScreenLayer;
+
+static auto ddon_emit_0x01b61b20 __attribute__((used)) = &uGUI::setScreenLayer;
+
+static auto ddon_emit_0x01b61b40 __attribute__((used)) = &uGUI::setDrawStencil;
+
+static auto ddon_emit_0x01b61b60 __attribute__((used)) = &uGUI::setStencilRef;
+
 MT_CTSTR uGUI::getName() {
     if (mpResource != nullptr) {
         MT_CTSTR path = mpResource->getPath();
@@ -187,6 +374,14 @@ __attribute__((weak)) void uGUI::setResource(rGUI* pResource) {
     /* stub */
 }
 
+cGUIInstance* uGUI::getInstance(const u32 id, bool isAssert) const {
+    if (mpInstanceRoot != nullptr) {
+        return mpInstanceRoot->getInstanceFromId(id);
+    } else {
+        return nullptr;
+    }
+}
+
 bool uGUI::setResourceWithCheck(rGUI* pResource, t64 t, bool isForceSet) {
     if (t != pResource->getUpdateTime2()) {
         if (!isForceSet && !errorResourceCheck(pResource)) {
@@ -202,82 +397,32 @@ bool uGUI::errorResourceCheck(rGUI* pResource) {
     return false;
 }
 
-static auto ddon_emit_0x01b61a30 __attribute__((used)) = &uGUI::getResource;
-
-bool uGUI::isPlay() const {
-    return static_cast<bool>(mAttr & 1u);
-}
-
 void uGUI::setPlay(bool v) {
-    // Approximate from the ELF
-    if (mpInstanceRoot != nullptr) {
-        if (v) {
-            if ((mAttr & 1u) == 0) {
-                mPlayTime = 0.0f;
-                mPlayTimeOld = 0.0f;
-                mFlowFrame = 0.0f;
-                mFlowFrameOld = -1.0f;
-                mStackCount = 0;
-                if (mpResource != nullptr) {
-                    mpPlayingFlow = mpResource->mpHeader->startFlowAdrs;
-                    if (((mAttr >> 8) & 16u) == 0) {
-                        initInstance(static_cast<cGUIInstance*>(mpInstanceRoot));
-                    }
+    if (mpInstanceRoot == nullptr) {
+        mAttr &= ~ATTR_PLAY;
+        return;
+    }
+    if (v) {
+        if (!isPlay()) {
+            mPlayTime = 0.0f;
+            mPlayTimeOld = 0.0f;
+            mFlowFrame = 0.0f;
+            mFlowFrameOld = -1.0f;
+            mStackCount = 0;
+            if (mpResource != nullptr) {
+                mpPlayingFlow = mpResource->getStartFlow();
+                if (!(mAttr & ATTR_INITIALIZED)) {
+                    initInstance(mpInstanceRoot);
                 }
             }
-            mAttr = mAttr | 1u;
-        } else {
-            mpPlayingFlow = nullptr;
-            mAttr = mAttr & 0xFFFFEFFEu;
         }
+        mAttr |= ATTR_PLAY;
     } else {
-        mAttr = mAttr & 0xFFFFFFFEu;
+        setInitialized(false);
+        mpPlayingFlow = nullptr;
+        mAttr &= ~ATTR_PLAY;
     }
 }
-
-bool uGUI::isWait() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 2) >> 1);
-}
-
-static auto ddon_emit_0x01b61ac0 __attribute__((used)) = &uGUI::setWait;
-
-static auto ddon_emit_0x01b61a40 __attribute__((used)) = &uGUI::setVirtualScreen;
-
-bool uGUI::isVirtualScreen() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 4) >> 2);
-}
-
-static auto ddon_emit_0x01b61a70 __attribute__((used)) = &uGUI::setUseViewInstance;
-
-bool uGUI::isUseViewInstance() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 8) >> 3);
-}
-
-static auto ddon_emit_0x01b61a90 __attribute__((used)) = &uGUI::setManual3DPriority;
-
-bool uGUI::isManual3DPriority() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 834)) & 16) >> 4);
-}
-
-static auto ddon_emit_0x01b61b40 __attribute__((used)) = &uGUI::setDrawStencil;
-
-bool uGUI::isDrawStencil() const {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 16) >> 4);
-}
-
-static auto ddon_emit_0x01b61b60 __attribute__((used)) = &uGUI::setStencilRef;
-
-u8 uGUI::getStencilRef() const {
-    return static_cast<u8>(mStencilRef);
-}
-
-static auto ddon_emit_0x01b61af0 __attribute__((used)) = &uGUI::setPriority;
-
-static auto ddon_emit_0x01b61ae0 __attribute__((used)) = &uGUI::getPriority;
-
-static auto ddon_emit_0x01b61b20 __attribute__((used)) = &uGUI::setScreenLayer;
-
-static auto ddon_emit_0x01b61b10 __attribute__((used)) = &uGUI::getScreenLayer;
 
 cGUIVariable* uGUI::getVariable(u32 id) const {
     if (mVariableArray.mLength != 0) {
@@ -341,35 +486,76 @@ __attribute__((weak)) void uGUI::clear() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUI::calcMatrix(const MtRect& viewport) {
-    DDON_STUB("uGUI::calcMatrix")
-    /* stub */
+void uGUI::updateResolutionAdjustScale(const MtSize& defaultSize, const MtSize& viewSize) {
+    f32 scaleW = static_cast<f32>(viewSize.w) / static_cast<f32>(defaultSize.w);
+    f32 scaleH = static_cast<f32>(viewSize.h) / static_cast<f32>(defaultSize.h);
+    f32 smallScale = scaleW > scaleH ? scaleH : scaleW;
+    f32 bigScale = scaleW < scaleH ? scaleH : scaleW;
+    MtVector2* pScale = mResolutionAdjustScale;
+    for (u32 i = 0; i < nGUI::RESOLUTION_ADJUST_NUM; i++, pScale++) {
+        switch (i) {
+            case nGUI::RESOLUTION_ADJUST_FOLLOW:
+            case nGUI::RESOLUTION_ADJUST_NONE:
+            default:
+                pScale->x = MtVector2::One.x;
+                pScale->y = MtVector2::One.y;
+                break;
+            case nGUI::RESOLUTION_ADJUST_VARIABLE:
+                pScale->x = scaleW;
+                pScale->y = scaleH;
+                break;
+            case nGUI::RESOLUTION_ADJUST_VARIABLE_STRETCH:
+                pScale->x = scaleW < 1.0f ? 1.0f : scaleW;
+                pScale->y = scaleH < 1.0f ? 1.0f : scaleH;
+                break;
+            case nGUI::RESOLUTION_ADJUST_VARIABLE_SHRINK:
+                pScale->x = scaleW > 1.0f ? 1.0f : scaleW;
+                pScale->y = scaleH > 1.0f ? 1.0f : scaleH;
+                break;
+            case nGUI::RESOLUTION_ADJUST_SMALLPROP:
+                pScale->x = pScale->y = smallScale;
+                break;
+            case nGUI::RESOLUTION_ADJUST_SMALLPROP_STRETCH:
+                pScale->x = pScale->y = smallScale < 1.0f ? 1.0f : smallScale;
+                break;
+            case nGUI::RESOLUTION_ADJUST_SMALLPROP_SHRINK:
+                pScale->x = pScale->y = smallScale > 1.0f ? 1.0f : smallScale;
+                break;
+            case nGUI::RESOLUTION_ADJUST_BIGPROP:
+                pScale->x = pScale->y = bigScale;
+                break;
+            case nGUI::RESOLUTION_ADJUST_BIGPROP_STRETCH:
+                pScale->x = pScale->y = bigScale < 1.0f ? 1.0f : bigScale;
+                break;
+            case nGUI::RESOLUTION_ADJUST_BIGPROP_SHRINK:
+                pScale->x = pScale->y = bigScale > 1.0f ? 1.0f : bigScale;
+                break;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUI::play(f32 delta) {
-    DDON_STUB("uGUI::play")
-    /* stub */
+void uGUI::updateInstanceMatrix(cGUIInstance* pInstance) {
+    pInstance->mAttr = pInstance->mAttr | 0x10000u;
+    for (cGUIInstance* pChild = pInstance->mpChild;;) {
+        if (pChild == nullptr) {
+            break;
+        } else {
+            updateInstanceMatrix(pChild);
+            pChild = pChild->mpNext;
+        }
+    }
 }
 
 nGUI::FLOW* uGUI::getFlow(const u32 id) const {
-    // Approximate from the ELF
-    if (mpResource != nullptr) {
-        u32 v0_0 = mpResource->mpHeader->flowNum;
-        if (v0_0 != 0) {
-            unsigned int i0_1 = 0;
-            for (nGUI::FLOW* p0_2 = mpResource->mpHeader->pFlow;;) {
-                if (p0_2->id == id) {
-                    return p0_2;
-                } else {
-                    if ((i0_1 + 1u) < v0_0) {
-                        i0_1 += 1u;
-                        p0_2 += 1;
-                    } else {
-                        break;
-                    }
-                }
-            }
+    if (mpResource == nullptr) {
+        return nullptr;
+    }
+    nGUI::FLOW* pFlow = mpResource->getFlowAdrs();
+    for (u32 i = 0; i < mpResource->getFlowNum(); i++) {
+        if (pFlow->id == id) {
+            return pFlow;
         }
+        pFlow++;
     }
     return nullptr;
 }
@@ -419,99 +605,17 @@ cGUIVariable* uGUI::createVariable(const MtDTI& dti) {
     return nullptr;
 }
 
-void* uGUI::memAlloc(u32 size) {
-    return uGUI::getAllocator()->memAlloc(size, 16u);
-}
-
-void uGUI::memFree(void* p_addr) {
-    uGUI::getAllocator()->memFree(p_addr);
-}
-
-void uGUI::updateResolutionAdjustScale(const MtSize& defaultSize, const MtSize& viewSize) {
-    f32 scaleW = static_cast<f32>(viewSize.w) / static_cast<f32>(defaultSize.w);
-    f32 scaleH = static_cast<f32>(viewSize.h) / static_cast<f32>(defaultSize.h);
-    f32 smallScale = scaleW > scaleH ? scaleH : scaleW;
-    f32 bigScale = scaleW < scaleH ? scaleH : scaleW;
-    MtVector2* pScale = mResolutionAdjustScale;
-    for (u32 i = 0; i < nGUI::RESOLUTION_ADJUST_NUM; i++, pScale++) {
-        switch (i) {
-            case nGUI::RESOLUTION_ADJUST_FOLLOW:
-            case nGUI::RESOLUTION_ADJUST_NONE:
-            default:
-                pScale->x = MtVector2::One.x;
-                pScale->y = MtVector2::One.y;
-                break;
-            case nGUI::RESOLUTION_ADJUST_VARIABLE:
-                pScale->x = scaleW;
-                pScale->y = scaleH;
-                break;
-            case nGUI::RESOLUTION_ADJUST_VARIABLE_STRETCH:
-                pScale->x = scaleW < 1.0f ? 1.0f : scaleW;
-                pScale->y = scaleH < 1.0f ? 1.0f : scaleH;
-                break;
-            case nGUI::RESOLUTION_ADJUST_VARIABLE_SHRINK:
-                pScale->x = scaleW > 1.0f ? 1.0f : scaleW;
-                pScale->y = scaleH > 1.0f ? 1.0f : scaleH;
-                break;
-            case nGUI::RESOLUTION_ADJUST_SMALLPROP:
-                pScale->x = pScale->y = smallScale;
-                break;
-            case nGUI::RESOLUTION_ADJUST_SMALLPROP_STRETCH:
-                pScale->x = pScale->y = smallScale < 1.0f ? 1.0f : smallScale;
-                break;
-            case nGUI::RESOLUTION_ADJUST_SMALLPROP_SHRINK:
-                pScale->x = pScale->y = smallScale > 1.0f ? 1.0f : smallScale;
-                break;
-            case nGUI::RESOLUTION_ADJUST_BIGPROP:
-                pScale->x = pScale->y = bigScale;
-                break;
-            case nGUI::RESOLUTION_ADJUST_BIGPROP_STRETCH:
-                pScale->x = pScale->y = bigScale < 1.0f ? 1.0f : bigScale;
-                break;
-            case nGUI::RESOLUTION_ADJUST_BIGPROP_SHRINK:
-                pScale->x = pScale->y = bigScale > 1.0f ? 1.0f : bigScale;
-                break;
-        }
-    }
-}
-
-cGUIInstance* uGUI::getInstance(const u32 id, bool isAssert) const {
-    if (mpInstanceRoot != nullptr) {
-        return mpInstanceRoot->getInstanceFromId(id);
-    } else {
+cGUIInstance* uGUI::getInstanceFromName(MT_CTSTR name) const {
+    if (mpResource == nullptr) {
         return nullptr;
     }
-}
-
-cGUIInstance* uGUI::getInstanceFromName(MT_CTSTR name) const {
-    // Approximate from the ELF
-    if (mpResource != nullptr) {
-        u32 v0_8 = mpResource->mpHeader->instanceNum;
-        if (v0_8 != 0) {
-            unsigned int i0_3 = 0;
-            for (nGUI::INSTANCE* pInstance = mpResource->mpHeader->pInstance;;) {
-                if (strcmp(pInstance->pName, name) == 0) {
-                    if (mpInstanceRoot != nullptr) {
-                        return mpInstanceRoot->getInstanceFromId(pInstance->id);
-                    } else {
-                        return nullptr;
-                    }
-                } else {
-                    if ((i0_3 + 1u) < v0_8) {
-                        i0_3 += 1u;
-                        pInstance += 1;
-                    } else {
-                        break;
-                    }
-                }
-            }
+    nGUI::INSTANCE* pInstance = mpResource->getInstanceAdrs();
+    for (u32 i = 0; i < mpResource->getInstanceNum(); i++, pInstance++) {
+        if (strcmp(pInstance->pName, name) == 0) {
+            return getInstance(pInstance->id, true);
         }
     }
     return nullptr;
-}
-
-bool uGUI::isForceSamplerLinear(cGUIObject* pObj) const {
-    return false;
 }
 
 void uGUI::deleteInstance(cGUIInstance* pInstance) {
@@ -554,6 +658,11 @@ void uGUI::deleteInstance(cGUIInstance* pInstance) {
     delete pInstance;
 }
 
+__attribute__((weak)) bool uGUI::deleteDuplicateInstance(cGUIInstance* pInstance) {
+    DDON_STUB("uGUI::deleteDuplicateInstance")
+    return {};
+}
+
 __attribute__((weak)) cGUIInstance* uGUI::duplicateInstance(cGUIInstance* pInstance) {
     DDON_STUB("uGUI::duplicateInstance")
     return nullptr;
@@ -561,18 +670,6 @@ __attribute__((weak)) cGUIInstance* uGUI::duplicateInstance(cGUIInstance* pInsta
 
 cGUIInstance* uGUI::getParentInstance(cGUIInstance* pInstance) const {
     return pInstance->mpParent;
-}
-
-void uGUI::updateInstanceMatrix(cGUIInstance* pInstance) {
-    pInstance->mAttr = pInstance->mAttr | 0x10000u;
-    for (cGUIInstance* pChild = pInstance->mpChild;;) {
-        if (pChild == nullptr) {
-            break;
-        } else {
-            updateInstanceMatrix(pChild);
-            pChild = pChild->mpNext;
-        }
-    }
 }
 
 __attribute__((weak)) cGUIObject* uGUI::allocGUIObject(const MtDTI* pdti) {
@@ -616,11 +713,6 @@ void* uGUI::allocBufferForDuplicateInstance(u32 AllocSize) {
         mDuplicateMemAllocBufferUsePosition += AllocSize;
         return pReturn;
     }
-}
-
-__attribute__((weak)) bool uGUI::deleteDuplicateInstance(cGUIInstance* pInstance) {
-    DDON_STUB("uGUI::deleteDuplicateInstance")
-    return {};
 }
 
 bool uGUI::isEndFlowAnimation(bool checkAnimationInstance) const {
@@ -683,10 +775,6 @@ bool uGUI::setPlayingFlow(const nGUI::FLOW* pFlow, bool callEvent) {
     return true;
 }
 
-nGUI::FLOW* uGUI::getPlayingFlow() const {
-    return mpPlayingFlow;
-}
-
 bool uGUI::moveFlowStart(const nGUI::FLOW* pFlow) {
     return setPlayingFlow(reinterpret_cast<const nGUI::FLOW*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pFlow) + 24)), true);
 }
@@ -726,86 +814,34 @@ void uGUI::initInstance(cGUIInstance* pInstance) {
 }
 
 bool uGUI::moveFlowProcess(const nGUI::FLOW* pFlow) {
-    // Approximate from the ELF
-    nGUI::PROCESS_WORK* t0 = mpProcessWork;
-    const unsigned int t1 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pFlow) + 24);
-    nGUI::FLOW_PROCESS* pProcess = t0[t1].pFlow;
-    u32 t2 = mAttr;
-    mAttr = t2 & 0xFFFFDFFFu;
-    nGUI::PROCESS_WORK* pProcessWork;
-    if (((t2 >> 8) & 2u) != 0) {
-        doAnimation(&t0[t1], false);
-        pProcessWork = &t0[t1];
-    } else {
-        mAttr = t2 | 8192u;
-        u32 t3 = pProcess->actionNum;
-        if (t3 != 0) {
-            nGUI::ACTION* pAction = pProcess->actionAdrs;
-            unsigned int i0_3 = 0;
-            for (nGUI::ACTION* p0_9 = pAction;;) {
-                doAction(p0_9);
-                if ((i0_3 + 1u) < pProcess->actionNum) {
-                    i0_3 += 1u;
-                    p0_9 += 1;
-                } else {
-                    break;
-                }
-            }
+    nGUI::PROCESS_WORK* pProcessWork = mpProcessWork + pFlow->processIndex;
+    nGUI::FLOW_PROCESS* pProcess = pProcessWork->pFlow;
+    setProcessFirstFrame(false);
+    if (!isInitFlow()) {
+        setProcessFirstFrame(true);
+        nGUI::ACTION* pAction = pProcess->actionAdrs;
+        for (u32 i = 0; i < pProcess->actionNum; i++) {
+            doAction(pAction++);
         }
-        if (mpResource->mpHeader->instExeParamNum != 0) {
-            nGUI::PARAM_WORK* pParamWork = mpInstExeParam;
-            for (unsigned int i2_9 = 0;;) {
-                const u32 t4 = pFlow->id;
-                float t5 = -1.0f;
-                nGUI::playProperty(static_cast<float>(t4), t5, pParamWork, true);
-                if ((i2_9 + 1u) < mpResource->mpHeader->instExeParamNum) {
-                    pParamWork += 1;
-                    i2_9 += 1u;
-                } else {
-                    break;
-                }
-            }
+        nGUI::PARAM_WORK* pParamWork = mpInstExeParam;
+        for (u32 i = 0; i < mpResource->getInstExeParamNum(); i++, pParamWork++) {
+            nGUI::playProperty(pFlow->id, -1.0f, pParamWork, true);
         }
-        if (pProcess->endConditionType != 3) {
-            pProcessWork = &t0[t1];
-        } else {
-            u32 v4_0 = mVariableArray.mLength;
-            if (v4_0 == 0) {
-                pProcessWork = &t0[t1];
-            } else {
-                u32 v4_1 = pProcess->endConditionParam;
-                MtObject* * v4_2 = mVariableArray.mpArray;
-                pProcessWork = &t0[t1];
-                for (unsigned int i4_4 = 0;;) {
-                    cGUIVariable* pVariable = static_cast<cGUIVariable*>(v4_2[i4_4]);
-                    u32 t6 = pVariable->mId;
-                    if (t6 != v4_1) {
-                        if ((i4_4 + 1u) < v4_0) {
-                            i4_4 = i4_4 + 1u;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        if (pVariable != nullptr) {
-                            s32 t7 = pVariable->getS32();
-                            mProcessVariable = t7;
-                        }
-                        break;
-                    }
-                }
+        if (pProcess->endConditionType == nGUI::EC_CHANGE_VARIABLE) {
+            cGUIVariable* pVariable = getVariable(pProcess->endConditionParam);
+            if (pVariable != nullptr) {
+                mProcessVariable = pVariable->getS32();
             }
         }
         doAnimation(pProcessWork, true);
-        unsigned char t8 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 833);
-        mAttr = mAttr | 512u;
+        setInitFlow(true);
+    } else {
+        doAnimation(pProcessWork, false);
     }
     if (doEndCondition(pProcessWork)) {
-        nGUI::FLOW* t10 = pProcess->nextAdrs;
-        bool t11 = setPlayingFlow(t10, true);
-        return t11;
-    } else {
-        return false;
+        return setPlayingFlow(pProcess->nextAdrs, true);
     }
+    return false;
 }
 
 void uGUI::doAction(const nGUI::ACTION* pAction) {
@@ -1029,54 +1065,73 @@ bool uGUI::moveFlowFunction(const nGUI::FLOW* pFlow) {
 }
 
 u32 uGUI::getProcessEndCondition(u32 id) const {
-    // Approximate from the ELF
-    nGUI::FLOW* v1_1;
-    if (id != 0xFFFFFFFFu) {
-        if (mpResource != nullptr) {
-            u32 v0_1 = mpResource->mpHeader->flowNum;
-            if (v0_1 == 0) {
-                return 0xFFFFFFFF;
-            } else {
-                nGUI::FLOW* p0_0 = mpResource->mpHeader->pFlow;
-                for (unsigned int i0_2 = 0;;) {
-                    if (p0_0->id != id) {
-                        if ((i0_2 + 1u) >= v0_1) {
-                            return 0xFFFFFFFF;
-                        } else {
-                            p0_0 += 1;
-                            i0_2 += 1u;
-                        }
-                    } else {
-                        v1_1 = p0_0;
-                        break;
+    nGUI::FLOW* pFlow = (id == 0xFFFFFFFF) ? getPlayingFlow() : getFlow(id);
+    if (pFlow == nullptr || pFlow->type != nGUI::FLOW_TYPE_PROCESS) {
+        return 0xFFFFFFFF;
+    }
+    nGUI::PROCESS_WORK* pProcessWork = mpProcessWork + pFlow->processIndex;
+    nGUI::FLOW_PROCESS* pProcess = pProcessWork->pFlow;
+    return pProcess->endConditionType;
+}
+
+bool uGUI::checkSwitchCondition(const nGUI::SWITCH_CONDITION* const pCondition) {
+    const nGUI::SWITCH_OPERATOR* pOperator = pCondition->operatorAdrs;
+    for (u32 i = 0; i < pCondition->operatorNum; i++, pOperator++) {
+        bool flag = true;
+        switch (pCondition->type) {
+        case 1: {
+            cGUIVariable* pVariable = getVariable(pOperator->objectIndex);
+            if (pVariable) {
+                cGUIVarInt* pVariableInt = static_cast<cGUIVarInt*>(pVariable);
+                switch (pOperator->operatorType) {
+                case 0: flag = pVariableInt->get() == pOperator->value; break;
+                case 1: flag = pVariableInt->get() != pOperator->value; break;
+                case 2: flag = pVariableInt->get() <= pOperator->value; break;
+                case 3: flag = pVariableInt->get() < pOperator->value; break;
+                case 4: flag = pVariableInt->get() >= pOperator->value; break;
+                case 5: flag = pVariableInt->get() > pOperator->value; break;
+                }
+            }
+            break;
+        }
+        case 2:
+            switch (pOperator->operatorType) {
+            case 0: flag = sGUI::getInstance()->getLanguageId(mpResource->getLanguageSettingNo()) == pOperator->value; break;
+            case 1: flag = sGUI::getInstance()->getLanguageId(mpResource->getLanguageSettingNo()) != pOperator->value; break;
+            }
+            break;
+        case 3: {
+            if (mpInstanceRoot) {
+                cGUIInstance* pInstance = mpInstanceRoot->getInstanceFromId(pOperator->objectIndex);
+                if (pInstance) {
+                    cGUIInstText* pInstText = static_cast<cGUIInstText*>(pInstance);
+                    switch (pOperator->operatorType) {
+                    case 0: flag = pInstText->mCondition == pOperator->value; break;
+                    case 1: flag = pInstText->mCondition != pOperator->value; break;
                     }
                 }
             }
-        } else {
-            return 0xFFFFFFFF;
+            break;
         }
-    } else {
-        v1_1 = getPlayingFlow();
-    }
-    if (v1_1 != nullptr) {
-        if (v1_1->type == 2) {
-            return mpProcessWork[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_1) + 24)].pFlow->endConditionType;
+        case 0:
+            if (!pCondition->nextAdrs) {
+                return false;
+            }
+            break;
+        }
+        if (!flag) {
+            return false;
         }
     }
-    return 0xFFFFFFFF;
+    return true;
 }
 
-__attribute__((weak)) bool uGUI::checkSwitchCondition(const nGUI::SWITCH_CONDITION* const pCondition) {
-    DDON_STUB("uGUI::checkSwitchCondition")
-    return {};
+MtObject* uGUIScheduler::MyDTI::newInstance() const {
+    return new (16u) uGUIScheduler;
 }
 
-MtObject* uGUI::MyDTI::newInstance() const {
-    return new (16u) uGUI;
-}
-
-const MtDTI& uGUIScheduler::getDTI() const {
-    return uGUIScheduler::DTI;
+uGUIScheduler::~uGUIScheduler() {
+    uGUI::clear();
 }
 
 MtUI* uGUIScheduler::createUI(MtProperty& prop) {
@@ -1088,45 +1143,6 @@ void uGUIScheduler::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "FlowId", reinterpret_cast<MT_MFUNC>(&::uGUIScheduler::getFlowId), reinterpret_cast<MT_MFUNC>(&::uGUIScheduler::setFlowId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-void uGUIScheduler::setResource(rGUI* pResource) {
-    this->uGUI::setResource(pResource);
-    if (mpResource == nullptr) {
-        return;
-    }
-    setPlay(true);
-    play(0.0f);
-}
-
-void uGUIScheduler::setFlowId(u32 id) {
-    // Approximate from the ELF
-    u32 v0_1 = mAttr;
-    if ((mAttr & 1u) != 0) {
-        if (mpResource != nullptr) {
-            u32 v0_2 = mpResource->mpHeader->flowNum;
-            if (v0_2 != 0) {
-                nGUI::FLOW* p0_0 = mpResource->mpHeader->pFlow;
-                for (unsigned int i0_3 = 0;;) {
-                    if (p0_0->id != id) {
-                        if ((i0_3 + 1u) < v0_2) {
-                            p0_0 += 1;
-                            i0_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    } else {
-                        if (p0_0 != nullptr) {
-                            mAttr = v0_1 & 0xFFFFFFFDu;
-                            setPlayingFlow(p0_0, true);
-                            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 832) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 832)) | 2;
-                        }
-                        return;
-                    }
-                }
-            }
-        }
-    }
-}
-
 u32 uGUIScheduler::getFlowId() const {
     nGUI::FLOW* pFlow = getPlayingFlow();
     if (pFlow != nullptr) {
@@ -1136,87 +1152,33 @@ u32 uGUIScheduler::getFlowId() const {
     }
 }
 
+void uGUIScheduler::setFlowId(u32 id) {
+    if ((mAttr & ATTR_PLAY) == 0) {
+        return;
+    }
+    nGUI::FLOW* pFlow = getFlow(id);
+    if (pFlow != nullptr) {
+        mAttr &= ~ATTR_WAIT;
+        setPlayingFlow(pFlow, true);
+        mAttr |= ATTR_WAIT;
+    }
+}
+
+void uGUIScheduler::setResource(rGUI* pResource) {
+    this->uGUI::setResource(pResource);
+    if (mpResource == nullptr) {
+        return;
+    }
+    setPlay(true);
+    play(0.0f);
+}
+
 void uGUIScheduler::clear() {
     this->uGUI::clear();
 }
 
-__attribute__((weak)) MtObject* uGUIScheduler::MyDTI::newInstance() const {
-    DDON_STUB("uGUIScheduler::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& uGUISubtitles::getDTI() const {
-    return uGUISubtitles::DTI;
-}
-
-MtUI* uGUISubtitles::createUI(MtProperty& prop) {
-    return this->uCoord::createUI(prop);
-}
-
-void uGUISubtitles::createProperty(MtPropertyList& s) {
-    this->uGUI::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "MessageResourcePath", reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::getMsgResourcePath), reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::setMsgResourcePath), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "MessageInstanceId", reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::getMsgInstanceId), reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::setMsgInstanceId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "Subtitles", static_cast<MtObject*>(&mSubtitlesArray[0]), 32u, 22u);
-}
-
-__attribute__((weak)) void uGUISubtitles::setMsgResourcePath(const MtString& path) {
-    DDON_STUB("uGUISubtitles::setMsgResourcePath")
-    /* stub */
-}
-
-static auto ddon_emit_0x01b61e20 __attribute__((used)) = &uGUISubtitles::getMsgResourcePath;
-
-void uGUISubtitles::setMsgInstanceId(u32 id) {
-    mMsgInstanceId = id;
-}
-
-static auto ddon_emit_0x01b61e30 __attribute__((used)) = &uGUISubtitles::getMsgInstanceId;
-
-void uGUISubtitles::setMessageIndex(MT_CTSTR name) {
-    if (mpMsgResource != nullptr) {
-        if (mpInstanceRoot != nullptr) {
-            cGUIInstance* pInstance = mpInstanceRoot->getInstanceFromId(mMsgInstanceId);
-            if (pInstance != nullptr) {
-                const MtDTI& t0 = pInstance->getDTI();
-                MT_CTSTR v0_1 = cGUIInstMessage::DTI.mName;
-                for (const MtDTI* v0_0 = &t0;;) {
-                    if (v0_1 == v0_0->mName) {
-                        u32 t1 = mpMsgResource->getIndexFromName(name);
-                        if (t1 != 0xFFFFFFFFu) {
-                            MT_CTSTR t2 = mpMsgResource->getMessage(t1);
-                            static_cast<cGUIInstMessage*>(pInstance)->setMessage(t2, static_cast<unsigned int>(strlen(t2)));
-                        }
-                        return;
-                    } else {
-                        if (v0_0->mpParent != nullptr) {
-                            v0_0 = v0_0->mpParent;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-void uGUISubtitles::clear() {
-    mMsgResourcePath[0] = 0;
-    if (mpMsgResource != nullptr) {
-        mpMsgResource->release();
-        mpMsgResource = nullptr;
-    }
-    this->uGUI::clear();
-}
-
-__attribute__((weak)) MtObject* uGUISubtitles::MyDTI::newInstance() const {
-    DDON_STUB("uGUISubtitles::MyDTI::newInstance")
-    return nullptr;
-}
-
-const MtDTI& uGUISubtitles::Subtitles::getDTI() const {
-    return uGUISubtitles::Subtitles::DTI;
+MtObject* uGUISubtitles::Subtitles::MyDTI::newInstance() const {
+    return new (16u) uGUISubtitles::Subtitles;
 }
 
 uGUISubtitles::Subtitles::~Subtitles() {
@@ -1232,6 +1194,8 @@ void uGUISubtitles::Subtitles::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "Visible", reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::Subtitles::getVisible), reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::Subtitles::setVisible), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
+static auto ddon_emit_0x01b61df0 __attribute__((used)) = &uGUISubtitles::Subtitles::getIndexName;
+
 void uGUISubtitles::Subtitles::setIndexName(const MtString& name) {
     snprintf(&mIndexName[0], 64ul, "%s", name.ptr());
     if (mpUnit == nullptr) {
@@ -1246,7 +1210,7 @@ void uGUISubtitles::Subtitles::setIndexName(const MtString& name) {
     mpUnit->setMessageIndex(name.ptr());
 }
 
-static auto ddon_emit_0x01b61df0 __attribute__((used)) = &uGUISubtitles::Subtitles::getIndexName;
+static auto ddon_emit_0x01b61e00 __attribute__((used)) = &uGUISubtitles::Subtitles::getVisible;
 
 void uGUISubtitles::Subtitles::setVisible(bool v) {
     mVisible = v;
@@ -1277,10 +1241,128 @@ void uGUISubtitles::Subtitles::setVisible(bool v) {
     }
 }
 
-static auto ddon_emit_0x01b61e00 __attribute__((used)) = &uGUISubtitles::Subtitles::getVisible;
+void uGUISubtitles::setMessageIndex(MT_CTSTR name) {
+    if (mpMsgResource != nullptr) {
+        if (mpInstanceRoot != nullptr) {
+            cGUIInstance* pInstance = mpInstanceRoot->getInstanceFromId(mMsgInstanceId);
+            if (pInstance != nullptr) {
+                const MtDTI& t0 = pInstance->getDTI();
+                MT_CTSTR v0_1 = cGUIInstMessage::DTI.mName;
+                for (const MtDTI* v0_0 = &t0;;) {
+                    if (v0_1 == v0_0->mName) {
+                        u32 t1 = mpMsgResource->getIndexFromName(name);
+                        if (t1 != 0xFFFFFFFFu) {
+                            MT_CTSTR t2 = mpMsgResource->getMessage(t1);
+                            static_cast<cGUIInstMessage*>(pInstance)->setMessage(t2, static_cast<unsigned int>(strlen(t2)));
+                        }
+                        return;
+                    } else {
+                        if (v0_0->mpParent != nullptr) {
+                            v0_0 = v0_0->mpParent;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
-MtObject* uGUISubtitles::Subtitles::MyDTI::newInstance() const {
-    return new (16u) uGUISubtitles::Subtitles;
+MtObject* uGUISubtitles::MyDTI::newInstance() const {
+    return new (16u) uGUISubtitles;
+}
+
+uGUISubtitles::~uGUISubtitles() {
+    mMsgResourcePath[0] = 0;
+    if (mpMsgResource != nullptr) {
+        mpMsgResource->release();
+        mpMsgResource = nullptr;
+    }
+    uGUI::clear();
+}
+
+MtUI* uGUISubtitles::createUI(MtProperty& prop) {
+    return this->uCoord::createUI(prop);
+}
+
+void uGUISubtitles::createProperty(MtPropertyList& s) {
+    this->uGUI::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "MessageResourcePath", reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::getMsgResourcePath), reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::setMsgResourcePath), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "MessageInstanceId", reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::getMsgInstanceId), reinterpret_cast<MT_MFUNC>(&::uGUISubtitles::setMsgInstanceId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "Subtitles", static_cast<MtObject*>(&mSubtitlesArray[0]), 32u, 22u);
+}
+
+static auto ddon_emit_0x01b61e20 __attribute__((used)) = &uGUISubtitles::getMsgResourcePath;
+
+void uGUISubtitles::setMsgResourcePath(const MtString& path) {
+    MT_CHAR languagePath[64];
+    if (mpResource == nullptr) {
+        return;
+    }
+    sGUI::getInstance()->getLanguageFilePath(languagePath, path.ptr(), mpResource->getLanguageSettingNo());
+    if (mpMsgResource != nullptr && strcmp(mpMsgResource->getPath(), languagePath) == 0) {
+        return;
+    }
+    mMsgResourcePath[0] = 0;
+    if (mpMsgResource != nullptr) {
+        mpMsgResource->release();
+        mpMsgResource = nullptr;
+    }
+    mpMsgResource = static_cast<rGUIMessage*>(sResource::getInstance()->create(rGUIMessage::DTI, languagePath, 0x80));
+    if (mpMsgResource == nullptr) {
+        mpMsgResource = static_cast<rGUIMessage*>(sResource::getInstance()->create(rGUIMessage::DTI, path.ptr(), 1));
+    }
+    if (mpMsgResource != nullptr) {
+        snprintf(mMsgResourcePath, sizeof(mMsgResourcePath), "%s", mpMsgResource->getPath());
+    }
+}
+
+static auto ddon_emit_0x01b61e30 __attribute__((used)) = &uGUISubtitles::getMsgInstanceId;
+
+void uGUISubtitles::setMsgInstanceId(u32 id) {
+    mMsgInstanceId = id;
+}
+
+void uGUISubtitles::clear() {
+    mMsgResourcePath[0] = 0;
+    if (mpMsgResource != nullptr) {
+        mpMsgResource->release();
+        mpMsgResource = nullptr;
+    }
+    this->uGUI::clear();
+}
+
+const MtDTI& uGUI::getDTI() const {
+    return uGUI::DTI;
+}
+
+void* uGUI::memAlloc(u32 size) {
+    return uGUI::getAllocator()->memAlloc(size, 16u);
+}
+
+void uGUI::memFree(void* p_addr) {
+    uGUI::getAllocator()->memFree(p_addr);
+}
+
+bool uGUI::isForceSamplerLinear(cGUIObject* pObj) const {
+    return false;
+}
+
+nGUI::FLOW* uGUI::getPlayingFlow() const {
+    return mpPlayingFlow;
+}
+
+const MtDTI& uGUIScheduler::getDTI() const {
+    return uGUIScheduler::DTI;
+}
+
+const MtDTI& uGUISubtitles::Subtitles::getDTI() const {
+    return uGUISubtitles::Subtitles::DTI;
+}
+
+const MtDTI& uGUISubtitles::getDTI() const {
+    return uGUISubtitles::DTI;
 }
 
 inline uGUI::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1299,9 +1381,94 @@ inline uGUISubtitles::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUISubtitles::MyDTI uGUISubtitles::DTI("uGUISubtitles", &::uGUI::DTI, 3280ul, 0u, 0u);
 
-template MtTypedArray<cGUIInstance>::~MtTypedArray();
+inline void uGUI::updateAlignmentPosition(const MtRect& viewPort) {
+    // unproven
+    MtVector2* pPos = mAlignmentPosition;
+    f32 left = static_cast<f32>(viewPort.l);
+    f32 width = static_cast<f32>(viewPort.w());
+    f32 right = left + width;
+    f32 top = static_cast<f32>(viewPort.t);
+    f32 height = static_cast<f32>(viewPort.h());
+    f32 bottom = top + height;
+    f32 centerX = left + width * 0.5f;
+    f32 centerY = top + height * 0.5f;
+    for (u32 i = 0; i < nGUI::ALIGNMENT_NUM; i++, pPos++) {
+        switch (i) {
+            case nGUI::ALIGNMENT_LT:
+                pPos->x = left;
+                pPos->y = top;
+                break;
+            case nGUI::ALIGNMENT_CT:
+                pPos->x = centerX;
+                pPos->y = top;
+                break;
+            case nGUI::ALIGNMENT_RT:
+                pPos->x = right;
+                pPos->y = top;
+                break;
+            case nGUI::ALIGNMENT_LC:
+                pPos->x = left;
+                pPos->y = centerY;
+                break;
+            case nGUI::ALIGNMENT_CC:
+                pPos->x = centerX;
+                pPos->y = centerY;
+                break;
+            case nGUI::ALIGNMENT_RC:
+                pPos->x = right;
+                pPos->y = centerY;
+                break;
+            case nGUI::ALIGNMENT_LB:
+                pPos->x = left;
+                pPos->y = bottom;
+                break;
+            case nGUI::ALIGNMENT_CB:
+                pPos->x = centerX;
+                pPos->y = bottom;
+                break;
+            case nGUI::ALIGNMENT_RB:
+                pPos->x = right;
+                pPos->y = bottom;
+                break;
+            default:
+                pPos->x = 0.0f;
+                pPos->y = 0.0f;
+                break;
+        }
+    }
+}
 
-template MtTypedArray<cGUIObject>::~MtTypedArray();
+inline void* uGUIScheduler::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uGUIScheduler::DTI.::MtDTI::getID());
+}
+
+inline uGUIScheduler::uGUIScheduler() {
+    // unproven
+}
+
+inline void* uGUISubtitles::operator new(size_t sz, u32 align) {
+    // unproven
+    return getAllocator()->memAlloc(sz, align, ::uGUISubtitles::DTI.::MtDTI::getID());
+}
+
+inline uGUISubtitles::uGUISubtitles() : mpMsgResource(nullptr), mMsgInstanceId(0xffffffff) {
+    mMsgResourcePath[0] = '\0';
+    for (u32 i = 0; i < 22; i++) {
+        mSubtitlesArray[i].mpUnit = this;
+    }
+}
 
 template MtTypedArray<cGUIVariable>::~MtTypedArray();
 
+template MtTypedArray<cGUIObject>::~MtTypedArray();
+
+template MtTypedArray<cGUIInstance>::~MtTypedArray();
+
+#ifdef _CPPLIB_VER
+template void std::vector<uGUI::DuplicateBuffer, MtStlAllocator<uGUI::DuplicateBuffer> >::push_back(const uGUI::DuplicateBuffer&);
+#endif
+
+#ifdef _CPPLIB_VER
+template void std::vector<uGUI::DuplicateBuffer, MtStlAllocator<uGUI::DuplicateBuffer> >::_Reallocate(long unsigned int);
+#endif

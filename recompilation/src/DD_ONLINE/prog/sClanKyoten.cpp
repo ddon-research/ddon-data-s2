@@ -26,8 +26,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sClanKyoten::getDTI() const {
-    return sClanKyoten::DTI;
+inline sClanKyoten::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sClanKyoten::MyDTI sClanKyoten::DTI("sClanKyoten", &::cSystem::DTI, 1464ul, 0u, 0u);
+
+sClanKyoten* sClanKyoten::mpInstance;
+
+MtObject* sClanKyoten::MyDTI::newInstance() const {
+    return new (16u) sClanKyoten;
 }
 
 void* sClanKyoten::operator new(size_t sz, u32 align) {
@@ -121,6 +127,15 @@ void sClanKyoten::initKyoten(bool isClanK) {
     }
 }
 
+void sClanKyoten::clrOpenLot() {
+    mbOpenLot[4] = false;
+    mbOpenLot[5] = false;
+    mbOpenLot[0] = false;
+    mbOpenLot[1] = false;
+    mbOpenLot[2] = false;
+    mbOpenLot[3] = false;
+}
+
 void sClanKyoten::finalKyoten() {
     sOmManager::getInstance()->mCETC.release();
     finalPawnKyoten();
@@ -138,22 +153,7 @@ bool sClanKyoten::isEnableReleaseTalk() {
     return false;
 }
 
-void sClanKyoten::clrOpenLot() {
-    mbOpenLot[4] = false;
-    mbOpenLot[5] = false;
-    mbOpenLot[0] = false;
-    mbOpenLot[1] = false;
-    mbOpenLot[2] = false;
-    mbOpenLot[3] = false;
-}
-
-inline sClanKyoten::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sClanKyoten::MyDTI sClanKyoten::DTI("sClanKyoten", &::cSystem::DTI, 1464ul, 0u, 0u);
-
-sClanKyoten* sClanKyoten::mpInstance;
-
-MtObject* sClanKyoten::MyDTI::newInstance() const {
-    return new (16u) sClanKyoten;
+const MtDTI& sClanKyoten::getDTI() const {
+    return sClanKyoten::DTI;
 }
 

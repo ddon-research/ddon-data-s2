@@ -34,281 +34,29 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCollision::Collider::getDTI() const {
-    return sCollision::Collider::DTI;
+MtObject* sCollision::ActiveNodeInfo::MyDTI::newInstance() const {
+    return new (16u) sCollision::ActiveNodeInfo;
 }
 
-sCollision::Collider::Collider() {
-    mNodeListArray.setAutoDelete(true);
-    mRunCountInOneFrame = 0;
-    mRunCountInOneFrameMax = 2;
-    mReserveBufferNumPassiveNode = 0;
-    mReserveBufferNumActiveNode = 0;
-    mFlgUnregistResourceAllMode = false;
-}
-
-sCollision::Collider::~Collider() {
-}
-
-void sCollision::Collider::initialize(u32 NodeListNum) {
-    if (mNodeListArray.mLength != 0) {
-        u32 v0_0 = mNodeListArray.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mNodeListArray.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mNodeListArray.mpArray[i0_3];
-                v1_0 = mNodeListArray.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mNodeListArray.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mNodeListArray.mpArray));
-    }
-    mNodeListArray.mpArray = nullptr;
-    mNodeListArray.mBufsiz = 0;
-    mNodeListArray.mLength = 0;
-    initializeNodeListNum(static_cast<s32>(NodeListNum));
-    mFlgMultiThread[0] = (sMain::mpInstance)->mJobThreadNum != 1;
-    mFlgMultiThread[1] = mFlgMultiThread[0];
-    mFlgMultiThread[2] = false;
-}
-
-void sCollision::Collider::initializeNodeListNum(s32 NewNodeListNum) {
-    mNodeListArray.deleteAll(true);
-    for (s32 i = 0; i < NewNodeListNum; i++) {
-        // workaround
-        sCollision::Collider::cNodeListArray* pNewListArray = new (MtMemoryAllocator::getAllocator(sCollision::Collider::cNodeListArray::DTI)->memAlloc(sizeof(sCollision::Collider::cNodeListArray), 16u, sCollision::Collider::cNodeListArray::DTI.getID())) sCollision::Collider::cNodeListArray;
-        mNodeListArray.add(pNewListArray);
-    }
-    allocateNodeListInArray(mRunCountInOneFrameMax);
-}
-
-__attribute__((weak)) void sCollision::Collider::allocateNodeListInArray(s32 NextArrayNum) {
-    DDON_STUB("sCollision::Collider::allocateNodeListInArray")
-    /* stub */
-}
-
-void sCollision::Collider::setNodeListBufSize(u32 TargetTypeBits, u32 EntrySize, u32 RequestSize) {
-    const u32 ListNum = getNodeListNum();
-    for (u32 i = 0; i < ListNum; i++) {
-        if (!isTargetTypeNodeList(TargetTypeBits, i)) {
-            continue;
-        }
-        const u32 ListInListNum = getNodeListInArrayLength(i);
-        for (u32 j = 0; j < ListInListNum; j++) {
-            sCollision::NodeList* pNowNodeList = getNodeList(i, j);
-            if (pNowNodeList == nullptr) {
-                continue;
-            }
-            pNowNodeList->setNodeListBufSize(EntrySize, RequestSize);
-        }
-    }
-}
-
-void sCollision::Collider::removeWorkBuffer() {
-    const u32 ListNum = getNodeListNum();
-    for (u32 i = 0; i < ListNum; i++) {
-        const u32 ListInListNum = getNodeListInArrayLength(i);
-        for (u32 j = 0; j < ListInListNum; j++) {
-            sCollision::NodeList* pNowNodeList = getNodeList(i, j);
-            if (pNowNodeList == nullptr) {
-                continue;
-            }
-            pNowNodeList->removeWorkBuffer();
-        }
-    }
-}
-
-void sCollision::Collider::entryNode(sCollision::Node* pRegistNode, u32 TargetNodeListType) {
-    if (mFlgUnregistResourceAllMode) {
-        return;
-    }
-    const u32 ListNum = getNodeListNum();
-    for (u32 i = 0; i < ListNum; i++) {
-        if (!isTargetTypeNodeList(TargetNodeListType, i)) {
-            continue;
-        }
-        sCollision::NodeList* pNowNodeList = getNodeListNow(i);
-        if (pNowNodeList == nullptr) {
-            allocateNodeListInArray(mRunCountInOneFrameMax);
-            pNowNodeList = getNodeListNow(i);
-            if (pNowNodeList == nullptr) {
-                continue;
-            }
-        }
-        pNowNodeList->entryNode(pRegistNode);
-    }
-}
-
-void sCollision::Collider::enumContact(sCollision::Node* pRegistActiveNode, u32 TargetNodeListType, MtObject* pCallbackOwner, sCollision::OBJ_FUNC pContactCallback, u32 UserParam, u32 ContactType) {
-    enumContact(pRegistActiveNode, TargetNodeListType, pCallbackOwner, pContactCallback, nullptr, nullptr, UserParam, ContactType);
-}
-
-void sCollision::Collider::enumContact(sCollision::Node* pRegistActiveNode, u32 TargetNodeListType, MtObject* pCallbackOwner, sCollision::OBJ_FUNC pContactCallback, sCollision::OBJ_FILTER_FUNC_NODE pNodeFilteringCallback, sCollision::OBJ_FILTER_FUNC_GEOMETRY pGeometryFilteringCallback, u32 UserParam, u32 ContactType) {
-    if (mFlgUnregistResourceAllMode) {
-        return;
-    }
-    const u32 ListNum = getNodeListNum();
-    for (u32 i = 0; i < ListNum; i++) {
-        if (!isTargetTypeNodeList(TargetNodeListType, i)) {
-            continue;
-        }
-        sCollision::NodeList* pNowNodeList = getNodeListNow(i);
-        if (pNowNodeList == nullptr) {
-            allocateNodeListInArray(mRunCountInOneFrameMax);
-            pNowNodeList = getNodeListNow(i);
-            if (pNowNodeList == nullptr) {
-                continue;
-            }
-        }
-        pNowNodeList->enumContact(pRegistActiveNode, pCallbackOwner, pContactCallback, pNodeFilteringCallback, pGeometryFilteringCallback, UserParam, ContactType);
-    }
-}
-
-void sCollision::Collider::enumContactDirect(sCollision::Node& HitCheckNode, u32 TargetNodeListType, s32 TargetColliderPhaseIndex, MtObject* pCallbackOwner, sCollision::OBJ_FUNC pContactCallback, u32 UserParam, u32 ContactType) {
-    enumContactDirect(HitCheckNode, TargetNodeListType, TargetColliderPhaseIndex, pCallbackOwner, pContactCallback, nullptr, nullptr, UserParam, ContactType);
-}
-
-__attribute__((weak)) void sCollision::Collider::enumContactDirect(sCollision::Node& HitCheckNode, u32 TargetNodeListType, s32 TargetColliderPhaseIndex, MtObject* pCallbackOwner, sCollision::OBJ_FUNC pContactCallback, sCollision::OBJ_FILTER_FUNC_NODE pNodeFilteringCallback, sCollision::OBJ_FILTER_FUNC_GEOMETRY pGeometryFilteringCallback, u32 UserParam, u32 ContactType) {
-    DDON_STUB("sCollision::Collider::enumContactDirect")
-    /* stub */
-}
-
-void sCollision::Collider::setup() {
-    mRunCountInOneFrameMax = mRunCountInOneFrame < mRunCountInOneFrameMax ? mRunCountInOneFrameMax : mRunCountInOneFrame;
-    mRunCountInOneFrame = 0;
-    const u32 ListNum = mNodeListArray.length();
-    for (u32 i = 0; i < ListNum; i++) {
-        const u32 ListInListNum = getNodeListInArrayLength(i);
-        for (u32 j = 0; j < ListInListNum; j++) {
-            sCollision::NodeList* pNowNodeList = getNodeList(i, j);
-            if (pNowNodeList != nullptr) {
-                pNowNodeList->setup();
-            }
-        }
-    }
-}
-
-void sCollision::Collider::move() {
-    movePhase1_runSetupObjectCollisionSystem();
-    movePhase2_runContactJob();
-    movePhase3_runContactEnd();
-    mRunCountInOneFrame++;
-}
-
-__attribute__((weak)) void sCollision::Collider::movePhase1_runSetupObjectCollisionSystem() {
-    DDON_STUB("sCollision::Collider::movePhase1_runSetupObjectCollisionSystem")
-    /* stub */
-}
-
-void sCollision::Collider::sync() {
-    const u32 ListNum = mNodeListArray.mLength;
-    if (ListNum != 0) {
-        u32 i = 0;
-        unsigned int i1_0;
-        MtObject* v1_3;
-        MtObject* v2_0;
-        for (;;) {
-            if (i < ListNum) {
-                if (mNodeListArray.mpArray[i] != nullptr) {
-                    unsigned int v1_2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mNodeListArray.mpArray[i]) + 8);
-                    if (v1_2 != 0) {
-                        i1_0 = 0;
-                        v1_3 = mNodeListArray.mpArray[i];
-                        for (;;) {
-                            if (v1_3 == nullptr) {
-                                v2_0 = nullptr;
-                            } else {
-                                cNodeListArray* pNowNodeListArray = static_cast<cNodeListArray*>(v1_3);
-                                if (i1_0 < pNowNodeListArray->mLength) {
-                                    if (pNowNodeListArray->mpArray[i1_0] != nullptr) {
-                                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pNowNodeListArray->mpArray[i1_0]) + 17) = 0;
-                                    }
-                                }
-                                v2_0 = v1_3;
-                            }
-                            if (v1_2 != (i1_0 + 1u)) {
-                                i1_0 = i1_0 + 1u;
-                                v1_3 = v2_0;
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-            if (ListNum != (i + 1u)) {
-                i = i + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    mFlgUnregistResourceAllMode = false;
-}
-
-void sCollision::Collider::draw() {
-}
-
-MtObject* sCollision::Collider::MyDTI::newInstance() const {
-    return new (16u) sCollision::Collider;
-}
-
-const MtDTI& sCollision::Collider::cNodeListArray::getDTI() const {
-    return sCollision::Collider::cNodeListArray::DTI;
-}
-
-sCollision::Collider::cNodeListArray::~cNodeListArray() {
-}
-
-MtObject* sCollision::Collider::cNodeListArray::MyDTI::newInstance() const {
-    return new (16) sCollision::Collider::cNodeListArray;
-}
-
-const MtDTI& sCollision::ColliderPassiveNodeInfo::getDTI() const {
-    return sCollision::ColliderPassiveNodeInfo::DTI;
-}
-
-sCollision::ColliderPassiveNodeInfo::~ColliderPassiveNodeInfo() {
-}
-
-MtObject* sCollision::ColliderPassiveNodeInfo::MyDTI::newInstance() const {
-    return new (16u) sCollision::ColliderPassiveNodeInfo;
-}
-
-const MtDTI& sCollision::ColliderActiveNodeInfo::getDTI() const {
-    return sCollision::ColliderActiveNodeInfo::DTI;
-}
-
-sCollision::ColliderActiveNodeInfo::~ColliderActiveNodeInfo() {
+sCollision::ActiveNodeInfo::~ActiveNodeInfo() {
 }
 
 MtObject* sCollision::ColliderActiveNodeInfo::MyDTI::newInstance() const {
     return new (16) sCollision::ColliderActiveNodeInfo;
 }
 
-const MtDTI& sCollision::ActiveNodeInfo::getDTI() const {
-    return sCollision::ActiveNodeInfo::DTI;
+sCollision::ColliderActiveNodeInfo::~ColliderActiveNodeInfo() {
 }
 
-sCollision::ActiveNodeInfo::~ActiveNodeInfo() {
+MtObject* sCollision::ColliderPassiveNodeInfo::MyDTI::newInstance() const {
+    return new (16u) sCollision::ColliderPassiveNodeInfo;
 }
 
-MtObject* sCollision::ActiveNodeInfo::MyDTI::newInstance() const {
-    return new (16u) sCollision::ActiveNodeInfo;
+sCollision::ColliderPassiveNodeInfo::~ColliderPassiveNodeInfo() {
 }
 
-const MtDTI& sCollision::NodeList::getDTI() const {
-    return sCollision::NodeList::DTI;
+MtObject* sCollision::NodeList::MyDTI::newInstance() const {
+    return new (16u) sCollision::NodeList;
 }
 
 __attribute__((noinline)) sCollision::NodeList::~NodeList() {
@@ -394,21 +142,6 @@ void sCollision::NodeList::setupRegistNodeJob(u32 ThreadID) {
     }
 }
 
-void sCollision::NodeList::setRegistActiveNodeInfoJob(u32 ThreadID) {
-    u32 RequestNum = mActiveNodeArray[ThreadID].size();
-    for (u32 i = 0; i < RequestNum; i++) {
-        sCollision::ActiveNodeInfo* pRequest = getActiveNodeInfo(ThreadID, i);
-        if (pRequest == nullptr) {
-            continue;
-        }
-        const bool FlgUpdateAABB = pRequest->getNode()->isSetupMove(false);
-        pRequest->getNode()->setup();
-        if (FlgUpdateAABB) {
-            pRequest->getNode()->updateBoundingAABB();
-        }
-    }
-}
-
 void sCollision::NodeList::setupRegistDataNumTotal(u32 DummyU32) {
     mTotalNodeNum = 0;
     mTotalRequestNum = 0;
@@ -453,6 +186,35 @@ void sCollision::NodeList::setupContinuousDataAll(u32 DummyU32) {
     setupContinuousData_Initialize();
     setupContinuousData_Update();
     setupContinuousData_Add();
+}
+
+void sCollision::NodeList::setRegistActiveNodeInfoJob(u32 ThreadID) {
+    u32 RequestNum = mActiveNodeArray[ThreadID].size();
+    for (u32 i = 0; i < RequestNum; i++) {
+        sCollision::ActiveNodeInfo* pRequest = getActiveNodeInfo(ThreadID, i);
+        if (pRequest == nullptr) {
+            continue;
+        }
+        const bool FlgUpdateAABB = pRequest->getNode()->isSetupMove(false);
+        pRequest->getNode()->setup();
+        if (FlgUpdateAABB) {
+            pRequest->getNode()->updateBoundingAABB();
+        }
+    }
+}
+
+nCollision::cCollisionNodeGroup* sCollision::NodeList::createNewCollisionNodeGroupForPassive() {
+    const u32 NoUseBufferNum = mNodeGroupNoUseArray.length();
+    nCollision::cCollisionNodeGroup* pNewNodeGroup;
+    if (NoUseBufferNum != 0) {
+        pNewNodeGroup = static_cast<nCollision::cCollisionNodeGroup*>(mNodeGroupNoUseArray[NoUseBufferNum - 1]);
+        pNewNodeGroup->clearGroup();
+        mNodeGroupNoUseArray.erase(NoUseBufferNum - 1);
+    } else {
+        pNewNodeGroup = new (16u) nCollision::cCollisionNodeGroup;
+    }
+    mNodeGroupArray.add(pNewNodeGroup);
+    return pNewNodeGroup;
 }
 
 void sCollision::NodeList::setupContinuousData_Remove() {
@@ -572,14 +334,154 @@ void sCollision::NodeList::setupContinuousData_Add() {
     }
 }
 
-__attribute__((weak)) void sCollision::NodeList::executeContact(bool FlgMultiThread) {
-    DDON_STUB("sCollision::NodeList::executeContact")
-    /* stub */
+void sCollision::NodeList::executeContact(bool FlgMultiThread) {
+    if (FlgMultiThread) {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RequestNum = mActiveNodeArray[i].length();
+            for (u32 j = 0; j < RequestNum; j++) {
+                sCollision::ActiveNodeInfo* pRequest = getActiveNodeInfo(i, j);
+                if (pRequest != nullptr) {
+                    sMain::getInstance()->addJob(this, static_cast<MT_MFUNC64>(&sCollision::NodeList::executeTargetActiveNodeContact), reinterpret_cast<uintptr>(pRequest));
+                }
+            }
+        }
+        const u32 ContinuousActiveNum = mContinuousActiveNodeArray.length();
+        for (u32 i = 0; i < ContinuousActiveNum; i++) {
+            sCollision::ColliderActiveNodeInfo* pRequest = static_cast<sCollision::ColliderActiveNodeInfo*>(mContinuousActiveNodeArray[i]);
+            if (pRequest != nullptr) {
+                sMain::getInstance()->addJob(this, static_cast<MT_MFUNC64>(&sCollision::NodeList::executeTargetActiveNodeContact), reinterpret_cast<uintptr>(pRequest));
+            }
+        }
+        sMain::getInstance()->executeJob(sMain::JOB_DYNAMICPTR);
+    } else {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RequestNum = mActiveNodeArray[i].length();
+            for (u32 j = 0; j < RequestNum; j++) {
+                sCollision::ActiveNodeInfo* pRequest = getActiveNodeInfo(i, j);
+                if (pRequest != nullptr) {
+                    executeTargetActiveNodeContact(reinterpret_cast<uintptr>(pRequest));
+                }
+            }
+        }
+        const u32 ContinuousActiveNum = mContinuousActiveNodeArray.length();
+        for (u32 i = 0; i < ContinuousActiveNum; i++) {
+            sCollision::ColliderActiveNodeInfo* pRequest = static_cast<sCollision::ColliderActiveNodeInfo*>(mContinuousActiveNodeArray[i]);
+            if (pRequest != nullptr) {
+                executeTargetActiveNodeContact(reinterpret_cast<uintptr>(pRequest));
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void sCollision::NodeList::executeContactEnd(bool FlgMultiThread) {
-    DDON_STUB("sCollision::NodeList::executeContactEnd")
-    /* stub */
+void sCollision::NodeList::executeTargetActiveNodeContact(uintptr TargetActiveNodePtrData) {
+    u32 t0 = sMain::getInstance()->getJobThreadIndex();
+    if (t0 == 0xffffffff) {
+        t0 = sMain::getInstance()->getDelayJobThreadIndex();
+        if (t0 != 0xffffffff) {
+            t0 += 6;
+        } else {
+            t0 = nPhysics::Thread::getIndex(reinterpret_cast<uintptr>(scePthreadSelf()));
+            t0 = t0 != 0xffffffff ? t0 + 12 : 18;
+        }
+    }
+    const u32 ThreadID = t0;
+    ActiveNodeInfo& TargetActiveNodeInfo = *reinterpret_cast<ActiveNodeInfo*>(TargetActiveNodePtrData);
+    Node* pActiveNode = TargetActiveNodeInfo.getNode();
+    if (pActiveNode->getGeometryNum() == 0) {
+        return;
+    }
+    const MtAABB& RequestNodeAABB = pActiveNode->getBoundingAABB();
+    u32 FlgCallbackRun = 0;
+    if (mFlgEnablePassiveNodeBVH) {
+        MtGeomAABB TraverseAABB(RequestNodeAABB);
+        FlgCallbackRun |= mPassiveNodeBVH.traverse(TraverseAABB, this, static_cast<cDynamicBVHCollision::TRAVERSE_CALLBACK>(&NodeList::executeTargetRequestNodeContact_BvhCallback), &TargetActiveNodeInfo, false, ThreadID);
+        FlgCallbackRun |= mContinuousPassiveNodeBVH.traverse(TraverseAABB, this, static_cast<cDynamicBVHCollision::TRAVERSE_CALLBACK>(&NodeList::executeTargetRequestNodeContact_ContiuousBvhCallback), &TargetActiveNodeInfo, false, ThreadID);
+    } else {
+        const u32 GroupNum = mNodeGroupArray.length();
+        for (u32 i = 0; i < GroupNum; i++) {
+            nCollision::cCollisionNodeGroup* pNodeGroup = static_cast<nCollision::cCollisionNodeGroup*>(mNodeGroupArray[i]);
+            const MtAABB& GroupAABB = pNodeGroup->getBoundingAABB();
+            const bool FlgHit = MtCollision::intersect(GroupAABB, RequestNodeAABB);
+            if (!FlgHit) {
+                continue;
+            }
+            const u32 NodeNum = pNodeGroup->getNodeNum();
+            for (u32 j = 0; j < NodeNum; j++) {
+                Node& NowNode = static_cast<Node&>(pNodeGroup->getNode(j));
+                const u32 FlgCallbackRunNow = executeTargetActiveNodeContactCore(TargetActiveNodeInfo, NowNode, 0);
+                if (FlgCallbackRunNow) {
+                    TargetActiveNodeInfo.startCallback(PHASE_ENUM_END, &NowNode, nullptr, nullptr, 0, 0, false);
+                }
+                FlgCallbackRun |= FlgCallbackRunNow;
+            }
+        }
+        const u32 ContinuousNodeNum = mContinuousPassiveNodeArray.length();
+        for (u32 i = 0; i < ContinuousNodeNum; i++) {
+            ColliderPassiveNodeInfo& PassiveInfo = *static_cast<ColliderPassiveNodeInfo*>(mContinuousPassiveNodeArray[i]);
+            Node* pNowNode = PassiveInfo.mpNode;
+            if (pNowNode == nullptr) {
+                continue;
+            }
+            const u32 FlgCallbackRunNow = executeTargetActiveNodeContactCore(TargetActiveNodeInfo, *pNowNode, 0);
+            if (FlgCallbackRunNow) {
+                TargetActiveNodeInfo.startCallback(PHASE_ENUM_END, pNowNode, nullptr, nullptr, 0, 0, false);
+            }
+            FlgCallbackRun |= FlgCallbackRunNow;
+        }
+    }
+    if (FlgCallbackRun) {
+        TargetActiveNodeInfo.startCallback(PHASE_END, nullptr, nullptr, nullptr, 0, 0, false);
+    }
+}
+
+void sCollision::NodeList::executeContactEnd(bool FlgMultiThread) {
+    if (FlgMultiThread) {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RequestNum = mActiveNodeArray[i].size();
+            for (u32 j = 0; j < RequestNum; j++) {
+                sCollision::ActiveNodeInfo* pRequest = getActiveNodeInfo(i, j);
+                if (pRequest != nullptr) {
+                    sMain::getInstance()->addJob(this, static_cast<MT_MFUNC64>(&sCollision::NodeList::executeTargetRequestNodeContactEnd), reinterpret_cast<uintptr>(pRequest));
+                }
+            }
+        }
+        const u32 ContinuousActiveNum = mContinuousActiveNodeArray.size();
+        for (u32 i = 0; i < ContinuousActiveNum; i++) {
+            sCollision::ColliderActiveNodeInfo* pRequest = static_cast<sCollision::ColliderActiveNodeInfo*>(mContinuousActiveNodeArray[i]);
+            if (pRequest != nullptr) {
+                sMain::getInstance()->addJob(this, static_cast<MT_MFUNC64>(&sCollision::NodeList::executeTargetRequestNodeContactEnd), reinterpret_cast<uintptr>(pRequest));
+            }
+        }
+        sMain::getInstance()->executeJob(sMain::JOB_DYNAMICPTR);
+    } else {
+        for (u32 i = 0; i < 19; i++) {
+            const u32 RequestNum = mActiveNodeArray[i].size();
+            for (u32 j = 0; j < RequestNum; j++) {
+                sCollision::ActiveNodeInfo* pRequest = getActiveNodeInfo(i, j);
+                if (pRequest != nullptr) {
+                    pRequest->startCallback(sCollision::PHASE_MOVE, nullptr, nullptr, nullptr, 0, 0, false);
+                }
+            }
+        }
+        const u32 ContinuousActiveNum = mContinuousActiveNodeArray.size();
+        for (u32 i = 0; i < ContinuousActiveNum; i++) {
+            sCollision::ColliderActiveNodeInfo* pRequest = static_cast<sCollision::ColliderActiveNodeInfo*>(mContinuousActiveNodeArray[i]);
+            if (pRequest != nullptr) {
+                pRequest->startCallback(sCollision::PHASE_MOVE, nullptr, nullptr, nullptr, 0, 0, false);
+            }
+        }
+    }
+}
+
+void sCollision::NodeList::executeTargetRequestNodeContactEnd(uintptr TargetActiveNodePtrData) {
+    ActiveNodeInfo& TargetActiveNodeInfo = *reinterpret_cast<ActiveNodeInfo*>(TargetActiveNodePtrData);
+    if (TargetActiveNodeInfo.mpCallbackOwner == nullptr) {
+        return;
+    }
+    if (TargetActiveNodeInfo.mpCallbackFunc == static_cast<sCollision::OBJ_FUNC>(0)) {
+        return;
+    }
+    (TargetActiveNodeInfo.mpCallbackOwner->*TargetActiveNodeInfo.mpCallbackFunc)(sCollision::PHASE_MOVE, TargetActiveNodeInfo.mpActiveNode, static_cast<sCollision::Node*>(nullptr), static_cast<MtContact*>(nullptr), TargetActiveNodeInfo.mCallbackParam, static_cast<sCollision::TriangleInfo*>(nullptr), 0u, 0u, false);
 }
 
 bool sCollision::NodeList::setNodeListBufSize(u32 entrySize, u32 requestSize) {
@@ -680,25 +582,6 @@ void sCollision::NodeList::removeWorkBuffer() {
     mContinuousPassiveNodeBVH.removeWorkBuffer();
 }
 
-nCollision::cCollisionNodeGroup* sCollision::NodeList::createNewCollisionNodeGroupForPassive() {
-    const u32 NoUseBufferNum = mNodeGroupNoUseArray.length();
-    nCollision::cCollisionNodeGroup* pNewNodeGroup;
-    if (NoUseBufferNum != 0) {
-        pNewNodeGroup = static_cast<nCollision::cCollisionNodeGroup*>(mNodeGroupNoUseArray[NoUseBufferNum - 1]);
-        pNewNodeGroup->clearGroup();
-        mNodeGroupNoUseArray.erase(NoUseBufferNum - 1);
-    } else {
-        pNewNodeGroup = new (16u) nCollision::cCollisionNodeGroup;
-    }
-    mNodeGroupArray.add(pNewNodeGroup);
-    return pNewNodeGroup;
-}
-
-__attribute__((weak)) void sCollision::NodeList::executeTargetActiveNodeContact(uintptr TargetActiveNodePtrData) {
-    DDON_STUB("sCollision::NodeList::executeTargetActiveNodeContact")
-    /* stub */
-}
-
 u32 sCollision::NodeList::executeTargetRequestNodeContact_BvhCallback(MtGeometry& TraverseConvex, MtObject* pLeaf, void* pUserPtr) {
     sCollision::ActiveNodeInfo& TargetActiveNodeInfo = *static_cast<sCollision::ActiveNodeInfo*>(pUserPtr);
     nCollision::cCollisionNodeGroup* pNodeGroup = static_cast<nCollision::cCollisionNodeGroup*>(pLeaf);
@@ -741,19 +624,339 @@ bool sCollision::NodeList::filteringCheckCallbackGeometry(nCollision::cCollision
     return req.isTargetGeometryByCallbackFunc(PassiveNodeN, HitActiveNodeGeometryIndex, HitPassiveNodeGeometryIndex);
 }
 
-void sCollision::NodeList::executeTargetRequestNodeContactEnd(uintptr TargetActiveNodePtrData) {
-    ActiveNodeInfo& TargetActiveNodeInfo = *reinterpret_cast<ActiveNodeInfo*>(TargetActiveNodePtrData);
-    if (TargetActiveNodeInfo.mpCallbackOwner == nullptr) {
-        return;
-    }
-    if (TargetActiveNodeInfo.mpCallbackFunc == static_cast<sCollision::OBJ_FUNC>(0)) {
-        return;
-    }
-    (TargetActiveNodeInfo.mpCallbackOwner->*TargetActiveNodeInfo.mpCallbackFunc)(sCollision::PHASE_MOVE, TargetActiveNodeInfo.mpActiveNode, static_cast<sCollision::Node*>(nullptr), static_cast<MtContact*>(nullptr), TargetActiveNodeInfo.mCallbackParam, static_cast<sCollision::TriangleInfo*>(nullptr), 0u, 0u, false);
+MtObject* sCollision::Collider::cNodeListArray::MyDTI::newInstance() const {
+    return new (16) sCollision::Collider::cNodeListArray;
 }
 
-MtObject* sCollision::NodeList::MyDTI::newInstance() const {
-    return new (16u) sCollision::NodeList;
+sCollision::Collider::cNodeListArray::~cNodeListArray() {
+}
+
+MtObject* sCollision::Collider::MyDTI::newInstance() const {
+    return new (16u) sCollision::Collider;
+}
+
+sCollision::Collider::Collider() {
+    mNodeListArray.setAutoDelete(true);
+    mRunCountInOneFrame = 0;
+    mRunCountInOneFrameMax = 2;
+    mReserveBufferNumPassiveNode = 0;
+    mReserveBufferNumActiveNode = 0;
+    mFlgUnregistResourceAllMode = false;
+}
+
+sCollision::Collider::~Collider() {
+}
+
+void sCollision::Collider::initialize(u32 NodeListNum) {
+    if (mNodeListArray.mLength != 0) {
+        u32 v0_0 = mNodeListArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mNodeListArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mNodeListArray.mpArray[i0_3];
+                v1_0 = mNodeListArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mNodeListArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mNodeListArray.mpArray));
+    }
+    mNodeListArray.mpArray = nullptr;
+    mNodeListArray.mBufsiz = 0;
+    mNodeListArray.mLength = 0;
+    initializeNodeListNum(static_cast<s32>(NodeListNum));
+    mFlgMultiThread[0] = (sMain::mpInstance)->mJobThreadNum != 1;
+    mFlgMultiThread[1] = mFlgMultiThread[0];
+    mFlgMultiThread[2] = false;
+}
+
+void sCollision::Collider::initializeNodeListNum(s32 NewNodeListNum) {
+    mNodeListArray.deleteAll(true);
+    for (s32 i = 0; i < NewNodeListNum; i++) {
+        // workaround
+        sCollision::Collider::cNodeListArray* pNewListArray = new (MtMemoryAllocator::getAllocator(sCollision::Collider::cNodeListArray::DTI)->memAlloc(sizeof(sCollision::Collider::cNodeListArray), 16u, sCollision::Collider::cNodeListArray::DTI.getID())) sCollision::Collider::cNodeListArray;
+        mNodeListArray.add(pNewListArray);
+    }
+    allocateNodeListInArray(mRunCountInOneFrameMax);
+}
+
+void sCollision::Collider::allocateNodeListInArray(s32 NextArrayNum) {
+    const s32 NowNodeListNum = static_cast<s32>(mNodeListArray.length());
+    mRunCountInOneFrameMax = NextArrayNum;
+    for (s32 i = 0; i < NowNodeListNum; i++) {
+        MtArray& NowNodeListArray = *static_cast<cNodeListArray*>(mNodeListArray[i]);
+        const s32 DiffNum = mRunCountInOneFrameMax - static_cast<s32>(NowNodeListArray.length());
+        if (DiffNum == 0) {
+            continue;
+        }
+        if (DiffNum > 0) {
+            for (s32 j = 0; j < DiffNum; j++) {
+                sCollision::NodeList* pNewList = new (16u) sCollision::NodeList;
+                pNewList->mNodeListIndex = NowNodeListArray.length();
+                pNewList->setNodeListBufSize(mReserveBufferNumPassiveNode, mReserveBufferNumActiveNode);
+                NowNodeListArray.add(pNewList);
+            }
+        } else {
+            const s32 DiffNumA = DiffNum < 0 ? -DiffNum : DiffNum;
+            for (s32 j = 0; j < DiffNumA; j++) {
+                const s32 NowLength = static_cast<s32>(NowNodeListArray.length());
+                if (NowLength == 0) {
+                    break;
+                }
+                NowNodeListArray.erase(NowLength - 1);
+            }
+        }
+    }
+}
+
+void sCollision::Collider::setNodeListBufSize(u32 TargetTypeBits, u32 EntrySize, u32 RequestSize) {
+    const u32 ListNum = getNodeListNum();
+    for (u32 i = 0; i < ListNum; i++) {
+        if (!isTargetTypeNodeList(TargetTypeBits, i)) {
+            continue;
+        }
+        const u32 ListInListNum = getNodeListInArrayLength(i);
+        for (u32 j = 0; j < ListInListNum; j++) {
+            sCollision::NodeList* pNowNodeList = getNodeList(i, j);
+            if (pNowNodeList == nullptr) {
+                continue;
+            }
+            pNowNodeList->setNodeListBufSize(EntrySize, RequestSize);
+        }
+    }
+}
+
+void sCollision::Collider::removeWorkBuffer() {
+    const u32 ListNum = getNodeListNum();
+    for (u32 i = 0; i < ListNum; i++) {
+        const u32 ListInListNum = getNodeListInArrayLength(i);
+        for (u32 j = 0; j < ListInListNum; j++) {
+            sCollision::NodeList* pNowNodeList = getNodeList(i, j);
+            if (pNowNodeList == nullptr) {
+                continue;
+            }
+            pNowNodeList->removeWorkBuffer();
+        }
+    }
+}
+
+void sCollision::Collider::entryNode(sCollision::Node* pRegistNode, u32 TargetNodeListType) {
+    if (mFlgUnregistResourceAllMode) {
+        return;
+    }
+    const u32 ListNum = getNodeListNum();
+    for (u32 i = 0; i < ListNum; i++) {
+        if (!isTargetTypeNodeList(TargetNodeListType, i)) {
+            continue;
+        }
+        sCollision::NodeList* pNowNodeList = getNodeListNow(i);
+        if (pNowNodeList == nullptr) {
+            allocateNodeListInArray(mRunCountInOneFrameMax);
+            pNowNodeList = getNodeListNow(i);
+            if (pNowNodeList == nullptr) {
+                continue;
+            }
+        }
+        pNowNodeList->entryNode(pRegistNode);
+    }
+}
+
+void sCollision::Collider::enumContact(sCollision::Node* pRegistActiveNode, u32 TargetNodeListType, MtObject* pCallbackOwner, sCollision::OBJ_FUNC pContactCallback, u32 UserParam, u32 ContactType) {
+    enumContact(pRegistActiveNode, TargetNodeListType, pCallbackOwner, pContactCallback, nullptr, nullptr, UserParam, ContactType);
+}
+
+void sCollision::Collider::enumContact(sCollision::Node* pRegistActiveNode, u32 TargetNodeListType, MtObject* pCallbackOwner, sCollision::OBJ_FUNC pContactCallback, sCollision::OBJ_FILTER_FUNC_NODE pNodeFilteringCallback, sCollision::OBJ_FILTER_FUNC_GEOMETRY pGeometryFilteringCallback, u32 UserParam, u32 ContactType) {
+    if (mFlgUnregistResourceAllMode) {
+        return;
+    }
+    const u32 ListNum = getNodeListNum();
+    for (u32 i = 0; i < ListNum; i++) {
+        if (!isTargetTypeNodeList(TargetNodeListType, i)) {
+            continue;
+        }
+        sCollision::NodeList* pNowNodeList = getNodeListNow(i);
+        if (pNowNodeList == nullptr) {
+            allocateNodeListInArray(mRunCountInOneFrameMax);
+            pNowNodeList = getNodeListNow(i);
+            if (pNowNodeList == nullptr) {
+                continue;
+            }
+        }
+        pNowNodeList->enumContact(pRegistActiveNode, pCallbackOwner, pContactCallback, pNodeFilteringCallback, pGeometryFilteringCallback, UserParam, ContactType);
+    }
+}
+
+void sCollision::Collider::enumContactDirect(sCollision::Node& HitCheckNode, u32 TargetNodeListType, s32 TargetColliderPhaseIndex, MtObject* pCallbackOwner, sCollision::OBJ_FUNC pContactCallback, u32 UserParam, u32 ContactType) {
+    enumContactDirect(HitCheckNode, TargetNodeListType, TargetColliderPhaseIndex, pCallbackOwner, pContactCallback, nullptr, nullptr, UserParam, ContactType);
+}
+
+void sCollision::Collider::enumContactDirect(sCollision::Node& HitCheckNode, u32 TargetNodeListType, s32 TargetColliderPhaseIndex, MtObject* pCallbackOwner, sCollision::OBJ_FUNC pContactCallback, sCollision::OBJ_FILTER_FUNC_NODE pNodeFilteringCallback, sCollision::OBJ_FILTER_FUNC_GEOMETRY pGeometryFilteringCallback, u32 UserParam, u32 ContactType) {
+    if (mFlgUnregistResourceAllMode) {
+        return;
+    }
+    if (mRunCountInOneFrame <= TargetColliderPhaseIndex) {
+        return;
+    }
+    const u32 ListNum = mNodeListArray.length();
+    for (u32 i = 0; i < ListNum; i++) {
+        if (!isTargetTypeNodeList(TargetNodeListType, i)) {
+            continue;
+        }
+        sCollision::NodeList* pNowNodeList = getNodeList(i, TargetColliderPhaseIndex);
+        if (pNowNodeList == nullptr) {
+            continue;
+        }
+        sCollision::ActiveNodeInfo info;
+        info.mpActiveNode = &HitCheckNode;
+        info.mpCallbackOwner = pCallbackOwner;
+        info.mpCallbackFunc = pContactCallback;
+        info.mpNodeFilteringCallback = pNodeFilteringCallback;
+        info.mpGeometryFilteringCallback = pGeometryFilteringCallback;
+        info.mCallbackParam = UserParam;
+        info.mContactFunctionType = ContactType;
+        HitCheckNode.initialize();
+        HitCheckNode.setup();
+        HitCheckNode.updateBoundingAABB();
+        pNowNodeList->executeTargetActiveNodeContact(reinterpret_cast<uintptr>(&info));
+    }
+}
+
+void sCollision::Collider::setup() {
+    mRunCountInOneFrameMax = mRunCountInOneFrame < mRunCountInOneFrameMax ? mRunCountInOneFrameMax : mRunCountInOneFrame;
+    mRunCountInOneFrame = 0;
+    const u32 ListNum = mNodeListArray.length();
+    for (u32 i = 0; i < ListNum; i++) {
+        const u32 ListInListNum = getNodeListInArrayLength(i);
+        for (u32 j = 0; j < ListInListNum; j++) {
+            sCollision::NodeList* pNowNodeList = getNodeList(i, j);
+            if (pNowNodeList != nullptr) {
+                pNowNodeList->setup();
+            }
+        }
+    }
+}
+
+void sCollision::Collider::move() {
+    movePhase1_runSetupObjectCollisionSystem();
+    movePhase2_runContactJob();
+    movePhase3_runContactEnd();
+    mRunCountInOneFrame++;
+}
+
+void sCollision::Collider::movePhase1_runSetupObjectCollisionSystem() {
+    const u32 ListNum = getNodeListNum();
+    if (isMultiThread(0)) {
+        for (u32 i = 0; i < ListNum; i++) {
+            sCollision::NodeList* pNowList = getNodeListNow(i);
+            if (pNowList->isActive()) {
+                pNowList->addJobSetupRegistNodeJob();
+            }
+        }
+        sMain::getInstance()->executeJob(sMain::JOB_DYNAMIC32);
+        for (u32 i = 0; i < ListNum; i++) {
+            sCollision::NodeList* pNowList = getNodeListNow(i);
+            if (pNowList->isActive()) {
+                pNowList->addJobSetupNodeGroup();
+                pNowList->addJobSetupRegistDataNumTotal();
+            }
+        }
+        for (u32 i = 0; i < ListNum; i++) {
+            sCollision::NodeList* pNowList = getNodeListNow(i);
+            if (pNowList->isActive()) {
+                pNowList->addJobSetupRegistActiveNodeInfoJob();
+            }
+        }
+        sMain::getInstance()->executeJob(sMain::JOB_DYNAMIC32);
+    } else {
+        for (u32 i = 0; i < ListNum; i++) {
+            sCollision::NodeList* pNowList = getNodeListNow(i);
+            if (pNowList->isActive()) {
+                pNowList->setupForSingleThread();
+            }
+        }
+    }
+}
+
+void sCollision::Collider::sync() {
+    const u32 ListNum = mNodeListArray.mLength;
+    if (ListNum != 0) {
+        u32 i = 0;
+        unsigned int i1_0;
+        MtObject* v1_3;
+        MtObject* v2_0;
+        for (;;) {
+            if (i < ListNum) {
+                if (mNodeListArray.mpArray[i] != nullptr) {
+                    unsigned int v1_2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mNodeListArray.mpArray[i]) + 8);
+                    if (v1_2 != 0) {
+                        i1_0 = 0;
+                        v1_3 = mNodeListArray.mpArray[i];
+                        for (;;) {
+                            if (v1_3 == nullptr) {
+                                v2_0 = nullptr;
+                            } else {
+                                cNodeListArray* pNowNodeListArray = static_cast<cNodeListArray*>(v1_3);
+                                if (i1_0 < pNowNodeListArray->mLength) {
+                                    if (pNowNodeListArray->mpArray[i1_0] != nullptr) {
+                                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pNowNodeListArray->mpArray[i1_0]) + 17) = 0;
+                                    }
+                                }
+                                v2_0 = v1_3;
+                            }
+                            if (v1_2 != (i1_0 + 1u)) {
+                                i1_0 = i1_0 + 1u;
+                                v1_3 = v2_0;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if (ListNum != (i + 1u)) {
+                i = i + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    mFlgUnregistResourceAllMode = false;
+}
+
+void sCollision::Collider::draw() {
+}
+
+const MtDTI& sCollision::ActiveNodeInfo::getDTI() const {
+    return sCollision::ActiveNodeInfo::DTI;
+}
+
+const MtDTI& sCollision::ColliderActiveNodeInfo::getDTI() const {
+    return sCollision::ColliderActiveNodeInfo::DTI;
+}
+
+const MtDTI& sCollision::ColliderPassiveNodeInfo::getDTI() const {
+    return sCollision::ColliderPassiveNodeInfo::DTI;
+}
+
+const MtDTI& sCollision::NodeList::getDTI() const {
+    return sCollision::NodeList::DTI;
+}
+
+const MtDTI& sCollision::Collider::cNodeListArray::getDTI() const {
+    return sCollision::Collider::cNodeListArray::DTI;
+}
+
+const MtDTI& sCollision::Collider::getDTI() const {
+    return sCollision::Collider::DTI;
 }
 
 inline sCollision::ActiveNodeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -899,6 +1102,27 @@ inline void sCollision::ColliderPassiveNodeInfo::setDBVTNode(cDynamicBVHCollisio
     mpDBVTNode = pNode;
 }
 
+inline void sCollision::NodeList::addJobSetupNodeGroup() {
+    sMain::getInstance()->addJob(this, static_cast<MT_MFUNC32>(&sCollision::NodeList::setupNodeGroup), 0);
+    sMain::getInstance()->addJob(this, static_cast<MT_MFUNC32>(&sCollision::NodeList::setupContinuousDataAll), 0);
+}
+
+inline void sCollision::NodeList::addJobSetupRegistActiveNodeInfoJob() {
+    for (u32 i = 0; i < 19; i++) {
+        sMain::getInstance()->addJob(this, static_cast<MT_MFUNC32>(&sCollision::NodeList::setRegistActiveNodeInfoJob), i);
+    }
+}
+
+inline void sCollision::NodeList::addJobSetupRegistDataNumTotal() {
+    sMain::getInstance()->addJob(this, static_cast<MT_MFUNC32>(&sCollision::NodeList::setupRegistDataNumTotal), 0);
+}
+
+inline void sCollision::NodeList::addJobSetupRegistNodeJob() {
+    for (u32 i = 0; i < 19; i++) {
+        sMain::getInstance()->addJob(this, static_cast<MT_MFUNC32>(&sCollision::NodeList::setupRegistNodeJob), i);
+    }
+}
+
 inline void sCollision::NodeList::clearCollisionNodeGroupForPassive() {
     mNodeGroupNoUseArray.add(mNodeGroupArray);
     mNodeGroupArray.clear(false);
@@ -975,6 +1199,15 @@ inline void sCollision::Sbc::setDBVTNode(cDynamicBVHCollision::Node* pNewNode, u
     mDBVTType = DBvtType;
 }
 
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
+}
+
 inline void sCollision::Sbc::Parts::setDBVTNode(cDynamicBVHCollision::Node* pNewNode, u32 DBvtType) {
     mpDBVTNode = pNewNode;
     mDBVTType = DBvtType;
@@ -995,7 +1228,11 @@ inline uScrollCollisionGeometry* sCollision::SbcObject::cRegisterInfo::getRegist
     return mpRegistGeometry;
 }
 
-template MtTypedArray<sCollision::ColliderActiveNodeInfo>::~MtTypedArray();
+inline cDynamicBVHCollision::Node* sCollision::cSbcSkinMesh::cRegisterInfo::getDBVTNode() {
+    return mpDBVTNode;
+}
 
 template MtTypedArray<sCollision::ColliderPassiveNodeInfo>::~MtTypedArray();
+
+template MtTypedArray<sCollision::ColliderActiveNodeInfo>::~MtTypedArray();
 

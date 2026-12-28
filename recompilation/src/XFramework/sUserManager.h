@@ -170,6 +170,27 @@ inline sUserManager* sUserManager::getInstance() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline s32 sUserManager::getUserNum() {
+    return mUserNum;
+}
+
+inline s32 sUserManager::GamepadInfo::getHandler() {
+    // unproven
+    return mHandler;
+}
+
+inline s32 sUserManager::UserInfo::getPadHandler() {
+    return mPad.getHandler();
+}
+
+inline s32 sUserManager::UserInfo::getPadSpecHandler() {
+    return mPadSpec.getHandler();
+}
+
+inline s32 sUserManager::UserInfo::getUserId() {
+    return mId;
+}
+
 inline void sUserManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sUserManager::DTI)->memFree(p_addr);
 }

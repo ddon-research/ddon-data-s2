@@ -27,6 +27,7 @@ namespace nZone { class ShapeInfoBase; }
 namespace nZone { class cLayoutElement; }
 class rZone;
 class uModel;
+class uSoundGenerator;
 
 // Declarations
 class cSoundLayoutInfo;
@@ -46,6 +47,7 @@ using u8 = unsigned char;
 
 class cSoundLayoutInfo : public cZoneExtendObject
 {
+    friend class uSoundGenerator;
     friend class uSoundZoneBase;
 public:
     enum ZONE_HIT
@@ -307,6 +309,18 @@ inline void* uSoundZoneBase::cGroupManager::operator new(size_t sz, void* p_addr
 
 inline bool cSoundLayoutInfo::checkZoneHit(cSoundLayoutInfo::ZONE_HIT bit) const {
     return (mZoneHit & bit) != 0;
+}
+
+inline bool cSoundLayoutInfo::isInToOutZoneHit() const {
+    return !checkZoneHit(ZONE_HIT_IN) && checkZoneHit(ZONE_HIT_IN_OLD);
+}
+
+inline bool cSoundLayoutInfo::isInZoneHit() const {
+    return checkZoneHit(ZONE_HIT_IN);
+}
+
+inline bool cSoundLayoutInfo::isOutToInZoneHit() const {
+    return checkZoneHit(ZONE_HIT_IN) && !checkZoneHit(ZONE_HIT_IN_OLD);
 }
 
 inline void cSoundLayoutInfo::onZoneHit(cSoundLayoutInfo::ZONE_HIT bit) {

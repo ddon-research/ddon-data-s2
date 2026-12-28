@@ -13,8 +13,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cJointInfo::getDTI() const {
-    return cJointInfo::DTI;
+inline cJointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cJointInfo::MyDTI cJointInfo::DTI("cJointInfo", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline rJointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rJointInfo::MyDTI rJointInfo::DTI("rJointInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cJointInfo::MyDTI::newInstance() const {
+    return new (16u) cJointInfo;
 }
 
 void cJointInfo::createProperty(MtPropertyList& s) {
@@ -23,18 +31,6 @@ void cJointInfo::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mRadius", &mRadius, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mOfsPos", &mOfsPos, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mJointInfoID", &mJointInfoID, 0u, 0u);
-}
-
-inline cJointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cJointInfo::MyDTI cJointInfo::DTI("cJointInfo", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cJointInfo::MyDTI::newInstance() const {
-    return new (16u) cJointInfo;
-}
-
-const MtDTI& rJointInfo::getDTI() const {
-    return rJointInfo::DTI;
 }
 
 bool rJointInfo::loadData(MtDataReader& in, cJointInfo* pData) {
@@ -46,20 +42,24 @@ bool rJointInfo::loadData(MtDataReader& in, cJointInfo* pData) {
     return true;
 }
 
+MtObject* rJointInfo::MyDTI::newInstance() const {
+    return new (16u) rJointInfo;
+}
+
+const MtDTI& cJointInfo::getDTI() const {
+    return cJointInfo::DTI;
+}
+
+const MtDTI& rJointInfo::getDTI() const {
+    return rJointInfo::DTI;
+}
+
 MT_CTSTR rJointInfo::getExt() const {
     return "jnt_info";
 }
 
 u32 rJointInfo::getDataVersion() const {
     return 259;
-}
-
-inline rJointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rJointInfo::MyDTI rJointInfo::DTI("rJointInfo", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rJointInfo::MyDTI::newInstance() const {
-    return new (16u) rJointInfo;
 }
 
 template cJointInfo* rTbl2<cJointInfo>::getData(unsigned int);

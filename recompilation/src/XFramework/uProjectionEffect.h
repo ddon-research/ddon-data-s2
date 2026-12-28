@@ -256,6 +256,11 @@ inline f32 uProjectionEffect::getFadeOutStart() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uProjectionEffect::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uProjectionEffect::DTI);
+}
+
 inline void uProjectionEffect::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uProjectionEffect::DTI)->memFree(p_addr);
 }

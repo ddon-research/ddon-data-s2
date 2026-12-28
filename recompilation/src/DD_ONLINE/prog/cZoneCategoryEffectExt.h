@@ -482,6 +482,68 @@ inline u32 cZCEFLControl::cResourceSet::getResourceType() const {
     return mResourceType;
 }
 
+inline const MtColor& cZCEffectColorControl::getColor() const {
+    // unproven
+    return mColor;
+}
+
+inline f32 cZCEffectColorControl::getColorBlend() const {
+    return mColorBlend;
+}
+
+inline u32 cZCEffectColorControl::getCorrectType() const {
+    // unproven
+    return mCorrectType;
+}
+
+inline f32 cZCEffectColorControl::getEnvMapPowerScale() const {
+    // unproven
+    return mEnvMapPowerScale;
+}
+
+inline f32 cZCEffectColorControl::getIntensity() const {
+    return mIntensity;
+}
+
+inline f32 cZCEffectColorControl::getIntensityBlend() const {
+    return mIntensityBlend;
+}
+
+inline const MtColor& cZCEffectColorControl::getShadowColor() const {
+    // unproven
+    return mShadowColor;
+}
+
+inline f32 cZCEffectColorControl::getShadowColorBlend() const {
+    return mShadowColorBlend;
+}
+
+inline f32 cZCEffectColorControl::getShadowIntensity() const {
+    // unproven
+    return mShadowIntensity;
+}
+
+inline f32 cZCEffectColorControl::getShadowIntensityBlend() const {
+    // unproven
+    return mShadowIntensityBlend;
+}
+
+inline bool cZCEffectColorControl::getUseMixColor() const {
+    return mUseMixColor;
+}
+
+inline bool cZCEffectColorControl::getUsePointLightSupplement() const {
+    return mUsePointLightSupplement;
+}
+
+inline bool cZCEffectColorControl::getUseShadowColor() const {
+    return mUseShadowColor;
+}
+
+inline bool cZCEffectColorControl::getUseSkyColor() const {
+    return mUseSkyColor;
+}
+
 inline void* cZCEFLControl::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cZCEFLControl::DTI)->memAlloc(sz, align, ::cZCEFLControl::DTI.::MtDTI::getID());
 }

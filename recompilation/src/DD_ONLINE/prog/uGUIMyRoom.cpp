@@ -33,325 +33,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIMyRoom::getDTI() const {
-    return uGUIMyRoom::DTI;
-}
-
-void* uGUIMyRoom::operator new(size_t sz, u32 align) {
-    return uGUIMyRoom::getAllocator()->memAlloc(sz, align, uGUIMyRoom::DTI.getID());
-}
-
-uGUIMyRoom::uGUIMyRoom() : mListInputEventHandler(nullptr) {
-}
-
-uGUIMyRoom::~uGUIMyRoom() {
-}
-
-void uGUIMyRoom::setPawnInfo(MT_CTSTR name, u32 jobId, u32 jobLevel, u32 craftLevel) {
-    if (isAttachedResource()) {
-        auto* t1 = reinterpret_cast<u8*>(&mPartnerPawnInfo);
-        auto* t2 = *reinterpret_cast<cGUIObjMessage**>(t1);
-        if (t2 != nullptr) {
-            if (name != nullptr) {
-                t2->setMessage(name, static_cast<u32>(strlen(name)));
-            } else {
-                (*reinterpret_cast<void (***)(cGUIObjMessage*)>(t2))[25](t2);
-            }
-        }
-        reinterpret_cast<uGUIBase::cReferenceUIIconJob*>(t1 + 0x18)->set(jobId);
-    
-        MtStringEx<32> t3;
-        t3.format("%u", jobLevel);
-        auto* t4 = *reinterpret_cast<cGUIObjMessage**>(t1 + 0x8);
-        if (t4 != nullptr) {
-            t4->setMessage(reinterpret_cast<MT_CTSTR>(&t3) + sizeof(u32), *reinterpret_cast<const u32*>(&t3));
-        }
-    
-        MtStringEx<32> t5;
-        t5.format("%u", craftLevel);
-        auto* t6 = *reinterpret_cast<cGUIObjMessage**>(t1 + 0x10);
-        if (t6 != nullptr) {
-            t6->setMessage(reinterpret_cast<MT_CTSTR>(&t5) + sizeof(u32), *reinterpret_cast<const u32*>(&t5));
-        }
-    }
-}
-
-void uGUIMyRoom::setListItems(const nGUIMyRoom::cListItems& listItems) {
-    if (!isAttachedResource()) {
-        return;
-    }
-    u32 cursor_pos = mControlMgr.getCurrentPos(1);
-    mList.setItems(listItems, mControlMgr, 1, 0);
-    const u32 item_num = listItems.getItemNum();
-    if (item_num == 0) {
-        cursor_pos = 0;
-    } else if (cursor_pos >= item_num) {
-        cursor_pos = item_num - 1;
-    }
-    mControlMgr.resetItemNum(1, item_num, cursor_pos);
-}
-
-void uGUIMyRoom::setInputEventHandler(nGUIMyRoom::cListInputEventHandler* listInputEventHandler) {
-    mListInputEventHandler = listInputEventHandler;
-}
-
-u32 uGUIMyRoom::getItemIndex() const {
-    if (mList.mScrollList.mpVCtrl != nullptr) {
-        return static_cast<u32>(mList.mScrollList.mpVCtrl->getCurrentPos());
-    } else {
-        return 0;
-    }
-}
-
-void uGUIMyRoom::setupAfterLoad() {
-    uGUIMyRoomBase::setupAfterLoad();
-    mTitle.setup(*this);
-    mPartnerPawnInfo.setup(*this);
-    mList.setup(*this);
-    setupRefrences();
-    setupControls();
-}
-
-void uGUIMyRoom::onMoveInput() {
-    mControlMgr.offAllFocus();
-    mControlMgr.setCategoryFocus(0u, true);
-    mControlMgr.moveInput();
-    mCloseButton.execute();
-}
-
-__attribute__((weak)) void uGUIMyRoom::onMoveEvent() {
-    DDON_STUB("uGUIMyRoom::onMoveEvent")
-    /* stub */
-}
-
-void uGUIMyRoom::onShow() {
-    if (mpINST_Null_main != nullptr) {
-        mpINST_Null_main->setVisible(true);
-        if (mpINST_Null_main != nullptr) {
-            mpINST_Null_main->setExecute(true);
-        }
-    }
-    if (mListInputEventHandler == nullptr) {
-        return;
-    }
-    s32 t0 = mControlMgr.getCurrentPos(1u);
-    mListInputEventHandler->onListInputEventSelect(*this, static_cast<u32>(t0));
-}
-
-void uGUIMyRoom::onHide() {
-    if (mpINST_Null_main == nullptr) {
-        return;
-    }
-    mpINST_Null_main->setVisible(false);
-    if (mpINST_Null_main == nullptr) {
-        return;
-    }
-    mpINST_Null_main->setExecute(false);
-}
-
-void uGUIMyRoom::onUpdateShow() {
-    mList.mScrollList.uGUIBase::cScrollList::update(getDeltaTime());
-    u32 i = 0;
-    if (mRefrenceUIArray.mLength != 0) {
-        do {
-            static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i)])->update();
-            i += 1u;
-        } while (i < mRefrenceUIArray.mLength);
-    }
-}
-
-u32 uGUIMyRoom::evCtrlDecide(cControl::Message* msg) {
-    // Approximate from the ELF
-    if (msg != nullptr) {
-        if (msg->pSender != nullptr) {
-            if (mList.mScrollList.mpVCtrl != nullptr) {
-                if (static_cast<unsigned int>(mList.mScrollList.mpVCtrl->getCurrentPos()) < mList.mScrollList.mInfoArray.mLength) {
-                    if (mList.mScrollList.mInfoArray.mpArray[mList.mScrollList.mpVCtrl->getCurrentPos()] != nullptr) {
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mScrollList.mInfoArray.mpArray[mList.mScrollList.mpVCtrl->getCurrentPos()]) + 36)) != 0) {
-                            msg->changeSE = msg->pSender->getPresetSEId(nGUIExt::NOT_SELECT);
-                        }
-                    }
-                }
-            } else {
-                if (mList.mScrollList.mInfoArray.mLength > 0u) {
-                    if ((*mList.mScrollList.mInfoArray.mpArray) != nullptr) {
-                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*mList.mScrollList.mInfoArray.mpArray) + 36)) != 0) {
-                            msg->changeSE = msg->pSender->getPresetSEId(nGUIExt::NOT_SELECT);
-                        }
-                    }
-                }
-            }
-        }
-    }
-    setInputEvent(66u);
-    return 0;
-}
-
-u32 uGUIMyRoom::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-bool uGUIMyRoom::evCtrlScrollList(cControl::Message* msg) {
-    // Approximate from the ELF
-    if (msg != nullptr) {
-        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-            if (msg->pSender != nullptr) {
-                if (mList.mScrollList.mpVCtrl != nullptr) {
-                    if (static_cast<unsigned int>(mList.mScrollList.mpVCtrl->getCurrentPos()) < mList.mScrollList.mInfoArray.mLength) {
-                        if (mList.mScrollList.mInfoArray.mpArray[mList.mScrollList.mpVCtrl->getCurrentPos()] != nullptr) {
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mScrollList.mInfoArray.mpArray[mList.mScrollList.mpVCtrl->getCurrentPos()]) + 36)) != 0) {
-                                msg->changeSE = msg->pSender->getPresetSEId(nGUIExt::CLICK_NOT_SELECT);
-                            }
-                        }
-                    }
-                } else {
-                    if (mList.mScrollList.mInfoArray.mLength > 0u) {
-                        if ((*mList.mScrollList.mInfoArray.mpArray) != nullptr) {
-                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*mList.mScrollList.mInfoArray.mpArray) + 36)) != 0) {
-                                msg->changeSE = msg->pSender->getPresetSEId(nGUIExt::CLICK_NOT_SELECT);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return true;
-}
-
-__attribute__((weak)) void uGUIMyRoom::showListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    DDON_STUB("uGUIMyRoom::showListItem")
-    /* stub */
-}
-
-void uGUIMyRoom::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    if (pItemBase != nullptr) {
-        static_cast<uGUIMyRoom::cList::cItem*>(pItemBase)->hide();
-    }
-}
-
-MtObject* uGUIMyRoom::MyDTI::newInstance() const {
-    return new (16u) uGUIMyRoom;
-}
-
-void uGUIMyRoom::cPartnerPawnInfo::setup(uGUIMyRoom& owner) {
-    mpOBJ_window_m_membername = static_cast<cGUIObjMessage*>(owner.getObjectFromId(2u, 0x15u));
-    mpOBJ_window_m_lvnum00 = static_cast<cGUIObjMessage*>(owner.getObjectFromId(2u, 0x17u));
-    mpOBJ_window_m_lvnum01 = static_cast<cGUIObjMessage*>(owner.getObjectFromId(2u, 0x2eu));
-    
-    cGUIInstAnimation* inst_fix_job = static_cast<cGUIInstAnimation*>(owner.getInstance(0x15au, false));
-    if (inst_fix_job != nullptr) {
-        mIconJob.setup(&owner, inst_fix_job);
-    }
-    
-    cGUIInstAnimation* inst_fix_craftlv = static_cast<cGUIInstAnimation*>(owner.getInstance(0x159u, false));
-    if (inst_fix_craftlv != nullptr) {
-        mIconCraftLv.setup(&owner, inst_fix_craftlv);
-    }
-}
-
-uGUIMyRoom::cList::cList() {
-    DDON_STUB("uGUIMyRoom::cList::cList")
-    /* stub */
-}
-
-void uGUIMyRoom::cList::setup(uGUIMyRoom& owner) {
-    cGUIObjPolygon* obj_mask00_mask00 = nullptr;
-    owner.getCastObject(obj_mask00_mask00, 370, 2);
-    cGUIInstAnimation* inst_scr_bar00 = nullptr;
-    owner.getCastInstance(inst_scr_bar00, 371);
-    cGUIInstNull* inst_null_list00 = nullptr;
-    owner.getCastInstance(inst_null_list00, 263);
-    if (obj_mask00_mask00 != nullptr && inst_scr_bar00 != nullptr && inst_null_list00 != nullptr) {
-        mScrollList.mpOwner = &owner;
-        mScrollList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIMyRoom::showListItem);
-        mScrollList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIMyRoom::hideListItem);
-        mScrollList.cScrollCtrl::setup(&owner, inst_scr_bar00, inst_null_list00, obj_mask00_mask00);
-        if (inst_scr_bar00 != nullptr) {
-            inst_scr_bar00->setVisible(false);
-        }
-        mScrollList.setSeqChangeCallSetupFunc(true);
-        mMaskHeight = obj_mask00_mask00->getSize().y;
-    }
-    {
-        cGUIInstAnimation* inst_cursor00 = nullptr;
-        owner.getCastInstance(inst_cursor00, 265);
-        const s32 cursor_list_y = owner.getVariableInitParamS32FromId(24);
-        const s32 cursor_w = owner.getVariableInitParamS32FromId(19);
-        const s32 cursor_h = owner.getVariableInitParamS32FromId(20);
-        MtFloat2 cursor_size(cursor_w, cursor_h);
-        mScrollList.setupCursor(inst_cursor00, cursor_size, cursor_list_y);
-        mItemSpacing = cursor_list_y;
-    }
-    {
-        cGUIInstNull* inst_null_list01 = nullptr;
-        owner.getCastInstance(inst_null_list01, 19);
-        if (inst_null_list01 != nullptr) {
-            for (u32 i = 0; i < ITEM_NUM_MAX; i++) {
-                cItem& item = mItems[i];
-                item.setup(owner, inst_null_list01);
-                mScrollList.addItem(&item);
-            }
-            cGUIUtility::setVisible(inst_null_list01, false);
-            cGUIUtility::setExecute(inst_null_list01, false);
-        }
-    }
-    reset();
-}
-
-__attribute__((weak)) void uGUIMyRoom::cList::setItems(const nGUIMyRoom::cListItems& listItems, cGUIControlMgr& controlMgr, u32 controlId, u32 categoryId) {
-    DDON_STUB("uGUIMyRoom::cList::setItems")
-    /* stub */
-}
-
-const MtDTI& uGUIMyRoom::cList::cItem::getDTI() const {
-    return uGUIMyRoom::cList::cItem::DTI;
-}
-
-void uGUIMyRoom::cList::cItem::setup(uGUIMyRoom& owner, cGUIInstNull* inst_null_list01) {
-    if (inst_null_list01 != nullptr) {
-        cGUIInstNull* inst_copy = static_cast<cGUIInstNull*>(owner.ManageDuplicate(inst_null_list01, inst_null_list01->getParent()));
-        if (inst_copy != nullptr) {
-            mpINST_Null_list01 = inst_copy;
-            cGUIInstAnimation* inst_msg_list00 = static_cast<cGUIInstAnimation*>(inst_copy->getDuplicateInstanceFromId(11u));
-            if (inst_msg_list00 != nullptr) {
-                mpInstFocus = inst_msg_list00;
-                mpInstMouseCollision = inst_msg_list00;
-                mpOBJ_msg_list_m_list = static_cast<cGUIObjMessage*>(owner.getObjectFromId(inst_msg_list00, 2u));
-                cGUIObjPolygon* obj_msg_list_mouseover = static_cast<cGUIObjPolygon*>(owner.getObjectFromId(inst_msg_list00, 12u));
-                if (obj_msg_list_mouseover != nullptr) {
-                    mpObjMouseCollision = obj_msg_list_mouseover;
-                    const s32 mouse_collision_width = owner.getVariableInitParamS32FromId(22u);
-                    const f32 t2 = static_cast<f32>(mouse_collision_width);
-                    const f32 t3 = obj_msg_list_mouseover->getSize().y;
-                    MtFloat2 t1;
-                    t1.x = t2;
-                    t1.y = t3;
-                    obj_msg_list_mouseover->setSize(t1);
-                }
-            }
-        }
-    }
-}
-
-MtObject* uGUIMyRoom::cList::cItem::MyDTI::newInstance() const {
-    return new (16u) uGUIMyRoom::cList::cItem;
-}
-
-const MtDTI& uGUIMyRoom::cList::cInfo::getDTI() const {
-    return uGUIMyRoom::cList::cInfo::DTI;
-}
-
-MtObject* uGUIMyRoom::cList::cInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIMyRoom::cList::cInfo;
-}
-
-uGUIMyRoomPopup::~uGUIMyRoomPopup() {
-}
-
-const MtDTI& uGUIMyRoomBase::getDTI() const {
-    return uGUIMyRoomBase::DTI;
+MtObject* uGUIMyRoomBase::MyDTI::newInstance() const {
+    return new (16u) uGUIMyRoomBase;
 }
 
 uGUIMyRoomBase::~uGUIMyRoomBase() {
@@ -408,16 +91,327 @@ void uGUIMyRoomBase::setupAfterLoad() {
     }
 }
 
-MtObject* uGUIMyRoomBase::MyDTI::newInstance() const {
-    return new (16u) uGUIMyRoomBase;
+MtObject* uGUIMyRoom::MyDTI::newInstance() const {
+    return new (16u) uGUIMyRoom;
 }
 
-const MtDTI& uGUIMyRoomPopup::getDTI() const {
-    return uGUIMyRoomPopup::DTI;
+void* uGUIMyRoom::operator new(size_t sz, u32 align) {
+    return uGUIMyRoom::getAllocator()->memAlloc(sz, align, uGUIMyRoom::DTI.getID());
+}
+
+uGUIMyRoom::uGUIMyRoom() : mListInputEventHandler(nullptr) {
+}
+
+uGUIMyRoom::~uGUIMyRoom() {
+}
+
+void uGUIMyRoom::setPawnInfo(MT_CTSTR name, u32 jobId, u32 jobLevel, u32 craftLevel) {
+    if (isAttachedResource()) {
+        auto* t1 = reinterpret_cast<u8*>(&mPartnerPawnInfo);
+        auto* t2 = *reinterpret_cast<cGUIObjMessage**>(t1);
+        if (t2 != nullptr) {
+            if (name != nullptr) {
+                t2->setMessage(name, static_cast<u32>(strlen(name)));
+            } else {
+                (*reinterpret_cast<void (***)(cGUIObjMessage*)>(t2))[25](t2);
+            }
+        }
+        reinterpret_cast<uGUIBase::cReferenceUIIconJob*>(t1 + 0x18)->set(jobId);
+    
+        MtStringEx<32> t3;
+        t3.format("%u", jobLevel);
+        auto* t4 = *reinterpret_cast<cGUIObjMessage**>(t1 + 0x8);
+        if (t4 != nullptr) {
+            t4->setMessage(reinterpret_cast<MT_CTSTR>(&t3) + sizeof(u32), *reinterpret_cast<const u32*>(&t3));
+        }
+    
+        MtStringEx<32> t5;
+        t5.format("%u", craftLevel);
+        auto* t6 = *reinterpret_cast<cGUIObjMessage**>(t1 + 0x10);
+        if (t6 != nullptr) {
+            t6->setMessage(reinterpret_cast<MT_CTSTR>(&t5) + sizeof(u32), *reinterpret_cast<const u32*>(&t5));
+        }
+    }
+}
+
+void uGUIMyRoom::setListItems(const nGUIMyRoom::cListItems& listItems) {
+    if (!isAttachedResource()) {
+        return;
+    }
+    u32 cursor_pos = mControlMgr.getCurrentPos(1);
+    mList.setItems(listItems, mControlMgr, 1, 0);
+    const u32 item_num = listItems.getItemNum();
+    if (item_num == 0) {
+        cursor_pos = 0;
+    } else if (cursor_pos >= item_num) {
+        cursor_pos = item_num - 1;
+    }
+    mControlMgr.resetItemNum(1, item_num, cursor_pos);
+}
+
+void uGUIMyRoom::cList::setItems(const nGUIMyRoom::cListItems& listItems, cGUIControlMgr& controlMgr, u32 controlId, u32 categoryId) {
+    mScrollList.clearInfo();
+    const s32 item_spacing = static_cast<s32>(mItemSpacing);
+    const u32 item_num = listItems.getItemNum();
+    for (u32 i = 0; i < item_num; i++) {
+        cInfo* const info = new (16u) cInfo;
+        if (info != nullptr) {
+            const f32 item_top = static_cast<f32>(item_spacing * i);
+            const f32 item_bottom = item_top + static_cast<f32>(item_spacing);
+            const MT_CTSTR item_str = listItems.getItemString(i);
+            const bool is_item_disable = listItems.isItemDisable(i);
+            info->mTopPos = item_top;
+            info->mBottomPos = item_bottom;
+            info->mIsDisable = is_item_disable;
+            info->setString(item_str);
+            mScrollList.addInfo(info);
+        }
+    }
+    reset();
+    controlMgr.addControl(&mScrollList, controlId, categoryId);
+    mScrollList.setMsgEventFunc<uGUIMyRoom>(&uGUIMyRoom::evCtrlScrollList);
+}
+
+void uGUIMyRoom::setInputEventHandler(nGUIMyRoom::cListInputEventHandler* listInputEventHandler) {
+    mListInputEventHandler = listInputEventHandler;
+}
+
+u32 uGUIMyRoom::getItemIndex() const {
+    if (mList.mScrollList.mpVCtrl != nullptr) {
+        return static_cast<u32>(mList.mScrollList.mpVCtrl->getCurrentPos());
+    } else {
+        return 0;
+    }
+}
+
+void uGUIMyRoom::setupAfterLoad() {
+    uGUIMyRoomBase::setupAfterLoad();
+    mTitle.setup(*this);
+    mPartnerPawnInfo.setup(*this);
+    mList.setup(*this);
+    setupRefrences();
+    setupControls();
+}
+
+void uGUIMyRoom::cPartnerPawnInfo::setup(uGUIMyRoom& owner) {
+    mpOBJ_window_m_membername = static_cast<cGUIObjMessage*>(owner.getObjectFromId(2u, 0x15u));
+    mpOBJ_window_m_lvnum00 = static_cast<cGUIObjMessage*>(owner.getObjectFromId(2u, 0x17u));
+    mpOBJ_window_m_lvnum01 = static_cast<cGUIObjMessage*>(owner.getObjectFromId(2u, 0x2eu));
+    
+    cGUIInstAnimation* inst_fix_job = static_cast<cGUIInstAnimation*>(owner.getInstance(0x15au, false));
+    if (inst_fix_job != nullptr) {
+        mIconJob.setup(&owner, inst_fix_job);
+    }
+    
+    cGUIInstAnimation* inst_fix_craftlv = static_cast<cGUIInstAnimation*>(owner.getInstance(0x159u, false));
+    if (inst_fix_craftlv != nullptr) {
+        mIconCraftLv.setup(&owner, inst_fix_craftlv);
+    }
+}
+
+void uGUIMyRoom::cList::setup(uGUIMyRoom& owner) {
+    cGUIObjPolygon* obj_mask00_mask00 = nullptr;
+    owner.getCastObject(obj_mask00_mask00, 370, 2);
+    cGUIInstAnimation* inst_scr_bar00 = nullptr;
+    owner.getCastInstance(inst_scr_bar00, 371);
+    cGUIInstNull* inst_null_list00 = nullptr;
+    owner.getCastInstance(inst_null_list00, 263);
+    if (obj_mask00_mask00 != nullptr && inst_scr_bar00 != nullptr && inst_null_list00 != nullptr) {
+        mScrollList.mpOwner = &owner;
+        mScrollList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIMyRoom::showListItem);
+        mScrollList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIMyRoom::hideListItem);
+        mScrollList.cScrollCtrl::setup(&owner, inst_scr_bar00, inst_null_list00, obj_mask00_mask00);
+        if (inst_scr_bar00 != nullptr) {
+            inst_scr_bar00->setVisible(false);
+        }
+        mScrollList.setSeqChangeCallSetupFunc(true);
+        mMaskHeight = obj_mask00_mask00->getSize().y;
+    }
+    {
+        cGUIInstAnimation* inst_cursor00 = nullptr;
+        owner.getCastInstance(inst_cursor00, 265);
+        const s32 cursor_list_y = owner.getVariableInitParamS32FromId(24);
+        const s32 cursor_w = owner.getVariableInitParamS32FromId(19);
+        const s32 cursor_h = owner.getVariableInitParamS32FromId(20);
+        MtFloat2 cursor_size(cursor_w, cursor_h);
+        mScrollList.setupCursor(inst_cursor00, cursor_size, cursor_list_y);
+        mItemSpacing = cursor_list_y;
+    }
+    {
+        cGUIInstNull* inst_null_list01 = nullptr;
+        owner.getCastInstance(inst_null_list01, 19);
+        if (inst_null_list01 != nullptr) {
+            for (u32 i = 0; i < ITEM_NUM_MAX; i++) {
+                cItem& item = mItems[i];
+                item.setup(owner, inst_null_list01);
+                mScrollList.addItem(&item);
+            }
+            cGUIUtility::setVisible(inst_null_list01, false);
+            cGUIUtility::setExecute(inst_null_list01, false);
+        }
+    }
+    reset();
+}
+
+void uGUIMyRoom::onMoveInput() {
+    mControlMgr.offAllFocus();
+    mControlMgr.setCategoryFocus(0u, true);
+    mControlMgr.moveInput();
+    mCloseButton.execute();
+}
+
+void uGUIMyRoom::onMoveEvent() {
+    mList.moveEvent();
+    
+    const u32 input_event_id = getInputEvent();
+    switch (input_event_id) {
+    case INPUTEVENT_DECIDE:
+        evDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        evCancel();
+        break;
+    case INPUTEVENT_SCROLLLIST_UP:
+    case INPUTEVENT_SCROLLLIST_DOWN:
+    case INPUTEVENT_SCROLLLIST_LEFT:
+    case INPUTEVENT_SCROLLLIST_RIGHT:
+    case INPUTEVENT_SCROLLLIST_MOUSE_SELECT:
+        evMoveCursor();
+        break;
+    case INPUTEVENT_SCROLLLIST_MOUSE_DECIDE:
+        evMoveCursor();
+        evDecide();
+        break;
+    }
+}
+
+void uGUIMyRoom::onShow() {
+    if (mpINST_Null_main != nullptr) {
+        mpINST_Null_main->setVisible(true);
+        if (mpINST_Null_main != nullptr) {
+            mpINST_Null_main->setExecute(true);
+        }
+    }
+    if (mListInputEventHandler == nullptr) {
+        return;
+    }
+    s32 t0 = mControlMgr.getCurrentPos(1u);
+    mListInputEventHandler->onListInputEventSelect(*this, static_cast<u32>(t0));
+}
+
+void uGUIMyRoom::onHide() {
+    if (mpINST_Null_main == nullptr) {
+        return;
+    }
+    mpINST_Null_main->setVisible(false);
+    if (mpINST_Null_main == nullptr) {
+        return;
+    }
+    mpINST_Null_main->setExecute(false);
+}
+
+void uGUIMyRoom::onUpdateShow() {
+    mList.mScrollList.uGUIBase::cScrollList::update(getDeltaTime());
+    u32 i = 0;
+    if (mRefrenceUIArray.mLength != 0) {
+        do {
+            static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i)])->update();
+            i += 1u;
+        } while (i < mRefrenceUIArray.mLength);
+    }
+}
+
+u32 uGUIMyRoom::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIMyRoom::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        cControl* const sender = msg->pSender;
+        if (sender != nullptr) {
+            const u32 item_index = mList.getItemIndex();
+            if (mList.isItemDisable(item_index)) {
+                msg->changeSE = sender->getPresetSEId(nGUIExt::NOT_SELECT);
+            }
+        }
+    }
+    setInputEvent(INPUTEVENT_DECIDE);
+    return 0;
+}
+
+bool uGUIMyRoom::evCtrlScrollList(cControl::Message* msg) {
+    if (msg != nullptr && msg->reason == nGUIExt::MOUSE_LCLICK) {
+        cControl* const sender = msg->pSender;
+        if (sender != nullptr) {
+            const u32 item_index = mList.getItemIndex();
+            if (mList.isItemDisable(item_index)) {
+                msg->changeSE = sender->getPresetSEId(nGUIExt::CLICK_NOT_SELECT);
+            }
+        }
+    }
+    return true;
+}
+
+void uGUIMyRoom::showListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    mList.showItem(pItemBase, pInfoBase, index);
+}
+
+void uGUIMyRoom::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase != nullptr) {
+        static_cast<uGUIMyRoom::cList::cItem*>(pItemBase)->hide();
+    }
+}
+
+uGUIMyRoom::cList::cList() : mMaskHeight(0.0f), mItemSpacing(0.0f) {
+}
+
+void uGUIMyRoom::cList::cItem::setup(uGUIMyRoom& owner, cGUIInstNull* inst_null_list01) {
+    if (inst_null_list01 != nullptr) {
+        cGUIInstNull* inst_copy = static_cast<cGUIInstNull*>(owner.ManageDuplicate(inst_null_list01, inst_null_list01->getParent()));
+        if (inst_copy != nullptr) {
+            mpINST_Null_list01 = inst_copy;
+            cGUIInstAnimation* inst_msg_list00 = static_cast<cGUIInstAnimation*>(inst_copy->getDuplicateInstanceFromId(11u));
+            if (inst_msg_list00 != nullptr) {
+                mpInstFocus = inst_msg_list00;
+                mpInstMouseCollision = inst_msg_list00;
+                mpOBJ_msg_list_m_list = static_cast<cGUIObjMessage*>(owner.getObjectFromId(inst_msg_list00, 2u));
+                cGUIObjPolygon* obj_msg_list_mouseover = static_cast<cGUIObjPolygon*>(owner.getObjectFromId(inst_msg_list00, 12u));
+                if (obj_msg_list_mouseover != nullptr) {
+                    mpObjMouseCollision = obj_msg_list_mouseover;
+                    const s32 mouse_collision_width = owner.getVariableInitParamS32FromId(22u);
+                    const f32 t2 = static_cast<f32>(mouse_collision_width);
+                    const f32 t3 = obj_msg_list_mouseover->getSize().y;
+                    MtFloat2 t1;
+                    t1.x = t2;
+                    t1.y = t3;
+                    obj_msg_list_mouseover->setSize(t1);
+                }
+            }
+        }
+    }
+}
+
+MtObject* uGUIMyRoom::cList::cInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIMyRoom::cList::cInfo;
+}
+
+MtObject* uGUIMyRoom::cList::cItem::MyDTI::newInstance() const {
+    return new (16u) uGUIMyRoom::cList::cItem;
+}
+
+MtObject* uGUIMyRoomPopup::MyDTI::newInstance() const {
+    return new (16u) uGUIMyRoomPopup;
 }
 
 void* uGUIMyRoomPopup::operator new(size_t sz, u32 align) {
     return uGUIMyRoomPopup::getAllocator()->memAlloc(sz, align, uGUIMyRoomPopup::DTI.getID());
+}
+
+uGUIMyRoomPopup::uGUIMyRoomPopup() : mPopupListInputEventHandler(nullptr), mFocusUpdateDelayFrame(0u) {
+}
+
+uGUIMyRoomPopup::~uGUIMyRoomPopup() {
 }
 
 void uGUIMyRoomPopup::setTitle(MT_CTSTR title) {
@@ -444,6 +438,38 @@ void uGUIMyRoomPopup::setListItems(const nGUIMyRoom::cPopupListItems& listItems)
     }
 }
 
+void uGUIMyRoomPopup::cList::setItems(const nGUIMyRoom::cPopupListItems& listItems, MT_CTSTR removeString, cGUIControlMgr& controlMgr, u32 controlId, u32 parentId, s32 movePos) {
+    mScrollList.clearInfo();
+    const s32 item_spacing = static_cast<s32>(mItemSpacing);
+    const u32 item_num = listItems.getItemNum();
+    for (u32 item_i = 0; item_i < item_num; item_i++) {
+        uGUIMyRoomPopup::cList::cInfo* const info = new (16u) uGUIMyRoomPopup::cList::cInfo;
+        if (info != nullptr) {
+            const f32 item_top = item_i * item_spacing;
+            const f32 item_bottom = item_top + item_spacing;
+            const MT_CTSTR item_str = listItems.getItemString(item_i);
+            const u32 item_list_index = listItems.getItemListIndex(item_i);
+            const u32 item_list_size = listItems.getItemListSize(item_i);
+            info->mTopPos = item_top;
+            info->mBottomPos = item_bottom;
+            info->setString(item_str);
+            info->setListIndex(item_list_index);
+            info->setListSize(item_list_size);
+            for (u32 item_list_i = 0; item_list_i < item_list_size; item_list_i++) {
+                MT_CTSTR item_list_str = listItems.getItemListString(item_i, item_list_i);
+                if (item_list_str == nullptr) {
+                    item_list_str = removeString;
+                }
+                info->setListString(item_list_i, item_list_str);
+            }
+            mScrollList.addInfo(info);
+        }
+    }
+    resetList();
+    controlMgr.addChildControl(parentId, movePos, 0, &mScrollList, controlId);
+    mScrollList.setMsgEventFunc(&uGUIMyRoomPopup::evCtrlScrollList);
+}
+
 void uGUIMyRoomPopup::setInputEventHandler(nGUIMyRoom::cPopupListInputEventHandler* popupListInputEventHandler) {
     mPopupListInputEventHandler = popupListInputEventHandler;
 }
@@ -455,6 +481,65 @@ void uGUIMyRoomPopup::setupAfterLoad() {
     mButtons.setup(*this);
     mList.setup(*this);
     setupControls();
+}
+
+void uGUIMyRoomPopup::cList::setup(uGUIMyRoomPopup& owner) {
+    cGUIObjPolygon* obj_mask01_mask00 = nullptr;
+    owner.getCastObject(obj_mask01_mask00, 369, 2);
+    cGUIInstAnimation* inst_scr_bar01 = nullptr;
+    owner.getCastInstance(inst_scr_bar01, 366);
+    cGUIInstNull* inst_null_list02 = nullptr;
+    owner.getCastInstance(inst_null_list02, 373);
+    if (obj_mask01_mask00 != nullptr && inst_scr_bar01 != nullptr && inst_null_list02 != nullptr) {
+        mScrollList.mpOwner = &owner;
+        mScrollList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIMyRoomPopup::showListItem);
+        mScrollList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIMyRoomPopup::hideListItem);
+        mScrollList.cScrollCtrl::setup(&owner, inst_scr_bar01, inst_null_list02, obj_mask01_mask00);
+        if (inst_scr_bar01 != nullptr) {
+            inst_scr_bar01->setVisible(false);
+        }
+        mScrollList.setSeqChangeCallSetupFunc(true);
+        mMaskHeight = obj_mask01_mask00->getSize().y;
+    }
+    {
+        const s32 cursor_list_y = owner.getVariableInitParamS32FromId(25);
+        mItemSpacing = cursor_list_y;
+    }
+    {
+        cGUIInstNull* inst_null_list03 = nullptr;
+        owner.getCastInstance(inst_null_list03, 374);
+        if (inst_null_list03 != nullptr) {
+            for (u32 i = 0; i < ITEM_NUM_MAX; i++) {
+                cItem& item = mItems[i];
+                item.setup(owner, inst_null_list03);
+                mScrollList.addItem(&item);
+            }
+            cGUIUtility::setVisible(inst_null_list03, false);
+            cGUIUtility::setExecute(inst_null_list03, false);
+        }
+    }
+    resetList();
+}
+
+void uGUIMyRoomPopup::setupControls() {
+    mControlMgr.setup(this);
+    mControlMgr.offChildPosTransfar();
+    mControlMgr.addControl(cGUIControlMgr::KIND_HLIST, CONTROL_ID_BASE, CONTROL_CATEGORY_DEFAULT, 1, 0);
+    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIMyRoomPopup::evCtrlDecide, nGUIExt::TRG_DECIDE, this);
+    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIMyRoomPopup::evCtrlCancel, nGUIExt::TRG_CANCEL, this);
+    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, CONTROL_ID_LAYOUT, CONTROL_CATEGORY_DEFAULT, LAYOUT_NUM, LAYOUT_ID_LIST);
+    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIMyRoomPopup::evCtrlMoveLayout, nGUIExt::TRG_UP, this);
+    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIMyRoomPopup::evCtrlMoveLayout, nGUIExt::TRG_DOWN, this);
+    mControlMgr.addChildControl(CONTROL_ID_LAYOUT, LAYOUT_ID_BUTTON, 0, cGUIControlMgr::KIND_HLIST, CONTROL_ID_BUTTON, BUTTON_NUM, BUTTON_ID_DECIDE);
+    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIMyRoomPopup::evCtrlMoveButton, nGUIExt::TRG_LEFT, this);
+    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIMyRoomPopup::evCtrlMoveButton, nGUIExt::TRG_RIGHT, this);
+    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIMyRoomPopup::evCtrlButtonMouseDecide, nGUIExt::MOUSE_LCLICK, this);
+    cControl* const control = mControlMgr.getControl(CONTROL_ID_BUTTON);
+    if (control != nullptr) {
+        for (u32 button_id = 0; button_id < BUTTON_NUM; button_id++) {
+            mButtons.addMouseTouchList(button_id, control);
+        }
+    }
 }
 
 void uGUIMyRoomPopup::onMoveInput() {
@@ -472,9 +557,59 @@ void uGUIMyRoomPopup::onMoveInput() {
     }
 }
 
-__attribute__((weak)) void uGUIMyRoomPopup::onMoveEvent() {
-    DDON_STUB("uGUIMyRoomPopup::onMoveEvent")
-    /* stub */
+void uGUIMyRoomPopup::onMoveEvent() {
+    mList.moveEvent(*this, mPopupListInputEventHandler);
+    const u32 input_event_id = getInputEvent();
+    switch (input_event_id) {
+    case INPUTEVENT_DECIDE:
+        evDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+        evCancel();
+        break;
+    case INPUTEVENT_SELECT_LIST_TOP:
+        evSelectListTop();
+        break;
+    case INPUTEVENT_SELECT_LIST_BOTTOM:
+        evSelectListBottom();
+        break;
+    case INPUTEVENT_SCROLLLIST_MOUSE_DECIDE:
+        evMoveCursor();
+        evDecide();
+        break;
+    case INPUTEVENT_SCROLLLIST_UP:
+    case INPUTEVENT_SCROLLLIST_DOWN:
+    case INPUTEVENT_SCROLLLIST_LEFT:
+    case INPUTEVENT_SCROLLLIST_RIGHT:
+    case INPUTEVENT_SCROLLLIST_MOUSE_SELECT:
+        evMoveCursor();
+        break;
+    }
+}
+
+void uGUIMyRoomPopup::evDecide() {
+    const LAYOUT_ID layout_id = static_cast<LAYOUT_ID>(mControlMgr.getCurrentPos(CONTROL_ID_LAYOUT));
+    switch (layout_id) {
+        case LAYOUT_ID_LIST:
+            mList.onDecide(*this, mPopupListInputEventHandler);
+            break;
+        case LAYOUT_ID_BUTTON: {
+            const u32 button_id = mControlMgr.getCurrentPos(CONTROL_ID_BUTTON);
+            switch (button_id) {
+                case BUTTON_ID_DECIDE:
+                    if (mPopupListInputEventHandler != nullptr) {
+                        mPopupListInputEventHandler->onPopupListInputEventDecide(*this);
+                    }
+                    break;
+                case BUTTON_ID_CANCEL:
+                    evCancel();
+                    break;
+            }
+            break;
+        }
+        default:
+            break;
+    }
 }
 
 void uGUIMyRoomPopup::onShow() {
@@ -522,55 +657,33 @@ void uGUIMyRoomPopup::onUpdateShow() {
     }
 }
 
-void uGUIMyRoomPopup::setupControls() {
-    mControlMgr.setup(this);
-    mControlMgr.offChildPosTransfar();
-    mControlMgr.addControl(cGUIControlMgr::KIND_HLIST, CONTROL_ID_BASE, CONTROL_CATEGORY_DEFAULT, 1, 0);
-    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIMyRoomPopup::evCtrlDecide, nGUIExt::TRG_DECIDE, this);
-    mControlMgr.setEvent(CONTROL_ID_BASE, &uGUIMyRoomPopup::evCtrlCancel, nGUIExt::TRG_CANCEL, this);
-    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, CONTROL_ID_LAYOUT, CONTROL_CATEGORY_DEFAULT, LAYOUT_NUM, LAYOUT_ID_LIST);
-    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIMyRoomPopup::evCtrlMoveLayout, nGUIExt::TRG_UP, this);
-    mControlMgr.setEvent(CONTROL_ID_LAYOUT, &uGUIMyRoomPopup::evCtrlMoveLayout, nGUIExt::TRG_DOWN, this);
-    mControlMgr.addChildControl(CONTROL_ID_LAYOUT, LAYOUT_ID_BUTTON, 0, cGUIControlMgr::KIND_HLIST, CONTROL_ID_BUTTON, BUTTON_NUM, BUTTON_ID_DECIDE);
-    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIMyRoomPopup::evCtrlMoveButton, nGUIExt::TRG_LEFT, this);
-    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIMyRoomPopup::evCtrlMoveButton, nGUIExt::TRG_RIGHT, this);
-    mControlMgr.setEvent(CONTROL_ID_BUTTON, &uGUIMyRoomPopup::evCtrlButtonMouseDecide, nGUIExt::MOUSE_LCLICK, this);
-    cControl* const control = mControlMgr.getControl(CONTROL_ID_BUTTON);
-    if (control != nullptr) {
-        for (u32 button_id = 0; button_id < BUTTON_NUM; button_id++) {
-            mButtons.addMouseTouchList(button_id, control);
-        }
+void uGUIMyRoomPopup::updateFocus() {
+    if (mFocusUpdateDelayFrame > 0) {
+        mFocusUpdateDelayFrame--;
+        return;
+    }
+    for (u32 i = 0; i < mRefrenceUIArray.length(); ++i) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    const LAYOUT_ID layout_id = static_cast<LAYOUT_ID>(mControlMgr.getCurrentPos(CONTROL_ID_LAYOUT));
+    switch (layout_id) {
+    case LAYOUT_ID_LIST: {
+        mList.setFocus(true);
+        break;
+    }
+    case LAYOUT_ID_BUTTON: {
+        const u32 button_id = static_cast<u32>(mControlMgr.getCurrentPos(CONTROL_ID_BUTTON));
+        mButtons.setFocus(button_id, true);
+        break;
+    }
+    default:
+        break;
     }
 }
 
 u32 uGUIMyRoomPopup::evCtrlDecide(cControl::Message* msg) {
     setInputEvent(66u);
     return 0;
-}
-
-void uGUIMyRoomPopup::evDecide() {
-    const LAYOUT_ID layout_id = static_cast<LAYOUT_ID>(mControlMgr.getCurrentPos(CONTROL_ID_LAYOUT));
-    switch (layout_id) {
-        case LAYOUT_ID_LIST:
-            mList.onDecide(*this, mPopupListInputEventHandler);
-            break;
-        case LAYOUT_ID_BUTTON: {
-            const u32 button_id = mControlMgr.getCurrentPos(CONTROL_ID_BUTTON);
-            switch (button_id) {
-                case BUTTON_ID_DECIDE:
-                    if (mPopupListInputEventHandler != nullptr) {
-                        mPopupListInputEventHandler->onPopupListInputEventDecide(*this);
-                    }
-                    break;
-                case BUTTON_ID_CANCEL:
-                    evCancel();
-                    break;
-            }
-            break;
-        }
-        default:
-            break;
-    }
 }
 
 u32 uGUIMyRoomPopup::evCtrlCancel(cControl::Message* msg) {
@@ -657,11 +770,6 @@ bool uGUIMyRoomPopup::evCtrlScrollList(cControl::Message* msg) {
     }
 }
 
-__attribute__((weak)) void uGUIMyRoomPopup::updateFocus() {
-    DDON_STUB("uGUIMyRoomPopup::updateFocus")
-    /* stub */
-}
-
 void uGUIMyRoomPopup::showListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
     if (pItemBase != nullptr && pInfoBase != nullptr) {
         static_cast<uGUIMyRoomPopup::cList::cItem*>(pItemBase)->show(*static_cast<uGUIMyRoomPopup::cList::cInfo*>(pInfoBase));
@@ -680,125 +788,6 @@ void uGUIMyRoomPopup::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
             t2->setVisible(false);
         }
     }
-}
-
-MtObject* uGUIMyRoomPopup::MyDTI::newInstance() const {
-    return new (16u) uGUIMyRoomPopup;
-}
-
-void uGUIMyRoomPopup::cList::setup(uGUIMyRoomPopup& owner) {
-    cGUIObjPolygon* obj_mask01_mask00 = nullptr;
-    owner.getCastObject(obj_mask01_mask00, 369, 2);
-    cGUIInstAnimation* inst_scr_bar01 = nullptr;
-    owner.getCastInstance(inst_scr_bar01, 366);
-    cGUIInstNull* inst_null_list02 = nullptr;
-    owner.getCastInstance(inst_null_list02, 373);
-    if (obj_mask01_mask00 != nullptr && inst_scr_bar01 != nullptr && inst_null_list02 != nullptr) {
-        mScrollList.mpOwner = &owner;
-        mScrollList.mpSetupFunc = static_cast<uGUIBase::cScrollList::SetupFunc>(&uGUIMyRoomPopup::showListItem);
-        mScrollList.mpHideFunc = static_cast<uGUIBase::cScrollList::HideFunc>(&uGUIMyRoomPopup::hideListItem);
-        mScrollList.cScrollCtrl::setup(&owner, inst_scr_bar01, inst_null_list02, obj_mask01_mask00);
-        if (inst_scr_bar01 != nullptr) {
-            inst_scr_bar01->setVisible(false);
-        }
-        mScrollList.setSeqChangeCallSetupFunc(true);
-        mMaskHeight = obj_mask01_mask00->getSize().y;
-    }
-    {
-        const s32 cursor_list_y = owner.getVariableInitParamS32FromId(25);
-        mItemSpacing = cursor_list_y;
-    }
-    {
-        cGUIInstNull* inst_null_list03 = nullptr;
-        owner.getCastInstance(inst_null_list03, 374);
-        if (inst_null_list03 != nullptr) {
-            for (u32 i = 0; i < ITEM_NUM_MAX; i++) {
-                cItem& item = mItems[i];
-                item.setup(owner, inst_null_list03);
-                mScrollList.addItem(&item);
-            }
-            cGUIUtility::setVisible(inst_null_list03, false);
-            cGUIUtility::setExecute(inst_null_list03, false);
-        }
-    }
-    resetList();
-}
-
-void uGUIMyRoomPopup::cList::setItems(const nGUIMyRoom::cPopupListItems& listItems, MT_CTSTR removeString, cGUIControlMgr& controlMgr, u32 controlId, u32 parentId, s32 movePos) {
-    mScrollList.clearInfo();
-    const s32 item_spacing = static_cast<s32>(mItemSpacing);
-    const u32 item_num = listItems.getItemNum();
-    for (u32 item_i = 0; item_i < item_num; item_i++) {
-        uGUIMyRoomPopup::cList::cInfo* const info = new (16u) uGUIMyRoomPopup::cList::cInfo;
-        if (info != nullptr) {
-            const f32 item_top = item_i * item_spacing;
-            const f32 item_bottom = item_top + item_spacing;
-            const MT_CTSTR item_str = listItems.getItemString(item_i);
-            const u32 item_list_index = listItems.getItemListIndex(item_i);
-            const u32 item_list_size = listItems.getItemListSize(item_i);
-            info->mTopPos = item_top;
-            info->mBottomPos = item_bottom;
-            info->setString(item_str);
-            info->setListIndex(item_list_index);
-            info->setListSize(item_list_size);
-            for (u32 item_list_i = 0; item_list_i < item_list_size; item_list_i++) {
-                MT_CTSTR item_list_str = listItems.getItemListString(item_i, item_list_i);
-                if (item_list_str == nullptr) {
-                    item_list_str = removeString;
-                }
-                info->setListString(item_list_i, item_list_str);
-            }
-            mScrollList.addInfo(info);
-        }
-    }
-    resetList();
-    controlMgr.addChildControl(parentId, movePos, 0, &mScrollList, controlId);
-    mScrollList.setMsgEventFunc(&uGUIMyRoomPopup::evCtrlScrollList);
-}
-
-const MtDTI& uGUIMyRoomPopup::cList::cInfo::getDTI() const {
-    return uGUIMyRoomPopup::cList::cInfo::DTI;
-}
-
-uGUIMyRoomPopup::cList::cInfo::~cInfo() {
-    DDON_STUB("uGUIMyRoomPopup::cList::cInfo::~cInfo")
-    /* stub */
-}
-
-void uGUIMyRoomPopup::cList::cInfo::addMouseTouchList(cControl* control, s32 pos) {
-    if (control == nullptr) {
-        return;
-    }
-    if (static_cast<cItem*>(mpItem) == nullptr) {
-        return;
-    }
-    if (static_cast<cItem*>(mpItem)->mMode == uGUIMyRoomPopup::cList::cItem::MODE_PULLDOWN) {
-        static_cast<cItem*>(mpItem)->mPulldown.addMouseTouchList(control, pos, 0, true);
-    } else {
-        if (static_cast<cItem*>(mpItem)->mMode == uGUIMyRoomPopup::cList::cItem::MODE_CHECKBOX) {
-            cGUIInstAnimation* t0 = static_cast<cItem*>(mpItem)->mCheckbox.mpInstance;
-            control->addMouseTouchListLight(static_cast<cGUIInstance*>(t0), static_cast<cGUIObject*>((&static_cast<cItem*>(mpItem)->mCheckbox)->getMouseOverObject()), pos, 0);
-        }
-    }
-}
-
-__attribute__((weak)) void uGUIMyRoomPopup::cList::cInfo::setListSize(u32 listSize) {
-    DDON_STUB("uGUIMyRoomPopup::cList::cInfo::setListSize")
-    /* stub */
-}
-
-void uGUIMyRoomPopup::cList::cInfo::setListString(u32 listIndex, MT_CTSTR str) {
-    if (listIndex < mList.size()) {
-        mList[listIndex] = str;
-    }
-}
-
-MtObject* uGUIMyRoomPopup::cList::cInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIMyRoomPopup::cList::cInfo;
-}
-
-const MtDTI& uGUIMyRoomPopup::cList::cItem::getDTI() const {
-    return uGUIMyRoomPopup::cList::cItem::DTI;
 }
 
 void uGUIMyRoomPopup::cList::cItem::setup(uGUIMyRoomPopup& owner, cGUIInstNull* inst_null_list03) {
@@ -838,79 +827,90 @@ void uGUIMyRoomPopup::cList::cItem::setup(uGUIMyRoomPopup& owner, cGUIInstNull* 
     }
 }
 
+__attribute__((weak)) void uGUIMyRoomPopup::cList::cInfo::setListSize(u32 listSize) {
+    DDON_STUB("uGUIMyRoomPopup::cList::cInfo::setListSize")
+    /* stub */
+}
+
+void uGUIMyRoomPopup::cList::cInfo::setListString(u32 listIndex, MT_CTSTR str) {
+    if (listIndex < mList.size()) {
+        mList[listIndex] = str;
+    }
+}
+
+void uGUIMyRoomPopup::cList::cItem::show(uGUIMyRoomPopup::cList::cInfo& info) {
+    const u32 list_index = info.getListIndex();
+    const u32 list_size = info.getListSize();
+    
+    const bool is_pulldown = (list_size > 0);
+    mMode = is_pulldown ? MODE_PULLDOWN : MODE_CHECKBOX;
+    
+    const MT_CTSTR str = info.getString();
+    cGUIObjMessage* const obj_message = is_pulldown ? mpOBJ_msg_poppulldown_m_poppulldowm : mpOBJ_msg_popcheck_m_popcheck;
+    
+    cGUIUtility::setMessage(obj_message, str);
+    
+    if (is_pulldown) {
+        for (u32 i = 0; i < list_size; ++i) {
+            const MT_CTSTR list_str = info.getListString(i);
+            mPulldown.addMessage(list_str, true);
+        }
+    
+        const u32 visible_size = list_size < PULLDOWN_VISIBLE_SIZE ? list_size : PULLDOWN_VISIBLE_SIZE;
+        mPulldown.setVisibleSize(visible_size);
+        mPulldown.setIdx(list_index);
+    } else {
+        mCheckbox.setCheck(list_index != 0);
+    }
+    
+    cGUIUtility::setPosY(mpINST_Null_list03, info.mTopPos);
+    cGUIUtility::setVisible(mpINST_Null_list03, true);
+    cGUIUtility::setVisible(mpInstRootCheckbox, !is_pulldown);
+    cGUIUtility::setVisible(mpInstRootPulldown, is_pulldown);
+}
+
+MtObject* uGUIMyRoomPopup::cList::cInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIMyRoomPopup::cList::cInfo;
+}
+
+void uGUIMyRoomPopup::cList::cInfo::addMouseTouchList(cControl* control, s32 pos) {
+    if (control == nullptr) {
+        return;
+    }
+    if (static_cast<cItem*>(mpItem) == nullptr) {
+        return;
+    }
+    if (static_cast<cItem*>(mpItem)->mMode == uGUIMyRoomPopup::cList::cItem::MODE_PULLDOWN) {
+        static_cast<cItem*>(mpItem)->mPulldown.addMouseTouchList(control, pos, 0, true);
+    } else {
+        if (static_cast<cItem*>(mpItem)->mMode == uGUIMyRoomPopup::cList::cItem::MODE_CHECKBOX) {
+            cGUIInstAnimation* t0 = static_cast<cItem*>(mpItem)->mCheckbox.mpInstance;
+            control->addMouseTouchListLight(static_cast<cGUIInstance*>(t0), static_cast<cGUIObject*>((&static_cast<cItem*>(mpItem)->mCheckbox)->getMouseOverObject()), pos, 0);
+        }
+    }
+}
+
 bool uGUIMyRoomPopup::cList::cItem::moveEvent(uGUIMyRoomPopup& owner, uGUIMyRoomPopup::cList& list, uGUIMyRoomPopup::cList::cInfo& info, nGUIMyRoom::cPopupListInputEventHandler* popupListInputEventHandler) {
-    // Approximate from the ELF
+    bool is_pulldown_active = true;
     if (mMode == MODE_PULLDOWN) {
         mPulldown.moveEvent();
         if (mPulldown.isDecide()) {
             const u32 item_list_index = mPulldown.getIdx();
-            info.mListIndex = item_list_index;
+            info.setListIndex(item_list_index);
             if (popupListInputEventHandler != nullptr) {
-                if (list.mScrollList.mpVCtrl != nullptr) {
-                    const u32 item_index = list.mScrollList.mpVCtrl->getCurrentPos();
-                    popupListInputEventHandler->onPopupListInputEventChange(owner, item_index, item_list_index);
-                    if (mPulldown.mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
-                        info.mBottomPos = info.mTopPos + mDefaultItemSpacing;
-                        mDefaultItemSpacing = 0.0f;
-                        if (mpINST_Null_list03 != nullptr) {
-                            mpINST_Null_list03->setPriority(mDefaultNullPriority);
-                        }
-                        list.mScrollList.setupList(list.mMaskHeight, list.mMaskHeight, false);
-                        list.mScrollList.setSliderPos(list.mScrollList.getSliderPos(), true);
-                        list.mScrollList.setListPos(true);
-                        return false;
-                    } else {
-                        return true;
-                    }
-                } else {
-                    popupListInputEventHandler->onPopupListInputEventChange(owner, 0u, item_list_index);
-                    if (mPulldown.mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
-                        info.mBottomPos = info.mTopPos + mDefaultItemSpacing;
-                        mDefaultItemSpacing = 0.0f;
-                        if (mpINST_Null_list03 != nullptr) {
-                            mpINST_Null_list03->setPriority(mDefaultNullPriority);
-                        }
-                        list.mScrollList.setupList(list.mMaskHeight, list.mMaskHeight, false);
-                        list.mScrollList.setSliderPos(list.mScrollList.getSliderPos(), true);
-                        list.mScrollList.setListPos(true);
-                        return false;
-                    } else {
-                        return true;
-                    }
-                }
-            } else {
-                if (mPulldown.mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
-                    info.mBottomPos = info.mTopPos + mDefaultItemSpacing;
-                    mDefaultItemSpacing = 0.0f;
-                    if (mpINST_Null_list03 != nullptr) {
-                        mpINST_Null_list03->setPriority(mDefaultNullPriority);
-                    }
-                    list.mScrollList.setupList(list.mMaskHeight, list.mMaskHeight, false);
-                    list.mScrollList.setSliderPos(list.mScrollList.getSliderPos(), true);
-                    list.mScrollList.setListPos(true);
-                    return false;
-                } else {
-                    return true;
-                }
-            }
-        } else {
-            if (mPulldown.mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
-                info.mBottomPos = info.mTopPos + mDefaultItemSpacing;
-                mDefaultItemSpacing = 0.0f;
-                if (mpINST_Null_list03 != nullptr) {
-                    mpINST_Null_list03->setPriority(mDefaultNullPriority);
-                }
-                list.mScrollList.setupList(list.mMaskHeight, list.mMaskHeight, false);
-                list.mScrollList.setSliderPos(list.mScrollList.getSliderPos(), true);
-                list.mScrollList.setListPos(true);
-                return false;
-            } else {
-                return true;
+                const u32 item_index = list.getItemIndex();
+                popupListInputEventHandler->onPopupListInputEventChange(owner, item_index, item_list_index);
             }
         }
-    } else {
-        return true;
+        if (mPulldown.mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
+            info.mBottomPos = info.mTopPos + mDefaultItemSpacing;
+            mDefaultItemSpacing = 0.0f;
+            setNullPriority(mDefaultNullPriority);
+            list.resetDisp();
+            is_pulldown_active = false;
+        }
     }
+    return is_pulldown_active;
 }
 
 bool uGUIMyRoomPopup::cList::cItem::onDecide(uGUIMyRoomPopup& owner, uGUIMyRoomPopup::cList& list, uGUIMyRoomPopup::cList::cInfo& info, nGUIMyRoom::cPopupListInputEventHandler* popupListInputEventHandler) {
@@ -948,13 +948,36 @@ bool uGUIMyRoomPopup::cList::cItem::onDecide(uGUIMyRoomPopup& owner, uGUIMyRoomP
     return false;
 }
 
-__attribute__((weak)) void uGUIMyRoomPopup::cList::cItem::show(uGUIMyRoomPopup::cList::cInfo& info) {
-    DDON_STUB("uGUIMyRoomPopup::cList::cItem::show")
-    /* stub */
-}
-
 MtObject* uGUIMyRoomPopup::cList::cItem::MyDTI::newInstance() const {
     return new (16u) uGUIMyRoomPopup::cList::cItem;
+}
+
+const MtDTI& uGUIMyRoomBase::getDTI() const {
+    return uGUIMyRoomBase::DTI;
+}
+
+const MtDTI& uGUIMyRoom::getDTI() const {
+    return uGUIMyRoom::DTI;
+}
+
+const MtDTI& uGUIMyRoomPopup::getDTI() const {
+    return uGUIMyRoomPopup::DTI;
+}
+
+const MtDTI& uGUIMyRoomPopup::cList::cInfo::getDTI() const {
+    return uGUIMyRoomPopup::cList::cInfo::DTI;
+}
+
+const MtDTI& uGUIMyRoom::cList::cItem::getDTI() const {
+    return uGUIMyRoom::cList::cItem::DTI;
+}
+
+const MtDTI& uGUIMyRoomPopup::cList::cItem::getDTI() const {
+    return uGUIMyRoomPopup::cList::cItem::DTI;
+}
+
+const MtDTI& uGUIMyRoom::cList::cInfo::getDTI() const {
+    return uGUIMyRoom::cList::cInfo::DTI;
 }
 
 inline uGUIMyRoomBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -990,3 +1013,18 @@ inline uGUIMyRoom::cTitle::cTitle() {
     mpOBJ_msg_title_m_title01 = nullptr;
 }
 
+#ifdef _CPPLIB_VER
+template void std::vector<MtString, MtStlAllocator<MtString> >::resize(long unsigned int);
+#endif
+
+#ifdef _CPPLIB_VER
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<MtString> > > std::vector<MtString, MtStlAllocator<MtString> >::erase(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<MtString> > >, std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<MtString> > >);
+#endif
+
+#ifdef _CPPLIB_VER
+template void std::vector<MtString, MtStlAllocator<MtString> >::_Xlen() const;
+#endif
+
+#ifdef _CPPLIB_VER
+template void std::vector<MtString, MtStlAllocator<MtString> >::_Reallocate(long unsigned int);
+#endif

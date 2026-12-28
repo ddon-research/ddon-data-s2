@@ -26,6 +26,7 @@ class cDraw;
 namespace nDraw { class ConstantTable; }
 namespace nDraw { class VertexBuffer; }
 class rGrass2;
+class uGrassReceiver;
 
 // Declarations
 class uGrass2;
@@ -40,6 +41,7 @@ using u32 = unsigned int;
 
 class uGrass2 : public cUnit
 {
+    friend class uGrassReceiver;
 public:
     enum TEXTUREQUALITY
     {
@@ -233,6 +235,15 @@ inline void* uGrass2::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* uGrass2::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGrass2::DTI);
+}
+
+inline bool uGrass2::usingPointLightMaskMap() const {
+    return (mRenderMode & QL_PER_PIXEL_SHADOW) == 0;
+}
 
 inline void uGrass2::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGrass2::DTI)->memFree(p_addr);

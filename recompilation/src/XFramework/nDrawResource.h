@@ -15,6 +15,8 @@ class cConeVolume;
 class cDraw;
 class cPrim;
 class cSphereVolume;
+namespace nDraw { class CBuffer; }
+namespace nDraw { class CBufferSystem; }
 namespace nDraw { class Material; }
 class sGUI;
 class sGrass;
@@ -39,6 +41,8 @@ namespace nDraw {
         friend class ::cDraw;
         friend class ::cPrim;
         friend class ::cSphereVolume;
+        friend class nDraw::CBuffer;
+        friend class nDraw::CBufferSystem;
         friend class nDraw::Material;
         friend class ::sGUI;
         friend class ::sGrass;

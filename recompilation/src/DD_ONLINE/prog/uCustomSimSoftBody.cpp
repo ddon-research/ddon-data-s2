@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uCustomSimSoftBody::getDTI() const {
-    return uCustomSimSoftBody::DTI;
+inline uCustomSimSoftBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uCustomSimSoftBody::MyDTI uCustomSimSoftBody::DTI("uCustomSimSoftBody", &::uSimSoftBody::DTI, 3712ul, 0u, 0u);
+
+MtObject* uCustomSimSoftBody::MyDTI::newInstance() const {
+    return new (16u) uCustomSimSoftBody;
 }
 
 void* uCustomSimSoftBody::operator new(size_t sz, u32 align) {
@@ -29,6 +33,28 @@ void* uCustomSimSoftBody::operator new(size_t sz, u32 align) {
 }
 
 uCustomSimSoftBody::~uCustomSimSoftBody() {
+}
+
+void uCustomSimSoftBody::createSkinningMatrix(MtVector4* pdst, u32 jnt_num) {
+    const MtMatrix* pimat = mpBakeModel->mpCallBack->mImat;
+    if (jnt_num != 0) {
+        for (u32 i = 0; i < jnt_num; i++) {
+            MtMatrix tmat;
+            u32 index = mpBakeModel->mpCallBack->mSkinToOrg[i];
+            uModel::Joint* pjnt = mpBakeModel->mpCallerUnit->getJointFromIndex(index);
+            tmat.setMulTransposeMatrix(pimat[index], pjnt->mWmat);
+            pdst[0] = tmat.m[0];
+            pdst[1] = tmat.m[1];
+            pdst[2] = tmat.m[2];
+            pdst += 3;
+        }
+    } else {
+        MtMatrix tmat = getTargetJointMatrix(-1);
+        tmat = tmat.transpose();
+        pdst[0] = tmat.m[0];
+        pdst[1] = tmat.m[1];
+        pdst[2] = tmat.m[2];
+    }
 }
 
 void uCustomSimSoftBody::draw(cDraw* pdraw) {
@@ -41,6 +67,14 @@ void uCustomSimSoftBody::draw(cDraw* pdraw) {
         return;
     }
     this->uSimSoftBody::draw(pdraw);
+}
+
+void uCustomSimSoftBody::setTargetCommonState(cDraw* pdraw) {
+    sBakingJointOrder::getInstance()->setCommonStateModelOrder(pdraw, mpBakeModel->mpCallerUnit, mpBakeModel->mpCallBack);
+}
+
+const MtDTI& uCustomSimSoftBody::getDTI() const {
+    return uCustomSimSoftBody::DTI;
 }
 
 bool uCustomSimSoftBody::hasTarget() const {
@@ -86,10 +120,6 @@ const MtVector3& uCustomSimSoftBody::getTargetPos() const {
     return mpBakeModel->getPos();
 }
 
-void uCustomSimSoftBody::setTargetCommonState(cDraw* pdraw) {
-    sBakingJointOrder::getInstance()->setCommonStateModelOrder(pdraw, mpBakeModel->mpCallerUnit, mpBakeModel->mpCallBack);
-}
-
 const MtMatrix& uCustomSimSoftBody::getTargetJointMatrix(s32 jointIndex) const {
     if (jointIndex != -1) {
         return mpBakeModel->getJointFromIndex(jointIndex)->mWmat;
@@ -103,21 +133,7 @@ const MtSphere& uCustomSimSoftBody::getTargetBoundingSphere() const {
 }
 
 void uCustomSimSoftBody::getTargetBoundingAABB(MtAABB& aabb) const {
-    // Approximate from the ELF
-    const MtSphere& t0 = getTargetBoundingSphere();
-    const f32 t1 = t0.r;
-    const f32 t2 = t0.pos.y;
-    const f32 t3 = t0.pos.z;
-    aabb.minpos.x = t0.pos.x - t1;
-    aabb.minpos.y = t2 - t1;
-    aabb.minpos.z = t3 - t1;
-    aabb.minpos.pad_ = 0.0f;
-    const f32 t4 = t0.pos.y;
-    const f32 t5 = t0.pos.z;
-    aabb.maxpos.x = t1 + t0.pos.x;
-    aabb.maxpos.y = t1 + t4;
-    aabb.maxpos.z = t1 + t5;
-    aabb.maxpos.pad_ = 0.0f;
+    getTargetBoundingSphere().getBoundingAABB(aabb);
 }
 
 void uCustomSimSoftBody::getTargetTightBoundingAABB(MtAABB& aabb) const {
@@ -126,41 +142,11 @@ void uCustomSimSoftBody::getTargetTightBoundingAABB(MtAABB& aabb) const {
     aabb = MtAABB(temppos, 8);
 }
 
-void uCustomSimSoftBody::createSkinningMatrix(MtVector4* pdst, u32 jnt_num) {
-    const MtMatrix* pimat = mpBakeModel->mpCallBack->mImat;
-    if (jnt_num != 0) {
-        for (u32 i = 0; i < jnt_num; i++) {
-            MtMatrix tmat;
-            u32 index = mpBakeModel->mpCallBack->mSkinToOrg[i];
-            uModel::Joint* pjnt = mpBakeModel->mpCallerUnit->getJointFromIndex(index);
-            tmat.setMulTransposeMatrix(pimat[index], pjnt->mWmat);
-            pdst[0] = tmat.m[0];
-            pdst[1] = tmat.m[1];
-            pdst[2] = tmat.m[2];
-            pdst += 3;
-        }
-    } else {
-        MtMatrix tmat = getTargetJointMatrix(-1);
-        tmat = tmat.transpose();
-        pdst[0] = tmat.m[0];
-        pdst[1] = tmat.m[1];
-        pdst[2] = tmat.m[2];
-    }
-}
-
 bool uCustomSimSoftBody::isDivideDelete() const {
     return true;
 }
 
 bool uCustomSimSoftBody::isDeleteComplete() const {
     return mIsDeleteComplete;
-}
-
-inline uCustomSimSoftBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uCustomSimSoftBody::MyDTI uCustomSimSoftBody::DTI("uCustomSimSoftBody", &::uSimSoftBody::DTI, 3712ul, 0u, 0u);
-
-MtObject* uCustomSimSoftBody::MyDTI::newInstance() const {
-    return new (16u) uCustomSimSoftBody;
 }
 

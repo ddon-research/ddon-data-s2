@@ -65,6 +65,7 @@ class rGUIMessage;
 class uGUIArisenCard;
 class uGUIBase;
 class uGUICharacterEdit;
+class uGUIClanList;
 class uGUIJobSelect;
 class uGUINpcWindow;
 class uGUIShakeStick;
@@ -95,6 +96,7 @@ class uGUI : public uCoord
     friend class uGUIArisenCard;
     friend class uGUIBase;
     friend class uGUICharacterEdit;
+    friend class uGUIClanList;
     friend class uGUIJobSelect;
     friend class uGUINpcWindow;
     friend class uGUIScheduler;
@@ -439,6 +441,7 @@ public:
 public:
     class Subtitles : public MtObject
     {
+        friend class uGUISubtitles;
     public:
         class MyDTI;
     public:
@@ -626,12 +629,46 @@ inline cGUIInstance* uGUI::getRootChild() const {
     return (mpInstanceRoot != nullptr) ? mpInstanceRoot->getChild() : nullptr;
 }
 
+inline void uGUI::setInitFlow(bool v) {
+    if (v) {
+        mAttr |= ATTR_FLOWINIT;
+    } else {
+        mAttr &= ~ATTR_FLOWINIT;
+    }
+}
+
+inline void uGUI::setInitialized(bool v) {
+    if (v) {
+        mAttr |= ATTR_INITIALIZED;
+    } else {
+        mAttr &= ~ATTR_INITIALIZED;
+    }
+}
+
+inline void uGUI::setProcessFirstFrame(bool v) {
+    if (v) {
+        mAttr |= ATTR_PROCESS_FIRSTFRAME;
+    } else {
+        mAttr &= ~ATTR_PROCESS_FIRSTFRAME;
+    }
+}
+
 inline void uGUI::setUpdateMatrix(bool v) {
     if (v) {
         mAttr |= ATTR_UPDATE_MATRIX;
     } else {
         mAttr &= ~ATTR_UPDATE_MATRIX;
     }
+}
+
+inline MtAllocator* uGUIScheduler::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIScheduler::DTI);
+}
+
+inline MtAllocator* uGUISubtitles::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUISubtitles::DTI);
 }
 
 inline MtAllocator* uGUI::getAllocator() {

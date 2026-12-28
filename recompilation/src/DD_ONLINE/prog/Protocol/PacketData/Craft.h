@@ -899,8 +899,16 @@ inline CDataMDataCraftRecipe::CDataMDataCraftRecipe() : m_bIsHide(false), m_unNe
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataCraftColorant::CDataCraftColorant(const char* in_strItemUID, u8 in_ItemNum) : m_wstrItemUID(in_strItemUID) {
+    m_ucItemNum = in_ItemNum;
+}
+
 inline CDataCraftElement::CDataCraftElement(const char* in_strItemUID, u8 in_SlotNo) {
     m_ucSlotNo = in_SlotNo;
+}
+
+inline CDataCraftSupportPawnID::CDataCraftSupportPawnID(u32 in_PawnID) {
+    m_unPawnID = in_PawnID;
 }
 
 inline MtAllocator* CDataCraftColorant::getAllocator() {

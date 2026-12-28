@@ -141,12 +141,35 @@ inline nCaplink::FriendTagContentListGetReqCtx::FriendTagContentListGetReqCtx() 
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
 
 __attribute__((used)) inline void nCaplink::FriendTagContentListGetAns::init() {
     nCaplink::ContextListener::init();
     mContentTagInfoTbl.setAutoDelete(true);
     mContentTagInfoTbl.deleteAll(true);
     mTotal = 0;
+}
+
+inline void nCaplink::FriendTagContentListGetAns::setContentTagInfoTbl(MtArray& entry_list) {
+    for (u32 i = 0; i < entry_list.length(); i++) {
+        nCaplink::cContentTagInfo* info = new (16u) nCaplink::cContentTagInfo(*static_cast<nCaplink::cContentTagInfo*>(entry_list[i]));
+        if (info != nullptr) {
+            mContentTagInfoTbl.add(info);
+        }
+    }
+}
+
+inline void nCaplink::FriendTagContentListGetAns::setTotal(s32 total) {
+    mTotal = total;
+}
+
+inline nCaplink::FriendTagContentListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::FriendTagContentListGetReqCtx::JsonParser::setParent(nCaplink::FriendTagContentListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
 }
 
 inline void nCaplink::FriendTagContentListGetReqCtx::operator delete(void* p_addr) {

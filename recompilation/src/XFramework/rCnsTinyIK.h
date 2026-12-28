@@ -97,6 +97,11 @@ inline void* rCnsTinyIK::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rCnsTinyIK::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rCnsTinyIK::DTI);
+}
+
 inline void rCnsTinyIK::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rCnsTinyIK::DTI)->memFree(p_addr);
 }

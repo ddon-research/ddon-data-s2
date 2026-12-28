@@ -181,8 +181,61 @@ namespace nEffect {
 inline nEffect::SimpleCurve::SimpleCurve() {
 }
 
+inline MtColor nEffect::KEYFRAME_COLOR::calcColor(u32 Rate) {
+    // unproven
+    return MtColor::lerp(Param[0], Param[1], static_cast<s32>(Rate));
+}
+
+inline f32 nEffect::KEYFRAME_F32::calc(f32 Rate) {
+    return Param.s + Param.r * Rate;
+}
+
+inline MtVector3 nEffect::KEYFRAME_FIX_ANGLE_VECTOR3::calc(u32* pRandom) {
+    // unproven
+    return MtVector3(Param[0].calcRange(pRandom[0]), Param[1].calcRange(pRandom[1]), Param[2].calcRange(pRandom[2])) * 0.00153398083f;
+}
+
+inline u32 nEffect::KEYFRAME_INDEX::getKeyframeFrame(u32 DataSize, u32 DataNo) const {
+    // unproven
+    return reinterpret_cast<const nEffect::KEYFRAME_COMMON*>(getKeyframeParam() + DataSize * DataNo)->Frame;
+}
+
 inline u8* nEffect::KEYFRAME_INDEX::getKeyframeParam() const {
     return const_cast<u8*>(reinterpret_cast<const u8*>(this + 1));
+}
+
+inline u32 nEffect::KEYFRAME_U32::calc(u32 Random) {
+    return Param.calcRange(Random);
+}
+
+inline MtFloat2 nEffect::KEYFRAME_VECTOR2::calc(const MtFloat2& Rate) {
+    // unproven
+    return MtFloat2(Param[0].calcRange(Rate.x), Param[1].calcRange(Rate.y));
+}
+
+inline MtVector3 nEffect::KEYFRAME_VECTOR3::calc(const MtFloat3& Rate) {
+    // unproven
+    return MtVector3(Param[0].calcRange(Rate.x), Param[1].calcRange(Rate.y), Param[2].calcRange(Rate.z));
+}
+
+inline u32 nEffect::KeyframeTag::getDataNo() const {
+    // unproven
+    return mDataNo;
+}
+
+inline f32 nEffect::KeyframeTag::getInpRate() const {
+    // unproven
+    return mInpRate;
+}
+
+inline s32 nEffect::KeyframeTag::getIntInpRate() const {
+    // unproven
+    return mIntInpRate;
+}
+
+inline u32 nEffect::KeyframeTag::getStatus() const {
+    // unproven
+    return mStatus;
 }
 
 inline bool nEffect::SimpleCurve::getLoopFlag() const {

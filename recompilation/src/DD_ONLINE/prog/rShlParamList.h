@@ -181,6 +181,30 @@ inline u32 rShlParamList::getGroupNum() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "uShlBase.h"
+
+inline MT_CTSTR cShlGroupParam::getColPath() const {
+    return colPath;
+}
+
+inline void cShlGroupParam::setup() {
+    for (u32 i = 0; i < mShlList.length(); i++) {
+        cShlParamBase* pParam = static_cast<cShlParamBase*>(mShlList[i]);
+        if (pParam != nullptr) {
+            pParam->setGroupParam(this);
+        }
+    }
+}
+
+inline const cShlGroupParam* rShlParamList::getGroup(u32 group) const {
+    return static_cast<const cShlGroupParam*>(mParamList[group]);
+}
+
+inline void rShlParamList::setupGroup() {
+    for (u32 i = 0; i < mParamList.length(); i++) {
+        static_cast<cShlGroupParam*>(mParamList[i])->setup();
+    }
+}
 
 inline void* cShlGroupParam::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlGroupParam::DTI)->memAlloc(sz, align, ::cShlGroupParam::DTI.::MtDTI::getID());

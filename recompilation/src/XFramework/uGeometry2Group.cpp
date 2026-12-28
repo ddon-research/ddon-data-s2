@@ -26,15 +26,19 @@
 #define DDON_STUB(name)
 #endif
 
-void uGeometry2Group::usage() {
-}
+inline uGeometry2Group::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& uGeometry2Group::getDTI() const {
-    return uGeometry2Group::DTI;
+uGeometry2Group::MyDTI uGeometry2Group::DTI("uGeometry2Group", &::uGeometry2Base::DTI, 192ul, 0u, 0u);
+
+MtObject* uGeometry2Group::MyDTI::newInstance() const {
+    return new (16u) uGeometry2Group;
 }
 
 void* uGeometry2Group::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uGeometry2Group::DTI)->memAlloc(sz, align, uGeometry2Group::DTI.mID);
+}
+
+void uGeometry2Group::usage() {
 }
 
 uGeometry2Group::uGeometry2Group() {
@@ -88,15 +92,63 @@ void uGeometry2Group::createProperty(MtPropertyList& s) {
     this->cUnit::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "OwnerInfo", static_cast<MtObject*>(&mOwnerSystem), 6u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Resource", "resource", reinterpret_cast<MT_MFUNC>(&::uGeometry2Group::getResourceForUI), reinterpret_cast<MT_MFUNC>(&::uGeometry2Group::setResourceForUI), 2u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "描画ON", static_cast<MT_MFUNC>(&::uGeometry2Group::setGeometryGroupDispAllON), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "描画OFF", static_cast<MT_MFUNC>(&::uGeometry2Group::setGeometryGroupDispAllOFF), 10u);
-    s << MtProperty(static_cast<MtObject*>(this), "リロード", static_cast<MT_MFUNC>(&::uGeometry2Group::restoreGeometryFromResource), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "描画ON", static_cast<MT_MFUNC>(&::uGeometry2Group::setGeometryGroupDispAllON), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "描画OFF", static_cast<MT_MFUNC>(&::uGeometry2Group::setGeometryGroupDispAllOFF), 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "リロード", static_cast<MT_MFUNC>(&::uGeometry2Group::restoreGeometryFromResource), 0u);
     s << MtProperty(static_cast<MtObject*>(this), "マルチスレッドON/OFF", &mFlgMultiThread, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "最小グループ数", &mMultiThreadGroupNumMin, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "GeometryGroup", static_cast<MtObject*>(&mGeometryGroupArray), 6u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mGeometryGroupArray", static_cast<MtObject*>(&mGeometryGroupArray), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mOwnerSystem", static_cast<MtObject*>(&mOwnerSystem), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "Resource", "resource", reinterpret_cast<MT_MFUNC>(&::uGeometry2Group::getResourceForUI), reinterpret_cast<MT_MFUNC>(&::uGeometry2Group::setResourceForUI), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+}
+
+cResource* uGeometry2Group::getResourceForUI() {
+    return mpRGeometryGroup;
+}
+
+void uGeometry2Group::setResourceForUI(cResource* pRGeometryGroup) {
+    loadResource(static_cast<rGeometry2Group*>(pRGeometryGroup));
+}
+
+void uGeometry2Group::setGeometryGroupDispAllON() {
+    setGeometryGroupDispAll(true);
+}
+
+void uGeometry2Group::setGeometryGroupDispAllOFF() {
+    setGeometryGroupDispAll(false);
+}
+
+void uGeometry2Group::restoreGeometryFromResource() {
+    if (mpRGeometryGroup != nullptr) {
+        u32 i;
+        const u32 GroupNum = getGeometryGroupNum();
+        const u32 RGroupNum = mpRGeometryGroup->getGeometryResourceNum();
+        if (RGroupNum == 0) {
+            mGeometryGroupArray.resize(0);
+            return;
+        }
+        if (RGroupNum != GroupNum) {
+            mGeometryGroupArray.resize(RGroupNum);
+            if (RGroupNum > GroupNum) {
+                const u32 LoopNum = RGroupNum - GroupNum;
+                for (i = 0; i < LoopNum; i++) {
+                    uGeometry2* pNowGeometry = getGeometryGroup(GroupNum + i);
+                    if (pNowGeometry != nullptr) {
+                        pNowGeometry->setParentGeometryGroup(this);
+                        pNowGeometry->registOwner(getRegistOwner());
+                    }
+                }
+            }
+        }
+        for (i = 0; i < RGroupNum; i++) {
+            uGeometry2* pNowGeometry = getGeometryGroup(i);
+            rGeometry2* pRNowGeometry = mpRGeometryGroup->getGeometryResource(i);
+            if (pNowGeometry != nullptr && pRNowGeometry != nullptr) {
+                pNowGeometry->loadResource(pRNowGeometry);
+            }
+        }
+    }
 }
 
 MT_CTSTR uGeometry2Group::getName() {
@@ -128,6 +180,19 @@ void uGeometry2Group::move() {
     }
 }
 
+u32 uGeometry2Group::getGeometryGroupNum() const {
+    return mGeometryGroupArray.mLength;
+}
+
+void uGeometry2Group::updateGeometry(u32 GeometryIndex) {
+    if (GeometryIndex < mGeometryGroupArray.mLength) {
+        uGeometry2* pNowGeometry = static_cast<uGeometry2*>(mGeometryGroupArray.mpArray[GeometryIndex]);
+        if (pNowGeometry != nullptr) {
+            pNowGeometry->move();
+        }
+    }
+}
+
 void uGeometry2Group::sync() {
     const u32 GroupNum = mGeometryGroupArray.length();
     for (u32 i = 0; i < GroupNum; i++) {
@@ -137,6 +202,14 @@ void uGeometry2Group::sync() {
                 pNowGeometry->sync();
             }
         }
+    }
+}
+
+uGeometry2* uGeometry2Group::getGeometryGroup(u32 GroupIndex) {
+    if (GroupIndex < mGeometryGroupArray.mLength) {
+        return static_cast<uGeometry2*>(mGeometryGroupArray.mpArray[GroupIndex]);
+    } else {
+        return nullptr;
     }
 }
 
@@ -161,24 +234,14 @@ void uGeometry2Group::draw(cDraw* pdraw) {
 }
 
 void uGeometry2Group::registOwner(uModel* pOwner) {
-    // Approximate from the ELF
-    mOwnerSystem.registOwner(static_cast<MtObject*>(pOwner));
-    if (mGeometryGroupArray.mLength != 0) {
-        u32 v0_0 = mGeometryGroupArray.mLength;
-        u32 i = 0;
-        for (u32 v0_10 = mGeometryGroupArray.mLength - 1u;;) {
-            if (i < v0_0) {
-                if (mGeometryGroupArray.mpArray[i] != nullptr) {
-                    static_cast<uGeometry2*>(mGeometryGroupArray.mpArray[i])->registOwner(pOwner);
-                }
-            }
-            if (i == v0_10) {
-                break;
-            } else {
-                v0_0 = mGeometryGroupArray.mLength;
-                i = i + 1u;
-            }
+    mOwnerSystem.registOwner(pOwner);
+    const u32 GroupNum = getGeometryGroupNum();
+    for (u32 i = 0; i < GroupNum; i++) {
+        uGeometry2* pNowGeometry = getGeometryGroup(i);
+        if (pNowGeometry == nullptr) {
+            continue;
         }
+        pNowGeometry->registOwner(pOwner);
     }
 }
 
@@ -228,122 +291,25 @@ bool uGeometry2Group::loadResource(rGeometry2Group* pRGeometryGroup) {
     return true;
 }
 
-void uGeometry2Group::restoreGeometryFromResource() {
-    if (mpRGeometryGroup != nullptr) {
-        u32 i;
-        const u32 GroupNum = getGeometryGroupNum();
-        const u32 RGroupNum = mpRGeometryGroup->getGeometryResourceNum();
-        if (RGroupNum == 0) {
-            mGeometryGroupArray.resize(0);
-            return;
-        }
-        if (RGroupNum != GroupNum) {
-            mGeometryGroupArray.resize(RGroupNum);
-            if (RGroupNum > GroupNum) {
-                const u32 LoopNum = RGroupNum - GroupNum;
-                for (i = 0; i < LoopNum; i++) {
-                    uGeometry2* pNowGeometry = getGeometryGroup(GroupNum + i);
-                    if (pNowGeometry != nullptr) {
-                        pNowGeometry->setParentGeometryGroup(this);
-                        pNowGeometry->registOwner(getRegistOwner());
-                    }
-                }
-            }
-        }
-        for (i = 0; i < RGroupNum; i++) {
-            uGeometry2* pNowGeometry = getGeometryGroup(i);
-            rGeometry2* pRNowGeometry = mpRGeometryGroup->getGeometryResource(i);
-            if (pNowGeometry != nullptr && pRNowGeometry != nullptr) {
-                pNowGeometry->loadResource(pRNowGeometry);
-            }
-        }
-    }
-}
-
-uGeometry2* uGeometry2Group::getGeometryGroup(u32 GroupIndex) {
-    if (GroupIndex < mGeometryGroupArray.mLength) {
-        return static_cast<uGeometry2*>(mGeometryGroupArray.mpArray[GroupIndex]);
-    } else {
-        return nullptr;
-    }
-}
-
-u32 uGeometry2Group::getGeometryGroupNum() const {
-    return mGeometryGroupArray.mLength;
-}
-
-void uGeometry2Group::setGeometryGroupDispAllON() {
-    // Approximate from the ELF
-    if (mGeometryGroupArray.mLength != 0) {
-        u32 v0_0 = mGeometryGroupArray.mLength;
-        unsigned int i0_3 = 0;
-        for (u32 v0_8 = mGeometryGroupArray.mLength - 1u;;) {
-            if (i0_3 < v0_0) {
-                if (mGeometryGroupArray.mpArray[i0_3] != nullptr) {
-                    static_cast<uGeometry2*>(mGeometryGroupArray.mpArray[i0_3])->setGeometryDraw(true);
-                }
-            }
-            if (i0_3 == v0_8) {
-                break;
-            } else {
-                v0_0 = mGeometryGroupArray.mLength;
-                i0_3 = i0_3 + 1u;
-            }
-        }
-    }
-}
-
-void uGeometry2Group::setGeometryGroupDispAllOFF() {
-    // Approximate from the ELF
-    if (mGeometryGroupArray.mLength != 0) {
-        u32 v0_0 = mGeometryGroupArray.mLength;
-        unsigned int i0_3 = 0;
-        for (u32 v0_8 = mGeometryGroupArray.mLength - 1u;;) {
-            if (i0_3 < v0_0) {
-                if (mGeometryGroupArray.mpArray[i0_3] != nullptr) {
-                    static_cast<uGeometry2*>(mGeometryGroupArray.mpArray[i0_3])->setGeometryDraw(false);
-                }
-            }
-            if (i0_3 == v0_8) {
-                break;
-            } else {
-                v0_0 = mGeometryGroupArray.mLength;
-                i0_3 = i0_3 + 1u;
-            }
-        }
-    }
-}
-
 void uGeometry2Group::evLoadResource() {
     restoreGeometryFromResource();
 }
 
-void uGeometry2Group::updateGeometry(u32 GeometryIndex) {
-    if (GeometryIndex < mGeometryGroupArray.mLength) {
-        uGeometry2* pNowGeometry = static_cast<uGeometry2*>(mGeometryGroupArray.mpArray[GeometryIndex]);
-        if (pNowGeometry != nullptr) {
-            pNowGeometry->move();
-        }
-    }
-}
-
-void uGeometry2Group::setResourceForUI(cResource* pRGeometryGroup) {
-    loadResource(static_cast<rGeometry2Group*>(pRGeometryGroup));
-}
-
-cResource* uGeometry2Group::getResourceForUI() {
-    return mpRGeometryGroup;
-}
-
-inline uGeometry2Group::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGeometry2Group::MyDTI uGeometry2Group::DTI("uGeometry2Group", &::uGeometry2Base::DTI, 192ul, 0u, 0u);
-
-MtObject* uGeometry2Group::MyDTI::newInstance() const {
-    return new (16u) uGeometry2Group;
+const MtDTI& uGeometry2Group::getDTI() const {
+    return uGeometry2Group::DTI;
 }
 
 inline uModel* uGeometry2Group::getRegistOwner() const {
     return static_cast<uModel*>(mOwnerSystem.getRegistOwner());
+}
+
+inline void uGeometry2Group::setGeometryGroupDispAll(bool FlgSetDisp) {
+    const u32 GroupNum = getGeometryGroupNum();
+    for (u32 i = 0; i < GroupNum; i++) {
+        uGeometry2* pNowGeometry = getGeometryGroup(i);
+        if (pNowGeometry != nullptr) {
+            pNowGeometry->setGeometryDraw(FlgSetDisp);
+        }
+    }
 }
 

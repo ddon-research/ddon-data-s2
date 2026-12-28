@@ -11,25 +11,29 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cReplaceWardGmdList::getDTI() const {
-    return cReplaceWardGmdList::DTI;
-}
-
 inline cReplaceWardGmdList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cReplaceWardGmdList::MyDTI cReplaceWardGmdList::DTI("cReplaceWardGmdList", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rReplaceWardGmdList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rReplaceWardGmdList::MyDTI rReplaceWardGmdList::DTI("rReplaceWardGmdList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cReplaceWardGmdList::MyDTI::newInstance() const {
     return new (16u) cReplaceWardGmdList;
 }
 
-const MtDTI& rReplaceWardGmdList::getDTI() const {
-    return rReplaceWardGmdList::DTI;
+MtObject* rReplaceWardGmdList::MyDTI::newInstance() const {
+    return new (16u) rReplaceWardGmdList;
 }
 
 bool rReplaceWardGmdList::loadData(MtDataReader& r, cReplaceWardGmdList* pData) {
     nDDOIO::readData(r, pData->mGmdResPath);
     return true;
+}
+
+const MtDTI& rReplaceWardGmdList::getDTI() const {
+    return rReplaceWardGmdList::DTI;
 }
 
 MT_CTSTR rReplaceWardGmdList::getExt() const {
@@ -40,12 +44,8 @@ u32 rReplaceWardGmdList::getDataVersion() const {
     return 1;
 }
 
-inline rReplaceWardGmdList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rReplaceWardGmdList::MyDTI rReplaceWardGmdList::DTI("rReplaceWardGmdList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rReplaceWardGmdList::MyDTI::newInstance() const {
-    return new (16u) rReplaceWardGmdList;
+const MtDTI& cReplaceWardGmdList::getDTI() const {
+    return cReplaceWardGmdList::DTI;
 }
 
 template cReplaceWardGmdList* rTbl2<cReplaceWardGmdList>::getData(unsigned int);

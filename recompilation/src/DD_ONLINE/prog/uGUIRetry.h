@@ -227,9 +227,42 @@ inline u32 uGUIRetry::getListSelect() {
     return mpListCtrl != nullptr ? mpListCtrl->getCurrentPos() : 0;
 }
 
+inline MT_CTSTR uGUIRetry::getMsg(u32 index) {
+    // unproven
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, index);
+}
+
+inline bool uGUIRetry::isCancel() {
+    return mIsCancel;
+}
+
+inline bool uGUIRetry::isDecide() {
+    return mIsDecide;
+}
+
+inline bool uGUIRetry::isInstVisible(cGUIInstance* pInst) {
+    return pInst != nullptr && pInst->isVisible();
+}
+
+inline bool uGUIRetry::isOpenCommunicationShortCut() {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mRno0 == sGUIExt::cSCM::RNO0_EXEC && static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.mMode == sGUIExt::cSCM::MODE_SCC;
+}
+
 inline void uGUIRetry::resetDecideFlag() {
     mIsDecide = false;
     mIsCancel = false;
+}
+
+inline void uGUIRetry::setInstPrio(cGUIInstAnimation* pInst, u32 prio) {
+    if (pInst != nullptr) {
+        pInst->setPriority(prio);
+    }
+}
+
+inline void uGUIRetry::setListSelect(s32 pos) {
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->setCurrentPos(pos, false);
+    }
 }
 
 inline MtAllocator* uGUIRetry::getAllocator() {

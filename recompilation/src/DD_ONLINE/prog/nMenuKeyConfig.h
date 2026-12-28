@@ -99,8 +99,31 @@ namespace nMenuKeyConfig {
     };
 }  // namespace nMenuKeyConfig
 
+// Included after the classes: the generic bodies below need these complete.
+#include "cKeyCustom.h"
+#include "rKeyConfigTextTable.h"
+
 inline nMenuKeyConfig::CategoryListItems::CategoryListItems(nMenuKeyConfig::KeyCustomManagers& keyCustomManagers, nMenuKeyConfig::KeyCustomManagers* baseKeyCustomManagers) : mKeyCustomManagers(keyCustomManagers), mBaseKeyCustomManagers(baseKeyCustomManagers) {
 }
 
+inline cKeyCustom* nMenuKeyConfig::KeyCustomManagers::getData(u32 categoryNo, nKeyCustom::KB_CUSTOM keyCustom) const {
+    // unproven
+    cKeyCustom* key_custom_data = nullptr;
+    cKeyCustomManager* const key_custom_manager = getManager(categoryNo);
+    if (key_custom_manager != nullptr) {
+        key_custom_data = key_custom_manager->getData(keyCustom);
+    }
+    return key_custom_data;
+}
+
 inline nMenuKeyConfig::KeyListItems::KeyListItems(nMenuKeyConfig::KeyCustomManagers& keyCustomManagers, const rGUIMessage* resMsgGroup, const rGUIMessage* resMsgDetail, const rKeyConfigTextTable* resTextTable) : mKeyCustomManagers(keyCustomManagers), mResMsgGroup(resMsgGroup), mResMsgDetail(resMsgDetail), mResTextTable(resTextTable) {
+}
+
+inline const nKeyConfigTextTable::cKeyText* nMenuKeyConfig::KeyListItems::getKeyText(u32 itemIndex) const {
+    // unproven
+    const nKeyConfigTextTable::cKeyText* key_text = nullptr;
+    if (mResTextTable != nullptr) {
+        key_text = mResTextTable->getSortedData(itemIndex);
+    }
+    return key_text;
 }

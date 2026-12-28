@@ -23,8 +23,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cScenario::getDTI() const {
-    return cScenario::DTI;
+MtObject* cScenario::MyDTI::newInstance() const {
+    return new (16u) cScenario(SCENARIO_PRIO_04_DEF);
 }
 
 void* cScenario::operator new(size_t sz, u32 align) {
@@ -68,6 +68,90 @@ void cScenario::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "AreaHit", reinterpret_cast<MtObject* *>(&mpArea), 0u, 0u);
 }
 
+cScenarioParam* cScenario::getParam() {
+    return mpParam;
+}
+
+void cScenario::setParam(cScenarioParam* pParam) {
+    if (mpParam != nullptr) {
+        delete mpParam;
+        mpParam = nullptr;
+    }
+    mpParam = pParam;
+}
+
+cScenarioArg* cScenario::getArg() {
+    return mpArg;
+}
+
+void cScenario::setArg(cScenarioArg* pArg) {
+    if (mpArg != nullptr) {
+        delete mpArg;
+        mpArg = nullptr;
+    }
+    mpArg = pArg;
+    if (pArg == nullptr) {
+        return;
+    }
+    pArg->mpScenario = this;
+}
+
+AreaHitShape* cScenario::getAreaShape() {
+    if (getArea() != nullptr) {
+        return getArea()->getShapePtr();
+    } else {
+        return nullptr;
+    }
+}
+
+void cScenario::setAreaShape(AreaHitShape* pShape) {
+    if (pShape == nullptr) {
+        return;
+    }
+    cAreaHit* pArea = getArea();
+    if (pArea == nullptr) {
+        pArea = createArea();
+    }
+    if (pArea == nullptr) {
+        return;
+    }
+    pArea->copyShape(pShape);
+    if (pShape->getAngleFlag()) {
+        pArea->setAttribute(0x2000000);
+    }
+    if (pShape->getTowardFlag()) {
+        pArea->setAttribute(0x4000000);
+    }
+    delete pShape;
+}
+
+MT_CTSTR cScenario::getName() {
+    return "";
+}
+
+void cScenario::setName(const MtString& name) {
+    AreaHitShape* pShape = getAreaShape();
+    if (pShape == nullptr) {
+        return;
+    }
+    pShape->setName(name);
+}
+
+SCENARIO_PRIO_ENUM cScenario::getPriority() {
+    return static_cast<SCENARIO_PRIO_ENUM>(mpParam->mPriority);
+}
+
+void cScenario::setDummyU32(u32) {
+}
+
+SCENARIO_TASK_ENUM cScenario::getTaskType() {
+    return static_cast<SCENARIO_TASK_ENUM>(mpParam->mTaskType);
+}
+
+SCENARIO_BOOT_ENUM cScenario::getBootType() {
+    return static_cast<SCENARIO_BOOT_ENUM>(mpParam->mBootType);
+}
+
 MtUI* cScenario::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
@@ -90,21 +174,49 @@ __attribute__((weak)) void cScenario::move() {
     /* stub */
 }
 
-__attribute__((weak)) void cScenario::reqActionEnd() {
-    DDON_STUB("cScenario::reqActionEnd")
-    /* stub */
-}
-
-cScenarioParam* cScenario::getParam() {
-    return mpParam;
-}
-
-void cScenario::setParam(cScenarioParam* pParam) {
-    if (mpParam != nullptr) {
-        delete mpParam;
-        mpParam = nullptr;
+bool cScenario::isEnable() {
+    if ((mStatus & 4u) != 0) {
+        return false;
+    } else {
+        return (mStatus & 34u) == 0;
     }
-    mpParam = pParam;
+}
+
+bool cScenario::isDone() {
+    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 56)) & 8) >> 3);
+}
+
+bool cScenario::isDetect() {
+    if (getArea() != nullptr) {
+        if (getCheckType() == 1) {
+            return mpParam->mDetectAttr == (mpParam->mDetectAttr & getArea()->mDetect);
+        } else {
+            if (getCheckType() == 0) {
+                return (getArea()->getDetectionInfo() & mpParam->mDetectAttr) != 0;
+            } else {
+                return false;
+            }
+        }
+    } else {
+        return false;
+    }
+}
+
+void cScenario::reqActionEnd() {
+    if ((mSysStatus & SYS_STATUS_FINISHED) != 0) {
+        return;
+    }
+    if (mpActionEnd == nullptr) {
+        mpActionEnd = cScenarioElement::getActionEnd(getTaskType());
+    }
+    if (mpActionEnd != nullptr) {
+        mpActionEnd(mpArg);
+    }
+    setSysStatus(SYS_STATUS_FINISHED, true);
+}
+
+void cScenario::kill() {
+    mStatus = mStatus | 2u;
 }
 
 cAreaHit* cScenario::createArea() {
@@ -131,123 +243,12 @@ void cScenario::releaseArea() {
     }
 }
 
-void cScenario::setAreaShape(AreaHitShape* pShape) {
-    if (pShape == nullptr) {
-        return;
-    }
-    cAreaHit* pArea = getArea();
-    if (pArea == nullptr) {
-        pArea = createArea();
-    }
-    if (pArea == nullptr) {
-        return;
-    }
-    pArea->copyShape(pShape);
-    if (pShape->getAngleFlag()) {
-        pArea->setAttribute(0x2000000);
-    }
-    if (pShape->getTowardFlag()) {
-        pArea->setAttribute(0x4000000);
-    }
-    delete pShape;
-}
-
-AreaHitShape* cScenario::getAreaShape() {
-    if (getArea() != nullptr) {
-        return getArea()->getShapePtr();
-    } else {
-        return nullptr;
-    }
-}
-
-void cScenario::setName(const MtString& name) {
-    // Approximate from the ELF
-    if (getArea() == nullptr) {
-        return;
-    }
-    AreaHitShape* pShape = getArea()->getShapePtr();
-    if (pShape == nullptr) {
-        return;
-    }
-    MtString::STRING* t0 = name.value;
-    if (t0 != nullptr) {
-        sceAtomicAdd32Relaxed(&t0->ref, 1);
-        if (t0 != pShape->mName.value) {
-            if (pShape->mName.value != nullptr) {
-                if (sceAtomicAdd32Relaxed(&pShape->mName.value->ref, -1) == 1) {
-                    (MtString::mpAllocator)->memFree(static_cast<void*>(pShape->mName.value));
-                }
-                pShape->mName.value = nullptr;
-            }
-            pShape->mName.value = t0;
-            sceAtomicAdd32Relaxed(&t0->ref, 1);
-        }
-        if (sceAtomicAdd32Relaxed(&t0->ref, -1) == 1) {
-            (MtString::mpAllocator)->memFree(static_cast<void*>(t0));
-        }
-    } else {
-        if (t0 != pShape->mName.value) {
-            if (pShape->mName.value != nullptr) {
-                if (sceAtomicAdd32Relaxed(&pShape->mName.value->ref, -1) == 1) {
-                    (MtString::mpAllocator)->memFree(static_cast<void*>(pShape->mName.value));
-                }
-                pShape->mName.value = nullptr;
-            }
-            pShape->mName.value = t0;
-        }
-    }
-}
-
-MT_CTSTR cScenario::getName() {
-    return "";
-}
-
-void cScenario::setArg(cScenarioArg* pArg) {
-    if (mpArg != nullptr) {
-        delete mpArg;
-        mpArg = nullptr;
-    }
-    mpArg = pArg;
-    if (pArg == nullptr) {
-        return;
-    }
-    pArg->mpScenario = this;
-}
-
-cScenarioArg* cScenario::getArg() {
-    return mpArg;
-}
-
-SCENARIO_TASK_ENUM cScenario::getTaskType() {
-    return static_cast<SCENARIO_TASK_ENUM>(mpParam->mTaskType);
-}
-
-SCENARIO_BOOT_ENUM cScenario::getBootType() {
-    return static_cast<SCENARIO_BOOT_ENUM>(mpParam->mBootType);
-}
-
-bool cScenario::isEnable() {
-    if ((mStatus & 4u) != 0) {
-        return false;
-    } else {
-        return (mStatus & 34u) == 0;
-    }
-}
-
-bool cScenario::isHit() {
-    return static_cast<bool>(mStatus & 1u);
-}
-
 bool cScenario::isDead() {
     return (mStatus & 34u) != 0;
 }
 
-void cScenario::kill() {
-    mStatus = mStatus | 2u;
-}
-
-bool cScenario::isDone() {
-    return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 56)) & 8) >> 3);
+bool cScenario::isHit() {
+    return static_cast<bool>(mStatus & 1u);
 }
 
 bool cScenario::checkStatus(u32 st) {
@@ -260,29 +261,6 @@ void cScenario::setStatus(u32 st, bool b) {
     } else {
         mStatus = mStatus & (~st);
     }
-}
-
-bool cScenario::isDetect() {
-    if (getArea() != nullptr) {
-        if (getCheckType() == 1) {
-            return mpParam->mDetectAttr == (mpParam->mDetectAttr & getArea()->mDetect);
-        } else {
-            if (getCheckType() == 0) {
-                return (getArea()->getDetectionInfo() & mpParam->mDetectAttr) != 0;
-            } else {
-                return false;
-            }
-        }
-    } else {
-        return false;
-    }
-}
-
-SCENARIO_PRIO_ENUM cScenario::getPriority() {
-    return static_cast<SCENARIO_PRIO_ENUM>(mpParam->mPriority);
-}
-
-void cScenario::setDummyU32(u32) {
 }
 
 void cScenario::copyData(cScenarioData* pSrc) {
@@ -318,51 +296,8 @@ void cScenario::copyData(cScenarioData* pSrc) {
     }
 }
 
-MtObject* cScenario::MyDTI::newInstance() const {
-    return new (16u) cScenario(SCENARIO_PRIO_04_DEF);
-}
-
-const MtDTI& cScenarioArg::getDTI() const {
-    return cScenarioArg::DTI;
-}
-
-cScenarioArg::cScenarioArg(cScenario* pSce) {
-    mpScenario = pSce;
-    mFFree3 = 0.0f;
-    mFFree1 = 0.0f;
-    mFFree2 = 0.0f;
-    mSFree3 = 0;
-    mFFree0 = 0.0f;
-    mSFree1 = 0;
-    mSFree2 = 0;
-    mRno0 = 0;
-    mRno1 = 0;
-    mRno2 = 0;
-    mRno3 = 0;
-    mSFree0 = 0;
-}
-
-cScenarioArg::~cScenarioArg() {
-}
-
-cScenarioArg& cScenarioArg::operator=(const cScenarioArg& s) {
-    return *this;
-}
-
-void cScenarioArg::createProperty(MtPropertyList& s) {
-}
-
-MtUI* cScenarioArg::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-MtObject* cScenarioArg::MyDTI::newInstance() const {
-    // workaround
-    return new (::MtMemoryAllocator::getAllocator(::cScenarioArg::DTI)->memAlloc(sizeof(cScenarioArg), 16u, ::cScenarioArg::DTI.getID())) cScenarioArg(nullptr);
-}
-
-const MtDTI& cScenarioParam::getDTI() const {
-    return cScenarioParam::DTI;
+MtObject* cScenarioParam::MyDTI::newInstance() const {
+    return new (16u) cScenarioParam;
 }
 
 cScenarioParam::~cScenarioParam() {
@@ -391,8 +326,51 @@ MtUI* cScenarioParam::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-MtObject* cScenarioParam::MyDTI::newInstance() const {
-    return new (16u) cScenarioParam;
+MtObject* cScenarioArg::MyDTI::newInstance() const {
+    // workaround
+    return new (::MtMemoryAllocator::getAllocator(::cScenarioArg::DTI)->memAlloc(sizeof(cScenarioArg), 16u, ::cScenarioArg::DTI.getID())) cScenarioArg(nullptr);
+}
+
+cScenarioArg::cScenarioArg(cScenario* pSce) {
+    mpScenario = pSce;
+    mFFree3 = 0.0f;
+    mFFree1 = 0.0f;
+    mFFree2 = 0.0f;
+    mSFree3 = 0;
+    mFFree0 = 0.0f;
+    mSFree1 = 0;
+    mSFree2 = 0;
+    mRno0 = 0;
+    mRno1 = 0;
+    mRno2 = 0;
+    mRno3 = 0;
+    mSFree0 = 0;
+}
+
+cScenarioArg::~cScenarioArg() {
+}
+
+void cScenarioArg::createProperty(MtPropertyList& s) {
+}
+
+MtUI* cScenarioArg::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+const MtDTI& cScenarioParam::getDTI() const {
+    return cScenarioParam::DTI;
+}
+
+const MtDTI& cScenario::getDTI() const {
+    return cScenario::DTI;
+}
+
+const MtDTI& cScenarioArg::getDTI() const {
+    return cScenarioArg::DTI;
+}
+
+cScenarioArg& cScenarioArg::operator=(const cScenarioArg& s) {
+    return *this;
 }
 
 inline cScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

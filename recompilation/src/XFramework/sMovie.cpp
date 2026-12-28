@@ -11,8 +11,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sMovie::getDTI() const {
-    return sMovie::DTI;
+inline sMovie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sMovie::MyDTI sMovie::DTI("sMovie", &::cSystem::DTI, 24ul, 0u, 0u);
+
+sMovie* sMovie::mpInstance;
+
+MtObject* sMovie::MyDTI::newInstance() const {
+    return new(16) sMovie(nullptr, 0);
 }
 
 void* sMovie::operator new(size_t sz, u32 align) {
@@ -40,13 +46,7 @@ void sMovie::createProperty(MtPropertyList& s) {
 void sMovie::move() {
 }
 
-inline sMovie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sMovie::MyDTI sMovie::DTI("sMovie", &::cSystem::DTI, 24ul, 0u, 0u);
-
-sMovie* sMovie::mpInstance;
-
-MtObject* sMovie::MyDTI::newInstance() const {
-    return new(16) sMovie(nullptr, 0);
+const MtDTI& sMovie::getDTI() const {
+    return sMovie::DTI;
 }
 

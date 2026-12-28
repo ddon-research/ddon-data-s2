@@ -448,6 +448,19 @@ inline u32 rAIWayPointGraph::Link::getNumberOfAttribute() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void rAIWayPointGraph::Link::setSize(f32 size) {
+    // unproven
+    mSize = size;
+}
+
+inline MtAllocator* rAIWayPointGraph::Node::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline MtAllocator* rAIWayPointGraph::NodeGraph::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
 inline void* rAIWayPointGraph::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rAIWayPointGraph::DTI)->memAlloc(sz, align, ::rAIWayPointGraph::DTI.::MtDTI::mID);
 }

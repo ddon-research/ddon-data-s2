@@ -28,12 +28,24 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAreaReleaseManager::getDTI() const {
-    return cAreaReleaseManager::DTI;
+inline cAreaReleaseManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAreaReleaseManager::MyDTI cAreaReleaseManager::DTI("cAreaReleaseManager", &::cQuestFunctionManagerBase::DTI, 120ul, 0u, 0u);
+
+inline cAreaReleaseManager::cAreaReleaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAreaReleaseManager::cAreaReleaseInfo::MyDTI cAreaReleaseManager::cAreaReleaseInfo::DTI("cAreaReleaseManager::cAreaReleaseInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* cAreaReleaseManager::MyDTI::newInstance() const {
+    return new (16u) cAreaReleaseManager;
 }
 
 void* cAreaReleaseManager::operator new(size_t sz, u32 align) {
     return cAreaReleaseManager::getAllocator()->memAlloc(sz, align, cAreaReleaseManager::DTI.getID());
+}
+
+MtObject* cAreaReleaseManager::cAreaReleaseInfo::MyDTI::newInstance() const {
+    return new (16u) cAreaReleaseManager::cAreaReleaseInfo;
 }
 
 bool cAreaReleaseManager::isAreaRelease(u16 id) const {
@@ -66,9 +78,37 @@ u16 cAreaReleaseManager::getAreaReleaseByRankUp(u32 index) const {
     return static_cast<cAreaReleaseInfo*>(mAreaReleaseInfoByRankUp.mpArray[index])->mId;
 }
 
-__attribute__((weak)) bool cAreaReleaseManager::reqGetAreaReleaseInfo() {
-    DDON_STUB("cAreaReleaseManager::reqGetAreaReleaseInfo")
-    return {};
+bool cAreaReleaseManager::reqGetAreaReleaseInfo() {
+    if (!sQuestManagerExt::getInstance()->isJoinLeader()) {
+        return false;
+    }
+    if (mIsRequested) {
+        return false;
+    }
+    s32 leaderMemberIndex = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderMemberIndex();
+    const u32 memberNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.length();
+    for (u32 i = 0; i < memberNum; i++) {
+        cPartyMemberInfo* pInfo = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec[i];
+        if (pInfo->m_nMemberIndex == leaderMemberIndex) {
+            if (!pInfo->isConnect()) {
+                return false;
+            }
+        }
+    }
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLeaderAreaReleaseList()) {
+        return false;
+    }
+    resetAreaRelease();
+    resetAreaReleaseByRankUp();
+    return true;
+}
+
+void cAreaReleaseManager::resetAreaRelease() {
+    mAreaReleaseInfo.deleteAll(true);
+}
+
+void cAreaReleaseManager::resetAreaReleaseByRankUp() {
+    mAreaReleaseInfoByRankUp.deleteAll(true);
 }
 
 bool cAreaReleaseManager::getAreaReleaseInfo() {
@@ -91,62 +131,6 @@ bool cAreaReleaseManager::getAreaReleaseInfo() {
         break;
     }
     return false;
-}
-
-void cAreaReleaseManager::resetAreaRelease() {
-    if (mAreaReleaseInfo.mLength != 0) {
-        u32 v0_0 = mAreaReleaseInfo.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mAreaReleaseInfo.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mAreaReleaseInfo.mpArray[i0_3];
-                v1_0 = mAreaReleaseInfo.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mAreaReleaseInfo.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAreaReleaseInfo.mpArray));
-    }
-    mAreaReleaseInfo.mpArray = nullptr;
-    mAreaReleaseInfo.mBufsiz = 0;
-    mAreaReleaseInfo.mLength = 0;
-}
-
-void cAreaReleaseManager::resetAreaReleaseByRankUp() {
-    if (mAreaReleaseInfoByRankUp.mLength != 0) {
-        u32 v0_0 = mAreaReleaseInfoByRankUp.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mAreaReleaseInfoByRankUp.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mAreaReleaseInfoByRankUp.mpArray[i0_3];
-                v1_0 = mAreaReleaseInfoByRankUp.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mAreaReleaseInfoByRankUp.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAreaReleaseInfoByRankUp.mpArray));
-    }
-    mAreaReleaseInfoByRankUp.mpArray = nullptr;
-    mAreaReleaseInfoByRankUp.mBufsiz = 0;
-    mAreaReleaseInfoByRankUp.mLength = 0;
 }
 
 void cAreaReleaseManager::resetReleaseInfoRequest() {
@@ -259,24 +243,12 @@ cAreaReleaseManager::~cAreaReleaseManager() {
 void cAreaReleaseManager::createProperty(MtPropertyList& s) {
 }
 
-inline cAreaReleaseManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAreaReleaseManager::MyDTI cAreaReleaseManager::DTI("cAreaReleaseManager", &::cQuestFunctionManagerBase::DTI, 120ul, 0u, 0u);
-
-MtObject* cAreaReleaseManager::MyDTI::newInstance() const {
-    return new (16u) cAreaReleaseManager;
+const MtDTI& cAreaReleaseManager::getDTI() const {
+    return cAreaReleaseManager::DTI;
 }
 
 const MtDTI& cAreaReleaseManager::cAreaReleaseInfo::getDTI() const {
     return cAreaReleaseManager::cAreaReleaseInfo::DTI;
-}
-
-inline cAreaReleaseManager::cAreaReleaseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAreaReleaseManager::cAreaReleaseInfo::MyDTI cAreaReleaseManager::cAreaReleaseInfo::DTI("cAreaReleaseManager::cAreaReleaseInfo", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cAreaReleaseManager::cAreaReleaseInfo::MyDTI::newInstance() const {
-    return new (16u) cAreaReleaseManager::cAreaReleaseInfo;
 }
 
 template MtTypedArray<cAreaReleaseManager::cAreaReleaseInfo>::~MtTypedArray();

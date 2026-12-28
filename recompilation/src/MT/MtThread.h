@@ -112,3 +112,7 @@ private:
 inline void* MtThread::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
+
+inline uintptr MtThread::getCurrentId() {
+    return reinterpret_cast<uintptr>(::scePthreadSelf());
+}

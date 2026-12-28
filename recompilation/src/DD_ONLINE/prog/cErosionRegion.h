@@ -114,6 +114,10 @@ inline void cErosionRegion::setChangeStateReq(cErosionRegion::CHANGE_STATE_REQ s
     mChangeStateReq = stateReq;
 }
 
+inline void cErosionRegion::setInitState(nErosionEnemy::EROSION_REGION_INIT_STATE state) {
+    mInitState = state;
+}
+
 inline void* cErosionRegion::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cErosionRegion::DTI)->memAlloc(sz, align, ::cErosionRegion::DTI.::MtDTI::getID());
 }

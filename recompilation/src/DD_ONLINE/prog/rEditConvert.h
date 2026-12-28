@@ -135,6 +135,14 @@ inline rEditConvert::Joint::~Joint() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline rEditConvert::Joint::Joint() : mWmat(MtMatrix::Identity) {
+}
+
+inline MtAllocator* rEditConvert::Joint::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rEditConvert::Joint::DTI);
+}
+
 inline void* rEditConvert::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rEditConvert::DTI)->memAlloc(sz, align, ::rEditConvert::DTI.::MtDTI::getID());
 }
@@ -149,14 +157,4 @@ inline void* rEditConvert::Joint::operator new(size_t sz, u32 align) {
 
 inline void rEditConvert::Joint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rEditConvert::Joint::DTI)->memFree(p_addr);
-}
-
-inline rEditConvert::Joint::Joint() {
-    this->mWmat.m[0].x = ::MtMatrix::Identity.m[0].x;
-    this->mWmat.m[0].y = ::MtMatrix::Identity.m[0].y;
-    this->mWmat.m[0].z = ::MtMatrix::Identity.m[0].z;
-    this->mWmat.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mWmat.m[1] = ::MtMatrix::Identity.m[1];
-    this->mWmat.m[2] = ::MtMatrix::Identity.m[2];
-    this->mWmat.m[3] = ::MtMatrix::Identity.m[3];
 }

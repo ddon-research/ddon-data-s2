@@ -49,587 +49,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpOmFell::getDTI() const {
-    return cpOmFell::DTI;
-}
-
-void* cpOmFell::operator new(size_t sz, u32 align) {
-    return cpOmFell::getAllocator()->memAlloc(sz, align, cpOmFell::DTI.getID());
-}
-
-cpOmFell::cpOmFell() {
-    mbFellOK = false;
-}
-
-cpOmFell::~cpOmFell() {
-}
-
-void cpOmFell::setup() {
-    uOmModel* puom = mpModel;
-    if (puom == nullptr) {
-        return;
-    }
-    if (puom->mOmComp.mpOmControl == nullptr) {
-        return;
-    }
-    if (getGatherStatus() != 255) {
-        return;
-    }
-    mRno = 10;
-    puom->mOmComp.eraseObjCollision(puom);
-    mpModel->mPartsDisp[0] = mpModel->mPartsDisp[0] & 0xFFFFF7FFu;
-    setGatherEmpty();
-}
-
-void cpOmFell::move() {
-    uOmModel* puom = mpModel;
-    if (puom != nullptr) {
-        uDDOModel* t0 = mpTouchUnit;
-        cOmControl* pctrl = puom->getOmCtrl();
-        u32 t2 = mRno;
-        switch (t2) {
-            case 0:
-            {
-                bool t12 = mIsRquestItemList;
-                if (t12) {
-                    mIsRquestItemList = false;
-                    mRno = 12;
-                }
-                break;
-            }
-            case 1:
-            {
-                const MtDTI* t13 = MtDTI::from("uGUIPick01", MtDTI::mDTI);
-                sGUI* t15 = sGUI::getInstance();
-                uGUIBase* t16 = static_cast<sGUIExt*>(t15)->newSingletonMenu(t13);
-                mpGUISingleton = t16;
-                if ((mpGUIPick = static_cast<uGUIPick01*>(t16)) == nullptr) {
-                    mRno = 2;
-                } else {
-                    static_cast<uGUIPick01*>(t16)->setProc(uGUIPick01::PR_ITEM, false);
-                    uGUIPick01* t19 = mpGUIPick;
-                    cOmControl* t20 = puom->getOmCtrl();
-                    t19->setOM(t20, 0u);
-                    mRno = 2;
-                }
-                break;
-            }
-            case 2:
-            {
-                uGUIPick01* t23 = mpGUIPick;
-                if (t23 != nullptr) {
-                    uGUIBase::GUI_RESULT t24 = t23->mResult;
-                    if (t24 == uGUIBase::RESULT_EXIT) {
-                        if (t23->isUseItem()) {
-                            mRno = 4;
-                            pctrl->mbItemUsed = true;
-                        } else {
-                            mRno = 11;
-                        }
-                    }
-                } else {
-                    mRno = 11;
-                }
-                break;
-            }
-            case 3:
-            {
-                bool t26 = pctrl->mbCalledItemBreak;
-                if (t26) {
-                    bool t27 = pctrl->isGatherUseItemBreak();
-                    if (t27) {
-                        uDDOModel* t28 = mpTouchUnit;
-                        if (t28 == nullptr) {
-                            mRno = 5;
-                        } else {
-                            mbLoopAct = false;
-                            cpActionManager* t29 = t28->getActMgrPtr();
-                            u32 t30 = t29->getActionNo();
-                            if ((t30 - 196u) > 30u) {
-                                if (t30 > 10u) {
-                                    if (t30 == 74) {
-                                        cpActionRequest* t32 = t28->getActionRequestPtr();
-                                        t32->mTouchAction = 205;
-                                        t32->mTouchActionReq = 205;
-                                    }
-                                } else {
-                                    cpActionRequest* t32 = t28->getActionRequestPtr();
-                                    t32->mTouchAction = 205;
-                                    t32->mTouchActionReq = 205;
-                                }
-                            } else {
-                                cpActionRequest* t32 = t28->getActionRequestPtr();
-                                t32->mTouchAction = 205;
-                                t32->mTouchActionReq = 205;
-                            }
-                            mRno = 5;
-                        }
-                    } else {
-                        uDDOModel* t28 = mpTouchUnit;
-                        if (t28 == nullptr) {
-                            mRno = 5;
-                        } else {
-                            mbLoopAct = false;
-                            cpActionManager* t29 = t28->getActMgrPtr();
-                            u32 t30 = t29->getActionNo();
-                            if ((t30 - 196u) > 30u) {
-                                if (t30 > 10u) {
-                                    if (t30 == 74) {
-                                        cpActionRequest* t32 = t28->getActionRequestPtr();
-                                        t32->mTouchAction = 204;
-                                        t32->mTouchActionReq = 204;
-                                    }
-                                } else {
-                                    cpActionRequest* t32 = t28->getActionRequestPtr();
-                                    t32->mTouchAction = 204;
-                                    t32->mTouchActionReq = 204;
-                                }
-                            } else {
-                                cpActionRequest* t32 = t28->getActionRequestPtr();
-                                t32->mTouchAction = 204;
-                                t32->mTouchActionReq = 204;
-                            }
-                            mRno = 5;
-                        }
-                    }
-                }
-                break;
-            }
-            case 4:
-            {
-                mGatherItem.move();
-                if (!mGatherItem.isError()) {
-                    if (mGatherItem.isItemGetListComplete()) {
-                        uOmModel* t36 = mpModel;
-                        if (t36 != nullptr) {
-                            setGatherStatus(2u);
-                            if (mGatherItem.getItemGetInfoNum() != 0) {
-                                bool t39 = mbFellOK;
-                                if (t39) {
-                                    mRno = 6;
-                                } else {
-                                    mRno = 3;
-                                }
-                            } else {
-                                setGatherStatus(255u);
-                                mRno = 11;
-                            }
-                        }
-                    }
-                } else {
-                    mRno = 11;
-                }
-                break;
-            }
-            case 5:
-            {
-                uDDOModel* t40 = mpTouchUnit;
-                if (t40 != nullptr) {
-                    u16 t41 = t40->mMotion[0].mMotionNo;
-                    if (t41 != 1025) {
-                        unsigned char t42 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t40) + 4934);
-                        if ((t40->mMotion[0].mSequence[1] & 0x10000u) == 0) {
-                            if (t40->mMotion[0].isMotionEnd()) {
-                                mRno = 6;
-                                mbFellOK = true;
-                            }
-                        } else {
-                            mRno = 6;
-                            mbFellOK = true;
-                        }
-                    }
-                } else {
-                    mRno = 6;
-                    mbFellOK = true;
-                }
-                break;
-            }
-            case 6:
-            {
-                uOmModel* t44 = mpModel;
-                uDDOModel* pu = mpTouchUnit;
-                t44->requestReleaseTouch(pu, nDDOModel::TOUCH_RELEASE_NONE);
-                mpTouchUnit = pu;
-                const MtDTI* t46 = MtDTI::from("uGUIPick01", MtDTI::mDTI);
-                sGUI* t48 = sGUI::getInstance();
-                uGUIBase* t49 = static_cast<sGUIExt*>(t48)->newSingletonMenu(t46);
-                mpGUISingleton = t49;
-                if ((mpGUIPick = static_cast<uGUIPick01*>(t49)) == nullptr) {
-                    mRno = 7;
-                } else {
-                    static_cast<uGUIPick01*>(t49)->setProc(uGUIPick01::PR_PICK, false);
-                    uGUIPick01* t52 = mpGUIPick;
-                    cOmControl* t53 = puom->getOmCtrl();
-                    t52->setOM(t53, 0u);
-                    mRno = 7;
-                }
-                break;
-            }
-            case 7:
-            {
-                if (t0 == nullptr) {
-                    uGUIPick01* t61 = mpGUIPick;
-                    if (t61 != nullptr) {
-                        uGUIBase::GUI_RESULT t62 = t61->mResult;
-                        if (t62 == uGUIBase::RESULT_EXIT) {
-                            bool t63 = t61->isGetAllItem();
-                            if (t63) {
-                                setGatherStatus(255u);
-                                mRno = 8;
-                            } else {
-                                bool t72 = t61->isGetItem();
-                                if (t72) {
-                                    mRno = 8;
-                                } else {
-                                    mRno = 9;
-                                }
-                            }
-                        }
-                    } else {
-                        mRno = 11;
-                    }
-                } else {
-                    float t58 = 400.0f;
-                    float t59 = -1.0f;
-                    if (!nDDOMath::isInSide(puom->getWorldPos(), t0->getWorldPos(), t58, t59)) {
-                        mRno = 9;
-                    } else {
-                        uGUIPick01* t61 = mpGUIPick;
-                        if (t61 != nullptr) {
-                            uGUIBase::GUI_RESULT t62 = t61->mResult;
-                            if (t62 == uGUIBase::RESULT_EXIT) {
-                                bool t63 = t61->isGetAllItem();
-                                if (!t63) {
-                                    bool t72 = t61->isGetItem();
-                                    if (!t72) {
-                                        mRno = 9;
-                                    } else {
-                                        mRno = 8;
-                                    }
-                                } else {
-                                    setGatherStatus(255u);
-                                    mRno = 8;
-                                }
-                            }
-                        } else {
-                            mRno = 11;
-                        }
-                    }
-                }
-                break;
-            }
-            case 8:
-            {
-                mRno = 11;
-                break;
-            }
-            case 9:
-            {
-                mRno = 11;
-                break;
-            }
-            case 10:
-            {
-                uGUIBase* t3 = mpGUISingleton;
-                if (t3 == nullptr) {
-                    mpGUISingleton = nullptr;
-                    uOmModel* t7 = mpModel;
-                    uDDOModel* t8 = mpTouchUnit;
-                    t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
-                    if (getGatherStatus() == 255) {
-                        finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
-                        mRno = 0;
-                    } else {
-                        cancelTouch();
-                        mRno = 0;
-                    }
-                } else {
-                    sGUI* t4 = sGUI::getInstance();
-                    uGUIBase* t5 = static_cast<sGUIExt*>(t4)->mpSingletonMenu;
-                    if (t3 != t5) {
-                        mpGUISingleton = nullptr;
-                        uOmModel* t7 = mpModel;
-                        uDDOModel* t8 = mpTouchUnit;
-                        t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
-                        if (getGatherStatus() == 255) {
-                            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
-                            mRno = 0;
-                        } else {
-                            cancelTouch();
-                            mRno = 0;
-                        }
-                    } else {
-                        static_cast<sGUIExt*>(t4)->killSingletonMenu();
-                        mpGUISingleton = nullptr;
-                        uOmModel* t7 = mpModel;
-                        uDDOModel* t8 = mpTouchUnit;
-                        t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
-                        if (getGatherStatus() == 255) {
-                            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
-                            mRno = 0;
-                        } else {
-                            cancelTouch();
-                            mRno = 0;
-                        }
-                    }
-                }
-                break;
-            }
-            case 11:
-            {
-                uGUIBase* t3 = mpGUISingleton;
-                if (t3 == nullptr) {
-                    mpGUISingleton = nullptr;
-                    uOmModel* t7 = mpModel;
-                    uDDOModel* t8 = mpTouchUnit;
-                    t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
-                    if (getGatherStatus() == 255) {
-                        finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
-                        mRno = 0;
-                    } else {
-                        cancelTouch();
-                        mRno = 0;
-                    }
-                } else {
-                    sGUI* t4 = sGUI::getInstance();
-                    uGUIBase* t5 = static_cast<sGUIExt*>(t4)->mpSingletonMenu;
-                    if (t3 != t5) {
-                        mpGUISingleton = nullptr;
-                        uOmModel* t7 = mpModel;
-                        uDDOModel* t8 = mpTouchUnit;
-                        t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
-                        if (getGatherStatus() == 255) {
-                            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
-                            mRno = 0;
-                        } else {
-                            cancelTouch();
-                            mRno = 0;
-                        }
-                    } else {
-                        static_cast<sGUIExt*>(t4)->killSingletonMenu();
-                        mpGUISingleton = nullptr;
-                        uOmModel* t7 = mpModel;
-                        uDDOModel* t8 = mpTouchUnit;
-                        t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
-                        if (getGatherStatus() == 255) {
-                            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
-                            mRno = 0;
-                        } else {
-                            cancelTouch();
-                            mRno = 0;
-                        }
-                    }
-                }
-                break;
-            }
-            case 12:
-            {
-                mGatherItem.reqGatherAgain();
-                mRno = 13;
-                mGatherItem.move();
-                if (!mGatherItem.isError()) {
-                    if (mGatherItem.isItemGetListComplete()) {
-                        if (mGatherItem.getItemGetInfoNum() != 0) {
-                            mRno = 11;
-                        } else {
-                            setGatherStatus(255u);
-                            mRno = 11;
-                        }
-                    }
-                } else {
-                    mRno = 11;
-                }
-                break;
-            }
-            case 13:
-            {
-                mGatherItem.move();
-                if (!mGatherItem.isError()) {
-                    if (mGatherItem.isItemGetListComplete()) {
-                        if (mGatherItem.getItemGetInfoNum() != 0) {
-                            mRno = 11;
-                        } else {
-                            setGatherStatus(255u);
-                            mRno = 11;
-                        }
-                    }
-                } else {
-                    mRno = 11;
-                }
-                break;
-            }
-            default:
-            {
-                break;
-            }
-        }
-    }
-}
-
-void cpOmFell::setTouch(uDDOModel* pUnit) {
-    // Approximate from the ELF
-    mDetailBehavior = 3;
-    uDDOModel* t0 = mpTouchUnit;
-    if (t0 != nullptr) {
-        return;
-    }
-    if (pUnit == t0) {
-        return;
-    }
-    mpTouchUnit = pUnit;
-    uOmModel* t1 = mpModel;
-    if (t1 != nullptr) {
-        if (getGatherStatus() == 255) {
-            mRno = 10;
-        } else {
-            uOmModel* t3 = mpModel;
-            if (t3->getGroupParam() != nullptr) {
-                uOmModel* t5 = mpModel;
-                const cGroupParam* t6 = t5->getGroupParam();
-                u32 t8 = t6->getLayer();
-                uOmModel* t9 = mpModel;
-                nLayout::stLayoutID frame64(t9->getLayoutId());
-                u32 t11 = frame64.mLayoutID;
-                uOmModel* t12 = mpModel;
-                s32 t13 = t12->getSetNo();
-                mGatherItem.reqGather(t11 >> 10, t8, static_cast<u32>(t13), 0u);
-                if (getGatherStatus() == 2) {
-                    mbFellOK = true;
-                    mRno = 4;
-                } else {
-                    mRno = 1;
-                }
-            } else {
-                uOmModel* t9 = mpModel;
-                nLayout::stLayoutID frame64(t9->getLayoutId());
-                u32 t11 = frame64.mLayoutID;
-                uOmModel* t12 = mpModel;
-                s32 t13 = t12->getSetNo();
-                mGatherItem.reqGather(t11 >> 10, 0u, static_cast<u32>(t13), 0u);
-                if (getGatherStatus() == 2) {
-                    mbFellOK = true;
-                    mRno = 4;
-                } else {
-                    mRno = 1;
-                }
-            }
-        }
-    } else {
-        mRno = 10;
-    }
-}
-
-void cpOmFell::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
-    reqGatherEnd();
-    if (mpModel != nullptr) {
-        if (mpModel->mOmComp.mpOmControl != nullptr) {
-            if (getGatherStatus() == 255) {
-                mpModel->mPartsDisp[0] = mpModel->mPartsDisp[0] & 0xFFFFF7FFu;
-                mpModel->mOmComp.eraseObjCollision(mpModel);
-                setGatherEmpty();
-            }
-        }
-    }
-    if (mpGUISingleton != nullptr) {
-        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
-            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
-        }
-    }
-    mpGUISingleton = nullptr;
-    mpTouchUnit = nullptr;
-}
-
-void cpOmFell::cancelTouch() {
-    if (mpGUISingleton != nullptr) {
-        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
-            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
-        }
-    }
-    mpGUISingleton = nullptr;
-    mpTouchUnit = nullptr;
-}
-
-MtObject* cpOmFell::MyDTI::newInstance() const {
-    return new (16u) cpOmFell;
-}
-
-cpOmMine::~cpOmMine() {
-}
-
-cpOmOnDesk::~cpOmOnDesk() {
-}
-
-cpOmTreasureBox::~cpOmTreasureBox() {
-    // Approximate from the ELF
-    if (mbLoopAct) {
-        uDDOModel* t0 = mpTouchUnit;
-        if (t0 != nullptr) {
-            if (mpModel != nullptr) {
-                if ((mpModel->mWmat.m[3].y - t0->mWmat.m[3].y) > 50.0f) {
-                    if (mpuBaseModel != nullptr) {
-                        mpuBaseModel->kill();
-                        mpuBaseModel = nullptr;
-                    }
-                } else {
-                    mbLoopAct = false;
-                    u32 t1 = t0->getActMgrPtr()->getActionNo();
-                    if ((t1 - 196u) > 30u) {
-                        if (t1 > 10u) {
-                            if (t1 == 74) {
-                                t0->getActionRequestPtr()->mTouchAction = 212;
-                                t0->getActionRequestPtr()->mTouchActionReq = 212;
-                            }
-                        } else {
-                            t0->getActionRequestPtr()->mTouchAction = 212;
-                            t0->getActionRequestPtr()->mTouchActionReq = 212;
-                        }
-                    } else {
-                        t0->getActionRequestPtr()->mTouchAction = 212;
-                        t0->getActionRequestPtr()->mTouchActionReq = 212;
-                    }
-                    if (mpuBaseModel != nullptr) {
-                        mpuBaseModel->kill();
-                        mpuBaseModel = nullptr;
-                    }
-                }
-            } else {
-                mbLoopAct = false;
-                u32 t1 = t0->getActMgrPtr()->getActionNo();
-                if ((t1 - 196u) > 30u) {
-                    if (t1 > 10u) {
-                        if (t1 == 74) {
-                            t0->getActionRequestPtr()->mTouchAction = 212;
-                            t0->getActionRequestPtr()->mTouchActionReq = 212;
-                        }
-                    } else {
-                        t0->getActionRequestPtr()->mTouchAction = 212;
-                        t0->getActionRequestPtr()->mTouchActionReq = 212;
-                    }
-                } else {
-                    t0->getActionRequestPtr()->mTouchAction = 212;
-                    t0->getActionRequestPtr()->mTouchActionReq = 212;
-                }
-                if (mpuBaseModel != nullptr) {
-                    mpuBaseModel->kill();
-                    mpuBaseModel = nullptr;
-                }
-            }
-        } else {
-            if (mpuBaseModel != nullptr) {
-                mpuBaseModel->kill();
-                mpuBaseModel = nullptr;
-            }
-        }
-    } else {
-        if (mpuBaseModel != nullptr) {
-            mpuBaseModel->kill();
-            mpuBaseModel = nullptr;
-        }
-    }
-}
-
-const MtDTI& cpOmMine::getDTI() const {
-    return cpOmMine::DTI;
+MtObject* cpOmMine::MyDTI::newInstance() const {
+    return new (16u) cpOmMine;
 }
 
 void* cpOmMine::operator new(size_t sz, u32 align) {
@@ -638,6 +59,9 @@ void* cpOmMine::operator new(size_t sz, u32 align) {
 
 cpOmMine::cpOmMine() {
     mbFellOK = false;
+}
+
+cpOmMine::~cpOmMine() {
 }
 
 void cpOmMine::setup() {
@@ -1113,46 +537,478 @@ void cpOmMine::cancelTouch() {
     mpTouchUnit = nullptr;
 }
 
-MtObject* cpOmMine::MyDTI::newInstance() const {
-    return new (16u) cpOmMine;
+MtObject* cpOmFell::MyDTI::newInstance() const {
+    return new (16u) cpOmFell;
 }
 
-const MtDTI& cpOmOnDesk::getDTI() const {
-    return cpOmOnDesk::DTI;
+void* cpOmFell::operator new(size_t sz, u32 align) {
+    return cpOmFell::getAllocator()->memAlloc(sz, align, cpOmFell::DTI.getID());
 }
 
-void* cpOmOnDesk::operator new(size_t sz, u32 align) {
-    return cpOmOnDesk::getAllocator()->memAlloc(sz, align, cpOmOnDesk::DTI.getID());
+cpOmFell::cpOmFell() {
+    mbFellOK = false;
 }
 
-cpOmOnDesk::cpOmOnDesk() {
+cpOmFell::~cpOmFell() {
 }
 
-void cpOmOnDesk::setTouch(uDDOModel* pUnit) {
-    if (pUnit == nullptr) {
+void cpOmFell::setup() {
+    uOmModel* puom = mpModel;
+    if (puom == nullptr) {
         return;
     }
-    if (!pUnit->mIsPlayer) {
+    if (puom->mOmComp.mpOmControl == nullptr) {
         return;
     }
-    mDetailBehavior = 4;
-    this->cpOmGather::setTouch(pUnit);
+    if (getGatherStatus() != 255) {
+        return;
+    }
+    mRno = 10;
+    puom->mOmComp.eraseObjCollision(puom);
+    mpModel->mPartsDisp[0] = mpModel->mPartsDisp[0] & 0xFFFFF7FFu;
+    setGatherEmpty();
 }
 
-void cpOmOnDesk::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
-    this->cpOmGather::finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+void cpOmFell::move() {
+    uOmModel* puom = mpModel;
+    if (puom != nullptr) {
+        uDDOModel* t0 = mpTouchUnit;
+        cOmControl* pctrl = puom->getOmCtrl();
+        u32 t2 = mRno;
+        switch (t2) {
+            case 0:
+            {
+                bool t12 = mIsRquestItemList;
+                if (t12) {
+                    mIsRquestItemList = false;
+                    mRno = 12;
+                }
+                break;
+            }
+            case 1:
+            {
+                const MtDTI* t13 = MtDTI::from("uGUIPick01", MtDTI::mDTI);
+                sGUI* t15 = sGUI::getInstance();
+                uGUIBase* t16 = static_cast<sGUIExt*>(t15)->newSingletonMenu(t13);
+                mpGUISingleton = t16;
+                if ((mpGUIPick = static_cast<uGUIPick01*>(t16)) == nullptr) {
+                    mRno = 2;
+                } else {
+                    static_cast<uGUIPick01*>(t16)->setProc(uGUIPick01::PR_ITEM, false);
+                    uGUIPick01* t19 = mpGUIPick;
+                    cOmControl* t20 = puom->getOmCtrl();
+                    t19->setOM(t20, 0u);
+                    mRno = 2;
+                }
+                break;
+            }
+            case 2:
+            {
+                uGUIPick01* t23 = mpGUIPick;
+                if (t23 != nullptr) {
+                    uGUIBase::GUI_RESULT t24 = t23->mResult;
+                    if (t24 == uGUIBase::RESULT_EXIT) {
+                        if (t23->isUseItem()) {
+                            mRno = 4;
+                            pctrl->mbItemUsed = true;
+                        } else {
+                            mRno = 11;
+                        }
+                    }
+                } else {
+                    mRno = 11;
+                }
+                break;
+            }
+            case 3:
+            {
+                bool t26 = pctrl->mbCalledItemBreak;
+                if (t26) {
+                    bool t27 = pctrl->isGatherUseItemBreak();
+                    if (t27) {
+                        uDDOModel* t28 = mpTouchUnit;
+                        if (t28 == nullptr) {
+                            mRno = 5;
+                        } else {
+                            mbLoopAct = false;
+                            cpActionManager* t29 = t28->getActMgrPtr();
+                            u32 t30 = t29->getActionNo();
+                            if ((t30 - 196u) > 30u) {
+                                if (t30 > 10u) {
+                                    if (t30 == 74) {
+                                        cpActionRequest* t32 = t28->getActionRequestPtr();
+                                        t32->mTouchAction = 205;
+                                        t32->mTouchActionReq = 205;
+                                    }
+                                } else {
+                                    cpActionRequest* t32 = t28->getActionRequestPtr();
+                                    t32->mTouchAction = 205;
+                                    t32->mTouchActionReq = 205;
+                                }
+                            } else {
+                                cpActionRequest* t32 = t28->getActionRequestPtr();
+                                t32->mTouchAction = 205;
+                                t32->mTouchActionReq = 205;
+                            }
+                            mRno = 5;
+                        }
+                    } else {
+                        uDDOModel* t28 = mpTouchUnit;
+                        if (t28 == nullptr) {
+                            mRno = 5;
+                        } else {
+                            mbLoopAct = false;
+                            cpActionManager* t29 = t28->getActMgrPtr();
+                            u32 t30 = t29->getActionNo();
+                            if ((t30 - 196u) > 30u) {
+                                if (t30 > 10u) {
+                                    if (t30 == 74) {
+                                        cpActionRequest* t32 = t28->getActionRequestPtr();
+                                        t32->mTouchAction = 204;
+                                        t32->mTouchActionReq = 204;
+                                    }
+                                } else {
+                                    cpActionRequest* t32 = t28->getActionRequestPtr();
+                                    t32->mTouchAction = 204;
+                                    t32->mTouchActionReq = 204;
+                                }
+                            } else {
+                                cpActionRequest* t32 = t28->getActionRequestPtr();
+                                t32->mTouchAction = 204;
+                                t32->mTouchActionReq = 204;
+                            }
+                            mRno = 5;
+                        }
+                    }
+                }
+                break;
+            }
+            case 4:
+            {
+                mGatherItem.move();
+                if (!mGatherItem.isError()) {
+                    if (mGatherItem.isItemGetListComplete()) {
+                        uOmModel* t36 = mpModel;
+                        if (t36 != nullptr) {
+                            setGatherStatus(2u);
+                            if (mGatherItem.getItemGetInfoNum() != 0) {
+                                bool t39 = mbFellOK;
+                                if (t39) {
+                                    mRno = 6;
+                                } else {
+                                    mRno = 3;
+                                }
+                            } else {
+                                setGatherStatus(255u);
+                                mRno = 11;
+                            }
+                        }
+                    }
+                } else {
+                    mRno = 11;
+                }
+                break;
+            }
+            case 5:
+            {
+                uDDOModel* t40 = mpTouchUnit;
+                if (t40 != nullptr) {
+                    u16 t41 = t40->mMotion[0].mMotionNo;
+                    if (t41 != 1025) {
+                        unsigned char t42 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t40) + 4934);
+                        if ((t40->mMotion[0].mSequence[1] & 0x10000u) == 0) {
+                            if (t40->mMotion[0].isMotionEnd()) {
+                                mRno = 6;
+                                mbFellOK = true;
+                            }
+                        } else {
+                            mRno = 6;
+                            mbFellOK = true;
+                        }
+                    }
+                } else {
+                    mRno = 6;
+                    mbFellOK = true;
+                }
+                break;
+            }
+            case 6:
+            {
+                uOmModel* t44 = mpModel;
+                uDDOModel* pu = mpTouchUnit;
+                t44->requestReleaseTouch(pu, nDDOModel::TOUCH_RELEASE_NONE);
+                mpTouchUnit = pu;
+                const MtDTI* t46 = MtDTI::from("uGUIPick01", MtDTI::mDTI);
+                sGUI* t48 = sGUI::getInstance();
+                uGUIBase* t49 = static_cast<sGUIExt*>(t48)->newSingletonMenu(t46);
+                mpGUISingleton = t49;
+                if ((mpGUIPick = static_cast<uGUIPick01*>(t49)) == nullptr) {
+                    mRno = 7;
+                } else {
+                    static_cast<uGUIPick01*>(t49)->setProc(uGUIPick01::PR_PICK, false);
+                    uGUIPick01* t52 = mpGUIPick;
+                    cOmControl* t53 = puom->getOmCtrl();
+                    t52->setOM(t53, 0u);
+                    mRno = 7;
+                }
+                break;
+            }
+            case 7:
+            {
+                if (t0 == nullptr) {
+                    uGUIPick01* t61 = mpGUIPick;
+                    if (t61 != nullptr) {
+                        uGUIBase::GUI_RESULT t62 = t61->mResult;
+                        if (t62 == uGUIBase::RESULT_EXIT) {
+                            bool t63 = t61->isGetAllItem();
+                            if (t63) {
+                                setGatherStatus(255u);
+                                mRno = 8;
+                            } else {
+                                bool t72 = t61->isGetItem();
+                                if (t72) {
+                                    mRno = 8;
+                                } else {
+                                    mRno = 9;
+                                }
+                            }
+                        }
+                    } else {
+                        mRno = 11;
+                    }
+                } else {
+                    float t58 = 400.0f;
+                    float t59 = -1.0f;
+                    if (!nDDOMath::isInSide(puom->getWorldPos(), t0->getWorldPos(), t58, t59)) {
+                        mRno = 9;
+                    } else {
+                        uGUIPick01* t61 = mpGUIPick;
+                        if (t61 != nullptr) {
+                            uGUIBase::GUI_RESULT t62 = t61->mResult;
+                            if (t62 == uGUIBase::RESULT_EXIT) {
+                                bool t63 = t61->isGetAllItem();
+                                if (!t63) {
+                                    bool t72 = t61->isGetItem();
+                                    if (!t72) {
+                                        mRno = 9;
+                                    } else {
+                                        mRno = 8;
+                                    }
+                                } else {
+                                    setGatherStatus(255u);
+                                    mRno = 8;
+                                }
+                            }
+                        } else {
+                            mRno = 11;
+                        }
+                    }
+                }
+                break;
+            }
+            case 8:
+            {
+                mRno = 11;
+                break;
+            }
+            case 9:
+            {
+                mRno = 11;
+                break;
+            }
+            case 10:
+            {
+                uGUIBase* t3 = mpGUISingleton;
+                if (t3 == nullptr) {
+                    mpGUISingleton = nullptr;
+                    uOmModel* t7 = mpModel;
+                    uDDOModel* t8 = mpTouchUnit;
+                    t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
+                    if (getGatherStatus() == 255) {
+                        finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+                        mRno = 0;
+                    } else {
+                        cancelTouch();
+                        mRno = 0;
+                    }
+                } else {
+                    sGUI* t4 = sGUI::getInstance();
+                    uGUIBase* t5 = static_cast<sGUIExt*>(t4)->mpSingletonMenu;
+                    if (t3 != t5) {
+                        mpGUISingleton = nullptr;
+                        uOmModel* t7 = mpModel;
+                        uDDOModel* t8 = mpTouchUnit;
+                        t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
+                        if (getGatherStatus() == 255) {
+                            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+                            mRno = 0;
+                        } else {
+                            cancelTouch();
+                            mRno = 0;
+                        }
+                    } else {
+                        static_cast<sGUIExt*>(t4)->killSingletonMenu();
+                        mpGUISingleton = nullptr;
+                        uOmModel* t7 = mpModel;
+                        uDDOModel* t8 = mpTouchUnit;
+                        t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
+                        if (getGatherStatus() == 255) {
+                            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+                            mRno = 0;
+                        } else {
+                            cancelTouch();
+                            mRno = 0;
+                        }
+                    }
+                }
+                break;
+            }
+            case 11:
+            {
+                uGUIBase* t3 = mpGUISingleton;
+                if (t3 == nullptr) {
+                    mpGUISingleton = nullptr;
+                    uOmModel* t7 = mpModel;
+                    uDDOModel* t8 = mpTouchUnit;
+                    t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
+                    if (getGatherStatus() == 255) {
+                        finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+                        mRno = 0;
+                    } else {
+                        cancelTouch();
+                        mRno = 0;
+                    }
+                } else {
+                    sGUI* t4 = sGUI::getInstance();
+                    uGUIBase* t5 = static_cast<sGUIExt*>(t4)->mpSingletonMenu;
+                    if (t3 != t5) {
+                        mpGUISingleton = nullptr;
+                        uOmModel* t7 = mpModel;
+                        uDDOModel* t8 = mpTouchUnit;
+                        t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
+                        if (getGatherStatus() == 255) {
+                            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+                            mRno = 0;
+                        } else {
+                            cancelTouch();
+                            mRno = 0;
+                        }
+                    } else {
+                        static_cast<sGUIExt*>(t4)->killSingletonMenu();
+                        mpGUISingleton = nullptr;
+                        uOmModel* t7 = mpModel;
+                        uDDOModel* t8 = mpTouchUnit;
+                        t7->requestReleaseTouch(t8, nDDOModel::TOUCH_RELEASE_NONE);
+                        if (getGatherStatus() == 255) {
+                            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+                            mRno = 0;
+                        } else {
+                            cancelTouch();
+                            mRno = 0;
+                        }
+                    }
+                }
+                break;
+            }
+            case 12:
+            {
+                mGatherItem.reqGatherAgain();
+                mRno = 13;
+                mGatherItem.move();
+                if (!mGatherItem.isError()) {
+                    if (mGatherItem.isItemGetListComplete()) {
+                        if (mGatherItem.getItemGetInfoNum() != 0) {
+                            mRno = 11;
+                        } else {
+                            setGatherStatus(255u);
+                            mRno = 11;
+                        }
+                    }
+                } else {
+                    mRno = 11;
+                }
+                break;
+            }
+            case 13:
+            {
+                mGatherItem.move();
+                if (!mGatherItem.isError()) {
+                    if (mGatherItem.isItemGetListComplete()) {
+                        if (mGatherItem.getItemGetInfoNum() != 0) {
+                            mRno = 11;
+                        } else {
+                            setGatherStatus(255u);
+                            mRno = 11;
+                        }
+                    }
+                } else {
+                    mRno = 11;
+                }
+                break;
+            }
+            default:
+            {
+                break;
+            }
+        }
+    }
 }
 
-void cpOmOnDesk::cancelTouch() {
-    this->cpOmGather::cancelTouch();
+void cpOmFell::setTouch(uDDOModel* pUnit) {
+    mDetailBehavior = 3;
+    if (mpTouchUnit != nullptr || mpTouchUnit == pUnit) {
+        return;
+    }
+    mpTouchUnit = pUnit;
+    if (mpModel != nullptr && getGatherStatus() != 255) {
+        u32 layerNo = 0;
+        if (mpModel->getGroupParam() != nullptr) {
+            layerNo = mpModel->getGroupParam()->getLayer();
+        }
+        mGatherItem.reqGather(mpModel->getLayoutId().mGroup, layerNo, mpModel->getSetNo(), cGatherItemList::GATHER_SET);
+        if (getGatherStatus() == 2) {
+            mbFellOK = true;
+            mRno = RNO_LIST_WAIT;
+        } else {
+            mRno = RNO_FELL;
+        }
+    } else {
+        mRno = RNO_NO_ITEM;
+    }
 }
 
-MtObject* cpOmOnDesk::MyDTI::newInstance() const {
-    return new (16u) cpOmOnDesk;
+void cpOmFell::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    reqGatherEnd();
+    if (mpModel != nullptr) {
+        if (mpModel->mOmComp.mpOmControl != nullptr) {
+            if (getGatherStatus() == 255) {
+                mpModel->mPartsDisp[0] = mpModel->mPartsDisp[0] & 0xFFFFF7FFu;
+                mpModel->mOmComp.eraseObjCollision(mpModel);
+                setGatherEmpty();
+            }
+        }
+    }
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mpTouchUnit = nullptr;
 }
 
-const MtDTI& cpOmTreasureBox::getDTI() const {
-    return cpOmTreasureBox::DTI;
+void cpOmFell::cancelTouch() {
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mpTouchUnit = nullptr;
+}
+
+MtObject* cpOmTreasureBox::MyDTI::newInstance() const {
+    return new (16u) cpOmTreasureBox;
 }
 
 void* cpOmTreasureBox::operator new(size_t sz, u32 align) {
@@ -1166,6 +1022,75 @@ cpOmTreasureBox::cpOmTreasureBox() {
     mpuBaseModel = nullptr;
     mNyoroTimer = 0.0f;
     mbMotOpen = false;
+}
+
+cpOmTreasureBox::~cpOmTreasureBox() {
+    // Approximate from the ELF
+    if (mbLoopAct) {
+        uDDOModel* t0 = mpTouchUnit;
+        if (t0 != nullptr) {
+            if (mpModel != nullptr) {
+                if ((mpModel->mWmat.m[3].y - t0->mWmat.m[3].y) > 50.0f) {
+                    if (mpuBaseModel != nullptr) {
+                        mpuBaseModel->kill();
+                        mpuBaseModel = nullptr;
+                    }
+                } else {
+                    mbLoopAct = false;
+                    u32 t1 = t0->getActMgrPtr()->getActionNo();
+                    if ((t1 - 196u) > 30u) {
+                        if (t1 > 10u) {
+                            if (t1 == 74) {
+                                t0->getActionRequestPtr()->mTouchAction = 212;
+                                t0->getActionRequestPtr()->mTouchActionReq = 212;
+                            }
+                        } else {
+                            t0->getActionRequestPtr()->mTouchAction = 212;
+                            t0->getActionRequestPtr()->mTouchActionReq = 212;
+                        }
+                    } else {
+                        t0->getActionRequestPtr()->mTouchAction = 212;
+                        t0->getActionRequestPtr()->mTouchActionReq = 212;
+                    }
+                    if (mpuBaseModel != nullptr) {
+                        mpuBaseModel->kill();
+                        mpuBaseModel = nullptr;
+                    }
+                }
+            } else {
+                mbLoopAct = false;
+                u32 t1 = t0->getActMgrPtr()->getActionNo();
+                if ((t1 - 196u) > 30u) {
+                    if (t1 > 10u) {
+                        if (t1 == 74) {
+                            t0->getActionRequestPtr()->mTouchAction = 212;
+                            t0->getActionRequestPtr()->mTouchActionReq = 212;
+                        }
+                    } else {
+                        t0->getActionRequestPtr()->mTouchAction = 212;
+                        t0->getActionRequestPtr()->mTouchActionReq = 212;
+                    }
+                } else {
+                    t0->getActionRequestPtr()->mTouchAction = 212;
+                    t0->getActionRequestPtr()->mTouchActionReq = 212;
+                }
+                if (mpuBaseModel != nullptr) {
+                    mpuBaseModel->kill();
+                    mpuBaseModel = nullptr;
+                }
+            }
+        } else {
+            if (mpuBaseModel != nullptr) {
+                mpuBaseModel->kill();
+                mpuBaseModel = nullptr;
+            }
+        }
+    } else {
+        if (mpuBaseModel != nullptr) {
+            mpuBaseModel->kill();
+            mpuBaseModel = nullptr;
+        }
+    }
 }
 
 void cpOmTreasureBox::kill() {
@@ -1384,8 +1309,53 @@ void cpOmTreasureBox::cancelTouch() {
     mpTouchUnit = nullptr;
 }
 
-MtObject* cpOmTreasureBox::MyDTI::newInstance() const {
-    return new (16u) cpOmTreasureBox;
+MtObject* cpOmOnDesk::MyDTI::newInstance() const {
+    return new (16u) cpOmOnDesk;
+}
+
+void* cpOmOnDesk::operator new(size_t sz, u32 align) {
+    return cpOmOnDesk::getAllocator()->memAlloc(sz, align, cpOmOnDesk::DTI.getID());
+}
+
+cpOmOnDesk::cpOmOnDesk() {
+}
+
+cpOmOnDesk::~cpOmOnDesk() {
+}
+
+void cpOmOnDesk::setTouch(uDDOModel* pUnit) {
+    if (pUnit == nullptr) {
+        return;
+    }
+    if (!pUnit->mIsPlayer) {
+        return;
+    }
+    mDetailBehavior = 4;
+    this->cpOmGather::setTouch(pUnit);
+}
+
+void cpOmOnDesk::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    this->cpOmGather::finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+}
+
+void cpOmOnDesk::cancelTouch() {
+    this->cpOmGather::cancelTouch();
+}
+
+const MtDTI& cpOmMine::getDTI() const {
+    return cpOmMine::DTI;
+}
+
+const MtDTI& cpOmFell::getDTI() const {
+    return cpOmFell::DTI;
+}
+
+const MtDTI& cpOmTreasureBox::getDTI() const {
+    return cpOmTreasureBox::DTI;
+}
+
+const MtDTI& cpOmOnDesk::getDTI() const {
+    return cpOmOnDesk::DTI;
 }
 
 inline cpOmMine::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

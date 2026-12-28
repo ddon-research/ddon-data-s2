@@ -1118,7 +1118,10 @@ inline sEffectExt::cEfcCameraQuakeDataSmall::cEfcCameraQuakeDataSmall() {
 #include "cpEffectProvider.h"
 #include "../../XFramework/rTexture.h"
 #include "sArchiveManager.h"
+#include "sUnitExt.h"
 #include "uDDOModel.h"
+#include "uEfCam.h"
+#include "uEffect2DExt.h"
 #include "uEffectExt.h"
 
 #include <string.h>
@@ -1128,6 +1131,112 @@ inline void cVfxLightInfluence::operator delete[](void* p_addr) {
 
 inline void* cVfxLightInfluence::operator new[](size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cVfxLightInfluence::DTI)->memAlloc(sz, align, ::cVfxLightInfluence::DTI.::MtDTI::getID());
+}
+
+inline void sEffectExt::addCreateCost(u32 Cost) {
+    lock();
+    mNowCost += Cost;
+    unlock();
+}
+
+inline bool sEffectExt::canSetEffect(rEffectProvider::EffectParam* pEfcParam, uDDOModel* pParent, uDDOModel* pOrigin) {
+    return canSetEffect(pEfcParam->getCustomFlag(), pEfcParam->getCreateCost(), pParent, pOrigin);
+}
+
+inline bool sEffectExt::canSetEffect(u32 CustomFlag, u32 CreateCost, uDDOModel* pParent, uDDOModel* pOrigin) {
+    if (CustomFlag & rEffectProvider::EFC_CUSTOM_PS4_OFF) {
+        return false;
+    }
+    if (CreateCost == 0) {
+        return true;
+    }
+    bool ForceCreate = true;
+    uDDOModel* pModelArray[2] = {pParent, pOrigin};
+    for (u32 i = 0; i < 2; i++) {
+        if (pModelArray[i] != nullptr) {
+            if (pModelArray[i]->isPawn() || (pModelArray[i]->isPlayer() && !pModelArray[i]->isMyPlayer())) {
+                ForceCreate = false;
+                break;
+            }
+        }
+    }
+    return getNowCost() < mLimitCost || ForceCreate;
+}
+
+inline f32 sEffectExt::convertOptionOthresTranspacencyPercentage(sEffectExt::OPTION_OTHERS_EFC_TYPE type) {
+    struct {
+        OPTION_OTHERS_EFC_TYPE type;
+        f32 percentage;
+    } CONV_TBL[] = {
+        {OOET_PERCANT_100, 100.0f},
+        {OOET_PERCANT_50, 50.0f},
+        {OOET_PERCANT_25, 25.0f},
+        {OOET_PERCANT_0, 0.0f},
+    };
+    for (u32 TblCount = 0; TblCount < 4; TblCount++) {
+        if (CONV_TBL[TblCount].type == type) {
+            return CONV_TBL[TblCount].percentage;
+        }
+    }
+    return 100.0f;
+}
+
+inline void sEffectExt::createCommonELI() {
+    releaseCommonELI();
+    rVfxLightInfluence* pEli = static_cast<rVfxLightInfluence*>(sArchiveManager::getInstance()->createRes(rVfxLightInfluence::DTI, "effect\\vfxlightinf", 1u, false));
+    mpCommonELI = pEli;
+}
+
+inline void sEffectExt::createCommonEPV() {
+    releaseCommonEPV();
+    rEffectProvider* pEpv = static_cast<rEffectProvider*>(sArchiveManager::getInstance()->createRes(rEffectProvider::DTI, "effect\\epv\\cm\\p_cm", 1u, false));
+    if (pEpv != nullptr) {
+        setCommonEPV(pEpv, COMMON_EPV_TYPE_00);
+        pEpv->release();
+    }
+}
+
+inline void sEffectExt::createStatusAilmentsTexture() {
+    static const char* const numPath[EFC_STATUSAILMENTS_MAX - 1] = {
+        "00", "01", "02", "03", "04", "05", "06"
+    };
+    for (u32 stAlmNum = 1; stAlmNum < EFC_STATUSAILMENTS_MAX; stAlmNum++) {
+        getAilmentsTexture(stAlmNum)->createMap(numPath[stAlmNum - 1]);
+    }
+}
+
+inline MtVector3 sEffectExt::epvGetPos(cEfcHandle* pHandle) {
+    for (u32 i = 0; i < 8; i++) {
+        uEffectExt* pEfct = getEffect(pHandle, i);
+        if (pEfct != nullptr) {
+            return pEfct->mPos;
+        }
+    }
+    return MtVector3::Zero;
+}
+
+inline sEffectExt::cStatusAilmentsTexture* sEffectExt::getAilmentsTexture(u32 ailmentKind) {
+    return &mStatusAilmentsTexture[ailmentKind];
+}
+
+inline uEfCam* sEffectExt::getCameraEffect(cEfcHandle* pHandle, u32 no) {
+    if (pHandle == nullptr || pHandle->UnitType != cEfcHandle::EFC_UNIT_TYPE_CAMERA) {
+        return nullptr;
+    }
+    uEffectExt* pueTemp = mpCameraEffect;
+    while (pueTemp != nullptr) {
+        if (pueTemp->mUniqueID == pHandle->getUniqueID()) {
+            uEffectExt* pue = pueTemp;
+            while (pue != nullptr) {
+                if (pue->mGroupID == pHandle->getGroupID(no)) {
+                    return static_cast<uEfCam*>(pue->cast(uEfCam::DTI));
+                }
+                pue = pue->mpGroupNext;
+            }
+        }
+        pueTemp = pueTemp->mpNext;
+    }
+    return nullptr;
 }
 
 inline uEffect2DExt* sEffectExt::getEffect2DUnit(cEfcHandle* pHandle, u32 no) {
@@ -1142,6 +1251,10 @@ inline rEffectProvider* sEffectExt::getEpvResourceFromDDOModel(uDDOModel* pModel
         retEpv = cpEpv->getResource(epvType);
     }
     return retEpv;
+}
+
+inline u32 sEffectExt::getNowCost() {
+    return mNowCost;
 }
 
 inline MtVector3 sEffectExt::getParentPos(u32 posType, s32 jointNo, uDDOModel* pParent) {
@@ -1183,6 +1296,14 @@ inline sEffectExt::cStatusAilmentsTexture* sEffectExt::getStatusAilmentsTextureD
     return &this->mStatusAilmentsTexture[ailments];
 }
 
+inline f32 sEffectExt::getSuperErosionDispOffDistance() {
+    return mSuperErosionDispOffDistance;
+}
+
+inline u32 sEffectExt::getTimeFilter() const {
+    return mTimeFilter;
+}
+
 inline rEffectProvider* sEffectExt::getZoneEffectProvider(u32 handle) {
     u32 num = mZoneEpvArray.length();
     for (u32 i = 0; i < num; i++) {
@@ -1195,6 +1316,21 @@ inline rEffectProvider* sEffectExt::getZoneEffectProvider(u32 handle) {
         }
     }
     return nullptr;
+}
+
+inline void sEffectExt::releaseCommonEPV() {
+    for (u32 i = 0; i < 1; ++i) {
+        if (mpCommonEPV[i] != nullptr) {
+            mpCommonEPV[i]->release();
+            mpCommonEPV[i] = nullptr;
+        }
+    }
+}
+
+inline void sEffectExt::releaseStatusAilmentsTexture() {
+    for (u32 i = 1; i < 8; ++i) {
+        mStatusAilmentsTexture[i].release();
+    }
 }
 
 inline void sEffectExt::removeEffect2D(cEfcHandle* pHandle, u32 endType) {
@@ -1217,6 +1353,45 @@ inline void sEffectExt::removeEventEffectHandle(cEfcHandle* pHandle) {
     }
 }
 
+inline void sEffectExt::removeInvalidHandle(cEfcHandle* pHandle) {
+    cEfcHandle* peh = mpInvalidHandle;
+    cEfcHandle* pehBack = nullptr;
+    while (peh != nullptr) {
+        if (peh == pHandle) {
+            if (pehBack == nullptr) {
+                mpInvalidHandle = peh->mpNext;
+            } else {
+                pehBack->mpNext = peh->mpNext;
+            }
+            peh->mpNext = nullptr;
+            delete peh;
+            break;
+        }
+        pehBack = peh;
+        peh = peh->mpNext;
+    }
+}
+
+inline void sEffectExt::removeInvalidHandle(bool owner_check) {
+    cEfcHandle* pHandle = mpInvalidHandle;
+    while (pHandle != nullptr) {
+        cEfcHandle* pNextHandle = pHandle->mpNext;
+        if (owner_check) {
+            cUnit* pOwner = pHandle->getOwner();
+            if (pOwner != nullptr && pOwner->isEnable()) {
+                if ((sUnit::getInstance() != nullptr &&
+                     (sUnit::getInstance()->isPause(static_cast<MOVE_LINE>(pOwner->getMoveLine())) ||
+                      !sUnit::getInstance()->isGroupMove(pOwner))) || !(pOwner->mBeFlag == cUnit::BEFLAG_MOVE && (pOwner->mUnitAttr & cUnit::UATTR_MOVE))) {
+                    pHandle = pNextHandle;
+                    continue;
+                }
+            }
+        }
+        removeInvalidHandle(pHandle);
+        pHandle = pNextHandle;
+    }
+}
+
 inline void sEffectExt::setBoundaryDistance(uEffectExt* target) {
     rEffectList* pEL = target->getEffectList();
     if (pEL != nullptr) {
@@ -1228,6 +1403,50 @@ inline void sEffectExt::setBoundaryDistance(uEffectExt* target) {
             }
         }
     }
+}
+
+inline void sEffectExt::setCalcCostToUnit(MtTypedArray<uEffect2DExt> tmpArray, u32 CreateCost) {
+    u32 UnitNum = tmpArray.size();
+    u32 OneUnitCost = setCalcCostToUnitSub(UnitNum, CreateCost);
+    for (u32 i = 0; i < UnitNum; i++) {
+        tmpArray.at(i)->setCreateCost(OneUnitCost);
+    }
+}
+
+inline u32 sEffectExt::setCalcCostToUnitSub(u32 UnitNum, u32 CreateCost) {
+    u32 OneUnitCost = CreateCost / UnitNum;
+    addCreateCost(OneUnitCost * UnitNum);
+    return OneUnitCost;
+}
+
+inline void sEffectExt::setCommonEPV(rEffectProvider* resource, u32 Type) {
+    if (mpCommonEPV[Type] != nullptr) {
+        mpCommonEPV[Type]->release();
+        mpCommonEPV[Type] = nullptr;
+    }
+    mpCommonEPV[Type] = resource;
+    resource->addRef();
+}
+
+inline uEffect2DExt* sEffectExt::setEffect2D(rEffect2D* pResource, uDDOModel* pActor, u32 material, u32 custom, MOVE_LINE MoveLine) {
+    uEffect2DExt* pEffectUnit = static_cast<uEffect2DExt*>(newEffect2D());
+    if (pEffectUnit == nullptr) {
+        return nullptr;
+    }
+    pEffectUnit->setResourceParam(pResource, 0xffffffff, material | 1);
+    pEffectUnit->setParentActor(pActor, true, true);
+    u64 u_group = sUnitExt::GPT_EFFECT;
+    if (custom & rEffectProvider::EFC_E2D_CUSTOM_EVENT_OFF) {
+        u_group |= sUnitExt::GROUP_STOP_EVENT;
+    }
+    if (custom & rEffectProvider::EFC_E2D_CUSTOM_SIMPLE_EVENT_OFF) {
+        u_group |= sUnitExt::GROUP_STOP_FSM_EVENT;
+    }
+    if (custom & rEffectProvider::EFC_E2D_CUSTOM_NO_PAUSE) {
+        u_group &= ~(sUnitExt::GROUP_PAUSE | sUnitExt::GROUP_STAGE_SETUP_WAIT);
+    }
+    sUnit::getInstance()->addBottom(MoveLine, pEffectUnit, u_group);
+    return pEffectUnit;
 }
 
 inline void sEffectExt::setEflEffectEPVSetupCustomFlag(u32 SetType, uEffectExt* pDst, u32 customFlag, u32 relationFlag) {
@@ -1247,6 +1466,26 @@ inline void sEffectExt::setEflEffectEPVSetupCustomFlag(u32 SetType, uEffectExt* 
     pDst->setDayNightBlendOffFlag((customFlag & rEffectProvider::EFC_CUSTOM_DAY_OFF) != 0);
     pDst->setDayNightBlendOffNFlag((customFlag & rEffectProvider::EFC_CUSTOM_NIGHT_OFF) != 0);
     pDst->setCameraEventOffFlag((customFlag & rEffectProvider::EFC_CUSTOM_CAMERA_EVENT_OFF) != 0);
+}
+
+inline void sEffectExt::setOcdEffectEnd(uDDOModel* pParent, s32 jointNo, u32 OcdUID, MtTypedArray<cEfcHandle>* pEffects) {
+    // unproven
+    setOcdEffect(pParent, jointNo, OcdUID, true, pEffects);
+}
+
+inline void sEffectExt::setOcdEffectStart(uDDOModel* pParent, s32 jointNo, u32 OcdUID, MtTypedArray<cEfcHandle>* pEffects) {
+    setOcdEffect(pParent, jointNo, OcdUID, false, pEffects);
+}
+
+inline void sEffectExt::subCreateCost(u32 Cost) {
+    lock();
+    s32 cost = mNowCost;
+    cost -= Cost;
+    if (cost < 0) {
+        cost = 0;
+    }
+    mNowCost = cost;
+    unlock();
 }
 
 inline bool sEffectExt::updateEffectHandlePtr(cEfcHandle* * ppHandle) {
@@ -1313,8 +1552,40 @@ inline void sEffectExt::EfcParam::setDispCtrlFlag(u32 set) {
     mDispCtrlFlag = set;
 }
 
+inline void sEffectExt::EfcParam::setLoopFrame(s32 frame) {
+    mLoopFrame = frame;
+}
+
 inline void sEffectExt::EfcParam::setMaterialFlag(u32 flag) {
     mMaterialFlag = flag;
+}
+
+inline void sEffectExt::EfcParam::setMotSyncBlendIndex(u32 index) {
+    mMotSyncBlendIndex = index;
+}
+
+inline void sEffectExt::EfcParam::setMotSyncEndFrame(f32 frame) {
+    mMotSyncEndFrame = frame;
+}
+
+inline void sEffectExt::EfcParam::setMotSyncFlag(bool flag) {
+    mMotSync = flag;
+}
+
+inline void sEffectExt::EfcParam::setMotSyncFreeSpeedFlag(bool flag) {
+    mMotSyncFreeSpeed = flag;
+}
+
+inline void sEffectExt::EfcParam::setMotSyncLeaveFlag(bool flag) {
+    mMotSyncLeave = flag;
+}
+
+inline void sEffectExt::EfcParam::setMotSyncMotionNo(u32 no) {
+    mMotSyncMotionNo = no;
+}
+
+inline void sEffectExt::EfcParam::setMotSyncStartFrame(f32 frame) {
+    mMotSyncStartFrame = frame;
 }
 
 inline void sEffectExt::EfcParam::setOptionFlag(u32 flag) {
@@ -1393,8 +1664,24 @@ inline void sEffectExt::cStatusAilmentsTexture::setNormalMap(rTexture* tex) {
 inline sEffectExt::cZoneEffectUnit::cZoneEffectUnit() : mResourceType(0), mpEffectHandle() {
 }
 
+inline MtAllocator* sEffectExt::cZoneEffectUnit::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::sEffectExt::cZoneEffectUnit::DTI);
+}
+
 inline void* sEffectExt::cZoneEffectUnit::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sEffectExt::cZoneEffectUnit::DTI)->memAlloc(sz, align, ::sEffectExt::cZoneEffectUnit::DTI.::MtDTI::getID());
+}
+
+inline void sEffectExt::cZoneEffectUnitLayout::eraseZoneEffectUnitLayout() {
+    for (u32 i = 0; i < sEffectExt::ZONE_LAYOUT_MAX; i++) {
+        if (mpZoneEffectUnit[i] != nullptr) {
+            delete mpZoneEffectUnit[i];
+            mpZoneEffectUnit[i] = nullptr;
+        }
+    }
+    mZoneLayoutNum = 0;
+    mHandle = cZoneLayout::INVALID_HANDLE;
 }
 
 inline void* cVfxLightInfluence::operator new(size_t sz, u32 align) {

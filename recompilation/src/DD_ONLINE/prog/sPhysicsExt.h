@@ -85,6 +85,10 @@ inline void sPhysicsExt::flipContactArrayIndex() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 sPhysicsExt::getContactArrayIndex() {
+    return mContactArrayIndex;
+}
+
 inline MtAllocator* sPhysicsExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sPhysicsExt::DTI);
 }

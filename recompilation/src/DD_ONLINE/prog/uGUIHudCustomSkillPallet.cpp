@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIHudCustomSkillPallet::getDTI() const {
-    return uGUIHudCustomSkillPallet::DTI;
+inline uGUIHudCustomSkillPallet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIHudCustomSkillPallet::MyDTI uGUIHudCustomSkillPallet::DTI("uGUIHudCustomSkillPallet", &::uGUIBaseExtHud::DTI, 2352ul, 0u, 0u);
+
+MtObject* uGUIHudCustomSkillPallet::MyDTI::newInstance() const {
+    return new (16u) uGUIHudCustomSkillPallet;
 }
 
 void* uGUIHudCustomSkillPallet::operator new(size_t sz, u32 align) {
@@ -66,16 +70,6 @@ t64 uGUIHudCustomSkillPallet::getGuiResUpdateTime() const {
 void uGUIHudCustomSkillPallet::onSetupAfterLoad() {
     setFlowAndInit(3u, false);
     setupInstances();
-}
-
-void uGUIHudCustomSkillPallet::onShow() {
-    onUpdateShow();
-    this->uGUIBaseExtHud::onShow();
-}
-
-__attribute__((weak)) void uGUIHudCustomSkillPallet::onUpdateShow() {
-    DDON_STUB("uGUIHudCustomSkillPallet::onUpdateShow")
-    /* stub */
 }
 
 void uGUIHudCustomSkillPallet::setupInstances() {
@@ -141,11 +135,42 @@ void uGUIHudCustomSkillPallet::setupInstances() {
     }
 }
 
-inline uGUIHudCustomSkillPallet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uGUIHudCustomSkillPallet::onShow() {
+    onUpdateShow();
+    this->uGUIBaseExtHud::onShow();
+}
 
-uGUIHudCustomSkillPallet::MyDTI uGUIHudCustomSkillPallet::DTI("uGUIHudCustomSkillPallet", &::uGUIBaseExtHud::DTI, 2352ul, 0u, 0u);
+void uGUIHudCustomSkillPallet::onUpdateShow() {
+    const nHuman::CUSTOM_SKILL_GROUP switch_request = mCustomSkillGroupSwitchRequest;
+    if (switch_request == nHuman::CUSTOM_SKILL_GROUP_NONE) {
+        return;
+    }
+    
+    const nHuman::CUSTOM_SKILL_GROUP custom_skill_group = mCustomSkillGroup;
+    const bool is_switch = (custom_skill_group != nHuman::CUSTOM_SKILL_GROUP_NONE);
+    const u32 enable_seq_id = is_switch ? 1000008u : 1u;
+    const u32 default_priority = mDefaultPriority;
+    
+    for (s32 i = 0; i < nHuman::CUSTOM_SKILL_GROUP_NUM; ++i) {
+        u32 seq_id = 7u;
+        u32 priority = default_priority;
+        if (i == switch_request) {
+            seq_id = enable_seq_id;
+            priority = default_priority + 1;
+        }
+        cGUIInstAnimation* const inst = mINST_msg_skillsets.elems[i];
+        cGUIUtility::setSequenceId(inst, seq_id, false);
+        cGUIUtility::setPriority(inst, priority);
+    }
+    
+    mCustomSkillGroup = switch_request;
+    mCustomSkillGroupSwitchRequest = nHuman::CUSTOM_SKILL_GROUP_NONE;
+    if (is_switch) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSECmn(482u);
+    }
+}
 
-MtObject* uGUIHudCustomSkillPallet::MyDTI::newInstance() const {
-    return new (16u) uGUIHudCustomSkillPallet;
+const MtDTI& uGUIHudCustomSkillPallet::getDTI() const {
+    return uGUIHudCustomSkillPallet::DTI;
 }
 

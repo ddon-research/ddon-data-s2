@@ -16,20 +16,126 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cAICopiableParameter::getDTI() const {
-    return cAICopiableParameter::DTI;
+MtObject* cAIUserProcessContainer::MyDTI::newInstance() const {
+    return new (16u) cAIUserProcessContainer(nullptr);
 }
 
-void cAICopiableParameter::copy(cAICopiableParameter* pParam) {
-    memcpy(this, pParam, pParam->getDTI().getSize());
+void cAIUserProcessContainer::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "ContainerList", reinterpret_cast<MT_MFUNC>(&::cAIUserProcessContainer::getProcess), reinterpret_cast<MT_MFUNC>(&::cAIUserProcessContainer::setProcess), 160u, reinterpret_cast<MT_MFUNC>(&::cAIUserProcessContainer::getProcessNum), reinterpret_cast<MT_MFUNC>(&::cAIUserProcessContainer::setProcessNum));
 }
 
-MtObject* cAICopiableParameter::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cAICopiableParameter::DTI)->memAlloc(sizeof(cAICopiableParameter), 16u, cAICopiableParameter::DTI.getID())) cAICopiableParameter;
+cAIUserProcess* cAIUserProcessContainer::getProcess(u32 index) {
+    cAIUserProcess* v1_0;
+    if (index == 0) {
+        v1_0 = mpProcessListTop;
+    } else {
+        if (mpProcessListTop == nullptr) {
+            v1_0 = mpProcessListTop;
+        } else {
+            cAIUserProcess* v0_0 = mpProcessListTop;
+            for (unsigned int i0_1 = 1;;) {
+                if (i0_1 >= index) {
+                    v1_0 = v0_0->mpNext;
+                    break;
+                } else {
+                    if (v0_0->mpNext != nullptr) {
+                        v0_0 = v0_0->mpNext;
+                        i0_1 += 1u;
+                    } else {
+                        v1_0 = v0_0->mpNext;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return v1_0;
 }
 
-const MtDTI& cAIUserProcess::getDTI() const {
-    return cAIUserProcess::DTI;
+void cAIUserProcessContainer::setProcess(cAIUserProcess* pc, u32 index) {
+}
+
+u32 cAIUserProcessContainer::getProcessNum() {
+    unsigned int i0_0 = 0;
+    for (cAIUserProcess* pc = mpProcessListTop;;) {
+        if (pc == nullptr) {
+            break;
+        } else {
+            i0_0 += 1u;
+            pc = pc->mpNext;
+        }
+    }
+    return i0_0;
+}
+
+void cAIUserProcessContainer::setProcessNum(u32 num) {
+}
+
+void cAIUserProcessContainer::addProcess(cAIUserProcess* pProc) {
+    if (pProc == nullptr) {
+        return;
+    }
+    if (mpProcessListTop != nullptr) {
+        cAIUserProcess* t0 = mpProcessListBottom;
+        t0->mpNext = pProc;
+        pProc->mpPrev = t0;
+        pProc->mpNext = nullptr;
+        mpProcessListBottom = pProc;
+    } else {
+        mpProcessListTop = pProc;
+        pProc->mpPrev = nullptr;
+        pProc->mpNext = nullptr;
+        mpProcessListBottom = pProc;
+    }
+}
+
+void cAIUserProcessContainer::eraseProcessAll() {
+    cAIUserProcess* pc = mpProcessListTop;
+    while (pc != nullptr) {
+        cAIUserProcess* pdel = pc;
+        pc = pc->mpNext;
+        delete pdel;
+    }
+}
+
+cAIUserProcess* cAIUserProcessContainer::searchProcess(MT_CTSTR n) {
+    cAIUserProcess* v2_8;
+    if (mpProcessListTop == nullptr) {
+        v2_8 = nullptr;
+    } else {
+        for (cAIUserProcess* pc = mpProcessListTop;;) {
+            if (pc->mName.value != nullptr) {
+                if (strcmp(n, reinterpret_cast<const char*>(pc->mName.value->str)) != 0) {
+                    if (pc->mpNext != nullptr) {
+                        pc = pc->mpNext;
+                    } else {
+                        break;
+                    }
+                } else {
+                    v2_8 = pc;
+                    return v2_8;
+                }
+            } else {
+                if ((*n) != '\0') {
+                    if (pc->mpNext != nullptr) {
+                        pc = pc->mpNext;
+                    } else {
+                        break;
+                    }
+                } else {
+                    v2_8 = pc;
+                    return v2_8;
+                }
+            }
+        }
+        v2_8 = nullptr;
+    }
+    return v2_8;
+}
+
+MtObject* cAIUserProcess::MyDTI::newInstance() const {
+    return new (16u) cAIUserProcess(nullptr, nullptr, nullptr);
 }
 
 void cAIUserProcess::createProperty(MtPropertyList& s) {
@@ -48,10 +154,6 @@ s32 cAIUserProcess::callProcessWithExamine(MtObject* pOwner, MtObject* pParam, M
             return process(pOwner, pParam, pCaller);
         }
     }
-}
-
-s32 cAIUserProcess::process(MtObject* pOwner, MtObject* pParam, MtObject* pCaller) {
-    return 0;
 }
 
 cAIUserProcess::EXAMINE_RESULT cAIUserProcess::examine(MtObject* pOwner, MtObject* pParam, MtObject* pCaller, bool permitsCaller) {
@@ -139,12 +241,8 @@ cAIUserProcess::EXAMINE_RESULT cAIUserProcess::examine(MtObject* pOwner, MtObjec
     }
 }
 
-MtObject* cAIUserProcess::MyDTI::newInstance() const {
-    return new (16u) cAIUserProcess(nullptr, nullptr, nullptr);
-}
-
-const MtDTI& cAIUserProcessCallback::getDTI() const {
-    return cAIUserProcessCallback::DTI;
+MtObject* cAIUserProcessCallback::MyDTI::newInstance() const {
+    return new (16u) cAIUserProcessCallback(nullptr, nullptr, nullptr, nullptr);
 }
 
 void* cAIUserProcessCallback::operator new(size_t sz, u32 align) {
@@ -164,134 +262,39 @@ s32 cAIUserProcessCallback::process(MtObject* pOwner, MtObject* pParam, MtObject
     }
 }
 
-MtObject* cAIUserProcessCallback::MyDTI::newInstance() const {
-    return new (16u) cAIUserProcessCallback(nullptr, nullptr, nullptr, nullptr);
+MtObject* cAICopiableParameter::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cAICopiableParameter::DTI)->memAlloc(sizeof(cAICopiableParameter), 16u, cAICopiableParameter::DTI.getID())) cAICopiableParameter;
+}
+
+MtObject* cAIUserProcessReference::MyDTI::newInstance() const {
+    return new (16u) cAIUserProcessReference;
+}
+
+cAIUserProcessContainer* cAIUserProcessReference::getProcessContainer() {
+    if (mCategoryName.value == nullptr || mCategoryName.value->str[0] == '\0') {
+        return static_cast<cAISvUserProcess*>(sAI::getInstance()->getService(cAISvUserProcess::DTI, nullptr))->searchContainer(mContainerName.ptr());
+    }
+    const MtDTI* pdti = MtDTI::from(mCategoryName.ptr(), cAIUserProcessContainer::DTI);
+    if (pdti != nullptr) {
+        return static_cast<cAISvUserProcess*>(sAI::getInstance()->getService(cAISvUserProcess::DTI, nullptr))->searchContainer(mContainerName.ptr(), *pdti);
+    }
+    return nullptr;
 }
 
 const MtDTI& cAIUserProcessContainer::getDTI() const {
     return cAIUserProcessContainer::DTI;
 }
 
-void cAIUserProcessContainer::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mName", &mName, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "ContainerList", reinterpret_cast<MT_MFUNC>(&::cAIUserProcessContainer::getProcess), reinterpret_cast<MT_MFUNC>(&::cAIUserProcessContainer::setProcess), 160u, reinterpret_cast<MT_MFUNC>(&::cAIUserProcessContainer::getProcessNum), reinterpret_cast<MT_MFUNC>(&::cAIUserProcessContainer::setProcessNum));
+const MtDTI& cAIUserProcess::getDTI() const {
+    return cAIUserProcess::DTI;
 }
 
-void cAIUserProcessContainer::addProcess(cAIUserProcess* pProc) {
-    if (pProc == nullptr) {
-        return;
-    }
-    if (mpProcessListTop != nullptr) {
-        cAIUserProcess* t0 = mpProcessListBottom;
-        t0->mpNext = pProc;
-        pProc->mpPrev = t0;
-        pProc->mpNext = nullptr;
-        mpProcessListBottom = pProc;
-    } else {
-        mpProcessListTop = pProc;
-        pProc->mpPrev = nullptr;
-        pProc->mpNext = nullptr;
-        mpProcessListBottom = pProc;
-    }
+s32 cAIUserProcess::process(MtObject* pOwner, MtObject* pParam, MtObject* pCaller) {
+    return 0;
 }
 
-void cAIUserProcessContainer::eraseProcessAll() {
-    cAIUserProcess* pc = mpProcessListTop;
-    while (pc != nullptr) {
-        cAIUserProcess* pdel = pc;
-        pc = pc->mpNext;
-        delete pdel;
-    }
-}
-
-u32 cAIUserProcessContainer::getProcessNum() {
-    unsigned int i0_0 = 0;
-    for (cAIUserProcess* pc = mpProcessListTop;;) {
-        if (pc == nullptr) {
-            break;
-        } else {
-            i0_0 += 1u;
-            pc = pc->mpNext;
-        }
-    }
-    return i0_0;
-}
-
-void cAIUserProcessContainer::setProcessNum(u32 num) {
-}
-
-cAIUserProcess* cAIUserProcessContainer::getProcess(u32 index) {
-    cAIUserProcess* v1_0;
-    if (index == 0) {
-        v1_0 = mpProcessListTop;
-    } else {
-        if (mpProcessListTop == nullptr) {
-            v1_0 = mpProcessListTop;
-        } else {
-            cAIUserProcess* v0_0 = mpProcessListTop;
-            for (unsigned int i0_1 = 1;;) {
-                if (i0_1 >= index) {
-                    v1_0 = v0_0->mpNext;
-                    break;
-                } else {
-                    if (v0_0->mpNext != nullptr) {
-                        v0_0 = v0_0->mpNext;
-                        i0_1 += 1u;
-                    } else {
-                        v1_0 = v0_0->mpNext;
-                        break;
-                    }
-                }
-            }
-        }
-    }
-    return v1_0;
-}
-
-cAIUserProcess* cAIUserProcessContainer::searchProcess(MT_CTSTR n) {
-    cAIUserProcess* v2_8;
-    if (mpProcessListTop == nullptr) {
-        v2_8 = nullptr;
-    } else {
-        for (cAIUserProcess* pc = mpProcessListTop;;) {
-            if (pc->mName.value != nullptr) {
-                if (strcmp(n, reinterpret_cast<const char*>(pc->mName.value->str)) != 0) {
-                    if (pc->mpNext != nullptr) {
-                        pc = pc->mpNext;
-                    } else {
-                        break;
-                    }
-                } else {
-                    v2_8 = pc;
-                    return v2_8;
-                }
-            } else {
-                if ((*n) != '\0') {
-                    if (pc->mpNext != nullptr) {
-                        pc = pc->mpNext;
-                    } else {
-                        break;
-                    }
-                } else {
-                    v2_8 = pc;
-                    return v2_8;
-                }
-            }
-        }
-        v2_8 = nullptr;
-    }
-    return v2_8;
-}
-
-void cAIUserProcessContainer::setProcess(cAIUserProcess* pc, u32 index) {
-}
-
-MtObject* cAIUserProcessContainer::MyDTI::newInstance() const {
-    return new (16u) cAIUserProcessContainer(nullptr);
-}
-
-const MtDTI& cAIUserProcessReference::getDTI() const {
-    return cAIUserProcessReference::DTI;
+const MtDTI& cAIUserProcessCallback::getDTI() const {
+    return cAIUserProcessCallback::DTI;
 }
 
 void cAIUserProcessReference::createProperty(MtPropertyList& s) {
@@ -299,19 +302,16 @@ void cAIUserProcessReference::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCategoryName", &mCategoryName, 0u, 0u);
 }
 
-cAIUserProcessContainer* cAIUserProcessReference::getProcessContainer() {
-    if (mCategoryName.ptr()[0] != '\0') {
-        const MtDTI* pdti = MtDTI::from(mCategoryName.ptr(), cAIUserProcessContainer::DTI);
-        if (pdti == nullptr) {
-            return nullptr;
-        }
-        return static_cast<cAISvUserProcess*>(sAI::getInstance()->getService(cAISvUserProcess::DTI, nullptr))->searchContainer(mContainerName.ptr(), *pdti);
-    }
-    return static_cast<cAISvUserProcess*>(sAI::getInstance()->getService(cAISvUserProcess::DTI, nullptr))->searchContainer(mContainerName.ptr());
+const MtDTI& cAIUserProcessReference::getDTI() const {
+    return cAIUserProcessReference::DTI;
 }
 
-MtObject* cAIUserProcessReference::MyDTI::newInstance() const {
-    return new (16u) cAIUserProcessReference;
+const MtDTI& cAICopiableParameter::getDTI() const {
+    return cAICopiableParameter::DTI;
+}
+
+void cAICopiableParameter::copy(cAICopiableParameter* pParam) {
+    memcpy(this, pParam, pParam->getDTI().getSize());
 }
 
 inline cAIUserProcessContainer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

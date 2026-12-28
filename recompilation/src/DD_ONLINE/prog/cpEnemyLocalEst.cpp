@@ -22,8 +22,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpEnemyLocalEst::getDTI() const {
-    return cpEnemyLocalEst::DTI;
+inline cpEnemyLocalEst::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpEnemyLocalEst::MyDTI cpEnemyLocalEst::DTI("cpEnemyLocalEst", &::cpComponent::DTI, 88ul, 0u, 0u);
+
+MtObject* cpEnemyLocalEst::MyDTI::newInstance() const {
+    return new (16u) cpEnemyLocalEst;
 }
 
 void* cpEnemyLocalEst::operator new(size_t sz, u32 align) {
@@ -48,23 +52,6 @@ void cpEnemyLocalEst::setup() {
 
 void cpEnemyLocalEst::updatePtr() {
     this->cpComponent::updatePtr();
-}
-
-void cpEnemyLocalEst::setResource(rEnemyLocalEst* pRes) {
-    if (pRes == nullptr) {
-        return;
-    }
-    if (mpEnemyLocalEstTableRes != nullptr) {
-        mpEnemyLocalEstTableRes->release();
-        mpEnemyLocalEstTableRes = nullptr;
-    }
-    mpEnemyLocalEstTableRes = pRes;
-    pRes->addRef();
-}
-
-__attribute__((weak)) void cpEnemyLocalEst::checkStatusBit(u32 checkStatus, BitData nowBit, BitData oldBit, bool setUp) {
-    DDON_STUB("cpEnemyLocalEst::checkStatusBit")
-    /* stub */
 }
 
 void cpEnemyLocalEst::checkStatusPartsNo(uDDOModel* pDDoModel, bool setUp) {
@@ -120,16 +107,109 @@ void cpEnemyLocalEst::checkStatusPartsNo(uDDOModel* pDDoModel, bool setUp) {
     }
 }
 
-__attribute__((weak)) void cpEnemyLocalEst::setPlay(cEnemyLocalEstTable* pResData, bool setUp) {
-    DDON_STUB("cpEnemyLocalEst::setPlay")
+void cpEnemyLocalEst::setPlay(cEnemyLocalEstTable* pResData, bool setUp) {
+    if (pResData == nullptr) {
+        return;
+    }
+    uDDOModel* p_owner = static_cast<uDDOModel*>(getOwner());
+    if (p_owner == nullptr) {
+        return;
+    }
+    if (!p_owner->isEnemy()) {
+        return;
+    }
+    uEnemy* pEnemy = static_cast<uEnemy*>(p_owner);
+    switch (pResData->mControlType) {
+    case cEnemyLocalEstTable::CTRL_TYPE_SOUND:
+        if (pEnemy->mpEnemySound != nullptr) {
+            pEnemy->mpEnemySound->playSoundIdx(pResData->mControlIndex);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_EFFECT:
+        if (pEnemy->mpEnemyEffect != nullptr) {
+            pEnemy->mpEnemyEffect->playEffectResTableIdx(pResData->mControlIndex);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_MATERIAL:
+        if (pEnemy->mpEnemyMaterial != nullptr) {
+            pEnemy->mpEnemyMaterial->playResTableIdx(pResData->mControlIndex);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_SHELL:
+        if (!setUp) {
+            if (pEnemy->mpEnemyLocalShel != nullptr) {
+                pEnemy->mpEnemyLocalShel->playResTableIdx(pResData->mControlIndex);
+            }
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_STATUS_REGEION:
+        if (p_owner->getStatusChangePtr() != nullptr) {
+            p_owner->getStatusChangePtr()->setChangeStatusBit(2, pResData->mControlIndex, pResData->mBitContrlCommand);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_STATUS_COLLISION:
+        if (p_owner->getStatusChangePtr() != nullptr) {
+            p_owner->getStatusChangePtr()->setChangeStatusBit(3, pResData->mControlIndex, pResData->mBitContrlCommand);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_STATUS_PARTS:
+        if (p_owner->getStatusChangePtr() != nullptr) {
+            p_owner->getStatusChangePtr()->setChangeStatusBit(4, pResData->mControlIndex, pResData->mBitContrlCommand);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_STATUS_MONTAGE:
+        if (p_owner->getStatusChangePtr() != nullptr) {
+            p_owner->getStatusChangePtr()->setChangeStatusBit(10, pResData->mControlIndex, pResData->mBitContrlCommand);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_STATUS_WORKRATE:
+        if (p_owner->getStatusChangePtr() != nullptr) {
+            p_owner->getStatusChangePtr()->setChangeStatusBit(5, pResData->mControlIndex, pResData->mBitContrlCommand);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_STATUS_SCALE:
+        if (p_owner->getStatusChangePtr() != nullptr) {
+            p_owner->getStatusChangePtr()->setChangeStatusBit(7, pResData->mControlIndex, pResData->mBitContrlCommand);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_STATUS_LOCAL:
+        if (p_owner->getStatusChangePtr() != nullptr) {
+            p_owner->getStatusChangePtr()->setChangeStatusBit(8, pResData->mControlIndex, pResData->mBitContrlCommand);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_STATUS_LOCAL2:
+        if (p_owner->getStatusChangePtr() != nullptr) {
+            p_owner->getStatusChangePtr()->setChangeStatusBit(9, pResData->mControlIndex, pResData->mBitContrlCommand);
+        }
+        break;
+    case cEnemyLocalEstTable::CTRL_TYPE_STATUS_SYNCBIT:
+        if (p_owner->getStatusChangePtr() != nullptr) {
+            p_owner->getStatusChangePtr()->setChangeStatusBit(11, pResData->mControlIndex, pResData->mBitContrlCommand);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+__attribute__((weak)) void cpEnemyLocalEst::checkStatusBit(u32 checkStatus, BitData nowBit, BitData oldBit, bool setUp) {
+    DDON_STUB("cpEnemyLocalEst::checkStatusBit")
     /* stub */
 }
 
-inline cpEnemyLocalEst::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpEnemyLocalEst::setResource(rEnemyLocalEst* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEnemyLocalEstTableRes != nullptr) {
+        mpEnemyLocalEstTableRes->release();
+        mpEnemyLocalEstTableRes = nullptr;
+    }
+    mpEnemyLocalEstTableRes = pRes;
+    pRes->addRef();
+}
 
-cpEnemyLocalEst::MyDTI cpEnemyLocalEst::DTI("cpEnemyLocalEst", &::cpComponent::DTI, 88ul, 0u, 0u);
-
-MtObject* cpEnemyLocalEst::MyDTI::newInstance() const {
-    return new (16u) cpEnemyLocalEst;
+const MtDTI& cpEnemyLocalEst::getDTI() const {
+    return cpEnemyLocalEst::DTI;
 }
 

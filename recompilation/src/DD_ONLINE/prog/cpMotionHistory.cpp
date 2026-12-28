@@ -13,8 +13,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpMotionHistory::getDTI() const {
-    return cpMotionHistory::DTI;
+inline cpMotionHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpMotionHistory::MyDTI cpMotionHistory::DTI("cpMotionHistory", &::cpComponent::DTI, 240ul, 0u, 0u);
+
+MtObject* cpMotionHistory::MyDTI::newInstance() const {
+    return new (16u) cpMotionHistory;
 }
 
 void* cpMotionHistory::operator new(size_t sz, u32 align) {
@@ -47,10 +51,6 @@ void cpMotionHistory::setup() {
     this->cpComponent::setup();
 }
 
-MtUI* cpMotionHistory::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
 void cpMotionHistory::move() {
     if (!mIsSetHistory) {
         return;
@@ -63,38 +63,38 @@ __attribute__((weak)) void cpMotionHistory::calcHistoryBlend() {
     /* stub */
 }
 
+MtUI* cpMotionHistory::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
 void cpMotionHistory::setMotionHistory() {
-    // Approximate from the ELF
-    if (mpParentUnit != nullptr) {
-        if (mIsSetHistory) {
-            if (mpParentUnit->mBlendNum < (mHistoryMotTypeNum + mBaseMotTypeStartNo)) {
-            } else {
-                if (mpParentUnit->mBlendNum < (mHistoryMotTypeNum + mHistoryMotTypeStartNo)) {
-                } else {
-                    if (mHistoryMotTypeNum != 0) {
-                        for (u32 ix = 0; ix <= 3u; ix += 1u) {
-                            mHistoryMotData[ix].motNo = 0xFFFF;
-                            u32 t0 = mBaseMotTypeStartNo;
-                            if ((ix + t0) > 7u) {
-                                break;
-                            } else {
-                                uDDOModel* t1 = mpParentUnit;
-                                if (t1->mMotion[ix + t0].mMotionNo != 0xFFFF) {
-                                    mHistoryMotData[ix].motNo = t1->mMotion[ix + t0].mMotionNo;
-                                    mHistoryMotData[ix].frame = t1->mMotion[ix + t0].getFrame();
-                                    mHistoryMotData[ix].frameMax = t1->mMotion[ix + t0].getFrameMax();
-                                    mHistoryMotData[ix].speed = t1->mMotion[ix + t0].mSpeed;
-                                    mHistoryMotData[ix].attr = t1->mMotion[ix + t0].getAttr();
-                                    mHistoryMotData[ix].blendRate = t1->mMotion[ix + t0].getBlendRate();
-                                }
-                                if ((ix + 1u) >= mHistoryMotTypeNum) {
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+    if (mpParentUnit == nullptr) {
+        return;
+    }
+    if (!mIsSetHistory) {
+        return;
+    }
+    u32 blendNum = mpParentUnit->getBlendNum();
+    u32 baseNum = mHistoryMotTypeNum + mBaseMotTypeStartNo;
+    u32 historyNum = mHistoryMotTypeNum + mHistoryMotTypeStartNo;
+    if (baseNum > blendNum || historyNum > blendNum) {
+        return;
+    }
+    for (u32 ix = 0; ix < mHistoryMotTypeNum && ix < MOT_TYPE_HISTORY_MAX; ++ix) {
+        mHistoryMotData[ix].motNo = 0xFFFF;
+        u32 motTypeNo = ix + mBaseMotTypeStartNo;
+        if (motTypeNo >= MOT_TYPE_NUM) {
+            break;
+        }
+        uModel::Motion* pMot = mpParentUnit->getMotion(static_cast<MOT_TYPE>(motTypeNo));
+        u32 motNo = pMot->getMotionNo();
+        if (motNo != 0xFFFF) {
+            mHistoryMotData[ix].motNo = motNo;
+            mHistoryMotData[ix].frame = pMot->getFrame();
+            mHistoryMotData[ix].frameMax = pMot->getFrameMax();
+            mHistoryMotData[ix].speed = pMot->getSpeed();
+            mHistoryMotData[ix].attr = pMot->getAttr();
+            mHistoryMotData[ix].blendRate = pMot->getBlendRate();
         }
     }
 }
@@ -210,12 +210,7 @@ void cpMotionHistory::setHistoryMotType(u32 baseStart, u32 historyStart, u32 typ
     mHistoryMotTypeNum = (typeNum <= 4u) ? typeNum : 4u;
 }
 
-inline cpMotionHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpMotionHistory::MyDTI cpMotionHistory::DTI("cpMotionHistory", &::cpComponent::DTI, 240ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cpMotionHistory::MyDTI::newInstance() const {
-    DDON_STUB("cpMotionHistory::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cpMotionHistory::getDTI() const {
+    return cpMotionHistory::DTI;
 }
 

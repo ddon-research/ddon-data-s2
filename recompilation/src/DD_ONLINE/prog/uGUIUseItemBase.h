@@ -383,10 +383,57 @@ inline uGUIUseItemBase::cGetItemInfo::cGetItemInfo() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rArchiveListArray.h"
 
 template <typename T>
 void uGUIUseItemBase::clearZero(T& data) {
     memset(&data, 0, sizeof(T));
+}
+
+inline MtAllocator* uGUIItemIcon::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIItemIcon::DTI);
+}
+
+inline void* uGUIItemIcon::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uGUIItemIcon::DTI.::MtDTI::getID());
+}
+
+inline uGUIItemIcon::uGUIItemIcon() : uGUIsMenuBase(0, false) {
+    mpGUIRes = nullptr;
+    setArcTag(rArchiveListArray::convTagId("uGUIPointer"), 0, false);
+}
+
+inline nGUIItem::cItemList& uGUIUseItemBase::getItemList() {
+    return mItemList;
+}
+
+inline bool uGUIUseItemBase::isShareDti(const MtDTI& dti) {
+    return mpShareUnit != nullptr && mpShareUnit->getDTI() == dti;
+}
+
+inline void uGUIUseItemBase::setDetailVisible(bool b) {
+    mDetailVisible = b;
+}
+
+inline void uGUIUseItemBase::setOutsidePriority(u32 n) {
+    mOutsidePriorty = n;
+}
+
+inline void uGUIUseItemBase::setSendCount(s32 n) {
+    mSendCount = n;
+}
+
+inline void uGUIUseItemBase::setShareUnit(uGUIUseItemBase* p) {
+    kindCast(mpShareUnit, p);
+}
+
+inline void uGUIUseItemBase::setUseEndShareUnit(bool result) {
+    mIsEndShareUnitUse = result;
+}
+
+inline void uGUIUseItemBase::setWaitServer(u32 flag) {
+    mItemList.setWaitFlag(flag);
+    setFlowId(FLOW_WAIT_SERVER);
 }
 
 inline uGUIUseItemBase::stPopup::stPopup() {

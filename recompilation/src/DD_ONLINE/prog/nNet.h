@@ -567,11 +567,44 @@ inline void nNet::cProgress::setCtrlIdx(nNet::cProgress::CTRL_IDX ctrlIdx) {
 }
 
 inline void nNet::cProgress::setState(nNet::STATE s) {
+    // unproven
     mState = s;
+}
+
+inline void nNet::cProgress::setValue(u32 v) {
+    mValue = v;
+}
+
+inline void nNet::cProgress::setWaitFlag(bool b) {
+    mWaitFlag = b;
 }
 
 inline nNet::cResult::cResult() {
     init();
+}
+
+inline bool nNet::cResult::isError() {
+    // unproven
+    return mState == STATE_ERROR;
+}
+
+inline bool nNet::cResult::isSuccess() {
+    // unproven
+    return mState == STATE_SUCCESS;
+}
+
+inline void nNet::cResult::resetError() {
+    mError.mNative = 0;
+    mError.mCause = 0;
+    mError.mNo = 0;
+}
+
+inline void nNet::cResult::setError(MtNetError* err) {
+    mError = *err;
+}
+
+__attribute__((used)) inline nNet::cResult::~cResult() {
+    // unproven
 }
 
 inline void* CDataClientPartyListInfo::operator new(size_t sz, u32 align) {

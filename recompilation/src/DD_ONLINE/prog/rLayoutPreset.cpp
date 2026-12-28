@@ -18,8 +18,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cLayoutPreset::getDTI() const {
-    return cLayoutPreset::DTI;
+inline cLayoutPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cLayoutPreset::MyDTI cLayoutPreset::DTI("cLayoutPreset", &::MtObject::DTI, 24ul, 0u, 0u);
+
+inline rLayoutPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLayoutPreset::MyDTI rLayoutPreset::DTI("rLayoutPreset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cLayoutPreset::MyDTI::newInstance() const {
+    return new (16u) cLayoutPreset;
 }
 
 void cLayoutPreset::createProperty(MtPropertyList& s) {
@@ -32,23 +40,23 @@ MtUI* cLayoutPreset::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline cLayoutPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cLayoutPreset::MyDTI cLayoutPreset::DTI("cLayoutPreset", &::MtObject::DTI, 24ul, 0u, 0u);
-
-MtObject* cLayoutPreset::MyDTI::newInstance() const {
-    return new (16u) cLayoutPreset;
-}
-
-const MtDTI& rLayoutPreset::getDTI() const {
-    return rLayoutPreset::DTI;
-}
-
 bool rLayoutPreset::loadData(MtDataReader& in, cLayoutPreset* pData) {
     nDDOIO::readData(in, pData->mKeyword);
     nDDOIO::readData(in, pData->mCtrlType);
     nDDOIO::readData(in, pData->mID);
     return true;
+}
+
+MtObject* rLayoutPreset::MyDTI::newInstance() const {
+    return new (16u) rLayoutPreset;
+}
+
+const MtDTI& cLayoutPreset::getDTI() const {
+    return cLayoutPreset::DTI;
+}
+
+const MtDTI& rLayoutPreset::getDTI() const {
+    return rLayoutPreset::DTI;
 }
 
 MT_CTSTR rLayoutPreset::getExt() const {
@@ -57,14 +65,6 @@ MT_CTSTR rLayoutPreset::getExt() const {
 
 u32 rLayoutPreset::getDataVersion() const {
     return 5;
-}
-
-inline rLayoutPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rLayoutPreset::MyDTI rLayoutPreset::DTI("rLayoutPreset", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rLayoutPreset::MyDTI::newInstance() const {
-    return new (16u) rLayoutPreset;
 }
 
 template cLayoutPreset* rTbl2<cLayoutPreset>::getData(unsigned int);

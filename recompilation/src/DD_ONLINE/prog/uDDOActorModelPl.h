@@ -43,6 +43,8 @@ using u8 = unsigned char;
 
 class uDDOActorModelPl : public uDDOActorModel
 {
+    friend class cpBakeJointHuman;
+    friend class cpCharacterEdit;
 public:
     enum UNIT_TYPE
     {
@@ -214,6 +216,15 @@ inline void* uDDOActorModelPl::cColorCtrl::operator new(size_t sz, void* p_addr)
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpJointEx2.h"
+#include "cpJointOrder.h"
+#include "../../XFramework/rFullbodyIKHuman2.h"
+#include "rJointEx2.h"
+#include "rJointOrder.h"
+#include "sArchiveManager.h"
+#include "sContextManager.h"
+#include "sEventManager.h"
+#include "../../XFramework/uFullbodyIKHuman2.h"
 
 inline MtAllocator* uDDOActorModelPl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uDDOActorModelPl::DTI);
@@ -221,6 +232,66 @@ inline MtAllocator* uDDOActorModelPl::getAllocator() {
 
 inline u32 uDDOActorModelPl::getUnitType() {
     return mUnitType;
+}
+
+inline void uDDOActorModelPl::initContext() {
+    switch (mUnitType) {
+    case UNIT_MY_PLAYER:
+        mpContext = sContextManager::getInstance()->getContextMyPlayer();
+        break;
+    case UNIT_OTHER_PLAYER:
+        if (mUnitNo < 8) {
+            mpContext = const_cast<cContextInstHm*>(sEventManager::getInstance()->mpContext[mUnitNo]);
+        }
+        break;
+    case UNIT_MAIN_PAWN:
+        if (mUnitNo < 4) {
+            mpContext = sContextManager::getInstance()->getMyPawnPartyContextSequential(mUnitNo, 0);
+            if (mpContext == nullptr) {
+                mpContext = sContextManager::getInstance()->getContextMyPlayer();
+            }
+        }
+        break;
+    }
+}
+
+inline void uDDOActorModelPl::initIK() {
+    if (mpFBIK != nullptr) {
+        cResource* pRes = sArchiveManager::getInstance()->createRes(rArchiveListArray::convTagId("Human"), rArchiveListArray::convSearchId("RES_ID_HUMAN_FBIK_HUMAN2"), 1, false);
+        if (pRes != nullptr) {
+            mpFBIK->init(this, static_cast<rFullbodyIKHuman2*>(pRes));
+            pRes->release();
+        }
+    }
+}
+
+inline void uDDOActorModelPl::initJointEx() {
+    cpJointEx2* pJE = static_cast<cpJointEx2*>(getRootComponent()->find(cpJointEx2::DTI, true, true));
+    if (pJE != nullptr) {
+        rJointEx2* pRes = static_cast<rJointEx2*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_PL000000_JEX2", 1, false));
+        if (pRes != nullptr) {
+            pJE->setResource(pRes);
+            pRes->release();
+        }
+    }
+}
+
+inline void uDDOActorModelPl::initJointOrder() {
+    cResource* pRes = sArchiveManager::getInstance()->createRes("Human", "RES_ID_PL_JNT_ORDER", 1, false);
+    if (pRes != nullptr) {
+        if (mpJointOrder != nullptr) {
+            mpJointOrder->setResource(static_cast<rJointOrder*>(pRes));
+        }
+        pRes->release();
+    }
+}
+
+inline void uDDOActorModelPl::initModel(u32 body_type) {
+    cResource* pRes = sArchiveManager::getInstance()->createRes("Human", "RES_ID_PL000000_00_MOD", 1, false);
+    if (pRes != nullptr) {
+        setModel(static_cast<rModel*>(pRes));
+        pRes->release();
+    }
 }
 
 inline void* uDDOActorModelPl::operator new(size_t sz, u32 align) {

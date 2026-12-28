@@ -39,8 +39,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestPartyManager::getDTI() const {
-    return cQuestPartyManager::DTI;
+inline cQuestPartyManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestPartyManager::MyDTI cQuestPartyManager::DTI("cQuestPartyManager", &::cQuestFunctionManagerBase::DTI, 48ul, 0u, 0u);
+
+inline cQuestPartyManager::cLeaderScheduleInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestPartyManager::cLeaderScheduleInfo::MyDTI cQuestPartyManager::cLeaderScheduleInfo::DTI("cQuestPartyManager::cLeaderScheduleInfo", &::nQuest::cScheduleInfo::DTI, 48ul, 0u, 0u);
+
+MtObject* cQuestPartyManager::MyDTI::newInstance() const {
+    return new (16u) cQuestPartyManager;
 }
 
 void* cQuestPartyManager::operator new(size_t sz, u32 align) {
@@ -61,6 +69,11 @@ void cQuestPartyManager::move() {
     mIsReqGetPartyQuestInfo = false;
 }
 
+__attribute__((weak)) void cQuestPartyManager::callbackGetPartyQuestProgressInfo(u32 errorCode) {
+    DDON_STUB("cQuestPartyManager::callbackGetPartyQuestProgressInfo")
+    /* stub */
+}
+
 void cQuestPartyManager::callbackEntryParty() {
     static_cast<cSetQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(static_cast<nQuest::QUEST_TYPE>(1)))->resetPartyMemberInfo();
     if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLeader()) {
@@ -68,44 +81,6 @@ void cQuestPartyManager::callbackEntryParty() {
         this->requestGetLeaderQuestInfo();
         this->mHasLeaderQuestInfo = false;
     }
-}
-
-__attribute__((weak)) void cQuestPartyManager::callbackLeaveParty() {
-    DDON_STUB("cQuestPartyManager::callbackLeaveParty")
-    /* stub */
-}
-
-void cQuestPartyManager::requestGetLeaderQuestInfo() {
-    sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
-    cQuestManagerBase* t1 = t0->getQuestManager(nQuest::QUEST_TYPE_SET);
-    unsigned long t3 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 0);
-    const u32 taskNum = t1->getQuestNum();
-    sQuestManagerExt* t5 = sQuestManagerExt::getInstance();
-    cQuestManagerBase* t6 = t5->getQuestManager(nQuest::QUEST_TYPE_SET);
-    cQuestManagerBase* v2_0;
-    if (taskNum == 0) {
-        v2_0 = t6;
-    } else {
-        cQuestManagerBase* v0_0 = t6;
-        for (unsigned int i0_3 = 0;;) {
-            unsigned long t8 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_0) + 0);
-            cQuestTask* pTask = v0_0->getQuestTask(i0_3);
-            if (!pTask->isMyOrder()) {
-                pTask->forceDelete();
-            }
-            sQuestManagerExt* t12 = sQuestManagerExt::getInstance();
-            cQuestManagerBase* t13 = t12->getQuestManager(nQuest::QUEST_TYPE_SET);
-            if (taskNum != (i0_3 + 1u)) {
-                v0_0 = t13;
-                i0_3 += 1u;
-            } else {
-                v2_0 = t13;
-                break;
-            }
-        }
-    }
-    v2_0->move();
-    mIsReqGetPartyQuestInfo = true;
 }
 
 void cQuestPartyManager::setHelperState() {
@@ -147,6 +122,86 @@ void cQuestPartyManager::setHelperState() {
     }
 }
 
+void cQuestPartyManager::requestGetLeaderQuestInfo() {
+    sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
+    cQuestManagerBase* t1 = t0->getQuestManager(nQuest::QUEST_TYPE_SET);
+    unsigned long t3 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 0);
+    const u32 taskNum = t1->getQuestNum();
+    sQuestManagerExt* t5 = sQuestManagerExt::getInstance();
+    cQuestManagerBase* t6 = t5->getQuestManager(nQuest::QUEST_TYPE_SET);
+    cQuestManagerBase* v2_0;
+    if (taskNum == 0) {
+        v2_0 = t6;
+    } else {
+        cQuestManagerBase* v0_0 = t6;
+        for (unsigned int i0_3 = 0;;) {
+            unsigned long t8 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_0) + 0);
+            cQuestTask* pTask = v0_0->getQuestTask(i0_3);
+            if (!pTask->isMyOrder()) {
+                pTask->forceDelete();
+            }
+            sQuestManagerExt* t12 = sQuestManagerExt::getInstance();
+            cQuestManagerBase* t13 = t12->getQuestManager(nQuest::QUEST_TYPE_SET);
+            if (taskNum != (i0_3 + 1u)) {
+                v0_0 = t13;
+                i0_3 += 1u;
+            } else {
+                v2_0 = t13;
+                break;
+            }
+        }
+    }
+    v2_0->move();
+    mIsReqGetPartyQuestInfo = true;
+}
+
+void cQuestPartyManager::callbackLeaveParty() {
+    sQuestManagerExt::getInstance()->getQuestSvNoticeMgr()->popNotice(cQuestSvNotQuestProgress::DTI);
+    sQuestManagerExt::getInstance()->getQuestSvNoticeMgr()->popNotice(cQuestSvNotPartyQuestProgress::DTI);
+    static_cast<cSetQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_SET))->resetPartyMemberInfo();
+    static_cast<cMainQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_MAIN))->resetSyncData(true);
+    bool isReqCancel = false;
+    const u32 questNum = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_SET)->getQuestNum();
+    for (u32 i = 0; i < questNum; i++) {
+        isReqCancel = false;
+        cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_SET)->getQuestTask(i);
+        if (pTask == nullptr) {
+            continue;
+        }
+        if (pTask->isMyOrder()) {
+            if (pTask->isWaitOrder()) {
+                sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_SET)->cancelWaitOrder(pTask, isReqCancel);
+            }
+        } else {
+            if (pTask->isWaitOrder()) {
+                sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_SET)->cancelWaitOrder(pTask, isReqCancel);
+            }
+            if (isReqCancel) {
+                pTask->requestCancel();
+            } else {
+                pTask->forceDelete();
+            }
+        }
+    }
+    for (u32 i = 0; i < nQuest::QUEST_TYPE_MANAGER_NUM; i++) {
+        cQuestManagerBase* pMgr = sQuestManagerExt::getInstance()->getQuestManager(static_cast<nQuest::QUEST_TYPE>(i));
+        if (pMgr == nullptr) {
+            continue;
+        }
+        const u32 questNum = pMgr->getQuestNum();
+        for (u32 j = 0; j < questNum; j++) {
+            cQuestTask* pTask = pMgr->getQuestTask(j);
+            if (pTask == nullptr) {
+                continue;
+            }
+            pTask->pushHelper();
+            pTask->setHelper(false);
+            pTask->setLeaderOrder(false);
+        }
+    }
+    mLeaderQuestArray.deleteAll(true);
+}
+
 void cQuestPartyManager::cancelWaitOrderQuest() {
     cQuestManagerBase* pMgr = sQuestManagerExt::getInstance()->getQuestManager(static_cast<nQuest::QUEST_TYPE>(1));
     if (pMgr == nullptr) {
@@ -172,9 +227,19 @@ void cQuestPartyManager::cancelWaitOrderQuest() {
     }
 }
 
-__attribute__((weak)) void cQuestPartyManager::callbackGetPartyQuestProgressInfo(u32 errorCode) {
-    DDON_STUB("cQuestPartyManager::callbackGetPartyQuestProgressInfo")
-    /* stub */
+void cQuestPartyManager::addLeaderOrderedQuest(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, bool hasOrdered) {
+    cLeaderScheduleInfo* pQuest = getLeadersQuestSchedule(scheduleId);
+    if (pQuest == nullptr) {
+        pQuest = new (16u) cLeaderScheduleInfo(questId, scheduleId);
+        if (pQuest == nullptr) {
+            return;
+        }
+        mLeaderQuestArray.add(pQuest);
+        sQuestManagerExt::getInstance()->loadQuestResource(questId);
+    }
+    if (hasOrdered) {
+        pQuest->order();
+    }
 }
 
 void cQuestPartyManager::callbackPartyQuestProgress(void* pPacket) {
@@ -212,6 +277,14 @@ __attribute__((weak)) void cQuestPartyManager::callbackPartyQuestComplete(void* 
     /* stub */
 }
 
+void cQuestPartyManager::removeLeaderOrderedQuest(nQuest::SCHEDULE_ID scheduleId) {
+    cLeaderScheduleInfo* pQuest = getLeadersQuestSchedule(scheduleId);
+    if (pQuest != nullptr) {
+        mLeaderQuestArray.erase(pQuest);
+        delete pQuest;
+    }
+}
+
 __attribute__((weak)) void cQuestPartyManager::callbackPartyChangeLeader(void* pPacket) {
     DDON_STUB("cQuestPartyManager::callbackPartyChangeLeader")
     /* stub */
@@ -246,16 +319,6 @@ bool cQuestPartyManager::hasLeaderQuestInfo() const {
     } else {
         return true;
     }
-}
-
-__attribute__((weak)) void cQuestPartyManager::removeLeaderOrderedQuest(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("cQuestPartyManager::removeLeaderOrderedQuest")
-    /* stub */
-}
-
-__attribute__((weak)) void cQuestPartyManager::addLeaderOrderedQuest(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, bool hasOrdered) {
-    DDON_STUB("cQuestPartyManager::addLeaderOrderedQuest")
-    /* stub */
 }
 
 nQuest::QUEST_ID cQuestPartyManager::getQuestId(nQuest::SCHEDULE_ID scheduleId) {
@@ -316,28 +379,20 @@ cQuestPartyManager::~cQuestPartyManager() {
 void cQuestPartyManager::createProperty(MtPropertyList& s) {
 }
 
-inline cQuestPartyManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cQuestPartyManager::MyDTI cQuestPartyManager::DTI("cQuestPartyManager", &::cQuestFunctionManagerBase::DTI, 48ul, 0u, 0u);
-
-MtObject* cQuestPartyManager::MyDTI::newInstance() const {
-    return new (16u) cQuestPartyManager;
-}
-
-const MtDTI& cQuestPartyManager::cLeaderScheduleInfo::getDTI() const {
-    return cQuestPartyManager::cLeaderScheduleInfo::DTI;
+MtObject* cQuestPartyManager::cLeaderScheduleInfo::MyDTI::newInstance() const {
+    return new (16u) cQuestPartyManager::cLeaderScheduleInfo;
 }
 
 void cQuestPartyManager::cLeaderScheduleInfo::createProperty(MtPropertyList& s) {
     this->nQuest::cScheduleInfo::createProperty(s);
 }
 
-inline cQuestPartyManager::cLeaderScheduleInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cQuestPartyManager::cLeaderScheduleInfo::getDTI() const {
+    return cQuestPartyManager::cLeaderScheduleInfo::DTI;
+}
 
-cQuestPartyManager::cLeaderScheduleInfo::MyDTI cQuestPartyManager::cLeaderScheduleInfo::DTI("cQuestPartyManager::cLeaderScheduleInfo", &::nQuest::cScheduleInfo::DTI, 48ul, 0u, 0u);
-
-MtObject* cQuestPartyManager::cLeaderScheduleInfo::MyDTI::newInstance() const {
-    return new (16u) cQuestPartyManager::cLeaderScheduleInfo;
+const MtDTI& cQuestPartyManager::getDTI() const {
+    return cQuestPartyManager::DTI;
 }
 
 template MtTypedArray<cQuestPartyManager::cLeaderScheduleInfo>::~MtTypedArray();

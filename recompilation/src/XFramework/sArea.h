@@ -81,6 +81,7 @@ class uGUIPopTopSel;
 class uHuman;
 class uShlArrow;
 class uStageCraftPawnCtrl;
+class uStageJointCtrl;
 class uStageJointMdl;
 class uStageMyRoom;
 
@@ -168,6 +169,7 @@ class sArea : public cSystem
     friend class uHuman;
     friend class uShlArrow;
     friend class uStageCraftPawnCtrl;
+    friend class uStageJointCtrl;
     friend class uStageJointMdl;
     friend class uStageMyRoom;
 public:
@@ -313,9 +315,21 @@ inline u32 sArea::getAreaCount() const {
     return mAreaPt;
 }
 
+inline const MtDTI& sArea::AreaInfo::getAreaDTI() const {
+    return *mpDTI;
+}
+
+inline sArea::AreaInfo* sArea::AreaInfo::getChild() {
+    return mpChild;
+}
+
 inline MT_CTSTR sArea::AreaInfo::getName() const {
     // unproven
     return mName;
+}
+
+inline sArea::AreaInfo* sArea::AreaInfo::getNext() {
+    return mpNext;
 }
 
 inline void sArea::operator delete(void* p_addr) {

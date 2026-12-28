@@ -2,6 +2,7 @@
 #include <new>
 #include "uTextureBlend.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtMath.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -17,11 +18,11 @@
 #define DDON_STUB(name)
 #endif
 
-void uTextureBlend::usage() {
+MtObject* uTextureBlend::MyDTI::newInstance() const {
+    return new (16u) uTextureBlend;
 }
 
-const MtDTI& uTextureBlend::getDTI() const {
-    return uTextureBlend::DTI;
+void uTextureBlend::usage() {
 }
 
 uTextureBlend::~uTextureBlend() {
@@ -40,11 +41,6 @@ uTextureBlend::~uTextureBlend() {
     mpSrcTex1 = nullptr;
 }
 
-__attribute__((weak)) void uTextureBlend::draw(cDraw* pdraw) {
-    DDON_STUB("uTextureBlend::draw")
-    /* stub */
-}
-
 void uTextureBlend::createProperty(MtPropertyList& s) {
     this->cUnit::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mBlendMode", &mBlendMode, 0u, 0u);
@@ -58,11 +54,43 @@ MtUI* uTextureBlend::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
+__attribute__((weak)) void uTextureBlend::draw(cDraw* pdraw) {
+    DDON_STUB("uTextureBlend::draw")
+    /* stub */
+}
+
+const MtDTI& uTextureBlend::getDTI() const {
+    return uTextureBlend::DTI;
+}
+
 inline uTextureBlend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uTextureBlend::MyDTI uTextureBlend::DTI("uTextureBlend", &::cUnit::DTI, 104ul, 0u, 0u);
 
-MtObject* uTextureBlend::MyDTI::newInstance() const {
-    return new (16u) uTextureBlend;
-}
+static MtFloat3 cube_vertex[24] = {
+    MtFloat3(1.0f, 1.0f, 1.0f),
+    MtFloat3(1.0f, 1.0f, -1.0f),
+    MtFloat3(1.0f, -1.0f, 1.0f),
+    MtFloat3(1.0f, -1.0f, -1.0f),
+    MtFloat3(-1.0f, 1.0f, -1.0f),
+    MtFloat3(-1.0f, 1.0f, 1.0f),
+    MtFloat3(-1.0f, -1.0f, -1.0f),
+    MtFloat3(-1.0f, -1.0f, 1.0f),
+    MtFloat3(-1.0f, 1.0f, -1.0f),
+    MtFloat3(1.0f, 1.0f, -1.0f),
+    MtFloat3(-1.0f, 1.0f, 1.0f),
+    MtFloat3(1.0f, 1.0f, 1.0f),
+    MtFloat3(-1.0f, -1.0f, 1.0f),
+    MtFloat3(1.0f, -1.0f, 1.0f),
+    MtFloat3(-1.0f, -1.0f, -1.0f),
+    MtFloat3(1.0f, -1.0f, -1.0f),
+    MtFloat3(-1.0f, 1.0f, 1.0f),
+    MtFloat3(1.0f, 1.0f, 1.0f),
+    MtFloat3(-1.0f, -1.0f, 1.0f),
+    MtFloat3(1.0f, -1.0f, 1.0f),
+    MtFloat3(1.0f, 1.0f, -1.0f),
+    MtFloat3(-1.0f, 1.0f, -1.0f),
+    MtFloat3(1.0f, -1.0f, -1.0f),
+    MtFloat3(-1.0f, -1.0f, -1.0f),
+};
 

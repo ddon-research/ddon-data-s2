@@ -151,7 +151,21 @@ inline void via::RequestList<T>::setDataPushEvent(RequestListUpdateEvent event) 
     mPushCallback = event;
 }
 
+inline bool via::Request::isExit() const {
+    return mExit;
+}
+
 inline bool via::Request::isResume() const {
     // unproven
     return mResume;
+}
+
+inline void via::Request::requestThread(void* param_ptr) {
+    if (mInitializeEvent != nullptr) {
+        (mObject->*mInitializeEvent)(param_ptr);
+    }
+    requestLoop(param_ptr);
+    if (mFinalizeEvent != nullptr) {
+        (mObject->*mFinalizeEvent)(param_ptr);
+    }
 }

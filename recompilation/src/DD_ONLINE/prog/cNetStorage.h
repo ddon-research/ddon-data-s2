@@ -184,6 +184,22 @@ inline void cNetStorage::setComId(u32 comId) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "cNetLoginServer.h"
+
+inline bool cNetStorage::load() {
+    // unproven
+    bool ans = false;
+    switch (mStorageType) {
+    case STORAGE_TYPE_CHAR:
+        ans = static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->sendGetCharacterInfo(static_cast<cCharacterData*>(mpBuf), mCharId);
+        break;
+    case STORAGE_TYPE_WORLD:
+        ans = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendGetWorldInfo();
+        break;
+    }
+    return ans;
+}
 
 inline void cNetStorage::resetReqCommand() {
     for (s32 i = 0; i < 4; i++) {
@@ -198,6 +214,7 @@ inline void cNetStorage::setErrorDialogFlag(bool flag) {
 }
 
 inline void cNetStorage::setStorageType(u32 type) {
+    // unproven
     mStorageType = type;
 }
 

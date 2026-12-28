@@ -1684,6 +1684,30 @@ inline nCaplink::cAchievementListInfo::cAchievementListInfo() : mId(-1), mExtend
     memset(mEndAt, 0, sizeof(mEndAt));
 }
 
+inline s8 nCaplink::cAchievementListInfo::getBit() const {
+    return mBit;
+}
+
+inline MT_CTSTR nCaplink::cAchievementListInfo::getDetail() const {
+    return mDetail;
+}
+
+inline s8 nCaplink::cAchievementListInfo::getDifficulty() const {
+    return mDifficulty;
+}
+
+inline MT_CTSTR nCaplink::cAchievementListInfo::getIconUrl() const {
+    return mIconUrl;
+}
+
+inline s32 nCaplink::cAchievementListInfo::getId() const {
+    return mId;
+}
+
+inline MT_CTSTR nCaplink::cAchievementListInfo::getText() const {
+    return mText;
+}
+
 inline nCaplink::cAchievementRelationInfo::cAchievementRelationInfo() : mAchievementId(-1), mExtended(-1), mExtendedCount(-1), mCategory(-1), mAlive(-1), mDifficulty(-1), mIndefinite(-1), mRewardCount(-1), mBit(-1), mAchievementCount(-1) {
     mRewardData.setAutoDelete(true);
     memset(mContentId, 0, sizeof(mContentId));
@@ -1811,6 +1835,10 @@ inline nCaplink::cContentInviteAvailableUserInfo::cContentInviteAvailableUserInf
     }
 }
 
+inline MT_CTSTR nCaplink::cContentInviteAvailableUserInfo::getUniqueId() const {
+    return mUniqueId;
+}
+
 inline MT_CTSTR nCaplink::cContentInviteUserInfo::getContentId() const {
     return mContentId;
 }
@@ -1821,6 +1849,10 @@ inline MT_CTSTR nCaplink::cContentInviteUserInfo::getCreateAt() const {
 
 inline MT_CTSTR nCaplink::cContentInviteUserInfo::getIcon() const {
     return mIcon;
+}
+
+inline MT_CTSTR nCaplink::cContentInviteUserInfo::getMessage() const {
+    return mMessage;
 }
 
 inline MT_CTSTR nCaplink::cContentInviteUserInfo::getNickname() const {
@@ -1876,6 +1908,11 @@ inline nCaplink::cFreeTagInfo::cFreeTagInfo(MT_CTSTR unique_id, s32 tag_id, s8 a
     }
 }
 
+inline MT_CTSTR nCaplink::cFreeTagInfo::getUniqueId() const {
+    // unproven
+    return mUniqueId;
+}
+
 inline MT_CTSTR nCaplink::cFriendEntryInfo::getIcon() const {
     return mIcon;
 }
@@ -1886,6 +1923,11 @@ inline MT_CTSTR nCaplink::cFriendEntryInfo::getNickname() const {
 
 inline MT_CTSTR nCaplink::cFriendEntryInfo::getRequestAt() const {
     return mRequestAt;
+}
+
+inline s32 nCaplink::cFriendEntryInfo::getStatus() const {
+    // unproven
+    return mStatus;
 }
 
 inline MT_CTSTR nCaplink::cFriendEntryInfo::getUniqueId() const {
@@ -1921,6 +1963,10 @@ inline MT_CTSTR nCaplink::cIgnoreUserInfo::getIgnoreAt() const {
     return mIgnoreAt;
 }
 
+inline MT_CTSTR nCaplink::cNotifyAppInfo::getNickname() const {
+    return mNickname;
+}
+
 inline nCaplink::cResourceInfo::cResourceInfo(s32 resource_id, s32 resource_category_id, s8 resource_tye, MT_CTSTR resource_tag, MT_CTSTR resource_url, s8 alive) {
     mResourceId = resource_id;
     mResourceCategoryId = resource_category_id;
@@ -1934,6 +1980,10 @@ inline nCaplink::cResourceInfo::cResourceInfo(s32 resource_id, s32 resource_cate
         memcpy(mResourceUrl, resource_url, strlen(resource_url));
     }
     mAlive = alive;
+}
+
+inline MT_CTSTR nCaplink::cResourceInfo::getResourceUrl() const {
+    return mResourceUrl;
 }
 
 inline nCaplink::cTagInfo::cTagInfo(s32 tag_id, MT_CTSTR tag_name) {
@@ -1953,6 +2003,17 @@ inline s32 nCaplink::cTagInfo::getTagId() const {
 inline MT_CTSTR nCaplink::cTagInfo::getTagName() const {
     // unproven
     return mTagName;
+}
+
+inline nCaplink::cTagVisibleInfo::cTagVisibleInfo(s32 tag_id, MT_CTSTR tag_name, s8 visible) {
+    // unproven
+    mTagId = tag_id;
+    memset(mTagName, 0, sizeof(mTagName));
+    size_t len = strlen(tag_name);
+    if (len <= sizeof(mTagName) - 1) {
+        memcpy(mTagName, tag_name, len);
+    }
+    mVisible = visible;
 }
 
 inline nCaplink::cUserBaseInfo::cUserBaseInfo() {
@@ -1980,6 +2041,10 @@ inline nCaplink::cUserBaseInfo::cUserBaseInfo(MT_CTSTR unique_id, MT_CTSTR nickn
 
 inline MT_CTSTR nCaplink::cUserBaseInfo::getIconNormalUrl() const {
     return mIconNormalUrl;
+}
+
+inline MT_CTSTR nCaplink::cUserBaseInfo::getIconSmallUrl() const {
+    return mIconSmallUrl;
 }
 
 inline MT_CTSTR nCaplink::cUserBaseInfo::getNickname() const {
@@ -2010,6 +2075,22 @@ inline nCaplink::cUserContentInfo::cUserContentInfo(MT_CTSTR content_id, MT_CTST
 
 inline nCaplink::cUserProfile::cUserProfile() {
     // unproven
+}
+
+inline s8 nCaplink::cUserProfile::getCaptalkPrivacy() const {
+    return mCaptalkPrivacy;
+}
+
+inline MT_CTSTR nCaplink::cUserProfile::getComment() const {
+    return mComment;
+}
+
+inline s8 nCaplink::cUserProfile::getFindSearch() const {
+    return mFindSearch;
+}
+
+inline s8 nCaplink::cUserProfile::getProfilePrivacy() const {
+    return mProfilePrivacy;
 }
 
 inline nCaplink::cWebsocketServerInfo::cWebsocketServerInfo(MT_CTSTR host_name, s32 port, MT_CTSTR path, s32 loadaverage, s32 connections, MT_CTSTR last_life_datetime) {

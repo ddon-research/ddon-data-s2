@@ -13,42 +13,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cEmAct015850AtkDashEnd::getDTI() const {
-    return cEmAct015850AtkDashEnd::DTI;
-}
-
-void cEmAct015850AtkDashEnd::move() {
-    this->cEmActAtkDashEnd::move();
-    if (!mpEnemy->isStatusRage()) {
-        mpEnemy->mMotion[0].mSpeed = 1.0f;
-    } else {
-        mpEnemy->mMotion[0].mSpeed = 1.3f;
-    }
-}
-
-MtObject* cEmAct015850AtkDashEnd::MyDTI::newInstance() const {
-    return new (16u) cEmAct015850AtkDashEnd;
-}
-
-const MtDTI& cEmAct015850AtkDashFinish::getDTI() const {
-    return cEmAct015850AtkDashFinish::DTI;
-}
-
-void cEmAct015850AtkDashFinish::move() {
-    this->cEmActAtkDashFinish::move();
-    if (!mpEnemy->isStatusRage()) {
-        mpEnemy->mMotion[0].mSpeed = 1.0f;
-    } else {
-        mpEnemy->mMotion[0].mSpeed = 1.3f;
-    }
-}
-
-MtObject* cEmAct015850AtkDashFinish::MyDTI::newInstance() const {
-    return new (16u) cEmAct015850AtkDashFinish;
-}
-
-const MtDTI& cEmAct015850AtkDashMove::getDTI() const {
-    return cEmAct015850AtkDashMove::DTI;
+MtObject* cEmAct015850AtkDashMove::MyDTI::newInstance() const {
+    return new (16u) cEmAct015850AtkDashMove;
 }
 
 void cEmAct015850AtkDashMove::move() {
@@ -60,8 +26,42 @@ void cEmAct015850AtkDashMove::move() {
     }
 }
 
-MtObject* cEmAct015850AtkDashMove::MyDTI::newInstance() const {
-    return new (16u) cEmAct015850AtkDashMove;
+MtObject* cEmAct015850AtkDashEnd::MyDTI::newInstance() const {
+    return new (16u) cEmAct015850AtkDashEnd;
+}
+
+void cEmAct015850AtkDashEnd::move() {
+    this->cEmActAtkDashEnd::move();
+    if (!mpEnemy->isStatusRage()) {
+        mpEnemy->mMotion[0].mSpeed = 1.0f;
+    } else {
+        mpEnemy->mMotion[0].mSpeed = 1.3f;
+    }
+}
+
+MtObject* cEmAct015850AtkDashFinish::MyDTI::newInstance() const {
+    return new (16u) cEmAct015850AtkDashFinish;
+}
+
+void cEmAct015850AtkDashFinish::move() {
+    this->cEmActAtkDashFinish::move();
+    if (!mpEnemy->isStatusRage()) {
+        mpEnemy->mMotion[0].mSpeed = 1.0f;
+    } else {
+        mpEnemy->mMotion[0].mSpeed = 1.3f;
+    }
+}
+
+const MtDTI& cEmAct015850AtkDashMove::getDTI() const {
+    return cEmAct015850AtkDashMove::DTI;
+}
+
+const MtDTI& cEmAct015850AtkDashEnd::getDTI() const {
+    return cEmAct015850AtkDashEnd::DTI;
+}
+
+const MtDTI& cEmAct015850AtkDashFinish::getDTI() const {
+    return cEmAct015850AtkDashFinish::DTI;
 }
 
 inline cEmAct015850AtkDashMove::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

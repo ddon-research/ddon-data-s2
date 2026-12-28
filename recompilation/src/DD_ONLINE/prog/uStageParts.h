@@ -345,7 +345,10 @@ inline uSoundOcclusion* uStagePartsMdl::getSoundOcclusion() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cContextInstance.h"
+#include "cContextInterface.h"
 #include "../../XFramework/cResource.h"
+#include "cStageCtrl.h"
 #include "../../XFramework/cZoneLayout.h"
 #include "../../XFramework/rNavigationMesh.h"
 #include "rOccluderExt.h"
@@ -353,14 +356,119 @@ inline uSoundOcclusion* uStagePartsMdl::getSoundOcclusion() {
 #include "../../XFramework/sAI.h"
 #include "sAIExt.h"
 #include "sArchiveManager.h"
+#include "sContextManager.h"
+#include "sGame.h"
 #include "../../XFramework/sOccluder.h"
 #include "sOccluderExt.h"
+#include "sPlayerManager.h"
+#include "uHuman.h"
+#include "uPlayer.h"
+
+#include <stdio.h>
+inline u32 uStagePartsCtrl::getArcTag(s32 areaNo) {
+    if (mpStageResource != nullptr && mpStageResource->getParts() != nullptr) {
+        MT_CHAR path[256];
+        MtFilePath filepath(mpStageResource->getParts()->getPath());
+        MT_CTSTR title = filepath.getFileTitle();
+        snprintf(path, sizeof(path), "%s_%02d", title, areaNo);
+        return rArchiveListArray::convTagId(path);
+    }
+    return 0;
+}
+
+inline f32 uStagePartsCtrl::getAreaDelta() const {
+    if (mpStageResource != nullptr && mpStageResource->getParts() != nullptr) {
+        return mpStageResource->getParts()->getDelta();
+    }
+    return 0.0f;
+}
+
+inline f32 uStagePartsCtrl::getAreaOffsetZ(u32 areaNo) const {
+    rStageCustomParts::Info* pinfo = getInfo(areaNo);
+    if (pinfo != nullptr) {
+        return pinfo->mOffsetZ;
+    }
+    return 0.0f;
+}
+
+inline u32 uStagePartsCtrl::getAreaType(u32 areaNo) const {
+    rStageCustomParts::Info* pinfo = getInfo(areaNo);
+    if (pinfo == nullptr) {
+        return 0;
+    }
+    return pinfo->mType;
+}
+
+inline s32 uStagePartsCtrl::getDepth(u32 idx) const {
+    cStageCtrl::Area* area = sGame::getInstance()->getStageCtrl().getArea(idx);
+    if (area) { return area->mDepth; }
+    return 0;
+}
+
+inline MT_CTSTR uStagePartsCtrl::getEffSbcPath(s32 areaNo, u32 idx) const {
+    rStageCustomParts::Info* pinfo = getInfo(areaNo);
+    if (pinfo == nullptr) {
+        return nullptr;
+    }
+    return pinfo->mEffSbc[idx];
+}
+
+inline MT_CTSTR uStagePartsCtrl::getEpvPath(s32 areaNo) const {
+    rStageCustomParts::Info* pinfo = getInfo(areaNo);
+    if (pinfo == nullptr) {
+        return nullptr;
+    }
+    return pinfo->getEpvName();
+}
 
 inline rStageCustomParts::Info* uStagePartsCtrl::getInfo(s32 areaNo) const {
     if (mpStageResource == nullptr) {
         return nullptr;
     }
     return mpStageResource->getAreaInfo(areaNo);
+}
+
+inline MT_CTSTR uStagePartsCtrl::getLightSdlPath(s32 areaNo) const {
+    rStageCustomParts::Info* pinfo = getInfo(areaNo);
+    if (pinfo == nullptr) {
+        return nullptr;
+    }
+    return pinfo->getLightName();
+}
+
+inline MtVector3 uStagePartsCtrl::getMyPlayerPos() const {
+    MtVector3 pos(MtVector3::Zero);
+    uHuman* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPl != nullptr) {
+        pos = pPl->getWorldPos();
+    } else {
+        cContextInstHm* pContext = sContextManager::getInstance()->getContextMyPlayer();
+        if (pContext != nullptr) {
+            pos = cContextInterface::getNetPos(pContext, nullptr);
+        }
+    }
+    return pos;
+}
+
+inline MT_CTSTR uStagePartsCtrl::getScrSbcPath(s32 areaNo, u32 idx) const {
+    rStageCustomParts::Info* pinfo = getInfo(areaNo);
+    if (pinfo == nullptr) {
+        return nullptr;
+    }
+    return pinfo->mScrSbc[idx];
+}
+
+inline u64 uStagePartsCtrl::getSoundAreaInfo(s32 areaNo) const {
+    rStageCustomParts::Info* pinfo = getInfo(areaNo);
+    if (pinfo == nullptr) {
+        return 0;
+    }
+    return pinfo->getSoundAreaInfo();
+}
+
+inline bool uStagePartsCtrl::isEmptyArea(const u32 areaIdx) const {
+    const u32 areaType = getAreaType(areaIdx);
+    return (areaType & 0x40) != 0;
 }
 
 inline u32 uStagePartsCtrl::uStageCustomCtrlGetCustomAreaList(const s32 areaZ, s32* list, const u32 list_max) {

@@ -122,6 +122,15 @@ inline void* uGUIStorage::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uGUIStorage::DTI.getID());
 }
 
+inline void uGUIStorage::setupToggleBtn() {
+    mRefToggle.setup(this, getInstance(61, false), 0, 2, getToggleType(), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), getToggleSwitchMsg()));
+    cControl* pCtrl = mRefToggle.getCtrl();
+    if (pCtrl != nullptr) {
+        pCtrl->setMessageEvent(&uGUIStorage::evCtrlToggle, static_cast<nGUIExt::MSG_REASON>(4), nullptr);
+        pCtrl->setMessageEvent(&uGUIStorage::evCtrlToggle, static_cast<nGUIExt::MSG_REASON>(37), nullptr);
+    }
+}
+
 inline void uGUIStorage::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIStorage::DTI)->memFree(p_addr);
 }

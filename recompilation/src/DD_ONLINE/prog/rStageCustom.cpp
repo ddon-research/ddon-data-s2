@@ -22,8 +22,18 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rStageCustom::getDTI() const {
-    return rStageCustom::DTI;
+MtObject* rStageCustom::Area::MyDTI::newInstance() const {
+    return new (16u) rStageCustom::Area;
+}
+
+void rStageCustom::Area::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mAreaNo", &mAreaNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFilterNo", &mFilterNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
+}
+
+MtObject* rStageCustom::MyDTI::newInstance() const {
+    return new (16u) rStageCustom;
 }
 
 rStageCustom::~rStageCustom() {
@@ -44,10 +54,6 @@ rStageCustom::~rStageCustom() {
     MtMemoryAllocator::getAllocator(rStageCustom::DTI)->memFree(static_cast<void*>(mpArrayArea));
     mpArrayArea = nullptr;
     mArrayAreaNum = 0;
-}
-
-MT_CTSTR rStageCustom::getExt() const {
-    return "sca";
 }
 
 bool rStageCustom::load(MtStream& in) {
@@ -101,18 +107,6 @@ bool rStageCustom::save(MtStream& out) {
     return true;
 }
 
-rStageCustom::Area* rStageCustom::getArea(u32 index) const {
-    if (index < getAreaNum()) {
-        return &mpArrayArea[index];
-    } else {
-        return nullptr;
-    }
-}
-
-u32 rStageCustom::getAreaNum() const {
-    return mArrayAreaNum;
-}
-
 rStageCustomParts::Info* rStageCustom::getAreaInfo(s32 areaNo) const {
     if (mprParts != nullptr) {
         return mprParts->searchInfo(static_cast<u32>(areaNo));
@@ -137,22 +131,28 @@ void rStageCustom::getPartsName(MtString& fname) const {
     }
 }
 
-MtObject* rStageCustom::MyDTI::newInstance() const {
-    return new (16u) rStageCustom;
+const MtDTI& rStageCustom::getDTI() const {
+    return rStageCustom::DTI;
+}
+
+MT_CTSTR rStageCustom::getExt() const {
+    return "sca";
+}
+
+rStageCustom::Area* rStageCustom::getArea(u32 index) const {
+    if (index < getAreaNum()) {
+        return &mpArrayArea[index];
+    } else {
+        return nullptr;
+    }
+}
+
+u32 rStageCustom::getAreaNum() const {
+    return mArrayAreaNum;
 }
 
 const MtDTI& rStageCustom::Area::getDTI() const {
     return rStageCustom::Area::DTI;
-}
-
-void rStageCustom::Area::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mAreaNo", &mAreaNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mFilterNo", &mFilterNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mGroupNo", &mGroupNo, 0u, 0u);
-}
-
-MtObject* rStageCustom::Area::MyDTI::newInstance() const {
-    return new (16u) rStageCustom::Area;
 }
 
 inline rStageCustom::Area::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

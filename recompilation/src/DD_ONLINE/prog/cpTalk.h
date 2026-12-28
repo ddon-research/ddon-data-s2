@@ -213,7 +213,9 @@ inline void cpTalk::onTalkedSituationTalk() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
+#include "cpActionRequest.h"
 #include "../../XFramework/sArea.h"
+#include "uControlNpc.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
 #include "uNpc.h"
@@ -222,8 +224,73 @@ inline MT_CTSTR cpTalk::getName() const {
     return mName;
 }
 
+inline void cpTalk::initTalk() {
+    initTurnTarget();
+}
+
+inline void cpTalk::initTurnTarget() {
+    uDDOModel* pModel = static_cast<uDDOModel*>(getOwner());
+    if (pModel == nullptr) {
+        return;
+    }
+    uControlNpc* pCtrlNpc = pModel->getCtrlNpc();
+    if (pCtrlNpc == nullptr) {
+        return;
+    }
+    if (pCtrlNpc->getDefTurnType() == 0) {
+        pCtrlNpc->setEnableTalkAct(true);
+        return;
+    }
+    pCtrlNpc->setEnableTalkAct(false);
+    cpComponent* pRoot = pModel->getRootComponent();
+    if (pRoot == nullptr) {
+        return;
+    }
+    cpActionRequest* pAction = static_cast<cpActionRequest*>(pRoot->find(cpActionRequest::DTI, true, true));
+    if (pAction == nullptr) {
+        return;
+    }
+    if (pModel->isEnemy()) {
+        pAction->requestArgAction(98, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    } else {
+        pAction->requestArgAction(381, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    }
+}
+
 inline bool cpTalk::isTalkedSituationTalk() {
     return mIsTalkedSituationTalk;
+}
+
+inline void cpTalk::moveFace_eyeClose() {
+    uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner());
+    if (pOwner->getCtrlNpc() != nullptr && !pOwner->getCtrlNpc()->isEyeClose()) { mRno0 = 0; }
+    if (pOwner->isNpc()) { pOwner->setDDOMotion(MOT_BLEND2, 0xb00, true, 5, -1.0f, 3.0f, 0.0f); }
+}
+
+inline void cpTalk::moveFace_talk() {
+    switch (mRno1) {
+    case 0: mRno1 = 1; break;
+    case 1: {
+        bool isFinish = false;
+        if (mVoiceHandle != 0) {
+            if (static_cast<sSoundExt*>(sSound::getInstance())->getVoiceStatus(mVoiceHandle) == 3) { isFinish = true; }
+        } else {
+            mFaceMotFrame -= sMain::getInstance()->mDeltaTime;
+            if (mFaceMotFrame < 0.0f) { isFinish = true; }
+        }
+        if (isFinish) {
+            uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner());
+            if (pOwner != nullptr && pOwner->isNpc()) {
+                pOwner->setDDOMotion(MOT_BLEND2, 0xb00, true, 5, -1.0f, 0.0f, 1.0f);
+            }
+            if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isFsmEventPlay()) { mRno0 = 2; }
+            else { mRno0 = 0; }
+            mRno1 = 0;
+            mVoiceHandle = 0;
+        }
+        break;
+    }
+    }
 }
 
 inline void cpTalk::setDefMotForce() {
@@ -239,6 +306,14 @@ inline void cpTalk::setDefMotForce() {
             }
         }
     }
+}
+
+inline void cpTalk::setName(MT_CTSTR name) {
+    mName = name;
+}
+
+inline void cpTalk::setNpcId(s32 npcId) {
+    this->mNpcId = npcId;
 }
 
 inline MtAllocator* cpTalk::getAllocator() {

@@ -10,8 +10,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataGoodsParam::getDTI() const {
-    return CDataGoodsParam::DTI;
+MtObject* CDataGoodsParam::MyDTI::newInstance() const {
+    return new (16u) CDataGoodsParam;
 }
 
 void* CDataGoodsParam::operator new(size_t sz, u32 align) {
@@ -22,32 +22,32 @@ void CDataGoodsParam::operator delete(void* p_addr) {
     CDataGoodsParam::getAllocator()->memFree(p_addr);
 }
 
-MtObject* CDataGoodsParam::MyDTI::newInstance() const {
-    return new (16u) CDataGoodsParam;
-}
-
-const MtDTI& CDataInnParam::getDTI() const {
-    return CDataInnParam::DTI;
+MtObject* CDataShopParam::MyDTI::newInstance() const {
+    return new (16u) CDataShopParam;
 }
 
 MtObject* CDataInnParam::MyDTI::newInstance() const {
     return new (16u) CDataInnParam;
 }
 
+MtObject* CDataJobValueShopItemMaster::MyDTI::newInstance() const {
+    return new (16u) CDataJobValueShopItemMaster;
+}
+
 const MtDTI& CDataJobValueShopItemMaster::getDTI() const {
     return CDataJobValueShopItemMaster::DTI;
 }
 
-MtObject* CDataJobValueShopItemMaster::MyDTI::newInstance() const {
-    return new (16u) CDataJobValueShopItemMaster;
+const MtDTI& CDataInnParam::getDTI() const {
+    return CDataInnParam::DTI;
 }
 
 const MtDTI& CDataShopParam::getDTI() const {
     return CDataShopParam::DTI;
 }
 
-MtObject* CDataShopParam::MyDTI::newInstance() const {
-    return new (16u) CDataShopParam;
+const MtDTI& CDataGoodsParam::getDTI() const {
+    return CDataGoodsParam::DTI;
 }
 
 inline CDataGoodsParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

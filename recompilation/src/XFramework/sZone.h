@@ -271,12 +271,23 @@ inline u32 sZone::checkPriority(cZoneListener& TargetListener, nZone::cLayoutEle
     return CHECK_PRIORITY_NONE;
 }
 
+inline cZoneLayout* sZone::getZoneLayout(u32 index) {
+    if (index < mZoneLayoutArray.length()) {
+        return static_cast<cZoneLayout*>(mZoneLayoutArray.at(index));
+    }
+    return nullptr;
+}
+
 inline cZoneLayout* sZone::getZoneLayoutFromHandle(u32 handle) {
     // unproven
     if (handle < mZoneLayoutArray.size()) {
         return static_cast<cZoneLayout*>(mZoneLayoutArray.mpArray[handle]);
     }
     return nullptr;
+}
+
+inline u32 sZone::getZoneLayoutNum() const {
+    return mZoneLayoutArray.length();
 }
 
 inline void sZone::lockFunc(sZone::LOCK_TYPE type) {

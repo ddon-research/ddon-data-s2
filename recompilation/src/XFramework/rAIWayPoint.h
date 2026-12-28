@@ -26,6 +26,7 @@ class MtString;
 class MtUI;
 class MtVector3;
 class cAIQuadTree;
+class cAISvWayPathFinding;
 
 // Declarations
 class rAIWayPoint;
@@ -77,6 +78,7 @@ public:
 public:
     class Node : public MtObject
     {
+        friend class cAISvWayPathFinding;
     public:
         enum GEOMETRY_TYPE
         {
@@ -425,6 +427,30 @@ inline rAIWayPoint::Group::Group() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline f32 rAIWayPoint::Link::getCost() {
+    // unproven
+    return mCost;
+}
+
+inline u32 rAIWayPoint::Link::getID() {
+    // unproven
+    return mID;
+}
+
+inline void rAIWayPoint::Link::setCost(f32 cost) {
+    // unproven
+    mCost = cost;
+}
+
+inline void rAIWayPoint::Link::setID(u32 id) {
+    // unproven
+    mID = id;
+}
+
+inline MtAllocator* rAIWayPoint::Node::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
 
 inline void* rAIWayPoint::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rAIWayPoint::DTI)->memAlloc(sz, align, ::rAIWayPoint::DTI.::MtDTI::mID);

@@ -8,6 +8,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
+#include "cCharacterData.h"
 #include "cMenuBase.h"
 #include "cTalkMsgData.h"
 #include "cTalkState.h"
@@ -27,8 +28,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStateAreaMaster::getDTI() const {
-    return cTalkStateAreaMaster::DTI;
+inline cTalkStateAreaMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStateAreaMaster::MyDTI cTalkStateAreaMaster::DTI("cTalkStateAreaMaster", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStateAreaMaster::MyDTI::newInstance() const {
+    return new (16u) cTalkStateAreaMaster;
 }
 
 void* cTalkStateAreaMaster::operator new(size_t sz, u32 align) {
@@ -48,82 +53,29 @@ void cTalkStateAreaMaster::finalize() {
 }
 
 void cTalkStateAreaMaster::update() {
-    // Approximate from the ELF
-    this->cTalkState::update();
-    u8 t0 = getRno0();
-    switch (t0) {
-        case 0:
-        {
-            sGame* t1 = sGame::mpInstance;
-            u32 t2 = t1->getArea(static_cast<MtVector3*>(nullptr));
-            if (((t1->mCharData.mCharData.mAreaMasterInfo.mAreaMasterTalked[t2 >> 5] >> (t2 & 31u)) & 1u) == 0) {
-                setRno0(static_cast<u8>(1), static_cast<u8>(0));
-            } else {
-                setRno0(static_cast<u8>(4), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 1:
-        {
-            routineFirstTalkInit();
-            break;
-        }
-        case 2:
-        {
-            if (static_cast<sGUIExt*>(sGUI::mpInstance)->isNpcWindowEnd()) {
-                setRno0(static_cast<u8>(3), static_cast<u8>(0));
-            }
-            break;
-        }
-        case 3:
-        {
-            sGame* t3 = sGame::mpInstance;
-            u32 t4 = t3->getArea(static_cast<MtVector3*>(nullptr));
-            t3->mCharData.mCharData.mAreaMasterInfo.mAreaMasterTalked[t4 >> 5] = static_cast<unsigned int>(static_cast<unsigned long>(t3->mCharData.mCharData.mAreaMasterInfo.mAreaMasterTalked[t4 >> 5]) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(t4) & 31)));
-            setRno0(static_cast<u8>(4), static_cast<u8>(0));
-            break;
-        }
-        case 4:
-        {
-            routineUIInit();
-            break;
-        }
-        case 5:
-        {
-            if (((sMenu::mpInstance)->mMenuAreaMaster.cMenuAreaMaster::moveAreaMaster() & -2) == 2) {
-                setRno0(static_cast<u8>(6), static_cast<u8>(0));
-                if (sMenu::getInstance()->mMenuAreaMasterRankUp.getRequestMessage() > -1) {
-                    sTalkManager::getInstance()->requestMessageFromGroupSerial(static_cast<u32>(sMenu::getInstance()->mMenuAreaMasterRankUp.getRequestMessage()));
-                    sMenu::getInstance()->mMenuAreaMasterRankUp.mRequestMessage = -1;
-                } else {
-                    if (sMenu::getInstance()->mMenuAreaMaster.getSuppliesTalkMsgNo() > -1) {
-                        sTalkManager::getInstance()->requestMessageFromGroupType(static_cast<u32>(sMenu::getInstance()->mMenuAreaMaster.getSuppliesTalkMsgNo()));
-                        sMenu::getInstance()->mMenuAreaMaster.mSuppliesTalkMsgNo = -1;
-                    }
-                }
-            } else {
-                if (sMenu::getInstance()->mMenuAreaMasterRankUp.getRequestMessage() > -1) {
-                    sTalkManager::getInstance()->requestMessageFromGroupSerial(static_cast<u32>(sMenu::getInstance()->mMenuAreaMasterRankUp.getRequestMessage()));
-                    sMenu::getInstance()->mMenuAreaMasterRankUp.mRequestMessage = -1;
-                } else {
-                    if (sMenu::getInstance()->mMenuAreaMaster.getSuppliesTalkMsgNo() > -1) {
-                        sTalkManager::getInstance()->requestMessageFromGroupType(static_cast<u32>(sMenu::getInstance()->mMenuAreaMaster.getSuppliesTalkMsgNo()));
-                        sMenu::getInstance()->mMenuAreaMaster.mSuppliesTalkMsgNo = -1;
-                    }
-                }
-            }
-            break;
-        }
-        case 6:
-        {
-            static_cast<sGUIExt*>(sGUI::mpInstance)->deleteShopTitle();
-            talkEnd();
-            break;
-        }
-        default:
-        {
-            break;
-        }
+    cTalkState::update();
+    switch (getRno0()) {
+    case R0_START:
+        routineStart();
+        break;
+    case R0_FIRST_TALK_INIT:
+        routineFirstTalkInit();
+        break;
+    case R0_FIRST_TALK_DISP:
+        routineFirstTalkDisp();
+        break;
+    case R0_FIRST_TALK_END:
+        routineFirstTalkEnd();
+        break;
+    case R0_UI_INIT:
+        routineUIInit();
+        break;
+    case R0_UI_MAIN:
+        routineUIMain();
+        break;
+    case R0_END:
+        routineEnd();
+        break;
     }
 }
 
@@ -144,9 +96,17 @@ void cTalkStateAreaMaster::routineFirstTalkInit() {
     }
 }
 
-__attribute__((weak)) void cTalkStateAreaMaster::routineUIInit() {
-    DDON_STUB("cTalkStateAreaMaster::routineUIInit")
-    /* stub */
+void cTalkStateAreaMaster::routineUIInit() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->createShopTitle(sGUIExt::SHOPTITLE_TYPE::AREA_MASTER, sGUIExt::SHOPTITLE_TYPE::GOLD);
+    uNpc* pNpc = static_cast<uNpc*>(sTalkManager::getInstance()->getTalkTarget());
+    if (pNpc != nullptr) {
+        MtVector3 pos = pNpc->getPos();
+        u32 areaId = sGame::getInstance()->getArea(&pos);
+        sQuestManagerExt::getInstance()->setAreaId(areaId);
+    }
+    sMenu::getInstance()->getMenuAreaMaster()->initAreaMaster();
+    sQuestManagerExt::getInstance()->notifyOpenAreaMaster();
+    setRno0(R0_UI_MAIN, 0);
 }
 
 cTalkStateAreaMaster::cTalkStateAreaMaster() {
@@ -158,11 +118,7 @@ cTalkStateAreaMaster::~cTalkStateAreaMaster() {
 void cTalkStateAreaMaster::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStateAreaMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStateAreaMaster::MyDTI cTalkStateAreaMaster::DTI("cTalkStateAreaMaster", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStateAreaMaster::MyDTI::newInstance() const {
-    return new (16u) cTalkStateAreaMaster;
+const MtDTI& cTalkStateAreaMaster::getDTI() const {
+    return cTalkStateAreaMaster::DTI;
 }
 

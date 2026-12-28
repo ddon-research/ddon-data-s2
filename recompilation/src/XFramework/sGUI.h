@@ -89,7 +89,6 @@ class uGUIArisenCardPop;
 class uGUIBase;
 class uGUIBazaar;
 class uGUIBazaarItemSearch;
-class uGUIBazaarPopItemList;
 class uGUIBoxGachaInfo;
 class uGUIBrowserBG;
 class uGUICaplinkFriendList;
@@ -110,6 +109,7 @@ class uGUIJobSelect;
 class uGUIJobSelectCommon;
 class uGUIMap;
 class uGUIMapMini;
+class uGUIMenuTutorial;
 class uGUINewspaper;
 class uGUIPSStore;
 class uGUIPawnExpedition;
@@ -196,7 +196,6 @@ class sGUI : public cSystem
     friend class uGUIBase;
     friend class uGUIBazaar;
     friend class uGUIBazaarItemSearch;
-    friend class uGUIBazaarPopItemList;
     friend class uGUIBoxGachaInfo;
     friend class uGUIBrowserBG;
     friend class uGUICaplinkFriendList;
@@ -217,6 +216,7 @@ class sGUI : public cSystem
     friend class uGUIJobSelectCommon;
     friend class uGUIMap;
     friend class uGUIMapMini;
+    friend class uGUIMenuTutorial;
     friend class uGUINewspaper;
     friend class uGUIPSStore;
     friend class uGUIPawnExpedition;
@@ -520,6 +520,26 @@ inline nDraw::VertexBuffer* sGUI::getVertexBuffer() const {
 
 inline nDraw::IndexBuffer* sGUI::getIndexBuffer() const {
     return mpIndexBuffer[mBufferIndex];
+}
+
+inline void* sGUI::getVertexBuffer(nGUI::BufferObject& bufferObject) const {
+    if (bufferObject.isValid()) {
+        return static_cast<u8*>(mpVertexBufferTop) + bufferObject.pos;
+    }
+    return nullptr;
+}
+
+inline bool sGUI::isUpdateBuffer(nGUI::BufferObject& bufferObject) const {
+    return (bufferObject.update & getBufferIndexBit()) != 0;
+}
+
+__attribute__((used)) inline bool sGUI::isUseIconFontFilter() const {
+    // unproven
+    return (mAttr & ATTR_USE_ICONFONTFILTER) != 0;
+}
+
+inline void sGUI::resetUpdateBuffer(nGUI::BufferObject& bufferObject) const {
+    bufferObject.update &= ~getBufferIndexBit();
 }
 
 inline MtAllocator* sGUI::getAllocator() {

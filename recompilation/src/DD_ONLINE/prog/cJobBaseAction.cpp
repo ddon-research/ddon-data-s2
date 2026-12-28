@@ -14,8 +14,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cJobActBase::getDTI() const {
-    return cJobActBase::DTI;
+inline cJobActBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cJobActBase::MyDTI cJobActBase::DTI("cJobActBase", &::cHumanActBase::DTI, 72ul, 0u, 0u);
+
+MtObject* cJobActBase::MyDTI::newInstance() const {
+    return new (16u) cJobActBase;
 }
 
 void cJobActBase::init() {
@@ -35,11 +39,7 @@ void cJobActBase::final() {
     this->cHumanActBase::final();
 }
 
-inline cJobActBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cJobActBase::MyDTI cJobActBase::DTI("cJobActBase", &::cHumanActBase::DTI, 72ul, 0u, 0u);
-
-MtObject* cJobActBase::MyDTI::newInstance() const {
-    return new (16u) cJobActBase;
+const MtDTI& cJobActBase::getDTI() const {
+    return cJobActBase::DTI;
 }
 

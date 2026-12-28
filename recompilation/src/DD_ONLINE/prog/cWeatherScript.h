@@ -150,6 +150,80 @@ inline cWeatherScriptCmdCtrl::cWeatherScriptCmdCtrl() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cWeatherScript::beginScriptCore(cWeatherScriptCmdCtrlArray& script) {
+    u32 num = script.length();
+    for (u32 i = 0; i < num; i++) {
+        cWeatherScriptCmdCtrl* p_ctrl = script[i];
+        if (p_ctrl != nullptr) {
+            p_ctrl->beginCtrl(mScriptIO);
+        }
+    }
+}
+
+inline void cWeatherScript::endScriptCore(cWeatherScriptCmdCtrlArray& script) {
+    u32 num = script.length();
+    for (u32 i = 0; i < num; i++) {
+        cWeatherScriptCmdCtrl* p_ctrl = script[i];
+        if (p_ctrl != nullptr) {
+            p_ctrl->endCtrl(mScriptIO);
+        }
+    }
+}
+
+inline void cWeatherScript::setScriptMoveEnable(bool b) {
+    mScriptMoveEnable = b;
+}
+
+inline void cWeatherScriptCmdCtrl::beginCtrl(cWeatherScriptIO& io) {
+    mStatus = STATUS_WAIT;
+}
+
+inline void cWeatherScriptCmdCtrl::endCtrl(cWeatherScriptIO& io) {
+    if (mStatus == STATUS_UPDATE || mStatus == STATUS_END_WAIT) {
+        const cWeatherScriptCmd* p_cmd = mpCmd;
+        if (p_cmd != nullptr) {
+            p_cmd->endCmd(io);
+        }
+    }
+    mStatus = STATUS_END;
+}
+
+inline MtAllocator* cWeatherScriptCmdCtrl::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cWeatherScriptCmdCtrl::DTI);
+}
+
+inline bool cWeatherScriptCmdCtrl::isEnd() {
+    return mStatus == STATUS_END_WAIT || mStatus == STATUS_END;
+}
+
+inline void cWeatherScriptCmdCtrl::setupCtrl(const cWeatherScriptCmd* pCmd, cWeatherScriptIO& io) {
+    mpCmd = pCmd;
+    mStatus = STATUS_WAIT;
+}
+
+inline void cWeatherScriptCmdCtrl::updateCtrl(cWeatherScriptIO& io) {
+    const cWeatherScriptCmd* p_cmd = mpCmd;
+    if (p_cmd == nullptr) {
+        return;
+    }
+    switch (mStatus) {
+    case STATUS_WAIT:
+        if (p_cmd->mBeginFrame > io.mMoveFrame) {
+            break;
+        }
+        p_cmd->setupCmd(io);
+        mStatus = STATUS_UPDATE;
+    case STATUS_UPDATE:
+        if (p_cmd->mEndFrame > 0.0f && io.mMoveFrame > p_cmd->mEndFrame) {
+            mStatus = STATUS_END_WAIT;
+        } else if (p_cmd->isUpdateForceEnd() || p_cmd->updateCmd(io)) {
+            mStatus = STATUS_END_WAIT;
+        }
+        break;
+    }
+}
+
 inline void* cWeatherScript::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cWeatherScript::DTI)->memAlloc(sz, align, ::cWeatherScript::DTI.::MtDTI::getID());
 }

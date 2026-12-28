@@ -36,6 +36,7 @@ class uDDOModel;
 class uDayNightInfiniteLight;
 class uGUIBase;
 class uGUIDogmaOrb;
+class uGUIGaugeNpc;
 class uGUISystemMsg;
 class uModel;
 class uOmModel;
@@ -2971,6 +2972,7 @@ public:
 
 class cpOmWarp : public cpOmBaseEx
 {
+    friend class uGUIGaugeNpc;
 public:
     enum
     {
@@ -3564,9 +3566,46 @@ inline void* cpOmWeatherNews::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cOmControl.h"
+#include "cTalkMsgData.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "uOmModel.h"
+
+inline void cpOmBase::createGUISingleton(MT_CTSTR name) {
+    createGUISingleton(MtDTI::from(name, MtDTI::mDTI));
+}
+
+inline bool cpOmBase::getUseItem() {
+    uOmModel* puom = mpModel;
+    if (puom == nullptr) {
+        return false;
+    }
+    cOmControl* pctrl = puom->getOmCtrl();
+    if (pctrl == nullptr) {
+        return false;
+    }
+    u32 v = pctrl->mPacket.mData.mUseItem;
+    return v != 0;
+}
+
+inline bool cpOmBase::isAreaMaster() {
+    uOmModel* puom = mpModel;
+    if (puom == nullptr) {
+        return true;
+    }
+    cOmControl* pctrl = puom->getOmCtrl();
+    if (pctrl == nullptr) {
+        return true;
+    }
+    if (pctrl->mLot.mAreaMasterNo == 0) {
+        return true;
+    }
+    return mbAreaMaster;
+}
+
+inline void cpOmBase::reqTextAnnounce(cTalkMsgData* pMsgData, u32 color) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(pMsgData->getMessage(), color, nullptr, nullptr, 0, 0, true);
+}
 
 inline void cpOmBase::setRno(u32 rno) {
     uOmModel* puom = mpModel;
@@ -3583,6 +3622,22 @@ inline void cpOmBase::setRno(u32 rno) {
     pctrl->sendPacket(packet);
 }
 
+inline void cpOmBase::setRnoGimmick(u32 rno) {
+    uOmModel* puom = mpModel;
+    if (puom == nullptr) { return; }
+    cOmControl* pctrl = puom->getOmCtrl();
+    if (pctrl == nullptr) { return; }
+    InsValue pack;
+    pack.setU32(pctrl->mPacket.getU32());
+    pack.mData.mRno = rno;
+    pack.mData.mGimmick = 1;
+    pctrl->sendPacket(pack);
+}
+
+inline u32 cpOmClanQuestBoard::getBoardID() const {
+    return mBoardID;
+}
+
 inline cpOmEventBoard::cpOmEventBoard() {
     // unproven
 }
@@ -3591,8 +3646,22 @@ inline void* cpOmEventBoard::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(cpOmEventBoard::DTI)->memAlloc(sz, align, cpOmEventBoard::DTI.getID());
 }
 
+inline u32 cpOmNoticeBorad::getBoardID() const {
+    return mBoardID;
+}
+
 inline bool cpOmWarp::IsUseSpotName(const cpOmWarp::stWarpParam& param) {
     return param.mSpotId != 0;
+}
+
+inline bool cpOmWarp::isReleasedWarpPoint(u32 warpPointId) {
+    const cGUIExtNetMgr::WarpPoint& warp_point = static_cast<sGUIExt*>(sGUI::getInstance())->getWarpPointList();
+    for (u32 i = 0; i < warp_point.Num; i++) {
+        if (warp_point.Id[i] == warpPointId) {
+            return true;
+        }
+    }
+    return false;
 }
 
 inline MtAllocator* cpOmAloneWarp::getAllocator() {

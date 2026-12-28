@@ -29,8 +29,57 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCollision::cSbcMoveReserveInfo::getDTI() const {
-    return sCollision::cSbcMoveReserveInfo::DTI;
+MtObject* sCollision::cSbcMoveReserveInfoAll::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcMoveReserveInfoAll;
+}
+
+void* sCollision::cSbcMoveReserveInfoAll::operator new[](size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(sCollision::cSbcMoveReserveInfoAll::DTI)->memAlloc(sz, align, sCollision::cSbcMoveReserveInfoAll::DTI.mID);
+}
+
+void sCollision::cSbcMoveReserveInfoAll::operator delete[](void* p_addr) {
+    MtMemoryAllocator::getAllocator(sCollision::cSbcMoveReserveInfoAll::DTI)->memFree(p_addr);
+}
+
+sCollision::cSbcMoveReserveInfoAll::cSbcMoveReserveInfoAll() {
+}
+
+sCollision::cSbcMoveReserveInfoAll::~cSbcMoveReserveInfoAll() {
+}
+
+bool sCollision::cSbcMoveReserveInfoAll::registReserveInfo(sCollision::Sbc& TargetSbc, const MtMatrix& MoveMatrix, bool FlgResetSet) {
+    if (TargetSbc.mpRSbc != nullptr) {
+        if (TargetSbc.mActive) {
+            mpTargetSbc = &TargetSbc;
+            mRegistMatrix.m[0].x = MoveMatrix.m[0].x;
+            mRegistMatrix.m[0].y = MoveMatrix.m[0].y;
+            mRegistMatrix.m[0].z = MoveMatrix.m[0].z;
+            mRegistMatrix.m[0].w = MoveMatrix.m[0].w;
+            mRegistMatrix.m[1] = MoveMatrix.m[1];
+            mRegistMatrix.m[2] = MoveMatrix.m[2];
+            mRegistMatrix.m[3] = MoveMatrix.m[3];
+            mFlgResetSet = FlgResetSet;
+            return true;
+        }
+    }
+    return false;
+}
+
+const sCollision::cSbcMoveReserveInfoAll& sCollision::cSbcMoveReserveInfoAll::operator=(const sCollision::cSbcMoveReserveInfoAll& src) {
+    mpTargetSbc = src.mpTargetSbc;
+    mFlgResetSet = src.mFlgResetSet;
+    mRegistMatrix.m[0].x = src.mRegistMatrix.m[0].x;
+    mRegistMatrix.m[0].y = src.mRegistMatrix.m[0].y;
+    mRegistMatrix.m[0].z = src.mRegistMatrix.m[0].z;
+    mRegistMatrix.m[0].w = src.mRegistMatrix.m[0].w;
+    mRegistMatrix.m[1] = src.mRegistMatrix.m[1];
+    mRegistMatrix.m[2] = src.mRegistMatrix.m[2];
+    mRegistMatrix.m[3] = src.mRegistMatrix.m[3];
+    return *this;
+}
+
+MtObject* sCollision::cSbcMoveReserveInfo::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcMoveReserveInfo;
 }
 
 void* sCollision::cSbcMoveReserveInfo::operator new[](size_t sz, u32 align) {
@@ -82,12 +131,28 @@ const sCollision::cSbcMoveReserveInfo& sCollision::cSbcMoveReserveInfo::operator
     return *this;
 }
 
-MtObject* sCollision::cSbcMoveReserveInfo::MyDTI::newInstance() const {
-    return new (16u) sCollision::cSbcMoveReserveInfo;
+MtObject* sCollision::cSbcMoveResetReserveInfoAll::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcMoveResetReserveInfoAll;
 }
 
-const MtDTI& sCollision::cSbcMoveResetReserveInfo::getDTI() const {
-    return sCollision::cSbcMoveResetReserveInfo::DTI;
+sCollision::cSbcMoveResetReserveInfoAll::cSbcMoveResetReserveInfoAll() {
+}
+
+sCollision::cSbcMoveResetReserveInfoAll::~cSbcMoveResetReserveInfoAll() {
+}
+
+bool sCollision::cSbcMoveResetReserveInfoAll::registReserveInfo(sCollision::Sbc& TargetSbc) {
+    mpTargetSbc = &TargetSbc;
+    return true;
+}
+
+const sCollision::cSbcMoveResetReserveInfoAll& sCollision::cSbcMoveResetReserveInfoAll::operator=(const sCollision::cSbcMoveResetReserveInfoAll& src) {
+    mpTargetSbc = src.mpTargetSbc;
+    return *this;
+}
+
+MtObject* sCollision::cSbcMoveResetReserveInfo::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcMoveResetReserveInfo;
 }
 
 sCollision::cSbcMoveResetReserveInfo::cSbcMoveResetReserveInfo() {
@@ -112,12 +177,8 @@ const sCollision::cSbcMoveResetReserveInfo& sCollision::cSbcMoveResetReserveInfo
     return *this;
 }
 
-MtObject* sCollision::cSbcMoveResetReserveInfo::MyDTI::newInstance() const {
-    return new (16u) sCollision::cSbcMoveResetReserveInfo;
-}
-
-const MtDTI& sCollision::cSbcRegistReserveInfo::getDTI() const {
-    return sCollision::cSbcRegistReserveInfo::DTI;
+MtObject* sCollision::cSbcRegistReserveInfo::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcRegistReserveInfo;
 }
 
 void* sCollision::cSbcRegistReserveInfo::operator new[](size_t sz, u32 align) {
@@ -168,85 +229,24 @@ const sCollision::cSbcRegistReserveInfo& sCollision::cSbcRegistReserveInfo::oper
     return *this;
 }
 
-MtObject* sCollision::cSbcRegistReserveInfo::MyDTI::newInstance() const {
-    return new (16u) sCollision::cSbcRegistReserveInfo;
-}
-
 const MtDTI& sCollision::cSbcMoveReserveInfoAll::getDTI() const {
     return sCollision::cSbcMoveReserveInfoAll::DTI;
 }
 
-void* sCollision::cSbcMoveReserveInfoAll::operator new[](size_t sz, u32 align) {
-    return MtMemoryAllocator::getAllocator(sCollision::cSbcMoveReserveInfoAll::DTI)->memAlloc(sz, align, sCollision::cSbcMoveReserveInfoAll::DTI.mID);
-}
-
-void sCollision::cSbcMoveReserveInfoAll::operator delete[](void* p_addr) {
-    MtMemoryAllocator::getAllocator(sCollision::cSbcMoveReserveInfoAll::DTI)->memFree(p_addr);
-}
-
-sCollision::cSbcMoveReserveInfoAll::cSbcMoveReserveInfoAll() {
-}
-
-sCollision::cSbcMoveReserveInfoAll::~cSbcMoveReserveInfoAll() {
-}
-
-bool sCollision::cSbcMoveReserveInfoAll::registReserveInfo(sCollision::Sbc& TargetSbc, const MtMatrix& MoveMatrix, bool FlgResetSet) {
-    if (TargetSbc.mpRSbc != nullptr) {
-        if (TargetSbc.mActive) {
-            mpTargetSbc = &TargetSbc;
-            mRegistMatrix.m[0].x = MoveMatrix.m[0].x;
-            mRegistMatrix.m[0].y = MoveMatrix.m[0].y;
-            mRegistMatrix.m[0].z = MoveMatrix.m[0].z;
-            mRegistMatrix.m[0].w = MoveMatrix.m[0].w;
-            mRegistMatrix.m[1] = MoveMatrix.m[1];
-            mRegistMatrix.m[2] = MoveMatrix.m[2];
-            mRegistMatrix.m[3] = MoveMatrix.m[3];
-            mFlgResetSet = FlgResetSet;
-            return true;
-        }
-    }
-    return false;
-}
-
-const sCollision::cSbcMoveReserveInfoAll& sCollision::cSbcMoveReserveInfoAll::operator=(const sCollision::cSbcMoveReserveInfoAll& src) {
-    mpTargetSbc = src.mpTargetSbc;
-    mFlgResetSet = src.mFlgResetSet;
-    mRegistMatrix.m[0].x = src.mRegistMatrix.m[0].x;
-    mRegistMatrix.m[0].y = src.mRegistMatrix.m[0].y;
-    mRegistMatrix.m[0].z = src.mRegistMatrix.m[0].z;
-    mRegistMatrix.m[0].w = src.mRegistMatrix.m[0].w;
-    mRegistMatrix.m[1] = src.mRegistMatrix.m[1];
-    mRegistMatrix.m[2] = src.mRegistMatrix.m[2];
-    mRegistMatrix.m[3] = src.mRegistMatrix.m[3];
-    return *this;
-}
-
-MtObject* sCollision::cSbcMoveReserveInfoAll::MyDTI::newInstance() const {
-    return new (16u) sCollision::cSbcMoveReserveInfoAll;
+const MtDTI& sCollision::cSbcMoveReserveInfo::getDTI() const {
+    return sCollision::cSbcMoveReserveInfo::DTI;
 }
 
 const MtDTI& sCollision::cSbcMoveResetReserveInfoAll::getDTI() const {
     return sCollision::cSbcMoveResetReserveInfoAll::DTI;
 }
 
-sCollision::cSbcMoveResetReserveInfoAll::cSbcMoveResetReserveInfoAll() {
+const MtDTI& sCollision::cSbcMoveResetReserveInfo::getDTI() const {
+    return sCollision::cSbcMoveResetReserveInfo::DTI;
 }
 
-sCollision::cSbcMoveResetReserveInfoAll::~cSbcMoveResetReserveInfoAll() {
-}
-
-bool sCollision::cSbcMoveResetReserveInfoAll::registReserveInfo(sCollision::Sbc& TargetSbc) {
-    mpTargetSbc = &TargetSbc;
-    return true;
-}
-
-const sCollision::cSbcMoveResetReserveInfoAll& sCollision::cSbcMoveResetReserveInfoAll::operator=(const sCollision::cSbcMoveResetReserveInfoAll& src) {
-    mpTargetSbc = src.mpTargetSbc;
-    return *this;
-}
-
-MtObject* sCollision::cSbcMoveResetReserveInfoAll::MyDTI::newInstance() const {
-    return new (16u) sCollision::cSbcMoveResetReserveInfoAll;
+const MtDTI& sCollision::cSbcRegistReserveInfo::getDTI() const {
+    return sCollision::cSbcRegistReserveInfo::DTI;
 }
 
 inline sCollision::cSbcMoveReserveInfoAll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

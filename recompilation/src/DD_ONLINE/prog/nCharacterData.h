@@ -277,6 +277,9 @@ inline void nCharacterData::stEquipData::setPresetNum(u8 num) {
     this->mPresetNum = num;
 }
 
+// Included after the classes: the generic bodies below need these complete.
+#include "cNetSerializer.h"
+
 #include <cstdio>
 #include <stdio.h>
 inline MT_CTSTR nCharacterData::stCharacterName::getFirstName() const {
@@ -285,6 +288,11 @@ inline MT_CTSTR nCharacterData::stCharacterName::getFirstName() const {
 
 inline MT_CTSTR nCharacterData::stCharacterName::getLastName() const {
     return mLastName;
+}
+
+inline nCharacterData::stCharacterName& nCharacterData::stCharacterName::operator=(const nCharacterData::stCharacterName& source) {
+    // unproven
+    setName(source); return *this;
 }
 
 inline void nCharacterData::stCharacterName::setFirstName(MT_CTSTR setName) {
@@ -301,8 +309,22 @@ inline void nCharacterData::stCharacterName::setName(const nCharacterData::stCha
     setLastName(name.getLastName());
 }
 
+inline bool nCharacterData::stChatCstmCh::deserialize(BitReader& r, u32 version, u32 releaseVersion) {
+    r.readBytes(mName, sizeof(mName));
+    mBit = r.readU32();
+    return true;
+}
+
 inline bool nCharacterData::stEquipData::checkEquipVisual() const {
     return mIsEquipVisual;
+}
+
+inline bool nCharacterData::stEquipData::checkHelmVisual() const {
+    return !mIsHelmVisualOff;
+}
+
+inline bool nCharacterData::stEquipData::checkLanternVisual() const {
+    return !mIsLanternVisualOff;
 }
 
 inline u8 nCharacterData::stEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_TYPE category) const {
@@ -314,6 +336,33 @@ inline u8 nCharacterData::stEquipData::convEquipCateToIndex(nCharacterData::EQUI
     return 0;
 }
 
+inline void nCharacterData::stEquipData::setEquipVisual(bool flag) {
+    mIsEquipVisual = flag;
+}
+
 inline void nCharacterData::stEquipData::setJewelrySlotNum(u8 num) {
     mJewelrySlotNum = num;
+}
+
+inline void nCharacterData::stEquipData::setPresetMax(u8 num) {
+    mPresetMax = num;
+}
+
+inline bool nCharacterData::stItemParam::getFlag(nCharacterData::FLAG_BIT bit) const {
+    // unproven
+    return (mFlag & (1 << bit)) != 0;
+}
+
+inline u16 nCharacterData::stItemParam::getItemNum() const {
+    // unproven
+    return mItemNum_Guard;
+}
+
+inline void nCharacterData::stItemParam::onFlag(nCharacterData::FLAG_BIT bit) {
+    mFlag |= 1 << bit;
+}
+
+inline void nCharacterData::stItemParam::setItemNum(u16 NewValue) {
+    // unproven
+    mItemNum_Guard = NewValue;
 }

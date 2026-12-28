@@ -1030,13 +1030,130 @@ inline void* rLayoutGroupParamList::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cGroupParam::clearSetInfo() {
+    mSetInfoList.deleteAll(true);
+}
+
+inline void cGroupParam::deleteEmSetInfo(u32 posID) {
+    for (u32 i = 0; i < mSetInfoList.length(); i++) {
+        EmSetInfo* info = static_cast<EmSetInfo*>(mSetInfoList[i]);
+        if (info && info->mID == posID) {
+            mSetInfoList.erase(info);
+            i--;
+        }
+    }
+}
+
+inline u8 cGroupParam::getDriftType() const {
+    return mDriftType;
+}
+
+inline u32 cGroupParam::getDropItemNum() const {
+    return mDropItemList.length();
+}
+
+inline u32 cGroupParam::getGroupQuestId() const {
+    return mGroupQuestId;
+}
+
+inline MtVector3 cGroupParam::getKillAreaCenter() const {
+    u32 len = mKillAreaList.length();
+    if (len == 1) {
+        return mKillAreaList[0]->getCenter();
+    }
+    if (len == 0) {
+        return MtVector3(MtVector3::Zero);
+    }
+    MtVector3 pos(MtVector3::Zero);
+    for (u32 i = 0; i < len; i++) {
+        const AreaHitShape* pAHS = mKillAreaList[i];
+        pos += pAHS->getCenter();
+    }
+    f32 lenF = static_cast<f32>(len);
+    pos.x /= lenF;
+    pos.y /= lenF;
+    pos.z /= lenF;
+    return pos;
+}
+
+inline const cGroupParam::cLifeArea* cGroupParam::getLifeArea(u32 index) const {
+    if (index >= this->mLifeAreaArray.length()) {
+        return nullptr;
+    }
+    return this->mLifeAreaArray[index];
+}
+
 inline MtVector3 cGroupParam::getPartsOffset() const {
     // unproven
     return mPartsOffset;
 }
 
+__attribute__((used)) inline bool cGroupParam::isLoadRandomOnly() const {
+    return mLoadCondition.mRandomOnly;
+}
+
 inline bool cGroupParam::isParts() const {
     return this->mIsParts;
+}
+
+inline bool cGroupParam::isRequestList() const {
+    return mIsRequestList;
+}
+
+inline bool cGroupParam::isRequestSubList(u32 no) const {
+    if (no >= 32) {
+        return false;
+    }
+    return (mSubGroupRequestBit & (1 << no)) != 0;
+}
+
+__attribute__((used)) inline bool cGroupParam::isSetAreaHit() const {
+    // unproven
+    return (mSetCondition.mSetCondition & 1u) != 0;
+}
+
+__attribute__((used)) inline bool cGroupParam::isSetSimpleEv() const {
+    return this->mSetCondition.mSimpleEv;
+}
+
+inline bool cGroupParam::isSetupList() const {
+    return mIsSetupList;
+}
+
+inline void cGroupParam::setDriftType(u8 type) {
+    mDriftType = type;
+}
+
+inline void cGroupParam::setIsLoadLotRes(const bool load) {
+    // unproven
+    mIsLoadLotRes = load;
+}
+
+inline void cGroupParam::setPartsOffset(MtVector3& ofs) {
+    mPartsOffset = ofs;
+}
+
+inline void cGroupParam::setRequestList(bool f) {
+    mIsRequestList = f;
+}
+
+inline void cGroupParam::setRequestSubList(u32 no, bool f) {
+    if (no < 32 && f) {
+        mSubGroupRequestBit |= 1 << no;
+    }
+}
+
+inline void cGroupParam::setSetupSubList(u32 no, bool f) {
+    if (f) {
+        mSubGroupSetupBit |= 1 << no;
+    } else {
+        mSubGroupSetupBit &= ~(1 << no);
+    }
+}
+
+inline MtAllocator* cGroupParam::EmSetInfo::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
 }
 
 inline cGroupParam::cID::cID() {
@@ -1047,6 +1164,30 @@ inline cGroupParam::cID::cID() {
 
 inline const AreaHitShape* cGroupParam::cLifeArea::getNode(u32 index) const {
     return mShapeList[index];
+}
+
+inline u32 cGroupParam::cLifeArea::getNodeNum() const {
+    return this->mShapeList.length();
+}
+
+inline AreaHitShape* cGroupParam::cLifeArea::getShape(u32 index) const {
+    return mShapeList[index];
+}
+
+inline MtAllocator* rLayoutGroupParam::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::rLayoutGroupParam::DTI);
+}
+
+inline void* rLayoutGroupParam::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::rLayoutGroupParam::DTI.::MtDTI::getID());
+}
+
+inline cGroupParam* rLayoutGroupParamList::getGroupParam(u32 index) {
+    return &mpGroupParamBuff[index];
+}
+
+inline u32 rLayoutGroupParamList::getGroupParamNum() {
+    return mGroupNum;
 }
 
 inline MtAllocator* cGroupParam::getAllocator() {

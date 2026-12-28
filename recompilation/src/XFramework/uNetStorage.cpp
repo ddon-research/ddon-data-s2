@@ -10,11 +10,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uNetStorage::usage() {
+inline uNetStorage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uNetStorage::MyDTI uNetStorage::DTI("uNetStorage", &::cUnit::DTI, 96ul, 0u, 0u);
+
+MtObject* uNetStorage::MyDTI::newInstance() const {
+    return new (16u) uNetStorage;
 }
 
-const MtDTI& uNetStorage::getDTI() const {
-    return uNetStorage::DTI;
+void uNetStorage::usage() {
 }
 
 uNetStorage::~uNetStorage() {
@@ -81,19 +85,15 @@ void uNetStorage::move() {
     }
 }
 
-MtUI* uNetStorage::createUI(MtProperty& prop) {
-    return this->cUnit::createUI(prop);
-}
-
 void uNetStorage::createProperty(MtPropertyList& s) {
     this->cUnit::createProperty(s);
 }
 
-inline uNetStorage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtUI* uNetStorage::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
 
-uNetStorage::MyDTI uNetStorage::DTI("uNetStorage", &::cUnit::DTI, 96ul, 0u, 0u);
-
-MtObject* uNetStorage::MyDTI::newInstance() const {
-    return new (16u) uNetStorage;
+const MtDTI& uNetStorage::getDTI() const {
+    return uNetStorage::DTI;
 }
 

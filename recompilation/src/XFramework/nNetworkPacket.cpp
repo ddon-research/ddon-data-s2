@@ -9,22 +9,6 @@
 #define DDON_STUB(name)
 #endif
 
-void nNetwork::PacketBase::hmac(const u8* pbuf, u32 length, const u8* pass) {
-    u8 buf[2048];
-    memcpy(buf, pass, 64);
-    for (u32 i = 0; i < 64; i++) {
-        buf[i] ^= 0x36;
-    }
-    memcpy(&buf[64], pbuf, length);
-    hash(buf, length + 64);
-    memcpy(buf, pass, 64);
-    for (u32 i = 0; i < 64; i++) {
-        buf[i] ^= 0x5c;
-    }
-    memcpy(&buf[64], &mHash, sizeof(mHash));
-    hash(buf, sizeof(mHash) + 64);
-}
-
 void nNetwork::PacketBase::hash(const u8* pbuf, u32 length) {
     if (mHashType == HASH_TYPE_CRC32) {
         u32 t0 = 0xffffffff;
@@ -57,6 +41,22 @@ void nNetwork::PacketBase::hash(const u8* pbuf, u32 length) {
     }
 }
 
+void nNetwork::PacketBase::hmac(const u8* pbuf, u32 length, const u8* pass) {
+    u8 buf[2048];
+    memcpy(buf, pass, 64);
+    for (u32 i = 0; i < 64; i++) {
+        buf[i] ^= 0x36;
+    }
+    memcpy(&buf[64], pbuf, length);
+    hash(buf, length + 64);
+    memcpy(buf, pass, 64);
+    for (u32 i = 0; i < 64; i++) {
+        buf[i] ^= 0x5c;
+    }
+    memcpy(&buf[64], &mHash, sizeof(mHash));
+    hash(buf, sizeof(mHash) + 64);
+}
+
 nNetwork::PacketReader::PacketReader(const void* data_ptr, u32 data_size) : mGameStream(const_cast<void*>(data_ptr), data_size, 1u), mVoiceStream(const_cast<void*>(data_ptr), data_size, 1u) {
     mGameData = data_size;
 }
@@ -72,11 +72,6 @@ MtMemoryStream& nNetwork::PacketReader::getVoiceStream() {
     return mGameStream;
 }
 
-s32 nNetwork::PacketReader::remain() {
-    u32 t0 = mGameData;
-    return static_cast<s32>(t0 - mGameStream.::MtMemoryStream::getPosition());
-}
-
 bool nNetwork::PacketReader::check(const u8* pass) {
     u8* buf = mGameStream.mBuffer + mGameStream.getPosition();
     u32 rand = *buf++;
@@ -88,6 +83,11 @@ bool nNetwork::PacketReader::check(const u8* pass) {
     }
     read(mGameStream);
     return PacketBase::check(mGameStream.mBuffer + mGameStream.getPosition(), mGameStream.mLength - mGameStream.getPosition(), pass);
+}
+
+s32 nNetwork::PacketReader::remain() {
+    u32 t0 = mGameData;
+    return static_cast<s32>(t0 - mGameStream.::MtMemoryStream::getPosition());
 }
 
 nNetwork::PacketWriter::PacketWriter(u32 length) : mGameStream(mGameBuffer, sizeof(mGameBuffer), 2u), mVoiceStream(mVoiceBuffer, sizeof(mVoiceBuffer), 2u) {
@@ -131,9 +131,29 @@ s32 nNetwork::PacketWriter::space() {
     return static_cast<s32>(((t0 - t1) - mVoiceStream.::MtMemoryStream::getPosition()) - 7u);
 }
 
-__attribute__((weak)) void nNetwork::PacketWriter::finalize(const u8* pass) {
-    DDON_STUB("nNetwork::PacketWriter::finalize")
-    /* stub */
+void nNetwork::PacketWriter::finalize(const u8* pass) {
+    u32 game = (mGameStream.getPosition() + 7) & 0xfffffff8u;
+    u32 pad = game - mGameStream.getPosition();
+    for (u32 i = 0; i < pad; i++) {
+        u8 val = mNonce >> ((i * 8) & 24);
+        mGameStream.write(&val, 1);
+    }
+    u32 voice = mVoiceStream.getPosition();
+    memcpy(mGameBuffer + game, mVoiceBuffer, voice);
+    hmac(mGameBuffer + mHashLength * 4, voice + game - mHashLength * 4, pass);
+    write(mGameStream);
+    u8 temp[768];
+    temp[0] = mGameBuffer[0];
+    temp[1] = mGameBuffer[1];
+    u32 rand = (mGameBuffer[1] << 8 | mGameBuffer[0]) * 0xfc21 + 0x1a2b;
+    for (u32 i = 2; i < game; i++) {
+        rand = (rand & 0xffff) * 0xfc21 + (rand >> 16);
+        temp[i] = mGameBuffer[i] ^ rand;
+    }
+    mGameStream.seek(0, MtStream::ORG_BEGIN);
+    mGameStream.write(temp, game);
+    mGameStream.write(mVoiceBuffer, voice);
+    mLength = mGameStream.getPosition();
 }
 
 inline nNetwork::PacketBase::PacketBase() : mHashLength(1), mHashType(HASH_TYPE_CRC32), mReservePos(-1) {
@@ -161,5 +181,23 @@ inline void nNetwork::PacketBase::read(MtStream& stream) {
 inline void nNetwork::PacketBase::reserve(MtStream& stream) {
     mReservePos = stream.getPosition();
     stream.seek(mHashLength * 4, MtStream::ORG_CURRENT);
+}
+
+inline void nNetwork::PacketBase::write(MtStream& stream) {
+    // unproven
+    s32 pos = -1;
+    if (mReservePos >= 0) {
+        pos = stream.getPosition();
+        stream.seek(mReservePos, MtStream::ORG_BEGIN);
+    }
+    {
+        nNetwork::Coder coder(stream);
+        for (u32 i = 0; i < mHashLength; i++) {
+            coder.writeU32(mHash[i]);
+        }
+    }
+    if (pos >= 0) {
+        stream.seek(pos, MtStream::ORG_BEGIN);
+    }
 }
 

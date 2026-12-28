@@ -1785,14 +1785,52 @@ inline cJob09AttackLStopBase<cJob09AttackLClimbBase>::cJob09AttackLStopBase() {
     this->mSpAlchemyStat = static_cast<cpJob09::SP_ALCHEMY_STAT>(0);
 }
 
+inline MtAllocator* cJob09Custom09Base<cHumanCustomBase>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob09Custom09Base<cHumanCustomBase>::DTI);
+}
+
+inline void* cJob09Custom09Base<cHumanCustomBase>::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob09Custom09Base<cHumanCustomBase>::DTI.::MtDTI::getID());
+}
+
+inline cJob09Custom09Base<cHumanCustomBase>::cJob09Custom09Base() {
+    mActionState = cpJob09::STAT_LAND;
+    mLandContinue = false;
+}
+
 inline cJob09Custom09Base<cJob09AttackLClimbBase>::cJob09Custom09Base() {
     this->mActionState = static_cast<cpJob09::SP_ALCHEMY_STAT>(0);
     this->mLandContinue = false;
 }
 
+inline MtAllocator* cJob09Custom09FinishBase<cHumanCustomBase>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob09Custom09FinishBase<cHumanCustomBase>::DTI);
+}
+
+inline void* cJob09Custom09FinishBase<cHumanCustomBase>::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob09Custom09FinishBase<cHumanCustomBase>::DTI.::MtDTI::getID());
+}
+
+inline cJob09Custom09FinishBase<cHumanCustomBase>::cJob09Custom09FinishBase() {
+    mFlgAlchemyRelease = false;
+    mActionState = cpJob09::STAT_LAND;
+}
+
 inline cJob09Custom09FinishBase<cJob09AttackLClimbBase>::cJob09Custom09FinishBase() {
     this->mFlgAlchemyRelease = false;
     this->mActionState = static_cast<cpJob09::SP_ALCHEMY_STAT>(0);
+}
+
+inline MtAllocator* cJob09Custom09ReleaseBase<cHumanCustomBase>::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob09Custom09ReleaseBase<cHumanCustomBase>::DTI);
+}
+
+inline void* cJob09Custom09ReleaseBase<cHumanCustomBase>::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob09Custom09ReleaseBase<cHumanCustomBase>::DTI.::MtDTI::getID());
+}
+
+inline cJob09Custom09ReleaseBase<cHumanCustomBase>::cJob09Custom09ReleaseBase() {
+    mActionState = cpJob09::STAT_LAND;
 }
 
 inline cJob09Custom09ReleaseBase<cJob09AttackLClimbBase>::cJob09Custom09ReleaseBase() {
@@ -1802,6 +1840,81 @@ inline cJob09Custom09ReleaseBase<cJob09AttackLClimbBase>::cJob09Custom09ReleaseB
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cJob09AirAttackS::createShl() {
+    cpShlShotCtrl::cShlShotReqInfo info;
+    info.mShotGroup = 2;
+    if (mIsForward) {
+        info.mShotIndex = 0;
+    } else {
+        info.mShotIndex = 1;
+    }
+    info.mPos = mpHuman->getWorldPos();
+    info.mDirection = mpHuman->getQuat().getDirection();
+    info.addShotSts(static_cast<cpShlShotCtrl::SHL_NET_STS>(cpShlShotCtrl::SHL_NET_STS_POS | cpShlShotCtrl::SHL_NET_STS_DIR));
+    mpHuman->getShlShotCtrlPtr()->requestShotShell(info, true);
+}
+
+inline cJob09Custom01Attack::cJob09Custom01Attack() : mCameraTime(0.0f) {
+}
+
+inline MtAllocator* cJob09Custom01Attack::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob09Custom01Attack::DTI);
+}
+
+inline void* cJob09Custom01Attack::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob09Custom01Attack::DTI.::MtDTI::getID());
+}
+
+inline cJob09Custom02Finish::cJob09Custom02Finish() {
+    mPillarShiNo = 0;
+    mFlgStep2 = false;
+}
+
+inline MtAllocator* cJob09Custom02Finish::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob09Custom02Finish::DTI);
+}
+
+inline void* cJob09Custom02Finish::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob09Custom02Finish::DTI.::MtDTI::getID());
+}
+
+inline cJob09Custom06::cJob09Custom06() {
+    mShlUniqId = 0;
+    mSlaveCreatedShl = false;
+}
+
+inline MtAllocator* cJob09Custom06::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob09Custom06::DTI);
+}
+
+inline void* cJob09Custom06::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob09Custom06::DTI.::MtDTI::getID());
+}
+
+inline cJob09Custom08::cJob09Custom08() {
+    mFlgAir = false;
+}
+
+inline MtAllocator* cJob09Custom08::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob09Custom08::DTI);
+}
+
+inline void* cJob09Custom08::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob09Custom08::DTI.::MtDTI::getID());
+}
+
+inline cJob09Custom08Finish::cJob09Custom08Finish() {
+    mFlgAir = false;
+}
+
+inline MtAllocator* cJob09Custom08Finish::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob09Custom08Finish::DTI);
+}
+
+inline void* cJob09Custom08Finish::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob09Custom08Finish::DTI.::MtDTI::getID());
+}
 
 inline void* cJob09AirAttackS::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cJob09AirAttackS::DTI)->memAlloc(sz, align, ::cJob09AirAttackS::DTI.::MtDTI::getID());

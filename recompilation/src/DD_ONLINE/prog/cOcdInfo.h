@@ -18,6 +18,7 @@ class MtPropertyList;
 class cOcdBase;
 class cOcdCustomReqInfo;
 class cOcdImmuneParamRes;
+class cOcdMsgCtrl2;
 class cOcdStatusParamRes;
 class cpOcdCtrl;
 class uDDOModel;
@@ -94,6 +95,7 @@ private:
 
 class cOcdInfo : public MtObject
 {
+    friend class cOcdMsgCtrl2;
     friend class cpOcdCtrl;
 public:
     class MyDTI;
@@ -187,6 +189,58 @@ private:
 public:
     static MyDTI DTI;
 };
+
+namespace nEnemy {
+extern cOcdInfo EnemyGoodStatusList[27];
+}
+
+namespace nEnemy {
+extern cOcdInfo EnemyBadStatusList[31];
+}
+
+namespace nEnemy {
+extern cOcdInfo BigEnemyGoodStatusList[27];
+}
+
+namespace nEnemy {
+extern cOcdInfo BigEnemyBadStatusList[31];
+}
+
+namespace nEnemy {
+extern cOcdInfo FlyEnemyGoodStatusList[27];
+}
+
+namespace nEnemy {
+extern cOcdInfo FlyEnemyBadStatusList[31];
+}
+
+namespace nEnemy {
+extern cOcdInfo FlyBigEnemyGoodStatusList[27];
+}
+
+namespace nEnemy {
+extern cOcdInfo FlyBigEnemyBadStatusList[31];
+}
+
+namespace nEnemy {
+extern cOcdInfo FloatEnemyGoodStatusList[27];
+}
+
+namespace nEnemy {
+extern cOcdInfo FloatEnemyBadStatusList[31];
+}
+
+namespace nEnemy {
+extern cOcdInfo ErosionEnemyOrgOcdList[3];
+}
+
+namespace nEnemy {
+extern cOcdInfo BigEnemyEnemyList[3];
+}
+
+namespace nEnemy {
+extern cOcdInfo EnemyOcdEnchantList[5];
+}
 
 inline u32 cOcdActParam::getMainActionNo() const {
     return this->mMainActionNo;
@@ -315,6 +369,10 @@ inline u32 cOcdActParam::getInitFallActNo() const {
     return mInitFallActNo;
 }
 
+inline nAction::ACT_PRIO cOcdActParam::getInitFallActPrio() const {
+    return mInitFallActPrio;
+}
+
 inline u32 cOcdActParam::getInitLandActNo() const {
     return mInitLandActNo;
 }
@@ -425,6 +483,10 @@ inline void cOcdActParam::setTimerStartTiming(u8 NewValue) {
 
 inline void cOcdInfo::changeMode(nObjCondition::OCD_MODE mode) {
     setOcdMode(mode);
+}
+
+inline const MtDTI* cOcdInfo::getDtiPtr() const {
+    return mpDTI_Guard;
 }
 
 inline const cOcdActParam& cOcdInfo::getOcdActParam() const {

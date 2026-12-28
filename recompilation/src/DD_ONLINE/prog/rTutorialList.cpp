@@ -16,12 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rTutorialList::getDTI() const {
-    return rTutorialList::DTI;
-}
+inline rTutorialList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rTutorialList::getExt() const {
-    return "tlt";
+rTutorialList::MyDTI rTutorialList::DTI("rTutorialList", &::cResource::DTI, 144ul, 0u, 0u);
+
+inline rTutorialList::cTutorialNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTutorialList::cTutorialNode::MyDTI rTutorialList::cTutorialNode::DTI("rTutorialList::cTutorialNode", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* rTutorialList::MyDTI::newInstance() const {
+    return new (16u) rTutorialList;
 }
 
 rTutorialList::~rTutorialList() {
@@ -90,16 +94,8 @@ bool rTutorialList::load(MtStream& in) {
     return false;
 }
 
-inline rTutorialList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rTutorialList::MyDTI rTutorialList::DTI("rTutorialList", &::cResource::DTI, 144ul, 0u, 0u);
-
-MtObject* rTutorialList::MyDTI::newInstance() const {
-    return new (16u) rTutorialList;
-}
-
-const MtDTI& rTutorialList::cTutorialNode::getDTI() const {
-    return rTutorialList::cTutorialNode::DTI;
+MtObject* rTutorialList::cTutorialNode::MyDTI::newInstance() const {
+    return new (16u) rTutorialList::cTutorialNode;
 }
 
 rTutorialList::cTutorialNode::~cTutorialNode() {
@@ -113,12 +109,16 @@ void rTutorialList::cTutorialNode::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOpenQuestId", &mOpenQuestId, 0u, 0u);
 }
 
-inline rTutorialList::cTutorialNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rTutorialList::getDTI() const {
+    return rTutorialList::DTI;
+}
 
-rTutorialList::cTutorialNode::MyDTI rTutorialList::cTutorialNode::DTI("rTutorialList::cTutorialNode", &::MtObject::DTI, 32ul, 0u, 0u);
+MT_CTSTR rTutorialList::getExt() const {
+    return "tlt";
+}
 
-MtObject* rTutorialList::cTutorialNode::MyDTI::newInstance() const {
-    return new (16u) rTutorialList::cTutorialNode;
+const MtDTI& rTutorialList::cTutorialNode::getDTI() const {
+    return rTutorialList::cTutorialNode::DTI;
 }
 
 template MtTypedArray<rTutorialList::cTutorialNode>::~MtTypedArray();

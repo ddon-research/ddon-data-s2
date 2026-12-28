@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cOcdInfo::getDTI() const {
-    return cOcdInfo::DTI;
+inline cOcdInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOcdInfo::MyDTI cOcdInfo::DTI("cOcdInfo", &::MtObject::DTI, 152ul, 0u, 0u);
+
+MtObject* cOcdInfo::MyDTI::newInstance() const {
+    return new (16u) cOcdInfo;
 }
 
 void* cOcdInfo::operator new(size_t sz, u32 align) {
@@ -43,29 +47,28 @@ cOcdInfo::~cOcdInfo() {
     mpObjCondition = nullptr;
 }
 
-void cOcdInfo::createProperty(MtPropertyList& s) {
+void cOcdInfo::setOcdMode(nObjCondition::OCD_MODE mode) {
+    mOcdMode = mode;
+    mOcdModeCheatCheck = static_cast<u32>(~mode);
+}
+
+void cOcdInfo::setOcdReqResult(nObjCondition::OCD_MODE_REQ_RESULT mode) {
+    mOcdReqResult = mode;
+    mOcdReqResultCheatCheck = static_cast<u32>(~mode);
 }
 
 void cOcdInfo::setup() {
+}
+
+void cOcdInfo::createProperty(MtPropertyList& s) {
 }
 
 bool cOcdInfo::isActive() const {
     return mOcdMode == nObjCondition::OCD_MODE_ACTIVE;
 }
 
-void cOcdInfo::reqChangeOcdMode(nObjCondition::OCD_REQ_MODE mode, nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType) {
-    if (mode == nObjCondition::OCD_REQ_INIT) {
-        if (mpModel && mpModel->isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_OCD_INIT, invThroughType)) {
-            return;
-        }
-        if ((mOcdUID & 0xf000) == 0x1000) {
-            if (mpModel && mpModel->isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_OCD_INIT_BAD, invThroughType)) {
-                return;
-            }
-        }
-    }
-    mOcdModeReq = mode;
-    mOcdModeReqCheatCheck = ~mode;
+nObjCondition::OCD_MODE cOcdInfo::getOcdMode() const {
+    return mOcdMode;
 }
 
 bool cOcdInfo::isReqestAbleCustom(s32 priority) const {
@@ -90,13 +93,14 @@ void cOcdInfo::clearCustomReqInfo() {
     mOcdCustomReq.clear();
 }
 
-nObjCondition::OCD_MODE cOcdInfo::getOcdMode() const {
-    return mOcdMode;
+void cOcdInfo::turnOffChengeRequest() {
+    mOcdModeReq = nObjCondition::OCD_REQ_NONE;
+    mOcdModeReqCheatCheck = 0xFFFFFFFF;
 }
 
-void cOcdInfo::setOcdMode(nObjCondition::OCD_MODE mode) {
-    mOcdMode = mode;
-    mOcdModeCheatCheck = static_cast<u32>(~mode);
+void cOcdInfo::turnOffReqResult() {
+    mOcdReqResult = nObjCondition::OCD_RESULT_NONE;
+    mOcdReqResultCheatCheck = 0xFFFFFFFF;
 }
 
 nObjCondition::OCD_REQ_MODE cOcdInfo::getOcdModeReq() const {
@@ -107,9 +111,27 @@ nObjCondition::OCD_MODE_REQ_RESULT cOcdInfo::getOcdReqResult() const {
     return mOcdReqResult;
 }
 
-void cOcdInfo::setOcdReqResult(nObjCondition::OCD_MODE_REQ_RESULT mode) {
-    mOcdReqResult = mode;
-    mOcdReqResultCheatCheck = static_cast<u32>(~mode);
+void cOcdInfo::reqChangeOcdMode(nObjCondition::OCD_REQ_MODE mode, nObjCollision::UNIT_INV_THROUGH_TYPE invThroughType) {
+    if (mode == nObjCondition::OCD_REQ_INIT) {
+        if (mpModel && mpModel->isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_OCD_INIT, invThroughType)) {
+            return;
+        }
+        if ((mOcdUID & 0xf000) == 0x1000) {
+            if (mpModel && mpModel->isDamageAttrActive_Through(nObjCollision::DAMAGE_NO_OCD_INIT_BAD, invThroughType)) {
+                return;
+            }
+        }
+    }
+    mOcdModeReq = mode;
+    mOcdModeReqCheatCheck = ~mode;
+}
+
+void cOcdInfo::setStatusParamRes(const cOcdStatusParamRes& data) {
+    mpObjCondition->setStatusParamRes(data);
+}
+
+void cOcdInfo::setImuuneParamRes(const cOcdImmuneParamRes& data) {
+    mpObjCondition->setImuuneParamRes(data);
 }
 
 void cOcdInfo::checkCheckOcd() {
@@ -170,29 +192,7 @@ void cOcdInfo::reportCheatOcd() {
     }
 }
 
-void cOcdInfo::turnOffChengeRequest() {
-    mOcdModeReq = nObjCondition::OCD_REQ_NONE;
-    mOcdModeReqCheatCheck = 0xFFFFFFFF;
-}
-
-void cOcdInfo::turnOffReqResult() {
-    mOcdReqResult = nObjCondition::OCD_RESULT_NONE;
-    mOcdReqResultCheatCheck = 0xFFFFFFFF;
-}
-
-void cOcdInfo::setStatusParamRes(const cOcdStatusParamRes& data) {
-    mpObjCondition->setStatusParamRes(data);
-}
-
-void cOcdInfo::setImuuneParamRes(const cOcdImmuneParamRes& data) {
-    mpObjCondition->setImuuneParamRes(data);
-}
-
-inline cOcdInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOcdInfo::MyDTI cOcdInfo::DTI("cOcdInfo", &::MtObject::DTI, 152ul, 0u, 0u);
-
-MtObject* cOcdInfo::MyDTI::newInstance() const {
-    return new (16u) cOcdInfo;
+const MtDTI& cOcdInfo::getDTI() const {
+    return cOcdInfo::DTI;
 }
 

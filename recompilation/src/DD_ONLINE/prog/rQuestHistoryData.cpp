@@ -10,20 +10,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cQuestHistoryData::getDTI() const {
-    return cQuestHistoryData::DTI;
-}
-
 inline cQuestHistoryData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cQuestHistoryData::MyDTI cQuestHistoryData::DTI("cQuestHistoryData", &::cUIResource::DTI, 16ul, 0u, 0u);
+
+inline rQuestHistoryData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rQuestHistoryData::MyDTI rQuestHistoryData::DTI("rQuestHistoryData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cQuestHistoryData::MyDTI::newInstance() const {
     return new (16u) cQuestHistoryData;
 }
 
-const MtDTI& rQuestHistoryData::getDTI() const {
-    return rQuestHistoryData::DTI;
+MtObject* rQuestHistoryData::MyDTI::newInstance() const {
+    return new (16u) rQuestHistoryData;
 }
 
 bool rQuestHistoryData::loadData(MtDataReader& r, cQuestHistoryData* pData) {
@@ -31,6 +31,10 @@ bool rQuestHistoryData::loadData(MtDataReader& r, cQuestHistoryData* pData) {
     nDDOIO::readData(r, pData->mImageId);
     nDDOIO::readData(r, pData->mSortId);
     return true;
+}
+
+const MtDTI& rQuestHistoryData::getDTI() const {
+    return rQuestHistoryData::DTI;
 }
 
 MT_CTSTR rQuestHistoryData::getExt() const {
@@ -41,12 +45,8 @@ u32 rQuestHistoryData::getDataVersion() const {
     return 1;
 }
 
-inline rQuestHistoryData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rQuestHistoryData::MyDTI rQuestHistoryData::DTI("rQuestHistoryData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rQuestHistoryData::MyDTI::newInstance() const {
-    return new (16u) rQuestHistoryData;
+const MtDTI& cQuestHistoryData::getDTI() const {
+    return cQuestHistoryData::DTI;
 }
 
 template cQuestHistoryData* rTbl2<cQuestHistoryData>::getData(unsigned int);

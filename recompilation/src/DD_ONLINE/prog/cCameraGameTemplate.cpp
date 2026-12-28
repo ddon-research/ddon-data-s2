@@ -27,58 +27,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCamExParamTemplate::getDTI() const {
-    return cCamExParamTemplate::DTI;
-}
-
-void* cCamExParamTemplate::operator new(size_t sz, u32 align) {
-    return cCamExParamTemplate::getAllocator()->memAlloc(sz, align, cCamExParamTemplate::DTI.getID());
-}
-
 inline void cCamExParamTemplate::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cCamExParamTemplate::DTI)->memFree(p_addr);
 }
 
-void cCamExParamTemplate::createProperty(MtPropertyList& s) {
-    createPropertyCommon(s);
-    createPropertyCameraTarget(s);
-    createPropertyCoord(s);
-    createPropertyInterporate(s);
-    createPropertyCtrl(s);
-    createPropertyChangeInterporate(s);
-    createPropertyAdjust(s);
-    createPropertyEx(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mTemplateParamArray", static_cast<MtObject*>(&mTemplateParamArray), 0u, 0u);
-}
-
-cCamImpBase* cCamExParamTemplate::createCamImpInstance(uCameraGame* pCamera) const {
-    cCamImpTemplate* t1 = new (16) cCamImpTemplate();
-    constexpr size_t t2 = 0x20;
-    constexpr size_t t3 = 0x8;
-    // workaround
-    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<u8*>(t1) + t2) = this;
-    *reinterpret_cast<uCameraGame**>(reinterpret_cast<u8*>(t1) + t3) = pCamera;
-    return t1;
-}
-
-void cCamExParamTemplate::copy(const cCamExParam* pParam) {
-    cCamExParam::copy(pParam);
-    const cCamExParamTemplate* pParamTemplate = static_cast<const cCamExParamTemplate*>(pParam);
-    mTemplateParamArray.deleteAll(true);
-    for (u32 i = 0; i < pParamTemplate->mTemplateParamArray.mLength; ++i) {
-        const nCameraGame::cTemplateParam* pInfo = static_cast<const nCameraGame::cTemplateParam*>(pParamTemplate->mTemplateParamArray[i]);
-        nCameraGame::cTemplateParam* pNew = new (16) nCameraGame::cTemplateParam();
-        *pNew = *pInfo;
-        mTemplateParamArray.add(pNew);
-    }
-}
-
-MtObject* cCamExParamTemplate::MyDTI::newInstance() const {
-    return new (16u) cCamExParamTemplate;
-}
-
-const MtDTI& cCamImpTemplate::getDTI() const {
-    return cCamImpTemplate::DTI;
+MtObject* cCamImpTemplate::MyDTI::newInstance() const {
+    return new (16u) cCamImpTemplate;
 }
 
 cCamImpTemplate::~cCamImpTemplate() {
@@ -87,6 +41,9 @@ cCamImpTemplate::~cCamImpTemplate() {
     }
     delete mpImple;
     mpImple = nullptr;
+}
+
+void cCamImpTemplate::createProperty(MtPropertyList& s) {
 }
 
 void cCamImpTemplate::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
@@ -110,9 +67,74 @@ void cCamImpTemplate::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& a
     mIsActEnd = true;
 }
 
-__attribute__((weak)) void cCamImpTemplate::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
-    DDON_STUB("cCamImpTemplate::ctrlSub")
-    /* stub */
+void cCamImpTemplate::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+    if (mIsFinal) {
+        return;
+    }
+    if (mpImple == nullptr) {
+        return;
+    }
+    bool isEnd = false;
+    const nCameraGame::cTemplateParam* pTempParam = mpParamTemplate->getTemplateParam(mIndex);
+    if (pTempParam->mChFlag & nCameraGame::cTemplateParam::CH_ANIM_END) {
+        if (mpImple->isActEnd()) {
+            if (!static_cast<sCameraExt*>(sCamera::getInstance())->gcfCk(sCameraExt::GCF_PAUSE)) {
+                mExtendFrame += sWorkRate::getInstance()->calc(sWorkRate::WRB_GLOBAL);
+            }
+            if (mExtendFrame >= static_cast<sCameraExt*>(sCamera::getInstance())->getExtendAnimationTime()) {
+                isEnd = true;
+            }
+        }
+    }
+    if (pTempParam->mChFlag & nCameraGame::cTemplateParam::CH_TIME) {
+        if (mFrame >= pTempParam->mFrame + static_cast<sCameraExt*>(sCamera::getInstance())->getExtendAnimationTime()) {
+            isEnd = true;
+        }
+    }
+    if (pTempParam->mChFlag & nCameraGame::cTemplateParam::CH_NEXT) {
+        if (static_cast<sCameraExt*>(sCamera::getInstance())->gcfCk(sCameraExt::GCF_NEXT)) {
+            static_cast<sCameraExt*>(sCamera::getInstance())->gcfOff(sCameraExt::GCF_NEXT);
+            isEnd = true;
+        }
+    }
+    if (isEnd) {
+        mIndex++;
+        if (mpParamTemplate->getTemplateParamNum() > mIndex) {
+            mpImple->final(true);
+            if (mpImple != nullptr) {
+                delete mpImple;
+                mpImple = nullptr;
+            }
+            const cCamExParam* param = getExParam(mpParamTemplate->getTemplateParam(mIndex)->mIndex);
+            if (param == nullptr) {
+                mIsActEnd = true;
+                return;
+            }
+            mpImple = param->createCamImpInstance(mpC);
+            setTemplateParam();
+            MtVector3 cameraPos = mpC->getCameraPos();
+            MtVector3 targetPos = mpC->getTargetPos();
+            mpImple->init(mpOwner, cameraPos, targetPos, angX, angY, true);
+            mpImple->setEndInterporate(mpParamTemplate);
+            mpC->setCameraPos(cameraPos);
+            mpC->setTargetPos(targetPos);
+            mFrame = 0.0f;
+            mExtendFrame = 0.0f;
+            static_cast<sCameraExt*>(sCamera::getInstance())->setExtendAnimationTime(0.0f);
+        } else {
+            mIsFinal = true;
+            if (mpImple->isEndWithAnm()) {
+                mpImple->final(true);
+                if (mpImple != nullptr) {
+                    delete mpImple;
+                    mpImple = nullptr;
+                }
+                mIsActEnd = true;
+                return;
+            }
+        }
+    }
+    mpImple->ctrl(idealCam, idealTar, angX, angY);
 }
 
 void cCamImpTemplate::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
@@ -156,15 +178,58 @@ void cCamImpTemplate::finalSub() {
     mpImple = nullptr;
 }
 
+MtObject* cCamExParamTemplate::MyDTI::newInstance() const {
+    return new (16u) cCamExParamTemplate;
+}
+
+void* cCamExParamTemplate::operator new(size_t sz, u32 align) {
+    return cCamExParamTemplate::getAllocator()->memAlloc(sz, align, cCamExParamTemplate::DTI.getID());
+}
+
+void cCamExParamTemplate::copy(const cCamExParam* pParam) {
+    cCamExParam::copy(pParam);
+    const cCamExParamTemplate* pParamTemplate = static_cast<const cCamExParamTemplate*>(pParam);
+    mTemplateParamArray.deleteAll(true);
+    for (u32 i = 0; i < pParamTemplate->mTemplateParamArray.mLength; ++i) {
+        const nCameraGame::cTemplateParam* pInfo = static_cast<const nCameraGame::cTemplateParam*>(pParamTemplate->mTemplateParamArray[i]);
+        nCameraGame::cTemplateParam* pNew = new (16) nCameraGame::cTemplateParam();
+        *pNew = *pInfo;
+        mTemplateParamArray.add(pNew);
+    }
+}
+
+void cCamExParamTemplate::createProperty(MtPropertyList& s) {
+    createPropertyCommon(s);
+    createPropertyCameraTarget(s);
+    createPropertyCoord(s);
+    createPropertyInterporate(s);
+    createPropertyCtrl(s);
+    createPropertyChangeInterporate(s);
+    createPropertyAdjust(s);
+    createPropertyEx(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mTemplateParamArray", static_cast<MtObject*>(&mTemplateParamArray), 0u, 0u);
+}
+
+const MtDTI& cCamExParamTemplate::getDTI() const {
+    return cCamExParamTemplate::DTI;
+}
+
+cCamImpBase* cCamExParamTemplate::createCamImpInstance(uCameraGame* pCamera) const {
+    cCamImpTemplate* t1 = new (16) cCamImpTemplate();
+    constexpr size_t t2 = 0x20;
+    constexpr size_t t3 = 0x8;
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<u8*>(t1) + t2) = this;
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<u8*>(t1) + t3) = pCamera;
+    return t1;
+}
+
+const MtDTI& cCamImpTemplate::getDTI() const {
+    return cCamImpTemplate::DTI;
+}
+
 nCameraGame::CAMERA_TYPE cCamImpTemplate::getType() const {
     return nCameraGame::TYPE_TEMPLATE;
-}
-
-void cCamImpTemplate::createProperty(MtPropertyList& s) {
-}
-
-MtObject* cCamImpTemplate::MyDTI::newInstance() const {
-    return new (16u) cCamImpTemplate;
 }
 
 inline cCamImpTemplate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

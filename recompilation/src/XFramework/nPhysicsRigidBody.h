@@ -321,6 +321,11 @@ inline MtAllocator* nPhysics::RigidBody::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nPhysics::RigidBody::DTI);
 }
 
+inline u32 nPhysics::RigidBody::getID() const {
+    // unproven
+    return mID;
+}
+
 inline void nPhysics::RigidBody::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::RigidBody::DTI)->memFree(p_addr);
 }

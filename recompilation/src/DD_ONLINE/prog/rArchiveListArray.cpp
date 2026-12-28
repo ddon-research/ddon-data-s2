@@ -15,8 +15,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rArchiveListArray::getDTI() const {
-    return rArchiveListArray::DTI;
+inline rArchiveListArray::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rArchiveListArray::MyDTI rArchiveListArray::DTI("rArchiveListArray", &::cResource::DTI, 128ul, 0u, 0u);
+
+MtObject* rArchiveListArray::MyDTI::newInstance() const {
+    return new (16u) rArchiveListArray;
 }
 
 rArchiveListArray::~rArchiveListArray() {
@@ -25,10 +29,6 @@ rArchiveListArray::~rArchiveListArray() {
     }
     MtMemoryAllocator::getAllocator(rArchiveListArray::DTI)->memFree(static_cast<void*>(mpHeader));
     mpHeader = nullptr;
-}
-
-MT_CTSTR rArchiveListArray::getExt() const {
-    return "ala";
 }
 
 bool rArchiveListArray::load(MtStream& in) {
@@ -61,6 +61,22 @@ bool rArchiveListArray::load(MtStream& in) {
     return true;
 }
 
+ARC_SEARCHID rArchiveListArray::convSearchId(MT_CTSTR name) {
+    return MtCRC::getCRC(name, 0xFFFFFFFFu);
+}
+
+ARC_TAGID rArchiveListArray::convTagId(MT_CTSTR name) {
+    if ((*name) != 0) {
+        return MtCRC::getCRC(name, 0xFFFFFFFFu);
+    } else {
+        return 0;
+    }
+}
+
+u32 rArchiveListArray::convTargetTagtNo(u32 tagId) {
+    return tagId & 127u;
+}
+
 cArchiveListTag* rArchiveListArray::searchListTag(u32 tagId) {
     stHeader* p_header = mpHeader;
     if (p_header == nullptr) {
@@ -84,32 +100,20 @@ cArchiveListTag* rArchiveListArray::searchListTag(u32 tagId) {
     return nullptr;
 }
 
-__attribute__((weak)) cArchiveListNode* rArchiveListArray::searchListNode(u32 tagId, u32 searchId) {
-    DDON_STUB("rArchiveListArray::searchListNode")
-    return nullptr;
-}
-
-ARC_SEARCHID rArchiveListArray::convSearchId(MT_CTSTR name) {
-    return MtCRC::getCRC(name, 0xFFFFFFFFu);
-}
-
-ARC_TAGID rArchiveListArray::convTagId(MT_CTSTR name) {
-    if ((*name) != 0) {
-        return MtCRC::getCRC(name, 0xFFFFFFFFu);
-    } else {
-        return 0;
+cArchiveListNode* rArchiveListArray::searchListNode(u32 tagId, u32 searchId) {
+    cArchiveListTag* p_tag = searchListTag(tagId);
+    if (p_tag == nullptr) {
+        return nullptr;
     }
+    cArchiveListNode* p_node = p_tag->searchListNode(searchId);
+    return p_node;
 }
 
-u32 rArchiveListArray::convTargetTagtNo(u32 tagId) {
-    return tagId & 127u;
+const MtDTI& rArchiveListArray::getDTI() const {
+    return rArchiveListArray::DTI;
 }
 
-inline rArchiveListArray::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rArchiveListArray::MyDTI rArchiveListArray::DTI("rArchiveListArray", &::cResource::DTI, 128ul, 0u, 0u);
-
-MtObject* rArchiveListArray::MyDTI::newInstance() const {
-    return new (16u) rArchiveListArray;
+MT_CTSTR rArchiveListArray::getExt() const {
+    return "ala";
 }
 

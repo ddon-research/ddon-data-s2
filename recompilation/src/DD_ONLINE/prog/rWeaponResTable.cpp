@@ -27,8 +27,16 @@
 extern template __attribute__((noinline)) void rTbl2<cWeaponResTable>::deleteData();
 #endif
 
-const MtDTI& cWeaponResTable::getDTI() const {
-    return cWeaponResTable::DTI;
+inline cWeaponResTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cWeaponResTable::MyDTI cWeaponResTable::DTI("cWeaponResTable", &::MtObject::DTI, 96ul, 0u, 0u);
+
+inline rWeaponResTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rWeaponResTable::MyDTI rWeaponResTable::DTI("rWeaponResTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cWeaponResTable::MyDTI::newInstance() const {
+    return new (16u) cWeaponResTable;
 }
 
 void cWeaponResTable::createProperty(MtPropertyList& s) {
@@ -53,16 +61,8 @@ u64 cWeaponResTable::getMontageResId() {
     return mpMontageRes.getResId();
 }
 
-inline cWeaponResTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cWeaponResTable::MyDTI cWeaponResTable::DTI("cWeaponResTable", &::MtObject::DTI, 96ul, 0u, 0u);
-
-MtObject* cWeaponResTable::MyDTI::newInstance() const {
-    return new (16u) cWeaponResTable;
-}
-
-const MtDTI& rWeaponResTable::getDTI() const {
-    return rWeaponResTable::DTI;
+MtObject* rWeaponResTable::MyDTI::newInstance() const {
+    return new (16u) rWeaponResTable;
 }
 
 bool rWeaponResTable::loadData(MtDataReader& in, cWeaponResTable* pData) {
@@ -79,20 +79,20 @@ bool rWeaponResTable::loadData(MtDataReader& in, cWeaponResTable* pData) {
     return true;
 }
 
+const MtDTI& cWeaponResTable::getDTI() const {
+    return cWeaponResTable::DTI;
+}
+
+const MtDTI& rWeaponResTable::getDTI() const {
+    return rWeaponResTable::DTI;
+}
+
 MT_CTSTR rWeaponResTable::getExt() const {
     return "wrt";
 }
 
 u32 rWeaponResTable::getDataVersion() const {
     return 9;
-}
-
-inline rWeaponResTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rWeaponResTable::MyDTI rWeaponResTable::DTI("rWeaponResTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rWeaponResTable::MyDTI::newInstance() const {
-    return new (16u) rWeaponResTable;
 }
 
 template cWeaponResTable* rTbl2<cWeaponResTable>::getData(unsigned int);

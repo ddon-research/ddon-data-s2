@@ -57,8 +57,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uDDOActorModelPl::getDTI() const {
-    return uDDOActorModelPl::DTI;
+inline uDDOActorModelPl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uDDOActorModelPl::MyDTI uDDOActorModelPl::DTI("uDDOActorModelPl", &::uDDOActorModel::DTI, 12144ul, 0u, 0u);
+
+inline uDDOActorModelPl::cColorCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uDDOActorModelPl::cColorCtrl::MyDTI uDDOActorModelPl::cColorCtrl::DTI("uDDOActorModelPl::cColorCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* uDDOActorModelPl::MyDTI::newInstance() const {
+    return new (16u) uDDOActorModelPl;
 }
 
 uDDOActorModelPl::uDDOActorModelPl() {
@@ -89,6 +97,37 @@ uDDOActorModelPl::uDDOActorModelPl() {
     mBakeJointTypeOld = 0u;
 }
 
+void uDDOActorModelPl::createComponent() {
+    cpCharacterEdit* pEditComp = new(16) cpCharacterEdit();
+    if (pEditComp) {
+        pEditComp->setParent(mComponentMgr.getRootComponent());
+        pEditComp->setOwner(this);
+    }
+    cpEquip* pEquipComp = new(16) cpEquip();
+    if (pEquipComp) {
+        pEquipComp->setParent(mComponentMgr.getRootComponent());
+        pEquipComp->setOwner(this);
+        if (pEditComp) {
+            pEditComp->setEquipComponent(pEquipComp);
+        }
+    }
+    cpComponent* pComp = new(16) cpTinyChain();
+    if (pComp) {
+        pComp->setParent(mComponentMgr.getRootComponent());
+        pComp->setOwner(this);
+    }
+    pComp = new(16) cpBakeJointHuman();
+    if (pComp) {
+        pComp->setParent(mComponentMgr.getRootComponent());
+        pComp->setOwner(this);
+    }
+    pComp = new(16) cpJointOrder();
+    if (pComp) {
+        pComp->setParent(mComponentMgr.getRootComponent());
+        pComp->setOwner(this);
+    }
+}
+
 uDDOActorModelPl::~uDDOActorModelPl() {
     if (mpFBIK != nullptr) {
         delete mpFBIK;
@@ -101,9 +140,183 @@ uDDOActorModelPl::~uDDOActorModelPl() {
     mpNpcEquipRes = nullptr;
 }
 
-__attribute__((weak)) void uDDOActorModelPl::setup() {
-    DDON_STUB("uDDOActorModelPl::setup")
-    /* stub */
+void uDDOActorModelPl::setup() {
+    uDDOActorModel::setup();
+    if (mUnitType == UNIT_NPC) {
+        if (mpNpcEquipRes == nullptr) {
+            MtString filePath;
+            filePath.format("obj\\np\\np400000\\edit\\n%04d_%02d", mUnitNo, 0);
+            mpNpcEquipRes = static_cast<rNpcEditData*>(sArchiveManager::getInstance()->createRes(rNpcEditData::DTI, filePath, 128, false));
+        }
+    }
+    initContext();
+    if (mUnitType <= UNIT_OTHER_PLAYER && mpContext == nullptr) {
+        setMove(false);
+        setDraw(false);
+        mEnable = false;
+        return;
+    }
+    initCharacterEdit();
+    initIK();
+    initJointEx();
+    initWeapon();
+    initEquip();
+    initJointOrder();
+}
+
+void uDDOActorModelPl::initCharacterEdit() {
+    if (mpCharacterEdit == nullptr) {
+        return;
+    }
+    mpCharacterEdit->onFlag();
+    rCharacterEdit* pCharEditRes = new (16u) rCharacterEdit;
+    rCharacterEdit* pCharEditSrc;
+    switch (mUnitType) {
+    case UNIT_MY_PLAYER:
+        if (mpContext != nullptr) {
+            pCharEditSrc = cContextInterface::getCharacterEdit(mpContext);
+            if (pCharEditSrc != nullptr && pCharEditRes != nullptr) {
+                pCharEditRes->copy(pCharEditSrc);
+            }
+        }
+        if (pCharEditRes != nullptr && pCharEditRes->mpEditParam != nullptr) {
+            mSex = pCharEditRes->mpEditParam->mBodyType;
+            pCharEditRes->mpEditParam->mFlag = cEditParam::FLAG_ARISEN_SCAR;
+        }
+        break;
+    case UNIT_OTHER_PLAYER:
+    case UNIT_MAIN_PAWN:
+        if (mpContext != nullptr) {
+            pCharEditSrc = cContextInterface::getCharacterEdit(mpContext);
+            if (pCharEditSrc != nullptr && pCharEditRes != nullptr) {
+                pCharEditRes->copy(pCharEditSrc);
+            }
+        }
+        if (pCharEditRes != nullptr && pCharEditRes->mpEditParam != nullptr) {
+            mSex = pCharEditRes->mpEditParam->mBodyType;
+            if (mUnitType == UNIT_OTHER_PLAYER) {
+                pCharEditRes->mpEditParam->mFlag = cEditParam::FLAG_ARISEN_SCAR;
+            }
+            if (mUnitType == UNIT_MAIN_PAWN) {
+                pCharEditRes->mpEditParam->mFlag = cEditParam::FLAG_PAWN_SCAR;
+            }
+        }
+        break;
+    case UNIT_NPC:
+        if (mpCharacterEdit != nullptr && mpCharacterEdit->getResource() != nullptr) {
+            if (pCharEditRes != nullptr) {
+                pCharEditRes->copy(mpCharacterEdit->getResource());
+            }
+        } else {
+            bool female = false;
+            const rNpcLedgerList* pLedgerList = sNpcManager::getInstance()->getLedgerList();
+            if (pLedgerList != nullptr) {
+                const rNpcLedgerList::cItem* pNpcInfo = pLedgerList->searchNpcInfo(mUnitNo);
+                if (pNpcInfo != nullptr) {
+                    female = pNpcInfo->getSex() == 2;
+                }
+            }
+            mSex = female;
+        }
+        if (pCharEditRes != nullptr && pCharEditRes->mpEditParam != nullptr) {
+            mSex = pCharEditRes->mpEditParam->mBodyType;
+        }
+        break;
+    }
+    if (pCharEditRes != nullptr) {
+        mpCharacterEdit->setResource(pCharEditRes);
+        mpCharacterEdit->updateBody(true);
+        pCharEditRes->release();
+    } else {
+        initModel(0);
+        mpCharacterEdit->setActive(false);
+    }
+}
+
+void uDDOActorModelPl::initWeapon() {
+    if (mpEquip == nullptr) {
+        return;
+    }
+    switch (mUnitType) {
+    case UNIT_MY_PLAYER:
+    case UNIT_OTHER_PLAYER:
+    case UNIT_MAIN_PAWN: {
+        if (sPlayerManager::getInstance() == nullptr) {
+            break;
+        }
+        u32 Num = cEquipData::getEquipCategoryNum();
+        for (u32 i = 0; i < Num; i++) {
+            nCharacterData::EQUIP_SLOT_TYPE equipCate = cEquipData::convIndexToEquipCate(i);
+            if (equipCate > nCharacterData::EQUIP_SLOT_WEP_SUB) {
+                continue;
+            }
+            u16 itemId = cContextInterface::getContextEquip(mpContext).getEquip(equipCate, 1, true);
+            cWeaponResTable* pResTable = cPlayerLoadManager::getWeaponArcTagEx(itemId, mSex);
+            if (pResTable == nullptr) {
+                continue;
+            }
+            nWeapon::WEAPON_CATEGORY wepCategory = nWeapon::HAND;
+            rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
+            u32 index = 0;
+            u8 partsNo1 = 0;
+            u8 partsNo2 = 0;
+            s8 colorNo1 = -1;
+            s8 colorNo2 = -1;
+            if (pParam != nullptr) {
+                wepCategory = static_cast<nWeapon::WEAPON_CATEGORY>(pParam->getWepCategory());
+                index = cEquipData::convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(pParam->getEquipCategory()));
+                partsNo1 = pParam->getModelParts();
+                colorNo1 = pParam->getMaterialColNo();
+                const cItemParam* pItemParam = cContextInterface::getContextEquip(mpContext).getEquipParam(equipCate, 1, true);
+                if (pItemParam != nullptr && pItemParam->getColorNo() > 2) {
+                    colorNo1 = pItemParam->getColorNo() + 7;
+                }
+                if (wepCategory != nWeapon::BOW) {
+                    partsNo2 = partsNo1;
+                    colorNo2 = colorNo1;
+                }
+            }
+            uWeapon* pWpn0 = uWeapon::createWeaponModel(wepCategory, pResTable, this, nWeapon::MODEL_TYPE_PRIMARY, partsNo1, colorNo1);
+            uWeapon* pWpn1 = uWeapon::createWeaponModel(wepCategory, pResTable, this, nWeapon::MODEL_TYPE_SECONDARY, partsNo2, colorNo2);
+            mpEquip->setWeapon(index, pWpn0);
+            mpEquip->setWeapon(index + 2, pWpn1);
+        }
+        break;
+    }
+    case UNIT_NPC: {
+        u32 itemIdTbl[4] = {};
+        if (mpNpcEquipRes != nullptr) {
+            itemIdTbl[0] = mpNpcEquipRes->mWepMain;
+            itemIdTbl[1] = mpNpcEquipRes->mWepSub;
+        }
+        for (u32 i = 0; i < 4; i++) {
+            u16 itemId = itemIdTbl[i];
+            if (itemId == 0) {
+                continue;
+            }
+            cWeaponResTable* pResTable = cPlayerLoadManager::getWeaponArcTagEx(itemId, mSex);
+            if (pResTable == nullptr) {
+                continue;
+            }
+            nWeapon::WEAPON_CATEGORY wepCategory;
+            rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
+            if (pParam == nullptr) {
+                continue;
+            }
+            wepCategory = static_cast<nWeapon::WEAPON_CATEGORY>(pParam->getWepCategory());
+            uWeapon* pWpn0 = uWeapon::createWeaponModel(wepCategory, pResTable, this, nWeapon::MODEL_TYPE_PRIMARY, 0, -1);
+            uWeapon* pWpn1 = uWeapon::createWeaponModel(wepCategory, pResTable, this, nWeapon::MODEL_TYPE_SECONDARY, 0, -1);
+            if (pParam->getEquipCategory() == nCharacterData::EQUIP_SLOT_WEP_MAIN) {
+                mpEquip->setWeapon(0, pWpn0);
+                mpEquip->setWeapon(2, pWpn1);
+            } else {
+                mpEquip->setWeapon(1, pWpn0);
+                mpEquip->setWeapon(3, pWpn1);
+            }
+        }
+        break;
+    }
+    }
 }
 
 void uDDOActorModelPl::move() {
@@ -222,264 +435,6 @@ void uDDOActorModelPl::move() {
     }
 }
 
-void uDDOActorModelPl::moveAfter() {
-    this->uDDOActorModel::moveAfter();
-}
-
-void uDDOActorModelPl::draw(cDraw* pDraw) {
-    if (!mEnable) {
-        return;
-    }
-    if (mpBakeJoint != nullptr) {
-        if (mpBakeJoint->isBaked()) {
-            if (mpBakeJoint != nullptr) {
-                if (1.0f > mTransparency) {
-                    mDissolveEnable = 1;
-                } else {
-                    mDissolveEnable = 0;
-                }
-                mpBakeJoint->drawBake(pDraw);
-            } else {
-                this->uDDOActorModel::draw(pDraw);
-            }
-        } else {
-            this->uDDOActorModel::draw(pDraw);
-        }
-    } else {
-        this->uDDOActorModel::draw(pDraw);
-    }
-}
-
-void uDDOActorModelPl::createComponent() {
-    cpCharacterEdit* pEditComp = new(16) cpCharacterEdit();
-    if (pEditComp) {
-        pEditComp->setParent(mComponentMgr.getRootComponent());
-        pEditComp->setOwner(this);
-    }
-    cpEquip* pEquipComp = new(16) cpEquip();
-    if (pEquipComp) {
-        pEquipComp->setParent(mComponentMgr.getRootComponent());
-        pEquipComp->setOwner(this);
-        if (pEditComp) {
-            pEditComp->setEquipComponent(pEquipComp);
-        }
-    }
-    cpComponent* pComp = new(16) cpTinyChain();
-    if (pComp) {
-        pComp->setParent(mComponentMgr.getRootComponent());
-        pComp->setOwner(this);
-    }
-    pComp = new(16) cpBakeJointHuman();
-    if (pComp) {
-        pComp->setParent(mComponentMgr.getRootComponent());
-        pComp->setOwner(this);
-    }
-    pComp = new(16) cpJointOrder();
-    if (pComp) {
-        pComp->setParent(mComponentMgr.getRootComponent());
-        pComp->setOwner(this);
-    }
-}
-
-__attribute__((weak)) void uDDOActorModelPl::initCharacterEdit() {
-    DDON_STUB("uDDOActorModelPl::initCharacterEdit")
-    /* stub */
-}
-
-void uDDOActorModelPl::initWeapon() {
-    if (mpEquip == nullptr) {
-        return;
-    }
-    switch (mUnitType) {
-    case UNIT_MY_PLAYER:
-    case UNIT_OTHER_PLAYER:
-    case UNIT_MAIN_PAWN: {
-        if (sPlayerManager::getInstance() == nullptr) {
-            break;
-        }
-        u32 Num = cEquipData::getEquipCategoryNum();
-        for (u32 i = 0; i < Num; i++) {
-            nCharacterData::EQUIP_SLOT_TYPE equipCate = cEquipData::convIndexToEquipCate(i);
-            if (equipCate > nCharacterData::EQUIP_SLOT_WEP_SUB) {
-                continue;
-            }
-            u16 itemId = cContextInterface::getContextEquip(mpContext).getEquip(equipCate, 1, true);
-            cWeaponResTable* pResTable = cPlayerLoadManager::getWeaponArcTagEx(itemId, mSex);
-            if (pResTable == nullptr) {
-                continue;
-            }
-            nWeapon::WEAPON_CATEGORY wepCategory = nWeapon::HAND;
-            rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
-            u32 index = 0;
-            u8 partsNo1 = 0;
-            u8 partsNo2 = 0;
-            s8 colorNo1 = -1;
-            s8 colorNo2 = -1;
-            if (pParam != nullptr) {
-                wepCategory = static_cast<nWeapon::WEAPON_CATEGORY>(pParam->getWepCategory());
-                index = cEquipData::convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(pParam->getEquipCategory()));
-                partsNo1 = pParam->getModelParts();
-                colorNo1 = pParam->getMaterialColNo();
-                const cItemParam* pItemParam = cContextInterface::getContextEquip(mpContext).getEquipParam(equipCate, 1, true);
-                if (pItemParam != nullptr && pItemParam->getColorNo() > 2) {
-                    colorNo1 = pItemParam->getColorNo() + 7;
-                }
-                if (wepCategory != nWeapon::BOW) {
-                    partsNo2 = partsNo1;
-                    colorNo2 = colorNo1;
-                }
-            }
-            uWeapon* pWpn0 = uWeapon::createWeaponModel(wepCategory, pResTable, this, nWeapon::MODEL_TYPE_PRIMARY, partsNo1, colorNo1);
-            uWeapon* pWpn1 = uWeapon::createWeaponModel(wepCategory, pResTable, this, nWeapon::MODEL_TYPE_SECONDARY, partsNo2, colorNo2);
-            mpEquip->setWeapon(index, pWpn0);
-            mpEquip->setWeapon(index + 2, pWpn1);
-        }
-        break;
-    }
-    case UNIT_NPC: {
-        u32 itemIdTbl[4] = {};
-        if (mpNpcEquipRes != nullptr) {
-            itemIdTbl[0] = mpNpcEquipRes->mWepMain;
-            itemIdTbl[1] = mpNpcEquipRes->mWepSub;
-        }
-        for (u32 i = 0; i < 4; i++) {
-            u16 itemId = itemIdTbl[i];
-            if (itemId == 0) {
-                continue;
-            }
-            cWeaponResTable* pResTable = cPlayerLoadManager::getWeaponArcTagEx(itemId, mSex);
-            if (pResTable == nullptr) {
-                continue;
-            }
-            nWeapon::WEAPON_CATEGORY wepCategory;
-            rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
-            if (pParam == nullptr) {
-                continue;
-            }
-            wepCategory = static_cast<nWeapon::WEAPON_CATEGORY>(pParam->getWepCategory());
-            uWeapon* pWpn0 = uWeapon::createWeaponModel(wepCategory, pResTable, this, nWeapon::MODEL_TYPE_PRIMARY, 0, -1);
-            uWeapon* pWpn1 = uWeapon::createWeaponModel(wepCategory, pResTable, this, nWeapon::MODEL_TYPE_SECONDARY, 0, -1);
-            if (pParam->getEquipCategory() == nCharacterData::EQUIP_SLOT_WEP_MAIN) {
-                mpEquip->setWeapon(0, pWpn0);
-                mpEquip->setWeapon(2, pWpn1);
-            } else {
-                mpEquip->setWeapon(1, pWpn0);
-                mpEquip->setWeapon(3, pWpn1);
-            }
-        }
-        break;
-    }
-    }
-}
-
-__attribute__((weak)) void uDDOActorModelPl::initEquip() {
-    DDON_STUB("uDDOActorModelPl::initEquip")
-    /* stub */
-}
-
-void uDDOActorModelPl::createGunUnit() {
-    for (u32 i = 1; i < 16u; i++) {
-        const cEquipData equipData = cContextInterface::getContextEquipConst(mpContext);
-        const cItemParam* pItemParam = equipData.getEquipParam(i, nCharacterData::EQUIP_TYPE_VISUAL, true);
-        u16 itemNo = pItemParam->getItemNo();
-        rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemNo);
-        if (pParam != nullptr) {
-            s8 colorPatern;
-            if (pItemParam->getColorNo() >= 3) {
-                colorPatern = pItemParam->getColorNo() + 7;
-            } else {
-                colorPatern = pParam->getMaterialColNo();
-            }
-            if (i <= nCharacterData::EQUIP_SLOT_WEP_SUB) {
-                nWeapon::WEAPON_CATEGORY wepCategory = static_cast<nWeapon::WEAPON_CATEGORY>(pParam->getWepCategory());
-                if (wepCategory == nWeapon::GUN) {
-                    u32 index = cEquipData::convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(pParam->getEquipCategory()));
-                    cWeaponResTable* pResTable = cPlayerLoadManager::getWeaponArcTagEx(pParam->getItemId(), mSex);
-                    if (pResTable != nullptr) {
-                        uWeapon* pWpn0 = uWeapon::createWeaponModel(wepCategory, pResTable, this, static_cast<nWeapon::MODEL_TYPE>(0), pParam->getModelParts(), colorPatern);
-                        mpEquip->setWeapon(index, pWpn0);
-                    }
-                }
-            }
-        }
-    }
-}
-
-s32 uDDOActorModelPl::getArmorIndex(nCharacterData::EQUIP_SLOT_TYPE category) {
-    switch (static_cast<unsigned int>(category - 3)) {
-        case 0:
-        {
-            return 2;
-        }
-        case 1:
-        {
-            return 3;
-        }
-        case 2:
-        {
-            return 0;
-        }
-        case 3:
-        {
-            return 4;
-        }
-        case 4:
-        {
-            return 5;
-        }
-        case 5:
-        {
-            return 1;
-        }
-        case 6:
-        {
-            return 6;
-        }
-        default:
-        {
-            return -1;
-        }
-    }
-}
-
-bool uDDOActorModelPl::isOkMrlCtrl() {
-    // Approximate from the ELF
-    cpCharacterEdit* pedit = static_cast<cpCharacterEdit*>(mComponentMgr.getRootComponent()->find(cpCharacterEdit::DTI, true, true));
-    if (pedit != nullptr) {
-        if (pedit->isLoading()) {
-            return false;
-        } else {
-            return true;
-        }
-    } else {
-        return false;
-    }
-}
-
-void uDDOActorModelPl::createProperty(MtPropertyList& s) {
-    this->uDDOActorModel::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mEnable", &mEnable, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUnitType", &mUnitType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mUnitNo", &mUnitNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIsMyPlayer", &mIsMyPlayer, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPlayerNo", &mPlayerNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWeaponHold", &mWeaponHold, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWeaponCategory", &mWeaponCategory, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mWpnDispOff", &mWpnDispOff, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBakeJointType", &mBakeJointType, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpCharacterEdit", reinterpret_cast<MtObject* *>(&mpCharacterEdit), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpFBIK", reinterpret_cast<MtObject* *>(&mpFBIK), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "NpcEquip", "resource", reinterpret_cast<MT_MFUNC>(&::uDDOActorModelPl::getNpcEquipRes), reinterpret_cast<MT_MFUNC>(&::uDDOActorModelPl::setNpcEquipRes), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-    s << MtProperty(static_cast<MtObject*>(this), "mAlbedoCtrl", static_cast<MtObject*>(&mAlbedoCtrl[0]), 32u, 24u);
-    s << MtProperty(static_cast<MtObject*>(this), "mAlbedoBlendCtrl", static_cast<MtObject*>(&mAlbedoBlendCtrl[0]), 32u, 24u);
-    s << MtProperty(static_cast<MtObject*>(this), "mEmissionCtrl", static_cast<MtObject*>(&mEmissionCtrl[0]), 32u, 24u);
-}
-
-__attribute__((weak)) void uDDOActorModelPl::setCommonState(cDraw* pdraw) {
-    DDON_STUB("uDDOActorModelPl::setCommonState")
-    /* stub */
-}
-
 void uDDOActorModelPl::updateWorldMatrix() {
     cJointOrder* pJointOrder;
     if (mJointNum != 0) {
@@ -537,25 +492,72 @@ void uDDOActorModelPl::updateWorldMatrix() {
     updateJointWorldMatrixEx(pJointOrder->mpJointTable, pJointOrder->mNum, 0u);
 }
 
-void uDDOActorModelPl::calcWMat(uModel::Joint* pwk) {
-    this->uModel::calcWMat(pwk);
-}
-
-void uDDOActorModelPl::calcWMatScaleInherit(uModel::Joint* pwk) {
-    this->uModel::calcWMatScaleInherit(pwk);
-}
-
-void uDDOActorModelPl::calcWMatScaleGlobal(uModel::Joint* pwk) {
-    this->uModel::calcWMatScaleGlobal(pwk);
+void uDDOActorModelPl::updateJointWorldMatrixEx(const u8* jointTable, const u32 jointNum, const u32 updateWorldMode) {
+    if (jointTable == nullptr || jointNum == 0) {
+        return;
+    }
+    const bool ConstraintEnable = !(updateWorldMode & UPDWM_DISABLE_CONSTRAINT) && (mMotionCalcFlag & 0x1000000);
+    const bool PreUpdate = (updateWorldMode & UPDWM_PRE_UPDATE) != 0;
+    if (mUpdateJointDependencyReq) {
+        calcJointDependency();
+        mUpdateJointDependencyReq = false;
+    }
+    const u32 attr = mMotionCalcFlag;
+    CalcWMatFunctionEx calcwmat = nullptr;
+    if (!(attr & 0x8000000)) {
+        if (attr & 0x4000000) {
+            calcwmat = &uDDOActorModelPl::calcWMatNoScale;
+        } else if (attr & 0x40) {
+            if (attr & 0x100000) {
+                calcwmat = &uDDOActorModelPl::calcWMat;
+            } else if (attr & 0x4000) {
+                calcwmat = &uDDOActorModelPl::calcWMatScaleGlobal;
+            } else {
+                calcwmat = &uDDOActorModelPl::calcWMatScaleInherit;
+            }
+            mVFCullScale = 1;
+        } else {
+            calcwmat = &uDDOActorModelPl::calcWMat;
+        }
+    }
+    for (u32 i = 0; i < jointNum; i++) {
+        uModel::Joint* pwk = &mJoint[getJointIndexFromNo(jointTable[i])];
+        if (PreUpdate && !pwk->mPreUpdate) {
+            continue;
+        }
+        if (pwk->mAttr & uModel::Joint::A_DISABLE_CALC_WMAT) {
+            continue;
+        }
+        if (calcwmat) {
+            (this->*calcwmat)(pwk);
+        }
+        if (ConstraintEnable && pwk->getConstraint()) {
+            pwk->getConstraint()->adjust(pwk, this);
+        }
+    }
+    if (!isDraw()) {
+        mMotionBlurSetup = 2;
+    }
+    if (mpModel) {
+        mModelStatus |= S_JOINT_READY;
+    }
+    updateBoundary();
 }
 
 void uDDOActorModelPl::calcWMatNoScale(uModel::Joint* pwk) {
     this->uModel::calcWMatNoScale(pwk);
 }
 
-__attribute__((weak)) void uDDOActorModelPl::updateJointWorldMatrixEx(const u8* jointTable, const u32 jointNum, const u32 updateWorldMode) {
-    DDON_STUB("uDDOActorModelPl::updateJointWorldMatrixEx")
-    /* stub */
+void uDDOActorModelPl::calcWMat(uModel::Joint* pwk) {
+    this->uModel::calcWMat(pwk);
+}
+
+void uDDOActorModelPl::calcWMatScaleGlobal(uModel::Joint* pwk) {
+    this->uModel::calcWMatScaleGlobal(pwk);
+}
+
+void uDDOActorModelPl::calcWMatScaleInherit(uModel::Joint* pwk) {
+    this->uModel::calcWMatScaleInherit(pwk);
 }
 
 void uDDOActorModelPl::setWeaponDisp(uWeapon* pWpn) {
@@ -598,6 +600,103 @@ void uDDOActorModelPl::setWeaponDisp(uWeapon* pWpn) {
     }
 }
 
+void uDDOActorModelPl::moveAfter() {
+    this->uDDOActorModel::moveAfter();
+}
+
+bool uDDOActorModelPl::isOkMrlCtrl() {
+    cpCharacterEdit* pedit = static_cast<cpCharacterEdit*>(getRootComponent()->find(cpCharacterEdit::DTI, true, true));
+    if (pedit != nullptr && !pedit->isLoading()) {
+        return true;
+    }
+    return false;
+}
+
+void uDDOActorModelPl::draw(cDraw* pDraw) {
+    if (!mEnable) {
+        return;
+    }
+    if (mpBakeJoint != nullptr) {
+        if (mpBakeJoint->isBaked()) {
+            if (mpBakeJoint != nullptr) {
+                if (1.0f > mTransparency) {
+                    mDissolveEnable = 1;
+                } else {
+                    mDissolveEnable = 0;
+                }
+                mpBakeJoint->drawBake(pDraw);
+            } else {
+                this->uDDOActorModel::draw(pDraw);
+            }
+        } else {
+            this->uDDOActorModel::draw(pDraw);
+        }
+    } else {
+        this->uDDOActorModel::draw(pDraw);
+    }
+}
+
+__attribute__((weak)) void uDDOActorModelPl::initEquip() {
+    DDON_STUB("uDDOActorModelPl::initEquip")
+    /* stub */
+}
+
+s32 uDDOActorModelPl::getArmorIndex(nCharacterData::EQUIP_SLOT_TYPE category) {
+    switch (static_cast<unsigned int>(category - 3)) {
+        case 0:
+        {
+            return 2;
+        }
+        case 1:
+        {
+            return 3;
+        }
+        case 2:
+        {
+            return 0;
+        }
+        case 3:
+        {
+            return 4;
+        }
+        case 4:
+        {
+            return 5;
+        }
+        case 5:
+        {
+            return 1;
+        }
+        case 6:
+        {
+            return 6;
+        }
+        default:
+        {
+            return -1;
+        }
+    }
+}
+
+void uDDOActorModelPl::createProperty(MtPropertyList& s) {
+    this->uDDOActorModel::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnable", &mEnable, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUnitType", &mUnitType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mUnitNo", &mUnitNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsMyPlayer", &mIsMyPlayer, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPlayerNo", &mPlayerNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWeaponHold", &mWeaponHold, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWeaponCategory", &mWeaponCategory, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mWpnDispOff", &mWpnDispOff, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBakeJointType", &mBakeJointType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpCharacterEdit", reinterpret_cast<MtObject* *>(&mpCharacterEdit), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpFBIK", reinterpret_cast<MtObject* *>(&mpFBIK), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "NpcEquip", "resource", reinterpret_cast<MT_MFUNC>(&::uDDOActorModelPl::getNpcEquipRes), reinterpret_cast<MT_MFUNC>(&::uDDOActorModelPl::setNpcEquipRes), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mAlbedoCtrl", static_cast<MtObject*>(&mAlbedoCtrl[0]), 32u, 24u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAlbedoBlendCtrl", static_cast<MtObject*>(&mAlbedoBlendCtrl[0]), 32u, 24u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEmissionCtrl", static_cast<MtObject*>(&mEmissionCtrl[0]), 32u, 24u);
+}
+
 rNpcEditData* uDDOActorModelPl::getNpcEquipRes() const {
     return mpNpcEquipRes;
 }
@@ -619,16 +718,42 @@ void uDDOActorModelPl::setNpcEquipRes(rNpcEditData* pRes) {
     initEquip();
 }
 
-inline uDDOActorModelPl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uDDOActorModelPl::MyDTI uDDOActorModelPl::DTI("uDDOActorModelPl", &::uDDOActorModel::DTI, 12144ul, 0u, 0u);
-
-MtObject* uDDOActorModelPl::MyDTI::newInstance() const {
-    return new (16u) uDDOActorModelPl;
+void uDDOActorModelPl::setCommonState(cDraw* pdraw) {
+    uDDOActorModel::setCommonState(pdraw);
+    MtVector4 alb_c;
+    MtVector4 bld_c;
+    MtVector4 emi_c;
+    for (u32 i = 0; i < 24; i++) {
+        if (mAlbedoCtrl[i].mMatNo >= 0 || mAlbedoBlendCtrl[i].mMatNo >= 0 || mEmissionCtrl[i].mMatNo >= 0) {
+            alb_c = mAlbedoCtrl[i].mColor;
+            alb_c *= alb_c.w;
+            alb_c.w = 1.0f;
+            bld_c = mAlbedoBlendCtrl[i].mColor;
+            bld_c *= bld_c.w;
+            bld_c.w = 1.0f;
+            emi_c = mEmissionCtrl[i].mColor;
+            emi_c *= emi_c.w;
+            emi_c.w = 1.0f;
+            for (u32 j = 0; j < mMaterialNum; j++) {
+                nDraw::Material* mat = getMaterial(j);
+                if (mat != nullptr) {
+                    if (mat->getID() == mAlbedoCtrl[i].mMatNo) {
+                        mat->setVectorF(0x5b801801, &alb_c.x);
+                    }
+                    if (mat->getID() == mAlbedoBlendCtrl[i].mMatNo) {
+                        mat->setVectorF(0x5b804c01, &bld_c.x);
+                    }
+                    if (mat->getID() == mEmissionCtrl[i].mMatNo) {
+                        mat->setVectorF(0x5b82c801, &emi_c.x);
+                    }
+                }
+            }
+        }
+    }
 }
 
-const MtDTI& uDDOActorModelPl::cColorCtrl::getDTI() const {
-    return uDDOActorModelPl::cColorCtrl::DTI;
+MtObject* uDDOActorModelPl::cColorCtrl::MyDTI::newInstance() const {
+    return new (16u) uDDOActorModelPl::cColorCtrl;
 }
 
 void uDDOActorModelPl::cColorCtrl::createProperty(MtPropertyList& s) {
@@ -636,11 +761,39 @@ void uDDOActorModelPl::cColorCtrl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "Color", &mColor, 0u, 0u);
 }
 
-inline uDDOActorModelPl::cColorCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uDDOActorModelPl::createGunUnit() {
+    for (u32 i = 1; i < 16u; i++) {
+        const cEquipData equipData = cContextInterface::getContextEquipConst(mpContext);
+        const cItemParam* pItemParam = equipData.getEquipParam(i, nCharacterData::EQUIP_TYPE_VISUAL, true);
+        u16 itemNo = pItemParam->getItemNo();
+        rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemNo);
+        if (pParam != nullptr) {
+            s8 colorPatern;
+            if (pItemParam->getColorNo() >= 3) {
+                colorPatern = pItemParam->getColorNo() + 7;
+            } else {
+                colorPatern = pParam->getMaterialColNo();
+            }
+            if (i <= nCharacterData::EQUIP_SLOT_WEP_SUB) {
+                nWeapon::WEAPON_CATEGORY wepCategory = static_cast<nWeapon::WEAPON_CATEGORY>(pParam->getWepCategory());
+                if (wepCategory == nWeapon::GUN) {
+                    u32 index = cEquipData::convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(pParam->getEquipCategory()));
+                    cWeaponResTable* pResTable = cPlayerLoadManager::getWeaponArcTagEx(pParam->getItemId(), mSex);
+                    if (pResTable != nullptr) {
+                        uWeapon* pWpn0 = uWeapon::createWeaponModel(wepCategory, pResTable, this, static_cast<nWeapon::MODEL_TYPE>(0), pParam->getModelParts(), colorPatern);
+                        mpEquip->setWeapon(index, pWpn0);
+                    }
+                }
+            }
+        }
+    }
+}
 
-uDDOActorModelPl::cColorCtrl::MyDTI uDDOActorModelPl::cColorCtrl::DTI("uDDOActorModelPl::cColorCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
+const MtDTI& uDDOActorModelPl::cColorCtrl::getDTI() const {
+    return uDDOActorModelPl::cColorCtrl::DTI;
+}
 
-MtObject* uDDOActorModelPl::cColorCtrl::MyDTI::newInstance() const {
-    return new (16u) uDDOActorModelPl::cColorCtrl;
+const MtDTI& uDDOActorModelPl::getDTI() const {
+    return uDDOActorModelPl::DTI;
 }
 

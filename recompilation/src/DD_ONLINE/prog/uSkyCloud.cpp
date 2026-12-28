@@ -24,8 +24,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uSkyCloudModel::getDTI() const {
-    return uSkyCloudModel::DTI;
+inline uSkyCloudModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSkyCloudModel::MyDTI uSkyCloudModel::DTI("uSkyCloudModel", &::uBaseModel::DTI, 4640ul, 0u, 0u);
+
+MtObject* uSkyCloudModel::MyDTI::newInstance() const {
+    return new (16u) uSkyCloudModel;
 }
 
 void* uSkyCloudModel::operator new(size_t sz, u32 align) {
@@ -75,6 +79,12 @@ void uSkyCloudModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFogAddRate", &mFogAddRate, 0u, 0u);
 }
 
+void uSkyCloudModel::setup() {
+    this->cUnit::setup();
+    mMaxLightNum = getHitLightToModel();
+    sUnit::getInstance()->setUnitGroupBit(static_cast<cUnit*>(this), sUnitExt::GPT_SCR);
+}
+
 void uSkyCloudModel::move() {
     if (sWeatherManager::getInstance() == nullptr) {
         return;
@@ -115,31 +125,51 @@ void uSkyCloudModel::move() {
     mPos.y = sWeatherManager::getInstance()->getCloudHeightOffset();
 }
 
-__attribute__((weak)) void uSkyCloudModel::draw(cDraw* pdraw) {
-    DDON_STUB("uSkyCloudModel::draw")
-    /* stub */
-}
-
-void uSkyCloudModel::setup() {
-    this->cUnit::setup();
-    mMaxLightNum = getHitLightToModel();
-    sUnit::getInstance()->setUnitGroupBit(static_cast<cUnit*>(this), sUnitExt::GPT_SCR);
-}
-
-__attribute__((weak)) void uSkyCloudModel::setCommonState(cDraw* pdraw) {
-    DDON_STUB("uSkyCloudModel::setCommonState")
-    /* stub */
-}
-
 u32 uSkyCloudModel::getAddTransparentDrawPriority() {
     return static_cast<unsigned int>(static_cast<long>(getTransparency() * 100.0f));
 }
 
-inline uSkyCloudModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uSkyCloudModel::draw(cDraw* pdraw) {
+    if (getTransparency() == 0.0f) {
+        return;
+    }
+    pdraw->setFunction(0xE92AA5E2u, 0xE0BE5AE6u);
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(0x9E55D333u, false);
+    if (pct != nullptr) {
+        pct->setScalarF(0xCCC00001u, mFogMulRate);
+        pct->setScalarF(0xCCC01001u, mFogAddRate);
+    }
+    pdraw->endConstantBuffer(0x9E55D333u);
+    uBaseModel::draw(pdraw);
+    pdraw->setFunction(0xE92AA5E2u, 0xE92AA5E2u);
+}
 
-uSkyCloudModel::MyDTI uSkyCloudModel::DTI("uSkyCloudModel", &::uBaseModel::DTI, 4640ul, 0u, 0u);
+void uSkyCloudModel::setCommonState(cDraw* pdraw) {
+    uBaseModel::setCommonState(pdraw);
+    if (mType == 0) {
+        for (u32 i = 0; i < mMaterialNum; i++) {
+            nDraw::Material* pm = getMaterial(i);
+            if (pm != nullptr) {
+                nDraw::ConstantTable* pct = pm->getConstantBuffer(0x6C80120Eu);
+                if (pct != nullptr) {
+                    pct->setVectorF(0x83800801u, mSunColor + mAmbColor);
+                }
+            }
+        }
+    } else if (mType == 1) {
+        for (u32 i = 0; i < mMaterialNum; i++) {
+            nDraw::Material* pm = getMaterial(i);
+            if (pm != nullptr) {
+                nDraw::ConstantTable* pct = pm->getConstantBuffer(0xA3251332u);
+                if (pct != nullptr) {
+                    pct->setVectorF(0xCC800801u, mSunColor + mAmbColor);
+                }
+            }
+        }
+    }
+}
 
-MtObject* uSkyCloudModel::MyDTI::newInstance() const {
-    return new (16u) uSkyCloudModel;
+const MtDTI& uSkyCloudModel::getDTI() const {
+    return uSkyCloudModel::DTI;
 }
 

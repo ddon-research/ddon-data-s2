@@ -19,8 +19,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nCaplink::FriendEntryRecvListGetReqCtx::getDTI() const {
-    return nCaplink::FriendEntryRecvListGetReqCtx::DTI;
+inline nCaplink::FriendEntryRecvListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::FriendEntryRecvListGetReqCtx::MyDTI nCaplink::FriendEntryRecvListGetReqCtx::DTI("FriendEntryRecvListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
+
+MtObject* nCaplink::FriendEntryRecvListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendEntryRecvListGetReqCtx;
 }
 
 void* nCaplink::FriendEntryRecvListGetReqCtx::operator new(size_t sz, u32 align) {
@@ -148,14 +152,6 @@ void nCaplink::FriendEntryRecvListGetReqCtx::request() {
             mIsInProgress = false;
         }
     }
-}
-
-inline nCaplink::FriendEntryRecvListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-nCaplink::FriendEntryRecvListGetReqCtx::MyDTI nCaplink::FriendEntryRecvListGetReqCtx::DTI("FriendEntryRecvListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
-
-MtObject* nCaplink::FriendEntryRecvListGetReqCtx::MyDTI::newInstance() const {
-    return new (16u) ::nCaplink::FriendEntryRecvListGetReqCtx;
 }
 
 void nCaplink::FriendEntryRecvListGetReqCtx::JsonParser::beginArray() {
@@ -347,5 +343,9 @@ void nCaplink::FriendEntryRecvListGetReqCtx::JsonParser::number(s64 value) {
 }
 
 void nCaplink::FriendEntryRecvListGetReqCtx::JsonParser::number(f64 value) {
+}
+
+const MtDTI& nCaplink::FriendEntryRecvListGetReqCtx::getDTI() const {
+    return nCaplink::FriendEntryRecvListGetReqCtx::DTI;
 }
 

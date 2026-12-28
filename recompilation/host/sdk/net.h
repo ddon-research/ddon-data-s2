@@ -99,6 +99,7 @@ int sceNetConnect(int s, const SceNetSockaddr* name, SceNetSocklen_t namelen);
 int sceNetSend(int s, const void* msg, size_t len, int flags);
 int sceNetSendto(int s, const void* msg, size_t len, int flags, const SceNetSockaddr* to,
                  SceNetSocklen_t to_len);
+int sceNetAccept(int s, SceNetSockaddr* addr, SceNetSocklen_t* addrlen);
 int sceNetBind(int s, const SceNetSockaddr* addr, SceNetSocklen_t addrlen);
 int sceNetListen(int s, int backlog);
 int sceNetRecv(int s, void* buf, size_t len, int flags);

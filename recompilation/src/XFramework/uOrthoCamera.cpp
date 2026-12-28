@@ -12,34 +12,18 @@
 #define DDON_STUB(name)
 #endif
 
+inline uOrthoCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uOrthoCamera::MyDTI uOrthoCamera::DTI("uOrthoCamera", &::uCamera::DTI, 192ul, 0u, 0u);
+
+MtObject* uOrthoCamera::MyDTI::newInstance() const {
+    return new (16u) uOrthoCamera;
+}
+
 void uOrthoCamera::usage() {
 }
 
-const MtDTI& uOrthoCamera::getDTI() const {
-    return uOrthoCamera::DTI;
-}
-
 uOrthoCamera::~uOrthoCamera() {
-}
-
-MtMatrix uOrthoCamera::getViewMat() {
-    MtMatrix vm;
-    MtVector3 pos;
-    pos.x = mCameraPos.x;
-    pos.y = mCameraPos.y;
-    pos.z = mCameraPos.z;
-    MtVector3 tgt;
-    tgt.x = mTargetPos.x;
-    tgt.y = mTargetPos.y;
-    tgt.z = mTargetPos.z;
-    vm.setLookAtRH(pos, tgt, mCameraUp);
-    return vm;
-}
-
-MtMatrix uOrthoCamera::getProjMat() {
-    MtMatrix proj;
-    proj.setOrthoRH((mViewHeight * mAspect) * (1.0f / mScale), mViewHeight * (1.0f / mScale), mNearPlane, mFarPlane);
-    return proj;
 }
 
 void uOrthoCamera::move() {
@@ -62,11 +46,27 @@ MtUI* uOrthoCamera::createUI(MtProperty& prop) {
     return this->cUnit::createUI(prop);
 }
 
-inline uOrthoCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+MtMatrix uOrthoCamera::getViewMat() {
+    MtMatrix vm;
+    MtVector3 pos;
+    pos.x = mCameraPos.x;
+    pos.y = mCameraPos.y;
+    pos.z = mCameraPos.z;
+    MtVector3 tgt;
+    tgt.x = mTargetPos.x;
+    tgt.y = mTargetPos.y;
+    tgt.z = mTargetPos.z;
+    vm.setLookAtRH(pos, tgt, mCameraUp);
+    return vm;
+}
 
-uOrthoCamera::MyDTI uOrthoCamera::DTI("uOrthoCamera", &::uCamera::DTI, 192ul, 0u, 0u);
+MtMatrix uOrthoCamera::getProjMat() {
+    MtMatrix proj;
+    proj.setOrthoRH((mViewHeight * mAspect) * (1.0f / mScale), mViewHeight * (1.0f / mScale), mNearPlane, mFarPlane);
+    return proj;
+}
 
-MtObject* uOrthoCamera::MyDTI::newInstance() const {
-    return new (16u) uOrthoCamera;
+const MtDTI& uOrthoCamera::getDTI() const {
+    return uOrthoCamera::DTI;
 }
 

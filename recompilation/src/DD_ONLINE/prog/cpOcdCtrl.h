@@ -289,6 +289,23 @@ inline bool cpOcdCtrl::isOCDapplyContinue() {
 #include "cpDDMrlMgr.h"
 #include "uDDOModel.h"
 
+inline void cpOcdCtrl::applyOcdDamage(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo->checkAttackParamFlag(0x40000000ul)) {
+        return;
+    }
+    const u32 bank = nObjCondition::OCD_BANK_BAD;
+    for (u32 index = 0; index < mOcdList[bank].mLength; index++) {
+        if (mOcdList[bank][index] == nullptr || mOcdList[bank][index]->mpObjCondition == nullptr) {
+            continue;
+        }
+        cOcdDamageInfo::stDamageData* pData = pHitInfo->mOcdDamageInfo.getOcdDataFromIndex(index);
+        if (pData == nullptr) {
+            continue;
+        }
+        mOcdList[bank][index]->mpObjCondition->callbackDamage(pHitInfo);
+    }
+}
+
 inline void cpOcdCtrl::callFinal(cOcdInfo* pOcdInfo) {
     if (isInvalid()) {
         return;
@@ -330,6 +347,66 @@ inline void cpOcdCtrl::callMulti(cOcdInfo* pOcdInfo, bool initFlag) {
     pOcdInfo->mpObjCondition->multiInit(initFlag);
 }
 
+inline void cpOcdCtrl::callbackChecked_Cure(cHitInfoAfter* pHitInfo) {
+    if (mIsInvalid) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    u32 goodStatusFlag = pAttackParam->mGoodStatusFlag;
+    for (u32 i = 0; i < 27; i++) {
+        if ((goodStatusFlag & (1u << i)) != 0) {
+            u32 OcdUID = nObjCondition::OCD_GOOD_TYPE_INIT + i;
+            reqOcdCure(OcdUID);
+        }
+    }
+    u64 boodStatusFlag = pAttackParam->mBadStatusFlag2;
+    for (u32 i = 0; i < 31; i++) {
+        if ((boodStatusFlag & (1ull << i)) != 0) {
+            u32 OcdUID = nObjCondition::OCD_BAD_TYPE_INIT + i;
+            reqOcdCure(OcdUID);
+        }
+    }
+}
+
+inline void cpOcdCtrl::callbackChecked_Give(cHitInfoAfter* pHitInfo) {
+    if (mIsInvalid) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    u32 goodStatusFlag = pAttackParam->mGoodStatusFlag;
+    for (u32 i = 0; i < 27; i++) {
+        if ((goodStatusFlag & (1u << i)) != 0) {
+            u32 OcdUID = nObjCondition::OCD_GOOD_TYPE_INIT + i;
+            reqOcdApply(OcdUID, nObjCondition::OCD_REASON_HIT, 60.0f, 0u, nObjCollision::INV_THROUGH_TYPE_NONE);
+        }
+    }
+    u64 boodStatusFlag = pAttackParam->mBadStatusFlag2;
+    for (u32 i = 0; i < 31; i++) {
+        if ((boodStatusFlag & (1ull << i)) != 0) {
+            u32 OcdUID = nObjCondition::OCD_BAD_TYPE_INIT + i;
+            reqOcdApply(OcdUID, nObjCondition::OCD_REASON_HIT, 60.0f, 0u, nObjCollision::INV_THROUGH_TYPE_NONE);
+        }
+    }
+}
+
+inline void cpOcdCtrl::checkCheckOcd() {
+    for (u32 bank = 0; bank < 7; bank++) {
+        for (u32 index = 0; index < mOcdList[bank].length(); index++) {
+            cOcdInfo* pOcdInfo = mOcdList[bank][index];
+            if (pOcdInfo == nullptr) {
+                continue;
+            }
+            pOcdInfo->checkCheckOcd();
+        }
+    }
+}
+
 inline void cpOcdCtrl::checkMoveFreeze() {
     uDDOModel* pModel = mpModel;
     if (pModel == nullptr || !pModel->isCharacter()) {
@@ -348,6 +425,78 @@ inline void cpOcdCtrl::checkMoveFreeze() {
     mIsMoveFreezeOld = mIsMoveFreeze;
 }
 
+inline nObjCondition::OCD_MODE_REQ_RESULT cpOcdCtrl::checkOcdFinal(const cOcdInfo* pOcdInfo, bool time_end) {
+    if (!pOcdInfo->mpObjCondition->isEnableFinal()) {
+        return nObjCondition::OCD_RESULT_NONE;
+    }
+    if (isReqActionEnd(pOcdInfo)) {
+        return time_end ? nObjCondition::OCD_RESULT_TIME_END_AND_ACTION : nObjCondition::OCD_RESULT_END_AND_ACTION;
+    }
+    return time_end ? nObjCondition::OCD_RESULT_TIME_END : nObjCondition::OCD_RESULT_END;
+}
+
+inline nObjCondition::OCD_MODE_REQ_RESULT cpOcdCtrl::checkOcdMultiInit(const cOcdInfo* pOcdInfo) {
+    if (pOcdInfo->mpObjCondition->isEnableMultiInit()) {
+        return nObjCondition::OCD_RESULT_MULTI;
+    }
+    return nObjCondition::OCD_RESULT_NONE;
+}
+
+inline cpOcdCtrl::OCD_EFFECT_CATEGORY cpOcdCtrl::getOcdEffectCategory(u32 OcdUID) const {
+    OCD_EFFECT_CATEGORY category = EFFECT_CATEGORY_INVALID;
+    switch (OcdUID) {
+    case nObjCondition::OCD_GOOD_PHYS_ATK:
+    case nObjCondition::OCD_GOOD_PHYS_DEF:
+    case nObjCondition::OCD_GOOD_MGC_ATK:
+    case nObjCondition::OCD_GOOD_MGC_DEF:
+    case nObjCondition::OCD_GOOD_POWER:
+    case nObjCondition::OCD_GOOD_ENDURANCE:
+    case nObjCondition::OCD_GOOD_GUTS:
+    case nObjCondition::OCD_GOOD_FIRE_DEF:
+    case nObjCondition::OCD_GOOD_ICE_DEF:
+    case nObjCondition::OCD_GOOD_ELECTRIC_DEF:
+    case nObjCondition::OCD_GOOD_HOLY_DEF:
+    case nObjCondition::OCD_GOOD_DARK_DEF:
+    case nObjCondition::OCD_GOOD_ABILITY098:
+    case nObjCondition::OCD_GOOD_HIT_POINT:
+    case nObjCondition::OCD_GOOD_STAMINA:
+    case nObjCondition::OCD_GOOD_CRAFT_LUCK:
+    case nObjCondition::OCD_GOOD_EXP_LUCK:
+    case nObjCondition::OCD_GOOD_MONEY_LUCK:
+    case nObjCondition::OCD_GOOD_ABILITY370:
+    case nObjCondition::OCD_HUMAN_ATTACK_CIRCLE:
+    case nObjCondition::OCD_HUMAN_DEFENSE_CIRCLE:
+    case nObjCondition::OCD_HUMAN_ELEMENT_COVER:
+        return EFFECT_CATEGORY_A;
+    case nObjCondition::OCD_BAD_FIRE_DEF:
+    case nObjCondition::OCD_BAD_ICE_DEF:
+    case nObjCondition::OCD_BAD_ELECTRIC_DEF:
+    case nObjCondition::OCD_BAD_HOLY_DEF:
+    case nObjCondition::OCD_BAD_DARK_DEF:
+    case nObjCondition::OCD_BAD_PHYS_ATK:
+    case nObjCondition::OCD_BAD_PHYS_DEF:
+    case nObjCondition::OCD_BAD_MGC_ATK:
+    case nObjCondition::OCD_BAD_MGC_DEF:
+        return EFFECT_CATEGORY_B;
+    case nObjCondition::OCD_BAD_HOLY_ABSORP:
+        return EFFECT_CATEGORY_C;
+    case nObjCondition::OCD_BAD_BLIND:
+        return EFFECT_CATEGORY_D;
+    default:
+        break;
+    }
+    return category;
+}
+
+inline cOcdInfo* cpOcdCtrl::getOcdInfo(u32 OcdUID) const {
+    const u32 bank = (OcdUID >> 12) & 0xf;
+    const u32 index = (OcdUID & 0xffff0fff) - 1;
+    if (bank >= 7 || mOcdList[bank].length() == 0 || mOcdList[bank].length() <= index) {
+        return nullptr;
+    }
+    return mOcdList[bank][index];
+}
+
 inline bool cpOcdCtrl::isInvalidBankIndex(u32 bank, u32 index) const {
     if (bank > 6) {
         return true;
@@ -359,6 +508,30 @@ inline bool cpOcdCtrl::isInvalidBankIndex(u32 bank, u32 index) const {
         return true;
     }
     return false;
+}
+
+inline bool cpOcdCtrl::isOcdEndAble(u32 OcdUID) {
+    if (mIsInvalid) {
+        return false;
+    }
+    u32 bank = (OcdUID >> 12) & 15u;
+    u32 index = (OcdUID & 0xFFFF0FFFu) - 1u;
+    if (bank < nObjCondition::OCD_BANK_NUM) {
+        if (mOcdList[bank].length() != 0 && mOcdList[bank].length() > index) {
+            if (mOcdList[bank][index] != nullptr && mOcdList[bank][index]->mpObjCondition != nullptr) {
+                const cOcdInfo* pInfo = mOcdList[bank][index];
+                if (isOcdActive(OcdUID)) {
+                    nObjCondition::OCD_MODE_REQ_RESULT result = checkOcdFinal(pInfo, false);
+                    return result != nObjCondition::OCD_RESULT_NONE;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+inline bool cpOcdCtrl::isReqActionEnd(const cOcdInfo* pOcdInfo) {
+    return pOcdInfo->mpObjCondition->isEnableEndAction();
 }
 
 inline void cpOcdCtrl::reqOcdActionEnd(cOcdInfo* pOcdInfo) {
@@ -398,6 +571,22 @@ inline void cpOcdCtrl::resetOcdShaderInfo() {
     mOcdShaderType = static_cast<nDDOShader::SHADER_MODE_ENUM>(0);
     mShaderPriority = 0;
     mOcdShaderLv = -1;
+}
+
+inline void cpOcdCtrl::updateOcdActiveBit() {
+    for (u32 bank = 0; bank < 7; bank++) {
+        mOcdActiveBitOld[bank] = mOcdActiveBit[bank];
+        mOcdActiveBit[bank] = 0;
+        for (u32 index = 0; index < mOcdList[bank].length(); index++) {
+            cOcdInfo* pOcdInfo = mOcdList[bank][index];
+            if (pOcdInfo == nullptr || pOcdInfo->mpObjCondition == nullptr) {
+                continue;
+            }
+            if (pOcdInfo->isActive()) {
+                mOcdActiveBit[bank] |= (1 << index);
+            }
+        }
+    }
 }
 
 inline MtAllocator* cpOcdCtrl::getAllocator() {

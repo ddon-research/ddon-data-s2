@@ -181,6 +181,33 @@ inline nCaplink::ChatListGetReqCtx::ChatListGetReqCtx() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "cCaplinkDataDef.h"
+
+inline void nCaplink::ChatListGetAns::setChatGroupInfo(s32 status, MT_CTSTR group_name, s32 member_total, s32 member_limmit, s32 last_chat_id) {
+    mChatStatus = status;
+    mChatGroupName = group_name;
+    mChatMemberTotal = member_total;
+    mChatMemberLimmit = member_limmit;
+    mChatLastChatId = last_chat_id;
+}
+
+inline void nCaplink::ChatListGetAns::setChatUserInfoTbl(MtArray* user_list) {
+    for (u32 i = 0; i < user_list->length(); i++) {
+        nCaplink::cChatUserInfo* info = new (16u) nCaplink::cChatUserInfo(*static_cast<nCaplink::cChatUserInfo*>((*user_list)[i]));
+        if (info != nullptr) {
+            mChatUserInfoTbl.add(info);
+        }
+    }
+}
+
+inline nCaplink::ChatListGetReqCtx::JsonParser::JsonParser() {
+    // unproven
+}
+
+inline void nCaplink::ChatListGetReqCtx::JsonParser::setParent(nCaplink::ChatListGetReqCtx* parent) {
+    mpParent = parent;
+    mbArray = false;
+}
 
 inline void nCaplink::ChatListGetReqCtx::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCaplink::ChatListGetReqCtx::DTI)->memFree(p_addr);

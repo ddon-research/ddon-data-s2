@@ -11,25 +11,21 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cStatusGain::getDTI() const {
-    return cStatusGain::DTI;
-}
-
-void cStatusGain::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "必要オーブ数", &mRequiedDogma, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "上昇差分", &mUpStatusValue, 0u, 0u);
-}
-
 inline cStatusGain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cStatusGain::MyDTI cStatusGain::DTI("cStatusGain", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rStatusGainTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rStatusGainTable::MyDTI rStatusGainTable::DTI("rStatusGainTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cStatusGain::MyDTI::newInstance() const {
     return new (16u) cStatusGain;
 }
 
-const MtDTI& rStatusGainTable::getDTI() const {
-    return rStatusGainTable::DTI;
+void cStatusGain::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "必要オーブ数", &mRequiedDogma, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "上昇差分", &mUpStatusValue, 0u, 0u);
 }
 
 bool rStatusGainTable::loadData(MtDataReader& in, cStatusGain* pData) {
@@ -38,20 +34,24 @@ bool rStatusGainTable::loadData(MtDataReader& in, cStatusGain* pData) {
     return true;
 }
 
+MtObject* rStatusGainTable::MyDTI::newInstance() const {
+    return new (16u) rStatusGainTable;
+}
+
+const MtDTI& cStatusGain::getDTI() const {
+    return cStatusGain::DTI;
+}
+
+const MtDTI& rStatusGainTable::getDTI() const {
+    return rStatusGainTable::DTI;
+}
+
 MT_CTSTR rStatusGainTable::getExt() const {
     return "sg_tbl";
 }
 
 u32 rStatusGainTable::getDataVersion() const {
     return 257;
-}
-
-inline rStatusGainTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rStatusGainTable::MyDTI rStatusGainTable::DTI("rStatusGainTable", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rStatusGainTable::MyDTI::newInstance() const {
-    return new (16u) rStatusGainTable;
 }
 
 template cStatusGain* rTbl2<cStatusGain>::getData(unsigned int);

@@ -101,6 +101,10 @@ inline void* cpWorkRate::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline f32 cpWorkRate::getHitStopSlowRate() const {
+    return getSpeed(RATE_HIT_STOP);
+}
+
 inline MtAllocator* cpWorkRate::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpWorkRate::DTI);
 }

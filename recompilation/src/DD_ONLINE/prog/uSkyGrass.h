@@ -87,6 +87,19 @@ inline void* uSkyGrass::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uSkyGrass::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uSkyGrass::DTI);
+}
+
+inline void* uSkyGrass::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::uSkyGrass::DTI.::MtDTI::getID());
+}
+
+inline uSkyGrass::uSkyGrass() : uGrass(nullptr) {
+    mRnoSG = 0;
+    mDisableZone = true;
+}
+
 inline void uSkyGrass::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uSkyGrass::DTI)->memFree(p_addr);
 }

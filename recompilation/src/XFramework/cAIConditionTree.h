@@ -424,6 +424,51 @@ inline MtPropertyList& cAIConditionTree::getReferenceObjectProperty() {
     return mReferenceObjectProperty;
 }
 
+inline cAIConditionTree::ConstEnumWorkNode::ConstEnumWorkNode() {
+    mValue = 0;
+}
+
+inline MtAllocator* cAIConditionTree::ConstEnumWorkNode::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIConditionTree::ConstEnumWorkNode::DTI);
+}
+
+inline cAIConditionTree::ConstWorkNode::ConstWorkNode() {
+    // unproven
+}
+
+inline MtAllocator* cAIConditionTree::ConstWorkNode::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIConditionTree::ConstWorkNode::DTI);
+}
+
+inline cAIConditionTree::OperationWorkNode::OperationWorkNode() {
+    mResult = 0;
+}
+
+inline MtAllocator* cAIConditionTree::OperationWorkNode::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIConditionTree::OperationWorkNode::DTI);
+}
+
+inline cAIConditionTree::TreeInfo::TreeInfo() {
+    mpRootNode = nullptr;
+}
+
+inline MtAllocator* cAIConditionTree::TreeInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIConditionTree::TreeInfo::DTI);
+}
+
+inline cAIConditionTree::VariableWorkNode::VariableWorkNode() : mValueType(rAIConditionTreeNode::VTYPE_UNDEFINED), mBoolean(false), mS32(0), mF32(0.0f), mHasProperty(false), mIndexFromEnum(0u) {
+    // unproven
+}
+
+inline MtAllocator* cAIConditionTree::VariableWorkNode::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cAIConditionTree::VariableWorkNode::DTI);
+}
+
 inline MtAllocator* cAIConditionTreeNode::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(cAIConditionTreeNode::DTI);
 }

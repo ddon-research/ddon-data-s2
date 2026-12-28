@@ -1,30 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <xmmintrin.h>
 #include "nMotion.h"
 #include "../MT/MtMath.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
-
-f32 nMotion::fromFloat16(f32 t, const void* pkey, f32 bottom, f32 range) {
-    if (t == 0.0f) {
-        const nMotion::CPARAM_FLOATKEY_16* pk = static_cast<const nMotion::CPARAM_FLOATKEY_16*>(pkey);
-        return bottom + (range * (1.5262516e-5f * static_cast<float>(pk->v - 8)));
-    } else {
-        const nMotion::CPARAM_FLOATKEY_16* pk = static_cast<const nMotion::CPARAM_FLOATKEY_16*>(pkey);
-        return (t * (bottom + (range * (1.5262516e-5f * static_cast<float>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(pkey) + 4)) - 8))))) + ((bottom + (range * (1.5262516e-5f * static_cast<float>(pk->v - 8)))) * (1.0f - t));
-    }
-}
-
-f32 nMotion::fromFloat8(f32 t, const void* pkey, f32 bottom, f32 range) {
-    if (t == 0.0f) {
-        const nMotion::CPARAM_FLOATKEY_8* pk = static_cast<const nMotion::CPARAM_FLOATKEY_8*>(pkey);
-        return bottom + (range * (0.004166667f * static_cast<float>(pk->v - 8)));
-    } else {
-        const nMotion::CPARAM_FLOATKEY_8* pk = static_cast<const nMotion::CPARAM_FLOATKEY_8*>(pkey);
-        return (t * (bottom + (range * (0.004166667f * static_cast<float>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pkey) + 2)) - 8))))) + ((bottom + (range * (0.004166667f * static_cast<float>(pk->v - 8)))) * (1.0f - t));
-    }
-}
 
 void nMotion::setupParam(nMotion::MPARAM_WORK* pwk, const nMotion::MOTION_PARAM* pparam) {
     pwk->cur_frame = 0.0f;
@@ -118,39 +99,226 @@ MtFloat4 nMotion::fromLinear8(f32 t, const void* pkey, const void* pe) {
     return a * (1.0f - t) + b * t;
 }
 
-__attribute__((weak)) MtFloat4 nMotion::fromQuat32(f32 t, const void* pkey, const void* pe) {
-    DDON_STUB("nMotion::fromQuat32")
-    __builtin_unreachable();
+MtFloat4 nMotion::fromQuat32(f32 t, const void* pkey, const void* pe) {
+    const MPARAM_POLAR3KEY_32* pk = static_cast<const MPARAM_POLAR3KEY_32*>(pkey);
+    const MOTION_PARAM_EX* ex = static_cast<const MOTION_PARAM_EX*>(pe);
+    const MtFloat4& vrange = ex->vrange;
+    const MtFloat4& vbottom = ex->vbottom;
+    if (t == 0.0f) {
+        const __m128 range = _mm_loadu_ps(&vrange.x);
+        const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+        const __m128 quat_key = _mm_mul_ps(_mm_setr_ps(((pk->v >> 21) & 0x7f) - 8,
+                                                           ((pk->v >> 14) & 0x7f) - 8,
+                                                           ((pk->v >> 7) & 0x7f) - 8,
+                                                           (pk->v & 0x7f) - 8),
+                                           _mm_set1_ps(1.0f / 112.0f));
+        const __m128 quat_value = _mm_add_ps(bottom, _mm_mul_ps(range, quat_key));
+        const MtQuaternion quat(quat_value[0], quat_value[1], quat_value[2], quat_value[3]);
+        return quat.normalize();
+    }
+    const MPARAM_POLAR3KEY_32* pk2 = pk + 1;
+    const __m128 range = _mm_loadu_ps(&vrange.x);
+    const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+    const __m128 a_key = _mm_mul_ps(_mm_setr_ps(((pk->v >> 21) & 0x7f) - 8,
+                                                    ((pk->v >> 14) & 0x7f) - 8,
+                                                    ((pk->v >> 7) & 0x7f) - 8,
+                                                    (pk->v & 0x7f) - 8),
+                                    _mm_set1_ps(1.0f / 112.0f));
+    const __m128 a_value = _mm_add_ps(bottom, _mm_mul_ps(range, a_key));
+    const MtQuaternion a(a_value[0], a_value[1], a_value[2], a_value[3]);
+    const __m128 b_key = _mm_mul_ps(_mm_setr_ps(((pk2->v >> 21) & 0x7f) - 8,
+                                                    ((pk2->v >> 14) & 0x7f) - 8,
+                                                    ((pk2->v >> 7) & 0x7f) - 8,
+                                                    (pk2->v & 0x7f) - 8),
+                                    _mm_set1_ps(1.0f / 112.0f));
+    const __m128 b_value = _mm_add_ps(bottom, _mm_mul_ps(range, b_key));
+    const MtQuaternion b(b_value[0], b_value[1], b_value[2], b_value[3]);
+    return MtQuaternion::lerp(a, b, t);
 }
 
-__attribute__((weak)) MtFloat4 nMotion::fromQuat64(f32 t, const void* pkey, const void* pe) {
-    DDON_STUB("nMotion::fromQuat64")
-    __builtin_unreachable();
+MtFloat4 nMotion::fromQuat64(f32 t, const void* pkey, const void* pe) {
+    const MPARAM_POLAR3KEY* pk = static_cast<const MPARAM_POLAR3KEY*>(pkey);
+    if (t == 0.0f) {
+        const __m128 quat_key = _mm_mul_ps(_mm_setr_ps(static_cast<s16>((pk->v >> 42) << 2),
+                                                           static_cast<s16>((pk->v >> 28) << 2),
+                                                           static_cast<s16>((pk->v >> 14) << 2),
+                                                           static_cast<s16>(static_cast<u32>(pk->v) << 2)),
+                                           _mm_set1_ps(1.0f / 16384.0f));
+        const MtQuaternion quat(quat_key[0], quat_key[1], quat_key[2], quat_key[3]);
+        return quat.normalize();
+    }
+    const MPARAM_POLAR3KEY* pk2 = pk + 1;
+    const __m128 a_key = _mm_mul_ps(_mm_setr_ps(static_cast<s16>((pk->v >> 42) << 2),
+                                                    static_cast<s16>((pk->v >> 28) << 2),
+                                                    static_cast<s16>((pk->v >> 14) << 2),
+                                                    static_cast<s16>(static_cast<u32>(pk->v) << 2)),
+                                    _mm_set1_ps(1.0f / 16384.0f));
+    const MtQuaternion a(a_key[0], a_key[1], a_key[2], a_key[3]);
+    const __m128 b_key = _mm_mul_ps(_mm_setr_ps(static_cast<s16>((pk2->v >> 42) << 2),
+                                                    static_cast<s16>((pk2->v >> 28) << 2),
+                                                    static_cast<s16>((pk2->v >> 14) << 2),
+                                                    static_cast<s16>(static_cast<u32>(pk2->v) << 2)),
+                                    _mm_set1_ps(1.0f / 16384.0f));
+    const MtQuaternion b(b_key[0], b_key[1], b_key[2], b_key[3]);
+    return MtQuaternion::lerp(a, b, t);
 }
 
-__attribute__((weak)) MtFloat4 nMotion::fromQAxisX32(f32 t, const void* pkey, const void* pe) {
-    DDON_STUB("nMotion::fromQAxisX32")
-    __builtin_unreachable();
+MtFloat4 nMotion::fromQAxisX32(f32 t, const void* pkey, const void* pe) {
+    const MPARAM_QUNIAXIAL_32* pk = static_cast<const MPARAM_QUNIAXIAL_32*>(pkey);
+    const MOTION_PARAM_EX* ex = static_cast<const MOTION_PARAM_EX*>(pe);
+    const MtFloat4& vrange = ex->vrange;
+    const MtFloat4& vbottom = ex->vbottom;
+    if (t == 0.0f) {
+        const __m128 range = _mm_loadu_ps(&vrange.x);
+        const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+        const MtQuaternion quat((pk->value - 8) * (1.0f / 16368.0f) * range[0] + bottom[0],
+                                bottom[1],
+                                bottom[2],
+                                (pk->w - 8) * (1.0f / 16368.0f) * range[3] + bottom[3]);
+        return quat.normalize();
+    }
+    const MPARAM_QUNIAXIAL_32* pk2 = pk + 1;
+    const __m128 range = _mm_loadu_ps(&vrange.x);
+    const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+    const MtQuaternion a((pk->value - 8) * (1.0f / 16368.0f) * range[0] + bottom[0],
+                         bottom[1],
+                         bottom[2],
+                         (pk->w - 8) * (1.0f / 16368.0f) * range[3] + bottom[3]);
+    const MtQuaternion b((pk2->value - 8) * (1.0f / 16368.0f) * range[0] + bottom[0],
+                         bottom[1],
+                         bottom[2],
+                         (pk2->w - 8) * (1.0f / 16368.0f) * range[3] + bottom[3]);
+    return MtQuaternion::lerp(a, b, t);
 }
 
-__attribute__((weak)) MtFloat4 nMotion::fromQAxisY32(f32 t, const void* pkey, const void* pe) {
-    DDON_STUB("nMotion::fromQAxisY32")
-    __builtin_unreachable();
+MtFloat4 nMotion::fromQAxisY32(f32 t, const void* pkey, const void* pe) {
+    const MPARAM_QUNIAXIAL_32* pk = static_cast<const MPARAM_QUNIAXIAL_32*>(pkey);
+    const MOTION_PARAM_EX* ex = static_cast<const MOTION_PARAM_EX*>(pe);
+    const MtFloat4& vrange = ex->vrange;
+    const MtFloat4& vbottom = ex->vbottom;
+    if (t == 0.0f) {
+        const __m128 range = _mm_loadu_ps(&vrange.x);
+        const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+        const MtQuaternion quat(bottom[0],
+                                (pk->value - 8) * (1.0f / 16368.0f) * range[1] + bottom[1],
+                                bottom[2],
+                                (pk->w - 8) * (1.0f / 16368.0f) * range[3] + bottom[3]);
+        return quat.normalize();
+    }
+    const MPARAM_QUNIAXIAL_32* pk2 = pk + 1;
+    const __m128 range = _mm_loadu_ps(&vrange.x);
+    const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+    const MtQuaternion a(bottom[0],
+                         (pk->value - 8) * (1.0f / 16368.0f) * range[1] + bottom[1],
+                         bottom[2],
+                         (pk->w - 8) * (1.0f / 16368.0f) * range[3] + bottom[3]);
+    const MtQuaternion b(bottom[0],
+                         (pk2->value - 8) * (1.0f / 16368.0f) * range[1] + bottom[1],
+                         bottom[2],
+                         (pk2->w - 8) * (1.0f / 16368.0f) * range[3] + bottom[3]);
+    return MtQuaternion::lerp(a, b, t);
 }
 
-__attribute__((weak)) MtFloat4 nMotion::fromQAxisZ32(f32 t, const void* pkey, const void* pe) {
-    DDON_STUB("nMotion::fromQAxisZ32")
-    __builtin_unreachable();
+MtFloat4 nMotion::fromQAxisZ32(f32 t, const void* pkey, const void* pe) {
+    const MPARAM_QUNIAXIAL_32* pk = static_cast<const MPARAM_QUNIAXIAL_32*>(pkey);
+    const MOTION_PARAM_EX* ex = static_cast<const MOTION_PARAM_EX*>(pe);
+    const MtFloat4& vrange = ex->vrange;
+    const MtFloat4& vbottom = ex->vbottom;
+    if (t == 0.0f) {
+        const __m128 range = _mm_loadu_ps(&vrange.x);
+        const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+        const MtQuaternion quat(bottom[0],
+                                bottom[1],
+                                (pk->value - 8) * (1.0f / 16368.0f) * range[2] + bottom[2],
+                                (pk->w - 8) * (1.0f / 16368.0f) * range[3] + bottom[3]);
+        return quat.normalize();
+    }
+    const MPARAM_QUNIAXIAL_32* pk2 = pk + 1;
+    const __m128 range = _mm_loadu_ps(&vrange.x);
+    const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+    const MtQuaternion a(bottom[0],
+                         bottom[1],
+                         (pk->value - 8) * (1.0f / 16368.0f) * range[2] + bottom[2],
+                         (pk->w - 8) * (1.0f / 16368.0f) * range[3] + bottom[3]);
+    const MtQuaternion b(bottom[0],
+                         bottom[1],
+                         (pk2->value - 8) * (1.0f / 16368.0f) * range[2] + bottom[2],
+                         (pk2->w - 8) * (1.0f / 16368.0f) * range[3] + bottom[3]);
+    return MtQuaternion::lerp(a, b, t);
 }
 
-__attribute__((weak)) MtFloat4 nMotion::fromQuat48(f32 t, const void* pkey, const void* pe) {
-    DDON_STUB("nMotion::fromQuat48")
-    __builtin_unreachable();
+MtFloat4 nMotion::fromQuat48(f32 t, const void* pkey, const void* pe) {
+    const MPARAM_QUATKEY_48* pk = static_cast<const MPARAM_QUATKEY_48*>(pkey);
+    const MOTION_PARAM_EX* ex = static_cast<const MOTION_PARAM_EX*>(pe);
+    const MtFloat4& vrange = ex->vrange;
+    const MtFloat4& vbottom = ex->vbottom;
+    if (t == 0.0f) {
+        const __m128 range = _mm_loadu_ps(&vrange.x);
+        const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+        const __m128 quat_key = _mm_mul_ps(_mm_setr_ps(pk->x0 - 8,
+                                                           ((pk->y0 << 6) | pk->y1) - 8,
+                                                           ((pk->z0 << 1) | pk->z1) - 8,
+                                                           pk->w0 - 8),
+                                           _mm_set1_ps(1.0f / 2032.0f));
+        const __m128 quat_value = _mm_add_ps(bottom, _mm_mul_ps(range, quat_key));
+        const MtQuaternion quat(quat_value[0], quat_value[1], quat_value[2], quat_value[3]);
+        return quat.normalize();
+    }
+    const MPARAM_QUATKEY_48* pk2 = pk + 1;
+    const __m128 range = _mm_loadu_ps(&vrange.x);
+    const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+    const __m128 a_key = _mm_mul_ps(_mm_setr_ps(pk->x0 - 8,
+                                                    ((pk->y0 << 6) | pk->y1) - 8,
+                                                    ((pk->z0 << 1) | pk->z1) - 8,
+                                                    pk->w0 - 8),
+                                    _mm_set1_ps(1.0f / 2032.0f));
+    const __m128 a_value = _mm_add_ps(bottom, _mm_mul_ps(range, a_key));
+    const MtQuaternion a(a_value[0], a_value[1], a_value[2], a_value[3]);
+    const __m128 b_key = _mm_mul_ps(_mm_setr_ps(pk2->x0 - 8,
+                                                    ((pk2->y0 << 6) | pk2->y1) - 8,
+                                                    ((pk2->z0 << 1) | pk2->z1) - 8,
+                                                    pk2->w0 - 8),
+                                    _mm_set1_ps(1.0f / 2032.0f));
+    const __m128 b_value = _mm_add_ps(bottom, _mm_mul_ps(range, b_key));
+    const MtQuaternion b(b_value[0], b_value[1], b_value[2], b_value[3]);
+    return MtQuaternion::lerp(a, b, t);
 }
 
-__attribute__((weak)) MtFloat4 nMotion::fromQuat40(f32 t, const void* pkey, const void* pe) {
-    DDON_STUB("nMotion::fromQuat40")
-    __builtin_unreachable();
+MtFloat4 nMotion::fromQuat40(f32 t, const void* pkey, const void* pe) {
+    const MPARAM_QUATKEY_40* pk = static_cast<const MPARAM_QUATKEY_40*>(pkey);
+    const MOTION_PARAM_EX* ex = static_cast<const MOTION_PARAM_EX*>(pe);
+    const MtFloat4& vrange = ex->vrange;
+    const MtFloat4& vbottom = ex->vbottom;
+    if (t == 0.0f) {
+        const __m128 range = _mm_loadu_ps(&vrange.x);
+        const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+        const __m128 quat_key = _mm_mul_ps(_mm_setr_ps(((pk->x0 << 1) | pk->x1) - 8,
+                                                           ((pk->y0 << 2) | pk->y1) - 8,
+                                                           ((pk->z0 << 3) | pk->z1) - 8,
+                                                           ((pk->w0 << 4) | pk->w1) - 8),
+                                           _mm_set1_ps(1.0f / 496.0f));
+        const __m128 quat_value = _mm_add_ps(bottom, _mm_mul_ps(range, quat_key));
+        const MtQuaternion quat(quat_value[0], quat_value[1], quat_value[2], quat_value[3]);
+        return quat.normalize();
+    }
+    const MPARAM_QUATKEY_40* pk2 = pk + 1;
+    const __m128 range = _mm_loadu_ps(&vrange.x);
+    const __m128 bottom = _mm_loadu_ps(&vbottom.x);
+    const __m128 a_key = _mm_mul_ps(_mm_setr_ps(((pk->x0 << 1) | pk->x1) - 8,
+                                                    ((pk->y0 << 2) | pk->y1) - 8,
+                                                    ((pk->z0 << 3) | pk->z1) - 8,
+                                                    ((pk->w0 << 4) | pk->w1) - 8),
+                                    _mm_set1_ps(1.0f / 496.0f));
+    const __m128 a_value = _mm_add_ps(bottom, _mm_mul_ps(range, a_key));
+    const MtQuaternion a(a_value[0], a_value[1], a_value[2], a_value[3]);
+    const __m128 b_key = _mm_mul_ps(_mm_setr_ps(((pk2->x0 << 1) | pk2->x1) - 8,
+                                                    ((pk2->y0 << 2) | pk2->y1) - 8,
+                                                    ((pk2->z0 << 3) | pk2->z1) - 8,
+                                                    ((pk2->w0 << 4) | pk2->w1) - 8),
+                                    _mm_set1_ps(1.0f / 496.0f));
+    const __m128 b_value = _mm_add_ps(bottom, _mm_mul_ps(range, b_key));
+    const MtQuaternion b(b_value[0], b_value[1], b_value[2], b_value[3]);
+    return MtQuaternion::lerp(a, b, t);
 }
 
 MtFloat4 nMotion::fromLinear96(f32 t, const void* pkey, const void* pe) {
@@ -187,6 +355,26 @@ f32 nMotion::fromFloat(f32 t, const void* pkey, f32 bottom, f32 range) {
     }
     const T* pk2 = pk + 1;
     return pk->v * (1.0f - t) + pk2->v * t;
+}
+
+f32 nMotion::fromFloat16(f32 t, const void* pkey, f32 bottom, f32 range) {
+    if (t == 0.0f) {
+        const nMotion::CPARAM_FLOATKEY_16* pk = static_cast<const nMotion::CPARAM_FLOATKEY_16*>(pkey);
+        return bottom + (range * (1.5262516e-5f * static_cast<float>(pk->v - 8)));
+    } else {
+        const nMotion::CPARAM_FLOATKEY_16* pk = static_cast<const nMotion::CPARAM_FLOATKEY_16*>(pkey);
+        return (t * (bottom + (range * (1.5262516e-5f * static_cast<float>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(pkey) + 4)) - 8))))) + ((bottom + (range * (1.5262516e-5f * static_cast<float>(pk->v - 8)))) * (1.0f - t));
+    }
+}
+
+f32 nMotion::fromFloat8(f32 t, const void* pkey, f32 bottom, f32 range) {
+    if (t == 0.0f) {
+        const nMotion::CPARAM_FLOATKEY_8* pk = static_cast<const nMotion::CPARAM_FLOATKEY_8*>(pkey);
+        return bottom + (range * (0.004166667f * static_cast<float>(pk->v - 8)));
+    } else {
+        const nMotion::CPARAM_FLOATKEY_8* pk = static_cast<const nMotion::CPARAM_FLOATKEY_8*>(pkey);
+        return (t * (bottom + (range * (0.004166667f * static_cast<float>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pkey) + 2)) - 8))))) + ((bottom + (range * (0.004166667f * static_cast<float>(pk->v - 8)))) * (1.0f - t));
+    }
 }
 
 template float nMotion::getFrame_KEY<nMotion::CPARAM_FLOATKEY>(const void*);

@@ -89,6 +89,40 @@ inline u32 cpRegionStatusCtrl::getStatusNo() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "rRegionStatusParam.h"
+
+inline cChildRegionStatusParamList* cpRegionStatusCtrl::findRegionStatusDataFromStatusNo(u32 statusNo) const {
+    u32 num = mpRegionStatusParamListRes->getDataNum();
+    for (u32 i = 0; i < num; i++) {
+        cChildRegionStatusParamList* pData = mpRegionStatusParamListRes->getData(i);
+        if (pData == nullptr) {
+            continue;
+        }
+        if (pData->mStatusNo == statusNo) {
+            return pData;
+        }
+    }
+    return nullptr;
+}
+
+inline u32 cpRegionStatusCtrl::getStatusPriority(nRegionStatus::REGION_C_STATUS_TYPE type) const {
+    return mRegionStatusPrio[type];
+}
+
+inline nRegionStatus::REGION_C_STATUS_TYPE cpRegionStatusCtrl::getStatusType(nRegionStatus::REGION_C_CHANGE_TYPE changeType, cChildRegionStatusParamList* pList) const {
+    nRegionStatus::REGION_C_STATUS_TYPE statusType = nRegionStatus::REGION_C_STATUS_INVALID;
+    switch (changeType) {
+    case nRegionStatus::REGION_C_CHANGE_TYPE_SETUP:
+        statusType = nRegionStatus::REGION_C_STATUS_SETUP;
+        break;
+    case nRegionStatus::REGION_C_CHANGE_TYPE_SCRIPT:
+    case nRegionStatus::REGION_C_CHANGE_TYPE_PROG:
+    case nRegionStatus::REGION_C_CHANGE_TYPE_RECEIVE:
+        statusType = static_cast<nRegionStatus::REGION_C_STATUS_TYPE>(pList->mStatusType);
+        break;
+    }
+    return statusType;
+}
 
 inline MtAllocator* cpRegionStatusCtrl::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpRegionStatusCtrl::DTI);

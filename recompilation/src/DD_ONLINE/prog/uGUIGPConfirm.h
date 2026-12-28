@@ -154,6 +154,18 @@ inline bool uGUIGPConfirm::isPushOK() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uGUIGPConfirm::endBrowser() {
+    if (!mIsUsingBrowser) {
+        return;
+    }
+    mIsUsingBrowser = false;
+    if (mpOrgTex != nullptr) {
+        mBrowserArea.replaceTex(mpOrgTex, false);
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+    setVisible(false);
+}
+
 inline MtAllocator* uGUIGPConfirm::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGPConfirm::DTI);
 }

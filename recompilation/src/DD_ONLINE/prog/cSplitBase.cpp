@@ -24,33 +24,26 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSplitArc::getDTI() const {
-    return cSplitArc::DTI;
+MtObject* cSplitBase::MyDTI::newInstance() const {
+    return new (16u) cSplitBase;
 }
 
-void* cSplitArc::operator new(size_t sz, u32 align) {
-    return cSplitArc::getAllocator()->memAlloc(sz, align, cSplitArc::DTI.getID());
+void cSplitBase::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mStatus", &mStatus, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "M(z)", &mIdZ, 1u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "N(x)", &mIdX, 1u, 0u);
 }
 
-cSplitArc::cSplitArc() {
-    mArcTicket = sArchiveManager::INVALID_TICKET;
-    mFno = 0xFF;
+MtObject* cSplitLot::MyDTI::newInstance() const {
+    return new (16u) cSplitLot;
 }
 
-cSplitArc::~cSplitArc() {
-    if (mArcTicket == (sArchiveManager::INVALID_TICKET)) {
-        return;
-    }
-    sArchiveManager::getInstance()->returnTicket(mArcTicket);
+void* cSplitLot::operator new(size_t sz, u32 align) {
+    return cSplitLot::getAllocator()->memAlloc(sz, align, cSplitLot::DTI.getID());
 }
 
-__attribute__((weak)) bool cSplitArc::setArcTicket(s32 stageNo, s32 x, s32 z, MT_CTSTR parts, s32 areaNo) {
-    DDON_STUB("cSplitArc::setArcTicket")
-    return {};
-}
-
-MtObject* cSplitArc::MyDTI::newInstance() const {
-    return new (16u) cSplitArc;
+cSplitLot::cSplitLot() {
+    mEraseTimer = 1.0f;
 }
 
 cSplitLot::~cSplitLot() {
@@ -70,32 +63,6 @@ cSplitLot::~cSplitLot() {
     sSetManager::getInstance()->releaseSplitPartsSet(rLayout::TYPE_SCR, static_cast<u32>(getZ()));
     sSetManager::getInstance()->releaseSplitPartsSet(rLayout::TYPE_PLAN, static_cast<u32>(getZ()));
     sSetManager::getInstance()->releaseSplitPartsSet(rLayout::TYPE_ENEMY, static_cast<u32>(getZ()));
-}
-
-const MtDTI& cSplitBase::getDTI() const {
-    return cSplitBase::DTI;
-}
-
-void cSplitBase::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mStatus", &mStatus, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "M(z)", &mIdZ, 1u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "N(x)", &mIdX, 1u, 0u);
-}
-
-MtObject* cSplitBase::MyDTI::newInstance() const {
-    return new (16u) cSplitBase;
-}
-
-const MtDTI& cSplitLot::getDTI() const {
-    return cSplitLot::DTI;
-}
-
-void* cSplitLot::operator new(size_t sz, u32 align) {
-    return cSplitLot::getAllocator()->memAlloc(sz, align, cSplitLot::DTI.getID());
-}
-
-cSplitLot::cSplitLot() {
-    mEraseTimer = 1.0f;
 }
 
 void cSplitLot::createProperty(MtPropertyList& s) {
@@ -139,8 +106,55 @@ bool cSplitLot::updateLotSbcResourceUsage() {
     }
 }
 
-MtObject* cSplitLot::MyDTI::newInstance() const {
-    return new (16u) cSplitLot;
+MtObject* cSplitArc::MyDTI::newInstance() const {
+    return new (16u) cSplitArc;
+}
+
+void* cSplitArc::operator new(size_t sz, u32 align) {
+    return cSplitArc::getAllocator()->memAlloc(sz, align, cSplitArc::DTI.getID());
+}
+
+cSplitArc::cSplitArc() {
+    mArcTicket = sArchiveManager::INVALID_TICKET;
+    mFno = 0xFF;
+}
+
+cSplitArc::~cSplitArc() {
+    if (mArcTicket == (sArchiveManager::INVALID_TICKET)) {
+        return;
+    }
+    sArchiveManager::getInstance()->returnTicket(mArcTicket);
+}
+
+bool cSplitArc::setArcTicket(s32 stageNo, s32 x, s32 z, MT_CTSTR parts, s32 areaNo) {
+    if (stageNo < 0) {
+        return false;
+    }
+    setXZ(x, z);
+    MT_CHAR path[64];
+    mArcTicket = sArchiveManager::getInstance()->IssueTicket();
+    if (x >= 0 && z >= 0) {
+        snprintf(path, sizeof(path), "st%04d_%02dm%02dn", stageNo, z, x);
+        sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(path));
+    }
+    if (parts != nullptr && areaNo >= 0) {
+        snprintf(path, sizeof(path), "%s_%02d", parts, areaNo);
+        sArchiveManager::getInstance()->addTagEx(mArcTicket, rArchiveListArray::convTagId(path));
+    }
+    sArchiveManager::getInstance()->attestationTicket(mArcTicket);
+    return true;
+}
+
+const MtDTI& cSplitBase::getDTI() const {
+    return cSplitBase::DTI;
+}
+
+const MtDTI& cSplitLot::getDTI() const {
+    return cSplitLot::DTI;
+}
+
+const MtDTI& cSplitArc::getDTI() const {
+    return cSplitArc::DTI;
 }
 
 inline cSplitBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

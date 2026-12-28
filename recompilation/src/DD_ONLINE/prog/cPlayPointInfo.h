@@ -141,6 +141,11 @@ inline cPlayPointInfo::cPlayPoint::cPlayPoint() {
 inline cPlayPointInfo::cPlayPoint::cPlayPoint(u8 jobId, u8 expMode, u32 playpoint) : mJobId(jobId), mExpMode(expMode), mPlayPoint(playpoint) {
 }
 
+inline MtAllocator* cPlayPointInfo::cPlayPoint::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::cPlayPointInfo::cPlayPoint::DTI);
+}
+
 inline MtAllocator* cPlayPointInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cPlayPointInfo::DTI);
 }

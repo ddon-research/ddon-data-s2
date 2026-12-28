@@ -26,8 +26,12 @@
 
 bool isEndPawnTalkWithPl(uDDOModel& pawn, uDDOModel& player);
 
-const MtDTI& cTalkStatePawn::getDTI() const {
-    return cTalkStatePawn::DTI;
+inline cTalkStatePawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStatePawn::MyDTI cTalkStatePawn::DTI("cTalkStatePawn", &::cTalkState::DTI, 16ul, 0u, 0u);
+
+MtObject* cTalkStatePawn::MyDTI::newInstance() const {
+    return new (16u) cTalkStatePawn;
 }
 
 void* cTalkStatePawn::operator new(size_t sz, u32 align) {
@@ -130,11 +134,7 @@ cTalkStatePawn::~cTalkStatePawn() {
 void cTalkStatePawn::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStatePawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStatePawn::MyDTI cTalkStatePawn::DTI("cTalkStatePawn", &::cTalkState::DTI, 16ul, 0u, 0u);
-
-MtObject* cTalkStatePawn::MyDTI::newInstance() const {
-    return new (16u) cTalkStatePawn;
+const MtDTI& cTalkStatePawn::getDTI() const {
+    return cTalkStatePawn::DTI;
 }
 

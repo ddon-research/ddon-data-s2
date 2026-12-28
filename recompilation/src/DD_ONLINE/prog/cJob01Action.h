@@ -2346,6 +2346,45 @@ inline void* cJob01GuardStart::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpAltitudeFallCtrl.h"
+
+inline u32 cJob01AttackAirL01::getCollisionIndex(u8 heightLevel) {
+    u32 tbl[] = {22, 23, 24};
+    return tbl[heightLevel - cpAltitudeFallCtrl::HEIGHT_LEVEL_1];
+}
+
+inline cJob01Custom11::cJob01Custom11() : mTimer(0.0f), mJustTimer(0.0f), mIsEffEnable(false) {
+}
+
+inline MtAllocator* cJob01Custom11::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob01Custom11::DTI);
+}
+
+inline void* cJob01Custom11::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob01Custom11::DTI.::MtDTI::getID());
+}
+
+inline cJob01Custom11SuccessStart::cJob01Custom11SuccessStart() : mIsJust(0) {
+}
+
+inline MtAllocator* cJob01Custom11SuccessStart::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob01Custom11SuccessStart::DTI);
+}
+
+inline void* cJob01Custom11SuccessStart::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob01Custom11SuccessStart::DTI.::MtDTI::getID());
+}
+
+inline cJob01Custom14::cJob01Custom14() : mTimer(0.0f), mJustTimer(0.0f) {
+}
+
+inline MtAllocator* cJob01Custom14::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob01Custom14::DTI);
+}
+
+inline void* cJob01Custom14::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob01Custom14::DTI.::MtDTI::getID());
+}
 
 inline void* cJob01AttackAirL00::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cJob01AttackAirL00::DTI)->memAlloc(sz, align, ::cJob01AttackAirL00::DTI.::MtDTI::getID());

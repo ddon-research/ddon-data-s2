@@ -16,13 +16,14 @@ void httpdl_appFree(void* adrs, MtMemoryAllocator::AllocatorType aType);
 using u32 = unsigned int;
 void* httpdl_appAlloc(u32 size, MtMemoryAllocator::AllocatorType aType);
 
-__attribute__((weak)) void* httpdl_appAlloc(u32 size, MtMemoryAllocator::AllocatorType aType) {
-    DDON_STUB("httpdl_appAlloc")
-    return nullptr;
+void* httpdl_appAlloc(u32 size, MtMemoryAllocator::AllocatorType aType) {
+    void* adrs = MtMemory::getAllocator(aType)->memAlloc(size, 16);
+    return adrs;
 }
 
-__attribute__((weak)) void httpdl_appFree(void* adrs, MtMemoryAllocator::AllocatorType aType) {
-    DDON_STUB("httpdl_appFree")
-    /* stub */
+void httpdl_appFree(void* adrs, MtMemoryAllocator::AllocatorType aType) {
+    if (adrs != nullptr) {
+        MtMemory::getAllocator(aType)->memFree(adrs);
+    }
 }
 

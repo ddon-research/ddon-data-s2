@@ -3,6 +3,9 @@
 #include <cstdint>
 #include <cstddef>
 
+// Forward declarations
+namespace nPhysics { class System; }
+
 // Declarations
 namespace nPhysics { class ISLAND_FACTORY; }
 
@@ -12,6 +15,7 @@ using u32 = unsigned int;
 namespace nPhysics {
     class ISLAND_FACTORY
     {
+        friend class nPhysics::System;
     public:
         ISLAND_FACTORY(u32* island_index_of_rigid_body, const u32 max_rigid_body, const u32 max_material);
         ~ISLAND_FACTORY();

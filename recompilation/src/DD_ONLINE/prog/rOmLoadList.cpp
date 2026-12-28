@@ -20,8 +20,20 @@
 extern template __attribute__((noinline)) void rTbl2<cOmLoadList>::deleteData();
 #endif
 
-const MtDTI& cOmLoadList::getDTI() const {
-    return cOmLoadList::DTI;
+inline cOmLoadList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOmLoadList::MyDTI cOmLoadList::DTI("cOmLoadList", &::MtObject::DTI, 48ul, 0u, 0u);
+
+inline cOmLoadList::cOmList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cOmLoadList::cOmList::MyDTI cOmLoadList::cOmList::DTI("cOmLoadList::cOmList", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rOmLoadList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rOmLoadList::MyDTI rOmLoadList::DTI("rOmLoadList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cOmLoadList::MyDTI::newInstance() const {
+    return new (16u) cOmLoadList;
 }
 
 cOmLoadList::~cOmLoadList() {
@@ -58,32 +70,16 @@ void cOmLoadList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOmList", static_cast<MtObject*>(&mOmList), 0u, 0u);
 }
 
-inline cOmLoadList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOmLoadList::MyDTI cOmLoadList::DTI("cOmLoadList", &::MtObject::DTI, 48ul, 0u, 0u);
-
-MtObject* cOmLoadList::MyDTI::newInstance() const {
-    return new (16u) cOmLoadList;
-}
-
-const MtDTI& cOmLoadList::cOmList::getDTI() const {
-    return cOmLoadList::cOmList::DTI;
+MtObject* cOmLoadList::cOmList::MyDTI::newInstance() const {
+    return new (16u) cOmLoadList::cOmList;
 }
 
 void cOmLoadList::cOmList::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOmId", &mOmId, 0u, 0u);
 }
 
-inline cOmLoadList::cOmList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cOmLoadList::cOmList::MyDTI cOmLoadList::cOmList::DTI("cOmLoadList::cOmList", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* cOmLoadList::cOmList::MyDTI::newInstance() const {
-    return new (16u) cOmLoadList::cOmList;
-}
-
-const MtDTI& rOmLoadList::getDTI() const {
-    return rOmLoadList::DTI;
+MtObject* rOmLoadList::MyDTI::newInstance() const {
+    return new (16u) rOmLoadList;
 }
 
 bool rOmLoadList::loadData(MtDataReader& in, cOmLoadList* pData) {
@@ -101,14 +97,6 @@ bool rOmLoadList::loadData(MtDataReader& in, cOmLoadList* pData) {
         }
     }
     return true;
-}
-
-MT_CTSTR rOmLoadList::getExt() const {
-    return "oll";
-}
-
-u32 rOmLoadList::getDataVersion() const {
-    return 2;
 }
 
 cOmLoadList* rOmLoadList::searchData(s32 stageNo, s32 startPos) {
@@ -141,12 +129,24 @@ cOmLoadList* rOmLoadList::searchData(s32 stageNo, s32 startPos) {
     return v2_0;
 }
 
-inline rOmLoadList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& cOmLoadList::cOmList::getDTI() const {
+    return cOmLoadList::cOmList::DTI;
+}
 
-rOmLoadList::MyDTI rOmLoadList::DTI("rOmLoadList", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+const MtDTI& rOmLoadList::getDTI() const {
+    return rOmLoadList::DTI;
+}
 
-MtObject* rOmLoadList::MyDTI::newInstance() const {
-    return new (16u) rOmLoadList;
+MT_CTSTR rOmLoadList::getExt() const {
+    return "oll";
+}
+
+u32 rOmLoadList::getDataVersion() const {
+    return 2;
+}
+
+const MtDTI& cOmLoadList::getDTI() const {
+    return cOmLoadList::DTI;
 }
 
 template MtTypedArray<cOmLoadList::cOmList>::~MtTypedArray();

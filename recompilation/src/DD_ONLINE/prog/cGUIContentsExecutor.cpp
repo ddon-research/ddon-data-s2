@@ -53,8 +53,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGUIContentsExecutor::getDTI() const {
-    return cGUIContentsExecutor::DTI;
+inline cGUIContentsExecutor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIContentsExecutor::MyDTI cGUIContentsExecutor::DTI("cGUIContentsExecutor", &::cUIObject::DTI, 352ul, 0u, 0u);
+
+MtObject* cGUIContentsExecutor::MyDTI::newInstance() const {
+    return new (16u) cGUIContentsExecutor;
 }
 
 void* cGUIContentsExecutor::operator new(size_t sz, u32 align) {
@@ -75,10 +79,6 @@ cGUIContentsExecutor::~cGUIContentsExecutor() {
     }
     sQuestManagerExt::getInstance()->clearRequestEntryInfoSave();
     sQuestManagerExt::getInstance()->clearEntrySearchFilterSave();
-}
-
-void cGUIContentsExecutor::createProperty(MtPropertyList& s) {
-    this->cUIObject::createProperty(s);
 }
 
 void cGUIContentsExecutor::release() {
@@ -125,9 +125,16 @@ void cGUIContentsExecutor::release() {
     }
 }
 
-__attribute__((weak)) void cGUIContentsExecutor::update() {
-    DDON_STUB("cGUIContentsExecutor::update")
-    /* stub */
+void cGUIContentsExecutor::createProperty(MtPropertyList& s) {
+    this->cUIObject::createProperty(s);
+}
+
+void cGUIContentsExecutor::start(u32 openFlag) {
+    mOldProc = mProc;
+    mProc = PR_INIT;
+    mIsInit = true;
+    mOpenFlag = openFlag;
+    release();
 }
 
 void cGUIContentsExecutor::updateUnitPtr() {
@@ -173,28 +180,45 @@ void cGUIContentsExecutor::updateUnitPtr() {
     }
 }
 
-void cGUIContentsExecutor::start(u32 openFlag) {
-    mOldProc = mProc;
-    mProc = PR_INIT;
-    mIsInit = true;
-    mOpenFlag = openFlag;
-    release();
+__attribute__((weak)) void cGUIContentsExecutor::update() {
+    DDON_STUB("cGUIContentsExecutor::update")
+    /* stub */
 }
 
-__attribute__((weak)) void cGUIContentsExecutor::checkPreProc() {
-    DDON_STUB("cGUIContentsExecutor::checkPreProc")
-    /* stub */
+void cGUIContentsExecutor::checkPreProc() {
+    if (checkChangeLeader()) {
+        if (mProc == PR_ENTRY_MEMBER || mProc == PR_DEPARTURE_MEMBER || mProc == PR_NEWSPAPER || mProc == PR_SELECT_MEMBER_LIST) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 275), 0, nullptr, nullptr, 0, 0, true);
+            setProc(PR_EXIT_CANCEL);
+            return;
+        }
+    }
+    if (mProc >= PR_CREATE_SHOP_BOARD && !sQuestManagerExt::getInstance()->isEnableEntryBoard()) {
+        setProc(PR_EXIT_CANCEL);
+        return;
+    }
+    if (sQuestManagerExt::getInstance()->getNowCallEntryBoardContentsType() == nNetSv::CONTENT_TYPE_CYCLE) {
+        if (mNpcId != 0) {
+            if (!sQuestManagerExt::getInstance()->isDistEnableEntryBoard(mNpcId)) {
+                setProc(PR_EXIT_CANCEL);
+                return;
+            }
+        }
+        if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true) && mProc >= PR_PARTY_INVITATION && mOldProc != PR_ARC) {
+            u32 id = sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID();
+            if (!sQuestManagerExt::getInstance()->isDistributionSituation(nQuest::SCHEDULE_ID(id))) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 431), 0, nullptr, nullptr, 0, 0, true);
+                setProc(PR_EXIT_CANCEL);
+            }
+        }
+    }
 }
 
 void cGUIContentsExecutor::cycleContentsCallback(u32 ErrorCode) {
     mStatus = mStatus & 0xFFFFFFFEu;
 }
 
-inline cGUIContentsExecutor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIContentsExecutor::MyDTI cGUIContentsExecutor::DTI("cGUIContentsExecutor", &::cUIObject::DTI, 352ul, 0u, 0u);
-
-MtObject* cGUIContentsExecutor::MyDTI::newInstance() const {
-    return new (16u) cGUIContentsExecutor;
+const MtDTI& cGUIContentsExecutor::getDTI() const {
+    return cGUIContentsExecutor::DTI;
 }
 

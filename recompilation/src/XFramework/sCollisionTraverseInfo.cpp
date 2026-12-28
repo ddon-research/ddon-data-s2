@@ -30,64 +30,25 @@
 #define DDON_STUB(name)
 #endif
 
-bool sCollision::castLineSegmentForPairPolygon(const MtLineSegment& ls, const MtVector3& dir, const MtVector3& dirN, const bool FlgBothSide, const f32 BeforeNearestToi, const MtVector4& BeforeNearestToi4, sCollision::SbcInfo& info, MtVector3& hpos, MtTriangle& HitTriangle, f32& t) {
-    Sbc* pSbc = getInstance()->getSbc(info.SbcNo);
-    rCollision* pRSbc = pSbc->mpRSbc;
-    rCollision::Triangle* pRootTriangle = pRSbc->getRootTrianglePtr(info.PartsNo);
-    const rCollision::Leaf* pHitLeaf = info.getSbcHitLeaf();
-    MtTriangle tri0, tri1;
-    pRSbc->getTriangle(tri0, info.PartsNo, pHitLeaf->TriangleIndex[0]);
-    pRSbc->getTriangle(tri1, info.PartsNo, pHitLeaf->TriangleIndex[1]);
-    const MtVector3& triNormal = pRSbc->getTriangleNormal(info.PartsNo, pHitLeaf->TriangleIndex[0]);
-    const MtPlane triPlane(triNormal, tri0.p0);
-    if (FlgBothSide) {
-        if (triNormal.innerProduct(dirN) > 0.0f) {
-            return false;
-        }
-    }
-    if (fabsf(dirN.innerProduct(triNormal)) < 0.0001f) {
-        return false;
-    }
-    const f32 dirOffset = triNormal.innerProduct(dir);
-    const f32 distance = MtCollision::distance(triPlane, ls.p0);
-    const f32 distanceM = -distance;
-    const f32 dirOffsetR = 1.0f / dirOffset;
-    t = distanceM * dirOffsetR;
-    if (t > BeforeNearestToi) {
-        return false;
-    }
-    if (t < 0.0f || t > 1.0f) {
-        return false;
-    }
-    hpos = ls.p0 + dir * t;
-    const MtVector3& CommonPoint0 = tri0[pHitLeaf->CommonUseVertexIndex[0]];
-    const MtVector3& CommonPoint1 = tri0[pHitLeaf->CommonUseVertexIndex[1]];
-    const MtVector3& OtherPointTri0 = tri0[pHitLeaf->NoCommonVertexIndex[0]];
-    const MtVector3& OtherPointTri1 = tri1[pHitLeaf->NoCommonVertexIndex[1]];
-    const u32 vid0 = MtCollision::getCoGIdFast(CommonPoint0, CommonPoint1, OtherPointTri0, hpos);
-    if (vid0 == MtCollisionUtil::TRI_VORONOI_INTERNAL) {
-        info.RTriNo = pHitLeaf->TriangleIndex[0];
-        info.pTriangle = &pRootTriangle[pHitLeaf->TriangleIndex[0]];
-        HitTriangle = tri0;
-        return true;
-    }
-    const u32 vid1 = MtCollision::getCoGIdFast(CommonPoint0, CommonPoint1, OtherPointTri1, hpos);
-    if (vid1 == MtCollisionUtil::TRI_VORONOI_INTERNAL) {
-        info.RTriNo = pHitLeaf->TriangleIndex[1];
-        info.pTriangle = &pRootTriangle[pHitLeaf->TriangleIndex[1]];
-        HitTriangle = tri1;
-        return true;
-    }
-    return false;
+MtObject* sCollision::ScrCollisionInfoBase::MyDTI::newInstance() const {
+    return new (16u) sCollision::ScrCollisionInfoBase;
 }
 
-const MtDTI& sCollision::ScrCollisionInfo::getDTI() const {
-    return sCollision::ScrCollisionInfo::DTI;
+sCollision::ScrCollisionInfoBase::~ScrCollisionInfoBase() {
+}
+
+MtObject* sCollision::ScrCollisionInfo::MyDTI::newInstance() const {
+    return new (16) sCollision::ScrCollisionInfo;
 }
 
 sCollision::ScrCollisionInfo::ScrCollisionInfo(const MtVector3& _cpos, const MtVector3& _cspeed, MtGeometry* _pGeomOrg, MtGeometry* _pGeomTrans) : sCollision::ScrCollisionInfoBase(_cpos, _cspeed) {
     pGeomOrg = _pGeomOrg;
     pGeomTrans = _pGeomTrans;
+}
+
+sCollision::ScrCollisionInfoGetAreaPoly::~ScrCollisionInfoGetAreaPoly() {
+    DDON_STUB("sCollision::ScrCollisionInfoGetAreaPoly::~ScrCollisionInfoGetAreaPoly")
+    /* stub */
 }
 
 sCollision::ScrCollisionInfo::~ScrCollisionInfo() {
@@ -141,23 +102,8 @@ void sCollision::ScrCollisionInfo::setConvex(MtGeometry* _pGeomOrg, MtGeometry* 
     pGeomTrans = _pGeomTrans;
 }
 
-MtObject* sCollision::ScrCollisionInfo::MyDTI::newInstance() const {
-    return new (16) sCollision::ScrCollisionInfo;
-}
-
-const MtDTI& sCollision::ScrCollisionInfoBase::getDTI() const {
-    return sCollision::ScrCollisionInfoBase::DTI;
-}
-
-sCollision::ScrCollisionInfoBase::~ScrCollisionInfoBase() {
-}
-
-MtObject* sCollision::ScrCollisionInfoBase::MyDTI::newInstance() const {
-    return new (16u) sCollision::ScrCollisionInfoBase;
-}
-
-const MtDTI& sCollision::ScrCollisionInfoFind::getDTI() const {
-    return sCollision::ScrCollisionInfoFind::DTI;
+MtObject* sCollision::ScrCollisionInfoFind::MyDTI::newInstance() const {
+    return new (16) sCollision::ScrCollisionInfoFind;
 }
 
 sCollision::ScrCollisionInfoFind::ScrCollisionInfoFind(const MtVector3& _cpos, const MtVector3& _cspeed, MtGeometry* _pGeomOrg, MtGeometry* _pGeomTrans, sCollision::TriangleInfo* _pTriangleInfo) : sCollision::ScrCollisionInfo(_cpos, _cspeed, _pGeomOrg, _pGeomTrans) {
@@ -181,12 +127,8 @@ MtVector3 sCollision::ScrCollisionInfoFind::getHitNormalWorld(const sCollision::
     }
 }
 
-MtObject* sCollision::ScrCollisionInfoFind::MyDTI::newInstance() const {
-    return new (16) sCollision::ScrCollisionInfoFind;
-}
-
-const MtDTI& sCollision::ScrCollisionInfoCastConvex::getDTI() const {
-    return sCollision::ScrCollisionInfoCastConvex::DTI;
+MtObject* sCollision::ScrCollisionInfoCastConvex::MyDTI::newInstance() const {
+    return new (16u) sCollision::ScrCollisionInfoCastConvex;
 }
 
 sCollision::ScrCollisionInfoCastConvex::ScrCollisionInfoCastConvex() {
@@ -199,6 +141,11 @@ sCollision::ScrCollisionInfoCastConvex::ScrCollisionInfoCastConvex(const MtVecto
     FlgScrHit = false;
     FlgWorldMode = true;
     HitEpsilon = _HitEpsilon;
+}
+
+sCollision::ScrCollisionInfoAdjustPosition::~ScrCollisionInfoAdjustPosition() {
+    DDON_STUB("sCollision::ScrCollisionInfoAdjustPosition::~ScrCollisionInfoAdjustPosition")
+    /* stub */
 }
 
 sCollision::ScrCollisionInfoCastConvex::~ScrCollisionInfoCastConvex() {
@@ -214,22 +161,75 @@ void sCollision::ScrCollisionInfoCastConvex::initCastConvexCollisionParam() {
     FlgBackHit = false;
 }
 
-MtObject* sCollision::ScrCollisionInfoCastConvex::MyDTI::newInstance() const {
-    return new (16u) sCollision::ScrCollisionInfoCastConvex;
+MtObject* sCollision::ScrCollisionInfoAdjustPosition::MyDTI::newInstance() const {
+    return new (16) sCollision::ScrCollisionInfoAdjustPosition;
 }
 
-const MtDTI& sCollision::ScrCollisionInfoAdjustPosition::getDTI() const {
-    return sCollision::ScrCollisionInfoAdjustPosition::DTI;
+sCollision::ScrCollisionInfoAdjustPosition::ScrCollisionInfoAdjustPosition(const MtVector3& _cpos, const MtVector3& _cspeed, MtGeometry* _pGeomOrg, MtGeometry* _pGeomTrans, sCollision::TriangleInfo* _pTriangleInfo, f32 _HitEpsilon, f32 _HitRetValue, bool _FlgAntiStopEnable) : sCollision::ScrCollisionInfoCastConvex(_cpos, _cspeed, _pGeomOrg, _pGeomTrans, _pTriangleInfo, 0.01f) {
+    HitRetValue = _HitRetValue;
+    HitEpsilon = _HitEpsilon;
+    FlgAntiStopEnable = _FlgAntiStopEnable;
+    HitAxisNearestToi = 3.40282347e+38f;
+    HitAxisNearestToiLS = 3.40282347e+38f;
+    HitAxisConvexResult = 0;
+    HitAxisConvexResultLS = 0;
+    FlgJumpModeBeforeHitWall = false;
+    FlgNextGroundEnd = false;
+    FlgNextGroundDirFix = false;
+    NextGroundMoveVectorDir = MtVector3::Zero;
+    FlgUpdateAxisConvexResult = false;
+    FlgUpdateAxisConvexResultSystem = false;
 }
 
-sCollision::ScrCollisionInfoAdjustPosition::ScrCollisionInfoAdjustPosition(const MtVector3& _cpos, const MtVector3& _cspeed, MtGeometry* _pGeomOrg, MtGeometry* _pGeomTrans, sCollision::TriangleInfo* _pTriangleInfo, f32 _HitEpsilon, f32 _HitRetValue, bool _FlgAntiStopEnable) {
-    DDON_STUB("sCollision::ScrCollisionInfoAdjustPosition::ScrCollisionInfoAdjustPosition")
-    /* stub */
-}
-
-sCollision::ScrCollisionInfoAdjustPosition::~ScrCollisionInfoAdjustPosition() {
-    DDON_STUB("sCollision::ScrCollisionInfoAdjustPosition::~ScrCollisionInfoAdjustPosition")
-    /* stub */
+bool sCollision::castLineSegmentForPairPolygon(const MtLineSegment& ls, const MtVector3& dir, const MtVector3& dirN, const bool FlgBothSide, const f32 BeforeNearestToi, const MtVector4& BeforeNearestToi4, sCollision::SbcInfo& info, MtVector3& hpos, MtTriangle& HitTriangle, f32& t) {
+    Sbc* pSbc = getInstance()->getSbc(info.SbcNo);
+    rCollision* pRSbc = pSbc->mpRSbc;
+    rCollision::Triangle* pRootTriangle = pRSbc->getRootTrianglePtr(info.PartsNo);
+    const rCollision::Leaf* pHitLeaf = info.getSbcHitLeaf();
+    MtTriangle tri0, tri1;
+    pRSbc->getTriangle(tri0, info.PartsNo, pHitLeaf->TriangleIndex[0]);
+    pRSbc->getTriangle(tri1, info.PartsNo, pHitLeaf->TriangleIndex[1]);
+    const MtVector3& triNormal = pRSbc->getTriangleNormal(info.PartsNo, pHitLeaf->TriangleIndex[0]);
+    const MtPlane triPlane(triNormal, tri0.p0);
+    if (FlgBothSide) {
+        if (triNormal.innerProduct(dirN) > 0.0f) {
+            return false;
+        }
+    }
+    if (fabsf(dirN.innerProduct(triNormal)) < 0.0001f) {
+        return false;
+    }
+    const f32 dirOffset = triNormal.innerProduct(dir);
+    const f32 distance = MtCollision::distance(triPlane, ls.p0);
+    const f32 distanceM = -distance;
+    const f32 dirOffsetR = 1.0f / dirOffset;
+    t = distanceM * dirOffsetR;
+    if (t > BeforeNearestToi) {
+        return false;
+    }
+    if (t < 0.0f || t > 1.0f) {
+        return false;
+    }
+    hpos = ls.p0 + dir * t;
+    const MtVector3& CommonPoint0 = tri0[pHitLeaf->CommonUseVertexIndex[0]];
+    const MtVector3& CommonPoint1 = tri0[pHitLeaf->CommonUseVertexIndex[1]];
+    const MtVector3& OtherPointTri0 = tri0[pHitLeaf->NoCommonVertexIndex[0]];
+    const MtVector3& OtherPointTri1 = tri1[pHitLeaf->NoCommonVertexIndex[1]];
+    const u32 vid0 = MtCollision::getCoGIdFast(CommonPoint0, CommonPoint1, OtherPointTri0, hpos);
+    if (vid0 == MtCollisionUtil::TRI_VORONOI_INTERNAL) {
+        info.RTriNo = pHitLeaf->TriangleIndex[0];
+        info.pTriangle = &pRootTriangle[pHitLeaf->TriangleIndex[0]];
+        HitTriangle = tri0;
+        return true;
+    }
+    const u32 vid1 = MtCollision::getCoGIdFast(CommonPoint0, CommonPoint1, OtherPointTri1, hpos);
+    if (vid1 == MtCollisionUtil::TRI_VORONOI_INTERNAL) {
+        info.RTriNo = pHitLeaf->TriangleIndex[1];
+        info.pTriangle = &pRootTriangle[pHitLeaf->TriangleIndex[1]];
+        HitTriangle = tri1;
+        return true;
+    }
+    return false;
 }
 
 u32 sCollision::ScrCollisionInfoAdjustPosition::runAxisLSHitCheckProgram(const sCollision::SbcInfo& info) {
@@ -272,6 +272,40 @@ u32 sCollision::ScrCollisionInfoAdjustPosition::runAxisLSHitCheckProgram(const s
     }
     runSystemAxisLSHitCheckProgram(info);
     return ret;
+}
+
+__attribute__((weak)) bool sCollision::ScrCollisionInfoAdjustPosition::getSystemAxisHitLS(MtLineSegment& retLS) {
+    DDON_STUB("sCollision::ScrCollisionInfoAdjustPosition::getSystemAxisHitLS")
+    return {};
+}
+
+u32 sCollision::ScrCollisionInfoAdjustPosition::runSystemAxisLSHitCheckProgram(const sCollision::SbcInfo& info) {
+    MtLineSegment lsSystem;
+    if (!getSystemAxisHitLS(lsSystem)) {
+        return 0;
+    }
+    MtTriangle tri;
+    info.getTriangle(tri);
+    if (info.isHitDynamicSbc()) {
+        if (tri.isDegeneracy() || (info.isHitSbc() && contact.distance < 0.0f)) {
+            return 0;
+        }
+    }
+    const MtVector3& triNormal = info.getNormal();
+    MtContact contact;
+    if (!MtCollision::findCore(lsSystem, tri, triNormal, contact, false, true)) {
+        return 0;
+    }
+    const f32 UseToi = contact.toi;
+    if (UseToi >= HitAxisNearestToiLS) {
+        return 0;
+    }
+    HitAxisConvexResultLS = sCollision::getInstance()->getAdjustContactTypeWithForceAttribute(sCollision::MODE_AUTO, triNormal, info.getAttribute());
+    HitAxisNearestToiLS = UseToi;
+    HitAxisContactPlaneLS.initialize(triNormal, tri.p0);
+    FlgUpdateAxisConvexResultSystem = true;
+    infoAxisSystem.copy(info);
+    return HitAxisConvexResultLS;
 }
 
 u32 sCollision::ScrCollisionInfoAdjustPosition::runAxisLSHitCheckBeforeMoveFunc(MtGeometry* pTraverseGeom, const sCollision::SbcInfo& info) {
@@ -430,16 +464,6 @@ __attribute__((weak)) u32 sCollision::ScrCollisionInfoAdjustPosition::runAxisHit
     return {};
 }
 
-__attribute__((weak)) bool sCollision::ScrCollisionInfoAdjustPosition::getSystemAxisHitLS(MtLineSegment& retLS) {
-    DDON_STUB("sCollision::ScrCollisionInfoAdjustPosition::getSystemAxisHitLS")
-    return {};
-}
-
-__attribute__((weak)) u32 sCollision::ScrCollisionInfoAdjustPosition::runSystemAxisLSHitCheckProgram(const sCollision::SbcInfo& info) {
-    DDON_STUB("sCollision::ScrCollisionInfoAdjustPosition::runSystemAxisLSHitCheckProgram")
-    return {};
-}
-
 void sCollision::ScrCollisionInfoAdjustPosition::adjustmentAxisHitResult() {
     if (FlgUpdateAxisConvexResult) {
         if (infoAxis.FlgMove) {
@@ -475,12 +499,8 @@ void sCollision::ScrCollisionInfoAdjustPosition::adjustmentAxisHitResult() {
     }
 }
 
-MtObject* sCollision::ScrCollisionInfoAdjustPosition::MyDTI::newInstance() const {
-    return new (16) sCollision::ScrCollisionInfoAdjustPosition;
-}
-
-const MtDTI& sCollision::ScrCollisionInfoGetAreaPoly::getDTI() const {
-    return sCollision::ScrCollisionInfoGetAreaPoly::DTI;
+MtObject* sCollision::ScrCollisionInfoGetAreaPoly::MyDTI::newInstance() const {
+    return new (16) sCollision::ScrCollisionInfoGetAreaPoly;
 }
 
 sCollision::ScrCollisionInfoGetAreaPoly::ScrCollisionInfoGetAreaPoly(const MtVector3& _cpos, const MtVector3& _cspeed, MtGeometry* _pGeomOrg, MtGeometry* _pGeomTrans, u32 _ArraySize, bool _FlgCullingEnable, const MtVector3& _CullingNormal, f32 _CullingArea) : sCollision::ScrCollisionInfo(_cpos, _cspeed, _pGeomOrg, _pGeomTrans) {
@@ -493,17 +513,8 @@ sCollision::ScrCollisionInfoGetAreaPoly::ScrCollisionInfoGetAreaPoly(const MtVec
     CullingArea = _CullingArea;
 }
 
-sCollision::ScrCollisionInfoGetAreaPoly::~ScrCollisionInfoGetAreaPoly() {
-    DDON_STUB("sCollision::ScrCollisionInfoGetAreaPoly::~ScrCollisionInfoGetAreaPoly")
-    /* stub */
-}
-
-MtObject* sCollision::ScrCollisionInfoGetAreaPoly::MyDTI::newInstance() const {
-    return new (16) sCollision::ScrCollisionInfoGetAreaPoly;
-}
-
-const MtDTI& sCollision::ScrCollisionInfoOriginal::getDTI() const {
-    return sCollision::ScrCollisionInfoOriginal::DTI;
+MtObject* sCollision::ScrCollisionInfoOriginal::MyDTI::newInstance() const {
+    return new (16) sCollision::ScrCollisionInfoOriginal;
 }
 
 sCollision::ScrCollisionInfoOriginal::ScrCollisionInfoOriginal(MtObject* _pCallbackOwnerObj, sCollision::CONTACT_CALLBACK_ORGFUNC _pScrHitCallback, sCollision::CONTACT_CALLBACK_ORGFUNC_PARTS _pScrPartsHitCallback, uintptr _CallbackParam) {
@@ -530,12 +541,8 @@ void sCollision::ScrCollisionInfoOriginal::runCallbackParts(const sCollision::Sb
     (pCallbackOwnerObj->*pScrPartsHitCallback)(info, CallbackParam);
 }
 
-MtObject* sCollision::ScrCollisionInfoOriginal::MyDTI::newInstance() const {
-    return new (16) sCollision::ScrCollisionInfoOriginal;
-}
-
-const MtDTI& sCollision::ScrCollisionInfoPreTraverse::getDTI() const {
-    return sCollision::ScrCollisionInfoPreTraverse::DTI;
+MtObject* sCollision::ScrCollisionInfoPreTraverse::MyDTI::newInstance() const {
+    return new (16u) sCollision::ScrCollisionInfoPreTraverse;
 }
 
 sCollision::ScrCollisionInfoPreTraverse::ScrCollisionInfoPreTraverse() {
@@ -544,19 +551,47 @@ sCollision::ScrCollisionInfoPreTraverse::ScrCollisionInfoPreTraverse() {
 sCollision::ScrCollisionInfoPreTraverse::~ScrCollisionInfoPreTraverse() {
 }
 
-MtObject* sCollision::ScrCollisionInfoPreTraverse::MyDTI::newInstance() const {
-    return new (16u) sCollision::ScrCollisionInfoPreTraverse;
-}
-
-const MtDTI& sCollision::ScrCollisionInfoFind4::getDTI() const {
-    return sCollision::ScrCollisionInfoFind4::DTI;
+MtObject* sCollision::ScrCollisionInfoFind4::MyDTI::newInstance() const {
+    return new (16) sCollision::ScrCollisionInfoFind4;
 }
 
 sCollision::ScrCollisionInfoFind4::~ScrCollisionInfoFind4() {
 }
 
-MtObject* sCollision::ScrCollisionInfoFind4::MyDTI::newInstance() const {
-    return new (16) sCollision::ScrCollisionInfoFind4;
+const MtDTI& sCollision::ScrCollisionInfoBase::getDTI() const {
+    return sCollision::ScrCollisionInfoBase::DTI;
+}
+
+const MtDTI& sCollision::ScrCollisionInfo::getDTI() const {
+    return sCollision::ScrCollisionInfo::DTI;
+}
+
+const MtDTI& sCollision::ScrCollisionInfoFind::getDTI() const {
+    return sCollision::ScrCollisionInfoFind::DTI;
+}
+
+const MtDTI& sCollision::ScrCollisionInfoCastConvex::getDTI() const {
+    return sCollision::ScrCollisionInfoCastConvex::DTI;
+}
+
+const MtDTI& sCollision::ScrCollisionInfoAdjustPosition::getDTI() const {
+    return sCollision::ScrCollisionInfoAdjustPosition::DTI;
+}
+
+const MtDTI& sCollision::ScrCollisionInfoGetAreaPoly::getDTI() const {
+    return sCollision::ScrCollisionInfoGetAreaPoly::DTI;
+}
+
+const MtDTI& sCollision::ScrCollisionInfoOriginal::getDTI() const {
+    return sCollision::ScrCollisionInfoOriginal::DTI;
+}
+
+const MtDTI& sCollision::ScrCollisionInfoPreTraverse::getDTI() const {
+    return sCollision::ScrCollisionInfoPreTraverse::DTI;
+}
+
+const MtDTI& sCollision::ScrCollisionInfoFind4::getDTI() const {
+    return sCollision::ScrCollisionInfoFind4::DTI;
 }
 
 inline sCollision::ScrCollisionInfoBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -594,6 +629,15 @@ sCollision::ScrCollisionInfoPreTraverse::MyDTI sCollision::ScrCollisionInfoPreTr
 inline sCollision::ScrCollisionInfoFind4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sCollision::ScrCollisionInfoFind4::MyDTI sCollision::ScrCollisionInfoFind4::DTI("sCollision::ScrCollisionInfoFind4", &::sCollision::ScrCollisionInfoBase::DTI, 624ul, 0u, 0u);
+
+inline void sCollision::Sbc::Parts::initialize(sCollision::Sbc* pSbc, u32 PartsIndex) {
+    // unproven
+    mpDBVTNode = nullptr;
+    mDBVTType = sCollision::Sbc::DBVT_TYPE_NONE;
+    mFlgActive = true;
+    mpOwnerSbc = pSbc;
+    mPartsIndex = PartsIndex;
+}
 
 inline sCollision::ScrCollisionInfo::ScrCollisionInfo() {
     // unproven

@@ -199,12 +199,21 @@ inline cLayoutSet* cSplitLot::getLotSet() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline s32 cSplitBase::getStatus() const {
+    return mStatus;
+}
+
 inline bool cSplitBase::hasSameXZ(s32 x, s32 z) const {
     return mIdX == x && mIdZ == z;
 }
 
 inline void cSplitBase::setStatus(s32 status) {
     mStatus = status;
+}
+
+inline void cSplitBase::setXZ(s32 x, s32 z) {
+    mIdX = x;
+    mIdZ = z;
 }
 
 inline MtAllocator* cSplitArc::getAllocator() {

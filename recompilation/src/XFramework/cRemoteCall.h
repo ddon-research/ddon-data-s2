@@ -105,7 +105,7 @@ public:
     virtual void serialize(MtStream& queue);  // vtable slot 6
     virtual void deserialize(MtStream& queue);  // vtable slot 7
     u32 getAttribute() const;
-    void setAttribute(u32 attr = 0);
+    void setAttribute(u32 attr);
     static void writeOut(MtStream& out, cRemoteCall& call);
     static cRemoteCall* newInstance(MtStream& in);
 private:
@@ -134,10 +134,6 @@ inline cRemoteCall::~cRemoteCall() {
     return;
 }
 
-inline void cRemoteCall::setAttribute(u32 attr) {
-    this->mAttribute = 0;
-}
-
 inline cRemoteCall::MyType::MyType() {
 }
 
@@ -147,10 +143,15 @@ inline cRemoteCall::MyType::MyType() {
 
 inline RpcTypeSet::RpcTypeSet() {
     // unproven
+    setAttribute(ATTR_USE_DEADCOPY);
 }
 
 inline u32 cRemoteCall::getAttribute() const {
     return mAttribute;
+}
+
+inline void cRemoteCall::setAttribute(u32 attr) {
+    mAttribute = attr;
 }
 
 inline void* cRemoteCall::operator new(size_t sz, u32 align) {

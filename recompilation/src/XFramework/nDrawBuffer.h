@@ -16,7 +16,9 @@ class MtPropertyList;
 class MtUI;
 class cConeVolume;
 class cSphereVolume;
+class rImplicitSurface;
 class sGUI;
+class uToneMapControl;
 
 namespace nDraw {
     enum MAP_TYPE
@@ -58,7 +60,9 @@ namespace nDraw {
     {
         friend class ::cConeVolume;
         friend class ::cSphereVolume;
+        friend class ::rImplicitSurface;
         friend class ::sGUI;
+        friend class ::uToneMapControl;
     public:
         class MyDTI;
     public:
@@ -134,6 +138,11 @@ inline u32 nDraw::Buffer::getBufferSize() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void* nDraw::Buffer::getBufferPointer() {
+    // unproven
+    return mpBuffer;
+}
 
 inline void nDraw::Buffer::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::Buffer::DTI)->memFree(p_addr);

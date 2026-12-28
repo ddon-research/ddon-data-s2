@@ -18,8 +18,16 @@
 extern template __attribute__((noinline)) void rTbl2<cAIPawnOrderParam>::allocData(unsigned int);
 #endif
 
-const MtDTI& cAIPawnOrderParam::getDTI() const {
-    return cAIPawnOrderParam::DTI;
+inline cAIPawnOrderParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAIPawnOrderParam::MyDTI cAIPawnOrderParam::DTI("cAIPawnOrderParam", &::cAIResource::DTI, 64ul, 0u, 0u);
+
+inline rAIPawnOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rAIPawnOrder::MyDTI rAIPawnOrder::DTI("rAIPawnOrder", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cAIPawnOrderParam::MyDTI::newInstance() const {
+    return new (16u) cAIPawnOrderParam;
 }
 
 cAIPawnOrderParam::~cAIPawnOrderParam() {
@@ -28,16 +36,8 @@ cAIPawnOrderParam::~cAIPawnOrderParam() {
 void cAIPawnOrderParam::createProperty(MtPropertyList& s) {
 }
 
-inline cAIPawnOrderParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cAIPawnOrderParam::MyDTI cAIPawnOrderParam::DTI("cAIPawnOrderParam", &::cAIResource::DTI, 64ul, 0u, 0u);
-
-MtObject* cAIPawnOrderParam::MyDTI::newInstance() const {
-    return new (16u) cAIPawnOrderParam;
-}
-
-const MtDTI& rAIPawnOrder::getDTI() const {
-    return rAIPawnOrder::DTI;
+MtObject* rAIPawnOrder::MyDTI::newInstance() const {
+    return new (16u) rAIPawnOrder;
 }
 
 bool rAIPawnOrder::loadCore(MtDataReader& r) {
@@ -60,20 +60,20 @@ bool rAIPawnOrder::loadData(MtDataReader& in, cAIPawnOrderParam* pData) {
     return true;
 }
 
+const MtDTI& cAIPawnOrderParam::getDTI() const {
+    return cAIPawnOrderParam::DTI;
+}
+
+const MtDTI& rAIPawnOrder::getDTI() const {
+    return rAIPawnOrder::DTI;
+}
+
 MT_CTSTR rAIPawnOrder::getExt() const {
     return "pao";
 }
 
 u32 rAIPawnOrder::getDataVersion() const {
     return 15;
-}
-
-inline rAIPawnOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rAIPawnOrder::MyDTI rAIPawnOrder::DTI("rAIPawnOrder", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rAIPawnOrder::MyDTI::newInstance() const {
-    return new (16u) rAIPawnOrder;
 }
 
 template cAIPawnOrderParam* rTbl2<cAIPawnOrderParam>::getData(unsigned int);

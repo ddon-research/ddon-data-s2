@@ -224,6 +224,89 @@ inline uGUIQuestBoard::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.
 #include "../../MT/MtMemoryAllocator.h"
 #include "sMenu.h"
 #include "sQuestManagerExt.h"
+#include "uGUIQuestInfo.h"
+
+inline void uGUIQuestBoard::checkEnableFocusGpComplate(u32 inputevent) {
+    if (!mIsGpComplete) {
+        return;
+    }
+    if (mIsFocusGpComplete) {
+        return;
+    }
+    const u32 select = (mList.mListCtrl.getCtrl() != nullptr) ? mList.mListCtrl.getCtrl()->getCurrentPos() : 0;
+    if ((select == 0 && inputevent == 10) || (select == (mList.mListCtrl.getInfoNum() - 1) && inputevent == 9)) {
+        enableGpComplete();
+    }
+}
+
+inline bool uGUIQuestBoard::checkQuestType(u32 scheduleId, u32 type) {
+    MtTypedArray<CDataLightQuestList>& list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getLightQuestListRef();
+    for (u32 i = 0; i < list.length(); i++) {
+        CDataLightQuestList* pList = list[i];
+        if (pList != nullptr && pList->m_Param.m_unQuestScheduleId == scheduleId) {
+            if (pList->m_Contents.m_ucType == type) {
+                return true;
+            }
+            break;
+        }
+    }
+    return false;
+}
+
+inline void uGUIQuestBoard::decideList() {
+    setFlowId(FLOW_INFO);
+}
+
+inline void uGUIQuestBoard::disableGpComplete() {
+    if (mIsGpComplete) {
+        mList.mCursor.setVisible(true);
+        mIsFocusGpComplete = false;
+        mMain.mButton.setFocus(false);
+        mList.mListCtrl.setEnableKey(true);
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+        if (mpGpCompleteCtrl != nullptr) {
+            mpGpCompleteCtrl->orCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    }
+}
+
+inline void uGUIQuestBoard::eventAdjustCursor() {
+    if (mFlowId != FLOW_LIST) {
+        return;
+    }
+    adjustListCursor();
+}
+
+inline void uGUIQuestBoard::eventCancel() {
+    if (mFlowId != FLOW_LIST) {
+        return;
+    }
+    setFlowId(FLOW_END);
+}
+
+inline void uGUIQuestBoard::eventClose() {
+    if (mFlowId != FLOW_LIST && mFlowId != FLOW_INFO) {
+        return;
+    }
+    setFlowId(FLOW_END);
+}
+
+inline void uGUIQuestBoard::eventDecide() {
+    if (mFlowId != FLOW_LIST) {
+        return;
+    }
+    adjustListCursor();
+    decideList();
+}
+
+inline void uGUIQuestBoard::eventShortCut() {
+    if (mFlowId != FLOW_LIST) {
+        return;
+    }
+    shortcut();
+}
 
 inline MtAllocator* uGUIQuestBoard::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestBoard::DTI);
@@ -235,6 +318,16 @@ inline nQuest::cGUIBoardData* uGUIQuestBoard::getIndexData() {
         return pInfo->mpData;
     }
     return nullptr;
+}
+
+inline bool uGUIQuestBoard::isQuestListUpdate() {
+    if (sQuestManagerExt::getInstance()->isUpdateIndexList(nQuest::QUEST_TYPE_LIGHT)) {
+        return false;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getStatus(cNetGameServer::COM_QUEST_ORDER) == sNetworkExt::NET_STAT_REQ) {
+        return false;
+    }
+    return true;
 }
 
 inline void* uGUIQuestBoard::operator new(size_t sz, u32 align) {
@@ -251,6 +344,40 @@ inline void uGUIQuestBoard::setListSequence(uGUIQuestBoardBase::cListItem* pItem
     }
 }
 
+inline void uGUIQuestBoard::setupList() {
+    mList.mListCtrl.setAutoDispPointer(true);
+    if (mpGUIQuestInfo != nullptr) {
+        mpGUIQuestInfo->setFocus(false);
+    }
+}
+
+inline void uGUIQuestBoard::setupWindowActive() {
+    switch (mFlowId) {
+    case FLOW_LIST_INIT:
+    case FLOW_LIST:
+        setWindowActive(true);
+        break;
+    case FLOW_ONLINE_SHOP:
+        setWindowActive(false);
+        break;
+    case FLOW_INFO:
+        if (mpGUIQuestInfo != nullptr && !mpGUIQuestInfo->mIsWindowActive) {
+            mpGUIQuestInfo->setWindowActive(true);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+inline void uGUIQuestBoard::shortcut() {
+    cListInfo* pInfo = static_cast<cListInfo*>(mList.mListCtrl.getInfo(mList.mListCtrl.mListPos));
+    if (pInfo != nullptr && pInfo->mpData != nullptr) {
+        sQuestManagerExt::getInstance()->requestOrderLightQuest(pInfo->mpData->getScheduleId());
+        setFlowId(FLOW_ORDER_WAIT);
+    }
+}
+
 inline void uGUIQuestBoard::updateOnlineShop() {
     if (sMenu::getInstance()->getMenuOnlineShop()->moveMenuOnlineShop() != 0) {
         setFlowId(FLOW_LIST);
@@ -261,6 +388,11 @@ inline void uGUIQuestBoard::updateOrderWait() {
     if (sQuestManagerExt::getInstance()->isFinishedOrderLightQuest()) {
         setFlowId(FLOW_LIST_INIT);
     }
+}
+
+inline MtAllocator* uGUIQuestBoard::cListInfo::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestBoard::cListInfo::DTI);
 }
 
 inline void uGUIQuestBoard::operator delete(void* p_addr) {

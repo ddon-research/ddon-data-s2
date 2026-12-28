@@ -3,6 +3,7 @@
 #include "MtCollision.h"
 #include "MtCollisionDefine.h"
 #include "MtCollisionGjk.h"
+#include "MtCollisionMinkowskiDiff.h"
 #include "MtMath.h"
 #include "MtPrimitive3D.h"
 #ifndef DDON_STUB
@@ -106,4 +107,6 @@ inline bool MtCollision::closest(const MtPlaneXZ& planeXZ, const MtVector3& pos,
     }
     return hit;
 }
+
+template bool MtCollisionGjk::calcTOICoreTemplate<MtCollisionUtil::MtMinkowskiDiffBase<MtCapsule, MtCapsule> >(MtCollisionUtil::MtMinkowskiDiffBase<MtCapsule, MtCapsule>&, const MtVector3&, MtCollisionUtil::MtSimplexSolver&, MtContact*, MtContact*);
 

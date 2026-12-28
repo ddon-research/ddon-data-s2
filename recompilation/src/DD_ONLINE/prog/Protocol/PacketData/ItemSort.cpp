@@ -10,18 +10,6 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& CDataItemSort::getDTI() const {
-    return CDataItemSort::DTI;
-}
-
-void* CDataItemSort::operator new(size_t sz, u32 align) {
-    return CDataItemSort::getAllocator()->memAlloc(sz, align, CDataItemSort::DTI.getID());
-}
-
-void CDataItemSort::operator delete(void* p_addr) {
-    CDataItemSort::getAllocator()->memFree(p_addr);
-}
-
 CDataItemSort::CDataItemSort() {
     memset(static_cast<void*>(&m_ucStorageType), 0, 1025ul);
 }
@@ -32,5 +20,17 @@ CDataItemSort::MyDTI CDataItemSort::DTI("CDataItemSort", &::CPacketDataBase::DTI
 
 MtObject* CDataItemSort::MyDTI::newInstance() const {
     return new (16u) CDataItemSort;
+}
+
+void* CDataItemSort::operator new(size_t sz, u32 align) {
+    return CDataItemSort::getAllocator()->memAlloc(sz, align, CDataItemSort::DTI.getID());
+}
+
+void CDataItemSort::operator delete(void* p_addr) {
+    CDataItemSort::getAllocator()->memFree(p_addr);
+}
+
+const MtDTI& CDataItemSort::getDTI() const {
+    return CDataItemSort::DTI;
 }
 

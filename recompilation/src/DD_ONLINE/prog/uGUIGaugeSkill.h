@@ -124,6 +124,22 @@ inline void* uGUIGaugeSkill::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uGUIGaugeSkill::updateModeRenda(uGUIGaugeSkill::UpdateParam& updateParam) {
+    if (mRendaCountMax != 0 && mRendaCount <= mRendaCountMax) {
+        updateParam.mRate = mRendaCount < mRendaCountMax ? static_cast<f32>(mRendaCount) / static_cast<f32>(mRendaCountMax) : 1.0f;
+        updateParam.mLv = mRendaLevel;
+        updateParam.mLvMax = mRendaLevelMax;
+    }
+    return true;
+}
+
+inline uGUIGaugeSkill::UpdateParam::UpdateParam(u32 seqId, f32 rate, u8 lv, u8 lvMax) {
+    mSeqId = seqId;
+    mRate = rate;
+    mLv = lv;
+    mLvMax = lvMax;
+}
+
 inline MtAllocator* uGUIGaugeSkill::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIGaugeSkill::DTI);
 }

@@ -1748,6 +1748,100 @@ inline void* cJob10SupportActPre::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline cJob10Custom02::cJob10Custom02() : mIsRotate(false) {
+}
+
+inline MtAllocator* cJob10Custom02::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob10Custom02::DTI);
+}
+
+inline void* cJob10Custom02::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob10Custom02::DTI.::MtDTI::getID());
+}
+
+inline cJob10Custom03::cJob10Custom03() {
+    mNowLoopCount = 0;
+    mFirstRenda = false;
+    mRendaSucceed = false;
+    mIsBoostMot = false;
+}
+
+inline MtAllocator* cJob10Custom03::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob10Custom03::DTI);
+}
+
+inline void* cJob10Custom03::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob10Custom03::DTI.::MtDTI::getID());
+}
+
+inline cJob10Custom04::cJob10Custom04() {
+    mIsMove = false;
+    mFlgTurnMove = false;
+    mTurnTarget = MtVector3::Zero;
+    mMoveType = SMT_WAIT;
+    mMoveTypeOld = SMT_WAIT;
+    mTurnType = TURN_TYPE_NONE;
+    mTurnNow = 0.0f;
+    mDispMarker = false;
+    mNowChageLevel = 0;
+    mFlgTurnUp = false;
+}
+
+inline MtAllocator* cJob10Custom04::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob10Custom04::DTI);
+}
+
+inline void* cJob10Custom04::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob10Custom04::DTI.::MtDTI::getID());
+}
+
+inline cJob10Custom04Atk::cJob10Custom04Atk() {
+    mIsShlShot = false;
+}
+
+inline MtAllocator* cJob10Custom04Atk::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob10Custom04Atk::DTI);
+}
+
+inline void* cJob10Custom04Atk::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob10Custom04Atk::DTI.::MtDTI::getID());
+}
+
+inline cJob10Custom08Shot::cJob10Custom08Shot() : mLoopTime(0.0f) {
+}
+
+inline MtAllocator* cJob10Custom08Shot::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cJob10Custom08Shot::DTI);
+}
+
+inline void* cJob10Custom08Shot::operator new(size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, ::cJob10Custom08Shot::DTI.::MtDTI::getID());
+}
+
+inline f32 cJob10Dodge::getRotSpeed() const {
+    f32 rotSpeed = mpHuman->getJobAdjustParam(3u);
+    if (mIsBoost) {
+        rotSpeed = mpHuman->getJobAdjustParam(4u);
+    }
+    if (mpHuman->getContextPlayerInfo() != nullptr) {
+        s32 level = 0;
+        s32 param = 0;
+        u32 index = 0;
+        if (mIsBoost) {
+            index = 1;
+        }
+        const bool isEnableAbility0406 = mpHuman->getContextPlayerInfo()->checkAbility(nAbility::ABILITY_0406, level, param, index);
+        if (isEnableAbility0406) {
+            rotSpeed += static_cast<f32>(param);
+        }
+    }
+    return rotSpeed;
+}
+
+inline bool cJob10ExecuteBoost::getIsStartDecSpirit() {
+    return mIsStartDecSpirit;
+}
+
 inline void* cJob010Custom01AirStrike::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cJob010Custom01AirStrike::DTI)->memAlloc(sz, align, ::cJob010Custom01AirStrike::DTI.::MtDTI::getID());
 }

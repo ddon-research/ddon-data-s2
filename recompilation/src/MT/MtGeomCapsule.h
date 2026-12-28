@@ -30,6 +30,7 @@ class MtRay;
 class MtSphere;
 class MtTriangle;
 class MtVector3;
+class sCollision;
 
 // Declarations
 class MtGeomCapsule;
@@ -44,6 +45,7 @@ using u32 = unsigned int;
 
 class MtGeomCapsule : public MtGeomConvex
 {
+    friend class sCollision;
 public:
     class MyDTI;
 public:
@@ -158,6 +160,10 @@ inline void* MtGeomCapsule::operator new(size_t sz, void* p_addr) {
 #include "MtMemoryAllocator.h"
 
 inline MtGeomCapsule::MtGeomCapsule() : MtGeomConvex(MtGeometry::TYPE_CAPSULE) {
+    // unproven
+}
+
+inline MtGeomCapsule::MtGeomCapsule(const MtCapsule& capsule) : MtGeomConvex(MtGeometry::TYPE_CAPSULE), mCapsule(capsule) {
     // unproven
 }
 

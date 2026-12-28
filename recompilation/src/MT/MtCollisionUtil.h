@@ -205,7 +205,7 @@ namespace MtCollisionUtil {
     public:
         MtArrayTemplate();
         virtual ~MtArrayTemplate();
-        type& add(type& obj);
+        inline type& add(type& obj);
         void deleteAll();
         void setLength(u32 set);
         void extendBuffer(u32 siz);
@@ -367,7 +367,45 @@ MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul
 }
 
 template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::extendBuffer(u32 siz) {
+    const bool FlgClassMode = _flag_class_mode;
+    type* ptmp = FlgClassMode ? new type[siz] : static_cast<type*>(memAlloc(sizeof(type) * siz));
+    type* pArray = static_cast<type*>(this->mpParam);
+    const u32 LoopNum = (this->mLength > siz) ? siz : this->mLength;
+    for (u32 i = 0; i < LoopNum; i++) {
+        ptmp[i] = pArray[i];
+    }
+    if (pArray != nullptr) {
+        if (FlgClassMode) {
+            delete[] pArray;
+        } else {
+            memFree(pArray);
+        }
+        this->mpParam = nullptr;
+    }
+    this->mpParam = ptmp;
+    this->mBufsiz = siz;
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
 inline MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::MtArrayTemplate() {
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline const type& MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::at_const(u32 index) const {
+    return static_cast<const type*>(this->mpParam)[index];
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline type& MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::add(type& obj) {
+    // unproven
+    if (this->mLength >= this->mBufsiz) {
+        extendBuffer((this->mBufsiz + 1) * _extend_buffer_over_mul);
+    }
+    type* pArray = static_cast<type*>(this->mpParam);
+    type& buf = pArray[this->mLength++];
+    buf = obj;
+    return buf;
 }
 
 template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
@@ -381,8 +419,25 @@ inline void* MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_bu
 }
 
 template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline type& MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::add(const type& obj) {
+    if (this->mLength >= this->mBufsiz) {
+        extendBuffer((this->mBufsiz + 1) * _extend_buffer_over_mul);
+    }
+    type* pArray = static_cast<type*>(this->mpParam);
+    type& buf = pArray[this->mLength++];
+    buf = obj;
+    return buf;
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
 inline type& MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::at(u32 index) {
     type* pArray = static_cast<type*>(this->mpParam);
+    return pArray[index];
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline type& MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::operator[](u32 index) {
+    type* pArray = static_cast<type*>(mpParam);
     return pArray[index];
 }
 
@@ -398,14 +453,55 @@ inline void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buf
 }
 
 template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::erase(u32 index) {
+    char** pArray = static_cast<char**>(mpParam);
+    for (u32 i = index + 1; i < mLength; i++) {
+        pArray[i - 1] = pArray[i];
+    }
+    mLength--;
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
 inline void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::memFree(void* padr) {
     MtMemory::getAllocator(4)->memFree(padr);
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::reserve(u32 siz) {
+    if (this->mBufsiz < siz) {
+        extendBuffer(siz);
+    }
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::setLength(u32 set) {
+    this->mLength = set;
+}
+
+template <typename type, bool _flag_class_mode, unsigned int _extend_buffer_over_mul>
+inline void* MtCollisionUtil::MtArrayTemplate<type, _flag_class_mode, _extend_buffer_over_mul>::memAlloc(size_t s) {
+    // unproven
+    return MtMemory::getAllocator(4)->memAlloc(s, 16);
 }
 
 inline MtCollisionUtil::MtArrayBasicBase::MtArrayBasicBase() : mLength(0), mBufsiz(0), mpParam(nullptr) {
 }
 
 inline MtCollisionUtil::MtArrayEx::MtArrayEx() : MtArray(), mAutoCreateDTI(nullptr), mAutoCreate(false) {
+}
+
+inline void MtCollisionUtil::MtArrayEx::clear() {
+    if (isAutoDelete()) {
+        MtObject** buffer = getBuffer();
+        const u32 num = length();
+        for (u32 i = 0; i < num; i++) {
+            if (buffer[i] != nullptr) {
+                delete buffer[i];
+                buffer[i] = nullptr;
+            }
+        }
+    }
+    MtArray::clear(true);
 }
 
 inline void MtCollisionUtil::MtArrayEx::setAutoCreate(const MtDTI* pDti, bool f) {

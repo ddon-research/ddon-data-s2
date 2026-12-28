@@ -388,6 +388,10 @@ inline MtAllocator* cGUIExtNetMgr::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGUIExtNetMgr::DTI);
 }
 
+inline bool cGUIExtNetMgr::isReleasedJob(u32 JobId) {
+    return (mData.ReleasedJobBit & (1u << JobId)) != 0;
+}
+
 inline void* cGUIExtNetMgr::operator new(size_t sz, u32 align) {
     return cGUIExtNetMgr::getAllocator()->memAlloc(sz, align, cGUIExtNetMgr::DTI.getID());
 }
@@ -397,7 +401,25 @@ inline void cGUIExtNetMgr::setCogId(MT_CTSTR pId) {
     mData.ReceiveGetCogId = true;
 }
 
+inline void cGUIExtNetMgr::setRequest(u32 ReqId) {
+    mReqData[ReqId].IsRequest = true;
+    mIsComplete = false;
+}
+
+inline void cGUIExtNetMgr::setRequestBit(u32 ReqId, u32 Bit) {
+    mReqData[ReqId].Bit |= Bit;
+    setRequest(ReqId);
+}
+
+inline void cGUIExtNetMgr::setRequestParam(u32 ReqId, u32 Param) {
+    mReqData[ReqId].Param = Param;
+}
+
 inline cGUIExtNetMgr::BasicAbilityInfo::BasicAbilityInfo() : mMsgIndex(65535u), mSortNo(0u), mIconId(0u), mCost(0u), mJobId(0u), mMaxLv(0u) {
+}
+
+inline bool cGUIExtNetMgr::BasicAbilityInfo::isEnable() const {
+    return mMsgIndex != 0xffff;
 }
 
 inline cGUIExtNetMgr::PresetEquip::PresetEquip() : ItemId(0u) {

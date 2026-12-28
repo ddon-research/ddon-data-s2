@@ -16,11 +16,37 @@
 #define DDON_STUB(name)
 #endif
 
-void rSoundDirectionalCurveXml::usage() {
+MtObject* rSoundDirectionalCurveXml::Element::MyDTI::newInstance() const {
+    return new (16u) rSoundDirectionalCurveXml::Element;
 }
 
-const MtDTI& rSoundDirectionalCurveXml::getDTI() const {
-    return rSoundDirectionalCurveXml::DTI;
+rSoundDirectionalCurveXml::Element::~Element() {
+}
+
+void rSoundDirectionalCurveXml::Element::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mAngle", &mAngle, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mValue", &mValue, 0u, 0u);
+}
+
+MtObject* rSoundDirectionalCurveXml::Curve::MyDTI::newInstance() const {
+    return new (16) rSoundDirectionalCurveXml::Curve;
+}
+
+rSoundDirectionalCurveXml::Curve::~Curve() {
+}
+
+void rSoundDirectionalCurveXml::Curve::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mEnable", &mEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mZeroRadianValue", &mZeroRadianValue, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPiRadianValue", &mPiRadianValue, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mElements", static_cast<MtObject*>(&mElements), 0u, 0u);
+}
+
+MtObject* rSoundDirectionalCurveXml::MyDTI::newInstance() const {
+    return new (16u) rSoundDirectionalCurveXml;
+}
+
+void rSoundDirectionalCurveXml::usage() {
 }
 
 rSoundDirectionalCurveXml::rSoundDirectionalCurveXml() : mCurrentTarget(0) {
@@ -32,29 +58,6 @@ rSoundDirectionalCurveXml::rSoundDirectionalCurveXml() : mCurrentTarget(0) {
 }
 
 rSoundDirectionalCurveXml::~rSoundDirectionalCurveXml() {
-}
-
-void rSoundDirectionalCurveXml::createProperty(MtPropertyList& s) {
-    this->cResource::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mCurves", static_cast<MtObject*>(&mCurves), 0u, 0u);
-}
-
-MtUI* rSoundDirectionalCurveXml::createUI(MtProperty& prop) {
-    return this->cResource::createUI(prop);
-}
-
-bool rSoundDirectionalCurveXml::load(MtStream& in) {
-    MtSerializer sz(65536);
-    return sz.deserializeXML(in, "SoundDirectionalCurve", static_cast<MtObject*>(this), MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO) != nullptr;
-}
-
-bool rSoundDirectionalCurveXml::save(MtStream& out) {
-    MtSerializer sz(65536);
-    return sz.serializeXML(out, "SoundDirectionalCurve", static_cast<MtObject*>(this), MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO);
-}
-
-MT_CTSTR rSoundDirectionalCurveXml::getExt() const {
-    return "sdcr.xml";
 }
 
 void rSoundDirectionalCurveXml::clear() {
@@ -85,42 +88,39 @@ void rSoundDirectionalCurveXml::clear() {
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pCurve) + 16) = 0;
 }
 
-MtObject* rSoundDirectionalCurveXml::MyDTI::newInstance() const {
-    return new (16u) rSoundDirectionalCurveXml;
+void rSoundDirectionalCurveXml::createProperty(MtPropertyList& s) {
+    this->cResource::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mCurves", static_cast<MtObject*>(&mCurves), 0u, 0u);
 }
 
-const MtDTI& rSoundDirectionalCurveXml::Curve::getDTI() const {
-    return rSoundDirectionalCurveXml::Curve::DTI;
+MtUI* rSoundDirectionalCurveXml::createUI(MtProperty& prop) {
+    return this->cResource::createUI(prop);
 }
 
-rSoundDirectionalCurveXml::Curve::~Curve() {
+bool rSoundDirectionalCurveXml::load(MtStream& in) {
+    MtSerializer sz(65536);
+    return sz.deserializeXML(in, "SoundDirectionalCurve", static_cast<MtObject*>(this), MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO) != nullptr;
 }
 
-void rSoundDirectionalCurveXml::Curve::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mEnable", &mEnable, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mZeroRadianValue", &mZeroRadianValue, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPiRadianValue", &mPiRadianValue, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mElements", static_cast<MtObject*>(&mElements), 0u, 0u);
-}
-
-MtObject* rSoundDirectionalCurveXml::Curve::MyDTI::newInstance() const {
-    return new (16) rSoundDirectionalCurveXml::Curve;
+bool rSoundDirectionalCurveXml::save(MtStream& out) {
+    MtSerializer sz(65536);
+    return sz.serializeXML(out, "SoundDirectionalCurve", static_cast<MtObject*>(this), MtSerializer::MODE_STATE, MtSerializer::ENCODING_AUTO);
 }
 
 const MtDTI& rSoundDirectionalCurveXml::Element::getDTI() const {
     return rSoundDirectionalCurveXml::Element::DTI;
 }
 
-rSoundDirectionalCurveXml::Element::~Element() {
+const MtDTI& rSoundDirectionalCurveXml::Curve::getDTI() const {
+    return rSoundDirectionalCurveXml::Curve::DTI;
 }
 
-void rSoundDirectionalCurveXml::Element::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mAngle", &mAngle, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mValue", &mValue, 0u, 0u);
+const MtDTI& rSoundDirectionalCurveXml::getDTI() const {
+    return rSoundDirectionalCurveXml::DTI;
 }
 
-MtObject* rSoundDirectionalCurveXml::Element::MyDTI::newInstance() const {
-    return new (16u) rSoundDirectionalCurveXml::Element;
+MT_CTSTR rSoundDirectionalCurveXml::getExt() const {
+    return "sdcr.xml";
 }
 
 inline rSoundDirectionalCurveXml::Element::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -147,7 +147,7 @@ inline void* rSoundDirectionalCurveXml::Curve::operator new(size_t sz, u32 align
     return ::MtMemoryAllocator::getAllocator(::rSoundDirectionalCurveXml::Curve::DTI)->memAlloc(sz, align, ::rSoundDirectionalCurveXml::Curve::DTI.::MtDTI::getID());
 }
 
-template MtTypedArray<rSoundDirectionalCurveXml::Curve>::~MtTypedArray();
-
 template MtTypedArray<rSoundDirectionalCurveXml::Element>::~MtTypedArray();
+
+template MtTypedArray<rSoundDirectionalCurveXml::Curve>::~MtTypedArray();
 

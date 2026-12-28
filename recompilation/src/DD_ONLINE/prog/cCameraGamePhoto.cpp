@@ -38,60 +38,23 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCamExParamPhoto::getDTI() const {
-    return cCamExParamPhoto::DTI;
-}
-
-void* cCamExParamPhoto::operator new(size_t sz, u32 align) {
-    return cCamExParamPhoto::getAllocator()->memAlloc(sz, align, cCamExParamPhoto::DTI.getID());
-}
-
 inline void cCamExParamPhoto::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cCamExParamPhoto::DTI)->memFree(p_addr);
 }
 
-void cCamExParamPhoto::createProperty(MtPropertyList& s) {
-    createPropertyCommon(s);
-    createPropertyCameraTarget(s);
-    createPropertyCoord(s);
-    createPropertyInterporate(s);
-    createPropertyCtrl(s);
-    createPropertyChangeInterporate(s);
-    createPropertyAdjust(s);
-    createPropertyEx(s);
-}
-
-void cCamExParamPhoto::copy(const cCamExParam* pParam) {
-    this->cCamExParam::copy(pParam);
-}
-
-cCamImpBase* cCamExParamPhoto::createCamImpInstance(uCameraGame* pCamera) const {
-    cCamImpPhoto* t1 = new (16) cCamImpPhoto();
-    constexpr size_t t2 = 0x20;
-    constexpr size_t t3 = 0x8;
-    // workaround
-    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<u8*>(t1) + t2) = this;
-    *reinterpret_cast<uCameraGame**>(reinterpret_cast<u8*>(t1) + t3) = pCamera;
-    return t1;
+MtObject* cCamImpPhoto::MyDTI::newInstance() const {
+    return new (16u) cCamImpPhoto;
 }
 
 MtObject* cCamExParamPhoto::MyDTI::newInstance() const {
     return new (16u) cCamExParamPhoto;
 }
 
-const MtDTI& cCamImpPhoto::getDTI() const {
-    return cCamImpPhoto::DTI;
+void* cCamExParamPhoto::operator new(size_t sz, u32 align) {
+    return cCamExParamPhoto::getAllocator()->memAlloc(sz, align, cCamExParamPhoto::DTI.getID());
 }
 
 cCamImpPhoto::~cCamImpPhoto() {
-}
-
-void cCamImpPhoto::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-}
-
-__attribute__((weak)) void cCamImpPhoto::ctrlPhoto(MtVector3& camPos) {
-    DDON_STUB("cCamImpPhoto::ctrlPhoto")
-    /* stub */
 }
 
 void cCamImpPhoto::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
@@ -147,8 +110,54 @@ void cCamImpPhoto::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX
     }
 }
 
-__attribute__((weak)) void cCamImpPhoto::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
-    DDON_STUB("cCamImpPhoto::ctrlSub")
+void cCamImpPhoto::ctrlSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+    mPhotoMoveType = PHOTO_MOVE_TYPE_NORMAL;
+    mAngYOld = angY;
+    mAngXOld = angX;
+    bool isCtrl = true;
+    if ((mpParamPhoto->mCtrlOption & 1) != 0) {
+        isCtrl = false;
+    }
+    if (isCtrl) {
+        if (static_cast<sCameraExt*>(sCamera::getInstance())->isPhotoMode()) {
+            ctrlPhoto(idealCam);
+            cameraCtrl(true);
+            if (angX > mpParamPhoto->mAngLimitXMax * 0.0174532942f) {
+                angX = mpParamPhoto->mAngLimitXMax * 0.0174532942f;
+            }
+            if (angX < mpParamPhoto->mAngLimitXMin * 0.0174532942f) {
+                angX = mpParamPhoto->mAngLimitXMin * 0.0174532942f;
+            }
+            return;
+        } else {
+            bool isReset = false;
+            if (sInputManager::getInstance()->getInputMode() != 1) {
+                if ((static_cast<sPadExt*>(sPad::getInstance())->getGamePad(0)->getBtnInfoTrg() & 4u) != 0) {
+                    isReset = true;
+                }
+            } else {
+                if (sInputManager::getInstance()->getCustomKeyTrigger(nKeyCustom::KEY_CUSTOM_CAMERA_RESET, 0) != 0) {
+                    isReset = true;
+                }
+            }
+            if (isReset) {
+                mpC->behindPlayer(mResetAngX, mResetAngY);
+            }
+            f32 aX, aY;
+            uCameraBase::calcAngle(aX, aY, mpC->getCameraPos(), mpC->getTargetPos());
+            cameraCtrl(true);
+        }
+    }
+    if (angX > mpParamPhoto->mAngLimitXMax * 0.0174532942f) {
+        angX = mpParamPhoto->mAngLimitXMax * 0.0174532942f;
+    }
+    if (angX < mpParamPhoto->mAngLimitXMin * 0.0174532942f) {
+        angX = mpParamPhoto->mAngLimitXMin * 0.0174532942f;
+    }
+}
+
+__attribute__((weak)) void cCamImpPhoto::ctrlPhoto(MtVector3& camPos) {
+    DDON_STUB("cCamImpPhoto::ctrlPhoto")
     /* stub */
 }
 
@@ -187,12 +196,44 @@ void cCamImpPhoto::finalSub() {
     mpC->mAngX = mInitAngX;
 }
 
+void cCamImpPhoto::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+}
+
+const MtDTI& cCamImpPhoto::getDTI() const {
+    return cCamImpPhoto::DTI;
+}
+
 nCameraGame::CAMERA_TYPE cCamImpPhoto::getType() const {
     return nCameraGame::TYPE_PHOTO;
 }
 
-MtObject* cCamImpPhoto::MyDTI::newInstance() const {
-    return new (16u) cCamImpPhoto;
+void cCamExParamPhoto::createProperty(MtPropertyList& s) {
+    createPropertyCommon(s);
+    createPropertyCameraTarget(s);
+    createPropertyCoord(s);
+    createPropertyInterporate(s);
+    createPropertyCtrl(s);
+    createPropertyChangeInterporate(s);
+    createPropertyAdjust(s);
+    createPropertyEx(s);
+}
+
+const MtDTI& cCamExParamPhoto::getDTI() const {
+    return cCamExParamPhoto::DTI;
+}
+
+cCamImpBase* cCamExParamPhoto::createCamImpInstance(uCameraGame* pCamera) const {
+    cCamImpPhoto* t1 = new (16) cCamImpPhoto();
+    constexpr size_t t2 = 0x20;
+    constexpr size_t t3 = 0x8;
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<u8*>(t1) + t2) = this;
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<u8*>(t1) + t3) = pCamera;
+    return t1;
+}
+
+void cCamExParamPhoto::copy(const cCamExParam* pParam) {
+    this->cCamExParam::copy(pParam);
 }
 
 inline cCamImpPhoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

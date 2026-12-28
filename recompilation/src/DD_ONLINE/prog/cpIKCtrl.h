@@ -259,6 +259,10 @@ inline rIKCtrl* cpIKCtrl::getResource() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/rCnsIK.h"
+#include "uCnsDDOIK.h"
+#include "uCnsIKHandle.h"
+#include "uFullbodyIKHumanDDO.h"
 
 inline u32 cIKHandle::getEffectorJoint() {
     return mJntNo;
@@ -274,6 +278,24 @@ inline bool cIKHandle::isIKActive() {
 
 inline cIKHandle* cpIKCtrl::getIKHandle(nIKCtrl::IK_TYPE type) {
     return &this->mIKHandle[type];
+}
+
+inline void cpIKCtrl::setCnsIKRes(nIKCtrl::IK_TYPE type, rCnsIK* pRes) {
+    if (mpModel != nullptr && pRes != nullptr && mpCnsIK[type] != nullptr && mpCnsIKHandle[type] != nullptr) {
+        mpCnsIK[type]->set(mpModel, pRes);
+        mpCnsIK[type]->setPri(1200);
+        if (mpCnsIKHandle[type] != nullptr) {
+            u32 JntNo = pRes->mJoint[pRes->mJointNum - 1].mJntNo;
+            mpCnsIKHandle[type]->set(mpModel, JntNo, 1201);
+            mpCnsIKHandle[type]->mpIKCtrl = this;
+            mpCnsIKHandle[type]->mpIKHandle = &mIKHandle[type];
+        }
+    }
+}
+
+inline void cpIKCtrl::setFBIKRes(rFullbodyIKHuman2* pRes) {
+    mpFBIK->init(mpModel, pRes);
+    mpFBIK->setResource(pRes);
 }
 
 inline void* cIKHandle::operator new(size_t sz, u32 align) {

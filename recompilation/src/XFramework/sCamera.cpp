@@ -35,8 +35,106 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sCamera::getDTI() const {
-    return sCamera::DTI;
+sCamera* sCamera::mpInstance;
+
+MtObject* sCamera::Viewport::MyDTI::newInstance() const {
+    return new (16u) sCamera::Viewport;
+}
+
+sCamera::Viewport::~Viewport() {
+    if (mpSceneTexture == nullptr) {
+        return;
+    }
+    mpSceneTexture->release();
+    mpSceneTexture = nullptr;
+}
+
+void sCamera::Viewport::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mNo", &mNo, 3u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVisible", &mVisible, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDisplay", &mDisplay, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPriority", &mPriority, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mMode", &mMode, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRegion", &mRegion, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpCamera", reinterpret_cast<MtObject* *>(&mpCamera), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpSceneTexture", "resource", static_cast<void*>(&mpSceneTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTestCamera", reinterpret_cast<MtObject* *>(&mpTestCamera), 16u, 0u);
+}
+
+MtUI* sCamera::Viewport::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+__attribute__((weak)) bool sCamera::Viewport::setup(cDraw* pdraw) {
+    DDON_STUB("sCamera::Viewport::setup")
+    return {};
+}
+
+void sCamera::Viewport::updateRegion() {
+    MtRect r;
+    if (sRender::getInstance()->getScreenSize().w != 0 && sRender::getInstance()->getScreenSize().h != 0) {
+        r = MtRect(0, 0, sRender::getInstance()->getScreenSize().w, sRender::getInstance()->getScreenSize().h);
+        sCamera::getInstance()->mScreenRect = r;
+    } else {
+        r = sCamera::getInstance()->mScreenRect;
+    }
+    if (mpSceneTexture != nullptr) {
+        nDraw::Scene* pscene = mpSceneTexture->mpScene;
+        r = MtRect(0, 0, pscene->mpRTMainTarget->mpRTView[0]->getWidth(), pscene->mpRTMainTarget->mpRTView[0]->getHeight());
+    }
+    switch (mMode) {
+    case REGION_FULLSCREEN:
+        mRegion = r;
+        break;
+    case REGION_TOP:
+        mRegion = r;
+        mRegion.b = (r.t + r.b) / 2;
+        break;
+    case REGION_BOTTOM:
+        mRegion = r;
+        mRegion.t = (r.t + r.b) / 2;
+        break;
+    case REGION_LEFT:
+        mRegion = r;
+        mRegion.r = (r.l + r.r) / 2;
+        break;
+    case REGION_RIGHT:
+        mRegion = r;
+        mRegion.l = (r.l + r.r) / 2;
+        break;
+    case REGION_TOPLEFT:
+        mRegion = r;
+        mRegion.r = (r.l + r.r) / 2;
+        mRegion.b = (r.t + r.b) / 2;
+        break;
+    case REGION_BOTTOMLEFT:
+        mRegion = r;
+        mRegion.r = (r.l + r.r) / 2;
+        mRegion.t = (r.t + r.b) / 2;
+        break;
+    case REGION_TOPRIGHT:
+        mRegion = r;
+        mRegion.l = (r.l + r.r) / 2;
+        mRegion.b = (r.t + r.b) / 2;
+        break;
+    case REGION_BOTTOMRIGHT:
+        mRegion = r;
+        mRegion.l = (r.l + r.r) / 2;
+        mRegion.t = (r.t + r.b) / 2;
+        break;
+    case REGION_FREE:
+    default:
+        break;
+    }
+}
+
+__attribute__((weak)) void sCamera::Viewport::updateFrustum() {
+    DDON_STUB("sCamera::Viewport::updateFrustum")
+    /* stub */
+}
+
+MtObject* sCamera::MyDTI::newInstance() const {
+    return new (16u) sCamera;
 }
 
 sCamera::sCamera() {
@@ -63,8 +161,41 @@ sCamera::sCamera() {
     setInstancingDissolveDefaultParam();
 }
 
+void sCamera::setInstancingDissolveDefaultParam() {
+    mInstancingDissolveStartDistance = 450.0f;
+    mInstancingDissolveEndDistance = 300.0f;
+    mInstancingDissolveAlpha = 0.5f;
+}
+
 sCamera::~sCamera() {
     mpInstance = nullptr;
+}
+
+void sCamera::draw(cDraw* pdraw, nDraw::Scene* pscene, u32 display_no) {
+        pscene->setClearColor(mBGColor);
+    sOccluder::getInstance()->reset();
+    
+    for (u32 i = 0; i < MAX_VIEWPORT; ++i) {
+        if (mViewport[i].mVisible && mViewport[i].mDisplay == display_no) {
+            pdraw->setDrawPass(nDraw::PASS_SUBSCENE, false);
+            pdraw->mContext.priority = mViewport[i].mPriority;
+            pdraw->mContext.view = i;
+            if (mViewport[i].setup(pdraw)) {
+                MtRect rc = mViewport[i].mRegion;
+                u32 crc = MtCRC::getCRC(&rc, sizeof(rc), 0xffffffff);
+                pdraw->setCacheId(crc);
+    
+                rSceneTexture* pstex = mViewport[i].mpSceneTexture;
+                if (pstex != nullptr) {
+                    pdraw->beginScene(pstex->mpScene, nDraw::MODE_DEFAULT, pstex->mPath);
+                } else {
+                    pdraw->beginScene(pscene, nDraw::MODE_DEFAULT, "Scene");
+                }
+                sUnit::getInstance()->draw(pdraw);
+                pdraw->endScene();
+            }
+        }
+    }
 }
 
 void sCamera::reset() {
@@ -140,81 +271,6 @@ void sCamera::move() {
     }
 }
 
-void sCamera::draw(cDraw* pdraw, nDraw::Scene* pscene, u32 display_no) {
-        pscene->setClearColor(mBGColor);
-    sOccluder::getInstance()->reset();
-    
-    for (u32 i = 0; i < MAX_VIEWPORT; ++i) {
-        if (mViewport[i].mVisible && mViewport[i].mDisplay == display_no) {
-            pdraw->setDrawPass(nDraw::PASS_SUBSCENE, false);
-            pdraw->mContext.priority = mViewport[i].mPriority;
-            pdraw->mContext.view = i;
-            if (mViewport[i].setup(pdraw)) {
-                MtRect rc = mViewport[i].mRegion;
-                u32 crc = MtCRC::getCRC(&rc, sizeof(rc), 0xffffffff);
-                pdraw->setCacheId(crc);
-    
-                rSceneTexture* pstex = mViewport[i].mpSceneTexture;
-                if (pstex != nullptr) {
-                    pdraw->beginScene(pstex->mpScene, nDraw::MODE_DEFAULT, pstex->mPath);
-                } else {
-                    pdraw->beginScene(pscene, nDraw::MODE_DEFAULT, "Scene");
-                }
-                sUnit::getInstance()->draw(pdraw);
-                pdraw->endScene();
-            }
-        }
-    }
-}
-
-void sCamera::createProperty(MtPropertyList& s) {
-    this->cSystem::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mViewport", static_cast<MtObject*>(&mViewport[0]), 32u, 8u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBGColor", &mBGColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mBlankColor", &mBlankColor, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVirtualRect", &mVirtualRect, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPause", &mPause, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mInstancingDissolveStartDistance", &mInstancingDissolveStartDistance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mInstancingDissolveEndDistance", &mInstancingDissolveEndDistance, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mInstancingDissolveAlpha", &mInstancingDissolveAlpha, 0u, 0u);
-}
-
-MtUI* sCamera::createUI(MtProperty& prop) {
-    return this->cSystem::createUI(prop);
-}
-
-void sCamera::clearBlank(cDraw* pdraw, const MtRect& srect) {
-    const u32 MAX_RECT = 32;
-    MtRect buf1[MAX_RECT];
-    MtRect buf2[MAX_RECT];
-    MtRect* psrc = buf1;
-    MtRect* pdst = buf2;
-    u32 snum = 1;
-    u32 dnum = 0;
-    psrc[0] = srect;
-    
-    for (u32 vp = 0; vp < MAX_VIEWPORT; ++vp) {
-        Viewport* pvp = &mViewport[vp];
-        if (pvp->mVisible && pvp->mpSceneTexture == nullptr) {
-            dnum = 0;
-            for (u32 i = 0; i < snum; ++i) {
-                dnum += psrc[i].tessellate(pvp->mRegion, &pdst[dnum]);
-            }
-            std::swap(psrc, pdst);
-            snum = dnum;
-        }
-    }
-    
-    for (u32 i = 0; i < snum; ++i) {
-        if (psrc[i].r != psrc[i].l && psrc[i].b != psrc[i].t) {
-            MtColorF cf(static_cast<f32>(mBlankColor.r) * (1.0f / 255.0f), static_cast<f32>(mBlankColor.g) * (1.0f / 255.0f),
-                        static_cast<f32>(mBlankColor.b) * (1.0f / 255.0f), static_cast<f32>(mBlankColor.a) * (1.0f / 255.0f));
-            pdraw->setViewport(psrc[i]);
-            pdraw->clear(15, cf, 1.0f, 0);
-        }
-    }
-}
-
 void sCamera::updateViewportFrustum(uCamera* pCamera) {
     if (pCamera == nullptr) {
         return;
@@ -261,29 +317,6 @@ void sCamera::updateViewportFrustum(uCamera* pCamera) {
     abort();
 }
 
-bool sCamera::isDispAABB(sCamera::VIEWPORT_NO vp, const MtAABB& a) {
-    if (mViewport[vp].mpCamera == nullptr) {
-        return false;
-    }
-    
-    const MtVector4* pfrustum = mViewport[vp].mFrustum;
-    MtVector3 c = (a.maxpos + a.minpos) * 0.5f;
-    MtVector3 d = a.maxpos - c;
-    MtVector4 m;
-    bool ret = true;
-    for (u32 i = 0; i < 6; ++i) {
-        _mm_storeu_ps(&m.x, _mm_and_ps(_mm_loadu_ps(&pfrustum[i].x), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
-        f32 NP = m.x * d.x + m.y * d.y;
-        NP = m.z * d.z + NP;
-        f32 MP = pfrustum[i].x * c.x + pfrustum[i].y * c.y + pfrustum[i].z * c.z + pfrustum[i].w;
-        if (NP + MP < 0.0f) {
-            ret = false;
-            break;
-        }
-    }
-    return ret;
-}
-
 bool sCamera::isDispSphere(sCamera::VIEWPORT_NO vp, const MtSphere& a) {
     if (mViewport[vp].mpCamera != nullptr) {
         if ((-a.r) > (mViewport[vp].mFrustum[0].w + (((a.pos.x * mViewport[vp].mFrustum[0].x) + (a.pos.y * mViewport[vp].mFrustum[0].y)) + (a.pos.z * mViewport[vp].mFrustum[0].z)))) {
@@ -316,10 +349,75 @@ bool sCamera::isDispSphere(sCamera::VIEWPORT_NO vp, const MtSphere& a) {
     }
 }
 
-void sCamera::setInstancingDissolveDefaultParam() {
-    mInstancingDissolveStartDistance = 450.0f;
-    mInstancingDissolveEndDistance = 300.0f;
-    mInstancingDissolveAlpha = 0.5f;
+bool sCamera::isDispAABB(sCamera::VIEWPORT_NO vp, const MtAABB& a) {
+    if (mViewport[vp].mpCamera == nullptr) {
+        return false;
+    }
+    
+    const MtVector4* pfrustum = mViewport[vp].mFrustum;
+    MtVector3 c = (a.maxpos + a.minpos) * 0.5f;
+    MtVector3 d = a.maxpos - c;
+    MtVector4 m;
+    bool ret = true;
+    for (u32 i = 0; i < 6; ++i) {
+        _mm_storeu_ps(&m.x, _mm_and_ps(_mm_loadu_ps(&pfrustum[i].x), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
+        f32 NP = m.x * d.x + m.y * d.y;
+        NP = m.z * d.z + NP;
+        f32 MP = pfrustum[i].x * c.x + pfrustum[i].y * c.y + pfrustum[i].z * c.z + pfrustum[i].w;
+        if (NP + MP < 0.0f) {
+            ret = false;
+            break;
+        }
+    }
+    return ret;
+}
+
+MtUI* sCamera::createUI(MtProperty& prop) {
+    return this->cSystem::createUI(prop);
+}
+
+void sCamera::createProperty(MtPropertyList& s) {
+    this->cSystem::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mViewport", static_cast<MtObject*>(&mViewport[0]), 32u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBGColor", &mBGColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBlankColor", &mBlankColor, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mVirtualRect", &mVirtualRect, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPause", &mPause, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInstancingDissolveStartDistance", &mInstancingDissolveStartDistance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInstancingDissolveEndDistance", &mInstancingDissolveEndDistance, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mInstancingDissolveAlpha", &mInstancingDissolveAlpha, 0u, 0u);
+}
+
+void sCamera::clearBlank(cDraw* pdraw, const MtRect& srect) {
+    const u32 MAX_RECT = 32;
+    MtRect buf1[MAX_RECT];
+    MtRect buf2[MAX_RECT];
+    MtRect* psrc = buf1;
+    MtRect* pdst = buf2;
+    u32 snum = 1;
+    u32 dnum = 0;
+    psrc[0] = srect;
+    
+    for (u32 vp = 0; vp < MAX_VIEWPORT; ++vp) {
+        Viewport* pvp = &mViewport[vp];
+        if (pvp->mVisible && pvp->mpSceneTexture == nullptr) {
+            dnum = 0;
+            for (u32 i = 0; i < snum; ++i) {
+                dnum += psrc[i].tessellate(pvp->mRegion, &pdst[dnum]);
+            }
+            std::swap(psrc, pdst);
+            snum = dnum;
+        }
+    }
+    
+    for (u32 i = 0; i < snum; ++i) {
+        if (psrc[i].r != psrc[i].l && psrc[i].b != psrc[i].t) {
+            MtColorF cf(static_cast<f32>(mBlankColor.r) * (1.0f / 255.0f), static_cast<f32>(mBlankColor.g) * (1.0f / 255.0f),
+                        static_cast<f32>(mBlankColor.b) * (1.0f / 255.0f), static_cast<f32>(mBlankColor.a) * (1.0f / 255.0f));
+            pdraw->setViewport(psrc[i]);
+            pdraw->clear(15, cf, 1.0f, 0);
+        }
+    }
 }
 
 void sCamera::setInstancingDissolveEmLargeParam() {
@@ -334,110 +432,12 @@ void sCamera::setInstancingDissolveEventParam() {
     mInstancingDissolveAlpha = 1.0f;
 }
 
-sCamera* sCamera::mpInstance;
-
-MtObject* sCamera::MyDTI::newInstance() const {
-    return new (16u) sCamera;
-}
-
 const MtDTI& sCamera::Viewport::getDTI() const {
     return sCamera::Viewport::DTI;
 }
 
-sCamera::Viewport::~Viewport() {
-    if (mpSceneTexture == nullptr) {
-        return;
-    }
-    mpSceneTexture->release();
-    mpSceneTexture = nullptr;
-}
-
-MtUI* sCamera::Viewport::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-__attribute__((weak)) bool sCamera::Viewport::setup(cDraw* pdraw) {
-    DDON_STUB("sCamera::Viewport::setup")
-    return {};
-}
-
-void sCamera::Viewport::updateRegion() {
-    MtRect r;
-    if (sRender::getInstance()->getScreenSize().w != 0 && sRender::getInstance()->getScreenSize().h != 0) {
-        r = MtRect(0, 0, sRender::getInstance()->getScreenSize().w, sRender::getInstance()->getScreenSize().h);
-        sCamera::getInstance()->mScreenRect = r;
-    } else {
-        r = sCamera::getInstance()->mScreenRect;
-    }
-    if (mpSceneTexture != nullptr) {
-        nDraw::Scene* pscene = mpSceneTexture->mpScene;
-        r = MtRect(0, 0, pscene->mpRTMainTarget->mpRTView[0]->getWidth(), pscene->mpRTMainTarget->mpRTView[0]->getHeight());
-    }
-    switch (mMode) {
-    case REGION_FULLSCREEN:
-        mRegion = r;
-        break;
-    case REGION_TOP:
-        mRegion = r;
-        mRegion.b = (r.t + r.b) / 2;
-        break;
-    case REGION_BOTTOM:
-        mRegion = r;
-        mRegion.t = (r.t + r.b) / 2;
-        break;
-    case REGION_LEFT:
-        mRegion = r;
-        mRegion.r = (r.l + r.r) / 2;
-        break;
-    case REGION_RIGHT:
-        mRegion = r;
-        mRegion.l = (r.l + r.r) / 2;
-        break;
-    case REGION_TOPLEFT:
-        mRegion = r;
-        mRegion.r = (r.l + r.r) / 2;
-        mRegion.b = (r.t + r.b) / 2;
-        break;
-    case REGION_BOTTOMLEFT:
-        mRegion = r;
-        mRegion.r = (r.l + r.r) / 2;
-        mRegion.t = (r.t + r.b) / 2;
-        break;
-    case REGION_TOPRIGHT:
-        mRegion = r;
-        mRegion.l = (r.l + r.r) / 2;
-        mRegion.b = (r.t + r.b) / 2;
-        break;
-    case REGION_BOTTOMRIGHT:
-        mRegion = r;
-        mRegion.l = (r.l + r.r) / 2;
-        mRegion.t = (r.t + r.b) / 2;
-        break;
-    case REGION_FREE:
-    default:
-        break;
-    }
-}
-
-void sCamera::Viewport::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mNo", &mNo, 3u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mVisible", &mVisible, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mDisplay", &mDisplay, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPriority", &mPriority, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mMode", &mMode, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mRegion", &mRegion, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpCamera", reinterpret_cast<MtObject* *>(&mpCamera), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpSceneTexture", "resource", static_cast<void*>(&mpSceneTexture), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpTestCamera", reinterpret_cast<MtObject* *>(&mpTestCamera), 16u, 0u);
-}
-
-__attribute__((weak)) void sCamera::Viewport::updateFrustum() {
-    DDON_STUB("sCamera::Viewport::updateFrustum")
-    /* stub */
-}
-
-MtObject* sCamera::Viewport::MyDTI::newInstance() const {
-    return new (16u) sCamera::Viewport;
+const MtDTI& sCamera::getDTI() const {
+    return sCamera::DTI;
 }
 
 inline sCamera::Viewport::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

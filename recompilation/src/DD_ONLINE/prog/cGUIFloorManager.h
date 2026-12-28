@@ -177,7 +177,33 @@ inline s32 cGUIFloorManager::cParam::getFloorGroupNo() {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "sPlayerManager.h"
+#include "uPlayer.h"
+
+inline void cGUIFloorManager::execHitCheck() {
+    // unproven
+    uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+    if (pPlayer == nullptr) {
+        return;
+    }
+    MtVector3 vPosPlayer = pPlayer->getWorldPos();
+    s32 sFloorId = getFloorIdFromPos(vPosPlayer, mHitPartsIdx, mHitIdx, mHitGroupNo, -1);
+    if (sFloorId == DISABLE_FLOOR) {
+        mpCurrentRes = nullptr;
+        mFloorId = DISABLE_FLOOR;
+        mPartsIndex = 0;
+        mHitPartsIdx = DISABLE_INDEX;
+        mHitIdx = DISABLE_INDEX;
+    } else {
+        if (mHitPartsIdx < mParamArray.length()) {
+            mpCurrentRes = mParamArray[mHitPartsIdx]->getResource();
+        }
+        mFloorId = sFloorId;
+        mPartsIndex = mHitPartsIdx;
+    }
+}
 
 inline s32 cGUIFloorManager::getFloorId() {
     return mFloorId;
@@ -189,6 +215,23 @@ inline s32 cGUIFloorManager::getHitFloorGroupNo() {
 
 inline u32 cGUIFloorManager::getPartsLength() {
     return mParamArray.length();
+}
+
+inline rGUIMapSetting* cGUIFloorManager::getResPrivate(u32 idx) {
+    if (idx == DISABLE_FLOORIDX) {
+        if (mParamArray.length() == 0) {
+            return nullptr;
+        }
+        return mpCurrentRes;
+    }
+    if (idx >= mParamArray.length()) {
+        return nullptr;
+    }
+    return mParamArray[idx] != nullptr ? mParamArray[idx]->getResource() : nullptr;
+}
+
+inline void cGUIFloorManager::setFloorId(s32 sFloorId) {
+    mFloorId = sFloorId;
 }
 
 inline s32 cGUIFloorManager::cParam::getFloorBaseIdOfs() {

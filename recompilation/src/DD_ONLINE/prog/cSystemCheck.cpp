@@ -26,13 +26,155 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSystemCheck::getDTI() const {
-    return cSystemCheck::DTI;
+inline cSystemCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSystemCheck::MyDTI cSystemCheck::DTI("cSystemCheck", &::MtObject::DTI, 56ul, 0u, 0u);
+
+MtObject* cSystemCheck::MyDTI::newInstance() const {
+    return new (16u) cSystemCheck;
 }
 
-__attribute__((weak)) bool cSystemCheck::createSystemWindow(u32 msgNo) {
-    DDON_STUB("cSystemCheck::createSystemWindow")
-    return {};
+cSystemCheck::cSystemCheck() {
+    mSelectType = 0;
+    mChoiceNo = 0;
+    mRno0 = 0;
+    mRno1 = 0;
+    mRno2 = 0;
+    mRno3 = 0;
+    mFlag = 0;
+    mVal = 0;
+    mpGUISystemMsg = nullptr;
+    mpCommonRes = nullptr;
+    mpSystemRes = nullptr;
+    mRno0 = 3;
+    mRno1 = 0;
+    mRno2 = 0;
+    mResult = RESULT_WAIT;
+}
+
+void cSystemCheck::init() {
+    mRno0 = 3;
+    mRno1 = 0;
+    mRno2 = 0;
+    mResult = RESULT_WAIT;
+}
+
+cSystemCheck::~cSystemCheck() {
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->kill();
+        mpGUISystemMsg = nullptr;
+    }
+    if (mpSystemRes != nullptr) {
+        mpSystemRes->release();
+        mpSystemRes = nullptr;
+    }
+    if (mpCommonRes == nullptr) {
+        return;
+    }
+    mpCommonRes->release();
+    mpCommonRes = nullptr;
+}
+
+void cSystemCheck::loadResource() {
+    if (mpSystemRes == nullptr) {
+        sArchiveManager* t0 = sArchiveManager::getInstance();
+        ARC_TAGID t1 = rArchiveListArray::convTagId("systemFlow");
+        mpSystemRes = static_cast<rGUIMessage*>(t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_SYSTEM_MESSASGE_GMD"), 1u, false));
+        if (mpCommonRes == nullptr) {
+            sArchiveManager* t2 = sArchiveManager::getInstance();
+            ARC_TAGID t3 = rArchiveListArray::convTagId("systemFlow");
+            mpCommonRes = static_cast<rGUIMessage*>(t2->createRes(t3, rArchiveListArray::convSearchId("RES_ID_COMMON_MESSAGE_GMD"), 1u, false));
+        }
+    } else {
+        if (mpCommonRes == nullptr) {
+            sArchiveManager* t2 = sArchiveManager::getInstance();
+            ARC_TAGID t3 = rArchiveListArray::convTagId("systemFlow");
+            mpCommonRes = static_cast<rGUIMessage*>(t2->createRes(t3, rArchiveListArray::convSearchId("RES_ID_COMMON_MESSAGE_GMD"), 1u, false));
+        }
+    }
+}
+
+void cSystemCheck::releaseResource() {
+    if (mpSystemRes != nullptr) {
+        mpSystemRes->release();
+        mpSystemRes = nullptr;
+    }
+    if (mpCommonRes == nullptr) {
+        return;
+    }
+    mpCommonRes->release();
+    mpCommonRes = nullptr;
+}
+
+__attribute__((weak)) void cSystemCheck::move() {
+    DDON_STUB("cSystemCheck::move")
+    /* stub */
+}
+
+bool cSystemCheck::createSystemWindow(u32 msgNo) {
+    if (mpSystemRes == nullptr || mpCommonRes == nullptr) {
+        return false;
+    }
+    
+    MT_CTSTR pStr = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpSystemRes, mSystemMsgTbl[msgNo].mMsgNo);
+    MT_CTSTR pYes = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpCommonRes, 1u);
+    MT_CTSTR pNo = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpCommonRes, 2u);
+    
+    if (pStr == nullptr) {
+        return false;
+    }
+    
+    if (mSystemMsgTbl[msgNo].mSelectType == MSG_FINISH_TYPE_SELECT) {
+        mpGUISystemMsg = new (16u) uGUISystemMsg(0u, 0u, false);
+        if (mpGUISystemMsg == nullptr) {
+            return false;
+        }
+        uGUISystemMsg* pGUI = mpGUISystemMsg;
+        pGUI->setText(pStr, -1);
+        if (pYes != nullptr) {
+            pGUI->addChoiceInfo(pYes, 0u, nHuman::JOB_ID_NONE, -1, true);
+            if (pNo != nullptr) {
+                pGUI->addChoiceInfo(pNo, 0u, nHuman::JOB_ID_NONE, -1, true);
+                pGUI->setMode(uGUISystemMsg::MODE_YON);
+            }
+        }
+        mpGUISystemMsg->setDefaultChoicePos(mSystemMsgTbl[msgNo].mDefPos, -1);
+        mpGUISystemMsg->setCancelChoicePos(mSystemMsgTbl[msgNo].mCanPos, -1);
+        mSelectType = MSG_FINISH_TYPE_SELECT;
+    } else if (mSystemMsgTbl[msgNo].mSelectType == MSG_FINISH_TYPE_NORMAL) {
+        mpGUISystemMsg = new (16u) uGUISystemMsg(0u, 0u, false);
+        if (mpGUISystemMsg == nullptr) {
+            return false;
+        }
+        mpGUISystemMsg->setText(pStr, -1);
+        setValueParam(mpGUISystemMsg, mVal);
+        mSelectType = MSG_FINISH_TYPE_NORMAL;
+    } else if (mSystemMsgTbl[msgNo].mSelectType == MSG_FINISH_TYPE_AUTO) {
+        mpGUISystemMsg = new (16u) uGUISystemMsg(0u, 0u, false);
+        if (mpGUISystemMsg == nullptr) {
+            return false;
+        }
+        mpGUISystemMsg->setText(pStr, -1);
+        mpGUISystemMsg->setSkipType(uGUISystemMsg::SKIPTYPE_COUNT);
+        mpGUISystemMsg->setCntSkipChk(10.0f);
+        mSelectType = MSG_FINISH_TYPE_AUTO;
+    } else {
+        mpGUISystemMsg = new (16u) uGUISystemMsg(0u, 0u, false);
+        if (mpGUISystemMsg == nullptr) {
+            return false;
+        }
+        mpGUISystemMsg->setText(pStr, -1);
+        mpGUISystemMsg->setSkipType(uGUISystemMsg::SKIPTYPE_COUNT);
+        mpGUISystemMsg->setCntSkipChk(-1.0f);
+        mpGUISystemMsg->setCntSkipRevChk(3.0f);
+        setValueParam(mpGUISystemMsg, mVal);
+        mSelectType = MSG_FINISH_TYPE_LOOP;
+    }
+    
+    mpGUISystemMsg->setMsgAnalyzerAutoClear(false);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUISystemMsg, sUnitExt::GPT_UI_SUB);
+    
+    return true;
 }
 
 bool cSystemCheck::checkFreeSpace() {
@@ -123,88 +265,7 @@ void cSystemCheck::setValueParam(uGUISystemMsg* pMsg, s32 Val) {
     pMsg->setMsgAnalyzeWorkText(0u, tmpStr.ptr(), -1);
 }
 
-cSystemCheck::cSystemCheck() {
-    mSelectType = 0;
-    mChoiceNo = 0;
-    mRno0 = 0;
-    mRno1 = 0;
-    mRno2 = 0;
-    mRno3 = 0;
-    mFlag = 0;
-    mVal = 0;
-    mpGUISystemMsg = nullptr;
-    mpCommonRes = nullptr;
-    mpSystemRes = nullptr;
-    mRno0 = 3;
-    mRno1 = 0;
-    mRno2 = 0;
-    mResult = RESULT_WAIT;
-}
-
-cSystemCheck::~cSystemCheck() {
-    if (mpGUISystemMsg != nullptr) {
-        mpGUISystemMsg->kill();
-        mpGUISystemMsg = nullptr;
-    }
-    if (mpSystemRes != nullptr) {
-        mpSystemRes->release();
-        mpSystemRes = nullptr;
-    }
-    if (mpCommonRes == nullptr) {
-        return;
-    }
-    mpCommonRes->release();
-    mpCommonRes = nullptr;
-}
-
-void cSystemCheck::loadResource() {
-    if (mpSystemRes == nullptr) {
-        sArchiveManager* t0 = sArchiveManager::getInstance();
-        ARC_TAGID t1 = rArchiveListArray::convTagId("systemFlow");
-        mpSystemRes = static_cast<rGUIMessage*>(t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_SYSTEM_MESSASGE_GMD"), 1u, false));
-        if (mpCommonRes == nullptr) {
-            sArchiveManager* t2 = sArchiveManager::getInstance();
-            ARC_TAGID t3 = rArchiveListArray::convTagId("systemFlow");
-            mpCommonRes = static_cast<rGUIMessage*>(t2->createRes(t3, rArchiveListArray::convSearchId("RES_ID_COMMON_MESSAGE_GMD"), 1u, false));
-        }
-    } else {
-        if (mpCommonRes == nullptr) {
-            sArchiveManager* t2 = sArchiveManager::getInstance();
-            ARC_TAGID t3 = rArchiveListArray::convTagId("systemFlow");
-            mpCommonRes = static_cast<rGUIMessage*>(t2->createRes(t3, rArchiveListArray::convSearchId("RES_ID_COMMON_MESSAGE_GMD"), 1u, false));
-        }
-    }
-}
-
-void cSystemCheck::releaseResource() {
-    if (mpSystemRes != nullptr) {
-        mpSystemRes->release();
-        mpSystemRes = nullptr;
-    }
-    if (mpCommonRes == nullptr) {
-        return;
-    }
-    mpCommonRes->release();
-    mpCommonRes = nullptr;
-}
-
-void cSystemCheck::init() {
-    mRno0 = 3;
-    mRno1 = 0;
-    mRno2 = 0;
-    mResult = RESULT_WAIT;
-}
-
-__attribute__((weak)) void cSystemCheck::move() {
-    DDON_STUB("cSystemCheck::move")
-    /* stub */
-}
-
-inline cSystemCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSystemCheck::MyDTI cSystemCheck::DTI("cSystemCheck", &::MtObject::DTI, 56ul, 0u, 0u);
-
-MtObject* cSystemCheck::MyDTI::newInstance() const {
-    return new (16u) cSystemCheck;
+const MtDTI& cSystemCheck::getDTI() const {
+    return cSystemCheck::DTI;
 }
 

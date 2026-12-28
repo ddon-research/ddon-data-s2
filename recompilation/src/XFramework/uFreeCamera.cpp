@@ -16,15 +16,19 @@
 #define DDON_STUB(name)
 #endif
 
-void uFreeCamera::usage() {
-}
+inline uFreeCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& uFreeCamera::getDTI() const {
-    return uFreeCamera::DTI;
+uFreeCamera::MyDTI uFreeCamera::DTI("uFreeCamera", &::uCamera::DTI, 240ul, 0u, 0u);
+
+MtObject* uFreeCamera::MyDTI::newInstance() const {
+    return new (16u) uFreeCamera;
 }
 
 void* uFreeCamera::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uFreeCamera::DTI)->memAlloc(sz, align, uFreeCamera::DTI.mID);
+}
+
+void uFreeCamera::usage() {
 }
 
 uFreeCamera::uFreeCamera() {
@@ -43,11 +47,6 @@ uFreeCamera::uFreeCamera() {
 uFreeCamera::~uFreeCamera() {
 }
 
-__attribute__((weak)) void uFreeCamera::move() {
-    DDON_STUB("uFreeCamera::move")
-    /* stub */
-}
-
 void uFreeCamera::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
     if (mpParent == nullptr) {
         mCameraPos.x = offset.x + mCameraPos.x;
@@ -62,19 +61,16 @@ void uFreeCamera::applyWorldOffset(const MtVector3& offset, const MtVector3& abs
     mTargetPos.z = offset.z + mTargetPos.z;
 }
 
-MtUI* uFreeCamera::createUI(MtProperty& prop) {
-    return this->uCamera::createUI(prop);
-}
-
-void uFreeCamera::createProperty(MtPropertyList& s) {
-    this->uCamera::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mpTarget", reinterpret_cast<MtObject* *>(&mpTarget), 16u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mTargetNo", &mTargetNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mControlPad", &mControlPad, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mControlSpeed", &mControlSpeed, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPadControl", &mPadControl, 0u, 0u);
+MtVector3 uFreeCamera::getWorldTargetPos() {
+    MtVector3 tgt = mTargetPos;
+    if (mpTarget != nullptr) {
+        const MtMatrix& wmat = mpTarget->getWorldMatrix(mTargetNo);
+        tgt = tgt.transform(wmat);
+    } else if (mpParent != nullptr) {
+        const MtMatrix& wmat = mpParent->getWorldMatrix(mParentNo);
+        tgt = tgt.transform(wmat);
+    }
+    return tgt;
 }
 
 MtMatrix uFreeCamera::getViewMat() {
@@ -102,23 +98,27 @@ MtMatrix uFreeCamera::getProjMat() {
     return pj;
 }
 
-MtVector3 uFreeCamera::getWorldTargetPos() {
-    MtVector3 tgt = mTargetPos;
-    if (mpTarget != nullptr) {
-        const MtMatrix& wmat = mpTarget->getWorldMatrix(mTargetNo);
-        tgt = tgt.transform(wmat);
-    } else if (mpParent != nullptr) {
-        const MtMatrix& wmat = mpParent->getWorldMatrix(mParentNo);
-        tgt = tgt.transform(wmat);
-    }
-    return tgt;
+MtUI* uFreeCamera::createUI(MtProperty& prop) {
+    return this->uCamera::createUI(prop);
 }
 
-inline uFreeCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void uFreeCamera::createProperty(MtPropertyList& s) {
+    this->uCamera::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTarget", reinterpret_cast<MtObject* *>(&mpTarget), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetNo", &mTargetNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mControlPad", &mControlPad, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mControlSpeed", &mControlSpeed, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPadControl", &mPadControl, 0u, 0u);
+}
 
-uFreeCamera::MyDTI uFreeCamera::DTI("uFreeCamera", &::uCamera::DTI, 240ul, 0u, 0u);
+__attribute__((weak)) void uFreeCamera::move() {
+    DDON_STUB("uFreeCamera::move")
+    /* stub */
+}
 
-MtObject* uFreeCamera::MyDTI::newInstance() const {
-    return new (16u) uFreeCamera;
+const MtDTI& uFreeCamera::getDTI() const {
+    return uFreeCamera::DTI;
 }
 

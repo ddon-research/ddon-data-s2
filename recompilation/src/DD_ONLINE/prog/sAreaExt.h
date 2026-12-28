@@ -214,6 +214,14 @@ inline sAreaExt::stLoadingInfo::stLoadingInfo() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void sAreaExt::clearReadyBit() {
+    mReadyBit = 0;
+}
+
+inline void sAreaExt::setIsBaseOld(bool isBase) {
+    mIsBaseOld = isBase;
+}
+
 inline MtAllocator* sAreaExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sAreaExt::DTI);
 }

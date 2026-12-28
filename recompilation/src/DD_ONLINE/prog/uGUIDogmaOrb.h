@@ -355,11 +355,42 @@ inline void* uGUIDogmaOrb::operator new(size_t sz, void* p_addr) {
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
 
+inline f32 uGUIDogmaOrb::getIconLFrame(s32 ScreenNo, s32 IconIdx) {
+    if (IconIdx == 0) {
+        return 16.0f + ScreenNo;
+    }
+    return ScreenNo * 4.0f + (IconIdx - 1);
+}
+
+inline f32 uGUIDogmaOrb::getIconSFrame(s32 ScreenNo, s32 CircleNo, s32 IconIdx) {
+    return ScreenNo * 8.0f + CircleNo * 32.0f + IconIdx;
+}
+
+inline bool uGUIDogmaOrb::getIsBuyed(s32 ScreenNo, s32 CategoryNo, s32 Idx) {
+    if (CategoryNo < 4) {
+        return mScreen[ScreenNo].Circle[CategoryNo].Icon[Idx].IsBuyed;
+    } else {
+        return mScreen[ScreenNo].IconL[Idx].IsBuyed;
+    }
+}
+
 inline u32 uGUIDogmaOrb::getTotalJobLevel() {
     if (mIsPlayer) {
         return cGUIUtility::getPlayerTotalJobLevel();
     }
     return cGUIUtility::getMyPawnTotalJobLevel(mPawnId);
+}
+
+inline void uGUIDogmaOrb::initCategoryCursorPos() {
+    if (mCategoryPos < CATEGORY_CIRCLE_NUM) {
+        if (mpCircleCtrl != nullptr) {
+            mpCircleCtrl->setCurrentPos(7, false);
+        }
+    } else {
+        if (mpTreeCtrl != nullptr) {
+            mpTreeCtrl->setCurrentPos(4, false);
+        }
+    }
 }
 
 inline bool uGUIDogmaOrb::isBuyCircleSkill() {
@@ -397,6 +428,32 @@ inline bool uGUIDogmaOrb::isFreeScreen(u32 ScreenNo) {
     return ScreenNo <= sQuestManagerExt::getInstance()->getOfferedChaliceNum();
 }
 
+inline bool uGUIDogmaOrb::isGetAllSkill(s32 ScreenNo, s32 CategoryNo) {
+    if (CategoryNo < CATEGORY_CIRCLE_NUM) {
+        _CIRCLE_INST* pcircle = &mScreen[ScreenNo].Circle[CategoryNo];
+        if (pcircle->IsGetAllSkill) {
+            return false;
+        }
+        for (s32 idx = 0; idx < CIRCLE_ICON_NUM; idx++) {
+            if (!pcircle->Icon[idx].IsBuyed) {
+                return false;
+            }
+        }
+        return true;
+    } else {
+        _SCRN_INST* pscrn = &mScreen[ScreenNo];
+        if (pscrn->IsGetTreeAllSkill) {
+            return false;
+        }
+        for (s32 idx = 0; idx < TREE_ICON_NUM; idx++) {
+            if (!pscrn->IconL[idx].IsBuyed) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
 inline bool uGUIDogmaOrb::isNoBuyCircleSkill() {
     const _CIRCLE_INST* pCircle = &mScreen[mNowScreenNo].Circle[mCategoryPos];
     s32 idx;
@@ -408,10 +465,48 @@ inline bool uGUIDogmaOrb::isNoBuyCircleSkill() {
     return idx == CIRCLE_ICON_NUM;
 }
 
+inline void uGUIDogmaOrb::mgrMoveScreenX() {
+    if (mAimCounter <= 0.0f) {
+        return;
+    }
+    mAimCounter -= mDeltaTime;
+    if (mAimCounter <= 0.0f) {
+        mPos.x = mAimPosX;
+    } else {
+        mPos.x = mAimPosX + (mAimOldX - mAimPosX) * (mAimCounter / 2.5f);
+    }
+    if (mpScreenBarNull != nullptr) {
+        mpScreenBarNull->setPositionX(mScreenBarBasePosX - mPos.x);
+    }
+    if (mpExplain != nullptr) {
+        mpExplain->setPositionX(mExplainBasePosX - mPos.x);
+    }
+}
+
+inline void uGUIDogmaOrb::reqMoveScreenX(f32 PosX) {
+    if (mAspect >= 1.6f) {
+        return;
+    }
+    if (mPos.x == PosX) {
+        return;
+    }
+    mAimPosX = PosX;
+    mAimOldX = mPos.x;
+    mAimCounter = 2.5f;
+}
+
 inline void uGUIDogmaOrb::requestSe(u32 ReqNo) {
     if (mpSoundRes != nullptr) {
         static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSoundRes, ReqNo, reinterpret_cast<uintptr>(this), 0u, nullptr, nullptr);
     }
+}
+
+inline void uGUIDogmaOrb::setNoDispExplain() {
+    cGUIUtility::setVisible(mpExplain, false);
+}
+
+inline void uGUIDogmaOrb::updateBar() {
+    updateBarPercent();
 }
 
 inline void uGUIDogmaOrb::updateDogmaOrbNum() {
@@ -419,6 +514,23 @@ inline void uGUIDogmaOrb::updateDogmaOrbNum() {
         MtString str;
         str.format("%d", sItemManager::getInstance()->getDogma());
         setObjectMessage(mpDogmaOrbNum, str, 0u, false);
+    }
+}
+
+inline void uGUIDogmaOrb::updateScreenCursor() {
+    if (mCategoryPos < CATEGORY_CIRCLE_NUM) {
+        switch (mCategoryPos) {
+            case CATEGORY_POS_UL:
+            case CATEGORY_POS_DL:
+                reqMoveScreenX(180.0f);
+                break;
+            case CATEGORY_POS_DR:
+            case CATEGORY_POS_UR:
+                reqMoveScreenX(-180.0f);
+                break;
+        }
+    } else {
+        reqMoveScreenX(0.0f);
     }
 }
 

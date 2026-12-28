@@ -525,8 +525,10 @@ inline cpObjCollisionBase::cHitFlag::cHitFlag() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cGuardInfo.h"
+#include "cHitNode.h"
 #include "cpWorkRate.h"
 #include "rAttackParam.h"
+#include "rCollNode.h"
 #include "../../XFramework/sMain.h"
 
 template <unsigned int chachSize, unsigned int chachTempSize>
@@ -543,8 +545,31 @@ inline void* cModelList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cModelList::DTI)->memAlloc(sz, align, ::cModelList::DTI.::MtDTI::getID());
 }
 
+inline void cModelList::updatePtr() {
+    for (u32 i = 0; i < mModelList.length(); i++) {
+        uDDOModel* pModel = mModelList[i];
+        if (pModel && !pModel->isEnable()) {
+            pModel = nullptr;
+        }
+        mModelList[i] = pModel;
+    }
+}
+
 inline void cpObjCollisionBase::addFlag(u32 flag) {
     mFlag |= flag;
+}
+
+inline bool cpObjCollisionBase::checkHitCache(u32 uid) const {
+    for (u32 i = 0; i < mHitCacheSize; i++) {
+        if (mpHitCache[i].mUID == uid) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline u32 cpObjCollisionBase::getFlag() {
+    return mFlag;
 }
 
 inline rObjCollision* cpObjCollisionBase::getResource(u32 bank) const {
@@ -565,6 +590,28 @@ inline u32 cpObjCollisionBase::makeOpponentHitGroupMask(u32 filter) {
 
 inline u32 cpObjCollisionBase::makeUID() {
     return (mUID << 16) | mNodeUID++;
+}
+
+inline bool cpObjCollisionBase::registHitCache(cObjHitCache* pDstCache, uDDOModel* pAtkModel, uDDOModel* pDfdModel, cHitNode* pAtkNode, cHitNode* pDfdNode, cHitGeom* pAtkGeom, cHitGeom* pDfdGeom, f32 keep_frame) {
+    if (pAtkModel == nullptr || pDfdModel == nullptr) {
+        return false;
+    }
+    u32 AtkAttr = mpModel->replaceCollisionAttr(pAtkNode->getCollNode()->getAttr(), pAtkNode->getCollNode());
+    u32 DfdAttr = mpModel->replaceCollisionAttr(pDfdNode->getCollNode()->getAttr(), pDfdNode->getCollNode());
+    (void)AtkAttr;
+    (void)DfdAttr;
+    pDstCache->mUID = pAtkNode->mUID;
+    pDstCache->mTimer = keep_frame;
+    pDstCache->mAge = 0.0f;
+    pDstCache->mpAtkNode = pAtkNode;
+    pDstCache->mpDfdNode = pDfdNode;
+    pDstCache->mpAtkGeom = pAtkGeom;
+    pDstCache->mpDfdGeom = pDfdGeom;
+    pDstCache->mAtkAttr = mpModel->replaceCollisionAttr(pAtkNode->getCollNode()->getAttr(), pAtkNode->getCollNode());
+    pDstCache->mDfdAttr = mpModel->replaceCollisionAttr(pDfdNode->getCollNode()->getAttr(), pDfdNode->getCollNode());
+    pDstCache->mpAtkModel = pAtkModel;
+    pDstCache->mpDfdModel = pDfdModel;
+    return true;
 }
 
 inline void cpObjCollisionBase::removeFlag(u32 flag) {

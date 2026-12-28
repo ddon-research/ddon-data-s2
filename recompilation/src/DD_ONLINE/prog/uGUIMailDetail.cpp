@@ -45,8 +45,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIMailDetail::getDTI() const {
-    return uGUIMailDetail::DTI;
+inline uGUIMailDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIMailDetail::MyDTI uGUIMailDetail::DTI("uGUIMailDetail", &::uGUIBase::DTI, 5104ul, 0u, 0u);
+
+MtObject* uGUIMailDetail::MyDTI::newInstance() const {
+    return new (16u) uGUIMailDetail;
 }
 
 uGUIMailDetail::uGUIMailDetail() : uGUIBase(1u, false) {
@@ -97,9 +101,165 @@ bool uGUIMailDetail::loadResource() {
     return loadGMDarc(getArcTag(0u), "RES_ID_MAIL_BOX_GMD", 0u);
 }
 
+void uGUIMailDetail::updatePtr() {
+    if (mpDetail == nullptr) {
+        return;
+    }
+    if (mpDetail->isEnable()) {
+        return;
+    }
+    mpDetail = nullptr;
+}
+
 __attribute__((weak)) void uGUIMailDetail::setup() {
     DDON_STUB("uGUIMailDetail::setup")
     /* stub */
+}
+
+u32 uGUIMailDetail::evCtrlAdjCursor(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+u32 uGUIMailDetail::evCtrlAdjCursorItem(cControl::Message* msg) {
+    setInputEvent(69u);
+    return 0;
+}
+
+u32 uGUIMailDetail::evCtrlItemOver(cControl::Message* msg) {
+    mMouseOverId = msg->mouse_hit_id;
+    setInputEvent(72u);
+    return 0;
+}
+
+u32 uGUIMailDetail::evCtrlItemOut(cControl::Message* msg) {
+    mMouseOverId = -1;
+    setInputEvent(73u);
+    return 0;
+}
+
+u32 uGUIMailDetail::evCtrlItemClick(cControl::Message* msg) {
+    if (mpVCtrl != nullptr) {
+        if (mpVCtrl->mCurrentPos != 0) {
+            mpVCtrl->setCurrentPos(0, false);
+            setInputEvent(71u);
+        } else {
+            if (mpItemCtrl != nullptr) {
+                if (mpItemCtrl->getCurrentPos() == mpItemCtrl->mOldPos) {
+                    msg->changeSE = 0;
+                } else {
+                    setInputEvent(69u);
+                }
+            } else {
+                msg->changeSE = 0;
+            }
+        }
+    } else {
+        if (mpItemCtrl != nullptr) {
+            if (mpItemCtrl->getCurrentPos() == mpItemCtrl->mOldPos) {
+                msg->changeSE = 0;
+            } else {
+                setInputEvent(69u);
+            }
+        } else {
+            msg->changeSE = 0;
+        }
+    }
+    return 0;
+}
+
+u32 uGUIMailDetail::evCtrlAdjCursorBtn(cControl::Message* msg) {
+    setInputEvent(70u);
+    return 0;
+}
+
+u32 uGUIMailDetail::evCtrlBtnClick(cControl::Message* msg) {
+    cVerticalList* v0_1 = mpVCtrl;
+    if (v0_1 != nullptr) {
+        if (v0_1->mCurrentPos != 1) {
+            v0_1->setCurrentPos(1, false);
+        } else {
+            setInputEvent(4u);
+            return 0;
+        }
+    }
+    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] != 4) {
+        return 0;
+    }
+    cVerticalList* v3_0 = mpVCtrl;
+    if (v3_0 == nullptr) {
+        return 0;
+    }
+    if (v3_0->mCurrentPos != 1) {
+        return 0;
+    }
+    setInputEvent(4u);
+    return 0;
+}
+
+u32 uGUIMailDetail::evCtrlDecide(cControl::Message* msg) {
+    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] == 4) {
+        if (mpVCtrl != nullptr) {
+            if (mpVCtrl->mCurrentPos == 1) {
+                setInputEvent(4u);
+            }
+        }
+    }
+    return 0;
+}
+
+u32 uGUIMailDetail::evCtrlCancel(cControl::Message* msg) {
+    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] == 4) {
+        setInputEvent(5u);
+    }
+    return 0;
+}
+
+void uGUIMailDetail::evAdjCursor() {
+    static_cast<sGUIExt*>(sGUI::getInstance())->clearPointerGuideMsg();
+    // workaround
+    if (mpDetail != nullptr) {
+        *(reinterpret_cast<u8*>(mpDetail) + 0x14b0) = 0;
+    }
+    mItemIcon[0].setFocus(false);
+    mItemIcon[1].setFocus(false);
+    mItemIcon[2].setFocus(false);
+    mBtnAllGet.setFocus(false);
+    mBtnReply.setFocus(false);
+    mBtnDelete.setFocus(false);
+    if (mpItemCtrl != nullptr) {
+        mpItemCtrl->mCtrlF |= cControl::CTRLF_DISABLEKEY;
+    }
+    if (mpBtnCtrl != nullptr) {
+        mpBtnCtrl->mCtrlF |= cControl::CTRLF_DISABLEKEY;
+    }
+    switch (mpVCtrl != nullptr ? mpVCtrl->getCurrentPos() : 0) {
+    case 0:
+        setItemCursor(mpItemCtrl != nullptr ? mpItemCtrl->getCurrentPos() : 0);
+        if (mpItemCtrl != nullptr) {
+            mpItemCtrl->mCtrlF &= ~static_cast<u32>(cControl::CTRLF_DISABLEKEY);
+        }
+        break;
+    case 1:
+        setBtnCursor(mpBtnCtrl != nullptr ? mpBtnCtrl->getCurrentPos() : 0);
+        if (mpBtnCtrl != nullptr) {
+            mpBtnCtrl->mCtrlF &= ~static_cast<u32>(cControl::CTRLF_DISABLEKEY);
+        }
+    default:
+        if (mpDetail != nullptr) {
+            *(reinterpret_cast<u8*>(mpDetail) + 0x14b0) = 0;
+        }
+        break;
+    }
+}
+
+void uGUIMailDetail::updateInit() {
+    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] != 4) {
+        return;
+    }
+    setMailData();
+    evAdjCursor();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMailDetail::updateWait);
 }
 
 void uGUIMailDetail::kill() {
@@ -115,51 +275,112 @@ void uGUIMailDetail::kill() {
     mpGUIRes = nullptr;
 }
 
-void uGUIMailDetail::updatePtr() {
-    if (mpDetail == nullptr) {
-        return;
+void uGUIMailDetail::setMailData() {
+    if (mIsSystemMail) {
+        setObjectMessage(mObj.msg_content, static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getSysMailText(), 0, false);
+        u32 count = 0;
+        const CMailAttachmentList& attach = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getSysMailAttachment();
+        for (u32 i = 0; i < attach.m_ItemList.length(); i++) {
+            mItemIcon[count].setIconFromId(attach.m_ItemList[i]->m_unItemId);
+            mItemIcon[count].setNum(attach.m_ItemList[i]->m_usNum);
+            if (attach.m_ItemList[i]->m_AttachmentInfo.m_bIsReceived) {
+                mItemIcon[count].setCheck(true);
+            }
+            count++;
+            if (count >= 3) {
+                return;
+            }
+        }
+        for (u32 i = 0; i < attach.m_GPList.length(); i++) {
+            mItemIcon[count].setIconFromId(0x29a8);
+            mItemIcon[count].setNum(attach.m_GPList[i]->m_unNum);
+            if (attach.m_GPList[i]->m_AttachmentInfo.m_bIsReceived) {
+                mItemIcon[count].setCheck(true);
+            }
+            count++;
+            if (count >= 3) {
+                return;
+            }
+        }
+        for (u32 i = 0; i < attach.m_OptionCourseList.length(); i++) {
+            mItemIcon[count].setIconFromId(0x29a9);
+            if (attach.m_OptionCourseList[i]->m_AttachmentInfo.m_bIsReceived) {
+                mItemIcon[count].setCheck(true);
+            }
+            count++;
+            if (count >= 3) {
+                return;
+            }
+        }
+        for (u32 i = 0; i < attach.m_LegendPawnList.length(); i++) {
+            mItemIcon[count].setIconFromId(0x29ad);
+            if (attach.m_LegendPawnList[i]->m_AttachmentInfo.m_bIsReceived) {
+                mItemIcon[count].setCheck(true);
+            }
+            count++;
+            if (count >= 3) {
+                return;
+            }
+        }
+    } else {
+        MtString replaceWord;
+        cGUIUtility::replaceNGWord(replaceWord, static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getUserMailText(), 0);
+        setObjectMessage(mObj.msg_content, replaceWord.ptr(), 0, false);
     }
-    if (mpDetail->isEnable()) {
-        return;
-    }
-    mpDetail = nullptr;
 }
 
-s32 uGUIMailDetail::getSMenuCursorY() {
-    if (mpVCtrl != nullptr && mpVCtrl->getCurrentPos() == V_CURSOR_BTN) {
-        switch (getBtnType(mpBtnCtrl != nullptr ? mpBtnCtrl->getCurrentPos() : 0)) {
-        case BTN_ITEM_GET:
-            return sMenu::getInstance()->mMenuMailDetail.getConvertCursorIdx(1);
-        case BTN_REPLY:
-            return sMenu::getInstance()->mMenuMailDetail.getConvertCursorIdx(0);
-        case BTN_DELETE:
-            return sMenu::getInstance()->mMenuMailDetail.getConvertCursorIdx(2);
+void uGUIMailDetail::updateWait() {
+    if (mInst.Null_all->isVisible()) {
+        mCloseBtn.update();
+        for (u32 i = 0; i < ITEM_ICON_NUM; i++) {
+            mItemIcon[i].update();
+        }
+        for (u32 i = 0; i < sMenu::getInstance()->mMenuMailDetail.getMenuNum(); i++) {
+            const nMenu::MENU_PARTS& parts = sMenu::getInstance()->mMenuMailDetail.getMenuParts(i);
+            s32 menuId = sMenu::getInstance()->mMenuMailDetail.getMenuId(i);
+            switch (menuId) {
+            case 0:
+                mBtnReply.setEnable(!sMenu::getInstance()->isMaskMenu(parts));
+                mBtnReply.update();
+                break;
+            case 1:
+                mBtnAllGet.setEnable(!sMenu::getInstance()->isMaskMenu(parts));
+                mBtnAllGet.update();
+                break;
+            case 2:
+                mBtnDelete.setEnable(!sMenu::getInstance()->isMaskMenu(parts));
+                mBtnDelete.update();
+                break;
+            }
         }
     }
-    return DISABLE_IDX;
-}
-
-void uGUIMailDetail::updateInit() {
-    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] != 4) {
-        return;
+    u32 dispBit = 0;
+    if (mpDetail != nullptr && mpDetail->isDraw()) {
+        if (static_cast<s32>(mpDetail->mRefPageDot.getDispPageNum()) > 1) {
+            dispBit |= GUIDE_CHANGE_INFO;
+        }
     }
-    setMailData();
-    evAdjCursor();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMailDetail::updateWait);
-}
-
-__attribute__((weak)) void uGUIMailDetail::updateWait() {
-    DDON_STUB("uGUIMailDetail::updateWait")
-    /* stub */
+    mBtnGuide.setDispBit(dispBit);
+    mBtnGuide.update();
+    switch (mProc) {
+    case PROC_MAIN:
+        updatePointerGuide();
+        if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] == cMenuMailDetail::RNO_REPLY) {
+            mProc = PROC_REPLY;
+            cGUIUtility::setVisible(mInst.Null_all, false);
+        }
+        break;
+    case PROC_REPLY:
+        if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] != cMenuMailDetail::RNO_REPLY) {
+            mProc = PROC_MAIN;
+            cGUIUtility::setVisible(mInst.Null_all, true);
+        }
+        break;
+    }
 }
 
 void uGUIMailDetail::updateExit() {
     end();
-}
-
-__attribute__((weak)) void uGUIMailDetail::setMailData() {
-    DDON_STUB("uGUIMailDetail::setMailData")
-    /* stub */
 }
 
 void uGUIMailDetail::moveInput() {
@@ -365,44 +586,6 @@ void uGUIMailDetail::moveEvent() {
     return;
     region_b0a225:;
     setItemCursor(v6_1);
-}
-
-void uGUIMailDetail::evAdjCursor() {
-    static_cast<sGUIExt*>(sGUI::getInstance())->clearPointerGuideMsg();
-    // workaround
-    if (mpDetail != nullptr) {
-        *(reinterpret_cast<u8*>(mpDetail) + 0x14b0) = 0;
-    }
-    mItemIcon[0].setFocus(false);
-    mItemIcon[1].setFocus(false);
-    mItemIcon[2].setFocus(false);
-    mBtnAllGet.setFocus(false);
-    mBtnReply.setFocus(false);
-    mBtnDelete.setFocus(false);
-    if (mpItemCtrl != nullptr) {
-        mpItemCtrl->mCtrlF |= cControl::CTRLF_DISABLEKEY;
-    }
-    if (mpBtnCtrl != nullptr) {
-        mpBtnCtrl->mCtrlF |= cControl::CTRLF_DISABLEKEY;
-    }
-    switch (mpVCtrl != nullptr ? mpVCtrl->getCurrentPos() : 0) {
-    case 0:
-        setItemCursor(mpItemCtrl != nullptr ? mpItemCtrl->getCurrentPos() : 0);
-        if (mpItemCtrl != nullptr) {
-            mpItemCtrl->mCtrlF &= ~static_cast<u32>(cControl::CTRLF_DISABLEKEY);
-        }
-        break;
-    case 1:
-        setBtnCursor(mpBtnCtrl != nullptr ? mpBtnCtrl->getCurrentPos() : 0);
-        if (mpBtnCtrl != nullptr) {
-            mpBtnCtrl->mCtrlF &= ~static_cast<u32>(cControl::CTRLF_DISABLEKEY);
-        }
-    default:
-        if (mpDetail != nullptr) {
-            *(reinterpret_cast<u8*>(mpDetail) + 0x14b0) = 0;
-        }
-        break;
-    }
 }
 
 void uGUIMailDetail::setItemCursor(s32 point) {
@@ -691,110 +874,21 @@ void uGUIMailDetail::setBtnCursor(s32 point) {
     }
 }
 
-u32 uGUIMailDetail::evCtrlDecide(cControl::Message* msg) {
-    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] == 4) {
-        if (mpVCtrl != nullptr) {
-            if (mpVCtrl->mCurrentPos == 1) {
-                setInputEvent(4u);
-            }
+s32 uGUIMailDetail::getSMenuCursorY() {
+    if (mpVCtrl != nullptr && mpVCtrl->getCurrentPos() == V_CURSOR_BTN) {
+        switch (getBtnType(mpBtnCtrl != nullptr ? mpBtnCtrl->getCurrentPos() : 0)) {
+        case BTN_ITEM_GET:
+            return sMenu::getInstance()->mMenuMailDetail.getConvertCursorIdx(1);
+        case BTN_REPLY:
+            return sMenu::getInstance()->mMenuMailDetail.getConvertCursorIdx(0);
+        case BTN_DELETE:
+            return sMenu::getInstance()->mMenuMailDetail.getConvertCursorIdx(2);
         }
     }
-    return 0;
+    return DISABLE_IDX;
 }
 
-u32 uGUIMailDetail::evCtrlCancel(cControl::Message* msg) {
-    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] == 4) {
-        setInputEvent(5u);
-    }
-    return 0;
-}
-
-u32 uGUIMailDetail::evCtrlAdjCursor(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-u32 uGUIMailDetail::evCtrlAdjCursorItem(cControl::Message* msg) {
-    setInputEvent(69u);
-    return 0;
-}
-
-u32 uGUIMailDetail::evCtrlAdjCursorBtn(cControl::Message* msg) {
-    setInputEvent(70u);
-    return 0;
-}
-
-u32 uGUIMailDetail::evCtrlBtnClick(cControl::Message* msg) {
-    cVerticalList* v0_1 = mpVCtrl;
-    if (v0_1 != nullptr) {
-        if (v0_1->mCurrentPos != 1) {
-            v0_1->setCurrentPos(1, false);
-        } else {
-            setInputEvent(4u);
-            return 0;
-        }
-    }
-    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] != 4) {
-        return 0;
-    }
-    cVerticalList* v3_0 = mpVCtrl;
-    if (v3_0 == nullptr) {
-        return 0;
-    }
-    if (v3_0->mCurrentPos != 1) {
-        return 0;
-    }
-    setInputEvent(4u);
-    return 0;
-}
-
-u32 uGUIMailDetail::evCtrlItemClick(cControl::Message* msg) {
-    if (mpVCtrl != nullptr) {
-        if (mpVCtrl->mCurrentPos != 0) {
-            mpVCtrl->setCurrentPos(0, false);
-            setInputEvent(71u);
-        } else {
-            if (mpItemCtrl != nullptr) {
-                if (mpItemCtrl->getCurrentPos() == mpItemCtrl->mOldPos) {
-                    msg->changeSE = 0;
-                } else {
-                    setInputEvent(69u);
-                }
-            } else {
-                msg->changeSE = 0;
-            }
-        }
-    } else {
-        if (mpItemCtrl != nullptr) {
-            if (mpItemCtrl->getCurrentPos() == mpItemCtrl->mOldPos) {
-                msg->changeSE = 0;
-            } else {
-                setInputEvent(69u);
-            }
-        } else {
-            msg->changeSE = 0;
-        }
-    }
-    return 0;
-}
-
-u32 uGUIMailDetail::evCtrlItemOver(cControl::Message* msg) {
-    mMouseOverId = msg->mouse_hit_id;
-    setInputEvent(72u);
-    return 0;
-}
-
-u32 uGUIMailDetail::evCtrlItemOut(cControl::Message* msg) {
-    mMouseOverId = -1;
-    setInputEvent(73u);
-    return 0;
-}
-
-inline uGUIMailDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIMailDetail::MyDTI uGUIMailDetail::DTI("uGUIMailDetail", &::uGUIBase::DTI, 5104ul, 0u, 0u);
-
-MtObject* uGUIMailDetail::MyDTI::newInstance() const {
-    return new (16u) uGUIMailDetail;
+const MtDTI& uGUIMailDetail::getDTI() const {
+    return uGUIMailDetail::DTI;
 }
 

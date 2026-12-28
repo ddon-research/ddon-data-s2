@@ -232,7 +232,7 @@ public:
     MtObject* getObjectAt(u32 idx);
     template <typename F> inline void add(MtObject* pObj, F pFunc, MT_CTSTR name);
     template <typename F> cDelegateBase::cNodeT<F>* find(MtObject* pObj, F pFunc);
-    template <typename F> void remove(MtObject* pObj, F pFunc);
+    template <typename F> inline void remove(MtObject* pObj, F pFunc);
 public:
     cDelegateBase::cNodeT<void(MtObject::*)()>* mpArray;  // offset: 0x8
     u32 mArrayLength;  // offset: 0x10
@@ -288,7 +288,7 @@ public:
     virtual ~cDelegateCore();
     void resize(u32 size);
     cDelegateBase::cNodeT<void(MtObject::*)(cpActionManager*)>* getNodeAt(u32 idx);
-    template <typename F> void add(MtObject* pObj, F pFunc, MT_CTSTR name);
+    template <typename F> inline void add(MtObject* pObj, F pFunc, MT_CTSTR name);
 public:
     cDelegateBase::cNodeT<void(MtObject::*)(cpActionManager*)>* mpArray;  // offset: 0x8
     u32 mArrayLength;  // offset: 0x10
@@ -330,7 +330,7 @@ public:
     virtual ~cDelegateCore();
     void resize(u32 size);
     cDelegateBase::cNodeT<void(MtObject::*)(int)>* getNodeAt(u32 idx);
-    template <typename F> void add(MtObject* pObj, F pFunc, MT_CTSTR name);
+    template <typename F> inline void add(MtObject* pObj, F pFunc, MT_CTSTR name);
 public:
     cDelegateBase::cNodeT<void(MtObject::*)(int)>* mpArray;  // offset: 0x8
     u32 mArrayLength;  // offset: 0x10
@@ -360,9 +360,9 @@ public:
     void shrink();
     u32 length();
     cDelegateBase::cNodeT<void(MtObject::*)(uDDOModel*)>* getNodeAt(u32 idx);
-    template <typename F> void add(MtObject* pObj, F pFunc, MT_CTSTR name);
+    template <typename F> inline void add(MtObject* pObj, F pFunc, MT_CTSTR name);
     template <typename F> cDelegateBase::cNodeT<F>* find(MtObject* pObj, F pFunc);
-    template <typename F> void remove(MtObject* pObj, F pFunc);
+    template <typename F> inline void remove(MtObject* pObj, F pFunc);
 public:
     cDelegateBase::cNodeT<void(MtObject::*)(uDDOModel*)>* mpArray;  // offset: 0x8
     u32 mArrayLength;  // offset: 0x10
@@ -504,7 +504,24 @@ inline cDelegateCore<void, void (MtObject::*)()>::cDelegateCore() {
     mArrayLength = 0;
 }
 
+inline u32 cDelegateCore<void, void (MtObject::*)()>::length() {
+    // unproven
+    return mArrayLength;
+}
+
+inline cDelegateBase::cNodeT<void(MtObject::*)()>* cDelegateCore<void, void (MtObject::*)()>::getNodeAt(u32 idx) {
+    return (mpArray[idx].mpThis != nullptr && mpArray[idx].mpFunc != nullptr) ? &mpArray[idx] : nullptr;
+}
+
+inline MtObject* cDelegateCore<void, void (MtObject::*)()>::getObjectAt(u32 idx) {
+    return (mpArray[idx].mpThis != nullptr && mpArray[idx].mpFunc != nullptr) ? mpArray[idx].mpThis : nullptr;
+}
+
 inline cDelegateCore<void, void (MtObject::*)(cUnitDieInfo &)>::cDelegateCore() : mpArray(nullptr), mArrayLength(0) {
+}
+
+inline cDelegateBase::cNodeT<void(MtObject::*)(cUnitDieInfo&)>* cDelegateCore<void, void (MtObject::*)(cUnitDieInfo &)>::getNodeAt(u32 idx) {
+    return (mpArray[idx].mpThis != nullptr && mpArray[idx].mpFunc != nullptr) ? &mpArray[idx] : nullptr;
 }
 
 inline cDelegateCore<void, void (MtObject::*)(cWallHitInfo &)>::cDelegateCore() : mpArray(nullptr), mArrayLength(0) {
@@ -514,6 +531,13 @@ inline cDelegateCore<void, void (MtObject::*)(const MtVector3 &)>::cDelegateCore
 }
 
 inline cDelegateCore<void, void (MtObject::*)(cpActionManager *)>::cDelegateCore() : mpArray(nullptr), mArrayLength(0) {
+}
+
+inline cDelegateBase::cNodeT<void(MtObject::*)(cpActionManager*)>* cDelegateCore<void, void (MtObject::*)(cpActionManager *)>::getNodeAt(u32 idx) {
+    if (mpArray[idx].mpThis != nullptr && mpArray[idx].mpFunc != nullptr) {
+        return &mpArray[idx];
+    }
+    return nullptr;
 }
 
 inline cDelegateCore<void, void (MtObject::*)(cpInput *)>::cDelegateCore() {
@@ -530,6 +554,13 @@ inline cDelegateCore<void, void (MtObject::*)(int)>::cDelegateCore() : mpArray(n
 }
 
 inline cDelegateCore<void, void (MtObject::*)(sCollision::TriangleInfo &)>::cDelegateCore() : mpArray(nullptr), mArrayLength(0) {
+}
+
+inline cDelegateBase::cNodeT<void(MtObject::*)(sCollision::TriangleInfo&)>* cDelegateCore<void, void (MtObject::*)(sCollision::TriangleInfo &)>::getNodeAt(u32 idx) {
+    if (mpArray[idx].mpThis != nullptr && mpArray[idx].mpFunc != nullptr) {
+        return &mpArray[idx];
+    }
+    return nullptr;
 }
 
 inline cDelegateCore<void, void (MtObject::*)(uModel::Joint *, uModel *, uCnsEdit *)>::cDelegateCore() {
@@ -561,6 +592,26 @@ inline R cDelegate_0<R>::executeAt(u32 index) {
         ret = (pNode->mpThis->*pNode->mpFunc)();
     }
     return ret;
+}
+
+template <typename R>
+inline R cDelegate_0<R>::operator()() {
+    u32 Num = this->mArrayLength;
+    for (u32 i = 0; i < Num; i++) {
+        if (this->getNodeAt(i) != nullptr) {
+            (this->getNodeAt(i)->mpThis->*this->getNodeAt(i)->mpFunc)();
+        }
+    }
+}
+
+template <typename R, typename _P0>
+inline R cDelegate_1<R, _P0>::operator()(_P0 p0) {
+    u32 Num = this->mArrayLength;
+    for (u32 i = 0; i < Num; i++) {
+        if (this->getNodeAt(i) != nullptr) {
+            (this->getNodeAt(i)->mpThis->*this->getNodeAt(i)->mpFunc)(p0);
+        }
+    }
 }
 
 template <typename F>
@@ -622,6 +673,24 @@ inline void cDelegateCore<void, void(MtObject::*)()>::add(MtObject* pObj, F pFun
             mpArray[0].mpFunc = static_cast<void (MtObject::*)()>(pFunc);
             mpArray[0].mFuncName = name;
         }
+    }
+}
+
+template <typename F>
+inline void cDelegateCore<void, void(MtObject::*)()>::remove(MtObject* pObj, F pFunc) {
+    cDelegateBase::cNodeT<void(MtObject::*)()>* pRemoveNode = nullptr;
+    for (u32 i = 0; i < mArrayLength; i++) {
+        cDelegateBase::cNodeT<void(MtObject::*)()>* pNode = &mpArray[i];
+        if (pNode->mpThis == pObj && pNode->mpFunc == pFunc) {
+            pRemoveNode = pNode;
+            break;
+        }
+    }
+    if (pRemoveNode != nullptr) {
+        pRemoveNode->mpThis = nullptr;
+        pRemoveNode->mFuncName = nullptr;
+        pRemoveNode->mpFunc = nullptr;
+        shrink();
     }
 }
 
@@ -688,6 +757,35 @@ inline void cDelegateCore<void, void(MtObject::*)(cWallHitInfo&)>::add(MtObject*
 }
 
 template <typename F>
+inline void cDelegateCore<void, void(MtObject::*)(cpActionManager*)>::add(MtObject* pObj, F pFunc, MT_CTSTR name) {
+    const u32 BuffAdd = 1;
+    if (mpArray == nullptr) {
+        resize(mArrayLength + BuffAdd);
+        if (mpArray != nullptr) {
+            mpArray[0].mpThis = pObj;
+            mpArray[0].mpFunc = static_cast<void (MtObject::*)(cpActionManager*)>(pFunc);
+            mpArray[0].mFuncName = name;
+        }
+    } else {
+        for (u32 i = 0; i < mArrayLength; i++) {
+            if (mpArray[i].mpFunc == nullptr) {
+                mpArray[i].mpThis = pObj;
+                mpArray[i].mpFunc = static_cast<void (MtObject::*)(cpActionManager*)>(pFunc);
+                mpArray[i].mFuncName = name;
+                return;
+            }
+        }
+        u32 OldArrayLength = mArrayLength;
+        resize(OldArrayLength + BuffAdd);
+        if (mpArray != nullptr) {
+            mpArray[OldArrayLength].mpThis = pObj;
+            mpArray[OldArrayLength].mpFunc = static_cast<void (MtObject::*)(cpActionManager*)>(pFunc);
+            mpArray[OldArrayLength].mFuncName = name;
+        }
+    }
+}
+
+template <typename F>
 inline void cDelegateCore<void, void(MtObject::*)(cpInput*)>::add(MtObject* pObj, F pFunc, MT_CTSTR name) {
     const u32 BuffAdd = 1;
     u32 num = mArrayLength;
@@ -746,6 +844,84 @@ inline void cDelegateCore<void, void(MtObject::*)(cpSequenceCtrl*, unsigned int,
             mpArray[0].mpFunc = static_cast<void (MtObject::*)(cpSequenceCtrl*, unsigned int, unsigned int, unsigned short)>(pFunc);
             mpArray[0].mFuncName = name;
         }
+    }
+}
+
+template <typename F>
+inline void cDelegateCore<void, void(MtObject::*)(int)>::add(MtObject* pObj, F pFunc, MT_CTSTR name) {
+    const u32 BuffAdd = 1;
+    if (mpArray == nullptr) {
+        resize(mArrayLength + BuffAdd);
+        if (mpArray != nullptr) {
+            mpArray[0].mpThis = pObj;
+            mpArray[0].mpFunc = static_cast<void (MtObject::*)(int)>(pFunc);
+            mpArray[0].mFuncName = name;
+        }
+    } else {
+        for (u32 i = 0; i < mArrayLength; i++) {
+            if (mpArray[i].mpFunc == nullptr) {
+                mpArray[i].mpThis = pObj;
+                mpArray[i].mpFunc = static_cast<void (MtObject::*)(int)>(pFunc);
+                mpArray[i].mFuncName = name;
+                return;
+            }
+        }
+        u32 OldArrayLength = mArrayLength;
+        resize(OldArrayLength + BuffAdd);
+        if (mpArray != nullptr) {
+            mpArray[OldArrayLength].mpThis = pObj;
+            mpArray[OldArrayLength].mpFunc = static_cast<void (MtObject::*)(int)>(pFunc);
+            mpArray[OldArrayLength].mFuncName = name;
+        }
+    }
+}
+
+template <typename F>
+inline void cDelegateCore<void, void(MtObject::*)(uDDOModel*)>::add(MtObject* pObj, F pFunc, MT_CTSTR name) {
+    const u32 BuffAdd = 1;
+    u32 num = mArrayLength;
+    if (mpArray != nullptr) {
+        u32 index = 0;
+        for (u32 i = 0; i < num; i++) {
+            if (mpArray[i].mpFunc == nullptr) {
+                mpArray[i].mpThis = pObj;
+                mpArray[i].mpFunc = static_cast<void (MtObject::*)(uDDOModel*)>(pFunc);
+                mpArray[i].mFuncName = name;
+                return;
+            }
+            index = num;
+        }
+        resize(index + BuffAdd);
+        if (mpArray != nullptr) {
+            mpArray[index].mpThis = pObj;
+            mpArray[index].mpFunc = static_cast<void (MtObject::*)(uDDOModel*)>(pFunc);
+            mpArray[index].mFuncName = name;
+        }
+    } else {
+        resize(num + BuffAdd);
+        if (mpArray != nullptr) {
+            mpArray[0].mpThis = pObj;
+            mpArray[0].mpFunc = static_cast<void (MtObject::*)(uDDOModel*)>(pFunc);
+            mpArray[0].mFuncName = name;
+        }
+    }
+}
+
+template <typename F>
+inline void cDelegateCore<void, void(MtObject::*)(uDDOModel*)>::remove(MtObject* pObj, F pFunc) {
+    cDelegateBase::cNodeT<void(MtObject::*)(uDDOModel*)>* pRemoveNode = nullptr;
+    for (u32 i = 0; i < mArrayLength; i++) {
+        cDelegateBase::cNodeT<void(MtObject::*)(uDDOModel*)>* pNode = &mpArray[i];
+        if (pNode->mpThis == pObj && pNode->mpFunc == pFunc) {
+            pRemoveNode = pNode;
+            break;
+        }
+    }
+    if (pRemoveNode != nullptr) {
+        pRemoveNode->mpThis = nullptr;
+        pRemoveNode->mFuncName = nullptr;
+        pRemoveNode->mpFunc = nullptr;
+        shrink();
     }
 }
 

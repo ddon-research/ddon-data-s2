@@ -91,8 +91,12 @@ static const u32 SeekerMarkerSeqIds[3] = {
     0,
 };
 
-const MtDTI& uGUIAim::getDTI() const {
-    return uGUIAim::DTI;
+inline uGUIAim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIAim::MyDTI uGUIAim::DTI("uGUIAim", &::uGUIBase::DTI, 3456ul, 0u, 0u);
+
+MtObject* uGUIAim::MyDTI::newInstance() const {
+    return new (16u) uGUIAim;
 }
 
 void* uGUIAim::operator new(size_t sz, u32 align) {
@@ -114,9 +118,139 @@ bool uGUIAim::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIAim::setup() {
-    DDON_STUB("uGUIAim::setup")
-    /* stub */
+void uGUIAim::setup() {
+    uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(7), true);
+    setPlay(true);
+    getCastInstance(mData.mpINST_Null, 2);
+    getCastInstance(mData.mpINST_Null_all, 3);
+    getCastInstance(mData.mpINST_fix_gauge00, 4);
+    getCastObject(mData.mpOBJ_fix_gauge00_f_Null_distance, 4, 18);
+    getCastObject(mData.mpOBJ_fix_gauge00_distance, 4, 17);
+    getCastObject(mData.mpOBJ_fix_gauge00_distance_shadow, 4, 43);
+    getCastObject(mData.mpOBJ_fix_gauge00_Null_blur, 4, 24);
+    getCastObject(mData.mpOBJ_fix_gauge00_base, 4, 3);
+    getCastObject(mData.mpOBJ_fix_gauge00_f_leftdown, 4, 7);
+    getCastObject(mData.mpOBJ_fix_gauge00_f_lefttop, 4, 4);
+    getCastObject(mData.mpOBJ_fix_gauge00_f_rightdown, 4, 6);
+    getCastObject(mData.mpOBJ_fix_gauge00_f_righttop, 4, 5);
+    getCastInstance(mData.mpINST_seaker, 6);
+    getCastInstance(mData.mpINST_maker, 5);
+    cGUIUtility::setVisible(mData.mpINST_maker, false);
+    cGUIUtility::setExecute(mData.mpINST_maker, false);
+    getCastInstance(mData.mpINST_earcher_reticle, 7);
+    getCastInstance(mData.mpINST_fix_earcher_critical, 9);
+    setInstanceExecuteTree(mData.mpINST_fix_earcher_critical, true);
+    cGUIUtility::setVisible(mData.mpINST_fix_earcher_critical, false);
+    cGUIUtility::setExecute(mData.mpINST_fix_earcher_critical, false);
+    getCastInstance(mData.mpINST_earcher_maker, 8);
+    cGUIUtility::setVisible(mData.mpINST_earcher_maker, false);
+    cGUIUtility::setExecute(mData.mpINST_earcher_maker, false);
+    getCastInstance(mData.mpINST_earcher_fullgage, 11);
+    cGUIUtility::setVisible(mData.mpINST_earcher_fullgage, false);
+    cGUIUtility::setExecute(mData.mpINST_earcher_fullgage, false);
+    for (u32 i = 0; i < mTargetMarkers.size(); ++i) {
+        mTargetMarkers[i].setup(this, mData.mpINST_maker, nullptr, mData.mpINST_earcher_maker);
+    }
+    setPlayingFlow(getFlow(3), true);
+    cGUIUtility::setVisible(mData.mpINST_Null_all, false);
+    cGUIUtility::setExecute(mData.mpINST_Null_all, false);
+    setInstNull(mData.mpINST_Null, true);
+    setNextFunc(&uGUIAim::updateInit);
+}
+
+void uGUIAim::cTargetMarker::setup(uGUIBase* guiBase, cGUIInstAnimation* pINST_maker, cGUIInstAnimation* pINST_seaker_maker, cGUIInstAnimation* pINST_earcher_maker) {
+    if (guiBase != nullptr) {
+        if (pINST_maker != nullptr) {
+            cGUIInstance* t0 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_maker), pINST_maker->getParent());
+            if ((mpINST_maker = static_cast<cGUIInstAnimation*>(t0)) != nullptr) {
+                t0->setExecuteTree(true);
+                mpINST_maker->setVisible(false);
+                mpINST_maker->setExecute(false);
+            }
+            if (pINST_seaker_maker != nullptr) {
+                cGUIInstance* t1 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_seaker_maker), pINST_seaker_maker->getParent());
+                if ((mpINST_seaker_maker = static_cast<cGUIInstAnimation*>(t1)) != nullptr) {
+                    t1->setExecuteTree(true);
+                    mpINST_seaker_maker->setVisible(false);
+                    mpINST_seaker_maker->setExecute(false);
+                }
+                if (pINST_earcher_maker != nullptr) {
+                    cGUIInstance* t2 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_earcher_maker), pINST_earcher_maker->getParent());
+                    if ((mpINST_earcher_maker = static_cast<cGUIInstAnimation*>(t2)) != nullptr) {
+                        t2->setExecuteTree(true);
+                        mpINST_earcher_maker->setVisible(false);
+                        mpINST_earcher_maker->setExecute(false);
+                    }
+                    mpINST_current = nullptr;
+                    mState = STATE_NUM;
+                } else {
+                    mpINST_current = nullptr;
+                    mState = STATE_NUM;
+                }
+            } else {
+                if (pINST_earcher_maker != nullptr) {
+                    cGUIInstance* t2 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_earcher_maker), pINST_earcher_maker->getParent());
+                    if ((mpINST_earcher_maker = static_cast<cGUIInstAnimation*>(t2)) != nullptr) {
+                        t2->setExecuteTree(true);
+                        mpINST_earcher_maker->setVisible(false);
+                        mpINST_earcher_maker->setExecute(false);
+                    }
+                    mpINST_current = nullptr;
+                    mState = STATE_NUM;
+                } else {
+                    mpINST_current = nullptr;
+                    mState = STATE_NUM;
+                }
+            }
+        } else {
+            if (pINST_seaker_maker != nullptr) {
+                cGUIInstance* t1 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_seaker_maker), pINST_seaker_maker->getParent());
+                if ((mpINST_seaker_maker = static_cast<cGUIInstAnimation*>(t1)) != nullptr) {
+                    t1->setExecuteTree(true);
+                    mpINST_seaker_maker->setVisible(false);
+                    mpINST_seaker_maker->setExecute(false);
+                }
+                if (pINST_earcher_maker != nullptr) {
+                    cGUIInstance* t2 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_earcher_maker), pINST_earcher_maker->getParent());
+                    if ((mpINST_earcher_maker = static_cast<cGUIInstAnimation*>(t2)) != nullptr) {
+                        t2->setExecuteTree(true);
+                        mpINST_earcher_maker->setVisible(false);
+                        mpINST_earcher_maker->setExecute(false);
+                    }
+                    mpINST_current = nullptr;
+                    mState = STATE_NUM;
+                } else {
+                    mpINST_current = nullptr;
+                    mState = STATE_NUM;
+                }
+            } else {
+                if (pINST_earcher_maker != nullptr) {
+                    cGUIInstance* t2 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_earcher_maker), pINST_earcher_maker->getParent());
+                    if ((mpINST_earcher_maker = static_cast<cGUIInstAnimation*>(t2)) != nullptr) {
+                        t2->setExecuteTree(true);
+                        mpINST_earcher_maker->setVisible(false);
+                        mpINST_earcher_maker->setExecute(false);
+                    }
+                    mpINST_current = nullptr;
+                    mState = STATE_NUM;
+                } else {
+                    mpINST_current = nullptr;
+                    mState = STATE_NUM;
+                }
+            }
+        }
+    } else {
+        mpINST_current = nullptr;
+        mState = STATE_NUM;
+    }
+}
+
+void uGUIAim::updateInit() {
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAim::updateWait);
 }
 
 void uGUIAim::kill() {
@@ -127,56 +261,11 @@ void uGUIAim::move() {
     this->uGUIBase::move();
 }
 
-void uGUIAim::onMagicBowShot() {
-    mIsMagicBowShot = true;
-}
-
-u32 uGUIAim::setTargetMarker(nGUIAim::TARGET_MARKER_TYPE targetMarkerType, nDDOModel::LOCKON_TARGET_TYPE lockOnTargetType, const MtVector3& targetPos) {
-    for (unsigned int i0_0 = 0; i0_0 <= 15u; i0_0 = i0_0 + 1u) {
-        if (mTargetMarkers.elems[i0_0].mpINST_current != nullptr) {
-            if (mTargetMarkers.elems[i0_0].mState == uGUIAim::cTargetMarker::STATE_NUM) {
-                return !mTargetMarkers.elems[i0_0].start(targetMarkerType, lockOnTargetType, targetPos, mTargetMarkerScales) ? 0xFFFFFFFFu : i0_0;
-            }
-        } else {
-            return !mTargetMarkers.elems[i0_0].start(targetMarkerType, lockOnTargetType, targetPos, mTargetMarkerScales) ? 0xFFFFFFFFu : i0_0;
-        }
+bool uGUIAim::fixCameraRelatedScreenPos() {
+    for (u32 i = 0; i < TARGET_MARKER_NUM; i++) {
+        mTargetMarkers[i].applyTargetPos();
     }
-    return 0xFFFFFFFF;
-}
-
-__attribute__((weak)) void uGUIAim::endTargetMarker(u32 targetMarkerId) {
-    DDON_STUB("uGUIAim::endTargetMarker")
-    /* stub */
-}
-
-void uGUIAim::setTargetMarkerPos(u32 targetMarkerId, const MtVector3& pos) {
-    if (targetMarkerId <= 15u) {
-        if (mTargetMarkers.elems[targetMarkerId].mpINST_current != nullptr) {
-            mTargetMarkers.elems[targetMarkerId].mTargetPos.x = pos.x;
-            mTargetMarkers.elems[targetMarkerId].mTargetPos.y = pos.y;
-            mTargetMarkers.elems[targetMarkerId].mTargetPos.z = pos.z;
-            mTargetMarkers.elems[targetMarkerId].mTargetPos.pad_ = 0.0f;
-        }
-    }
-}
-
-bool uGUIAim::isValidTargetMarkerId(u32 targetMarkerId) const {
-    if (targetMarkerId <= 15u) {
-        if (mTargetMarkers.elems[targetMarkerId].mpINST_current != nullptr) {
-            return mTargetMarkers.elems[targetMarkerId].mState != uGUIAim::cTargetMarker::STATE_NUM;
-        }
-    }
-    return false;
-}
-
-__attribute__((weak)) void uGUIAim::clearAllAimTargetMarkers() {
-    DDON_STUB("uGUIAim::clearAllAimTargetMarkers")
-    /* stub */
-}
-
-__attribute__((weak)) bool uGUIAim::fixCameraRelatedScreenPos() {
-    DDON_STUB("uGUIAim::fixCameraRelatedScreenPos")
-    return {};
+    return true;
 }
 
 void uGUIAim::adjustScale() {
@@ -268,23 +357,124 @@ void uGUIAim::adjustScale() {
     }
 }
 
-void uGUIAim::updateInit() {
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIAim::updateWait);
-}
-
-__attribute__((weak)) void uGUIAim::updateWait() {
-    DDON_STUB("uGUIAim::updateWait")
+__attribute__((weak)) void uGUIAim::drawInfo(uPlayer* player) {
+    DDON_STUB("uGUIAim::drawInfo")
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAim::updateIn() {
-    DDON_STUB("uGUIAim::updateIn")
-    /* stub */
+void uGUIAim::cTargetMarker::update(uPlayer* player) {
+    cGUIInstAnimation* const current = mpINST_current;
+    if (current != nullptr) {
+        f32 current_frame = current->getCurrentFrame();
+        switch (mState) {
+        case STATE_FADE_IN:
+            if (current->isAnimationEnd()) {
+                mState = STATE_LOOP;
+                current_frame = 0.0f;
+            }
+            break;
+        case STATE_FADE_OUT:
+            if (current->isAnimationEnd()) {
+                current->setVisible(false);
+                current->setExecute(false);
+                mpINST_current = nullptr;
+                mState = STATE_INVALID;
+            }
+            break;
+        default:
+            break;
+        }
+        if (mState != STATE_INVALID) {
+            const u32 seq_id = GetSequenceId(mState, mTargetMarkerType, player);
+            if (seq_id != 0 && current->getSequenceId() != seq_id) {
+                current->setSequenceId(seq_id);
+                current->setCurrentFrame(current_frame, false);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIAim::updateLoop() {
-    DDON_STUB("uGUIAim::updateLoop")
-    /* stub */
+void uGUIAim::updateWait() {
+    uPlayer* const player = sPlayerManager::getInstance()->getMyPlayer();
+    const MODE mode = CheckMode(player);
+    if (mode != MODE_NONE) {
+        mMode = mode;
+        u32 flow = 2;
+        switch (mode) {
+        default:
+        case MODE_LOCK_ON_MARKER:
+            flow = 9;
+            break;
+        case MODE_JOB02:
+        case MODE_JOB06_CS13_MANUAL:
+        case MODE_JOB10:
+            flow = 13;
+            break;
+        case MODE_JOB03:
+            flow = 5;
+            break;
+        case MODE_JOB08:
+            flow = 15;
+            break;
+        }
+        cGUIUtility::setVisible(mData.mpINST_Null_all, true);
+        cGUIUtility::setExecute(mData.mpINST_Null_all, true);
+        setPlayingFlow(getFlow(flow), true);
+        setNextFunc(&uGUIAim::updateIn);
+    }
+}
+
+void uGUIAim::updateIn() {
+    uPlayer* const player = sPlayerManager::getInstance()->getMyPlayer();
+    drawInfo(player);
+    if (isEndFlowAnimation(false)) {
+        u32 flow = 2;
+        switch (mMode) {
+        case MODE_JOB02:
+        case MODE_JOB06_CS13_MANUAL:
+        case MODE_JOB10:
+            flow = 12;
+            break;
+        case MODE_JOB03:
+            flow = 3;
+            break;
+        case MODE_JOB08:
+            flow = 16;
+            break;
+        default:
+            flow = 4;
+            break;
+        }
+        setPlayingFlow(getFlow(flow), true);
+        setNextFunc(&uGUIAim::updateLoop);
+    }
+}
+
+void uGUIAim::updateLoop() {
+    uPlayer* const player = sPlayerManager::getInstance()->getMyPlayer();
+    drawInfo(player);
+    const MODE mode = CheckMode(player);
+    if (mode != mMode) {
+        u32 flow = 2;
+        switch (mMode) {
+        case MODE_JOB02:
+        case MODE_JOB06_CS13_MANUAL:
+        case MODE_JOB10:
+            flow = 14;
+            break;
+        case MODE_JOB03:
+            flow = 8;
+            break;
+        case MODE_JOB08:
+            flow = 17;
+            break;
+        default:
+            flow = 11;
+            break;
+        }
+        setPlayingFlow(getFlow(flow), true);
+        setNextFunc(&uGUIAim::updateEnd);
+    }
 }
 
 void uGUIAim::updateEnd() {
@@ -303,114 +493,109 @@ void uGUIAim::updateEnd() {
     mData.mpINST_Null_all->setExecute(false);
 }
 
-__attribute__((weak)) void uGUIAim::drawInfo(uPlayer* player) {
-    DDON_STUB("uGUIAim::drawInfo")
-    /* stub */
+void uGUIAim::onMagicBowShot() {
+    mIsMagicBowShot = true;
 }
 
-inline uGUIAim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIAim::MyDTI uGUIAim::DTI("uGUIAim", &::uGUIBase::DTI, 3456ul, 0u, 0u);
-
-MtObject* uGUIAim::MyDTI::newInstance() const {
-    return new (16u) uGUIAim;
-}
-
-void uGUIAim::cTargetMarker::setup(uGUIBase* guiBase, cGUIInstAnimation* pINST_maker, cGUIInstAnimation* pINST_seaker_maker, cGUIInstAnimation* pINST_earcher_maker) {
-    if (guiBase != nullptr) {
-        if (pINST_maker != nullptr) {
-            cGUIInstance* t0 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_maker), pINST_maker->getParent());
-            if ((mpINST_maker = static_cast<cGUIInstAnimation*>(t0)) != nullptr) {
-                t0->setExecuteTree(true);
-                mpINST_maker->setVisible(false);
-                mpINST_maker->setExecute(false);
-            }
-            if (pINST_seaker_maker != nullptr) {
-                cGUIInstance* t1 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_seaker_maker), pINST_seaker_maker->getParent());
-                if ((mpINST_seaker_maker = static_cast<cGUIInstAnimation*>(t1)) != nullptr) {
-                    t1->setExecuteTree(true);
-                    mpINST_seaker_maker->setVisible(false);
-                    mpINST_seaker_maker->setExecute(false);
-                }
-                if (pINST_earcher_maker != nullptr) {
-                    cGUIInstance* t2 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_earcher_maker), pINST_earcher_maker->getParent());
-                    if ((mpINST_earcher_maker = static_cast<cGUIInstAnimation*>(t2)) != nullptr) {
-                        t2->setExecuteTree(true);
-                        mpINST_earcher_maker->setVisible(false);
-                        mpINST_earcher_maker->setExecute(false);
-                    }
-                    mpINST_current = nullptr;
-                    mState = STATE_NUM;
-                } else {
-                    mpINST_current = nullptr;
-                    mState = STATE_NUM;
-                }
-            } else {
-                if (pINST_earcher_maker != nullptr) {
-                    cGUIInstance* t2 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_earcher_maker), pINST_earcher_maker->getParent());
-                    if ((mpINST_earcher_maker = static_cast<cGUIInstAnimation*>(t2)) != nullptr) {
-                        t2->setExecuteTree(true);
-                        mpINST_earcher_maker->setVisible(false);
-                        mpINST_earcher_maker->setExecute(false);
-                    }
-                    mpINST_current = nullptr;
-                    mState = STATE_NUM;
-                } else {
-                    mpINST_current = nullptr;
-                    mState = STATE_NUM;
-                }
+u32 uGUIAim::setTargetMarker(nGUIAim::TARGET_MARKER_TYPE targetMarkerType, nDDOModel::LOCKON_TARGET_TYPE lockOnTargetType, const MtVector3& targetPos) {
+    for (unsigned int i0_0 = 0; i0_0 <= 15u; i0_0 = i0_0 + 1u) {
+        if (mTargetMarkers.elems[i0_0].mpINST_current != nullptr) {
+            if (mTargetMarkers.elems[i0_0].mState == uGUIAim::cTargetMarker::STATE_NUM) {
+                return !mTargetMarkers.elems[i0_0].start(targetMarkerType, lockOnTargetType, targetPos, mTargetMarkerScales) ? 0xFFFFFFFFu : i0_0;
             }
         } else {
-            if (pINST_seaker_maker != nullptr) {
-                cGUIInstance* t1 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_seaker_maker), pINST_seaker_maker->getParent());
-                if ((mpINST_seaker_maker = static_cast<cGUIInstAnimation*>(t1)) != nullptr) {
-                    t1->setExecuteTree(true);
-                    mpINST_seaker_maker->setVisible(false);
-                    mpINST_seaker_maker->setExecute(false);
-                }
-                if (pINST_earcher_maker != nullptr) {
-                    cGUIInstance* t2 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_earcher_maker), pINST_earcher_maker->getParent());
-                    if ((mpINST_earcher_maker = static_cast<cGUIInstAnimation*>(t2)) != nullptr) {
-                        t2->setExecuteTree(true);
-                        mpINST_earcher_maker->setVisible(false);
-                        mpINST_earcher_maker->setExecute(false);
-                    }
-                    mpINST_current = nullptr;
-                    mState = STATE_NUM;
-                } else {
-                    mpINST_current = nullptr;
-                    mState = STATE_NUM;
-                }
-            } else {
-                if (pINST_earcher_maker != nullptr) {
-                    cGUIInstance* t2 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_earcher_maker), pINST_earcher_maker->getParent());
-                    if ((mpINST_earcher_maker = static_cast<cGUIInstAnimation*>(t2)) != nullptr) {
-                        t2->setExecuteTree(true);
-                        mpINST_earcher_maker->setVisible(false);
-                        mpINST_earcher_maker->setExecute(false);
-                    }
-                    mpINST_current = nullptr;
-                    mState = STATE_NUM;
-                } else {
-                    mpINST_current = nullptr;
-                    mState = STATE_NUM;
-                }
-            }
+            return !mTargetMarkers.elems[i0_0].start(targetMarkerType, lockOnTargetType, targetPos, mTargetMarkerScales) ? 0xFFFFFFFFu : i0_0;
         }
-    } else {
-        mpINST_current = nullptr;
-        mState = STATE_NUM;
+    }
+    return 0xFFFFFFFF;
+}
+
+bool uGUIAim::cTargetMarker::start(nGUIAim::TARGET_MARKER_TYPE targetMarkerType, nDDOModel::LOCKON_TARGET_TYPE lockOnTargetType, const MtVector3& targetPos, const uGUIAim::TargetMarkerScales& targetMarkerScales) {
+    bool is_start = false;
+    cGUIInstAnimation* current = nullptr;
+    const f32* color = nullptr;
+    switch (targetMarkerType) {
+    case nGUIAim::TARGET_MARKER_TYPE_WIRE:
+        current = mpINST_seaker_maker;
+        color = DEFAULT_COLOR;
+        break;
+    case nGUIAim::TARGET_MARKER_TYPE_MAGIC_BOW:
+        current = mpINST_earcher_maker;
+        color = DEFAULT_COLOR;
+        if (lockOnTargetType >= 0 && lockOnTargetType < sizeof(MAGIC_BOW_MARKER_COLORS) / sizeof(MAGIC_BOW_MARKER_COLORS[0])) {
+            color = MAGIC_BOW_MARKER_COLORS[lockOnTargetType];
+        }
+        break;
+    default:
+        current = mpINST_maker;
+        color = DEFAULT_COLOR;
+        if (lockOnTargetType >= 0 && lockOnTargetType < sizeof(MAGIC_MARKER_COLORS) / sizeof(MAGIC_MARKER_COLORS[0])) {
+            color = MAGIC_MARKER_COLORS[lockOnTargetType];
+        }
+        break;
+    }
+    if (current != nullptr) {
+        const u32 seq_id = GetSequenceId(STATE_FADE_IN, targetMarkerType, sPlayerManager::getInstance()->getMyPlayer());
+        if (seq_id != 0) {
+            if (color != nullptr) {
+                current->setColorScale(MtVector4(color));
+            }
+            if (static_cast<u32>(targetMarkerType) < nGUIAim::TARGET_MARKER_TYPE_NUM) {
+                const f32 scale = targetMarkerScales[targetMarkerType];
+                current->setScaleX(scale);
+                current->setScaleY(scale);
+            }
+            current->setExecute(true);
+            current->setVisible(true);
+            current->setSequenceId(seq_id);
+            current->setCurrentFrame(0.0f, false);
+            mpINST_current = current;
+            mState = STATE_FADE_IN;
+            mTargetMarkerType = targetMarkerType;
+            mLockOnTargetType = lockOnTargetType;
+            mTargetPos = targetPos;
+            is_start = true;
+        }
+    }
+    return is_start;
+}
+
+void uGUIAim::endTargetMarker(u32 targetMarkerId) {
+    if (targetMarkerId < TARGET_MARKER_NUM) {
+        uGUIAim::cTargetMarker& target_marker = mTargetMarkers[targetMarkerId];
+        if (target_marker.isUsed()) {
+            target_marker.end();
+        }
     }
 }
 
-__attribute__((weak)) bool uGUIAim::cTargetMarker::start(nGUIAim::TARGET_MARKER_TYPE targetMarkerType, nDDOModel::LOCKON_TARGET_TYPE lockOnTargetType, const MtVector3& targetPos, const uGUIAim::TargetMarkerScales& targetMarkerScales) {
-    DDON_STUB("uGUIAim::cTargetMarker::start")
-    return {};
+void uGUIAim::clearAllAimTargetMarkers() {
+    for (u32 id = 0; id < TARGET_MARKER_NUM; id++) {
+        uGUIAim::cTargetMarker& target_marker = mTargetMarkers[id];
+        if (target_marker.isUsed()) {
+            target_marker.end();
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIAim::cTargetMarker::update(uPlayer* player) {
-    DDON_STUB("uGUIAim::cTargetMarker::update")
-    /* stub */
+void uGUIAim::setTargetMarkerPos(u32 targetMarkerId, const MtVector3& pos) {
+    if (targetMarkerId <= 15u) {
+        if (mTargetMarkers.elems[targetMarkerId].mpINST_current != nullptr) {
+            mTargetMarkers.elems[targetMarkerId].mTargetPos.x = pos.x;
+            mTargetMarkers.elems[targetMarkerId].mTargetPos.y = pos.y;
+            mTargetMarkers.elems[targetMarkerId].mTargetPos.z = pos.z;
+            mTargetMarkers.elems[targetMarkerId].mTargetPos.pad_ = 0.0f;
+        }
+    }
+}
+
+bool uGUIAim::isValidTargetMarkerId(u32 targetMarkerId) const {
+    if (targetMarkerId <= 15u) {
+        if (mTargetMarkers.elems[targetMarkerId].mpINST_current != nullptr) {
+            return mTargetMarkers.elems[targetMarkerId].mState != uGUIAim::cTargetMarker::STATE_NUM;
+        }
+    }
+    return false;
 }
 
 void GUIAIM_TARGET_MARKER_SAFE_END(u32& targetMarkerId) {
@@ -419,5 +604,9 @@ void GUIAIM_TARGET_MARKER_SAFE_END(u32& targetMarkerId) {
     }
     static_cast<sGUIExt*>(sGUI::getInstance())->endAimTargetMarker(targetMarkerId);
     targetMarkerId = 0xFFFFFFFF;
+}
+
+const MtDTI& uGUIAim::getDTI() const {
+    return uGUIAim::DTI;
 }
 

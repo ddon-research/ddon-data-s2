@@ -33,12 +33,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIPopFilter::getDTI() const {
-    return uGUIPopFilter::DTI;
+MtObject* uGUIPopFilter::MyDTI::newInstance() const {
+    return new (16u) uGUIPopFilter("");
 }
 
 void* uGUIPopFilter::operator new(size_t sz, u32 align) {
     return uGUIPopFilter::getAllocator()->memAlloc(sz, align, uGUIPopFilter::DTI.getID());
+}
+
+MtObject* uGUIPopFilter::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUIPopFilter::cListItem;
+}
+
+MtObject* uGUIPopFilter::cData::MyDTI::newInstance() const {
+    return new (16u) cData;
 }
 
 uGUIPopFilter::uGUIPopFilter(MT_CTSTR title) : uGUIsMenuBase(0u, false) {
@@ -176,6 +184,157 @@ __attribute__((weak)) void uGUIPopFilter::setup() {
     /* stub */
 }
 
+void uGUIPopFilter::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    pInfoBase = mList.mListCtrl.getInfo(index);
+    pItemBase = mList.mListCtrl.getItem(index);
+    if (pItemBase == nullptr || pInfoBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    cData* pInfo = static_cast<cData*>(pInfoBase);
+    setupListItem(pItem, pInfo, index, false);
+}
+
+void uGUIPopFilter::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    if (pItemBase == nullptr) {
+        return;
+    }
+    if (pItemBase->mpInstBase != nullptr) {
+        pItemBase->mpInstBase->setVisible(false);
+    }
+    setVisibleRef(static_cast<cListItem*>(pItemBase), false);
+}
+
+u32 uGUIPopFilter::evCtrlDecide(cControl::Message* msg) {
+    u32 input_event = INPUTEVENT_DECIDE;
+    if (mpButtonCtrl != nullptr) {
+        if (mBtnCtrl != true) {
+            if (getRefType(-1) == REF_NUMBOX) {
+                input_event = INPUTEVENT_NONE;
+            }
+        }
+        setInputEvent(input_event);
+    }
+    return 0;
+}
+
+u32 uGUIPopFilter::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIPopFilter::evCtrlUp(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+u32 uGUIPopFilter::evCtrlDown(cControl::Message* msg) {
+    setInputEvent(69u);
+    return 0;
+}
+
+u32 uGUIPopFilter::evCtrlStart(cControl::Message* msg) {
+    if (getRefType(-1) == REF_NUMBOX) {
+        setInputEvent(INPUTEVENT_NUMBOX_START);
+    }
+    return 1;
+}
+
+u32 uGUIPopFilter::evCtrlNumBoxMoveL(cControl::Message* msg) {
+    if (mBtnCtrl != true) {
+        switch (getRefType(-1)) {
+        case REF_NUMBOX:
+        case REF_ICON:
+            setInputEvent(INPUTEVENT_NUMBOX_MOVE_L);
+            break;
+        }
+    } else {
+        evCtrlAdjustCursor(msg);
+    }
+    return 1;
+}
+
+u32 uGUIPopFilter::evCtrlNumBoxMoveR(cControl::Message* msg) {
+    if (mBtnCtrl != true) {
+        switch (getRefType(-1)) {
+        case REF_NUMBOX:
+        case REF_ICON:
+            setInputEvent(INPUTEVENT_NUMBOX_MOVE_R);
+            break;
+        }
+    } else {
+        evCtrlAdjustCursor(msg);
+    }
+    return 1;
+}
+
+u32 uGUIPopFilter::evCtrlBtnClick(cControl::Message* msg) {
+    setWindowActive(true);
+    s32 pos = -1;
+    switch (msg->mouse_hit_id) {
+    case CLICK_CANCEL:
+        return evCtrlCancel(msg);
+    case CLICK_DECIDE:
+        mBtnCtrl = true;
+        mpHCtrl->setCurrentPos(0, false);
+        break;
+    case CLICK_RESET:
+        pos = getRefIndex(REF_RESET);
+        if (pos < 0) {
+            return 0;
+        }
+        break;
+    case CLICK_ICON_00:
+    case CLICK_ICON_01:
+    case CLICK_ICON_02:
+    case CLICK_ICON_03:
+    case CLICK_ICON_04:
+    case CLICK_ICON_05:
+    case CLICK_ICON_06:
+    case CLICK_ICON_07:
+    case CLICK_ICON_08:
+    case CLICK_ICON_09:
+        mSelectJob = msg->mouse_hit_id - CLICK_ICON_00;
+        pos = getRefIndex(REF_ICON);
+        if (pos < 0) {
+            return 0;
+        }
+        mBtnCtrl = false;
+        break;
+    default:
+        if (msg->mouse_hit_id >= CLICK_REF) {
+            pos = msg->mouse_hit_id - CLICK_REF;
+            mBtnCtrl = false;
+        }
+        break;
+    }
+    if (pos >= 0) {
+        uGUIBase::cVerticalList* pCtrl = mList.mListCtrl.getCtrl();
+        if (pCtrl != nullptr) {
+            pCtrl->setCurrentPos(pos, false);
+        }
+    }
+    if (getRefType(-1) == REF_NUMBOX) {
+        if (msg->click_vol == 0) {
+            return evCtrlNumBoxMoveL(msg);
+        } else if (msg->click_vol == 1) {
+            return evCtrlNumBoxMoveR(msg);
+        } else if (msg->click_vol == 2) {
+            return evCtrlStart(msg);
+        }
+    }
+    evCtrlDecide(msg);
+    return 0;
+}
+
+void uGUIPopFilter::setWindowTitle(MT_CTSTR title) {
+    if ((*title) == 0) {
+        return;
+    }
+    setObjectMessage(getObjectFromId(getInstance(5u, false), 2u), title, 0u, false);
+    mWindowTitle = title;
+}
+
 void uGUIPopFilter::kill() {
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
@@ -189,368 +348,6 @@ void uGUIPopFilter::kill() {
     mData.mpArray = nullptr;
     mData.mLength = 0;
     mData.mBufsiz = 0;
-}
-
-__attribute__((weak)) void uGUIPopFilter::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
-    DDON_STUB("uGUIPopFilter::setupListItem")
-    /* stub */
-}
-
-void uGUIPopFilter::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    if (pItemBase == nullptr) {
-        return;
-    }
-    if (pItemBase->mpInstBase != nullptr) {
-        pItemBase->mpInstBase->setVisible(false);
-    }
-    setVisibleRef(static_cast<cListItem*>(pItemBase), false);
-}
-
-void uGUIPopFilter::setVisibleRef(uGUIPopFilter::cListItem* pItem, bool visible) {
-    if (pItem != nullptr) {
-        switch (pItem->mType) {
-        case REF_CHECKBOX:
-            if (pItem->mRefIndex < mCheckBox.length()) {
-                mCheckBox[pItem->mRefIndex]->setVisible(visible);
-            }
-            break;
-        case REF_NUMBOX:
-            if (pItem->mRefIndex < mNumBox.length()) {
-                mNumBox[pItem->mRefIndex]->setVisible(visible);
-            }
-            break;
-        case REF_ICON:
-            for (u32 i = 0; i < 10; ++i) {
-                pItem->mRefIconJob[i].setVisible(visible);
-            }
-            break;
-        case REF_PULLDOWN:
-            if (pItem->mRefIndex < mPullDown.length()) {
-                mPullDown[pItem->mRefIndex]->setVisible(visible);
-            }
-            break;
-        case REF_RESET:
-            mResetBtn.setVisible(visible);
-            break;
-        }
-    }
-}
-
-void uGUIPopFilter::setWindowTitle(MT_CTSTR title) {
-    if ((*title) == 0) {
-        return;
-    }
-    setObjectMessage(getObjectFromId(getInstance(5u, false), 2u), title, 0u, false);
-    mWindowTitle = title;
-}
-
-void uGUIPopFilter::setWindowTitle(s32 id) {
-    mWindowTitleId = id;
-    mRefresh = true;
-}
-
-void uGUIPopFilter::setBtnTitle(MT_CTSTR btitle1, MT_CTSTR btitle2) {
-    if ((*btitle1) != 0) {
-        mBtnTitle1 = btitle1;
-        mBtn[0].setMessage(btitle1);
-    }
-    if ((*btitle2) == 0) {
-        return;
-    }
-    mBtnTitle2 = btitle2;
-    mBtn[1].setMessage(btitle2);
-}
-
-void uGUIPopFilter::editRefName(u32 idx, MtString str) {
-    if (mData.mLength >= idx) {
-        static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mRefNameStr.format("%s", str.ptr());
-        static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mRefName = static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mRefNameStr.ptr();
-    }
-}
-
-bool uGUIPopFilter::addReference(uGUIPopFilter::REF_TYPE type, s32 def, MT_CTSTR str, uGUIPopFilter::TITLE_PRE style, s32 max, s32 min, MT_CTSTR name, uGUIPopFilter::ATTR_BIT bit) {
-    if (type >= REF_MAX) {
-        return false;
-    }
-    if (mData.length() >= 20) {
-        return false;
-    }
-    cData* data = new (16u) cData;
-    if (data != nullptr) {
-        data->mAttr = bit;
-        data->mDefault = def;
-        data->mMax = max;
-        data->mMin = min;
-        data->mType = type;
-        data->mTitle = style;
-        data->mEnable = true;
-        data->mVisible = true;
-        data->mSetup = false;
-        data->mJob = def;
-        data->mRefId = -1;
-        data->mTitleId = -1;
-        data->mTitleName = str;
-        data->mRefName = name;
-        mData.add(data);
-        mRefresh = true;
-        return true;
-    }
-    return false;
-}
-
-bool uGUIPopFilter::addReference(uGUIPopFilter::REF_TYPE type, s32 def, s32 titleid, uGUIPopFilter::TITLE_PRE style, s32 nameid, s32 max, s32 min, uGUIPopFilter::ATTR_BIT bit) {
-    if (type >= REF_MAX) {
-        return false;
-    }
-    if (mData.length() >= 20) {
-        return false;
-    }
-    cData* data = new (16u) cData;
-    if (data != nullptr) {
-        data->mAttr = bit;
-        data->mDefault = def;
-        data->mMax = max;
-        data->mMin = min;
-        data->mType = type;
-        data->mTitle = style;
-        data->mEnable = true;
-        data->mVisible = true;
-        data->mSetup = false;
-        data->mJob = def;
-        data->mRefId = nameid;
-        data->mTitleId = titleid;
-        data->mTitleName = "";
-        data->mRefName = "";
-        mData.add(data);
-        mRefresh = true;
-        return true;
-    }
-    return false;
-}
-
-bool uGUIPopFilter::addJobIcon(s32 def, s32 strid, bool all, s32 checkboxnameid, uGUIPopFilter::TITLE_PRE style) {
-    if (all) {
-        u32 allbit = allJobCheck(def);
-        if (!addReference(REF_CHECKBOX, allbit, strid, style, checkboxnameid, 0, 0, ATTR_ALL)) {
-            return false;
-        }
-        u32 ckindex = mData.length() - 1;
-        if (!addReference(REF_ICON, def, "", style, 0, 0, "", ATTR_ALL)) {
-            return false;
-        }
-        u32 icindex = mData.length() - 1;
-        mData[ckindex]->mExtindex = icindex;
-        mData[icindex]->mExtindex = ckindex;
-        return true;
-    }
-    return addReference(REF_ICON, def, strid, style, 0, 0, 0, ATTR_NONE);
-}
-
-bool uGUIPopFilter::addReferenceMaxMin(s32 defmax, s32 defmin, s32 max, s32 min, s32 titleid, s32 strmaxid, s32 strminid, uGUIPopFilter::TITLE_PRE style) {
-    if (addReference(REF_NUMBOX, defmin, titleid, style, strminid, max, min, ATTR_MIN)) {
-        u32 t0 = mData.mLength;
-        if (addReference(REF_NUMBOX, defmax, -1, style, strmaxid, max, min, ATTR_MAX)) {
-            u32 t1 = mData.mLength;
-            static_cast<cData*>(mData.getBuffer()[static_cast<int>(t1 - 1u)])->mExtindex = t0 - 1u;
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[static_cast<int>(t0 - 1u)]) + 56) = t1 - 1u;
-            return true;
-        } else {
-            static_cast<cData*>(mData.getBuffer()[static_cast<int>(t0 - 1u)])->mVisible = false;
-            return false;
-        }
-    } else {
-        return false;
-    }
-}
-
-bool uGUIPopFilter::addCheckBox(s32 nameid, s32 def, s32 titleid, uGUIPopFilter::TITLE_PRE style) {
-    return addReference(REF_CHECKBOX, def, titleid, style, nameid, 0, 0, ATTR_NONE);
-}
-
-bool uGUIPopFilter::addCheckBox(MT_CTSTR name, s32 def, MT_CTSTR title, uGUIPopFilter::TITLE_PRE style) {
-    return addReference(REF_CHECKBOX, def, title, style, 0, 0, name, ATTR_NONE);
-}
-
-void uGUIPopFilter::setCheckBoxTitle(u32 idx, s32 titleid, s32 val) {
-    // Approximate from the ELF
-    if (mData.mLength >= idx) {
-        if (static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mType == REF_CHECKBOX) {
-            static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mTitleId = titleid;
-            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[static_cast<int>(idx)]) + 108) = static_cast<unsigned int>(val);
-            mRefresh = true;
-        }
-    }
-}
-
-bool uGUIPopFilter::addNumBox(s32 def, s32 max, s32 min, MT_CTSTR name, MT_CTSTR title, uGUIPopFilter::TITLE_PRE style) {
-    return addReference(REF_NUMBOX, def, title, style, max, min, name, ATTR_NONE);
-}
-
-bool uGUIPopFilter::addPullDown(s32 def, MT_CTSTR title, s32 listsize, uGUIPopFilter::TITLE_PRE style) {
-    if (addReference(REF_PULLDOWN, def, title, style, 0, 0, "", ATTR_NONE)) {
-        static_cast<cData*>(mData.getBuffer()[static_cast<int>(mData.mLength - 1u)])->mPullDownSize = listsize;
-        return true;
-    } else {
-        return false;
-    }
-}
-
-void uGUIPopFilter::addPullDownList(u32 idx, MT_CTSTR listname) {
-    if (idx < mData.length()) {
-        cData* data = mData[idx];
-        if (data->mType == REF_PULLDOWN && data->mPullDownNum < cData::listnum) {
-            data->mPullDownlist[data->mPullDownNum] = listname;
-            data->mPullDownNum++;
-            if (data->mSetup) {
-                if (data->mRefIndex < mPullDown.length()) {
-                    mPullDown[data->mRefIndex]->addMessage(listname, false);
-                    if (data->mPullDownSize <= 0) {
-                        mPullDown[data->mRefIndex]->setVisibleSize(data->mPullDownNum);
-                    }
-                }
-            } else {
-                mRefresh = true;
-            }
-        }
-    }
-}
-
-void uGUIPopFilter::addPullDownList(u32 idx, s32 id) {
-    if (idx < mData.length()) {
-        cData* data = mData[idx];
-        if (data->mType == REF_PULLDOWN && data->mPullDownNum < cData::listnum) {
-            data->mPullDownlistId[data->mPullDownNum] = id;
-            data->mPullDownNum++;
-            if (data->mSetup) {
-                if (data->mRefIndex < mPullDown.length()) {
-                    data->mPullDownlist[data->mPullDownNum - 1] = getGMDMsg(id, 0);
-                    mPullDown[data->mRefIndex]->addMessage(getGMDMsg(id, 0), false);
-                    if (data->mPullDownSize <= 0) {
-                        mPullDown[data->mRefIndex]->setVisibleSize(data->mPullDownNum);
-                    }
-                }
-            } else {
-                mRefresh = true;
-            }
-        }
-    }
-}
-
-void uGUIPopFilter::setReferenceEnable(u32 idx, bool enable) {
-    if (idx < mData.mLength) {
-        static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mEnable = enable;
-        mRefresh = true;
-    }
-}
-
-void uGUIPopFilter::setGrayOut(u32 idx, bool flag) {
-    if (idx < mData.mLength) {
-        static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mGrayOut = flag;
-        mRefresh = true;
-    }
-}
-
-bool uGUIPopFilter::setParam(u32 idx, s32 param) {
-    if (idx < mData.length()) {
-        const u32 refindex = mData[idx]->mRefIndex;
-        switch (mData[idx]->mType) {
-        case REF_CHECKBOX:
-            if (refindex < mCheckBox.length()) {
-                mCheckBox[refindex]->setCheck(param != 0);
-                return true;
-            }
-            break;
-        case REF_NUMBOX:
-            if (refindex < mNumBox.length()) {
-                if (param <= mData[idx]->mMax && param >= mData[idx]->mMin) {
-                    mNumBox[refindex]->setNum(param);
-                    return true;
-                }
-            }
-            break;
-        case REF_ICON:
-            mData[idx]->mJob = param;
-            return true;
-        case REF_PULLDOWN:
-            if (refindex < mPullDown.length()) {
-                const u32 num = mPullDown[refindex]->mMsgArray.length();
-                if (param < num) {
-                    mPullDown[refindex]->setIdx(param);
-                    return true;
-                }
-            }
-            break;
-        }
-    }
-    return false;
-}
-
-s32 uGUIPopFilter::getParam(u32 idx) {
-    if (idx < mData.length()) {
-        u32 refindex = mData[idx]->mRefIndex;
-        switch (mData[idx]->mType) {
-            case REF_CHECKBOX:
-                if (refindex < mCheckBox.length()) {
-                    return mCheckBox[refindex]->isCheck();
-                }
-                break;
-            case REF_NUMBOX:
-                if (refindex < mNumBox.length()) {
-                    uGUIBase::cReferenceUINumBox* ref = mNumBox[refindex];
-                    return ref->getNum();
-                }
-                break;
-            case REF_ICON: {
-                u32 job = mData[idx]->mJob;
-                return job;
-            }
-            case REF_PULLDOWN:
-                if (refindex < mPullDown.length()) {
-                    uGUIBase::cReferenceUIPullDown* ref = mPullDown[refindex];
-                    return ref->getIdx();
-                }
-                break;
-        }
-    }
-    return -1;
-}
-
-void uGUIPopFilter::onChangeNumBox() {
-    if (getRefType(-1) == REF_NUMBOX) {
-        u32 pos = getCtrlPos(mList.mListCtrl.getCtrl());
-        if (mData[pos]->mAttr & ATTR_MAX) {
-            u32 minindex = mData[pos]->mExtindex;
-            uGUIBase::cReferenceUINumBox* numbox = mNumBox[mData[minindex]->mRefIndex];
-            const s32 max = mNumBox[mData[pos]->mRefIndex]->getNum();
-            const s32 min = numbox->getNum();
-            if (min > max) {
-                numbox->setNum(max);
-            }
-        }
-        if (mData[pos]->mAttr & ATTR_MIN) {
-            u32 maxindex = mData[pos]->mExtindex;
-            uGUIBase::cReferenceUINumBox* numbox = mNumBox[mData[maxindex]->mRefIndex];
-            const s32 max = numbox->getNum();
-            const s32 min = mNumBox[mData[pos]->mRefIndex]->getNum();
-            if (max < min) {
-                numbox->setNum(min);
-            }
-        }
-    }
-}
-
-void uGUIPopFilter::setDecideEnable(bool flag) {
-    mBtn[0].setEnable(flag);
-    mIsEnable[0] = flag;
-}
-
-void uGUIPopFilter::setBtnDefautPos(u32 pos) {
-    if (pos <= 1u) {
-        mBtnPos = pos;
-        if (mpHCtrl != nullptr) {
-            mpHCtrl->setCurrentPos(static_cast<s32>(pos), false);
-        }
-    }
 }
 
 void uGUIPopFilter::updateInit() {
@@ -704,18 +501,79 @@ void uGUIPopFilter::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopFilter::updateWait);
 }
 
+void uGUIPopFilter::createList() {
+    if (mWindowTitleId >= 0) {
+        mWindowTitle = getGMDMsg(mWindowTitleId, 0);
+    }
+    setWindowTitle(mWindowTitle);
+    if (mBtnTitleId1 >= 0) {
+        mBtnTitle1 = getGMDMsg(mBtnTitleId1, 0);
+    }
+    if (mBtnTitleId2 >= 0) {
+        mBtnTitle2 = getGMDMsg(mBtnTitleId2, 0);
+    }
+    setBtnTitle(mBtnTitleId1, mBtnTitleId2);
+    mListSizeY = 0.0f;
+    for (u32 i = 0; i < mData.length(); ++i) {
+        cData* data = mData[i];
+        if (data->mSetup != true) {
+            createReference(i);
+        }
+        if (data->mVisible) {
+            cListItem& list = mList.mList[i];
+            f32 size = 0.0f;
+            f32 tsize = 0.0f;
+            if (list.mpInstMsgHeader != nullptr && data->mTitle == TITLE_U) {
+                cGUIUtility::setPosY(list.mpInstMsgHeader, mListSizeY);
+                cGUIUtility::setVisible(list.mpInstMsgHeader, true);
+                tsize = static_cast<f32>(getVariableInitParamS32FromId(0xa));
+            }
+            size = tsize;
+            switch (data->mType) {
+            case REF_CHECKBOX:
+                size = tsize + static_cast<f32>(getVariableInitParamS32FromId(0xd));
+                mCheckBox[data->mRefIndex]->setForbid(!data->mEnable, mCheckBox[data->mRefIndex]->isCheck());
+                if (data->mGrayOut && list.mpMsgObj != nullptr) {
+                    const MtColor color = data->mEnable ? sGUIExt::FONT_COLOR_DEFAULT : MtColor(80, 80, 80);
+                    setMessageColor(list.mpMsgObj, color);
+                }
+                break;
+            case REF_NUMBOX:
+                size = tsize + static_cast<f32>(getVariableInitParamS32FromId(0xc));
+                mNumBox[data->mRefIndex]->setEnable(data->mEnable);
+                break;
+            case REF_ICON:
+                size = tsize + static_cast<f32>(getVariableInitParamS32FromId(0xb));
+                break;
+            case REF_PULLDOWN:
+                size = tsize + static_cast<f32>(getVariableInitParamS32FromId(0xe));
+                mPullDown[data->mRefIndex]->setForbid(!data->mEnable, -1);
+                break;
+            case REF_RESET:
+                size = tsize + static_cast<f32>(getVariableInitParamS32FromId(0xf));
+                mResetBtn.setEnable(!data->mEnable);
+                break;
+            default:
+                break;
+            }
+            data->mTopPos = mListSizeY;
+            data->mBottomPos = mListSizeY + size;
+            data->mMouseTopPos = mListSizeY + tsize;
+            cGUIUtility::setPosY(list.mpInstNull, data->mMouseTopPos);
+            cGUIUtility::setVisible(list.mpInstNull, true);
+            mListSizeY += size;
+            if (list.mpInstMsgHeader != nullptr && data->mTitle == TITLE_D) {
+                cGUIUtility::setPosY(list.mpInstMsgHeader, mListSizeY);
+                mListSizeY += static_cast<f32>(getVariableInitParamS32FromId(0xa));
+            }
+        }
+    }
+    mRefresh = true;
+}
+
 __attribute__((weak)) void uGUIPopFilter::updateWait() {
     DDON_STUB("uGUIPopFilter::updateWait")
     /* stub */
-}
-
-void uGUIPopFilter::updateNone() {
-    // Approximate from the ELF
-    if (mWaitReq == true) {
-        return;
-    }
-    mDecide = false;
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopFilter::updateWait);
 }
 
 void uGUIPopFilter::updateWakeUp() {
@@ -733,98 +591,195 @@ void uGUIPopFilter::updateWakeUp() {
     mPullDown[mData[idx]->mRefIndex]->update();
 }
 
+void uGUIPopFilter::updateNone() {
+    if (mWaitReq != true) {
+        mDecide = false;
+        setNextFunc(&uGUIPopFilter::updateWait);
+    }
+}
+
 void uGUIPopFilter::updateExit() {
     end();
 }
 
 void uGUIPopFilter::moveInput() {
-    // Approximate from the ELF
-    if (!mWaitReq) {
-        if (mBtnCtrl) {
-            if (mpHCtrl != nullptr) {
-                mpHCtrl->mCtrlF = mpHCtrl->mCtrlF & 0xFFFFFFF7u;
-            }
-            mList.mListCtrl.setEnableKey(false);
-        } else {
-            mList.mListCtrl.setEnableKey(true);
-        }
-        u32 num = mNumBox.mLength;
-        if (num != 0) {
-            for (unsigned int i0_3 = 0;;) {
-                static_cast<uGUIBase::cReferenceUINumBox*>(mNumBox.getBuffer()[static_cast<int>(i0_3)])->moveInput();
-                if (num != (i0_3 + 1u)) {
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            u32 v2_0 = mNumBox.mLength;
-            if (v2_0 != 0) {
-                MtObject* * v2_1 = mNumBox.getBuffer();
-                for (unsigned int i2_2 = 0;;) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v2_1[static_cast<int>(i2_2)]) + 232)) == 1) {
-                        return;
-                    } else {
-                        if ((i2_2 + 1u) < v2_0) {
-                            i2_2 += 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        mIsPullDownWakeup = false;
-        if (mPullDown.mLength != 0) {
-            unsigned int i4_3 = 0;
-            num = mPullDown.mLength;
-            for (;;) {
-                static_cast<uGUIBase::cReferenceUIPullDown*>(mPullDown.getBuffer()[static_cast<int>(i4_3)])->execute();
-                if (static_cast<cReferenceUIPullDown*>(mPullDown.getBuffer()[static_cast<int>(i4_3)])->mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
-                    if ((i4_3 + 1u) < num) {
-                        i4_3 += 1u;
-                    } else {
-                        break;
-                    }
-                } else {
-                    mIsPullDownWakeup = true;
-                    return;
-                }
-            }
-        }
-        mList.mListCtrl.executeCtrl();
-        (&mBtn[0])->update();
-        (&mBtn[1])->update();
-        mResetBtn.uGUIBase::cReferenceUIIconButton::update();
-        cControl* t0 = mpButtonCtrl;
-        if (isWindowActive()) {
-            if (t0 != nullptr) {
-                t0->mCtrlF = t0->mCtrlF & 0xFFFFFFF7u;
-                t0->execute();
-            }
-        } else {
-            if (t0 != nullptr) {
-                t0->execute();
-            }
-        }
+    if (mWaitReq) {
+        return;
+    }
+    if (mBtnCtrl) {
         if (mpHCtrl != nullptr) {
-            mpHCtrl->execute();
+            mpHCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
         }
-        if (mpClickCtrl != nullptr) {
-            mpClickCtrl->execute();
+        mList.mListCtrl.setEnableKey(false);
+    } else {
+        mList.mListCtrl.setEnableKey(true);
+    }
+    u32 num = mNumBox.length();
+    for (u32 i = 0; i < num; i++) {
+        mNumBox[i]->moveInput();
+    }
+    if (isExistEditNumBox()) {
+        return;
+    }
+    num = mPullDown.length();
+    mIsPullDownWakeup = false;
+    for (u32 i = 0; i < num; i++) {
+        mPullDown[i]->execute();
+        if (mPullDown[i]->isWakeup()) {
+            mIsPullDownWakeup = true;
             return;
         }
     }
+    mList.mListCtrl.executeCtrl();
+    mBtn[0].update();
+    mBtn[1].update();
+    mResetBtn.update();
+    if (isWindowActive()) {
+        if (mpButtonCtrl != nullptr) {
+            mpButtonCtrl->clrCtrlF(cControl::CTRLF_DISABLEKEY);
+        }
+    }
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->execute();
+    }
+    if (mpHCtrl != nullptr) {
+        mpHCtrl->execute();
+    }
+    if (mpClickCtrl != nullptr) {
+        mpClickCtrl->execute();
+    }
 }
 
-__attribute__((weak)) void uGUIPopFilter::moveEvent() {
-    DDON_STUB("uGUIPopFilter::moveEvent")
-    /* stub */
+void uGUIPopFilter::moveEvent() {
+    if (mWaitReq) {
+        return;
+    }
+    if (mList.mListCtrl.moveEvent()) {
+        switch (mList.mListCtrl.getInputEvent()) {
+        case INPUTEVENT_SCROLLLIST_UP:
+        case INPUTEVENT_SCROLLLIST_DOWN:
+        case INPUTEVENT_SCROLLLIST_DECIDE_OUTSIDE:
+            evAdjustCursor();
+            break;
+        }
+    }
+    for (u32 i = 0; i < mNumBox.length(); i++) {
+        mNumBox[i]->moveEvent();
+    }
+    for (u32 i = 0; i < mPullDown.length(); i++) {
+        mPullDown[i]->moveEvent();
+    }
+    for (u32 i = 0; i < mNumBox.length(); i++) {
+        uGUIBase::cReferenceUINumBox* numbox = mNumBox[i];
+        if (numbox->getMode() != numbox->getModeOld() && numbox->getModeOld() == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
+            onChangeNumBox();
+            break;
+        }
+    }
+    if (mBtnCtrl) {
+        uGUIBase::cVerticalList* pCtrl = mList.mListCtrl.getCtrl();
+        bool toList = false;
+        if (pCtrl != nullptr) {
+            switch (getInputEvent()) {
+            case INPUTEVENT_UP:
+                pCtrl->setCurrentPos(mList.mListCtrl.length() - 1, false);
+                toList = true;
+                break;
+            case INPUTEVENT_DOWN:
+                pCtrl->setCurrentPos(0, false);
+                toList = true;
+                break;
+            }
+            if (toList) {
+                mBtnCtrl = false;
+                mList.mListCtrl.setListPos(false);
+                mList.mListCtrl.setEnableKey(true);
+                pCtrl->setTrgLoop(false);
+                clearButtonCursor();
+                mList.mListCtrl.setAutoDispPointer(true);
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2);
+                mSelectJob = 0;
+                return;
+            }
+        }
+    } else {
+        u32 nowPos = mList.mListCtrl.getCurrentPos();
+        u32 oldPos = mList.mListCtrl.getOldPos();
+        bool toBtn = false;
+        switch (getInputEvent()) {
+        case INPUTEVENT_SCROLLLIST_DOWN:
+            if (nowPos == oldPos && nowPos + 1 == mList.mListCtrl.length()) {
+                toBtn = true;
+            }
+            break;
+        case INPUTEVENT_SCROLLLIST_UP:
+            if (nowPos == oldPos && nowPos == 0) {
+                toBtn = true;
+            }
+            break;
+        }
+        if (toBtn) {
+            mBtnCtrl = true;
+            mList.mListCtrl.clearCursorFocus();
+            mList.mListCtrl.setEnableKey(false);
+            mList.mListCtrl.setAutoDispPointer(false);
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2);
+            evAdjustCursor();
+            return;
+        }
+    }
+    if (mBtnCtrl) {
+        resetItemNum(mpHCtrl, 2, -1);
+    } else if (getRefType(-1) == REF_ICON) {
+        resetItemNum(mpHCtrl, 10, -1);
+    }
+    switch (getInputEvent()) {
+    case INPUTEVENT_DECIDE:
+        evDecide();
+        break;
+    case INPUTEVENT_CANCEL:
+    case INPUTEVENT_START_BTN:
+        evCancel();
+        break;
+    case INPUTEVENT_ADJUST:
+        evAdjustCursor();
+        break;
+    case INPUTEVENT_NUMBOX_START:
+        evNumBoxStart();
+        break;
+    case INPUTEVENT_SCROLLLIST_LEFT:
+    case INPUTEVENT_NUMBOX_MOVE_L:
+        evNumBoxMoveL();
+        break;
+    case INPUTEVENT_SCROLLLIST_RIGHT:
+    case INPUTEVENT_NUMBOX_MOVE_R:
+        evNumBoxMoveR();
+        break;
+    }
 }
 
-__attribute__((weak)) void uGUIPopFilter::createList() {
-    DDON_STUB("uGUIPopFilter::createList")
-    /* stub */
+void uGUIPopFilter::onChangeNumBox() {
+    if (getRefType(-1) == REF_NUMBOX) {
+        u32 pos = getCtrlPos(mList.mListCtrl.getCtrl());
+        if (mData[pos]->mAttr & ATTR_MAX) {
+            u32 minindex = mData[pos]->mExtindex;
+            uGUIBase::cReferenceUINumBox* numbox = mNumBox[mData[minindex]->mRefIndex];
+            const s32 max = mNumBox[mData[pos]->mRefIndex]->getNum();
+            const s32 min = numbox->getNum();
+            if (min > max) {
+                numbox->setNum(max);
+            }
+        }
+        if (mData[pos]->mAttr & ATTR_MIN) {
+            u32 maxindex = mData[pos]->mExtindex;
+            uGUIBase::cReferenceUINumBox* numbox = mNumBox[mData[maxindex]->mRefIndex];
+            const s32 max = numbox->getNum();
+            const s32 min = mNumBox[mData[pos]->mRefIndex]->getNum();
+            if (max < min) {
+                numbox->setNum(min);
+            }
+        }
+    }
 }
 
 void uGUIPopFilter::evDecide() {
@@ -887,167 +842,37 @@ void uGUIPopFilter::evDecide() {
 }
 
 void uGUIPopFilter::evNumBoxMoveL() {
-    // Approximate from the ELF
-    if (mList.mListCtrl.getCtrl() != nullptr) {
-        if (static_cast<unsigned int>(mList.mListCtrl.getCtrl()->getCurrentPos()) < mData.mLength) {
-            if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_ICON) {
-                mSelectJob = (mSelectJob == 0) ? 9u : (mSelectJob - 1u);
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-            } else {
-                if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_NUMBOX) {
-                    if (mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->mCurrentPos]) + 52))] != nullptr) {
-                        static_cast<uGUIBase::cReferenceUINumBox*>(mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->mCurrentPos]) + 52))])->pushLArrow(-1);
-                        onChangeNumBox();
-                    }
-                }
-            }
+    switch (getRefType(-1)) {
+    case REF_NUMBOX: {
+        u32 pos = getCtrlPos(mList.mListCtrl.getCtrl());
+        uGUIBase::cReferenceUINumBox* ref = mNumBox[mData[pos]->mRefIndex];
+        if (ref != nullptr) {
+            ref->pushLArrow(-1);
+            onChangeNumBox();
         }
-    } else {
-        if (mData.mLength > 0u) {
-            if (static_cast<cData*>(*mData.getBuffer())->mType == REF_ICON) {
-                mSelectJob = (mSelectJob == 0) ? 9u : (mSelectJob - 1u);
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-            } else {
-                if (static_cast<cData*>(*mData.getBuffer())->mType == REF_NUMBOX) {
-                    if (mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mData.getBuffer()) + 52))] != nullptr) {
-                        static_cast<uGUIBase::cReferenceUINumBox*>(mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mData.getBuffer()) + 52))])->pushLArrow(-1);
-                        onChangeNumBox();
-                    }
-                }
-            }
-        }
+        break;
+    }
+    case REF_ICON:
+        evJobL();
+        break;
     }
 }
 
 void uGUIPopFilter::evNumBoxMoveR() {
-    // Approximate from the ELF
-    if (mList.mListCtrl.getCtrl() != nullptr) {
-        if (static_cast<unsigned int>(mList.mListCtrl.getCtrl()->getCurrentPos()) < mData.mLength) {
-            if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_ICON) {
-                mSelectJob = (mSelectJob == 9) ? 0u : (mSelectJob + 1u);
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-            } else {
-                if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_NUMBOX) {
-                    if (mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->mCurrentPos]) + 52))] != nullptr) {
-                        static_cast<uGUIBase::cReferenceUINumBox*>(mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->mCurrentPos]) + 52))])->pushRArrow(1);
-                        onChangeNumBox();
-                    }
-                }
-            }
+    switch (getRefType(-1)) {
+    case REF_NUMBOX: {
+        u32 pos = getCtrlPos(mList.mListCtrl.getCtrl());
+        uGUIBase::cReferenceUINumBox* ref = mNumBox[mData[pos]->mRefIndex];
+        if (ref != nullptr) {
+            ref->pushRArrow(1);
+            onChangeNumBox();
         }
-    } else {
-        if (mData.mLength > 0u) {
-            if (static_cast<cData*>(*mData.getBuffer())->mType == REF_ICON) {
-                mSelectJob = (mSelectJob == 9) ? 0u : (mSelectJob + 1u);
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
-            } else {
-                if (static_cast<cData*>(*mData.getBuffer())->mType == REF_NUMBOX) {
-                    if (mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mData.getBuffer()) + 52))] != nullptr) {
-                        static_cast<uGUIBase::cReferenceUINumBox*>(mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mData.getBuffer()) + 52))])->pushRArrow(1);
-                        onChangeNumBox();
-                    }
-                }
-            }
-        }
+        break;
     }
-}
-
-u32 uGUIPopFilter::evCtrlDecide(cControl::Message* msg) {
-    // Approximate from the ELF
-    if (mpButtonCtrl != nullptr) {
-        if (mBtnCtrl != true) {
-            if (mList.mListCtrl.getCtrl() != nullptr) {
-                if (static_cast<unsigned int>(mList.mListCtrl.getCtrl()->getCurrentPos()) < mData.mLength) {
-                    if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType != REF_NUMBOX) {
-                        setInputEvent(66u);
-                    } else {
-                        setInputEvent(0u);
-                    }
-                } else {
-                    setInputEvent(66u);
-                }
-            } else {
-                if (mData.mLength > 0u) {
-                    if (static_cast<cData*>(*mData.getBuffer())->mType != REF_NUMBOX) {
-                        setInputEvent(66u);
-                    } else {
-                        setInputEvent(0u);
-                    }
-                } else {
-                    setInputEvent(66u);
-                }
-            }
-        } else {
-            setInputEvent(66u);
-        }
+    case REF_ICON:
+        evJobR();
+        break;
     }
-    return 0;
-}
-
-u32 uGUIPopFilter::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIPopFilter::evCtrlStart(cControl::Message* msg) {
-    // Approximate from the ELF
-    if (mList.mListCtrl.getCtrl() != nullptr) {
-        if (static_cast<unsigned int>(mList.mListCtrl.getCtrl()->getCurrentPos()) < mData.mLength) {
-            if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_NUMBOX) {
-                setInputEvent(72u);
-            }
-        }
-    } else {
-        if (mData.mLength > 0u) {
-            if (static_cast<cData*>(*mData.getBuffer())->mType == REF_NUMBOX) {
-                setInputEvent(72u);
-            }
-        }
-    }
-    return 1;
-}
-
-u32 uGUIPopFilter::evCtrlUp(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-u32 uGUIPopFilter::evCtrlDown(cControl::Message* msg) {
-    setInputEvent(69u);
-    return 0;
-}
-
-__attribute__((weak)) u32 uGUIPopFilter::evCtrlBtnClick(cControl::Message* msg) {
-    DDON_STUB("uGUIPopFilter::evCtrlBtnClick")
-    return {};
-}
-
-u32 uGUIPopFilter::evCtrlNumBoxMoveL(cControl::Message* msg) {
-    if (mBtnCtrl != true) {
-        switch (getRefType(-1)) {
-        case REF_NUMBOX:
-        case REF_ICON:
-            setInputEvent(INPUTEVENT_NUMBOX_MOVE_L);
-            break;
-        }
-    } else {
-        evCtrlAdjustCursor(msg);
-    }
-    return 1;
-}
-
-u32 uGUIPopFilter::evCtrlNumBoxMoveR(cControl::Message* msg) {
-    if (mBtnCtrl != true) {
-        switch (getRefType(-1)) {
-        case REF_NUMBOX:
-        case REF_ICON:
-            setInputEvent(INPUTEVENT_NUMBOX_MOVE_R);
-            break;
-        }
-    } else {
-        evCtrlAdjustCursor(msg);
-    }
-    return 1;
 }
 
 __attribute__((weak)) void uGUIPopFilter::createReference(u32 idx) {
@@ -1094,33 +919,335 @@ void uGUIPopFilter::resetParam() {
     }
 }
 
-MtObject* uGUIPopFilter::MyDTI::newInstance() const {
-    return new (16u) uGUIPopFilter("");
+void uGUIPopFilter::setVisibleRef(uGUIPopFilter::cListItem* pItem, bool visible) {
+    if (pItem != nullptr) {
+        switch (pItem->mType) {
+        case REF_CHECKBOX:
+            if (pItem->mRefIndex < mCheckBox.length()) {
+                mCheckBox[pItem->mRefIndex]->setVisible(visible);
+            }
+            break;
+        case REF_NUMBOX:
+            if (pItem->mRefIndex < mNumBox.length()) {
+                mNumBox[pItem->mRefIndex]->setVisible(visible);
+            }
+            break;
+        case REF_ICON:
+            for (u32 i = 0; i < 10; ++i) {
+                pItem->mRefIconJob[i].setVisible(visible);
+            }
+            break;
+        case REF_PULLDOWN:
+            if (pItem->mRefIndex < mPullDown.length()) {
+                mPullDown[pItem->mRefIndex]->setVisible(visible);
+            }
+            break;
+        case REF_RESET:
+            mResetBtn.setVisible(visible);
+            break;
+        }
+    }
 }
 
-const MtDTI& uGUIPopFilter::cData::getDTI() const {
-    return uGUIPopFilter::cData::DTI;
+void uGUIPopFilter::setWindowTitle(s32 id) {
+    mWindowTitleId = id;
+    mRefresh = true;
 }
 
-MtObject* uGUIPopFilter::cData::MyDTI::newInstance() const {
-    return new (16u) cData;
+void uGUIPopFilter::setBtnTitle(MT_CTSTR btitle1, MT_CTSTR btitle2) {
+    if ((*btitle1) != 0) {
+        mBtnTitle1 = btitle1;
+        mBtn[0].setMessage(btitle1);
+    }
+    if ((*btitle2) == 0) {
+        return;
+    }
+    mBtnTitle2 = btitle2;
+    mBtn[1].setMessage(btitle2);
 }
 
-uGUIPopFilter::stList::stList() {
-    mListTop = 0.0f;
+void uGUIPopFilter::editRefName(u32 idx, MtString str) {
+    if (mData.mLength >= idx) {
+        static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mRefNameStr.format("%s", str.ptr());
+        static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mRefName = static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mRefNameStr.ptr();
+    }
+}
+
+bool uGUIPopFilter::addCheckBox(MT_CTSTR name, s32 def, MT_CTSTR title, uGUIPopFilter::TITLE_PRE style) {
+    return addReference(REF_CHECKBOX, def, title, style, 0, 0, name, ATTR_NONE);
+}
+
+bool uGUIPopFilter::addReference(uGUIPopFilter::REF_TYPE type, s32 def, MT_CTSTR str, uGUIPopFilter::TITLE_PRE style, s32 max, s32 min, MT_CTSTR name, uGUIPopFilter::ATTR_BIT bit) {
+    if (type >= REF_MAX) {
+        return false;
+    }
+    if (mData.length() >= 20) {
+        return false;
+    }
+    cData* data = new (16u) cData;
+    if (data != nullptr) {
+        data->mAttr = bit;
+        data->mDefault = def;
+        data->mMax = max;
+        data->mMin = min;
+        data->mType = type;
+        data->mTitle = style;
+        data->mEnable = true;
+        data->mVisible = true;
+        data->mSetup = false;
+        data->mJob = def;
+        data->mRefId = -1;
+        data->mTitleId = -1;
+        data->mTitleName = str;
+        data->mRefName = name;
+        mData.add(data);
+        mRefresh = true;
+        return true;
+    }
+    return false;
+}
+
+bool uGUIPopFilter::addCheckBox(s32 nameid, s32 def, s32 titleid, uGUIPopFilter::TITLE_PRE style) {
+    return addReference(REF_CHECKBOX, def, titleid, style, nameid, 0, 0, ATTR_NONE);
+}
+
+bool uGUIPopFilter::addReference(uGUIPopFilter::REF_TYPE type, s32 def, s32 titleid, uGUIPopFilter::TITLE_PRE style, s32 nameid, s32 max, s32 min, uGUIPopFilter::ATTR_BIT bit) {
+    if (type >= REF_MAX) {
+        return false;
+    }
+    if (mData.length() >= 20) {
+        return false;
+    }
+    cData* data = new (16u) cData;
+    if (data != nullptr) {
+        data->mAttr = bit;
+        data->mDefault = def;
+        data->mMax = max;
+        data->mMin = min;
+        data->mType = type;
+        data->mTitle = style;
+        data->mEnable = true;
+        data->mVisible = true;
+        data->mSetup = false;
+        data->mJob = def;
+        data->mRefId = nameid;
+        data->mTitleId = titleid;
+        data->mTitleName = "";
+        data->mRefName = "";
+        mData.add(data);
+        mRefresh = true;
+        return true;
+    }
+    return false;
+}
+
+void uGUIPopFilter::setCheckBoxTitle(u32 idx, s32 titleid, s32 val) {
+    if (mData.length() >= idx) {
+        if (mData[idx]->mType == REF_CHECKBOX) {
+            mData[idx]->mTitleId = titleid;
+            mData[idx]->mTitleVal = val;
+            mRefresh = true;
+        }
+    }
+}
+
+bool uGUIPopFilter::addNumBox(s32 def, s32 max, s32 min, MT_CTSTR name, MT_CTSTR title, uGUIPopFilter::TITLE_PRE style) {
+    return addReference(REF_NUMBOX, def, title, style, max, min, name, ATTR_NONE);
+}
+
+bool uGUIPopFilter::addPullDown(s32 def, MT_CTSTR title, s32 listsize, uGUIPopFilter::TITLE_PRE style) {
+    if (addReference(REF_PULLDOWN, def, title, style, 0, 0, "", ATTR_NONE)) {
+        static_cast<cData*>(mData.getBuffer()[static_cast<int>(mData.mLength - 1u)])->mPullDownSize = listsize;
+        return true;
+    } else {
+        return false;
+    }
+}
+
+bool uGUIPopFilter::addJobIcon(s32 def, s32 strid, bool all, s32 checkboxnameid, uGUIPopFilter::TITLE_PRE style) {
+    if (all) {
+        u32 allbit = allJobCheck(def);
+        if (!addReference(REF_CHECKBOX, allbit, strid, style, checkboxnameid, 0, 0, ATTR_ALL)) {
+            return false;
+        }
+        u32 ckindex = mData.length() - 1;
+        if (!addReference(REF_ICON, def, "", style, 0, 0, "", ATTR_ALL)) {
+            return false;
+        }
+        u32 icindex = mData.length() - 1;
+        mData[ckindex]->mExtindex = icindex;
+        mData[icindex]->mExtindex = ckindex;
+        return true;
+    }
+    return addReference(REF_ICON, def, strid, style, 0, 0, 0, ATTR_NONE);
+}
+
+bool uGUIPopFilter::addReferenceMaxMin(s32 defmax, s32 defmin, s32 max, s32 min, s32 titleid, s32 strmaxid, s32 strminid, uGUIPopFilter::TITLE_PRE style) {
+    if (addReference(REF_NUMBOX, defmin, titleid, style, strminid, max, min, ATTR_MIN)) {
+        u32 t0 = mData.mLength;
+        if (addReference(REF_NUMBOX, defmax, -1, style, strmaxid, max, min, ATTR_MAX)) {
+            u32 t1 = mData.mLength;
+            static_cast<cData*>(mData.getBuffer()[static_cast<int>(t1 - 1u)])->mExtindex = t0 - 1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[static_cast<int>(t0 - 1u)]) + 56) = t1 - 1u;
+            return true;
+        } else {
+            static_cast<cData*>(mData.getBuffer()[static_cast<int>(t0 - 1u)])->mVisible = false;
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
+
+void uGUIPopFilter::addPullDownList(u32 idx, MT_CTSTR listname) {
+    if (idx < mData.length()) {
+        cData* data = mData[idx];
+        if (data->mType == REF_PULLDOWN && data->mPullDownNum < cData::listnum) {
+            data->mPullDownlist[data->mPullDownNum] = listname;
+            data->mPullDownNum++;
+            if (data->mSetup) {
+                if (data->mRefIndex < mPullDown.length()) {
+                    mPullDown[data->mRefIndex]->addMessage(listname, false);
+                    if (data->mPullDownSize <= 0) {
+                        mPullDown[data->mRefIndex]->setVisibleSize(data->mPullDownNum);
+                    }
+                }
+            } else {
+                mRefresh = true;
+            }
+        }
+    }
+}
+
+void uGUIPopFilter::addPullDownList(u32 idx, s32 id) {
+    if (idx < mData.length()) {
+        cData* data = mData[idx];
+        if (data->mType == REF_PULLDOWN && data->mPullDownNum < cData::listnum) {
+            data->mPullDownlistId[data->mPullDownNum] = id;
+            data->mPullDownNum++;
+            if (data->mSetup) {
+                if (data->mRefIndex < mPullDown.length()) {
+                    data->mPullDownlist[data->mPullDownNum - 1] = getGMDMsg(id, 0);
+                    mPullDown[data->mRefIndex]->addMessage(getGMDMsg(id, 0), false);
+                    if (data->mPullDownSize <= 0) {
+                        mPullDown[data->mRefIndex]->setVisibleSize(data->mPullDownNum);
+                    }
+                }
+            } else {
+                mRefresh = true;
+            }
+        }
+    }
+}
+
+bool uGUIPopFilter::setParam(u32 idx, s32 param) {
+    if (idx < mData.length()) {
+        const u32 refindex = mData[idx]->mRefIndex;
+        switch (mData[idx]->mType) {
+        case REF_CHECKBOX:
+            if (refindex < mCheckBox.length()) {
+                mCheckBox[refindex]->setCheck(param != 0);
+                return true;
+            }
+            break;
+        case REF_NUMBOX:
+            if (refindex < mNumBox.length()) {
+                if (param <= mData[idx]->mMax && param >= mData[idx]->mMin) {
+                    mNumBox[refindex]->setNum(param);
+                    return true;
+                }
+            }
+            break;
+        case REF_ICON:
+            mData[idx]->mJob = param;
+            return true;
+        case REF_PULLDOWN:
+            if (refindex < mPullDown.length()) {
+                const u32 num = mPullDown[refindex]->mMsgArray.length();
+                if (param < num) {
+                    mPullDown[refindex]->setIdx(param);
+                    return true;
+                }
+            }
+            break;
+        }
+    }
+    return false;
+}
+
+s32 uGUIPopFilter::getParam(u32 idx) {
+    if (idx < mData.length()) {
+        u32 refindex = mData[idx]->mRefIndex;
+        switch (mData[idx]->mType) {
+            case REF_CHECKBOX:
+                if (refindex < mCheckBox.length()) {
+                    return mCheckBox[refindex]->isCheck();
+                }
+                break;
+            case REF_NUMBOX:
+                if (refindex < mNumBox.length()) {
+                    uGUIBase::cReferenceUINumBox* ref = mNumBox[refindex];
+                    return ref->getNum();
+                }
+                break;
+            case REF_ICON: {
+                u32 job = mData[idx]->mJob;
+                return job;
+            }
+            case REF_PULLDOWN:
+                if (refindex < mPullDown.length()) {
+                    uGUIBase::cReferenceUIPullDown* ref = mPullDown[refindex];
+                    return ref->getIdx();
+                }
+                break;
+        }
+    }
+    return -1;
+}
+
+void uGUIPopFilter::setBtnDefautPos(u32 pos) {
+    if (pos <= 1u) {
+        mBtnPos = pos;
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->setCurrentPos(static_cast<s32>(pos), false);
+        }
+    }
+}
+
+void uGUIPopFilter::setReferenceEnable(u32 idx, bool enable) {
+    if (idx < mData.mLength) {
+        static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mEnable = enable;
+        mRefresh = true;
+    }
+}
+
+void uGUIPopFilter::setGrayOut(u32 idx, bool flag) {
+    if (idx < mData.mLength) {
+        static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mGrayOut = flag;
+        mRefresh = true;
+    }
+}
+
+void uGUIPopFilter::setDecideEnable(bool flag) {
+    mBtn[0].setEnable(flag);
+    mIsEnable[0] = flag;
+}
+
+const MtDTI& uGUIPopFilter::getDTI() const {
+    return uGUIPopFilter::DTI;
 }
 
 const MtDTI& uGUIPopFilter::cListItem::getDTI() const {
     return uGUIPopFilter::cListItem::DTI;
 }
 
+const MtDTI& uGUIPopFilter::cData::getDTI() const {
+    return uGUIPopFilter::cData::DTI;
+}
+
 uGUIPopFilter::cListItem::cListItem() : mpMsgObj(static_cast<cGUIObject*>(nullptr)), mpInstMsgHeader(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
     mType = uGUIPopFilter::REF_MAX;
     mRefIndex = 0;
-}
-
-MtObject* uGUIPopFilter::cListItem::MyDTI::newInstance() const {
-    return new (16u) uGUIPopFilter::cListItem;
 }
 
 inline uGUIPopFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1135,11 +1262,11 @@ inline uGUIPopFilter::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 uGUIPopFilter::cData::MyDTI uGUIPopFilter::cData::DTI("uGUIPopFilter::cData", &::uGUIBase::cScrollListInfoBase::DTI, 376ul, 0u, 0u);
 
-template MtTypedArray<uGUIBase::cReferenceUICheckbox>::~MtTypedArray();
+template MtTypedArray<uGUIBase::cReferenceUIPullDown>::~MtTypedArray();
 
 template MtTypedArray<uGUIBase::cReferenceUINumBox>::~MtTypedArray();
 
-template MtTypedArray<uGUIBase::cReferenceUIPullDown>::~MtTypedArray();
+template MtTypedArray<uGUIBase::cReferenceUICheckbox>::~MtTypedArray();
 
 template MtTypedArray<uGUIPopFilter::cData>::~MtTypedArray();
 

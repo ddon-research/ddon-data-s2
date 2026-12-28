@@ -17,11 +17,15 @@
 #define DDON_STUB(name)
 #endif
 
-void uProjectionShadow::usage() {
+inline uProjectionShadow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uProjectionShadow::MyDTI uProjectionShadow::DTI("uProjectionShadow", &::cUnit::DTI, 272ul, 0u, 0u);
+
+MtObject* uProjectionShadow::MyDTI::newInstance() const {
+    return new (16u) uProjectionShadow;
 }
 
-const MtDTI& uProjectionShadow::getDTI() const {
-    return uProjectionShadow::DTI;
+void uProjectionShadow::usage() {
 }
 
 uProjectionShadow::~uProjectionShadow() {
@@ -112,24 +116,13 @@ void uProjectionShadow::move() {
     }
 }
 
-__attribute__((weak)) void uProjectionShadow::setDrawPass(cDraw* pdraw) {
-    DDON_STUB("uProjectionShadow::setDrawPass")
-    /* stub */
+void uProjectionShadow::setDrawPass(cDraw* pdraw) {
+    pdraw->setDrawPass(nDraw::PASS_LIGHT_MASK, false);
+    pdraw->setDrawPriority(0x8000);
 }
 
 void uProjectionShadow::setBlendState(cDraw* pdraw) {
-    // Approximate from the ELF
-    if (mpBSMax[mShadowGroup] == pdraw->mContext.dstate.pbstate) {
-        if (MtColor::White.rgba != pdraw->mContext.dstate.blendfactor.rgba) {
-            pdraw->mContext.dstate.pbstate = mpBSMax[mShadowGroup];
-            pdraw->mContext.dstate.blendfactor.rgba = MtColor::White.rgba;
-            pdraw->mContext.dstate.modified = 1;
-        }
-    } else {
-        pdraw->mContext.dstate.pbstate = mpBSMax[mShadowGroup];
-        pdraw->mContext.dstate.blendfactor.rgba = MtColor::White.rgba;
-        pdraw->mContext.dstate.modified = 1;
-    }
+    pdraw->setBlendState(mpBSMax[mShadowGroup], MtColor::White);
 }
 
 void uProjectionShadow::setProjectionColorSelector(cDraw* pdraw) {
@@ -233,11 +226,7 @@ void uProjectionShadow::setProjectionColorSelector(cDraw* pdraw) {
     }
 }
 
-inline uProjectionShadow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uProjectionShadow::MyDTI uProjectionShadow::DTI("uProjectionShadow", &::cUnit::DTI, 272ul, 0u, 0u);
-
-MtObject* uProjectionShadow::MyDTI::newInstance() const {
-    return new (16u) uProjectionShadow;
+const MtDTI& uProjectionShadow::getDTI() const {
+    return uProjectionShadow::DTI;
 }
 

@@ -44,6 +44,11 @@ u32 sCollision::repairConvexSinkIn(MtVector3& pos, const MtSphere& sphere, const
     return 1;
 }
 
+__attribute__((weak)) u32 sCollision::repairConvexSinkInHitFunc(const sCollision::SbcInfo& info, uintptr param, u32 GeometryIndex) {
+    DDON_STUB("sCollision::repairConvexSinkInHitFunc")
+    return {};
+}
+
 u32 sCollision::repairConvexSinkIn(MtVector3& pos, const MtCapsule& capsule, const MtVector3& UnTargetPolygonDir, const sCollision::Param& param) {
     MtGeomCapsule s;
     s.mCapsule = MtCapsule(pos + capsule.p0, pos + capsule.p1, capsule.r);
@@ -57,10 +62,5 @@ u32 sCollision::repairConvexSinkIn(MtVector3& pos, const MtCapsule& capsule, con
     }
     pos += CollisionInfo.contact.normal * (CollisionInfo.contact.distance - EPSILON_LOOSELY);
     return 1;
-}
-
-__attribute__((weak)) u32 sCollision::repairConvexSinkInHitFunc(const sCollision::SbcInfo& info, uintptr param, u32 GeometryIndex) {
-    DDON_STUB("sCollision::repairConvexSinkInHitFunc")
-    return {};
 }
 

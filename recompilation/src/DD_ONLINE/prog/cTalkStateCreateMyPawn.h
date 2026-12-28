@@ -93,6 +93,44 @@ inline void* cTalkStateCreateMyPawn::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cNetGameServer.h"
+#include "sGame.h"
+#include "sNetworkExt.h"
+
+inline void cTalkStateCreateMyPawn::routineEnd() {
+    const cPawnListVec& param_list = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnListRef();
+    u32 slotNo = 0;
+    for (u32 idx = 0; idx < static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyPawnMaxNum(); idx++) {
+        bool isUsed = false;
+        for (u32 i = 0; i < param_list.size(); i++) {
+            if (param_list[i]->m_unSlotNo == idx + 1) {
+                isUsed = true;
+                break;
+            }
+        }
+        if (!isUsed) {
+            slotNo = idx + 1;
+            sGame::getInstance()->jumpCharEdit(2, 201, 2, slotNo);
+            talkEnd();
+            break;
+        }
+    }
+    setRno0(R0_ERROR, R1_NO_RIM);
+}
+
+inline void cTalkStateCreateMyPawn::routineInit() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMyPawnList()) {
+        setRno0(R0_CHECK, 0);
+    } else {
+        setRno0(R0_ERROR, R1_NO_FRAME);
+    }
+}
+
+inline void cTalkStateCreateMyPawn::routineNetErr() {
+    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+        talkEnd();
+    }
+}
 
 inline MtAllocator* cTalkStateCreateMyPawn::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTalkStateCreateMyPawn::DTI);

@@ -39,6 +39,7 @@ class rGUI;
 class uGUIArisenCard;
 class uGUIBase;
 class uGUIBazaarItem;
+class uGUIBoxGachaInfo;
 class uGUICharacter;
 class uGUICraft;
 class uGUIGiveAndTake;
@@ -84,6 +85,7 @@ class uGUIPopDetail01 : public uGUIPopBase
 {
     friend class uGUIArisenCard;
     friend class uGUIBazaarItem;
+    friend class uGUIBoxGachaInfo;
     friend class uGUICharacter;
     friend class uGUICraft;
     friend class uGUIGiveAndTake;
@@ -858,6 +860,68 @@ inline uGUIPopDetail01::cPartsJob::cPartsJob() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cGUIInstance.h"
 
+inline u32 uGUIPopDetail01::calcPageNum() {
+    if (mItemType == ITEM_TYPE_UNKNOWN) { return mRefPageDot.getCurrentPos(); }
+    if (mPageType == PAGE_TYPE_CRAFT) { return 0; }
+    if (mPageType == PAGE_TYPE_MOCKUP) {
+        if (isUseMockup()) {
+            const u32 div = isDouble() ? 20 : 10;
+            u32 num = mRegistMax == 0 ? 1 : (mRegistMax / div + (mRegistMax % div != 0));
+            return num + mFlag.check(FLAG_USE_CRAFT);
+        }
+        return 0;
+    }
+    return mFlag.check(FLAG_USE_CRAFT);
+}
+
+inline void uGUIPopDetail01::executeWindow() {
+    if (isUseMockupOnly()) {
+        return;
+    }
+    if (mpCtrl != nullptr) {
+        if (mProc == PR_CRAFT || isDraw()) {
+            if (mpOwner == nullptr || mpOwner->isWindowActive()) {
+                mpCtrl->execute();
+            }
+        }
+    }
+}
+
+inline u32 uGUIPopDetail01::getDispInfoPage() {
+    u32 infoPage = mRefPageDot.getCurrentPos();
+    if (mFlag.check(FLAG_USE_CRAFT) && infoPage != 0) {
+        infoPage--;
+    }
+    return infoPage;
+}
+
+inline u8 uGUIPopDetail01::getElementNum() {
+    cItemParam* pItemParam = mItem.getItemParam();
+    if (pItemParam != nullptr) {
+        return pItemParam->getElementSlot();
+    }
+    rItemList::rItemParam* pParam = mItem.getResourceParam();
+    if (pParam != nullptr) {
+        return pParam->getEleSlot();
+    }
+    return 0;
+}
+
+inline nCharacterData::EQUIP_SLOT_TYPE uGUIPopDetail01::getEquipSlotType() {
+    nCharacterData::EQUIP_SLOT_TYPE equip_slot_type = nCharacterData::EQUIP_SLOT_TYPE_START;
+    const rItemList::rItemParam* const item_param_resource = mItem.getResourceParam();
+    if (item_param_resource != nullptr) {
+        if (item_param_resource->isWeapon() || item_param_resource->isArmor()) {
+            equip_slot_type = mEquipSlotType;
+            if (equip_slot_type <= nCharacterData::EQUIP_SLOT_TYPE_START || equip_slot_type >= nCharacterData::EQUIP_SLOT_TYPE_END) {
+                const nCharacterData::EQUIP_CATEGORY equip_category = static_cast<nCharacterData::EQUIP_CATEGORY>(item_param_resource->getEquipCategory());
+                equip_slot_type = cEquipData::convEquipCateToSlotType(equip_category);
+            }
+        }
+    }
+    return equip_slot_type;
+}
+
 inline u8 uGUIPopDetail01::getGrade() {
     rItemList::rItemParam* pParam = mItem.getResourceParam();
     return pParam != nullptr ? pParam->getGrade() : 0;
@@ -868,12 +932,97 @@ inline nGUIItem::cItem& uGUIPopDetail01::getItemParam() {
     return mItem;
 }
 
+inline uGUIPopDetail01::ITEM_TYPE uGUIPopDetail01::getItemType(nGUIItem::cItem& item) {
+    ITEM_TYPE item_type = ITEM_TYPE_UNKNOWN;
+    rItemList::rItemParam* const pParam = item.getResourceParam();
+    if (pParam != nullptr) {
+        const rItemList::ITEM_CATEGORY item_category = item.getCategory();
+        switch (item_category) {
+        case rItemList::CATEGORY_KEY_ITEM: item_type = ITEM_TYPE_KEY_ITEM; break;
+        case rItemList::CATEGORY_MATERIAL_ITEM: item_type = ITEM_TYPE_MATERIAL; break;
+        case rItemList::CATEGORY_USE_ITEM: {
+            bool is_point = false;
+            const u32 param_num = pParam->getItemParamNum();
+            for (u32 i = 0; i < param_num; i++) {
+                rItemList::rParam* const pKindParam = pParam->getItemParam(i);
+                if (pKindParam != nullptr) {
+                    const rItemList::rParam::PARAM_KIND param_kind = pKindParam->getKindType();
+                    if (param_kind == rItemList::rParam::JOB_POINT || param_kind == rItemList::rParam::AREA_POINT) {
+                        is_point = true;
+                        break;
+                    }
+                }
+            }
+            item_type = is_point ? ITEM_TYPE_POINT : ITEM_TYPE_USE_ITEM;
+            break;
+        }
+        case rItemList::CATEGORY_JOB_ITEM: item_type = ITEM_TYPE_JOB_ITEM; break;
+        case rItemList::CATEGORY_FURNITURE: item_type = ITEM_TYPE_FURNITURE; break;
+        case rItemList::CATEGORY_CRAFT_RECIPE: item_type = ITEM_TYPE_CRAFT_RECIPE; break;
+        default:
+            if (pParam->isWeapon()) { item_type = ITEM_TYPE_WEAPON; }
+            else if (pParam->isArmor()) { item_type = ITEM_TYPE_ARMOR; }
+            break;
+        }
+    }
+    return item_type;
+}
+
 inline s32 uGUIPopDetail01::getMaxPageNum() {
     return mRefPageDot.getDispPageNum();
 }
 
 inline MT_CTSTR uGUIPopDetail01::getMsgParam(u32 id) {
     return getGMDMsg(id, GMD_PARAMETER);
+}
+
+inline const MtColor& uGUIPopDetail01::getStatusColor(s32 val1, s32 val2) {
+    if (isUseCompare(val1, val2)) {
+        if (val1 < val2) {
+            return sGUIExt::FONT_COLOR_ITEM_INFO_DOWN;
+        }
+        if (val1 > val2) {
+            return sGUIExt::FONT_COLOR_ITEM_INFO_UP;
+        }
+    }
+    return sGUIExt::FONT_COLOR_DEFAULT;
+}
+
+inline bool uGUIPopDetail01::isAddBaggageItemNum() const {
+    return mFlag.check(FLAG_ADD_BAGGAGE_ITEM_NUM);
+}
+
+inline bool uGUIPopDetail01::isDouble() {
+    return mItemType == ITEM_TYPE_USE_ITEM;
+}
+
+inline bool uGUIPopDetail01::isUseCompare(s32 param1, s32 param2) const {
+    bool ret = true;
+    if (mFlag.check(FLAG_NOT_COMPARE)) {
+        ret = false;
+    }
+    if (param1 == param2) {
+        ret = false;
+    }
+    return ret;
+}
+
+inline bool uGUIPopDetail01::isUseCraftMode() {
+    return mFlag.check(FLAG_USE_CRAFT);
+}
+
+inline bool uGUIPopDetail01::isUseMockup() {
+    if (mFlag.check(FLAG_UNUSE_MOCKUP)) {
+        return false;
+    }
+    return mItemType == ITEM_TYPE_WEAPON || mItemType == ITEM_TYPE_ARMOR;
+}
+
+inline bool uGUIPopDetail01::isUseMockupOnly() {
+    if (!isUseMockup()) {
+        return false;
+    }
+    return mFlag.check(FLAG_ONLY_MOCKUP);
 }
 
 inline void uGUIPopDetail01::setDraw(bool b) {
@@ -884,12 +1033,67 @@ inline void uGUIPopDetail01::setPageType(uGUIPopDetail01::PAGE_TYPE type) {
     mPageType = type;
 }
 
+inline bool uGUIPopDetail01::setProc(uGUIPopDetail01::PR proc, bool force) {
+    bool isResult = proc == PR_DETAIL && mProc == PR_CRAFT;
+    if (mItemType != ITEM_TYPE_UNKNOWN) {
+        if (proc == PR_DETAIL) { mPageType = PAGE_TYPE_ITEM; }
+        else if (proc == PR_MOCKUP) { mPageType = PAGE_TYPE_MOCKUP; }
+        else if (proc == PR_CRAFT) { mPageType = PAGE_TYPE_CRAFT; }
+    }
+    if (mProc == proc && !force) { return false; }
+    mProc = proc;
+    setNextFunc(&uGUIPopDetail01::updateInit);
+    if (proc == PR_DETAIL) {
+        reserveFlow(0, isResult);
+        isResult = mFlag.check(FLAG_DRAW_OFF_CRAFT_MODE);
+        mFlag.onoff(FLAG_DRAW_OFF_CRAFT_MODE, false);
+        return !isResult;
+    }
+    if (proc == PR_MOCKUP) {
+        reserveFlow(1, false);
+        mFlag.onoff(FLAG_DRAW_OFF_CRAFT_MODE, false);
+        return true;
+    } else if (proc == PR_CRAFT) {
+        mFlag.onoff(FLAG_DRAW_OFF_CRAFT_MODE, true);
+        cUnit::setDraw(false);
+    }
+    return true;
+}
+
 inline void uGUIPopDetail01::setUseCompare(bool b) {
     mFlag.onoff(FLAG_NOT_COMPARE, !b);
 }
 
 inline void uGUIPopDetail01::setUseMockupOnly(bool b) {
     mFlag.onoff(FLAG_ONLY_MOCKUP, b);
+}
+
+inline bool uGUIPopDetail01::setupParam2(u32& idx, bool isCompere, MT_CTSTR name, s32 param1, s32 param2, const MtColor& col, bool isUse) {
+    if (isCompere) {
+        if (param1 == 0 && param2 == 0) {
+            return false;
+        }
+    } else {
+        if (param2 == 0) {
+            return false;
+        }
+    }
+    if (isUse) {
+        MtStringEx<64> param1_str;
+        cGUIUtility::getNumberString(param1_str, param1);
+        MtStringEx<64> param2_str;
+        cGUIUtility::getNumberString(param2_str, param2);
+        setupParam(idx, isCompere, name, param1_str, param2_str, col);
+    }
+    return true;
+}
+
+inline bool uGUIPopDetail01::setupParamCraft(u32 startIdx, u32 page) {
+    rItemList::rItemParam* pParam = mItem.getResourceParam();
+    if (pParam == nullptr) { return false; }
+    if (pParam->isWeapon() || pParam->isArmor()) { startIdx += getElementNum(); }
+    mRegistMax = startIdx;
+    return false;
 }
 
 inline MtAllocator* uGUIPopDetail01::getAllocator() {

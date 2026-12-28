@@ -16,8 +16,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rSoundRangeEqSet::getDTI() const {
-    return rSoundRangeEqSet::DTI;
+inline rSoundRangeEqSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundRangeEqSet::MyDTI rSoundRangeEqSet::DTI("rSoundRangeEqSet", &::cResource::DTI, 128ul, 0u, 0u);
+
+inline rSoundRangeEqSet::RangeEqData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundRangeEqSet::RangeEqData::MyDTI rSoundRangeEqSet::RangeEqData::DTI("rSoundRangeEqSet::RangeEqData", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* rSoundRangeEqSet::MyDTI::newInstance() const {
+    return new (16u) rSoundRangeEqSet;
 }
 
 rSoundRangeEqSet::~rSoundRangeEqSet() {
@@ -33,9 +41,26 @@ rSoundRangeEqSet::~rSoundRangeEqSet() {
     mArrayDataNum = 0;
 }
 
-__attribute__((weak)) bool rSoundRangeEqSet::load(MtStream& in) {
-    DDON_STUB("rSoundRangeEqSet::load")
-    return {};
+bool rSoundRangeEqSet::load(MtStream& in) {
+    MtDataReader r(in, MtDataReader::DEFAULT_BUFFERSIZE);
+    if (r.readU32() != NativeFileMagic) {
+        return false;
+    }
+    if (r.readU32() != NativeFileVersion) {
+        return false;
+    }
+    const u32 nArrayNum = r.readU32();
+    void* pArrayData = nullptr;
+    if (nArrayNum != 0) {
+        pArrayData = getAllocator()->memAlloc(sizeof(RangeEqData) * nArrayNum, 16u);
+        for (u32 i = 0; i < nArrayNum; i++) {
+            RangeEqData* pData = new (static_cast<RangeEqData*>(pArrayData) + i) RangeEqData();
+            pData->load(r);
+        }
+    }
+    mpArrayData = static_cast<RangeEqData*>(pArrayData);
+    mArrayDataNum = nArrayNum;
+    return true;
 }
 
 bool rSoundRangeEqSet::save(MtStream& out) {
@@ -61,20 +86,8 @@ bool rSoundRangeEqSet::save(MtStream& out) {
     return true;
 }
 
-MT_CTSTR rSoundRangeEqSet::getExt() const {
-    return "sreq";
-}
-
-inline rSoundRangeEqSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundRangeEqSet::MyDTI rSoundRangeEqSet::DTI("rSoundRangeEqSet", &::cResource::DTI, 128ul, 0u, 0u);
-
-MtObject* rSoundRangeEqSet::MyDTI::newInstance() const {
-    return new (16u) rSoundRangeEqSet;
-}
-
-const MtDTI& rSoundRangeEqSet::RangeEqData::getDTI() const {
-    return rSoundRangeEqSet::RangeEqData::DTI;
+MtObject* rSoundRangeEqSet::RangeEqData::MyDTI::newInstance() const {
+    return new (16u) rSoundRangeEqSet::RangeEqData;
 }
 
 rSoundRangeEqSet::RangeEqData::~RangeEqData() {
@@ -92,11 +105,15 @@ MtUI* rSoundRangeEqSet::RangeEqData::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-inline rSoundRangeEqSet::RangeEqData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rSoundRangeEqSet::getDTI() const {
+    return rSoundRangeEqSet::DTI;
+}
 
-rSoundRangeEqSet::RangeEqData::MyDTI rSoundRangeEqSet::RangeEqData::DTI("rSoundRangeEqSet::RangeEqData", &::MtObject::DTI, 32ul, 0u, 0u);
+MT_CTSTR rSoundRangeEqSet::getExt() const {
+    return "sreq";
+}
 
-MtObject* rSoundRangeEqSet::RangeEqData::MyDTI::newInstance() const {
-    return new (16u) rSoundRangeEqSet::RangeEqData;
+const MtDTI& rSoundRangeEqSet::RangeEqData::getDTI() const {
+    return rSoundRangeEqSet::RangeEqData::DTI;
 }
 

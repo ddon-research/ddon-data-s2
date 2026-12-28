@@ -648,6 +648,30 @@ inline void cAIFSMNodeProcess::destroyParameter() {
     mpParameter = nullptr;
 }
 
+inline rAIConditionTree* rAIFSM::getConditionTree() {
+    return mpConditionTree;
+}
+
+inline u32 rAIFSM::getFSMAttribute() {
+    return mFSMAttribute;
+}
+
+inline cAIFSMCluster* rAIFSM::getRootCluster() {
+    return mpRootCluster;
+}
+
+inline MtAllocator* rAIFSMList::getAllocator() {
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline rAIFSMList::Info::Info(MT_CTSTR n) : mName(n), mAttribute(0), mpFSM(nullptr) {
+}
+
+inline MtAllocator* rAIFSMList::Info::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAIFSMList::Info::DTI);
+}
+
 inline void* cAIFSMCluster::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAIFSMCluster::DTI)->memAlloc(sz, align, ::cAIFSMCluster::DTI.::MtDTI::mID);
 }

@@ -15,6 +15,7 @@ class MtObject;
 class cDraw;
 namespace nDraw { struct OBJECT; }
 namespace nDraw { struct SHADER_STATE; }
+class uBaseModel;
 
 // Declarations
 namespace nDraw { class CommandCache; }
@@ -31,6 +32,7 @@ using u16 = unsigned short;
 namespace nDraw {
     class CommandCache : public nDraw::Resource
     {
+        friend class ::uBaseModel;
     public:
         class MyDTI;
         struct PATCH_INFO;

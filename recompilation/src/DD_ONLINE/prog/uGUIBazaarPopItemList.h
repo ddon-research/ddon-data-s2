@@ -255,6 +255,37 @@ inline MT_CTSTR uGUIBazaarPopItemList::getCmnMsg(u32 index) {
     return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), index);
 }
 
+inline bool uGUIBazaarPopItemList::isCancel() const {
+    return mIsCancel;
+}
+
+inline bool uGUIBazaarPopItemList::isDecide() const {
+    return mIsDecide;
+}
+
+inline void uGUIBazaarPopItemList::resetItemListNum(s32 listNum, s32 pos) {
+    if (mpPriceListCtrl == nullptr || listNum > PRICE_LIST_NUM) {
+        return;
+    }
+    if (listNum == 0) {
+        mpPriceListCtrl->resetItemNum(1, nullptr, pos);
+    } else {
+        mpPriceListCtrl->resetItemNum(listNum, nullptr, pos);
+        for (s32 i = 0; i < listNum; i++) {
+            mpPriceListCtrl->addMouseTouchList(mItemPrice[i].mpInstAnimMsgList, mItemPrice[i].mpObjMouseOver, i, nullptr, 1, 1, -1);
+        }
+    }
+}
+
+inline void uGUIBazaarPopItemList::setFocus(bool isFocus) {
+    mFocus = isFocus;
+    mpPriceListCtrl->setFocus(isFocus);
+    mpPageCtrl->setFocus(isFocus);
+    mNumPageBtn.setFocus(isFocus);
+    mCloseButton.setFocus(isFocus);
+    mCloseButton.setEnable(isFocus);
+}
+
 inline MtAllocator* uGUIBazaarPopItemList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarPopItemList::DTI);
 }

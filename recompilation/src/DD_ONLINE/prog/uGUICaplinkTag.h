@@ -237,6 +237,10 @@ inline void uGUICaplinkTag::setupFreeTagUpdate() {
     sCaplinkManager::getInstance()->reqFreeTagListUpdate(true);
 }
 
+__attribute__((used)) inline uGUICaplinkTag::stMain::stMain() : mpObjMsgTitleSub(nullptr), mpObjMsgTitle(nullptr), mpInstAnimMask(nullptr) {
+    // unproven
+}
+
 inline uGUICaplinkTag::stVariable::stVariable() {
     mParam_list_y = 0;
     mParam_cr_list_x = 0;

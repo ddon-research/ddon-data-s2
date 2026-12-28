@@ -164,6 +164,13 @@ inline void MtCipher::setKeyLength_Private(u32 NewValue) {
     this->mKeyLength_Guard = NewValue;
 }
 
+template <typename T, int SZ>
+void MtCipher::BLOCK_XOR(T* dst, T* src, T* iv) {
+    for (s32 i = 0; i < SZ; i++) {
+        dst[i] = src[i] ^ iv[i];
+    }
+}
+
 inline u32 MtCipher::getK(s32 t) const {
     static u32 const_tbl[4] = {0x512f8357, 0x6574116f, 0x84b64612, 0xc1cf3b18};
     if (t < 20) {

@@ -156,8 +156,86 @@ inline void* cAIGrid::operator new(size_t sz, void* p_addr) {
 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtMemory.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtPrimitive2D.h"
 #include "sWorldOffset.h"
+
+template <typename T>
+inline bool cAIGridArrayResult<T>::init(s32 max) {
+    release();
+    MtAllocator* p_allocator = MtMemory::getAllocator(14);
+    T* p_ret = static_cast<T*>(p_allocator->memAlloc(sizeof(T) * max, 16u));
+    if (p_ret == nullptr) {
+        return false;
+    }
+    mpGridRet = p_ret;
+    mGridNum = 0;
+    mGridMax = static_cast<s16>(max);
+    return true;
+}
+
+template <typename T>
+inline cAIGridArrayResult<T>::cAIGridArrayResult() {
+    mpGridRet = nullptr;
+    mGridNum = 0;
+    mGridMax = 0;
+}
+
+template <typename T>
+inline s32 cAIGridArrayResult<T>::getResultNum() const {
+    return mGridNum;
+}
+
+template <typename T>
+inline void cAIGridArrayResult<T>::addResult(const T& val) {
+    if (mGridNum >= mGridMax) {
+        return;
+    }
+    s16 idx = mGridNum;
+    mpGridRet[idx] = val;
+    mGridNum = idx + 1;
+}
+
+template <typename T>
+inline void cAIGridArrayResult<T>::addResultOnly(const T& val) {
+    if (mGridMax <= mGridNum) {
+        return;
+    }
+    s16 num = mGridNum;
+    T* p_val = mpGridRet;
+    for (s32 i = 0; i < num; i++) {
+        if (p_val[i] == val) {
+            return;
+        }
+    }
+    mpGridRet[num] = val;
+    mGridNum = num + 1;
+}
+
+template <typename T>
+inline void cAIGridArrayResult<T>::release() {
+    if (mpGridRet != nullptr) {
+        MtAllocator* p_allocator = MtMemory::getAllocator(14);
+        p_allocator->memFree(mpGridRet);
+        mpGridRet = nullptr;
+    }
+    mGridNum = 0;
+    mGridMax = 0;
+}
+
+template <typename T>
+inline cAIGridArrayResult<T>::~cAIGridArrayResult() {
+    release();
+}
+
+inline void cAIGrid::createWayGridSubTraceSub(cAIGridArrayResultPoint& dst, s32 x, s32 z, s32 val, s32 add) {
+    s32* p_val = getGridValuePtr(x, z);
+    if (p_val != nullptr && *p_val == 0) {
+        *p_val = val + add;
+        dst.addResultOnly(MtPoint(x, z));
+    }
+}
 
 inline s32 cAIGrid::getGridIndex(const MtVector3& pos) const {
     MtVector3 zero_pos = pos - sWorldOffset::getInstance()->getOffsetPos(mGridZeroRealPos);
@@ -181,6 +259,34 @@ inline s32 cAIGrid::getGridIndex(s32 x, s32 z) const {
     }
     s32 idx = z * mGridXNum + x;
     return idx;
+}
+
+inline void cAIGrid::getGridPointDirect(MtPoint* pDst, s32 index) const {
+    s32 z = index / mGridXNum;
+    s32 x = index - z * mGridXNum;
+    pDst->x = x;
+    pDst->y = z;
+}
+
+inline void cAIGrid::getGridPosDirect(MtVector3* pDst, s32 index) const {
+    MtVector3 zero_pos = sWorldOffset::getInstance()->getOffsetPos(mGridZeroRealPos);
+    MtPoint pos;
+    getGridPointDirect(&pos, index);
+    pDst->z = (static_cast<f32>(pos.y) * 150.0f + zero_pos.z) + 75.0f;
+    pDst->x = (static_cast<f32>(pos.x) * 150.0f + zero_pos.x) + 75.0f;
+    pDst->y = zero_pos.y;
+}
+
+inline s32* cAIGrid::getGridValuePtr(s32 x, s32 z) {
+    s32 idx = getGridIndex(x, z);
+    return getGridValuePtr(idx);
+}
+
+inline s32* cAIGrid::getGridValuePtr(s32 index) {
+    if (index < 0 || index >= mGridXNum * mGridZNum) {
+        return nullptr;
+    }
+    return &mpGridValue[index];
 }
 
 inline bool cAIGrid::isNoUse() const {

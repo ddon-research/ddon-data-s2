@@ -59,8 +59,14 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sPlayerManager::getDTI() const {
-    return sPlayerManager::DTI;
+sPlayerManager* sPlayerManager::mpInstance;
+
+inline sPlayerManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sPlayerManager::MyDTI sPlayerManager::DTI("sPlayerManager", &::sUnitManager::DTI, 432ul, 0u, 0u);
+
+MtObject* sPlayerManager::MyDTI::newInstance() const {
+    return new (16u) sPlayerManager;
 }
 
 void* sPlayerManager::operator new(size_t sz, u32 align) {
@@ -136,21 +142,129 @@ MtUI* sPlayerManager::createUI(MtProperty& prop) {
     return this->sUnitManager::createUI(prop);
 }
 
-__attribute__((weak)) void sPlayerManager::move() {
-    DDON_STUB("sPlayerManager::move")
+void sPlayerManager::initGame() {
+}
+
+void sPlayerManager::move() {
+    MtProfiler::Profile __profile("sPlayerManager::move", 0, false);
+    nDDOUtility::updateUnitPtr(&mpMyPlayer);
+    sUnitManager::move();
+    playerSyncLoad();
+    updateWeakeningTimer();
+    updateCalcStatus();
+    updatePawn();
+    for (u32 k = 0; k < 2; k++) {
+        for (u32 i = 0; i < 4; i++) {
+            if (mIsOnsenTime[k][i] != 0) {
+                bool isCheck = false;
+                if (i == 0) {
+                    isCheck = true;
+                } else {
+                    isCheck = sContextManager::getInstance()->isExistPartyPawn(0, mIsOnsenTime[k][i], false);
+                }
+                if (isCheck) {
+                    cContextInstHm* pInst = nullptr;
+                    if (i == 0) {
+                        pInst = sContextManager::getInstance()->getContextPartyPlayer(mIsOnsenTime[k][i], 0);
+                    } else {
+                        pInst = sContextManager::getInstance()->getContextPartyPawn(0, mIsOnsenTime[k][i], false);
+                    }
+                    if (pInst != nullptr) {
+                        cContextPlayerInfo* pInfo = cContextInterface::getContextPlayerInfo(pInst);
+                        if (pInfo != nullptr) {
+                            if (k == 0) {
+                                if (!pInfo->isOcdActive(18)) {
+                                    mIsOnsenTime[k][i] = 0;
+                                }
+                            } else if (k == 1) {
+                                if (!pInfo->isOcdActive(19)) {
+                                    mIsOnsenTime[k][i] = 0;
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    mIsOnsenTime[k][i] = 0;
+                }
+            }
+        }
+    }
+    if (mSendInterval > 450.0f) {
+        if (mWarpCheatCntHm >= 10) {
+            setWarpCheatCntHm(0);
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(5, sGame::getInstance()->getStageNo());
+        }
+        if (mWarpCheatCntEm >= 10) {
+            setWarpCheatCntEm(0);
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->reportCheat(6, sGame::getInstance()->getStageNo());
+        }
+        mSendInterval = 0.0f;
+    }
+    mSendInterval += sMain::getInstance()->getDeltaTime();
+    updateCSLoadWait();
+}
+
+__attribute__((weak)) void sPlayerManager::playerSyncLoad() {
+    DDON_STUB("sPlayerManager::playerSyncLoad")
     /* stub */
 }
 
-void sPlayerManager::clear() {
-    this->sUnitManager::clear();
-    mpMyPlayer = nullptr;
+void sPlayerManager::updateCalcStatus() {
+    for (u32 i = 0; i < 8; i++) {
+        const cContextInstHm* pInstHm = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pInstHm != nullptr) {
+            bool isFind = false;
+            u32 uniqeId = cContextInterface::getUniqueId(pInstHm, nullptr);
+            for (u32 k = 0; k < mRefArray.length(); k++) {
+                uHuman* pHm = getUnit<uHuman>(k);
+                if (pHm != nullptr && pHm->getUnitParam() == uniqeId) {
+                    isFind = true;
+                    break;
+                }
+            }
+            if (!isFind) {
+                cContextInstHm* pInstHmConstNone = const_cast<cContextInstHm*>(pInstHm);
+                cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(pInstHmConstNone);
+                if (pPlInfo != nullptr) {
+                    pPlInfo->calcStatus(0xff);
+                }
+            }
+        }
+    }
+}
+
+void sPlayerManager::updateCSLoadWait() {
+    cContextInstHm* pContextMyPlayer = sContextManager::getInstance()->getContextMyPlayer();
+    if (pContextMyPlayer == nullptr) {
+        return;
+    }
+    for (u32 i = 0; i < 8; i++) {
+        if (mLoadWaitCharId[i] == 0xFFFFFFFF) {
+            continue;
+        }
+        MtArray result;
+        cContextInstHm* pTmpContext = sContextManager::getInstance()->searchContextFromCharId(mLoadWaitCharId[i], 0, &result);
+        if (pTmpContext != nullptr) {
+            bool same_stage = cContextInterface::getStageNo(pContextMyPlayer, nullptr) == cContextInterface::getStageNo(pTmpContext, nullptr);
+            if (same_stage) {
+                uHuman* pHuman = getPlayer(pTmpContext);
+                if (pHuman == nullptr) {
+                    continue;
+                }
+                pHuman->requestLoadCSSlave();
+            }
+        }
+        mLoadWaitCharId[i] = 0xFFFFFFFF;
+    }
 }
 
 void sPlayerManager::reset() {
     this->sUnitManager::reset();
 }
 
-void sPlayerManager::initGame() {
+void sPlayerManager::clear() {
+    this->sUnitManager::clear();
+    mpMyPlayer = nullptr;
 }
 
 void sPlayerManager::releaseUnit(uBaseModel* p) {
@@ -168,6 +282,39 @@ void sPlayerManager::releaseUnit(u32 uniqId) {
     this->sUnitManager::releaseUnit(uniqId);
 }
 
+void sPlayerManager::playerSyncLoadCoreSub(cContextInstHm* pContext) {
+    if (pContext == nullptr) {
+        return;
+    }
+    if ((pContext->mIsValid & 3) != 3) {
+        return;
+    }
+    cPlayerLoadManager& load_mgr = cContextInterface::getPlayerLoadMgr(pContext);
+    if (load_mgr.getLoadStatus() != 1) {
+        if (load_mgr.getLoadStatus() == 0) {
+            load_mgr.mPlayerLoadStatus = 1;
+            load_mgr.condisionInit(static_cast<cContextInstance*>(pContext));
+            load_mgr.loadRequest(static_cast<cContextInstance*>(pContext), static_cast<rCharacterEdit*>(nullptr), 1u);
+            load_mgr.mPlayerLoadStatus = 3;
+            load_mgr.condisionReset(static_cast<cContextInstance*>(pContext));
+        }
+    } else {
+        load_mgr.condisionInit(static_cast<cContextInstance*>(pContext));
+        load_mgr.loadRequest(static_cast<cContextInstance*>(pContext), static_cast<rCharacterEdit*>(nullptr), 1u);
+        load_mgr.mPlayerLoadStatus = 3;
+        load_mgr.condisionReset(static_cast<cContextInstance*>(pContext));
+    }
+}
+
+void sPlayerManager::returnTicket(u32 uniqId) {
+    cContextInstHm* pContext = sContextManager::getInstance()->searchContext(uniqId);
+    if (pContext == nullptr) {
+        return;
+    }
+    cContextInterface::getPlayerLoadMgr(pContext).returnTicket();
+    cContextInterface::getPlayerLoadMgr(pContext).mPlayerLoadStatus = 0;
+}
+
 estUnitType<uDDOModel, void> sPlayerManager::createUnit(u32 unique_id, u32 unit_id, bool isPawn) {
     uHuman* pPl;
     u32 line = sUnitExt::ML_PLAYER;
@@ -178,6 +325,10 @@ estUnitType<uDDOModel, void> sPlayerManager::createUnit(u32 unique_id, u32 unit_
         pPl = static_cast<uHuman*>(sUnitManager::createUnit(uPawn::DTI, unique_id, line, sUnitExt::GPT_PLAYER, ADD_TYPE_BOTTOM, nullptr).mpUnit);
     }
     return estUnitType<uDDOModel, void>(pPl);
+}
+
+void sPlayerManager::registerMyPlayer(uPlayer* pPl) {
+    mpMyPlayer = pPl;
 }
 
 uHuman* sPlayerManager::getPlayerParty(s32 memberIndex) {
@@ -219,110 +370,44 @@ uHuman* sPlayerManager::getPlayerCharacterId(u32 characterId, u32 pawnId) {
     }
 }
 
-__attribute__((weak)) void sPlayerManager::playerSyncLoad() {
-    DDON_STUB("sPlayerManager::playerSyncLoad")
-    /* stub */
-}
-
-void sPlayerManager::playerSyncLoadCoreSub(cContextInstHm* pContext) {
-    if (pContext == nullptr) {
+void sPlayerManager::onOnsenFlag(uHuman* pHm, nHuman::ONSEN_TYPE onsenType) {
+    if (!pHm->isMaster()) {
         return;
     }
-    if ((pContext->mIsValid & 3) != 3) {
+    if (!pHm->isPlayer() && !pHm->isPawn()) {
         return;
     }
-    cPlayerLoadManager& load_mgr = cContextInterface::getPlayerLoadMgr(pContext);
-    if (load_mgr.getLoadStatus() != 1) {
-        if (load_mgr.getLoadStatus() == 0) {
-            load_mgr.mPlayerLoadStatus = 1;
-            load_mgr.condisionInit(static_cast<cContextInstance*>(pContext));
-            load_mgr.loadRequest(static_cast<cContextInstance*>(pContext), static_cast<rCharacterEdit*>(nullptr), 1u);
-            load_mgr.mPlayerLoadStatus = 3;
-            load_mgr.condisionReset(static_cast<cContextInstance*>(pContext));
+    if (isOnsenTime(onsenType, pHm)) {
+        return;
+    }
+    if (pHm->isMyPlayer()) {
+        mIsOnsenTime[onsenType][0] = pHm->getContextInterface().getPlCharacterId();
+    } else if (pHm->isMyPawn()) {
+        for (u32 i = 1; i < 4; i++) {
+            if (mIsOnsenTime[onsenType][i] == 0) {
+                mIsOnsenTime[onsenType][i] = pHm->getContextInterface().getPawnId();
+                break;
+            }
         }
-    } else {
-        load_mgr.condisionInit(static_cast<cContextInstance*>(pContext));
-        load_mgr.loadRequest(static_cast<cContextInstance*>(pContext), static_cast<rCharacterEdit*>(nullptr), 1u);
-        load_mgr.mPlayerLoadStatus = 3;
-        load_mgr.condisionReset(static_cast<cContextInstance*>(pContext));
     }
-}
-
-void sPlayerManager::returnTicket(u32 uniqId) {
-    cContextInstHm* pContext = sContextManager::getInstance()->searchContext(uniqId);
-    if (pContext == nullptr) {
-        return;
-    }
-    cContextInterface::getPlayerLoadMgr(pContext).returnTicket();
-    cContextInterface::getPlayerLoadMgr(pContext).mPlayerLoadStatus = 0;
-}
-
-void sPlayerManager::registerMyPlayer(uPlayer* pPl) {
-    mpMyPlayer = pPl;
-}
-
-__attribute__((weak)) void sPlayerManager::updateCalcStatus() {
-    DDON_STUB("sPlayerManager::updateCalcStatus")
-    /* stub */
-}
-
-void sPlayerManager::loadResource() {
-    if (mprHumanAdjustParam != nullptr) {
-        mprHumanAdjustParam->release();
-        mprHumanAdjustParam = nullptr;
-    }
-    if (mprHumanStatusParam != nullptr) {
-        mprHumanStatusParam->release();
-        mprHumanStatusParam = nullptr;
-    }
-    if (mprNewBattleFlow != nullptr) {
-        mprNewBattleFlow->release();
-        mprNewBattleFlow = nullptr;
-    }
-    mprHumanAdjustParam = static_cast<rAdjustParam*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_HM_COM_AJP", 1u, false));
-    mprHumanStatusParam = static_cast<rOcdStatusParamRes*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_STATUS_OSP", 1u, false));
-    mprNewBattleFlow = static_cast<rAdjustParam*>(sArchiveManager::getInstance()->createRes("base", "RES_ID_NEW_BATTLE_ON_AJP", 129u, false));
-}
-
-void sPlayerManager::releaseResource() {
-    if (mprHumanAdjustParam != nullptr) {
-        mprHumanAdjustParam->release();
-        mprHumanAdjustParam = nullptr;
-    }
-    if (mprHumanStatusParam != nullptr) {
-        mprHumanStatusParam->release();
-        mprHumanStatusParam = nullptr;
-    }
-    if (mprNewBattleFlow == nullptr) {
-        return;
-    }
-    mprNewBattleFlow->release();
-    mprNewBattleFlow = nullptr;
-}
-
-__attribute__((weak)) void sPlayerManager::onOnsenFlag(uHuman* pHm, nHuman::ONSEN_TYPE onsenType) {
-    DDON_STUB("sPlayerManager::onOnsenFlag")
-    /* stub */
 }
 
 bool sPlayerManager::isOnsenTime(nHuman::ONSEN_TYPE onsenType, uHuman* pHm) const {
-    if (pHm != nullptr) {
-        if (pHm->isMaster()) {
-            if (pHm->isMyPlayer()) {
-                return this->isOnsenTimeMyPlayer(onsenType);
-            }
-            for (u32 i = 1; i < 4; i++) {
-                if (this->mIsOnsenTime[onsenType][i] == pHm->getContextInterface().getPawnId()) {
-                    return true;
-                }
-            }
+    if (pHm == nullptr) {
+        return false;
+    }
+    if (!pHm->isMaster()) {
+        return false;
+    }
+    if (pHm->isMyPlayer()) {
+        return isOnsenTimeMyPlayer(onsenType);
+    }
+    for (u32 i = 1; i < 4; i++) {
+        if (mIsOnsenTime[onsenType][i] == pHm->getContextInterface().getPawnId()) {
+            return true;
         }
     }
     return false;
-}
-
-bool sPlayerManager::isOnsenTimeMyPlayer(nHuman::ONSEN_TYPE onsenType) const {
-    return mIsOnsenTime[onsenType][0] != 0;
 }
 
 void sPlayerManager::resetOnsenFlag() {
@@ -336,20 +421,8 @@ void sPlayerManager::resetOnsenFlag() {
     mIsOnsenTime[0][1] = 0;
 }
 
-const nHumanBow::cBowActParam* sPlayerManager::getBowActParam(nHumanBow::BOW_ACT_KIND kind, u32 index) const {
-    return this->mprActBowParamList[kind]->getParam(index);
-}
-
-void sPlayerManager::createBowActParamList(nHumanBow::BOW_ACT_KIND kind) {
-    static const MT_CTSTR path[2] = {
-        "RES_ID_JOB03_BOW_PARAM_BAP",
-        "RES_ID_JOB08_BOW_PARAM_BAP",
-    };
-    if (mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL] != nullptr) {
-        mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL]->cResource::release();
-        mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL] = nullptr;
-    }
-    mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL] = static_cast<rBowActParamList*>(sArchiveManager::getInstance()->createRes("game_common", path[kind], 1u, false));
+bool sPlayerManager::isOnsenTimeMyPlayer(nHuman::ONSEN_TYPE onsenType) const {
+    return mIsOnsenTime[onsenType][0] != 0;
 }
 
 uHuman* sPlayerManager::getMyPawn(u32& cur, u32 pawnType) {
@@ -443,61 +516,85 @@ bool sPlayerManager::isPawnFarLost(const cContextInstHm* pInst) {
     }
 }
 
-__attribute__((weak)) void sPlayerManager::callbackPawnChangeArea(bool isLobby) {
-    DDON_STUB("sPlayerManager::callbackPawnChangeArea")
-    /* stub */
+void sPlayerManager::callbackPawnChangeArea(bool isLobby) {
+    // workaround
+    extern void recoverAIPawnNoFollowOcd(uDDOModel& target);
+    extern void recoverAIPawnNoFollowOcd(const cContextInstance& context);
+    for (u32 i = 0; i < 8; i++) {
+        const cContextInstHm* p_pw_context = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (p_pw_context != nullptr && cContextInterface::isPawnOwner(p_pw_context)) {
+            recoverAIPawnNoFollowOcd(*p_pw_context);
+            uHuman* p_pawn = getPlayer(p_pw_context);
+            if (p_pawn != nullptr) {
+                recoverAIPawnNoFollowOcd(*p_pawn);
+            }
+        }
+    }
+    for (u32 i = 0; i < 8; i++) {
+        cContextInstHm* p_pw_context = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        u32 chk_st = checkPawnChangeAreaState(p_pw_context, isLobby);
+        switch (chk_st) {
+            case 0:
+                break;
+            case 1:
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->sendPawnDownCancelNotice(cContextInterface::getPawnId(p_pw_context));
+                break;
+            default:
+                sGame::getInstance()->lostPawn(p_pw_context);
+                break;
+        }
+    }
 }
 
 u32 sPlayerManager::checkPawnChangeAreaState(const cContextInstHm* pInst, bool isLobby) {
-    // Approximate from the ELF
-    if (pInst != nullptr) {
-        if (cContextInterface::isPawnOwner(pInst)) {
-            sContextManager* t1 = sContextManager::getInstance();
-            const cContextInstHm* p_my_context = t1->getContextMyPlayer();
-            if (p_my_context != nullptr) {
-                u32 live_state = cContextInterface::getStateLive(static_cast<const cContextInstance*>(pInst), static_cast<const cContextCharacter*>(nullptr));
-                if ((live_state - 514u) > 1u) {
-                    if (live_state == 513) {
-                        MtVector3 frame104(cContextInterface::getNetPos(static_cast<const cContextInstance*>(p_my_context), static_cast<const cContextCharacter*>(nullptr)));
-                        MtVector3 frame120(cContextInterface::getNetPos(static_cast<const cContextInstance*>(pInst), static_cast<const cContextCharacter*>(nullptr)));
-                        float t5 = 3000.0f;
-                        float t6 = -1.0f;
-                        if (nDDOMath::isInSide(frame104, frame120, t5, t6)) {
-                            return isLobby;
-                        } else {
-                            return 2;
-                        }
-                    } else {
-                        if (live_state == 512) {
-                            if (cContextInterface::isDead(static_cast<const cContextInstance*>(pInst), static_cast<const cContextCharacter*>(nullptr), 0u)) {
-                                MtVector3 frame72(cContextInterface::getNetPos(static_cast<const cContextInstance*>(p_my_context), static_cast<const cContextCharacter*>(nullptr)));
-                                MtVector3 frame88(cContextInterface::getNetPos(static_cast<const cContextInstance*>(pInst), static_cast<const cContextCharacter*>(nullptr)));
-                                float t10 = 3000.0f;
-                                float t11 = -1.0f;
-                                if (nDDOMath::isInSide(frame72, frame88, t10, t11)) {
-                                    return isLobby;
-                                } else {
-                                    return 2;
-                                }
-                            } else {
-                                return 0;
-                            }
-                        } else {
-                            return 0;
-                        }
-                    }
-                } else {
-                    return 2;
-                }
-            } else {
-                return 0;
-            }
-        } else {
-            return 0;
-        }
-    } else {
+    if (pInst == nullptr) {
         return 0;
     }
+    if (!cContextInterface::isPawnOwner(pInst)) {
+        return 0;
+    }
+    const cContextInstHm* p_my_context = sContextManager::getInstance()->getContextMyPlayer();
+    if (p_my_context == nullptr) {
+        return 0;
+    }
+    u32 live_state = cContextInterface::getStateLive(pInst, nullptr);
+    switch (live_state) {
+        case 512:
+            if (!cContextInterface::isDead(pInst, nullptr, 0)) {
+                return 0;
+            }
+            if (nDDOMath::isInSide(cContextInterface::getNetPos(p_my_context, nullptr), cContextInterface::getNetPos(pInst, nullptr), 3000.0f, -1.0f)) {
+                            return isLobby;
+        }
+        break;
+    case 513:
+            if (nDDOMath::isInSide(cContextInterface::getNetPos(p_my_context, nullptr), cContextInterface::getNetPos(pInst, nullptr), 3000.0f, -1.0f)) {
+                            return isLobby;
+        }
+        break;
+    case 514:
+    case 515:
+        break;
+    default:
+        return 0;
+    }
+    return 2;
+}
+
+const nHumanBow::cBowActParam* sPlayerManager::getBowActParam(nHumanBow::BOW_ACT_KIND kind, u32 index) const {
+    return this->mprActBowParamList[kind]->getParam(index);
+}
+
+void sPlayerManager::createBowActParamList(nHumanBow::BOW_ACT_KIND kind) {
+    static const MT_CTSTR path[2] = {
+        "RES_ID_JOB03_BOW_PARAM_BAP",
+        "RES_ID_JOB08_BOW_PARAM_BAP",
+    };
+    if (mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL] != nullptr) {
+        mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL]->cResource::release();
+        mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL] = nullptr;
+    }
+    mprActBowParamList.elems[(static_cast<unsigned int>(kind) <= 1) ? kind : nHumanBow::BOW_ACT_NORMAL] = static_cast<rBowActParamList*>(sArchiveManager::getInstance()->createRes("game_common", path[kind], 1u, false));
 }
 
 __attribute__((weak)) void sPlayerManager::applyPrologueStatus() {
@@ -541,12 +638,38 @@ void sPlayerManager::releasePrologueHmStatus() {
     mprPrologueHmStatus = nullptr;
 }
 
-__attribute__((weak)) void sPlayerManager::callBackItemThrowCheck(void* param) {
-    DDON_STUB("sPlayerManager::callBackItemThrowCheck")
-    /* stub */
+void sPlayerManager::loadResource() {
+    if (mprHumanAdjustParam != nullptr) {
+        mprHumanAdjustParam->release();
+        mprHumanAdjustParam = nullptr;
+    }
+    if (mprHumanStatusParam != nullptr) {
+        mprHumanStatusParam->release();
+        mprHumanStatusParam = nullptr;
+    }
+    if (mprNewBattleFlow != nullptr) {
+        mprNewBattleFlow->release();
+        mprNewBattleFlow = nullptr;
+    }
+    mprHumanAdjustParam = static_cast<rAdjustParam*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_HM_COM_AJP", 1u, false));
+    mprHumanStatusParam = static_cast<rOcdStatusParamRes*>(sArchiveManager::getInstance()->createRes("Human", "RES_ID_STATUS_OSP", 1u, false));
+    mprNewBattleFlow = static_cast<rAdjustParam*>(sArchiveManager::getInstance()->createRes("base", "RES_ID_NEW_BATTLE_ON_AJP", 129u, false));
 }
 
-void sPlayerManager::callBackItemThrowUseReq(void* param) {
+void sPlayerManager::releaseResource() {
+    if (mprHumanAdjustParam != nullptr) {
+        mprHumanAdjustParam->release();
+        mprHumanAdjustParam = nullptr;
+    }
+    if (mprHumanStatusParam != nullptr) {
+        mprHumanStatusParam->release();
+        mprHumanStatusParam = nullptr;
+    }
+    if (mprNewBattleFlow == nullptr) {
+        return;
+    }
+    mprNewBattleFlow->release();
+    mprNewBattleFlow = nullptr;
 }
 
 u32 sPlayerManager::getAbility227Hp() const {
@@ -591,6 +714,19 @@ f32 sPlayerManager::getHpAbilityHighBorder() const {
     }
 }
 
+f32 sPlayerManager::getHumanAdjustParam(u32 index) const {
+    if (mprHumanAdjustParam != nullptr) {
+        cAdjustParam* pParam = mprHumanAdjustParam->getData(index);
+        if (pParam != nullptr) {
+            return pParam->mParam;
+        } else {
+            return 0.0f;
+        }
+    } else {
+        return 0.0f;
+    }
+}
+
 f32 sPlayerManager::getStaminaAbilityHighBorder() const {
     if (mprHumanAdjustParam != nullptr) {
         cAdjustParam* t0 = mprHumanAdjustParam->getData(109u);
@@ -609,19 +745,6 @@ f32 sPlayerManager::getWeightMax() const {
         cAdjustParam* t0 = mprHumanAdjustParam->getData(23u);
         if (t0 != nullptr) {
             return t0->mParam;
-        } else {
-            return 0.0f;
-        }
-    } else {
-        return 0.0f;
-    }
-}
-
-f32 sPlayerManager::getHumanAdjustParam(u32 index) const {
-    if (mprHumanAdjustParam != nullptr) {
-        cAdjustParam* pParam = mprHumanAdjustParam->getData(index);
-        if (pParam != nullptr) {
-            return pParam->mParam;
         } else {
             return 0.0f;
         }
@@ -678,6 +801,11 @@ bool sPlayerManager::isItemSealMyPlayer() const {
     }
 }
 
+__attribute__((weak)) void sPlayerManager::callBackItemThrowCheck(void* param) {
+    DDON_STUB("sPlayerManager::callBackItemThrowCheck")
+    /* stub */
+}
+
 void sPlayerManager::callbackDeadEnemy() {
     cContextInstHm* pInstHm = sContextManager::getInstance()->getContextMyPlayer();
     if (pInstHm == nullptr) {
@@ -718,18 +846,10 @@ void sPlayerManager::registCSLoadWait(const u32 char_id) {
     }
 }
 
-__attribute__((weak)) void sPlayerManager::updateCSLoadWait() {
-    DDON_STUB("sPlayerManager::updateCSLoadWait")
-    /* stub */
+const MtDTI& sPlayerManager::getDTI() const {
+    return sPlayerManager::DTI;
 }
 
-sPlayerManager* sPlayerManager::mpInstance;
-
-inline sPlayerManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-sPlayerManager::MyDTI sPlayerManager::DTI("sPlayerManager", &::sUnitManager::DTI, 432ul, 0u, 0u);
-
-MtObject* sPlayerManager::MyDTI::newInstance() const {
-    return new (16u) sPlayerManager;
+void sPlayerManager::callBackItemThrowUseReq(void* param) {
 }
 

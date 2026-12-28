@@ -278,8 +278,20 @@ inline MtAllocator* uGUIQuestBoardBase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestBoardBase::DTI);
 }
 
+inline MT_CTSTR uGUIQuestBoardBase::getQuestMsg(u32 index) {
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, index);
+}
+
 inline void* uGUIQuestBoardBase::operator new(size_t sz, u32 align) {
     return getAllocator()->memAlloc(sz, align, ::uGUIQuestBoardBase::DTI.getID());
+}
+
+__attribute__((used)) inline uGUIQuestBoardBase::stList::stList() : mpObjPolyMaskTop(nullptr), mpObjPolyMaskCenter(nullptr), mpObjPolyMaskBottom(nullptr) {
+    // unproven
+    mItemBasePos = 0.0f;
+    mCursorBasePos = 0.0f;
+    mHeaderBasePos = 0.0f;
+    mHeaderBaseBasePos = 0.0f;
 }
 
 inline uGUIQuestBoardBase::stMain::stMain() : mpInstNull(nullptr), mpInstNullInfoPos(nullptr), mpInstAnimWindowFrame(nullptr), mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr), mpObjMsgOrder(nullptr), mpObjMsgOrderVal(nullptr), mpObjMsgNothing(nullptr) {

@@ -257,6 +257,15 @@ inline MtAllocator* rAIPathBase::HierarchyArea::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::rAIPathBase::HierarchyArea::DTI);
 }
 
+inline MtAllocator* rAIPathBaseXml::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAIPathBaseXml::DTI);
+}
+
+inline rAIPathBaseXml::rAIPathBaseXml() {
+    setAttribute(ATTR_INTERMEDIATE);
+}
+
 inline void* rAIPathBase::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rAIPathBase::DTI)->memAlloc(sz, align, ::rAIPathBase::DTI.::MtDTI::mID);
 }

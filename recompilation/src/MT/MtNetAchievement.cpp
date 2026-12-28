@@ -17,8 +17,22 @@
 #define DDON_STUB(name)
 #endif
 
+using __uint32_t = unsigned int;
+using uint32_t = __uint32_t;
+using SceNpServiceLabel = uint32_t;
+using __int32_t = int;
+using int32_t = __int32_t;
+using SceNpTrophyContext = int32_t;
+using SceUserServiceUserId = int32_t;
+using __uint64_t = long unsigned int;
+using uint64_t = __uint64_t;
+extern "C" int sceNpTrophyCreateContext(SceNpTrophyContext*, SceUserServiceUserId, SceNpServiceLabel, uint64_t);
 using SceNpTrophyHandle = int;
 extern "C" int sceNpTrophyCreateHandle(SceNpTrophyHandle*);
+using __int32_t = int;
+using int32_t = __int32_t;
+using SceNpTrophyContext = int32_t;
+extern "C" int sceNpTrophyDestroyContext(SceNpTrophyContext);
 using SceNpTrophyHandle = int;
 extern "C" int sceNpTrophyDestroyHandle(SceNpTrophyHandle);
 using __int32_t = int;
@@ -35,6 +49,18 @@ using SceNpTrophyHandle = int;
 using __uint64_t = long unsigned int;
 using uint64_t = __uint64_t;
 extern "C" int sceNpTrophyRegisterContext(SceNpTrophyContext, SceNpTrophyHandle, uint64_t);
+using __int32_t = int;
+using int32_t = __int32_t;
+using SceNpTrophyContext = int32_t;
+using SceNpTrophyHandle = int;
+using SceNpTrophyId = int;
+extern "C" int sceNpTrophyUnlockTrophy(SceNpTrophyContext, SceNpTrophyHandle, SceNpTrophyId, SceNpTrophyId*);
+using __int32_t = int;
+using int32_t = __int32_t;
+using SceUserServiceUserId = int32_t;
+extern "C" int32_t sceUserServiceGetInitialUser(SceUserServiceUserId*);
+
+MtNetAchievement* MtNetAchievement::mpInstance;
 
 MtNetAchievement::MtNetAchievement() {
     mpInstance = this;
@@ -57,6 +83,11 @@ MtNetAchievement::~MtNetAchievement() {
         mpListener->onNtcDestruct();
     }
     mpInstance = nullptr;
+}
+
+void MtNetAchievement::move() {
+    mRequestController.move();
+    nativeMove();
 }
 
 void MtNetAchievement::createProperty(MtPropertyList& s) {
@@ -101,9 +132,55 @@ void MtNetAchievement::removeListener(MtNetAchievement::Listener* listener) {
     }
 }
 
-void MtNetAchievement::move() {
-    mRequestController.move();
-    nativeMove();
+void MtNetAchievement::nativeMove() {
+    if (mUserInfoTbl[0].isValid) {
+        updateUser(mUserInfoTbl[0]);
+        if (mUserInfoTbl[0].state == TrophyState_NotAvailable) {
+            mUserInfoTbl[0].isValid = false;
+            mUserInfoTbl[0].isRemove = false;
+            mUserInfoTbl[0].isRequest = false;
+            mUserInfoTbl[0].sceUserId = -1;
+            mUserInfoTbl[0].state = TrophyState_None;
+            mUserInfoTbl[0].npContext = -1;
+            memset(static_cast<void*>(&mUserInfoTbl[0].unlockNum), 0, 676ul);
+        }
+    }
+    if (mUserInfoTbl[1].isValid) {
+        updateUser(mUserInfoTbl[1]);
+        if (mUserInfoTbl[1].state == TrophyState_NotAvailable) {
+            mUserInfoTbl[1].isValid = false;
+            mUserInfoTbl[1].isRemove = false;
+            mUserInfoTbl[1].isRequest = false;
+            mUserInfoTbl[1].sceUserId = -1;
+            mUserInfoTbl[1].state = TrophyState_None;
+            mUserInfoTbl[1].npContext = -1;
+            memset(static_cast<void*>(&mUserInfoTbl[1].unlockNum), 0, 676ul);
+        }
+    }
+    if (mUserInfoTbl[2].isValid) {
+        updateUser(mUserInfoTbl[2]);
+        if (mUserInfoTbl[2].state == TrophyState_NotAvailable) {
+            mUserInfoTbl[2].isValid = false;
+            mUserInfoTbl[2].isRemove = false;
+            mUserInfoTbl[2].isRequest = false;
+            mUserInfoTbl[2].sceUserId = -1;
+            mUserInfoTbl[2].state = TrophyState_None;
+            mUserInfoTbl[2].npContext = -1;
+            memset(static_cast<void*>(&mUserInfoTbl[2].unlockNum), 0, 676ul);
+        }
+    }
+    if (mUserInfoTbl[3].isValid) {
+        updateUser(mUserInfoTbl[3]);
+        if (mUserInfoTbl[3].state == TrophyState_NotAvailable) {
+            mUserInfoTbl[3].isValid = false;
+            mUserInfoTbl[3].isRemove = false;
+            mUserInfoTbl[3].isRequest = false;
+            mUserInfoTbl[3].sceUserId = -1;
+            mUserInfoTbl[3].state = TrophyState_None;
+            mUserInfoTbl[3].npContext = -1;
+            memset(static_cast<void*>(&mUserInfoTbl[3].unlockNum), 0, 676ul);
+        }
+    }
 }
 
 void MtNetAchievement::reqInit(u32* req_seq) {
@@ -262,94 +339,20 @@ s32 MtNetAchievement::moveRequest(MtNetRequest* req) {
     }
 }
 
-void MtNetAchievement::endRequest(MtNetRequest* req) {
-    if (req == nullptr) {
-        return;
-    }
-    req->getId();
-}
-
-__attribute__((weak)) void MtNetAchievement::startFailRequest(MtNetRequest* req) {
-    DDON_STUB("MtNetAchievement::startFailRequest")
-    /* stub */
-}
-
 s32 MtNetAchievement::moveInit(MtNetRequest* req) {
-    // Approximate from the ELF
-    mUserInfoTbl[0].isValid = false;
-    mUserInfoTbl[0].isRemove = false;
-    mUserInfoTbl[0].isRequest = false;
-    mUserInfoTbl[0].sceUserId = -1;
-    mUserInfoTbl[0].state = TrophyState_None;
-    mUserInfoTbl[0].npContext = -1;
-    memset(static_cast<void*>(&mUserInfoTbl[0].unlockNum), 0, 676ul);
-    mUserInfoTbl[1].isValid = false;
-    mUserInfoTbl[1].isRemove = false;
-    mUserInfoTbl[1].isRequest = false;
-    mUserInfoTbl[1].sceUserId = -1;
-    mUserInfoTbl[1].state = TrophyState_None;
-    mUserInfoTbl[1].npContext = -1;
-    memset(static_cast<void*>(&mUserInfoTbl[1].unlockNum), 0, 676ul);
-    mUserInfoTbl[2].isValid = false;
-    mUserInfoTbl[2].isRemove = false;
-    mUserInfoTbl[2].isRequest = false;
-    mUserInfoTbl[2].sceUserId = -1;
-    mUserInfoTbl[2].state = TrophyState_None;
-    mUserInfoTbl[2].npContext = -1;
-    memset(static_cast<void*>(&mUserInfoTbl[2].unlockNum), 0, 676ul);
-    mUserInfoTbl[3].isValid = false;
-    mUserInfoTbl[3].isRemove = false;
-    mUserInfoTbl[3].isRequest = false;
-    mUserInfoTbl[3].sceUserId = -1;
-    mUserInfoTbl[3].state = TrophyState_None;
-    mUserInfoTbl[3].npContext = -1;
-    memset(static_cast<void*>(&mUserInfoTbl[3].unlockNum), 0, 676ul);
-    if (req->isNeedAnswer()) {
-        if (mIsThreadSafe) {
-            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
-                abort();
-            }
-            s32 t0 = mLockCount;
-            mLockCount = t0 + 1;
-            Listener* t1 = mpListener;
-            if (t1 != nullptr) {
-                t1->onAnsInitSucceed(req->getSequence(), 0ul);
-                if (mIsThreadSafe) {
-                    mLockCount = mLockCount - 1;
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-            } else {
-                if (mIsThreadSafe) {
-                    mLockCount = t0;
-                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                        abort();
-                    }
-                }
-            }
-            return 1;
-        } else {
-            Listener* t1 = mpListener;
-            if (t1 != nullptr) {
-                t1->onAnsInitSucceed(req->getSequence(), 0ul);
-            }
-            if (mIsThreadSafe) {
-                mLockCount = mLockCount - 1;
-                if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
-                    abort();
-                }
-            }
-            return 1;
-        }
-    } else {
-        return 1;
+    for (s32 i = 0; i < MAX_NUM_USER_INFO; i++) {
+        clearUser(mUserInfoTbl[i]);
     }
+    cbAnsInitSucceed(req, 0);
+    return 1;
 }
 
-__attribute__((weak)) s32 MtNetAchievement::moveStart(MtNetRequest* req) {
-    DDON_STUB("MtNetAchievement::moveStart")
-    return {};
+s32 MtNetAchievement::moveStart(MtNetRequest* req) {
+    SceUserServiceUserId user_id;
+    ::sceUserServiceGetInitialUser(&user_id);
+    addUser(user_id);
+    cbAnsStartSucceed(req);
+    return 1;
 }
 
 __attribute__((weak)) s32 MtNetAchievement::moveGetInfo(MtNetRequest* req) {
@@ -654,63 +657,114 @@ s32 MtNetAchievement::moveAwardList(MtNetRequest* req) {
     return 0;
 }
 
-void MtNetAchievement::nativeMove() {
-    if (mUserInfoTbl[0].isValid) {
-        updateUser(mUserInfoTbl[0]);
-        if (mUserInfoTbl[0].state == TrophyState_NotAvailable) {
-            mUserInfoTbl[0].isValid = false;
-            mUserInfoTbl[0].isRemove = false;
-            mUserInfoTbl[0].isRequest = false;
-            mUserInfoTbl[0].sceUserId = -1;
-            mUserInfoTbl[0].state = TrophyState_None;
-            mUserInfoTbl[0].npContext = -1;
-            memset(static_cast<void*>(&mUserInfoTbl[0].unlockNum), 0, 676ul);
-        }
+void MtNetAchievement::endRequest(MtNetRequest* req) {
+    if (req == nullptr) {
+        return;
     }
-    if (mUserInfoTbl[1].isValid) {
-        updateUser(mUserInfoTbl[1]);
-        if (mUserInfoTbl[1].state == TrophyState_NotAvailable) {
-            mUserInfoTbl[1].isValid = false;
-            mUserInfoTbl[1].isRemove = false;
-            mUserInfoTbl[1].isRequest = false;
-            mUserInfoTbl[1].sceUserId = -1;
-            mUserInfoTbl[1].state = TrophyState_None;
-            mUserInfoTbl[1].npContext = -1;
-            memset(static_cast<void*>(&mUserInfoTbl[1].unlockNum), 0, 676ul);
-        }
-    }
-    if (mUserInfoTbl[2].isValid) {
-        updateUser(mUserInfoTbl[2]);
-        if (mUserInfoTbl[2].state == TrophyState_NotAvailable) {
-            mUserInfoTbl[2].isValid = false;
-            mUserInfoTbl[2].isRemove = false;
-            mUserInfoTbl[2].isRequest = false;
-            mUserInfoTbl[2].sceUserId = -1;
-            mUserInfoTbl[2].state = TrophyState_None;
-            mUserInfoTbl[2].npContext = -1;
-            memset(static_cast<void*>(&mUserInfoTbl[2].unlockNum), 0, 676ul);
-        }
-    }
-    if (mUserInfoTbl[3].isValid) {
-        updateUser(mUserInfoTbl[3]);
-        if (mUserInfoTbl[3].state == TrophyState_NotAvailable) {
-            mUserInfoTbl[3].isValid = false;
-            mUserInfoTbl[3].isRemove = false;
-            mUserInfoTbl[3].isRequest = false;
-            mUserInfoTbl[3].sceUserId = -1;
-            mUserInfoTbl[3].state = TrophyState_None;
-            mUserInfoTbl[3].npContext = -1;
-            memset(static_cast<void*>(&mUserInfoTbl[3].unlockNum), 0, 676ul);
-        }
+    req->getId();
+}
+
+void MtNetAchievement::startFailRequest(MtNetRequest* req) {
+    s32 user_index;
+    s32 id;
+    IdList* id_list;
+    MtNetError err;
+    req->getFatal(&err);
+    switch (req->getId()) {
+        case REQUEST_ID_INIT:
+            if (req->isNeedAnswer()) {
+                lock();
+                if (mpListener != nullptr) {
+                    mpListener->onAnsInitFail(req->getSequence(), &err);
+                }
+                unlock();
+            }
+            break;
+        case REQUEST_ID_START:
+            if (req->isNeedAnswer()) {
+                lock();
+                if (mpListener != nullptr) {
+                    mpListener->onAnsStartFail(req->getSequence(), &err);
+                }
+                unlock();
+            }
+            break;
+        case REQUEST_ID_GET_INFO:
+            user_index = 0 < req->mArgumentNum ? static_cast<s32>(req->mpArgument[0]) : 0;
+            id = 1 < req->mArgumentNum ? static_cast<s32>(req->mpArgument[1]) : 0;
+            if (req->isNeedAnswer()) {
+                lock();
+                if (mpListener != nullptr) {
+                    mpListener->onAnsGetInfoFail(req->getSequence(), &err, user_index, id);
+                }
+                unlock();
+            }
+            break;
+        case REQUEST_ID_AWARD:
+            user_index = 0 < req->mArgumentNum ? static_cast<s32>(req->mpArgument[0]) : 0;
+            id = 1 < req->mArgumentNum ? static_cast<s32>(req->mpArgument[1]) : 0;
+            cbAnsAwardFail(req, &err, user_index, id);
+            break;
+        case REQUEST_ID_GET_INFO_LIST:
+            user_index = 0 < req->mArgumentNum ? static_cast<s32>(req->mpArgument[0]) : 0;
+            id_list = 1 < req->mArgumentNum ? reinterpret_cast<IdList*>(req->mpArgument[1]) : nullptr;
+            if (id_list != nullptr) {
+                for (s32 i = 0; i < id_list->mNum; i++) {
+                    cbNtcGetInfoListFail(&err, user_index, id_list->mId[i]);
+                }
+            }
+            cbAnsGetInfoList(req, user_index);
+            break;
+        case REQUEST_ID_AWARD_LIST:
+            user_index = 0 < req->mArgumentNum ? static_cast<s32>(req->mpArgument[0]) : 0;
+            id_list = 1 < req->mArgumentNum ? reinterpret_cast<IdList*>(req->mpArgument[1]) : nullptr;
+            if (id_list != nullptr) {
+                for (s32 i = 0; i < id_list->mNum; i++) {
+                    cbNtcAwardListFail(&err, user_index, id_list->mId[i]);
+                }
+            }
+            cbAnsAwardList(req, user_index);
+            break;
     }
 }
 
-__attribute__((weak)) void MtNetAchievement::updateUser(MtNetAchievement::TrophyUserInfo& info) {
-    DDON_STUB("MtNetAchievement::updateUser")
-    /* stub */
+void MtNetAchievement::updateUser(MtNetAchievement::TrophyUserInfo& info) {
+    s32 ret;
+    switch (info.state) {
+    case TrophyState_CreateContext:
+        ret = ::sceNpTrophyCreateContext(&info.npContext, info.sceUserId, MtNetMediator::getInstance()->getInitParam().mNpServiceLabel, 0);
+        if (ret < 0) {
+            info.state = TrophyState_NotAvailable;
+            break;
+        }
+        info.state = TrophyState_RegisterContextReq;
+        break;
+    case TrophyState_RegisterContextReq:
+        info.threadResult = 0;
+        info.threadPtr = new (16u) cTrophyRegisterContextThread(&info);
+        info.threadPtr->resume();
+        info.state = TrophyState_RegisterContextWait;
+        break;
+    case TrophyState_RegisterContextWait:
+        if (info.threadResult < 0) {
+            info.threadPtr->terminate();
+            info.state = TrophyState_DestroyContext;
+        } else if (info.threadResult > 0) {
+            info.threadPtr->terminate();
+            info.state = TrophyState_Available;
+        }
+        break;
+    case TrophyState_Available:
+        if (info.isRemove && !info.isRequest) {
+            info.state = TrophyState_DestroyContext;
+        }
+        break;
+    case TrophyState_DestroyContext:
+        ::sceNpTrophyDestroyContext(info.npContext);
+        info.state = TrophyState_NotAvailable;
+        break;
+    }
 }
-
-MtNetAchievement* MtNetAchievement::mpInstance;
 
 void MtNetAchievement::cTrophyRegisterContextThread::execute(void* pcontext) {
     TrophyUserInfo* info_ptr = static_cast<TrophyUserInfo*>(pcontext);
@@ -733,9 +787,25 @@ void MtNetAchievement::cTrophyRegisterContextThread::execute(void* pcontext) {
     }
 }
 
-__attribute__((weak)) void MtNetAchievement::cTrophyWriteThread::execute(void* pcontext) {
-    DDON_STUB("MtNetAchievement::cTrophyWriteThread::execute")
-    /* stub */
+void MtNetAchievement::cTrophyWriteThread::execute(void* pcontext) {
+    TrophyUserInfo* info_ptr = static_cast<TrophyUserInfo*>(pcontext);
+    s32 ret;
+    SceNpTrophyHandle handle = -1;
+    s32 platinum;
+    ret = ::sceNpTrophyCreateHandle(&handle);
+    if (ret < 0) {
+        info_ptr->threadResult = ret;
+        return;
+    }
+    for (s32 i = 0; i < info_ptr->trophyRequestNum; i++) {
+        info_ptr->trophyResultTbl[i] = ::sceNpTrophyUnlockTrophy(info_ptr->npContext, handle, info_ptr->trophyRequestTbl[i], &platinum);
+    }
+    ret = ::sceNpTrophyDestroyHandle(handle);
+    if (ret < 0) {
+        info_ptr->threadResult = ret;
+        return;
+    }
+    info_ptr->threadResult = 1;
 }
 
 void MtNetAchievement::cTrophyReadThread::execute(void* pcontext) {
@@ -757,6 +827,38 @@ void MtNetAchievement::cTrophyReadThread::execute(void* pcontext) {
     } else {
         info_ptr->threadResult = t0;
     }
+}
+
+inline void MtNetAchievement::addUser(SceUserServiceUserId user_id) {
+    for (s32 i = 0; i < MAX_NUM_USER_INFO; i++) {
+        if (!mUserInfoTbl[i].isValid) {
+            clearUser(mUserInfoTbl[i]);
+            mUserInfoTbl[i].isValid = true;
+            mUserInfoTbl[i].sceUserId = user_id;
+            mUserInfoTbl[i].state = TrophyState_CreateContext;
+            break;
+        }
+    }
+}
+
+inline void MtNetAchievement::clearUser(MtNetAchievement::TrophyUserInfo& info) {
+    info.isValid = false;
+    info.isRemove = false;
+    info.isRequest = false;
+    info.sceUserId = -1;
+    info.state = TrophyState_None;
+    info.npContext = -1;
+    info.unlockNum = 0;
+    SceNpTrophyFlagArray* __fa = &info.unlockCache;
+    SceNpTrophyFlagMask __i;
+    for (__i = 0; __i < 4; __i++) {
+        __fa->flagBits[__i] = 0;
+    }
+    info.trophyRequestNum = 0;
+    memset(info.trophyRequestTbl, 0, sizeof(info.trophyRequestTbl));
+    memset(info.trophyResultTbl, 0, sizeof(info.trophyResultTbl));
+    info.threadPtr = nullptr;
+    info.threadResult = 0;
 }
 
 inline MtNetAchievement::TrophyUserInfo* MtNetAchievement::getUser(SceUserServiceUserId user_id) {

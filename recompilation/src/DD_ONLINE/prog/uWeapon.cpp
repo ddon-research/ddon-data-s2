@@ -46,44 +46,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uWeapon::getDTI() const {
-    return uWeapon::DTI;
-}
+inline uWeapon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-uWeapon::~uWeapon() {
-    if (mCnsWeapon.mLength != 0) {
-        u32 v0_0 = mCnsWeapon.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mCnsWeapon.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mCnsWeapon.mpArray[i0_3];
-                v1_0 = mCnsWeapon.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mCnsWeapon.mpArray != nullptr) {
-        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mCnsWeapon.mpArray));
-    }
-    mCnsWeapon.mpArray = nullptr;
-    mCnsWeapon.mBufsiz = 0;
-    mCnsWeapon.mLength = 0;
-    if (mpModelRes != nullptr) {
-        mpModelRes->release();
-        mpModelRes = nullptr;
-    }
-    if (mpMontage != nullptr) {
-        mpMontage->release();
-        mpMontage = nullptr;
-    }
+uWeapon::MyDTI uWeapon::DTI("uWeapon", &::uDDOModel::DTI, 9696ul, 0u, 0u);
+
+MtObject* uWeapon::MyDTI::newInstance() const {
+    return new (16u) uWeapon;
 }
 
 uWeapon* uWeapon::createWeaponModel(nWeapon::WEAPON_CATEGORY wepCategory, cWeaponResTable* pWepResData, uModel* pParent, nWeapon::MODEL_TYPE model_type, u8 partsPatern, s8 colorPatern) {
@@ -91,18 +59,6 @@ uWeapon* uWeapon::createWeaponModel(nWeapon::WEAPON_CATEGORY wepCategory, cWeapo
     if (pWpn != nullptr) {
         pWpn->mWepCategory = wepCategory;
     }
-    return pWpn;
-}
-
-uWeapon* uWeapon::createWeaponModel(nWeapon::OTHER_MODEL_INDEX index, cWeaponResTable* pWepResData, uModel* pParent, u8 partsPatern, s8 colorPatern) {
-    return uWeapon::createWeaponModelCore(static_cast<u32>(index), pWepResData, pParent, nWeapon::MODEL_TYPE_OTHER, partsPatern, static_cast<s8>(static_cast<unsigned int>(colorPatern)));
-}
-
-uWeapon* uWeapon::createWeaponModel(nWeapon::NPC_ITEM_INDEX index, uModel* pParent) {
-    cNpcConstItem* pConstItem = sNpcManager::getInstance()->getNpcConstItem(static_cast<u32>(index));
-    u32 mtag = pConstItem->getMTag();
-    u32 offset = pConstItem->getOffset();
-    uWeapon* pWpn = uWeapon::createWeaponModelCore(offset, sGame::getInstance()->getWepResData(mtag, 0u), pParent, nWeapon::MODEL_TYPE_OTHER, static_cast<u8>(0), static_cast<s8>(-1));
     return pWpn;
 }
 
@@ -189,6 +145,70 @@ uWeapon* uWeapon::createWeaponModelCore(u32 index, cWeaponResTable* pWepResData,
     }
     pMod->release();
     return pWeapon;
+}
+
+uWeapon* uWeapon::createWeaponModel(nWeapon::NPC_ITEM_INDEX index, uModel* pParent) {
+    cNpcConstItem* pConstItem = sNpcManager::getInstance()->getNpcConstItem(static_cast<u32>(index));
+    u32 mtag = pConstItem->getMTag();
+    u32 offset = pConstItem->getOffset();
+    uWeapon* pWpn = uWeapon::createWeaponModelCore(offset, sGame::getInstance()->getWepResData(mtag, 0u), pParent, nWeapon::MODEL_TYPE_OTHER, static_cast<u8>(0), static_cast<s8>(-1));
+    return pWpn;
+}
+
+uWeapon* uWeapon::createWeaponModel(nWeapon::OTHER_MODEL_INDEX index, cWeaponResTable* pWepResData, uModel* pParent, u8 partsPatern, s8 colorPatern) {
+    return uWeapon::createWeaponModelCore(static_cast<u32>(index), pWepResData, pParent, nWeapon::MODEL_TYPE_OTHER, partsPatern, static_cast<s8>(static_cast<unsigned int>(colorPatern)));
+}
+
+void uWeapon::setParts(u8 partsPatern) {
+    if (mpWepResData != nullptr) {
+        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
+        setParts(ArcTagId, SearchId, partsPatern);
+    }
+}
+
+void uWeapon::setColor(s8 colorPatern) {
+    if (mpWepResData != nullptr) {
+        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
+        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
+        setColor(ArcTagId, SearchId, colorPatern);
+    }
+}
+
+uWeapon::~uWeapon() {
+    if (mCnsWeapon.mLength != 0) {
+        u32 v0_0 = mCnsWeapon.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mCnsWeapon.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mCnsWeapon.mpArray[i0_3];
+                v1_0 = mCnsWeapon.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mCnsWeapon.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mCnsWeapon.mpArray));
+    }
+    mCnsWeapon.mpArray = nullptr;
+    mCnsWeapon.mBufsiz = 0;
+    mCnsWeapon.mLength = 0;
+    if (mpModelRes != nullptr) {
+        mpModelRes->release();
+        mpModelRes = nullptr;
+    }
+    if (mpMontage != nullptr) {
+        mpMontage->release();
+        mpMontage = nullptr;
+    }
 }
 
 void uWeapon::setup() {
@@ -294,6 +314,29 @@ void uWeapon::setup() {
     callbackUpdateMatrix();
 }
 
+void uWeapon::callbackSetMotion(u32 src, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
+}
+
+void uWeapon::callbackUpdateMatrix() {
+    if (mpOwner == nullptr) {
+        return;
+    }
+    updateOffset();
+    if (mpOwner->isKindOf(uHuman::DTI)) {
+        uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+        if (pHuman->mpCharacterEdit != nullptr && pHuman->mpCharacterEdit->mpResource != nullptr) {
+            mWeaponScale = pHuman->mpCharacterEdit->getHeightScale();
+        }
+    }
+    mOffsetRot.setRotateXYZ(mCnsRot[mOffsetNo]);
+    mOffsetTrans = mCnsTrans[mOffsetNo];
+    mCnsJntNo = static_cast<u32>(mCnsJointNo[mOffsetNo]);
+    mFatRate = mCnsFat[mOffsetNo];
+    updateLocalMatrix();
+    updateWorldMatrix();
+    updateBoundary();
+}
+
 void uWeapon::createProperty(MtPropertyList& s) {
     this->uDDOModel::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpOwner", reinterpret_cast<MtObject* *>(&mpOwner), 0u, 0u);
@@ -336,6 +379,78 @@ void uWeapon::move() {
     }
 }
 
+void uWeapon::kill() {
+    this->uDDOModel::kill();
+}
+
+void uWeapon::updateOffset() {
+    if (mpOwner->isKindOf(uHuman::DTI)) {
+        uHuman* pHuman = static_cast<uHuman*>(mpOwner);
+        switch (mMode) {
+        case WPN_MODE_DEFAULT:
+            if (pHuman->isBattleModel()) {
+                mStatus = pHuman->isObjStatus(4) ? WPN_MODE_USE_DAMAGE_OFFSET : WPN_MODE_HOLD;
+            } else {
+                mStatus = WPN_MODE_NORMAL;
+            }
+            break;
+        case WPN_MODE_NORMAL:
+            mStatus = WPN_MODE_NORMAL;
+            break;
+        case WPN_MODE_HOLD:
+            mStatus = WPN_MODE_HOLD;
+            break;
+        case WPN_MODE_USE_DAMAGE_OFFSET:
+            if (pHuman->isBattleModel()) {
+                mStatus = WPN_MODE_USE_DAMAGE_OFFSET;
+            } else {
+                mStatus = WPN_MODE_NORMAL;
+            }
+            break;
+        case WPN_MODE_FORCE_DAMAGE_OFFSET:
+            mStatus = WPN_MODE_FORCE_DAMAGE_OFFSET;
+            break;
+        case WPN_MODE_SPECIAL_OFFSET:
+            mStatus = WPN_MODE_SPECIAL_OFFSET;
+            break;
+        }
+    } else if (mpOwner->isKindOf(uDDOActorModelPl::DTI)) {
+        uDDOActorModelPl* pActor = static_cast<uDDOActorModelPl*>(mpOwner);
+        switch (pActor->getWeaponHold()) {
+        case uDDOActorModelPl::WPN_HOLD_NORMAL:
+            mStatus = WPN_MODE_NORMAL;
+            setVisible(true);
+            break;
+        case uDDOActorModelPl::WPN_HOLD_WEAPON_NULL:
+            mStatus = WPN_MODE_HOLD;
+            setVisible(true);
+            break;
+        case uDDOActorModelPl::WPN_HOLD_OFFSET:
+            mStatus = WPN_MODE_FORCE_DAMAGE_OFFSET;
+            setVisible(true);
+            break;
+        }
+    }
+    switch (mStatus) {
+    case WPN_MODE_HOLD:
+        mOffsetNo = 1;
+        break;
+    case WPN_MODE_USE_DAMAGE_OFFSET:
+    case WPN_MODE_FORCE_DAMAGE_OFFSET:
+        mOffsetNo = 2;
+        break;
+    case WPN_MODE_SPECIAL_OFFSET:
+        mOffsetNo = 3;
+        break;
+    case WPN_MODE_NORMAL:
+        mOffsetNo = 0;
+        break;
+    default:
+        mOffsetNo = 0;
+        break;
+    }
+}
+
 void uWeapon::moveAfter() {
     this->uDDOModel::moveAfter();
     if (mpOwner == nullptr) {
@@ -343,10 +458,6 @@ void uWeapon::moveAfter() {
     }
     mTransparency = mpOwner->getTransparency();
     mDrawMode = mpOwner->mDrawMode;
-}
-
-void uWeapon::kill() {
-    this->uDDOModel::kill();
 }
 
 void uWeapon::updatePtr() {
@@ -357,109 +468,6 @@ void uWeapon::updatePtr() {
         return;
     }
     mpOwner = nullptr;
-}
-
-__attribute__((weak)) void uWeapon::updateOffset() {
-    DDON_STUB("uWeapon::updateOffset")
-    /* stub */
-}
-
-void uWeapon::callbackUpdateMatrix() {
-    // Approximate from the ELF
-    const MtDTI* v0_0;
-    MT_CTSTR v0_1;
-    if (mpOwner == nullptr) {
-        return;
-    } else {
-        updateOffset();
-        const MtDTI& t0 = mpOwner->getDTI();
-        v0_1 = uHuman::DTI.mName;
-        v0_0 = &t0;
-    }
-    for (;;) {
-        if (v0_1 == v0_0->mName) {
-            uHuman* pHuman = static_cast<uHuman*>(mpOwner);
-            if (pHuman->mpCharacterEdit != nullptr) {
-                if (pHuman->mpCharacterEdit->mpResource != nullptr) {
-                    mWeaponScale = pHuman->mpCharacterEdit->getHeightScale();
-                }
-            }
-            u32 t1 = mOffsetNo;
-            float t2 = _FSin(mCnsRot[t1].x, 0u, 0);
-            float t3 = _FSin(mCnsRot[t1].y, 0u, 0);
-            float t4 = _FSin(mCnsRot[t1].z, 0u, 0);
-            float t5 = _FSin(mCnsRot[t1].x, 1u, 0);
-            float t6 = _FSin(mCnsRot[t1].y, 1u, 0);
-            float t7 = _FSin(mCnsRot[t1].z, 1u, 0);
-            mOffsetRot.m[0].x = t6 * t7;
-            mOffsetRot.m[0].y = t4 * t6;
-            mOffsetRot.m[0].z = -t3;
-            mOffsetRot.m[0].w = 0.0f;
-            mOffsetRot.m[1].x = (t2 * (t3 * t7)) - (t4 * t5);
-            mOffsetRot.m[1].y = (t2 * (t3 * t4)) + (t5 * t7);
-            mOffsetRot.m[1].z = t2 * t6;
-            mOffsetRot.m[1].w = 0.0f;
-            mOffsetRot.m[2].x = (t2 * t4) + (t5 * (t3 * t7));
-            mOffsetRot.m[2].y = (t5 * (t3 * t4)) - (t2 * t7);
-            mOffsetRot.m[2].z = t5 * t6;
-            mOffsetRot.m[2].w = 0.0f;
-            mOffsetRot.m[3].x = 0.0f;
-            mOffsetRot.m[3].y = 0.0f;
-            mOffsetRot.m[3].z = 0.0f;
-            mOffsetRot.m[3].w = 1.0f;
-            mOffsetTrans.x = mCnsTrans[mOffsetNo].x;
-            mOffsetTrans.y = mCnsTrans[mOffsetNo].y;
-            mOffsetTrans.z = mCnsTrans[mOffsetNo].z;
-            mOffsetTrans.pad_ = 0.0f;
-            mCnsJntNo = static_cast<u32>(mCnsJointNo[mOffsetNo]);
-            mFatRate = mCnsFat[mOffsetNo];
-            updateLocalMatrix();
-            updateWorldMatrix();
-            updateBoundary();
-            return;
-        } else {
-            if (v0_0->mpParent != nullptr) {
-                v0_0 = v0_0->mpParent;
-            } else {
-                break;
-            }
-        }
-    }
-    u32 t1 = mOffsetNo;
-    float t2 = _FSin(mCnsRot[t1].x, 0u, 0);
-    float t3 = _FSin(mCnsRot[t1].y, 0u, 0);
-    float t4 = _FSin(mCnsRot[t1].z, 0u, 0);
-    float t5 = _FSin(mCnsRot[t1].x, 1u, 0);
-    float t6 = _FSin(mCnsRot[t1].y, 1u, 0);
-    float t7 = _FSin(mCnsRot[t1].z, 1u, 0);
-    mOffsetRot.m[0].x = t6 * t7;
-    mOffsetRot.m[0].y = t4 * t6;
-    mOffsetRot.m[0].z = -t3;
-    mOffsetRot.m[0].w = 0.0f;
-    mOffsetRot.m[1].x = (t2 * (t3 * t7)) - (t4 * t5);
-    mOffsetRot.m[1].y = (t2 * (t3 * t4)) + (t5 * t7);
-    mOffsetRot.m[1].z = t2 * t6;
-    mOffsetRot.m[1].w = 0.0f;
-    mOffsetRot.m[2].x = (t2 * t4) + (t5 * (t3 * t7));
-    mOffsetRot.m[2].y = (t5 * (t3 * t4)) - (t2 * t7);
-    mOffsetRot.m[2].z = t5 * t6;
-    mOffsetRot.m[2].w = 0.0f;
-    mOffsetRot.m[3].x = 0.0f;
-    mOffsetRot.m[3].y = 0.0f;
-    mOffsetRot.m[3].z = 0.0f;
-    mOffsetRot.m[3].w = 1.0f;
-    mOffsetTrans.x = mCnsTrans[mOffsetNo].x;
-    mOffsetTrans.y = mCnsTrans[mOffsetNo].y;
-    mOffsetTrans.z = mCnsTrans[mOffsetNo].z;
-    mOffsetTrans.pad_ = 0.0f;
-    mCnsJntNo = static_cast<u32>(mCnsJointNo[mOffsetNo]);
-    mFatRate = mCnsFat[mOffsetNo];
-    updateLocalMatrix();
-    updateWorldMatrix();
-    updateBoundary();
-}
-
-void uWeapon::callbackSetMotion(u32 src, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
 }
 
 u32 uWeapon::getNpcItemArcTag(u32 index) {
@@ -473,29 +481,8 @@ u32 uWeapon::getNpcItemArcTag(u32 index) {
     }
 }
 
-void uWeapon::setParts(u8 partsPatern) {
-    if (mpWepResData != nullptr) {
-        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
-        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
-        setParts(ArcTagId, SearchId, partsPatern);
-    }
-}
-
-void uWeapon::setColor(s8 colorPatern) {
-    if (mpWepResData != nullptr) {
-        ARC_TAGID ArcTagId = rArchiveListArray::convTagId(mpWepResData->getArcTag());
-        ARC_SEARCHID SearchId = rArchiveListArray::convSearchId("RES_ID_MONTAGE");
-        setColor(ArcTagId, SearchId, colorPatern);
-    }
-}
-
-inline uWeapon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uWeapon::MyDTI uWeapon::DTI("uWeapon", &::uDDOModel::DTI, 9696ul, 0u, 0u);
-
-MtObject* uWeapon::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) uWeapon;
+const MtDTI& uWeapon::getDTI() const {
+    return uWeapon::DTI;
 }
 
 template MtTypedArray<uCnsWeapon>::~MtTypedArray();

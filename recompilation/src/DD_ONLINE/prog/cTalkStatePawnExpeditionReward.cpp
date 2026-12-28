@@ -37,8 +37,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStatePawnExpeditionReward::getDTI() const {
-    return cTalkStatePawnExpeditionReward::DTI;
+inline cTalkStatePawnExpeditionReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStatePawnExpeditionReward::MyDTI cTalkStatePawnExpeditionReward::DTI("cTalkStatePawnExpeditionReward", &::cTalkState::DTI, 32ul, 0u, 0u);
+
+MtObject* cTalkStatePawnExpeditionReward::MyDTI::newInstance() const {
+    return new (16u) cTalkStatePawnExpeditionReward;
 }
 
 void* cTalkStatePawnExpeditionReward::operator new(size_t sz, u32 align) {
@@ -178,20 +182,20 @@ void cTalkStatePawnExpeditionReward::update() {
     }
 }
 
-void cTalkStatePawnExpeditionReward::updateUnitPtr() {
-    this->cTalkState::updateUnitPtr();
-    if (mpGUIPawnExpeditionResult == nullptr) {
+void cTalkStatePawnExpeditionReward::routineCreate() {
+    mpMsgData = nullptr;
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
         return;
     }
-    if (mpGUIPawnExpeditionResult->isEnable()) {
-        return;
+    uControl* pCtrl = sTalkManager::getInstance()->getTalkTarget()->getCtrl();
+    if (pCtrl != nullptr && pCtrl->getCtrlType() == 16) {
+        if (static_cast<uControlNpc*>(pCtrl)->getUnitType() == 18 || static_cast<uControlNpc*>(pCtrl)->getUnitType() == 19) {
+            mpMsgData = sNpcManager::getInstance()->getPawnTalkMsgData(sTalkManager::getInstance()->getTalkTarget());
+        }
     }
-    mpGUIPawnExpeditionResult = nullptr;
-}
-
-__attribute__((weak)) void cTalkStatePawnExpeditionReward::routineCreate() {
-    DDON_STUB("cTalkStatePawnExpeditionReward::routineCreate")
-    /* stub */
+    setRno0(R0_REQ_RESULT, 0);
 }
 
 void cTalkStatePawnExpeditionReward::routineCheck() {
@@ -343,6 +347,17 @@ void cTalkStatePawnExpeditionReward::routineTalkSpot() {
             setRno0(static_cast<u8>(6), static_cast<u8>(0));
         }
     }
+}
+
+void cTalkStatePawnExpeditionReward::updateUnitPtr() {
+    this->cTalkState::updateUnitPtr();
+    if (mpGUIPawnExpeditionResult == nullptr) {
+        return;
+    }
+    if (mpGUIPawnExpeditionResult->isEnable()) {
+        return;
+    }
+    mpGUIPawnExpeditionResult = nullptr;
 }
 
 bool cTalkStatePawnExpeditionReward::createWindowText(u32 groupType) {
@@ -540,25 +555,6 @@ bool cTalkStatePawnExpeditionReward::createWindowText(u32 groupType) {
     }
 }
 
-void cTalkStatePawnExpeditionReward::showGoldenSalliedMsg() {
-    nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_REWARD_RES* pPacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionSallyRewardPacket();
-    if (pPacket == nullptr) {
-        return;
-    }
-    if (!pPacket->IsGoldenSally()) {
-        return;
-    }
-    MT_CTSTR pMessage = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 256u);
-    if (pMessage == nullptr) {
-        return;
-    }
-    if ("" == pMessage) {
-        return;
-    }
-    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(pMessage, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
-    sChat::getInstance()->addMessage(pMessage, 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
-}
-
 void cTalkStatePawnExpeditionReward::showHotSpotItemMsg() {
     nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_REWARD_RES* t0 = static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->getPawnExpeditionSallyRewardPacket();
     if (t0 != nullptr) {
@@ -600,6 +596,25 @@ void cTalkStatePawnExpeditionReward::showHotSpotItemMsg() {
     }
 }
 
+void cTalkStatePawnExpeditionReward::showGoldenSalliedMsg() {
+    nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_REWARD_RES* pPacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getPawnExpeditionSallyRewardPacket();
+    if (pPacket == nullptr) {
+        return;
+    }
+    if (!pPacket->IsGoldenSally()) {
+        return;
+    }
+    MT_CTSTR pMessage = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 256u);
+    if (pMessage == nullptr) {
+        return;
+    }
+    if ("" == pMessage) {
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestAnnounce(pMessage, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+    sChat::getInstance()->addMessage(pMessage, 20, static_cast<MT_CTSTR>(nullptr), true, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0, 0, 0u, 0u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0);
+}
+
 cTalkStatePawnExpeditionReward::cTalkStatePawnExpeditionReward() {
     mpGUIPawnExpeditionResult = nullptr;
     mpMsgData = nullptr;
@@ -611,11 +626,7 @@ cTalkStatePawnExpeditionReward::~cTalkStatePawnExpeditionReward() {
 void cTalkStatePawnExpeditionReward::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStatePawnExpeditionReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStatePawnExpeditionReward::MyDTI cTalkStatePawnExpeditionReward::DTI("cTalkStatePawnExpeditionReward", &::cTalkState::DTI, 32ul, 0u, 0u);
-
-MtObject* cTalkStatePawnExpeditionReward::MyDTI::newInstance() const {
-    return new (16u) cTalkStatePawnExpeditionReward;
+const MtDTI& cTalkStatePawnExpeditionReward::getDTI() const {
+    return cTalkStatePawnExpeditionReward::DTI;
 }
 

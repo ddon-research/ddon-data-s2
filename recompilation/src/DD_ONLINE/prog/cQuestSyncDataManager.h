@@ -89,7 +89,10 @@ inline void* cQuestSyncDataManager::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 
 inline bool cQuestSyncDataManager::checkSyncData(u32 ScheduleId, u32 ProcessNo, u32 BlockNo) {
-    return mQuestScheduleId == nQuest::SCHEDULE_ID(ScheduleId) && mProcessNo == ProcessNo && mBlockNo == BlockNo;
+    if (mQuestScheduleId == nQuest::SCHEDULE_ID(ScheduleId) && mProcessNo == ProcessNo && mBlockNo == BlockNo) {
+        return true;
+    }
+    return false;
 }
 
 inline void* cQuestSyncDataManager::operator new(size_t sz, u32 align) {

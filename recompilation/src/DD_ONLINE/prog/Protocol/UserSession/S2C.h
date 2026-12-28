@@ -342,6 +342,8 @@ class cCycle04QuestManager;
 class cEndContentsManager;
 class cGUIExtNetMgr;
 class cGatherItemList;
+class cLightQuestManager;
+class cMenuAreaMasterRankUp;
 class cMenuCharacterList;
 class cMenuClanApplyList;
 class cMenuClanInviteList;
@@ -353,11 +355,14 @@ class cMenuClanScoutEntryList;
 class cMenuEntryBoardItemList;
 class cMenuPawnReturn;
 class cMenuServerList;
+class cMenuTraining;
 class cNetGameServer;
 class cQuestPartyManager;
+class cQuestPhaseManager;
 class cSeedGameSvConnection;
 class cServerUIClientControl;
 class cSetQuestManager;
+class cTalkStateAcceptReward;
 class cTalkStateEndQuest;
 class cTalkStateInn;
 class cTalkStateJobMaster;
@@ -368,6 +373,7 @@ class cTalkStateStampBonus;
 namespace nSessionManager { class cNetSessionManager; }
 class sAreaExt;
 class sBazaarManager;
+class sCaplinkManager;
 class sCraftManager;
 class sItemManager;
 class sNetworkExt;
@@ -382,15 +388,25 @@ class uGUIClanScout;
 class uGUIClanSearch;
 class uGUICraft;
 class uGUIGPShop;
+class uGUIGPShopDialog;
 class uGUIGachaAnnounce;
+class uGUIItemAppraise;
 class uGUIJobExam;
 class uGUIJobMaster;
+class uGUIJobOrbTree;
+class uGUIMissionInfo;
 class uGUINewspaper;
+class uGUIPPShop;
+class uGUIPawnExpedition;
+class uGUIPawnReview;
 class uGUIPopBuffBonus;
 class uGUIPopPawnPoint;
 class uGUIPopRmcQuestInfo;
+class uGUIQuestReward;
 class uGUIRankingBoard;
+class uGUIRetrySelect;
 class uGUIRimWarp;
+class uGUIServerSelectSMENUserver;
 
 // Declarations
 namespace nUserSession { class CPacket_S2C_ABILITY_SET_NTC; }
@@ -1280,6 +1296,7 @@ using u8 = unsigned char;
 namespace nUserSession {
     class CPacket_S2C_ABILITY_SET_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -1367,6 +1384,7 @@ namespace nUserSession {
     class CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIAchievement;
     public:
         class MyDTI;
     public:
@@ -1412,6 +1430,8 @@ namespace nUserSession {
     class CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIAchievement;
+        friend class ::uGUIArisenCardPop;
     public:
         class MyDTI;
     public:
@@ -1504,6 +1524,7 @@ namespace nUserSession {
     class CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIAchievement;
     public:
         class MyDTI;
     public:
@@ -2094,6 +2115,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_AREA_RANK_UP_RES : public ::CPacketDataBase
     {
+        friend class ::cMenuAreaMasterRankUp;
     public:
         class MyDTI;
     public:
@@ -2282,6 +2304,7 @@ namespace nUserSession {
     class CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::sBazaarManager;
     public:
         class MyDTI;
     public:
@@ -4184,6 +4207,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CHARACTER_JOB_EXP_UP_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -4281,6 +4305,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -4504,6 +4529,7 @@ namespace nUserSession {
     class CPacket_S2C_CHARACTER_SEARCH_RES : public ::CPacketDataBase
     {
         friend class ::cMenuCharacterList;
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
@@ -5218,6 +5244,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CLAN_GET_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
@@ -5264,6 +5291,7 @@ namespace nUserSession {
     class CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cMenuClanJoinReqList;
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
@@ -5446,6 +5474,7 @@ namespace nUserSession {
     class CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cMenuClanApplyList;
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
         friend class ::uGUIClanList;
     public:
@@ -6538,6 +6567,7 @@ namespace nUserSession {
     class CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cMenuClanInvitedList;
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
@@ -6584,6 +6614,7 @@ namespace nUserSession {
     class CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cMenuClanInviteList;
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
@@ -6805,6 +6836,7 @@ namespace nUserSession {
     class CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES : public ::CPacketDataBase
     {
         friend class ::cMenuClanScoutEntryList;
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
         friend class ::uGUIClanScout;
     public:
@@ -6852,6 +6884,7 @@ namespace nUserSession {
     class CPacket_S2C_CLAN_SEARCH_RES : public ::CPacketDataBase
     {
         friend class ::cMenuClanList;
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
         friend class ::uGUIClanSearch;
     public:
@@ -7662,6 +7695,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC : public ::CPacketDataBase
     {
+        friend class ::cNetGameServer;
     public:
         class MyDTI;
     public:
@@ -8116,6 +8150,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE : public ::CPacketDataBase
     {
+        friend class ::sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -9414,6 +9449,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ENEMY_BREAK_REGION_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -9638,6 +9674,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ENEMY_REPOP_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -10304,6 +10341,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cNetGameServer;
     public:
         class MyDTI;
     public:
@@ -10951,6 +10989,7 @@ namespace nUserSession {
     class CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIItemAppraise;
     public:
         class MyDTI;
     public:
@@ -11692,6 +11731,7 @@ namespace nUserSession {
     class CPacket_S2C_GACHA_BUY_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIGachaAnnounce;
     public:
         class MyDTI;
     public:
@@ -11890,6 +11930,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GAME_SERVER_CERT_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12033,6 +12074,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GATHERING_ENEMY_APPEAR_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12216,6 +12258,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cGUIExtNetMgr;
         friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
@@ -12262,6 +12305,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIJobOrbTree;
     public:
         class MyDTI;
     public:
@@ -14358,6 +14402,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -14544,6 +14589,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::cTalkStateAcceptReward;
     public:
         class MyDTI;
     public:
@@ -14728,6 +14774,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIItemAppraise;
     public:
         class MyDTI;
     public:
@@ -14921,6 +14968,7 @@ namespace nUserSession {
         friend class ::cEndContentsManager;
         friend class ::cSeedGameSvConnection;
         friend class ::cTalkStateEndQuest;
+        friend class ::uGUIMissionInfo;
         friend class ::uGUIPopRmcQuestInfo;
     public:
         class MyDTI;
@@ -15165,6 +15213,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIRimWarp;
     public:
         class MyDTI;
     public:
@@ -15309,6 +15358,8 @@ namespace nUserSession {
     {
         friend class ::cNetGameServer;
         friend class ::sAreaExt;
+        friend class ::sCaplinkManager;
+        friend class ::uGUIRetrySelect;
     public:
         class MyDTI;
     public:
@@ -15456,6 +15507,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_GP_DETAIL_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIGPShopDialog;
     public:
         class MyDTI;
     public:
@@ -15502,6 +15554,7 @@ namespace nUserSession {
     {
         friend class ::cSeedGameSvConnection;
         friend class ::sItemManager;
+        friend class ::uGUIGPShopDialog;
     public:
         class MyDTI;
     public:
@@ -15730,6 +15783,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES : public ::CPacketDataBase
     {
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
@@ -15776,6 +15830,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_ITEM_STORAGE_INFO_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIBoxGachaInfo;
     public:
         class MyDTI;
     public:
@@ -15874,6 +15929,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES : public ::CPacketDataBase
     {
+        friend class ::uGUIJobExam;
     public:
         class MyDTI;
     public:
@@ -16193,6 +16249,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_LIGHT_QUEST_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cLightQuestManager;
         friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
     public:
@@ -17027,6 +17084,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIQuestReward;
     public:
         class MyDTI;
     public:
@@ -18966,6 +19024,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -19325,6 +19384,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_RENTED_PAWN_DATA_RES : public ::CPacketDataBase
     {
         friend class ::cMenuPawnReturn;
+        friend class ::uGUIPawnReview;
     public:
         class MyDTI;
     public:
@@ -19725,7 +19785,9 @@ namespace nUserSession {
     class CPacket_S2C_GET_SERVER_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cMenuServerList;
+        friend class ::cNetGameServer;
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIServerSelectSMENUserver;
     public:
         class MyDTI;
     public:
@@ -19859,6 +19921,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -21452,6 +21515,7 @@ namespace nUserSession {
     class CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIGPShop;
     public:
         class MyDTI;
     public:
@@ -21543,6 +21607,7 @@ namespace nUserSession {
     class CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIGPShop;
     public:
         class MyDTI;
     public:
@@ -22377,6 +22442,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_JOB_ORDER_COMPLETE_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -22473,6 +22539,7 @@ namespace nUserSession {
     class CPacket_S2C_JOB_VALUE_SHOP_GET_LINEUP_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::uGUIPPShop;
     public:
         class MyDTI;
     public:
@@ -23162,6 +23229,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES : public ::CPacketDataBase
     {
+        friend class ::cLightQuestManager;
         friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
@@ -23971,7 +24039,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_MAIL_SEND_NTC : public ::CPacketDataBase
     {
-        friend class ::cSeedGameSvConnection;
+        friend class ::cNetGameServer;
     public:
         class MyDTI;
     public:
@@ -25635,6 +25703,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PARTY_INVITE_NTC : public ::CPacketDataBase
     {
+        friend class ::cNetGameServer;
     public:
         class MyDTI;
     public:
@@ -25893,6 +25962,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PARTY_JOIN_NTC : public ::CPacketDataBase
     {
+        friend class ::cNetGameServer;
     public:
         class MyDTI;
     public:
@@ -26330,6 +26400,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PARTY_QUEST_COMPLETE_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cQuestPartyManager;
     public:
         class MyDTI;
     public:
@@ -27185,6 +27256,7 @@ namespace nUserSession {
     class CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_INFO_RES : public ::CPacketDataBase
     {
         friend class ::cTalkStatePawnExpeditionSally;
+        friend class ::uGUIPawnExpedition;
         friend class ::uGUIPopBuffBonus;
     public:
         class MyDTI;
@@ -29261,6 +29333,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_QUEST_PHASE_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cQuestPhaseManager;
     public:
         class MyDTI;
     public:
@@ -29402,6 +29475,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE : public ::CPacketDataBase
     {
+        friend class ::sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -30375,6 +30449,7 @@ namespace nUserSession {
     class CPacket_S2C_RANKING_DATA_RANK_RES : public ::CPacketDataBase
     {
         friend class ::cSeedGameSvConnection;
+        friend class ::sQuestManagerExt;
     public:
         class MyDTI;
     public:
@@ -34744,7 +34819,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_SYSTEM_MAIL_SEND_NTC : public ::CPacketDataBase
     {
-        friend class ::cSeedGameSvConnection;
+        friend class ::cNetGameServer;
     public:
         class MyDTI;
     public:
@@ -34873,6 +34948,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cMenuTraining;
         friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
@@ -35095,6 +35171,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_UPDATE_CHARACTER_JOB_POINT_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -37948,9 +38025,6 @@ inline const CClanShopInfo& nUserSession::CPacket_S2C_CLAN_SHOP_GET_FUNCTION_ITE
 
 inline void* nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::CPacket_S2C_CLAN_UPDATE_COMMON_NTC() : m_usError(static_cast<u16>(0)) {
 }
 
 inline void* nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::operator new(size_t sz, void* p_addr) {
@@ -44779,6 +44853,24 @@ inline nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::CPacket_S2C_WEATHER_UPDA
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline u32 nUserSession::CPacket_S2C_ABILITY_SET_NTC::CharacterId() const {
+    return m_unCharacterId;
+}
+
+inline s32 nUserSession::CPacket_S2C_ABILITY_SET_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+            if (::nPacket::Read(*pPacket, m_AbilityData) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_ACHIEVEMENT_COMPLETE_NTC::AchievementIdList() {
     return m_AchievementIdList;
 }
@@ -45106,6 +45198,47 @@ inline s32 nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::Result() const {
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_AREA_CHANGE_RES::Error() const {
+    return m_usError;
+}
+
+inline b8 nUserSession::CPacket_S2C_AREA_CHANGE_RES::IsBase() const {
+    return m_bIsBase;
+}
+
+inline s32 nUserSession::CPacket_S2C_AREA_CHANGE_RES::Result() const {
+    return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_AREA_CHANGE_RES::StageNo() const {
+    return m_unStageNo;
+}
+
+inline u32 nUserSession::CPacket_S2C_AREA_POINT_UP_NTC::AddPoint() const {
+    return m_unAddPoint;
+}
+
+inline u32 nUserSession::CPacket_S2C_AREA_POINT_UP_NTC::AddPointByCharge() const {
+    return m_unAddPointByCharge;
+}
+
+inline u32 nUserSession::CPacket_S2C_AREA_POINT_UP_NTC::AreaID() const {
+    return m_unAreaID;
+}
+
+inline b8 nUserSession::CPacket_S2C_AREA_POINT_UP_NTC::CanRankUp() const {
+    return m_bCanRankUp;
+}
+
+inline u32 nUserSession::CPacket_S2C_AREA_POINT_UP_NTC::TotalPoint() const {
+    return m_unTotalPoint;
+}
+
+inline u32 nUserSession::CPacket_S2C_AREA_POINT_UP_NTC::WeekPoint() const {
+    // unproven
+    return m_unWeekPoint;
+}
+
 inline MtTypedArray<CDataAreaRank>& nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::AreaRankList() {
     return m_AreaRankList;
 }
@@ -45120,6 +45253,23 @@ inline s32 nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::ReadPacket(CPacket*
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_AREA_RANK_UP_RES::Error() const {
+    return this->m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_AREA_RANK_UP_RES::NextAreaPoint() const {
+    return this->m_unNextAreaPoint;
+}
+
+inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_AREA_RANK_UP_RES::ReleaseWarpList() {
+    // unproven
+    return this->m_ReleaseWarpList;
+}
+
+inline s32 nUserSession::CPacket_S2C_AREA_RANK_UP_RES::Result() const {
+    return this->m_nResult;
 }
 
 inline u16 nUserSession::CPacket_S2C_AREA_WARP_RES::Error() const {
@@ -45287,6 +45437,11 @@ inline u16 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::Error() const {
     return m_usError;
 }
 
+inline MtTypedArray<CDataBazaarItemNumOfExhibitionInfo>& nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::ItemList() {
+    // unproven
+    return m_ItemList;
+}
+
 inline s32 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
@@ -45299,6 +45454,11 @@ inline s32 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::ReadPacket(CPacke
     } else {
         return 0;
     }
+}
+
+inline s32 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::Result() const {
+    // unproven
+    return m_nResult;
 }
 
 inline u16 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_PRICE_LIMIT_RES::Error() const {
@@ -45383,6 +45543,10 @@ inline s32 nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES::ReadPacket(CPa
     } else {
         return 0;
     }
+}
+
+inline u64 nUserSession::CPacket_S2C_BAZAAR_RE_EXHIBIT_RES::BazaarId() const {
+    return m_ullBazaarId;
 }
 
 inline u16 nUserSession::CPacket_S2C_BAZAAR_RE_EXHIBIT_RES::Error() const {
@@ -45918,6 +46082,34 @@ inline s32 nUserSession::CPacket_S2C_CHARACTER_GOLDEN_REVIVE_RES::Result() const
     return m_nResult;
 }
 
+inline u32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE::CharacterID() const {
+    return this->m_unCharacterID;
+}
+
+inline CCharacterLevelParam& nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE::CharacterLevelParam() {
+    return this->m_CharacterLevelParam;
+}
+
+inline u8 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE::Job() const {
+    return this->m_ucJob;
+}
+
+inline u32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE::Level() const {
+    return this->m_unLevel;
+}
+
+inline u32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE::AddJobPoint() const {
+    return m_unAddJobPoint;
+}
+
+inline u32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE::Level() const {
+    return m_unLevel;
+}
+
+inline u32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE::TotalJobPoint() const {
+    return m_unTotalJobPoint;
+}
+
 inline s32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_OTHER_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
@@ -46095,6 +46287,14 @@ inline s32 nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::Result() const {
     return m_nResult;
 }
 
+inline const CClanConciergeInfo& nUserSession::CPacket_S2C_CLAN_BASE_GET_INFO_RES::ConciergeInfo() const {
+    return m_ConciergeInfo;
+}
+
+inline u16 nUserSession::CPacket_S2C_CLAN_BASE_GET_INFO_RES::Error() const {
+    return m_usError;
+}
+
 inline CPawnExpeditionInformation& nUserSession::CPacket_S2C_CLAN_BASE_GET_INFO_RES::PawnExpeditionInfo() {
     return m_PawnExpeditionInfo;
 }
@@ -46264,6 +46464,10 @@ inline s32 nUserSession::CPacket_S2C_CLAN_EXPEL_MEMBER_RES::ReadPacket(CPacket* 
     }
 }
 
+inline MtTypedArray<CDataClanHistoryElement>& nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::ClanHistoryList() {
+    return m_ClanHistoryList;
+}
+
 inline u16 nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::Error() const {
     return m_usError;
 }
@@ -46429,6 +46633,7 @@ inline s32 nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::ReadPacket(CPa
 }
 
 inline s32 nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::Result() const {
+    // unproven
     return m_nResult;
 }
 
@@ -46533,6 +46738,10 @@ inline s32 nUserSession::CPacket_S2C_CLAN_JOIN_NOTICE::ReadPacket(CPacket* pPack
     } else {
         return 0;
     }
+}
+
+inline CClanMemberInfo& nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::SelfInfo() {
+    return m_SelfInfo;
 }
 
 inline s32 nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::ReadPacket(CPacket* pPacket) {
@@ -47141,6 +47350,14 @@ inline u16 nUserSession::CPacket_S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES::Error
     return m_usError;
 }
 
+inline nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::CPacket_S2C_CLAN_UPDATE_COMMON_NTC() : m_usError(0u), m_bIsReceived(false) {
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::DTI);
+}
+
 inline s32 nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         m_bIsReceived = true;
@@ -47168,6 +47385,28 @@ inline s32 nUserSession::CPacket_S2C_CLAN_UPDATE_RES::ReadPacket(CPacket* pPacke
 }
 
 inline s32 nUserSession::CPacket_S2C_CLAN_UPDATE_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_CLIENT_CHALLENGE_RES::Error() const {
+    // unproven
+    return m_usError;
+}
+
+inline auto nUserSession::CPacket_S2C_CLIENT_CHALLENGE_RES::PasswordEnc() -> u8(&)[62] {
+    return m_ucPasswordEnc;
+}
+
+inline u8 nUserSession::CPacket_S2C_CLIENT_CHALLENGE_RES::PasswordEncSize() const {
+    return m_ucPasswordEncSize;
+}
+
+inline u8 nUserSession::CPacket_S2C_CLIENT_CHALLENGE_RES::PasswordSrcSize() const {
+    return m_ucPasswordSrcSize;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLIENT_CHALLENGE_RES::Result() const {
+    // unproven
     return m_nResult;
 }
 
@@ -47407,6 +47646,10 @@ inline s32 nUserSession::CPacket_S2C_CUSTOM_SKILL_SET_NTC::ReadPacket(CPacket* p
     }
 }
 
+inline u32 nUserSession::CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE::CycleContentsScheduleId() const {
+    return m_unCycleContentsScheduleId;
+}
+
 inline s32 nUserSession::CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_unCycleContentsScheduleId) != 0) {
@@ -47625,6 +47868,20 @@ inline s32 nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::ReadPacket(CPacket* 
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::Error() const {
+    // unproven
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::Result() const {
+    // unproven
+    return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::QuestScheduleId() const {
+    return m_unQuestScheduleId;
+}
+
 inline s32 nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_unQuestScheduleId) != 0) {
@@ -47826,6 +48083,14 @@ inline s32 nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::Result()
     return m_nResult;
 }
 
+inline u32 nUserSession::CPacket_S2C_ENEMY_BREAK_REGION_NTC::RegionNo() const {
+    return m_unRegionNo;
+}
+
+inline u32 nUserSession::CPacket_S2C_ENEMY_BREAK_REGION_NTC::SetId() const {
+    return m_unSetId;
+}
+
 inline s32 nUserSession::CPacket_S2C_ENEMY_DIE_NTC::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_LayoutId.m_unStageID) != 0) {
@@ -47908,6 +48173,10 @@ inline s32 nUserSession::CPacket_S2C_ENEMY_KILL_RES::ReadPacket(CPacket* pPacket
     } else {
         return 0;
     }
+}
+
+inline u32 nUserSession::CPacket_S2C_ENEMY_REPOP_NOTICE::WaitSecond() const {
+    return m_unWaitSecond;
 }
 
 inline s32 nUserSession::CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE_NTC::ReadPacket(CPacket* pPacket) {
@@ -48674,6 +48943,14 @@ inline s32 nUserSession::CPacket_S2C_FINISH_LANTERN_OTHER_NOTICE::ReadPacket(CPa
     }
 }
 
+inline MtTypedArray<CDataFortDefenseNoticeData>& nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::FortDefenseNoticeDataList() {
+    return m_FortDefenseNoticeDataList;
+}
+
+inline MtTypedArray<CDataQuestContentsSituationInfoDetail>& nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::QuestContentsSituationInfoDetailList() {
+    return m_QuestContentsSituationInfoDetailList;
+}
+
 inline s32 nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_FortDefenseNoticeDataList) != 0) {
@@ -48804,6 +49081,46 @@ inline s32 nUserSession::CPacket_S2C_GACHA_LIST_RES::Result() const {
     return m_nResult;
 }
 
+inline u32 nUserSession::CPacket_S2C_GAIN_CHARACTER_PARAM_NTC::AttackGain() const {
+    return this->m_unAttackGain;
+}
+
+inline u32 nUserSession::CPacket_S2C_GAIN_CHARACTER_PARAM_NTC::CharacterId() const {
+    return this->m_unCharacterId;
+}
+
+inline u32 nUserSession::CPacket_S2C_GAIN_CHARACTER_PARAM_NTC::DefenseGain() const {
+    // unproven
+    return this->m_unDefenseGain;
+}
+
+inline u32 nUserSession::CPacket_S2C_GAIN_CHARACTER_PARAM_NTC::HpMaxGain() const {
+    return this->m_unHpMaxGain;
+}
+
+inline u32 nUserSession::CPacket_S2C_GAIN_CHARACTER_PARAM_NTC::MagicAttackGain() const {
+    return this->m_unMagicAttackGain;
+}
+
+inline u32 nUserSession::CPacket_S2C_GAIN_CHARACTER_PARAM_NTC::MagicDefenseGain() const {
+    // unproven
+    return this->m_unMagicDefenseGain;
+}
+
+inline u32 nUserSession::CPacket_S2C_GAIN_CHARACTER_PARAM_NTC::StaminaMaxGain() const {
+    // unproven
+    return this->m_unStaminaMaxGain;
+}
+
+inline nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::CPacket_S2C_GAME_SERVER_CERT_NOTICE() : m_usError(0), m_ucOpenModulo(), m_ucOpenExpo() {
+    m_bIsReceived = false;
+    m_unOpenHash[4] = 0;
+    m_unOpenHash[3] = 0;
+    m_unOpenHash[2] = 0;
+    m_unOpenHash[1] = 0;
+    m_unOpenHash[0] = 0;
+}
+
 inline s32 nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_GameTimeBaseInfo) != 0) {
@@ -48830,6 +49147,14 @@ inline u32 nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::MoonAgeLoopSec(
 
 inline s32 nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::Result() const {
     return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_GATHERING_ENEMY_APPEAR_NOTICE::EnemyPosId() const {
+    return m_unEnemyPosId;
+}
+
+inline u32 nUserSession::CPacket_S2C_GATHERING_ENEMY_APPEAR_NOTICE::GatheringPosId() const {
+    return m_unGatheringPosId;
 }
 
 inline u16 nUserSession::CPacket_S2C_GET_ABILITY_COST_RES::Error() const {
@@ -49057,6 +49382,14 @@ inline const MtTypedArray<CDataAreaRankUpQuestInfo>& nUserSession::CPacket_S2C_G
     return m_AreaRankUpQuestInfoList;
 }
 
+inline b8 nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::CanRankUp() const {
+    return this->m_bCanRankUp;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::Error() const {
+    return m_usError;
+}
+
 inline u32 nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::LastWeekPoint() const {
     return m_unLastWeekPoint;
 }
@@ -49068,6 +49401,10 @@ inline u32 nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::Point() const {
 
 inline u32 nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::Rank() const {
     return m_unRank;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::Result() const {
+    return m_nResult;
 }
 
 inline const MtTypedArray<CDataBorderSupplyItem>& nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::SupplyItemInfoList() const {
@@ -49501,8 +49838,21 @@ inline u16 nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::Error() const
     return m_usError;
 }
 
+inline b8 nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::IsEnd() const {
+    return m_bIsEnd;
+}
+
+inline MtTypedArray<CDataMDataCraftGradeupRecipe>& nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::RecipeList() {
+    // unproven
+    return this->m_RecipeList;
+}
+
 inline s32 nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::Result() const {
     return m_nResult;
+}
+
+inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::UnknownItemList() {
+    return m_UnknownItemList;
 }
 
 inline u16 nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::Error() const {
@@ -49528,6 +49878,10 @@ inline s32 nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::Rea
 
 inline s32 nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::Result() const {
     return m_nResult;
+}
+
+inline MtTypedArray<CDataCraftSkillRate>& nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::SkillRateList() {
+    return m_SkillRateList;
 }
 
 inline u16 nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::Error() const {
@@ -49583,6 +49937,11 @@ inline u16 nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::Error() const {
     return m_usError;
 }
 
+inline const MtTypedArray<CDataCraftProgress>& nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES::CraftProgressList() const {
+    // unproven
+    return m_CraftProgressList;
+}
+
 inline u8 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES::Category() const {
     return m_ucCategory;
 }
@@ -49601,6 +49960,14 @@ inline u8 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::Category() const {
 
 inline u16 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::Error() const {
     return m_usError;
+}
+
+inline b8 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::IsEnd() const {
+    return m_bIsEnd;
+}
+
+inline MtTypedArray<CDataMDataCraftRecipe>& nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::RecipeList() {
+    return m_RecipeList;
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::Result() const {
@@ -49733,6 +50100,15 @@ inline s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES:
     return m_nResult;
 }
 
+inline MtTypedArray<CDataCycleContentsReward>& nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::CycleContentsRewardList() {
+    // unproven
+    return m_CycleContentsRewardList;
+}
+
+inline b8 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::IsAddRewardBox() const {
+    return m_bIsAddRewardBox;
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::Error() const {
     return m_usError;
 }
@@ -49820,6 +50196,24 @@ inline s32 nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::ReadPacket(CPa
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_DROP_ITEM_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline MtTypedArray<CDataGatheringItemElement>& nUserSession::CPacket_S2C_GET_DROP_ITEM_LIST_RES::ItemList() {
+    // unproven
+    return m_ItemList;
+}
+
+inline CStageLayoutID& nUserSession::CPacket_S2C_GET_DROP_ITEM_LIST_RES::LayoutId() {
+    // unproven
+    return m_LayoutId;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_DROP_ITEM_LIST_RES::Result() const {
     return m_nResult;
 }
 
@@ -49974,6 +50368,10 @@ inline u16 nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::Error() cons
     return m_usError;
 }
 
+inline MtTypedArray<CDataFreeRentalPawnList>& nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::FreeRentalPawnList() {
+    return m_FreeRentalPawnList;
+}
+
 inline s32 nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
@@ -50084,6 +50482,10 @@ inline s32 nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::ReadPacket(CPacket* pPac
 
 inline u16 nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::Error() const {
     return m_usError;
+}
+
+inline const MtTypedArray<CDataGPPeriod>& nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::GPPeriodList() const {
+    return m_GPPeriodList;
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::ReadPacket(CPacket* pPacket) {
@@ -50236,6 +50638,11 @@ inline u16 nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::Error() const {
     return m_usError;
 }
 
+inline ActiveJobOrderVec& nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::ActiveJobOrderList() {
+    // unproven
+    return m_ActiveJobOrderList;
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::Error() const {
     return m_usError;
 }
@@ -50284,6 +50691,7 @@ inline s32 nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::ReadPacke
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::Result() const {
+    // unproven
     return m_nResult;
 }
 
@@ -50395,6 +50803,10 @@ inline s32 nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::ReadPacket(CPacke
 
 inline s32 nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::Result() const {
     return m_nResult;
+}
+
+inline b8 nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::GpCompleteEnable() const {
+    return m_bGpCompleteEnable;
 }
 
 inline nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE() : m_usError(0), m_unCharacterID(0), m_Context(), m_bIsReceived(false) {
@@ -50639,6 +51051,38 @@ inline u16 nUserSession::CPacket_S2C_GET_MYPAWN_LIST_RES::Error() const {
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_MYPAWN_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::AbilityCostMax() const {
+    return m_unAbilityCostMax;
+}
+
+inline MtTypedArray<CDataAchieveCategoryStatus>& nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::AchieveCategoryStatusList() {
+    return m_AchieveCategoryStatusList;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::Error() const {
+    return m_usError;
+}
+
+inline MtTypedArray<CDataHistoryElement>& nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::HistoryElementList() {
+    return m_HistoryElementList;
+}
+
+inline MtTypedArray<CDataJobOrbTreeStatus>& nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::JobOrbTreeStatusList() {
+    return m_JobOrbTreeStatusList;
+}
+
+inline const char* nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::OnlineId() const {
+    return m_wstrOnlineId;
+}
+
+inline MtTypedArray<CDataOrbPageStatus>& nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::OrbStatusList() {
+    return m_OrbStatusList;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::Result() const {
     return m_nResult;
 }
 
@@ -51394,6 +51838,15 @@ inline s32 nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::Result() const {
 
 inline u16 nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::Error() const {
     return m_usError;
+}
+
+inline MtTypedArray<CDataQuestId>& nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::QuestIdList() {
+    // unproven
+    return m_QuestIdList;
+}
+
+inline u8 nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::QuestType() const {
+    return m_ucQuestType;
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::ReadPacket(CPacket* pPacket) {
@@ -52401,6 +52854,11 @@ inline s32 nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::Result() const {
     return m_nResult;
 }
 
+inline MtTypedArray<CDataWarpPoint>& nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::WarpPointList() {
+    // unproven
+    return m_WarpPointList;
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_WORLD_INFO_RES::Error() const {
     return m_usError;
 }
@@ -52522,6 +52980,10 @@ inline u16 nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::Error() c
     return m_usError;
 }
 
+inline MtTypedArray<CDataGPCourseAvailable>& nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::Items() {
+    return m_Items;
+}
+
 inline s32 nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_unResult) != 0) {
@@ -52538,6 +53000,10 @@ inline s32 nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::ReadPacke
 
 inline u16 nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::Error() const {
     return m_usError;
+}
+
+inline MtTypedArray<CDataGPCourseValid>& nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::Items() {
+    return m_Items;
 }
 
 inline s32 nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::ReadPacket(CPacket* pPacket) {
@@ -52920,6 +53386,11 @@ inline s32 nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::ReadPacket(
     }
 }
 
+inline CCommunityCharacterBaseInfo& nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::InviterInfo() {
+    // unproven
+    return m_InviterInfo;
+}
+
 inline u16 nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES::Error() const {
     return m_usError;
 }
@@ -53028,6 +53499,7 @@ inline s32 nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::ReadPacke
 }
 
 inline s32 nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::Result() const {
+    // unproven
     return m_nResult;
 }
 
@@ -53038,6 +53510,14 @@ inline s32 nUserSession::CPacket_S2C_INSTANCE_AREA_RESET_NTC::ReadPacket(CPacket
     } else {
         return 0;
     }
+}
+
+inline u32 nUserSession::CPacket_S2C_JOB_ORDER_COMPLETE_NTC::RewardNo() const {
+    return m_unRewardNo;
+}
+
+inline u8 nUserSession::CPacket_S2C_JOB_ORDER_COMPLETE_NTC::RewardType() const {
+    return m_ucRewardType;
 }
 
 inline u16 nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::Error() const {
@@ -53340,6 +53820,18 @@ inline s32 nUserSession::CPacket_S2C_LOADING_GET_INFO_RES::Result() const {
     return m_nResult;
 }
 
+inline u32 nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_NOTICE::HandleId() const {
+    return m_unHandleId;
+}
+
+inline const char* nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_NOTICE::Message() const {
+    return m_wstrMessage;
+}
+
+inline u8 nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_NOTICE::Type() const {
+    return m_ucType;
+}
+
 inline u16 nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::Error() const {
     return m_usError;
 }
@@ -53354,6 +53846,18 @@ inline s32 nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::ReadPacket(CPacket* pPa
     } else {
         return 0;
     }
+}
+
+inline u32 nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::CharacterID() const {
+    return m_unCharacterID;
+}
+
+inline MtMemoryStream& nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::Data() {
+    return m_Data;
+}
+
+inline u8 nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::OnlineStatus() const {
+    return m_ucOnlineStatus;
 }
 
 inline u16 nUserSession::CPacket_S2C_LOBBY_JOIN_RES::Error() const {
@@ -53612,6 +54116,10 @@ inline nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::CPacket_S2C_MAIL_GET_TEXT_RE
 
 inline u16 nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::Error() const {
     return m_usError;
+}
+
+inline const char* nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::MailText() const {
+    return m_wstrMailText;
 }
 
 inline s32 nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::ReadPacket(CPacket* pPacket) {
@@ -53898,6 +54406,30 @@ inline s32 nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_NOT
     }
 }
 
+inline u32 nUserSession::CPacket_S2C_OPEN_UI_NTC::ArgNum1() const {
+    return m_unArgNum1;
+}
+
+inline MtTypedArray<CDataUIListCommand>& nUserSession::CPacket_S2C_OPEN_UI_NTC::Commands() {
+    return m_Commands;
+}
+
+inline MtTypedArray<CDataUIListElement>& nUserSession::CPacket_S2C_OPEN_UI_NTC::Elements() {
+    return m_Elements;
+}
+
+inline const char* nUserSession::CPacket_S2C_OPEN_UI_NTC::TitleEN() const {
+    return m_wstrTitleEN;
+}
+
+inline const char* nUserSession::CPacket_S2C_OPEN_UI_NTC::TitleJP() const {
+    return m_wstrTitleJP;
+}
+
+inline u16 nUserSession::CPacket_S2C_OPEN_UI_NTC::Type() const {
+    return m_usType;
+}
+
 inline u16 nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::Error() const {
     return m_usError;
 }
@@ -54065,6 +54597,26 @@ inline s32 nUserSession::CPacket_S2C_PARTY_GET_CONTENT_NUMBER_RES::ReadPacket(CP
     }
 }
 
+inline u8 nUserSession::CPacket_S2C_PARTY_INVITE_ACCEPT_NTC::MemberIndex() const {
+    return m_ucMemberIndex;
+}
+
+inline u32 nUserSession::CPacket_S2C_PARTY_INVITE_ACCEPT_NTC::PartyId() const {
+    return m_unPartyId;
+}
+
+inline u32 nUserSession::CPacket_S2C_PARTY_INVITE_ACCEPT_NTC::PositionId() const {
+    return m_unPositionId;
+}
+
+inline u16 nUserSession::CPacket_S2C_PARTY_INVITE_ACCEPT_NTC::ServerId() const {
+    return m_usServerId;
+}
+
+inline u32 nUserSession::CPacket_S2C_PARTY_INVITE_ACCEPT_NTC::StageId() const {
+    return m_unStageId;
+}
+
 inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_NTC::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
@@ -54228,6 +54780,11 @@ inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_FAIL_NTC::Result() const {
     return m_nResult;
 }
 
+inline MtTypedArray<CDataPartyMemberMinimum>& nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::MemberMinimum() {
+    // unproven
+    return m_MemberMinimum;
+}
+
 inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) == 0) {
         return 0;
@@ -54303,6 +54860,10 @@ inline u16 nUserSession::CPacket_S2C_PARTY_INVITE_RES::Error() const {
 
 inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_RES::Result() const {
     return m_nResult;
+}
+
+inline MtTypedArray<CDataPartyMember>& nUserSession::CPacket_S2C_PARTY_JOIN_NTC::PartyMember() {
+    return m_PartyMember;
 }
 
 inline s32 nUserSession::CPacket_S2C_PARTY_JOIN_NTC::ReadPacket(CPacket* pPacket) {
@@ -54422,6 +54983,10 @@ inline s32 nUserSession::CPacket_S2C_PARTY_MEMBER_SESSION_STATUS_NTC::ReadPacket
     } else {
         return 0;
     }
+}
+
+inline u8 nUserSession::CPacket_S2C_PARTY_MEMBER_SESSION_STATUS_NTC::SessionStatus() const {
+    return m_ucSessionStatus;
 }
 
 inline u32 nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::CharacterId() const {
@@ -54646,6 +55211,7 @@ inline s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_R
 }
 
 inline s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::Result() const {
+    // unproven
     return m_nResult;
 }
 
@@ -54742,6 +55308,61 @@ inline s32 nUserSession::CPacket_S2C_PAWN_GOLDEN_REVIVE_RES::ReadPacket(CPacket*
 
 inline s32 nUserSession::CPacket_S2C_PAWN_GOLDEN_REVIVE_RES::Result() const {
     return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_EXP_UP_NOTICE::AddExp() const {
+    return m_unAddExp;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_EXP_UP_NOTICE::ExtraBonusExp() const {
+    return m_unExtraBonusExp;
+}
+
+inline u8 nUserSession::CPacket_S2C_PAWN_JOB_EXP_UP_NOTICE::Job() const {
+    return m_ucJob;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_EXP_UP_NOTICE::PawnID() const {
+    // unproven
+    return m_unPawnID;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_EXP_UP_NOTICE::TotalExp() const {
+    // unproven
+    return m_unTotalExp;
+}
+
+inline u8 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_MEMBER_NOTICE::Job() const {
+    return m_ucJob;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_MEMBER_NOTICE::Level() const {
+    return m_unLevel;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_MEMBER_NOTICE::PawnID() const {
+    return m_unPawnID;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::AddJobPoint() const {
+    return m_unAddJobPoint;
+}
+
+inline u8 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::Job() const {
+    // unproven
+    return m_ucJob;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::Level() const {
+    return m_unLevel;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::PawnID() const {
+    return m_unPawnID;
+}
+
+inline u32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::TotalJobPoint() const {
+    return m_unTotalJobPoint;
 }
 
 inline u16 nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::Error() const {
@@ -54961,6 +55582,10 @@ inline s32 nUserSession::CPacket_S2C_PING_RES::ReadPacket(CPacket* pPacket) {
 
 inline s32 nUserSession::CPacket_S2C_PING_RES::Result() const {
     return m_nResult;
+}
+
+inline u64 nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::PlayEndDateTime() const {
+    return m_ullPlayEndDateTime;
 }
 
 inline s32 nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -55199,6 +55824,10 @@ inline s32 nUserSession::CPacket_S2C_PLAY_START_RES::Result() const {
     return m_nResult;
 }
 
+inline u64 nUserSession::CPacket_S2C_PLAY_START_TIMER_NOTICE::PlayEndDateTime() const {
+    return m_ullPlayEndDateTime;
+}
+
 inline s32 nUserSession::CPacket_S2C_PLAY_START_TIMER_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_ullPlayEndDateTime) != 0) {
@@ -55300,6 +55929,10 @@ inline s32 nUserSession::CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RES::ReadPacket(CP
 
 inline s32 nUserSession::CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RES::Result() const {
     return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_QUEST_CANCEL_NOTICE::QuestScheduleId() const {
+    return m_unQuestScheduleId;
 }
 
 inline s32 nUserSession::CPacket_S2C_QUEST_CANCEL_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -55463,6 +56096,14 @@ inline s32 nUserSession::CPacket_S2C_QUEST_ORDER_RES::Result() const {
     return m_nResult;
 }
 
+inline u32 nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::GroupId() const {
+    return m_unGroupId;
+}
+
+inline u32 nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::PhaseId() const {
+    return m_unPhaseId;
+}
+
 inline s32 nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_unGroupId) != 0) {
@@ -55505,6 +56146,10 @@ inline s32 nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::ReadPacket(CPacket* 
 
 inline u16 nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::Error() const {
     return m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::QuestScheduleId() const {
+    return m_unQuestScheduleId;
 }
 
 inline u32 nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE::QuestScheduleId() const {
@@ -55667,6 +56312,14 @@ inline s32 nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::ReadPacket(CPacket* 
     } else {
         return 0;
     }
+}
+
+inline MtTypedArray<CDataQuestContentsSituationInfoDetail>& nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::QuestContentsSituationInfoDetailList() {
+    return m_QuestContentsSituationInfoDetailList;
+}
+
+inline MtTypedArray<CDataRaidBossNoticeData>& nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::RaidBossNoticeDataList() {
+    return m_RaidBossNoticeDataList;
 }
 
 inline s32 nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -56159,6 +56812,23 @@ inline s32 nUserSession::CPacket_S2C_RENT_REGISTERED_PAWN_RES::Result() const {
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES::Error() const {
+    return m_usError;
+}
+
+inline const MtTypedArray<CDataReleaseElement>& nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES::ReleaseElementList() const {
+    return m_ReleaseElementList;
+}
+
+inline MtTypedArray<CDataReleaseElement>& nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES::ReleaseElementList() {
+    // unproven
+    return m_ReleaseElementList;
+}
+
+inline s32 nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES::Result() const {
+    return m_nResult;
+}
+
 inline const char* nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES::Address() const {
     return m_wstrAddress.ptr();
 }
@@ -56302,6 +56972,10 @@ inline s32 nUserSession::CPacket_S2C_SELL_ITEM_RES::Result() const {
     return m_nResult;
 }
 
+inline MtTypedArray<CDataOrderConditionInfo>& nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::OrderConditionInfoList() {
+    return this->m_OrderConditionInfoList;
+}
+
 inline s32 nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_OrderConditionInfoList) != 0) {
@@ -56328,6 +57002,10 @@ inline s32 nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_RES:
     } else {
         return 0;
     }
+}
+
+inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE::QuestScheduleIdList() {
+    return m_QuestScheduleIdList;
 }
 
 inline s32 nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -57635,6 +58313,18 @@ inline CWallet& nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::UpdateWa
     return m_UpdateWallet;
 }
 
+inline u32 nUserSession::CPacket_S2C_UPDATE_CHARACTER_JOB_POINT_NOTICE::AddJobPoint() const {
+    return m_unAddJobPoint;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_CHARACTER_JOB_POINT_NOTICE::ExtraBonusPoint() const {
+    return m_unExtraBonusPoint;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_CHARACTER_JOB_POINT_NOTICE::TotalJobPoint() const {
+    return m_unTotalJobPoint;
+}
+
 inline u32 nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::CharacterId() const {
     return m_unCharacterId;
 }
@@ -57839,6 +58529,26 @@ inline s32 nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::Result() const 
     return m_nResult;
 }
 
+inline u32 nUserSession::CPacket_S2C_UPDATE_PAWN_JOB_POINT_NOTICE::AddJobPoint() const {
+    return m_unAddJobPoint;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_PAWN_JOB_POINT_NOTICE::ExtraBonusPoint() const {
+    return m_unExtraBonusPoint;
+}
+
+inline u8 nUserSession::CPacket_S2C_UPDATE_PAWN_JOB_POINT_NOTICE::Job() const {
+    return m_ucJob;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_PAWN_JOB_POINT_NOTICE::PawnID() const {
+    return m_unPawnID;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_PAWN_JOB_POINT_NOTICE::TotalJobPoint() const {
+    return m_unTotalJobPoint;
+}
+
 inline u32 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE::PawnID() const {
     return m_unPawnID;
 }
@@ -57912,6 +58622,26 @@ inline s32 nUserSession::CPacket_S2C_UPDATE_PAWN_SHARE_RANGE_RES::ReadPacket(CPa
     } else {
         return 0;
     }
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_PLAY_POINT_NOTICE::ExtraBonusPoint() const {
+    return m_unExtraBonusPoint;
+}
+
+inline u8 nUserSession::CPacket_S2C_UPDATE_PLAY_POINT_NOTICE::Job() const {
+    return m_ucJob;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_PLAY_POINT_NOTICE::TotalPoint() const {
+    return m_unTotalPoint;
+}
+
+inline u8 nUserSession::CPacket_S2C_UPDATE_PLAY_POINT_NOTICE::Type() const {
+    return m_ucType;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_PLAY_POINT_NOTICE::UpdatePoint() const {
+    return m_unUpdatePoint;
 }
 
 inline nUserSession::CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE::CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE() {

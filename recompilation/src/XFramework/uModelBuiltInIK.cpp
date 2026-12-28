@@ -18,11 +18,6 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) bool uModel::adjustFoot(uModel::Joint* pjnt, const MtVector3& world_rootpos) {
-    DDON_STUB("uModel::adjustFoot")
-    return {};
-}
-
 void uModel::calcBuiltInIK() {
     if (mpModel == nullptr) {
         return;
@@ -180,6 +175,21 @@ void uModel::calcBuiltInIK() {
     mJoint[0].mTrans.y -= wfactor;
 }
 
+__attribute__((weak)) void uModel::calcIkFoot2(const MtMatrix& nullmat, u32 jnt_no, f32 uprev, f32 rotrev, bool frontup) {
+    DDON_STUB("uModel::calcIkFoot2")
+    /* stub */
+}
+
+__attribute__((weak)) void uModel::calcIkFoot3(const MtMatrix& nullmat, u32 jnt_no, f32 rotrev) {
+    DDON_STUB("uModel::calcIkFoot3")
+    /* stub */
+}
+
+__attribute__((weak)) void uModel::calcIkFoot(const MtMatrix& nullmat, u32 jnt_no, f32 uprev, f32 rotrev) {
+    DDON_STUB("uModel::calcIkFoot")
+    /* stub */
+}
+
 __attribute__((weak)) void uModel::calcIkHand(const MtMatrix& nullmat, u32 jnt_no, f32 rotrev, bool old, bool frontup) {
     DDON_STUB("uModel::calcIkHand")
     /* stub */
@@ -192,21 +202,6 @@ __attribute__((weak)) void uModel::calcIkHand2(const MtMatrix& nullmat, u32 jnt_
 
 __attribute__((weak)) void uModel::calcIkHand7(const MtMatrix& nullmat, u32 jnt_no, f32 rotrev, bool hand_flag, bool frontup) {
     DDON_STUB("uModel::calcIkHand7")
-    /* stub */
-}
-
-__attribute__((weak)) void uModel::calcIkFoot(const MtMatrix& nullmat, u32 jnt_no, f32 uprev, f32 rotrev) {
-    DDON_STUB("uModel::calcIkFoot")
-    /* stub */
-}
-
-__attribute__((weak)) void uModel::calcIkFoot2(const MtMatrix& nullmat, u32 jnt_no, f32 uprev, f32 rotrev, bool frontup) {
-    DDON_STUB("uModel::calcIkFoot2")
-    /* stub */
-}
-
-__attribute__((weak)) void uModel::calcIkFoot3(const MtMatrix& nullmat, u32 jnt_no, f32 rotrev) {
-    DDON_STUB("uModel::calcIkFoot3")
     /* stub */
 }
 
@@ -228,5 +223,10 @@ __attribute__((weak)) void uModel::calcIk(const MtMatrix& nullmat, u32 jnt_no, u
 __attribute__((weak)) void uModel::calcIk2(const MtMatrix& nullmat, u32 jnt_no, u32 type) {
     DDON_STUB("uModel::calcIk2")
     /* stub */
+}
+
+__attribute__((weak)) bool uModel::adjustFoot(uModel::Joint* pjnt, const MtVector3& world_rootpos) {
+    DDON_STUB("uModel::adjustFoot")
+    return {};
 }
 

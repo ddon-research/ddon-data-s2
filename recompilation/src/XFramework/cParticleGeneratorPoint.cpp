@@ -26,8 +26,12 @@ namespace nEffect { s32 calcCullingRate(const rEffectList::EFL_PARAM_CULLING& Cu
 using u32 = unsigned int;
 namespace nEffect { MtColor calcKeyframeColor(nEffect::KEYFRAME_INDEX* pIndex, u32 Frame, u32 Rate); }
 
-const MtDTI& cParticleGeneratorPoint::getDTI() const {
-    return cParticleGeneratorPoint::DTI;
+inline cParticleGeneratorPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cParticleGeneratorPoint::MyDTI cParticleGeneratorPoint::DTI("cParticleGeneratorPoint", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
+
+MtObject* cParticleGeneratorPoint::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorPoint;
 }
 
 void* cParticleGeneratorPoint::operator new(size_t sz, u32 align) {
@@ -76,6 +80,66 @@ void cParticleGeneratorPoint::draw(cDraw* pDraw, s32 Transparency, u8*) {
             drawParticlePointLoop(pDraw, Transparency);
         }
     }
+}
+
+__attribute__((weak)) void cParticleGeneratorPoint::drawParticlePointLoop(cDraw* pDraw, s32 Transparency) {
+    DDON_STUB("cParticleGeneratorPoint::drawParticlePointLoop")
+    /* stub */
+}
+
+void cParticleGeneratorPoint::drawParticleCullingPointLoop(cDraw* pDraw, s32 Transparency) {
+    if (mpContext == nullptr) {
+        return;
+    }
+    rEffectList::EFL_PARAM_CULLING cullingParam;
+    setCullingParam(&cullingParam, nullptr);
+    u32 skipMask = getLODSkipMask(pDraw);
+    f32 inpRate = mTimeInterpolationRate;
+    s32 intInpRate = mIntTimeInterpolationRate;
+    cPointParticle* pPoint = static_cast<cPointParticle*>(mpMoveTopParticle->skip(skipMask));
+    cParticle* pNext;
+    u32 drawNum = 0;
+    MtVector3 camPos = ::nEffect::getCameraPos(pDraw);
+    MtVector3 camDir, pos;
+    f32 camDist;
+    s32 alphaRate = 0;
+    MtColor color;
+    if ((cullingParam.CullingFlag & rEffectList::CULLING_FLAG_PARTICLE) == 0) {
+        camDir = camPos - getWorldPos();
+        camDist = camDir.length();
+        camDir = camDir.normalize();
+        alphaRate = ::nEffect::calcCullingRate(cullingParam, camDist, camDir, interpolateCullingDir(inpRate), Transparency);
+    }
+    while (pPoint != nullptr) {
+        pNext = pPoint->prefetchNext1(skipMask);
+        pos = pPoint->interpolatePos(inpRate);
+        if ((cullingParam.CullingFlag & rEffectList::CULLING_FLAG_PARTICLE) != 0) {
+            camDir = camPos - pos;
+            camDist = camDir.length();
+            camDir = camDir.normalize();
+            alphaRate = ::nEffect::calcCullingRate(cullingParam, camDist, camDir, getParticleCulling(pPoint)->interpolateDir(pPoint->getCurDataIndex(), inpRate), Transparency);
+        }
+        if (alphaRate != 0) {
+            color = pPoint->interpolateColor(intInpRate);
+            const s32 t0 = (color.a * alphaRate) >> 8;
+            color.a = t0;
+            if (static_cast<u8>(t0) != 0) {
+                if (drawNum == 0) {
+                    if (mpContext->allocateParticle(pDraw) != 0) {
+                        return;
+                    }
+                }
+                mpContext->setParticle(pDraw, sGpuParticle::Particle(pos, color, 0, 0, pPoint->interpolateIntensity(intInpRate), 0));
+                drawNum++;
+            }
+        }
+        pPoint = static_cast<cPointParticle*>(pNext);
+    }
+    if (drawNum == 0) {
+        return;
+    }
+    rEffectList::EFL_PARTICLE_POINT* pPointParam = static_cast<rEffectList::EFL_PARTICLE_POINT*>(mpParticleParam);
+    mpContext->drawParticleArray(pDraw, static_cast<nDraw::PASS_TYPE>(mDrawPass), drawNum, nPrim::Material(pPointParam->BlendState, mPrimAttribute, 0), setPrimEnv(pDraw));
 }
 
 bool cParticleGeneratorPoint::initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param) {
@@ -153,71 +217,7 @@ bool cParticleGeneratorPoint::moveParticlePoint(cParticle* pParticle) {
     return true;
 }
 
-__attribute__((weak)) void cParticleGeneratorPoint::drawParticlePointLoop(cDraw* pDraw, s32 Transparency) {
-    DDON_STUB("cParticleGeneratorPoint::drawParticlePointLoop")
-    /* stub */
-}
-
-void cParticleGeneratorPoint::drawParticleCullingPointLoop(cDraw* pDraw, s32 Transparency) {
-    if (mpContext == nullptr) {
-        return;
-    }
-    rEffectList::EFL_PARAM_CULLING cullingParam;
-    setCullingParam(&cullingParam, nullptr);
-    u32 skipMask = getLODSkipMask(pDraw);
-    f32 inpRate = mTimeInterpolationRate;
-    s32 intInpRate = mIntTimeInterpolationRate;
-    cPointParticle* pPoint = static_cast<cPointParticle*>(mpMoveTopParticle->skip(skipMask));
-    cParticle* pNext;
-    u32 drawNum = 0;
-    MtVector3 camPos = ::nEffect::getCameraPos(pDraw);
-    MtVector3 camDir, pos;
-    f32 camDist;
-    s32 alphaRate = 0;
-    MtColor color;
-    if ((cullingParam.CullingFlag & rEffectList::CULLING_FLAG_PARTICLE) == 0) {
-        camDir = camPos - getWorldPos();
-        camDist = camDir.length();
-        camDir = camDir.normalize();
-        alphaRate = ::nEffect::calcCullingRate(cullingParam, camDist, camDir, interpolateCullingDir(inpRate), Transparency);
-    }
-    while (pPoint != nullptr) {
-        pNext = pPoint->prefetchNext1(skipMask);
-        pos = pPoint->interpolatePos(inpRate);
-        if ((cullingParam.CullingFlag & rEffectList::CULLING_FLAG_PARTICLE) != 0) {
-            camDir = camPos - pos;
-            camDist = camDir.length();
-            camDir = camDir.normalize();
-            alphaRate = ::nEffect::calcCullingRate(cullingParam, camDist, camDir, getParticleCulling(pPoint)->interpolateDir(pPoint->getCurDataIndex(), inpRate), Transparency);
-        }
-        if (alphaRate != 0) {
-            color = pPoint->interpolateColor(intInpRate);
-            const s32 t0 = (color.a * alphaRate) >> 8;
-            color.a = t0;
-            if (static_cast<u8>(t0) != 0) {
-                if (drawNum == 0) {
-                    if (mpContext->allocateParticle(pDraw) != 0) {
-                        return;
-                    }
-                }
-                mpContext->setParticle(pDraw, sGpuParticle::Particle(pos, color, 0, 0, pPoint->interpolateIntensity(intInpRate), 0));
-                drawNum++;
-            }
-        }
-        pPoint = static_cast<cPointParticle*>(pNext);
-    }
-    if (drawNum == 0) {
-        return;
-    }
-    rEffectList::EFL_PARTICLE_POINT* pPointParam = static_cast<rEffectList::EFL_PARTICLE_POINT*>(mpParticleParam);
-    mpContext->drawParticleArray(pDraw, static_cast<nDraw::PASS_TYPE>(mDrawPass), drawNum, nPrim::Material(pPointParam->BlendState, mPrimAttribute, 0), setPrimEnv(pDraw));
-}
-
-inline cParticleGeneratorPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cParticleGeneratorPoint::MyDTI cParticleGeneratorPoint::DTI("cParticleGeneratorPoint", &::cParticleGenerator::DTI, 560ul, 0u, 0u);
-
-MtObject* cParticleGeneratorPoint::MyDTI::newInstance() const {
-    return new (16u) cParticleGeneratorPoint;
+const MtDTI& cParticleGeneratorPoint::getDTI() const {
+    return cParticleGeneratorPoint::DTI;
 }
 

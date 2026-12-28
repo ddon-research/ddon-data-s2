@@ -17,22 +17,28 @@
 #include "nDraw.h"
 #include "nDrawConstantTable.h"
 #include "nDrawResource.h"
+#include "nDrawScene.h"
 #include "nGUI.h"
 #include "rTexture.h"
+#include "uCamera.h"
 #include "uFilter.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
-void uProjectionTexture::usage() {
-}
+inline uProjectionTexture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-const MtDTI& uProjectionTexture::getDTI() const {
-    return uProjectionTexture::DTI;
+uProjectionTexture::MyDTI uProjectionTexture::DTI("uProjectionTexture", &::cUnit::DTI, 224ul, 0u, 0u);
+
+MtObject* uProjectionTexture::MyDTI::newInstance() const {
+    return new (16u) uProjectionTexture;
 }
 
 void* uProjectionTexture::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uProjectionTexture::DTI)->memAlloc(sz, align, uProjectionTexture::DTI.mID);
+}
+
+void uProjectionTexture::usage() {
 }
 
 uProjectionTexture::uProjectionTexture() {
@@ -66,14 +72,27 @@ uProjectionTexture::~uProjectionTexture() {
     mpTexture = nullptr;
 }
 
-__attribute__((weak)) void uProjectionTexture::move() {
-    DDON_STUB("uProjectionTexture::move")
-    /* stub */
-}
-
-__attribute__((weak)) void uProjectionTexture::draw(cDraw* pdraw) {
-    DDON_STUB("uProjectionTexture::draw")
-    /* stub */
+void uProjectionTexture::move() {
+    if (mpCamera) {
+        if (!mpCamera->isEnable()) {
+            mpCamera = nullptr;
+        } else {
+            mCameraPos = mpCamera->getViewMat().inverseFast().pos();
+            mCameraDir = -mpCamera->getViewMat().inverseFast().m[2];
+            mUpVector = MtVector3(mpCamera->getViewMat().inverseFast().m[1]);
+            mNear = mpCamera->getNearPlane();
+            mFar = mpCamera->getFarPlane();
+            if (mpCamera->getProjMat().m[3].w == 0.0f) {
+                mProjectionMode = 1;
+                mFov = mpCamera->getFov();
+                mAspectRatio = mpCamera->getAspect();
+            } else {
+                mProjectionMode = 0;
+                mWidth = 2.0f / mpCamera->getProjMat().m[0].x;
+                mHeight = 2.0f / mpCamera->getProjMat().m[1].y;
+            }
+        }
+    }
 }
 
 MtUI* uProjectionTexture::createUI(MtProperty& prop) {
@@ -103,8 +122,92 @@ void uProjectionTexture::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mFadeOutStart", &mFadeOutStart, 0u, 0u);
 }
 
-void uProjectionTexture::setDrawPass(u32 pass) {
-    mDrawPass = pass;
+__attribute__((weak)) void uProjectionTexture::draw(cDraw* pdraw) {
+    DDON_STUB("uProjectionTexture::draw")
+    /* stub */
+}
+
+bool uProjectionTexture::setupProjection(cDraw* pdraw) {
+    if (!pdraw->getScene()->mpDepth) {
+        return false;
+    }
+    if (!mpTexture) {
+        return false;
+    }
+    MtMatrix shift_mat = MtMatrix::Identity;
+    shift_mat.m[0].x = 0.5f;
+    shift_mat.m[1].y = -0.5f;
+    shift_mat.m[3].x = 0.5f;
+    shift_mat.m[3].y = 0.5f;
+    MtMatrix vp = getProjectionTextureMat() * shift_mat;
+    nDraw::ConstantTable* pct = pdraw->beginConstantBuffer(749, false);
+    if (pct) {
+        f32 t = 1.0f / (mFar - mNear);
+        f32 np = (mFadeInEnd - mNear) * t;
+        np = 0.0f < np ? np : 0.0f;
+        np = np < 1.0f ? np : 1.0f;
+        f32 fp = (mFadeOutStart - mNear) * t;
+        fp = np < fp ? fp : np;
+        fp = fp < 1.0f ? fp : 1.0f;
+        pct->setMatrixF(0x4f00, vp);
+        pct->setVectorF(0x18c00, MtVector4(0.0f, 1.0f, np, fp));
+        pct->setVectorF(0xc00, mColor);
+        pct->setScalarF(0x17000, 0.9f);
+        pct->setVectorF(0x14800, MtVector4(mUVOffset.x, mUVOffset.y, mUVWrap, 0.0f));
+        pdraw->endConstantBuffer(749);
+    }
+    setDrawPass(pdraw);
+    setBlendState(pdraw);
+    setProjectionColorSelector(pdraw);
+    return true;
+}
+
+MtMatrix uProjectionTexture::getProjectionTextureMat() const {
+    MtMatrix view_mat;
+    MtMatrix proj_mat;
+    view_mat.setLookAtRH(mCameraPos, mCameraPos + mCameraDir, mUpVector);
+    if (mProjectionMode == 0) {
+        proj_mat.setOrthoRH(mWidth, mHeight, mNear, mFar);
+    } else {
+        proj_mat.setPerspectiveFovRH(mNear, mFar, mFov * 3.14159274f / 180.0f, mAspectRatio);
+    }
+    return view_mat * proj_mat;
+}
+
+void uProjectionTexture::setDrawPass(cDraw* pdraw) {
+    pdraw->setDrawPass(static_cast<nDraw::PASS_TYPE>(mDrawPass), false);
+    pdraw->setDrawPriority(1);
+}
+
+void uProjectionTexture::setBlendState(cDraw* pdraw) {
+    if (mBlendMode == BM_ADD) {
+        pdraw->setBlendState(0x18eu, MtColor::White);
+    } else {
+        pdraw->setBlendState(0x188u, MtColor::White);
+    }
+}
+
+void uProjectionTexture::setProjectionColorSelector(cDraw* pdraw) {
+    if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 38032)) == (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 38840))) {
+        return;
+    }
+    if ((pdraw->mES & 128u) != 0) {
+        u32 t0 = pdraw->mStateCuePt;
+        pdraw->mStateCue[t0].index = 2377;
+        pdraw->mStateCue[t0].layout = 0;
+        unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 38840);
+        pdraw->mStateCue[t0].state = pdraw->mContext.states[2377];
+        pdraw->mStateCuePt = pdraw->mStateCuePt + 1u;
+        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 38840) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 38032);
+        pdraw->mContext.states[2377].crc = 2377;
+        pdraw->mContext.sstate.modified = 1;
+        pdraw->mContext.sstate.modifiedcrc = 1;
+    } else {
+        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 38840) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 38032);
+        pdraw->mContext.states[2377].crc = 2377;
+        pdraw->mContext.sstate.modified = 1;
+        pdraw->mContext.sstate.modifiedcrc = 1;
+    }
 }
 
 void uProjectionTexture::setTexture(rTexture* ptex) {
@@ -123,12 +226,16 @@ void uProjectionTexture::setColor(const MtVector4& col) {
     mColor = col;
 }
 
-void uProjectionTexture::setProjectionMode(u32 mode) {
-    mProjectionMode = mode;
+void uProjectionTexture::setDrawPass(u32 pass) {
+    mDrawPass = pass;
 }
 
 void uProjectionTexture::setBlendMode(u32 mode) {
     mBlendMode = mode;
+}
+
+void uProjectionTexture::setProjectionMode(u32 mode) {
+    mProjectionMode = mode;
 }
 
 void uProjectionTexture::setNear(f32 n) {
@@ -153,10 +260,6 @@ void uProjectionTexture::setFov(f32 f) {
 
 void uProjectionTexture::setAspectRatio(f32 r) {
     mAspectRatio = r;
-}
-
-void uProjectionTexture::setUVWrap(f32 w) {
-    mUVWrap = w;
 }
 
 void uProjectionTexture::setFadeInEnd(f32 i) {
@@ -188,54 +291,11 @@ void uProjectionTexture::setUpVector(const MtVector3& up) {
     mUpVector.pad_ = 0.0f;
 }
 
-__attribute__((weak)) MtMatrix uProjectionTexture::getProjectionTextureMat() const {
-    DDON_STUB("uProjectionTexture::getProjectionTextureMat")
-    __builtin_unreachable();
+void uProjectionTexture::setUVWrap(f32 w) {
+    mUVWrap = w;
 }
 
-__attribute__((weak)) bool uProjectionTexture::setupProjection(cDraw* pdraw) {
-    DDON_STUB("uProjectionTexture::setupProjection")
-    return {};
-}
-
-__attribute__((weak)) void uProjectionTexture::setDrawPass(cDraw* pdraw) {
-    DDON_STUB("uProjectionTexture::setDrawPass")
-    /* stub */
-}
-
-__attribute__((weak)) void uProjectionTexture::setBlendState(cDraw* pdraw) {
-    DDON_STUB("uProjectionTexture::setBlendState")
-    /* stub */
-}
-
-void uProjectionTexture::setProjectionColorSelector(cDraw* pdraw) {
-    if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 38032)) == (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 38840))) {
-        return;
-    }
-    if ((pdraw->mES & 128u) != 0) {
-        u32 t0 = pdraw->mStateCuePt;
-        pdraw->mStateCue[t0].index = 2377;
-        pdraw->mStateCue[t0].layout = 0;
-        unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 38840);
-        pdraw->mStateCue[t0].state = pdraw->mContext.states[2377];
-        pdraw->mStateCuePt = pdraw->mStateCuePt + 1u;
-        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 38840) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 38032);
-        pdraw->mContext.states[2377].crc = 2377;
-        pdraw->mContext.sstate.modified = 1;
-        pdraw->mContext.sstate.modifiedcrc = 1;
-    } else {
-        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 38840) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pdraw->mDefaultStates) + 38032);
-        pdraw->mContext.states[2377].crc = 2377;
-        pdraw->mContext.sstate.modified = 1;
-        pdraw->mContext.sstate.modifiedcrc = 1;
-    }
-}
-
-inline uProjectionTexture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uProjectionTexture::MyDTI uProjectionTexture::DTI("uProjectionTexture", &::cUnit::DTI, 224ul, 0u, 0u);
-
-MtObject* uProjectionTexture::MyDTI::newInstance() const {
-    return new (16u) uProjectionTexture;
+const MtDTI& uProjectionTexture::getDTI() const {
+    return uProjectionTexture::DTI;
 }
 

@@ -19,6 +19,7 @@ class MtString;
 class MtUI;
 class rGUI;
 class rGUIMessage;
+class uGUIArisenCard;
 
 // Declarations
 class uGUIArisenCardPopPawn;
@@ -32,6 +33,7 @@ using u32 = unsigned int;
 
 class uGUIArisenCardPopPawn : public uGUIBase
 {
+    friend class uGUIArisenCard;
 public:
     enum
     {
@@ -129,6 +131,10 @@ inline void* uGUIArisenCardPopPawn::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline MT_CTSTR uGUIArisenCardPopPawn::getMessage() {
+    return mTextBox.getMessage();
+}
 
 inline MtAllocator* uGUIArisenCardPopPawn::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIArisenCardPopPawn::DTI);

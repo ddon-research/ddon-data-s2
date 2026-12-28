@@ -105,6 +105,15 @@ inline nCaplink::TagModifyReqCtx::TagModifyReqCtx() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline nCaplink::TagModifyAns::TagModifyAns() {
+    // unproven
+}
+
+__attribute__((used)) inline void nCaplink::TagModifyAns::init() {
+    // unproven
+    nCaplink::ContextListener::init();
+}
+
 inline nCaplink::TagModifyReqCtx::JsonParser::JsonParser() {
     // unproven
 }

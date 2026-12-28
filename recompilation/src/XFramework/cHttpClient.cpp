@@ -27,8 +27,14 @@ extern "C" int sceHttpUnsetEpoll(int);
 using SceHttpEpollHandle = void*;
 extern "C" int sceHttpWaitRequest(SceHttpEpollHandle, SceHttpNBEvent*, int, int);
 
-const MtDTI& cHttpClient::getDTI() const {
-    return cHttpClient::DTI;
+inline cHttpClient::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHttpClient::MyDTI cHttpClient::DTI("cHttpClient", &::MtObject::DTI, 32968ul, 0u, 0u);
+
+MT_CTSTR cHttpClient::mpDefaultUserAgent = "";
+
+MtObject* cHttpClient::MyDTI::newInstance() const {
+    return new (16u) cHttpClient;
 }
 
 void* cHttpClient::operator new(size_t sz, u32 align) {
@@ -77,6 +83,50 @@ cHttpClient::~cHttpClient() {
             mPhase = 0;
         }
     }
+}
+
+s32 cHttpClient::sendRequest(cHttpClient::Listener* pListener, MT_CTSTR pUrn, MT_CTSTR pUrl, s32 method, MT_CTSTR pHeader, MT_CTSTR pData, s32 cData) {
+    if (mState != STATUS_DONE) {
+        return ERROR_GENERAL;
+    }
+    
+    mpListener = pListener;
+    mRequestMethod = method;
+    mpHeader = pHeader;
+    
+    u32 url_len = static_cast<u32>(strlen(pUrl));
+    mpRequestUrl = static_cast<MT_STR>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(url_len + 1, 16));
+    if (mpRequestUrl != nullptr) {
+        strcpy(mpRequestUrl, pUrl);
+        if (pData != nullptr && cData > 0) {
+            mpRequestData = pData;
+            mRequestDataSize = static_cast<u32>(cData);
+        } else {
+            mpRequestData = nullptr;
+            mRequestDataSize = 0;
+        }
+        mRequestDataSent = 0;
+        return nativeSend(pUrn, pUrl, method, pHeader, pData, cData);
+    }
+    
+    cbErrorEncounterd(ERROR_GENERAL);
+    return ERROR_GENERAL;
+}
+
+void cHttpClient::cbErrorEncounterd(s32 error) {
+    if (mpListener != nullptr) {
+        mpListener->onErrorEncounterd(error);
+    }
+    if (mState == 4) {
+        return;
+    }
+    mState = 4;
+    mPhase = 0;
+}
+
+__attribute__((weak)) s32 cHttpClient::nativeSend(MT_CTSTR pUrn, MT_CTSTR pUrl, s32 method, MT_CTSTR pHeader, MT_CTSTR pData, s32 cData) {
+    DDON_STUB("cHttpClient::nativeSend")
+    return {};
 }
 
 s32 cHttpClient::move() {
@@ -153,50 +203,6 @@ s32 cHttpClient::move() {
     }
 }
 
-s32 cHttpClient::sendRequest(cHttpClient::Listener* pListener, MT_CTSTR pUrn, MT_CTSTR pUrl, s32 method, MT_CTSTR pHeader, MT_CTSTR pData, s32 cData) {
-    if (mState != STATUS_DONE) {
-        return ERROR_GENERAL;
-    }
-    
-    mpListener = pListener;
-    mRequestMethod = method;
-    mpHeader = pHeader;
-    
-    u32 url_len = static_cast<u32>(strlen(pUrl));
-    mpRequestUrl = static_cast<MT_STR>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(url_len + 1, 16));
-    if (mpRequestUrl != nullptr) {
-        strcpy(mpRequestUrl, pUrl);
-        if (pData != nullptr && cData > 0) {
-            mpRequestData = pData;
-            mRequestDataSize = static_cast<u32>(cData);
-        } else {
-            mpRequestData = nullptr;
-            mRequestDataSize = 0;
-        }
-        mRequestDataSent = 0;
-        return nativeSend(pUrn, pUrl, method, pHeader, pData, cData);
-    }
-    
-    cbErrorEncounterd(ERROR_GENERAL);
-    return ERROR_GENERAL;
-}
-
-void cHttpClient::cbErrorEncounterd(s32 error) {
-    if (mpListener != nullptr) {
-        mpListener->onErrorEncounterd(error);
-    }
-    if (mState == 4) {
-        return;
-    }
-    mState = 4;
-    mPhase = 0;
-}
-
-__attribute__((weak)) s32 cHttpClient::nativeSend(MT_CTSTR pUrn, MT_CTSTR pUrl, s32 method, MT_CTSTR pHeader, MT_CTSTR pData, s32 cData) {
-    DDON_STUB("cHttpClient::nativeSend")
-    return {};
-}
-
 void cHttpClient::nativeFinal() {
     if (mRequestId > 0) {
         sceHttpUnsetEpoll(mRequestId);
@@ -260,18 +266,28 @@ void cHttpClient::nativeWait() {
     }
 }
 
-__attribute__((weak)) MT_CTSTR cHttpClient::parseHeader(MtString& field_str, MtString& data_str, MT_CTSTR str_ptr) {
-    DDON_STUB("cHttpClient::parseHeader")
-    return {};
+MT_CTSTR cHttpClient::parseHeader(MtString& field_str, MtString& data_str, MT_CTSTR str_ptr) {
+    if (str_ptr == nullptr) {
+        return nullptr;
+    }
+    field_str = "";
+    data_str = "";
+    while (*str_ptr == ' ' || *str_ptr == '\n' || *str_ptr == '\r') {
+        ++str_ptr;
+    }
+    while (*str_ptr != '\0' && *str_ptr != '\n' && *str_ptr != '\r' && *str_ptr != ':') {
+        field_str.concat(*str_ptr++);
+    }
+    while (*str_ptr == ':') {
+        ++str_ptr;
+    }
+    while (*str_ptr != '\0' && *str_ptr != '\n' && *str_ptr != '\r') {
+        data_str.concat(*str_ptr++);
+    }
+    return str_ptr;
 }
 
-inline cHttpClient::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cHttpClient::MyDTI cHttpClient::DTI("cHttpClient", &::MtObject::DTI, 32968ul, 0u, 0u);
-
-MT_CTSTR cHttpClient::mpDefaultUserAgent = "";
-
-MtObject* cHttpClient::MyDTI::newInstance() const {
-    return new (16u) cHttpClient;
+const MtDTI& cHttpClient::getDTI() const {
+    return cHttpClient::DTI;
 }
 

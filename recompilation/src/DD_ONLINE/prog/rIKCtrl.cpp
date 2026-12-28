@@ -19,33 +19,25 @@
 extern template __attribute__((noinline)) void rTbl2<cIKCtrl>::allocData(unsigned int);
 #endif
 
-const MtDTI& cIKCtrl::getDTI() const {
-    return cIKCtrl::DTI;
-}
-
 inline cIKCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cIKCtrl::MyDTI cIKCtrl::DTI("cIKCtrl", &::MtObject::DTI, 16ul, 0u, 0u);
+
+inline rIKCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rIKCtrl::MyDTI rIKCtrl::DTI("rIKCtrl", &::rTbl2Base::DTI, 184ul, 0u, 0u);
 
 MtObject* cIKCtrl::MyDTI::newInstance() const {
     return new (16u) cIKCtrl;
 }
 
-const MtDTI& rIKCtrl::getDTI() const {
-    return rIKCtrl::DTI;
+MtObject* rIKCtrl::MyDTI::newInstance() const {
+    return new (16u) rIKCtrl;
 }
 
 bool rIKCtrl::loadData(MtDataReader& r, cIKCtrl* pData) {
     nDDOIO::readData(r, pData->mDummy);
     return true;
-}
-
-MT_CTSTR rIKCtrl::getExt() const {
-    return "ikctrl";
-}
-
-u32 rIKCtrl::getDataVersion() const {
-    return 2;
 }
 
 bool rIKCtrl::loadCore(MtDataReader& r) {
@@ -94,12 +86,20 @@ bool rIKCtrl::loadCore(MtDataReader& r) {
     return true;
 }
 
-inline rIKCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rIKCtrl::getDTI() const {
+    return rIKCtrl::DTI;
+}
 
-rIKCtrl::MyDTI rIKCtrl::DTI("rIKCtrl", &::rTbl2Base::DTI, 184ul, 0u, 0u);
+MT_CTSTR rIKCtrl::getExt() const {
+    return "ikctrl";
+}
 
-MtObject* rIKCtrl::MyDTI::newInstance() const {
-    return new (16u) rIKCtrl;
+u32 rIKCtrl::getDataVersion() const {
+    return 2;
+}
+
+const MtDTI& cIKCtrl::getDTI() const {
+    return cIKCtrl::DTI;
 }
 
 template cIKCtrl* rTbl2<cIKCtrl>::getData(unsigned int);

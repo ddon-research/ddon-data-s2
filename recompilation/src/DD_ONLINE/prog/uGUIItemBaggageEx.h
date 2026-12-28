@@ -279,6 +279,63 @@ inline void* uGUIItemBaggageEx::cStorageData::operator new(size_t sz, void* p_ad
 #include "../../MT/MtMemoryAllocator.h"
 
 #include <string.h>
+inline void uGUIItemBaggageEx::createStorageList(nItem::E_STORAGE_TYPE exclusionStorage) {
+    createStorageListCore(exclusionStorage);
+    if (mpCtrlStorage != nullptr) {
+        mpCtrlStorage->resetItemNum(mStorageList.length(), nullptr, 0);
+    }
+}
+
+inline void uGUIItemBaggageEx::getStorageAccessStatus(uGUIItemBaggageEx::ACCESS_TYPE accessType, uGUIPopBase::MODE& mode, uGUIPopBase::MODE& onlineShopMenuMode, s32& errMsg, bool& isAccess, bool& isSell) {
+    mode = uGUIPopBase::MODE_DEFAULT;
+    onlineShopMenuMode = uGUIPopBase::MODE_DISABLE;
+    errMsg = -1;
+    isAccess = true;
+    isSell = true;
+    switch (accessType) {
+    case ACCESS_TYPE_EX_ACCOUNTING:
+        if (!sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_STRAGE_EXTEND)) {
+            mode = uGUIPopBase::MODE_DISABLE;
+            onlineShopMenuMode = uGUIPopBase::MODE_DEFAULT;
+            errMsg = 271;
+            isAccess = false;
+        }
+        break;
+    case ACCESS_TYPE_BAGGAGE_ACCOUNTIONG:
+        if (!sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_BAGGAGE_RENTAL01)) {
+            mode = uGUIPopBase::MODE_DISABLE;
+            onlineShopMenuMode = uGUIPopBase::MODE_DEFAULT;
+            errMsg = 271;
+            isAccess = false;
+        }
+        break;
+    case ACCESS_TYPE_POST:
+        mode = uGUIPopBase::MODE_DISABLE;
+        errMsg = 491;
+        isAccess = false;
+        isSell = false;
+        break;
+    case ACCESS_TYPE_UNKNOWN:
+        mode = uGUIPopBase::MODE_DISABLE;
+        errMsg = 271;
+        isAccess = false;
+        isSell = false;
+        break;
+    default:
+        break;
+    }
+}
+
+inline uGUIItemBaggageEx::cStorageData* uGUIItemBaggageEx::getStorageData() {
+    if (mStoragePullDown.getIdx() >= 0 && mStorageList.length() > mStoragePullDown.getIdx()) {
+        cStorageData* pData = mStorageList.at(mStoragePullDown.getIdx());
+        if (pData != nullptr) {
+            return pData;
+        }
+    }
+    return nullptr;
+}
+
 inline void uGUIItemBaggageEx::initialize() {
     orBaseF(BASEF_WINDOW);
     mCtrlFocus = CF_VLIST;
@@ -298,6 +355,17 @@ inline void uGUIItemBaggageEx::initialize() {
     mCategory = sItemManager::cItemBag::ITEM_CATEGORY_NONE;
 }
 
+inline void uGUIItemBaggageEx::setStorageErrAnounce(uGUIItemBaggageEx::ACCESS_TYPE accessType, bool isSet) {
+    if (mIsShareSameUnit) {
+        uGUIItemBaggageEx* pUnit = static_cast<uGUIItemBaggageEx*>(mpShareUnit);
+        if (pUnit != nullptr) {
+            pUnit->setStorageErrAnounce(accessType, isSet);
+        }
+    } else {
+        mIsStorageErrAnaunce[accessType] = isSet;
+    }
+}
+
 inline void uGUIItemBaggageEx::setStorageType(nItem::E_STORAGE_TYPE storageType) {
     mCategory = sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM;
     mStorageType = sItemManager::getInstance()->getItemBagTypeToServer(storageType);
@@ -305,6 +373,17 @@ inline void uGUIItemBaggageEx::setStorageType(nItem::E_STORAGE_TYPE storageType)
     if (pBag != nullptr) {
         mCategory = pBag->convServerSlotType(storageType);
     }
+}
+
+inline uGUIItemBaggageEx::cStorageData::cStorageData() {
+    init();
+}
+
+inline void uGUIItemBaggageEx::cStorageData::init() {
+    mData.mStorageType = nItem::STORAGE_TYPE_INVALID;
+    mData.mType = ACCESS_TYPE_UNKNOWN;
+    mData.mMsgIndex = 0;
+    mData.mMsgSubMenuIndex = 0;
 }
 
 inline MtAllocator* uGUIItemBaggageEx::getAllocator() {

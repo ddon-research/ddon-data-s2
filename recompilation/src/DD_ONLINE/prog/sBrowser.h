@@ -461,6 +461,7 @@ inline u32 sBrowser::getFunctionButton() const {
 #include "Browser/cBrowserPS4_h.h"
 #include "../../XFramework/nDrawBuffer.h"
 #include "../../XFramework/nDrawTexture.h"
+#include "../../XFramework/rTexture.h"
 
 #include <jpeg_enc.h>
 #include <sce_atomic.h>
@@ -471,6 +472,43 @@ inline cBrowserRequest::cBrowserRequest(u32 Request, u32 Status) : mString() {
 
 inline MtString& cBrowserRequest::getStringParam() {
     return this->mString;
+}
+
+inline rTexture* sBrowser::getBrowserTexture() {
+    if (isTextureAccessEnable() && mRequest.length() == 0) {
+        return mpTextureMemory;
+    }
+    return nullptr;
+}
+
+inline MT_CTSTR sBrowser::getCharacterToken() {
+    return mCharacterToken;
+}
+
+inline MT_CTSTR sBrowser::getOnetimeToken() {
+    return mOnetimeToken.ptr();
+}
+
+inline MtPoint sBrowser::getPos() const {
+    // unproven
+    return mPos;
+}
+
+inline MT_CTSTR sBrowser::getSaveCOGID() {
+    return mSaveCOGID;
+}
+
+inline bool sBrowser::isTextureAccessEnable() {
+    bool ret = mIsTextureAccessEnable;
+    return ret;
+}
+
+inline void sBrowser::setCOGAuthKey(MT_CTSTR pKey) {
+    mCOGAuthKey = pKey;
+}
+
+inline void sBrowser::setCharacterToken(MT_CTSTR pKey) {
+    mCharacterToken = pKey;
 }
 
 inline void sBrowser::setDrawBufferAlpha() {
@@ -503,10 +541,27 @@ inline bool sBrowser::setPos(const MtPoint pos) {
     return ret;
 }
 
+inline void sBrowser::setSaveCOGID(MT_CTSTR COGID_string) {
+    mSaveCOGID = COGID_string;
+}
+
+inline void sBrowser::setSize(const MtSize size) {
+    mSize = size;
+    setSize2(size);
+}
+
+inline void sBrowser::setSize2(const MtSize size) {
+    mSize2 = size;
+}
+
 inline void sBrowser::setTextureAccessEnable(bool isEnable) {
     this->lock();
     this->mIsTextureAccessEnable = isEnable;
     this->unlock();
+}
+
+inline void sBrowser::setURL(const MtString url) {
+    mURL = url;
 }
 
 inline MtAllocator* sBrowser::getAllocator() {

@@ -40,6 +40,7 @@ using u32 = unsigned int;
 
 class uCloud : public uCoord
 {
+    friend class uCloudControl;
 public:
     enum PHASE
     {
@@ -239,12 +240,13 @@ inline void* uCloudControl::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
-inline void uCloud::operator delete(void* p_addr) {
-    ::MtMemoryAllocator::getAllocator(::uCloud::DTI)->memFree(p_addr);
+inline MtAllocator* uCloudControl::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uCloudControl::DTI);
 }
 
-inline void* uCloudControl::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::uCloudControl::DTI)->memAlloc(sz, align, ::uCloudControl::DTI.::MtDTI::mID);
+inline void uCloud::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uCloud::DTI)->memFree(p_addr);
 }
 
 inline void uCloudControl::operator delete(void* p_addr) {

@@ -143,6 +143,31 @@ inline bool uStageFieldCtrl::isSetup() {
 #include "sPlayerManager.h"
 #include "uPlayer.h"
 
+inline void uStageFieldCtrl::calcEnableSplitAreaRange(s32 areaX, s32 areaZ, s32& xmin, s32& xmax, s32& zmin, s32& zmax) const {
+    const s32 numX = 3;
+    const s32 numZ = 3;
+    
+    xmax = areaX + numX / 2;
+    if (xmax >= mSplitData.mSplitNumX) {
+        xmax = mSplitData.mSplitNumX - 1;
+    }
+    
+    xmin = areaX - numX / 2;
+    if (xmin < 0) {
+        xmin = 0;
+    }
+    
+    zmax = areaZ + numZ / 2;
+    if (zmax >= mSplitData.mSplitNumZ) {
+        zmax = mSplitData.mSplitNumZ - 1;
+    }
+    
+    zmin = areaZ - numZ / 2;
+    if (zmin < 0) {
+        zmin = 0;
+    }
+}
+
 inline MtVector3 uStageFieldCtrl::getMyPlayerPos() {
     MtVector3 pos = MtVector3::Zero;
     uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
@@ -155,6 +180,29 @@ inline MtVector3 uStageFieldCtrl::getMyPlayerPos() {
         }
     }
     return pos;
+}
+
+inline f32 uStageFieldCtrl::getSplitStartPosX() const {
+    return mSplitData.mStartPosX;
+}
+
+inline f32 uStageFieldCtrl::getSplitStartPosZ() const {
+    return mSplitData.mStartPosZ;
+}
+
+inline bool uStageFieldCtrl::isBlockArcLoadOk(s32 x, s32 z) {
+    for (u32 i = 0; i < mSplitArcAry.length(); i++) {
+        cSplitArc* pSplitArc = mSplitArcAry[i];
+        if (pSplitArc != nullptr) {
+            if (pSplitArc->getX() == x && pSplitArc->getZ() == z) {
+                if (pSplitArc->mArcTicket == sArchiveManager::INVALID_TICKET) {
+                    return true;
+                }
+                return sArchiveManager::getInstance()->isTicketLoadFinish(pSplitArc->mArcTicket);
+            }
+        }
+    }
+    return false;
 }
 
 inline MtAllocator* uStageFieldCtrl::getAllocator() {

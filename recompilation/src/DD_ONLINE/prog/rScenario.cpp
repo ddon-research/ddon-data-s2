@@ -16,39 +16,15 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cScenarioData::getDTI() const {
-    return cScenarioData::DTI;
-}
+MT_CTSTR rScenario::mSubExt[4] = {
+    "sce",
+    "door",
+    "fsm",
+    "custom",
+};
 
-cScenarioData::~cScenarioData() {
-    if (mpParam != nullptr) {
-        delete mpParam;
-        mpParam = nullptr;
-    }
-    if (mpShape != nullptr) {
-        delete mpShape;
-        mpShape = nullptr;
-    }
-    if (mpArg == nullptr) {
-        return;
-    }
-    delete mpArg;
-    mpArg = nullptr;
-}
-
-void cScenarioData::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "Param", reinterpret_cast<MtObject* *>(&mpParam), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Shape", reinterpret_cast<MtObject* *>(&mpShape), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "Arg", reinterpret_cast<MtObject* *>(&mpArg), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 1u, 0u);
-}
-
-MtObject* cScenarioData::MyDTI::newInstance() const {
-    return new (16u) cScenarioData;
-}
-
-const MtDTI& rScenario::getDTI() const {
-    return rScenario::DTI;
+MtObject* rScenario::MyDTI::newInstance() const {
+    return new (16u) rScenario;
 }
 
 rScenario::~rScenario() {
@@ -77,14 +53,6 @@ rScenario::~rScenario() {
     mArray.mpArray = nullptr;
     mArray.mBufsiz = 0;
     mArray.mLength = 0;
-}
-
-MT_CTSTR rScenario::getExt() const {
-    return "sce";
-}
-
-MT_CTSTR rScenario::getName() const {
-    return "rScenario";
 }
 
 void rScenario::createProperty(MtPropertyList& s) {
@@ -135,15 +103,47 @@ void rScenario::clear() {
     mArray.mLength = 0;
 }
 
-MT_CTSTR rScenario::mSubExt[4] = {
-    "sce",
-    "door",
-    "fsm",
-    "custom",
-};
+MtObject* cScenarioData::MyDTI::newInstance() const {
+    return new (16u) cScenarioData;
+}
 
-MtObject* rScenario::MyDTI::newInstance() const {
-    return new (16u) rScenario;
+cScenarioData::~cScenarioData() {
+    if (mpParam != nullptr) {
+        delete mpParam;
+        mpParam = nullptr;
+    }
+    if (mpShape != nullptr) {
+        delete mpShape;
+        mpShape = nullptr;
+    }
+    if (mpArg == nullptr) {
+        return;
+    }
+    delete mpArg;
+    mpArg = nullptr;
+}
+
+void cScenarioData::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "Param", reinterpret_cast<MtObject* *>(&mpParam), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Shape", reinterpret_cast<MtObject* *>(&mpShape), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Arg", reinterpret_cast<MtObject* *>(&mpArg), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIndex", &mIndex, 1u, 0u);
+}
+
+const MtDTI& rScenario::getDTI() const {
+    return rScenario::DTI;
+}
+
+MT_CTSTR rScenario::getExt() const {
+    return "sce";
+}
+
+MT_CTSTR rScenario::getName() const {
+    return "rScenario";
+}
+
+const MtDTI& cScenarioData::getDTI() const {
+    return cScenarioData::DTI;
 }
 
 inline rScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

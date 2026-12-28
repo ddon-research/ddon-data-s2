@@ -19,20 +19,20 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cCharacterEditColorDef::getDTI() const {
-    return cCharacterEditColorDef::DTI;
-}
-
 inline cCharacterEditColorDef::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCharacterEditColorDef::MyDTI cCharacterEditColorDef::DTI("cCharacterEditColorDef", &::cCharacterEditPaletteBase::DTI, 64ul, 0u, 0u);
+
+inline rCharacterEditColorDef::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rCharacterEditColorDef::MyDTI rCharacterEditColorDef::DTI("rCharacterEditColorDef", &::rTbl2Base::DTI, 128ul, 0u, 0u);
 
 MtObject* cCharacterEditColorDef::MyDTI::newInstance() const {
     return new (16u) cCharacterEditColorDef;
 }
 
-const MtDTI& rCharacterEditColorDef::getDTI() const {
-    return rCharacterEditColorDef::DTI;
+MtObject* rCharacterEditColorDef::MyDTI::newInstance() const {
+    return new (16u) rCharacterEditColorDef;
 }
 
 bool rCharacterEditColorDef::loadData(MtDataReader& r, cCharacterEditColorDef* pData) {
@@ -54,6 +54,10 @@ bool rCharacterEditColorDef::loadData(MtDataReader& r, cCharacterEditColorDef* p
     return true;
 }
 
+const MtDTI& rCharacterEditColorDef::getDTI() const {
+    return rCharacterEditColorDef::DTI;
+}
+
 MT_CTSTR rCharacterEditColorDef::getExt() const {
     return "edt_color_def";
 }
@@ -62,12 +66,8 @@ u32 rCharacterEditColorDef::getDataVersion() const {
     return 34;
 }
 
-inline rCharacterEditColorDef::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rCharacterEditColorDef::MyDTI rCharacterEditColorDef::DTI("rCharacterEditColorDef", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rCharacterEditColorDef::MyDTI::newInstance() const {
-    return new (16u) rCharacterEditColorDef;
+const MtDTI& cCharacterEditColorDef::getDTI() const {
+    return cCharacterEditColorDef::DTI;
 }
 
 template cCharacterEditColorDef* rTbl2<cCharacterEditColorDef>::getData(unsigned int);

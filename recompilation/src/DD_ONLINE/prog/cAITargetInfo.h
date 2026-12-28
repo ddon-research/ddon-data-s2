@@ -129,6 +129,8 @@ inline f32 cAITargetInfoArray::getMaxEvaluation() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cpAIPawnEmChecker.h"
+#include "uCharacter.h"
 #include "uDDOModel.h"
 
 template <typename T>
@@ -146,6 +148,55 @@ T* cAITargetInfoArray::getHitUnit(u32 idx) {
         return nullptr;
     }
     return static_cast<T*>(p_unit->cast(T::DTI));
+}
+
+inline f32 cAITargetInfo::getAITargetInfRadius() const {
+    if (mpTargetPoint != nullptr) {
+        return static_cast<const cGeneralPoint*>(mpTargetPoint)->mRadius;
+    }
+    const uDDOModel* p_unit = mpTargetUnit;
+    if (p_unit != nullptr && p_unit->isCharacter()) {
+        const cpAIPawnEmChecker* p_em_chk = static_cast<const uCharacter*>(p_unit)->mpAIPawnEmChecker;
+        f32 ret = p_em_chk->getRangeSize();
+        return ret;
+    }
+    return 0.0f;
+}
+
+inline bool cAITargetInfo::isEnableHitInfo() const {
+    if (mEnableFrame <= 0.0f) {
+        return false;
+    }
+    uDDOModel* p_unit = mpTargetUnit;
+    if (p_unit != nullptr) {
+        return p_unit->isEnable();
+    }
+    return mpTargetPoint != nullptr;
+}
+
+inline f32 cAITargetInfoArray::calcEnvMinMax(f32 eva) {
+    eva = eva > mMinEvaluation ? eva : mMinEvaluation;
+    return eva < mMaxEvaluation ? eva : mMaxEvaluation;
+}
+
+inline cAITargetInfo* cAITargetInfoArray::findPoint(cGeneralPoint* pGp) {
+    for (s32 i = static_cast<s32>(length()) - 1; i >= 0; i--) {
+        cAITargetInfo* p_info = at(i);
+        if (p_info->mpTargetPoint.get() == pGp) {
+            return p_info;
+        }
+    }
+    return nullptr;
+}
+
+inline cAITargetInfo* cAITargetInfoArray::findUnit(const uDDOModel* pUnit) {
+    for (s32 i = static_cast<s32>(length()) - 1; i >= 0; i--) {
+        cAITargetInfo* p_info = at(i);
+        if (p_info->mpTargetUnit == pUnit) {
+            return p_info;
+        }
+    }
+    return nullptr;
 }
 
 inline void* cAITargetInfo::operator new(size_t sz, u32 align) {

@@ -21,21 +21,50 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamTarasukuLight::getDTI() const {
-    return cShlParamTarasukuLight::DTI;
-}
-
 inline void cShlParamTarasukuLight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(cShlParamTarasukuLight::DTI)->memFree(p_addr);
 }
 
-MtDTI& cShlParamTarasukuLight::getShlDTI() const {
-    return uShlTarasukuLight::DTI;
+MtObject* uShlTarasukuLight::MyDTI::newInstance() const {
+    return new (16u) uShlTarasukuLight;
+}
+
+MtObject* cShlParamTarasukuLight::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(cShlParamTarasukuLight::DTI)->memAlloc(sizeof(cShlParamTarasukuLight), 16u, cShlParamTarasukuLight::DTI.getID())) cShlParamTarasukuLight;
+}
+
+void uShlTarasukuLight::updateSub() {
+    const cShlParamTarasukuLight* pParam = getShlParam();
+    MtLineSegment ls;
+    ls.p0 = mTargetPos;
+    ls.p1 = mTargetPos;
+    ls.p1.y -= pParam->mGroundLength;
+    sCollision::Param param(0x7FFFFFFF, 0x3FFFFFFF, nullptr, 0, 10, nullptr, true, 1, 0, true);
+    sCollision::TriangleInfo info;
+    param.setCollisionTarget(1, sCollisionExt::SCR_TARGET_FILTER_PL, 1, true);
+    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &info, param) == 0) {
+        mTargetPos += MtVector3(0.0f, pParam->mOffsetY, 0.0f);
+    } else {
+        mTargetPos = info.hit_pos + MtVector3(0.0f, pParam->mOffsetY, 0.0f);
+    }
+    uShlSpeed::updateSub();
 }
 
 void cShlParamTarasukuLight::createProperty(MtPropertyList& s) {
     this->cShlParamHoming::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mOffsetY", &mOffsetY, 0u, 0u);
+}
+
+const MtDTI& uShlTarasukuLight::getDTI() const {
+    return uShlTarasukuLight::DTI;
+}
+
+const MtDTI& cShlParamTarasukuLight::getDTI() const {
+    return cShlParamTarasukuLight::DTI;
+}
+
+MtDTI& cShlParamTarasukuLight::getShlDTI() const {
+    return uShlTarasukuLight::DTI;
 }
 
 void cShlParamTarasukuLight::copy(const cShlParamBase* pParamBase) {
@@ -71,35 +100,6 @@ void cShlParamTarasukuLight::copy(const cShlParamBase* pParamBase) {
     
     mOffsetY = pParam->mOffsetY;
     mGroundLength = pParam->mGroundLength;
-}
-
-MtObject* cShlParamTarasukuLight::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamTarasukuLight::DTI)->memAlloc(sizeof(cShlParamTarasukuLight), 16u, cShlParamTarasukuLight::DTI.getID())) cShlParamTarasukuLight;
-}
-
-const MtDTI& uShlTarasukuLight::getDTI() const {
-    return uShlTarasukuLight::DTI;
-}
-
-void uShlTarasukuLight::updateSub() {
-    const cShlParamTarasukuLight* pParam = getShlParam();
-    MtLineSegment ls;
-    ls.p0 = mTargetPos;
-    ls.p1 = mTargetPos;
-    ls.p1.y -= pParam->mGroundLength;
-    sCollision::Param param(0x7FFFFFFF, 0x3FFFFFFF, nullptr, 0, 10, nullptr, true, 1, 0, true);
-    sCollision::TriangleInfo info;
-    param.setCollisionTarget(1, sCollisionExt::SCR_TARGET_FILTER_PL, 1, true);
-    if (static_cast<sCollisionExt*>(sCollision::getInstance())->findIntersectionEx(ls, false, &info, param) == 0) {
-        mTargetPos += MtVector3(0.0f, pParam->mOffsetY, 0.0f);
-    } else {
-        mTargetPos = info.hit_pos + MtVector3(0.0f, pParam->mOffsetY, 0.0f);
-    }
-    uShlSpeed::updateSub();
-}
-
-MtObject* uShlTarasukuLight::MyDTI::newInstance() const {
-    return new (16u) uShlTarasukuLight;
 }
 
 inline uShlTarasukuLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

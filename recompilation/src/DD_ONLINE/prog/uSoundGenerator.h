@@ -597,7 +597,88 @@ inline uSoundSequenceSe* uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfo
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cZoneContents.h"
+#include "sPlayerManager.h"
+#include "uPlayer.h"
 #include "uSoundSequenceSe.h"
+
+inline rSoundSequenceSe* nSoundGenerator::cSeqSeContents::getSequenceSeResource() const {
+    return mpSequenceSe;
+}
+
+inline void uSoundGenerator::allStopNowRequestForGroup(uSoundGenerator::cGeneratorGroupManager& TargetGroupManager) {
+    cZoneLayout* pZone = getZoneLayout();
+    if (pZone != nullptr) {
+        const u32 PlayLayoutUID = TargetGroupManager.getLayoutUniqueIdForDefault();
+        allStopNowRequestCommon(TargetGroupManager, PlayLayoutUID);
+    }
+}
+
+inline void uSoundGenerator::allStopNowRequestForNonGroup(uSoundGenerator::cGeneratorGroupManager& TargetGroupManager) {
+    cZoneLayout* pZone = getZoneLayout();
+    if (pZone != nullptr) {
+        const u32 LayoutNum = TargetGroupManager.getGroupLayoutIndexNum();
+        for (u32 i = 0; i < LayoutNum; i++) {
+            const u32 PlayLayoutUID = TargetGroupManager.getLayoutUniqueIdForNonGroup(i);
+            allStopNowRequestCommon(TargetGroupManager, PlayLayoutUID);
+        }
+    }
+}
+
+inline s32 uSoundGenerator::getOcclusionMoveLine() {
+    return mOcclusionMoveLine;
+}
+
+inline bool uSoundGenerator::isHitLayout(const nZone::cLayoutElement& TargetLayoutElement) const {
+    cSoundLayoutInfo* pInfo = static_cast<cSoundLayoutInfo*>(TargetLayoutElement.getExtendObj());
+    if (pInfo == nullptr) {
+        return false;
+    }
+    return (pInfo->mZoneHit & cSoundLayoutInfo::ZONE_HIT_IN) != 0;
+}
+
+inline void uSoundGenerator::setZoneListener() {
+    cSoundZoneListener* pListener = getZoneListener();
+    if (pListener) {
+        if (sPlayerManager::getInstance()->getMyPlayer()) {
+            pListener->setMyPos(sPlayerManager::getInstance()->getMyPlayer()->getPos());
+        }
+    }
+}
+
+inline s32 uSoundGenerator::cGeneratorGroupManager::getLayoutUniqueIdForDefault() const {
+    if (mpPlayInfomation != nullptr && !isNoGroupLayoutManager()) {
+        return mpPlayInfomation->getLayoutUniqueId();
+    }
+    return -1;
+}
+
+inline s32 uSoundGenerator::cGeneratorGroupManager::getLayoutUniqueIdForNonGroup(u32 index) const {
+    if (mpPlayInfomation != nullptr && isNoGroupLayoutManager()) {
+        return mpPlayInfomation[index].getLayoutUniqueId();
+    }
+    return -1;
+}
+
+inline uSoundSequenceSe* uSoundGenerator::cGeneratorGroupManager::getSequenceSeUnit(nZone::cLayoutElement& NowLayout) const {
+    if (isNoGroupLayoutManager()) {
+        return getSequenceSeUnitForNonGroup(NowLayout.getIndexOfLayoutGroup());
+    }
+    return getSequenceSeUnitForDefault();
+}
+
+inline uSoundSequenceSe* uSoundGenerator::cGeneratorGroupManager::getSequenceSeUnitForDefault() const {
+    if (mpPlayInfomation == nullptr) {
+        return nullptr;
+    }
+    return mpPlayInfomation->getSequenceSeUnit();
+}
+
+inline uSoundSequenceSe* uSoundGenerator::cGeneratorGroupManager::getSequenceSeUnitForNonGroup(u32 index) const {
+    if (mpPlayInfomation == nullptr) {
+        return nullptr;
+    }
+    return mpPlayInfomation[index].getSequenceSeUnit();
+}
 
 inline void uSoundGenerator::cGeneratorGroupManager::update() {
     if (mpPlayInfomation == nullptr) {
@@ -613,8 +694,21 @@ inline void uSoundGenerator::cGeneratorGroupManager::update() {
     }
 }
 
+inline MtAllocator* uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::DTI);
+}
+
+inline s32 uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::getLayoutUniqueId() const {
+    return mLayoutUniqueId;
+}
+
 inline void uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::operator delete[](void* p_addr) {
     MtMemoryAllocator::getAllocator(DTI)->memFree(p_addr);
+}
+
+inline void* uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::operator new[](size_t sz, u32 align) {
+    return getAllocator()->memAlloc(sz, align, DTI.getID());
 }
 
 inline void uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::update() {

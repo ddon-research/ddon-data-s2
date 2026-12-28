@@ -15,6 +15,7 @@ class MtProperty;
 class MtPropertyList;
 class MtStream;
 class MtUI;
+class uCnsParent;
 
 // Declarations
 class rCnsParent;
@@ -30,6 +31,7 @@ using u8 = unsigned char;
 
 class rCnsParent : public rConstraint
 {
+    friend class uCnsParent;
 public:
     class MyDTI;
     struct Data;

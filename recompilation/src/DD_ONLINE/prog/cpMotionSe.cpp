@@ -36,8 +36,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpMotionSe::getDTI() const {
-    return cpMotionSe::DTI;
+inline cpMotionSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpMotionSe::MyDTI cpMotionSe::DTI("cpMotionSe", &::cpComponent::DTI, 480ul, 0u, 0u);
+
+MtObject* cpMotionSe::MyDTI::newInstance() const {
+    return new (16u) cpMotionSe;
 }
 
 void* cpMotionSe::operator new(size_t sz, u32 align) {
@@ -59,11 +63,6 @@ cpMotionSe::~cpMotionSe() {
     mpChatVoice = nullptr;
 }
 
-void cpMotionSe::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
-}
-
 void cpMotionSe::setup() {
     this->cpComponent::setup();
     MtObject* t0 = getOwner();
@@ -78,6 +77,14 @@ void cpMotionSe::setup() {
     mMotionSe.mpTarModel = static_cast<uModel*>(t0);
 }
 
+void cpMotionSe::updateMotion() {
+    mMotionSe.uSoundMotionSe::move();
+}
+
+void cpMotionSe::updatePtr() {
+    this->cpComponent::updatePtr();
+}
+
 void cpMotionSe::move() {
     if (!mActive) {
         return;
@@ -85,8 +92,62 @@ void cpMotionSe::move() {
     calcPartsArea();
 }
 
-void cpMotionSe::updatePtr() {
-    this->cpComponent::updatePtr();
+void cpMotionSe::calcPartsArea() {
+    if (!(mpModel->getDTI() == uHuman::DTI) && !(mpModel->getDTI() == uEnemy::DTI)) {
+        return;
+    }
+    if (!static_cast<aStage*>(sArea::getInstance()->getArea(2))->isSplitSbc(mpModel->getPos())) {
+        return;
+    }
+    s32 mOldX = mNowX;
+    s32 mOldZ = mNowZ;
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isLestaniaStage() ||
+        static_cast<aStage*>(sArea::getInstance()->getArea(2))->isCustomStage() ||
+        static_cast<aStage*>(sArea::getInstance()->getArea(2))->isRandStage()) {
+        if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isLestaniaStage()) {
+            uStageJointCtrl* pStageJointCtrl = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageJointCtrl();
+            if (pStageJointCtrl != nullptr) {
+                MtVector3 targetPos = sWorldOffset::getInstance()->getRealPos(mpModel->getPos());
+                if (pStageJointCtrl->calcJointArea(targetPos, mNowX, mNowZ)) {
+                    if (mOldX != mNowX || mOldZ != mNowZ) {
+                        rStageInfo* pStageInfo = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageInfo();
+                        if (pStageInfo != nullptr) {
+                            rSoundAreaInfo* pSndAreaInfo = pStageInfo->getSoundAreaInfo();
+                            setAttributeRequestAll(pSndAreaInfo, true);
+                        }
+                        s8 areaNo = pStageJointCtrl->getJointArea()->getParam()->getAreaData(mNowZ, mNowX);
+                        rSoundAreaInfo* pSndAreaInfo = static_cast<sSoundExt*>(sSound::getInstance())->getSoundAreaInfo(areaNo);
+                        setAttributeRequestAll(pSndAreaInfo, false);
+                    }
+                }
+            }
+        } else if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isCustomStage()) {
+            uStagePartsCtrl* pStageCustomCtrl = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStagePartsCtrl();
+            if (pStageCustomCtrl != nullptr) {
+                MtVector3 targetPos = sWorldOffset::getInstance()->getRealPos(mpModel->getPos());
+                if (pStageCustomCtrl->calcPartsArea(targetPos, mNowX, mNowZ)) {
+                    if (mOldX != mNowX || mOldZ != mNowZ) {
+                        rStageInfo* pStageInfo = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageInfo();
+                        if (pStageInfo != nullptr) {
+                            rSoundAreaInfo* pSndAreaInfo = pStageInfo->getSoundAreaInfo();
+                            setAttributeRequestAll(pSndAreaInfo, true);
+                        }
+                        s8 areaNo = pStageCustomCtrl->getAreaNo(mNowZ);
+                        rSoundAreaInfo* pSndAreaInfo = static_cast<sSoundExt*>(sSound::getInstance())->getSoundAreaInfo(areaNo);
+                        setAttributeRequestAll(pSndAreaInfo, false);
+                    }
+                }
+            }
+        }
+    } else if (mNowX != 0 || mNowZ != 0) {
+        rStageInfo* pStageInfo = static_cast<aStage*>(sArea::getInstance()->getArea(2))->getStageInfo();
+        if (pStageInfo != nullptr) {
+            rSoundAreaInfo* pSndAreaInfo = pStageInfo->getSoundAreaInfo();
+            setAttributeRequestAll(pSndAreaInfo, true);
+        }
+        mNowZ = 0;
+        mNowX = 0;
+    }
 }
 
 void cpMotionSe::setMotionSe(rSoundMotionSe* pMotionSe) {
@@ -155,11 +216,6 @@ void cpMotionSe::setChatVoice(u32 sex, u32 voiceType) {
     }
 }
 
-__attribute__((weak)) void cpMotionSe::calcPartsArea() {
-    DDON_STUB("cpMotionSe::calcPartsArea")
-    /* stub */
-}
-
 void cpMotionSe::requestMotionSe(u16 id) {
     mMotionSe.requestMotionSebyWork(id, static_cast<u8>(1));
 }
@@ -168,15 +224,12 @@ void cpMotionSe::setMotionSeCallFlag(u32 Index, bool Flag) {
     mMotionSe.setMotionSeCallFlag(Index, Flag);
 }
 
-void cpMotionSe::updateMotion() {
-    mMotionSe.uSoundMotionSe::move();
+const MtDTI& cpMotionSe::getDTI() const {
+    return cpMotionSe::DTI;
 }
 
-inline cpMotionSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cpMotionSe::MyDTI cpMotionSe::DTI("cpMotionSe", &::cpComponent::DTI, 480ul, 0u, 0u);
-
-MtObject* cpMotionSe::MyDTI::newInstance() const {
-    return new (16u) cpMotionSe;
+void cpMotionSe::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
 }
 

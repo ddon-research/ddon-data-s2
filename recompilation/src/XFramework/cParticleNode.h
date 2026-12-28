@@ -224,7 +224,33 @@ inline void* cParticleNodeInfinite::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtSpline.h"
 #include "cParticle.h"
+
+template <bool NODE_INP_BEZIER>
+MtVector4 cParticleNode::getParticleAspect(f32 Time) const {
+    if (NODE_INP_BEZIER) {
+        MtBezier bezier;
+        bezier.setVector4(mParam[3].m);
+        return bezier.calcVector4(Time);
+    } else {
+        MtSpline spline;
+        spline.setVector4(mParam[3].m);
+        return spline.calcVector4(Time);
+    }
+}
+
+template <bool NODE_ANIM>
+u32 cParticleNode::getParticlePatNo(f32 PatNo) {
+    if (NODE_ANIM) {
+        s32 patNo = static_cast<s32>(PatNo);
+        if (patNo < 0) {
+            return 0;
+        }
+        return patNo > static_cast<s32>(mPatNoMax) ? mPatNoMax : patNo;
+    }
+    return 0;
+}
 
 inline cParticle* cParticleNode::getCoreParticle() {
     return reinterpret_cast<cParticle*>(mpParticleBuff);
@@ -250,6 +276,19 @@ inline void cParticleNode::initNodeLoop() {
     for (s32 ctr = 0; ctr < 8; ctr++) {
         mDrawVolume[ctr] = 1.0f;
     }
+}
+
+inline bool cParticleNode::isDrawTime(f32 Time) const {
+    // unproven
+    if (mNodeLoopCtr == 0) {
+        if (Time >= 1.0f) {
+            return false;
+        }
+        if (mNodeLoopNum != 1) {
+            return true;
+        }
+    }
+    return !(Time < 0.0f);
 }
 
 inline void cParticleNode::setDrawVolume(f32 Volume) {

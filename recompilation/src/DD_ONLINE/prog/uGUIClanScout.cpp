@@ -26,6 +26,7 @@
 #include "nDDOUtility.h"
 #include "../../generated/shared/nGUIExt.constants.h"
 #include "../../generated/shared/nGUIItem.constants.h"
+#include "nNet.h"
 #include "../../generated/shared/nSound.constants.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
@@ -40,8 +41,446 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIClanScout::getDTI() const {
-    return uGUIClanScout::DTI;
+MtObject* uGUIClanScoutBase::MyDTI::newInstance() const {
+    return new (16u) uGUIClanScoutBase;
+}
+
+uGUIClanScoutBase::~uGUIClanScoutBase() {
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
+}
+
+bool uGUIClanScoutBase::loadResource() {
+    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_CLAN_SCOUT_GUI"), 129u, 1434093049l))) == nullptr)) {
+        return false;
+    }
+    return loadGMDarc(getArcTag(0u), "RES_ID_CLAN_SCOUT_GMD", 0u);
+}
+
+void uGUIClanScoutBase::setup() {
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+    setPlay(true);
+    initFlow();
+    setupInstances();
+    setupObjects();
+    setupRefrenceUIs();
+    setupControls();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanScoutBase::updateInit);
+}
+
+void uGUIClanScoutBase::updateInit() {
+    onUpdateInit();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanScoutBase::updateWait);
+}
+
+void uGUIClanScoutBase::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes == nullptr) {
+        return;
+    }
+    mpGUIRes->release();
+    mpGUIRes = nullptr;
+}
+
+void uGUIClanScoutBase::move() {
+    this->uGUIBase::move();
+}
+
+void uGUIClanScoutBase::initFlow() {
+}
+
+void uGUIClanScoutBase::setupInstances() {
+}
+
+void uGUIClanScoutBase::setupObjects() {
+}
+
+void uGUIClanScoutBase::setupRefrenceUIs() {
+}
+
+void uGUIClanScoutBase::setupControls() {
+    mControlMgr.setup(static_cast<uGUIBase*>(this));
+    mControlMgr.mIsChildPosTransfar = false;
+}
+
+void uGUIClanScoutBase::updateWait() {
+    onUpdateWait();
+}
+
+void uGUIClanScoutBase::onUpdateInit() {
+}
+
+void uGUIClanScoutBase::onUpdateWait() {
+}
+
+MtObject* uGUIClanScoutEntry::MyDTI::newInstance() const {
+    return new (16u) uGUIClanScoutEntry;
+}
+
+uGUIClanScoutEntry::uGUIClanScoutEntry() : mpINST_window_frame(nullptr), mpINST_Null_checklist00(nullptr), mClanParamDay(0u) {
+    setBasePointerPriority(8u, 1u);
+}
+
+uGUIClanScoutEntry::~uGUIClanScoutEntry() {
+}
+
+void uGUIClanScoutEntry::initFlow() {
+    setFlowAndInit(3u, false);
+}
+
+s32 uGUIClanScoutEntry::getSMenuCursorY() {
+    const s32 pos_v = mControlMgr.getCurrentPos(0u);
+    switch (static_cast<unsigned int>(pos_v)) {
+        case 0:
+        {
+            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(2);
+        }
+        case 1:
+        {
+            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(3);
+        }
+        case 2:
+        {
+            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(5);
+        }
+        case 3:
+        {
+            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(6);
+        }
+        case 4:
+        {
+            const s32 button_id = mControlMgr.getCurrentPos(1u);
+            if (button_id == 1) {
+                return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(9);
+            } else {
+                if (button_id == 0) {
+                    return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(8);
+                } else {
+                    return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(10);
+                }
+            }
+            break;
+        }
+        default:
+        {
+            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(10);
+        }
+    }
+}
+
+void uGUIClanScoutEntry::setupInstances() {
+    mpINST_window_frame = static_cast<cGUIInstAnimation*>(getInstance(3u, false));
+    mpINST_Null_checklist00 = static_cast<cGUIInstNull*>(getInstance(26u, false));
+}
+
+void uGUIClanScoutEntry::setupObjects() {
+    setObjectMessageFromId(4u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 21u), 0u, false);
+    setObjectMessageFromId(4u, 4u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 22u), 0u, false);
+    setObjectMessageFromId(15u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 2u), 0u, false);
+    setObjectMessageFromId(17u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 3u), 0u, false);
+    setObjectMessageFromId(18u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 4u), 0u, false);
+    setObjectMessageFromId(107u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 8u), 0u, false);
+}
+
+void uGUIClanScoutEntry::setupRefrenceUIs() {
+    MtStringEx<64> tmp;
+    static const uGUIBase::cClanPolicyMessages::MsgObjParam motto_msg_obj_params[2] = {{15, 5}, {15, 19}};
+    static const uGUIBase::cClanPolicyMessages::MsgObjParam day_msg_obj_params[1] = {{17, 5}};
+    static const uGUIBase::cClanPolicyMessages::MsgObjParam hour_msg_obj_params[1] = {{17, 19}};
+    static const uGUIBase::cClanPolicyMessages::MsgObjParam feature_msg_obj_params[4] = {{18, 5}, {18, 19}, {18, 33}, {18, 35}};
+    mClanPolicyMessages.setup(this, motto_msg_obj_params, day_msg_obj_params, hour_msg_obj_params, feature_msg_obj_params);
+    mCloseButton.setup(this, getInstance(8, false), static_cast<uGUIBase::cReferenceUICloseBtn::CloseFunc>(&uGUIClanScoutEntry::evCtrlCancel));
+    const f32 textbox_w = getVariableInitParamS32FromId(6);
+    const f32 textbox_h = getVariableInitParamS32FromId(13);
+    mTextBox.setup(this, getInstance(12, false), MtFloat2(textbox_w, textbox_h), "", 22, true);
+    const u32 inst_editbutton_ids[3] = {104, 106, 105};
+    for (u32 i = 0; i < 3; ++i) {
+        const u32 inst_editbutton_id = inst_editbutton_ids[i];
+        mEditButtons[i].setup(this, inst_editbutton_id);
+    }
+    struct ButtonParam {
+        u32 mInstId;
+        u32 mMsgId;
+    };
+    const ButtonParam button_params[2] = {{37, 11}, {38, 12}};
+    for (u32 i = 0; i < 2; ++i) {
+        const ButtonParam& button_param = button_params[i];
+        cGUIInstance* const instance = getInstance(button_param.mInstId, false);
+        const MT_CTSTR text = getGMDMsg(button_param.mMsgId, 0);
+        mButtons[i].setup(this, instance, text, -1.0f);
+    }
+    const u32 null_inst_ids[3] = {26, 32, 33};
+    for (u32 i = 0; i < 3; ++i) {
+        cGUIInstNull* null_inst;
+        getCastInstance(null_inst, null_inst_ids[i]);
+        if (null_inst) {
+            mCheckListPositions[i] = MtFloat2(null_inst->getPosition());
+        }
+    }
+    mCheckList.setup(this, 40, 2, 26, 25, 42, 29, 30, 27, 28, 31, 151);
+    mCheckList.setVisible(false);
+}
+
+u32 uGUIClanScoutEntry::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(5u);
+    return 0;
+}
+
+void uGUIClanScoutEntry::setupControls() {
+    uGUIClanScoutBase::setupControls();
+    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, CONTROL_POS_V, CONTROL_CATEGORY_DEFAULT, POS_V_NUM, POS_V_MOTTO);
+    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlMove, nGUIExt::TRG_UP, this);
+    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlMove, nGUIExt::TRG_DOWN, this);
+    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlDecide, nGUIExt::TRG_DECIDE, this);
+    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlCancel, nGUIExt::TRG_CANCEL, this);
+    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlDecide, nGUIExt::MOUSE_LCLICK, this, 4);
+    cControl* const control_pos_v = mControlMgr.getControl(CONTROL_POS_V);
+    if (control_pos_v != nullptr) {
+        for (u32 i = 0; i < EDITBUTTON_NUM; i++) {
+            mEditButtons[i].addMouseTouchListDefault(control_pos_v, POS_V_MOTTO + i, -1);
+        }
+        mTextBox.addMouseTouchList(control_pos_v, POS_V_COMMENT, -1, false);
+    }
+    mControlMgr.addChildControl(CONTROL_POS_V, POS_V_BUTTON, 0, cGUIControlMgr::KIND_HLIST, CONTROL_BUTTON, BUTTON_NUM, BUTTON_DECIDE);
+    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIClanScoutEntry::evCtrlMove, nGUIExt::TRG_LEFT, this);
+    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIClanScoutEntry::evCtrlMove, nGUIExt::TRG_RIGHT, this);
+    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIClanScoutEntry::evCtrlDecide, nGUIExt::MOUSE_LCLICK, nullptr);
+    cControl* const control_button = mControlMgr.getControl(CONTROL_BUTTON);
+    if (control_button != nullptr) {
+        for (u32 i = 0; i < BUTTON_NUM; i++) {
+            mButtons[i].addMouseTouchList(control_button, i, POS_V_BUTTON, false);
+        }
+    }
+}
+
+u32 uGUIClanScoutEntry::evCtrlMove(cControl::Message* msg) {
+    setInputEvent(66u);
+    return 0;
+}
+
+u32 uGUIClanScoutEntry::evCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+            if (msg->click_vol > -1) {
+                mControlMgr.setCurrentPos(0u, msg->click_vol);
+            }
+        }
+    }
+    setInputEvent((static_cast<unsigned int>(mControlMgr.getCurrentPos(0u)) <= 3) ? 67u : 4u);
+    return 0;
+}
+
+void uGUIClanScoutEntry::moveInput() {
+    if (!isWindowActive()) {
+        return;
+    }
+    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIClanScoutEntry::updateWait))) {
+        return;
+    }
+    if (mCheckList.isVisible()) {
+        mCheckList.execute();
+    } else {
+        if (mTextBox.isWakeupKeyboard()) {
+            mTextBox.execute();
+        } else {
+            mControlMgr.offAllFocus();
+            mControlMgr.setCategoryFocus(0u, true);
+            mControlMgr.moveInput();
+            mCloseButton.execute();
+        }
+    }
+}
+
+void uGUIClanScoutEntry::moveEvent() {
+    if (static_cast<int>(getInputEvent()) <= 55) {
+        if (getInputEvent() == 4) {
+            evDecide();
+        }
+    } else {
+        if (getInputEvent() != 56) {
+            if (getInputEvent() == 57) {
+                if (mControlMgr.getCurrentPos(0u) == 1) {
+                    if (mCheckList.mPage == 1) {
+                        mCheckList.setForm(uGUIBase::cReferenceUICheckListForClan::FORM_TIME, mClanParamDay, 0u, false);
+                    } else {
+                        mCheckList.setVisible(false);
+                        if (mpINST_window_frame != nullptr) {
+                            mpINST_window_frame->setVisible(true);
+                        }
+                    }
+                } else {
+                    mCheckList.setVisible(false);
+                    if (mpINST_window_frame != nullptr) {
+                        mpINST_window_frame->setVisible(true);
+                    }
+                }
+            } else {
+                if (getInputEvent() == 67) {
+                    evDecide();
+                }
+            }
+        } else {
+            evCheckListDecide();
+        }
+    }
+}
+
+void uGUIClanScoutEntry::evDecide() {
+    const s32 pos_v = mControlMgr.getCurrentPos(CONTROL_POS_V);
+    bool is_no_textbox_open = !mTextBox.isWakeupKeyboard();
+    if (!is_no_textbox_open) {
+        mTextBox.closeKeyboard(true);
+    } else {
+        switch (pos_v) {
+            case POS_V_MOTTO:
+            case POS_V_TIME:
+            case POS_V_FEATURE: {
+                const s32 checklist_index = pos_v;
+                u32 checklist_page_flag = 0;
+                switch (checklist_index) {
+                    case EDITBUTTON_MOTTO:
+                        checklist_page_flag = sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unMotto;
+                        break;
+                    case EDITBUTTON_TIME:
+                        checklist_page_flag = sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveDays;
+                        break;
+                    case EDITBUTTON_FEATURE:
+                        checklist_page_flag = sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic;
+                        break;
+                }
+                const uGUIBase::cReferenceUICheckListForClan::FORM form = static_cast<uGUIBase::cReferenceUICheckListForClan::FORM>(checklist_index + uGUIBase::cReferenceUICheckListForClan::FORM_MOTTO);
+                mCheckList.setForm(form, checklist_page_flag, 0, false);
+                mCheckList.setVisible(true);
+                const MtFloat2& pos = mCheckListPositions[checklist_index];
+                cGUIUtility::setPosX(mpINST_Null_checklist00, pos.x);
+                cGUIUtility::setPosY(mpINST_Null_checklist00, pos.y);
+                cGUIUtility::setVisible(mpINST_window_frame, false);
+                break;
+            }
+            case POS_V_COMMENT:
+                mTextBox.wakeupKeyboard();
+                break;
+        }
+    }
+    if (pos_v == POS_V_BUTTON) {
+        const s32 button_id = mControlMgr.getCurrentPos(CONTROL_BUTTON);
+        if (button_id == BUTTON_DECIDE) {
+            onDecide();
+        }
+    }
+}
+
+void uGUIClanScoutEntry::evCheckListDecide() {
+    bool is_close = true;
+    CClanScoutEntryParam& entry_param = sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam;
+    const s32 pos_v = mControlMgr.getCurrentPos(CONTROL_POS_V);
+    switch (pos_v) {
+    case POS_V_MOTTO:
+        entry_param.m_unMotto = 0;
+        for (u32 i = 0; i < mCheckList.mCheckBoxNum; i++) {
+            if (mCheckList.isCheck(i)) {
+                nNet::setClanMotto(entry_param.m_unMotto, i + 1);
+            }
+        }
+        break;
+    case POS_V_TIME: {
+        const u32 page = mCheckList.getPage();
+        switch (page) {
+        case CHECKLIST_PAGE_DAY:
+            mClanParamDay = 0;
+            for (u32 i = 0; i < mCheckList.mCheckBoxNum; i++) {
+                if (mCheckList.isCheck(i)) {
+                    nNet::setClanDay(mClanParamDay, i + 1);
+                    break;
+                }
+            }
+            mCheckList.setForm(uGUIBase::cReferenceUICheckListForClan::FORM_TIME, entry_param.m_unActiveTime, CHECKLIST_PAGE_HOUR, false);
+            is_close = false;
+            break;
+        case CHECKLIST_PAGE_HOUR:
+            entry_param.m_unActiveTime = 0;
+            for (u32 i = 0; i < mCheckList.mCheckBoxNum; i++) {
+                if (mCheckList.isCheck(i)) {
+                    nNet::setClanHour(entry_param.m_unActiveTime, i + 1);
+                    break;
+                }
+            }
+            entry_param.m_unActiveDays = mClanParamDay;
+            break;
+        }
+        break;
+    }
+    case POS_V_FEATURE:
+        entry_param.m_unCharacteristic = 0;
+        for (u32 i = 0; i < mCheckList.mCheckBoxNum; i++) {
+            if (mCheckList.isCheck(i)) {
+                nNet::setClanFeature(entry_param.m_unCharacteristic, i + 1);
+            }
+        }
+        break;
+    }
+    if (is_close) {
+        mCheckList.setVisible(false);
+        cGUIUtility::setVisible(mpINST_window_frame, true);
+        updateKeyword();
+    }
+}
+
+void uGUIClanScoutEntry::updateFocus() {
+    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
+        mRefrenceUIArray[i]->setFocus(false);
+    }
+    const POS_V pos_v = static_cast<POS_V>(mControlMgr.getCurrentPos(0));
+    switch (pos_v) {
+    case POS_V_MOTTO:
+    case POS_V_TIME:
+    case POS_V_FEATURE: {
+        const s32 editbutton_id = pos_v - POS_V_MOTTO;
+        mEditButtons[editbutton_id].setFocus(true);
+        break;
+    }
+    case POS_V_COMMENT:
+        mTextBox.setFocus(true);
+        break;
+    case POS_V_BUTTON: {
+        const s32 button_id = mControlMgr.getCurrentPos(1);
+        mButtons[button_id].setFocus(true);
+        break;
+    }
+    default:
+        break;
+    }
+}
+
+void uGUIClanScoutEntry::onUpdateInit() {
+    updateKeyword();
+}
+
+void uGUIClanScoutEntry::onUpdateWait() {
+    updateFocus();
+    u32 i = 0;
+    if (mRefrenceUIArray.mLength != 0) {
+        do {
+            static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i)])->update();
+            i += 1u;
+        } while (i < mRefrenceUIArray.mLength);
+    }
+}
+
+void uGUIClanScoutEntry::onDecide() {
+    CClanScoutEntryParam& entry_param = sMenu::getInstance()->getMenuClanScoutEntry()->getScoutEntryParam();
+    entry_param.m_wstrComment = mTextBox.getMessage();
+}
+
+MtObject* uGUIClanScout::MyDTI::newInstance() const {
+    return new (16u) uGUIClanScout;
 }
 
 uGUIClanScout::uGUIClanScout() : mCursorNextOffsetY(0.0f), mCommentBuffer(), mpOBJ_msg_no_list_m_txt(nullptr) {
@@ -51,16 +490,16 @@ uGUIClanScout::uGUIClanScout() : mCursorNextOffsetY(0.0f), mCommentBuffer(), mpO
 uGUIClanScout::~uGUIClanScout() {
 }
 
+void uGUIClanScout::initFlow() {
+    setFlowAndInit(8u, false);
+}
+
 s32 uGUIClanScout::getSMenuCursorX() {
     return mControlMgr.getCurrentPos(2u);
 }
 
 s32 uGUIClanScout::getSMenuCursorY() {
     return mControlMgr.getCurrentPos(1u);
-}
-
-void uGUIClanScout::initFlow() {
-    setFlowAndInit(8u, false);
 }
 
 void uGUIClanScout::setupInstances() {
@@ -81,8 +520,36 @@ void uGUIClanScout::setupObjects() {
     setObjectMessage(t1, t0, 0u, false);
 }
 
-__attribute__((weak)) void uGUIClanScout::setupRefrenceUIs() {
-    DDON_STUB("uGUIClanScout::setupRefrenceUIs")
+void uGUIClanScout::setupRefrenceUIs() {
+    MtStringEx<64> tmp;
+    mCloseButton.setup(this, getInstance(8, false), static_cast<uGUIBase::cReferenceUICloseBtn::CloseFunc>(&uGUIClanScout::evCtrlCancel));
+    const s32 cursor_w = getVariableInitParamS32FromId(17);
+    const s32 cursor_h = getVariableInitParamS32FromId(18);
+    const s32 cursor_spacing = getVariableInitParamS32FromId(19);
+    mCursor.setup(this, getInstance(112, false), MtFloat2(static_cast<f32>(cursor_w), static_cast<f32>(cursor_h)), static_cast<f32>(cursor_spacing));
+    mCursor.setPosPointerReqAuto(true);
+    mCursorNextOffsetY = static_cast<f32>(cursor_spacing);
+    mNumPager.setup(this, getInstance(153, false), 0, 1, uGUIBase::cReferenceUITab::ALIGN_LEFT);
+    mNumPager.addMouseWheelTouchListInstAnimation(109);
+    cGUIInstNull* mpINST_Null_entrylist;
+    getCastInstance(mpINST_Null_entrylist, 110);
+    if (mpINST_Null_entrylist != nullptr) {
+        for (u32 i = 0; i < 10; ++i) {
+            ScoutEntry& disp_clan = mScoutEntrys[i];
+            disp_clan.setup(i, this, mpINST_Null_entrylist, ManageDuplicateAuto(mpINST_Null_entrylist));
+        }
+        cGUIUtility::setVisible(mpINST_Null_entrylist, false);
+        cGUIUtility::setExecute(mpINST_Null_entrylist, false);
+    }
+}
+
+u32 uGUIClanScout::evCtrlCancel(cControl::Message* msg) {
+    setInputEvent(5u);
+    return 0;
+}
+
+__attribute__((weak)) void uGUIClanScout::ScoutEntry::setup(s32 index, uGUIClanScout* owner, cGUIInstNull* pINST_Null, cGUIInstance* pINST_duplicated) {
+    DDON_STUB("uGUIClanScout::ScoutEntry::setup")
     /* stub */
 }
 
@@ -95,6 +562,11 @@ void uGUIClanScout::setupControls() {
     mPageListScoutEntry.setupControlList(1, 1, 1);
     mPageListScoutEntry.setupControlPage(2, 1, 1);
     mPageListScoutEntry.setFlag(cGUIPageList::FLAG_SMENU, true);
+}
+
+u32 uGUIClanScout::evCtrlDecide(cControl::Message* msg) {
+    setInputEvent(4u);
+    return 0;
 }
 
 void uGUIClanScout::updateControls() {
@@ -163,6 +635,10 @@ void uGUIClanScout::updateControls() {
     }
 }
 
+s32 uGUIClanScout::cGUIPageListScoutEntry::getItemNum() const {
+    return static_cast<s32>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanScoutEntryListPacket()->m_SearchResult.size());
+}
+
 void uGUIClanScout::moveInput() {
     if (!isWindowActive()) {
         return;
@@ -180,23 +656,14 @@ void uGUIClanScout::moveInput() {
 }
 
 void uGUIClanScout::moveEvent() {
-    // Approximate from the ELF
     const u32 event_id = getInputEvent();
     mPageListScoutEntry.moveEvent(event_id);
-    if ((mInputEventId & 0xFFFFFFFEu) != 52) {
-        return;
+    switch (event_id) {
+    case INPUTEVENT_NUMPAGER_CLICK_L:
+    case INPUTEVENT_NUMPAGER_CLICK_R:
+        mPageListScoutEntry.evMovePage();
+        break;
     }
-    (&mPageListScoutEntry)->evMovePage();
-}
-
-u32 uGUIClanScout::evCtrlDecide(cControl::Message* msg) {
-    setInputEvent(4u);
-    return 0;
-}
-
-u32 uGUIClanScout::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(5u);
-    return 0;
 }
 
 void uGUIClanScout::onUpdateInit() {
@@ -256,21 +723,8 @@ void uGUIClanScout::onUpdateWait() {
 void uGUIClanScout::onDecide() {
 }
 
-MtObject* uGUIClanScout::MyDTI::newInstance() const {
-    return new (16u) uGUIClanScout;
-}
-
-__attribute__((weak)) void uGUIClanScout::ScoutEntry::setup(s32 index, uGUIClanScout* owner, cGUIInstNull* pINST_Null, cGUIInstance* pINST_duplicated) {
-    DDON_STUB("uGUIClanScout::ScoutEntry::setup")
-    /* stub */
-}
-
-const MtDTI& uGUIClanScout::cGUIPageListScoutEntry::getDTI() const {
-    return uGUIClanScout::cGUIPageListScoutEntry::DTI;
-}
-
-s32 uGUIClanScout::cGUIPageListScoutEntry::getItemNum() const {
-    return static_cast<s32>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanScoutEntryListPacket()->m_SearchResult.size());
+MtObject* uGUIClanScout::cGUIPageListScoutEntry::MyDTI::newInstance() const {
+    return new (16u) uGUIClanScout::cGUIPageListScoutEntry;
 }
 
 s32 uGUIClanScout::cGUIPageListScoutEntry::getPageItemNum() const {
@@ -286,9 +740,45 @@ void uGUIClanScout::cGUIPageListScoutEntry::getMouseCollision(cGUIInstance* & in
     }
 }
 
-__attribute__((weak)) void uGUIClanScout::cGUIPageListScoutEntry::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
-    DDON_STUB("uGUIClanScout::cGUIPageListScoutEntry::callbackShowItem")
-    /* stub */
+void uGUIClanScout::cGUIPageListScoutEntry::callbackShowItem(s32 dispItemIndex, s32 itemIndex) {
+    uGUIClanScout* const owner = static_cast<uGUIClanScout*>(mOwner);
+    if (owner == nullptr) {
+        return;
+    }
+    ScoutEntry& scout_entry = owner->mScoutEntrys[dispItemIndex];
+    scout_entry.mInst.setVisible(true);
+    const s32 sort_list_count = sMenu::getInstance()->getMenuClanScoutEntryList()->getSortListCount();
+    if (itemIndex < 0 || itemIndex >= sort_list_count) {
+        return;
+    }
+    const ClanScoutEntrySearchResultVec& scout_entry_search_results = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanScoutEntryListRef();
+    const s32 result_index = sMenu::getInstance()->getMenuClanScoutEntryList()->getSortIndex(itemIndex);
+    if (result_index < 0 || static_cast<u32>(result_index) >= scout_entry_search_results.length()) {
+        return;
+    }
+    MtStringEx<256> tmp;
+    CClanScoutEntrySearchResult* const scout_entry_search_result = scout_entry_search_results[result_index];
+    if (scout_entry_search_result == nullptr) {
+        return;
+    }
+    const CCommunityCharacterBaseInfo& base_info = scout_entry_search_result->m_CommunityCharacterBaseInfo;
+    MtStringEx<64> char_name;
+    cGUIUtility::makeCharName(char_name, base_info.m_CharacterName);
+    cGUIUtility::setMessage(scout_entry.mpOBJ_msg_listtop_m_name, char_name);
+    cGUIObjMessage* const obj_msg_comment = scout_entry.mpOBJ_msg_listtop_m_comment;
+    if (obj_msg_comment != nullptr) {
+        if (scout_entry_search_result->m_wstrComment.length() != 0) {
+            MtString comment;
+            cGUIUtility::replaceNGWord(comment, scout_entry_search_result->m_wstrComment);
+            bool is_cut = cGUIUtility::SetFitString(owner->mCommentBuffer, sizeof(owner->mCommentBuffer), comment, obj_msg_comment, cGUIUtility::DefaultEllipsis);
+            if (is_cut) {
+                comment = owner->mCommentBuffer;
+            }
+            obj_msg_comment->setMessage(comment, comment.length());
+        } else {
+            obj_msg_comment->setMessage(nullptr);
+        }
+    }
 }
 
 void uGUIClanScout::cGUIPageListScoutEntry::callbackHideItem(s32 dispItemIndex) {
@@ -299,488 +789,20 @@ void uGUIClanScout::cGUIPageListScoutEntry::callbackHideItem(s32 dispItemIndex) 
     }
 }
 
-MtObject* uGUIClanScout::cGUIPageListScoutEntry::MyDTI::newInstance() const {
-    return new (16u) uGUIClanScout::cGUIPageListScoutEntry;
-}
-
-uGUIClanScoutEntry::~uGUIClanScoutEntry() {
+const MtDTI& uGUIClanScout::cGUIPageListScoutEntry::getDTI() const {
+    return uGUIClanScout::cGUIPageListScoutEntry::DTI;
 }
 
 const MtDTI& uGUIClanScoutBase::getDTI() const {
     return uGUIClanScoutBase::DTI;
 }
 
-uGUIClanScoutBase::~uGUIClanScoutBase() {
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
-bool uGUIClanScoutBase::loadResource() {
-    if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_CLAN_SCOUT_GUI"), 129u, 1434093049l))) == nullptr)) {
-        return false;
-    }
-    return loadGMDarc(getArcTag(0u), "RES_ID_CLAN_SCOUT_GMD", 0u);
-}
-
-void uGUIClanScoutBase::setup() {
-    this->uGUIBase::setup();
-    if (!mIsEndLoadResource) {
-        return;
-    }
-    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
-    setPlay(true);
-    initFlow();
-    setupInstances();
-    setupObjects();
-    setupRefrenceUIs();
-    setupControls();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanScoutBase::updateInit);
-}
-
-void uGUIClanScoutBase::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes == nullptr) {
-        return;
-    }
-    mpGUIRes->release();
-    mpGUIRes = nullptr;
-}
-
-void uGUIClanScoutBase::move() {
-    this->uGUIBase::move();
-}
-
-void uGUIClanScoutBase::initFlow() {
-}
-
-void uGUIClanScoutBase::setupInstances() {
-}
-
-void uGUIClanScoutBase::setupObjects() {
-}
-
-void uGUIClanScoutBase::setupRefrenceUIs() {
-}
-
-void uGUIClanScoutBase::setupControls() {
-    mControlMgr.setup(static_cast<uGUIBase*>(this));
-    mControlMgr.mIsChildPosTransfar = false;
-}
-
-void uGUIClanScoutBase::updateInit() {
-    onUpdateInit();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanScoutBase::updateWait);
-}
-
-void uGUIClanScoutBase::updateWait() {
-    onUpdateWait();
-}
-
-void uGUIClanScoutBase::onUpdateInit() {
-}
-
-void uGUIClanScoutBase::onUpdateWait() {
-}
-
-MtObject* uGUIClanScoutBase::MyDTI::newInstance() const {
-    return new (16u) uGUIClanScoutBase;
-}
-
 const MtDTI& uGUIClanScoutEntry::getDTI() const {
     return uGUIClanScoutEntry::DTI;
 }
 
-uGUIClanScoutEntry::uGUIClanScoutEntry() : mpINST_window_frame(nullptr), mpINST_Null_checklist00(nullptr), mClanParamDay(0u) {
-    setBasePointerPriority(8u, 1u);
-}
-
-s32 uGUIClanScoutEntry::getSMenuCursorY() {
-    const s32 pos_v = mControlMgr.getCurrentPos(0u);
-    switch (static_cast<unsigned int>(pos_v)) {
-        case 0:
-        {
-            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(2);
-        }
-        case 1:
-        {
-            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(3);
-        }
-        case 2:
-        {
-            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(5);
-        }
-        case 3:
-        {
-            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(6);
-        }
-        case 4:
-        {
-            const s32 button_id = mControlMgr.getCurrentPos(1u);
-            if (button_id == 1) {
-                return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(9);
-            } else {
-                if (button_id == 0) {
-                    return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(8);
-                } else {
-                    return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(10);
-                }
-            }
-            break;
-        }
-        default:
-        {
-            return (sMenu::mpInstance)->mMenuClanScoutEntry.cMenuBase::getIndexFromMenuId(10);
-        }
-    }
-}
-
-void uGUIClanScoutEntry::initFlow() {
-    setFlowAndInit(3u, false);
-}
-
-void uGUIClanScoutEntry::setupInstances() {
-    mpINST_window_frame = static_cast<cGUIInstAnimation*>(getInstance(3u, false));
-    mpINST_Null_checklist00 = static_cast<cGUIInstNull*>(getInstance(26u, false));
-}
-
-void uGUIClanScoutEntry::setupObjects() {
-    setObjectMessageFromId(4u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 21u), 0u, false);
-    setObjectMessageFromId(4u, 4u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 22u), 0u, false);
-    setObjectMessageFromId(15u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 2u), 0u, false);
-    setObjectMessageFromId(17u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 3u), 0u, false);
-    setObjectMessageFromId(18u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 4u), 0u, false);
-    setObjectMessageFromId(107u, 3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 8u), 0u, false);
-}
-
-__attribute__((weak)) void uGUIClanScoutEntry::setupRefrenceUIs() {
-    DDON_STUB("uGUIClanScoutEntry::setupRefrenceUIs")
-    /* stub */
-}
-
-void uGUIClanScoutEntry::setupControls() {
-    uGUIClanScoutBase::setupControls();
-    mControlMgr.addControl(cGUIControlMgr::KIND_VLIST, CONTROL_POS_V, CONTROL_CATEGORY_DEFAULT, POS_V_NUM, POS_V_MOTTO);
-    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlMove, nGUIExt::TRG_UP, this);
-    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlMove, nGUIExt::TRG_DOWN, this);
-    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlDecide, nGUIExt::TRG_DECIDE, this);
-    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlCancel, nGUIExt::TRG_CANCEL, this);
-    mControlMgr.setEvent(CONTROL_POS_V, &uGUIClanScoutEntry::evCtrlDecide, nGUIExt::MOUSE_LCLICK, this, 4);
-    cControl* const control_pos_v = mControlMgr.getControl(CONTROL_POS_V);
-    if (control_pos_v != nullptr) {
-        for (u32 i = 0; i < EDITBUTTON_NUM; i++) {
-            mEditButtons[i].addMouseTouchListDefault(control_pos_v, POS_V_MOTTO + i, -1);
-        }
-        mTextBox.addMouseTouchList(control_pos_v, POS_V_COMMENT, -1, false);
-    }
-    mControlMgr.addChildControl(CONTROL_POS_V, POS_V_BUTTON, 0, cGUIControlMgr::KIND_HLIST, CONTROL_BUTTON, BUTTON_NUM, BUTTON_DECIDE);
-    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIClanScoutEntry::evCtrlMove, nGUIExt::TRG_LEFT, this);
-    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIClanScoutEntry::evCtrlMove, nGUIExt::TRG_RIGHT, this);
-    mControlMgr.setEvent(CONTROL_BUTTON, &uGUIClanScoutEntry::evCtrlDecide, nGUIExt::MOUSE_LCLICK, nullptr);
-    cControl* const control_button = mControlMgr.getControl(CONTROL_BUTTON);
-    if (control_button != nullptr) {
-        for (u32 i = 0; i < BUTTON_NUM; i++) {
-            mButtons[i].addMouseTouchList(control_button, i, POS_V_BUTTON, false);
-        }
-    }
-}
-
-void uGUIClanScoutEntry::moveInput() {
-    if (!isWindowActive()) {
-        return;
-    }
-    if (!(mpCurrentFunc == static_cast<void(uGUIBase::*)()>(&::uGUIClanScoutEntry::updateWait))) {
-        return;
-    }
-    if (mCheckList.isVisible()) {
-        mCheckList.execute();
-    } else {
-        if (mTextBox.isWakeupKeyboard()) {
-            mTextBox.execute();
-        } else {
-            mControlMgr.offAllFocus();
-            mControlMgr.setCategoryFocus(0u, true);
-            mControlMgr.moveInput();
-            mCloseButton.execute();
-        }
-    }
-}
-
-void uGUIClanScoutEntry::moveEvent() {
-    if (static_cast<int>(getInputEvent()) <= 55) {
-        if (getInputEvent() == 4) {
-            evDecide();
-        }
-    } else {
-        if (getInputEvent() != 56) {
-            if (getInputEvent() == 57) {
-                if (mControlMgr.getCurrentPos(0u) == 1) {
-                    if (mCheckList.mPage == 1) {
-                        mCheckList.setForm(uGUIBase::cReferenceUICheckListForClan::FORM_TIME, mClanParamDay, 0u, false);
-                    } else {
-                        mCheckList.setVisible(false);
-                        if (mpINST_window_frame != nullptr) {
-                            mpINST_window_frame->setVisible(true);
-                        }
-                    }
-                } else {
-                    mCheckList.setVisible(false);
-                    if (mpINST_window_frame != nullptr) {
-                        mpINST_window_frame->setVisible(true);
-                    }
-                }
-            } else {
-                if (getInputEvent() == 67) {
-                    evDecide();
-                }
-            }
-        } else {
-            evCheckListDecide();
-        }
-    }
-}
-
-u32 uGUIClanScoutEntry::evCtrlMove(cControl::Message* msg) {
-    setInputEvent(66u);
-    return 0;
-}
-
-u32 uGUIClanScoutEntry::evCtrlDecide(cControl::Message* msg) {
-    if (msg != nullptr) {
-        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
-            if (msg->click_vol > -1) {
-                mControlMgr.setCurrentPos(0u, msg->click_vol);
-            }
-        }
-    }
-    setInputEvent((static_cast<unsigned int>(mControlMgr.getCurrentPos(0u)) <= 3) ? 67u : 4u);
-    return 0;
-}
-
-u32 uGUIClanScoutEntry::evCtrlCancel(cControl::Message* msg) {
-    setInputEvent(5u);
-    return 0;
-}
-
-void uGUIClanScoutEntry::evDecide() {
-    const s32 pos_v = mControlMgr.getCurrentPos(CONTROL_POS_V);
-    bool is_no_textbox_open = !mTextBox.isWakeupKeyboard();
-    if (!is_no_textbox_open) {
-        mTextBox.closeKeyboard(true);
-    } else {
-        switch (pos_v) {
-            case POS_V_MOTTO:
-            case POS_V_TIME:
-            case POS_V_FEATURE: {
-                const s32 checklist_index = pos_v;
-                u32 checklist_page_flag = 0;
-                switch (checklist_index) {
-                    case EDITBUTTON_MOTTO:
-                        checklist_page_flag = sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unMotto;
-                        break;
-                    case EDITBUTTON_TIME:
-                        checklist_page_flag = sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveDays;
-                        break;
-                    case EDITBUTTON_FEATURE:
-                        checklist_page_flag = sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic;
-                        break;
-                }
-                const uGUIBase::cReferenceUICheckListForClan::FORM form = static_cast<uGUIBase::cReferenceUICheckListForClan::FORM>(checklist_index + uGUIBase::cReferenceUICheckListForClan::FORM_MOTTO);
-                mCheckList.setForm(form, checklist_page_flag, 0, false);
-                mCheckList.setVisible(true);
-                const MtFloat2& pos = mCheckListPositions[checklist_index];
-                cGUIUtility::setPosX(mpINST_Null_checklist00, pos.x);
-                cGUIUtility::setPosY(mpINST_Null_checklist00, pos.y);
-                cGUIUtility::setVisible(mpINST_window_frame, false);
-                break;
-            }
-            case POS_V_COMMENT:
-                mTextBox.wakeupKeyboard();
-                break;
-        }
-    }
-    if (pos_v == POS_V_BUTTON) {
-        const s32 button_id = mControlMgr.getCurrentPos(CONTROL_BUTTON);
-        if (button_id == BUTTON_DECIDE) {
-            onDecide();
-        }
-    }
-}
-
-void uGUIClanScoutEntry::evCheckListDecide() {
-    // Approximate from the ELF
-    sMenu* v0_10 = sMenu::getInstance();
-    s32 t0 = mControlMgr.getCurrentPos(0u);
-    if (t0 != 2) {
-        if (t0 == 1) {
-            if (mCheckList.getPage() == 1) {
-                v0_10->mMenuClanScoutEntry.mEntryParam.m_unActiveTime = 0;
-                for (unsigned int i0_3 = 0;;) {
-                    if (i0_3 >= mCheckList.mCheckBoxNum) {
-                        break;
-                    } else {
-                        if (!mCheckList.isCheck(static_cast<s32>(i0_3))) {
-                            i0_3 += 1u;
-                        } else {
-                            v0_10->mMenuClanScoutEntry.mEntryParam.m_unActiveTime = static_cast<unsigned int>(static_cast<unsigned long>(v0_10->mMenuClanScoutEntry.mEntryParam.m_unActiveTime) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(i0_3 + 1u) & 31)));
-                            break;
-                        }
-                    }
-                }
-                v0_10->mMenuClanScoutEntry.mEntryParam.m_unActiveDays = mClanParamDay;
-                mCheckList.setVisible(false);
-                if (mpINST_window_frame != nullptr) {
-                    mpINST_window_frame->setVisible(true);
-                }
-                mClanPolicyMessages.applyPolicy(sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unMotto, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveDays, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveTime, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic);
-                return;
-            } else {
-                if (mCheckList.getPage() != 0) {
-                    mCheckList.setVisible(false);
-                    if (mpINST_window_frame != nullptr) {
-                        mpINST_window_frame->setVisible(true);
-                    }
-                    mClanPolicyMessages.applyPolicy(sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unMotto, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveDays, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveTime, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic);
-                    return;
-                } else {
-                    mClanParamDay = 0;
-                    unsigned int i2_3 = 0;
-                    unsigned int v3_3;
-                    for (;;) {
-                        if (i2_3 >= mCheckList.mCheckBoxNum) {
-                            mCheckList.setForm(uGUIBase::cReferenceUICheckListForClan::FORM_TIME, v0_10->mMenuClanScoutEntry.mEntryParam.m_unActiveTime, 1u, false);
-                            return;
-                        } else {
-                            if (!mCheckList.isCheck(static_cast<s32>(i2_3))) {
-                                i2_3 += 1u;
-                            } else {
-                                v3_3 = i2_3 + 1u;
-                                break;
-                            }
-                        }
-                    }
-                    mClanParamDay = static_cast<unsigned int>(static_cast<unsigned long>(mClanParamDay) | (1ul << static_cast<unsigned long>(v3_3 & 31u)));
-                    mCheckList.setForm(uGUIBase::cReferenceUICheckListForClan::FORM_TIME, v0_10->mMenuClanScoutEntry.mEntryParam.m_unActiveTime, 1u, false);
-                    return;
-                }
-            }
-        } else {
-            if (t0 != 0) {
-                mCheckList.setVisible(false);
-                if (mpINST_window_frame != nullptr) {
-                    mpINST_window_frame->setVisible(true);
-                }
-                mClanPolicyMessages.applyPolicy(sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unMotto, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveDays, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveTime, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic);
-                return;
-            } else {
-                v0_10->mMenuClanScoutEntry.mEntryParam.m_unMotto = 0;
-                if (mCheckList.mCheckBoxNum == 0) {
-                    mCheckList.setVisible(false);
-                    if (mpINST_window_frame != nullptr) {
-                        mpINST_window_frame->setVisible(true);
-                    }
-                    mClanPolicyMessages.applyPolicy(sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unMotto, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveDays, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveTime, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic);
-                    return;
-                } else {
-                    for (unsigned int i4_3 = 0;;) {
-                        if (mCheckList.isCheck(static_cast<s32>(i4_3))) {
-                            v0_10->mMenuClanScoutEntry.mEntryParam.m_unMotto = static_cast<unsigned int>(static_cast<unsigned long>(v0_10->mMenuClanScoutEntry.mEntryParam.m_unMotto) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(i4_3 + 1u) & 31)));
-                        }
-                        if ((i4_3 + 1u) < mCheckList.mCheckBoxNum) {
-                            i4_3 += 1u;
-                        } else {
-                            break;
-                        }
-                    }
-                    mCheckList.setVisible(false);
-                    if (mpINST_window_frame != nullptr) {
-                        mpINST_window_frame->setVisible(true);
-                    }
-                    mClanPolicyMessages.applyPolicy(sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unMotto, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveDays, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveTime, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic);
-                    return;
-                }
-            }
-        }
-    } else {
-        v0_10->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic = 0;
-        if (mCheckList.mCheckBoxNum == 0) {
-            mCheckList.setVisible(false);
-            if (mpINST_window_frame != nullptr) {
-                mpINST_window_frame->setVisible(true);
-            }
-            mClanPolicyMessages.applyPolicy(sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unMotto, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveDays, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveTime, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic);
-            return;
-        } else {
-            for (unsigned int i7_3 = 0;;) {
-                if (mCheckList.isCheck(static_cast<s32>(i7_3))) {
-                    v0_10->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic = static_cast<unsigned int>(static_cast<unsigned long>(v0_10->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(i7_3 + 1u) & 31)));
-                }
-                if ((i7_3 + 1u) < mCheckList.mCheckBoxNum) {
-                    i7_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-            mCheckList.setVisible(false);
-            if (mpINST_window_frame != nullptr) {
-                mpINST_window_frame->setVisible(true);
-            }
-            mClanPolicyMessages.applyPolicy(sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unMotto, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveDays, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unActiveTime, sMenu::getInstance()->mMenuClanScoutEntry.mEntryParam.m_unCharacteristic);
-            return;
-        }
-    }
-}
-
-void uGUIClanScoutEntry::updateFocus() {
-    for (u32 i = 0; i < mRefrenceUIArray.length(); i++) {
-        mRefrenceUIArray[i]->setFocus(false);
-    }
-    const POS_V pos_v = static_cast<POS_V>(mControlMgr.getCurrentPos(0));
-    switch (pos_v) {
-    case POS_V_MOTTO:
-    case POS_V_TIME:
-    case POS_V_FEATURE: {
-        const s32 editbutton_id = pos_v - POS_V_MOTTO;
-        mEditButtons[editbutton_id].setFocus(true);
-        break;
-    }
-    case POS_V_COMMENT:
-        mTextBox.setFocus(true);
-        break;
-    case POS_V_BUTTON: {
-        const s32 button_id = mControlMgr.getCurrentPos(1);
-        mButtons[button_id].setFocus(true);
-        break;
-    }
-    default:
-        break;
-    }
-}
-
-void uGUIClanScoutEntry::onUpdateInit() {
-    updateKeyword();
-}
-
-void uGUIClanScoutEntry::onUpdateWait() {
-    updateFocus();
-    u32 i = 0;
-    if (mRefrenceUIArray.mLength != 0) {
-        do {
-            static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i)])->update();
-            i += 1u;
-        } while (i < mRefrenceUIArray.mLength);
-    }
-}
-
-void uGUIClanScoutEntry::onDecide() {
-    CClanScoutEntryParam& entry_param = sMenu::getInstance()->getMenuClanScoutEntry()->getScoutEntryParam();
-    entry_param.m_wstrComment = mTextBox.getMessage();
-}
-
-MtObject* uGUIClanScoutEntry::MyDTI::newInstance() const {
-    return new (16u) uGUIClanScoutEntry;
+const MtDTI& uGUIClanScout::getDTI() const {
+    return uGUIClanScout::DTI;
 }
 
 inline uGUIClanScoutBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

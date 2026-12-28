@@ -179,6 +179,13 @@ inline uShlBreath::uShlBreath() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline bool uShlBreath::isDie() {
+    if ((getShlParam()->dieFlag & 8) && mpEfcHandle == nullptr) {
+        return true;
+    }
+    return false;
+}
+
 inline void* cShlParamBreath::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamBreath::DTI)->memAlloc(sz, align, ::cShlParamBreath::DTI.::MtDTI::getID());
 }

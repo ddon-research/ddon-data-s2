@@ -6,7 +6,8 @@
 // `_types.h` aliases too, of `<time.h>`'s types, as the SDK's are
 // (MtNetTime::updateTime). `sceKernelGetProcessTime` has no definition, so a
 // program's link traps it by name. The calls of `<sys/dmem.h>`, which the SDK's
-// header includes, and `sceKernelMunmap` (MtMemory::memFree) have none either.
+// header includes, and `sceKernelMunmap` (MtMemory::memAlloc and memFree) have
+// none either.
 #pragma once
 
 #include <sys/types.h>
@@ -30,6 +31,18 @@ typedef struct {
     char name[32];
 } SceKernelVirtualQueryInfo;
 
+// What the units name of `<sys/dmem.h>`: the memory types, the protections and
+// the mapping flag, with the SDK's values.
+typedef enum {
+    SCE_KERNEL_WB_ONION = 0,
+    SCE_KERNEL_WC_GARLIC = 3,
+} SceKernelMemoryType;
+#define SCE_KERNEL_PROT_CPU_READ 0x01
+#define SCE_KERNEL_PROT_CPU_WRITE 0x02
+#define SCE_KERNEL_PROT_GPU_READ 0x10
+#define SCE_KERNEL_PROT_GPU_WRITE 0x20
+#define SCE_KERNEL_MAP_FIXED 0x0010
+
 extern "C" {
 uint64_t sceKernelGetTscFrequency(void);
 uint64_t sceKernelReadTsc(void);
@@ -38,6 +51,12 @@ int sceKernelUsleep(SceKernelUseconds microseconds);
 int sceKernelClockGettime(SceKernelClockid clockId, SceKernelTimespec* tp);
 int32_t sceKernelVirtualQuery(const void* addr, int flags, SceKernelVirtualQueryInfo* info,
                               size_t infoSize);
+size_t sceKernelGetDirectMemorySize();
+int32_t sceKernelAllocateDirectMemory(off_t searchStart, off_t searchEnd, size_t len,
+                                      size_t alignment, int memoryType, off_t* physAddrOut);
 int32_t sceKernelReleaseDirectMemory(off_t start, size_t len);
+int32_t sceKernelMapDirectMemory(void** addr, size_t len, int prot, int flags,
+                                 off_t directMemoryStart, size_t maxPageSize);
+int sceKernelReserveVirtualRange(void** addr, size_t len, int flags, size_t alignment);
 int sceKernelMunmap(void* addr, size_t len);
 }

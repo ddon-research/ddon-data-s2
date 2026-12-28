@@ -216,6 +216,22 @@ inline void* rAI::TaskPerformanceInfo::LOD::operator new(size_t sz, void* p_addr
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* rAI::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(DTI);
+}
+
+inline rAI::TaskPerformanceInfo::LOD::LOD(bool pm, f32 pi, u32 olmt) {
+    mEnablePerformanceManage = pm;
+    mPerformanceIndicator = pi;
+    mOverloadManageType = olmt;
+}
+
+inline MtAllocator* rAI::TaskPerformanceInfo::LOD::getAllocator() {
+    // unproven
+    return ::MtMemoryAllocator::getAllocator(::rAI::TaskPerformanceInfo::LOD::DTI);
+}
+
 inline void* rAI::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rAI::DTI)->memAlloc(sz, align, ::rAI::DTI.::MtDTI::mID);
 }

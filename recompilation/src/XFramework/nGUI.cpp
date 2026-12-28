@@ -19,6 +19,31 @@
 #define DDON_STUB(name)
 #endif
 
+MT_CTSTR nGUI::Language::LANGUAGE_SHORT_NAME[22] = {
+    "jpn",
+    "eng",
+    "fre",
+    "spa",
+    "ger",
+    "ita",
+    "kor",
+    "chT",
+    "chS",
+    "por",
+    "rus",
+    "pol",
+    "dut",
+    "fin",
+    "swe",
+    "dan",
+    "nor",
+    "cze",
+    "hun",
+    "slo",
+    "oth",
+    "ptB",
+};
+
 f32 nGUI::getFramerate(nGUI::FRAMERATE_MODE mode) {
     switch (mode) {
     case FRAMERATE_30FPS:
@@ -31,54 +56,6 @@ f32 nGUI::getFramerate(nGUI::FRAMERATE_MODE mode) {
 __attribute__((weak)) void nGUI::initProperty(MtObject* pOwner, nGUI::INIT_PARAM* pInitParam) {
     DDON_STUB("nGUI::initProperty")
     /* stub */
-}
-
-__attribute__((weak)) void nGUI::playProperty(f32 frame, f32 bFrame, nGUI::PARAM_WORK* pParamWork, bool forcePlay) {
-    DDON_STUB("nGUI::playProperty")
-    /* stub */
-}
-
-u32 nGUI::popToUnicode(u32& code, MT_CTSTR& pStr) {
-    const u32 byte = nGUI::getUTF8ByteCount(pStr);
-    switch (byte) {
-    case 1:
-        code = pStr[0];
-        break;
-    case 2:
-        code = ((pStr[0] & 0x1f) << 6) | (pStr[1] & 0x3f);
-        break;
-    case 3:
-        code = ((pStr[0] & 0x0f) << 12) | ((pStr[1] & 0x3f) << 6) | (pStr[2] & 0x3f);
-        break;
-    case 4:
-        code = ((pStr[0] & 0x07) << 18) | ((pStr[1] & 0x3f) << 12) | ((pStr[2] & 0x3f) << 6) | (pStr[3] & 0x3f);
-        break;
-    case 5:
-        code = ((pStr[0] & 0x03) << 24) | ((pStr[1] & 0x3f) << 18) | ((pStr[2] & 0x3f) << 12) | ((pStr[3] & 0x3f) << 6) | (pStr[4] & 0x3f);
-        break;
-    case 6:
-        code = ((pStr[0] & 0x01) << 30) | ((pStr[1] & 0x3f) << 24) | ((pStr[2] & 0x3f) << 18) | ((pStr[3] & 0x3f) << 12) | ((pStr[4] & 0x3f) << 6) | (pStr[5] & 0x3f);
-        break;
-    }
-    pStr += byte;
-    return byte;
-}
-
-MtVector4 nGUI::getScreenPos(const MtVector3& pos, const sCamera::VIEWPORT_NO vpNo, f32* pProjZ) {
-    sCamera::Viewport* pViewport = sCamera::getInstance()->getViewport(vpNo);
-    MtVector4 spos;
-    spos = pos.transform(pViewport->getViewMat());
-    const f32 viewZ = -spos.z;
-    spos = spos.transformPos(pViewport->getProjMat());
-    if (pProjZ != nullptr) {
-        *pProjZ = spos.z / spos.w;
-    }
-    const MtRect region = pViewport->getRegion();
-    spos.x = (spos.x / spos.w + 1.0f) * region.w() * 0.5f;
-    spos.y = (1.0f - spos.y / spos.w) * region.h() * 0.5f;
-    spos.z = viewZ;
-    spos.w = 1.0f;
-    return spos;
 }
 
 void nGUI::PROP_SETTER::setVector4(MtObject* pOwner, const MtVector4& v) const {
@@ -141,22 +118,64 @@ void nGUI::PROP_SETTER::setVector4(MtObject* pOwner, const MtVector4& v) const {
     }
 }
 
-const MtDTI& nGUI::WrapPoint::getDTI() const {
-    return nGUI::WrapPoint::DTI;
+__attribute__((weak)) void nGUI::playProperty(f32 frame, f32 bFrame, nGUI::PARAM_WORK* pParamWork, bool forcePlay) {
+    DDON_STUB("nGUI::playProperty")
+    /* stub */
 }
 
-void nGUI::WrapPoint::createProperty(MtPropertyList& s) {
-    s << ::MtProperty(static_cast<MtObject*>(this), "Unicode", &mUnicode, 1u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Start a new line after continued wrap points", &mStartNewLineAfterContdWrapPts, 0u, 0u);
-    s << ::MtProperty(static_cast<MtObject*>(this), "Valid", &mIsValid, 0u, 0u);
+u32 nGUI::popToUnicode(u32& code, MT_CTSTR& pStr) {
+    const u32 byte = nGUI::getUTF8ByteCount(pStr);
+    switch (byte) {
+    case 1:
+        code = pStr[0];
+        break;
+    case 2:
+        code = ((pStr[0] & 0x1f) << 6) | (pStr[1] & 0x3f);
+        break;
+    case 3:
+        code = ((pStr[0] & 0x0f) << 12) | ((pStr[1] & 0x3f) << 6) | (pStr[2] & 0x3f);
+        break;
+    case 4:
+        code = ((pStr[0] & 0x07) << 18) | ((pStr[1] & 0x3f) << 12) | ((pStr[2] & 0x3f) << 6) | (pStr[3] & 0x3f);
+        break;
+    case 5:
+        code = ((pStr[0] & 0x03) << 24) | ((pStr[1] & 0x3f) << 18) | ((pStr[2] & 0x3f) << 12) | ((pStr[3] & 0x3f) << 6) | (pStr[4] & 0x3f);
+        break;
+    case 6:
+        code = ((pStr[0] & 0x01) << 30) | ((pStr[1] & 0x3f) << 24) | ((pStr[2] & 0x3f) << 18) | ((pStr[3] & 0x3f) << 12) | ((pStr[4] & 0x3f) << 6) | (pStr[5] & 0x3f);
+        break;
+    }
+    pStr += byte;
+    return byte;
 }
 
-MtObject* nGUI::WrapPoint::MyDTI::newInstance() const {
-    return new (16u) ::nGUI::WrapPoint;
+MtVector4 nGUI::getScreenPos(const MtVector3& pos, const sCamera::VIEWPORT_NO vpNo, f32* pProjZ) {
+    sCamera::Viewport* pViewport = sCamera::getInstance()->getViewport(vpNo);
+    MtVector4 spos;
+    spos = pos.transform(pViewport->getViewMat());
+    const f32 viewZ = -spos.z;
+    spos = spos.transformPos(pViewport->getProjMat());
+    if (pProjZ != nullptr) {
+        *pProjZ = spos.z / spos.w;
+    }
+    const MtRect region = pViewport->getRegion();
+    spos.x = (spos.x / spos.w + 1.0f) * region.w() * 0.5f;
+    spos.y = (1.0f - spos.y / spos.w) * region.h() * 0.5f;
+    spos.z = viewZ;
+    spos.w = 1.0f;
+    return spos;
 }
 
-const MtDTI& nGUI::Language::getDTI() const {
-    return nGUI::Language::DTI;
+MtObject* nGUI::BlendState::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(BlendState::DTI)->memAlloc(sizeof(BlendState), 16u, BlendState::DTI.getID())) BlendState;
+}
+
+MtObject* nGUI::SamplerState::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(SamplerState::DTI)->memAlloc(sizeof(SamplerState), 16u, SamplerState::DTI.getID())) SamplerState;
+}
+
+MtObject* nGUI::Language::MyDTI::newInstance() const {
+    return new (MtMemoryAllocator::getAllocator(Language::DTI)->memAlloc(sizeof(Language), 16u, Language::DTI.getID())) Language;
 }
 
 MT_CTSTR nGUI::Language::getLanguageShortName(nGUI::LANGUAGE language) {
@@ -167,41 +186,14 @@ MT_CTSTR nGUI::Language::getLanguageShortName(nGUI::LANGUAGE language) {
     }
 }
 
-MT_CTSTR nGUI::Language::LANGUAGE_SHORT_NAME[22] = {
-    "jpn",
-    "eng",
-    "fre",
-    "spa",
-    "ger",
-    "ita",
-    "kor",
-    "chT",
-    "chS",
-    "por",
-    "rus",
-    "pol",
-    "dut",
-    "fin",
-    "swe",
-    "dan",
-    "nor",
-    "cze",
-    "hun",
-    "slo",
-    "oth",
-    "ptB",
-};
-
-MtObject* nGUI::Language::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(Language::DTI)->memAlloc(sizeof(Language), 16u, Language::DTI.getID())) Language;
+MtObject* nGUI::WrapPoint::MyDTI::newInstance() const {
+    return new (16u) ::nGUI::WrapPoint;
 }
 
-const MtDTI& nGUI::BlendState::getDTI() const {
-    return nGUI::BlendState::DTI;
-}
-
-MtObject* nGUI::BlendState::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(BlendState::DTI)->memAlloc(sizeof(BlendState), 16u, BlendState::DTI.getID())) BlendState;
+void nGUI::WrapPoint::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "Unicode", &mUnicode, 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Start a new line after continued wrap points", &mStartNewLineAfterContdWrapPts, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "Valid", &mIsValid, 0u, 0u);
 }
 
 nGUI::MTAG* nGUI::MessageDrawState::searchDrawMTag(nGUI::MTAG* pMTag, nDraw::Texture* pTexture) const {
@@ -249,12 +241,20 @@ nGUI::MTAG* nGUI::MessageDrawState::searchDrawLineMTag(nGUI::MTAG* pMTag, nGUI::
     return nullptr;
 }
 
+const MtDTI& nGUI::WrapPoint::getDTI() const {
+    return nGUI::WrapPoint::DTI;
+}
+
+const MtDTI& nGUI::Language::getDTI() const {
+    return nGUI::Language::DTI;
+}
+
 const MtDTI& nGUI::SamplerState::getDTI() const {
     return nGUI::SamplerState::DTI;
 }
 
-MtObject* nGUI::SamplerState::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(SamplerState::DTI)->memAlloc(sizeof(SamplerState), 16u, SamplerState::DTI.getID())) SamplerState;
+const MtDTI& nGUI::BlendState::getDTI() const {
+    return nGUI::BlendState::DTI;
 }
 
 inline nGUI::BlendState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

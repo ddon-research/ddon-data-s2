@@ -12,12 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rNpcEditData::getDTI() const {
-    return rNpcEditData::DTI;
-}
+inline rNpcEditData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
-MT_CTSTR rNpcEditData::getExt() const {
-    return "ned";
+rNpcEditData::MyDTI rNpcEditData::DTI("rNpcEditData", &::cResource::DTI, 184ul, 0u, 0u);
+
+MtObject* rNpcEditData::MyDTI::newInstance() const {
+    return new (16u) rNpcEditData;
 }
 
 void rNpcEditData::createProperty(MtPropertyList& s) {
@@ -55,11 +55,11 @@ bool rNpcEditData::save(MtStream& out) {
     return true;
 }
 
-inline rNpcEditData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rNpcEditData::getDTI() const {
+    return rNpcEditData::DTI;
+}
 
-rNpcEditData::MyDTI rNpcEditData::DTI("rNpcEditData", &::cResource::DTI, 184ul, 0u, 0u);
-
-MtObject* rNpcEditData::MyDTI::newInstance() const {
-    return new (16u) rNpcEditData;
+MT_CTSTR rNpcEditData::getExt() const {
+    return "ned";
 }
 

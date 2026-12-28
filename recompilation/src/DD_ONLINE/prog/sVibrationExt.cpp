@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sVibrationExt::getDTI() const {
-    return sVibrationExt::DTI;
+inline sVibrationExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+sVibrationExt::MyDTI sVibrationExt::DTI("sVibrationExt", &::sVibration::DTI, 2336ul, 0u, 0u);
+
+MtObject* sVibrationExt::MyDTI::newInstance() const {
+    return new (16u) sVibrationExt;
 }
 
 void* sVibrationExt::operator new(size_t sz, u32 align) {
@@ -71,11 +75,6 @@ void sVibrationExt::move() {
     this->sVibration::move();
 }
 
-__attribute__((weak)) void sVibrationExt::reqVibration(u32 ListNo, u32 Priority, rVibration* pExtVibration) {
-    DDON_STUB("sVibrationExt::reqVibration")
-    /* stub */
-}
-
 sVibration::VibFlag sVibrationExt::getGamePadVibFlag() {
     sVibration::VibFlag vibFlag;
     switch (static_cast<sPadExt*>(sPad::getInstance())->getGamePadId()) {
@@ -95,11 +94,19 @@ sVibration::VibFlag sVibrationExt::getGamePadVibFlag() {
     return vibFlag;
 }
 
-inline sVibrationExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void sVibrationExt::reqVibration(u32 ListNo, u32 Priority, rVibration* pExtVibration) {
+    if (sSavedata::getInstance() != nullptr) {
+        if (!static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mPadVibration) {
+            return;
+        }
+    }
+    if (sInputManager::getInstance()->getInputMode() != 0) {
+        return;
+    }
+    sVibration::getInstance()->reqVib(ListNo, Priority, getGamePadVibFlag(), pExtVibration);
+}
 
-sVibrationExt::MyDTI sVibrationExt::DTI("sVibrationExt", &::sVibration::DTI, 2336ul, 0u, 0u);
-
-MtObject* sVibrationExt::MyDTI::newInstance() const {
-    return new (16u) sVibrationExt;
+const MtDTI& sVibrationExt::getDTI() const {
+    return sVibrationExt::DTI;
 }
 

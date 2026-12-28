@@ -15,32 +15,32 @@
 extern template __attribute__((noinline)) void rTbl2<cErosionRegionRes>::allocData(unsigned int);
 #endif
 
-const MtDTI& cErosionInfoRes::getDTI() const {
-    return cErosionInfoRes::DTI;
-}
-
 MtObject* cErosionInfoRes::MyDTI::newInstance() const {
     return new (16u) cErosionInfoRes;
 }
 
-const MtDTI& cErosionRegionRes::getDTI() const {
-    return cErosionRegionRes::DTI;
+MtObject* rErosionInfoRes::MyDTI::newInstance() const {
+    return new (16u) rErosionInfoRes;
 }
 
-void cErosionRegionRes::copyParam(const cErosionRegionRes& data) {
-    mRegionCategory = data.mRegionCategory;
-    mJointNo = data.mJointNo;
-    mBreakShlIndex = data.mBreakShlIndex;
-    mGenerateShlIndex = data.mGenerateShlIndex;
-    mJointNo2 = data.mJointNo2;
-    mBreakShlIndex2 = data.mBreakShlIndex2;
-    mGenerateShlIndex2 = data.mGenerateShlIndex2;
-    mJointNo3 = data.mJointNo3;
-    mBreakShlIndex3 = data.mBreakShlIndex3;
-    mGenerateShlIndex3 = data.mGenerateShlIndex3;
-    mScaleJointNo = data.mScaleJointNo;
-    mScaleJointNo2 = data.mScaleJointNo2;
-    mScaleChangeType = data.mScaleChangeType;
+bool rErosionInfoRes::loadData(MtDataReader& r, cErosionInfoRes* pData) {
+    pData->mRegenerateTimer[0] = r.readF32();
+    pData->mRegenerateTimer[1] = r.readF32();
+    pData->mRegenerateTimer[2] = r.readF32();
+    pData->mRegenerateTimer[3] = r.readF32();
+    pData->mCancelTimer[1] = r.readF32();
+    pData->mCancelTimer[2] = r.readF32();
+    pData->mCancelTimer[3] = r.readF32();
+    pData->mCancelTimer[4] = r.readF32();
+    return true;
+}
+
+MtObject* cErosionRegionRes::MyDTI::newInstance() const {
+    return new (16u) cErosionRegionRes;
+}
+
+MtObject* rErosionRegion::MyDTI::newInstance() const {
+    return new (16u) rErosionRegion;
 }
 
 cErosionRegionRes::cErosionRegionRes() {
@@ -60,70 +60,20 @@ cErosionRegionRes::cErosionRegionRes() {
     mScaleChangeType = 0;
 }
 
-MtObject* cErosionRegionRes::MyDTI::newInstance() const {
-    return new (16u) cErosionRegionRes;
-}
-
-const MtDTI& cErosionSmallInfoRes::getDTI() const {
-    return cErosionSmallInfoRes::DTI;
-}
-
-MtObject* cErosionSmallInfoRes::MyDTI::newInstance() const {
-    return new (16u) cErosionSmallInfoRes;
-}
-
-const MtDTI& cErosionSuperInfoRes::getDTI() const {
-    return cErosionSuperInfoRes::DTI;
-}
-
-void cErosionSuperInfoRes::copyParam(const cErosionSuperInfoRes& data) {
-    mCorepointType = data.mCorepointType;
-    mAdjustDamageRate = data.mAdjustDamageRate;
-    mApearTime = data.mApearTime;
+void cErosionRegionRes::copyParam(const cErosionRegionRes& data) {
     mRegionCategory = data.mRegionCategory;
-}
-
-cErosionSuperInfoRes::cErosionSuperInfoRes() {
-    mCorepointType = -1;
-    mAdjustDamageRate = 0.05f;
-    mApearTime = 0.0f;
-    mRegionCategory = 1;
-}
-
-MtObject* cErosionSuperInfoRes::MyDTI::newInstance() const {
-    return new (16u) cErosionSuperInfoRes;
-}
-
-const MtDTI& rErosionInfoRes::getDTI() const {
-    return rErosionInfoRes::DTI;
-}
-
-bool rErosionInfoRes::loadData(MtDataReader& r, cErosionInfoRes* pData) {
-    pData->mRegenerateTimer[0] = r.readF32();
-    pData->mRegenerateTimer[1] = r.readF32();
-    pData->mRegenerateTimer[2] = r.readF32();
-    pData->mRegenerateTimer[3] = r.readF32();
-    pData->mCancelTimer[1] = r.readF32();
-    pData->mCancelTimer[2] = r.readF32();
-    pData->mCancelTimer[3] = r.readF32();
-    pData->mCancelTimer[4] = r.readF32();
-    return true;
-}
-
-MT_CTSTR rErosionInfoRes::getExt() const {
-    return "reg_info";
-}
-
-u32 rErosionInfoRes::getDataVersion() const {
-    return 2;
-}
-
-MtObject* rErosionInfoRes::MyDTI::newInstance() const {
-    return new (16u) rErosionInfoRes;
-}
-
-const MtDTI& rErosionRegion::getDTI() const {
-    return rErosionRegion::DTI;
+    mJointNo = data.mJointNo;
+    mBreakShlIndex = data.mBreakShlIndex;
+    mGenerateShlIndex = data.mGenerateShlIndex;
+    mJointNo2 = data.mJointNo2;
+    mBreakShlIndex2 = data.mBreakShlIndex2;
+    mGenerateShlIndex2 = data.mGenerateShlIndex2;
+    mJointNo3 = data.mJointNo3;
+    mBreakShlIndex3 = data.mBreakShlIndex3;
+    mGenerateShlIndex3 = data.mGenerateShlIndex3;
+    mScaleJointNo = data.mScaleJointNo;
+    mScaleJointNo2 = data.mScaleJointNo2;
+    mScaleChangeType = data.mScaleChangeType;
 }
 
 bool rErosionRegion::loadData(MtDataReader& r, cErosionRegionRes* pData) {
@@ -143,20 +93,12 @@ bool rErosionRegion::loadData(MtDataReader& r, cErosionRegionRes* pData) {
     return true;
 }
 
-MT_CTSTR rErosionRegion::getExt() const {
-    return "reg_ersion";
+MtObject* cErosionSmallInfoRes::MyDTI::newInstance() const {
+    return new (16u) cErosionSmallInfoRes;
 }
 
-u32 rErosionRegion::getDataVersion() const {
-    return 6;
-}
-
-MtObject* rErosionRegion::MyDTI::newInstance() const {
-    return new (16u) rErosionRegion;
-}
-
-const MtDTI& rErosionSmallInfoRes::getDTI() const {
-    return rErosionSmallInfoRes::DTI;
+MtObject* rErosionSmallInfoRes::MyDTI::newInstance() const {
+    return new (16u) rErosionSmallInfoRes;
 }
 
 bool rErosionSmallInfoRes::loadData(MtDataReader& r, cErosionSmallInfoRes* pData) {
@@ -168,20 +110,26 @@ bool rErosionSmallInfoRes::loadData(MtDataReader& r, cErosionSmallInfoRes* pData
     return true;
 }
 
-MT_CTSTR rErosionSmallInfoRes::getExt() const {
-    return "eroSmall_info";
+MtObject* cErosionSuperInfoRes::MyDTI::newInstance() const {
+    return new (16u) cErosionSuperInfoRes;
 }
 
-u32 rErosionSmallInfoRes::getDataVersion() const {
-    return 4;
+MtObject* rErosionSuperInfoRes::MyDTI::newInstance() const {
+    return new (16u) rErosionSuperInfoRes;
 }
 
-MtObject* rErosionSmallInfoRes::MyDTI::newInstance() const {
-    return new (16u) rErosionSmallInfoRes;
+void cErosionSuperInfoRes::copyParam(const cErosionSuperInfoRes& data) {
+    mCorepointType = data.mCorepointType;
+    mAdjustDamageRate = data.mAdjustDamageRate;
+    mApearTime = data.mApearTime;
+    mRegionCategory = data.mRegionCategory;
 }
 
-const MtDTI& rErosionSuperInfoRes::getDTI() const {
-    return rErosionSuperInfoRes::DTI;
+cErosionSuperInfoRes::cErosionSuperInfoRes() {
+    mCorepointType = -1;
+    mAdjustDamageRate = 0.05f;
+    mApearTime = 0.0f;
+    mRegionCategory = 1;
 }
 
 bool rErosionSuperInfoRes::loadData(MtDataReader& r, cErosionSuperInfoRes* pData) {
@@ -192,6 +140,46 @@ bool rErosionSuperInfoRes::loadData(MtDataReader& r, cErosionSuperInfoRes* pData
     return true;
 }
 
+const MtDTI& rErosionInfoRes::getDTI() const {
+    return rErosionInfoRes::DTI;
+}
+
+MT_CTSTR rErosionInfoRes::getExt() const {
+    return "reg_info";
+}
+
+u32 rErosionInfoRes::getDataVersion() const {
+    return 2;
+}
+
+const MtDTI& rErosionRegion::getDTI() const {
+    return rErosionRegion::DTI;
+}
+
+MT_CTSTR rErosionRegion::getExt() const {
+    return "reg_ersion";
+}
+
+u32 rErosionRegion::getDataVersion() const {
+    return 6;
+}
+
+const MtDTI& rErosionSmallInfoRes::getDTI() const {
+    return rErosionSmallInfoRes::DTI;
+}
+
+MT_CTSTR rErosionSmallInfoRes::getExt() const {
+    return "eroSmall_info";
+}
+
+u32 rErosionSmallInfoRes::getDataVersion() const {
+    return 4;
+}
+
+const MtDTI& rErosionSuperInfoRes::getDTI() const {
+    return rErosionSuperInfoRes::DTI;
+}
+
 MT_CTSTR rErosionSuperInfoRes::getExt() const {
     return "eroSuper_info";
 }
@@ -200,8 +188,20 @@ u32 rErosionSuperInfoRes::getDataVersion() const {
     return 4;
 }
 
-MtObject* rErosionSuperInfoRes::MyDTI::newInstance() const {
-    return new (16u) rErosionSuperInfoRes;
+const MtDTI& cErosionInfoRes::getDTI() const {
+    return cErosionInfoRes::DTI;
+}
+
+const MtDTI& cErosionRegionRes::getDTI() const {
+    return cErosionRegionRes::DTI;
+}
+
+const MtDTI& cErosionSmallInfoRes::getDTI() const {
+    return cErosionSmallInfoRes::DTI;
+}
+
+const MtDTI& cErosionSuperInfoRes::getDTI() const {
+    return cErosionSuperInfoRes::DTI;
 }
 
 inline cErosionInfoRes::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -276,13 +276,13 @@ template unsigned int rTbl2<cErosionSmallInfoRes>::getDataNum() const;
 
 template unsigned int rTbl2<cErosionSuperInfoRes>::getDataNum() const;
 
-template rTbl2<cErosionInfoRes>::~rTbl2();
-
-template rTbl2<cErosionRegionRes>::~rTbl2();
+template rTbl2<cErosionSuperInfoRes>::~rTbl2();
 
 template rTbl2<cErosionSmallInfoRes>::~rTbl2();
 
-template rTbl2<cErosionSuperInfoRes>::~rTbl2();
+template rTbl2<cErosionRegionRes>::~rTbl2();
+
+template rTbl2<cErosionInfoRes>::~rTbl2();
 
 template void rTbl2<cErosionRegionRes>::allocData(unsigned int);
 

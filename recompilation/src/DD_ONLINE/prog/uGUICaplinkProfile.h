@@ -286,9 +286,6 @@ inline void* uGUICaplinkProfile::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline uGUICaplinkProfile::stVariable::stVariable() {
-}
-
 inline void* uGUICaplinkProfile::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -313,6 +310,19 @@ inline void cCaplinkProfIconLoader::setVisible(bool isVisible) {
 
 __attribute__((used)) inline cCaplinkProfIconLoader::~cCaplinkProfIconLoader() {
     clear();
+}
+
+inline uGUICaplinkProfile::stGame::stGame() : mpInstAnimMask(nullptr), mpObjMsgPlaying(nullptr), mpObjMsgStatus(nullptr) {
+}
+
+inline uGUICaplinkProfile::stInfo::stInfo() : mpObjMsgTitle(nullptr), mpObjMsgNameTitle(nullptr), mpObjMsgName(nullptr), mpObjMsgIdTitle(nullptr), mpObjMsgId(nullptr), mpObjMsgCommentTitle(nullptr), mpObjMsgComment(nullptr) {
+}
+
+inline uGUICaplinkProfile::stMain::stMain() : mpObjMsgTitle(nullptr), mpObjMsgTitleSub(nullptr) {
+}
+
+inline uGUICaplinkProfile::stVariable::stVariable() : mParam_point_x(0), mParam_btn_x(0), mParam_list_y(0) {
+    // unproven
 }
 
 inline MtAllocator* uGUICaplinkProfile::getAllocator() {

@@ -16,8 +16,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cUnitTestSAreaExt::getDTI() const {
-    return cUnitTestSAreaExt::DTI;
+inline cUnitTestSAreaExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cUnitTestSAreaExt::MyDTI cUnitTestSAreaExt::DTI("cUnitTestSAreaExt", &::cUnitTestCase::DTI, 24ul, 0u, 0u);
+
+MtObject* cUnitTestSAreaExt::MyDTI::newInstance() const {
+    return new (16u) cUnitTestSAreaExt;
 }
 
 cUnitTestSAreaExt::~cUnitTestSAreaExt() {
@@ -44,11 +48,7 @@ bool cUnitTestSAreaExt::move() {
 void cUnitTestSAreaExt::final() {
 }
 
-inline cUnitTestSAreaExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cUnitTestSAreaExt::MyDTI cUnitTestSAreaExt::DTI("cUnitTestSAreaExt", &::cUnitTestCase::DTI, 24ul, 0u, 0u);
-
-MtObject* cUnitTestSAreaExt::MyDTI::newInstance() const {
-    return new (16u) cUnitTestSAreaExt;
+const MtDTI& cUnitTestSAreaExt::getDTI() const {
+    return cUnitTestSAreaExt::DTI;
 }
 

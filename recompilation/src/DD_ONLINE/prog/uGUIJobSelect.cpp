@@ -42,12 +42,34 @@ namespace nGUIExt { using StringKeyCustomIconTag = MtStringEx<128>; }
 namespace nCharacterEdit { using GuideIconTag = nGUIExt::StringKeyCustomIconTag; }
 namespace nCharacterEdit { void getGuideIconTag(nCharacterEdit::GuideIconTag& guideIconTag, nKeyCustom::KB_CUSTOM keyCustom); }
 
-const MtDTI& uGUIJobSelect::getDTI() const {
-    return uGUIJobSelect::DTI;
+inline uGUIJobSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIJobSelect::MyDTI uGUIJobSelect::DTI("uGUIJobSelect", &::uGUIsMenuBase::DTI, 2736ul, 0u, 0u);
+
+alignas(4) unsigned char uGUIJobSelect_JOB_ID_LIST_bytes[16] __asm__("_ZN13uGUIJobSelect11JOB_ID_LISTE") = {0x01, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00};
+
+inline uGUIJobSelect::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIJobSelect::cItem::MyDTI uGUIJobSelect::cItem::DTI("uGUIJobSelect::cItem", &::MtObject::DTI, 160ul, 0u, 0u);
+
+inline uGUIJobSelect::cJobInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIJobSelect::cJobInfo::MyDTI uGUIJobSelect::cJobInfo::DTI("uGUIJobSelect::cJobInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+
+MtObject* uGUIJobSelect::MyDTI::newInstance() const {
+    return new (16u) uGUIJobSelect;
 }
 
 void* uGUIJobSelect::operator new(size_t sz, u32 align) {
     return uGUIJobSelect::getAllocator()->memAlloc(sz, align, uGUIJobSelect::DTI.getID());
+}
+
+MtObject* uGUIJobSelect::cItem::MyDTI::newInstance() const {
+    return new (16u) uGUIJobSelect::cItem;
+}
+
+MtObject* uGUIJobSelect::cJobInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIJobSelect::cJobInfo;
 }
 
 uGUIJobSelect::uGUIJobSelect() : uGUIsMenuBase(0u, false) {
@@ -145,45 +167,6 @@ void uGUIJobSelect::setup() {
     }
     setPlayingFlow(getFlow(34u), false);
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateExit);
-}
-
-void uGUIJobSelect::kill() {
-    this->uGUIBase::kill();
-    if (mpGUIRes != nullptr) {
-        mpGUIRes->release();
-        mpGUIRes = nullptr;
-    }
-    if (mpGUISystemMsg == nullptr) {
-        return;
-    }
-    mpGUISystemMsg->kill();
-    mpGUISystemMsg = nullptr;
-}
-
-void uGUIJobSelect::updatePtr() {
-    if (mpGUISystemMsg == nullptr) {
-        return;
-    }
-    if (mpGUISystemMsg->isEnable()) {
-        return;
-    }
-    mpGUISystemMsg = nullptr;
-}
-
-void uGUIJobSelect::move() {
-    this->uGUIsMenuBase::move();
-}
-
-nHuman::JOB_ENUM uGUIJobSelect::getSelectJob() {
-    if (mpCtrlV != nullptr) {
-        if (static_cast<unsigned long>(mpCtrlV->mCurrentPos) <= 3) {
-            return static_cast<nHuman::JOB_ENUM>(elf_JOB_INFO_TBL_25afe40[uGUIJobSelect::JOB_ID_LIST[mpCtrlV->mCurrentPos]].mJobID);
-        } else {
-            return static_cast<nHuman::JOB_ENUM>(elf_JOB_INFO_TBL_25afe40->mJobID);
-        }
-    } else {
-        return nHuman::JOB_ID_TOP;
-    }
 }
 
 void uGUIJobSelect::setupInstObj() {
@@ -284,27 +267,6 @@ void uGUIJobSelect::setupCtrl() {
     }
 }
 
-void uGUIJobSelect::updateInit() {
-    updateWait();
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateWait);
-}
-
-__attribute__((weak)) void uGUIJobSelect::updateWait() {
-    DDON_STUB("uGUIJobSelect::updateWait")
-    /* stub */
-}
-
-void uGUIJobSelect::updateExit() {
-    if ((mAttr & 1u) == 0) {
-        end();
-    }
-}
-
-u32 uGUIJobSelect::evCtrlVMove(cControl::Message* msg) {
-    setInputEvent(1u);
-    return 0;
-}
-
 u32 uGUIJobSelect::evCtrlDecide(cControl::Message* msg) {
     if (mProc == PR_SELECT) {
         setInputEvent(67u);
@@ -319,6 +281,11 @@ u32 uGUIJobSelect::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
+u32 uGUIJobSelect::evCtrlVMove(cControl::Message* msg) {
+    setInputEvent(1u);
+    return 0;
+}
+
 u32 uGUIJobSelect::evCtrlMouseClick(cControl::Message* msg) {
     if (mpCtrlV != nullptr) {
         if (mpCtrlV->mOldPos == mpCtrlV->mCurrentPos) {
@@ -329,6 +296,132 @@ u32 uGUIJobSelect::evCtrlMouseClick(cControl::Message* msg) {
         }
     }
     return 0;
+}
+
+void uGUIJobSelect::kill() {
+    this->uGUIBase::kill();
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGUISystemMsg == nullptr) {
+        return;
+    }
+    mpGUISystemMsg->kill();
+    mpGUISystemMsg = nullptr;
+}
+
+void uGUIJobSelect::updatePtr() {
+    if (mpGUISystemMsg == nullptr) {
+        return;
+    }
+    if (mpGUISystemMsg->isEnable()) {
+        return;
+    }
+    mpGUISystemMsg = nullptr;
+}
+
+void uGUIJobSelect::move() {
+    this->uGUIsMenuBase::move();
+}
+
+void uGUIJobSelect::updateExit() {
+    if ((mAttr & 1u) == 0) {
+        end();
+    }
+}
+
+nHuman::JOB_ENUM uGUIJobSelect::getSelectJob() {
+    if (mpCtrlV != nullptr) {
+        if (static_cast<unsigned long>(mpCtrlV->mCurrentPos) <= 3) {
+            return static_cast<nHuman::JOB_ENUM>(elf_JOB_INFO_TBL_25afe40[uGUIJobSelect::JOB_ID_LIST[mpCtrlV->mCurrentPos]].mJobID);
+        } else {
+            return static_cast<nHuman::JOB_ENUM>(elf_JOB_INFO_TBL_25afe40->mJobID);
+        }
+    } else {
+        return nHuman::JOB_ID_TOP;
+    }
+}
+
+void uGUIJobSelect::updateInit() {
+    updateWait();
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateWait);
+}
+
+__attribute__((weak)) void uGUIJobSelect::updateWait() {
+    DDON_STUB("uGUIJobSelect::updateWait")
+    /* stub */
+}
+
+void uGUIJobSelect::moveDialog() {
+    if (mEditDialogRno == EDIT_DIALOG_WAIT) {
+        if (mpGUISystemMsg != nullptr) {
+            if (mpGUISystemMsg->mResult == RESULT_EXIT) {
+                const s32 choice = mpGUISystemMsg->getChoicePos(-1);
+                if (choice != 1) {
+                    if (choice == 0) {
+                        mExitType = EXIT_TYPE_OK;
+                        if (mProc != PR_END) {
+                            mProc = PR_END;
+                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
+                            setPlayingFlow(getFlow(34u), false);
+                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateExit);
+                        }
+                    } else {
+                        if (mProc != PR_SELECT) {
+                            mProc = PR_SELECT;
+                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
+                        }
+                    }
+                } else {
+                    if (mProc != PR_SELECT) {
+                        mProc = PR_SELECT;
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
+                    }
+                }
+                if (mpGUISystemMsg != nullptr) {
+                    mpGUISystemMsg->kill();
+                    mpGUISystemMsg = nullptr;
+                }
+                mEditDialogRno = EDIT_DIALOG_END;
+            }
+        } else {
+            if (mProc != PR_SELECT) {
+                mProc = PR_SELECT;
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
+            }
+        }
+    } else {
+        if (mEditDialogRno == EDIT_DIALOG_INIT) {
+            if (mpGUISystemMsg != nullptr) {
+                mpGUISystemMsg->kill();
+                mpGUISystemMsg = nullptr;
+                MT_CTSTR mainMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 6u);
+                MT_CTSTR decideMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 7u);
+                MT_CTSTR cancelMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 8u);
+                if ((mpGUISystemMsg = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, mainMsg, 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false)) != nullptr) {
+                    mEditDialogRno = EDIT_DIALOG_WAIT;
+                } else {
+                    if (mProc != PR_SELECT) {
+                        mProc = PR_SELECT;
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
+                    }
+                }
+            } else {
+                MT_CTSTR mainMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 6u);
+                MT_CTSTR decideMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 7u);
+                MT_CTSTR cancelMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 8u);
+                if ((mpGUISystemMsg = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, mainMsg, 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false)) != nullptr) {
+                    mEditDialogRno = EDIT_DIALOG_WAIT;
+                } else {
+                    if (mProc != PR_SELECT) {
+                        mProc = PR_SELECT;
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
+                    }
+                }
+            }
+        }
+    }
 }
 
 void uGUIJobSelect::moveInput() {
@@ -415,109 +508,16 @@ void uGUIJobSelect::moveEvent() {
     }
 }
 
-void uGUIJobSelect::moveDialog() {
-    if (mEditDialogRno == EDIT_DIALOG_WAIT) {
-        if (mpGUISystemMsg != nullptr) {
-            if (mpGUISystemMsg->mResult == RESULT_EXIT) {
-                const s32 choice = mpGUISystemMsg->getChoicePos(-1);
-                if (choice != 1) {
-                    if (choice == 0) {
-                        mExitType = EXIT_TYPE_OK;
-                        if (mProc != PR_END) {
-                            mProc = PR_END;
-                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
-                            setPlayingFlow(getFlow(34u), false);
-                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateExit);
-                        }
-                    } else {
-                        if (mProc != PR_SELECT) {
-                            mProc = PR_SELECT;
-                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
-                        }
-                    }
-                } else {
-                    if (mProc != PR_SELECT) {
-                        mProc = PR_SELECT;
-                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
-                    }
-                }
-                if (mpGUISystemMsg != nullptr) {
-                    mpGUISystemMsg->kill();
-                    mpGUISystemMsg = nullptr;
-                }
-                mEditDialogRno = EDIT_DIALOG_END;
-            }
-        } else {
-            if (mProc != PR_SELECT) {
-                mProc = PR_SELECT;
-                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
-            }
-        }
-    } else {
-        if (mEditDialogRno == EDIT_DIALOG_INIT) {
-            if (mpGUISystemMsg != nullptr) {
-                mpGUISystemMsg->kill();
-                mpGUISystemMsg = nullptr;
-                MT_CTSTR mainMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 6u);
-                MT_CTSTR decideMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 7u);
-                MT_CTSTR cancelMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 8u);
-                if ((mpGUISystemMsg = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, mainMsg, 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false)) != nullptr) {
-                    mEditDialogRno = EDIT_DIALOG_WAIT;
-                } else {
-                    if (mProc != PR_SELECT) {
-                        mProc = PR_SELECT;
-                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
-                    }
-                }
-            } else {
-                MT_CTSTR mainMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 6u);
-                MT_CTSTR decideMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 7u);
-                MT_CTSTR cancelMsg = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[1], 8u);
-                if ((mpGUISystemMsg = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, mainMsg, 1, decideMsg, cancelMsg, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false)) != nullptr) {
-                    mEditDialogRno = EDIT_DIALOG_WAIT;
-                } else {
-                    if (mProc != PR_SELECT) {
-                        mProc = PR_SELECT;
-                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIJobSelect::updateInit);
-                    }
-                }
-            }
-        }
-    }
-}
-
-inline uGUIJobSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIJobSelect::MyDTI uGUIJobSelect::DTI("uGUIJobSelect", &::uGUIsMenuBase::DTI, 2736ul, 0u, 0u);
-
-alignas(4) unsigned char uGUIJobSelect_JOB_ID_LIST_bytes[16] __asm__("_ZN13uGUIJobSelect11JOB_ID_LISTE") = {0x01, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00};
-
-MtObject* uGUIJobSelect::MyDTI::newInstance() const {
-    return new (16u) uGUIJobSelect;
-}
-
-const MtDTI& uGUIJobSelect::cItem::getDTI() const {
-    return uGUIJobSelect::cItem::DTI;
-}
-
-inline uGUIJobSelect::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIJobSelect::cItem::MyDTI uGUIJobSelect::cItem::DTI("uGUIJobSelect::cItem", &::MtObject::DTI, 160ul, 0u, 0u);
-
-MtObject* uGUIJobSelect::cItem::MyDTI::newInstance() const {
-    return new (16u) uGUIJobSelect::cItem;
+const MtDTI& uGUIJobSelect::getDTI() const {
+    return uGUIJobSelect::DTI;
 }
 
 const MtDTI& uGUIJobSelect::cJobInfo::getDTI() const {
     return uGUIJobSelect::cJobInfo::DTI;
 }
 
-inline uGUIJobSelect::cJobInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIJobSelect::cJobInfo::MyDTI uGUIJobSelect::cJobInfo::DTI("uGUIJobSelect::cJobInfo", &::MtObject::DTI, 16ul, 0u, 0u);
-
-MtObject* uGUIJobSelect::cJobInfo::MyDTI::newInstance() const {
-    return new (16u) uGUIJobSelect::cJobInfo;
+const MtDTI& uGUIJobSelect::cItem::getDTI() const {
+    return uGUIJobSelect::cItem::DTI;
 }
 
 template MtTypedArray<uGUIJobSelect::cItem>::~MtTypedArray();

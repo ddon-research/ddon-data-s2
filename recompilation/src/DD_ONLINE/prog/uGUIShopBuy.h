@@ -231,6 +231,38 @@ inline u32 uGUIShopBuy::getSellNumMax() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline u32 uGUIShopBuy::getBuyNumMax(u32 BagType) {
+    if (mpBuyItemInfo == nullptr) {
+        return 99;
+    }
+    u32 max = mBuyHaveMax[BagType];
+    if (mPrice != 0) {
+        u32 buymax = getMyMoney() / mPrice;
+        buymax -= BagType == nCharacterData::ITEM_BAG_TYPE_PL ? mNumBox1.mCurrentNum : mNumBox0.mCurrentNum;
+        max = max <= buymax ? max : buymax;
+    }
+    if (max > sItemManager::getInstance()->getShopBuyLimit()) {
+        max = sItemManager::getInstance()->getShopBuyLimit();
+    }
+    return max;
+}
+
+inline u64 uGUIShopBuy::getMyMoney() {
+    switch (mType) {
+    case sItemManager::cShop::SHOP_TYPE_DOGMA01:
+    case sItemManager::cShop::SHOP_TYPE_DOGMA02:
+    case sItemManager::cShop::SHOP_TYPE_DOGMA03:
+        return sItemManager::getInstance()->getDogma();
+    default:
+        return sItemManager::getInstance()->getGold();
+    }
+}
+
+inline void uGUIShopBuy::setBOType() {
+    mIsGoldType = false;
+    initIcon();
+}
+
 inline MtAllocator* uGUIShopBuy::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIShopBuy::DTI);
 }

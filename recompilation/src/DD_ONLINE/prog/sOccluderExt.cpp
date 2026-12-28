@@ -31,8 +31,8 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& sOccluderEx::getDTI() const {
-    return sOccluderEx::DTI;
+MtObject* sOccluderEx::MyDTI::newInstance() const {
+    return new (16u) sOccluderEx;
 }
 
 void* sOccluderEx::operator new(size_t sz, u32 align) {
@@ -156,6 +156,10 @@ void sOccluderEx::updateCameraArea() {
     }
 }
 
+nZone::ShapeInfoBase* sOccluderEx::Shape::getZone() {
+    return mpZShape;
+}
+
 void sOccluderEx::stageInit() {
     mpFilterTarget = nullptr;
     if (sArea::getInstance()->mpArea[2] == nullptr) {
@@ -213,52 +217,8 @@ void sOccluderEx::partsFinal() {
     mprOCC = nullptr;
 }
 
-MtObject* sOccluderEx::MyDTI::newInstance() const {
-    return new (16u) sOccluderEx;
-}
-
-const MtDTI& sOccluderEx::Area::getDTI() const {
-    return sOccluderEx::Area::DTI;
-}
-
-sOccluderEx::Area::~Area() {
-    if (mprOCC != nullptr) {
-        mprOCC->release();
-        mprOCC = nullptr;
-    }
-    mShapeList.deleteAll(true);
-}
-
-void sOccluderEx::Area::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mAreaName", &mAreaName, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mPrio", &mPrio, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mbOCC", &mbOCC, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mShapeList", static_cast<MtObject*>(&mShapeList), 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mprOCC", "resource", static_cast<void*>(&mprOCC), 0u, 0u);
-}
-
-MtUI* sOccluderEx::Area::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
-}
-
-sOccluderEx::Shape* sOccluderEx::Area::getShape(u32 index) {
-    if (index < mShapeList.mLength) {
-        return static_cast<Shape*>(mShapeList.mpArray[index]);
-    } else {
-        return nullptr;
-    }
-}
-
-u32 sOccluderEx::Area::getShapeNum() {
-    return mShapeList.mLength;
-}
-
-MtObject* sOccluderEx::Area::MyDTI::newInstance() const {
-    return new (16u) sOccluderEx::Area;
-}
-
-const MtDTI& sOccluderEx::Shape::getDTI() const {
-    return sOccluderEx::Shape::DTI;
+MtObject* sOccluderEx::Shape::MyDTI::newInstance() const {
+    return new (16u) sOccluderEx::Shape;
 }
 
 sOccluderEx::Shape::~Shape() {
@@ -273,10 +233,6 @@ void sOccluderEx::Shape::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mbEnable", &mbEnable, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mType", reinterpret_cast<MT_MFUNC>(&::sOccluderEx::Shape::getShapeType), reinterpret_cast<MT_MFUNC>(&::sOccluderEx::Shape::setShapeType), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpZShape", reinterpret_cast<MT_MFUNC>(&::sOccluderEx::Shape::getZone), reinterpret_cast<MT_MFUNC>(&::sOccluderEx::Shape::setZone), 132u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
-}
-
-MtUI* sOccluderEx::Shape::createUI(MtProperty& prop) {
-    return this->MtObject::createUI(prop);
 }
 
 nZone::ShapeInfoBase::SHAPE_TYPE sOccluderEx::Shape::getShapeType() {
@@ -323,10 +279,6 @@ void sOccluderEx::Shape::setShapeType(nZone::ShapeInfoBase::SHAPE_TYPE type) {
     }
 }
 
-nZone::ShapeInfoBase* sOccluderEx::Shape::getZone() {
-    return mpZShape;
-}
-
 void sOccluderEx::Shape::setZone(nZone::ShapeInfoBase* pInfo) {
     if (pInfo == mpZShape) {
         return;
@@ -338,8 +290,56 @@ void sOccluderEx::Shape::setZone(nZone::ShapeInfoBase* pInfo) {
     mpZShape = pInfo;
 }
 
-MtObject* sOccluderEx::Shape::MyDTI::newInstance() const {
-    return new (16u) sOccluderEx::Shape;
+MtUI* sOccluderEx::Shape::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+MtObject* sOccluderEx::Area::MyDTI::newInstance() const {
+    return new (16u) sOccluderEx::Area;
+}
+
+sOccluderEx::Area::~Area() {
+    if (mprOCC != nullptr) {
+        mprOCC->release();
+        mprOCC = nullptr;
+    }
+    mShapeList.deleteAll(true);
+}
+
+void sOccluderEx::Area::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mAreaName", &mAreaName, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPrio", &mPrio, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mbOCC", &mbOCC, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mShapeList", static_cast<MtObject*>(&mShapeList), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mprOCC", "resource", static_cast<void*>(&mprOCC), 0u, 0u);
+}
+
+MtUI* sOccluderEx::Area::createUI(MtProperty& prop) {
+    return this->MtObject::createUI(prop);
+}
+
+sOccluderEx::Shape* sOccluderEx::Area::getShape(u32 index) {
+    if (index < mShapeList.mLength) {
+        return static_cast<Shape*>(mShapeList.mpArray[index]);
+    } else {
+        return nullptr;
+    }
+}
+
+u32 sOccluderEx::Area::getShapeNum() {
+    return mShapeList.mLength;
+}
+
+const MtDTI& sOccluderEx::Shape::getDTI() const {
+    return sOccluderEx::Shape::DTI;
+}
+
+const MtDTI& sOccluderEx::getDTI() const {
+    return sOccluderEx::DTI;
+}
+
+const MtDTI& sOccluderEx::Area::getDTI() const {
+    return sOccluderEx::Area::DTI;
 }
 
 inline sOccluderEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

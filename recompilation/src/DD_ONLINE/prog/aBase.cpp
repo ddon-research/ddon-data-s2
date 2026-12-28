@@ -52,11 +52,19 @@ static const MT_CTSTR mLoadArcListEx[12] = {
     "browser_font_ps4",
 };
 
-const MtDTI& aBase::getDTI() const {
-    return aBase::DTI;
+inline aBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+aBase::MyDTI aBase::DTI("aBase", &::cArea::DTI, 56ul, 0u, 0u);
+
+MtObject* aBase::MyDTI::newInstance() const {
+    return new (16u) aBase;
 }
 
 aBase::~aBase() {
+}
+
+void aBase::move() {
+    sFlag::getInstance()->move();
 }
 
 bool aBase::load() {
@@ -107,10 +115,6 @@ void aBase::init() {
     sFlag::getInstance()->init();
 }
 
-void aBase::move() {
-    sFlag::getInstance()->move();
-}
-
 void aBase::final() {
     static_cast<sSoundExt*>(sSound::getInstance())->releaseCommonData();
     sWeatherManager::getInstance()->releaseWeatherInfoTbl();
@@ -136,19 +140,15 @@ void aBase::final() {
     mArcTicket = t0;
 }
 
+const MtDTI& aBase::getDTI() const {
+    return aBase::DTI;
+}
+
 const MtDTI& aBase::getParentType() {
     return cArea::DTI;
 }
 
 MT_CTSTR aBase::getShaderSegment() {
     return "root";
-}
-
-inline aBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-aBase::MyDTI aBase::DTI("aBase", &::cArea::DTI, 56ul, 0u, 0u);
-
-MtObject* aBase::MyDTI::newInstance() const {
-    return new (16u) aBase;
 }
 

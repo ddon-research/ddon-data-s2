@@ -12,8 +12,16 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cSoundOptData::getDTI() const {
-    return cSoundOptData::DTI;
+inline cSoundOptData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cSoundOptData::MyDTI cSoundOptData::DTI("cSoundOptData", &::MtObject::DTI, 40ul, 0u, 0u);
+
+inline rSoundOptData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rSoundOptData::MyDTI rSoundOptData::DTI("rSoundOptData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
+
+MtObject* cSoundOptData::MyDTI::newInstance() const {
+    return new (16u) cSoundOptData;
 }
 
 void cSoundOptData::createProperty(MtPropertyList& s) {
@@ -35,16 +43,8 @@ s32 cSoundOptData::getChannel(u32 index) {
     }
 }
 
-inline cSoundOptData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cSoundOptData::MyDTI cSoundOptData::DTI("cSoundOptData", &::MtObject::DTI, 40ul, 0u, 0u);
-
-MtObject* cSoundOptData::MyDTI::newInstance() const {
-    return new (16u) cSoundOptData;
-}
-
-const MtDTI& rSoundOptData::getDTI() const {
-    return rSoundOptData::DTI;
+MtObject* rSoundOptData::MyDTI::newInstance() const {
+    return new (16u) rSoundOptData;
 }
 
 bool rSoundOptData::loadData(MtDataReader& in, cSoundOptData* pData) {
@@ -59,20 +59,20 @@ bool rSoundOptData::loadData(MtDataReader& in, cSoundOptData* pData) {
     return true;
 }
 
+const MtDTI& cSoundOptData::getDTI() const {
+    return cSoundOptData::DTI;
+}
+
+const MtDTI& rSoundOptData::getDTI() const {
+    return rSoundOptData::DTI;
+}
+
 MT_CTSTR rSoundOptData::getExt() const {
     return "sot";
 }
 
 u32 rSoundOptData::getDataVersion() const {
     return 1;
-}
-
-inline rSoundOptData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rSoundOptData::MyDTI rSoundOptData::DTI("rSoundOptData", &::rTbl2Base::DTI, 128ul, 0u, 0u);
-
-MtObject* rSoundOptData::MyDTI::newInstance() const {
-    return new (16u) rSoundOptData;
 }
 
 template cSoundOptData* rTbl2<cSoundOptData>::getData(unsigned int);

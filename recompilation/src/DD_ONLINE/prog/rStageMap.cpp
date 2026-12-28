@@ -22,8 +22,8 @@
 extern template __attribute__((noinline)) void rTbl2<cStageMap>::deleteData();
 #endif
 
-const MtDTI& cStageMap::getDTI() const {
-    return cStageMap::DTI;
+MtObject* cStageMap::MyDTI::newInstance() const {
+    return new (16u) cStageMap;
 }
 
 cStageMap::~cStageMap() {
@@ -62,35 +62,8 @@ void cStageMap::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mParamList", static_cast<MtObject*>(&mParamList), 0u, 0u);
 }
 
-MtObject* cStageMap::MyDTI::newInstance() const {
-    return new (16u) cStageMap;
-}
-
-const MtDTI& cStageMap::cParam::getDTI() const {
-    return cStageMap::cParam::DTI;
-}
-
-void cStageMap::cParam::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "mAreaNo", &mAreaNo, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mSize", &mSize, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mModelName", &mModelName, 0u, 0u);
-    s << MtProperty(static_cast<MtObject*>(this), "mConnectPos", &mConnectPos, 0u, 0u);
-}
-
-bool cStageMap::cParam::load(MtDataReader& r) {
-    nDDOIO::readData(r, mAreaNo);
-    nDDOIO::readData(r, mSize);
-    nDDOIO::readData(r, mModelName);
-    nDDOIO::readData(r, mConnectPos);
-    return true;
-}
-
-MtObject* cStageMap::cParam::MyDTI::newInstance() const {
-    return new (16u) cStageMap::cParam;
-}
-
-const MtDTI& rStageMap::getDTI() const {
-    return rStageMap::DTI;
+MtObject* rStageMap::MyDTI::newInstance() const {
+    return new (16u) rStageMap;
 }
 
 bool rStageMap::loadData(MtDataReader& in, cStageMap* pData) {
@@ -112,12 +85,12 @@ bool rStageMap::loadData(MtDataReader& in, cStageMap* pData) {
     return true;
 }
 
-MT_CTSTR rStageMap::getExt() const {
-    return "smp";
-}
-
-u32 rStageMap::getDataVersion() const {
-    return 1;
+bool cStageMap::cParam::load(MtDataReader& r) {
+    nDDOIO::readData(r, mAreaNo);
+    nDDOIO::readData(r, mSize);
+    nDDOIO::readData(r, mModelName);
+    nDDOIO::readData(r, mConnectPos);
+    return true;
 }
 
 bool rStageMap::isField(u32 stageNo) {
@@ -222,18 +195,61 @@ f32 rStageMap::getPartsOffsetY(u32 stageNo, u32 uIdx) {
     return b3_11;
 }
 
-__attribute__((weak)) MT_CTSTR rStageMap::getPartsFileName(u32 stageNo, u32 uIdx) {
-    DDON_STUB("rStageMap::getPartsFileName")
-    return {};
+MT_CTSTR rStageMap::getPartsFileName(u32 stageNo, u32 uIdx) {
+    cStageMap* data = searchStageMap(stageNo);
+    if (data != nullptr) {
+        if (uIdx < data->getParamNum()) {
+            cStageMap::cParam* param = data->getParam(uIdx);
+            if (param != nullptr) {
+                return param->mModelName;
+            }
+        }
+    }
+    return nullptr;
 }
 
-__attribute__((weak)) MtVector3 rStageMap::getPartsConnectPos(u32 stageNo, u32 uIdx) {
-    DDON_STUB("rStageMap::getPartsConnectPos")
-    __builtin_unreachable();
+MtVector3 rStageMap::getPartsConnectPos(u32 stageNo, u32 uIdx) {
+    cStageMap* data = searchStageMap(stageNo);
+    if (data != nullptr) {
+        if (uIdx < data->getParamNum()) {
+            cStageMap::cParam* param = data->getParam(uIdx);
+            if (param != nullptr) {
+                return param->mConnectPos;
+            }
+        }
+    }
+    return MtVector3::Zero;
 }
 
-MtObject* rStageMap::MyDTI::newInstance() const {
-    return new (16u) rStageMap;
+MtObject* cStageMap::cParam::MyDTI::newInstance() const {
+    return new (16u) cStageMap::cParam;
+}
+
+void cStageMap::cParam::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mAreaNo", &mAreaNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSize", &mSize, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mModelName", &mModelName, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mConnectPos", &mConnectPos, 0u, 0u);
+}
+
+const MtDTI& cStageMap::cParam::getDTI() const {
+    return cStageMap::cParam::DTI;
+}
+
+const MtDTI& cStageMap::getDTI() const {
+    return cStageMap::DTI;
+}
+
+const MtDTI& rStageMap::getDTI() const {
+    return rStageMap::DTI;
+}
+
+MT_CTSTR rStageMap::getExt() const {
+    return "smp";
+}
+
+u32 rStageMap::getDataVersion() const {
+    return 1;
 }
 
 inline cStageMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

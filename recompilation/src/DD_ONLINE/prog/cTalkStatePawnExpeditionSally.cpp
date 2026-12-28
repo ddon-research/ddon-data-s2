@@ -38,8 +38,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cTalkStatePawnExpeditionSally::getDTI() const {
-    return cTalkStatePawnExpeditionSally::DTI;
+inline cTalkStatePawnExpeditionSally::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cTalkStatePawnExpeditionSally::MyDTI cTalkStatePawnExpeditionSally::DTI("cTalkStatePawnExpeditionSally", &::cTalkState::DTI, 56ul, 0u, 0u);
+
+MtObject* cTalkStatePawnExpeditionSally::MyDTI::newInstance() const {
+    return new (16u) cTalkStatePawnExpeditionSally;
 }
 
 void* cTalkStatePawnExpeditionSally::operator new(size_t sz, u32 align) {
@@ -144,20 +148,28 @@ void cTalkStatePawnExpeditionSally::update() {
     }
 }
 
-void cTalkStatePawnExpeditionSally::updateUnitPtr() {
-    this->cTalkState::updateUnitPtr();
-    if (mpGUIPawnExpedition == nullptr) {
+void cTalkStatePawnExpeditionSally::routineCreate() {
+    reqPawnParty();
+    mpMsgData = nullptr;
+    cpTalk* pTalkCp = sTalkManager::getInstance()->getTalkComponent();
+    if (pTalkCp == nullptr) {
+        talkEnd();
         return;
     }
-    if (mpGUIPawnExpedition->isEnable()) {
-        return;
+    uControl* pCtrl = sTalkManager::getInstance()->getTalkTarget()->getCtrl();
+    if (pCtrl != nullptr && pCtrl->getCtrlType() == 16) {
+        if (static_cast<uControlNpc*>(pCtrl)->getUnitType() == 18 || static_cast<uControlNpc*>(pCtrl)->getUnitType() == 19) {
+            mpMsgData = sNpcManager::getInstance()->getPawnTalkMsgData(sTalkManager::getInstance()->getTalkTarget());
+        }
     }
-    mpGUIPawnExpedition = nullptr;
-}
-
-__attribute__((weak)) void cTalkStatePawnExpeditionSally::routineCreate() {
-    DDON_STUB("cTalkStatePawnExpeditionSally::routineCreate")
-    /* stub */
+    uDDOModel* pModel = sTalkManager::getInstance()->getTalkTarget();
+    uNpc* pNpc = static_cast<uNpc*>(pModel->cast(uNpc::DTI));
+    if (pNpc != nullptr) {
+        mpActionRequest = static_cast<cpActionRequest*>(pNpc->getRootComponent()->find(cpActionRequest::DTI, true, true));
+        mpActionManager = static_cast<cpActionManager*>(pNpc->getRootComponent()->find(cpActionManager::DTI, true, true));
+    }
+    mMyPawnState = static_cast<sNetworkExt*>(sNetwork::getInstance())->getClanPawnSallyState();
+    setRno0(R0_CHECK, 0);
 }
 
 void cTalkStatePawnExpeditionSally::routineCheck() {
@@ -233,6 +245,17 @@ void cTalkStatePawnExpeditionSally::routineSally() {
     }
 }
 
+void cTalkStatePawnExpeditionSally::updateUnitPtr() {
+    this->cTalkState::updateUnitPtr();
+    if (mpGUIPawnExpedition == nullptr) {
+        return;
+    }
+    if (mpGUIPawnExpedition->isEnable()) {
+        return;
+    }
+    mpGUIPawnExpedition = nullptr;
+}
+
 void cTalkStatePawnExpeditionSally::createWindowText(u32 groupType) {
     if (mpMsgData == nullptr) {
         return;
@@ -265,11 +288,7 @@ cTalkStatePawnExpeditionSally::~cTalkStatePawnExpeditionSally() {
 void cTalkStatePawnExpeditionSally::createProperty(MtPropertyList& s) {
 }
 
-inline cTalkStatePawnExpeditionSally::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cTalkStatePawnExpeditionSally::MyDTI cTalkStatePawnExpeditionSally::DTI("cTalkStatePawnExpeditionSally", &::cTalkState::DTI, 56ul, 0u, 0u);
-
-MtObject* cTalkStatePawnExpeditionSally::MyDTI::newInstance() const {
-    return new (16u) cTalkStatePawnExpeditionSally;
+const MtDTI& cTalkStatePawnExpeditionSally::getDTI() const {
+    return cTalkStatePawnExpeditionSally::DTI;
 }
 

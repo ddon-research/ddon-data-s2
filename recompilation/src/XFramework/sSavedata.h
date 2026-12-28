@@ -414,12 +414,29 @@ inline void sSavedata::setListSaveCanCreateNum(u32 Num) {
 #include "../MT/MtMemoryAllocator.h"
 
 #include <algorithm>
+inline MtAllocator* sSavedata::getAllocator() {
+    // unproven
+    return MtMemoryAllocator::getAllocator(sSavedata::DTI);
+}
+
+inline void sSavedata::setDetail(const MT_CTSTR detail) {
+    mParamDetail = detail;
+}
+
 inline void sSavedata::setNewItemTitle(const MT_CTSTR newItemTitle) {
     mNewItemTitle = newItemTitle;
 }
 
+inline void sSavedata::setOverWrite(bool flag) {
+    mOverWrite = flag;
+}
+
 inline void sSavedata::setSaveDataDir(const MT_CTSTR saveDataName) {
     mSaveDataDirName = saveDataName;
+}
+
+inline void sSavedata::setSubTitle(const MT_CTSTR subTitle) {
+    mParamSubTitle = subTitle;
 }
 
 inline void sSavedata::setTitle(const MT_CTSTR title) {

@@ -11,8 +11,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& rLanguageResIDConverter::getDTI() const {
-    return rLanguageResIDConverter::DTI;
+inline rLanguageResIDConverter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rLanguageResIDConverter::MyDTI rLanguageResIDConverter::DTI("rLanguageResIDConverter", &::cResource::DTI, 120ul, 0u, 0u);
+
+MtObject* rLanguageResIDConverter::MyDTI::newInstance() const {
+    return new (16u) rLanguageResIDConverter;
 }
 
 rLanguageResIDConverter::~rLanguageResIDConverter() {
@@ -21,10 +25,6 @@ rLanguageResIDConverter::~rLanguageResIDConverter() {
     }
     MtMemoryAllocator::getAllocator(rLanguageResIDConverter::DTI)->memFree(static_cast<void*>(mpHeader));
     mpHeader = nullptr;
-}
-
-MT_CTSTR rLanguageResIDConverter::getExt() const {
-    return "lrc";
 }
 
 bool rLanguageResIDConverter::load(MtStream& in) {
@@ -66,11 +66,11 @@ bool rLanguageResIDConverter::load(MtStream& in) {
     }
 }
 
-inline rLanguageResIDConverter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+const MtDTI& rLanguageResIDConverter::getDTI() const {
+    return rLanguageResIDConverter::DTI;
+}
 
-rLanguageResIDConverter::MyDTI rLanguageResIDConverter::DTI("rLanguageResIDConverter", &::cResource::DTI, 120ul, 0u, 0u);
-
-MtObject* rLanguageResIDConverter::MyDTI::newInstance() const {
-    return new (16u) rLanguageResIDConverter;
+MT_CTSTR rLanguageResIDConverter::getExt() const {
+    return "lrc";
 }
 

@@ -66,6 +66,13 @@ inline nPhysics::Math::Matrix3::Matrix3() {
 // Included after the classes: the generic bodies below need these complete.
 #include "nPhysicsMathQuaternion.h"
 
+inline nPhysics::Math::Matrix3::Matrix3(const MtMatrix& value) {
+    // unproven
+    mInstance[0] = nPhysics::Math::Vector3(MtVector3(&value.m[0].x));
+    mInstance[1] = nPhysics::Math::Vector3(MtVector3(&value.m[1].x));
+    mInstance[2] = nPhysics::Math::Vector3(MtVector3(&value.m[2].x));
+}
+
 inline nPhysics::Math::Matrix3::Matrix3(const nPhysics::Math::Quaternion& value) {
     load(value);
 }
@@ -93,6 +100,29 @@ inline void nPhysics::Math::Matrix3::load(const nPhysics::Math::Quaternion& valu
     mInstance[2].setX(xz + wy);
     mInstance[2].setY(yz - wx);
     mInstance[2].setZ(1.0f - (xx + yy));
+}
+
+inline nPhysics::Math::Matrix3 nPhysics::Math::Matrix3::operator*(const nPhysics::Math::Matrix3& value) const {
+    // unproven
+    nPhysics::Math::Matrix3 result;
+    for (u32 i = 0; i < 3; ++i) {
+        result.mInstance[i].setX(mInstance[i].getX() * value.mInstance[0].getX() + mInstance[i].getY() * value.mInstance[1].getX() + mInstance[i].getZ() * value.mInstance[2].getX());
+        result.mInstance[i].setY(mInstance[i].getX() * value.mInstance[0].getY() + mInstance[i].getY() * value.mInstance[1].getY() + mInstance[i].getZ() * value.mInstance[2].getY());
+        result.mInstance[i].setZ(mInstance[i].getX() * value.mInstance[0].getZ() + mInstance[i].getY() * value.mInstance[1].getZ() + mInstance[i].getZ() * value.mInstance[2].getZ());
+    }
+    return result;
+}
+
+inline void nPhysics::Math::Matrix3::operator=(const nPhysics::Math::Matrix3& value) {
+    // unproven
+    mInstance[0] = value.mInstance[0];
+    mInstance[1] = value.mInstance[1];
+    mInstance[2] = value.mInstance[2];
+}
+
+inline nPhysics::Math::Vector3& nPhysics::Math::Matrix3::operator[](const u32 index) {
+    // unproven
+    return mInstance[index];
 }
 
 inline const nPhysics::Math::Vector3& nPhysics::Math::Matrix3::operator[](const u32 index) const {

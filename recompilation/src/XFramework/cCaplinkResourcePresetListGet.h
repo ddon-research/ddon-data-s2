@@ -145,6 +145,14 @@ inline nCaplink::ResourcePresetListGetReqCtx::ResourcePresetListGetReqCtx() {
 #include "../MT/MtMemoryAllocator.h"
 #include "cCaplinkDataDef.h"
 
+inline u32 nCaplink::ResourcePresetListGetAns::getCount() const {
+    return mResourceInfoTbl.length();
+}
+
+inline nCaplink::cResourceInfo* nCaplink::ResourcePresetListGetAns::getResourceInfo(s32 index) const {
+    return static_cast<nCaplink::cResourceInfo*>(mResourceInfoTbl.at(index));
+}
+
 __attribute__((used)) inline void nCaplink::ResourcePresetListGetAns::init() {
     nCaplink::ContextListener::init();
     mResourceInfoTbl.setAutoDelete(true);

@@ -12,8 +12,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cP3post::getDTI() const {
-    return cP3post::DTI;
+inline cP3post::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cP3post::MyDTI cP3post::DTI("cP3post", &::MtObject::DTI, 112ul, 0u, 0u);
+
+MtObject* cP3post::MyDTI::newInstance() const {
+    return new (16u) cP3post;
 }
 
 cP3post::cP3post() {
@@ -28,9 +32,20 @@ cP3post::cP3post() {
     mIsAllowSplitUpload = false;
 }
 
-__attribute__((noinline)) cP3post::~cP3post() {
-    DDON_STUB("cP3post::~cP3post")
-    /* stub */
+cP3post::~cP3post() {
+    if (mpContentData != nullptr) {
+        getAllocator()->memFree(mpContentData);
+        mpContentData = nullptr;
+    }
+    if (mpHttp != nullptr) {
+        delete mpHttp;
+        mpHttp = nullptr;
+    }
+    if (mpFile != nullptr) {
+        mpFile->close();
+        delete mpFile;
+        mpFile = nullptr;
+    }
 }
 
 void cP3post::onReceiveHeader(const cHttpClient::ResponseHeader* pHeader) {
@@ -71,12 +86,7 @@ void cP3post::onErrorEncounterd(s32 error) {
     mState = 0;
 }
 
-inline cP3post::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cP3post::MyDTI cP3post::DTI("cP3post", &::MtObject::DTI, 112ul, 0u, 0u);
-
-__attribute__((weak)) MtObject* cP3post::MyDTI::newInstance() const {
-    DDON_STUB("cP3post::MyDTI::newInstance")
-    return nullptr;
+const MtDTI& cP3post::getDTI() const {
+    return cP3post::DTI;
 }
 

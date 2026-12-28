@@ -19,11 +19,36 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cShlParamCustomSpline::getDTI() const {
-    return cShlParamCustomSpline::DTI;
+MtObject* uShlCustomSpline::MyDTI::newInstance() const {
+    return new (16u) uShlCustomSpline;
 }
 
-MtDTI& cShlParamCustomSpline::getShlDTI() const {
+MtObject* cShlParamCustomSpline::MyDTI::newInstance() const {
+    return new (16u) cShlParamCustomSpline;
+}
+
+void uShlCustomSpline::initSub() {
+    uShlSpline::initSub();
+    mOwnerSkillLv = 0;
+    if (getOwner()->isHuman()) {
+        const cShlParamCustomSpline* param = static_cast<const cShlParamCustomSpline*>(getShlParamBase()->cast(cShlParamCustomSpline::DTI));
+        uHuman* pHu = static_cast<uHuman*>(getOwner());
+        mOwnerSkillLv = pHu->getCustomSkillLv(static_cast<nHuman::CUSTOM_SKILL_ENUM>(param->mMyCustomSkillId));
+        if (mOwnerSkillLv == 0) {
+            mOwnerSkillLv++;
+        }
+        mDieFrame = param->mCustomTime[mOwnerSkillLv - 1];
+    }
+}
+
+void uShlCustomSpline::updateSub() {
+    this->uShlSpline::updateSub();
+    if (mTimer >= (mDieFrame * dieFrameRate)) {
+        requestKill();
+    }
+}
+
+const MtDTI& uShlCustomSpline::getDTI() const {
     return uShlCustomSpline::DTI;
 }
 
@@ -42,6 +67,14 @@ void cShlParamCustomSpline::createProperty(MtPropertyList& proplist) {
     proplist << MtProperty(static_cast<MtObject*>(this), "mCustomTime[9]", &mCustomTime[9], 0u, 0u);
 }
 
+const MtDTI& cShlParamCustomSpline::getDTI() const {
+    return cShlParamCustomSpline::DTI;
+}
+
+MtDTI& cShlParamCustomSpline::getShlDTI() const {
+    return uShlCustomSpline::DTI;
+}
+
 void cShlParamCustomSpline::copy(const cShlParamBase* pParamBase) {
     this->cShlParamSpline::copy(pParamBase);
     const cShlParamCustomSpline* pParam = static_cast<const cShlParamCustomSpline*>(pParamBase);
@@ -56,30 +89,6 @@ void cShlParamCustomSpline::copy(const cShlParamBase* pParamBase) {
     mCustomTime[8] = pParam->mCustomTime[8];
     mCustomTime[9] = pParam->mCustomTime[9];
     mMyCustomSkillId = pParam->mMyCustomSkillId;
-}
-
-MtObject* cShlParamCustomSpline::MyDTI::newInstance() const {
-    return new (16u) cShlParamCustomSpline;
-}
-
-const MtDTI& uShlCustomSpline::getDTI() const {
-    return uShlCustomSpline::DTI;
-}
-
-__attribute__((weak)) void uShlCustomSpline::initSub() {
-    DDON_STUB("uShlCustomSpline::initSub")
-    /* stub */
-}
-
-void uShlCustomSpline::updateSub() {
-    this->uShlSpline::updateSub();
-    if (mTimer >= (mDieFrame * dieFrameRate)) {
-        requestKill();
-    }
-}
-
-MtObject* uShlCustomSpline::MyDTI::newInstance() const {
-    return new (16u) uShlCustomSpline;
 }
 
 inline uShlCustomSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -321,6 +321,10 @@ inline const MtRect& sCamera::getRegion(sCamera::VIEWPORT_NO vp) const {
     return mViewport[vp].getRegion();
 }
 
+inline MtRect sCamera::getScreenRect() {
+    return mScreenRect;
+}
+
 inline sCamera::Viewport* sCamera::getViewport(sCamera::VIEWPORT_NO vp) {
     return &this->mViewport[vp];
 }
@@ -341,6 +345,13 @@ inline void sCamera::setCamera(sCamera::VIEWPORT_NO vp, uCamera* pcam) {
     // unproven
     lock();
     mViewport[vp].attachCamera(pcam);
+    unlock();
+}
+
+inline void sCamera::setRegion(sCamera::VIEWPORT_NO vp, const MtRect& r) {
+    lock();
+    mViewport[vp].setMode(REGION_FREE);
+    mViewport[vp].setRegion(r);
     unlock();
 }
 
@@ -366,6 +377,11 @@ inline void sCamera::Viewport::attachCamera(uCamera* pcam) {
     mpCamera = pcam;
 }
 
+inline const MtVector4* sCamera::Viewport::getFrustum() {
+    // unproven
+    return mFrustum;
+}
+
 inline const MtMatrix& sCamera::Viewport::getProjMat() {
     return mProjMat;
 }
@@ -382,6 +398,14 @@ inline const MtMatrix& sCamera::Viewport::getViewMat() {
 inline bool sCamera::Viewport::isVisible() {
     // unproven
     return this->mVisible;
+}
+
+inline void sCamera::Viewport::setMode(u32 mode) {
+    mMode = mode;
+}
+
+inline void sCamera::Viewport::setRegion(const MtRect& r) {
+    mRegion = r;
 }
 
 inline void sCamera::operator delete(void* p_addr) {

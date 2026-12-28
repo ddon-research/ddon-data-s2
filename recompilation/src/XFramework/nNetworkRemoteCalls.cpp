@@ -16,8 +16,30 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& nNetwork::RpcNetSystem_AnsDetour::getDTI() const {
-    return nNetwork::RpcNetSystem_AnsDetour::DTI;
+MtObject* nNetwork::RpcNetSystem_TryConnect::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_TryConnect;
+}
+
+void nNetwork::RpcNetSystem_TryConnect::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_TryConnect::DTI)->memFree(p_addr);
+}
+
+MtObject* nNetwork::RpcNetSystem_ReqDetour::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_ReqDetour;
+}
+
+void nNetwork::RpcNetSystem_ReqDetour::serialize(MtStream& stream) {
+    nNetwork::Coder cod(stream);
+    cod.write(mUniqueIdData, sizeof(mUniqueIdData));
+}
+
+void nNetwork::RpcNetSystem_ReqDetour::deserialize(MtStream& stream) {
+    nNetwork::Decoder dec(stream);
+    dec.read(mUniqueIdData, sizeof(mUniqueIdData));
+}
+
+MtObject* nNetwork::RpcNetSystem_AnsDetour::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_AnsDetour;
 }
 
 void nNetwork::RpcNetSystem_AnsDetour::serialize(MtStream& stream) {
@@ -40,126 +62,38 @@ void nNetwork::RpcNetSystem_AnsDetour::deserialize(MtStream& stream) {
     }
 }
 
-MtObject* nNetwork::RpcNetSystem_AnsDetour::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_AnsDetour;
+MtObject* nNetwork::RpcNetSystem_RouteKey::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_RouteKey;
 }
 
-const MtDTI& nNetwork::RpcNetSystem_Config::getDTI() const {
-    return nNetwork::RpcNetSystem_Config::DTI;
-}
-
-__attribute__((weak)) void nNetwork::RpcNetSystem_Config::serialize(MtStream& stream) {
-    DDON_STUB("nNetwork::RpcNetSystem_Config::serialize")
-    /* stub */
-}
-
-void nNetwork::RpcNetSystem_Config::deserialize(MtStream& stream) {
-    nNetwork::Decoder dec(stream);
-    mDiff = dec.readU8();
-    for (u32 i = 0; i < 8; i++) {
-        if (mDiff & (1 << i)) {
-            mConfig[i * 8 + 0] = dec.readU8();
-            mConfig[i * 8 + 1] = dec.readU8();
-            mConfig[i * 8 + 2] = dec.readU8();
-            mConfig[i * 8 + 3] = dec.readU8();
-            mConfig[i * 8 + 4] = dec.readU8();
-            mConfig[i * 8 + 5] = dec.readU8();
-            mConfig[i * 8 + 6] = dec.readU8();
-            mConfig[i * 8 + 7] = dec.readU8();
-        }
-    }
-}
-
-MtObject* nNetwork::RpcNetSystem_Config::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_Config;
-}
-
-const MtDTI& nNetwork::RpcNetSystem_Core::getDTI() const {
-    return nNetwork::RpcNetSystem_Core::DTI;
-}
-
-__attribute__((weak)) void nNetwork::RpcNetSystem_Core::serialize(MtStream& stream) {
-    DDON_STUB("nNetwork::RpcNetSystem_Core::serialize")
-    /* stub */
-}
-
-__attribute__((weak)) void nNetwork::RpcNetSystem_Core::deserialize(MtStream& stream) {
-    DDON_STUB("nNetwork::RpcNetSystem_Core::deserialize")
-    /* stub */
-}
-
-MtObject* nNetwork::RpcNetSystem_Core::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_Core;
-}
-
-const MtDTI& nNetwork::RpcNetSystem_Entry::getDTI() const {
-    return nNetwork::RpcNetSystem_Entry::DTI;
-}
-
-void nNetwork::RpcNetSystem_Entry::serialize(MtStream& stream) {
+void nNetwork::RpcNetSystem_RouteKey::serialize(MtStream& stream) {
     nNetwork::Coder cod(stream);
-    cod.writeBit32(mEntry, 1u);
-}
-
-void nNetwork::RpcNetSystem_Entry::deserialize(MtStream& stream) {
-    nNetwork::Decoder dec(stream);
-    mEntry = dec.readBit32(1u) == 1;
-}
-
-MtObject* nNetwork::RpcNetSystem_Entry::MyDTI::newInstance() const {
-    return new (16u) RpcNetSystem_Entry(false);
-}
-
-const MtDTI& nNetwork::RpcNetSystem_HealthCheck::getDTI() const {
-    return nNetwork::RpcNetSystem_HealthCheck::DTI;
-}
-
-void nNetwork::RpcNetSystem_HealthCheck::serialize(MtStream& stream) {
-    u8 t1;
-    nNetwork::Coder cod(stream);
-    t1 = static_cast<u8>(mLossRate * 255.0f);
-    // workaround
-    MtStream*& t2 = *reinterpret_cast<MtStream**>(&reinterpret_cast<u8*>(&cod)[0x8]);
-    bool& t3 = *reinterpret_cast<bool*>(&reinterpret_cast<u8*>(&cod)[0x3d]);
-    if (!t3 && reinterpret_cast<u32 (*)(MtStream*)>((*reinterpret_cast<void***>(t2))[0x98 / sizeof(void*)])(t2) <
-        reinterpret_cast<u32 (*)(MtStream*)>((*reinterpret_cast<void***>(t2))[0x50 / sizeof(void*)])(t2) + static_cast<u32>(sizeof(t1))) {
-        t3 = true;
+    cod.writeU32(mRouteKey);
+    if (!cod.mIsOverflow && cod.mStream.getLength() < cod.mStream.getPosition() + static_cast<u32>(sizeof(mInitConfig))) {
+        cod.mIsOverflow = true;
     } else {
-        reinterpret_cast<u32 (*)(MtStream*, const void*, u32)>((*reinterpret_cast<void***>(t2))[0x88 / sizeof(void*)])(t2, &t1, sizeof(t1));
+        cod.mStream.write(mInitConfig, sizeof(mInitConfig));
     }
 }
 
-void nNetwork::RpcNetSystem_HealthCheck::deserialize(MtStream& stream) {
-    u8 t1;
+void nNetwork::RpcNetSystem_RouteKey::deserialize(MtStream& stream) {
     nNetwork::Decoder dec(stream);
-    t1 = 0;
-    // workaround
-    MtStream& t2 = **reinterpret_cast<MtStream**>(&dec);
-    bool& t3 = *reinterpret_cast<bool*>(&reinterpret_cast<u8*>(&dec)[0x35]);
-    if (t2.read(&t1, sizeof(t1)) != sizeof(t1)) {
-        t3 = true;
+    mRouteKey = dec.readU32();
+    if (dec.mStream.read(mInitConfig, sizeof(mInitConfig)) != sizeof(mInitConfig)) {
+        dec.mIsDrain = true;
     }
-    mLossRate = static_cast<f32>(t1) / 255.0f;
 }
 
-MtObject* nNetwork::RpcNetSystem_HealthCheck::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_HealthCheck;
+MtObject* nNetwork::RpcNetSystem_RouteKeyAck::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_RouteKeyAck;
 }
 
-const MtDTI& nNetwork::RpcNetSystem_Leave::getDTI() const {
-    return nNetwork::RpcNetSystem_Leave::DTI;
+void nNetwork::RpcNetSystem_RouteKeyAck::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_RouteKeyAck::DTI)->memFree(p_addr);
 }
 
-void nNetwork::RpcNetSystem_Leave::operator delete(void* p_addr) {
-    ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_Leave::DTI)->memFree(p_addr);
-}
-
-MtObject* nNetwork::RpcNetSystem_Leave::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_Leave;
-}
-
-const MtDTI& nNetwork::RpcNetSystem_LinkState::getDTI() const {
-    return nNetwork::RpcNetSystem_LinkState::DTI;
+MtObject* nNetwork::RpcNetSystem_LinkState::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_LinkState;
 }
 
 void nNetwork::RpcNetSystem_LinkState::serialize(MtStream& stream) {
@@ -225,30 +159,84 @@ void nNetwork::RpcNetSystem_LinkState::init(const nNetwork::SessionDatabase* pdb
     }
 }
 
-MtObject* nNetwork::RpcNetSystem_LinkState::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_LinkState;
+MtObject* nNetwork::RpcNetSystem_Core::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_Core;
 }
 
-const MtDTI& nNetwork::RpcNetSystem_Match::getDTI() const {
-    return nNetwork::RpcNetSystem_Match::DTI;
+void nNetwork::RpcNetSystem_Core::serialize(MtStream& stream) {
+    nNetwork::Coder cod(stream);
+    cod.writeU32(mSize);
+    cod.write(mBuffer, mSize);
+}
+
+void nNetwork::RpcNetSystem_Core::deserialize(MtStream& stream) {
+    nNetwork::Decoder dec(stream);
+    mSize = dec.readU32();
+    dec.read(mBuffer, mSize);
+}
+
+MtObject* nNetwork::RpcNetSystem_HealthCheck::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_HealthCheck;
+}
+
+void nNetwork::RpcNetSystem_HealthCheck::serialize(MtStream& stream) {
+    u8 t1;
+    nNetwork::Coder cod(stream);
+    t1 = static_cast<u8>(mLossRate * 255.0f);
+    // workaround
+    MtStream*& t2 = *reinterpret_cast<MtStream**>(&reinterpret_cast<u8*>(&cod)[0x8]);
+    bool& t3 = *reinterpret_cast<bool*>(&reinterpret_cast<u8*>(&cod)[0x3d]);
+    if (!t3 && reinterpret_cast<u32 (*)(MtStream*)>((*reinterpret_cast<void***>(t2))[0x98 / sizeof(void*)])(t2) <
+        reinterpret_cast<u32 (*)(MtStream*)>((*reinterpret_cast<void***>(t2))[0x50 / sizeof(void*)])(t2) + static_cast<u32>(sizeof(t1))) {
+        t3 = true;
+    } else {
+        reinterpret_cast<u32 (*)(MtStream*, const void*, u32)>((*reinterpret_cast<void***>(t2))[0x88 / sizeof(void*)])(t2, &t1, sizeof(t1));
+    }
+}
+
+void nNetwork::RpcNetSystem_HealthCheck::deserialize(MtStream& stream) {
+    u8 t1;
+    nNetwork::Decoder dec(stream);
+    t1 = 0;
+    // workaround
+    MtStream& t2 = **reinterpret_cast<MtStream**>(&dec);
+    bool& t3 = *reinterpret_cast<bool*>(&reinterpret_cast<u8*>(&dec)[0x35]);
+    if (t2.read(&t1, sizeof(t1)) != sizeof(t1)) {
+        t3 = true;
+    }
+    mLossRate = static_cast<f32>(t1) / 255.0f;
+}
+
+MtObject* nNetwork::RpcNetSystem_Leave::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_Leave;
+}
+
+void nNetwork::RpcNetSystem_Leave::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_Leave::DTI)->memFree(p_addr);
+}
+
+MtObject* nNetwork::RpcNetSystem_Entry::MyDTI::newInstance() const {
+    return new (16u) RpcNetSystem_Entry(false);
+}
+
+void nNetwork::RpcNetSystem_Entry::serialize(MtStream& stream) {
+    nNetwork::Coder cod(stream);
+    cod.writeBit32(mEntry, 1u);
+}
+
+void nNetwork::RpcNetSystem_Entry::deserialize(MtStream& stream) {
+    nNetwork::Decoder dec(stream);
+    mEntry = dec.readBit32(1u) == 1;
+}
+
+MtObject* nNetwork::RpcNetSystem_Match::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_Match;
 }
 
 nNetwork::RpcNetSystem_Match::RpcNetSystem_Match() {
     mMatch = false;
     mList = 0;
     mAttribute = 0;
-}
-
-void nNetwork::RpcNetSystem_Match::serialize(MtStream& stream) {
-    nNetwork::Coder cod(stream);
-    cod.writeBit32(mMatch, 1u);
-    cod.writeBit64(mList, 16u);
-}
-
-void nNetwork::RpcNetSystem_Match::deserialize(MtStream& stream) {
-    nNetwork::Decoder dec(stream);
-    mMatch = dec.readBit32(1u) == 1;
-    mList = dec.readBit64(16u);
 }
 
 void nNetwork::RpcNetSystem_Match::init(const nNetwork::SessionDatabase* pdb) {
@@ -267,86 +255,26 @@ void nNetwork::RpcNetSystem_Match::init(const nNetwork::SessionDatabase* pdb) {
     }
 }
 
-MtObject* nNetwork::RpcNetSystem_Match::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_Match;
-}
-
-const MtDTI& nNetwork::RpcNetSystem_ReqDetour::getDTI() const {
-    return nNetwork::RpcNetSystem_ReqDetour::DTI;
-}
-
-__attribute__((weak)) void nNetwork::RpcNetSystem_ReqDetour::serialize(MtStream& stream) {
-    DDON_STUB("nNetwork::RpcNetSystem_ReqDetour::serialize")
-    /* stub */
-}
-
-__attribute__((weak)) void nNetwork::RpcNetSystem_ReqDetour::deserialize(MtStream& stream) {
-    DDON_STUB("nNetwork::RpcNetSystem_ReqDetour::deserialize")
-    /* stub */
-}
-
-MtObject* nNetwork::RpcNetSystem_ReqDetour::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_ReqDetour;
-}
-
-const MtDTI& nNetwork::RpcNetSystem_RouteKey::getDTI() const {
-    return nNetwork::RpcNetSystem_RouteKey::DTI;
-}
-
-void nNetwork::RpcNetSystem_RouteKey::serialize(MtStream& stream) {
+void nNetwork::RpcNetSystem_Match::serialize(MtStream& stream) {
     nNetwork::Coder cod(stream);
-    cod.writeU32(mRouteKey);
-    if (!cod.mIsOverflow && cod.mStream.getLength() < cod.mStream.getPosition() + static_cast<u32>(sizeof(mInitConfig))) {
-        cod.mIsOverflow = true;
-    } else {
-        cod.mStream.write(mInitConfig, sizeof(mInitConfig));
-    }
+    cod.writeBit32(mMatch, 1u);
+    cod.writeBit64(mList, 16u);
 }
 
-void nNetwork::RpcNetSystem_RouteKey::deserialize(MtStream& stream) {
+void nNetwork::RpcNetSystem_Match::deserialize(MtStream& stream) {
     nNetwork::Decoder dec(stream);
-    mRouteKey = dec.readU32();
-    if (dec.mStream.read(mInitConfig, sizeof(mInitConfig)) != sizeof(mInitConfig)) {
-        dec.mIsDrain = true;
-    }
+    mMatch = dec.readBit32(1u) == 1;
+    mList = dec.readBit64(16u);
 }
 
-MtObject* nNetwork::RpcNetSystem_RouteKey::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_RouteKey;
-}
-
-const MtDTI& nNetwork::RpcNetSystem_RouteKeyAck::getDTI() const {
-    return nNetwork::RpcNetSystem_RouteKeyAck::DTI;
-}
-
-void nNetwork::RpcNetSystem_RouteKeyAck::operator delete(void* p_addr) {
-    ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_RouteKeyAck::DTI)->memFree(p_addr);
-}
-
-MtObject* nNetwork::RpcNetSystem_RouteKeyAck::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_RouteKeyAck;
-}
-
-const MtDTI& nNetwork::RpcNetSystem_Terminate::getDTI() const {
-    return nNetwork::RpcNetSystem_Terminate::DTI;
+MtObject* nNetwork::RpcNetSystem_Terminate::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_Terminate;
 }
 
 nNetwork::RpcNetSystem_Terminate::RpcNetSystem_Terminate() {
     mTerminate = false;
     mList = 0;
     mAttribute = 0;
-}
-
-void nNetwork::RpcNetSystem_Terminate::serialize(MtStream& stream) {
-    nNetwork::Coder cod(stream);
-    cod.writeBit32(mTerminate, 1u);
-    cod.writeBit64(mList, 16u);
-}
-
-void nNetwork::RpcNetSystem_Terminate::deserialize(MtStream& stream) {
-    nNetwork::Decoder dec(stream);
-    mTerminate = dec.readBit32(1u) == 1;
-    mList = dec.readBit64(16u);
 }
 
 void nNetwork::RpcNetSystem_Terminate::init(const nNetwork::SessionDatabase* pdb) {
@@ -365,20 +293,106 @@ void nNetwork::RpcNetSystem_Terminate::init(const nNetwork::SessionDatabase* pdb
     }
 }
 
-MtObject* nNetwork::RpcNetSystem_Terminate::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_Terminate;
+void nNetwork::RpcNetSystem_Terminate::serialize(MtStream& stream) {
+    nNetwork::Coder cod(stream);
+    cod.writeBit32(mTerminate, 1u);
+    cod.writeBit64(mList, 16u);
+}
+
+void nNetwork::RpcNetSystem_Terminate::deserialize(MtStream& stream) {
+    nNetwork::Decoder dec(stream);
+    mTerminate = dec.readBit32(1u) == 1;
+    mList = dec.readBit64(16u);
+}
+
+MtObject* nNetwork::RpcNetSystem_Config::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_Config;
+}
+
+void nNetwork::RpcNetSystem_Config::serialize(MtStream& stream) {
+    nNetwork::Coder cod(stream);
+    cod.writeU8(mDiff);
+    for (u32 i = 0; i < 8; i++) {
+        if (mDiff & (1 << i)) {
+            cod.writeU8(mConfig[i * 8]);
+            cod.writeU8(mConfig[i * 8 + 1]);
+            cod.writeU8(mConfig[i * 8 + 2]);
+            cod.writeU8(mConfig[i * 8 + 3]);
+            cod.writeU8(mConfig[i * 8 + 4]);
+            cod.writeU8(mConfig[i * 8 + 5]);
+            cod.writeU8(mConfig[i * 8 + 6]);
+            cod.writeU8(mConfig[i * 8 + 7]);
+        }
+    }
+}
+
+void nNetwork::RpcNetSystem_Config::deserialize(MtStream& stream) {
+    nNetwork::Decoder dec(stream);
+    mDiff = dec.readU8();
+    for (u32 i = 0; i < 8; i++) {
+        if (mDiff & (1 << i)) {
+            mConfig[i * 8 + 0] = dec.readU8();
+            mConfig[i * 8 + 1] = dec.readU8();
+            mConfig[i * 8 + 2] = dec.readU8();
+            mConfig[i * 8 + 3] = dec.readU8();
+            mConfig[i * 8 + 4] = dec.readU8();
+            mConfig[i * 8 + 5] = dec.readU8();
+            mConfig[i * 8 + 6] = dec.readU8();
+            mConfig[i * 8 + 7] = dec.readU8();
+        }
+    }
+}
+
+const MtDTI& nNetwork::RpcNetSystem_ReqDetour::getDTI() const {
+    return nNetwork::RpcNetSystem_ReqDetour::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_AnsDetour::getDTI() const {
+    return nNetwork::RpcNetSystem_AnsDetour::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_RouteKey::getDTI() const {
+    return nNetwork::RpcNetSystem_RouteKey::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_LinkState::getDTI() const {
+    return nNetwork::RpcNetSystem_LinkState::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_Core::getDTI() const {
+    return nNetwork::RpcNetSystem_Core::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_HealthCheck::getDTI() const {
+    return nNetwork::RpcNetSystem_HealthCheck::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_Entry::getDTI() const {
+    return nNetwork::RpcNetSystem_Entry::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_Config::getDTI() const {
+    return nNetwork::RpcNetSystem_Config::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_Match::getDTI() const {
+    return nNetwork::RpcNetSystem_Match::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_Terminate::getDTI() const {
+    return nNetwork::RpcNetSystem_Terminate::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_Leave::getDTI() const {
+    return nNetwork::RpcNetSystem_Leave::DTI;
+}
+
+const MtDTI& nNetwork::RpcNetSystem_RouteKeyAck::getDTI() const {
+    return nNetwork::RpcNetSystem_RouteKeyAck::DTI;
 }
 
 const MtDTI& nNetwork::RpcNetSystem_TryConnect::getDTI() const {
     return nNetwork::RpcNetSystem_TryConnect::DTI;
-}
-
-void nNetwork::RpcNetSystem_TryConnect::operator delete(void* p_addr) {
-    ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_TryConnect::DTI)->memFree(p_addr);
-}
-
-MtObject* nNetwork::RpcNetSystem_TryConnect::MyDTI::newInstance() const {
-    return new (16u) ::nNetwork::RpcNetSystem_TryConnect;
 }
 
 inline nNetwork::RpcNetSystem_TryConnect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

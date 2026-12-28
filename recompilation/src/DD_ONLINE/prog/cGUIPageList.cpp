@@ -18,8 +18,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cGUIPageList::getDTI() const {
-    return cGUIPageList::DTI;
+inline cGUIPageList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cGUIPageList::MyDTI cGUIPageList::DTI("cGUIPageList", &::cUIObject::DTI, 72ul, 0u, 1u);
+
+MtObject* cGUIPageList::MyDTI::newInstance() const {
+    return nullptr;
 }
 
 cGUIPageList::cGUIPageList() {
@@ -76,647 +80,42 @@ __attribute__((weak)) void cGUIPageList::setupControlList(u32 listControlMgrId, 
 }
 
 void cGUIPageList::setupControlPage(u32 pageControlMgrId, u32 categoryId, u32 pageNum) {
-    // Approximate from the ELF
-    cGUIControlMgr* t0 = mControlMgr;
-    if (t0 == nullptr) {
-        return;
-    }
-    if (pageControlMgrId <= 15u) {
-        t0->addControl(cGUIControlMgr::KIND_HLIST, pageControlMgrId, categoryId, pageNum, 0u, cGUIControlMgr::MOVE_PRIO_1);
-        cGUIControlMgr* t2 = mControlMgr;
-        uGUIBase::cScrollList* t3 = t2->mControl[pageControlMgrId].mpScrollList;
-        if (t3 != nullptr) {
-            uGUIBase::cVerticalList* t4 = t3->getCtrl();
-            if (t4 != nullptr) {
-                t4->messageEvent[2] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                t4->mpMessageEventData[2] = static_cast<void*>(this);
-                t4->mAutoDispatch = true;
-                cGUIControlMgr* t6 = mControlMgr;
-                uGUIBase::cScrollList* t7 = mControlMgr->mControl[pageControlMgrId].mpScrollList;
-                if (t7 != nullptr) {
-                    uGUIBase::cVerticalList* t8 = t7->getCtrl();
-                    if (t8 != nullptr) {
-                        t8->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                        t8->mpMessageEventData[3] = static_cast<void*>(this);
-                        t8->mAutoDispatch = true;
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    } else {
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    }
-                } else {
-                    cControl* t9 = mControlMgr->mControl[pageControlMgrId].mpCtrl;
-                    if (t9 != nullptr) {
-                        t9->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                        t9->mpMessageEventData[3] = static_cast<void*>(this);
-                        t9->mAutoDispatch = true;
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    } else {
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    }
-                }
-            } else {
-                uGUIBase::cScrollList* t7 = mControlMgr->mControl[pageControlMgrId].mpScrollList;
-                if (t7 != nullptr) {
-                    uGUIBase::cVerticalList* t8 = t7->getCtrl();
-                    if (t8 != nullptr) {
-                        t8->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                        t8->mpMessageEventData[3] = static_cast<void*>(this);
-                        t8->mAutoDispatch = true;
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    } else {
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    }
-                } else {
-                    cControl* t9 = mControlMgr->mControl[pageControlMgrId].mpCtrl;
-                    if (t9 != nullptr) {
-                        t9->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                        t9->mpMessageEventData[3] = static_cast<void*>(this);
-                        t9->mAutoDispatch = true;
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    } else {
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            cControl* t5 = t2->mControl[pageControlMgrId].mpCtrl;
-            if (t5 != nullptr) {
-                t5->messageEvent[2] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                t5->mpMessageEventData[2] = static_cast<void*>(this);
-                t5->mAutoDispatch = true;
-                cGUIControlMgr* t6 = mControlMgr;
-                uGUIBase::cScrollList* t7 = mControlMgr->mControl[pageControlMgrId].mpScrollList;
-                if (t7 != nullptr) {
-                    uGUIBase::cVerticalList* t8 = t7->getCtrl();
-                    if (t8 != nullptr) {
-                        t8->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                        t8->mpMessageEventData[3] = static_cast<void*>(this);
-                        t8->mAutoDispatch = true;
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    } else {
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    }
-                } else {
-                    cControl* t9 = mControlMgr->mControl[pageControlMgrId].mpCtrl;
-                    if (t9 != nullptr) {
-                        t9->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                        t9->mpMessageEventData[3] = static_cast<void*>(this);
-                        t9->mAutoDispatch = true;
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    } else {
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    }
-                }
-            } else {
-                uGUIBase::cScrollList* t7 = mControlMgr->mControl[pageControlMgrId].mpScrollList;
-                if (t7 != nullptr) {
-                    uGUIBase::cVerticalList* t8 = t7->getCtrl();
-                    if (t8 != nullptr) {
-                        t8->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                        t8->mpMessageEventData[3] = static_cast<void*>(this);
-                        t8->mAutoDispatch = true;
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    } else {
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    }
-                } else {
-                    cControl* t9 = mControlMgr->mControl[pageControlMgrId].mpCtrl;
-                    if (t9 != nullptr) {
-                        t9->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                        t9->mpMessageEventData[3] = static_cast<void*>(this);
-                        t9->mAutoDispatch = true;
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    } else {
-                        mPageControlMgrId = pageControlMgrId;
-                        uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                        if (t10 != nullptr) {
-                            cGUIControlMgr* t11 = mControlMgr;
-                            uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                            if (t12 != nullptr) {
-                                uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                            } else {
-                                cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                t10->setOwnerCtrl(t14);
-                            }
-                        }
-                    }
-                }
-            }
+    if (mControlMgr != nullptr && pageControlMgrId < 16u) {
+        mControlMgr->addControl(cGUIControlMgr::KIND_HLIST, pageControlMgrId, categoryId, pageNum, 0);
+        mControlMgr->setEvent(pageControlMgrId, &uGUIBase::evCtrlPageListMovePage, nGUIExt::TRG_LEFT, this);
+        mControlMgr->setEvent(pageControlMgrId, &uGUIBase::evCtrlPageListMovePage, nGUIExt::TRG_RIGHT, this);
+        mPageControlMgrId = pageControlMgrId;
+        if (mNumPager != nullptr) {
+            mNumPager->setOwnerCtrl(mControlMgr->getControl(pageControlMgrId));
         }
     }
 }
 
 void cGUIPageList::setupControlPage(u32 pageControlMgrId, u32 categoryId, u32 parentControlMgrId, s32 moveParentPos, u32 parentItemNum, u32 listItemNum) {
-    // Approximate from the ELF
-    cGUIControlMgr* t0 = mControlMgr;
-    if (t0 == nullptr) {
-        return;
-    }
-    if (pageControlMgrId <= 15u) {
-        if (parentControlMgrId <= 15u) {
-            t0->addChildControl(parentControlMgrId, moveParentPos, 0, cGUIControlMgr::KIND_HLIST, pageControlMgrId, listItemNum, 0u);
-            cGUIControlMgr* t2 = mControlMgr;
-            uGUIBase::cScrollList* t3 = t2->mControl[pageControlMgrId].mpScrollList;
-            if (t3 != nullptr) {
-                uGUIBase::cVerticalList* t4 = t3->getCtrl();
-                if (t4 != nullptr) {
-                    t4->messageEvent[2] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                    t4->mpMessageEventData[2] = static_cast<void*>(this);
-                    t4->mAutoDispatch = true;
-                    cGUIControlMgr* t6 = mControlMgr;
-                    uGUIBase::cScrollList* t7 = mControlMgr->mControl[pageControlMgrId].mpScrollList;
-                    if (t7 != nullptr) {
-                        uGUIBase::cVerticalList* t8 = t7->getCtrl();
-                        if (t8 != nullptr) {
-                            t8->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                            t8->mpMessageEventData[3] = static_cast<void*>(this);
-                            t8->mAutoDispatch = true;
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        } else {
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        }
-                    } else {
-                        cControl* t9 = mControlMgr->mControl[pageControlMgrId].mpCtrl;
-                        if (t9 != nullptr) {
-                            t9->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                            t9->mpMessageEventData[3] = static_cast<void*>(this);
-                            t9->mAutoDispatch = true;
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        } else {
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    uGUIBase::cScrollList* t7 = mControlMgr->mControl[pageControlMgrId].mpScrollList;
-                    if (t7 != nullptr) {
-                        uGUIBase::cVerticalList* t8 = t7->getCtrl();
-                        if (t8 != nullptr) {
-                            t8->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                            t8->mpMessageEventData[3] = static_cast<void*>(this);
-                            t8->mAutoDispatch = true;
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        } else {
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        }
-                    } else {
-                        cControl* t9 = mControlMgr->mControl[pageControlMgrId].mpCtrl;
-                        if (t9 != nullptr) {
-                            t9->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                            t9->mpMessageEventData[3] = static_cast<void*>(this);
-                            t9->mAutoDispatch = true;
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        } else {
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        }
-                    }
-                }
-            } else {
-                cControl* t5 = t2->mControl[pageControlMgrId].mpCtrl;
-                if (t5 != nullptr) {
-                    t5->messageEvent[2] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                    t5->mpMessageEventData[2] = static_cast<void*>(this);
-                    t5->mAutoDispatch = true;
-                    cGUIControlMgr* t6 = mControlMgr;
-                    uGUIBase::cScrollList* t7 = mControlMgr->mControl[pageControlMgrId].mpScrollList;
-                    if (t7 != nullptr) {
-                        uGUIBase::cVerticalList* t8 = t7->getCtrl();
-                        if (t8 != nullptr) {
-                            t8->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                            t8->mpMessageEventData[3] = static_cast<void*>(this);
-                            t8->mAutoDispatch = true;
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        } else {
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        }
-                    } else {
-                        cControl* t9 = mControlMgr->mControl[pageControlMgrId].mpCtrl;
-                        if (t9 != nullptr) {
-                            t9->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                            t9->mpMessageEventData[3] = static_cast<void*>(this);
-                            t9->mAutoDispatch = true;
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        } else {
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    uGUIBase::cScrollList* t7 = mControlMgr->mControl[pageControlMgrId].mpScrollList;
-                    if (t7 != nullptr) {
-                        uGUIBase::cVerticalList* t8 = t7->getCtrl();
-                        if (t8 != nullptr) {
-                            t8->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                            t8->mpMessageEventData[3] = static_cast<void*>(this);
-                            t8->mAutoDispatch = true;
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        } else {
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        }
-                    } else {
-                        cControl* t9 = mControlMgr->mControl[pageControlMgrId].mpCtrl;
-                        if (t9 != nullptr) {
-                            t9->messageEvent[3] = static_cast<unsigned int(MtObject::*)(cControl::Message*)>(&::uGUIBase::evCtrlPageListMovePage);
-                            t9->mpMessageEventData[3] = static_cast<void*>(this);
-                            t9->mAutoDispatch = true;
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        } else {
-                            mPageControlMgrId = pageControlMgrId;
-                            uGUIBase::cReferenceUINumPager* t10 = mNumPager;
-                            if (t10 != nullptr) {
-                                cGUIControlMgr* t11 = mControlMgr;
-                                uGUIBase::cScrollList* t12 = t11->mControl[pageControlMgrId].mpScrollList;
-                                if (t12 != nullptr) {
-                                    uGUIBase::cVerticalList* t13 = t12->getCtrl();
-                                    t10->setOwnerCtrl(static_cast<cControl*>(t13));
-                                } else {
-                                    cControl* t14 = t11->mControl[pageControlMgrId].mpCtrl;
-                                    t10->setOwnerCtrl(t14);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+    if (mControlMgr != nullptr && pageControlMgrId < 16u && parentControlMgrId < 16u) {
+        mControlMgr->addChildControl(parentControlMgrId, moveParentPos, 0, cGUIControlMgr::KIND_HLIST, pageControlMgrId, listItemNum, 0);
+        mControlMgr->setEvent(pageControlMgrId, &uGUIBase::evCtrlPageListMovePage, nGUIExt::TRG_LEFT, this);
+        mControlMgr->setEvent(pageControlMgrId, &uGUIBase::evCtrlPageListMovePage, nGUIExt::TRG_RIGHT, this);
+        mPageControlMgrId = pageControlMgrId;
+        if (mNumPager != nullptr) {
+            mNumPager->setOwnerCtrl(mControlMgr->getControl(pageControlMgrId));
         }
     }
 }
 
-__attribute__((weak)) void cGUIPageList::update() {
-    DDON_STUB("cGUIPageList::update")
-    /* stub */
-}
-
-s32 cGUIPageList::getPageNum() const {
+void cGUIPageList::update() {
+    setFlag(FLAG_INPUT_EVENT, false);
+    s32 i = 0;
     const s32 page_item_num = getPageItemNum();
-    if (page_item_num > 0) {
-        const s32 item_num = getItemNum();
-        if (page_item_num != 1) {
-            return ((page_item_num + item_num) - 1) / page_item_num;
-        } else {
-            return item_num;
+    if (isFlag(FLAG_VISIBLE)) {
+        const s32 dist_top_item_index = getPageIndex() * page_item_num;
+        const s32 disp_item_num = getDispItemNum();
+        for (; i < disp_item_num; i++) {
+            callbackShowItem(i, dist_top_item_index + i);
         }
-    } else {
-        return 1;
+    }
+    for (; i < page_item_num; i++) {
+        callbackHideItem(i);
     }
 }
 
@@ -738,6 +137,20 @@ s32 cGUIPageList::getDispItemNum() const {
     return getDispItemNum(getPageIndex());
 }
 
+s32 cGUIPageList::getPageNum() const {
+    const s32 page_item_num = getPageItemNum();
+    if (page_item_num > 0) {
+        const s32 item_num = getItemNum();
+        if (page_item_num != 1) {
+            return ((page_item_num + item_num) - 1) / page_item_num;
+        } else {
+            return item_num;
+        }
+    } else {
+        return 1;
+    }
+}
+
 s32 cGUIPageList::getDispItemIndex() const {
     const s32 page_item_num = getPageItemNum();
     if (page_item_num > 0) {
@@ -750,6 +163,22 @@ s32 cGUIPageList::getDispItemIndex() const {
     } else {
         return 0;
     }
+}
+
+s32 cGUIPageList::setItemIndex(s32 itemIndex) {
+    const s32 item_num = getItemNum();
+    const s32 item_index = (item_num > 0) ? nDDOMath::clampValue(itemIndex, 0, item_num - 1) : 0;
+    mItemIndex = item_index;
+    return item_index;
+}
+
+s32 cGUIPageList::setDispItemIndex(s32 dispItemIndex) {
+    const s32 page_index = getPageIndex();
+    const s32 disp_item_num = getDispItemNum(page_index);
+    const s32 disp_item_index =
+        disp_item_num > 0 ? nDDOMath::clampValue(dispItemIndex, 0, disp_item_num - 1) : 0;
+    mItemIndex = getPageItemNum() * page_index + disp_item_index;
+    return disp_item_index;
 }
 
 f32 cGUIPageList::getCursorPosY(s32 dispItemIndex) const {
@@ -788,57 +217,29 @@ __attribute__((weak)) void cGUIPageList::updateMouseTouchList() {
 }
 
 bool cGUIPageList::moveEvent(u32 eventId) {
-    // Approximate from the ELF
-    if ((mFlags & 1u) != 0) {
-        if (static_cast<int>(eventId) <= 57) {
-            if (eventId == 4) {
-                return evMoveCursor();
-            } else {
-                return false;
-            }
-        } else {
-            switch (eventId - 58u) {
-                case 0:
-                {
-                    return evMoveParent(eventId);
-                }
-                case 1:
-                {
-                    return evMoveParent(eventId);
-                }
-                case 2:
-                {
-                    return evMoveParent(eventId);
-                }
-                case 3:
-                {
-                    return evMoveCursor();
-                }
-                case 4:
-                {
-                    return evMoveCursorLoop();
-                }
-                case 5:
-                {
-                    return evMovePage();
-                }
-                case 6:
-                {
-                    return evMoveCursor();
-                }
-                case 7:
-                {
-                    return evMoveCursor();
-                }
-                default:
-                {
-                    return false;
-                }
-            }
+    bool is_processed = false;
+    if (isFlag(FLAG_INPUT_EVENT)) {
+        switch (eventId) {
+            case uGUIBase::INPUTEVENT_PAGELIST_MOVE_PARENT_UP:
+            case uGUIBase::INPUTEVENT_PAGELIST_MOVE_PARENT_DOWN:
+            case uGUIBase::INPUTEVENT_PAGELIST_MOVE_PARENT_LCLICK:
+                is_processed = evMoveParent(eventId);
+                break;
+            case uGUIBase::INPUTEVENT_SMENU_DECIDE:
+            case uGUIBase::INPUTEVENT_PAGELIST_MOVE_CURSOR:
+            case uGUIBase::INPUTEVENT_PAGELIST_MOUSE_SELECT:
+            case uGUIBase::INPUTEVENT_PAGELIST_MOUSE_DECIDE:
+                is_processed = evMoveCursor();
+                break;
+            case uGUIBase::INPUTEVENT_PAGELIST_MOVE_CURSOR_LOOP:
+                is_processed = evMoveCursorLoop();
+                break;
+            case uGUIBase::INPUTEVENT_PAGELIST_MOVE_PAGE:
+                is_processed = evMovePage();
+                break;
         }
-    } else {
-        return false;
     }
+    return is_processed;
 }
 
 u32 cGUIPageList::evCtrlMoveParent(cControl::Message* msg) {
@@ -945,9 +346,36 @@ u32 cGUIPageList::evCtrlMouseDecide(cControl::Message* msg) {
     return event_id;
 }
 
-__attribute__((weak)) bool cGUIPageList::evMoveParent(u32 eventId) {
-    DDON_STUB("cGUIPageList::evMoveParent")
-    return {};
+bool cGUIPageList::evMoveParent(u32 eventId) {
+    bool is_processed = false;
+    if (mControlMgr != nullptr && mListControlMgrId != cGUIControlMgr::MGR_MAX && mParentControlMgrId != cGUIControlMgr::MGR_MAX) {
+        const s32 control_pos = mControlMgr->getCurrentPos(mParentControlMgrId);
+        if (control_pos == mMoveParentPos) {
+            s32 cursor_pos = 0;
+            bool is_immediate = true;
+            switch (eventId) {
+                case uGUIBase::INPUTEVENT_PAGELIST_MOVE_PARENT_LCLICK:
+                    cursor_pos = mControlMgr->getCurrentPos(mListControlMgrId);
+                    break;
+                case uGUIBase::INPUTEVENT_PAGELIST_MOVE_PARENT_UP: {
+                    cControl* const control = mControlMgr->getControl(mListControlMgrId);
+                    const s32 item_num = (control != nullptr) ? control->getItemNum() : 0;
+                    if (item_num > 0) {
+                        cursor_pos = item_num - 1;
+                    }
+                    break;
+                }
+            }
+            setDispItemIndex(cursor_pos);
+            mControlMgr->setCurrentPos(mListControlMgrId, cursor_pos);
+            if (mCursor != nullptr) {
+                const f32 cursor_y = getCursorPosY(cursor_pos);
+                mCursor->setPosTargetY(cursor_y, is_immediate);
+            }
+            is_processed = true;
+        }
+    }
+    return is_processed;
 }
 
 bool cGUIPageList::evMoveCursor() {
@@ -974,37 +402,33 @@ bool cGUIPageList::evMoveCursorLoop() {
     return is_processed;
 }
 
-__attribute__((weak)) bool cGUIPageList::evMovePage() {
-    DDON_STUB("cGUIPageList::evMovePage")
-    return {};
-}
-
-s32 cGUIPageList::setItemIndex(s32 itemIndex) {
-    // Approximate from the ELF
-    const s32 item_num = getItemNum();
-    if (item_num > 0) {
-        mItemIndex = static_cast<s32>(((item_num - 1) < static_cast<int>((itemIndex <= -1) ? 0u : static_cast<unsigned int>(itemIndex))) ? static_cast<unsigned int>(item_num - 1) : ((itemIndex <= -1) ? 0u : static_cast<unsigned int>(itemIndex)));
-        return mItemIndex;
-    } else {
-        mItemIndex = 0;
-        return 0;
+bool cGUIPageList::evMovePage() {
+    bool is_processed = false;
+    if (mControlMgr != nullptr && mListControlMgrId != cGUIControlMgr::MGR_MAX && mPageControlMgrId != cGUIControlMgr::MGR_MAX) {
+        const s32 cursor_pos = mControlMgr->getCurrentPos(mListControlMgrId);
+        const s32 disp_num = (mControlMgr->getControl(mListControlMgrId) != nullptr) ? mControlMgr->getControl(mListControlMgrId)->getItemNum() : 0;
+        const s32 page_pos = mControlMgr->getCurrentPos(mPageControlMgrId);
+        const s32 page_num = getPageNum();
+        const s32 page_item_num = getPageItemNum();
+        const s32 page_top_item_index = page_item_num * page_pos;
+        setItemIndex(page_top_item_index + cursor_pos);
+        const s32 new_disp_num = getDispItemNum();
+        const s32 new_cursor_pos = getDispItemIndex();
+        if (new_disp_num != disp_num) {
+            mControlMgr->resetItemNum(mListControlMgrId, new_disp_num > 1 ? new_disp_num : 1, new_cursor_pos);
+        }
+        if (new_cursor_pos != cursor_pos) {
+            if (mCursor != nullptr) {
+                const f32 new_cursor_y = getCursorPosY(new_cursor_pos);
+                mCursor->setPosTargetY(new_cursor_y, false);
+            }
+        }
+        is_processed = true;
     }
+    return is_processed;
 }
 
-s32 cGUIPageList::setDispItemIndex(s32 dispItemIndex) {
-    const s32 page_index = getPageIndex();
-    const s32 disp_item_num = getDispItemNum(page_index);
-    const s32 disp_item_index =
-        disp_item_num > 0 ? nDDOMath::clampValue(dispItemIndex, 0, disp_item_num - 1) : 0;
-    mItemIndex = getPageItemNum() * page_index + disp_item_index;
-    return disp_item_index;
-}
-
-inline cGUIPageList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-cGUIPageList::MyDTI cGUIPageList::DTI("cGUIPageList", &::cUIObject::DTI, 72ul, 0u, 1u);
-
-MtObject* cGUIPageList::MyDTI::newInstance() const {
-    return nullptr;
+const MtDTI& cGUIPageList::getDTI() const {
+    return cGUIPageList::DTI;
 }
 

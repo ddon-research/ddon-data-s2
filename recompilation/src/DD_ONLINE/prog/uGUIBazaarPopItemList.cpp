@@ -39,12 +39,32 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& uGUIBazaarPopItemList::getDTI() const {
-    return uGUIBazaarPopItemList::DTI;
+inline uGUIBazaarPopItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarPopItemList::MyDTI uGUIBazaarPopItemList::DTI("uGUIBazaarPopItemList", &::uGUIBase::DTI, 4128ul, 0u, 0u);
+
+inline uGUIBazaarPopItemList::cItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarPopItemList::cItemData::MyDTI uGUIBazaarPopItemList::cItemData::DTI("uGUIBazaarPopItemList::cItemData", &::MtObject::DTI, 432ul, 0u, 0u);
+
+inline uGUIBazaarPopItemList::cItemPrice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uGUIBazaarPopItemList::cItemPrice::MyDTI uGUIBazaarPopItemList::cItemPrice::DTI("uGUIBazaarPopItemList::cItemPrice", &::MtObject::DTI, 72ul, 0u, 0u);
+
+MtObject* uGUIBazaarPopItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIBazaarPopItemList;
 }
 
 void* uGUIBazaarPopItemList::operator new(size_t sz, u32 align) {
     return uGUIBazaarPopItemList::getAllocator()->memAlloc(sz, align, uGUIBazaarPopItemList::DTI.getID());
+}
+
+MtObject* uGUIBazaarPopItemList::cItemData::MyDTI::newInstance() const {
+    return new (16u) uGUIBazaarPopItemList::cItemData;
+}
+
+MtObject* uGUIBazaarPopItemList::cItemPrice::MyDTI::newInstance() const {
+    return new (16u) uGUIBazaarPopItemList::cItemPrice;
 }
 
 uGUIBazaarPopItemList::uGUIBazaarPopItemList() : uGUIBase(5u, false) {
@@ -90,7 +110,25 @@ uGUIBazaarPopItemList::~uGUIBazaarPopItemList() {
 
 void uGUIBazaarPopItemList::createProperty(MtPropertyList& s) {
     this->uGUI::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "終了", static_cast<MT_MFUNC>(&::uGUIBazaarPopItemList::hide), 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "終了", static_cast<MT_MFUNC>(&::uGUIBazaarPopItemList::hide), 0u);
+}
+
+void uGUIBazaarPopItemList::hide() {
+    setWindowActive(false);
+    mFocus = false;
+    mpPriceListCtrl->setFocus(false);
+    mpPageCtrl->setFocus(false);
+    (&mNumPageBtn)->setFocus(false);
+    (&mCloseButton)->setFocus(false);
+    mCloseButton.mEnable = false;
+    mStay = false;
+    mIsBegin = false;
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateWait);
 }
 
 bool uGUIBazaarPopItemList::loadResource() {
@@ -114,6 +152,42 @@ __attribute__((weak)) void uGUIBazaarPopItemList::setup() {
     /* stub */
 }
 
+u32 uGUIBazaarPopItemList::evCtrlCancelList(cControl::Message* msg) {
+    setInputEvent(67u);
+    return 0;
+}
+
+u32 uGUIBazaarPopItemList::evCtrlSelectList(cControl::Message* msg) {
+    setInputEvent(69u);
+    return 0;
+}
+
+u32 uGUIBazaarPopItemList::evCtrlDecideList(cControl::Message* msg) {
+    if (sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.mLength != 0) {
+        setInputEvent(66u);
+    }
+    return 0;
+}
+
+u32 uGUIBazaarPopItemList::evCtrlSelectPage(cControl::Message* msg) {
+    setInputEvent(68u);
+    return 0;
+}
+
+void uGUIBazaarPopItemList::updateInit() {
+    if (mIsBegin) {
+        setPlayingFlow(getFlow(6), true);
+        play(0.0f);
+        initialize();
+        setVisible(true);
+        setDraw(true);
+        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarPopItemList::updateMove);
+    }
+    mItemSelCursor.update();
+    mNumPageBtn.update();
+    mCloseButton.update();
+}
+
 void uGUIBazaarPopItemList::kill() {
     if (mpAnnounce != nullptr) {
         mpAnnounce->kill();
@@ -128,60 +202,6 @@ void uGUIBazaarPopItemList::kill() {
         mpGMDRes = nullptr;
     }
     this->uGUIBase::kill();
-}
-
-void uGUIBazaarPopItemList::updatePtr() {
-    if (mpAnnounce == nullptr) {
-        return;
-    }
-    if (mpAnnounce->isEnable()) {
-        return;
-    }
-    mpAnnounce = nullptr;
-}
-
-void uGUIBazaarPopItemList::begin(u32 itemId) {
-    replacePriority(11u);
-    mFocus = true;
-    mpPriceListCtrl->setFocus(true);
-    mpPageCtrl->setFocus(true);
-    (&mNumPageBtn)->setFocus(true);
-    (&mCloseButton)->setFocus(true);
-    mCloseButton.mEnable = true;
-    mIsBegin = true;
-    mItemId = itemId;
-    setWindowActive(true);
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateInit);
-}
-
-void uGUIBazaarPopItemList::hide() {
-    setWindowActive(false);
-    mFocus = false;
-    mpPriceListCtrl->setFocus(false);
-    mpPageCtrl->setFocus(false);
-    (&mNumPageBtn)->setFocus(false);
-    (&mCloseButton)->setFocus(false);
-    mCloseButton.mEnable = false;
-    mStay = false;
-    mIsBegin = false;
-    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
-    if ((t0 & 18439u) == 18434) {
-        callbackChangeVisibleTrueToFalse();
-    }
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateWait);
-}
-
-void uGUIBazaarPopItemList::stay() {
-    setWindowActive(false);
-    mFocus = false;
-    mpPriceListCtrl->setFocus(false);
-    mpPageCtrl->setFocus(false);
-    (&mNumPageBtn)->setFocus(false);
-    (&mCloseButton)->setFocus(false);
-    mCloseButton.mEnable = false;
-    mStay = true;
-    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateWait);
 }
 
 void uGUIBazaarPopItemList::moveInput() {
@@ -202,104 +222,96 @@ void uGUIBazaarPopItemList::moveInput() {
 }
 
 void uGUIBazaarPopItemList::moveEvent() {
-    // Approximate from the ELF
-    if (static_cast<int>(getInputEvent()) <= 65) {
-        if ((getInputEvent() - 52u) <= 1u) {
-            evSelectPage();
+    switch (static_cast<s32>(getInputEvent())) {
+    case 52:
+    case 53:
+        evSelectPage();
+        break;
+    case 66: {
+        mItemSelCursor.setCtrlPos(mpPriceListCtrl->getCurrentPos(), false);
+        sBazaarManager::getInstance()->mItemInfoCtrl.setSelectNo(mListTopOld + mpPriceListCtrl->getCurrentPos());
+        u32 listPos = sBazaarManager::getInstance()->mItemInfoCtrl.getSelectNo();
+        sBazaarManager::cBazaarItemInfoData* pData = nullptr;
+        if (sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.length() > listPos) {
+            pData = sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.at(listPos);
         }
-    } else {
-        switch (getInputEvent() - 66u) {
-            case 0:
-            {
-                mItemSelCursor.setCtrlPos(mpPriceListCtrl->getCurrentPos(), false);
-                s32 t0 = mpPriceListCtrl->getCurrentPos();
-                s32 t1 = mListTopOld;
-                sBazaarManager::getInstance()->mItemInfoCtrl.mSelectNo = t0 + t1;
-                if (static_cast<unsigned int>(t0 + t1) < sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.mLength) {
-                    MtObject* t2 = sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.mpArray[static_cast<unsigned int>(t0 + t1)];
-                    if (t2 != nullptr) {
-                        sBazaarManager::cBazaarItemInfoData* pData = static_cast<sBazaarManager::cBazaarItemInfoData*>(t2);
-                        if (isAddBagNum(pData->getItemId(), pData->mNum)) {
-                            if (sItemManager::getInstance()->mPoint[1] < (pData->mNum * pData->mPrice)) {
-                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
-                                if (!mIsDecide) {
-                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
-                                }
-                            } else {
-                                mIsDecide = true;
-                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
-                                if (!mIsDecide) {
-                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
-                                }
-                            }
-                        } else {
-                            createAnnounce();
-                            mFocus = false;
-                            mpPriceListCtrl->setFocus(false);
-                            mpPageCtrl->setFocus(false);
-                            (&mNumPageBtn)->setFocus(false);
-                            (&mCloseButton)->setFocus(false);
-                            mCloseButton.mEnable = false;
-                            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateAnnounce);
-                            if (!mIsDecide) {
-                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
-                            }
-                        }
-                    } else {
-                        if (!mIsDecide) {
-                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
-                        }
-                    }
+        if (pData != nullptr) {
+            bool isBuy = isAddBagNum(pData->getItemId(), pData->mNum);
+            if (!isBuy) {
+                createAnnounce();
+                setFocus(false);
+                setNextFunc(&uGUIBazaarPopItemList::updateAnnounce);
+            } else {
+                u32 totalPrice = pData->mNum * pData->getPrice();
+                if (sItemManager::getInstance()->mPoint[1] >= totalPrice) {
+                    mIsDecide = true;
+                    u32 reqSe = 4;
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
                 } else {
-                    if (!mIsDecide) {
-                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
-                    }
+                    u32 reqSe = 20;
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
                 }
-                break;
-            }
-            case 1:
-            {
-                mIsCancel = true;
-                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
-                break;
-            }
-            case 2:
-            {
-                evSelectPage();
-                break;
-            }
-            case 3:
-            {
-                mItemSelCursor.setCtrlPos(mpPriceListCtrl->getCurrentPos(), false);
-                break;
-            }
-            default:
-            {
-                break;
             }
         }
+        if (!mIsDecide) {
+            u32 reqSe = 20;
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
+        }
+        break;
+    }
+    case 67: {
+        mIsCancel = true;
+        u32 reqSe = 5;
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, reqSe);
+        break;
+    }
+    case 68:
+        evSelectPage();
+        break;
+    case 69:
+        mItemSelCursor.setCtrlPos(mpPriceListCtrl->getCurrentPos(), false);
+        break;
     }
 }
 
-void uGUIBazaarPopItemList::updateInit() {
-    if (mIsBegin) {
-        setPlayingFlow(getFlow(6), true);
-        play(0.0f);
-        initialize();
-        setVisible(true);
-        setDraw(true);
-        mpCurrentFunc = static_cast<void (uGUIBase::*)()>(&uGUIBazaarPopItemList::updateMove);
+bool uGUIBazaarPopItemList::isAddBagNum(u32 itemNo, u32 num) {
+    const nCharacterData::ITEM_BAG_TYPE bagType[3] = {
+        nCharacterData::ITEM_BAG_TYPE_EX_STORAGE,
+        nCharacterData::ITEM_BAG_TYPE_STORAGE,
+        nCharacterData::ITEM_BAG_TYPE_PL
+    };
+    u32 totalNum = 0;
+    s32 bagNum = 0;
+    if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_STRAGE_EXTEND)) {
+        sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(bagType[0]);
+        bagNum = 0;
+        if (pBag != nullptr) {
+            bagNum = pBag->getItemAddMaxNum(itemNo);
+        }
     }
-    mItemSelCursor.update();
-    mNumPageBtn.update();
-    mCloseButton.update();
+    totalNum += bagNum;
+    sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(bagType[1]);
+    bagNum = 0;
+    if (pBag != nullptr) {
+        bagNum = pBag->getItemAddMaxNum(itemNo);
+    }
+    totalNum += bagNum;
+    pBag = sItemManager::getInstance()->setLinkItem(bagType[2]);
+    bagNum = pBag != nullptr ? pBag->getItemAddMaxNum(itemNo) : 0;
+    return static_cast<u32>(bagNum) + totalNum >= num;
 }
 
-void uGUIBazaarPopItemList::updateMove() {
-    mItemSelCursor.uGUIBase::cReferenceUIVlCursor::update();
-    mNumPageBtn.uGUIBase::cReferenceUINumPager::update();
-    mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
-    updateItemList();
+void uGUIBazaarPopItemList::createAnnounce() {
+    mpAnnounce = new (16u) uGUIAnnounce;
+    if (mpAnnounce != nullptr) {
+        MT_CTSTR pStr = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 87);
+        u8 color = 1;
+        mpAnnounce->setType(0);
+        mpAnnounce->start(pStr, color, true, 90);
+        mpAnnounce->setMsgAnalyzerAutoClear(false);
+        mpAnnounce->setPos(mAnnouncePos);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpAnnounce, getUnitGroup() + 1);
+    }
 }
 
 void uGUIBazaarPopItemList::updateAnnounce() {
@@ -317,8 +329,33 @@ void uGUIBazaarPopItemList::updateAnnounce() {
     mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
 }
 
-void uGUIBazaarPopItemList::updateWait() {
-    mItemSelCursor.uGUIBase::cReferenceUIVlCursor::update();
+void uGUIBazaarPopItemList::evSelectPage() {
+    u32 listNum = sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.length();
+    listNum -= mpPageCtrl != nullptr ? mpPageCtrl->getCurrentPos() * PRICE_LIST_NUM : 0;
+    if (listNum >= PRICE_LIST_NUM) {
+        resetItemListNum(PRICE_LIST_NUM, mpPriceListCtrl->getCurrentPos());
+        mItemSelCursor.setCtrlPos(mpPriceListCtrl->getCurrentPos(), false);
+    } else {
+        s32 currentPos = mpPriceListCtrl->getCurrentPos();
+        if (currentPos >= static_cast<s32>(listNum)) {
+            currentPos = listNum - 1;
+            if (currentPos < 0) {
+                currentPos = 0;
+            }
+        }
+        resetItemListNum(listNum, currentPos);
+        mItemSelCursor.setCtrlPos(mpPriceListCtrl->getCurrentPos(), false);
+    }
+}
+
+void uGUIBazaarPopItemList::updatePtr() {
+    if (mpAnnounce == nullptr) {
+        return;
+    }
+    if (mpAnnounce->isEnable()) {
+        return;
+    }
+    mpAnnounce = nullptr;
 }
 
 void uGUIBazaarPopItemList::initialize() {
@@ -448,82 +485,11 @@ void uGUIBazaarPopItemList::initialize() {
     updateItemList();
 }
 
-u32 uGUIBazaarPopItemList::evCtrlSelectList(cControl::Message* msg) {
-    setInputEvent(69u);
-    return 0;
-}
-
-u32 uGUIBazaarPopItemList::evCtrlDecideList(cControl::Message* msg) {
-    if (sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.mLength != 0) {
-        setInputEvent(66u);
-    }
-    return 0;
-}
-
-u32 uGUIBazaarPopItemList::evCtrlCancelList(cControl::Message* msg) {
-    setInputEvent(67u);
-    return 0;
-}
-
-u32 uGUIBazaarPopItemList::evCtrlSelectPage(cControl::Message* msg) {
-    setInputEvent(68u);
-    return 0;
-}
-
-void uGUIBazaarPopItemList::evSelectPage() {
-    // Approximate from the ELF
-    u32 listNum = sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.mLength;
-    unsigned int v0_0;
-    if (mpPageCtrl == nullptr) {
-        v0_0 = 0;
-    } else {
-        v0_0 = mpPageCtrl->mCurrentPos * 10;
-    }
-    cVerticalList* v4_3 = mpPriceListCtrl;
-    unsigned int v7_3;
-    if ((listNum - v0_0) > 9u) {
-        s32 v3_1;
-        if (v4_3 == nullptr) {
-            v3_1 = v4_3->getCurrentPos();
-        } else {
-            v4_3->resetItemNum(10, static_cast<const u32*>(nullptr), v4_3->getCurrentPos());
-            for (unsigned int i1_11 = 0; i1_11 != 10; i1_11 = i1_11 + 1u) {
-                mpPriceListCtrl->addMouseTouchList(static_cast<cGUIInstance*>(mItemPrice[i1_11].mpInstAnimMsgList), static_cast<cGUIObject*>(mItemPrice[i1_11].mpObjMouseOver), static_cast<s32>(i1_11), static_cast<cGUIObject*>(nullptr), 1u, 1u, -1);
-            }
-            v3_1 = mpPriceListCtrl->getCurrentPos();
-        }
-        v7_3 = v3_1;
-    } else {
-        s32 v4_1;
-        if (v4_3->getCurrentPos() < static_cast<int>(listNum - v0_0)) {
-            v4_1 = v4_3->getCurrentPos();
-        } else {
-            v4_1 = (static_cast<int>((listNum - v0_0) - 1u) <= -1) ? 0u : ((listNum - v0_0) - 1u);
-        }
-        listNum = listNum - v0_0;
-        if (v4_3 != nullptr) {
-            if (listNum <= 10u) {
-                if (v0_0 == listNum) {
-                    v4_3->resetItemNum(1, static_cast<const u32*>(nullptr), v4_1);
-                } else {
-                    v4_3->resetItemNum(static_cast<s32>(listNum), static_cast<const u32*>(nullptr), v4_1);
-                    if (static_cast<int>(listNum) > 0) {
-                        unsigned int v5_10 = listNum - v0_0;
-                        for (unsigned int i5_11 = 0;;) {
-                            mpPriceListCtrl->addMouseTouchList(static_cast<cGUIInstance*>(mItemPrice[i5_11].mpInstAnimMsgList), static_cast<cGUIObject*>(mItemPrice[i5_11].mpObjMouseOver), static_cast<s32>(i5_11), static_cast<cGUIObject*>(nullptr), 1u, 1u, -1);
-                            if (v5_10 != (i5_11 + 1u)) {
-                                i5_11 += 1u;
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        v7_3 = mpPriceListCtrl->getCurrentPos();
-    }
-    mItemSelCursor.setCtrlPos(static_cast<s32>(v7_3), false);
+void uGUIBazaarPopItemList::updateMove() {
+    mItemSelCursor.uGUIBase::cReferenceUIVlCursor::update();
+    mNumPageBtn.uGUIBase::cReferenceUINumPager::update();
+    mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
+    updateItemList();
 }
 
 void uGUIBazaarPopItemList::updateItemList() {
@@ -586,122 +552,65 @@ void uGUIBazaarPopItemList::updateItemList() {
     setObjectMessage(mpObjMsgResultNum, strNum.ptr(), 0, false);
 }
 
-__attribute__((weak)) void uGUIBazaarPopItemList::updateItemIcon() {
-    DDON_STUB("uGUIBazaarPopItemList::updateItemIcon")
-    /* stub */
+void uGUIBazaarPopItemList::updateWait() {
+    mItemSelCursor.uGUIBase::cReferenceUIVlCursor::update();
 }
 
-bool uGUIBazaarPopItemList::isAddBagNum(u32 itemNo, u32 num) {
-    // Approximate from the ELF
-    if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_STRAGE_EXTEND)) {
-        sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
-        if (pBag != nullptr) {
-            u32 t0 = pBag->getItemAddMaxNum(itemNo);
-            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
-            if (t1 != nullptr) {
-                u32 t2 = t1->getItemAddMaxNum(itemNo);
-                sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
-                if (t3 != nullptr) {
-                    u32 t4 = t3->getItemAddMaxNum(itemNo);
-                    return ((t0 + t2) + t4) >= num;
-                } else {
-                    return (t0 + t2) >= num;
-                }
-            } else {
-                sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
-                if (t3 != nullptr) {
-                    u32 t4 = t3->getItemAddMaxNum(itemNo);
-                    return (t0 + t4) >= num;
-                } else {
-                    return t0 >= num;
-                }
-            }
-        } else {
-            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
-            if (t1 != nullptr) {
-                u32 t2 = t1->getItemAddMaxNum(itemNo);
-                sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
-                if (t3 != nullptr) {
-                    u32 t4 = t3->getItemAddMaxNum(itemNo);
-                    return (t2 + t4) >= num;
-                } else {
-                    return t2 >= num;
-                }
-            } else {
-                sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
-                if (t3 != nullptr) {
-                    u32 t4 = t3->getItemAddMaxNum(itemNo);
-                    return t4 >= num;
-                } else {
-                    return num <= 0u;
-                }
-            }
+void uGUIBazaarPopItemList::begin(u32 itemId) {
+    replacePriority(11u);
+    mFocus = true;
+    mpPriceListCtrl->setFocus(true);
+    mpPageCtrl->setFocus(true);
+    (&mNumPageBtn)->setFocus(true);
+    (&mCloseButton)->setFocus(true);
+    mCloseButton.mEnable = true;
+    mIsBegin = true;
+    mItemId = itemId;
+    setWindowActive(true);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateInit);
+}
+
+void uGUIBazaarPopItemList::stay() {
+    setWindowActive(false);
+    mFocus = false;
+    mpPriceListCtrl->setFocus(false);
+    mpPageCtrl->setFocus(false);
+    (&mNumPageBtn)->setFocus(false);
+    (&mCloseButton)->setFocus(false);
+    mCloseButton.mEnable = false;
+    mStay = true;
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateWait);
+}
+
+void uGUIBazaarPopItemList::updateItemIcon() {
+    bool isVisible = false;
+    rItemList::rItemParam* prItemParam = sItemManager::getInstance()->getItemParam(mItemId);
+    if (prItemParam != nullptr) {
+        if (mItemIdOld == mItemId) {
+            return;
         }
-    } else {
-        sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
-        if (t1 != nullptr) {
-            u32 t2 = t1->getItemAddMaxNum(itemNo);
-            sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
-            if (t3 != nullptr) {
-                u32 t4 = t3->getItemAddMaxNum(itemNo);
-                return (t2 + t4) >= num;
-            } else {
-                return t2 >= num;
-            }
-        } else {
-            sItemManager::cItemBag* t3 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
-            if (t3 != nullptr) {
-                u32 t4 = t3->getItemAddMaxNum(itemNo);
-                return t4 >= num;
-            } else {
-                return num <= 0u;
-            }
-        }
+        mItemIdOld = mItemId;
+        setObjectMessage(mItemData.mpObjMsgItemName, prItemParam->getItemName(), 0, false);
+        MtString strRank;
+        strRank.format("%d", prItemParam->getRank());
+        setObjectMessage(mItemData.mpObjMsgItemRank, strRank.ptr(), 0, false);
+        mItemData.mItemIcon.setIconFromParam(prItemParam);
+        mItemData.mItemIcon.setVisible(true);
+        isVisible = true;
     }
+    setInstanceVisible(mItemData.mpInstItemData, isVisible);
+    setInstanceExecute(mItemData.mpInstItemData, isVisible);
 }
 
-void uGUIBazaarPopItemList::createAnnounce() {
-    mpAnnounce = new (16u) uGUIAnnounce;
-    if (mpAnnounce != nullptr) {
-        MT_CTSTR pStr = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 87);
-        u8 color = 1;
-        mpAnnounce->setType(0);
-        mpAnnounce->start(pStr, color, true, 90);
-        mpAnnounce->setMsgAnalyzerAutoClear(false);
-        mpAnnounce->setPos(mAnnouncePos);
-        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(getMoveLine())), mpAnnounce, getUnitGroup() + 1);
-    }
-}
-
-inline uGUIBazaarPopItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarPopItemList::MyDTI uGUIBazaarPopItemList::DTI("uGUIBazaarPopItemList", &::uGUIBase::DTI, 4128ul, 0u, 0u);
-
-MtObject* uGUIBazaarPopItemList::MyDTI::newInstance() const {
-    return new (16u) uGUIBazaarPopItemList;
+const MtDTI& uGUIBazaarPopItemList::getDTI() const {
+    return uGUIBazaarPopItemList::DTI;
 }
 
 const MtDTI& uGUIBazaarPopItemList::cItemData::getDTI() const {
     return uGUIBazaarPopItemList::cItemData::DTI;
 }
 
-inline uGUIBazaarPopItemList::cItemData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarPopItemList::cItemData::MyDTI uGUIBazaarPopItemList::cItemData::DTI("uGUIBazaarPopItemList::cItemData", &::MtObject::DTI, 432ul, 0u, 0u);
-
-MtObject* uGUIBazaarPopItemList::cItemData::MyDTI::newInstance() const {
-    return new (16u) uGUIBazaarPopItemList::cItemData;
-}
-
 const MtDTI& uGUIBazaarPopItemList::cItemPrice::getDTI() const {
     return uGUIBazaarPopItemList::cItemPrice::DTI;
-}
-
-inline uGUIBazaarPopItemList::cItemPrice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-uGUIBazaarPopItemList::cItemPrice::MyDTI uGUIBazaarPopItemList::cItemPrice::DTI("uGUIBazaarPopItemList::cItemPrice", &::MtObject::DTI, 72ul, 0u, 0u);
-
-MtObject* uGUIBazaarPopItemList::cItemPrice::MyDTI::newInstance() const {
-    return new (16u) uGUIBazaarPopItemList::cItemPrice;
 }
 

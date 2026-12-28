@@ -17,11 +17,95 @@
 #define DDON_STUB(name)
 #endif
 
+inline rDeformWeightMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rDeformWeightMap::MyDTI rDeformWeightMap::DTI("rDeformWeightMap", &::cResource::DTI, 304ul, 0u, 0u);
+
+MtObject* rDeformWeightMap::MyDTI::newInstance() const {
+    return new (16u) rDeformWeightMap;
+}
+
 void rDeformWeightMap::usage() {
 }
 
-const MtDTI& rDeformWeightMap::getDTI() const {
-    return rDeformWeightMap::DTI;
+rDeformWeightMap::LOD::~LOD() {
+    if (mpTexInit != nullptr) {
+        mpTexInit->release();
+        mpTexInit = nullptr;
+    }
+    for (u32 j = 0; j < 8; ++j) {
+        if (mpTexBatchVtx[j] != nullptr) {
+            mpTexBatchVtx[j]->release();
+            mpTexBatchVtx[j] = nullptr;
+        }
+    }
+    if (mpTexFixPrimVtx != nullptr) {
+        mpTexFixPrimVtx->release();
+        mpTexFixPrimVtx = nullptr;
+    }
+    if (mpTexFixJoint != nullptr) {
+        mpTexFixJoint->release();
+        mpTexFixJoint = nullptr;
+    }
+    if (mpTexFixWeight != nullptr) {
+        mpTexFixWeight->release();
+        mpTexFixWeight = nullptr;
+    }
+    if (mpTexFixNormal != nullptr) {
+        mpTexFixNormal->release();
+        mpTexFixNormal = nullptr;
+    }
+    if (mpTexWindNormal != nullptr) {
+        mpTexWindNormal->release();
+        mpTexWindNormal = nullptr;
+    }
+    if (mpTexPseudoWind != nullptr) {
+        mpTexPseudoWind->release();
+        mpTexPseudoWind = nullptr;
+    }
+    if (mpSoftBodyVB != nullptr) {
+        mpSoftBodyVB->release();
+        mpSoftBodyVB = nullptr;
+    }
+    if (mVbByteIdx != nullptr) {
+        memFree(mVbByteIdx);
+        mVbByteIdx = nullptr;
+    }
+    if (mVbPrimIdx != nullptr) {
+        memFree(mVbPrimIdx);
+        mVbPrimIdx = nullptr;
+    }
+}
+
+rDeformWeightMap::~rDeformWeightMap() {
+    this->rDeformWeightMap::clear();
+}
+
+void rDeformWeightMap::clear() {
+    if (mpLOD != nullptr) {
+        delete[] mpLOD;
+        mpLOD = nullptr;
+    }
+    if (mpQuadVB != nullptr) {
+        mpQuadVB->release();
+        mpQuadVB = nullptr;
+    }
+    mNumLOD = 0;
+    if (mpVertexBase != nullptr) {
+        memFree(mpVertexBase);
+        mpVertexBase = nullptr;
+    }
+    mVertexBaseNum = 0;
+    mSoftBodyVBstride = 0;
+    if (mpIsSimPerPrim != nullptr) {
+        memFree(mpIsSimPerPrim);
+        mpIsSimPerPrim = nullptr;
+    }
+    if (mpReductionVertexBase != nullptr) {
+        memFree(mpReductionVertexBase);
+        mpReductionVertexBase = nullptr;
+    }
+    mPrimNum = 0;
 }
 
 void rDeformWeightMap::createProperty(MtPropertyList& s) {
@@ -288,95 +372,11 @@ bool rDeformWeightMap::load(MtStream& in) {
         return true;
 }
 
+const MtDTI& rDeformWeightMap::getDTI() const {
+    return rDeformWeightMap::DTI;
+}
+
 MT_CTSTR rDeformWeightMap::getExt() const {
     return "dwm";
-}
-
-void rDeformWeightMap::clear() {
-    if (mpLOD != nullptr) {
-        delete[] mpLOD;
-        mpLOD = nullptr;
-    }
-    if (mpQuadVB != nullptr) {
-        mpQuadVB->release();
-        mpQuadVB = nullptr;
-    }
-    mNumLOD = 0;
-    if (mpVertexBase != nullptr) {
-        memFree(mpVertexBase);
-        mpVertexBase = nullptr;
-    }
-    mVertexBaseNum = 0;
-    mSoftBodyVBstride = 0;
-    if (mpIsSimPerPrim != nullptr) {
-        memFree(mpIsSimPerPrim);
-        mpIsSimPerPrim = nullptr;
-    }
-    if (mpReductionVertexBase != nullptr) {
-        memFree(mpReductionVertexBase);
-        mpReductionVertexBase = nullptr;
-    }
-    mPrimNum = 0;
-}
-
-rDeformWeightMap::~rDeformWeightMap() {
-    this->rDeformWeightMap::clear();
-}
-
-inline rDeformWeightMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
-
-rDeformWeightMap::MyDTI rDeformWeightMap::DTI("rDeformWeightMap", &::cResource::DTI, 304ul, 0u, 0u);
-
-MtObject* rDeformWeightMap::MyDTI::newInstance() const {
-    return new (16u) rDeformWeightMap;
-}
-
-rDeformWeightMap::LOD::~LOD() {
-    if (mpTexInit != nullptr) {
-        mpTexInit->release();
-        mpTexInit = nullptr;
-    }
-    for (u32 j = 0; j < 8; ++j) {
-        if (mpTexBatchVtx[j] != nullptr) {
-            mpTexBatchVtx[j]->release();
-            mpTexBatchVtx[j] = nullptr;
-        }
-    }
-    if (mpTexFixPrimVtx != nullptr) {
-        mpTexFixPrimVtx->release();
-        mpTexFixPrimVtx = nullptr;
-    }
-    if (mpTexFixJoint != nullptr) {
-        mpTexFixJoint->release();
-        mpTexFixJoint = nullptr;
-    }
-    if (mpTexFixWeight != nullptr) {
-        mpTexFixWeight->release();
-        mpTexFixWeight = nullptr;
-    }
-    if (mpTexFixNormal != nullptr) {
-        mpTexFixNormal->release();
-        mpTexFixNormal = nullptr;
-    }
-    if (mpTexWindNormal != nullptr) {
-        mpTexWindNormal->release();
-        mpTexWindNormal = nullptr;
-    }
-    if (mpTexPseudoWind != nullptr) {
-        mpTexPseudoWind->release();
-        mpTexPseudoWind = nullptr;
-    }
-    if (mpSoftBodyVB != nullptr) {
-        mpSoftBodyVB->release();
-        mpSoftBodyVB = nullptr;
-    }
-    if (mVbByteIdx != nullptr) {
-        memFree(mVbByteIdx);
-        mVbByteIdx = nullptr;
-    }
-    if (mVbPrimIdx != nullptr) {
-        memFree(mVbPrimIdx);
-        mVbPrimIdx = nullptr;
-    }
 }
 

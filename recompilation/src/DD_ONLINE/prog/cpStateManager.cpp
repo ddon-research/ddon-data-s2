@@ -20,8 +20,12 @@
 #define DDON_STUB(name)
 #endif
 
-const MtDTI& cpStateManager::getDTI() const {
-    return cpStateManager::DTI;
+inline cpStateManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpStateManager::MyDTI cpStateManager::DTI("cpStateManager", &::cpComponent::DTI, 128ul, 0u, 0u);
+
+MtObject* cpStateManager::MyDTI::newInstance() const {
+    return new (16u) cpStateManager;
 }
 
 void* cpStateManager::operator new(size_t sz, u32 align) {
@@ -65,20 +69,6 @@ cpStateManager::~cpStateManager() {
     }
 }
 
-void cpStateManager::setOwner(MtObject* pOwner) {
-    mpOwner = pOwner;
-    mpModel = static_cast<uDDOModel*>(pOwner);
-}
-
-void cpStateManager::addState(s32 state, const MtDTI* pDti) {
-    if (pDti != nullptr) {
-        cStateInfo* pStateInfo = new (16) cStateInfo(state, pDti);
-        if (pStateInfo != nullptr) {
-            mArray.add(pStateInfo);
-        }
-    }
-}
-
 void cpStateManager::setup() {
     this->cpComponent::setup();
     mpModel = static_cast<uDDOModel*>(getOwner());
@@ -98,29 +88,6 @@ void cpStateManager::update() {
         return;
     }
     mpCurrentState->move();
-}
-
-void cpStateManager::updatePtr() {
-    this->cpComponent::updatePtr();
-    if (mpModel == nullptr) {
-        return;
-    }
-    if (mpModel->isEnable()) {
-        return;
-    }
-    mpModel = nullptr;
-}
-
-void cpStateManager::kill() {
-    if (mpCurrentState == nullptr) {
-        return;
-    }
-    mpCurrentState->final();
-    if (mpCurrentState == nullptr) {
-        return;
-    }
-    delete mpCurrentState;
-    mpCurrentState = nullptr;
 }
 
 void cpStateManager::setState(s32 state) {
@@ -163,12 +130,45 @@ const cState* cpStateManager::getCurrentState() {
     return mpCurrentState;
 }
 
-inline cpStateManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+void cpStateManager::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->isEnable()) {
+        return;
+    }
+    mpModel = nullptr;
+}
 
-cpStateManager::MyDTI cpStateManager::DTI("cpStateManager", &::cpComponent::DTI, 128ul, 0u, 0u);
+void cpStateManager::kill() {
+    if (mpCurrentState == nullptr) {
+        return;
+    }
+    mpCurrentState->final();
+    if (mpCurrentState == nullptr) {
+        return;
+    }
+    delete mpCurrentState;
+    mpCurrentState = nullptr;
+}
 
-MtObject* cpStateManager::MyDTI::newInstance() const {
-    return new (16u) cpStateManager;
+const MtDTI& cpStateManager::getDTI() const {
+    return cpStateManager::DTI;
+}
+
+void cpStateManager::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpModel = static_cast<uDDOModel*>(pOwner);
+}
+
+void cpStateManager::addState(s32 state, const MtDTI* pDti) {
+    if (pDti != nullptr) {
+        cStateInfo* pStateInfo = new (16) cStateInfo(state, pDti);
+        if (pStateInfo != nullptr) {
+            mArray.add(pStateInfo);
+        }
+    }
 }
 
 template MtTypedArray<cStateInfo>::~MtTypedArray();
